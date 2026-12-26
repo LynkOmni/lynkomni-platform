@@ -106,6 +106,7 @@
   "fk_votes": "Stemmer: {n}",
   "fk_what": "Hva gjelder det?",
   "fk_wrong": "Er noe galt?",
-  "fk_wrong_note": "En feil åpner en supportsak, slik at den aldri forsvinner blant ideene. En sikkerhetssak går til en sikkerhetsrapport."
+  "fk_wrong_note": "En feil åpner en supportsak, slik at den aldri forsvinner blant ideene. En sikkerhetssak går til en sikkerhetsrapport.",
+  "fk_qr": "Har du en idé som gjør dette bedre? Skann med telefonen."
  }
 }

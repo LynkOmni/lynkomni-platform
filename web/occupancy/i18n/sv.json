@@ -1,0 +1,33 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "sv",
+ "native": "Svenska",
+ "source_sha256": "9dce20d401f1d37d104e626c994a5baef250a9d62bc14ef33fb47687111012af",
+ "texts": {
+  "oc_busiest": "Tiden med mest folk",
+  "oc_e_how": "Skriv ett heltal eller lämna rutan tom.",
+  "oc_e_room": "Det här är inte ett heltal från 1 till {n}.",
+  "oc_enough": "Högsta antal 9 av 10 dagar",
+  "oc_few": "Det finns inte tillräckligt många dagar än. Sidan fylls av sig själv från incheckningar och inskrivna besökare.",
+  "oc_hour": "Timme",
+  "oc_l_busy": "Mycket folk",
+  "oc_l_full": "Fullt",
+  "oc_l_nearly": "Nästan fullt",
+  "oc_l_over": "Över gränsen",
+  "oc_l_quiet": "Lugnt",
+  "oc_now": "Inne just nu",
+  "oc_of": "{n} av {most}",
+  "oc_open": "Den som inte checkar ut räknas i högst {h} timmar.",
+  "oc_over_hours": "Timmar över gränsen",
+  "oc_room": "Högsta antal personer samtidigt",
+  "oc_room_help": "Lämna tomt om det inte finns någon gräns. Dörren stoppar aldrig någon; du ser bara en varning här.",
+  "oc_sample": "Exempelsiffror för att prova sidan. Dina egna poster visas här när du använder tjänsten.",
+  "oc_title": "Hur fullt det är på platsen",
+  "oc_top": "Högsta antal hittills",
+  "oc_total": "Här sparas bara summor, aldrig vem som var inne.",
+  "oc_week": "En vanlig vecka",
+  "oc_week_help": "Det vanliga antalet personer när det är som mest folk varje timme, under de senaste {n} veckorna. En timme är tom tills det finns {d} sådana dagar."
+ }
+}

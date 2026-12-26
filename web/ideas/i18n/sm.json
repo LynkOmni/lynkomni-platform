@@ -106,6 +106,7 @@
   "fk_votes": "Palota: {n}",
   "fk_what": "O le ā le mataupu?",
   "fk_wrong": "E iai se mea ua sesē?",
-  "fk_wrong_note": "O se faaletonu e tatala ai se mataupu fesoasoani, ina ia lē leiloa i manatu. O se mataupu o le saogalemu e alu i se lipoti saogalemu."
+  "fk_wrong_note": "O se faaletonu e tatala ai se mataupu fesoasoani, ina ia lē leiloa i manatu. O se mataupu o le saogalemu e alu i se lipoti saogalemu.",
+  "fk_qr": "E iai sou manatu e faʻaleleia ai lenei mea? Sikeni i lau telefoni."
  }
 }

@@ -25,12 +25,12 @@ export function ticketCard(v: TicketView, t: T, icon: Icon): string {
     + `<p class="tnum" dir="ltr"><span class="tsec">${esc(v.section)}</span>-<span class="tcode">${esc(v.code)}</span></p><p class="tname">${esc(v.sectionName)}</p>${called}${place}${wait}</div>`;
 }
 
-export interface IdcnEntry { typed: number; checkers: readonly string[]; me: string; chosen: string | null; triesLeft: number | null }
+export interface IdcnEntry { typed: number; checkers: readonly string[]; me: string; chosen: string | null; triesLeft: number | null; /** What the shared screen shows for each checker (ts/src/screenname.ts). */ shown?: (name: string) => string }
 /** The IDCN step at the door: 6 dots for the digits typed (never the digits), the notice and the checker list without the
  *  person's own name. A select works with arrows and OK on buttons-only devices. */
 export function idcnEntry(e: IdcnEntry, t: T): string {
   const dots = Array.from({ length: IDCN_LENGTH }, (_, i) => `<span class="dot${i < e.typed ? " on" : ""}"></span>`).join("");
-  const opts = checkerChoices(e.checkers, e.me).map((c) => `<option value="${esc(c)}"${c === e.chosen ? " selected" : ""}>${esc(c)}</option>`).join("");
+  const opts = checkerChoices(e.checkers, e.me).map((c) => `<option value="${esc(c)}"${c === e.chosen ? " selected" : ""}>${esc(e.shown?.(c) ?? c)}</option>`).join("");
   const left = e.triesLeft !== null ? noticeHtml(t, { level: "warning", text: t("ppl_idcn_wrong", { n: String(e.triesLeft) }), how: t("fd_type_again") }) : "";
   return `<div class="idcn"><p class="plabel" id="idcnL">${esc(t("ppl_idcn_label"))}</p><div class="dots" role="img" aria-labelledby="idcnL" aria-describedby="idcnN">${dots}</div>`
     + `<p class="sr" id="idcnN">${esc(t("ppl_digits_typed", { n: String(e.typed), of: String(IDCN_LENGTH) }))}</p>${left}`

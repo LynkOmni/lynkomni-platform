@@ -1234,6 +1234,7 @@
   "ws_ck_coming": "Yakında olacaklar, internetsiz çalması için",
   "ws_ck_notice_choices": "Size ne kadarının ulaşabileceği, sessiz saatleriniz ve Şimdi değil yanıtlarınız",
   "ws_ck_sound_files": "Bildirimleriniz için seçtiğiniz veya kaydettiğiniz sesler",
-  "ws_ck_sound_picks": "Her bildirim grubunun hangi sesi çaldığı"
+  "ws_ck_sound_picks": "Her bildirim grubunun hangi sesi çaldığı",
+  "ws_wo_model": "Model"
  }
 }

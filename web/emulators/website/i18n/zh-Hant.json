@@ -1234,6 +1234,7 @@
   "ws_ck_coming": "即將到來的事項，以便不用連網也能響鈴",
   "ws_ck_notice_choices": "哪些內容可以打擾您、您的安靜時段，以及您選擇「以後再說」的回答",
   "ws_ck_sound_files": "您為通知選擇或錄製的聲音",
-  "ws_ck_sound_picks": "每組通知播放哪個聲音"
+  "ws_ck_sound_picks": "每組通知播放哪個聲音",
+  "ws_wo_model": "型號"
  }
 }

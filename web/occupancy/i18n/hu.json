@@ -1,0 +1,33 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "hu",
+ "native": "Magyar",
+ "source_sha256": "9dce20d401f1d37d104e626c994a5baef250a9d62bc14ef33fb47687111012af",
+ "texts": {
+  "oc_busiest": "A legforgalmasabb idő",
+  "oc_e_how": "Írjon be egy egész számot, vagy hagyja üresen a mezőt.",
+  "oc_e_room": "Ez nem 1 és {n} közötti egész szám.",
+  "oc_enough": "A legnagyobb szám 10 napból 9 napon",
+  "oc_few": "Még nincs elég nap. Ez az oldal magától telik meg a bejelentkezésekből és a felvett látogatókból.",
+  "oc_hour": "Óra",
+  "oc_l_busy": "Forgalmas",
+  "oc_l_full": "Tele",
+  "oc_l_nearly": "Majdnem tele",
+  "oc_l_over": "A korlát felett",
+  "oc_l_quiet": "Csendes",
+  "oc_now": "Most bent",
+  "oc_of": "{n} / {most}",
+  "oc_open": "Aki nem jelentkezik ki, legfeljebb {h} óráig számít.",
+  "oc_over_hours": "A korlát feletti órák",
+  "oc_room": "Legtöbb ember egyszerre",
+  "oc_room_help": "Hagyja üresen, ha nincs korlát. Az ajtó soha senkit nem állít meg; itt csak figyelmeztetést lát.",
+  "oc_sample": "Mintaszámok az oldal kipróbálásához. A saját rekordjaid itt jelennek meg, amint használod a szolgáltatást.",
+  "oc_title": "Mennyire van tele a hely",
+  "oc_top": "Az eddigi legnagyobb szám",
+  "oc_total": "Itt csak összesített számokat őrzünk, azt soha, hogy ki volt bent.",
+  "oc_week": "Egy szokásos hét",
+  "oc_week_help": "A szokásos létszám minden óra legforgalmasabb pillanatában, az elmúlt {n} hétben. Egy óra üres marad, amíg nincs {d} ilyen nap."
+ }
+}

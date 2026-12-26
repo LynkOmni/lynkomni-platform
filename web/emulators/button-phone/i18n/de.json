@@ -114,6 +114,10 @@
   "ch_m_serious": "Wenn es ernst ist, gehen Sie jetzt zur nächsten Klinik oder rufen Sie Hilfe.",
   "ch_m_taken": "{n} Ich habe es genommen",
   "ch_m_try": "Das stimmt nicht. Versuchen Sie es noch einmal.",
-  "ch_m_wait": "Wir rufen in {minutes} Minuten wieder an."
+  "ch_m_wait": "Wir rufen in {minutes} Minuten wieder an.",
+  "ch_menu_suggest": "{n}. Vorschlagen",
+  "ch_sg_sample": "Text größer machen",
+  "ch_sg_saved": "Danke. Ihre Idee ist gespeichert.",
+  "ch_sg_write": "Schreiben Sie Ihre Idee in wenigen Worten. LynkOmni liest sie."
  }
 }

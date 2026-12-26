@@ -106,6 +106,7 @@
   "fk_votes": "Głosy: {n}",
   "fk_what": "Czego to dotyczy?",
   "fk_wrong": "Coś nie działa?",
-  "fk_wrong_note": "Usterka otwiera zgłoszenie do wsparcia, żeby nigdy nie zginęła wśród pomysłów. Sprawa bezpieczeństwa trafia do zgłoszenia bezpieczeństwa."
+  "fk_wrong_note": "Usterka otwiera zgłoszenie do wsparcia, żeby nigdy nie zginęła wśród pomysłów. Sprawa bezpieczeństwa trafia do zgłoszenia bezpieczeństwa.",
+  "fk_qr": "Masz pomysł, jak to ulepszyć? Zeskanuj telefonem."
  }
 }

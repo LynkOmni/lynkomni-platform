@@ -1593,6 +1593,9 @@
   "your_handle_business": "Identifikator vaše kompanije",
   "your_handle_partner": "Vaš partnerski identifikator",
   "your_handle_shop": "Identifikator vaše prodavnice",
-  "your_handle_user": "Vaše korisničko ime"
+  "your_handle_user": "Vaše korisničko ime",
+  "sn_help": "Zajednički ekrani prikazuju samo prvo ime ili ime koje je osoba izabrala, nikad puno ime.",
+  "sn_initials": "Samo inicijali",
+  "sn_title": "Imena na zajedničkim ekranima"
  }
 }

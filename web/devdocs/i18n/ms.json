@@ -158,6 +158,22 @@
   "dc_x_wrong_fields": "Sesetengah medan tiada, salah atau tidak dikenali di sini. Lihat senarai medan kebenaran ini.",
   "dc_x_wrong_method": "Di alamat ini, GET membaca, POST membuat dan PATCH mengubah satu rekod.",
   "dc_x_wrong_network": "Kunci tidak dibenarkan dari rangkaian ini. Tambah alamat itu pada kunci.",
-  "dc_yes": "Ya"
+  "dc_yes": "Ya",
+  "dc_c_mk_c_form": "Semuanya telah diisi",
+  "dc_c_mk_c_free": "Tiada profil lain dengan model ini",
+  "dc_c_mk_c_safe": "Tiada apa yang membuka, membayar atau berupa program",
+  "dc_c_mk_c_samples": "Setiap contoh memberi berat yang betul",
+  "dc_c_mk_c_standard": "Standard sesuai dengan peranti",
+  "dc_c_mk_kind": "Jenis peranti",
+  "dc_c_mk_standard": "Standard terbuka yang digunakan",
+  "dc_c_mk_ways": "Cara bersambung",
+  "dc_c_rule_dev_devices": "Terangkan peranti yang anda buat atau jual, uji di sini, kemudian hantar untuk disemak. Selepas itu setiap perniagaan menggunakannya tanpa tetapan.",
+  "dc_dev_1": "Peranti yang menerima bayaran, membuka pintu atau mengawal kuasa elektrik tidak boleh mempunyai profil.",
+  "dc_dev_2": "LynkOmni menyemak dan menandatangani setiap profil. Selepas sebarang perubahan, profil diuji dan disemak semula.",
+  "dc_g_devices": "Profil peranti",
+  "dc_g_website": "Di laman web anda sendiri",
+  "dc_own_1": "Membayar atau menyemak kod dibuka dalam tetingkap LynkOmni sendiri di atas halaman anda.",
+  "dc_own_2": "Penjejak dipaparkan pada halaman anda sendiri, dengan rupa anda. Pelayan anda bertanya kepada API dan menghantar jawapannya.",
+  "dc_own_3": "Cara ini tidak menggunakan kuki atau menyimpan data."
  }
 }

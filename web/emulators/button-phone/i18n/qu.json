@@ -114,6 +114,10 @@
   "ch_m_serious": "Sinchi kaptinqa kunan kaylla hampina wasiman riy utaq yanapayta mañakuy.",
   "ch_m_taken": "{n} Upyarquniñam",
   "ch_m_try": "Manam allinchu. Huk kutitawan malliy.",
-  "ch_m_wait": "{minutes} minutumanta hukmanta waqyamusaykiku."
+  "ch_m_wait": "{minutes} minutumanta hukmanta waqyamusaykiku.",
+  "ch_menu_suggest": "{n}. Yuyayniykita niy",
+  "ch_sg_sample": "Qillqata hatunyachiy",
+  "ch_sg_saved": "Añay. Yuyayniykiqa waqaychasqañam.",
+  "ch_sg_write": "Yuyayniykita pisi simiwan qillqay. LynkOmnim ñawinchanqa."
  }
 }

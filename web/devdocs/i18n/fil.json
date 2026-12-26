@@ -158,6 +158,22 @@
   "dc_x_wrong_fields": "May mga field na kulang, mali, o hindi kilala rito. Tingnan ang listahan ng field ng pahintulot na ito.",
   "dc_x_wrong_method": "Sa address na ito, nagbabasa ang GET, gumagawa ang POST at nagbabago ng record ang PATCH.",
   "dc_x_wrong_network": "Hindi pinapayagan ang key mula sa network na ito. Idagdag ang address sa key.",
-  "dc_yes": "Oo"
+  "dc_yes": "Oo",
+  "dc_c_mk_c_form": "Kumpleto ang lahat",
+  "dc_c_mk_c_free": "Walang ibang profile na may ganitong modelo",
+  "dc_c_mk_c_safe": "Walang nagbubukas, nagbabayad o programa sa loob",
+  "dc_c_mk_c_samples": "Tama ang timbang sa bawat halimbawa",
+  "dc_c_mk_c_standard": "Bagay ang pamantayan sa device",
+  "dc_c_mk_kind": "Uri ng device",
+  "dc_c_mk_standard": "Bukas na pamantayang ginagamit",
+  "dc_c_mk_ways": "Paano kumokonekta",
+  "dc_c_rule_dev_devices": "Ilarawan ang device na ginagawa o ibinebenta ninyo, subukan ito rito, saka ipadala para masuri. Pagkatapos, magagamit ito ng bawat negosyo nang walang setup.",
+  "dc_dev_1": "Hindi puwedeng magkaroon ng profile ang device na tumatanggap ng bayad, nagbubukas ng pinto o nagkokontrol ng kuryente.",
+  "dc_dev_2": "Sinusuri at pinipirmahan ng LynkOmni ang bawat profile. Pagkatapos ng anumang pagbabago, susubukan at susuriin itong muli.",
+  "dc_g_devices": "Mga profile ng device",
+  "dc_g_website": "Sa sarili ninyong website",
+  "dc_own_1": "Nagbubukas ang pagbabayad o pagsuri ng code sa sariling window ng LynkOmni sa ibabaw ng inyong pahina.",
+  "dc_own_2": "Makikita ang tracker sa mismong pahina ninyo, sa sarili ninyong hitsura. Nagtatanong ang inyong server sa API at ipinapasa ang sagot.",
+  "dc_own_3": "Walang inilalagay na cookie at walang itinatago ang alinman sa dalawa."
  }
 }

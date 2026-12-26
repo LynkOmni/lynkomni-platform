@@ -106,6 +106,7 @@
   "fk_votes": "Phiếu: {n}",
   "fk_what": "Nội dung về điều gì?",
   "fk_wrong": "Có gì đó sai?",
-  "fk_wrong_note": "Một lỗi sẽ mở yêu cầu hỗ trợ, để không bao giờ bị lạc giữa các ý tưởng. Vấn đề an toàn được chuyển vào báo cáo an toàn."
+  "fk_wrong_note": "Một lỗi sẽ mở yêu cầu hỗ trợ, để không bao giờ bị lạc giữa các ý tưởng. Vấn đề an toàn được chuyển vào báo cáo an toàn.",
+  "fk_qr": "Có ý tưởng cải thiện? Quét bằng điện thoại của bạn."
  }
 }

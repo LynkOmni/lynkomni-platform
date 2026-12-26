@@ -114,6 +114,10 @@
   "ch_m_serious": "Uma kubucayi, yana manje emtholampilo oseduze noma ucele usizo.",
   "ch_m_taken": "{n} Sengiwuthathile",
   "ch_m_try": "Akulungile lokho. Zama kanye futhi.",
-  "ch_m_wait": "Sizophinde sishaye emizuzwini engu-{minutes}."
+  "ch_m_wait": "Sizophinde sishaye emizuzwini engu-{minutes}.",
+  "ch_menu_suggest": "{n}. Phakamisa",
+  "ch_sg_sample": "Khulisa umbhalo",
+  "ch_sg_saved": "Siyabonga. Umbono wakho ulondoloziwe.",
+  "ch_sg_write": "Bhala umbono wakho ngamagama ambalwa. I-LynkOmni izowufunda."
  }
 }

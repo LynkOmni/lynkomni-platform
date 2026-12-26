@@ -314,3 +314,5 @@ td > :not(br) + .acl-acts { margin-block-start: 8px; }
 .mq-proof { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 4px; }
 .mq-proof li { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-block-size: 44px; border-block-end: 1px solid var(--border-subtle); }
 .mq-proof li > span:first-child { display: flex; align-items: center; gap: 8px; min-inline-size: 0; overflow-wrap: anywhere; } .mq-proof .note { margin: 0; }
+.mk-ok, .mk-no { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; } .mk-ok .ic, .mk-no .ic { flex: none; inline-size: 20px; block-size: 20px; } .mk-ok { color: var(--status-success-text); } .mk-no { color: var(--status-danger-text); }
+.mk-checks li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; }

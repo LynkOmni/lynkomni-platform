@@ -1234,6 +1234,7 @@
   "ws_ck_coming": "Che cosa arriva presto, così suona senza internet",
   "ws_ck_notice_choices": "Quanto può raggiungerla, le sue ore di quiete e le risposte Non ora",
   "ws_ck_sound_files": "I suoni che hai scelto o registrato per le tue notifiche",
-  "ws_ck_sound_picks": "Quale suono usa ogni gruppo di notifiche"
+  "ws_ck_sound_picks": "Quale suono usa ogni gruppo di notifiche",
+  "ws_wo_model": "Modello"
  }
 }

@@ -106,6 +106,7 @@
   "fk_votes": "Kura: {n}",
   "fk_what": "Ni kuhusu nini?",
   "fk_wrong": "Kuna hitilafu?",
-  "fk_wrong_note": "Hitilafu hufungua kesi ya usaidizi, ili isipotee kamwe kati ya mawazo. Suala la usalama huenda kwenye ripoti ya usalama."
+  "fk_wrong_note": "Hitilafu hufungua kesi ya usaidizi, ili isipotee kamwe kati ya mawazo. Suala la usalama huenda kwenye ripoti ya usalama.",
+  "fk_qr": "Una wazo la kuboresha hili? Skani kwa simu yako."
  }
 }

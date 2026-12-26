@@ -106,6 +106,7 @@
   "fk_votes": "Stimmen: {n}",
   "fk_what": "Worum geht es?",
   "fk_wrong": "Stimmt etwas nicht?",
-  "fk_wrong_note": "Ein Fehler eröffnet einen Supportfall, damit er nie zwischen den Ideen verloren geht. Ein Sicherheitsthema geht in eine Sicherheitsmeldung."
+  "fk_wrong_note": "Ein Fehler eröffnet einen Supportfall, damit er nie zwischen den Ideen verloren geht. Ein Sicherheitsthema geht in eine Sicherheitsmeldung.",
+  "fk_qr": "Eine Idee, wie das besser geht? Scannen Sie mit Ihrem Telefon."
  }
 }

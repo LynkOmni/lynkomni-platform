@@ -114,6 +114,10 @@
   "ch_m_serious": "심각하면 지금 가까운 진료소로 가거나 도움을 요청하세요.",
   "ch_m_taken": "{n} 먹었습니다",
   "ch_m_try": "맞지 않습니다. 한 번 더 해 보세요.",
-  "ch_m_wait": "{minutes}분 뒤에 다시 전화드리겠습니다."
+  "ch_m_wait": "{minutes}분 뒤에 다시 전화드리겠습니다.",
+  "ch_menu_suggest": "{n}. 제안",
+  "ch_sg_sample": "글자를 더 크게 해 주세요",
+  "ch_sg_saved": "감사합니다. 아이디어가 저장되었습니다.",
+  "ch_sg_write": "아이디어를 몇 마디로 적어 주세요. LynkOmni가 읽습니다."
  }
 }

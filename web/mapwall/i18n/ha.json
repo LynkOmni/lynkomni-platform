@@ -1,0 +1,23 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "ha",
+ "native": "Hausa",
+ "source_sha256": "479596a9371627eccc10506a1f19839e6429d6f87573e2860919bf4ca8775d0e",
+ "texts": {
+  "mw_away": "Kusan {d} daga nan",
+  "mw_help": "{name} na bukatar taimako",
+  "mw_here": "Kana nan",
+  "mw_map": "Taswirar wannan wuri",
+  "mw_moving": "A kan hanya",
+  "mw_needs": "Kiran neman taimako",
+  "mw_none": "Har yanzu ba motar da ta aiko da rahoto.",
+  "mw_offline": "Ba ka kan layi. Waɗannan su ne wuraren ƙarshe da aka sani.",
+  "mw_parked": "Ya tsaya tun {time}",
+  "mw_private": "Ba abokin cinikin da zai iya ganin wannan allon",
+  "mw_rule": "Yana nuna inda motocinka suke. Yi amfani da shi kawai inda abokin ciniki ba zai iya ganin allon ba.",
+  "mw_silent": "Babu rahoto tun {time}",
+  "mw_vehicles": "Motoci"
+ }
+}

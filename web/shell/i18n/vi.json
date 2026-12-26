@@ -1593,6 +1593,9 @@
   "your_handle_business": "Tên định danh doanh nghiệp của bạn",
   "your_handle_partner": "Tên định danh đối tác của bạn",
   "your_handle_shop": "Tên định danh cửa hàng của bạn",
-  "your_handle_user": "Tên người dùng của bạn"
+  "your_handle_user": "Tên người dùng của bạn",
+  "sn_help": "Màn hình dùng chung chỉ hiện tên gọi hoặc tên mà người đó đã chọn, không bao giờ hiện họ tên đầy đủ.",
+  "sn_initials": "Chỉ chữ cái đầu",
+  "sn_title": "Tên trên màn hình dùng chung"
  }
 }

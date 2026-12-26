@@ -1593,6 +1593,9 @@
   "your_handle_business": "A vállalkozása azonosítója",
   "your_handle_partner": "A partnerazonosítója",
   "your_handle_shop": "Az üzlete azonosítója",
-  "your_handle_user": "Felhasználóneve"
+  "your_handle_user": "Felhasználóneve",
+  "sn_help": "A közös képernyők csak a név első szavát vagy a személy által választott nevet mutatják, soha nem a teljes nevet.",
+  "sn_initials": "Csak kezdőbetűk",
+  "sn_title": "Nevek a közös képernyőkön"
  }
 }

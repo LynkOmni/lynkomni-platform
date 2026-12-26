@@ -106,6 +106,7 @@
   "fk_votes": "Glasovi: {n}",
   "fk_what": "O čemu se radi?",
   "fk_wrong": "Nešto ne valja?",
-  "fk_wrong_note": "Kvar otvara predmet podrške, da se nikad ne izgubi među idejama. Sigurnosno pitanje ide u sigurnosnu prijavu."
+  "fk_wrong_note": "Kvar otvara predmet podrške, da se nikad ne izgubi među idejama. Sigurnosno pitanje ide u sigurnosnu prijavu.",
+  "fk_qr": "Imate ideju kako ovo poboljšati? Skenirajte telefonom."
  }
 }

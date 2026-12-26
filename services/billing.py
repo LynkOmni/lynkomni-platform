@@ -10,7 +10,7 @@ from core.money import to_minor
 # Every standard price in FAMILIES is in US dollars (the price list's own currency, never a guess about the customer).
 PRICE_CURRENCY = "USD"
 from core.regions import country
-from core import names
+from core import names, saver
 from services.control import COMPANY
 
 MT = ("free", "plus", "pro", "max")
@@ -716,6 +716,27 @@ def vote_bundle_discount_cents(tiers):
         return (vote[0] * VOTE_BUNDLE_DISCOUNT_BPS + 5000) // 10000
     return 0
 
+# SAVER (owner locked 2026-12-26): the other deals between plans in the one form LynkSaver's sum reads (core/saver.py deal_of): off (whose
+# price goes down), with (what switches it on), others (how many of those), bps. On each plan the bigger discount wins, never two.
+# The percentages stay the ones above; nothing is typed again here. "kinds": the others are other products, one of them dearer.
+BOOKING_BUSINESS = "lynkbooking_business"   # LynkBooking's business tiers in this list (the family lynkbooking is the customer's Pass)
+_LOCATION_KIND = {f: kind for kind, fams in LOCATION_PRODUCTS.items() for f in fams}
+PLAN_DEALS = (
+    {"id": "people", "off": PEOPLE_FAMILIES, "with": PEOPLE_FAMILIES, "others": 1, "bps": PEOPLE_BUNDLE_DISCOUNT_BPS},
+    {"id": "six", "off": SIX_FAMILIES, "with": SIX_FAMILIES + ("lynkattend",), "others": 1, "bps": SIX_BUNDLE_DISCOUNT_BPS},
+    {"id": "booking", "off": (BOOKING_BUSINESS,), "with": PEOPLE_FAMILIES, "others": 1, "bps": BOOKING_BUNDLE_DISCOUNT_BPS},
+    {"id": "vote", "off": ("lynkvote",), "with": PEOPLE_FAMILIES + (BOOKING_BUSINESS,), "others": 1, "bps": VOTE_BUNDLE_DISCOUNT_BPS},
+    {"id": "bet", "off": ("lynkbet",), "with": ("lynkpos",), "others": 1, "bps": BET_BUNDLE_DISCOUNT_BPS},
+    {"id": "motion_two", "off": MOTION_FAMILIES, "with": MOTION_FAMILIES, "others": 1, "bps": MOTION_AREA_DISCOUNT_BPS[2]},
+    {"id": "motion_three", "off": MOTION_FAMILIES, "with": MOTION_FAMILIES, "others": 2, "bps": MOTION_AREA_DISCOUNT_BPS[3]},
+    {"id": "location_two", "off": MOVEMENT_FAMILIES, "with": MOVEMENT_FAMILIES, "others": 1, "bps": LOCATION_PAIR_DISCOUNT_BPS, "kinds": _LOCATION_KIND},
+    {"id": "location_many", "off": MOVEMENT_FAMILIES, "with": MOVEMENT_FAMILIES, "others": 2, "bps": LOCATION_MANY_DISCOUNT_BPS, "kinds": _LOCATION_KIND},
+    {"id": "cctv_gate", "off": ("lynkcctv",), "with": ("lynkgate",), "others": 1, "bps": SECURITY_DISCOUNTS_BPS["cctv_with_gate"]},
+    {"id": "cctv_place", "off": ("lynkcctv",), "with": ("lynkstation", "lynkproperty", "lynkschool"), "others": 1, "bps": SECURITY_DISCOUNTS_BPS["cctv_with_station_property_school"]},
+    {"id": "guard", "off": ("lynkguard",), "with": ("lynkcctv", "lynkgate"), "others": 1, "bps": SECURITY_DISCOUNTS_BPS["guard_with_cctv_or_gate"]},
+)
+SECTOR_FAMILIES = ("lynkcctv", "lynkgate")   # 30% off for schools, hospitals, charities and rescue services: a deal the plan has anyway
+
 # Storefront plans (BIZZ & DEVICE, owner approved 2026-11-09): the external side of every service, where anyone offers to others
 # and earns. A plan type, not a product family: one Storefront plan per account covers every service's Storefront, the
 # highest plan wins and nothing is billed twice; outside LynkSuite. Workspace prices above never change. LOCKED with the
@@ -862,7 +883,22 @@ class Billing:
             pr = s.c.profile(account)
             usd = STOREFRONT_PRICES[STOREFRONT_TIERS.index(sf)] * country(pr["country"]).get("price_index", 1.0)
             lines.append({"family": "storefront", "tier": sf, "side": "external", "amount_minor": s.c.fx.convert(to_minor(usd, PRICE_CURRENCY), PRICE_CURRENCY, s.bill_currency(account))})
-        return {"currency": s.bill_currency(account), "lines": lines, "credited": credits, "total_minor": sum(l["amount_minor"] for l in lines)}
+        # LynkSaver (SAVER): the whole set is priced by the one sum of core/saver.py; each line keeps its own part of the saving, so
+        # refunds and books are exact. A plan by agreement is not counted. While a bundle is still held, the bundle is the only discount.
+        r = saver.plans([], saver.REGISTER["own"]["plans"]["steps"])
+        if not any(held.get(b, "free") != "free" for b in BUNDLES):
+            things = []
+            for l in lines:
+                own = {l["tier"]: l["amount_minor"]}
+                if l["family"] in FAMILIES:
+                    own = {t: s._money(account, l["family"], usd) for t, usd in zip(FAMILIES[l["family"]][2], FAMILIES[l["family"]][3])}
+                things.append({"id": l["family"], "tier": l["tier"], "tiers": own})
+            deal = [i for i, l in enumerate(lines) if l["tier"] != "enterprise"]
+            r = saver.plans([things[i] for i in deal], saver.REGISTER["own"]["plans"]["steps"], rules=PLAN_DEALS, includes=INCLUDES)
+            for k, i in enumerate(deal):
+                lines[i].update(amount_minor=r["lines"][k], normal_minor=r["prices"][k], saved_minor=r["prices"][k] - r["lines"][k])
+        return {"currency": s.bill_currency(account), "lines": lines, "credited": credits, "total_minor": sum(l["amount_minor"] for l in lines),
+                "saver": {"count": r["count"], "normal_minor": r["normal"], "saved_minor": r["saved"], "percent": saver.shown_percent(r), "next": r["next"]}}
     def invoice(s, account, period):
         """One invoice per account per period. Revenue is recorded once per paid line, by family."""
         if any(e["payload"]["period"] == period for e in s.c.store.of(account, "billing.invoiced")):

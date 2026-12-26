@@ -158,6 +158,22 @@
   "dc_x_wrong_fields": "Beberapa kolom tidak ada, salah, atau tidak dikenal di sini. Lihat daftar kolom izin ini.",
   "dc_x_wrong_method": "Di alamat ini, GET membaca, POST membuat, dan PATCH mengubah satu catatan.",
   "dc_x_wrong_network": "Kunci tidak diizinkan dari jaringan ini. Tambahkan alamatnya ke kunci.",
-  "dc_yes": "Ya"
+  "dc_yes": "Ya",
+  "dc_c_mk_c_form": "Semua sudah diisi",
+  "dc_c_mk_c_free": "Tidak ada profil lain dengan model ini",
+  "dc_c_mk_c_safe": "Tidak ada yang membuka, membayar, atau berupa program",
+  "dc_c_mk_c_samples": "Setiap contoh memberi berat yang benar",
+  "dc_c_mk_c_standard": "Standarnya cocok dengan perangkat",
+  "dc_c_mk_kind": "Jenis perangkat",
+  "dc_c_mk_standard": "Standar terbuka yang dipakai",
+  "dc_c_mk_ways": "Cara terhubung",
+  "dc_c_rule_dev_devices": "Jelaskan perangkat yang Anda buat atau jual, uji di sini, lalu kirim untuk diperiksa. Setelah itu setiap usaha memakainya tanpa pengaturan.",
+  "dc_dev_1": "Perangkat yang menerima pembayaran, membuka pintu, atau mengatur listrik tidak bisa memiliki profil.",
+  "dc_dev_2": "LynkOmni memeriksa dan menandatangani setiap profil. Setelah ada perubahan, profil diuji dan diperiksa lagi.",
+  "dc_g_devices": "Profil perangkat",
+  "dc_g_website": "Di situs web Anda sendiri",
+  "dc_own_1": "Pembayaran atau pemeriksaan kode terbuka di jendela LynkOmni sendiri di atas halaman Anda.",
+  "dc_own_2": "Pelacak tampil di halaman Anda sendiri, dengan tampilan Anda. Server Anda bertanya ke API dan meneruskan jawabannya.",
+  "dc_own_3": "Keduanya tidak memasang cookie dan tidak menyimpan apa pun."
  }
 }

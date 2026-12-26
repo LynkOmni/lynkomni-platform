@@ -1234,6 +1234,7 @@
   "ws_ck_coming": "Det som kommer snart, så det ringer uten internett",
   "ws_ck_notice_choices": "Hvor mye som kan nå deg, stille tider og svarene dine Ikke nå",
   "ws_ck_sound_files": "Lyder du har valgt eller tatt opp for varslene dine",
-  "ws_ck_sound_picks": "Hvilken lyd hver gruppe varsler spiller"
+  "ws_ck_sound_picks": "Hvilken lyd hver gruppe varsler spiller",
+  "ws_wo_model": "Modell"
  }
 }

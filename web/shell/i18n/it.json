@@ -1593,6 +1593,9 @@
   "your_handle_business": "L'handle della sua attività",
   "your_handle_partner": "Il suo handle da partner",
   "your_handle_shop": "L'handle del suo negozio",
-  "your_handle_user": "Il suo nome utente"
+  "your_handle_user": "Il suo nome utente",
+  "sn_help": "Gli schermi condivisi mostrano solo il primo nome o il nome scelto dalla persona, mai un nome intero.",
+  "sn_initials": "Solo iniziali",
+  "sn_title": "Nomi sugli schermi condivisi"
  }
 }

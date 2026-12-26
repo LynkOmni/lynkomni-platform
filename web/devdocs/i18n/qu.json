@@ -158,6 +158,22 @@
   "dc_x_wrong_fields": "Wakin kitikuna mana kanchu, pantasqa utaq kaypi mana riqsisqachu. Kay saqillaypa kitinkunata qhaway.",
   "dc_x_wrong_method": "Kay direccionpi GET ñawinchan, POST ruran, PATCHtaq huk qillqasqata tikran.",
   "dc_x_wrong_network": "Llaveqa manan kay redmanta saqisqachu. Direccionta llaveman yapay.",
-  "dc_yes": "Arí"
+  "dc_yes": "Arí",
+  "dc_c_mk_c_form": "Llapanpas huntasqañam",
+  "dc_c_mk_c_free": "Manam huk willakuy kay modeloyuqchu",
+  "dc_c_mk_c_safe": "Manam imapas kichanchu, paganchu, programachu",
+  "dc_c_mk_c_samples": "Sapa qatina allin llasayta qun",
+  "dc_c_mk_c_standard": "Kamachiyqa aparatopaqmi",
+  "dc_c_mk_kind": "Imayna aparato",
+  "dc_c_mk_standard": "Kichasqa kamachiy",
+  "dc_c_mk_ways": "Imaynatam tinkin",
+  "dc_c_rule_dev_devices": "Ruwasqayki utaq rantikusqayki aparatota willay, kaypi pruebay, chaymanta qawachinaykipaq apachiy. Chaymantaqa llapan negocio mana allichaspalla llamkachinqa.",
+  "dc_dev_1": "Pago chaskiq, punku kichaq utaq electricidadta kamachiq aparatoqa manam willakuyniyuqchu kanman.",
+  "dc_dev_2": "LynkOmniqa sapa willakuytam qawan, firmantaq. Mayqin tikraymanta qipaqa, yapamanta pruebasqa, qawasqa kan.",
+  "dc_g_devices": "Aparatokunapa willakuynin",
+  "dc_g_website": "Kikiykipa web kitiykipi",
+  "dc_own_1": "Pagay utaq codigo qaway LynkOmnipa kikin ventananpi kichakun, raphiykipa hawanpi.",
+  "dc_own_2": "Trackerqa kikin raphiykipim rikurin, qampa rikchayniykiwan. Servidorniykim APIta tapun, kutichiytataq pasachin.",
+  "dc_own_3": "Mana mayqinpas cookieta churanchu, manataq imatapas waqaychanchu."
  }
 }

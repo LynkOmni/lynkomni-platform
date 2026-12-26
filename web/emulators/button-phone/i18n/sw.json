@@ -114,6 +114,10 @@
   "ch_m_serious": "Kama ni jambo zito, nenda sasa kwenye kliniki ya karibu au omba msaada.",
   "ch_m_taken": "{n} Nimeshatumia",
   "ch_m_try": "Si sahihi. Jaribu mara moja tena.",
-  "ch_m_wait": "Tutapiga tena baada ya dakika {minutes}."
+  "ch_m_wait": "Tutapiga tena baada ya dakika {minutes}.",
+  "ch_menu_suggest": "{n}. Pendekeza",
+  "ch_sg_sample": "Fanya maandishi yawe makubwa",
+  "ch_sg_saved": "Asante. Wazo lako limehifadhiwa.",
+  "ch_sg_write": "Andika wazo lako kwa maneno machache. LynkOmni italisoma."
  }
 }

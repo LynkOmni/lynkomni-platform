@@ -158,6 +158,22 @@
   "dc_x_wrong_fields": "Một số trường bị thiếu, sai hoặc không được biết ở đây. Hãy xem danh sách trường của quyền này.",
   "dc_x_wrong_method": "Tại địa chỉ này, GET đọc, POST tạo và PATCH sửa một bản ghi.",
   "dc_x_wrong_network": "Khóa không được phép từ mạng này. Hãy thêm địa chỉ vào khóa.",
-  "dc_yes": "Có"
+  "dc_yes": "Có",
+  "dc_c_mk_c_form": "Đã điền đủ",
+  "dc_c_mk_c_free": "Không hồ sơ nào khác có mẫu máy này",
+  "dc_c_mk_c_safe": "Không có gì trong đó mở, trả tiền hay là chương trình",
+  "dc_c_mk_c_samples": "Mỗi mẫu cho đúng trọng lượng",
+  "dc_c_mk_c_standard": "Tiêu chuẩn phù hợp với thiết bị",
+  "dc_c_mk_kind": "Loại thiết bị",
+  "dc_c_mk_standard": "Tiêu chuẩn mở được dùng",
+  "dc_c_mk_ways": "Cách kết nối",
+  "dc_c_rule_dev_devices": "Mô tả thiết bị bạn sản xuất hoặc bán, thử nó tại đây rồi gửi đi kiểm tra. Sau đó mọi doanh nghiệp dùng được mà không cần cài đặt.",
+  "dc_dev_1": "Thiết bị nhận thanh toán, mở cửa hoặc điều khiển nguồn điện không thể có hồ sơ.",
+  "dc_dev_2": "LynkOmni kiểm tra và ký từng hồ sơ. Sau mọi thay đổi, hồ sơ được thử và kiểm tra lại.",
+  "dc_g_devices": "Hồ sơ thiết bị",
+  "dc_g_website": "Trên trang web của riêng bạn",
+  "dc_own_1": "Thanh toán hoặc kiểm tra mã mở trong cửa sổ riêng của LynkOmni phía trên trang của bạn.",
+  "dc_own_2": "Phần theo dõi hiển thị ngay trên trang của bạn, theo giao diện của bạn. Máy chủ của bạn hỏi API và chuyển câu trả lời.",
+  "dc_own_3": "Cả hai đều không đặt cookie và không lưu giữ gì."
  }
 }

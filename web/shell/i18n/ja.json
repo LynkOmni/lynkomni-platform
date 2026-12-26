@@ -1593,6 +1593,9 @@
   "your_handle_business": "あなたのビジネスのハンドル",
   "your_handle_partner": "あなたのパートナーハンドル",
   "your_handle_shop": "あなたのショップのハンドル",
-  "your_handle_user": "あなたのユーザー名"
+  "your_handle_user": "あなたのユーザー名",
+  "sn_help": "共用画面には、名前の一部か本人が選んだ名前だけが表示され、氏名の全体は表示されません。",
+  "sn_initials": "頭文字のみ",
+  "sn_title": "共用画面の名前"
  }
 }

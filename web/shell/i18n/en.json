@@ -1593,6 +1593,9 @@
   "your_handle_business": "Your business handle",
   "your_handle_partner": "Your partner handle",
   "your_handle_shop": "Your shop handle",
-  "your_handle_user": "Your username"
+  "your_handle_user": "Your username",
+  "sn_help": "Shared screens show only a first name or the name the person chose, never a whole name.",
+  "sn_initials": "Initials only",
+  "sn_title": "Names on shared screens"
  }
 }

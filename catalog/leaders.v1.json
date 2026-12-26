@@ -4606,15 +4606,15 @@
     {
      "id": "visitor_preregistration",
      "leader": "Pre-registration with approvals, watchlists and NDAs signed at the kiosk",
-     "lynkomni": "Visitors sign in at the door; pre-registration with approval and an NDA signed through LynkFiles is not built yet",
-     "built": false,
+     "lynkomni": "Visitors are invited before the day with a manager's approval, sign in with their own code at the kiosk, sign the business's paper there, and names to check wait for a manager without a word why",
+     "built": true,
      "build_in": "13"
     },
     {
      "id": "occupancy_analytics",
      "leader": "Occupancy analytics from badges, Wi-Fi and sensors",
-     "lynkomni": "Not yet",
-     "built": false,
+     "lynkomni": "How full the place is now, a usual week hour by hour, the busiest time and hours over the business's own limit, counted from check-ins and visitors as totals only, never who was inside",
+     "built": true,
      "build_in": "13"
     }
    ],
@@ -9236,12 +9236,145 @@
    "name": "LynkDriver",
    "kind": "platform_service",
    "home_section": "14",
-   "leader": null,
-   "sources": [],
-   "gaps": [],
+   "leader": "Vasion Print, formerly PrinterLogic (owner, 23 December 2026), with QZ Tray for printing from the browser and Epson ePOS for receipt printers compared",
+   "sources": [
+    "https://vasion.com/print/",
+    "https://info.printerlogic.com/rs/338-HTA-134/images/FAQ_VA_Virtual_Appliance_Core_And_Bundle_Feature_Chart_EN.pdf",
+    "https://www.capterra.com/p/211077/Printerlogic/",
+    "https://qz.io/",
+    "https://github.com/qzind/tray/wiki/What-is-Raw-Printing"
+   ],
+   "gaps": [
+    {
+     "id": "one_place",
+     "leader": "Every printer of every site in one console, without print servers",
+     "lynkomni": "The same for every kind of hardware, with roles instead of names",
+     "built": true,
+     "where": "ts/src/driverfleet.ts LiveFleet, ts/src/hwlive.ts"
+    },
+    {
+     "id": "move_in",
+     "leader": "A tool that imports printers from print servers",
+     "lynkomni": "A list is checked row by row first; nothing joins while a row is wrong, and a second reading adds nothing",
+     "built": true,
+     "where": "ts/src/driverfleet.ts moveIn"
+    },
+    {
+     "id": "hold",
+     "leader": "Secure release: a paper waits until its owner is at the printer",
+     "lynkomni": "The same with the person's own PIN at any site, locked after 5 wrong tries; what was printed is kept nowhere",
+     "built": true,
+     "where": "ts/src/driverfleet.ts release"
+    },
+    {
+     "id": "quota",
+     "leader": "Print, copy and scan quotas",
+     "lynkomni": "Page limits for a team; somebody else says yes above them; a sale, a label, pay and health never stop. Copies and scans made at the machine itself are not counted",
+     "built": true,
+     "where": "ts/src/driverfleet.ts limit, say"
+    },
+    {
+     "id": "costs",
+     "leader": "Print reports and costs",
+     "lynkomni": "Costs to the last cent, one rounding a paper; small teams show no figures; paper saved is counted",
+     "built": true,
+     "where": "ts/src/driverfleet.ts report"
+    },
+    {
+     "id": "right_printer",
+     "leader": "Job routing",
+     "lynkomni": "The nearest that works, the least busy; a paper begun is never printed twice without somebody looking",
+     "built": true,
+     "where": "ts/src/driverfleet.ts best, away, looked"
+    },
+    {
+     "id": "only_allowed",
+     "leader": "Browser printing signed by a certificate",
+     "lynkomni": "Only LynkOmni and the apps an owner allowed may print; every refusal is written down",
+     "built": true,
+     "where": "ts/src/driverfleet.ts allow, print"
+    },
+    {
+     "id": "staged_updates",
+     "leader": "Automatic driver updates to groups",
+     "lynkomni": "Rings of 5, 25 and 100 percent; it stops at 5 percent bad answers and every device goes back by itself; never in the middle of a payment",
+     "built": true,
+     "where": "ts/src/driverfleet.ts FltUpdates"
+    },
+    {
+     "id": "weak_line",
+     "leader": "Printing goes on without the internet",
+     "lynkomni": "The same, and a pack goes on where it stopped, takes only what changed, or comes from the device beside it",
+     "built": true,
+     "where": "ts/src/driverfleet.ts FltPack, FltFetch"
+    },
+    {
+     "id": "copy_site",
+     "leader": "Settings by group",
+     "lynkomni": "A new site like another in one step, matched to what is found there",
+     "built": true,
+     "where": "ts/src/driverfleet.ts copySite, match"
+    },
+    {
+     "id": "all_makers",
+     "leader": "Works with the printers of every maker",
+     "lynkomni": "The same, and a maker describes a new model in an open format with a free self-test",
+     "built": true,
+     "where": "ts/src/makerkit.ts, services/maker_profiles.py"
+    },
+    {
+     "id": "health",
+     "leader": "Alerts from the printers themselves",
+     "lynkomni": "Warnings with their fix before something fails, for every kind of hardware",
+     "built": true,
+     "where": "ts/src/hwrules.ts hwWarnings"
+    },
+    {
+     "id": "many_kinds",
+     "leader": "Printers only, or printers, scales and serial devices from the browser",
+     "lynkomni": "45 kinds of hardware with a stand-in for each, by hand or by file when all fails",
+     "built": true,
+     "where": "catalog/drivers.v1.json"
+    },
+    {
+     "id": "installed_app",
+     "leader": "An installed program on Windows, Mac and Linux, and phone apps",
+     "lynkomni": "Not built yet: the rules above run on practice hardware until LynkDriver's own apps exist",
+     "built": false,
+     "build_in": "14"
+    },
+    {
+     "id": "staff_sign_in",
+     "leader": "Badges and the organisation's own sign-in at the printer",
+     "lynkomni": "The PIN is built; badges and the company's own directory come with the apps",
+     "built": false,
+     "build_in": "14"
+    }
+   ],
    "tasks_target": 20,
-   "johnny_tasks": [],
-   "status": "to_find"
+   "johnny_tasks": [
+    "DRV-01",
+    "DRV-02",
+    "DRV-03",
+    "DRV-04",
+    "DRV-05",
+    "DRV-06",
+    "DRV-07",
+    "DRV-08",
+    "DRV-09",
+    "DRV-10",
+    "DRV-11",
+    "DRV-12",
+    "DRV-13",
+    "DRV-14",
+    "DRV-15",
+    "DRV-16",
+    "DRV-17",
+    "DRV-18",
+    "DRV-19",
+    "DRV-20"
+   ],
+   "status": "building"
   },
   {
    "id": "id",

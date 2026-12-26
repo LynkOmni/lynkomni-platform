@@ -106,6 +106,7 @@
   "fk_votes": "Votes : {n}",
   "fk_what": "De quoi s'agit-il ?",
   "fk_wrong": "Quelque chose ne va pas ?",
-  "fk_wrong_note": "Une panne ouvre un dossier d'assistance, pour qu'elle ne se perde jamais parmi les idées. Un problème de sécurité va dans un signalement de sécurité."
+  "fk_wrong_note": "Une panne ouvre un dossier d'assistance, pour qu'elle ne se perde jamais parmi les idées. Un problème de sécurité va dans un signalement de sécurité.",
+  "fk_qr": "Une idée pour améliorer ceci ? Scannez avec votre téléphone."
  }
 }

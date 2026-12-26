@@ -114,6 +114,10 @@
   "ch_m_serious": "Afai e ogaoga, alu nei i le falemaʻi latalata pe valaʻau mo se fesoasoani.",
   "ch_m_taken": "{n} Ua uma ona ou inuina",
   "ch_m_try": "E leʻo saʻo. Toe taumafai faatasi.",
-  "ch_m_wait": "O le a toe vili atu i le {minutes} minute."
+  "ch_m_wait": "O le a toe vili atu i le {minutes} minute.",
+  "ch_menu_suggest": "{n}. Fautuaga",
+  "ch_sg_sample": "Faʻalapoʻa mataitusi",
+  "ch_sg_saved": "Faʻafetai. Ua teu lou manatu.",
+  "ch_sg_write": "Tusi lou manatu i ni nai upu. O le a faitau i ai LynkOmni."
  }
 }

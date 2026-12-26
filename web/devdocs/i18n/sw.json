@@ -158,6 +158,22 @@
   "dc_x_wrong_fields": "Baadhi ya sehemu hazipo, zina makosa au hazijulikani hapa. Angalia orodha ya sehemu za ruhusa hii.",
   "dc_x_wrong_method": "Kwenye anwani hii, GET husoma, POST hutengeneza na PATCH hubadilisha rekodi.",
   "dc_x_wrong_network": "Ufunguo hauruhusiwi kutoka mtandao huu. Ongeza anwani kwenye ufunguo.",
-  "dc_yes": "Ndiyo"
+  "dc_yes": "Ndiyo",
+  "dc_c_mk_c_form": "Kila kitu kimejazwa",
+  "dc_c_mk_c_free": "Hakuna wasifu mwingine wenye modeli hii",
+  "dc_c_mk_c_safe": "Hakuna kinachofungua, kulipa au kuwa programu",
+  "dc_c_mk_c_samples": "Kila mfano unatoa uzito halisi",
+  "dc_c_mk_c_standard": "Kiwango kinafaa kifaa",
+  "dc_c_mk_kind": "Aina ya kifaa",
+  "dc_c_mk_standard": "Kiwango huria kinachotumia",
+  "dc_c_mk_ways": "Kinavyounganishwa",
+  "dc_c_rule_dev_devices": "Eleza kifaa unachotengeneza au kuuza, kijaribu hapa, kisha ukitume kikaguliwe. Baadaye kila biashara inakitumia bila kukiweka.",
+  "dc_dev_1": "Kifaa kinachopokea malipo, kufungua milango au kudhibiti umeme hakiwezi kuwa na wasifu.",
+  "dc_dev_2": "LynkOmni huchunguza na kutia saini kila wasifu. Baada ya badiliko lolote, hujaribiwa na kuchunguzwa tena.",
+  "dc_g_devices": "Wasifu wa vifaa",
+  "dc_g_website": "Kwenye tovuti yako mwenyewe",
+  "dc_own_1": "Kulipa au kukagua msimbo hufunguka kwenye dirisha la LynkOmni juu ya ukurasa wako.",
+  "dc_own_2": "Kifuatiliaji huonekana kwenye ukurasa wako wenyewe, kwa mwonekano wako. Seva yako huiuliza API na kupitisha jibu.",
+  "dc_own_3": "Hakuna kati yake kinachoweka kuki au kuhifadhi chochote."
  }
 }

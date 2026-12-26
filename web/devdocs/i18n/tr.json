@@ -158,6 +158,22 @@
   "dc_x_wrong_fields": "Bazı alanlar eksik, yanlış ya da burada bilinmiyor. Bu iznin alan listesine bakın.",
   "dc_x_wrong_method": "Bu adreste GET okur, POST oluşturur, PATCH ise bir kaydı değiştirir.",
   "dc_x_wrong_network": "Anahtara bu ağdan izin yok. Adresi anahtara ekleyin.",
-  "dc_yes": "Evet"
+  "dc_yes": "Evet",
+  "dc_c_mk_c_form": "Her şey dolduruldu",
+  "dc_c_mk_c_free": "Başka profilde bu model yok",
+  "dc_c_mk_c_safe": "İçinde açan, ödeyen veya program olan bir şey yok",
+  "dc_c_mk_c_samples": "Her örnek doğru ağırlığı veriyor",
+  "dc_c_mk_c_standard": "Standart cihaza uyuyor",
+  "dc_c_mk_kind": "Cihaz türü",
+  "dc_c_mk_standard": "Kullandığı açık standart",
+  "dc_c_mk_ways": "Nasıl bağlanır",
+  "dc_c_rule_dev_devices": "Ürettiğiniz veya sattığınız bir cihazı tanımlayın, burada deneyin ve denetime gönderin. Sonra her işletme onu ayar yapmadan kullanır.",
+  "dc_dev_1": "Ödeme alan, kapı açan veya elektriği kontrol eden bir cihazın profili olamaz.",
+  "dc_dev_2": "LynkOmni her profili denetler ve imzalar. Her değişiklikten sonra profil yeniden test edilir ve denetlenir.",
+  "dc_g_devices": "Cihaz profilleri",
+  "dc_g_website": "Kendi web sitenizde",
+  "dc_own_1": "Ödeme veya kod denetimi, sayfanızın üzerinde LynkOmni'nin kendi penceresinde açılır.",
+  "dc_own_2": "Takip, doğrudan sayfanızda ve sizin görünümünüzle gösterilir. Sunucunuz API'ye sorar ve yanıtı iletir.",
+  "dc_own_3": "İkisi de çerez bırakmaz ve hiçbir şey saklamaz."
  }
 }

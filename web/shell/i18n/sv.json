@@ -1593,6 +1593,9 @@
   "your_handle_business": "Ditt företags identifierare",
   "your_handle_partner": "Din partneridentifierare",
   "your_handle_shop": "Din butiks identifierare",
-  "your_handle_user": "Ditt användarnamn"
+  "your_handle_user": "Ditt användarnamn",
+  "sn_help": "Delade skärmar visar bara förnamnet eller namnet som personen valt, aldrig ett helt namn.",
+  "sn_initials": "Bara initialer",
+  "sn_title": "Namn på delade skärmar"
  }
 }

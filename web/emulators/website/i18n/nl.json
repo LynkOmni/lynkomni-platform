@@ -1234,6 +1234,7 @@
   "ws_ck_coming": "Wat eraan komt, zodat het afgaat zonder internet",
   "ws_ck_notice_choices": "Hoeveel u mag bereiken, uw stille tijden en uw antwoorden Niet nu",
   "ws_ck_sound_files": "Geluiden die u voor uw meldingen hebt gekozen of opgenomen",
-  "ws_ck_sound_picks": "Welk geluid elke groep meldingen speelt"
+  "ws_ck_sound_picks": "Welk geluid elke groep meldingen speelt",
+  "ws_wo_model": "Model"
  }
 }

@@ -158,6 +158,22 @@
   "dc_x_wrong_fields": "Ezinye izinkambu azikho, zinephutha noma azaziwa lapha. Bheka uhlu lwezinkambu zale mvume.",
   "dc_x_wrong_method": "Kuleli kheli, i-GET iyafunda, i-POST iyakha, i-PATCH ishintsha irekhodi.",
   "dc_x_wrong_network": "Ukhiye awuvunyelwe kule nethiwekhi. Engeza ikheli kukhiye.",
-  "dc_yes": "Yebo"
+  "dc_yes": "Yebo",
+  "dc_c_mk_c_form": "Konke kugcwalisiwe",
+  "dc_c_mk_c_free": "Ayikho enye iphrofayela enale modeli",
+  "dc_c_mk_c_safe": "Akukho okuvulayo, okukhokhayo noma okuwuhlelo",
+  "dc_c_mk_c_samples": "Isampula ngayinye inikeza isisindo esifanele",
+  "dc_c_mk_c_standard": "Izinga liyayifanela idivayisi",
+  "dc_c_mk_kind": "Uhlobo lwedivayisi",
+  "dc_c_mk_standard": "Izinga elivulekile elisebenzisayo",
+  "dc_c_mk_ways": "Ixhuma kanjani",
+  "dc_c_rule_dev_devices": "Chaza idivayisi oyenzayo noma oyidayisayo, uyihlole lapha, bese uyithumela ukuze ibhekwe. Ngemva kwalokho wonke amabhizinisi ayisebenzisa ngaphandle kokuyilungisa.",
+  "dc_dev_1": "Idivayisi eyamukela izinkokhelo, evula iminyango noma elawula ugesi ayikwazi ukuba nephrofayela.",
+  "dc_dev_2": "I-LynkOmni ihlola futhi isayine iphrofayela ngayinye. Ngemva kwanoma yiluphi ushintsho, iyavivinywa futhi ihlolwe kabusha.",
+  "dc_g_devices": "Amaphrofayela wamadivayisi",
+  "dc_g_website": "Kuwebhusayithi yakho siqu",
+  "dc_own_1": "Ukukhokha noma ukuhlola ikhodi kuvuleka efasiteleni le-LynkOmni ngaphezu kwekhasi lakho.",
+  "dc_own_2": "Isilandeleli sivela ekhasini lakho uqobo, ngokubukeka kwakho. Iseva yakho ibuza i-API bese idlulisa impendulo.",
+  "dc_own_3": "Akukho kokubili okubeka ikhukhi noma okugcina noma yini."
  }
 }

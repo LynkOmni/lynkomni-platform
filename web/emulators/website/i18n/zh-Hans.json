@@ -1234,6 +1234,7 @@
   "ws_ck_coming": "即将到来的事项，以便无需联网也能响铃",
   "ws_ck_notice_choices": "哪些内容可以打扰您、您的安静时段，以及您选择“以后再说”的回答",
   "ws_ck_sound_files": "您为通知选择或录制的声音",
-  "ws_ck_sound_picks": "每组通知播放哪个声音"
+  "ws_ck_sound_picks": "每组通知播放哪个声音",
+  "ws_wo_model": "型号"
  }
 }

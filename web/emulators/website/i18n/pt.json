@@ -1234,6 +1234,7 @@
   "ws_ck_coming": "O que vem a seguir, para tocar sem internet",
   "ws_ck_notice_choices": "Quanto pode chegar até si, as suas horas de silêncio e o que respondeu com Agora não",
   "ws_ck_sound_files": "Os sons que escolheu ou gravou para as suas notificações",
-  "ws_ck_sound_picks": "Que som toca cada grupo de notificações"
+  "ws_ck_sound_picks": "Que som toca cada grupo de notificações",
+  "ws_wo_model": "Modelo"
  }
 }

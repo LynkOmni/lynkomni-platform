@@ -1234,6 +1234,7 @@
   "ws_ck_coming": "Što uskoro dolazi, da zvoni bez interneta",
   "ws_ck_notice_choices": "Koliko smije doći do vas, tiho vrijeme i vaši odgovori Ne sada",
   "ws_ck_sound_files": "Zvukovi koje ste odabrali ili snimili za svoje obavijesti",
-  "ws_ck_sound_picks": "Koji zvuk svira svaka skupina obavijesti"
+  "ws_ck_sound_picks": "Koji zvuk svira svaka skupina obavijesti",
+  "ws_wo_model": "Model"
  }
 }

@@ -114,6 +114,10 @@
   "ch_m_serious": "Jika serius, pergi sekarang ke klinik terdekat atau minta tolong.",
   "ch_m_taken": "{n} Saya sudah ambil",
   "ch_m_try": "Itu tidak betul. Cuba sekali lagi.",
-  "ch_m_wait": "Kami menelefon lagi dalam {minutes} minit."
+  "ch_m_wait": "Kami menelefon lagi dalam {minutes} minit.",
+  "ch_menu_suggest": "{n}. Cadangkan",
+  "ch_sg_sample": "Besarkan tulisan",
+  "ch_sg_saved": "Terima kasih. Idea anda telah disimpan.",
+  "ch_sg_write": "Tulis idea anda dalam beberapa perkataan. LynkOmni akan membacanya."
  }
 }

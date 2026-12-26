@@ -16,6 +16,7 @@ import { deviceCrumbs } from "./devicekit.js";
 import { outsideFrom } from "./noticedevice.js";
 import { nameEntries } from "./names.js";
 import { menuWhereIs } from "./menuorder.js";
+import { ideasQrHtml } from "./ideasqr.js";
 import { IdeasHost, ideasLinksHtml, ideasService, ideasSheetHtml, ideasTyped } from "./ideasview.js";
 
 export type DsPanel = "" | "search" | "help" | "account" | "sync" | "locale" | "bell" | "why" | "ideas" | "explain" | "article" | "learn";
@@ -111,7 +112,7 @@ export class DeviceShell {
       const where = this.q.trim() ? [{ id: "where", kind: "action" as const, title: t("mo_where_is", { thing: this.q.trim() }), act: `dsh:where:${this.q.trim()}`, icon: "product-assist" }] : [];
       body = SH.commandBar(this.q, [...where, ...SH.search([...this.h.entries(), { id: "pictures", kind: "setting", title: t("low_literacy"), act: "dsh:pictures" }, ...nameEntries(t, undefined, "dsh:close")], this.q)], t, icon);
     }
-    else if (p === "help") body = SH.helpPanel(this.h.screen().title, [...(this.ideasFor() ? [{ id: "learn", title: t("ln_title"), href: "/help/articles/learn-this-screen" }] : []), ...this.h.articles(this.h.screen().id)], t, icon, (this.h.knowledge ? this.askPart() : "") + this.ideasLinks());
+    else if (p === "help") body = SH.helpPanel(this.h.screen().title, [...(this.ideasFor() ? [{ id: "learn", title: t("ln_title"), href: "/help/articles/learn-this-screen" }] : []), ...this.h.articles(this.h.screen().id)], t, icon, (this.h.knowledge ? this.askPart() : "") + this.ideasLinks() + (this.ideasFor() ? ideasQrHtml(t) : ""));
     else if (p === "bell" && this.h.lines) body = bell(this.h.lines(), { filter: this.filter, lastOpened: this.lastOpened, areas: [] }, t, icon, this.h.clock);
     else if (p === "why" && this.h.lines) { const l = this.h.lines().find((x) => x.nid === this.whyNid); body = l ? whySheet(l, t, icon) : ""; }
     else if (p === "account") { const a = this.h.account(); body = a ? SH.accountMenu(a, t, icon) + this.picturesToggle() + this.ideasLinks() : ""; }

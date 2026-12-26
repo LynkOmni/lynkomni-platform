@@ -1593,6 +1593,9 @@
   "your_handle_business": "De handle van uw bedrijf",
   "your_handle_partner": "Uw partnerhandle",
   "your_handle_shop": "De handle van uw winkel",
-  "your_handle_user": "Uw gebruikersnaam"
+  "your_handle_user": "Uw gebruikersnaam",
+  "sn_help": "Gedeelde schermen tonen alleen een voornaam of de naam die de persoon koos, nooit een volledige naam.",
+  "sn_initials": "Alleen initialen",
+  "sn_title": "Namen op gedeelde schermen"
  }
 }

@@ -1234,6 +1234,7 @@
   "ws_ck_coming": "Co wkrótce nadejdzie, aby zadzwoniło bez internetu",
   "ws_ck_notice_choices": "Ile może do Ciebie docierać, ciche godziny i odpowiedzi Nie teraz",
   "ws_ck_sound_files": "Dźwięki wybrane lub nagrane do Twoich powiadomień",
-  "ws_ck_sound_picks": "Jaki dźwięk odtwarza każda grupa powiadomień"
+  "ws_ck_sound_picks": "Jaki dźwięk odtwarza każda grupa powiadomień",
+  "ws_wo_model": "Model"
  }
 }

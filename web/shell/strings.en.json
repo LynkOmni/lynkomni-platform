@@ -1586,5 +1586,8 @@
  "who_was": "Was called {name}",
  "who_from": "From",
  "emk_keep_how": "The customer scans this with LynkOmni. It works once, for one hour.",
- "emk_keep_wait": "This device is offline. The paper reaches the customer when it is back online."
+ "emk_keep_wait": "This device is offline. The paper reaches the customer when it is back online.",
+ "sn_title": "Names on shared screens",
+ "sn_help": "Shared screens show only a first name or the name the person chose, never a whole name.",
+ "sn_initials": "Initials only"
 }

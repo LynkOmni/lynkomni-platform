@@ -1593,6 +1593,9 @@
   "your_handle_business": "Das Handle Ihres Unternehmens",
   "your_handle_partner": "Ihr Partner-Handle",
   "your_handle_shop": "Das Handle Ihres Geschäfts",
-  "your_handle_user": "Ihr Benutzername"
+  "your_handle_user": "Ihr Benutzername",
+  "sn_help": "Gemeinsame Bildschirme zeigen nur den Vornamen oder den Namen, den die Person gewählt hat, nie einen ganzen Namen.",
+  "sn_initials": "Nur Initialen",
+  "sn_title": "Namen auf gemeinsamen Bildschirmen"
  }
 }

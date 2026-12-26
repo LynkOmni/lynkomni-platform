@@ -158,6 +158,22 @@
   "dc_x_wrong_fields": "Ibice bimwe birabura, birimo amakosa cyangwa ntibizwi hano. Reba urutonde rw’ibice by’uru ruhushya.",
   "dc_x_wrong_method": "Kuri iyi aderesi, GET irasoma, POST irema naho PATCH ihindura inyandiko.",
   "dc_x_wrong_network": "Urufunguzo ntirwemewe kuri uru rusobe. Ongera aderesi ku rufunguzo.",
-  "dc_yes": "Yego"
+  "dc_yes": "Yego",
+  "dc_c_mk_c_form": "Byose byujujwe",
+  "dc_c_mk_c_free": "Nta wundi mwirondoro ufite iyi moderi",
+  "dc_c_mk_c_safe": "Nta kintu gifungura, cyishyura cyangwa ari porogaramu",
+  "dc_c_mk_c_samples": "Buri rugero rutanga uburemere nyabwo",
+  "dc_c_mk_c_standard": "Ihame rikwiranye n'igikoresho",
+  "dc_c_mk_kind": "Ubwoko bw'igikoresho",
+  "dc_c_mk_standard": "Amahame afunguye gikoresha",
+  "dc_c_mk_ways": "Uko gihuzwa",
+  "dc_c_rule_dev_devices": "Sobanura igikoresho ukora cyangwa ugurisha, ukigerageze hano, hanyuma ucyohereze kigenzurwe. Nyuma buri bucuruzi bukoresha butagishyiraho amagenamiterere.",
+  "dc_dev_1": "Igikoresho cyakira ubwishyu, gifungura inzugi cyangwa gicana umuriro ntigishobora kugira umwirondoro.",
+  "dc_dev_2": "LynkOmni igenzura buri mwirondoro ikawusinya. Nyuma y'impinduka iyo ari yo yose, wongera kugeragezwa no kugenzurwa.",
+  "dc_g_devices": "Imyirondoro y'ibikoresho",
+  "dc_g_website": "Ku rubuga rwawe bwite",
+  "dc_own_1": "Kwishyura cyangwa kugenzura kode bifungukira mu idirishya bwite rya LynkOmni hejuru y'urupapuro rwawe.",
+  "dc_own_2": "Igikurikirana kigaragara ku rupapuro rwawe ubwarwo, mu isura yawe. Seriveri yawe ibaza API ikohereza igisubizo.",
+  "dc_own_3": "Nta na kimwe gishyiraho kuki cyangwa ngo kibike ikintu."
  }
 }

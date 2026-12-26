@@ -158,6 +158,22 @@
   "dc_x_wrong_fields": "有些欄位缺少、錯誤或在這裡不被識別。請查看此權限的欄位清單。",
   "dc_x_wrong_method": "在此地址，GET 用於讀取，POST 用於新建，PATCH 用於修改記錄。",
   "dc_x_wrong_network": "不允許從此網路使用該金鑰。請把地址新增到金鑰。",
-  "dc_yes": "是"
+  "dc_yes": "是",
+  "dc_c_mk_c_form": "已全部填寫",
+  "dc_c_mk_c_free": "沒有其他設定檔使用此型號",
+  "dc_c_mk_c_safe": "其中沒有會開啟、付款或執行程式的內容",
+  "dc_c_mk_c_samples": "每個樣本都得出正確重量",
+  "dc_c_mk_c_standard": "標準適合該裝置",
+  "dc_c_mk_kind": "裝置類型",
+  "dc_c_mk_standard": "所用的開放標準",
+  "dc_c_mk_ways": "連接方式",
+  "dc_c_rule_dev_devices": "描述您製造或銷售的裝置，在此測試，然後送出審核。之後每家商戶無需設定即可使用。",
+  "dc_dev_1": "收取付款、開門或控制電源的裝置不能有設定檔。",
+  "dc_dev_2": "LynkOmni 會檢查並簽署每個設定檔。任何變更之後，都要重新測試和檢查。",
+  "dc_g_devices": "裝置設定檔",
+  "dc_g_website": "在您自己的網站上",
+  "dc_own_1": "付款或查驗代碼會在您的頁面上方以 LynkOmni 自己的視窗開啟。",
+  "dc_own_2": "追蹤器直接顯示在您的頁面上，採用您自己的外觀。您的伺服器詢問 API 並轉交答案。",
+  "dc_own_3": "兩者都不設置 Cookie，也不保存任何內容。"
  }
 }

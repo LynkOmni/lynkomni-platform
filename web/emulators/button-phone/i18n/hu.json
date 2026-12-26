@@ -114,6 +114,10 @@
   "ch_m_serious": "Ha komoly a baj, menjen most a legközelebbi klinikára, vagy hívjon segítséget.",
   "ch_m_taken": "{n} Bevettem",
   "ch_m_try": "Ez nem helyes. Próbálja meg még egyszer.",
-  "ch_m_wait": "{minutes} perc múlva újra hívjuk."
+  "ch_m_wait": "{minutes} perc múlva újra hívjuk.",
+  "ch_menu_suggest": "{n}. Javaslat",
+  "ch_sg_sample": "Nagyobb betűket kérek",
+  "ch_sg_saved": "Köszönjük. Az ötletét elmentettük.",
+  "ch_sg_write": "Írja le az ötletét néhány szóban. A LynkOmni elolvassa."
  }
 }

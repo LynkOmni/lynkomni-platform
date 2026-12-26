@@ -12,10 +12,11 @@ action carries duress so the cloud raises the silent alert; owner rule 2026-11-2
 import re
 
 USSD_MAX = 182
-MENU = ("sell", "today", "stock", "help", "sos")      # a new line goes at the end: a number never changes its meaning
-SCREENS = ("menu", "product", "qty", "pin", "done", "today", "stock", "help", "sos", "sos_sent", "bye")
+MENU = ("sell", "today", "stock", "help", "suggest", "sos")   # suggest: an idea for LynkOmni in a few words (FEEDBACK UPDATE 115.2)
+IDEA_MIN, IDEA_MAX = 3, 160      # a new line goes at the end: a number never changes its meaning
+SCREENS = ("menu", "product", "qty", "pin", "done", "today", "stock", "help", "suggest", "suggested", "sos", "sos_sent", "bye")
 MAIN_MENU = "00"                                    # NAVIGATION UPDATE 102.3: 00 goes to the Main menu from every menu, 0 stays Back
-SUB_MENUS = ("product", "today", "stock", "help", "sos") # the menus that have a Back line; typing screens (quantity, PIN) never take 00
+SUB_MENUS = ("product", "today", "stock", "help", "suggest", "sos") # the menus that have a Back line; typing screens (quantity, PIN) never take 00
 SOS_WORD = "sos"                                      # LynkSentry (catalog/protection.v1.json sos): the same word everywhere, typed or said, from any page
 VOICE_BACK = "back"                                  # the voice gateway's word for back (its recogniser gives the meaning, not the language)
 # MENU ORDER (owner 2026-12-18, catalog/navigation.v1.json menu_order basic_phone): a numbered menu keeps its numbers in every
@@ -89,6 +90,10 @@ def page(state, ctx):
         return [("ch_sos", {}), ("ch_sos_yes", {"n": 1}), ("ch_back", {"n": 0}), ("ch_main_menu", {"n": MAIN_MENU})]
     if s == "sos_sent":
         return [("ch_sos_sent", {})]
+    if s == "suggest":
+        return [("ch_sg_write", {}), ("ch_back", {"n": 0}), ("ch_main_menu", {"n": MAIN_MENU})]
+    if s == "suggested":
+        return [("ch_sg_saved", {})]
     return [("ch_bye", {})]
 
 
@@ -104,7 +109,7 @@ def step(state, text, ctx):
     if scr == "menu":
         if t == "0": s["screen"] = "bye"; return s, True, None
         if t.isdigit() and 1 <= int(t) <= len(MENU):
-            s["screen"] = {"sell": "product", "today": "today", "stock": "stock", "help": "help", "sos": "sos"}[MENU[int(t) - 1]]
+            s["screen"] = {"sell": "product", "today": "today", "stock": "stock", "help": "help", "suggest": "suggest", "sos": "sos"}[MENU[int(t) - 1]]
         return s, False, None
     if scr in ("product", "stock") and t == MORE and _window(s, ctx["products"])[1]:
         s["off"] = s.get("off", 0) + PER_PAGE
@@ -133,14 +138,25 @@ def step(state, text, ctx):
             s["screen"] = "sos_sent"
             return s, True, {"sos": True}
         return (start(), False, None) if t == "0" else (s, False, None)
+    if scr == "suggest":
+        if t == "0": return start(), False, None
+        i = idea(t)
+        if i: s["screen"] = "suggested"; return s, True, {"suggest": i}
+        return s, False, None                                    # a digit or an empty line is not an idea: the page asks again
     if scr in ("today", "stock", "help"):
         return (start(), False, None) if t == "0" else (s, False, None)
     return s, True, None
 
 
+def idea(text):
+    """The words of an idea as sent, at most IDEA_MAX characters, or None: it needs at least IDEA_MIN letters."""
+    t = re.sub(r"\s+", " ", (text or "").strip())[:IDEA_MAX].strip()
+    return t if sum(c.isalpha() for c in t) >= IDEA_MIN else None
+
+
 def parse_sms(text):
     """A text-message command, the same numbers as the menu so it works in every language: "1 <product> <quantity> <PIN>" sells,
-    "2" today's sales, "3" stock, "4" help, "5" asks whether to send an SOS and "5 1" sends it, like the word SOS. None when the message is not a command."""
+    "2" today's sales, "3" stock, "4" help, "5 <words>" an idea. None when the message is not a command."""
     if asks_sos(text):
         return {"command": "sos_sent"}
     parts = re.split(r"\s+", (text or "").strip())
@@ -153,6 +169,9 @@ def parse_sms(text):
         return {"command": "sell", "product": int(parts[1]) - 1, "qty_milli": int(parts[2]) * 1000, "pin": parts[3]}
     if what == "sos" and parts[1:] == ["1"]:
         return {"command": "sos_sent"}
+    if what == "suggest":
+        i = idea(" ".join(parts[1:]))
+        return {"command": "suggest", "text": i} if i else {"command": "suggest"}
     return {"command": what}
 
 

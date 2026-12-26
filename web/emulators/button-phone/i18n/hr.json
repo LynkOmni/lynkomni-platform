@@ -114,6 +114,10 @@
   "ch_m_serious": "Ako je ozbiljno, odmah idite u najbližu kliniku ili pozovite pomoć.",
   "ch_m_taken": "{n} Lijek je uzet",
   "ch_m_try": "To nije točno. Pokušajte još jednom.",
-  "ch_m_wait": "Zovemo ponovno za {minutes} minuta."
+  "ch_m_wait": "Zovemo ponovno za {minutes} minuta.",
+  "ch_menu_suggest": "{n}. Predloži",
+  "ch_sg_sample": "Povećati tekst",
+  "ch_sg_saved": "Hvala. Vaša je ideja spremljena.",
+  "ch_sg_write": "Napišite svoju ideju u nekoliko riječi. LynkOmni će je pročitati."
  }
 }

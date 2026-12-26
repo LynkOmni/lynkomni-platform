@@ -1234,6 +1234,7 @@
   "ws_ck_coming": "Ce urmează în curând, ca să sune fără internet",
   "ws_ck_notice_choices": "Cât poate ajunge la dvs., orele de liniște și răspunsurile Nu acum",
   "ws_ck_sound_files": "Sunetele alese sau înregistrate pentru notificările dumneavoastră",
-  "ws_ck_sound_picks": "Ce sunet redă fiecare grup de notificări"
+  "ws_ck_sound_picks": "Ce sunet redă fiecare grup de notificări",
+  "ws_wo_model": "Model"
  }
 }

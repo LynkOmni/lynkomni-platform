@@ -1,0 +1,32 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "id",
+ "native": "Bahasa Indonesia",
+ "source_sha256": "c06df804cdb6a4348794356f534ac3ad80984af7fa3a82ca7d8bfeaf335b5360",
+ "texts": {
+  "rh_another": "Periksa yang lain",
+  "rh_box": "Apa yang ingin Anda periksa?",
+  "rh_code_mistyped": "Ada kesalahan pada kode ini. Ketik lagi seperti yang tercetak.",
+  "rh_code_written_right": "Kode ditulis dengan benar. Pencariannya segera dibuka.",
+  "rh_email_look_alike": "Alamat ini meniru LynkOmni. Jangan dibalas.",
+  "rh_email_ours": "LynkOmni memakai alamat ini, tetapi pengirim bisa dipalsukan. Cari kata rahasia Anda di dalam email.",
+  "rh_email_outside": "LynkOmni tidak menulis dari alamat ini.",
+  "rh_go": "Periksa",
+  "rh_how": "Dekatkan kode ke pembaca, atau ketik yang ingin Anda periksa.",
+  "rh_link_look_alike": "Alamat ini meniru LynkOmni. Jangan dibuka dan jangan mengetik apa pun di sana.",
+  "rh_link_ours": "Alamat ini milik LynkOmni.",
+  "rh_link_outside": "Alamat ini bukan milik LynkOmni. Buka hanya jika Anda percaya pengirimnya.",
+  "rh_link_unsafe": "Ini bukan alamat web yang aman. Jangan dibuka.",
+  "rh_none": "Tidak ada tautan, alamat email, atau kode di teks ini.",
+  "rh_none_how": "Periksa dan ketik lagi, atau tanya petugas.",
+  "rh_private": "Tidak ada yang Anda periksa di sini yang disimpan.",
+  "rh_r_not_passed": "Tidak lulus",
+  "rh_r_passed": "Lulus",
+  "rh_r_please_check": "Perlu dilihat",
+  "rh_r_waiting": "Menunggu",
+  "rh_sub": "Tautan, email, atau kode LynkOmni",
+  "rh_title": "Apakah Ini Asli?"
+ }
+}

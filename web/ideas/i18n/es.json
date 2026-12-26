@@ -106,6 +106,7 @@
   "fk_votes": "Votos: {n}",
   "fk_what": "¿De qué se trata?",
   "fk_wrong": "¿Algo va mal?",
-  "fk_wrong_note": "Una avería abre un caso de soporte, para que nunca se pierda entre las ideas. Un asunto de seguridad va a un informe de seguridad."
+  "fk_wrong_note": "Una avería abre un caso de soporte, para que nunca se pierda entre las ideas. Un asunto de seguridad va a un informe de seguridad.",
+  "fk_qr": "¿Una idea para mejorar esto? Escanee con su teléfono."
  }
 }

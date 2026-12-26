@@ -1,0 +1,33 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "tr",
+ "native": "Türkçe",
+ "source_sha256": "9dce20d401f1d37d104e626c994a5baef250a9d62bc14ef33fb47687111012af",
+ "texts": {
+  "oc_busiest": "En kalabalık zaman",
+  "oc_e_how": "Bir tam sayı yazın veya kutuyu boş bırakın.",
+  "oc_e_room": "Bu, 1 ile {n} arasında bir tam sayı değil.",
+  "oc_enough": "10 günün 9'undaki en yüksek sayı",
+  "oc_few": "Henüz yeterli gün yok. Bu sayfa giriş kayıtlarından ve kayıtlı ziyaretçilerden kendiliğinden dolar.",
+  "oc_hour": "Saat",
+  "oc_l_busy": "Kalabalık",
+  "oc_l_full": "Dolu",
+  "oc_l_nearly": "Neredeyse dolu",
+  "oc_l_over": "Sınırın üzerinde",
+  "oc_l_quiet": "Sakin",
+  "oc_now": "Şu anda içeride",
+  "oc_of": "{n} / {most}",
+  "oc_open": "Çıkışını kaydetmeyen kişi en çok {h} saat sayılır.",
+  "oc_over_hours": "Sınırın üzerindeki saatler",
+  "oc_room": "Aynı anda izin verilen en çok kişi",
+  "oc_room_help": "Sınır yoksa boş bırakın. Kapı kimseyi durdurmaz; yalnızca burada bir uyarı görürsünüz.",
+  "oc_sample": "Sayfayı denemek için örnek rakamlar. Hizmeti kullandığınızda kendi kayıtlarınız burada görünür.",
+  "oc_title": "Mekânın doluluğu",
+  "oc_top": "Şimdiye kadarki en yüksek sayı",
+  "oc_total": "Burada yalnızca toplamlar saklanır, içeride kimin olduğu asla saklanmaz.",
+  "oc_week": "Alışılmış bir hafta",
+  "oc_week_help": "Son {n} haftada her saatin en kalabalık anındaki alışılmış kişi sayısı. Böyle {d} gün olana kadar saat boş kalır."
+ }
+}

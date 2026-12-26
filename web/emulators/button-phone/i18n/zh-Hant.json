@@ -114,6 +114,10 @@
   "ch_m_serious": "如果情況嚴重,請立即前往最近的診所或呼救。",
   "ch_m_taken": "{n} 我已經用了",
   "ch_m_try": "不對。請再試一次。",
-  "ch_m_wait": "我們 {minutes} 分鐘後再打。"
+  "ch_m_wait": "我們 {minutes} 分鐘後再打。",
+  "ch_menu_suggest": "{n}. 建議",
+  "ch_sg_sample": "把文字放大",
+  "ch_sg_saved": "謝謝。您的想法已儲存。",
+  "ch_sg_write": "請用幾個字寫下您的想法。LynkOmni 會閱讀。"
  }
 }

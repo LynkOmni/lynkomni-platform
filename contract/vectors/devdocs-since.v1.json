@@ -913,7 +913,23 @@
   "field:chat:notices.write:about": "2026-12-25",
   "field:chat:notices.write:kind": "2026-12-25",
   "field:chat:notices.write:person": "2026-12-25",
-  "permission:chat:notices.write": "2026-12-25"
+  "permission:chat:notices.write": "2026-12-25",
+  "api:devices": "2026-12-25",
+  "field:devices:connections.read:device": "2026-12-25",
+  "field:devices:connections.read:id": "2026-12-25",
+  "field:devices:connections.read:screen": "2026-12-25",
+  "field:devices:connections.read:state": "2026-12-25",
+  "field:devices:connections.write:device": "2026-12-25",
+  "field:devices:connections.write:screen": "2026-12-25",
+  "field:devices:devices.read:id": "2026-12-25",
+  "field:devices:devices.read:kind": "2026-12-25",
+  "field:devices:devices.read:online": "2026-12-25",
+  "field:devices:devices.read:waiting_records": "2026-12-25",
+  "notice:EmulatorConnected": "2026-12-25",
+  "notice:EmulatorDisconnected": "2026-12-25",
+  "permission:devices:connections.read": "2026-12-25",
+  "permission:devices:connections.write": "2026-12-25",
+  "permission:devices:devices.read": "2026-12-25"
  },
  "announced": {}
 }

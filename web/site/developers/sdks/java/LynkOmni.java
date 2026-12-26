@@ -95,6 +95,8 @@ public final class LynkOmni {
   public final StorefrontApi storefront = new StorefrontApi();
   public final class TranslationApi { public final Records texts = new Records("translation", "texts", "m"); }
   public final TranslationApi translation = new TranslationApi();
+  public final class DevicesApi { public final Records devices = new Records("devices", "devices", "lg"); public final Records connections = new Records("devices", "connections", "lgmc"); }
+  public final DevicesApi devices = new DevicesApi();
   public final class IdentityApi { public final Records identity = new Records("identity", "identity", "lgmc"); }
   public final IdentityApi identity = new IdentityApi();
   public final class UsernamesApi { public final Records shops = new Records("usernames", "shops", "lg"); }

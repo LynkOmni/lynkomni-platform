@@ -107,5 +107,9 @@
  "ch_m_serious": "If it is serious, go to the nearest clinic now or call for help.",
  "ch_m_person": "A person from {place} will call you.",
  "ch_m_wait": "We call again in {minutes} minutes.",
- "ch_m_missed": "It is written down. Never take two at once to catch up."
+ "ch_m_missed": "It is written down. Never take two at once to catch up.",
+ "ch_menu_suggest": "{n}. Suggest",
+ "ch_sg_write": "Write your idea in a few words. LynkOmni reads it.",
+ "ch_sg_saved": "Thank you. Your idea is saved.",
+ "ch_sg_sample": "Make the text bigger"
 }

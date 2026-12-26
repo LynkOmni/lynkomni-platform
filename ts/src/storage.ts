@@ -92,6 +92,16 @@ export function keptKeys(prefix: string): string[] {
 
 /** Is the value really in the device's store (true), or only in this visit (false)? */
 export const inStore = (key: string): boolean => { try { return stLocal()?.getItem(key) === keptValue(key); } catch { return false; } };
+/** A visit on a shared screen ends (ts/src/visitend.ts): everything the device kept that is not its own goes, drafts included. Values that
+ *  were only in memory go too. Returns how many values were removed. */
+export function forgetVisit(own: readonly string[]): number {
+  const s = stLocal(), theirs = (k: string): boolean => !own.includes(storageItemFor("local_storage", k)?.id ?? ""), known = (k: string): boolean => storageItemFor("local_storage", k) !== null; let n = 0;
+  for (const k of [...stMemory.keys()]) if (theirs(k)) { if (stMemory.get(k) !== null) n++; stMemory.delete(k); stPending.delete(k); }
+  try {
+    if (s) { const keys: string[] = []; for (let i = 0; i < s.length; i++) { const k = s.key(i); if (k && known(k) && theirs(k)) keys.push(k); } for (const k of keys) { s.removeItem(k); n++; } }
+  } catch { /* blocked store: nothing kept there */ }
+  return n;
+}
 /** The free space this device still offers the page, in whole megabytes, when the browser says (light mode, ts/src/lite.ts). */
 export async function freeSpace(): Promise<number | undefined> {
   try { const e = await navigator.storage.estimate(); return e.quota === undefined ? undefined : Math.floor((e.quota - (e.usage ?? 0)) / 1048576); } catch { return undefined; }

@@ -106,6 +106,7 @@
   "fk_votes": "Mga boto: {n}",
   "fk_what": "Tungkol saan ito?",
   "fk_wrong": "May mali ba?",
-  "fk_wrong_note": "Ang sira ay nagbubukas ng support case, para hindi ito mawala sa mga ideya. Ang usaping pangkaligtasan ay napupunta sa ulat pangkaligtasan."
+  "fk_wrong_note": "Ang sira ay nagbubukas ng support case, para hindi ito mawala sa mga ideya. Ang usaping pangkaligtasan ay napupunta sa ulat pangkaligtasan.",
+  "fk_qr": "May ideya para mapahusay ito? I-scan gamit ang inyong telepono."
  }
 }

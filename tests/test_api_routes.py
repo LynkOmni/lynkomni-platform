@@ -13,6 +13,7 @@ class Base(unittest.TestCase):
     biz = "m1"
     def setUp(self):
         self.p = Platform(); self.d = self.p.developers; self.d.gate = lambda *a: None; self.p.account.ways.step_up_valid = lambda *a, **k: True
+        from types import SimpleNamespace; self.p.panel.cloud = SimpleNamespace(event=lambda *x, **k: None)                       # these businesses have short names; the panel's own tests check its events against the contract
         for m in (self.biz, "m2"):
             self.p.register(m, "RW")
             for fam in ("lynkinv", "lynkacc", "lynkcrm", "lynkstat", "lynkfiles", "lynkhr", "lynkproject", "lynkpos", "lynkstock", "lynkqueue", "lynkattend", "lynksurvey", "lynkvote", "lynkops"): self.p.billing.set_plan(m, fam, "max")
@@ -42,6 +43,7 @@ class Base(unittest.TestCase):
         db = p.c.store.db; new = lambda t, **v: db.execute(f"insert into {t}({','.join(v)}) values({','.join('?' * len(v))})", tuple(v.values()))
         new("at_records", record_id="c1", merchant=m, member=w, place=at, in_at=T - 7200.5, out_at=T - 1800.5, minutes=90, flags='["odd_time"]', history="[]", means="pin"); new("at_visitors", visitor_id="v1", merchant=m, place=at, host=w, state="inside", in_at=T + 0.5)
         p.queue.add_manager(m, "boss"); q = p.queue.add_place(m, "boss", country="RW", tz="UTC", now=T); new("qu_tickets", ticket_id="t1", merchant=m, place=q, section="GEN", first_section="GEN", code="7K2M9Q", state="left", issued=T, calls=0)
+        self.ok("devices:connections.write", "POST", body={"device": p.panel.add_device(m, None, f"{NAMES[0]}'s till", "LynkTab", now=T), "screen": "pos.terminal"})
         s = p.survey; s.add_role(m, "boss", "owner"); sv = s.create(m, "boss", "satisfaction", [{"id": "visit", "type": "rating", "text": "How was your visit?"}, {"id": "why", "type": "short", "text": "Why?"}], place=s.add_place(m, "boss", now=T), now=T); s.set_state(m, sv, "boss", "open", now=T)
         [s.answer(sv, "smartphone", [{"q": "visit", "number": r}, {"q": "why", "text": f"Because {NAMES[0]}"}], seconds=30, now=T + 60 * n) for n, r in enumerate((5, 4, 5, 3, 5))]
         x = p.exchange_office; x.add_payee(m, "a", NAMES[0], "IBAN 1"); y = x.quote(m, "USD", "EUR", 100_00, practice=True); x.place(m, y["quote_id"], "owner"); p.stats.schedule_export(m, "week", "csv", "2027-02-01", "own")
@@ -84,6 +86,15 @@ class Answers(Base):
             if not b["next"]: break
             after = f"?after={b['next']}"
         self.assertEqual((n, total), ([50, 50, 20], 7140))                        # 0 + 1 + ... + 119 = 119 x 120 / 2
+    def test_a_companys_device_management_connects_and_disconnects(self):
+        x = self.p.panel; a, b = (x.add_device(self.biz, None, n, "LynkTab", now=T) for n in ("Ama's till", "Spare")); other = x.add_device("m2", None, "Theirs", "LynkTab", now=T); W = "devices:connections.write"
+        d = self.ok("devices:devices.read")["records"]; self.assertEqual([r["id"] for r in d], [a, b]); self.assertNotIn("Ama", str(d))                                  # never a name, never another business's device
+        c = self.ok(W, "POST", body={"device": a, "screen": "pos.terminal"}); self.assertEqual((c["device"], c["state"]), (a, "connected")); self.assertEqual(self.ask(W, "POST", body={"device": other, "screen": "pos.terminal"})[0], 404); self.assertIn("screen", str(self.ask(W, "POST", body={"device": a, "screen": "moon"})[1]))
+        off = self.ok(W, "PATCH", "/" + c["id"], {"state": "disconnected"}); self.assertIn(off["state"], ("disconnected", "disconnect_sent")); self.assertEqual(self.ok("devices:connections.read")["records"], [off]); self.assertEqual(self.ask(W, "PATCH", "/nothing", {"state": "disconnected"})[0], 404)
+        x.mark_lost(self.biz, b, "boss") if x._role(self.biz, "boss") else x.db.execute("update em_devices set lost=1 where device_id=?", (b,)); self.assertEqual(self.ask(W, "POST", body={"device": b, "screen": "pos.terminal"})[0], 404)
+        self.p.billing.set_plan(self.biz, "lynkpos", "free"); more = [x.add_device(self.biz, None, str(i), "LynkTab", now=T) for i in range(3)]; got = [self.ask(W, "POST", body={"device": i, "screen": "pos.terminal"}) for i in more]
+        self.assertIn(422, [g[0] for g in got]); self.assertEqual(x._extra(self.biz, "lynkpos"), 0)                                                                        # a full plan refuses; an app never buys a place
+
     def test_a_ticket_from_another_system_waits_for_its_number(self):
         q = self.p.queue; q.add_manager("m1", "boss"); at = q.add_place("m1", "boss", country="RW", tz="UTC", now=T); q.set_hours("m1", at, "GEN", "boss", 0, 1440, 0, now=T); b = {"place": at, "section": "GEN", "contact": NAMES[1]}
         r = self.ok("queue:tickets.write", "POST", body=b); self.assertEqual((r["state"], r["number"]), ("asked", "")); self.assertEqual(self.ok("queue:tickets.read")["records"], [r]); self.assertNotIn(NAMES[1], json.dumps(r))

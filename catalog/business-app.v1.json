@@ -605,7 +605,10 @@
     "visitor_list",
     "sign_in_visitor",
     "ask_manager",
-    "fire_list"
+    "fire_list",
+    "visits_expected",
+    "visits_paper",
+    "visits_check"
    ],
    "path": "/attendance/visitors"
   },
@@ -666,6 +669,9 @@
    "id": "attendance_reports",
    "blueprint": "63 (NEW UPDATE 4, LynkAttend in full; build section 3B)",
    "items": [
+    "occupancy_now",
+    "occupancy_week",
+    "occupancy_room",
     "hours_report",
     "manager_history",
     "billing_count"
@@ -783,7 +789,9 @@
    "blueprint": "63 (NEW UPDATE 4, LynkQueue in full; build section 3B)",
    "items": [
     "calling_screen",
+    "arrivals_board",
     "counter_displays",
+    "screen_plan",
     "screen_show"
    ],
    "path": "/queue/screen"
@@ -1458,6 +1466,7 @@
     "dev_try",
     "dev_agents",
     "dev_rules",
+    "dev_devices",
     "dev_file",
     "dev_signin",
     "dev_places",

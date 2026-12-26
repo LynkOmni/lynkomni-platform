@@ -106,6 +106,7 @@
   "fk_votes": "Voti: {n}",
   "fk_what": "Di cosa si tratta?",
   "fk_wrong": "Qualcosa non va?",
-  "fk_wrong_note": "Un guasto apre una richiesta di assistenza, così non si perde mai tra le idee. Una questione di sicurezza va in una segnalazione di sicurezza."
+  "fk_wrong_note": "Un guasto apre una richiesta di assistenza, così non si perde mai tra le idee. Una questione di sicurezza va in una segnalazione di sicurezza.",
+  "fk_qr": "Un'idea per migliorare? Scansioni con il Suo telefono."
  }
 }

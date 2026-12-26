@@ -114,6 +114,10 @@
   "ch_m_serious": "Idan yana da tsanani, je asibiti mafi kusa yanzu ko ka nemi taimako.",
   "ch_m_taken": "{n} Na sha",
   "ch_m_try": "Ba daidai ba ne. Sake gwadawa sau ɗaya.",
-  "ch_m_wait": "Za mu sake kira bayan minti {minutes}."
+  "ch_m_wait": "Za mu sake kira bayan minti {minutes}.",
+  "ch_menu_suggest": "{n}. Shawara",
+  "ch_sg_sample": "Ƙara girman rubutu",
+  "ch_sg_saved": "Na gode. An adana ra'ayinka.",
+  "ch_sg_write": "Rubuta ra'ayinka cikin 'yan kalmomi. LynkOmni zai karanta."
  }
 }

@@ -1593,6 +1593,9 @@
   "your_handle_business": "የንግድዎ መለያ ስም",
   "your_handle_partner": "የአጋርነት መለያ ስምዎ",
   "your_handle_shop": "የሱቅዎ መለያ ስም",
-  "your_handle_user": "የእርስዎ የተጠቃሚ ስም"
+  "your_handle_user": "የእርስዎ የተጠቃሚ ስም",
+  "sn_help": "የጋራ ማያ ገጾች የመጀመሪያ ስምን ወይም ሰውየው የመረጠውን ስም ብቻ ያሳያሉ፣ ሙሉ ስምን በፍጹም አያሳዩም።",
+  "sn_initials": "የመጀመሪያ ፊደላት ብቻ",
+  "sn_title": "በጋራ ማያ ገጾች ላይ ያሉ ስሞች"
  }
 }

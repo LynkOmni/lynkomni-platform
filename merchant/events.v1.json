@@ -1519,6 +1519,49 @@
     "kind"
    ],
    "note": "A person of the place closed a task with a note; the note is never in the event."
+  },
+  "VisitPlanned": {
+   "written_by": "cloud",
+   "payload": [
+    "visit_id",
+    "state",
+    "host_id"
+   ],
+   "note": "A visitor was invited, approved, refused or cancelled before the day. Never the visitor's name, code or signature."
+  },
+  "VisitorPaperSigned": {
+   "written_by": "cloud",
+   "payload": [
+    "visit_id",
+    "mark"
+   ],
+   "note": "A visitor signed the business's paper at the kiosk: its fingerprint, never who signed."
+  },
+  "PlaceHelperAsked": {
+   "written_by": "device",
+   "payload": [
+    "device_id",
+    "outcome",
+    "reason"
+   ],
+   "note": "Somebody asked the helper on a shared screen: answered, asked which, or sent to the staff, and why. Never what was asked."
+  },
+  "ScreenPlanSet": {
+   "written_by": "cloud",
+   "payload": [
+    "device_id",
+    "plan",
+    "by"
+   ],
+   "note": "The owner or a manager decided what a fixed screen shows, which way it is held and when it rests (catalog/shared-screens.v1.json plan). The device keeps it."
+  },
+  "PlaceTrackerLooked": {
+   "written_by": "device",
+   "payload": [
+    "device_id",
+    "outcome"
+   ],
+   "note": "Somebody looked up a number on a shared screen: found, none, on their own phone, or offline. Never the number."
   }
  }
 }

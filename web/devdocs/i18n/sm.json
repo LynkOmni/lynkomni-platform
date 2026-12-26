@@ -158,6 +158,22 @@
   "dc_x_wrong_fields": "O nisi avanoa o loo misi, sesē, pe lē o iloa iinei. Vaʻai i le lisi o avanoa o lenei faʻatagaga.",
   "dc_x_wrong_method": "I lenei tuatusi, e faitau le GET, e fai le POST, ma e sui e le PATCH se faamaumauga.",
   "dc_x_wrong_network": "E lē faʻatagaina le ki mai lenei fesoʻotaʻiga. Faʻaopoopo le tuatusi i le ki.",
-  "dc_yes": "Ioe"
+  "dc_yes": "Ioe",
+  "dc_c_mk_c_form": "Ua faʻatumu mea uma",
+  "dc_c_mk_c_free": "E leai se isi faʻamatalaga e iai lenei ituaiga",
+  "dc_c_mk_c_safe": "E leai se mea e tatala, totogi pe avea ma polokalama",
+  "dc_c_mk_c_samples": "E saʻo le mamafa i faʻataʻitaʻiga uma",
+  "dc_c_mk_c_standard": "E fetaui le tulaga ma le masini",
+  "dc_c_mk_kind": "Ituaiga masini",
+  "dc_c_mk_standard": "Tulaga tatala o loʻo faʻaaogā",
+  "dc_c_mk_ways": "Auala e feso'ota'i ai",
+  "dc_c_rule_dev_devices": "Faʻamatala se masini e te gaosia pe faʻatau atu, suʻe iinei, ona lafo lea e siaki. A maeʻa, e faʻaaogā e pisinisi uma e aunoa ma se seti.",
+  "dc_dev_1": "E lē mafai ona iai se faʻamatalaga o se masini e talia totogi, tatala faitotoʻa pe pulea le eletise.",
+  "dc_dev_2": "E siaki ma saini e LynkOmni faʻamatalaga uma. A maeʻa soʻo se suiga, e toe suʻe ma toe siaki.",
+  "dc_g_devices": "Faʻamatalaga o masini",
+  "dc_g_website": "I lau lava upega tafaʻilagi",
+  "dc_own_1": "O le totogi poʻo le siakiina o se code e tatala i le faʻamalama a LynkOmni i luga aʻe o lau itulau.",
+  "dc_own_2": "O le tulituliloa e faʻaalia i lau lava itulau, i ona foliga e te manaʻo ai. E fesili lau server i le API ma pasi atu le tali.",
+  "dc_own_3": "E leai se kuki e tuʻuina, ma e leai se mea e teuina."
  }
 }

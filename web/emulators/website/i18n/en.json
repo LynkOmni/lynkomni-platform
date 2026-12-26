@@ -1234,6 +1234,7 @@
   "ws_ck_coming": "What is coming, so that it rings without internet",
   "ws_ck_notice_choices": "How much may reach you, your quiet times, and what you answered with Not now",
   "ws_ck_sound_files": "Sounds you chose or recorded for your notifications",
-  "ws_ck_sound_picks": "Which sound each group of notifications plays"
+  "ws_ck_sound_picks": "Which sound each group of notifications plays",
+  "ws_wo_model": "Model"
  }
 }

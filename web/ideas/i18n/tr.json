@@ -106,6 +106,7 @@
   "fk_votes": "Oylar: {n}",
   "fk_what": "Ne hakkında?",
   "fk_wrong": "Bir sorun mu var?",
-  "fk_wrong_note": "Bir arıza destek kaydı açar, böylece fikirler arasında hiç kaybolmaz. Bir güvenlik konusu güvenlik bildirimine gider."
+  "fk_wrong_note": "Bir arıza destek kaydı açar, böylece fikirler arasında hiç kaybolmaz. Bir güvenlik konusu güvenlik bildirimine gider.",
+  "fk_qr": "Bunu geliştirecek bir fikriniz mi var? Telefonunuzla tarayın."
  }
 }

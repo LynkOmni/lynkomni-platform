@@ -1593,6 +1593,9 @@
   "your_handle_business": "מזהה העסק שלך",
   "your_handle_partner": "מזהה השותף שלך",
   "your_handle_shop": "מזהה החנות שלך",
-  "your_handle_user": "שם המשתמש שלך"
+  "your_handle_user": "שם המשתמש שלך",
+  "sn_help": "מסכים משותפים מציגים רק שם פרטי או את השם שהאדם בחר, אף פעם לא שם מלא.",
+  "sn_initials": "ראשי תיבות בלבד",
+  "sn_title": "שמות במסכים משותפים"
  }
 }

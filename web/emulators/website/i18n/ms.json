@@ -1234,6 +1234,7 @@
   "ws_ck_coming": "Yang akan datang, supaya ia berbunyi tanpa internet",
   "ws_ck_notice_choices": "Berapa banyak boleh sampai, waktu senyap anda dan jawapan Bukan sekarang",
   "ws_ck_sound_files": "Bunyi yang anda pilih atau rakam untuk pemberitahuan anda",
-  "ws_ck_sound_picks": "Bunyi yang dimainkan setiap kumpulan pemberitahuan"
+  "ws_ck_sound_picks": "Bunyi yang dimainkan setiap kumpulan pemberitahuan",
+  "ws_wo_model": "Model"
  }
 }

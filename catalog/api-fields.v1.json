@@ -48,6 +48,8 @@
   "attendance:checkins.read": {"id": "text", "person": "text", "place": "text", "in_at": "time", "out_at": "time?", "minutes": "whole?"},
   "attendance:visitors.read": {"id": "text", "place": "text", "in_at": "time"},
   "queue:places.read": {"id": "text", "sections": "list"},
+  "devices:devices.read": {"id": "text", "kind": "text", "online": "yesno", "waiting_records": "whole"},
+  "devices:connections.read": {"id": "text", "device": "text", "screen": "text", "state": "text"},
   "queue:waits.read": {"id": "text", "sections": "list"},
   "queue:tickets.read": {"id": "text", "number": "text", "section": "text", "state": "text", "position": "whole?", "about_minutes": "whole?", "counter": "text?"},
   "survey:surveys.read": {"id": "text", "kind": "text", "state": "text"},
@@ -87,9 +89,11 @@
   "survey:surveys.write": {"contact": "text"},
   "stock:holds.write": {"product": "text", "quantity_thousandths": "whole", "order": "text"},
   "queue:tickets.write": {"place": "text", "section": "text", "contact": "text", "language": "text?"},
+  "devices:connections.write": {"device": "text", "screen": "text"},
   "voting:votes.write": {"kind": "text", "method": "text", "choices": "list"}
  },
  "changes": {
+  "devices:connections.write": {"state": "text"},
   "crm:contacts.write": {"fields": "object"},
   "projects:tasks.write": {"state": "text"},
   "checkout:paylinks.write": {"state": "text"},
@@ -122,6 +126,8 @@
   "chat:notices.write": {"id": "text", "person": "text", "state": "text"}
  },
  "choices": {
+  "devices:connections.write screen": "emulators.v1.json emulators",
+  "devices:connections.write state": ["disconnected"],
   "crm:contacts.write kind": "crm.v1.json kinds",
   "documents:files.write kind": "files.v1.json kinds",
   "documents:files.write record_kind": "files.v1.json record_kinds",
@@ -158,6 +164,8 @@
   "voting:votes.write method": "vote.v1.json methods"
  },
  "samples": {
+  "devices:connections.write": {"device": "sample-13", "screen": "pos.terminal"},
+  "devices:connections.write change": {"state": "disconnected"},
   "invoicing:invoices.write": {"customer": "sample-4", "lines": [{"quantity_thousandths": 2000, "unit_minor": 1250}]},
   "invoicing:credit_notes.write": {"invoice": "sample-7", "amount_minor": 500, "reason": "One came back"},
   "crm:contacts.write": {"kind": "customer", "tags": ["sample"]},

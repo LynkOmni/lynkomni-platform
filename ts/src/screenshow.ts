@@ -28,6 +28,10 @@ export function ssProblems(d: SsDraft): SsWhy[] {
 }
 const ssMay = (role: string): boolean => (SSR.approvers as readonly string[]).includes(role);
 
+const ssWord: Record<SsKind, string> = { news: "ss_news", offer: "ss_offer", event: "ss_event", job: "ss_job" };
+/** The day a message carries: an event is on its day, everything else runs until its last one. */
+const ssWhen = (x: SsItem, L: Pick<SsLook, "t" | "day">): string => (x.until ? L.t(x.kind === "event" ? "ss_on_day" : "ss_until", { date: L.day(x.until) }) : "");
+
 export class ScreenShow {
   items: SsItem[] = []; readonly log: SsLogLine[] = [];
   private n = 0;
@@ -48,6 +52,11 @@ export class ScreenShow {
     if (lastCall !== null && now - lastCall < SSR.quiet_after_call_seconds * 1000) return null;
     const l = this.items.filter((x) => this.state(x, today) === "on"); return l[Math.floor(now / (SSR.seconds * 1000)) % l.length] ?? null;
   }
+  /** The whole screen as a notice board: what comes soonest first, news without an end last, page by page. */
+  board(now: number, today: string): { cards: SsItem[]; page: number; pages: number } {
+    const l = this.items.filter((x) => this.state(x, today) === "on").sort((a, b) => (a.until || "9") < (b.until || "9") ? -1 : (a.until || "9") > (b.until || "9") ? 1 : a.id < b.id ? -1 : 1), pages = Math.max(1, Math.ceil(l.length / SSR.board_cards)), page = Math.floor(now / (SSR.board_seconds * 1000)) % pages;
+    return { cards: l.slice(page * SSR.board_cards, (page + 1) * SSR.board_cards), page, pages };
+  }
 }
 
 const ssEsc = (s: string): string => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
@@ -55,7 +64,13 @@ export interface SsLook { t: SsT; day: (d: string) => string; icon: (id: string)
 /** The band under the numbers. It takes no room from them: an empty band is not drawn. */
 export function ssBandHtml(x: SsItem | null, L: SsLook): string {
   if (!x) return "";
-  return `<aside class="ss-band ss-${x.kind}"><span class="ss-kind">${ssEsc(L.t(x.kind === "offer" ? "ss_offer" : "ss_news"))}</span><span class="ss-words" dir="auto"><strong>${ssEsc(x.title)}</strong>${x.text ? ` <span>${ssEsc(x.text)}</span>` : ""}</span>${x.until ? `<span class="ss-until">${ssEsc(L.t("ss_until", { date: L.day(x.until) }))}</span>` : ""}</aside>`;
+  return `<aside class="ss-band ss-${x.kind}"><span class="ss-kind">${ssEsc(L.t(ssWord[x.kind]))}</span><span class="ss-words" dir="auto"><strong>${ssEsc(x.title)}</strong>${x.text ? ` <span>${ssEsc(x.text)}</span>` : ""}</span>${x.until ? `<span class="ss-until">${ssEsc(ssWhen(x, L))}</span>` : ""}</aside>`;
+}
+/** The notice board. jobs: the drawn code of the place's own page of open jobs, shown once on a page that has a job. */
+export function ssBoardHtml(v: { cards: readonly SsItem[]; page: number; pages: number }, L: SsLook & { place: string; clock: string; jobs?: string; digits: (n: number) => string; footer: string }): string {
+  const job = v.cards.some((x) => x.kind === "job") && L.jobs;
+  return `<header class="ss-top"><h2>${ssEsc(L.t("ss_board"))}</h2><span>${ssEsc(L.place)}</span><span class="ss-clock">${ssEsc(L.clock)}</span></header><div class="ss-board" data-wait-area data-shape="cards">${v.cards.length ? `<ul class="ss-cards" data-n="${v.cards.length}">${v.cards.map((x) => `<li class="ss-card ss-${x.kind}"><p><span class="ss-kind">${ssEsc(L.t(ssWord[x.kind]))}</span>${x.until ? `<strong class="ss-when">${ssEsc(ssWhen(x, L))}</strong>` : ""}</p><h3 dir="auto">${ssEsc(x.title)}</h3>${x.text ? `<p dir="auto">${ssEsc(x.text)}</p>` : ""}</li>`).join("")}</ul>` : `<p>${ssEsc(L.t("ss_none"))}</p>`}${job ? `<aside class="ss-jobs">${job}<span>${ssEsc(L.t("ss_apply"))}</span></aside>` : ""}</div>
+    <footer class="ss-foot">${v.pages > 1 ? `<span><bdi dir="ltr">${L.digits(v.page + 1)} / ${L.digits(v.pages)}</bdi></span>` : ""}${L.footer}</footer>`;
 }
 export interface SsForm extends SsDraft { open: boolean; why: SsWhy[] }
 export const ssNewForm = (today: string): SsForm => ({ kind: "news", title: "", text: "", from: today, until: "", open: false, why: [] });
@@ -64,16 +79,16 @@ export function ssManageHtml(s: ScreenShow, f: SsForm, role: string, today: stri
   const { t } = L, may = ssMay(role), word: Record<SsState, string> = { waiting: "ss_waiting", soon: "ss_from", on: "ss_on", off: "ss_off", ended: "ss_ended" };
   const FIELD: Record<SsWhy, string> = { title: "ss-title", text: "ss-text", end: "ss-until", dates: "ss-until", full: "ss-title" };
   const say = (w: SsWhy): string => (f.why.includes(w) ? noticeHtml(t, { level: "error", field: FIELD[w], text: t(w === "full" ? "ss_title" : w === "title" ? "ss_f_title" : w === "text" ? "ss_f_text" : "ss_f_until"), how: t(w === "dates" ? "ss_dates" : `ss_e_${w}`, { n: w === "title" ? SSR.title_max : w === "text" ? SSR.text_max : SSR.most }) }) : "");
-  const rows = [...s.items].reverse().map((x) => { const st = s.state(x, today); return `<li class="ss-item"><p><strong dir="auto">${ssEsc(x.title)}</strong> <span class="tag">${ssEsc(t(x.kind === "offer" ? "ss_offer" : "ss_news"))}</span></p>${x.text ? `<p dir="auto">${ssEsc(x.text)}</p>` : ""}
-    <p class="sub">${ssEsc(t(word[st]))}${st === "soon" ? `: ${ssEsc(L.day(x.from))}` : ""}${x.until ? ` · ${ssEsc(t("ss_until", { date: L.day(x.until) }))}` : ""}</p>
+  const rows = [...s.items].reverse().map((x) => { const st = s.state(x, today); return `<li class="ss-item"><p><strong dir="auto">${ssEsc(x.title)}</strong> <span class="tag">${ssEsc(t(ssWord[x.kind]))}</span></p>${x.text ? `<p dir="auto">${ssEsc(x.text)}</p>` : ""}
+    <p class="sub">${ssEsc(t(word[st]))}${st === "soon" ? `: ${ssEsc(L.day(x.from))}` : ""}${x.until ? ` · ${ssEsc(ssWhen(x, L))}` : ""}</p>
     ${may ? `<div class="ss-acts">${st === "waiting" ? `<button type="button" class="ghost small" data-act="ss:yes:${x.id}">${ssEsc(t("ss_approve"))}</button>` : st === "ended" ? "" : `<button type="button" class="ghost small" data-act="ss:${x.off ? "on" : "off"}:${x.id}" aria-pressed="${!x.off}">${ssEsc(t(x.off ? "ss_off" : "ss_on"))}</button>`}<button type="button" class="ghost small" data-act="ss:del:${x.id}">${ssEsc(t("ss_remove"))}</button></div>` : ""}</li>`; }).join("");
-  const kind = (k: SsKind): string => `<button type="button" class="ghost small" data-act="ss:kind:${k}" aria-pressed="${f.kind === k}">${ssEsc(t(k === "offer" ? "ss_offer" : "ss_news"))}</button>`;
+  const kind = (k: SsKind): string => `<button type="button" class="ghost small" data-act="ss:kind:${k}" aria-pressed="${f.kind === k}">${ssEsc(t(ssWord[k]))}</button>`;
   const form = f.open ? `<div class="ss-form"><div class="ss-acts">${SSR.kinds.map(kind).join("")}</div>${say("full")}
       <label class="fld" for="ss-title"><span>${ssEsc(t("ss_f_title"))}</span><input id="ss-title" type="text" data-in="ss:title" value="${ssEsc(f.title)}" placeholder="${ssEsc(t("ss_h_title"))}"></label>${say("title")}
       <label class="fld" for="ss-text"><span>${ssEsc(t("ss_f_text"))}</span><textarea id="ss-text" rows="2" data-in="ss:text" data-draft="ss:text" placeholder="${ssEsc(t("ss_h_text"))}">${ssEsc(f.text)}</textarea></label>${say("text")}
       <div class="ss-days"><label class="fld" for="ss-from"><span>${ssEsc(t("ss_f_from"))}</span><input id="ss-from" type="date" placeholder="${ssEsc(L.day(today))}" data-in="ss:from" value="${ssEsc(f.from)}"></label><label class="fld" for="ss-until"><span>${ssEsc(t("ss_f_until"))}</span><input id="ss-until" type="date" placeholder="${ssEsc(L.day(today))}" data-in="ss:until" value="${ssEsc(f.until)}"></label></div>${say("end")}${say("dates")}
       <button type="button" class="primary" data-act="ss:save" data-saves>${ssEsc(t("ss_save"))}</button></div>` : `<button type="button" class="ghost" data-act="ss:new">+ ${ssEsc(t("ss_new"))}</button>`;
-  return `<section class="ss-manage" data-item="screen_show"><h2>${ssEsc(t("ss_title"))}</h2><p class="sub">${ssEsc(t("ss_help"))}</p>${rows ? `<ul class="ss-list">${rows}</ul>` : `<p class="sub">${ssEsc(t("ss_none"))}</p>`}${form}</section>`;
+  return `<section class="ss-manage" data-item="screen_show"><h2>${ssEsc(t("ss_title"))}</h2><p class="sub">${ssEsc(t("ss_help"))}</p><p class="sub">${ssEsc(t("ss_board"))}: ${ssEsc(t("ss_board_help"))}</p>${rows ? `<ul class="ss-list">${rows}</ul>` : `<p class="sub">${ssEsc(t("ss_none"))}</p>`}${form}</section>`;
 }
 /** One tap or save from the list. True: it was ours. */
 export function ssAct(a: string, s: ScreenShow, f: SsForm, who: { id: string; role: string }, now: number, today: string): boolean {

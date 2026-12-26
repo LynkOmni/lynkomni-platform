@@ -5,6 +5,7 @@ from services.control import ControlCenter
 from services.catalog import ServiceCatalog
 from services.ads import Ads
 from services.vcard import VCard
+from services.plans import PlanDesk
 from services.billing import Billing
 from services.emulator_panel import EmulatorPanel
 from services.identity import StepUp
@@ -35,6 +36,7 @@ class Platform(_Base):
         s.ads = Ads(s.c, s.control)
         s.billing = Billing(s.c, s.control)
         s.ads.billing = s.billing
+        s.plans = PlanDesk(s.c, s.billing, lambda account, person: s.shared.role(account, person))   # what an entity holds, day by day (SAVER)
         s.identity = StepUp()
         s.services.identity = s.identity
         from services.ad_sales import AdSales
@@ -121,6 +123,12 @@ class Platform(_Base):
         from services.notify_settings import Settings as NotifySettings
         s.notify_settings = NotifySettings(s.notifier)        # each person's own choices, asked by every message
         s.attendance = Attendance(s.cloud, s, s.notifier, SandboxPeopleMessages())   # LynkAttend in full (build section 3B)
+        from people.visits import Visits, register as register_visits_13
+        s.visits = Visits(s)                                  # visitors invited before the day (build section 13)
+        register_visits_13(s.flow, s)
+        from people.occupancy import Occupancy, register as register_occupancy_13
+        s.occupancy = Occupancy(s)                            # how full a place is, as totals only (build section 13)
+        register_occupancy_13(s.flow, s)
         from people.queue import Queue
         s.queue = Queue(s.cloud, s, s.notifier, SandboxPeopleMessages())             # LynkQueue in full (build section 3B)
         from people.survey import Survey

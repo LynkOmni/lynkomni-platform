@@ -158,6 +158,22 @@
   "dc_x_wrong_fields": "Néhány mező hiányzik, hibás vagy itt ismeretlen. Nézze meg az engedély mezőinek listáját.",
   "dc_x_wrong_method": "Ezen a címen a GET olvas, a POST létrehoz, a PATCH pedig módosít egy rekordot.",
   "dc_x_wrong_network": "A kulcs erről a hálózatról nem engedélyezett. Adja hozzá a címet a kulcshoz.",
-  "dc_yes": "Igen"
+  "dc_yes": "Igen",
+  "dc_c_mk_c_form": "Minden ki van töltve",
+  "dc_c_mk_c_free": "Más profilban nincs ez a modell",
+  "dc_c_mk_c_safe": "Semmi sem nyit ki, fizet vagy program benne",
+  "dc_c_mk_c_samples": "Minden minta a helyes tömeget adja",
+  "dc_c_mk_c_standard": "A szabvány illik az eszközhöz",
+  "dc_c_mk_kind": "Az eszköz fajtája",
+  "dc_c_mk_standard": "A használt nyílt szabvány",
+  "dc_c_mk_ways": "Hogyan csatlakozik",
+  "dc_c_rule_dev_devices": "Írjon le egy eszközt, amelyet gyárt vagy árul, próbálja ki itt, majd küldje el ellenőrzésre. Utána minden vállalkozás beállítás nélkül használja.",
+  "dc_dev_1": "Fizetést fogadó, ajtót nyitó vagy áramot kapcsoló eszköznek nem lehet profilja.",
+  "dc_dev_2": "A LynkOmni minden profilt ellenőriz és aláír. Bármilyen módosítás után újra tesztelik és ellenőrzik.",
+  "dc_g_devices": "Eszközprofilok",
+  "dc_g_website": "A saját webhelyén",
+  "dc_own_1": "A fizetés vagy a kód ellenőrzése a LynkOmni saját ablakában nyílik meg az Ön oldala fölött.",
+  "dc_own_2": "A követés magán az Ön oldalán jelenik meg, az Ön megjelenésével. A szervere megkérdezi az API-t, és továbbadja a választ.",
+  "dc_own_3": "Egyik sem helyez el sütit, és semmit sem őriz meg."
  }
 }

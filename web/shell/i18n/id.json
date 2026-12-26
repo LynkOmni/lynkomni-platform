@@ -1593,6 +1593,9 @@
   "your_handle_business": "Handle bisnis Anda",
   "your_handle_partner": "Handle mitra Anda",
   "your_handle_shop": "Handle toko Anda",
-  "your_handle_user": "Nama pengguna Anda"
+  "your_handle_user": "Nama pengguna Anda",
+  "sn_help": "Layar bersama hanya menampilkan nama depan atau nama pilihan orang itu, tidak pernah nama lengkap.",
+  "sn_initials": "Hanya inisial",
+  "sn_title": "Nama di layar bersama"
  }
 }

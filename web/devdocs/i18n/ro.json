@@ -158,6 +158,22 @@
   "dc_x_wrong_fields": "Unele câmpuri lipsesc, sunt greșite sau nu sunt cunoscute aici. Vedeți lista câmpurilor acestei permisiuni.",
   "dc_x_wrong_method": "La această adresă, GET citește, POST creează și PATCH modifică o înregistrare.",
   "dc_x_wrong_network": "Cheia nu este permisă din această rețea. Adăugați adresa la cheie.",
-  "dc_yes": "Da"
+  "dc_yes": "Da",
+  "dc_c_mk_c_form": "Totul este completat",
+  "dc_c_mk_c_free": "Niciun alt profil nu are acest model",
+  "dc_c_mk_c_safe": "Nimic din el nu deschide, nu plătește și nu este program",
+  "dc_c_mk_c_samples": "Fiecare exemplu dă greutatea corectă",
+  "dc_c_mk_c_standard": "Standardul se potrivește dispozitivului",
+  "dc_c_mk_kind": "Tipul dispozitivului",
+  "dc_c_mk_standard": "Standardul deschis folosit",
+  "dc_c_mk_ways": "Cum se conectează",
+  "dc_c_rule_dev_devices": "Descrieți un dispozitiv pe care îl fabricați sau îl vindeți, testați-l aici și trimiteți-l la verificare. Apoi orice firmă îl folosește fără setări.",
+  "dc_dev_1": "Un dispozitiv care primește plăți, deschide uși sau comută curentul nu poate avea un profil.",
+  "dc_dev_2": "LynkOmni verifică și semnează fiecare profil. După orice modificare, acesta este testat și verificat din nou.",
+  "dc_g_devices": "Profiluri de dispozitive",
+  "dc_g_website": "Pe site-ul dumneavoastră",
+  "dc_own_1": "Plata sau verificarea unui cod se deschide într-o fereastră proprie LynkOmni, peste pagina dumneavoastră.",
+  "dc_own_2": "Urmărirea apare chiar pe pagina dumneavoastră, cu aspectul propriu. Serverul dumneavoastră întreabă API-ul și transmite răspunsul.",
+  "dc_own_3": "Niciuna nu plasează cookie-uri și nu păstrează nimic."
  }
 }

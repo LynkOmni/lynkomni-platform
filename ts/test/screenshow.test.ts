@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { ScreenShow, ssAct, ssBandHtml, ssManageHtml, ssNewForm, ssProblems, ssToday } from "../src/screenshow.js";
+import { ssBoardHtml, ScreenShow, ssAct, ssBandHtml, ssManageHtml, ssNewForm, ssProblems, ssToday } from "../src/screenshow.js";
 import type { SsDraft } from "../src/screenshow.js";
 
 const T = Date.UTC(2027, 0, 10, 12), D = "2027-01-10", OWNER = { id: "grace", role: "owner" }, STAFF = { id: "musa", role: "cashier" };
@@ -32,4 +32,10 @@ test("twenty messages at most, and the ended ones do not count", () => {
 test("the list and the form: nothing typed runs, staff see no switches", () => {
   const s = new ScreenShow(), f = ssNewForm(D); assert.ok(ssAct("ss:new", s, f, OWNER, T, D)); f.title = "<img src=x>"; f.kind = "offer"; ssAct("ss:save", s, f, OWNER, T, D); assert.deepEqual(f.why, ["end"]); assert.match(ssManageHtml(s, f, "owner", D, L), /ss_e_end/); f.until = D; ssAct("ss:save", s, f, OWNER, T, D); assert.equal(f.open, false);
   const h = ssManageHtml(s, f, "owner", D, L) + ssBandHtml(s.current(T, D, null), L); assert.doesNotMatch(h, /<img/); assert.match(h, /ss_until2027-01-10/); assert.doesNotMatch(ssManageHtml(s, f, "cashier", D, L), /ss:off|ss:del/); assert.equal(ssBandHtml(null, L), ""); assert.equal(ssAct("qu:x", s, f, OWNER, T, D), false);
+});
+test("the notice board puts the soonest first, news last, four at a time; an event is on its day and a job must end", () => {
+  const s = new ScreenShow(), who = { id: "o", role: "owner" }, d = "2027-01-10", add = (kind: "news" | "event" | "job", title: string, until: string): unknown => s.add({ kind, title, text: "", from: d, until }, who, 0, d);
+  assert.deepEqual(add("job", "Cook", ""), { why: ["end"] }); add("news", "N", ""); add("job", "Cook", "2027-01-20"); add("event", "Open day", "2027-01-12"); add("news", "Later", "2027-02-01"); add("job", "Rider", "2027-01-15");
+  const v = s.board(0, d); assert.deepEqual([v.cards.map((x) => x.title), v.pages], [["Open day", "Rider", "Cook", "Later"], 2]); assert.deepEqual(s.board(15_000, d).cards.map((x) => x.title), ["N"]); assert.equal(s.board(0, "2027-01-13").cards[0]!.title, "Rider");
+  const h = ssBoardHtml(v, { t: (k, x = {}) => `${k} ${x["date"] ?? ""}`, day: (x) => x, icon: () => "", place: "P", clock: "", jobs: "QR", digits: String, footer: "" }); assert.match(h, /ss_on_day 2027-01-12/); assert.match(h, /QR/); assert.match(h, /1 \/ 2/);
 });

@@ -106,6 +106,7 @@
   "fk_votes": "Votes: {n}",
   "fk_what": "What is it about?",
   "fk_wrong": "Something is wrong?",
-  "fk_wrong_note": "A fault opens a support case, so it is never lost among the ideas. A safety matter goes to a safety report."
+  "fk_wrong_note": "A fault opens a support case, so it is never lost among the ideas. A safety matter goes to a safety report.",
+  "fk_qr": "An idea to make this better? Scan with your phone."
  }
 }

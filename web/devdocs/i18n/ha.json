@@ -158,6 +158,22 @@
   "dc_x_wrong_fields": "Wasu filaye babu su, ba daidai ba ne ko ba a san su a nan ba. Duba jerin filayen wannan izini.",
   "dc_x_wrong_method": "A wannan adireshin, GET yana karantawa, POST yana ƙirƙira, PATCH kuma yana canza bayani.",
   "dc_x_wrong_network": "Ba a yarda da maɓallin daga wannan hanyar sadarwa ba. Ƙara adireshin a maɓallin.",
-  "dc_yes": "E"
+  "dc_yes": "E",
+  "dc_c_mk_c_form": "An cika komai",
+  "dc_c_mk_c_free": "Babu wani bayani mai wannan samfurin",
+  "dc_c_mk_c_safe": "Ba abin da yake buɗewa, biya ko zama shiri",
+  "dc_c_mk_c_samples": "Kowane samfuri yana ba da daidai nauyi",
+  "dc_c_mk_c_standard": "Ma'aunin ya dace da na'urar",
+  "dc_c_mk_kind": "Irin na'ura",
+  "dc_c_mk_standard": "Buɗaɗɗen ma'auni da take amfani da shi",
+  "dc_c_mk_ways": "Yadda take haɗuwa",
+  "dc_c_rule_dev_devices": "Bayyana na'urar da kake ƙerawa ko sayarwa, gwada ta a nan, sannan ka aika a duba ta. Bayan haka kowace kasuwanci tana amfani da ita ba tare da saiti ba.",
+  "dc_dev_1": "Na'urar da take karɓar kuɗi, buɗe ƙofa ko kunna wuta ba za ta iya samun bayani ba.",
+  "dc_dev_2": "LynkOmni yana duba kowane bayani kuma yana sa masa hannu. Bayan kowane canji, ana sake gwada shi da duba shi.",
+  "dc_g_devices": "Bayanan na'urori",
+  "dc_g_website": "A gidan yanar gizonku",
+  "dc_own_1": "Biyan kuɗi ko duba lamba yana buɗewa a tagar LynkOmni ta kansa a saman shafinku.",
+  "dc_own_2": "Mai bibiya yana bayyana a shafinku da kansa, cikin kamannin ku. Sabar ku tana tambayar API kuma tana isar da amsar.",
+  "dc_own_3": "Babu ɗayansu da ke sa kuki ko adana komai."
  }
 }

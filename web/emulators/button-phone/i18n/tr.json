@@ -114,6 +114,10 @@
   "ch_m_serious": "Durum ciddiyse hemen en yakın kliniğe gidin ya da yardım çağırın.",
   "ch_m_taken": "{n} Aldım",
   "ch_m_try": "Bu doğru değil. Bir kez daha deneyin.",
-  "ch_m_wait": "{minutes} dakika sonra tekrar arayacağız."
+  "ch_m_wait": "{minutes} dakika sonra tekrar arayacağız.",
+  "ch_menu_suggest": "{n}. Öner",
+  "ch_sg_sample": "Yazıyı büyütün",
+  "ch_sg_saved": "Teşekkürler. Fikriniz kaydedildi.",
+  "ch_sg_write": "Fikrinizi birkaç kelimeyle yazın. LynkOmni okuyacak."
  }
 }

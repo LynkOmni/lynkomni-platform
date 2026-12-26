@@ -158,6 +158,22 @@
   "dc_x_wrong_fields": "Há campos em falta, errados ou desconhecidos aqui. Veja a lista de campos desta permissão.",
   "dc_x_wrong_method": "Neste endereço, GET lê, POST cria e PATCH altera um registo.",
   "dc_x_wrong_network": "A chave não é permitida a partir desta rede. Junte o endereço à chave.",
-  "dc_yes": "Sim"
+  "dc_yes": "Sim",
+  "dc_c_mk_c_form": "Está tudo preenchido",
+  "dc_c_mk_c_free": "Nenhum outro perfil tem este modelo",
+  "dc_c_mk_c_safe": "Nada nele abre, paga ou é um programa",
+  "dc_c_mk_c_samples": "Cada amostra dá o peso certo",
+  "dc_c_mk_c_standard": "A norma serve para o aparelho",
+  "dc_c_mk_kind": "Tipo de aparelho",
+  "dc_c_mk_standard": "A norma aberta que usa",
+  "dc_c_mk_ways": "Como se liga",
+  "dc_c_rule_dev_devices": "Descreva um aparelho que fabrica ou vende, teste-o aqui e envie-o para verificação. Depois, qualquer negócio o usa sem configurar.",
+  "dc_dev_1": "Um dispositivo que recebe pagamentos, abre portas ou controla a energia não pode ter um perfil.",
+  "dc_dev_2": "O LynkOmni verifica e assina cada perfil. Depois de qualquer alteração, ele é testado e verificado de novo.",
+  "dc_g_devices": "Perfis de aparelhos",
+  "dc_g_website": "No seu próprio site",
+  "dc_own_1": "Pagar ou verificar um código abre numa janela própria da LynkOmni sobre a sua página.",
+  "dc_own_2": "O rastreio aparece na sua própria página, com o seu aspeto. O seu servidor pergunta à API e passa a resposta.",
+  "dc_own_3": "Nenhum dos dois coloca cookies nem guarda nada."
  }
 }

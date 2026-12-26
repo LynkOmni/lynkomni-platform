@@ -106,6 +106,7 @@
   "fk_votes": "Szavazatok: {n}",
   "fk_what": "Miről van szó?",
   "fk_wrong": "Valami nem működik?",
-  "fk_wrong_note": "Egy hiba ügyfélszolgálati ügyet nyit, így nem vész el az ötletek között. A biztonsági kérdés biztonsági bejelentésbe kerül."
+  "fk_wrong_note": "Egy hiba ügyfélszolgálati ügyet nyit, így nem vész el az ötletek között. A biztonsági kérdés biztonsági bejelentésbe kerül.",
+  "fk_qr": "Van ötlete, hogyan lehetne ez jobb? Olvassa be a telefonjával."
  }
 }

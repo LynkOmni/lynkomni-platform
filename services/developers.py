@@ -76,6 +76,8 @@ class Developers:
         s.rules = Rules(s)
         from services.hub import Hub
         s.hub = Hub(s)
+        from services.maker_profiles import MakerProfiles
+        s.makers = MakerProfiles(s)                           # device profiles from makers and developers (DRIVER UPDATE D32, D57)
         s.gate = s.hub.gate                                                       # no permission is written down for an app nobody looked at
 
     # ---- small helpers

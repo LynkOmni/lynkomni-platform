@@ -114,6 +114,10 @@
   "ch_m_serious": "Niba bikomeye, jya ubu ku ivuriro rikwegereye cyangwa utabaze.",
   "ch_m_taken": "{n} Nawufashe",
   "ch_m_try": "Si byo. Ongera ugerageze rimwe.",
-  "ch_m_wait": "Turongera guhamagara mu minota {minutes}."
+  "ch_m_wait": "Turongera guhamagara mu minota {minutes}.",
+  "ch_menu_suggest": "{n}. Tanga igitekerezo",
+  "ch_sg_sample": "Mugire inyandiko nini",
+  "ch_sg_saved": "Murakoze. Igitekerezo cyawe cyabitswe.",
+  "ch_sg_write": "Andika igitekerezo cyawe mu magambo make. LynkOmni izagisoma."
  }
 }

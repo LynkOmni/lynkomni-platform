@@ -114,6 +114,10 @@
   "ch_m_serious": "Bí ó bá le, lọ sí ilé ìwòsàn tó sún mọ́ ọ báyìí tàbí kí o pe ìrànlọ́wọ́.",
   "ch_m_taken": "{n} Mo ti lò ó",
   "ch_m_try": "Kò tọ́. Gbìyànjú lẹ́ẹ̀kan sí i.",
-  "ch_m_wait": "A óò tún pè ní ìṣẹ́jú {minutes}."
+  "ch_m_wait": "A óò tún pè ní ìṣẹ́jú {minutes}.",
+  "ch_menu_suggest": "{n}. Dábàá",
+  "ch_sg_sample": "Ẹ jẹ́ kí ọ̀rọ̀ tóbi sí i",
+  "ch_sg_saved": "Ẹ ṣé. A ti fi èrò yín pamọ́.",
+  "ch_sg_write": "Ẹ kọ èrò yín ní ọ̀rọ̀ díẹ̀. LynkOmni yóò kà á."
  }
 }

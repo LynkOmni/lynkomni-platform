@@ -1593,6 +1593,9 @@
   "your_handle_business": "O identificador da sua empresa",
   "your_handle_partner": "O seu identificador de parceiro",
   "your_handle_shop": "O identificador da sua loja",
-  "your_handle_user": "O seu nome de utilizador"
+  "your_handle_user": "O seu nome de utilizador",
+  "sn_help": "Os ecrãs partilhados mostram só o primeiro nome ou o nome que a pessoa escolheu, nunca um nome completo.",
+  "sn_initials": "Só iniciais",
+  "sn_title": "Nomes em ecrãs partilhados"
  }
 }

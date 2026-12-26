@@ -106,6 +106,7 @@
   "fk_votes": "Stemmen: {n}",
   "fk_what": "Waar gaat het over?",
   "fk_wrong": "Klopt er iets niet?",
-  "fk_wrong_note": "Een storing opent een supportzaak, zodat die nooit tussen de ideeën verdwijnt. Een veiligheidskwestie gaat naar een veiligheidsmelding."
+  "fk_wrong_note": "Een storing opent een supportzaak, zodat die nooit tussen de ideeën verdwijnt. Een veiligheidskwestie gaat naar een veiligheidsmelding.",
+  "fk_qr": "Een idee om dit beter te maken? Scan met uw telefoon."
  }
 }

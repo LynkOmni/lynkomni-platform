@@ -158,6 +158,22 @@
   "dc_x_wrong_fields": "Some fields are missing, wrong or not known here. Look at the list of fields of this permission.",
   "dc_x_wrong_method": "At this address, GET reads, POST makes and PATCH changes a record.",
   "dc_x_wrong_network": "The key is not allowed from this network. Add the address to the key.",
-  "dc_yes": "Yes"
+  "dc_yes": "Yes",
+  "dc_c_mk_c_form": "Everything is filled in",
+  "dc_c_mk_c_free": "No other profile has this model",
+  "dc_c_mk_c_safe": "Nothing in it opens, pays or is a program",
+  "dc_c_mk_c_samples": "Every sample gives the right weight",
+  "dc_c_mk_c_standard": "The standard fits the device",
+  "dc_c_mk_kind": "Kind of device",
+  "dc_c_mk_standard": "The open standard it uses",
+  "dc_c_mk_ways": "How it connects",
+  "dc_c_rule_dev_devices": "Describe a device you make or sell, test it here, then send it to be checked. After that, every business uses it with no setup.",
+  "dc_dev_1": "A device that takes payments, opens doors or controls power cannot have a profile.",
+  "dc_dev_2": "LynkOmni checks and signs every profile. After any change, it is tested and checked again.",
+  "dc_g_devices": "Device profiles",
+  "dc_g_website": "On your own website",
+  "dc_own_1": "Paying or checking a code opens in LynkOmni's own window over your page.",
+  "dc_own_2": "A tracker shows on your page itself, in your own look. Your server asks the API and passes the answer on.",
+  "dc_own_3": "Neither one sets a cookie or keeps anything."
  }
 }

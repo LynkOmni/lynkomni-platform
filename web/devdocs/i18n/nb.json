@@ -158,6 +158,22 @@
   "dc_x_wrong_fields": "Noen felt mangler, er feil eller er ukjente her. Se listen over felt for denne tillatelsen.",
   "dc_x_wrong_method": "På denne adressen leser GET, oppretter POST og endrer PATCH en post.",
   "dc_x_wrong_network": "Nøkkelen er ikke tillatt fra dette nettverket. Legg adressen til nøkkelen.",
-  "dc_yes": "Ja"
+  "dc_yes": "Ja",
+  "dc_c_mk_c_form": "Alt er fylt ut",
+  "dc_c_mk_c_free": "Ingen annen profil har denne modellen",
+  "dc_c_mk_c_safe": "Ingenting i den åpner, betaler eller er et program",
+  "dc_c_mk_c_samples": "Hvert eksempel gir riktig vekt",
+  "dc_c_mk_c_standard": "Standarden passer til enheten",
+  "dc_c_mk_kind": "Type enhet",
+  "dc_c_mk_standard": "Åpen standard",
+  "dc_c_mk_ways": "Slik kobles den til",
+  "dc_c_rule_dev_devices": "Beskriv en enhet du lager eller selger, test den her og send den til kontroll. Deretter bruker alle bedrifter den uten oppsett.",
+  "dc_dev_1": "En enhet som tar imot betaling, åpner dører eller styrer strøm, kan ikke ha en profil.",
+  "dc_dev_2": "LynkOmni kontrollerer og signerer hver profil. Etter en endring blir den testet og kontrollert på nytt.",
+  "dc_g_devices": "Enhetsprofiler",
+  "dc_g_website": "På ditt eget nettsted",
+  "dc_own_1": "Å betale eller sjekke en kode åpnes i LynkOmnis eget vindu over siden din.",
+  "dc_own_2": "Sporingen vises på selve siden din, med ditt eget utseende. Serveren din spør API-et og sender svaret videre.",
+  "dc_own_3": "Ingen av dem setter informasjonskapsler eller lagrer noe."
  }
 }

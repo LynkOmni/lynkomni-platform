@@ -114,6 +114,10 @@
   "ch_m_serious": "Om det är allvarligt, gå till närmaste klinik nu eller ring efter hjälp.",
   "ch_m_taken": "{n} Jag har tagit den",
   "ch_m_try": "Det stämmer inte. Försök en gång till.",
-  "ch_m_wait": "Vi ringer igen om {minutes} minuter."
+  "ch_m_wait": "Vi ringer igen om {minutes} minuter.",
+  "ch_menu_suggest": "{n}. Föreslå",
+  "ch_sg_sample": "Gör texten större",
+  "ch_sg_saved": "Tack. Din idé är sparad.",
+  "ch_sg_write": "Skriv din idé med några ord. LynkOmni läser den."
  }
 }

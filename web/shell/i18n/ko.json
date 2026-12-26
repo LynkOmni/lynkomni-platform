@@ -1593,6 +1593,9 @@
   "your_handle_business": "내 비즈니스 핸들",
   "your_handle_partner": "내 파트너 핸들",
   "your_handle_shop": "내 가게 핸들",
-  "your_handle_user": "내 사용자 이름"
+  "your_handle_user": "내 사용자 이름",
+  "sn_help": "공용 화면에는 이름의 일부나 본인이 고른 이름만 보이며 전체 이름은 보이지 않습니다.",
+  "sn_initials": "첫 글자만",
+  "sn_title": "공용 화면의 이름"
  }
 }

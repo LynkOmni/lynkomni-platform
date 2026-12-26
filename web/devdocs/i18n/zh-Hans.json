@@ -158,6 +158,22 @@
   "dc_x_wrong_fields": "有些字段缺少、错误或在这里不被识别。请查看此权限的字段列表。",
   "dc_x_wrong_method": "在此地址，GET 用于读取，POST 用于新建，PATCH 用于修改记录。",
   "dc_x_wrong_network": "不允许从此网络使用该密钥。请把地址添加到密钥。",
-  "dc_yes": "是"
+  "dc_yes": "是",
+  "dc_c_mk_c_form": "已全部填写",
+  "dc_c_mk_c_free": "没有其他配置使用此型号",
+  "dc_c_mk_c_safe": "其中没有会开启、付款或运行程序的内容",
+  "dc_c_mk_c_samples": "每个样本都得出正确重量",
+  "dc_c_mk_c_standard": "标准适合该设备",
+  "dc_c_mk_kind": "设备类型",
+  "dc_c_mk_standard": "所用的开放标准",
+  "dc_c_mk_ways": "连接方式",
+  "dc_c_rule_dev_devices": "描述您制造或销售的设备，在此测试，然后提交审核。之后每家商户无需设置即可使用。",
+  "dc_dev_1": "收取付款、开门或控制电源的设备不能有设备配置。",
+  "dc_dev_2": "LynkOmni 会检查并签署每个设备配置。任何更改之后，都要重新测试和检查。",
+  "dc_g_devices": "设备配置",
+  "dc_g_website": "在您自己的网站上",
+  "dc_own_1": "付款或查验代码会在您的页面上方以 LynkOmni 自己的窗口打开。",
+  "dc_own_2": "跟踪器直接显示在您的页面上，采用您自己的外观。您的服务器询问 API 并转交答案。",
+  "dc_own_3": "两者都不设置 Cookie，也不保存任何内容。"
  }
 }

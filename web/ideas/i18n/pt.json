@@ -106,6 +106,7 @@
   "fk_votes": "Votos: {n}",
   "fk_what": "Do que se trata?",
   "fk_wrong": "Algo está errado?",
-  "fk_wrong_note": "Uma falha abre um caso de suporte, para nunca se perder entre as ideias. Um assunto de segurança vai para um relatório de segurança."
+  "fk_wrong_note": "Uma falha abre um caso de suporte, para nunca se perder entre as ideias. Um assunto de segurança vai para um relatório de segurança.",
+  "fk_qr": "Uma ideia para melhorar isto? Leia com o seu telemóvel."
  }
 }

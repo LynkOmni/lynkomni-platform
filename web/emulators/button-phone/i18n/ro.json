@@ -114,6 +114,10 @@
   "ch_m_serious": "Dacă este grav, mergeți acum la cea mai apropiată clinică sau cereți ajutor.",
   "ch_m_taken": "{n} L-am luat",
   "ch_m_try": "Nu este corect. Mai încercați o dată.",
-  "ch_m_wait": "Sunăm din nou peste {minutes} minute."
+  "ch_m_wait": "Sunăm din nou peste {minutes} minute.",
+  "ch_menu_suggest": "{n}. Propuneți",
+  "ch_sg_sample": "Măriți textul",
+  "ch_sg_saved": "Mulțumim. Ideea dumneavoastră a fost salvată.",
+  "ch_sg_write": "Scrieți ideea în câteva cuvinte. LynkOmni o va citi."
  }
 }

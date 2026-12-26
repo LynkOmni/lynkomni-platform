@@ -158,6 +158,22 @@
   "dc_x_wrong_fields": "Neka polja nedostaju, pogrešna su ili ovde nisu poznata. Pogledajte listu polja ove dozvole.",
   "dc_x_wrong_method": "Na ovoj adresi GET čita, POST pravi, a PATCH menja zapis.",
   "dc_x_wrong_network": "Ključ nije dozvoljen s ove mreže. Dodajte adresu ključu.",
-  "dc_yes": "Da"
+  "dc_yes": "Da",
+  "dc_c_mk_c_form": "Sve je popunjeno",
+  "dc_c_mk_c_free": "Nijedan drugi profil nema ovaj model",
+  "dc_c_mk_c_safe": "Ništa u njemu ne otvara, ne plaća i nije program",
+  "dc_c_mk_c_samples": "Svaki uzorak daje tačnu težinu",
+  "dc_c_mk_c_standard": "Standard odgovara uređaju",
+  "dc_c_mk_kind": "Vrsta uređaja",
+  "dc_c_mk_standard": "Otvoreni standard",
+  "dc_c_mk_ways": "Kako se povezuje",
+  "dc_c_rule_dev_devices": "Opišite uređaj koji pravite ili prodajete, isprobajte ga ovde i pošaljite na proveru. Posle toga ga svaka firma koristi bez podešavanja.",
+  "dc_dev_1": "Uređaj koji prima plaćanja, otvara vrata ili uključuje struju ne može imati profil.",
+  "dc_dev_2": "LynkOmni proverava i potpisuje svaki profil. Posle svake promene ponovo se testira i proverava.",
+  "dc_g_devices": "Profili uređaja",
+  "dc_g_website": "Na vašoj veb-stranici",
+  "dc_own_1": "Plaćanje ili provera koda otvara se u posebnom prozoru LynkOmni iznad vaše stranice.",
+  "dc_own_2": "Praćenje se prikazuje na samoj vašoj stranici, u vašem izgledu. Vaš server pita API i prosleđuje odgovor.",
+  "dc_own_3": "Nijedno ne postavlja kolačić niti išta čuva."
  }
 }

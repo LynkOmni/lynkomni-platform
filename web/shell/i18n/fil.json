@@ -1593,6 +1593,9 @@
   "your_handle_business": "Ang handle ng negosyo mo",
   "your_handle_partner": "Ang partner handle mo",
   "your_handle_shop": "Ang handle ng tindahan mo",
-  "your_handle_user": "Ang username mo"
+  "your_handle_user": "Ang username mo",
+  "sn_help": "Unang pangalan lang o pangalang pinili ng tao ang ipinapakita ng mga pinagsasaluhang screen, hindi kailanman ang buong pangalan.",
+  "sn_initials": "Mga inisyal lang",
+  "sn_title": "Mga pangalan sa mga pinagsasaluhang screen"
  }
 }

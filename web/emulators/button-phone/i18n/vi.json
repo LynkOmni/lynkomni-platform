@@ -114,6 +114,10 @@
   "ch_m_serious": "Nếu nghiêm trọng, hãy đến ngay phòng khám gần nhất hoặc gọi người giúp.",
   "ch_m_taken": "{n} Tôi đã uống",
   "ch_m_try": "Chưa đúng. Hãy thử thêm một lần.",
-  "ch_m_wait": "Chúng tôi gọi lại sau {minutes} phút."
+  "ch_m_wait": "Chúng tôi gọi lại sau {minutes} phút.",
+  "ch_menu_suggest": "{n}. Góp ý",
+  "ch_sg_sample": "Làm chữ to hơn",
+  "ch_sg_saved": "Cảm ơn. Ý tưởng của bạn đã được lưu.",
+  "ch_sg_write": "Viết ý tưởng của bạn trong vài từ. LynkOmni sẽ đọc."
  }
 }

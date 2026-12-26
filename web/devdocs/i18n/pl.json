@@ -158,6 +158,22 @@
   "dc_x_wrong_fields": "Niektórych pól brakuje, są błędne albo nie są tu znane. Sprawdź listę pól tego uprawnienia.",
   "dc_x_wrong_method": "Pod tym adresem GET odczytuje, POST tworzy, a PATCH zmienia rekord.",
   "dc_x_wrong_network": "Klucz nie jest dozwolony z tej sieci. Dodaj adres do klucza.",
-  "dc_yes": "Tak"
+  "dc_yes": "Tak",
+  "dc_c_mk_c_form": "Wszystko wypełnione",
+  "dc_c_mk_c_free": "Żaden inny profil nie ma tego modelu",
+  "dc_c_mk_c_safe": "Nic w nim nie otwiera, nie płaci i nie jest programem",
+  "dc_c_mk_c_samples": "Każda próbka daje właściwą wagę",
+  "dc_c_mk_c_standard": "Standard pasuje do urządzenia",
+  "dc_c_mk_kind": "Rodzaj urządzenia",
+  "dc_c_mk_standard": "Otwarty standard",
+  "dc_c_mk_ways": "Sposób połączenia",
+  "dc_c_rule_dev_devices": "Opisz urządzenie, które produkujesz lub sprzedajesz, przetestuj je tutaj i wyślij do sprawdzenia. Potem każda firma używa go bez ustawiania.",
+  "dc_dev_1": "Urządzenie, które przyjmuje płatności, otwiera drzwi lub włącza zasilanie, nie może mieć profilu.",
+  "dc_dev_2": "LynkOmni sprawdza i podpisuje każdy profil. Po każdej zmianie jest on ponownie testowany i sprawdzany.",
+  "dc_g_devices": "Profile urządzeń",
+  "dc_g_website": "Na Twojej własnej stronie",
+  "dc_own_1": "Płatność lub sprawdzenie kodu otwiera się we własnym oknie LynkOmni nad Twoją stroną.",
+  "dc_own_2": "Śledzenie pojawia się na samej Twojej stronie, w Twoim wyglądzie. Twój serwer pyta API i przekazuje odpowiedź.",
+  "dc_own_3": "Żadne z nich nie ustawia plików cookie ani niczego nie przechowuje."
  }
 }

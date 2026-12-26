@@ -81,6 +81,8 @@ export interface SiteData { /** LynkDoc's pages, handed in by a page that carrie
   /** Works with LynkOmni: the kinds of hardware the products use (catalog/drivers.v1.json). */
   /** What LynkMap knows of each country (catalog/map.v1.json geo, catalog/map-countries.v1.json) and the credit every map carries. */
   map?: { left: string[]; mph: string[]; power: Record<string, [string[], number, number[]]>; shared: Record<string, string[]>; credit: string };
+  /** The makers' models that were checked, beside their kind (catalog/device-models.v1.json). */
+  models?: { kind: string; name: string }[];
   hardware?: { id: string; by: string[]; std: string[]; used: string[] }[];
   /** The pictures of the connection guides (visuals guide-connect-*), in both themes; the steps beside each say the same in words. */
   guides?: Record<"usb" | "bluetooth" | "network", { light: string; dark: string }> }
@@ -671,12 +673,12 @@ const HW_STD: Record<string, string> = { esc_pos: "ESC/POS", zpl: "ZPL", epl: "E
 const HW_BY: Record<string, string> = { usb: "USB", bluetooth: "Bluetooth", nfc: "NFC", rs485: "RS-485", wiegand: "Wiegand" };
 const HW_PARTNER: readonly string[] = ["payment_partner_path", "tax_authority_path", "satellite_partner_path"];
 /** Works with LynkOmni (DRIVER UPDATE D6, blueprint 89.10 and 95.8): every kind of hardware the products use, with how it connects and
- *  the standards to look for. No maker or model is named: a model joins only after a real test, and none has been tested yet. */
+ *  the standards to look for. A model shows beside its kind only once it passed its test and LynkOmni's own check; until then none is named. */
 export function worksWithHtml(d: SiteData, L: SiteLook): string {
   const t = L.t, rows = menuOrder((d.hardware ?? []).map((k) => ({ id: k.id, label: t(`ws_wo_k_${k.id}`), k })), L.lang).map(({ k, label }) => {
     const std = [...new Set(k.std.map((s) => HW_STD[s]).filter((s): s is string => Boolean(s)))], partner = k.std.some((s) => HW_PARTNER.includes(s));
-    const by = k.by.map((c) => HW_BY[c] ?? t(`ws_wo_cn_${c}`)), used = menuOrder(k.used.map((f) => d.products.find((p) => p.family === f)).filter((p): p is SiteProduct => Boolean(p)).map((p) => ({ id: p.family, label: p.name, p })), L.lang);
-    return `<li class="ws-panel ws-contact ws-worow" data-label="${esc(label)}"><h2>${esc(label)}</h2><dl><div><dt>${esc(t("ws_wo_standards"))}</dt><dd>${partner ? esc(t("ws_wo_partner")) : std.length ? `<bdi>${esc(std.join(", "))}</bdi>` : esc(t("ws_wo_driver"))}</dd></div><div><dt>${esc(t("ws_wo_connects"))}</dt><dd>${by.map((x) => `<bdi>${esc(x)}</bdi>`).join(", ")}</dd></div>${used.length ? `<div><dt>${esc(t("ws_wo_used"))}</dt><dd>${used.map((u) => link(u.p.page, esc(u.label))).join(", ")}</dd></div>` : ""}</dl></li>`; }).join("");
+    const models = (d.models ?? []).filter((m) => m.kind === k.id).map((m) => m.name).sort(); const by = k.by.map((c) => HW_BY[c] ?? t(`ws_wo_cn_${c}`)), used = menuOrder(k.used.map((f) => d.products.find((p) => p.family === f)).filter((p): p is SiteProduct => Boolean(p)).map((p) => ({ id: p.family, label: p.name, p })), L.lang);
+    return `<li class="ws-panel ws-contact ws-worow" data-label="${esc(label)}"><h2>${esc(label)}</h2><dl><div><dt>${esc(t("ws_wo_standards"))}</dt><dd>${partner ? esc(t("ws_wo_partner")) : std.length ? `<bdi>${esc(std.join(", "))}</bdi>` : esc(t("ws_wo_driver"))}</dd></div><div><dt>${esc(t("ws_wo_connects"))}</dt><dd>${by.map((x) => `<bdi>${esc(x)}</bdi>`).join(", ")}</dd></div>${models.length ? `<div><dt>${esc(t("ws_wo_model"))}</dt><dd>${models.map((m) => `<bdi>${esc(m)}</bdi>`).join(", ")}</dd></div>` : ""}${used.length ? `<div><dt>${esc(t("ws_wo_used"))}</dt><dd>${used.map((u) => link(u.p.page, esc(u.label))).join(", ")}</dd></div>` : ""}</dl></li>`; }).join("");
   return plainHero(L, [["/", t("ws_home")], ["/hardware", t("ws_hw_nav")], ["/hardware/works-with", t("ws_wo_nav")]], t("ws_hw_nav"), t("ws_wo_title"), t("ws_wo_lead"))
     + reveal(`<p class="ws-soon">${L.icon("ui-info")}<span>${esc(t("ws_wo_models"))}</span></p><ul class="ws-wolist" data-order="alpha" data-find="off" data-menu="web:works-with">${rows}</ul><article class="ws-panel ws-vt ws-askmodel"><h2>${esc(t("ws_wo_ask"))}</h2><p>${esc(t("ws_wo_ask_text"))}</p><p class="ws-ctas"><button type="button" class="ws-ghost" data-act="fk:suggest:driver">${esc(t("ws_wo_ask_go"))}</button></p></article>${moreList(L, "web:works-more", [["/hardware/check", t("ws_wk_nav")], ["/tools/camera-planner", t("ws_tl_camera_nav")], ["/contact", t("ws_ct_nav")]])}`);
 }

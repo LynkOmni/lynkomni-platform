@@ -114,6 +114,10 @@
   "ch_m_serious": "Is het ernstig, ga dan nu naar de dichtstbijzijnde kliniek of bel om hulp.",
   "ch_m_taken": "{n} Ik heb het genomen",
   "ch_m_try": "Dat klopt niet. Probeer het nog één keer.",
-  "ch_m_wait": "We bellen over {minutes} minuten weer."
+  "ch_m_wait": "We bellen over {minutes} minuten weer.",
+  "ch_menu_suggest": "{n}. Voorstellen",
+  "ch_sg_sample": "De tekst groter maken",
+  "ch_sg_saved": "Bedankt. Uw idee is bewaard.",
+  "ch_sg_write": "Schrijf uw idee in een paar woorden. LynkOmni leest het."
  }
 }

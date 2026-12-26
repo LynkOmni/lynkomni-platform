@@ -404,6 +404,16 @@ class AttendanceVisitors(TypedDict):
 class QueuePlaces(TypedDict):
     id: str
     sections: list[Any]
+class DevicesDevices(TypedDict):
+    id: str
+    kind: str
+    online: bool
+    waiting_records: int
+class DevicesConnections(TypedDict):
+    id: str
+    device: str
+    screen: str
+    state: str
 class QueueWaits(TypedDict):
     id: str
     sections: list[QueueWaitsSections]
@@ -579,10 +589,15 @@ class QueueTicketsNew(TypedDict):
     section: str
     contact: str
     language: NotRequired[str | None]
+class DevicesConnectionsNew(TypedDict):
+    device: str
+    screen: Literal["pos.terminal", "pos.counter_tablet", "pos.merchant_phone", "pos.kitchen_screen", "pos.rider_phone", "pos.customer_display", "bet.counter", "pos.order_board", "stock.scanner", "stock.receiving_station", "rewards.till", "rewards.stand", "pay.till", "pay.qr_stand", "essential.agent_counter", "attend.door", "attend.reception", "attend.visitor_kiosk", "queue.kiosk", "queue.reception", "queue.counter", "queue.counter_screen", "queue.board", "survey.rating_stand", "survey.kiosk", "survey.interviewer", "booking.front_desk", "booking.check_in_kiosk", "booking.ticket_checker", "booking.arrivals_board", "motion.driver_phone", "guard.patrol_phone", "guard.gate_post", "guard.monitoring_wall", "hr.people", "project.site_phone", "files.documents", "files.signing_tablet", "motion.map", "motion.tracker_phone", "motion.dispatch_desk", "motion.bridge", "motion.crew_phone", "motion.shore_office", "motion.cockpit", "motion.flight_ops", "motion.drone_pilot", "motion.hangar", "sentry.control_room"]
 class VotingVotesNew(TypedDict):
     kind: Literal["election_one_seat", "election_many_seats", "party_list", "slate", "primary", "run_off", "by_election", "staged", "multi_ballot", "yes_no", "motion", "amendment", "resolution", "bylaw", "referendum", "confidence", "recall", "written_resolution", "consent", "consensus_round", "text_amendments", "meeting", "roll_call", "delegated", "double_majority", "reserved_seats", "nomination", "consultation", "budget", "petition", "initiative", "deliberation", "lots", "poll", "contest", "recurring", "conflict_of_interest"]
     method: Literal["plurality", "two_round", "approval", "yes_no", "cumulative", "score", "weighted", "quadratic", "star", "majority_judgment", "irv", "stv", "borda", "bucklin", "ranked_pairs", "schulze", "dhondt", "sainte_lague", "modified_sainte_lague", "largest_remainder_hare", "largest_remainder_droop", "largest_remainder_imperiali"]
     choices: list[Any]
+class DevicesConnectionsChange(TypedDict):
+    state: str
 class CrmContactsChange(TypedDict):
     fields: dict[str, Any]
 class ProjectsTasksChange(TypedDict):
@@ -1099,6 +1114,19 @@ class _TranslationTexts:
     def make(self, fields: TranslationTextsNew, repeat_key: str | None = None) -> dict[str, Any]: ...
 class _Translation:
     texts: _TranslationTexts
+class _DevicesDevices:
+    def list(self, **query: Any) -> Page[DevicesDevices]: ...
+    def each(self, **query: Any) -> Iterator[DevicesDevices]: ...
+    def get(self, id: str, **query: Any) -> DevicesDevices: ...
+class _DevicesConnections:
+    def list(self, **query: Any) -> Page[DevicesConnections]: ...
+    def each(self, **query: Any) -> Iterator[DevicesConnections]: ...
+    def get(self, id: str, **query: Any) -> DevicesConnections: ...
+    def make(self, fields: DevicesConnectionsNew, repeat_key: str | None = None) -> DevicesConnections: ...
+    def change(self, id: str, fields: DevicesConnectionsChange, repeat_key: str | None = None) -> DevicesConnections: ...
+class _Devices:
+    devices: _DevicesDevices
+    connections: _DevicesConnections
 class _IdentityIdentity:
     def list(self, **query: Any) -> Page[dict[str, Any]]: ...
     def each(self, **query: Any) -> Iterator[dict[str, Any]]: ...
@@ -1446,6 +1474,7 @@ class LynkOmni:
     ops: _Ops
     storefront: _Storefront
     translation: _Translation
+    devices: _Devices
     identity: _Identity
     usernames: _Usernames
     documents: _Documents

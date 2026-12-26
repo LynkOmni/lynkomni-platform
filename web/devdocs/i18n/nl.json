@@ -158,6 +158,22 @@
   "dc_x_wrong_fields": "Sommige velden ontbreken, kloppen niet of zijn hier niet bekend. Bekijk de lijst met velden van deze toestemming.",
   "dc_x_wrong_method": "Op dit adres leest GET, maakt POST en wijzigt PATCH een record.",
   "dc_x_wrong_network": "De sleutel mag niet vanaf dit netwerk. Voeg het adres toe aan de sleutel.",
-  "dc_yes": "Ja"
+  "dc_yes": "Ja",
+  "dc_c_mk_c_form": "Alles is ingevuld",
+  "dc_c_mk_c_free": "Geen ander profiel heeft dit model",
+  "dc_c_mk_c_safe": "Niets erin opent, betaalt of is een programma",
+  "dc_c_mk_c_samples": "Elk voorbeeld geeft het juiste gewicht",
+  "dc_c_mk_c_standard": "De standaard past bij het apparaat",
+  "dc_c_mk_kind": "Soort apparaat",
+  "dc_c_mk_standard": "De open standaard",
+  "dc_c_mk_ways": "Hoe het verbinding maakt",
+  "dc_c_rule_dev_devices": "Beschrijf een apparaat dat u maakt of verkoopt, test het hier en stuur het ter controle. Daarna gebruikt elk bedrijf het zonder instellen.",
+  "dc_dev_1": "Een apparaat dat betalingen aanneemt, deuren opent of stroom schakelt, kan geen profiel hebben.",
+  "dc_dev_2": "LynkOmni controleert en ondertekent elk profiel. Na elke wijziging wordt het opnieuw getest en gecontroleerd.",
+  "dc_g_devices": "Apparaatprofielen",
+  "dc_g_website": "Op uw eigen website",
+  "dc_own_1": "Betalen of een code controleren opent in een eigen venster van LynkOmni boven uw pagina.",
+  "dc_own_2": "De tracker staat op uw pagina zelf, in uw eigen stijl. Uw server vraagt de API en geeft het antwoord door.",
+  "dc_own_3": "Geen van beide plaatst een cookie of bewaart iets."
  }
 }

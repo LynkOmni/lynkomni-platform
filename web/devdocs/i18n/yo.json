@@ -158,6 +158,22 @@
   "dc_x_wrong_fields": "Àwọn àyè kan kò sí, wọ́n ṣàṣìṣe tàbí a kò mọ̀ wọ́n níbí. Ẹ wo àkójọ àwọn àyè ìyọ̀ǹda yìí.",
   "dc_x_wrong_method": "Ní àdírẹ́sì yìí, GET ń kà, POST ń ṣẹ̀dá, PATCH sì ń yí àkọsílẹ̀ padà.",
   "dc_x_wrong_network": "A kò gba kọ́kọ́rọ́ náà láti nẹ́tíwọ́ọ̀kì yìí. Ẹ fi àdírẹ́sì náà kún kọ́kọ́rọ́ náà.",
-  "dc_yes": "Bẹ́ẹ̀ni"
+  "dc_yes": "Bẹ́ẹ̀ni",
+  "dc_c_mk_c_form": "Gbogbo rẹ̀ ti kún",
+  "dc_c_mk_c_free": "Kò sí àpèjúwe mìíràn tó ní irú èyí",
+  "dc_c_mk_c_safe": "Kò sí ohun tó ń ṣí, sanwó tàbí jẹ́ ètò nínú rẹ̀",
+  "dc_c_mk_c_samples": "Àpẹẹrẹ kọ̀ọ̀kan fúnni ní ìwọ̀n tó tọ́",
+  "dc_c_mk_c_standard": "Ìlànà náà bá ẹ̀rọ mu",
+  "dc_c_mk_kind": "Irú ẹ̀rọ",
+  "dc_c_mk_standard": "Ìlànà ṣíṣí tó ń lò",
+  "dc_c_mk_ways": "Bí ó ṣe ń so pọ̀",
+  "dc_c_rule_dev_devices": "Ṣàpèjúwe ẹ̀rọ tí ẹ ń ṣe tàbí tà, dán an wò níbí, kí ẹ sì fi ránṣẹ́ fún àyẹ̀wò. Lẹ́yìn náà gbogbo iléeṣẹ́ yóò lò ó láìṣe ètò kankan.",
+  "dc_dev_1": "Ẹ̀rọ tó ń gba owó, tó ń ṣí ilẹ̀kùn tàbí tó ń darí iná kò lè ní àpèjúwe.",
+  "dc_dev_2": "LynkOmni ń ṣàyẹ̀wò gbogbo àpèjúwe, ó sì ń fọwọ́ sí i. Lẹ́yìn àyípadà èyíkéyìí, a óò tún dán an wò, a óò sì tún ṣàyẹ̀wò rẹ̀.",
+  "dc_g_devices": "Àpèjúwe àwọn ẹ̀rọ",
+  "dc_g_website": "Lórí ìkànnì tiyín",
+  "dc_own_1": "Ìsanwó tàbí àyẹ̀wò kóòdù máa ń ṣí nínú fèrèsé LynkOmni fúnra rẹ̀ lórí ojú ìwé yín.",
+  "dc_own_2": "Olùtọpa máa ń hàn lórí ojú ìwé yín gan-an, ní ìrísí tiyín. Sáfà yín ń béèrè lọ́wọ́ API, ó sì ń fi èsì ránṣẹ́.",
+  "dc_own_3": "Kò sí èyí tó ń fi kúkì sílẹ̀ tàbí tó ń tọ́jú ohunkóhun."
  }
 }

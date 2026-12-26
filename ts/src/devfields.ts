@@ -70,7 +70,7 @@ function rfxProduct(f: DevFields): string | null {
 /** Why an item cannot be listed, in the shop's own order of checks. */
 const rfxListing = (f: DevFields): string | null => (f["barcode"] && !rfxBar(f["barcode"] as string) ? "this is not a product's barcode number: check each digit" : !(f["name"] as string).trim() || (f["price_minor"] as number) < 0 ? "a listing has a name and a whole price" : rfxInt(f["on_hand_thousandths"]) < 0 ? "a count is nothing or more" : !rfxWaysOf(f).length ? "say how this item is received" : null);
 const RFX_WORKS: Record<string, (p: DevPlace, r: DevRecord, now: number) => DevFields> = {
-  "ops.apps": (p, r) => { const x = rfxOwnApps(p), a = x.app(r.id); return a ? stAppShown(x, a) : {}; }, "ops.records": (p, r) => { const x = rfxOwnApps(p), y = x.rows.find((z) => z.id === r.id); return y ? stRowShown(x, y) : {}; },
+  "devices.connections": (_p, r) => ({ state: r.fields["state"] ?? "connected" }), "ops.apps": (p, r) => { const x = rfxOwnApps(p), a = x.app(r.id); return a ? stAppShown(x, a) : {}; }, "ops.records": (p, r) => { const x = rfxOwnApps(p), y = x.rows.find((z) => z.id === r.id); return y ? stRowShown(x, y) : {}; },
   "pos.orders": (p, r, now) => {
     const lines = ((r.fields["lines"] ?? []) as { product: string; quantity_thousandths: number; unit_minor: number }[]).map((l) => ({ product: l.product, name: p.records.find((x) => x.kind === "pos.catalog" && x.id === l.product)?.fields["name"] ?? "", quantity_thousandths: l.quantity_thousandths, unit_minor: l.unit_minor, total_minor: rfxRound(l.quantity_thousandths, l.unit_minor, 1000) }));
     const end = r.at + RFX.order_answer_s, state = (r.fields["state"] as string) || (now >= end ? "lapsed" : "placed"); return { state, answer_by: state === "placed" ? end : null, lines, total_minor: lines.reduce((a, l) => a + l.total_minor, 0) };
@@ -157,6 +157,7 @@ export function devRefuses(p: DevPlace, scope: string, body: DevFields, id: stri
     else { if (!step) return no(422, "step is needed"); const was = find("trace.passes", id)?.fields["step"] as string | undefined; if (was && RFX.pass_ends.includes(was)) return no(422, says["after_end"]!); if (given("to") !== (step === "handed_over")) return no(422, says["line"]!); }
   }
   if (scope === "ops:records.write") { const r = stAppWrites(rfxOwnApps(p), body, id); return r.ok ? null : no(r.status, r.why); }
+  if (scope === "devices:connections.write" && !id && !find("devices.devices", body["device"])) return no(404, "there is no such record");
   if (scope === "chat:statuses.write") return !find("hr.staff", body["person"]) ? no(404, "there is no such record") : (body["custom"] ?? null) !== null ? no(422, RFX.chat.says["custom"]!) : null;
   if (scope === "chat:notices.write") return !find("hr.staff", body["person"]) ? no(404, "there is no such record") : String(body["about"] ?? "").trim() ? null : no(422, RFX.chat.says["empty"]!);
   if (scope === "chat:messages.write" || scope === "chat:conversations.write") {

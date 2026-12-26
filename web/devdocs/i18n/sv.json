@@ -158,6 +158,22 @@
   "dc_x_wrong_fields": "Några fält saknas, är fel eller är okända här. Se listan över fält för den här behörigheten.",
   "dc_x_wrong_method": "På den här adressen läser GET, skapar POST och ändrar PATCH en post.",
   "dc_x_wrong_network": "Nyckeln tillåts inte från det här nätverket. Lägg till adressen i nyckeln.",
-  "dc_yes": "Ja"
+  "dc_yes": "Ja",
+  "dc_c_mk_c_form": "Allt är ifyllt",
+  "dc_c_mk_c_free": "Ingen annan profil har den här modellen",
+  "dc_c_mk_c_safe": "Inget i den öppnar, betalar eller är ett program",
+  "dc_c_mk_c_samples": "Varje exempel ger rätt vikt",
+  "dc_c_mk_c_standard": "Standarden passar enheten",
+  "dc_c_mk_kind": "Typ av enhet",
+  "dc_c_mk_standard": "Öppen standard",
+  "dc_c_mk_ways": "Så ansluts den",
+  "dc_c_rule_dev_devices": "Beskriv en enhet som du tillverkar eller säljer, testa den här och skicka den för granskning. Sedan använder alla företag den utan inställningar.",
+  "dc_dev_1": "En enhet som tar emot betalningar, öppnar dörrar eller styr ström kan inte ha en profil.",
+  "dc_dev_2": "LynkOmni kontrollerar och signerar varje profil. Efter en ändring testas och kontrolleras den på nytt.",
+  "dc_g_devices": "Enhetsprofiler",
+  "dc_g_website": "På din egen webbplats",
+  "dc_own_1": "Att betala eller kontrollera en kod öppnas i LynkOmnis eget fönster över din sida.",
+  "dc_own_2": "Spårningen visas på själva din sida, i ditt eget utseende. Din server frågar API:et och skickar svaret vidare.",
+  "dc_own_3": "Ingen av dem sätter kakor eller sparar något."
  }
 }

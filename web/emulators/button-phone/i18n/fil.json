@@ -114,6 +114,10 @@
   "ch_m_serious": "Kung malubha, pumunta na sa pinakamalapit na klinika o humingi ng tulong.",
   "ch_m_taken": "{n} Nainom ko na",
   "ch_m_try": "Hindi iyon tama. Subukan pa nang isang beses.",
-  "ch_m_wait": "Tatawag ulit kami pagkaraan ng {minutes} minuto."
+  "ch_m_wait": "Tatawag ulit kami pagkaraan ng {minutes} minuto.",
+  "ch_menu_suggest": "{n}. Magmungkahi",
+  "ch_sg_sample": "Palakihin ang mga letra",
+  "ch_sg_saved": "Salamat. Na-save na ang inyong ideya.",
+  "ch_sg_write": "Isulat ang inyong ideya sa ilang salita. Babasahin ito ng LynkOmni."
  }
 }

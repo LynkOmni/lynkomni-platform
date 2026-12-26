@@ -106,6 +106,7 @@
   "fk_votes": "Amajwi: {n}",
   "fk_what": "Bijyanye n'iki?",
   "fk_wrong": "Hari ikitagenda?",
-  "fk_wrong_note": "Ikibazo cy'imikorere gifungura dosiye y'ubufasha, kugira ngo kitazimira mu bitekerezo. Ikibazo cy'umutekano kijya muri raporo y'umutekano."
+  "fk_wrong_note": "Ikibazo cy'imikorere gifungura dosiye y'ubufasha, kugira ngo kitazimira mu bitekerezo. Ikibazo cy'umutekano kijya muri raporo y'umutekano.",
+  "fk_qr": "Ufite igitekerezo cyo kunoza ibi? Sikana na telefone yawe."
  }
 }

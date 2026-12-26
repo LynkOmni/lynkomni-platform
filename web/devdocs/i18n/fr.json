@@ -158,6 +158,22 @@
   "dc_x_wrong_fields": "Des champs manquent, sont faux ou ne sont pas connus ici. Consultez la liste des champs de cette autorisation.",
   "dc_x_wrong_method": "À cette adresse, GET lit, POST crée et PATCH modifie une fiche.",
   "dc_x_wrong_network": "La clé n'est pas permise depuis ce réseau. Ajoutez l'adresse à la clé.",
-  "dc_yes": "Oui"
+  "dc_yes": "Oui",
+  "dc_c_mk_c_form": "Tout est rempli",
+  "dc_c_mk_c_free": "Aucun autre profil ne porte ce modèle",
+  "dc_c_mk_c_safe": "Rien ne s'ouvre, ne paie ni ne s'exécute",
+  "dc_c_mk_c_samples": "Chaque exemple donne le bon poids",
+  "dc_c_mk_c_standard": "La norme convient à l'appareil",
+  "dc_c_mk_kind": "Type d'appareil",
+  "dc_c_mk_standard": "Norme ouverte utilisée",
+  "dc_c_mk_ways": "Mode de connexion",
+  "dc_c_rule_dev_devices": "Décrivez un appareil que vous fabriquez ou vendez, testez-le ici, puis envoyez-le pour vérification. Ensuite, chaque commerce l'utilise sans réglage.",
+  "dc_dev_1": "Un appareil qui encaisse des paiements, ouvre des portes ou commande le courant ne peut pas avoir de profil.",
+  "dc_dev_2": "LynkOmni vérifie et signe chaque profil. Après toute modification, il est testé et vérifié à nouveau.",
+  "dc_g_devices": "Profils d'appareils",
+  "dc_g_website": "Sur votre propre site web",
+  "dc_own_1": "Payer ou vérifier un code s'ouvre dans une fenêtre propre à LynkOmni, au-dessus de votre page.",
+  "dc_own_2": "Le suivi s'affiche sur votre page elle-même, à votre image. Votre serveur interroge l'API et transmet la réponse.",
+  "dc_own_3": "Aucun des deux ne dépose de cookie ni ne garde quoi que ce soit."
  }
 }
