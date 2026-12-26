@@ -7,6 +7,7 @@ import type { AdGood } from "./admediaview.js";
 import { palette } from "./branding.js";
 import { noticeHtml } from "./errorbox.js";
 import { fileName, saveFile, zip } from "./outputs.js";
+import { enhanceFields, pictureHtml } from "./placeholder.js";
 import { qrMatrix } from "./qr.js";
 import { tokens } from "./tokens.js";
 
@@ -34,15 +35,16 @@ export class AdLayoutPage {
   /** The preview follows what is typed; only the picture changes, no box is drawn again. */
   async follow(): Promise<void> {
     if (!this.id || typeof document === "undefined" || !this.k() || this.busy) return; const key = JSON.stringify([this.id, this.parts(), this.k()!.brand().colour, this.s.photos()[0]?.length ?? 0]); if (key === this.key) return; this.key = key; const n = ++this.n, pic = await this.pictures(); await document.fonts?.ready; if (n !== this.n || !this.id) return;
-    const [w, h] = AD_LAYOUTS.picture, [c, g] = alvCanvas(w / 2, h / 2); this.bad = adPaint(g, this.id, w / 2, h / 2, this.parts(), pic, this.colours(), this.k()!.lang()); this.shown = c.toDataURL("image/webp", 0.85); const i = document.getElementById("adLayPic") as HTMLImageElement | null, b = document.getElementById("adLayBad"); if (i) { i.src = this.shown; i.hidden = false; } if (b && this.L) b.innerHTML = this.badHtml(this.L);
+    const [w, h] = AD_LAYOUTS.picture, [c, g] = alvCanvas(w / 2, h / 2); this.bad = adPaint(g, this.id, w / 2, h / 2, this.parts(), pic, this.colours(), this.k()!.lang()); this.shown = c.toDataURL("image/webp", 0.85); const i = document.getElementById("adLayPic") as HTMLElement | null, b = document.getElementById("adLayBad"); if (i && this.L) { i.innerHTML = this.picHtml(this.L); enhanceFields(i, this.L.t); } if (b && this.L) b.innerHTML = this.badHtml(this.L);
   }
+  private picHtml(L: AlvLook): string { return this.shown ? pictureHtml(this.shown, L.t("adp_ly_alt", { n: this.parts().head }), AD_LAYOUTS.picture.join(" / ")) : ""; }
   private badHtml(L: AlvLook): string { return this.bad.length ? noticeHtml(L.t, { level: "warning", text: L.t("adp_ly_long", { n: this.bad.map((x) => L.t(ALV_BAD[x] ?? "adp_words")).join(", ") }) }) : ""; }
   html(L: AlvLook): string {
     this.L = L; const k = this.k(); if (!k) return ""; const { t, esc } = L, goods = k.goods(), offers = Object.entries(k.offers()), b = (act: string, word: string, main = false): string => `<button type="button" class="${main ? L.btn.primary : L.btn.secondary}" data-act="adp:stu_l_${act}"${this.busy ? ` disabled data-why="${esc(t("adp_ly_busy"))}"` : ""}>${esc(t(word))}</button>`;
     const pick = (id: string, word: string, key: string, now: string, rows: [string, string][]): string => (rows.length ? `<label class="sv-field" for="${id}"><span>${esc(t(word))}</span><select id="${id}" data-in="adp:stu_l_${key}"><option value="">${esc(t("adp_se_one"))}</option>${rows.map(([v, n]) => `<option value="${esc(v)}"${v === now ? " selected" : ""}>${esc(n)}</option>`).join("")}</select></label>` : "");
     queueMicrotask(() => { void this.follow(); });
     return `<h4>${esc(t("adp_ly_title"))}</h4><p class="sv-note">${esc(t("adp_ly_note"))}</p><div class="sv-chips" role="group" aria-label="${esc(t("adp_ly_title"))}">${[...adLayoutIds()].map((x): [LayId, string] => [x, t(ALV_NAME[x])]).sort((a, z) => a[1].localeCompare(z[1], L.locale)).map(([x, n]) => `<button type="button" class="${L.btn.secondary}" aria-pressed="${x === this.id}" data-act="adp:stu_l_id:${x}">${esc(n)}</button>`).join("")}</div>
-      ${this.id ? `${pick("adLayGood", "adp_ly_good", "good", this.good, goods.map((g) => [g.id, `${g.name} · ${g.price}`]))}${pick("adLayOffer", "adp_ly_offer", "offer", this.offer, offers.map(([i, o]) => [i, o.name]))}<div class="ad-frame ad-lay"><img id="adLayPic" class="ad-pic" alt="${esc(t("adp_ly_alt", { n: this.parts().head }))}"${this.shown ? ` src="${esc(this.shown)}"` : " hidden"}></div><div id="adLayBad" aria-live="polite">${this.badHtml(L)}</div>${this.busy ? `<p role="status">${esc(t("adp_ly_busy"))}</p>` : this.done ? noticeHtml(t, { level: this.done === "adp_ly_no_film" ? "warning" : "success", text: t(this.done) }) : ""}<p class="sv-btns">${b("use", "adp_ly_use", true)}${b("film", "adp_ly_film")}${b("banners", "adp_ly_banners")}${b("print", "adp_ly_print")}</p>` : ""}`;
+      ${this.id ? `${pick("adLayGood", "adp_ly_good", "good", this.good, goods.map((g) => [g.id, `${g.name} · ${g.price}`]))}${pick("adLayOffer", "adp_ly_offer", "offer", this.offer, offers.map(([i, o]) => [i, o.name]))}<div class="ad-frame ad-lay"><div id="adLayPic">${this.picHtml(L)}</div></div><div id="adLayBad" aria-live="polite">${this.badHtml(L)}</div>${this.busy ? `<p role="status">${esc(t("adp_ly_busy"))}</p>` : this.done ? noticeHtml(t, { level: this.done === "adp_ly_no_film" ? "warning" : "success", text: t(this.done) }) : ""}<p class="sv-btns">${b("use", "adp_ly_use", true)}${b("film", "adp_ly_film")}${b("banners", "adp_ly_banners")}${b("print", "adp_ly_print")}</p>` : ""}`;
   }
   input(w: string, v: string): "redraw" { this.done = ""; if (w === "stu_l_good") this.good = v; else if (w === "stu_l_offer") this.offer = v; return "redraw"; }
   /** done() draws the page again once something is finished. */
@@ -59,7 +61,7 @@ export class AdLayoutPage {
   }
   private async paper(): Promise<string> {
     const [w, h] = AD_LAYOUTS.paper.pixels, [c, g] = alvCanvas(w, h); this.bad = adPaint(g, this.id as LayId, w, h, this.parts(true), await this.pictures(), this.colours(), this.k()!.lang()); const f = document.createElement("iframe"); f.setAttribute("aria-hidden", "true"); f.style.cssText = "position:fixed;inline-size:0;block-size:0;border:0";
-    f.srcdoc = `<!doctype html><style>@page{margin:0}html,body{margin:0}img{display:block;width:100vw;height:auto}</style><img alt="" src="${c.toDataURL("image/jpeg", 0.92)}">`; document.body.appendChild(f); f.onload = () => { f.contentWindow?.focus(); f.contentWindow?.print(); setTimeout(() => { f.remove(); }, 60_000); }; return "";
+    f.srcdoc = `<!doctype html><style>@page{margin:0}html,body{margin:0}img{display:block;width:100vw;height:auto}</style><body></body>`; const pic = new Image(); pic.src = c.toDataURL("image/jpeg", 0.92); await pic.decode(); document.body.appendChild(f); f.onload = () => { f.contentDocument?.body.appendChild(pic); f.contentWindow?.focus(); f.contentWindow?.print(); setTimeout(() => { f.remove(); }, 60_000); }; return "";
   }
   /** Photos and words as a short video without sound: a slow zoom, one photo after another, captions beside it. */
   private async film(): Promise<string> {
