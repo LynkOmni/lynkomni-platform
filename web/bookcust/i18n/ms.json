@@ -840,6 +840,16 @@
   "bc_z_water": "Anak saya pandai berenang dan boleh masuk ke air",
   "bc_z_which": "Pelan yang mana?",
   "bc_z_yes": "Ya, {name} pergi",
-  "bc_z_your_days": "Hari anda"
+  "bc_z_your_days": "Hari anda",
+  "bc_y_change": "Terima kasih. Anda boleh menukar pilihan sehingga {day}.",
+  "bc_y_h": "Pelan mana yang anda suka?",
+  "bc_y_how": "Orang yang merancang majlis menghantar ini. Anda tidak perlu akaun dan tidak memberi nama.",
+  "bc_y_made": "Dibuat dengan LynkLayout",
+  "bc_y_make": "Buat Milik Anda",
+  "bc_y_make_how": "Salinan anda sendiri, tanpa tetamu, dibuka dalam Pelan Saya apabila anda log masuk.",
+  "bc_y_mine": "Pilihan Anda",
+  "bc_y_over": "Pautan ini telah tamat.",
+  "bc_y_over_how": "Minta yang baharu daripada orang yang menghantarnya.",
+  "bc_y_pick": "Pilih Ini"
  }
 }

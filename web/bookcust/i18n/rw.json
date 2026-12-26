@@ -840,6 +840,16 @@
   "bc_z_water": "Umwana wanjye azi koga kandi ashobora kujya mu mazi",
   "bc_z_which": "Iyihe gahunda?",
   "bc_z_yes": "Yego, {name} aragenda",
-  "bc_z_your_days": "Iminsi yawe"
+  "bc_z_your_days": "Iminsi yawe",
+  "bc_y_change": "Murakoze. Ushobora guhindura amahitamo yawe kugeza {day}.",
+  "bc_y_h": "Ni ikihe gishushanyo ukunda?",
+  "bc_y_how": "Utegura ibirori ni we wakoherereje ibi. Ntukeneye konti kandi nta zina utanga.",
+  "bc_y_made": "Byakozwe na LynkLayout",
+  "bc_y_make": "Kora icyawe",
+  "bc_y_make_how": "Kopi yawe bwite, itarimo abashyitsi, ifungukira mu Bishushanyo byanjye winjiye.",
+  "bc_y_mine": "Amahitamo yawe",
+  "bc_y_over": "Uyu murongo wararangiye.",
+  "bc_y_over_how": "Saba undi mushya uwawohereje.",
+  "bc_y_pick": "Hitamo iki"
  }
 }

@@ -840,6 +840,16 @@
   "bc_z_water": "Anak saya bisa berenang dan boleh masuk air",
   "bc_z_which": "Paket yang mana?",
   "bc_z_yes": "Ya, {name} ikut",
-  "bc_z_your_days": "Hari Anda"
+  "bc_z_your_days": "Hari Anda",
+  "bc_y_change": "Terima kasih. Anda bisa mengubah pilihan sampai {day}.",
+  "bc_y_h": "Denah mana yang Anda suka?",
+  "bc_y_how": "Orang yang merencanakan pestanya mengirimkan ini. Anda tidak perlu akun dan tidak memberi nama.",
+  "bc_y_made": "Dibuat dengan LynkLayout",
+  "bc_y_make": "Buat Milik Anda",
+  "bc_y_make_how": "Salinan Anda sendiri, tanpa tamu, terbuka di Denah Saya saat Anda masuk.",
+  "bc_y_mine": "Pilihan Anda",
+  "bc_y_over": "Tautan ini sudah berakhir.",
+  "bc_y_over_how": "Mintalah yang baru kepada orang yang mengirimnya.",
+  "bc_y_pick": "Pilih Ini"
  }
 }

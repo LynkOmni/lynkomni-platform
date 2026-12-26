@@ -840,6 +840,16 @@
   "bc_z_water": "Ɗana ya iya iyo kuma zai iya shiga ruwa",
   "bc_z_which": "Wane tsari?",
   "bc_z_yes": "Eh, {name} zai tafi",
-  "bc_z_your_days": "Kwanakinka"
+  "bc_z_your_days": "Kwanakinka",
+  "bc_y_change": "Na gode. Za ka iya canza zaɓinka har zuwa {day}.",
+  "bc_y_h": "Wane tsari kake so?",
+  "bc_y_how": "Wanda yake shirya bikin ne ya aiko maka wannan. Ba ka buƙatar asusu kuma ba ka ba da suna.",
+  "bc_y_made": "An yi da LynkLayout",
+  "bc_y_make": "Yi naka",
+  "bc_y_make_how": "Kwafinka, ba tare da baƙi ba, zai buɗe a Tsare-tsarena idan ka shiga.",
+  "bc_y_mine": "Zaɓinka",
+  "bc_y_over": "Wannan hanyar haɗi ta ƙare.",
+  "bc_y_over_how": "Nemi sabuwa daga wanda ya aiko ta.",
+  "bc_y_pick": "Zaɓi wannan"
  }
 }

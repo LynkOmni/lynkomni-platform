@@ -833,5 +833,15 @@
  "bc_q_wait_did": "Your time stays. We ask you again before the day.",
  "bc_q_stand": "The person you chose cannot come. Someone with the same training sees you at the same time.",
  "bc_q_moved": "This place has moved. The new address: {address}",
- "bc_q_fee": "The fee of {amount} goes back to you. You were sent the old address."
+ "bc_q_fee": "The fee of {amount} goes back to you. You were sent the old address.",
+ "bc_y_h": "Which layout do you like?",
+ "bc_y_how": "The person who plans the party sent you this. You need no account and give no name.",
+ "bc_y_pick": "Choose This",
+ "bc_y_mine": "Your Choice",
+ "bc_y_change": "Thank you. You can change your choice until {day}.",
+ "bc_y_over": "This link has ended.",
+ "bc_y_over_how": "Ask the person who sent it for a new one.",
+ "bc_y_made": "Made with LynkLayout",
+ "bc_y_make": "Make Yours",
+ "bc_y_make_how": "Your own copy, without any guests, opens in My Layouts when you sign in."
 }

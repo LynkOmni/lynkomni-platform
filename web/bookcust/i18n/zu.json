@@ -840,6 +840,16 @@
   "bc_z_water": "Ingane yami iyakwazi ukubhukuda futhi ingangena emanzini",
   "bc_z_which": "Yiluphi uhlelo?",
   "bc_z_yes": "Yebo, u-{name} uyahamba",
-  "bc_z_your_days": "Izinsuku zakho"
+  "bc_z_your_days": "Izinsuku zakho",
+  "bc_y_change": "Siyabonga. Ungashintsha ukukhetha kwakho kuze kube ngu-{day}.",
+  "bc_y_h": "Uthanda luphi uhlelo?",
+  "bc_y_how": "Umuntu ohlela umcimbi ukuthumelele lokhu. Awudingi i-akhawunti futhi awunikezi igama.",
+  "bc_y_made": "Yenziwe nge-LynkLayout",
+  "bc_y_make": "Yenza Olwakho",
+  "bc_y_make_how": "Ikhophi yakho, engenazivakashi, ivuleka Ezinhlelweni Zami lapho ungena.",
+  "bc_y_mine": "Ukukhetha Kwakho",
+  "bc_y_over": "Lesi sixhumanisi siphelile.",
+  "bc_y_over_how": "Cela esisha kumuntu osithumele.",
+  "bc_y_pick": "Khetha Lolu"
  }
 }

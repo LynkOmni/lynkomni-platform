@@ -4,7 +4,7 @@
 import { LAYOUTS } from "./layouts.generated.js";
 import { fileName } from "./outputs.js";
 import { noticeHtml } from "./errorbox.js";
-import { pfRead } from "./planfile.js";
+import { plfRead } from "./planfile.js";
 import type { PpBook, PpReady } from "./placeplan.js";
 import { psPrice, psState } from "./plansaved.js";
 import type { PsItem, PsOrg, PsTier, PsWhy } from "./plansaved.js";
@@ -64,6 +64,6 @@ export class PlanMine {
     const m = this.h.mine()[Number(this.open)]; if (this.open && m) { const f = v.trim().slice(0, 40); if (f) m.folder = f; else { delete m.folder; } if (this.folder && f !== this.folder) this.folder = ""; } return true;
   }
   /** A layout somebody kept as a file, read on this device; it is opened for work and has to be confirmed anew. */
-  read(text: string): PpBook | null { const b = pfRead(text); if (!b) { this.h.tell("warning", this.h.t("pp_s_file_bad")); return null; } b.name = this.free(b.name); this.h.tell("success", this.h.t("pp_s_file_ok", { name: b.name })); return b; }
+  read(text: string): PpBook | null { const b = plfRead(text); if (!b) { this.h.tell("warning", this.h.t("pp_s_file_bad")); return null; } b.name = this.free(b.name); this.h.tell("success", this.h.t("pp_s_file_ok", { name: b.name })); return b; }
   private download(m: PvKept): void { const u = URL.createObjectURL(new Blob([m.book], { type: "application/json" })), a = document.createElement("a"); a.href = u; a.download = fileName(m.name, "json"); a.click(); setTimeout(() => URL.revokeObjectURL(u), 1000); }
 }

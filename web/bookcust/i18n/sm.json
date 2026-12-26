@@ -840,6 +840,16 @@
   "bc_z_water": "E iloa e laʻu tama ona aʻau ma e mafai ona alu i le vai",
   "bc_z_which": "O le fea fuafuaga?",
   "bc_z_yes": "Ioe, e alu {name}",
-  "bc_z_your_days": "O ou aso"
+  "bc_z_your_days": "O ou aso",
+  "bc_y_change": "Faʻafetai. E mafai ona e suia lau filifiliga seʻi oʻo i le {day}.",
+  "bc_y_h": "O le fea ata e te fiafia i ai?",
+  "bc_y_how": "Na lafo atu lenei mea e lē o loʻo fuafuaina le fiafia. E lē manaʻomia se teugatupe ma e te lē tuʻuina atu se igoa.",
+  "bc_y_made": "Faia i le LynkLayout",
+  "bc_y_make": "Fai Lau Lava",
+  "bc_y_make_how": "O lau lava kopi, e aunoa ma ni malo, e tatala i Aʻu Ata pe a e saini i totonu.",
+  "bc_y_mine": "Lau Filifiliga",
+  "bc_y_over": "Ua muta lenei fesoʻotaʻiga.",
+  "bc_y_over_how": "Ole atu mo se mea fou i lē na lafoina mai.",
+  "bc_y_pick": "Filifili Lenei"
  }
 }

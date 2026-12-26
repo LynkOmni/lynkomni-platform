@@ -840,6 +840,16 @@
   "bc_z_water": "Moje dete ume da pliva i sme u vodu",
   "bc_z_which": "Koji plan?",
   "bc_z_yes": "Da, {name} ide",
-  "bc_z_your_days": "Vaši dani"
+  "bc_z_your_days": "Vaši dani",
+  "bc_y_change": "Hvala. Izbor možete promeniti do {day}.",
+  "bc_y_h": "Koji raspored vam se sviđa?",
+  "bc_y_how": "Ovo vam je poslala osoba koja priprema slavlje. Ne treba vam nalog i ne dajete ime.",
+  "bc_y_made": "Napravljeno uz LynkLayout",
+  "bc_y_make": "Napravi svoj",
+  "bc_y_make_how": "Vaša kopija, bez gostiju, otvara se u Mojim rasporedima kada se prijavite.",
+  "bc_y_mine": "Vaš izbor",
+  "bc_y_over": "Ovaj link je istekao.",
+  "bc_y_over_how": "Zatražite novi od osobe koja ga je poslala.",
+  "bc_y_pick": "Izaberi ovaj"
  }
 }

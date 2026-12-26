@@ -840,6 +840,16 @@
   "bc_z_water": "Marunong lumangoy ang anak ko at puwedeng lumusong sa tubig",
   "bc_z_which": "Aling plan?",
   "bc_z_yes": "Oo, sasama si {name}",
-  "bc_z_your_days": "Mga araw ninyo"
+  "bc_z_your_days": "Mga araw ninyo",
+  "bc_y_change": "Salamat. Mababago mo ang pinili mo hanggang {day}.",
+  "bc_y_h": "Aling ayos ang gusto mo?",
+  "bc_y_how": "Ipinadala ito ng taong nagpaplano ng party. Hindi kailangan ng account at walang ibibigay na pangalan.",
+  "bc_y_made": "Ginawa gamit ang LynkLayout",
+  "bc_y_make": "Gumawa ng Sa Iyo",
+  "bc_y_make_how": "Ang sarili mong kopya, walang mga bisita, ay magbubukas sa Mga Ayos Ko kapag nag-sign in ka.",
+  "bc_y_mine": "Ang Pinili Mo",
+  "bc_y_over": "Tapos na ang link na ito.",
+  "bc_y_over_how": "Humingi ng bago sa taong nagpadala nito.",
+  "bc_y_pick": "Piliin Ito"
  }
 }

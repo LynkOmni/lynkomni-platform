@@ -840,6 +840,16 @@
   "bc_z_water": "O meu filho sabe nadar e pode entrar na água",
   "bc_z_which": "Qual plano?",
   "bc_z_yes": "Sim, {name} vai",
-  "bc_z_your_days": "Os seus dias"
+  "bc_z_your_days": "Os seus dias",
+  "bc_y_change": "Obrigado. Pode mudar a sua escolha até {day}.",
+  "bc_y_h": "De que planta gosta mais?",
+  "bc_y_how": "Quem organiza a festa enviou-lhe isto. Não precisa de conta nem de dar o nome.",
+  "bc_y_made": "Feito com LynkLayout",
+  "bc_y_make": "Crie a sua",
+  "bc_y_make_how": "A sua própria cópia, sem convidados, abre em As minhas plantas quando inicia sessão.",
+  "bc_y_mine": "A sua escolha",
+  "bc_y_over": "Este link terminou.",
+  "bc_y_over_how": "Peça um novo a quem o enviou.",
+  "bc_y_pick": "Escolher esta"
  }
 }

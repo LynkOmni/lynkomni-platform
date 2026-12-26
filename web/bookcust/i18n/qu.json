@@ -840,6 +840,16 @@
   "bc_z_water": "Wawayqa wayt’ayta yachan, unuman haykunman",
   "bc_z_which": "¿Mayqin plan?",
   "bc_z_yes": "Arí, {name} rinqa",
-  "bc_z_your_days": "P’unchawniykikuna"
+  "bc_z_your_days": "P’unchawniykikuna",
+  "bc_y_change": "Añay. {day} punchawkama akllasqaykita tikrayta atinki.",
+  "bc_y_h": "¿Mayqin planotam munanki?",
+  "bc_y_how": "Raymita ruwaq runam kayta apachimusunki. Mana cuentayki kananchu, sutiykitapas manam qunkichu.",
+  "bc_y_made": "LynkLayoutwan ruwasqa",
+  "bc_y_make": "Qampaqta ruway",
+  "bc_y_make_how": "Kikiyki kopiaykiqa, mana waqyasqakunayuq, yaykuspayki Planoykunapi kichakun.",
+  "bc_y_mine": "Akllasqayki",
+  "bc_y_over": "Kay enlaceqa tukukunña.",
+  "bc_y_over_how": "Apachimuqniykimanta musuqta mañakuy.",
+  "bc_y_pick": "Kayta akllay"
  }
 }

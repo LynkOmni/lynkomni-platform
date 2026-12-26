@@ -840,6 +840,16 @@
   "bc_z_water": "Mijn kind kan zwemmen en mag het water in",
   "bc_z_which": "Welk plan?",
   "bc_z_yes": "Ja, {name} gaat mee",
-  "bc_z_your_days": "Uw dagen"
+  "bc_z_your_days": "Uw dagen",
+  "bc_y_change": "Bedankt. U kunt uw keuze wijzigen tot {day}.",
+  "bc_y_h": "Welke plattegrond vindt u mooi?",
+  "bc_y_how": "Wie het feest regelt, heeft u dit gestuurd. U hebt geen account nodig en geeft geen naam.",
+  "bc_y_made": "Gemaakt met LynkLayout",
+  "bc_y_make": "Maak uw eigen",
+  "bc_y_make_how": "Uw eigen kopie, zonder gasten, opent in Mijn plattegronden als u inlogt.",
+  "bc_y_mine": "Uw keuze",
+  "bc_y_over": "Deze link is afgelopen.",
+  "bc_y_over_how": "Vraag een nieuwe aan wie hem stuurde.",
+  "bc_y_pick": "Kies deze"
  }
 }

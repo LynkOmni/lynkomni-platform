@@ -840,6 +840,16 @@
   "bc_z_water": "我的孩子会游泳，可以下水",
   "bc_z_which": "选哪个方案？",
   "bc_z_yes": "可以，{name} 参加",
-  "bc_z_your_days": "您的日程"
+  "bc_z_your_days": "您的日程",
+  "bc_y_change": "谢谢。您可以在 {day} 之前更改选择。",
+  "bc_y_h": "您喜欢哪份布局图？",
+  "bc_y_how": "这是筹办聚会的人发给您的。无需账户，也不用提供姓名。",
+  "bc_y_made": "由 LynkLayout 制作",
+  "bc_y_make": "制作您自己的",
+  "bc_y_make_how": "您自己的副本不含任何宾客，登录后会在“我的布局图”中打开。",
+  "bc_y_mine": "您的选择",
+  "bc_y_over": "此链接已失效。",
+  "bc_y_over_how": "请向发送链接的人索取新的链接。",
+  "bc_y_pick": "选这份"
  }
 }

@@ -840,6 +840,16 @@
   "bc_z_water": "Copilul meu știe să înoate și poate intra în apă",
   "bc_z_which": "Ce plan?",
   "bc_z_yes": "Da, {name} merge",
-  "bc_z_your_days": "Zilele dumneavoastră"
+  "bc_z_your_days": "Zilele dumneavoastră",
+  "bc_y_change": "Vă mulțumim. Vă puteți schimba alegerea până {day}.",
+  "bc_y_h": "Ce așezare vă place?",
+  "bc_y_how": "V-a trimis-o persoana care pregătește petrecerea. Nu aveți nevoie de cont și nu dați niciun nume.",
+  "bc_y_made": "Făcut cu LynkLayout",
+  "bc_y_make": "Creați-o pe a dvs.",
+  "bc_y_make_how": "Copia dvs., fără invitați, se deschide în Așezările mele când vă conectați.",
+  "bc_y_mine": "Alegerea dvs.",
+  "bc_y_over": "Acest link a expirat.",
+  "bc_y_over_how": "Cereți unul nou persoanei care l-a trimis.",
+  "bc_y_pick": "Alege aceasta"
  }
 }

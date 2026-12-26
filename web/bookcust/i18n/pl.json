@@ -840,6 +840,16 @@
   "bc_z_water": "Moje dziecko umie pływać i może wejść do wody",
   "bc_z_which": "Który plan?",
   "bc_z_yes": "Tak, {name} jedzie",
-  "bc_z_your_days": "Twoje dni"
+  "bc_z_your_days": "Twoje dni",
+  "bc_y_change": "Dziękujemy. Wybór można zmienić do {day}.",
+  "bc_y_h": "Który układ się podoba?",
+  "bc_y_how": "Przysłała to osoba, która planuje przyjęcie. Nie trzeba konta ani podawać imienia.",
+  "bc_y_made": "Zrobione w LynkLayout",
+  "bc_y_make": "Zrób własny",
+  "bc_y_make_how": "Twoja kopia, bez gości, otworzy się w Moich układach po zalogowaniu.",
+  "bc_y_mine": "Twój wybór",
+  "bc_y_over": "Ten link wygasł.",
+  "bc_y_over_how": "Poproś o nowy osobę, która go wysłała.",
+  "bc_y_pick": "Wybierz ten"
  }
 }

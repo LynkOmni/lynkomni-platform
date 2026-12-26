@@ -840,6 +840,16 @@
   "bc_z_water": "Mtoto wangu anajua kuogelea na anaweza kuingia majini",
   "bc_z_which": "Mpango upi?",
   "bc_z_yes": "Ndiyo, {name} anaenda",
-  "bc_z_your_days": "Siku zako"
+  "bc_z_your_days": "Siku zako",
+  "bc_y_change": "Asante. Unaweza kubadilisha chaguo lako hadi {day}.",
+  "bc_y_h": "Unapenda mpangilio upi?",
+  "bc_y_how": "Anayepanga sherehe amekutumia hii. Huhitaji akaunti wala hutoi jina.",
+  "bc_y_made": "Imetengenezwa kwa LynkLayout",
+  "bc_y_make": "Tengeneza Wako",
+  "bc_y_make_how": "Nakala yako mwenyewe, bila wageni, inafunguka katika Mipangilio Yangu ukiingia.",
+  "bc_y_mine": "Chaguo Lako",
+  "bc_y_over": "Kiungo hiki kimeisha.",
+  "bc_y_over_how": "Omba kipya kwa mtu aliyekituma.",
+  "bc_y_pick": "Chagua Huu"
  }
 }

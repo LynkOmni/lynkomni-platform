@@ -840,6 +840,16 @@
   "bc_z_water": "Ọmọ mi mọ ìwẹ̀, ó sì lè wọ inú omi",
   "bc_z_which": "Ètò wo?",
   "bc_z_yes": "Bẹ́ẹ̀ ni, {name} yóò lọ",
-  "bc_z_your_days": "Àwọn ọjọ́ rẹ"
+  "bc_z_your_days": "Àwọn ọjọ́ rẹ",
+  "bc_y_change": "O ṣeun. O lè yí àṣàyàn rẹ padà títí di {day}.",
+  "bc_y_h": "Ètò wo ni o fẹ́ràn?",
+  "bc_y_how": "Ẹni tó ń ṣètò ayẹyẹ ló fi èyí ránṣẹ́ sí ọ. O kò nílò àkántì, o kò sì ní sọ orúkọ.",
+  "bc_y_made": "A fi LynkLayout ṣe é",
+  "bc_y_make": "Ṣe Tìrẹ",
+  "bc_y_make_how": "Àdàkọ tìrẹ, láìsí àlejò, máa ṣí nínú Àwọn Ètò Mi nígbà tí o bá wọlé.",
+  "bc_y_mine": "Àṣàyàn Rẹ",
+  "bc_y_over": "Ìjápọ̀ yìí ti parí.",
+  "bc_y_over_how": "Béèrè tuntun lọ́wọ́ ẹni tó fi ránṣẹ́.",
+  "bc_y_pick": "Yan Èyí"
  }
 }

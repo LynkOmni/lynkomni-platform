@@ -277,3 +277,5 @@ export function ppHall(front: PpThing, rows: readonly { n: number; price: number
   for (const r of rows) { const c = r.count ?? 1, id = section(r.price, r.name), at = P.add("rows", 0, 0, { seats: Array<number>(c).fill(r.n), walks: walks.filter((w) => w < r.n), by: r.by ?? "letter", from: r.from ?? 0, section: id }); if (r.mark) P.mark(P.places().filter((x) => x.part === at).map((x) => x.id), r.mark); under(at); }
   for (const a of areas) under(P.add("area", 0, 0, { room: a.room, w: Math.max(260, wide), h: 90, section: section(a.price, a.name) })); return P;
 }
+/** Only what everybody may see of a layout that goes to somebody's family: no guest, no need, no wish. */
+export function ppShared(book: string): string { return JSON.stringify({ ...(JSON.parse(book) as PpBook), guests: [], at_table: {}, answers: {}, most: 0 }); }

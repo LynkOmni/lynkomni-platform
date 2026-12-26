@@ -840,6 +840,16 @@
   "bc_z_water": "Mi hijo sabe nadar y puede entrar al agua",
   "bc_z_which": "¿Qué plan?",
   "bc_z_yes": "Sí, {name} va",
-  "bc_z_your_days": "Sus días"
+  "bc_z_your_days": "Sus días",
+  "bc_y_change": "Gracias. Puede cambiar su elección hasta el {day}.",
+  "bc_y_h": "¿Qué plano le gusta?",
+  "bc_y_how": "Se lo envió la persona que organiza la fiesta. No necesita cuenta ni da su nombre.",
+  "bc_y_made": "Hecho con LynkLayout",
+  "bc_y_make": "Haga el suyo",
+  "bc_y_make_how": "Su propia copia, sin invitados, se abre en Mis planos cuando inicia sesión.",
+  "bc_y_mine": "Su elección",
+  "bc_y_over": "Este enlace ha terminado.",
+  "bc_y_over_how": "Pida uno nuevo a la persona que lo envió.",
+  "bc_y_pick": "Elegir este"
  }
 }

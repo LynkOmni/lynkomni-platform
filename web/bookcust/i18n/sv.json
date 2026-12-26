@@ -840,6 +840,16 @@
   "bc_z_water": "Mitt barn kan simma och får bada",
   "bc_z_which": "Vilken plan?",
   "bc_z_yes": "Ja, {name} följer med",
-  "bc_z_your_days": "Dina dagar"
+  "bc_z_your_days": "Dina dagar",
+  "bc_y_change": "Tack. Du kan ändra ditt val till {day}.",
+  "bc_y_h": "Vilken layout gillar du?",
+  "bc_y_how": "Den som planerar festen har skickat det här till dig. Du behöver inget konto och uppger inget namn.",
+  "bc_y_made": "Gjord med LynkLayout",
+  "bc_y_make": "Gör en egen",
+  "bc_y_make_how": "Din egen kopia, utan gäster, öppnas i Mina layouter när du loggar in.",
+  "bc_y_mine": "Ditt val",
+  "bc_y_over": "Den här länken har upphört.",
+  "bc_y_over_how": "Be om en ny av den som skickade den.",
+  "bc_y_pick": "Välj den här"
  }
 }

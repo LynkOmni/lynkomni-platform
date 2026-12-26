@@ -840,6 +840,16 @@
   "bc_z_water": "Mein Kind kann schwimmen und darf ins Wasser",
   "bc_z_which": "Welcher Plan?",
   "bc_z_yes": "Ja, {name} geht mit",
-  "bc_z_your_days": "Ihre Tage"
+  "bc_z_your_days": "Ihre Tage",
+  "bc_y_change": "Danke. Sie können Ihre Wahl bis {day} ändern.",
+  "bc_y_h": "Welches Layout gefällt Ihnen?",
+  "bc_y_how": "Das hat Ihnen geschickt, wer das Fest plant. Sie brauchen kein Konto und geben keinen Namen an.",
+  "bc_y_made": "Mit LynkLayout gemacht",
+  "bc_y_make": "Eigenes erstellen",
+  "bc_y_make_how": "Ihre eigene Kopie, ohne Gäste, öffnet sich nach der Anmeldung in „Meine Layouts“.",
+  "bc_y_mine": "Ihre Wahl",
+  "bc_y_over": "Dieser Link ist abgelaufen.",
+  "bc_y_over_how": "Bitten Sie um einen neuen bei der Person, die ihn geschickt hat.",
+  "bc_y_pick": "Dieses wählen"
  }
 }

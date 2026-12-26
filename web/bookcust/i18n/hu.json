@@ -840,6 +840,16 @@
   "bc_z_water": "A gyermekem tud úszni, és bemehet a vízbe",
   "bc_z_which": "Melyik csomag?",
   "bc_z_yes": "Igen, {name} megy",
-  "bc_z_your_days": "Az Ön napjai"
+  "bc_z_your_days": "Az Ön napjai",
+  "bc_y_change": "Köszönjük. A választását eddig módosíthatja: {day}.",
+  "bc_y_h": "Melyik elrendezés tetszik?",
+  "bc_y_how": "Az küldte, aki az ünnepséget tervezi. Nem kell fiók, és nevet sem ad meg.",
+  "bc_y_made": "LynkLayout segítségével készült",
+  "bc_y_make": "Saját készítése",
+  "bc_y_make_how": "A saját másolata, vendégek nélkül, bejelentkezés után az Elrendezéseim között nyílik meg.",
+  "bc_y_mine": "Az Ön választása",
+  "bc_y_over": "Ez a link lejárt.",
+  "bc_y_over_how": "Kérjen újat attól, aki küldte.",
+  "bc_y_pick": "Ezt választom"
  }
 }

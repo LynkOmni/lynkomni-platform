@@ -104,3 +104,4 @@
 .bc-file input:focus-visible + label { outline: 3px solid var(--focus-ring, currentColor); outline-offset: 2px; }
 .bc-a-part { display: grid; gap: 10px; }
 .bc-a-part > * { margin: 0; }
+.pp-two { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); } .pp-two .pp-large { block-size: 230px; } .pp-two .bc-sub { margin-block: 2px 10px; } .pp-two button { inline-size: 100%; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }

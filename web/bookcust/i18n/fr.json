@@ -840,6 +840,16 @@
   "bc_z_water": "Mon enfant sait nager et peut aller dans l’eau",
   "bc_z_which": "Quelle formule ?",
   "bc_z_yes": "Oui, {name} y va",
-  "bc_z_your_days": "Vos journées"
+  "bc_z_your_days": "Vos journées",
+  "bc_y_change": "Merci. Vous pouvez changer d’avis jusqu’au {day}.",
+  "bc_y_h": "Quelle disposition préférez-vous ?",
+  "bc_y_how": "La personne qui prépare la fête vous a envoyé ceci. Pas besoin de compte, et vous ne donnez aucun nom.",
+  "bc_y_made": "Fait avec LynkLayout",
+  "bc_y_make": "Créer la vôtre",
+  "bc_y_make_how": "Votre propre copie, sans invités, s’ouvre dans Mes dispositions une fois connecté.",
+  "bc_y_mine": "Votre choix",
+  "bc_y_over": "Ce lien a pris fin.",
+  "bc_y_over_how": "Demandez-en un nouveau à la personne qui l’a envoyé.",
+  "bc_y_pick": "Choisir celle-ci"
  }
 }

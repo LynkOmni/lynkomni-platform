@@ -840,6 +840,16 @@
   "bc_z_water": "我的孩子會游泳，可以下水",
   "bc_z_which": "選哪個方案？",
   "bc_z_yes": "可以，{name} 參加",
-  "bc_z_your_days": "您的日程"
+  "bc_z_your_days": "您的日程",
+  "bc_y_change": "謝謝。您可以在 {day} 之前更改選擇。",
+  "bc_y_h": "您喜歡哪份配置圖？",
+  "bc_y_how": "這是籌辦聚會的人傳給您的。無需帳戶，也不用提供姓名。",
+  "bc_y_made": "由 LynkLayout 製作",
+  "bc_y_make": "製作您自己的",
+  "bc_y_make_how": "您自己的副本不含任何賓客，登入後會在「我的配置圖」中開啟。",
+  "bc_y_mine": "您的選擇",
+  "bc_y_over": "此連結已失效。",
+  "bc_y_over_how": "請向傳送連結的人索取新的連結。",
+  "bc_y_pick": "選這份"
  }
 }

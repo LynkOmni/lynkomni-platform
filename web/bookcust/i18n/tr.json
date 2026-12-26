@@ -840,6 +840,16 @@
   "bc_z_water": "Çocuğum yüzebilir ve suya girebilir",
   "bc_z_which": "Hangi plan?",
   "bc_z_yes": "Evet, {name} gidiyor",
-  "bc_z_your_days": "Günleriniz"
+  "bc_z_your_days": "Günleriniz",
+  "bc_y_change": "Teşekkürler. Seçiminizi {day} gününe kadar değiştirebilirsiniz.",
+  "bc_y_h": "Hangi yerleşimi beğendiniz?",
+  "bc_y_how": "Bunu size kutlamayı planlayan kişi gönderdi. Hesap gerekmez ve ad vermezsiniz.",
+  "bc_y_made": "LynkLayout ile yapıldı",
+  "bc_y_make": "Kendinizinkini Yapın",
+  "bc_y_make_how": "Konuklar olmadan kendi kopyanız, oturum açtığınızda Yerleşimlerim içinde açılır.",
+  "bc_y_mine": "Seçiminiz",
+  "bc_y_over": "Bu bağlantı sona erdi.",
+  "bc_y_over_how": "Gönderen kişiden yenisini isteyin.",
+  "bc_y_pick": "Bunu Seç"
  }
 }

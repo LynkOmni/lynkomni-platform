@@ -840,6 +840,16 @@
   "bc_z_water": "My child can swim and may go into the water",
   "bc_z_which": "Which plan?",
   "bc_z_yes": "Yes, {name} goes",
-  "bc_z_your_days": "Your days"
+  "bc_z_your_days": "Your days",
+  "bc_y_change": "Thank you. You can change your choice until {day}.",
+  "bc_y_h": "Which layout do you like?",
+  "bc_y_how": "The person who plans the party sent you this. You need no account and give no name.",
+  "bc_y_made": "Made with LynkLayout",
+  "bc_y_make": "Make Yours",
+  "bc_y_make_how": "Your own copy, without any guests, opens in My Layouts when you sign in.",
+  "bc_y_mine": "Your Choice",
+  "bc_y_over": "This link has ended.",
+  "bc_y_over_how": "Ask the person who sent it for a new one.",
+  "bc_y_pick": "Choose This"
  }
 }
