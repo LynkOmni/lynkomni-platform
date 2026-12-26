@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "7a839a33c7b21614678284f849b0741795c8f0ec75c347dfd462bc0cefa49f40",
+ "source_sha256": "441e19466c626fd9d0040c658de2d46e083d4c0b65c1f1568c46bc0001bdd212",
  "texts": {
   "seo_desc_www-about": "LynkOmni hjelper deg å drive bedriften din, styre pengene dine og livet ditt, alt i én app, på nett eller uten nett. Fra CruxOmni Group.",
   "seo_desc_www-about-facts": "Hvert tall på denne siden kommer fra våre egne registre. Du kan gjerne sitere siden.",
@@ -1229,6 +1229,7 @@
   "ws_wo_title": "Utstyr som fungerer med LynkOmni",
   "ws_wo_used": "Brukes av",
   "ws_year": "{price} i året",
-  "ws_yearly": "Årlig"
+  "ws_yearly": "Årlig",
+  "ws_ck_ad_places": "Stedene du har lagret for annonsene dine"
  }
 }

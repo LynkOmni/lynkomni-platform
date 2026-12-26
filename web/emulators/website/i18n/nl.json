@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "7a839a33c7b21614678284f849b0741795c8f0ec75c347dfd462bc0cefa49f40",
+ "source_sha256": "441e19466c626fd9d0040c658de2d46e083d4c0b65c1f1568c46bc0001bdd212",
  "texts": {
   "seo_desc_www-about": "LynkOmni helpt u uw bedrijf, uw geld en uw leven te regelen, allemaal vanuit één app, online of offline. Gemaakt door CruxOmni Group.",
   "seo_desc_www-about-facts": "Elk cijfer op deze pagina komt uit onze eigen gegevens. U mag deze pagina citeren.",
@@ -1229,6 +1229,7 @@
   "ws_wo_title": "Apparaten die met LynkOmni werken",
   "ws_wo_used": "Gebruikt door",
   "ws_year": "{price} per jaar",
-  "ws_yearly": "Jaarlijks"
+  "ws_yearly": "Jaarlijks",
+  "ws_ck_ad_places": "De plekken die u voor uw advertenties hebt bewaard"
  }
 }

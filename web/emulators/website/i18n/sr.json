@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr",
  "native": "Српски",
- "source_sha256": "7a839a33c7b21614678284f849b0741795c8f0ec75c347dfd462bc0cefa49f40",
+ "source_sha256": "441e19466c626fd9d0040c658de2d46e083d4c0b65c1f1568c46bc0001bdd212",
  "texts": {
   "seo_desc_www-about": "LynkOmni вам помаже да водите посао, новац и живот, све из једне апликације, на мрежи или ван ње. Прави га CruxOmni Group.",
   "seo_desc_www-about-facts": "Свака бројка на овој страници долази из наших сопствених евиденција. Ову страницу смете да цитирате.",
@@ -1229,6 +1229,7 @@
   "ws_wo_title": "Опрема која ради са LynkOmni",
   "ws_wo_used": "Користи га",
   "ws_year": "{price} годишње",
-  "ws_yearly": "Годишње"
+  "ws_yearly": "Годишње",
+  "ws_ck_ad_places": "Места која сте сачували за своје огласе"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "7a839a33c7b21614678284f849b0741795c8f0ec75c347dfd462bc0cefa49f40",
+ "source_sha256": "441e19466c626fd9d0040c658de2d46e083d4c0b65c1f1568c46bc0001bdd212",
  "texts": {
   "seo_desc_www-about": "LynkOmni توهان کي پنهنجو ڪاروبار، پئسا ۽ زندگي هڪ ئي ايپ مان هلائڻ ۾ مدد ڪري ٿو، آن لائن هجو يا آف لائن. CruxOmni Group جو ٺاهيل.",
   "seo_desc_www-about-facts": "هن صفحي جو هر انگ اسان جي پنهنجي رڪارڊ مان اچي ٿو. توهان هن صفحي جو حوالو ڏئي سگهو ٿا.",
@@ -1229,6 +1229,7 @@
   "ws_wo_title": "اهي اوزار جيڪي LynkOmni سان ڪم ڪن ٿا",
   "ws_wo_used": "استعمال ڪندڙ",
   "ws_year": "{price} سالانو",
-  "ws_yearly": "سالياني"
+  "ws_yearly": "سالياني",
+  "ws_ck_ad_places": "اهي جايون جيڪي توهان پنهنجن اشتهارن لاءِ محفوظ ڪيون"
  }
 }

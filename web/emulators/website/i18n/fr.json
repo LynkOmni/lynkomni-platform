@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "7a839a33c7b21614678284f849b0741795c8f0ec75c347dfd462bc0cefa49f40",
+ "source_sha256": "441e19466c626fd9d0040c658de2d46e083d4c0b65c1f1568c46bc0001bdd212",
  "texts": {
   "seo_desc_www-about": "LynkOmni vous aide à gérer votre entreprise, votre argent et votre vie, depuis une seule application, en ligne ou hors ligne. Créé par CruxOmni Group.",
   "seo_desc_www-about-facts": "Chaque chiffre de cette page vient de nos propres registres. Vous pouvez citer cette page.",
@@ -1229,6 +1229,7 @@
   "ws_wo_title": "Le matériel compatible avec LynkOmni",
   "ws_wo_used": "Utilisé par",
   "ws_year": "{price} par an",
-  "ws_yearly": "Annuel"
+  "ws_yearly": "Annuel",
+  "ws_ck_ad_places": "Les endroits que vous avez enregistrés pour vos publicités"
  }
 }

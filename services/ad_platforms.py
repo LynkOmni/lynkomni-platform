@@ -24,7 +24,7 @@ class AdPlatform:
         raise NotImplementedError
 
     def put(self, account_ref, key, adverts, limit):
-        """Create the campaign with its adverts [{format, words, files, link}] and its limit for the whole time, in the account's own smallest
+        """Create the campaign with its adverts [{format, words, files, link, avoid: {subjects, sites} it never stands beside}] and its limit for the whole time, in the account's own smallest
         units. {"ref"} when taken; {"refused": code} when not."""
         raise NotImplementedError
 

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "7a839a33c7b21614678284f849b0741795c8f0ec75c347dfd462bc0cefa49f40",
+ "source_sha256": "441e19466c626fd9d0040c658de2d46e083d4c0b65c1f1568c46bc0001bdd212",
  "texts": {
   "seo_desc_www-about": "LynkOmni עוזר לכם לנהל את העסק, את הכסף ואת החיים, הכול מאפליקציה אחת, עם חיבור או בלעדיו. מבית CruxOmni Group.",
   "seo_desc_www-about-facts": "כל מספר בדף הזה מגיע מהרשומות שלנו. מותר לצטט את הדף הזה.",
@@ -1229,6 +1229,7 @@
   "ws_wo_title": "ציוד שעובד עם LynkOmni",
   "ws_wo_used": "בשימוש אצל",
   "ws_year": "{price} לשנה",
-  "ws_yearly": "שנתי"
+  "ws_yearly": "שנתי",
+  "ws_ck_ad_places": "המקומות ששמרת למודעות שלך"
  }
 }

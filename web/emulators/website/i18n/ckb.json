@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ckb",
  "native": "کوردی",
- "source_sha256": "7a839a33c7b21614678284f849b0741795c8f0ec75c347dfd462bc0cefa49f40",
+ "source_sha256": "441e19466c626fd9d0040c658de2d46e083d4c0b65c1f1568c46bc0001bdd212",
  "texts": {
   "seo_desc_www-about": "LynkOmni یارمەتیت دەدات کار، پارە و ژیانت لە یەک ئەپەوە بەڕێوەببەیت، ئۆنلاین یان ئۆفلاین. دروستکراوی CruxOmni Group.",
   "seo_desc_www-about-facts": "هەموو ژمارەیەکی ئەم پەڕەیە لە تۆمارەکانی خۆمانەوە دێت. دەتوانیت ئەم پەڕەیە بگوازیتەوە.",
@@ -1229,6 +1229,7 @@
   "ws_wo_title": "ئەو ئامێرانەی لەگەڵ LynkOmni کار دەکەن",
   "ws_wo_used": "بەکار دێت لە",
   "ws_year": "{price} لە ساڵێکدا",
-  "ws_yearly": "ساڵانە"
+  "ws_yearly": "ساڵانە",
+  "ws_ck_ad_places": "ئەو شوێنانەی بۆ ڕیکلامەکانت پاشەکەوتت کردوون"
  }
 }

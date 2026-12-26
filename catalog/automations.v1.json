@@ -6234,7 +6234,7 @@
   {
    "id": "ads-season-plan",
    "area": "Ads",
-   "build_section": 14,
+   "build_section": 12,
    "family": "platform",
    "min_tier": "free",
    "trigger": "schedule:weekly",
@@ -6246,7 +6246,7 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "implemented_by": "planned: section 14, with LynkGrow's calendar of seasons"
+   "implemented_by": "services/ad_automations.py AdAutomations"
   },
   {
    "id": "ads-words-suggested",

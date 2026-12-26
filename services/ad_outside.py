@@ -4,7 +4,7 @@ joined, and otherwise from the business's own shop through order(). The log hold
 import secrets, time
 
 from contract.tools.validate_contract import uuid7
-from core import ad_campaign as K, ad_credit as CREDIT, ad_cut as CUT, ad_formats as F, ad_goods as GOODS, ad_insight as N, ad_law as LAW, ad_learn as L, ad_manage as M, ad_meet as MEET, ad_plan as P, ad_reach as Q, ad_results as T
+from core import ad_campaign as K, ad_credit as CREDIT, ad_cut as CUT, ad_formats as F, ad_goods as GOODS, ad_insight as N, ad_law as LAW, ad_learn as L, ad_manage as M, ad_meet as MEET, ad_plan as P, ad_ready as READY, ad_reach as Q, ad_results as T
 from core.regions import country, enabled
 from services.ad_platforms import AdPlatformDown, LynkOmniPlaces, SandboxAdPlatform
 from services.ad_button import AdButton
@@ -282,7 +282,9 @@ class AdOutside:
         c = self.camps[i]
         g = c["of"][k]; when = {"hours": g["hours"], "who": {**g["who"], "lists": [{"ref": (l := self.lists.lists[n])["ref"], "kind": l["kind"]} for n in g["who"]["lists"]]} if g["who"].get("lists") else g["who"], "days": g["days"]}
         if K.platform_of(k) == "lynkomni": return [{"format": f, "extra": {**c["inside"], **self.button.asks(c, k), **({"countries": g["who"]["countries"]} if g["who"].get("countries") else {}), "hours": g["hours"]}} for f in c["by"][k]]
-        return [{"format": f, "words": F.words(f, c["brief"]), "files": [a.get("id") for a in c["brief"]["files"]], "cuts": [self._cut(f, a) for a in c["brief"]["files"]], "link": f"{c['link']}?ad={i}.{k}" if c["link"] else "", **when, **self.button.asks(c, k)} for f in c["by"][k]]
+        return [{"format": f, "words": F.words(f, c["brief"]), "files": [a.get("id") for a in c["brief"]["files"]], "cuts": [self._cut(f, a) for a in c["brief"]["files"]], "link": f"{c['link']}?ad={i}.{k}" if c["link"] else "", **when, "avoid": self._avoid(c["org"]), **self.button.asks(c, k)} for f in c["by"][k]]
+
+    def _avoid(self, org): x = self._row(org).get("avoid", {"subjects": [], "sites": []}); return {"subjects": READY.avoid(x["subjects"]), "sites": list(x["sites"])}
 
     def _cut(self, f, a):
         """What each shape of this format shows of a file: as the business moved it, else around what it marked (core/ad_cut.py)."""
@@ -301,6 +303,24 @@ class AdOutside:
             if i: out[i] = g["lands"]; self.laws[i] = {"c": {**c, "total": money[n], "groups": [{**x, "who": {**x["who"], "countries": [k for k in x["who"]["countries"] if k in g["lands"]]}} for x in c["groups"]]}, "lands": g["lands"], "brief": brief, "category": category, "link": link, "formats": formats, "now": [g[k] for k in ("brief", "formats", "age")]}
             else: bad += wrong
         self._log("adlaw.split", campaigns=len(out), held=len(r["held"])); return out, r["held"], bad
+
+    def avoid(self, who, subjects=None, sites=None):
+        """The subjects and sites this business's ads never stand beside (core/ad_ready.py): kept for the business, sent with every ad, and said again at once
+        for what already runs. Without anything new it only reads them."""
+        org = self._org(who); o = self._row(org); now = o.setdefault("avoid", {"subjects": [], "sites": []})
+        if subjects is None and sites is None: return {"subjects": READY.avoid(now["subjects"]), "sites": list(now["sites"])}
+        self.control._may(who, "settings"); clean = [READY.site(x) for x in (now["sites"] if sites is None else sites)]
+        if not all(clean): raise ValueError("site")
+        clean = list(dict.fromkeys(clean)); new = {"subjects": [k for k in READY.A["choose"] if k in (now["subjects"] if subjects is None else subjects)], "sites": clean}
+        if len(clean) > READY.A["sites"]: raise ValueError("too_many")
+        if new != now:
+            o["avoid"] = new; self._log("ads.avoid", org=org, subjects=len(new["subjects"]), sites=len(clean))
+            for i, c in self.camps.items():
+                if c["org"] == org and not c["over"] and not c["reach"].stopping:
+                    for k in c["refs"]:
+                        if K.platform_of(k) != "lynkomni": c["n"] += 1; c["due"][k] = f"{i}:{c['n']}"
+                    self.turn(i)
+        return self.avoid(who)
 
     def stock(self, who_org, k):
         """The product list of a business at one platform (core/ad_goods.py)."""

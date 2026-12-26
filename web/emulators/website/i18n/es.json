@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "7a839a33c7b21614678284f849b0741795c8f0ec75c347dfd462bc0cefa49f40",
+ "source_sha256": "441e19466c626fd9d0040c658de2d46e083d4c0b65c1f1568c46bc0001bdd212",
  "texts": {
   "seo_desc_www-about": "LynkOmni le ayuda a llevar su negocio, su dinero y su vida desde una sola aplicación, con o sin conexión. Creado por CruxOmni Group.",
   "seo_desc_www-about-facts": "Cada cifra de esta página viene de nuestros propios registros. Puede citar esta página.",
@@ -1229,6 +1229,7 @@
   "ws_wo_title": "Equipos que funcionan con LynkOmni",
   "ws_wo_used": "Lo usan",
   "ws_year": "{price} al año",
-  "ws_yearly": "Anual"
+  "ws_yearly": "Anual",
+  "ws_ck_ad_places": "Los lugares que guardó para sus anuncios"
  }
 }

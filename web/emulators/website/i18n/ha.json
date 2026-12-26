@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "7a839a33c7b21614678284f849b0741795c8f0ec75c347dfd462bc0cefa49f40",
+ "source_sha256": "441e19466c626fd9d0040c658de2d46e083d4c0b65c1f1568c46bc0001bdd212",
  "texts": {
   "seo_desc_www-about": "LynkOmni yana taimaka maka gudanar da kasuwancinka, kuɗinka da rayuwarka, duka daga manhaja ɗaya, a intanet ko babu. CruxOmni Group ne ke ƙera shi.",
   "seo_desc_www-about-facts": "Kowace lamba a wannan shafi ta fito ne daga bayananmu. Za ku iya kawo maganar wannan shafi.",
@@ -1229,6 +1229,7 @@
   "ws_wo_title": "Kayan aiki masu aiki da LynkOmni",
   "ws_wo_used": "Masu amfani da shi",
   "ws_year": "{price} a shekara",
-  "ws_yearly": "Kowace shekara"
+  "ws_yearly": "Kowace shekara",
+  "ws_ck_ad_places": "Wuraren da ka adana don tallanka"
  }
 }

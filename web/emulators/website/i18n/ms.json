@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "7a839a33c7b21614678284f849b0741795c8f0ec75c347dfd462bc0cefa49f40",
+ "source_sha256": "441e19466c626fd9d0040c658de2d46e083d4c0b65c1f1568c46bc0001bdd212",
  "texts": {
   "seo_desc_www-about": "LynkOmni membantu anda mengurus perniagaan, wang dan kehidupan anda dari satu aplikasi, dalam talian atau luar talian. Dibina oleh CruxOmni Group.",
   "seo_desc_www-about-facts": "Setiap angka di halaman ini datang daripada rekod kami sendiri. Anda boleh memetik halaman ini.",
@@ -1229,6 +1229,7 @@
   "ws_wo_title": "Perkakasan yang berfungsi dengan LynkOmni",
   "ws_wo_used": "Digunakan oleh",
   "ws_year": "{price} setahun",
-  "ws_yearly": "Tahunan"
+  "ws_yearly": "Tahunan",
+  "ws_ck_ad_places": "Tempat yang anda simpan untuk iklan anda"
  }
 }

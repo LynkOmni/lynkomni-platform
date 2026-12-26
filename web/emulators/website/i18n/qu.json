@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "7a839a33c7b21614678284f849b0741795c8f0ec75c347dfd462bc0cefa49f40",
+ "source_sha256": "441e19466c626fd9d0040c658de2d46e083d4c0b65c1f1568c46bc0001bdd212",
  "texts": {
   "seo_desc_www-about": "LynkOmniqa yanapasunki qhatuyniykita, qullqiykita, kawsayniykitapas kamachinaykipaq, llapanta huk aplicaciónllamanta, internetwan mana kaptinpas. CruxOmni Groupmi ruwan.",
   "seo_desc_www-about-facts": "Kay p'anqapi llapan yupayqa kikiykup qillqasqaykumantam hamun. Kay p'anqata willakuyta atinki.",
@@ -1229,6 +1229,7 @@
   "ws_wo_title": "LynkOmni nisqawan llamk'aq herramientakuna",
   "ws_wo_used": "Kaykuna llamk'achin",
   "ws_year": "Watapi {price}",
-  "ws_yearly": "Watanpa"
+  "ws_yearly": "Watanpa",
+  "ws_ck_ad_places": "Willakuyniykikunapaq waqaychasqayki kitikuna"
  }
 }

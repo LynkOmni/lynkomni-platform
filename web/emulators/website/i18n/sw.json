@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "7a839a33c7b21614678284f849b0741795c8f0ec75c347dfd462bc0cefa49f40",
+ "source_sha256": "441e19466c626fd9d0040c658de2d46e083d4c0b65c1f1568c46bc0001bdd212",
  "texts": {
   "seo_desc_www-about": "LynkOmni inakusaidia kuendesha biashara yako, pesa zako na maisha yako, yote kutoka programu moja, mtandaoni au nje ya mtandao. Imetengenezwa na CruxOmni Group.",
   "seo_desc_www-about-facts": "Kila takwimu kwenye ukurasa huu inatoka katika kumbukumbu zetu wenyewe. Unaweza kunukuu ukurasa huu.",
@@ -1229,6 +1229,7 @@
   "ws_wo_title": "Vifaa vinavyofanya kazi na LynkOmni",
   "ws_wo_used": "Hutumiwa na",
   "ws_year": "{price} kwa mwaka",
-  "ws_yearly": "Kila mwaka"
+  "ws_yearly": "Kila mwaka",
+  "ws_ck_ad_places": "Mahali ulipohifadhi kwa matangazo yako"
  }
 }

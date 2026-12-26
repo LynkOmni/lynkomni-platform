@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "uk",
  "native": "Українська",
- "source_sha256": "7a839a33c7b21614678284f849b0741795c8f0ec75c347dfd462bc0cefa49f40",
+ "source_sha256": "441e19466c626fd9d0040c658de2d46e083d4c0b65c1f1568c46bc0001bdd212",
  "texts": {
   "seo_desc_www-about": "LynkOmni допомагає вести бізнес, гроші й життя в одному застосунку, в мережі й без неї. Створено CruxOmni Group.",
   "seo_desc_www-about-facts": "Кожна цифра на цій сторінці взята з наших власних записів. Цю сторінку можна цитувати.",
@@ -1229,6 +1229,7 @@
   "ws_wo_title": "Обладнання, яке працює з LynkOmni",
   "ws_wo_used": "Хто використовує",
   "ws_year": "{price} на рік",
-  "ws_yearly": "Щороку"
+  "ws_yearly": "Щороку",
+  "ws_ck_ad_places": "Місця, які ви зберегли для своєї реклами"
  }
 }

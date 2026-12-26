@@ -3,9 +3,11 @@ run by LynkFlow. They read what the other services say (stock, the queue, the sh
 their records. None raises a total budget, publishes an advert or pays a bill: making is a draft for a person, resting can be undone with
 one press (AdOutside.run_anyway), and the rest only tells. A campaign follows only what its owner chose in AdOutside.watch."""
 import time
+from datetime import date as _date
 from urllib.parse import urlsplit
 
-from core import ad_campaign as K, ad_formats as F, ad_plan as P, ad_prepaid as AP
+from core import ad_campaign as K, ad_formats as F, ad_plan as P, ad_prepaid as AP, ad_ready as READY
+from core.regions import country
 from services.billing import PRICE_CURRENCY
 
 DAY = 86400
@@ -68,6 +70,14 @@ class AdAutomations:
             for l in p.market.listings.values():
                 if l["merchant"] == shop and l["live"] and int(now) - l["listed"] < DAY and self._once("new", l["id"]): out.append({"listing": l["id"], "name": l["name"], "goal": "sales"})
             return {"drafts": out, "why": "something new is on sale: an ad for it is ready to look at, and nothing is sent before you press Send"} if out and self.orgs(shop) else None
+
+        def season(f, shop, pl, now):
+            out = []
+            for o in self.orgs(shop):
+                days = [((_date.fromisoformat(d) - _date(1970, 1, 1)).days, "estimated" in n.lower()) for y in (country(x._row(o)["country"]).get("holidays") or {}).get("years", {}).values() for d, n in y.items()]
+                for s in READY.seasons(days, _day(now), ahead=30):
+                    if self._once("season", o, s["day"]): out.append({"business": o, **s})
+            return {"drafts": out, "why": "a public holiday of your country is less than 30 days away: an ad for it is ready to plan, and nothing is sent before you press Send"} if out else None
 
         def missing(f, shop, pl, now):
             out = []
@@ -311,7 +321,7 @@ class AdAutomations:
             out = [{"client": k, "campaigns": sum(c["org"] == k for c in x.camps.values())} for o in self.orgs(shop) for k in x._row(o)["clients"] if any(c["org"] == k for c in x.camps.values())]
             return {"drafts": out, "why": "each client's month as a report, ready to look at; nothing is sent before your yes"} if out else None
 
-        return {"ads-new-product": new_product, "ads-missing-sizes": missing, "ads-tired": tired, "ads-sold-out": sold_out, "ads-too-busy": busy, "ads-page-broken": page_broken,
+        return {"ads-new-product": new_product, "ads-season-plan": season, "ads-missing-sizes": missing, "ads-tired": tired, "ads-sold-out": sold_out, "ads-too-busy": busy, "ads-page-broken": page_broken,
                 "ads-price-differs": wrong_price, "ads-item-gone": gone, "ads-rights-end": rights, "ads-loss-limit": loss, "ads-freeze": frozen, "ads-budget-moves": moved, "ads-budget-nearly-used": nearly_used,
                 "ads-spending-unusual": unusual, "ads-odd-clicks": odd_clicks, "ads-platform-bills": bills, "ads-balance-nearly-used": balance_low, "ads-balance-back": balance_back, "ads-agency-bills": agency, "ads-lead-to-crm": lead, "ads-orders-matched": orders,
                 "ads-order-placed": orders, "ads-settings-compared": settings, "ads-figures-corrected": corrected, "ads-own-rules": own_rules, "ads-next-countries": waves, "ads-areas-changed": areas, "ads-shared-costs": shared, "ads-yes-withdrawn": no_more, "ads-just-bought": just_bought, "ads-lead-answered": answered, "ads-comments": held, "ads-test-finished": tested, "ads-forecast-checked": guessed, "ads-refused-fix": refused, "ads-connection-ends": ends_soon, "ads-platform-down": down,
