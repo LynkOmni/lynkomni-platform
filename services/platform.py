@@ -164,6 +164,9 @@ class Platform(_Base):
         s.flow.on_tick.append(lambda kind, subjects, now: (s.seller_bill.tick(now), [])[1])
         from services.layout_money import LayoutMoney
         s.layout_money = LayoutMoney(s)                        # what a sale that began from a layout brings LynkOmni (LL); a source, never a second amount
+        from services.layout_books import LayoutBooks
+        s.layout_books = LayoutBooks(s)                        # the company's own books for those shares, and the daily match (LL)
+        s.flow.on_tick.append(lambda kind, subjects, now: (s.layout_books.tick(now), [])[1])
         from services.layout_ways import LayoutWays
         s.layout_ways = LayoutWays(s)                          # each country's own way: if a supplier fails, and pay in parts (LL)
         s.flow.on_tick.append(lambda kind, subjects, now: (s.layout_ways.tick(now), [])[1])

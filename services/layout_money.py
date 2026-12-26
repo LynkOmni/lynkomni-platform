@@ -47,14 +47,14 @@ class LayoutMoney:
         if o["share"] != share: raise Refused("changed")
         if not o["yes"]:
             t = int(time.time() if now is None else now); o["yes"] = t
-            s.t.put(ref, {**LM.entry(ref, o["earning"], o["how"], o["cur"], o["price"], o["share"], t), "m": m, "charge": o["charge"], "live": False, "done": 0, "refs": {}, "held": False})
+            s.t.put(ref, {**LM.entry(ref, o["earning"], o["how"], o["cur"], o["price"], o["share"], t, s.p.c.profile(m)["country"]), "m": m, "charge": o["charge"], "live": False, "done": 0, "refs": {}, "held": False})
         return dict(s.t.get(ref))
 
     def split(s, ref, takes):
         """One sale that is paid in several takes: each keeps its own part of the share, and together they are the same sale. takes: how, amount and share."""
         r = s._sale(ref)
         if r["live"] or sum(x["amount"] for x in takes) != r["amount"] or sum(x["share"] for x in takes) != r["share"]: raise Refused("amount")
-        for k, x in enumerate(takes): s.t.put(f"{ref}#{k}", {**dict(r), **LM.entry(f"{ref}#{k}", r["earning"], x["how"], r["cur"], x["amount"], x["share"], r["at"])})
+        for k, x in enumerate(takes): s.t.put(f"{ref}#{k}", {**dict(r), **LM.entry(f"{ref}#{k}", r["earning"], x["how"], r["cur"], x["amount"], x["share"], r["at"], r["land"])})
         s.t.pop(ref); return [f"{ref}#{k}" for k in range(len(takes))]
 
     def parts(s, ref): return [ref] if s.t.get(ref) is not None else [k for k, _ in s.t.items() if k.startswith(ref + "#")]
@@ -102,8 +102,9 @@ class LayoutMoney:
             r = s.t.get(ref)
             if r is None: wrong.append([ref, "none"]); continue
             if payout in r["refs"]: continue
-            r["refs"] = {**r["refs"], payout: ["out", amount]}; r["received"] = LM.receive(dict(r), amount)["received"]
+            r["refs"] = {**r["refs"], payout: ["out", amount]}; e = LM.receive(dict(r), amount, int(time.time() if now is None else now)); r["received"], r["received_at"] = e["received"], e["received_at"]
             if r["received"] != LM.left(r): wrong.append([ref, "differs", LM.left(r) - r["received"]])
+        if wrong: s.p.layout_books.wrong(LM.day_of(int(time.time() if now is None else now)), wrong)
         return wrong
 
     # ---- seen
@@ -111,4 +112,5 @@ class LayoutMoney:
         r = s._sale(ref); return LM.state(r) if r["live"] else "waiting"
 
     def mine(s, m, by): s._may(m, by); return [{**{k: r[k] for k in ("ref", "earning", "cur", "amount", "share", "charge", "back", "channel")}, "state": LM.state(r) if r["live"] else "waiting"} for _, r in s.t.items() if r["m"] == m]
+    def rows(s): return LM.rows([r for _, r in s.t.items() if r["live"]])
     def count(s, from_=0, to=2 ** 53): return LM.count([r for _, r in s.t.items() if r["live"]], from_, to)

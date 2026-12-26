@@ -63,6 +63,7 @@ class SellerBill:
         if s.b.get(i) is None: raise Refused("none")
         was = s.b.get(i)["paid"]; b = s._do(i, SB.paid, answer, amount)
         if b["paid"] != was:
+            s.p.layout_books.paid(i, answer, amount)
             for x in b["lines"]:
                 if x["source"] == "layout" and x["state"] == "ok" and not x["ref"].endswith("|back") and x["ref"] in s.p.layout_money.t: s.p.layout_money.paid_out(f"{answer}|{x['ref']}", [[x["ref"], x["amount"]]], now)
         return b

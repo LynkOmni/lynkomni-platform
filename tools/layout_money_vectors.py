@@ -27,13 +27,13 @@ def vectors():
     for _ in range(50):
         l, steps = [], []
         for i in range(r.randint(1, 6)):
-            a = r.randint(1, 100000); p = r.randint(0, a // 5); how = r.choice(["online", "cash"]); at = T0 + r.randint(0, 40) * 86400; make = [f"o{i}", r.choice(["E1h", "E1g", "E2", "E3s", "E14"]), how, r.choice(["USD", "RWF"]), a, p, at]; e = M.entry(*make); do = []
+            a = r.randint(1, 100000); p = r.randint(0, a // 5); how = r.choice(["online", "cash"]); at = T0 + r.randint(0, 40) * 86400; make = [f"o{i}", r.choice(["E1h", "E1g", "E2", "E3s", "E14"]), how, r.choice(["USD", "RWF"]), a, p, at, r.choice(["RW", "KE"])]; e = M.entry(*make); do = []
             for _ in range(r.randint(0, 4)):
                 k = r.choice(["earn", "refund", "receive"]); t = at + r.randint(0, 40) * 86400; n = r.randint(1, a) if k == "refund" else r.randint(-50, p + 1) if k == "receive" else 0
                 if k == "refund" and e["refunded"] + n > a: continue
-                e = M.earn(e, t) if k == "earn" else M.refund(e, n, t) if k == "refund" else M.receive(e, n); do.append([k, n, t])
+                e = M.earn(e, t) if k == "earn" else M.refund(e, n, t) if k == "refund" else M.receive(e, n, t); do.append([k, n, t])
             l.append(e); steps.append({"make": make, "do": do, "state": M.state(e), "left": M.left(e)})
-        a = T0 + r.randint(0, 40) * 86400; b = a + 30 * 86400; runs.append({"steps": steps, "all": M.count(l), "month": [a, b, M.count(l, a, b)]})
+        a = T0 + r.randint(0, 40) * 86400; b = a + 30 * 86400; runs.append({"steps": steps, "all": M.count(l), "month": [a, b, M.count(l, a, b)], "rows": M.rows(l), "views": [[k, by, *M.period(k, M.day_of(a)), M.view(M.rows(l), *M.period(k, M.day_of(a)), by)] for k, by in (("day", None), ("week", "earning"), ("month", "channel"), ("year", "land"))]})
     return {"$comment": "Made by tools/layout_money_vectors.py; ts/test/layoutmoney.test.ts holds ts/src/layoutmoney.ts against it.", "shares": shares, "runs": runs}
 
 

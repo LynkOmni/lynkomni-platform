@@ -27,12 +27,12 @@ export interface LmTerms { price: number; charge: number; share: number; gets: n
 /** What the seller sees before the yes. */
 export function lmTerms(amount: number, share: number, charge = 0): LmTerms { if (!lmWhole(amount) || !lmWhole(share) || !lmWhole(charge) || share + charge > amount) throw new LmBad("number"); return { price: amount, charge, share, gets: amount - share - charge }; }
 
-export interface LmEntry { ref: string; earning: string; channel: number; cur: string; amount: number; share: number; at: number; refunded: number; back: number; back_at: [number, number][]; earned_at: number; received: number }
-export function lmEntry(ref: string, earning: string, how: string, cur: string, amount: number, share: number, at: number): LmEntry { const c = (LAYOUT_MONEY.channels as Record<string, number>)[how]; if (!lmRow(earning) || c === undefined) throw new LmBad("earning"); if (!lmWhole(amount) || !lmWhole(share) || !ref) throw new LmBad("number"); return { ref, earning, channel: c, cur, amount, share, at, refunded: 0, back: 0, back_at: [], earned_at: 0, received: 0 }; }
+export interface LmEntry { ref: string; earning: string; channel: number; cur: string; amount: number; share: number; at: number; refunded: number; back: number; back_at: [number, number][]; earned_at: number; received: number; received_at: [number, number][]; land: string }
+export function lmEntry(ref: string, earning: string, how: string, cur: string, amount: number, share: number, at: number, land = ""): LmEntry { const c = (LAYOUT_MONEY.channels as Record<string, number>)[how]; if (!lmRow(earning) || c === undefined) throw new LmBad("earning"); if (!lmWhole(amount) || !lmWhole(share) || !ref) throw new LmBad("number"); return { ref, earning, channel: c, cur, amount, share, at, refunded: 0, back: 0, back_at: [], earned_at: 0, received: 0, received_at: [], land }; }
 export const lmEarn = (e: LmEntry, at: number): LmEntry => (e.earned_at || (e.amount > 0 && e.refunded >= e.amount) ? e : { ...e, earned_at: at });
 /** The share goes back in the same proportion, worked out on all that went back, so that a full refund gives all of it. */
 export function lmRefund(e: LmEntry, amount: number, at: number): LmEntry { if (!lmWhole(amount) || !amount || e.refunded + amount > e.amount) throw new LmBad("number"); const r = e.refunded + amount, b = roundDiv(e.share * r, e.amount); return { ...e, refunded: r, back: b, back_at: [...e.back_at, [at, b - e.back]] }; }
-export function lmReceive(e: LmEntry, amount: number): LmEntry { if (!Number.isSafeInteger(amount)) throw new LmBad("number"); return { ...e, received: e.received + amount }; }
+export function lmReceive(e: LmEntry, amount: number, at = 0): LmEntry { if (!Number.isSafeInteger(amount)) throw new LmBad("number"); return { ...e, received: e.received + amount, received_at: [...e.received_at, [at || e.at, amount]] }; }
 export const lmLeft = (e: LmEntry): number => e.share - e.back;
 export const lmState = (e: LmEntry): LmState => (e.share && e.back >= e.share ? "back" : e.received && e.received >= lmLeft(e) ? "received" : e.earned_at ? "earned" : "expected");
 export interface LmCount { expected: number; earned: number; received: number; back: number; income: number; lines: Record<string, number>; channels: Record<string, number>; by: Record<string, number> }
@@ -41,9 +41,29 @@ export function lmCount(l: readonly LmEntry[], from = 0, to = Number.MAX_SAFE_IN
   const out = new Map<string, LmCount>(), day = (t: number): boolean => t >= from && t < to, sum = (x: readonly [number, number][]): number => x.reduce((a, [, n]) => a + n, 0);
   for (const e of l) {
     let c = out.get(e.cur); if (!c) out.set(e.cur, (c = { expected: 0, earned: 0, received: 0, back: 0, income: 0, lines: Object.fromEntries(LAYOUT_MONEY.lines.map((k) => [k, 0])), channels: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 }, by: {} }));
-    if (day(e.at) && !e.earned_at) c.expected += lmLeft(e); if (day(e.at)) c.received += e.received; c.back += sum(e.back_at.filter(([t]) => day(t))); let inc = 0;
+    if (day(e.at) && !e.earned_at) c.expected += lmLeft(e); c.received += sum(e.received_at.filter(([t]) => day(t))); c.back += sum(e.back_at.filter(([t]) => day(t))); let inc = 0;
     if (e.earned_at) { if (day(e.earned_at)) inc += e.share - sum(e.back_at.filter(([t]) => t <= e.earned_at)); c.earned += inc; inc -= sum(e.back_at.filter(([t]) => t > e.earned_at && day(t))); }
     const line = lmRow(e.earning)!.line; c.income += inc; c.lines[line]! += inc; c.channels[String(e.channel)]! += inc; if (inc) c.by[e.earning] = (c.by[e.earning] ?? 0) + inc;
   }
   return Object.fromEntries([...out].sort(([a], [b]) => (a < b ? -1 : 1)).map(([k, v]) => [k, { ...v, by: Object.fromEntries(Object.entries(v.by).sort(([a], [b]) => (a < b ? -1 : 1))) }]));
+}
+
+// ---- day by day, for the page "Earned through LynkLayout"
+export const LM_COLS = ["expected", "earned", "received", "back", "income"] as const; export type LmCol = (typeof LM_COLS)[number];
+export interface LmDay extends Record<LmCol, number> { day: number; earning: string; channel: number; land: string; cur: string }
+export const lmDayOf = (t: number): number => Math.floor((t + LAYOUT_MONEY.day_zone_seconds) / 86400);
+/** What one share did, step by step; added up over any days it gives the same as counting them together. */
+export function lmSteps(e: LmEntry): [number, Partial<Record<LmCol, number>>][] { const out: [number, Partial<Record<LmCol, number>>][] = [[e.at, { expected: e.share }]]; let pre = 0; for (const [t, n] of e.back_at) if (!e.earned_at || t <= e.earned_at) { pre += n; out.push([t, { expected: -n, back: n }]); } else out.push([t, { back: n, income: -n }]); if (e.earned_at) { const n = e.share - pre; out.push([e.earned_at, { expected: -n, earned: n, income: n }]); } return [...out, ...e.received_at.map(([t, n]): [number, Partial<Record<LmCol, number>>] => [t, { received: n }])]; }
+/** Totals for each day, earning, channel, country and currency. No order and no seller is in them. */
+export function lmRows(l: readonly LmEntry[]): LmDay[] {
+  const out = new Map<string, LmDay>(); for (const e of l) for (const [t, x] of lmSteps(e)) { const day = lmDayOf(t), k = [day, e.earning, e.channel, e.land, e.cur].join("|"); let r = out.get(k); if (!r) out.set(k, (r = { day, earning: e.earning, channel: e.channel, land: e.land, cur: e.cur, expected: 0, earned: 0, received: 0, back: 0, income: 0 })); for (const c of LM_COLS) r[c] += x[c] ?? 0; }
+  const cmp = (a: string | number, b: string | number): number => (a < b ? -1 : a > b ? 1 : 0); return [...out.values()].filter((r) => LM_COLS.some((c) => r[c])).sort((a, b) => cmp(a.day, b.day) || cmp(a.earning, b.earning) || cmp(a.channel, b.channel) || cmp(a.land, b.land) || cmp(a.cur, b.cur));
+}
+/** The first day and the day after the last: a day, a week from Monday, a month or a year. */
+export function lmPeriod(kind: "day" | "week" | "month" | "year", day: number): [number, number] { const d = new Date(day * 86_400_000), y = d.getUTCFullYear(), m = d.getUTCMonth(), at = (a: number, b: number): number => Date.UTC(a, b, 1) / 86_400_000; if (kind === "day") return [day, day + 1]; if (kind === "week") { const a = day - ((d.getUTCDay() + 6) % 7); return [a, a + 7]; } return kind === "month" ? [at(y, m), at(y, m + 1)] : [at(y, 0), at(y + 1, 0)]; }
+export interface LmSeen extends Record<LmCol, number> { cur: string; key: string }
+/** The figures of a period. What is still expected is the state at its end; the others are what happened in it. */
+export function lmView(rows: readonly LmDay[], a: number, z: number, by: "earning" | "channel" | "land" | null = null): LmSeen[] {
+  const out = new Map<string, LmSeen>(); for (const r of rows) { const key = by ? String(r[by]) : "", k = `${r.cur}|${key}`; let x = out.get(k); if (!x) out.set(k, (x = { cur: r.cur, key, expected: 0, earned: 0, received: 0, back: 0, income: 0 })); if (r.day < z) x.expected += r.expected; if (r.day >= a && r.day < z) for (const c of LM_COLS) if (c !== "expected") x[c] += r[c]; }
+  return [...out.values()].filter((x) => LM_COLS.some((c) => x[c])).sort((p, q) => (p.cur < q.cur ? -1 : p.cur > q.cur ? 1 : p.key < q.key ? -1 : 1));
 }
