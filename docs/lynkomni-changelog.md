@@ -9,6 +9,7 @@ Repairs found by the watch and by the account page's own walk.
 - Chats: a link in a message is as easy to press as a button.
 - The account page on a phone: the Back arrow is read aloud as a word, and a short name beside it is wide enough to press. The word check now looks at phone size too.
 - The hospital ward: when help outlines a part of the screen, the outline stays, also when the minute changes.
+- Pressing the eye keeps the caret where it was, also on a slow device, and LynkBooking's long Tamil buttons fit.
 - The test of the account page follows the addresses to their own page.
 
 ## v0.461.1 (2026-12-25)

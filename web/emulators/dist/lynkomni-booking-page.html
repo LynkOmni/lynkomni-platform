@@ -1753,6 +1753,7 @@ input::placeholder, textarea::placeholder { font-style: italic; }
 .primary, .secondary { min-height: 48px; padding: 0 16px; border-radius: var(--radius-control); font: 600 15px var(--font-body); cursor: pointer; }
 .primary { border: 1px solid var(--brand-primary); background: var(--brand-primary); color: var(--on-brand); }
 .secondary { border: 1px solid var(--border-input); background: var(--bg-surface); color: var(--text-primary); }
+.primary:lang(ta), .secondary:lang(ta) { min-inline-size: 0; max-inline-size: 100%; overflow-wrap: anywhere; }   /* Tamil joins several words into one: such a word turns inside its button */
 .primary:disabled, .secondary:disabled { opacity: .55; cursor: default; }
 .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-block-start: 12px; }
 .muted { margin: 0 0 4px; color: var(--text-secondary); font-size: 13px; overflow-wrap: anywhere; }
