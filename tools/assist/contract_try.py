@@ -47,7 +47,14 @@ def main(port, langs):
     for lang in langs.split(","):
         for text, us, party, want in CASES[lang]:
             t = time.time()
-            got = K.read(text, "Contract", us, lambda s, u: "".join(model.ask({"system": s, "messages": [{"role": "user", "content": u}]})))
+            checks = []
+
+            def ask(s, u):
+                r = "".join(model.ask({"system": s, "messages": [{"role": "user", "content": u}]}))
+                if "\n\nQuestion: " in u:
+                    checks.append((u.split("\n\nQuestion: ")[1].split("\n")[0][:60], " ".join(r.split())[:160]))
+                return r
+            got = K.read(text, "Contract", us, ask)
             print(f"CONTRACT {lang} ({us}): {time.time() - t:.0f} s, other side {got['party']!r} {'right' if party in got['party'] else 'WRONG'}", flush=True)
             for term in K.RULES["fields"] + ["currency"]:
                 f, w = got["fields"].get(term), want.get(term)
@@ -56,6 +63,8 @@ def main(port, langs):
                 if kind:
                     total[kind] += 1
                     print(f"   {kind:12} {term}: {f and f['value']!r}, true {w!r}, <<{f and f['quote']}>>", flush=True)
+            for c in checks:
+                print("   check:", *c, flush=True)
     print("CONTRACTS TOTAL", total, flush=True)
 
 

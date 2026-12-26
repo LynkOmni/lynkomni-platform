@@ -26,7 +26,7 @@ test("the owner gives a contract file to the page: LynkRian finds its terms, the
   const w = page(true).rd; w.who = "u-owner"; w.act("of:rd:on"); assert.match(w.draw("ag_suggest"), /id="rdDoc"[^>]* disabled/);                     // the computer is away: said, and nothing can be chosen
   const v = page(false), rd = v.rd; v.acc.books.gl.entity.name = c.us; rd.who = "u-owner"; rd.act("of:rd:on");
   assert.match(rd.draw("ag_suggest"), /accept="\.docx,\.txt,\.pdf"/); assert.equal(await rd.fileIn("of:x", new Uint8Array()), false);
-  await rd.fileIn("of:rd:contract", new TextEncoder().encode(c.text), "Supply contract.txt"); assert.equal(rd.note?.ok, true, rd.note?.text); assert.equal(asked.length, 3); assert.match(asked[0]!, /Contoso Foods/);
+  await rd.fileIn("of:rd:contract", new TextEncoder().encode(c.text), "Supply contract.txt"); assert.equal(rd.note?.ok, true, rd.note?.text); assert.equal(asked.length, 6); assert.match(asked[0]!, /Contoso Foods/);
   const s = rd.X.open("files")[0]!; assert.deepEqual([s.title, s.contract!.party, s.contract!.terms.start, s.contract!.terms.value, s.unsure], ["Supply contract", "Fabrikam Farms", "2027-03-01", 24000000, ["term_months", "renewal"]]);
   rd.act(`of:rd:yes:${s.id}`); assert.equal(rd.note?.ok, false); assert.equal(v.ct.k.contracts.length, 0);                                        // nothing is kept while a term waits
   rd.input(`of:rd:f:t${s.id}term_months`, "36"); rd.act(`of:rd:agree:${s.id}:term_months`); rd.act(`of:rd:agree:${s.id}:renewal`); rd.act(`of:rd:yes:${s.id}`); assert.equal(rd.note?.ok, true, rd.note?.text);

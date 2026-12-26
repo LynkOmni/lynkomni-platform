@@ -21,7 +21,7 @@ class Contract(unittest.TestCase):
         return K.read(TEXT, "Supply contract", "Contoso Foods", lambda s, u: next(it, "{}"))
 
     def test_two_readings_that_agree_are_sure_and_a_renewal_always_waits_for_a_person(self):
-        r = self.go(P(*GOOD), P(*GOOD), V.YES()); f = r["fields"]
+        r = self.go(P(*GOOD), P(*GOOD), *(V.SAYS(x)[0] for x in ("begins on 1 March 2027", "worth 24,000,000 RWF", "90 days", "runs for 36 months"))); f = r["fields"]
         self.assertEqual({"start": "2027-03-01", "term_months": 36, "value": 24000000, "currency": "RWF", "notice_days": 90, "renewal": "auto"}, {k: v["value"] for k, v in f.items()})
         self.assertEqual(["renewal"], [k for k, v in f.items() if v["sure"] < 9000]); self.assertEqual("Fabrikam Farms", r["party"])
         self.assertTrue(all(v["quote"] in TEXT for v in f.values()))
@@ -32,9 +32,9 @@ class Contract(unittest.TestCase):
 
     def test_a_number_that_only_looks_like_the_term_is_doubted(self):
         text = "Cleaning for Contoso Foods starts on 15 April 2027. The price may be looked at again after 6 months. It is 300.00 EUR a month."; seen = []
-        said = iter([P(("term_months", "6", 1, "after 6 months"), ("start", "x", 1, "15 April 2027"))] * 2 + [V.YES(2)])
+        said = iter([P(("term_months", "6", 1, "after 6 months"), ("start", "x", 1, "15 April 2027"))] * 2 + [V.SAYS("starts on 15 April 2027")[0], V.SAYS("", 1)[0]])
         f = K.read(text, "t", "Contoso Foods", lambda s, u: seen.append(u) or next(said))["fields"]; self.assertEqual({"start": 9500, "term_months": 5000}, {k: v["sure"] for k, v in f.items()})
-        self.assertIn('2. "The price may be looked at again after 6 months." Does it say how long', seen[-1])                                            # the model sees the whole sentence
+        self.assertIn('"The price may be looked at again after 6 months."\n\nQuestion: Does it say how long', seen[-1])                                            # the model sees the whole sentence
 
     def test_readings_that_differ_and_one_reading_alone_are_unsure(self):
         r = self.go(P(("notice_days", "90", 1, "with 90 days' written notice")), P(("notice_days", "30", 1, "within 30 days of the invoice"))); self.assertEqual(5000, r["fields"]["notice_days"]["sure"])

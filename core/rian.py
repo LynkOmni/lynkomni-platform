@@ -370,6 +370,8 @@ def ask_model(job):
             known = _agreed_prices(a)
             p["user"] += RIAN["prompts"]["counts"].replace("{{prices}}", " and ".join(known)) if known else RIAN["prompts"]["two_prices"]
         p["user"] += _months_note(job, a)
+        if a.get("step"):
+            p["user"] += RIAN["prompts"]["step"].replace("{{step}}", a["step"])
         return p
     return _say("words", len(a["tries"]), job, ask=a["ask"], passages=_show(_near(job, a)))
 
@@ -425,9 +427,14 @@ def take(job, reply, ms=0):
             t = _try_sum(job, r) if a["kind"] == "number" else _try_words(job, r)
             if "sum" in t and not set(_agreed_prices(a)) <= _used(job, [t]):
                 t = {"key": "side", "sum": t["sum"], "unit": ""}              # not the price that counts here: said to be so and left out of the vote
-            a["tries"].append(t)
-            _same_but_rounded(a)
-            _settle(a)
+            step = _only_a_step(a, t)
+            a.pop("step", None)
+            if step:
+                a.update(step=t["sum"], stepped=True)                        # asked once more, with nothing counted for or against
+            else:
+                a["tries"].append(t)
+                _same_but_rounded(a)
+                _settle(a)
             _look_again(job, a)
             if a["outcome"] == "unsure" and a["why"] == "tries_differ" and not job["kept"] and _two_sums(a):
                 a.update(outcome=None, why=None, choose=[])
@@ -630,6 +637,37 @@ def _with_minutes(job, s):
         minutes = _minutes_beside(next(p["text"] for p in job["passages"] if p["n"] == f["passage"])).get(f["value"]) if f else None
         return m.group() if minutes is None or str(minutes) in used else f"({m.group()} + {minutes}/60)"
     return re.sub(r"F([0-9]+)", put, s)
+
+
+def _only_a_step(a, t):
+    """Whether a careful sum is nothing but one step of a sum another try wrote ("the crates left" of "the crates left times the price, less the cost").
+    That model is asked once more for the whole sum, once for each thing asked; what it then writes counts, whatever it is."""
+    if a.get("stepped") or len(a["tries"]) < D["quick"] or "sum" not in t or t["key"] in ("bad", "side", "missing"):
+        return False
+    part = _bare(t["sum"])
+    if not re.search(r"[+*/-]", part):
+        return False
+    near = re.escape(part)
+    for u in a["tries"]:
+        whole = _bare(u["sum"]) if u["key"] not in ("side", t["key"]) and "sum" in u else ""
+        if whole and (f"({part})" in whole or re.match(near + r"[+-]", whole) or not re.search(r"[+-]", re.sub(r"\([^()]*\)", "", part)) and re.search(r"(?:^|[+(-])" + near + r"(?:[+)-]|$)", whole)):
+            return True
+    return False
+
+
+def _bare(s):
+    """A sum without spaces and without a pair of brackets around the whole of it."""
+    s = re.sub(r"\s", "", s)
+    while s[:1] == "(" and s[-1:] == ")":
+        deep = 0
+        for i, c in enumerate(s):
+            deep += (c == "(") - (c == ")")
+            if not deep:
+                break
+        if i < len(s) - 1:
+            break
+        s = s[1:-1]
+    return s
 
 
 def _same_but_rounded(a):

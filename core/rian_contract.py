@@ -96,7 +96,7 @@ def start(text, title, us):
         return {"ok": False, "why": "too_long"}
     shown = [p for p in ps if not rian.orders_in(p["text"])]
     return {"ok": True, "state": "reading" if shown else "done", "text": text, "title": title.strip()[:RULES["title_chars_max"]], "us": us, "decimal": rian.own_decimal([p["text"] for p in ps]),
-            "passages": shown, "reading": 0, "at": 0, "found": [], "party": [], "asked": [], "doubt": []}
+            "passages": shown, "reading": 0, "at": 0, "found": [], "party": [], "asked": [], "checked": 0, "doubt": []}
 
 
 def _part(job):
@@ -128,8 +128,9 @@ def _agreed(found):
 
 def ask_model(job):
     if job["state"] == "checking":
-        lines = "\n".join(f"{i + 1}. {json.dumps(x['words'], ensure_ascii=False)} {RULES['check']['asks'][x['term']]}" for i, x in enumerate(job["asked"]))
-        return {"system": RULES["prompt"]["system"], "user": RULES["check"]["prompt"].replace("{{lines}}", lines)}
+        x = job["asked"][job["checked"]]                                     # one term at a time: a small model loses its way in a list
+        fill = {"words": json.dumps(x["words"], ensure_ascii=False), "ask": RULES["check"]["asks"][x["term"]]}
+        return {"system": RULES["prompt"]["system"], "user": re.sub(r"\{\{(\w+)\}\}", lambda m: fill[m.group(1)], RULES["check"]["prompt"])}
     if job["state"] != "reading":
         return None
     ps = _part(job) if not job["reading"] else _part(job)[::-1]              # the second reading meets the passages in another order
@@ -139,10 +140,13 @@ def ask_model(job):
 
 def take(job, reply):
     if job["state"] == "checking":
-        got = rian._json(reply).get("answers")
-        yes = {x["n"] for x in got if isinstance(x, dict) and type(x.get("n")) is int and x.get("answer") == "yes"} if isinstance(got, list) else set()
-        job["doubt"] = [x["term"] for i, x in enumerate(job["asked"]) if i + 1 not in yes]
-        job["state"] = "done"
+        r, x = rian._json(reply), job["asked"][job["checked"]]
+        said = rian._plain_marks(rian._SPACES.sub(" ", r["from"])).strip(" .,;:\"'") if isinstance(r.get("from"), str) else ""
+        if r.get("answer") != "yes" or not said or said not in rian._plain_marks(x["words"]):   # a yes counts only with words that stand there
+            job["doubt"].append(x["term"])
+        job["checked"] += 1
+        if job["checked"] >= len(job["asked"]):
+            job["state"] = "done"
         return job
     if job["state"] != "reading":
         return job

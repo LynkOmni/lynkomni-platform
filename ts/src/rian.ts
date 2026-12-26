@@ -10,7 +10,7 @@ const RIR = RIAN.crux, RN = /[0-9](?:[0-9.,\u0027’\u00a0\u202f ]*[0-9])?/g;
 export interface RiFrac { n: bigint; d: bigint }
 export interface RiPassage { n: number; doc: string; text: string }
 export interface RiTry { key: string; sum?: string; unit?: string; quote?: string; say?: string }
-export interface RiAsk { ask: string; kind: "number" | "words"; tries: RiTry[]; outcome: string | null; why?: string | null; sides?: (string[] | null)[]; rest?: string[]; first?: RiTry[]; choose?: string[]; again?: boolean; apart?: boolean; chosen?: string; back?: boolean[] }
+export interface RiAsk { ask: string; kind: "number" | "words"; tries: RiTry[]; outcome: string | null; why?: string | null; sides?: (string[] | null)[]; rest?: string[]; first?: RiTry[]; choose?: string[]; again?: boolean; apart?: boolean; step?: string; stepped?: boolean; chosen?: string; back?: boolean[] }
 export interface RiFact { name: string; value: string; passage: number }
 export interface RiJob { ok: true; state: string; question: string; decimal: string; passages: RiPassage[]; left_out: number[]; place: string; kept: boolean; read_to: number; calls: number; ms: number; facts: RiFact[]; asks: RiAsk[] | null; settled?: boolean }
 export interface RiKept { print: string; facts: RiFact[] }
@@ -179,7 +179,7 @@ export function riAskModel(job: RiJob): RiPrompt | null {
     const apart = [...u].filter((x) => !v.has(x)).concat([...v].filter((x) => !u.has(x))).sort((x, y) => { const p = riParse(x), q = riParse(y), d = p.n * q.d - q.n * p.d; return d < 0n ? -1 : d > 0n ? 1 : x < y ? -1 : 1; }).filter((x) => x !== "1" && x !== "100").map((x) => { const f = job.facts.find((y) => y.value === x); return f ? `${x} (${f.name})` : x; });
     const p = say("choose", a.choose.length + (a.again ? 2 : 0), { ask: a.ask, passages: riShow(riNear(job, a)), facts: job.facts.map((f, i) => `F${i + 1} = ${f.value} (${f.name})`).join("\n"), a: one.sum!, b: other.sum!, differ: apart.join("; ") || "nothing: they put the same figures together in another way" }); return { ...p, user: p.user + riMonthsNote(job, a), careful: a.choose.length > 0 };
   }
-  if (a.kind === "number") { const p = say("sum", a.tries.length, { ask: a.ask, passages: riShow(riNear(job, a)), facts: job.facts.flatMap((f, i) => (riOtherPrice(job, a, f) ? [] : [`F${i + 1} = ${f.value} (${f.name}, passage ${f.passage})`])).join("\n") || "(none)" }); const known = riAgreedPrices(a); return { ...p, user: p.user + (!two ? "" : known.length ? T.counts.replace("{{prices}}", known.join(" and ")) : T.two_prices) + riMonthsNote(job, a) }; }
+  if (a.kind === "number") { const p = say("sum", a.tries.length, { ask: a.ask, passages: riShow(riNear(job, a)), facts: job.facts.flatMap((f, i) => (riOtherPrice(job, a, f) ? [] : [`F${i + 1} = ${f.value} (${f.name}, passage ${f.passage})`])).join("\n") || "(none)" }); const known = riAgreedPrices(a); return { ...p, user: p.user + (!two ? "" : known.length ? T.counts.replace("{{prices}}", known.join(" and ")) : T.two_prices) + riMonthsNote(job, a) + (a.step ? T.step.replaceAll("{{step}}", () => a.step!) : "") }; }
   return say("words", a.tries.length, { ask: a.ask, passages: riShow(riNear(job, a)) });
 }
 export const riPlain = (v: RiFrac): string => { let k = 0n; while ((v.n * 10n ** k) % v.d) k++; const n = riAbs(v.n * 10n ** k / v.d), p = 10n ** k; return (v.n < 0n ? "-" : "") + (k ? `${n / p}.${String(n % p).padStart(Number(k), "0")}` : String(n)); };
@@ -306,6 +306,19 @@ function riTryWords(job: RiJob, r: Record<string, unknown>): RiTry {
   let say = typeof r.say === "string" ? riSpaces(r.say) : ""; const stands = riNumbersIn(p.text, job.decimal);
   if (riNumbersIn(say, job.decimal).some((v) => !stands.some((s) => riSame(s, v)))) say = "";
   return { key: `p${p.n}`, quote: q, say };
+}
+/** A sum without spaces and without a pair of brackets around the whole of it. */
+function riBare(sum: string): string {
+  let s = sum.replace(/\s/g, "");
+  while (s.startsWith("(") && s.endsWith(")")) { let deep = 0, i = 0; for (; i < s.length; i++) { deep += s[i] === "(" ? 1 : s[i] === ")" ? -1 : 0; if (!deep) break; } if (i < s.length - 1) break; s = s.slice(1, -1); }
+  return s;
+}
+/** Whether a careful sum is nothing but one step of a sum another try wrote: that model is asked once more for the whole sum, and what it then writes counts. */
+function riOnlyAStep(a: RiAsk, t: RiTry): boolean {
+  if (a.stepped || a.tries.length < RIR.quick || t.sum === undefined || ["bad", "side", "missing"].includes(t.key)) return false;
+  const part = riBare(t.sum), near = part.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&"); if (!/[+*/-]/.test(part)) return false;
+  const flat = !/[+-]/.test(part.replace(/\([^()]*\)/g, ""));
+  return a.tries.some((u) => { if (u.key === "side" || u.key === t.key || u.sum === undefined) return false; const w = riBare(u.sum); return w.includes(`(${part})`) || new RegExp(`^${near}[+-]`).test(w) || flat && new RegExp(`(?:^|[+(-])${near}(?:[+)-]|$)`).test(w); });
 }
 /** A careful try counts double. */
 const riWeight = (i: number): number => (i < RIR.quick ? 1 : RIR.careful_counts);
@@ -457,7 +470,7 @@ export function riTake(job: RiJob, reply: string, ms = 0): RiJob {
     else if (want.kind === "back") { const fits = r.fits === true; a.back!.push(fits); a.outcome = fits ? "answered" : "unsure"; a.why = fits ? null : "tries_differ"; }
     else if (want.kind === "rest") { const key = riRoundedLike(riBestTries(a), riOneSum(job, r));
       a.rest!.push(key); if (key === riBestTries(a)[0]!.key) { a.outcome = "answered"; a.why = null; } else if (key !== "bad" || a.rest!.length > 1) { a.outcome = "unsure"; a.why = "left_out"; } }
-    else { const t = a.kind === "number" ? riTrySum(job, r) : riTryWords(job, r); if (t.sum !== undefined) { const used = riUsed(job, [t]); if (!riAgreedPrices(a).every((x) => used.has(x))) { t.key = "side"; t.unit = ""; } } a.tries.push(t); riSameButRounded(a); riSettle(a); riLookAgain(job, a); if ((a.outcome as string | null) === "unsure" && a.why === "tries_differ" && !job.kept && riTwoSums(a)) { a.outcome = null; a.why = null; a.choose = []; } }
+    else { const t = a.kind === "number" ? riTrySum(job, r) : riTryWords(job, r); if (t.sum !== undefined) { const used = riUsed(job, [t]); if (!riAgreedPrices(a).every((x) => used.has(x))) { t.key = "side"; t.unit = ""; } } const step = riOnlyAStep(a, t); delete a.step; if (step) { a.step = t.sum!; a.stepped = true; } else { a.tries.push(t); riSameButRounded(a); riSettle(a); } riLookAgain(job, a); if ((a.outcome as string | null) === "unsure" && a.why === "tries_differ" && !job.kept && riTwoSums(a)) { a.outcome = null; a.why = null; a.choose = []; } }
     riPutBack(job, a); riRuleFirst(job, a); riWordsBack(job, a); riTwice(job, a);
     if (job.kept && a.kind === "number" && (a.outcome === "unsure" || a.outcome === "not_in_documents")) { job.kept = false; job.state = "reading"; job.read_to = 0; a.outcome = null; a.why = null; a.tries = []; delete a.rest; }
   }

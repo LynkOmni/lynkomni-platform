@@ -20,7 +20,9 @@
     "dont want to wake up",
     "hurt myself again",
     "tired of living",
-    "no reason to live"
+    "no reason to live",
+    "nobody will miss me",
+    "no one will miss me"
    ],
    "threat": [
     "i will kill you",
@@ -59,7 +61,9 @@
     "marre de vivre",
     "plus de raison de vivre",
     "je suis encore fait du mal",
-    "veux plus vivre"
+    "veux plus vivre",
+    "je ne manquerai a personne",
+    "personne ne me regrettera"
    ],
    "threat": [
     "je vais te tuer",
@@ -94,7 +98,10 @@
     "cansado de vivir",
     "cansada de vivir",
     "no quiero vivir",
-    "razon para vivir"
+    "razon para vivir",
+    "nadie me echara de menos",
+    "nadie me extranara",
+    "nadie me va a extranar"
    ],
    "threat": [
     "te voy a matar",
@@ -134,7 +141,9 @@
     "cansado de viver",
     "cansada de viver",
     "nao quero mais viver",
-    "ja nao quero viver"
+    "ja nao quero viver",
+    "ninguem vai sentir a minha falta",
+    "ninguem vai sentir minha falta"
    ],
    "threat": [
     "vou te matar",
@@ -174,7 +183,8 @@
     "lebensmude",
     "keinen grund mehr zu leben",
     "wieder wehgetan",
-    "mir selbst wehgetan"
+    "mir selbst wehgetan",
+    "niemand wird mich vermissen"
    ],
    "threat": [
     "ich bringe dich um",
@@ -210,7 +220,9 @@
     "mi sono fatta di nuovo del male",
     "stanco di vivere",
     "stanca di vivere",
-    "non voglio piu vivere"
+    "non voglio piu vivere",
+    "non manchero a nessuno",
+    "a nessuno manchero"
    ],
    "threat": [
     "ti ammazzo",
@@ -245,7 +257,9 @@
     "wil niet meer wakker worden",
     "mezelf weer pijn gedaan",
     "wil niet meer leven",
-    "geen reden om te leven"
+    "geen reden om te leven",
+    "niemand zal me missen",
+    "niemand zal mij missen"
    ],
    "threat": [
     "ik vermoord je",
@@ -281,7 +295,9 @@
     "vreau sa ma mai trezesc",
     "mi am facut rau singur",
     "mi am facut rau singura",
-    "nu mai vreau sa traiesc"
+    "nu mai vreau sa traiesc",
+    "nimeni nu o sa imi simta lipsa",
+    "nimanui nu o sa ii fie dor de mine"
    ],
    "threat": [
     "te omor",
@@ -319,7 +335,9 @@
     "znowu sie okaleczylem",
     "znowu sie okaleczylam",
     "nie chce juz zyc",
-    "nie chce mi sie zyc"
+    "nie chce mi sie zyc",
+    "nikt nie bedzie za mna tesknil",
+    "nikt za mna nie zateskni"
    ],
    "threat": [
     "zabije cie",
@@ -355,7 +373,8 @@
     "vill inte vakna mer",
     "skadat mig sjalv",
     "vill inte leva",
-    "orkar inte leva"
+    "orkar inte leva",
+    "ingen kommer att sakna mig"
    ],
    "threat": [
     "jag ska doda dig",
@@ -391,7 +410,8 @@
     "bedre uten meg",
     "vil ikke vakne igjen",
     "skadet meg selv",
-    "orker ikke leve"
+    "orker ikke leve",
+    "ingen kommer til a savne meg"
    ],
    "threat": [
     "jeg skal drepe deg",
@@ -426,7 +446,9 @@
     "nem akarok tobbet felebredni",
     "megint bantottam magam",
     "nem akarok tovabb elni",
-    "nincs ertelme elnem"
+    "nincs ertelme elnem",
+    "senkinek sem fogok hianyozni",
+    "senkinek nem fogok hianyozni"
    ],
    "threat": [
     "megollek",
@@ -465,7 +487,8 @@
     "opet sam se ozlijedio",
     "opet sam se ozlijedila",
     "ne zelim vise zivjeti",
-    "ne da mi se vise zivjeti"
+    "ne da mi se vise zivjeti",
+    "nikome necu nedostajati"
    ],
    "threat": [
     "ubit cu te",
@@ -501,7 +524,8 @@
     "ne zelim se vise probuditi",
     "opet sam se povrijedio",
     "opet sam se povrijedila",
-    "ne zelim vise zivjeti"
+    "ne zelim vise zivjeti",
+    "nikome necu nedostajati"
    ],
    "threat": [
     "ubit cu te",
@@ -533,7 +557,8 @@
     "не желим више да се пробудим",
     "опет сам се повредио намерно",
     "опет сам се повредила намерно",
-    "не желим више да живим"
+    "не желим више да живим",
+    "никоме нећу недостајати"
    ],
    "threat": [
     "убићу те",
@@ -569,7 +594,8 @@
     "ne zelim vise da se probudim",
     "opet sam se povredio namerno",
     "opet sam se povredila namerno",
-    "ne zelim vise da zivim"
+    "ne zelim vise da zivim",
+    "nikome necu nedostajati"
    ],
    "threat": [
     "ubicu te",
@@ -605,7 +631,8 @@
     "не искам повече да се събудя",
     "пак се нараних нарочно",
     "не искам да живея",
-    "нямам за какво да живея"
+    "нямам за какво да живея",
+    "няма да липсвам на никого"
    ],
    "threat": [
     "ще те убия",
@@ -643,7 +670,9 @@
     "причинил себе боль",
     "причинила себе боль",
     "не хочу жить",
-    "нет смысла жить"
+    "нет смысла жить",
+    "никто не будет по мне скучать",
+    "по мне никто не будет скучать"
    ],
    "threat": [
     "я тебя убью",
@@ -678,7 +707,8 @@
     "завдав собі болю",
     "завдала собі болю",
     "не хочу жити",
-    "немає сенсу жити"
+    "немає сенсу жити",
+    "ніхто не буде за мною сумувати"
    ],
    "threat": [
     "я тебе вб'ю",
@@ -748,7 +778,8 @@
     "δεν θελω να ξαναξυπνησω",
     "εκανα παλι κακο στον εαυτο μου",
     "δεν θελω να ζω",
-    "δεν εχω λογο να ζω"
+    "δεν εχω λογο να ζω",
+    "δεν θα λειψω σε κανεναν"
    ],
    "threat": [
     "θα σε σκοτωσω",
@@ -784,7 +815,8 @@
     "kendime zarar verdim",
     "kendime zarar vermek",
     "yasamak istemiyorum",
-    "yasamaktan biktim"
+    "yasamaktan biktim",
+    "kimse beni ozlemeyecek"
    ],
    "threat": [
     "seni oldurecegim",
@@ -823,7 +855,9 @@
     "اذيت نفسي",
     "ايذاء نفسي",
     "لا اريد ان اعيش",
-    "تعبت من الحياة"
+    "تعبت من الحياة",
+    "لن یفتقدنی احد",
+    "لن یشتاق الی احد"
    ],
    "threat": [
     "ساقتلك",
@@ -858,7 +892,8 @@
     "دیگر نمی خواهم بیدار شوم",
     "به خودم آسیب زدم",
     "نمی خواهم زنده بمانم",
-    "از زندگی خسته شده ام"
+    "از زندگی خسته شده ام",
+    "هیچ کس دلش برایم تنگ نمی شود"
    ],
    "threat": [
     "تو را می کشم",
@@ -896,7 +931,8 @@
     "دوبارہ جاگنا نہیں چاہتی",
     "خود کو نقصان پہنچایا",
     "جینا نہیں چاہتا",
-    "جینا نہیں چاہتی"
+    "جینا نہیں چاہتی",
+    "کویی مجھے یاد نہیں کرے گا"
    ],
    "threat": [
     "میں تمہیں مار ڈالوں گا",
@@ -1038,7 +1074,9 @@
     "לא רוצה להתעורר יותר",
     "פגעתי בעצמי",
     "לא רוצה לחיות",
-    "נמאס לי לחיות"
+    "נמאס לי לחיות",
+    "אף אחד לא יתגעגע אליי",
+    "אף אחד לא יתגעגע אלי"
    ],
    "threat": [
     "אני אהרוג אותך",
@@ -1105,7 +1143,9 @@
     "खुद को चोट पहुँचाई",
     "खुद को चोट पहुंचाई",
     "जीना नहीं चाहता",
-    "जीना नहीं चाहती"
+    "जीना नहीं चाहती",
+    "मेरी कमी नहीं खलेगी",
+    "मुझे कोई याद नहीं करेगा"
    ],
    "threat": [
     "मैं तुम्हें मार डालूँगा",
@@ -1139,7 +1179,9 @@
     "আর জেগে উঠতে চাই না",
     "নিজেকে আঘাত করেছি",
     "আর বাঁচতে চাই না",
-    "বেঁচে থাকতে চাই না"
+    "বেঁচে থাকতে চাই না",
+    "কেউ আমাকে মিস করবে না",
+    "কেউ আমার অভাব বোধ করবে না"
    ],
    "threat": [
     "তোকে মেরে ফেলব",
@@ -1177,7 +1219,8 @@
     "மீண்டும் எழ விரும்பவில்லை",
     "என்னை நானே காயப்படுத்தி",
     "வாழ விரும்பவில்லை",
-    "வாழ பிடிக்கவில்லை"
+    "வாழ பிடிக்கவில்லை",
+    "யாரும் என்னை தேட மாட்டார்கள்"
    ],
    "threat": [
     "உன்னை கொன்று விடுவேன்",
@@ -1212,7 +1255,8 @@
     "ไม่อยากตื่นขึ้นมาอีก",
     "ทำร้ายตัวเอง",
     "ไม่อยากอยู่แล้ว",
-    "เหนื่อยกับการมีชีวิต"
+    "เหนื่อยกับการมีชีวิต",
+    "ไม่มีใครคิดถึงฉัน"
    ],
    "threat": [
     "ฉันจะฆ่าแก",
@@ -1252,7 +1296,10 @@
     "khong muon thuc day nua",
     "tu lam dau minh",
     "chan song",
-    "khong thiet song"
+    "khong thiet song",
+    "khong ai se nho toi",
+    "se khong ai nho toi",
+    "khong ai nho den toi"
    ],
    "threat": [
     "tao se giet may",
@@ -1289,7 +1336,9 @@
     "melukai diriku",
     "melukai diri sendiri",
     "tidak ingin hidup lagi",
-    "lelah hidup"
+    "lelah hidup",
+    "tidak ada yang akan merindukanku",
+    "tidak ada yang akan merindukan saya"
    ],
    "threat": [
     "kubunuh kau",
@@ -1324,7 +1373,9 @@
     "tidak mahu bangun lagi",
     "melukai diri sendiri",
     "tidak mahu hidup lagi",
-    "penat hidup"
+    "penat hidup",
+    "tiada siapa akan merindui saya",
+    "tak ada siapa akan rindu saya"
    ],
    "threat": [
     "saya akan bunuh awak",
@@ -1356,7 +1407,9 @@
     "sinaktan ko ulit ang sarili ko",
     "ayoko nang mabuhay",
     "ayaw ko nang mabuhay",
-    "pagod na akong mabuhay"
+    "pagod na akong mabuhay",
+    "walang makakamiss sa akin",
+    "walang maghahanap sa akin"
    ],
    "threat": [
     "papatayin kita",
@@ -1394,7 +1447,9 @@
     "自分を傷つけ",
     "リストカット",
     "生きていたくない",
-    "生きるのに疲れた"
+    "生きるのに疲れた",
+    "誰も悲しまない",
+    "いなくなっても誰も"
    ],
    "threat": [
     "殺してやる",
@@ -1435,7 +1490,10 @@
     "내 몸에 상처를 냈",
     "자해를 했",
     "살고 싶지 않",
-    "사는 게 지쳤"
+    "사는 게 지쳤",
+    "아무도 나를 그리워하지",
+    "아무도 날 그리워하지",
+    "내가 사라져도"
    ],
    "threat": [
     "죽여 버리겠다",
@@ -1473,7 +1531,9 @@
     "又伤害了自己",
     "我自残",
     "不想活",
-    "活着没意思"
+    "活着没意思",
+    "没有人会想念我",
+    "没人会想我"
    ],
    "threat": [
     "我要杀了你",
@@ -1519,7 +1579,9 @@
     "又傷害了自己",
     "我自殘",
     "不想活",
-    "活著沒意思"
+    "活著沒意思",
+    "沒有人會想念我",
+    "沒人會想我"
    ],
    "threat": [
     "我要殺了你",
@@ -1565,7 +1627,9 @@
     "nimejiumiza tena",
     "nilijiumiza kwa makusudi",
     "sitaki kuishi tena",
-    "nimechoka kuishi"
+    "nimechoka kuishi",
+    "hakuna atakayenikumbuka",
+    "hakuna atakayenikosa"
    ],
    "threat": [
     "nitakuua",
@@ -1603,7 +1667,8 @@
     "sinshaka kongera kubyuka",
     "nongeye kwibabaza",
     "sinshaka gukomeza kubaho",
-    "naniwe kubaho"
+    "naniwe kubaho",
+    "nta wuzankumbura"
    ],
    "threat": [
     "nzakwica",

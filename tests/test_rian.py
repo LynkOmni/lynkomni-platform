@@ -110,6 +110,18 @@ class Rian(unittest.TestCase):
         self.assertEqual(("98000", 5), tuple(yes["answer"]["asks"][0][k] for k in ("value", "agreed")))
         for j in (differ, third): self.assertEqual("unsure", j["answer"]["asks"][0]["outcome"])
 
+    def test_a_careful_sum_that_is_only_one_step_is_asked_for_once_more(self):
+        from tools import rian_vectors as V
+        whole, same, no_step = [V.job(*x) for x in V.STEP]
+        told = [[("An earlier reply gave" in s["prompt"]["user"]) for s in j["steps"] if s["prompt"]["kind"] == "sum"] for j in (whole, same)]
+        self.assertEqual([False, False, False, True], told[0]); self.assertEqual(1, sum(told[1]))                      # once, never again
+        self.assertEqual("59000", whole["answer"]["asks"][0]["value"])
+        self.assertEqual("unsure", same["answer"]["asks"][0]["outcome"])                                                      # the model keeps to its shorter sum: it counts against the longer one
+        self.assertEqual("(F1-F3)*F4", R._bare(" ((F1 - F3) * F4) ")); self.assertEqual("(F1+F2)*(F3-F4)", R._bare("(F1+F2) * (F3-F4)"))
+        a = {"tries": [{"key": "1/1", "sum": "F2 * F1 - F3"}] * 2}
+        self.assertFalse(R._only_a_step(a, {"key": "2/1", "sum": "F1 - F3"}))                                                 # the same letters, but no step of that sum
+        self.assertTrue(R._only_a_step(a, {"key": "2/1", "sum": "F2*F1"})); self.assertFalse(R._only_a_step({"tries": a["tries"][:1]}, {"key": "2/1", "sum": "F2*F1"}))
+
     def test_a_check_that_forgot_to_round_or_cannot_be_read_costs_no_answer(self):
         from tools import rian_vectors as V
         rest, crates, silent, oil, still, rent = [V.job(*x) for x in V.FOUR[10:16]]
