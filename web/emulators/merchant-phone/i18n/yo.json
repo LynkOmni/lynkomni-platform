@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "051375fb30ef54b5133abc69fc19fff2abd19c6b4e646e58d3247e87e641798b",
+ "source_sha256": "b36fe2d6cfd23c38527f7b9e44aa39e8ce8cdc4dcbb36c483a7104aea6896191",
  "texts": {
   "account": "Àkọọ́lẹ̀",
   "active": "Ó ń ṣiṣẹ́",
@@ -244,6 +244,7 @@
   "it_business_passport": "Ìwé ìrìnnà iṣẹ́ òwò",
   "it_business_profile": "Ìwífún iṣẹ́ òwò",
   "it_campaigns": "Àwọn ìpolongo",
+  "it_card_office": "Káàdì ilé iṣẹ́",
   "it_cards": "Àwọn káàdì",
   "it_cash_book": "Ìwé owó ọwọ́",
   "it_cash_expected": "Owó tí ó yẹ kí ẹ ní",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bg",
  "native": "Български",
- "source_sha256": "051375fb30ef54b5133abc69fc19fff2abd19c6b4e646e58d3247e87e641798b",
+ "source_sha256": "b36fe2d6cfd23c38527f7b9e44aa39e8ce8cdc4dcbb36c483a7104aea6896191",
  "texts": {
   "account": "Профил",
   "active": "Активно",
@@ -244,6 +244,7 @@
   "it_business_passport": "Бизнес паспорт",
   "it_business_profile": "Профил на бизнеса",
   "it_campaigns": "Кампании",
+  "it_card_office": "Фирмени карти",
   "it_cards": "Карти",
   "it_cash_book": "Касова книга",
   "it_cash_expected": "Пари в брой, които трябва да имате",

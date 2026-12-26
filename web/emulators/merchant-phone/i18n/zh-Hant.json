@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "051375fb30ef54b5133abc69fc19fff2abd19c6b4e646e58d3247e87e641798b",
+ "source_sha256": "b36fe2d6cfd23c38527f7b9e44aa39e8ce8cdc4dcbb36c483a7104aea6896191",
  "texts": {
   "account": "帳戶",
   "active": "使用中",
@@ -244,6 +244,7 @@
   "it_business_passport": "商家護照",
   "it_business_profile": "商家檔案",
   "it_campaigns": "行銷活動",
+  "it_card_office": "公司卡",
   "it_cards": "卡片",
   "it_cash_book": "現金日記帳",
   "it_cash_expected": "應有現金",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "051375fb30ef54b5133abc69fc19fff2abd19c6b4e646e58d3247e87e641798b",
+ "source_sha256": "b36fe2d6cfd23c38527f7b9e44aa39e8ce8cdc4dcbb36c483a7104aea6896191",
  "texts": {
   "account": "Compte",
   "active": "Actif",
@@ -244,6 +244,7 @@
   "it_business_passport": "Passeport d'entreprise",
   "it_business_profile": "Profil de l'entreprise",
   "it_campaigns": "Campagnes",
+  "it_card_office": "Cartes d'entreprise",
   "it_cards": "Cartes",
   "it_cash_book": "Livre de caisse",
   "it_cash_expected": "Argent que vous devriez avoir",

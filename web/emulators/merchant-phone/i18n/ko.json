@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "051375fb30ef54b5133abc69fc19fff2abd19c6b4e646e58d3247e87e641798b",
+ "source_sha256": "b36fe2d6cfd23c38527f7b9e44aa39e8ce8cdc4dcbb36c483a7104aea6896191",
  "texts": {
   "account": "계정",
   "active": "활성",
@@ -244,6 +244,7 @@
   "it_business_passport": "사업 여권",
   "it_business_profile": "사업장 프로필",
   "it_campaigns": "캠페인",
+  "it_card_office": "법인 카드",
   "it_cards": "카드",
   "it_cash_book": "현금 출납부",
   "it_cash_expected": "있어야 할 현금",

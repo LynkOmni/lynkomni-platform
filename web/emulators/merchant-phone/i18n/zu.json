@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "051375fb30ef54b5133abc69fc19fff2abd19c6b4e646e58d3247e87e641798b",
+ "source_sha256": "b36fe2d6cfd23c38527f7b9e44aa39e8ce8cdc4dcbb36c483a7104aea6896191",
  "texts": {
   "account": "I-akhawunti",
   "active": "Kuyasebenza",
@@ -244,6 +244,7 @@
   "it_business_passport": "Iphasiphothi yebhizinisi",
   "it_business_profile": "Iphrofayela yebhizinisi",
   "it_campaigns": "Imikhankaso",
+  "it_card_office": "Amakhadi enkampani",
   "it_cards": "Amakhadi",
   "it_cash_book": "Incwadi kakheshi",
   "it_cash_expected": "Ukheshi okufanele ube nawo",

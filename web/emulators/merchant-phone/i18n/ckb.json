@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ckb",
  "native": "کوردی",
- "source_sha256": "051375fb30ef54b5133abc69fc19fff2abd19c6b4e646e58d3247e87e641798b",
+ "source_sha256": "b36fe2d6cfd23c38527f7b9e44aa39e8ce8cdc4dcbb36c483a7104aea6896191",
  "texts": {
   "account": "هەژمار",
   "active": "چالاک",
@@ -244,6 +244,7 @@
   "it_business_passport": "پاسپۆرتی بازرگانی",
   "it_business_profile": "پرۆفایلی بازرگانی",
   "it_campaigns": "هەڵمەتەکان",
+  "it_card_office": "کارتی کۆمپانیا",
   "it_cards": "کارتەکان",
   "it_cash_book": "دەفتەری پارە",
   "it_cash_expected": "ئەو پارەیەی دەبێت هەتبێت",

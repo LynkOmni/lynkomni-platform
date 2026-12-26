@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ta",
  "native": "தமிழ்",
- "source_sha256": "051375fb30ef54b5133abc69fc19fff2abd19c6b4e646e58d3247e87e641798b",
+ "source_sha256": "b36fe2d6cfd23c38527f7b9e44aa39e8ce8cdc4dcbb36c483a7104aea6896191",
  "texts": {
   "account": "கணக்கு",
   "active": "செயலில்",
@@ -244,6 +244,7 @@
   "it_business_passport": "வணிகக் கடவுச்சீட்டு",
   "it_business_profile": "வணிகச் சுயவிவரம்",
   "it_campaigns": "பிரச்சாரங்கள்",
+  "it_card_office": "நிறுவன அட்டைகள்",
   "it_cards": "அட்டைகள்",
   "it_cash_book": "ரொக்கப் புத்தகம்",
   "it_cash_expected": "உங்களிடம் இருக்க வேண்டிய ரொக்கம்",

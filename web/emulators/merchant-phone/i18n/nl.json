@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "051375fb30ef54b5133abc69fc19fff2abd19c6b4e646e58d3247e87e641798b",
+ "source_sha256": "b36fe2d6cfd23c38527f7b9e44aa39e8ce8cdc4dcbb36c483a7104aea6896191",
  "texts": {
   "account": "Account",
   "active": "Actief",
@@ -244,6 +244,7 @@
   "it_business_passport": "Bedrijfspaspoort",
   "it_business_profile": "Bedrijfsprofiel",
   "it_campaigns": "Campagnes",
+  "it_card_office": "Bedrijfskaarten",
   "it_cards": "Kaarten",
   "it_cash_book": "Kasboek",
   "it_cash_expected": "Contant dat u zou moeten hebben",
