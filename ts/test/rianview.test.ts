@@ -33,3 +33,9 @@ test("one tap on the check shows where every figure stands", async () => {
   const { v } = make("Sales were 500 RWF. Half is {{500 / 2}} RWF."); await v.send("how did we do"); assert.ok(!/rn-where/.test(v.html())); v.act("rn:where:1");
   const h = v.html(); assert.match(h, /aria-expanded="true"/); assert.match(h, /<dt>250<\/dt><dd dir="auto"><strong>How it was worked out<\/strong> 500 \u00f7 2/); assert.match(h, /<dt>500<\/dt>/); v.act("rn:where:1"); assert.ok(!/rn-where/.test(v.html()));
 });
+test("a figure of the question that stands nowhere is said so, and a bare yes shows the record", async () => {
+  const records = (): { name: string; text: string }[] => [{ name: "Records", text: "Sales yesterday 186,500 RWF.\nInvoice INV-109 for Jean 31,000 RWF, paid." }];
+  const one = make("Yes.", { records }); await one.v.send("We sold 500,000 RWF yesterday, right?"); assert.match(one.v.html(), /500000 stands nowhere in your files or records/);
+  const two = make("Yes.", { records }); await two.v.send("Jean still owes 31,000 RWF?"); assert.match(two.v.html(), /31000 stands here: Invoice INV-109 for Jean 31,000 RWF, paid\./);
+  const three = make("Your profit is {{186500 - 31000}} RWF.", { records }); await three.v.send("What profit did we make?"); assert.match(three.v.html(), /No costs stand in these records/); assert.doesNotMatch(three.v.html(), /155,500/);
+});

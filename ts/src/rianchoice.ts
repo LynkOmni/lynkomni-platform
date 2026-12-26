@@ -2,7 +2,7 @@
  *  counts, the meter, the owner's controls, the ceiling and the off switches; and the check of every figure before it is shown. Rules:
  *  catalog/rian-choice.v1.json; cases: contract/vectors/rian-choice.v1.json (python3 tools/rian_choice_vectors.py). */
 import { RIAN_CHOICE } from "./rianchoice.generated.js";
-import { riMarks, riNumber, riNumbersIn, riPlain, riSame, riShown, riSpaces, riWorkOut } from "./rian.js";
+import { riDigits, riFrac, riMarks, riNumber, riNumbersIn, riPlain, riSame, riShown, riSpaces, riWorkOut } from "./rian.js";
 import type { RiFrac } from "./rian.js";
 
 export type RcPlan = keyof typeof RIAN_CHOICE.plans;
@@ -80,12 +80,16 @@ export function rcWritten(v: RiFrac, sources: readonly { text: string }[], decim
   const other = mark ? new RegExp(`[0-9][${mark}][0-9]{2}[${mark}][0-9]{3}`) : null, group = mark && whole.replace("-", "").length > 3 && !sources.some((s) => other!.test(s.text));
   return (group ? whole.replace(/(?<=[0-9])(?=(?:[0-9]{3})+$)/g, mark) : whole) + (part ? decimal + part : "");
 }
+/** What a percent standing in a text is as a factor: 10% is 0.1, 1.1 and 0.9. Good only inside a sum. */
+function rcPercents(text: string, decimal: string): RiFrac[] {
+  return [...riDigits(text).matchAll(/([0-9][0-9.,]*)\s?[%\u066a\uff05]/g)].flatMap((m) => riNumbersIn(m[1]!, decimal)).flatMap((v) => { const h = v.d * 100n; return [riFrac(v.n, h), riFrac(h + v.n, h), riFrac(h - v.n, h)]; });
+}
 /** Works out the sums a model wrote between double braces and looks up every other figure and quote in the sources the answer stands on. */
 export function rcCheck(text: string, sources: readonly { name: string; text: string }[], subject: string, known: Readonly<Record<string, RiFrac>> = {}, decimal = "."): RcCheck {
-  const stands = sources.map((s) => ({ name: s.name, has: riNumbersIn(s.text, decimal), flat: riMarks(riSpaces(s.text)) })), allowed = stands.flatMap((s) => s.has), SUM = /\{\{([^{}]*)\}\}/g; let bad = false, given = false; const worked: RiFrac[] = [], sums: [string, string][] = [];
+  const stands = sources.map((s) => ({ name: s.name, has: riNumbersIn(s.text, decimal), flat: riMarks(riSpaces(s.text)) })), allowed = stands.flatMap((s) => s.has), SUM = /\{\{([^{}]*)\}\}/g, parts = sources.flatMap((s) => rcPercents(s.text, decimal)); let bad = false, given = false; const worked: RiFrac[] = [], sums: [string, string][] = [];
   const has = (vs: readonly RiFrac[], v: RiFrac) => vs.some((x) => riSame(x, v)), mine = stands.filter((s) => s.name === "you").flatMap((s) => s.has), theirs = stands.filter((s) => s.name !== "you").flatMap((s) => s.has);
   const look = sources.some((s) => !["you", "earlier", "answer"].includes(s.name)), yours = (vs: readonly RiFrac[]): boolean => look && vs.some((v) => has(mine, v) && !has(theirs, v) && !has(worked, v));
-  const show = text.replace(SUM, (_, s: string) => { const r = rcSumIn(s, known, [...allowed, ...worked], decimal); if (!r) { bad = true; return ""; } given ||= yours(riNumbersIn(s, decimal)); worked.push(r.v); sums.push([s.split("=")[0]!.trim().replace(/\s+/g, " "), riShown(r.v).text]); return rcWritten(r.v, sources, decimal) + (r.unit ? " " + r.unit : ""); });
+  const show = text.replace(SUM, (_, s: string) => { const r = rcSumIn(s, known, [...allowed, ...worked, ...parts], decimal); if (!r) { bad = true; return ""; } given ||= yours(riNumbersIn(s, decimal)); worked.push(r.v); sums.push([s.split("=")[0]!.trim().replace(/\s+/g, " "), riShown(r.v).text]); return rcWritten(r.v, sources, decimal) + (r.unit ? " " + r.unit : ""); });
   const left = text.replace(SUM, " ").replace(/^\s*[0-9]{1,2}[.)]\s+/gm, "");
   const figures = riNumbersIn(left, decimal).map((v) => ({ value: riShown(v).text, from: [...stands.filter((s) => s.has.some((x) => riSame(x, v))).map((s) => s.name), ...(worked.some((x) => riSame(x, v)) ? ["sum"] : [])] }));
   const quotes = [...left.matchAll(/"([^"]{3,})"|“([^”]{3,})”|«([^»]{3,})»/g)].map((m) => { const q = riMarks(riSpaces((m[1] ?? m[2] ?? m[3])!)).replace(/^[ .,;:]+|[ .,;:]+$/g, ""); return { value: q, from: stands.filter((s) => s.flat.includes(q)).map((s) => s.name) }; });

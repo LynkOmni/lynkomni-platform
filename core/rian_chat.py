@@ -107,7 +107,7 @@ def _show(chat, whole, subject, records, known):
     text, state, sums = "", "checked", []
     for s in done:
         c = rian_choice.check(s, stands, subject, known)
-        if c["state"] == "held" or rude(c["show"]):
+        if c["state"] == "held" or rude(c["show"]) or t.get("doubt") and c["sums"]:   # a profit worked out where no costs stand is no profit
             state = "held"
             break
         text += c["show"]
@@ -143,6 +143,9 @@ def finish(chat, subject, model, place, records=(), known=None):
     return {"answered": bool(t["text"])}
 
 
+_LINE = r"\n|(?<=[.!?\u061f\u0964\u3002])\s+"
+
+
 def where(chat, i, records=()):
     """"Check this" (improvement 18): every figure of one answer looked up once more, on the device. [{"value", "name", "line"} where it stands,
     {"value", "sum"} what it was worked out from, or {"value"} alone when it stands nowhere]. The records and files come before an earlier
@@ -150,7 +153,7 @@ def where(chat, i, records=()):
     t = chat["turns"][i]
     stands = sources({**chat, "turns": chat["turns"][:i]}, records)
     stands = [s for s in stands if s["name"] not in ("you", "earlier")] + [s for s in stands if s["name"] == "earlier"] + [s for s in stands if s["name"] == "you"]
-    lines = [(s["name"], line, rian.numbers_in(line)) for s in stands for line in re.split(r"\n|(?<=[.!?\u061f\u0964\u3002])\s+", s["text"]) if line.strip()]
+    lines = [(s["name"], line, rian.numbers_in(line)) for s in stands for line in re.split(_LINE, s["text"]) if line.strip()]
     out = []
     for v in dict.fromkeys(rian.numbers_in(re.sub(r"(?m)^\s*[0-9]{1,2}[.)]\s+", "", t["text"]))):
         value = rian.shown(v)[0]
@@ -158,6 +161,37 @@ def where(chat, i, records=()):
         how = next((s for s, r in t.get("sums", []) if r == value), None)
         out.append({"value": value, "name": found[0], "line": found[1].strip()[:CHAT["where_chars"]]} if found else {"value": value, "sum": how} if how else {"value": value})
     return out[:CHAT["where_max"]]
+
+
+def asked_figures(chat, i, records=()):
+    """The figures of the question itself that an answer must not pass over in silence: [{"value"}] stands nowhere in the files or records,
+    [{"value", "name", "line"}] stands there and the answer names no figure at all (a bare "Yes")."""
+    asked = next((t["text"] for t in reversed(chat["turns"][:i]) if t["who"] == "person"), "")
+    stands = [{"name": f["name"], "text": "\n".join(f["passages"])} for f in chat["files"]] + list(records)
+    lines = [(s["name"], line, rian.numbers_in(line)) for s in stands for line in re.split(_LINE, s["text"]) if line.strip()]
+    bare, out = not rian.numbers_in(chat["turns"][i]["text"]), []
+    for v in dict.fromkeys(rian.numbers_in(asked)) if stands and chat["turns"][i]["text"] else ():
+        if v >= CHAT["new_figures"]["least"]:
+            found = next(((n, line) for n, line, vs in lines if v in vs), None)
+            if found is None or bare:
+                out.append({"value": rian.shown(v)[0]} if found is None else {"value": rian.shown(v)[0], "name": found[0], "line": found[1].strip()[:CHAT["where_chars"]]})
+    return out[:CHAT["asked_max"]]
+
+
+def _says(text, phrases):
+    """Whether one of these words or phrases ("profit, margin") stands in a text, with another ending too."""
+    ws = rian_zap.words(text)
+    return any(p and all(any(rian_zap._same(x, y) for y in ws) for x in p) for p in map(rian_zap.words, phrases.split(", ")))
+
+
+def doubt(chat, gain, costs, records=()):
+    """Before the model answers: a question about a profit where no costs stand. Then no sum counts as the answer. gain, costs: the words of
+    web/rian (rn_rq_gain, rn_rq_costs) in the person's language."""
+    asked = next((t["text"] for t in reversed(chat["turns"]) if t["who"] == "person"), "")
+    stands = [p for f in chat["files"] for p in f["passages"]] + [r["text"] for r in records]
+    if writing(chat) and stands and _says(asked, gain) and not any(_says(x, costs) for x in [*stands, *(t["text"] for t in chat["turns"] if t["who"] == "person")]):
+        chat["turns"][-1]["doubt"] = "no_costs"
+    return chat["turns"][-1].get("doubt")
 
 
 def stop(chat):
@@ -231,6 +265,7 @@ def prompt(chat, lang_name, records=(), room=None, trade=""):
         there = [v for _, t in ps for v in rian.numbers_in(t)]
         new = list(dict.fromkeys(rian.shown(v)[0] for v in rian.numbers_in(asked) if v >= CHAT["new_figures"]["least"] and v not in there))   # a wrong figure in a question is easily repeated
         note = "\n\n" + CHAT["new_figures"]["note"].replace("{figures}", ", ".join(new)) if new else ""
+        note += "\n\n" + CHAT["doubts"][chat["turns"][-1]["doubt"]] if chat["turns"][-1].get("doubt") else ""
         last["content"] = f"Passages:\n{held}\n\nQuestion:\n{last['content']}{note}"
     return {"system": system, "messages": messages}
 

@@ -176,6 +176,15 @@ def written(value, sources, decimal="."):
     return whole + (decimal + part if dot else "")
 
 
+_PERCENT = re.compile(r"([0-9][0-9.,]*)\s?[%\u066a\uff05]")
+
+
+def percents(text, decimal="."):
+    """What a percent standing in a text is as a factor: 10% is 0.1, 1.1 and 0.9. Good only inside a sum."""
+    vs = [v for m in _PERCENT.finditer(rian.digits(text)) for v in rian.numbers_in(m.group(1), decimal)]
+    return [x for v in vs for x in (v / 100, 1 + v / 100, 1 - v / 100)]
+
+
 def check(text, sources, subject, known=None, decimal="."):
     """Works out the sums a model wrote between double braces and looks up every other figure and quote. sources: [{"name", "text"}] the answer
     stands on; known: {"F1": Fraction} checked figures its sums may name. {"show": the text or None, "state": "checked" | "not_checked" |
@@ -183,6 +192,7 @@ def check(text, sources, subject, known=None, decimal="."):
     "figures": [{"value", "from": names or []}], "quotes": [...], "sums": [[what was worked out, its result]]}."""
     stands = [(s["name"], rian.numbers_in(s["text"], decimal)) for s in sources]
     allowed = [v for _, vs in stands for v in vs]
+    parts = [v for s in sources for v in percents(s["text"], decimal)]
     bad, worked, sums = [False], [], []
     mine = [v for n, vs in stands if n == "you" for v in vs]
     theirs = [v for n, vs in stands if n != "you" for v in vs]
@@ -191,7 +201,7 @@ def check(text, sources, subject, known=None, decimal="."):
     given = [False]
 
     def work(m):
-        v, unit = _sum_in(m.group(1), known or {}, allowed + worked, decimal)   # a figure just worked out may be used again
+        v, unit = _sum_in(m.group(1), known or {}, allowed + worked + parts, decimal)   # a figure just worked out may be used again
         if v is None:
             bad[0] = True
             return ""

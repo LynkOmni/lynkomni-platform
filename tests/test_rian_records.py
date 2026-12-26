@@ -32,3 +32,14 @@ class RianRecords(unittest.TestCase):
         self.assertIsNone(R.find("price of rice", V.words("en"), [["item", str(n), f"Rice {n} kg"] for n in range(6)]))
         self.assertEqual(5, len(R.find("price of rice", V.words("en"), [["item", str(n), f"Rice {n} kg"] for n in range(5)])))
         self.assertIsNone(R.find("price of rice", V.words("en"), []))
+
+    def test_a_profit_without_costs_is_doubted_in_every_language(self):
+        from core import rian_chat as C
+        for lang in PV.langs():
+            w = PV.words(lang)
+            for gain in w["rn_rq_gain"].split(", "):
+                for cost in [None, *w["rn_rq_costs"].split(", ")]:
+                    chat = C.new_chat("c", "ama", "2026-12-26")
+                    C.say(chat, gain + "?", "2026-12-26", True)
+                    records = [{"name": "Records", "text": "Rice 28,000 RWF" + (f" ({cost} 24,000 RWF)" if cost else "")}]
+                    self.assertEqual(None if cost else "no_costs", C.doubt(chat, w["rn_rq_gain"], w["rn_rq_costs"], records), (lang, gain, cost))

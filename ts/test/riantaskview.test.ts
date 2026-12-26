@@ -81,7 +81,8 @@ test("a typed question that is a quick start opens it, in every language, and on
   for (const f of ["", ...langs]) {
     const d = JSON.parse(readFileSync(f ? `${root}i18n/${f}` : `${root}strings.en.json`, "utf8")), w = d.texts ?? d, say = (k: string, v: Record<string, string | number> = {}): string => String(w[k] ?? k).replace(/\{(\w+)\}/g, (m: string, x: string) => String(v[x] ?? m));
     const page = (role: string): RianDemo => new RianDemo({ t: say, icon: () => "", picture: () => "", day: "2026-12-25", number: String, dayText: (x) => x, lang: () => "en", langName: () => "", country: () => "RW", online: () => true, redraw: () => undefined, run: () => undefined, ready: () => [], currency: () => "USD", role: () => role });
-    for (const q of [say("rn_hint"), say("rn_task_chase_late")]) { const p = page("owner"); void p.view.send(q); assert.match(p.html(), /\$170\.00/, `${f} ${q}`); n++; }
+    for (const q of [say("rn_hint"), say("rn_task_chase_late"), ...say("rn_tq_chase_late").split(", ").map((x) => x + "?")]) { const p = page("owner"); void p.view.send(q); assert.match(p.html(), /\$170\.00/, `${f} ${q}`); n++; }
+    for (const k of ["tomorrow_stock", "week_summary"]) for (const q of say(`rn_tq_${k}`).split(", ")) { const p = page("owner"); void p.view.send(q); assert.match(p.html(), k === "week_summary" ? /\$590\.00/ : /B-2/, `${f} ${q}`); n++; }
     const c = page("cashier"); void c.view.send(say("rn_hint")); assert.doesNotMatch(c.html(), /\$170\.00/, f);
   }
   assert.ok(n >= 104);

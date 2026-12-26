@@ -6,13 +6,19 @@ test("whole chats agree step by step", () => {
     const c = R.rhNew("c1", "ama", "2026-12-25");
     for (const [s, want, after] of steps) {
       const [k, a, b] = s as [string, never, never];
-      const r = k === "say" ? R.rhSay(c, a, "2026-12-26", true) : k === "write" ? R.rhWrite(c, a, "money", V.records) : k === "finish" ? R.rhFinish(c, "money", "flex", "device", V.records) : k === "stop" ? R.rhStop(c) : k === "again" ? R.rhAgain(c) : k === "change" ? R.rhChange(c, a, b, "2026-12-27", true) : R.rhFile(c, a, b);
+      const r = k === "say" ? R.rhSay(c, a, "2026-12-26", true) : k === "write" ? R.rhWrite(c, a, "money", V.records) : k === "finish" ? R.rhFinish(c, "money", "flex", "device", V.records) : k === "stop" ? R.rhStop(c) : k === "again" ? R.rhAgain(c) : k === "doubt" ? (R.rhDoubt(c, a, b, V.records), (c.turns[c.turns.length - 1] as { doubt?: string }).doubt ?? null) : k === "change" ? R.rhChange(c, a, b, "2026-12-27", true) : R.rhFile(c, a, b);
       assert.deepEqual(r, want, `${name} ${k}`); assert.deepEqual(c, after, `${name} ${k}`);
     }
   }
 });
 test("every figure of an answer is looked up once more, and a changed record shows", () => {
   for (const [k, i, records, want] of V.where) assert.deepEqual(R.rhWhere(V.ends[k], i, records), want, `${k} ${i}`); assert.ok(V.where.length > 6);
+});
+test("a figure of the question is never passed over, and no profit is worked out without costs", () => {
+  for (const [k, i, want] of V.asked) assert.deepEqual(R.rhAsked(V.ends[k], i, V.records), want, `${k} ${i}`);
+  assert.deepEqual(V.asked.find((x: unknown[]) => x[0] === "asked")[2], [{ value: "230000", name: "Kivu Paper", line: "Owes 230,000 RWF since 12 May." }, { value: "400000" }]);
+  assert.equal(V.ends.profit.turns[1].state, "held"); assert.match(V.ends.profit.turns[3].text, /130,000 RWF/); assert.equal(V.ends.percent.turns[1].text, "It is 207,000 RWF, or 207,000 RWF.");
+  assert.deepEqual(R.rhPrompt(V.doubt_prompt[0], "English", V.records), V.doubt_prompt[1]);
 });
 test("sentences, the room of a long chat and the prompt agree", () => {
   for (const [t, w, want] of V.sentences) assert.deepEqual(R.rhSentences(t, w), want, t);
