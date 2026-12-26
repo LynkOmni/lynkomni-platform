@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "ab2d55598b4a7c9d6d277b43f46777813cb3eb0c65bf43bc621acb7b4d35997b",
+ "source_sha256": "ff215ec819dfc72228e96dbe123eb386b0789ce0c6c3679f47303c5a953fcdcf",
  "texts": {
   "em_account_close_requested": "O le a tapunia lau teugatupe",
   "em_account_created": "Ua sauni lau teugatupe LynkOmni",
@@ -53,6 +53,7 @@
   "em_layout_deletes_soon": "O le a lata ona tapeina se ata na teuina",
   "em_layout_fill_places": "O loʻo iai pea nofoaga avanoa i le fiafia taeao",
   "em_layout_part_missed": "E leʻi manuia se totogi mo lau fiafia",
+  "em_layout_pay_inside": "Faʻamolemole talia totogi e ala i LynkOmni",
   "em_layout_things_back": "Mea mautotogi e toe faʻafoʻi pe a maeʻa lau fiafia",
   "em_layout_work_good": "Na lelei le galuega mo lau fiafia?",
   "em_leave_request_answered": "Ua tali lau talosaga mo le malologa",

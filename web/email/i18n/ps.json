@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "ab2d55598b4a7c9d6d277b43f46777813cb3eb0c65bf43bc621acb7b4d35997b",
+ "source_sha256": "ff215ec819dfc72228e96dbe123eb386b0789ce0c6c3679f47303c5a953fcdcf",
  "texts": {
   "em_account_close_requested": "ستاسو حساب به وتړل شي",
   "em_account_created": "ستاسو د LynkOmni حساب چمتو دی",
@@ -53,6 +53,7 @@
   "em_layout_deletes_soon": "یو خوندي شوی جوړښت به ژر ړنګ شي",
   "em_layout_fill_places": "د سبا غونډه لا تش ځایونه لري",
   "em_layout_part_missed": "ستاسو د غونډې یوه تادیه بریالۍ نه شوه",
+  "em_layout_pay_inside": "مهرباني وکړئ خپلې پیسې د LynkOmni له لارې واخلئ",
   "em_layout_things_back": "د کرایې شیان چې له غونډې وروسته بېرته ورکول کېږي",
   "em_layout_work_good": "ایا ستاسو د غونډې کار ښه شوی و؟",
   "em_leave_request_answered": "ستاسو د رخصتۍ غوښتنې ته ځواب ورکړل شو",

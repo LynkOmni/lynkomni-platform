@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "ab2d55598b4a7c9d6d277b43f46777813cb3eb0c65bf43bc621acb7b4d35997b",
+ "source_sha256": "ff215ec819dfc72228e96dbe123eb386b0789ce0c6c3679f47303c5a953fcdcf",
  "texts": {
   "em_account_close_requested": "Ditt konto kommer att stängas",
   "em_account_created": "Ditt LynkOmni-konto är klart",
@@ -53,6 +53,7 @@
   "em_layout_deletes_soon": "En sparad layout tas snart bort",
   "em_layout_fill_places": "Morgondagens evenemang har ännu lediga platser",
   "em_layout_part_missed": "En betalning för ditt evenemang gick inte igenom",
+  "em_layout_pay_inside": "Ta emot dina betalningar genom LynkOmni",
   "em_layout_things_back": "Hyrda saker som ska tillbaka efter ditt evenemang",
   "em_layout_work_good": "Gjordes arbetet för ditt evenemang väl?",
   "em_leave_request_answered": "Din ledighetsansökan har besvarats",

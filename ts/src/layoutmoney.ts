@@ -13,13 +13,14 @@ const lmWhole = (n: unknown): n is number => typeof n === "number" && Number.isS
 
 /** LynkOmni's share of one sale. A currency whose fixed amounts are not known is never guessed. */
 export function lmShare(earning: string, amount: number, m: LmMore = {}): number {
-  const E = lmRow(earning), source = m.source ?? "lynkbooking", tier = m.tier ?? "free", cur = m.cur ?? "USD", f = m.fixed ?? {}, R = LAYOUT_MONEY.rates; if (!E) throw new LmBad("earning"); if (!lmWhole(amount)) throw new LmBad("number");
+  const E = lmRow(earning), source = m.source ?? "lynkbooking", tier = m.tier ?? "free", cur = m.cur ?? LAYOUT_MONEY.rates.currency, f = m.fixed ?? {}, R = LAYOUT_MONEY.rates; if (!E) throw new LmBad("earning"); if (!lmWhole(amount)) throw new LmBad("number");
   if (E.rate === "booking") {
     if (!LM_SOURCES.includes(source)) throw new LmBad("source"); if (LM_OWN.includes(source)) return Math.min(amount, roundDiv(amount * R.booking.own_customers_bps, 10000));
     if (E.kind === "table") { if (cur !== "USD" && f.guest === undefined) throw new LmBad("fixed"); return (m.guests ?? 0) * (f.guest ?? R.booking.table_guest_cents); }
     if (E.kind === "event") { if (cur !== "USD" && f.ticket === undefined) throw new LmBad("fixed"); return amount ? Math.min(amount, roundDiv(amount * R.booking.event_bps, 10000) + (m.tickets ?? 0) * (f.ticket ?? R.booking.event_ticket_cents)) : 0; }
     return Math.min(amount, roundDiv(amount * R.booking[LM_RATE[E.kind]!], 10000));
   }
+  if (LM_OWN.includes(source) && (E.rate === "storefront" || E.rate === "delivery")) return 0;
   if (E.rate === "storefront") { const bp = (R.storefront as Record<string, number>)[tier]; if (bp === undefined) throw new LmBad("tier"); const n = roundDiv(amount * bp, 10000); if (tier !== "max") return n; const cap = cur === "USD" ? R.cap_usd_cents : f.store_cap; if (cap === undefined) throw new LmBad("fixed"); return Math.min(n, cap); }
   if (E.rate === "delivery") return roundDiv(amount * R.delivery, 10000); throw new LmBad("rate");
 }

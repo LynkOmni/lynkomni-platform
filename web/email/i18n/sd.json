@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "ab2d55598b4a7c9d6d277b43f46777813cb3eb0c65bf43bc621acb7b4d35997b",
+ "source_sha256": "ff215ec819dfc72228e96dbe123eb386b0789ce0c6c3679f47303c5a953fcdcf",
  "texts": {
   "em_account_close_requested": "توهان جو کاتو بند ڪيو ويندو",
   "em_account_created": "توهان جو LynkOmni کاتو تيار آهي",
@@ -53,6 +53,7 @@
   "em_layout_deletes_soon": "هڪ محفوظ ٿيل نقشو جلد ڊليٽ ٿيندو",
   "em_layout_fill_places": "سڀاڻي جي تقريب ۾ اڃا خالي جايون آهن",
   "em_layout_part_missed": "توهان جي تقريب جي هڪ ادائيگي ڪامياب نه ٿي",
+  "em_layout_pay_inside": "مهرباني ڪري پنهنجون ادائيگيون LynkOmni ذريعي وٺو",
   "em_layout_things_back": "مسواڙ جون شيون جيڪي تقريب کان پوءِ واپس ٿينديون",
   "em_layout_work_good": "ڇا توهان جي تقريب جو ڪم سٺو ٿيو؟",
   "em_leave_request_answered": "توهان جي موڪل جي درخواست جو جواب آيو",

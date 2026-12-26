@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fa",
  "native": "فارسی",
- "source_sha256": "ab2d55598b4a7c9d6d277b43f46777813cb3eb0c65bf43bc621acb7b4d35997b",
+ "source_sha256": "ff215ec819dfc72228e96dbe123eb386b0789ce0c6c3679f47303c5a953fcdcf",
  "texts": {
   "em_account_close_requested": "حساب شما بسته خواهد شد",
   "em_account_created": "حساب LynkOmni شما آماده است",
@@ -53,6 +53,7 @@
   "em_layout_deletes_soon": "یک چیدمان ذخیره‌شده به‌زودی حذف می‌شود",
   "em_layout_fill_places": "رویداد فردا هنوز جای خالی دارد",
   "em_layout_part_missed": "یک پرداخت برای رویداد شما انجام نشد",
+  "em_layout_pay_inside": "لطفاً پرداخت‌ها را از راه LynkOmni دریافت کنید",
   "em_layout_things_back": "وسایل کرایه‌ای که پس از رویداد برمی‌گردند",
   "em_layout_work_good": "کار رویداد شما خوب انجام شد؟",
   "em_leave_request_answered": "به درخواست مرخصی شما پاسخ داده شد",

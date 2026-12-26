@@ -37,6 +37,8 @@ export function loFail(x: LoOrder, id: string): LoOrder { const o = loCopy(x), p
 export const loKept = (p: LoPart, day: number): number => (day <= p.free_until ? 0 : roundDiv(p.amount * p.keep_bp, 10000));
 export function loCancel(x: LoOrder, id: string, day: number): LoOrder { const o = loCopy(x), p = loGet(o, id); if (p.state !== "booked") throw new LoBad("state"); loEnd(o, p, "cancelled", loKept(p, day)); return o; }
 export function loDone(x: LoOrder, id: string): LoOrder { const o = loCopy(x); loTo(o, id, ["booked"], "done"); return o; }
+/** The work was done, but not as promised: a part of the price goes back. */
+export function loGive(x: LoOrder, id: string, amount: number): LoOrder { const o = loCopy(x), p = loGet(o, id); if (p.state !== "done" || p.pay !== "online" || !loWhole(amount) || !amount || amount > p.taken - p.owed) throw new LoBad("amount"); p.owed += amount; return o; }
 export function loGivenBack(x: LoOrder, id: string, answer: string, amount: number): LoOrder { if (Object.hasOwn(x.answers, answer)) return x; const o = loCopy(x), p = loGet(o, id); if (!loWhole(amount) || !amount || amount > p.owed - p.back) throw new LoBad("amount"); p.back += amount; o.answers[answer] = -amount; return o; }
 /** Another seller in the place of one who failed or refused, chosen like any other part: a dearer one is never taken without the host's yes. */
 export function loReplace(x: LoOrder, id: string, part: LoPart): LoOrder { const o = loCopy(x), p = loGet(o, id); if (!["failed", "refused"].includes(p.state) || o.parts.some((q) => q.id === part.id || (q.instead === id && !LO_ENDED.includes(q.state)))) throw new LoBad("state"); o.parts.push({ ...part, instead: id, state: "chosen", owed: 0, back: 0, taken: 0 }); return o; }

@@ -79,10 +79,14 @@ class LayoutMoney:
         r = s._sale(ref); r["done"] = r["done"] or int(time.time() if now is None else now); return s._earned(r)
 
     def _earned(s, r):
-        if r["live"] and r["done"] and not r["earned_at"]:
+        if r["live"] and r["done"] and not r["earned_at"] and not r["held"]:
             e = LM.earn(dict(r), max(r["done"], r["at"])); r["earned_at"] = e["earned_at"]
             if r["earned_at"] and r["channel"] == 2 and LM.left(r): s.p.seller_bill.add(r["m"], "layout", r["ref"], LM.left(r), r["cur"], r["earned_at"])     # the customer paid the seller itself
         return dict(r)
+
+    def hold(s, ref, on, now=None):
+        """While the host and the seller do not agree, the partner keeps LynkOmni's share: it is not income yet, and no payout may hold it."""
+        r = s._sale(ref); r["held"] = bool(on); return s._earned(r)
 
     def given_back(s, ref, answer, amount, now=None):
         """A refund the partner confirmed, or cash the seller gave back with a receipt. The share goes back in the same step."""
@@ -102,6 +106,7 @@ class LayoutMoney:
             r = s.t.get(ref)
             if r is None: wrong.append([ref, "none"]); continue
             if payout in r["refs"]: continue
+            if r["held"]: wrong.append([ref, "held", amount]); continue
             r["refs"] = {**r["refs"], payout: ["out", amount]}; e = LM.receive(dict(r), amount, int(time.time() if now is None else now)); r["received"], r["received_at"] = e["received"], e["received_at"]
             if r["received"] != LM.left(r): wrong.append([ref, "differs", LM.left(r) - r["received"]])
         if wrong: s.p.layout_books.wrong(LM.day_of(int(time.time() if now is None else now)), wrong)
@@ -111,6 +116,6 @@ class LayoutMoney:
     def state(s, ref):
         r = s._sale(ref); return LM.state(r) if r["live"] else "waiting"
 
-    def mine(s, m, by): s._may(m, by); return [{**{k: r[k] for k in ("ref", "earning", "cur", "amount", "share", "charge", "back", "channel")}, "state": LM.state(r) if r["live"] else "waiting"} for _, r in s.t.items() if r["m"] == m]
+    def mine(s, m, by): s._may(m, by); return [{**{k: r[k] for k in ("ref", "earning", "cur", "amount", "share", "charge", "back", "channel", "held")}, "state": LM.state(r) if r["live"] else "waiting"} for _, r in s.t.items() if r["m"] == m]
     def rows(s): return LM.rows([r for _, r in s.t.items() if r["live"]])
     def count(s, from_=0, to=2 ** 53): return LM.count([r for _, r in s.t.items() if r["live"]], from_, to)

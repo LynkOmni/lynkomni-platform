@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "ab2d55598b4a7c9d6d277b43f46777813cb3eb0c65bf43bc621acb7b4d35997b",
+ "source_sha256": "ff215ec819dfc72228e96dbe123eb386b0789ce0c6c3679f47303c5a953fcdcf",
  "texts": {
   "em_account_close_requested": "Kontoen din blir stengt",
   "em_account_created": "LynkOmni-kontoen din er klar",
@@ -53,6 +53,7 @@
   "em_layout_deletes_soon": "Et lagret oppsett blir snart slettet",
   "em_layout_fill_places": "Arrangementet i morgen har fortsatt ledige plasser",
   "em_layout_part_missed": "En betaling for arrangementet ditt gikk ikke gjennom",
+  "em_layout_pay_inside": "Ta imot betalingene dine gjennom LynkOmni",
   "em_layout_things_back": "Leide ting som skal tilbake etter arrangementet",
   "em_layout_work_good": "Ble arbeidet for arrangementet ditt godt gjort?",
   "em_leave_request_answered": "Søknaden din om fri er besvart",

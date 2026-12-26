@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr",
  "native": "Српски",
- "source_sha256": "ab2d55598b4a7c9d6d277b43f46777813cb3eb0c65bf43bc621acb7b4d35997b",
+ "source_sha256": "ff215ec819dfc72228e96dbe123eb386b0789ce0c6c3679f47303c5a953fcdcf",
  "texts": {
   "em_account_close_requested": "Ваш налог ће бити затворен",
   "em_account_created": "Ваш LynkOmni налог је спреман",
@@ -53,6 +53,7 @@
   "em_layout_deletes_soon": "Сачувани распоред ускоро ће бити избрисан",
   "em_layout_fill_places": "Сутрашњи догађај још има слободних места",
   "em_layout_part_missed": "Једна уплата за ваш догађај није прошла",
+  "em_layout_pay_inside": "Примајте уплате преко LynkOmni",
   "em_layout_things_back": "Изнајмљене ствари које се враћају после догађаја",
   "em_layout_work_good": "Да ли је посао за ваш догађај добро урађен?",
   "em_leave_request_answered": "Одговорено је на ваш захтев за одсуство",

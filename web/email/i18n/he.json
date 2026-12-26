@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "ab2d55598b4a7c9d6d277b43f46777813cb3eb0c65bf43bc621acb7b4d35997b",
+ "source_sha256": "ff215ec819dfc72228e96dbe123eb386b0789ce0c6c3679f47303c5a953fcdcf",
  "texts": {
   "em_account_close_requested": "החשבון שלך ייסגר",
   "em_account_created": "חשבון LynkOmni שלך מוכן",
@@ -53,6 +53,7 @@
   "em_layout_deletes_soon": "פריסה שמורה תימחק בקרוב",
   "em_layout_fill_places": "באירוע של מחר עדיין יש מקומות פנויים",
   "em_layout_part_missed": "תשלום לאירוע שלכם לא עבר",
+  "em_layout_pay_inside": "נא לקבל את התשלומים דרך LynkOmni",
   "em_layout_things_back": "דברים שכורים להחזרה אחרי האירוע",
   "em_layout_work_good": "העבודה לאירוע שלכם נעשתה היטב?",
   "em_leave_request_answered": "בקשת החופשה שלך נענתה",

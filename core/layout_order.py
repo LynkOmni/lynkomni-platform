@@ -140,6 +140,13 @@ def cancel(o, i, day):
 def done(o, i): o = _copy(o); _to(o, i, ("booked",), "done"); return o
 
 
+def give(o, i, amount):
+    """The work was done, but not as promised: the seller, or LynkOmni's decision, gives a part of the price back."""
+    o = _copy(o); p = _get(o, i)
+    if p["state"] != "done" or p["pay"] != "online" or not _whole(amount) or not 0 < amount <= p["taken"] - p["owed"]: raise Bad("amount")
+    p["owed"] += amount; return o
+
+
 def given_back(o, i, answer, amount):
     if answer in o["answers"]: return o
     o = _copy(o); p = _get(o, i)

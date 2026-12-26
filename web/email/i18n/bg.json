@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bg",
  "native": "Български",
- "source_sha256": "ab2d55598b4a7c9d6d277b43f46777813cb3eb0c65bf43bc621acb7b4d35997b",
+ "source_sha256": "ff215ec819dfc72228e96dbe123eb386b0789ce0c6c3679f47303c5a953fcdcf",
  "texts": {
   "em_account_close_requested": "Профилът ви ще бъде закрит",
   "em_account_created": "Профилът ви в LynkOmni е готов",
@@ -53,6 +53,7 @@
   "em_layout_deletes_soon": "Запазена схема скоро ще бъде изтрита",
   "em_layout_fill_places": "Събитието утре още има свободни места",
   "em_layout_part_missed": "Плащане за вашето събитие не мина",
+  "em_layout_pay_inside": "Приемайте плащанията си през LynkOmni",
   "em_layout_things_back": "Наети неща, които се връщат след вашето събитие",
   "em_layout_work_good": "Добре ли беше свършена работата за вашето събитие?",
   "em_leave_request_answered": "Има отговор на молбата ви за отпуск",

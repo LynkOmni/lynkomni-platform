@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "ab2d55598b4a7c9d6d277b43f46777813cb3eb0c65bf43bc621acb7b4d35997b",
+ "source_sha256": "ff215ec819dfc72228e96dbe123eb386b0789ce0c6c3679f47303c5a953fcdcf",
  "texts": {
   "em_account_close_requested": "Tài khoản của bạn sẽ bị đóng",
   "em_account_created": "Tài khoản LynkOmni của bạn đã sẵn sàng",
@@ -53,6 +53,7 @@
   "em_layout_deletes_soon": "Một sơ đồ đã lưu sắp bị xóa",
   "em_layout_fill_places": "Sự kiện ngày mai vẫn còn chỗ trống",
   "em_layout_part_missed": "Một khoản thanh toán cho sự kiện của bạn không thành công",
+  "em_layout_pay_inside": "Hãy nhận thanh toán qua LynkOmni",
   "em_layout_things_back": "Đồ thuê cần trả lại sau sự kiện của bạn",
   "em_layout_work_good": "Công việc cho sự kiện của bạn có tốt không?",
   "em_leave_request_answered": "Đơn xin nghỉ của bạn đã được trả lời",

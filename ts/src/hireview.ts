@@ -6,6 +6,7 @@ import { DataGrid } from "./datagrid.js";
 import type { GridCol } from "./datagrid.js";
 import { LAYOUTS } from "./layouts.generated.js";
 import { GT_STATE } from "./planget.js";
+import type { GtAsk } from "./planget.js";
 import { ndName } from "./planneed.js";
 import type { PcNeed } from "./plancount.js";
 import { SupplyCal, scDate, scDay } from "./supplycal.js";
@@ -35,7 +36,12 @@ export class HirePages {
   /** What hosts asked for through a layout, with the four figures before the yes: counts, date and area, and nobody's name. */
   private asked(): string {
     const v = this.v, t = this.t, l = v.planner.G.requests(); if (!l.length) return ""; const m = (n: number): string => syEsc(v.money(n, v.cur()));
-    return v.section(t("pp_o_ask"), `<p class="note">${syEsc(t("pp_o_ask_how"))}</p><ul class="pp-parts">${l.map((x) => `<li class="pp-part"><div><strong>${syEsc(x.title)}</strong><b>${syEsc(this.day(x.day))}</b></div><p class="note">${syEsc([t("pp_n_places", { n: this.num(x.n) }), x.area].filter(Boolean).join(" · "))}</p>${x.things.length ? `<p>${x.things.map(syEsc).join("<br>")}</p>` : ""}<dl class="sy-four"><div><dt>${syEsc(t("pp_o_f_price"))}</dt><dd>${m(x.terms.price)}</dd></div><div><dt>${syEsc(t("pp_o_f_charge"))}</dt><dd>${m(x.terms.charge)}</dd></div><div><dt>${syEsc(t("pp_o_f_share"))}</dt><dd>${m(x.terms.share)}</dd></div><div class="sy-gets"><dt>${syEsc(t("pp_o_f_gets"))}</dt><dd>${m(x.terms.gets)}</dd></div></dl>${x.state === "asked" ? v.acts(v.btn(`syyes:${x.ref}`, "pp_o_say", "primary") + v.btn(`syno:${x.ref}`, "pp_o_s_no")) : `<p class="pp-state">${syEsc(t(GT_STATE[x.state]))}</p>`}</li>`).join("")}</ul><p class="note">${syEsc(t("pp_o_nothing"))}</p>`);
+    return v.section(t("pp_o_ask"), `<p class="note">${syEsc(t("pp_o_ask_how"))}</p><ul class="pp-parts">${l.map((x) => `<li class="pp-part"><div><strong>${syEsc(x.title)}</strong><b>${syEsc(this.day(x.day))}</b></div><p class="note">${syEsc([t("pp_n_places", { n: this.num(x.n) }), x.area].filter(Boolean).join(" · "))}</p>${x.things.length ? `<p>${x.things.map(syEsc).join("<br>")}</p>` : ""}<dl class="sy-four"><div><dt>${syEsc(t("pp_o_f_price"))}</dt><dd>${m(x.terms.price)}</dd></div><div><dt>${syEsc(t("pp_o_f_charge"))}</dt><dd>${m(x.terms.charge)}</dd></div><div><dt>${syEsc(t("pp_o_f_share"))}</dt><dd>${m(x.terms.share)}</dd></div><div class="sy-gets"><dt>${syEsc(t("pp_o_f_gets"))}</dt><dd>${m(x.terms.gets)}</dd></div></dl>${x.state === "asked" ? v.acts(v.btn(`syyes:${x.ref}`, "pp_o_say", "primary") + v.btn(`syno:${x.ref}`, "pp_o_s_no")) : `<p class="pp-state">${syEsc(t(GT_STATE[x.state]))}</p>`}${this.claim(x)}</li>`).join("")}</ul><p class="note">${syEsc(t("pp_o_nothing"))}</p>`);
+  }
+  /** The host says that something was not as promised: the business gives it back, or offers less. */
+  private claim(x: GtAsk): string {
+    const v = this.v, t = this.t, k = x.talk; if (!k || k.state === "settled") return ""; const m = (n: number): string => v.money(n, v.cur()), half = v.planner.G.talk.half(x.ref);
+    return `${noticeHtml(t, { level: "warning", text: t("pp_d_host", { amount: m(k.asks) }) })}${k.why ? `<blockquote class="pp-q" data-names="off">${syEsc(k.why)}</blockquote>` : ""}${k.state === "open" ? v.acts(v.btn(`sygive:${x.ref}`, "pp_d_give", "primary") + `<button class="secondary" data-act="of:bo:syless:${syEsc(x.ref)}">${syEsc(t("pp_d_less", { amount: m(half) }))}</button>`) : ""}`;
   }
   private day(d: number): string { return new Intl.DateTimeFormat(this.v.locale(), { day: "numeric", month: "short", timeZone: "UTC" }).format(d * 86_400_000); }
   private calendar(l: ScThing[]): string {
@@ -49,6 +55,7 @@ export class HirePages {
   private said(r: ScRes, word: string): void { this.low = !r.ok && r.why === "few" ? r.free ?? 0 : null; this.v.note = r.ok ? { ok: true, text: this.t(word) } : { ok: false, text: this.t(SY_WHY[r.why]) }; }
   act(k: string, x: string[]): boolean {
     if (this.bill.act(k, x)) return true; if (!k.startsWith("sy")) return false; const v = this.v, f = v.f; if (k === "sygrid") { this.grid().act(x.join(":")); return true; } if (k === "symonth") { this.at = Math.max(0, Math.min(24, this.at + Number(x[0]))); return true; } if (!v.manages()) { v.said({ ok: false, why: "not_allowed" }); return true; }
+    if (k === "sygive" || k === "syless") { const T = v.planner.G.talk, i = x[0]!; T.answer(i, k === "sygive" ? T.talks.get(i)?.asks ?? 0 : T.half(i)); return true; }
     if (k === "syyes" || k === "syno") { v.planner.G.answer(x[0]!, k === "syyes"); return true; }
     if (k === "syadd") { const g = this.grid(), rows = g.filled(), whole = (s: string | undefined, or = NaN): number => ((s ?? "").trim() ? (/^\d{1,7}$/.test(s!.trim()) ? Number(s) : NaN) : or); this.why = []; const left: typeof rows = []; for (const r of rows) { const item = (r["item"] || "chair") as ScItem, size = SY_SIZE.includes(item) ? whole(r["size"]) : 0, price = v.minor(r["price"] ?? ""), y = { id: `t${++this.n}`, by: "me", item, size, name: (r["name"] ?? "").trim() || this.name({ item, size: size || 0 }), have: whole(r["have"]), out: 0, price: price ?? NaN, gap: whole(r["gap"], 0) }, ok = !(SY_SIZE.includes(item) && !size) && this.C.put(y).ok; if (!ok) { left.push(r); this.why.push(this.t("bo_why_number")); } } g.rows = left.length ? left : g.rows; if (!left.length) g.reset(); v.note = rows.length > left.length ? { ok: true, text: this.t("acl_ok_kept") } : { ok: false, text: this.t("bo_why_number") }; return true; }
     if (k === "syhire") { const n = /^\d{1,7}$/.test((f["sy_n"] ?? "").trim()) ? Number(f["sy_n"]) : NaN, a = scDay((f["sy_from"] ?? "").trim()), z = (f["sy_to"] ?? "").trim() ? scDay(f["sy_to"]!.trim()) : a, id = v.sel("sy_what", [...this.C.things.keys()]), ref = `h${++this.n}`, r = this.C.hold(ref, id, n, a, z); if (r.ok) { this.C.confirm(ref); f["sy_n"] = f["sy_from"] = f["sy_to"] = ""; } this.said(r, "sy_promised"); } return true;

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "ab2d55598b4a7c9d6d277b43f46777813cb3eb0c65bf43bc621acb7b4d35997b",
+ "source_sha256": "ff215ec819dfc72228e96dbe123eb386b0789ce0c6c3679f47303c5a953fcdcf",
  "texts": {
   "em_account_close_requested": "Akaun anda akan ditutup",
   "em_account_created": "Akaun LynkOmni anda sudah sedia",
@@ -53,6 +53,7 @@
   "em_layout_deletes_soon": "Pelan yang disimpan akan dipadam tidak lama lagi",
   "em_layout_fill_places": "Acara esok masih ada tempat kosong",
   "em_layout_part_missed": "Satu bayaran untuk majlis anda tidak berjaya",
+  "em_layout_pay_inside": "Sila terima bayaran anda melalui LynkOmni",
   "em_layout_things_back": "Barang sewa yang dipulangkan selepas majlis anda",
   "em_layout_work_good": "Adakah kerja untuk majlis anda dibuat dengan baik?",
   "em_leave_request_answered": "Permohonan cuti anda telah dijawab",

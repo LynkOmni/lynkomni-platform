@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "ab2d55598b4a7c9d6d277b43f46777813cb3eb0c65bf43bc621acb7b4d35997b",
+ "source_sha256": "ff215ec819dfc72228e96dbe123eb386b0789ce0c6c3679f47303c5a953fcdcf",
  "texts": {
   "em_account_close_requested": "আপনার অ্যাকাউন্ট বন্ধ হয়ে যাবে",
   "em_account_created": "আপনার LynkOmni অ্যাকাউন্ট তৈরি",
@@ -53,6 +53,7 @@
   "em_layout_deletes_soon": "একটি সংরক্ষিত নকশা শীঘ্রই মুছে যাবে",
   "em_layout_fill_places": "আগামীকালের অনুষ্ঠানে এখনও খালি জায়গা আছে",
   "em_layout_part_missed": "আপনার অনুষ্ঠানের একটি পেমেন্ট সফল হয়নি",
+  "em_layout_pay_inside": "অনুগ্রহ করে LynkOmni-এর মাধ্যমে টাকা নিন",
   "em_layout_things_back": "ভাড়ার জিনিস যা অনুষ্ঠানের পরে ফেরত যাবে",
   "em_layout_work_good": "আপনার অনুষ্ঠানের কাজ কি ভালো হয়েছে?",
   "em_leave_request_answered": "আপনার ছুটির অনুরোধের উত্তর এসেছে",

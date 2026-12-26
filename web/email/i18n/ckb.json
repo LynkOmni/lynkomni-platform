@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ckb",
  "native": "کوردی",
- "source_sha256": "ab2d55598b4a7c9d6d277b43f46777813cb3eb0c65bf43bc621acb7b4d35997b",
+ "source_sha256": "ff215ec819dfc72228e96dbe123eb386b0789ce0c6c3679f47303c5a953fcdcf",
  "texts": {
   "em_account_close_requested": "هەژمارەکەت دادەخرێت",
   "em_account_created": "هەژماری LynkOmniت ئامادەیە",
@@ -53,6 +53,7 @@
   "em_layout_deletes_soon": "نەخشەیەکی پاشەکەوتکراو بەم زووانە دەسڕدرێتەوە",
   "em_layout_fill_places": "بۆنەی سبەینێ هێشتا شوێنی بەتاڵی هەیە",
   "em_layout_part_missed": "پارەدانێک بۆ بۆنەکەت سەرکەوتوو نەبوو",
+  "em_layout_pay_inside": "تکایە پارەکانت لە ڕێگەی LynkOmni وەربگرە",
   "em_layout_things_back": "شتی بەکرێگیراو کە دوای بۆنەکەت دەگەڕێنرێتەوە",
   "em_layout_work_good": "ئایا کاری بۆنەکەت باش کرا؟",
   "em_leave_request_answered": "وەڵامی داواکاریی مۆڵەتەکەت درایەوە",

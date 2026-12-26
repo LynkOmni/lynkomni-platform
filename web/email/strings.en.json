@@ -85,5 +85,6 @@
  "em_layout_answer_waits": "A request from your layout still waits for an answer",
  "em_layout_fill_places": "Tomorrow's event still has free places",
  "em_layout_work_good": "Was the work for your event done well?",
- "em_layout_things_back": "Hired things that go back after your event"
+ "em_layout_things_back": "Hired things that go back after your event",
+ "em_layout_pay_inside": "Please take your payments through LynkOmni"
 }

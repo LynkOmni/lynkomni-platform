@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "ab2d55598b4a7c9d6d277b43f46777813cb3eb0c65bf43bc621acb7b4d35997b",
+ "source_sha256": "ff215ec819dfc72228e96dbe123eb386b0789ce0c6c3679f47303c5a953fcdcf",
  "texts": {
   "em_account_close_requested": "계정이 닫힐 예정입니다",
   "em_account_created": "LynkOmni 계정이 준비되었습니다",
@@ -53,6 +53,7 @@
   "em_layout_deletes_soon": "저장한 배치도가 곧 삭제됩니다",
   "em_layout_fill_places": "내일 행사에 아직 빈자리가 있습니다",
   "em_layout_part_missed": "행사 결제 하나가 완료되지 않았습니다",
+  "em_layout_pay_inside": "결제는 LynkOmni를 통해 받아 주세요",
   "em_layout_things_back": "행사 뒤 돌려줄 대여 물품",
   "em_layout_work_good": "행사 일이 잘 되었나요?",
   "em_leave_request_answered": "휴가 신청에 답변이 왔습니다",

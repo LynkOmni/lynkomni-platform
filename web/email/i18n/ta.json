@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ta",
  "native": "தமிழ்",
- "source_sha256": "ab2d55598b4a7c9d6d277b43f46777813cb3eb0c65bf43bc621acb7b4d35997b",
+ "source_sha256": "ff215ec819dfc72228e96dbe123eb386b0789ce0c6c3679f47303c5a953fcdcf",
  "texts": {
   "em_account_close_requested": "உங்கள் கணக்கு மூடப்படும்",
   "em_account_created": "உங்கள் LynkOmni கணக்கு தயார்",
@@ -53,6 +53,7 @@
   "em_layout_deletes_soon": "சேமித்த ஓர் அமைப்பு விரைவில் நீக்கப்படும்",
   "em_layout_fill_places": "நாளைய நிகழ்வில் இன்னும் காலி இடங்கள் உள்ளன",
   "em_layout_part_missed": "உங்கள் நிகழ்வுக்கான ஒரு கட்டணம் நிறைவேறவில்லை",
+  "em_layout_pay_inside": "உங்கள் கட்டணங்களை LynkOmni மூலம் பெறுங்கள்",
   "em_layout_things_back": "நிகழ்வுக்குப் பின் திரும்பும் வாடகைப் பொருட்கள்",
   "em_layout_work_good": "உங்கள் நிகழ்வுக்கான வேலை நன்றாக நடந்ததா?",
   "em_leave_request_answered": "உங்கள் விடுப்புக் கோரிக்கைக்குப் பதில் வந்தது",

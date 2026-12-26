@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "ab2d55598b4a7c9d6d277b43f46777813cb3eb0c65bf43bc621acb7b4d35997b",
+ "source_sha256": "ff215ec819dfc72228e96dbe123eb386b0789ce0c6c3679f47303c5a953fcdcf",
  "texts": {
   "em_account_close_requested": "Ihr Konto wird geschlossen",
   "em_account_created": "Ihr LynkOmni-Konto ist bereit",
@@ -53,6 +53,7 @@
   "em_layout_deletes_soon": "Ein gespeichertes Layout wird bald gelöscht",
   "em_layout_fill_places": "Die Veranstaltung morgen hat noch freie Plätze",
   "em_layout_part_missed": "Eine Zahlung für Ihre Veranstaltung hat nicht geklappt",
+  "em_layout_pay_inside": "Bitte nehmen Sie Zahlungen über LynkOmni an",
   "em_layout_things_back": "Gemietete Dinge, die nach Ihrer Veranstaltung zurückgehen",
   "em_layout_work_good": "Wurde die Arbeit für Ihre Veranstaltung gut gemacht?",
   "em_leave_request_answered": "Ihr Urlaubsantrag wurde beantwortet",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "ab2d55598b4a7c9d6d277b43f46777813cb3eb0c65bf43bc621acb7b4d35997b",
+ "source_sha256": "ff215ec819dfc72228e96dbe123eb386b0789ce0c6c3679f47303c5a953fcdcf",
  "texts": {
   "em_account_close_requested": "您的賬戶將被關閉",
   "em_account_created": "您的 LynkOmni 賬戶已就緒",
@@ -53,6 +53,7 @@
   "em_layout_deletes_soon": "一份已儲存的配置圖即將被刪除",
   "em_layout_fill_places": "明天的活動還有空位",
   "em_layout_part_missed": "您活動的一筆付款未成功",
+  "em_layout_pay_inside": "請透過 LynkOmni 收款",
   "em_layout_things_back": "活動後需歸還的租用物品",
   "em_layout_work_good": "您活動的工作做得好嗎？",
   "em_leave_request_answered": "您的請假申請已有答覆",

@@ -7,6 +7,7 @@ import time
 
 from core import layout_money as LM
 from core import layout_order as LO
+from core.booking import OWN
 from services.improvements import Table
 from services.layouts import MAY, Refused
 
@@ -15,12 +16,13 @@ class LayoutOrders:
     def __init__(s, platform):
         db = platform.c.store.db; s.p, s.h, s.o = platform, Table(db, "lo_halls"), Table(db, "lo_orders"); s.doors = {"E1h": s._hire, "E2": s._hall}
         s.splits = lambda seller: False                                                  # Pay In Parts is switched on by the seller itself
-        s.verified = lambda seller, now=None: not platform.seller_bill.stopped(seller, now)                                                # LynkCheck's own answer is handed in; a seller it stopped gets no new order
+        s.r = Table(db, "lo_outside"); s.charge = lambda seller, amount, cur: 0          # the payment partner's own charge, by its contract; the practice partner takes none
+        s.verified = lambda seller, now=None: not platform.seller_bill.stopped(seller, now) and not (s.r.get(seller) or {}).get("stopped")                                                # LynkCheck's own answer is handed in; a seller it stopped gets no new order
 
     def door(s, earning, f):
         """f(what, part, order): what is price, hold, confirm or release. price gives {"amount", "free_days", "keep_bp"} or None when it cannot be done."""
         if earning not in LM.EARN: raise ValueError(earning)
-        s.doors[earning] = f if earning != "E14" else lambda what, part, o: None if not s.p.deliverers.may_deliver(part["seller"], o["now"]) else f(what, part, o)    # only fully verified deliverers
+        s.doors[earning] = f if earning != "E14" else lambda what, part, o: None if part.get("source") not in OWN and not s.p.deliverers.may_deliver(part["seller"], o["now"]) else f(what, part, o)    # only fully verified deliverers
 
     # ---- hire things and halls
     def _hire(s, what, part, o):
@@ -88,6 +90,8 @@ class LayoutOrders:
         if x["earning"] not in s.doors: raise Refused("soon")                            # no service or partner there yet: said so, never invented
         if not s.p.layout_links.may(r["layout"][0] if r["layout"] else None, x["earning"]) or not s.p.layout_links.may(x["seller"], x["earning"]): raise Refused("off")     # the business switched this off
         if not s.verified(x["seller"], now): raise Refused("not_verified")
+        if (s.p.c.profile(x["seller"]).get("currency") or r["cur"]) != r["cur"]: raise Refused("currency")                                 # a price is never read in another currency
+        if x["earning"] == "E14": x = {**x, "source": "own_link" if x["seller"] == (r["extra"].get(x.get("of")) or {}).get("seller") else "lynkbooking"}      # the hirer's own people: no share
         r["extra"] = {**r["extra"], i: {k: v for k, v in x.items() if k != "pay"}}; p = s._ask("price", r, i, now)
         if not p: raise Refused("cannot")
         if p.get("yes"): r["ahead"] = {**r.get("ahead", {}), i: p["yes"]}                 # the seller said yes when it listed this, to the share that it saw there
@@ -99,7 +103,7 @@ class LayoutOrders:
         t = int(time.time() if now is None else now); last = day if last is None else last
         if s.o.get(ref) is not None: raise Refused("used")
         if day < t // 86400 or not day <= last < day + 60: raise Refused("days")
-        r = {"ref": ref, "who": who, "day": day, "last": last, "need": {k: need[k] for k in ("people", "w", "h")}, "area": area.strip()[:60], "extra": {}, "layout": layout, "order": None}
+        r = {"ref": ref, "who": who, "day": day, "last": last, "need": {k: need[k] for k in ("people", "w", "h")}, "area": area.strip()[:60], "extra": dict(parts), "layout": layout, "order": None, "cur": cur}
         l = [s._part(r, i, x, t) for i, x in parts.items()]; r["order"] = s._do(LO.order, ref, cur, l); s.o.put(ref, r); return dict(r["order"])
 
     def send(s, ref, who, now=None):
@@ -110,7 +114,7 @@ class LayoutOrders:
             for i in held: s._ask("release", r, i, t)
             raise
         for p in o["parts"]:
-            if p["id"] in new: s.p.layout_money.offer(f"{ref}|{p['id']}", p["seller"], p["earning"], p["amount"], o["cur"], p["pay"], r["extra"][p["id"]].get("source", "lynkbooking"), now=t, **r.get("counts", {}).get(p["id"], {}))
+            if p["id"] in new: s.p.layout_money.offer(f"{ref}|{p['id']}", p["seller"], p["earning"], p["amount"], o["cur"], p["pay"], r["extra"][p["id"]].get("source", "lynkbooking"), s.charge(p["seller"], p["amount"], o["cur"]), now=t, **r.get("counts", {}).get(p["id"], {}))
         r["order"] = o
         for i in new:
             if i in r.get("ahead", {}):
@@ -197,6 +201,60 @@ class LayoutOrders:
 
     def cancel(s, ref, who, i, now=None):
         t = int(time.time() if now is None else now); o = s._ended(s._host(ref, who), LO.cancel, t, i, t // 86400); s.p.layout_ways.end(f"{ref}|{i}"); s._fee(ref, o, i, t); return o
+
+    def withdraw(s, ref, who, i, now=None):
+        """A country's right to step back from paying in parts within its days: all of it goes back, whatever the seller's own rule says."""
+        t = int(time.time() if now is None else now); r = s._host(ref, who); s.p.layout_ways.withdraw(f"{ref}|{i}", who, t); return s._ended(r, LO.fail, t, i)
+
+    # ---- when it was not as promised
+    def dispute(s, ref, who, i, asks, why="", now=None):
+        """The host says within a week that something was not as promised, and how much should come back. The share of this part is held until they agree. The words stay here."""
+        t = int(time.time() if now is None else now); r = s._host(ref, who); p = s._do(LO._get, r["order"], i)
+        if p["pay"] != "online": raise Refused("how")
+        if p["state"] not in ("booked", "done") or (r.get("talks") or {}).get(i) or not r["day"] <= (t + LM.ZONE) // 86400 <= r["last"] + LM.LM["disputes"]["days"]: raise Refused("late")
+        if not LM._whole(asks) or not 0 < asks <= p["taken"]: raise Refused("number")
+        r["talks"] = {**(r.get("talks") or {}), i: {"asks": asks, "offers": 0, "state": "open", "at": t, "why": why.strip()[:300]}}; [s.p.layout_money.hold(k, True, t) for k in s.p.layout_money.parts(f"{ref}|{i}")]; return dict(r["talks"][i])
+
+    def _talk(s, r, i, *states):
+        x = (r.get("talks") or {}).get(i)
+        if x is None or x["state"] not in states: raise Refused("state")
+        return x
+
+    def answer(s, ref, m, by, i, amount, now=None):
+        """The seller gives back all that was asked, which ends it, or offers less, which the host may take or leave to LynkOmni."""
+        s.p.layout_money._may(m, by); r = s._get(ref); x = s._talk(r, i, "open", "offered")
+        if LO._get(r["order"], i)["seller"] != m: raise Refused("none")
+        if not LM._whole(amount) or amount > x["asks"]: raise Refused("number")
+        if amount == x["asks"]: return s._settle(r, i, amount, now)
+        r["talks"] = {**r["talks"], i: {**x, "offers": amount, "state": "offered"}}; return dict(r["talks"][i])
+
+    def take_offer(s, ref, who, i, now=None): r = s._host(ref, who); return s._settle(r, i, s._talk(r, i, "offered")["offers"], now)
+
+    def decide(s, ref, i, amount, now=None):
+        """A person at LynkOmni decides when the two do not agree; the Control Center's own role check stands before it."""
+        r = s._get(ref); x = s._talk(r, i, "open", "offered")
+        if not LM._whole(amount) or not x["offers"] <= amount <= x["asks"]: raise Refused("number")
+        return s._settle(r, i, amount, now)
+
+    def _settle(s, r, i, amount, now):
+        t = int(time.time() if now is None else now); o = r["order"] if LO._get(r["order"], i)["state"] == "done" else s._do(LO.done, r["order"], i); k = f"{r['ref']}|{i}"
+        r["order"] = s._do(LO.give, o, i, amount) if amount else o; r["talks"] = {**r["talks"], i: {**r["talks"][i], "gives": amount, "state": "settled"}}; [s.p.layout_money.hold(q, False, t) for q in s.p.layout_money.parts(k)]; s._each_done(r["ref"], i, t); return dict(r["talks"][i])
+
+    def outside(s, ref, who, i, now=None):
+        """The host says that a seller asked to be paid outside LynkOmni. A person at LynkOmni looks at it; nothing happens to the seller by itself."""
+        r = s._host(ref, who); p = s._do(LO._get, r["order"], i)
+        if p["state"] == "chosen": raise Refused("state")
+        x = s.r.get(p["seller"]) or {"said": {}, "warned": 0, "stopped": 0}; s.r.put(p["seller"], {**x, "said": {**x["said"], f"{ref}|{i}": int(time.time() if now is None else now)}}); return True
+
+    def outside_true(s, seller, now=None):
+        """A person at LynkOmni found it true: a warning first; when it is true again for a later order, no new customers come through LynkOmni. What is booked stays booked."""
+        t = int(time.time() if now is None else now); x = s.r.get(seller)
+        if x is None or not any(at > x["warned"] for at in x["said"].values()): raise Refused("none")
+        x["stopped" if x["warned"] else "warned"] = t
+        if not x["stopped"]: s.p.notifier.notify("layout_pay_inside", seller, f"outside:{seller}:{t}", t, record=seller, facts={})
+        return "stopped" if x["stopped"] else "warned"
+
+    def outside_over(s, seller): x = s.r[seller]; x["stopped"] = 0; return True                    # a person at LynkOmni lets it sell again
 
     def lapsed(s, ref, i, now):
         """A part stayed unpaid for three days: the same as a cancelling on that day."""

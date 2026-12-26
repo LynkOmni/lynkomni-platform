@@ -47,6 +47,7 @@
    {"id": "ads", "earnings": ["E8", "E9", "E10"]}, {"id": "chat", "earnings": []}, {"id": "map", "earnings": []}, {"id": "assist", "earnings": []}, {"id": "phone", "earnings": []}]
  },
  "helps": {"answer_hours": 24, "good_days": 3, "fill_hours": 24, "back_days": 1},
+ "disputes": {"days": 7},
  "day_zone_seconds": 7200,
  "accounts": {"$comment": "LynkOmni's own books (services/layout_books.py). M gives each line its own income account; until then every line is on 4000.", "booking": "4000", "storefront": "4000", "delivery": "4000", "plans": "4000", "ads": "4000", "dev": "4000", "clearing": "1010", "unbilled": "1160", "bank": "1020", "invoiced": "4000"},
  "bill": {"least_usd_cents": 500, "grace_days": 7, "stop_days": 30, "reminders": [7, 14, 21]}

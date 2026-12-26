@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "ab2d55598b4a7c9d6d277b43f46777813cb3eb0c65bf43bc621acb7b4d35997b",
+ "source_sha256": "ff215ec819dfc72228e96dbe123eb386b0789ce0c6c3679f47303c5a953fcdcf",
  "texts": {
   "em_account_close_requested": "Za a rufe asusunka",
   "em_account_created": "Asusunka na LynkOmni ya shirya",
@@ -53,6 +53,7 @@
   "em_layout_deletes_soon": "Za a goge wani tsari da aka adana nan ba da daɗewa ba",
   "em_layout_fill_places": "Taron gobe har yanzu yana da wurare",
   "em_layout_part_missed": "Biyan taronka bai yi nasara ba",
+  "em_layout_pay_inside": "Da fatan za ka karɓi biyan kuɗi ta LynkOmni",
   "em_layout_things_back": "Kayan haya da za a mayar bayan taronka",
   "em_layout_work_good": "An yi aikin taronka da kyau?",
   "em_leave_request_answered": "An amsa buƙatar hutunka",

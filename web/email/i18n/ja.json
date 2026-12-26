@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "ab2d55598b4a7c9d6d277b43f46777813cb3eb0c65bf43bc621acb7b4d35997b",
+ "source_sha256": "ff215ec819dfc72228e96dbe123eb386b0789ce0c6c3679f47303c5a953fcdcf",
  "texts": {
   "em_account_close_requested": "アカウントは閉鎖されます",
   "em_account_created": "LynkOmniアカウントの準備ができました",
@@ -53,6 +53,7 @@
   "em_layout_deletes_soon": "保存した配置図がまもなく削除されます",
   "em_layout_fill_places": "明日のイベントにまだ空席があります",
   "em_layout_part_missed": "イベントの支払いが完了しませんでした",
+  "em_layout_pay_inside": "お支払いは LynkOmni を通して受け取ってください",
   "em_layout_things_back": "イベント後に返す借り物",
   "em_layout_work_good": "イベントの仕事に満足できましたか？",
   "em_leave_request_answered": "休暇の申請に回答がありました",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "ab2d55598b4a7c9d6d277b43f46777813cb3eb0c65bf43bc621acb7b4d35997b",
+ "source_sha256": "ff215ec819dfc72228e96dbe123eb386b0789ce0c6c3679f47303c5a953fcdcf",
  "texts": {
   "em_account_close_requested": "Isasara ang iyong account",
   "em_account_created": "Handa na ang iyong LynkOmni account",
@@ -53,6 +53,7 @@
   "em_layout_deletes_soon": "Malapit nang burahin ang isang naka-save na ayos",
   "em_layout_fill_places": "May mga bakanteng puwesto pa ang event bukas",
   "em_layout_part_missed": "Hindi natuloy ang isang bayad para sa event mo",
+  "em_layout_pay_inside": "Tumanggap ng mga bayad sa pamamagitan ng LynkOmni",
   "em_layout_things_back": "Mga inupahang gamit na ibabalik pagkatapos ng event mo",
   "em_layout_work_good": "Maayos ba ang ginawang trabaho para sa event mo?",
   "em_leave_request_answered": "Nasagot na ang hiling mong bakasyon",

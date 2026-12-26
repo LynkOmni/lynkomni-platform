@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "be",
  "native": "Беларуская",
- "source_sha256": "ab2d55598b4a7c9d6d277b43f46777813cb3eb0c65bf43bc621acb7b4d35997b",
+ "source_sha256": "ff215ec819dfc72228e96dbe123eb386b0789ce0c6c3679f47303c5a953fcdcf",
  "texts": {
   "em_account_close_requested": "Ваш уліковы запіс будзе закрыты",
   "em_account_created": "Ваш уліковы запіс LynkOmni гатовы",
@@ -53,6 +53,7 @@
   "em_layout_deletes_soon": "Захаваная схема хутка будзе выдалена",
   "em_layout_fill_places": "На заўтрашняй падзеі яшчэ ёсць вольныя месцы",
   "em_layout_part_missed": "Плацеж за вашу падзею не прайшоў",
+  "em_layout_pay_inside": "Прымайце аплату праз LynkOmni",
   "em_layout_things_back": "Што трэба вярнуць пасля падзеі з узятага напракат",
   "em_layout_work_good": "Ці добра зроблена праца для вашай падзеі?",
   "em_leave_request_answered": "На ваш запыт пра адпачынак адказалі",

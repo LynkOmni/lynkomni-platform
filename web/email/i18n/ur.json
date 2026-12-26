@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ur",
  "native": "اردو",
- "source_sha256": "ab2d55598b4a7c9d6d277b43f46777813cb3eb0c65bf43bc621acb7b4d35997b",
+ "source_sha256": "ff215ec819dfc72228e96dbe123eb386b0789ce0c6c3679f47303c5a953fcdcf",
  "texts": {
   "em_account_close_requested": "آپ کا اکاؤنٹ بند کر دیا جائے گا",
   "em_account_created": "آپ کا LynkOmni اکاؤنٹ تیار ہے",
@@ -53,6 +53,7 @@
   "em_layout_deletes_soon": "ایک محفوظ نقشہ جلد مٹا دیا جائے گا",
   "em_layout_fill_places": "کل کی تقریب میں ابھی خالی جگہیں ہیں",
   "em_layout_part_missed": "آپ کی تقریب کی ایک ادائیگی کامیاب نہیں ہوئی",
+  "em_layout_pay_inside": "براہ کرم اپنی ادائیگیاں LynkOmni کے ذریعے لیں",
   "em_layout_things_back": "کرائے کی چیزیں جو تقریب کے بعد واپس ہوں گی",
   "em_layout_work_good": "کیا آپ کی تقریب کا کام اچھا ہوا؟",
   "em_leave_request_answered": "آپ کی چھٹی کی درخواست کا جواب آ گیا",

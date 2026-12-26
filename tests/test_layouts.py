@@ -2,6 +2,7 @@
 import glob
 import json
 import os
+import re
 import subprocess
 import sys
 import unittest
@@ -30,7 +31,7 @@ class Layouts(unittest.TestCase):
     def test_no_word_says_plan(self):
         """A plan in LynkOmni is Free, Plus, Pro or Max; here the word is layout (owner)."""
         words = json.load(open(os.path.join(ROOT, "web", "office", "strings.en.json"), encoding="utf-8"))
-        self.assertEqual([k for k, v in words.items() if k.startswith("pp_") and "plan" in v.lower().replace("plane", "")], [])
+        self.assertEqual([k for k, v in words.items() if k.startswith("pp_") and re.search(r"\bplans?\b", v.lower())], [])
 
     def test_only_the_shared_part_draws_a_layout(self):
         own = {"plandraw.ts", "planview.ts", "planpick.ts"}

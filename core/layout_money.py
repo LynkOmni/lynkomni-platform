@@ -21,7 +21,7 @@ def _whole(n): return isinstance(n, int) and not isinstance(n, bool) and 0 <= n 
 def rates(b):
     """The locked rates by their names, out of services/billing.py (b), and nothing of its own."""
     return {"booking": dict(b.BOOKING_COMMISSION), "storefront": dict(zip(b.STOREFRONT_TIERS, b.STOREFRONT_SHARE_BPS)), "cap_usd_cents": b.STOREFRONT_SHARE_CAP_USD_CENTS["max"],
-            "delivery": b.SERVICE_FEES["delivery_share_bps"], "ads": ad_rates(b)}
+            "delivery": b.SERVICE_FEES["delivery_share_bps"], "ads": ad_rates(b), "currency": b.PRICE_CURRENCY}
 
 
 def ad_rates(b):
@@ -40,6 +40,7 @@ def share(R, earning, amount, source="lynkbooking", tier="free", cur="USD", fixe
         if source not in booking.SOURCES or source == "partner": raise Bad("source")
         if cur != "USD" and E["kind"] in ("event", "table") and source not in booking.OWN and ("ticket" if E["kind"] == "event" else "guest") not in f: raise Bad("fixed")
         return min(amount, booking.commission(R["booking"], E["kind"], source, amount, False, guests, tickets, f)) if E["kind"] != "table" else booking.commission(R["booking"], "table", source, amount, False, guests, 0, f)
+    if source in booking.OWN and E["rate"] in ("storefront", "delivery"): return 0                                    # the business brought its own customer, or its own people deliver
     if E["rate"] == "storefront":
         if tier not in R["storefront"]: raise Bad("tier")
         n = round_div(amount * R["storefront"][tier], 10000)

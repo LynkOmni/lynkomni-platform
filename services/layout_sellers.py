@@ -41,13 +41,13 @@ class LayoutSellers:
     def stalls(s, m, by, i, places, day, last=None, free_days=0, keep_bp=0, now=None):
         """E4: a market lets its stalls from the layout. places: {name: price for the whole time}."""
         if not places or len(places) > LS.SELL["most_places"] or any(not LM._whole(n) or not n for n in places.values()) or (last or day) < day: raise Refused("number")
-        return s._put(m, by, i, "E4", {"places": {k: [n, False] for k, n in places.items()}, "day": day, "last": last or day, "free_days": free_days, "keep_bp": keep_bp}, now)
+        return s._put(m, by, i, "E4", {"places": {k: [n, False] for k, n in places.items()}, "order": list(places), "day": day, "last": last or day, "free_days": free_days, "keep_bp": keep_bp}, now)
 
     def fill(s, m, by, i, kind, places, day, until, keep=0, now=None):
         """E5: places that are still free, given to people who look for something that day, only after this yes. kind: E5e for an event or a film, E5t for a restaurant.
         places: [name, price, wheelchair]. until: the last moment at which one is sold."""
         if kind not in ("E5e", "E5t") or not places or len(places) > LS.SELL["most_places"] or any(not LM._whole(n) for _, n, _ in places): raise Refused("number")
-        return s._put(m, by, i, kind, {"places": {k: [n, bool(a)] for k, n, a in places}, "day": day, "last": day, "until": until, "keep": keep}, now)
+        return s._put(m, by, i, kind, {"places": {k: [n, bool(a)] for k, n, a in places}, "order": [k for k, _, _ in places], "day": day, "last": day, "until": until, "keep": keep}, now)
 
     def template(s, m, by, i, book, price, now=None):
         """E6: a designer's own layout for sale. The ready ones stay free: a copy of one is not somebody's work."""
@@ -65,10 +65,10 @@ class LayoutSellers:
 
     # ---- what people see
     def free(s, key, now=None):
-        """The places that may be taken now, with their prices."""
+        """The places that may be taken now, with their prices, in the business's own order: the last ones stay for the door."""
         t = s._t(now); r = s.t.get(key)
         if r is None or not r["on"] or not s._open(r, t): return {}
-        busy = set(r["taken"]); l = [n for n in r["places"] if n not in busy] if r["kind"] == "E4" else LS.offered([[n, a] for n, (_, a) in r["places"].items()], r["keep"], busy); return {n: r["places"][n][0] for n in l}
+        busy = set(r["taken"]); l = [n for n in r["order"] if n not in busy] if r["kind"] == "E4" else LS.offered([[n, r["places"][n][1]] for n in r["order"]], r["keep"], busy); return {n: r["places"][n][0] for n in l}
 
     def _open(s, r, t): return t // DAY <= r["day"] and (not r["until"] or t < r["until"])
 

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "ab2d55598b4a7c9d6d277b43f46777813cb3eb0c65bf43bc621acb7b4d35997b",
+ "source_sha256": "ff215ec819dfc72228e96dbe123eb386b0789ce0c6c3679f47303c5a953fcdcf",
  "texts": {
   "em_account_close_requested": "आपका खाता बंद कर दिया जाएगा",
   "em_account_created": "आपका LynkOmni खाता तैयार है",
@@ -53,6 +53,7 @@
   "em_layout_deletes_soon": "एक सहेजा गया नक्शा जल्द मिट जाएगा",
   "em_layout_fill_places": "कल के कार्यक्रम में अब भी खाली जगहें हैं",
   "em_layout_part_missed": "आपके कार्यक्रम का एक भुगतान नहीं हो पाया",
+  "em_layout_pay_inside": "कृपया अपने भुगतान LynkOmni से लें",
   "em_layout_things_back": "किराए की चीज़ें जो कार्यक्रम के बाद लौटेंगी",
   "em_layout_work_good": "क्या आपके कार्यक्रम का काम अच्छा हुआ?",
   "em_leave_request_answered": "आपके छुट्टी के अनुरोध का जवाब आया",

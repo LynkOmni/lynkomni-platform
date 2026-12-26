@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "ab2d55598b4a7c9d6d277b43f46777813cb3eb0c65bf43bc621acb7b4d35997b",
+ "source_sha256": "ff215ec819dfc72228e96dbe123eb386b0789ce0c6c3679f47303c5a953fcdcf",
  "texts": {
   "em_account_close_requested": "A sua conta será encerrada",
   "em_account_created": "A sua conta LynkOmni está pronta",
@@ -53,6 +53,7 @@
   "em_layout_deletes_soon": "Uma planta guardada será eliminada em breve",
   "em_layout_fill_places": "O evento de amanhã ainda tem lugares livres",
   "em_layout_part_missed": "Um pagamento do seu evento não foi concluído",
+  "em_layout_pay_inside": "Receba os seus pagamentos através da LynkOmni",
   "em_layout_things_back": "Coisas alugadas a devolver depois do seu evento",
   "em_layout_work_good": "O trabalho para o seu evento foi bem feito?",
   "em_leave_request_answered": "O seu pedido de férias foi respondido",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "ab2d55598b4a7c9d6d277b43f46777813cb3eb0c65bf43bc621acb7b4d35997b",
+ "source_sha256": "ff215ec819dfc72228e96dbe123eb386b0789ce0c6c3679f47303c5a953fcdcf",
  "texts": {
   "em_account_close_requested": "Je account wordt gesloten",
   "em_account_created": "Je LynkOmni-account is klaar",
@@ -53,6 +53,7 @@
   "em_layout_deletes_soon": "Een opgeslagen plattegrond wordt binnenkort verwijderd",
   "em_layout_fill_places": "Het evenement van morgen heeft nog vrije plaatsen",
   "em_layout_part_missed": "Een betaling voor uw evenement is niet gelukt",
+  "em_layout_pay_inside": "Ontvang uw betalingen via LynkOmni",
   "em_layout_things_back": "Gehuurde spullen die na uw evenement teruggaan",
   "em_layout_work_good": "Is het werk voor uw evenement goed gedaan?",
   "em_leave_request_answered": "Je verlofaanvraag is beantwoord",

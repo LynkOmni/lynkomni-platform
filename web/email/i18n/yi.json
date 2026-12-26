@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yi",
  "native": "ייִדיש",
- "source_sha256": "ab2d55598b4a7c9d6d277b43f46777813cb3eb0c65bf43bc621acb7b4d35997b",
+ "source_sha256": "ff215ec819dfc72228e96dbe123eb386b0789ce0c6c3679f47303c5a953fcdcf",
  "texts": {
   "em_account_close_requested": "אײַער קאָנטע וועט ווערן פֿאַרמאַכט",
   "em_account_created": "אײַער LynkOmni קאָנטע איז גרייט",
@@ -53,6 +53,7 @@
   "em_layout_deletes_soon": "אַן אָפּגעהיטער אויסשטעל וועט באַלד אויסגעמעקט ווערן",
   "em_layout_fill_places": "די מאָרגנדיקע שׂימחה האָט נאָך פֿרײַע ערטער",
   "em_layout_part_missed": "אַ צאָלונג פֿאַר אײַער שׂימחה איז נישט דורכגעגאַנגען",
+  "em_layout_pay_inside": "נעמט אײַערע באַצאָלונגען דורך LynkOmni",
   "em_layout_things_back": "געדונגענע זאַכן וואָס גייען צוריק נאָך דער שׂימחה",
   "em_layout_work_good": "איז די אַרבעט פֿאַר אײַער שׂימחה גוט געטאָן געוואָרן?",
   "em_leave_request_answered": "מען האָט געענטפֿערט אויף אײַער בקשה פֿאַר אורלויב",

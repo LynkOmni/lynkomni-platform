@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "ab2d55598b4a7c9d6d277b43f46777813cb3eb0c65bf43bc621acb7b4d35997b",
+ "source_sha256": "ff215ec819dfc72228e96dbe123eb386b0789ce0c6c3679f47303c5a953fcdcf",
  "texts": {
   "em_account_close_requested": "መለያዎ ይዘጋል",
   "em_account_created": "የ LynkOmni መለያዎ ዝግጁ ነው",
@@ -53,6 +53,7 @@
   "em_layout_deletes_soon": "የተቀመጠ አቀማመጥ በቅርቡ ይሰረዛል",
   "em_layout_fill_places": "የነገው ዝግጅት ገና ባዶ ቦታዎች አሉት",
   "em_layout_part_missed": "ለዝግጅትዎ የተደረገ ክፍያ አልተሳካም",
+  "em_layout_pay_inside": "እባክዎ ክፍያዎችዎን በLynkOmni በኩል ይቀበሉ",
   "em_layout_things_back": "ከዝግጅትዎ በኋላ የሚመለሱ የተከራዩ ዕቃዎች",
   "em_layout_work_good": "ለዝግጅትዎ የተሠራው ሥራ ጥሩ ነበር?",
   "em_leave_request_answered": "የዕረፍት ጥያቄዎ መልስ አግኝቷል",

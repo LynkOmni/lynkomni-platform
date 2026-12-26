@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ar",
  "native": "العربية",
- "source_sha256": "ab2d55598b4a7c9d6d277b43f46777813cb3eb0c65bf43bc621acb7b4d35997b",
+ "source_sha256": "ff215ec819dfc72228e96dbe123eb386b0789ce0c6c3679f47303c5a953fcdcf",
  "texts": {
   "em_account_close_requested": "سيُغلق حسابك",
   "em_account_created": "حسابك في LynkOmni جاهز",
@@ -53,6 +53,7 @@
   "em_layout_deletes_soon": "سيُحذف مخطط محفوظ قريبًا",
   "em_layout_fill_places": "مناسبة الغد ما زال فيها أماكن فارغة",
   "em_layout_part_missed": "لم تنجح دفعة لمناسبتك",
+  "em_layout_pay_inside": "يرجى استلام مدفوعاتك عبر LynkOmni",
   "em_layout_things_back": "أشياء مستأجرة تُعاد بعد مناسبتك",
   "em_layout_work_good": "هل تم العمل لمناسبتك جيدًا؟",
   "em_leave_request_answered": "تم الرد على طلب إجازتك",
