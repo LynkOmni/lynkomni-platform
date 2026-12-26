@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-snoULMuyW3vBZUr+y4WosZifGY/d/vMDTfkM9/vIpjE='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-YHutrAe7eOGZ4d1fF4E+1jR5tPCgH/drjGPiQVNdCLk='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkCCTV Control Room on LynkPC</title>
 <meta name="description" content="Interactive emulator of the LynkCCTV control room: sign in with your own PIN and see what needs somebody now at every site, who is on the way and what it was. Look at a camera live or earlier, see plainly when there is no video, move a camera, find a moment by what was seen, keep it as evidence that shows if it was changed, answer a person who asks about their video, and tell everybody to leave. Every look is written down.">
@@ -550,7 +550,7 @@ html { font-size: 100%; }
 .cv-pick { position: relative; display: flex; } .cv-pick input[type="file"] { position: absolute; inset-block-start: 0; inset-inline-start: 0; inline-size: 1px; block-size: 1px; min-block-size: 0; padding: 0; opacity: 0; clip-path: inset(50%); } .cv-pick label { display: inline-flex; align-items: center; } .cv-pick input:focus-visible + label { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
 .cv-sign { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; } .cv-sign svg { flex: none; inline-size: 132px; block-size: 132px; } .cv-sign bdi { overflow-wrap: anywhere; font-weight: 600; }
 .cv-sign svg { color: var(--device-glass); border-radius: var(--radius-small); } .cv-sign .qr-bg { fill: var(--device-paper); }
-.cv-them { display: grid; gap: 8px; margin-block: 8px; padding: 12px; border: 1px solid var(--border-subtle); border-radius: var(--radius-card); background: var(--brand-subtle); } .cv-them p { margin: 0; } .cv-them button { text-align: start; min-block-size: 48px; }
+.cv-them { display: grid; gap: 8px; margin-block: 8px; padding: 12px; border: 1px solid var(--border-subtle); border-radius: var(--radius-card); background: var(--brand-subtle); } .cv-them p, .cv-them .sub { margin: 0; color: var(--text-primary); } .cv-them button { text-align: start; min-block-size: 48px; }
 
 /* Shared by every real-device emulator: page head, stage, control panel, event log, the five state chips. Colours are design tokens only. */
 * { box-sizing: border-box; }
@@ -11858,7 +11858,7 @@ function camDesk(h, w0) {
     const when = (s) => `${h.date(s * 1000)} · ${clock(s)}`, L = { t, esc, icon, clock, num };
     const F = { at: 0, reason: "", viewer: "", words: "", only: "", plate: "", why: "", ask: "", msg: "", how: "", where: "", done: "", site: w0.site, kind: "vehicle", colour: "", days: "1", from: "", link: "", next: "", moved: "", ask_words: "", clear_why: "", case_title: "", case_note: "", case_person: "", case_part: "reported_by", case_fix: "", case_why: "", case_end: "solved", case_second: "", own_words: "", own_open: "", own_close: "" };
     let OPEN = null;
-    let THEM = {}, FOUND = null, ALIKE = "", ASKED = null;
+    let THEM = { of: "", all: [] }, FOUND = null, ALIKE = "", ASKED = null;
     function clear() { for (const k of ["reason", "viewer", "words", "only", "plate", "why", "ask", "msg", "how", "where", "from", "link", "next", "moved", "clear_why"])
         F[k] = ""; OPEN = null; }
     const siteName = (id) => CAMS.site(id)?.name ?? "", camName = (id) => t(CAMS.camera(id)?.name ?? "");
@@ -12027,10 +12027,12 @@ function camDesk(h, w0) {
         }).join("")}`;
     }
     function themHtml(request) {
-        const V = WORKS.visit, L2 = V ? caThem(Q, V, request, me()) : [];
+        const V = WORKS.visit;
+        if (THEM.of !== `${request}:${me()}`)
+            THEM = { of: `${request}:${me()}`, all: V ? caThem(Q, V, request, me()) : [] };
+        const L2 = THEM.all;
         if (!L2.length)
-            return "";
-        THEM = Object.fromEntries(L2.map((x) => [x.id, x.fits]));
+            return ""; // one question is one look in the log, however often it is drawn
         return `<div class="cv-them" role="group" aria-label="${esc(t("cv_v_maybe"))}"><p><strong>${esc(t("cv_v_maybe"))}</strong></p>${L2.map((x) => { const s = Q.seen.find((y) => y.id === x.id); return `<button type="button" class="secondary" data-act="them:${x.id}">${facts(clock(s.from), camName(s.camera), s.colour ? t(COLOUR[s.colour]) : "")}</button>`; }).join("")}<p class="sub">${esc(t("cv_next_how"))}</p></div>`;
     }
     function siteView() {
@@ -12264,7 +12266,7 @@ function camDesk(h, w0) {
         }
         else if (k === "them") {
             const s = Q.seen.find((y) => y.id === v);
-            if (s && v in THEM)
+            if (s && THEM.all.some((y) => y.id === v))
                 F.only = [clock(s.from), camName(s.camera), s.colour ? t(COLOUR[s.colour]) : ""].filter(Boolean).join(" · ");
         }
         else if (k === "mode")
