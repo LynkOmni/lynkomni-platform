@@ -79,6 +79,12 @@ any_word = lambda r: any(v.strip() for v in r.values())
 every_word = lambda r: all(v.strip() for v in r.values())
 
 
+def answer_for(text, lang, country):
+    """One customer's own words out of an answer to many: their language and country ("fr@CM"), then their language."""
+    base = lang.split("-")[0]
+    return next((text[k].strip() for k in (f"{base}@{country}", lang, base) if text.get(k, "").strip()), "")
+
+
 class OwnHelp:
     LISTS = ("hours", "teams", "people", "kinds", "ready", "articles", "rules", "tickets", "log", "told", "reports", "hushed", "roles", "waits", "times", "views", "partners")
 
@@ -678,9 +684,10 @@ class OwnHelp:
         if not agreed: return no("not_approved")
         first = next((v for v in text.values() if v.strip()), None)
         if first is None: return no("empty")
+        if sum(1 for v in text.values() if v.strip()) > 1 and not has(s.tier, "tell_by_place"): return no("plan")
         every = [t for t in [m, *(x for x in s.tickets if x["main"] == main)] if s._is_open(t)]
         for t in every:
-            t["messages"].append({"from": "helper", "who": by, "text": s.clean(text.get(t["lang"], "").strip() or first.strip()), "at": at, "origin": f"all:{main}:{t['id']}"})
+            t["messages"].append({"from": "helper", "who": by, "text": s.clean(answer_for(text, t["lang"], t.get("country") or "") or first.strip()), "at": at, "origin": f"all:{main}:{t['id']}"})
             if t["answered"] is None: t["answered"] = at
             s._end(t, by, at)
         return yes(main, told=len(every))

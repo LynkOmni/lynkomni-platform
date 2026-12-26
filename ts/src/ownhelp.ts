@@ -75,6 +75,8 @@ const ohHas = (text: string, words: readonly string[]): number => { const x = oh
 /** May this plan use this way in? A way that needs a partner also needs one signed. */
 export const ohWay = (tier: SpTier, way: OhWay, signed: readonly string[] = []): OhWhy | null => (OH_TIERS.indexOf(tier) < OH_TIERS.indexOf(OH.ways[way] as SpTier) ? "plan" : (OH.ways_from_a_partner as readonly string[]).includes(way) && !signed.includes(way) ? "partner" : null);
 
+/** One customer's own words out of an answer to many: their language and country ("fr@CM"), then their language. */
+export const ohAnswerFor = (text: Record<string, string>, lang: string, country: string): string => { const base = lang.split("-")[0]!; return [`${base}@${country}`, lang, base].map((k) => text[k]?.trim() ?? "").find(Boolean) ?? ""; };
 export class OwnHelpDesk {
   readonly hours: OhHours[] = []; readonly teams: OhTeam[] = []; readonly people: OhPerson[] = []; readonly kinds: OhKind[] = []; readonly ready: OhReady[] = []; readonly articles: OhArticle[] = []; readonly rules: OhRule[] = []; readonly tickets: OhTicket[] = [];
   readonly log: { at: number; by: string; what: string; id: string; why?: string }[] = [];
@@ -401,8 +403,8 @@ export class OwnHelpDesk {
   askedOf(by: string): { ticket: OhTicket; ask: OhTicket["asks"][number] }[] { const p = this.person(by); return p ? this.tickets.filter((t) => t.customer !== by && this.isOpen(t)).flatMap((t) => t.asks.filter((a) => !a.answer && a.by !== by && (p.teams.includes(a.team) || a.person === by)).map((ask) => ({ ticket: t, ask }))) : []; }
   /** The answer to all of them, in each customer's language where the business wrote it; `yes`: a person read it and agreed. */
   answerAll(by: string, main: string, text: Record<string, string>, yes: boolean, at: number): OhRes & { told?: number } {
-    const m = this.sees(by, main); if (!m) return { ok: false, why: "not_found" }; if (m.helper !== by && !this.may(by, "review")) return { ok: false, why: "not_yours" }; if (!yes) return { ok: false, why: "not_approved" }; const first = Object.values(text).find((v) => v.trim()); if (!first) return { ok: false, why: "empty" };
-    const all = [m, ...this.tickets.filter((t) => t.main === main)].filter((t) => this.isOpen(t)); for (const t of all) { t.messages.push({ from: "helper", who: by, text: this.clean((text[t.lang]?.trim() || first).trim()), at, origin: `all:${main}:${t.id}` }); t.answered ??= at; this.end(t, by, at); } return { ok: true, id: main, told: all.length };
+    const m = this.sees(by, main); if (!m) return { ok: false, why: "not_found" }; if (m.helper !== by && !this.may(by, "review")) return { ok: false, why: "not_yours" }; if (!yes) return { ok: false, why: "not_approved" }; const first = Object.values(text).find((v) => v.trim()); if (!first) return { ok: false, why: "empty" }; if (Object.values(text).filter((v) => v.trim()).length > 1 && !spHas(this.tier, "tell_by_place")) return { ok: false, why: "plan" };
+    const all = [m, ...this.tickets.filter((t) => t.main === main)].filter((t) => this.isOpen(t)); for (const t of all) { t.messages.push({ from: "helper", who: by, text: this.clean((ohAnswerFor(text, t.lang, t.country ?? "") || first).trim()), at, origin: `all:${main}:${t.id}` }); t.answered ??= at; this.end(t, by, at); } return { ok: true, id: main, told: all.length };
   }
   close(at: number): number { let n = 0; for (const t of this.tickets) if (t.step === "solved" && at - t.solved! > OH.reopen_minutes) { t.step = "closed"; n++; } return n; }
   /** First the answer, then the solution; only open minutes count, and none while the customer's word is awaited. */

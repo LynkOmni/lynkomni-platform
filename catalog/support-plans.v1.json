@@ -25,7 +25,7 @@
  "features": {
   "saved_views": "plus", "linked_tickets": "plus", "side_tasks": "plus", "answer_times_by_team": "plus", "year_of_reports": "plus", "own_team_name": "plus", "any_colour": "plus", "remove_powered_by": "plus", "assistant_name": "plus",
   "ask_an_expert": "pro", "reviews": "pro", "forecast": "pro", "read_api": "pro", "action_log": "pro", "own_address": "pro", "message_colours": "pro", "own_reports": "pro", "answer_times_by_customer": "pro", "team_views": "pro",
-  "customer_contracts": "max", "reviews_by_risk": "max", "outside_experts": "max", "routing_advice": "max", "planned_reports": "max", "try_changes": "max", "full_api": "max", "custom_roles": "max", "company_sign_in": "max", "answer_approval": "max", "stricter_rules": "max"
+  "customer_contracts": "max", "board_columns": "pro", "tell_by_place": "max", "reviews_by_risk": "max", "outside_experts": "max", "routing_advice": "max", "planned_reports": "max", "try_changes": "max", "full_api": "max", "custom_roles": "max", "company_sign_in": "max", "answer_approval": "max", "stricter_rules": "max"
  },
  "every_plan": ["right_person_first_time", "ring", "every_language", "offline", "every_device", "accessibility", "scam_shield", "masking", "take_your_data", "honest_waits"],
  "tell_owner_pct": 80,
