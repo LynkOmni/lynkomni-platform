@@ -619,7 +619,8 @@
     "owner",
     "head"
    ],
-   "rule": "A newsletter or a notice goes out once somebody who did not write it approves it. An urgent message goes at once from one head or owner, to everyone who may be told, by every way they have. Each person is told once, however many children they have. Somebody a court or the school keeps from contact gets nothing. Who has not read an urgent message is listed until they have, so the school can call them; silence is never shown as safe."
+   "rule": "A newsletter or a notice goes out once somebody who did not write it approves it. An urgent message goes at once from one head or owner, to everyone who may be told, by every way they have. Each person is told once, however many children they have. Somebody a court or the school keeps from contact gets nothing. Who has not read an urgent message is listed until they have, so the school can call them; silence is never shown as safe.",
+   "unread_s": 1800
   },
   "forms": {
    "write": [
@@ -628,7 +629,8 @@
     "office"
    ],
    "days_max": 120,
-   "rule": "A form asks one thing in plain words, with the day the answer is needed. Only a guardian who may see the learner's record, or the grown learner, answers. No answer is never a yes. When two guardians answer differently the answer is no until a person has spoken with them. A yes can be taken back until the day itself. Changed words are a new form, and the old answers do not count for it."
+   "rule": "A form asks one thing in plain words, with the day the answer is needed. Only a guardian who may see the learner's record, or the grown learner, answers. No answer is never a yes. When two guardians answer differently the answer is no until a person has spoken with them. A yes can be taken back until the day itself. Changed words are a new form, and the old answers do not count for it.",
+   "remind_days": 2
   },
   "card": {
    "issue": [
