@@ -449,7 +449,7 @@
   {
    "id": "saver",
    "name": "LynkSaver",
-   "kind": "service",
+   "kind": "feature",
    "icon": null,
    "spoken": "Link Saver"
   },

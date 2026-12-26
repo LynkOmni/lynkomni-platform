@@ -17,7 +17,7 @@ const OUT = join(WEB, "emulators", "dist");
 const DEVICE_MODULES = ["ts/src/brand.js", "ts/src/identitymark.js", "ts/src/payments.js", "ts/src/footer.js", "ts/src/pos.js", "ts/src/merchant.js", "ts/src/business.js", "ts/src/agent.js", "ts/src/restaurant.js", "ts/src/emulator.js", "SH=ts/src/usernames.generated.js+ts/src/usernames.js+ts/src/shell.js", "ts/src/parts.generated.js", "ts/src/signin.js", "ts/src/notify.js", "ts/src/assist.js", "ts/src/breadcrumbs.js", "ts/src/devicekit.js", "ts/src/explain.js", "ts/src/learn.js", "ts/src/deviceshell.js", "ts/src/interfaces.generated.js", "ts/src/interfaces.js", "ts/src/devicemode.js"];
 // every tracked thing is drawn the same way everywhere (owner, 9 November 2026): the engine, its register and the shared look
 const TRACK_MODULES = ["ts/src/tracking.js", "ts/src/tracking.generated.js", "ts/src/trackview.js"];
-const SHARED_PAGE_MODULES = ["ts/src/shared.generated.js", "ts/src/shared.js", "ts/src/sharedview.js"];   // the shared parts' pages (CONNECT UPDATE 71.3)
+const SHARED_PAGE_MODULES = ["ts/src/shared.generated.js", "ts/src/shared.js", "ts/src/sharedview.js", "ts/src/saver.generated.js", "ts/src/saver.js", "ts/src/orbit.js", "ts/src/planclock.js", "ts/src/planspage.js"];   // the shared parts' pages (CONNECT UPDATE 71.3)
 // every interface picks its view from the device register (DEVICE, 48.17) and supports touch gestures and arrow navigation
 const INTERFACE_MODULES = ["ts/src/interfaces.generated.js", "ts/src/interfaces.js", "ts/src/gestures.js"];
 // MASTER UPDATE, section 1: the shared sign-in parts (section 3 puts them on every device too, with ts/src/devicekit.js), the bell and message parts, LynkAssist and breadcrumbs, on their registers
@@ -202,7 +202,7 @@ function bundle(list, opt = {}) {
 // LITE UPDATE 96: the office and work views and their engines (LynkAcc, LynkInv, LynkCRM, LynkStat, LynkHR, LynkProj, LynkFiles)
 // are a page's later part: joined into a second script after the other languages, run once the first screen is drawn, and
 // reached by the first part only through ts/src/later.ts (late, madeLater). LATER_ROOTS are the names the later part hands over.
-const LATER_ROOTS = { "ts/src/occupancylive.js": ["OcFull"], "ts/src/officeview.js": ["OfficeView"], "ts/src/workview.js": ["WorkView"], "ts/src/portlive.js": ["pfInvoicerFor"], "ts/src/deskdemo.js": ["DeskDemo"], "ts/src/outsideview.js": ["OutsideDesk", "otSample"], "ts/src/cartdemo.js": ["CartDemo"], "ts/src/orbitsite.js": ["OrbitSite"], "ts/src/docslive.js": ["docAt", "docPage"], "ts/src/docsview.js": ["DocsView", "docsKeep"] };
+const LATER_ROOTS = { "ts/src/occupancylive.js": ["OcFull"], "ts/src/officeview.js": ["OfficeView"], "ts/src/workview.js": ["WorkView"], "ts/src/portlive.js": ["pfInvoicerFor"], "ts/src/deskdemo.js": ["DeskDemo"], "ts/src/outsideview.js": ["OutsideDesk", "otSample"], "ts/src/cartdemo.js": ["CartDemo"], "ts/src/orbitsite.js": ["OrbitSite"], "ts/src/planspage.js": ["PlansPage"], "ts/src/docslive.js": ["docAt", "docPage"], "ts/src/docsview.js": ["DocsView", "docsKeep"] };
 const valueImports = (m) => [...read(join(WEB, ".build", m)).matchAll(/^import\s+(type\s+)?[^;]*?from\s+"([^"]+)";/gm)].filter((x) => !x[1]).map((x) => join(dirname(m), x[2]).replace(/\\/g, "/"));
 function splitLater(mods) {
   const plain = mods.filter((m) => !m.includes("="));

@@ -36,7 +36,7 @@ import type { WorkView } from "../../../ts/src/workview.js";
 import type { pfInvoicerFor } from "../../../ts/src/portlive.js";
 import { late, lateReady, madeLater, whenLate } from "../../../ts/src/later.js";
 import { skeletonHtml } from "../../../ts/src/placeholder.js";
-import { watchNames, namePair } from "../../../ts/src/names.js";
+import { watchNames, namePair, iconOf, nameLabel } from "../../../ts/src/names.js";
 import { mayShow, slotHtml, whyHtml } from "../../../ts/src/ads.js";
 import { NAME_INFO_KEYS } from "../../../ts/src/nameinfo.js";
 import { Tracking } from "../../../ts/src/tracking.js";
@@ -46,6 +46,7 @@ import { trackRequestsHtml, trackTakeHtml } from "../../../ts/src/tracklinks.js"
 import type { AskRow, DeskLook } from "../../../ts/src/tracklinks.js";
 import type { TowerLook } from "../../../ts/src/trackview.js";
 import { SHARED_PAGES, sampleShared, sharedPage, sharedAct, sharedInput, plansLimitsHtml } from "../../../ts/src/sharedview.js";
+import type { PlansPage, PpLook, PpProduct } from "../../../ts/src/planspage.js";
 import type { SharedLook, SharedPage, ConsentLink } from "../../../ts/src/sharedview.js";
 import { LeaveGuard, ScreenTrail, wireBrowserBar } from "../../../ts/src/history.js";
 import { OwnRoles } from "../../../ts/src/ownroles.js";
@@ -61,7 +62,7 @@ import { sgLinksFor } from "../../../ts/src/suggest.js";
 const SIDE_W = 200;   // px of room the 220 px sidebar gives its brand place (side-menu: logo from 140 px)
 
 interface Auto { id: string; level: string; assist: string | null; trigger: string; min_tier: string | null; default: string }
-declare const DATA: Build & { automations: Auto[]; autoSystem: { days: number; maxPerDay: number; afterHours: number }; planLimits: Record<string, Record<string, Record<string, number | null>>>; consentLinks: ConsentLink[]; launcher: { family: string; name: string; app: string }[]; taxBp: Record<string, number>; sgFamilies: Record<string, { name: string; from_cents: number }> };
+declare const DATA: Build & { saverPlans: PpProduct[]; automations: Auto[]; autoSystem: { days: number; maxPerDay: number; afterHours: number }; planLimits: Record<string, Record<string, Record<string, number | null>>>; consentLinks: ConsentLink[]; launcher: { family: string; name: string; app: string }[]; taxBp: Record<string, number>; sgFamilies: Record<string, { name: string; from_cents: number }> };
 type Page = "today" | "sales" | "devices" | "staff" | "commissions" | "automations" | "sharing" | "tracking" | SharedPage | "plans" | "suggestions";
 const PAGES: Page[] = ["today", "sales", "devices", "staff", "commissions", "automations", "sharing", "tracking", ...SHARED_PAGES, "plans", "suggestions"];
 const PATH: Record<Page, string> = { today: "/business", sales: "/pos/sales", devices: "/business/devices", staff: "/business/team", commissions: "/business/agent-earnings", automations: "/business/automations", sharing: "/business/settings/data-sharing", tracking: "/tracking",
@@ -296,10 +297,25 @@ const shvBuilt = (section: string): boolean => section === "4" || ["1", "2", "3"
 function sharedOwner(id: SharedPage): string {
   return `<h1>${esc(t(LABEL[id]))}</h1>${sharedPage(id, SHV, shvLook(), { links: DATA.consentLinks, built: shvBuilt })}`;
 }
+/** LynkSaver (SAVER 9c and 10.6): the business's plans, a later part of the page; until it is here the page shows its waiting shape. */
+const PLP: PlansPage = madeLater<PlansPage>((): PlansPage => new (late<typeof PlansPage>("PlansPage"))(DATA.saverPlans, "2026-11-25",
+  [["2026-08-03", "lynkpos", "pro"], ["2026-08-20", "lynkinv", "plus"], ["2026-09-12", "lynkacc", "plus"], ["2026-10-01", "lynkcrm", "plus"]], () => DSH.pictures));
+const plpLook = (): PpLook => ({ t: (k, v) => t(k, v), money: usd, locale: C.locale(), online: S.online, still: DSH.pictures, may: true, today: "2026-11-25", label: (f) => nameOf(f), tier: (x) => t(`card_${x}`), mark: (f) => { const id = iconOf(nameOf(f)); return id ? icon(id) : ""; }, esc, btn: "primary", ghost: "secondary" });
+/** What a tap on LynkSaver does; only the payment provider's own answer changes a plan that costs money now. */
+function plpAct(a: string): boolean {
+  if (!lateReady() || !/^(ob|pl):/.test(a)) return false; const r = PLP.act(a, plpLook()); if (!r) return false;
+  if (r === "page") { S.place = ""; S.office = ""; S.page = "plans"; } draw();
+  if (r === "wait") setTimeout(() => { PLP.answer(S.online); draw(); }, 1400);
+  document.querySelector<HTMLElement>(`#screen [data-act="${CSS.escape(a)}"]`)?.focus({ preventScroll: true }); return true;
+}
+/** Home and every service's first page show the small orbit; the large one is only on the Plans page. */
+const plpSmall = (): string => S.page === "plans" && !S.place ? "" : `<span class="ob-slot">${lateReady() ? PLP.small(plpLook()) : ""}</span>`;
+whenLate(() => { const slot = document.querySelector("#screen .ob-slot"); if (slot && !slot.innerHTML) { slot.innerHTML = PLP.small(plpLook()); PLP.wire($("#screen")); } });
 function plansOwner(): string {
-  const rows = Object.entries(DATA.planLimits).map(([family, tiers]) => { const tier = family === "lynkinv" ? "plus" : "free";
+  if (!lateReady()) { whenLate(() => draw()); return `<h1>${esc(t("sv_plans_limits"))}</h1>${skeletonHtml("list", t("loading"))}`; }
+  const rows = Object.entries(DATA.planLimits).map(([family, tiers]) => { const tier = PLP.clock.plans[family]?.tier ?? "free";
     return { family, tier, limits: Object.entries(tiers[tier] ?? {}).map(([key, limit]) => ({ key, limit, used: key === "customers" ? 37 : 12 })) }; });
-  return `<h1>${esc(t("sv_plans_limits"))}</h1>${plansLimitsHtml(rows, shvLook())}`;
+  return `<h1>${esc(t("sv_plans_limits"))}</h1>${PLP.page(plpLook())}${plansLimitsHtml(rows, shvLook())}`;
 }
 const LABEL: Record<Page, string> = { today: "home", sales: "sales", devices: "devices", staff: "staff_shifts", commissions: "agent_commissions", automations: "automations", sharing: "data_sharing", tracking: "trk_tower",
   calendar: "sv_calendar", contacts: "sv_contacts", recycle_bin: "sv_recycle_bin", audit: "sv_audit", consents: "sv_consents", test_copy: "sv_test_copy", plans: "sv_plans_limits",
@@ -372,7 +388,8 @@ const newsWire = (root: ParentNode): void => wireEmails(root, { t, onEmail: (_id
 function draw(): void {
   const el = $("#screen"); DM.apply(el); el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); el.classList.toggle("lowlit", DSH.pictures); applyRoot(el, W);
   el.innerHTML = `<div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>${navButtons()}<span class="url">${icon("ui-lock")}${esc(pageUrl())}</span></div>
-    <div class="app">${sideBar()}<main class="main"><div class="mhead">${DSH.bar()}</div>${S.online ? "" : noticeHtml(t, { level: "warning", text: t("state_offline_title"), how: t("fd_go_online") })}${!lateReady() && (office() || work()) ? "" : office() ? OV.browserNote() : work() ? WV.note() : `<p class="viewonly" role="note">${icon("ui-info")}${esc(t("view_only_computer"))}</p>`}${S.page === "today" && !office() && !work() ? menuNoticeHtml(t, true) : ""}<div data-wait-area data-wrap>${page()}</div>${appMainFooter(W, C, DATA, (href, label) => outLinkHtml({ href, label, newTab: t("ol_new_tab") }), newsBox)}</main></div>${launcherOverlay()}${DSH.overlay()}`;
+    <div class="app">${sideBar()}<main class="main"><div class="mhead">${plpSmall()}${DSH.bar()}</div>${S.online ? "" : noticeHtml(t, { level: "warning", text: t("state_offline_title"), how: t("fd_go_online") })}${!lateReady() && (office() || work()) ? "" : office() ? OV.browserNote() : work() ? WV.note() : S.page === "plans" && !S.place ? "" : `<p class="viewonly" role="note">${icon("ui-info")}${esc(t("view_only_computer"))}</p>`}${S.page === "today" && !office() && !work() ? menuNoticeHtml(t, true) : ""}<div data-wait-area data-wrap>${page()}</div>${appMainFooter(W, C, DATA, (href, label) => outLinkHtml({ href, label, newTab: t("ol_new_tab") }), newsBox)}</main></div>${launcherOverlay()}${DSH.overlay()}${lateReady() ? PLP.panelHtml(plpLook()) : ""}`;
+  if (lateReady()) PLP.wire(el);
   const ad = document.getElementById("address"); if (ad) ad.textContent = DSH.address();
   newsWire(el);
   wireOutLinks(el, { t: () => t, icon: (id) => DATA.icons[id] ?? "" });   // every link that leaves LynkOmni asks first (EXTERNAL LINKS)
@@ -387,6 +404,7 @@ function act(a: string): void {
   if (a.startsWith("ad:why:")) { AD.why = !AD.why; draw(); return; }
   if (a.startsWith("ad:report:")) { AD.reported = true; draw(); return; }
   const [k = "", v = ""] = a.split(":");
+  if (plpAct(a)) return;                                             // LynkSaver: the orbit, its panel and the Plans page
   if (menuNoticeAct(a)) { draw(); return; }                          // MENU ORDER: the one-time "Menus are now A to Z" notice
   if (SG.act(a, S.online)) { draw(); return; }                       // a suggestion card's choice, a first-open pick or the owner's switches
   if (trkAct(a) || tlkAct(a) || auAct(a) || sharedAct(SHV, a)) { draw(); return; }
