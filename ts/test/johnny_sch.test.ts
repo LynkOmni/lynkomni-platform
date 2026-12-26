@@ -14,6 +14,8 @@ import { LiveSchoolYears } from "../src/schoolyears.js";
 import type { SyOp } from "../src/schoolyears.js";
 import { LiveFamilies } from "../src/schoolfamilies.js";
 import { LiveRota } from "../src/schoolrota.js";
+import { LiveSchoolLife } from "../src/schoollife.js";
+import { LiveSchoolPaths } from "../src/schoolpaths.js";
 import { LiveTeaching } from "../src/schoolteach.js";
 
 const OFFICE: ScStaff[] = ([["johnny", "head"], ["own", "owner"], ["off", "office"], ["bur", "bursar"], ["nur", "nurse"], ["cou", "counsellor"], ["dri", "driver"]] as const).map(([id, role]) => ({ id, name: id, role }));
@@ -289,4 +291,27 @@ test("SCH-26: eight days at home, on the internet, on paper and by phone, and si
   for (const d of days) { c.day = d; for (const [i, l] of K.entries()) if (i < 33) { assert.ok(T.tookPart("t0", x, l, i < 20 ? "online" : i < 30 ? "paper" : "basic_phone").ok); T.tookPart("t0", x, l, "paper"); } assert.deepEqual(T.quiet(x), [K[33], K[34]]); }
   const marks = days.flatMap((d) => K.flatMap((l) => s.session(x, d)!.ticks[l]?.map((t) => t.mark) ?? [])); assert.equal(marks.length, 264, "8 days x 33, and a second word adds nothing"); assert.ok(marks.every((m) => m === "present"));
   const h = T.homes[0]!; assert.deepEqual(["online", "paper", "basic_phone"].map((w) => sum(days.map((d) => h.took[d]!.filter((y) => y.way === w).length))), [160, 80, 24]); assert.ok(T.backAtSchool("johnny", id).ok); c.day = "2026-09-18"; assert.equal(T.homeOn(x, "2026-09-18"), undefined); assert.equal(T.tookPart("t0", x, K[0]!, "online").why, "not_home"); assert.deepEqual(T.quiet(x), []);
+});
+
+test("SCH-27: a boarding house of 120 on a leave weekend, a court order at the door, and two not back", () => {
+  const { c, s, cls, kids, care } = world(4, 30); c.day = "2026-09-07"; const L = new LiveSchoolLife(s, care), K = kids.flat(); assert.equal(cls.length, 4); assert.ok(L.addBeds("off", "East", Array.from({ length: 120 }, (_, i) => String(i + 1))).ok); for (const [i, l] of K.entries()) assert.ok(L.give("off", "East", String(i + 1), l).ok);
+  const ps = K.slice(0, 80).map((l) => L.askPass("off", l, "2026-09-11", "2026-09-13", `g${l}`).id!); for (const [i, p] of ps.entries()) { if (i < 70) assert.ok(L.sign(`g${K[i]}`, p).ok); const r = L.allow("johnny", p); assert.equal(r.why, i < 70 ? undefined : "not_signed"); }
+  c.day = "2026-09-11"; s.limit("johnny", K[0]!, `g${K[0]}`, "no_contact", "Court order 5"); const out = ps.filter((p, i) => L.goOut("nur", p, `g${K[i]}`).ok).length; assert.equal(out, 69, "70 allowed, one stopped at the door by the court's word of today");
+  assert.ok(L.startNight("nur", "East").ok); assert.equal(L.notSeen("East").length, 51, "120 less 69 out"); for (const l of L.notSeen("East").slice(0, 50)) L.seenIn("nur", "East", l); assert.equal(L.endNight("nur", "East", "Looked everywhere").why, "not_allowed", "with one missing only a head ends it"); assert.ok(L.endNight("johnny", "East", "He was in the library").ok); assert.equal(L.nights[0]!.ended!.missing.length, 1);
+  c.day = "2026-09-13"; for (const p of ps.slice(1, 68)) assert.ok(L.comeBack("nur", p).ok); assert.equal(L.overdue().length, 0, "today is still theirs"); c.day = "2026-09-14"; assert.equal(L.overdue().length, 2); L.startNight("nur", "East"); assert.equal(L.notSeen("East").length, 120, "a pass that ended covers nobody");
+});
+
+test("SCH-28: 500 purses, 10,000 sales in twenty days, the provider answering twice, and not a franc lost", () => {
+  const { c, s, kids, care } = world(5, 100); c.day = "2026-09-07"; const L = new LiveSchoolLife(s, care), K = kids.flat(); let refused = 0;
+  for (const [i, l] of K.entries()) { const g = `g${l}`, a = L.payIn(g, l, 10_000).id!, b = L.payIn(g, l, 2_000).id!; L.answer(a, true); L.answer(a, true); L.answer(b, i % 5 !== 0); L.setLimit(g, l, 600); }      // 500 x 10,000 + 400 x 2,000 = 5,800,000
+  assert.equal(sum(K.map((l) => L.left(l))), 5_800_000); for (let d = 0; d < 20; d++) { c.day = new Date(Date.UTC(2026, 8, 7 + d)).toISOString().slice(0, 10); for (const l of K) { assert.ok(L.spend("off", l, 500, "Lunch box").ok || L.left(l) < 500); if (d === 0 && !L.spend("off", l, 101, "Juice").ok) refused++; } }
+  // each spends 500 a day: 10,000 in twenty days. The 400 with 12,000 keep 2,000; the other 100 end at nothing.
+  assert.equal(refused, 500, "500 + 101 is over 600"); assert.equal(sum(K.map((l) => L.left(l))), 800_000); assert.ok(K.every((l) => L.left(l) >= 0)); const back = K.filter((l) => L.giveBack("bur", l).ok); assert.equal(back.length, 400); for (const m of L.moves.filter((x) => x.kind === "back")) L.answer(m.id, true); assert.equal(sum(K.map((l) => L.left(l))), 0); const t = (k: string): number => sum(L.moves.filter((m) => m.kind === k && m.state === "confirmed").map((m) => m.amount)); assert.equal(t("in") - t("out") - t("back"), 0, "5,800,000 - 5,000,000 - 800,000");
+});
+
+test("SCH-29: 300 students want 200 places, 40 leave, and who finishes comes only from the records", () => {
+  const { c, s, t1, kids } = world(3, 100); c.day = "2026-09-07"; const P = new LiveSchoolPaths(s), K = kids.flat(), add = (code: string, day: number, places: number, needs: string[] = [], teacher = "t0") => P.addCourse("off", { term: t1, code, name: code, credits: 10, places, teacher, times: [{ day, from: 540, to: 660 }], needs }).id!, x = add("LAW1", 0, 200), z = add("ECO1", 0, 300, [], "t1"), y = add("LAW2", 1, 300, ["LAW1"]);
+  for (const l of K) P.choose("off", x, l); assert.equal(P.courses[0]!.wait.length, 100); for (const l of K.slice(200, 210)) assert.ok(P.choose("off", z, l).ok, "ten who wait take another course at that time"); for (const l of K.slice(0, 40)) P.drop("off", x, l);
+  const c1 = P.courses[0]!; assert.equal(c1.in.length, 200); assert.equal(c1.wait.length, 60); assert.deepEqual(c1.in.slice(-40), K.slice(210, 250), "the ten in the other course are passed over, the next forty come in their order"); assert.deepEqual(c1.wait.slice(0, 10), K.slice(200, 210), "and they keep their place in the line");
+  for (const l of c1.in.slice(0, 150)) P.finish("t0", x, l); let in2 = 0; for (const l of c1.in) if (P.choose("off", y, l).ok) in2++; assert.equal(in2, 150); for (const l of P.courses[2]!.in.slice(0, 90)) P.finish("t0", y, l); const aim = P.addAim("johnny", "Law, first year", 20, ["LAW1", "LAW2"]).id!, f = P.finishList("off", aim).id!; assert.equal(P.finishes[0]!.who.length, 90); assert.ok(P.approveFinish("johnny", f).ok); assert.equal(P.finishList("off", aim).why, "nobody");
 });
