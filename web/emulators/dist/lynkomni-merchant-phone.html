@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-kG0E9FD4SSXJ2pp1MymWY2kVrU828p4vOrPQBYZkOMU=' 'sha256-fbDz3N/v3l/lN0MI+panzoYHVkRPsuL7O6fS/St8rcw='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-kG0E9FD4SSXJ2pp1MymWY2kVrU828p4vOrPQBYZkOMU=' 'sha256-SUB2B32EqGSD5RvjpodtuVljBmTTbmzHEJ/jC2r4iTQ='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Business App on LynkMobile</title>
 <meta name="description" content="Interactive emulator of the LynkOmni Business app on a phone or tablet: getting in, selling with every payment method, stock, chats, every Business section and setting, agent point, restaurant and invoice-only businesses, online and offline on sandbox providers.">
@@ -82760,7 +82760,7 @@ class LiveSchoolLife {
         return slfNo("no_learner"); if (!slfMin(at))
         return slfNo("time"); const day = this.school.today(); if (this.stays.some((s) => s.learner === learner && s.day === day && s.out === null))
         return slfNo("already_in"); this.stays.push({ learner, day, in: at, out: null, with: who }); return { ok: true }; }
-    fetch(by, learner, at, who) { const s = this.stays.find((x) => x.learner === learner && x.day === this.school.today() && x.out === null); if (!this.ofClass(by, learner) && !this.can(by, SLF.log.hours))
+    fetched(by, learner, at, who) { const s = this.stays.find((x) => x.learner === learner && x.day === this.school.today() && x.out === null); if (!this.ofClass(by, learner) && !this.can(by, SLF.log.hours))
         return slfNo("not_allowed"); if (!s)
         return slfNo("not_in"); if (!slfMin(at) || at < s.in)
         return slfNo("time"); if (!this.care.mayCollect(learner, who))
@@ -82976,7 +82976,7 @@ class SchoolLifeView {
             lwrite: () => { const kind = (f["lkind"] || "meal"); if (did(L.write(v.who, { learner: f["llearner"] ?? "", kind, at: slvMin(f["lat"] ?? ""), text: f["ltext"] ?? "", ...(kind === "sleep" ? { minutes: shInt(f["lmin"] ?? "") } : {}) })))
                 wipe("lat", "lmin", "ltext"); },
             lbring: () => { if (did(L.bring(v.who, a, this.at(), (f["lwith"] ?? "").trim())))
-                wipe("lnow", "lwith"); }, lfetch: () => { if (did(L.fetch(v.who, a, this.at(), (f["lwith"] ?? "").trim())))
+                wipe("lnow", "lwith"); }, lfetch: () => { if (did(L.fetched(v.who, a, this.at(), (f["lwith"] ?? "").trim())))
                 wipe("lnow", "lwith"); }, lhours: () => { if (did(L.setHours(v.who, a, slvMin(f["lfrom"] ?? ""), slvMin(f["lto"] ?? ""))))
                 wipe("lfrom", "lto"); },
             lfill: () => { const n = L.fillAway(v.who, a, v.E.today()); v.note = { ok: true, text: this.t("sch_l_filled", { n }) }; },

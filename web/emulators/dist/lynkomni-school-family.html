@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-/YXBfCykjqVfO1vSxiNGN7MIzZtS55uZcAAYegtnS60='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-VkUR+eneoQDrRQYsmonQD7YgXgbHbNgqC+8vslHb8zI='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkSchool for Families on LynkMobile</title>
 <meta name="description" content="Interactive emulator of LynkSchool on a guardian's own phone: the day at school, the bus, the report card in plain words, a study plan before exams, and school fees.">
@@ -14169,7 +14169,7 @@ class LiveSchoolLife {
         return slfNo("no_learner"); if (!slfMin(at))
         return slfNo("time"); const day = this.school.today(); if (this.stays.some((s) => s.learner === learner && s.day === day && s.out === null))
         return slfNo("already_in"); this.stays.push({ learner, day, in: at, out: null, with: who }); return { ok: true }; }
-    fetch(by, learner, at, who) { const s = this.stays.find((x) => x.learner === learner && x.day === this.school.today() && x.out === null); if (!this.ofClass(by, learner) && !this.can(by, SLF.log.hours))
+    fetched(by, learner, at, who) { const s = this.stays.find((x) => x.learner === learner && x.day === this.school.today() && x.out === null); if (!this.ofClass(by, learner) && !this.can(by, SLF.log.hours))
         return slfNo("not_allowed"); if (!s)
         return slfNo("not_in"); if (!slfMin(at) || at < s.in)
         return slfNo("time"); if (!this.care.mayCollect(learner, who))
