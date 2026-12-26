@@ -517,5 +517,18 @@
    "ContestVotesPaid",
    "PollingProblemReported"
   ]
+ },
+ "desk": {
+  "agreed": "VOTE UPDATE 68.14, build section 14 (lane M3): the organiser's side.",
+  "rule": "Before a vote opens, the organiser sees everything that would make it wrong or unfair, worked out by core/vote_desk.py and ts/src/votedesk.ts (python3 tools/vote_desk_vectors.py after a change). An error stops the opening; a warning is shown and the organiser decides. The organisation's own by-laws and the law decide; LynkOmni gives no legal advice.",
+  "errors": ["few_choices", "same_choice", "closes_first", "opened_late", "empty_roll", "same_ref", "few_trustees", "same_trustee", "threshold", "candidate_trustee", "same_giver", "phone_one_choice", "over_plan"],
+  "warnings": ["short_notice", "low_quorum", "weak_majority", "short_window", "no_contact", "same_contact", "small_group", "share_shows", "not_tested"],
+  "short_window_hours": 24,
+  "majority_order": ["simple", "absolute", "two_thirds"],
+  "test": "The test runs the real way on a key made for the test only: one ballot for each choice and one more for the first, locked, checked, added up unopened and opened by a threshold. The first choice must have 2 and every other 1. It never touches the vote's own key or list.",
+  "states": ["set_up", "ready", "open", "closed", "counted", "certified"],
+  "roles": {"organiser": ["owner", "manager"], "certify": ["owner", "manager"]},
+  "two_people": "The person who set the vote up never certifies its result alone: someone else does. Closing later than announced needs a reason and a second person; closing earlier is never offered while the vote is open.",
+  "sheets_at_once": 20
  }
 }

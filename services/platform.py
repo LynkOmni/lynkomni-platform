@@ -88,8 +88,10 @@ class Platform(_Base):
         from identity.automations import register as register_section_2
         s.flow = Flow(s.c)                                   # LynkFlow: every automation in catalog/automations.v1.json runs here
         s.account = Account(s, s.flow)                        # LynkOmni Account (build section 2)
+        from services.vote_desk import VoteDesk
         from services.vote_voter import VoterSide
         s.vote_voter = VoterSide(s)                           # the voter's side of LynkVote (VOTE UPDATE 68.14, build section 7)
+        s.vote_desk = VoteDesk(s)                             # the organiser's side of LynkVote (VOTE UPDATE 68.14, build section 14)
         register_section_2(s.flow, s.account, s)
         from merchant.cloud import Cloud
         from merchant.agent import AgentPoint
