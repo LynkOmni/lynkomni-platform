@@ -325,12 +325,16 @@ CHECK_HOW = ("replaced", "cancelled", "expired", "not_real", "not_found", "used"
 
 
 def check_start():
-    return {"screen": "ask", "code": ""}
+    return {"screen": "ask", "code": "", "number": "", "answer": None}
 
 
 def check_page(state, ctx):
-    """ctx: find(text) -> {"native", "name", "day"} of the code, or None when no such code exists."""
-    if state["screen"] == "ask": return [("kc_code", {}), ("ch_end", {"n": 0})]
+    """ctx: find(text) -> {"native", "name", "day"} of the code, or None when no such code exists; confirm(number, code) the answer of a
+    round that confirms everyone on a list (services/check_rounds.py by_phone)."""
+    if state["screen"] == "ask": return [("kc_code", {}), ("kc_here", {"n": 1}), ("ch_end", {"n": 0})]
+    if state["screen"] == "letter": return [("kc_letter", {}), ("ch_back", {"n": 0})]
+    if state["screen"] == "secret": return ([("kc_a_code", {})] if state["answer"] == "code" else []) + [("kc_secret", {}), ("ch_back", {"n": 0})]
+    if state["screen"] == "answer": return [(f"kc_a_{state['answer']}", {}), ("ch_back", {"n": 0})]
     if state["screen"] == "said":
         x = ctx["find"](state["code"]) or {"native": "not_found"}; n = x["native"]
         return [(f"kc_r_{n}", {})] + ([(f"kc_h_{n}", {"name": x.get("name", "")})] if n in CHECK_HOW else []) + ([("kc_made", {"name": x["name"], "day": x["day"]})] if x.get("name") else []) + [("ch_back", {"n": 0})]
@@ -342,8 +346,15 @@ def check_step(state, text, ctx):
     s, t = dict(state), (text or "").strip()
     if s["screen"] == "ask":
         if t == "0": s["screen"] = "bye"; return s, True
-        if t: s.update(screen="said", code=t)
+        if t: s.update(screen="letter") if t == "1" else s.update(screen="said", code=t)
         return s, False
+    if s["screen"] in ("letter", "secret"):
+        n = "".join(t.split())
+        if n == "0": return ({**check_start(), "screen": "letter"} if s["screen"] == "secret" else check_start()), False
+        if s["screen"] == "letter" and n.isdigit(): s.update(screen="secret", number=n, answer=None)
+        elif s["screen"] == "secret" and n.isdigit(): r = ctx["confirm"](s["number"], n); s.update(answer=r, screen="secret" if r == "code" else "answer")
+        return s, False
+    if s["screen"] == "answer": return (check_start() if t in ("0", MAIN_MENU) else s), False
     if s["screen"] == "said":
         if t in ("0", MAIN_MENU): return check_start(), False
         return s, False
