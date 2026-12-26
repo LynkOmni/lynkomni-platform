@@ -660,5 +660,32 @@
    "least": 5,
    "rule": "Schools of one group join when their own head says yes and can leave at any time. The group sees totals for each school and none about a class or a learner. A figure about fewer than five learners is hidden."
   }
+ },
+ "rota": {
+  "make": [
+   "owner",
+   "head",
+   "office"
+  ],
+  "approve": [
+   "owner",
+   "head"
+  ],
+  "roles": [
+   "head",
+   "office",
+   "teacher",
+   "bursar"
+  ],
+  "people": [
+   1,
+   20
+  ],
+  "minutes": [
+   5,
+   240
+  ],
+  "weeks_max": 13,
+  "rule": "A duty such as the gate, the yard or the dining hall has its days, its times and how many people it needs. The rota is proposed so that everyone's minutes stay as equal as they can, never for somebody who is away, teaching or on another duty then. A duty nobody can take is named, never left out in silence. A head who did not make it approves it. Two people may swap: both say yes, and a head confirms."
  }
 }
