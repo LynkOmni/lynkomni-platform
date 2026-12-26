@@ -6,6 +6,8 @@ import type { LiveSchool, ScCard } from "./schoollive.js";
 import { scDayOk } from "./schoollive.js";
 import type { LiveSchoolCare } from "./schoolcare.js";
 import type { LiveTimetable } from "./schooltime.js";
+import type { LiveFees } from "./schoolfees.js";
+import { SCHOOL } from "./school.generated.js";
 
 export type SaWhat = "bus_waiting" | "roll_open" | "register_open" | "cover" | "look_at" | "marks_waiting" | "card_waiting" | "loan_late";
 export interface SaFact { what: SaWhat; n: number; /** The class, learner, lesson or thing it is about, by its own id. */ about: string; source: string }
@@ -62,4 +64,32 @@ export function saRevision(exams: readonly SaExam[], today: string, rest: readon
     out.push({ day: d, subject: best.subject, last: false });
   }
   return out;
+}
+
+export type SaAsk = keyof typeof SCHOOL.assist.asks;
+export interface SaAnswer { q: SaAsk; /** What the rows count: learners, basis points, money in minor units, days, or nothing (a list of names). */ unit: "people" | "bp" | "money" | "days" | "none";
+  /** One figure that answers the question, with what it is out of; null when the rows are the answer. */ n: number | null; of: number | null; open: number;
+  /** A row's figure is null when too few learners stand behind it. */ rows: { about: string; more: string; n: number | null }[]; day: string; /** The records it was read from. */ source: string }
+/** The questions this person may ask, from catalog/school.v1.json assist. */
+export const saMay = (E: LiveSchool, who: string): SaAsk[] => (Object.keys(SCHOOL.assist.asks) as SaAsk[]).filter((q) => E.can(who, SCHOOL.assist.asks[q].roles));
+/** A plain question, answered only with figures counted from the records now, never guessed. A teacher gets their own classes; money only goes
+ *  to those who may see money, and only as totals; an average or a share needs enough learners. Null when this person may not ask it. */
+export function saAnswer(E: LiveSchool, K: LiveSchoolCare, T: LiveTimetable | null, F: LiveFees, who: string, q: SaAsk): SaAnswer | null {
+  if (!saMay(E, who).includes(q)) return null; const R = SCHOOL.assist, day = E.today(), all = E.can(who, R.whole_school), role = E.role(who);
+  const mine = E.classes.filter((c) => all || (role === "teacher" && (c.teacher === who || c.subjects.some((s) => s.teacher === who)))), term = E.terms.find((t) => t.from <= day && day <= t.to), last = (c: string, l: string) => E.session(c, day)?.ticks[l]?.at(-1)?.mark;
+  const out = (unit: SaAnswer["unit"], rows: SaAnswer["rows"], source: string, n: number | null = null, of: number | null = null, open = 0): SaAnswer => ({ q, unit, n, of, open, rows, day, source }), avg = (l: number[]): number | null => (l.length < R.least ? null : Math.floor((l.reduce((a, b) => a + b, 0) * 2 + l.length) / (2 * l.length)));
+  if (q === "here_today" || q === "away_today") {
+    if (!E.isSchoolDay(day)) return out(q === "here_today" ? "people" : "none", [], "register", q === "here_today" ? 0 : null, q === "here_today" ? 0 : null);
+    const kids = mine.flatMap((c) => E.roll(c.id).filter((l) => l.since <= day).map((l) => ({ c, l, m: last(c.id, l.id) }))), open = kids.filter((x) => !x.m).length;
+    if (q === "here_today") return out("people", mine.map((c) => ({ about: c.id, more: "", n: kids.filter((x) => x.c === c && (x.m === "present" || x.m === "late")).length })), "register", kids.filter((x) => x.m === "present" || x.m === "late").length, kids.length, open);
+    return out("none", kids.filter((x) => x.m === "absent" || x.m === "excused").map((x) => ({ about: x.l.id, more: x.c.id, n: null })), "register", null, null, open);
+  }
+  if (q === "often_away") return out("days", !term ? [] : E.toCheck(term.id).filter((x) => mine.some((c) => c.id === E.learner(x.learner)?.cls)).map((x) => ({ about: x.learner, more: E.learner(x.learner)!.cls ?? "", n: E.here(x.learner, term.from, day).absent })).sort((a, b) => b.n - a.n || (a.about < b.about ? -1 : 1)), "register");
+  if (q === "class_here") return out("bp", mine.map((c) => ({ about: c.id, more: "", n: term ? avg(E.roll(c.id).flatMap((l) => E.here(l.id, term.from, day).bp ?? [])) : null })), "register");
+  if (q === "class_marks") return out("bp", !term ? [] : mine.flatMap((c) => c.subjects.filter((s) => all || c.teacher === who || s.teacher === who).map((s) => ({ about: c.id, more: s.subject, n: avg(E.roll(c.id).flatMap((l) => E.subject(l.id, c.id, s.subject, term.id).bp ?? [])) }))), "marks");
+  if (q === "fees_late") return out("money", [], "fees", F.forecast().late);
+  if (q === "fees_soon") { const end = saNext(day, R.soon_days), d = F.forecast().days.filter((x) => x.due <= end); return out("money", d.map((x) => ({ about: x.due, more: "", n: x.amount })), "fees", d.reduce((a, x) => a + x.amount, 0)); }
+  if (q === "class_size") return out("people", mine.map((c) => ({ about: c.id, more: "", n: E.roll(c.id).length })), "classes", mine.reduce((a, c) => a + E.roll(c.id).length, 0));
+  if (q === "no_teacher") return out("none", (T?.covers ?? []).filter((c) => c.date === day && !c.by).sort((a, b) => a.lesson.period - b.lesson.period).map((c) => ({ about: c.lesson.cls, more: c.lesson.subject, n: c.lesson.period + 1 })), "timetable");
+  return out("days", K.late().map((x) => ({ about: x.item, more: x.learner, n: Math.round((Date.parse(day) - Date.parse(x.due)) / 86_400_000) })).sort((a, b) => b.n - a.n), "loans");
 }

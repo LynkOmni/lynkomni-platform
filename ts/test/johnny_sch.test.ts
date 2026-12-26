@@ -19,6 +19,7 @@ import { LiveSchoolPaths } from "../src/schoolpaths.js";
 import { LiveSchoolPublic } from "../src/schoolpublic.js";
 import { LiveSchoolWide, swdTeachers } from "../src/schoolwide.js";
 import { LiveSchoolBetter, sbtAverages } from "../src/schoolbetter.js";
+import { saAnswer, saToday } from "../src/schoolassist.js";
 import { LiveTeaching } from "../src/schoolteach.js";
 
 const OFFICE: ScStaff[] = ([["johnny", "head"], ["own", "owner"], ["off", "office"], ["bur", "bursar"], ["nur", "nurse"], ["cou", "counsellor"], ["dri", "driver"]] as const).map(([id, role]) => ({ id, name: id, role }));
@@ -387,4 +388,12 @@ test("SCH-38: a year's cost for ten classes, 1,000 letters checked by code, and 
   const R = kids.flat().map((l) => W.letter("off", { learner: l, kind: "enrolled", langs: ["en"], asked: `g${l}` })); assert.ok(R.every((r) => r.ok), JSON.stringify(R.find((r) => !r.ok))); for (const r of R) W.approveLetter("johnny", r.id!); for (const r of R.slice(0, 40)) W.stopLetter("johnny", r.id!, "Wrong date"); let good = 0, over = 0; for (const r of R) { const x = P.check(r.code!); assert.ok(x.ok && x.found); if (x.found.valid) good++; else over++; } assert.deepEqual([good, over], [960, 40]);
   let wrong = 0, wait = 0; for (let i = 0; i < 100; i++) { const x = P.check(`Z${i}999`); if (x.ok) wrong++; else wait++; } assert.deepEqual([wrong, wait], [5, 95]); c.t += P.waitFor(); assert.ok(P.check(R[100]!.code!).ok, "an honest reader goes on after the wait");
   for (let i = 0; i < 30; i++) P.report(`g${i % 10}`, "unsafe"); assert.equal(told.length, 10, "ten people, thirty taps"); assert.deepEqual(Object.keys(P.page()!).sort(), ["about", "checked", "kinds", "languages", "phone"], "the page never says it was reported, nor who learns here");
+});
+
+test("SCH-39: 1,200 learners, one morning, and every question the head asks before nine o'clock", () => {
+  const { c, s, t1, cls, kids } = world(30, 40), F = new LiveFees(s, "XAF"), K = new LiveSchoolCare(s), ask = (who: string, q: Parameters<typeof saAnswer>[5]) => saAnswer(s, K, null, F, who, q); for (const [i, k] of kids.entries()) for (const [j, l] of k.entries()) if (i < 28) s.tick(`t${i}`, cls[i]!, c.day, l, j < 2 ? "absent" : j === 2 ? "late" : "present");
+  const h = ask("johnny", "here_today")!; assert.deepEqual([h.n, h.of, h.open], [1_064, 1_200, 80], "28 x 38 here, 28 x 2 away, two registers of 40 open"); assert.equal(ask("johnny", "away_today")!.rows.length, 56); assert.deepEqual([ask("t3", "here_today")!.n, ask("t3", "here_today")!.of], [38, 40]); assert.equal(ask("t3", "away_today")!.rows.length, 2); assert.deepEqual(ask("johnny", "class_here")!.rows.map((x) => x.n), [...Array.from({ length: 28 }, () => 9_500), null, null], "38 of 40; nothing to say where nobody was marked");
+  const wait = saToday(s, K, null, "johnny"); assert.deepEqual(wait.filter((x) => x.what === "register_open").map((x) => x.n), [40, 40]); assert.equal(saToday(s, K, null, "t29").length, 1); assert.equal(saToday(s, K, null, "t3").length, 0);
+  for (const k of cls) { F.setPlan("bur", { cls: k, term: t1, items: [{ name: "Tuition", amount: 60_000 }], due: "2026-10-18" }); F.billClass("bur", k, t1); } for (const l of kids.flat().slice(0, 300)) F.pay("off", s.guardians.find((g) => g.learner === l)!.household, 60_000, "cash"); assert.equal(ask("bur", "fees_soon")!.n, 54_000_000, "900 families x 60,000"); assert.equal(ask("t3", "fees_soon"), null); c.day = "2026-10-20"; assert.deepEqual([ask("johnny", "fees_soon")!.n, ask("johnny", "fees_late")!.n], [0, 54_000_000]); assert.ok(!/Learner|"g|household/.test(JSON.stringify(ask("johnny", "fees_late"))), "no family in the answer");
+  assert.equal(ask("johnny", "class_size")!.n, 1_200); assert.deepEqual(ask("johnny", "class_marks")!.rows.filter((x) => x.n !== null), [], "no marks, so no average is made up");
 });

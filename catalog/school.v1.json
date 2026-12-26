@@ -960,5 +960,23 @@
   "wait_s": 300,
   "words_max": 1200,
   "rule": "Anyone may look at a school without an account: what it is, when it teaches, what a whole year costs with everything that must be paid, and the places it has open with the published order of its reasons. The page never shows a learner, a photo of one, how many applied or who did. A head who did not write the page approves it. The checked badge comes only from the check of the school's papers, never from the school or from money, and ends after a year. Applying needs an account, asks for no document and costs nothing here. A code from a letter, a card or a record is checked in one place and tells only whether it is real and valid; after five wrong codes the page waits. A report goes to LynkSafety once for each person, the school is never told who reported, and a report takes nothing down by itself."
+ },
+ "assist": {
+  "whole_school": ["owner", "head", "office", "bursar"],
+  "least": 5,
+  "soon_days": 30,
+  "asks": {
+   "here_today": {"roles": ["owner", "head", "office", "teacher"]},
+   "away_today": {"roles": ["owner", "head", "office", "teacher"]},
+   "often_away": {"roles": ["owner", "head", "office", "teacher"]},
+   "class_here": {"roles": ["owner", "head", "office", "teacher"]},
+   "class_marks": {"roles": ["owner", "head", "teacher"]},
+   "fees_late": {"roles": ["owner", "head", "bursar"]},
+   "fees_soon": {"roles": ["owner", "head", "bursar"]},
+   "class_size": {"roles": ["owner", "head", "office", "teacher", "bursar"]},
+   "no_teacher": {"roles": ["owner", "head", "office"]},
+   "things_late": {"roles": ["owner", "head", "office"]}
+  },
+  "rule": "LynkAssist answers a plain question about the school only with figures counted from the school's own records at that moment, and says which records. It never guesses, never says why, never compares one teacher or learner with another, and never touches a health note, a private report, who eats for free or what one family owes. A teacher gets only their own classes. A share or an average needs at least five learners behind it. Somebody at school decides what to do."
  }
 }

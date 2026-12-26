@@ -2374,6 +2374,26 @@
    "offline": "device"
   },
   {
+   "id": "school_ask",
+   "area": "school",
+   "class": "A",
+   "touches": [],
+   "roles": [
+    "owner",
+    "manager",
+    "staff"
+   ],
+   "limits": {
+    "per_day": 200
+   },
+   "verify": "none",
+   "undo": null,
+   "build_section": "9B",
+   "status": "built",
+   "note": "LynkSchool: answers a plain question of the head, the bursar, the office or a teacher only with figures counted from the school's own records, and says which records; a teacher gets only their own classes; never a health note, a private report or what one family owes, never why, and never a comparison of people",
+   "offline": "device"
+  },
+  {
    "id": "booking_find",
    "area": "booking",
    "class": "A",

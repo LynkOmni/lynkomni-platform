@@ -18,6 +18,7 @@ import { SBV_PAGES, SchoolBetterView } from "./schoolbetterview.js";
 import { SchoolPublicView } from "./schoolpublicview.js";
 import { SWV_PAGES, SchoolWideView } from "./schoolwideview.js";
 import { SF_PAGES, SchoolFamilyView } from "./schoolfamilyview.js";
+import { SchoolDayView } from "./schooldayview.js";
 import { noticeHtml } from "./errorbox.js";
 import { DataGrid } from "./datagrid.js";
 import type { GridCol } from "./datagrid.js";
@@ -56,9 +57,11 @@ export class SchoolView {
   wide: SchoolWideView;
   /** The public page and a group's missing teachers (ts/src/schoolpublicview.ts). */
   pub: SchoolPublicView;
+  /** What needs somebody today, and plain questions (ts/src/schooldayview.ts). */
+  brief: SchoolDayView;
   /** The supervision rota on the timetable page (ts/src/schoolrotaview.ts). */
   rota: SchoolRotaView;
-  constructor(readonly c: ShCtx) { this.E = this.make(); this.more = new SchoolMore(this); this.care = new SchoolCareView(this); this.bank = new SchoolBankView(this); this.lead = new SchoolTeachView(this); this.kin = new SchoolFamilyView(this); this.life = new SchoolLifeView(this); this.paths = new SchoolPathsView(this); this.better = new SchoolBetterView(this); this.wide = new SchoolWideView(this); this.pub = new SchoolPublicView(this); this.rota = new SchoolRotaView(this); }
+  constructor(readonly c: ShCtx) { this.E = this.make(); this.more = new SchoolMore(this); this.care = new SchoolCareView(this); this.bank = new SchoolBankView(this); this.lead = new SchoolTeachView(this); this.kin = new SchoolFamilyView(this); this.life = new SchoolLifeView(this); this.paths = new SchoolPathsView(this); this.better = new SchoolBetterView(this); this.wide = new SchoolWideView(this); this.brief = new SchoolDayView(this); this.pub = new SchoolPublicView(this); this.rota = new SchoolRotaView(this); }
   private make(): LiveSchool { return new LiveSchool(SH_STAFF, () => this.c.today, () => Math.floor(Date.parse(`${this.c.today}T08:00:00Z`) / 1000) - this.c.offset() + ++this.n, () => { this.told++; }); }
   get S(): LiveSchool { return this.E; }
   reset(): void { this.note = null; this.open = ""; }
@@ -111,13 +114,10 @@ export class SchoolView {
     return page === "sch_today" ? this.todayPage() : page === "sch_learners" ? this.learnersPage() : page === "sch_register" ? this.registerPage() : page === "sch_marks" ? this.marksPage() : page === "sch_cards" ? this.cardsPage() : "";
   }
   private todayPage(): string {
-    const E = this.E, d = this.c.today, on = E.isSchoolDay(d), term = this.termNow();
+    const E = this.E, d = this.c.today, on = E.isSchoolDay(d);
     const rows = E.classes.map((c) => { const roll = E.roll(c.id), left = E.open(c.id, d).length, s = E.session(c.id, d), k = (m: ScHere): number => roll.filter((l) => s?.ticks[l.id]?.at(-1)?.mark === m).length;
       return [`<strong>${shEsc(c.name)}</strong><br><span class="note">${shEsc(this.name(c.teacher))}</span>`, String(roll.length), String(k("present") + k("late")), String(k("absent")), String(left), left && on ? this.btn(`goto:${c.id}`, "of_page_sch_register", "link") : ""]; });
-    const flags = term ? E.toCheck(term.id) : [], look = flags.length ? this.table(["sch_learner", "of_credit_reason"], flags.map((x) => [`<strong>${shEsc(this.name(x.learner))}</strong><br><span class="note">${shEsc(E.cls(E.learner(x.learner)!.cls!)!.name)}</span>`, shEsc(x.why === "in_a_row" ? this.t("sch_in_a_row", { n: x.n }) : this.t("sch_here", { share: this.share(x.n) }))])) : `<p class="note">${shEsc(this.t("so_none"))}</p>`;
-    const waits = E.cards.filter((c) => c.state === "draft").length;
-    return `${this.top("sch_today")}${on ? "" : noticeHtml(this.t, { level: "info", text: this.t("sch_closed") })}${this.table(["sch_class", "of_page_sch_learners", "sch_present", "sch_absent", "sch_unmarked", "of_col_action"], rows, [1, 2, 3, 4])}
-      ${this.section(this.t("sch_often"), look)}${waits ? this.section(this.t("of_page_sch_cards"), `<p>${shEsc(this.t("sch_cards_wait", { n: waits }))}</p>`) : ""}`;
+    return `${this.top("sch_today")}${this.brief.alerts()}${on ? "" : noticeHtml(this.t, { level: "info", text: this.t("sch_closed") })}${this.table(["sch_class", "of_page_sch_learners", "sch_present", "sch_absent", "sch_unmarked", "of_col_action"], rows, [1, 2, 3, 4])}${this.brief.html()}`;
   }
 
   private lg = new DataGrid("sch", [], 0); private lgWhy: (string | null)[] = [];
@@ -211,7 +211,7 @@ export class SchoolView {
     if (!a.startsWith("of:sch:")) return false;
     const on = this.care.chart.act(a, this.who); if (on) { this.note = on.note; return true; }
     const rest = a.slice(7), [k = "", v = "", x = ""] = rest.split(":"), E = this.E, f = this.f, why = f["why"] ?? "";
-    if (this.more.act(rest) || this.care.act(rest) || this.bank.act(rest) || this.lead.act(rest) || this.kin.act(rest) || this.rota.act(rest) || this.life.act(rest) || this.paths.act(rest) || this.better.act(rest) || this.wide.act(rest) || this.pub.act(rest)) return true;
+    if (this.more.act(rest) || this.care.act(rest) || this.bank.act(rest) || this.lead.act(rest) || this.kin.act(rest) || this.rota.act(rest) || this.life.act(rest) || this.paths.act(rest) || this.better.act(rest) || this.wide.act(rest) || this.pub.act(rest) || this.brief.act(rest)) return true;
     if (k === "grid") { const n = this.grid().act(rest.slice(5)); if (n > 0) this.note = { ok: true, text: this.t("of_grid_added", { n }) }; return true; }
     this.note = null;
     if (k === "sample") this.sample();

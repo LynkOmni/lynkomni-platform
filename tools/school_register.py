@@ -87,6 +87,10 @@ def problems(r):
         out += [f"the {part} rule says: {w}" for w in words if w not in w9[part]["rule"]]
     if w9["houses"]["least"] < 5 or "teacher" in w9["entries"]["write"] + w9["letters"]["write"]:
         out.append("a house with fewer than five learners shows no points, and a teacher writes no exam list and no official letter")
+    p10 = r["assist"]
+    out += [f"the questions rule says: {w}" for w in ("only with figures counted", "never guesses", "never says why", "never touches a health note", "only their own classes", "at least five learners") if w not in p10["rule"]]
+    if p10["least"] < 5 or any(not set(q["roles"]) <= roles for q in p10["asks"].values()) or any("teacher" in p10["asks"][q]["roles"] or "office" in p10["asks"][q]["roles"] for q in ("fees_late", "fees_soon")):
+        out.append("an average needs five learners, only roles of this register ask, and a teacher or the office never asks about the school's money")
     p9 = r["public"]
     out += [f"the public page rule says: {w}" for w in ("never shows a learner", "did not write the page approves it", "never from the school or from money", "never told who reported", "after five wrong codes") if w not in p9["rule"]]
     if "teacher" in p9["write"] or not 0 < p9["badge_days"] <= 366 or p9["wrong_codes"] != 5:

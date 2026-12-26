@@ -9,6 +9,7 @@ import { EI_PAGES } from "../src/einvview.js";
 import { DR_PAGES } from "../src/dealroomview.js";
 import { XD_PAGES } from "../src/xcdesk.js";
 import { test } from "node:test";
+import { saMay } from "../src/schoolassist.js";
 import { PORT_DOORS } from "../src/portview.js";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -1430,4 +1431,11 @@ test("the school's public page is written, approved and taken down in the office
   void ok; const P = () => S.pub.P; for (const p of ["sch_admit", "sch_plans"]) clean(p); act("sample"); who("ama"); assert.ok(clean("sch_admit").includes(EN["sch_n_live"]!)); assert.ok(clean("sch_admit").includes(EN["sch_n_wait"]!)); act("nok"); assert.equal(P().draft, null); assert.deepEqual(P().page()!.kinds, ["primary", "secondary"]);
   who("omar"); put("nabout", "Our school"); put("nlangs", "English, French"); put("nkind", "primary"); act("nsave"); assert.equal(P().draft!.about, "Our school"); act("nok"); assert.equal(P().page()!.about === "Our school", false, "the office never approves"); who("ama"); act("nok"); assert.equal(P().page()!.about, "Our school"); act("ndown"); assert.equal(P().page(), null); assert.ok(clean("sch_admit").includes(EN["sch_n_none"]!));
   assert.ok(clean("sch_plans").replace(/[\u2068\u2069]/g, "").includes("Hill could help South: 2")); put("nschool", "East"); put("nlessons", "100"); put("nteachers", "2"); act("nadd"); assert.ok(clean("sch_plans").includes("Still missing in all: 10")); act("nout:0"); assert.ok(clean("sch_plans").includes("Still missing in all: 6")); who("tia"); assert.ok(!clean("sch_plans").includes(EN["sch_n_need"]!), "a teacher does not see the group");
+});
+
+test("LynkSchool's first page says what waits for somebody, and answers a plain question", () => {
+  const v = view(), S = v.sch, W = () => S.wide.W, clean = (p: string): string => { const h = v.draw("lynkschool", p); assert.ok(!/MISSING:|undefined|NaN/.test(h), h.match(/.{40}(MISSING:\w+|undefined|NaN).{20}/)?.[0]); return h; }, act = (a: string) => v.act(`of:sch:${a}`), put = (k: string, x: string) => v.input(`of:sch:f:${k}`, x), who = (x: string) => v.input("of:sch:who", x), ok = (x: string) => assert.ok(S.note?.ok, `${x}: ${S.note?.text}`);
+  void ok; act("sample"); who("ama"); const h = clean("sch_today"); assert.ok(h.includes(EN["sch_d_title"]!) && h.includes(EN["sch_d_ask"]!)); const C = S.care.C; if (!C.line.some((x) => !x.seen)) C.say("Somebody takes my lunch");
+  assert.ok(clean("sch_today").includes('data-alert="urgent"')); assert.ok(!clean("sch_today").includes("takes my lunch"), "never the words"); who("tia"); assert.ok(!clean("sch_today").includes("private line"), "a teacher is not told of the line"); C.hear("cleo"); who("ama"); assert.ok(!clean("sch_today").includes("private line"), "read once, the alert goes");
+  for (const p of ["ama", "olu", "omar", "tia", "bea"]) { who(p); for (const q of saMay(S.E, p)) { put("dq", q); act("dask"); assert.ok(clean("sch_today").includes("Read from:"), `${p}: ${q}`); } } who("nia"); assert.ok(!clean("sch_today").includes(EN["sch_d_ask"]!), "the nurse has no question here"); who("tia"); assert.ok(!clean("sch_today").includes(EN["sch_d_q_late"]!), "a teacher never sees the money question");
 });
