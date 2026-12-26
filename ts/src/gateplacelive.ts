@@ -55,10 +55,12 @@ export class LiveGatePlace {
     return { price: saver?.price ?? a.price, saver };
   }
   /** The offered permit is taken: paid as the area asks, and only then the gate lets the vehicle in. */
-  take(id: string, paid: number, by: string): GtRes {
+  take(id: string, paid: number, by: string, cash = false): GtRes {
     const p = this.permits.find((x) => x.id === id); if (!p) return ghNo("no_permit"); this.tick(); if (p.state !== "offered") return ghNo(p.state === "waiting" ? "not_yet" : "offer_over"); const a = this.areas.find((x) => x.id === p.area)!;
-    if (paid !== this.permitPrice(id).price) return ghNo("amount"); const until = this.g.now() + a.days * 86_400, r = this.g.addAccount({ name: p.who, kind: "allowed", site: a.site, plates: [this.plates.get(id)!], until }, by); if (!r.ok) return r;
-    p.state = "held"; p.until = until; p.account = r.id!; this.plates.delete(id); return { ok: true, id };
+    const cost = this.permitPrice(id); if (paid !== cost.price) return ghNo("amount"); const until = this.g.now() + a.days * 86_400, r = this.g.addAccount({ name: p.who, kind: "allowed", site: a.site, plates: [this.plates.get(id)!], until }, by); if (!r.ok) return r;
+    p.state = "held"; p.until = until; p.account = r.id!; this.plates.delete(id);
+    if (a.price) this.saver?.tell?.({ what: "paid", ref: id, rest: this.permits.filter((x) => x.id !== id && x.who === p.who && x.state === "held" && this.areas.find((y) => y.id === x.area)!.site === a.site).map((x) => x.id), things: [{ id, price: a.price }], pays: paid, saver: !!cost.saver, day: new Date((this.g.now() + this.g.offset) * 1000).toISOString().slice(0, 10), cash });
+    return { ok: true, id };
   }
   stop(id: string, by: string): GtRes { const p = this.permits.find((x) => x.id === id); if (!p || !["waiting", "offered", "held"].includes(p.state)) return ghNo("no_permit"); if (p.who !== by && !this.may(by, "manage")) return ghNo("not_allowed"); this.finish(p, "ended"); this.tick(); return { ok: true, id }; }
   private finish(p: GhPermit, s: "ended" | "passed_on"): void { p.state = s; this.plates.delete(p.id); const a = p.account && this.g.account(p.account); if (a) a.closed = true; }

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-Dzwo2b7vvF5Z5OzaEqiIHiEw5cP2Z5d5XW+Z8VVBVfQ='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-d82DD5ggS86pfcUcZfDN/Fa558kC0nKcATC6LAgEse0='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkSchool for Families on LynkMobile</title>
 <meta name="description" content="Interactive emulator of LynkSchool on a guardian's own phone: the day at school, the bus, the report card in plain words, a study plan before exams, and school fees.">
@@ -10882,8 +10882,8 @@ function sdAdded(door, day, had, price, branch = "") {
     const now = q.pay - door.under(q.rule, had);
     return now < price ? { price: now, off: price - now, count: q.count, rule: q.rule } : null;
 }
-function saverDoor(S, area) {
-    return { today: (day, things, branch = "") => { const q = S().quote(day, branch, things, area); return q.rule ? { ...q, rule: q.rule } : null; }, under: (rule, things) => S().under(rule, things) };
+function saverDoor(S, area, tell) {
+    return { tell, today: (day, things, branch = "") => { const q = S().quote(day, branch, things, area); return q.rule ? { ...q, rule: q.rule } : null; }, under: (rule, things) => S().under(rule, things) };
 }
 
 // ---- ts/src/schoolfees.js
@@ -11040,6 +11040,14 @@ class LiveFees {
         return { ok: true };
     }
     settle(p) { p.state = "confirmed"; p.put = []; this.spread(p.family); }
+    told = new Set();
+    tellSaver(family) {
+        for (const b of this.saver?.tell ? this.bills.filter((x) => x.family === family && x.total > 0 && !this.told.has(x.id) && this.owed(x.id) <= 0) : []) {
+            const sv = b.lines.find((l) => l.name.startsWith("LynkSaver ")), ways = this.pays.filter((p) => p.state === "confirmed" && p.put.some((x) => x.bill === b.id));
+            this.told.add(b.id);
+            this.saver.tell({ what: "paid", ref: b.id, rest: this.bills.filter((x) => x !== b && x.family === family && x.term === b.term && this.told.has(x.id)).map((x) => x.id), things: [{ id: b.learner, price: b.full }], pays: b.full + (sv?.amount ?? 0), saver: !!sv, day: this.school.today(), cash: ways.every((p) => p.way === "cash") });
+        }
+    }
     spread(family) {
         for (const p of this.pays.filter((x) => x.family === family && x.state === "confirmed")) {
             let left = p.amount - p.put.reduce((a, x) => a + x.amount, 0);
@@ -11051,6 +11059,7 @@ class LiveFees {
                 left -= a;
             }
         }
+        this.tellSaver(family);
     }
     useCredit(family) { this.spread(family); }
     dues(family) {

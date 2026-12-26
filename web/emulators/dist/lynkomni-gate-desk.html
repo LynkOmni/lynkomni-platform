@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-8ISIGwSFWP9vadVyIIQ9rqYJuhOK0yzsjeeqCwfW6ug='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-z2TvUzOu6SbW1LjmsHSxDff/mmJBUjJh1Tpq9313Q4g='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkGate Operator Desk on LynkPC</title>
 <meta name="description" content="Interactive emulator of the desk where a car park, an estate or a toll road sells to the public with LynkGate: sign in with your own PIN, sell a pass, a season permit or valet parking for cash or a card, give money back, settle a charge a driver says is wrong, and share a month's income between the landlord and the operator.">
@@ -11263,8 +11263,8 @@ function sdAdded(door, day, had, price, branch = "") {
     const now = q.pay - door.under(q.rule, had);
     return now < price ? { price: now, off: price - now, count: q.count, rule: q.rule } : null;
 }
-function saverDoor(S, area) {
-    return { today: (day, things, branch = "") => { const q = S().quote(day, branch, things, area); return q.rule ? { ...q, rule: q.rule } : null; }, under: (rule, things) => S().under(rule, things) };
+function saverDoor(S, area, tell) {
+    return { tell, today: (day, things, branch = "") => { const q = S().quote(day, branch, things, area); return q.rule ? { ...q, rule: q.rule } : null; }, under: (rule, things) => S().under(rule, things) };
 }
 
 // ---- ts/src/gateplacelive.js
@@ -11317,7 +11317,7 @@ class LiveGatePlace {
         const had = this.permits.filter((x) => x.id !== id && x.who === p.who && x.state === "held").flatMap((x) => { const o = this.areas.find((y) => y.id === x.area); return o.site === a.site ? [{ id: x.id, price: o.price }] : []; }), saver = sdAdded(this.saver, day, had, a.price, a.site);
         return { price: saver?.price ?? a.price, saver };
     }
-    take(id, paid, by) {
+    take(id, paid, by, cash = false) {
         const p = this.permits.find((x) => x.id === id);
         if (!p)
             return ghNo("no_permit");
@@ -11325,7 +11325,8 @@ class LiveGatePlace {
         if (p.state !== "offered")
             return ghNo(p.state === "waiting" ? "not_yet" : "offer_over");
         const a = this.areas.find((x) => x.id === p.area);
-        if (paid !== this.permitPrice(id).price)
+        const cost = this.permitPrice(id);
+        if (paid !== cost.price)
             return ghNo("amount");
         const until = this.g.now() + a.days * 86_400, r = this.g.addAccount({ name: p.who, kind: "allowed", site: a.site, plates: [this.plates.get(id)], until }, by);
         if (!r.ok)
@@ -11334,6 +11335,8 @@ class LiveGatePlace {
         p.until = until;
         p.account = r.id;
         this.plates.delete(id);
+        if (a.price)
+            this.saver?.tell?.({ what: "paid", ref: id, rest: this.permits.filter((x) => x.id !== id && x.who === p.who && x.state === "held" && this.areas.find((y) => y.id === x.area).site === a.site).map((x) => x.id), things: [{ id, price: a.price }], pays: paid, saver: !!cost.saver, day: new Date((this.g.now() + this.g.offset) * 1000).toISOString().slice(0, 10), cash });
         return { ok: true, id };
     }
     stop(id, by) { const p = this.permits.find((x) => x.id === id); if (!p || !["waiting", "offered", "held"].includes(p.state))
@@ -11562,7 +11565,7 @@ class LiveGateDesk {
             s.pass = r.id ?? null;
         }
         else if (s.kind === "permit")
-            ok = this.h.take(s.ref, s.amount, this.boss()).ok;
+            ok = this.h.take(s.ref, s.amount, this.boss(), s.way === "cash").ok;
         s.state = ok ? "sold" : "refund_due";
     }
     answered(pay, ok) {

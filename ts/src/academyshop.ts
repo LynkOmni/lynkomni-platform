@@ -72,7 +72,12 @@ export class LiveCourseShop {
     const x = this.order(id); if (!x) return null; if (x.state !== "waiting" && !(x.state === "failed" && paid)) return x.state;
     x.ref = ref; if (!paid) { x.state = "failed"; return x.state; } x.state = "paid";
     if (x.kind === "self") { const r = this.open(x, x.buyer, day); if (!r.ok) { x.state = x.amount ? "refund_due" : "failed"; x.why = r.why ?? ""; x.held = 0; } }
+    if (x.state === "paid") this.tellSaver("paid", x, x.amount, day);
     return x.state;
+  }
+  private tellSaver(what: "paid" | "back", x: AsOrder, pays: number, day: string): void {
+    const o = this.offer(x.offer)!, door = this.saver?.(o.seller); if (!door?.tell || !x.each || (x.kind !== "self" && x.kind !== "seats")) return;
+    door.tell({ what, ref: x.id, rest: this.month(x.buyer, o.seller, x.currency, x.day).filter((y) => y !== x).map((y) => y.id), things: this.things([x]), pays, saver: x.saved > 0, day, cash: false });
   }
   private open(x: AsOrder, person: string, day: string): AcRes { const r = this.door.open(person, this.offer(x.offer)!.course, day); if (r.ok) x.opened.push({ person, day }); return r; }
   /** A seat an organisation bought is given to one of its people, once each and never more than it bought. */
@@ -89,7 +94,7 @@ export class LiveCourseShop {
     const of = this.month(x.buyer, o.seller, x.currency, x.day), rule = of.filter((y) => y.rule).pop()?.rule; const door = this.saver?.(o.seller); if (!door || !rule || !of.includes(x)) return each * (x.places - kept);
     const now = door.under(rule, this.things(of)), after = door.under(rule, this.things(of.map((y) => (y === x ? { ...y, held: kept } : y)))); return now - after;          // with LynkSaver: what all cost, less the price of what is kept; it may come from an earlier payment of the same month
   }
-  askBack(buyer: string, id: string, day: string): AcRes { const x = this.order(id); if (!x || x.buyer !== buyer) return asNo("state"); const m = this.back(id, day); if (!m) return asNo("too_late"); const kept = x.kind === "self" ? 0 : x.opened.length; x.state = "refund_due"; x.why = String(m); x.held = kept; if (x.kind === "self") for (const p of x.opened) this.door.close(p.person, this.offer(x.offer)!.course); x.codes = x.codes.filter((c) => c.person); return { ok: true, id }; }
+  askBack(buyer: string, id: string, day: string): AcRes { const x = this.order(id); if (!x || x.buyer !== buyer) return asNo("state"); const m = this.back(id, day); if (!m) return asNo("too_late"); const kept = x.kind === "self" ? 0 : x.opened.length; x.state = "refund_due"; x.why = String(m); x.held = kept; this.tellSaver("back", x, m, day); if (x.kind === "self") for (const p of x.opened) this.door.close(p.person, this.offer(x.offer)!.course); x.codes = x.codes.filter((c) => c.person); return { ok: true, id }; }
   /** The provider says the money went back. LynkOmni's share goes back with it, in the same proportion, never less. */
   refunded(id: string): { amount: number; share: number } | null { const x = this.order(id); if (!x || x.state !== "refund_due") return null; const amount = /^\d+$/.test(x.why) ? Number(x.why) : x.amount, share = x.amount ? Math.ceil((x.share * amount) / x.amount) : 0; x.state = "refunded"; return { amount, share }; }
 

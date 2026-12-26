@@ -140,6 +140,16 @@ export class LiveSales {
     lines.forEach((x, k) => { run += each[k]!; const upto = sum ? mulDiv(all, run, sum) : 0; out.set(k, upto - done); done = upto; }); return out;
   }
 
+  private paidNos = new Set<string>();
+  /** LynkInv (or whoever took the money) says an invoice of an order is paid in full: only now LynkOmni's share counts. */
+  paidUp(no: string, cash: boolean): void {
+    const iv = this.inv(no), o = iv ? this.so(iv.order) : undefined; if (!iv || !o || !this.saver?.tell || this.paidNos.has(no) || !o.lines.some((l) => l.saver)) return; this.paidNos.add(no); this.tellSaver("paid", iv, o, iv.net - this.returns.filter((r) => r.invoice === no).reduce((n, r) => n + r.net, 0), cash);
+  }
+  private tellSaver(what: "paid" | "back", iv: Invoice, o: Order, pays: number, cash = false): void {
+    const things = iv.lines.flatMap((l) => { const q = l.qty - this.returnedQty(iv.no, l.line), ol = o.lines[l.line]!; return q > 0 ? [{ id: l.sku, price: mulDiv(q, ol.price, 1000), ...(ol.saver?.cost === undefined ? {} : { cost: mulDiv(ol.saver.cost, q, ol.qty) }) }] : []; });
+    this.saver!.tell!({ what, ref: iv.no, rest: this.invoices.filter((x) => x.order === o.no && x.no !== iv.no && this.paidNos.has(x.no)).map((x) => x.no), things, pays, saver: true, day: this.today(), cash });
+  }
+
   // ---- money on a line ------------------------------------------------------------------------------------------------------
   /** A line's net: the promotion first, then the line discount, then the order discount, each in whole minor units. */
   lineNet(l: QLine, orderDiscBp: number): number {
@@ -428,6 +438,7 @@ export class LiveSales {
     }
     if (cost) this.books.stockCost({ date: day, ref: rma, amount: -cost, by });
     this.returns.push({ no: rma, invoice: invNo, day, lines, credit: cn, net, tax });
+    if (bySaver && this.saver?.tell && this.paidNos.has(iv.no)) this.tellSaver("back", iv, o, net);
     this.ledger?.adoptCredit({ no: cn, invoice: invNo, day, net, tax, reason: lines[0]!.reason }, by);
     this.note("return", rma, invNo, by); this.note("credit_note", cn, rma, by);
     return { ok: true, id: cn };

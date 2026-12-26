@@ -267,7 +267,7 @@ export class OfficeView {
     this.ct = new ContractView({ t: c.t, icon: c.icon, today: c.today, chip: c.chip, currency: () => this.acc.books.gl.entity.currency });
     this.inv = new InvView({ t: c.t, icon: c.icon, chip: c.chip, today: c.today, books: () => this.acc.books });
     this.sales.sales.numbers = this.inv.L;                                   // one numbering for every invoice, whichever way it is made
-    this.sales.sales.ledger = this.inv.L;
+    this.sales.sales.ledger = this.inv.L; this.inv.L.onPaid = (no, cash) => this.sales.sales.paidUp(no, cash);
     this.buy = new BuyView({ t: c.t, money: c.money, icon: c.icon, chip: c.chip, today: c.today, books: () => this.acc.books, stock: () => this.sales.stock, company: () => this.acc.cur });                                    // and one list: an order's invoice is chased, planned and paid in LynkInv
     this.gp = new GpView({ t: c.t, icon: c.icon, chip: c.chip, today: c.today, now: () => this.acc.cur, companies: () => this.acc.groupCompanies(), books: (id) => this.acc.companyBooks(id), keep: (id, b) => this.acc.keepCompany(id, b), engine: (id, b) => this.buy.engineOf(id, b) });
     this.mk = new MkView({ t: c.t, money: c.money, icon: c.icon, today: c.today, books: () => this.acc.books, stock: () => this.sales.stock });

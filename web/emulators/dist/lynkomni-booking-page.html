@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-rad2e4KA9+ZF+2eo4XvecBmWn3JEoUvY9umkniQ5Uuo=' 'sha256-sNaagPxD65gylTTTbIs+ExzVTvP7PNhRqqK7aTRqaYk='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-dTjRQxn2Q9ZjhPnO8fpO7Nlk5CKwEq6tzp0mNvDphTg=' 'sha256-sNaagPxD65gylTTTbIs+ExzVTvP7PNhRqqK7aTRqaYk='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkBooking for Customers</title>
 <meta name="description" content="Interactive emulator of LynkBooking as a customer sees it on their own phone (lynkomni.com/booking): one search for 16 services, only what is really free with the full price first, seats and times, paying or paying at the place, the ticket that opens without internet, My bookings and what is owed back, a late part, price alerts, a whole trip suggested by LynkAssist and the check of a message. Sample data, sandbox partners, test money only.">
@@ -12261,8 +12261,8 @@ function sdAdded(door, day, had, price, branch = "") {
     const now = q.pay - door.under(q.rule, had);
     return now < price ? { price: now, off: price - now, count: q.count, rule: q.rule } : null;
 }
-function saverDoor(S, area) {
-    return { today: (day, things, branch = "") => { const q = S().quote(day, branch, things, area); return q.rule ? { ...q, rule: q.rule } : null; }, under: (rule, things) => S().under(rule, things) };
+function saverDoor(S, area, tell) {
+    return { tell, today: (day, things, branch = "") => { const q = S().quote(day, branch, things, area); return q.rule ? { ...q, rule: q.rule } : null; }, under: (rule, things) => S().under(rule, things) };
 }
 
 // ---- ts/src/booklive.js
@@ -12686,6 +12686,19 @@ class LiveBooking {
     owe(b, amount) { b.owed_back = b.pass ? 0 : Math.max(0, amount); }
     paidIn(b) { return b.paid.reduce((n, p) => n + p.amount, 0); }
     paid(id, amount, ref) {
+        const b = this.get(id), whole = !!b && this.isPaid(b), r = this.payIn(id, amount, ref);
+        if (b && !whole && r.ok && this.isPaid(b))
+            this.tellSaver("paid", b, b.quote.total, b.paid.every((p) => p.ref.startsWith("cash")));
+        return r;
+    }
+    isPaid(b) { return ["confirmed", "checked_in", "asked"].includes(b.state) && !b.pass && this.paidIn(b) >= b.quote.total; }
+    tellSaver(what, b, pays, cash = false) {
+        const s = this.service(b.service);
+        if (!this.saver?.tell || !b.quote.list)
+            return;
+        this.saver.tell({ what, ref: b.id, rest: this.visit(s, b.customer, b.from, b.to, b.quote.currency, b.id).filter((x) => this.isPaid(x)).map((x) => x.id), things: what === "paid" ? [{ id: b.id, price: b.quote.list }] : [], pays, saver: !!b.quote.saver, day: bkDate(this.now(), this.zone(s)), cash });
+    }
+    payIn(id, amount, ref) {
         const b = this.get(id);
         if (!b)
             return bkRefuse("no_booking");
@@ -12755,8 +12768,11 @@ class LiveBooking {
             this.set(b, "confirmed", by);
             return { ok: true, id, code: this.ticket(b) };
         }
+        const told = this.isPaid(b);
         this.set(b, "cancelled", by);
         this.owe(b, this.paidIn(b));
+        if (told)
+            this.tellSaver("back", b, b.owed_back);
         this.freed();
         return { ok: true, id };
     }
@@ -12776,10 +12792,12 @@ class LiveBooking {
             return bkRefuse("state");
         if (by === "customer" && b.from <= this.now())
             return bkRefuse("past");
-        const free = by === "business" || b.state === "asked", kept = free ? 0 : this.keptNow(b), fee = free ? 0 : this.feeNow(b);
+        const told = this.isPaid(b), free = by === "business" || b.state === "asked", kept = free ? 0 : this.keptNow(b), fee = free ? 0 : this.feeNow(b);
         this.set(b, "cancelled", who);
         b.fee = Math.min(fee, b.quote.total);
         this.owe(b, this.paidIn(b) - this.givenBack(b) - kept);
+        if (told && b.owed_back)
+            this.tellSaver("back", b, b.owed_back);
         this.freed();
         return { ok: true, fee: b.fee, owed_back: b.owed_back };
     }

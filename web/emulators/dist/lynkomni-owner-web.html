@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-9hp/KD+vWAiPmA7QMkgHp9zlXNu0gYVa1N6RznXXp04=' 'sha256-PGEEKxie06tC4M/nQfUzrygT4IPadNDJ0OP55cUJRb4='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-9hp/KD+vWAiPmA7QMkgHp9zlXNu0gYVa1N6RznXXp04=' 'sha256-zUXuQCw0bYumScjxJtkNBmvU5IAjzuKR2dsY8V1TLuI='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Owner View on LynkPC</title>
 <meta name="description" content="Interactive emulator of the owner's Business app in a browser on a laptop: today at a glance, sales, devices, staff and shifts, agent commissions, the automation control panel with its history at /business/automations, and data sharing. Selling and cash run only on a registered device, so the till is not here.">
@@ -26751,6 +26751,18 @@ class LiveSales {
         lines.forEach((x, k) => { run += each[k]; const upto = sum ? mulDiv(all, run, sum) : 0; out.set(k, upto - done); done = upto; });
         return out;
     }
+    paidNos = new Set();
+    paidUp(no, cash) {
+        const iv = this.inv(no), o = iv ? this.so(iv.order) : undefined;
+        if (!iv || !o || !this.saver?.tell || this.paidNos.has(no) || !o.lines.some((l) => l.saver))
+            return;
+        this.paidNos.add(no);
+        this.tellSaver("paid", iv, o, iv.net - this.returns.filter((r) => r.invoice === no).reduce((n, r) => n + r.net, 0), cash);
+    }
+    tellSaver(what, iv, o, pays, cash = false) {
+        const things = iv.lines.flatMap((l) => { const q = l.qty - this.returnedQty(iv.no, l.line), ol = o.lines[l.line]; return q > 0 ? [{ id: l.sku, price: mulDiv(q, ol.price, 1000), ...(ol.saver?.cost === undefined ? {} : { cost: mulDiv(ol.saver.cost, q, ol.qty) }) }] : []; });
+        this.saver.tell({ what, ref: iv.no, rest: this.invoices.filter((x) => x.order === o.no && x.no !== iv.no && this.paidNos.has(x.no)).map((x) => x.no), things, pays, saver: true, day: this.today(), cash });
+    }
     lineNet(l, orderDiscBp) {
         if (l.saver) {
             const full = mulDiv(l.qty, l.price, 1000);
@@ -27128,6 +27140,8 @@ class LiveSales {
         if (cost)
             this.books.stockCost({ date: day, ref: rma, amount: -cost, by });
         this.returns.push({ no: rma, invoice: invNo, day, lines, credit: cn, net, tax });
+        if (bySaver && this.saver?.tell && this.paidNos.has(iv.no))
+            this.tellSaver("back", iv, o, net);
         this.ledger?.adoptCredit({ no: cn, invoice: invNo, day, net, tax, reason: lines[0].reason }, by);
         this.note("return", rma, invNo, by);
         this.note("credit_note", cn, rma, by);
@@ -43489,6 +43503,7 @@ class OfficeView {
         this.inv = new InvView({ t: c.t, icon: c.icon, chip: c.chip, today: c.today, books: () => this.acc.books });
         this.sales.sales.numbers = this.inv.L; // one numbering for every invoice, whichever way it is made
         this.sales.sales.ledger = this.inv.L;
+        this.inv.L.onPaid = (no, cash) => this.sales.sales.paidUp(no, cash);
         this.buy = new BuyView({ t: c.t, money: c.money, icon: c.icon, chip: c.chip, today: c.today, books: () => this.acc.books, stock: () => this.sales.stock, company: () => this.acc.cur }); // and one list: an order's invoice is chased, planned and paid in LynkInv
         this.gp = new GpView({ t: c.t, icon: c.icon, chip: c.chip, today: c.today, now: () => this.acc.cur, companies: () => this.acc.groupCompanies(), books: (id) => this.acc.companyBooks(id), keep: (id, b) => this.acc.keepCompany(id, b), engine: (id, b) => this.buy.engineOf(id, b) });
         this.mk = new MkView({ t: c.t, money: c.money, icon: c.icon, today: c.today, books: () => this.acc.books, stock: () => this.sales.stock });
@@ -45971,6 +45986,18 @@ class LiveInvoices {
             return;
         }
         i.state = how === "write_off" ? "written_off" : how === "credit" && i.paid === 0 ? "credited" : "paid";
+        if (i.state === "paid" && how === "pay")
+            this.paidUp(i);
+    }
+    onPaid = null;
+    paidUp(i) {
+        const ways = this.receipts.filter((r) => r.alloc.some((a) => a.inv === i.no)), cash = ways.length > 0 && ways.every((r) => r.way === "cash");
+        this.onPaid?.(i.no, cash);
+        const s = i.source === "subscription" ? this.subs.find((x) => i.ref.startsWith(`${x.id}@`)) : undefined, from = i.ref.split("@")[1] ?? "";
+        if (!s || !this.saver?.tell)
+            return;
+        const rest = this.subs.filter((x) => x !== s && x.customer === s.customer).flatMap((x) => this.invoices.filter((y) => y.ref.startsWith(`${x.id}@`) && y.ref.split("@")[1].slice(0, 7) === from.slice(0, 7) && y.state === "paid").map((y) => y.no));
+        this.saver.tell({ what: "paid", ref: i.no, rest, things: [{ id: s.id, price: i.list ?? i.net }], pays: i.net, saver: i.net < (i.list ?? i.net), day: this.today(), cash });
     }
     receive(o, by) {
         const c = this.customer(o.customer);
@@ -46194,6 +46221,7 @@ class LiveInvoices {
                 const c = this.customer(s.customer), p = this.subPrice(s, s.next), r = this.draft({ customer: c.id, lines: [{ text: `${s.text} ${s.next}${p.net < s.price ? ` · LynkSaver ${p.count} (${p.percent}%)` : ""}`, qty: 1000, unit: p.net, tax_bp: s.tax_bp }], source: "subscription", ref: `${s.id}@${s.next}`, ...(rate ? { rate } : {}) }, by);
                 if (!r.ok)
                     break;
+                this.inv(r.id).list = s.price;
                 const iss = this.issue(r.id, by);
                 s.net = p.net;
                 s.billed.push(s.next);
@@ -59349,8 +59377,8 @@ function sdAdded(door, day, had, price, branch = "") {
     const now = q.pay - door.under(q.rule, had);
     return now < price ? { price: now, off: price - now, count: q.count, rule: q.rule } : null;
 }
-function saverDoor(S, area) {
-    return { today: (day, things, branch = "") => { const q = S().quote(day, branch, things, area); return q.rule ? { ...q, rule: q.rule } : null; }, under: (rule, things) => S().under(rule, things) };
+function saverDoor(S, area, tell) {
+    return { tell, today: (day, things, branch = "") => { const q = S().quote(day, branch, things, area); return q.rule ? { ...q, rule: q.rule } : null; }, under: (rule, things) => S().under(rule, things) };
 }
 
 // ---- ts/src/academyshop.js
@@ -59469,7 +59497,15 @@ class LiveCourseShop {
                 x.held = 0;
             }
         }
+        if (x.state === "paid")
+            this.tellSaver("paid", x, x.amount, day);
         return x.state;
+    }
+    tellSaver(what, x, pays, day) {
+        const o = this.offer(x.offer), door = this.saver?.(o.seller);
+        if (!door?.tell || !x.each || (x.kind !== "self" && x.kind !== "seats"))
+            return;
+        door.tell({ what, ref: x.id, rest: this.month(x.buyer, o.seller, x.currency, x.day).filter((y) => y !== x).map((y) => y.id), things: this.things([x]), pays, saver: x.saved > 0, day, cash: false });
     }
     open(x, person, day) { const r = this.door.open(person, this.offer(x.offer).course, day); if (r.ok)
         x.opened.push({ person, day }); return r; }
@@ -59513,7 +59549,7 @@ class LiveCourseShop {
     }
     askBack(buyer, id, day) { const x = this.order(id); if (!x || x.buyer !== buyer)
         return asNo("state"); const m = this.back(id, day); if (!m)
-        return asNo("too_late"); const kept = x.kind === "self" ? 0 : x.opened.length; x.state = "refund_due"; x.why = String(m); x.held = kept; if (x.kind === "self")
+        return asNo("too_late"); const kept = x.kind === "self" ? 0 : x.opened.length; x.state = "refund_due"; x.why = String(m); x.held = kept; this.tellSaver("back", x, m, day); if (x.kind === "self")
         for (const p of x.opened)
             this.door.close(p.person, this.offer(x.offer).course); x.codes = x.codes.filter((c) => c.person); return { ok: true, id }; }
     refunded(id) { const x = this.order(id); if (!x || x.state !== "refund_due")
@@ -72919,6 +72955,14 @@ class LiveFees {
         return { ok: true };
     }
     settle(p) { p.state = "confirmed"; p.put = []; this.spread(p.family); }
+    told = new Set();
+    tellSaver(family) {
+        for (const b of this.saver?.tell ? this.bills.filter((x) => x.family === family && x.total > 0 && !this.told.has(x.id) && this.owed(x.id) <= 0) : []) {
+            const sv = b.lines.find((l) => l.name.startsWith("LynkSaver ")), ways = this.pays.filter((p) => p.state === "confirmed" && p.put.some((x) => x.bill === b.id));
+            this.told.add(b.id);
+            this.saver.tell({ what: "paid", ref: b.id, rest: this.bills.filter((x) => x !== b && x.family === family && x.term === b.term && this.told.has(x.id)).map((x) => x.id), things: [{ id: b.learner, price: b.full }], pays: b.full + (sv?.amount ?? 0), saver: !!sv, day: this.school.today(), cash: ways.every((p) => p.way === "cash") });
+        }
+    }
     spread(family) {
         for (const p of this.pays.filter((x) => x.family === family && x.state === "confirmed")) {
             let left = p.amount - p.put.reduce((a, x) => a + x.amount, 0);
@@ -72930,6 +72974,7 @@ class LiveFees {
                 left -= a;
             }
         }
+        this.tellSaver(family);
     }
     useCredit(family) { this.spread(family); }
     dues(family) {
@@ -76961,6 +77006,19 @@ class LiveBooking {
     owe(b, amount) { b.owed_back = b.pass ? 0 : Math.max(0, amount); }
     paidIn(b) { return b.paid.reduce((n, p) => n + p.amount, 0); }
     paid(id, amount, ref) {
+        const b = this.get(id), whole = !!b && this.isPaid(b), r = this.payIn(id, amount, ref);
+        if (b && !whole && r.ok && this.isPaid(b))
+            this.tellSaver("paid", b, b.quote.total, b.paid.every((p) => p.ref.startsWith("cash")));
+        return r;
+    }
+    isPaid(b) { return ["confirmed", "checked_in", "asked"].includes(b.state) && !b.pass && this.paidIn(b) >= b.quote.total; }
+    tellSaver(what, b, pays, cash = false) {
+        const s = this.service(b.service);
+        if (!this.saver?.tell || !b.quote.list)
+            return;
+        this.saver.tell({ what, ref: b.id, rest: this.visit(s, b.customer, b.from, b.to, b.quote.currency, b.id).filter((x) => this.isPaid(x)).map((x) => x.id), things: what === "paid" ? [{ id: b.id, price: b.quote.list }] : [], pays, saver: !!b.quote.saver, day: bkDate(this.now(), this.zone(s)), cash });
+    }
+    payIn(id, amount, ref) {
         const b = this.get(id);
         if (!b)
             return bkRefuse("no_booking");
@@ -77030,8 +77088,11 @@ class LiveBooking {
             this.set(b, "confirmed", by);
             return { ok: true, id, code: this.ticket(b) };
         }
+        const told = this.isPaid(b);
         this.set(b, "cancelled", by);
         this.owe(b, this.paidIn(b));
+        if (told)
+            this.tellSaver("back", b, b.owed_back);
         this.freed();
         return { ok: true, id };
     }
@@ -77051,10 +77112,12 @@ class LiveBooking {
             return bkRefuse("state");
         if (by === "customer" && b.from <= this.now())
             return bkRefuse("past");
-        const free = by === "business" || b.state === "asked", kept = free ? 0 : this.keptNow(b), fee = free ? 0 : this.feeNow(b);
+        const told = this.isPaid(b), free = by === "business" || b.state === "asked", kept = free ? 0 : this.keptNow(b), fee = free ? 0 : this.feeNow(b);
         this.set(b, "cancelled", who);
         b.fee = Math.min(fee, b.quote.total);
         this.owe(b, this.paidIn(b) - this.givenBack(b) - kept);
+        if (told && b.owed_back)
+            this.tellSaver("back", b, b.owed_back);
         this.freed();
         return { ok: true, fee: b.fee, owed_back: b.owed_back };
     }

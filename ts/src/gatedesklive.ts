@@ -62,7 +62,7 @@ export class LiveGateDesk {
   private handOver(s: GkSale): void {
     let ok = true;
     if (s.kind === "pass") { const i = this.items.find((q) => q.id === s.ref)!, t = this.g.now(), r = this.g.invite({ kind: i.days === 1 ? "day" : "season", site: s.site, name: s.name, from: t, until: t + i.days * 86_400, entries: i.entries, ...(s.plate ? { plate: s.plate } : {}) }, this.boss()); ok = r.ok; s.pass = r.id ?? null; }
-    else if (s.kind === "permit") ok = this.h.take(s.ref, s.amount, this.boss()).ok;
+    else if (s.kind === "permit") ok = this.h.take(s.ref, s.amount, this.boss(), s.way === "cash").ok;
     s.state = ok ? "sold" : "refund_due";
   }
   /** The provider's answer to a sale, once; the same answer again changes nothing. */

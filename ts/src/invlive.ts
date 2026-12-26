@@ -35,7 +35,7 @@ export interface IvPerson { id: string; role: string }
 export interface IvCustomer { id: string; name: string; currency: string; terms: string; limit: number | null; channels: string[]; lang: string; owner: string; /** The payer's name in LynkAcc's books when the customer came from a sales order (one party, whichever way it is invoiced). */ party?: string }
 export interface IvLine { text: string; qty: number; unit: number; tax_bp: number }
 export interface Rate { num: number; den: number; source: string }
-export interface Invoice {
+export interface Invoice { /** The price before LynkSaver, on a subscription's invoice. */ list?: number;
   id: string; no: string | null; kind: "invoice" | "credit_note"; customer: string; currency: string; rate: Rate | null;
   source: IvSource; ref: string; lines: IvLine[]; net: number; tax: number; total: number; base: { net: number; tax: number; total: number };
   state: string; issued: string | null; due: string | null; term: string; preparedBy: string; approvedBy: string | null;
@@ -231,6 +231,15 @@ export class LiveInvoices {
   private settle(i: Invoice, how: "pay" | "credit" | "write_off"): void {
     if (this.open(i) > 0) { if (how === "pay" && i.state !== "overdue" && i.state !== "disputed") i.state = "part_paid"; return; }
     i.state = how === "write_off" ? "written_off" : how === "credit" && i.paid === 0 ? "credited" : "paid";
+    if (i.state === "paid" && how === "pay") this.paidUp(i);
+  }
+  /** Told when an invoice is paid in full: the order it came from (ts/src/saleslive.ts paidUp), or LynkSaver on a subscription. */
+  onPaid: ((no: string, cash: boolean) => void) | null = null;
+  private paidUp(i: Invoice): void {
+    const ways = this.receipts.filter((r) => r.alloc.some((a) => a.inv === i.no)), cash = ways.length > 0 && ways.every((r) => r.way === "cash"); this.onPaid?.(i.no!, cash);
+    const s = i.source === "subscription" ? this.subs.find((x) => i.ref.startsWith(`${x.id}@`)) : undefined, from = i.ref.split("@")[1] ?? ""; if (!s || !this.saver?.tell) return;
+    const rest = this.subs.filter((x) => x !== s && x.customer === s.customer).flatMap((x) => this.invoices.filter((y) => y.ref.startsWith(`${x.id}@`) && y.ref.split("@")[1]!.slice(0, 7) === from.slice(0, 7) && y.state === "paid").map((y) => y.no!));
+    this.saver.tell({ what: "paid", ref: i.no!, rest, things: [{ id: s.id, price: i.list ?? i.net }], pays: i.net, saver: i.net < (i.list ?? i.net), day: this.today(), cash });
   }
 
   // ---- getting paid ------------------------------------------------------------------------------------------------------------
@@ -402,6 +411,7 @@ export class LiveInvoices {
       while (s.next <= day && (!s.ends || s.next < s.ends)) {
         const c = this.customer(s.customer)!, p = this.subPrice(s, s.next), r = this.draft({ customer: c.id, lines: [{ text: `${s.text} ${s.next}${p.net < s.price ? ` · LynkSaver ${p.count} (${p.percent}%)` : ""}`, qty: 1000, unit: p.net, tax_bp: s.tax_bp }], source: "subscription", ref: `${s.id}@${s.next}`, ...(rate ? { rate } : {}) }, by);
         if (!r.ok) break;
+        this.inv(r.id!)!.list = s.price;
         const iss = this.issue(r.id!, by);
         s.net = p.net; s.billed.push(s.next); out.push(iss.id ?? ""); s.next = ivNextMonth(s.next);
       }

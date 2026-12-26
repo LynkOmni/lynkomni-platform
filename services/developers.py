@@ -8,6 +8,7 @@ to every endpoint in order of its own number; stopping an app or taking back a p
 import datetime as dt, json, secrets, time, uuid
 from urllib.parse import parse_qs, parse_qsl, unquote, urlencode, urlsplit
 from core import developers as D
+from core import saver_own
 from core.secrethash import lookup_digest
 from services.billing import API_BUSINESS_DISCOUNT_BPS, API_OWN_ACCOUNT, API_PRICES
 from services.control import COMPANY
@@ -250,7 +251,9 @@ class Developers:
         use = {}
         for k, n, inc in s.db.execute("select kind,n,included from dv_units where owner=? and month=?", (person, month)).fetchall(): use[k] = use.get(k, 0) + (0 if inc is None else max(0, n - inc))
         if kind: use[kind] = use.get(kind, 0) + more
-        return sum(D.price_of(n, *UNITS[k], s._off(person)) for k, n in use.items())
+        off = s._off(person); full = {k: D.price_of(n, *UNITS[k], 0) for k, n in use.items()}
+        # LynkSaver on several of LynkOmni's own APIs (core/saver_own.py; closed until its price check): the bigger of it and the Business plan's discount counts, never both
+        plain = sum(D.price_of(n, *UNITS[k], off) for k, n in use.items()); return min(plain, saver_own.several("dev_apis", [{"id": k, "price": v, "deal": off} for k, v in full.items()])["pay"]) if saver_own.is_open("dev_apis") else plain
     def _off(s, person): return API_BUSINESS_DISCOUNT_BPS if s.p.billing.tier(person, "lynkdev") == "business" else 0
     def spend(s, business, kind, n, included=0, only_ask=False):
         """What the call now being answered uses of something with a price. Above the plan it is used only under the spending limit its payer set, and

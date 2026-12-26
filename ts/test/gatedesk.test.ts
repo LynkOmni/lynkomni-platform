@@ -76,7 +76,7 @@ test("a month is shared once, to the last cent, by two people, and money given b
 
 test("LynkSaver on several permits of one firm at one site", () => {
   // five areas at 100.00 with 5 = 5%: the first four cost 100.00 each; five together 475.00, so the fifth costs 75.00
-  const w = world(), A = "lynkgate.permits", V = new LiveSaver({ country: "", tier: "pro", practice: true, role: () => "owner", ceiling: 2500 }), D1 = "2026-11-01"; V.keep(D1, "o", stStart(A, "r1", "Fleet")); V.effect(D1, "o", "r1", []); assert.equal(V.switchOn(D1, "o", "r1", V.fullRate(A)), ""); w.h.saver = saverDoor(() => V, A);
+  const w = world(), A = "lynkgate.permits", V = new LiveSaver({ country: "", tier: "pro", practice: true, role: () => "owner", ceiling: 2500 }), D1 = "2026-11-01"; V.keep(D1, "o", stStart(A, "r1", "Fleet")); V.effect(D1, "o", "r1", []); assert.equal(V.switchOn(D1, "o", "r1", V.fullRate(A)), ""); const told: number[][] = []; w.h.saver = saverDoor(() => V, A, (f) => { told.push([f.rest.length, f.pays]); });
   const paid = [1, 2, 3, 4, 5].map((n) => { const a = must(w.h.addArea({ site: w.site, name: `${n}`, permits: 1, days: 30, price: 10_000 }, "olu")).id, p = must(w.h.ask(a, "Fleet Ltd", `LK ${n} F`)).id, x = w.h.permitPrice(p).price; if (n === 5) assert.equal(w.h.take(p, 10_000, "olu").why, "amount"); must(w.h.take(p, x, "olu")); return x; });
-  assert.deepEqual(paid, [10_000, 10_000, 10_000, 10_000, 7_500]);
+  assert.deepEqual(paid, [10_000, 10_000, 10_000, 10_000, 7_500]); assert.deepEqual(told.at(-1), [4, 7_500]); assert.equal(told.length, 5);
 });

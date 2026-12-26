@@ -109,31 +109,33 @@ class SaverTool:
         mine = s.sales.setdefault(m, {})
         if ref in mine: return
         r = s.rules.get(m, {}).get(x["rule"]) or {"id": x["rule"]}
-        mine[ref] = y = {"id": ref, "day": day, "area": area, "tier": s.tier(m, area), "rule": copy.deepcopy(r), "lines": [], "pay": x["price"], "saved": x["off"], "cut": x["share"], "rate": x["rate"], "cash": bool(cash), "alone": True, "row": x.get("row")}
+        mine[ref] = y = {"id": ref, "day": day, "area": area, "tier": s.tier(m, area), "rule": copy.deepcopy(r), "lines": [], "pay": x["price"], "saved": x["off"], "cut": x["share"], "rate": x["rate"], "cash": bool(cash)}
         s._share(m, y, y["cut"], day, now); s._emit(m, "SaverGiven", {"sale": ref, "rule": x["rule"], "area": area, "count": x["count"], "saved": x["off"], "share": x["share"], "taken_by": "bill" if cash else "partner"}, now)
 
-    # ---- things taken one after another (the parts of a visit, the courses of a month): each is paid on its own
-    def added(s, m, area, had, thing, day, branch=""):
-        """What one more thing costs beside what the buyer already has (had: the same rows), and what it adds to LynkOmni's share: the price and
-        the share of all together, less those of what they have. None when nothing is taken off."""
-        q = s.quote(m, area, [*had, thing], day, branch)
-        if not q or not q["rule"]: return None
-        tier, rule = s.tier(m, area), s.rules[m][q["rule"]]; before = R.price_with(rule, had, tier)[0] if had else None; price = q["pay"] - (before["pay"] if before else 0)
-        if price >= thing["price"]: return None
-        return {"price": price, "off": thing["price"] - price, "count": q["count"], "percent": (thing["price"] - price) * 100 // thing["price"], "rate": q["rate"], "rule": q["rule"], "row": copy.deepcopy(thing),
-                "share": max(0, q["cut"] - (R.cut_of(before, q["rate"], s.ceiling(m)) if before else 0))}
-
-    def back_of(s, m, ref, rest, now=None):
-        """One of them came back (rest: the refs that stay, all of them paid ones): LynkOmni keeps no more than its share of what stays."""
-        mine = s.sales.get(m, {}); x = mine.get(ref)
-        if not x or not x.get("alone") or x.get("gone"): return 0
-        stay = [mine[r] for r in rest if r in mine and not mine[r].get("gone")]; rows = [y["row"] for y in stay if y.get("row")]
-        want = R.cut_of(R.price_with(x["rule"], rows, x["tier"])[0], x["rate"], s.ceiling(m)) if rows else 0; back = max(0, x["cut"] + sum(y["cut"] for y in stay) - want); left = back
-        x["gone"] = True; day = s.day(m, time.time() if now is None else now)
-        for y in [x, *stay]:
+    # ---- what an engine says was really paid or came back (ts/src/saverdoor.ts SdFact): the parts of a visit, the courses of a month,
+    # the children of a family, the permits of a firm, the invoices of an order. Each is paid on its own and counted with those that stay.
+    def told(s, m, area, fact, now=None):
+        """Books LynkOmni's share of one paid thing beside the paid ones it belongs with (rest), or takes it back in step. The engine only says what
+        was paid; the share is worked out here, from the seller's own rule. The same fact twice changes nothing. Returns the change of the share."""
+        mine = s.sales.setdefault(m, {}); x = mine.get(fact["ref"]); rest = [mine[r] for r in fact["rest"] if r in mine and r != fact["ref"] and mine[r].get("rows")]
+        cut = lambda rule, rows, tier, rate: R.cut_of(R.price_with(rule, rows, tier)[0], rate, s.ceiling(m)) if rows else 0; had = [l for y in rest for l in y["rows"]]
+        if fact["what"] == "paid":
+            if x: return 0
+            things = copy.deepcopy(list(fact["things"])); q = s.quote(m, area, had + things, fact["day"])
+            if not q: return 0
+            on = q["rule"] or next(r["id"] for r in s.rules[m].values() if r["area"] == area and r["on"]); rule, tier = s.rules[m][on], s.tier(m, area); full = sum(l["price"] for l in things); off = max(0, full - fact["pays"]) if q["rule"] and fact["saver"] else 0
+            share = max(0, q["cut"] - cut(rule, had, tier, q["rate"])) if off else 0
+            mine[fact["ref"]] = y = {"id": fact["ref"], "day": fact["day"], "area": area, "tier": tier, "rule": copy.deepcopy(rule), "lines": [], "rows": things, "pay": fact["pays"], "saved": off, "cut": share, "rate": q["rate"], "cash": bool(fact["cash"])}
+            s._share(m, y, share, fact["day"], now)
+            if off: s._emit(m, "SaverGiven", {"sale": fact["ref"], "rule": on, "area": area, "count": q["count"], "saved": off, "share": share, "taken_by": "bill" if fact["cash"] else "partner"}, now)
+            return share
+        if not x or not x.get("rows"): return 0
+        x["rows"] = copy.deepcopy(list(fact["things"])); rows = x["rows"] + had; booked = x["cut"] + sum(y["cut"] for y in rest); left = back = max(0, booked - cut(x["rule"], rows, x["tier"], max(y["rate"] for y in [x, *rest])))
+        for y in [x, *rest]:
             n = min(left, y["cut"])
-            if n: s._share(m, y, -n, day, now); y["cut"] -= n; left -= n
-        x["saved"] = 0; s._emit(m, "SaverGivenBack", {"sale": ref, "rule": x["rule"]["id"], "refund": x["pay"], "share_back": back}, now); return back
+            if n: s._share(m, y, -n, fact["day"], now); y["cut"] -= n; left -= n
+        if not x["rows"]: x["saved"] = 0
+        s._emit(m, "SaverGivenBack", {"sale": x["id"], "rule": x["rule"]["id"], "refund": fact["pays"], "share_back": back}, now); return -back
 
     def price_of(s, m, sale, kept):
         """What the things that are kept cost by the rule of that day; nothing changes."""

@@ -121,11 +121,20 @@ export class LiveFees {
   }
   /** Goes to the oldest part due first, over all the family's learners. */
   private settle(p: SfPay): void { p.state = "confirmed"; p.put = []; this.spread(p.family); }
+  private told = new Set<string>();
+  /** A bill counts for LynkOmni's share once it is paid in full, beside the family's other paid bills of the same term. */
+  private tellSaver(family: string): void {
+    for (const b of this.saver?.tell ? this.bills.filter((x) => x.family === family && x.total > 0 && !this.told.has(x.id) && this.owed(x.id) <= 0) : []) {
+      const sv = b.lines.find((l) => l.name.startsWith("LynkSaver ")), ways = this.pays.filter((p) => p.state === "confirmed" && p.put.some((x) => x.bill === b.id)); this.told.add(b.id);
+      this.saver!.tell!({ what: "paid", ref: b.id, rest: this.bills.filter((x) => x !== b && x.family === family && x.term === b.term && this.told.has(x.id)).map((x) => x.id), things: [{ id: b.learner, price: b.full }], pays: b.full + (sv?.amount ?? 0), saver: !!sv, day: this.school.today(), cash: ways.every((p) => p.way === "cash") });
+    }
+  }
   private spread(family: string): void {
     for (const p of this.pays.filter((x) => x.family === family && x.state === "confirmed")) {
       let left = p.amount - p.put.reduce((a, x) => a + x.amount, 0);
       for (const d of left > 0 ? this.dues(family) : []) { if (!left) break; const a = Math.min(left, d.amount); p.put.push({ bill: d.bill, amount: a }); left -= a; }
     }
+    this.tellSaver(family);
   }
   /** Uses a family's credit on what it owes. */
   useCredit(family: string): void { this.spread(family); }

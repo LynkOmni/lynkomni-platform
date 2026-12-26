@@ -48,12 +48,11 @@ class Subs(unittest.TestCase):
         A = "lynkbooking.visit"
         with mock.patch.dict(saver_areas.REGISTER["law_checked"], {self.p.c.profile("m1")["country"]: [A]}):
             self.p.billing.set_plan("m1", "lynkbooking", "pro"); S = self.s; S.keep("m1", "ana", {**R.start(A, "v1", "Whole visit")}, T0); S.effect("m1", "ana", "v1", []); f = R.full_rate(A, S.tier("m1", A)); self.assertEqual(S.switch_on("m1", "ana", "v1", f, S.day("m1", T0), T0), "")
-            t = T0 + 40 * D; day, had, got = S.day("m1", t), [], []; self.assertEqual(f, 100)
-            for i in range(3):
-                x = S.added("m1", A, had, {"id": f"b{i}", "price": 10000}, day); got.append((x["price"], x["share"]) if x else (10000, 0)); had.append({"id": f"b{i}", "price": 10000})
-                S.paid_of_month("m1", f"b{i}", A, x or {"rule": "v1", "price": 10000, "off": 0, "share": 0, "rate": 100, "count": 1, "row": had[-1]}, day, True, t)
-            self.assertEqual(got, [(10000, 0), (9000, 95), (8000, 85)]); self.assertEqual(S.month("m1", day[:7])["bill"], 180)
-            self.assertEqual(S.back_of("m1", "b0", ["b1", "b2"], t), 85); self.assertEqual(S.back_of("m1", "b0", ["b1", "b2"], t), 0); self.assertEqual(S.back_of("m1", "b1", ["b2"], t), 95); self.assertEqual(S.month("m1", day[:7])["bill"], 0)
+            t = T0 + 40 * D; day, got, refs = S.day("m1", t), [], ["b0", "b1", "b2"]; self.assertEqual(f, 100)
+            fact = lambda what, i, rest, pays, things=None: {"what": what, "ref": f"b{i}", "rest": rest, "things": [{"id": f"b{i}", "price": 10000}] if things is None else things, "pays": pays, "saver": pays < 10000, "day": day, "cash": True}
+            for i, pays in enumerate((10000, 9000, 8000)): got.append(S.told("m1", A, fact("paid", i, refs[:i], pays), t))
+            self.assertEqual(got, [0, 95, 85]); self.assertEqual(S.told("m1", A, fact("paid", 2, refs[:2], 8000), t), 0); self.assertEqual(S.month("m1", day[:7]), {"sales": 3, "given": 3000, "partner": 0, "bill": 180})
+            self.assertEqual([S.told("m1", A, fact("back", i, refs[i + 1:], n, []), t) for i, n in enumerate((8000, 9000, 10000))], [-85, -95, 0]); self.assertEqual(S.month("m1", day[:7])["bill"], 0); self.assertEqual(S.told("m1", A, fact("back", 0, [], 1, []), t), 0)
 
 
 if __name__ == "__main__": unittest.main()

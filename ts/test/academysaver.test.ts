@@ -2,6 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { LiveCourseShop } from "../src/academyshop.js";
 import { LiveSaver, stStart } from "../src/savertool.js";
+import type { SdFact } from "../src/saverdoor.js";
 import { saverDoor } from "../src/saverdoor.js";
 
 const AREA = "lynkacademy.courses", D = "2027-02-01";
@@ -9,10 +10,10 @@ function shop(on = true) {
   const S = new LiveSaver({ country: "", tier: "pro", practice: true, role: () => "owner", ceiling: 2500 }), seen = new Map<string, number>();
   S.keep(D, "o", stStart(AREA, "r1", "Learn more")); S.effect(D, "o", "r1", []); if (on) assert.equal(S.switchOn(D, "o", "r1", S.fullRate(AREA)), "");                    // 2 = 10%, 3 = 15%
   const A = new LiveCourseShop({ open: () => ({ ok: true }), seen: (p, c) => seen.get(p + c) ?? 0, close: () => undefined });
-  A.saver = () => saverDoor(() => S, AREA);
+  const told: SdFact[] = []; const door = saverDoor(() => S, AREA, (f) => { told.push(f); }); A.saver = () => door;
   const offer = (seller: string, title: string, price: number): string => { const id = A.list(seller, { course: title, title, about: "About it", currency: "EUR", price, previews: 9, words: true, rights: true }).id!; A.offer(id)!.state = "on_sale"; return id; };
   const buy = (who: string, id: string, day = D, o = {}): string => { const r = A.buy(who, id, A.price(who, id, day, (o as { kind?: "seats" }).kind, (o as { places?: number }).places).amount, day, o); assert.ok(r.ok, r.why); A.answer(r.id!, true, "p", day); return r.id!; };
-  return { S, A, seen, offer, buy, amount: (id: string): number => A.order(id)!.amount };
+  return { S, A, told, seen, offer, buy, amount: (id: string): number => A.order(id)!.amount };
 }
 test("the second and the third course of a month cost less, and next month starts again", () => {
   // 100.00 each: one 100.00; two 180.00, so 80.00 more; three 255.00, so 75.00 more; in March 100.00 again
@@ -27,7 +28,8 @@ test("given back: what all cost less the price of what is kept, exact to the end
 });
 test("seats for staff count one each, and unopened ones go back", () => {
   // four seats at 50.00 with 15% off: 170.00; one opened, three back: 170.00 less 50.00 = 120.00
-  const x = shop(), id = x.buy("firm", x.offer("rosa", "Safety", 5_000), D, { kind: "seats", places: 4 }); assert.equal(x.amount(id), 17_000); assert.ok(x.A.giveSeat("firm", id, "p1", D).ok); assert.equal(x.A.back(id, D), 12_000);
+  const x = shop(), id = x.buy("firm", x.offer("rosa", "Safety", 5_000), D, { kind: "seats", places: 4 }); assert.equal(x.amount(id), 17_000); assert.ok(x.A.giveSeat("firm", id, "p1", D).ok); assert.equal(x.A.back(id, D), 12_000); x.A.askBack("firm", id, D);
+  assert.deepEqual(x.told.map((f) => [f.what, f.things.length, f.pays]), [["paid", 4, 17_000], ["back", 1, 12_000]]);
 });
 test("no rule, a gift, and an old total", () => {
   const x = shop(false), a = x.offer("rosa", "Bread", 10_000), b = x.offer("rosa", "Cakes", 10_000); x.buy("ben", a); assert.equal(x.A.price("ben", b, D).amount, 10_000);

@@ -333,6 +333,16 @@ export class LiveBooking {
   /** Only the provider's own answer, written by the cloud, counts as paid; the same answer twice changes nothing. A payment that comes
    *  after the hold ended keeps the place if it is still free, otherwise all of it is owed back. */
   paid(id: string, amount: number, ref: string): BkRes & { code?: string; owed_back?: number } {
+    const b = this.get(id), whole = !!b && this.isPaid(b), r = this.payIn(id, amount, ref); if (b && !whole && r.ok && this.isPaid(b)) this.tellSaver("paid", b, b.quote.total, b.paid.every((p) => p.ref.startsWith("cash")));
+    return r;
+  }
+  /** Paid in full and still standing: only then a part counts for LynkOmni's share. */
+  private isPaid(b: Bk): boolean { return ["confirmed", "checked_in", "asked"].includes(b.state) && !b.pass && this.paidIn(b) >= b.quote.total; }
+  private tellSaver(what: "paid" | "back", b: Bk, pays: number, cash = false): void {
+    const s = this.service(b.service)!; if (!this.saver?.tell || !b.quote.list) return;
+    this.saver.tell({ what, ref: b.id, rest: this.visit(s, b.customer, b.from, b.to, b.quote.currency, b.id).filter((x) => this.isPaid(x)).map((x) => x.id), things: what === "paid" ? [{ id: b.id, price: b.quote.list }] : [], pays, saver: !!b.quote.saver, day: bkDate(this.now(), this.zone(s)), cash });
+  }
+  private payIn(id: string, amount: number, ref: string): BkRes & { code?: string; owed_back?: number } {
     const b = this.get(id);
     if (!b) return bkRefuse("no_booking");
     if (b.paid.some((p) => p.ref === ref)) return { ok: true, id };
@@ -371,7 +381,7 @@ export class LiveBooking {
     if (!this.may(by, "desk")) return bkRefuse("not_allowed");
     if (!b || b.state !== "asked") return bkRefuse("no_booking");
     if (yes) { this.set(b, "confirmed", by); return { ok: true, id, code: this.ticket(b) }; }
-    this.set(b, "cancelled", by); this.owe(b, this.paidIn(b)); this.freed(); return { ok: true, id };
+    const told = this.isPaid(b); this.set(b, "cancelled", by); this.owe(b, this.paidIn(b)); if (told) this.tellSaver("back", b, b.owed_back); this.freed(); return { ok: true, id };
   }
 
   // ---- changing and cancelling
@@ -384,9 +394,9 @@ export class LiveBooking {
     if (b.state === "held") { this.set(b, "released", who); this.freed(); return { ok: true, fee: 0, owed_back: b.owed_back }; }
     if (b.state !== "confirmed" && b.state !== "asked") return bkRefuse("state");
     if (by === "customer" && b.from <= this.now()) return bkRefuse("past");
-    const free = by === "business" || b.state === "asked", kept = free ? 0 : this.keptNow(b), fee = free ? 0 : this.feeNow(b);
+    const told = this.isPaid(b), free = by === "business" || b.state === "asked", kept = free ? 0 : this.keptNow(b), fee = free ? 0 : this.feeNow(b);
     this.set(b, "cancelled", who); b.fee = Math.min(fee, b.quote.total);
-    this.owe(b, this.paidIn(b) - this.givenBack(b) - kept);
+    this.owe(b, this.paidIn(b) - this.givenBack(b) - kept); if (told && b.owed_back) this.tellSaver("back", b, b.owed_back);
     this.freed();
     return { ok: true, fee: b.fee, owed_back: b.owed_back };
   }
