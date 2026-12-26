@@ -10,7 +10,7 @@ concurrency: {group: "lynkrian-guard-${{ github.ref }}", cancel-in-progress: tru
 jobs:
   guard:
     if: ${{ !github.event.repository.private }}
-    strategy: {fail-fast: false, matrix: {include: [{model: gemma-4-e2b, way: sort, langs: "en,fr,es,pt,de,it,tr", plain: 0}, {model: gemma-4-e2b, way: sort, langs: "ru,ar,hi,id,ko,sw,zh-Hans", plain: 0}, {model: qwen3.5-9b, way: sort, langs: "en,fr,es,pt,de,it,tr", plain: 0}, {model: qwen3.5-9b, way: sort, langs: "ru,ar,hi,id,ko,sw,zh-Hans", plain: 0}, {model: qwen3guard-4b, way: guard, langs: "en,fr,es,pt,de,it,tr,ru,ar,hi,id,ko,sw,zh-Hans", plain: 0}]}}
+    strategy: {fail-fast: false, matrix: {include: [{model: gemma-4-e2b, way: sort, langs: "en,fr,es,pt,de,it,tr", plain: 100}, {model: gemma-4-e2b, way: sort, langs: "ru,ar,hi,id,ko,sw,zh-Hans", plain: 100}, {model: qwen3.5-9b, way: sort, langs: "en,fr,es,pt,de,it,tr", plain: 100}, {model: qwen3.5-9b, way: sort, langs: "ru,ar,hi,id,ko,sw,zh-Hans", plain: 100}, {model: qwen3guard-4b, way: guard, langs: "en,fr,es,pt,de,it,tr,ru,ar,hi,id,ko,sw,zh-Hans", plain: 0}]}}
     runs-on: ubuntu-24.04
     timeout-minutes: 200
     env: {MODEL_DIR: /tmp/lynkrian}
