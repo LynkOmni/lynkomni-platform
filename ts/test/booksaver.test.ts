@@ -2,13 +2,13 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { LiveBooking, bkAt } from "../src/booklive.js";
 import { LiveSaver, stStart } from "../src/savertool.js";
-import type { StRule } from "../src/savertool.js";
+import { saverDoor } from "../src/saverdoor.js";
 
 const AREA = "lynkbooking.visit", Z = "Africa/Kigali", at = (d: string, h: number): number => bkAt(d, h * 60, Z), D = "2027-03-01";
 function place(on = true) {
   let n = 0; const B = new LiveBooking([{ id: "o", role: "owner" }], () => at(D, 6), { code: () => `C${++n}`, digest: (c) => `#${c}` });
   const S = new LiveSaver({ country: "", tier: "pro", practice: true, role: () => "owner", ceiling: 2500 }); S.keep(D, "o", stStart(AREA, "r1", "Whole visit")); S.effect(D, "o", "r1", []); if (on) assert.equal(S.switchOn(D, "o", "r1", S.fullRate(AREA)), "");      // 2 = 5%, 3 = 10%
-  B.saver = { today: (_p, day, things) => { const q = S.quote(day, "", things); return q.rule ? q : null; }, under: (r, things) => S.under(r as StRule, things) };
+  B.saver = saverDoor(() => S, AREA);
   const pl = B.addPlace("Lake House", Z, "o").id!, room = (name: string): string => B.addUnit({ place: pl, name, kind: "person", hours: [0, 1, 2, 3, 4, 5, 6].map(() => [[480, 1200]]), by: "o" }).id!;
   const svc = (name: string, price: number, more = {}): string => { const r = B.addService({ place: pl, name, way: "time", kind: "appointment", price, currency: "EUR", needs: [[room(name)]], by: "o", ...more }); assert.ok(r.ok, r.why); return r.id!; };
   const book = (s: string, day: string, h: number, who = "ama", code?: string): string => { const x = B.hold(s, { start: at(day, h), guests: 1, ...(code ? { code } : {}) }, { customer: who, source: "own_link" }); assert.ok(x.ok, x.why); const y = B.paid(x.id!, x.quote!.total, `p-${x.id}`); assert.ok(y.ok, y.why); return x.id!; };

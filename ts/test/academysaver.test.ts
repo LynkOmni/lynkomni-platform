@@ -2,14 +2,14 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { LiveCourseShop } from "../src/academyshop.js";
 import { LiveSaver, stStart } from "../src/savertool.js";
-import type { StRule } from "../src/savertool.js";
+import { saverDoor } from "../src/saverdoor.js";
 
 const AREA = "lynkacademy.courses", D = "2027-02-01";
 function shop(on = true) {
   const S = new LiveSaver({ country: "", tier: "pro", practice: true, role: () => "owner", ceiling: 2500 }), seen = new Map<string, number>();
   S.keep(D, "o", stStart(AREA, "r1", "Learn more")); S.effect(D, "o", "r1", []); if (on) assert.equal(S.switchOn(D, "o", "r1", S.fullRate(AREA)), "");                    // 2 = 10%, 3 = 15%
   const A = new LiveCourseShop({ open: () => ({ ok: true }), seen: (p, c) => seen.get(p + c) ?? 0, close: () => undefined });
-  A.saver = { today: (_s, day, things) => { const q = S.quote(day, "", things); return q.rule ? q : null; }, under: (r, things) => S.under(r as StRule, things) };
+  A.saver = () => saverDoor(() => S, AREA);
   const offer = (seller: string, title: string, price: number): string => { const id = A.list(seller, { course: title, title, about: "About it", currency: "EUR", price, previews: 9, words: true, rights: true }).id!; A.offer(id)!.state = "on_sale"; return id; };
   const buy = (who: string, id: string, day = D, o = {}): string => { const r = A.buy(who, id, A.price(who, id, day, (o as { kind?: "seats" }).kind, (o as { places?: number }).places).amount, day, o); assert.ok(r.ok, r.why); A.answer(r.id!, true, "p", day); return r.id!; };
   return { S, A, seen, offer, buy, amount: (id: string): number => A.order(id)!.amount };

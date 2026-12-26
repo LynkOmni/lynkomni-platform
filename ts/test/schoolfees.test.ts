@@ -3,6 +3,8 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { LiveSchool } from "../src/schoollive.js";
 import { LiveAdmissions } from "../src/schooladmit.js";
+import { saverDoor } from "../src/saverdoor.js";
+import { LiveSaver, stStart } from "../src/savertool.js";
 import { LiveFees, sfSplit } from "../src/schoolfees.js";
 
 const make = () => {
@@ -83,4 +85,16 @@ test("late money is shown and never stops a learner", () => {
   assert.ok(s.tick("ta", cls, c.day, l, "present").ok);
   const w = s.addWork("ta", { cls, subject: "Reading", term, title: "Test", max: 10, weight: 10_000 }).id!; s.mark("ta", w, l, 9);
   assert.ok(s.publish(s.draft("ta", l, term, "Reads well").id!, "head").ok); assert.equal(s.view("mum", l)!.cards.length, 1);
+});
+
+test("LynkSaver for the children of one family: the bigger discount counts, a sponsor's money still does", () => {
+  const { s, term, cls } = make(), f = new LiveFees(s, "KES"), S = new LiveSaver({ country: "", tier: "pro", practice: true, role: () => "owner", ceiling: 2500 }), A = "lynkschool.children", D = "2026-09-07";
+  S.keep(D, "o", stStart(A, "r1", "Brothers and sisters")); S.effect(D, "o", "r1", []); assert.equal(S.switchOn(D, "o", "r1", S.fullRate(A)), ""); f.saver = saverDoor(() => S, A);          // 2 = 5%, 3 = 10%
+  const kid = (n: string, home: string): string => { const l = s.enrol("off", { name: n, adult: false, cls }).id!; s.addGuardian("off", l, `${home}-mum`, home, "Mother"); return l; };
+  const a = kid("Ana", "h1"), b = kid("Bo", "h1"), c = kid("Cy", "h1"), d = kid("Di", "h2"), e = kid("Eve", "h2"); assert.ok(f.setPlan("bur", { cls, term, items: [{ name: "Tuition", amount: 60_000 }], due: "2026-09-30" }).ok);
+  const h = (l: string, kind: "sibling" | "sponsor", bp: number): void => { assert.ok(f.approveHelp(f.addHelp("bur", { learner: l, term, kind, from: "The school", bp }).id!, "head").ok); };
+  h(c, "sibling", 1000); h(c, "sponsor", 5000); h(e, "sibling", 2000); assert.ok(f.billClass("bur", cls, term).ok);
+  // h1: 600.00; two at 5% off 1,140.00, so 540.00; three at 10% off 1,620.00, so 480.00, less the sponsor's 300.00 = 180.00 (the 10% by hand, 60.00, is smaller). h2: 600.00; the 20% by hand, 120.00, is more than LynkSaver's 60.00
+  assert.deepEqual([a, b, c, d, e].map((l) => f.bills.find((x) => x.learner === l)!.total), [60_000, 54_000, 18_000, 60_000, 48_000]);
+  assert.deepEqual(f.bills.find((x) => x.learner === c)!.lines.map((x) => x.name), ["Tuition", "LynkSaver 3", "sponsor"]);
 });

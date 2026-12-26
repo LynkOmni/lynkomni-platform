@@ -14,6 +14,7 @@
  *  - Getting paid: reminders (before, friendly, firm, final) only on a channel the customer agreed to, paused by a promise to pay
  *    or a dispute; payment plans; ageing; statements of account; the collection queue; every message kept in the history.
  *  Public ids are LOINV- (invoices and credit notes) and LORCP- (receipts) from the identifier registry. */
+import type { SaverDoor } from "./saverdoor.js";
 import { INVOICES } from "./invoices.generated.js";
 import { ageing, applyPayment, dueDate, instalments, invMove, needsApproval, prorate, reminderDue, stages, totals, usage, toBase } from "./invoices.js";
 import type { Band, InvoicesRegister, OpenInv } from "./invoices.js";
@@ -70,9 +71,9 @@ export class LiveInvoices {
   /** LynkAcc's revenue engine as a door (ts/src/revlive.ts): an invoice with source "contract" and its contract id as ref credits
    *  the contract asset first and the contract liability for the rest, never revenue (catalog/revenue.v1.json accounts). */
   contracts: { billingLines(id: string, net: number): [string, number][] | string; billed(id: string, no: string, day: string, net: number): void } | null = null;
-  /** The seller's own LynkSaver rule on one client's subscriptions, as a door (ts/src/savertool.ts, area lynkinv.contracts): what each
+  /** The seller's own LynkSaver rule on one client's subscriptions, as a door (ts/src/saverdoor.ts, area lynkinv.contracts): what each
    *  costs beside all the client has now, or null when no rule is on. */
-  saver: ((day: string, things: readonly { id: string; price: number }[]) => { lines: readonly number[]; saved: number; count: number; percent: number } | null) | null = null;
+  saver: SaverDoor | null = null;
   constructor(public people: readonly IvPerson[], public today: () => string) {}
   private role = (who: string): string => this.people.find((p) => p.id === who)?.role ?? "";
   private pid(code: "INV" | "RCP"): string {
@@ -391,7 +392,7 @@ export class LiveInvoices {
   /** What a subscription costs for the period that starts on this day: its price, or less when the client has several (SAVER everywhere). An
    *  ended or paused one is not counted, so what is left goes back up at the next period. */
   subPrice(s: Subscription, day = this.today()): { net: number; count: number; percent: number } {
-    const all = this.subs.filter((x) => x.customer === s.customer && x.start <= day && (x.id === s.id || (x.state === "active" && (!x.ends || day < x.ends)))), q = this.saver?.(day, all.map((x) => ({ id: x.id, price: x.price }))) ?? null;
+    const all = this.subs.filter((x) => x.customer === s.customer && x.start <= day && (x.id === s.id || (x.state === "active" && (!x.ends || day < x.ends)))), q = this.saver?.today(day, all.map((x) => ({ id: x.id, price: x.price }))) ?? null;
     return q && q.saved > 0 ? { net: q.lines[all.indexOf(s)]!, count: q.count, percent: q.percent } : { net: s.price, count: 0, percent: 0 };
   }
   /** Bills every active subscription whose period has started, once per period (running it twice changes nothing). */

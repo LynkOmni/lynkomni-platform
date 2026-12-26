@@ -3,6 +3,7 @@
  *  rule first; a payment or a refund counts only on the provider's answer, written by the cloud alone, and paid but not opened is
  *  owed back in full; seats, gifts and sponsored places open for one person each, once. Money is whole minor units; LynkOmni's
  *  share is the seller's Storefront plan's and goes back with a refund. The academy that opens the course is a door handed in. */
+import type { SaverDoor } from "./saverdoor.js";
 import { ACADEMY_RULES, ACADEMY_SHARE_BPS } from "./academy.generated.js";
 import { acPrint, acTidy } from "./academy.js";
 import type { AcRes } from "./academylive.js";
@@ -19,23 +20,21 @@ export interface AsOrder { id: string; offer: string; buyer: string; kind: "self
 export interface AsRating { offer: string; person: string; stars: number; words: string; day: string; shown: boolean }
 /** The academy: opens a course for a person, and how much of it they have seen, in ten-thousandths. */
 export interface AsDoor { open(person: string, course: string, day: string): AcRes; seen(person: string, course: string): number; close(person: string, course: string): void }
-export interface AsSaved { pay: number; saved: number; count: number; percent: number; rule: unknown }
-/** The seller's own LynkSaver rule as a door (ts/src/savertool.ts, area lynkacademy.courses): what these things cost together today, and by a rule kept earlier. */
-export interface AsSaver { today(seller: string, day: string, things: readonly { id: string; price: number }[]): AsSaved | null; under(rule: unknown, things: readonly { id: string; price: number }[]): number }
 const asNo = (why: string): AcRes => ({ ok: false, why });
 
 export class LiveCourseShop {
   offers: AsOffer[] = []; orders: AsOrder[] = []; ratings: AsRating[] = []; private n = 0;
   constructor(public door: AsDoor, public plan: keyof typeof ACADEMY_SHARE_BPS = "free", public capMinor: number | null = null) {}
-  saver: AsSaver | null = null;
+  /** Each seller's own LynkSaver rule on several courses, as a door (ts/src/saverdoor.ts, area lynkacademy.courses). */
+  saver: ((seller: string) => SaverDoor | null) | null = null;
   /** The courses and seats one buyer took from one seller in this month and still has. */
   private month(buyer: string, seller: string, currency: string, day: string): AsOrder[] { return this.orders.filter((x) => x.buyer === buyer && x.currency === currency && x.day.slice(0, 7) === day.slice(0, 7) && x.held > 0 && ["paid", "refund_due", "refunded"].includes(x.state) && (x.kind === "self" || x.kind === "seats") && this.offer(x.offer)!.seller === seller); }
   private things(of: readonly AsOrder[]): { id: string; price: number }[] { return of.flatMap((x) => Array.from({ length: x.held }, (_, i) => ({ id: `${x.id}:${i}`, price: x.each }))); }
   /** What these places cost now, counted with what the buyer already took this month: the price of all together less the price of what they have. */
   price(buyer: string, id: string, day: string, kind: AsOrder["kind"] = "self", places = 1): { amount: number; saved: number; count: number; percent: number; rule: unknown } {
-    const f = this.offer(id)!, list = f.price * places, plain = { amount: list, saved: 0, count: 0, percent: 0, rule: null }; if (!this.saver || !list || (kind !== "self" && kind !== "seats")) return plain;
-    const had = this.things(this.month(buyer, f.seller, f.currency, day)), all = this.saver.today(f.seller, day, [...had, ...Array.from({ length: places }, (_, i) => ({ id: `new:${i}`, price: f.price }))]); if (!all) return plain;
-    const amount = Math.min(list, all.pay - this.saver.under(all.rule, had)); return amount < list ? { amount, saved: list - amount, count: all.count, percent: Math.floor(((list - amount) * 100) / list), rule: all.rule } : plain;
+    const f = this.offer(id)!, list = f.price * places, plain = { amount: list, saved: 0, count: 0, percent: 0, rule: null }; const door = this.saver?.(f.seller); if (!door || !list || (kind !== "self" && kind !== "seats")) return plain;
+    const had = this.things(this.month(buyer, f.seller, f.currency, day)), all = door.today(day, [...had, ...Array.from({ length: places }, (_, i) => ({ id: `new:${i}`, price: f.price }))]); if (!all) return plain;
+    const amount = Math.min(list, all.pay - door.under(all.rule, had)); return amount < list ? { amount, saved: list - amount, count: all.count, percent: Math.floor(((list - amount) * 100) / list), rule: all.rule } : plain;
   }
   private id(p: string): string { this.n += 1; return `${p}-${this.n}`; }
   offer(id: string): AsOffer | undefined { return this.offers.find((o) => o.id === id); }
@@ -87,8 +86,8 @@ export class LiveCourseShop {
   back(id: string, day: string): number {
     const x = this.order(id); if (!x || x.state !== "paid") return 0; const o = this.offer(x.offer)!; if (dayNumber(day) - dayNumber(x.day) > o.refundDays) return 0;
     const each = x.amount / x.places, kept = x.opened.filter((p) => x.kind !== "self" || this.door.seen(p.person, o.course) > ASH.refund_most_bp).length; if (kept >= x.places) return 0;
-    const of = this.month(x.buyer, o.seller, x.currency, x.day), rule = of.filter((y) => y.rule).pop()?.rule; if (!this.saver || !rule || !of.includes(x)) return each * (x.places - kept);
-    const now = this.saver.under(rule, this.things(of)), after = this.saver.under(rule, this.things(of.map((y) => (y === x ? { ...y, held: kept } : y)))); return now - after;          // with LynkSaver: what all cost, less the price of what is kept; it may come from an earlier payment of the same month
+    const of = this.month(x.buyer, o.seller, x.currency, x.day), rule = of.filter((y) => y.rule).pop()?.rule; const door = this.saver?.(o.seller); if (!door || !rule || !of.includes(x)) return each * (x.places - kept);
+    const now = door.under(rule, this.things(of)), after = door.under(rule, this.things(of.map((y) => (y === x ? { ...y, held: kept } : y)))); return now - after;          // with LynkSaver: what all cost, less the price of what is kept; it may come from an earlier payment of the same month
   }
   askBack(buyer: string, id: string, day: string): AcRes { const x = this.order(id); if (!x || x.buyer !== buyer) return asNo("state"); const m = this.back(id, day); if (!m) return asNo("too_late"); const kept = x.kind === "self" ? 0 : x.opened.length; x.state = "refund_due"; x.why = String(m); x.held = kept; if (x.kind === "self") for (const p of x.opened) this.door.close(p.person, this.offer(x.offer)!.course); x.codes = x.codes.filter((c) => c.person); return { ok: true, id }; }
   /** The provider says the money went back. LynkOmni's share goes back with it, in the same proportion, never less. */

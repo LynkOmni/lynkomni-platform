@@ -1,6 +1,8 @@
 /** LynkSchool's fees (build section 9B; blueprint 69.5, 80.8; rules in catalog/school.v1.json fees), on LiveSchool: what each class pays,
  *  help with it, one statement for a family, parts, cash and links, and what is owed. Whole minor units only. LynkInv's invoices are a door
  *  handed in; used alone, the school keeps its own bills here. Nothing here ever stops a learner from anything. */
+import { sdAdded } from "./saverdoor.js";
+import type { SaverDoor } from "./saverdoor.js";
 import { SCHOOL } from "./school.generated.js";
 import { scDayOk } from "./schoollive.js";
 import type { LiveSchool, ScRes } from "./schoollive.js";
@@ -10,7 +12,7 @@ export type SfHelpKind = (typeof SFE.help_kinds)[number];
 export interface SfItem { name: string; amount: number }
 export interface SfPlan { cls: string; term: string; items: SfItem[]; due: string }
 export interface SfHelp { id: string; learner: string; term: string; kind: SfHelpKind; from: string; bp: number | null; amount: number | null; by: string; ok: string | null }
-export interface SfBill { id: string; learner: string; family: string; term: string; lines: { name: string; amount: number; help: string | null }[]; total: number; parts: { due: string; amount: number }[]; made: string; invoice: string | null }
+export interface SfBill { id: string; learner: string; family: string; term: string; lines: { name: string; amount: number; help: string | null }[]; total: number; parts: { due: string; amount: number }[]; made: string; invoice: string | null; full: number }
 export interface SfPay { id: string; family: string; amount: number; way: "cash" | "link"; state: "sent" | "confirmed" | "failed"; day: string; by: string; put: { bill: string; amount: number }[] }
 /** LynkInv, when the school uses it: makes the invoice and gives back its number. */
 export type SfInvoicer = (b: { bill: string; family: string; learner: string; lines: { name: string; amount: number }[]; total: number; currency: string }) => string | null;
@@ -23,6 +25,8 @@ export function sfSplit(total: number, n: number): number[] { const base = Math.
 export class LiveFees {
   plans: SfPlan[] = []; help: SfHelp[] = []; bills: SfBill[] = []; pays: SfPay[] = [];
   private n = 0;
+  /** The school's own LynkSaver rule for the children of one family, as a door (ts/src/saverdoor.ts, area lynkschool.children). */
+  saver: SaverDoor | null = null;
   constructor(public school: LiveSchool, public currency: string, public invoicer: SfInvoicer = () => null) {}
   /** Who pays for a learner: the household of their first guardian the school may write to, or a grown learner themself. */
   family(learner: string): string | null {
@@ -66,12 +70,16 @@ export class LiveFees {
       if (this.help.some((h) => h.learner === l.id && h.term === term && !h.ok)) { out.waiting.push(l.id); continue; }   // help still to be decided: billed after it
       const lines: SfBill["lines"] = p.items.map((i) => ({ name: i.name, amount: i.amount, help: null }));
       const full = p.items.reduce((a, i) => a + i.amount, 0); let left = full;
-      for (const h of this.help.filter((x) => x.learner === l.id && x.term === term)) {
-        const off = Math.min(left, h.amount ?? Math.floor((full * h.bp!) / 10_000));
+      const given = this.help.filter((x) => x.learner === l.id && x.term === term), worth = (h: SfHelp): number => h.amount ?? Math.floor((full * h.bp!) / 10_000);
+      // the children of one family billed for the same term count together; a sibling discount given by hand and LynkSaver never add up: the bigger one counts
+      const x = sdAdded(this.saver, this.school.today(), this.bills.filter((b) => b.family === family && b.term === term).map((b) => ({ id: b.learner, price: b.full })), full), won = !!x && x.off > given.filter((h) => h.kind === "sibling").reduce((a, h) => a + worth(h), 0);
+      if (won) { lines.push({ name: `LynkSaver ${x!.count}`, amount: -x!.off, help: null }); left -= x!.off; }
+      for (const h of given.filter((y) => !won || y.kind !== "sibling")) {
+        const off = Math.min(left, worth(h));
         if (off > 0) { lines.push({ name: h.kind, amount: -off, help: h.id }); left -= off; }
       }
       const id = `b${++this.n}`;
-      const b: SfBill = { id, learner: l.id, family, term, lines, total: left, parts: [{ due: p.due, amount: left }], made: this.school.today(), invoice: null };
+      const b: SfBill = { id, learner: l.id, family, term, lines, total: left, parts: [{ due: p.due, amount: left }], made: this.school.today(), invoice: null, full };
       if (left > 0) b.invoice = this.invoicer({ bill: id, family, learner: l.id, lines: lines.map(({ name, amount }) => ({ name, amount })), total: left, currency: this.currency });
       this.bills.push(b); out.made.push(id);
     }

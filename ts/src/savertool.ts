@@ -86,10 +86,11 @@ export class LiveSaver {
   under(r: StRule, lines: readonly StLine[]): number { return lines.length ? this.priceWith(r, lines).p.pay : 0; }
   given(id: string, day: string): { day: number; month: number } { const of = this.sales.filter((s) => s.rule?.id === id); return { day: stSum(of.filter((s) => s.day === day).map((s) => s.saved)), month: stSum(of.filter((s) => s.day.slice(0, 7) === day.slice(0, 7)).map((s) => s.saved)) }; }
   /** The basket's price: the best rule that may be used, never two together. Why the others were not used is always said. */
-  quote(day: string, branch: string, lines: readonly StLine[]): StQuote {
+  /** `area`: only the rules of that area, as every engine asks; without it, all of them (the sample basket). */
+  quote(day: string, branch: string, lines: readonly StLine[], area = ""): StQuote {
     const coin = this.o.coin ?? 1, own = svPrice(lines.map((l) => ({ id: l.id, price: l.price, deal: l.deal ?? 0, counts: false })), [], undefined, [], coin), why: StQuote["why"] = [];
     let best: { r: StKept; p: SvPrice; lines: number[] } | null = null, next: StQuote["next"] = null;
-    for (const r of this.rules) {
+    for (const r of this.rules.filter((x) => !area || x.area === area)) {
       const no = (reason: StReason): void => { why.push({ rule: r.id, reason }); };
       if (!r.on) { no("not_on"); continue; } if (!this.open(r.area)) { no("law"); continue; }
       if ((r.from && day < r.from) || (r.to && day > r.to)) { no("dates"); continue; } if (r.branches.length && !r.branches.includes(branch)) { no("branch"); continue; }

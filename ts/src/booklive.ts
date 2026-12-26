@@ -3,6 +3,8 @@
  *  bookings made without a network, on catalog/bookings.v1.json. It brings in no other service. Times are whole seconds (UTC) and a
  *  place keeps its own time zone, so a day with a clock change is worked out right. Money is whole minor units. Customers are only
  *  references, and a ticket's code is kept only as a digest. */
+import { sdAdded } from "./saverdoor.js";
+import type { SaverDoor } from "./saverdoor.js";
 import { BOOKINGS } from "./bookings.generated.js";
 
 const R = BOOKINGS, BK_DAY_S = 86400;
@@ -32,8 +34,6 @@ export interface BkAsk { start?: number; date?: string; nights?: number; minutes
 export interface BkQuote { lines: { what: "price" | "night" | "guest" | "code" | "offer" | "saver" | "tax"; n: number; each: number; amount: number; tag: string }[]; total: number; currency: string; deposit: number; late_fee: number; no_show_fee: number; rule: BkRule; free_until: number | null; start: number;
   /** The price before any offer, and the seller's LynkSaver rule of that day, when it lowered this price. */
   list?: number; saver?: { rule: unknown; count: number } }
-/** The seller's own LynkSaver rule as a door (ts/src/savertool.ts, area lynkbooking.visit): what the parts of one visit cost together, today or by a rule kept earlier. */
-export interface BkSaver { today(place: string, day: string, things: readonly { id: string; price: number }[]): { pay: number; count: number; rule: unknown } | null; under(rule: unknown, things: readonly { id: string; price: number }[]): number }
 export interface Bk {
   id: string; service: string; units: string[]; session: string | null; seats: string[]; from: number; to: number; guests: number; customer: string; source: BkSource; quote: BkQuote; state: BkState;
   until: number | null; made: number; digest: string | null; paid: { amount: number; ref: string; t: number }[]; back: { amount: number; ref: string; t: number }[]; owed_back: number; cash: boolean;
@@ -80,7 +80,8 @@ export class LiveBooking {
   offersOn: ((s: BkService, a: BkAsk, start: number) => { tag: string; bp: number } | null)[] = [];
   /** Taxes and set fees that belong in the first price shown, each with its own line (ts/src/hotellive.ts). `net` is the price of each night. */
   taxesOn: ((s: BkService, a: BkAsk, start: number, net: readonly { date: string; amount: number }[]) => { tag: string; n: number; each: number; amount: number }[])[] = [];
-  saver: BkSaver | null = null;
+  /** The seller's own LynkSaver rule on the parts of one visit, as a door (ts/src/saverdoor.ts, area lynkbooking.visit). */
+  saver: SaverDoor | null = null;
   constructor(public people: readonly { id: string; role: string }[], public now: () => number, private doors: BkDoors) {}
   /** What this customer already has of the same visit: at the same place, on the same days, or for classes in the same month. */
   private visit(s: BkService, customer: string, from: number, to: number, currency: string, but = ""): Bk[] {
@@ -248,8 +249,8 @@ export class LiveBooking {
     for (const f of this.offersOn) { const o = f(s, a, w[0]), off = o ? bkShare(total, o.bp) : 0; if (o && off) { lines.push({ what: "offer", n: 1, each: -off, amount: -off, tag: o.tag }); total -= off; } }
     if (a.code) { const bp = s.codes[a.code]; if (bp === undefined) return "code"; const off = bkShare(total, bp); lines.push({ what: "code", n: 1, each: -off, amount: -off, tag: a.code }); total -= off; }
     if (this.saver && list) {                                                    // the bigger discount counts, never both
-      const had = this.parts(this.visit(s, customer, w[0], w[1], s.currency, but)), q = this.saver.today(s.place, date, [...had, { id: "new", price: list }]), mine = q ? q.pay - this.saver.under(q.rule, had) : list;
-      if (q && mine < total) { lines.length = plain; lines.push({ what: "saver", n: q.count, each: 0, amount: mine - list, tag: "LynkSaver" }); total = mine; saver = { rule: q.rule, count: q.count }; }
+      const x = sdAdded(this.saver, date, this.parts(this.visit(s, customer, w[0], w[1], s.currency, but)), list, s.place);
+      if (x && x.price < total) { lines.length = plain; lines.push({ what: "saver", n: x.count, each: 0, amount: -x.off, tag: "LynkSaver" }); total = x.price; saver = { rule: x.rule, count: x.count }; }
     }
     if (this.taxesOn.length) {
       const nights = lines.filter((l) => l.what === "night"), cut = total, all = nights.reduce((n, l) => n + l.amount, 0); let left = cut;      // what is taken off is shared over the nights, the last takes what is over

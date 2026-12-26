@@ -47,6 +47,7 @@ import type { AskRow, DeskLook } from "../../../ts/src/tracklinks.js";
 import type { TowerLook } from "../../../ts/src/trackview.js";
 import { SHARED_PAGES, sampleShared, sharedPage, sharedAct, sharedInput, plansLimitsHtml } from "../../../ts/src/sharedview.js";
 import type { PlansPage, PpLook, PpProduct } from "../../../ts/src/planspage.js";
+import type { saverDoor } from "../../../ts/src/saverdoor.js";
 import type { SaverTool, SxLook } from "../../../ts/src/savertoolview.js";
 import type { SharedLook, SharedPage, ConsentLink } from "../../../ts/src/sharedview.js";
 import { LeaveGuard, ScreenTrail, wireBrowserBar } from "../../../ts/src/history.js";
@@ -346,7 +347,7 @@ function sxt(): SaverTool {
   const cur = C.pack().currency; if (SX_MADE?.currency === cur) return SX_MADE;
   const g: [string, string, number, number][] = [["rice", t("p_rice"), 1800, 1350], ["beans", t("p_beans"), 2000, 1500], ["oil", t("p_oil"), 3500, 2800], ["sugar", t("p_sugar"), 1900, 1450], ["soap", t("p_soap"), 800, 500], ["water", t("p_water"), 1000, 600]];
   SX_MADE = new (late<typeof SaverTool>("SaverTool"))(g.map(([id, name, price, cost]) => ({ id, name, price, cost })), ["lynkpos.sale", "lynkcheckout.basket", "market.basket", "lynkinv.contracts"], "pro", [["rice", "oil", "sugar"], ["soap"], ["rice", "beans", "oil", "sugar", "soap"], ["water", "soap"], ["beans", "oil", "water"], ["oil"]], cur).sample("2026-10-15", t("sx_name_hint"));
-  OV.inv.L.saver = (day, things) => { const q = SX_MADE!.E.quote(day, "", things); return q.rule ? q : null; };          // the same rules price a client's subscriptions in LynkInv
+  OV.inv.L.saver = late<typeof saverDoor>("saverDoor")(() => SX_MADE!.E, "lynkinv.contracts");          // the same rules price a client's subscriptions in LynkInv
   return SX_MADE;
 }
 const sxLook = (): SxLook => ({ t: (k, v) => t(k, v), money: (n) => C.money(n), locale: C.locale(), today: "2026-11-25", may: true, label: (f) => (f === "market" ? nameById(f)! : nameOf(f)), esc, per: 10 ** (new Intl.NumberFormat("en", { style: "currency", currency: C.pack().currency }).resolvedOptions().maximumFractionDigits ?? 2), btn: "primary", ghost: "secondary" });
