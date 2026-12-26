@@ -1358,6 +1358,58 @@
     "by_automation"
    ],
    "note": "LynkSchool: a guardian the school and a court allow was told that a learner was marked absent, or that the mark was put right. Never a name, a contact, a reason or that a limit exists."
+  },
+  "SchoolNoteOut": {
+   "written_by": "cloud",
+   "payload": [
+    "note",
+    "kind",
+    "learners"
+   ],
+   "note": "LynkSchool: an approved newsletter or notice, or a head's urgent message, is to go out for these learners (references only; never the words or a name). Triggers school-note-to-families."
+  },
+  "SchoolNoteTold": {
+   "written_by": "automation",
+   "payload": [
+    "what",
+    "note",
+    "kind",
+    "learner",
+    "channel",
+    "lang",
+    "held_until",
+    "by_automation"
+   ],
+   "note": "LynkSchool: one guardian the school and a court allow, or a grown learner, was sent a school message or reminded that a question waits for an answer. Never the words, a name, a contact or that a limit exists."
+  },
+  "RentDue": {
+   "written_by": "automation",
+   "payload": [
+    "lease",
+    "tenant",
+    "due",
+    "channel",
+    "lang",
+    "held_until",
+    "by_automation"
+   ],
+   "note": "LynkProperty: a tenant is reminded that rent is due soon (references only; never an amount, a name, a contact or an address). Paying is always the tenant's own step."
+  },
+  "HomeRepairTold": {
+   "written_by": "automation",
+   "payload": [
+    "job",
+    "place",
+    "to",
+    "kind",
+    "haste",
+    "photos",
+    "channel",
+    "lang",
+    "held_until",
+    "by_automation"
+   ],
+   "note": "LynkProperty: a tenant's report reached the owner or manager of that place (references and how many photos; never the tenant's words, name or address)."
   }
  }
 }

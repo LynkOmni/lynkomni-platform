@@ -2,18 +2,30 @@
  *  guardians, the attendance register, marks and report cards. Pages are drawn only here, from LynkSchool's engine
  *  (ts/src/schoollive.ts), which works on its own with no other LynkOmni product. A flag is something to look at, never a verdict, and a
  *  card is never held back because of money. Words live in web/office (prefix sch_). The host binds data-act and data-in (of:sch:...). */
+import type { PlaceBook } from "./placebook.js";
 import { SCHOOL } from "./school.generated.js";
 import { LiveSchool, scCommentParts } from "./schoollive.js";
-import type { ScHere, ScLimit, ScRes, ScStaff } from "./schoollive.js";
+import type { ScCard, ScHere, ScLimit, ScRes, ScStaff } from "./schoollive.js";
 import { SM_PAGES, SchoolMore } from "./schoolmore.js";
 import { SQ_PAGES, SchoolCareView } from "./schoolcareview.js";
+import type { LkInvoicer } from "./propertylinks.js";
+import { SB_PAGES, SchoolBankView } from "./schoolbankview.js";
+import { SL_PAGES, SchoolTeachView } from "./schoolteachview.js";
+import { SchoolRotaView } from "./schoolrotaview.js";
+import { SLF_PAGES, SchoolLifeView } from "./schoollifeview.js";
+import { SPV_PAGES, SchoolPathsView } from "./schoolpathsview.js";
+import { SBV_PAGES, SchoolBetterView } from "./schoolbetterview.js";
+import { SchoolPublicView } from "./schoolpublicview.js";
+import { SWV_PAGES, SchoolWideView } from "./schoolwideview.js";
+import { SF_PAGES, SchoolFamilyView } from "./schoolfamilyview.js";
+import { SchoolDayView } from "./schooldayview.js";
 import { noticeHtml } from "./errorbox.js";
 import { DataGrid } from "./datagrid.js";
 import type { GridCol } from "./datagrid.js";
 
 type Tf = (k: string, v?: Record<string, string | number>) => string;
-export interface ShCtx { t: Tf; icon: (id: string) => string; today: string; /** A share in basis points, written the reader's way. */ share: (bp: number) => string; /** Money in the books' own currency: written, and read back from what a person typed (null when it is not an amount). */ money: (minor: number) => string; minor: (text: string) => number | null; currency: () => string; /** Seconds the school's clock is ahead of UTC. */ offset: () => number }
-export const SCH_PAGES = ["sch_today", "sch_learners", "sch_register", "sch_marks", "sch_cards", ...SM_PAGES, ...SQ_PAGES] as const;
+export interface ShCtx { /** Where the business's own places are (MAP). */ places?: PlaceBook; /** The languages this page carries and a word in one of them, for a letter or a report card in two languages. */ langs?: () => { code: string; name: string; dir: "ltr" | "rtl" }[]; say?: (lang: string, k: string, v?: Record<string, string | number>) => string; t: Tf; icon: (id: string) => string; today: string; /** A share in basis points, written the reader's way. */ share: (bp: number) => string; /** Money in the books' own currency: written, and read back from what a person typed (null when it is not an amount). */ money: (minor: number) => string; minor: (text: string) => number | null; currency: () => string; /** Seconds the school's clock is ahead of UTC. */ offset: () => number; /** LynkInv, when the business uses it. */ invoicer?: () => LkInvoicer | null }
+export const SCH_PAGES = ["sch_today", "sch_learners", "sch_register", "sch_marks", "sch_cards", ...SM_PAGES, ...SB_PAGES, ...SL_PAGES, ...SF_PAGES, ...SLF_PAGES, ...SPV_PAGES, ...SBV_PAGES, ...SWV_PAGES, ...SQ_PAGES] as const;
 export const shEsc = (s: unknown): string => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 /** The sample's staff; a real school's own staff come from LynkHR or its own list. */
 const SH_STAFF: readonly ScStaff[] = [{ id: "ama", name: "Ama", role: "head" }, { id: "omar", name: "Omar", role: "office" }, { id: "tia", name: "Tia", role: "teacher" }, { id: "ben", name: "Ben", role: "teacher" },
@@ -29,7 +41,27 @@ export class SchoolView {
   more: SchoolMore;
   /** Care, the gate, the bus, meals, records and returns (ts/src/schoolcareview.ts). */
   care: SchoolCareView;
-  constructor(readonly c: ShCtx) { this.E = this.make(); this.more = new SchoolMore(this); this.care = new SchoolCareView(this); }
+  /** The question bank and quizzes (ts/src/schoolbankview.ts). */
+  bank: SchoolBankView;
+  /** Lessons, homework and learning plans (ts/src/schoolteachview.ts). */
+  lead: SchoolTeachView;
+  /** Messages, forms, student cards and achievements (ts/src/schoolfamilyview.ts). */
+  kin: SchoolFamilyView;
+  /** Small children, the boarding house and money paid ahead (ts/src/schoollifeview.ts). */
+  life: SchoolLifeView;
+  /** Skills, courses, reciting, therapy and lesson packs (ts/src/schoolpathsview.ts). */
+  paths: SchoolPathsView;
+  /** Grants, sponsors, the school's plan and the comparison (ts/src/schoolbetterview.ts). */
+  better: SchoolBetterView;
+  /** Shifts, houses, after school, letters and exam lists (ts/src/schoolwideview.ts). */
+  wide: SchoolWideView;
+  /** The public page and a group's missing teachers (ts/src/schoolpublicview.ts). */
+  pub: SchoolPublicView;
+  /** What needs somebody today, and plain questions (ts/src/schooldayview.ts). */
+  brief: SchoolDayView;
+  /** The supervision rota on the timetable page (ts/src/schoolrotaview.ts). */
+  rota: SchoolRotaView;
+  constructor(readonly c: ShCtx) { this.E = this.make(); this.more = new SchoolMore(this); this.care = new SchoolCareView(this); this.bank = new SchoolBankView(this); this.lead = new SchoolTeachView(this); this.kin = new SchoolFamilyView(this); this.life = new SchoolLifeView(this); this.paths = new SchoolPathsView(this); this.better = new SchoolBetterView(this); this.wide = new SchoolWideView(this); this.brief = new SchoolDayView(this); this.pub = new SchoolPublicView(this); this.rota = new SchoolRotaView(this); }
   private make(): LiveSchool { return new LiveSchool(SH_STAFF, () => this.c.today, () => Math.floor(Date.parse(`${this.c.today}T08:00:00Z`) / 1000) - this.c.offset() + ++this.n, () => { this.told++; }); }
   get S(): LiveSchool { return this.E; }
   reset(): void { this.note = null; this.open = ""; }
@@ -59,7 +91,7 @@ export class SchoolView {
     if (w === "own_work") return { text: this.t("acl_why_own"), how: this.t("fd_ask_manager") };
     if (w === "days" || w === "terms_overlap") return { text: this.t(w === "days" ? "cm_why_day" : "sch_why_terms") };
     if (w === "reason_missing") return { text: this.t("ct_why_reason") };
-    const more = this.more.why(w) ?? this.care.why(w); if (more) return { text: this.t(more) };
+    const more = this.more.why(w) ?? this.care.why(w) ?? this.bank.why(w) ?? this.lead.why(w) ?? this.kin.why(w) ?? this.rota.why(w) ?? this.life.why(w) ?? this.paths.why(w) ?? this.better.why(w) ?? this.wide.why(w); if (more) return { text: this.t(more) };
     return { text: this.t(w === "name" || w === "subject" ? "crl_why_name" : w === "marks_missing" || w === "comment_missing" ? `sch_why_${w}` : w === "paper_missing" ? "sch_why_paper" : w === "changed_since" ? "sch_why_changed" : w === "weights_over" || w === "weight" ? "sch_why_weights" : w === "points" || w === "max" ? "sch_why_points" : w === "class" ? "sch_why_class" : w === "no_school" ? "sch_closed" : "sd_why_state") };
   }
   said(r: ScRes, word = "acl_ok_kept", v?: Record<string, string | number>): boolean { this.note = r.ok ? { ok: true, text: this.t(word, v) } : { ok: false, ...this.why(r.why ?? "") }; return r.ok; }
@@ -71,17 +103,21 @@ export class SchoolView {
   draw(page: string): string {
     if (!this.E.classes.length && page !== "sch_learners") return `${this.top(page)}<div class="of-empty"><p>${shEsc(this.t("sd_none"))}</p><p class="note">${shEsc(this.t("sch_first"))}</p><div class="acl-acts">${this.btn("sample", "so_load_sample", "primary")}</div></div>`;
     if ((SM_PAGES as readonly string[]).includes(page)) return this.more.draw(page);
-    if ((SQ_PAGES as readonly string[]).includes(page)) return this.care.draw(page);
+    if ((SB_PAGES as readonly string[]).includes(page)) return this.bank.draw(page);
+    if ((SL_PAGES as readonly string[]).includes(page)) return this.lead.draw(page);
+    if ((SF_PAGES as readonly string[]).includes(page)) return this.kin.draw(page);
+    if ((SLF_PAGES as readonly string[]).includes(page)) return this.life.draw(page);
+    if ((SPV_PAGES as readonly string[]).includes(page)) return this.paths.draw(page);
+    if ((SBV_PAGES as readonly string[]).includes(page)) return this.better.draw(page);
+    if ((SWV_PAGES as readonly string[]).includes(page)) return this.wide.draw(page);
+    if ((SQ_PAGES as readonly string[]).includes(page)) return this.care.draw(page) + (page === "sch_health" ? this.paths.therapy() : "");
     return page === "sch_today" ? this.todayPage() : page === "sch_learners" ? this.learnersPage() : page === "sch_register" ? this.registerPage() : page === "sch_marks" ? this.marksPage() : page === "sch_cards" ? this.cardsPage() : "";
   }
   private todayPage(): string {
-    const E = this.E, d = this.c.today, on = E.isSchoolDay(d), term = this.termNow();
+    const E = this.E, d = this.c.today, on = E.isSchoolDay(d);
     const rows = E.classes.map((c) => { const roll = E.roll(c.id), left = E.open(c.id, d).length, s = E.session(c.id, d), k = (m: ScHere): number => roll.filter((l) => s?.ticks[l.id]?.at(-1)?.mark === m).length;
       return [`<strong>${shEsc(c.name)}</strong><br><span class="note">${shEsc(this.name(c.teacher))}</span>`, String(roll.length), String(k("present") + k("late")), String(k("absent")), String(left), left && on ? this.btn(`goto:${c.id}`, "of_page_sch_register", "link") : ""]; });
-    const flags = term ? E.toCheck(term.id) : [], look = flags.length ? this.table(["sch_learner", "of_credit_reason"], flags.map((x) => [`<strong>${shEsc(this.name(x.learner))}</strong><br><span class="note">${shEsc(E.cls(E.learner(x.learner)!.cls!)!.name)}</span>`, shEsc(x.why === "in_a_row" ? this.t("sch_in_a_row", { n: x.n }) : this.t("sch_here", { share: this.share(x.n) }))])) : `<p class="note">${shEsc(this.t("so_none"))}</p>`;
-    const waits = E.cards.filter((c) => c.state === "draft").length;
-    return `${this.top("sch_today")}${on ? "" : noticeHtml(this.t, { level: "info", text: this.t("sch_closed") })}${this.table(["sch_class", "of_page_sch_learners", "sch_present", "sch_absent", "sch_unmarked", "of_col_action"], rows, [1, 2, 3, 4])}
-      ${this.section(this.t("sch_often"), look)}${waits ? this.section(this.t("of_page_sch_cards"), `<p>${shEsc(this.t("sch_cards_wait", { n: waits }))}</p>`) : ""}`;
+    return `${this.top("sch_today")}${this.brief.alerts()}${on ? "" : noticeHtml(this.t, { level: "info", text: this.t("sch_closed") })}${this.table(["sch_class", "of_page_sch_learners", "sch_present", "sch_absent", "sch_unmarked", "of_col_action"], rows, [1, 2, 3, 4])}${this.brief.html()}`;
   }
 
   private lg = new DataGrid("sch", [], 0); private lgWhy: (string | null)[] = [];
@@ -140,20 +176,25 @@ export class SchoolView {
       ${this.section(this.t("sch_add_work"), `<div class="acl-form">${this.field("schWT", "wtitle", "crl_f_name", this.t("sch_work_eg"))}${this.field("schWM", "wmax", "sch_max", "40", "numeric")}${this.field("schWW", "wweight", "sch_weight", "30", "numeric")}</div><div class="acl-acts">${this.btn("work", "acl_save")}</div>`)}`;
   }
 
+  /** The published card once more, with its own words in a second language; subjects and the teacher's words stay as they were written. */
+  private second(c: ScCard): string {
+    const L = this.c.langs?.() ?? [], say = this.c.say; if (!L.length || !say) return ""; const pick = this.select("schKLang", "cardlang", "sch_j_lang2", [["", "–"], ...L.map((x) => [x.code, x.name] as [string, string])]), g = L.find((x) => x.code === this.f["cardlang"]);
+    return `<div class="acl-form">${pick}</div>${g ? `<div class="sch-card" lang="${g.code}" dir="${g.dir}"><strong><bdi>${shEsc(this.name(c.learner))}</bdi></strong><ul class="rows">${c.subjects.map((s) => `<li><span><bdi>${shEsc(s.subject)}</bdi></span><span>${shEsc(this.share(s.bp))}${s.band ? ` · ${shEsc(s.band)}` : ""}</span></li>`).join("")}</ul><p>${shEsc(say(g.code, "sch_here", { share: this.share(c.here_bp) }))}</p><p>${shEsc(say(g.code, "sch_comment"))}: <span dir="auto">${shEsc(c.comment)}</span></p></div>` : ""}`;
+  }
   private cardsPage(): string {
     const E = this.E, cls = this.cls(), term = this.termNow(); if (!term) return `${this.top("sch_cards")}<p class="note">${shEsc(this.t("sch_first"))}</p>`;
     const rows = E.roll(cls).map((l) => { const c = E.card(l.id, term.id); return [`<strong>${shEsc(l.name)}</strong>`, shEsc(c ? `${this.t(c.state === "draft" ? "of_state_draft" : "fw_state_published")} · ${this.t("gl_col_version")} ${c.version}` : this.t("fb_todo_missing")), this.btn(`card:${l.id}`, "sc_show")]; });
     const l = E.learner(this.open), c = l ? E.card(l.id, term.id) : undefined, live = l?.cls ? E.cls(l.cls)!.subjects.map((s) => E.subject(l.id, l.cls!, s.subject, term.id)) : [], h = l ? E.here(l.id, term.from, term.to) : null;
     const show = c?.state === "published" ? c.subjects : live, f0 = !!l && this.f["suggested"] === l.id;
     const one = l ? this.section(l.name, `${this.table(["sch_subject", "sch_term_mark"], show.map((s) => [shEsc(s.subject), `${shEsc(this.share(s.bp))}${s.band ? ` · ${shEsc(s.band)}` : ""}${s.missing.length ? `<br><span class="note">${shEsc(this.t("sch_missing", { list: s.missing.join(", ") }))}</span>` : ""}`]), [1])}
-      <p>${shEsc(this.t("sch_here", { share: this.share(c?.state === "published" ? c.here_bp : h?.bp ?? null) }))}</p>${c ? `<p><strong>${shEsc(this.t("sch_comment"))}:</strong> <span dir="auto">${shEsc(c.comment)}</span> · ${shEsc(this.name(c.by))}</p>` : ""}${c?.state === "published" ? `<p class="note">${shEsc(this.t("sch_approved_by", { name: this.name(c.approved_by ?? "") }))}</p>` : ""}
+      <p>${shEsc(this.t("sch_here", { share: this.share(c?.state === "published" ? c.here_bp : h?.bp ?? null) }))}</p>${c ? `<p><strong>${shEsc(this.t("sch_comment"))}:</strong> <span dir="auto">${shEsc(c.comment)}</span> · ${shEsc(this.name(c.by))}</p>` : ""}${c?.state === "published" ? `<p class="note">${shEsc(this.t("sch_approved_by", { name: this.name(c.approved_by ?? "") }))}</p>` : ""}${c?.state === "published" ? this.second(c) : ""}
       ${c?.state === "draft" ? `<div class="acl-acts">${this.btn(`publish:${c.id}`, "sd_publish", "primary")}</div>` : ""}<label class="of-field" for="schCom"><span>${shEsc(this.t("sch_comment"))}</span><textarea class="of-note" id="schCom" rows="4" data-draft data-in="of:sch:f:comment" placeholder="${shEsc(this.t("of_grid_eg", { x: this.t("sch_comment_eg") }))}">${shEsc(this.f["comment"] ?? "")}</textarea></label><div class="acl-form">${c?.state === "published" ? this.field("schCWhy", "why", "sch_change_why", this.t("sch_why_eg")) : ""}</div><div class="acl-acts">${this.btn(`draft:${l.id}`, "sch_draft")}${this.btn(`suggest:${l.id}`, "sch_suggest")}</div>${f0 ? `<p class="note">${shEsc(this.t("sch_suggest_note"))}</p>` : ""}`) : "";
     return `${this.top("sch_cards")}<div class="acl-form">${this.select("schKCls", "cls", "sch_class", this.classes())}</div><p class="note">${shEsc(`${term.name} · ${term.from} – ${term.to}`)}</p>${this.table(["sch_learner", "of_col_state", "of_col_action"], rows)}${one}`;
   }
 
   /** A labelled sample: two classes with a register, marks, a proposed mark, a court's limit and cards in every state. */
   sample(): void {
-    this.E = this.make(); this.told = 0; this.sampleOn = true; this.note = null; this.open = ""; this.f = {}; this.more = new SchoolMore(this); this.care = new SchoolCareView(this); const E = this.E, d = this.c.today, term = E.addTerm("ama", this.t("sch_term_1"), shAdd(d, -60), shAdd(d, 30)).id!, M = this.t("sch_maths"), R = this.t("sch_science");
+    this.E = this.make(); this.told = 0; this.sampleOn = true; this.note = null; this.open = ""; this.f = {}; this.more = new SchoolMore(this); this.care = new SchoolCareView(this); this.bank = new SchoolBankView(this); this.lead = new SchoolTeachView(this); this.kin = new SchoolFamilyView(this); this.life = new SchoolLifeView(this); this.paths = new SchoolPathsView(this); this.better = new SchoolBetterView(this); this.wide = new SchoolWideView(this); this.pub = new SchoolPublicView(this); this.rota = new SchoolRotaView(this); const E = this.E, d = this.c.today, term = E.addTerm("ama", this.t("sch_term_1"), shAdd(d, -60), shAdd(d, 30)).id!, M = this.t("sch_maths"), R = this.t("sch_science");
     const a = E.addClass("omar", "4A", "tia", [{ subject: M, teacher: "tia" }, { subject: R, teacher: "ben" }]).id!, b = E.addClass("omar", "4B", "ben", [{ subject: M, teacher: "tia" }, { subject: R, teacher: "ben" }]).id!;
     const kid = (n: string, cls: string, g: string): string => { const l = E.enrol("omar", { name: n, adult: false, cls, since: shAdd(d, -60) }).id!; E.addGuardian("omar", l, g, g, ""); return l; };
     const zoe = kid("Zoe", a, "Nadia"), kai = kid("Kai", a, "Peter"), lea = kid("Lea", a, "Rosa"), max = kid("Max", a, "Ivan"), ida = kid("Ida", b, "Mona"); kid("Tom", b, "Lucy");
@@ -164,12 +205,13 @@ export class SchoolView {
     const q = work(a, M, "tia", this.t("sch_quiz"), 30, 4000), x = work(a, M, "tia", this.t("sch_exam"), 50, 6000), s = work(a, R, "ben", this.t("sch_exam"), 40, 10_000);
     for (const [l, p] of [[zoe, [24, 41, 33]], [kai, [15, 22, 18]], [lea, [27, 46, 37]]] as const) { E.mark("tia", q, l, p[0]); E.mark("tia", x, l, p[1]); E.mark("ben", s, l, p[2]); }
     E.mark("tia", q, max, null, this.t("sch_why_eg")); E.propose("lynkacademy", x, max, 35); E.mark("ben", s, max, 29);
-    E.publish(E.draft("tia", zoe, term, this.t("sch_comment_eg")).id!, "ama"); E.draft("tia", lea, term, this.t("sch_comment_eg")); this.more.sample({ a, b, zoe, kai, lea, max, ida, term, M, R }); this.care.sample({ a, b, zoe, kai, lea, max, ida, term, M, R }); this.told = 0;
+    E.publish(E.draft("tia", zoe, term, this.t("sch_comment_eg")).id!, "ama"); E.draft("tia", lea, term, this.t("sch_comment_eg")); this.more.sample({ a, b, zoe, kai, lea, max, ida, term, M, R }); this.care.sample({ a, b, zoe, kai, lea, max, ida, term, M, R }); this.bank.sample({ b, ida, term, M }); this.lead.sample({ a, b, zoe, kai, lea, M, R }); this.kin.sample({ a, zoe, kai, lea }); this.rota.sample(); this.life.sample({ zoe, kai, lea }); this.paths.sample({ a, zoe, kai, lea, term, M }); this.better.sample({ zoe, kai }); this.wide.sample({ a, b, zoe, kai, lea }); this.pub.sample(); this.told = 0;
   }
   act(a: string): boolean {
     if (!a.startsWith("of:sch:")) return false;
+    const on = this.care.chart.act(a, this.who); if (on) { this.note = on.note; return true; }
     const rest = a.slice(7), [k = "", v = "", x = ""] = rest.split(":"), E = this.E, f = this.f, why = f["why"] ?? "";
-    if (this.more.act(rest) || this.care.act(rest)) return true;
+    if (this.more.act(rest) || this.care.act(rest) || this.bank.act(rest) || this.lead.act(rest) || this.kin.act(rest) || this.rota.act(rest) || this.life.act(rest) || this.paths.act(rest) || this.better.act(rest) || this.wide.act(rest) || this.pub.act(rest) || this.brief.act(rest)) return true;
     if (k === "grid") { const n = this.grid().act(rest.slice(5)); if (n > 0) this.note = { ok: true, text: this.t("of_grid_added", { n }) }; return true; }
     this.note = null;
     if (k === "sample") this.sample();
@@ -210,9 +252,10 @@ export class SchoolView {
   }
   input(key: string, value: string): boolean {
     if (!key.startsWith("of:sch:")) return false;
+    if (this.care.chart.input(key, value)) return false;
     const rest = key.slice(7);
     if (rest === "who") { this.who = value; this.note = null; this.care.shut(); }
-    else if (this.more.input(rest, value)) { /* a table of the other pages */ }
+    else if (this.bank.input(rest, value) || this.lead.input(rest, value) || this.more.input(rest, value)) { /* a table of the other pages */ }
     else if (rest.startsWith("grid:")) this.grid().input(rest.slice(5), value);
     else if (rest.startsWith("f:")) { this.f[rest.slice(2)] = value; if (rest === "f:hl" || rest === "f:yl") this.care.shut(); }
     return true;

@@ -66,6 +66,7 @@
         "gate-desk",
         "gate-sign",
         "school-staff-phone",
+        "property-care-phone",
         "booking-front-desk",
         "booking-ticket-checker",
         "booking-check-in-kiosk",
@@ -113,6 +114,7 @@
         "gate-desk",
         "gate-sign",
         "school-staff-phone",
+        "property-care-phone",
         "booking-front-desk",
         "booking-ticket-checker"
       ],

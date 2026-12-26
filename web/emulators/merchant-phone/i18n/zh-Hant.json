@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "9b1554c19f1217abd74cbcb5e889f7e118cc673fc81d104b843e4a345bda6198",
+ "source_sha256": "7b784f6c39df1af7f8defb82faa96922c4e892af51c1f8021357aa5e381bc572",
  "texts": {
   "account": "帳戶",
   "active": "使用中",
@@ -809,6 +809,7 @@
   "write_message": "撰寫訊息",
   "wrong_code": "驗證碼錯誤，請再試一次。",
   "your_data_yours": "你的資料屬於你，隨時可以匯出。",
-  "your_phone": "您的手機號碼"
+  "your_phone": "您的手機號碼",
+  "it_property": "房產"
  }
 }

@@ -228,6 +228,8 @@ class Platform(_Base):
         s.sending = LocationSending(s)                        # how records reach it when there is no network (blueprint section 49)
         from services.school import register as register_school_9b
         register_school_9b(s.flow, s)                         # LynkSchool: telling guardians of an absence, and draft comments (section 9B)
+        from services.property import register as register_property_9b
+        register_property_9b(s.flow, s)                       # LynkProperty: repair reports reach whoever looks after a place, and rent due soon (section 9B)
         from services.map_cloud import MapCloud, register as register_map_7b
         s.map_cloud = MapCloud(s)                             # LynkMap in the cloud and its automations (MAP, section 7B)
         register_map_7b(s.flow, s)
@@ -251,3 +253,7 @@ class Platform(_Base):
         """A mesh relay whose state is saved in this platform's database."""
         from services.improvements import MeshRelay
         return MeshRelay(ccbox, db=s.c.store.db, **kw)
+    def mesh_cloud(s, deliver=None, **kw):
+        """LynkMesh's cloud side: passes, keys and what other devices carry here (section 14)."""
+        from services.mesh import MeshCloud
+        return MeshCloud(s, deliver, **kw)

@@ -937,6 +937,14 @@
     {
      "file": "services/improvements.py",
      "token": "SANDBOX"
+    },
+    {
+     "file": "ts/src/meshsample.ts",
+     "token": "SandboxMeshKeys"
+    },
+    {
+     "file": "ts/src/meshsample.ts",
+     "token": "SandboxMeshCloud"
     }
    ],
    "when_off": {
@@ -2394,6 +2402,10 @@
     {
      "file": "services/six_partners.py",
      "token": "SandboxRentInsurance"
+    },
+    {
+     "file": "ts/src/propertylinks.ts",
+     "token": "LkSandboxInsurer"
     }
    ],
    "when_off": {
@@ -2429,6 +2441,10 @@
     {
      "file": "services/six_partners.py",
      "token": "SandboxPropertyListings"
+    },
+    {
+     "file": "ts/src/propertylinks.ts",
+     "token": "LkSandboxSites"
     }
    ],
    "when_off": {
@@ -3490,6 +3506,10 @@
     {
      "file": "ts/src/billsinlive.ts",
      "token": "SandboxDocReader"
+    },
+    {
+     "file": "ts/src/propertyread.ts",
+     "token": "LqSandboxReader"
     }
    ],
    "when_off": {
@@ -4806,6 +4826,15 @@
    "why_not_now": "Each store (npm, PyPI, RubyGems, Packagist, Maven Central, NuGet) needs an account in CruxOmni Group's name (owner action). The kits work today as files with their marks.",
    "placeholders": [],
    "done_when": "Each kit is published from the build by the store's own signed way, without a key kept in the repository, and the documentation shows the one command for each language."
+  },
+  {
+   "id": "mesh_keys",
+   "name": "LynkMesh's master key and signing key in secure hardware",
+   "blocks": [],
+   "status": "pending",
+   "why_not_now": "Needs the cloud key service of the production account (REMINDER 13) and the outside security review of sealing.",
+   "placeholders": [],
+   "done_when": "The master key and the signing key of services/mesh.py come from the key service, are rotated, and the review of passes, notices and sealing is closed."
   }
  ],
  "user_actions": [

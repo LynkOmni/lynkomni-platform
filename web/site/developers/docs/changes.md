@@ -244,6 +244,8 @@
 | ops:records.read |
 | ops:records.write |
 | pos:orders.read |
+| property:tracking.events |
+| property:tracking.read |
 | stock:holds.read |
 | support:articles.read |
 | support:articles.write |

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "9b1554c19f1217abd74cbcb5e889f7e118cc673fc81d104b843e4a345bda6198",
+ "source_sha256": "7b784f6c39df1af7f8defb82faa96922c4e892af51c1f8021357aa5e381bc572",
  "texts": {
   "account": "Àkọọ́lẹ̀",
   "active": "Ó ń ṣiṣẹ́",
@@ -12,11 +12,11 @@
   "add_product": "Ṣàfikún ọjà",
   "add_product_ways": "Ẹ yan bí ẹ ṣe fẹ́ ṣàfikún rẹ̀. Ẹ lè yí ohunkóhun padà lẹ́yìn náà.",
   "ads_ad_free": "Ètò yín tí ẹ ń sanwó fún kò fi ìpolówó hàn.",
-  "ads_block_age": "Má ṣe fi ìpolówó ọtí, ìfẹ́, oúnjẹ dídín, ohun mímu agbára tàbí ìtọ́jú ẹwà hàn láé",
+  "ads_block_age": "Ẹ má ṣe fi ìpolówó ọtí, ìfẹ́, oúnjẹ dídín, ohun mímu agbára tàbí ìtọ́jú ẹwà hàn láé",
   "ads_block_regulated": "Má ṣe fi ìpolówó owó-yáwó, ìdánilójú, crypto, ìdókòwò tàbí oògùn hàn láé",
   "ads_blocked_none": "Kò sí olùpolówó tí a dí.",
   "ads_earnings": "Owó ìpolówó oṣù yìí",
-  "ads_host_receipt": "Fi ìlà ìpolówó kan hàn ní òpin ìwé-ẹ̀rí, kí ẹ sì gba {pct}% nínú ohun tí ó mú wá",
+  "ads_host_receipt": "Ẹ fi ìlà ìpolówó kan hàn ní òpin ìwé-ẹ̀rí, kí ẹ sì gba {pct}% nínú ohun tí ó mú wá",
   "ads_off_country": "A kò fi ìpolówó hàn ní orílẹ̀-èdè yìí títí a ó fi ṣàyẹ̀wò òfin.",
   "agent_point_picture": "Kántà ṣọ́ọ̀bù pẹ̀lú owó bébà àti fóònù tó ń fi àmì ìfọwọ́sí hàn, tí ìlà oníkókó so pọ̀ mọ́ ilé alábàáṣiṣẹ́pọ̀",
   "all": "Gbogbo",
@@ -137,7 +137,7 @@
   "coming_soon": "Ó ń bọ̀ sí orílẹ̀-èdè yín láìpẹ́.",
   "commission_partner_pays": "Alábàáṣiṣẹ́pọ̀ oníwèé-àṣẹ ló ń san owó ìpín yín. LynkOmni kì í tọ́jú owó yín láéláé.",
   "complete": "Parí títà",
-  "confirm_send": "Fìdí rẹ̀ múlẹ̀ kí ẹ sì fi ránṣẹ́",
+  "confirm_send": "Ẹ fìdí rẹ̀ múlẹ̀ kí ẹ sì fi ránṣẹ́",
   "copied": "A ti dà á kọ",
   "cost": "Owó ìrà",
   "count_cash": "Ka owó",
@@ -224,7 +224,7 @@
   "invite_sent": "A ti fi ìpè ránṣẹ́",
   "invite_staff": "Pe òṣìṣẹ́",
   "invoice_created": "A ti ṣẹ̀dá ìwé owó",
-  "invoice_rules": "Ìwé owó tí a ti fi jáde kì í yí padà láéláé: lo ìwé ìdápadà. A ń san gbogbo ìwé owó nípasẹ̀ ìjápọ̀ ìsanwó.",
+  "invoice_rules": "Ìwé owó tí a ti fi jáde kì í yí padà láéláé: ẹ lo ìwé ìdápadà. A ń san gbogbo ìwé owó nípasẹ̀ ìjápọ̀ ìsanwó.",
   "it_academy": "Ilé-ẹ̀kọ́",
   "it_accountant_access": "Ààyè akọ̀wé owó",
   "it_ad_categories": "Ẹ̀ka ìpolówó",
@@ -704,7 +704,7 @@
   "supplier": "Olùpèsè",
   "suppliers": "Àwọn olùpèsè",
   "support_pinned": "LynkSupport máa ń wà lókè nígbà gbogbo. Ìrànlọ́wọ́ ń rí dátà yín kìkì pẹ̀lú àṣẹ onígbà díẹ̀ yín.",
-  "support_welcome": "Ẹ n lẹ́! Bi wá ní ohunkóhun nípa LynkOmni.",
+  "support_welcome": "Ẹ n lẹ́! Ẹ bi wá ní ohunkóhun nípa LynkOmni.",
   "sync": "Àmúṣíṣẹ́pọ̀",
   "ta_assign_staff": "Yàn án",
   "ta_photo": "Fọ́tò",
@@ -809,6 +809,7 @@
   "write_message": "Kọ ọ̀rọ̀",
   "wrong_code": "Kóòdù kò tọ̀nà. Ẹ gbìyànjú lẹ́ẹ̀kan sí i.",
   "your_data_yours": "Dátà yín jẹ́ tiyín. Ẹ gbé e jáde nígbàkigbà.",
-  "your_phone": "Nọ́mbà fóònù yín"
+  "your_phone": "Nọ́mbà fóònù yín",
+  "it_property": "Àwọn ohun ìní"
  }
 }

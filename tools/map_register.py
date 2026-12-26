@@ -36,6 +36,12 @@ def problems(r):
     for m in r["modes"]:
         if not any(v[m] for v in r["kinds"].values()):
             out.append(f"{m}: can go nowhere")
+    ids = [b["id"] for b in r["names"]["before"]]
+    if len(set(ids)) != len(ids):
+        out.append("names before: an identifier is used twice")
+    for b in r["names"]["before"]:
+        if not (b["names"] and b["day"][:4].isdigit() and {"split": len(b["now"]) > 1, "merged": len(b["now"]) == 1}.get(b["how"])):
+            out.append(f"{b['id']}: a place that ended needs its names, its day and what it became")
     ar = r["arrivals"]
     for k, v in ar["uses"].items():
         if not (v["near_m"] > v["door_m"] >= 25) or not v["shows"] or v["follow"] not in ar["follow"] or not v["done_by"]:

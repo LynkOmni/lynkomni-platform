@@ -16,7 +16,11 @@ import { DataGrid } from "./datagrid.js";
 import type { GridCol } from "./datagrid.js";
 
 type Tf = (k: string, v?: Record<string, string | number>) => string;
-export interface FbCtx { t: Tf; icon: (id: string) => string; today: string }
+import { PlaceBook } from "./placebook.js";
+import { mwTown } from "./mapworld.js";
+import { PlaceMap } from "./placemap.js";
+import type { PlShow } from "./placemap.js";
+export interface FbCtx { places?: PlaceBook; t: Tf; icon: (id: string) => string; today: string }
 export const FB_PAGES = ["fb_programme", "fb_surveys", "fb_results", "fb_drivers", "fb_topics", "fb_plans", "fb_loop", "crm_feedback"] as const;
 const FDV = FEEDBACK;
 const fbEsc = (s: unknown): string => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -31,6 +35,8 @@ const FB_TREE: [string, string | null, "global" | "region" | "country" | "branch
   ["g", null, "global", 1], ["r1", "g", "region", 1], ["r2", "g", "region", 2], ["c1", "r1", "country", 1], ["c2", "r1", "country", 2], ["c3", "r2", "country", 3],
   ["b1", "c1", "branch", 1], ["b2", "c1", "branch", 2], ["b3", "c2", "branch", 3], ["b4", "c3", "branch", 4],
 ];
+/** The sample's places, for the map of results. */
+const FB_AT: Record<string, [number, number]> = { r1: [25_000_000, 15_000_000], r2: [36_200_000, 138_250_000], c1: [46_600_000, 2_400_000], c2: [500_000, 37_900_000], c3: [36_200_000, 138_250_000], b1: [48_856_600, 2_352_200], b2: [45_764_000, 4_835_700], b3: [-1_286_400, 36_817_200], b4: [35_676_200, 139_650_300] };
 const FB_LANGS = ["en", "fr", "es", "pt", "de", "ar", "zh-Hans", "ja", "sw", "hi"];
 /** The current wave's answers: branch, score, reason, the customer's language, whether they may be contacted. */
 const FB_NOW: [string, number, FbReason | null, string, boolean][] = [
@@ -58,6 +64,9 @@ export class FbView {
   f: Record<string, string> = {};
   day: string;
   private E: LiveFeedback | null = null;
+  /** Results on the map (MAP): made with the page, so looking at the map never counts as another look at the results. */
+  private own: PlaceBook | null = null; private get book(): PlaceBook { return this.c.places ?? (this.own ??= new PlaceBook(undefined, mwTown)); }
+  private shown: PlShow | null = null; private map = new PlaceMap((k, v) => this.t(k, v), "of:fb", "fbMap", () => this.book, () => this.shown);
   constructor(private c: FbCtx) { this.day = c.today; }
   private t = (k: string, v?: Record<string, string | number>): string => this.c.t(k, v);
   get X(): LiveFeedback {
@@ -196,8 +205,11 @@ export class FbView {
     const parts = r.children.map((c) => [fbEsc(this.place(c.unit)), this.fig(r.metric, c)]);
     const langs = r.languages.map((l) => [fbEsc(l.lang), this.fig(r.metric, l)]);
     const reasons = r.reasons.map((x) => [fbEsc(this.t(`fb_reason_${x.reason}`)), fbEsc(String(x.n))]);
+    if (this.sampleOn) for (const [id, at] of Object.entries(FB_AT)) if (!this.book.get(this.place(id))) this.book.set(this.place(id), at, this.who);
+    this.shown = r.children.length ? { heat: r.children.flatMap((c) => (c.hidden || !c.n ? [] : [{ place: this.place(c.unit), n: c.n }])), title: "fbm_title", rule: "fbm_rule", marks: r.children.map((c) => { const v = c.hidden || !c.n ? "–" : this.num(r.metric, c.value!); return { key: c.unit, place: this.place(c.unit), text: v, name: `${this.place(c.unit)}: ${c.hidden ? this.t(`fb_hidden_${c.why}`) : c.n ? v : this.t("fb_no_answers")}` }; }),
+      card: (key) => { const c = r.children.find((x) => x.unit === key)!; return `<p><strong>${fbEsc(this.place(key))}</strong> · ${this.fig(r.metric, c)}</p>`; } } : null;
     return `${this.top("fb_results")}${pick}<section class="of-form"><h2>${fbEsc(this.place(unit))}</h2><p>${this.fig(r.metric, r)}</p>${split}<p class="note">${fbEsc(this.t("fb_change_title"))}: ${fbEsc(change)}</p></section>
-      ${parts.length ? this.section("fb_parts", this.table(["fb_col_place", "fb_col_result"], parts)) : ""}${langs.length ? this.section("fb_by_language", this.table(["fb_col_language", "fb_col_result"], langs)) : ""}
+      ${this.map.html()}${parts.length ? this.section("fb_parts", this.table(["fb_col_place", "fb_col_result"], parts)) : ""}${langs.length ? this.section("fb_by_language", this.table(["fb_col_language", "fb_col_result"], langs)) : ""}
       ${this.section("fb_reasons", reasons.length ? this.table(["fb_col_reason", "fb_col_answers"], reasons, [1]) : this.none())}${this.section("fb_comments", r.comments.length ? `<ul class="rows">${r.comments.map((c) => `<li>${fbEsc(c)}</li>`).join("")}</ul>` : this.none())}`;
   }
   private loopPage(page: string): string {
@@ -369,6 +381,7 @@ export class FbView {
     if (!a.startsWith("of:fb:")) return false;
     const parts = a.split(":"), k = parts[2] ?? "", v = parts[3] ?? "", X = this.X, f = this.f;
     if (!["grid", "tgrid", "agrid"].includes(k)) this.note = null;
+    const m = this.map.act(a, this.who); if (m) { this.note = m.note; return true; }
     if (k === "sample") this.loadSample();
     else if (k === "build") {
       const langs = (f["langs"] ?? "").split(/[\s,]+/).map((x) => x.trim()).filter(Boolean);
@@ -410,7 +423,7 @@ export class FbView {
     return true;
   }
   input(key: string, value: string): boolean {
-    if (!key.startsWith("of:fb:")) return false;
+    if (!key.startsWith("of:fb:") || this.map.input(key, value)) return false;
     const k = key.slice(6);
     if (k === "who") { this.who = value; this.note = null; return true; }
     if (k.startsWith("grid:")) { this.wr.input(k.slice(5), value); return false; }

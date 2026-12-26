@@ -19264,6 +19264,17 @@
    "siblings": []
   },
   {
+   "host": "app.lynkomni.com",
+   "path": "/property/care",
+   "trail": [
+    "/",
+    "/property",
+    "/property/care"
+   ],
+   "up": "/property",
+   "siblings": []
+  },
+  {
    "host": "account.lynkomni.com",
    "path": "/",
    "trail": [
@@ -22299,6 +22310,48 @@
    ]
   },
   {
+   "host": "account.lynkomni.com",
+   "path": "/home/rent",
+   "trail": [
+    "/",
+    "/home",
+    "/home/rent"
+   ],
+   "up": "/home",
+   "siblings": [
+    "/home/repairs",
+    "/home/property"
+   ]
+  },
+  {
+   "host": "account.lynkomni.com",
+   "path": "/home/repairs",
+   "trail": [
+    "/",
+    "/home",
+    "/home/repairs"
+   ],
+   "up": "/home",
+   "siblings": [
+    "/home/rent",
+    "/home/property"
+   ]
+  },
+  {
+   "host": "account.lynkomni.com",
+   "path": "/home/property",
+   "trail": [
+    "/",
+    "/home",
+    "/home/property"
+   ],
+   "up": "/home",
+   "siblings": [
+    "/home/rent",
+    "/home/repairs"
+   ]
+  },
+  {
    "host": "shop.lynkomni.com",
    "path": "/{username}",
    "trail": [
@@ -22332,7 +22385,9 @@
     "/{username}/check",
     "/{username}/chat",
     "/{username}/map",
-    "/{username}/booking"
+    "/{username}/booking",
+    "/{username}/homes",
+    "/{username}/school"
    ]
   },
   {
@@ -22411,7 +22466,9 @@
     "/{username}/check",
     "/{username}/chat",
     "/{username}/map",
-    "/{username}/booking"
+    "/{username}/booking",
+    "/{username}/homes",
+    "/{username}/school"
    ]
   },
   {
@@ -22429,7 +22486,9 @@
     "/{username}/check",
     "/{username}/chat",
     "/{username}/map",
-    "/{username}/booking"
+    "/{username}/booking",
+    "/{username}/homes",
+    "/{username}/school"
    ]
   },
   {
@@ -22488,7 +22547,9 @@
     "/{username}/check",
     "/{username}/chat",
     "/{username}/map",
-    "/{username}/booking"
+    "/{username}/booking",
+    "/{username}/homes",
+    "/{username}/school"
    ]
   },
   {
@@ -22516,7 +22577,9 @@
     "/{username}/betting",
     "/{username}/chat",
     "/{username}/map",
-    "/{username}/booking"
+    "/{username}/booking",
+    "/{username}/homes",
+    "/{username}/school"
    ]
   },
   {
@@ -22534,7 +22597,9 @@
     "/{username}/betting",
     "/{username}/check",
     "/{username}/map",
-    "/{username}/booking"
+    "/{username}/booking",
+    "/{username}/homes",
+    "/{username}/school"
    ]
   },
   {
@@ -22552,7 +22617,9 @@
     "/{username}/betting",
     "/{username}/check",
     "/{username}/chat",
-    "/{username}/booking"
+    "/{username}/booking",
+    "/{username}/homes",
+    "/{username}/school"
    ]
   },
   {
@@ -22570,7 +22637,49 @@
     "/{username}/betting",
     "/{username}/check",
     "/{username}/chat",
-    "/{username}/map"
+    "/{username}/map",
+    "/{username}/homes",
+    "/{username}/school"
+   ]
+  },
+  {
+   "host": "shop.lynkomni.com",
+   "path": "/{username}/homes",
+   "trail": [
+    "/{username}",
+    "/{username}/homes"
+   ],
+   "up": "/{username}",
+   "siblings": [
+    "/{username}/reviews",
+    "/{username}/queue",
+    "/{username}/scan-and-pay",
+    "/{username}/betting",
+    "/{username}/check",
+    "/{username}/chat",
+    "/{username}/map",
+    "/{username}/booking",
+    "/{username}/school"
+   ]
+  },
+  {
+   "host": "shop.lynkomni.com",
+   "path": "/{username}/school",
+   "trail": [
+    "/{username}",
+    "/{username}/school"
+   ],
+   "up": "/{username}",
+   "siblings": [
+    "/{username}/reviews",
+    "/{username}/queue",
+    "/{username}/scan-and-pay",
+    "/{username}/betting",
+    "/{username}/check",
+    "/{username}/chat",
+    "/{username}/map",
+    "/{username}/booking",
+    "/{username}/homes"
    ]
   },
   {
@@ -37511,6 +37620,139 @@
    "class": "A"
   },
   {
+   "action": "school_ask",
+   "ask": {
+    "role": "owner"
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "school_ask",
+   "ask": {
+    "role": "owner",
+    "confirmed": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "school_ask",
+   "ask": {
+    "role": "owner",
+    "fresh_check": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "school_ask",
+   "ask": {
+    "role": "owner",
+    "fresh_check": true,
+    "confirmed": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "school_ask",
+   "ask": {
+    "role": "nobody"
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "school_ask",
+   "ask": {
+    "role": "owner",
+    "done_today": 200
+   },
+   "run": false,
+   "needs": "confirm",
+   "class": "B"
+  },
+  {
+   "action": "school_ask",
+   "ask": {
+    "role": "owner",
+    "switched_off": [
+     "school_ask"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "school_ask",
+   "ask": {
+    "role": "owner",
+    "switched_off": [
+     "school"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "school_ask",
+   "ask": {
+    "role": "owner",
+    "country": "CM",
+    "switched_off": [
+     "country:CM"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "school_ask",
+   "ask": {
+    "role": "owner",
+    "country": "KE",
+    "switched_off": [
+     "country:CM"
+    ]
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "school_ask",
+   "ask": {
+    "role": "manager",
+    "ask_owner_first": [
+     "school_ask"
+    ]
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "school_ask",
+   "ask": {
+    "role": "owner",
+    "standing": [
+     "school_ask"
+    ]
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
    "action": "booking_find",
    "ask": {
     "role": "person"
@@ -52248,6 +52490,26 @@
    "action": "school_revision_plan",
    "ask": {
     "role": "person",
+    "confirmed": true,
+    "fresh_check": true
+   },
+   "run": true,
+   "needs": "none",
+   "offline": "device"
+  },
+  {
+   "action": "school_ask",
+   "ask": {
+    "role": "owner"
+   },
+   "run": true,
+   "needs": "none",
+   "offline": "device"
+  },
+  {
+   "action": "school_ask",
+   "ask": {
+    "role": "owner",
     "confirmed": true,
     "fresh_check": true
    },

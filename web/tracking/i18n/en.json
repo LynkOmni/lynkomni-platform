@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "03b9debedc7dcc3c814a3d74c5aff669cbf73257d778ac311b2c32ba8cc30119",
+ "source_sha256": "e6cfd3e1633e9491115f33bfd5a878c3454de875e8691c250ee8792764dd4584",
  "texts": {
   "th_all": "All",
   "th_answer": "Answer it",
@@ -311,6 +311,10 @@
   "trk_waiting_provider": "Waiting for the provider",
   "trk_why_clash": "Two endings disagree",
   "trk_why_stuck": "Stuck",
-  "trk_why_waiting_on_customer": "Waiting for the customer"
+  "trk_why_waiting_on_customer": "Waiting for the customer",
+  "trk_k_home_repair": "Repair at home",
+  "trk_repair_done": "Work done",
+  "trk_repair_given": "Given to someone",
+  "trk_repair_time_agreed": "Time agreed"
  }
 }

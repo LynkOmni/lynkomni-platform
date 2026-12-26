@@ -1590,6 +1590,21 @@
     "sch_fees",
     "sch_times",
     "sch_exams",
+    "sch_bank",
+    "sch_teach",
+    "sch_homework",
+    "sch_plans",
+    "sch_messages",
+    "sch_proud",
+    "sch_small",
+    "sch_house",
+    "sch_skills",
+    "sch_courses",
+    "sch_support",
+    "sch_better",
+    "sch_shifts",
+    "sch_after",
+    "sch_letters",
     "sch_health",
     "sch_gate",
     "sch_bus",
@@ -1598,6 +1613,26 @@
     "sch_returns"
    ],
    "path": "/school"
+  },
+  {
+   "id": "property",
+   "blueprint": "69.6 (SIX SERVICES UPDATE)",
+   "service_section": "9B",
+   "items": [
+    "prp_places",
+    "prp_leases",
+    "prp_rent",
+    "prp_deposits",
+    "prp_owners",
+    "prp_repairs",
+    "prp_upkeep",
+    "prp_apply",
+    "prp_costs",
+    "prp_group",
+    "prp_ahead",
+    "prp_all"
+   ],
+   "path": "/property"
   },
   {
    "id": "bookings",

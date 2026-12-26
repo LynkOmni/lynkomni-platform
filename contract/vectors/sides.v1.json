@@ -1471,6 +1471,10 @@
    "side": "internal"
   },
   {
+   "address": "/property/care",
+   "side": "internal"
+  },
+  {
    "address": "/",
    "side": "internal"
   },
@@ -3018,6 +3022,10 @@
   },
   {
    "path": "/school/staff",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/property/care",
    "kind": "workspace_only"
   }
  ],

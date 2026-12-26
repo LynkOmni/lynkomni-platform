@@ -4403,8 +4403,8 @@
      "id": "exams",
      "leader": "Assessment management",
      "lynkomni": "Exam timetable, seating with no clash, question bank and results that come back as proposed marks",
-     "built": false,
-     "build_in": "9B"
+     "built": true,
+     "where": "ts/src/schooltime.ts (timetable, seating) and ts/src/schoolbank.ts on LynkAcademy's engine (ts/test/schoolbank.test.ts); on screen in ts/src/schoolmore.ts and ts/src/schoolbankview.ts"
     },
     {
      "id": "state_reports",
@@ -4619,12 +4619,194 @@
    "name": "LynkProperty",
    "kind": "product",
    "home_section": "9B",
-   "leader": null,
-   "sources": [],
-   "gaps": [],
+   "leader": "Yardi Voyager (homes and commercial property for the largest owners; a judgement); AppFolio and RealPage are compared too",
+   "sources": [
+    "https://www.g2.com/compare/realpage-vs-yardi-voyager-vs-appfolio",
+    "https://www.g2.com/products/yardi-voyager/features",
+    "https://www.yardi.com/market/commercial/",
+    "https://resources.yardi.com/documents/voyager-commercial-brochure",
+    "https://www.appfolio.com/blog/top-tools-for-multifamily-property-management-2026"
+   ],
+   "gaps": [
+    {
+     "id": "agreements",
+     "leader": "Leases, amendments and renewals",
+     "lynkomni": "Agreements signed on a fingerprint, agreed by someone else, changed only by a new signed page; two never hold one unit, beds included",
+     "built": true,
+     "where": "ts/src/propertylive.ts (ts/test/propertylive.test.ts)"
+    },
+    {
+     "id": "rent",
+     "leader": "Rent charging, rises and concessions",
+     "lynkomni": "Each period billed exactly once, worked day by day and rounded once; rises only as agreed, told in time, held at the ceiling",
+     "built": true,
+     "where": "ts/src/propertylive.ts (ts/test/propertylive.test.ts)"
+    },
+    {
+     "id": "receipts",
+     "leader": "Payments, arrears and late fees",
+     "lynkomni": "Oldest first or as the tenant names it, credit kept, plans that add up; late fees only where the country's rule is confirmed",
+     "built": true,
+     "where": "ts/src/propertylive.ts (ts/test/propertylive.test.ts)"
+    },
+    {
+     "id": "deposits",
+     "leader": "Deposit accounting",
+     "lynkomni": "Where it is held, line by line with what was seen, answered by the tenant; what nobody argues about goes back at once",
+     "built": true,
+     "where": "ts/src/propertylive.ts (ts/test/propertylive.test.ts)"
+    },
+    {
+     "id": "owners",
+     "leader": "Owner statements and payouts",
+     "lynkomni": "Shares by the day, a fee, costs and a reserve that always add up, and a proof that nothing is lost",
+     "built": true,
+     "where": "ts/src/propertylive.ts (ts/test/propertylive.test.ts)"
+    },
+    {
+     "id": "applying",
+     "leader": "Applications and tenant screening",
+     "lynkomni": "The same questions for everybody, questions that may never be asked, a named person decides, a second look",
+     "built": true,
+     "where": "ts/src/propertylive.ts (ts/test/propertylive.test.ts)"
+    },
+    {
+     "id": "recoveries",
+     "leader": "Service charge recoveries with gross-up, base years and caps",
+     "lynkomni": "All of them, never above what was spent, the landlord's part always shown, closed by someone else",
+     "built": true,
+     "where": "ts/src/propertyspace.ts (ts/test/propertyspace.test.ts)"
+    },
+    {
+     "id": "sales_rent",
+     "leader": "Percentage rent for shops",
+     "lynkomni": "Steps, natural step, part years, corrected reports that keep the old one",
+     "built": true,
+     "where": "ts/src/propertyspace.ts (ts/test/propertyspace.test.ts)"
+    },
+    {
+     "id": "dates",
+     "leader": "Critical dates and options",
+     "lynkomni": "Key dates in one list, choices only inside their days, first refusal never passed over",
+     "built": true,
+     "where": "ts/src/propertyspace.ts (ts/test/propertyspace.test.ts)"
+    },
+    {
+     "id": "even_rent",
+     "leader": "Straight-line rent for the books",
+     "lynkomni": "Free months and steps spread by days, ending exactly at nothing",
+     "built": true,
+     "where": "ts/src/propertyspace.ts (ts/test/propertyspace.test.ts)"
+    },
+    {
+     "id": "repairs",
+     "leader": "Maintenance requests and vendors",
+     "lynkomni": "Danger first, hours for each haste, papers of outside workers, the tenant's yes to enter, reopened with its history",
+     "built": true,
+     "where": "ts/src/propertycare.ts (ts/test/propertycare.test.ts)"
+    },
+    {
+     "id": "upkeep",
+     "leader": "Preventive maintenance and inspections",
+     "lynkomni": "Upkeep that comes round once each time, papers that end, moving out beside moving in with wear apart",
+     "built": true,
+     "where": "ts/src/propertycare.ts (ts/test/propertycare.test.ts)"
+    },
+    {
+     "id": "meters",
+     "leader": "Utility billing",
+     "lynkomni": "Meters that go round, new meters never guessed across, a shared meter that adds up exactly",
+     "built": true,
+     "where": "ts/src/propertycare.ts (ts/test/propertycare.test.ts)"
+    },
+    {
+     "id": "turns",
+     "leader": "Make-ready board",
+     "lynkomni": "Steps in order, the last check by someone else, keys followed",
+     "built": true,
+     "where": "ts/src/propertycare.ts (ts/test/propertycare.test.ts)"
+    },
+    {
+     "id": "associations",
+     "leader": "Association management",
+     "lynkomni": "Budgets by weight, votes with quorum, shared spaces never booked twice",
+     "built": true,
+     "where": "ts/src/propertycare.ts (ts/test/propertycare.test.ts)"
+    },
+    {
+     "id": "forecast",
+     "leader": "Budgeting and forecasting",
+     "lynkomni": "Months ahead from signed agreements, a budget beside what really happened",
+     "built": true,
+     "where": "ts/src/propertyahead.ts (ts/test/johnny_prp.test.ts)"
+    },
+    {
+     "id": "suggested_rent",
+     "leader": "Revenue management that sets rents",
+     "lynkomni": "A range from the business's own agreements only, never from other landlords, never decided by a computer",
+     "built": true,
+     "where": "ts/src/propertyahead.ts (ts/test/johnny_prp.test.ts)"
+    },
+    {
+     "id": "screens",
+     "leader": "Portals for tenants, owners and staff",
+     "lynkomni": "Pages for the office, the tenant and the owner on every device, in every language, online and offline",
+     "built": true,
+     "where": "ts/src/propertyview.ts, ts/src/propertymore.ts, web/emulators/property-home and web/emulators/property-care-phone"
+    },
+    {
+     "id": "lease_reading",
+     "leader": "AI that reads an agreement and fills in its terms",
+     "lynkomni": "LynkAssist drafts the terms from a file, each beside its own words, and a person confirms",
+     "built": true,
+     "where": "ts/src/propertyread.ts and ts/src/propertywide.ts"
+    },
+    {
+     "id": "group_reports",
+     "leader": "Investor and portfolio reports",
+     "lynkomni": "Rent, let, late, yield and ending agreements across all places, each currency apart",
+     "built": true,
+     "where": "ts/src/propertyacross.ts and ts/src/propertywide.ts"
+    },
+    {
+     "id": "adverts_out",
+     "leader": "Ads sent to property sites",
+     "lynkomni": "One ad for each home, sent to outside sites through partners, live only when the site says so, and taken down everywhere when the home is let",
+     "built": true,
+     "where": "ts/src/propertylinks.ts and ts/src/propertyjoin.ts"
+    },
+    {
+     "id": "cover",
+     "leader": "Renters' insurance and guarantees",
+     "lynkomni": "Through a licensed insurer: the price shown first, cover only when the insurer confirms it, a claim never above the late rent",
+     "built": true,
+     "where": "ts/src/propertylinks.ts and ts/src/propertyjoin.ts"
+    }
+   ],
    "tasks_target": 20,
-   "johnny_tasks": [],
-   "status": "to_find"
+   "johnny_tasks": [
+    "PRP-01",
+    "PRP-02",
+    "PRP-03",
+    "PRP-04",
+    "PRP-05",
+    "PRP-06",
+    "PRP-07",
+    "PRP-08",
+    "PRP-09",
+    "PRP-10",
+    "PRP-11",
+    "PRP-12",
+    "PRP-13",
+    "PRP-14",
+    "PRP-15",
+    "PRP-16",
+    "PRP-17",
+    "PRP-18",
+    "PRP-19",
+    "PRP-20"
+   ],
+   "status": "building"
   },
   {
    "id": "lynkfiles",
@@ -7051,12 +7233,181 @@
    "name": "LynkMesh",
    "kind": "platform_service",
    "home_section": "14",
-   "leader": null,
-   "sources": [],
-   "gaps": [],
+   "leader": "Ditto (device-to-device sync used by airlines and restaurant chains; a judgement); Offline Protocol is compared too",
+   "sources": [
+    "https://www.ditto.com/solutions/peer-to-peer",
+    "https://docs.ditto.live/home/about-ditto",
+    "https://docs.ditto.live/key-concepts/mesh-networking",
+    "https://docs.ditto.live/home/faq",
+    "https://techcrunch.com/2025/03/12/ditto-lands-82m-to-synchronize-data-from-the-edge-to-the-cloud",
+    "https://central.sonatype.com/artifact/com.offlineprotocol/offline-protocol-sdk"
+   ],
+   "gaps": [
+    {
+     "id": "discovery",
+     "leader": "Devices find each other and form a mesh by themselves over Bluetooth, Wi-Fi and the local network",
+     "lynkomni": "The plan of who joins whom, by which way and with which limits is built and proven; the radios themselves come with the phone apps",
+     "built": false,
+     "build_in": "14"
+    },
+    {
+     "id": "link_plan",
+     "leader": "A few well chosen links in a large mesh, without islands",
+     "lynkomni": "Best links first so nobody in reach is left alone, then a second way for each device, never more than a way can hold",
+     "built": true,
+     "where": "core/mesh.py and ts/src/mesh.ts (contract/vectors/mesh.v1.json)"
+    },
+    {
+     "id": "ready_spare",
+     "leader": "No new Bluetooth link by itself when the Wi-Fi goes",
+     "lynkomni": "A second way is kept ready before the Wi-Fi goes",
+     "built": true,
+     "where": "core/mesh.py and ts/src/mesh.ts (contract/vectors/mesh.v1.json)"
+    },
+    {
+     "id": "multihop",
+     "leader": "Data passes through devices in between, which must also ask for that data",
+     "lynkomni": "Devices in between carry records and batches they cannot open, up to eight devices, once each",
+     "built": true,
+     "where": "ts/src/meshlive.ts (ts/test/meshlive.test.ts)"
+    },
+    {
+     "id": "strangers",
+     "leader": "Only devices of the same app and owner carry for each other",
+     "lynkomni": "Any LynkOmni device may carry a sealed batch for another business when its owner allows it",
+     "built": true,
+     "where": "ts/src/meshlive.ts (ts/test/meshlive.test.ts)"
+    },
+    {
+     "id": "only_missing",
+     "leader": "Only the changes go, not the whole again",
+     "lynkomni": "Each device says how far it has each other's records and gets exactly the rest",
+     "built": true,
+     "where": "ts/src/meshlive.ts (ts/test/meshlive.test.ts)"
+    },
+    {
+     "id": "joining",
+     "leader": "Changes made apart are joined without losing any",
+     "lynkomni": "Amounts add up, steps never go back, and of two values written apart the later shows and the other is kept for a person to look at",
+     "built": true,
+     "where": "core/mesh.py and ts/src/mesh.ts (contract/vectors/mesh.v1.json)"
+    },
+    {
+     "id": "identity",
+     "leader": "Certificates for each device and permissions from the business's own server",
+     "lynkomni": "A pass the cloud signs for one place and the areas a device's work needs, 14 days at most",
+     "built": true,
+     "where": "services/mesh.py (tests/test_mesh.py)"
+    },
+    {
+     "id": "remove_offline",
+     "leader": "Permissions change when a device next signs in",
+     "lynkomni": "A removed device is cut off through the mesh itself: a signed notice with new keys travels from device to device with no internet",
+     "built": true,
+     "where": "services/mesh.py (tests/test_mesh.py)"
+    },
+    {
+     "id": "sealing",
+     "leader": "Links between devices are encrypted",
+     "lynkomni": "Links and contents: a batch is sealed for the cloud alone and signed by its device; shared records are sealed for each area",
+     "built": true,
+     "where": "services/mesh.py (tests/test_mesh.py)"
+    },
+    {
+     "id": "cloud_link",
+     "leader": "A server joins what the devices hold and passes it on",
+     "lynkomni": "The cloud takes each batch once, whoever brings it and however often",
+     "built": true,
+     "where": "services/mesh.py (tests/test_mesh.py)"
+    },
+    {
+     "id": "answer_back",
+     "leader": "A device learns of the cloud only when it reaches the cloud",
+     "lynkomni": "The cloud's signed answer travels back through the mesh, so a till with no internet sees that its sales were accepted",
+     "built": true,
+     "where": "ts/src/meshlive.ts (ts/test/meshlive.test.ts)"
+    },
+    {
+     "id": "urgent_first",
+     "leader": "Some data can be sent before other data",
+     "lynkomni": "A call for help goes first and past every limit, then alerts and answers, records, batches, files",
+     "built": true,
+     "where": "core/mesh.py and ts/src/mesh.ts (contract/vectors/mesh.v1.json)"
+    },
+    {
+     "id": "files",
+     "leader": "Attachments of any size, fetched by those who need them",
+     "lynkomni": "Pieces checked one by one, from several neighbours at once, going on where they stopped",
+     "built": true,
+     "where": "core/mesh.py and ts/src/mesh.ts (contract/vectors/mesh.v1.json)"
+    },
+    {
+     "id": "battery_data",
+     "leader": "Settings for Bluetooth and battery use",
+     "lynkomni": "Limits on storage, mobile data and battery that carrying never passes, set by the owner",
+     "built": true,
+     "where": "ts/src/meshlive.ts (ts/test/meshlive.test.ts)"
+    },
+    {
+     "id": "nearby_view",
+     "leader": "A picture of who is joined to whom",
+     "lynkomni": "A list of nearby devices by the owner's own names, never a person or a place",
+     "built": true,
+     "where": "ts/src/meshview.ts in the Business app and on the relay page"
+    },
+    {
+     "id": "health",
+     "leader": "Tools that show whether devices are in step",
+     "lynkomni": "What waits, since when, and what is carried for others",
+     "built": true,
+     "where": "ts/src/meshview.ts in the Business app and on the relay page"
+    },
+    {
+     "id": "site_server",
+     "leader": "A server on the premises that keeps everything",
+     "lynkomni": "The device on mains power with the best way keeps everything for the place, and the next takes over by itself",
+     "built": true,
+     "where": "core/mesh.py and ts/src/mesh.ts (contract/vectors/mesh.v1.json)"
+    },
+    {
+     "id": "bad_neighbour",
+     "leader": "Not named by the leader",
+     "lynkomni": "Too many or wrong packets: a neighbour waits or is left out for fifteen minutes, without blame",
+     "built": true,
+     "where": "ts/src/meshlive.ts (ts/test/meshlive.test.ts)"
+    },
+    {
+     "id": "versions",
+     "leader": "Old and new versions work side by side",
+     "lynkomni": "Each packet names its version; a device leaves alone what it does not speak",
+     "built": true,
+     "where": "core/mesh.py and ts/src/mesh.ts (contract/vectors/mesh.v1.json)"
+    }
+   ],
    "tasks_target": 20,
-   "johnny_tasks": [],
-   "status": "to_find"
+   "johnny_tasks": [
+    "MSH-01",
+    "MSH-02",
+    "MSH-03",
+    "MSH-04",
+    "MSH-05",
+    "MSH-06",
+    "MSH-07",
+    "MSH-08",
+    "MSH-09",
+    "MSH-10",
+    "MSH-11",
+    "MSH-12",
+    "MSH-13",
+    "MSH-14",
+    "MSH-15",
+    "MSH-16",
+    "MSH-17",
+    "MSH-18",
+    "MSH-19",
+    "MSH-20"
+   ],
+   "status": "building"
   },
   {
    "id": "driver",

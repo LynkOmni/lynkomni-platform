@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "9b1554c19f1217abd74cbcb5e889f7e118cc673fc81d104b843e4a345bda6198",
+ "source_sha256": "7b784f6c39df1af7f8defb82faa96922c4e892af51c1f8021357aa5e381bc572",
  "texts": {
   "account": "חשבון",
   "active": "פעיל",
@@ -809,6 +809,7 @@
   "write_message": "כתיבת הודעה",
   "wrong_code": "קוד שגוי. נסו שוב.",
   "your_data_yours": "הנתונים שלכם שייכים לכם. אפשר לייצא אותם בכל עת.",
-  "your_phone": "מספר הטלפון שלך"
+  "your_phone": "מספר הטלפון שלך",
+  "it_property": "נכסים"
  }
 }

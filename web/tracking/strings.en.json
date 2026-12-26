@@ -304,5 +304,9 @@
  "trk_k_unit_service": "Maintenance",
  "trk_k_trip": "Trip",
  "trk_k_unit_document": "Document renewal",
- "trk_k_theft_recovery": "Theft recovery"
+ "trk_k_theft_recovery": "Theft recovery",
+ "trk_k_home_repair": "Repair at home",
+ "trk_repair_given": "Given to someone",
+ "trk_repair_time_agreed": "Time agreed",
+ "trk_repair_done": "Work done"
 }

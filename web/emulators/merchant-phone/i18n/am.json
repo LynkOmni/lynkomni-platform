@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "9b1554c19f1217abd74cbcb5e889f7e118cc673fc81d104b843e4a345bda6198",
+ "source_sha256": "7b784f6c39df1af7f8defb82faa96922c4e892af51c1f8021357aa5e381bc572",
  "texts": {
   "account": "መለያ",
   "active": "ንቁ",
@@ -809,6 +809,7 @@
   "write_message": "መልእክት ይጻፉ",
   "wrong_code": "የተሳሳተ ኮድ። እንደገና ይሞክሩ።",
   "your_data_yours": "ውሂብዎ የእርስዎ ነው። በማንኛውም ጊዜ ወደ ውጭ ይላኩት።",
-  "your_phone": "የእርስዎ ስልክ ቁጥር"
+  "your_phone": "የእርስዎ ስልክ ቁጥር",
+  "it_property": "ንብረቶች"
  }
 }
