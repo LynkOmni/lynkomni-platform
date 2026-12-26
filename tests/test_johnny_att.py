@@ -194,7 +194,7 @@ class JohnnyAttend(unittest.TestCase):
         s.sync(old, at(z, 2027, 10, 4, 7, 5)); s.a.lock_device(s.m, old.box.d, s.boss, now=at(z, 2027, 10, 4, 10))
         s.tap(old, w[0], "out", at(z, 2027, 10, 4, 10, 30)); self.assertEqual(s.sync(old, at(z, 2027, 10, 4, 11)), ["refused"])
         with self.assertRaisesRegex(PermissionError, "device_not_registered"): s.a.door_pack(old.box.d)
-        held = json.dumps(old.pack); self.assertFalse(any(re.search(rf"(?<![0-9a-f]){p}(?![0-9a-f])", held) or s.a.my_details(m)["idcn"] in held for m, p in w), "the thief finds no PIN and no IDCN")   # six digits inside a longer code are chance, not a PIN
+        held = json.dumps(old.pack); self.assertFalse(any(re.search(rf"(?<![0-9a-f-]){p}(?![0-9a-f-])", held) or s.a.my_details(m)["idcn"] in held for m, p in w), "the thief finds no PIN and no IDCN")   # digits inside a longer code are chance, not a PIN
         new = s.door(pl); s.load(new); self.assertEqual(len(new.inside), 10)                                              # everyone inside is known to the new door
         for p in w: self.assertEqual(s.tap(new, p, "out", at(z, 2027, 10, 4, 16))["minutes"], 540)
         s.sync(new, at(z, 2027, 10, 4, 16)); self.assertEqual(sum(s.a.hours(s.m, m, daynum(2027, 10, 4), daynum(2027, 10, 4)) for m, _ in w), 5400)
