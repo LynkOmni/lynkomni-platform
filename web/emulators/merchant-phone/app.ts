@@ -2094,7 +2094,14 @@ const DM = new DeviceMode(DEVICES, "smartphone");
 const KIT = new EmKit(EMULATOR_REGISTER, kitFor(EMULATOR_REGISTER, "pos.merchant_phone", "Phone", { short_side: 390, touch: true, camera: true, speaker: true, device_print: true }, "android"), (type, payload, origin) => { emit(type, payload, origin); });
 KIT.role = () => staffTill() ? (GATE.role() || null) : S.role;   // PERMISSIONS UPDATE: only the owner or a manager changes this device's access
 const KW = wireKit(KIT, { t, icon: (id, cls) => icon(id, cls), online: () => online(), redraw: () => draw() });
-function draw(): void { const dv = document.getElementById("cDevice"); if (dv) dv.innerHTML = deviceChoiceHtml(DM, t);   /* how this device is used (owner, 2026-11-26) */ drawScreen(); chatToEnd(document); KW.after($("#app")); wireFields($("#app"), fieldCtx()); wireNotices($("#app")); TRAIL?.seen(); }
+/** A press on a page redraws it: it stays where it was, unless it went to another page or has something new to say at the top (as on the owner's computer). */
+let stoodAt = "";
+const newsOf = (el: Element | null): string => [...(el?.querySelectorAll(".lf-msg") ?? [])].filter((x) => !x.closest(".pp-toast")).map((x) => x.textContent ?? "").join("\n");
+function standsAt(): () => void {
+  const was = document.querySelector<HTMLElement>("#app .body"), top = was?.scrollTop ?? 0, said = newsOf(was);
+  return () => { const now = document.querySelector<HTMLElement>("#app .body"), here = `${address()}|${JSON.stringify(PLACE_KEYS.map((k) => S[k] ?? null))}`, say = newsOf(now); if (now && top && here === stoodAt && (!say || say === said)) now.scrollTop = top; stoodAt = here; };
+}
+function draw(): void { const dv = document.getElementById("cDevice"); if (dv) dv.innerHTML = deviceChoiceHtml(DM, t);   /* how this device is used (owner, 2026-11-26) */ const stay = standsAt(); drawScreen(); stay(); chatToEnd(document); KW.after($("#app")); wireFields($("#app"), fieldCtx()); wireNotices($("#app")); TRAIL?.seen(); }
 /** Back and Forward (NAVIGATION UPDATE 102): every place of the app has its address from the screen register; the shared
  *  history part watches after each draw, and Back (the phone's edge swipe, Alt with the Left arrow, the panel's Back) puts the
  *  earlier place back. Finished sales and sign-up leave no step to go back into; signing out or locking clears the trail. */
