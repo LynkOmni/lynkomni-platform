@@ -50,6 +50,15 @@ class LayoutMoney:
             s.t.put(ref, {**LM.entry(ref, o["earning"], o["how"], o["cur"], o["price"], o["share"], t), "m": m, "charge": o["charge"], "live": False, "done": 0, "refs": {}, "held": False})
         return dict(s.t.get(ref))
 
+    def split(s, ref, takes):
+        """One sale that is paid in several takes: each keeps its own part of the share, and together they are the same sale. takes: how, amount and share."""
+        r = s._sale(ref)
+        if r["live"] or sum(x["amount"] for x in takes) != r["amount"] or sum(x["share"] for x in takes) != r["share"]: raise Refused("amount")
+        for k, x in enumerate(takes): s.t.put(f"{ref}#{k}", {**dict(r), **LM.entry(f"{ref}#{k}", r["earning"], x["how"], r["cur"], x["amount"], x["share"], r["at"])})
+        s.t.pop(ref); return [f"{ref}#{k}" for k in range(len(takes))]
+
+    def parts(s, ref): return [ref] if s.t.get(ref) is not None else [k for k, _ in s.t.items() if k.startswith(ref + "#")]
+
     # ---- after it. paid(), given_back() and paid_out() are written only on the partner's own answer (services/partner_connections.py decides who that is)
     def paid(s, ref, answer, amount, now=None):
         r = s._sale(ref); t = int(time.time() if now is None else now)

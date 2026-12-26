@@ -72,6 +72,14 @@ class Orders(unittest.TestCase):
     def test_paid_in_person_is_booked_by_the_yes(self):
         self.O.make("c", "ama", D + 9, NEED, "", {"p": {"earning": "E1h", "seller": "chairs", "things": {self.ch: 10}, "pay": "cash"}}, now=T); self.O.send("c", "ama", T); self.O.reply("chairs", "own", "c|p", 180, now=T); self.assertEqual(self.O.pay("c", "ama", 3000, T), 0); self.assertEqual(self.O._get("c")["order"]["parts"][0]["state"], "booked"); self.assertEqual(self.p.supply.free(self.ch, D + 9, D + 9, T + 86400), 190)
 
+    def test_in_parts_in_two_countries_a_later_part_and_a_failed_seller_to_the_cent(self):
+        no = {"most_parts": None, "most_days": None, "notice": None, "withdraw_days": None, "partner": None}; W = self.p.layout_ways; W.propose("RW", {"fails": {"way": "B", "keep_days": 30}, "parts": {**no, "way": "A"}, "source": "sample", "on": "2026-12-26"}, "s1", T); W.approve("RW", "s2", T); self.O.splits = lambda m: m == "hall"
+        self.p.c.profile = lambda m: {"country": "RW"}; self.make(); self.agree(); x = self.O.plans("w", "RW", {"hall": 4}, T); self.assertEqual([k["amount"] for k in x["hall"]["takes"]], [25000] * 4); self.assertFalse(x["chairs"]["in_parts"]); due = self.O.pay("w", "ama", 243000, T, "RW", {"hall": 4}); self.assertEqual(due, 25000 + 14300)
+        self.O.not_paid("w"); self.assertEqual(self.O.pay("w", "ama", 243000, T, "RW", {"hall": 4}), due); self.O.paid("w", "p1", due, T); self.assertEqual(self.M.count()["USD"]["expected"], 1500 + 990); l = [k for k in W.due(T + 54 * 86400) if k["ref"] == "w|hall"]; self.assertEqual(len(l), 3)
+        for k in l: self.O.take("w", "hall", k["i"], f"p{k['i'] + 1}", k["amount"], T + 54 * 86400); self.O.take("w", "hall", k["i"], f"p{k['i'] + 1}", k["amount"], T + 54 * 86400)
+        self.assertEqual(self.M.count()["USD"]["expected"], 6000 + 990); o = self.O.fail("w", "hall", "own", "hall", T + 55 * 86400); hall = o["parts"][0]; self.assertEqual((hall["taken"], hall["owed"], self.O._get("w")["owes"]["hall"]), (100000, 100000, 50000))
+        self.O.given_back("w", "hall", "r1", 50000, T + 55 * 86400); self.O.given_back("w", "hall", "r2", 50000, T + 56 * 86400); self.assertEqual((self.O.owed("w"), self.M.count()["USD"]["expected"]), ([], 990))
+
     def test_both_languages_agree(self):
         r = subprocess.run([sys.executable, os.path.join(ROOT, "tools", "layout_order_vectors.py"), "--check"], capture_output=True, text=True); self.assertEqual(r.returncode, 0, r.stdout)
 

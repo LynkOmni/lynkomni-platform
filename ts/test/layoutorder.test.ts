@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import { lmEntry, lmLeft, lmRefund, lmShare } from "../src/layoutmoney.js";
-import { loAsk, loBest, loCancel, loDone, loFail, loFits, loGivenBack, loLeave, loMore, loOrder, loOwed, loPaid, loPart, loPay, loReplace, loReply, loSpent, loTotal, loUnpaid } from "../src/layoutorder.js";
+import { loAsk, loBest, loCancel, loDone, loFail, loFits, loGivenBack, loLeave, loMore, loOrder, loOwed, loPaid, loPart, loPay, loReplace, loReply, loSpent, loTook, loTotal, loUnpaid } from "../src/layoutorder.js";
 import type { LoFound, LoHall, LoOrder, LoPart } from "../src/layoutorder.js";
 type Make = [string, string, string, number, Partial<LoPart>];
 const V = JSON.parse(readFileSync(new URL("../../../contract/vectors/layout-order.v1.json", import.meta.url), "utf-8")) as { runs: { make: Make[]; steps: [string, unknown[], string, number, number, number][]; end: LoOrder }[]; halls: { hall: LoHall; need: { people: number; w: number; h: number }; unfit: number | null }[]; lists: { list: LoFound[]; best: string[] }[] };
@@ -11,7 +11,7 @@ test("the same order as the reference, step by step", () => {
   for (const r of V.runs) {
     let o = loOrder("o", "USD", r.make.map((m) => loPart(...m)));
     for (const [what, a, why, total, owed, spent] of r.steps) {
-      let got = ""; const i = a[0] as string; try { o = what === "ask" ? loAsk(o) : what === "reply" ? loReply(o, i, a[1] as boolean) : what === "leave" ? loLeave(o, i) : what === "pay" ? loPay(o, a[0] as number) : what === "paid" ? loPaid(o, i, a[1] as number) : what === "unpaid" ? loUnpaid(o) : what === "fail" ? loFail(o, i) : what === "cancel" ? loCancel(o, i, a[1] as number) : what === "done" ? loDone(o, i) : what === "back" ? loGivenBack(o, i, a[1] as string, a[2] as number) : loReplace(o, i, loPart(...(a[1] as Make))); } catch (e) { got = (e as Error).message; }
+      let got = ""; const i = a[0] as string; try { o = what === "ask" ? loAsk(o) : what === "reply" ? loReply(o, i, a[1] as boolean) : what === "leave" ? loLeave(o, i) : what === "pay" ? loPay(o, a[0] as number) : what === "paid" ? loPaid(o, i, a[1] as number) : what === "unpaid" ? loUnpaid(o) : what === "fail" ? loFail(o, i) : what === "cancel" ? loCancel(o, i, a[1] as number) : what === "done" ? loDone(o, i) : what === "took" ? loTook(o, i, a[1] as string, a[2] as number) : what === "back" ? loGivenBack(o, i, a[1] as string, a[2] as number) : loReplace(o, i, loPart(...(a[1] as Make))); } catch (e) { got = (e as Error).message; }
       assert.deepEqual([got, loTotal(o), loOwed(o), loSpent(o)], [why, total, owed, spent], what);
     }
     assert.deepEqual(o, r.end);

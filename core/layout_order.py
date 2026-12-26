@@ -14,10 +14,10 @@ class Bad(ValueError):
 def _whole(n): return isinstance(n, int) and not isinstance(n, bool) and 0 <= n < 2 ** 53
 
 
-def part(i, earning, seller, amount, pay="online", free_until=0, keep_bp=0, of="", instead=""):
-    """keep_bp: what the seller keeps when the host cancels after free_until (a day). of: the hire that a delivery belongs to. instead: the part that this one replaces."""
-    if not i or not seller or pay not in ("online", "cash") or not _whole(amount) or not _whole(keep_bp) or keep_bp > 10000: raise Bad("number")
-    return {"id": i, "earning": earning, "seller": seller, "amount": amount, "pay": pay, "free_until": free_until, "keep_bp": keep_bp, "of": of, "instead": instead, "state": "chosen", "owed": 0, "back": 0}
+def part(i, earning, seller, amount, pay="online", free_until=0, keep_bp=0, of="", instead="", now=0):
+    """now: what is taken online first when the country's way or Pay In Parts takes less than all (0: all of it). keep_bp: what the seller keeps when the host cancels after free_until (a day). of: the hire that a delivery belongs to. instead: the part that this one replaces."""
+    if not i or not seller or pay not in ("online", "cash") or not _whole(amount) or not _whole(keep_bp) or keep_bp > 10000 or not _whole(now) or now > amount: raise Bad("number")
+    return {"id": i, "earning": earning, "seller": seller, "amount": amount, "pay": pay, "free_until": free_until, "keep_bp": keep_bp, "of": of, "instead": instead, "state": "chosen", "owed": 0, "back": 0, "now": now, "taken": 0}
 
 
 def order(ref, cur, parts):
@@ -77,7 +77,10 @@ def pay(o, seen):
     l = [p for p in o["parts"] if p["state"] == "agreed"]
     if seen != sum(p["amount"] for p in l): raise Bad("changed")
     for p in l: p["state"] = "waiting" if p["pay"] == "online" else "booked"
-    o["due"] = sum(p["amount"] for p in l if p["pay"] == "online"); return o
+    o["due"] = sum(first(p) for p in l if p["pay"] == "online"); return o
+
+
+def first(p): return p["now"] or p["amount"]
 
 
 def paid(o, answer, amount):
@@ -87,9 +90,17 @@ def paid(o, answer, amount):
     if not o["due"] or amount != o["due"]: raise Bad("amount")
     o["answers"][answer] = amount; o["due"] = 0
     for p in o["parts"]:
-        if p["state"] == "waiting": p["state"] = "booked"
-        elif p["state"] == "failed" and p.get("late"): p["owed"] = p["amount"]; p.pop("late")
+        if p["state"] == "waiting": p["state"] = "booked"; p["taken"] = first(p)
+        elif p["state"] == "failed" and p.get("late"): p["taken"] = p["owed"] = first(p); p.pop("late")
     return o
+
+
+def took(o, i, answer, amount):
+    """A later part of the same price, on its own day."""
+    if answer in o["answers"]: return o
+    o = _copy(o); p = _get(o, i)
+    if p["state"] not in ("booked", "done") or p["pay"] != "online" or not amount or p["taken"] + amount > p["amount"]: raise Bad("amount")
+    p["taken"] += amount; o["answers"][answer] = amount; return o
 
 
 def unpaid(o):
@@ -104,7 +115,7 @@ def unpaid(o):
 def _end(o, p, state, keep):
     was = p["state"]; p["state"] = state
     if was == "waiting": p["late"] = True
-    elif p["pay"] == "online": p["owed"] = p["amount"] - keep
+    elif p["pay"] == "online": p["owed"] = max(0, p["taken"] - keep)
     for q in o["parts"]:                                                             # a delivery has nothing to bring any more
         if q["of"] == p["id"] and q["state"] in ("booked", "waiting"): _end(o, q, state, 0)
 
@@ -132,7 +143,7 @@ def done(o, i): o = _copy(o); _to(o, i, ("booked",), "done"); return o
 def given_back(o, i, answer, amount):
     if answer in o["answers"]: return o
     o = _copy(o); p = _get(o, i)
-    if not amount or p["owed"] - p["back"] != amount: raise Bad("amount")
+    if not _whole(amount) or not 0 < amount <= p["owed"] - p["back"]: raise Bad("amount")
     p["back"] += amount; o["answers"][answer] = -amount; return o
 
 
@@ -140,7 +151,7 @@ def replace(o, i, new):
     """Another seller in the place of one who failed or refused. It is chosen like any other part: a dearer one is never taken without the host's yes."""
     o = _copy(o); p = _get(o, i)
     if p["state"] not in ("failed", "refused") or any(q["instead"] == i and q["state"] not in ENDED for q in o["parts"]) or any(q["id"] == new["id"] for q in o["parts"]): raise Bad("state")
-    o["parts"].append({**new, "instead": i, "state": "chosen", "owed": 0, "back": 0}); return o
+    o["parts"].append({**new, "instead": i, "state": "chosen", "owed": 0, "back": 0, "taken": 0}); return o
 
 
 def more(o, i):

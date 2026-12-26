@@ -25,5 +25,9 @@
  "lines": ["booking", "storefront", "delivery", "plans", "ads", "dev"],
  "channels": {"online": 1, "cash": 2, "statement": 3, "ahead": 4, "bill": 5},
  "states": ["expected", "earned", "received", "back"],
+ "ways": {
+  "$comment": "If A Supplier Fails (fails: A, B, C) and Pay In Parts (parts: A, B, C, D), part 12 of the earnings doc. A country that nobody checked has the last way of each. deposit_bp: the deposit where only a small one is taken, never above the country's own limit. The host pays the same total in every way: no interest and no fee.",
+  "fails": ["A", "B", "C"], "parts": ["A", "B", "C", "D"], "deposit_bp": 1000, "first_bp": 2500, "most_parts": 6, "last_days_before": 7, "between_days": 14, "miss_days": 3, "remind_days": 3
+ },
  "bill": {"least_usd_cents": 500, "grace_days": 7, "stop_days": 30, "reminders": [7, 14, 21]}
 }

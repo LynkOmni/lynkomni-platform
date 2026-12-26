@@ -14,6 +14,7 @@ from services.layouts import Refused
 class LayoutOrders:
     def __init__(s, platform):
         db = platform.c.store.db; s.p, s.h, s.o = platform, Table(db, "lo_halls"), Table(db, "lo_orders"); s.doors = {"E1h": s._hire, "E2": s._hall}
+        s.splits = lambda seller: False                                                  # Pay In Parts is switched on by the seller itself
         s.verified = lambda seller: True                                                # LynkCheck's own answer is handed in; a seller it stopped gets no new order
 
     def door(s, earning, f):
@@ -129,9 +130,17 @@ class LayoutOrders:
         for q in r["order"]["parts"]:
             if q["state"] in LO.ENDED and was.get(q["id"]) not in LO.ENDED: s._ask("release", r, q["id"], t)
 
-    def pay(s, ref, who, seen, now=None):
-        """The host pays the total that stood on the screen. Returns what goes to the partner; parts paid in person are booked now."""
-        t = int(time.time() if now is None else now); r = s._host(ref, who); o = s._do(LO.pay, r["order"], seen)
+    def plans(s, ref, buyer, parts=None, now=None):
+        """What is taken and when, for each part that is paid online, by the ways of the buyer's and the seller's country. parts: {id: how many}, where the seller offers it."""
+        t = int(time.time() if now is None else now); r = s._get(ref); c = lambda m: s.p.c.profile(m)["country"]  # noqa: E731
+        return {p["id"]: s.p.layout_ways.plan(buyer, c(p["seller"]), p["amount"], t // 86400, r["day"], (parts or {}).get(p["id"], 0), s.splits(p["seller"])) for p in r["order"]["parts"] if p["state"] == "agreed" and p["pay"] == "online"}
+
+    def pay(s, ref, who, seen, now=None, buyer=None, parts=None, notice_seen=False):
+        """The host pays the total that stood on the screen, by the plans that stood there too. Returns what goes to the partner now; parts paid in person are booked now."""
+        t = int(time.time() if now is None else now); r = s._host(ref, who); plans = s.plans(ref, buyer, parts, t) if buyer else {}
+        if not notice_seen and any(x["in_parts"] and x["setting"]["parts"]["notice"] for x in plans.values()): raise Refused("notice")
+        o = {**r["order"], "parts": [{**p, "now": plans[p["id"]]["takes"][0]["amount"] if p["id"] in plans else p["now"]} for p in r["order"]["parts"]]}; o = s._do(LO.pay, o, seen)
+        for i, x in plans.items(): k = f"{ref}|{i}"; s.p.layout_ways.drop(k); s.p.layout_ways.agree(k, who, x, s.p.layout_money._sale(k)["share"], True, t)
         for p in o["parts"]:
             if p["state"] in ("waiting", "booked"): s._ask("hold" if p["state"] == "waiting" else "confirm", r, p["id"], t)
         r["order"] = o; s._kept(r, t); return o["due"]
@@ -142,13 +151,26 @@ class LayoutOrders:
         o = s._do(LO.paid, was, answer, amount)
         if o is was: return dict(was)
         for p in o["parts"]:
-            if p["id"] in wait + late: s.p.layout_money.paid(f"{ref}|{p['id']}", f"{answer}|{p['id']}", p["amount"], t)
+            if p["id"] in wait + late:
+                k = f"{ref}|{p['id']}"; a = s.p.layout_ways.a.get(k); first = k
+                if a is not None and not a["ended"]: s.p.layout_ways.taken(k, 0, a["takes"][0]["amount"]); first = s.p.layout_money.split(k, [{"how": {"online": "online", "person": "cash"}[x["how"]], "amount": x["amount"], "share": x["share"]} for x in a["takes"]])[0]
+                s.p.layout_money.paid(first, f"{answer}|{p['id']}", LO.first(p), t)
         for i in wait:
             try: s._ask("confirm", r, i, t)
             except Refused: o = LO.fail(o, i)
         r["order"] = o; s._kept(r, t); return dict(o)
 
-    def not_paid(s, ref): r = s._get(ref); r["order"] = LO.unpaid(r["order"]); return dict(r["order"])
+    def take(s, ref, i, k, answer, amount, now=None):
+        """The partner's yes for a later part of the price, on its own day."""
+        r = s._get(ref); key = f"{ref}|{i}"; o = s._do(LO.took, r["order"], i, answer, amount)
+        if o is not r["order"]: s.p.layout_ways.taken(key, k, amount); s.p.layout_money.paid(f"{key}#{k}", answer, amount, now); r["order"] = o
+        return dict(o)
+
+    def not_paid(s, ref):
+        r = s._get(ref)
+        for p in r["order"]["parts"]:
+            if p["state"] == "waiting": s.p.layout_ways.drop(f"{ref}|{p['id']}")
+        r["order"] = LO.unpaid(r["order"]); return dict(r["order"])
 
     def _kept(s, r, t):
         """F1: a layout through which something was booked is kept free for a year after the event."""
@@ -161,25 +183,33 @@ class LayoutOrders:
         """The seller itself says that it cannot do it. All of this part is owed back; the others stay."""
         r = s._get(ref); s.p.layout_money._may(m, by)
         if LO._get(r["order"], i)["seller"] != m: raise Refused("none")
+        a = s.p.layout_ways.a.get(f"{ref}|{i}")
+        if a is not None: r["owes"] = {**r.get("owes", {}), i: s.p.layout_ways.failed(f"{ref}|{i}")["owes"]}     # what the partner no longer keeps is the seller's own debt to the host
         return s._ended(r, LO.fail, int(time.time() if now is None else now), i)
 
     def cancel(s, ref, who, i, now=None):
-        t = int(time.time() if now is None else now); o = s._ended(s._host(ref, who), LO.cancel, t, i, t // 86400); s._fee(ref, o, i, t); return o
+        t = int(time.time() if now is None else now); o = s._ended(s._host(ref, who), LO.cancel, t, i, t // 86400); s.p.layout_ways.end(f"{ref}|{i}"); s._fee(ref, o, i, t); return o
 
     def _fee(s, ref, o, i, now):
         """What a seller keeps after a late cancelling is its own from that day, and so is LynkOmni's part of it."""
         p = LO._get(o, i)
-        if p["state"] == "cancelled" and p["owed"] == p["back"] < p["amount"] and p["pay"] == "online": s.p.layout_money.done(f"{ref}|{i}", now)
+        if p["state"] == "cancelled" and p["owed"] == p["back"] < p["amount"] and p["pay"] == "online": s._each_done(ref, i, now)
 
+    def _each_done(s, ref, i, now): [s.p.layout_money.done(k, now) for k in s.p.layout_money.parts(f"{ref}|{i}")]
     def owed(s, ref): return [[p["id"], p["owed"] - p["back"]] for p in s._get(ref)["order"]["parts"] if p["owed"] > p["back"]]
 
     def given_back(s, ref, i, answer, amount, now=None):
         """The partner's answer to a refund of one part: LynkOmni's share goes back in the same step."""
         r = s._get(ref); o = s._do(LO.given_back, r["order"], i, answer, amount)
-        if o is not r["order"]: s.p.layout_money.given_back(f"{ref}|{i}", answer, amount, now); r["order"] = o; s._fee(ref, o, i, now)
+        if o is not r["order"]:
+            left = amount
+            for k in reversed(s.p.layout_money.parts(f"{ref}|{i}")):                      # the last money first, take by take
+                x = s.p.layout_money._sale(k); n = min(left, x["amount"] - x["refunded"]) if x["live"] and x["channel"] == 1 else 0
+                if n: s.p.layout_money.given_back(k, f"{answer}|{k}", n, now); left -= n
+            r["order"] = o; s._fee(ref, o, i, now)
         return dict(o)
 
-    def done(s, ref, i, now=None): r = s._get(ref); r["order"] = s._do(LO.done, r["order"], i); s.p.layout_money.done(f"{ref}|{i}", now); return dict(r["order"])
+    def done(s, ref, i, now=None): r = s._get(ref); r["order"] = s._do(LO.done, r["order"], i); s._each_done(ref, i, now); return dict(r["order"])
 
     def replace(s, ref, who, i, new, x, now=None):
         """Another seller for a part that failed or was refused. It is chosen and priced here, and sent only when the host presses send again."""

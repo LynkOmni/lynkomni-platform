@@ -229,5 +229,24 @@
   "confirmed": false,
   "source": "",
   "read": ""
+ },
+ "layout_pay": {
+  "fails": {
+   "way": "C",
+   "keep_days": null
+  },
+  "parts": {
+   "way": "D",
+   "most_parts": null,
+   "most_days": null,
+   "notice": null,
+   "withdraw_days": null,
+   "partner": null
+  },
+  "confirmed": false,
+  "source": null,
+  "on": null,
+  "by": [],
+  "note": "The last way of each until the lawyer and the payment partner confirm it (ledger item booking_country_rules)."
  }
 }
