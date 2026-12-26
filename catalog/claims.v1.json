@@ -169,15 +169,15 @@
    ]
   },
   "lowest_price": {
-   "what": "The plan finder compares every way to buy the same services",
+   "what": "The price of a set of plans is LynkSaver's one sum, the same on the page and in the cloud",
    "where": [
     {
      "file": "tests/test_site_automations.py",
      "marker": "def test_the_plan_finder_runs_from_the_pricing_page"
     },
     {
-     "file": "ts/test/planfinder.test.ts",
-     "marker": "the plan finder agrees with the Python reference on every case"
+     "file": "ts/test/saver.test.ts",
+     "marker": "LynkSaver gives the same figures on the device as in the cloud"
     }
    ]
   },

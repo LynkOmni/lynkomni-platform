@@ -1540,7 +1540,7 @@
   },
   {
    "id": "own_apps",
-   "blueprint": "112 (build section 11, LynkOps and LynkSuite)",
+   "blueprint": "112 (build section 11)",
    "service_section": 11,
    "items": [
     "ow_use",

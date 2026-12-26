@@ -30,7 +30,7 @@ class PlanDesk:
     def prices(s, account):
         """Every plan with a fixed price, from billing only. A plan by agreement is not here."""
         out = {f: {t: s._local(account, usd, v[4] != "developer") for t, usd in zip(v[2], v[3]) if usd and t != "enterprise"}
-               for f, v in B.FAMILIES.items() if v[4] not in B.BUNDLE_KINDS}
+               for f, v in B.FAMILIES.items()}
         out["storefront"] = {t: s._local(account, usd) for t, usd in zip(B.STOREFRONT_TIERS, B.STOREFRONT_PRICES) if usd}
         out[B.BOOKING_BUSINESS] = {t: s._local(account, usd) for t, usd in zip(B.BOOKING_BUSINESS_TIERS, B.BOOKING_BUSINESS_PRICES) if usd}
         return out

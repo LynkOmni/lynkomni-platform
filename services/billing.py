@@ -30,8 +30,8 @@ FAMILIES = {
  "lynkdev":      ("LynkOmni Developer Infrastructure", "LynkDev", ("free", "starter", "business", "enterprise"), (0, 500, 2500, 15000), "developer"),
  "lynkbooking":  ("LynkOmni Bookings Membership", "LynkBooking", MT, (0, 1.99, 3.99, 7.99), "consumer"),   # BOOKING UPDATE (2026-11-18): the customer membership, shown as LynkBooking Pass; was 4.99, 9.99, 19.99
  "lynkessential": ("LynkOmni Essentials Membership", "LynkEssential", MT, (0, 2.99, 5.99, 11.99), "consumer"),
- # LOCATION UPDATE (owner approved 2026-11-26, blueprint 91): four products on one shared location core, each its own family outside
- # LynkSuite. LynkMotion has three ladders (Land, Sea, Air) that replace its earlier $0/$9/$29/$79; LynkGuard is unchanged.
+ # LOCATION UPDATE (owner approved 2026-11-26, blueprint 91): four products on one shared location core, each its own
+ # family. LynkMotion has three ladders (Land, Sea, Air) that replace its earlier $0/$9/$29/$79; LynkGuard is unchanged.
  "lynkmotion_land": ("LynkOmni Motion Land", "LynkMotion Land", MT, (0, 15, 49, 149), "movement"),   # everyday tracking: vehicles, things, workers on shift
  "lynkmotion_sea":  ("LynkOmni Motion Sea", "LynkMotion Sea", MT, (0, 19, 69, 199), "movement"),     # vessels
  "lynkmotion_air":  ("LynkOmni Motion Air", "LynkMotion Air", MT, (0, 29, 99, 299), "movement"),     # aircraft and drones

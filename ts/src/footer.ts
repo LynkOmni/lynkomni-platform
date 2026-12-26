@@ -73,7 +73,7 @@ export function columns(lang: string, words?: Words): Column[] {
   WORDS = words; LANG = lang;
   const tt = (k: string): string => say(lang, words, k);
   const cols: Omit<Column, "span">[] = [
-    { id: "products", title: tt("products"), items: [brand("suite", "LynkSuite", "/suite"), brand("pos", "LynkPOS", "/pos"), brand("stock", "LynkStock", "/stock"), brand("acc", "LynkAcc", "/accounting"), brand("inv", "LynkInv", "/invoicing"), brand("crm", "LynkCRM", "/crm"), brand("ops", "LynkOps", "/ops"),
+    { id: "products", title: tt("products"), items: [brand("pos", "LynkPOS", "/pos"), brand("stock", "LynkStock", "/stock"), brand("acc", "LynkAcc", "/accounting"), brand("inv", "LynkInv", "/invoicing"), brand("crm", "LynkCRM", "/crm"),
       brand("stat", "LynkStat", "/analytics"), brand("grow", "LynkGrow", "/marketing"), brand("rewards", "LynkRewards", "/loyalty"), brand("chat", "LynkChat", "/chat"),
       brand("vcard", "LynkVCard", "/cards"), brand("exchange", "LynkExchange", "/exchange"), brand("assist", "LynkAssist", "/assistant"), txt(lang, "pricing", "pricing", "/pricing")] },
     { id: "move", title: tt("move"), items: [brand("map", "LynkMap", "/map"), brand("motion", "LynkMotion", "/motion"), brand("trace", "LynkTrace", "/tracking"), brand("guard", "LynkGuard", "/guard"),

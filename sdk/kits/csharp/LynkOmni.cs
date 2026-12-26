@@ -60,7 +60,6 @@ public sealed class GuardApi { public Records Assets { get; } public Records Rul
 public sealed class SentryApi { public Records Alerts { get; } public Records Incidents { get; } internal SentryApi(LynkOmniClient k) { Alerts = new(k, "sentry", "alerts", "lg"); Incidents = new(k, "sentry", "incidents", "lg"); } }
 public sealed class CctvApi { public Records Cameras { get; } public Records Clips { get; } public Records Alarms { get; } internal CctvApi(LynkOmniClient k) { Cameras = new(k, "cctv", "cameras", "lg"); Clips = new(k, "cctv", "clips", "lg"); Alarms = new(k, "cctv", "alarms", "lg"); } }
 public sealed class GateApi { public Records Lanes { get; } public Records Passages { get; } public Records Passes { get; } internal GateApi(LynkOmniClient k) { Lanes = new(k, "gate", "lanes", "lg"); Passages = new(k, "gate", "passages", "lg"); Passes = new(k, "gate", "passes", "lgmc"); } }
-public sealed class OpsApi { public Records Apps { get; } public Records Records { get; } internal OpsApi(LynkOmniClient k) { Apps = new(k, "ops", "apps", "lg"); Records = new(k, "ops", "records", "lgmc"); } }
 public sealed class StorefrontApi { public Records Listings { get; } public Records Orders { get; } public Records Reviews { get; } public Records Returns { get; } public Records Problems { get; } internal StorefrontApi(LynkOmniClient k) { Listings = new(k, "storefront", "listings", "lgmc"); Orders = new(k, "storefront", "orders", "lg"); Reviews = new(k, "storefront", "reviews", "lg"); Returns = new(k, "storefront", "returns", "lg"); Problems = new(k, "storefront", "problems", "lg"); } }
 public sealed class TranslationApi { public Records Texts { get; } internal TranslationApi(LynkOmniClient k) { Texts = new(k, "translation", "texts", "m"); } }
 public sealed class DevicesApi { public Records Devices { get; } public Records Connections { get; } internal DevicesApi(LynkOmniClient k) { Devices = new(k, "devices", "devices", "lg"); Connections = new(k, "devices", "connections", "lgmc"); } }
@@ -108,7 +107,6 @@ public sealed partial class LynkOmniClient {
   public SentryApi Sentry { get; private set; } = null!;
   public CctvApi Cctv { get; private set; } = null!;
   public GateApi Gate { get; private set; } = null!;
-  public OpsApi Ops { get; private set; } = null!;
   public StorefrontApi Storefront { get; private set; } = null!;
   public TranslationApi Translation { get; private set; } = null!;
   public DevicesApi Devices { get; private set; } = null!;
@@ -128,7 +126,7 @@ public sealed partial class LynkOmniClient {
   public AcademyApi Academy { get; private set; } = null!;
   public PropertyApi Property { get; private set; } = null!;
   public JobsApi Jobs { get; private set; } = null!;
-  void Fill() { Pos = new(this); Accounting = new(this); Invoicing = new(this); Crm = new(this); Stock = new(this); Rewards = new(this); Analytics = new(this); Growth = new(this); Chat = new(this); Support = new(this); Payments = new(this); Recovery = new(this); Checkout = new(this); Assistant = new(this); Cards = new(this); Developer = new(this); Bookings = new(this); Essentials = new(this); MotionLand = new(this); MotionSea = new(this); MotionAir = new(this); Map = new(this); Trace = new(this); Guard = new(this); Sentry = new(this); Cctv = new(this); Gate = new(this); Ops = new(this); Storefront = new(this); Translation = new(this); Devices = new(this); Identity = new(this); Usernames = new(this); Documents = new(this); Attendance = new(this); Queue = new(this); Survey = new(this); Exchange = new(this); Bet = new(this); Voting = new(this); Check = new(this); Hr = new(this); Projects = new(this); School = new(this); Academy = new(this); Property = new(this); Jobs = new(this); }
+  void Fill() { Pos = new(this); Accounting = new(this); Invoicing = new(this); Crm = new(this); Stock = new(this); Rewards = new(this); Analytics = new(this); Growth = new(this); Chat = new(this); Support = new(this); Payments = new(this); Recovery = new(this); Checkout = new(this); Assistant = new(this); Cards = new(this); Developer = new(this); Bookings = new(this); Essentials = new(this); MotionLand = new(this); MotionSea = new(this); MotionAir = new(this); Map = new(this); Trace = new(this); Guard = new(this); Sentry = new(this); Cctv = new(this); Gate = new(this); Storefront = new(this); Translation = new(this); Devices = new(this); Identity = new(this); Usernames = new(this); Documents = new(this); Attendance = new(this); Queue = new(this); Survey = new(this); Exchange = new(this); Bet = new(this); Voting = new(this); Check = new(this); Hr = new(this); Projects = new(this); School = new(this); Academy = new(this); Property = new(this); Jobs = new(this); }
 }
 // </register>
 

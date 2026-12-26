@@ -623,12 +623,6 @@ def _track_numbers():
     return {"base": "https://shop.lynkomni.com/track/", "kinds": sorted(p[len("/track/{"):-1] for p in paths if re.fullmatch(r"/track/\{LO[A-Z]+\}", p))}
 
 
-def _plan_finder():
-    """What the website's plan finder works from (core/plan_finder.py data, from billing): never typed in a page."""
-    from core import plan_finder
-    return plan_finder.data()
-
-
 def map_page():
     """LynkMap's page (MAP): its plans and API prices from billing, never typed in the page."""
     full, short, tiers, prices = billing.FAMILIES["lynkmap"][:4]
@@ -695,7 +689,7 @@ def saver_plans():
     with open(os.path.join(ROOT, "catalog", "navigation.v1.json"), encoding="utf-8") as f:
         group_of = {fam: g["label_key"] for g in json.load(f)["groups"] for fam in g["families"]}
     return {"saverPlans": [{"family": p["family"], "name": billing.FAMILIES[p["family"]][1], "group": group_of.get(p["family"], ""), "tiers": list(billing.FAMILIES[p["family"]][2]),
-                            "cents": [int(Decimal(str(x)) * 100) for x in billing.FAMILIES[p["family"]][3]], **({} if build_sections.built(p["family"]) else {"soon": True})} for p in products if p["family"] not in ("lynkops", "lynksuite")]}
+                            "cents": [int(Decimal(str(x)) * 100) for x in billing.FAMILIES[p["family"]][3]], **({} if build_sections.built(p["family"]) else {"soon": True})} for p in products]}
 
 
 def saver_short():
@@ -748,11 +742,10 @@ def site():
         reg_langs = json.load(f)["languages"]
     langs = len([v for v in reg_langs.values() if not v.get("form_of")])   # Serbian Latin is a written form of Serbian, not another language
     counts = {"products": len(out), "languages": langs, "packs": len(reg_langs), "countries": len([x for x in os.listdir(packs_dir) if x.endswith(".json") and x != "XX.json"])}
-    suite = {"members": list(billing.SUITE_MEMBERS), "family": "lynksuite"}
-    return {"site": {"open": open_, "counts": counts, "recommended": reg["recommended_tier"]["tier"], "yearlyMonths": billing.YEARLY_MONTHS, "suite": suite, "chart": chart, "products": out, "groups": [{"id": g["id"], "label": g["label_key"], "families": g["families"]} for g in groups],
+    return {"site": {"open": open_, "counts": counts, "recommended": reg["recommended_tier"]["tier"], "yearlyMonths": billing.YEARLY_MONTHS, "chart": chart, "products": out, "groups": [{"id": g["id"], "label": g["label_key"], "families": g["families"]} for g in groups],
                      "pages": [{k: v for k, v in p.items() if k in ("url", "kind", "title_key", "description_key", "breadcrumb", "langs")} for p in pages if p["breadcrumb"][-1] in built],
                      "planned": sorted(p["breadcrumb"][-1] for p in pages if p["breadcrumb"][-1] not in built),
-                     "gone": _gone_paths(), "solutions": reg["solutions"]["pages"], "contacts": _site_contacts(), "apis": _api_families(), "comparisons": {k: v for k, v in reg["comparisons"].items() if k != "rule"}, "quality": _assist_quality(), "company": {k: v for k, v in reg["company"].items() if k != "rule"}, "finder": _plan_finder(), "track": _track_numbers(), "tools": reg["tools"]["list"], "templates": reg["templates"]["list"], "industries": reg["industries"]["pages"], "glossary": reg["glossary"]["terms"], "adPolicy": _ad_policy(), "vote": _vote_facts(), "runs": _emulator_needs(), "map": _map_countries(), "hardware": _hardware_kinds(), "models": _device_models(), "guides": {k: {th: svg(visuals.get(f"guide-connect-{k}", th).path) for th in ("light", "dark")} for k in ("usb", "bluetooth", "network")}, "deliveryShareBps": billing.SERVICE_FEES["delivery_share_bps"], "api": {"prices": dict(billing.API_PRICES), "free": dict(billing.API_FREE_MONTHLY), "discount_bps": billing.API_BUSINESS_DISCOUNT_BPS, "family": "lynkdev", "discount_tier": "business"}, "sales": {k: reg["sales"][k] for k in ("larger_buyer", "hand_over_page", "next_pages")},
+                     "gone": _gone_paths(), "solutions": reg["solutions"]["pages"], "contacts": _site_contacts(), "apis": _api_families(), "comparisons": {k: v for k, v in reg["comparisons"].items() if k != "rule"}, "quality": _assist_quality(), "company": {k: v for k, v in reg["company"].items() if k != "rule"}, "track": _track_numbers(), "tools": reg["tools"]["list"], "templates": reg["templates"]["list"], "industries": reg["industries"]["pages"], "glossary": reg["glossary"]["terms"], "adPolicy": _ad_policy(), "vote": _vote_facts(), "runs": _emulator_needs(), "map": _map_countries(), "hardware": _hardware_kinds(), "models": _device_models(), "guides": {k: {th: svg(visuals.get(f"guide-connect-{k}", th).path) for th in ("light", "dark")} for k in ("usb", "bluetooth", "network")}, "deliveryShareBps": billing.SERVICE_FEES["delivery_share_bps"], "api": {"prices": dict(billing.API_PRICES), "free": dict(billing.API_FREE_MONTHLY), "discount_bps": billing.API_BUSINESS_DISCOUNT_BPS, "family": "lynkdev", "discount_tier": "business"}, "sales": {k: reg["sales"][k] for k in ("larger_buyer", "hand_over_page", "next_pages")},
                      "storage": _storage_lite()}}
 
 

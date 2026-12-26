@@ -49,7 +49,6 @@ module LynkOmni
     "sentry" => { "alerts" => "lg", "incidents" => "lg" }.freeze,
     "cctv" => { "cameras" => "lg", "clips" => "lg", "alarms" => "lg" }.freeze,
     "gate" => { "lanes" => "lg", "passages" => "lg", "passes" => "lgmc" }.freeze,
-    "ops" => { "apps" => "lg", "records" => "lgmc" }.freeze,
     "storefront" => { "listings" => "lgmc", "orders" => "lg", "reviews" => "lg", "returns" => "lg", "problems" => "lg" }.freeze,
     "translation" => { "texts" => "m" }.freeze,
     "devices" => { "devices" => "lg", "connections" => "lgmc" }.freeze,

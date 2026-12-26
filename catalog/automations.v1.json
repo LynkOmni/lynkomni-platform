@@ -922,7 +922,7 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "implemented_by": "core/plan_finder.py find (ts/src/planfinder.ts planFinder; services/site_automations.py on LynkFlow)"
+   "implemented_by": "core/plan_finder.py find (ts/src/orbitsite.ts mixer; services/site_automations.py on LynkFlow)"
   },
   {
    "id": "sales-questions",

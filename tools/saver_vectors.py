@@ -15,8 +15,6 @@ def plan_items():
     """Every paid plan with a fixed price, in US cents a month, from billing only: {id: {tier: cents}}."""
     out = {}
     for f, v in b.FAMILIES.items():
-        if v[4] in b.BUNDLE_KINDS:
-            continue
         out[f] = {t: int(round(p * 100)) for t, p in zip(v[2], v[3]) if p and t != "enterprise"}
     out[b.BOOKING_BUSINESS] = {t: p * 100 for t, p in zip(b.BOOKING_BUSINESS_TIERS, b.BOOKING_BUSINESS_PRICES) if p}
     out["storefront"] = {t: p * 100 for t, p in zip(b.STOREFRONT_TIERS, b.STOREFRONT_PRICES) if p}
