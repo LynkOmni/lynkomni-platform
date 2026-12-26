@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "ff215ec819dfc72228e96dbe123eb386b0789ce0c6c3679f47303c5a953fcdcf",
+ "source_sha256": "3fc15adbc51b1747a6d802d6a149a4802f8c4477391cbfa431857a7aa73c81e1",
  "texts": {
   "em_account_close_requested": "ستاسو حساب به وتړل شي",
   "em_account_created": "ستاسو د LynkOmni حساب چمتو دی",
@@ -24,6 +24,7 @@
   "em_blog_review_due": "یوه لیکنه باید وکتل شي",
   "em_blog_weekly_digest": "دا اوونۍ په LynkBlog کې",
   "em_board_pack_ready": "د بورډ راپور چمتو دی",
+  "em_booking_place_free": "اوس ستاسو لپاره یو ځای خالي دی",
   "em_booking_place_gone": "مهرباني وکړئ بل ځای وټاکئ",
   "em_confirm_your_number": "مهرباني وکړئ خپله د ټیلیفون شمېره تایید کړئ",
   "em_consent_ending": "هغه اجازه چې تاسو ورکړې ژر پای ته رسېږي",

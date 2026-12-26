@@ -193,6 +193,11 @@ class Platform(_Base):
         s.flow.on_tick.append(lambda kind, subjects, now: (s.saved_layouts.tick(now), [])[1] if kind == "daily" else [])
         from services.booking_automations import register as register_booking_8
         register_booking_8(s.flow, s)                         # LynkBooking's automations of build section 8 (blueprint 64.11, 64.12, 63.4)
+        from services.booking_automations import FIND as BOOKING_FIND
+        from services.bookings import LiveBookings
+        s.booking_auto_most = BOOKING_FIND["trip"]["options"]
+        s.bookings = LiveBookings(s)                           # every business's own bookings, kept in the cloud: one place decides (BOOKING UPDATE, section 8)
+        s.flow.on_tick.insert(0, lambda kind, subjects, now: s.bookings.tick(now) and [])   # first, so that the automations see what is free now
         s.flow.on_tick.append(lambda kind, subjects, now: s.booking_links.tick(now) and [])  # a link whose place is no longer kept stops by itself
         from services.travel import Travel
         s.travel = Travel(s)                                  # LynkBooking's flights in the cloud (blueprint 64.12, section 8); no supplier is signed

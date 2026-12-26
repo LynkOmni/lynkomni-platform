@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr-Latn",
  "native": "Srpski (latinica)",
- "source_sha256": "ff215ec819dfc72228e96dbe123eb386b0789ce0c6c3679f47303c5a953fcdcf",
+ "source_sha256": "3fc15adbc51b1747a6d802d6a149a4802f8c4477391cbfa431857a7aa73c81e1",
  "texts": {
   "em_account_close_requested": "Vaš nalog će biti zatvoren",
   "em_account_created": "Vaš LynkOmni nalog je spreman",
@@ -24,6 +24,7 @@
   "em_blog_review_due": "Objavu treba proveriti",
   "em_blog_weekly_digest": "Ove nedelje na LynkBlog",
   "em_board_pack_ready": "Izveštaj za upravu je spreman",
+  "em_booking_place_free": "Sada ima slobodno mesto za vas",
   "em_booking_place_gone": "Izaberite drugo mesto",
   "em_confirm_your_number": "Potvrdite svoj broj telefona",
   "em_consent_ending": "Dozvola koju ste dali uskoro ističe",

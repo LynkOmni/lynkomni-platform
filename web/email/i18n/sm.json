@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "ff215ec819dfc72228e96dbe123eb386b0789ce0c6c3679f47303c5a953fcdcf",
+ "source_sha256": "3fc15adbc51b1747a6d802d6a149a4802f8c4477391cbfa431857a7aa73c81e1",
  "texts": {
   "em_account_close_requested": "O le a tapunia lau teugatupe",
   "em_account_created": "Ua sauni lau teugatupe LynkOmni",
@@ -24,6 +24,7 @@
   "em_blog_review_due": "E tatau ona siaki se tusiga",
   "em_blog_weekly_digest": "O lenei vaiaso i le LynkBlog",
   "em_board_pack_ready": "Ua sauni le lipoti a le komiti faafoe",
+  "em_booking_place_free": "Ua avanoa nei se nofoaga mo oe",
   "em_booking_place_gone": "Faamolemole filifili se isi nofoaga",
   "em_confirm_your_number": "Faʻamolemole faʻamaonia lau numera telefoni",
   "em_consent_ending": "O le a lata ona muta se faʻatagaga na e tuuina mai",

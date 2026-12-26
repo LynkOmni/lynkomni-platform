@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ta",
  "native": "தமிழ்",
- "source_sha256": "ff215ec819dfc72228e96dbe123eb386b0789ce0c6c3679f47303c5a953fcdcf",
+ "source_sha256": "3fc15adbc51b1747a6d802d6a149a4802f8c4477391cbfa431857a7aa73c81e1",
  "texts": {
   "em_account_close_requested": "உங்கள் கணக்கு மூடப்படும்",
   "em_account_created": "உங்கள் LynkOmni கணக்கு தயார்",
@@ -24,6 +24,7 @@
   "em_blog_review_due": "ஒரு பதிவைச் சரிபார்க்க வேண்டும்",
   "em_blog_weekly_digest": "இந்த வாரம் LynkBlog தளத்தில்",
   "em_board_pack_ready": "வாரிய அறிக்கை தயார்",
+  "em_booking_place_free": "இப்போது உங்களுக்காக ஓர் இடம் காலியாக உள்ளது",
   "em_booking_place_gone": "வேறொரு இடத்தைத் தேர்ந்தெடுக்கவும்",
   "em_confirm_your_number": "உங்கள் தொலைபேசி எண்ணை உறுதிப்படுத்துங்கள்",
   "em_consent_ending": "நீங்கள் அளித்த அனுமதி விரைவில் முடிகிறது",

@@ -1,0 +1,109 @@
+"""LynkBooking in the cloud (services/bookings.py): one place decides, the log is right, and nothing leaks. Every expected figure is worked by hand beside it."""
+import json, os, subprocess, sys, time, unittest
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+from contract.tools.validate_contract import uuid4  # noqa: E402
+from services.bookings import LiveBookings  # noqa: E402
+from services.platform import Platform  # noqa: E402
+
+T0 = 1796720400                                                              # 8 December 2026, 09:00 UTC, a Tuesday; New York is 5 hours behind
+H, D = 3600, 86400
+
+
+class Base(unittest.TestCase):
+    def setUp(self):
+        os.environ.pop("LYNK_MODE", None)
+        self.p = Platform(); self.m = uuid4(); self.p.register(self.m, "US"); self.b = self.p.bookings; self.t = T0; self.sent = []
+        real = self.p.notifier.notify; self.p.notifier.notify = lambda kid, person, *a, **k: (self.sent.append((kid, person)), real(kid, person, *a, **k))[1]
+        self.p.shared.set_role(self.m, "max", "manager", self.m); self.p.shared.set_role(self.m, "dee", "staff", self.m)
+        self.place = self.ok(self.m, "place", name="Main", zone="America/New_York")["id"]
+        self.ann = self.ok(self.m, "unit", place=self.place, name="Ann", kind="person")["id"]
+        self.cut = self.ok(self.m, "service", place=self.place, name="Cut", way="time", kind="appointment", price=5000, currency="USD", more={"minutes": 60, "needs": [[self.ann]], "late_bp": 5000})["id"]
+
+    def do(self, who, op, m=None, **a): return self.b.call(who, m or self.m, op, a, self.t)
+    def ok(self, who, op, m=None, **a): r = self.do(who, op, m, **a); self.assertTrue(r["ok"], (op, r)); return r
+    def log(self): return [(e["type"], e["payload"]) for e in self.p.c.store.since(self.m, 0) if e["type"].startswith("Booking")]
+    def types(self): return [t for t, _ in self.log()]
+    def at(self, h): return {"start": T0 + h * H, "guests": 1}
+
+
+class OnePlace(Base):
+    def test_two_phones_want_the_same_hour_and_one_gets_it(self):
+        a = self.ok("cu1", "hold", service=self.cut, ask=self.at(30), key="k1")
+        self.assertEqual(self.do("cu2", "hold", service=self.cut, ask=self.at(30))["why"], "full")
+        self.assertEqual(self.ok("cu1", "hold", service=self.cut, ask=self.at(30), key="k1")["id"], a["id"], "the same press twice is one place")
+        self.assertEqual(self.do("cu2", "book", booking=a["id"])["why"], "none", "another person's booking")
+        r = self.ok("cu1", "book", booking=a["id"]); self.assertEqual(len(r["code"]), 10)
+        self.assertEqual(self.types(), ["BookingConfirmed"]); e = self.log()[0][1]
+        self.assertEqual((e["starts_at"], e["minutes"], e["total"], e["source"]), ("2026-12-09T15:00:00Z", 60, 5000, "lynkbooking"))
+        self.assertNotIn("cu1", json.dumps(self.log())); self.assertNotIn(r["code"], json.dumps(self.log()))
+        self.assertEqual(self.sent, [("booking_confirmed", "cu1")])
+        self.assertEqual([x["id"] for x in self.ok("cu1", "mine")["bookings"]], [a["id"]]); self.assertEqual(self.ok("cu2", "mine")["bookings"], [])
+
+    def test_it_is_all_still_there_after_a_restart(self):
+        a = self.ok("cu1", "hold", service=self.cut, ask=self.at(30)); code = self.ok("cu1", "book", booking=a["id"])["code"]; w = self.ok("cu2", "wait", service=self.cut, ask=self.at(30))["id"]
+        self.b.live.clear(); self.assertEqual(self.do("cu3", "hold", service=self.cut, ask=self.at(30))["why"], "full"); self.assertEqual(self.ok("cu2", "waits")["waits"][0]["id"], w)
+        self.t = T0 + 29 * H + 60; self.assertEqual(self.do("cu1", "door", code=code, place=self.place)["answer"], "not_valid", "a customer never opens the door")
+        self.b.live.clear(); self.assertEqual(self.ok("dee", "door", code=code, place=self.place)["booking"], a["id"]); self.assertEqual(self.do("dee", "door", code=code, place=self.place)["answer"], "used"); self.assertEqual(self.types(), ["BookingConfirmed", "BookingCheckedIn"])
+
+
+class Money(Base):
+    def test_only_the_provider_makes_it_paid_and_a_cancelled_one_is_owed_back(self):
+        a = self.ok("cu1", "hold", service=self.cut, ask=self.at(80)); self.assertNotIn("paid", self.b.ops)
+        self.assertTrue(self.b.paid(a["id"], 5000, "pr1", self.t)["code"]); self.b.paid(a["id"], 5000, "pr1", self.t)
+        self.assertEqual(self.types(), ["BookingConfirmed", "BookingPaid"]); self.assertEqual(self.log()[1][1]["part"], "full")
+        self.t += 60 * H                                                    # 20 hours before: free until 24 hours before, so half is kept: 2,500
+        r = self.ok("cu1", "cancel", booking=a["id"]); self.assertEqual((r["fee"], r["owed_back"]), (2500, 2500)); self.assertEqual(self.ok(self.m, "back")["owed"], [{"booking": a["id"], "amount": 2500, "currency": "USD"}])
+        self.assertEqual(self.do("dee", "back")["why"], "not_allowed")
+        self.b.refunded(a["id"], 2500, "rf1", self.t); self.b.refunded(a["id"], 2500, "rf1", self.t); self.assertEqual(self.types(), ["BookingConfirmed", "BookingPaid", "BookingCancelled", "BookingRefunded"]); self.assertEqual(self.ok(self.m, "back")["owed"], [])
+
+    def test_a_payment_that_came_too_late_books_nothing_and_is_owed_back(self):
+        a = self.ok("cu1", "hold", service=self.cut, ask=self.at(30)); self.t += 700; b = self.ok("cu2", "hold", service=self.cut, ask=self.at(30)); self.ok("cu2", "book", booking=b["id"])
+        r = self.b.paid(a["id"], 5000, "pr1", self.t); self.assertEqual((r["why"], r["owed_back"]), ("place_gone", 5000)); self.assertEqual(self.types(), ["BookingConfirmed"]); self.assertEqual(self.ok("cu1", "mine")["bookings"][0]["owed_back"], 5000)
+
+    def test_several_people_pay_one_booking(self):
+        a = self.ok("cu1", "hold", service=self.cut, ask=self.at(30)); self.p.booking_links.paid_in_full(self.m, a["id"]); self.assertEqual(self.types(), ["BookingConfirmed"], "each part is written by booking_links, once"); self.assertEqual(self.ok("cu1", "mine")["bookings"][0]["paid"], 5000)
+
+
+class Together(Base):
+    def test_yes_to_the_reminder_keeps_the_place_and_no_answer_frees_it(self):
+        for who, h in (("cu1", 30), ("cu2", 32)): self.ok(who, "book", booking=self.ok(who, "hold", service=self.cut, ask=self.at(h))["id"])
+        self.t = T0 + 9 * H; self.p.flow.tick("hourly", [self.m], now=self.t)                                   # within a day of both: asked, and reminded once
+        self.assertEqual(self.p.message_desk.reply_text("cu1", self.m, "yes", self.t)["result"], "coming"); self.t += 12 * H; self.p.flow.tick("hourly", [self.m], now=self.t)
+        self.assertEqual([x["state"] for w in ("cu1", "cu2") for x in self.ok(w, "mine")["bookings"]], ["confirmed"]); self.assertEqual(self.types()[-1], "BookingCancelled"); self.assertEqual(self.log()[-1][1]["by"], "business")
+
+    def test_the_first_person_waiting_is_offered_what_came_free(self):
+        a = self.ok("cu1", "hold", service=self.cut, ask=self.at(60)); self.ok("cu1", "book", booking=a["id"]); self.ok("cu2", "wait", service=self.cut, ask=self.at(60)); self.ok("cu3", "wait", service=self.cut, ask=self.at(60)); self.ok("cu1", "cancel", booking=a["id"])
+        self.assertIn(("booking_place_free", "cu2"), self.sent); self.assertNotIn(("booking_place_free", "cu3"), self.sent); o = self.ok("cu2", "waits")["waits"][0]["offer"]; self.assertEqual(o["until"], T0 + 1800)
+        self.t += 1801; self.p.flow.tick("hourly", [self.m], now=self.t); self.assertIn(("booking_place_free", "cu3"), self.sent); self.assertEqual(self.do("cu2", "book", booking=o["booking"])["why"], "hold_over")
+
+    def test_a_late_flight_moves_the_booked_time_only_when_the_person_says_so(self):
+        m2 = uuid4(); self.p.register(m2, "US"); pl = self.ok(m2, "place", m2, name="Port", zone="America/New_York")["id"]; sv = self.ok(m2, "service", m2, place=pl, name="Ferry", way="tickets", kind="tour", price=3000, currency="USD")["id"]
+        ss = self.ok(m2, "session", m2, service=sv, **{"from": T0 + 50 * H}, minutes=120, room=20)["id"]; f = self.ok("cu1", "hold", m2, service=sv, ask={"session": ss, "guests": 1}); self.ok("cu1", "book", m2, booking=f["id"])
+        a = self.ok("cu1", "hold", service=self.cut, ask=self.at(53)); self.ok("cu1", "book", booking=a["id"]); A = self.p.booking_auto; A.late("cu1", m2, f["id"], 120, now=self.t)                          # in at 54 h, an hour after the cut began
+        (_, trip), = A.trips.items(); part = trip["parts"][0]; self.assertEqual(part["booking"], a["id"]); o = part["options"][0]; self.assertGreaterEqual(o["starts_at"], T0 + 54 * H); self.assertEqual(o["more"], 0)
+        self.assertEqual(self.ok("cu1", "mine")["bookings"][0]["from"], T0 + 53 * H, "nothing moves by itself"); self.assertEqual(A.choose("cu1", trip["id"], a["id"], o["id"]), "moved"); self.assertEqual(self.ok("cu1", "mine")["bookings"][0]["from"], o["starts_at"])
+
+    def test_a_price_somebody_follows_comes_from_the_live_engine(self):
+        self.p.billing.set_plan("ann", "lynkbooking", "plus"); r = self.ok(self.m, "unit", place=self.place, name="Room", kind="room")["id"]; sv = self.ok(self.m, "service", place=self.place, name="Room", way="nights", kind="stay", price=9000, currency="USD", more={"needs": [[r]]})["id"]; ask = {"date": "2026-12-20", "nights": 2, "guests": 1}
+        self.p.booking_auto.follow("ann", f"{self.m}/{sv}", ask, 17000, "USD"); self.b.engine(self.m).s["services"][sv]["price"] = 8500; self.p.flow.tick("hourly", ["ann"], now=self.t); self.assertIn(("booking_price_fell", "ann"), self.sent)      # 2 nights at 85.00 are 170.00
+
+
+class Offline(Base):
+    def test_two_desks_without_internet_and_nothing_is_dropped(self):
+        x = {"service": self.cut, "ask": self.at(30), "customer": "walk-in 1", "t": T0 - 60, "digest": "d1", "key": "a"}; r = self.ok("dee", "join", list=[x, {**x, "key": "b", "t": T0 - 30, "digest": "d2"}, x]); self.assertEqual((len(r["added"]), len(r["clashes"]), r["again"]), (1, 1, 1))
+        self.assertEqual(self.types(), ["BookingConfirmed"], "a clash is not booked before a manager settled it"); self.assertEqual(self.do("cu1", "join", list=[x])["why"], "not_allowed"); self.assertEqual(self.do("dee", "clash", booking=r["clashes"][0], ask=self.at(33))["why"], "not_allowed")
+        self.ok("max", "clash", booking=r["clashes"][0], ask=self.at(33)); self.assertEqual(self.types(), ["BookingConfirmed", "BookingConfirmed"]); d = self.ok("dee", "day", place=self.place, date="2026-12-09")["day"]; self.assertEqual([y["from"] for y in d], [T0 + 30 * H, T0 + 33 * H]); self.assertNotIn("walk-in", json.dumps(d))
+
+
+class Closed(Base):
+    def test_a_role_that_was_taken_away_stops_at_once_and_nonsense_changes_nothing(self):
+        self.ok("dee", "day", place=self.place, date="2026-12-09"); self.p.shared.set_role(self.m, "dee", "auditor", self.m); self.assertEqual(self.do("dee", "block", unit=self.ann, **{"from": T0, "to": T0 + H})["why"], "not_allowed")
+        for op, a in (("hold", {}), ("hold", {"service": self.cut, "ask": {"start": "x", "guests": 1}}), ("cancel", {"booking": "zz"}), ("paid", {}), ("service", {"name": 1}), ("day", None)): self.assertFalse(self.b.call("cu1", self.m, op, a, self.t)["ok"], op)
+        self.assertEqual(self.do("cu1", "place", name="Mine", zone="UTC")["why"], "not_allowed"); self.assertEqual(self.types(), [])
+
+    def test_the_page_and_the_cloud_still_agree(self): self.assertEqual(subprocess.run([sys.executable, os.path.join(ROOT, "tools", "bookings_vectors.py"), "--check"], capture_output=True, text=True).returncode, 0)
+
+
+if __name__ == "__main__": unittest.main()

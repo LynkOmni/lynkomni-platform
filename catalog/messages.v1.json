@@ -2999,6 +2999,26 @@
    "note": "The hall, airline or bus company changed its layout and a place the person bought is no longer there: they choose another free place or their money back (services/layouts.py)"
   },
   {
+   "id": "booking_place_free",
+   "area": "bookings",
+   "trigger": "a place became free for somebody on the waiting list",
+   "audience": "customer",
+   "basis": "transaction",
+   "priority": "high",
+   "channels": [
+    "bell",
+    "push",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "update",
+   "can_turn_off": true,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 8,
+   "note": "A place became free: the first person it suits on the waiting list is offered it for half an hour, then the next one (services/bookings.py)"
+  },
+  {
    "id": "layout_deletes_soon",
    "area": "bookings",
    "trigger": "a saved layout goes in 7 days or in 1 day",
