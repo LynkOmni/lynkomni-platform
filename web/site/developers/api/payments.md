@@ -26,6 +26,19 @@ curl "https://api.lynkomni.com/v1/payments/payments" \
   -H "Authorization: Bearer $LYNKOMNI_KEY"
 ```
 
+## payments:payments.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| sale | text | Yes |
+| method | text | No |
+| amount_minor | money | No |
+| currency | text | No |
+| state | text | No |
+| made_at | time | No |
+| changed_at | time | No |
+
 ## What your server can hear about
 
 | Notice | Record |

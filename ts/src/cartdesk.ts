@@ -23,6 +23,12 @@ const CD_STATE: Record<CdLink["state"], string> = { open: "ckd_open", part_paid:
 const CD_STEP: Record<string, string> = { opened: "gr_ev_opened", went_on: "ckd_f_went", asked: "ckd_f_asked", paid: "of_state_paid" };
 const CD_EVERY = ["week", "two_weeks", "month"] as const;
 
+/** The record to add where the seller bought their domain, and whether it was looked for; also the Storefront's own address (ts/src/marketpublic.ts). */
+export function cdRecordHtml(o: { t: CdLook["t"]; esc: CdLook["esc"] }, record: string, D: { host: string; token: string; asked: boolean }, check: string, copy: string): string {
+  const { t, esc } = o, row = (k: string, v: string): string => `<div class="kv"><dt>${esc(t(k))}</dt><dd dir="ltr" data-names="off">${esc(v)}</dd></div>`;
+  return `<div class="card" data-item="cart_record"><p>${esc(t("ckd_d_how"))}</p><dl class="ms-fig">${row("of_col_type", "TXT")}${row("ppl_at_name", `${record}.${D.host}`)}${row("of_col_value", D.token)}</dl>${D.asked ? noticeHtml(t, { level: "info", text: t("ckd_d_not") }) : ""}<div class="ms-acts">${check}<button type="button" class="ghost inline" data-act="${copy}"><span>${esc(t("sv_copy"))}</span></button></div></div>`;
+}
+
 export class CartDesk {
   tab: CdTab = "links"; told: { level: "success" | "error" | "info"; text: string; how?: string; field?: string } | null = null; made = "";
   private adding = false; private f: Record<string, string> = {}; private asking = "";
@@ -78,7 +84,7 @@ export class CartDesk {
     const { t, esc } = o, D = this.d.domain, now = `<div class="card"><p class="sub">${esc(t("ckd_d_now"))}</p><p class="ck-url" dir="ltr" data-names="off">${esc(D?.on ? `${D.host}${CHECKOUT.link.path}` : `pay.lynkomni.com${CHECKOUT.link.path}`)}</p>${D?.on ? `<p class="sub">${esc(t("ckd_d_pay"))}</p>` : ""}</div>`;
     const look = `<div class="card"><h2>${esc(t("bd_title"))}</h2><p class="sub">${esc(t("ckd_look"))}</p><div class="ms-acts"><button type="button" class="ghost inline" data-act="view:brand"><span>${esc(t("bd_title"))}</span></button></div></div>`;
     if (!this.d.has.domain) return `${now}${planPreviewHtml(t, "ckd_higher", "gw_slug")}${look}`;
-    const rec = D && !D.on ? `<div class="card" data-item="cart_record"><p>${esc(t("ckd_d_how"))}</p><dl class="ms-fig"><div class="kv"><dt>${esc(t("of_col_type"))}</dt><dd dir="ltr">TXT</dd></div><div class="kv"><dt>${esc(t("ppl_at_name"))}</dt><dd dir="ltr" data-names="off">${esc(`${CHECKOUT.cart.domain.record}.${D.host}`)}</dd></div><div class="kv"><dt>${esc(t("of_col_value"))}</dt><dd dir="ltr" data-names="off">${esc(D.token)}</dd></div></dl>${D.asked ? noticeHtml(t, { level: "info", text: t("ckd_d_not") }) : ""}<div class="ms-acts">${this.btn(o, "check", "ckd_d_check", true)}<button type="button" class="ghost inline" data-act="cd:value"><span>${esc(t("sv_copy"))}</span></button></div></div>` : "";
+    const rec = D && !D.on ? cdRecordHtml(o, CHECKOUT.cart.domain.record, D, this.btn(o, "check", "ckd_d_check", true), "cd:value") : "";
     const ask = D ? "" : `<div class="card">${this.field(o, "host", "gw_slug", "pay.yourshop.example", "url")}<div class="ms-acts">${this.btn(o, "domain", "save", true)}</div></div>`;
     return `${now}${D?.on ? noticeHtml(t, { level: "success", text: t("ckd_d_on") }) : ""}${rec}${ask}${look}`;
   }

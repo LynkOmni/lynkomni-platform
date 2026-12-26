@@ -1,0 +1,24 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "zh-Hans",
+ "native": "简体中文",
+ "source_sha256": "7abfee904a4377921a59cda6029ced756f0bf528f43270069ae071057db023f5",
+ "texts": {
+  "title": "投票页面",
+  "vp_chair": "选出新主席",
+  "vp_con": "最佳集市摊位",
+  "vp_motion": "周日开放",
+  "vp_no": "没有",
+  "vp_order": "先做哪个项目？",
+  "vp_pet": "学校旁的安全过街通道",
+  "vp_pet_text": "孩子们每天早上都要穿过繁忙的马路。",
+  "vp_r_against": "员工需要休息日。",
+  "vp_r_for": "那天家庭都有空。",
+  "vp_s1": "增加晚间课程",
+  "vp_s2": "降低年费",
+  "vp_s3": "新建游乐场",
+  "vp_yes": "有"
+ }
+}

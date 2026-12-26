@@ -1,0 +1,34 @@
+/* LynkAcademy: learning and its desk (ts/src/academylearn.ts, ts/src/academyview.ts). Tokens only. */
+.al { display: flex; flex-direction: column; gap: 12px; min-inline-size: 0; }
+.al-cards { columns: 300px 3; column-gap: 12px; }
+.al-cards:has(> :only-child) { columns: auto; }
+.al-card { margin: 0 0 12px; break-inside: avoid; }
+.al-card h2, .al-card p { margin: 0; overflow-wrap: anywhere; }
+.al-state { display: flex; align-items: center; gap: 6px; margin: 0; }
+.al-state svg, .al-runs svg, .al-n svg { flex: none; inline-size: 20px; block-size: 20px; }
+.al-bar { block-size: 8px; border-radius: var(--radius-pill); background: var(--bg-subtle); border: 1px solid var(--border-strong); overflow: hidden; }
+.al-bar i { display: block; block-size: 100%; background: var(--brand-ink); }
+.al-list, .al-talk, .al-runs { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.al-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 8px 0; border-block-start: 1px solid var(--border-subtle); }
+.al-row:first-child { border-block-start: 0; }
+.al-n { flex: none; display: grid; place-items: center; inline-size: 28px; block-size: 28px; border-radius: var(--radius-pill); background: var(--bg-subtle); color: var(--text-primary); font-weight: 700; }
+.al-t { flex: 1 1 9rem; min-inline-size: 0; overflow-wrap: anywhere; }
+.of-field.al-wide { max-inline-size: none; }
+.al-read { max-inline-size: 68ch; font-size: 1.05em; line-height: 1.6; }
+.al-read p { margin: 0 0 8px; }
+.al-quote { margin: 0; padding: 8px 12px; border-inline-start: 4px solid var(--brand-ink); background: var(--bg-subtle); border-radius: var(--radius-small); color: var(--text-primary); }
+.al-quote p { margin: 0; } .al-quote .note { color: var(--text-primary); }
+.al-q { margin: 0; padding: 12px; border: 1px solid var(--border-subtle); border-radius: var(--radius-control); display: grid; gap: 8px; min-inline-size: 0; }
+.al-q p { margin: 0; overflow-wrap: anywhere; }
+.al-q legend { padding-inline: 4px; font-weight: 700; overflow-wrap: anywhere; }
+.al-pick { display: flex; align-items: center; gap: 10px; inline-size: 100%; text-align: start; background: var(--bg-surface); color: var(--text-primary); font: 500 1em var(--font-body); min-block-size: 48px; padding: 8px 12px; border: 1px solid var(--border-strong); border-radius: var(--radius-control); cursor: pointer; }
+.al-mark { flex: none; inline-size: 20px; block-size: 20px; border: 2px solid var(--border-strong); border-radius: var(--radius-pill); }
+.al-mark.checkbox { border-radius: var(--radius-small); }
+.al-pick.on .al-mark { border-color: var(--brand-ink); background: var(--brand-ink); box-shadow: inset 0 0 0 3px var(--bg-surface); }
+.al-pick.on { border-color: var(--brand-ink); box-shadow: inset 0 0 0 1px var(--brand-ink); }
+.al-pick span { min-inline-size: 0; overflow-wrap: anywhere; }
+.al-talk li { max-inline-size: 85%; align-self: flex-start; padding: 8px 12px; border-radius: var(--radius-card); background: var(--bg-subtle); border: 1px solid var(--border-subtle); color: var(--text-primary); overflow-wrap: anywhere; }
+.al-talk li.me { align-self: flex-end; background: var(--brand-subtle); border-color: var(--border-strong); }
+.al-code { font-family: ui-monospace, monospace; white-space: pre-wrap; overflow-wrap: anywhere; unicode-bidi: isolate; }
+.of-field textarea.al-code-box { font-family: ui-monospace, monospace; text-align: left; white-space: pre; overflow: auto; }
+.al-runs li { display: flex; gap: 8px; min-inline-size: 0; } .al-runs li > span { min-inline-size: 0; overflow-wrap: anywhere; }

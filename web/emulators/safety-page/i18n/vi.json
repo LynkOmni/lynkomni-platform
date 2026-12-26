@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "7ec783ed23014ea6c366da6b96c7daa5f110b1db14f7151d50738413d0430b78",
+ "source_sha256": "ced76fcb80323c776992e7aa95653d206f62cabedb9ebed4e223e2779701c854",
  "texts": {
   "sfr_about": "Quyết định về bạn",
   "sfr_again": "Báo cáo việc khác",
@@ -16,6 +16,8 @@
   "sfr_appeal_why": "Vì sao chúng tôi nên thay đổi?",
   "sfr_ask_online": "Bạn có thể gửi khi trực tuyến trở lại.",
   "sfr_attached": "Bạn đang báo cáo: {what}",
+  "sfr_call": "Gọi {number}",
+  "sfr_call_in": "Số khẩn cấp tại {country}:",
   "sfr_check": "Theo dõi một báo cáo",
   "sfr_check_go": "Hiện",
   "sfr_check_hint": "Số chúng tôi đã đưa cho bạn",
@@ -88,6 +90,7 @@
   "sfr_send": "Gửi báo cáo",
   "sfr_sent": "Cảm ơn bạn. Số báo cáo của bạn là {id}.",
   "sfr_sent_next": "Hãy giữ số này để hỏi về báo cáo của bạn.",
+  "sfr_stay": "Giữ an toàn",
   "sfr_text": "Hãy kể thêm, nếu bạn muốn",
   "sfr_text_hint": "Họ bảo tôi trả bằng thẻ quà tặng",
   "sfr_thing": "Bạn muốn báo cáo điều gì?",
@@ -96,9 +99,6 @@
   "sfr_x_facts": "Nhà sản xuất cho chúng tôi biết túi này là hàng giả.",
   "sfr_x_item": "Túi da",
   "sfr_x_restored": "Biên lai cho thấy túi là hàng thật.",
-  "title": "Trang An toàn",
-  "sfr_call": "Gọi {number}",
-  "sfr_call_in": "Số khẩn cấp tại {country}:",
-  "sfr_stay": "Giữ an toàn"
+  "title": "Trang An toàn"
  }
 }

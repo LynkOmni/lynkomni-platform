@@ -1,0 +1,31 @@
+{
+ "dir": "rtl",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "he",
+ "native": "עברית",
+ "source_sha256": "d2cbef2ee53e862c58d7a60b43826cc853a291060acb648fc59750e3bf8ee95e",
+ "texts": {
+  "fam_absent": "היום נרשמה היעדרות: {name}.",
+  "fam_absent_how": "התקשרו לבית הספר אם זה לא נכון.",
+  "fam_agree": "למה הסכמתם",
+  "fam_best": "המקצוע החזק: {subject}",
+  "fam_down": "{subject}: ירידה של {share}",
+  "fam_eve": "היום שלפני המבחן",
+  "fam_fetch": "מי רשאי לאסוף את {name}",
+  "fam_grow": "המקום הרב ביותר לצמיחה: {subject}",
+  "fam_no_card": "עדיין אין תעודה להצגה.",
+  "fam_no_exams": "לא מתוכננים מבחנים.",
+  "fam_no_place": "בית הספר אף פעם לא מציג היכן הילד נמצא.",
+  "fam_nothing": "אין כאן מה לראות.",
+  "fam_pay_wait": "ממתינים לספק התשלומים. זה נחשב ברגע שהוא מאשר.",
+  "fam_plan": "תוכנית לימוד",
+  "fam_plan_note": "הצעה לפי ימי המבחנים והציונים עד כה. אפשר להזיז ימים כרצונכם.",
+  "fam_rest": "ימים ללא לימוד",
+  "fam_sample": "משפחה לדוגמה. שום דבר כאן אינו אמיתי.",
+  "fam_stop": "ביטול ההסכמה",
+  "fam_title": "הילדים שלי בבית הספר",
+  "fam_up": "{subject}: עלייה של {share}",
+  "fam_yes": "אני מסכים"
+ }
+}

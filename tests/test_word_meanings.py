@@ -1,0 +1,46 @@
+"""One English word can mean two things ("Leave" a hub, "Leave" as holidays). A translation copied from
+one meaning to the other is wrong, so these pairs must never be the same text in any language."""
+import json
+import unittest
+from pathlib import Path
+
+WEB = Path(__file__).resolve().parents[1] / "web"
+# (text, its other meaning, languages where one word truly serves both)
+PAIRS = [
+    ("office:hb_leave", "work:wk_page_hr_leave", ()),                     # leave a hub / holidays
+    ("shell:hi_leave", "work:wk_page_hr_leave", ()),                     # leave without saving / holidays
+    ("office:fb_focus_driver", "office:gd_driver", ()),                  # moves a result / drives a car
+    ("office:fb_pstate_active", "tracking:trk_under_way", ()),           # a plan in progress / on the road
+    ("office:sc_scr_clear", "market:mk_clear", ()),                      # nothing found / erase
+    ("office:fa_col_charge", "pos:charge", ()),                          # loss of value / take a payment
+    ("office:acl_mv_charge", "pos:charge", ()),
+    ("office:wh_u_box", "office:vr_f_box", ("ha", "zu", "yo", "id", "ms", "sw", "fil", "sm", "tr", "bn", "yi", "qu")),  # carton / box on a form
+    ("office:fc_ms_active", "office:dp_env_live", ()),                   # in use / not a test
+    ("shell:change", "pos:change", ()),                                  # change it / cash change
+    ("shell:ppl_at_vstate_left", "pos:key_left", ()),                    # has gone / the left arrow
+    ("work:wk_col_left", "pos:key_left", ()),                            # what remains / the left arrow
+    ("office:ex_f_rate", "work:wf_rate", ()),                            # exchange rate / give a rating
+    ("shared:sv_ch_post", "permissions:pm_right_post", ()),              # by mail / post to the books
+    ("shell:ppl_sec_clt", "plans:pf_collections", ()),                   # picking up / getting paid what is owed
+    ("office:mk_record_made", "office:pt_report_post", ()),              # record production / report a post
+    ("office:gl_f_owner", "office:of_role_owner", ()),                   # in charge of a task / owns the business
+    ("office:gw_col_owner", "office:of_role_owner", ()),
+]
+
+
+def text(ref, lang):
+    pack, key = ref.split(":")
+    return json.loads((WEB / pack / "i18n" / f"{lang}.json").read_text(encoding="utf-8"))["texts"][key].strip().lower()
+
+
+class WordMeanings(unittest.TestCase):
+    maxDiff = None
+    def test_two_meanings_never_share_one_translation(self):
+        langs = sorted(p.stem for p in (WEB / "office" / "i18n").glob("*.json") if p.stem != "en")
+        wrong = [f"{lang}: {a} is the same as {b} ({text(a, lang)})" for a, b, both in PAIRS for lang in langs
+                 if lang not in both and text(a, lang) == text(b, lang)]
+        self.assertEqual(wrong, [])
+
+
+if __name__ == "__main__":
+    unittest.main()

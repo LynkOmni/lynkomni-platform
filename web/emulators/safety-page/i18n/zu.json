@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "7ec783ed23014ea6c366da6b96c7daa5f110b1db14f7151d50738413d0430b78",
+ "source_sha256": "ced76fcb80323c776992e7aa95653d206f62cabedb9ebed4e223e2779701c854",
  "texts": {
   "sfr_about": "Izinqumo ngawe",
   "sfr_again": "Bika okunye",
@@ -16,6 +16,8 @@
   "sfr_appeal_why": "Kungani kumele sisishintshe?",
   "sfr_ask_online": "Ungakuthumela uma usuxhumekile futhi.",
   "sfr_attached": "Ubika lokhu: {what}",
+  "sfr_call": "Shayela ku-{number}",
+  "sfr_call_in": "Inombolo yezimo eziphuthumayo e-{country}:",
   "sfr_check": "Landela umbiko",
   "sfr_check_go": "Bonisa",
   "sfr_check_hint": "Inombolo esikunikeze yona",
@@ -88,6 +90,7 @@
   "sfr_send": "Thumela umbiko",
   "sfr_sent": "Siyabonga. Inombolo yombiko wakho ithi {id}.",
   "sfr_sent_next": "Gcina le nombolo ukuze ubuze ngombiko wakho.",
+  "sfr_stay": "Ukuhlala uphephile",
   "sfr_text": "Sitshele okwengeziwe, uma uthanda",
   "sfr_text_hint": "Bangicele ngikhokhe ngekhadi lesipho",
   "sfr_thing": "Ufuna ukubika ini?",
@@ -96,9 +99,6 @@
   "sfr_x_facts": "Umkhiqizi usitshele ukuthi lesi sikhwama singumgunyathi.",
   "sfr_x_item": "Isikhwama sesikhumba",
   "sfr_x_restored": "Irisidi ikhombisa ukuthi isikhwama singesoqobo.",
-  "title": "Ikhasi Lokuphepha",
-  "sfr_call": "Shayela ku-{number}",
-  "sfr_call_in": "Inombolo yezimo eziphuthumayo e-{country}:",
-  "sfr_stay": "Ukuhlala uphephile"
+  "title": "Ikhasi Lokuphepha"
  }
 }

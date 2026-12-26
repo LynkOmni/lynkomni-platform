@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "7ec783ed23014ea6c366da6b96c7daa5f110b1db14f7151d50738413d0430b78",
+ "source_sha256": "ced76fcb80323c776992e7aa95653d206f62cabedb9ebed4e223e2779701c854",
  "texts": {
   "sfr_about": "Entscheidungen über Sie",
   "sfr_again": "Etwas anderes melden",
@@ -16,6 +16,8 @@
   "sfr_appeal_why": "Warum sollten wir sie ändern?",
   "sfr_ask_online": "Sie können dies senden, sobald Sie wieder online sind.",
   "sfr_attached": "Sie melden: {what}",
+  "sfr_call": "{number} anrufen",
+  "sfr_call_in": "Notrufnummer in {country}:",
   "sfr_check": "Eine Meldung verfolgen",
   "sfr_check_go": "Anzeigen",
   "sfr_check_hint": "Die Nummer, die wir Ihnen gegeben haben",
@@ -88,6 +90,7 @@
   "sfr_send": "Meldung senden",
   "sfr_sent": "Vielen Dank. Ihre Meldungsnummer ist {id}.",
   "sfr_sent_next": "Bewahren Sie diese Nummer für Fragen zu Ihrer Meldung auf.",
+  "sfr_stay": "Sicher bleiben",
   "sfr_text": "Erzählen Sie mehr, wenn Sie möchten",
   "sfr_text_hint": "Ich sollte mit einer Geschenkkarte bezahlen",
   "sfr_thing": "Was möchten Sie melden?",
@@ -96,9 +99,6 @@
   "sfr_x_facts": "Der Hersteller hat uns gesagt, dass diese Tasche eine Fälschung ist.",
   "sfr_x_item": "Ledertasche",
   "sfr_x_restored": "Die Quittung zeigt, dass die Tasche echt ist.",
-  "title": "Sicherheitsseite",
-  "sfr_call": "{number} anrufen",
-  "sfr_call_in": "Notrufnummer in {country}:",
-  "sfr_stay": "Sicher bleiben"
+  "title": "Sicherheitsseite"
  }
 }

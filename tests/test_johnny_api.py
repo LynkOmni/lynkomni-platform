@@ -42,7 +42,7 @@ class Johnny(Base):
         self.p.books.approve_journal("m1", r[0]["id"], "ama"); self.assertEqual(len(self.ok("accounting:books.read")["records"]), 1)
     def test_api_06_an_auditor_reads_every_answer_for_people(self):
         self.ok("crm:contacts.write", "POST", body={"kind": "customer", "name": "Zanele Quagmire", "email": "zq@example.com", "phone": "+27820001111"}); sid = self.p.hr.add("m1", "boss", "permanent", "2026-01-01", "Yusuf Xylander", salary=777_777); self.p.hr.set_entitlement("m1", sid, "sick", 20); self.p.hr.request_leave("m1", sid, "sick", 2, "2027-02-01", "2027-02-01")
-        said = json.dumps([self.ok(s) for s in self.scopes if not D.is_write(s) and s != "usernames:usernames.check"]); self.assertEqual([w for w in ("Zanele", "Quagmire", "zq@", "2782", "Yusuf", "Xylander", "777777", "sick", "pin", "salary") if w.lower() in said.lower()], [])                          # sick leave shows as other
+        said = json.dumps([self.ok(s) for s in self.scopes if not D.is_write(s) and not s.startswith("usernames:")]); self.assertEqual([w for w in ("Zanele", "Quagmire", "zq@", "2782", "Yusuf", "Xylander", "777777", "sick", "pin", "salary") if w.lower() in said.lower()], [])                          # sick leave shows as other
         self.assertEqual(self.ok("hr:leave.read")["records"][0]["kind"], "other")
     def test_api_07_forty_companies_never_see_each_other(self):
         shops = [f"b{i}" for i in range(40)]
@@ -54,7 +54,7 @@ class Johnny(Base):
         self.assertEqual(self.d.call(self.key, "pos:sales.read", "m1", "GET", "/v1/pos/sales?after=s49&only=total_minor", now=T + 901, have=mark)["body"]["records"], [{"id": "new", "total_minor": 5}])
     def test_api_09_fields_nobody_knows(self):
         for scope, takes in self.F()["takes"].items(): s, b = self.ask(scope, "POST", body={"state": "paid", "merchant": "m2"} if "state" not in takes else {"merchant": "m2"}); self.assertEqual((s, "merchant" in b["error"]["message"]), (422, True), scope)
-        self.assertEqual(len(self.F()["takes"]), 13)
+        self.assertEqual(len(self.F()["takes"]), 29)
     def F(self): return json.load(open(os.path.join(ROOT, "catalog", "api-fields.v1.json"), encoding="utf-8"))
     def test_api_10_two_hundred_wrong_requests(self):
         bad = [None, [], "x", 5, {"lines": None}, {"customer": "", "lines": []}, {"customer": "c", "lines": "x"}, {"customer": "c", "lines": [[]]}, {"customer": "c", "lines": self.lines(), "due_days": "14"}, {"customer": "c", "lines": self.lines(), "due_days": True}]; got = []

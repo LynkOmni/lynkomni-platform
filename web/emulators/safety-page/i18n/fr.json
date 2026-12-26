@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "7ec783ed23014ea6c366da6b96c7daa5f110b1db14f7151d50738413d0430b78",
+ "source_sha256": "ced76fcb80323c776992e7aa95653d206f62cabedb9ebed4e223e2779701c854",
  "texts": {
   "sfr_about": "Décisions qui vous concernent",
   "sfr_again": "Signaler autre chose",
@@ -16,6 +16,8 @@
   "sfr_appeal_why": "Pourquoi devrions-nous la changer ?",
   "sfr_ask_online": "Vous pourrez l'envoyer quand vous serez de nouveau en ligne.",
   "sfr_attached": "Vous signalez : {what}",
+  "sfr_call": "Appeler le {number}",
+  "sfr_call_in": "Numéro d’urgence ({country}) :",
   "sfr_check": "Suivre un signalement",
   "sfr_check_go": "Afficher",
   "sfr_check_hint": "Le numéro que nous vous avons donné",
@@ -88,17 +90,15 @@
   "sfr_send": "Envoyer le signalement",
   "sfr_sent": "Merci. Le numéro de votre signalement est {id}.",
   "sfr_sent_next": "Gardez ce numéro pour suivre votre signalement.",
-  "sfr_text": "Dites-nous en plus, si vous le souhaitez",
+  "sfr_stay": "Rester en sécurité",
+  "sfr_text": "Dites-nous-en plus, si vous le souhaitez",
   "sfr_text_hint": "On m'a demandé de payer avec une carte cadeau",
   "sfr_thing": "Que voulez-vous signaler ?",
   "sfr_wait": "Vous ne pouvez pas envoyer ce signalement maintenant.",
-  "sfr_wait_how": "Vos derniers signalements n'étaient pas de bonne foi. Vous pouvez toujours signaler un danger, un enfant menacé ou une menace.",
+  "sfr_wait_how": "Vos derniers signalements n'étaient pas de bonne foi. Vous pouvez toujours signaler un danger, un enfant en danger ou une menace.",
   "sfr_x_facts": "Le fabricant nous a dit que ce sac est une copie.",
   "sfr_x_item": "Sac en cuir",
   "sfr_x_restored": "Le reçu montre que le sac est authentique.",
-  "title": "Page Sécurité",
-  "sfr_call": "Appeler le {number}",
-  "sfr_call_in": "Numéro d’urgence ({country}) :",
-  "sfr_stay": "Rester en sécurité"
+  "title": "Page Sécurité"
  }
 }

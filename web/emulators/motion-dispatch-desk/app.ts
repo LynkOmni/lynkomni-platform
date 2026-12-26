@@ -4,6 +4,7 @@
  *  reason, and settles a clash between a driver's offline mark and the office's decision. A driver's route is planned as an
  *  estimate. The screens run on the real engine (ts/src/dispatchlive.ts LiveDispatch, dsRoute). No position, customer name or
  *  contact is shown or sent: a place is only its area word. Sample data only. */
+import { alertNoteHtml } from "../../../ts/src/alertcard.js";
 import { deviceTrail, type ScreenTrail } from "../../../ts/src/history.js";
 import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
 import { DeviceMode, wireDevice } from "../../../ts/src/devicemode.js";
@@ -119,7 +120,7 @@ function detail(j: DsJob): string {
   const who = sug ? `<section class="card" aria-labelledby="c_who"><h3 id="c_who">${esc(t("mdd_who"))}</h3>${sug.can.map((c) => `<div class="row"><div><strong>${esc(NAME[c.driver] ?? "")}</strong><span class="sub">${esc(t("mdd_away", { n: km(c.metres), m: c.open }))}</span></div><button class="primary" data-act="offer:${c.driver}">${esc(t("mdd_offer_to", { name: NAME[c.driver] ?? "" }))}</button></div>`).join("")}
       ${sug.cannot.length ? `<h3>${esc(t("mdd_cannot"))}</h3>${sug.cannot.map((c) => `<div class="row"><div><strong>${esc(NAME[c.driver] ?? "")}</strong><span class="sub">${esc(whyWord(c.why))}</span></div></div>`).join("")}` : ""}</section>` : "";
   const offered = st === "offered" && j.driver ? noticeHtml(t, { level: "info", text: t("mdd_offered_wait", { name: NAME[j.driver] ?? "" }) }) : "";
-  const clash = j.clash ? `${noticeHtml(t, { level: "warning", text: t("mdd_clash"), how: `${NAME[j.clash.by] ?? ""}: ${stateWord(j.clash.state)}` })}` : "";
+  const clash = j.clash ? `${alertNoteHtml(t, { word: "please_check", text: t("mdd_clash"), how: `${NAME[j.clash.by] ?? ""}: ${stateWord(j.clash.state)}` })}` : "";
   const can = j.clash || moves.includes("waiting") || moves.includes("cancelled");
   const reason = can ? `<label class="field" for="jobReason"><span>${esc(t("mdd_reason"))}</span><input id="jobReason" data-field="reason" value="${esc(S.typed)}" placeholder="${esc(t("mdd_reason_hint"))}" autocomplete="off"></label>` : "";
   const acts = j.clash ? `<button class="primary" data-act="settle:driver" data-saves>${esc(t("mdd_keep_driver"))}</button><button class="secondary" data-act="settle:office" data-saves>${esc(t("mdd_keep_office"))}</button>`

@@ -6,7 +6,7 @@
  "native": "Română",
  "source_sha256": "bc17962fc1fcbe8de6a9506741af5bcfd23c9766034615d018b1684b977e14c1",
  "texts": {
-  "mmp_all": "Arată tot",
+  "mmp_all": "Arătați tot",
   "mmp_earlier": "Mai devreme",
   "mmp_entered": "{name}: intrare la {time}",
   "mmp_gap": "Nu a existat nicio poziție timp de {n} min. Linia punctată doar unește cele două capete.",

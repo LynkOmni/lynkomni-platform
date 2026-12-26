@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "7ec783ed23014ea6c366da6b96c7daa5f110b1db14f7151d50738413d0430b78",
+ "source_sha256": "ced76fcb80323c776992e7aa95653d206f62cabedb9ebed4e223e2779701c854",
  "texts": {
   "sfr_about": "החלטות לגביך",
   "sfr_again": "דיווח על משהו אחר",
@@ -16,6 +16,8 @@
   "sfr_appeal_why": "למה כדאי שנשנה אותה?",
   "sfr_ask_online": "אפשר לשלוח כשיחזור החיבור.",
   "sfr_attached": "הדיווח שלך הוא על: {what}",
+  "sfr_call": "חיוג אל {number}",
+  "sfr_call_in": "מספר חירום ב{country}:",
   "sfr_check": "מעקב אחרי דיווח",
   "sfr_check_go": "הצגה",
   "sfr_check_hint": "המספר שנתנו לך",
@@ -88,6 +90,7 @@
   "sfr_send": "שליחת הדיווח",
   "sfr_sent": "תודה. מספר הדיווח שלך הוא {id}.",
   "sfr_sent_next": "כדאי לשמור את המספר כדי לשאול על הדיווח.",
+  "sfr_stay": "נשארים בטוחים",
   "sfr_text": "אפשר לספר לנו עוד",
   "sfr_text_hint": "ביקשו ממני לשלם בכרטיס מתנה",
   "sfr_thing": "על מה ברצונך לדווח?",
@@ -96,9 +99,6 @@
   "sfr_x_facts": "היצרן אמר לנו שהתיק הזה מזויף.",
   "sfr_x_item": "תיק עור",
   "sfr_x_restored": "הקבלה מראה שהתיק מקורי.",
-  "title": "עמוד הבטיחות",
-  "sfr_call": "חיוג אל {number}",
-  "sfr_call_in": "מספר חירום ב{country}:",
-  "sfr_stay": "נשארים בטוחים"
+  "title": "עמוד הבטיחות"
  }
 }

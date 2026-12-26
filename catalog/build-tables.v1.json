@@ -445,7 +445,7 @@
      "sections": [
       "12"
      ],
-     "part": "Partner Hub connectors for the new channels, social pages, listings, call partner, lenders and warehouses. The advertiser portal, advert review and advertiser invoices (67.14). The disputes desk and risk signals on the staff side (67.8)",
+     "part": "Partner Hub connectors for the new channels, social pages, listings, call partner, lenders and warehouses. The advertiser portal, ad review and advertiser invoices (67.14). The disputes desk and risk signals on the staff side (67.8)",
      "done": {}
     },
     {
@@ -616,7 +616,7 @@
      "sections": [
       "6"
      ],
-     "part": "Help and LynkAssist answers in 38 languages; safety reports for job and property adverts; the human-review request path",
+     "part": "Help and LynkAssist answers in 38 languages; safety reports for job and property ads; the human-review request path",
      "done": {}
     },
     {
@@ -679,7 +679,7 @@
      "sections": [
       "12"
      ],
-     "part": "Partner Hub entries; employer, recruiter, school and landlord verification; advert screening and takedowns; the bias-review files; public job-centre onboarding",
+     "part": "Partner Hub entries; employer, recruiter, school and landlord verification; ad screening and takedowns; the bias-review files; public job-centre onboarding",
      "done": {}
     },
     {
@@ -951,7 +951,7 @@
      },
      "progress": {
       "4": [
-       "v0.55.0: 21 new tracker kinds registered with their build sections (bill to pay, expense claim, message delivery, signature request, approval, document request, verification, plan change, vote, dispute, held payment, pre-order, return, card request, journey, advert review, deposit return, report card, app review, purchase order, stock transfer), named in 38 languages; kinds whose identifier is chosen in their own section wait for it",
+       "v0.55.0: 21 new tracker kinds registered with their build sections (bill to pay, expense claim, message delivery, signature request, approval, document request, verification, plan change, vote, dispute, held payment, pre-order, return, card request, journey, ad review, deposit return, report card, app review, purchase order, stock transfer), named in 38 languages; kinds whose identifier is chosen in their own section wait for it",
        "v0.83.0: the trackers planned for section 4 (bills to pay, expense claims, message delivery) and services that keep their own state feeding the tracker (from_service_events), which also fixes the invoice tracker"
       ]
      }
@@ -1009,7 +1009,7 @@
       "9B",
       "10"
      ],
-     "part": "Booking and journey; application, advert review and freelance milestone; top-up and bill payment; admission, fees, report cards, rental application, lease, deposit return; exchange and transfer",
+     "part": "Booking and journey; application, ad review and freelance milestone; top-up and bill payment; admission, fees, report cards, rental application, lease, deposit return; exchange and transfer",
      "done": {}
     },
     {
@@ -1640,7 +1640,7 @@
      "sections": [
       "12"
      ],
-     "part": "The advertiser portal, the advert review screen and advertiser invoices (with 67.17); the invalid-traffic desk; pacing, budget and earnings automations in the register; ad events in the next contract version; ad totals in the Control Center; agencies and verification partners through the Partner Hub; the ad streams in the revenue model as assumptions",
+     "part": "The advertiser portal, the ad review screen and advertiser invoices (with 67.17); the invalid-traffic desk; pacing, budget and earnings automations in the register; ad events in the next contract version; ad totals in the Control Center; agencies and verification partners through the Partner Hub; the ad streams in the revenue model as assumptions",
      "done": {}
     },
     {
@@ -3755,7 +3755,7 @@
      "sections": [
       "7"
      ],
-     "part": "MAP: The customer's live page and saved addresses; a business claims its place through LynkCheck (61); the promise with a remedy (55).",
+     "part": "MAP: The customer's live page and saved addresses; a business claims its place through LynkCheck (61); the promise with a remedy (55). One map everywhere: every section 7 map of catalog/map-places.v1.json is the full LynkMap with the settings that fit the service.",
      "done": {},
      "progress": {}
     },
@@ -3763,7 +3763,7 @@
      "sections": [
       "7B"
      ],
-     "part": "MAP: The map engine, the drawing in five styles, names that change, arriving, LynkMap's own screens and team side, the online part, when location is off, its 20 Johnny tasks and task 21; then LynkOmni's own street map, navigation in full, tracking improvements 26 to 38 and the tracking products' maps moved onto the one map part.",
+     "part": "MAP: The map engine, the drawing in five styles, names that change, arriving, LynkMap's own screens and team side, the online part, when location is off, its 20 Johnny tasks and task 21; then LynkOmni's own street map, navigation in full, tracking improvements 26 to 38 and the tracking products' maps moved onto the one map part. One map everywhere (25 December 2026): the full map frame ts/src/mapframe.ts, taken from LynkMap's own screen, with every colour and control; every 7B map of catalog/map-places.v1.json on it.",
      "done": {},
      "progress": {}
     },
@@ -3771,7 +3771,7 @@
      "sections": [
       "8"
      ],
-     "part": "MAP: Bookings on the map; informal transport with bookings and fares (44).",
+     "part": "MAP: Bookings on the map; informal transport with bookings and fares (44). One map everywhere: every section 8 map of catalog/map-places.v1.json is the full LynkMap with the settings that fit the service.",
      "done": {},
      "progress": {}
     },
@@ -3779,7 +3779,7 @@
      "sections": [
       "8B"
      ],
-     "part": "MAP: Jobs near home on the map.",
+     "part": "MAP: Jobs near home on the map. One map everywhere: every section 8B map of catalog/map-places.v1.json is the full LynkMap with the settings that fit the service.",
      "done": {},
      "progress": {}
     },
@@ -3787,7 +3787,7 @@
      "sections": [
       "9"
      ],
-     "part": "MAP: Fuel, chargers, cameras and gates on the map; inside maps with LynkStock (51).",
+     "part": "MAP: Fuel, chargers, cameras and gates on the map; inside maps with LynkStock (51). One map everywhere: every section 9 map of catalog/map-places.v1.json is the full LynkMap with the settings that fit the service.",
      "done": {},
      "progress": {}
     },
@@ -3795,7 +3795,7 @@
      "sections": [
       "9B"
      ],
-     "part": "MAP: School buses and properties on the map.",
+     "part": "MAP: School buses and properties on the map. One map everywhere: every section 9B map of catalog/map-places.v1.json is the full LynkMap with the settings that fit the service.",
      "done": {},
      "progress": {}
     },
@@ -3811,7 +3811,7 @@
      "sections": [
       "12"
      ],
-     "part": "MAP: Checking map corrections and name changes on the staff side; map safety (62); protected places and homes (63).",
+     "part": "MAP: Checking map corrections and name changes on the staff side; map safety (62); protected places and homes (63). One map everywhere: every section 12 map of catalog/map-places.v1.json is the full LynkMap with the settings that fit the service.",
      "done": {},
      "progress": {}
     },
@@ -3828,6 +3828,14 @@
       "14"
      ],
      "part": "MAP: Phone sensors and background use, car screens and the watch; safe while driving (59); street photos (40), road news from phone to phone (42), say where you are (48), camera view (50) and fake position detection (53) finished on real phones; the button to the device's location setting.",
+     "done": {},
+     "progress": {}
+    },
+    {
+     "sections": [
+      "9C"
+     ],
+     "part": "MAP: LynkMedix's clinics, pharmacies and home visits on the full LynkMap (catalog/map-places.v1.json), never who is ill.",
      "done": {},
      "progress": {}
     }
@@ -3891,6 +3899,375 @@
       "14"
      ],
      "part": "MED: Phone apps: background reminders, watch, on-device listening, the emergency card, and going live country by country with pilot sites and outside safety and security reviews.",
+     "done": {},
+     "progress": {}
+    }
+   ]
+  },
+  {
+   "id": "122.4",
+   "update": "LIVE ALERTS UPDATE",
+   "blueprint_section": 122,
+   "rows": [
+    {
+     "sections": [
+      "6"
+     ],
+     "part": "LIVE ALERTS: LynkSupport, LynkSafety and LynkStatus on the shared alert card; the bell and the banners.",
+     "done": {},
+     "progress": {}
+    },
+    {
+     "sections": [
+      "7"
+     ],
+     "part": "LIVE ALERTS: LynkEssential, LynkMarket and LynkBet's help at the counter on the shared alert card.",
+     "done": {},
+     "progress": {}
+    },
+    {
+     "sections": [
+      "7B"
+     ],
+     "part": "LIVE ALERTS: LynkSentry, LynkGuard, LynkMotion and LynkTrace on the shared alert card.",
+     "done": {},
+     "progress": {}
+    },
+    {
+     "sections": [
+      "9"
+     ],
+     "part": "LIVE ALERTS: LynkCCTV, LynkGate and LynkStation on the shared alert card.",
+     "done": {},
+     "progress": {}
+    },
+    {
+     "sections": [
+      "9B"
+     ],
+     "part": "LIVE ALERTS: LynkSchool and LynkProperty on the shared alert card.",
+     "done": {},
+     "progress": {}
+    },
+    {
+     "sections": [
+      "9C"
+     ],
+     "part": "LIVE ALERTS: LynkMedix on the shared alert card.",
+     "done": {},
+     "progress": {}
+    },
+    {
+     "sections": [
+      "14"
+     ],
+     "part": "LIVE ALERTS: Phones, watches and locked screens in the native apps.",
+     "done": {},
+     "progress": {}
+    }
+   ]
+  },
+  {
+   "id": "123.4",
+   "update": "CONTINUE WITH LYNKOMNI UPDATE",
+   "blueprint_section": 123,
+   "rows": [
+    {
+     "sections": [
+      "6"
+     ],
+     "part": "CONTINUE WITH LYNKOMNI: Its line on LynkStatus, help and Report this app.",
+     "done": {},
+     "progress": {}
+    },
+    {
+     "sections": [
+      "7"
+     ],
+     "part": "CONTINUE WITH LYNKOMNI: The yes page, Apps I signed in to, private email, other screens, danger signals and checkout.",
+     "done": {},
+     "progress": {}
+    },
+    {
+     "sections": [
+      "11"
+     ],
+     "part": "CONTINUE WITH LYNKOMNI: The developer's side (settings, practice, checker, guide, the ready button) and the organisation's side (work apps, SCIM, SAML).",
+     "done": {},
+     "progress": {}
+    },
+    {
+     "sections": [
+      "12"
+     ],
+     "part": "CONTINUE WITH LYNKOMNI: The staff review desk and the stop button.",
+     "done": {},
+     "progress": {}
+    },
+    {
+     "sections": [
+      "14"
+     ],
+     "part": "CONTINUE WITH LYNKOMNI: The native apps, the official certification and the 20 tasks on real addresses.",
+     "done": {},
+     "progress": {}
+    }
+   ]
+  },
+  {
+   "id": "124.4",
+   "update": "SUPPORT UPDATE",
+   "blueprint_section": 124,
+   "rows": [
+    {
+     "sections": [
+      "5"
+     ],
+     "part": "SUPPORT: The website chat button.",
+     "done": {},
+     "progress": {}
+    },
+    {
+     "sections": [
+      "6"
+     ],
+     "part": "SUPPORT: The ring, tickets, routes, areas and My tickets; a business's own desk with Your look and its plan.",
+     "done": {},
+     "progress": {}
+    },
+    {
+     "sections": [
+      "7"
+     ],
+     "part": "SUPPORT: The ring on a business's chats, Storefront and LynkMarket; orders go to the shop first.",
+     "done": {},
+     "progress": {}
+    },
+    {
+     "sections": [
+      "11"
+     ],
+     "part": "SUPPORT: Tickets through the API.",
+     "done": {},
+     "progress": {}
+    },
+    {
+     "sections": [
+      "12"
+     ],
+     "part": "SUPPORT: The ticket board, linked tickets, side tasks, expert help, reviews, complaints and the lead's board.",
+     "done": {},
+     "progress": {}
+    },
+    {
+     "sections": [
+      "14"
+     ],
+     "part": "SUPPORT: Routing in the cloud for real people, calls and text messages, and SUP-01 to SUP-48 on the real system.",
+     "done": {},
+     "progress": {}
+    }
+   ]
+  },
+  {
+   "id": "125.4",
+   "update": "CHAT UPDATE",
+   "blueprint_section": 125,
+   "rows": [
+    {
+     "sections": [
+      "5"
+     ],
+     "part": "CHAT: The chat link, code and guest chat on the website.",
+     "done": {},
+     "progress": {}
+    },
+    {
+     "sections": [
+      "7"
+     ],
+     "part": "CHAT: The person's side and shared chats about one thing.",
+     "done": {},
+     "progress": {}
+    },
+    {
+     "sections": [
+      "8"
+     ],
+     "part": "CHAT: Paid advice with LynkBooking.",
+     "done": {},
+     "progress": {}
+    },
+    {
+     "sections": [
+      "11"
+     ],
+     "part": "CHAT: Small apps, the full API and outside assistants.",
+     "done": {},
+     "progress": {}
+    },
+    {
+     "sections": [
+      "12"
+     ],
+     "part": "CHAT: The staff side of the scam shield and of new senders' limits.",
+     "done": {},
+     "progress": {}
+    },
+    {
+     "sections": [
+      "14"
+     ],
+     "part": "CHAT: The team's side, voice, calls, translation and reach; CHT-20 to CHT-49 on the real system.",
+     "done": {},
+     "progress": {}
+    }
+   ]
+  },
+  {
+   "id": "126.4",
+   "update": "ADS MANAGER UPDATE",
+   "blueprint_section": 126,
+   "rows": [
+    {
+     "sections": [
+      "5"
+     ],
+     "part": "ADS MANAGER: LynkAds' product page, once the names are cleared (later item lynkads_name_clearance).",
+     "done": {},
+     "progress": {}
+    },
+    {
+     "sections": [
+      "7"
+     ],
+     "part": "ADS MANAGER: The Promote button in LynkMarket and Storefront; where a customer gives or takes back a yes.",
+     "done": {},
+     "progress": {}
+    },
+    {
+     "sections": [
+      "11"
+     ],
+     "part": "ADS MANAGER: The advertiser API and the practice account.",
+     "done": {},
+     "progress": {}
+    },
+    {
+     "sections": [
+      "12"
+     ],
+     "part": "ADS MANAGER: LynkAds in full: formats, campaigns, table, results, tests, rules, team, agencies and the staff desk.",
+     "done": {},
+     "progress": {}
+    },
+    {
+     "sections": [
+      "14"
+     ],
+     "part": "ADS MANAGER: Real connections to each platform, and ADS-01 to ADS-40 on them.",
+     "done": {},
+     "progress": {}
+    }
+   ]
+  },
+  {
+   "id": "127.4",
+   "update": "LYNKQUERY UPDATE",
+   "blueprint_section": 127,
+   "rows": [
+    {
+     "sections": [
+      "5"
+     ],
+     "part": "LYNKQUERY: LynkQuery's product page and the free website checker, once the name is cleared (later item lynkquery_name_clearance).",
+     "done": {},
+     "progress": {}
+    },
+    {
+     "sections": [
+      "6"
+     ],
+     "part": "LYNKQUERY: Help, and what each figure means.",
+     "done": {},
+     "progress": {}
+    },
+    {
+     "sections": [
+      "7"
+     ],
+     "part": "LYNKQUERY: How people find you in a seller's Storefront.",
+     "done": {},
+     "progress": {}
+    },
+    {
+     "sections": [
+      "11"
+     ],
+     "part": "LYNKQUERY: The LynkQuery API and the door for AI assistants.",
+     "done": {},
+     "progress": {}
+    },
+    {
+     "sections": [
+      "12"
+     ],
+     "part": "LYNKQUERY: LynkQuery in full, with its links to LynkAds, LynkGrow, LynkStat and LynkMap.",
+     "done": {},
+     "progress": {}
+    },
+    {
+     "sections": [
+      "14"
+     ],
+     "part": "LYNKQUERY: The test crawl of 1,000,000 pages, the real server cost, the phone apps and QRY-01 to QRY-40 on real websites.",
+     "done": {},
+     "progress": {}
+    }
+   ]
+  },
+  {
+   "id": "128.4",
+   "update": "OWN AI UPDATE",
+   "blueprint_section": 128,
+   "rows": [
+    {
+     "sections": [
+      "5"
+     ],
+     "part": "OWN AI: LynkRian's page at /assistant/lynkrian and the open source notices, once the name is cleared.",
+     "done": {},
+     "progress": {}
+    },
+    {
+     "sections": [
+      "6"
+     ],
+     "part": "OWN AI: How LynkAssist works, with real scores by language.",
+     "done": {},
+     "progress": {}
+    },
+    {
+     "sections": [
+      "7"
+     ],
+     "part": "OWN AI: Open chat in the customer app, with its history and memory page.",
+     "done": {},
+     "progress": {}
+    },
+    {
+     "sections": [
+      "12"
+     ],
+     "part": "OWN AI: The quality desk, the server ceiling and the off switches.",
+     "done": {},
+     "progress": {}
+    },
+    {
+     "sections": [
+      "14"
+     ],
+     "part": "OWN AI: LynkRian's four layers in full, the device model in the native apps, the load test and AST-21 to AST-40.",
      "done": {},
      "progress": {}
     }

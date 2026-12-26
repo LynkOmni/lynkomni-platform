@@ -325,5 +325,175 @@
  "mirrors": {
   "rule": "The public list (each tracking code and the chain's head; never a voter, a code sheet or a choice) is published to every independent witness's mirror as ballots arrive. The cloud compares each copy with its own list; any difference is flagged once as VoteAnomalyFlagged mirror_mismatch for the organiser and observers, and nothing is removed. The public page says the list is witnessed only once the witnesses are signed (services/vote_partners.py VoteMirror, ledger vote_mirror_witnesses_sandbox).",
   "witnesses_min": 2
+ },
+ "voter": {
+  "agreed": "The voter's side in full (VOTE UPDATE 68.14, build section 7; compared with the leader under blueprint 112).",
+  "rule": "A voter opens a private link, chooses, reviews and casts, with no account needed. The choice is locked on their own device before anything leaves it. They keep a receipt that never shows the choice, and check on another device that the first one was honest. Nothing on a voter's page, a receipt, a list or a message says how a person voted, that a ballot was replaced, or that one was set aside. No ad, no suggestion and no advice on what to choose is ever on a voting screen.",
+  "address": {
+   "host": "vote.lynkomni.com",
+   "ballot": "/ballot",
+   "check": "/check",
+   "results": "/results",
+   "my_ballot": "/my-ballot",
+   "petitions": "/petitions",
+   "contest": "/contest",
+   "talk": "/talk",
+   "problem": "/problem",
+   "rule": "A private code travels only after the # of an address, so no server log or other site ever sees it."
+  },
+  "helper": {
+   "rule": "LynkAssist's LynkVote skill for voters: it explains voting and lists the person's own votes. It never suggests a choice, never asks how somebody voted, never gives or takes a code, and never casts a ballot.",
+   "topics": [
+    {
+     "id": "seen",
+     "q": "vt_ask_seen",
+     "a": "vt_secret"
+    },
+    {
+     "id": "change",
+     "q": "vt_ask_change",
+     "a": "vt_ask_change_a"
+    },
+    {
+     "id": "arrived",
+     "q": "vt_ask_arrived",
+     "a": "vt_ask_arrived_a"
+    },
+    {
+     "id": "code",
+     "q": "vt_lost",
+     "a": "vt_ask_code_a"
+    },
+    {
+     "id": "who",
+     "q": "vt_ask_who",
+     "a": "vt_ask_who_a"
+    },
+    {
+     "id": "pressure",
+     "q": "vt_press",
+     "a": "vt_press_note"
+    }
+   ]
+  },
+  "looks": {
+   "stops": [
+    "too_many",
+    "too_few",
+    "points_left",
+    "points_over",
+    "rank_twice",
+    "rank_skips",
+    "not_allowed"
+   ],
+   "warns": [
+    "blank",
+    "only_some"
+   ],
+   "rule": "A mistake that would spoil the ballot stops it and says how to fix it. A blank or partly filled ballot is allowed where the rules allow it: the voter is warned once and decides."
+  },
+  "device_test": {
+   "minutes": 10,
+   "most": 5,
+   "rule": "The voter may test the device: the locked ballot is opened on a second device, which shows what was really locked. A tested ballot is spoilt and can never be cast, so a test is no proof of how anyone voted; the voter then votes with a fresh one."
+  },
+  "lost_code": {
+   "most_a_day": 3,
+   "rule": "The answer is the same whether or not the person is on the roll. A new code goes only to the contact already on the roll, and the old one stops at once. Someone who already voted gets no new code."
+  },
+  "sheet": {
+   "alphabet": "23456789ABCDEFGHJKLMNPQRSTUVWXYZ",
+   "code_length": 8,
+   "confirm_digits": 4,
+   "assurance": [
+    "high"
+   ],
+   "methods": [
+    "choose"
+   ],
+   "rule": "A code sheet is made and printed away from the internet by the organiser and reaches the voter by another route. Each choice has its own code and its own check number. The voter types only the code, so the device never learns the choice, and the check number that comes back shows the right one arrived. The cloud holds locked ballots under fingerprints and cannot tell which choice a code stands for."
+  },
+  "pressure": {
+   "rule": "Where the rules allow, a voter can make a second code that looks and works the same but whose ballot is set aside. Nothing on any screen, list, message or event tells them apart. Only one number is published after closing: how many ballots were replaced or set aside, together."
+  },
+  "delegation": {
+   "most_for_one": 5,
+   "kinds": [
+    "delegated",
+    "motion",
+    "resolution",
+    "amendment",
+    "bylaw",
+    "meeting",
+    "budget"
+   ],
+   "rule": "A voter passes one vote to someone else on the same roll, who must accept, and can take it back until they voted. It is never passed on again. A voter who votes in person or online themselves always counts instead."
+  },
+  "petition": {
+   "most_letters": 2000,
+   "rule": "One signature for one person, confirmed by their account or a code to their contact. The count is public; a name shows only when that person says so, and a region shows only from the smallest group size up. A signature can be taken back until the petition closes."
+  },
+  "talk": {
+   "sides": [
+    "for",
+    "against"
+   ],
+   "most_letters": 400,
+   "one_each_side": true,
+   "reasons": [
+    "personal_details",
+    "attack",
+    "not_about_this",
+    "repeats"
+   ],
+   "rule": "Arguments for and against get equal space: as many of one side as of the other, in an order that changes every hour. The organiser shows or refuses each with a reason from the list, never for the opinion. No contact details are ever shown."
+  },
+  "problem": {
+   "kinds": [
+    "closed",
+    "long_wait",
+    "no_access",
+    "materials",
+    "not_on_roll",
+    "pressure",
+    "other"
+   ],
+   "urgent": [
+    "pressure",
+    "closed"
+   ],
+   "states": [
+    "sent",
+    "seen",
+    "settled"
+   ],
+   "most_letters": 300,
+   "most_a_day": 5,
+   "rule": "A report goes to the organiser at once and never holds a choice. Someone in danger is told to call the emergency number first."
+  },
+  "contest": {
+   "kinds": [
+    "contest"
+   ],
+   "most_for_one": 100,
+   "free_a_day": 1,
+   "rule": "A contest is never called an election. A paid vote counts only when the payment provider confirms it, a failed one is never counted, one confirmed only after the close is owed back in full, and money can never buy a vote in anything that is not a contest."
+  },
+  "results": {
+   "states": [
+    "counted",
+    "certified"
+   ],
+   "rule": "Nothing is shown to anyone before the close. A group below the smallest size is never shown, nor the one group that would give it away. What was replaced or set aside is one number."
+  },
+  "badge": {
+   "rule": "The I voted badge is made on the device and never holds a choice, a code, a receipt or a time."
+  },
+  "events": [
+   "VoteDelegated",
+   "PetitionSigned",
+   "ContestVotesPaid",
+   "PollingProblemReported"
+  ]
  }
 }

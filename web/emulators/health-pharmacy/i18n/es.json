@@ -7,13 +7,13 @@
  "source_sha256": "8aba6b113a0c4d8d8f192ce2f74c04efb9dcaf3ad7eb4a0722a343c99a305b53",
  "texts": {
   "ma_again": "Recetar de nuevo",
-  "ma_answer": "Tu respuesta",
+  "ma_answer": "Su respuesta",
   "ma_answer_hint": "La prueba fue negativa",
   "ma_ending": "Se está acabando",
   "ma_go": "Continuar",
   "ma_not_again": "No recetar más",
   "ma_stop": "Detener",
-  "ma_why": "Escribe el motivo.",
+  "ma_why": "Escriba el motivo.",
   "role_doctor": "Médico",
   "role_nurse": "Enfermero",
   "role_pharmacist": "Farmacéutico",
@@ -61,7 +61,7 @@
   "rx_name_asked": "Le pregunté su nombre",
   "rx_need": "Rellene esto primero.",
   "rx_need_day": "Escriba el día así: 2028-06-30.",
-  "rx_need_how": "Escríbelo de nuevo.",
+  "rx_need_how": "Escríbalo de nuevo.",
   "rx_need_whole": "Escriba un número entero.",
   "rx_new_delivery": "Nueva entrega",
   "rx_new_recall": "Nueva retirada",
@@ -118,7 +118,7 @@
   "rx_waits_doctor": "Esperando la respuesta del médico",
   "rx_wrong_pack": "Es otro envase. No lo use.",
   "rx_yes_door": "Aceptó la entrega",
-  "rx_your_question": "Tu pregunta",
+  "rx_your_question": "Su pregunta",
   "title": "Farmacia"
  }
 }

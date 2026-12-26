@@ -1,0 +1,12 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "zh-Hant",
+ "native": "繁體中文",
+ "source_sha256": "c7a1eed505fedc42ac74bb4aeb727641a160a6a7812029be234c66bf877b5b4c",
+ "texts": {
+  "role_staff": "員工",
+  "title": "LynkBooking 櫃檯"
+ }
+}

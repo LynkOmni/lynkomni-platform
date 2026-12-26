@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "f26247641fca147e6b9eca0b02a588d50458277aded37fd83bfbc8cf438e7da1",
+ "source_sha256": "052480e3402141f2973edf2b4abfb448508d9b73879cf17c1653131edda7bae2",
  "texts": {
   "seo_desc_www-about": "E fesoasoani LynkOmni iā te oe e pulea lau pisinisi, au tupe ma lou olaga, mai le polokalame e tasi, i luga o le initaneti pe leai. Na faia e CruxOmni Group.",
   "seo_desc_www-about-facts": "O fuainumera uma i lenei itulau e sau mai a matou lava faʻamaumauga. E mafai ona e sii mai upu o lenei itulau.",
@@ -339,6 +339,7 @@
   "ws_ck_map_areas": "Vaega o le faafanua na e teuina mo taimi e leai ai se initaneti",
   "ws_ck_map_mine": "O au lava nofoaga ma lisi i le faafanua",
   "ws_ck_menu_pins": "O mea na e faʻapipiʻi i lisi uumi",
+  "ws_ck_menu_recent": "Pe faʻaali e lisi filifili le mea na e tatalaina talu ai nei",
   "ws_ck_menu_seen": "Pe na e tapunia le faʻasilasilaga e uiga i lisi mai le A i le Z ma ona togi",
   "ws_ck_names_brackets": "Pe tumau upu faigofie i tafatafa o igoa o oloa",
   "ws_ck_names_device": "O le filifiliga lava lea, na seti e le pule mo se masini a le pisinisi",

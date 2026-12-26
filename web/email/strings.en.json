@@ -14,7 +14,7 @@
  "em_recovery_attempts_blocked": "We blocked attempts to get into your account",
  "em_not_me_result": "We have protected your account",
  "em_everything_locked": "Your account is locked on every device",
- "em_payout_change_requested": "A change to where you are paid is waiting",
+ "em_payout_change_requested": "A change to the account your money goes to is waiting",
  "em_contact_change_requested": "A change to your email or phone is waiting",
  "em_cool_off_started": "New device: some changes must wait",
  "em_number_removed_reassigned": "Your phone number was removed",
@@ -76,5 +76,9 @@
  "em_blog_review_due": "A post needs checking",
  "em_blog_check_flagged": "Something in a post needs a look",
  "em_idea_status_changed": "News about an idea you follow",
- "em_idea_shipped_thanks": "Thank you: your idea is live"
+ "em_idea_shipped_thanks": "Thank you: your idea is live",
+ "em_new_app_sign_in": "You signed in to another app with LynkOmni",
+ "em_app_unused": "An app you no longer use ends soon",
+ "em_elsewhere_asked_too_often": "Another app keeps asking you to sign in",
+ "em_app_leaving": "An app you sign in to will stop using LynkOmni"
 }

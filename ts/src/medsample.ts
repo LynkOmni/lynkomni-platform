@@ -2,6 +2,7 @@
  *  its own laboratory lead (catalog/health.v1.json handed_in), and nothing here is used. */
 import type { MedLimits } from "./medcare.js";
 import type { MedTest } from "./medlab.js";
+import type { MedHomeRule } from "./medhomes.js";
 
 export const MED_SAMPLE_TESTS: readonly MedTest[] = [
   { id: "glucose", unit: "mg/dL", places: 0, usual: { low: 70, high: 100 }, possible: { low: 10, high: 900 }, control: { low: 90, high: 110 }, control_minutes: 1440, minutes: 60, jump: 150 },
@@ -10,3 +11,5 @@ export const MED_SAMPLE_TESTS: readonly MedTest[] = [
 ];
 export const MED_SAMPLE_LIMITS: MedLimits = { potassium: { low: 30, high: 60 }, haemoglobin: { low: 70 } };
 export const medSampleTest = (id: string): MedTest => MED_SAMPLE_TESTS.find((x) => x.id === id) ?? MED_SAMPLE_TESTS[0]!;
+/** Sample rules for home visits (medhomes.ts): the signs, dates and waits of a real place come from its ministry and clinical lead. */
+export const MED_SAMPLE_HOMES: MedHomeRule = { signs: [{ id: "wake", who: "all" }, { id: "breath", who: "all" }, { id: "feed", who: "child" }, { id: "fits", who: "child" }, { id: "bleed", who: "pregnant" }, { id: "head", who: "pregnant" }], child_days: 1826, visit_days: 30, retry: 720, look_again: 1440, back_after: 2880, vaccines: [{ vaccine: "Measles", dose: 1, day: 270 }, { vaccine: "Measles", dose: 2, day: 450 }], gap_days: 28 };

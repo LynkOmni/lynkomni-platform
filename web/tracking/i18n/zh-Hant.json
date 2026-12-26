@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "b5c711a452e853ca14f503de64717f1f94eea65e59797a0eb2d7f3d9b0612f39",
+ "source_sha256": "03b9debedc7dcc3c814a3d74c5aff669cbf73257d778ac311b2c32ba8cc30119",
  "texts": {
   "th_all": "全部",
   "th_answer": "回覆",
@@ -35,7 +35,7 @@
   "tl_morning": "上午",
   "tl_new_place": "新的送貨地點",
   "tl_new_time": "選擇其他時間",
-  "tl_owner_only": "只有店主或經理可以執行此動作。",
+  "tl_owner_only": "只有擁有者或經理可以執行此動作。",
   "tl_pickup": "到自取點取貨",
   "tl_place": "更改送貨地點",
   "tl_place_empty": "還沒有輸入地點。",

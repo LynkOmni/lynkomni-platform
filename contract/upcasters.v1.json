@@ -339,6 +339,34 @@
     "add a person's name, contact, ID number, bank details, health, family or union details, or any words a person wrote",
     "add a position, a place name, a plate or a registration"
    ]
+  },
+  {
+   "from_schema_version": 25,
+   "to_schema_version": 26,
+   "agreed": "2026-12-25 (master blueprint sections 117, 78 and 90: LynkCheck, LynkVote's voters and LynkGate's staff screens)",
+   "rule": "Version 26 only adds events (LynkCheck and LynkVote), the chat card vote_invitation and the emulators gate.lane_booth and gate.guard, and no longer asks BallotReplaced to name the ballot. A version 25 event reads as version 26 with schema_version raised and nothing else changed.",
+   "never": [
+    "rescale an amount",
+    "rewrite a stored event",
+    "change an identifier",
+    "change an event type",
+    "add a person's name, contact, ID number, bank details, health, family or union details, or any words a person wrote",
+    "add a position, a place name, a plate or a registration"
+   ]
+  },
+  {
+   "from_schema_version": 26,
+   "to_schema_version": 27,
+   "agreed": "2026-12-25 (master blueprint sections 124, 125, 64 and 80: LynkSupport's reasons, shared chats, a booking that moved, LynkSchool's staff phone)",
+   "rule": "Version 27 only adds events (BookingRescheduled, SharedChatOpened, SharedChatEnded, ChatAgreementMade and what LynkSchool writes down), optional reasons and desks on ConversationRouted and ConversationHandedOver, the chat card product, the emulator school.staff_phone and six tracking kinds of LynkGate. A version 26 event reads as version 27 with schema_version raised and nothing else changed.",
+   "never": [
+    "rescale an amount",
+    "rewrite a stored event",
+    "change an identifier",
+    "change an event type",
+    "add a person's name, contact, ID number, bank details, health, family or union details, or any words a person wrote",
+    "add a position, a place name, a plate or a registration"
+   ]
   }
  ]
 }

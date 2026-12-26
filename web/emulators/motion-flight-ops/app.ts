@@ -5,6 +5,7 @@
  *  the rest needs the operator's reason. LynkOmni never calls a rescue service by itself: the screen says when people must, and keeps who
  *  called and when. Where an aircraft was last seen is shown only here and is never in an event; a person a flight is shared with sees
  *  its progress, never a place. Sample data only. */
+import { alertNoteHtml } from "../../../ts/src/alertcard.js";
 import { ScreenTrail, wireBrowserBar } from "../../../ts/src/history.js";
 import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
 import { DeviceMode, deviceChoiceHtml } from "../../../ts/src/devicemode.js";
@@ -168,13 +169,13 @@ function alarmCard(f: AvFlight): string {
   const n = needs(f), step = (["rescue", "contacts", "late"] as const).find((x) => n.includes(x)), hush = n.includes("silent"), handed = f.state === "handed_to_rescue"; if (!step && !hush && !handed) return "";
   const seen = last(f), what = step === "rescue" ? t("fop_do_rescue") : step === "contacts" ? t("fop_do_contacts") : t("fop_do_late");
   const hand = handed || !step ? "" : F.ask === "hand" ? sure(`${t("fop_handed")}: ${f.ref}`, "hand") : `<div class="acts"><button class="secondary" data-act="hand:ask">${esc(t("fop_handed"))}</button></div>`;
-  return card("lT", handed ? t("fop_handed") : step ? t("fop_late", { time: clock(f.deadline), n: num(Math.floor((then() - f.deadline) / M)) }) : t("fop_n_silent"), `${handed ? "" : noticeHtml(t, { level: "warning", text: what })}${then() > f.off! + f.endurance_s ? `<p><strong>${esc(t("fop_fuel_out"))}</strong></p>` : ""}${seen && (hush || handed) ? `<p>${esc(t("fop_seen", { time: clock(seen.t) }))}</p><p>${esc(t("fop_last_spot"))}: <strong>${spot(seen.place)}</strong></p>` : ""}${called(f)}${hand}`, step || handed ? " mob" : "");
+  return card("lT", handed ? t("fop_handed") : step ? t("fop_late", { time: clock(f.deadline), n: num(Math.floor((then() - f.deadline) / M)) }) : t("fop_n_silent"), `${handed ? "" : alertNoteHtml(t, { word: step ? "urgent" : "please_check", text: what })}${then() > f.off! + f.endurance_s ? `<p><strong>${esc(t("fop_fuel_out"))}</strong></p>` : ""}${seen && (hush || handed) ? `<p>${esc(t("fop_seen", { time: clock(seen.t) }))}</p><p>${esc(t("fop_last_spot"))}: <strong>${spot(seen.place)}</strong></p>` : ""}${called(f)}${hand}`, step || handed ? " mob" : "");
 }
 const blockWord = (b: AvBlock): string => t(b === "grounding_defect" ? "fop_b_grounded" : b === "inspection_due" ? "fop_b_inspection" : b === "certificate_expired" ? "fop_b_expired" : b === "certificate_missing" ? "fop_b_missing" : "fop_b_duty");
 /** What stands against leaving; the operator's reason lets it go, except past a serious fault. */
 function beforeCard(f: AvFlight): string {
   const blocks = E.before(f.id), go = blocks.includes("grounding_defect") ? "" : `${blocks.length ? `${err("reason", t("fop_reason_hint"))}${field("reason", t("fop_reason"), F.reason, t("fop_reason_hint"))}` : ""}<div class="acts"><button class="primary" data-act="start">${esc(t("fop_up"))}</button></div>`;
-  return card("bT", t("fop_before"), `${blocks.map((b) => noticeHtml(t, { level: "warning", text: blockWord(b) })).join("") || `<p>${esc(t("fop_b_none"))}</p>`}${go}${F.ask === "cancel" ? sure(`${t("fop_cancel")}: ${f.ref}`, "cancel") : `<div class="acts"><button class="secondary" data-act="cancel:ask">${esc(t("fop_cancel"))}</button></div>`}`);
+  return card("bT", t("fop_before"), `${blocks.map((b) => alertNoteHtml(t, { word: "please_check", text: blockWord(b) })).join("") || `<p>${esc(t("fop_b_none"))}</p>`}${go}${F.ask === "cancel" ? sure(`${t("fop_cancel")}: ${f.ref}`, "cancel") : `<div class="acts"><button class="secondary" data-act="cancel:ask">${esc(t("fop_cancel"))}</button></div>`}`);
 }
 function moreCard(f: AvFlight): string {
   const was = f.deadlines.at(-1);
@@ -195,7 +196,7 @@ function pilotsView(): string {
   const today = iso(then()), row = (p: string): string => {
     const c = E.certificates.filter((x) => x.person === p).sort((a, b) => (a.ends < b.ends ? 1 : -1))[0], left = c ? Math.round((Date.parse(c.ends) - Date.parse(today)) / 86_400_000) : 0, next = E.flights.find((f) => f.pilot === p && f.state === "planned"), over = E.dutyCheck(p, next?.leave ?? then(), next?.deadline ?? then() + 2 * H, next?.id ?? ""), b = E.logbook(p);
     const cert = !c ? t("fop_b_missing") : left < 0 ? t("fop_b_expired") : t("fop_c_ok", { day: new Intl.DateTimeFormat(C.locale(), { dateStyle: "medium", timeZone: "UTC" }).format(new Date(c.ends)) });
-    return card(`p_${p}`, NAME[p] ?? "", `${!c || left < 0 ? noticeHtml(t, { level: "warning", text: cert }) : left <= FLIGHTS.certificates.remind_days[0]! ? noticeHtml(t, { level: "info", text: cert }) : `<p>${esc(cert)}</p>`}${over?.length ? noticeHtml(t, { level: "warning", text: t("fop_b_duty") }) : `<p>${esc(t("fop_r_ok"))}</p>`}<p>${esc(t("fop_air", { n: hm(b.air_s) }))}</p><p>${esc(t("fop_landings"))}: ${esc(num(b.landings))}</p>${next ? `<p>${esc(t("fop_flight", { ref: next.ref }))} · ${esc(t("fop_leaves", { day: day(next.leave), time: clock(next.leave) }))}</p>` : ""}`);
+    return card(`p_${p}`, NAME[p] ?? "", `${!c || left < 0 ? alertNoteHtml(t, { word: "please_check", text: cert }) : left <= FLIGHTS.certificates.remind_days[0]! ? noticeHtml(t, { level: "info", text: cert }) : `<p>${esc(cert)}</p>`}${over?.length ? alertNoteHtml(t, { word: "please_check", text: t("fop_b_duty") }) : `<p>${esc(t("fop_r_ok"))}</p>`}<p>${esc(t("fop_air", { n: hm(b.air_s) }))}</p><p>${esc(t("fop_landings"))}: ${esc(num(b.landings))}</p>${next ? `<p>${esc(t("fop_flight", { ref: next.ref }))} · ${esc(t("fop_leaves", { day: day(next.leave), time: clock(next.leave) }))}</p>` : ""}`);
   };
   return `<h2>${esc(t("fop_pilots"))}</h2><div class="two">${PEOPLE.filter((p) => p.role === "pilot").map((p) => row(p.id)).join("")}</div>`;
 }

@@ -8,6 +8,7 @@ import { deviceTrail, type ScreenTrail } from "../../../ts/src/history.js";
 import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
 import { DeviceMode, wireDevice } from "../../../ts/src/devicemode.js";
 import type { UserState } from "../../../ts/src/pos.js";
+import { alertNoteHtml } from "../../../ts/src/alertcard.js";
 import { noticeHtml, wireNotices } from "../../../ts/src/errorbox.js";
 import { Country, EventLog, Words, applyRoot, esc, fitRig, panelChange, panelHtml, plain, stateButtons, pageWaiting } from "../../../ts/src/emulator.js";
 import { PageWait } from "../../../ts/src/placeholder.js";
@@ -111,7 +112,7 @@ const notice = (): string => (S.msg ? noticeHtml(t, { level: S.msg.level, text: 
 const tag = (word: string): string => `<span class="tag">${esc(word)}</span>`;
 const tickBox = (id: string, label: string): string => `<label class="tick"><input type="checkbox" data-tick="${id}"${S.tick[id] ? " checked" : ""}><span>${esc(label)}</span></label>`;
 const warnWords = (w: string[]): string => w.map((x) => (x.startsWith("allergy:") ? `${t("rx_allergic", { list: x.slice(8) })}.` : x.startsWith("clash:") ? t("rx_w_clash", { what: x.slice(6) }) : t("rx_w_list"))).join(" ");
-const allergies = (p: string): string => { const a = M.allergies(p); return a.length ? noticeHtml(t, { level: "warning", text: t("rx_allergic", { list: a.join(", ") }), how: t("rx_allergic_how") }) : `<p class="sub">${esc(t("rx_no_allergy"))}</p>`; };
+const allergies = (p: string): string => { const a = M.allergies(p); return a.length ? alertNoteHtml(t, { word: "allergy", text: a.join(", "), how: t("rx_allergic_how") }) : `<p class="sub">${esc(t("rx_no_allergy"))}</p>`; };
 const others = (): string[] => TEAM.filter((x) => x.id !== me() && M.can(x.id, "dispense")).map((x) => x.id);
 /** The second person of a controlled medicine: chosen by name, then their own PIN on the shared pad. */
 function second(): string {
@@ -124,7 +125,7 @@ const stateTag = (r: MedRx): string => (r.asked ? tag(t("rx_waits_doctor")) : r.
 function todo(): string {
   const all = hidden() ? [] : P.waiting(), soon = hidden() || role() !== "pharmacist" ? [] : P.endingSoon(7);
   return `<h2>${esc(t("rx_todo"))} <span class="count">${esc(num(all.length))}</span></h2>${notice()}
-    ${all.length ? `<ul class="line" data-order="fixed" data-why="time_size">${all.map((r) => { const n = r.asked ? [] : M.news(r); return `<li><button class="jb" data-act="pack:${esc(r.id)}"><strong>${esc(name(r.p))}</strong><span>${esc(`${r.item} · ${num(r.left)}`)}</span>${n.length ? `<span class="tri tri-red">${icon("ui-warning")}${esc(t("rx_new_warning"))}</span>` : stateTag(r)}</button></li>`; }).join("")}</ul>` : `<p class="sub">${esc(t("rx_nobody"))}</p>`}
+    ${all.length ? `<ul class="line" data-order="fixed" data-why="time_size">${all.map((r) => { const n = r.asked ? [] : M.news(r); return `<li><button class="jb" data-act="pack:${esc(r.id)}"><strong>${esc(name(r.p))}</strong><span>${esc(`${r.item} · ${num(r.left)}`)}</span>${n.length ? `<span class="tri tri-orange">${icon("ui-warning")}${esc(t("rx_new_warning"))}</span>` : stateTag(r)}</button></li>`; }).join("")}</ul>` : `<p class="sub">${esc(t("rx_nobody"))}</p>`}
     ${soon.length ? card("soon", t("rx_low"), list(soon.map((r) => line(`${name(r.p)} · ${r.item}`, t("rx_until", { day: day(LivePharmacy.ends(r)!) }), `<button class="secondary" data-act="more:${esc(r.id)}">${esc(t("rx_ask_more"))}</button>`)), "")) : ""}`;
 }
 function pack(): string {
@@ -134,12 +135,12 @@ function pack(): string {
     ${card("what", `${r.item} · ${num(r.left)}`, `<p>${esc(r.how ?? "")}</p>${r.reason ? `<p class="sub">${esc(`${t("rx_reason")}: ${r.reason}`)}</p>` : ""}`)}`;
   if (r.asked) return `${head}${noticeHtml(t, { level: "info", text: t("rx_waits_doctor"), how: r.asked.why })}`;
   const ask = role() !== "pharmacist" ? "" : S.ask || news.length ? card("ask", t("rx_ask"), `${field("ask", t("rx_your_question"), t("rx_ask_hint"), { max: 200 })}<div class="acts">${btn("ask", t("rx_send"), news.length > 0)}</div>`) : `<div class="acts"><button class="secondary" data-act="askopen">${esc(t("rx_ask"))}</button></div>`;
-  if (news.length) return `${head}${noticeHtml(t, { level: "error", text: `${t("rx_new_warning")}: ${warnWords(news)}`, how: t("rx_ask") })}${ask}`;
+  if (news.length) return `${head}${alertNoteHtml(t, { word: "please_check", text: `${t("rx_new_warning")}: ${warnWords(news)}`, how: t("rx_ask") })}${ask}`;
   const tries = [...new Set([...from.map((x) => x.batch), ...M.stock().filter((b) => !from.some((x) => x.batch === b.batch)).slice(0, 1).map((b) => b.batch)])].sort();
   return `${head}${card("take", t("rx_take"), from.length ? `<ul data-order="fixed" data-why="steps">${from.map((x) => `<li class="row"><div><strong>${esc(x.batch)}</strong><span class="sub">${esc(num(x.qty))}</span></div>${S.read.includes(x.batch) ? `<span class="tri tri-green">${icon("ui-check")}${esc(t("rx_right"))}</span>` : ""}</li>`).join("")}</ul>
-    ${short ? noticeHtml(t, { level: "warning", text: t("rx_short", { n: num(here) }) }) : ""}
+    ${short ? alertNoteHtml(t, { word: "please_check", text: t("rx_short", { n: num(here) }) }) : ""}
     ${all ? "" : `<div class="inline">${field("code", t("rx_code"), from[0]!.batch, { max: 40 })}${btn("read", t("rx_check"))}</div><p class="sub">${esc(t("rx_samples"))}</p><div class="acts" data-order="fixed" data-why="numbered">${tries.map((b) => `<button class="secondary" data-act="scan:${esc(b)}">${icon("ui-qr")}${esc(b)}</button>`).join("")}</div>`}`
-    : noticeHtml(t, { level: "error", text: t("rx_not_enough"), how: t("rx_not_enough_how") }))}
+    : alertNoteHtml(t, { word: "please_check", text: t("rx_not_enough"), how: t("rx_not_enough_how") }))}
     ${all && two ? second() : ""}${all ? `<div class="acts">${btn("packit", t("rx_pack_it"), true)}</div>` : ""}${ask}`;
 }
 /** The label on the bag: what, how, for whom, from where. It is printed here and never sent in a message. */
@@ -147,11 +148,11 @@ const label = (r: MedRx): string => `<div class="rxlabel"><strong>${esc(`${r.ite
 function packed(): string {
   const all = hidden() ? [] : P.packed();
   return `<h2>${esc(t("rx_packed"))} <span class="count">${esc(num(all.length))}</span></h2><p class="sub">${esc(t("rx_told_note"))}</p>${notice()}
-    ${all.map((r) => { const bad = P.bad(r), way = r.door !== null; return card(`k${r.id.replace(":", "")}`, name(r.p), `${label(r)}${way ? tag(t("rx_on_the_way")) : bad ? `${noticeHtml(t, { level: "error", text: t("rx_bad"), how: t("rx_put_back") })}<div class="acts">${btn(`unpack:${r.id}`, t("rx_put_back"), true)}</div>`
+    ${all.map((r) => { const bad = P.bad(r), way = r.door !== null; return card(`k${r.id.replace(":", "")}`, name(r.p), `${label(r)}${way ? tag(t("rx_on_the_way")) : bad ? `${alertNoteHtml(t, { word: "please_check", text: t("rx_bad"), how: t("rx_put_back") })}<div class="acts">${btn(`unpack:${r.id}`, t("rx_put_back"), true)}</div>`
       : `${tickBox(`name:${r.id}`, t("rx_name_asked"))}<div class="acts">${btn(`hand:${r.id}`, t("rx_hand"), true)}</div>${tickBox(`yes:${r.id}`, t("rx_yes_door"))}<div class="acts">${btn(`door:${r.id}`, t("rx_door"))}<button class="secondary" data-act="print:${esc(r.id)}">${esc(t("rx_print"))}</button>${btn(`unpack:${r.id}`, t("rx_put_back"))}</div>${S.printed === r.id ? `<p class="ok">${icon("ui-check")} ${esc(t("done"))}</p>` : ""}`}`); }).join("") || `<p class="sub">${esc(t("rx_nobody"))}</p>`}`;
 }
 const holdWord = (w: string): string => (w === "recall" ? t("rx_recalls") : w === "cold_chain" || w === "too_warm" ? t("rx_too_warm") : w === "looks_wrong" ? t("rx_looks_wrong") : t("rx_held"));
-const shelfLine = (b: ReturnType<LiveMed["stock"]>[number]): string => { const gone = b.expiry <= now(); return `<li><button class="jb" data-act="batch:${esc(b.batch)}"><strong>${esc(`${b.item} · ${b.batch}`)}</strong><span>${esc(`${t("rx_left", { n: num(b.left) })} · ${t("rx_until", { day: day(b.expiry) })}`)}</span>${b.hold ? `<span class="tri tri-red">${esc(`${t("rx_held")}: ${holdWord(b.hold)}`)}</span>` : gone ? `<span class="tri tri-red">${esc(t("rx_expired"))}</span>` : b.expiry - now() <= HEALTH_REG.pharmacy.soon_days * RXDAY ? `<span class="tri tri-yellow">${esc(t("rx_ending"))}</span>` : ""}</button></li>`; };
+const shelfLine = (b: ReturnType<LiveMed["stock"]>[number]): string => { const gone = b.expiry <= now(); return `<li><button class="jb" data-act="batch:${esc(b.batch)}"><strong>${esc(`${b.item} · ${b.batch}`)}</strong><span>${esc(`${t("rx_left", { n: num(b.left) })} · ${t("rx_until", { day: day(b.expiry) })}`)}</span>${b.hold ? `<span class="tri tri-orange">${esc(`${t("rx_held")}: ${holdWord(b.hold)}`)}</span>` : gone ? `<span class="tri tri-orange">${esc(t("rx_expired"))}</span>` : b.expiry - now() <= HEALTH_REG.pharmacy.soon_days * RXDAY ? `<span class="tri tri-yellow">${esc(t("rx_ending"))}</span>` : ""}</button></li>`; };
 function shelf(): string {
   const all = hidden() ? [] : [...M.stock()].filter((b) => b.left > 0).sort((a, b) => a.expiry - b.expiry || (a.batch < b.batch ? -1 : 1));
   return `<h2>${esc(t("rx_stock"))}</h2>${notice()}${all.length ? `<ul class="line" data-order="fixed" data-why="safety">${all.map(shelfLine).join("")}</ul>` : `<p class="sub">${esc(t("rx_none"))}</p>`}
@@ -161,7 +162,7 @@ const WHYS = ["broken", "lost", "not_known"] as const, whyWord = (w: string): st
 function batch(): string {
   const b = M.stock().find((x) => x.batch === S.id); if (!b || hidden()) return shelf(); const gone = b.expiry <= now(), two = M.needsTwo(b.item), recalled = P.recalls().includes(b.batch);
   return `<button class="link" data-act="back">${icon("ui-arrow-left")}${esc(t("back"))}</button><h2>${esc(`${b.item} · ${b.batch}`)}</h2>${notice()}<p>${esc(`${t("rx_left", { n: num(b.left) })} · ${t("rx_until", { day: day(b.expiry) })}`)}</p>
-    ${b.hold ? noticeHtml(t, { level: "warning", text: `${t("rx_held")}: ${holdWord(b.hold)}` }) : gone ? noticeHtml(t, { level: "error", text: t("rx_expired"), how: t("rx_throw") }) : ""}
+    ${b.hold ? alertNoteHtml(t, { word: "please_check", text: `${t("rx_held")}: ${holdWord(b.hold)}` }) : gone ? alertNoteHtml(t, { word: "please_check", text: t("rx_expired"), how: t("rx_throw") }) : ""}
     ${second()}
     ${card("count", t("rx_count"), `<div class="inline">${field("counted", t("rx_counted"), num(b.left), { whole: true, max: 6 })}${choice("cwhy", t("rx_reason"), WHYS, whyWord)}${btn("count", t("rx_save"), true)}</div>`)}
     ${b.hold ? (recalled ? "" : card("letgo", t("rx_let_go"), `<div class="inline">${field("lwhy", t("rx_reason"), t("rx_let_hint"), { max: 200 })}${btn("letgo", t("rx_let_go"))}</div>`)) : card("hold", t("rx_hold"), `<div class="inline">${choice("hwhy", t("rx_reason"), ["looks_wrong", "too_warm"], whyWord)}${btn("hold", t("rx_hold"))}</div>`)}

@@ -72,6 +72,12 @@ def problems(r):
     for part, words in (("things", ("never a thing to protect",)), ("loans", ("before they agree", "never stolen", "never an accusation")),
                         ("backup", ("never where",)), ("evidence", ("never sends it", "never a position of a person"))):
         out += [f"the {part} rule says: {w}" for w in words if w not in r[part]["rule"]]
+    te = r["teams"]
+    if not set(te["two_people"]) <= set(te["carry"]) or "ballots" not in te["two_people"] or not te["every_s"][0] <= te["alone_every_s"] <= te["every_s"][1] or not te["remind_s"] < te["late_s"] < te["urgent_s"]:
+        out.append("ballots need two people, and a missed time goes from a reminder to an incident to an urgent one")
+    for w in ("never an accusation", "never where they are", "never ends a call for help", "Nobody is forgotten", "free on every plan"):
+        if w not in te["rule"]:
+            out.append(f"the teams rule says: {w}")
     if r["evidence"]["give"] != ["owner"]:
         out.append("only the owner gives an evidence pack")
     return out

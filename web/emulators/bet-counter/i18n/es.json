@@ -105,7 +105,7 @@
   "bt_sample_win": "boleto ganador",
   "bt_sample_win_second": "boleto ganador que necesita una segunda persona",
   "bt_scan_hint": "Ponga el código del boleto bajo el escáner debajo de la pantalla.",
-  "bt_scan_samples": "Aquí no hay boleto de papel: elige un boleto de ejemplo para escanear",
+  "bt_scan_samples": "Aquí no hay boleto de papel: elija un boleto de ejemplo para escanear",
   "bt_second": "Un segundo empleado lo aprueba",
   "bt_second_needed": "Los pagos de {amount} o más necesitan un segundo empleado.",
   "bt_send": "Enviar al operador",

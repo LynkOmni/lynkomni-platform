@@ -1,0 +1,31 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "id",
+ "native": "Bahasa Indonesia",
+ "source_sha256": "d2cbef2ee53e862c58d7a60b43826cc853a291060acb648fc59750e3bf8ee95e",
+ "texts": {
+  "fam_absent": "{name} dicatat tidak hadir hari ini.",
+  "fam_absent_how": "Hubungi sekolah jika ini tidak benar.",
+  "fam_agree": "Yang Anda setujui",
+  "fam_best": "Mata pelajaran terbaik: {subject}",
+  "fam_down": "{subject} turun {share}",
+  "fam_eve": "Sehari sebelum ujian",
+  "fam_fetch": "Siapa yang boleh menjemput {name}",
+  "fam_grow": "Ruang tumbuh terbesar: {subject}",
+  "fam_no_card": "Belum ada rapor untuk dilihat.",
+  "fam_no_exams": "Tidak ada ujian yang direncanakan.",
+  "fam_no_place": "Sekolah tidak pernah menunjukkan di mana seorang anak berada.",
+  "fam_nothing": "Tidak ada yang bisa dilihat di sini.",
+  "fam_pay_wait": "Menunggu penyedia pembayaran. Dihitung setelah mereka mengonfirmasi.",
+  "fam_plan": "Rencana belajar",
+  "fam_plan_note": "Saran dari jadwal ujian dan nilai sejauh ini. Pindahkan harinya sesuka Anda.",
+  "fam_rest": "Hari tanpa belajar",
+  "fam_sample": "Keluarga contoh. Tidak ada yang nyata di sini.",
+  "fam_stop": "Tarik kembali",
+  "fam_title": "Anak saya di sekolah",
+  "fam_up": "{subject} naik {share}",
+  "fam_yes": "Saya setuju"
+ }
+}

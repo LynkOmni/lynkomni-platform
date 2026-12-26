@@ -1,0 +1,24 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "it",
+ "native": "Italiano",
+ "source_sha256": "7abfee904a4377921a59cda6029ced756f0bf528f43270069ae071057db023f5",
+ "texts": {
+  "title": "Pagina di voto",
+  "vp_chair": "Scegli la nuova presidenza",
+  "vp_con": "Miglior bancarella del mercato",
+  "vp_motion": "Aprire la domenica",
+  "vp_no": "No",
+  "vp_order": "Quale progetto per primo?",
+  "vp_pet": "Un attraversamento sicuro vicino alla scuola",
+  "vp_pet_text": "Ogni mattina i bambini attraversano una strada trafficata.",
+  "vp_r_against": "Il personale ha bisogno di un giorno di riposo.",
+  "vp_r_for": "Quel giorno le famiglie sono libere.",
+  "vp_s1": "Più corsi serali",
+  "vp_s2": "Quote annuali più basse",
+  "vp_s3": "Un nuovo parco giochi",
+  "vp_yes": "Sì"
+ }
+}

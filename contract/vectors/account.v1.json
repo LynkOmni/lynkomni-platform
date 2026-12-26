@@ -75,7 +75,15 @@
    "panel",
    "scan",
    "me",
-   "saved"
+   "saved",
+   "passes",
+   "checks",
+   "votes",
+   "learning",
+   "shopping",
+   "cards",
+   "names",
+   "ideas"
   ]
  },
  "recovery": [

@@ -1,0 +1,62 @@
+"""Choices that follow the person to every device, and their saved addresses (LynkID, build section 7; catalog/my-data.v1.json follow).
+
+One place for a person's own choices: the last change wins on every device, whichever arrives first. A shared device never takes or gives
+them, and the person may keep one device apart. A saved address lives only in the vault. The rules are core/my_data.py."""
+import json, time, uuid
+
+from core import my_data as D
+
+
+def _now(n): return time.time() if n is None else n
+
+
+class Follow:
+    def __init__(s, account):
+        s.a, s.db = account, account.db
+        s.db.executescript("""
+        create table if not exists fl_choices(person text, key text, value text, at real, device text, primary key(person, key));
+        create table if not exists fl_apart(person text, device text, primary key(person, device));
+        create table if not exists fl_addresses(id text primary key, person text, label text, ref text, at real);""")
+
+    # ---- choices
+    def follows(s, person, device): return s.db.execute("select 1 from fl_apart where person=? and device=?", (person, device)).fetchone() is None
+    def keep_apart(s, person, device, apart=True, now=None):
+        if apart: s.db.execute("insert or ignore into fl_apart values(?,?)", (person, device))
+        else: s.db.execute("delete from fl_apart where person=? and device=?", (person, device))
+        s.db.commit(); s.a.emit(person, "DeviceKeptApart", {"lynkid": s.a._lynkid(person), "apart": bool(apart)}, now)
+
+    def put(s, person, device, key, value, at=None, shared=False, now=None):
+        """A choice made on a device, perhaps earlier and offline. Says what counts now, so the device can follow it."""
+        now = _now(now); bad = D.choice_problem(key, value)
+        if bad: raise ValueError(bad)
+        if shared: return {"kept": False, "why": "shared_device"}
+        if not s.follows(person, device): return {"kept": False, "why": "this_device_only"}
+        r = s.db.execute("select value,at,device from fl_choices where person=? and key=?", (person, key)).fetchone(); at = min(_now(at) if at is not None else now, now)
+        if not D.newer(None if r is None else {"at": r[1], "device": r[2]}, at, device): return {"kept": False, "why": "a_later_change", "value": json.loads(r[0])}
+        s.db.execute("insert or replace into fl_choices values(?,?,?,?,?)", (person, key, json.dumps(value, ensure_ascii=False), at, device)); s.db.commit(); return {"kept": True, "value": value}
+
+    def pull(s, person, device, shared=False, since=0):
+        """What a device takes when the person signs in or comes back online; nothing on a shared device or one kept apart."""
+        if shared or not s.follows(person, device): return {}
+        return {k: json.loads(v) for k, v in s.db.execute("select key,value from fl_choices where person=? and at>? order by key", (person, since))}
+    def all(s, person): return {k: json.loads(v) for k, v in s.db.execute("select key,value from fl_choices where person=? order by key", (person,))}
+
+    # ---- saved addresses
+    def addresses(s, person):
+        return [{"id": i, "label": l, "text": s.a.p.vault.get(ref), "at": at} for i, l, ref, at in s.db.execute("select id,label,ref,at from fl_addresses where person=? order by at, id", (person,))]
+    def save_address(s, person, label, text, now=None):
+        text = " ".join(str(text).split()); held = s.addresses(person); same = next((x for x in held if x["text"].casefold() == text.casefold()), None)
+        if same: return same["id"]                                                           # the same address twice is one
+        bad = D.address_problem(label, text, len(held))
+        if bad: raise ValueError(bad)
+        i = uuid.uuid4().hex; s.db.execute("insert into fl_addresses values(?,?,?,?,?)", (i, person, label, s.a.p.vault.put(person, "address", text), _now(now))); s.db.commit()
+        s.a.emit(person, "SavedAddressesChanged", {"lynkid": s.a._lynkid(person), "count": len(held) + 1}, now); return i
+    def drop_address(s, person, i, now=None):
+        r = s.db.execute("select ref from fl_addresses where id=? and person=?", (i, person)).fetchone()
+        if not r: return False
+        s.db.execute("delete from pii_vault where ref=?", r); s.db.execute("delete from fl_addresses where id=?", (i,)); s.db.commit()
+        s.a.emit(person, "SavedAddressesChanged", {"lynkid": s.a._lynkid(person), "count": len(s.addresses(person))}, now); return True
+
+    def gone(s, person):
+        for t in ("fl_choices", "fl_apart", "fl_addresses"): s.db.execute(f"delete from {t} where person=?", (person,))
+        s.db.commit()

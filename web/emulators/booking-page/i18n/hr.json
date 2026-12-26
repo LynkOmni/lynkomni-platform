@@ -1,0 +1,14 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "hr",
+ "native": "Hrvatski",
+ "source_sha256": "8224b46b0c366a89307b5dfbcfb11b2f33705392ae0ddbf6fc2502d1499fb440",
+ "texts": {
+  "bc_m_bad": "Vaša ulaznica nije plaćena. Platite ponovno na {address}",
+  "bc_m_hello": "Dobro došli! Vrata se otvaraju u 14:00.",
+  "bc_m_thanks": "Hvala, vidimo se tada.",
+  "title": "LynkBooking"
+ }
+}

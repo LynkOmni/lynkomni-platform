@@ -1708,6 +1708,26 @@
    "budget_kb": 12
   },
   {
+   "id": "product-support",
+   "kind": "illustration",
+   "scene": "support",
+   "accent": "brand",
+   "themes": [
+    "light",
+    "dark",
+    "contrast-light",
+    "contrast-dark"
+   ],
+   "alt": "A help ticket with one step done and one under way, beside a headset around an answer bubble",
+   "purpose": "Empty state, feature header and onboarding for LynkSupport",
+   "used_in": [
+    "empty-state",
+    "feature-header",
+    "onboarding"
+   ],
+   "budget_kb": 12
+  },
+  {
    "id": "product-hr",
    "kind": "illustration",
    "scene": "hr",
