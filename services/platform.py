@@ -140,6 +140,8 @@ class Platform(_Base):
         from services.check_papers import CheckPapers
         from services.check_sealed import CheckSealed
         s.check_papers, s.check_sealed = CheckPapers(s), CheckSealed(s)      # LynkCheck's papers, badges, access reviews and inspections; sealed bids and fair draws
+        from services.check_rounds import CheckRounds
+        s.check_rounds = CheckRounds(s)                       # LynkCheck's rounds that confirm everyone on a list, vouching and the inspector's view (section 9)
         from services.check_trust_page import CheckTrustPage
         from services.check_yes import CheckYes
         from services.check_watch import CheckWatch

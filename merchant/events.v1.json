@@ -1368,6 +1368,57 @@
     "case_id"
    ],
    "note": "LynkRecover: a payment that did not go through took a step. Never the customer, the way to pay, the reason or an amount."
+  },
+  "ConfirmRoundOpened": {
+   "written_by": "cloud",
+   "payload": [
+    "round",
+    "people",
+    "closes_day",
+    "kept"
+   ],
+   "note": "A round to confirm everyone on a list opened. No name is ever in it, only how many."
+  },
+  "ConfirmRoundCounted": {
+   "written_by": "cloud",
+   "payload": [
+    "round",
+    "day",
+    "phone",
+    "agent",
+    "home",
+    "vouched",
+    "please_check",
+    "waiting"
+   ],
+   "note": "A day's totals of a round."
+  },
+  "ConfirmHeld": {
+   "written_by": "cloud",
+   "payload": [
+    "round",
+    "why",
+    "count"
+   ],
+   "note": "People of a round need a look by a person; nothing was stopped."
+  },
+  "ConfirmRoundClosed": {
+   "written_by": "cloud",
+   "payload": [
+    "round",
+    "confirmed",
+    "please_check",
+    "waiting"
+   ],
+   "note": "A round closed. Whoever did not answer is listed for a person."
+  },
+  "ConfirmInspectorGiven": {
+   "written_by": "cloud",
+   "payload": [
+    "round",
+    "until_day"
+   ],
+   "note": "An inspector got a view that only reads and ends by itself."
   }
  }
 }
