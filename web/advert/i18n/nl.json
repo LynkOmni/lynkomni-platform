@@ -6,7 +6,7 @@
  "native": "Nederlands",
  "source_sha256": "f77899652b1c680a6d544849c7ac376bd3405e7f851e501de6b4eaaefe60a79e",
  "texts": {
-  "adp_a_client": "Opdrachtgever",
+  "adp_a_client": "Klant",
   "adp_a_own": "Mijn eigen bedrijf",
   "adp_a_wait": "Wacht op het ja van de klant",
   "adp_about": "Waar gaat het over?",

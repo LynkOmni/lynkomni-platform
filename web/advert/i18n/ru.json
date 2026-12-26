@@ -6,7 +6,7 @@
  "native": "Русский",
  "source_sha256": "f77899652b1c680a6d544849c7ac376bd3405e7f851e501de6b4eaaefe60a79e",
  "texts": {
-  "adp_a_client": "Заказчик",
+  "adp_a_client": "Клиент",
   "adp_a_own": "Мой собственный бизнес",
   "adp_a_wait": "Ждёт согласия клиента",
   "adp_about": "О чём это?",
@@ -54,7 +54,7 @@
   "adp_c_spent": "Уже потрачено больше этого.",
   "adp_c_team": "Команда",
   "adp_c_tell": "Сообщить мне",
-  "adp_c_travel": "Командировки",
+  "adp_c_travel": "Путешествия",
   "adp_c_undo": "Отменить",
   "adp_c_waits": "Ждёт согласия",
   "adp_c_was": "Раньше: {n}",

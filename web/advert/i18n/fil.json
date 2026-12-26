@@ -6,7 +6,7 @@
  "native": "Filipino",
  "source_sha256": "f77899652b1c680a6d544849c7ac376bd3405e7f851e501de6b4eaaefe60a79e",
  "texts": {
-  "adp_a_client": "Kliyenteng nagpapagawa",
+  "adp_a_client": "Kliyente",
   "adp_a_own": "Sarili kong negosyo",
   "adp_a_wait": "Naghihintay ng oo ng kliyente",
   "adp_about": "Tungkol saan ito?",
@@ -123,7 +123,7 @@
   "adp_fam_interactive": "Mga botohan at laro",
   "adp_fam_leads": "Mga form at tawag",
   "adp_fam_messages": "Mga mensahe",
-  "adp_fam_search": "Maghanap",
+  "adp_fam_search": "Paghahanap",
   "adp_fam_shopping": "Mga produkto",
   "adp_fam_short": "Maikling video",
   "adp_fam_sound": "Tunog",

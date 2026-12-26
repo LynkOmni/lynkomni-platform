@@ -6,7 +6,7 @@
  "native": "한국어",
  "source_sha256": "f77899652b1c680a6d544849c7ac376bd3405e7f851e501de6b4eaaefe60a79e",
  "texts": {
-  "adp_a_client": "의뢰인",
+  "adp_a_client": "고객사",
   "adp_a_own": "내 사업",
   "adp_a_wait": "고객 승인 대기",
   "adp_about": "무엇에 관한 것인가요?",
@@ -54,7 +54,7 @@
   "adp_c_spent": "이미 이보다 많이 썼습니다.",
   "adp_c_team": "팀",
   "adp_c_tell": "나에게 알림",
-  "adp_c_travel": "출장",
+  "adp_c_travel": "여행",
   "adp_c_undo": "되돌리기",
   "adp_c_waits": "승인 대기",
   "adp_c_was": "이전: {n}",

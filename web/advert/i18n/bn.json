@@ -6,7 +6,7 @@
  "native": "বাংলা",
  "source_sha256": "f77899652b1c680a6d544849c7ac376bd3405e7f851e501de6b4eaaefe60a79e",
  "texts": {
-  "adp_a_client": "কাজদাতা",
+  "adp_a_client": "গ্রাহক",
   "adp_a_own": "আমার নিজের ব্যবসা",
   "adp_a_wait": "ক্লায়েন্টের সম্মতির অপেক্ষায়",
   "adp_about": "এটি কী বিষয়ে?",
@@ -123,7 +123,7 @@
   "adp_fam_interactive": "জরিপ ও খেলা",
   "adp_fam_leads": "ফর্ম ও কল",
   "adp_fam_messages": "বার্তা",
-  "adp_fam_search": "খুঁজুন",
+  "adp_fam_search": "অনুসন্ধান",
   "adp_fam_shopping": "পণ্য",
   "adp_fam_short": "ছোট ভিডিও",
   "adp_fam_sound": "শব্দ",

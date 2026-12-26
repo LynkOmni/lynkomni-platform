@@ -6,7 +6,7 @@
  "native": "தமிழ்",
  "source_sha256": "f77899652b1c680a6d544849c7ac376bd3405e7f851e501de6b4eaaefe60a79e",
  "texts": {
-  "adp_a_client": "வேலை தருபவர்",
+  "adp_a_client": "வாடிக்கையாளர்",
   "adp_a_own": "என் சொந்த வணிகம்",
   "adp_a_wait": "வாடிக்கையாளரின் சம்மதத்திற்குக் காத்திருக்கிறது",
   "adp_about": "இது எதைப் பற்றியது?",
@@ -123,7 +123,7 @@
   "adp_fam_interactive": "கருத்துக்கணிப்பும் விளையாட்டும்",
   "adp_fam_leads": "படிவங்களும் அழைப்புகளும்",
   "adp_fam_messages": "செய்திகள்",
-  "adp_fam_search": "தேடவும்",
+  "adp_fam_search": "தேடல்",
   "adp_fam_shopping": "பொருட்கள்",
   "adp_fam_short": "சிறு வீடியோ",
   "adp_fam_sound": "ஒலி",

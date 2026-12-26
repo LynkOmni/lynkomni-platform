@@ -6,7 +6,7 @@
  "native": "Ikinyarwanda",
  "source_sha256": "f77899652b1c680a6d544849c7ac376bd3405e7f851e501de6b4eaaefe60a79e",
  "texts": {
-  "adp_a_client": "Utanga akazi",
+  "adp_a_client": "Umukiriya",
   "adp_a_own": "Ubucuruzi bwanjye",
   "adp_a_wait": "Bitegereje yego y'umukiriya",
   "adp_about": "Ni ku byerekeye iki?",
@@ -123,7 +123,7 @@
   "adp_fam_interactive": "Amatora n'imikino",
   "adp_fam_leads": "Fomu no guhamagara",
   "adp_fam_messages": "Ubutumwa",
-  "adp_fam_search": "Shakisha",
+  "adp_fam_search": "Ishakisha",
   "adp_fam_shopping": "Ibicuruzwa",
   "adp_fam_short": "Videwo ngufi",
   "adp_fam_sound": "Ijwi",

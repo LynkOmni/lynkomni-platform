@@ -6,7 +6,7 @@
  "native": "Tiếng Việt",
  "source_sha256": "f77899652b1c680a6d544849c7ac376bd3405e7f851e501de6b4eaaefe60a79e",
  "texts": {
-  "adp_a_client": "Bên thuê",
+  "adp_a_client": "Khách hàng",
   "adp_a_own": "Doanh nghiệp của tôi",
   "adp_a_wait": "Chờ khách hàng đồng ý",
   "adp_about": "Vấn đề là gì?",
@@ -54,7 +54,7 @@
   "adp_c_spent": "Đã chi nhiều hơn mức này.",
   "adp_c_team": "Đội ngũ",
   "adp_c_tell": "Báo cho tôi",
-  "adp_c_travel": "Công tác",
+  "adp_c_travel": "Du lịch",
   "adp_c_undo": "Hoàn tác",
   "adp_c_waits": "Đang chờ đồng ý",
   "adp_c_was": "Trước đó: {n}",

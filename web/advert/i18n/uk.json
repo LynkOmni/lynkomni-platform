@@ -6,7 +6,7 @@
  "native": "Українська",
  "source_sha256": "f77899652b1c680a6d544849c7ac376bd3405e7f851e501de6b4eaaefe60a79e",
  "texts": {
-  "adp_a_client": "Замовник",
+  "adp_a_client": "Клієнт",
   "adp_a_own": "Мій власний бізнес",
   "adp_a_wait": "Чекає на згоду клієнта",
   "adp_about": "Про що це?",
@@ -54,7 +54,7 @@
   "adp_c_spent": "Уже витрачено більше за це.",
   "adp_c_team": "Команда",
   "adp_c_tell": "Повідомити мене",
-  "adp_c_travel": "Відрядження",
+  "adp_c_travel": "Подорожі",
   "adp_c_undo": "Скасувати",
   "adp_c_waits": "Чекає на згоду",
   "adp_c_was": "Раніше: {n}",

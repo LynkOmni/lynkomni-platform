@@ -6,7 +6,7 @@
  "native": "日本語",
  "source_sha256": "f77899652b1c680a6d544849c7ac376bd3405e7f851e501de6b4eaaefe60a79e",
  "texts": {
-  "adp_a_client": "依頼主",
+  "adp_a_client": "クライアント",
   "adp_a_own": "自分のビジネス",
   "adp_a_wait": "お客様の承認待ち",
   "adp_about": "何についてですか？",
@@ -54,7 +54,7 @@
   "adp_c_spent": "すでにこれより多く使っています。",
   "adp_c_team": "チーム",
   "adp_c_tell": "知らせる",
-  "adp_c_travel": "旅費",
+  "adp_c_travel": "旅行",
   "adp_c_undo": "元に戻す",
   "adp_c_waits": "承認待ち",
   "adp_c_was": "以前: {n}",

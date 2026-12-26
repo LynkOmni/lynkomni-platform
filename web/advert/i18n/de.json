@@ -6,7 +6,7 @@
  "native": "Deutsch",
  "source_sha256": "f77899652b1c680a6d544849c7ac376bd3405e7f851e501de6b4eaaefe60a79e",
  "texts": {
-  "adp_a_client": "Auftraggeber",
+  "adp_a_client": "Kunde",
   "adp_a_own": "Mein eigenes Geschäft",
   "adp_a_wait": "Wartet auf das Ja des Kunden",
   "adp_about": "Worum geht es?",
@@ -123,7 +123,7 @@
   "adp_fam_interactive": "Umfragen und Spiele",
   "adp_fam_leads": "Formulare und Anrufe",
   "adp_fam_messages": "Nachrichten",
-  "adp_fam_search": "Suchen",
+  "adp_fam_search": "Suche",
   "adp_fam_shopping": "Produkte",
   "adp_fam_short": "Kurzes Video",
   "adp_fam_sound": "Ton",
