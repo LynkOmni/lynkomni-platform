@@ -61,6 +61,17 @@ class RianRecords(unittest.TestCase):
         self.assertEqual([None] * 7, [got[q] for q in V.SOLD["en"] if q in ("How much sugar did we sell?", "How much did we sell last week?", "How much did we sell to Contoso last week?", "sugar traders sales last week", "costs of sugar last week", "How much flour did we sell last week?", "sales of 5 last week")])
         self.assertTrue(all(v for q, v in got.items() if q not in V.SOLD["en"]), got)
 
+    def test_best_sellers(self):
+        got = {q: bool(r) for lang, q, r in json.loads(V.files()["contract/vectors/rian-records.v1.json"])["top"]}
+        no = {"best supplier last week", "What did we sell most?", "How much did we sell last week?", "most expensive sales last week"}
+        self.assertEqual({q: q not in no for q in got}, got)
+        for lang in PV.langs():                                              # every language's own words for it, beside its own word for sales
+            w = V.words(lang)
+            for x in w["rn_rq_top"].split(", "):
+                q = f'{x} {w["rn_rq_sold"].split(", ")[-1]} {w["rn_rq_last_month"].split(", ")[0]}'
+                if len(x) > 2:
+                    self.assertTrue(R.top_asked(q, w, "2026-12-26") or R.day_asked(q, w, "2026-12-26"), (lang, q))
+
     def test_the_sales_of_a_day(self):
         got = {q: R.day_asked(q, V.words("en"), "2026-12-26") for q in V.DAYS["en"]}
         one, span = (lambda k, d: (k, d, d)), (lambda k, a, b: (k, a, b))

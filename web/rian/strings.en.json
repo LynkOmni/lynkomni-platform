@@ -386,5 +386,7 @@
  "rn_rq_this_week": "week so far, this week",
  "rn_rq_last_week": "last week, past week",
  "rn_rq_this_month": "month so far, this month",
- "rn_rq_last_month": "last month, past month, previous month"
+ "rn_rq_last_month": "last month, past month, previous month",
+ "rn_rq_top": "most, best, top, popular, bestseller",
+ "rn_rq_goods": "which, product, products, item, items, selling, seller, sellers, goods"
 }

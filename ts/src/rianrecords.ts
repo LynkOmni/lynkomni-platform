@@ -68,8 +68,8 @@ function rqSpan(when: RqWhen, today: string): [string, string] {
   const spans: Record<(typeof RQ_TIMES)[number], [string, string]> = { yesterday: [back(1), back(1)], today: [today, today], this_week: [back(dow), today], last_week: [back(dow + 7), back(dow + 1)], this_month: [iso(Date.UTC(y, m, 1)), today], last_month: [iso(Date.UTC(y, m - 1, 1)), iso(Date.UTC(y, m, 0))] };
   return spans[when];
 }
-/** "How much did we sell yesterday?", "sales on Monday", "costs last month", "sales in November", or null. left: the words that say something else. */
-function rqAsked(question: string, t: T, today: string): { what: "sales" | "costs"; from: string; to: string; left: string[] } | null {
+/** "How much did we sell yesterday?", "sales on Monday", "costs last month", "sales in November", or null. what: null when neither is said; left: the words that say something else. */
+function rqAsked(question: string, t: T, today: string): { what: "sales" | "costs" | null; from: string; to: string; left: string[] } | null {
   const text = rqPlain(Array.from(question).slice(0, RIAN_FIND.question_chars).join("")), said = rzWords(text), small = new Set(rzWords(`${t("rn_rq_small")} ${t("rn_rq_did")}`)), own = (k: string): string[] => rzWords(t(k)).filter((x) => !small.has(x));
   const phrases: Record<(typeof RQ_TIMES)[number], string> = { yesterday: t("rn_rq_yesterday"), today: t("rn_rq_today"), this_week: t("rn_rq_this_week"), last_week: t("rn_rq_last_week"), this_month: t("rn_rq_this_month"), last_month: t("rn_rq_last_month") };
   const all = RQ_TIMES.flatMap((k) => phrases[k].split(", ").map((p) => ({ k, p, ws: rzWords(p) }))).filter((x) => x.ws.length > 0 && x.ws.every((y) => said.includes(y))), most = Math.max(0, ...all.map((x) => x.ws.length)), times = all.filter((x) => x.ws.length === most);   // the longest one: "kunan" alone is no "kunan punchaw"
@@ -83,11 +83,17 @@ function rqAsked(question: string, t: T, today: string): { what: "sales" | "cost
   const like = (x: string, ys: readonly string[]): boolean => ys.some((y) => rpLike(x, y)), rest = said.filter((x) => !day.has(x));   // a phrase ("tau o le faʻatau") counts only whole
   const what = (["sales", "costs"] as const).filter((k) => t(k === "sales" ? "rn_rq_sold" : "rn_rq_costs").split(", ").some((p) => { const ws = rzWords(p).filter((x) => !small.has(x)); return ws.length > 0 && ws.every((x) => like(x, rest)); }));
   const known = [...small, ...own("rn_rq_sold"), ...own("rn_rq_costs")], ok = new Set(said.filter((x) => day.has(x) || like(x, known))), beside = rpBeside(said, ok);
-  if (what.length !== 1) return null;
-  const [from, to] = rqSpan(when, today); return { what: what[0]!, from, to, left: said.filter((x) => !ok.has(x) && !beside.has(x) && (rqSize(x) > 1 || RZ_NUMBER.test(x))) };
+  if (what.length > 1) return null;
+  const [from, to] = rqSpan(when, today); return { what: what[0] ?? null, from, to, left: said.filter((x) => !ok.has(x) && !beside.has(x) && (rqSize(x) > 1 || RZ_NUMBER.test(x))) };
 }
 /** The same, only when nothing else is said. */
-export function rqDay(question: string, t: T, today: string): { what: "sales" | "costs"; from: string; to: string } | null { const r = rqAsked(question, t, today); return r && !r.left.length ? { what: r.what, from: r.from, to: r.to } : null; }
+export function rqDay(question: string, t: T, today: string): { what: "sales" | "costs"; from: string; to: string } | null { const r = rqAsked(question, t, today); return r?.what && !r.left.length ? { what: r.what, from: r.from, to: r.to } : null; }
+/** "What did we sell most last week?", "best selling products this month", or null. A word such as most must stand there, and nothing but words for goods beside it. */
+export function rqTop(question: string, t: T, today: string): { from: string; to: string } | null {
+  const r = rqAsked(question, t, today); if (!r || r.what === "costs" || !r.left.length) return null;
+  const said = rzWords(rqPlain(Array.from(question).slice(0, RIAN_FIND.question_chars).join(""))), top = rzWords(t("rn_rq_top").normalize("NFC")), goods = rzWords(t("rn_rq_goods").normalize("NFC")), most = said.filter((x) => top.some((y) => rpLike(x, y)));
+  const named = r.left.filter((x) => goods.some((y) => rpLike(x, y))), ok = new Set([...most, ...named]), beside = rpBeside(said, ok); return most.length > 0 && (r.what !== null || named.length > 0) && r.left.every((x) => ok.has(x) || beside.has(x)) ? { from: r.from, to: r.to } : null;
+}
 /** "How much rice did we sell last week?", or null. A name counts whole first; otherwise every word that is left over must stand in it. At most five items. */
 export function rqSold(question: string, t: T, today: string, items: readonly (readonly [id: string, name: string])[]): { items: string[]; from: string; to: string } | null {
   const text = rqPlain(Array.from(question).slice(0, RIAN_FIND.question_chars).join("")), whole = items.flatMap(([id, n]) => { const name = rqPlain(n), cut = name && rzWords(name).length ? rqCut(text, name) : null; return cut === null ? [] : [{ size: rqSize(name), id, cut }]; });
@@ -106,6 +112,12 @@ export function rqTell(question: string, all: RkRecords, c: RqCtx): { q: string;
     return { q: `${t(asked.what === "sales" ? "rn_tk_sales" : "rn_tk_costs")} · ${span(asked)}`, a: [...sums].map(([cur, n]) => c.money(n, cur)).join("\n") };
   }
   const sold = may("stock") && may("sales") && (RQ_SOLD as readonly string[]).includes(c.role) ? all.sold ?? [] : [], of = sold.length ? rqSold(question, t, c.today, (all.items ?? []).map((i) => [i.id, i.name] as const)) : null;
+  const top = sold.length && !of ? rqTop(question, t, c.today) : null, names_ = new Map((all.items ?? []).map((i) => [i.id, i.name]));
+  if (top) {   // the five sold most, by quantity; the same quantity by name
+    const sums = new Map<string, number>(); for (const r of sold) if (r.day >= top.from && r.day <= top.to && names_.has(r.item)) sums.set(r.item, (sums.get(r.item) ?? 0) + r.quantity);
+    const rows = [...sums].filter(([, n]) => n > 0).map(([id, n]) => ({ name: names_.get(id)!, n })).sort((a, b) => b.n - a.n || (a.name < b.name ? -1 : 1)).slice(0, RQ_LINES);
+    return rows.length ? { q: `${t("rn_tk_sales")} · ${span(top)}`, a: rows.map((x, i) => `${c.count(i + 1)}. ${x.name}: ${c.count(x.n / 1000)}`).join("\n") } : null;
+  }
   if (of) {
     if (sold.every((r) => r.day > of.to)) return null; const many = (id: string): string => c.count(sold.reduce((n, r) => n + (r.item === id && r.day >= of.from && r.day <= of.to ? r.quantity : 0), 0) / 1000), name = (id: string): string => all.items!.find((i) => i.id === id)!.name;
     return of.items.length === 1 ? { q: `${name(of.items[0]!)} · ${t("rn_tk_sales")} · ${span(of)}`, a: many(of.items[0]!) } : { q: `${t("rn_tk_sales")} · ${span(of)}`, a: of.items.map((id) => `${name(id)}: ${many(id)}`).join("\n") };

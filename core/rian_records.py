@@ -129,16 +129,29 @@ def _asked(question, w, today):
     what = [k for k, ps in (("sales", w["rn_rq_sold"]), ("costs", w["rn_rq_costs"])) if any(p and all(like(x, rest) for x in p) for p in ([x for x in Z.words(p) if x not in small] for p in ps.split(", ")))]
     ok = {x for x in said if x in day or like(x, small | sold | spent)}
     beside = P._beside(said, ok)
-    if len(what) != 1:
+    if len(what) > 1:
         return None
     first, last = _span(when, today)
-    return {"what": what[0], "from": first.isoformat(), "to": last.isoformat(), "left": [x for x in said if x not in ok and x not in beside and (len(x) > 1 or Z._number(x))]}
+    return {"what": what[0] if what else None, "from": first.isoformat(), "to": last.isoformat(), "left": [x for x in said if x not in ok and x not in beside and (len(x) > 1 or Z._number(x))]}
 
 
 def day_asked(question, w, today):
     """"How much did we sell yesterday?", "sales in November": {"what", "from", "to"}, or None when anything else is said."""
     r = _asked(question, w, today)
-    return {k: r[k] for k in ("what", "from", "to")} if r and not r["left"] else None
+    return {k: r[k] for k in ("what", "from", "to")} if r and r["what"] and not r["left"] else None
+
+
+def top_asked(question, w, today):
+    """"What did we sell most last week?", "best selling products this month": {"from", "to"}, or None. A word such as most must stand there, and nothing but words for goods beside it."""
+    r = _asked(question, w, today)
+    if not r or r["what"] == "costs" or not r["left"]:
+        return None
+    top, goods = ([y for y in Z.words(unicodedata.normalize("NFC", w[k]))] for k in ("rn_rq_top", "rn_rq_goods"))
+    is_top = {x for x in Z.words(" ".join(unicodedata.normalize("NFC", question[:Z.Z["question_chars"]]).lower().split())) if any(P._like(x, y) for y in top)}
+    named = {x for x in r["left"] if any(P._like(x, y) for y in goods)}      # "top items" says what is meant without the word sales
+    ok = is_top | named
+    beside = P._beside(Z.words(" ".join(unicodedata.normalize("NFC", question[:Z.Z["question_chars"]]).lower().split())), ok)
+    return {"from": r["from"], "to": r["to"]} if is_top and (r["what"] or named) and all(x in ok or x in beside for x in r["left"]) else None
 
 
 def sold_asked(question, w, today, items):
