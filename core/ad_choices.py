@@ -1,6 +1,6 @@
 """What a business may choose for its ads, for each platform, goal and country (ADS piece 1, improvements 212 and 214; catalog/ad-choices.v1.json).
 No page and no service holds such a list itself. The page's twin is ts/src/adchoices.ts (vectors contract/vectors/ad-choices.v1.json)."""
-import json, os
+import json, os, re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 with open(os.path.join(ROOT, "catalog", "ad-choices.v1.json"), encoding="utf-8") as _f: R = json.load(_f)
@@ -39,22 +39,106 @@ def used(who):
     return out + (["lists"] if who.get("lists") else [])
 
 
-def misses(platform, who, goal=""):
-    """What this platform cannot keep to: [[choice, why]]. A platform with a miss never gets the ad: nothing widens in silence."""
-    out = []; lands = who.get("countries", [])
+def ages(platform, age):
+    """The part of an age range this platform can keep to: [from, to] (to None: and older), or None. Never a year more than was chosen."""
+    e = entry(platform, "age"); a, b = age; end = 999 if b is None else b
+    if "bands" in e:
+        inside = [x for x in e["bands"] if x[0] >= a and (999 if x[1] is None else x[1]) <= end]
+        return [inside[0][0], inside[-1][1]] if inside else None
+    top = e.get("top", 65)
+    if b is not None and b >= top: b = top - 1                                                      # "55 and older" is the last it knows, so 60 is not an end it can keep to
+    return [a, b] if a <= top and (b is None or b >= a) else None
+
+
+def _where(platform, who, goal, less):
+    """The places this platform can keep to, country by country. A left-out place it cannot leave out closes the whole country there, and a country
+    whose chosen places are all gone is never opened as a whole."""
+    lands = list(who.get("countries", [])); own = {}; had = {}; got = {}; shut = {}
+    for r in who.get("places_out") or []:
+        w = way(platform, "places_out", goal, [r["cc"]]); k = way(platform, r["kind"], goal, [r["cc"]])
+        if w[0] == "no" or k[0] == "no" or entry(platform, r["kind"]).get("in_only"): shut.setdefault(r["cc"], w[1] or k[1] or "platform")
+    if len(who.get("places_out") or []) > entry(platform, "places_out").get("most", 10 ** 9): shut.update({r["cc"]: "most" for r in who["places_out"] if r["cc"] not in shut})
+    if shut: less.append(["places_out", next(iter(shut.values())), len(shut)])
+    for c in ("region", "city", "postcode", "pin"):
+        f = CHOICES[c]["field"]; rows = who.get(f)
+        if not rows: continue
+        one = isinstance(rows, dict); rows = [rows] if one else rows; e = entry(platform, c); keep, why = [], ""
+        for r in rows:
+            cc = (r.get("cc") if isinstance(r, dict) else None) or (lands[0] if lands else ""); had[cc] = True; w = way(platform, c, goal, [cc] if cc else [])
+            if cc in shut: continue
+            if w[0] == "no": why = why or w[1]
+            elif c == "pin" and "km" in e and not e["km"][0] <= (r.get("km") or 0) <= e["km"][1]: why = why or "km"
+            elif len(keep) >= e.get("most", 10 ** 9): why = why or "most"
+            else: keep.append(r); got[cc] = True
+        if why: less.append([c, why, len([r for r in rows if ((r.get("cc") if isinstance(r, dict) else None) or (lands[0] if lands else "")) not in shut]) - len(keep)])
+        if keep: own[f] = keep[0] if one else keep
+    own["countries"] = [c for c in lands if c not in shut and (c not in had or c in got) and way(platform, "country", goal, [c])[0] != "no"]
+    if out := [r for r in who.get("places_out") or [] if r["cc"] in own["countries"]]: own["places_out"] = out
+    return own
+
+
+def turn(platform, who, goal=""):
+    """One audience in this platform's own choices (improvement 213): (what it gets, [[choice, why, what is left]] where that is less than was
+    chosen, [[choice, why]] when it cannot keep to it at all and gets nothing). Less is always narrower, never wider."""
+    less, no = [], []; own = _where(platform, who, goal, less); lands = own["countries"]
+    if not lands: return None, [], [x[:2] for x in less] or [["country", "platform"]]
     for c in used(who):
-        w, why = way(platform, c, goal, lands)
-        if w == "no": out.append([c, why]); continue
-        e, v = entry(platform, c), who[CHOICES[c]["field"]]
-        if isinstance(v, list) and len(v) > e.get("most", len(v)): out.append([c, "most"])
-        if c == "places_out" and (x := next((x for k in dict.fromkeys(q["kind"] for q in v) if (x := way(platform, k, goal, lands))[0] == "no" or entry(platform, k).get("in_only")), None)): out.append([c, x[1] or "platform"])
-        if c == "pin" and "km" in e and not all(e["km"][0] <= x.get("km", 0) <= e["km"][1] for x in (v if isinstance(v, list) else [v])): out.append([c, "km"])
+        if CHOICES[c]["kind"] == "where": continue
+        f = CHOICES[c]["field"]; v = who[f]; w, why = way(platform, c, goal, lands); e = entry(platform, c)
+        if w == "no": no.append([c, why]); continue
+        if c == "age":
+            x = ages(platform, v)
+            if not x: no.append([c, "bands"]); continue
+            if x != list(v): less.append([c, "bands", x])
+            v = x
+        elif c == "devices" and "kinds" in e:
+            x = [k for g in e["kinds"] if set(g) & set(v) for k in g if k in v]
+            if not x: no.append([c, "kinds"]); continue
+            if len(x) < len(v): less.append([c, "kinds", x])
+            v = x
+        elif isinstance(v, list) and len(v) > e.get("most", len(v)): v = v[:e["most"]]; less.append([c, "most", len(v)])
+        own[f] = v
+    return (None, [], no) if no else (own, less, [])
+
+
+def misses(platform, who, goal=""):
+    """What this platform cannot keep to at all: [[choice, why]]. A platform with a miss never gets the ad: nothing widens in silence."""
+    return turn(platform, who, goal)[2]
+
+
+def people_wrong(who):
+    """What is wrong with the choices about people: the choice's name, each once. Nobody under 18, and only the subjects of the register."""
+    P = R["people"]; out = []; some = lambda f, known, most=99: f not in who or (isinstance(who[f], list) and 0 < len(who[f]) <= most and len(set(who[f])) == len(who[f]) and (known is None or not set(who[f]) - set(known)))  # noqa: E731
+    if "age" in who and not (isinstance(who["age"], list) and len(who["age"]) == 2 and isinstance(who["age"][0], int) and P["age"][0] <= who["age"][0] <= P["age"][1] and (who["age"][1] is None or (isinstance(who["age"][1], int) and who["age"][0] <= who["age"][1] < P["age"][1]))): out.append("age")
+    if not some("gender", P["genders"], 1): out.append("gender")
+    if not some("interests", [*P["interests"], *P["habits"]]): out.append("interests")
+    if not some("jobs", P["jobs"]): out.append("jobs")
+    if not some("ready", P["interests"]): out.append("ready")
+    if not some("words", None, P["words"]) or any(not str(w).strip() or len(str(w)) > P["letters"] for w in who.get("words", [])): out.append("words")
+    k = who.get("knows")
+    if k is not None and not (isinstance(k, dict) and k.get("how") and not set(k["how"]) - set(P["knows"]) and isinstance(k.get("days"), int) and P["days"][0] <= k["days"] <= P["days"][1]): out.append("knows")
+    for f in ("similar",):
+        if not some(f, None, 20): out.append(f)
+    for f, known in (("devices", P["devices"]), ("systems", P["systems"])):
+        if not some(f, known): out.append(f)
+    c = who.get("channels")
+    if c is not None and not (isinstance(c, dict) and set(c) <= {"in", "out"} and 0 < len(c.get("in", [])) + len(c.get("out", [])) <= P["channels"] and all(channel(x) for x in [*c.get("in", []), *c.get("out", [])])): out.append("channels")
+    if not some("topics", None, P["topics"]) or any(not str(w).strip() or len(str(w)) > P["letters"] for w in who.get("topics", [])): out.append("topics")
     return out
+
+
+def channel(text):
+    """A YouTube channel (@name) or video, tidied, or "" when it is neither."""
+    m = re.fullmatch(r"(?:https?://)?(?:(?:www\.|m\.)?youtube\.com/)?(@[\w.-]{3,30})/?", text.strip())
+    if m: return m[1]
+    m = re.fullmatch(r"(?:https?://)?(?:(?:www\.|m\.)?youtube\.com/(?:watch\?v=|shorts/)|youtu\.be/)([A-Za-z0-9_-]{11})(?:[?&].*)?", text.strip())
+    return m[1] if m else ""
 
 
 def hints(platform, who, goal=""):
     """What this platform takes only as a hint and may go beyond: said before sending."""
-    return [c for c in used(who) if way(platform, c, goal, who.get("countries", []))[0] == "hint"]
+    part = lambda c: c == "devices" and any(set(g) & set(who["devices"]) and set(g) - set(who["devices"]) for g in entry(platform, c).get("kinds", []))  # noqa: E731
+    return [c for c in used(who) if (w := way(platform, c, goal, who.get("countries", []))[0]) == "hint" or (w == "exact" and part(c))]
 
 
 def stale(day):
@@ -71,7 +155,7 @@ def problems():
             if c not in CHOICES: out.append([p, c, "choice"]); continue
             if e.get("how") not in R["ways"]: out.append([p, c, "way"])
             if e.get("source") not in R["sources"] or len(e.get("day", "")) != 10: out.append([p, c, "source"])
-            if set(e) - {"how", "source", "day", "km", "most", "only", "some", "goals_no", "asks", "other", "unsure", "in_only"}: out.append([p, c, "field"])
+            if set(e) - {"how", "source", "day", "km", "most", "only", "some", "goals_no", "asks", "other", "unsure", "in_only", "bands", "top", "kinds"}: out.append([p, c, "field"])
             if p == "lynkomni" and CHOICES[c].get("person") and e["how"] != "no": out.append([p, c, "person"])
         out += [[p, c, "base"] for c in R["base"] if x.get(c, {}).get("how") != "exact"]
     if set(R["platforms"]["lynkomni"]) != set(CHOICES): out.append(["lynkomni", "", "all"])

@@ -7,7 +7,7 @@ again until each platform has said yes; the business sees numbers, never who was
 nobody is followed. The mark is kept only while the person is on a list, because taking them off needs it."""
 import hashlib, time
 
-from core import ad_campaign as K
+from core import ad_campaign as K, ad_choices as CH
 from core.ad_formats import R
 
 L = R["lists"]
@@ -101,17 +101,33 @@ class AdLists:
         l = who.get("lists") or []; leave = [i for i in l if self.lists.get(i, {}).get("kind") == "leave"]
         return {**who, "lists": [i for i in l if i not in leave], "lists_out": leave}
 
+    def turned(self, org, p, who, goal=""):
+        """One audience for one platform (core/ad_choices.py turn), with what only this business's own connection knows: which of its lists live there,
+        and which subjects that platform has. Returns (what it gets or None, what is less, what it cannot keep to). LynkOmni's own places follow nobody."""
+        own, less, no = CH.turn(p, self.as_choices(who), goal)
+        if no: return own, less, no
+        for f in ("lists", "lists_out", "similar"):
+            if not own.get(f): own.pop(f, None); continue
+            mine = [i for i in own[f] if i in self.lists and self.lists[i]["org"] == org and self.lists[i]["platform"] == p]
+            if not mine: return None, [], [["left_out" if f == "lists_out" else f, "list"]]                 # another platform's list does not exist here: without it the ad would reach others
+            own[f] = mine
+        for f in ("interests", "jobs", "ready", "topics"):
+            if not own.get(f): continue
+            a = self.x._row(org)["accounts"].get(p); has = self.x.world[p].has(a["ref"] if a else "", f, own[f]); keep = [x for x in own[f] if x in has]
+            if not keep: return None, [], [[f, "subject"]]
+            if len(keep) < len(own[f]): less = [*less, [f, "subject", keep]]; own[f] = keep
+        return own, less, []
+
     def ready(self, i): return len(self.lists[i]["people"]) >= L["least"]
 
     def wrong(self, who, c):
         """What is wrong with the lists a campaign names: another business's, too few people, another platform, or one of LynkOmni's own places."""
         org, out = self.x._org(who), []
         for n, g in enumerate(c["groups"]):
-            for i in g["who"].get("lists", []):
+            for i in [*g["who"].get("lists", []), *g["who"].get("similar", [])]:
                 l = self.lists.get(i)
                 if not l or l["org"] != org: out.append([n, "who", "list"]); continue
                 if not self.ready(i): out.append([n, "who", "list_few"])
-                if any(K.FORMAT[f]["platform"] != l["platform"] for f in g["formats"]): out.append([n, "who", "list_place"])
         return out
 
     # ---- what happens elsewhere

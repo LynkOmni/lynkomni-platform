@@ -3,7 +3,7 @@
 does nothing before the yes; a platform that cannot keep to the new one stops there, so nothing widens in silence."""
 import copy
 
-from core import ad_campaign as K, ad_choices as CH, ad_where as W
+from core import ad_campaign as K, ad_where as W
 
 
 class AdAudiences:
@@ -36,9 +36,9 @@ class AdAudiences:
 
     def touches(self, who, i, new):
         """The running ads a change would touch, before anything happens: [{campaign, name, stops: {platform: [[choice, why]]}}]."""
-        self._mine(who, i); as_ = self.x.lists.as_choices(new); out = []
+        org = self._mine(who, i)["org"]; out = []
         for c in self.used(i):
-            v = self.x.camps[c]; stops = {K.platform_of(k): m for k, o in v["of"].items() if o.get("aud") == i and v["reach"]._live(k) and (m := CH.misses(K.platform_of(k), as_, v.get("goal", "")))}
+            v = self.x.camps[c]; stops = {K.platform_of(k): m for k, o in v["of"].items() if o.get("aud") == i and v["reach"]._live(k) and (m := self.x.lists.turned(org, K.platform_of(k), new, v.get("goal", ""))[2])}
             out.append({"campaign": c, "name": v["name"], "stops": stops})
         return out
 
@@ -66,7 +66,19 @@ class AdAudiences:
     def size(self, who, seen, goal=""):
         """How many people each connected platform says: {platform: [low, high], or None where it gives no figure}. A platform that cannot keep to the
         choice is not in it; LynkOmni follows nobody and counts no people."""
-        o = self.x._row(self.x._org(who)); as_ = self.x.lists.as_choices(seen); out = {}
-        for p, a in sorted(o["accounts"].items()):
-            if not CH.misses(p, as_, goal): out[p] = self.x.world[p].size(a["ref"], seen, goal)
+        return {p: x["people"] for p, x in self.look(who, seen, goal).items()}
+
+    def look(self, who, seen, goal=""):
+        """What each connected platform makes of an audience: {platform: {"people": its own count or None, "each": what it says one result costs or
+        None, "less": what it takes only a part of}}. A platform that cannot keep to it is not there."""
+        org = self.x._org(who); out = {}
+        for p, a in sorted(self.x._row(org)["accounts"].items()):
+            own, less, no = self.x.lists.turned(org, p, seen, goal)
+            if not no: out[p] = {"people": self.x.world[p].size(a["ref"], own, goal), "each": self.x.world[p].result_costs(a["ref"], own, goal), "less": less}
         return out
+
+    def changes(self, who, seen, new, goal=""):
+        """What a choice costs before it is made (improvement 215): {platform: {"people": [before, after], "each": [before, after], "gone": True when
+        the platform would drop out}}; a figure no platform gives stays None."""
+        a, b = self.look(who, seen, goal), self.look(who, new, goal)
+        return {p: {"people": [x["people"], b.get(p, {}).get("people")], "each": [x["each"], b.get(p, {}).get("each")], "gone": p not in b} for p, x in a.items()}

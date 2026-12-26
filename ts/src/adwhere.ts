@@ -71,6 +71,10 @@ export function adWhereWho(places: readonly AdPlace[]): AdWhereWho {
   for (const [k, f] of [["region", "regions"], ["city", "cities"], ["postcode", "postcodes"], ["pin", "near"]] as const) { const x = of(k); if (x.length) out[f] = x; }
   const no = places.filter((p) => p.out).map((p) => ({ kind: p.kind, ...row(p) })); if (no.length) out.places_out = no; return out;
 }
+/** The same audience in these countries only: places of other countries leave it (one country after another). */
+export function adWhereOnly<T extends object>(who: T, countries: readonly string[]): T & { countries: string[] } {
+  const out: Record<string, unknown> = { ...who, countries: [...countries] }; for (const f of ["regions", "cities", "postcodes", "near", "places_out"]) { if (Array.isArray(out[f])) out[f] = (out[f] as AdWhereRow[]).filter((r) => countries.includes(r.cc)); const v = out[f]; if (!v || (Array.isArray(v) && !v.length)) delete out[f]; } return out as T & { countries: string[] };
+}
 export function adWhereWrong(places: readonly AdPlace[]): ("none" | "many" | "out" | "km")[] {
   const on = new Set(places.filter((p) => !p.out).map((p) => p.cc)), bad: ("none" | "many" | "out" | "km")[] = [];
   if (!on.size) bad.push("none"); if (places.length > AWH.most) bad.push("many"); if (places.some((p) => p.out && !on.has(p.cc))) bad.push("out");
@@ -88,10 +92,10 @@ export function adSizeSays(people: readonly [number, number] | null, seen: reado
   if (!people) return ""; if (people[1] < AWH.narrow || (seen && seen[0] > people[1] * AWH.often)) return "narrow"; return seen && seen[1] * AWH.wide < people[0] ? "wide" : "good";
 }
 /** What each platform says: how many people, and how often this money may show the ad to them; null where it says nothing. */
-export type AdSized = Readonly<Record<string, { people: readonly [number, number] | null; seen?: readonly [number, number] | null }>>;
+export type AdSized = Readonly<Record<string, { people: readonly [number, number] | null; seen?: readonly [number, number] | null; /** what the platform says one result costs, in cents */ each?: readonly [number, number] | null }>>;
 /** Asks for the size of an audience after every choice; only the answer to the last choice ever counts, whatever arrives when (ADS-43). */
 export class AdSizer {
-  private n = 0; private key = ""; now: AdSized | null = null;
+  private n = 0; private key = ""; now: AdSized | null = null; /** the answer before the last choice, to show what it changed (improvement 215) */ was: AdSized | null = null;
   constructor(private ask: (key: string, done: (x: AdSized) => void) => void, private changed: () => void) {}
-  want(key: string): void { if (key === this.key) return; this.key = key; this.now = null; const n = ++this.n; this.ask(key, (x) => { if (n !== this.n) return; this.now = x; this.changed(); }); }
+  want(key: string): void { if (key === this.key) return; this.key = key; if (this.now) this.was = this.now; this.now = null; const n = ++this.n; this.ask(key, (x) => { if (n !== this.n) return; this.now = x; this.changed(); }); }
 }

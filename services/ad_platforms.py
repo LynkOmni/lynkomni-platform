@@ -59,6 +59,14 @@ class AdPlatform:
         """The platform's own estimate for this money: {"seen": [low, high], "clicks": [low, high]}, or None where its connection gives none."""
         return None
 
+    def has(self, account_ref, kind, subjects):
+        """Which of these subjects (LynkOmni's own names) the platform has a choice of its own for."""
+        raise NotImplementedError
+
+    def result_costs(self, account_ref, who, goal):
+        """What the platform itself says one result costs with this audience, [low, high] in cents, or None: never worked out here."""
+        return None
+
     def size(self, account_ref, who, goal):
         """How many people the platform itself says this audience holds, [low, high], or None where its connection gives none: never worked out here."""
         return None
@@ -264,6 +272,12 @@ class SandboxAdPlatform(AdPlatform):
     def running(self, account_ref):
         if self.down: raise AdPlatformDown(self.name)
         return [{"ref": ref, "name": c.get("name", ref), "limit": c["limit"], "spent": c["spent"], "results": c["results"]} for ref, c in self.camps.items() if c["state"] == "running"]
+
+    lacks = ()                                                                        # a test may say which subjects it does not have
+    def has(self, account_ref, kind, subjects): return [s for s in subjects if s not in self.lacks]
+
+    each = None
+    def result_costs(self, account_ref, who, goal): return self.each(who) if self.each else None
 
     heads = None                                                                      # a test may say how many people an audience holds: a function of who sees it
     def size(self, account_ref, who, goal): return self.heads(who) if self.heads else None

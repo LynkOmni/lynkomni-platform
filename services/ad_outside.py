@@ -4,7 +4,7 @@ joined, and otherwise from the business's own shop through order(). The log hold
 import secrets, time
 
 from contract.tools.validate_contract import uuid7
-from core import ad_campaign as K, ad_choices as CH, ad_credit as CREDIT, ad_cut as CUT, ad_formats as F, ad_goods as GOODS, ad_insight as N, ad_law as LAW, ad_learn as L, ad_manage as M, ad_meet as MEET, ad_plan as P, ad_ready as READY, ad_reach as Q, ad_results as T
+from core import ad_campaign as K, ad_credit as CREDIT, ad_cut as CUT, ad_formats as F, ad_goods as GOODS, ad_insight as N, ad_law as LAW, ad_learn as L, ad_manage as M, ad_meet as MEET, ad_plan as P, ad_ready as READY, ad_reach as Q, ad_results as T
 from core.regions import country, enabled
 from services.ad_audiences import AdAudiences
 from services.ad_platforms import AdPlatformDown, LynkOmniPlaces, SandboxAdPlatform
@@ -121,7 +121,7 @@ class AdOutside:
             part = {}
             for k, n in K.shares(c["total"], c["groups"]).items(): part[K.platform_of(k)] = part.get(K.platform_of(k), 0) + n
             prices = {**self.prices.get(self._org(who), {}), **(prices or {})}; bad = [[-1, "price", k, why] for k, why in MEET.agreed(seen, prices or {}, time.time() if now is None else now)] or [[-1, "price", k, "least"] for k, x in seen.items() if part.get(k, 0) < x["least"]]
-        out = self.cannot(c); gone = {}
+        out = self.cannot(c, self._org(who)); gone = {}
         for n, g in enumerate(c["groups"]):
             keep = [f for f in g["formats"] if K.platform_of(F.FORMAT[f]["platform"]) not in out.get(n, {})]
             if g["formats"] and not keep and not any(b[0] == n and b[1] == "who" for b in bad): bad += [[n, "who", "choice", k, *x] for k, v in out[n].items() for x in v]
@@ -135,12 +135,12 @@ class AdOutside:
             x.update(goal=c["goal"], end=c["end"], known=known, guess=L.guess(known, Q.split(c["total"], {k: r["has"] or r["asked"] or 0 for k, r in x["reach"].p.items()}), c["end"] - today_ + 1))
         return i, [], {**gone, **left}
 
-    def cannot(self, c):
+    def cannot(self, c, org):
         """What a platform cannot keep to, by group: {group: {platform: [[choice, why]]}} (core/ad_choices.py). Such a platform never gets that group's ad."""
         out = {}
         for n, g in enumerate(c["groups"]):
             for p in sorted({F.FORMAT[f]["platform"] for f in g["formats"]}):
-                if x := CH.misses(p, self.lists.as_choices(g["who"]), c["goal"]): out.setdefault(n, {})[p] = x
+                if x := self.lists.turned(org, p, g["who"], c["goal"])[2]: out.setdefault(n, {})[p] = x
         return out
 
     def offers(self, who, formats, countries, total):
@@ -295,8 +295,9 @@ class AdOutside:
 
     def _adverts(self, i, k):
         c = self.camps[i]
-        g = c["of"][k]; when = {"hours": g["hours"], "who": {**g["who"], "lists": [{"ref": (l := self.lists.lists[n])["ref"], "kind": l["kind"]} for n in g["who"]["lists"]]} if g["who"].get("lists") else g["who"], "days": g["days"]}
-        if K.platform_of(k) == "lynkomni": return [{"format": f, "extra": {**c["inside"], **self.button.asks(c, k), **({"countries": g["who"]["countries"]} if g["who"].get("countries") else {}), "hours": g["hours"]}} for f in c["by"][k]]
+        g = c["of"][k]; own = self.lists.turned(c["org"], K.platform_of(k), g["who"], c.get("goal", ""))[0] or {"countries": []}; named = [{"ref": (l := self.lists.lists[n])["ref"], "kind": l["kind"]} for n in [*own.pop("lists", []), *own.pop("lists_out", [])]]
+        when = {"hours": g["hours"], "who": {**own, **({"lists": named} if named else {}), **({"similar": [self.lists.lists[n]["ref"] for n in own["similar"]]} if own.get("similar") else {})}, "days": g["days"]}
+        if K.platform_of(k) == "lynkomni": return [{"format": f, "extra": {**c["inside"], **self.button.asks(c, k), **({"countries": own["countries"]} if own["countries"] else {}), "hours": g["hours"]}} for f in c["by"][k]]
         return [{"format": f, "words": F.words(f, c["brief"]), "files": [a.get("id") for a in c["brief"]["files"]], "cuts": [self._cut(f, a) for a in c["brief"]["files"]], "link": f"{c['link']}?ad={i}.{k}" if c["link"] else "", **when, "avoid": self._avoid(c["org"]), **self.button.asks(c, k)} for f in c["by"][k]]
 
     def _avoid(self, org): x = self._row(org).get("avoid", {"subjects": [], "sites": []}); return {"subjects": READY.avoid(x["subjects"]), "sites": list(x["sites"])}

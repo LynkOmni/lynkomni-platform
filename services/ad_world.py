@@ -3,7 +3,7 @@ each wave becomes a campaign of its own on its day (services/ad_outside.py), and
 import time
 
 from contract.tools.validate_contract import uuid7
-from core import ad_campaign as K, ad_world as W
+from core import ad_where as WH, ad_campaign as K, ad_world as W
 
 
 class AdWorld:
@@ -52,7 +52,7 @@ class AdWorld:
         return i, []
 
     def _camp(self, c, waves, cents, n, start):
-        return {**c, "name": f"{c['name']} {n + 1}", "total": cents[n], "start": start, "groups": [{**g, "who": {**g["who"], "countries": list(waves[n]["countries"])}} for g in c["groups"]]}
+        return {**c, "name": f"{c['name']} {n + 1}", "total": cents[n], "start": start, "groups": [{**g, "who": WH.only(g["who"], waves[n]["countries"])} for g in c["groups"]]}
     def _bad(self, org, who, c, brief, link, today):
         out = K.problems(c, today) + self.wrong(org, brief, link, c["groups"][0]["who"]["countries"], c["total"])
         return out + ([] if self.covers(who, org, c["groups"][0]["who"]["countries"]) else [[-1, "who", "country"]])

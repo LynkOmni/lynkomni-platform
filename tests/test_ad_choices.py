@@ -21,7 +21,8 @@ class Choices(Base):
         self.assertEqual(C.way("x", "pin", "", ["US", "JP"]), ["exact", ""]); self.assertEqual(C.way("x", "pin", "", ["US", "CM"]), ["no", "country"])      # X gives distance in two countries only
         self.assertEqual(C.way("google", "channels", "seen"), ["exact", ""]); self.assertEqual(C.way("google", "channels", "sales"), ["no", "goal"])
         self.assertEqual(C.way("meta", "interests"), ["hint", ""]); self.assertEqual(C.way("reddit", "age"), ["no", "platform"]); self.assertEqual(C.way("naver", "age"), ["no", "unknown"])
-        self.assertEqual(C.misses("meta", {**US, "near": {"place": "Austin", "km": 81}, "regions": ["r"] * 201}), [["region", "most"], ["pin", "km"]])
+        self.assertEqual(C.misses("meta", {**US, "near": {"place": "Austin", "km": 81}}), [["pin", "km"]])
+        own, less, no = C.turn("meta", {**US, "near": {"place": "Austin", "km": 81}, "regions": ["r"] * 201}); self.assertEqual((len(own["regions"]), "near" in own, less, no), (200, False, [["region", "most", 1], ["pin", "km", 1]], []))      # less than chosen, never more
         self.assertEqual(C.misses("snapchat", {**US, "cities": ["Austin"]}), [["city", "unknown"]]); self.assertNotIn("city", C.offered(["snapchat", "linkedin"]))      # not looked at there, so it cannot show
 
     def _go(self, who, formats, goal="visits"):

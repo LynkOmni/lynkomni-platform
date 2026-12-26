@@ -1,6 +1,6 @@
 {
  "version": 1, "agreed": "Owner, 26 December 2026 (ADS, piece 1; improvements 212 and 214)",
- "rule": "What a business may choose for its ads, for each platform, goal and country, and how a platform keeps to it: exact, only a hint (it may go beyond it), or not possible. A page never holds such a list itself. A choice that has no entry for a platform has not been looked at there and cannot show. Every entry names its source and the day it was read; one older than stale days is looked at again. km is the smallest and largest distance, most the largest number at once, only the countries where it is offered, some that not every country has it, goals_no the goals it is closed for, asks that the platform must allow it first, other that the source is a guide by others and not the platform itself, in_only that such a place can be shown in but never left out, unsure that the platform's own pages do not agree with each other. The platform's own connection is the last word: what it offers less is taken away, never added. On LynkOmni nobody is followed: a choice about a person is never possible there.",
+ "rule": "What a business may choose for its ads, for each platform, goal and country, and how a platform keeps to it: exact, only a hint (it may go beyond it), or not possible. A page never holds such a list itself. A choice that has no entry for a platform has not been looked at there and cannot show. Every entry names its source and the day it was read; one older than stale days is looked at again. km is the smallest and largest distance, most the largest number at once, only the countries where it is offered, some that not every country has it, goals_no the goals it is closed for, asks that the platform must allow it first, other that the source is a guide by others and not the platform itself, in_only that such a place can be shown in but never left out, bands the age groups it has (none: any age), top the age from which it knows only \"and older\", kinds the devices it can tell apart (a group stands together: choosing a part of it is only a hint), unsure that the platform's own pages do not agree with each other. The platform's own connection is the last word: what it offers less is taken away, never added. On LynkOmni nobody is followed: a choice about a person is never possible there.",
  "stale": 180,
  "ways": ["exact", "hint", "no"],
  "base": ["country"],
@@ -24,6 +24,7 @@
   {"id": "lists", "kind": "who", "field": "lists", "person": true},
   {"id": "left_out", "kind": "who", "field": "lists_out", "person": true},
   {"id": "devices", "kind": "who", "field": "devices", "person": true},
+  {"id": "systems", "kind": "who", "field": "systems", "person": true},
   {"id": "channels", "kind": "who", "field": "channels", "person": true},
   {"id": "topics", "kind": "who", "field": "topics", "person": true}
  ],
@@ -33,10 +34,13 @@
   "meta_spec": "https://developers.facebook.com/docs/marketing-api/reference/targeting/",
   "meta_auto": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/audiences/reference/advantage-targeting",
   "google": "https://developers.google.com/google-ads/api/docs/targeting/criteria",
+  "google_age": "https://developers.google.com/google-ads/api/reference/rpc/latest/AgeRangeTypeEnum.AgeRangeType",
   "google_video": "https://support.google.com/google-ads/answer/2454017",
   "tiktok": "https://ads.tiktok.com/help/article/ad-targeting",
+  "tiktok_age": "https://ads.tiktok.com/help/article/age-and-gender-targeting",
   "tiktok_place": "https://ads.tiktok.com/resources/help/article/location-targeting",
   "tiktok_people": "https://ads.tiktok.com/business/fr/blog/how-to-connect-with-your-target-audience-on-tiktok",
+  "snapchat_age": "https://developers.snap.com/marketing-api/Ads-API/announcements",
   "snapchat": "https://developers.snap.com/marketing-api/Ads-API/targeting",
   "x_place": "https://help.x.com/en/business-and-advertising/geo-gender-and-language-targeting",
   "x": "https://business.x.com/en/targeting.html",
@@ -56,6 +60,7 @@
   "reddit_words": "https://sproutsocial.com/insights/reddit-advertising/",
   "own": "catalog/ads.v1.json"
  },
+ "people": {"rule": "What a business may choose about people, only outside LynkOmni. The subjects are LynkOmni's own plain names; each platform's connection says which of its own fit, and one it does not know is left out and said. Nothing about health, belief, politics, origin, love life, money trouble, betting or children is ever a subject. An age is 18 or more. most is how many of one kind.", "age": [18, 65], "genders": ["women", "men"], "interests": ["food", "fashion", "beauty", "home", "electronics", "games", "sport", "music", "films", "travel", "cars", "books", "pets", "business"], "habits": ["shops_online", "travels", "moved", "wedding", "new_job"], "jobs": ["management", "sales", "marketing", "finance", "it", "engineering", "construction", "manufacturing", "transport", "farming", "legal"], "knows": ["video", "follows", "form", "website", "wrote"], "days": [1, 180], "words": 200, "letters": 80, "channels": 50, "topics": 50, "devices": ["phone", "tablet", "computer", "tv"], "systems": ["android", "ios"]},
  "platforms": {
   "lynkomni": {
    "country": {"how": "exact", "source": "own", "day": "2026-12-26"},
@@ -76,7 +81,7 @@
    "similar": {"how": "no", "source": "own", "day": "2026-12-26"},
    "lists": {"how": "no", "source": "own", "day": "2026-12-26"},
    "left_out": {"how": "no", "source": "own", "day": "2026-12-26"},
-   "devices": {"how": "no", "source": "own", "day": "2026-12-26"},
+   "devices": {"how": "no", "source": "own", "day": "2026-12-26"}, "systems": {"how": "no", "source": "own", "day": "2026-12-26"},
    "channels": {"how": "no", "source": "own", "day": "2026-12-26"},
    "topics": {"how": "no", "source": "own", "day": "2026-12-26"}
   },
@@ -88,14 +93,14 @@
    "pin": {"how": "exact", "source": "meta_basic", "day": "2026-12-26", "most": 200, "km": [1, 80]},
    "places_out": {"how": "exact", "source": "meta_basic", "day": "2026-12-26"},
    "adults": {"how": "exact", "source": "meta_basic", "day": "2026-12-26"},
-   "age": {"how": "exact", "source": "meta_basic", "day": "2026-12-26"},
+   "age": {"how": "exact", "source": "meta_basic", "day": "2026-12-26", "top": 65},
    "gender": {"how": "exact", "source": "meta_basic", "day": "2026-12-26"},
    "interests": {"how": "hint", "source": "meta_auto", "day": "2026-12-26"},
    "jobs": {"how": "hint", "source": "meta_more", "day": "2026-12-26"},
    "knows": {"how": "exact", "source": "meta_spec", "day": "2026-12-26"},
    "similar": {"how": "hint", "source": "meta_auto", "day": "2026-12-26"},
    "lists": {"how": "exact", "source": "meta_spec", "day": "2026-12-26"},
-   "devices": {"how": "exact", "source": "meta_spec", "day": "2026-12-26"}
+   "devices": {"how": "exact", "source": "meta_spec", "day": "2026-12-26", "kinds": [["phone", "tablet"], ["computer"]]}, "systems": {"how": "exact", "source": "meta_spec", "day": "2026-12-26"}
   },
   "google": {
    "country": {"how": "exact", "source": "google", "day": "2026-12-26"},
@@ -106,7 +111,7 @@
    "places_out": {"how": "exact", "source": "google", "day": "2026-12-26"},
    "languages": {"how": "exact", "source": "google", "day": "2026-12-26"},
    "adults": {"how": "exact", "source": "google", "day": "2026-12-26"},
-   "age": {"how": "exact", "source": "google", "day": "2026-12-26"},
+   "age": {"how": "exact", "source": "google_age", "day": "2026-12-26", "bands": [[18, 24], [25, 34], [35, 44], [45, 54], [55, 64], [65, null]]},
    "gender": {"how": "exact", "source": "google", "day": "2026-12-26"},
    "interests": {"how": "exact", "source": "google", "day": "2026-12-26"},
    "jobs": {"how": "exact", "source": "google", "day": "2026-12-26"},
@@ -115,7 +120,7 @@
    "knows": {"how": "exact", "source": "google", "day": "2026-12-26"},
    "lists": {"how": "exact", "source": "google", "day": "2026-12-26"},
    "left_out": {"how": "exact", "source": "google", "day": "2026-12-26"},
-   "devices": {"how": "exact", "source": "google", "day": "2026-12-26"},
+   "devices": {"how": "exact", "source": "google", "day": "2026-12-26", "kinds": [["phone"], ["tablet"], ["computer"], ["tv"]]}, "systems": {"how": "exact", "source": "google", "day": "2026-12-26"},
    "channels": {"how": "exact", "source": "google_video", "day": "2026-12-26", "goals_no": ["sales", "contacts", "bookings"]},
    "topics": {"how": "exact", "source": "google_video", "day": "2026-12-26", "goals_no": ["sales", "contacts", "bookings"]}
   },
@@ -126,13 +131,13 @@
    "postcode": {"how": "exact", "source": "tiktok_place", "day": "2026-12-26", "most": 3000, "some": true},
    "languages": {"how": "exact", "source": "tiktok_people", "day": "2026-12-26"},
    "adults": {"how": "exact", "source": "tiktok", "day": "2026-12-26"},
-   "age": {"how": "exact", "source": "tiktok", "day": "2026-12-26"},
+   "age": {"how": "exact", "source": "tiktok_age", "day": "2026-12-26", "bands": [[18, 24], [25, 34], [35, 44], [45, 54], [55, null]]},
    "gender": {"how": "exact", "source": "tiktok", "day": "2026-12-26"},
    "interests": {"how": "exact", "source": "tiktok", "day": "2026-12-26"},
    "knows": {"how": "exact", "source": "tiktok_people", "day": "2026-12-26"},
    "similar": {"how": "exact", "source": "tiktok_people", "day": "2026-12-26"},
    "lists": {"how": "exact", "source": "tiktok_people", "day": "2026-12-26"},
-   "devices": {"how": "exact", "source": "tiktok", "day": "2026-12-26"},
+   "devices": {"how": "exact", "source": "tiktok", "day": "2026-12-26", "kinds": [["phone", "tablet"]]}, "systems": {"how": "exact", "source": "tiktok", "day": "2026-12-26"},
    "topics": {"how": "exact", "source": "tiktok_people", "day": "2026-12-26"}
   },
   "snapchat": {
@@ -143,12 +148,12 @@
    "places_out": {"how": "exact", "source": "snapchat", "day": "2026-12-26"},
    "languages": {"how": "exact", "source": "snapchat", "day": "2026-12-26"},
    "adults": {"how": "exact", "source": "snapchat", "day": "2026-12-26"},
-   "age": {"how": "exact", "source": "snapchat", "day": "2026-12-26"},
+   "age": {"how": "exact", "source": "snapchat_age", "day": "2026-12-26", "top": 55},
    "gender": {"how": "exact", "source": "snapchat", "day": "2026-12-26"},
    "interests": {"how": "exact", "source": "snapchat", "day": "2026-12-26"},
    "lists": {"how": "exact", "source": "snapchat", "day": "2026-12-26"},
    "left_out": {"how": "exact", "source": "snapchat", "day": "2026-12-26"},
-   "devices": {"how": "exact", "source": "snapchat", "day": "2026-12-26"}
+   "devices": {"how": "exact", "source": "snapchat", "day": "2026-12-26", "kinds": [["phone", "tablet"]]}, "systems": {"how": "exact", "source": "snapchat", "day": "2026-12-26"}
   },
   "x": {
    "country": {"how": "exact", "source": "x_place", "day": "2026-12-26"},
@@ -158,21 +163,21 @@
    "pin": {"how": "exact", "source": "x_place", "day": "2026-12-26", "km": [2, 80], "only": ["US", "JP"], "unsure": true},
    "languages": {"how": "exact", "source": "x_place", "day": "2026-12-26"},
    "adults": {"how": "exact", "source": "x_place", "day": "2026-12-26"},
-   "age": {"how": "exact", "source": "x_place", "day": "2026-12-26"},
+   "age": {"how": "exact", "source": "x_place", "day": "2026-12-26", "top": 65, "unsure": true},
    "gender": {"how": "exact", "source": "x_place", "day": "2026-12-26"},
    "interests": {"how": "exact", "source": "x", "day": "2026-12-26"},
    "words": {"how": "exact", "source": "x_words", "day": "2026-12-26"},
    "knows": {"how": "exact", "source": "x", "day": "2026-12-26"},
    "similar": {"how": "exact", "source": "x_like", "day": "2026-12-26"},
    "lists": {"how": "exact", "source": "x", "day": "2026-12-26"},
-   "devices": {"how": "exact", "source": "x", "day": "2026-12-26"},
+   "devices": {"how": "exact", "source": "x", "day": "2026-12-26", "kinds": [["phone", "tablet"], ["computer"]]}, "systems": {"how": "exact", "source": "x", "day": "2026-12-26"},
    "topics": {"how": "exact", "source": "x_talk", "day": "2026-12-26"}
   },
   "linkedin": {
    "country": {"how": "exact", "source": "linkedin_facets", "day": "2026-12-26"},
    "region": {"how": "exact", "source": "linkedin_facets", "day": "2026-12-26"},
    "adults": {"how": "exact", "source": "linkedin_facets", "day": "2026-12-26"},
-   "age": {"how": "exact", "source": "linkedin_facets", "day": "2026-12-26"},
+   "age": {"how": "exact", "source": "linkedin", "day": "2026-12-26", "bands": [[18, 24], [25, 34], [35, 54], [55, null]]},
    "gender": {"how": "exact", "source": "linkedin_facets", "day": "2026-12-26"},
    "interests": {"how": "exact", "source": "linkedin_facets", "day": "2026-12-26"},
    "jobs": {"how": "exact", "source": "linkedin_facets", "day": "2026-12-26"},
@@ -186,13 +191,13 @@
    "pin": {"how": "exact", "source": "microsoft", "day": "2026-12-26"},
    "places_out": {"how": "exact", "source": "microsoft_place", "day": "2026-12-26"},
    "adults": {"how": "exact", "source": "microsoft", "day": "2026-12-26"},
-   "age": {"how": "exact", "source": "microsoft", "day": "2026-12-26"},
+   "age": {"how": "exact", "source": "microsoft", "day": "2026-12-26", "bands": [[18, 24], [25, 34], [35, 49], [50, 64], [65, null]]},
    "gender": {"how": "exact", "source": "microsoft", "day": "2026-12-26"},
    "jobs": {"how": "exact", "source": "microsoft_kinds", "day": "2026-12-26"},
    "ready": {"how": "exact", "source": "microsoft_kinds", "day": "2026-12-26"},
    "knows": {"how": "exact", "source": "microsoft_kinds", "day": "2026-12-26"},
    "lists": {"how": "exact", "source": "microsoft_kinds", "day": "2026-12-26"},
-   "devices": {"how": "exact", "source": "microsoft", "day": "2026-12-26"}
+   "devices": {"how": "exact", "source": "microsoft", "day": "2026-12-26", "kinds": [["phone"], ["tablet"], ["computer"]]}, "systems": {"how": "exact", "source": "microsoft", "day": "2026-12-26"}
   },
   "pinterest": {
    "country": {"how": "exact", "source": "pinterest", "day": "2026-12-26"},
@@ -200,14 +205,14 @@
    "postcode": {"how": "exact", "source": "pinterest", "day": "2026-12-26"},
    "languages": {"how": "exact", "source": "pinterest_people", "day": "2026-12-26"},
    "adults": {"how": "exact", "source": "pinterest", "day": "2026-12-26"},
-   "age": {"how": "exact", "source": "pinterest", "day": "2026-12-26"},
+   "age": {"how": "exact", "source": "pinterest", "day": "2026-12-26", "top": 65},
    "gender": {"how": "exact", "source": "pinterest", "day": "2026-12-26"},
    "interests": {"how": "exact", "source": "pinterest", "day": "2026-12-26"},
    "words": {"how": "exact", "source": "pinterest", "day": "2026-12-26"},
    "similar": {"how": "exact", "source": "pinterest_people", "day": "2026-12-26"},
    "lists": {"how": "exact", "source": "pinterest", "day": "2026-12-26"},
    "left_out": {"how": "exact", "source": "pinterest", "day": "2026-12-26"},
-   "devices": {"how": "exact", "source": "pinterest_people", "day": "2026-12-26"}
+   "devices": {"how": "exact", "source": "pinterest_people", "day": "2026-12-26", "kinds": [["phone"], ["tablet"], ["computer"]]}, "systems": {"how": "exact", "source": "pinterest_people", "day": "2026-12-26"}
   },
   "reddit": {
    "country": {"how": "exact", "source": "reddit", "day": "2026-12-26", "other": true},

@@ -2,21 +2,23 @@
  *  area and branches; the size each platform says, following every choice; and audiences kept under a name. Rules: ts/src/adwhere.ts and
  *  services/ad_audiences.py. Words adp_wh_. */
 import type { AdoLook } from "./adoutview.js";
-import { adHints, adMisses } from "./adchoices.js";
+import { adHints, adMisses, adTurn } from "./adchoices.js";
 import type { AdWay, AdWhyNot } from "./adchoices.js";
 import { adChoiceNoteHtml } from "./adchoicesview.js";
 import { AD_PLACE_KM, AD_PLACE_NEAR, AdSizer, adDigits, adFindPlace, adFold, adInside, adPasted, adPlaceLine, adPutPlace, adSizeSays, adWhereWho } from "./adwhere.js";
 import type { AdPasteBad, AdPlace, AdPlaceName, AdSized, AdWhereWho } from "./adwhere.js";
+import { adPeopleWho } from "./adwhoview.js";
+import type { AdPeopleSet } from "./adwhoview.js";
 import { AD_TOWNS } from "./adtowns.generated.js";
 import type { LocPlace } from "./location.js";
 
 /** What an audience is: where it shows and who sees it. */
-export interface AdSeen { spots: AdPlace[]; adults: boolean; list: string }
+export interface AdSeen { spots: AdPlace[]; adults: boolean; list: string; crowd: AdPeopleSet }
 export interface AdAudience { id: string; name: string; seen: AdSeen; shared: boolean }
 export interface AdTouch { id: string; name: string; stops: string[] }
 export interface AdWhereHost {
   countries: () => string[]; names: () => readonly AdPlaceName[]; area: () => { name: string; cc: string; points: readonly LocPlace[] } | null; shops: () => readonly AdPlaceName[]; sample: () => boolean;
-  get: () => AdSeen & { aud: string }; set: (x: Partial<AdSeen & { aud: string }>) => void; platforms: () => string[]; goal: () => string; name: (platform: string) => string; who: () => Record<string, unknown>; may: () => boolean;
+  get: () => AdSeen & { aud: string }; set: (x: Partial<AdSeen & { aud: string }>) => void; platforms: () => string[]; goal: () => string; name: (platform: string) => string; who: () => Record<string, unknown>; /** false: this platform cannot keep to what was chosen */ keeps: (platform: string) => boolean; may: () => boolean;
   size: (who: Record<string, unknown>, platforms: readonly string[], done: (x: AdSized) => void) => void; touches: (id: string, seen: AdSeen) => AdTouch[]; change: (id: string, seen: AdSeen) => void; log: (type: string, payload: Record<string, unknown>) => void;
 }
 const AWV_FIELDS = ["countries", "regions", "cities", "postcodes", "pin", "places_out"], AWV_ROWS = 30, AWV_KIND = { region: "regions", city: "cities", postcode: "postcodes", pin: "pin" } as const;
@@ -35,7 +37,7 @@ export class AdWherePage {
   text = ""; out = false; all = false; naming = false; name = ""; share = false; kept: AdAudience[] = []; asks: AdTouch[] | null = null; bad: AdPasteBad[] = []; private n = 0; private share_: number | null = null; private look: AdoLook | null = null;
   readonly sizer: AdSizer;
   constructor(private h: AdWhereHost) { this.sizer = new AdSizer((k, done) => { const [who, ps] = JSON.parse(k) as [Record<string, unknown>, string[]]; h.size(who, ps, done); }, () => { const d = typeof document === "undefined" ? null : document.getElementById("adoSize"); if (d && this.look) d.innerHTML = this.sizes(this.look); }); }
-  fresh(): void { this.text = this.name = ""; this.out = this.all = this.naming = this.share = false; this.asks = null; this.bad = []; this.share_ = null; }
+  fresh(): void { this.text = this.name = ""; this.out = this.all = this.naming = this.share = false; this.asks = null; this.bad = []; this.share_ = null; this.sizer.was = null; }
   private lands(): string[] { return [...new Set(this.h.get().spots.filter((p) => !p.out).map((p) => p.cc))]; }
   private index(): AdPlaceName[] { const c = this.h.countries(); return [...this.h.names(), ...adTowns()].filter((p) => c.includes(p.cc)); }
   private put(p: AdPlace): void { this.h.set({ spots: adPutPlace(this.h.get().spots, p) }); }
@@ -60,16 +62,17 @@ export class AdWherePage {
   private sizes(L: AdoLook): string {
     const { t, esc } = L, now = this.sizer.now, num = (n: number): string => new Intl.NumberFormat(L.locale).format(n), rows = Object.entries(now ?? {}).filter(([, x]) => x.people);
     if (!rows.length) return `<p class="sv-note">${esc(t("adp_wh_none"))}</p>`;
-    return `<ul class="sv-rows">${Object.entries(now!).map(([p, x]) => { const say = adSizeSays(x.people, x.seen ?? null); return `<li><span class="sv-main"><span class="sv-nm">${esc(this.h.name(p))}</span>${say ? `<span class="sv-sub">${esc(t(`adp_wh_${say}`))}</span>` : ""}</span><span>${x.people ? `<bdi>${num(x.people[0])} – ${num(x.people[1])}</bdi>` : esc(t("adp_wh_none"))}</span></li>`; }).join("")}</ul>`;
+    return `<ul class="sv-rows">${Object.entries(now!).map(([p, x]) => { const say = adSizeSays(x.people, x.seen ?? null), was = this.sizer.was?.[p], two = (n: readonly [number, number], f: (v: number) => string): string => `${f(n[0])} – ${f(n[1])}`, sub = [say ? t(`adp_wh_${say}`) : "", was?.people && x.people && String(was.people) !== String(x.people) ? t("adp_c_was", { n: two(was.people, num) }) : "", x.each ? `${t("adp_se_each", { n: two(x.each, L.money) })}${was?.each && String(was.each) !== String(x.each) ? ` (${t("adp_c_was", { n: two(was.each, L.money) })})` : ""}` : ""].filter(Boolean); return `<li><span class="sv-main"><span class="sv-nm">${esc(this.h.name(p))}</span>${sub.map((s) => `<span class="sv-sub">${esc(s)}</span>`).join("")}</span><span>${x.people ? `<bdi>${num(x.people[0])} – ${num(x.people[1])}</bdi>` : esc(t("adp_wh_none"))}</span></li>`; }).join("")}</ul>`;
   }
   /** How each platform takes the places chosen: the weakest word counts. */
   note(L: AdoLook): string {
     const who = this.h.who(), goal = this.h.goal(), ways: Record<string, [AdWay, AdWhyNot]> = {}, has = AWV_FIELDS.slice(1).some((f) => who[f === "pin" ? "near" : f]); if (!has) return "";
     for (const p of this.h.platforms()) { const no = adMisses(p, who, goal).find(([c]) => AWV_FIELDS.includes(c)); ways[p] = no ? ["no", no[1]] : adHints(p, who).some((c) => AWV_FIELDS.includes(c)) ? ["hint", ""] : ["exact", ""]; }
-    return adChoiceNoteHtml(L, ways, (k) => (k === "lynkomni" ? "LynkOmni" : this.h.name(k)));
+    const all = (who["countries"] as string[]).length, few = this.h.platforms().flatMap((p) => { const own = ways[p]![0] === "no" ? null : adTurn(p, who, goal); if (!own?.[0] || !own[1].some(([c]) => AWV_FIELDS.includes(c))) return []; const on = own[0].countries; return [`<p class="sv-note">${L.esc(L.t("adp_se_part", { name: this.h.name(p), n: on.length < all ? on.map((c) => L.country(c)).join(", ") : L.t("adp_b_places", { n: new Intl.NumberFormat(L.locale).format(["regions", "cities", "postcodes", "near"].reduce((s, f) => s + ((own[0]![f] as unknown[] | undefined)?.length ?? 0), 0)) }) }))}</p>`]; });
+    return adChoiceNoteHtml(L, ways, (k) => (k === "lynkomni" ? "LynkOmni" : this.h.name(k))) + few.join("");
   }
   /** After any choice: the size is asked for again, and only the last answer counts. */
-  follow(): void { this.sizer.want(JSON.stringify([this.h.who(), this.h.platforms().filter((p) => p !== "lynkomni" && !adMisses(p, this.h.who(), this.h.goal()).length)])); }
+  follow(): void { this.sizer.want(JSON.stringify([this.h.who(), this.h.platforms().filter((p) => p !== "lynkomni" && this.h.keeps(p))])); }
   redraw(): void { if (typeof document === "undefined" || !this.look) return; this.follow(); const d = document.getElementById("adoSize"), n = document.getElementById("adoCh_where"); if (d) d.innerHTML = this.sizes(this.look); if (n) n.innerHTML = this.note(this.look); }
 
   html(L: AdoLook, can: Readonly<Record<string, unknown>>): string {
@@ -84,11 +87,11 @@ export class AdWherePage {
       ${free.length ? `<label class="sv-field" for="adoCountry"><span>${esc(t("adp_add"))}</span><select id="adoCountry" data-in="adp:o_pl_land"><option value="">${esc(t("adp_add"))}</option>${free.map((c): [string, string] => [c, L.country(c)]).sort((a, b) => a[1].localeCompare(b[1], L.locale)).map(([c, n]) => `<option value="${c}">${esc(n)}</option>`).join("")}</select></label>` : ""}
       ${parts ? `<label class="sv-field" for="adoPlace"><span>${esc(t("adp_wh_box"))}</span><textarea id="adoPlace" rows="2" data-in="adp:o_pl_text" data-draft="adp:o_pl_text" placeholder="${esc(t("adp_x_town"))}, 10 km">${esc(this.text)}</textarea></label><p class="sv-note">${esc(t("adp_wh_hint"))}</p>${this.bad.map((b) => this.choices(L, b[3], b[1])).join("")}<div id="adoFound" aria-live="polite">${this.found(L)}</div><div class="sv-chips" role="group" aria-label="${esc(t("adp_wh_title"))}">${btn("o_pl_out:0", "adp_wh_on", !this.out)}${btn("o_pl_out:1", "adp_wh_leave", this.out)}</div><p class="sv-btns">${btn("o_pl_put", "adp_wh_put")}${this.h.area() ? btn("o_pl_area", "adp_wh_area") : ""}${this.h.shops().length ? btn("o_pl_shops", "adp_wh_shops") : ""}</p>` : ""}<div id="adoCh_where" aria-live="polite">${this.note(L)}</div>${this.h.platforms().some((p) => p !== "lynkomni") ? `<h3>${esc(t("adp_wh_size"))}</h3><div id="adoSize" aria-live="polite">${this.sizes(L)}</div>` : ""}${saved}`;
   }
-  private now(): AdSeen { const { spots, adults, list } = this.h.get(); return { spots: spots.map((p) => ({ ...p })), adults, list }; }
+  private now(): AdSeen { const { spots, adults, list, crowd } = this.h.get(); return { spots: spots.map((p) => ({ ...p })), adults, list, crowd: structuredClone(crowd) }; }
 
   input(w: string, v: string): "redraw" | "typed" {
     if (w === "o_pl_land") { if (v) this.put(adLand(v)); return "redraw"; }
-    if (w === "o_pl_aud") { const a = this.kept.find((x) => x.id === v); this.h.set(a ? { ...a.seen, spots: a.seen.spots.map((p) => ({ ...p })), aud: a.id } : { aud: "" }); this.asks = null; return "redraw"; }
+    if (w === "o_pl_aud") { const a = this.kept.find((x) => x.id === v); this.h.set(a ? { ...a.seen, spots: a.seen.spots.map((p) => ({ ...p })), crowd: structuredClone(a.seen.crowd), aud: a.id } : { aud: "" }); this.asks = null; return "redraw"; }
     if (w === "o_pl_name") { this.name = v; return "typed"; }
     if (w === "o_pl_text") { this.text = v; this.bad = []; const f = typeof document === "undefined" ? null : document.getElementById("adoFound"); if (f && this.look) f.innerHTML = this.found(this.look); return "typed"; }
     if (w.startsWith("o_pl_km_")) {
@@ -120,6 +123,8 @@ export class AdWherePage {
     return {};
   }
   /** The audience a group was made from, while it still says the same. */
-  same(seen: Partial<AdSeen> & Pick<AdSeen, "spots" | "adults">, aud: string): string { const a = this.kept.find((x) => x.id === aud); return a && JSON.stringify(a.seen) === JSON.stringify({ spots: seen.spots, adults: seen.adults, list: seen.list ?? "" }) ? aud : ""; }
+  same(seen: Partial<AdSeen> & Pick<AdSeen, "spots" | "adults" | "crowd">, aud: string): string { const a = this.kept.find((x) => x.id === aud); return a && JSON.stringify(a.seen) === JSON.stringify({ spots: seen.spots, adults: seen.adults, list: seen.list ?? "", crowd: seen.crowd }) ? aud : ""; }
 }
-export const adSeenWho = (x: Pick<AdSeen, "spots" | "adults"> & { list?: string }): AdWhereWho & { adults?: boolean; lists?: string[] } => ({ ...adWhereWho(x.spots), ...(x.adults ? { adults: true } : {}), ...(x.list ? { lists: [x.list] } : {}) });
+export function adSeenWho(x: Pick<AdSeen, "spots" | "adults" | "crowd"> & { list?: string }): AdWhereWho & { adults?: boolean; lists?: string[] } {
+  const lists = [...(x.list ? [x.list] : []), ...x.crowd.leave.filter((i) => i !== x.list)], who = adPeopleWho(x.crowd); return { ...adWhereWho(x.spots), ...(x.adults && !who["age"] ? { adults: true } : {}), ...(lists.length ? { lists } : {}), ...who };
+}

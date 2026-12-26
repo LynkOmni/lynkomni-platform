@@ -1,7 +1,8 @@
 """Campaign, group, advert (LynkAds; build section 12), on the campaign block of catalog/ad-formats.v1.json: one goal and one budget at the
 top, groups of places with their own hours and their own idea of who sees it, and LynkAds Spot, the whole thing from one screen. Who sees it
-is never about a person: only countries, a distance around a place the business names, languages and adults only. Python reference;
+is about places everywhere; a choice about people goes only to an outside platform that takes it (core/ad_choices.py), never to LynkOmni's own places. Python reference;
 ts/src/adcampaign.ts must agree on contract/vectors/ad-campaign.v1.json. Money is whole US cents."""
+from core.ad_choices import people_wrong
 from core.ad_formats import FORMAT, R, find
 from core.ad_reach import split
 
@@ -34,7 +35,7 @@ def who_wrong(who):
     if any(not x.get("place", "").strip() or not C["km"][0] <= (x.get("km") or 0) <= C["km"][1] for x in some + [x for x in out_ if x.get("kind") == "pin"]): out.append(["who", "near"])
     if any(not x.get("cc") and len(lands) != 1 for x in some): out.append(["who", "near_one"])
     if any(x.get("cc") and x["cc"] not in lands for f in ("regions", "cities", "postcodes") for x in who.get(f) or []) or any(x.get("cc") not in lands for x in out_) or any(x.get("cc") and x["cc"] not in lands for x in some): out.append(["who", "elsewhere"])
-    return out
+    return out + [["who", c] for c in people_wrong(who)]
 
 
 def shares(total, groups):

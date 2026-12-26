@@ -92,6 +92,15 @@ def who(places):
     return out
 
 
+def only(who, countries):
+    """The same audience in these countries only: places of other countries leave it (one country after another, services/ad_world.py)."""
+    out = {**who, "countries": list(countries)}
+    for f in ("regions", "cities", "postcodes", "near", "places_out"):
+        if isinstance(who.get(f), list): out[f] = [r for r in who[f] if r.get("cc") in out["countries"]]
+        if f in out and not out[f]: del out[f]
+    return out
+
+
 def wrong(places):
     """What is wrong with the list: none, many, out (a place left out of a country where nothing shows), or km."""
     on = {p["cc"] for p in places if not p["out"]}; bad = []

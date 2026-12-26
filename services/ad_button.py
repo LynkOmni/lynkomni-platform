@@ -3,7 +3,7 @@ LynkOmni or Everywhere, with every area ticked that can be used. A campaign sent
 budget, roles, second person, staff look and history. Here lives only which areas it may use, and how that changes while it runs."""
 import time
 
-from core import ad_choices as CH, ad_areas as B, ad_campaign as K, ad_formats as F, ad_learn as L, ad_reach as Q, ad_sales as S
+from core import ad_areas as B, ad_campaign as K, ad_formats as F, ad_learn as L, ad_reach as Q, ad_sales as S
 from core.ad_campaign import C as CAMP
 from core.regions import enabled
 
@@ -14,7 +14,7 @@ class AdButton:
     # ---- the list
     def _ctx(self, org, country, seen=None, goal=""):
         """seen: who the business chose to see it; a platform that cannot keep to it is not used (core/ad_choices.py)."""
-        who = seen and self.x.lists.as_choices(seen); cannot = sorted({a["platform"] for a in self.list if CH.misses(a["platform"], who, goal)}) if who else []
+        cannot = sorted(p for p in {a["platform"] for a in self.list} if self.x.lists.turned(org, p, seen, goal)[2]) if seen else []
         o = self.x._row(org); booked, ask = self.x.agreed(org); return {"cannot": cannot, "booked": booked, "ask": ask, "plan": o["plan"], "live": self.x.live(o["country"]), "mine": list(o["accounts"]), "refused": [], "on": enabled(country, "ads"), "locked": sorted(self.locks.get(org, set()))}
 
     def areas(self, who, brief, off=(), country=None, seen=None, goal=""):
