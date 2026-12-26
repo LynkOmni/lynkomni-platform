@@ -397,6 +397,8 @@ function draw(): void {
 function keepFocus(id: string): void { const el = document.getElementById(id) as HTMLInputElement | null; const pos = el?.selectionStart ?? null; draw(); const again = document.getElementById(id) as HTMLInputElement | null; if (again) { again.focus(); if (pos !== null && again.type !== "date") again.setSelectionRange(pos, pos); } }
 /** LynkAssist's chat asks for a redraw while it writes: the box the person types in keeps its place. */
 function rnDraw(): void { const id = (document.activeElement as HTMLElement | null)?.id ?? ""; if (id.startsWith("rn-")) keepFocus(id); else draw(); }
+/** Taps of this page itself: the office and work parts are never built for them, so the first tap answers at once. */
+const OWN_ACTS = new Set(["go", "newsale", "toggle", "why", "share", "unshare", "revoke", "place"]);
 function act(a: string): void {
   if (a.startsWith("ad:why:")) { AD.why = !AD.why; draw(); return; }
   if (a.startsWith("ad:report:")) { AD.reported = true; draw(); return; }
@@ -408,8 +410,8 @@ function act(a: string): void {
   if (k === "rail") { const to = RAIL[v]; if (to) { if (to.startsWith("dsh:")) { if (DSH.act(to)) return; } else act(to); } return; }
   if (a === "launcher") { S.launcher = !S.launcher; draw(); return; }
   if (k === "office") { S.office = v; if (lateReady()) OV.reset(); draw(); return; }
-  if (lateReady() && WV.act(a)) { sgAfter(a); draw(); return; }
-  if (lateReady() && OV.act(a)) { sgAfter(a); if (k === "of" && a.startsWith("of:go:")) { S.office = a.slice(6); OV.reset(); } const j = OV.takeJump(); if (j) S.office = j; draw(); return; }
+  if (!OWN_ACTS.has(k) && lateReady() && WV.act(a)) { sgAfter(a); draw(); return; }
+  if (!OWN_ACTS.has(k) && lateReady() && OV.act(a)) { sgAfter(a); if (k === "of" && a.startsWith("of:go:")) { S.office = a.slice(6); OV.reset(); } const j = OV.takeJump(); if (j) S.office = j; draw(); return; }
   if (k === "place") { S.launcher = false; S.office = ""; if (lateReady()) OV.reset(); const page = (Object.keys(PATH) as Page[]).find((p) => appOf(v) === `app.lynkomni.com${PATH[p]}` || (v === "lynkpos" && p === "sales")); if (page) { S.place = ""; S.page = page; } else S.place = v; draw(); return; }
   if (k === "go") { S.place = ""; S.page = PAGES.includes(v as Page) ? (v as Page) : "today"; S.why = ""; S.notice = ""; }
   if (k === "newsale") S.notice = t("needs_registered_device");

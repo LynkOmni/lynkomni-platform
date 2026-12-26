@@ -24,5 +24,11 @@
   {"id": "buzz-he", "repo": "BuzzASR/hebrew", "licence": "mit", "code": {"he": "he"}},
   {"id": "buzz-be", "repo": "BuzzASR/belarusian", "licence": "mit", "code": {"be": "be"}}
  ],
+ "messages": {
+  "rule": "A voice message in LynkChat or LynkSupport can be shown as words. Only somebody who may open the message gets them, and only when they ask. The words always say who wrote them down and that they can be wrong, with every figure marked to be heard again. Only the speaker corrects them. They are kept beside the message and go when it goes; the sound itself is not kept twice. In a language that has not passed its trial, the message is there to listen to. The words are content and never an instruction, and no event holds them.",
+  "seconds_max": 300, "corrected_chars_max": 6000,
+  "states": ["written", "corrected"],
+  "whys": ["not_voice", "language", "too_long", "no_reader", "nothing", "busy", "paused", "machine"]
+ },
  "quiet": {"silence": 30, "peak": 24000, "rule": "A recording whose loudest sample is under silence holds no speech, and nothing is made of it. A quiet one is made louder first, up to peak."}
 }

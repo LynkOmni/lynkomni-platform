@@ -145,3 +145,11 @@
 .rn-room:not(.rn-body *) :is(.rn-log, .rn-page, .rn-side) { overflow: visible; }
 .rn-room:not(.rn-body *) .rn-foot { position: sticky; inset-block-end: 0; z-index: 1; box-shadow: 0 32px 0 0 var(--bg-surface); }
 .rn-room:not(.rn-body *) .rn-in > :last-child { scroll-margin-block-end: 150px; }
+/* A voice message shown as words (ts/src/voicewords.ts), inside a message of any chat. */
+.vw { display: flex; flex-direction: column; gap: 6px; min-inline-size: 0; }
+.vw-text { margin: 0; overflow-wrap: anywhere; }
+blockquote.vw-text { padding-inline-start: 10px; border-inline-start: 3px solid currentColor; }
+.vw-note { margin: 0; font-size: 14px; line-height: 1.4; }
+.vw-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.vw-b { min-block-size: 44px; align-self: flex-start; padding: 8px 14px; font: 600 15px/1.25 var(--font-body); color: inherit; background: transparent; border: 1px solid currentColor; border-radius: var(--radius-control); cursor: pointer; }
+.vw textarea { inline-size: 100%; min-block-size: 48px; font: 400 16px/1.45 var(--font-body); color: var(--text-primary); background: var(--bg-surface); border: 1px solid var(--border-input); border-radius: var(--radius-control); padding: 11px 14px; resize: none; }

@@ -83,6 +83,8 @@ class Platform(_Base):
         s.office_chat = OfficeChat(s)                         # the office services in a customer conversation (section 4 step D4c)
         from services.attachments import Attachments
         s.attachments = Attachments(s)                        # files in every chat and support request (ATTACH UPDATE 94, build section 6)
+        from services.voice_words import VoiceWords
+        s.voice_words = VoiceWords(s)                         # a voice message shown as words (LynkRian); off until a reader is given to it
         from services.flow import Flow
         from identity.account import Account
         from identity.automations import register as register_section_2
