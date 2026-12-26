@@ -252,6 +252,7 @@ class AdSales:
         i = next((k for k, v in self.camp.items() if v == cid), None)
         if i is None: return True                                                     # not sold here (LynkOmni's own managed set-up)
         if i in self.held: return False
+        if self.p.ad_outside.stops.shuts(land or (self.desk.ads[i]["countries"] or ["XX"])[0], self.desk.ads[i]["advertiser"]): return False      # LynkOmni stopped it there
         at = _min(now); a = self.desk.ads[i]; so = self.milli(i)[1]; land = land or (a["countries"] or ["XX"])[0]
         if a["how"] == "month": due = min(a["total"], a["price"] * len(a["countries"]) * max(1, (at // A.DAY - a["start"]) // A.R["days"]["month"] + 1)); ok = self._cap(i, due) >= due
         else: ok = so + (self.lent[i].held() if i in self.lent else 0) < self._cap(i, -(-so // 1000)) * 1000

@@ -14,6 +14,7 @@ from services.ad_control import AdControl
 from services.ad_better import AdBetter
 from services.ad_booked import AdBooked
 from services.ad_fair import AdFair
+from services.ad_stop import AdStop
 from services.ad_watch import AdWatch
 from services.ad_inbox import AdInbox
 from services.ad_letters import AdLetters
@@ -33,7 +34,7 @@ class AdOutside:
     def __init__(self, platform, platforms=None):
         self.p = platform
         self.world = platforms or {k: SandboxAdPlatform(k) for k in F.PLATFORM if k != "lynkomni"}
-        self.orgs, self.camps, self.orders, self.leads, self.waits, self.tests = {}, {}, {}, {}, {}, {}; self.leaving = {}; self.laws = {}; self.prices = {}; self.audiences = AdAudiences(self); self.steady = AdSteady(self); self.fair = AdFair(self); self.better = AdBetter(self); self.changed = AdWatch(self); self.booked = AdBooked(self); self.site = AdSite(self); self.detail = AdDetail(self); self.shopsum = AdShopSum(self); self.codes = AdCodes(self); self.extras = AdExtras(self); self.letters = AdLetters(self); self.creators = AdCreators(self); self.goods = {}; self.inbox, self.lists, self.control = AdInbox(self), AdLists(self), AdControl(self); self.button = AdButton(self); self.waves, self.shares, self.lifts = AdWorld(self), AdShare(self), AdLift(self)
+        self.orgs, self.camps, self.orders, self.leads, self.waits, self.tests = {}, {}, {}, {}, {}, {}; self.leaving = {}; self.laws = {}; self.prices = {}; self.audiences = AdAudiences(self); self.steady = AdSteady(self); self.fair = AdFair(self); self.better = AdBetter(self); self.changed = AdWatch(self); self.stops = AdStop(self); self.booked = AdBooked(self); self.site = AdSite(self); self.detail = AdDetail(self); self.shopsum = AdShopSum(self); self.codes = AdCodes(self); self.extras = AdExtras(self); self.letters = AdLetters(self); self.creators = AdCreators(self); self.goods = {}; self.inbox, self.lists, self.control = AdInbox(self), AdLists(self), AdControl(self); self.button = AdButton(self); self.waves, self.shares, self.lifts = AdWorld(self), AdShare(self), AdLift(self)
 
     def _log(self, what, /, **more): self.p.c.store.append(COMPANY, "server", what, more)
     def _org(self, who):
@@ -144,7 +145,7 @@ class AdOutside:
         inside = inside and {"category": "other", "countries": c["groups"][0]["who"]["countries"], **inside, "start": c["start"], "end": c["end"]}
         i, left = self.start(who, c["name"], brief, list(dict.fromkeys(f for g in c["groups"] for f in g["formats"])), c["total"], link=link, refused=refused, inside=inside, groups=c["groups"], days=[c["start"], c["end"]], shared=shared, button=button, pace=bool(c.get("pace") or c.get("busy")), busy=c.get("busy", []), booked=tuple(prices or ()), today=today, asks={**{f: c.get(f) for f in ("goal", "bid", "often", "about", "looks")}, "extras": extras})
         if i:
-            x = self.camps[i]; self.booked.begin(i, seen if prices else {}); known = L.base(self._runs(x["org"]), today_ := int(time.time()) // 86400 if today is None else today)
+            self.stops.hold(i); x = self.camps[i]; self.booked.begin(i, seen if prices else {}); known = L.base(self._runs(x["org"]), today_ := int(time.time()) // 86400 if today is None else today)
             x.update(goal=c["goal"], end=c["end"], known=known, guess=L.guess(known, Q.split(c["total"], {k: r["has"] or r["asked"] or 0 for k, r in x["reach"].p.items()}), c["end"] - today_ + 1))
         return i, [], {**gone, **left}
 
@@ -464,7 +465,7 @@ class AdOutside:
         """The person's undo: this reason no longer rests this campaign. A freeze for safety is lifted only by thaw(),
         a link that leads somewhere else only by link_look()."""
         c = self._mine(who, i)
-        if why in ("security", "link") or (why == "rights" and any(X.E[k]["kind"] == "post" for k in c.get("extras") or {})): return why
+        if why in ("security", "link", "stopped") or (why == "rights" and any(X.E[k]["kind"] == "post" for k in c.get("extras") or {})): return why
         if why not in c["why"]: return "nothing"
         c["anyway"].append(why); self.rest(i, why, False); return ""
 

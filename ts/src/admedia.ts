@@ -8,7 +8,7 @@ export type AdFormat = "photo" | "video" | "cards" | "collection";
 export type AdShape = "square" | "card" | "wide" | "tall" | "banner";
 export type AdCrop = [number, number, number];
 /** src is only for the page that shows it; it is never part of what is checked or sent. */
-export interface AdFile { type: string; w: number; h: number; bytes: number; alt: string; crop: Partial<Record<AdShape, AdCrop>>; asked?: boolean; ms?: number; codec?: string; sound?: boolean; /** made with AI: everybody who sees the ad is told */ ai?: boolean; words?: string; to?: string; src?: string; /** what must always show, in the file's own dots (adcut.ts) */ keep?: [number, number, number, number][] }
+export interface AdFile { type: string; w: number; h: number; bytes: number; alt: string; crop: Partial<Record<AdShape, AdCrop>>; asked?: boolean; /** a ready layout made it on this device */ made?: boolean; ms?: number; codec?: string; sound?: boolean; /** made with AI: everybody who sees the ad is told */ ai?: boolean; words?: string; to?: string; src?: string; /** what must always show, in the file's own dots (adcut.ts) */ keep?: [number, number, number, number][] }
 export interface AdMedia { format: AdFormat; files: AdFile[]; cover: AdFile | null; cut: [number, number]; quiet: boolean; captions: string[]; products: string[] }
 export interface AdShown { format: AdFormat | "words"; files: number[]; products: string[] }
 

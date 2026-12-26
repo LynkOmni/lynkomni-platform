@@ -1,11 +1,11 @@
 /** What an ad is about, said before it is sent (ADS piece 5; improvements 184 and 223): a home, a job, a loan or politics, and nobody shut out of the
  *  first three. Rules: ts/src/adchoices.ts on catalog/ad-choices.v1.json fair; in the cloud services/ad_fair.py. Words adp_fa_. */
+import { AF_KIND } from "./adchoicewords.js";
 import type { AdoLook } from "./adoutview.js";
 import { AD_EVERYBODY, AD_KINDS, adAsksFirst, adFair, adLooks, adShuts } from "./adchoices.js";
 import { noticeHtml } from "./errorbox.js";
 
 export interface AdFairHost { about: () => string; texts: () => string[]; who: () => Record<string, unknown>; lands: () => string[]; platforms: () => string[]; name: (platform: string) => string; /** what a platform said about homes and loans (services/ad_fair.py permit) */ permit?: (platform: string) => string }
-export const AF_KIND: Readonly<Record<string, string>> = { homes: "adp_fa_homes", jobs: "adp_fa_jobs", loans: "adp_fa_loans", politics: "adp_fa_politics" };
 const AF_WHAT: Readonly<Record<string, string>> = { age: "adp_se_age", gender: "adp_fa_gender", postcode: "adp_fa_postcode", places_out: "adp_fa_places", similar: "adp_se_similar", left_out: "adp_se_leave", fans: "adp_se_fans", interests: "adp_su_wedding" };
 
 export class AdFairPage {

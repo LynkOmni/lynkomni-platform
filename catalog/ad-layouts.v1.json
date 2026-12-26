@@ -1,0 +1,11 @@
+{
+ "version": 1,
+ "agreed": "2026-12-26 (LynkAds, ADS piece 13, lane M2; improvements 10, 12, 68, 73 and 75)",
+ "rule": "Ready layouts are original LynkOmni designs, drawn on the device from the shop's own photo, words, product, colours and logo. A price comes only from the shop's own product and a last day only from the shop's own offer. Words never stand on the photo, always on a panel whose text passes the brand rules, and words that do not fit are said, never cut. Nothing is sent anywhere before the ad is.",
+ "layouts": ["event", "new", "opening", "sale", "season"],
+ "picture": [1080, 1080],
+ "banners": {"max_bytes": 150000, "type": "image/jpeg", "source": "Google Ads Help, Uploaded display ads specifications, read 26 December 2026",
+  "sizes": [[200, 200], [240, 400], [250, 250], [250, 360], [300, 250], [336, 280], [580, 400], [120, 600], [160, 600], [300, 600], [300, 1050], [468, 60], [728, 90], [930, 180], [970, 90], [970, 250], [980, 120], [300, 50], [320, 50], [320, 100]]},
+ "paper": {"pixels": [1654, 2339], "sizes": ["A5", "A4", "A3"]},
+ "film": {"seconds": [6, 15], "pixels": [720, 1280], "frames": 25, "each_s": 3, "photos": 5}
+}

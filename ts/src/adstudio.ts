@@ -13,6 +13,8 @@ import { cropBox } from "./branding.js";
 import { noticeHtml } from "./errorbox.js";
 import { BRANDING } from "./branding.generated.js";
 import { uploadHtml } from "./placeholder.js";
+import { AdLayoutPage } from "./adlayoutview.js";
+import type { AlvKit } from "./adlayoutview.js";
 import { readVideo } from "./videoread.js";
 
 export interface StudioLook { t: (k: string, v?: Record<string, string | number>) => string; esc: (s: string) => string; icon: (id: string) => string; locale: string; btn: { primary: string; secondary: string } }
@@ -27,6 +29,17 @@ export class AdStudio {
   private L: StudioLook | null = null; private bad: { src: string; problems: PicProblem[]; to: string; keep: AdFile | null } | null = null; private vbad = "";
   /** Crop to fit, Make it smaller or Trim the edges, on the photo that was just refused. */
   redo: ((how: string) => void) | null = null;
+  /** What ready layouts are made from; the page that shows this studio hands it in, and how it is drawn again. */
+  kit: AlvKit | null = null; again: () => void = () => undefined;
+  readonly lay = new AdLayoutPage({ photos: () => this.sources, give: (what, bytes, type, w, h, words) => { this.gave(what, bytes, type, w, h, words); } }, () => this.kit);
+  /** The photos a layout is made from: those chosen here, never one that a layout made itself. */
+  private raw: string[] = [];
+  private get sources(): string[] { const now = this.m.files.filter((f) => f.src && !f.made).map((f) => f.src!); if (now.length) this.raw = now; return this.raw; }
+  /** A finished layout: a person at LynkOmni looks at it like at every ad, because it holds words. */
+  private gave(what: "photo" | "video" | "cover", bytes: Uint8Array<ArrayBuffer>, type: string, w: number, h: number, words: string[]): void {
+    void this.sources; const alt = words.filter(Boolean).join(". ").slice(0, ADST.description_max), src = `data:${type};base64,${btoa(bytes.reduce((s, b) => s + String.fromCharCode(b), ""))}`; if (what === "video") { this.kind = "video"; this.file("video", bytes, "", 0, 0, null); if (this.m.files[0]) { this.m.captions = words; this.m.files[0].alt = alt; this.m.files[0].made = true; } return; }
+    const f: AdFile = { type: type.split("/")[1]!, w, h, bytes: bytes.length, alt, crop: {}, src, asked: true, made: true, keep: [[0, 0, w, h]] }; if (what === "cover") { this.m.cover = f; return; } if (this.kind !== "photo") { this.kind = "photo"; this.m = stuEmpty("photo"); } this.m.files = [f]; this.at = 0; this.bad = null;
+  }
   constructor(public stream: string, private goods: () => readonly AdGood[] = () => [], /** for outside platforms too: their tall and wide places, and the buttons they draw */ private out = false) {}
 
   /** The place changed: only what it can show stays chosen; the files themselves stay. */
@@ -94,11 +107,12 @@ export class AdStudio {
       body = `${n ? `${this.film(L)}${f ? `${this.cutter(L, f)}${this.alt(L, f)}` : ""}${this.made(L, this.m.files[0])}` : `<p class="sv-note">${esc(t("adp_v_rule", { a: v.seconds[0], b: v.seconds[1], n: stuMb(v.max_bytes) }))}</p>`}<p class="sv-btns">${this.pick(L, "video", n ? "bd_change" : "adp_add_video")}${f ? this.pick(L, "cover", "adp_add_cover") : ""}${n ? `<button type="button" class="${L.btn.secondary}" data-act="adp:stu_drop">${esc(t("bd_remove"))}</button>` : ""}</p>`;
     }
     const b = this.bad, bad = b ? `${markedPictureHtml(t, b.src, b.problems)}${pictureProblemsHtml(t, b.problems, "adp:stu", b.to === "cover" ? "adpFcover" : "adpFphoto")}` : this.vbad ? noticeHtml(t, { level: "error", field: "adpFvideo", text: this.why(t, "file0", this.vbad), fix: { label: t("adp_add_video"), focus: "adpFvideo" } }) : "";
-    return `<section class="ad-studio" aria-label="${esc(t("adp_files"))}"><h3>${esc(t("adp_files"))}</h3>${kinds}${body}${bad}</section>`;
+    return `<section class="ad-studio" aria-label="${esc(t("adp_files"))}"><h3>${esc(t("adp_files"))}</h3>${kinds}${body}${bad}${this.lay.html(L)}</section>`;
   }
 
   // ---- pressing and typing
   act(w: string, v: string): boolean {
+    if (w.startsWith("stu_l_")) return this.lay.act(w, v, () => { this.again(); });
     if (w === "stu_kind") { if (!Object.hasOwn(STU_KIND, v)) return true; const old = this.kind; this.kind = v as StudioKind; if ((old === "video") !== (v === "video") && v !== "words" && this.m.files.length && Boolean(this.m.files[0]!.ms) !== (v === "video")) this.m = stuEmpty("photo"); if (v === "photo" || v === "collection") this.m.files = this.m.files.slice(0, 1); this.at = 0; this.bad = null; this.vbad = ""; this.place(this.stream); return true; }
     if (w === "stu_shape") { this.shape = this.shapes().find((x) => x === v) ?? this.shape; return true; }                          // only a shape this place has
     const f = this.kind === "video" ? this.m.cover : this.m.files[this.at];
@@ -115,6 +129,7 @@ export class AdStudio {
     return false;
   }
   input(w: string, v: string): "redraw" | "typed" {
+    if (w.startsWith("stu_l_")) return this.lay.input(w, v);
     const f = this.kind === "video" ? this.m.cover : this.m.files[this.at];
     if (w === "stu_caps") this.m.captions = v.split("\n"); else if (w === "stu_alt" && f) f.alt = v; else if (w === "stu_card" && f) f.words = v;
     else if (w === "stu_adpCutA" || w === "stu_adpCutZ") { const n = Math.round(Number(v.replace(",", ".")) * 1000); if (Number.isFinite(n)) this.m.cut[w.endsWith("A") ? 0 : 1] = n; }

@@ -10,6 +10,7 @@ import type { LocPlace } from "./location.js";
 import { AD_PAY_LEAST, AdPurse, adGross } from "./adprepaid.js";
 import { adMediaHtml } from "./admediaview.js";
 import type { AdGood } from "./admediaview.js";
+import { adReadsRight } from "./adlayoutview.js";
 import { AdStudio } from "./adstudio.js";
 import type { AdMedia, AdShape } from "./admedia.js";
 import { noticeHtml, summaryHtml } from "./errorbox.js";
@@ -19,7 +20,7 @@ import type { Notice } from "./errorbox.js";
 export interface AdpCount { seen: number | null; clicks: number | null; sales: number | null; days: Record<string, readonly [number, number]> }
 export interface AdpLook { t: (k: string, v?: Record<string, string | number>) => string; esc: (s: string) => string; icon: (id: string) => string; lang: string; locale: string; btn: { primary: string; secondary: string };
   money: (cents: number) => string; day: (day: number) => string; country: (code: string) => string; language: string }
-export interface AdpHost { /** the shop's own products, with their names, prices and what is left; without them an advert has no products */ products?: () => readonly AdGood[]; me: string; org: string; at: () => number; online: () => boolean; countries: () => Record<string, AdCountry>; home: () => string; sample: boolean; later: (fn: () => void) => void; log: (type: string, payload: Record<string, unknown>) => void }
+export interface AdpHost { /** the shop's own name, colour and logo (Brand look) */ brand?: () => { name: string; colour: string; logo: string }; /** the shop's own products, with their names, prices and what is left; without them an advert has no products */ products?: () => readonly AdGood[]; me: string; org: string; at: () => number; online: () => boolean; countries: () => Record<string, AdCountry>; home: () => string; sample: boolean; later: (fn: () => void) => void; log: (type: string, payload: Record<string, unknown>) => void }
 interface AdpForm { id: string; name: string; stream: string; how: AdHow; countries: string[]; about: string; words: string; price: string; day: string; total: string; start: string; end: string }
 
 const ADP_STREAM: Readonly<Record<string, string>> = { places: "adp_st_places", receipts: "adp_st_receipts", till: "adp_st_till", dashboard: "adp_st_dashboard", screens: "adp_st_screens", listings: "adp_st_listings", suppliers: "adp_st_suppliers", offers: "adp_st_offers", sponsor: "adp_st_sponsor", bookings: "adp_st_bookings" };
@@ -42,6 +43,9 @@ export class AdPages {
   open = ""; edit: "" | "budget" | "words" = ""; form: AdpForm | null = null; msg: Notice | null = null; wrong: [string, string][] = []; tab: "in" | "out" = "in"; studio = new AdStudio("listings", () => this.h.products?.() ?? []); outside: AdOut | null = null;
   purse = new AdPurse(); pay = "20.00"; private paying = 0;
   budget = { day: "", total: "" }; words = ""; private n = 100;
+  private kitted(L: AdpLook): string {
+    this.studio.again = () => { this.h.later(() => undefined); }; this.studio.kit = { brand: () => this.h.brand?.() ?? { name: "", colour: "", logo: "" }, goods: () => this.h.products?.() ?? [], offers: () => ({}), day: L.day, say: () => ({ head: "", text: this.form?.words ?? "" }), link: () => "", lang: () => L.lang, rtl: adReadsRight }; return this.studio.html(L);
+  }
   constructor(public D: AdSalesDesk, public counts: Record<string, AdpCount>, private h: AdpHost) {}
 
   private get today(): number { return Math.floor(this.h.at() / 1440); }
@@ -119,7 +123,7 @@ export class AdPages {
     return `<p class="sv-btns">${this.btn(L, "back", "adp_back")}</p><h2>${esc(t(f.id ? "adp_edit" : "adp_new"))}</h2>${input("adpName", "adp_name", "name", f.name, t("adp_x_bread"))}
       ${pick("adpAbout", "adp_about", "about", f.about, Object.keys(ADP_ABOUT).map((k) => [k, t(ADP_ABOUT[k]!)]), t("adp_e_category"))}${f.about === "special" ? noticeHtml(t, { level: "info", text: t("adp_special"), fix: { label: t("adp_support"), act: "adp:support" } }) : ""}
       ${this.wordsBox(L, "adpWords", "words", f.words)}${pick("adpWhere", "adp_where", "stream", f.stream, Object.keys(ADP_STREAMS).map((k) => [k, t(ADP_STREAM[k]!)]))}${ADP_STREAMS[f.stream]!.how.length > 1 ? pick("adpHow", "adp_pay", "how", f.how, ADP_STREAMS[f.stream]!.how.map((h) => [h, this.price(L, h, adFloor(f.stream, h, []))])) : ""}
-      ${this.studio.html(L)}
+      ${this.kitted(L)}
       ${f.countries.length ? `<div class="sv-chips">${f.countries.map((c) => `<button type="button" class="${L.btn.secondary}" data-act="adp:drop:${esc(c)}">${esc(t("adp_take", { name: L.country(c) }))}</button>`).join("")}</div>` : ""}${free.length ? pick("adpCountry", "adp_country", "country", "", free, t("adp_add")) : ""}
       ${f.how === "share" ? `<p class="sv-note">${esc(this.price(L, f.how, low))}</p>` : `${input("adpPrice", "adp_price", "price", f.price, adpText(low), true)}<p class="sv-note">${esc(t("adp_low", { n: this.price(L, f.how, low) }))}</p>`}
       ${f.how === "month" ? "" : `${input("adpDay", "adp_day", "day", f.day, "5.00", true)}${input("adpTotal", "adp_all", "total", f.total, "50.00", true)}`}${date("adpStart", "adp_first", "start", f.start)}${date("adpEnd", "adp_last", "end", f.end)}
@@ -205,5 +209,5 @@ export function sampleAdverts(h: AdpHost, lang: string, words: { bread: string; 
   const counts: Record<string, AdpCount> = { ad1: { seen: 4_210, clicks: Object.values(days).reduce((n, d) => n + d[0], 0), sales: null, days } };
   D.close_month(h.org, "sample", { ad1: Math.floor(adSpent(D.ads.get("ad1")!, days) / 2000) }, at - 3 * 1440);
   const p = new AdPages(D, counts, h); p.purse.ask("p0", 5_000); p.purse.answer("p0", true); for (const d of D.docs) D.paid(d.n, at - 2 * 1440);
-  p.outside = AdOut.sample({ online: h.online, plan: "max", practice: true, later: h.later, log: h.log, today: () => Math.floor(h.at() / 1440), home: h.home, ...(h.sample ? { page: () => "https://shop.lynkomni.com/sample" } : {}), paid: () => Math.max(0, p.purse.left(p.used())), index: (c) => h.countries()[c]?.index ?? 100, ...(h.products ? { products: h.products } : {}), ...(h.sample && h.products?.()[0] ? { offers: () => { const g = h.products!()[0]!, d = Math.floor(h.at() / 1440); return { o1: { name: `${g.name} −10%`, off: [10, "percent"] as const, first: d - 2, last: d + 9, goods: [g.id] } }; } } : {}), ...(h.sample ? { names: () => [adSpot("Kofare", ["Koffaré", "Gofare", "كوفاري"], 0, 0), adSpot("Nyota", ["Nyotta", "ኒዮታ"], 60_000, 40_000)], shops: () => [adSpot("Kofare", ["Koffaré", "Gofare", "كوفاري"], 0, 0), adSpot("Nyota", ["Nyotta", "ኒዮታ"], 60_000, 40_000)], area: () => ({ name: "Kofare", cc: h.home(), points: [[2_120_000, 20_880_000], [2_140_000, 21_130_000], [1_960_000, 21_160_000], [1_900_000, 20_960_000]] as LocPlace[] }) } : {}), countries: () => Object.keys(h.countries()).filter((c) => h.countries()[c]!.on) }, adpCents, words.bread, words.beds, words.why); return p;
+  p.outside = AdOut.sample({ ...(h.brand ? { brand: h.brand } : {}), online: h.online, plan: "max", practice: true, later: h.later, log: h.log, today: () => Math.floor(h.at() / 1440), home: h.home, ...(h.sample ? { page: () => "https://shop.lynkomni.com/sample" } : {}), paid: () => Math.max(0, p.purse.left(p.used())), index: (c) => h.countries()[c]?.index ?? 100, ...(h.products ? { products: h.products } : {}), ...(h.sample && h.products?.()[0] ? { offers: () => { const g = h.products!()[0]!, d = Math.floor(h.at() / 1440); return { o1: { name: `${g.name} −10%`, off: [10, "percent"] as const, first: d - 2, last: d + 9, goods: [g.id] } }; } } : {}), ...(h.sample ? { names: () => [adSpot("Kofare", ["Koffaré", "Gofare", "كوفاري"], 0, 0), adSpot("Nyota", ["Nyotta", "ኒዮታ"], 60_000, 40_000)], shops: () => [adSpot("Kofare", ["Koffaré", "Gofare", "كوفاري"], 0, 0), adSpot("Nyota", ["Nyotta", "ኒዮታ"], 60_000, 40_000)], area: () => ({ name: "Kofare", cc: h.home(), points: [[2_120_000, 20_880_000], [2_140_000, 21_130_000], [1_960_000, 21_160_000], [1_900_000, 20_960_000]] as LocPlace[] }) } : {}), countries: () => Object.keys(h.countries()).filter((c) => h.countries()[c]!.on) }, adpCents, words.bread, words.beds, words.why); return p;
 }

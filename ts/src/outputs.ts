@@ -50,11 +50,11 @@ th, td { text-align: start; padding: 4pt 6pt; border-block-end: 0.5pt solid #999
 const CRC_TABLE = ((): number[] => { const t: number[] = []; for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t.push(c >>> 0); } return t; })();
 export function crc32(b: Uint8Array): number { let c = 0xFFFFFFFF; for (const x of b) c = CRC_TABLE[(c ^ x) & 0xFF]! ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
 /** The bytes of a zip holding these files, stored as they are (Office opens stored parts like compressed ones). */
-export function zip(files: readonly [string, string][]): Uint8Array {
+export function zip(files: readonly [string, string | Uint8Array][]): Uint8Array {
   const enc = new TextEncoder(), parts: Uint8Array[] = [], central: Uint8Array[] = []; let offset = 0;
   const head = (size: number): [Uint8Array, DataView] => { const a = new Uint8Array(size); return [a, new DataView(a.buffer)]; };
   for (const [name, text] of files) {
-    const nm = enc.encode(name), data = enc.encode(text), crc = crc32(data);
+    const nm = enc.encode(name), data = typeof text === "string" ? enc.encode(text) : text, crc = crc32(data);
     const [lh, lv] = head(30);
     lv.setUint32(0, 0x04034b50, true); lv.setUint16(4, 20, true); lv.setUint16(6, 0x0800, true); lv.setUint16(8, 0, true);
     lv.setUint16(10, 0, true); lv.setUint16(12, 0x21, true); lv.setUint32(14, crc, true); lv.setUint32(18, data.length, true); lv.setUint32(22, data.length, true);
@@ -143,7 +143,11 @@ export function deliverOutput(d: OutDoc, kind: OutputKind): void {
     f.onload = () => { f.contentWindow?.focus(); f.contentWindow?.print(); setTimeout(() => f.remove(), 60000); };
     return;
   }
-  const file = outputFile(d, kind), blob = new Blob([file.data as BlobPart], { type: file.type });
+  const file = outputFile(d, kind); saveFile(file.name, new Blob([file.data as BlobPart], { type: file.type }));
+}
+/** Saves a finished file: through the host of the page where there is one, else the browser's own download. */
+export function saveFile(name: string, blob: Blob): void {
+  const file = { name };
   const plain = (): void => {
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob); a.download = file.name; document.body.appendChild(a); a.click(); a.remove();
