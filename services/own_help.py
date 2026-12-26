@@ -18,8 +18,8 @@ SAYS = {"empty": "write the text first", "plan": "opening tickets from an app co
 minute = lambda t: int(t // 60)
 # The steps that belong to the desk's people; each is one step of the engine, in the same order of arguments.
 STAFF = ("add_hours", "set_hours", "remove_hours", "add_team", "set_team", "remove_team", "set_times", "add_person", "set_person", "set_role", "remove_person", "add_kind", "set_kind", "remove_kind", "add_ready", "set_ready", "remove_ready",
-         "approve_ready", "add_article", "set_article", "remove_article", "show_article", "add_rule", "set_rule", "remove_rule", "switch_rule", "set_report", "remove_report", "use_advice", "hush", "set_own_role", "remove_own_role", "set_sign_in", "remove_sign_in", "set_strict", "ask_data", "agree", "look", "try_start", "try_step", "try_stop", "go_live", "take_back", "take", "note", "wait_for", "solve", "pass_on", "ask", "answer_ask", "tie", "untie", "answer_all", "set_time", "remove_time", "set_view", "remove_view", "ask_expert", "add_partner", "remove_partner")
-MOVES = ("remove_person", "set_person", "set_role", "set_own_role", "pass_on", "remove_kind", "go_live", "take_back")         # after these a waiting ticket may have somebody new
+         "approve_ready", "add_article", "set_article", "remove_article", "show_article", "add_rule", "set_rule", "remove_rule", "switch_rule", "set_report", "remove_report", "use_advice", "hush", "set_own_role", "remove_own_role", "set_sign_in", "remove_sign_in", "set_strict", "ask_data", "agree", "look", "try_start", "try_step", "try_stop", "go_live", "take_back", "take", "note", "wait_for", "solve", "pass_on", "ask", "answer_ask", "tie", "untie", "answer_all", "set_time", "remove_time", "set_view", "remove_view", "ask_expert", "add_partner", "remove_partner", "away", "give_word", "keep_from")
+MOVES = ("remove_person", "set_person", "set_role", "set_own_role", "pass_on", "remove_kind", "go_live", "take_back", "away", "keep_from")         # after these a waiting ticket may have somebody new
 
 
 class OwnHelpDesks:
@@ -126,6 +126,11 @@ class OwnHelpDesks:
         s._inside(business, by, now)
         d, at = s._desk(business), minute(time.time() if now is None else now); r = d.set_online(by, bool(on), at)
         if r["ok"]: d.assign(at); s._keep(business, "on_shift" if on else "off_shift", "", now)
+        return r
+    def presence(s, business, person, here, now=None):
+        """Said by the connection itself, never by a person: a helper's app went silent, or is back. Nothing moves inside the grace."""
+        d, at = s._desk(business), minute(time.time() if now is None else now); r = d.back(person) if here else d.dropped(person, at)
+        if r["ok"]: s._keep(business, "connection_back" if here else "connection_lost", "", now)
         return r
     def mine(s, business, by, now=None):
         """What this person works on: their own, the line of their teams, what other teams asked, and for a lead what to read."""
@@ -298,13 +303,13 @@ class OwnHelpDesks:
         """Waiting tickets find a person who came free, long-solved ones close, and each ticket that is nearly late is told once to a lead."""
         d, at = s.of(business), minute(now)
         if not d: return []
-        given, closed, late, cleared = d.assign(at), d.close(at), d.tick(at), d.clear(at)
+        gone = any("lost" in p for p in d.people); given, closed, late, cleared = d.assign(at), d.close(at), d.tick(at), d.clear(at); given = [*given, *d.assign(at)]        # what an absent helper left goes on in the same minute
         for x in cleared:
             for f in x["files"]: s.p.attachments.drop(f)
         for id_ in late:
             t = d.find(id_); to = [t["helper"]] if t["helper"] else []
-            s.p.c.store.append(business, "server", "AlertSent", {"kind": "own_help_late", "ref": t["ref"], "detail": {"to": to + [p["id"] for p in d.people if d.may(p["id"], "review") and p["id"] not in to]}, "by_automation": "own-help-late"})
-        if given or closed or late or cleared: s._keep(business, "minute", "", now, bool(closed or cleared))
+            s.p.c.store.append(business, "server", "AlertSent", {"kind": "own_help_late", "ref": t["ref"], "detail": {"to": to + [p["id"] for p in d.people if d.may(p["id"], "review") and p["id"] not in to and p["id"] not in t.get("notFor", ())]}, "by_automation": "own-help-late"})
+        if gone or given or closed or late or cleared: s._keep(business, "minute", "", now, bool(closed or cleared))
         return [s._number(d, x) for x in late]
     def send_reports(s, business, now):
         """The reports the business planned, once for each full week or month that had tickets: a link to each person who may read them, never the figures."""

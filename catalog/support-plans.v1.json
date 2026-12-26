@@ -79,7 +79,7 @@
   "ways": {"chat": "free", "email": "free", "help_page": "free", "kiosk": "plus", "record": "plus", "text": "pro", "call": "pro", "api": "max"},
   "ways_from_a_partner": ["text", "call"],
   "first": {"open": 540, "close": 1080, "days": [1, 2, 3, 4, 5, 6], "answer_minutes": 240, "solve_minutes": 1440},
-  "at_risk_bp": 7500, "max_open": 5, "same_helper_minutes": 4320, "reopen_minutes": 20160, "passes": 1,
+  "away": {"rule": "A helper whose connection is gone keeps their tickets for the grace, then the ones that wait for an answer go to colleagues who can solve them, at their old place in the line. A lead does the same for someone who falls ill. A helper may promise a time of their own; whoever has the ticket then keeps it. A lead keeps a ticket, such as a complaint, from people it is about, never from an owner.", "grace_minutes": 1, "word_days": 30, "word_warn_minutes": 30}, "at_risk_bp": 7500, "max_open": 5, "same_helper_minutes": 4320, "reopen_minutes": 20160, "passes": 1,
   "rules": {"when": ["opened", "late", "solved"], "then": ["team", "urgent", "ready_answer", "tell_lead"], "words_max": 10},
   "stars": [1, 5], "report_days": {"free": 7, "plus": 366, "pro": null, "max": null}, "review_one_in": 20,
   "views": {"rule": "A person finds tickets by hand on every plan, and keeps a view under a name from Plus. From Pro a lead makes one for the whole team and chooses what each row shows. A view never shows a ticket this person may not see.", "steps": ["open", "waiting", "with_helper", "for_customer", "solved"], "finds": ["step", "team", "kind", "helper", "brand", "way", "lang", "country", "urgent", "late"], "shows": ["team", "helper", "kind", "way", "lang", "brand"], "max": 30},

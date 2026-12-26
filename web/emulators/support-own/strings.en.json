@@ -493,5 +493,10 @@
  "olv_order": "Order of the parts of the page",
  "olv_like": "Take the look of another of your brands",
  "ohw_board": "Ticket board",
- "ohv_by_lang": "By language"
+ "ohv_by_lang": "By language",
+ "sud_word": "Promise an answer in one hour",
+ "sud_word_on": "You promised an answer by {time}.",
+ "oha_from": "Keep this ticket from",
+ "oha_rule": "They cannot open it or find it.",
+ "oha_give": "Give their tickets to colleagues"
 }
