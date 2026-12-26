@@ -30,7 +30,7 @@ import type { Sound } from "../../../ts/src/keytones.js";
 import { SOUNDS } from "../../../ts/src/sounds.generated.js";
 import { watchNames } from "../../../ts/src/names.js";
 
-declare const DATA: Build;
+declare const DATA: Build & { saverShort: { count: number; saved: number; percent: number; up_to: number; next_day: string; next_amount: number } };
 /** Shell parts on a button phone (41 B, decided 9 November 2026): there is no touch screen, so "find or do" is the numbered menu
  *  itself (every action is one number away), and help, language and region, sync and the account are menu items. */
 type Screen = "menu" | "sell" | "qty" | "basket" | "done" | "today" | "stock" | "agent" | "help" | "locale" | "sync" | "account";
@@ -85,7 +85,10 @@ const mfCtx = (): MfCtx => { const km = (x: number): string => new Intl.NumberFo
 const ACCT_PIN = "4719";                 // the sample account's PIN
 const DURESS_PIN = "8642";               // the sample duress PIN (owner rule 2026-11-24): the same pages, and the cloud raises the alert silently
 const SAMPLE_USER = "ama.shop";          // "*" types it: a basic phone types letters by tapping a key several times
-const acctCtx = (): BpCtx => { const d = new Date(); return { age: 18, today: [d.getFullYear(), d.getMonth() + 1, d.getDate()], age_blocked: ageBlocked(PH.ageRefusedAt), lines: [["n1", t("bp_new_sign_in")], ["n2", t("bp_low_rice")], ["n3", t("bp_day_closed")]].filter(([nid]) => !PH.read.has(nid!)) as [string, string][], recovery: "7F3K-9Q2M-X81B-4TZC", case: "LOCASE-2101-7710-0042", articles: helpArticles(DATA.i18n[S.lang]?.texts ?? DATA.i18n["en"]?.texts ?? {}).map((x): [string, string, string] => [x.id, x.q, x.short]) }; };
+/** The sample owner's LynkSaver on the basic phone: LynkPOS Pro, LynkInv Plus, LynkAcc Plus and LynkCRM Plus, from billing's prices and the plan clock. */
+const acctPlans = (): BpCtx["plans"] => { const l = DATA.saverShort, usd = (c: number): string => new Intl.NumberFormat(S.lang, { style: "currency", currency: "USD" }).format(c / 100), pct = (n: number): string => new Intl.NumberFormat(S.lang, { style: "percent" }).format(n / 100);
+  return { count: l.count, saves: l.saved > 0, saved: usd(l.saved), pct: pct(l.percent), up_to: pct(l.up_to), next: [new Intl.DateTimeFormat(S.lang, { day: "numeric", month: "long", timeZone: "UTC" }).format(new Date(`${l.next_day}T00:00:00Z`)), usd(l.next_amount)] }; };
+const acctCtx = (): BpCtx => { const d = new Date(); return { age: 18, today: [d.getFullYear(), d.getMonth() + 1, d.getDate()], age_blocked: ageBlocked(PH.ageRefusedAt), lines: [["n1", t("bp_new_sign_in")], ["n2", t("bp_low_rice")], ["n3", t("bp_day_closed")]].filter(([nid]) => !PH.read.has(nid!)) as [string, string][], recovery: "7F3K-9Q2M-X81B-4TZC", case: "LOCASE-2101-7710-0042", plans: acctPlans(), articles: helpArticles(DATA.i18n[S.lang]?.texts ?? DATA.i18n["en"]?.texts ?? {}).map((x): [string, string, string] => [x.id, x.q, x.short]) }; };
 const acctRules = {
   pinCheck: (p: string): PinCheck => { if (p === ACCT_PIN) { PH.wrong = 0; return "ok"; } if (p === DURESS_PIN) { PH.wrong = 0; return "duress"; } PH.wrong += 1; return PH.wrong >= 10 ? "locked" : ["wrong", 10 - PH.wrong]; },
   usernameCheck: (u: string): string | null => { const r = check(u); return r.ok ? null : r.reason; },

@@ -27,6 +27,15 @@ class Plans(unittest.TestCase):
         r = self.d.accept(a, who, q["id"])
         return self.d.provider_answer(a, q["id"], paid, day) if r["state"] == "sent" else r
 
+    def test_the_basic_phone_page_has_the_number_the_real_saving_and_the_next_payment(self):
+        a = self.shop("short", "US")
+        self.do(a, "buy", "lynkqueue", "pro")                    # 115.00
+        self.do(a, "buy", "lynkgate", "plus", day=D(2027, 1, 5))   # 29.00: together 144.00, 10% off, 129.60
+        r = self.d.short(a, "ana", D(2027, 1, 6))
+        self.assertEqual((r["count"], r["saved"], r["percent"], r["next_day"]), (2, 1440, 10, D(2027, 2, 1)))
+        self.assertGreater(r["next_amount"], 0)
+        self.assertEqual(self.d.look(a, "ana", D(2027, 1, 6))["price"], 12960)   # asking changes nothing
+
     def test_10_five_currencies_and_three_tax_rules(self):
         three = (("lynkqueue", "pro"), ("lynkgate", "plus"), ("lynkstat", "plus"))   # 115 + 29 + 12 = 156, 15% off = 132.60
         for land in ("US", "RW", "KE", "DE", "AE", "JP"):                     # two coins after the point, none, and a currency with no known rate

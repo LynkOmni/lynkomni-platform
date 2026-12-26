@@ -619,6 +619,21 @@ def saver_plans():
                             "cents": [int(Decimal(str(x)) * 100) for x in billing.FAMILIES[p["family"]][3]], **({} if build_sections.built(p["family"]) else {"soon": True})} for p in products if p["family"] not in ("lynkops", "lynksuite")]}
 
 
+def saver_short():
+    """The sample owner's LynkSaver for the basic phone (services/plans.py short), worked out here from billing and the plan clock."""
+    from datetime import date
+    from core.plan_clock import PlanClock
+    k = PlanClock({f: {t: int(float(c) * 100 + .5) for t, c in zip(billing.FAMILIES[f][2], billing.FAMILIES[f][3]) if t != "free"} for f in ("lynkpos", "lynkinv", "lynkacc", "lynkcrm")}, billing.PLAN_DEALS, includes=billing.INCLUDES)
+    for day, f, t in ((date(2026, 8, 3), "lynkpos", "pro"), (date(2026, 8, 20), "lynkinv", "plus"), (date(2026, 9, 12), "lynkacc", "plus"), (date(2026, 10, 1), "lynkcrm", "plus")):
+        k.buy(day, f, t)
+    now = date(2026, 11, 25)
+    k.run(now)
+    look, n = k.look(now), len(k.bills)
+    k.run(min(p["end"] for p in k.plans.values()))
+    b = k.bills[n]
+    return {"saverShort": {"count": look["count"], "saved": look["saved"], "percent": look["percent"], "up_to": k.steps[-1][1] // 100, "next_day": b["day"].isoformat(), "next_amount": b["amount"]}}
+
+
 def site():
     """The website (build section 5, catalog/site.v1.json): every product with its page, Lynk name, menu group, plans and prices in
     whole US cents (services/billing.py FAMILIES), its picture in both themes, and its availability gate; the pages built so far."""
@@ -764,6 +779,7 @@ def main(emulator):
         **(map_page() if emulator == "map-app" else {}),
         **({"deliveryShareBps": billing.SERVICE_FEES["delivery_share_bps"], "slugs": item_slugs()} if emulator == "shop-page" else {}),
         **({"automations": automations(3), "taxBp": tax_rates(), "autoSystem": auto_system()} if emulator == "owner-web" else {}),
+        **(saver_short() if emulator == "button-phone" else {}),
         **(saver_plans() if emulator in ("owner-web", "merchant-phone") else {}),
         **({"planLimits": plan_limits(), "consentLinks": consent_links()} if emulator in ("owner-web", "merchant-phone") else {}),
         **({"assistLimits": assist_limits(), "taxBp": tax_rates()} if emulator == "merchant-phone" else {}),

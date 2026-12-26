@@ -176,3 +176,18 @@ class PlanDesk:
         lines = [{"plan": p, "tier": t, "every": e, "normal": (n + 6) // 12, "pay": a // 12} for (p, (t, e)), n, a in zip(held.items(), r["prices"], r["lines"])]
         tax = s._taxed(account, r["pay"] // 12)
         return {"count": r["count"], "step_bps": saver.step_of(k.steps, r["count"]), "least_bps": k.least, "lines": lines, "normal": (r["normal"] + 6) // 12, "pay": r["pay"] // 12, "tax": tax["tax"], "total": tax["total"]}
+
+    def short(s, account, person, day):
+        """The basic phone's one page (SAVER 10.6): the number, the real saving and the next payment. Figures only; the page has the words."""
+        import copy
+        from datetime import timedelta
+        s._check(account, person)
+        k = copy.deepcopy(s.clock(account, day))
+        look, n = k.look(day), len(k.bills)
+        ends = [p["end"] for p in k.plans.values() if p["on"]]
+        bills = k.run(min(ends)) if ends else []
+        bills = [b for b in k.bills[n:] if b["amount"]] or bills
+        first = bills[0]["day"] if bills else None
+        amount = sum(b["amount"] for b in bills if b["day"] == first)
+        return {"count": look["count"], "saved": look["saved"], "percent": look["percent"], "next_day": first,
+                "next_amount": s._taxed(account, amount)["total"] if bills else 0, "currency": s.billing.bill_currency(account)}
