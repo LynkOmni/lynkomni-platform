@@ -184,7 +184,7 @@ export function wireDevice(mode: DeviceMode, o: { t: (k: string) => string; icon
       if (mode.touch()) return false;
       if (!e.isTrusted) return false;                              // a key the screen sent itself (padPress inside an open list)
       if (e.defaultPrevented) return true;                         // the focused control used it already (an open drop-down list)
-      if ((e.target as HTMLElement | null)?.closest?.(".panel, aside")) return false;     // the emulator's own panel keeps its keys
+      const at = e.target as HTMLElement | null; if (at?.closest?.(".panel, aside") && !o.screen()?.contains(at)) return false;     // the emulator's own panel keeps its keys; an ad on the screen (an aside too) is part of the screen
       const w = keyMeaning(e.key);
       if (!w) return false;
       e.preventDefault(); press(w); return true;
