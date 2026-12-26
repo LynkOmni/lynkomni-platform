@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-4vz0RojvYVKIm8V9r3TPv653kL+mLEBxcLN6FYtChsY='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-auCbqw/1TuVoDKq7/LLcnBTRSQkeM7+zq7QjtTRgb0M='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkPOS on LynkTab</title>
 <meta name="description" content="Interactive emulator of the LynkPOS counter till: a tablet on a stand with a customer-facing display, printer, scanner, cash drawer and card tap area. Real sale rules, sandbox partners.">
@@ -12930,12 +12930,13 @@ function printReceipt() {
     window.setTimeout(() => { $("#printerStatus").textContent = ""; }, 1500);
 }
 let SCANS = 0;
+const CODES = CATALOG.filter((x) => !x.choices).map((x) => x.barcode);
 function scan() {
     if (S.view !== "main" || S.tab !== "sell") {
         S.tab = "sell";
         S.view = "main";
     }
-    const p = CART.scan(SCANS++ % 3 === 1 ? TC_LABEL : CATALOG[randomBelow(CATALOG.length)].barcode);
+    const p = CART.scan(SCANS++ % 3 === 1 ? TC_LABEL : CODES[randomBelow(CODES.length)]);
     S.cdisplay = "basket";
     if (!p) {
         toast(PART.refused());

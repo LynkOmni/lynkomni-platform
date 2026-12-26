@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-tqVfDnwQGn8fiOQobXVHpSuiGKDuHWELxRtv8PrJJPQ=' 'sha256-k6VfssB2m6UovaZAelBL8ugZUzojzB1cglPIj1MJUnQ='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-76pmDNdgL3zecsveWicM4IXIbb+5J92sH3NJcbbg/Ww=' 'sha256-fTGeOto44A7scRIUiICYG+Lp7FIRhxKfHe54UIu4TEU='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Business App on LynkMobile</title>
 <meta name="description" content="Interactive emulator of the LynkOmni Business app on a phone or tablet: getting in, selling with every payment method, stock, chats, every Business section and setting, agent point, restaurant and invoice-only businesses, online and offline on sandbox providers.">
@@ -613,6 +613,7 @@ html { font-size: 100%; }
 .slf-code { flex: 1 1 200px; display: grid; gap: 4px; font: 600 14px var(--font-body); } .slf-code input { inline-size: 100%; min-block-size: 48px; box-sizing: border-box; }
 .slf-eye { flex: 1 0 100%; inline-size: 100%; max-block-size: 220px; border-radius: var(--radius-card); background: var(--bg-subtle); object-fit: cover; }
 .slf-row { padding-block: 12px; border-block-end: 1px solid var(--border-subtle); } .slf-row p { margin: 4px 0; overflow-wrap: anywhere; }
+.slf-scan > [data-act="sf:cam"] { flex: 1 0 100%; } .slf .slf-code input { padding: 8px 12px; border: 1px solid var(--border-strong); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); font: 500 16px var(--font-body); }
 
 /* A business's own news and offers on its big screens (ts/src/screenshow.ts): the band under the numbers, and the owner's list. */
 .ss-band { flex: none; display: flex; align-items: center; gap: 10px; min-inline-size: 0; padding: 7px 12px; border-radius: var(--radius-card); border: 1px solid var(--border-subtle); background: var(--brand-subtle); color: var(--text-primary); font-size: 15px; line-height: 1.3; }
@@ -15908,7 +15909,7 @@ class LiveTill {
                 return tlNo("tl_why_item");
             return r.grams === undefined ? this.add(id, it.sku, 1000, { price: r.price }) : this.add(id, it.sku, r.grams);
         }
-        return this.add(id, c, qty);
+        return this.add(id, /^\d+$/.test(c) ? c : code, qty);
     }
     less(id, line, qty, by) {
         const s = this.at(id), l = s?.lines.find((x) => x.id === line);
@@ -16515,9 +16516,10 @@ class LiveSelf {
             return true;
         this.drawn ??= this.draw();
         const told = this.told(), why = tlLook(s, { draw: this.drawn, new_shopper: this.new_shopper, age: false, ...(told === null || this.bag === null ? {} : { grams: { told, weighed: this.bag } }) });
-        if (why)
-            this.call(why);
-        return !why;
+        if (!why || (why === "drawn" && this.helps.some((h) => h.sale === s.id && h.state === "ok")))
+            return true;
+        this.call(why);
+        return false;
     }
     answer(id, yes, by) {
         const h = this.helps.find((x) => x.id === id), p = this.till.person(by);
@@ -103555,7 +103557,10 @@ class TillView {
     wheres() { return [["", this.t("of_filter_all")], ...this.areas().map((a) => [`a:${a}`, `${this.t("gv_col_area")}: ${a}`]), ...this.O.places.map((p) => [`s:${p.id}`, p.name])]; }
     whereIs(p) { return [p.shop ? this.O.places.find((x) => x.id === p.shop)?.name ?? p.shop : p.area ? `${this.t("gv_col_area")}: ${p.area}` : this.t("of_filter_all"), p.customers ?? ""].filter(Boolean).join(" · "); }
     placesPart() {
-        const O = this.O, G = [...new Set(O.shop.prices.map((p) => p.customers).filter((x) => !!x))], g = G.includes(this.f["agroup"] ?? "") ? this.f["agroup"] : G[0] ?? "";
+        const O = this.O, G = [...new Set(O.shop.prices.map((p) => p.customers).filter((x) => !!x))], first = O.shop.prices.find((p) => p.shop || p.area)?.sku;
+        if (first)
+            this.f["asku"] ??= first;
+        const g = G.includes(this.f["agroup"] ?? "") ? this.f["agroup"] : G[0] ?? "";
         const list = O.places.length && O.shop.items.length ? `<h3>${tillEsc(this.t("tl_across"))}</h3><div class="acl-form">${this.select("asku", "of_item", this.items())}${G.length > 1 ? this.select("agroup", "tl_group", G.map((x) => [x, x])) : ""}</div>${this.table(["of_dept_shop", "gv_col_area", "of_price", ...(g ? ["tl_group"] : [])], O.across(this.f["asku"] ?? "", g).map((x) => [tillEsc(x.place.name), tillEsc(x.place.area || "–"), x.price === null ? "–" : this.m(x.price), ...(g ? [`${tillEsc(g)}: ${x.group === null ? "–" : this.m(x.group)}`] : [])]), [2])}` : "";
         return this.part("gvp_retail", `<div class="acl-form">${this.field("sname", "crl_f_name", `${this.t("of_dept_shop")} 2`)}${this.field("sarea", "gv_col_area", "A")}</div>${this.acts(this.btn("place", "acl_save", "primary"))}${list}`, "tl_shops_rule");
     }
@@ -103566,7 +103571,7 @@ class TillView {
         F["lh"] ??= L?.value ?? "weight";
         const seen = (F["ltry"] ?? "").trim() ? O.read(asciiDigits(F["ltry"])) : null;
         const say = !L || !(F["ltry"] ?? "").trim() ? "" : seen ? `<p><strong>${tillEsc(seen.name)}</strong>${seen.grams === null ? "" : ` · ${tillEsc(new Intl.NumberFormat(this.c.lang?.() ?? undefined, { style: "unit", unit: "gram" }).format(seen.grams))}`}${seen.price === null ? "" : ` · ${this.m(seen.price)}`}</p>` : noticeHtml(this.t, { level: "error", text: this.t("tl_why_unread"), how: this.t("acl_fix_and_save") });
-        return this.part("tl_scale", `<div class="acl-form">${this.field("lp", "tl_l_start", "21", "numeric")}${this.field("li", "tl_l_digits", "5", "numeric")}${this.select("lh", "tl_l_holds", [["weight", this.t("cs_col_weight")], ["price", this.t("of_price")]])}</div>${this.acts(this.btn("label", "acl_save", "primary"))}${L ? `<div class="acl-form">${this.field("ltry", "tl_l_try", "2102345006391", "numeric")}</div>${this.acts(this.btn("tryit", "tl_l_try"))}${say}` : ""}`, "tl_scale_rule");
+        return this.part("tl_scale", `<div class="acl-form">${this.field("lp", "tl_l_start", "21", "numeric")}${this.field("li", "tl_l_digits", "5", "numeric")}${this.select("lh", "tl_l_holds", [["weight", this.t("cs_col_weight")], ["price", this.t("of_price")]])}</div>${this.acts(this.btn("label", "acl_save", "primary"))}${L ? `<div class="acl-form">${this.field("ltry", "tl_l_try", "2102345006391", "numeric")}</div>${this.acts(this.btn("tryit", "fw_try"))}${say}` : ""}`, "tl_scale_rule");
     }
     kind = (k) => this.t(k === "amount" ? "tl_f_off" : `tl_kind_${k}`);
     says(o) { const names = (L) => (L?.length ? L.map((s) => this.item(s)).join(", ") : o.groups?.join(", ") ?? this.t("of_filter_all")), p = (n = 0) => this.c.money(n, this.c.currency()), x = names(o.skus); return o.kind === "n_for" ? this.t("tl_says_n_for", { n: o.n, x, price: p(o.price) }) : o.kind === "n_pay" ? this.t("tl_says_n_pay", { n: o.n, pay: o.pay, x }) : o.kind === "percent" ? this.t("tl_says_percent", { p: this.pct(o.bp), x }) : o.kind === "amount" ? this.t("tl_says_amount", { price: p(o.off), x }) : o.kind === "together" ? this.t("tl_says_together", { x, y: names(o.with), price: p(o.price) }) : this.t("tl_says_spend", { least: p(o.least), price: o.bp ? this.pct(o.bp) : p(o.off) }); }
@@ -103631,8 +103636,6 @@ class TillView {
         O.price("OIL", Math.round(5.6 * u * k), now, "u-owner", { customers: w("tl_eg_group") });
         O.item({ sku: "APPLES", name: w("tl_s_apples"), price: Math.round(3.99 * u * k), group: "A", scale: "2345" }, "u-owner");
         O.label({ prefix: "21", item: 5, value: "weight" }, "u-owner");
-        this.f["ltry"] = "2102345006391";
-        this.f["asku"] = "OIL";
         O.heard["T1"] = now - 60;
         O.heard["T2"] = now - 5400;
     }
