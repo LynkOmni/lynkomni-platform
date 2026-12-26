@@ -72,7 +72,7 @@
   "qc_far_too_deep_s": "Trang rất xa điểm bắt đầu",
   "qc_few_words_f": "Trả lời đầy đủ câu hỏi của khách, hoặc gộp với trang khác",
   "qc_few_words_s": "Trang có rất ít chữ",
-  "qc_file_kind_guess_f": "Cấm đoán loại tệp",
+  "qc_file_kind_guess_f": "Không cho trình duyệt đoán loại tệp",
   "qc_file_kind_guess_s": "Trình duyệt có thể đoán loại tệp",
   "qc_filler_words_f": "Viết nội dung thật",
   "qc_filler_words_s": "Trang vẫn còn văn bản mẫu",
