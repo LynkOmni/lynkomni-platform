@@ -622,6 +622,33 @@ class WhenLocationIsOff(unittest.TestCase):
             b.close()
         self.assertEqual(errs, [])
 
+    def test_the_whole_cost_of_a_trip_and_each_share(self):
+        """MAP 47: fuel and the tolls and parking the person types, shared by four; each share is a quarter, rounded up to the cent."""
+        with sync_playwright() as p:
+            b = p.chromium.launch()
+            pg = b.new_page(viewport={"width": 1300, "height": 1050})
+            pg.goto("file://" + PAGE)
+            pg.wait_for_timeout(2000)
+            pg.evaluate("document.querySelector(`#stateButtons [data-state='route']`).click()")
+            pg.wait_for_timeout(900)
+            pg.evaluate("document.querySelector(`[data-act='map:mode:car']`).click()")
+            pg.wait_for_timeout(500)
+            pg.evaluate("document.querySelector('#mpVehicle').open=true")
+            for box, text in (("veh-price", "180"), ("veh-other", "250.50"), ("veh-people", "4")):
+                pg.fill("#mp-" + box, text)
+            pg.evaluate("document.querySelector(`[data-act='map:vehicle']`).click()")
+            pg.wait_for_timeout(500)
+            said = pg.inner_text("#mpVehicle")
+
+            def cents(before):
+                return round(float(re.search(before + r" about KES\s*([\d,.]*\d)", said).group(1).replace(",", "")) * 100)
+
+            whole = cents("All together:")
+            self.assertEqual(whole, cents(r"Fuel for this trip: [^,]*,") + 25050)
+            self.assertEqual(cents("For each person:"), -(-whole // 4))
+            self.assertNotIn("Tolls are not known", said)
+            b.close()
+
     def test_a_tracker_that_will_soon_fall_silent(self):
         """MAP 57: 6 percent a day from 24 percent leaves 19 above the last message: about 3 days."""
         with sync_playwright() as p:
