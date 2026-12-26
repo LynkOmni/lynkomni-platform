@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "09a4e4d7be69d9417ad44bf46a6f2212212cf6a8e8a547ea70d5b2819b2172b0",
+ "source_sha256": "7772d999192b1fb955009b1459fa7089af8bc18ac6695f87d9335e8d62317ee1",
  "texts": {
   "ck_a_add_money_or_other_way": "הוסיפו כסף או בחרו אמצעי תשלום אחר.",
   "ck_a_ask_bank_or_other_way": "שאלו את הבנק או הספק שלכם, או בחרו אמצעי תשלום אחר.",
@@ -53,6 +53,9 @@
   "ck_c_start": "התחלת המינוי",
   "ck_c_stop": "הפסקת המינוי",
   "ck_c_stopped": "המינוי שלכם הופסק. לא ייגבו עוד תשלומים.",
+  "ck_c_sv_code": "LynkSaver מוריד יותר מהקוד הזה. לכן הקוד לא נוצל.",
+  "ck_c_sv_next": "דברים להוספה עד המדרגה הבאה: {n}. היא מורידה עד {pct}.",
+  "ck_c_sv_on": "LynkSaver {n}: החיסכון שלך: {amount} ({pct})",
   "ck_c_tax": "מס",
   "ck_c_tax_in": "המס כלול במחירים",
   "ck_c_told": "אנחנו מודיעים לכם לפני כל תשלום. אפשר להפסיק בכל עת.",

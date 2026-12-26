@@ -160,5 +160,8 @@
  "ckd_e_host_how": "Write one of your own, such as pay.yourshop.example.",
  "ckd_higher": "This comes with a higher plan.",
  "ck_c_way": "How you receive it",
- "ck_c_pickup": "Pickup"
+ "ck_c_pickup": "Pickup",
+ "ck_c_sv_on": "LynkSaver {n}: you save {amount} ({pct})",
+ "ck_c_sv_next": "Things to add for the next step: {n}. It takes up to {pct} off.",
+ "ck_c_sv_code": "LynkSaver takes off more than this code. So the code is not used."
 }

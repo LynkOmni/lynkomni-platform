@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "09a4e4d7be69d9417ad44bf46a6f2212212cf6a8e8a547ea70d5b2819b2172b0",
+ "source_sha256": "7772d999192b1fb955009b1459fa7089af8bc18ac6695f87d9335e8d62317ee1",
  "texts": {
   "ck_a_add_money_or_other_way": "Ƙara kuɗi ko zaɓi wata hanyar biya.",
   "ck_a_ask_bank_or_other_way": "Tambayi bankinka ko mai ba da sabis, ko zaɓi wata hanyar biya.",
@@ -53,6 +53,9 @@
   "ck_c_start": "Fara rajistar biya",
   "ck_c_stop": "Dakatar da rajistar biya",
   "ck_c_stopped": "Rajistar biyanka ta tsaya. Ba za a ƙara karɓar wani biya ba.",
+  "ck_c_sv_code": "LynkSaver yana ragewa fiye da wannan lambar. Don haka ba a yi amfani da lambar ba.",
+  "ck_c_sv_next": "Abubuwan da za a ƙara don mataki na gaba: {n}. Yana rage har {pct}.",
+  "ck_c_sv_on": "LynkSaver {n}: kana ajiye {amount} ({pct})",
   "ck_c_tax": "Haraji",
   "ck_c_tax_in": "Haraji yana cikin farashin",
   "ck_c_told": "Muna gaya maka kafin kowane biya. Za ka iya tsayawa a kowane lokaci.",

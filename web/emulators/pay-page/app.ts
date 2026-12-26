@@ -16,6 +16,7 @@ import { CK_DAY, ckDownloadState, ckEqualShares, ckFixOpen, ckParseAmount, ckRec
 import type { CkKind } from "../../../ts/src/checkout.js";
 import { ckAmountOf, ckDownloadHtml, ckFixHtml, ckLinkHtml, ckProblem } from "../../../ts/src/checkoutview.js";
 import type { CkLinkView, CkLook } from "../../../ts/src/checkoutview.js";
+import { svPercent, svPrice } from "../../../ts/src/saver.js";
 import { caCode, caCodeProblem, caOffers, caPlanOk, caQuote, caQuoteOpen, caSavedUse, caSplit, caSummary, caWays } from "../../../ts/src/cart.js";
 import type { CaPromo, CaSummary } from "../../../ts/src/cart.js";
 import { caBasketHtml, caKeepHtml, caPlanHtml, caYouHtml } from "../../../ts/src/cartview.js";
@@ -31,7 +32,7 @@ import { watchNames } from "../../../ts/src/names.js";
 import { DeviceKeyboard } from "../../../ts/src/keyboard.js";
 
 declare const DATA: Build & { taxBp: Record<string, number> };
-const SAMPLES = ["pay_link", "part_paid", "basket", "basket_code", "basket_refused", "basket_cards", "basket_total_first", "basket_you", "plan", "plan_waiting", "plan_on", "plan_stopped", "collect", "donation", "digital", "paid", "ended", "stopped", "fix", "fix_no_retry", "fix_ended", "download", "download_used", "pay_review", "pay_waiting", "pay_done", "pay_failed"] as const;
+const SAMPLES = ["pay_link", "part_paid", "basket", "basket_code", "basket_refused", "basket_cards", "basket_total_first", "basket_you", "basket_saver", "basket_saver_code", "plan", "plan_waiting", "plan_on", "plan_stopped", "collect", "donation", "digital", "paid", "ended", "stopped", "fix", "fix_no_retry", "fix_ended", "download", "download_used", "pay_review", "pay_waiting", "pay_done", "pay_failed"] as const;
 type Sample = (typeof SAMPLES)[number];
 const S: PanelState & { sample: Sample; ticks: number } = { online: true, fail: false, type: "shop", tier: "free", country: "", realUser: false, practice: false, dark: false, lang: "en", sample: "pay_link", ticks: 0 };
 /** One sample link, as the cloud would hold it; the page only ever shows what open() gives (never who made it or who paid). */
@@ -63,7 +64,10 @@ const B = { added: [] as string[], code: "", typed: "", refused: "", tries: 0, c
   saved: { most_paid: 0, last_used: 0 }, used: [] as string[], agreed: false, tried: false, way: "delivery", layout: "a" as "a" | "b", tip: 0, tipTyped: "", tipBad: false, paid: false, plan: "offer" as "offer" | "waiting" | "on" | "stopped" };
 const code10: CaPromo = { off_bp: 1000 };
 const basketLines = () => [...ITEMS.map((i) => ({ ref: i.name, name: i.name, price: unit(i.price), qty: i.qty })), ...OFFERED.filter((o) => B.added.includes(o.ref)).map((o) => ({ ref: o.ref, name: o.name, price: unit(o.price), qty: 1000 }))];
-const basketSum = (): CaSummary => caSummary(basketLines().map((l) => ({ price: l.price, qty: l.qty, tax_bp: DATA.taxBp[C.pack().code] ?? 0 })), true, B.code ? code10 : null, B.way === "pickup" ? 0 : unit(2), B.tip)!;
+/** The sample shop's own LynkSaver steps; in real life the cloud works the price out (services/saver_tool.py) and this page only shows it. */
+const SAVER_STEPS = [[3, 1500], [4, 2000]] as const;
+const basketSaver = () => { if (!S.sample.startsWith("basket_saver")) return null; const goods = basketLines().map((l) => ({ id: l.ref, price: Math.round((l.price * l.qty) / 1000) })); return { goods, p: svPrice(goods, SAVER_STEPS) }; };
+const basketSum = (): CaSummary => caSummary(basketLines().map((l) => ({ price: l.price, qty: l.qty, tax_bp: DATA.taxBp[C.pack().code] ?? 0 })), true, B.code ? code10 : null, B.way === "pickup" ? 0 : unit(2), B.tip, ((x) => (x && x.p.count >= SAVER_STEPS[0][0] ? x.goods.map((g, i) => g.price - x.p.lines[i]!) : null))(basketSaver()))!;
 const basketSplit = (): { parts: { id: string; amount: number }[]; rest: number } => caSplit(basketSum().total, B.cards.map((id) => ({ id, held: unit(8) })))!;
 const otherMoney = (): string => sampleOther(C.pack().currency);
 const digits = (cur: string): number => new Intl.NumberFormat("en", { style: "currency", currency: cur }).resolvedOptions().maximumFractionDigits ?? 2;
@@ -75,10 +79,11 @@ const inBasket = (): boolean => S.sample.startsWith("basket");
 function basketBody(): string {
   const s = basketSum(), sp = basketSplit(), now = Math.floor(Date.now() / 1000), names = basketLines(); if (!B.quote || B.quote.until <= now) B.quote = freshQuote(sp.rest || 1);
   const offers = caOffers(OFFERED.map((o) => o.ref), names.map((l) => l.ref === "p_rice" ? "rice" : l.ref), "basket");
+  const sv = basketSaver();
   return `${B.ended ? noticeHtml(t, { level: "warning", text: t("ck_c_rate_ended"), how: t("ck_c_rate_how") }) : ""}${caBasketHtml({ shop: t("sample_shop"), sum: s, rest: sp.rest, items: names.map((l, i) => ({ ref: l.ref, name: t(l.name), qty: new Intl.NumberFormat(W.htmlLang(), { maximumFractionDigits: 3 }).format(l.qty / 1000), amount: s.lines[i]!.goods, added: B.added.includes(l.ref) })),
     offers: offers.map((r) => { const o = OFFERED.find((x) => x.ref === r)!; return { ref: r, name: t(o.name), amount: unit(o.price) }; }), cards: sp.parts.map((p) => ({ id: p.id, last: p.id.slice(-4), amount: p.amount })),
     code: { typed: B.typed, on: B.code || null, refused: B.refused || null }, card: { typed: B.cardTyped, refused: B.cardBad }, own: B.quote && ready() ? { currency: otherMoney(), amount: C.money(B.quote.amount, otherMoney()), source: t("ad_sample"), time: C.clock(B.quote.until * 1000), on: B.own } : null,
-    online: S.online, colour: SHOP_COLOUR, dark: S.dark, hint: "SAVE10", layout: B.layout, ways: [{ id: "pickup", fee: 0 }, { id: "delivery", fee: unit(2) }], way: B.way, tip: { typed: B.tipTyped, bad: B.tipBad, hint: hintFor("amount", t, W.htmlLang()) } }, look())}`;
+    saver: sv ? { count: sv.p.count, saved: sv.p.saved, percent: svPercent(sv.p), next: sv.p.next } : null, lang: W.htmlLang(), online: S.online, colour: SHOP_COLOUR, dark: S.dark, hint: "SAVE10", layout: B.layout, ways: [{ id: "pickup", fee: 0 }, { id: "delivery", fee: unit(2) }], way: B.way, tip: { typed: B.tipTyped, bad: B.tipBad, hint: hintFor("amount", t, W.htmlLang()) } }, look())}`;
 }
 function planBody(): string {
   const first = Date.now() + 14 * CK_DAY * 1000; return caPlanHtml({ shop: t("sample_shop"), what: t("pn_sample", { what: t("pp_box") }), amount: unit(15), most: unit(18), every: "month", trial: 14, first: C.date(first), agreed: B.agreed, tried: B.tried, state: B.plan, online: S.online, colour: SHOP_COLOUR, dark: S.dark,
@@ -111,6 +116,7 @@ Object.assign(B, { added: [], code: "", typed: "", refused: "", tries: 0, cards:
   if (sample.startsWith("basket")) L.kind = "basket";
   if (sample === "basket_total_first") { B.layout = "b"; B.tip = unit(1); B.way = "pickup"; }
   if (sample === "basket_code") { B.code = "SAVE10"; B.added = ["bread"]; }
+  if (sample === "basket_saver_code") { B.code = "SAVE10"; B.added = ["bread"]; }
   if (sample === "basket_refused") { B.typed = "OLD10"; B.refused = "ended"; B.cardTyped = "0000"; B.cardBad = true; }
   if (sample === "basket_cards") B.cards = [CARD];
   if (sample === "basket_you") { B.asked = true; L.view = "you"; }

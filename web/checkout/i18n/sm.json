@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "09a4e4d7be69d9417ad44bf46a6f2212212cf6a8e8a547ea70d5b2819b2172b0",
+ "source_sha256": "7772d999192b1fb955009b1459fa7089af8bc18ac6695f87d9335e8d62317ee1",
  "texts": {
   "ck_a_add_money_or_other_way": "Faʻaopoopo se tupe pe filifili se isi auala e totogi ai.",
   "ck_a_ask_bank_or_other_way": "Fesili i lau faletupe poʻo le kamupani, pe filifili se isi auala e totogi ai.",
@@ -53,6 +53,9 @@
   "ck_c_start": "Amata le totogi faʻaauau",
   "ck_c_stop": "Taofi le totogi faʻaauau",
   "ck_c_stopped": "Ua taofi lau totogi faʻaauau. E leai se isi totogi o le a ave.",
+  "ck_c_sv_code": "E sili atu le faʻaitiitia a LynkSaver nai lo lenei code. O lea e lē faʻaaogaina ai le code.",
+  "ck_c_sv_next": "Mea e faʻaopoopo mo le isi laʻasaga: {n}. E faʻaitiitia e oʻo i le {pct}.",
+  "ck_c_sv_on": "LynkSaver {n}: o loʻo e faʻasaosao le {amount} ({pct})",
   "ck_c_tax": "Lafoga",
   "ck_c_tax_in": "O loʻo aofia le lafoga i tau",
   "ck_c_told": "Matou te taʻu atu ia te oe aʻo lumanaʻi totogi taʻitasi. E mafai ona e taofi i soʻo se taimi.",

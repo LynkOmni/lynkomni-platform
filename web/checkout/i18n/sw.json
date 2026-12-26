@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "09a4e4d7be69d9417ad44bf46a6f2212212cf6a8e8a547ea70d5b2819b2172b0",
+ "source_sha256": "7772d999192b1fb955009b1459fa7089af8bc18ac6695f87d9335e8d62317ee1",
  "texts": {
   "ck_a_add_money_or_other_way": "Ongeza pesa au chagua njia nyingine ya kulipa.",
   "ck_a_ask_bank_or_other_way": "Uliza benki yako au mtoa huduma, au chagua njia nyingine ya kulipa.",
@@ -53,6 +53,9 @@
   "ck_c_start": "Anza usajili",
   "ck_c_stop": "Simamisha usajili",
   "ck_c_stopped": "Usajili wako umesimama. Hakuna malipo mengine yatakayochukuliwa.",
+  "ck_c_sv_code": "LynkSaver inapunguza zaidi ya msimbo huu. Kwa hiyo msimbo hautumiki.",
+  "ck_c_sv_next": "Vitu vya kuongeza kufikia ngazi inayofuata: {n}. Inapunguza hadi {pct}.",
+  "ck_c_sv_on": "LynkSaver {n}: unaokoa {amount} ({pct})",
   "ck_c_tax": "Kodi",
   "ck_c_tax_in": "Kodi imejumuishwa kwenye bei",
   "ck_c_told": "Tunakuambia kabla ya kila malipo. Unaweza kusimamisha wakati wowote.",

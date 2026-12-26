@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "09a4e4d7be69d9417ad44bf46a6f2212212cf6a8e8a547ea70d5b2819b2172b0",
+ "source_sha256": "7772d999192b1fb955009b1459fa7089af8bc18ac6695f87d9335e8d62317ee1",
  "texts": {
   "ck_a_add_money_or_other_way": "잔액을 채우거나 다른 결제 수단을 선택하세요.",
   "ck_a_ask_bank_or_other_way": "은행이나 결제 사업자에게 문의하거나 다른 결제 수단을 선택하세요.",
@@ -53,6 +53,9 @@
   "ck_c_start": "구독 시작",
   "ck_c_stop": "구독 중단",
   "ck_c_stopped": "구독이 중단되었습니다. 더 이상 결제되지 않습니다.",
+  "ck_c_sv_code": "LynkSaver가 이 코드보다 더 많이 할인하므로 코드는 쓰이지 않습니다.",
+  "ck_c_sv_next": "다음 단계까지 더 넣을 물건: {n}. 최대 {pct} 할인됩니다.",
+  "ck_c_sv_on": "LynkSaver {n}: {amount} ({pct}) 절약 중",
   "ck_c_tax": "세무",
   "ck_c_tax_in": "가격에 세금이 포함되어 있습니다",
   "ck_c_told": "결제할 때마다 미리 알려 드립니다. 언제든지 중단할 수 있습니다.",

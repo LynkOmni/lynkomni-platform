@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "09a4e4d7be69d9417ad44bf46a6f2212212cf6a8e8a547ea70d5b2819b2172b0",
+ "source_sha256": "7772d999192b1fb955009b1459fa7089af8bc18ac6695f87d9335e8d62317ee1",
  "texts": {
   "ck_a_add_money_or_other_way": "Nạp thêm tiền hoặc chọn cách trả khác.",
   "ck_a_ask_bank_or_other_way": "Hỏi ngân hàng hoặc nhà cung cấp của bạn, hoặc chọn cách trả khác.",
@@ -53,6 +53,9 @@
   "ck_c_start": "Bắt đầu gói đăng ký",
   "ck_c_stop": "Dừng gói đăng ký",
   "ck_c_stopped": "Gói đăng ký của bạn đã dừng. Sẽ không thu thêm khoản nào.",
+  "ck_c_sv_code": "LynkSaver giảm nhiều hơn mã này. Vì vậy mã không được dùng.",
+  "ck_c_sv_next": "Số món cần thêm để lên bậc tiếp theo: {n}. Bậc đó giảm đến {pct}.",
+  "ck_c_sv_on": "LynkSaver {n}: bạn tiết kiệm {amount} ({pct})",
   "ck_c_tax": "Thuế",
   "ck_c_tax_in": "Giá đã gồm thuế",
   "ck_c_told": "Chúng tôi báo cho bạn trước mỗi lần thanh toán. Bạn có thể dừng bất cứ lúc nào.",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "09a4e4d7be69d9417ad44bf46a6f2212212cf6a8e8a547ea70d5b2819b2172b0",
+ "source_sha256": "7772d999192b1fb955009b1459fa7089af8bc18ac6695f87d9335e8d62317ee1",
  "texts": {
   "ck_a_add_money_or_other_way": "Sett inn penger, eller velg en annen betalingsmåte.",
   "ck_a_ask_bank_or_other_way": "Spør banken eller leverandøren din, eller velg en annen betalingsmåte.",
@@ -53,6 +53,9 @@
   "ck_c_start": "Start abonnementet",
   "ck_c_stop": "Stopp abonnementet",
   "ck_c_stopped": "Abonnementet ditt er stoppet. Ingen flere betalinger blir trukket.",
+  "ck_c_sv_code": "LynkSaver trekker fra mer enn denne koden. Derfor brukes den ikke.",
+  "ck_c_sv_next": "Ting å legge til for neste trinn: {n}. Det gir opptil {pct} rabatt.",
+  "ck_c_sv_on": "LynkSaver {n}: du sparer {amount} ({pct})",
   "ck_c_tax": "Skatt",
   "ck_c_tax_in": "Avgift er med i prisene",
   "ck_c_told": "Vi sier fra før hver betaling. Du kan stoppe når som helst.",

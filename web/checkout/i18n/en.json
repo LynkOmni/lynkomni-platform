@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "09a4e4d7be69d9417ad44bf46a6f2212212cf6a8e8a547ea70d5b2819b2172b0",
+ "source_sha256": "7772d999192b1fb955009b1459fa7089af8bc18ac6695f87d9335e8d62317ee1",
  "texts": {
   "ck_a_add_money_or_other_way": "Add money, or choose another way to pay.",
   "ck_a_ask_bank_or_other_way": "Ask your bank or provider, or choose another way to pay.",
@@ -53,6 +53,9 @@
   "ck_c_start": "Start the subscription",
   "ck_c_stop": "Stop the subscription",
   "ck_c_stopped": "Your subscription has stopped. No more payments will be taken.",
+  "ck_c_sv_code": "LynkSaver takes off more than this code. So the code is not used.",
+  "ck_c_sv_next": "Things to add for the next step: {n}. It takes up to {pct} off.",
+  "ck_c_sv_on": "LynkSaver {n}: you save {amount} ({pct})",
   "ck_c_tax": "Tax",
   "ck_c_tax_in": "Tax inside the prices",
   "ck_c_told": "We tell you before each payment. You can stop at any time.",

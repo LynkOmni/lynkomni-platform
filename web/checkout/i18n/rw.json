@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "09a4e4d7be69d9417ad44bf46a6f2212212cf6a8e8a547ea70d5b2819b2172b0",
+ "source_sha256": "7772d999192b1fb955009b1459fa7089af8bc18ac6695f87d9335e8d62317ee1",
  "texts": {
   "ck_a_add_money_or_other_way": "Ongeraho amafaranga cyangwa uhitemo ubundi buryo bwo kwishyura.",
   "ck_a_ask_bank_or_other_way": "Baza banki yawe cyangwa utanga serivisi, cyangwa uhitemo ubundi buryo bwo kwishyura.",
@@ -53,6 +53,9 @@
   "ck_c_start": "Tangira ifatabuguzi",
   "ck_c_stop": "Hagarika ifatabuguzi",
   "ck_c_stopped": "Ifatabuguzi ryawe ryahagaze. Nta bundi bwishyu buzafatwa.",
+  "ck_c_sv_code": "LynkSaver igabanya kurusha iyi kode. Ni yo mpamvu kode idakoreshwa.",
+  "ck_c_sv_next": "Ibintu byo kongeraho ngo ugere ku rwego rukurikira: {n}. Rugabanya kugeza kuri {pct}.",
+  "ck_c_sv_on": "LynkSaver {n}: uzigama {amount} ({pct})",
   "ck_c_tax": "Umusoro",
   "ck_c_tax_in": "Umusoro uri mu biciro",
   "ck_c_told": "Turakumenyesha mbere ya buri bwishyu. Ushobora guhagarika igihe icyo ari cyo cyose.",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "09a4e4d7be69d9417ad44bf46a6f2212212cf6a8e8a547ea70d5b2819b2172b0",
+ "source_sha256": "7772d999192b1fb955009b1459fa7089af8bc18ac6695f87d9335e8d62317ee1",
  "texts": {
   "ck_a_add_money_or_other_way": "Magdagdag ng pera o pumili ng ibang paraan ng pagbabayad.",
   "ck_a_ask_bank_or_other_way": "Magtanong sa bangko o provider mo, o pumili ng ibang paraan ng pagbabayad.",
@@ -53,6 +53,9 @@
   "ck_c_start": "Simulan ang subscription",
   "ck_c_stop": "Ihinto ang subscription",
   "ck_c_stopped": "Huminto na ang iyong subscription. Wala nang kukuning bayad.",
+  "ck_c_sv_code": "Mas malaki ang bawas ng LynkSaver kaysa sa code na ito. Kaya hindi ginamit ang code.",
+  "ck_c_sv_next": "Mga bagay na idadagdag para sa susunod na antas: {n}. Hanggang {pct} ang bawas nito.",
+  "ck_c_sv_on": "LynkSaver {n}: nakakatipid ka ng {amount} ({pct})",
   "ck_c_tax": "Buwis",
   "ck_c_tax_in": "Kasama na ang buwis sa mga presyo",
   "ck_c_told": "Sinasabihan ka namin bago ang bawat bayad. Puwede kang huminto anumang oras.",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "09a4e4d7be69d9417ad44bf46a6f2212212cf6a8e8a547ea70d5b2819b2172b0",
+ "source_sha256": "7772d999192b1fb955009b1459fa7089af8bc18ac6695f87d9335e8d62317ee1",
  "texts": {
   "ck_a_add_money_or_other_way": "Qullqita yapay utaq huk pagana ñanta akllay.",
   "ck_a_ask_bank_or_other_way": "Bancoykita utaq quqniykita tapuy, utaq huk pagana ñanta akllay.",
@@ -53,6 +53,9 @@
   "ck_c_start": "Suscripcionta qallariy",
   "ck_c_stop": "Suscripcionta sayachiy",
   "ck_c_stopped": "Suscripcionniykiqa sayarqunñam. Manañam huk qullqitapas hurqunqakuchu.",
+  "ck_c_sv_code": "LynkSaver kay codigomanta aswanta pisiyachin. Chayrayku codigoqa manam llamkachisqachu.",
+  "ck_c_sv_next": "Qatiq patapaq yapana kaqkuna: {n}. {pct} kama pisiyachin.",
+  "ck_c_sv_on": "LynkSaver {n}: {amount} ({pct}) waqaychanki",
   "ck_c_tax": "Impuesto",
   "ck_c_tax_in": "Impuestoqa chaninkunapiñam kachkan",
   "ck_c_told": "Sapa qullqi quymanta ñawpaqta willasqayki. Mayqin pachapas sayachiyta atinki.",

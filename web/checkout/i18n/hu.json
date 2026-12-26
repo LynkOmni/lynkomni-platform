@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "09a4e4d7be69d9417ad44bf46a6f2212212cf6a8e8a547ea70d5b2819b2172b0",
+ "source_sha256": "7772d999192b1fb955009b1459fa7089af8bc18ac6695f87d9335e8d62317ee1",
  "texts": {
   "ck_a_add_money_or_other_way": "Töltsön fel pénzt, vagy válasszon másik fizetési módot.",
   "ck_a_ask_bank_or_other_way": "Kérdezze meg a bankját vagy a szolgáltatóját, vagy válasszon másik fizetési módot.",
@@ -53,6 +53,9 @@
   "ck_c_start": "Előfizetés indítása",
   "ck_c_stop": "Előfizetés leállítása",
   "ck_c_stopped": "Az előfizetése leállt. Több fizetést nem vonunk le.",
+  "ck_c_sv_code": "A LynkSaver többet enged, mint ez a kód. Ezért a kódot nem használjuk fel.",
+  "ck_c_sv_next": "A következő lépcsőhöz hozzáadandó dolgok: {n}. Legfeljebb {pct} kedvezményt ad.",
+  "ck_c_sv_on": "LynkSaver {n}: megtakarítása: {amount} ({pct})",
   "ck_c_tax": "Adó",
   "ck_c_tax_in": "Az árak tartalmazzák az adót",
   "ck_c_told": "Minden fizetés előtt szólunk. Bármikor leállíthatja.",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "09a4e4d7be69d9417ad44bf46a6f2212212cf6a8e8a547ea70d5b2819b2172b0",
+ "source_sha256": "7772d999192b1fb955009b1459fa7089af8bc18ac6695f87d9335e8d62317ee1",
  "texts": {
   "ck_a_add_money_or_other_way": "Adicione dinheiro ou escolha outra forma de pagamento.",
   "ck_a_ask_bank_or_other_way": "Consulte seu banco ou provedor, ou escolha outra forma de pagamento.",
@@ -53,6 +53,9 @@
   "ck_c_start": "Começar a assinatura",
   "ck_c_stop": "Parar a assinatura",
   "ck_c_stopped": "A sua assinatura parou. Nenhum outro pagamento será cobrado.",
+  "ck_c_sv_code": "O LynkSaver desconta mais do que este código. Por isso o código não é usado.",
+  "ck_c_sv_next": "Coisas a adicionar para o degrau seguinte: {n}. Desconta até {pct}.",
+  "ck_c_sv_on": "LynkSaver {n}: poupa {amount} ({pct})",
   "ck_c_tax": "Fiscal",
   "ck_c_tax_in": "Imposto incluído nos preços",
   "ck_c_told": "Avisamos você antes de cada pagamento. Você pode parar quando quiser.",

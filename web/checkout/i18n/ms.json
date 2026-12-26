@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "09a4e4d7be69d9417ad44bf46a6f2212212cf6a8e8a547ea70d5b2819b2172b0",
+ "source_sha256": "7772d999192b1fb955009b1459fa7089af8bc18ac6695f87d9335e8d62317ee1",
  "texts": {
   "ck_a_add_money_or_other_way": "Tambah wang atau pilih cara bayaran lain.",
   "ck_a_ask_bank_or_other_way": "Tanya bank atau penyedia anda, atau pilih cara bayaran lain.",
@@ -53,6 +53,9 @@
   "ck_c_start": "Mulakan langganan",
   "ck_c_stop": "Hentikan langganan",
   "ck_c_stopped": "Langganan anda sudah berhenti. Tiada bayaran lagi akan diambil.",
+  "ck_c_sv_code": "LynkSaver memotong lebih banyak daripada kod ini. Oleh itu kod tidak digunakan.",
+  "ck_c_sv_next": "Barang untuk ditambah bagi tahap seterusnya: {n}. Potongannya hingga {pct}.",
+  "ck_c_sv_on": "LynkSaver {n}: anda jimat {amount} ({pct})",
   "ck_c_tax": "Cukai",
   "ck_c_tax_in": "Cukai sudah termasuk dalam harga",
   "ck_c_told": "Kami memberitahu anda sebelum setiap bayaran. Anda boleh berhenti pada setiap masa.",

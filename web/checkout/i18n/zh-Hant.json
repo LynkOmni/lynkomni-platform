@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "09a4e4d7be69d9417ad44bf46a6f2212212cf6a8e8a547ea70d5b2819b2172b0",
+ "source_sha256": "7772d999192b1fb955009b1459fa7089af8bc18ac6695f87d9335e8d62317ee1",
  "texts": {
   "ck_a_add_money_or_other_way": "儲值，或選擇其他付款方式。",
   "ck_a_ask_bank_or_other_way": "請洽詢你的銀行或服務商，或選擇其他付款方式。",
@@ -53,6 +53,9 @@
   "ck_c_start": "開始訂閱",
   "ck_c_stop": "停止訂閱",
   "ck_c_stopped": "您的訂閱已停止。不會再收取任何款項。",
+  "ck_c_sv_code": "LynkSaver 比此優惠碼減得更多，因此未使用此碼。",
+  "ck_c_sv_next": "到下一級還需加入的件數：{n}。最多減 {pct}。",
+  "ck_c_sv_on": "LynkSaver {n}：您省了 {amount} ({pct})",
   "ck_c_tax": "稅務",
   "ck_c_tax_in": "價格已含稅",
   "ck_c_told": "每次付款前我們都會告訴您。您可以隨時停止。",

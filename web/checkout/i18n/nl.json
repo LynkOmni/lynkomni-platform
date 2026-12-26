@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "09a4e4d7be69d9417ad44bf46a6f2212212cf6a8e8a547ea70d5b2819b2172b0",
+ "source_sha256": "7772d999192b1fb955009b1459fa7089af8bc18ac6695f87d9335e8d62317ee1",
  "texts": {
   "ck_a_add_money_or_other_way": "Zet er geld bij of kies een andere betaalwijze.",
   "ck_a_ask_bank_or_other_way": "Vraag het uw bank of aanbieder, of kies een andere betaalwijze.",
@@ -53,6 +53,9 @@
   "ck_c_start": "Abonnement beginnen",
   "ck_c_stop": "Abonnement stoppen",
   "ck_c_stopped": "Uw abonnement is gestopt. Er wordt niets meer afgeschreven.",
+  "ck_c_sv_code": "LynkSaver geeft meer korting dan deze code. De code wordt daarom niet gebruikt.",
+  "ck_c_sv_next": "Nog toe te voegen dingen voor de volgende stap: {n}. Die geeft tot {pct} korting.",
+  "ck_c_sv_on": "LynkSaver {n}: u bespaart {amount} ({pct})",
   "ck_c_tax": "Fiscaal",
   "ck_c_tax_in": "Belasting in de prijzen inbegrepen",
   "ck_c_told": "We laten het u weten voor elke betaling. U kunt altijd stoppen.",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "09a4e4d7be69d9417ad44bf46a6f2212212cf6a8e8a547ea70d5b2819b2172b0",
+ "source_sha256": "7772d999192b1fb955009b1459fa7089af8bc18ac6695f87d9335e8d62317ee1",
  "texts": {
   "ck_a_add_money_or_other_way": "Doładuj środki albo wybierz inny sposób płatności.",
   "ck_a_ask_bank_or_other_way": "Zapytaj swój bank lub dostawcę albo wybierz inny sposób płatności.",
@@ -53,6 +53,9 @@
   "ck_c_start": "Zacznij subskrypcję",
   "ck_c_stop": "Zatrzymaj subskrypcję",
   "ck_c_stopped": "Twoja subskrypcja została zatrzymana. Nie pobierzemy więcej płatności.",
+  "ck_c_sv_code": "LynkSaver obniża cenę bardziej niż ten kod. Dlatego kod nie jest używany.",
+  "ck_c_sv_next": "Rzeczy do dodania do następnego progu: {n}. Obniża cenę do {pct}.",
+  "ck_c_sv_on": "LynkSaver {n}: oszczędzasz {amount} ({pct})",
   "ck_c_tax": "Podatkowa",
   "ck_c_tax_in": "Podatek zawarty w cenach",
   "ck_c_told": "Powiemy Ci przed każdą płatnością. Możesz przestać w każdej chwili.",

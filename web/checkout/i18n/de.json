@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "09a4e4d7be69d9417ad44bf46a6f2212212cf6a8e8a547ea70d5b2819b2172b0",
+ "source_sha256": "7772d999192b1fb955009b1459fa7089af8bc18ac6695f87d9335e8d62317ee1",
  "texts": {
   "ck_a_add_money_or_other_way": "Laden Sie Geld auf oder wählen Sie eine andere Zahlungsart.",
   "ck_a_ask_bank_or_other_way": "Fragen Sie Ihre Bank oder Ihren Anbieter oder wählen Sie eine andere Zahlungsart.",
@@ -53,6 +53,9 @@
   "ck_c_start": "Abonnement beginnen",
   "ck_c_stop": "Abonnement beenden",
   "ck_c_stopped": "Ihr Abonnement ist beendet. Es wird nichts mehr abgebucht.",
+  "ck_c_sv_code": "LynkSaver zieht mehr ab als dieser Code. Der Code wird daher nicht verwendet.",
+  "ck_c_sv_next": "Noch nötige Dinge bis zur nächsten Stufe: {n}. Sie bringt bis zu {pct} Rabatt.",
+  "ck_c_sv_on": "LynkSaver {n}: Sie sparen {amount} ({pct})",
   "ck_c_tax": "Steuer",
   "ck_c_tax_in": "Steuer in den Preisen enthalten",
   "ck_c_told": "Wir sagen Ihnen vor jeder Zahlung Bescheid. Sie können jederzeit aufhören.",

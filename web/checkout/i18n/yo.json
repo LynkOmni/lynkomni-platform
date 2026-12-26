@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "09a4e4d7be69d9417ad44bf46a6f2212212cf6a8e8a547ea70d5b2819b2172b0",
+ "source_sha256": "7772d999192b1fb955009b1459fa7089af8bc18ac6695f87d9335e8d62317ee1",
  "texts": {
   "ck_a_add_money_or_other_way": "Ẹ fi owó kún un tàbí yan ọ̀nà ìsanwó mìíràn.",
   "ck_a_ask_bank_or_other_way": "Ẹ béèrè lọ́wọ́ báǹkì tàbí olùpèsè yín, tàbí kí ẹ yan ọ̀nà ìsanwó mìíràn.",
@@ -53,6 +53,9 @@
   "ck_c_start": "Bẹ̀rẹ̀ ìforúkọsílẹ̀ ìsanwó",
   "ck_c_stop": "Dá ìforúkọsílẹ̀ ìsanwó dúró",
   "ck_c_stopped": "Ìforúkọsílẹ̀ ìsanwó yín ti dúró. A kò ní gba ìsanwó kankan mọ́.",
+  "ck_c_sv_code": "LynkSaver ń dín owó kù ju kóòdù yìí lọ. Nítorí náà a kò lo kóòdù náà.",
+  "ck_c_sv_next": "Nǹkan láti fi kún un fún ìpele tó kàn: {n}. Ó ń dín tó {pct} kù.",
+  "ck_c_sv_on": "LynkSaver {n}: o ń fi {amount} ({pct}) pamọ́",
   "ck_c_tax": "Owó orí",
   "ck_c_tax_in": "Owó orí wà nínú àwọn iye owó",
   "ck_c_told": "A máa ń sọ fún yín kí ìsanwó kọ̀ọ̀kan tó wáyé. Ẹ lè dá a dúró nígbàkigbà.",
