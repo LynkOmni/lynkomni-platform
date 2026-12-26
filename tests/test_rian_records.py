@@ -57,7 +57,7 @@ class RianRecords(unittest.TestCase):
 
     def test_the_sales_of_a_day(self):
         got = {q: R.day_asked(q, V.words("en"), "2026-12-26") for q in V.DAYS["en"]}
-one, span = (lambda k, d: (k, d, d)), (lambda k, a, b: (k, a, b))
+        one, span = (lambda k, d: (k, d, d)), (lambda k, a, b: (k, a, b))
         self.assertEqual([one("sales", "2026-12-25"), one("sales", "2026-12-21"), one("costs", "2026-12-25"), one("sales", "2026-12-26"), None, None, None, None, one("sales", "2026-12-19"),
                           span("sales", "2026-12-14", "2026-12-20"), span("costs", "2026-11-01", "2026-11-30"), span("sales", "2026-12-01", "2026-12-26"), span("sales", "2026-12-21", "2026-12-26"),
                           span("sales", "2026-11-01", "2026-11-30"), span("costs", "2026-12-01", "2026-12-26"), None, None, None, None, None], [x and (x["what"], x["from"], x["to"]) for x in got.values()])
