@@ -23,7 +23,7 @@ export interface SpSeen { who: string; text: string; original: string | null; la
 
 const spGood = (w: SpWord): boolean => !!w.who && [w.n, w.rev, w.sure, w.at].every((x) => Number.isSafeInteger(x) && x >= 0) && w.sure <= 10_000 && !!w.text.trim() && w.text.length <= SP_RULES.line_chars;
 /** One text for one reader: their language when the translation is safe, otherwise the original, saying so. */
-export function spRead(text: string, from: string, to: string, turn: SpTurn): { text: string; original: string | null; lang: string; safe: boolean } {
+export function speechRead(text: string, from: string, to: string, turn: SpTurn): { text: string; original: string | null; lang: string; safe: boolean } {
   if (from.split("-")[0] === to.split("-")[0]) return { text, original: null, lang: from, safe: true };
   const out = turn(text, from, to); return out !== null && out.trim() && checkMeaning(text, from, out, to).ok ? { text: out, original: text, lang: to, safe: true } : { text, original: null, lang: from, safe: false };
 }
@@ -41,7 +41,7 @@ export class LiveCaptions {
   private all(): SpWord[] { return [...this.lines.values()].sort((a, b) => a.at - b.at || (a.who < b.who ? -1 : a.who > b.who ? 1 : a.n - b.n)); }
   private show(w: SpWord, lang: string): SpSeen {
     const base = { who: w.who, at: w.at, from: w.lang }; if (!w.final) return { ...base, text: w.text, original: null, lang: w.lang, note: "live" }; if (w.sure < SP_RULES.sure_from_bp) return { ...base, text: w.text, original: null, lang: w.lang, note: "unclear" };
-    const r = spRead(w.text, w.lang, lang, this.turn); return { ...base, text: r.text, original: r.original, lang: r.lang, note: r.safe ? "" : "original" };
+    const r = speechRead(w.text, w.lang, lang, this.turn); return { ...base, text: r.text, original: r.original, lang: r.lang, note: r.safe ? "" : "original" };
   }
   /** The newest lines for one person, in their language, oldest first; nothing when they did not switch captions on. */
   see(who: string, lang: string, most: number = SP_RULES.captions_shown): SpSeen[] { return this.asked.has(who) && !this.over ? this.all().slice(-most).map((w) => this.show(w, lang)) : []; }
@@ -59,7 +59,7 @@ export class VoiceNotes {
   /** What one reader sees and hears: null while the words are not there yet. aloud is what the device reads out, never an unclear message. */
   see(id: string, lang: string): (SpSeen & { voice: string; aloud: string | null }) | null {
     const n = this.all.get(id); if (!n || n.words === null) return null; const base = { who: n.by, at: n.at, voice: n.voice, from: n.lang! }; if (n.sure < SP_RULES.sure_from_bp) return { ...base, text: n.words, original: null, lang: n.lang!, note: "unclear", aloud: null };
-    const r = spRead(n.words, n.lang!, lang, this.turn); return { ...base, text: r.text, original: r.original, lang: r.lang, note: r.safe ? "" : "original", aloud: r.safe ? r.text : null };
+    const r = speechRead(n.words, n.lang!, lang, this.turn); return { ...base, text: r.text, original: r.original, lang: r.lang, note: r.safe ? "" : "original", aloud: r.safe ? r.text : null };
   }
 }
 /** A sign language interpreter from a partner: asked, offered with a price, agreed by who pays, and only then on the call. */

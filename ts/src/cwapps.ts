@@ -6,7 +6,7 @@ import type { ApAnswers, ApPart, ApServer, ApShare } from "./chatapps.js";
 import { CwAdvice } from "./cwadvice.js";
 import { cwEsc } from "./cwview.js";
 
-const CP_ACTS = ["apswitch", "aptry", "apnext", "apshare", "apallow", "apclose"], CP_TEL = "+000 000 000", CP_WHY: Readonly<Record<string, string>> = { secret: "cw_ap_secret", stopped: "cw_ap_secret", answer: "cw_ap_answer" };
+const CP_ACTS = ["apswitch", "aptry", "apnext", "apshare", "apallow", "apclose"], CP_TEL = "+000 000 000", APP_WHY: Readonly<Record<string, string>> = { secret: "cw_ap_secret", stopped: "cw_ap_secret", answer: "cw_ap_answer" };
 
 export class CwApps extends CwAdvice {
   private on = new Set(["cost"]); private using = "";
@@ -33,7 +33,7 @@ export class CwApps extends CwAdvice {
     return `<section class="of-form"><h2 dir="auto">${cwEsc(v.screen.title)}</h2>${form.length ? `<div class="acl-form">${form.map((p) => this.part(p, v.shared)).join("")}</div>` : ""}${rest.map((p) => this.part(p, v.shared)).join("")}<div class="acl-acts">${v.state === "open" ? this.btn("apnext", "bo_after", "primary") : ""}${this.btn("apclose", "gr_close")}</div></section>`;
   }
   override act(a: string): boolean {
-    const [, , k = "", x = ""] = a.split(":"); if (!a.startsWith("of:cw:") || !CP_ACTS.includes(k)) return super.act(a); this.note = null; const now = this.c.now(), v = this.apps.visits.get(this.using), tell = (why: string): boolean => { this.note = { ok: false, text: this.t(CP_WHY[why] ?? "sd_why_state") }; return true; };
+    const [, , k = "", x = ""] = a.split(":"); if (!a.startsWith("of:cw:") || !CP_ACTS.includes(k)) return super.act(a); this.note = null; const now = this.c.now(), v = this.apps.visits.get(this.using), tell = (why: string): boolean => { this.note = { ok: false, text: this.t(APP_WHY[why] ?? "sd_why_state") }; return true; };
     if (k === "apswitch") { if (!this.on.delete(x)) this.on.add(x); return true; } if (k === "apallow") { this.apps.allow("me", x); return true; } if (k === "apclose") { this.apps.close(this.using); this.using = ""; return true; }
     if (k === "aptry") { const r = this.apps.open("me", x, "customer", now, this.c.lang()); this.using = r.ok ? r.id! : ""; for (const f of Object.keys(this.f)) if (f.startsWith("ap_")) delete this.f[f]; return r.ok ? true : tell(r.why ?? ""); }
     if (!v?.screen) return true; if (k === "apshare") { this.apps.share(v.id, x as ApShare, !v.shared.includes(x as ApShare), now); return true; }

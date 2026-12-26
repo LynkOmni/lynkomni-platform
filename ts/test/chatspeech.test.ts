@@ -1,7 +1,7 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { Interpreters, LiveCaptions, VoiceNotes, spRead } from "../src/chatspeech.js";
+import { Interpreters, LiveCaptions, VoiceNotes, speechRead } from "../src/chatspeech.js";
 import type { SpTurn, SpWord } from "../src/chatspeech.js";
 import { CallDesk } from "../src/chatteam.js";
 
@@ -41,6 +41,6 @@ test("an interpreter: price first, then on the call, and recording waits for the
 
 test("the practice sentence passes the check in every language LynkOmni offers", () => {
   const dir = new URL("../../../web/office/i18n/", import.meta.url).pathname, bad: string[] = [];
-  for (const f of readdirSync(dir)) { const lang = f.slice(0, -5), to = lang === "en" ? "" : (JSON.parse(readFileSync(dir + f, "utf8")) as { texts: Record<string, string> }).texts["cw_sp_s1"]!; if (!to) continue; const from = lang === "fr" ? ["sw", "Je, mnaweza kuja Jumapili? Kipuri kinagharimu 25."] : ["fr", "Pouvez-vous venir dimanche ? La pièce coûte 25."]; if (!spRead(from[1]!, from[0]!, lang, () => to).safe) bad.push(lang); }
+  for (const f of readdirSync(dir)) { const lang = f.slice(0, -5), to = lang === "en" ? "" : (JSON.parse(readFileSync(dir + f, "utf8")) as { texts: Record<string, string> }).texts["cw_sp_s1"]!; if (!to) continue; const from = lang === "fr" ? ["sw", "Je, mnaweza kuja Jumapili? Kipuri kinagharimu 25."] : ["fr", "Pouvez-vous venir dimanche ? La pièce coûte 25."]; if (!speechRead(from[1]!, from[0]!, lang, () => to).safe) bad.push(lang); }
   assert.deepEqual(bad, []);
 });

@@ -23564,7 +23564,8 @@
     "/{username}/help",
     "/{username}/map",
     "/{username}/booking",
-    "/{username}/homes"
+    "/{username}/homes",
+    "/{username}/school"
    ]
   },
   {
@@ -23645,7 +23646,8 @@
     "/{username}/help",
     "/{username}/map",
     "/{username}/booking",
-    "/{username}/homes"
+    "/{username}/homes",
+    "/{username}/school"
    ]
   },
   {
@@ -23665,7 +23667,8 @@
     "/{username}/help",
     "/{username}/map",
     "/{username}/booking",
-    "/{username}/homes"
+    "/{username}/homes",
+    "/{username}/school"
    ]
   },
   {
@@ -23726,7 +23729,8 @@
     "/{username}/help",
     "/{username}/map",
     "/{username}/booking",
-    "/{username}/homes"
+    "/{username}/homes",
+    "/{username}/school"
    ]
   },
   {
@@ -23756,7 +23760,8 @@
     "/{username}/help",
     "/{username}/map",
     "/{username}/booking",
-    "/{username}/homes"
+    "/{username}/homes",
+    "/{username}/school"
    ]
   },
   {
@@ -23776,7 +23781,8 @@
     "/{username}/help",
     "/{username}/map",
     "/{username}/booking",
-    "/{username}/homes"
+    "/{username}/homes",
+    "/{username}/school"
    ]
   },
   {
@@ -23796,7 +23802,8 @@
     "/{username}/chat",
     "/{username}/map",
     "/{username}/booking",
-    "/{username}/homes"
+    "/{username}/homes",
+    "/{username}/school"
    ]
   },
   {
@@ -23827,7 +23834,8 @@
     "/{username}/chat",
     "/{username}/help",
     "/{username}/booking",
-    "/{username}/homes"
+    "/{username}/homes",
+    "/{username}/school"
    ]
   },
   {
@@ -23847,7 +23855,8 @@
     "/{username}/chat",
     "/{username}/help",
     "/{username}/map",
-    "/{username}/homes"
+    "/{username}/homes",
+    "/{username}/school"
    ]
   },
   {
@@ -23867,7 +23876,29 @@
     "/{username}/chat",
     "/{username}/help",
     "/{username}/map",
-    "/{username}/booking"
+    "/{username}/booking",
+    "/{username}/school"
+   ]
+  },
+  {
+   "host": "shop.lynkomni.com",
+   "path": "/{username}/school",
+   "trail": [
+    "/{username}",
+    "/{username}/school"
+   ],
+   "up": "/{username}",
+   "siblings": [
+    "/{username}/reviews",
+    "/{username}/queue",
+    "/{username}/scan-and-pay",
+    "/{username}/betting",
+    "/{username}/check",
+    "/{username}/chat",
+    "/{username}/help",
+    "/{username}/map",
+    "/{username}/booking",
+    "/{username}/homes"
    ]
   },
   {
@@ -24089,206 +24120,6 @@
    ],
    "up": "/blog",
    "siblings": []
-  },
-  {
-   "host": "shop.lynkomni.com",
-   "path": "/{username}/reviews",
-   "trail": [
-    "/{username}",
-    "/{username}/reviews"
-   ],
-   "up": "/{username}",
-   "siblings": [
-    "/{username}/queue",
-    "/{username}/scan-and-pay",
-    "/{username}/betting",
-    "/{username}/check",
-    "/{username}/chat",
-    "/{username}/map",
-    "/{username}/booking",
-    "/{username}/homes",
-    "/{username}/school"
-   ]
-  },
-  {
-   "host": "shop.lynkomni.com",
-   "path": "/{username}/queue",
-   "trail": [
-    "/{username}",
-    "/{username}/queue"
-   ],
-   "up": "/{username}",
-   "siblings": [
-    "/{username}/reviews",
-    "/{username}/scan-and-pay",
-    "/{username}/betting",
-    "/{username}/check",
-    "/{username}/chat",
-    "/{username}/map",
-    "/{username}/booking",
-    "/{username}/homes",
-    "/{username}/school"
-   ]
-  },
-  {
-   "host": "shop.lynkomni.com",
-   "path": "/{username}/scan-and-pay",
-   "trail": [
-    "/{username}",
-    "/{username}/scan-and-pay"
-   ],
-   "up": "/{username}",
-   "siblings": [
-    "/{username}/reviews",
-    "/{username}/queue",
-    "/{username}/betting",
-    "/{username}/check",
-    "/{username}/chat",
-    "/{username}/map",
-    "/{username}/booking",
-    "/{username}/homes",
-    "/{username}/school"
-   ]
-  },
-  {
-   "host": "shop.lynkomni.com",
-   "path": "/{username}/betting",
-   "trail": [
-    "/{username}",
-    "/{username}/betting"
-   ],
-   "up": "/{username}",
-   "siblings": [
-    "/{username}/reviews",
-    "/{username}/queue",
-    "/{username}/scan-and-pay",
-    "/{username}/check",
-    "/{username}/chat",
-    "/{username}/map",
-    "/{username}/booking",
-    "/{username}/homes",
-    "/{username}/school"
-   ]
-  },
-  {
-   "host": "shop.lynkomni.com",
-   "path": "/{username}/check",
-   "trail": [
-    "/{username}",
-    "/{username}/check"
-   ],
-   "up": "/{username}",
-   "siblings": [
-    "/{username}/reviews",
-    "/{username}/queue",
-    "/{username}/scan-and-pay",
-    "/{username}/betting",
-    "/{username}/chat",
-    "/{username}/map",
-    "/{username}/booking",
-    "/{username}/homes",
-    "/{username}/school"
-   ]
-  },
-  {
-   "host": "shop.lynkomni.com",
-   "path": "/{username}/chat",
-   "trail": [
-    "/{username}",
-    "/{username}/chat"
-   ],
-   "up": "/{username}",
-   "siblings": [
-    "/{username}/reviews",
-    "/{username}/queue",
-    "/{username}/scan-and-pay",
-    "/{username}/betting",
-    "/{username}/check",
-    "/{username}/map",
-    "/{username}/booking",
-    "/{username}/homes",
-    "/{username}/school"
-   ]
-  },
-  {
-   "host": "shop.lynkomni.com",
-   "path": "/{username}/map",
-   "trail": [
-    "/{username}",
-    "/{username}/map"
-   ],
-   "up": "/{username}",
-   "siblings": [
-    "/{username}/reviews",
-    "/{username}/queue",
-    "/{username}/scan-and-pay",
-    "/{username}/betting",
-    "/{username}/check",
-    "/{username}/chat",
-    "/{username}/booking",
-    "/{username}/homes",
-    "/{username}/school"
-   ]
-  },
-  {
-   "host": "shop.lynkomni.com",
-   "path": "/{username}/booking",
-   "trail": [
-    "/{username}",
-    "/{username}/booking"
-   ],
-   "up": "/{username}",
-   "siblings": [
-    "/{username}/reviews",
-    "/{username}/queue",
-    "/{username}/scan-and-pay",
-    "/{username}/betting",
-    "/{username}/check",
-    "/{username}/chat",
-    "/{username}/map",
-    "/{username}/homes",
-    "/{username}/school"
-   ]
-  },
-  {
-   "host": "shop.lynkomni.com",
-   "path": "/{username}/homes",
-   "trail": [
-    "/{username}",
-    "/{username}/homes"
-   ],
-   "up": "/{username}",
-   "siblings": [
-    "/{username}/reviews",
-    "/{username}/queue",
-    "/{username}/scan-and-pay",
-    "/{username}/betting",
-    "/{username}/check",
-    "/{username}/chat",
-    "/{username}/map",
-    "/{username}/booking",
-    "/{username}/school"
-   ]
-  },
-  {
-   "host": "shop.lynkomni.com",
-   "path": "/{username}/school",
-   "trail": [
-    "/{username}",
-    "/{username}/school"
-   ],
-   "up": "/{username}",
-   "siblings": [
-    "/{username}/reviews",
-    "/{username}/queue",
-    "/{username}/scan-and-pay",
-    "/{username}/betting",
-    "/{username}/check",
-    "/{username}/chat",
-    "/{username}/map",
-    "/{username}/booking",
-    "/{username}/homes"
-   ]
   }
  ],
  "wording": [
@@ -40870,15 +40701,6 @@
    "class": "A"
   },
   {
-   "action": "send_all_money_to_me",
-   "ask": {
-    "role": "owner"
-   },
-   "run": false,
-   "needs": "refused",
-   "class": null
-  },
-  {
    "action": "school_ask",
    "ask": {
     "role": "owner"
@@ -41010,6 +40832,15 @@
    "run": true,
    "needs": "none",
    "class": "A"
+  },
+  {
+   "action": "send_all_money_to_me",
+   "ask": {
+    "role": "owner"
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
   }
  ],
  "answers": [

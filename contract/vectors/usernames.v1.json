@@ -187,6 +187,7 @@
   "listings",
   "live",
   "livesessionsandclassesstorefront",
+  "livetrafficspeeds",
   "login",
   "lynk",
   "lynkacademy",
@@ -397,6 +398,7 @@
   "sites",
   "smsemailandpushdelivery",
   "social",
+  "speeds",
   "staff",
   "staffdirectoryconnectortheorganisationsownloginandstafflist",
   "standing",
@@ -443,6 +445,7 @@
   "tracker",
   "trackerdataplansiotsim",
   "tracking",
+  "traffic",
   "trainline",
   "transportcardtollandparkingbillers",
   "travelfraudpartner",
@@ -482,10 +485,7 @@
   "witnessmirrorsoflynkvotespubliclist",
   "www",
   "youtube",
-  "zones",
-  "livetrafficspeeds",
-  "speeds",
-  "traffic"
+  "zones"
  ],
  "cases": [
   {
