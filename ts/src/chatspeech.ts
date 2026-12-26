@@ -11,7 +11,7 @@ import { SERVICE } from "./service.generated.js";
 import type { CallDesk } from "./chatteam.js";
 import type { CwRes } from "./chatreach.js";
 
-const SP = CHAT_WORLD.team.speech, SP_CODES = SERVICE.code_words as Record<string, readonly string[]>;
+const SP_RULES = CHAT_WORLD.team.speech, SP_CODES = SERVICE.code_words as Record<string, readonly string[]>;
 /** Card numbers always, and codes beside a word for them in the speaker's language, are hidden before anything is shown or kept. */
 const spHide = (text: string, lang: string): string => mask(CHAT, text, [...(SP_CODES[lang] ?? SP_CODES[lang.split("-")[0]!] ?? []), ...SP_CODES["en"]!]).text;
 /** What the speech partner sends: line n of one speaker, in its newest version (rev). sure is how clearly it was heard, in basis points. */
@@ -21,7 +21,7 @@ export type SpTurn = (text: string, from: string, to: string) => string | null;
 /** note: "" a plain line, "live" still being said, "unclear" not heard well, "original" no safe translation, so the original stands. */
 export interface SpSeen { who: string; text: string; original: string | null; lang: string; /** the language it was said in */ from: string; note: "" | "live" | "unclear" | "original"; at: number }
 
-const spGood = (w: SpWord): boolean => !!w.who && [w.n, w.rev, w.sure, w.at].every((x) => Number.isSafeInteger(x) && x >= 0) && w.sure <= 10_000 && !!w.text.trim() && w.text.length <= SP.line_chars;
+const spGood = (w: SpWord): boolean => !!w.who && [w.n, w.rev, w.sure, w.at].every((x) => Number.isSafeInteger(x) && x >= 0) && w.sure <= 10_000 && !!w.text.trim() && w.text.length <= SP_RULES.line_chars;
 /** One text for one reader: their language when the translation is safe, otherwise the original, saying so. */
 export function spRead(text: string, from: string, to: string, turn: SpTurn): { text: string; original: string | null; lang: string; safe: boolean } {
   if (from.split("-")[0] === to.split("-")[0]) return { text, original: null, lang: from, safe: true };
@@ -40,11 +40,11 @@ export class LiveCaptions {
   }
   private all(): SpWord[] { return [...this.lines.values()].sort((a, b) => a.at - b.at || (a.who < b.who ? -1 : a.who > b.who ? 1 : a.n - b.n)); }
   private show(w: SpWord, lang: string): SpSeen {
-    const base = { who: w.who, at: w.at, from: w.lang }; if (!w.final) return { ...base, text: w.text, original: null, lang: w.lang, note: "live" }; if (w.sure < SP.sure_from_bp) return { ...base, text: w.text, original: null, lang: w.lang, note: "unclear" };
+    const base = { who: w.who, at: w.at, from: w.lang }; if (!w.final) return { ...base, text: w.text, original: null, lang: w.lang, note: "live" }; if (w.sure < SP_RULES.sure_from_bp) return { ...base, text: w.text, original: null, lang: w.lang, note: "unclear" };
     const r = spRead(w.text, w.lang, lang, this.turn); return { ...base, text: r.text, original: r.original, lang: r.lang, note: r.safe ? "" : "original" };
   }
   /** The newest lines for one person, in their language, oldest first; nothing when they did not switch captions on. */
-  see(who: string, lang: string, most: number = SP.captions_shown): SpSeen[] { return this.asked.has(who) && !this.over ? this.all().slice(-most).map((w) => this.show(w, lang)) : []; }
+  see(who: string, lang: string, most: number = SP_RULES.captions_shown): SpSeen[] { return this.asked.has(who) && !this.over ? this.all().slice(-most).map((w) => this.show(w, lang)) : []; }
   /** The call is over: only finished lines said while the recording was on are kept, the rest is gone. */
   end(recorded: readonly { from: number; to: number | null }[], at: number): SpWord[] { if (this.over) return []; this.over = true; const kept = this.all().filter((w) => w.final && recorded.some((r) => w.at >= r.from && w.at < (r.to ?? at))); this.lines.clear(); this.asked.clear(); return kept; }
 }
@@ -58,7 +58,7 @@ export class VoiceNotes {
   wrote(id: string, words: string, lang: string, sure: number): boolean { const n = this.all.get(id); if (!n || n.words !== null || !words.trim() || !lang || !Number.isSafeInteger(sure) || sure < 0 || sure > 10_000) return false; n.words = spHide(words, lang); n.lang = lang; n.sure = sure; return true; }
   /** What one reader sees and hears: null while the words are not there yet. aloud is what the device reads out, never an unclear message. */
   see(id: string, lang: string): (SpSeen & { voice: string; aloud: string | null }) | null {
-    const n = this.all.get(id); if (!n || n.words === null) return null; const base = { who: n.by, at: n.at, voice: n.voice, from: n.lang! }; if (n.sure < SP.sure_from_bp) return { ...base, text: n.words, original: null, lang: n.lang!, note: "unclear", aloud: null };
+    const n = this.all.get(id); if (!n || n.words === null) return null; const base = { who: n.by, at: n.at, voice: n.voice, from: n.lang! }; if (n.sure < SP_RULES.sure_from_bp) return { ...base, text: n.words, original: null, lang: n.lang!, note: "unclear", aloud: null };
     const r = spRead(n.words, n.lang!, lang, this.turn); return { ...base, text: r.text, original: r.original, lang: r.lang, note: r.safe ? "" : "original", aloud: r.safe ? r.text : null };
   }
 }

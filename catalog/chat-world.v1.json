@@ -1112,8 +1112,8 @@
    "n": 61,
    "name": "Paid advice",
    "group": "deal",
-   "state": "later",
-   "where": "LynkBooking (8, M4)"
+   "state": "screen",
+   "where": "chatadvice.ts PaidAdvice, OwnTimes; page cht_advice; LynkBooking's calendar through chatdoors.ts cdAdvice; the cloud in services/chat_world.py advice_*"
   },
   {
    "n": 62,
