@@ -11940,5 +11940,22 @@
  "cw_av_owed": "To give back: {money}",
  "cw_av_back": "The money goes back (sample)",
  "cw_av_returned": "Given back: {money}",
- "cw_av_q": "Why does my fridge leak water?"
+ "cw_av_q": "Why does my fridge leak water?",
+ "of_page_cht_apps": "Small apps",
+ "cw_rule_apps": "An app from LynkHub asks its questions here, in the chat. It learns only what the customer answers.",
+ "cw_ap_yours": "Apps for your chats",
+ "cw_ap_cost": "Delivery cost (sample)",
+ "cw_ap_prize": "Quick prize (sample)",
+ "cw_ap_town": "In town",
+ "cw_ap_lake": "By the lake",
+ "cw_ap_call": "So the rider can call you",
+ "cw_ap_keeps": "{what}: not shared",
+ "cw_ap_gives": "{what}: shared with this app",
+ "cw_ap_give": "Share it",
+ "cw_ap_keep": "Do not share it",
+ "cw_ap_try": "Try it as a customer (sample)",
+ "cw_ap_pin": "Type your PIN to win",
+ "cw_ap_secret": "Stopped: it asked for a PIN, a password or a code.",
+ "cw_ap_allow": "Let it back in",
+ "cw_ap_answer": "Answer every question first."
 }

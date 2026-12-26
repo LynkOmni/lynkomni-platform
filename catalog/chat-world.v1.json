@@ -590,6 +590,31 @@
    "min_answers": 5
   }
  },
+ "apps": {
+  "parts": [
+   "text",
+   "choice",
+   "number",
+   "date",
+   "write",
+   "share",
+   "pay",
+   "done"
+  ],
+  "parts_max": 12,
+  "choices_max": 8,
+  "text_max": 500,
+  "label_max": 60,
+  "steps_max": 40,
+  "ends_after_minutes": 30,
+  "share": [
+   "name",
+   "phone",
+   "email",
+   "place"
+  ],
+  "rule": "A small app in a chat is made of LynkOmni's own parts: the app sends what to ask as plain data, never code, pictures or links, and LynkChat draws it, so it looks and works the same on every screen. Only an app listed on LynkHub that the business switched on opens. The app learns only what the person answers, under a number that is different in every business. A name, phone number, email or place goes to it only after a yes to that one thing. It never sees a card: a payment is the chat's own step with its own yes, and the app is told only paid or not. An app that asks for a password, PIN or card, puts in a link or takes LynkOmni's name is stopped at once. Children's accounts open none."
+ },
  "advice": {
   "by": [
    "time",
@@ -755,8 +780,8 @@
    "n": 10,
    "name": "Small apps inside the chat",
    "group": "deal",
-   "state": "later",
-   "where": "LynkHub (11, M1)"
+   "state": "screen",
+   "where": "chatapps.ts SmallApps, smallScreen; page cht_apps; LynkHub through chatdoors.ts cdHub; the cloud in services/chat_world.py app_screen"
   },
   {
    "n": 11,

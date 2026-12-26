@@ -24,6 +24,8 @@ import type { DeDoor } from "./chatdeal.js";
 import type { LiveHotel } from "./hotellive.js";
 import type { BkAsk, LiveBooking } from "./booklive.js";
 import type { AvTimes } from "./chatadvice.js";
+import type { ApListed, ApServer } from "./chatapps.js";
+import type { LiveHub } from "./hublive.js";
 import type { DsJob, LiveDispatch } from "./dispatchlive.js";
 import type { LiveMed } from "./medcare.js";
 import type { LiveSchool } from "./schoollive.js";
@@ -238,3 +240,5 @@ export const cdAdvice = (B: LiveBooking, service: (minutes: number) => string | 
   hold(adviser, start, minutes, customer) { const id = service(minutes), s = id ? B.service(id) : undefined; if (!s || s.price !== 0) return null; const r = B.hold(s.id, { start: start * 60, minutes, guests: 1, prefer: unit(adviser) }, { customer, source: "own_link" }); return r.ok ? r.id! : null; },
   keep: (place) => B.book(place).ok, free(place) { const b = B.get(place); if (b) B.cancel(place, "customer", b.customer); },
 });
+/** LynkHub decides which small apps open (CHAT 10): listed, looked at as it stands now, and joined by this business. Anything else is no app. */
+export const cdHub = (H: LiveHub, server: (app: string) => ApServer | null): ApListed => (business, app) => { const r = H.row(app), s = server(app); return s && r?.state === "listed" && r.live && H.current(app) && H.inside(app, business) ? { name: r.live.name, server: s } : null; };

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-JSeLA4jHri5wcuVRt1chfD9neqD0QTZM1HLrKfZWWso='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-Rp0nI87NNgXviWbPLJyqnC3z7Bu3RsS71ZVDEASMxEQ='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Control Center on LynkPC</title>
 <meta name="description" content="Interactive emulator of LynkOmni's own Control Center at staff.lynkomni.com/control-center: the feedback desk with ideas, ratings and the week.">
@@ -8368,7 +8368,6 @@ function chLuhn(d) {
     return total % 10 === 0;
 }
 const chCased = (ch) => ch.toUpperCase() !== ch.toLowerCase();
-const chLetter = (ch) => /\p{L}/u.test(ch);
 function hasWord(text, word) {
     const low = [...text.toLowerCase()];
     const w = [...(word ?? "").toLowerCase()];
@@ -8379,7 +8378,7 @@ function hasWord(text, word) {
             continue;
         const before = (i > 0 ? low[i - 1] : "") ?? "";
         const after = (i + w.length < low.length ? low[i + w.length] : "") ?? "";
-        if (!(chCased(w[0] ?? "") && before && chLetter(before)) && !(chCased(w[w.length - 1] ?? "") && after && chLetter(after)))
+        if (!(chCased(w[0] ?? "") && before && chCased(before)) && !(chCased(w[w.length - 1] ?? "") && after && chCased(after)))
             return true;
     }
     return false;

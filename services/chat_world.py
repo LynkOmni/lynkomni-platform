@@ -73,6 +73,7 @@ class ChatWorld:
         create table if not exists cw_moved(business text, ref text, name text, primary key(business, ref));
         create table if not exists cw_closed(business text primary key, at int);
         create table if not exists cw_helper(agent text, day int, n int, primary key(agent, day));
+        create table if not exists cw_app_stop(business text, app text, why text, at int, primary key(business, app));
         create table if not exists cw_time(sale text primary key, business text, adviser text, start int, until int);
         create index if not exists cw_job_link on cw_job(link); create index if not exists cw_msg_conv on cw_msg(business, conv, n); create index if not exists cw_write_guest on cw_write(guest, at);
         """)
@@ -577,6 +578,27 @@ class ChatWorld:
 
     def request_compare(s, i, who):
         d = s._job(i, "request")[1]; return J.Request(d).compare(who) if d else None
+
+    # ---- small apps inside the chat (improvement 10) -----------------------------------------------------------------------------------
+    def app_screen(s, business, app, screen, lang, at):
+        """What an app's own server sent, checked before anyone sees it. An app that asks for a secret, carries a link or takes LynkOmni's name is
+        stopped in this business until its owner or a manager lets it back in. Nothing the app sent is kept."""
+        if s._one("select 1 from cw_app_stop where business=? and app=?", business, app): return {"ok": False, "why": "stopped"}
+        why = J.small_screen(screen, lang)
+        if why in ("secret", "link", "name"):
+            with s.db: s.db.execute("insert or ignore into cw_app_stop values(?,?,?,?)", (business, app, why, at))
+        return {"ok": not why, **({"why": why} if why else {})}
+
+    def apps_stopped(s, business): return [{"app": a, "why": w, "at": t} for a, w, t in s.db.execute("select app, why, at from cw_app_stop where business=? order by at, app", (business,))]
+
+    def app_allow(s, business, role, app):
+        if role not in ("owner", "manager"): return {"ok": False, "why": "not_allowed"}
+        with s.db: return {"ok": s.db.execute("delete from cw_app_stop where business=? and app=?", (business, app)).rowcount == 1}
+
+    @staticmethod
+    def app_ref(business, app, person, secret):
+        """The only number an app knows a person by: another one in every business and every app, and nothing can be read from it."""
+        return hashlib.sha256(json.dumps([secret, business, app, person]).encode()).hexdigest()[:32]
 
     # ---- paid advice (improvement 61) --------------------------------------------------------------------------------------------------
     def advice_offer(s, business, offer, may=lambda kind, adviser: False):

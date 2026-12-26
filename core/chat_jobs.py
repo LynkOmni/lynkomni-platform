@@ -524,3 +524,40 @@ class Advice:
         d = s.d
         if who not in (d["adviser"], d["customer"]): return None
         return {k: d[k] for k in ("price", "currency", "by", "minutes", "start", "due", "answer", "state", "used", "owed", "back", "why")} | {"question": d["question"] if who == d["customer"] or d["paid"] else None}
+
+
+# ---- small apps inside the chat (improvement 10) -------------------------------------------------------------------------------------
+APPS = RULES["apps"]
+_LINK = re.compile(r"https?:|www\.|\b[\w-]+\.(?:com|net|org|io|app|co|info|xyz|me|link|shop|site|online)\b", re.I)
+
+
+def _text(v, most): return isinstance(v, str) and 0 < len(v.strip()) and len(v) <= most
+
+
+def small_screen(x, lang="en"):
+    """Why a screen an outside app sent may not be shown, or None (ts/src/chatapps.ts smallScreen). It is plain data drawn from LynkChat's
+    own parts; anything not on the list is refused. A word for a PIN, password or code, in the reader's
+    language or in English, stops it."""
+    from core.chat import has_word, mask
+    from core.inbox import WORDS
+    if not isinstance(x, dict) or not _text(x.get("title"), APPS["label_max"]) or not isinstance(x.get("parts"), list) or not 0 < len(x["parts"]) <= APPS["parts_max"]: return "shape"
+    words, ids, pays, secret = [x["title"]], set(), 0, [*WORDS.get(lang, WORDS.get(lang.split("-")[0], [])), *WORDS["en"]]
+    for p in x["parts"]:
+        if not isinstance(p, dict) or p.get("kind") not in APPS["parts"]: return "part"
+        k = p["kind"]
+        if k in ("text", "done"):
+            if not _text(p.get("text"), APPS["text_max"]): return "part"
+            words.append(p["text"]); continue
+        if not _text(p.get("label"), APPS["label_max"]) or not isinstance(p.get("id"), str) or not re.fullmatch(r"[a-z][a-z0-9_]{0,19}", p["id"]) or p["id"] in ids: return "part"
+        ids.add(p["id"]); words.append(p["label"])
+        if k == "choice":
+            o = p.get("options")
+            if not isinstance(o, list) or not 2 <= len(o) <= APPS["choices_max"] or not all(_text(y, APPS["label_max"]) for y in o) or len(set(o)) != len(o): return "part"
+            words += o
+        if k == "share" and p.get("what") not in APPS["share"]: return "part"
+        if k == "pay":
+            pays += 1
+            if pays > 1 or not whole(p.get("price"), 1) or not isinstance(p.get("currency"), str) or not re.fullmatch(r"[A-Z]{3}", p["currency"]): return "part"
+    if any(_LINK.search(w) for w in words): return "link"
+    if any(mask(w)["found"] or any(has_word(w, c) for c in secret) for w in words): return "secret"
+    return "name" if skeleton("lynkomni") in skeleton(x["title"]) else None
