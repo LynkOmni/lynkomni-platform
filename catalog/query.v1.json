@@ -3387,6 +3387,11 @@
   "kept_bytes": 4194304,
   "answers_kept": 100000
  },
+ "keeping": {
+  "gone_page_days": 180,
+  "changes_a_device": 10000,
+  "rule": "Figures, notes of who changed what, drafts already decided, texts, answers and finished checks are kept for counter.keep_months and then deleted, once a day for everybody. A page that is gone stays gone_page_days, so that its visitors can be sent on. What a person set up is never deleted by time."
+ },
  "counting": {
   "report": ["page_plan", "meaning_in_a_country", "first_draft"],
   "rule": "One research report is one word read for a page plan, one word read for what it means in a country, or one first draft. A page is one page of any website read for the business; proving a website, and the small files that say what may be read, cost none. When the month's pages are used a running check ends with what it has read. After a change to a smaller plan nothing is deleted: the websites and words added first stay in use as far as the plan reaches, and the others wait."

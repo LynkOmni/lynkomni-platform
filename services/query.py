@@ -515,7 +515,17 @@ class QueryCloud:
 
     def tidy_all(s, now=None):
         """Everything that is only kept for a time goes when that time is over; the weekly check calls it."""
+        t = _now(now); today = time.strftime("%Y-%m-%d", time.gmtime(t))
+        if not s.once("", "", "tidy", today, t): return                                    # once a day, whichever business comes first
         for x in (s, s.site, s.logs, s.door): x.tidy(now)
+        old, K = t - COUNTER["keep_months"] * 31 * DAY, REG["keeping"]; day = time.strftime("%Y-%m-%d", time.gmtime(old))
+        for x in ("qy_place", "qy_shown", "qy_gday", "qy_answer", "qy_moved"): s.db.execute(f"delete from {x} where day<?", (day,))
+        for x, at in (("qy_log", "at"), ("qy_text", "at"), ("qy_run", "ended"), ("qy_once", "at"), ("qy_robots", "read_at")): s.db.execute(f"delete from {x} where {at}<?", (old,))
+        for x in ("qy_used", "qy_reported", "qy_band"): s.db.execute(f"delete from {x} where month<?", (day[:7],))
+        s.db.execute("delete from qy_draft where state<>'draft' and made<?", (old,)); s.db.execute("delete from qy_pace where next_at<?", (t - 30 * DAY,))
+        for x in ("qy_invite", "qy_ticket"): s.db.execute(f"delete from {x} where ends<?", (t,))
+        s.db.execute("delete from qy_page where seen_at<? and json_extract(answer,'$.status')>=400", (t - K["gone_page_days"] * DAY,))
+        s.db.execute("delete from qy_change where rowid in (select c.rowid from qy_change c join (select owner, device, max(seq) m from qy_change group by owner, device) d on d.owner=c.owner and d.device=c.device where c.seq<=d.m-?)", (K["changes_a_device"],)); s.db.commit()
 
     # ---- drafts wait for a person
     def draft(s, owner, kind, about, now=None):

@@ -102,9 +102,19 @@ class QueryCheck:
                 if r and not x["why"].startswith("probe:"): s.db.execute("insert or replace into qy_part values(?,?,?,null)", (r[0], x["owner"], x["address"]))
                 s.broke += 1
             s.db.execute("release taken")
-        for run, owner, site in s.db.execute("select id, owner, site from qy_run r where ended is null and not exists(select 1 from qy_wait w where w.owner=r.owner and w.site=r.site and (w.why='run' or w.why like 'probe:%'))").fetchall(): s._end(run, owner, site, t)
+        for run, owner, site in s.db.execute("select id, owner, site from qy_run r where ended is null and not exists(select 1 from qy_wait w where w.owner=r.owner and w.site=r.site and (w.why='run' or w.why like 'probe:%'))").fetchall():
+            if not s._rest(run, owner, site, t): s._end(run, owner, site, t)
         s.db.commit()
         return l
+
+    def _rest(s, run, owner, site, t):
+        """Pages known from before that no link and no list named this time are looked at once more: gone, or only without a link."""
+        most, facts = s.db.execute("select most, facts from qy_run where id=?", (run,)).fetchone(); facts = json.loads(facts)
+        n = s.db.execute("select count(*) from qy_part where run=?", (run,)).fetchone()[0]
+        if facts.get("rest") or n >= most or not s.q.left(owner, t) or not s.db.execute("select 1 from qy_part where run=? and page is not null", (run,)).fetchone(): return False
+        l = [a for a, in s.db.execute("select address from qy_page p where owner=? and site=? and json_extract(answer,'$.status')=200 and seen_at<(select began from qy_run where id=?) and not exists(select 1 from qy_part q where q.run=? and q.address=p.address) order by address", (owner, site, run, run))]
+        s.db.execute("update qy_run set facts=? where id=?", (json.dumps({**facts, "rest": True}), run)); s._add(owner, site, run, most, l, t)
+        return s.db.execute("select 1 from qy_wait where owner=? and site=? and why='run'", (owner, site)).fetchone() is not None
 
     def _take(s, x, t):
         a = x["answer"]
