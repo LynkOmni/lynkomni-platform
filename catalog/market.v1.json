@@ -33,8 +33,8 @@
   "music_and_sound": {"group": "digital", "kind": "digital"},
   "software_and_templates": {"group": "digital", "kind": "digital"},
   "courses": {"group": "digital", "kind": "digital"},
-  "alcohol": {"group": "food_and_drink", "kind": "food", "opens_in": "9"},
-  "pharmacy": {"group": "goods", "kind": "goods", "opens_in": "9"}
+  "alcohol": {"group": "food_and_drink", "kind": "food", "rules": "age_checked"},
+  "pharmacy": {"group": "goods", "kind": "goods", "rules": "pharmacy"}
  },
  "kinds": {
   "food": ["pickup", "delivery"],
@@ -67,6 +67,7 @@
   "share_on": ["matched"]
  },
  "alerts": {"kinds": ["price_drop", "back_in_stock"], "most": 50, "days": 180},
+ "rules": {"rule": "Some things are sold only under rules. Alcohol and pharmacy items open in a country only after its lawyer has said what the law is there, and in a shop only after two people at LynkOmni have seen its licence. LynkOmni never guesses a country's age or hours. Nothing here gives advice about a medicine.", "law": {"needs": ["source", "lawyer"], "good_days": 365, "note": "What a country's law says: allowed or not, the age, delivery or not, and the hours of the day in which it may be sold, in minutes from midnight in the shop's own time zone. Without it the category says Coming to your country soon."}, "licence": {"people": 2, "note": "Seen by two different people at LynkOmni, with its last day; it ends by itself."}, "age_checked": {"needs_age": true, "never_regular": true, "note": "The buyer's age is checked by the licensed partner before the order, and whoever hands it over looks at an ID each time. LynkOmni learns only yes. Nothing is left at a door or with someone under age."}, "pharmacy": {"needs_pharmacist": true, "never_regular": true, "never_returned": true, "most_each_milli": 3000, "most_each_top_milli": 10000, "note": "Only what is sold without a prescription. A pharmacist of the shop says yes to every order and may ask for a smaller amount; medicines never come back."}, "food": {"allergens": ["gluten", "crustaceans", "egg", "fish", "peanut", "soy", "milk", "nuts", "celery", "mustard", "sesame", "sulphites", "lupin", "molluscs"], "note": "A dish says which of the 14 common allergens it holds before it is offered, or that it holds none. When a shop is not sure, it says so and the buyer sees Ask the shop."}, "hot": {"minutes": 60, "least": 10, "most": 120, "hurry_minutes": 10, "note": "Hot food leaves within the shop's own time after it is ready. After that it is made again, never sent cold."}, "weighed": {"least_part_bps": 9000, "note": "Something sold by weight is paid for the weight that was asked. The shop weighs it: less is given back to the exact amount, more is the shop's gift, and below nine tenths the buyer is not sent it."}},
  "orders": {
   "rule": "An order keeps the price the buyer saw: when a price, a fee or the stock changed, the buyer is asked again and nothing is charged. Only the provider's answer makes an order paid and only the provider's answer makes a refund returned. An order that is paid and not handed over is always owed back in full, delivery included. A delivery is received only on the buyer's own hand-over code. The tracking code is only LynkOmni's.",
   "steps": {
@@ -87,7 +88,7 @@
   "answer_minutes": 60,
   "most_lines": 100,
   "refuse_reasons": ["out_of_stock", "closed", "too_far", "other"],
-  "fail_reasons": ["not_found", "damaged", "shop_could_not", "buyer_away", "other"],
+  "fail_reasons": ["no_id", "not_found", "damaged", "shop_could_not", "buyer_away", "other"],
   "code": {"digits": 6, "most_tries": 5},
   "refund": ["none", "due", "asked", "returned"]
  },

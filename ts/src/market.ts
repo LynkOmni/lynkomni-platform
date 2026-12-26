@@ -21,7 +21,7 @@ export interface MkRow { id: string; price: number; currency: string; unit: { am
 export interface MkAlert { kind: string; asked: number; price: number; currency: string; told: number | null }
 
 const F = MARKET.find, MK_DAY = 86_400;
-const CATS = MARKET.categories as Record<string, { group: string; kind: keyof typeof MARKET.kinds; opens_in?: string }>;
+const CATS = MARKET.categories as Record<string, { group: string; kind: keyof typeof MARKET.kinds; opens_in?: string; rules?: string }>;
 /** Whole-number division rounded half up, exact for every amount (amounts are never negative). */
 const mkHalfUp = (top: bigint, bottom: bigint): number => Number((2n * top + bottom) / (2n * bottom));
 const mkWhole = (n: unknown): n is number => typeof n === "number" && Number.isSafeInteger(n) && n >= 0;
@@ -32,14 +32,15 @@ const byKey = <T>(key: (x: T) => Key) => (a: T, b: T): number => {
   return 0;
 };
 
-/** The categories a shop may list in now; one with its own legal rules stays closed until they are built. */
+/** The categories a shop may list in now; one with its own rules (ts/src/marketrules.ts) is shown only from a shop that may sell it. */
 export const mkOpenCategories = (group?: string): string[] => Object.keys(CATS).filter((c) => !CATS[c]!.opens_in && (group === undefined || CATS[c]!.group === group));
 export function mkWays(x: MkListing): string[] {
   const c = CATS[x.category]; if (!c || c.opens_in) return [];
   const allowed: readonly string[] = MARKET.kinds[c.kind];
   return allowed.filter((w) => (x.ways?.length ? x.ways : allowed).includes(w));
 }
-export const mkShown = (x: MkListing): boolean => x.live && mkWhole(x.price) && mkWays(x).length > 0;
+/** Alcohol and pharmacy items are shown only while the country's law and the shop's licence stand (the cloud says so: `open`). */
+export const mkShown = (x: MkListing): boolean => x.live && mkWhole(x.price) && mkWays(x).length > 0 && (!CATS[x.category]!.rules || !!x.open);
 
 /** The words of a text, for matching: small letters, no accents, split at anything that is not a letter, a mark or a digit. */
 export const mkWords = (text: string): string[] => text.normalize("NFKD").toLowerCase().replace(/[\u0300-\u036f]/g, "").match(/[\p{L}\p{M}\p{N}]+/gu) ?? [];
@@ -211,7 +212,7 @@ export const mkOverdue = (askedAt: number, now: number): boolean => now >= asked
 export const mkReturnRuleOk = (r: MkReturnRule | null | undefined): boolean => !!r && mkWhole(r.days) && r.days > 0 && r.days <= MARKET.returns.most_days && (MARKET.returns.who_pays as readonly string[]).includes(r.who_pays);
 /** null when this item can go back now, otherwise why not. The rule is the one on the day it was bought. */
 export function mkMayReturn(rule: MkReturnRule | null | undefined, category: string, receivedAt: number, now: number): null | "not_this_kind" | "no_returns" | "too_late" {
-  if (!(MARKET.returns.kinds as readonly string[]).includes(CATS[category]?.kind ?? "")) return "not_this_kind";
+  if (!(MARKET.returns.kinds as readonly string[]).includes(CATS[category]?.kind ?? "") || CATS[category]?.rules === "pharmacy") return "not_this_kind";
   if (!mkReturnRuleOk(rule)) return "no_returns";
   return now >= receivedAt + rule!.days * MK_DAY ? "too_late" : null;
 }
@@ -233,7 +234,7 @@ export function mkRegularDay(first: number, every: MkEvery, n: number): number {
 }
 /** One item's price in a regular order: the shop's own discount, rounded once, half up. */
 export const mkRegularPrice = (price: number, offBps: number): number => price - mkHalfUp(BigInt(price) * BigInt(offBps), 10000n);
-export const mkMayRepeat = (items: readonly { category: string }[]): boolean => items.length > 0 && items.every((x) => (MARKET.regular.kinds as readonly string[]).includes(CATS[x.category]?.kind ?? ""));
+export const mkMayRepeat = (items: readonly { category: string }[]): boolean => items.length > 0 && items.every((x) => (MARKET.regular.kinds as readonly string[]).includes(CATS[x.category]?.kind ?? "") && !CATS[x.category]?.rules);
 export const mkRegularMost = (total: number, pct: number): number => total + mkHalfUp(BigInt(total) * BigInt(pct), 100n);
 
 // ---- the shop's own side: the same rules as core/market.py

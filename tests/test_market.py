@@ -36,8 +36,8 @@ class Market(unittest.TestCase):
             | {f"mk_s_{x}" for x in FIND_SORTS} | {f"mk_k_{k}" for k in M.PROBLEMS["kinds"]} | {f"mk_per_{u}" for u in M.MARKET["compare"]["units"]}
         self.assertEqual((sorted(used - words), sorted(words - used)), ([], []))
 
-    def test_a_category_with_its_own_rules_stays_closed(self):
-        self.assertEqual(M.find([item("a", category="alcohol"), item("b", category="pharmacy")])["ids"], [])
+    def test_a_category_with_its_own_rules_shows_only_what_may_be_sold(self):
+        self.assertEqual(M.find([item("a", category="alcohol"), item("b", category="pharmacy"), item("c", category="alcohol", open=True)])["ids"], ["c"])
 
     def test_money_never_moves_a_result(self):
         plain, paid = item("a", listed=5), item("b", listed=1, sponsored=True, paid=10**9, plan="max")

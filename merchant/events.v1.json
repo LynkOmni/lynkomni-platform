@@ -822,6 +822,14 @@
    ],
    "note": "An order took its next step or ended, with the shop's reason where it gave one."
   },
+  "MarketFoodWaiting": {
+   "written_by": "cloud",
+   "payload": [
+    "order_id",
+    "minutes"
+   ],
+   "note": "Hot food has waited nearly as long as it may since it was ready; told once each time it was made."
+  },
   "MarketOrderReceived": {
    "written_by": "cloud",
    "payload": [
