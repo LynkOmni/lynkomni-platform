@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "ae15c7e98353b7b153fa61d0c15907614e42aaa30981c0010f94cf28c326360a",
+ "source_sha256": "ce806898f643bcf9dd63428d9eed1b2c46d822fc7101b962d050f12888bf754a",
  "texts": {
   "active_sessions": "活动会话",
   "add_passkey": "添加通行密钥",
@@ -187,7 +187,7 @@
   "overview_security_todo": "添加第二台设备",
   "overview_welcome": "您好，{name}",
   "page_answers": "我的回答",
-  "page_assist": "LynkAssist 记录",
+  "page_assist": "与 LynkAssist 聊天",
   "page_attendance": "我的信息（考勤）",
   "page_billing": "订阅与账单",
   "page_businesses": "企业与组织",

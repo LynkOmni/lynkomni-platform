@@ -435,6 +435,7 @@
     "loyalty",
     "growth",
     "assistant",
+    "assistant_chat",
     "agents",
     "flows",
     "campaigns",

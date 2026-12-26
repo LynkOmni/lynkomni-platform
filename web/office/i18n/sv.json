@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "6e5ff90ddd262c818c468368c27f0119ba505ee418e3179a8b41ec441ae2b0b4",
+ "source_sha256": "76581a547a9efa791189d41efe1d9a20e4451bbdd191fcde5adf54aaa6435136",
  "texts": {
   "acl_accounts_added": "{n} konton tillagda.",
   "acl_accounts_how": "Lägg till så många konton du behöver: skriv vart och ett på en rad, lägg till rader eller klistra in dem från ett kalkylark.",
@@ -7468,6 +7468,7 @@
   "of_page_acc_taxcodes": "Skattekoder",
   "of_page_ag_agents": "AI-agenter",
   "of_page_ag_audit": "Agentlogg",
+  "of_page_ag_chat": "Chatta med LynkAssist",
   "of_page_ag_evals": "Agentutvärdering",
   "of_page_ag_outlook": "Utsikter och ovanliga siffror",
   "of_page_ag_runs": "Agentkörningar",

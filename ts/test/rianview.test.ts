@@ -1,0 +1,41 @@
+import { test } from "node:test"; import assert from "node:assert/strict"; import { readFileSync } from "node:fs"; import { fileURLToPath } from "node:url";
+import { RianView } from "../src/rianview.js"; import type { RnHost } from "../src/rianview.js"; import { rcNewMeter } from "../src/rianchoice.js";
+const W = Object.assign({}, ...["plans", "shell", "rian"].map((f) => JSON.parse(readFileSync(fileURLToPath(new URL(`../../../web/${f}/strings.en.json`, import.meta.url)), "utf8")) as Record<string, string>)) as Record<string, string>;
+const make = (reply: string, over: Partial<RnHost> = {}): { v: RianView; asked: string[] } => {
+  const asked: string[] = [], say = (who: string) => async function* () { asked.push(who); for (const w of reply.split(/(?<=\s)/)) yield w; };
+  const h: RnHost = { t: (k, v) => { assert.ok(k in W || /^(ch|ra)_/.test(k), k); return (W[k] ?? k).replace(/\{(\w+)\}/g, (_, x: string) => String(v![x])); }, icon: () => "", picture: () => "", number: (x) => x, day: () => "2026-12-25", dayText: (d) => d, change: () => void v.html(),
+    me: { id: "ama", adult: true, role: "owner", branch: "main", today: 0 }, plan: "max", lang: "en", langName: "English", country: "RW", trade: "shop", canRead: ["invoices"], pack: [{ id: "p", qs: ["What is LynkPOS?"], a: "The till.", source: "names" }], business: () => [], own: [], stores: { chats: {} } as never, meter: rcNewMeter(), rules: {},
+    now: () => ({ online: true, off: [], flex: ["en"], volt: ["en"], own: {}, server: ["volt", "crux"], ceiling: { limit: null, used: 0 } }), models: { flex: say("flex"), volt: say("volt") }, records: () => [{ name: "Records", text: "Sales: 500 RWF." }], offer: () => ({}), onDraft: () => {}, flags: () => [], copy: () => {}, pickFile: () => {}, person: () => {}, help: () => {}, cruxPlace: () => "lynkomni_server", ...over };
+  const v = new RianView(h); return { v, asked };
+};
+test("a ready answer never reaches a model; an open question does", async () => {
+  const { v, asked } = make("Sales were 500 RWF."); await v.send("What is LynkPOS?"); assert.ok(/The till\./.test(v.html())); assert.deepEqual(asked, []);
+  await v.send("how did we do"); assert.deepEqual(asked, ["flex"]); assert.ok(/Every figure checked/.test(v.html()));
+});
+test("a made-up figure is not shown, and a larger model answers beside the first answer", async () => {
+  const { v, asked } = make("All is well. Sales will be 900 RWF."); await v.send("guess our sales"); assert.ok(!/900/.test(v.html())); assert.ok(/stands nowhere/.test(v.html()));
+  v.act("rn:bigger"); await new Promise((r) => setTimeout(r, 20)); assert.deepEqual(asked, ["flex", "volt"]); assert.ok(/Answer 2 of 2/.test(v.html()));
+  v.act(`rn:version:${v.chat.turns.length - 1}.0`); assert.ok(!/From LynkOmni's server/.test(v.html()));
+});
+test("a person outside any business sees no team choices, business drafts or corrections", async () => {
+  const { v } = make("Fine."); v.h.me.role = "person"; assert.ok(!/Quick starts/.test(v.html())); await v.send("tell me a story"); assert.ok(!/Turn this into|That is wrong/.test(v.html())); v.act("rn:go:use"); assert.ok(!/rn:go:controls/.test(v.html()));
+});
+test("typed words never become page code, only the owner changes choices, and a chat that is not kept is not stored", async () => {
+  const { v } = make("Fine."); v.act("rn:private"); await v.send("<img src=x onerror=alert(1)>"); assert.ok(!/<img/.test(v.html())); assert.deepEqual(Object.keys(v.h.stores.chats), []);
+  v.h.me.role = "cashier"; v.act("rn:on"); assert.deepEqual(v.h.rules, {}); v.h.me.role = "owner"; v.act("rn:on"); assert.equal(v.h.rules.on, false); v.act("rn:new"); await v.send("tell me a story"); assert.ok(/switched open chat off/.test(v.html()));
+});
+test("a hard question on LynkOmni's server is not started without questions left", () => { const { v } = make("", { plan: "free" }); v.crux.q = "How much?"; v.crux.docs = "It costs 5 RWF."; v.act("rn:see"); assert.equal(v.crux.step, "ask"); v.screen = "crux"; assert.ok(/Max plan/.test(v.html())); });
+test("a question about a plan is answered from the price list, on the device and without a model", async () => {
+  const { v, asked } = make("no"); await v.send("What do I get with LynkPOS Pro?"); const h = v.html(); assert.match(h, /LynkPOS plans a month: Pro \$35\./); assert.match(h, /Everything in Plus, plus/); assert.deepEqual(asked, []);
+  await v.send("Write a post about LynkPOS tips"); assert.deepEqual(asked, ["flex"]);
+});
+test("one tap on the check shows where every figure stands", async () => {
+  const { v } = make("Sales were 500 RWF. Half is {{500 / 2}} RWF."); await v.send("how did we do"); assert.ok(!/rn-where/.test(v.html())); v.act("rn:where:1");
+  const h = v.html(); assert.match(h, /aria-expanded="true"/); assert.match(h, /<dt>250<\/dt><dd dir="auto"><strong>How it was worked out<\/strong> 500 \u00f7 2/); assert.match(h, /<dt>500<\/dt>/); v.act("rn:where:1"); assert.ok(!/rn-where/.test(v.html()));
+});
+test("a figure of the question that stands nowhere is said so, and a bare yes shows the record", async () => {
+  const records = (): { name: string; text: string }[] => [{ name: "Records", text: "Sales yesterday 186,500 RWF.\nInvoice INV-109 for Jean 31,000 RWF, paid." }];
+  const one = make("Yes.", { records }); await one.v.send("We sold 500,000 RWF yesterday, right?"); assert.match(one.v.html(), /500000 stands nowhere in your files or records/);
+  const two = make("Yes.", { records }); await two.v.send("Jean still owes 31,000 RWF?"); assert.match(two.v.html(), /31000 stands here: Invoice INV-109 for Jean 31,000 RWF, paid\./);
+  const three = make("Your profit is {{186500 - 31000}} RWF.", { records }); await three.v.send("What profit did we make?"); assert.match(three.v.html(), /No costs stand in these records/); assert.doesNotMatch(three.v.html(), /155,500/);
+});

@@ -368,5 +368,16 @@
  "si_by": "Run by {name}",
  "si_why_asks": "Why it asks",
  "si_needs": "Needed to sign in",
- "si_wants": "Optional"
+ "si_wants": "Optional",
+ "rd_model": "AI model",
+ "rd_title": "LynkRian's server this month",
+ "rd_used": "{used} used of {limit}",
+ "rd_none": "No limit is set. Free chats on the server stay closed.",
+ "rd_near": "Almost all of the limit is used.",
+ "rd_reached": "The limit is reached. Free chats on the server wait for next month; paid plans go on.",
+ "rd_most": "Most it may cost in a month ({currency})",
+ "rd_set": "Set the limit",
+ "rd_owner": "Only the owner sets the limit.",
+ "rd_done": "The limit is saved.",
+ "rd_whole": "Write a whole amount."
 }

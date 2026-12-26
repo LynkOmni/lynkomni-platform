@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr",
  "native": "Српски",
- "source_sha256": "9b1554c19f1217abd74cbcb5e889f7e118cc673fc81d104b843e4a345bda6198",
+ "source_sha256": "4c5c88b55f32444f4a8981fca0559bacbd4536612ac917adece08ebed6e27486",
  "texts": {
   "account": "Налог",
   "active": "Активно",
@@ -233,6 +233,7 @@
   "it_approvals": "Одобрења",
   "it_ask": "Поставите питање",
   "it_assistant": "Асистент",
+  "it_assistant_chat": "Ћаскање са LynkAssist",
   "it_attendance": "Присуство",
   "it_audit_export": "Извоз за ревизију",
   "it_automations": "Аутоматизације",

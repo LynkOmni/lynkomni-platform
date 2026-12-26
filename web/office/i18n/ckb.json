@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ckb",
  "native": "کوردی",
- "source_sha256": "6e5ff90ddd262c818c468368c27f0119ba505ee418e3179a8b41ec441ae2b0b4",
+ "source_sha256": "76581a547a9efa791189d41efe1d9a20e4451bbdd191fcde5adf54aaa6435136",
  "texts": {
   "acl_accounts_added": "{n} هەژمار زیادکران.",
   "acl_accounts_how": "هەر ئەوەندە هەژمار کە پێویستتە زیاد بکە: هەر یەکێک لە ڕیزێکدا بنووسە، ڕیز زیاد بکە، یان لە خشتەیەکەوە بیلکێنە.",
@@ -7468,6 +7468,7 @@
   "of_page_acc_taxcodes": "کۆدەکانی باج",
   "of_page_ag_agents": "بریکارە زیرەکە دەستکردەکان",
   "of_page_ag_audit": "تۆماری بریکاران",
+  "of_page_ag_chat": "گفتوگۆ لەگەڵ LynkAssist",
   "of_page_ag_evals": "هەڵسەنگاندنی بریکاران",
   "of_page_ag_outlook": "داهاتوو و ژمارە نائاساییەکان",
   "of_page_ag_runs": "کارپێکردنی بریکاران",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "ac086b2677fed909a2af5657b5bad189b10043ab89a49f418093d23a03732748",
+ "source_sha256": "a320ab307911ee9d06a9d34845d8c4433025bf25654103c92007059094936d93",
  "texts": {
   "nma_academy": "Tạo và học khóa học, với bài học và chứng chỉ.",
   "nma_acc": "Giữ sổ sách, chi phí và báo cáo luôn ngăn nắp.",
@@ -55,6 +55,7 @@
   "nma_queue": "Phát số thứ tự và gọi lần lượt từng người, không chen lấn.",
   "nma_recover": "Theo dõi các khoản thanh toán thất bại để khách có thể trả lại.",
   "nma_rewards": "Thưởng khách quen bằng điểm, ưu đãi và thẻ quà tặng.",
+  "nma_rian": "AI bên trong LynkAssist trả lời câu hỏi mở và kiểm tra các con số.",
   "nma_safety": "Báo cáo sự cố an toàn và nhận trợ giúp nhanh.",
   "nma_school": "Điều hành nhà trường: các lớp, học phí, điểm số và phụ huynh.",
   "nma_sdk": "Bộ mã dựng sẵn để tạo ứng dụng.",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "bb5d06a572fbf3159f6981ed955a0b4e82e186f5a688e21eb657dba7ec65887b",
+ "source_sha256": "b5ccad17587c9df4fe5e204f876db5f481a2d00c27adc398aecf6c7e02b8d272",
  "texts": {
   "aq_acts": "Có thể thực hiện sau khi người đó đồng ý.",
   "aq_all": "Mọi việc LynkAssist làm",
@@ -375,6 +375,17 @@
   "si_x_stop": "Ba người nói họ đã bị lừa",
   "si_x_why": "Để đơn hàng sẵn sàng khi bạn đến",
   "si_yes": "Có, mọi người đều dùng được",
-  "title": "Trung tâm điều khiển"
+  "title": "Trung tâm điều khiển",
+  "rd_done": "Đã lưu giới hạn.",
+  "rd_model": "Mô hình AI",
+  "rd_most": "Chi phí cao nhất mỗi tháng ({currency})",
+  "rd_near": "Gần hết giới hạn.",
+  "rd_none": "Chưa đặt giới hạn. Trò chuyện miễn phí trên máy chủ vẫn đóng.",
+  "rd_owner": "Chỉ chủ sở hữu đặt giới hạn.",
+  "rd_reached": "Đã đến giới hạn. Trò chuyện miễn phí trên máy chủ chờ sang tháng sau; các gói trả phí vẫn chạy.",
+  "rd_set": "Đặt giới hạn",
+  "rd_title": "Máy chủ LynkRian tháng này",
+  "rd_used": "Đã dùng {used} trên {limit}",
+  "rd_whole": "Hãy viết một số tiền nguyên."
  }
 }

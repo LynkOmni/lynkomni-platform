@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "bb5d06a572fbf3159f6981ed955a0b4e82e186f5a688e21eb657dba7ec65887b",
+ "source_sha256": "b5ccad17587c9df4fe5e204f876db5f481a2d00c27adc398aecf6c7e02b8d272",
  "texts": {
   "aq_acts": "對方同意後可以執行操作。",
   "aq_all": "LynkAssist 所做的一切",
@@ -375,6 +375,17 @@
   "si_x_stop": "三個人說自己受騙了",
   "si_x_why": "讓您到達時訂單已準備好",
   "si_yes": "是,所有人都可以使用",
-  "title": "控制中心"
+  "title": "控制中心",
+  "rd_done": "上限已儲存。",
+  "rd_model": "AI 模型",
+  "rd_most": "每月最高費用（{currency}）",
+  "rd_near": "上限幾乎用完。",
+  "rd_none": "尚未設定上限。伺服器上的免費聊天維持關閉。",
+  "rd_owner": "只有擁有者可以設定上限。",
+  "rd_reached": "已達到上限。伺服器上的免費聊天等到下個月；付費方案繼續運作。",
+  "rd_set": "設定上限",
+  "rd_title": "本月 LynkRian 伺服器",
+  "rd_used": "已用 {used}，上限 {limit}",
+  "rd_whole": "請輸入整數金額。"
  }
 }

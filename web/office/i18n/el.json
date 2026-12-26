@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "el",
  "native": "Ελληνικά",
- "source_sha256": "6e5ff90ddd262c818c468368c27f0119ba505ee418e3179a8b41ec441ae2b0b4",
+ "source_sha256": "76581a547a9efa791189d41efe1d9a20e4451bbdd191fcde5adf54aaa6435136",
  "texts": {
   "acl_accounts_added": "Προστέθηκαν {n} λογαριασμοί.",
   "acl_accounts_how": "Προσθέστε όσους λογαριασμούς χρειάζεστε: πληκτρολογήστε τον καθένα σε μια γραμμή, προσθέστε γραμμές ή επικολλήστε τους από υπολογιστικό φύλλο.",
@@ -7468,6 +7468,7 @@
   "of_page_acc_taxcodes": "Φορολογικοί κωδικοί",
   "of_page_ag_agents": "Πράκτορες ΤΝ",
   "of_page_ag_audit": "Αρχείο πρακτόρων",
+  "of_page_ag_chat": "Συνομιλία με το LynkAssist",
   "of_page_ag_evals": "Αξιολόγηση πρακτόρων",
   "of_page_ag_outlook": "Προοπτικές και ασυνήθιστα ποσά",
   "of_page_ag_runs": "Εκτελέσεις πρακτόρων",

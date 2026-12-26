@@ -109,6 +109,46 @@
   },
   {
    "@type": "Question",
+   "name": "予約をキャンセルするにはどうすればよいですか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "予約を開いて「キャンセル」を選びます。確定する前に、戻る金額が表示されます。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "注文した品が届きません。どうすればよいですか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "注文を開いてお店に知らせてください。48時間以内に返事がなければ、LynkSupportの担当者が判断します。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "両替のとき、LynkOmniはお金を預かりますか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "いいえ。お金を動かすのは認可を受けた提携先で、両替はその提携先の回答があって初めて完了します。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "地図はインターネットなしで使えますか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "はい。インターネットがあるうちに、その地域をスマートフォンにダウンロードしてください。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "子どもの学校の記録は誰が見られますか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "必要とする学校の職員と、学校と法律が認めた保護者だけです。"
+   }
+  },
+  {
+   "@type": "Question",
    "name": "買い手や売り手と安全に会うには?",
    "acceptedAnswer": {
     "@type": "Answer",

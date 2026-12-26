@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "bb5d06a572fbf3159f6981ed955a0b4e82e186f5a688e21eb657dba7ec65887b",
+ "source_sha256": "b5ccad17587c9df4fe5e204f876db5f481a2d00c27adc398aecf6c7e02b8d272",
  "texts": {
   "aq_acts": "Darf handeln, nachdem die Person zugestimmt hat.",
   "aq_all": "Alles, was LynkAssist tut",
@@ -375,6 +375,17 @@
   "si_x_stop": "Drei Personen sagten, sie seien getäuscht worden",
   "si_x_why": "Damit Ihre Bestellungen bei Ankunft bereit sind",
   "si_yes": "Ja, alle dürfen sie nutzen",
-  "title": "Kontrollzentrum"
+  "title": "Kontrollzentrum",
+  "rd_done": "Die Grenze ist gespeichert.",
+  "rd_model": "KI-Modell",
+  "rd_most": "Höchste Kosten im Monat ({currency})",
+  "rd_near": "Fast die ganze Grenze ist verbraucht.",
+  "rd_none": "Es ist keine Grenze gesetzt. Kostenlose Chats auf dem Server bleiben geschlossen.",
+  "rd_owner": "Nur der Inhaber setzt die Grenze.",
+  "rd_reached": "Die Grenze ist erreicht. Kostenlose Chats auf dem Server warten bis zum nächsten Monat; bezahlte Tarife laufen weiter.",
+  "rd_set": "Grenze setzen",
+  "rd_title": "LynkRians Server in diesem Monat",
+  "rd_used": "{used} von {limit} verbraucht",
+  "rd_whole": "Geben Sie einen ganzen Betrag ein."
  }
 }

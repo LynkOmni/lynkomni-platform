@@ -5,6 +5,7 @@
 import { BOOKINGS } from "./bookings.generated.js";
 import { LiveBooking, bkAt, bkDate, bkDay, bkMinute, bkWeekday } from "./booklive.js";
 import type { Bk, BkAsk, BkKind, BkRes, BkRule, BkService, BkUnit, BkWay } from "./booklive.js";
+import type { RtBooking } from "./riantasks.js";
 import { LiveBookingPlus } from "./bookplus.js";
 import { noticeHtml } from "./errorbox.js";
 import { DataGrid } from "./datagrid.js";
@@ -32,6 +33,19 @@ export class BookView {
   private people: { id: string; role: string }[] = BO_STAFF.map((p) => ({ id: p.id, role: p.role }));
   private B!: LiveBooking; private X!: LiveBookingPlus; private H!: LiveHotel; private hp!: HotelPages; private codes = new Map<string, string>(); private fresh = ""; private outText = "";
   constructor(private c: BoCtx) { this.day = c.today; this.now = Date.parse(`${c.today}T08:00:00Z`) / 1000; this.make(); }
+  /** Tomorrow's bookings for LynkAssist's one-tap task: what is booked and which place, never for whom; a class or tour is one line with its number of people. Null while there is none at all. */
+  forTomorrow(): RtBooking[] | null {
+    const B = this.B, out: RtBooking[] = []; if (!B.bookings.length) return null;
+    for (const p of B.places) { const day = bkDay(bkDate(this.now, p.zone), 1), from = bkAt(day, 0, p.zone), shared = new Map<string, { row: RtBooking; name: string; guests: number }>();
+      for (const d of B.day(p.id, day, this.who) ?? []) {
+        if (d.from < from || d.state === "held" || d.state === "cancelled" || d.state === "no_show") continue;
+        const b = B.get(d.booking)!, name = B.service(d.service)!.name, row: RtBooking = { id: d.booking, day, start: bkMinute(d.from, p.zone), end: Math.min(1440, bkMinute(d.from, p.zone) + Math.round((d.to - d.from) / 60)), with: [name, d.units.map((u) => B.units.find((x) => x.id === u)?.name ?? "").filter(Boolean).join(", ")].filter(Boolean).join(" \u00b7 "), state: d.state === "asked" ? "booked" : "confirmed", clash: d.clash }, s = b.session ? shared.get(b.session) : undefined;
+        if (s) { s.guests += d.guests; s.row.with = `${s.name} (${s.guests})`; if (d.clash) s.row.clash = true; if (row.state === "booked") s.row.state = "booked"; continue; }
+        if (b.session) { row.with = `${name} (${d.guests})`; shared.set(b.session, { row, name, guests: d.guests }); }
+        out.push(row);
+      } }
+    return out;
+  }
   private make(): void {
     const dg = (x: string): string => shaHex(sha256(shaUtf8(x.trim().toUpperCase())));
     this.B = new LiveBooking(this.people, () => this.now, { code: () => this.code(8), digest: dg });

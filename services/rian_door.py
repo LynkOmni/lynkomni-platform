@@ -1,0 +1,103 @@
+"""The owner's page (ts/src/rianowndoor.ts) and the shop's own computer (services/rian_shop.py) on the same machine. The desktop app opens
+the door and hands its page the key of this start. It listens to this computer only, answers no other page or name for it, and every action still
+passes the owner's role in services/rian_host.py."""
+import http.server, json, secrets, threading
+
+from services import rian_host
+
+MOST = 20_000
+
+
+class Door:
+    """sources() -> where parts of a speech model come from (services/rian_package.py fetch). origin: the address of the app's own page."""
+    def __init__(self, shop, address, origin, sources=lambda: [], port=0):
+        self.shop, self.address, self.origin, self.sources, self.key, self.last = shop, address, origin, sources, secrets.token_urlsafe(32), {}
+        door = self
+
+        class H(http.server.BaseHTTPRequestHandler):
+            def log_message(self, *a): pass
+
+            def _head(self, code, size=0):
+                self.send_response(code)
+                self.send_header("Access-Control-Allow-Origin", door.origin)
+                self.send_header("Access-Control-Allow-Headers", "authorization, content-type")
+                self.send_header("Access-Control-Allow-Private-Network", "true")
+                self.send_header("Cache-Control", "no-store")
+                self.send_header("Content-Type", "application/json")
+                self.send_header("Content-Length", str(size))
+                self.end_headers()
+
+            def _ours(self):                                                  # another website, or another name pointed at this computer, gets nothing
+                return self.headers.get("Origin") == door.origin and self.headers.get("Host") == f"127.0.0.1:{door.port}"
+
+            def do_OPTIONS(self):
+                self._head(204 if self._ours() else 404)
+
+            def do_POST(self):
+                size = self.headers.get("Content-Length", "")
+                given = (self.headers.get("Authorization") or "").encode()
+                if self.path != "/own" or not self._ours() or not size.isdigit() or int(size) > MOST or not secrets.compare_digest(given, b"Bearer " + door.key.encode()):
+                    return self._head(404)
+                try:
+                    a = json.loads(self.rfile.read(int(size)))
+                    out = door.do(a["person"], a["do"], a.get("args") or {})
+                except (KeyError, TypeError, ValueError):
+                    out = {"ok": False, "why": "unknown"}
+                out = json.dumps(out, ensure_ascii=False).encode()
+                self._head(200, len(out))
+                self.wfile.write(out)
+        self.http = http.server.ThreadingHTTPServer(("127.0.0.1", port), H)
+        self.http.daemon_threads = True
+        self.port = self.http.server_port
+        threading.Thread(target=self.http.serve_forever, daemon=True).start()
+
+    def close(self):
+        self.http.shutdown()
+        self.http.server_close()
+
+    def do(self, person, do, a):
+        s, h = self.shop, self.shop.host
+        role = h.people.get(person, {}).get("role")
+        if role != "owner":
+            return {"ok": False, "why": "role"}
+        if do == "turn":
+            r = s.switch(role, a["on"] is True, s.host.beside)
+            if r["ok"] and h.on:
+                s.start(self.address)
+        elif do in ("device", "computer"):
+            r = h.invite(role, a["name"], a["people"]) if do == "device" else h.invite_computer(role, a["name"])
+            if r["ok"]:
+                if s.wifi is None:
+                    return {"ok": False, "why": "off", "state": self.state()}
+                r = {"ok": True, "ticket": rian_host.ticket(r, self.address, s.wifi.server_port)}
+        elif do == "remove":
+            r = h.remove(role, a["key"])
+        elif do == "hours":
+            s.line.set_hours(role, *(a["hours"] or (None, None)))
+            r = {"ok": True}
+        elif do == "ear" and h.ears:
+            r = self._ear(role, a["model"], a["what"])
+        elif do == "state":
+            r = {"ok": True}
+        else:
+            return {"ok": False, "why": "unknown"}
+        return {**r, "state": self.state()}
+
+    def _ear(self, role, model, what):
+        ears = self.shop.host.ears
+        if what == "stop":
+            return ears.stop(role)
+        if what == "remove":
+            return ears.remove(role, model)
+        if what != "get":
+            return {"ok": False, "why": "unknown"}
+        look = ears.may(model)
+        if look["ok"]:                                                        # the download goes on behind the page
+            threading.Thread(target=lambda: self.last.update({model: ears.fetch(role, model, self.sources())["why"]}), daemon=True).start()
+        return look
+
+    def state(self):
+        """What ts/src/rianownview.ts RnOwnState holds."""
+        s, h = self.shop, self.shop.host
+        out = {"on": h.on, "weak": not set(rian_host.strong_enough(s.facts())["models"]) & {"flex", "volt"}, "used": (1 if h.on else 0) + h.beside + len(h.computers()), "devices": h.devices(), "computers": h.computers(), "hours": s.line.hours()}
+        return {**out, "speech": h.ears.rows()} if h.ears else out

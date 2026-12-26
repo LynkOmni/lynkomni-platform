@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fa",
  "native": "فارسی",
- "source_sha256": "6e5ff90ddd262c818c468368c27f0119ba505ee418e3179a8b41ec441ae2b0b4",
+ "source_sha256": "76581a547a9efa791189d41efe1d9a20e4451bbdd191fcde5adf54aaa6435136",
  "texts": {
   "acl_accounts_added": "{n} حساب اضافه شد.",
   "acl_accounts_how": "هر تعداد حساب که لازم دارید اضافه کنید: هر کدام را در یک ردیف بنویسید، ردیف اضافه کنید یا از صفحه‌گسترده بچسبانید.",
@@ -7468,6 +7468,7 @@
   "of_page_acc_taxcodes": "کدهای مالیاتی",
   "of_page_ag_agents": "عامل‌های هوش مصنوعی",
   "of_page_ag_audit": "گزارش عامل‌ها",
+  "of_page_ag_chat": "گفتگو با LynkAssist",
   "of_page_ag_evals": "ارزیابی عامل‌ها",
   "of_page_ag_outlook": "چشم‌انداز و رقم‌های غیرعادی",
   "of_page_ag_runs": "اجراهای عامل‌ها",

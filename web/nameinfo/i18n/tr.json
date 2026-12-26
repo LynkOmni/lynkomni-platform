@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "ac086b2677fed909a2af5657b5bad189b10043ab89a49f418093d23a03732748",
+ "source_sha256": "a320ab307911ee9d06a9d34845d8c4433025bf25654103c92007059094936d93",
  "texts": {
   "nma_academy": "Dersler ve sertifikalarla kurs oluşturun ve alın.",
   "nma_acc": "Defterlerinizi, giderlerinizi ve raporlarınızı düzenli tutun.",
@@ -55,6 +55,7 @@
   "nma_queue": "Sıra numarası verin ve insanları kalabalık olmadan sırayla çağırın.",
   "nma_recover": "Başarısız ödemeleri takip edin, müşteriler yeniden ödeyebilsin.",
   "nma_rewards": "Sadık müşterileri puan, teklif ve hediye kartlarıyla ödüllendirin.",
+  "nma_rian": "LynkAssist içinde açık soruları yanıtlayan ve rakamları kontrol eden yapay zekâ.",
   "nma_safety": "Bir güvenlik sorunu bildirin ve hızlıca yardım alın.",
   "nma_school": "Bir okul yönetin: sınıflar, ücretler, notlar ve veliler.",
   "nma_sdk": "Uygulama geliştirmek için hazır kod setleri.",

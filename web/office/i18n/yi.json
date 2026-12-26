@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yi",
  "native": "ייִדיש",
- "source_sha256": "6e5ff90ddd262c818c468368c27f0119ba505ee418e3179a8b41ec441ae2b0b4",
+ "source_sha256": "76581a547a9efa791189d41efe1d9a20e4451bbdd191fcde5adf54aaa6435136",
  "texts": {
   "acl_accounts_added": "{n} חשבונות צוגעלייגט.",
   "acl_accounts_how": "לייגט צו אַזוי פֿיל חשבונות ווי איר דאַרפֿט: שרײַבט איינעם אין יעדער שורה, לייגט צו שורות, אָדער קלעפּט זיי אַרײַן פֿון אַ טאַבעלע.",
@@ -7468,6 +7468,7 @@
   "of_page_acc_taxcodes": "שטײַער קאָדן",
   "of_page_ag_agents": "קי־אַגענטן",
   "of_page_ag_audit": "זשורנאַל פֿון אַגענטן",
+  "of_page_ag_chat": "שמועסן מיט LynkAssist",
   "of_page_ag_evals": "אָפּשאַצונג פֿון אַגענטן",
   "of_page_ag_outlook": "אויסזיכט און אומגעוויינלעכע ציפֿערן",
   "of_page_ag_runs": "לויפֿן פֿון אַגענטן",

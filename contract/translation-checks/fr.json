@@ -37,9 +37,9 @@
     "two_passes",
     "voice"
    ],
-   "date": "2026-12-25",
-   "fingerprint": "07cc64d4fb81113d81142081e514870f6bc135e05359a1ed40dcc979db7e3c1d",
-   "retranslated": 0,
+   "date": "2026-12-26",
+   "fingerprint": "2ad46c44e825e4d897efed535ff32e28eeb453d409fd53e4ff75a1dfcb55a02a",
+   "retranslated": 2,
    "texts": 529
   },
   "assist": {
@@ -275,10 +275,10 @@
     "two_passes",
     "voice"
    ],
-   "date": "2026-12-25",
-   "fingerprint": "4edd594e6993d5eef400a5d020d3fbda42471dc7736e3be91552a90daf97fadf",
-   "retranslated": 9,
-   "texts": 224
+   "date": "2026-12-26",
+   "fingerprint": "dd49559a7021473ab665dc86b217996d08425661cd4bd8652867ea3a7deeb6d7",
+   "retranslated": 1,
+   "texts": 284
   },
   "ideas": {
    "checks": [
@@ -401,10 +401,10 @@
     "two_passes",
     "voice"
    ],
-   "date": "2026-12-25",
-   "fingerprint": "3c489f06a270251c0cd122c1305319c3623d273be165c19c27545a2036888cc9",
-   "retranslated": 0,
-   "texts": 804
+   "date": "2026-12-26",
+   "fingerprint": "da4e868022a4a0fb886c14e7d9955d1d430ab6bebdee4df4272202012669a7b8",
+   "retranslated": 6,
+   "texts": 805
   },
   "mesh-relay": {
    "checks": [
@@ -443,10 +443,10 @@
     "two_passes",
     "voice"
    ],
-   "date": "2026-12-25",
-   "fingerprint": "e82c44d58e19624b6d2322a38e3f1b329aa44b818a9567b20b3743888e6f9aec",
-   "retranslated": 0,
-   "texts": 65
+   "date": "2026-12-26",
+   "fingerprint": "25ca5d24e6d4c87fea89c35641487377266b882d09b4d802cbe7e7eef0444197",
+   "retranslated": 6,
+   "texts": 66
   },
   "names": {
    "checks": [
@@ -457,10 +457,10 @@
     "two_passes",
     "voice"
    ],
-   "date": "2026-12-24",
-   "fingerprint": "acb99720a4579d6d91e0077c6e7131cff401b7d5186e2cc9d59ab05eadb3221d",
+   "date": "2026-12-25",
+   "fingerprint": "16307da7f69098fc57504bfaa4aa5777c3a0d4454725e71eb96677509b04254a",
    "retranslated": 1,
-   "texts": 86
+   "texts": 87
   },
   "navigation": {
    "checks": [
@@ -615,6 +615,20 @@
    "fingerprint": "d5618073d3100f869aaf4d400dcd1e4af77cd679a7726d75cb687e0249d14aa1",
    "retranslated": 0,
    "texts": 5
+  },
+  "rian": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-26",
+   "fingerprint": "c93003252a5a102d2ad793b82642ee77645d05863090911078fec4fbcfdc4ce0",
+   "retranslated": 9,
+   "texts": 366
   },
   "rider-phone": {
    "checks": [

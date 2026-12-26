@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "bb5d06a572fbf3159f6981ed955a0b4e82e186f5a688e21eb657dba7ec65887b",
+ "source_sha256": "b5ccad17587c9df4fe5e204f876db5f481a2d00c27adc398aecf6c7e02b8d272",
  "texts": {
   "aq_acts": "Kişi evet dedikten sonra işlem yapabilir.",
   "aq_all": "LynkAssist’in yaptığı her şey",
@@ -375,6 +375,17 @@
   "si_x_stop": "Üç kişi kandırıldığını söyledi",
   "si_x_why": "Geldiğinizde siparişleriniz hazır olsun diye",
   "si_yes": "Evet, herkes kullanabilir",
-  "title": "Kontrol merkezi"
+  "title": "Kontrol merkezi",
+  "rd_done": "Sınır kaydedildi.",
+  "rd_model": "Yapay zekâ modeli",
+  "rd_most": "Aylık en yüksek maliyet ({currency})",
+  "rd_near": "Sınırın neredeyse tamamı kullanıldı.",
+  "rd_none": "Sınır belirlenmedi. Sunucudaki ücretsiz sohbetler kapalı kalır.",
+  "rd_owner": "Sınırı yalnızca işletme sahibi belirler.",
+  "rd_reached": "Sınıra ulaşıldı. Sunucudaki ücretsiz sohbetler gelecek ayı bekler; ücretli planlar devam eder.",
+  "rd_set": "Sınırı belirleyin",
+  "rd_title": "Bu ay LynkRian sunucusu",
+  "rd_used": "{limit} içinden {used} kullanıldı",
+  "rd_whole": "Tam bir tutar yazın."
  }
 }

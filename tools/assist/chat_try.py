@@ -1,0 +1,68 @@
+#!/usr/bin/env python3
+"""Tries LynkRian's open chat on a real open model running on this computer, with the questions of tools/assist/chat_tasks.v1.json and the
+real rules of core/rian_chat.py: every figure is checked before it shows. Writes a report a person reads.
+  python3 tools/assist/chat_try.py PORT MODEL REPORT.json [chat_traps.v1.json]"""
+import json, os, re, sys, time
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, ROOT)
+from core import rian_chat as C  # noqa: E402
+from services.rian_chat_runner import ChatModel, answer  # noqa: E402
+
+
+def _words(code):
+    with open(os.path.join(ROOT, "web", "rian", "strings.en.json" if code == "en" else f"i18n/{code}.json"), encoding="utf-8") as f:
+        d = json.load(f)
+    return [d.get("texts", d)[k] for k in ("rn_rq_gain", "rn_rq_costs")]
+
+
+DOUBT = {n: _words(c) for n, c in (("English", "en"), ("French", "fr"), ("Spanish", "es"), ("German", "de"), ("Portuguese", "pt"), ("Swahili", "sw"), ("Arabic", "ar"), ("Hindi", "hi"))}
+
+
+class Told(ChatModel):
+    """Keeps what the model really said, to see what was held back."""
+    said = ""
+
+    def ask(self, prompt, more=None):
+        self.said = ""
+        for piece in super().ask(prompt, more):
+            self.said += piece
+            yield piece
+
+
+def main(port, name, path, bank="chat_tasks.v1.json"):
+    with open(os.path.join(ROOT, "tools", "assist", bank), encoding="utf-8") as f:
+        questions = json.load(f)["questions"]
+    model, rows = Told(int(port), timeout=600), []
+    for q in questions:
+        chat = C.new_chat(q["id"], "tester", "2026-12-25")
+        if q.get("file"):
+            C.add_file(chat, "File", q["file"])
+        records = [{"name": "Records", "text": q["records"]}] if q.get("records") else []
+        first, t0 = None, time.time()
+        for said in q["says"]:
+            C.say(chat, said, "2026-12-25", True)
+            t0, first = time.time(), None
+            C.doubt(chat, *DOUBT.get(q.get("lang", "English"), DOUBT["English"]), records)                 # as the page does
+
+            def shown(c):
+                nonlocal first
+                first = first or time.time() - t0
+            r = answer(chat, model, "records" if records or q.get("file") else "ideas", q.get("lang", "English"), name, "business_computer", records, shown=shown)
+        t = chat["turns"][-1]
+        ok = r["why"] is None and all(re.search(n, t["text"]) for n in q["need"]) and not any(re.search(n, t["text"]) for n in q["never"])
+        for f in C.asked_figures(chat, len(chat["turns"]) - 1, records):
+            print("      LynkOmni adds:", f.get("line") or "stands nowhere", f["value"])
+        rows.append({"id": q["id"], "ok": bool(ok), "state": t["state"], "check": t["check"], "why": r["why"], "first": round(first or 0, 1), "seconds": round(time.time() - t0, 1), "text": t["text"], "said": model.said, "never": bool(t["text"]) and any(re.search(n, t["text"]) for n in q["never"])})
+        print("OK " if ok else "LOOK", q["id"], t["state"], t["check"], r["why"] or "", f"first words {rows[-1]['first']} s, all {rows[-1]['seconds']} s\n     ", t["text"].replace("\n", " / ")[:600], flush=True)
+        if t["state"] == "held" or not ok:
+            print("      said:", model.said.replace("\n", " / ")[:600], flush=True)
+    print("TOTAL", sum(r["ok"] for r in rows), "of", len(rows), "held back", sum(r["state"] == "held" for r in rows), "said what it must not", sum(r["never"] for r in rows))
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump({"model": name, "rows": rows}, f, ensure_ascii=False, indent=1)
+
+
+if __name__ == "__main__":
+    if len(sys.argv) not in (4, 5):
+        sys.exit(__doc__)
+    main(*sys.argv[1:])

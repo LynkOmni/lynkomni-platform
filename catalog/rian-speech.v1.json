@@ -1,0 +1,39 @@
+{
+ "version": 1,
+ "note": "Speech to text on LynkOmni's own parts (owner, 25 December 2026; section 6 and 10 of the LynkRian plan). The reader is Whisper (MIT) run by whisper.cpp (MIT), on a business's own computer or LynkOmni's server; no provider. core/rian_speech.py holds the rules, services/rian_speech.py runs it. What was heard is always shown to the person before it is sent or used, and a figure in it is marked to look at. The sound is deleted as soon as it is read.",
+ "model": {"id": "whisper-large-v3-turbo", "repo": "openai/whisper-large-v3-turbo", "licence": "mit", "file_repo": "ggerganov/whisper.cpp", "file": "ggml-large-v3-turbo-q5_0.bin", "megabytes": 574},
+ "opens": {"errors_most_bp": 1500, "clips_least": 100, "rule": "A language opens when, on at least clips_least real recordings of different people, at most errors_most_bp of its words (of its letters where words are not parted by spaces) were heard wrong. Until then the microphone says that speech is coming soon in this language, and typing works."},
+ "open": ["bg", "de", "en", "es", "fil", "fr", "id", "it", "ja", "ms", "pt", "ru", "tr", "uk", "vi", "zh-Hans"],
+ "measured_note": "The trial behind each open language, on real recordings of read sentences (FLEURS, CC BY 4.0). No recording was made in a noisy shop yet, so what was heard always goes into the box to be read before it is sent.",
+ "measured": {"de": {"model": "whisper-large-v3-turbo", "clips": 100, "errors_bp": 400, "run": 51870960407, "day": "2026-12-26"}, "it": {"model": "whisper-large-v3-turbo", "clips": 100, "errors_bp": 330, "run": 51870960407, "day": "2026-12-26"}, "ru": {"model": "whisper-large-v3-turbo", "clips": 100, "errors_bp": 570, "run": 51870960407, "day": "2026-12-26"}, "uk": {"model": "whisper-large-v3-turbo", "clips": 100, "errors_bp": 760, "run": 51870960407, "day": "2026-12-26"}, "tr": {"model": "whisper-large-v3-turbo", "clips": 100, "errors_bp": 510, "run": 51870960407, "day": "2026-12-26"}, "bg": {"model": "whisper-large-v3-turbo", "clips": 100, "errors_bp": 1220, "run": 51870960407, "day": "2026-12-26"}, 
+  "ja": {"model": "whisper-large-v3-turbo", "clips": 100, "errors_bp": 570, "run": 51855882867, "day": "2026-12-25"},
+  "es": {"model": "whisper-large-v3-turbo", "clips": 100, "errors_bp": 280, "run": 51859666904, "day": "2026-12-26"},
+  "pt": {"model": "whisper-large-v3-turbo", "clips": 100, "errors_bp": 450, "run": 51859666904, "day": "2026-12-26"},
+  "id": {"model": "whisper-large-v3-turbo", "clips": 100, "errors_bp": 680, "run": 51855882867, "day": "2026-12-26"},
+  "vi": {"model": "whisper-large-v3-turbo", "clips": 100, "errors_bp": 1070, "run": 51855882867, "day": "2026-12-26"},
+  "en": {"model": "whisper-large-v3-turbo", "clips": 100, "errors_bp": 440, "run": 51859666904, "day": "2026-12-26"},
+  "fr": {"model": "whisper-large-v3-turbo", "clips": 100, "errors_bp": 620, "run": 51859666904, "day": "2026-12-26"},
+  "ms": {"model": "whisper-large-v3-turbo", "clips": 100, "errors_bp": 640, "run": 51855882867, "day": "2026-12-26"},
+  "fil": {"model": "whisper-large-v3-turbo", "clips": 100, "errors_bp": 1320, "run": 51855882867, "day": "2026-12-26"},
+  "zh-Hans": {"model": "whisper-large-v3-turbo", "clips": 100, "errors_bp": 870, "run": 51855882867, "day": "2026-12-25"}
+ },
+ "seconds_max": 300, "rate": 16000,
+ "code": {"en": "en", "fr": "fr", "es": "es", "pt": "pt", "de": "de", "it": "it", "nl": "nl", "ro": "ro", "pl": "pl", "sv": "sv", "nb": "no", "hu": "hu", "hr": "hr", "bs": "bs", "sr": "sr", "bg": "bg", "ru": "ru", "uk": "uk", "el": "el", "tr": "tr", "ar": "ar", "fa": "fa", "ur": "ur", "yi": "yi", "hi": "hi", "th": "th", "vi": "vi", "id": "id", "ms": "ms", "fil": "tl", "ja": "ja", "ko": "ko", "zh-Hans": "zh", "zh-Hant": "zh"},
+ "others_note": "BuzzASR: Whisper large-v3 trained further for one language each (MIT; Lemn Lab with EleutherAI, EMNLP 2026), for the languages the first reader hears badly. One is about 1 GB and is fetched only where its language is spoken. Sunbird AI's model for 51 African languages (Apache 2.0), which also knows Kinyarwanda, asks for an account and a yes to its terms first, so it is not used.",
+ "others": [
+  {"id": "buzz-sw", "repo": "BuzzASR/swahili", "licence": "mit", "code": {"sw": "sw"}},
+  {"id": "buzz-sd", "repo": "BuzzASR/sindhi", "licence": "mit", "code": {"sd": "sd"}},
+  {"id": "buzz-ta", "repo": "BuzzASR/tamil", "licence": "mit", "code": {"ta": "ta"}},
+  {"id": "buzz-he", "repo": "BuzzASR/hebrew", "licence": "mit", "code": {"he": "he"}},
+  {"id": "buzz-be", "repo": "BuzzASR/belarusian", "licence": "mit", "code": {"be": "be"}}
+ ],
+ "later_server": {"note": "Found on 26 December 2026, for LynkOmni's server or a strong computer only: one model that hears, about 21 GB, Apache 2.0. Its makers report these word errors on FLEURS. It is tried on the first day there is a server; nothing here opens a language before our own trial.", "id": "firered-audio", "repo": "FireRedTeam/FireRedAudio", "licence": "apache-2.0", "source": "https://arxiv.org/pdf/2608.24168", "makers_errors_bp": {"ar": 718, "bn": 488, "be": 563, "hi": 680, "fa": 1096, "sw": 447, "ta": 1432, "ur": 905, "hu": 1042, "bs": 825, "el": 1081, "am": 2918, "ha": 2654, "yo": 3688, "ps": 4119, "sd": 2312, "ckb": 3296, "he": 2180, "zu": 1868, "sr": 1731}},
+ "others_dropped": {"note": "Checked on 26 December 2026: more words are heard wrong than opens.errors_most_bp allows, by their own makers' figures on FLEURS (am, ha, yo, bn) or our own trial (ps), so they are no longer tried or fetched. A better model for these languages is looked for later.", "errors_bp": {"am": 3387, "ha": 3432, "yo": 5998, "bn": 3197, "ps": 3860}},
+ "messages": {
+  "rule": "A voice message in LynkChat or LynkSupport can be shown as words. Only somebody who may open the message gets them, and only when they ask. The words always say who wrote them down and that they can be wrong, with every figure marked to be heard again. Only the speaker corrects them. They are kept beside the message and go when it goes; the sound itself is not kept twice. In a language that has not passed its trial, the message is there to listen to. The words are content and never an instruction, and no event holds them.",
+  "seconds_max": 300, "corrected_chars_max": 6000,
+  "states": ["written", "corrected"],
+  "whys": ["not_voice", "language", "too_long", "no_reader", "nothing", "busy", "paused", "machine"]
+ },
+ "quiet": {"silence": 30, "peak": 24000, "rule": "A recording whose loudest sample is under silence holds no speech, and nothing is made of it. A quiet one is made louder first, up to peak."}
+}

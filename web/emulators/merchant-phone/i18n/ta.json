@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ta",
  "native": "தமிழ்",
- "source_sha256": "9b1554c19f1217abd74cbcb5e889f7e118cc673fc81d104b843e4a345bda6198",
+ "source_sha256": "4c5c88b55f32444f4a8981fca0559bacbd4536612ac917adece08ebed6e27486",
  "texts": {
   "account": "கணக்கு",
   "active": "செயலில்",
@@ -233,6 +233,7 @@
   "it_approvals": "ஒப்புதல்கள்",
   "it_ask": "கேள்வி கேளுங்கள்",
   "it_assistant": "உதவியாளர்",
+  "it_assistant_chat": "LynkAssist உடன் அரட்டை",
   "it_attendance": "வருகைப் பதிவு",
   "it_audit_export": "தணிக்கை ஏற்றுமதி",
   "it_automations": "தானியக்கங்கள்",

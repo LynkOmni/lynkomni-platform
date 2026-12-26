@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "9b1554c19f1217abd74cbcb5e889f7e118cc673fc81d104b843e4a345bda6198",
+ "source_sha256": "4c5c88b55f32444f4a8981fca0559bacbd4536612ac917adece08ebed6e27486",
  "texts": {
   "account": "खाता",
   "active": "सक्रिय",
@@ -233,6 +233,7 @@
   "it_approvals": "मंज़ूरियाँ",
   "it_ask": "सवाल पूछें",
   "it_assistant": "सहायक",
+  "it_assistant_chat": "LynkAssist से चैट",
   "it_attendance": "हाज़िरी",
   "it_audit_export": "ऑडिट निर्यात",
   "it_automations": "स्वचालन",

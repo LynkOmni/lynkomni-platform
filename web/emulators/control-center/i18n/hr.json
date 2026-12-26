@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hr",
  "native": "Hrvatski",
- "source_sha256": "bb5d06a572fbf3159f6981ed955a0b4e82e186f5a688e21eb657dba7ec65887b",
+ "source_sha256": "b5ccad17587c9df4fe5e204f876db5f481a2d00c27adc398aecf6c7e02b8d272",
  "texts": {
   "aq_acts": "Može djelovati nakon što osoba kaže da.",
   "aq_all": "Sve što LynkAssist radi",
@@ -375,6 +375,17 @@
   "si_x_stop": "Tri osobe kažu da ih je prevarila",
   "si_x_why": "Da vaše narudžbe budu spremne kad stignete",
   "si_yes": "Da, svi je mogu koristiti",
-  "title": "Kontrolni centar"
+  "title": "Kontrolni centar",
+  "rd_done": "Granica je spremljena.",
+  "rd_model": "Model umjetne inteligencije",
+  "rd_most": "Najveći trošak mjesečno ({currency})",
+  "rd_near": "Gotovo cijela granica je potrošena.",
+  "rd_none": "Granica nije postavljena. Besplatni razgovori na poslužitelju ostaju zatvoreni.",
+  "rd_owner": "Samo vlasnik postavlja granicu.",
+  "rd_reached": "Granica je dosegnuta. Besplatni razgovori na poslužitelju čekaju sljedeći mjesec; plaćeni paketi rade dalje.",
+  "rd_set": "Postavi granicu",
+  "rd_title": "Poslužitelj LynkRiana ovaj mjesec",
+  "rd_used": "Potrošeno {used} od {limit}",
+  "rd_whole": "Upišite cijeli iznos."
  }
 }

@@ -109,6 +109,46 @@
   },
   {
    "@type": "Question",
+   "name": "Hur avbokar jag?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Öppna bokningen och välj Avboka. Du ser vad du får tillbaka innan du säger ja."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Min beställning har inte kommit. Vad kan jag göra?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Öppna beställningen och säg till butiken. Svarar den inte inom 48 timmar avgör en person på LynkSupport."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Håller LynkOmni mina pengar när jag växlar?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Nej. En godkänd partner flyttar pengarna, och bara partnerns eget svar slutför en växling."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Fungerar kartan utan internet?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ja. Ladda ner området till telefonen medan du fortfarande har internet."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Vem kan se mitt barns skoluppgifter?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Skolans personal som behöver dem, och de föräldrar eller vårdnadshavare som skolan och lagen tillåter."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Hur träffar jag en köpare eller säljare säkert?",
    "acceptedAnswer": {
     "@type": "Answer",

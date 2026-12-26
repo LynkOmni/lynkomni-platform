@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "be",
  "native": "Беларуская",
- "source_sha256": "6e5ff90ddd262c818c468368c27f0119ba505ee418e3179a8b41ec441ae2b0b4",
+ "source_sha256": "76581a547a9efa791189d41efe1d9a20e4451bbdd191fcde5adf54aaa6435136",
  "texts": {
   "acl_accounts_added": "Дададзена рахункаў: {n}.",
   "acl_accounts_how": "Дадайце колькі трэба рахункаў: увядзіце кожны ў радок, дадайце радкі або ўстаўце іх з электроннай табліцы.",
@@ -7468,6 +7468,7 @@
   "of_page_acc_taxcodes": "Падатковыя коды",
   "of_page_ag_agents": "ШІ-агенты",
   "of_page_ag_audit": "Журнал агентаў",
+  "of_page_ag_chat": "Чат з LynkAssist",
   "of_page_ag_evals": "Ацэнка агентаў",
   "of_page_ag_outlook": "Прагноз і незвычайныя лічбы",
   "of_page_ag_runs": "Запускі агентаў",

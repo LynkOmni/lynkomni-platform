@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "ae15c7e98353b7b153fa61d0c15907614e42aaa30981c0010f94cf28c326360a",
+ "source_sha256": "ce806898f643bcf9dd63428d9eed1b2c46d822fc7101b962d050f12888bf754a",
  "texts": {
   "active_sessions": "Mga aktibong session",
   "add_passkey": "Magdagdag ng passkey",
@@ -187,7 +187,7 @@
   "overview_security_todo": "Magdagdag ng pangalawang device",
   "overview_welcome": "Kumusta {name}",
   "page_answers": "Ang mga sagot ko",
-  "page_assist": "Kasaysayan ng LynkAssist",
+  "page_assist": "Makipag-chat sa LynkAssist",
   "page_attendance": "Ang mga detalye ko (pagdalo)",
   "page_billing": "Mga subscription at singil",
   "page_businesses": "Mga negosyo at organisasyon",

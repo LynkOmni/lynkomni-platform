@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yi",
  "native": "ייִדיש",
- "source_sha256": "ae15c7e98353b7b153fa61d0c15907614e42aaa30981c0010f94cf28c326360a",
+ "source_sha256": "ce806898f643bcf9dd63428d9eed1b2c46d822fc7101b962d050f12888bf754a",
  "texts": {
   "active_sessions": "אַקטיווע סעסיעס",
   "add_passkey": "צולייגן אַ פּאַסשליסל",
@@ -187,7 +187,7 @@
   "overview_security_todo": "לייגט צו אַ צווייט מכשיר",
   "overview_welcome": "שלום {name}",
   "page_answers": "מײַנע ענטפֿערס",
-  "page_assist": "LynkAssist געשיכטע",
+  "page_assist": "שמועסן מיט LynkAssist",
   "page_attendance": "מײַנע פּרטים (אַנוועזנהייט)",
   "page_billing": "אַבאָנעמענטן און רעכענונגען",
   "page_businesses": "געשעפֿטן און אָרגאַניזאַציעס",

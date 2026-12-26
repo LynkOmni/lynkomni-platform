@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "ae15c7e98353b7b153fa61d0c15907614e42aaa30981c0010f94cf28c326360a",
+ "source_sha256": "ce806898f643bcf9dd63428d9eed1b2c46d822fc7101b962d050f12888bf754a",
  "texts": {
   "active_sessions": "Aktive økter",
   "add_passkey": "Legg til en passnøkkel",
@@ -187,7 +187,7 @@
   "overview_security_todo": "Legg til en ekstra enhet",
   "overview_welcome": "Hei {name}",
   "page_answers": "Svarene mine",
-  "page_assist": "Historikk for LynkAssist",
+  "page_assist": "Chat med LynkAssist",
   "page_attendance": "Opplysningene mine (fremmøte)",
   "page_billing": "Abonnementer og fakturering",
   "page_businesses": "Bedrifter og organisasjoner",

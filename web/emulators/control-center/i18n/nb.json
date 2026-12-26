@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "bb5d06a572fbf3159f6981ed955a0b4e82e186f5a688e21eb657dba7ec65887b",
+ "source_sha256": "b5ccad17587c9df4fe5e204f876db5f481a2d00c27adc398aecf6c7e02b8d272",
  "texts": {
   "aq_acts": "Kan handle etter at personen sier ja.",
   "aq_all": "Alt LynkAssist gjør",
@@ -375,6 +375,17 @@
   "si_x_stop": "Tre personer sier at de ble lurt",
   "si_x_why": "Så bestillingene dine er klare når du kommer",
   "si_yes": "Ja, alle kan bruke den",
-  "title": "Kontrollsenter"
+  "title": "Kontrollsenter",
+  "rd_done": "Grensen er lagret.",
+  "rd_model": "KI-modell",
+  "rd_most": "Høyeste kostnad per måned ({currency})",
+  "rd_near": "Nesten hele grensen er brukt.",
+  "rd_none": "Ingen grense er satt. Gratis samtaler på serveren forblir stengt.",
+  "rd_owner": "Bare eieren setter grensen.",
+  "rd_reached": "Grensen er nådd. Gratis samtaler på serveren venter til neste måned; betalte abonnementer fortsetter.",
+  "rd_set": "Sett grensen",
+  "rd_title": "LynkRians server denne måneden",
+  "rd_used": "{used} av {limit} brukt",
+  "rd_whole": "Skriv et helt beløp."
  }
 }

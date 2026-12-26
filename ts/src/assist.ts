@@ -4,6 +4,8 @@
  *  Confirm, D is prepared for a person or the licensed partner; answers go by class (open, personal, verified, by role, never).
  *  Offline layer 1 is the signed knowledge pack (tools/assist/knowledge_pack.py), rebuilt here from the same words and checked
  *  entry by entry against the Python pack. The parts: "Fix this", the Ask box, the Confirm or Deny card and the receipt with Undo. */
+import { rzIndex, rzMatch } from "./rianfind.js";
+import type { RzIndex } from "./rianfind.js";
 import { ASSIST, FAMILIES, KP_HELP, KP_STATES, LANGS, PRODUCT_PAGES } from "./parts.generated.js";
 import { allNames, plainOf, entryOf, nameById, similarGroups, renamedNames } from "./names.js";
 import { esc } from "./shell.js";
@@ -47,7 +49,7 @@ export function answer(topic: string, a: { signed_in?: boolean; fresh_check?: bo
 }
 
 // ---------------------------------------------------------------- offline layer 1: the knowledge pack
-export interface Entry { id: string; topic: string; q: string; a: string; source: string }
+export interface Entry { id: string; topic: string; q: string; also?: string[]; a: string; source: string }
 const fillIn = (s: string, v: Record<string, string>) => s.replace(/\{(\w+)\}/g, (_, k) => v[k] ?? `{${k}}`);
 const title = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 /** The pack's entries in one language, from that language's shell words (and the names words when the page carries them): the same entries, in the same order, as the Python pack. */
@@ -80,33 +82,28 @@ export function buildPack(w: Record<string, string>): Entry[] {
   }
   for (const s of KP_STATES) out.push({ id: `state-${s}`, topic: "status_word", q: fillIn(w["kp_state_q"] ?? "", { state: w[`st_${s}`] ?? s }), a: w[`kp_state_${s}`] ?? "", source: "the five user states" });
   // every help article anyone may read (LynkFAQ), when the page carries their words (catalog/help.v1.json offline.pages)
-  for (const a of helpArticles(w)) out.push({ id: `help-${a.id}`, topic: "how_to", q: a.q, a: a.a, source: "catalog/help.v1.json" });
+  for (const a of helpArticles(w)) out.push({ id: `help-${a.id}`, topic: "how_to", q: a.q, ...(a.also.length ? { also: a.also } : {}), a: a.a, source: "catalog/help.v1.json" });
   return out;
 }
 /** The public help articles these words carry, facts filled: the title, the short answer, and the whole answer. */
-export function helpArticles(w: Record<string, string>): { id: string; q: string; short: string; a: string }[] {
+export function helpArticles(w: Record<string, string>): { id: string; q: string; also: string[]; short: string; a: string }[] {
   return KP_HELP.filter(([id]) => w[`hp_a_${id}_t`]).map(([id, body]) => {
     const said = ["t", "s", ...Array.from({ length: body }, (_, i) => `b${i + 1}`)].map((x) => (w[`hp_a_${id}_${x}`] ?? "").replaceAll("{fact:languages}", String(LANGS.length)));
-    return { id, q: said[0]!, short: said[1]!, a: said.slice(1).filter(Boolean).join(" ") };
+    return { id, q: said[0]!, also: (w[`hp_a_${id}_w`] ?? "").split(" / ").filter(Boolean), short: said[1]!, a: said.slice(1).filter(Boolean).join(" ") };
   });
 }
-/** Words, plus three-letter pieces, so the search also works in languages written without spaces (same as the Python pack). */
-export function queryTokens(text: string): Set<string> {
-  const t = Array.from(text).map((c) => (/[\p{L}\p{N}]/u.test(c) ? c.toLowerCase() : " ")).join("");
-  const out = new Set(t.split(/\s+/).filter((w) => Array.from(w).length > 1));
-  const flat = Array.from(t.replace(/ /g, ""));
-  for (let i = 0; i + 2 < flat.length; i++) out.add(flat.slice(i, i + 3).join(""));
-  return out;
-}
+let kpMade: { pack: Entry[]; index: RzIndex } | null = null;
+/** The answers for a question, found by LynkRian Zap: the one that surely fits, a few to choose from, or none rather than a wrong one. */
 export function lookup(pack: Entry[], query: string): Entry[] {
-  const q = queryTokens(query);
-  const scored = pack.map((e) => { const et = queryTokens(e.q); let s = 0; for (const x of q) if (et.has(x)) s++; return [s, e] as const; });
-  return scored.sort((a, b) => b[0] - a[0]).filter(([s]) => s > 0).slice(0, 3).map(([, e]) => e);
+  if (kpMade?.pack !== pack) kpMade = { pack, index: rzIndex(pack.map((e) => ({ id: e.id, qs: [e.q, ...(e.also ?? [])], a: e.a, source: e.source }))) };
+  return rzMatch(kpMade.index, query).ids.map((id) => pack.find((e) => e.id === id)!);
 }
 
 // ---------------------------------------------------------------- the parts on screen
 /** "Fix this": on any screen with a problem, one button that hands the problem to Ask and Resolve with the screen's context. */
 export const fixThis = (problem: string, t: T, icon: Icon): string => `<button type="button" class="secondary fixthis" data-act="assist:fix:${esc(problem)}">${icon("product-assist")}<span>${esc(t("as_fix_this"))}</span></button>`;
+/** An answer from the price list stands first and alone: "How much is LynkPOS?" beside what Pro gives would only repeat it. */
+export const kpMore = (first: Entry[], saved: Entry[]): Entry[] => (first.length ? first : saved);
 /** The Ask box in the help panel: answers come from the signed pack on this device when offline, and say so. */
 /** suggest: a few questions from the help pack, offered with recent questions while the box is empty (83.7). */
 export function askBox(o: { query: string; results: Entry[]; online: boolean; builtOn: string; suggest?: readonly string[] }, t: T, icon: Icon): string {

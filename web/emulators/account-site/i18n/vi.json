@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "ae15c7e98353b7b153fa61d0c15907614e42aaa30981c0010f94cf28c326360a",
+ "source_sha256": "ce806898f643bcf9dd63428d9eed1b2c46d822fc7101b962d050f12888bf754a",
  "texts": {
   "active_sessions": "Phiên đang hoạt động",
   "add_passkey": "Thêm khóa truy cập",
@@ -187,7 +187,7 @@
   "overview_security_todo": "Thêm thiết bị thứ hai",
   "overview_welcome": "Xin chào {name}",
   "page_answers": "Câu trả lời của tôi",
-  "page_assist": "Lịch sử LynkAssist",
+  "page_assist": "Trò chuyện với LynkAssist",
   "page_attendance": "Thông tin của tôi (chấm công)",
   "page_billing": "Gói đăng ký và thanh toán",
   "page_businesses": "Doanh nghiệp và tổ chức",

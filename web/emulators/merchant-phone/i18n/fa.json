@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fa",
  "native": "فارسی",
- "source_sha256": "9b1554c19f1217abd74cbcb5e889f7e118cc673fc81d104b843e4a345bda6198",
+ "source_sha256": "4c5c88b55f32444f4a8981fca0559bacbd4536612ac917adece08ebed6e27486",
  "texts": {
   "account": "حساب",
   "active": "فعال",
@@ -233,6 +233,7 @@
   "it_approvals": "تأییدها",
   "it_ask": "پرسیدن سؤال",
   "it_assistant": "دستیار",
+  "it_assistant_chat": "گفتگو با LynkAssist",
   "it_attendance": "حضور و غیاب",
   "it_audit_export": "خروجی حسابرسی",
   "it_automations": "خودکارسازی‌ها",

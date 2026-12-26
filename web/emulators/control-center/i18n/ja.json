@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "bb5d06a572fbf3159f6981ed955a0b4e82e186f5a688e21eb657dba7ec65887b",
+ "source_sha256": "b5ccad17587c9df4fe5e204f876db5f481a2d00c27adc398aecf6c7e02b8d272",
  "texts": {
   "aq_acts": "本人が「はい」と言った後に実行できます。",
   "aq_all": "LynkAssistのすべての動作",
@@ -375,6 +375,17 @@
   "si_x_stop": "3人がだまされたと言っています",
   "si_x_why": "到着時に注文が用意されているように",
   "si_yes": "はい、全員が利用できます",
-  "title": "コントロールセンター"
+  "title": "コントロールセンター",
+  "rd_done": "上限を保存しました。",
+  "rd_model": "AIモデル",
+  "rd_most": "1か月の最大費用（{currency}）",
+  "rd_near": "上限のほとんどを使いました。",
+  "rd_none": "上限が設定されていません。サーバーの無料チャットは閉じたままです。",
+  "rd_owner": "上限を設定できるのはオーナーだけです。",
+  "rd_reached": "上限に達しました。サーバーの無料チャットは来月まで待ちます。有料プランは続きます。",
+  "rd_set": "上限を設定",
+  "rd_title": "今月のLynkRianサーバー",
+  "rd_used": "{limit}のうち{used}を使用",
+  "rd_whole": "整数の金額を入力してください。"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "ac086b2677fed909a2af5657b5bad189b10043ab89a49f418093d23a03732748",
+ "source_sha256": "a320ab307911ee9d06a9d34845d8c4433025bf25654103c92007059094936d93",
  "texts": {
   "nma_academy": "Hozzon létre és végezzen el tanfolyamokat leckékkel és tanúsítványokkal.",
   "nma_acc": "Tartsa rendben a könyvelést, a kiadásokat és a jelentéseket.",
@@ -55,6 +55,7 @@
   "nma_queue": "Adjon sorszámot, és szólítsa sorban az embereket tolongás nélkül.",
   "nma_recover": "Kövesse a sikertelen fizetéseket, hogy az ügyfelek újra fizethessenek.",
   "nma_rewards": "Jutalmazza a hűséges ügyfeleket pontokkal, ajánlatokkal és ajándékkártyákkal.",
+  "nma_rian": "A LynkAssist belsejében működő AI, amely nyílt kérdésekre válaszol, és ellenőrzi a számokat.",
   "nma_safety": "Jelentsen egy biztonsági problémát, és kapjon gyorsan segítséget.",
   "nma_school": "Iskola vezetése: osztályok, díjak, jegyek és szülők.",
   "nma_sdk": "Kész kódcsomagok alkalmazások készítéséhez.",

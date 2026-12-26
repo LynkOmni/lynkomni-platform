@@ -1,0 +1,26 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { rqFind, rqTell } from "../src/rianrecords.js";
+import type { RqRecord } from "../src/rianrecords.js";
+
+const root = new URL("../../../", import.meta.url), read = (p: string): any => JSON.parse(readFileSync(new URL(p, root), "utf8"));
+const words = (lang: string): ((k: string, v?: Record<string, string | number>) => string) => { const d = read(lang === "en" ? "web/rian/strings.en.json" : `web/rian/i18n/${lang}.json`), w = d.texts ?? d; return (k, v = {}) => String(w[k] ?? k).replace(/\{(\w+)\}/g, (m, x: string) => String(v[x] ?? m)); };
+const all = { items: [{ id: "a", name: "Rice", on_hand: 9500 }], prices: [{ id: "a", name: "Rice", currency: "RWF", price: 1200, cost: 900 }], invoices: [{ id: "INV-1", customer: "Contoso", due: "2026-12-01", left: 500, currency: "RWF" }, { id: "INV-2", customer: "Contoso", due: "2027-01-05", left: 70, currency: "USD" }, { id: "INV-3", customer: "Contoso", due: "2026-11-01", left: 30, currency: "RWF", held: "dispute" as const }] };
+const ctx = { t: words("en"), money: (n: number, c: string): string => `${c} ${n}`, count: String, day: (d: string): string => d, today: "2026-12-26", canRead: ["stock", "invoices"], role: "owner" };
+
+test("both languages of the finder agree on every shared case", () => {
+  const v = read("contract/vectors/rian-records.v1.json"); let n = 0;
+  for (const c of v.cases) for (const [q, want] of c.asked) { assert.deepEqual(rqFind(q, words(c.lang), v.records as RqRecord[]), want, `${c.lang}: ${q}`); n++; }
+  assert.ok(n > 60);
+});
+test("the answer is the figure in the records: no cost, no currencies added together, a dispute counted apart", () => {
+  assert.deepEqual(rqTell("How much does rice cost?", all, ctx), { q: "What does Rice cost?", a: "RWF 1200" });
+  assert.deepEqual(rqTell("rice in stock", all, ctx), { q: "How much Rice is in stock?", a: "9.5" });
+  const owes = rqTell("What does Contoso owe?", all, ctx)!; assert.match(owes.a, /^RWF 500\nUSD 70\n• INV-1: RWF 500 · Days late: 25\n• INV-2: USD 70 · 2027-01-05\nLeft out .*: 1$/);
+  const both = rqTell("rice", all, ctx)!; assert.equal(both.q, "From your records"); assert.doesNotMatch(both.a, /900/);
+});
+test("what the person may not read is never told", () => {
+  assert.equal(rqTell("What does Contoso owe?", all, { ...ctx, canRead: ["stock"] }), null); assert.equal(rqTell("How much does rice cost?", all, { ...ctx, canRead: ["invoices"] }), null);
+  assert.equal(rqTell("What does Contoso owe?", all, { ...ctx, role: "cashier" }), null); assert.ok(rqTell("How much does rice cost?", all, { ...ctx, role: "cashier" }));
+});

@@ -230,14 +230,6 @@
    "waits_for": "the lawyer clears the name (ledger item lynkquery_name_clearance); its prices are locked in services/billing.py APPROVED_PLANS"
   },
   {
-   "name": "LynkRian",
-   "session": "M5",
-   "section": "14",
-   "tasks": "AST-21 to AST-40",
-   "leader_recorded_in": "claude/lynkomni-assist-own-ai.md",
-   "waits_for": "the lawyer clears the names (ledger item lynkrian_name_clearance); it is the model behind LynkAssist, never a product with a plan"
-  },
-  {
    "name": "LynkMedix",
    "session": "MED",
    "section": "9C",

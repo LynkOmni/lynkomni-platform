@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "6e5ff90ddd262c818c468368c27f0119ba505ee418e3179a8b41ec441ae2b0b4",
+ "source_sha256": "76581a547a9efa791189d41efe1d9a20e4451bbdd191fcde5adf54aaa6435136",
  "texts": {
   "acl_accounts_added": "{n} 件の勘定科目を追加しました。",
   "acl_accounts_how": "必要なだけ勘定科目を追加できます。1行に1つ入力するか、行を追加するか、表計算ソフトから貼り付けてください。",
@@ -7468,6 +7468,7 @@
   "of_page_acc_taxcodes": "税コード",
   "of_page_ag_agents": "AI エージェント",
   "of_page_ag_audit": "エージェントのログ",
+  "of_page_ag_chat": "LynkAssist とチャット",
   "of_page_ag_evals": "エージェントの評価",
   "of_page_ag_outlook": "見通しと普段と違う数字",
   "of_page_ag_runs": "エージェントの実行",

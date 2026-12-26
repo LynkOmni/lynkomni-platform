@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "6e5ff90ddd262c818c468368c27f0119ba505ee418e3179a8b41ec441ae2b0b4",
+ "source_sha256": "76581a547a9efa791189d41efe1d9a20e4451bbdd191fcde5adf54aaa6435136",
  "texts": {
   "acl_accounts_added": "{n} cuentas añadidas.",
   "acl_accounts_how": "Añada todas las cuentas que necesite: escriba una por fila, añada filas o péguelas desde una hoja de cálculo.",
@@ -7468,6 +7468,7 @@
   "of_page_acc_taxcodes": "Códigos de impuesto",
   "of_page_ag_agents": "Agentes de IA",
   "of_page_ag_audit": "Registro de agentes",
+  "of_page_ag_chat": "Chatear con LynkAssist",
   "of_page_ag_evals": "Evaluación de agentes",
   "of_page_ag_outlook": "Perspectivas y cifras inusuales",
   "of_page_ag_runs": "Ejecuciones de agentes",

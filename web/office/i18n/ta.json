@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ta",
  "native": "தமிழ்",
- "source_sha256": "6e5ff90ddd262c818c468368c27f0119ba505ee418e3179a8b41ec441ae2b0b4",
+ "source_sha256": "76581a547a9efa791189d41efe1d9a20e4451bbdd191fcde5adf54aaa6435136",
  "texts": {
   "acl_accounts_added": "{n} கணக்குகள் சேர்க்கப்பட்டன.",
   "acl_accounts_how": "தேவையான அளவு கணக்குகளைச் சேர்க்கவும்: ஒவ்வொன்றையும் ஒரு வரிசையில் உள்ளிடவும், வரிசைகளைச் சேர்க்கவும் அல்லது விரிதாளிலிருந்து ஒட்டவும்.",
@@ -7468,6 +7468,7 @@
   "of_page_acc_taxcodes": "வரிக் குறியீடுகள்",
   "of_page_ag_agents": "செயற்கை நுண்ணறிவு முகவர்கள்",
   "of_page_ag_audit": "முகவர் பதிவேடு",
+  "of_page_ag_chat": "LynkAssist உடன் அரட்டை",
   "of_page_ag_evals": "முகவர் மதிப்பீடு",
   "of_page_ag_outlook": "மதிப்பீடும் மாறான எண்களும்",
   "of_page_ag_runs": "முகவர் இயக்கங்கள்",

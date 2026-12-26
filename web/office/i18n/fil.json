@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "6e5ff90ddd262c818c468368c27f0119ba505ee418e3179a8b41ec441ae2b0b4",
+ "source_sha256": "76581a547a9efa791189d41efe1d9a20e4451bbdd191fcde5adf54aaa6435136",
  "texts": {
   "acl_accounts_added": "{n} account ang naidagdag.",
   "acl_accounts_how": "Magdagdag ng kahit ilang account na kailangan mo: i-type ang isa bawat hilera, magdagdag ng hilera, o i-paste mula sa spreadsheet.",
@@ -7468,6 +7468,7 @@
   "of_page_acc_taxcodes": "Mga tax code",
   "of_page_ag_agents": "Mga AI agent",
   "of_page_ag_audit": "Log ng agent",
+  "of_page_ag_chat": "Makipag-chat sa LynkAssist",
   "of_page_ag_evals": "Pagsusuri ng agent",
   "of_page_ag_outlook": "Tanaw sa hinaharap at kakaibang bilang",
   "of_page_ag_runs": "Mga takbo ng agent",

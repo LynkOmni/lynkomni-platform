@@ -1,0 +1,45 @@
+"""LynkRian Zap on a business's own records: a price, a stock figure or a debt, in every finished language, and never a guess."""
+import os, subprocess, sys, unittest
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+from core import rian_records as R  # noqa: E402
+from tools import rian_plans_vectors as PV, rian_records_vectors as V  # noqa: E402
+
+
+class RianRecords(unittest.TestCase):
+    def test_files_are_current(self):
+        self.assertEqual(0, subprocess.run([sys.executable, "tools/rian_records_vectors.py", "--check"], cwd=ROOT).returncode)
+
+    def test_questions_as_people_type_them(self):
+        for lang, asked in V.ASKED.items():
+            for q, want in asked:
+                self.assertEqual(want, R.find(q, V.words(lang), V.RECORDS), (lang, q))
+
+    def test_every_language_asks_for_exactly_the_right_thing(self):
+        for lang in PV.langs():
+            w = V.words(lang)
+            for k, (name, i) in V.OF.items():
+                self.assertEqual([[k, i]], R.find(w[f"rn_rx_{k}"].replace("{name}", name), w, V.RECORDS), (lang, k))
+
+    def test_what_the_business_itself_owes_is_never_answered_with_what_it_is_owed(self):
+        for lang in PV.langs():
+            w = V.words(lang)
+            for said in w["rn_rq_not"].split(", "):
+                self.assertIsNone(R.find(said + " Contoso", w, V.RECORDS), (lang, said))
+
+    def test_too_many_answers_are_none(self):
+        self.assertIsNone(R.find("price of rice", V.words("en"), [["item", str(n), f"Rice {n} kg"] for n in range(6)]))
+        self.assertEqual(5, len(R.find("price of rice", V.words("en"), [["item", str(n), f"Rice {n} kg"] for n in range(5)])))
+        self.assertIsNone(R.find("price of rice", V.words("en"), []))
+
+    def test_a_profit_without_costs_is_doubted_in_every_language(self):
+        from core import rian_chat as C
+        for lang in PV.langs():
+            w = PV.words(lang)
+            for gain in w["rn_rq_gain"].split(", "):
+                for cost in [None, *w["rn_rq_costs"].split(", ")]:
+                    chat = C.new_chat("c", "ama", "2026-12-26")
+                    C.say(chat, gain + "?", "2026-12-26", True)
+                    records = [{"name": "Records", "text": "Rice 28,000 RWF" + (f" ({cost} 24,000 RWF)" if cost else "")}]
+                    self.assertEqual(None if cost else "no_costs", C.doubt(chat, w["rn_rq_gain"], w["rn_rq_costs"], records), (lang, gain, cost))

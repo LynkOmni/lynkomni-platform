@@ -109,6 +109,46 @@
   },
   {
    "@type": "Question",
+   "name": "Hogyan mondhatok le egy foglalást?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Nyissa meg a foglalását, és válassza a Lemondás lehetőséget. Mielőtt igent mond, látja, mit kap vissza."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Nem érkezett meg a rendelésem. Mit tehetek?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Nyissa meg a rendelést, és jelezze a boltnak. Ha 48 órán belül nem válaszol, a LynkSupport egyik munkatársa dönt."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "A LynkOmni magánál tartja a pénzemet, amikor átváltom?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Nem. A pénzt engedéllyel rendelkező partner mozgatja, és csak az ő válasza zárja le az átváltást."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Működik a térkép internet nélkül?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Igen. Töltse le a területet a telefonjára, amíg van internete."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Ki láthatja a gyermekem iskolai adatait?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Az iskola azon dolgozói, akiknek szükségük van rá, és azok a szülők vagy gondviselők, akiknek az iskola és a törvény megengedi."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Hogyan találkozzam biztonságosan vevővel vagy eladóval?",
    "acceptedAnswer": {
     "@type": "Answer",

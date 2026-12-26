@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "6e5ff90ddd262c818c468368c27f0119ba505ee418e3179a8b41ec441ae2b0b4",
+ "source_sha256": "76581a547a9efa791189d41efe1d9a20e4451bbdd191fcde5adf54aaa6435136",
  "texts": {
   "acl_accounts_added": "Konti {n} zongewemo.",
   "acl_accounts_how": "Ongeramo konti zose ukeneye: andika imwe kuri buri murongo, ongeramo imirongo, cyangwa uzishyiremo uzikuye ku mbonerahamwe.",
@@ -7468,6 +7468,7 @@
   "of_page_acc_taxcodes": "Kode z'imisoro",
   "of_page_ag_agents": "Abakozi ba AI",
   "of_page_ag_audit": "Igitabo cy'abakozi",
+  "of_page_ag_chat": "Ganira na LynkAssist",
   "of_page_ag_evals": "Isuzuma ry'abakozi",
   "of_page_ag_outlook": "Ibiteganyijwe n'imibare idasanzwe",
   "of_page_ag_runs": "Imikorere y'abakozi",

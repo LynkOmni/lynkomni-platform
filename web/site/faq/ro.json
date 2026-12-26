@@ -109,6 +109,46 @@
   },
   {
    "@type": "Question",
+   "name": "Cum anulez o rezervare?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Deschideți rezervarea și alegeți Anulează. Vedeți ce primiți înapoi înainte de a confirma."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Comanda mea nu a ajuns. Ce pot face?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Deschideți comanda și anunțați magazinul. Dacă nu răspunde în 48 de ore, decide o persoană de la LynkSupport."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "LynkOmni îmi ține banii când îi schimb?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Nu. Un partener autorizat mută banii, și doar răspunsul lui încheie un schimb."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Harta funcționează fără internet?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Da. Descărcați zona pe telefon cât timp mai aveți internet."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Cine poate vedea datele școlare ale copilului meu?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Personalul școlii care are nevoie de ele și părinții sau tutorii cărora școala și legea le permit."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Cum mă întâlnesc în siguranță cu un cumpărător sau vânzător?",
    "acceptedAnswer": {
     "@type": "Answer",

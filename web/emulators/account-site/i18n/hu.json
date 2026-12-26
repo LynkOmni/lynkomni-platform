@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "ae15c7e98353b7b153fa61d0c15907614e42aaa30981c0010f94cf28c326360a",
+ "source_sha256": "ce806898f643bcf9dd63428d9eed1b2c46d822fc7101b962d050f12888bf754a",
  "texts": {
   "active_sessions": "Aktív munkamenetek",
   "add_passkey": "Jelkulcs hozzáadása",
@@ -187,7 +187,7 @@
   "overview_security_todo": "Második eszköz hozzáadása",
   "overview_welcome": "Szia, {name}",
   "page_answers": "Válaszaim",
-  "page_assist": "LynkAssist-előzmények",
+  "page_assist": "Csevegés a LynkAssisttal",
   "page_attendance": "Adataim (jelenlét)",
   "page_billing": "Előfizetések és számlázás",
   "page_businesses": "Vállalkozások és szervezetek",

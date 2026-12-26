@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "9b1554c19f1217abd74cbcb5e889f7e118cc673fc81d104b843e4a345bda6198",
+ "source_sha256": "4c5c88b55f32444f4a8981fca0559bacbd4536612ac917adece08ebed6e27486",
  "texts": {
   "account": "اڪائونٽ",
   "active": "فعال",
@@ -233,6 +233,7 @@
   "it_approvals": "منظوريون",
   "it_ask": "سوال پڇو",
   "it_assistant": "مددگار",
+  "it_assistant_chat": "LynkAssist سان چيٽ",
   "it_attendance": "حاضري",
   "it_audit_export": "آڊٽ ايڪسپورٽ",
   "it_automations": "خودڪار ڪم",

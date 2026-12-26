@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "6e5ff90ddd262c818c468368c27f0119ba505ee418e3179a8b41ec441ae2b0b4",
+ "source_sha256": "76581a547a9efa791189d41efe1d9a20e4451bbdd191fcde5adf54aaa6435136",
  "texts": {
   "acl_accounts_added": "{n} Konten hinzugefügt.",
   "acl_accounts_how": "Fügen Sie so viele Konten hinzu, wie Sie brauchen: eines pro Zeile eingeben, Zeilen hinzufügen oder aus einer Tabelle einfügen.",
@@ -7468,6 +7468,7 @@
   "of_page_acc_taxcodes": "Steuerschlüssel",
   "of_page_ag_agents": "KI-Agenten",
   "of_page_ag_audit": "Agentenprotokoll",
+  "of_page_ag_chat": "Chat mit LynkAssist",
   "of_page_ag_evals": "Agentenbewertung",
   "of_page_ag_outlook": "Ausblick und ungewöhnliche Zahlen",
   "of_page_ag_runs": "Agentenläufe",

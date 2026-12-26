@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "9b1554c19f1217abd74cbcb5e889f7e118cc673fc81d104b843e4a345bda6198",
+ "source_sha256": "4c5c88b55f32444f4a8981fca0559bacbd4536612ac917adece08ebed6e27486",
  "texts": {
   "account": "অ্যাকাউন্ট",
   "active": "সক্রিয়",
@@ -233,6 +233,7 @@
   "it_approvals": "অনুমোদন",
   "it_ask": "প্রশ্ন করুন",
   "it_assistant": "সহকারী",
+  "it_assistant_chat": "LynkAssist-এর সঙ্গে চ্যাট",
   "it_attendance": "উপস্থিতি",
   "it_audit_export": "নিরীক্ষার জন্য রপ্তানি",
   "it_automations": "অটোমেশন",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr",
  "native": "Српски",
- "source_sha256": "6e5ff90ddd262c818c468368c27f0119ba505ee418e3179a8b41ec441ae2b0b4",
+ "source_sha256": "76581a547a9efa791189d41efe1d9a20e4451bbdd191fcde5adf54aaa6435136",
  "texts": {
   "acl_accounts_added": "Додато конта: {n}.",
   "acl_accounts_how": "Додајте колико год конта вам треба: унесите свако у ред, додајте редове или их налепите из табеле.",
@@ -7468,6 +7468,7 @@
   "of_page_acc_taxcodes": "Пореске ознаке",
   "of_page_ag_agents": "ВИ агенти",
   "of_page_ag_audit": "Дневник агената",
+  "of_page_ag_chat": "Ћаскање са LynkAssist",
   "of_page_ag_evals": "Процена агената",
   "of_page_ag_outlook": "Изгледи и необичне бројке",
   "of_page_ag_runs": "Покретања агената",

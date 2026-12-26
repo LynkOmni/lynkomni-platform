@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fa",
  "native": "فارسی",
- "source_sha256": "f891affe0d8e43d533eed1a60ca430fbfaf9de332166603df8863ae66f592b5f",
+ "source_sha256": "9a177ccbf7c86dec33b361889ba292343edf82f9e6c33c858246e94c7eceaeb2",
  "texts": {
   "nm_academy": "دوره‌ها و آموزش",
   "nm_acc": "حسابداری",
@@ -74,6 +74,7 @@
   "nm_recover": "بازیابی پرداخت ناموفق",
   "nm_renamed": "{old} نام تازه‌ای دارد: {name}. چیز دیگری تغییر نمی‌کند.",
   "nm_rewards": "وفاداری",
+  "nm_rian": "مغز AI",
   "nm_safety": "ایمنی و گزارش",
   "nm_say": "این‌طور گفته می‌شود: {spoken}",
   "nm_school": "مدیریت مدرسه",

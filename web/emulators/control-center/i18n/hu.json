@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "bb5d06a572fbf3159f6981ed955a0b4e82e186f5a688e21eb657dba7ec65887b",
+ "source_sha256": "b5ccad17587c9df4fe5e204f876db5f481a2d00c27adc398aecf6c7e02b8d272",
  "texts": {
   "aq_acts": "Cselekedhet, miután az illető igent mond.",
   "aq_all": "Minden, amit a LynkAssist tesz",
@@ -375,6 +375,17 @@
   "si_x_stop": "Hárman mondták, hogy becsapta őket",
   "si_x_why": "Hogy a rendelései készen várják",
   "si_yes": "Igen, mindenki használhatja",
-  "title": "Irányítóközpont"
+  "title": "Irányítóközpont",
+  "rd_done": "A korlát mentve.",
+  "rd_model": "MI-modell",
+  "rd_most": "Legmagasabb havi költség ({currency})",
+  "rd_near": "A korlát nagy része elfogyott.",
+  "rd_none": "Nincs korlát beállítva. Az ingyenes csevegések a kiszolgálón zárva maradnak.",
+  "rd_owner": "Csak a tulajdonos állítja be a korlátot.",
+  "rd_reached": "A korlát betelt. Az ingyenes csevegések a kiszolgálón a következő hónapig várnak; a fizetős csomagok tovább működnek.",
+  "rd_set": "Korlát beállítása",
+  "rd_title": "A LynkRian kiszolgálója ebben a hónapban",
+  "rd_used": "{used} felhasználva ebből: {limit}",
+  "rd_whole": "Írjon be egy egész összeget."
  }
 }

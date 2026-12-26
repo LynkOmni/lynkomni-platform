@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "6e5ff90ddd262c818c468368c27f0119ba505ee418e3179a8b41ec441ae2b0b4",
+ "source_sha256": "76581a547a9efa791189d41efe1d9a20e4451bbdd191fcde5adf54aaa6435136",
  "texts": {
   "acl_accounts_added": "נוספו {n} חשבונות.",
   "acl_accounts_how": "הוסיפו כמה חשבונות שצריך: הקלידו אחד בכל שורה, הוסיפו שורות או הדביקו אותם מגיליון אלקטרוני.",
@@ -7468,6 +7468,7 @@
   "of_page_acc_taxcodes": "קודי מס",
   "of_page_ag_agents": "סוכני בינה מלאכותית",
   "of_page_ag_audit": "יומן סוכנים",
+  "of_page_ag_chat": "צ'אט עם LynkAssist",
   "of_page_ag_evals": "הערכת סוכנים",
   "of_page_ag_outlook": "תחזית ומספרים חריגים",
   "of_page_ag_runs": "הרצות של סוכנים",
