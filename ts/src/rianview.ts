@@ -71,7 +71,7 @@ export class RianView {
   crux: { q: string; docs: string; job: RiJob | null; step: "ask" | "see" | "work" | "done"; why: string | null } = { q: "", docs: "", job: null, step: "ask", why: null };
   mic: "" | "ask" | "on" | "work" = ""; heard: string[] = []; private sound: RjListening | null = null; private micEnd: ReturnType<typeof setTimeout> | null = null;
   private beside = new Map<string, RnBeside>(); private pack: RzIndex; private n = 0; private halt = false; private cruxPack: RiPack = riNewPack("crux_30");
-  constructor(readonly h: RnHost) { this.pack = rzIndex(h.pack); this.pair = new RvCompare({ ...h, pickFile: (got) => this.pick(got) }); this.digest = new RgView({ ...h, pickFile: (got) => this.pick(got), pick: (pages) => this.reader(pages) }); this.aloud = new ReadAloud(() => h.change(), h.voice); this.chat = this.fresh(true); }
+  constructor(readonly h: RnHost) { this.pack = rzIndex(h.pack); this.pair = new RvCompare({ ...h, pickFile: (got) => this.pick(got), pick: (pages) => this.reader(pages) }); this.digest = new RgView({ ...h, pickFile: (got) => this.pick(got), pick: (pages) => this.reader(pages) }); this.aloud = new ReadAloud(() => h.change(), h.voice); this.chat = this.fresh(true); }
 
   // ---- the talk ----
   private fresh(kept: boolean): RhChat { let id: string; do { id = `chat-${++this.n}`; } while (Object.hasOwn(this.h.stores.chats, id)); return rhNew(id, this.h.me.id, this.h.day(), kept); }
@@ -109,7 +109,7 @@ export class RianView {
     this.ask = ""; this.draft = null; this.aloud.stop(); this.h.me.today++; await this.reply([], true, true);
   }
   open(id: string): void { const c = this.h.stores.chats[id]; if (c && c.by === this.h.me.id) { this.leave(); this.chat = c; this.screen = "chat"; } }
-  private leave(): void { this.halt = true; this.micDrop(); this.heard = []; this.digest.leave(); this.aloud.stop(); if (rhWriting(this.chat)) rhStop(this.chat); this.note = ""; this.ask = ""; this.draft = null; this.task = null; this.changing = null; this.showing = {}; }
+  private leave(): void { this.halt = true; this.micDrop(); this.heard = []; this.digest.leave(); this.pair.leave(); this.aloud.stop(); if (rhWriting(this.chat)) rhStop(this.chat); this.note = ""; this.ask = ""; this.draft = null; this.task = null; this.changing = null; this.showing = {}; }
 
   // ---- hard questions ----
   private docs(): { name: string; text: string }[] { return this.crux.docs.trim() ? [{ name: this.h.t("rn_crux_docs"), text: this.crux.docs }] : []; }
