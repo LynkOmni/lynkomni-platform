@@ -15,7 +15,7 @@ import { BUSINESS_TYPES, HANDHELD_TILES, IDLE_LOCK_S, TABS, mayShowConfirmed, pr
 import type { BusinessType, PosEntitlement } from "../../../ts/src/business.js";
 import { chargedWhen, deliveryEntitlement, groupOutcome, kitchenOutput, mayAddRider, mayOpenGroup, mayRequestPartnerDelivery, pickQuotes, restaurantLimits } from "../../../ts/src/restaurant.js";
 import { SETUP_STEPS, nextSetupStep, parseVoice } from "../../../ts/src/business.js";
-import { Country, EventLog, Words, applyRoot, esc, fitToWidth, newId, pick, plain, reducedMotion, appShortFooter } from "../../../ts/src/emulator.js";
+import { Country, EventLog, Words, applyRoot, esc, fitToWidth, newId, pick, plain, randomBelow, reducedMotion, appShortFooter } from "../../../ts/src/emulator.js";
 import type { Build } from "../../../ts/src/emulator.js";
 import { brandMark } from "../../../ts/src/brand.js";
 import { designedState, panelShell, sampleAccount } from "../../../ts/src/deviceshell.js";
@@ -44,6 +44,7 @@ import { LiveTill } from "../../../ts/src/tilllive.js";
 import { TillCart, tcItem, tcShop } from "../../../ts/src/tillcart.js";
 import type { TcItem } from "../../../ts/src/tillcart.js";
 import { TillPart } from "../../../ts/src/tillpart.js";
+import { tillDoors } from "../../../ts/src/tilldoors.js";
 import { mayShow, slotHtml, whyHtml } from "../../../ts/src/ads.js";
 import { TablePart } from "../../../ts/src/tablepart.js";
 import type { Ad, AdLook } from "../../../ts/src/ads.js";
@@ -87,7 +88,9 @@ const nowSec = (): number => Math.floor(Date.now() / 1000), BREAD = CATALOG.find
 const SERVICE: TcItem = { id: newId(), name: "tb_service", price: 0, category: "service", no_offers: true };   // the service charge is a line of its own on a table's bill
 const TILL = new LiveTill(tcShop({ items: [...CATALOG, SERVICE], people: STAFF.staff, currency: "", offers: [{ id: "tp_s_offer", kind: "n_for", from: 0, to: 9e9, skus: [BREAD], n: 3, price: 2400 }, { id: "SAVE10", kind: "percent", from: 0, to: 9e9, bp: 1000, code: "SAVE10" }] }), "CT", nowSec);
 const CART = new TillCart(TILL, () => [...CATALOG, SERVICE], () => WHO); S.cart = CART;
-const PART = new TillPart(CART, { t: (k, v) => t(k, v), icon: (id) => icon(id), money: (n) => money(n), name: (id) => (id.startsWith("tp_") ? t(id) : t(CATALOG.find((p) => p.id === id)?.name ?? "") || id), staff: STAFF, who: () => WHO, now: nowSec, clock: (ms) => C.clock(ms), decimals: () => new Intl.NumberFormat("en", { style: "currency", currency: C.pack().currency }).resolvedOptions().maximumFractionDigits ?? 0, digits: (x) => plain(x), gaveBack });
+const PART = new TillPart(CART, { t: (k, v) => t(k, v), icon: (id) => icon(id), money: (n) => money(n), name: (id) => (id.startsWith("tp_") ? t(id) : t(CATALOG.find((p) => p.id === id)?.name ?? "") || id), staff: STAFF, who: () => WHO, now: nowSec, clock: (ms) => C.clock(ms), decimals: () => new Intl.NumberFormat("en", { style: "currency", currency: C.pack().currency }).resolvedOptions().maximumFractionDigits ?? 0, digits: (x) => plain(x), gaveBack, day: (ms) => new Intl.DateTimeFormat(S.lang, { dateStyle: "medium" }).format(ms),
+  ...tillDoors(CART, { emit: (type, p) => { LOG.emit(type, p); }, currency: () => C.pack().currency, id: newId, digit: () => randomBelow(10), record: () => recordSale().sale, handed: () => { const now = S.current; S.current = null; recordSale(); S.current = now; }, shelf: (sku, n) => { S.levels = { ...S.levels, [sku]: (S.levels[sku] ?? 0) + n }; },
+    paid: () => { const left = CART.due() > 0; S.view = left ? "pay" : "done"; S.cdisplay = left ? "pay" : "thanks"; }, drawer: { cash: () => S.shift?.cash ?? 0, add: (n) => { if (S.shift) { S.shift.cash += n; S.seen = false; } openDrawer(); } } }) });
 /** Tables, shared with every LynkPOS screen (ts/src/tablepart.ts): the sample house adds 10 % from six guests on. */
 const TABLES: TablePart = new TablePart(CART, CATALOG.filter((p) => p.station).map(tcItem), (sku) => CATALOG.find((p) => p.id === sku)?.price ?? null, {
   t: (k, v) => t(k, v), icon: (id) => icon(id), money: (n) => money(n), name: (id) => t(CATALOG.find((p) => p.id === id)?.name ?? id), clock: (ms) => C.clock(ms), now: nowSec, who: () => WHO, id: () => newId(), service: SERVICE.id,
@@ -330,7 +333,7 @@ function lockedScreen(): string {
     <div class="soft">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map((d) => `<button data-act="d${d}">${d}</button>`).join("")}<button data-act="clear" aria-label="${esc(t("cancel"))}">${icon("ui-arrow-left")}</button><button data-act="d0">0</button><button data-act="enter" aria-label="${esc(t("unlock"))}">${icon("ui-check")}</button></div><p class="hint">${esc(t("dk_pin_sample", { list: STAFF.staff.map((x) => `${t(`role_${x.role}`)} ${x.pin}`).join(", ") }))}</p>${me?.duress ? `<p class="hint">${esc(t("dk_duress_sample", { pin: me.duress }))}</p>` : ""}</div>`;
 }
 function page(): string {
-  if (!S.unlocked) return lockedScreen(); const step = PART.view && (S.view === "main" || PART.view === "yes") ? PART.html() : "";
+  if (!S.unlocked) return lockedScreen(); const step = PART.view && (S.view === "main" || ["yes", "credit", "diff"].includes(PART.view)) ? PART.html() : "";
   const me = STAFF.find(WHO);
   return (me ? staffWhoRow(me.name, me.role, t, (id) => icon(id)) : "") + (step || unlockedPage());   // who is serving, with Lock (owner, 2026-11-25)
 }
@@ -434,9 +437,9 @@ function act(a: string): void {
     case "print": printReceipt(); break;
     case "qr": KIT.toAccount(); break;   // the customer scans it into their own account
     case "msg": LOG.emit("ReceiptDelivered", { sale_id: S.current?.sale.sale_id, channel: "message", by_automation: "receipt-delivery" }, "server"); toast(t("receipt_sent")); return;
-    case "openshift": { const f = Math.max(0, Number(v) || 0); S.shift = { id: newId(), float: f, cash: f }; LOG.emit("ShiftOpened", { shift_id: S.shift.id, float_amount: f, currency: C.pack().currency }); break; }
+    case "openshift": { const f = Math.max(0, Number(v) || 0); S.shift = { id: newId(), float: f, cash: f }; CART.float(f); LOG.emit("ShiftOpened", { shift_id: S.shift.id, float_amount: f, currency: C.pack().currency }); break; }
     case "countcash": if (S.shift && /\d/.test(S.counted)) { S.seen = true; const c = Math.max(0, Number(S.counted) || 0); const id = newId(); LOG.emit("CashCounted", { count_id: id, shift_id: S.shift.id, kind: "spot", counted_cash: c, expected_cash: S.shift.cash, currency: C.pack().currency }); if (c !== S.shift.cash) LOG.emit("CashDifferenceFlagged", { count_id: id, difference: c - S.shift.cash, currency: C.pack().currency }, "server"); toast(t(c === S.shift.cash ? "no_difference" : "difference_flagged")); return; } break;
-    case "closeshift": if (S.shift && S.seen) { const c = Math.max(0, Number(S.counted) || 0); LOG.emit("ShiftClosed", { shift_id: S.shift.id, counted_cash: c, expected_cash: S.shift.cash, currency: C.pack().currency }); S.shift = null; S.counted = ""; S.seen = false; S.view = "main"; S.tab = "home"; } break;
+    case "closeshift": if (S.shift && S.seen) { const h = S.shift, c = Math.max(0, Number(S.counted) || 0); PART.counted(c - h.cash, (why) => { LOG.emit("ShiftClosed", { shift_id: h.id, counted_cash: c, expected_cash: h.cash, currency: C.pack().currency }); CART.shut(c, why); S.shift = null; S.counted = ""; S.seen = false; S.view = "main"; S.tab = "home"; }); } break;
     case "count": if (prod) { LOG.emit("StockCounted", { count_id: newId(), product_id: prod.id, counted_milli: Math.max(S.levels[prod.id] ?? 0, 0), device_view_milli: S.levels[prod.id] ?? 0 }); S.levels = { ...S.levels, [prod.id]: Math.max(S.levels[prod.id] ?? 0, 0) }; toast(t("saved")); return; } break;
     default: break;
   }

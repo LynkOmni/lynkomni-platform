@@ -12,6 +12,7 @@ import { LiveTill } from "../../../ts/src/tilllive.js";
 import { TillCart, tcShop } from "../../../ts/src/tillcart.js";
 import type { TcItem } from "../../../ts/src/tillcart.js";
 import { TillPart } from "../../../ts/src/tillpart.js";
+import { tillDoors } from "../../../ts/src/tilldoors.js";
 import { Cart, PosError, change, formatMoney, paymentPayload, paymentState, quickCash, receiptLines, salePayload, uuid7 } from "../../../ts/src/pos.js";
 import type { PaymentMethod, PaymentPayload, PaymentStatus, Product, SalePayload, UserState } from "../../../ts/src/pos.js";
 import { HANDHELD_TILES } from "../../../ts/src/business.js";
@@ -142,7 +143,9 @@ const methodOk = (m: PaymentMethod): boolean => m === "cash" || !S.realUser || (
 const nowSec = (): number => Math.floor(Date.now() / 1000), BREAD = CATALOG.find((p) => p.name === "Bread")!.id;
 const TILL = new LiveTill(tcShop({ items: CATALOG, people: STAFF.staff, currency: "", offers: [{ id: "tp_s_offer", kind: "n_for", from: 0, to: 9e9, skus: [BREAD], n: 3, price: 2400 }, { id: "SAVE10", kind: "percent", from: 0, to: 9e9, bp: 1000, code: "SAVE10" }] }), DEVICE, nowSec);
 const CART = new TillCart(TILL, () => CATALOG, () => S.who); S.cart = CART;
-const PART: TillPart = new TillPart(CART, { t: (k, v) => t(k, v), icon: (id) => icon(id), money: (n) => money(n), name: (id) => (id.startsWith("tp_") ? t(id) : CATALOG.find((p) => p.id === id)?.name ?? id), staff: STAFF, who: () => S.who, now: nowSec, clock: (ms) => clock(ms), decimals: () => 0, digits: (x) => x, keys: true, letters: () => DM.touch(), buttons: () => ({ primary: "primary", ghost: "ghost", link: "ghost" }), gaveBack });
+const PART: TillPart = new TillPart(CART, { t: (k, v) => t(k, v), icon: (id) => icon(id), money: (n) => money(n), name: (id) => (id.startsWith("tp_") ? t(id) : CATALOG.find((p) => p.id === id)?.name ?? id), staff: STAFF, who: () => S.who, now: nowSec, clock: (ms) => clock(ms), decimals: () => 0, digits: (x) => x, keys: true, letters: () => DM.touch(), buttons: () => ({ primary: "primary", ghost: "ghost", link: "ghost" }), gaveBack, day: (ms) => new Intl.DateTimeFormat(S.lang, { dateStyle: "medium" }).format(ms),
+  ...tillDoors(CART, { emit: (type, p) => { emit(type, p); }, currency: () => pack().currency, id: newId, digit: () => randomBelow(10), record: () => recordSale().sale, handed: () => { const now = S.current; S.current = null; recordSale(); S.current = now; }, shelf: () => undefined,
+    paid: () => { if (CART.due() > 0) { S.input = ""; S.screen = "pay"; } else finish(); }, drawer: { cash: () => cashDue(), add: (n) => { S.cashBack -= n; }, auto: true } }) });
 /** Goods given back at what they really cost (ReturnRecorded); a damaged piece never goes on the shelf again. */
 function gaveBack(tillSale: string, sku: string, qty: number, amount: number, why: string): void {
   const s = S.sales.find((x) => x.till === tillSale), l = s?.sale.lines.find((x) => x.product_id === sku); if (!s || !l) return;
@@ -299,9 +302,9 @@ function enter(): void {
     case "momo": if (S.input.length >= 9) { pay("mobile_money"); return; } break;
     case "done": newSale(); return;
     case "count": {
-      if (!S.counted) { if (S.input) S.counted = true; break; } const expected = cashDue(); S.counted = false;
-      if (S.input && Number(S.input) !== expected) bellAdd("cash_difference", t("ln_cash", { amount: money(Math.abs(Number(S.input) - expected)) }));
-      S.screen = "menu"; S.input = ""; break;
+      if (!S.counted) { if (S.input) S.counted = true; break; } const expected = cashDue(), got = Number(S.input || "0"); PART.counted(got - expected, (why) => {
+        if (S.input && got !== expected) bellAdd("cash_difference", t("ln_cash", { amount: money(Math.abs(got - expected)) })); CART.shut(got, why); S.counted = false; S.screen = "menu"; S.input = ""; });
+      break;
     }
     case "home": S.screen = "sell"; break;
     default: return;
@@ -452,7 +455,7 @@ function amountPad(label: string, value: string): string {
   return `<div class="field"><span>${esc(label)}</span><output aria-live="polite">${esc(value)}</output></div>`;
 }
 function view(): string {
-  if (PART.view && ["sell", "cart", "pay", "home", "sales"].includes(S.screen)) return `${top(t("sell"))}${PART.html()}`;
+  if (PART.view && ["sell", "cart", "pay", "home", "sales", "count"].includes(S.screen)) return `${top(t("sell"))}${PART.html()}`;
   const c = S.current;
   switch (S.screen) {
     case "lock":

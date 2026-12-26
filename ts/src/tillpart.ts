@@ -15,11 +15,11 @@ export interface TpHost { t: TpT; icon: (id: string) => string; money: (n: numbe
   /** Paying in parts: cash came in for goods kept here; all is paid and they are handed over, or the money went back. */
   later?: { took: (sale: string, amount: number) => void; ended: (sale: string, how: "done" | "back", amount: number) => void };
   /** What the drawer holds, and cash that went to the safe, out or in. */
-  drawer?: { cash: () => number; moved: (kind: "in" | "out" | "safe", amount: number, why: string) => void };
+  drawer?: { cash: () => number; moved: (kind: "in" | "out" | "safe", amount: number, why: string) => void; /** This device opens no shift by hand. */ auto?: boolean };
   /** The goods came back: the device writes its own event and puts the piece on the shelf again when it is still good. */ gaveBack?: (sale: string, sku: string, qty: number, amount: number, why: string) => void }
 export const TP_CUTS = [500, 1000, 1500, 2000, 3000, 5000] as const, TP_WHYS = ["damaged", "wrong_price", "other"] as const, TP_BACKS = ["damaged", "wrong_item", "wrong_price"] as const;
-export const TP_DAYS = [14, 30, 60, 90] as const, TP_MOVES = ["safe", "out", "in"] as const, TP_CASH_WHYS = ["buy", "change", "other"] as const;
-export type TpView = "" | "more" | "check" | "held" | "cut" | "code" | "back" | "yes" | "nopaper" | "credit" | "later" | "keep" | "pays" | "drawer";
+export const TP_DAYS = [14, 30, 60, 90] as const, TP_MOVES = ["safe", "out", "in"] as const, TP_CASH_WHYS = ["buy", "change", "other"] as const, TP_DIFFS = ["miscount", "forgot", "other"] as const;
+export type TpView = "" | "more" | "check" | "held" | "cut" | "code" | "back" | "yes" | "nopaper" | "credit" | "later" | "keep" | "pays" | "drawer" | "diff";
 const tpEsc = (s: unknown): string => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 export class TillPart {
@@ -85,11 +85,16 @@ export class TillPart {
     if (v === "credit") { const w = tpEsc(this.t("tp_credit_code")); return step("tp_credit", `${this.h.keys ? this.shown(w, this.typed || "–") : `<label class="tp-field"><span>${w}</span><input id="tpCode" data-tp="code" inputmode="numeric" autocomplete="off" value="${tpEsc(this.typed)}" aria-label="${w}" placeholder="${tpEsc(this.t("tp_credit_eg"))}"></label>`}<div class="tp-row">${this.btn("usecredit", this.t("tp_credit_use"), "primary")}</div>`); }
     if (v === "later") return step("tp_later", `${note("tp_later_rule")}${this.sumHtml("tp_later_first", Math.ceil((C.worked()?.total ?? 0) / 4))}${label("tp_later_until")}${this.chips("days", TP_DAYS.map((n) => [String(n), this.day(this.h.now() + n * 86_400)] as const), String(this.days))}<div class="tp-row">${this.btn("keep", this.t("tp_later_keep"), "primary")}</div>`);
     if (v === "keep") { const L = this.laybys(); return step("tp_later_list", L.length ? `<ul class="tp-list">${L.map((s) => `<li><span><strong>${tpEsc(s.lines.map((l) => `${this.h.name(l.sku)}${l.qty === 1000 ? "" : ` ×${l.qty / 1000}`}`).join(", "))}</strong><br><small>${tpEsc(this.t("tp_left"))}: ${tpEsc(this.h.money(C.till.due(s.id)))} · ${tpEsc(s.layby!.until < this.h.now() ? this.t("tp_why_late") : this.day(s.layby!.until))}</small></span>${this.btn(`pays:${s.id}`, this.t("tp_open"))}</li>`).join("")}</ul>` : note("tp_no_sales")); }
-    if (v === "pays") { const s = C.till.sale(this.sale); return step("tp_later_list", !s?.layby ? "" : `<ul class="tp-list">${s.lines.map((l) => `<li><span>${tpEsc(this.h.name(l.sku))}</span><span>${l.qty / 1000}</span></li>`).join("")}</ul><p class="tp-label">${tpEsc(this.t("tp_left"))}: ${tpEsc(this.h.money(C.till.due(s.id)))}</p>${this.sumHtml("tp_later_cash", C.till.due(s.id))}<div class="tp-row">${this.btn("layin", this.t("tp_later_pay"), "primary")}${this.btn("layoff", this.t("tp_later_off"))}</div>`); }
+    if (v === "pays") { const s = C.till.sale(this.sale); return step("tp_later_list", !s?.layby ? "" : `<ul class="tp-list">${s.lines.map((l) => `<li><span>${tpEsc(this.h.name(l.sku))}</span><span>${l.qty / 1000}</span></li>`).join("")}</ul><p class="tp-label">${tpEsc(this.t("tp_left"))}: ${tpEsc(this.h.money(C.till.due(s.id)))}</p>${this.sumHtml("tp_part", C.till.due(s.id))}<div class="tp-row">${this.btn("layin", this.t("tp_later_pay"), "primary")}${this.btn("layoff", this.t("tp_later_off"))}</div>`); }
+    if (v === "diff") return step("tp_diff", `<p>${tpEsc(this.h.money(this.gap))}</p>${this.chips("why", TP_DIFFS.map((w) => [w, this.t(`tp_r_${w}`)] as const), this.why)}<div class="tp-row">${this.btn("closeit", this.t("tp_d_do"), "primary", this.why ? "" : "tp_why_reason")}</div>`);
     return step("tp_drawer", `${this.chips("move", TP_MOVES.map((m) => [m, this.t(`tp_d_${m}`)] as const), this.move)}${this.sumHtml("tp_part", 5000)}${this.move === "safe" ? "" : whys(TP_CASH_WHYS)}<div class="tp-row">${this.btn("moveit", this.t("tp_d_do"), "primary", this.move === "safe" || this.why ? "" : "tp_why_reason")}</div>`);
   }
+  /** The drawer was counted: a larger difference needs a reason first, then the device closes it. True when it could close at once. */
+  counted(diff: number, close: (why: string) => void): boolean { if (Math.abs(diff) <= this.cart.till.limit("count_reason_over")) { close("-"); return true; } this.shut(); this.gap = diff; this.close = close; this.view = "diff"; return false; }
+  private gap = 0; private close: ((why: string) => void) | null = null;
   private moreAct(k: string, v: string, by: string): void {
     const C = this.cart, T = C.till, bad = (why?: string): void => { this.note = { ok: false, text: this.whyText(why) }; };
+    if (k === "closeit") { const f = this.close, w = this.why; if (!w) { bad("tl_why_reason"); return; } this.close = null; this.view = ""; this.why = ""; f?.(this.t(`tp_r_${w}`)); return; }
     if (k === "pick") this.pick = v; else if (k === "days") this.days = Number(v) || 30; else if (k === "move") { this.move = v as "safe"; this.why = ""; }
     else if (k === "credit") {
       const sku = this.pick, w = this.why, code = this.h.code?.() ?? ""; if (!sku || !w) { bad(sku ? "tl_why_reason" : "tl_why_item"); return; }
@@ -108,7 +113,7 @@ export class TillPart {
       const id = this.sale; this.ask((yes) => { const r = T.layOff(id, by, yes); if (r.ok) { this.h.later?.ended(id, "back", r.amount ?? 0); this.sale = ""; this.view = "keep"; } return r; }, "tp_ok_back");
     } else if (k === "moveit") {
       const m = this.move, n = this.typedSum(), w = m === "safe" ? "tp_d_safe" : `tp_r_${this.why}`; if (!n) return; if (m !== "safe" && !this.why) { bad("tl_why_reason"); return; } if (m !== "in" && n > (this.h.drawer?.cash() ?? 0)) { this.note = { ok: false, text: this.t("tp_why_drawer") }; return; }
-      this.ask((yes) => { const r = T.move(m, n, by, this.t(w), yes); if (r.ok) { this.h.drawer?.moved(m, n, w); this.sum = ""; this.why = ""; } return { ...r, amount: n }; }, "tp_ok_moved");
+      this.ask((yes) => { const r = T.move(m, n, by, this.t(w), yes); if (r.ok) { this.h.drawer?.moved(m, n, w); this.sum = ""; this.why = ""; } return { ...r, amount: n }; }, "tp_ok_held");
     }
   }
   /** The amount typed on a step; all of it when nothing is typed and there is one; 0, and why, when it makes no sense. */
@@ -161,7 +166,7 @@ export class TillPart {
     if (this.view === "yes") { if (a.startsWith("staff:pick:")) { this.boss = a.slice(11); this.pin = ""; return true; } if (a.startsWith("pin:")) { const k = a.slice(4); if (k === "ok" || k === "clear" || /^\d$/.test(k)) this.pinKey(k); return true; } }
     if (!a.startsWith("tp:")) return false; const [, k = "", v = ""] = a.split(":"), C = this.cart, by = this.h.who(); this.note = null;
     if (k === "hold") { if (C.hold()) { this.view = ""; this.note = { ok: true, text: this.t("tp_ok_held") }; } else this.note = { ok: false, text: this.refused() }; }
-    else if (k === "open") { this.view = v as TpView; this.why = ""; this.typed = ""; this.sale = ""; this.bp = 1000; this.sum = ""; this.pick = ""; this.move = "safe"; }
+    else if (k === "open") { this.view = v as TpView; if (v === "drawer" && this.h.drawer?.auto && !C.till.shift()) C.float(0); this.why = ""; this.typed = ""; this.sale = ""; this.bp = 1000; this.sum = ""; this.pick = ""; this.move = "safe"; }
     else if (k === "close") { if (this.view === "back" && this.sale) this.sale = ""; else this.view = this.view === "nopaper" ? "back" : this.view === "pays" ? "keep" : ["cut", "code", "held", "back", "later", "keep", "drawer"].includes(this.view) ? "more" : ""; }
     else if (k === "no") { this.view = this.from; this.next = null; this.boss = ""; this.pin = ""; }
     else if (k === "fetch") { if (C.fetch(v)) this.view = ""; else this.note = { ok: false, text: this.refused() }; }

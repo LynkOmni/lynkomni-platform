@@ -31,7 +31,7 @@ export class LiveTill {
   private yes(by: string, yes: string | null | undefined): string | null { return !yes ? "tl_why_manager" : yes === by ? "tl_why_own" : this.boss(yes) ? null : "tl_why_manager"; }
   /** A business may only make a limit stricter. */
   discountLimit(role: TlRole): number { return Math.min(TL_LIM.discount_bp[role], this.shop.limits?.discount_bp?.[role] ?? 10_000); }
-  private limit(k: "return_days" | "refund_alone" | "count_reason_over"): number { return Math.min(TL_LIM[k], this.shop.limits?.[k] ?? Infinity); }
+  limit(k: "return_days" | "refund_alone" | "count_reason_over"): number { return Math.min(TL_LIM[k], this.shop.limits?.[k] ?? Infinity); }
   private id(p: string): string { return `${this.till}-${p}${++this.n}`; }
   private say(by: string, what: string, x: Partial<TlFact> = {}): void { this.facts.push({ id: this.id("f"), till: this.till, at: this.now(), by, what, ...(this.practice ? { practice: true } : {}), ...x }); }
   private clock(): { at: number; day: number; minute: number } { const at = this.now(), l = at + this.shop.offset_min * 60, d = Math.floor(l / TL_DAY_S); return { at, day: ((((d + 3) % 7) + 7) % 7) + 1, minute: Math.floor((((l % TL_DAY_S) + TL_DAY_S) % TL_DAY_S) / 60) }; }

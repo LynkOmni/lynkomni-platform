@@ -34,6 +34,7 @@ import { TablePart } from "../../../ts/src/tablepart.js";
 import { TillCart, tcItem, tcShop } from "../../../ts/src/tillcart.js";
 import type { TcItem } from "../../../ts/src/tillcart.js";
 import { TillPart } from "../../../ts/src/tillpart.js";
+import { tillDoors } from "../../../ts/src/tilldoors.js";
 import { Cart, PosError, change, formatMoney, lineTotal, paymentPayload, paymentState, qtyText, quickCash, salePayload, uuid7 } from "../../../ts/src/pos.js";
 import type { PaymentMethod, PaymentPayload, PaymentStatus, Product, SalePayload, UserState } from "../../../ts/src/pos.js";
 import { adjust, afterSale, canChangeSettings, canSeeProfit, counted, daySummary, homeBlocks, insight, maySync, mode, pending, stockAlerts, stockState } from "../../../ts/src/merchant.js";
@@ -231,7 +232,7 @@ const S = {
   branchLevels: {} as Record<string, Record<string, number>>,
   saleNote: "", customer: "", parts: [] as { way: string; amount: number }[], receiptWay: "",
   selected: "", reason: "", returnQty: 1, restock: true,
-  shift: null as null | { id: string; float: number; openedAt: number }, countKind: "day_end" as (typeof COUNT_KINDS)[number], practice: false, practiceFloat: 50_000,
+  shift: null as null | { id: string; float: number; openedAt: number }, cashMoves: 0, countKind: "day_end" as (typeof COUNT_KINDS)[number], practice: false, practiceFloat: 50_000,
   stockFilter: "all" as (typeof STOCK_FILTERS)[number], branch: "all", moveTo: "north", addWay: "scan", countMode: "full" as "full" | "partial",
   threads: THREADS, thread: "", draft: "", chatFilter: "all" as (typeof CHAT_FILTERS)[number], showOriginal: false, chatWarn: [] as string[], chatDetails: "", chatBack: 0, lastChatSound: 0,
   product: "", qty: 1, notified: new Set<string>(), receiptNo: 0, lastSync: 0, ticks: 0, enrolled: false,
@@ -269,6 +270,9 @@ const TABLES: TablePart = new TablePart(BASKET, CATALOG.filter((p) => MENU[p.nam
   limits: () => { const l = restaurantLimits(ent()); return { tables: l.tables, split: l.splitBills }; }, emit: (type, payload) => { emit(type, payload); }, second: (run, done) => PART.second(run, done), manager: (p) => ["manager", "owner"].includes(TILL.find(p)?.role ?? ""), buttons: () => ({ primary: "primary", ghost: "ghost", link: "ghost" }),
   pay: (n) => { AT_TABLE = true; PART.asks(n); S.input = ""; if (PART.ready()) { S.tab = "sell"; S.view = "pay"; } }, resumed: (cart) => { S.current = cart ? S.sales.find((x) => x.till === cart) ?? null : null; } }, { bp: 1000, from_guests: 6 });
 const PART: TillPart = new TillPart(BASKET, { t: (k, v) => t(k, v), icon: (id) => icon(id), money: (n) => money(n), name: (id) => (id.startsWith("tp_") ? t(id) : CATALOG.find((p) => p.id === id)?.name ?? id), staff: TILL, who: sellBy, now: nowSell, clock: (ms) => clock(ms), decimals: () => 0, digits: (x) => x, buttons: () => ({ primary: "primary", ghost: "ghost", link: "ghost" }),
+  day: (ms) => new Intl.DateTimeFormat(S.lang, { dateStyle: "medium" }).format(ms),
+  ...tillDoors(BASKET, { emit: (type, p) => { emit(type, p); }, currency: () => pack().currency, id: newId, digit: () => randomBelow(10), record: () => recordSale().sale, handed: () => { const now = S.current; S.current = null; recordSale(); S.current = now; }, shelf: (sku, n) => { S.levels = { ...S.levels, [sku]: level(sku) + n }; },
+    paid: () => { if (BASKET.due() > 0) S.view = "pay"; else finishPay(); }, drawer: { cash: () => (S.shift ? expectedCash() : 0), add: (n) => { S.cashMoves += n; } } }),
   gaveBack: (id, sku, qty, amount, why) => {
     const s = S.sales.find((x) => x.till === id), l = s?.sale.lines.find((x) => x.product_id === sku); if (!s || !l) return; const shelf = why !== "damaged";
     emit("ReturnRecorded", { return_id: newId(), sale_id: s.sale.sale_id, lines: [{ line_no: l.line_no, product_id: sku, quantity_milli: qty, restock: shelf, refund_amount: amount }], refund_total: amount, reason_code: why === "damaged" ? "defective" : why === "wrong_item" ? "wrong_item" : "price_error", currency: pack().currency });
@@ -535,14 +539,18 @@ function returnSale(reason: string): void {
 }
 
 // ---- shifts and cash counts (42 I): differences are flagged for the owner, never blocking --------------------------------
-const expectedCash = (): number => (S.shift?.float ?? 0) + daySummary(S.sales.filter((s) => s.at >= (S.shift?.openedAt ?? 0)), COSTS).cash + pickupCash();
+const expectedCash = (): number => (S.shift?.float ?? 0) + daySummary(S.sales.filter((s) => s.at >= (S.shift?.openedAt ?? 0)), COSTS).cash + pickupCash() + S.cashMoves;
 function openShift(): void {
   const float = Number(S.input || "0");
-  S.shift = { id: newId(), float, openedAt: Date.now() };
+  S.shift = { id: newId(), float, openedAt: Date.now() }; S.cashMoves = 0; BASKET.float(float);
   emit("ShiftOpened", { shift_id: S.shift.id, float_amount: float, currency: pack().currency });
   S.input = ""; toast(t("shift_opened"));
 }
+/** Closing with a larger difference asks for its reason first. */
 function countCash(close: boolean): void {
+  if (!S.shift) return; if (!close) { countNow(false); return; } PART.counted(Number(S.input || "0") - expectedCash(), (why) => { BASKET.shut(Number(S.input || "0"), why); countNow(true); });
+}
+function countNow(close: boolean): void {
   if (!S.shift) return;
   const got = Number(S.input || "0"), exp = expectedCash(), countId = newId();
   emit("CashCounted", { count_id: countId, shift_id: S.shift.id, kind: close ? "day_end" : S.countKind, counted_cash: got, expected_cash: exp, currency: pack().currency });
@@ -1041,7 +1049,7 @@ function sell(): string {
     const two = secondCurrency(n, pack().currency, pack().currency === "USD" ? "EUR" : "USD", fxEstimate(DATA.fx, DATA.fxDecimals));
     return `<div class="due"><span>${esc(t("total"))}</span><strong>${esc(money(n))}</strong></div>${two ? `<p class="sub second" data-item="second_currency">${esc(t("second_currency", { amount: formatMoney(two.amount, two.currency, locale()), currency: pack().currency }))}</p>` : ""}`;
   };
-  if (PART.view && ["main", "basket", "pay", "sales"].includes(S.view)) return `${topBar(t("tab_sell"))}<div class="body">${PART.html()}</div>`;
+  if (PART.view && ["main", "basket", "pay", "sales", "shift"].includes(S.view)) return `${topBar(t("tab_sell"))}<div class="body">${PART.html()}</div>`;
   switch (S.view) {
     case "basket": {
       const c2 = cust();
