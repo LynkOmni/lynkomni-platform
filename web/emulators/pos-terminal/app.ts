@@ -9,7 +9,7 @@ import { phoneFieldHtml, wireFields, countryNamer, type FieldCtx } from "../../.
 import { emailFieldHtml } from "../../../ts/src/emailfield.js";
 import { noticeHtml, wireNotices } from "../../../ts/src/errorbox.js";
 import { LiveTill } from "../../../ts/src/tilllive.js";
-import { TillCart, tcShop } from "../../../ts/src/tillcart.js";
+import { TillCart, tcNext, tcShop } from "../../../ts/src/tillcart.js";
 import type { TcItem } from "../../../ts/src/tillcart.js";
 import { TillPart } from "../../../ts/src/tillpart.js";
 import { tillDoors } from "../../../ts/src/tilldoors.js";
@@ -143,7 +143,10 @@ const methodOk = (m: PaymentMethod): boolean => m === "cash" || !S.realUser || (
 const nowSec = (): number => Math.floor(Date.now() / 1000), BREAD = CATALOG.find((p) => p.name === "Bread")!.id;
 const TILL = new LiveTill(tcShop({ items: CATALOG, people: STAFF.staff, currency: "", offers: [{ id: "tp_s_offer", kind: "n_for", from: 0, to: 9e9, skus: [BREAD], n: 3, price: 2400 }, { id: "SAVE10", kind: "percent", from: 0, to: 9e9, bp: 1000, code: "SAVE10" }] }), DEVICE, nowSec);
 const CART = new TillCart(TILL, () => CATALOG, () => S.who); S.cart = CART;
+/** The counter next door: a basket held there can go on here. */
+const NEXT = tcNext(TILL.shop, nowSec, [BREAD, BREAD]);
 const PART: TillPart = new TillPart(CART, { t: (k, v) => t(k, v), icon: (id) => icon(id), money: (n) => money(n), name: (id) => (id.startsWith("tp_") ? t(id) : CATALOG.find((p) => p.id === id)?.name ?? id), staff: STAFF, who: () => S.who, now: nowSec, clock: (ms) => clock(ms), decimals: () => 0, digits: (x) => x, keys: true, letters: () => DM.touch(), buttons: () => ({ primary: "primary", ghost: "ghost", link: "ghost" }), gaveBack, day: (ms) => new Intl.DateTimeFormat(S.lang, { dateStyle: "medium" }).format(ms),
+  tills: () => (S.online ? [{ n: 2, till: NEXT }] : []),
   ...tillDoors(CART, { emit: (type, p) => { emit(type, p); }, currency: () => pack().currency, id: newId, digit: () => randomBelow(10), record: () => recordSale().sale, handed: () => { const now = S.current; S.current = null; recordSale(); S.current = now; }, shelf: () => undefined,
     paid: () => { if (CART.due() > 0) { S.input = ""; S.screen = "pay"; } else finish(); }, drawer: { cash: () => cashDue(), add: (n) => { S.cashBack -= n; }, auto: true } }) });
 /** Goods given back at what they really cost (ReturnRecorded); a damaged piece never goes on the shelf again. */

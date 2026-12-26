@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-KVPScPJ5oE7XnnLFL00DSar7q9Xc6q8rpZQHKtAFZ3E='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-Zp56UoU3yiklT8sKFml4m6aV4XTi9vww25bWpdbmMus='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkPOS Terminal</title>
 <meta name="description" content="Interactive emulator of the LynkPOS handheld terminal: real sale rules, sandbox providers, sample products.">
@@ -8897,8 +8897,18 @@ function tlLook(s, o) {
 
 // ---- ts/src/tillcart.js
 
+
 const TC_ROLES = ["cashier", "manager", "owner"];
 const tcItem = (p) => ({ sku: p.id, name: p.name, group: p.category, ...(p.barcode ? { barcode: p.barcode } : {}), ...(p.age ? { age: p.age } : {}), ...(p.allergens ? { allergens: p.allergens } : {}), ...(p.choices ? { choices: p.choices } : {}), ...(p.station ? { station: p.station } : {}), ...(p.course ? { course: p.course } : {}), ...(p.no_offers ? { no_offers: true } : {}) });
+function tcNext(shop, now, skus) {
+    const T = new LiveTill(shop, "C2", () => now() - 600), by = shop.people[0].id;
+    T.start(by, 0);
+    const id = T.open(by).id;
+    for (const s of skus)
+        T.add(id, s, 1000);
+    T.hold(id);
+    return T;
+}
 function tcShop(o) {
     return { id: "S1", currency: o.currency, cash_step: 1, taxes: { included: true, bp: {} }, offset_min: o.offset_min ?? 0, offers: [...o.offers], people: o.people.map((p) => ({ id: p.person, role: (TC_ROLES.includes(p.role) ? p.role : "cashier") })),
         items: o.items.map(tcItem), prices: o.items.map((p) => ({ sku: p.id, price: p.price, from: 0 })) };
@@ -8996,8 +9006,17 @@ class TillCart extends Cart {
     shut(counted, why = "-") { this.till.count(counted, this.who(), why); }
     hold() { const s = this.sale(), r = this.till.hold(s?.id ?? ""); this.why = r.why ?? ""; if (r.ok)
         this.id = ""; return r.ok; }
-    pickUp(id) { if (this.sale()?.lines.length && !this.hold())
+    pickUp(id) { if (this.till.sale(id)?.state !== "held") {
+        this.why = "tl_why_state";
+        return false;
+    } if (this.sale()?.lines.length && !this.hold())
         return false; const r = this.till.pickUp(id, this.who()); this.why = r.why ?? ""; if (r.ok)
+        this.id = id; return r.ok; }
+    bring(from, id) { if (from.sale(id)?.state !== "held") {
+        this.why = "tl_why_state";
+        return false;
+    } if (this.sale()?.lines.length && !this.hold())
+        return false; const r = this.till.bring(from, id, this.who()); this.why = r.why ?? ""; if (r.ok)
         this.id = id; return r.ok; }
     due() { const s = this.sale(); return s?.lines.length ? this.till.due(s.id) : 0; }
     took(p, given) {
@@ -9065,7 +9084,8 @@ class TillPart {
         const C = this.cart, offers = C.offers(), cut = C.worked()?.hand ?? 0;
         return offers.length || cut ? `<ul class="tp-gave" aria-label="${tpEsc(this.t("tp_offers"))}">${offers.map(([n, x]) => `<li><span>${tpEsc(this.h.name(n))}</span><span>${tpEsc(this.h.money(-x))}</span></li>`).join("")}${cut ? `<li><span>${tpEsc(this.t("tp_discount"))}</span><span>${tpEsc(this.h.money(-cut))}</span></li>` : ""}</ul>` : "";
     }
-    moreHtml(cls) { const n = this.cart.till.held().length; return `<button type="button" class="tp-dots ${cls}" data-act="tp:open:more" aria-label="${tpEsc(this.t("tp_more"))}${n ? ` (${tpEsc(this.t("tp_held"))}: ${n})` : ""}">${this.h.icon("ui-menu")}${n ? `<span class="tp-n" aria-hidden="true">${n}</span>` : ""}</button>`; }
+    heldAll() { return this.cart.till.held().length + (this.h.tills?.() ?? []).reduce((n, x) => n + x.till.held().length, 0); }
+    moreHtml(cls) { const n = this.heldAll(); return `<button type="button" class="tp-dots ${cls}" data-act="tp:open:more" aria-label="${tpEsc(this.t("tp_more"))}${n ? ` (${tpEsc(this.t("tp_held"))}: ${n})` : ""}">${this.h.icon("ui-menu")}${n ? `<span class="tp-n" aria-hidden="true">${n}</span>` : ""}</button>`; }
     said() { if (this.view || !this.note)
         return ""; const x = this.note.text; this.note = null; return x; }
     ready() { if (!this.blocked())
@@ -9079,7 +9099,7 @@ class TillPart {
         if (v === "yes")
             return this.yesHtml(head("tp_second"));
         if (v === "more") {
-            const has = !!C.sale()?.lines.length, held = C.till.held().length;
+            const has = !!C.sale()?.lines.length, held = this.heldAll();
             return `<div class="tp-step">${head("tp_more")}<div class="tp-menu">${has ? this.btn("hold", this.t("tp_hold")) + this.btn("open:cut", this.t("tp_discount")) + (this.h.letters?.() === false ? "" : this.btn("open:code", this.t("tp_code"))) + (this.h.later ? this.btn("open:later", this.t("tp_later")) : "") : ""}${this.btn("open:held", `${this.t("tp_held")}${held ? ` (${held})` : ""}`)}${this.btn("open:back", this.t("tp_give_back"))}${this.h.later ? this.btn("open:keep", `${this.t("tp_later_list")}${this.laybys().length ? ` (${this.laybys().length})` : ""}`) : ""}${this.h.drawer ? this.btn("open:drawer", this.t("tp_drawer")) : ""}</div></div>`;
         }
         if (v === "check") {
@@ -9087,8 +9107,9 @@ class TillPart {
             return `<div class="tp-step">${head("tp_check")}${C.stopped().map((x) => noticeHtml(this.t, { level: "error", text: `${this.h.name(x)}: ${this.t("tp_why_stopped")}`, fix: { act: `tp:out:${x}`, label: this.t("tp_take_out") } })).join("")}${age ? `${noticeHtml(this.t, { level: "warning", text: this.t("tp_age", { n: age }), how: this.t("tp_age_how") })}<div class="tp-menu">${this.btn("age:looked_older", this.t("tp_age_looks"))}${this.btn("age:id_seen", this.t("tp_age_id"))}${this.btn("age:refused", this.t("tp_age_no"))}</div>` : ""}</div>`;
         }
         if (v === "held") {
-            const L = C.till.held();
-            return `<div class="tp-step">${head("tp_held")}${this.say()}${L.length ? `<ul class="tp-list">${L.map((s) => `<li><span><strong>${tpEsc(this.h.money(C.till.total(s.id).total))}</strong> · ${tpEsc(this.h.clock(s.held_at * 1000))}<br><small>${tpEsc(s.lines.map((l) => `${this.h.name(l.sku)} × ${l.qty / 1000}`).join(", "))}</small></span>${this.btn(`fetch:${s.id}`, this.t("tp_go_on"), "ghost", "", this.h.clock(s.held_at * 1000))}</li>`).join("")}</ul>` : `<p class="tp-note">${tpEsc(this.t("tp_none_held"))}</p>`}</div>`;
+            const row = (T, s, act, at) => `<li><span><strong>${tpEsc(this.h.money(T.total(s.id).total))}</strong> · ${tpEsc(this.h.clock(s.held_at * 1000))}${at ? ` · ${tpEsc(at)}` : ""}<br><small>${tpEsc(s.lines.map((l) => `${this.h.name(l.sku)} × ${l.qty / 1000}`).join(", "))}</small></span>${this.btn(act, this.t("tp_go_on"), "ghost", "", this.h.clock(s.held_at * 1000))}</li>`;
+            const L = [...C.till.held().map((s) => row(C.till, s, `fetch:${s.id}`, "")), ...(this.h.tills?.() ?? []).flatMap((x) => x.till.held().map((s) => row(x.till, s, `bring:${x.n}:${s.id}`, this.t("ppl_counter_n", { n: x.n }))))];
+            return `<div class="tp-step">${head("tp_held")}${this.say()}${L.length ? `<ul class="tp-list">${L.join("")}</ul>` : `<p class="tp-note">${tpEsc(this.t("tp_none_held"))}</p>`}</div>`;
         }
         if (v === "code")
             return `<div class="tp-step">${head("tp_code")}${this.say()}<label class="tp-field"><span>${tpEsc(this.t("tp_code"))}</span><input id="tpCode" data-tp="code" autocomplete="off" autocapitalize="characters" spellcheck="false" value="${tpEsc(this.typed)}" aria-label="${tpEsc(this.t("tp_code"))}" placeholder="SAVE10"></label><div class="tp-row">${this.btn("usecode", this.t("tp_use_code"), "primary")}</div></div>`;
@@ -9424,6 +9445,13 @@ class TillPart {
                 this.view = "";
             else
                 this.note = { ok: false, text: this.refused() };
+        }
+        else if (k === "bring") {
+            const x = this.h.tills?.().find((y) => String(y.n) === v);
+            if (x && C.bring(x.till, a.split(":")[3] ?? ""))
+                this.view = "";
+            else
+                this.note = { ok: false, text: x ? this.refused() : this.whyText("tl_why_state") };
         }
         else if (k === "age") {
             const r = C.till.age(C.id, v, by);
@@ -15407,7 +15435,9 @@ const nowSec = () => Math.floor(Date.now() / 1000), BREAD = CATALOG.find((p) => 
 const TILL = new LiveTill(tcShop({ items: CATALOG, people: STAFF.staff, currency: "", offers: [{ id: "tp_s_offer", kind: "n_for", from: 0, to: 9e9, skus: [BREAD], n: 3, price: 2400 }, { id: "SAVE10", kind: "percent", from: 0, to: 9e9, bp: 1000, code: "SAVE10" }] }), DEVICE, nowSec);
 const CART = new TillCart(TILL, () => CATALOG, () => S.who);
 S.cart = CART;
+const NEXT = tcNext(TILL.shop, nowSec, [BREAD, BREAD]);
 const PART = new TillPart(CART, { t: (k, v) => t(k, v), icon: (id) => icon(id), money: (n) => money(n), name: (id) => (id.startsWith("tp_") ? t(id) : CATALOG.find((p) => p.id === id)?.name ?? id), staff: STAFF, who: () => S.who, now: nowSec, clock: (ms) => clock(ms), decimals: () => 0, digits: (x) => x, keys: true, letters: () => DM.touch(), buttons: () => ({ primary: "primary", ghost: "ghost", link: "ghost" }), gaveBack, day: (ms) => new Intl.DateTimeFormat(S.lang, { dateStyle: "medium" }).format(ms),
+    tills: () => (S.online ? [{ n: 2, till: NEXT }] : []),
     ...tillDoors(CART, { emit: (type, p) => { emit(type, p); }, currency: () => pack().currency, id: newId, digit: () => randomBelow(10), record: () => recordSale().sale, handed: () => { const now = S.current; S.current = null; recordSale(); S.current = now; }, shelf: () => undefined,
         paid: () => { if (CART.due() > 0) {
             S.input = "";

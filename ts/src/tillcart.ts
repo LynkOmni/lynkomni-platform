@@ -10,6 +10,10 @@ import type { TpChoice, TpItem, TpOffer, TpTotal } from "./tillprice.js";
 export interface TcItem extends Product { age?: number; allergens?: readonly string[]; choices?: readonly TpChoice[]; station?: string; course?: number; no_offers?: boolean }
 const TC_ROLES: readonly string[] = ["cashier", "manager", "owner"];
 export const tcItem = (p: TcItem): TpItem => ({ sku: p.id, name: p.name, group: p.category, ...(p.barcode ? { barcode: p.barcode } : {}), ...(p.age ? { age: p.age } : {}), ...(p.allergens ? { allergens: p.allergens } : {}), ...(p.choices ? { choices: p.choices } : {}), ...(p.station ? { station: p.station } : {}), ...(p.course ? { course: p.course } : {}), ...(p.no_offers ? { no_offers: true } : {}) });
+/** A sample of the counter next door with one basket somebody held there, for the screens until the shop's own tills are joined. */
+export function tcNext(shop: TlShop, now: () => number, skus: readonly string[]): LiveTill {
+  const T = new LiveTill(shop, "C2", () => now() - 600), by = shop.people[0]!.id; T.start(by, 0); const id = T.open(by).id!; for (const s of skus) T.add(id, s, 1000); T.hold(id); return T;
+}
 /** The shop as this device knows it: its own list, its offers and its people. A role that never sells counts as a cashier here. */
 export function tcShop(o: { items: readonly TcItem[]; offers: readonly TpOffer[]; people: readonly { person: string; role: string }[]; currency: string; offset_min?: number }): TlShop {
   return { id: "S1", currency: o.currency, cash_step: 1, taxes: { included: true, bp: {} }, offset_min: o.offset_min ?? 0, offers: [...o.offers], people: o.people.map((p) => ({ id: p.person, role: (TC_ROLES.includes(p.role) ? p.role : "cashier") as TlRole })),
@@ -62,7 +66,9 @@ export class TillCart extends Cart {
   /** The drawer was counted and closed on this device. */
   shut(counted: number, why = "-"): void { this.till.count(counted, this.who(), why); }
   hold(): boolean { const s = this.sale(), r = this.till.hold(s?.id ?? ""); this.why = r.why ?? ""; if (r.ok) this.id = ""; return r.ok; }
-  pickUp(id: string): boolean { if (this.sale()?.lines.length && !this.hold()) return false; const r = this.till.pickUp(id, this.who()); this.why = r.why ?? ""; if (r.ok) this.id = id; return r.ok; }
+  pickUp(id: string): boolean { if (this.till.sale(id)?.state !== "held") { this.why = "tl_why_state"; return false; } if (this.sale()?.lines.length && !this.hold()) return false; const r = this.till.pickUp(id, this.who()); this.why = r.why ?? ""; if (r.ok) this.id = id; return r.ok; }
+  /** A basket held at another till of the shop goes on here; it can never be paid twice. */
+  bring(from: LiveTill, id: string): boolean { if (from.sale(id)?.state !== "held") { this.why = "tl_why_state"; return false; } if (this.sale()?.lines.length && !this.hold()) return false; const r = this.till.bring(from, id, this.who()); this.why = r.why ?? ""; if (r.ok) this.id = id; return r.ok; }
   /** What is still to pay: what waits for its provider is already taken, what failed is not. */
   due(): number { const s = this.sale(); return s?.lines.length ? this.till.due(s.id) : 0; }
   /** The device recorded a payment (the contract's own payload): cash counts at once, everything else waits for the provider's answer. */

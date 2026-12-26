@@ -31,7 +31,7 @@ import { emailFieldHtml } from "../../../ts/src/emailfield.js";
 import { noticeHtml, wireNotices } from "../../../ts/src/errorbox.js";
 import { LiveTill } from "../../../ts/src/tilllive.js";
 import { TablePart } from "../../../ts/src/tablepart.js";
-import { TillCart, tcItem, tcShop } from "../../../ts/src/tillcart.js";
+import { TillCart, tcItem, tcNext, tcShop } from "../../../ts/src/tillcart.js";
 import type { TcItem } from "../../../ts/src/tillcart.js";
 import { TillPart } from "../../../ts/src/tillpart.js";
 import { tillDoors } from "../../../ts/src/tilldoors.js";
@@ -269,8 +269,11 @@ const TABLES: TablePart = new TablePart(BASKET, CATALOG.filter((p) => MENU[p.nam
   t: (k, v) => t(k, v), icon: (id) => icon(id), money: (n) => money(n), name: (id) => CATALOG.find((p) => p.id === id)?.name ?? t(id), clock: (ms) => clock(ms), now: nowSell, who: sellBy, id: () => newId(), service: SERVICE_LINE.id,
   limits: () => { const l = restaurantLimits(ent()); return { tables: l.tables, split: l.splitBills }; }, emit: (type, payload) => { emit(type, payload); }, second: (run, done) => PART.second(run, done), manager: (p) => ["manager", "owner"].includes(TILL.find(p)?.role ?? ""), buttons: () => ({ primary: "primary", ghost: "ghost", link: "ghost" }),
   pay: (n) => { AT_TABLE = true; PART.asks(n); S.input = ""; if (PART.ready()) { S.tab = "sell"; S.view = "pay"; } }, resumed: (cart) => { S.current = cart ? S.sales.find((x) => x.till === cart) ?? null : null; } }, { bp: 1000, from_guests: 6 });
+/** The counter next door: a basket held there can go on here. */
+const NEXT = tcNext(SELL.shop, nowSell, CATALOG.filter((p) => p.name === "Bread").flatMap((p) => [p.id, p.id]));
 const PART: TillPart = new TillPart(BASKET, { t: (k, v) => t(k, v), icon: (id) => icon(id), money: (n) => money(n), name: (id) => (id.startsWith("tp_") ? t(id) : CATALOG.find((p) => p.id === id)?.name ?? id), staff: TILL, who: sellBy, now: nowSell, clock: (ms) => clock(ms), decimals: () => 0, digits: (x) => x, buttons: () => ({ primary: "primary", ghost: "ghost", link: "ghost" }),
   day: (ms) => new Intl.DateTimeFormat(S.lang, { dateStyle: "medium" }).format(ms),
+  tills: () => (online() ? [{ n: 2, till: NEXT }] : []),
   ...tillDoors(BASKET, { emit: (type, p) => { emit(type, p); }, currency: () => pack().currency, id: newId, digit: () => randomBelow(10), record: () => recordSale().sale, handed: () => { const now = S.current; S.current = null; recordSale(); S.current = now; }, shelf: (sku, n) => { S.levels = { ...S.levels, [sku]: level(sku) + n }; },
     paid: () => { if (BASKET.due() > 0) S.view = "pay"; else finishPay(); }, drawer: { cash: () => (S.shift ? expectedCash() : 0), add: (n) => { S.cashMoves += n; } } }),
   gaveBack: (id, sku, qty, amount, why) => {

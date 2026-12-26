@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 import { asciiDigits } from "../src/codefield.js";
 import { StaffLock } from "../src/devicekit.js";
 import { salePayload } from "../src/pos.js";
-import { TillCart, tcShop } from "../src/tillcart.js";
+import { TillCart, tcNext, tcShop } from "../src/tillcart.js";
 import { LiveTill } from "../src/tilllive.js";
 import { TillPart } from "../src/tillpart.js";
 const W: Record<string, string> = Object.assign({}, ...["pos", "shell", "fields"].map((d) => JSON.parse(readFileSync(new URL(`../../../web/${d}/strings.en.json`, import.meta.url), "utf8"))));
@@ -60,6 +60,10 @@ test("the cash drawer: to the safe by the cashier alone, out only with a second 
 });
 test("closing the drawer: a small difference closes at once, a larger one waits for its reason", () => {
   const { P } = kit2(), out: string[] = []; assert.equal(P.counted(-500, (w) => { out.push(w); }), true); assert.deepEqual(out, ["-"]); assert.equal(P.counted(-501, (w) => { out.push(w); }), false); assert.equal(P.view, "diff"); P.act("tp:closeit"); assert.equal(out.length, 1); assert.ok(P.html().includes(W["tp_why_reason"]!)); P.act("tp:why:miscount"); P.act("tp:closeit"); assert.deepEqual(out, ["-", W["tp_r_miscount"]]); assert.equal(P.view, "");
+});
+test("a basket held at the counter next door goes on here once, and is gone there", () => {
+  const { C, P, T, clock } = kit2(), next = tcNext(T.shop, () => clock.at, ["bread", "oil"]); (P as unknown as { h: { tills: unknown } }).h.tills = () => [{ n: 2, till: next }]; assert.ok(P.moreHtml("").includes(">1</span>")); C.add(I[0]!); P.act("tp:open:held"); const h = P.html(), id = next.held()[0]!.id; assert.ok(h.includes("Counter 2") && h.includes("4200"));      // 1000 + 3200
+  P.act(`tp:bring:2:${id}`); assert.equal(P.view, ""); assert.equal(C.total(), 4200); assert.equal(next.held().length, 0); assert.equal(T.held().length, 1); P.act("tp:open:held"); P.act(`tp:bring:2:${id}`); assert.ok(P.html().includes(W["tp_why_state"]!)); assert.equal(C.total(), 4200);
 });
 const log: unknown[][] = [];
 /** The same kit with everything a full till offers. */

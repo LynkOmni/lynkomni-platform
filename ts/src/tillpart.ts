@@ -6,7 +6,7 @@ import { noticeHtml } from "./errorbox.js";
 import { pinPad } from "./signin.js";
 import { TILL_RULES } from "./till.generated.js";
 import type { TillCart } from "./tillcart.js";
-import type { TlRes, TlSale } from "./tilllive.js";
+import type { LiveTill, TlRes, TlSale } from "./tilllive.js";
 
 type TpT = (k: string, v?: Record<string, string | number>) => string;
 export interface TpHost { t: TpT; icon: (id: string) => string; money: (n: number) => string; name: (sku: string) => string; staff: StaffLock; who: () => string; now: () => number; clock: (at: number) => string; /** A day as this device writes it. */ day?: (at: number) => string; decimals: () => number; /** Digits of any script as 0 to 9. */ digits: (s: string) => string; /** This device types amounts on its own number keys, in the smallest unit, as its cash step does. */ keys?: boolean; /** False on a screen without letters: a code cannot be typed there. */ letters?: () => boolean; buttons?: () => { primary: string; ghost: string; link: string };
@@ -14,6 +14,7 @@ export interface TpHost { t: TpT; icon: (id: string) => string; money: (n: numbe
   code?: () => string; gaveCredit?: (code: string, amount: number, sku: string, qty: number, why: string) => void; usedCredit?: (code: string, amount: number) => void;
   /** Paying in parts: cash came in for goods kept here; all is paid and they are handed over, or the money went back. */
   later?: { took: (sale: string, amount: number) => void; ended: (sale: string, how: "done" | "back", amount: number) => void };
+  /** The shop's other tills, while the network is there: a basket held at one of them goes on here, and is gone there. */ tills?: () => readonly { n: number; till: LiveTill }[];
   /** What the drawer holds, and cash that went to the safe, out or in. */
   drawer?: { cash: () => number; moved: (kind: "in" | "out" | "safe", amount: number, why: string) => void; /** This device opens no shift by hand. */ auto?: boolean };
   /** The goods came back: the device writes its own event and puts the piece on the shelf again when it is still good. */ gaveBack?: (sale: string, sku: string, qty: number, amount: number, why: string) => void }
@@ -44,8 +45,9 @@ export class TillPart {
     const C = this.cart, offers = C.offers(), cut = C.worked()?.hand ?? 0;
     return offers.length || cut ? `<ul class="tp-gave" aria-label="${tpEsc(this.t("tp_offers"))}">${offers.map(([n, x]) => `<li><span>${tpEsc(this.h.name(n))}</span><span>${tpEsc(this.h.money(-x))}</span></li>`).join("")}${cut ? `<li><span>${tpEsc(this.t("tp_discount"))}</span><span>${tpEsc(this.h.money(-cut))}</span></li>` : ""}</ul>` : "";
   }
+  private heldAll(): number { return this.cart.till.held().length + (this.h.tills?.() ?? []).reduce((n, x) => n + x.till.held().length, 0); }
   /** The button beside Charge: holding, held baskets (their number shows), discounts, codes and giving back. */
-  moreHtml(cls: string): string { const n = this.cart.till.held().length; return `<button type="button" class="tp-dots ${cls}" data-act="tp:open:more" aria-label="${tpEsc(this.t("tp_more"))}${n ? ` (${tpEsc(this.t("tp_held"))}: ${n})` : ""}">${this.h.icon("ui-menu")}${n ? `<span class="tp-n" aria-hidden="true">${n}</span>` : ""}</button>`; }
+  moreHtml(cls: string): string { const n = this.heldAll(); return `<button type="button" class="tp-dots ${cls}" data-act="tp:open:more" aria-label="${tpEsc(this.t("tp_more"))}${n ? ` (${tpEsc(this.t("tp_held"))}: ${n})` : ""}">${this.h.icon("ui-menu")}${n ? `<span class="tp-n" aria-hidden="true">${n}</span>` : ""}</button>`; }
   /** What just happened, for the device's own toast (read once); "" when a step shows it itself. */
   said(): string { if (this.view || !this.note) return ""; const x = this.note.text; this.note = null; return x; }
   /** Before anything is paid: true when nothing waits. A buyer's age or a stopped item opens its own step first. */
@@ -56,9 +58,13 @@ export class TillPart {
   html(): string {
     const v = this.view; if (!v) return ""; const C = this.cart, head = (word: string): string => `<div class="tp-head">${this.btn(v === "yes" ? "no" : "close", this.t("tp_back"), "link")}<h2>${tpEsc(this.t(word))}</h2></div>`;
     if (v === "yes") return this.yesHtml(head("tp_second"));
-    if (v === "more") { const has = !!C.sale()?.lines.length, held = C.till.held().length; return `<div class="tp-step">${head("tp_more")}<div class="tp-menu">${has ? this.btn("hold", this.t("tp_hold")) + this.btn("open:cut", this.t("tp_discount")) + (this.h.letters?.() === false ? "" : this.btn("open:code", this.t("tp_code"))) + (this.h.later ? this.btn("open:later", this.t("tp_later")) : "") : ""}${this.btn("open:held", `${this.t("tp_held")}${held ? ` (${held})` : ""}`)}${this.btn("open:back", this.t("tp_give_back"))}${this.h.later ? this.btn("open:keep", `${this.t("tp_later_list")}${this.laybys().length ? ` (${this.laybys().length})` : ""}`) : ""}${this.h.drawer ? this.btn("open:drawer", this.t("tp_drawer")) : ""}</div></div>`; }
+    if (v === "more") { const has = !!C.sale()?.lines.length, held = this.heldAll(); return `<div class="tp-step">${head("tp_more")}<div class="tp-menu">${has ? this.btn("hold", this.t("tp_hold")) + this.btn("open:cut", this.t("tp_discount")) + (this.h.letters?.() === false ? "" : this.btn("open:code", this.t("tp_code"))) + (this.h.later ? this.btn("open:later", this.t("tp_later")) : "") : ""}${this.btn("open:held", `${this.t("tp_held")}${held ? ` (${held})` : ""}`)}${this.btn("open:back", this.t("tp_give_back"))}${this.h.later ? this.btn("open:keep", `${this.t("tp_later_list")}${this.laybys().length ? ` (${this.laybys().length})` : ""}`) : ""}${this.h.drawer ? this.btn("open:drawer", this.t("tp_drawer")) : ""}</div></div>`; }
     if (v === "check") { const age = C.age(); return `<div class="tp-step">${head("tp_check")}${C.stopped().map((x) => noticeHtml(this.t, { level: "error", text: `${this.h.name(x)}: ${this.t("tp_why_stopped")}`, fix: { act: `tp:out:${x}`, label: this.t("tp_take_out") } })).join("")}${age ? `${noticeHtml(this.t, { level: "warning", text: this.t("tp_age", { n: age }), how: this.t("tp_age_how") })}<div class="tp-menu">${this.btn("age:looked_older", this.t("tp_age_looks"))}${this.btn("age:id_seen", this.t("tp_age_id"))}${this.btn("age:refused", this.t("tp_age_no"))}</div>` : ""}</div>`; }
-    if (v === "held") { const L = C.till.held(); return `<div class="tp-step">${head("tp_held")}${this.say()}${L.length ? `<ul class="tp-list">${L.map((s) => `<li><span><strong>${tpEsc(this.h.money(C.till.total(s.id).total))}</strong> · ${tpEsc(this.h.clock(s.held_at! * 1000))}<br><small>${tpEsc(s.lines.map((l) => `${this.h.name(l.sku)} × ${l.qty / 1000}`).join(", "))}</small></span>${this.btn(`fetch:${s.id}`, this.t("tp_go_on"), "ghost", "", this.h.clock(s.held_at! * 1000))}</li>`).join("")}</ul>` : `<p class="tp-note">${tpEsc(this.t("tp_none_held"))}</p>`}</div>`; }
+    if (v === "held") {
+      const row = (T: LiveTill, s: TlSale, act: string, at: string): string => `<li><span><strong>${tpEsc(this.h.money(T.total(s.id).total))}</strong> · ${tpEsc(this.h.clock(s.held_at! * 1000))}${at ? ` · ${tpEsc(at)}` : ""}<br><small>${tpEsc(s.lines.map((l) => `${this.h.name(l.sku)} × ${l.qty / 1000}`).join(", "))}</small></span>${this.btn(act, this.t("tp_go_on"), "ghost", "", this.h.clock(s.held_at! * 1000))}</li>`;
+      const L = [...C.till.held().map((s) => row(C.till, s, `fetch:${s.id}`, "")), ...(this.h.tills?.() ?? []).flatMap((x) => x.till.held().map((s) => row(x.till, s, `bring:${x.n}:${s.id}`, this.t("ppl_counter_n", { n: x.n }))))];
+      return `<div class="tp-step">${head("tp_held")}${this.say()}${L.length ? `<ul class="tp-list">${L.join("")}</ul>` : `<p class="tp-note">${tpEsc(this.t("tp_none_held"))}</p>`}</div>`;
+    }
     if (v === "code") return `<div class="tp-step">${head("tp_code")}${this.say()}<label class="tp-field"><span>${tpEsc(this.t("tp_code"))}</span><input id="tpCode" data-tp="code" autocomplete="off" autocapitalize="characters" spellcheck="false" value="${tpEsc(this.typed)}" aria-label="${tpEsc(this.t("tp_code"))}" placeholder="SAVE10"></label><div class="tp-row">${this.btn("usecode", this.t("tp_use_code"), "primary")}</div></div>`;
     if (v === "cut") {
       const s = C.sale(); if (!s?.lines.length) return ""; const on = s.lines.some((l) => l.id === this.line) ? this.line : (this.line = s.lines[0]!.id), l = s.lines.find((x) => x.id === on)!, p = this.h.staff.find(this.h.who()), most = C.till.discountLimit((["manager", "owner"].includes(p?.role ?? "") ? p!.role : "cashier") as "cashier");
@@ -174,6 +180,7 @@ export class TillPart {
     else if (k === "close") { if (this.view === "back" && this.sale) this.sale = ""; else this.view = this.view === "nopaper" ? "back" : this.view === "pays" ? "keep" : ["cut", "code", "held", "back", "later", "keep", "drawer"].includes(this.view) ? "more" : ""; }
     else if (k === "no") { this.view = this.from; this.next = null; this.boss = ""; this.pin = ""; }
     else if (k === "fetch") { if (C.pickUp(v)) this.view = ""; else this.note = { ok: false, text: this.refused() }; }
+    else if (k === "bring") { const x = this.h.tills?.().find((y) => String(y.n) === v); if (x && C.bring(x.till, a.split(":")[3] ?? "")) this.view = ""; else this.note = { ok: false, text: x ? this.refused() : this.whyText("tl_why_state") }; }
     else if (k === "age") { const r = C.till.age(C.id, v as "id_seen", by); if (!r.ok) this.note = { ok: false, text: this.whyText(r.why) }; this.checked(v !== "refused"); }
     else if (k === "out") { C.remove(v); this.checked(true); }
     else if (k === "line") this.line = v; else if (k === "bp") this.bp = Number(v) || 0; else if (k === "why") this.why = v; else if (k === "sale") { this.sale = v; this.why = ""; }

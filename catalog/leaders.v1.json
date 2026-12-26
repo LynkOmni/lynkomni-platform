@@ -90,9 +90,9 @@
      "id": "hold_and_layby",
      "leader": "Baskets fetched at another till, payment in parts",
      "lynkomni": "A held basket moves once; lay-by is handed over only when all is confirmed",
-     "built": false,
+     "built": true,
      "build_in": "14",
-     "where": "Held baskets and paying in parts are on the counter tablet, the terminal and the phone (ts/src/tillpart.ts; POS-09, POS-10); left: a basket held at another till on the screens"
+     "where": "ts/src/tilllive.ts (POS-09, POS-10); ts/src/tillpart.ts on the counter tablet, the terminal and the phone: held baskets of this counter and the others, and paying in parts in cash"
     },
     {
      "id": "cash_control",
