@@ -18,12 +18,17 @@ export interface OcHost { cur: () => string; after: () => void; refused: (why: s
 
 const ocKey = (): string => [...crypto.getRandomValues(new Uint8Array(12))].map((x) => x.toString(16).padStart(2, "0")).join("");
 export class OrderCloud {
+  draw(): void { this.h.after(); }
+  /** A word of this page for something new, so that the same press twice counts once. */
+  key(): string { return (this.h.key ?? ocKey)(); }
   offers: Partial<Record<OcGroup, OcOffer[]>> = {}; /** Asked, and not yet answered. */ busy = false; order: LoOrder | null = null; talks: Record<string, PtTalk> = {}; plans: Record<string, OcTakes> = {}; private asked = ""; private sending = "";
   constructor(private call: LcCall, private h: OcHost) {}
   /** The cloud's answer, or null after it was said why not. */
   private async ask(op: string, a: Record<string, unknown>): Promise<LcAnswer | null> {
     this.busy = true; try { const r = await this.call(op, a); if (r.ok) return r; this.h.refused(r.why ?? ""); if (r.why === "changed") setTimeout(() => void this.see(), 0); return null; } catch { this.h.refused("offline"); return null; } finally { this.busy = false; }
   }
+  /** Any other question of a page about this layout; null after it was said why not. */
+  async say(op: string, a: Record<string, unknown> = {}): Promise<LcAnswer | null> { const r = await this.ask(op, a); this.h.after(); return r; }
   /** Who can do it for this layout on this day: asked once for each layout and day, and again when either changed. */
   look(a: OcAsk): void {
     const k = JSON.stringify(a); if (k === this.asked) return; this.asked = k; this.offers = {};

@@ -54,6 +54,19 @@ class Door(unittest.TestCase):
         self.assertEqual(self.ask("send", "leo", "leo", ref=ref)["why"], "none"); self.assertTrue(self.ask("send", "ama", "ama", ref=ref)["ok"]); q = self.L.call("h", "hall", "asked", {}, T)["asked"][0]; self.assertTrue(q["terms"]["share"]); self.assertNotIn("ama", str(q).replace("Lakeside", ""))
         self.assertTrue(self.L.call("h", "hall", "reply", {"ref": q["ref"], "share": q["terms"]["share"], "yes": True}, T)["ok"]); self.assertEqual(self.ask("pay", "ama", "ama", ref=ref, seen=1)["why"], "changed"); self.assertEqual(self.ask("pay", "ama", "ama", ref=ref, seen=100000)["due"], 100000); self.assertEqual(self.ask("see", "ama", "ama", ref=ref)["order"]["parts"][0]["state"], "waiting")
 
+    def test_a_business_earns_only_with_its_own_layout_and_its_own_prices(self):
+        b = {**copy.deepcopy(BOOKS[1]), "guests": [], "at_table": {}}; b["sections"] = [{**x, "price": 1000 * (n + 1)} for n, x in enumerate(b["sections"])]; i = self.ask("save", key="e", book=b)["id"]; L = self.p.layout_sellers
+        self.assertEqual(self.ask("earning", id=i)["on"], {}); self.assertEqual(self.ask("earn", "ser", id=i, way="stalls", day=T // D + 9)["why"], "not_allowed"); self.assertEqual(self.L.call("else", "other", "earn", {"id": i, "way": "stalls", "day": T // D + 9}, T)["why"], "none")
+        self.assertEqual(self.ask("earn", id=i, way="stalls", day=T // D + 9)["on"], {"stalls": 0}); f = L.free(f"{M}|{i}.stalls", T); from core import layouts as LY
+        self.assertEqual((len(f), set(f.values())), (LY.capacity(b, T), {1000, 2000})); self.assertEqual(self.ask("earn", id=i, way="fill", until=0, keep=1)["why"], "late"); self.assertEqual(self.ask("earn", id=i, way="fill", until=1439, keep=1)["on"], {"stalls": 0, "fill": 0})
+        h = dict(price=50000, free_days=7, keep_bp=2500, w=900, h=700); self.assertEqual(self.ask("earn", id=i, way="hall", **{**h, "price": 0})["why"], "number"); self.assertEqual(self.ask("earn", id=i, way="hall", **h)["on"]["hall"], 0); self.assertEqual(self.p.layout_orders.h.get(f"{M}|{i}")["most"], LY.capacity(b, T))
+        self.assertEqual(set(self.ask("earn", id=i, way="tmpl", price=1200)["on"]), {"stalls", "fill", "hall", "tmpl"}); self.assertEqual(set(self.ask("earn_off", id=i, way="hall")["on"]), {"stalls", "fill", "tmpl"}); self.assertEqual(L.free(f"{M}|{i}.stalls", T), f); self.ask("earn_off", id=i, way="stalls"); self.assertEqual(L.free(f"{M}|{i}.stalls", T), {})
+
+    def test_the_suppliers_calendar_the_links_and_the_familys_votes(self):
+        x = {"id": "chair", "item": "chair", "name": "Chair", "have": 40, "price": 300}; r = self.ask("thing", thing=x); self.assertEqual((r["short"], r["things"][0]["id"], self.ask("month", id="chair", **{"from": T // D})["days"][:2]), ([], "chair", [40, 40])); self.assertFalse(self.ask("things", "ser")["ok"])
+        self.assertEqual(self.ask("link", link="ads", on=False)["off"], ["ads"]); self.assertEqual(self.ask("links")["off"], ["ads"]); self.assertEqual(self.ask("link", link="ads", on=True)["off"], []); self.assertFalse(self.ask("link", link="nothing", on=True)["ok"])
+        a, b = (self.ask("save", key=k, book={**self.hall, "name": k})["id"] for k in ("one", "two")); c = self.ask("share", ids=[a, b])["code"]; self.p.saved_layouts.vote(c, "w" * 20, 1, T); self.assertEqual(self.ask("votes", code=c)["votes"], [0, 1]); r = self.L.public("vote", {"code": c, "who": "v" * 20, "n": 0}, T); self.assertEqual((r["votes"], len(r["layouts"]), "Ama" in str(r)), ([1, 1], 2, False)); self.assertEqual(self.L.public("list", {"code": c}, T)["why"], "none"); self.assertFalse(self.L.public("vote", {"code": c, "who": "short", "n": 0}, T)["ok"]); self.assertTrue(self.ask("end", code=c)["ok"]); self.assertEqual(self.ask("votes", code=c)["why"], "none")
+
 
 if __name__ == "__main__":
     unittest.main()

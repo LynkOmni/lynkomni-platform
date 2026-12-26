@@ -5,11 +5,15 @@ the page's side, and contract/vectors/layout-door.v1.json holds the two together
 import secrets
 import time
 
+from core import layouts as LY
 from core import saved_layouts as SV
+from core.locale import local_dt
 from services.improvements import Table
+from services.layout_links import LINKS
 from services.layouts import Refused
 from services.saved_layouts import large
 
+WAYS = {"stalls": "E4", "fill": "E5e", "tmpl": "E6"}
 BOOKS = 24                                                          # how many of the newest come with the list; an older one comes when it is opened
 
 
@@ -21,7 +25,18 @@ class LayoutDoor:
         s.name = lambda m: s.p.c.profile(m).get("name") or ""                                                         # a business's own trading name
         s.ops = {"list": s._list, "save": s._save, "open": s._open, "use": s._use, "drop": s._drop, "restore": s._restore, "file": s._file, "forever": s._forever, "stop": s._stop, "share": s._share, "end": s._end,
                  "put": s._put, "shown": s._shown, "lost": s._lost, "choose": s._choose, "offers": s._offers, "plans": s._plans, "replace": s._replace, "by_hand": s._by_hand, "make": s._make, "send": s._send, "see": s._see, "asked": s._asked, "reply": s._reply, "pay": s._pay, "cancel": s._cancel,
-                 "withdraw": s._withdraw, "dispute": s._dispute, "answer": s._answer, "take": s._take, "outside": s._outside, "good": s._good}
+                 "withdraw": s._withdraw, "dispute": s._dispute, "answer": s._answer, "take": s._take, "outside": s._outside, "good": s._good, "earning": s._earning, "earn": s._earn, "earn_off": s._earn_off, "votes": s._votes, "links": s._links, "link": s._link,
+                 "things": s._things, "thing": s._thing, "month": s._month, "hire": s._hire}
+
+    def public(s, op, a=None, now=None):
+        """The family who got a link: no account, and nobody asks who they are. Only what stands behind the code of the link."""
+        t = int(time.time() if now is None else now)
+        try:
+            if op == "look": return {"ok": True, **s.p.saved_layouts.look(a["code"], t)}
+            if op == "vote": s.p.saved_layouts.vote(a["code"], a["who"], a["n"], t); return {"ok": True, **s.p.saved_layouts.look(a["code"], t)}
+        except Refused as e: return {"ok": False, "why": e.why}
+        except (KeyError, TypeError, ValueError, AttributeError): pass
+        return {"ok": False, "why": "none"}
 
     def call(s, person, m, op, a=None, now=None):
         """m: the business this person works in now, or the person's own name for a private party."""
@@ -140,3 +155,58 @@ class LayoutDoor:
     def _take(s, who, m, a, t): return {"talk": s.p.layout_orders.take_offer(a["ref"], who, a["part"], t)}
     def _outside(s, who, m, a, t): s.p.layout_orders.outside(a["ref"], who, a["part"], t)
     def _good(s, who, m, a, t): return s._seen(s.p.layout_sellers.accept(a["ref"], who, a["part"], t))
+
+    # ---- what a business earns with its own layout: each way off until it is switched on here
+    def _made(s, who, m, i): s.p.layout_money._may(m, who); return large(s.p.saved_layouts._item(m, i)["book"])
+    @staticmethod
+    def _places(b, t):
+        """Its places by their names, with the price of their section as the layout itself says it."""
+        n, cost = LY.names(b, t), {x["id"]: x.get("price") or 0 for x in b["sections"]}
+        return [(n[x["id"]], (cost.get(x["section"], 0) * LY.LAYOUTS["sofa_bp"] + 5000) // 10000 if x["mark"] == "sofa" else cost.get(x["section"], 0), x["mark"] == "wheelchair") for x in LY.places(b, t) if x["mark"] != "closed"]
+
+    def _earning(s, who, m, a, t):
+        """What is on for this layout, and how many were sold of it."""
+        i = a["id"]; s._made(who, m, i); L, on = s.p.layout_sellers, {}
+        for w in WAYS:
+            r = L.t.get(f"{m}|{i}.{w}")
+            if r is not None and r["on"]: on[w] = len(r["taken"]) if w != "tmpl" else sum(1 for _, o in s.p.layout_orders.o.items() for p in o["order"]["parts"] if o["extra"][p["id"]].get("list") == f"{m}|{i}.{w}" and p["state"] in ("booked", "done"))
+        h = s.p.layout_orders.h.get(f"{m}|{i}")
+        if h is not None and h.get("try"): on["hall"] = sum(1 for x in h["days"].values() if x[1] == "booked")
+        if (s.p.layout_ads.h.get(m) or {}).get("on"): on["screen"] = 0
+        return {"on": on, "fixed": s.p.layout_money._fixed(m) or {}}
+
+    def _earn(s, who, m, a, t):
+        i, w = a["id"], a["way"]; b, L, day = s._made(who, m, i), s.p.layout_sellers, a.get("day"); key = f"{i}.{w}"
+        if w == "stalls": L.stalls(m, who, key, {n: c for n, c, _ in s._places(b, t) if c}, day, now=t)
+        elif w == "fill":                                                                                       # for today, by the clock of the place itself
+            now = local_dt(time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(t)), s.p.c.profile(m).get("country")); hh, mm = divmod(int(a["until"]), 60); at = now.replace(hour=hh, minute=mm, second=0, microsecond=0)
+            if at <= now: raise Refused("late")
+            L.fill(m, who, key, "E5t" if b["kind"] == "restaurant" else "E5e", s._places(b, t), t // 86400, int(at.timestamp()), int(a.get("keep") or 0), t)
+        elif w == "tmpl": L.template(m, who, key, b, a["price"], t)
+        elif w == "hall": s.p.layout_orders.hall(m, who, i, {"most": LY.capacity(b, t), "w": a["w"], "h": a["h"], "price": a["price"], "free_days": a["free_days"], "keep_bp": a["keep_bp"], "try": True})
+        elif w == "screen": s.p.layout_ads.host(m, who, True)
+        else: raise Refused("none")
+        return s._earning(who, m, a, t)
+
+    def _earn_off(s, who, m, a, t):
+        i, w = a["id"], a["way"]; s._made(who, m, i)
+        if w in WAYS: s.p.layout_sellers.off(m, who, f"{i}.{w}")
+        elif w == "screen": s.p.layout_ads.host(m, who, False)
+        else:
+            h = s.p.layout_orders.h.get(f"{m}|{i}")
+            if h is None: raise Refused("none")
+            h["try"] = False
+        return s._earning(who, m, a, t)
+
+    # ---- the family who looks and chooses, and what the layout works with
+    def _votes(s, who, m, a, t): s.p.saved_layouts._may(m, who); return {"votes": s.p.saved_layouts.look(a["code"], t)["votes"]}
+    def _links(s, who, m, a, t): s.p.saved_layouts._may(m, who); return {"off": [x for x in LINKS if not s.p.layout_links.on(m, x)]}
+    def _link(s, who, m, a, t): s.p.layout_links.set(m, who, a["link"], a.get("on") is True); return s._links(who, m, a, t)
+
+    # ---- the suppliers' calendar
+    def _things(s, who, m, a, t): s.p.supply._may(m, who); return {"things": [{**x, "id": i.split("|", 1)[1]} for i, x in s.p.supply.x.items() if x["by"] == m]}
+    def _thing(s, who, m, a, t): r = s.p.supply.put(m, who, a["thing"], t); return {"short": r["short"], **s._things(who, m, a, t)}
+    def _hire(s, who, m, a, t):
+        """The business's own customer, by phone or at the counter: promised for good at once, only while enough is free. key: the page's own word, so that it counts once."""
+        s.p.supply._may(m, who); ref = f"{m}|own|{str(a['key'])[:40]}"; s.p.supply.hold(ref, f"{m}|{a['id']}", a["n"], a["from"], a["to"], t); s.p.supply.confirm(ref, t)
+    def _month(s, who, m, a, t): s.p.supply._may(m, who); return {"days": [x["free"] for x in s.p.supply.month(f"{m}|{a['id']}", a["from"], int(a.get("days") or 31), t)]}
