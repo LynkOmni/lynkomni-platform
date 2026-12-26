@@ -11406,11 +11406,11 @@
  "pp_depth_ft": "Depth (ft)",
  "pp_under": "Photo or drawing of the hall",
  "pp_under_how": "Put it under the layout and draw on top of it. It stays on this device, and customers never see it.",
- "pp_under_file": "Choose a picture",
+ "pp_under_file": "Choose a picture or a PDF",
  "pp_under_size": "Size of the picture",
  "pp_under_fade": "How clear it is",
  "pp_under_off": "Take the picture away",
- "pp_under_bad": "This picture cannot be opened. Choose a PNG, JPEG or WebP file.",
+ "pp_under_bad": "This file cannot be opened. Choose a PNG, JPEG, WebP or PDF file.",
  "pp_rd_go": "Draft the layout from this picture",
  "pp_rd_ok": "A draft: {a} tables and {b} places. Look at it and change what is wrong.",
  "pp_rd_none": "Nothing could be read. A clear drawing seen from above works best.",
@@ -11752,5 +11752,12 @@
  "pp_ob_shoes": "Shoe rack",
  "pp_ob_smoking": "Smoking area",
  "pp_ob_tent": "Tent",
- "pp_ob_vehicles": "Parked vehicles"
+ "pp_ob_vehicles": "Parked vehicles",
+ "pp_under_pdf": "From a PDF, the first page is used, without its words.",
+ "pp_an_go": "Straighten a photo taken at an angle",
+ "pp_an_how": "Put the four points on the four corners of the drawing.",
+ "pp_an_n": "Corner {n}",
+ "pp_an_ok": "Make it straight",
+ "pp_an_no": "Leave it as it is",
+ "pp_an_bad": "The four points do not fit. Put them on the corners, going round."
 }
