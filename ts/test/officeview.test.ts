@@ -2,6 +2,7 @@ import { CD_PAGES } from "../src/cdpview.js";
 import { MyPapers, MyRewards, rwPapers, rwSample } from "../src/myrewards.js";
 import { RW_PAGES } from "../src/rewardsview.js";
 import { AC_PAGES } from "../src/academyview.js";
+import { RnDesk } from "../src/checkroundsview.js";
 import { KD_PAGES } from "../src/checkview.js";
 import { CU_PAGES } from "../src/communityview.js";
 import { GV_PAGES } from "../src/goliveview.js";
@@ -1140,6 +1141,13 @@ test("LynkCheck's review desk starts empty with a first step, and a loaded sampl
   v.act("of:kd:sample");
   v.act("of:kd:ins:sample");
   for (const p of KD_PAGES) { const h = v.draw("lynkcheck", p); assert.ok(h.includes(CK[p === "ck_scan" ? "kc_sample" : "kd_sample_on"]!), `${p} is labelled Sample`); assert.ok(!/MISSING:/.test(h), `${p}: ${h.match(/MISSING:\w+/)?.[0]}`); }
+  // confirming everyone on a list: the sample round, a person served, two who vouch, a decision and a new round
+  const D = v.kd.rounds, point = (): string => v.draw("lynkcheck", "ck_point"), office = (): string => v.draw("lynkcheck", "ck_rounds"); v.input("of:kd:who", "u-owner"); assert.ok(office().includes("Pension 2027") && office().includes(CK["kr_why_two_places"]!));
+  v.act("of:kd:rn:serve"); assert.ok(point().includes(CK["kr_ok_confirmed"]!)); v.input("of:kd:rn:n", "153"); v.input("of:kd:rn:code", D.X.round!.codes[152]!); v.act("of:kd:rn:vouch"); assert.ok(point().includes(CK["kr_err_knows"]!));
+  v.act("of:kd:rn:knows"); v.act("of:kd:rn:vouch"); assert.ok(point().includes(CK["kr_ok_one_more"]!)); const w = D.X.vouchers[2]!; v.act(`of:kd:rn:trust:${w.id}`); assert.ok(point().includes(CK["kr_err_two_people"]!)); v.input("of:kd:who", "jean"); v.act(`of:kd:rn:trust:${w.id}`); assert.equal(w.state, "trusted");
+  v.act("of:kd:rn:no:8"); assert.ok(office().includes(CK["kr_err_reason"]!)); v.input("of:kd:rn:reason", "Seen"); v.act("of:kd:rn:yes:8"); assert.ok(!D.X.held().some((x) => x.n === 8)); v.input("of:kd:rn:view", "Audit"); v.act("of:kd:rn:give"); assert.match(office(), /[0-9a-f]{24}/);
+  D.clear(); assert.ok(office().includes(CK["kr_plan"]!), "a lower plan sees what Max does");
+  const M = new RnDesk({ t, icon: () => "", lang: () => "en", now: () => 1_800_000_000, day: String, tier: () => "max" }, [], () => "owner"); M.act("x", "start"); assert.ok(M.office().includes("14 to 365")); M.input("name", "Child benefit"); M.input("keep", "region"); M.input("rng:0:area", "North"); M.input("rng:0:people", "1,200"); M.act("x", "start"); assert.equal(M.X.round?.people, 1200); assert.ok(!/MISSING:/.test(M.office() + M.point()));
 });
 
 test("LynkAcademy's pages start empty with a first step, a loaded sample is labelled on every page, and learning goes from a lesson to a certificate", () => {

@@ -104,7 +104,7 @@ export class KdView {
     if (k === "scan") { this.scan.act(v); return true; } if (k === "ins") { this.ins.act(this.who, v); return true; } if (k === "yn") { const code = this.yn.act(this.role(), v); if (code && this.sampleOn) setTimeout(() => { this.yn.yes(code); this.c.redraw(); }, 4000); return true; }   // the sample person answers yes after a moment
     if (k === "rn") { this.rounds.act(this.who, v); return true; }
     if (k === "in") { if (v === "sample" || v === "samplebad") this.sampleOn = true; this.insight.act(v); return true; } if (k === "flow") { this.flows.act(this.role(), v); return true; } if (k === "trust") { this.trust.act(this.role(), v); return true; }
-    if (k === "sample") { if (!X.cases.length) this.loadSample(); this.trust = this.trustOf(true); this.flows.loadSample(this.c.country?.() ?? ""); }
+    if (k === "sample") { if (!X.cases.length) this.loadSample(); this.trust = this.trustOf(true); this.flows.loadSample(this.c.country?.() ?? ""); this.rounds.loadSample(); }
     else if (k === "open") { if (X.see(this.who, v)) { this.open = v; this.told = false; } else this.note = { ok: false, why: "kd_err_role" }; }
     else if (k === "explain") this.told = this.open === v;
     else if (k === "yes" || k === "no") { this.note = X.decide(this.who, v, k === "yes", this.f["why"] ?? KD_REASONS[0]!); if (this.note.ok) delete this.f["why"]; }
