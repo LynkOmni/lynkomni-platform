@@ -7,6 +7,8 @@ Nothing happens before the registers carry LynkQuery: without its plans join() g
 once its own register holds it. So the line may stand before the name is cleared.
 
 Who somebody is comes only from the platform's own role map (services/shared.py) and the signed-in session, never from the device."""
+import json
+import os
 import types
 
 from services import query as Q
@@ -14,11 +16,17 @@ from services import query as Q
 ROLES = {"owner": "owner", "manager": "manager", "staff": "staff", "accountant": "viewer", "auditor": "viewer"}        # an accountant and an auditor read, and change nothing
 
 
+def _names():
+    """{language: its English name}, from the one list of languages."""
+    with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "design", "fonts", "scripts.v1.json"), encoding="utf-8") as f: return {k: v["name"] for k, v in json.load(f)["languages"].items()}
+
+
 class QueryJoin:
     def __init__(s, platform, visit=Q.fetch):
-        from services import query_api, query_market, query_near
+        from services import query_api, query_market, query_near, query_partners
         s.p = platform; s.q = platform.query = Q.QueryCloud(platform, visit)
         s.q.near.places = query_near.MapDoor(platform.map_cloud)
+        if getattr(platform, "rian_model", None): s.q.write.writer = query_partners.RianWriter(platform.rian_model, _names())          # LynkRian on LynkOmni's own server, once it runs
         s.q.shop.shop = query_market.MarketDoor(platform.market)
         s.q.site.others = lambda owner, me: any(r in ("owner", "manager") and s.q.site.whose(owner, n) != s.q.site.whose(owner, me) for n, r in s.team(owner))
         s.automations = Q.register(platform.flow, platform, s.q)

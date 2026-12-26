@@ -53,7 +53,7 @@ class QueryWrite:
         r = s.writer.write({"word": word, "lang": str(plan["lang"])[:20], "parts": parts, "facts": facts, "words_low": low, "words_high": max(low, high)})
         if not r["ok"]: raise RuntimeError(r["why"])
         text, out = honest(r["text"][:W["letters_most"]], facts, word)
-        i = s.db.execute("insert into qy_text(owner, site, word, at, text, out) values(?,?,?,?,?,?)", (owner, site, word, t, text, json.dumps(out))).lastrowid; s.q._report(owner, t); s.db.commit()
+        i = s.db.execute("insert into qy_text(owner, site, word, at, text, out) values(?,?,?,?,?,?)", (owner, site, word, t, text, json.dumps(out))).lastrowid; (s.q._report(owner, t) if text else None); s.db.commit()          # a draft of which nothing may stay costs no report
         return {"id": i, "word": word, "text": text, "out": out, "by": "LynkAssist"}
 
     # ---- the business's own reports (through query_keep.apply)

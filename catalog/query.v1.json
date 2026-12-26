@@ -217,32 +217,6 @@
   "branches": 1000,
   "rows": 50
  },
- "shop": {
-  "reviews": 500,
-  "review_letters": 1000,
-  "out": 100
- },
- "rivals": {
-  "most": 10,
-  "pages": 10,
-  "words": 20000,
-  "club_min": 10
- },
- "history": {
-  "rows_max": 100000,
-  "tools_max": 10,
-  "send_rows": 5000,
-  "place_max": 200
- },
- "open": {
-  "record_max_bytes": 8000000,
-  "pages_a_website": 50,
-  "titles_a_word": 200,
-  "tries": 3,
-  "claim_s": 21600,
-  "shown": 100,
-  "rise_words": 1000
- },
  "answers": {
   "repeat_min": 3,
   "again_days": 14,
@@ -2664,91 +2638,6 @@
    "implemented_by": "services/query.py fix_proof"
   },
   {
-   "id": "query-ask-answers",
-   "area": "Growth",
-   "build_section": "12",
-   "family": "lynkquery",
-   "min_tier": "pro",
-   "trigger": "schedule:minutely",
-   "action": "Ask the connected AI assistants the business's own questions through its own account, each question once a week and never above the owner's monthly number",
-   "level": "auto",
-   "assist": null,
-   "touches": [],
-   "customer_message": false,
-   "offline": false,
-   "default": "on",
-   "standing_instruction": false,
-   "implemented_by": "services/query.py ask_answers"
-  },
-  {
-   "id": "query-rivals",
-   "area": "Growth",
-   "build_section": "12",
-   "family": "lynkquery",
-   "min_tier": "plus",
-   "trigger": "schedule:weekly",
-   "action": "Read the rivals' pages a person asked to watch, by their own robots files, and list what changed",
-   "level": "auto",
-   "assist": null,
-   "touches": [],
-   "customer_message": false,
-   "offline": false,
-   "default": "on",
-   "standing_instruction": false,
-   "implemented_by": "services/query.py rivals_week"
-  },
-  {
-   "id": "query-branches",
-   "area": "Growth",
-   "build_section": "12",
-   "family": "lynkquery",
-   "min_tier": "free",
-   "trigger": "schedule:weekly",
-   "action": "Look again at how high each branch stands in LynkMap's own search, for the words a person chose",
-   "level": "auto",
-   "assist": null,
-   "touches": [],
-   "customer_message": false,
-   "offline": false,
-   "default": "on",
-   "standing_instruction": false,
-   "implemented_by": "services/query.py branches"
-  },
-  {
-   "id": "query-own-searches",
-   "area": "Growth",
-   "build_section": "12",
-   "family": "lynkquery",
-   "min_tier": "free",
-   "trigger": "schedule:weekly",
-   "action": "Take the words people searched for when they found the business's own shop in LynkMarket, as totals from five people up",
-   "level": "auto",
-   "assist": null,
-   "touches": [],
-   "customer_message": false,
-   "offline": false,
-   "default": "on",
-   "standing_instruction": false,
-   "implemented_by": "services/query.py own_searches"
-  },
-  {
-   "id": "query-popularity",
-   "area": "Growth",
-   "build_section": "12",
-   "family": "lynkquery",
-   "min_tier": "free",
-   "trigger": "schedule:monthly",
-   "action": "Take the new month's popularity steps from the free public list",
-   "level": "auto",
-   "assist": null,
-   "touches": [],
-   "customer_message": false,
-   "offline": false,
-   "default": "on",
-   "standing_instruction": false,
-   "implemented_by": "services/query.py popularity"
-  },
-  {
    "id": "query-wrong-answer",
    "area": "Growth",
    "build_section": "12",
@@ -2818,23 +2707,6 @@
    "consent": "opt_in"
   },
   {
-   "id": "query-google",
-   "area": "Growth",
-   "build_section": "12",
-   "family": "lynkquery",
-   "min_tier": "free",
-   "trigger": "schedule:hourly",
-   "action": "Read the days that became final in the business's own Google search figures, each once, newest first",
-   "level": "auto",
-   "assist": null,
-   "touches": [],
-   "customer_message": false,
-   "offline": false,
-   "default": "on",
-   "standing_instruction": false,
-   "implemented_by": "services/query.py google"
-  },
-  {
    "id": "query-source-stopped",
    "area": "Growth",
    "build_section": "12",
@@ -2850,6 +2722,57 @@
    "default": "on",
    "standing_instruction": false,
    "implemented_by": "services/query.py source_stopped"
+  },
+  {
+   "id": "query-ask-answers",
+   "area": "Growth",
+   "build_section": "12",
+   "family": "lynkquery",
+   "min_tier": "pro",
+   "trigger": "schedule:minutely",
+   "action": "Ask the connected AI assistants the business's own questions through its own account, each question once a week and never above the owner's monthly number",
+   "level": "auto",
+   "assist": null,
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "services/query.py ask_answers"
+  },
+  {
+   "id": "query-rivals",
+   "area": "Growth",
+   "build_section": "12",
+   "family": "lynkquery",
+   "min_tier": "plus",
+   "trigger": "schedule:weekly",
+   "action": "Read the rivals' pages a person asked to watch, by their own robots files, and list what changed",
+   "level": "auto",
+   "assist": null,
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "services/query.py rivals_week"
+  },
+  {
+   "id": "query-popularity",
+   "area": "Growth",
+   "build_section": "12",
+   "family": "lynkquery",
+   "min_tier": "free",
+   "trigger": "schedule:monthly",
+   "action": "Take the new month's popularity steps from the free public list",
+   "level": "auto",
+   "assist": null,
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "services/query.py popularity"
   },
   {
    "id": "query-goals",
@@ -3004,6 +2927,57 @@
    "default": "on",
    "standing_instruction": false,
    "implemented_by": "services/query.py draft_fixes"
+  },
+  {
+   "id": "query-branches",
+   "area": "Growth",
+   "build_section": "12",
+   "family": "lynkquery",
+   "min_tier": "free",
+   "trigger": "schedule:weekly",
+   "action": "Look again at how high each branch stands in LynkMap's own search, for the words a person chose",
+   "level": "auto",
+   "assist": null,
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "services/query.py branches"
+  },
+  {
+   "id": "query-own-searches",
+   "area": "Growth",
+   "build_section": "12",
+   "family": "lynkquery",
+   "min_tier": "free",
+   "trigger": "schedule:weekly",
+   "action": "Take the words people searched for when they found the business's own shop in LynkMarket, as totals from five people up",
+   "level": "auto",
+   "assist": null,
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "services/query.py own_searches"
+  },
+  {
+   "id": "query-google",
+   "area": "Growth",
+   "build_section": "12",
+   "family": "lynkquery",
+   "min_tier": "free",
+   "trigger": "schedule:hourly",
+   "action": "Read the days that became final in the business's own Google search figures, each once, newest first",
+   "level": "auto",
+   "assist": null,
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "services/query.py google"
   }
  ],
  "connections": [
@@ -3168,6 +3142,27 @@
    "build_section": "12"
   }
  ],
+ "rivals": {
+  "most": 10,
+  "pages": 10,
+  "words": 20000,
+  "club_min": 10
+ },
+ "history": {
+  "rows_max": 100000,
+  "tools_max": 10,
+  "send_rows": 5000,
+  "place_max": 200
+ },
+ "open": {
+  "record_max_bytes": 8000000,
+  "pages_a_website": 50,
+  "titles_a_word": 200,
+  "tries": 3,
+  "claim_s": 21600,
+  "shown": 100,
+  "rise_words": 1000
+ },
  "counter": {
   "hosts": {
    "search": [
@@ -3387,29 +3382,6 @@
   "kept_bytes": 4194304,
   "answers_kept": 100000
  },
- "keeping": {
-  "gone_page_days": 180,
-  "changes_a_device": 10000,
-  "rule": "Figures, notes of who changed what, drafts already decided, texts, answers and finished checks are kept for counter.keep_months and then deleted, once a day for everybody. A page that is gone stays gone_page_days, so that its visitors can be sent on. What a person set up is never deleted by time."
- },
- "counting": {
-  "report": ["page_plan", "meaning_in_a_country", "first_draft"],
-  "rule": "One research report is one word read for a page plan, one word read for what it means in a country, or one first draft. A page is one page of any website read for the business; proving a website, and the small files that say what may be read, cost none. When the month's pages are used a running check ends with what it has read. After a change to a smaller plan nothing is deleted: the websites and words added first stay in use as far as the plan reaches, and the others wait."
- },
- "google": {
-  "history_days": 480,
-  "days_a_run": 10,
-  "rows_a_day": 5000,
-  "page_rows": 25000,
-  "quiet_days": 10,
-  "rule": "A business's own figures from Google's search console come in only after the owner agreed on Google's own page, only for a proven website that this Google account may read, and serve that business alone: never pooled, not even as totals. Each day is read once, when Google says it is final, the newest first and then back to history_days; of each day the rows_a_day most shown rows. A search that could name a person is not kept. A fall is never worked out over days that were not read. When the key is refused the old figures stay with their days, and the owner is told once."
- },
- "guests": {
-  "days": 7,
-  "most": 20,
-  "address": "app.lynkomni.com/search-research/invited#",
-  "rule": "A client's own person comes in only with a code an owner or a manager makes: shown once, sent by that person, used once, ended after days. It is kept only as a digest and stands after the # of the address. The person signs in to LynkOmni, sees who invites and whose websites these are, and accepts. Nobody who has a role in the business comes in as a client's person. The business ends it at any time."
- },
  "leave": {
   "days": 7,
   "ticket_minutes": 10
@@ -3430,5 +3402,37 @@
   "gone": 1000,
   "history_words": 500,
   "history_rows": 50000
+ },
+ "shop": {
+  "reviews": 500,
+  "review_letters": 1000,
+  "out": 100
+ },
+ "keeping": {
+  "gone_page_days": 180,
+  "changes_a_device": 10000,
+  "rule": "Figures, notes of who changed what, drafts already decided, texts, answers and finished checks are kept for counter.keep_months and then deleted, once a day for everybody. A page that is gone stays gone_page_days, so that its visitors can be sent on. What a person set up is never deleted by time."
+ },
+ "counting": {
+  "report": [
+   "page_plan",
+   "meaning_in_a_country",
+   "first_draft"
+  ],
+  "rule": "One research report is one word read for a page plan, one word read for what it means in a country, or one first draft. A page is one page of any website read for the business; proving a website, and the small files that say what may be read, cost none. When the month's pages are used a running check ends with what it has read. After a change to a smaller plan nothing is deleted: the websites and words added first stay in use as far as the plan reaches, and the others wait."
+ },
+ "google": {
+  "history_days": 480,
+  "days_a_run": 10,
+  "rows_a_day": 5000,
+  "page_rows": 25000,
+  "quiet_days": 10,
+  "rule": "A business's own figures from Google's search console come in only after the owner agreed on Google's own page, only for a proven website that this Google account may read, and serve that business alone: never pooled, not even as totals. Each day is read once, when Google says it is final, the newest first and then back to history_days; of each day the rows_a_day most shown rows. A search that could name a person is not kept. A fall is never worked out over days that were not read. When the key is refused the old figures stay with their days, and the owner is told once."
+ },
+ "guests": {
+  "days": 7,
+  "most": 20,
+  "address": "app.lynkomni.com/search-research/invited#",
+  "rule": "A client's own person comes in only with a code an owner or a manager makes: shown once, sent by that person, used once, ended after days. It is kept only as a digest and stands after the # of the address. The person signs in to LynkOmni, sees who invites and whose websites these are, and accepts. Nobody who has a role in the business comes in as a client's person. The business ends it at any time."
  }
 }

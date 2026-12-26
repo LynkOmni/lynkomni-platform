@@ -115,6 +115,13 @@ class On(Joined):
         for h in (2, 3): self.p.flow.tick("hourly", [self.m], now=T + h * 3600)
         self.assertEqual(self.page("ama")["screen"]["kept"]["sites"][0]["gstate"], "key"); told = [e for e in self.p.c.store.of(self.m, "AlertSent") if e["payload"].get("kind") == "query_source_stopped"]; self.assertEqual(len(told), 1); self.assertNotIn("bread", str(told))
 
+    def test_lynkrian_writes_the_drafts_once_its_server_runs(self):
+        self.assertIsNone(self.j.q.write.writer, "no server, no writer"); seen = []
+        class Model:
+            def ask(s, prompt, more=None): seen.append(prompt["system"]); yield "Umugati mwiza."
+        self.p.rian_model = Model(); j = J.join(self.p, web); self.p.billing.set_plan(self.m, "lynkquery", "pro"); j.q.add_site(self.m, f"https://{S}/")
+        self.assertEqual(j.q.write.draft(self.m, "staff", S, {"word": "umugati", "lang": "rw", "parts": ["Igiciro"], "words_low": 50, "words_high": 80}, T)["text"], "Umugati mwiza."); self.assertIn("Write in Kinyarwanda.", seen[0])
+
     def test_the_owner_ends_every_connection_also_offline_and_the_key_is_forgotten(self):
         self.begin(); q = self.j.q; gone = []; q.let_go = gone.append; q.db.execute("update qy_site set proven=1"); q.connect_google(self.m, S, "owner", True, "secret://google"); q.db.execute("insert into qy_ai values(?,'a','A','secret://ai','ama',?,10,'on')", (self.m, T)); key = q.logs.make_key(self.m, "owner", "ama", S, T)
         self.assertEqual((self.page("ama")["screen"]["kept"]["sites"][0]["logs"], self.page("ama")["screen"]["kept"]["sites"][0]["google"]), (True, True))
