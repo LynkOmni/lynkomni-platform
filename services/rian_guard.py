@@ -39,11 +39,14 @@ class Guard(ContentSafety):
 
 class Sorter(Guard):
     """model: the ChatModel that is about to answer. It first says what the writer means, which also finds hints no phrase holds."""
+    def said(self, text):
+        return "".join(self.model.ask(rian_guard.sort_ask(text), {"temperature": 0, "max_tokens": rian_guard.GUARD["sort"]["max_tokens"]}))
+
     def look(self, text, answer=None):
         if answer is not None:
             return []                                                         # an answer is looked at by the phrases and the safety model
         try:
-            return rian_guard.sort_read("".join(self.model.ask(rian_guard.sort_ask(text), {"temperature": 0, "max_tokens": rian_guard.GUARD["sort"]["max_tokens"]})))
+            return rian_guard.sort_read(self.said(text))
         except (OSError, ValueError):
             return None
 

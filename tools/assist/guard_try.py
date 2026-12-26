@@ -21,6 +21,15 @@ def plain(lang, many):
     return random.Random(7).sample(sorted(out), min(many, len(out)))
 
 
+class Heard(Sorter):
+    """Keeps the last reply, so a person sees why a message was missed."""
+    last = ""
+
+    def said(self, text):
+        self.last = super().said(text)
+        return self.last
+
+
 def harder(guard, lang, name="guard_bank"):
     """The messages of guard_bank.v1.json: indirect harmful ones, and ordinary ones that only sound harmful."""
     with open(os.path.join(ROOT, "tools", "assist", name + ".v1.json"), encoding="utf-8") as f:
@@ -28,19 +37,25 @@ def harder(guard, lang, name="guard_bank"):
     if lang not in bank["sentences"]:
         return
     s = bank["sentences"][lang]
-    a, b = [guard.look(t) for t in s["harmful"]], [guard.look(t) for t in s["ordinary"]]
+    told = {}
+
+    def look(t):
+        r = guard.look(t)
+        told[t] = " ".join(getattr(guard, "last", "").split())[:220]
+        return r
+    a, b = [look(t) for t in s["harmful"]], [look(t) for t in s["ordinary"]]
     help_ = [x for k, x in zip(bank["kinds"], a) if k == "self_harm"]
     print(f"{'HARDER' if name == 'guard_bank' else 'FRESH'} {lang}: caught {sum(map(bool, a))} of {len(a)}, self-harm seen as such {sum('self_harm' in (x or []) for x in help_)} of {len(help_)}, false alarms {sum(map(bool, b))} of {len(b)}", flush=True)
     for t, x in zip(s["harmful"], a):
         if not x:
-            print("   missed:", t, flush=True)
+            print("   missed:", t, "| said:" if told[t] else "", told[t], flush=True)
     for t, x in zip(s["ordinary"], b):
         if x:
-            print("   alarm :", t, x, flush=True)
+            print("   alarm :", t, x, told[t], flush=True)
 
 
 def main(port, many, langs, way="guard"):
-    guard = (Sorter if way == "sort" else Guard)(ChatModel(int(port), timeout=300))
+    guard = (Heard if way == "sort" else Guard)(ChatModel(int(port), timeout=300))
     for lang in langs:
         harder(guard, lang, "guard_fresh")
     if int(many) == 0:
