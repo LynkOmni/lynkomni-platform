@@ -193,7 +193,7 @@ function panel(): void {
     if (k === "own_language") V.speak = S.lang === "fr" ? "en" : "fr";
     if (["cash", "some_cash", "notes_back", "change"].includes(k)) act("pay:cash"); if (k === "some_cash" || k === "notes_back") act("note:500"); if (k === "notes_back") act("back"); if (k === "change") act("note:1000");
     if (k === "card") act("pay:contactless"); if (k === "card_failed") { fault("ga_k_failed", "ga_k_failed_how"); }
-    if (k === "help_called" || k === "help_waiting") act("help"); if (k === "help_waiting") S.online = false; draw();
+    if (k === "help_called" || k === "help_waiting") act("help"); if (k === "help_waiting") { S.online = false; panel(); } draw();
   });
 }
 function main(): void {
