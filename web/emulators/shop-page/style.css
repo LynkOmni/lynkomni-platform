@@ -104,4 +104,3 @@
 .mk-shop p.mk-links { margin-block-start: 10px; } .mk-links { display: flex; flex-wrap: wrap; gap: 0 16px; margin: 10px 0 0; }
 .mk-links a { display: inline-flex; align-items: center; min-block-size: var(--touch-target); color: var(--brand-ink); font-weight: 500; overflow-wrap: anywhere; }
 .mk-to { display: grid; gap: 4px; margin-block: 12px; } .mk-to label { font-weight: 600; } .mk-to p { margin: 0; }
-.mk-link { display: inline-flex; align-items: center; min-block-size: var(--touch-target); color: var(--brand-ink); font-weight: 500; overflow-wrap: anywhere; }
