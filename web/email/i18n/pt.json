@@ -105,6 +105,24 @@
   "em_vote_results": "Os resultados da votação já saíram",
   "em_vote_rules_changed": "Uma regra da votação mudou",
   "em_word": "A sua palavra secreta: {word}",
-  "em_booking_place_free": "Há agora um lugar livre para si"
+  "em_booking_place_free": "Há agora um lugar livre para si",
+  "em_health_appointment": "Tem uma marcação",
+  "em_health_appointment_missed": "Não o vimos na sua marcação",
+  "em_health_appointment_time": "A sua marcação tem uma nova hora",
+  "em_health_consent_asked": "Precisamos do seu sim ou não",
+  "em_health_cover_due": "Um pagamento vence em breve",
+  "em_health_cover_late": "Um pagamento está em atraso",
+  "em_health_cover_limit": "Já usou quase todo o limite deste ano",
+  "em_health_cover_renewal": "Veja o novo preço do seu plano",
+  "em_health_follow_up": "Alguém da sua família partilhou uma notícia consigo",
+  "em_health_message_waiting": "Tem uma mensagem",
+  "em_health_on_the_way": "O seu visitante está a caminho",
+  "em_health_order_delivered": "A sua encomenda foi entregue",
+  "em_health_order_ready": "A sua encomenda está pronta",
+  "em_health_place_offered": "Há uma vaga mais cedo para si",
+  "em_health_referral_date": "Tem uma data noutro local",
+  "em_health_share_ending": "Um acesso que deu termina em breve",
+  "em_health_survey": "Como foi a sua visita?",
+  "em_health_visit_due": "Está na altura de planear uma visita"
  }
 }

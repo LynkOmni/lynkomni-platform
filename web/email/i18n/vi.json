@@ -105,6 +105,24 @@
   "em_vote_results": "Đã có kết quả bỏ phiếu",
   "em_vote_rules_changed": "Một quy tắc bỏ phiếu đã thay đổi",
   "em_word": "Từ bí mật của bạn: {word}",
-  "em_booking_place_free": "Hiện đã có chỗ trống cho bạn"
+  "em_booking_place_free": "Hiện đã có chỗ trống cho bạn",
+  "em_health_appointment": "Bạn có một cuộc hẹn",
+  "em_health_appointment_missed": "Chúng tôi không gặp bạn tại cuộc hẹn",
+  "em_health_appointment_time": "Cuộc hẹn của bạn có giờ mới",
+  "em_health_consent_asked": "Cần bạn trả lời có hoặc không",
+  "em_health_cover_due": "Một khoản thanh toán sắp đến hạn",
+  "em_health_cover_late": "Một khoản thanh toán bị trễ",
+  "em_health_cover_limit": "Bạn đã dùng gần hết hạn mức năm nay",
+  "em_health_cover_renewal": "Hãy xem giá mới của gói của bạn",
+  "em_health_follow_up": "Một người trong gia đình chia sẻ tin với bạn",
+  "em_health_message_waiting": "Bạn có một tin nhắn",
+  "em_health_on_the_way": "Người đến thăm bạn đang trên đường",
+  "em_health_order_delivered": "Đơn hàng của bạn đã được giao",
+  "em_health_order_ready": "Đơn hàng của bạn đã sẵn sàng",
+  "em_health_place_offered": "Có chỗ trống sớm hơn cho bạn",
+  "em_health_referral_date": "Bạn có ngày hẹn ở một nơi khác",
+  "em_health_share_ending": "Quyền truy cập bạn đã cho sắp hết hạn",
+  "em_health_survey": "Lần thăm khám của bạn thế nào?",
+  "em_health_visit_due": "Đã đến lúc lên lịch thăm khám"
  }
 }

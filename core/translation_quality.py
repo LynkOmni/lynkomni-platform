@@ -11,7 +11,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REGISTER = json.load(open(os.path.join(ROOT, "catalog", "translation-quality.v1.json"), encoding="utf-8"))
 RECORDS = os.path.join(ROOT, REGISTER["records_dir"])
 SHARED = ("notice", "sounds", "orderboard", "screenshow", "map", "shell", "person", "pos", "footer", "tracking", "navigation", "chat", "assist", "office", "names", "nameinfo", "wait", "shared",
-          "work", "people", "fields", "waysin", "plans", "outlink", "permissions", "suggest", "advert", "blog", "ideas", "menuorder", "portal", "checkout", "market", "bookhouse", "bookcust", "email", "hardware", "query", "querychecks", "gate", "cctv", "exchange", "check", "vote", "academy", "rewards", "wallet", "cards", "devdocs", "rian", "passes", "alerts")
+          "work", "people", "fields", "waysin", "plans", "outlink", "permissions", "suggest", "advert", "blog", "ideas", "menuorder", "portal", "checkout", "market", "bookhouse", "bookcust", "email", "hardware", "query", "querychecks", "gate", "cctv", "exchange", "check", "vote", "academy", "rewards", "wallet", "cards", "devdocs", "rian", "passes", "alerts", "todo")
 AUTOMATIC = [c["id"] for c in REGISTER["checks"] if c["how"] == "automatic"]
 RECORDED = [c["id"] for c in REGISTER["checks"] if c["how"] == "recorded"]
 

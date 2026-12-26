@@ -105,6 +105,24 @@
   "em_vote_results": "Keputusan undian sudah keluar",
   "em_vote_rules_changed": "Satu peraturan undian telah berubah",
   "em_word": "Kata rahsia anda: {word}",
-  "em_booking_place_free": "Kini ada tempat kosong untuk anda"
+  "em_booking_place_free": "Kini ada tempat kosong untuk anda",
+  "em_health_appointment": "Anda ada janji temu",
+  "em_health_appointment_missed": "Kami tidak berjumpa anda pada janji temu",
+  "em_health_appointment_time": "Janji temu anda ada masa baharu",
+  "em_health_consent_asked": "Ya atau tidak anda diperlukan",
+  "em_health_cover_due": "Satu bayaran hampir perlu dibuat",
+  "em_health_cover_late": "Satu bayaran sudah lewat",
+  "em_health_cover_limit": "Anda telah menggunakan sebahagian besar had tahun ini",
+  "em_health_cover_renewal": "Sila lihat harga baharu pelan anda",
+  "em_health_follow_up": "Seseorang dalam keluarga berkongsi berita dengan anda",
+  "em_health_message_waiting": "Anda ada mesej",
+  "em_health_on_the_way": "Pelawat anda dalam perjalanan",
+  "em_health_order_delivered": "Pesanan anda telah dihantar",
+  "em_health_order_ready": "Pesanan anda sudah siap",
+  "em_health_place_offered": "Ada tempat lebih awal untuk anda",
+  "em_health_referral_date": "Anda ada tarikh di tempat lain",
+  "em_health_share_ending": "Akses yang anda beri akan tamat",
+  "em_health_survey": "Bagaimana lawatan anda?",
+  "em_health_visit_due": "Masa untuk merancang lawatan"
  }
 }

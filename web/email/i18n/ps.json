@@ -105,6 +105,24 @@
   "em_vote_results": "د رایې پایلې خپرې شوې",
   "em_vote_rules_changed": "د رایې یو اصول بدل شو",
   "em_word": "ستاسو پټه کلمه: {word}",
-  "em_booking_place_free": "اوس ستاسو لپاره یو ځای خالي دی"
+  "em_booking_place_free": "اوس ستاسو لپاره یو ځای خالي دی",
+  "em_health_appointment": "تاسو يوه ټاکلې ليدنه لرئ",
+  "em_health_appointment_missed": "تاسو خپلې ليدنې ته رانغلئ",
+  "em_health_appointment_time": "ستاسو ليدنه نوی وخت لري",
+  "em_health_consent_asked": "ستاسو هو يا نه ته اړتيا ده",
+  "em_health_cover_due": "د يوې تاديې نېټه نږدې ده",
+  "em_health_cover_late": "يوه تاديه ځنډېدلې ده",
+  "em_health_cover_limit": "تاسو د سږکال ډېر حد کارولی دی",
+  "em_health_cover_renewal": "د خپل پلان نوې بيه وګورئ",
+  "em_health_follow_up": "ستاسو د کورنۍ يو کس خبر شريک کړ",
+  "em_health_message_waiting": "تاسو يو پيغام لرئ",
+  "em_health_on_the_way": "ستاسو ليدونکی په لاره دی",
+  "em_health_order_delivered": "ستاسو فرمايش وسپارل شو",
+  "em_health_order_ready": "ستاسو فرمايش چمتو دی",
+  "em_health_place_offered": "ستاسو لپاره مخکې ځای خالي دی",
+  "em_health_referral_date": "تاسو په بل ځای کې نېټه لرئ",
+  "em_health_share_ending": "هغه لاسرسی چې تاسو ورکړی ژر پای ته رسېږي",
+  "em_health_survey": "ستاسو ليدنه څنګه وه؟",
+  "em_health_visit_due": "د يوې ليدنې د پلان وخت دی"
  }
 }
