@@ -4,6 +4,7 @@ script, old addresses watched after a move, listings that disagree with the busi
 
 A visitor is never kept: a speed is a step on a scale, a checked address goes with its answer. Only what a person approved and put live is shown."""
 import json
+import re
 import os
 import secrets
 import urllib.parse
@@ -234,7 +235,11 @@ class QuerySite:
         if not who or not b or set(b) != {"address", "lang"} or not isinstance(b["address"], str): return None
         a = b["address"].strip(); a = a if "://" in a[:12] else "https://" + a; h = s.q.host_of(a) if len(a) <= Q.ROBOT["address_max"] else None
         if not h or "." not in h or Q.search_engine(a) or not a.startswith(("https://", "http://")): return {"state": "bad_address"}
+        if len(a) > DOOR["letters"] or re.search(r"[?#;\\<>'\"\s]|%(?![89A-Fa-f][0-9A-Fa-f])|\.\.|:\d|@", a[8:]): return {"state": "bad_address"}      # a stranger never makes us send anything but the name of a page
         day = _today(t); n = s.db.execute("select n from qy_door_day where owner=? and day=?", (who[0], day)).fetchone()
+        used = s.db.execute("select coalesce(sum(n),0) from qy_door_day where owner=? and substr(day,1,7)=?", (who[0], day[:7])).fetchone()[0]
+        now_on = s.db.execute("select count(*) from qy_door where owner=? and at>?", (who[0], t - 60)).fetchone()[0]
+        if used >= Q.REG["plans"][s.q.tier(who[0])]["pages"] * DOOR["month_pct"] // 100 or now_on >= DOOR["a_minute"]: return {"state": "later"}          # strangers never use up the month of the business
         if (n and n[0] >= DOOR["a_day"]) or not s.q.left(who[0], t): return {"state": "later"}
         k, lang = secrets.token_urlsafe(18), b["lang"] if isinstance(b["lang"], str) else "en"
         d = lookup_digest(k)

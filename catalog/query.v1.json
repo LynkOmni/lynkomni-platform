@@ -3221,6 +3221,7 @@
   "a_minute": 3000,
   "keep_months": 25,
   "script_max_bytes": 14000,
+  "finds_a_day": 2000,
   "ways_a_day": 5000
  },
  "search_box": {
@@ -3366,6 +3367,9 @@
   "look_days": 7
  },
  "front_door": {
+  "a_minute": 10,
+  "month_pct": 20,
+  "letters": 300,
   "a_day": 200,
   "shown": 5,
   "ticket_s": 3600

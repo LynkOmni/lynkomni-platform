@@ -456,6 +456,7 @@ class QueryCloud:
         who = s._from(key, origin, agent, t)
         b = _small(body)
         w = clean_word(b.get("word")) if who and b and set(b) == {"word", "found"} and isinstance(b["found"], bool) else None
+        if w and not s.db.execute("select 1 from qy_find where owner=? and site=? and day=? and word=? limit 1", (*who, day := time.strftime("%Y-%m-%d", time.gmtime(t)), w)).fetchone() and s.db.execute("select count(distinct word) from qy_find where owner=? and site=? and day=?", (*who, day)).fetchone()[0] >= COUNTER["finds_a_day"]: w = None      # no flood of made-up words
         if w: s.db.execute("insert into qy_find values(?,?,?,?,?,1) on conflict do update set n=n+1", (*who, time.strftime("%Y-%m-%d", time.gmtime(t)), w, int(b["found"])))
         s.db.commit()
 

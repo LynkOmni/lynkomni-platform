@@ -3,6 +3,7 @@ import gzip
 import json
 import os
 import sys
+import time
 import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -54,6 +55,39 @@ class Public(unittest.TestCase):
         self.assertEqual(self.ask("POST", "/log", gzip.compress(line), {**auth, "Content-Encoding": "gzip"}, T), (200, {"lines": 1, "robots": 1})); self.assertEqual(self.ask("POST", "/log", line, auth)[1]["lines"], 0, "the same batch counts once")
         for h in ({}, {"Authorization": "Bearer lqlog_wrongwrong"}, {"Authorization": k}): self.assertEqual(self.ask("POST", "/log", line, h)[0], 401)
         self.assertEqual(self.ask("POST", "/log", b"x" * (Q.REG["logs"]["batch_bytes"] + 1), auth)[0], 413); self.assertEqual(self.ask("GET", "/log", headers=auth)[0], 405)
+
+
+class Misuse(unittest.TestCase):
+    """What a stranger can do with the code that stands open in a website's page."""
+    def setUp(self):
+        self.q = Q.QueryCloud(platform("free"), web); self.q.add_site("m", F); self.q.db.execute("update qy_site set proven=1"); self.key = self.q.switch_on("m", S, "owner", T); self.db = lambda x: self.q.db.execute(x).fetchone()[0]
+
+    def ask(self, what, body, now=T): return json.loads(P.answer(self.q, "POST", f"/{self.key}/{what}", FROM, json.dumps(body).encode(), now)[2] or b"null")
+
+    def check(self, a, now=T): return self.ask("check", {"address": a, "lang": "en"}, now)["state"]
+
+    def test_the_free_check_never_uses_up_the_month(self):
+        self.assertEqual([self.check(f"shop{i}.example") for i in range(12)], ["wait"] * 10 + ["later"] * 2, "ten in a minute"); n = 10
+        for d in range(1, 4):
+            for i in range(200): n += self.check(f"shop{d}-{i}.example", T + d * Q.DAY + i * 61) == "wait"
+        self.assertEqual(n, 100, "20 % of the 500 pages that Free has in a month"); self.assertEqual(self.check("late.example", T + 40 * Q.DAY), "wait", "a new month")
+
+    def test_the_free_check_carries_no_message_of_a_stranger(self):
+        for a in ("https://shop.example/?delete=1", "shop.example/#x", "https://shop.example/a%27--", "https://shop.example/../etc", "https://me:pw@shop.example/", "https://shop.example:8080/", "https://shop.example/<script>", "https://shop.example/" + "a" * 300, "https://www.google.com/search"): self.assertEqual(self.check(a), "bad_address", a)
+        for a in ("shop.example", "https://www.shop2.example/", "http://shop3.example/cakes/rye-bread_1.html", "https://bücher.example/größe", "https://brot.example/gr%C3%B6%C3%9Fe"): self.assertEqual(self.check(a), "wait", a)
+
+    def test_a_flood_of_made_up_words_pages_and_visits_stays_small(self):
+        for i in range(2600): self.ask("found", {"word": f"word number {i}", "found": False}, T + i // 1000 * 60)
+        self.assertEqual(self.db("select count(*) from qy_find"), 2000); self.ask("found", {"word": "word number 5", "found": False}, T + 600); self.assertEqual(self.db("select n from qy_find where word='word number 5'"), 2, "a word that is known still counts")
+        for i in range(5300): self.ask("count", {"page": f"/x{i}", "kind_of_source": "search", "kind_of_device": "phone", "first": True}, T + 1200 + i // 2500 * 60)
+        self.assertEqual(self.db("select count(distinct page) from qy_visit"), 5001, "5,000 pages and one line for the rest"); self.assertEqual(self.db("select sum(visits) from qy_visit"), 5300)
+        for i in range(3200): self.ask("count", {"page": "/", "kind_of_source": "search", "kind_of_device": "phone", "first": True}, T + 6000)
+        self.assertEqual(self.db("select sum(visits) from qy_visit"), 8300, "3,000 in one minute at most")
+
+    def test_hostile_log_lines_are_read_quickly(self):
+        k, t = self.q.logs.make_key("m", "owner", "Ama", S, T), time.monotonic()
+        for line in ('a "' * 6000, 'a ' + '[' * 19000, 'a "b" 200 ' + '"' * 19000, 'a "b" 200 "' + ' ' * 19000 + 'x', 'a ' + ' ' * 19000, '"" 200 ' * 2500): self.q.logs.receive(k, (line + "\n").encode() * 20, "", T)
+        self.assertLess(time.monotonic() - t, 5)
 
 
 if __name__ == "__main__":
