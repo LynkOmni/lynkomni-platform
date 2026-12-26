@@ -91,6 +91,20 @@ class Rules(unittest.TestCase):
         self.a.set_hosting("m1", "receipt_footer", False); self.assertIsNone(self.a.select("m1", "receipt_footer"))
         with self.assertRaises(ValueError): self.a.set_hosting("m1", "pos_idle")
 
+    def test_an_advertiser_leaves_out_kinds_of_shops_and_subjects(self):
+        self.camp(not_types=["pharmacy"], not_contexts=["low_stock"])
+        self.assertIsNotNone(self.a.select("m1", "pos_idle", merchant_type="bakery"))
+        self.assertIsNone(self.a.select("m1", "pos_idle", merchant_type="pharmacy")); self.assertIsNone(self.a.select("m1", "pos_idle", context="low_stock"))
+    def test_see_less_of_a_subject_for_thirty_days(self):
+        a = self.camp(category="telecom", price_minor=1500); b = self.camp(advertiser="Baker", category="food", price_minor=1000)
+        self.assertEqual(self.a.select("m1", "pos_idle", today="2026-12-01")["campaign_id"], a); self.a.see_less("m1", "telecom", "2026-12-01")
+        self.assertEqual(self.a.select("m1", "pos_idle", today="2026-12-30")["campaign_id"], b)      # 1,500 / 4 = 375, less than 1,000
+        self.assertEqual(self.a.select("m1", "pos_idle", today="2026-12-31")["campaign_id"], a)      # 30 days are over
+        with self.assertRaises(ValueError): self.a.see_less("m1", "nothing")
+    def test_earnings_by_ad_and_by_day_add_up_to_the_same(self):
+        for ad, cents in (("a", 30), ("b", 12), ("a", 5)): self.a.c.store.append("m1", "server", "ad.share.earned", {"campaign_id": ad, "amount_minor": cents, "currency": "RWF"})
+        r = self.a.earned_by("m1", "2000-01-01", "2999-12-31")["RWF"]; self.assertEqual((r["ads"], sum(r["days"].values())), ({"a": 35, "b": 12}, 47)); self.assertEqual(self.a.earned_by("m1", "2000-01-01", "2000-01-02"), {})
+
     def test_blocking_an_advertiser_and_relevance_ranking(self):
         a = self.camp(advertiser="Loud", price_minor=1500)
         b = self.camp(advertiser="Useful", price_minor=1000, contexts=["low_stock"])

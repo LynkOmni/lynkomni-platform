@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "cf6723444036f92c29ed6ffe58a57ff79914424ffaf42255909eff7df8b740cc",
+ "source_sha256": "513f8322560ef0d9f54e0c0ab2eae3e93c69653b6349a2a383876212ddc1dd96",
  "texts": {
   "adp_title": "Quảng cáo của bạn",
   "adp_new": "Quảng cáo mới",
@@ -1120,6 +1120,7 @@
   "adp_mo_will": "Những điều này sẽ thay đổi:",
   "adp_mo_do": "Có, hãy đổi",
   "adp_mo_view": "Lưu cách xem này với một tên",
-  "adp_mo_events": "Nhiều tiền hơn vào những ngày sự kiện"
+  "adp_mo_events": "Nhiều tiền hơn vào những ngày sự kiện",
+  "adp_mo_brought": "Tệp này đến từ một công cụ quảng cáo khác. Số tiền được đọc là đô la Mỹ. Hãy chọn nền tảng trong từng bản nháp."
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "cf6723444036f92c29ed6ffe58a57ff79914424ffaf42255909eff7df8b740cc",
+ "source_sha256": "513f8322560ef0d9f54e0c0ab2eae3e93c69653b6349a2a383876212ddc1dd96",
  "texts": {
   "adp_title": "Ihre Anzeigen",
   "adp_new": "Neue Anzeige",
@@ -1120,6 +1120,7 @@
   "adp_mo_will": "Das ändert sich:",
   "adp_mo_do": "Ja, ändern",
   "adp_mo_view": "Diese Ansicht unter einem Namen speichern",
-  "adp_mo_events": "Mehr Geld an den Tagen der Veranstaltung"
+  "adp_mo_events": "Mehr Geld an den Tagen der Veranstaltung",
+  "adp_mo_brought": "Diese Datei kommt aus einem anderen Anzeigenwerkzeug. Ihre Beträge werden als US-Dollar gelesen. Wählen Sie in jedem Entwurf die Plattformen."
  }
 }

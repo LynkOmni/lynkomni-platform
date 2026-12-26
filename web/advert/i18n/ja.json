@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "cf6723444036f92c29ed6ffe58a57ff79914424ffaf42255909eff7df8b740cc",
+ "source_sha256": "513f8322560ef0d9f54e0c0ab2eae3e93c69653b6349a2a383876212ddc1dd96",
  "texts": {
   "adp_title": "あなたの広告",
   "adp_new": "新しい広告",
@@ -1120,6 +1120,7 @@
   "adp_mo_will": "次のものが変わります：",
   "adp_mo_do": "はい、変えます",
   "adp_mo_view": "この表示に名前を付けて保存",
-  "adp_mo_events": "イベントの日はお金を多めに"
+  "adp_mo_events": "イベントの日はお金を多めに",
+  "adp_mo_brought": "このファイルは別の広告ツールのものです。金額は米ドルとして読みます。下書きごとにプラットフォームを選んでください。"
  }
 }

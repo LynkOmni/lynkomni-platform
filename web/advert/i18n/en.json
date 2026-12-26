@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "cf6723444036f92c29ed6ffe58a57ff79914424ffaf42255909eff7df8b740cc",
+ "source_sha256": "513f8322560ef0d9f54e0c0ab2eae3e93c69653b6349a2a383876212ddc1dd96",
  "texts": {
   "adp_title": "Your ads",
   "adp_new": "New ad",
@@ -1120,6 +1120,7 @@
   "adp_mo_will": "This will change:",
   "adp_mo_do": "Yes, change them",
   "adp_mo_view": "Save this view under a name",
-  "adp_mo_events": "More money on the days of the event"
+  "adp_mo_events": "More money on the days of the event",
+  "adp_mo_brought": "This file is from another ad tool. Its amounts are read as US dollars. Choose the platforms in each draft."
  }
 }

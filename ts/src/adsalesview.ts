@@ -29,6 +29,8 @@ export const asvMay = (role: string): boolean => role === "owner" || role === "a
 const asvBtn = (L: AsvLook, act: string, word: string, cls = "btn ghost"): string => `<button type="button" class="${cls}" data-act="asv:${L.esc(act)}">${L.esc(L.t(word))}</button>`;
 const asvNum = (L: AsvLook, n: number): string => new Intl.NumberFormat(L.lang).format(n);
 const asvRow = (L: AsvLook, a: string, b: string): string => `<li><span>${L.esc(L.t(a))}</span><strong>${L.esc(b)}</strong></li>`;
+/** Only the words that differ from those that show now: a person looks at nothing twice (improvement 37). */
+export const asvChanged = (was: Readonly<Record<string, string>>, now: Readonly<Record<string, string>>): Record<string, string> => Object.fromEntries(Object.entries(now).filter(([l, x]) => was[l] !== x));
 const asvPrice = (L: AsvLook, a: SoldAd): string => L.t(ASV_HOW[a.how], { k: asvNum(L, 1000), n: a.how === "share" ? new Intl.NumberFormat(L.lang, { style: "percent", maximumFractionDigits: 2 }).format(a.price / 10_000) : L.money(a.price) });
 
 /** Every shape the place shows, what it says for people who cannot see it, and a video to watch whole before a yes. */
@@ -41,7 +43,7 @@ function asvMedia(L: AsvLook, v: AsvView, a: SoldAd, m: AdMedia): string {
 }
 
 function asvAdvert(L: AsvLook, v: AsvView, a: SoldAd, me: string): string {
-  const { t, esc } = L, words = a.new ?? a.words, m = a.new_media ? a.new_media.now : a.media ?? null, signs = [...adSigns(words), ...adMediaSigns(m)], pick = (id: string, label: string, box: string, now: string, first: string, opts: [string, string][]): string =>
+  const { t, esc } = L, words = a.new ? asvChanged(a.words, a.new) : a.words, m = a.new_media ? a.new_media.now : a.media ?? null, signs = [...adSigns(a.new ?? a.words), ...adMediaSigns(m)], pick = (id: string, label: string, box: string, now: string, first: string, opts: [string, string][]): string =>
     `<label class="field" for="${id}"><span>${esc(t(label))}</span><select id="${id}" data-in="asv:${box}"><option value="">${esc(t(first))}</option>${opts.map(([k, w]) => `<option value="${k}"${k === now ? " selected" : ""}>${esc(t(w))}</option>`).join("")}</select></label>`;
   const form = a.maker === me ? `<p>${esc(t("aw_second"))}</p>` : `<div class="cc-form">${pick("asv_out", "cc_answer", "out", v.outcome, "crv_choose", AD_SALES.look.outcomes.map((o) => [o, ASV_OUT[o]!]))}
     ${v.outcome && v.outcome !== "approved" ? `${pick("asv_rule", "asv_which", "rule", v.rule, "crv_choose", AD_SALES.rules.map((r) => [r, ASV_RULE[r]!]))}

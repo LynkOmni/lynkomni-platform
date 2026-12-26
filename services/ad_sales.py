@@ -176,7 +176,7 @@ class AdSales:
     # ---- LynkOmni's people look
     def waiting(self, now=None):
         """What waits for a person, the soonest due first, with the signs LynkAssist found (automation ads-prescreen: a draft, never a decision)."""
-        return [{"id": i, "due": self.desk.ads[i]["due"], "signs": A.signs(self.desk.ads[i]["new"] or self.desk.ads[i]["words"], self.media(i))} for i in self.desk.waiting()]
+        return [{"id": i, "due": self.desk.ads[i]["due"], "signs": A.signs(self.desk.ads[i]["new"] or self.desk.ads[i]["words"], self.media(i)), "changed": sorted(l for l, w in (self.desk.ads[i]["new"] or {}).items() if self.desk.ads[i]["words"].get(l) != w)} for i in self.desk.waiting()]
 
     def media(self, i):
         """The files a person looks at: the new ones when the advertiser changed them, otherwise those it has."""

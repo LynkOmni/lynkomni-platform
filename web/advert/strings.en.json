@@ -1113,5 +1113,6 @@
  "adp_mo_will": "This will change:",
  "adp_mo_do": "Yes, change them",
  "adp_mo_view": "Save this view under a name",
- "adp_mo_events": "More money on the days of the event"
+ "adp_mo_events": "More money on the days of the event",
+ "adp_mo_brought": "This file is from another ad tool. Its amounts are read as US dollars. Choose the platforms in each draft."
 }

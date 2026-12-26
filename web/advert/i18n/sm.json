@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "cf6723444036f92c29ed6ffe58a57ff79914424ffaf42255909eff7df8b740cc",
+ "source_sha256": "513f8322560ef0d9f54e0c0ab2eae3e93c69653b6349a2a383876212ddc1dd96",
  "texts": {
   "adp_title": "Au faʻasalalauga",
   "adp_new": "Faʻasalalauga fou",
@@ -1120,6 +1120,7 @@
   "adp_mo_will": "O le a suia lenei:",
   "adp_mo_do": "Ioe, sui",
   "adp_mo_view": "Teu lenei vaaiga i se igoa",
-  "adp_mo_events": "Tupe e sili atu i aso o le mea tupu"
+  "adp_mo_events": "Tupe e sili atu i aso o le mea tupu",
+  "adp_mo_brought": "O lenei faila e mai i se isi meafaigaluega faasalalauga. O ona aofaʻi e faitauina i tala Amerika. Filifili fausaga i ata faataitai taʻitasi."
  }
 }

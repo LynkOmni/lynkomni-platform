@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "cf6723444036f92c29ed6ffe58a57ff79914424ffaf42255909eff7df8b740cc",
+ "source_sha256": "513f8322560ef0d9f54e0c0ab2eae3e93c69653b6349a2a383876212ddc1dd96",
  "texts": {
   "adp_title": "你的广告",
   "adp_new": "新广告",
@@ -1120,6 +1120,7 @@
   "adp_mo_will": "以下内容会更改：",
   "adp_mo_do": "是，更改",
   "adp_mo_view": "给这个视图命名并保存",
-  "adp_mo_events": "活动当天投入更多钱"
+  "adp_mo_events": "活动当天投入更多钱",
+  "adp_mo_brought": "此文件来自其他广告工具。其中的金额按美元读取。请在每份草稿中选择平台。"
  }
 }

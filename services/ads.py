@@ -60,12 +60,12 @@ class Ads:
 
     # advertiser side
     def create_campaign(s, advertiser, category, creative, countries, model, price_minor, budget_minor, currency,
-                        surfaces=None, licensed_in=(), merchant_types=None, contexts=None, day_minor=None):
+                        surfaces=None, licensed_in=(), merchant_types=None, contexts=None, day_minor=None, not_types=(), not_contexts=()):
         cid = _id()
         s.c.store.append(COMPANY, "server", "ad.campaign", {"id": cid, "advertiser": advertiser, "category": category, "creative": creative,
                          "countries": list(countries), "model": model, "price_minor": price_minor, "budget_minor": budget_minor,
                          "currency": currency, "surfaces": list(surfaces or SURFACES), "licensed_in": list(licensed_in),
-                         "merchant_types": merchant_types, "contexts": contexts, **({"day_minor": day_minor} if day_minor else {})})
+                         "merchant_types": merchant_types, "contexts": contexts, **({"not_types": sorted(not_types)} if not_types else {}), **({"not_contexts": sorted(not_contexts)} if not_contexts else {}), **({"day_minor": day_minor} if day_minor else {})})
         return cid
     def review(s, cid, reviewer="policy"):
         c = s._all()[cid]; reason = None
@@ -90,6 +90,13 @@ class Ads:
     def ad_free(s, m):
         e = s.c.store.of(m, "ad.plan"); return bool(e and e[-1]["payload"]["ad_free"])
     def opt_out(s, m, category): s.c.store.append(m, "server", "ad.optout", {"category": category})
+    LESS_DAYS = 30
+    def see_less(s, m, category, today=None):
+        """See less of this: for 30 days the shop's screens show this subject far less often. Nothing about a person is kept."""
+        if category not in {c["category"] for c in s._all().values()}: raise ValueError("no such subject")
+        s.c.store.append(m, "server", "ad.less", {"category": category, "until": (date.fromisoformat(today or time.strftime("%Y-%m-%d", time.gmtime())).toordinal() + s.LESS_DAYS)})
+    def less(s, m, today):
+        d = date.fromisoformat(today).toordinal(); return {e["payload"]["category"] for e in s.c.store.of(m, "ad.less") if e["payload"]["until"] > d}
     def block_advertiser(s, m, advertiser): s.c.store.append(m, "server", "ad.block", {"advertiser": advertiser})
     def set_hosting(s, m, place, on=True):
         """Customer-facing places the merchant owns (receipts, the customer display, in-store screens, offers) show ads only
@@ -110,6 +117,16 @@ class Ads:
         out = {}
         for e in s.c.store.of(m, "ad.share.earned"):
             cur = e["payload"]["currency"]; out[cur] = out.get(cur, 0) + e["payload"]["amount_minor"]
+        return out
+
+    def earned_by(s, m, a, b):
+        """What each ad brought the shop from day a to day b (YYYY-MM-DD): {currency: {"ads": {ad: cents}, "days": {day: cents}}}, each adding up to the same sum."""
+        out = {}
+        for e in s.c.store.of(m, "ad.share.earned"):
+            day, p = e["ts"][:10], e["payload"]
+            if not a <= day <= b: continue
+            r = out.setdefault(p["currency"], {"ads": {}, "days": {}})
+            for k, v in (("ads", p["campaign_id"]), ("days", day)): r[k][v] = r[k].get(v, 0) + p["amount_minor"]
         return out
 
     def record_earnings(s, m, period):
@@ -201,6 +218,7 @@ class Ads:
             return None
         out = {e["payload"]["category"] for e in s.c.store.of(m, "ad.optout")}
         blocked_by = {e["payload"]["advertiser"] for e in s.c.store.of(m, "ad.block")}
+        less = s.less(m, today)
         best, best_score = None, -1
         for cid, c in s._active().items():
             if pr["country"] not in c["countries"] or surface not in c["surfaces"] or c["category"] in out or c["advertiser"] in blocked_by:
@@ -211,6 +229,8 @@ class Ads:
                 continue
             if (c["contexts"] and context not in c["contexts"]) or (c["merchant_types"] and merchant_type not in c["merchant_types"]):
                 continue
+            if merchant_type in c.get("not_types", ()) or context in c.get("not_contexts", ()):
+                continue                                                               # kinds of shops and subjects the advertiser leaves out
             if s.sales and not s.sales.serves(cid, now, pr["country"]):
                 continue
             if c["model"] != "month" and s._cost(c, s._valid(cid)) >= c["budget_minor"]:
@@ -218,7 +238,7 @@ class Ads:
             shown = sum(1 for e in s.c.store.of(m, "ad.impression") if e["payload"]["campaign_id"] == cid and e["ts"][:10] == today)
             if shown >= DAILY_CAP:
                 continue
-            score = c["price_minor"] * (2 if c["contexts"] and context in c["contexts"] else 1)   # relevance doubles the bid
+            score = c["price_minor"] * (2 if c["contexts"] and context in c["contexts"] else 1) // (4 if c["category"] in less else 1)   # relevance doubles the bid; "see less of this" leaves a quarter
             if score > best_score:
                 best, best_score = c, score
         if best is None:

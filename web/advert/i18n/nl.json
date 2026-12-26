@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "cf6723444036f92c29ed6ffe58a57ff79914424ffaf42255909eff7df8b740cc",
+ "source_sha256": "513f8322560ef0d9f54e0c0ab2eae3e93c69653b6349a2a383876212ddc1dd96",
  "texts": {
   "adp_title": "Uw advertenties",
   "adp_new": "Nieuwe advertentie",
@@ -1120,6 +1120,7 @@
   "adp_mo_will": "Dit verandert:",
   "adp_mo_do": "Ja, verander ze",
   "adp_mo_view": "Bewaar deze weergave onder een naam",
-  "adp_mo_events": "Meer geld op de dagen van het evenement"
+  "adp_mo_events": "Meer geld op de dagen van het evenement",
+  "adp_mo_brought": "Dit bestand komt uit een ander advertentieprogramma. De bedragen worden gelezen als Amerikaanse dollars. Kies de platforms in elk concept."
  }
 }

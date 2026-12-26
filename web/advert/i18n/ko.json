@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "cf6723444036f92c29ed6ffe58a57ff79914424ffaf42255909eff7df8b740cc",
+ "source_sha256": "513f8322560ef0d9f54e0c0ab2eae3e93c69653b6349a2a383876212ddc1dd96",
  "texts": {
   "adp_title": "내 광고",
   "adp_new": "새 광고",
@@ -1120,6 +1120,7 @@
   "adp_mo_will": "다음이 바뀝니다:",
   "adp_mo_do": "네, 바꾸기",
   "adp_mo_view": "이 보기를 이름으로 저장",
-  "adp_mo_events": "행사일에 더 많은 돈"
+  "adp_mo_events": "행사일에 더 많은 돈",
+  "adp_mo_brought": "이 파일은 다른 광고 도구에서 온 것입니다. 금액은 미국 달러로 읽습니다. 초안마다 플랫폼을 고르세요."
  }
 }

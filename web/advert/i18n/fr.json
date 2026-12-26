@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "cf6723444036f92c29ed6ffe58a57ff79914424ffaf42255909eff7df8b740cc",
+ "source_sha256": "513f8322560ef0d9f54e0c0ab2eae3e93c69653b6349a2a383876212ddc1dd96",
  "texts": {
   "adp_title": "Vos annonces",
   "adp_new": "Nouvelle annonce",
@@ -1120,6 +1120,7 @@
   "adp_mo_will": "Ceci va changer :",
   "adp_mo_do": "Oui, les changer",
   "adp_mo_view": "Garder cette vue sous un nom",
-  "adp_mo_events": "Plus d’argent les jours de l’événement"
+  "adp_mo_events": "Plus d’argent les jours de l’événement",
+  "adp_mo_brought": "Ce fichier vient d’un autre outil publicitaire. Ses montants sont lus en dollars américains. Choisissez les plateformes dans chaque brouillon."
  }
 }

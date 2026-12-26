@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "cf6723444036f92c29ed6ffe58a57ff79914424ffaf42255909eff7df8b740cc",
+ "source_sha256": "513f8322560ef0d9f54e0c0ab2eae3e93c69653b6349a2a383876212ddc1dd96",
  "texts": {
   "adp_title": "Àwọn ìpolówó yín",
   "adp_new": "Ìpolówó tuntun",
@@ -1120,6 +1120,7 @@
   "adp_mo_will": "Èyí yóò yí padà:",
   "adp_mo_do": "Bẹ́ẹ̀ ni, ẹ yí wọn padà",
   "adp_mo_view": "Ẹ fi ìrísí yìí pamọ́ pẹ̀lú orúkọ",
-  "adp_mo_events": "Owó púpọ̀ sí i ní àwọn ọjọ́ ayẹyẹ"
+  "adp_mo_events": "Owó púpọ̀ sí i ní àwọn ọjọ́ ayẹyẹ",
+  "adp_mo_brought": "Fáìlì yìí wá láti inú irinṣẹ́ ìpolówó mìíràn. A ń ka iye owó rẹ̀ ní dọ́là Amẹ́ríkà. Ẹ yan àwọn pèpéle nínú àkọsílẹ̀ kọ̀ọ̀kan."
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "cf6723444036f92c29ed6ffe58a57ff79914424ffaf42255909eff7df8b740cc",
+ "source_sha256": "513f8322560ef0d9f54e0c0ab2eae3e93c69653b6349a2a383876212ddc1dd96",
  "texts": {
   "adp_title": "Dina annonser",
   "adp_new": "Ny annons",
@@ -1120,6 +1120,7 @@
   "adp_mo_will": "Det här ändras:",
   "adp_mo_do": "Ja, ändra dem",
   "adp_mo_view": "Spara den här vyn med ett namn",
-  "adp_mo_events": "Mer pengar på evenemangets dagar"
+  "adp_mo_events": "Mer pengar på evenemangets dagar",
+  "adp_mo_brought": "Den här filen kommer från ett annat annonsverktyg. Beloppen läses som US-dollar. Välj plattformarna i varje utkast."
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "cf6723444036f92c29ed6ffe58a57ff79914424ffaf42255909eff7df8b740cc",
+ "source_sha256": "513f8322560ef0d9f54e0c0ab2eae3e93c69653b6349a2a383876212ddc1dd96",
  "texts": {
   "adp_title": "Izikhangiso zakho",
   "adp_new": "Isikhangiso esisha",
@@ -1120,6 +1120,7 @@
   "adp_mo_will": "Lokhu kuzoshintsha:",
   "adp_mo_do": "Yebo, kushintshe",
   "adp_mo_view": "Londoloza lokhu kubuka ngegama",
-  "adp_mo_events": "Imali eningi ngezinsuku zomcimbi"
+  "adp_mo_events": "Imali eningi ngezinsuku zomcimbi",
+  "adp_mo_brought": "Leli fayela livela kwelinye ithuluzi lezikhangiso. Amanani alo afundwa njengamadola aseMelika. Khetha izinkundla kusalungiswa ngasinye."
  }
 }

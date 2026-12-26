@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "cf6723444036f92c29ed6ffe58a57ff79914424ffaf42255909eff7df8b740cc",
+ "source_sha256": "513f8322560ef0d9f54e0c0ab2eae3e93c69653b6349a2a383876212ddc1dd96",
  "texts": {
   "adp_title": "Ang iyong mga patalastas",
   "adp_new": "Bagong patalastas",
@@ -1120,6 +1120,7 @@
   "adp_mo_will": "Magbabago ito:",
   "adp_mo_do": "Oo, baguhin ang mga ito",
   "adp_mo_view": "I-save ang view na ito nang may pangalan",
-  "adp_mo_events": "Mas maraming pera sa mga araw ng kaganapan"
+  "adp_mo_events": "Mas maraming pera sa mga araw ng kaganapan",
+  "adp_mo_brought": "Mula sa ibang tool sa ad ang file na ito. Binabasa ang mga halaga nito bilang dolyar ng US. Piliin ang mga platform sa bawat draft."
  }
 }

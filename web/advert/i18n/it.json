@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "cf6723444036f92c29ed6ffe58a57ff79914424ffaf42255909eff7df8b740cc",
+ "source_sha256": "513f8322560ef0d9f54e0c0ab2eae3e93c69653b6349a2a383876212ddc1dd96",
  "texts": {
   "adp_title": "I suoi annunci",
   "adp_new": "Nuovo annuncio",
@@ -1120,6 +1120,7 @@
   "adp_mo_will": "Questo cambierà:",
   "adp_mo_do": "Sì, li cambi",
   "adp_mo_view": "Salvi questa vista con un nome",
-  "adp_mo_events": "Più denaro nei giorni dell’evento"
+  "adp_mo_events": "Più denaro nei giorni dell’evento",
+  "adp_mo_brought": "Questo file viene da un altro strumento per annunci. I suoi importi sono letti in dollari USA. Scelga le piattaforme in ogni bozza."
  }
 }

@@ -97,7 +97,7 @@ class Cloud(unittest.TestCase):
 
     def test_new_words_wait_and_the_old_ones_go_on(self):
         i = self.live(); self.assertEqual(self.x.words("una", i, {"en": "GUARANTEED cheapest!!"}, T0), "")
-        self.assertEqual(self.x.waiting(), [{"id": i, "due": T0 // 60 + 1440, "signs": ["marks", "promise"]}])
+        self.assertEqual(self.x.waiting(), [{"id": i, "due": T0 // 60 + 1440, "signs": ["marks", "promise"], "changed": ["en"]}])
         self.assertEqual(self.p.ads.select("m1", "shop_search_sponsored", now=T0 + 3600)["text"], "Fresh bread every morning")
         self.assertEqual(self.x.look("nia", i, "refused", "untrue", "Nobody can promise that"), ""); self.assertEqual(self.x.desk.ads[i]["state"], "approved")
         self.x.words("una", i, {"en": "Bread from six"}, T0); self.x.look("nia", i, "approved")
