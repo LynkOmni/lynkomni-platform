@@ -22254,6 +22254,266 @@
    "proves": [],
    "status": "passed",
    "report": "ts/test/johnny_pos.test.ts"
+  },
+  {
+   "id": "VCC-01",
+   "title": "Asked for, approved, made once",
+   "does": "Requests of three sizes, the right number of people, and the issuer's answer twice",
+   "products": [
+    "lynkvcard"
+   ],
+   "passes": "Nobody says yes to themself; a whole card number is refused",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_vcard.test.ts"
+  },
+  {
+   "id": "VCC-02",
+   "title": "Every rule speaks",
+   "does": "Rules of the business, the budget and the card on one payment",
+   "products": [
+    "lynkvcard"
+   ],
+   "passes": "All five reasons are told; cash only where it is said",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_vcard.test.ts"
+  },
+  {
+   "id": "VCC-03",
+   "title": "The business's own clock",
+   "does": "Day, week and month limits across a month's end, one hour from UTC",
+   "products": [
+    "lynkvcard"
+   ],
+   "passes": "Each window starts at its own midnight",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_vcard.test.ts"
+  },
+  {
+   "id": "VCC-04",
+   "title": "The life of a hotel payment",
+   "does": "A hold, a night more, a part back, two takings and a refund",
+   "products": [
+    "lynkvcard"
+   ],
+   "passes": "Used money is right after each step",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_vcard.test.ts"
+  },
+  {
+   "id": "VCC-05",
+   "title": "More than was held",
+   "does": "Tips, overcharges, a taking with no hold, and one line twice",
+   "products": [
+    "lynkvcard"
+   ],
+   "passes": "All is written down, only the usual is unmarked",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_vcard.test.ts"
+  },
+  {
+   "id": "VCC-06",
+   "title": "Money in the moment",
+   "does": "Two cards on one pot, a top-up, and the same question twice",
+   "products": [
+    "lynkvcard"
+   ],
+   "passes": "The pot is never spent twice",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_vcard.test.ts"
+  },
+  {
+   "id": "VCC-07",
+   "title": "A part is taken",
+   "does": "A shop that accepts less than it asked",
+   "products": [
+    "lynkvcard"
+   ],
+   "passes": "Exactly what is left under every limit",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_vcard.test.ts"
+  },
+  {
+   "id": "VCC-08",
+   "title": "More money for a month",
+   "does": "A budget runs out, asks, and a new month starts",
+   "products": [
+    "lynkvcard"
+   ],
+   "passes": "Another person says yes, for this month only",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_vcard.test.ts"
+  },
+  {
+   "id": "VCC-09",
+   "title": "A card for one task",
+   "does": "A helper books a flight with a card of its own",
+   "products": [
+    "lynkvcard"
+   ],
+   "passes": "One place, two uses, an end, then closed",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_vcard.test.ts"
+  },
+  {
+   "id": "VCC-10",
+   "title": "A plan that costs more",
+   "does": "Three monthly payments and a higher price",
+   "products": [
+    "lynkvcard"
+   ],
+   "passes": "The next day, the year's cost and the rise are right",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_vcard.test.ts"
+  },
+  {
+   "id": "VCC-11",
+   "title": "Receipts and payments",
+   "does": "A tip, two alike, a late one, and a lock",
+   "products": [
+    "lynkvcard"
+   ],
+   "passes": "Only a sure match is made by itself",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_vcard.test.ts"
+  },
+  {
+   "id": "VCC-12",
+   "title": "Was it you?",
+   "does": "A doubtful payment, a late answer, two countries in twenty minutes",
+   "products": [
+    "lynkvcard"
+   ],
+   "passes": "Only the holder answers; a no freezes for good",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_vcard.test.ts"
+  },
+  {
+   "id": "VCC-13",
+   "title": "Tiny tries",
+   "does": "Five tiny tries in five minutes beside a day of coffees",
+   "products": [
+    "lynkvcard"
+   ],
+   "passes": "The first is stopped, the second is not",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_vcard.test.ts"
+  },
+  {
+   "id": "VCC-14",
+   "title": "A lost phone, a lost card",
+   "does": "One copy stopped, then a new card",
+   "products": [
+    "lynkvcard"
+   ],
+   "passes": "Rules, past and money go on; the odd shop does not",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_vcard.test.ts"
+  },
+  {
+   "id": "VCC-15",
+   "title": "Rules changed and tried",
+   "does": "Stricter, looser, and a rule tried on past payments",
+   "products": [
+    "lynkvcard"
+   ],
+   "passes": "Looser needs somebody else; nothing changes by trying",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_vcard.test.ts"
+  },
+  {
+   "id": "VCC-16",
+   "title": "The issuer decided alone",
+   "does": "An outage with three payments",
+   "products": [
+    "lynkvcard"
+   ],
+   "passes": "Written as they were; a broken rule is shown",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_vcard.test.ts"
+  },
+  {
+   "id": "VCC-17",
+   "title": "A dispute",
+   "does": "Goods that never came, a part already back, proof and a last day",
+   "products": [
+    "lynkvcard"
+   ],
+   "passes": "Only the issuer lends and decides",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_vcard.test.ts"
+  },
+  {
+   "id": "VCC-18",
+   "title": "One card, one bill",
+   "does": "1,234.50 in two deliveries",
+   "products": [
+    "lynkvcard"
+   ],
+   "passes": "Exactly the bill, then the card closes",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_vcard.test.ts"
+  },
+  {
+   "id": "VCC-19",
+   "title": "The books and the file",
+   "does": "A day with a foreign payment, a refund and a fee",
+   "products": [
+    "lynkvcard"
+   ],
+   "passes": "The journal balances; every difference is named",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_vcard.test.ts"
+  },
+  {
+   "id": "VCC-20",
+   "title": "Money back and a statement",
+   "does": "Cash back after a refund, holds that end, a credit statement",
+   "products": [
+    "lynkvcard"
+   ],
+   "passes": "1,200 back, 1,700 interest, 4,585 least",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_vcard.test.ts"
   }
  ]
 }

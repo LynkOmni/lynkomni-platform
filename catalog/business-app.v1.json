@@ -1527,6 +1527,20 @@
    "path": "/pos/office"
   },
   {
+   "id": "card_office",
+   "blueprint": "14 (LynkVCard, VCC-01 to VCC-20)",
+   "service_section": 14,
+   "items": [
+    "kp_cards",
+    "kp_asks",
+    "kp_pays",
+    "kp_rules",
+    "kp_plans",
+    "kp_file"
+   ],
+   "path": "/cards/office"
+  },
+  {
    "id": "flying",
    "blueprint": "91 (LOCATION UPDATE)",
    "service_section": "7B",

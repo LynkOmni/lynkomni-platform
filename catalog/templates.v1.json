@@ -484,6 +484,9 @@
   "till_office": {
    "template": "list"
   },
+  "card_office": {
+   "template": "list"
+  },
   "flying": {
    "template": "list"
   },

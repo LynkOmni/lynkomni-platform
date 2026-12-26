@@ -295,3 +295,7 @@ td > :not(br) + .acl-acts { margin-block-start: 8px; }
 
 /* a supplier's questions (ts/src/fairpage.ts): every row takes the whole width, so its boxes line up */
 .rows li > .fr-line { flex: 1; min-inline-size: 0; }
+/* Where a card works (ts/src/cardview.ts). */
+.kp-ways { border: 0; margin: 0; padding: 0; }
+.kp-ways label { display: inline-flex; align-items: center; gap: 8px; min-block-size: 44px; margin: 0; }
+.kp-ways input { margin: 0; }
