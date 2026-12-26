@@ -164,8 +164,8 @@
   "motion-driver-phone": {
    "first_tap": "[data-act=\"pin:1\"]",
    "root": "#screen",
-   "file_kb": 1955,
-   "file_kb_reason": "Raised from 1950 to 1955 KB on 25 December 2026 (lane M3, joining batches 12 and 13): the shared menus and help part grew in two branches at once. First-screen and tap budgets are unchanged. Set on 22 December 2026 (build section 7B, lane M4): the LynkMotion driver phone is a staff phone like the rider phone and carries the same shared parts and words in all 51 language packs, plus the fleet and dispatch engines; a real app downloads one language at a time. First-screen and tap budgets are the shared ones."
+   "file_kb": 1960,
+   "file_kb_reason": "Raised from 1950 to 1955 KB on 25 December 2026 (lane M3, joining batches 12 and 13): the shared menus and help part grew in two branches at once. First-screen and tap budgets are unchanged. Set on 22 December 2026 (build section 7B, lane M4): the LynkMotion driver phone is a staff phone like the rider phone and carries the same shared parts and words in all 51 language packs, plus the fleet and dispatch engines; a real app downloads one language at a time. First-screen and tap budgets are the shared ones. Raised on 26 December 2026 (short pay addresses for paper, lane M3): the shared square code also writes the denser form for printed addresses; first-screen and tap budgets unchanged."
   },
   "help-center": {
    "first_tap": "[data-act^=\"hp:open:\"]",
