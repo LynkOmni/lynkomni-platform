@@ -5,7 +5,7 @@ contract/vectors/person-app.v1.json (tools/person_register.py) proves the two ag
 Reading a code never does anything by itself: it only says which step the person may go on with."""
 import json, os, re
 
-from core import ids, navigation, usernames
+from core import ids, navigation, short_pay, usernames
 from core.outlinks import INSIDE, classify
 from core.queue_tickets import ALPHABET, CODE_LENGTH
 
@@ -53,6 +53,10 @@ def read_code(text):
     """{"kind", "host", "path", "value", "look_alike"} for what a camera read or a person typed. kind is one of scan.results."""
     no = {"kind": "unknown", "host": "", "path": "", "value": "", "look_alike": False}
     text = (text or "").strip()
+    short = short_pay.read(text)                              # the QR code of a printed receipt, invoice or quote, in capitals
+    if short:
+        k = short_pay.KINDS[short["kind"]]
+        return {**no, "kind": k.get("opens", "pay"), "host": short_pay.SHORT["host"], "path": short["path"], "value": short["id"]}
     if not text or len(text) > SCAN["max_length"]:
         return no
     whole, sep, private = text.partition("#")                 # a ballot's private code stands only after the #, and is never given back

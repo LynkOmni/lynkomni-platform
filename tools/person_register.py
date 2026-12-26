@@ -21,6 +21,7 @@ def texts():
     lst, quo, shp, ord_ = pid("LST", "20261222001"), pid("QUO", "20261222002"), pid("SHP", "20261222003"), pid("ORD", "20261222004")
     bad = lst[:-1] + str((int(lst[-1]) + 1) % 10)
     return [f"https://pay.lynkomni.com/listings/{lst}", f"https://pay.lynkomni.com/quotes/{quo}", f"  HTTPS://PAY.LYNKOMNI.COM/listings/{lst}  ",
+            f"HTTPS://PAY.LYNKOMNI.COM/Q/{quo}", f"HTTPS://PAY.LYNKOMNI.COM/I/{pid('INV', '20261222005')}", f"https://pay.lynkomni.com/r/{pid('RCP', '20261222006')}", f"https://pay.lynkomni.com/i/{quo}", "https://pay.lynkomni.com/l#AbCd_ef-12345678",
             f"pay.lynkomni.com/listings/{lst}", f"https://pay.lynkomni.com/listings/{bad}", f"https://pay.lynkomni.com/listings/{quo}",
             f"http://pay.lynkomni.com/listings/{lst}", f"https://pay.lynkomni.com:8443/listings/{lst}", f"https://me@pay.lynkomni.com/listings/{lst}",
             f"https://pay.lynkomni.com/listings/{lst}?amount=1", f"https://pay.lynkomni.com/listings/{lst}#x", f"https://shop.lynkomni.com/track/{shp}",
