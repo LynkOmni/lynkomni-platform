@@ -9,7 +9,7 @@ const make = (): DeskDemo => new DeskDemo(goods, "KES", 1e6, "Open box.", () => 
 
 test("the sample adds up: an order's total is its lines, and what waits is counted", () => {
   for (const o of ddSample(goods, "KES", 1e6, "").orders) assert.equal(o.total, o.lines.reduce((a, l) => a + l.qty * l.price, 0));
-  assert.equal(make().waiting, 4);                                                 // two new orders, one problem, one return asked
+  assert.equal(make().waiting, 5);                                                 // three new orders (one of them needs an age check), one problem, one return asked
 });
 test("an order is received only on the buyer's code, five tries at most", () => {
   const m = make(); m.act("open:o4", L); for (let i = 0; i < 5; i++) { m.input("code", "000000"); m.act("do:hand_over", L); }
