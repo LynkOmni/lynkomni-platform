@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-k6qY1zcf5uFVa7qfMC3FVwITSJSanM+PE4zsYHxUhxo=' 'sha256-G7gY0jbgNgVNMd7lUDKnTLJ1bVB73VURrBwo4hqI6YI='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-1npPeqnOEzE37/SwATA0hvsCQN3Tr2KwDQT27JLE8pQ=' 'sha256-G7gY0jbgNgVNMd7lUDKnTLJ1bVB73VURrBwo4hqI6YI='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkBooking for Customers</title>
 <meta name="description" content="Interactive emulator of LynkBooking as a customer sees it on their own phone (lynkomni.com/booking): one search for 16 services, only what is really free with the full price first, seats and times, paying or paying at the place, the ticket that opens without internet, My bookings and what is owed back, a late part, price alerts, a whole trip suggested by LynkAssist and the check of a message. Sample data, sandbox partners, test money only.">
@@ -17253,7 +17253,7 @@ function main() {
             T.S = structuredClone(c.ride); RENTING = !!c.car; const Q = c.car ? cars() : null; if (c.car && Q)
             Q.S = { ...structuredClone(c.car), open: "" }; GOING = !!c.cab; const G = c.cab ? cabs() : null; if (c.cab && G)
             G.S = { ...structuredClone(c.cab), open: "", did: "" }; MORE = !!c.more; const N = c.more ? more() : null; if (c.more && N) {
-            N.now = c.more.now;
+            N.start(c.more.now);
             Object.assign(N.part().S, structuredClone(c.more.S), { open: "", did: "" });
         } draw(); }, // Back changes the place, never a booking
         view: () => ({ scroll: document.querySelector("#screen .pbody")?.scrollTop ?? 0 }), putView: (v) => { const b = document.querySelector("#screen .pbody"); if (b)

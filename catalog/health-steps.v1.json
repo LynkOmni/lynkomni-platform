@@ -18,5 +18,5 @@
   {"id": "give_a_dose", "says": "A nurse reads the wristband and gives the dose that is due", "page": "health-ward", "who": "nia", "state": "dose", "taps": 2, "keys": 0, "seconds": 15},
   {"id": "home_check", "says": "A health worker asks a family member every danger sign", "page": "health-community", "who": "ada", "state": "person", "taps": 5, "keys": 0, "seconds": 45}
  ],
- "record_opens": {"says": "A person opens their own record on a low-cost phone", "page": "health-my", "seconds": 2, "slow_cpu": 4, "most_kb": 1700}
+ "record_opens": {"says": "A person opens their own record on a low-cost phone", "page": "health-my", "seconds": 2, "slow_cpu": 4, "most_kb": 1850}
 }

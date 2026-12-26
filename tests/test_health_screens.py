@@ -304,7 +304,7 @@ class HealthScreens(unittest.TestCase):
         pg.eval_on_selector("#cKind", "(el) => { el.value = 'basic-phone'; el.dispatchEvent(new Event('change', {bubbles: true})); el.blur(); }")
         press = lambda *k: [pg.keyboard.press(x) for x in k]
         said = lambda: pg.inner_text("#screen .bussd")
-        press("8")
+        press("9", "7")                          # the list comes in pages of eight: 9 for More, then the medicine plan
         self.assertIn("Is it for you?", said())
         self.assertNotIn("Paracetamol", said())
         press("1", "Enter", "1", "9", "6", "1", "Enter")

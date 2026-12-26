@@ -18,7 +18,7 @@ class KioskLanguage(unittest.TestCase):
     def door(self, b, kiosk_lang, pin, back=False):
         pg = b.new_page(viewport={"width": 1400, "height": 1000})
         pg.goto(KIOSK); pg.wait_for_selector("html[data-ready]")
-        pg.locator("select").nth(1).select_option(kiosk_lang, force=True); pg.wait_for_timeout(200)
+        pg.locator('[data-ctl="lang"]').select_option(kiosk_lang, force=True); pg.wait_for_timeout(200)
         pg.click('#screen [data-act="go:door"]')
         for d in pin:
             pg.click(f'#screen [data-act="at:digit:{d}"]')
