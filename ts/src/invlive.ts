@@ -41,7 +41,7 @@ export interface Invoice {
   paid: number; credited: number; writtenOff: number; baseDone: number; of: string | null; reason: string; reminders: string[]; promise: string | null;
   disputed: boolean; plan: { date: string; amount: number }[] | null; created: string;
 }
-export interface Receipt { id: string; customer: string; currency: string; amount: number; way: IvWay; date: string; ref: string; state: "sent" | "confirmed" | "failed"; alloc: { inv: string; amount: number }[]; unapplied: number; named: string[] }
+export interface Receipt { id: string; customer: string; currency: string; amount: number; way: IvWay; date: string; ref: string; state: "sent" | "confirmed" | "failed"; alloc: { inv: string; amount: number }[]; unapplied: number; named: string[]; /** From abroad: what really arrived in the base currency, and what that is more or less than at the invoices' own rate. */ arrived?: number; fx?: number }
 export interface Refund { id: string; customer: string; currency: string; amount: number; date: string; way: IvWay; state: "sent" | "confirmed" | "failed" }
 export interface WriteOff { id: string; inv: string; amount: number; by: string; date: string; state: "waiting" | "approved"; approvedBy: string | null }
 export interface Subscription { id: string; customer: string; text: string; price: number; tax_bp: number; start: string; next: string; state: "active" | "paused" | "cancelled" | "ended"; ends: string | null; billed: string[] }
@@ -243,10 +243,11 @@ export class LiveInvoices {
     return { ok: true, id: r.id };
   }
   /** The provider's answer on a payment (the cloud writes it; the sandbox here). Only then is the money used. */
-  confirmReceipt(id: string, yes: boolean, by: string): IvRes {
+  confirmReceipt(id: string, yes: boolean, by: string, arrived?: number): IvRes {
     const r = this.receipts.find((x) => x.id === id);
     if (!r || r.state !== "sent") return { ok: false, why: "iv_why_state" };
     if (!yes) { r.state = "failed"; return { ok: true, id }; }
+    if (arrived !== undefined && (r.currency === this.base || !ivWhole(arrived) || arrived <= 0)) return { ok: false, why: "iv_why_amount" };
     const c = this.customer(r.customer)!, open: OpenInv[] = this.invoices.filter((i) => i.kind === "invoice" && i.customer === c.id && i.currency === r.currency && OPEN.includes(i.state) && this.open(i) > 0)
       .map((i) => ({ id: i.no!, outstanding: this.open(i), due: i.due! }));
     const used = applyPayment(r.amount, open, r.named.length ? r.named : null);
@@ -257,6 +258,7 @@ export class LiveInvoices {
       used.used.forEach((u, n) => { this.books!.received({ date: r.date, amount: bases[n]!, way: r.way, ref: r.ref || r.id, by, customer: this.party(c, r.currency), invoices: [u.id] }); });
       if (r.unapplied) this.books.received({ date: r.date, amount: this.receiptBase(r.currency, r.unapplied), way: r.way, ref: r.ref || r.id, by, customer: this.party(c, r.currency) });
     }
+    if (arrived !== undefined) { r.arrived = arrived; r.fx = arrived - bases.reduce((a, b) => a + b, 0) - (r.unapplied ? this.receiptBase(r.currency, r.unapplied) : 0); if (r.fx && this.books) this.books.exchangeDifference({ date: r.date, amount: r.fx, way: r.way, ref: r.ref || r.id, by }); }
     this.say(c, null, "receipt");
     return { ok: true, id };
   }

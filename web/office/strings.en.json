@@ -12071,5 +12071,8 @@
  "kp_c_close": "Work out the statement",
  "kp_c_said": "Closing amount on the card company's statement",
  "kp_c_interest": "Interest in all",
- "kp_c_pay": "Pay the card company"
+ "kp_c_pay": "Pay the card company",
+ "gl_reval_use": "Use LynkExchange's rate of that day",
+ "gl_why_no_rate": "LynkExchange has no rate for that day. Type one with its source.",
+ "iv_f_arrived": "Amount that really arrived ({cur})"
 }

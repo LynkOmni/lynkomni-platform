@@ -15,8 +15,8 @@
  "emulators": {
   "pos-terminal": {
    "first_tap": "[data-act=\"d1\"]",
-   "file_kb": 3135,
-   "file_kb_reason": "Raised from 3085 to 3135 KB on 26 December 2026 (lane M5): LynkPOS's help at self-checkout, labels of the scale and prices for a chain, with their words in every language."
+   "file_kb": 3160,
+   "file_kb_reason": "Raised from 3135 to 3160 KB on 26 December 2026 (lane M5): the terminal's part of goods without a code and company tills."
   },
   "merchant-phone": {
    "first_tap": "[data-act=\"wy:si:via:email\"]",

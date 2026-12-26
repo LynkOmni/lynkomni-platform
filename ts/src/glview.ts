@@ -23,7 +23,7 @@ import type { GridCol } from "./datagrid.js";
 import { parseAmount } from "./enterprise.js";
 
 type Tf = (key: string, vars?: Record<string, string | number>) => string;
-export interface GlCtx { t: Tf; money: (minor: number) => string; icon: (id: string) => string; today: string; books: () => LiveBooks; country?: () => string; lang?: () => string;
+export interface GlCtx { /** LynkExchange's rate of a day, where it is joined: minor units of one for minor units of the other. */ rateOn?: (from: string, to: string, day: number) => { rate: readonly [number, number]; t: number; source: string } | null; t: Tf; money: (minor: number) => string; icon: (id: string) => string; today: string; books: () => LiveBooks; country?: () => string; lang?: () => string;
   /** The other companies of the group and their books, for a charge between group companies. */
   group?: { list: () => { id: string; name: string }[]; open: (id: string) => LiveBooks; keep: (id: string, b: LiveBooks) => void };
   /** Whether the device is online now, and how many changes wait to be sent. */
@@ -277,7 +277,7 @@ export class GlView {
       <p class="note">${glEsc(this.t("gl_rate_rule", { from: cur, to: home }))}</p>
       ${pre?.why ? noticeHtml(this.t, { level: "warning", text: this.t(pre.why), how: this.t("gl_reval_how") }) : ""}
       ${rows.length ? this.table(["acl_f_account", "gl_col_foreign", "gl_col_booked", "gl_col_at_rate", "gl_col_diff"], rows) : ""}
-      <div class="acl-acts">${this.btn("reval", "gl_reval_prepare", "primary")}</div></section>`;
+      <div class="acl-acts">${this.btn("reval", "gl_reval_prepare", "primary")}${this.c.rateOn ? this.btn("revalrate", "gl_reval_use") : ""}</div></section>`;
   }
 
   // ---- Recurring journals, schedules, allocations and group charges (GL-011, AUT-001, GL-014) --------------------------------
@@ -496,6 +496,10 @@ export class GlView {
     else if (k === "askreopen") { const r = L.askReopen(v, this.f["r_reason"] ?? "", who); this.said(r, "gl_ok_reopen_asked"); if (r.ok) this.open = ""; }
     else if (k === "reopen") this.said(L.approveReopen(v, who), "gl_ok_reopened");
     else if (k === "done") this.said(L.ctl.markDone(this.month, v, who), "gl_ok_task");
+    else if (k === "revalrate") {   // LynkExchange's own rate of that day, written out with nine digits after the point, its source and its day
+      const list = this.otherCurrencies(), cur = list.includes(this.f["v_currency"] ?? "") ? this.f["v_currency"]! : list[0] ?? "", home = g.entity.currency, day = (this.f["v_date"] ?? "").trim() || dayEnd(this.month), x = glDayOk(day) ? this.c.rateOn?.(cur, home, Math.floor(Date.parse(`${day}T00:00:00Z`) / 86_400_000)) : null;
+      if (!x) this.note = { ok: false, text: this.t("gl_why_no_rate") }; else { const n = BigInt(x.rate[0]) * 10n ** BigInt((glDecimals(cur) ?? 2) + 9), d = BigInt(x.rate[1]) * 10n ** BigInt(glDecimals(home) ?? 2), q = String((2n * n + d) / (2n * d)).padStart(10, "0"); this.f["v_rate"] = `${q.slice(0, -9)}.${q.slice(-9)}`.replace(/\.?0+$/, ""); this.f["v_source"] = "provider"; this.f["v_rate_date"] = new Date(x.t * 1000).toISOString().slice(0, 10); this.note = null; }
+    }
     else if (k === "reval") {
       const list = this.otherCurrencies(), cur = list.includes(this.f["v_currency"] ?? "") ? this.f["v_currency"]! : list[0] ?? "", day = (this.f["v_date"] ?? "").trim() || dayEnd(this.month), fr = readRate(this.f["v_rate"] ?? "");
       const r = fr ? L.prepareRevaluation({ date: day, currency: cur, rate: { ...fr, source: this.f["v_source"] || "central_bank", date: (this.f["v_rate_date"] ?? "").trim() || day }, by: who }) : { ok: false, why: "gl_why_rate", id: null };

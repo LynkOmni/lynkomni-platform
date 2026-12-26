@@ -46,6 +46,8 @@ export class LiveRates {
     const own = one(from, to); if (own) return seen(own, false);
     for (const m of XR.through) { const a = one(from, m), b = one(m, to); if (a && b) { try { return seen({ pair: `${from}-${to}`, rate: xcCross(a.rate, b.rate), t: Math.min(a.t, b.t), source: a.source === b.source ? a.source : `${a.source}, ${b.source}` }, true); } catch { continue; } } } return null;
   }
+  /** The last rate of a pair on a day, or of up to three days before it (a weekend), with its source and time; null when nothing is known. */
+  on(from: string, to: string, day: number): { rate: XcRate; t: number; source: string } | null { const near = (a: string, b: string): XrPoint | undefined => (this.lastBy.get(`${a}-${b}`) ?? []).filter((x) => { const d = Math.floor(x.t / 86_400); return d <= day && d > day - 4; }).at(-1), x = near(from, to), y = near(to, from); return x && (!y || x.t >= y.t) ? { rate: x.rate, t: x.t, source: x.source } : y ? { rate: [y.rate[1], y.rate[0]], t: y.t, source: y.source } : null; }
   /** What an amount is worth in another currency, or null when no fresh enough rate is known: never a guess. */
   worth(amount: number, from: string, to: string): number | null { const r = this.rate(from, to); return !r || r.old ? null : Number((BigInt(amount) * BigInt(r.rate[0])) / BigInt(r.rate[1])); }
   /** A pair over time: only days that have a rate, each day's last one; nothing is drawn where nothing is known. */

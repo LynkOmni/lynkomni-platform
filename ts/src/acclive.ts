@@ -330,6 +330,11 @@ export class LiveBooks {
     this.step(r.ok ? (extra ? "acl_t_on_account" : "acl_t_received") : "acl_t_refused", { amount: o.amount, extra, way: o.way, why: r.why ?? "" }, r.ok, r.id);
     return r;
   }
+  /** Money from abroad arrived as more or less than the books had it: the difference is an exchange gain or loss, on its own line. */
+  exchangeDifference(o: { date: string; amount: number; way: Way; ref: string; by: string }): Result {
+    if (!Number.isSafeInteger(o.amount) || !o.amount || o.way === "credit") return this.fail("acl_t_received", "acl_why_amount"); const n = Math.abs(o.amount), money = ACC_WAY_ACCOUNT[o.way];
+    const r = this.post("receipt", o.date, o.ref, o.amount > 0 ? [[money, n, 0], [GL_REVAL.gain, 0, n]] : [[GL_REVAL.loss, n, 0], [money, 0, n]], o.by); this.step(r.ok ? "acl_t_received" : "acl_t_refused", { amount: o.amount, way: o.way, why: r.why ?? "" }, r.ok, r.id); return r;
+  }
   /** A customer's credit balance (paid on account, not yet used). */
   creditOf = (customer: string): number => (this.partyMoves("2510", -1, customer).get(customer) ?? []).reduce((s, x) => s + x.amount, 0);
   /** Uses a customer's credit balance against what they owe (oldest first), as far as both go. */

@@ -18,7 +18,7 @@ import type { OutDoc, OutputKind } from "./outputs.js";
 import { sampleOther, sampleQuote } from "./samplefx.js";
 
 type Tf = (key: string, vars?: Record<string, string | number>) => string;
-export interface InvCtx { t: Tf; icon: (id: string) => string; chip: (s: "queued" | "sent" | "accepted" | "confirmed" | "failed") => string; today: string; books: () => LiveBooks }
+export interface InvCtx { t: Tf; icon: (id: string) => string; chip: (s: "queued" | "sent" | "accepted" | "confirmed" | "failed") => string; today: string; books: () => LiveBooks; /** What an amount is worth now at LynkExchange's rate, where it is joined; null without a fresh one. */ worth?: (n: number, from: string, to: string) => number | null }
 export const INV_PAGES = ["inv_overview", "inv_list", "inv_new", "inv_paid", "inv_credit", "inv_recurring"] as const;
 const IVR = INVOICES as unknown as InvoicesRegister;
 const ivEsc = (s: unknown): string => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -190,8 +190,8 @@ export class InvView {
     const rs = this.L.receipts.slice().reverse();
     const receipts = `<h2>${ivEsc(this.t("iv_receipts"))}</h2>${rs.length ? this.table(["of_col_date", "of_customer", "of_col_amount", "iv_col_used", "of_col_state"], rs.map((r) => [ivEsc(r.date), ivEsc(this.cust(r.customer)?.name ?? ""), `<span class="of-nowrap">${ivEsc(ivMoney(r.amount, r.currency))}</span>`,
       ivEsc(r.alloc.map((a) => a.inv).join(", ") || (r.unapplied ? this.t("iv_on_account") : "")),
-      r.state === "sent" ? `${this.c.chip("sent")} ${ivEsc(this.t("iv_waiting_provider"))}<div class="acl-acts"><button class="secondary" data-act="of:iv:confirm:${r.id}:yes">${ivEsc(this.t("iv_sample_yes"))}</button><button class="link" data-act="of:iv:confirm:${r.id}:no">${ivEsc(this.t("iv_sample_no"))}</button></div>`
-        : `${this.c.chip(r.state === "confirmed" ? "confirmed" : "failed")} ${ivEsc(this.t(`iv_rs_${r.state}`))}`])) : `<p class="note">${ivEsc(this.t("iv_none_receipts"))}</p>`}`;
+      r.state === "sent" ? `${this.c.chip("sent")} ${ivEsc(this.t("iv_waiting_provider"))}${this.arrivedHtml(r)}<div class="acl-acts"><button class="secondary" data-act="of:iv:confirm:${r.id}:yes">${ivEsc(this.t("iv_sample_yes"))}</button><button class="link" data-act="of:iv:confirm:${r.id}:no">${ivEsc(this.t("iv_sample_no"))}</button></div>`
+        : `${this.c.chip(r.state === "confirmed" ? "confirmed" : "failed")} ${ivEsc(this.t(`iv_rs_${r.state}`))}${r.fx ? `<br><span class="of-sub">${ivEsc(`${this.t(r.fx > 0 ? "of_acct_4400" : "of_acct_6700")}: ${ivMoney(Math.abs(r.fx), this.L.base)}`)}</span>` : ""}`])) : `<p class="note">${ivEsc(this.t("iv_none_receipts"))}</p>`}`;
     const bal = this.L.customers.flatMap((x) => this.currencies().map((cur) => [x, cur, this.L.creditOf(x.id, cur)] as const)).filter(([, , n]) => n > 0);
     const credit = `<h2>${ivEsc(this.t("iv_credit_balances"))}</h2><p class="note">${ivEsc(this.t("iv_credit_rule"))}</p>${bal.length ? this.table(["of_customer", "of_col_amount", "iv_col_refund"], bal.map(([x, cur, n]) => [ivEsc(x.name), `<span class="of-nowrap">${ivEsc(ivMoney(n, cur))}</span>`,
       `<div class="acl-acts"><button class="secondary" data-act="of:iv:refund:${x.id}:${cur}">${ivEsc(this.t("iv_refund_all"))}</button></div>`])) : `<p class="note">${ivEsc(this.t("iv_none_credit"))}</p>`}`;
@@ -285,11 +285,18 @@ export class InvView {
       const first = L.invoices[0]!;
       L.receive({ customer: a.id, currency: a.currency, amount: Math.floor(first.total / 2), way: "cash", ref: this.t("iv_sample_cash") }, by);
       L.receive({ customer: a.id, currency: a.currency, amount: first.total, way: "bank", ref: this.t("iv_sample_bank") }, by);
+      if (fx) L.receive({ customer: b.id, currency: b.currency, amount: 160_000, way: "bank", ref: this.t("iv_sample_bank") }, by);   // half of it comes from abroad and waits
     }
     this.sampleOn = true;
   }
 
   // ---- acting --------------------------------------------------------------------------------------------------------------------
+  /** A payment from abroad: what really arrived, suggested at LynkExchange's rate of now. Left empty, the invoice's own rate counts. */
+  private arrivedHtml(r: { id: string; amount: number; currency: string }): string {
+    if (r.currency === this.L.base) return ""; const n = this.c.worth?.(r.amount, r.currency, this.L.base) ?? null, d = INV_DECIMALS[this.L.base] ?? 2, eg = n === null ? this.t("iv_hint_amount") : (n / 10 ** d).toFixed(d);
+    return `<label class="of-field" for="ivArr${ivEsc(r.id)}"><span>${ivEsc(this.t("iv_f_arrived", { cur: this.L.base }))}</span><input id="ivArr${ivEsc(r.id)}" data-in="of:iv:f:arr_${ivEsc(r.id)}" inputmode="decimal" autocomplete="off" value="${ivEsc(this.f[`arr_${r.id}`] ?? "")}" placeholder="${ivEsc(this.t("of_grid_eg", { x: eg }))}"></label>`;
+  }
+  private arrivedOf(id: string): number | undefined { return (this.f[`arr_${id}`] ?? "").trim() ? this.amount(`arr_${id}`, this.L.base) : undefined; }
   private amount(key: string, cur: string): number { return parseAmount(this.f[key] ?? "", INV_DECIMALS[cur] ?? 2) ?? -1; }
   /** Handles "of:iv:..." acts; returns false for anything else. */
   act(a: string): boolean {
@@ -324,7 +331,7 @@ export class InvView {
       if (c) this.said(this.L.receive({ customer: c.id, currency: c.currency, amount: this.amount("p_amount", c.currency), way: this.pick("p_way", WAYS.map((y) => [y, ""])) as IvWay, ref: this.f["p_ref"] ?? "" }, who), "iv_payment_recorded");
       if (this.note?.ok) { delete this.f["p_amount"]; delete this.f["p_ref"]; }
     }
-    else if (k === "confirm") this.said(this.L.confirmReceipt(v, w === "yes", who), w === "yes" ? "iv_payment_confirmed" : "iv_payment_failed");
+    else if (k === "confirm") this.said(this.L.confirmReceipt(v, w === "yes", who, w === "yes" ? this.arrivedOf(v) : undefined), w === "yes" ? "iv_payment_confirmed" : "iv_payment_failed");
     else if (k === "refund") this.said(this.L.refund(v, w, this.L.creditOf(v, w), "bank"), "iv_refund_sent");
     else if (k === "refundok") this.said(this.L.confirmRefund(v, w === "yes", who), w === "yes" ? "iv_refund_done" : "iv_payment_failed");
     else if (k === "tick") this.ticked = this.L.tick();

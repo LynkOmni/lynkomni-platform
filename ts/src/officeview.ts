@@ -270,7 +270,7 @@ export class OfficeView {
   fa: FixView;
   constructor(private c: OfficeCtx) {
     this.acc = new AccView({ t: c.t, money: c.money, icon: c.icon, chip: c.chip, today: c.today, taxBp: c.taxBp, keep: { get: keptValue, set: keepValue }, ...(c.online ? { online: c.online } : {}), ...(c.country ? { country: c.country } : {}) });
-    this.gl = new GlView({ t: c.t, money: c.money, icon: c.icon, today: c.today, books: () => this.acc.books, group: { list: () => this.acc.otherCompanies(), open: (id) => this.acc.companyBooks(id), keep: (id, b) => this.acc.keepCompany(id, b) }, ...(c.country ? { country: c.country } : {}),
+    this.gl = new GlView({ rateOn: (from, to, day) => this.xd.X.rates.on(from, to, day), t: c.t, money: c.money, icon: c.icon, today: c.today, books: () => this.acc.books, group: { list: () => this.acc.otherCompanies(), open: (id) => this.acc.companyBooks(id), keep: (id, b) => this.acc.keepCompany(id, b) }, ...(c.country ? { country: c.country } : {}),
       ...(c.online ? { online: c.online } : {}), waiting: () => this.acc.sends.items.filter((i) => i.state === "queued").length,
       go: (page, f) => { if (f["from"]) this.acc.from = f["from"]; if (f["to"]) this.acc.to = f["to"]; this.glJump = page; } });
     this.sales = new SalesView({ t: c.t, money: c.money, icon: c.icon, today: c.today, books: () => this.acc.books, ...(c.country ? { country: c.country } : {}) });
@@ -279,7 +279,7 @@ export class OfficeView {
     this.pipe = new PipeView({ t: c.t, icon: c.icon, today: c.today, crm: () => this.crm.crm, currency: () => this.acc.books.gl.entity.currency, room: (d) => this.dr.room(d) });
     this.dr = new DrView({ t: c.t, icon: c.icon, today: c.today, pipe: () => this.pipe });
     this.ct = new ContractView({ t: c.t, icon: c.icon, today: c.today, chip: c.chip, currency: () => this.acc.books.gl.entity.currency });
-    this.inv = new InvView({ t: c.t, icon: c.icon, chip: c.chip, today: c.today, books: () => this.acc.books });
+    this.inv = new InvView({ t: c.t, icon: c.icon, chip: c.chip, today: c.today, books: () => this.acc.books, worth: (n, from, to) => this.xd.X.rates.worth(n, from, to) });
     this.sales.sales.numbers = this.inv.L;                                   // one numbering for every invoice, whichever way it is made
     this.sales.sales.ledger = this.inv.L;
     this.buy = new BuyView({ t: c.t, money: c.money, icon: c.icon, chip: c.chip, today: c.today, books: () => this.acc.books, stock: () => this.sales.stock, company: () => this.acc.cur });                                    // and one list: an order's invoice is chased, planned and paid in LynkInv
