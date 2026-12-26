@@ -76,6 +76,10 @@ def problems(r):
         out += [f"the {part} rule says: {w}" for w in words if w not in r["paths"][part]["rule"]]
     if "teacher" in r["paths"]["therapy"]["write"]:
         out.append("a teacher never reads the notes of a therapy session")
+    for part, words in (("grants", ("never moves afterwards", "did not write it closes it")), ("sponsors", ("before the family said yes", "never marks, health or family")), ("plan", ("never guessed", "about one teacher or one learner")), ("compare", ("never with a named school", "is not shown"))):
+        out += [f"the {part} rule says: {w}" for w in words if w not in r["better"][part]["rule"]]
+    if r["better"]["compare"]["least"] < 5:
+        out.append("averages never come from fewer than five schools")
     if r["children"]["no_learner_account_under"] != 18:
         out.append("a learner under 18 has no account of their own")
     return out

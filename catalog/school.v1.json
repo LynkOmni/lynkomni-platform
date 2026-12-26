@@ -831,5 +831,43 @@
    "warn_days": 14,
    "rule": "A lesson counts when it was given, from the pack that ends first. A lesson counted by mistake is given back with a reason. The family is told before lessons run out of time, and never loses them unsaid."
   }
+ },
+ "better": {
+  "grants": {
+   "write": [
+    "owner",
+    "head",
+    "bursar"
+   ],
+   "rule": "A grant for each learner is counted once from the roll on its day, and the count never moves afterwards. What came is written with its paper, each paper once. What should have come and what came stand side by side. Somebody who did not write it closes it, and a difference needs a word on why."
+  },
+  "sponsors": {
+   "write": [
+    "owner",
+    "head",
+    "bursar",
+    "office"
+   ],
+   "rule": "A sponsor of a named learner hears nothing about that learner before the family said yes, and nothing more once it takes the yes back. A report holds a few words and how often the learner was here, never marks, health or family, and a head who did not write it approves it. Other families and learners never see who is sponsored."
+  },
+  "plan": {
+   "write": [
+    "owner",
+    "head",
+    "office",
+    "teacher"
+   ],
+   "steps_max": 20,
+   "rule": "The school's plan has goals with a start, an aim, a day and somebody who looks after each. A head who did not write a goal approves it. Progress is measured, never guessed, and no goal is about one teacher or one learner."
+  },
+  "compare": {
+   "least": 5,
+   "figures": [
+    "here_bp",
+    "class_size_x10",
+    "learners_per_teacher_x10"
+   ],
+   "rule": "A school is compared only with averages of similar schools whose heads said yes, never with a named school, and a figure from fewer than five schools is not shown. The school's own totals leave it only after its head said yes."
+  }
  }
 }
