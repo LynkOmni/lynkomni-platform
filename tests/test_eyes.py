@@ -7,6 +7,11 @@ import unittest
 
 from core import eyes as E
 
+try:
+    import numpy as np                       # only for the real model, which this class skips without
+except ImportError:
+    np = None
+
 
 class Register(unittest.TestCase):
     def test_the_register_is_sound(self):
@@ -119,7 +124,6 @@ class RealModel(unittest.TestCase):
             self.skipTest("no model on this computer (tools/eyes/install_model.py)")
 
     def test_an_empty_yard_is_empty_and_a_changed_file_is_refused(self):
-        import numpy as np
         import shutil
         import tempfile
         from services.camera_eyes import Eyes, Watch

@@ -4,6 +4,11 @@ import unittest
 
 from core import looks as K
 
+try:
+    import numpy as np                       # only for the real model, which this class skips without
+except ImportError:
+    np = None
+
 RED, BLUE, WHITE, GREY, BLACK, SKIN = (200, 20, 20), (20, 40, 180), (240, 240, 240), (128, 128, 128), (20, 20, 20), (224, 172, 105)
 
 
@@ -45,7 +50,6 @@ class Looks(unittest.TestCase):
 class RealPictures(unittest.TestCase):
     @unittest.skipUnless(os.environ.get("LYNK_EYES_DIR"), "the model is not installed here")
     def test_a_person_on_a_plain_wall_has_the_look_of_their_clothes(self):
-        import numpy as np
         from services.camera_eyes import Eyes
         pic = np.full((400, 300, 3), 200, np.uint8)
         pic[80:200, 100:200] = (20, 20, 200)                                                    # blue, green, red: a red coat
