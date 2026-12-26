@@ -9761,7 +9761,7 @@
   "sch_n_down": "بەتنى ئېلىۋېتىڭ",
   "sch_n_driving": "شوپۇرلۇق مەكتىپى",
   "sch_n_faith": "دىنىي مەكتەپ",
-  "sch_n_help": "{from} {to} غا ياردەم بېرەلەيدۇ: {n}",
+  "sch_n_help": "{from}، {to} غا ياردەم بېرەلەيدۇ: {n}",
   "sch_n_home": "ئۆيدە ئوقۇش",
   "sch_n_international": "خەلقئارا مەكتەپ",
   "sch_n_kind": "مەكتەپ تۈرى",

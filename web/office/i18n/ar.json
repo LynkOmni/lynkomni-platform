@@ -9761,7 +9761,7 @@
   "sch_n_down": "أزل الصفحة",
   "sch_n_driving": "مدرسة قيادة",
   "sch_n_faith": "مدرسة دينية",
-  "sch_n_help": "يمكن أن تساعد {from} {to}: {n}",
+  "sch_n_help": "يمكن لمدرسة {from} أن تساعد {to}: {n}",
   "sch_n_home": "تعليم منزلي",
   "sch_n_international": "مدرسة دولية",
   "sch_n_kind": "نوع المدرسة",
