@@ -118,6 +118,10 @@ class AdPlatform:
         """What the platform's connection lists today: {"choices": [LynkOmni's own names], "formats": [ids]}, each only where it lists them, or None. Asked once a week."""
         return None
 
+    def claim(self, ref, key, clicks, times):
+        """Asks for the money of clicks that look false, with their minutes as the proof: {"back": smallest units}, {"refused": True, "why"} or {"wait": True}."""
+        raise NotImplementedError
+
     def unbook(self, ref, key):
         """Cancel a booked place there: {"ok": True}, or {"refused": "late" or another code}."""
         raise NotImplementedError
@@ -341,6 +345,10 @@ class SandboxAdPlatform(AdPlatform):
     def offers_now(self):
         if self.down: raise AdPlatformDown(self.name)
         return self.lists_now
+    gives_back = None
+    def claim(self, ref, key, clicks, times):
+        if self.down: raise AdPlatformDown(self.name)
+        return {"wait": True} if self.gives_back is None else self._once(key, lambda: {"back": self.gives_back(clicks)} if self.gives_back(clicks) else {"refused": True, "why": "clean"})
     def unbook(self, ref, key): return self._once(key, lambda: {"ok": True} if self.can_unbook else {"refused": "late"})
     def events(self, account_ref, countries, first, last): return [dict(e) for e in self.lists_events if e["end"] >= first and e["start"] <= last]
     def permit(self, account_ref, key): self.permit_asked = key; return {"state": self.says_yes}

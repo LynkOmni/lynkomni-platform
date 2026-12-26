@@ -473,6 +473,5 @@
  "adt_asked_by": "Asked by {name}",
  "adt_second": "A second person must agree.",
  "adt_agree": "Agree",
- "adt_refuse": "Do not agree",
- "adt_take_back": "Take it back"
+ "adt_refuse": "Do not agree"
 }

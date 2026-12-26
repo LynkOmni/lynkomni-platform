@@ -14,6 +14,7 @@ from services.ad_control import AdControl
 from services.ad_better import AdBetter
 from services.ad_booked import AdBooked
 from services.ad_fair import AdFair
+from services.ad_more import AdMore
 from services.ad_stop import AdStop
 from services.ad_watch import AdWatch
 from services.ad_inbox import AdInbox
@@ -34,7 +35,7 @@ class AdOutside:
     def __init__(self, platform, platforms=None):
         self.p = platform
         self.world = platforms or {k: SandboxAdPlatform(k) for k in F.PLATFORM if k != "lynkomni"}
-        self.orgs, self.camps, self.orders, self.leads, self.waits, self.tests = {}, {}, {}, {}, {}, {}; self.leaving = {}; self.laws = {}; self.prices = {}; self.audiences = AdAudiences(self); self.steady = AdSteady(self); self.fair = AdFair(self); self.better = AdBetter(self); self.changed = AdWatch(self); self.stops = AdStop(self); self.booked = AdBooked(self); self.site = AdSite(self); self.detail = AdDetail(self); self.shopsum = AdShopSum(self); self.codes = AdCodes(self); self.extras = AdExtras(self); self.letters = AdLetters(self); self.creators = AdCreators(self); self.goods = {}; self.inbox, self.lists, self.control = AdInbox(self), AdLists(self), AdControl(self); self.button = AdButton(self); self.waves, self.shares, self.lifts = AdWorld(self), AdShare(self), AdLift(self)
+        self.orgs, self.camps, self.orders, self.leads, self.waits, self.tests = {}, {}, {}, {}, {}, {}; self.leaving = {}; self.laws = {}; self.prices = {}; self.audiences = AdAudiences(self); self.steady = AdSteady(self); self.fair = AdFair(self); self.better = AdBetter(self); self.changed = AdWatch(self); self.stops = AdStop(self); self.more = AdMore(self); self.booked = AdBooked(self); self.site = AdSite(self); self.detail = AdDetail(self); self.shopsum = AdShopSum(self); self.codes = AdCodes(self); self.extras = AdExtras(self); self.letters = AdLetters(self); self.creators = AdCreators(self); self.goods = {}; self.inbox, self.lists, self.control = AdInbox(self), AdLists(self), AdControl(self); self.button = AdButton(self); self.waves, self.shares, self.lifts = AdWorld(self), AdShare(self), AdLift(self)
 
     def _log(self, what, /, **more): self.p.c.store.append(COMPANY, "server", what, more)
     def _org(self, who):
@@ -445,7 +446,7 @@ class AdOutside:
             if k in wait: c["seen"].setdefault(k, {})["late"] = True; continue
             try: a = self.world[K.platform_of(k)].look(ref)
             except AdPlatformDown: c["seen"].setdefault(k, {})["late"] = True; continue
-            was = c["seen"].get(k, {}); a = self.detail.shifted(c, k, a)
+            self.more.answered(K.platform_of(k)); was = c["seen"].get(k, {}); a = self.detail.shifted(c, k, a)
             if a["results"] < was.get("results", 0) or a["claimed"] < was.get("claimed", 0): c["notes"].append({"what": "corrected", "platform": k, "from": [was["results"], was["claimed"]], "to": [a["results"], a["claimed"]]})
             c["seen"][k] = {**a, "late": False}; r.spent(k, self._cents(c, k, a["spent"]))
             if a["state"] in ("blocked", "refused") and r.p[k]["state"] not in ("failed", "stopped"): c["keys"].pop(k, None); r.lose(k, a["why"]); self._log("adreach.lost", campaign=i, platform=k, why=a["why"])

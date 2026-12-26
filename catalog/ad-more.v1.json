@@ -1,0 +1,22 @@
+{
+ "version": 1,
+ "agreed": "2026-12-26 (LynkAds, ADS piece 13, lane M2; improvements 26, 52, 102, 108, 118, 119, 121, 131, 133, 142 and 153)",
+ "rule": "Nothing here guesses: too few results give no mix, no comparison and no worth; a comparison needs at least five other shops, none of which can be told apart; energy is always called an estimate, with its source; false clicks are asked back by a person with the proof, and only the platform's own answer brings money.",
+ "mix": {"most_pct": 70, "least_results": 10},
+ "shops": {"least": 5, "biggest_pct": 40},
+ "worth": {"days": [90, 365], "least": 5},
+ "energy": {"wh_per_gb": 194, "source": "Sustainable Web Design Model version 4, operational energy of data centres (0.055), networks (0.059) and devices (0.080 kWh per GB); read 26 December 2026"},
+ "clicks": {"same_minutes": 10, "same_most": 3, "least": 10},
+ "kept": {"most": 24},
+ "columns": {
+  "source": "Google Ads Editor's own list of CSV columns (support.google.com/google-ads/editor/answer/57747), read 26 December 2026; Meta's names from its export file, to be checked with a real one",
+  "campaign": ["campaign", "campaignname"],
+  "head": ["headline", "headline1", "shortheadline", "title"],
+  "words": ["descriptionline1", "description", "description1", "adtextline1", "descline1", "body", "primarytext"],
+  "link": ["finalurl", "finalurls", "link", "websiteurl"],
+  "daily": ["campaigndailybudget", "dailybudget", "campaignbudget", "budget", "adsetdailybudget"],
+  "whole": ["campaignlifetimebudget", "adsetlifetimebudget", "lifetimebudget"],
+  "first": ["startdate", "campaignstartdate", "adsettimestart", "campaignstarttime"],
+  "last": ["enddate", "campaignenddate", "adsettimestop", "campaignstoptime"]
+ }
+}

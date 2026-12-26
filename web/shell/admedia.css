@@ -25,3 +25,4 @@
 .ad-extra .ad-two { grid-template-columns: repeat(auto-fit, minmax(156px, 1fr)); }
 .ad-table .of-table tbody th.ad-step { font-weight: 400; padding-inline-start: 14px; } .ad-table th > .sv-sub { display: block; }
 .ad-qr { display: block; inline-size: min(180px, 70vw); margin-block-start: 8px; padding: 8px; background: var(--device-paper); color: var(--on-device-paper); border-radius: var(--radius-small); } .ad-qr .qr-code { display: block; inline-size: 100%; block-size: auto; } .ad-qr .qr-bg { fill: var(--device-paper); }
+.ad-wall { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; } .ad-wall-one { display: grid; gap: 4px; padding: 16px; border: 1px solid var(--border-subtle); border-radius: var(--radius-card); background: var(--bg-surface); } .ad-wall-one strong { font: 700 2rem/1.2 var(--font-heading, inherit); overflow-wrap: anywhere; } .ad-lay .ad-pic { inline-size: 100%; block-size: auto; }
