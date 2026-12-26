@@ -24,7 +24,7 @@ import { RgView } from "./riandigestview.js";
 import { RvCompare } from "./riancompareview.js";
 import { RkTask, rkCan } from "./riantaskview.js";
 import type { RkHost } from "./riantaskview.js";
-import { rzIndex, rzWords } from "./rianfind.js";
+import { rzIndex, rzMatch, rzWords } from "./rianfind.js";
 import type { RzEntry, RzIndex } from "./rianfind.js";
 import { riAnswer, riAskModel, riHomeDecimal, riNewPack, riNumbersIn, riPlain, riPreview, riStart, riStop, riTake } from "./rian.js";
 import type { RiJob, RiPack, RiPrompt } from "./rian.js";
@@ -83,7 +83,15 @@ export class RianView {
   private kind(): RcKind { return this.chat.files.length ? "document" : "chat"; }
   private last(): RhAnswer { return this.chat.turns[this.chat.turns.length - 1] as RhAnswer; }
   private question(): string { for (let i = this.chat.turns.length - 1; i >= 0; i--) { const t = this.chat.turns[i]!; if (t.who === "person") return t.text; } return ""; }
+  /** A typed question that is one of the quick starts ("Who owes me money?") opens it, worked out from the records; only for who may see it. */
+  private starts(text: string): string | null {
+    const h = this.h; if (!h.tasks || this.changing !== null || this.chat.files.length) return null; const plain = rzCommon(this.pack);
+    if (h.own.length && rzMatch(rzIndex(rzOwnEntries(h.own)), text, plain).kind === "sure") return null;
+    const may = rzTasksFor(h.trade, h.me.role, h.canRead).filter((k) => k !== "price_change" && rkCan(k, { tasks: h.tasks! })); if (!may.length) return null;
+    const m = rzMatch(rzIndex(may.map((k) => ({ id: k, qs: [h.t(`rn_task_${k}`), ...(k === "chase_late" ? [h.t("rn_hint")] : [])], a: k, source: "records" }))), text, plain); return m.kind === "sure" ? m.ids[0]! : null;
+  }
   async send(text: string): Promise<void> {
+    const start = this.starts(text); if (start) { this.text = ""; this.ask = ""; this.note = ""; this.startTask(start); this.h.change(); return; }
     const said = this.changing === null ? rhSay(this.chat, text, this.h.day(), this.h.me.adult, this.h.flags(text)) : rhChange(this.chat, this.changing, text, this.h.day(), this.h.me.adult, this.h.flags(text));
     this.heard = []; this.note = said.ok ? "" : this.h.t(`rn_why_${said.why}`); if (!said.ok) { this.h.change(); return; }
     this.text = ""; this.ask = ""; this.draft = null; this.task = null; this.changing = null; this.showing = {}; if (this.chat.kept) this.h.stores.chats[this.chat.id] = this.chat; this.h.me.today++;

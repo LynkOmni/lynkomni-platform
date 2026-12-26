@@ -76,3 +76,13 @@ test("a photo: doubtful figures are typed by the person before anything is used;
   v.input("rn:ph:0.1", "62,000"); v.act("rn:photouse"); assert.equal(v.crux.docs, "bill.jpg\nRice 62,000\nTax [?]");
   v.act("rn:cruxfile"); v.act("rn:photono"); assert.equal(v.crux.docs, "bill.jpg\nRice 62,000\nTax [?]"); assert.ok(!/62,900/.test(v.html()));
 });
+test("a typed question that is a quick start opens it, in every language, and only for who may see it", async () => {
+  const { readdirSync, readFileSync } = (await import("node:fs")) as unknown as { readdirSync(path: string): string[]; readFileSync(path: string, enc: string): string }, root = decodeURIComponent(new URL("../../../web/rian/", import.meta.url).pathname), langs = readdirSync(root + "i18n").filter((f: string) => f.endsWith(".json")); let n = 0;
+  for (const f of ["", ...langs]) {
+    const d = JSON.parse(readFileSync(f ? `${root}i18n/${f}` : `${root}strings.en.json`, "utf8")), w = d.texts ?? d, say = (k: string, v: Record<string, string | number> = {}): string => String(w[k] ?? k).replace(/\{(\w+)\}/g, (m: string, x: string) => String(v[x] ?? m));
+    const page = (role: string): RianDemo => new RianDemo({ t: say, icon: () => "", picture: () => "", day: "2026-12-25", number: String, dayText: (x) => x, lang: () => "en", langName: () => "", country: () => "RW", online: () => true, redraw: () => undefined, run: () => undefined, ready: () => [], currency: () => "USD", role: () => role });
+    for (const q of [say("rn_hint"), say("rn_task_chase_late")]) { const p = page("owner"); void p.view.send(q); assert.match(p.html(), /\$170\.00/, `${f} ${q}`); n++; }
+    const c = page("cashier"); void c.view.send(say("rn_hint")); assert.doesNotMatch(c.html(), /\$170\.00/, f);
+  }
+  assert.ok(n >= 104);
+});
