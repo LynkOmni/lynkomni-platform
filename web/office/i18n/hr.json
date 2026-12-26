@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hr",
  "native": "Hrvatski",
- "source_sha256": "eecf17bf9e7d59b78a8b184fd95cb3f2ef3c432b759731b265682e7dfd3a97ad",
+ "source_sha256": "d9c1e8644698b13a8dd70d9a9f0fccefb5f8e4f4dddeb475abdbd4f8ab01e90d",
  "texts": {
   "acl_accounts_added": "Dodano konta: {n}.",
   "acl_accounts_how": "Dodajte koliko god konta trebate: upišite svaki u redak, dodajte retke ili ih zalijepite iz proračunske tablice.",
@@ -9036,7 +9036,7 @@
   "pp_same_done": "Svi stolovi u „{section}” su promijenjeni.",
   "pp_same_long": "Upotrijebi za sve stolove u „{section}”",
   "pp_saved_n": "{name}: spremljeno.",
-  "pp_say": "Ili recite svojim riječima",
+  "pp_say": "Ili recite svojim riječima, ili zalijepite što je kupac napisao",
   "pp_say_eg": "Vjenčanje za 200 osoba, po 8 za stolom",
   "pp_say_help": "Napišite čemu služi i koliko je osoba, na primjer vjenčanje za 200.",
   "pp_screen": "Platno",

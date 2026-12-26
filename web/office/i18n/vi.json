@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "eecf17bf9e7d59b78a8b184fd95cb3f2ef3c432b759731b265682e7dfd3a97ad",
+ "source_sha256": "d9c1e8644698b13a8dd70d9a9f0fccefb5f8e4f4dddeb475abdbd4f8ab01e90d",
  "texts": {
   "acl_accounts_added": "Đã thêm {n} tài khoản.",
   "acl_accounts_how": "Thêm bao nhiêu tài khoản tùy cần: nhập mỗi tài khoản một dòng, thêm dòng, hoặc dán từ bảng tính.",
@@ -9036,7 +9036,7 @@
   "pp_same_done": "Mọi bàn trong {section} đã được đổi.",
   "pp_same_long": "Dùng cho mọi bàn trong {section}",
   "pp_saved_n": "Đã lưu {name}.",
-  "pp_say": "Hoặc nói bằng lời của bạn",
+  "pp_say": "Hoặc nói bằng lời của bạn, hoặc dán những gì khách đã viết",
   "pp_say_eg": "Đám cưới 200 người, mỗi bàn 8 người",
   "pp_say_help": "Viết dùng để làm gì và bao nhiêu người, ví dụ đám cưới 200 người.",
   "pp_screen": "Màn hình",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "eecf17bf9e7d59b78a8b184fd95cb3f2ef3c432b759731b265682e7dfd3a97ad",
+ "source_sha256": "d9c1e8644698b13a8dd70d9a9f0fccefb5f8e4f4dddeb475abdbd4f8ab01e90d",
  "texts": {
   "acl_accounts_added": "{n} ሂሳቦች ታክለዋል።",
   "acl_accounts_how": "የሚፈልጉትን ያህል ሂሳቦች ያክሉ፦ በእያንዳንዱ ረድፍ አንድ ይጻፉ፣ ረድፎችን ያክሉ ወይም ከተመን ሉህ ይለጥፏቸው።",
@@ -9036,7 +9036,7 @@
   "pp_same_done": "በ{section} ያሉ ሁሉም ጠረጴዛዎች ተቀይረዋል።",
   "pp_same_long": "ለሁሉም ጠረጴዛዎች በ{section} ተጠቀም",
   "pp_saved_n": "{name} ተቀምጧል።",
-  "pp_say": "ወይም በራስዎ ቃላት ይናገሩ",
+  "pp_say": "ወይም በራስዎ ቃላት ይግለጹት፣ ወይም ደንበኛው የጻፈውን ይለጥፉ",
   "pp_say_eg": "ሠርግ ለ200 ሰዎች፣ በየጠረጴዛው 8",
   "pp_say_help": "ለምን እንደሆነና ስንት ሰዎች እንዳሉ ይጻፉ፤ ለምሳሌ ሠርግ ለ200።",
   "pp_screen": "ስክሪን",

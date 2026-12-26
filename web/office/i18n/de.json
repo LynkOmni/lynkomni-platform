@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "eecf17bf9e7d59b78a8b184fd95cb3f2ef3c432b759731b265682e7dfd3a97ad",
+ "source_sha256": "d9c1e8644698b13a8dd70d9a9f0fccefb5f8e4f4dddeb475abdbd4f8ab01e90d",
  "texts": {
   "acl_accounts_added": "{n} Konten hinzugefügt.",
   "acl_accounts_how": "Fügen Sie so viele Konten hinzu, wie Sie brauchen: eines pro Zeile eingeben, Zeilen hinzufügen oder aus einer Tabelle einfügen.",
@@ -9036,7 +9036,7 @@
   "pp_same_done": "Alle Tische in „{section}“ sind geändert.",
   "pp_same_long": "Für alle Tische in „{section}“ verwenden",
   "pp_saved_n": "{name} ist gespeichert.",
-  "pp_say": "Oder mit eigenen Worten sagen",
+  "pp_say": "Oder sagen Sie es mit eigenen Worten, oder fügen Sie ein, was der Kunde geschrieben hat",
   "pp_say_eg": "Hochzeit für 200, 8 pro Tisch",
   "pp_say_help": "Schreiben Sie, wofür es ist und für wie viele Personen, zum Beispiel Hochzeit für 200.",
   "pp_screen": "Leinwand",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "eecf17bf9e7d59b78a8b184fd95cb3f2ef3c432b759731b265682e7dfd3a97ad",
+ "source_sha256": "d9c1e8644698b13a8dd70d9a9f0fccefb5f8e4f4dddeb475abdbd4f8ab01e90d",
  "texts": {
   "acl_accounts_added": "Akaunti {n} zimeongezwa.",
   "acl_accounts_how": "Ongeza akaunti nyingi kadiri unavyohitaji: andika moja kwa kila mstari, ongeza mistari, au ubandike kutoka lahajedwali.",
@@ -9036,7 +9036,7 @@
   "pp_same_done": "Meza zote katika {section} zimebadilishwa.",
   "pp_same_long": "Tumia kwa meza zote katika {section}",
   "pp_saved_n": "{name} imehifadhiwa.",
-  "pp_say": "Au sema kwa maneno yako",
+  "pp_say": "Au sema kwa maneno yako, au bandika alichoandika mteja",
   "pp_say_eg": "Harusi ya watu 200, meza za watu 8",
   "pp_say_help": "Andika ni ya nini na ni watu wangapi, kama harusi ya watu 200.",
   "pp_screen": "Skrini",

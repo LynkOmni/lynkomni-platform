@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "eecf17bf9e7d59b78a8b184fd95cb3f2ef3c432b759731b265682e7dfd3a97ad",
+ "source_sha256": "d9c1e8644698b13a8dd70d9a9f0fccefb5f8e4f4dddeb475abdbd4f8ab01e90d",
  "texts": {
   "acl_accounts_added": "{n} hesap eklendi.",
   "acl_accounts_how": "İhtiyacınız kadar hesap ekleyin: her birini bir satıra yazın, satır ekleyin veya bir elektronik tablodan yapıştırın.",
@@ -9036,7 +9036,7 @@
   "pp_same_done": "{section} içindeki tüm masalar değişti.",
   "pp_same_long": "{section} içindeki tüm masalar için kullan",
   "pp_saved_n": "{name} kaydedildi.",
-  "pp_say": "Veya kendi sözlerinizle söyleyin",
+  "pp_say": "Ya da kendi sözlerinizle anlatın veya müşterinin yazdığını yapıştırın",
   "pp_say_eg": "Düğün 200 kişilik, masa başına 8",
   "pp_say_help": "Ne için olduğunu ve kaç kişi olduğunu yazın, örneğin düğün 200 kişilik.",
   "pp_screen": "Perde",

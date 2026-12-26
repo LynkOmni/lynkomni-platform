@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "eecf17bf9e7d59b78a8b184fd95cb3f2ef3c432b759731b265682e7dfd3a97ad",
+ "source_sha256": "d9c1e8644698b13a8dd70d9a9f0fccefb5f8e4f4dddeb475abdbd4f8ab01e90d",
  "texts": {
   "acl_accounts_added": "{n} rekeningen toegevoegd.",
   "acl_accounts_how": "Voeg zoveel rekeningen toe als je nodig hebt: typ er één per rij, voeg rijen toe of plak ze uit een spreadsheet.",
@@ -9036,7 +9036,7 @@
   "pp_same_done": "Alle tafels in ‘{section}’ zijn gewijzigd.",
   "pp_same_long": "Gebruik voor alle tafels in ‘{section}’",
   "pp_saved_n": "{name} is opgeslagen.",
-  "pp_say": "Of zeg het in uw eigen woorden",
+  "pp_say": "Of zeg het in uw eigen woorden, of plak wat de klant schreef",
   "pp_say_eg": "Bruiloft voor 200, tafels van 8",
   "pp_say_help": "Schrijf waarvoor het is en hoeveel mensen er komen, zoals bruiloft voor 200.",
   "pp_screen": "Scherm",

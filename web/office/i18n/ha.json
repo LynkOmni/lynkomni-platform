@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "eecf17bf9e7d59b78a8b184fd95cb3f2ef3c432b759731b265682e7dfd3a97ad",
+ "source_sha256": "d9c1e8644698b13a8dd70d9a9f0fccefb5f8e4f4dddeb475abdbd4f8ab01e90d",
  "texts": {
   "acl_accounts_added": "An ƙara asusu {n}.",
   "acl_accounts_how": "Ƙara asusu gwargwadon yadda kake buƙata: rubuta ɗaya a kowane layi, ƙara layuka, ko liƙa su daga maƙunsar bayanai.",
@@ -9036,7 +9036,7 @@
   "pp_same_done": "An canja duk teburorin {section}.",
   "pp_same_long": "Yi amfani da shi ga duk teburorin {section}",
   "pp_saved_n": "An ajiye {name}.",
-  "pp_say": "Ko faɗa da kalmominka",
+  "pp_say": "Ko ka faɗa da kalmominka, ko ka liƙa abin da abokin ciniki ya rubuta",
   "pp_say_eg": "Aure na mutum 200, 8 a kowane tebur",
   "pp_say_help": "Rubuta na mene ne da yawan mutane, kamar aure na 200.",
   "pp_screen": "Allo",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "eecf17bf9e7d59b78a8b184fd95cb3f2ef3c432b759731b265682e7dfd3a97ad",
+ "source_sha256": "d9c1e8644698b13a8dd70d9a9f0fccefb5f8e4f4dddeb475abdbd4f8ab01e90d",
  "texts": {
   "acl_accounts_added": "已新增 {n} 個帳戶。",
   "acl_accounts_how": "依需要新增任意數量的帳戶：每列輸入一個、新增列，或從試算表貼上。",
@@ -9036,7 +9036,7 @@
   "pp_same_done": "{section}的所有桌子已變更。",
   "pp_same_long": "用於{section}的所有桌子",
   "pp_saved_n": "{name}已儲存。",
-  "pp_say": "或用自己的話說",
+  "pp_say": "或者用自己的話描述，或貼上客戶寫的內容",
   "pp_say_eg": "婚禮 200 人，每桌 8 人",
   "pp_say_help": "寫下用途和人數，例如「婚禮 200 人」。",
   "pp_screen": "銀幕",

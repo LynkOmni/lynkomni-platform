@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "eecf17bf9e7d59b78a8b184fd95cb3f2ef3c432b759731b265682e7dfd3a97ad",
+ "source_sha256": "d9c1e8644698b13a8dd70d9a9f0fccefb5f8e4f4dddeb475abdbd4f8ab01e90d",
  "texts": {
   "acl_accounts_added": "{n} akaun ditambah.",
   "acl_accounts_how": "Tambah seberapa banyak akaun yang anda perlukan: taip satu bagi setiap baris, tambah baris, atau tampal dari hamparan.",
@@ -9036,7 +9036,7 @@
   "pp_same_done": "Semua meja di {section} telah diubah.",
   "pp_same_long": "Guna untuk semua meja di {section}",
   "pp_saved_n": "{name} disimpan.",
-  "pp_say": "Atau katakan dengan perkataan anda",
+  "pp_say": "Atau tulis dengan perkataan anda, atau tampal apa yang ditulis pelanggan",
   "pp_say_eg": "Perkahwinan untuk 200 orang, 8 semeja",
   "pp_say_help": "Tulis untuk apa dan berapa orang, contohnya perkahwinan untuk 200.",
   "pp_screen": "Skrin",

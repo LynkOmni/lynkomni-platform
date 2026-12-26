@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "eecf17bf9e7d59b78a8b184fd95cb3f2ef3c432b759731b265682e7dfd3a97ad",
+ "source_sha256": "d9c1e8644698b13a8dd70d9a9f0fccefb5f8e4f4dddeb475abdbd4f8ab01e90d",
  "texts": {
   "acl_accounts_added": "{n} kontoer lagt til.",
   "acl_accounts_how": "Legg til så mange kontoer du trenger: skriv hver på en rad, legg til rader eller lim dem inn fra et regneark.",
@@ -9036,7 +9036,7 @@
   "pp_same_done": "Alle bord i «{section}» er endret.",
   "pp_same_long": "Bruk for alle bord i «{section}»",
   "pp_saved_n": "{name} er lagret.",
-  "pp_say": "Eller si det med egne ord",
+  "pp_say": "Eller si det med egne ord, eller lim inn det kunden skrev",
   "pp_say_eg": "Bryllup for 200, bord med 8",
   "pp_say_help": "Skriv hva den er til og hvor mange personer, for eksempel bryllup for 200.",
   "pp_screen": "Lerret",

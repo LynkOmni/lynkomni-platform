@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "eecf17bf9e7d59b78a8b184fd95cb3f2ef3c432b759731b265682e7dfd3a97ad",
+ "source_sha256": "d9c1e8644698b13a8dd70d9a9f0fccefb5f8e4f4dddeb475abdbd4f8ab01e90d",
  "texts": {
   "acl_accounts_added": "{n} conturi adăugate.",
   "acl_accounts_how": "Adăugați câte conturi aveți nevoie: scrieți fiecare pe un rând, adăugați rânduri sau lipiți-le dintr-o foaie de calcul.",
@@ -9036,7 +9036,7 @@
   "pp_same_done": "Toate mesele din „{section}” au fost schimbate.",
   "pp_same_long": "Folosește pentru toate mesele din „{section}”",
   "pp_saved_n": "{name}: salvat.",
-  "pp_say": "Sau spuneți cu cuvintele dvs.",
+  "pp_say": "Sau spuneți cu cuvintele dvs., sau lipiți ce a scris clientul",
   "pp_say_eg": "Nuntă pentru 200, mese de 8",
   "pp_say_help": "Scrieți pentru ce este și câte persoane, de exemplu nuntă pentru 200.",
   "pp_screen": "Ecran",

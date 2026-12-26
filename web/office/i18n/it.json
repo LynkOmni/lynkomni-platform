@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "eecf17bf9e7d59b78a8b184fd95cb3f2ef3c432b759731b265682e7dfd3a97ad",
+ "source_sha256": "d9c1e8644698b13a8dd70d9a9f0fccefb5f8e4f4dddeb475abdbd4f8ab01e90d",
  "texts": {
   "acl_accounts_added": "{n} conti aggiunti.",
   "acl_accounts_how": "Aggiungi tutti i conti che ti servono: scrivine uno per riga, aggiungi righe o incollali da un foglio di calcolo.",
@@ -9036,7 +9036,7 @@
   "pp_same_done": "Tutti i tavoli di «{section}» sono cambiati.",
   "pp_same_long": "Usa per tutti i tavoli di «{section}»",
   "pp_saved_n": "{name}: salvato.",
-  "pp_say": "O lo dica con parole sue",
+  "pp_say": "Oppure dillo con parole tue, o incolla quello che ha scritto il cliente",
   "pp_say_eg": "Matrimonio per 200, tavoli da 8",
   "pp_say_help": "Scriva a che cosa serve e per quante persone, per esempio matrimonio per 200.",
   "pp_screen": "Schermo",

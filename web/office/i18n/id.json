@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "eecf17bf9e7d59b78a8b184fd95cb3f2ef3c432b759731b265682e7dfd3a97ad",
+ "source_sha256": "d9c1e8644698b13a8dd70d9a9f0fccefb5f8e4f4dddeb475abdbd4f8ab01e90d",
  "texts": {
   "acl_accounts_added": "{n} akun ditambahkan.",
   "acl_accounts_how": "Tambahkan akun sebanyak yang Anda perlukan: ketik satu per baris, tambah baris, atau tempel dari spreadsheet.",
@@ -9036,7 +9036,7 @@
   "pp_same_done": "Semua meja di {section} sudah diubah.",
   "pp_same_long": "Pakai untuk semua meja di {section}",
   "pp_saved_n": "{name} tersimpan.",
-  "pp_say": "Atau tulis dengan bahasa Anda sendiri",
+  "pp_say": "Atau jelaskan dengan bahasa Anda sendiri, atau tempel tulisan pelanggan",
   "pp_say_eg": "Pernikahan untuk 200 orang, 8 per meja",
   "pp_say_help": "Tulis untuk apa dan berapa orang, misalnya pernikahan untuk 200.",
   "pp_screen": "Layar",

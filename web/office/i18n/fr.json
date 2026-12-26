@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "eecf17bf9e7d59b78a8b184fd95cb3f2ef3c432b759731b265682e7dfd3a97ad",
+ "source_sha256": "d9c1e8644698b13a8dd70d9a9f0fccefb5f8e4f4dddeb475abdbd4f8ab01e90d",
  "texts": {
   "acl_accounts_added": "{n} comptes ajoutés.",
   "acl_accounts_how": "Ajoutez autant de comptes que nécessaire : saisissez-en un par ligne, ajoutez des lignes ou collez-les depuis un tableur.",
@@ -9036,7 +9036,7 @@
   "pp_same_done": "Toutes les tables de « {section} » ont changé.",
   "pp_same_long": "Utiliser pour toutes les tables de « {section} »",
   "pp_saved_n": "{name} : enregistré.",
-  "pp_say": "Ou dites-le avec vos mots",
+  "pp_say": "Ou dites-le avec vos mots, ou collez ce que le client a écrit",
   "pp_say_eg": "Mariage pour 200, tables de 8",
   "pp_say_help": "Écrivez à quoi il sert et pour combien de personnes, par exemple mariage pour 200.",
   "pp_screen": "Écran",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "eecf17bf9e7d59b78a8b184fd95cb3f2ef3c432b759731b265682e7dfd3a97ad",
+ "source_sha256": "d9c1e8644698b13a8dd70d9a9f0fccefb5f8e4f4dddeb475abdbd4f8ab01e90d",
  "texts": {
   "acl_accounts_added": "{n} account ang naidagdag.",
   "acl_accounts_how": "Magdagdag ng kahit ilang account na kailangan mo: i-type ang isa bawat hilera, magdagdag ng hilera, o i-paste mula sa spreadsheet.",
@@ -9036,7 +9036,7 @@
   "pp_same_done": "Nabago ang lahat ng mesa sa {section}.",
   "pp_same_long": "Gamitin sa lahat ng mesa sa {section}",
   "pp_saved_n": "Na-save ang {name}.",
-  "pp_say": "O sabihin sa sarili mong salita",
+  "pp_say": "O sabihin sa sarili mong salita, o i-paste ang isinulat ng customer",
   "pp_say_eg": "Kasal para sa 200, tig-8 sa bawat mesa",
   "pp_say_help": "Isulat kung para saan ito at ilang tao, gaya ng kasal para sa 200.",
   "pp_screen": "Iskrin",

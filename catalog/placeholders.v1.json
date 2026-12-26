@@ -166,7 +166,8 @@
    "site:tpl:v:": "The free templates of the website say that nothing typed is kept (names and addresses of other people), so no draft is stored on the device; what is typed stays on the page while it is open.",
    "of:vf:${this.hand}:f:heard": "What a receiver heard about other people's ships and aircraft: it is shown live and never kept, so no draft is kept either.",
    "id=\"fvline${i}\"": "The line at the foot of a passport is checked against the ticket name on the device and kept nowhere, not even as a draft (catalog/travel.v1.json).",
-   "data-in=\"bc:msg\"": "A message a person pastes to check is read on their device and kept nowhere, not even as a draft (catalog/booking-find.v1.json message)."
+   "data-in=\"bc:msg\"": "A message a person pastes to check is read on their device and kept nowhere, not even as a draft (catalog/booking-find.v1.json message).",
+   "id=\"pv_say\"": "What a customer wrote about their party is read on the device to draft a layout and kept nowhere, not even as a draft: it can hold names and telephone numbers (ts/src/planorder.ts)."
   }
  }
 }

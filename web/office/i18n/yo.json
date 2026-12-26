@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "eecf17bf9e7d59b78a8b184fd95cb3f2ef3c432b759731b265682e7dfd3a97ad",
+ "source_sha256": "d9c1e8644698b13a8dd70d9a9f0fccefb5f8e4f4dddeb475abdbd4f8ab01e90d",
  "texts": {
   "acl_accounts_added": "A ti ṣàfikún àkáǹtì {n}.",
   "acl_accounts_how": "Ṣàfikún iye àkáǹtì tí o nílò: tẹ ọ̀kan sí ìlà kọ̀ọ̀kan, ṣàfikún ìlà, tàbí lẹ̀ wọ́n láti inú àtẹ ìwé ìṣirò.",
@@ -9036,7 +9036,7 @@
   "pp_same_done": "Gbogbo tábìlì ní {section} ti yí padà.",
   "pp_same_long": "Lò ó fún gbogbo tábìlì ní {section}",
   "pp_saved_n": "A ti fi {name} pamọ́.",
-  "pp_say": "Tàbí sọ ọ́ ní ọ̀rọ̀ tìrẹ",
+  "pp_say": "Tàbí kí o sọ ọ́ ní ọ̀rọ̀ tìrẹ, tàbí kí o lẹ ohun tí oníbàárà kọ mọ́ ibí",
   "pp_say_eg": "Ìgbéyàwó fún ènìyàn 200, 8 ní tábìlì kọ̀ọ̀kan",
   "pp_say_help": "Kọ ohun tó wà fún àti iye ènìyàn, bí ìgbéyàwó fún 200.",
   "pp_screen": "Ojú àwòrán",

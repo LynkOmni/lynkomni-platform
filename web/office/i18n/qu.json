@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "eecf17bf9e7d59b78a8b184fd95cb3f2ef3c432b759731b265682e7dfd3a97ad",
+ "source_sha256": "d9c1e8644698b13a8dd70d9a9f0fccefb5f8e4f4dddeb475abdbd4f8ab01e90d",
  "texts": {
   "acl_accounts_added": "{n} cuentakuna yapasqa.",
   "acl_accounts_how": "Munasqayki hayk'a cuentakunatapas yapay: sapakamata huk siqipi qillqay, siqikunata yapay, utaq yupana tablamanta k'askachiy.",
@@ -9036,7 +9036,7 @@
   "pp_same_done": "{section} nisqapi llapan mesakuna tikrasqaña.",
   "pp_same_long": "{section} nisqapi llapan mesakunapaq llamk'achiy",
   "pp_saved_n": "{name} waqaychasqaña.",
-  "pp_say": "Utaq kikiykipa simiykiwan niy",
+  "pp_say": "Utaq qampa rimayniykiwan niy, utaq rantiqpa qillqasqanta kaypi k'askachiy",
   "pp_say_eg": "Casarakuy 200 runapaq, sapa mesapi 8",
   "pp_say_help": "Imapaqmi, hayk'a runapaqmi, chayta qillqay, ahinata: casarakuy 200 runapaq.",
   "pp_screen": "Pantalla",

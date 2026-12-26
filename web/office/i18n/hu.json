@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "eecf17bf9e7d59b78a8b184fd95cb3f2ef3c432b759731b265682e7dfd3a97ad",
+ "source_sha256": "d9c1e8644698b13a8dd70d9a9f0fccefb5f8e4f4dddeb475abdbd4f8ab01e90d",
  "texts": {
   "acl_accounts_added": "{n} számla hozzáadva.",
   "acl_accounts_how": "Adjon hozzá annyi számlát, amennyi kell: mindegyiket írja külön sorba, adjon hozzá sorokat, vagy illessze be őket táblázatkezelőből.",
@@ -9036,7 +9036,7 @@
   "pp_same_done": "Minden asztal megváltozott itt: {section}.",
   "pp_same_long": "Alkalmazás minden asztalra itt: {section}",
   "pp_saved_n": "{name} mentve.",
-  "pp_say": "Vagy mondja el a saját szavaival",
+  "pp_say": "Vagy mondja el a saját szavaival, vagy illessze be, amit az ügyfél írt",
   "pp_say_eg": "Esküvő 200 főre, asztalonként 8",
   "pp_say_help": "Írja le, mire való és hány főre, például esküvő 200 főre.",
   "pp_screen": "Vászon",
