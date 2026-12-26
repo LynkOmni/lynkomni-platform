@@ -79,7 +79,7 @@ def walk(seed, tier, steps):
             *[lambda: ("setView", [pick(["ama", by]), pick(["", "", ids(d.views)]), {"name": pick(["Late", "French", "Mine", " "]), "find": look_for(), "team": pick([True, False]), "show": pick([[], [], ["team", "lang", "colour"]])}, at])] * 2, lambda: ("removeView", [by, ids(d.views), at]), lambda: ("viewsOf", [by]),
             *[lambda: ("askExpert", [(x := d.find(t)) and x["helper"] or by, t, ids([*d.people, *d.partners]), pick(["Is this normal, Jean?", ""]), at, *pick([[], [True]])])] * 2, lambda: ("addPartner", [lead(), {"id": pick(["x1", "x2", "p1", "jean"]), "name": pick(["Lea", " "]), "firm": pick(["Fix It Ltd", "Fix It Ltd", ""])}, at]), *([lambda: ("removePartner", [by, ids(d.partners), at])] if rnd.random() < .3 else []), *[lambda: ("forPartner", [ids(d.partners)])] * 2, *[lambda: ("answerOutside", [ids(d.partners), pick([a["id"] for x in d.tickets for a in x["asks"]] + ["s0"]), pick(["Yes", ""]), at])] * 2, lambda: ("experts", [(x := d.find(t)) and x["helper"] or by, t]), lambda: ("toLearn", [by]), lambda: ("learned", [by, t]),
             *[lambda: ("giveWord", [(x := d.find(t)) and x["helper"] or by, t, at + pick([20, 60, 600, 0, 99999]), at])] * 2, lambda: ("away", [lead(), ids(d.people), at]), *[lambda: ("dropped", [ids(d.people), at])] * 2, lambda: ("back", [ids(d.people)]), lambda: ("keepFrom", [lead(), t, pick([[ids(d.people)], [ids(d.people)], []]), at]), lambda: ("tick", [at]),
-            lambda: ("tie", [by, t, [ids(d.tickets), ids(d.tickets)], at]), lambda: ("untie", [by, t, at]), lambda: ("answerAll", [by, t, pick([{"en": "Fixed", "fr": "Réparé"}, {"en": "Fixed", "fr": "", "fr@CM": "Réparé"}, {"fr": "Réparé"}, {"en": ""}]), pick([True, True, False]), at]), lambda: ("close", [at]), lambda: ("tick", [at]),
+            *[lambda: ("split", [(x := d.find(t)) and x["helper"] or by, t, pick(["My invoice is wrong", "urgent leak", " "]), pick(["", ids(d.kinds)]), at])] * 2, lambda: ("tie", [by, t, [ids(d.tickets), ids(d.tickets)], at]), lambda: ("untie", [by, t, at]), lambda: ("answerAll", [by, t, pick([{"en": "Fixed", "fr": "Réparé"}, {"en": "Fixed", "fr": "", "fr@CM": "Réparé"}, {"fr": "Réparé"}, {"en": ""}]), pick([True, True, False]), at]), lambda: ("close", [at]), lambda: ("tick", [at]),
             lambda: ("clock", [t, at, pick(["answer", "solve"])]), *[lambda: ("rate", [(x := d.find(t)) and x["customer"] or "jean", t, pick([1, 2, 5, 9]), "fine"])] * 2, lambda: ("review", [by, t, pick([True, False]), pick(["Good", ""])]), lambda: ("report", [by, at - pick([10000, 600000]), at + 1]), lambda: ("used", [at, MON]),
             *[lambda: ("setReport", [by, pick(["", "", ids(d.reports)]), own(), at])] * 2, lambda: ("removeReport", [by, ids(d.reports), at]), lambda: ("dueReports", [at]), lambda: ("rows", [by, pick(["kind", "team", "helper", "way", "brand", "lang", "weekday", "hour"]), at - pick([10000, 600000]), at + 1]),
             lambda: ("setOwnRole", [lead(), pick(["", ids(d.roles)]), {"name": pick(["Reader", "Night", "Money", " "]), "rights": pick([["reports"], ["review", "answer"], ["take_data", "reports", "people"], []])}, at]), lambda: ("removeOwnRole", [lead(), ids(d.roles), at]),
@@ -124,6 +124,28 @@ def hotel():
     h = {i: d.find(i)["helper"] for i in ids}; mine = next(i for i in ids if h[i] == "ama"); go("experts", "ama", mine); a = go("askExpert", "ama", mine, "ben", "Is this normal?", at + 5)["id"]; go("addPartner", "ama", {"id": "lea", "name": "Lea", "firm": "Fix It Ltd"}, at + 5); go("experts", "ama", mine); go("note", "ama", mine, "A secret", at + 5); go("askExpert", "ama", mine, "lea", "Can you reach 0788 123 456 01?", at + 5, True); b = go("forPartner", "lea")[0]["ask"]; go("answerOutside", "lea", b, "Tomorrow", at + 6); go("forPartner", "lea"); go("askExpert", "ama", mine, "lea", "And later?", at + 6); go("removePartner", "ama", "lea", at + 6); go("forPartner", "lea"); go("say", "ama", mine, "A moment", at + 6, 1, "s1"); go("solve", "ama", mine, at + 7); go("answerAsk", "ben", mine, a, "Yes", at + 8); go("solve", "ama", mine, at + 9)
     his = next(i for i in ids if h[i] == "ben"); go("say", "ben", his, "Done", at + 10, 1, "s2"); go("solve", "ben", his, at + 11); go("rate", d.find(his)["customer"], his, 1, "slow"); go("review", "ama", his, False, "Say when you will know"); go("toLearn", "ben"); go("learned", "ben", his); go("toLearn", "ben")
     go("clear", at + 4000 * day); return {"tier": "max", "offset": 0, "steps": out, "end": print_of(d.state())}
+
+
+def falling():
+    """First-time answers fall in one country, one helper solves printers alone more often than the other, and one message holds two problems.
+    Worked by hand: ana solves 14 of 20 the first time (7000), ben 20 of 20; Chad is 14 of 20, 1500 under the goal of 8500; English is 34 of 40, 8500."""
+    d = OwnHelp("max", {"id": "ama", "name": "Ama", "langs": ["en"]}, {"team": "Help", "hours": "Shop", "offset": 0}, new_ref=lambda: "REF"); out = []; at = MON
+    def go(op, *args): r = run(d, op, list(args)); out.append([op, list(args), r]); return r
+    k = go("addKind", "ama", {"name": "Printer", "team": "t1", "words": ["printer"]}, at)["id"]
+    for i in ("ana", "ben"): go("addPerson", "ama", {"id": i, "name": i.title(), "role": "helper", "teams": ["t1"], "langs": ["en"]}, at)
+    n = 0
+    for who, land, bad in (("ana", "TD", 6), ("ben", "GH", 0)):
+        go("setOnline", who, True, at + n)
+        for i in range(20):
+            m = at + n; t = go("open", {"customer": f"c{n}", "name": "Jean", "way": "chat", "text": "The printer", "lang": "en", "at": m, "brand": "main", "origin": f"o{n}", "country": land})["id"]; go("assign", m); go("say", who, t, "Try this", m, 9, f"s{n}"); go("solve", who, t, m)
+            if i < bad: go("write", f"c{n}", t, "Not solved", m, f"w{n}"); go("assign", m); go("say", who, t, "Now this", m, 99, f"z{n}"); go("solve", who, t, m)
+            n += 1
+        go("setOnline", who, False, at + n); go("advice", "ama", at + n)
+    late = at + 1440; go("setOnline", "ana", True, late); go("setOnline", "ben", True, late); ids = []
+    for i in range(12): ids.append(go("open", {"customer": f"q{i}", "name": "Kofi", "way": "chat", "text": "The printer", "lang": "en", "at": late + i, "brand": "main", "origin": f"q{i}"})["id"]); go("assign", late + i); go("solve", d.find(ids[-1])["helper"], ids[-1], late + i) if i % 2 else go("say", d.find(ids[-1])["helper"], ids[-1], "Yes", late + i, 1, f"y{i}")
+    h = d.find(ids[0])["helper"]; go("split", h, ids[0], "The invoice is wrong", "", late + 20); go("split", h, ids[0], "And a second printer", k, late + 21); go("split", h, ids[1], "Solved already", "", late + 21)
+    go("advice", "ama", late + 30); go("advice", "ana", late + 30); go("advice", "ama", late + 8 * 1440)
+    return {"tier": "max", "offset": 0, "steps": out, "end": print_of(d.state())}
 
 
 def shop():
@@ -179,7 +201,7 @@ def print_of(state):
 
 
 def text():
-    desks = [walk(seed, tier, 400) for tier in ("free", "plus", "pro", "max") for seed in range(1, 6)] + [busy(), clinic(), shop(), hotel()]
+    desks = [walk(seed, tier, 400) for tier in ("free", "plus", "pro", "max") for seed in range(1, 6)] + [busy(), clinic(), shop(), falling(), hotel()]
     return json.dumps({"about": "GENERATED by tools/own_help_vectors.py from core/own_help.py. Do not edit by hand.", "desks": desks}, ensure_ascii=False, separators=(",", ":")) + "\n"
 
 

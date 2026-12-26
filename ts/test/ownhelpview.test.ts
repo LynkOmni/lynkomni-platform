@@ -113,3 +113,7 @@ test("a promise of one's own, a ticket kept from somebody it is about, and the t
   st.open = ""; const r = st.D.open({ customer: "kofi", name: "Kofi", way: "chat", text: "Help", lang: "en", at: AT }); st.D.setOnline("ama", false, AT); st.D.setOnline("ben", true, AT); st.D.assign(AT); assert.equal(st.D.find(r.id!)!.helper, "ben"); ownDeskInput(L, st, "ohv:part", "people"); h = ownDeskHtml(L, st, "setup"); assert.ok(h.includes('data-act="ohv:away:ben"')); assert.equal(h.includes('data-act="ohv:away:ama"'), false);
   st.D.setOnline("ama", true, AT); ownDeskAct(L, st, "ohv:away:ben"); assert.equal(st.D.find(r.id!)!.helper, "ama"); assert.equal(ownDeskHtml(L, st, "setup").includes("ohv:away:ben"), false);
 });
+test("another problem in the conversation becomes a ticket of its own, each shows the other, and an empty one says so at its box", () => {
+  const st = start(), id = st.D.tickets[0]!.id, press = (a: string): boolean => ownDeskAct(L, st, a); press(`ohv:open:${id}`); let h = ownDeskHtml(L, st, "work"); assert.ok(h.includes('data-act="ohv:tool:split"')); press("ohv:tool:split"); press("ohv:split"); h = ownDeskHtml(L, st, "work"); assert.equal(st.D.tickets.filter((x) => x.split).length, 0);
+  ownDeskInput(L, st, "ohv:why", "My <b>bill"); press("ohv:split"); const x = st.D.tickets.find((y) => y.split === id)!; assert.ok(x); h = ownDeskHtml(L, st, "work"); assert.ok(h.includes(`ohv:open:${x.id}`)); assert.equal(h.includes("<b>bill"), false); press(`ohv:open:${x.id}`); assert.ok(ownDeskHtml(L, st, "work").includes(`ohv:open:${id}`));
+});

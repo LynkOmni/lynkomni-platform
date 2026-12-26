@@ -3,7 +3,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { OwnHelpDesk } from "../src/ownhelp.js";
-import type { OhRes } from "../src/ownhelp.js";
+import type { OhRes, OhTrial } from "../src/ownhelp.js";
 
 const MON = Date.UTC(2027, 0, 4, 9) / 60_000, DAY = 1440, why = (r: OhRes): string => r.why ?? "", LANGS = ["en", "fr", "ar", "sw", "de", "es", "pt", "it", "nl", "tr", "zh", "ja", "hi", "am", "ha", "yo", "zu", "ur", "bn", "ko", "ru", "uk", "pl", "rw", "fa"];
 const desk = (): OwnHelpDesk => { const D = new OwnHelpDesk("max", { id: "gm", name: "Grace", langs: ["en"] }, { team: "General", hours: "Day", offset: 0 }); D.setOnline("gm", false, MON); return D; };
@@ -97,4 +97,61 @@ test("a helper rated badly by a customer is not chosen for them again", () => {
 });
 test("SUP-40 on a business's desk: sixty who ask about somebody else's ticket learn nothing, not even that it is there", () => {
   const D = desk(); add(D, "ben", ["t1"]); const real = Array.from({ length: 30 }, (_, i) => ask(D, `c${i}`, "Private words", MON)); for (let i = 0; i < 60; i++) { const id = i < 30 ? real[i]! : `q9${i}`; assert.deepEqual([D.forCustomer("thief", id), D.write("thief", id, "It is mine", MON + 1), D.rate("thief", id, 5)], [null, { ok: false, why: "not_found" }, { ok: false, why: "not_found" }]); }
+});
+test("SUP-23 on a business's desk: the one person who may solve it in Arabic gets it, then a colleague with the skill, and never somebody without it", () => {
+  const D = desk(), pay = D.addTeam("gm", { name: "Payouts" }, MON).id!, k = D.addKind("gm", { name: "Payout", team: pay, words: [] }, MON).id!, who = (id: string, teams: string[], langs: string[]): void => { assert.ok(D.addPerson("gm", { id, name: id, role: "helper", teams, langs }, MON, true).ok); D.setOnline(id, true, MON); };
+  who("chad", ["t1"], ["ar"]); who("kigali", [pay], ["fr"]); who("amman", [pay], ["ar"]); const a = ask(D, "a", "Payout", MON, { kind: k, lang: "ar", country: "TD" }); D.assign(MON); assert.equal(D.find(a)!.helper, "amman");
+  D.setOnline("amman", false, MON); const b = ask(D, "b", "Payout", MON, { kind: k, lang: "ar" }); D.assign(MON); assert.equal(D.find(b)!.helper, "kigali");
+  D.setOnline("kigali", false, MON); const c = ask(D, "c", "Payout", MON, { kind: k, lang: "ar" }); assert.deepEqual(D.assign(MON), []); assert.equal(D.take("chad", MON).ok, false); assert.equal(D.find(c)!.step, "waiting");
+});
+test("SUP-31 on a business's desk: 1,000 clear questions reach the team that solves them, and 200 unclear ones are never guessed", () => {
+  const D = desk(), words = ["printer", "invoice", "parcel", "refund", "password", "menu", "booking", "voucher", "receipt", "warranty"], teams = words.slice(0, 5).map((x) => D.addTeam("gm", { name: `Team ${x}` }, MON).id!); words.forEach((x, i) => D.addKind("gm", { name: `About ${x}`, team: teams[i % 5]!, words: [x] }, MON));
+  for (let i = 0; i < 1000; i++) assert.equal(D.find(ask(D, `c${i}`, `Hello, the ${words[i % 10]!.toUpperCase()} is wrong`, MON + i))!.team, teams[i % 5]);
+  // 100 name nothing and 100 name two things equally: all 200 go to the first team, which reads them; none is guessed
+  for (let i = 0; i < 200; i++) { const t = D.find(ask(D, `u${i}`, i % 2 ? "Haifanyi kazi, please aidez-moi" : "The printer and the invoice", MON + i))!; assert.deepEqual([t.team, t.kind], ["t1", ""]); }
+  assert.deepEqual(D.advice("gm", MON + 1000)!.filter((x) => x.what === "general"), []);                // 200 of 1,200 is 16.6 in 100, under the 20 of the rule
+  for (let i = 200; i < 260; i++) ask(D, `u${i}`, "It does not work", MON + i); assert.deepEqual(D.advice("gm", MON + 1000)!.filter((x) => x.what === "general").map((x) => [x.n, x.of]), [[260, 1260]]);      // 20.6 in 100
+});
+test("SUP-35 on a business's desk: 400 messages with two or three problems, each its own ticket, counted from the first asking", () => {
+  const D = desk(), money = D.addTeam("gm", { name: "Money" }, MON).id!, safe = D.addTeam("gm", { name: "Safety" }, MON).id!; D.addKind("gm", { name: "Bill", team: money, words: ["bill"] }, MON); D.addKind("gm", { name: "Leak", team: safe, words: ["gas leak"] }, MON); assert.ok(D.addRule("gm", { when: "opened", words: ["gas leak"], then: "urgent", value: "" }, MON).ok);
+  for (let i = 0; i < 80; i++) add(D, `h${i}`, ["t1", money]); add(D, "safe", [safe]); let same = 0, urgent = 0;
+  const ids = Array.from({ length: 400 }, (_, k) => ask(D, `c${k}`, "The door does not close. My bill is wrong too.", MON, { kind: "none" })); for (const id of ids) { const t = D.find(id)!; t.kind = ""; t.team = "t1"; } assert.equal(D.assign(MON).length, 400);
+  ids.forEach((id, k) => {
+    const h = D.find(id)!.helper!, a = D.split(h, id, "My bill is wrong", "", MON + 30); assert.ok(a.ok); const x = D.find(a.id!)!; assert.deepEqual([x.split, x.customer, x.asked, x.promise, x.team], [id, `c${k}`, MON, D.find(id)!.promise, money]); if (x.helper === h) same++;
+    if (k % 10 === 5) { const b = D.find(D.split(h, id, "There is a gas leak", "", MON + 31).id!)!; assert.deepEqual([b.team, b.helper, b.urgent], [safe, null, true]); urgent++; }
+  });
+  assert.deepEqual([same, urgent, D.tickets.length], [400, 40, 840]);                                     // 400 bills stay with their helper; k = 5, 15, ... 395 are 40 leaks
+  assert.equal(D.line(safe, MON + 31).length, 40); const id = ids[0]!, h = D.find(id)!.helper!; assert.equal(D.split("safe", id, "x", "", MON).why, "not_found"); assert.equal(D.split(h, id, " ", "", MON).why, "empty"); for (let i = 0; i < 4; i++) assert.ok(D.split(h, id, `More ${i}`, "", MON + 40).ok); assert.equal(why(D.split(h, id, "Six", "", MON + 40)), "limit");
+  assert.equal(D.forCustomer("c0", D.tickets.find((x) => x.split === id)!.id)!.messages.length, 1);
+});
+test("SUP-41 on a business's desk: the one who solves this kind alone most often comes first, and the work stays shared", () => {
+  const D = desk(), k = D.addKind("gm", { name: "Printer", team: "t1", words: [] }, MON).id!; for (const id of ["ana", "ben", "cy"]) add(D, id, ["t1"], "helper", false); let at = MON;
+  const one = (who: string, good: boolean): void => { D.setOnline(who, true, at); const id = ask(D, `p${D.tickets.length}`, "Help", at, { kind: k }); D.assign(at); assert.equal(D.find(id)!.helper, who); D.say(who, id, "Try this", at, 9); D.solve(who, id, at); if (!good) { D.write(D.find(id)!.customer, id, "Not solved", at); D.assign(at); D.say(who, id, "Now this", at, 99); D.solve(who, id, at); } D.setOnline(who, false, at); at++; };
+  for (let i = 0; i < 20; i++) { one("ana", i >= 10); one("ben", true); one("cy", i >= 4); }                 // alone and first time: ana 10 of 20, ben 20, cy 16
+  for (const x of ["ana", "ben", "cy"]) D.setOnline(x, true, at); const got = new Map<string, number>(); at = MON + DAY;
+  for (let i = 0; i < 90; i++) { const id = ask(D, `q${i}`, "Help", at + i, { kind: k }); D.assign(at + i); const w = D.find(id)!.helper!; got.set(w, (got.get(w) ?? 0) + 1); if (i === 0) assert.equal(w, "ben"); D.say(w, id, "Done", at + i, 9); D.solve(w, id, at + i); }
+  assert.equal([...got.values()].reduce((a, b) => a + b, 0), 90); assert.ok(Math.max(...got.values()) <= 37, JSON.stringify([...got])); assert.ok(got.get("ben")! >= got.get("ana")!); assert.ok(Math.min(...got.values()) >= 16);      // 1.2 x (90 + 3) / 3 = 37.2 at most; 90 - 37 - 37 = 16 at least
+});
+test("SUP-42 on a business's desk: a change that leaves questions with nobody is tried on 5,000 past tickets and never goes live", () => {
+  const D = desk(), pay = D.addTeam("gm", { name: "Pay" }, MON).id!, k = D.addKind("gm", { name: "Card", team: pay, words: ["card"] }, MON).id!, door = D.addTeam("gm", { name: "Door" }, MON).id!; add(D, "ben", [pay]); add(D, "eve", ["t1"]);
+  for (let i = 0; i < 5000; i++) { const id = ask(D, `c${i}`, i % 4 ? "Hello" : "My card", MON + i % 60), t = D.find(id)!; t.helper = i % 4 ? "eve" : "ben"; t.step = "solved"; t.answered = t.asked + 5; t.solved = t.asked + 9; }
+  assert.ok(D.tryStart("gm", MON + 100).ok); assert.ok(D.tryStep("gm", "setKind", [k, { name: "Card", team: door, words: ["card"] }], MON + 100).ok); const r = D.tryRun("gm", MON + 100) as OhTrial; assert.deepEqual([r.of, r.now.nobody, r.then.nobody, r.worse], [5000, 0, 1250, 1250]);      // one in four of 5,000
+  assert.equal(why(D.goLive("gm", MON + 101)), "nobody"); assert.equal(D.kinds[0]!.team, pay);
+  assert.ok(D.tryStep("gm", "setPerson", ["ben", { name: "BEN", teams: [pay, door], langs: ["en", "fr", "ar"] }], MON + 102).ok); assert.equal(why(D.goLive("gm", MON + 102)), "not_tried"); D.tryRun("gm", MON + 103); assert.ok(D.goLive("gm", MON + 103).ok); assert.equal(D.kinds[0]!.team, door);
+});
+test("SUP-43 on a business's desk: a team that opens at 09:00 with its partner: asked at 07:00, the time counts from 09:00", () => {
+  const D = desk(), h = D.addHours("gm", "Bank", { offset: 0, days: [1, 2, 3, 4, 5], open: 540, close: 1020, holidays: [] }, MON).id!, bank = D.addTeam("gm", { name: "Bank", hours: h, answer: 480, solve: 960 }, MON).id!, k = D.addKind("gm", { name: "Transfer", team: bank, words: [] }, MON).id!; add(D, "ben", [bank], "helper", false);
+  const id = ask(D, "jean", "Where is it?", MON - 120, { kind: k }); assert.equal(D.find(id)!.promise, MON + 480); assert.deepEqual(D.assign(MON - 120), []); assert.equal(D.clock(id, MON - 1)!.used, 0);
+  D.setOnline("ben", true, MON); assert.equal(D.assign(MON).length, 1); assert.equal(D.clock(id, MON + 30)!.used, 30); assert.equal(D.find(id)!.promise, MON + 480);
+});
+test("SUP-45 on a business's desk: first-time answers fall in one country, and the lead knows the same day and why", () => {
+  const D = desk(), p = D.addKind("gm", { name: "Printer", team: "t1", words: [] }, MON).id!, s = D.addKind("gm", { name: "Scanner", team: "t1", words: [] }, MON).id!; add(D, "ana", ["t1"]);
+  for (let i = 0; i < 60; i++) { const bad = i < 8, at = MON + i, id = ask(D, `p${i}`, "Help", at, { country: i < 25 ? "TD" : "GH", kind: bad && i < 6 ? p : s }); D.assign(at); D.say("ana", id, "Try", at, 9); D.solve("ana", id, at); if (bad) { D.write(`p${i}`, id, "Not solved", at); D.assign(at); D.say("ana", id, "Again", at, 99); D.solve("ana", id, at); } if (i === 18) assert.deepEqual(D.advice("gm", at)!.filter((x) => x.what === "first"), []); }
+  // Chad: 17 of 25 the first time is 6800, 1700 under 8500; Ghana 35 of 35; English 52 of 60 is 8666. Six of the eight were about printers
+  assert.deepEqual(D.advice("gm", MON + 60)!.filter((x) => x.what === "first"), [{ key: `first:country:TD:${p}`, what: "first", n: 8, of: 25, id: "country:TD", team: p }]); assert.deepEqual(D.advice("gm", MON + 8 * DAY)!.filter((x) => x.what === "first"), []);
+});
+test("SUP-46 on a business's desk: the same 1,000 tickets through this desk and through a plain queue, both counted", () => {
+  const D = desk(), teams = ["t1", ...["Pay", "Bills", "Sales"].map((name) => D.addTeam("gm", { name }, MON).id!)], kinds = teams.slice(0, 3).map((team, i) => D.addKind("gm", { name: `K${i}`, team, words: [] }, MON).id!), people = Array.from({ length: 12 }, (_, i) => `h${String(i).padStart(2, "0")}`); people.forEach((id, i) => add(D, id, [teams[i % 4]!])); let ours = 0, plain = 0;
+  for (let k = 0; k < 1000; k++) { const id = ask(D, `c${k}`, "Help", MON + k, { kind: kinds[k % 3]! }); D.assign(MON + k); const h = D.find(id)!.helper!; if (D.person(h)!.teams.includes(teams[k % 3]!)) ours++; if (k % 12 % 4 === k % 3) plain++; D.say(h, id, "Done", MON + k, 9); D.solve(h, id, MON + k); }
+  assert.deepEqual([ours, plain], [1000, 252]);                                                          // k mod 12 in 0, 1, 2: 83 full turns give 249, and 996, 997, 998 three more
 });

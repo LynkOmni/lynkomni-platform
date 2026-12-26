@@ -380,7 +380,7 @@
  "ohp_worse": "Worse",
  "ohp_copy": "Practice copy",
  "ohp_same": "Nothing is changed yet.",
- "ohp_nobody": "Nobody can answer",
+ "ohp_nobody": "With this change nobody could answer some questions. Give them a team or a helper first.",
  "ohp_rule": "Change teams, opening hours, kinds of question and automatic work on a copy. Customers see nothing until you use it.",
  "ohp_since": "The set-up was changed meanwhile. Start a new copy.",
  "ohp_better": "Better",
@@ -498,5 +498,9 @@
  "sud_word_on": "You promised an answer by {time}.",
  "oha_from": "Keep this ticket from",
  "oha_rule": "They cannot open it or find it.",
- "oha_give": "Give their tickets to colleagues"
+ "oha_give": "Give their tickets to colleagues",
+ "oha_split": "Split off the other problem",
+ "oha_split_rule": "Write only the other problem. It becomes a ticket of its own, and the customer sees both.",
+ "oha_split_box": "The other problem",
+ "ohr_ad_first": "{place}: {n} of {all} questions were not solved the first time. Most were about: {kind}."
 }
