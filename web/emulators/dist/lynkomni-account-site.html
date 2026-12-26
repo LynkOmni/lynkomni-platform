@@ -1713,6 +1713,7 @@ button.fcm-c:focus-visible { outline: 3px solid var(--focus-ring); outline-offse
 .dp-once { border-color: var(--status-warning-border); background: var(--status-warning-bg); }
 .hv-p { margin: 0 0 8px; }   /* the lines about an app on LynkHub */
 .of-table:not(.of-stack) td:last-child:has(> button) { min-inline-size: 164px; }   /* a button beside a name never breaks inside a word */
+.sy-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-block: 12px; } .sy-cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; } .sy-wd { text-align: center; font-size: 12px; color: var(--text-secondary); overflow: hidden; } .sy-day { display: grid; justify-items: center; align-content: center; gap: 2px; min-block-size: 52px; border: 1px solid var(--border-subtle); border-radius: var(--radius-small); font-size: 12px; font-variant-numeric: tabular-nums; } .sy-day strong { font-size: 14px; } .sy-past { opacity: 0.6; border-style: dashed; } .sy-some { background: var(--brand-subtle); } .sy-none { background: var(--bg-subtle); border-style: dashed; }
 
 /* Sign-up, sign-in, Can't sign in? and the security page (ts/src/waysview.ts, section 4C points 3 and 5). Design tokens only;
    logical properties so right-to-left mirrors; text wraps in every language; corners from the token shapes. */
