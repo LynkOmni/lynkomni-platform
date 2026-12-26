@@ -2,7 +2,7 @@
  *  alone: nothing is kept or sent, and no name or word in it is read. It finds round and long tables, the chairs around them, rows of seats and a stage, and guesses the size from
  *  the chairs. It is only a draft: the person looks at it, changes it and confirms it like any other layout. */
 export interface PrShape { x: number; y: number; w: number; h: number; /** How much of its box it fills: a circle about 0.79, a rectangle about 1. */ fill: number }
-export interface PrDraft { tables: { x: number; y: number; w: number; h: number; round: boolean; chairs: number }[]; rows: { x: number; y: number; seats: number[] }[]; stage: { x: number; y: number; w: number; h: number } | null; /** Chairs drawn at the tables and in the rows; 0 when the drawing has none. */ chairs: number }
+export interface PrDraft { tables: { x: number; y: number; w: number; h: number; round: boolean; chairs: number }[]; rows: { x: number; y: number; seats: number[] }[]; stage: { x: number; y: number; w: number; h: number } | null; /** Chairs drawn at the tables and in the rows; 0 when the drawing has none. */ chairs: number; /** Where the drawing itself lies under the draft, and how wide. */ sheet: { x: number; y: number; w: number } }
 const PR_CHAIR = 30, PR_TABLE = 90, PR_LEAST = 5;
 
 /** The grey level that parts ink from paper best. */
@@ -24,7 +24,7 @@ export function prShapes(g: Uint8Array, w: number, h: number): PrShape[] {
 }
 const prMid = (l: number[]): number => [...l].sort((a, b) => a - b)[Math.floor(l.length / 2)]!;
 /** The shapes as a layout, in the units of ts/src/placeplan.ts, its middle at 0; null when nothing could be read. */
-export function prDraft(shapes: readonly PrShape[]): PrDraft | null {
+export function prDraft(shapes: readonly PrShape[], width = 0): PrDraft | null {
   if (!shapes.length) return null; const size = (s: PrShape): number => Math.sqrt(s.w * s.h), l = [...shapes].sort((a, b) => size(a) - size(b)); let at = 0, gap = 1.6; for (let i = 1; i < l.length; i++) { const r = size(l[i]!) / size(l[i - 1]!); if (r > gap && i >= 3) { gap = r; at = i; } }
   const same = !at && l.length >= 12 && size(l.at(-1)!) / size(l[0]!) < 1.6, small = at ? l.slice(0, at) : same ? l : [], big = at ? l.slice(at) : same ? [] : l, chair = small.length ? prMid(small.map(size)) : 0, tables = big.map((s) => ({ s, chairs: 0 })), free: PrShape[] = [];
   const stageAt = tables.length ? tables.reduce((b, x, i) => (size(x.s) > size(tables[b]!.s) ? i : b), 0) : -1, mid = tables.length ? prMid(tables.map((x) => size(x.s))) : 0, top = stageAt >= 0 ? tables[stageAt]! : null, long = top ? Math.max(top.s.w, top.s.h) / Math.min(top.s.w, top.s.h) : 0, ys = shapes.map((s) => s.y), edge = top ? top.s.y <= Math.min(...ys) + top.s.h || top.s.y >= Math.max(...ys) - top.s.h : false;
@@ -36,7 +36,7 @@ export function prDraft(shapes: readonly PrShape[]): PrDraft | null {
   const blocks: (typeof lines)[] = []; for (const q of lines.filter((x) => x.n >= 3)) { const b = blocks.find((x) => { const z = x.at(-1)!; return q.y - z.y < chair * 3 && q.x0 < z.x1 && q.x1 > z.x0; }); if (b) b.push(q); else blocks.push([q]); }
   for (const b of blocks) rows.push({ x: X((Math.min(...b.map((q) => q.x0)) + Math.max(...b.map((q) => q.x1))) / 2), y: Y((b[0]!.y + b.at(-1)!.y) / 2), seats: b.map((q) => q.n) });
   const T = tables.map(({ s, chairs }) => ({ x: X(s.x), y: Y(s.y), w: Math.round(s.w * k), h: Math.round(s.h * k), round: s.fill < 0.88 && s.w / s.h < 1.35 && s.h / s.w < 1.35, chairs })).sort((a, b) => a.y - b.y || a.x - b.x); if (!T.length && !rows.length) return null;
-  return { tables: T, rows, stage: stage ? { x: X(stage.x), y: Y(stage.y), w: Math.round(stage.w * k), h: Math.round(stage.h * k) } : null, chairs: T.reduce((n, t) => n + t.chairs, 0) + rows.reduce((n, r) => n + r.seats.reduce((a, x) => a + x, 0), 0) };
+  return { tables: T, rows, stage: stage ? { x: X(stage.x), y: Y(stage.y), w: Math.round(stage.w * k), h: Math.round(stage.h * k) } : null, sheet: { x: X(0), y: Y(0), w: Math.round(width * k) }, chairs: T.reduce((n, t) => n + t.chairs, 0) + rows.reduce((n, r) => n + r.seats.reduce((a, x) => a + x, 0), 0) };
 }
 /** The picture in grey, at most this many points wide or high: read on the device and thrown away. */
 export function prGrey(im: CanvasImageSource & { width: number; height: number }, most = 900): { g: Uint8Array; w: number; h: number } | null {

@@ -23,7 +23,7 @@ type PmDoc = (typeof PM_DOCS)[number];
 
 export class PlanMore {
   /** A photo or a drawing of the hall under the layout: on this device alone, never kept with the layout. */
-  under: { src: string; k: number; size: number; clear: number } | null = null;
+  under: { src: string; k: number; size: number; clear: number; at?: { x: number; y: number; w: number } } | null = null;
   who = ""; private doc: PmDoc = "door"; day = ""; from = ""; leaving = false; private no = new Set<string>();
   constructor(private h: PmHost) {}
   private get P(): PlacePlan { return this.h.P(); }
@@ -107,7 +107,7 @@ export class PlanMore {
   }
   /** A file that was chosen: a photo to draw on, or a list of guests, one on each line. */
   /** Read on this device and thrown away; the picture itself stays under the draft. */
-  private read(): void { const u = this.under; if (!u || !this.h.draft) return; const im = new Image(); im.onload = (): void => { const p = prGrey(im); this.h.draft!(p ? prDraft(prShapes(p.g, p.w, p.h)) : null); this.h.draw(); }; im.src = u.src; }
+  private read(): void { const u = this.under; if (!u || !this.h.draft) return; const im = new Image(); im.onload = (): void => { const p = prGrey(im); this.h.draft!(p ? prDraft(prShapes(p.g, p.w, p.h), p.w) : null); this.h.draw(); }; im.src = u.src; }
   file(k: string, f: File, list: (text: string) => void): void {
     if (k === "guests") { void f.text().then((x) => { list(x); this.h.draw(); }); return; }
     if (!/^image\/(png|jpeg|webp)$/.test(f.type)) { this.h.tell("warning", this.h.t("pp_under_bad")); this.h.draw(); return; } const R = new FileReader(); R.onload = (): void => { const src = String(R.result), im = new Image(); im.onload = (): void => { this.under = { src, k: im.height / im.width, size: 100, clear: 45 }; this.h.draw(); }; im.onerror = (): void => { this.h.tell("warning", this.h.t("pp_under_bad")); this.h.draw(); }; im.src = src; }; R.readAsDataURL(f);

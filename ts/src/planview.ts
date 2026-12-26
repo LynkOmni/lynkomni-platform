@@ -101,7 +101,7 @@ export class PlanView {
   /** What was read out of a drawing, as a layout nobody has confirmed. */
   drafted(d: PrDraft | null): void {
     if (!d) { this.note = { level: "warning", text: this.t("pp_rd_none") }; return; } const P = this.fresh(), was = this.P; if (d.stage) P.add("thing", d.stage.x, d.stage.y, { what: "stage", w: Math.max(60, d.stage.w), h: Math.max(30, d.stage.h) }); for (const x of d.tables.slice(0, 400)) P.add("table", x.x, x.y, { shape: x.round ? "round" : "long", chairs: Math.min(LAYOUTS.limits.chairs, x.chairs || (d.chairs ? 2 : 8)) }); for (const r of d.rows) P.add("rows", r.x, r.y, { seats: r.seats.slice(0, LAYOUTS.limits.rows).map((n) => Math.min(n, 200)) });
-    P.b.kind = was.kind; P.title_all(was.name || this.t("pp_mine")); const under = this.M.under; this.work(P); this.M.under = under; this.step = 5; this.note = { level: "success", text: this.t("pp_rd_ok", { a: this.n(d.tables.length), b: this.n(P.places().length) }) };
+    P.b.kind = was.kind; P.title_all(was.name || this.t("pp_mine")); const under = this.M.under; this.work(P); this.M.under = under && { ...under, size: 100, at: d.sheet }; this.step = 5; this.note = { level: "success", text: this.t("pp_rd_ok", { a: this.n(d.tables.length), b: this.n(P.places().length) }) };
   }
   /** Food and drinks to a place: on a sample a few of the seats that are taken have ordered; on a real page the cloud's own list for where this layout is used. */
   private food: SoOrder[] | null = null; private brought: SoBring[] | null = null;
