@@ -349,9 +349,13 @@ def ask_model(job):
     n = len(a.get("sides", []))
     if two and (n < D["sides"] or n == D["sides"] and a["sides"][0] != a["sides"][1]):   # two that differ: a third one, asked from the other side of the counter
         return dict(_say("side" if n < D["sides"] else "side_shop", n, job, ask=a["ask"], passages=_show(_near(job, a))), careful=n > 0)
-    if "rest" in a:
+    if "rest" in a and "back" not in a:
         t = _best_tries(a)[0]
         return dict(_say("rest", len(a["rest"]), job, ask=a["ask"], passages=_show(_near(job, a)), facts="\n".join(f"F{i + 1} = {f['value']} ({f['name']})" for i, f in enumerate(job["facts"])), sum=t["sum"], rest="; ".join(f"{v} ({line})" for v, line in _rest(job, a))), careful=not a["rest"])
+    if "back" in a:
+        best = _best_tries(a)
+        value = " ".join(x for x in (shown(Fraction(best[0]["key"]))[0], _agreed_unit(best)) if x)
+        return dict(_say("back", 0, job, ask=a["ask"], passages=_show(_near(job, a)), value=value), careful=True)
     if "choose" in a:
         one, two_ = _two_sums(a) if not a["choose"] else _two_sums(a)[::-1]  # the second model sees them the other way round
         apart = sorted(_used(job, [one]) ^ _used(job, [two_]), key=lambda v: (Fraction(v), v))
@@ -404,11 +408,12 @@ def take(job, reply, ms=0):
         if want["kind"] in ("side", "side_shop"):
             _side(job, a, r)
         elif want["kind"] == "choose":
-            _choose(job, a, _try_sum(job, r)["key"])
+            _choose(job, a, _one_sum(job, r))
+        elif want["kind"] == "back":
+            a["back"].append(r.get("fits") is True)
+            a.update(outcome="answered" if a["back"][0] else "unsure", why=None if a["back"][0] else "tries_differ")
         elif want["kind"] == "rest":
-            r = r["sum"] if isinstance(r.get("sum"), dict) else r
-            keys = {_try_sum(job, x)["key"] for x in ([r] if isinstance(r.get("sum"), str) else [{"sum": v} for v in r.values() if isinstance(v, str) and _is_sum(v)])}
-            key = keys.pop() if len(keys) == 1 else "bad"                    # a reply may give its sum under a name of its own; two different ones say nothing
+            key = _one_sum(job, r)
             a["rest"].append(key)
             if key == _best_tries(a)[0]["key"]:
                 a.update(outcome="answered", why=None)
@@ -424,6 +429,7 @@ def take(job, reply, ms=0):
             _look_again(job, a)
             if a["outcome"] == "unsure" and a["why"] == "tries_differ" and not job["kept"] and _two_sums(a):
                 a.update(outcome=None, why=None, choose=[])
+        _put_back(job, a)
         _rule_first(job, a)
         _words_back(job, a)
         _twice(job, a)
@@ -687,6 +693,20 @@ def _choose(job, a, key):
         _look_again(job, a)
     else:
         a.update(outcome="unsure", why="tries_differ")
+
+
+def _one_sum(job, r):
+    """The result of a reply that may give its sum under a name of its own; two different ones say nothing."""
+    r = r["sum"] if isinstance(r.get("sum"), dict) else r
+    keys = {_try_sum(job, x)["key"] for x in ([r] if isinstance(r.get("sum"), str) else [{"sum": v} for v in r.values() if isinstance(v, str) and _is_sum(v)])}
+    return keys.pop() if len(keys) == 1 else "bad"
+
+
+def _put_back(job, a):
+    """Every model may turn a relation round in the same way ("four stones cover one square metre" divided by four). An answer whose sum divides is
+    therefore put back into the text once by the second model; when it does not come back to what stands there, nobody shows it."""
+    if a["kind"] == "number" and a["outcome"] == "answered" and "back" not in a and _best(a) != "missing" and any(re.search(r"/(?!(?:100|60)(?![0-9.]))", re.sub(r"\s", "", t["sum"])) for t in _best_tries(a)):
+        a.update(outcome=None, why=None, back=[])
 
 
 def _look_again(job, a):
