@@ -17,6 +17,7 @@ import { checkResult } from "./checks.js";
 import { ckEqualShares, ckShown, ckState } from "./checkout.js";
 import { noticeHtml } from "./errorbox.js";
 import { menuOrder } from "./navigation.js";
+import { skeletonHtml } from "./placeholder.js";
 import { qrSvg } from "./qr.js";
 
 export type BcPlace = { at: "home" } | { at: "results" } | { at: "shop"; id: string } | { at: "chat"; id: string } | { at: "item"; id: string } | { at: "ticket"; id: string } | { at: "mine" } | { at: "late"; id: string } | { at: "alerts" } | { at: "plan" } | { at: "message" } | { at: "map" } | { /** The way to a place; `of` is the booking it is for. */ at: "way"; id: string; of: string };
@@ -97,6 +98,9 @@ function resultsHtml(S: BcState, w: BcWorld, L: BcLook): string {
   if (gate && "partner_only" in gate && !w.open(gate.id)) return head + (S.notified.has(gate.id) ? noticeHtml(t, { level: "success", text: t("done") }) : noticeHtml(t, { level: "info", text: t("coming_soon"), fix: { label: t("notify_me"), act: `bc:notify:${gate.id}` } }));
   const all = w.F.find(S.ask), rows = all.rows.filter((r) => r.listing.source === "direct" || w.open(r.listing.svc)), paid = all.paid.slice(0, 1);
   const how = `<details class="bc-more"><summary>${esc(t("bc_how_order"))}</summary><p>${esc(t("bc_order_rule"))}</p><p>${esc(t("bc_how_2", { n: L.num(BOOKFIND.find.stars_from) }))}</p></details>`;
+  const sought = w.cloud?.C.sought.get(svc);
+  if (!rows.length && !paid.length && sought === "asking") return `${head}<div data-wait-area data-shape="list">${skeletonHtml("list", t("loading"))}</div>`;
+  if (!rows.length && !paid.length && w.cloud && sought !== "here") return head + (w.online ? noticeHtml(t, { level: "error", text: t("fd_our_side"), fix: { label: t("fd_try_again"), act: "bc:seek" } }) : "");
   if (!rows.length && !paid.length) return `${head}${noticeHtml(t, { level: "info", text: t("bc_none"), how: t("bc_none_how") })}`;
   const placed = rows.some((r) => r.listing.at);
   return `${head}<div class="bc-found"><p class="bc-sub">${esc(t("bc_found_n", { n: L.num(rows.length) }))}</p>${placed ? btn(L, "map", t("bc_map")) : ""}</div>${paid.length ? `<section class="bc-paid"><h2 class="bc-g">${esc(t("bc_advert"))}</h2><ul class="bc-list">${paid.map((r) => rowHtml(L, w, r, S)).join("")}</ul></section>` : ""}<ul class="bc-list">${rows.map((r) => rowHtml(L, w, r, S)).join("")}</ul>${how}`;
@@ -332,6 +336,8 @@ export function bcAct(S: BcState, w: BcWorld, a: string, L: BcLook, codes: Map<s
   const go = (p: BcPlace): null => { S.place = p; S.cancelling = S.moving = S.sharing = S.copied = false; return null; };
   const keep = (id: string, code?: string): void => { if (code) codes.set(id, code); };
   if (w.cloud && BC_CLOUD.includes(k)) { if (w.online && !w.cloud.C.busy) void cloudStep(S, w, k, v, L); return null; }
+  if (w.cloud && w.online && ["svc", "say", "seek", "shop"].includes(k)) queueMicrotask(() => void w.cloud!.C.seek(k === "shop" ? "" : S.ask.svc, w.F.listings));
+  if (k === "seek") return null;
   if (k === "go") S.shop = "";
   if (k === "go") return go(v === "home" ? { at: "home" } : { at: v as "mine" });
   if (k === "shop") { S.shop = v; return go({ at: "shop", id: v }); }

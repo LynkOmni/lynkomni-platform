@@ -26,6 +26,7 @@ export interface BkService {
   rule: BkRule; /** Shares of the price, shown before booking. */ late_bp: number; no_show_bp: number; deposit_bp: number;
   cash: boolean; approve: boolean; long_hold_s: number; per_person: number | null; groups: Partial<Record<BkGroup, number>>; seasons: readonly BkSeason[]; codes: Readonly<Record<string, number>>;
   /** For nights: when a room can be entered and must be left, in minutes of the day. */ enter: number; leave: number;
+  /** Where customers find it on LynkBooking (catalog/booking-find.v1.json services and needs); without it, it is found nowhere. */ listed?: { svc: string; needs: string[] };
 }
 export interface BkSession { id: string; service: string; from: number; to: number; room: number; seats: readonly string[] | null; stopped: boolean }
 export interface BkAsk { start?: number; date?: string; nights?: number; minutes?: number; session?: string; seats?: readonly string[]; guests: number; groups?: Partial<Record<BkGroup, number>>; prefer?: string; code?: string; /** The ages of the children among the guests, for taxes that leave them out. */ young?: readonly number[]; /** The agent who holds rooms here. */ agent?: string }
@@ -132,6 +133,11 @@ export class LiveBooking {
     if (s.needs.some((n) => !n.length || n.some((u) => this.unit(u)?.place !== s.place)) || s.joins.some((j) => j.length < 2 || j.some((u) => !s.needs.some((n) => n.includes(u))))) return bkRefuse("units");
     if (["time", "nights", "table", "thing"].includes(s.way) && !s.needs.length) return bkRefuse("units");
     s.id = this.id("sv"); this.services.push(s); return { ok: true, id: s.id };
+  }
+  /** Puts a service where customers look for it, or takes it off again; bookings already made stay. */
+  offer(service: string, svc: string | null, needs: readonly string[], by: string): BkRes {
+    const s = this.service(service); if (!this.may(by, "set_up")) return bkRefuse("not_allowed"); if (!s) return bkRefuse("no_service");
+    if (svc === null) delete s.listed; else s.listed = { svc, needs: [...needs] }; return { ok: true };
   }
   /** One departure, showing or class: a set number of places, or named seats. */
   addSession(x: { service: string; from: number; minutes?: number; room?: number; seats?: readonly string[]; by: string }): BkRes {

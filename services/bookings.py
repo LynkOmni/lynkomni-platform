@@ -27,6 +27,7 @@ CART = "cart:"                                                       # paid thro
 SETUP = ("n", "places", "units", "services", "sessions", "busy", "old")
 LOOK_DAYS = 120                                                      # how far ahead a page is told what is taken; the cloud itself looks as far as asked
 BACK_DAYS = 7                                                        # how long an act of a desk without internet may wait
+SHELF_MOST = 200                                                              # offers in one answer to a page that finds; the page then says there are more
 CASH = "cash:"                                                       # taken in person: the device's own PaymentRecorded is its record
 GIVEN = "\0"                                                         # a ticket's digest made on a desk: only an act carries one, never a typed code
 FIND_DAYS = 3                                                        # how far ahead another time is looked for
@@ -58,7 +59,7 @@ class LiveBookings:
                   "block": lambda e, m, by, a: e.block(by, a["unit"], a["from"], a["to"], a.get("why") or "", a.get("outside")), "sell": s._a_sell, "book": lambda e, m, by, a: e.book(a["id"]), "cash": lambda e, m, by, a: e.paid(a["id"], a["amount"], CASH + a["ref"]), "cash_back": lambda e, m, by, a: e.refunded(a["id"], a["amount"], CASH + a["ref"]),
                   "answer": s._a_answer, "price_kept": lambda e, m, by, a: e.price_kept(a["id"], a["quote"], by), "cancel": lambda e, m, by, a: e.cancel(a["id"], "business", by), "change": lambda e, m, by, a: e.change(a["id"], a["ask"], by), "no_show": lambda e, m, by, a: e.no_show(a["id"], by), "settle": lambda e, m, by, a: e.settle(a["id"], a["keep"], by), "clash": lambda e, m, by, a: e.settle_clash(a["id"], a["how"], by),
                   "units": lambda e, m, by, a: e.to_units(a["id"], a["units"], by), "ends_at": lambda e, m, by, a: e.ends_at(a["id"], a["to"], a["quote"], by), "less": lambda e, m, by, a: e.less(a["id"], a["amount"], a["tag"], by), "wait": lambda e, m, by, a: e.wait(a["service"], s._ask(a), s._named(e, m, a["customer"])), "leave_wait": lambda e, m, by, a: e.leave_wait(a["id"], e.s["waits"][a["id"]]["customer"]),
-                  "in": lambda e, m, by, a: e.self_in(a["id"], e.get(a["id"])["customer"]), "door": s._a_door}
+                  "in": lambda e, m, by, a: e.self_in(a["id"], e.get(a["id"])["customer"]), "door": s._a_door, "offer": lambda e, m, by, a: s._offer(e, m, by, a)}
 
     # ---- kept and written
     def engine(s, m):
@@ -109,6 +110,7 @@ class LiveBookings:
     def call(s, person, m, op, a=None, now=None):
         """person: from the signed-in session, never from the page. m: the business the booking is with."""
         s.t = int(time.time() if now is None else now); f = s.ops.get(op)
+        if op == "shelf" and person and isinstance(a or {}, dict): rows = s.shelf((a or {}).get("svc") or None, s.t); return {"ok": True, "rows": rows[:SHELF_MOST], "more": len(rows) > SHELF_MOST}      # of no single business
         if f is None or not isinstance(a or {}, dict) or not person: return B.no("none")
         e = s.engine(m)
         try: r = f(e, m, person, a or {})
@@ -293,7 +295,7 @@ class LiveBookings:
         keep = [b for b in e.s["bookings"].values() if b.get("told") and (b["to"] > s.t - B.DAY or b["owed_back"] or b["clash"]) and (b["state"] != "released" or b["owed_back"])]
         bare = lambda b: {k: v for k, v in b.items() if k not in ("told", "key", "record")} | {"id": b["told"]["id"], "customer": s._shown(b["customer"]), "log": [{**x, "by": "" if x["by"] == b["customer"] else x["by"]} for x in b["log"]]}
         ids = {b["id"] for b in keep}; w = [{**x, "customer": s._shown(x["customer"]), "offer": {**x["offer"], "booking": e.get(x["offer"]["booking"])["told"]["id"]} if x["offer"] and x["offer"]["booking"] in ids else None} for x in e.s["waits"].values() if not x["ended"]]
-        return {"ok": True, "n": e.s["n"], "now": s.t, "places": list(e.s["places"].values()), "units": list(e.s["units"].values()), "services": list(e.s["services"].values()), "sessions": [x for x in e.s["sessions"].values() if x["to"] > s.t - B.DAY],
+        return {"ok": True, "n": e.s["n"], "now": s.t, "checked": s.p.account.identity_confirmed(m), "places": list(e.s["places"].values()), "units": list(e.s["units"].values()), "services": list(e.s["services"].values()), "sessions": [x for x in e.s["sessions"].values() if x["to"] > s.t - B.DAY],
                 "busy": [x for x in e.s["busy"] if x["to"] > s.t - B.DAY], "bookings": [bare(b) for b in keep], "waits": w, "old": e.s["old"][-5000:]}
 
     def _acts(s, e, m, who, a):
@@ -359,7 +361,11 @@ class LiveBookings:
         if v is None: return B.no("no_service")
         if a.get("on") is False: v.pop("listed", None); return {"ok": True}
         if k is None or k["way"] != v["way"] or set(a.get("needs") or []) - set(FIND["needs"]): return B.no("kind")
-        v["listed"] = {"svc": k["id"], "needs": list(a.get("needs") or [])}; return {"ok": True}
+        v["listed"] = {"svc": k["id"], "needs": list(a.get("needs") or [])}; return {"ok": True, "shown": s._checked(m, v)}
+
+    def _checked(s, m, v):
+        """A paid offer is shown to customers only after the owner's identity check, which only the licensed partner can confirm; a free one needs none."""
+        return v["price"] == 0 or s.p.account.identity_confirmed(m)
 
     def shelf(s, svc=None, now=None):
         """Everything businesses put on LynkBooking, for a page that finds: the business's own name and handle, and never what it pays or sells. The order is nobody's favour: by name."""
@@ -369,7 +375,7 @@ class LiveBookings:
             if b and b[2]: continue                                                              # a practice copy is never shown to a customer
             for v in e.s["services"].values():
                 x = v.get("listed")
-                if x and svc in (None, x["svc"]): out.append({"listing": f"{m}/{v['id']}", "business": m, "service": v["id"], "svc": x["svc"], "needs": x["needs"], "name": b[0] if b else "", "handle": (b[1] or "") if b else "", "what": v["name"]})
+                if x and svc in (None, x["svc"]) and s._checked(m, v): out.append({"listing": f"{m}/{v['id']}", "business": m, "service": v["id"], "svc": x["svc"], "needs": x["needs"], "name": b[0] if b else "", "handle": (b[1] or "") if b else "", "what": v["name"]})
         return sorted(out, key=lambda x: (x["name"].casefold(), x["listing"]))
 
     # ---- LynkAssist's desk (services/assist_booking.py): what is free and what it costs, from here alone

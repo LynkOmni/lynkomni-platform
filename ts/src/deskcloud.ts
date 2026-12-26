@@ -45,6 +45,7 @@ export class DeskBooking extends LiveBooking {
   override addUnit(x: Parameters<LiveBooking["addUnit"]>[0]): BkRes { const { by, ...a } = x; return this.act("add_unit", by, a, () => super.addUnit(x)); }
   override addService(x: Parameters<LiveBooking["addService"]>[0]): BkRes { const { by, ...a } = x; return this.act("add_service", by, a, () => super.addService(x)); }
   override addSession(x: Parameters<LiveBooking["addSession"]>[0]): BkRes { const { by, ...a } = x; return this.act("add_session", by, a, () => super.addSession(x)); }
+  override offer(service: string, svc: string | null, needs: readonly string[], by: string): BkRes { return this.act("offer", by, svc === null ? { service, on: false } : { service, svc, needs }, () => super.offer(service, svc, needs, by)); }
   override block(x: Parameters<LiveBooking["block"]>[0]): ReturnType<LiveBooking["block"]> { const { by, ...a } = x; return this.act("block", by, a, () => super.block(x)); }
   override hold(service: string, a: BkAsk, x: { customer: string; source: BkSource; first?: boolean; for_s?: number }): BkRes & { quote?: BkQuote } { const r = super.hold(service, a, x); if (r.ok) this.fresh.add(r.id!); return r; }
   override book(id: string): ReturnType<LiveBooking["book"]> { return this.one(() => super.book(id), (r) => { if (!r.ok) return; if (this.fresh.has(id)) this.sold(id, this.by); else this.tell("book", this.by, { id }, undefined, r.code ? this.get(id)!.digest : undefined); }); }
@@ -69,7 +70,7 @@ export class DeskBooking extends LiveBooking {
 }
 
 export class DeskCloud {
-  jobs: DkAct[] = []; loaded = false; private busy = false; readonly book: DeskBooking;
+  jobs: DkAct[] = []; loaded = false; /** The identity check of the owner is done: paid offers are shown to customers. */ checked = false; private busy = false; readonly book: DeskBooking;
   constructor(business: string, people: readonly { id: string; role: string }[], code: () => string, private call: DkCall, private h: DkHost) {
     this.book = new DeskBooking(people, h.now, { code, digest: dkDigest(business) }, (op, by, a, digest) => { const key = (h.key ?? dkKey)(); this.jobs.push({ key, t: h.now(), by, op, a, ...(digest ? { digest } : {}) }); this.store(); queueMicrotask(() => void this.flush()); return key; });
     try { const l = JSON.parse(h.kept?.() ?? "[]") as DkAct[]; if (Array.isArray(l)) this.jobs = l.filter((j) => j && typeof j.op === "string" && typeof j.key === "string"); } catch { /* unreadable: nothing waits */ }
@@ -88,7 +89,7 @@ export class DeskCloud {
         for (const j of l) { const x = done.get(j.key); if (!x) continue; this.book.known(j.key, x.id); if (!x.ok) this.h.refused(j.op, x.why ?? ""); else if (x.clash) this.h.refused(j.op, "clash"); }
       }
       const x = await this.call("desk", {}); if (!x.ok) { this.h.refused("", x.why ?? ""); return false; }
-      if (!this.jobs.length) { this.book.whole(x as unknown as Parameters<LiveBooking["whole"]>[0], this.book.selling); this.loaded = true; } return true;
+      if (!this.jobs.length) { this.book.whole(x as unknown as Parameters<LiveBooking["whole"]>[0], this.book.selling); this.loaded = true; } this.checked = x["checked"] === true; return true;
     } catch { return false; } finally { this.busy = false; this.h.after(); }
   }
 }

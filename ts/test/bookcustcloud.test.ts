@@ -3,7 +3,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { BookCloud } from "../src/bookcloud.js";
-import { bcAct, bcStart } from "../src/bookcust.js";
+import { bcAct, bcHtml, bcStart } from "../src/bookcust.js";
 import type { BcLook, BcWorld } from "../src/bookcust.js";
 import { LiveFind } from "../src/bookfind.js";
 import { LiveBooking } from "../src/booklive.js";
@@ -21,8 +21,8 @@ function page() {
     if (op === "share") return { ok: true, id, pay: "secret", until: T + 7200, parts: [{ who: "1", amount: 3250, paid: false }, { who: "2", amount: 3250, paid: false }] }; return { ok: false, why: "none" };
   }, { me: "me", after: () => undefined, refused: (x) => why.push(x), code: (b, c) => void codes.set(b, c) }, P);
   const F = new LiveFind(P); F.listings.push({ id: "h", svc: "hotel", service: `${M}.${sv}`, name: "H", handle: "h", metres: null, stars: { n: 0, tenths: null }, source: "direct", checked: true, needs: [] });
-  const w: BcWorld = { cloud: { C, did: (r) => did.push(`${r.do}:${"booking" in r ? r.booking : ""}`) }, F, me: "me", online: true, decimals: 2, currency: "USD", codes, alerts: true, open: () => true, map: null, trips: "", linkCode: () => "", stay: null }, S = bcStart(), L = { t: (k: string) => k, lang: "en", locale: "en" } as unknown as BcLook;
-  return { E, S, w, C, did, why, codes, sv, act: async (a: string) => { const r = bcAct(S, w, a, L, codes, Number); await wait(); return r; } };
+  const w: BcWorld = { cloud: { C, did: (r) => did.push(`${r.do}:${"booking" in r ? r.booking : ""}`) }, F, me: "me", online: true, decimals: 2, currency: "USD", codes, alerts: true, open: () => true, map: null, trips: "", linkCode: () => "", stay: null }, S = bcStart(), L = { t: (k: string) => k, lang: "en", locale: "en", esc: (x: string) => x, icon: () => "", logo: () => "", money: (n: number) => String(n), num: (n: number) => String(n), amountHint: "" } as unknown as BcLook;
+  return { L, E, S, w, C, did, why, codes, sv, act: async (a: string) => { const r = bcAct(S, w, a, L, codes, Number); await wait(); return r; } };
 }
 test("booked at the place, moved to another day and cancelled: every time only as the cloud answered", async () => {
   const p = page(); await p.C.open(M); await p.act("item:h~2026-12-10"); assert.equal(await p.act("there"), null, "the press itself promises nothing"); const id = p.E.bookings[0]!.id;
@@ -34,3 +34,11 @@ test("somebody was faster: nothing is booked, the page says so and shows what is
 });
 test("paying goes to LynkCart's page, and several people see their own part", async () => { const p = page(); await p.C.open(M); await p.act("item:h~2026-12-10"); await p.act("pay"); const id = p.E.bookings[0]!.id; assert.deepEqual(p.did, [`pay:${id}`]); assert.equal(p.E.get(id)!.state, "held"); p.S.shareN = 2; await p.act(`share:${id}`); assert.deepEqual(p.S.shares[id]!.parts.map((x) => [x.amount, x.ref]), [[3250, ""], [3250, ""]]); assert.equal(p.S.shares[id]!.code, "secret"); });
 test("without internet a press on a booking does nothing at all", async () => { const p = page(); await p.C.open(M); await p.act("item:h~2026-12-10"); p.w.online = false; await p.act("there"); assert.equal(p.E.bookings.length, 0); });
+test("the search asks what is on LynkBooking: waiting is shown, then what it found, and not reached is never 'nothing found'", async () => {
+  const p = page(), F = p.w.F, L = p.L; F.listings.length = 0; let reached = false; const row = { listing: `${M}/${p.sv}`, business: M, service: p.sv, svc: "hotel", needs: [], name: "Inn", handle: "inn", what: "H" };
+  const inner = (p.C as unknown as { call: (m: string, op: string, a: Record<string, unknown>) => Promise<unknown> }).call; (p.C as unknown as { call: unknown }).call = async (m: string, op: string, a: Record<string, unknown>) => { if (op !== "shelf") return inner(m, op, a); if (!reached) throw new Error("no line"); return { ok: true, rows: [row], more: false }; };
+  const html = (): string => bcHtml(p.S, p.w, L);
+  bcAct(p.S, p.w, "svc:hotel", L, p.codes, Number); await wait(); assert.ok(html().includes("bc:seek") && !html().includes("bc_none"), "not reached: try again");
+  reached = true; bcAct(p.S, p.w, "seek", L, p.codes, Number); await Promise.resolve(); assert.ok(html().includes("data-wait-area")); await wait(); assert.equal(F.listings.length, 1); assert.equal(F.listings[0]!.name, "Inn"); assert.ok(html().includes("Inn"));
+  assert.equal(F.listings[0]!.service, `${M}.${p.sv}`); reached = false; await p.C.seek("hotel", F.listings); assert.equal(F.listings.length, 1, "what was found stays"); assert.equal(p.why.at(-1), "offline");
+});

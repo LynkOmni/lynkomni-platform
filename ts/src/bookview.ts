@@ -2,6 +2,7 @@
  *  calendar, what waits for an answer, prices and rules, passes and gifts, reviews and questions, and the setup. Pages are drawn only
  *  here, from LynkBooking's engines (ts/src/booklive.ts and ts/src/bookplus.ts), which work on their own with no other LynkOmni
  *  product. Words live in web/office (prefix bo_). The host binds data-act (of:bo:...) and data-in (of:bo:...). */
+import { BOOKFIND } from "./bookfind.generated.js";
 import { BOOKINGS } from "./bookings.generated.js";
 import type { DeskCloud } from "./deskcloud.js";
 import { LiveBooking, bkAt, bkDate, bkDay, bkMinute, bkShare, bkWeekday } from "./booklive.js";
@@ -265,7 +266,15 @@ export class BookView {
     const svc = B.services.length ? this.table(["crl_f_name", "bo_kind", "of_price", "bo_cancelling"], B.services.map((s) => [`<strong>${boEsc(s.name)}</strong>`, boEsc(this.t(`bo_k_${s.kind}`)), boEsc(`${this.c.money(s.price, s.currency)} · ${this.t(`bo_per_${s.per}`)}`), boEsc(this.t(`bo_c_${s.rule}`))]), [2]) : "";
     const add = this.section(this.t("bo_services"), `${svc}<div class="acl-form">${this.select("sk", "bo_kind", BO_KINDS.map((k) => [k[0], this.t(`bo_k_${k[0]}`)]))}${this.field("sn", "crl_f_name", this.t(`bo_k_${kind}`))}${this.field("sp", "of_price", "25")}${timed ? this.num("sm", "sn_f_minutes", "60") : ""}${this.select("sr", "bo_cancelling", (["flexible", "standard", "fixed"] as const).map((x) => [x, this.t(`bo_c_${x}`)]))}${this.num("sd", "bo_deposit_pct", "20")}${this.num("sl", "bo_late_pct", "50")}${this.select("sa", "bo_who_confirms", [["no", this.t("bo_at_once")], ["yes", this.t("bo_you_answer")]])}</div>${this.acts(this.btn("service", "acl_save", "primary"))}`, "bo_services_rule");
     const run = this.svcs(["class", "tickets", "seats"]), ses = run.length ? this.section(this.t("bo_sessions"), `${B.sessions.filter((x) => x.from > this.now).length ? this.table(["bo_what", "dr_f_time", "bo_left"], B.sessions.filter((x) => x.from > this.now).slice(0, 20).map((x) => [boEsc(this.sName(x.service)), boEsc(this.when(x.from)), `${B.left(x.id).room}/${x.room}`]), [2]) : ""}<div class="acl-form">${this.select("xs", "bo_what", run)}${this.field("xt", "dr_f_time", this.when(this.now + 86400))}${this.num("xr", "cs_f_seats", "12")}</div>${this.acts(this.btn("session", "acl_save", "primary"))}`) : "";
-    return `${this.top("bk_setup")}${units}${B.units.length ? add : ""}${ses}`;
+    return `${this.top("bk_setup")}${units}${B.units.length ? add : ""}${ses}${B.services.length ? this.shelf() : ""}`;
+  }
+
+  /** What customers find on LynkBooking, and under which kind. */
+  private shelf(): string {
+    const id = this.sel("fs", this.svcs().map((x) => x[0])), s = this.B.service(id)!, kinds = BOOKFIND.services.filter((x) => x.way === s.way && x.id !== "flight"), on = this.B.services.filter((x) => x.listed), w = (k: string): string => this.t(`bo_f_${k}`);
+    const list = on.length ? `<ul class="rows">${on.map((x) => `<li><span><strong>${boEsc(x.name)}</strong><br><span class="note">${boEsc([w(x.listed!.svc), ...x.listed!.needs.map((n) => this.t(`bo_n_${n}`))].join(" · "))}</span></span>${this.btn(`unshelf:${x.id}`, "bo_shelf_off")}</li>`).join("")}</ul>` : "";
+    const needs = BOOKFIND.needs.map((n) => `<label class="of-check"><input type="checkbox" data-act="of:bo:need:${n}"${this.f[`n_${n}`] ? " checked" : ""}><span>${boEsc(this.t(`bo_n_${n}`))}</span></label>`).join("");
+    return this.section(this.t("bo_shelf"), `${list}${on.some((x) => x.price > 0) && this.c.desk && !this.c.desk.cloud.checked ? noticeHtml(this.c.t, { level: "info", text: this.t("bo_shelf_check") }) : ""}<div class="acl-form">${this.select("fs", "bo_what", this.svcs())}${this.select("fk", "bo_shelf_as", kinds.map((x) => [x.id, w(x.id)]))}</div><p class="acl-lbl">${boEsc(this.t("bo_shelf_needs"))}</p><div class="bo-needs">${needs}</div>${this.acts(this.btn("shelf", "bo_shelf_put", "primary"))}`, "bo_shelf_rule");
   }
 
   // ---- the sample --------------------------------------------------------------------------------------------------------------
@@ -354,6 +363,9 @@ export class BookView {
       const r = price === null ? { ok: false, why: "not_whole" } : B.addService({ place: B.places[0]!.id, name: (f["sn"] ?? "").trim() || this.t(`bo_k_${kind}`), way, kind, price, currency: this.cur(), ...(timed ? { minutes: mins } : {}), needs: ["class", "tickets", "seats"].includes(way) || !us.length ? [] : [us], rule: this.sel("sr", ["flexible", "standard", "fixed"]) as BkRule, deposit_bp: pct("sd"), late_bp: pct("sl"), no_show_bp: pct("sl"), approve: this.sel("sa", ["no", "yes"]) === "yes", by: this.who });
       if (this.said(r)) clear("sn", "sp", "sm", "sd", "sl");
     }
+    else if (k === "need") { if (f[`n_${v}`]) delete f[`n_${v}`]; else f[`n_${v}`] = "1"; }
+    else if (k === "shelf") { const id = this.sel("fs", this.svcs().map((y) => y[0])), s = B.service(id)!, on = BOOKFIND.needs.filter((n) => f[`n_${n}`]); if (this.said(B.offer(id, this.sel("fk", BOOKFIND.services.filter((y) => y.way === s.way && y.id !== "flight").map((y) => y.id)), on, this.who), "bo_ok_shelf_on")) for (const n of on) delete f[`n_${n}`]; }
+    else if (k === "unshelf") this.said(B.offer(v, null, [], this.who), "bo_ok_shelf_off");
     else if (k === "session") { const t = this.stamp(f["xt"]); if (this.said(Number.isNaN(t) ? { ok: false, why: "time" } : B.addSession({ service: this.sel("xs", this.svcs(["class", "tickets", "seats"]).map((y) => y[0])), from: t, room: boInt(f["xr"]), by: this.who }))) clear("xt", "xr"); }
     else return this.hp.act(k, p.slice(3)) || this.mp.act(k, p.slice(3)) || this.lp.act(k, p.slice(3)) || this.cv.act(k, p.slice(3)) || this.cb.act(k, p.slice(3)) || this.sv.act(k, p.slice(3)) || this.vt.act(k, p.slice(3)) || this.sy.act(k, p.slice(3)) || this.vm.act(k, p.slice(3));
     return true;
@@ -367,7 +379,7 @@ export class BookView {
     if (k.startsWith("grid:")) { this.grid().input(k.slice(5), value); return false; }
     if (k.startsWith("pp:")) return this.pp.input(k.slice(3), value);
     if (this.hp.input(k, value) || this.lp.input(k, value) || this.cv.input(k, value) || this.cb.input(k, value) || this.sv.input(k, value) || this.vt.input(k, value) || this.sy.input(k, value) || this.vm.input(k, value)) return false;
-    if (k.startsWith("f:")) { this.f[k.slice(2)] = value; return ["ns", "ps", "qs", "sk", "hb", "ow", "oh", "mb", "gh", "lt", "la", "lb", "lw", "zs", "yk", "sk1", "dd", "bl", "cl2", "sy", "sw"].includes(k.slice(2)); }
+    if (k.startsWith("f:")) { this.f[k.slice(2)] = value; return ["fs", "ns", "ps", "qs", "sk", "hb", "ow", "oh", "mb", "gh", "lt", "la", "lb", "lw", "zs", "yk", "sk1", "dd", "bl", "cl2", "sy", "sw"].includes(k.slice(2)); }
     return false;
   }
 }

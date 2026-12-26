@@ -2,6 +2,7 @@
  *  The page keeps a copy of what each business has and what is taken, so free times and full prices show at once, also without internet, by the same rules (ts/src/booklive.ts and
  *  core/bookings.py give the same answers). Holding, booking, moving and cancelling are only ever the cloud's own answer: nothing is booked on the device, nothing waits here to be
  *  booked later, and a payment counts only when the cloud says the provider confirmed it. */
+import type { BfListing, BfNeed, BfSvc } from "./bookfind.js";
 import { LiveBooking } from "./booklive.js";
 import type { Bk, BkAsk, BkBusy, BkPlace, BkService, BkSession, BkUnit } from "./booklive.js";
 
@@ -12,6 +13,7 @@ export interface BdHost { me: string; /** Something changed: draw again. */ afte
 interface BdLook { places: BkPlace[]; units: BkUnit[]; services: BkService[]; sessions: (BkSession & { taken: number; gone: string[] })[]; busy: { unit: string; from: number; to: number }[] }
 const bdKey = (): string => [...crypto.getRandomValues(new Uint8Array(12))].map((x) => x.toString(16).padStart(2, "0")).join("");
 
+interface BdOffer { listing: string; business: string; service: string; svc: BfSvc; needs: BfNeed[]; name: string; handle: string; what: string }
 export interface BdPart { who: string; amount: number; paid: boolean }
 export class BookCloud {
   /** Asked, and not yet answered: the page shows that it waits, and a second press does nothing. */ busy = false; /** Who paid their part of a booking that several people pay. */ parts = new Map<string, BdPart[]>(); private at = new Map<string, string>(); private keys = new Map<string, string>();
@@ -33,6 +35,21 @@ export class BookCloud {
       services: L.services.map((s) => ({ ...s, id: p(s.id), place: p(s.place), needs: s.needs.map((n) => n.map(p)), joins: s.joins.map((n) => n.map(p)) })), busy: L.busy.map((b): BkBusy => ({ ...b, unit: p(b.unit), why: "", outside: null })),
       bookings: [...others, ...own.map(({ shared, ...b }) => { this.at.set(b.id, m); if (shared?.length) this.parts.set(b.id, shared); else this.parts.delete(b.id); return { ...b, customer: this.h.me, digest: null, service: p(b.service), units: b.units.map(p), session: b.session ? p(b.session) : null, ask: { ...b.ask, ...(b.ask.session ? { session: p(b.ask.session) } : {}), ...(b.ask.prefer ? { prefer: p(b.ask.prefer) } : {}) } }; })],
     }); return true;
+  }
+  /** Everything on LynkBooking of one kind (or of every kind), as listings for ts/src/bookfind.ts, with what each business has and what is taken. Only businesses whose identity check is done
+   *  are in the answer. Null when it could not be asked: what was found before stays. A business that does not answer is left out and never shown as free. */
+  async shelf(svc = ""): Promise<{ listings: BfListing[]; more: boolean } | null> {
+    const r = await this.ask("", "shelf", svc ? { svc } : {}, true); if (!r) return null; const rows = r["rows"] as BdOffer[], all = [...new Set(rows.map((x) => x.business))], there = new Set<string>();
+    for (let i = 0; i < all.length; i += 6) await Promise.all(all.slice(i, i + 6).map(async (m) => { if (await this.open(m)) there.add(m); }));
+    const twin = (x: BdOffer): boolean => rows.some((y) => y !== x && y.business === x.business && y.svc === x.svc);
+    return { more: !!r["more"], listings: rows.filter((x) => there.has(x.business)).map((x): BfListing => ({ id: x.listing.replace("/", "."), svc: x.svc, service: `${x.business}.${x.service}`, name: twin(x) ? `${x.name} · ${x.what}` : x.name, handle: x.handle, metres: null, stars: { n: 0, tenths: null }, source: "direct", checked: true, needs: x.needs })) };
+  }
+  /** What a page found, by kind ("" is every kind): there, being asked, or not reached. */ sought = new Map<string, "asking" | "here" | "lost">(); more = false; private asks = 0;
+  /** Looks on LynkBooking and puts what it finds into the page's list. What was found before shows meanwhile; only the newest look changes the page. */
+  async seek(svc: string, into: BfListing[]): Promise<void> {
+    if (this.sought.get(svc) === "asking") return; const had = this.sought.get(svc) === "here", n = ++this.asks; this.sought.set(svc, "asking"); this.h.after(); const r = await this.shelf(svc);
+    if (r) { const rest = svc ? into.filter((l) => l.svc !== svc) : []; into.splice(0, into.length, ...rest, ...r.listings); if (n === this.asks) this.more = r.more; }
+    this.sought.set(svc, r || had ? "here" : "lost"); if (!r && had) this.h.refused("offline"); this.h.after();
   }
   /** One step the cloud decides. The copy is asked anew after it, whether it said yes or no: somebody else may have been faster. */
   private async step(m: string, op: string, a: Record<string, unknown>): Promise<BdAnswer | null> {
