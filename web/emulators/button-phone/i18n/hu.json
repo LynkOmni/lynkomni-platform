@@ -8,6 +8,13 @@
  "texts": {
   "bp_agree": "{n}. Elfogadom",
   "bp_alert": "Biztonsági riasztás vár. Nyissa meg az Üzeneteket az elolvasásához.",
+  "bp_app_asks": "A(z) {app} szeretné beléptetni.",
+  "bp_app_done": "Nézze meg a másik képernyőt. Ha nem nyílt meg, ott kezdje újra.",
+  "bp_app_gets": "Megkapja: {facts}",
+  "bp_app_line": "{n}. Belépés alkalmazásba ({count})",
+  "bp_app_no": "{n}. Nem, ez nem én vagyok",
+  "bp_app_number": "Írja be a másik képernyőn látható számot: {numbers}",
+  "bp_app_x_fact": "Az Ön megjelenített neve",
   "bp_birth_confirm": "Év: {y}, hónap: {m}, nap: {d}. Ez így helyes?",
   "bp_birth_day": "Írja be, hányadikán született (1–31):",
   "bp_birth_forget": "Ellenőrizzük az életkorát, aztán elfelejtjük a dátumot.",
@@ -87,13 +94,6 @@
   "ch_text": "SMS küldése",
   "ch_voice": "Hangmenü hívása",
   "ch_working": "Egy pillanat, dolgozom rajta.",
-  "title": "LynkPOS nyomógombos telefonon",
-  "bp_app_asks": "A(z) {app} szeretné beléptetni.",
-  "bp_app_done": "Nézze meg a másik képernyőt. Ha nem nyílt meg, ott kezdje újra.",
-  "bp_app_gets": "Megkapja: {facts}",
-  "bp_app_line": "{n}. Belépés alkalmazásba ({count})",
-  "bp_app_no": "{n}. Nem, ez nem én vagyok",
-  "bp_app_number": "Írja be a másik képernyőn látható számot: {numbers}",
-  "bp_app_x_fact": "Az Ön megjelenített neve"
+  "title": "LynkPOS nyomógombos telefonon"
  }
 }

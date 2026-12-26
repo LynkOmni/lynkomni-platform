@@ -28,6 +28,7 @@ class Orders(unittest.TestCase):
         from services.platform import Platform
         self.p = Platform(); self.k = self.p.market; self.m, self.other = str(uuid.uuid4()), str(uuid.uuid4())
         self.p.business.create(self.m, "Shop", "shop", "XX", "USD", now=T0); self.p.business.create(self.other, "Other", "shop", "XX", "USD", now=T0)
+        from services.deliverers import verify_in_sandbox; verify_in_sandbox(self.p.deliverers, "rider", now=T0)
         self.k.set_shop(self.m, own={"rule": "fixed", "fee": 1500, "by": "own_rider"}, show_offers=True, pays_up_to=5000)
         self.rice = self.k.put(self.m, "Rice", "pantry", 30000, on_hand_milli=5000, now=T0); self.oil = self.k.put(self.m, "Oil", "pantry", 50000, now=T0)
         self.n = 0
@@ -43,6 +44,32 @@ class Orders(unittest.TestCase):
         self.k.provider_answer(v["payment"], True, now=T0 + 9); self.k.provider_answer(v["payment"], False, now=T0 + 10)      # a repeat changes nothing
         v = self.k.view("b1", v["order"]); self.assertEqual((v["step"], v["paid"]), ("placed", 60000)); self.assertRegex(v["code"], r"^LOORD-")
         self.assertEqual(self.k.listings[self.rice]["on_hand_milli"], 3000); self.assertEqual(len(self.of("MarketOrderPlaced")), 1)
+
+    def test_only_a_deliverer_who_passed_every_check_is_offered_whatever_the_caller_says(self):
+        d = self.p.deliverers; items = [{"listing": self.rice, "qty_milli": 1000}]; ask = lambda **k: self.k.quote(self.m, items, "delivery", choice="rider", offers=[{"id": "rider", "verified": False, "fee": 1000}], now=T0, **k)
+        self.assertEqual(ask()["choice"]["by"], "matched")                                     # the checks say yes, not the caller
+        self.assertEqual(self.k.quote(self.m, items, "delivery", choice="new", offers=[{"id": "new", "verified": True, "fee": 1}], now=T0)["why"], "no_delivery")
+        v = self.buy(37000, pay="cash", way="delivery", offers=OFFER, choice="rider", items=items)   # 300.00 + 70.00
+        o = v["order"]; self.k.shop_moves(self.m, o, "accepted", now=T0); self.k.shop_moves(self.m, o, "ready", now=T0); d.remove("rider", "v1", "verifier", "licence ended", now=T0)
+        with self.assertRaises(ValueError): self.k.shop_moves(self.m, o, "on_the_way", now=T0)  # a check that ended since the order holds it
+        self.assertEqual(ask()["why"], "no_delivery")
+
+    def test_the_distance_comes_from_the_two_places_and_only_the_one_carrying_sees_the_address(self):
+        buyer = "ann"; f = self.p.account.follow; f.a._lynkid = lambda person: "LOID-1"; f.a.emit = lambda *a, **k: None
+        self.k.set_shop(self.m, own={"rule": "distance", "base": 1000, "per_km": 500, "most_metres": 5000, "by": "own_rider"}, place=[1_950_000, 30_060_000])
+        home = f.save_address(buyer, "home", "", T0, {"pin": [1_968_000, 30_060_000], "look_for": "blue gate", "wishes": ["call"]}); street = f.save_address(buyer, "work", "12 Market Street", T0)
+        self.assertEqual(self.k.metres(buyer, self.m, home), 1990)                               # 0.018 degrees x 110,574 m (a degree north at the equator) = 1,990.3 m
+        items = [{"listing": self.rice, "qty_milli": 1000}]; go = lambda total, a, **k: self.buy(total, pay="cash", way="delivery", items=items, buyer=buyer, address=a, **k)
+        self.assertEqual(go(31500, home, metres=1), {"refused": "price_changed", "total": 32000, "currency": "USD"})      # 300.00 + 10.00 + 2 started km x 5.00: the page's own distance is not believed
+        self.assertEqual(go(30000, street)["refused"], "no_delivery")                           # no pin, so no distance to price by
+        with self.assertRaises(ValueError): self.buy(32000, pay="cash", way="delivery", items=items, buyer="eve", address=home)
+        o = go(32000, home)["order"]; self.assertNotIn("gate", json.dumps([e["payload"] for e in self.p.c.store.since(self.m, 0)]))
+        self.assertEqual((self.k.where(o, "deliverer"), self.k.where(o, "shop"), self.k.where(o, "buyer")["label"]), ({}, {}, "home"))
+        for x in ("accepted", "ready", "on_the_way"): self.k.shop_moves(self.m, o, x, now=T0)
+        f.save_address(buyer, "home", "", T0, {"pin": [0, 0], "note": "moved"}, change=home)      # the order on its way keeps its own copy
+        self.assertEqual(self.k.where(o, "deliverer"), {"look_for": "blue gate", "pin": [1_968_000, 30_060_000], "wishes": ["call"]}); self.assertEqual(self.k.where(o, "shop"), {})
+        self.k.hand_over(self.m, o, self.k.hand_code(buyer, o), now=T0 + 60); self.assertEqual(self.k.where(o, "deliverer"), {})
+        self.k.tick(T0 + 60 + 14 * 86_400 - 1); self.assertTrue(self.k.where(o, "buyer")); self.k.tick(T0 + 60 + 14 * 86_400); self.assertEqual(self.k.where(o, "buyer"), {})
 
     def steps(self, kind, rec): return [x["step"] for x in self.p.c.store.of(self.m, "TrackingStepReached") for x in [x["payload"]] if (x["kind"], x["record"]) == (kind, rec)]
 

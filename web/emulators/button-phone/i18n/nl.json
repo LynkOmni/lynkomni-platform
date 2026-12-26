@@ -8,6 +8,13 @@
  "texts": {
   "bp_agree": "{n}. Ik ga akkoord",
   "bp_alert": "Er wacht een veiligheidsmelding. Open Berichten om die te lezen.",
+  "bp_app_asks": "{app} vraagt u in te loggen.",
+  "bp_app_done": "Kijk op het andere scherm. Is het niet geopend, begin daar dan opnieuw.",
+  "bp_app_gets": "De app krijgt: {facts}",
+  "bp_app_line": "{n}. Inloggen bij app ({count})",
+  "bp_app_no": "{n}. Nee, dat ben ik niet",
+  "bp_app_number": "Typ het getal op dat scherm: {numbers}",
+  "bp_app_x_fact": "Uw weergavenaam",
   "bp_birth_confirm": "Dag {d}, maand {m}, jaar {y}. Klopt dat?",
   "bp_birth_day": "Typ de dag waarop u bent geboren (1 tot 31):",
   "bp_birth_forget": "We controleren uw leeftijd en vergeten daarna de datum.",
@@ -87,13 +94,6 @@
   "ch_text": "Een sms sturen",
   "ch_voice": "Het spraakmenu bellen",
   "ch_working": "Een moment, we zijn ermee bezig.",
-  "title": "LynkPOS op een toetsentelefoon",
-  "bp_app_asks": "{app} vraagt u in te loggen.",
-  "bp_app_done": "Kijk op het andere scherm. Is het niet geopend, begin daar dan opnieuw.",
-  "bp_app_gets": "De app krijgt: {facts}",
-  "bp_app_line": "{n}. Inloggen bij app ({count})",
-  "bp_app_no": "{n}. Nee, dat ben ik niet",
-  "bp_app_number": "Typ het getal op dat scherm: {numbers}",
-  "bp_app_x_fact": "Je weergavenaam"
+  "title": "LynkPOS op een toetsentelefoon"
  }
 }

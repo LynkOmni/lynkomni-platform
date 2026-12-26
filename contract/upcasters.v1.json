@@ -367,6 +367,20 @@
     "add a person's name, contact, ID number, bank details, health, family or union details, or any words a person wrote",
     "add a position, a place name, a plate or a registration"
    ]
+  },
+  {
+   "from_schema_version": 27,
+   "to_schema_version": 28,
+   "agreed": "2026-12-25 (master blueprint sections 64, 65, 89 and 125: LynkBooking's travel, stays and trips, LynkCCTV, more of LynkExchange and LynkChat)",
+   "rule": "Version 28 only adds events, thirteen emulator ids and three tracking kinds (home_repair, pre_order, card_request). A version 27 event reads as version 28 with schema_version raised and nothing else changed.",
+   "never": [
+    "rescale an amount",
+    "rewrite a stored event",
+    "change an identifier",
+    "change an event type",
+    "add a person's name, contact, ID number, bank details, health, family or union details, or any words a person wrote",
+    "add a position, a place name, a plate or a registration"
+   ]
   }
  ]
 }

@@ -1,0 +1,174 @@
+#!/usr/bin/env python3
+"""Writes ts/src/adformats.generated.ts from catalog/ad-formats.v1.json, and the shared cases contract/vectors/ad-formats.v1.json
+(core/ad_formats.py), contract/vectors/ad-reach.v1.json (core/ad_reach.py), contract/vectors/ad-campaign.v1.json (core/ad_campaign.py) and contract/vectors/ad-results.v1.json (core/ad_results.py).   python3 tools/ad_formats_vectors.py [--check]"""
+import copy, json, os, random, sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+from core import ad_campaign as K, ad_results as T, ad_learn as L, ad_inbox as I, ad_control as O, ad_manage as M, ad_formats as F, ad_reach as Q  # noqa: E402
+
+PL = [p for p in F.PLATFORM if p != "lynkomni"]
+
+
+def brief(r):
+    w = lambda n: "é" * n if r.random() < 0.2 else "Fresh bread every morning until six"[:n] if n < 35 else "x" * n  # noqa: E731
+    return {"files": [{"w": r.choice([500, 600, 1080, 1920, 2400]), "h": r.choice([314, 600, 750, 1080, 1920]), **({"ms": r.choice([900, 5000, 6000, 6001, 15000, 61000])} if r.random() < 0.4 else {}),
+                       **({"crop": {r.choice(list(F.R["ratios"])): [r.choice([0, 50, 100]), 30, r.choice([100, 200, 999])]}} if r.random() < 0.3 else {})} for _ in range(r.choice([0, 1, 1, 1, 2, 4, 11]))],
+            "words": {k: [w(r.choice([5, 25, 30, 31, 90, 91, 126])) for _ in range(r.choice([1, 1, 3, 6, 16]))] + ([" "] if r.random() < 0.1 else []) for k in r.sample(["text", "headline", "description", "subject", "choice", "name"], 3)}, "products": r.choice([[], ["p1"]])}
+
+
+def formats():
+    r, out = random.Random(11), {"misses": [], "status": [], "find": [], "spread": []}
+    ids = list(F.FORMAT)
+    for k in range(342):
+        f, b = ids[k % len(ids)], brief(r); out["misses"].append({"f": f, "b": b, "out": F.misses(f, b)})
+    for k in range(300):
+        live = r.sample(PL, r.randrange(12)); a = [ids[r.randrange(len(ids))], r.choice(F.R["tiers"]), live, r.sample(live, r.randrange(len(live) + 1)), r.choice([[], ["apps"], ["search", "photo"]])]
+        out["status"].append({"a": a, "out": F.status(*a)})
+    for g in F.R["goals"]:
+        for _ in range(8):
+            a = [g, r.sample(["words", "photo", "video", "products", "sound"], r.randrange(1, 6)), r.choice(F.R["tiers"]), ["meta", "google", "tiktok"], r.sample(["meta", "google", "tiktok"], r.randrange(4))]
+            out["find"].append({"a": a, "out": F.find(*a)})
+    for _ in range(1): b = brief(r); out["spread"].append({"b": b, "out": F.spread(b, "max", PL, PL)})
+    return out
+
+
+def reach(seed):
+    r = random.Random(seed); ks = r.sample(["meta", "google", "tiktok", "lynkomni", "x"], r.randrange(2, 6)); total = r.choice([1, 999, 100_000, 10_000_000_01])
+    w = {k: r.randrange(1, 9) for k in ks}; q, steps = Q.Reach(total, Q.split(total, w)), []
+    for n in range(60):
+        do, k = r.choice(["ask", "ask", "ask", "answer", "answer", "answer", "spent", "spent", "move", "move", "lose", "back", "rest", "resize", "resize"] + (["stop"] if n > 40 else [])), r.choice(ks); a, res = [], None
+        if do == "ask": res = q.ask()
+        elif do == "answer": a = [k, r.random() < 0.85, "" if r.random() < 0.5 else "words"]; res = q.answer(*a)
+        elif do == "spent": a = [k, min(q.p[k]["has"], q.p[k]["spent"] + r.randrange(max(1, q.p[k]["has"] // 6 + 1)))]; q.spent(*a)
+        elif do == "move": a = [{x: r.choice([0, 3, 10, 40]) for x in ks}]; res = q.move(*a)
+        elif do == "lose":
+            if r.random() < 0.7: continue
+            a = [k, "down"]; q.lose(*a)
+        elif do == "back": a = [k]; q.back(*a)
+        elif do == "rest": a = [r.random() < 0.5]; q.rest(*a)
+        elif do == "resize": a = [r.choice([q.total // 2, q.total * 2, q.total * 3 // 4 + 1])]; res = q.resize(*a)
+        else: q.stop()
+        steps.append({"do": do, "a": a, "res": res, "p": copy.deepcopy(q.p), "total": q.total})
+    return {"total": total, "weights": w, "steps": steps}
+
+
+def truths():
+    r, out = random.Random(5), []
+    for _ in range(20):
+        o = [{"id": f"o{r.randrange(40)}", "by": r.choice(["", "meta", "google", "other"]), "state": r.choice(["confirmed"] * 5 + ["returned", "cancelled"])} for _ in range(50)]
+        c = {"meta": r.randrange(60), "google": r.randrange(60)}; out.append({"o": o, "c": c, "out": Q.truth(o, c)})
+    return out
+
+
+def campaigns():
+    r, out, ids, own = random.Random(3), {"hours": [], "problems": [], "shares": [], "spot": []}, list(F.FORMAT), ["lynk_photo", "lynk_listing", "lynk_words", "lynk_screen"]
+    def hours(bad=0.2): return [[r.sample(range(7), r.randrange(0 if r.random() < bad else 1, 8)), r.choice([0, 480, 1320, 1439]), r.choice([0, 60, 480, 1020, 1440])] for _ in range(r.randrange(3))]  # noqa: E704
+    for _ in range(300): h, m = hours(0), r.randrange(K.WEEK); out["hours"].append([h, m, K.on_now(h, m)])
+    def who():  # noqa: E306
+        w = {"countries": r.choice([[], ["RW"], ["RW"], ["RW", "KE"]])}
+        if r.random() < 0.4: w["near"] = {"place": r.choice(["", "Huye"]), "km": r.choice([0, 1, 12, 81])}
+        if r.random() < 0.2: w["age"] = "18-24"
+        return w
+    group = lambda: {"formats": r.sample(ids, r.randrange(5)), "weight": r.choice([0, 1, 1, 3]), "hours": hours(), "who": who()}  # noqa: E731
+    for _ in range(120):
+        s = r.choice([99, 100, 120]); c = {"name": r.choice(["", "Bread"]), "goal": r.choice(["visits", "sales", "fame"]), "total": r.choice([0, 99, 100, 5000]), "start": s, "end": s + r.choice([-1, 0, 365, 366]), "groups": [group() for _ in range(r.choice([0, 1, 2, 11]))]}
+        out["problems"].append([c, 100, K.problems(c, 100)])
+    for _ in range(150):
+        g = [{**group(), "weight": r.randrange(1, 9), "formats": r.sample(ids, r.randrange(1, 6))} for _ in range(r.randrange(1, 5))]; t = r.choice([1, 99, 100, 250, 999, 100_001]); out["shares"].append([t, g, K.shares(t, g)])
+    for g in F.R["goals"]:
+        for _ in range(10):
+            a = [g, r.sample(["words", "photo", "video", "products"], r.randrange(1, 5)), r.choice(F.R["tiers"]), ["meta", "google", "tiktok"], r.sample(["meta", "google", "tiktok"], r.randrange(4)), r.choice([100, 500, 1500, 9000]), r.sample(own, r.randrange(5))]
+            out["spot"].append([a, K.spot(*a)])
+    return out
+
+
+def results():
+    r, out = random.Random(9), []
+    for _ in range(40):
+        camps = []
+        for c in range(r.randrange(1, 5)):
+            ks, days, now = r.sample(["meta", "meta.2", "google", "lynkomni", "x"], r.randrange(1, 5)), {}, {}
+            for d in range(100, 116):
+                if r.random() < 0.25: continue
+                for k in ks:
+                    if r.random() < 0.8: s, n = now.get(k, [0, 0]); now[k] = [s + r.randrange(900), n + r.randrange(8)]
+                days[d] = copy.deepcopy(now)
+            camps.append({"id": f"c{c}", "days": days})
+        a = r.randrange(98, 112); b = a + r.randrange(8); out.append({"camps": camps, "a": a, "b": b, **{by: T.table(camps, by, a, b) for by in ("platform", "campaign", "day")}, "total": T.total(camps, a, b)})
+    return out
+
+
+def learn():
+    r, out = random.Random(12), {"tests": [], "guess": []}
+    def run(ks, rate, a, b):
+        days, now = {}, {}
+        for d in range(a, b):
+            if r.random() < 0.1: continue
+            for k in ks:
+                if r.random() < 0.9: s, n = now.get(k, [0, 0]); c = r.randrange(50, 900); now[k] = [s + c, n + sum(r.random() < rate for _ in range(c // 50))]
+            days[d] = copy.deepcopy(now)
+        return days
+    for _ in range(60):
+        ks = r.sample(["meta", "meta.2", "google", "lynkomni"], r.randrange(1, 5)); q = r.choice([0.05, 0.2, 0.3]); a, b = run(ks, q, 100, 114), run(ks, q * r.choice([1, 1, 1.6, 2.2]), 100, 114)
+        p = L.pairs(a, b, 100, 113); out["tests"].append([a, b, 100, 113, p, L.verdict(p, True), L.verdict(p, False)])
+    for _ in range(60):
+        runs = [{"id": f"c{n}", "days": run(r.sample(["meta", "meta.2", "google", "tiktok"], r.randrange(1, 4)), r.choice([0.05, 0.3]), r.randrange(30, 90), 100)} for n in range(r.randrange(1, 3))]
+        k = L.base(runs, 100); m = {x: r.choice([0, 100, 5000, 30_000, 2_000_000]) for x in r.sample(["meta", "meta.2", "google", "x"], r.randrange(1, 5))}; g = {x: r.randrange(200) for x in m}
+        out["guess"].append([runs, 100, k, m, 7, L.guess(k, m, 7), g, L.check(k, m, g)])
+    return out
+
+
+def talks():
+    r, out = random.Random(4), []
+    for _ in range(40):
+        rows = [{"id": f"c{n}", "at": r.randrange(6), "why": r.choice([[], [], ["link"]]), **{k: r.random() < 0.3 for k in ("looked", "answered", "done", "hidden")}} for n in range(r.randrange(9))]
+        out.append([rows, [m["id"] for m in I.ordered(rows)]])
+    return out
+
+
+def control():
+    r, out = random.Random(8), {"may": [], "needs": [], "rules": [], "lowered": []}
+    for role in (*O.C["roles"], "x"):
+        for act in ("pause", "stop", "draft", "start", "budget", "resume", "undo", "rule", "settings"): out["may"].append([role, act, O.may(role, act)])
+        for more in (-5, 0, 100, 101): out["needs"] += [[role, more, line, O.needs(role, more, line)] for line in (None, 0, 100)]
+    for _ in range(200):
+        days, now = {}, {}
+        for d in range(100, 112):
+            if r.random() < 0.8:
+                for k in ("meta", "x"): s, n = now.get(k, [0, 0]); now[k] = [s + r.randrange(500), n + (r.random() < 0.3)]
+                days[d] = copy.deepcopy(now)
+        rule = {"if": r.choice(O.C["if"]), "over": r.choice([1, 300, 700, 1500]), "days": r.randrange(1, 9), "then": "tell"}; t = r.randrange(100, 114); out["rules"].append([rule, days, 100, t, O.hits(rule, days, 100, t)])
+        a = [r.randrange(100, 9999), r.randrange(100, 9999), 100]; out["lowered"].append([a, O.lowered(*a)])
+    return out
+
+
+def manage():
+    r, out = random.Random(21), {"state": [], "dear": [], "cells": [], "rows": []}
+    for _ in range(200):
+        t = r.choice([500, 5000]); c = {"start": r.choice([98, 100, 101]), "end": r.choice([99, 100, 120]), "total": t, "spent": r.choice([0, 100, 500]), "stopping": r.random() < 0.1, "why": r.choice([[], [], ["busy"]]), "rows": [{"state": r.choice(["confirmed", "confirmed", "sent", "failed", "stopped"]), "hours": r.choice([[], [[[0, 1], 480, 1020]]])} for _ in range(r.randrange(1, 4))]}
+        m = r.randrange(K.WEEK); out["state"].append([c, 100, m, M.state(c, 100, m)])
+    for a in ([0, 0, 100], [100, 0, 100], [101, 0, 100], [500, 5, 100], [501, 5, 100], [9, 0, None]): out["dear"].append([a, M.too_dear(*a)])
+    for x in ("a,b", 'a,"b, c",d', '"say ""hi""";x,y', "a\tb,c\t", "", "a;;b"): out["cells"].append([x, M.cells(x)])
+    known = {"tiktok": "tiktok", "facebook": "meta", "instagram": "meta", "lynkomni": "lynkomni"}
+    for t in ("Name,Words,Platforms,Budget,First,Last\nBread,Fresh bread,Facebook/TikTok,50,2026-12-26,2026-12-31\n\nMilk,,Mars + TikTok,1.5,2026-12-01,2026-12-31",
+              "Bread\tFresh, warm\tfacebook, INSTAGRAM\t1,200.50\t2026-12-26\t2026-12-26\r\n\tx\t\tabc\t2026-13-01\t2027-01-01\r\n", "A,B,TikTok,2,2026-12-30,2026-12-29\nA,B,TikTok,0.99,2026-12-30,2028-12-29\nonly", ""): out["rows"].append([t, known, 20_812, M.rows(t, known, 20_812)])
+    return out
+
+
+def files():
+    d = lambda x: json.dumps(x, ensure_ascii=False, separators=(",", ":")) + "\n"  # noqa: E731
+    keep = {k: v for k, v in F.R.items() if k not in ("agreed", "rule", "offline", "alone", "never")}
+    keep["plans"] = {k: v for k, v in keep["plans"].items() if k != "note"}; keep["reach"] = {k: v for k, v in keep["reach"].items() if k != "rule"}; keep["campaign"] = {k: v for k, v in keep["campaign"].items() if k != "rule"}; keep["learn"] = {k: v for k, v in keep["learn"].items() if k != "rule"}; keep["inbox"], keep["lists"] = ({k: v for k, v in keep[x].items() if k != "rule"} for x in ("inbox", "lists")); keep["control"] = {k: v for k, v in keep["control"].items() if k != "rule"}
+    return {"ts/src/adformats.generated.ts": "/** Made by tools/ad_formats_vectors.py from catalog/ad-formats.v1.json; never edit by hand. */\nexport const AD_FORMATS = " + d(keep)[:-1] + " as const;\n",
+            "contract/vectors/ad-formats.v1.json": d(formats()), "contract/vectors/ad-campaign.v1.json": d(campaigns()), "contract/vectors/ad-results.v1.json": d(results()), "contract/vectors/ad-learn.v1.json": d(learn()), "contract/vectors/ad-inbox.v1.json": d(talks()), "contract/vectors/ad-control.v1.json": d(control()), "contract/vectors/ad-manage.v1.json": d(manage()), "contract/vectors/ad-reach.v1.json": d({"runs": [reach(s) for s in range(14)], "truth": truths(), "abroad": [[c, x, Q.abroad(c, x)] for c in (1, 999, 1_000_000_01) for x in ([1, 1], [1451, 100], [92, 100], [7, 3])]})}
+
+
+if __name__ == "__main__":
+    bad = []
+    for p, t in files().items():
+        q = os.path.join(ROOT, p)
+        if "--check" in sys.argv:
+            if not os.path.exists(q) or open(q, encoding="utf-8").read() != t: bad.append(p)
+        else: open(q, "w", encoding="utf-8").write(t)
+    if bad: print("out of date, run python3 tools/ad_formats_vectors.py:", *bad); sys.exit(1)

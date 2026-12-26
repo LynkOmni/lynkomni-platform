@@ -76,6 +76,7 @@ def register(flow, platform):
             x = k.waiting[i]; x["told"] = True
             note("pre_order_arrived", x["person"], f"preorder:{i}", now, record=i, business=m, lang=x["lang"])
             f.emit(m, "PreOrderArrived", {"pre_order": i, "product_id": x["product"]}, "pre-order-arrived", now)
+            k._moved(m, i, "arrived", now)
         return {"arrived": len(done), "why": "goods came in: the longest waiting orders are served first, and each is told once when all of it is here"} if done else None
 
     def renewal(f, m, p, now):

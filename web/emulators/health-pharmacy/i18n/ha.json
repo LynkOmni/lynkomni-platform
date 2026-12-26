@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "8aba6b113a0c4d8d8f192ce2f74c04efb9dcaf3ad7eb4a0722a343c99a305b53",
+ "source_sha256": "fe08011ed3b92a53c87a8cea80fb93ab4058a79fccd71eae8409b32dbbb25cda",
  "texts": {
   "ma_again": "Sake rubuta magani",
   "ma_answer": "Amsarka",
@@ -119,6 +119,16 @@
   "rx_wrong_pack": "Wannan wani fakiti ne. Kada ka yi amfani da shi.",
   "rx_yes_door": "Ya yarda a kai masa",
   "rx_your_question": "Tambayarka",
-  "title": "Kantin magani"
+  "title": "Kantin magani",
+  "rx_from_supplier": "Mai kawo kaya yana kiran wannan rukuni ya dawo.",
+  "rx_n_sent": "An aika: {n}",
+  "rx_s_ordered": "An aika",
+  "rx_s_promised": "An yi alkawari don {day}",
+  "rx_s_refused": "An ƙi",
+  "rx_s_short": "Kaɗan ne suka iso",
+  "rx_s_waits": "Ana jiran intanet",
+  "rx_supplier": "Mai kawo kaya na misali",
+  "rx_unpack": "Ƙirga kayan da suka iso",
+  "rx_unpack_how": "Ƙirga kowane rukuni. Ana gaya wa mai kawo kaya abin da ya rage ko ya karye."
  }
 }

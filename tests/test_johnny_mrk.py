@@ -79,6 +79,7 @@ class Mrk(unittest.TestCase):
 
     def test_mrk_06_a_matched_rider_and_who_pays_what(self):
         """The fee is 7.55: the shop pays 2.00 of it, the buyer 5.55, and LynkOmni's 10% (75.5 -> 76) is part of the fee, never on top."""
+        from services.deliverers import verify_in_sandbox; verify_in_sandbox(self.p.deliverers, "fast", now=T0)
         m = self.shop(own=("fixed", 900), pays_up_to=200); a = self.item(m, "Desk Lamp", 3000, 5000, "electronics"); offers = [{"id": "fast", "verified": True, "fee": 755, "minutes": 20}, {"id": "cheap", "verified": False, "fee": 1}]
         o = self.done("ana", m, [(a, 1000)], 3555, "delivery", "cash", choice="fast", offers=offers); e = self.of(m, "MarketOrderReceived")[0]
         self.assertEqual((e["cash"], e["cash_owed_to_shop"], e["delivery_share"]), (3555, True, 76)); self.assertEqual(self.buy("ana", m, [(a, 1000)], 3001, "delivery", choice="cheap", offers=offers)["refused"], "no_delivery")          # not verified: never offered

@@ -1,0 +1,27 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "zu",
+ "native": "isiZulu",
+ "source_sha256": "23c13124cebbd9cd2dba61508564eb36ab662dfa0c9b719e506ee505fdcea090",
+ "texts": {
+  "ob_call": "Biza futhi",
+  "ob_cancel": "Khansela i-oda",
+  "ob_collected": "Kulandiwe",
+  "ob_look": "Inombolo yakho isesiliphini sakho",
+  "ob_mark_ready": "Isilungile",
+  "ob_missed": "Sicela ubuze ekhawunteni",
+  "ob_new": "I-oda entsha",
+  "ob_not_ready": "Alikalungi",
+  "ob_page": "{n} kwezingu-{total}",
+  "ob_prep_none": "Awekho ama-oda alindile",
+  "ob_preparing": "Iyalungiswa",
+  "ob_ready": "Kulungele ukulandwa",
+  "ob_ready_none": "Akukho okulungile okwamanje",
+  "ob_say": "I-oda {n} selilungile. Sicela ulithathe.",
+  "ob_stale": "Lesi sikrini asibuyekeziwe. Sicela ubuze ekhawunteni.",
+  "ob_undo": "Hlehlisa",
+  "ob_wait": "Cishe imizuzu engu-{n}"
+ }
+}

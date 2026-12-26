@@ -1,0 +1,333 @@
+"""One campaign on every platform, in the cloud (LynkAds; build section 12), on core/ad_formats.py and core/ad_reach.py and the platforms of
+services/ad_platforms.py. It works for a business that uses nothing else of LynkOmni: orders come from LynkCart and LynkPOS when those are
+joined, and otherwise from the business's own shop through order(). The log holds codes and whole numbers, never an advert's words."""
+import time
+
+from contract.tools.validate_contract import uuid7
+from core import ad_campaign as K, ad_formats as F, ad_learn as L, ad_manage as M, ad_reach as Q, ad_results as T
+from core.regions import enabled
+from services.ad_platforms import AdPlatformDown, LynkOmniPlaces, SandboxAdPlatform
+from services.ad_control import AdControl
+from services.ad_inbox import AdInbox
+from services.ad_lists import AdLists
+from services.control import COMPANY
+
+
+class AdOutside:
+    def __init__(self, platform, platforms=None):
+        self.p = platform
+        self.world = platforms or {k: SandboxAdPlatform(k) for k in F.PLATFORM if k != "lynkomni"}
+        self.orgs, self.camps, self.orders, self.leads, self.waits, self.tests = {}, {}, {}, {}, {}, {}; self.inbox, self.lists, self.control = AdInbox(self), AdLists(self), AdControl(self)
+
+    def _log(self, what, /, **more): self.p.c.store.append(COMPANY, "server", what, more)
+    def _org(self, who):
+        o = self.p.ad_sales.desk.teams.get(who)
+        if not o or o == "staff": raise PermissionError("not_yours")
+        return self.control.acting(who) or o
+    def _row(self, org): return self.orgs.setdefault(org, {"plan": "free", "country": "RW", "accounts": {}, "limit": None, "shop": org, "clients": {}, "frozen": False})
+
+    def business(self, org, plan="free", country="RW", limit=None, shop=None):
+        """The business's plan, country and its own ceiling for all campaigns together (US cents; only its owner raises it).
+        shop: its merchant account in LynkOmni, whose stock, queue, books and orders the links read; a business without one uses LynkAds alone."""
+        self._row(org).update(plan=plan, country=country, limit=limit, shop=shop or org)
+
+    def live(self, country):
+        """The platforms open in this country now."""
+        return [k for k in self.world if k != "lynkomni" and enabled(country, "ads_outside")]
+
+    # ---- connecting
+    def connect(self, who, k, account_ref):
+        o = self._row(self._org(who))
+        if k not in self.live(o["country"]): return "coming"
+        if k not in o["accounts"] and not F.may_join(o["plan"], o["accounts"]): return "plan"
+        try: r = self.world[k].join(who, account_ref)
+        except AdPlatformDown: return "down"
+        if not r["ok"]: return "refused"
+        o["accounts"][k] = {"ref": account_ref, "currency": r["currency"], "rate": r["per_cent"], "until": r.get("until")}
+        self._log("adplatform.connected", platform=k); return ""
+
+    def leave(self, who, k):
+        """Off again: its campaigns are asked to stop first, and it goes when each has said so."""
+        org = self._org(who); used = [c for c in self.camps.values() if c["org"] == org and any(K.platform_of(q) == k and x["state"] not in ("stopped", "failed") for q, x in c["reach"].p.items())]
+        if used: return "running"
+        if not self.lists.empty(org, k): return "running"                                # nobody stays on a list at a platform that is left
+        self._row(org)["accounts"].pop(k, None); self._log("adplatform.left", platform=k); return ""
+
+    # ---- before sending: what fits where
+    def plan(self, who, brief, refused=()):
+        """{format: what the brief misses} for every format open to this business, and what is not open yet and why."""
+        o = self._row(self._org(who)); live, mine = self.live(o["country"]), list(o["accounts"])
+        return {"ready": F.spread(brief, o["plan"], live, mine, refused), "closed": {f: s for f in F.FORMAT if (s := F.status(f, o["plan"], live, mine, refused)) != "open"}}
+
+    def bring_in(self, who, text, today=None):
+        """Rows pasted from a spreadsheet, as a check report: nothing starts here; each good row can then be started with campaign()."""
+        o = self._row(self._org(who)); known = {}
+        for k in ("lynkomni", *o["accounts"]):
+            for n in (k, *F.PLATFORM[k]["name"].split(",")): known[n.strip().lower()] = k
+        return M.rows(text, known, int(time.time()) // 86400 if today is None else today)
+
+    def state(self, who, i, now=None):
+        """The one true reason why this campaign shows or does not; its hours are read in the clock of now (minutes since 1970 of the shop's own place)."""
+        c = self._mine(who, i); now = int(time.time()) // 60 if now is None else now; day = now // 1440; r = c["reach"]; days = c["of"][next(iter(c["of"]))]["days"] or [day, day]
+        return M.state({"start": days[0], "end": days[1], "total": r.total, "spent": sum(x["spent"] for x in r.p.values()), "stopping": r.stopping, "why": c["why"], "rows": [{"state": x["state"], "hours": c["of"][k]["hours"]} for k, x in r.p.items()]}, day, (now + 3 * 1440) % K.WEEK)
+
+    # ---- a campaign
+    def start(self, who, name, brief, formats, total, weights=None, link="", refused=(), inside=None, groups=None, days=None):
+        """Send one campaign. Returns (its id, {format: what it misses}); a format that misses something is left out and named.
+        inside: what LynkOmni's own places need (services/ad_platforms.py LynkOmniPlaces); without it the campaign is outside only."""
+        org = self._org(who); o = self._row(org); ready = self.plan(who, brief, refused)["ready"]
+        left = {f: ready.get(f, [["format", "closed", 0]]) for f in formats if ready.get(f, 1)}
+        if inside:
+            self.world.setdefault("lynkomni", LynkOmniPlaces(self.p.ad_sales)); inside = {"name": name, **inside}
+        good = [f for f in formats if f not in left and (F.FORMAT[f]["platform"] != "lynkomni" or (inside and f in LynkOmniPlaces.STREAM))]
+        if not good: return None, left
+        if o["frozen"]: raise PermissionError("frozen")
+        if total <= 0: raise ValueError("budget")
+        if o["limit"] is not None and sum(self._most(c) for c in self.camps.values() if c["org"] == org) + total > o["limit"]: raise ValueError("ceiling")
+        n = F.limit(o["plan"], "running")
+        if 0 <= n <= sum(c["org"] == org and not c["over"] for c in self.camps.values()): raise ValueError("plan")
+        by, of = {}, {}
+        for n, g in enumerate(groups or [{"formats": good, "hours": [], "who": {}}]):
+            for f in g["formats"]:
+                if f in good: by.setdefault(q := K.key(F.FORMAT[f]["platform"], n), []).append(f); of[q] = {"hours": g["hours"], "who": g["who"], "days": days}
+        if groups: first = K.shares(total, [{**g, "formats": [f for f in g["formats"] if f in good]} for g in groups]); by = {k: by[k] for k in first}
+        else: first = Q.split(total, {k: (weights or {}).get(k, 1) for k in by})
+        i = uuid7()
+        self.camps[i] = {"org": org, "name": name, "brief": brief, "by": by, "link": link, "of": of, "reach": Q.Reach(total, first), "refs": {}, "keys": {}, "n": 0, "seen": {}, "over": False, "diff": {}, "stop_at": None, "inside": inside, "who": self.control.hand(who), "why": [], "anyway": [], "watch": {}, "days": {}, "by_day": {}, "notes": []}
+        self._log("adreach.started", campaign=i, platforms=sorted(by), total=total)
+        self.turn(i); return i, left
+
+    def campaign(self, who, c, brief, link="", refused=(), inside=None, today=None):
+        """A whole campaign: one goal, one budget, its days and its groups (core/ad_campaign.py). Returns (its id, what is wrong, {format: what
+        it misses}); nothing starts while anything is wrong."""
+        bad = K.problems(c, int(time.time()) // 86400 if today is None else today)
+        bad += self.lists.wrong(who, c)
+        if bad: return None, bad, {}
+        inside = inside and {"category": "other", "countries": c["groups"][0]["who"]["countries"], **inside, "start": c["start"], "end": c["end"]}
+        i, left = self.start(who, c["name"], brief, list(dict.fromkeys(f for g in c["groups"] for f in g["formats"])), c["total"], link=link, refused=refused, inside=inside, groups=c["groups"], days=[c["start"], c["end"]])
+        if i:
+            x = self.camps[i]; known = L.base(self._runs(x["org"]), today_ := int(time.time()) // 86400 if today is None else today)
+            x.update(goal=c["goal"], end=c["end"], known=known, guess=L.guess(known, {k: r["has"] or r["asked"] or 0 for k, r in x["reach"].p.items()}, c["end"] - today_ + 1))
+        return i, [], left
+
+    def _runs(self, org): return [{"id": i, "days": c["by_day"]} for i, c in self.camps.items() if c["org"] == org]
+    def guess(self, who, money, days, today=None):
+        """What this money could bring, from this business's own last days only; None when they say too little."""
+        return L.guess(L.base(self._runs(self._org(who)), int(time.time()) // 86400 if today is None else today), money, days)
+    def guess_checked(self, i):
+        """The guess beside what came, for the money really spent."""
+        c = self.camps[i]; return L.check(c["known"], {k: x["spent"] for k, x in c["reach"].p.items()}, {k: v.get("results", 0) for k, v in c["seen"].items()}) if c.get("guess") else None
+
+    # ---- a test of two adverts
+    def test(self, who, c, a, b, days, today=None):
+        """Two adverts side by side with half the money each. a and b: {brief, link, inside, groups}; exactly one thing differs. days: how long the
+        test runs, fixed now. Returns (its id, what is wrong); nothing starts unless both can."""
+        org = self._org(who); o = self._row(org); today = int(time.time()) // 86400 if today is None else today
+        arms = [{"link": "", "inside": None, "groups": c["groups"], **x} for x in (a, b)]
+        said = [{"words": x["brief"]["words"].get("text"), "headline": x["brief"]["words"].get("headline"), "files": x["brief"]["files"], "link": x["link"], "places": [g["formats"] for g in x["groups"]], "hours": [g["hours"] for g in x["groups"]], "who": [g["who"] for g in x["groups"]]} for x in arms]
+        bad = [] if len(L.differs(*said)) == 1 else [[-1, "test", "one"]]
+        if not L.T["days"][0] <= days <= min(L.T["days"][1], c["end"] - c["start"] + 1): bad.append([-1, "test", "days"])
+        money = Q.split(c["total"], {0: 1, 1: 1}); bad += [x for x in K.problems({**c, "total": min(money.values())}, today)]
+        for x in arms:
+            ready = self.plan(who, x["brief"])["ready"]
+            if any(ready.get(f, 1) for g in x["groups"] for f in g["formats"]): bad.append([-1, "test", "fit"])
+        n = F.limit(o["plan"], "running")
+        if 0 <= n < 2 + sum(x["org"] == org and not x["over"] for x in self.camps.values()): bad.append([-1, "test", "plan"])
+        if bad: return None, bad
+        ids = []
+        try:
+            for k, x in enumerate(arms): ids.append(self.campaign(who, {**c, "name": f"{c['name']} {'AB'[k]}", "total": money[k], "groups": x["groups"]}, x["brief"], x["link"], inside=x["inside"], today=today)[0])
+        except ValueError:
+            for i in ids: self.stop(who, i)                                            # never half a test
+            raise
+        t = uuid7(); self.tests[t] = {"org": org, "arms": ids, "first": c["start"], "last": c["start"] + days - 1, "part": L.differs(*said)[0], "chosen": ""}
+        for i in ids: self.camps[i]["test"] = t
+        self._log("adtest.started", test=t, part=self.tests[t]["part"], days=days); return t, []
+
+    def test_says(self, t, today=None):
+        """{verdict, rows by platform, sums}: running until its last day is over, whatever the figures look like before."""
+        x = self.tests[t]; today = int(time.time()) // 86400 if today is None else today; a, b = (self.camps[i]["by_day"] for i in x["arms"])
+        rows = L.pairs(a, b, x["first"], min(x["last"], today)); over = today > x["last"] or all(self.camps[i]["over"] for i in x["arms"])
+        return {"verdict": L.verdict(rows, over), "rows": rows, "sum": [sum(r[n] for r in rows.values()) for n in range(4)]}
+
+    def choose(self, who, t, side, today=None):
+        """The person keeps one advert and the other stops everywhere; its unused money is not spent. Nothing chooses by itself."""
+        x = self.tests.get(t)
+        if not x or x["org"] != self._org(who): raise PermissionError("not_yours")
+        if self.test_says(t, today)["verdict"] == "running": return "early"
+        if x["chosen"]: return "done"
+        x["chosen"] = "ab"[side]; self._log("adtest.chosen", test=t, side=x["chosen"]); self.stop(who, x["arms"][1 - side]); return ""
+
+    def spot(self, who, words, total, days, lang="en", goal="visits", files=(), country="RW", category="other", media=None, link="", today=None):
+        """LynkAds Spot: one advert from one screen. LynkAds picks the places that suit it, LynkOmni's own first; everything can be changed later."""
+        o = self._row(self._org(who)); today = int(time.time()) // 86400 if today is None else today
+        have = ["words"] + (["photo"] if any(not f.get("ms") for f in files) else []) + (["video"] if any(f.get("ms") for f in files) else [])
+        own = [f for f in LynkOmniPlaces.STREAM if enabled(country, "ads")]
+        brief = {"files": list(files), "words": {"text": [words], "headline": [words[:30]], "description": [words[:90]]}, "products": []}
+        ready = [f for f, miss in self.plan(who, brief)["ready"].items() if not miss]
+        chosen = [f for f in K.spot(goal, have, o["plan"], self.live(o["country"]), list(o["accounts"]), total, [f for f in own if f in ready]) if f in ready]
+        return self.campaign(who, {"name": words[:40], "goal": goal, "total": total, "start": today, "end": today + days - 1, "groups": [{"formats": chosen, "weight": 1, "hours": [], "who": {"countries": [country]}}]},
+                             brief, link, inside={"category": category, "words": {lang: words}, "media": media}, today=today)
+
+    def _most(self, c): return sum(c["reach"].held(k) for k in c["reach"].p) if c["over"] else c["reach"].total
+
+    def _adverts(self, i, k):
+        c = self.camps[i]
+        g = c["of"][k]; when = {"hours": g["hours"], "who": {**g["who"], "lists": [{"ref": (l := self.lists.lists[n])["ref"], "kind": l["kind"]} for n in g["who"]["lists"]]} if g["who"].get("lists") else g["who"], "days": g["days"]}
+        if K.platform_of(k) == "lynkomni": return [{"format": f, "extra": {**c["inside"], **({"countries": g["who"]["countries"]} if g["who"].get("countries") else {}), "hours": g["hours"]}} for f in c["by"][k]]
+        return [{"format": f, "words": {p: c["brief"]["words"].get(p, []) for p in F.FORMAT[f]["words"]}, "files": [a.get("id") for a in c["brief"]["files"]], "link": f"{c['link']}?ad={i}.{k}" if c["link"] else "", **when} for f in c["by"][k]]
+
+    def _rate(self, c, k): return [1, 1] if (p := K.platform_of(k)) == "lynkomni" else self._row(c["org"])["accounts"][p]["rate"]
+    def _units(self, c, k, cents): return Q.abroad(cents, self._rate(c, k))
+    def _cents(self, c, k, units):
+        a, b = self._rate(c, k)
+        return -(-units * b // a)                                                    # rounded up: what was spent is never made to look smaller
+
+    def turn(self, i):
+        """Ask what must be asked, again with the same key where an answer never came, and take in the answers."""
+        c = self.camps[i]; r = c["reach"]
+        for k, cents in r.ask(): c["n"] += 1; c["keys"][k] = (f"{i}:{c['n']}", cents)
+        for k in list(c["keys"]):
+            key, cents = c["keys"][k]; p = K.platform_of(k); there = self.world[p]
+            try:
+                if k in c["refs"]: a = there.set_limit(c["refs"][k], key, self._units(c, k, cents))
+                else: a = there.put(c["who"] if p == "lynkomni" else self._row(c["org"])["accounts"][p]["ref"], key, self._adverts(i, k), self._units(c, k, cents))
+            except AdPlatformDown: continue
+            del c["keys"][k]
+            if a.get("ref"): c["refs"][k] = a["ref"]
+            r.answer(k, "refused" not in a, a.get("refused", ""))
+            self._log("adreach.answered", campaign=i, platform=k, ok="refused" not in a, why=a.get("refused", ""))
+        if r.stopping and not c["keys"] and all(x["state"] in ("stopped", "failed") for x in r.p.values()):
+            c["over"] = True
+            for k, ref in c["refs"].items():
+                if K.platform_of(k) == "lynkomni": self.world["lynkomni"].close(ref)
+
+    def look(self, i):
+        """Read every platform; a closed account leaves, a difference from what was agreed is kept for a person to see."""
+        c = self.camps[i]; r = c["reach"]; c["diff"] = {}
+        for k, ref in c["refs"].items():
+            try: a = self.world[K.platform_of(k)].look(ref)
+            except AdPlatformDown: c["seen"].setdefault(k, {})["late"] = True; continue
+            was = c["seen"].get(k, {})
+            if a["results"] < was.get("results", 0) or a["claimed"] < was.get("claimed", 0): c["notes"].append({"what": "corrected", "platform": k, "from": [was["results"], was["claimed"]], "to": [a["results"], a["claimed"]]})
+            c["seen"][k] = {**a, "late": False}; r.spent(k, self._cents(c, k, a["spent"]))
+            if a["state"] in ("blocked", "refused") and r.p[k]["state"] not in ("failed", "stopped"): c["keys"].pop(k, None); r.lose(k, a["why"]); self._log("adreach.lost", campaign=i, platform=k, why=a["why"])
+            elif r.p[k]["asked"] is None and a["limit"] != self._units(c, k, r.p[k]["has"]) and a["state"] != "blocked": c["diff"][k] = {"agreed": self._units(c, k, r.p[k]["has"]), "there": a["limit"]}
+
+        self.inbox.gather(i)
+
+    def rest(self, i, why, on=True):
+        """Rest for a reason (sold out, too busy, a wrong price), and wake once no reason is left; the owner sees each one."""
+        c = self.camps[i]
+        if c["over"] or c["reach"].stopping or (why in c["why"]) == on or (on and why in c["anyway"]): return False
+        c["why"] = c["why"] + [why] if on else [w for w in c["why"] if w != why]
+        c["reach"].rest(bool(c["why"])); self._log("adreach.resting" if on else "adreach.awake", campaign=i, why=why); self.turn(i); return True
+
+    def run_anyway(self, who, i, why):
+        """The person's undo: this reason no longer rests this campaign. A freeze for safety is lifted only by thaw()."""
+        c = self._mine(who, i)
+        if why == "security": return "security"
+        if why not in c["why"]: return "nothing"
+        c["anyway"].append(why); self.rest(i, why, False); return ""
+
+    def pause(self, who, ids, on=True):
+        """The person's own pause, for one campaign or many at once; every other reason to rest stays as it is. Returns those that changed."""
+        ids = [ids] if isinstance(ids, str) else list(ids)
+        for i in ids: self._mine(who, i)                                               # all of them are theirs before any of them changes
+        return [i for i in ids if self.rest(i, "paused", on)]
+
+    def watch(self, who, i, **what):
+        """What this campaign follows in the business: listing (LynkMarket and LynkStock), price (the one its words name), page (checked by its
+        address), queue {place, section, most} in minutes, rights (the last day its photo, song or creator may be used), loss (cents without an order)."""
+        c = self._mine(who, i)
+        if set(what) - {"listing", "price", "page", "queue", "rights", "loss"}: raise ValueError("watch")
+        c["watch"].update(what)
+
+    def freeze(self, org, why="security"):
+        """A strange sign-in with a new card and a big budget: everything of this business rests until its owner has proved who they are."""
+        self._row(org)["frozen"] = True; self._log("adreach.frozen", why=why)
+        return [i for i, c in self.camps.items() if c["org"] == org and self.rest(i, why)]
+
+    def thaw(self, who, step_up, now=None):
+        """step_up: the pass of the step-up card (unlock everything), checked by identity for this very person; without it nothing is lifted."""
+        org = self._org(who)
+        if not self.p.account.ways.step_up_valid(step_up, "unlock_everything", now=now, person=who): return "step_up"
+        self._row(org)["frozen"] = False
+        for i, c in self.camps.items():
+            if c["org"] == org: self.rest(i, "security", False)
+        return ""
+
+    def lead(self, org, lead_id, code, name=None, phone=None, email=None, agreed=False, talk=None):
+        """talk: (campaign, platform key, message id) where the person wrote inside the platform, so an answer can go there. A contact form of a platform. It is kept only with the person's own yes, in LynkCRM and its vault; the log holds its number and the advert."""
+        if not agreed or lead_id in self.leads: return False
+        self.leads[lead_id] = {"org": org, "code": code, "name": name, "phone": phone, "email": email, "record": None, "talk": talk}
+        self.p.flow.on_event(self._row(org)["shop"], {"id": f"lead:{lead_id}", "type": "AdLeadReceived", "payload": {"lead": lead_id}}); return True
+
+    def from_advert(self, org, order_id, code):
+        """The page hands over the advert's code with the order; it counts only when LynkOmni's own books say the order is paid."""
+        self.waits[order_id] = (org, code)
+
+    def day(self, i, day=None):
+        """Once a day: look, move a little from the dearest to the cheapest result, and ask."""
+        self.look(i); c = self.camps[i]
+        x = [sum(r["spent"] for r in c["reach"].p.values()), sum(v.get("results", 0) for v in c["seen"].values())]
+        if not c["days"] or list(c["days"].values())[-1] != x or day is not None: c["days"][len(c["days"]) if day is None else day] = x
+        c["by_day"][int(time.time()) // 86400 if day is None else day] = {k: [x["spent"], c["seen"].get(k, {}).get("results", 0)] for k, x in c["reach"].p.items() if k in c["refs"]}
+        m = None if c.get("test") and not self.tests[c["test"]]["chosen"] and not c["over"] else c["reach"].move({k: v.get("results", 0) for k, v in c["seen"].items() if not v.get("late")})
+        if m: self._log("adreach.moved", campaign=i, source=m[0], to=m[1], cents=m[2])
+        self.turn(i); return m
+
+    def put_right(self, who, i, k):
+        """The one button for a difference: the limit LynkAds agreed is asked for again."""
+        c = self._mine(who, i); 
+        if k not in c["diff"]: return "nothing"
+        c["n"] += 1; c["reach"].p[k]["asked"] = c["reach"].p[k]["has"]; c["keys"][k] = (f"{i}:{c['n']}", c["reach"].p[k]["has"]); self.turn(i); return ""
+
+    def _mine(self, who, i):
+        c = self.camps.get(i)
+        if not c or c["org"] != self._org(who): raise PermissionError("not_yours")
+        return c
+
+    def stop(self, who, i, now=None):
+        """Everywhere at once. Returns the platforms that have not said yes yet, by name: those are never shown as stopped."""
+        c = self._mine(who, i)
+        if c["stop_at"] is None: c["stop_at"] = int(time.time() if now is None else now); c["reach"].stop(); self._log("adreach.stopping", campaign=i)
+        for _ in range(2): self.turn(i)                                              # a raise that was still open is answered first, then taken to nothing
+        return self.not_stopped(i)
+
+    def not_stopped(self, i): return [k for k, x in self.camps[i]["reach"].p.items() if x["state"] not in ("stopped",) and not (x["state"] == "failed" and k not in self.camps[i]["refs"])]
+
+    def crisis(self, who, word="", product=""):
+        """One word or product out of every campaign everywhere: {campaign: platforms that have not answered yet}."""
+        org, out = self._org(who), {}
+        for i, c in self.camps.items():
+            text = " ".join(x for t in c["brief"]["words"].values() for x in t).casefold()
+            if c["org"] == org and not c["over"] and ((word and word.casefold() in text) or (product and product in c["brief"]["products"])): out[i] = self.stop(who, i)
+        return out
+
+    # ---- orders and one honest count
+    def order(self, org, order_id, code, state="confirmed"):
+        """A confirmed sale, or its return. code: the ad code of the link the order began from ("" for none). The same order counts once."""
+        self.orders.setdefault(org, {})[order_id] = {"id": order_id, "code": code, "state": state}
+
+    def truth(self, who, i):
+        self._mine(who, i); return self.truth_of(i)
+
+    def truth_of(self, i):
+        c = self.camps[i]; org = c["org"]
+        rows = [{"id": o["id"], "by": o["code"].split(".", 1)[1] if o["code"].startswith(i + ".") else "", "state": o["state"]} for o in self.orders.get(org, {}).values()]
+        return Q.truth(rows, {k: v.get("claimed", 0) for k, v in c["seen"].items()})
+
+    def results(self, who, a, b):
+        """Every campaign of this business from day a to day b, by platform, campaign and day, beside the same length of time before it, and what
+        LynkOmni's own books say about orders beside what each platform says."""
+        org = self._org(who); mine = {i: c for i, c in self.camps.items() if c["org"] == org}; runs = [{"id": i, "days": c["by_day"]} for i, c in mine.items()]
+        truth = {}
+        for i in mine:
+            for k, r in self.truth_of(i)["platforms"].items(): t = truth.setdefault(K.platform_of(k), [0, 0]); t[0] += r["counted"]; t[1] += r["claimed"]
+        return {**{by: T.table(runs, by, a, b) for by in ("platform", "campaign", "day")}, "total": T.total(runs, a, b), "before": T.total(runs, 2 * a - b - 1, a - 1), "orders": truth}
+
+    def report(self, who, i):
+        c = self._mine(who, i); r = c["reach"]
+        return {"total": r.total, "most": self._most(c), "spent": sum(x["spent"] for x in r.p.values()), "over": c["over"],
+                "platforms": {k: {**x, "late": bool(c["seen"].get(k, {}).get("late")), "results": c["seen"].get(k, {}).get("results", 0), "adverts": {f: w for f, w in c["seen"].get(k, {}).get("adverts", {}).items() if w}} for k, x in r.p.items()}}
