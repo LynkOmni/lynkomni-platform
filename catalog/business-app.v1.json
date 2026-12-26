@@ -877,6 +877,7 @@
    "blueprint": "75, 112 (enterprise step 7, AST-01)",
    "service_section": 7,
    "items": [
+    "ag_agents",
     "ag_suggest",
     "ag_outlook",
     "ag_runs",
@@ -1756,6 +1757,13 @@
     "bx_rules"
    ],
    "path": "/betting"
+  },
+  {
+   "id": "assistant_chat",
+   "path": "/assistant/chat",
+   "items": [
+    "assistant_chat"
+   ]
   }
  ],
  "workspaces": "Who the app is for (catalog/workspaces.v1.json): a person, a company or an organisation; the entity changes words, tabs (an office workspace of a person or an organisation shows Books instead of Chats) and categories only.",

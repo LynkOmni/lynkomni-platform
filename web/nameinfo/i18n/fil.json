@@ -71,6 +71,7 @@
   "nma_vote": "Magpatakbo ng ligtas na botohan at halalan para sa anumang grupo.",
   "nmi_what_a": "{name} ({plain}): {about}",
   "nmi_what_q": "Ano ang {name}?",
-  "nma_layout": "Ayusin ang mga upuan, mesa, kama, puwesto ng tinda at paradahan sa gusto mong paraan."
+  "nma_layout": "Ayusin ang mga upuan, mesa, kama, puwesto ng tinda at paradahan sa gusto mong paraan.",
+  "nma_rian": "Ang AI sa loob ng LynkAssist na sumasagot sa mga bukas na tanong at sumusuri ng mga numero."
  }
 }

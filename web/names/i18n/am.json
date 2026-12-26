@@ -92,6 +92,7 @@
   "nm_vcard": "ምናባዊ ካርዶች",
   "nm_vote": "ድምጽ መስጠት",
   "nm_welcome_start": "ከዚህ ይጀምሩ",
-  "nm_welcome_title": "እንኳን ወደ {name} በደህና መጡ"
+  "nm_welcome_title": "እንኳን ወደ {name} በደህና መጡ",
+  "nm_rian": "የAI አእምሮ"
  }
 }

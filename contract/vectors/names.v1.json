@@ -871,6 +871,15 @@
    "icon": null,
    "spoken": "Link Layout",
    "similar": []
+  },
+  {
+   "name": "LynkRian",
+   "brand_first": "LynkRian (AI brain)",
+   "plain_first": "AI brain (LynkRian)",
+   "part_of": "LynkAssist",
+   "icon": "product-assist",
+   "spoken": "Link Rian",
+   "similar": []
   }
  ],
  "speakable": [

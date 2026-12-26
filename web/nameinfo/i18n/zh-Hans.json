@@ -71,6 +71,7 @@
   "nma_vote": "为任何团体举行安全的投票和选举。",
   "nmi_what_a": "{name}（{plain}）：{about}",
   "nmi_what_q": "{name}是什么？",
-  "nma_layout": "按您的想法布置座位、桌子、床位、摊位和停车位。"
+  "nma_layout": "按您的想法布置座位、桌子、床位、摊位和停车位。",
+  "nma_rian": "LynkAssist 内部的 AI，回答开放问题并核对数字。"
  }
 }

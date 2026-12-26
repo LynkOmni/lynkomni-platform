@@ -92,6 +92,7 @@
   "nm_vote": "投票",
   "nm_welcome_start": "从这里开始",
   "nm_welcome_title": "欢迎使用 {name}",
-  "nm_layout": "座位与桌子布局图"
+  "nm_layout": "座位与桌子布局图",
+  "nm_rian": "AI 大脑"
  }
 }

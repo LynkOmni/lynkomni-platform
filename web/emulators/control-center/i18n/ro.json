@@ -466,6 +466,17 @@
   "asv_now": "Deschide acum",
   "asv_link_ok": "Lăsați-l să apară din nou",
   "asv_link_stop": "Opriți anunțul",
-  "asv_link_hint": "Pagina nouă vinde altceva"
+  "asv_link_hint": "Pagina nouă vinde altceva",
+  "rd_done": "Limita este salvată.",
+  "rd_model": "Model de IA",
+  "rd_most": "Costul maxim pe lună ({currency})",
+  "rd_near": "Aproape toată limita este folosită.",
+  "rd_none": "Nu este stabilită nicio limită. Discuțiile gratuite pe server rămân închise.",
+  "rd_owner": "Doar proprietarul stabilește limita.",
+  "rd_reached": "Limita este atinsă. Discuțiile gratuite pe server așteaptă luna viitoare; planurile plătite continuă.",
+  "rd_set": "Stabiliți limita",
+  "rd_title": "Serverul LynkRian luna aceasta",
+  "rd_used": "{used} folosiți din {limit}",
+  "rd_whole": "Scrieți o sumă întreagă."
  }
 }

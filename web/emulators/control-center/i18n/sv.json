@@ -466,6 +466,17 @@
   "asv_now": "Öppnar nu",
   "asv_link_ok": "Låt den visas igen",
   "asv_link_stop": "Stoppa annonsen",
-  "asv_link_hint": "Den nya sidan säljer något annat"
+  "asv_link_hint": "Den nya sidan säljer något annat",
+  "rd_done": "Gränsen är sparad.",
+  "rd_model": "AI-modell",
+  "rd_most": "Högsta kostnad per månad ({currency})",
+  "rd_near": "Nästan hela gränsen är använd.",
+  "rd_none": "Ingen gräns är satt. Gratischattar på servern förblir stängda.",
+  "rd_owner": "Bara ägaren sätter gränsen.",
+  "rd_reached": "Gränsen är nådd. Gratischattar på servern väntar till nästa månad; betalda abonnemang fortsätter.",
+  "rd_set": "Sätt gränsen",
+  "rd_title": "LynkRians server den här månaden",
+  "rd_used": "{used} av {limit} använt",
+  "rd_whole": "Skriv ett helt belopp."
  }
 }

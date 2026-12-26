@@ -466,6 +466,17 @@
   "asv_now": "Kinafungua sasa",
   "asv_link_ok": "Ruhusu lionekane tena",
   "asv_link_stop": "Simamisha tangazo",
-  "asv_link_hint": "Ukurasa mpya unauza kitu kingine"
+  "asv_link_hint": "Ukurasa mpya unauza kitu kingine",
+  "rd_done": "Kikomo kimehifadhiwa.",
+  "rd_model": "Modeli ya AI",
+  "rd_most": "Gharama ya juu kwa mwezi ({currency})",
+  "rd_near": "Karibu kikomo chote kimetumika.",
+  "rd_none": "Hakuna kikomo kilichowekwa. Gumzo za bure kwenye seva zinabaki zimefungwa.",
+  "rd_owner": "Mmiliki pekee ndiye anayeweka kikomo.",
+  "rd_reached": "Kikomo kimefikiwa. Gumzo za bure kwenye seva zinasubiri mwezi ujao; mipango ya kulipia inaendelea.",
+  "rd_set": "Weka kikomo",
+  "rd_title": "Seva ya LynkRian mwezi huu",
+  "rd_used": "{used} zimetumika kati ya {limit}",
+  "rd_whole": "Andika kiasi kamili."
  }
 }

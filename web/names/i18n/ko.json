@@ -92,6 +92,7 @@
   "nm_vcard": "가상 카드",
   "nm_vote": "투표",
   "nm_welcome_start": "여기서 시작",
-  "nm_welcome_title": "{name}에 오신 것을 환영합니다"
+  "nm_welcome_title": "{name}에 오신 것을 환영합니다",
+  "nm_rian": "AI 두뇌"
  }
 }

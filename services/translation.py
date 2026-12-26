@@ -30,7 +30,7 @@ def _families():
 
 GLOSSARY = sorted(set(["LynkOmni", "CruxOmni Group", "CruxOmni", "Visa", "Mastercard", "MTN MoMo", "Airtel Money", "M-Pesa", "UPI",
                        "Apple Pay", "Google Pay", "App Store", "Google Play", "QR", "IDCN", "Bluetooth", "Wi-Fi", "USB",
-                       "LynkMobile", "LynkTab", "LynkPC", "LynkKiosk", "LynkDScreen", "LynkCDisplay", "LynkSupport", "LynkLayout"] + _families()), key=len, reverse=True)
+                       "LynkMobile", "LynkTab", "LynkPC", "LynkKiosk", "LynkDScreen", "LynkCDisplay", "LynkSupport", "LynkRian", "LynkLayout"] + _families()), key=len, reverse=True)
 
 
 def languages():

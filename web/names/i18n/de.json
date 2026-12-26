@@ -92,6 +92,7 @@
   "nm_vcard": "Virtuelle Karten",
   "nm_vote": "Abstimmungen",
   "nm_welcome_start": "Hier beginnen",
-  "nm_welcome_title": "Willkommen bei {name}"
+  "nm_welcome_title": "Willkommen bei {name}",
+  "nm_rian": "KI-Gehirn"
  }
 }

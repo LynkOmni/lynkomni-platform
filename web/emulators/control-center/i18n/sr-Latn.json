@@ -466,6 +466,17 @@
   "asv_now": "Sada otvara",
   "asv_link_ok": "Dozvolite da se opet prikazuje",
   "asv_link_stop": "Zaustavite oglas",
-  "asv_link_hint": "Nova stranica prodaje nešto drugo"
+  "asv_link_hint": "Nova stranica prodaje nešto drugo",
+  "rd_done": "Granica je sačuvana.",
+  "rd_model": "Model veštačke inteligencije",
+  "rd_most": "Najveći trošak mesečno ({currency})",
+  "rd_near": "Skoro cela granica je potrošena.",
+  "rd_none": "Granica nije postavljena. Besplatni razgovori na serveru ostaju zatvoreni.",
+  "rd_owner": "Samo vlasnik postavlja granicu.",
+  "rd_reached": "Granica je dostignuta. Besplatni razgovori na serveru čekaju sledeći mesec; plaćeni paketi rade dalje.",
+  "rd_set": "Postavi granicu",
+  "rd_title": "Server LynkRian ovog meseca",
+  "rd_used": "Potrošeno {used} od {limit}",
+  "rd_whole": "Upišite ceo iznos."
  }
 }

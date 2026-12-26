@@ -466,6 +466,17 @@
   "asv_now": "Bây giờ mở",
   "asv_link_ok": "Cho hiển thị lại",
   "asv_link_stop": "Dừng quảng cáo",
-  "asv_link_hint": "Trang mới bán thứ khác"
+  "asv_link_hint": "Trang mới bán thứ khác",
+  "rd_done": "Đã lưu giới hạn.",
+  "rd_model": "Mô hình AI",
+  "rd_most": "Chi phí cao nhất mỗi tháng ({currency})",
+  "rd_near": "Gần hết giới hạn.",
+  "rd_none": "Chưa đặt giới hạn. Trò chuyện miễn phí trên máy chủ vẫn đóng.",
+  "rd_owner": "Chỉ chủ sở hữu đặt giới hạn.",
+  "rd_reached": "Đã đến giới hạn. Trò chuyện miễn phí trên máy chủ chờ sang tháng sau; các gói trả phí vẫn chạy.",
+  "rd_set": "Đặt giới hạn",
+  "rd_title": "Máy chủ LynkRian tháng này",
+  "rd_used": "Đã dùng {used} trên {limit}",
+  "rd_whole": "Hãy viết một số tiền nguyên."
  }
 }

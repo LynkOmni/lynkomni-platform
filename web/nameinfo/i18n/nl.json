@@ -71,6 +71,7 @@
   "nma_vote": "Organiseer veilige stemmingen en verkiezingen voor elke groep.",
   "nmi_what_a": "{name} ({plain}): {about}",
   "nmi_what_q": "Wat is {name}?",
-  "nma_layout": "Deel stoelen, tafels, bedden, kramen en parkeervakken in zoals u wilt."
+  "nma_layout": "Deel stoelen, tafels, bedden, kramen en parkeervakken in zoals u wilt.",
+  "nma_rian": "De AI in LynkAssist die open vragen beantwoordt en cijfers controleert."
  }
 }

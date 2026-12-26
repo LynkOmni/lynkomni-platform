@@ -92,6 +92,7 @@
   "nm_vcard": "Cartes virtuelles",
   "nm_vote": "Vote",
   "nm_welcome_start": "Commencer ici",
-  "nm_welcome_title": "Bienvenue dans {name}"
+  "nm_welcome_title": "Bienvenue dans {name}",
+  "nm_rian": "Cerveau IA"
  }
 }

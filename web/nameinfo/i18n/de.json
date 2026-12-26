@@ -71,6 +71,7 @@
   "nma_vote": "Führen Sie sichere Abstimmungen und Wahlen für jede Gruppe durch.",
   "nmi_what_a": "{name} ({plain}): {about}",
   "nmi_what_q": "Was ist {name}?",
-  "nma_layout": "Ordnen Sie Sitze, Tische, Betten, Stände und Stellplätze so an, wie Sie wollen."
+  "nma_layout": "Ordnen Sie Sitze, Tische, Betten, Stände und Stellplätze so an, wie Sie wollen.",
+  "nma_rian": "Die KI in LynkAssist, die offene Fragen beantwortet und Zahlen prüft."
  }
 }

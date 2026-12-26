@@ -12,7 +12,8 @@ ACCOUNT = "account-site"        # its later part: learning, wallet, cards, names
 WEBSITE = "website"        # its later part is LynkDoc: nobody downloads the documentation before opening one of its pages
 # Pages whose later part is something else: the names it hands over, the classes that must be in it and never in the first part.
 OTHERS = {"booking-page": ("bwOpen, fpOpen, hsOpen, lrOpen, cpOpen, tpOpen, mpOpen", ("class BookWay", "class FlightView", "class StayPart", "class RidePart", "class CarPart", "class CabPart", "class ShowPart", "class OutPart", "class CarePart", "class RoomPart", "class MixPart"))}   # LynkBooking's map (LynkMap) and flights run after its first screen
-LATER = ("officeview", "workview", "portlive", "deskdemo", "marketdesk")
+CHAT = ("account-site",)      # its later part is LynkAssist's chat (LynkRian), reached through ts/src/later.ts as well
+LATER = ("riandemo", "rianview", "officeview", "workview", "portlive", "deskdemo", "marketdesk")
 
 
 def read(*p):
@@ -21,7 +22,7 @@ def read(*p):
 
 class LaterParts(unittest.TestCase):
     def test_apps_never_import_the_later_part_as_running_code(self):
-        for app in APPS:
+        for app in (*APPS, *CHAT):
             src = read("web", "emulators", app, "app.ts")
             for m in LATER:
                 running = re.findall(r'^import (?!type )[^;]*from "[^"]*/' + m + r'\.js";', src, re.M)
@@ -65,7 +66,7 @@ class LaterParts(unittest.TestCase):
 
     def test_pages_without_office_views_have_no_later_part(self):
         for f in os.listdir(DIST):
-            if f.endswith(".html") and not any(a in f for a in (*APPS + tuple(OTHERS), WEBSITE, ACCOUNT)):
+            if f.endswith(".html") and not any(a in f for a in (*APPS + tuple(OTHERS), WEBSITE, *CHAT, ACCOUNT)):
                 self.assertNotIn("__lynkLateRun", read("web", "emulators", "dist", f), f)
 
 

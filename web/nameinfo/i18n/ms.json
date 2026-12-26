@@ -71,6 +71,7 @@
   "nma_vote": "Jalankan undian dan pilihan raya yang selamat untuk sebarang kumpulan.",
   "nmi_what_a": "{name} ({plain}): {about}",
   "nmi_what_q": "Apakah {name}?",
-  "nma_layout": "Susun tempat duduk, meja, katil, gerai dan tempat letak kereta mengikut cara anda."
+  "nma_layout": "Susun tempat duduk, meja, katil, gerai dan tempat letak kereta mengikut cara anda.",
+  "nma_rian": "AI di dalam LynkAssist yang menjawab soalan terbuka dan menyemak angka."
  }
 }

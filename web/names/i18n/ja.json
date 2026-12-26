@@ -92,6 +92,7 @@
   "nm_vcard": "バーチャルカード",
   "nm_vote": "投票",
   "nm_welcome_start": "ここから始める",
-  "nm_welcome_title": "{name} へようこそ"
+  "nm_welcome_title": "{name} へようこそ",
+  "nm_rian": "AI の頭脳"
  }
 }

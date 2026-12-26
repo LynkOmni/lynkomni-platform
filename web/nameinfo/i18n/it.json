@@ -71,6 +71,7 @@
   "nma_vote": "Organizzi votazioni ed elezioni sicure per qualsiasi gruppo.",
   "nmi_what_a": "{name} ({plain}): {about}",
   "nmi_what_q": "Che cos'è {name}?",
-  "nma_layout": "Disponga posti, tavoli, letti, banchi e parcheggi come vuole lei."
+  "nma_layout": "Disponga posti, tavoli, letti, banchi e parcheggi come vuole lei.",
+  "nma_rian": "L'IA dentro LynkAssist che risponde alle domande aperte e controlla le cifre."
  }
 }

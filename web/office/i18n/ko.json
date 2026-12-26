@@ -13320,6 +13320,7 @@
   "mk_way_usb": "USB 케이블",
   "mk_ways": "연결 방법",
   "mk_width": "용지 너비(mm)",
-  "of_page_dev_devices": "기기 프로필"
+  "of_page_dev_devices": "기기 프로필",
+  "of_page_ag_chat": "LynkAssist와 채팅"
  }
 }

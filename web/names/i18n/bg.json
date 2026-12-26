@@ -92,6 +92,7 @@
   "nm_vcard": "Виртуални карти",
   "nm_vote": "Гласуване",
   "nm_welcome_start": "Започнете оттук",
-  "nm_welcome_title": "Добре дошли в {name}"
+  "nm_welcome_title": "Добре дошли в {name}",
+  "nm_rian": "AI мозък"
  }
 }

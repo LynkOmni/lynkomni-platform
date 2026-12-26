@@ -522,6 +522,9 @@
   },
   "betting": {
    "template": "list"
+  },
+  "assistant_chat": {
+   "template": "focus"
   }
  },
  "places": {

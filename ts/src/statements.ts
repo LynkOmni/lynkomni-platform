@@ -200,22 +200,24 @@ export function readStatement(text: string, monthFirst = false, year: number | n
   return f === "qif" ? fromQif(text) : f === "camt.053" ? fromCamt(text) : f === "ofx" ? fromOfx(text) : f === "mt940" ? fromMt940(text) : fromTable(splitCsv(text), monthFirst, year);
 }
 
-/** The first sheet of an Excel (.xlsx) file as rows of text, read in the browser with its own unzip (no outside library). Dates
+/** The first sheet (or the one at path) of an Excel (.xlsx) file as rows of text, read in the browser with its own unzip (no outside library). Dates
  *  stored as day numbers become YYYY-MM-DD when their cell is styled as a date; everything else stays as shown. */
-export async function readXlsx(bytes: Uint8Array): Promise<string[][]> {
-  const files = await stUnzip(bytes, (n) => n === "xl/sharedStrings.xml" || n === "xl/worksheets/sheet1.xml" || n === "xl/styles.xml");
+export async function readXlsx(bytes: Uint8Array, path = "xl/worksheets/sheet1.xml", percent = false): Promise<string[][]> {
+  const files = await stUnzip(bytes, (n) => n === "xl/sharedStrings.xml" || n === path || n === "xl/styles.xml");
   const shared = [...(files["xl/sharedStrings.xml"] ?? "").matchAll(/<si>([\s\S]*?)<\/si>/g)].map((m) => [...m[1]!.matchAll(/<t[^>]*>([\s\S]*?)<\/t>/g)].map((x) => stXml(x[1]!)).join(""));
   const styles = files["xl/styles.xml"] ?? "", xfs = /<cellXfs[^>]*>([\s\S]*?)<\/cellXfs>/.exec(styles)?.[1] ?? "";
   const dateStyle = [...xfs.matchAll(/<xf [^>]*numFmtId="(\d+)"/g)].map((m) => { const id = +m[1]!; return (id >= 14 && id <= 22) || new RegExp(`<numFmt numFmtId="${id}" formatCode="[^"]*(d|y)[^"]*"`, "i").test(styles); });
-  const sheet = files["xl/worksheets/sheet1.xml"] ?? "", rows: string[][] = [];
+  const percentStyle = [...xfs.matchAll(/<xf [^>]*numFmtId="(\d+)"/g)].map((m) => percent && (m[1] === "9" || m[1] === "10" || new RegExp(`<numFmt numFmtId="${m[1]}" formatCode="[^"]*%`).test(styles)));   // 0.18 shown as 18%
+  const sheet = files[path] ?? "", rows: string[][] = [];
   for (const rm of sheet.matchAll(/<row[^>]*>([\s\S]*?)<\/row>/g)) {
     const row: string[] = [];
     for (const cm of rm[1]!.matchAll(/<c ([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g)) {
-      const attrs = cm[1]!, body = cm[2] ?? "", ref = /r="([A-Z]+)\d+"/.exec(attrs)?.[1] ?? "", t = /t="(\w+)"/.exec(attrs)?.[1] ?? "", s = +(/s="(\d+)"/.exec(attrs)?.[1] ?? "0");
+      const attrs = cm[1]!, body = cm[2] ?? "", ref = /r="([A-Z]+)\d+"/.exec(attrs)?.[1] ?? "", t = (/(?:^| )t="(\w+)"/.exec(attrs)?.[1] ?? "").replace(/^n$/, ""), s = +(/(?:^| )s="(\d+)"/.exec(attrs)?.[1] ?? "0");
       let idx = 0; for (const ch of ref) idx = idx * 26 + ch.charCodeAt(0) - 64; idx = Math.max(0, idx - 1);
       const v = /<v>([\s\S]*?)<\/v>/.exec(body)?.[1] ?? "", inl = /<is>[\s\S]*?<t[^>]*>([\s\S]*?)<\/t>/.exec(body)?.[1];
       let text = t === "s" ? shared[+v] ?? "" : t === "inlineStr" ? stXml(inl ?? "") : t === "str" ? stXml(v) : v;
       if (!t && dateStyle[s] && /^\d+(\.\d+)?$/.test(v)) { const d = new Date(Date.UTC(1899, 11, 30) + Math.floor(+v) * 86400000); text = d.toISOString().slice(0, 10); }
+      if (!t && percentStyle[s] && /^-?\d+(\.\d+)?$/.test(v)) text = `${+(+v * 100).toPrecision(12)}%`;
       while (row.length < idx) row.push("");
       row[idx] = text;
     }
@@ -223,9 +225,9 @@ export async function readXlsx(bytes: Uint8Array): Promise<string[][]> {
   }
   return rows;
 }
-const stXml = (s: string): string => s.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, "&");
+export const stXml = (s: string): string => s.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, "&");
 /** The named files of a zip (stored or deflated), read with the browser's own DecompressionStream. */
-async function stUnzip(bytes: Uint8Array, want: (name: string) => boolean): Promise<Record<string, string>> {
+export async function stUnzip(bytes: Uint8Array, want: (name: string) => boolean, most = 200_000_000): Promise<Record<string, string>> {
   const dv = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength), out: Record<string, string> = {};
   let eocd = -1;
   for (let i = bytes.length - 22; i >= Math.max(0, bytes.length - 65557); i--) if (dv.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
@@ -237,8 +239,9 @@ async function stUnzip(bytes: Uint8Array, want: (name: string) => boolean): Prom
     const name = new TextDecoder().decode(bytes.subarray(p + 46, p + 46 + nameLen));
     if (want(name)) {
       const start = local + 30 + dv.getUint16(local + 26, true) + dv.getUint16(local + 28, true), data = bytes.subarray(start, start + size);
-      const raw = method === 0 ? data : new Uint8Array(await new Response(new Blob([data.slice()]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).arrayBuffer());
-      out[name] = new TextDecoder().decode(raw);
+      const D = new TextDecoder(), r = method === 0 ? null : new Blob([data.slice()]).stream().pipeThrough(new DecompressionStream("deflate-raw")).getReader(); let text = r ? "" : D.decode(data);
+      if (r) for (let x = await r.read(); !x.done; x = await r.read()) { most -= x.value.length; if (most < 0) throw new Error("too_big"); text += D.decode(x.value, { stream: true }); }   // a small file that opens into a huge one stops here
+      out[name] = text + (r ? D.decode() : "");
     }
     p += 46 + nameLen + extra + comment;
   }

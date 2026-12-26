@@ -466,6 +466,17 @@
   "asv_now": "Kunan kichasqan",
   "asv_link_ok": "Hukmanta rikuchikuchun",
   "asv_link_stop": "Willakuyta sayachiy",
-  "asv_link_hint": "Musuq pankaqa hukta rantikun"
+  "asv_link_hint": "Musuq pankaqa hukta rantikun",
+  "rd_done": "Saywa waqaychasqaña.",
+  "rd_model": "AI modelo",
+  "rd_most": "Sapa killa aswan hatun gasto ({currency})",
+  "rd_near": "Yaqa llapan saywa llamk'achisqaña.",
+  "rd_none": "Manam saywa churasqachu. Servidorpi mana paganapaq rimanakuykuna wichqasqa kachkan.",
+  "rd_owner": "Dueñollam saywata churan.",
+  "rd_reached": "Saywaman chayasqaña. Servidorpi mana paganapaq rimanakuykuna hamuq killata suyan; paganapaq plankuna puririllan.",
+  "rd_set": "Saywata churay",
+  "rd_title": "LynkRianpa servidornin kay killapi",
+  "rd_used": "{limit} ukhumanta {used} llamk'achisqa",
+  "rd_whole": "Hunt'a qullqita qillqay."
  }
 }

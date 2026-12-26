@@ -653,7 +653,9 @@
   "/property/care",
   "/business/adverts",
   "/external/business/adverts",
-  "/health/calls"
+  "/health/calls",
+  "/assistant/chat",
+  "/external/assistant/chat"
  ],
  "redirects": {
   "/terms": "/legal/terms",
@@ -930,7 +932,8 @@
    "/business/settings/work-apps",
    "/business/settings/passes",
    "/search-research",
-   "/business/adverts"
+   "/business/adverts",
+   "/assistant/chat"
   ],
   "storefront_only": [
    "/external/academy/listings",

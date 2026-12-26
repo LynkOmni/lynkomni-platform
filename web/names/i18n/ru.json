@@ -92,6 +92,7 @@
   "nm_vcard": "Виртуальные карты",
   "nm_vote": "Голосование",
   "nm_welcome_start": "Начните здесь",
-  "nm_welcome_title": "Добро пожаловать в {name}"
+  "nm_welcome_title": "Добро пожаловать в {name}",
+  "nm_rian": "Мозг ИИ"
  }
 }

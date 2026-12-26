@@ -466,6 +466,17 @@
   "asv_now": "Sekarang membuka",
   "asv_link_ok": "Biarkan tampil lagi",
   "asv_link_stop": "Hentikan iklan",
-  "asv_link_hint": "Halaman baru menjual barang lain"
+  "asv_link_hint": "Halaman baru menjual barang lain",
+  "rd_done": "Batas disimpan.",
+  "rd_model": "Model AI",
+  "rd_most": "Biaya tertinggi per bulan ({currency})",
+  "rd_near": "Hampir seluruh batas terpakai.",
+  "rd_none": "Belum ada batas. Obrolan gratis di server tetap ditutup.",
+  "rd_owner": "Hanya pemilik yang menetapkan batas.",
+  "rd_reached": "Batas tercapai. Obrolan gratis di server menunggu bulan depan; paket berbayar tetap jalan.",
+  "rd_set": "Tetapkan batas",
+  "rd_title": "Server LynkRian bulan ini",
+  "rd_used": "{used} terpakai dari {limit}",
+  "rd_whole": "Tulis jumlah utuh."
  }
 }

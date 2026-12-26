@@ -466,6 +466,17 @@
   "asv_now": "Tatala nei",
   "asv_link_ok": "Tuʻu e toe faʻaalia",
   "asv_link_stop": "Taofi le faʻasalalauga",
-  "asv_link_hint": "O loʻo faʻatau atu e le itulau fou se isi mea"
+  "asv_link_hint": "O loʻo faʻatau atu e le itulau fou se isi mea",
+  "rd_done": "Ua sefe le tapulaa.",
+  "rd_model": "Faʻataʻitaʻiga AI",
+  "rd_most": "Tau maualuga i le masina ({currency})",
+  "rd_near": "Toetoe uma le tapulaa ua faaaoga.",
+  "rd_none": "E leai se tapulaa ua seti. O loʻo tapunia pea talanoaga e lē totogia i le server.",
+  "rd_owner": "Na o lē e ona e setiina le tapulaa.",
+  "rd_reached": "Ua oʻo i le tapulaa. O talanoaga e lē totogia i le server e faatali i le isi masina; o fuafuaga totogi e faaauau pea.",
+  "rd_set": "Seti le tapulaa",
+  "rd_title": "Le server a LynkRian i lenei masina",
+  "rd_used": "Ua faaaoga {used} mai le {limit}",
+  "rd_whole": "Tusi se aofaʻi atoa."
  }
 }

@@ -466,6 +466,17 @@
   "asv_now": "Teraz otwiera",
   "asv_link_ok": "Pozwól pokazywać ją znowu",
   "asv_link_stop": "Zatrzymaj reklamę",
-  "asv_link_hint": "Nowa strona sprzedaje coś innego"
+  "asv_link_hint": "Nowa strona sprzedaje coś innego",
+  "rd_done": "Limit jest zapisany.",
+  "rd_model": "Model AI",
+  "rd_most": "Najwyższy koszt w miesiącu ({currency})",
+  "rd_near": "Zużyto prawie cały limit.",
+  "rd_none": "Nie ustawiono limitu. Darmowe czaty na serwerze pozostają zamknięte.",
+  "rd_owner": "Tylko właściciel ustawia limit.",
+  "rd_reached": "Limit został osiągnięty. Darmowe czaty na serwerze czekają do następnego miesiąca; płatne plany działają dalej.",
+  "rd_set": "Ustaw limit",
+  "rd_title": "Serwer LynkRian w tym miesiącu",
+  "rd_used": "Zużyto {used} z {limit}",
+  "rd_whole": "Wpisz pełną kwotę."
  }
 }

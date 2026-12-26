@@ -466,6 +466,17 @@
   "asv_now": "Şimdi açtığı",
   "asv_link_ok": "Yeniden gösterilmesine izin verin",
   "asv_link_stop": "Reklamı durdurun",
-  "asv_link_hint": "Yeni sayfa başka bir şey satıyor"
+  "asv_link_hint": "Yeni sayfa başka bir şey satıyor",
+  "rd_done": "Sınır kaydedildi.",
+  "rd_model": "Yapay zekâ modeli",
+  "rd_most": "Aylık en yüksek maliyet ({currency})",
+  "rd_near": "Sınırın neredeyse tamamı kullanıldı.",
+  "rd_none": "Sınır belirlenmedi. Sunucudaki ücretsiz sohbetler kapalı kalır.",
+  "rd_owner": "Sınırı yalnızca işletme sahibi belirler.",
+  "rd_reached": "Sınıra ulaşıldı. Sunucudaki ücretsiz sohbetler gelecek ayı bekler; ücretli planlar devam eder.",
+  "rd_set": "Sınırı belirleyin",
+  "rd_title": "Bu ay LynkRian sunucusu",
+  "rd_used": "{limit} içinden {used} kullanıldı",
+  "rd_whole": "Tam bir tutar yazın."
  }
 }

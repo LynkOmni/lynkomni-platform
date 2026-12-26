@@ -92,6 +92,7 @@
   "nm_vcard": "Εικονικές κάρτες",
   "nm_vote": "Ψηφοφορία",
   "nm_welcome_start": "Ξεκινήστε εδώ",
-  "nm_welcome_title": "Καλώς ήρθατε στο {name}"
+  "nm_welcome_title": "Καλώς ήρθατε στο {name}",
+  "nm_rian": "Εγκέφαλος AI"
  }
 }

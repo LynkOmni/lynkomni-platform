@@ -466,6 +466,17 @@
   "asv_now": "Ubu ufungura",
   "asv_link_ok": "Reka ryongere kugaragara",
   "asv_link_stop": "Hagarika itangazo",
-  "asv_link_hint": "Urupapuro rushya rugurisha ikindi kintu"
+  "asv_link_hint": "Urupapuro rushya rugurisha ikindi kintu",
+  "rd_done": "Umupaka wabitswe.",
+  "rd_model": "Moderi ya AI",
+  "rd_most": "Ikiguzi kinini ku kwezi ({currency})",
+  "rd_near": "Umupaka hafi ya wose warakoreshejwe.",
+  "rd_none": "Nta mupaka washyizweho. Ibiganiro by'ubuntu kuri seriveri biguma bifunze.",
+  "rd_owner": "Nyir'ubwite wenyine ni we ushyiraho umupaka.",
+  "rd_reached": "Umupaka wagezweho. Ibiganiro by'ubuntu kuri seriveri bitegereza ukwezi gutaha; gahunda zishyurwa zirakomeza.",
+  "rd_set": "Shyiraho umupaka",
+  "rd_title": "Seriveri ya LynkRian muri uku kwezi",
+  "rd_used": "Hakoreshejwe {used} kuri {limit}",
+  "rd_whole": "Andika amafaranga yuzuye."
  }
 }

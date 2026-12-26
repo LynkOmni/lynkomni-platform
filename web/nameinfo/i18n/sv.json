@@ -71,6 +71,7 @@
   "nma_vote": "Genomför säkra omröstningar och val för vilken grupp som helst.",
   "nmi_what_a": "{name} ({plain}): {about}",
   "nmi_what_q": "Vad är {name}?",
-  "nma_layout": "Placera platser, bord, sängar, stånd och parkering som du vill."
+  "nma_layout": "Placera platser, bord, sängar, stånd och parkering som du vill.",
+  "nma_rian": "AI:n i LynkAssist som svarar på öppna frågor och kontrollerar siffror."
  }
 }

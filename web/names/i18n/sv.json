@@ -92,6 +92,7 @@
   "nm_vcard": "Virtuella kort",
   "nm_vote": "Omröstning",
   "nm_welcome_start": "Börja här",
-  "nm_welcome_title": "Välkommen till {name}"
+  "nm_welcome_title": "Välkommen till {name}",
+  "nm_rian": "AI-hjärna"
  }
 }

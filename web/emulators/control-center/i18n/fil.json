@@ -466,6 +466,17 @@
   "asv_now": "Binubuksan ngayon",
   "asv_link_ok": "Hayaang lumabas ulit",
   "asv_link_stop": "Itigil ang patalastas",
-  "asv_link_hint": "Iba ang ibinebenta ng bagong pahina"
+  "asv_link_hint": "Iba ang ibinebenta ng bagong pahina",
+  "rd_done": "Na-save ang hangganan.",
+  "rd_model": "Modelong AI",
+  "rd_most": "Pinakamataas na gastos kada buwan ({currency})",
+  "rd_near": "Halos ubos na ang hangganan.",
+  "rd_none": "Walang nakatakdang hangganan. Sarado pa ang mga libreng chat sa server.",
+  "rd_owner": "Ang may-ari lang ang nagtatakda ng hangganan.",
+  "rd_reached": "Naabot na ang hangganan. Maghihintay sa susunod na buwan ang mga libreng chat sa server; tuloy ang mga bayad na plan.",
+  "rd_set": "Itakda ang hangganan",
+  "rd_title": "Server ng LynkRian ngayong buwan",
+  "rd_used": "{used} ang nagamit sa {limit}",
+  "rd_whole": "Isulat ang buong halaga."
  }
 }

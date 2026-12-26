@@ -71,6 +71,7 @@
   "nma_vote": "Tổ chức bỏ phiếu và bầu cử an toàn cho mọi nhóm.",
   "nmi_what_a": "{name} ({plain}): {about}",
   "nmi_what_q": "{name} là gì?",
-  "nma_layout": "Sắp xếp ghế, bàn, giường, quầy và bãi đỗ xe theo ý bạn."
+  "nma_layout": "Sắp xếp ghế, bàn, giường, quầy và bãi đỗ xe theo ý bạn.",
+  "nma_rian": "AI bên trong LynkAssist trả lời câu hỏi mở và kiểm tra các con số."
  }
 }

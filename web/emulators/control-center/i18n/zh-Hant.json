@@ -466,6 +466,17 @@
   "asv_now": "現在開啟",
   "asv_link_ok": "允許重新顯示",
   "asv_link_stop": "停止廣告",
-  "asv_link_hint": "新頁面賣的是別的東西"
+  "asv_link_hint": "新頁面賣的是別的東西",
+  "rd_done": "上限已儲存。",
+  "rd_model": "AI 模型",
+  "rd_most": "每月最高費用（{currency}）",
+  "rd_near": "上限幾乎用完。",
+  "rd_none": "尚未設定上限。伺服器上的免費聊天維持關閉。",
+  "rd_owner": "只有擁有者可以設定上限。",
+  "rd_reached": "已達到上限。伺服器上的免費聊天等到下個月；付費方案繼續運作。",
+  "rd_set": "設定上限",
+  "rd_title": "本月 LynkRian 伺服器",
+  "rd_used": "已用 {used}，上限 {limit}",
+  "rd_whole": "請輸入整數金額。"
  }
 }

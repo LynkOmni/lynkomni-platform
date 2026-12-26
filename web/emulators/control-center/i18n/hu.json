@@ -466,6 +466,17 @@
   "asv_now": "Most ezt nyitja meg",
   "asv_link_ok": "Engedje újra megjelenni",
   "asv_link_stop": "Állítsa le a hirdetést",
-  "asv_link_hint": "Az új oldal mást árul"
+  "asv_link_hint": "Az új oldal mást árul",
+  "rd_done": "A korlát mentve.",
+  "rd_model": "MI-modell",
+  "rd_most": "Legmagasabb havi költség ({currency})",
+  "rd_near": "A korlát nagy része elfogyott.",
+  "rd_none": "Nincs korlát beállítva. Az ingyenes csevegések a kiszolgálón zárva maradnak.",
+  "rd_owner": "Csak a tulajdonos állítja be a korlátot.",
+  "rd_reached": "A korlát betelt. Az ingyenes csevegések a kiszolgálón a következő hónapig várnak; a fizetős csomagok tovább működnek.",
+  "rd_set": "Korlát beállítása",
+  "rd_title": "A LynkRian kiszolgálója ebben a hónapban",
+  "rd_used": "{used} felhasználva ebből: {limit}",
+  "rd_whole": "Írjon be egy egész összeget."
  }
 }

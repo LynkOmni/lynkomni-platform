@@ -71,6 +71,7 @@
   "nma_vote": "Provodite sigurna glasanja i izbore za bilo koju grupu.",
   "nmi_what_a": "{name} ({plain}): {about}",
   "nmi_what_q": "Šta je {name}?",
-  "nma_layout": "Rasporedite sjedišta, stolove, krevete, tezge i parking kako želite."
+  "nma_layout": "Rasporedite sjedišta, stolove, krevete, tezge i parking kako želite.",
+  "nma_rian": "AI unutar LynkAssist koji odgovara na otvorena pitanja i provjerava cifre."
  }
 }

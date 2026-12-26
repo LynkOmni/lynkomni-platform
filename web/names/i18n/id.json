@@ -92,6 +92,7 @@
   "nm_vcard": "Kartu virtual",
   "nm_vote": "Pemungutan suara",
   "nm_welcome_start": "Mulai di sini",
-  "nm_welcome_title": "Selamat datang di {name}"
+  "nm_welcome_title": "Selamat datang di {name}",
+  "nm_rian": "Otak AI"
  }
 }

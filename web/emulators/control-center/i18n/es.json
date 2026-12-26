@@ -466,6 +466,17 @@
   "asv_now": "Ahora abre",
   "asv_link_ok": "Dejar que se muestre de nuevo",
   "asv_link_stop": "Detener el anuncio",
-  "asv_link_hint": "La página nueva vende otra cosa"
+  "asv_link_hint": "La página nueva vende otra cosa",
+  "rd_done": "El límite está guardado.",
+  "rd_model": "Modelo de IA",
+  "rd_most": "Coste máximo al mes ({currency})",
+  "rd_near": "Casi todo el límite está usado.",
+  "rd_none": "No hay límite fijado. Los chats gratis en el servidor siguen cerrados.",
+  "rd_owner": "Solo el propietario fija el límite.",
+  "rd_reached": "Se alcanzó el límite. Los chats gratis en el servidor esperan al mes próximo; los planes de pago siguen.",
+  "rd_set": "Fijar el límite",
+  "rd_title": "El servidor de LynkRian este mes",
+  "rd_used": "{used} usados de {limit}",
+  "rd_whole": "Escriba un importe entero."
  }
 }

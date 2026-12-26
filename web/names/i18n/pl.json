@@ -92,6 +92,7 @@
   "nm_vcard": "Karty wirtualne",
   "nm_vote": "Głosowanie",
   "nm_welcome_start": "Zacznij tutaj",
-  "nm_welcome_title": "Witamy w {name}"
+  "nm_welcome_title": "Witamy w {name}",
+  "nm_rian": "Mózg AI"
  }
 }

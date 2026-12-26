@@ -71,6 +71,7 @@
   "nma_vote": "Przeprowadzaj bezpieczne głosowania i wybory dla każdej grupy.",
   "nmi_what_a": "{name} ({plain}): {about}",
   "nmi_what_q": "Czym jest {name}?",
-  "nma_layout": "Ułóż miejsca, stoły, łóżka, stragany i parking tak, jak chcesz."
+  "nma_layout": "Ułóż miejsca, stoły, łóżka, stragany i parking tak, jak chcesz.",
+  "nma_rian": "AI wewnątrz LynkAssist, które odpowiada na otwarte pytania i sprawdza liczby."
  }
 }

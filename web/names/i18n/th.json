@@ -92,6 +92,7 @@
   "nm_vcard": "บัตรเสมือน",
   "nm_vote": "การลงคะแนน",
   "nm_welcome_start": "เริ่มที่นี่",
-  "nm_welcome_title": "ยินดีต้อนรับสู่ {name}"
+  "nm_welcome_title": "ยินดีต้อนรับสู่ {name}",
+  "nm_rian": "สมอง AI"
  }
 }

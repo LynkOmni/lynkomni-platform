@@ -466,6 +466,17 @@
   "asv_now": "Sivula manje",
   "asv_link_ok": "Vumela sivele futhi",
   "asv_link_stop": "Misa isikhangiso",
-  "asv_link_hint": "Ikhasi elisha lithengisa okunye"
+  "asv_link_hint": "Ikhasi elisha lithengisa okunye",
+  "rd_done": "Umkhawulo ulondoloziwe.",
+  "rd_model": "Imodeli ye-AI",
+  "rd_most": "Izindleko eziphakeme ngenyanga ({currency})",
+  "rd_near": "Cishe wonke umkhawulo usetshenzisiwe.",
+  "rd_none": "Awukho umkhawulo obekiwe. Izingxoxo zamahhala kuseva zihlala zivaliwe.",
+  "rd_owner": "Umnikazi kuphela obeka umkhawulo.",
+  "rd_reached": "Umkhawulo ufinyelelwe. Izingxoxo zamahhala kuseva zilinda inyanga ezayo; izinhlelo ezikhokhelwayo ziyaqhubeka.",
+  "rd_set": "Beka umkhawulo",
+  "rd_title": "Iseva ye-LynkRian kule nyanga",
+  "rd_used": "Kusetshenziswe u-{used} ku-{limit}",
+  "rd_whole": "Bhala inani eliphelele."
  }
 }

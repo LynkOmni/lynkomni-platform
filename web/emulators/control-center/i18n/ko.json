@@ -466,6 +466,17 @@
   "asv_now": "지금 여는 페이지",
   "asv_link_ok": "다시 표시하기",
   "asv_link_stop": "광고 중지하기",
-  "asv_link_hint": "새 페이지는 다른 것을 팝니다"
+  "asv_link_hint": "새 페이지는 다른 것을 팝니다",
+  "rd_done": "한도를 저장했습니다.",
+  "rd_model": "AI 모델",
+  "rd_most": "월 최대 비용({currency})",
+  "rd_near": "한도를 거의 다 썼습니다.",
+  "rd_none": "한도가 정해지지 않았습니다. 서버의 무료 채팅은 닫혀 있습니다.",
+  "rd_owner": "한도는 소유자만 정합니다.",
+  "rd_reached": "한도에 도달했습니다. 서버의 무료 채팅은 다음 달까지 기다리고 유료 요금제는 계속됩니다.",
+  "rd_set": "한도 정하기",
+  "rd_title": "이번 달 LynkRian 서버",
+  "rd_used": "{limit} 중 {used} 사용",
+  "rd_whole": "정수 금액을 입력하세요."
  }
 }

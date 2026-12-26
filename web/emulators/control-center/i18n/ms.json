@@ -466,6 +466,17 @@
   "asv_now": "Kini membuka",
   "asv_link_ok": "Benarkan dipaparkan semula",
   "asv_link_stop": "Hentikan iklan",
-  "asv_link_hint": "Halaman baharu menjual barang lain"
+  "asv_link_hint": "Halaman baharu menjual barang lain",
+  "rd_done": "Had disimpan.",
+  "rd_model": "Model AI",
+  "rd_most": "Kos tertinggi sebulan ({currency})",
+  "rd_near": "Hampir semua had telah digunakan.",
+  "rd_none": "Tiada had ditetapkan. Sembang percuma pada pelayan kekal ditutup.",
+  "rd_owner": "Hanya pemilik menetapkan had.",
+  "rd_reached": "Had telah dicapai. Sembang percuma pada pelayan menunggu bulan depan; pelan berbayar diteruskan.",
+  "rd_set": "Tetapkan had",
+  "rd_title": "Pelayan LynkRian bulan ini",
+  "rd_used": "{used} digunakan daripada {limit}",
+  "rd_whole": "Tulis jumlah penuh."
  }
 }

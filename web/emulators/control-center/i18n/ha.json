@@ -466,6 +466,17 @@
   "asv_now": "Tana buɗewa yanzu",
   "asv_link_ok": "Bari ta sake fitowa",
   "asv_link_stop": "Dakatar da tallar",
-  "asv_link_hint": "Sabon shafin yana sayar da wani abu dabam"
+  "asv_link_hint": "Sabon shafin yana sayar da wani abu dabam",
+  "rd_done": "An adana iyakar.",
+  "rd_model": "Samfurin AI",
+  "rd_most": "Mafi yawan kuɗi a wata ({currency})",
+  "rd_near": "Kusan an gama iyakar.",
+  "rd_none": "Ba a sa iyaka ba. Tattaunawar kyauta a kan sabar tana nan a rufe.",
+  "rd_owner": "Mai shi kaɗai ke sa iyaka.",
+  "rd_reached": "An kai iyaka. Tattaunawar kyauta a kan sabar tana jiran wata mai zuwa; tsare-tsaren da ake biya suna ci gaba.",
+  "rd_set": "Sa iyakar",
+  "rd_title": "Sabar LynkRian a wannan watan",
+  "rd_used": "An yi amfani da {used} cikin {limit}",
+  "rd_whole": "Rubuta cikakken adadi."
  }
 }

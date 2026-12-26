@@ -594,6 +594,14 @@
    "icon": null,
    "part_of": "booking",
    "spoken": "Link Layout"
+  },
+  {
+   "id": "rian",
+   "name": "LynkRian",
+   "kind": "feature",
+   "part_of": "assist",
+   "icon": "product-assist",
+   "spoken": "Link Rian"
   }
  ],
  "max_plain_reason": "A plain word fits two short lines in a launcher tile in every language; the fit guard checks the layout itself.",

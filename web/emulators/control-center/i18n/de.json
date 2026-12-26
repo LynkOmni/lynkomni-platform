@@ -466,6 +466,17 @@
   "asv_now": "Öffnet jetzt",
   "asv_link_ok": "Wieder zeigen lassen",
   "asv_link_stop": "Anzeige stoppen",
-  "asv_link_hint": "Die neue Seite verkauft etwas anderes"
+  "asv_link_hint": "Die neue Seite verkauft etwas anderes",
+  "rd_done": "Die Grenze ist gespeichert.",
+  "rd_model": "KI-Modell",
+  "rd_most": "Höchste Kosten im Monat ({currency})",
+  "rd_near": "Fast die ganze Grenze ist verbraucht.",
+  "rd_none": "Es ist keine Grenze gesetzt. Kostenlose Chats auf dem Server bleiben geschlossen.",
+  "rd_owner": "Nur der Inhaber setzt die Grenze.",
+  "rd_reached": "Die Grenze ist erreicht. Kostenlose Chats auf dem Server warten bis zum nächsten Monat; bezahlte Tarife laufen weiter.",
+  "rd_set": "Grenze setzen",
+  "rd_title": "LynkRians Server in diesem Monat",
+  "rd_used": "{used} von {limit} verbraucht",
+  "rd_whole": "Geben Sie einen ganzen Betrag ein."
  }
 }

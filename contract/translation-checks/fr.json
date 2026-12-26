@@ -38,8 +38,8 @@
     "voice"
    ],
    "date": "2026-12-25",
-   "fingerprint": "ebeaaf0111a642315f6cfc35eb8d1322eb3a16fc6cf533e4f470023a805507ad",
-   "retranslated": 0,
+   "fingerprint": "526e3615be80ffd256868ff1e3a0e5fe78be22f6156faf6b80e553ff2673a0fc",
+   "retranslated": 2,
    "texts": 650
   },
   "assist": {
@@ -388,9 +388,9 @@
     "voice"
    ],
    "date": "2026-12-25",
-   "fingerprint": "061296c5fb91622e77450d0ccf5cb6211929d35a82baeb0bf87c75d8878349ca",
-   "retranslated": 1,
-   "texts": 805
+   "fingerprint": "de285dd4e71de9619b03d5bd9b1f04f642d4900a571deba9754a25be563ef45f",
+   "retranslated": 6,
+   "texts": 800
   },
   "mesh-relay": {
    "checks": [
@@ -430,9 +430,9 @@
     "voice"
    ],
    "date": "2026-12-25",
-   "fingerprint": "e82c44d58e19624b6d2322a38e3f1b329aa44b818a9567b20b3743888e6f9aec",
-   "retranslated": 0,
-   "texts": 65
+   "fingerprint": "b3ccf836c5a872298b19ee5e3e9f287e9882c94e8f15f25732e30908b774444d",
+   "retranslated": 6,
+   "texts": 66
   },
   "names": {
    "checks": [
@@ -443,10 +443,10 @@
     "two_passes",
     "voice"
    ],
-   "date": "2026-12-24",
-   "fingerprint": "acb99720a4579d6d91e0077c6e7131cff401b7d5186e2cc9d59ab05eadb3221d",
+   "date": "2026-12-25",
+   "fingerprint": "16307da7f69098fc57504bfaa4aa5777c3a0d4454725e71eb96677509b04254a",
    "retranslated": 1,
-   "texts": 86
+   "texts": 87
   },
   "navigation": {
    "checks": [

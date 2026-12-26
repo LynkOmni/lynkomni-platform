@@ -92,6 +92,7 @@
   "nm_vcard": "Virtuelne kartice",
   "nm_vote": "Glasanje",
   "nm_welcome_start": "Počnite ovde",
-  "nm_welcome_title": "Dobro došli u {name}"
+  "nm_welcome_title": "Dobro došli u {name}",
+  "nm_rian": "AI mozak"
  }
 }

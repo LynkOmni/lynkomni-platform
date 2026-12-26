@@ -13390,5 +13390,6 @@
  "mk_way_network": "Wi-Fi or wired network",
  "mk_way_serial": "Serial cable with a USB adapter",
  "mk_way_usb": "USB cable",
- "mk_model": "Model"
+ "mk_model": "Model",
+ "of_page_ag_chat": "Chat with LynkAssist"
 }

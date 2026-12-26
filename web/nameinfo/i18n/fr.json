@@ -71,6 +71,7 @@
   "nma_vote": "Organisez des votes et des élections sûrs pour tout groupe.",
   "nmi_what_a": "{name} ({plain}) : {about}",
   "nmi_what_q": "Qu'est-ce que {name} ?",
-  "nma_layout": "Disposez sièges, tables, lits, stands et parking à votre façon."
+  "nma_layout": "Disposez sièges, tables, lits, stands et parking à votre façon.",
+  "nma_rian": "L'IA intégrée à LynkAssist qui répond aux questions ouvertes et vérifie les chiffres."
  }
 }

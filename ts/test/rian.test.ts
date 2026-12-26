@@ -5,6 +5,9 @@ const f = (v: R.RiFrac | null): string | null => (v ? `${v.n}/${v.d}` : null), p
 test("numbers, sums and rounding agree with the Python reference", () => {
   for (const [t, d, want] of V.numbers) assert.equal(f(R.riNumber(t, d)), want, `${t} ${d}`);
   for (const [t, d, want] of V.texts) assert.deepEqual(R.riNumbersIn(t, d).map(f), want, t);
+  for (const [t, want] of V.months) assert.deepEqual(R.riMonthsBetween(t), want, t);
+  for (const [t, want] of V.minutes) assert.deepEqual(Object.fromEntries(R.riMinutesBeside(t)), want, t);
+  for (const [texts, want] of V.decimals) assert.equal(R.riOwnDecimal(texts), want, texts.join());
   const known = Object.fromEntries(Object.entries(V.known as Record<string, string>).map(([k, v]) => [k, R.riParse(v)]));
   for (const [s, want] of V.sums) assert.equal(f(R.riWorkOut(s, known, [R.riParse("5")])), want, s);
   for (const [s, text, rounded] of V.shown) assert.deepEqual(R.riShown(R.riParse(s)), { text, rounded }, s);
