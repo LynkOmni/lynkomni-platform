@@ -867,7 +867,7 @@
    "id": "cctv",
    "family": "lynkcctv",
    "name": "LynkCCTV API",
-   "can": "The account's own cameras, live and recorded video, clips, alarms and camera health, and plate reads on the owner's own cameras; video counts as bandwidth; never facial recognition",
+   "can": "What the account's own cameras are and how they are, their alarms, and which pieces of video were sealed with their fingerprints, only for the cameras the owner chose for this app; never the video, a picture, a plate, a face or a silent call for help",
    "usage": "plan_limits",
    "build_section": 9,
    "scopes": [

@@ -494,8 +494,8 @@
   "cctv-phone": {
    "first_tap": "[data-act=\"pin:1\"]",
    "root": "#screen",
-   "file_kb": 2372,
-   "file_kb_reason": "Raised from 2340 to 2372 KB on 26 December 2026 (lane M5): the page behind the sign of a filmed place, and LynkAssist's help for the staff, with their words in every language."
+   "file_kb": 2385,
+   "file_kb_reason": "Raised from 2372 to 2385 KB on 26 December 2026 (lane M5): LynkCCTV's door for other apps and AI tools, in every language"
   },
   "cctv-recorder": {
    "first_tap": "[data-act=\"pin:1\"]",
@@ -518,8 +518,8 @@
   "cctv-room": {
    "first_tap": "[data-act=\"pin:1\"]",
    "root": "#screen",
-   "file_kb": 2375,
-   "file_kb_reason": "Raised from 2340 to 2375 KB on 26 December 2026 (lane M5): the page behind the sign of a filmed place, and LynkAssist's help for the staff, with their words in every language."
+   "file_kb": 2385,
+   "file_kb_reason": "Raised from 2375 to 2385 KB on 26 December 2026 (lane M5): LynkCCTV's door for other apps and AI tools, in every language"
   },
   "gate-control": {
    "first_tap": "[data-act=\"pin:1\"]",

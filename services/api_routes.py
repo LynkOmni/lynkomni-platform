@@ -349,6 +349,10 @@ def register(p):
     writes("exchange:quotes.write", price); writes("exchange:transfers.write", lambda m, b: transfer(m, xc.from_app(m, b["quote"], b.get("recipient"))), stop_transfer)
     reads("exchange:recipients.read", lambda m, q: [{"id": a.split("|", 1)[1]} for a, x in p.exchange_office.payees.items() if a.startswith(m + "|") and not x.get("stopped")])
 
+    # ---- LynkCCTV: only about the cameras the owner chose for this app; never the video, a picture or who
+    eye = p.cctv_door
+    reads("cctv:cameras.read", lambda m, q: eye.cameras(m, d.asker)); reads("cctv:alarms.read", lambda m, q: [x for x in eye.alarms(m, d.asker) if q.get("state") in (None, x["state"])]); reads("cctv:clips.read", lambda m, q: eye.clips(m, d.asker))
+
     # ---- LynkGate: what its sites wrote down. No answer holds a plate, a tag, a name or a code, and no permission opens a gate
     LANES = ("GatePassageRecorded", "LaneClosed", "LaneOpened", "LaneDirectionChanged")
     def lanes(m, q):

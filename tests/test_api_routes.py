@@ -47,6 +47,8 @@ class Base(unittest.TestCase):
         p.exchange_cloud.rate("USD", "EUR", [92, 100], p.exchange_cloud.now()); g, G = p.gate, [str(uuid.UUID(int=n + (7 << 76) + (8 << 60))) for n in range(1, 5)]; g.site(m, G[0])
         for t_, x in (("GatePassageRecorded", {"passage_id": G[1], "lane_id": G[2], "direction": "in", "opened_by": "paid", "flags": ["plate_unsure"]}), ("TollCharged", {"charge_id": G[3], "passage_id": G[1], "amount": 500, "currency": "RWF"})): p.c.store.append(m, "gate", t_, x)
         self.ok("gate:passes.write", "POST", body={"site": G[0], "kind": "visitor", "days": 1})
+        p.cctv._on_CameraAdded(m, {"camera_id": "cam-1", "site_id": "s1"}, T); p.cctv._on_CameraAlarmRaised(m, {"alarm_id": "al-1", "site_id": "s1", "camera_id": "cam-1", "kind": "intrusion", "level": "check"}, T)
+        p.c.store.append(m, "rec", "VideoPiecePacked", {"pack_id": "pk-1", "site_id": "s1", "camera_ids": ["cam-1"], "start": T - 60, "end": T, "print": "a" * 64}); p.cctv_door.choose(m, self.app, ["cam-1"], "owner")
         self.ok("documents:documents.write", "POST", body=Shape.F["samples"]["documents:documents.write"]); self.ok("voting:votes.write", "POST", body=Shape.F["samples"]["voting:votes.write"]); self.d.create_app(m, "Own", ["pos:sales.read"], own_business=m, now=T); return {"place": at, "person": w, "survey": sv, "listing": i, "order": o}
 
 

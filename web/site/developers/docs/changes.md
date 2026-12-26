@@ -4,6 +4,26 @@
 
 | New |
 |---|
+| cctv:alarms.read:at |
+| cctv:alarms.read:camera |
+| cctv:alarms.read:id |
+| cctv:alarms.read:kind |
+| cctv:alarms.read:level |
+| cctv:alarms.read:outcome |
+| cctv:alarms.read:site |
+| cctv:alarms.read:state |
+| cctv:cameras.read:id |
+| cctv:cameras.read:place |
+| cctv:cameras.read:since |
+| cctv:cameras.read:site |
+| cctv:cameras.read:state |
+| cctv:clips.read:cameras |
+| cctv:clips.read:from_at |
+| cctv:clips.read:id |
+| cctv:clips.read:made_at |
+| cctv:clips.read:sha256 |
+| cctv:clips.read:site |
+| cctv:clips.read:to_at |
 | exchange:quotes.write:amount_minor |
 | exchange:quotes.write:currency |
 | exchange:quotes.write:to_currency |

@@ -22,6 +22,7 @@ import type { LiveCameraCases } from "./camcaselive.js";
 import type { LiveOwnAlerts } from "./camownlive.js";
 import { caThem, caToday, type CaFact } from "./camassist.js";
 import type { LiveVisitor } from "./camvisitor.js";
+import type { CameraDoor } from "./camdoor.js";
 
 export const CAM_DESK_VIEWS = ["now", "cameras", "find", "cases", "proof", "site"] as const;
 export const CAM_DESK_WORD = { now: "ga_r_now", cameras: "cv_cameras", find: "cv_find", cases: "cv_j_title", proof: "cv_proof", site: "cv_site" } as const;
@@ -43,7 +44,7 @@ export interface CamDeskHost {
   /** Asks for this device's microphone before speaking (ts/src/permissions.ts AccessGate); a control room has its own on the desk. */
   microphone?: () => Promise<boolean>; redraw?: () => void;
 }
-export interface CamDeskWorks { cams: LiveCameras; alarms: LiveCameraAlarms; watch: LiveCameraWatch; answers: LiveCameraAnswers; scene: Record<string, CvScene>; site: string; cases: LiveCameraCases; own: LiveOwnAlerts; /** Requests from the page behind the sign, and its address. */ visit?: LiveVisitor }
+export interface CamDeskWorks { cams: LiveCameras; alarms: LiveCameraAlarms; watch: LiveCameraWatch; answers: LiveCameraAnswers; scene: Record<string, CvScene>; site: string; cases: LiveCameraCases; own: LiveOwnAlerts; /** Requests from the page behind the sign, and its address. */ visit?: LiveVisitor; /** Other apps and AI tools, and the cameras each may read about. */ door?: CameraDoor }
 /** The page behind the sample shop's sign. */
 const VISIT_AT = "shop.lynkomni.com/corner.shop/cctv";
 export type CamDesk = ReturnType<typeof camDesk>;
@@ -190,13 +191,18 @@ export function camDesk(h: CamDeskHost, w0: CamDeskWorks) {
     const V = WORKS.visit; if (THEM.of !== `${request}:${me()}`) THEM = { of: `${request}:${me()}`, all: V ? caThem(Q, V, request, me()) : [] }; const L2 = THEM.all; if (!L2.length) return "";   // one question is one look in the log, however often it is drawn
     return `<div class="cv-them" role="group" aria-label="${esc(t("cv_v_maybe"))}"><p><strong>${esc(t("cv_v_maybe"))}</strong></p>${L2.map((x) => { const s = Q.seen.find((y) => y.id === x.id)!; return `<button type="button" class="secondary" data-act="them:${x.id}">${facts(clock(s.from), camName(s.camera), s.colour ? t(COLOUR[s.colour as keyof typeof COLOUR]) : "")}</button>`; }).join("")}<p class="sub">${esc(t("cv_next_how"))}</p></div>`;
   }
+  /** Other apps and AI tools: the owner taps the cameras each may read about, and one tap shuts the door for all. */
+  function doorHtml(): string {
+    const D2 = WORKS.door, mine = CAMS.cameras.filter((c) => c.site === F.site); if (!D2?.apps.length || !boss()) return ""; const own = h.role() === "owner";
+    return `<section class="card" aria-labelledby="c_x"><h3 id="c_x">${esc(t("cv_dr_title"))}</h3><p class="sub">${esc(t("cv_dr_how"))}</p>${D2.apps.map((a) => `<div role="group" aria-label="${esc(a.name)}"><p><strong data-names="off">${esc(a.name)}</strong></p><p class="sub"><span>${facts(a.last === null ? "" : t("cv_dr_last", { time: clock(a.last) }), a.cameras.length ? "" : t("cv_dr_none"))}</span></p><div class="acts">${mine.map((c) => { const on = a.cameras.includes(c.id); return `<button class="secondary" aria-pressed="${on}" data-act="door:${a.id}:${c.id}"${own ? "" : " disabled"}>${on ? icon("ui-check") : ""}${esc(t(c.name))}</button>`; }).join("")}</div></div>`).join("")}<div class="acts">${btn("doorshut", "cv_dr_off", false, !D2.open())}</div></section>`;
+  }
   function siteView(): string {
     const s = CAMS.site(F.site)!, mode = CAMS.mode(s.id), T = now(), looks = CAMS.audit(me(), T - 24 * H, T + 1), V = WORKS.visit, wrote = V?.open(s.id, me()) ?? [], asks = CAMS.requests.filter((r) => r.site === s.id && !V?.dropped(r.id)), tried = A.tried.filter((x) => CAMS.camera(x.camera)?.site === s.id);
     return `<h2>${esc(s.name)}</h2>${sitePick()}<section class="card" aria-labelledby="c_o"><h3 id="c_o">${esc(t("cv_mode"))}</h3><p class="sub">${esc(t("cv_mode_how"))}</p><div class="acts" role="group" data-order="fixed" data-why="most_used">${(["open", "closed", "away"] as const).map((m) => `<button class="secondary" aria-pressed="${mode === m}" data-act="mode:${m}">${esc(t(MODE[m]))}</button>`).join("")}</div></section>
       <section class="card" aria-labelledby="c_d"><h3 id="c_d">${esc(t("cv_recorder"))}</h3>${CAMS.recorders.filter((r) => r.site === s.id).map((r) => { const f = CAMS.forecast(r.id); return `<p>${facts(t(CAMS.quiet(r.id) ? "cv_rec_quiet" : "cv_rec_ok"), t("cv_disk", { n: num(Math.round((r.used * 100) / r.disk)) }), f.days === null ? "" : t("cv_fits", { n: num(f.days) }))}</p>`; }).join("")}<p class="sub">${esc(t("cv_keeps", { n: num(CAMS.keepDays(s.id)) }))}</p></section>${signedHtml(s.id)}
       ${tried.length ? `<section class="card" aria-labelledby="c_y"><h3 id="c_y">${esc(t("cv_tried_t"))}</h3><p>${esc(t("cv_tried", { n: num(tried.length) }))}</p></section>` : ""}${asks.length ? `<section class="card" aria-labelledby="c_q"><h3 id="c_q">${esc(t("cv_asks"))}</h3>${asks.map((r) => `<div class="row"><div><strong>${esc(t(r.kind === "see" ? "cv_ask_see" : "cv_ask_remove"))}</strong><span class="sub">${facts(r.cameras.map(camName).join(", "), `${when(r.start)} – ${clock(r.end)}`)}</span>${wrote.filter((x) => x.request === r.id).map((x) => `<span>${esc(t("cv_v_wore", { x: x.wear }))}</span>`).join("")}<span>${esc(r.state === "asked" ? t("cv_answer_by", { date: h.date(r.due * 1000) }) : r.answer)}</span></div>${r.state === "asked" && boss() && F.ask !== r.id ? btn(`ask:${r.id}`, "cv_answer") : ""}</div>${F.ask === r.id ? `${r.kind === "see" && wrote.some((x) => x.request === r.id) ? `<p class="sub">${esc(t("cv_v_make_how"))}</p>${themHtml(r.id)}${error("only", "cOnly")}${field("cOnly", "only", "cv_v_only", t("cv_v_only_eg"), F.only)}` : ""}${error("words", "cWords")}${field("cWords", "words", "cv_answer_words", t("cv_answer_hint"), F.words)}<div class="acts">${btn("answer:yes", "cv_say_yes", true)}${btn("answer:no", "cv_say_no")}${btn("ask:", "cancel")}</div>` : ""}`).join("")}</section>` : ""}
       ${V?.sign(s.id) && h.qr ? `<section class="card" aria-labelledby="c_vz"><h3 id="c_vz">${esc(t("cv_v_door"))}</h3><p class="sub">${esc(t("cv_v_door_how"))}</p><div class="cv-sign">${h.qr("https://" + VISIT_AT, t("cv_v_door"))}<bdi dir="ltr">${esc(VISIT_AT)}</bdi></div></section>` : ""}
-      ${looks ? `<section class="card" aria-labelledby="c_l"><h3 id="c_l">${esc(t("cv_looks"))}</h3>${looks.filter((x) => x.what === "looked" || x.what === "refused").slice(-6).reverse().map((x) => { const id = (x.ref.split(":")[0] === "find" ? "" : x.ref.split(":")[x.ref.startsWith("follow") ? 1 : 0]) ?? ""; return `<div class="row"><div><strong>${esc(NAME[x.by ?? ""] ?? "")}</strong><span class="sub">${facts(clock(x.t), CAMS.camera(id) ? camName(id) : t("cv_find"), x.what === "refused" ? t("cv_refused") : "")}</span></div></div>`; }).join("") || `<p class="sub">${esc(t("ga_none"))}</p>`}</section>` : ""}${K.ownHtml(s.id)}${lyingHtml(s.id)}${blursHtml(s.id)}${aiHtml(s.id)}<div class="acts">${outHtml()}</div>`;
+      ${doorHtml()}${looks ? `<section class="card" aria-labelledby="c_l"><h3 id="c_l">${esc(t("cv_looks"))}</h3>${looks.filter((x) => x.what === "looked" || x.what === "refused").slice(-6).reverse().map((x) => { const id = (x.ref.split(":")[0] === "find" ? "" : x.ref.split(":")[x.ref.startsWith("follow") ? 1 : 0]) ?? ""; return `<div class="row"><div><strong>${esc(NAME[x.by ?? ""] ?? "")}</strong><span class="sub">${facts(clock(x.t), CAMS.camera(id) ? camName(id) : t("cv_find"), x.what === "refused" ? t("cv_refused") : "")}</span></div></div>`; }).join("") || `<p class="sub">${esc(t("ga_none"))}</p>`}</section>` : ""}${K.ownHtml(s.id)}${lyingHtml(s.id)}${blursHtml(s.id)}${aiHtml(s.id)}<div class="acts">${outHtml()}</div>`;
   }
 
   const tell = (at: string, word: string, how: string): void => { F.where = at; F.msg = t(word); F.how = t(how); };
@@ -258,6 +264,8 @@ const live = (): string => JSON.stringify([N.open(null, h.here?.() ?? false).map
     else if (k === "unshare") CAMS.stopShare(v, me());
     else if (k === "site") { clear(); F.site = v; S.view = "site"; }
     else if (k === "them") { const s = Q.seen.find((y) => y.id === v); if (s && THEM.all.some((y) => y.id === v)) F.only = [clock(s.from), camName(s.camera), s.colour ? t(COLOUR[s.colour as keyof typeof COLOUR]) : ""].filter(Boolean).join(" · "); }
+    else if (k === "door") WORKS.door?.choose(v, x, h.role());
+    else if (k === "doorshut") WORKS.door?.shut(h.role());
     else if (k === "mode") CAMS.setMode(F.site, v as "open" | "closed" | "away", me());
     else if (k === "answer") {
       const V = WORKS.visit, q = CAMS.requests.find((x) => x.id === F.ask), theirs = !!q && !!V?.asks.some((x) => x.request === q.id); let r: CmRes;

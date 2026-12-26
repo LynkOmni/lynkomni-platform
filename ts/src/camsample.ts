@@ -1,5 +1,6 @@
 /** The sample shop and warehouse every LynkCCTV screen shows until real cameras are joined (build section 9): two sites, seven cameras, a
  *  person in the yard now, a camera that lost its line, and what was seen earlier. Names and places are samples; nothing here is real. */
+import { CameraDoor } from "./camdoor.js";
 import { LiveCameras } from "./camlive.js";
 import { LiveCameraAlarms, type CaSeen } from "./camalarmlive.js";
 import { LiveCameraWatch } from "./camwatchlive.js";
@@ -10,7 +11,7 @@ import { LiveOwnAlerts } from "./camownlive.js";
 import { LiveVisitor } from "./camvisitor.js";
 import { sha256, shaHex, shaUtf8 } from "./sha256.js";
 
-export interface CamSample { cams: LiveCameras; alarms: LiveCameraAlarms; watch: LiveCameraWatch; answers: LiveCameraAnswers; scene: Record<string, CvScene>; cam: Record<string, string>; site: string; cases: LiveCameraCases; own: LiveOwnAlerts; visit: LiveVisitor }
+export interface CamSample { cams: LiveCameras; alarms: LiveCameraAlarms; watch: LiveCameraWatch; answers: LiveCameraAnswers; scene: Record<string, CvScene>; cam: Record<string, string>; site: string; cases: LiveCameraCases; own: LiveOwnAlerts; visit: LiveVisitor; door: CameraDoor }
 /** g1 is a guard, m1 a manager, o1 the owner and c1 a cashier who only appears in alarms. */
 export const CAM_PEOPLE = [{ id: "g1", role: "guard" }, { id: "m1", role: "manager" }, { id: "o1", role: "owner" }, { id: "c1", role: "cashier" }] as const;
 /** The colours of a sample sighting in thirds, as core/looks.py writes them: black, white, grey, red, orange, yellow, green, blue, purple. */
@@ -35,5 +36,5 @@ export function camSample(plateNote: string, wore = ""): CamSample {
   Q.lookOut({ plate: "LK 317 B", note: plateNote, until: base + 30 * 24 * H }, "o1"); if (Q.plates[0]) Q.plates[0].from = base - 20 * H;
   seen("cars", 7 * H, "vehicle", "red", [4200, 8200], "LK 204 A", "car"); seen("yard", 7 * H - 180, "vehicle", "red", [3000, 8600], undefined, "car"); seen("cars", 3 * H, "vehicle", "white", [6800, 8000], "LK 317 B", "van"); seen("door", 4 * H, "person", null, [5200, 8800]); seen("floor", 4 * H - 40, "person", null, [4800, 8900]); seen("till", 4 * H - 150, "person", null, [5000, 8800]); CASES.others = [{ kind: "sale", t: base - 4 * H + 160, camera: CAM["till"]!, ref: "SALE-1042" }]; seen("yard", 2 * H, "animal", null, [6100, 9000]); seen("door", 4 * H - 900, "person", "yellow", [4700, 8800]);
   SHIFT = -26 * H; VISIT.setSign(first, { who: "Corner Shop", why: "-", contact: "-", places: [{ id: "door", name: "cv_s_door", cameras: [CAM["door"]!] }] }, "o1"); SHIFT = -2 * H; VISIT.ask(first, { kind: "see", places: ["door"], start: base - 4 * H, end: base - 3 * H, wear: wore || "Yellow raincoat" }); SHIFT = -150; A.sight({ id: "v1", camera: CAM["yard"]!, t: now(), track: "a", kind: "person", at: [5200, 8900], sure: 90, by: "Sample 1.0" }); A.sight({ id: "v0", camera: CAM["yard"]!, t: now(), track: "b", kind: "animal", at: [2000, 8000], sure: 62, by: "Sample 1.0", trial: true }); SHIFT = -40 * 60; A.camera(CAM["cars"]!, "offline"); SHIFT = 0;
-  return { cams: CAMS, alarms: A, watch: Q, answers: N, scene: SCENE, cam: CAM, site: first, cases: CASES, own: OWN, visit: VISIT };
+  return { cams: CAMS, alarms: A, watch: Q, answers: N, scene: SCENE, cam: CAM, site: first, cases: CASES, own: OWN, visit: VISIT, door: new CameraDoor([{ id: "app1", name: "Sample Desk AI", ai: true, cameras: [CAM["door"]!], last: base - 40 * 60 }, { id: "app2", name: "Sample Reports", ai: false, cameras: [], last: null }], () => CAMS.cameras.map((c) => c.id)) };
 }

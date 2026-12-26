@@ -47,7 +47,7 @@ class Developers:
         s.p, s.c, s.db, s.web, s.routes = p, p.c, p.c.store.db, web or PracticeWeb(), {}
         from services.practice_places import PracticePlaces
         s.places = PracticePlaces(s)
-        s.via = None
+        s.via = s.asker = None
         from services.agent_door import AgentDoor
         s.db.executescript("""
         create table if not exists dv_units(owner text, business text, month text, kind text, n integer, included integer, primary key(owner, business, month, kind));
@@ -355,9 +355,9 @@ class Developers:
             if r[7]: st, out = 200, s.places.answer(r[7], a, scope, method, path, body, kid, t, seen)
             elif env == "test": st, out = 200, {"test": True, "api": scope.split(":")[0], "path": path}
             else:
-                s._payer, s.via = (a["own"] or a["owner"], t), door                # via: the AI agent that asks, so a service can say who wrote
+                s._payer, s.via = (a["own"] or a["owner"], t), door; s.asker = a["app"]                # asker: the app that asks; via: the AI agent that asks, so a service can say who wrote
                 try: st, out = 200, s.routes[scope](business, method, path, body)
-                finally: s.via = None
+                finally: s.via = s.asker = None
         except D.ApiError:
             if rep: s.db.execute("delete from dv_repeat where app=? and env=? and k=?", (a["app"], slot, rep))
             raise

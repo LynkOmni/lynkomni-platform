@@ -273,6 +273,8 @@ class Platform(_Base):
         s.translator = None                                   # the translation engine of texts people type; set where its server runs (ledger later item translation_server)
         s.developers = Developers(s)                          # LynkDev: the one front door of every API (blueprint 50 and 92; section 11)
         register_dev_11(s.flow, s); register_docs(s.flow, s)
+        from services.cctv_door import CctvDoor
+        s.cctv_door = CctvDoor(s)                             # what other apps and AI tools may read about the cameras: only those the owner chose (section 11)
         from services.api_routes import register as register_apis
         register_apis(s)                                      # LynkAPI: what each permission really answers, from the service that owns the records (section 11)
     def mesh_for(s, ccbox, **kw):

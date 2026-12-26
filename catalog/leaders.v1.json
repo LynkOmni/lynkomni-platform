@@ -4131,8 +4131,8 @@
      "id": "ai_door",
      "leader": "An open door for a customer's own AI tools",
      "lynkomni": "A read-only door for the AI tools a business already uses, with its consent, by camera group, written down and switched off in one tap",
-     "built": false,
-     "build_in": "11"
+     "built": true,
+     "where": "services/cctv_door.py, ts/src/camdoor.ts, services/agent_door.py (tests/test_cctv_door.py)"
     }
    ],
    "tasks_target": 40,

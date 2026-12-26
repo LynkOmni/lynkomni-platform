@@ -419,6 +419,26 @@ Read next: https://lynkomni.com/developers/docs/notices.md
 
 | New |
 |---|
+| cctv:alarms.read:at |
+| cctv:alarms.read:camera |
+| cctv:alarms.read:id |
+| cctv:alarms.read:kind |
+| cctv:alarms.read:level |
+| cctv:alarms.read:outcome |
+| cctv:alarms.read:site |
+| cctv:alarms.read:state |
+| cctv:cameras.read:id |
+| cctv:cameras.read:place |
+| cctv:cameras.read:since |
+| cctv:cameras.read:site |
+| cctv:cameras.read:state |
+| cctv:clips.read:cameras |
+| cctv:clips.read:from_at |
+| cctv:clips.read:id |
+| cctv:clips.read:made_at |
+| cctv:clips.read:sha256 |
+| cctv:clips.read:site |
+| cctv:clips.read:to_at |
 | exchange:quotes.write:amount_minor |
 | exchange:quotes.write:currency |
 | exchange:quotes.write:to_currency |
@@ -2286,6 +2306,41 @@ This API answers in practice today. Real businesses follow when the APIs open.
 curl "https://api.lynkomni.com/v1/cctv/cameras" \
   -H "Authorization: Bearer $LYNKOMNI_KEY"
 ```
+
+## cctv:cameras.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| site | text | No |
+| place | text | Yes |
+| state | text | No |
+| since | time | No |
+
+## cctv:clips.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| site | text | No |
+| cameras | list | No |
+| from_at | time | No |
+| to_at | time | No |
+| sha256 | text | No |
+| made_at | time | No |
+
+## cctv:alarms.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| site | text | No |
+| camera | text | No |
+| kind | text | No |
+| level | text | No |
+| state | text | No |
+| outcome | text | Yes |
+| at | time | No |
 
 Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md
 

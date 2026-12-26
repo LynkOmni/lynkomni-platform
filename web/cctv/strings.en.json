@@ -519,5 +519,10 @@
  "cv_v_door_how": "People who scan it can ask for their own video.",
  "cv_t_today": "LynkAssist: what else needs you",
  "cv_t_late": "The answer is late",
- "cv_v_maybe": "LynkAssist: look here first"
+ "cv_v_maybe": "LynkAssist: look here first",
+ "cv_dr_title": "Apps that read this",
+ "cv_dr_how": "An app or AI tool you allowed sees only the cameras you choose here: how they are and their alarms. Never the video.",
+ "cv_dr_off": "Switch all off",
+ "cv_dr_none": "Sees no camera",
+ "cv_dr_last": "Last look {time}"
 }

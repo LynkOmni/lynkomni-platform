@@ -781,6 +781,32 @@ type ExchangeRates struct {
 	Over       int64  `json:"over"`
 	At         int64  `json:"at"`
 }
+type CctvCameras struct {
+	Id    string  `json:"id"`
+	Site  string  `json:"site"`
+	Place *string `json:"place,omitempty"`
+	State string  `json:"state"`
+	Since int64   `json:"since"`
+}
+type CctvAlarms struct {
+	Id      string  `json:"id"`
+	Site    string  `json:"site"`
+	Camera  string  `json:"camera"`
+	Kind    string  `json:"kind"`
+	Level   string  `json:"level"`
+	State   string  `json:"state"`
+	Outcome *string `json:"outcome,omitempty"`
+	At      int64   `json:"at"`
+}
+type CctvClips struct {
+	Id      string `json:"id"`
+	Site    string `json:"site"`
+	Cameras []any  `json:"cameras"`
+	FromAt  int64  `json:"from_at"`
+	ToAt    int64  `json:"to_at"`
+	Sha256  string `json:"sha256"`
+	MadeAt  int64  `json:"made_at"`
+}
 type GateSites struct {
 	Id      string `json:"id"`
 	HeardAt *int64 `json:"heard_at,omitempty"`
