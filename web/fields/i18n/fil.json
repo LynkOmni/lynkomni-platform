@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "6e72271cd25d3d5be1072117cd7dde6cfedcac176ed46125e23ec4a25e15d096",
+ "source_sha256": "b315ecdc928b5bd6af68af7eda5c02c71b395c9ae51d0bfde96fae8fca4403b8",
  "texts": {
   "fd_add_item": "Magdagdag muna ng item sa basket.",
   "fd_ask_manager": "Makakatulong ang isang manager o ang may-ari.",
@@ -24,6 +24,9 @@
   "fd_enter_cash": "I-type ang buong halagang ibinigay ng customer.",
   "fd_error": "Mali",
   "fd_example": "Halimbawa: {sample}",
+  "fd_eye_caps": "Naka-on ang Caps Lock.",
+  "fd_eye_hide": "Itago",
+  "fd_eye_show": "Ipakita",
   "fd_find": "Hanapin",
   "fd_find_none": "Walang tumugma. Subukan ang mas kaunting titik.",
   "fd_go_online": "Kumonekta sa internet, saka subukan ulit.",

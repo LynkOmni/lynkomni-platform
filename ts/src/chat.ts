@@ -62,15 +62,15 @@ function chLuhn(d: string): boolean {
   return total % 10 === 0;
 }
 const chCased = (ch: string): boolean => ch.toUpperCase() !== ch.toLowerCase();
-const chLetter = (ch: string): boolean => /\p{L}/u.test(ch);
-/** A code word in cased scripts only as a whole word ('pin' not in 'spinach'); in scripts without spaces anywhere. */
+/** A code word in cased scripts only as a whole word ('pin' not in 'spinach'); in scripts without spaces anywhere, and a letter of
+ *  such a script ends a word too ('PIN' is found in 'PINは' and 'PIN을'). */
 export function hasWord(text: string, word: string): boolean {
   const low = [...text.toLowerCase()]; const w = [...(word ?? "").toLowerCase()];
   if (!w.length) return false;
   for (let i = 0; i + w.length <= low.length; i++) {
     if (w.some((c, j) => low[i + j] !== c)) continue;
     const before = (i > 0 ? low[i - 1] : "") ?? ""; const after = (i + w.length < low.length ? low[i + w.length] : "") ?? "";
-    if (!(chCased(w[0] ?? "") && before && chLetter(before)) && !(chCased(w[w.length - 1] ?? "") && after && chLetter(after))) return true;
+    if (!(chCased(w[0] ?? "") && before && chCased(before)) && !(chCased(w[w.length - 1] ?? "") && after && chCased(after))) return true;
   }
   return false;
 }

@@ -1,0 +1,65 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { adFormatFind, adFormatMisses, adFormatStatus, adSpread } from "../src/adformats.js";
+import { adCampaignProblems, adOnNow, adShares, adSpot } from "../src/adcampaign.js";
+import { adLowered, adMay, adNeeds, adRuleHits } from "../src/adcontrol.js";
+import { adCells, adRows, adStateNow, adTooDear } from "../src/admanage.js";
+import { adInboxOrder } from "../src/adinboxview.js";
+import { adDiffers, adGuess, adGuessCheck, adKnown, adPairs, adVerdict } from "../src/adlearn.js";
+import { adResultTable, adResultTotal } from "../src/adresults.js";
+import { AdReach, adAbroad, adSplit, adTruth } from "../src/adreach.js";
+const load = (n: string): any => JSON.parse(readFileSync(new URL(`../../../contract/vectors/${n}.v1.json`, import.meta.url), "utf8"));
+
+test("formats agree with the Python reference", () => {
+  const v = load("ad-formats");
+  for (const c of v.misses) assert.deepEqual(adFormatMisses(c.f, c.b), c.out, c.f);
+  for (const c of v.status) assert.equal((adFormatStatus as any)(...c.a), c.out);
+  for (const c of v.find) assert.deepEqual((adFormatFind as any)(...c.a), c.out);
+  const all = [...new Set(v.status.flatMap((c: any) => c.a[2]))] as string[];
+  for (const c of v.spread) { const got = adSpread(c.b, "max", all.length ? Object.keys(PL()) : [], Object.keys(PL())); assert.deepEqual(got, c.out); }
+});
+const PL = (): Record<string, 1> => Object.fromEntries((load("ad-formats").status as any[]).flatMap((c) => c.a[2]).map((k: string) => [k, 1]));
+
+test("one budget over many platforms agrees with the Python reference", () => {
+  const v = load("ad-reach");
+  for (const r of v.runs) {
+    const q = new AdReach(r.total, adSplit(r.total, r.weights));
+    for (const s of r.steps) { const res = (q as any)[s.do](...s.a); if (s.res !== null || s.do === "move") assert.deepEqual(res ?? null, s.res, s.do); assert.deepEqual(q.p, s.p, s.do); assert.equal(q.total, s.total, s.do); }
+  }
+  for (const c of v.truth) assert.deepEqual(adTruth(c.o, c.c), c.out);
+  for (const [c, x, out] of v.abroad) assert.equal(adAbroad(c, x), out);
+});
+
+test("campaigns, groups and LynkAds Spot agree with the Python reference", () => {
+  const v = load("ad-campaign");
+  for (const [h, m, out] of v.hours) assert.equal(adOnNow(h, m), out, JSON.stringify([h, m]));
+  for (const [c, day, out] of v.problems) assert.deepEqual(adCampaignProblems(c, day), out);
+  for (const [t, g, out] of v.shares) assert.deepEqual(adShares(t, g), out);
+  for (const [a, out] of v.spot) assert.deepEqual((adSpot as any)(...a), out, JSON.stringify(a));
+});
+
+test("one result page agrees with the Python reference", () => {
+  for (const c of load("ad-results")) { for (const by of ["platform", "campaign", "day"] as const) assert.deepEqual(adResultTable(c.camps, by, c.a, c.b), c[by], by); assert.deepEqual(adResultTotal(c.camps, c.a, c.b), c.total); }
+});
+
+test("tests of two adverts and guesses agree with the Python reference", () => {
+  const v = load("ad-learn");
+  for (const [a, b, x, y, rows, over, early] of v.tests) { assert.deepEqual(adPairs(a, b, x, y), rows); assert.equal(adVerdict(rows, true), over); assert.equal(adVerdict(rows, false), early); }
+  for (const [runs, day, known, money, days, guess, got, check] of v.guess) { assert.deepEqual(adKnown(runs, day), known); assert.deepEqual(adGuess(known, money, days), guess); assert.deepEqual(adGuessCheck(known, money, got), check); }
+  assert.deepEqual(adDiffers({ words: "a", who: ["RW"] }, { words: "b", who: ["RW"] }), ["words"]);
+});
+
+test("the inbox puts first what needs a person, as the Python reference does", () => {
+  for (const [rows, ids] of load("ad-inbox")) assert.deepEqual(adInboxOrder(rows).map((m) => m.id), ids);
+});
+
+test("roles, the second person and own rules agree with the Python reference", () => {
+  const v = load("ad-control"); for (const [r, a, out] of v.may) assert.equal(adMay(r, a), out, `${r} ${a}`); for (const [r, m, l, out] of v.needs) assert.equal(adNeeds(r, m, l), out);
+  for (const [r, d, a, t, out] of v.rules) assert.equal(adRuleHits(r, d, a, t), out); for (const [[a, b, c], out] of v.lowered) assert.equal(adLowered(a, b, c), out);
+});
+
+test("why it does not show, the price of a result and pasted rows agree with the Python reference", () => {
+  const v = load("ad-manage"); for (const [c, t, m, out] of v.state) assert.equal(adStateNow(c, t, m), out); for (const [[a, b, c], out] of v.dear) assert.equal(adTooDear(a, b, c), out);
+  for (const [x, out] of v.cells) assert.deepEqual(adCells(x), out, x); for (const [t, k, d, out] of v.rows) assert.deepEqual(adRows(t, k, d), out);
+});

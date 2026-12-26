@@ -1097,6 +1097,22 @@
       "android": "lynkomni_icon_ui_clock",
       "ios": "lynkomni-icon-ui-clock"
     },
+    "ui-eye": {
+      "group": "ui",
+      "accessibleName": "Hidden now, tap to show",
+      "svg": "icons/lynkomni-icon-ui-eye.svg",
+      "react": "UiEyeIcon",
+      "android": "lynkomni_icon_ui_eye",
+      "ios": "lynkomni-icon-ui-eye"
+    },
+    "ui-eye-bar": {
+      "group": "ui",
+      "accessibleName": "Showing now, tap to hide",
+      "svg": "icons/lynkomni-icon-ui-eye-bar.svg",
+      "react": "UiEyeBarIcon",
+      "android": "lynkomni_icon_ui_eye_bar",
+      "ios": "lynkomni-icon-ui-eye-bar"
+    },
     "lit-sell": {
       "group": "lowlit",
       "accessibleName": "Sell",
@@ -1573,6 +1589,14 @@
     "android/res/drawable/lynkomni_icon_ui_edit.xml": {
       "sha256": "1793fa00b2e90e152a77bb9afa4700487ca3adbc1677e8b6db9279adcbade431",
       "bytes": 533
+    },
+    "android/res/drawable/lynkomni_icon_ui_eye.xml": {
+      "sha256": "c58d3936658f8322494fc300257be1cf4e20febc45929a0db5e6cfa34ddb8dd2",
+      "bytes": 711
+    },
+    "android/res/drawable/lynkomni_icon_ui_eye_bar.xml": {
+      "sha256": "27fbe4f5caa5d5c028e7fbc0bf484814e181e9964bde7c80c2bb507d36f51f15",
+      "bytes": 817
     },
     "android/res/drawable/lynkomni_icon_ui_float.xml": {
       "sha256": "acbb665e711a6250a03092a8e5e68ca44ae377d9b4c1a07fc2e13ee269333d1d",
@@ -2113,6 +2137,14 @@
     "icons/lynkomni-icon-ui-edit.svg": {
       "sha256": "6dd4c6e0383a31cd3fcbfb4e69cbbcae2afbda734dd13737346b177381a130c6",
       "bytes": 210
+    },
+    "icons/lynkomni-icon-ui-eye-bar.svg": {
+      "sha256": "a171264b33070a08ecd1557676e97d991e1822886e3875eaf7295b32df9fe44b",
+      "bytes": 494
+    },
+    "icons/lynkomni-icon-ui-eye.svg": {
+      "sha256": "ff02085013a69ab28c71bb88471328b6d43d89deb4e7affd2400ba7aa06a5a1e",
+      "bytes": 388
     },
     "icons/lynkomni-icon-ui-float.svg": {
       "sha256": "5a7647a0f85e324a24457a665c841c2329069004f24b8a1f655e628ce04ba9f0",
@@ -2938,6 +2970,22 @@
       "sha256": "11e06f1c992ba04156d71fb40e3108ab46b79ed1fb0382953279d51521df862d",
       "bytes": 617
     },
+    "icons/react/UiEyeBarIcon.d.ts": {
+      "sha256": "34e2ec4b2a54007cfebd04ed889142fc5cd85fc295316b141f87bc076de6817d",
+      "bytes": 68
+    },
+    "icons/react/UiEyeBarIcon.js": {
+      "sha256": "a4a25ba8a32411356d9daa4474551c73fc98bb6da4aef21c3874ad78c8584799",
+      "bytes": 905
+    },
+    "icons/react/UiEyeIcon.d.ts": {
+      "sha256": "880b1f7b5deaf642dfde151bcf2c395b9ae54f28fc6d3c97265867226a7b2eb5",
+      "bytes": 62
+    },
+    "icons/react/UiEyeIcon.js": {
+      "sha256": "c78fc6e5cac4d85b41e2b2aa7932d14fe2d59e1ae1708068019d711dd9e3d3bf",
+      "bytes": 793
+    },
     "icons/react/UiFloatIcon.d.ts": {
       "sha256": "92705970db184170f0222ee0f1b2ff7ce83a3205f76ece93ded97a8ad53e7427",
       "bytes": 66
@@ -3259,12 +3307,12 @@
       "bytes": 628
     },
     "icons/react/index.d.ts": {
-      "sha256": "8c8add8697772af7329b577518fb712a42bdfaa93cb4b8d97e10a4a381fb361a",
-      "bytes": 10060
+      "sha256": "ddc087f0d644e5314b980e2636d2e3d2646d0c54150dffe97f71bfbae52b1422",
+      "bytes": 10213
     },
     "icons/react/index.js": {
-      "sha256": "28076bff582f1db46c70fba940332f228afdc485b9ba6f750603d855124b0b2f",
-      "bytes": 6784
+      "sha256": "f08182d9de011a05aa4959df1d80950e345d1a8bfe83e2d99a0f1f7fbca1ddd6",
+      "bytes": 6878
     },
     "ios/LynkOmniBrand.xcassets/Contents.json": {
       "sha256": "f5fb0e1f3a8142892ed092efb5955c1c2cc537003a89ad7bbdb9dade7fe8985f",
@@ -4057,6 +4105,22 @@
     "ios/LynkOmniIcons.xcassets/lynkomni-icon-ui-edit.imageset/lynkomni-icon-ui-edit.svg": {
       "sha256": "6dd4c6e0383a31cd3fcbfb4e69cbbcae2afbda734dd13737346b177381a130c6",
       "bytes": 210
+    },
+    "ios/LynkOmniIcons.xcassets/lynkomni-icon-ui-eye-bar.imageset/Contents.json": {
+      "sha256": "7386d63085c576451aeb5f374c9a8e811d1b502b63a9c60ac7b77faa449904d4",
+      "bytes": 280
+    },
+    "ios/LynkOmniIcons.xcassets/lynkomni-icon-ui-eye-bar.imageset/lynkomni-icon-ui-eye-bar.svg": {
+      "sha256": "a171264b33070a08ecd1557676e97d991e1822886e3875eaf7295b32df9fe44b",
+      "bytes": 494
+    },
+    "ios/LynkOmniIcons.xcassets/lynkomni-icon-ui-eye.imageset/Contents.json": {
+      "sha256": "212d3350452ab4f20fdee867ef8d88a9b849bf1c3e8fa1328cdb756ac9b93e26",
+      "bytes": 276
+    },
+    "ios/LynkOmniIcons.xcassets/lynkomni-icon-ui-eye.imageset/lynkomni-icon-ui-eye.svg": {
+      "sha256": "ff02085013a69ab28c71bb88471328b6d43d89deb4e7affd2400ba7aa06a5a1e",
+      "bytes": 388
     },
     "ios/LynkOmniIcons.xcassets/lynkomni-icon-ui-float.imageset/Contents.json": {
       "sha256": "25a9190a204d5c7f1c9869c3413108b8917d9382bc2c4a581a70c24e8dca2b22",

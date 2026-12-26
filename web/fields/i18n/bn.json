@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "6e72271cd25d3d5be1072117cd7dde6cfedcac176ed46125e23ec4a25e15d096",
+ "source_sha256": "b315ecdc928b5bd6af68af7eda5c02c71b395c9ae51d0bfde96fae8fca4403b8",
  "texts": {
   "fd_add_item": "আগে ঝুড়িতে একটি পণ্য যোগ করুন।",
   "fd_ask_manager": "একজন ম্যানেজার বা মালিক সাহায্য করতে পারেন।",
@@ -24,6 +24,9 @@
   "fd_enter_cash": "গ্রাহক যে পুরো পরিমাণ দিয়েছেন তা লিখুন।",
   "fd_error": "ত্রুটি",
   "fd_example": "উদাহরণ: {sample}",
+  "fd_eye_caps": "বড় হাতের অক্ষর চালু আছে।",
+  "fd_eye_hide": "লুকান",
+  "fd_eye_show": "দেখান",
   "fd_find": "খুঁজুন",
   "fd_find_none": "কিছুই মেলেনি। কম অক্ষর দিয়ে চেষ্টা করুন।",
   "fd_go_online": "ইন্টারনেটে যুক্ত হন, তারপর আবার চেষ্টা করুন।",

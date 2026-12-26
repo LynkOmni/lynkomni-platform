@@ -12,6 +12,7 @@ import type { AcRun } from "./academycode.js";
 import { LiveAcademy } from "./academylive.js";
 import type { AcEnrol, AcLesson, AcTry } from "./academylive.js";
 import { noticeHtml } from "./errorbox.js";
+import { eyeWordHtml } from "./eye.js";
 import { dayNumber, fromDayNumber } from "./books.js";
 
 type Tf = (k: string, v?: Record<string, string | number>) => string;
@@ -121,7 +122,7 @@ export class LearnView {
   private extras(l: AcLesson): string {
     if (l.kind !== "text") return ""; const notes = (this.A.notes.get(this.who) ?? []).filter((n) => n.lesson === l.id), marked = (this.A.marks.get(this.who) ?? []).includes(l.id), bank = this.A.course(this.course)!.bank.filter((q) => q.explain), q = bank[this.card % Math.max(1, bank.length)], done = !!this.A.enrol(this.who, this.course)!.done;
     return `<section class="of-form"><h2>${acaEsc(this.t("ac_notes"))}</h2>${notes.length ? `<ul class="rows">${notes.map((n) => `<li>${acaEsc(n.text)}</li>`).join("")}</ul>` : ""}${this.box("alNote", "note", "ac_note_label", "ac_note_eg", true)}<div class="acl-acts">${this.btn("note", "ac_note_keep")}${this.btn("mark", marked ? "ac_unmark" : "ac_mark_page")}</div></section>
-      ${done && q ? `<section class="of-form"><h2>${acaEsc(this.t("ac_cards"))}</h2><p>${acaEsc(this.say(q.text))}</p>${this.shown ? `<p><strong>${acaEsc(this.say(q.explain))}</strong></p><div class="acl-acts">${this.btn(`card:yes:${q.id}`, "ac_card_knew", "primary")}${this.btn(`card:no:${q.id}`, "ac_card_not")}</div>` : `<div class="acl-acts">${this.btn("show", "ac_card_show", "primary")}</div>`}<p class="note">${acaEsc(this.t("ac_cards_rule"))}</p></section>` : ""}`;
+      ${done && q ? `<section class="of-form"><h2>${acaEsc(this.t("ac_cards"))}</h2><p>${acaEsc(this.say(q.text))}</p>${this.shown ? `<p><strong>${acaEsc(this.say(q.explain))}</strong></p><div class="acl-acts">${this.btn(`card:yes:${q.id}`, "ac_card_knew", "primary")}${this.btn(`card:no:${q.id}`, "ac_card_not")}</div>` : `<div class="acl-acts">${eyeWordHtml("primary", `${this.c.prefix}show`, this.t("ac_card_show"))}</div>`}<p class="note">${acaEsc(this.t("ac_cards_rule"))}</p></section>` : ""}`;
   }
   private answerOf(q: AcQuestion): AcAnswer { const v = this.f[`q:${q.id}`]; if (v === undefined || v === "") return null; return q.kind === "one" || q.kind === "yes_no" ? Number(v) : q.kind === "many" ? v.split(",").filter(Boolean).map(Number) : q.kind === "order" || q.kind === "match" ? v.split(",").map(Number) : v; }
   private question(q: AcQuestion, t: AcTry, i: number): string {

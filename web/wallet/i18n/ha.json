@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "a07bf8a3bb82232e144bad899c6519c74d7625dea02f4f8b31e1879d3fa9bab3",
+ "source_sha256": "2cacc215aa9249087f2b3329daad087a1893f827febed56005834b2b60048e79",
  "texts": {
   "wl_add": "Ƙara",
   "wl_again": "Sake sayayya",
@@ -70,6 +70,7 @@
   "wl_s_milk": "Madara",
   "wl_s_words": "Ji daɗin kofi!",
   "wl_sample_gift": "Samfurin kyauta",
+  "wl_say_from": "A faɗi cewa daga gare ni ne",
   "wl_scan": "Duba kaya da kyamara",
   "wl_self": "Duba kaya ka biya da kanka",
   "wl_self_why": "Duba kaya yayin sayayya, biya ta wayarka ka tsallake wurin biya.",

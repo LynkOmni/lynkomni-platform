@@ -68,6 +68,16 @@ class TypingStays(unittest.TestCase):
             pg.close()
         self.assertGreater(tried, 20 if QUARTER is None else 5, "the walk typed into almost no boxes")
 
+    def test_the_caret_stays_when_a_message_draws_the_page_again(self):
+        """The account's Messages: a friend's answer draws the page while the person types; the caret stays, so no letter is lost."""
+        if QUARTER not in (None, 0): self.skipTest("one part is enough")
+        pg = self.browser.new_page(viewport={"width": 1280, "height": 844}); pg.goto("file://" + os.path.join(DIST, "lynkomni-account-site.html")); pg.wait_for_selector("[data-ready]", state="attached")
+        pg.click('#stateButtons button[data-state="messages"]'); pg.click('[data-act^="pp:yes:"] >> nth=0'); pg.wait_for_selector('[data-act="pp:all"]'); pg.click('[data-act="pp:all"]'); pg.click('[data-act="pp:open:aline.m"]'); pg.wait_for_selector(".pp:not([aria-busy])"); pg.fill("#chIn", "Hi")
+        got = pg.evaluate("""async () => { document.querySelector('[data-act="pp:send"]').click(); const was = document.getElementById("chIn"); was.focus(); document.execCommand("insertText", false, "abcd"); was.setSelectionRange(2, 2);
+            while (document.getElementById("chIn") === was) await new Promise((r) => { const c = new MessageChannel(); c.port1.onmessage = r; c.port2.postMessage(0); });
+            document.execCommand("insertText", false, "X"); const now = document.getElementById("chIn"); return [document.activeElement === now, now.value]; }""")
+        self.assertEqual(got, [True, "abXcd"]); pg.close()
+
 
 if __name__ == "__main__":
     unittest.main()

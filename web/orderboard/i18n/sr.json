@@ -1,0 +1,27 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "sr",
+ "native": "Српски",
+ "source_sha256": "23c13124cebbd9cd2dba61508564eb36ab662dfa0c9b719e506ee505fdcea090",
+ "texts": {
+  "ob_call": "Позови поново",
+  "ob_cancel": "Откажи поруџбину",
+  "ob_collected": "Преузето",
+  "ob_look": "Ваш број је на рачуну",
+  "ob_mark_ready": "Спремно",
+  "ob_missed": "Питајте на пулту",
+  "ob_new": "Нова поруџбина",
+  "ob_not_ready": "Још није спремно",
+  "ob_page": "{n} од {total}",
+  "ob_prep_none": "Нема поруџбина на чекању",
+  "ob_preparing": "Припрема се",
+  "ob_ready": "Спремно за преузимање",
+  "ob_ready_none": "Још ништа није спремно",
+  "ob_say": "Поруџбина {n} је спремна. Преузмите је.",
+  "ob_stale": "Овај екран није ажуран. Питајте на пулту.",
+  "ob_undo": "Поништи",
+  "ob_wait": "Око {n} мин"
+ }
+}

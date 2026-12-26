@@ -489,5 +489,25 @@
   "tries": 3,
   "tries_s": 600,
   "rule": "No more spaces are booked for a time than there are. A booked space is kept free until the driver comes or the waiting time is over. A sensor that went quiet is never shown as a free space. A charging bay is paid for only after the charging is done and the time to come back is over, as the site set. A parked car is found with its own ticket, or with its plate and about when it came, so nobody can look for another person's car."
+ },
+ "cloud": {
+  "arriving_max_min": 180,
+  "site_quiet_s": 900,
+  "forget_people_days": 30,
+  "bill": {
+   "reminder_before_s": 172800,
+   "reminder_first_s": 86400
+  },
+  "dispute": {
+   "wait_s": 259200
+  },
+  "permit": {
+   "remind_days": [
+    14,
+    3,
+    1
+   ]
+  },
+  "rule": "Working values. The cloud tells, reminds, counts and prepares; the gate on the site decides by itself. A late fee may be added only after the driver was reminded and had time to pay. Money counts as cash in the hand or on the provider's own confirmation. A site that is quiet keeps working and sends what it wrote down when it is back. Who a pass, a permit, a bill or a wrong charge was about is forgotten 30 days after it ended."
  }
 }

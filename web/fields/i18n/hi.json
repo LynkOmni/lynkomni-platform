@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "6e72271cd25d3d5be1072117cd7dde6cfedcac176ed46125e23ec4a25e15d096",
+ "source_sha256": "b315ecdc928b5bd6af68af7eda5c02c71b395c9ae51d0bfde96fae8fca4403b8",
  "texts": {
   "fd_add_item": "पहले टोकरी में कोई सामान जोड़ें।",
   "fd_ask_manager": "मैनेजर या मालिक मदद कर सकते हैं।",
@@ -24,6 +24,9 @@
   "fd_enter_cash": "ग्राहक ने जो पूरी राशि दी, वह लिखें।",
   "fd_error": "त्रुटि",
   "fd_example": "उदाहरण: {sample}",
+  "fd_eye_caps": "कैप्स लॉक चालू है।",
+  "fd_eye_hide": "छिपाएँ",
+  "fd_eye_show": "दिखाएँ",
   "fd_find": "खोजें",
   "fd_find_none": "कुछ नहीं मिला। कम अक्षर आज़माएँ।",
   "fd_go_online": "इंटरनेट से जुड़ें, फिर दोबारा कोशिश करें।",

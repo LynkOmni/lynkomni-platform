@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "package": "@lynkomni/icons",
-  "version": "1.16.0",
+  "version": "1.17.0",
   "files": {
-    "brand.json": "a494a5636669c96fb9c835038ea4346e4549ea15b4f7e8eba09fce52db8e34b7",
+    "brand.json": "62c2b461d3936a5f5e2dd8fee9ab162fa810a688c33b230b07a39b7e0d6d6474",
     "email/logo-dark.png": "8af413240b54203239cdc64a5b1beb0e1fdaad1aba22c5b592c36a11ae5bdf19",
     "email/logo-dark@2x.png": "2dc2f31972ae940e84368c5f7ea2692b9a80706e52d2729f390f35ac0a469f8a",
     "email/logo-light.png": "c9b59c6c0b91f3d719ee060fe818981e1914d0394cb25358ccdbaaf38f8f8a02",
@@ -101,6 +101,8 @@
     "icons/lynkomni-icon-ui-copy.svg": "6265f8662b9cd60eb91c6ef743d85b91c53ed8ccfae10558f869847820e90f0d",
     "icons/lynkomni-icon-ui-doc.svg": "45c07d86ddf91602a9ab5448714aff43c47e5ae0a50c3f3d453890bd121288f0",
     "icons/lynkomni-icon-ui-edit.svg": "6dd4c6e0383a31cd3fcbfb4e69cbbcae2afbda734dd13737346b177381a130c6",
+    "icons/lynkomni-icon-ui-eye-bar.svg": "a171264b33070a08ecd1557676e97d991e1822886e3875eaf7295b32df9fe44b",
+    "icons/lynkomni-icon-ui-eye.svg": "ff02085013a69ab28c71bb88471328b6d43d89deb4e7affd2400ba7aa06a5a1e",
     "icons/lynkomni-icon-ui-float.svg": "5a7647a0f85e324a24457a665c841c2329069004f24b8a1f655e628ce04ba9f0",
     "icons/lynkomni-icon-ui-globe.svg": "228f01c52b4f87a82b7f3f126689df57236f6505b47c292b953110bae37f95c3",
     "icons/lynkomni-icon-ui-go-straight.svg": "1e18fd859db12c389295432f33487dc55d079d65a3bfb8d2804c20c0e99d5ea8",
