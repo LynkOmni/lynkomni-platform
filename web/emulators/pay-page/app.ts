@@ -168,7 +168,7 @@ Object.assign(B, { added: [], code: "", typed: "", refused: "", tries: 0, cards:
   if (sample === "collect") { L.kind = "collect"; L.total = unit(100); L.paid = ckEqualShares(unit(100), MEMBERS)!["b"]!; }
   if (sample === "donation") { L.kind = "donation"; L.total = null; L.paid = unit(1350); }
   if (sample === "digital" || sample.startsWith("download")) { L.kind = "digital"; L.total = unit(12); }
-  if (inPaper()) { const p = PAPERS[sample]; P.open = p ? sample : ""; P.at = p ? shortAddress(p.id)!.replace(`https://${SHORT_PAY.host}`, "") : ""; P.wrong = sample === "paper_wait" ? SHORT_PAY.wrong_tries : 1; P.typed = p ? "" : format("INV", "202612260000"); L.paid = unit(p?.paid ?? 0); }
+  if (inPaper()) { const p = PAPERS[sample]; P.open = p ? sample : ""; P.at = p ? new URL(shortAddress(p.id)!).pathname : ""; P.wrong = sample === "paper_wait" ? SHORT_PAY.wrong_tries : 1; P.typed = p ? "" : format("INV", "202612260000"); L.paid = unit(p?.paid ?? 0); }
   if (sample === "paid") L.paid = L.total ?? 0;
   if (sample === "ended") L.endsIn = 0;
   if (sample === "stopped") L.stopped = true;

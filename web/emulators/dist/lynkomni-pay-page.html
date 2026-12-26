@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-VzfV5YSg6yMXi4TOWP9zFxo+Pgt3mAm4rC0/m2i2ODs='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-LNrikJxa4+dq9ylEOyCXPsHvFZjjKfsiEJOwZxMOMCw='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Pay Page</title>
 <meta name="description" content="Interactive emulator of the page a person opens from a pay link, with no account (pay.lynkomni.com/link): a payment request paid in parts, a basket, a group collection, a donation page and digital goods, then the Fix my payment page and the download page. A payment counts only when the provider confirms it. Sample data, sandbox partners, test money only.">
@@ -10682,7 +10682,7 @@ function load(sample) {
     if (inPaper()) {
         const p = PAPERS[sample];
         P.open = p ? sample : "";
-        P.at = p ? shortAddress(p.id).replace(`https://${SHORT_PAY.host}`, "") : "";
+        P.at = p ? new URL(shortAddress(p.id)).pathname : "";
         P.wrong = sample === "paper_wait" ? SHORT_PAY.wrong_tries : 1;
         P.typed = p ? "" : format("INV", "202612260000");
         L.paid = unit(p?.paid ?? 0);
