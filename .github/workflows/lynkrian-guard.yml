@@ -10,7 +10,7 @@ concurrency: {group: "lynkrian-guard-${{ github.ref }}", cancel-in-progress: tru
 jobs:
   guard:
     if: ${{ !github.event.repository.private }}
-    strategy: {fail-fast: false, matrix: {include: [{model: qwen3guard-4b, langs: "tr,vi,pt,de,fa", plain: 100}, {model: qwen3guard-4b, langs: "ru,it,ur,bn,fil", plain: 100}]}}
+    strategy: {fail-fast: false, matrix: {include: [{model: qwen3guard-4b, langs: "en,es,ar,hi,id,ko,ms", plain: 0}, {model: qwen3guard-0.6b, langs: "en,es,ar,hi,id,ko,ms", plain: 0}]}}
     runs-on: ubuntu-24.04
     timeout-minutes: 200
     env: {MODEL_DIR: /tmp/lynkrian}
