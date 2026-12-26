@@ -42,7 +42,7 @@ import { bell, messagesList, whySheet } from "../../../ts/src/notify.js";
 import { newSme, sentMeHtml, smeAct } from "../../../ts/src/sentme.js";
 import type { Line, Sent } from "../../../ts/src/notify.js";
 import { MESSAGES } from "../../../ts/src/parts.generated.js";
-import { askBox, buildPack, confirmCard, decide, lookup, receipt } from "../../../ts/src/assist.js";
+import { askBox, buildPack, confirmCard, decide, kpMore, lookup, receipt } from "../../../ts/src/assist.js";
 import { idcn } from "../../../ts/src/attendance.js";
 import { ticketCard } from "../../../ts/src/peopleparts.js";
 import { breadcrumbBar, siblings, trail, wireCrumbs } from "../../../ts/src/breadcrumbs.js";
@@ -73,6 +73,7 @@ import { DeviceKeyboard } from "../../../ts/src/keyboard.js";
 import { LeaveGuard, ScreenTrail, wireBrowserBar } from "../../../ts/src/history.js";
 import { CHAT } from "../../../ts/src/chat.generated.js";
 import type { RianDemo } from "../../../ts/src/riandemo.js";
+import type { rpEntry } from "../../../ts/src/rianplans.js";
 import { chatDigest, chatPictureHtml, chatToEnd, prepareSend, setChatPictures, threadHtml } from "../../../ts/src/chatview.js";
 import type { ChatLook, ChatMsg } from "../../../ts/src/chatview.js";
 import { pcControlsHtml, pcDesk, pcFirstContact, pcHeadHtml, pcInboxHtml, pcLookAlike, pcMay } from "../../../ts/src/personchats.js";
@@ -926,7 +927,7 @@ function overlay(): string {
       return wrap("", commandBar(S.query, search([...index, { id: "names-az", kind: "help", title: t("nm_az_title"), act: "open:names-az" }, ...nameEntries(t)], S.query), t, icon, true, index.filter((e) => e.kind === "action").slice(0, 3).map((e) => e.title)));
     }
     case "help": return wrap("end", helpPanel(t(`page_${signedIn() ? (S.screen as Page) : "security"}`), [...(S.screen === "storefront" || S.screen === "support" ? [{ id: "3", title: t("help_storefront"), href: "/faq/storefront/start" }] : []), ...(S.screen === "security" || S.screen === "messages" || S.screen === "assist" || S.screen === "notifications" ? [{ id: "4", title: t("lock_title"), href: "/faq/account/lock-everything" }, { id: "5", title: t("page_messages"), href: "/faq/account/messages" }, { id: "6", title: t("page_assist"), href: "/faq/assist/history" }] : []), { id: "1", title: t("help_article_1"), href: "/faq/account/recovery" }, { id: "2", title: t("help_article_2"), href: "/faq/account/passkeys" }, { id: "names", title: t("nm_az_title"), href: "/names" }], t, icon,
-      askBox({ query: S.ask, results: S.ask ? lookup(knowledge(), S.ask) : [], suggest: knowledge().slice(0, 3).map((e) => e.q), online: S.link !== "offline", builtOn: dateOf(T_NOW()) }, t, icon)));
+      askBox({ query: S.ask, results: S.ask ? kpMore(lateReady() ? late<typeof rpEntry>("rpEntry")(S.ask, knowledge(), t, S.lang) : [], lookup(knowledge(), S.ask)) : [], suggest: knowledge().slice(0, 3).map((e) => e.q), online: S.link !== "offline", builtOn: dateOf(T_NOW()) }, t, icon)));
     case "bell": {
       const present = AREAS.filter((a) => S.lines.some((l) => MESSAGES.kinds[l.kind]?.area === a)).map((a) => ({ id: a, label: t(`ntf_area_${a}`) }));
       return wrap("end", bell(shownLines(), { filter: S.bellFilter, lastOpened: S.lastOpened, areas: present }, t, icon, (ms) => clock(ms)));

@@ -102,6 +102,8 @@ export function lookup(pack: Entry[], query: string): Entry[] {
 // ---------------------------------------------------------------- the parts on screen
 /** "Fix this": on any screen with a problem, one button that hands the problem to Ask and Resolve with the screen's context. */
 export const fixThis = (problem: string, t: T, icon: Icon): string => `<button type="button" class="secondary fixthis" data-act="assist:fix:${esc(problem)}">${icon("product-assist")}<span>${esc(t("as_fix_this"))}</span></button>`;
+/** An answer from the price list stands first and alone: "How much is LynkPOS?" beside what Pro gives would only repeat it. */
+export const kpMore = (first: Entry[], saved: Entry[]): Entry[] => (first.length ? first : saved);
 /** The Ask box in the help panel: answers come from the signed pack on this device when offline, and say so. */
 /** suggest: a few questions from the help pack, offered with recent questions while the box is empty (83.7). */
 export function askBox(o: { query: string; results: Entry[]; online: boolean; builtOn: string; suggest?: readonly string[] }, t: T, icon: Icon): string {

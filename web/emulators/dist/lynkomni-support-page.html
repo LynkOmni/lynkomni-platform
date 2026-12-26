@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-7I9t8s+LqRweDppHp7OSex4PdrodXe1Ic6JYPFpMD/o='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-axfLbMoGQvcfmf59atz8K8UQv4RBVmxxzJnXXu/OXdo='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Support Page</title>
 <meta name="description" content="Interactive emulator of the support page: LynkAssist first and a person one tap away, promises shown before writing, and a yes before a helper sees anything.">
@@ -1040,7 +1040,7 @@ body { margin: 0; min-height: 100vh; }
 .askbox .cmd-input, .askbox input { min-inline-size: 0; }   /* the Ask box shrinks to narrow device panels (the scanner, a watch) instead of spilling */
 .askbox input { inline-size: 100%; }
 .asres { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-.asres li { padding: 10px; border-radius: var(--radius-control); background: var(--bg-subtle); } .asres p { margin: 4px 0 0; overflow-wrap: anywhere; }
+.asres li { padding: 10px; border-radius: var(--radius-control); background: var(--bg-subtle); } .asres p { margin: 4px 0 0; white-space: pre-line; overflow-wrap: anywhere; }
 .confirmcard, .asreceipt { display: grid; gap: 8px; padding: 12px; border-radius: var(--radius-control); border: 1px solid var(--border-subtle); background: var(--bg-surface); }
 .asreceipt { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; border-color: var(--status-success-border); background: var(--status-success-bg); color: var(--status-success-text); }
 .asreceipt .link { color: var(--status-success-text); text-decoration: underline; }   /* the links take the receipt's own readable colour in light and dark */
@@ -6066,11 +6066,14 @@ const RIAN_FIND = { "sure": 6200, "sure_missing": 8500, "close": 3600, "close_wi
 const RZ = RIAN_FIND, RZ_LETTER = /[\p{L}\p{M}\p{N}]/u;
 const RZ_NUMBER = /\p{N}/u;
 const RZ_UNSPACED = [[0x0e00, 0x0eff], [0x1000, 0x109f], [0x1780, 0x17ff], [0x3040, 0x30ff], [0x3400, 0x9fff]];
+const RZ_OTHER = "\\u0370-\\u0482\\u048a-\\u058f\\u05d0-\\u05ea\\u0620-\\u064a\\u0671-\\u06d3\\u0900-\\u1cff\\uac00-\\ud7af";
+const RZ_MIXED = new RegExp(`(?<=[A-Za-z0-9])(?=[${RZ_OTHER}])|(?<=[${RZ_OTHER}])(?=[A-Za-z])`, "g");
+const rzUnspaced = (c) => RZ_UNSPACED.some(([a, b]) => a <= c.codePointAt(0) && c.codePointAt(0) <= b);
 function rzWords(text) {
     const out = [];
     let held = [], glued = false;
-    for (const c of [...Array.from(text), " "]) {
-        const letter = RZ_LETTER.test(c), mark = /\p{M}/u.test(c), here = RZ_UNSPACED.some(([a, b]) => a <= c.codePointAt(0) && c.codePointAt(0) <= b);
+    for (const c of [...Array.from(text.replace(RZ_MIXED, " ")), " "]) {
+        const letter = RZ_LETTER.test(c), mark = /\p{M}/u.test(c), here = rzUnspaced(c);
         if (held.length && (!letter || !mark && here !== glued)) {
             if (!glued)
                 out.push(held.join(""));
@@ -6257,6 +6260,7 @@ function lookup(pack, query) {
     return rzMatch(kpMade.index, query).ids.map((id) => pack.find((e) => e.id === id));
 }
 const fixThis = (problem, t, icon) => `<button type="button" class="secondary fixthis" data-act="assist:fix:${esc(problem)}">${icon("product-assist")}<span>${esc(t("as_fix_this"))}</span></button>`;
+const kpMore = (first, saved) => (first.length ? first : saved);
 function askBox(o, t, icon) {
     const res = o.query ? (o.results.length ? `<ul class="asres">${o.results.map((e) => `<li><strong>${esc(e.q)}</strong><p>${esc(e.a)}</p></li>`).join("")}</ul>` : `<p class="muted">${esc(t("as_no_answer"))}</p>`) : "";
     const src = o.query && o.results.length ? `<p class="note">${icon(o.online ? "ui-sync" : "ui-offline")}<span>${esc(o.online ? t("as_from_lynkomni") : t("as_from_device", { date: o.builtOn }))}</span></p>` : "";
@@ -8254,7 +8258,7 @@ class DeviceShell {
     under() { return document.querySelector(".dsh-scrim")?.parentElement ?? document; }
     askPart() {
         const k = this.h.knowledge ? this.h.knowledge() : [];
-        return askBox({ query: this.ask, results: this.ask ? lookup(k, this.ask) : [], online: this.h.sync().link !== "offline", builtOn: this.h.packMade?.() ?? "", suggest: k.slice(0, 3).map((e) => e.q) }, this.h.t, this.h.icon);
+        return askBox({ query: this.ask, results: this.ask ? kpMore(this.h.more?.(this.ask) ?? [], lookup(k, this.ask)) : [], online: this.h.sync().link !== "offline", builtOn: this.h.packMade?.() ?? "", suggest: k.slice(0, 3).map((e) => e.q) }, this.h.t, this.h.icon);
     }
     crumbs(compact) {
         const label = (p) => (this.h.crumbLabel ? this.h.crumbLabel(p) : p.split("/").pop() || p);
@@ -8518,7 +8522,7 @@ function panelShell(o) {
             o.run(a);
         },
         redraw: o.redraw,
-        ...(o.lines ? { lines: o.lines } : {}), ...(o.knowledge ? { knowledge: o.knowledge } : {}), ...(o.packMade ? { packMade: o.packMade } : {}), ...(o.crumbLabel ? { crumbLabel: o.crumbLabel } : {}),
+        ...(o.lines ? { lines: o.lines } : {}), ...(o.knowledge ? { knowledge: o.knowledge } : {}), ...(o.packMade ? { packMade: o.packMade } : {}), ...(o.more ? { more: o.more } : {}), ...(o.crumbLabel ? { crumbLabel: o.crumbLabel } : {}),
     }, { firstRun: o.firstRun ?? true });
 }
 function sampleAccount(t, role, roles, business, theme, language, region) {

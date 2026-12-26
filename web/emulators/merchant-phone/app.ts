@@ -101,6 +101,7 @@ import type { OfficeView } from "../../../ts/src/officeview.js";
 import type { WorkView } from "../../../ts/src/workview.js";
 import type { pfInvoicerFor } from "../../../ts/src/portlive.js";
 import { late, lateReady, madeLater, whenLate } from "../../../ts/src/later.js";
+import type { rpEntry } from "../../../ts/src/rianplans.js";
 import type { DdLook, DeskDemo } from "../../../ts/src/deskdemo.js";
 import type { OtOrder, OutsideDesk, otSample } from "../../../ts/src/outsideview.js";
 import { paymentOptions } from "../../../ts/src/payments.js";
@@ -840,6 +841,7 @@ const DSH = new DeviceShell({
   locale: () => ({ language: PACKS[S.lang]?.native ?? S.lang, region: pack().sample ? t("sample_country") : pack().name, currency: pack().currency, english: S.lang === "en" }),
   run: (a) => { if (a === "pictures") { if (DSH.pictures) S.toggles.add("low_literacy"); else S.toggles.delete("low_literacy"); return; } S.screen = "app"; act(a); }, redraw: () => draw(),
   lines: () => bellLines(), knowledge: () => knowledgeFor(PACKS, S.lang), packMade: () => packDay(locale()),
+  more: (q) => (lateReady() ? late<typeof rpEntry>("rpEntry")(q, knowledgeFor(PACKS, S.lang), t, locale()) : []),
   crumbLabel: (at) => { const own = (s: string): string => s.replace(/^[a-z.]+(?=\/)/, "").split("?")[0]!, p = own(at), bare = (x: { path: string }): string => own(x.path); if (p === "/external/business") return t("sf_title"); if (TITLE && p === own(address())) return TITLE;   // the trail hands over the whole address; a part with no screen of its own takes the first screen below it
     const reg = DATA.screens.find((x) => bare(x) === p) ?? DATA.screens.find((x) => bare(x).startsWith(`${p}/`)); if (reg && EM_PAGES[reg.id]) return t(reg.id === "emulators" ? "emp_title" : "emp_bar"); if (reg && AT_PAGES[reg.id]) return t(AT_PAGES[reg.id]!.title); if (reg && QU_PAGES[reg.id]) return t(QU_PAGES[reg.id]!.title); if (reg && SV_PAGES[reg.id]) return t(SV_PAGES[reg.id]!.title); if (reg?.id === "work_apps") return t("pm_wa_title"); if (reg?.id === "suggestions") return t("cx_title"); return reg ? t("it_" + reg.id) === "it_" + reg.id ? t("tab_" + reg.id) : t("it_" + reg.id) : p === "/" ? t("tab_home") : t("tab_" + (p.split("/")[1] ?? "home")); },
 }, { firstRun: false });

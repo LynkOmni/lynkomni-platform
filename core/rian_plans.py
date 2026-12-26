@@ -12,6 +12,11 @@ from services import billing
 
 KEYS_MAX, LINES_MAX, USUAL_HITS = 5, 10, 2                                                  # features shown for one question; lines of what a plan adds; a word common to many ready questions counts only when it is in this few features
 WAYS = ("rn_plan_gives", "rn_plan_has", "rn_plan_which", "rn_plan_many")   # how people ask about a plan
+# the everyday words people use for the most asked features (rn_ps_... in web/rian, in every finished language) and the features each one means
+SAME = {"users": ("users", "staff_accounts"), "offline": ("offline", "offline_slips", "offline_keeper", "store_and_forward"), "repeat": ("recurring_invoices", "recurring_bills", "recurring", "repeating"),
+        "pay": ("payroll", "payroll_lite", "payroll_payouts"), "quote": ("quotes", "pro_forma"), "logo": ("invoice_branding", "own_logo", "branded_page", "white_label"),
+        "shops": ("outlets", "branches", "multi_location", "multi_branch"), "credit": ("customer_credit", "credit_ledger"), "parts": ("partial_payments", "instalment_plans", "deposits"),
+        "vat": ("tax_summary", "tax_filing", "tax_return_prepared", "tax_presets"), "domain": ("custom_domain", "own_addresses"), "sign": ("esignatures_per_month", "signature_requests", "documents_signing")}
 INVERTED = {"ads"}                                                           # "no ads": a plan gets the line when it is off, as on the plan pages
 
 
@@ -71,9 +76,9 @@ def _label(k, w):
 
 
 def _said(k, list_, w):
-    """What stands for a feature: its own words, and the words of each value a plan has of it ("Stock at the till: Barcodes, variants and alerts")."""
+    """What stands for a feature: its own words, everyday words for it, and the words of each value a plan has of it ("Stock at the till: Barcodes, variants and alerts")."""
     values = dict.fromkeys(x for d in list_ for q, v in d if q == k for x in (v if isinstance(v, list) else [v]) if isinstance(x, str) and x not in billing.FAMILIES)
-    return [list(dict.fromkeys(Z.words(x))) for x in (_label(k, w), *(w.get(f"pv_{v}", "") for v in values))]
+    return [list(dict.fromkeys(Z.words(x))) for x in (_label(k, w), *(w.get(f"pv_{v}", "") for v in values), *(x for s, ks in SAME.items() if k in ks for x in w.get(f"rn_ps_{s}", "").split(", ")))]
 
 
 def find(question, w, usual=()):
@@ -94,7 +99,7 @@ def find(question, w, usual=()):
     keys = list(dict.fromkeys(k for d in list_ for k, _ in d))
     labels = {k: _said(k, list_, w) for k in keys}
     hits = {x: [k for k in keys if any(_like(x, y) for one in labels[k] for y in one)] for x in rest}
-    known = [x for x in rest if hits[x] and (x not in usual or len(hits[x]) <= USUAL_HITS)]
+    known = [x for x in rest if hits[x] and x not in usual] or [x for x in rest if hits[x] and len(hits[x]) <= USUAL_HITS]
     beside = _beside(said, set(known))
     stray = [x for x in rest if x not in known and x not in usual and x not in beside]
     if known:
@@ -112,7 +117,7 @@ def find(question, w, usual=()):
         top = max(points.values())
         best = [k for k in keys if points[k] and points[k] * 10 >= top * 7]
         return {"family": fam, "kind": "has", "tiers": tiers, "keys": best} if len(best) <= KEYS_MAX else None
-    rest = stray
+    rest = stray or any(len(hits[x]) > USUAL_HITS for x in rest)               # a common word that also stands in many features: perhaps one of them is meant
     if rest or not tiers:
         return None
     if len(tiers) > 1:

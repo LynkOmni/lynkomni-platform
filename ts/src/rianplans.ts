@@ -1,10 +1,11 @@
 /** LynkRian Zap on LynkOmni's own plans: "Does LynkPOS Free include tips?", "What do I get with LynkCRM Pro?", "Plus or Pro for LynkInv?" answered on
  *  the device, offline and with no AI, from the price list and the tested words of the plan pages. The port of core/rian_plans.py. */
+import type { Entry } from "./assist.js";
 import { FAMILIES } from "./parts.generated.js";
 import { addedAt, featureKeys, featureLabel, planShown, resolveTiers, valueText } from "./plans.js";
 import type { PlanValue, TierFeatures } from "./plans.js";
 import { RIAN_FIND } from "./rianfind.generated.js";
-import { RZ_NUMBER, rzSame, rzUnspaced, rzWords } from "./rianfind.js";
+import { RZ_NUMBER, rzCommon, rzIndex, rzSame, rzUnspaced, rzWords } from "./rianfind.js";
 import { RIAN_PLANS } from "./rianplans.generated.js";
 import type { T } from "./shell.js";
 
@@ -24,10 +25,10 @@ export function rpDiffers(list: readonly TierFeatures[], a: number, b: number): 
   const all = resolveTiers(list), of = (i: number, k: string): string => JSON.stringify(all[i]!.has(k) ? planShown(k, all[i]!.get(k)) ?? null : false);
   return featureKeys(list).filter((k) => of(a, k) !== of(b, k));
 }
-/** What stands for a feature: its own words, and the words of each value a plan has of it ("Stock at the till: Barcodes, variants and alerts"). */
+/** What stands for a feature: its own words, everyday words for it, and the words of each value a plan has of it ("Stock at the till: Barcodes, variants and alerts"). */
 function rpSaid(k: string, list: readonly TierFeatures[], t: T): string[][] {
   const values = new Set(list.flatMap((d) => d.filter(([q]) => q === k).flatMap(([, v]) => (Array.isArray(v) ? v : [v]) as PlanValue[]).filter((v): v is string => typeof v === "string" && !FAMILIES.some((f) => f[0] === v))));
-  return [featureLabel(k, t), ...[...values].map((v) => t(`pv_${v}`))].map((x) => [...new Set(rzWords(x))]);
+  return [featureLabel(k, t), ...[...values].map((v) => t(`pv_${v}`)), ...Object.entries(RIAN_PLANS.same).filter(([, ks]) => (ks as readonly string[]).includes(k)).flatMap(([s]) => t(`rn_ps_${s}`).split(", "))].map((x) => [...new Set(rzWords(x))]);
 }
 /** usual: rzCommon() of the ready answers. Null when it is no question about one product's plans. */
 export function rpFind(question: string, t: T, usual: ReadonlySet<string>): RpFound | null {
@@ -36,7 +37,7 @@ export function rpFind(question: string, t: T, usual: ReadonlySet<string>): RpFo
   const [family, name, tierNames] = named[0]!, tiers = tierNames.flatMap((x, i) => (there.has(x) ? [i] : [])), own = new Set([...rzWords(name), ...tierNames, "lynkomni"]);
   const asking = new Set([t("rn_plan_gives", { plan: " " }), t("rn_plan_has", { plan: " ", feature: " " }), t("rn_plan_which", { feature: " " }), t("rn_plan_many", { plan: " ", feature: " " })].flatMap(rzWords)), list = RP_LISTS[family]!, keys = featureKeys(list);
   const rest = [...there].filter((x) => !own.has(x) && !asking.has(x) && rpSize(x) > 1 && !RZ_NUMBER.test(x)), labels = new Map(keys.map((k) => [k, rpSaid(k, list, t)]));
-  const hits = new Map(rest.map((x) => [x, keys.filter((k) => labels.get(k)!.some((one) => one.some((y) => rpLike(x, y))))])), known = rest.filter((x) => hits.get(x)!.length && (!usual.has(x) || hits.get(x)!.length <= RIAN_PLANS.usual_hits)), beside = rpBeside(said, new Set(known));
+  const hits = new Map(rest.map((x) => [x, keys.filter((k) => labels.get(k)!.some((one) => one.some((y) => rpLike(x, y))))])), telling = rest.filter((x) => hits.get(x)!.length && !usual.has(x)), known = telling.length ? telling : rest.filter((x) => hits.get(x)!.length && hits.get(x)!.length <= RIAN_PLANS.usual_hits), beside = rpBeside(said, new Set(known));
   const stray = rest.filter((x) => !known.includes(x) && !usual.has(x) && !beside.has(x));
   if (known.length) {
     if (stray.length >= known.length || stray.length && !tiers.length) return null;                                        // one word that says something else needs at least two known ones beside it
@@ -45,7 +46,7 @@ export function rpFind(question: string, t: T, usual: ReadonlySet<string>): RpFo
     const top = Math.max(...points), best = keys.filter((_, i) => points[i]! && points[i]! * 10 >= top * 7);
     return best.length <= RIAN_PLANS.keys_max ? { family, kind: "has", tiers, keys: best } : null;
   }
-  if (stray.length || !tiers.length) return null;
+  if (stray.length || !tiers.length || rest.some((x) => hits.get(x)!.length > RIAN_PLANS.usual_hits)) return null;   // a common word that also stands in many features: perhaps one of them is meant
   if (tiers.length > 1) { const a = tiers[0]!, b = tiers[tiers.length - 1]!; return { family, kind: "compare", tiers: [a, b], keys: rpDiffers(list, a, b) }; }
   return { family, kind: "gives", tiers, keys: addedAt(list, tiers[0]!) };
 }
@@ -59,4 +60,11 @@ export function rpTell(f: RpFound, t: T, locale: string, more: string): { q: str
   const lines = f.keys.slice(0, RIAN_PLANS.lines_max).map((k) => { if (f.kind === "compare") return row(k, f.tiers); const v = value(k, f.tiers[0]!); return `• ${featureLabel(k, t)}${typeof v === "boolean" ? "" : `: ${text(k, f.tiers[0]!)}`}`; });
   const at = f.tiers[0]!, head = f.kind === "compare" ? [] : [at ? t("pl_everything_in", { tier: plan(at - 1) }) : t("pl_includes")];
   return { q: f.tiers.map((i) => `${name} ${plan(i)}`).join(" · "), a: [t("kp_price_a", { name, plans: f.tiers.map((i) => `${plan(i)} $${prices[i]}`).join(", ") }), ...head, ...lines, ...(f.keys.length > lines.length && more ? [more] : [])].join("\n") };
+}
+let rpUsual: { pack: readonly Entry[]; words: Set<string> } | null = null;
+/** The same answer for an Ask box, or none. pack: the saved ready answers of this device. */
+export function rpEntry(question: string, pack: readonly Entry[], t: T, locale: string): Entry[] {
+  if (rpUsual?.pack !== pack) rpUsual = { pack, words: rzCommon(rzIndex(pack.map((e) => ({ id: e.id, qs: [e.q, ...(e.also ?? [])], a: e.a, source: e.source })))) };
+  const f = rpFind(question, t, rpUsual.words); if (!f) return []; const said = rpTell(f, t, locale, pack.find((e) => e.id === `where-${f.family}`)?.a ?? "");
+  return [{ id: `plan-${f.family}`, topic: "price", q: said.q, a: said.a, source: "services/billing.py" }];
 }
