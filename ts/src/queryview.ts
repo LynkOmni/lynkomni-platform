@@ -66,7 +66,7 @@ export function qvNamed(html: string): string {
   for (const m of html.matchAll(box)) boxes.set(m[1]!, (boxes.get(m[1]!) ?? 0) + 1);
   let card = "", row: string | null = null, inRow = false; const own = (x: string): string => `${x}: ${(row ?? card).replace(/"/g, "&quot;")}`;
   return html.replace(/<h2>([^<]*)<\/h2>|(<li[^>]*>)|(<\/li>)|<b>((?:(?!<\/b>)[\s\S])*)<\/b>|<button ([^>]*)>([^<]+)<\/button>|(<(?:input|select|textarea) [^>]*?aria-label=")([^"]*)"/g, (all, h?: string, li?: string, end?: string, b?: string, more?: string, label?: string, start?: string, name?: string) => {
-    if (h !== undefined) { card = h; row = null; } else if (li) { inRow = true; row = null; } else if (end) { inRow = false; row = null; } else if (b !== undefined) { if (inRow && row === null) row = b.replace(/<[^>]*>/g, ""); }
+    if (h !== undefined) { card = h; row = null; } else if (li) { inRow = true; row = null; } else if (end) { inRow = false; row = null; } else if (b !== undefined) { if (inRow && row === null) row = qvText(b); }
     else if (start && name !== undefined) { if ((boxes.get(name) ?? 0) > 1 && (row ?? card)) return `${start}${own(name)}"`; }
     else if (more && label && !more.includes("aria-label") && (acts.get(label)?.size ?? 0) > 1 && (row ?? card)) return `<button ${more} aria-label="${own(label)}">${label}</button>`;
     return all;
@@ -78,6 +78,8 @@ const QV_PARTS: Record<string, string> = { website: "qy_sites", person: "qy_peop
   site: "qy_sites", follow: "qy_follow", unfollow: "qy_follow", client: "qy_clients", answer: "qy_an", corrected: "qy_wrong", question: "qy_ai_q", name: "qy_ai_rivals", watch: "qy_rv_changed", hand: "qy_hp", tag: "qy_lo", tone: "qy_an", sheet: "qy_p_report", fix: "qy_fixes", fix_move: "qy_fixes", fix_ask: "qy_fixes" };
 /** The product names stand in one place: no screen text carries them while the lawyer's clearance is open (ledger items lynkquery_name_clearance and lynkads_name_clearance). */
 const QV_NAMES: Record<string, string | number> = { me: "LynkQuery", ads: "LynkAds" };
+/** The words between the tags, and whether a part of a page shows anything at all: words, a picture or something to tap. */
+const qvText = (html: string): string => html.split("<").map((x, i) => (i ? x.slice(x.indexOf(">") + 1) : x)).join(""), qvShows = (html: string): boolean => /<(svg|input|select|textarea|button)/.test(html) || qvText(html).trim() !== "";
 const qvApart = (x: string): string => `\u2066${x}\u2069`;
 /** Reasons the cloud gives that have words of their own; any other says to try again. */
 const QY_WHYS = new Set(["not_allowed", "plan_limit", "not_found", "not_yours", "prove_first", "wrong_state", "same_person", "too_long", "too_many", "bad_address", "engine", "newer_kept", "needs_reason", "not_clear", "no_consent", "has_sites"]);
@@ -285,7 +287,7 @@ export class QueryView {
   private about(f: QyFinding): string { return [f.id, f.type ?? "", f.part ?? "", f.page].join("|"); }
   private btn(act: string, label: string, kind = "soft", more = ""): string { return `<button type="button" class="qv-btn ${kind}" data-qy="${qvEsc(act)}"${more}>${qvEsc(label)}</button>`; }
   /** A card that would hold nothing says so, never an empty box. */
-  private card(title: string, body: string, sub = ""): string { if (!body.replace(/<(?!svg|input|select|textarea|button)[^>]*>/g, "").trim()) body += `<p>${qvEsc(this.c.t("qy_no_data"))}</p>`; return `<section class="qv-card"><h2>${qvEsc(title)}</h2>${sub ? `<p class="qv-sub">${qvEsc(sub)}</p>` : ""}${body}</section>`; }
+  private card(title: string, body: string, sub = ""): string { if (!qvShows(body)) body += `<p>${qvEsc(this.c.t("qy_no_data"))}</p>`; return `<section class="qv-card"><h2>${qvEsc(title)}</h2>${sub ? `<p class="qv-sub">${qvEsc(sub)}</p>` : ""}${body}</section>`; }
   /** A check's own words, or the shared words for page data and AI readers. */
   private said(f: QyFinding): [string, string] { const t = this.c.t; return f.type ? [t("qy_d_s", { type: f.type, part: f.part! }), t("qy_d_f", { part: f.part! })] : f.part ? [t("qy_ai_s", { part: f.part }), t("qy_ai_f")] : [t(`qc_${f.id}_s`), t(`qc_${f.id}_f`)]; }
   /** LynkAssist can write a title or a description; what it wrote waits under To approve. */
@@ -301,7 +303,7 @@ export class QueryView {
   /** Takes out buttons a person may not use, the boxes that only fed them, and a card that then holds nothing. */
   private gate(html: string): string {
     const lost = (part: string): string => { let main = false, any = false; const l = part.replace(/<button\b[^>]*data-qy="([a-z]+)[^"]*"[^>]*>[\s\S]*?<\/button>/g, (m, k: string) => (this.can(k) ? m : ((any = true), (main ||= m.startsWith('<button type="button" class="qv-btn main"')), ""))); return (main && !l.includes('class="qv-btn main"')) || (any && !l.includes('class="qv-btn')) ? l.replace(/<label class="qv-field">[\s\S]*?<\/label>/g, "").replace(/<div class="qv-pick">[\s\S]*?<\/div>/g, "") : l; };
-    return html.replace(/<section class="qv-card">[\s\S]*?<\/section>/g, (m) => { const l = lost(m); return l === m || l.replace(/<h2>[\s\S]*?<\/h2>|<h3>[\s\S]*?<\/h3>|<p class="qv-sub">[\s\S]*?<\/p>/g, "").replace(/<(?!svg|input|select|textarea|button)[^>]*>/g, "").trim() ? l : ""; }).replace(/<li class="qv-fix">[\s\S]*?<\/li>/g, (m) => (/class="qv-btn main"/.test(m) ? m : m.replace(/<label class="qv-field">[\s\S]*?<\/label>/g, "")));
+    return html.replace(/<section class="qv-card">[\s\S]*?<\/section>/g, (m) => { const l = lost(m); return l === m || qvShows(l.replace(/<h2>[\s\S]*?<\/h2>|<h3>[\s\S]*?<\/h3>|<p class="qv-sub">[\s\S]*?<\/p>/g, "")) ? l : ""; }).replace(/<li class="qv-fix">[\s\S]*?<\/li>/g, (m) => (/class="qv-btn main"/.test(m) ? m : m.replace(/<label class="qv-field">[\s\S]*?<\/label>/g, "")));
   }
   draw(): string { return qvNamed(this.whole()); }
   private whole(): string {
