@@ -183,6 +183,11 @@ export function riAskModel(job: RiJob): RiPrompt | null {
   return say("words", a.tries.length, { ask: a.ask, passages: riShow(riNear(job, a)) });
 }
 export const riPlain = (v: RiFrac): string => { let k = 0n; while ((v.n * 10n ** k) % v.d) k++; const n = riAbs(v.n * 10n ** k / v.d), p = 10n ** k; return (v.n < 0n ? "-" : "") + (k ? `${n / p}.${String(n % p).padStart(Number(k), "0")}` : String(n)); };
+/** Whether a passage says this whole number from two to twelve as a word of any finished language ("four stones"). */
+function riSaidInWords(v: RiFrac, text: string): boolean {
+  if (v.d !== 1n || v.n < 2n || v.n > 12n) return false; const low = riMarks(text.toLowerCase());
+  return RIR.number_words[Number(v.n) - 2]!.some((w) => new RegExp(riWordAt(riMarks(w)) + (/[\u0e00-\u0eff\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/.test(w) ? "" : "(?![\\p{L}\\p{N}_])"), "u").test(low));
+}
 function riOneNumber(text: string, decimal: string): RiFrac | null { const v = riNumber(text, decimal), found = v ? [] : riNumbersIn(text, decimal); return v ?? (found.length === 1 ? found[0]! : null); }
 /** When the model read no figure at all: every number of the passages, named by the line it stands in. */
 function riOwnReading(job: RiJob): RiFact[] {
@@ -422,7 +427,7 @@ export function riTake(job: RiJob, reply: string, ms = 0): RiJob {
     const chunk = riOpen(job).slice(job.read_to, job.read_to + RIR.chunk_passages);
     for (const f of (Array.isArray(r.facts) ? r.facts : []) as { name?: unknown; value?: unknown; passage?: unknown }[]) {
       if (job.facts.length >= RIR.facts_max || !f || typeof f !== "object" || typeof f.name !== "string") continue;
-      const v = typeof f.value === "string" || typeof f.value === "number" ? riOneNumber(String(f.value), job.decimal) : null, p = v ? riNamed(chunk, f.passage, (x) => riNumbersIn(x.text, job.decimal).some((s) => riSame(s, v))) : null;
+      const v = typeof f.value === "string" || typeof f.value === "number" ? riOneNumber(String(f.value), job.decimal) : null, p = v ? riNamed(chunk, f.passage, (x) => riNumbersIn(x.text, job.decimal).some((s) => riSame(s, v)) || riSaidInWords(v, x.text)) : null;
       if (!v || !p) continue;
       const fact = { name: Array.from(riSpaces(f.name)).slice(0, 120).join(""), value: riPlain(v), passage: p.n };
       if (!job.facts.some((x) => x.name === fact.name && x.value === fact.value && x.passage === fact.passage)) job.facts.push(fact);

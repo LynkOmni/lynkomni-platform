@@ -101,7 +101,7 @@ class Rian(unittest.TestCase):
 
     def test_two_sums_against_each_other_are_settled_only_by_both_models(self):
         from tools import rian_vectors as V
-        yes, differ, third = [V.job(*x) for x in V.FOUR[6:]]
+        yes, differ, third = [V.job(*x) for x in V.FOUR[7:]]
         asked = [s["prompt"] for s in yes["steps"] if s["prompt"]["kind"] == "choose"]
         self.assertEqual([False, True], [p["careful"] for p in asked])                                 # the first model, then the second
         self.assertIn("Only one of them uses: 5 (days); 800 (bus)", asked[0]["user"])
@@ -115,6 +115,12 @@ class Rian(unittest.TestCase):
         self.assertIn("Someone says the answer is 7.", got[0]["steps"][-1]["prompt"]["user"]); self.assertTrue(got[0]["steps"][-1]["prompt"]["careful"])
         self.assertEqual(["unsure", "unsure", "answered"], [g["answer"]["asks"][0]["outcome"] for g in got])
         self.assertFalse(any(s["prompt"]["kind"] == "back" for s in V.job(*V.FOUR[2])["steps"]))        # no division, no extra question
+
+    def test_a_number_said_as_a_word_is_read(self):
+        from tools import rian_vectors as V
+        got = V.job(*V.FOUR[6]); self.assertEqual((["27", "4"], "108"), ([f["value"] for f in got["job"]["facts"]], got["answer"]["asks"][0]["value"]))
+        for v, text, want in ((4, "Vier Fliesen", True), (4, "Vierzig Fliesen", False), (3, "trois mois", True), (11, "it is paid once", True), (5, "五个袋子", True), (9, "uk’da dokuz kişi", True), (13, "thirteen", False)):
+            self.assertEqual(want, R._said_in_words(R.Fraction(v), text), text)
 
     def test_two_agreeing_tries_are_never_enough(self):
         a = self.go([PLAN, READ, "?", '{"sum":"F1 - F2"}', '{"sum":"F1 - F2"}', "?", "?"])["asks"][0]

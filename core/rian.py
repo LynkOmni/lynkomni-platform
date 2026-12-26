@@ -392,7 +392,7 @@ def take(job, reply, ms=0):
             if len(job["facts"]) >= D["facts_max"] or not isinstance(f, dict) or not isinstance(f.get("name"), str):
                 continue
             v = _one_number(str(f.get("value", "")), job["decimal"])
-            p = _named(chunk, f.get("passage"), lambda p: v in numbers_in(p["text"], job["decimal"])) if v is not None else None
+            p = _named(chunk, f.get("passage"), lambda p: v in numbers_in(p["text"], job["decimal"]) or _said_in_words(v, p["text"])) if v is not None else None
             if p is None:
                 continue                                                     # not in the document: never kept
             fact = {"name": _SPACES.sub(" ", f["name"]).strip()[:120], "value": _plain(v), "passage": p["n"]}
@@ -446,6 +446,12 @@ def take(job, reply, ms=0):
     if job["asks"] is not None and all(a["outcome"] for a in job["asks"]):
         job["state"] = "done"
     return job
+
+
+def _said_in_words(v, text):
+    """Whether a passage says this whole number from two to twelve as a word of any finished language ("four stones")."""
+    low = _plain_marks(text.lower())
+    return v.denominator == 1 and 2 <= v <= 12 and any(re.search(_start(_plain_marks(w)) + ("" if _UNSPACED.search(w) else r"(?!\w)"), low) for w in D["number_words"][int(v) - 2])
 
 
 def _one_number(text, decimal):

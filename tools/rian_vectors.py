@@ -121,6 +121,9 @@ FOUR = [("Combien de loyer paie Marc de février à juillet ?", [{"name": "Bail"
         # four stones for one square metre, divided by both models: the answer does not come back to the text, or a reply cannot be read
         *[("How many stones are needed?", [{"name": "Path", "text": "The path is 27 square metres. Four stones cover one square metre."}], "business_computer", None,
            [_plan("How many stones are needed?", "number"), _read(("path", "27", 1))] + _sums(*["up(F1 / 4)"] * 3) + [back]) for back in ('@{"why":"7 stones cover 2 square metres","fits":false}', "@I cannot say.", '@{"fits":true}')],
+        # a number said as a word is read as a figure, and one that stands nowhere is not
+        ("How many stones are needed?", [{"name": "Path", "text": "The path is 27 square metres. Four stones cover one square metre."}], "business_computer", None,
+         [_plan("How many stones are needed?", "number"), _read(("path", "27", 1), ("stones for one", "4", 1), ("nowhere", "5", 1))] + _sums(*["F1 * F2"] * 3)),
         # two sums against each other: both models choose the same one; they do not; one writes a third
         *[("How much does Nadia earn?", [{"name": "Contract", "text": "Nadia earns 3,500 RWF an hour. The bus costs her 800 RWF a day."}, {"name": "Week", "text": "She worked 28 hours on 5 days."}], "business_computer", None,
            [_plan("How much does Nadia earn?", "number"), _read(("rate", "3,500", 1), ("bus", "800", 1), ("hours", "28", 2), ("days", "5", 2))]
