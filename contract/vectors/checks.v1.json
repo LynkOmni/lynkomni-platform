@@ -4054,5 +4054,1029 @@
   "not_passed",
   "please_check"
  ],
+ "rounds": {
+  "areas": [
+   {
+    "areas": [
+     [
+      "North",
+      20
+     ],
+     [
+      "South",
+      10
+     ],
+     [
+      "Island",
+      3
+     ]
+    ],
+    "expect": {
+     "areas": {
+      "North": {
+       "confirmed": 0,
+       "open": 20,
+       "people": 20
+      }
+     },
+     "hidden": 2
+    },
+    "state": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "areas": [
+     [
+      "All",
+      33
+     ]
+    ],
+    "expect": {
+     "areas": {
+      "All": {
+       "confirmed": 0,
+       "open": 33,
+       "people": 33
+      }
+     },
+     "hidden": 0
+    },
+    "state": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "areas": [
+     [
+      "A0",
+      9
+     ],
+     [
+      "A1",
+      5
+     ],
+     [
+      "A2",
+      4
+     ],
+     [
+      "A3",
+      2
+     ],
+     [
+      "A4",
+      13
+     ]
+    ],
+    "expect": {
+     "areas": {
+      "A0": {
+       "confirmed": 0,
+       "open": 9,
+       "people": 9
+      },
+      "A1": {
+       "confirmed": 0,
+       "open": 5,
+       "people": 5
+      },
+      "A4": {
+       "confirmed": 0,
+       "open": 13,
+       "people": 13
+      }
+     },
+     "hidden": 2
+    },
+    "state": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "areas": [
+     [
+      "North",
+      20
+     ],
+     [
+      "South",
+      10
+     ],
+     [
+      "Island",
+      3
+     ]
+    ],
+    "expect": {
+     "areas": {
+      "North": {
+       "confirmed": 8,
+       "open": 12,
+       "people": 20
+      }
+     },
+     "hidden": 2
+    },
+    "state": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     5,
+     0,
+     4,
+     3,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     6,
+     6,
+     6,
+     6,
+     6,
+     6,
+     6,
+     6,
+     6,
+     6,
+     1,
+     0,
+     0
+    ]
+   },
+   {
+    "areas": [
+     [
+      "All",
+      33
+     ]
+    ],
+    "expect": {
+     "areas": {
+      "All": {
+       "confirmed": 9,
+       "open": 24,
+       "people": 33
+      }
+     },
+     "hidden": 0
+    },
+    "state": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     5,
+     0,
+     4,
+     3,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     6,
+     6,
+     6,
+     6,
+     6,
+     6,
+     6,
+     6,
+     6,
+     6,
+     1,
+     0,
+     0
+    ]
+   },
+   {
+    "areas": [
+     [
+      "A0",
+      9
+     ],
+     [
+      "A1",
+      5
+     ],
+     [
+      "A2",
+      4
+     ],
+     [
+      "A3",
+      2
+     ],
+     [
+      "A4",
+      13
+     ]
+    ],
+    "expect": {
+     "areas": {
+      "A0": {
+       "confirmed": 7,
+       "open": 2,
+       "people": 9
+      },
+      "A1": {
+       "confirmed": 1,
+       "open": 4,
+       "people": 5
+      },
+      "A4": {
+       "confirmed": 1,
+       "open": 12,
+       "people": 13
+      }
+     },
+     "hidden": 2
+    },
+    "state": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     5,
+     0,
+     4,
+     3,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     6,
+     6,
+     6,
+     6,
+     6,
+     6,
+     6,
+     6,
+     6,
+     6,
+     1,
+     0,
+     0
+    ]
+   },
+   {
+    "areas": [
+     [
+      "North",
+      20
+     ],
+     [
+      "South",
+      10
+     ],
+     [
+      "Island",
+      3
+     ]
+    ],
+    "expect": {
+     "areas": {
+      "North": {
+       "confirmed": 20,
+       "open": 0,
+       "people": 20
+      }
+     },
+     "hidden": 2
+    },
+    "state": [
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4
+    ]
+   },
+   {
+    "areas": [
+     [
+      "All",
+      33
+     ]
+    ],
+    "expect": {
+     "areas": {
+      "All": {
+       "confirmed": 33,
+       "open": 0,
+       "people": 33
+      }
+     },
+     "hidden": 0
+    },
+    "state": [
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4
+    ]
+   },
+   {
+    "areas": [
+     [
+      "A0",
+      9
+     ],
+     [
+      "A1",
+      5
+     ],
+     [
+      "A2",
+      4
+     ],
+     [
+      "A3",
+      2
+     ],
+     [
+      "A4",
+      13
+     ]
+    ],
+    "expect": {
+     "areas": {
+      "A0": {
+       "confirmed": 9,
+       "open": 0,
+       "people": 9
+      },
+      "A1": {
+       "confirmed": 5,
+       "open": 0,
+       "people": 5
+      },
+      "A4": {
+       "confirmed": 13,
+       "open": 0,
+       "people": 13
+      }
+     },
+     "hidden": 2
+    },
+    "state": [
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4
+    ]
+   }
+  ],
+  "problems": [
+   {
+    "expect": null,
+    "round": {
+     "areas": [
+      [
+       "North",
+       20
+      ],
+      [
+       "South",
+       10
+      ],
+      [
+       "Island",
+       3
+      ]
+     ],
+     "open_days": 30,
+     "people": 33,
+     "share_bp": 500,
+     "ways": [
+      "phone",
+      "agent"
+     ]
+    }
+   },
+   {
+    "expect": "people",
+    "round": {
+     "areas": [
+      [
+       "North",
+       20
+      ],
+      [
+       "South",
+       10
+      ],
+      [
+       "Island",
+       3
+      ]
+     ],
+     "open_days": 30,
+     "people": 0,
+     "share_bp": 500,
+     "ways": [
+      "phone",
+      "agent"
+     ]
+    }
+   },
+   {
+    "expect": "areas",
+    "round": {
+     "areas": [
+      [
+       "North",
+       20
+      ],
+      [
+       "South",
+       10
+      ],
+      [
+       "Island",
+       3
+      ]
+     ],
+     "open_days": 30,
+     "people": 34,
+     "share_bp": 500,
+     "ways": [
+      "phone",
+      "agent"
+     ]
+    }
+   },
+   {
+    "expect": "areas",
+    "round": {
+     "areas": [
+      [
+       "North",
+       33
+      ],
+      [
+       "North",
+       0
+      ]
+     ],
+     "open_days": 30,
+     "people": 33,
+     "share_bp": 500,
+     "ways": [
+      "phone",
+      "agent"
+     ]
+    }
+   },
+   {
+    "expect": "areas",
+    "round": {
+     "areas": [
+      [
+       "",
+       33
+      ]
+     ],
+     "open_days": 30,
+     "people": 33,
+     "share_bp": 500,
+     "ways": [
+      "phone",
+      "agent"
+     ]
+    }
+   },
+   {
+    "expect": "areas",
+    "round": {
+     "areas": [
+      [
+       "N",
+       20
+      ],
+      [
+       "N",
+       13
+      ]
+     ],
+     "open_days": 30,
+     "people": 33,
+     "share_bp": 500,
+     "ways": [
+      "phone",
+      "agent"
+     ]
+    }
+   },
+   {
+    "expect": "ways",
+    "round": {
+     "areas": [
+      [
+       "North",
+       20
+      ],
+      [
+       "South",
+       10
+      ],
+      [
+       "Island",
+       3
+      ]
+     ],
+     "open_days": 30,
+     "people": 33,
+     "share_bp": 500,
+     "ways": []
+    }
+   },
+   {
+    "expect": "ways",
+    "round": {
+     "areas": [
+      [
+       "North",
+       20
+      ],
+      [
+       "South",
+       10
+      ],
+      [
+       "Island",
+       3
+      ]
+     ],
+     "open_days": 30,
+     "people": 33,
+     "share_bp": 500,
+     "ways": [
+      "email"
+     ]
+    }
+   },
+   {
+    "expect": "in_person",
+    "round": {
+     "areas": [
+      [
+       "North",
+       20
+      ],
+      [
+       "South",
+       10
+      ],
+      [
+       "Island",
+       3
+      ]
+     ],
+     "open_days": 30,
+     "people": 33,
+     "share_bp": 500,
+     "ways": [
+      "phone"
+     ]
+    }
+   },
+   {
+    "expect": null,
+    "round": {
+     "areas": [
+      [
+       "North",
+       20
+      ],
+      [
+       "South",
+       10
+      ],
+      [
+       "Island",
+       3
+      ]
+     ],
+     "open_days": 30,
+     "people": 33,
+     "share_bp": 0,
+     "ways": [
+      "phone"
+     ]
+    }
+   },
+   {
+    "expect": "open_days",
+    "round": {
+     "areas": [
+      [
+       "North",
+       20
+      ],
+      [
+       "South",
+       10
+      ],
+      [
+       "Island",
+       3
+      ]
+     ],
+     "open_days": 13,
+     "people": 33,
+     "share_bp": 500,
+     "ways": [
+      "phone",
+      "agent"
+     ]
+    }
+   },
+   {
+    "expect": "open_days",
+    "round": {
+     "areas": [
+      [
+       "North",
+       20
+      ],
+      [
+       "South",
+       10
+      ],
+      [
+       "Island",
+       3
+      ]
+     ],
+     "open_days": 366,
+     "people": 33,
+     "share_bp": 500,
+     "ways": [
+      "phone",
+      "agent"
+     ]
+    }
+   },
+   {
+    "expect": "share",
+    "round": {
+     "areas": [
+      [
+       "North",
+       20
+      ],
+      [
+       "South",
+       10
+      ],
+      [
+       "Island",
+       3
+      ]
+     ],
+     "open_days": 30,
+     "people": 33,
+     "share_bp": -1,
+     "ways": [
+      "phone",
+      "agent"
+     ]
+    }
+   },
+   {
+    "expect": "share",
+    "round": {
+     "areas": [
+      [
+       "North",
+       20
+      ],
+      [
+       "South",
+       10
+      ],
+      [
+       "Island",
+       3
+      ]
+     ],
+     "open_days": 30,
+     "people": 33,
+     "share_bp": 10001,
+     "ways": [
+      "phone",
+      "agent"
+     ]
+    }
+   }
+  ],
+  "vouch": [
+   {
+    "expect": null,
+    "limit": 50,
+    "others": [],
+    "own": 8,
+    "row": [],
+    "used": 0,
+    "voucher": {
+     "id": "a",
+     "person": 7,
+     "state": "trusted"
+    }
+   },
+   {
+    "expect": "not_trusted",
+    "limit": 50,
+    "others": [],
+    "own": 8,
+    "row": [],
+    "used": 0,
+    "voucher": {
+     "id": "a",
+     "person": 7,
+     "state": "asked"
+    }
+   },
+   {
+    "expect": "twice",
+    "limit": 50,
+    "others": [],
+    "own": 8,
+    "row": [
+     "a"
+    ],
+    "used": 1,
+    "voucher": {
+     "id": "a",
+     "person": 7,
+     "state": "trusted"
+    }
+   },
+   {
+    "expect": "yourself",
+    "limit": 50,
+    "others": [],
+    "own": 7,
+    "row": [],
+    "used": 0,
+    "voucher": {
+     "id": "a",
+     "person": 7,
+     "state": "trusted"
+    }
+   },
+   {
+    "expect": "each_other",
+    "limit": 50,
+    "others": [
+     8
+    ],
+    "own": 8,
+    "row": [],
+    "used": 0,
+    "voucher": {
+     "id": "a",
+     "person": 7,
+     "state": "trusted"
+    }
+   },
+   {
+    "expect": "limit",
+    "limit": 50,
+    "others": [],
+    "own": 8,
+    "row": [],
+    "used": 50,
+    "voucher": {
+     "id": "a",
+     "person": 7,
+     "state": "trusted"
+    }
+   },
+   {
+    "expect": null,
+    "limit": 50,
+    "others": [],
+    "own": 8,
+    "row": [],
+    "used": 49,
+    "voucher": {
+     "id": "a",
+     "person": null,
+     "state": "trusted"
+    }
+   }
+  ]
+ },
  "waiting": "waiting"
 }

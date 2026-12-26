@@ -6340,6 +6340,13 @@
     "day": "9 Dec 2026"
    }
   },
+  "letters": {
+   "77": "confirmed",
+   "79": "in_person",
+   "80": "held",
+   "81": "closed"
+  },
+  "letter_code": "654321",
   "sessions": [
    [
     {
@@ -6348,6 +6355,12 @@
       [
        "kc_code",
        {}
+      ],
+      [
+       "kc_here",
+       {
+        "n": 1
+       }
       ],
       [
        "ch_end",
@@ -6364,6 +6377,12 @@
       [
        "kc_code",
        {}
+      ],
+      [
+       "kc_here",
+       {
+        "n": 1
+       }
       ],
       [
        "ch_end",
@@ -6428,6 +6447,12 @@
        {}
       ],
       [
+       "kc_here",
+       {
+        "n": 1
+       }
+      ],
+      [
        "ch_end",
        {
         "n": 0
@@ -6473,6 +6498,12 @@
        {}
       ],
       [
+       "kc_here",
+       {
+        "n": 1
+       }
+      ],
+      [
        "ch_end",
        {
         "n": 0
@@ -6499,6 +6530,12 @@
       [
        "kc_code",
        {}
+      ],
+      [
+       "kc_here",
+       {
+        "n": 1
+       }
       ],
       [
        "ch_end",
@@ -6539,6 +6576,12 @@
        {}
       ],
       [
+       "kc_here",
+       {
+        "n": 1
+       }
+      ],
+      [
        "ch_end",
        {
         "n": 0
@@ -6556,6 +6599,460 @@
       ]
      ],
      "ends": true
+    }
+   ],
+   [
+    {
+     "input": null,
+     "page": [
+      [
+       "kc_code",
+       {}
+      ],
+      [
+       "kc_here",
+       {
+        "n": 1
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false
+    },
+    {
+     "input": "1",
+     "page": [
+      [
+       "kc_letter",
+       {}
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false
+    },
+    {
+     "input": "abc",
+     "page": [
+      [
+       "kc_letter",
+       {}
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false
+    },
+    {
+     "input": "77",
+     "page": [
+      [
+       "kc_secret",
+       {}
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false
+    },
+    {
+     "input": "",
+     "page": [
+      [
+       "kc_secret",
+       {}
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false
+    },
+    {
+     "input": "111111",
+     "page": [
+      [
+       "kc_a_code",
+       {}
+      ],
+      [
+       "kc_secret",
+       {}
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false
+    },
+    {
+     "input": "654 321",
+     "page": [
+      [
+       "kc_a_confirmed",
+       {}
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false
+    },
+    {
+     "input": "0",
+     "page": [
+      [
+       "kc_code",
+       {}
+      ],
+      [
+       "kc_here",
+       {
+        "n": 1
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false
+    },
+    {
+     "input": "1",
+     "page": [
+      [
+       "kc_letter",
+       {}
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false
+    },
+    {
+     "input": "78",
+     "page": [
+      [
+       "kc_secret",
+       {}
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false
+    },
+    {
+     "input": "0",
+     "page": [
+      [
+       "kc_letter",
+       {}
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false
+    },
+    {
+     "input": "79",
+     "page": [
+      [
+       "kc_secret",
+       {}
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false
+    },
+    {
+     "input": "654321",
+     "page": [
+      [
+       "kc_a_in_person",
+       {}
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false
+    },
+    {
+     "input": "00",
+     "page": [
+      [
+       "kc_code",
+       {}
+      ],
+      [
+       "kc_here",
+       {
+        "n": 1
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false
+    },
+    {
+     "input": "1",
+     "page": [
+      [
+       "kc_letter",
+       {}
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false
+    },
+    {
+     "input": "0",
+     "page": [
+      [
+       "kc_code",
+       {}
+      ],
+      [
+       "kc_here",
+       {
+        "n": 1
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false
+    },
+    {
+     "input": "0",
+     "page": [
+      [
+       "ch_bye",
+       {}
+      ]
+     ],
+     "ends": true
+    }
+   ],
+   [
+    {
+     "input": null,
+     "page": [
+      [
+       "kc_code",
+       {}
+      ],
+      [
+       "kc_here",
+       {
+        "n": 1
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false
+    },
+    {
+     "input": "1",
+     "page": [
+      [
+       "kc_letter",
+       {}
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false
+    },
+    {
+     "input": "80",
+     "page": [
+      [
+       "kc_secret",
+       {}
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false
+    },
+    {
+     "input": "654321",
+     "page": [
+      [
+       "kc_a_held",
+       {}
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false
+    },
+    {
+     "input": "5",
+     "page": [
+      [
+       "kc_a_held",
+       {}
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false
+    },
+    {
+     "input": "0",
+     "page": [
+      [
+       "kc_code",
+       {}
+      ],
+      [
+       "kc_here",
+       {
+        "n": 1
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false
+    },
+    {
+     "input": "1",
+     "page": [
+      [
+       "kc_letter",
+       {}
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false
+    },
+    {
+     "input": "81",
+     "page": [
+      [
+       "kc_secret",
+       {}
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false
+    },
+    {
+     "input": "654321",
+     "page": [
+      [
+       "kc_a_closed",
+       {}
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false
     }
    ]
   ]

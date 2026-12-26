@@ -33,7 +33,7 @@ export const OFFICE_PAGES: Record<OfficeService, readonly { id: string; slot: st
   // Own apps and spaces (build section 11): one engine behind LynkOps and LynkSuite
   lynkops: [{ id: "ow_spaces", slot: "overview" }, { id: "ow_use", slot: "list" }, { id: "ow_build", slot: "settings" }, { id: "ow_people", slot: "settings" }],
   // LynkCheck (section 7, Johnny's CHK-01 to CHK-20): works on its own
-  lynkcheck: [{ id: "ck_desk", slot: "overview" }, { id: "ck_all", slot: "list" }, { id: "ck_yesno", slot: "list" }, { id: "ck_flows", slot: "list" }, { id: "ck_owners", slot: "list" }, { id: "ck_links", slot: "list" }, { id: "ck_scan", slot: "list" }, { id: "ck_inspect", slot: "list" }, { id: "ck_trust", slot: "list" }, { id: "ck_figures", slot: "reports" }],
+  lynkcheck: [{ id: "ck_desk", slot: "overview" }, { id: "ck_all", slot: "list" }, { id: "ck_yesno", slot: "list" }, { id: "ck_flows", slot: "list" }, { id: "ck_owners", slot: "list" }, { id: "ck_links", slot: "list" }, { id: "ck_rounds", slot: "list" }, { id: "ck_point", slot: "list" }, { id: "ck_scan", slot: "list" }, { id: "ck_inspect", slot: "list" }, { id: "ck_trust", slot: "list" }, { id: "ck_figures", slot: "reports" }],
   // LynkAcademy (section 7, Johnny's ACA-01 to ACA-20): works on its own
   lynkacademy: [{ id: "ac_courses", slot: "overview" }, { id: "ac_build", slot: "list" }, { id: "ac_give", slot: "list" }, { id: "ac_mark", slot: "list" }, { id: "ac_live", slot: "list" }, { id: "ac_people", slot: "list" }, { id: "ac_figures", slot: "reports" }, { id: "ac_sell", slot: "list" }, { id: "ac_learn", slot: "list" }],
   // LynkRewards (section 7, SERVICES UPDATE 67.4): works on its own

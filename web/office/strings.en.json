@@ -10598,5 +10598,7 @@
  "vg_share_col": "Share",
  "vg_made": "Made",
  "vg_given": "Given",
- "vg_blank": "Leave my ballot blank"
+ "vg_blank": "Leave my ballot blank",
+ "of_page_ck_rounds": "Confirm everyone on a list",
+ "of_page_ck_point": "Confirm in person"
 }

@@ -83,8 +83,8 @@ test("LynkMap on a basic phone gives the same pages as the Python reference, and
 });
 
 test("LynkCheck on a basic phone gives the same pages as the Python reference: a code typed, its answer, never a holder's name", async () => {
-  const { cyStart, cyPage, cyStep } = await import("../src/checkphone.js"), K = V.check, ctx = { find: (x: string) => K.found[x] ?? null };
-  for (const steps of K.sessions) { let s = cyStart(); assert.deepEqual(cyPage(s, ctx), steps[0].page); for (const w of steps.slice(1)) { const [n, ends] = cyStep(s, w.input); s = n; assert.deepEqual(cyPage(s, ctx), w.page, w.input); assert.equal(ends, w.ends); } }
+  const { cyStart, cyPage, cyStep } = await import("../src/checkphone.js"), K = V.check, ctx = { find: (x: string) => K.found[x] ?? null, confirm: (n: string, c: string) => (c === K.letter_code ? K.letters[n] : "code") };
+  for (const steps of K.sessions) { let s = cyStart(); assert.deepEqual(cyPage(s, ctx), steps[0].page); for (const w of steps.slice(1)) { const [n, ends] = cyStep(s, w.input, ctx); s = n; assert.deepEqual(cyPage(s, ctx), w.page, w.input); assert.equal(ends, w.ends); } }
 });
 
 test("Pay a provider on a basic phone gives the same pages as the Python reference, and pays only after Yes on the full total", async () => {
