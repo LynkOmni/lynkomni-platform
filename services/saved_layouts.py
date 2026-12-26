@@ -2,21 +2,33 @@
 core/saved_layouts.py keeps the rules. Whoever made the layout, a business or a private person, is `m`; guests' names, food and who sits apart lie in the vault, apart from
 the layout, and go at the end of the tier's period even with No Deletion. Bookings, tickets and money records are never touched. No Deletion counts only from the payment
 provider's own answer, and nothing here takes money."""
+import base64
 import json
+import secrets
 import time
+import zlib
 
 from core import layouts as LY
 from core import saved_layouts as SV
+from core.secrethash import lookup_digest
 from services.improvements import Table
 from services.layouts import MAY, Refused
 
-DAY = 86400
+DAY, SHARE_DAYS = 86400, 30
+
+
+def small(book):
+    """A layout is stored small (F9), so that as many as anybody wants stay cheap; it opens exactly as it was."""
+    return base64.b64encode(zlib.compress(json.dumps(book, separators=(",", ":"), ensure_ascii=False).encode(), 9)).decode()
+
+
+def large(text): return json.loads(zlib.decompress(base64.b64decode(text)))
 
 
 class SavedLayouts:
     def __init__(s, platform):
         db = platform.c.store.db
-        s.p, s.t, s.org, s.n = platform, Table(db, "sv_items"), Table(db, "sv_orgs"), Table(db, "sv_counts")
+        s.p, s.t, s.org, s.n = platform, Table(db, "sv_items"), Table(db, "sv_orgs"), Table(db, "sv_counts"); s.links = Table(db, "sv_links")
         s.tier = lambda m: "free"                                  # LynkBooking's tier of a business; a private host has the Free column
         s.needed = lambda m, i: []                                 # LynkBooking's own answer: sale, present, organiser (catalog/layouts.v1.json saving.needed)
 
@@ -47,7 +59,7 @@ class SavedLayouts:
         if i is None: c = s.n.get(m) or {"n": 0}; i = f"L{c['n'] + 1}"; s.n.put(m, {"n": c["n"] + 1})
         was = s.t.get(f"{m}|{i}"); key = f"{m}|saved|{i}"; s.p.vault.delete_subject(key)
         vault = s.p.vault.put(key, "layout_guests", json.dumps(guests, ensure_ascii=False)) if guests["guests"] else None
-        r = {**(dict(was) if was else {}), "m": m, "id": i, "name": book["name"], "kind": book["kind"], "book": book, "guests": vault, "last": t, "folder": folder or (was or {}).get("folder", ""), "event_end": event_end or (was or {}).get("event_end")}
+        r = {**(dict(was) if was else {}), "m": m, "id": i, "name": book["name"], "kind": book["kind"], "book": small(book), "places": LY.capacity(book, t), "guests": vault, "last": t, "folder": folder or (was or {}).get("folder", ""), "event_end": event_end or (was or {}).get("event_end")}
         for k in ("told7", "told1", "gone"): r.pop(k, None)
         s._put(r); return i
 
@@ -57,7 +69,7 @@ class SavedLayouts:
         if r.get("gone"): raise Refused("deleted")
         r["last"] = max(r["last"], t); r.pop("told7", None); r.pop("told1", None); s._put(r)
         g = json.loads(s.p.vault.get(r["guests"])) if r["guests"] else {"guests": [], "at_table": {}}
-        return {**r["book"], **g}
+        return {**large(r["book"]), **g}
 
     def used_offline(s, m, i, at):
         """A device has joined again: its last use counts, even when the layout was already in Deleted Layouts."""
@@ -80,7 +92,7 @@ class SavedLayouts:
         t = int(time.time() if now is None else now); s._may(m, by); o = s._org(m, t); out = []
         for _, r in s.t.items():
             if r["m"] == m and (folder is None or r["folder"] == folder) and words.strip().lower() in r["name"].lower():
-                st = s._state(r, o, t); st.pop("tell", None); out.append({"id": r["id"], "name": r["name"], "kind": r["kind"], "folder": r["folder"], "last": r["last"], "places": LY.capacity(r["book"], t), **st})
+                st = s._state(r, o, t); st.pop("tell", None); out.append({"id": r["id"], "name": r["name"], "kind": r["kind"], "folder": r["folder"], "last": r["last"], "places": r["places"], **st})
         return sorted((x for x in out if x["state"] != "purged"), key=lambda x: -x["last"])
 
     def file(s, m, by, i, folder):
@@ -88,7 +100,41 @@ class SavedLayouts:
 
     def again(s, m, by, i, name, event_end, now=None):
         """The same event next year: everything but the guests."""
-        r = s._item(m, i); return s.save(m, by, {**r["book"], "name": name, "guests": [], "at_table": {}}, now, None, r["folder"], event_end)
+        r = s._item(m, i); return s.save(m, by, {**large(r["book"]), "name": name, "guests": [], "at_table": {}}, now, None, r["folder"], event_end)
+
+    def branches(s, m, by, i, places, now=None):
+        """One layout for every branch (F8), each then changed for its own hall; a hall's own layout has no guests and is confirmed anew."""
+        r = s._item(m, i); return [s.save(m, by, {**large(r["book"]), "name": f"{r['name']}, {p}"[:60], "ok": False, "guests": [], "at_table": {}}, now, None, p[:40]) for p in places]
+
+    # ---- the family looks and chooses (F5): a link without an account, and never a guest's name behind it
+    def share(s, m, by, ids, now=None):
+        t = int(time.time() if now is None else now); s._may(m, by)
+        if not 1 <= len(ids) <= 2 or len(set(ids)) != len(ids): raise Refused("number")
+        for i in ids: s.use(m, by, i, t)
+        code = secrets.token_urlsafe(24); d = lookup_digest(code); s.links.put(d, {"id": d, "m": m, "ids": list(ids), "until": t + SHARE_DAYS * DAY, "votes": {}}); return code
+
+    def _link(s, code, t):
+        k = s.links.get(lookup_digest(code))
+        if k is None or t >= k["until"]: raise KeyError("this link has ended")
+        return k
+
+    def look(s, code, now=None):
+        """What the family sees, and whether "Made with LynkLayout" stands under it (E12, the Free tier only)."""
+        t = int(time.time() if now is None else now); k = s._link(code, t); v = list(k["votes"].values())
+        return {"layouts": [LY.public(large(s._item(k["m"], i)["book"])) for i in k["ids"]], "votes": [v.count(n) for n in range(len(k["ids"]))], "until": k["until"], "made_with": s.tier(k["m"]) == "free"}
+
+    def vote(s, code, who, n, now=None):
+        """One vote for each phone (a random word of its own), which can be changed; nobody is asked for a name."""
+        k = s._link(code, int(time.time() if now is None else now))
+        if len(k["ids"]) < 2 or n not in range(len(k["ids"])) or not 16 <= len(str(who)) <= 100: raise Refused("number")
+        d = lookup_digest(who)
+        if d not in k["votes"] and len(k["votes"]) >= 500: raise Refused("full")
+        k["votes"][d] = n; s.links.put(k["id"], dict(k))
+
+    def end(s, m, by, code):
+        s._may(m, by); d = lookup_digest(code); k = s.links.get(d)
+        if k is None or k["m"] != m: raise KeyError("this link has ended")
+        s.links.pop(d)
 
     # ---- going and coming back
     def drop(s, m, by, i, now=None):
@@ -130,4 +176,6 @@ class SavedLayouts:
             elif st.get("tell"):
                 r[f"told{st['tell']}"] = t; s._put(r); done["told"] += 1
                 s.p.notifier.notify("layout_deletes_soon", r["m"], f"layout:{r['m']}:{r['id']}:{st['date']}:{st['tell']}", t, record=r["id"], facts={"days": st["tell"]})
+        for d, k in s.links.items():
+            if t >= k["until"]: s.links.pop(d)
         return done

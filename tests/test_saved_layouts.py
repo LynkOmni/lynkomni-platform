@@ -60,8 +60,21 @@ class Saved(unittest.TestCase):
         self.level = "pro"; self.S.save(M, "own", self.book, T); far = self.one(T)["date"]; self.level = "max"; self.assertGreater(self.one(T + D)["date"], far); self.level = "free"; self.assertEqual(self.one(T + 100 * D)["date"], T + 130 * D); self.assertEqual(self.one(T + 110 * D)["date"], T + 130 * D)
 
     def test_guests_lie_apart_and_the_same_event_next_year_has_none(self):
-        self.S.save(M, "own", {**self.book, "guests": [{"id": "g1", "name": "Ama Osei"}], "at_table": {}}, T, folder="Weddings"); self.assertNotIn("Ama", str(self.S.t.items())); self.assertEqual(self.S.use(M, "own", "L1", T)["guests"][0]["name"], "Ama Osei")
+        self.S.save(M, "own", {**self.book, "guests": [{"id": "g1", "name": "Ama Osei"}], "at_table": {}}, T, folder="Weddings"); self.assertNotIn("Ama Osei", str(self.S.t.items())); self.assertEqual(self.S.use(M, "own", "L1", T)["guests"][0]["name"], "Ama Osei")
         n = self.S.again(M, "own", "L1", "Wedding 2027", T + 365 * D, T); self.assertEqual(self.S.use(M, "own", n, T)["guests"], []); self.assertEqual([x["name"] for x in self.S.shown(M, "own", T, "Weddings", "2027")], ["Wedding 2027"]); self.assertEqual(self.one(T + 50 * D, n)["why"], "coming")
+
+    def test_the_family_chooses_without_an_account_and_without_names(self):
+        S = self.S; a = S.save(M, "own", {**self.book, "guests": [{"id": "g1", "name": "Ama Osei"}], "at_table": {}}, T); b = S.save(M, "own", {**self.book, "name": "Garden"}, T); c = S.share(M, "man", [a, b], T); self.assertNotIn(c, str(S.links.items())); me, you = "p" * 20, "q" * 20
+        S.vote(c, me, 0, T); S.vote(c, me, 1, T); S.vote(c, you, 1, T); x = S.look(c, T); self.assertEqual((x["votes"], x["made_with"]), ([0, 2], True)); self.assertNotIn("Ama", str(x)); self.level = "plus"; self.assertFalse(S.look(c, T)["made_with"]); self.refused("number", S.vote, c, me, 2, T); self.refused("number", S.vote, c, "x", 0, T)
+        with self.assertRaises(KeyError): S.look(c, T + 30 * D)
+        with self.assertRaises(KeyError): S.end("m2", "m2", c)
+        S.end(M, "own", c)
+        with self.assertRaises(KeyError): S.vote(c, me, 0, T)
+
+    def test_branches_and_small_storage(self):
+        from services.saved_layouts import large, small
+        big = copy.deepcopy(BOOKS[0]); big["parts"] = [{**big["parts"][0], "id": f"p{i}"} for i in range(300)]; self.assertEqual(large(small(big)), big); self.assertLess(len(small(big)) * 10, len(str(big)))
+        i = self.S.save(M, "own", {**self.book, "guests": [{"id": "g1", "name": "Ama"}], "at_table": {}}, T); l = self.S.branches(M, "own", i, ["North", "South"], T); self.assertEqual([x["folder"] for x in self.S.shown(M, "own", T) if x["id"] in l], ["North", "South"]); y = self.S.use(M, "own", l[0], T); self.assertEqual((y["ok"], y["guests"], y["parts"]), (False, [], self.book["parts"]))
 
     def test_a_provider_s_layout_is_outside(self):
         from core import saved_layouts as SV
