@@ -21846,6 +21846,16 @@
   },
   {
    "host": "pay.lynkomni.com",
+   "path": "/i/{LOINV}",
+   "trail": [
+    "/",
+    "/i/{LOINV}"
+   ],
+   "up": "/",
+   "siblings": []
+  },
+  {
+   "host": "pay.lynkomni.com",
    "path": "/quotes/{LOQUO}",
    "trail": [
     "/",
