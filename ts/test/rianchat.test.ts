@@ -11,6 +11,9 @@ test("whole chats agree step by step", () => {
     }
   }
 });
+test("every figure of an answer is looked up once more, and a changed record shows", () => {
+  for (const [k, i, records, want] of V.where) assert.deepEqual(R.rhWhere(V.ends[k], i, records), want, `${k} ${i}`); assert.ok(V.where.length > 6);
+});
 test("sentences, the room of a long chat and the prompt agree", () => {
   for (const [t, w, want] of V.sentences) assert.deepEqual(R.rhSentences(t, w), want, t);
   for (const [room, want] of V.contexts) assert.deepEqual(R.rhContext(V.long, room), want, String(room));

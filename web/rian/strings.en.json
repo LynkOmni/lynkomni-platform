@@ -9,6 +9,8 @@
  "rn_change": "Change",
  "rn_change_note": "Everything after this question will go.",
  "rn_checked": "Every figure checked",
+ "rn_ck_earlier": "An earlier answer in this chat",
+ "rn_ck_none": "Stands nowhere in your words, files or records",
  "rn_cmp": "Compare two documents",
  "rn_cmp_a": "First document",
  "rn_cmp_added": "Added",

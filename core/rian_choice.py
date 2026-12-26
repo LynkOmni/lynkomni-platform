@@ -180,10 +180,10 @@ def check(text, sources, subject, known=None, decimal="."):
     """Works out the sums a model wrote between double braces and looks up every other figure and quote. sources: [{"name", "text"}] the answer
     stands on; known: {"F1": Fraction} checked figures its sums may name. {"show": the text or None, "state": "checked" | "not_checked" |
     "held", "yours": whether a figure stands only in the person's own words (the source "you") although there are records or files to look in,
-    "figures": [{"value", "from": names or []}], "quotes": [...]}."""
+    "figures": [{"value", "from": names or []}], "quotes": [...], "sums": [[what was worked out, its result]]}."""
     stands = [(s["name"], rian.numbers_in(s["text"], decimal)) for s in sources]
     allowed = [v for _, vs in stands for v in vs]
-    bad, worked = [False], []
+    bad, worked, sums = [False], [], []
     mine = [v for n, vs in stands if n == "you" for v in vs]
     theirs = [v for n, vs in stands if n != "you" for v in vs]
     look = any(s["name"] not in ("you", "earlier", "answer") for s in sources)
@@ -197,7 +197,9 @@ def check(text, sources, subject, known=None, decimal="."):
             return ""
         given[0] = given[0] or yours(rian.numbers_in(m.group(1), decimal))
         worked.append(v)
-        return written(v, sources, decimal) + (" " + unit if unit else "")
+        said = written(v, sources, decimal) + (" " + unit if unit else "")
+        sums.append([" ".join(m.group(1).split("=")[0].split()), rian.shown(v)[0]])
+        return said
     left = _SUM.sub(" ", text)
     show = _SUM.sub(work, text)
     left = re.sub(r"(?m)^\s*[0-9]{1,2}[.)]\s+", "", left)                     # the numbers of a list are not figures
@@ -210,5 +212,5 @@ def check(text, sources, subject, known=None, decimal="."):
     loose = [x for x in figures + quotes if not x["from"]]
     given[0] = given[0] or yours(rian.numbers_in(left, decimal))
     if bad[0] or loose and subject in CHOICE["check"]["strict"]:
-        return {"show": None, "state": "held", "yours": given[0], "figures": figures, "quotes": quotes}
-    return {"show": show, "state": "not_checked" if loose else "checked", "yours": given[0], "figures": figures, "quotes": quotes}
+        return {"show": None, "state": "held", "yours": given[0], "figures": figures, "quotes": quotes, "sums": sums}
+    return {"show": show, "state": "not_checked" if loose else "checked", "yours": given[0], "figures": figures, "quotes": quotes, "sums": sums}

@@ -37,6 +37,12 @@
 .rn-src > span { display: inline-flex; align-items: center; gap: 6px; }
 .rn-src .ic, .rn-note .ic { inline-size: 16px; block-size: 16px; }
 .rn-src .rn-ok { color: var(--status-success-text); }
+.rn-src .rn-fig { display: inline-flex; align-items: center; gap: 6px; min-block-size: 44px; padding: 0 4px; border: 0; border-radius: var(--radius-control); background: none; color: var(--text-secondary); font: inherit; text-align: start; cursor: pointer; }
+.rn-src .rn-fig.rn-ok { color: var(--status-success-text); }
+.rn-where { display: grid; gap: 8px; margin: 8px 0 0; }
+.rn-where > div { display: grid; grid-template-columns: minmax(64px, max-content) minmax(0, 1fr); gap: 4px 12px; align-items: baseline; }
+.rn-where dt { font-weight: 600; overflow-wrap: anywhere; }
+.rn-where dd { margin: 0; overflow-wrap: anywhere; }
 .rn-chips button[aria-pressed="true"] { background: var(--brand-subtle); border-color: var(--brand-ink); color: var(--brand-ink); }
 .rn-seen { display: flex; flex-direction: column; gap: 6px; }
 .rn-seen > p { margin: 0; overflow-wrap: anywhere; }

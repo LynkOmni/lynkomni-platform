@@ -104,17 +104,20 @@ def _show(chat, whole, subject, records, known):
     t = chat["turns"][-1]
     stands = sources({**chat, "turns": chat["turns"][:-1]}, records)
     done, _ = sentences(t["raw"], whole)
-    text, state = "", "checked"
+    text, state, sums = "", "checked", []
     for s in done:
         c = rian_choice.check(s, stands, subject, known)
         if c["state"] == "held" or rude(c["show"]):
             state = "held"
             break
         text += c["show"]
+        sums += c["sums"]
         stands = stands + [{"name": "you" if c["yours"] else "answer", "text": c["show"]}] if c["state"] == "checked" else stands   # a figure already worked out may be said again
         if c["state"] == "not_checked" or c["yours"] and state == "checked":
             state = "not_checked" if c["state"] == "not_checked" else "yours"   # a figure only the person gave is never shown as checked in the records
     t["text"], t["check"] = text.strip(), state
+    if sums:
+        t["sums"] = sums                                                     # how each worked-out figure came about, for "Check this"
     if state == "held":
         t["state"] = "held"                                                  # it stops before the sentence that cannot be trusted
 
@@ -138,6 +141,23 @@ def finish(chat, subject, model, place, records=(), known=None):
         t["state"] = "done" if t["state"] == "writing" else t["state"]
     t.update(model=model, place=place, raw="")
     return {"answered": bool(t["text"])}
+
+
+def where(chat, i, records=()):
+    """"Check this" (improvement 18): every figure of one answer looked up once more, on the device. [{"value", "name", "line"} where it stands,
+    {"value", "sum"} what it was worked out from, or {"value"} alone when it stands nowhere]. The records and files come before an earlier
+    answer, and that before the person's own words. The records are read again, so a figure that has changed since shows as standing nowhere."""
+    t = chat["turns"][i]
+    stands = sources({**chat, "turns": chat["turns"][:i]}, records)
+    stands = [s for s in stands if s["name"] not in ("you", "earlier")] + [s for s in stands if s["name"] == "earlier"] + [s for s in stands if s["name"] == "you"]
+    lines = [(s["name"], line, rian.numbers_in(line)) for s in stands for line in re.split(r"\n|(?<=[.!?\u061f\u0964\u3002])\s+", s["text"]) if line.strip()]
+    out = []
+    for v in dict.fromkeys(rian.numbers_in(re.sub(r"(?m)^\s*[0-9]{1,2}[.)]\s+", "", t["text"]))):
+        value = rian.shown(v)[0]
+        found = next(((n, line) for n, line, vs in lines if v in vs), None)
+        how = next((s for s, r in t.get("sums", []) if r == value), None)
+        out.append({"value": value, "name": found[0], "line": found[1].strip()[:CHAT["where_chars"]]} if found else {"value": value, "sum": how} if how else {"value": value})
+    return out[:CHAT["where_max"]]
 
 
 def stop(chat):

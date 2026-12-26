@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "34753a18170ad99065d5d8e0b4ee13dc1d95e4588b7b89094c95a4a4064b622e",
+ "source_sha256": "06fa6e0cd78e18edd3644aeadfdfc10d4d04c2b5c3c770dd372141ff0b786da9",
  "texts": {
   "rn_add_file": "Magdagdag ng file",
   "rn_agreed": "Nagkasundo ang {n} magkakahiwalay na pagsubok, isa rito ang masusi.",
@@ -16,6 +16,8 @@
   "rn_change": "Baguhin",
   "rn_change_note": "Mawawala ang lahat ng kasunod ng tanong na ito.",
   "rn_checked": "Nasuri ang bawat numero",
+  "rn_ck_earlier": "Naunang sagot sa chat na ito",
+  "rn_ck_none": "Wala sa iyong mga salita, file, o rekord",
   "rn_cmp": "Paghambingin ang dalawang dokumento",
   "rn_cmp_a": "Unang dokumento",
   "rn_cmp_added": "Idinagdag",

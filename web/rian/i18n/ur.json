@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ur",
  "native": "اردو",
- "source_sha256": "34753a18170ad99065d5d8e0b4ee13dc1d95e4588b7b89094c95a4a4064b622e",
+ "source_sha256": "06fa6e0cd78e18edd3644aeadfdfc10d4d04c2b5c3c770dd372141ff0b786da9",
  "texts": {
   "rn_add_file": "فائل شامل کریں",
   "rn_agreed": "{n} الگ کوششیں متفق ہوئیں، جن میں ایک محتاط تھی۔",
@@ -16,6 +16,8 @@
   "rn_change": "تبدیل کریں",
   "rn_change_note": "اس سوال کے بعد کی ہر چیز ہٹ جائے گی۔",
   "rn_checked": "ہر عدد جانچا گیا",
+  "rn_ck_earlier": "اسی چیٹ کا پہلے کا جواب",
+  "rn_ck_none": "آپ کے الفاظ، فائلوں یا ریکارڈ میں کہیں نہیں ہے",
   "rn_cmp": "دو دستاویزات کا موازنہ کریں",
   "rn_cmp_a": "پہلی دستاویز",
   "rn_cmp_added": "شامل کیا گیا",

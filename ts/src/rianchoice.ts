@@ -16,7 +16,7 @@ export interface RcChoice { do: "answer" | "ask_back" | "stop"; model: RcModel |
 export interface RcMeter { day: string | null; volt_day: number; month: string | null; crux_month: number; pack: number; seen: string[] }
 export interface RcRow { what: "volt" | "crux" | "crux_extra"; used: number | null; limit: number | null; left: number; renews: "day" | "month" | null; notice: boolean }
 export interface RcFound { value: string; from: string[] }
-export interface RcCheck { show: string | null; state: "checked" | "not_checked" | "held"; yours: boolean; figures: RcFound[]; quotes: RcFound[] }
+export interface RcCheck { show: string | null; state: "checked" | "not_checked" | "held"; yours: boolean; figures: RcFound[]; quotes: RcFound[]; /** What was worked out, and its result. */ sums: [string, string][] }
 const RCP = RIAN_CHOICE.plans, rcHolds = (plan: RcPlan, name: string): boolean => (RCP[plan].controls as readonly string[]).includes(name);
 
 /** off: ["all", "model:volt", "lang:sw", "country:RW", "skill:document"]. Zap is never off. */
@@ -82,15 +82,15 @@ export function rcWritten(v: RiFrac, sources: readonly { text: string }[], decim
 }
 /** Works out the sums a model wrote between double braces and looks up every other figure and quote in the sources the answer stands on. */
 export function rcCheck(text: string, sources: readonly { name: string; text: string }[], subject: string, known: Readonly<Record<string, RiFrac>> = {}, decimal = "."): RcCheck {
-  const stands = sources.map((s) => ({ name: s.name, has: riNumbersIn(s.text, decimal), flat: riMarks(riSpaces(s.text)) })), allowed = stands.flatMap((s) => s.has), SUM = /\{\{([^{}]*)\}\}/g; let bad = false, given = false; const worked: RiFrac[] = [];
+  const stands = sources.map((s) => ({ name: s.name, has: riNumbersIn(s.text, decimal), flat: riMarks(riSpaces(s.text)) })), allowed = stands.flatMap((s) => s.has), SUM = /\{\{([^{}]*)\}\}/g; let bad = false, given = false; const worked: RiFrac[] = [], sums: [string, string][] = [];
   const has = (vs: readonly RiFrac[], v: RiFrac) => vs.some((x) => riSame(x, v)), mine = stands.filter((s) => s.name === "you").flatMap((s) => s.has), theirs = stands.filter((s) => s.name !== "you").flatMap((s) => s.has);
   const look = sources.some((s) => !["you", "earlier", "answer"].includes(s.name)), yours = (vs: readonly RiFrac[]): boolean => look && vs.some((v) => has(mine, v) && !has(theirs, v) && !has(worked, v));
-  const show = text.replace(SUM, (_, s: string) => { const r = rcSumIn(s, known, [...allowed, ...worked], decimal); if (!r) { bad = true; return ""; } given ||= yours(riNumbersIn(s, decimal)); worked.push(r.v); return rcWritten(r.v, sources, decimal) + (r.unit ? " " + r.unit : ""); });
+  const show = text.replace(SUM, (_, s: string) => { const r = rcSumIn(s, known, [...allowed, ...worked], decimal); if (!r) { bad = true; return ""; } given ||= yours(riNumbersIn(s, decimal)); worked.push(r.v); sums.push([s.split("=")[0]!.trim().replace(/\s+/g, " "), riShown(r.v).text]); return rcWritten(r.v, sources, decimal) + (r.unit ? " " + r.unit : ""); });
   const left = text.replace(SUM, " ").replace(/^\s*[0-9]{1,2}[.)]\s+/gm, "");
   const figures = riNumbersIn(left, decimal).map((v) => ({ value: riShown(v).text, from: [...stands.filter((s) => s.has.some((x) => riSame(x, v))).map((s) => s.name), ...(worked.some((x) => riSame(x, v)) ? ["sum"] : [])] }));
   const quotes = [...left.matchAll(/"([^"]{3,})"|“([^”]{3,})”|«([^»]{3,})»/g)].map((m) => { const q = riMarks(riSpaces((m[1] ?? m[2] ?? m[3])!)).replace(/^[ .,;:]+|[ .,;:]+$/g, ""); return { value: q, from: stands.filter((s) => s.flat.includes(q)).map((s) => s.name) }; });
   const loose = [...figures, ...quotes].some((x) => !x.from.length);
   given ||= yours(riNumbersIn(left, decimal));
-  if (bad || loose && (RIAN_CHOICE.check.strict as readonly string[]).includes(subject)) return { show: null, state: "held", yours: given, figures, quotes };
-  return { show, state: loose ? "not_checked" : "checked", yours: given, figures, quotes };
+  if (bad || loose && (RIAN_CHOICE.check.strict as readonly string[]).includes(subject)) return { show: null, state: "held", yours: given, figures, quotes, sums };
+  return { show, state: loose ? "not_checked" : "checked", yours: given, figures, quotes, sums };
 }

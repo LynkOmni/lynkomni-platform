@@ -15,7 +15,7 @@ import type { RzFormKind } from "./rianzap.js";
 
 export type RhState = "writing" | "done" | "stopped" | "held" | "help";
 export interface RhPerson { who: "person"; text: string }
-export interface RhAnswer { who: "assistant"; text: string; raw: string; state: RhState; check: string | null; model: string | null; place: string | null; before: string[] }
+export interface RhAnswer { who: "assistant"; text: string; raw: string; state: RhState; check: string | null; model: string | null; place: string | null; before: string[]; /** How each worked-out figure came about, for "Check this". */ sums?: [string, string][] }
 export type RhTurn = RhPerson | RhAnswer;
 export interface RhChat { id: string; by: string; title: string; kept: boolean; day: string; turns: RhTurn[]; files: { name: string; passages: string[] }[] }
 export interface RhSource { name: string; text: string }
@@ -61,9 +61,9 @@ export function rhSources(chat: RhChat, records: readonly RhSource[] = []): RhSo
   return [{ name: "you", text: [...chat.turns.filter((t) => t.who === "person"), ...chat.turns.filter((t) => t.who === "assistant" && t.check === "yours")].map((t) => t.text).join("\n") }, ...chat.turns.filter((t) => t.who === "assistant" && t.check === "checked" && t.text).map((t) => ({ name: "earlier", text: t.text })), ...chat.files.map((f) => ({ name: f.name, text: f.passages.join("\n") })), ...records];
 }
 function rhShow(chat: RhChat, whole: boolean, subject: string, records: readonly RhSource[], known: Readonly<Record<string, RiFrac>>): void {
-  const t = rhLast(chat)!, stands = rhSources({ ...chat, turns: chat.turns.slice(0, -1) }, records); let text = "", state = "checked";
-  for (const s of rhSentences(t.raw, whole)[0]) { const c = rcCheck(s, stands, subject, known); if (c.state === "held" || rhRude(c.show!)) { state = "held"; break; } text += c.show!; if (c.state === "not_checked") state = "not_checked"; else { stands.push({ name: c.yours ? "you" : "answer", text: c.show! }); if (c.yours && state === "checked") state = "yours"; } }
-  t.text = text.trim(); t.check = state; if (state === "held") t.state = "held";
+  const t = rhLast(chat)!, stands = rhSources({ ...chat, turns: chat.turns.slice(0, -1) }, records); let text = "", state = "checked"; const sums: [string, string][] = [];
+  for (const s of rhSentences(t.raw, whole)[0]) { const c = rcCheck(s, stands, subject, known); if (c.state === "held" || rhRude(c.show!)) { state = "held"; break; } text += c.show!; sums.push(...c.sums); if (c.state === "not_checked") state = "not_checked"; else { stands.push({ name: c.yours ? "you" : "answer", text: c.show! }); if (c.yours && state === "checked") state = "yours"; } }
+  t.text = text.trim(); t.check = state; if (sums.length) t.sums = sums; if (state === "held") t.state = "held";
 }
 /** The model's next words; only whole, checked sentences reach the screen. Returns whether the model should go on. */
 export function rhWrite(chat: RhChat, piece: string, subject: string, records: readonly RhSource[] = [], known: Readonly<Record<string, RiFrac>> = {}): boolean { if (!rhWriting(chat)) return false; rhLast(chat)!.raw += piece; rhShow(chat, false, subject, records, known); return rhWriting(chat); }
@@ -72,6 +72,19 @@ export function rhFinish(chat: RhChat, subject: string, model: string, place: st
   const t = rhLast(chat); if (!t) return { answered: false };
   if (t.state === "writing") { rhShow(chat, true, subject, records, known); if (rhWriting(chat)) t.state = "done"; }
   t.model = model; t.place = place; t.raw = ""; return { answered: t.text !== "" };
+}
+export interface RhWhere { value: string; name?: string; line?: string; sum?: string }
+/** "Check this": every figure of one answer looked up once more, on the device: where it stands, what it was worked out from, or that it stands nowhere. The records and
+ *  files come before an earlier answer, and that before the person's own words; the records are read again, so a figure that has changed since shows as standing nowhere. */
+export function rhWhere(chat: RhChat, i: number, records: readonly RhSource[] = []): RhWhere[] {
+  const t = chat.turns[i] as RhAnswer, all = rhSources({ ...chat, turns: chat.turns.slice(0, i) }, records), stands = [...all.filter((s) => s.name !== "you" && s.name !== "earlier"), ...all.filter((s) => s.name === "earlier"), ...all.filter((s) => s.name === "you")];
+  const lines = stands.flatMap((s) => s.text.split(/\n|(?<=[.!?\u061f\u0964\u3002])\s+/).filter((l) => l.trim()).map((line) => ({ name: s.name, line, has: riNumbersIn(line) }))), seen = new Set<string>(), out: RhWhere[] = [];
+  for (const v of riNumbersIn(t.text.replace(/^\s*[0-9]{1,2}[.)]\s+/gm, ""))) {
+    const key = `${v.n}/${v.d}`, value = riShown(v).text; if (seen.has(key)) continue; seen.add(key);
+    const found = lines.find((l) => l.has.some((x) => riSame(x, v))), how = t.sums?.find(([, r]) => r === value)?.[0];
+    out.push(found ? { value, name: found.name, line: Array.from(found.line.trim()).slice(0, RIAN_CHAT.where_chars).join("") } : how !== undefined ? { value, sum: how } : { value });
+  }
+  return out.slice(0, RIAN_CHAT.where_max);
 }
 export function rhStop(chat: RhChat): boolean { if (!rhWriting(chat)) return false; const t = rhLast(chat)!; t.state = "stopped"; t.raw = ""; return true; }
 /** Try again: the answer before is kept beside the new one. */

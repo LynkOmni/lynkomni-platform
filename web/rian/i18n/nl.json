@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "34753a18170ad99065d5d8e0b4ee13dc1d95e4588b7b89094c95a4a4064b622e",
+ "source_sha256": "06fa6e0cd78e18edd3644aeadfdfc10d4d04c2b5c3c770dd372141ff0b786da9",
  "texts": {
   "rn_add_file": "Bestand toevoegen",
   "rn_agreed": "{n} aparte pogingen kwamen overeen, waarvan één zorgvuldige.",
@@ -16,6 +16,8 @@
   "rn_change": "Wijzigen",
   "rn_change_note": "Alles na deze vraag verdwijnt.",
   "rn_checked": "Elk cijfer gecontroleerd",
+  "rn_ck_earlier": "Een eerder antwoord in deze chat",
+  "rn_ck_none": "Staat nergens in uw woorden, bestanden of gegevens",
   "rn_cmp": "Vergelijk twee documenten",
   "rn_cmp_a": "Eerste document",
   "rn_cmp_added": "Toegevoegd",

@@ -29,3 +29,7 @@ test("a question about a plan is answered from the price list, on the device and
   const { v, asked } = make("no"); await v.send("What do I get with LynkPOS Pro?"); const h = v.html(); assert.match(h, /LynkPOS plans a month: Pro \$35\./); assert.match(h, /Everything in Plus, plus/); assert.deepEqual(asked, []);
   await v.send("Write a post about LynkPOS tips"); assert.deepEqual(asked, ["flex"]);
 });
+test("one tap on the check shows where every figure stands", async () => {
+  const { v } = make("Sales were 500 RWF. Half is {{500 / 2}} RWF."); await v.send("how did we do"); assert.ok(!/rn-where/.test(v.html())); v.act("rn:where:1");
+  const h = v.html(); assert.match(h, /aria-expanded="true"/); assert.match(h, /<dt>250<\/dt><dd dir="auto"><strong>How it was worked out<\/strong> 500 \u00f7 2/); assert.match(h, /<dt>500<\/dt>/); v.act("rn:where:1"); assert.ok(!/rn-where/.test(v.html()));
+});
