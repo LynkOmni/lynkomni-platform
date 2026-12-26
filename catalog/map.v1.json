@@ -303,6 +303,23 @@
   "hours_s": 14400,
   "rule": "A change is tried on the stops of real past days. Both sides are planned the same way, nothing real changes, no person is named or judged, and every figure is an estimate."
  },
+ "tracker_health": {
+  "look_days": 28,
+  "run_days": 3,
+  "usual_days": 7,
+  "fall_days": 3,
+  "charge_percent": 5,
+  "empty_percent": 5,
+  "tell_days": 5,
+  "least_fixes": 20,
+  "poor_bp": 3000,
+  "times": 2,
+  "cuts_day": 3,
+  "came_bp": 8000,
+  "near_bp": 9500,
+  "again_days": 7,
+  "rule": "A tracker's own daily figures, never where it was. Three days in a row before anything is said. A weak link is the tracker's own only when others got through at the same places. An end of battery is an estimate; everything else is please check, never an accusation."
+ },
  "exact": {
   "within_bp": 1000,
   "min_trips": 30,

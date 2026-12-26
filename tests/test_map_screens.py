@@ -622,6 +622,21 @@ class WhenLocationIsOff(unittest.TestCase):
             b.close()
         self.assertEqual(errs, [])
 
+    def test_a_tracker_that_will_soon_fall_silent(self):
+        """MAP 57: 6 percent a day from 24 percent leaves 19 above the last message: about 3 days."""
+        with sync_playwright() as p:
+            b = p.chromium.launch()
+            pg = b.new_page(viewport={"width": 390, "height": 900})
+            pg.goto("file://" + PAGE)
+            pg.wait_for_timeout(2000)
+            pg.evaluate("document.querySelector(`#stateButtons [data-state='check']`).click()")
+            pg.wait_for_timeout(1000)
+            said = pg.inner_text(".mp-panel")
+            self.assertIn("Truck 7: tracker battery at 24%. Days left: about 3.", said)
+            self.assertIn("Check the SIM card.", said)
+            self.assertEqual(said.count("Check the SIM card."), 1)
+            b.close()
+
     def test_a_change_tried_on_past_days(self):
         """MAP 56: one van less leaves stops out, one hour more reaches them again; nothing of the real day changes."""
         with sync_playwright() as p:

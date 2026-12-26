@@ -555,5 +555,9 @@
  "mp_cp_was": "As it was",
  "mp_cp_now": "With the change",
  "mp_cp_km": "Distance",
- "mp_cp_time": "Time on the road"
+ "mp_cp_time": "Time on the road",
+ "mp_th_battery": "{name}: tracker battery at {part}. Days left: about {n}.",
+ "mp_th_fitting": "{name}: rough positions for days. Check how the tracker is fixed.",
+ "mp_th_wire": "{name}: the tracker keeps losing power. Check its wire.",
+ "mp_th_sim": "{name}: many messages are lost where other trackers get through. Check the SIM card."
 }

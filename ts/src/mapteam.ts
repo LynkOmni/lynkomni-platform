@@ -6,6 +6,8 @@ import type { LiveMap, MpArea, MpRole, MpSpot } from "./maplive.js";
 import type { MpOver, MpPin } from "./mapdraw.js";
 import { MAP_REG } from "./map.generated.js";
 import { mpBearing } from "./mapgeo.js";
+import { mhSigns } from "./maphealth.js";
+import type { MhDay, MhSign } from "./maphealth.js";
 import { mcTry } from "./mapcopy.js";
 import type { McChange, McDay } from "./mapcopy.js";
 import { mpArrive, mpMarks, mpIn, mpOut, mpPlan, mpTellLate, mpUnusual, mpWasThere } from "./mapwork.js";
@@ -37,7 +39,7 @@ export class MapTeam {
   page: Page | "" = ""; private drawing: LocPlace[] | null = null; private door = false; private said = ""; private vans = 2; private days: { days: MpDay[]; left_out: string[] } | null = null; private stops: (MpStop & { p: LocPlace })[] = []; private from: LocPlace; private minutes: number = 10; private report: { rows: MpRow[]; bad: { row: number; why: "place" | "name" }[] } | null = null; private kind: MpFileKind = "csv"; private day0 = 0;
   private who = [{ id: "Grace", on: true, agreed: true, at: [-1_286_000, 36_826_000] as LocPlace }, { id: "Eric", on: true, agreed: true, at: [-1_273_000, 36_812_000] as LocPlace }, { id: "Aline", on: false, agreed: true, at: null }, { id: "Paul", on: true, agreed: false, at: null }]; private customers: LocPlace[] = [];
   constructor(private h: MtHost, private known: readonly { name: string; at: LocPlace }[]) { this.from = known[2]?.at ?? [0, 0]; for (const [id, r] of [["Grace", "manager"], ["Eric", "driver"], ["Aline", "driver"], ["Paul", "staff"]] as const) h.live.addPerson(id, r, "me"); }
-  private X = (k: string, v?: Record<string, string | number>): string => this.h.esc(this.h.t(k, v)); private num = (n: number): string => new Intl.NumberFormat(this.h.locale()).format(n);
+  private X = (k: string, v?: Record<string, string | number>): string => this.h.esc(this.h.t(k, v)); private num = (n: number, o: Intl.NumberFormatOptions = {}): string => new Intl.NumberFormat(this.h.locale(), o).format(n);
   private cash(minor: number, c: string): string { const f = new Intl.NumberFormat(this.h.locale(), { style: "currency", currency: c }), d = f.resolvedOptions().maximumFractionDigits ?? 2; return f.format(minor / 10 ** d); }
 
   menu(): string { return `<h2>${this.X("mp_k_work")}</h2><div class="mp-row">${MT_PAGES.filter((p) => p !== "visit").map((p) => this.h.btn(`w-page:${p}`, this.h.t(`mp_k_${p}`))).join("")}</div>`; }
@@ -49,11 +51,15 @@ export class MapTeam {
   }
   /** What a person should look at: a late delivery the customer is told about, fuel that went at an unknown stop, who was at a door, and
    *  corrections someone else sent. Worked out by the engine from a sample day; a flag is never an accusation. */
+  /** What a tracker's own days say about its health (maphealth.ts), with what to look at. */
+  private sign(name: string, g: MhSign): string { return g.what === "battery" ? this.h.t("mp_th_battery", { name, part: this.num(g.percent / 100, { style: "percent" }), n: this.num(g.left_days) }) : this.h.t(`mp_th_${g.what}`, { name }); }
   private checkHtml(): string {
     const L = this.h.live, t = this.h.now(), T = this.h.t, km = (n: number): LocPlace => [this.from[0], this.from[1] + Math.round(n * 8_985)], x = (min: number, at: number, fuel: number) => ({ t: t - 5400 + min * 60, at: km(at), acc_m: 5, fuel }), track = [x(0, 0, 350_000), x(10, 0, 300_000), x(30, 20, 294_000), x(42, 20, 234_000), x(60, 40, 228_000)], truck = T("mp_u_truck", { n: this.num(4) }), van = T("mp_k_van", { n: this.num(2) }), out: string[] = [];
     const late = mpArrive(t, 3600, [9_500, 9_700, 9_900, 10_000, 10_100, 10_300, 10_500, 10_800, 11_000, 11_300], [{ why: "closed_road", s: 1_092 }]), told = mpTellLate(t + 3600, late, null); if (told.tell) out.push(T("mp_c_late", { name: van, time: this.h.long(told.late_s) }));
     for (const u of mpUnusual(track, [km(0)], 400_000)) out.push(T("mp_c_fuel", { name: truck, fuel: new Intl.NumberFormat(this.h.locale(), { style: "unit", unit: "liter", unitDisplay: "short" }).format(Math.round(u.ml / 1000)), time: this.h.long(u.to - u.from) }));
     const door = km(0), walk = [[0, 0.5], [5, 0.02], [7, 0.018], [9, 0.02], [14, 0.8]].map(([m, d]) => ({ t: t - 3600 + m! * 60, at: km(d!), acc_m: 5 })), was = mpWasThere(walk, door, 50); if (was.from !== null) out.push(T("mp_c_door", { name: van, a: this.h.clock(door, was.from), b: this.h.clock(door, was.to!), m: this.h.km(was.nearest_m!) }));
+    const today = Math.floor(t / 86_400), row = (ago: number, y: Partial<MhDay>): MhDay => ({ day: today - ago, battery: null, fixes: 200, poor: 6, sent: 200, came: 199, near_bp: 9_900, cuts: 0, ...y }), days = (f: (ago: number) => Partial<MhDay>): MhDay[] => Array.from({ length: 14 }, (_, i) => row(i, f(i)));
+    for (const [n, list] of [[7, days((a) => ({ battery: Math.min(100, 24 + a * 6) }))], [9, days((a) => (a < 3 ? { came: 120 } : {}))]] as const) for (const g of mhSigns(list, today)) out.push(this.sign(T("mp_u_truck", { n: this.num(n) }), g));
     const fixes = L.fixes.filter((f) => f.change && f.state !== "refused" && f.state !== "undone").map((f) => `<div class="mp-line"><span><b>${this.h.esc(this.nameOf(f.target))}</b><small>${f.state === "accepted" ? this.X("mp_k_did_other") : this.X("mp_c_sign", { name: String(f.change!["name"] ?? "") })} · ${this.h.esc(f.by)}</small></span></div><div class="mp-row">${f.state === "accepted" ? this.h.btn(`w-unfix:${f.id}`, T("mp_k_undo")) : this.h.btn(`w-yes:${f.id}`, T("mp_c_yes"), { main: true }) + this.h.btn(`w-no:${f.id}`, T("mp_c_no"))}</div>`);
     return `${out.map((o) => `<div class="mp-line"><span>${this.h.esc(o)}</span></div>`).join("")}${fixes.join("")}${out.length || fixes.length ? "" : `<p>${this.X("mp_c_none")}</p>`}`;
   }
