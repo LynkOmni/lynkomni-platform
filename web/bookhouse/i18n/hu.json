@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "a6a2b38e8bdeb0251dad275d89f414adccaf152c3ad6ecc581f9c9de09a22bbd",
+ "source_sha256": "b5fd09bc7a9a1623ff4fa7e45c07cf40905eadaa7be8d42dc0f092ee2c6ad5a8",
  "texts": {
   "bh_alone": "Nincs internet. Ez a telefon csak azokat a jegyeket ismeri, amelyeket maga ellenőrzött.",
   "bh_already": "Ezzel a jeggyel már bejelentkeztek.",
@@ -40,6 +40,15 @@
   "bh_room": "Az Ön szobája: {name}",
   "bh_scan": "Jegy beolvasása",
   "bh_started": "Már elkezdődött",
+  "bh_tr_alone": "Nincs internet. Ezen a telefonon megvan a járat listája.",
+  "bh_tr_at": "Itt vagyunk",
+  "bh_tr_off": "Itt leszáll: {n}",
+  "bh_tr_on": "A fedélzeten: {n}",
+  "bh_tr_open": "Egy járat jegyei",
+  "bh_tr_other": "Ez a jegy másik járatra szól.",
+  "bh_tr_seat": "{seat}. hely, eddig: {stop}",
+  "bh_tr_stop": "Ez a jegy nem erre az útszakaszra szól.",
+  "bh_tr_wait": "Itt még felszáll: {n}",
   "bh_wait": "Túl sok hibás kód. Várjon {n} másodpercet.",
   "bh_wait_how": "Utána ellenőrizze a kódot, és próbálja újra."
  }

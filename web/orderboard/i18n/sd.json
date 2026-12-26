@@ -1,0 +1,27 @@
+{
+ "dir": "rtl",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "sd",
+ "native": "سنڌي",
+ "source_sha256": "23c13124cebbd9cd2dba61508564eb36ab662dfa0c9b719e506ee505fdcea090",
+ "texts": {
+  "ob_call": "ٻيهر سڏيو",
+  "ob_cancel": "آرڊر رد ڪريو",
+  "ob_collected": "ورتو ويو",
+  "ob_look": "توهان جو نمبر توهان جي رسيد تي آهي",
+  "ob_mark_ready": "تيار",
+  "ob_missed": "مهرباني ڪري ڪائونٽر تي پڇو",
+  "ob_new": "نئون آرڊر",
+  "ob_not_ready": "اڃا تيار ناهي",
+  "ob_page": "{total} مان {n}",
+  "ob_prep_none": "ڪو آرڊر انتظار ۾ ناهي",
+  "ob_preparing": "تيار ٿي رهيو آهي",
+  "ob_ready": "کڻڻ لاءِ تيار",
+  "ob_ready_none": "اڃا ڪجهه تيار ناهي",
+  "ob_say": "آرڊر {n} تيار آهي. مهرباني ڪري کڻي وڃو.",
+  "ob_stale": "هيءَ اسڪرين تازي ناهي. مهرباني ڪري ڪائونٽر تي پڇو.",
+  "ob_undo": "واپس وٺو",
+  "ob_wait": "اٽڪل {n} منٽ"
+ }
+}

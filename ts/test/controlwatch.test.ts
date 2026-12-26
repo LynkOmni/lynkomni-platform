@@ -11,7 +11,7 @@ const L: CpLook = { t: (k, v = {}) => `${k}${Object.keys(v).length ? `(${Object.
 test("every step of every run", () => { let n = 0; for (const run of V.runs) { const w = new ControlWatch(); for (const s of run) { assert.deepEqual(s.rows.map(cwJudge), s.judged); assert.deepEqual(w.look(s.rows), { told: s.told, over: s.over }); assert.deepEqual([...w.open].sort(), s.open); n += 1; } } assert.ok(n >= 19); });
 test("totals: only the last days, only from 5 up, most first", () => { assert.deepEqual(cwTotals({ "2026-12-01": { a: 50 }, "2026-12-20": { b: 3, c: 4, d: 7 }, "2026-12-21": { b: 2, a: 7 } }, "2026-12-10", 5), [{ key: "a", n: 7 }, { key: "d", n: 7 }, { key: "b", n: 5 }]); });
 test("parts by role: how things stand is the owner's own", () => {
-  assert.deepEqual(cpParts("feedback_staff"), ["feedback", "finds", "names"]); assert.equal(cpParts("owner").length, 10); assert.deepEqual(cpParts("assist_staff"), ["assist"]); assert.deepEqual(cpParts("cashier"), []); assert.equal(cpBarHtml(L, "cashier", "feedback"), "");
+  assert.deepEqual(cpParts("feedback_staff"), ["feedback", "finds", "names"]); assert.equal(cpParts("owner").length, 12); assert.deepEqual(cpParts("assist_staff"), ["assist"]); assert.deepEqual(cpParts("cashier"), []); assert.equal(cpBarHtml(L, "cashier", "feedback"), "");
   assert.equal(cpAct("feedback_lead", "cp:part:health"), null); assert.equal(cpAct("owner", "cp:part:health"), "health"); assert.equal(cpAct("owner", "cc:tab:week"), null);
 });
 test("the screens: a fall is said with both weeks, too few shows no figure, and a word keeps its language", () => {

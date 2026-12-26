@@ -25,8 +25,7 @@ test("nothing is made without a part or offline, and a copy counts only on the s
   assert.equal(D.act("send", true), "send"); D.copy = "sent"; html(D); D.answer("file", false); assert.equal(D.copy, "failed"); html(D); D.act("disconnect", true); assert.equal(D.storage, "none");
   for (const p of TD_PARTS) D.act(`part:${p}`, true); assert.equal(D.act("make", true), ""); assert.match(html(D), /disabled data-why/); assert.match(html(D, "SOON"), /SOON/);
 });
-test("saved addresses: kept once, never a card number, and full says so", () => {
-  const D = new TakeData(); D.typed = " "; D.act("addradd", true); assert.equal(D.told?.word, "pd_err_empty"); D.typed = "4111 1111 1111 1111"; D.act("addradd", true); assert.equal(D.told?.word, "pd_err_secret"); assert.equal(D.addresses.length, 0); html(D);
-  for (let i = 0; i < 40; i++) { D.typed = `${i} <i>Market Street`; D.act("addradd", true); } const n = D.addresses.length; assert.ok(n < 40); assert.match(html(D), new RegExp(`${n} addresses`)); assert.ok(!html(D).includes("<i>"));
-  D.typed = "0 <I>market street"; D.act("addradd", true); assert.equal(D.addresses.length, n); D.act(`addrdrop:${D.addresses[0]!.id}`, true); assert.equal(D.addresses.length, n - 1); assert.equal(TD_LABELS.length, 3);
+test("saved addresses are listed safely and deleted here, and added on their own page", () => {
+  const D = new TakeData([{ id: "a", label: "home", text: "1 <i>Market Street" }, { id: "b", label: "work", text: "", look_for: "blue gate" }]); assert.match(html(D), /blue gate/); assert.ok(!html(D).includes("<i>")); assert.match(html(D), /go:addresses/);
+  D.act("addrdrop:a", true); assert.deepEqual(D.addresses.map((x) => x.id), ["b"]); assert.equal(TD_LABELS.length, 3);
 });

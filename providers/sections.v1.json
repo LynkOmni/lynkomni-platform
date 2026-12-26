@@ -140,7 +140,8 @@
     "svc_chat_channels",
     "ads_network",
     "campaign_email",
-    "campaign_text"
+    "campaign_text",
+    "ad_platforms"
    ]
   },
   {
@@ -216,7 +217,9 @@
   {
    "id": "lynkgate",
    "slots": [
-    "svc_transport_billers"
+    "svc_transport_billers",
+    "toll_network",
+    "emission_register"
    ]
   },
   {

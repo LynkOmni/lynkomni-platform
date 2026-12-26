@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "a07bf8a3bb82232e144bad899c6519c74d7625dea02f4f8b31e1879d3fa9bab3",
+ "source_sha256": "2cacc215aa9249087f2b3329daad087a1893f827febed56005834b2b60048e79",
  "texts": {
   "wl_add": "Lägg till",
   "wl_again": "Handla igen",
@@ -70,6 +70,7 @@
   "wl_s_milk": "Mjölk",
   "wl_s_words": "Njut av en kaffe!",
   "wl_sample_gift": "Exempelpresent",
+  "wl_say_from": "Säg att det är från mig",
   "wl_scan": "Skanna en vara",
   "wl_self": "Skanna och betala själv",
   "wl_self_why": "Skanna varor medan du handlar, betala i telefonen och slipp kassan.",

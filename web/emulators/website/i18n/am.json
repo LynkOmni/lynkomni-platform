@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "052480e3402141f2973edf2b4abfb448508d9b73879cf17c1653131edda7bae2",
+ "source_sha256": "7a839a33c7b21614678284f849b0741795c8f0ec75c347dfd462bc0cefa49f40",
  "texts": {
   "seo_desc_www-about": "LynkOmni ንግድዎን፣ ገንዘብዎንና ሕይወትዎን ከአንድ መተግበሪያ፣ በመስመር ላይም ሆነ ከመስመር ውጭ እንዲያስተዳድሩ ይረዳዎታል። በCruxOmni Group የተሠራ።",
   "seo_desc_www-about-facts": "በዚህ ገጽ ላይ ያለ እያንዳንዱ ቁጥር ከራሳችን መዝገቦች የመጣ ነው። ይህን ገጽ መጥቀስ ይችላሉ።",
@@ -316,6 +316,8 @@
   "ws_ck_clear": "ቅንብሮቼን አጽዳ",
   "ws_ck_clear_keeps": "መግባትዎ፣ ያልተላከ ጽሑፍና ለመላክ የሚጠብቁ መዝገቦች ይቆያሉ።",
   "ws_ck_cleared": "በዚህ መሣሪያ የጸዱ ቅንብሮች፦ {n}።",
+  "ws_ck_data_meter": "የዚህ ወር የሞባይል ዳታዎ እና ገደብዎ",
+  "ws_ck_device_key": "የሚጠብቁ መልሶችዎን የሚቆልፍ ቁልፍ፣ ሌላ ማንም እንዳያነባቸው",
   "ws_ck_device_only": "በዚህ መሣሪያ ብቻ",
   "ws_ck_draft": "የጻፉትንና ያልላኩትን ያስቀምጣል",
   "ws_ck_easy_reading": "እገዛ በአንድ ጊዜ አንድ ዓረፍተ ነገር ያሳይ እንደሆነ",

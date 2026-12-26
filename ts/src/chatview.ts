@@ -33,6 +33,8 @@ export interface ChatLook {
   card?: (kind: string, label: string) => string;
   clock: (at: number) => string;
   reducedMotion?: boolean;
+  /** draws a message's words with its web addresses as links (ts/src/chatlinks.ts); without it they stay plain text */
+  words?: (text: string) => string;
 }
 /** The page's two profile pictures (the build's brand.identity), set once by each page that draws a chat. */
 let CH_PICS: IdentityPictures | null = null;
@@ -202,7 +204,7 @@ export function messageHtml(reg: ChatRegister, look: ChatLook, m: ChatMsg, v: Th
   const who = m.agentOnly ? agentHelpHtml(reg, look) : chWho(reg, look, m);
   const quote = quoted ? `<span class="ch-quote"><span class="ch-note">${chEsc(look.t("ch_reply_to"))}</span>${chEsc(quoted.text.slice(0, 80))}</span>` : "";
   const card = m.card && look.card ? look.card(m.card.kind, m.card.label) : "";
-  const bubble = (label: string): string => `<div class="ch-msg ${m.out ? "out" : "in"}${m.author === "assistant" ? " assist" : ""}${m.agentOnly ? " only" : ""}" data-id="${chEsc(m.id)}">${label}${quote}${card}${m.text ? `<span class="ch-text" dir="auto">${chEsc(m.text)}</span>` : ""}${m.noteHtml ?? ""}
+  const bubble = (label: string): string => `<div class="ch-msg ${m.out ? "out" : "in"}${m.author === "assistant" ? " assist" : ""}${m.agentOnly ? " only" : ""}" data-id="${chEsc(m.id)}">${label}${quote}${card}${m.text ? `<span class="ch-text" dir="auto">${look.words?.(m.text) ?? chEsc(m.text)}</span>` : ""}${m.noteHtml ?? ""}
     ${chStream(reg, look, m, act)}${chUpload(look, m, act)}${chTools(reg, look, m, act)}${chMeta(reg, look, m, v, act)}</div>`;
   const side = m.agentOnly ? "" : chSide(reg, m);
   // with a picture beside it, the name sits above the bubble (the approved boards); without one it stays inside, as before
