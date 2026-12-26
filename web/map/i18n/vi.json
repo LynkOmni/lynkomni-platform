@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "7a0de6fed7a2f340d0214f8f37bd2f2f5cf65fac5f0193ada85ddf174720bc40",
+ "source_sha256": "35dad19ee9f119c3872a97f1814e0876ae122c4379b8ffdbd3ead602804b370b",
  "texts": {
   "mp_a_booking": "Đặt chỗ",
   "mp_a_collection": "Lấy hàng",
@@ -154,6 +154,9 @@
   "mp_e_split_now": "Nay là hai nơi trở lên",
   "mp_e_what": "Đã xảy ra chuyện gì?",
   "mp_equator": "Xích đạo",
+  "mp_ex": "Độ chính xác của giờ đến",
+  "mp_ex_no": "Chưa đo ở quốc gia này.",
+  "mp_ex_yes": "Đúng trong phạm vi {w}% ở {p}% trong số {n} chuyến đi.",
   "mp_f_need": "Gần {place}. Bạn cần gì?",
   "mp_f_where": "Bạn ở đâu? Hãy gõ thành phố, đường hoặc mã địa điểm.",
   "mp_faster": "Tốc độ mẫu {n}×",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ur",
  "native": "اردو",
- "source_sha256": "7a0de6fed7a2f340d0214f8f37bd2f2f5cf65fac5f0193ada85ddf174720bc40",
+ "source_sha256": "35dad19ee9f119c3872a97f1814e0876ae122c4379b8ffdbd3ead602804b370b",
  "texts": {
   "mp_a_booking": "بکنگ",
   "mp_a_collection": "سامان لینا",
@@ -154,6 +154,9 @@
   "mp_e_split_now": "یہ اب دو یا زیادہ جگہیں ہیں",
   "mp_e_what": "کیا ہوا؟",
   "mp_equator": "خط استوا",
+  "mp_ex": "پہنچنے کے وقت کی درستی",
+  "mp_ex_no": "اس ملک میں ابھی ناپا نہیں گیا۔",
+  "mp_ex_yes": "{n} سفروں میں سے {p}% میں {w}% کے اندر درست۔",
   "mp_f_need": "{place} کے قریب۔ آپ کو کیا چاہیے؟",
   "mp_f_where": "آپ کہاں ہیں؟ شہر، گلی یا جگہ کا کوڈ لکھیں۔",
   "mp_faster": "نمونہ رفتار {n}×",

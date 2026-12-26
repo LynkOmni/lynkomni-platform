@@ -528,5 +528,8 @@
  "mp_dy_here": "Today is market day here",
  "mp_dy_often": "How often",
  "mp_dy_every": "Every {n} days",
- "mp_dy_twice": "A closure is already planned there on these days."
+ "mp_dy_twice": "A closure is already planned there on these days.",
+ "mp_ex": "How exact arrival times are",
+ "mp_ex_yes": "Right within {w}% on {p}% of {n} trips.",
+ "mp_ex_no": "Not measured in this country yet."
 }

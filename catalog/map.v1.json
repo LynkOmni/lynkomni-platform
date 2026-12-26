@@ -289,6 +289,13 @@
   },
   "rule": "Speeds come only from vehicles whose driver chose to share them, with a name that changes every trip, never a person or a position. They are used only for the part of a way reached within ahead_s, and only ever make a planned time longer."
  },
+ "exact": {
+  "within_bp": 1000,
+  "min_trips": 30,
+  "min_people": 5,
+  "days": 90,
+  "rule": "How often an arrival time was right within within_bp of the time said, by country, from finished trips of people who share their speed. Shown only from enough trips of enough people; before that LynkMap says it is not measured."
+ },
  "days": {
   "ahead": 7,
   "hours": [6, 8, 10, 12, 14, 16, 18, 20],

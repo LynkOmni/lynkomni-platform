@@ -96,6 +96,16 @@ class OnThePlatform(unittest.TestCase):
         with mock.patch.object(M, "enabled", lambda c, x: x == "traffic_data"): got = self.c.traffic("KE", box, ["e1", "e2"], P, now=T0 + 5)
         self.assertEqual({k: (v["mms"], v["source"]) for k, v in got.items()}, {"e1>big": (6_000, "LynkOmni"), "e2>big": (4_000, "Sample")}); self.assertFalse(P.speeds(5, 0, 1, 1, ["e1"], T0)["ok"])
 
+    def test_how_exact_a_country_is_is_said_only_from_enough_trips_of_enough_people(self):
+        self.assertFalse(self.c.finished("p0", "KE", 1_000, 1_050, now=T0))
+        for i in range(5): self.c.share_speed(f"p{i}")
+        for i in range(29): self.assertTrue(self.c.finished(f"p{i % 5}", "KE", 1_000, 1_100 if i < 20 else 1_101, now=T0))
+        self.assertIsNone(self.c.exact("KE")); self.assertTrue(self.c.finished("p0", "KE", 1_000, 900, now=T0)); self.assertEqual(self.c.exact("KE"), {"within": 21, "trips": 30}); self.assertIsNone(self.c.exact("CM"))
+        for bad in ((0, 5), (1_000, 9_000), (1_000, 100), (1.5, 2)): self.assertFalse(self.c.finished("p0", "KE", *bad, now=T0))
+        for i in range(30): self.c.finished("p1", "RW", 1_000, 1_000, now=T0)
+        self.assertIsNone(self.c.exact("RW"), "one busy person is not a country"); self.c.share_speed("p0", False); self.assertIsNone(self.c.exact("KE"))
+        self.c.finished("p1", "KE", 1_000, 1_000, now=T0 + 91 * 86_400); self.assertEqual(self.c.db.execute("select count(*) from map_trip").fetchone()[0], 1)
+
     def test_a_closed_road_finds_the_planned_routes_that_use_it_and_fades(self):
         self.c.plan(self.m, "van-1", ["r1", "r2"]); self.c.plan(self.m, "van-2", ["r3"])
         self.assertEqual(self.c.report("ama", "r2", "flood", now=T0), "warns"); self.assertEqual(self.ran("lynkmap", "map-new-way"), [])

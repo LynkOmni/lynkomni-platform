@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "7a0de6fed7a2f340d0214f8f37bd2f2f5cf65fac5f0193ada85ddf174720bc40",
+ "source_sha256": "35dad19ee9f119c3872a97f1814e0876ae122c4379b8ffdbd3ead602804b370b",
  "texts": {
   "mp_a_booking": "बुकिंग",
   "mp_a_collection": "सामान लेना",
@@ -154,6 +154,9 @@
   "mp_e_split_now": "यह अब दो या ज़्यादा जगहें हैं",
   "mp_e_what": "क्या हुआ?",
   "mp_equator": "भूमध्य रेखा",
+  "mp_ex": "पहुँचने का समय कितना सही है",
+  "mp_ex_no": "इस देश में अभी नापा नहीं गया है।",
+  "mp_ex_yes": "{n} यात्राओं में से {p}% में {w}% के भीतर सही।",
   "mp_f_need": "{place} के पास। आपको क्या चाहिए?",
   "mp_f_where": "आप कहाँ हैं? शहर, गली या जगह का कोड लिखें।",
   "mp_faster": "नमूना गति {n}×",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "7a0de6fed7a2f340d0214f8f37bd2f2f5cf65fac5f0193ada85ddf174720bc40",
+ "source_sha256": "35dad19ee9f119c3872a97f1814e0876ae122c4379b8ffdbd3ead602804b370b",
  "texts": {
   "mp_a_booking": "Gufata umwanya",
   "mp_a_collection": "Gufata ibicuruzwa",
@@ -154,6 +154,9 @@
   "mp_e_split_now": "Ubu ni ahantu habiri cyangwa henshi",
   "mp_e_what": "Ni iki cyabaye?",
   "mp_equator": "Koma y'isi",
+  "mp_ex": "Ukuri kw'igihe cyo kugera",
+  "mp_ex_no": "Ntibirapimwa muri iki gihugu.",
+  "mp_ex_yes": "Byabaye ukuri ku kinyuranyo kitarenze {w}% mu ngendo {p}% kuri {n}.",
   "mp_f_need": "Hafi ya {place}. Ukeneye iki?",
   "mp_f_where": "Uri he? Andika umujyi, umuhanda cyangwa kode y'ahantu.",
   "mp_faster": "Umuvuduko w'icyitegererezo {n}×",

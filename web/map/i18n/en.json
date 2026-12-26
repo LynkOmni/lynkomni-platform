@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "7a0de6fed7a2f340d0214f8f37bd2f2f5cf65fac5f0193ada85ddf174720bc40",
+ "source_sha256": "35dad19ee9f119c3872a97f1814e0876ae122c4379b8ffdbd3ead602804b370b",
  "texts": {
   "mp_a_booking": "Booking",
   "mp_a_collection": "Collecting goods",
@@ -154,6 +154,9 @@
   "mp_e_split_now": "It is now two or more places",
   "mp_e_what": "What happened?",
   "mp_equator": "Equator",
+  "mp_ex": "How exact arrival times are",
+  "mp_ex_no": "Not measured in this country yet.",
+  "mp_ex_yes": "Right within {w}% on {p}% of {n} trips.",
   "mp_f_need": "Near {place}. What do you need?",
   "mp_f_where": "Where are you? Type a town, a street or a place code.",
   "mp_faster": "Sample speed {n}×",

@@ -31,6 +31,7 @@ class MapCloud:
         create table if not exists map_share(share_id text primary key, who text, viewers text, ends integer, off integer);
         create table if not exists map_report(road text, kind text, t integer, by_digest text, gone integer, checker integer);
         create table if not exists map_pass(road text, by_digest text, t integer, mms integer);
+        create table if not exists map_trip(country text, by_digest text, day integer, planned_s integer, took_s integer);
         create table if not exists map_helps(who text primary key);
         create table if not exists map_route(owner text, route_id text, roads text, primary key(owner, route_id));
         create table if not exists map_fix(fix_id text primary key, target text, kind text, words_ref text, by_digest text, state text, sent integer, decided_by text);
@@ -185,7 +186,7 @@ class MapCloud:
         """A person's yes, or a business's for its own vehicles; taking it back also takes back what was sent."""
         if on: s.db.execute("insert or ignore into map_helps values(?)", (who,))
         else:
-            s.db.execute("delete from map_helps where who=?", (who,)); s.db.execute("delete from map_pass where by_digest=?", (lookup_digest(who),))
+            s.db.execute("delete from map_helps where who=?", (who,)); s.db.execute("delete from map_pass where by_digest=?", (lookup_digest(who),)); s.db.execute("delete from map_trip where by_digest=?", (lookup_digest(who),))
         s.db.commit(); return bool(on)
 
     def passed(s, who, road, on, mode, mms, now=None):
@@ -206,6 +207,18 @@ class MapCloud:
                 k = f"{x['road']}{'>' if x['on'] else '<'}big"
                 if type(x["mms"]) is int and x["mms"] > 0: out.setdefault(k, {"mms": x["mms"], "vehicles": None, "age_s": max(0, t - a["made"]), "source": a["source"]})
         return out
+
+    # ---- how exact the map is, published for every country
+    def finished(s, who, country, planned_s, took_s, now=None):
+        """A finished trip of somebody who shares their speed: the country, the time said and the time it took. No way, no place, only the day."""
+        X, T, t = R.MAP["exact"], R.MAP["times"], _now(now); s.db.execute("delete from map_trip where day <= ?", (t // 86_400 - X["days"],)); s.db.commit()
+        if any(type(v) is not int or v <= 0 for v in (planned_s, took_s)) or not T["least_bp"] * planned_s <= took_s * 10_000 <= T["most_bp"] * planned_s: return False
+        if not (isinstance(country, str) and len(country) == 2) or not s.db.execute("select 1 from map_helps where who=?", (who,)).fetchone(): return False
+        s.db.execute("insert into map_trip values(?,?,?,?,?)", (country, lookup_digest(who), t // 86_400, planned_s, took_s)); s.db.commit(); return True
+
+    def exact(s, country):
+        """{within, trips}, or None: not measured there yet."""
+        return R.exact([dict(zip(("by", "planned_s", "took_s"), r)) for r in s.db.execute("select by_digest, planned_s, took_s from map_trip where country=?", (country,))])
 
     # ---- road news
     def report(s, by, road, kind, gone=False, checker=False, now=None):

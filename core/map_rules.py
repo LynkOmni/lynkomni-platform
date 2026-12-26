@@ -32,6 +32,14 @@ def flow(passes, now):
     return out
 
 
+def exact(trips):
+    """How often arrival times were right, from [{by, planned_s, took_s}]: {within, trips}, or None from too few trips or people."""
+    R = MAP["exact"]
+    if len(trips) < R["min_trips"] or len({t["by"] for t in trips}) < R["min_people"]:
+        return None
+    return {"within": sum(abs(t["took_s"] - t["planned_s"]) * 10_000 <= R["within_bp"] * t["planned_s"] for t in trips), "trips": len(trips)}
+
+
 def road_news(raw, now):
     """The road reports that still count: [{road, kind, t, by, gone, checker}] -> [{road, kind, t, state: warns|stands, age_s}].
     One person warns; two different people, or a checker, make it stand; two saying it is gone end it; each kind fades by its age."""

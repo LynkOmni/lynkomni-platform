@@ -38,6 +38,10 @@ import { LiveDays } from "./mapday.js";
 export interface MvFacts { currency: string; tz: string; name: string; locale: string }
 export interface MvPlan { tier: string; name: string; cents: number; gives: string }
 export interface MvHost extends MfHost {
+  /** How often arrival times were right in a country, as the cloud publishes it; null where it is not measured yet. */
+  exact?: (country: string) => { within: number; trips: number } | null;
+  /** A finished trip of a person who shares their speed. */
+  finished?: (country: string, planned_s: number, took_s: number) => void;
   /** One road driven by a person who shares their speed, for the cloud: never who, never where they are. */
   passed?: (road: string, on: boolean, mode: MpMode, trip: string, mms: number, t: number) => void;
   store?: (k: "areas" | "mine", v: string) => void; stored?: (k: "areas" | "mine") => string | null; online: () => boolean;
@@ -167,9 +171,10 @@ export class MapView extends MapFrame<MvHost> {
     const cal = ((): string | null => { try { return c.calendar && new Intl.DateTimeFormat(L, { calendar: c.calendar, dateStyle: "long", timeZone: zone }).format(new Date(now * 1000)); } catch { return null; } })();
     return [[this.T("mp_c_power"), c.power && `${this.list(c.power.plugs)} · ${this.power(c.power)}`], [this.T("mp_c_weekend"), this.list(c.weekend.map(wd))], [this.T("mp_c_holiday"), next && `${next.days === 0 ? `${this.T("mp_c_today")} · ` : ""}${new Intl.DateTimeFormat(L, { weekday: "short", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(next.day)}${next.estimated ? ` · ${this.T("mp_c_est")}` : ""}`], [this.T("mp_c_cal"), cal], [this.T("mp_c_shared"), c.shared.length ? this.list(c.shared) : null]];
   }
+  private exactly(cc: string): string { const x = this.h.exact?.(cc); return x ? this.T("mp_ex_yes", { p: this.num(Math.round((x.within * 100) / x.trips)), n: this.num(x.trips), w: this.num(MAP_REG.exact.within_bp / 100) }) : this.T("mp_ex_no"); }
   private localHtml(p: LocPlace): string {
     const cc = this.land.country(p), f = cc ? this.h.facts(cc) : null; if (!cc || !f) return ""; const L = f.locale, safe = (x: () => string | undefined): string | null => { try { return x() ?? null; } catch { return null; } }, day = new Date(Date.UTC(2026, 11, 31, 14, 30));
-    return `<details id="mpLocal"><summary>${this.X("mp_local")}</summary>${this.rows([[this.T("mp_called"), safe(() => new Intl.DisplayNames([L], { type: "region" }).of(cc))], [this.T("mp_money"), safe(() => new Intl.NumberFormat(L, { style: "currency", currency: f.currency }).format(1234567.5))], [this.T("mp_numbers"), safe(() => new Intl.NumberFormat(L).format(1234567.89))], [this.T("mp_date"), safe(() => new Intl.DateTimeFormat(L, { dateStyle: "short", timeStyle: "short", timeZone: "UTC" }).format(day))], ...this.living(p, cc)])}<p class="mp-sub">${this.X("mp_c_given")}</p><p class="mp-sub">${this.X("mp_unconfirmed")}</p></details>`;
+    return `<details id="mpLocal"><summary>${this.X("mp_local")}</summary>${this.rows([[this.T("mp_called"), safe(() => new Intl.DisplayNames([L], { type: "region" }).of(cc))], [this.T("mp_money"), safe(() => new Intl.NumberFormat(L, { style: "currency", currency: f.currency }).format(1234567.5))], [this.T("mp_numbers"), safe(() => new Intl.NumberFormat(L).format(1234567.89))], [this.T("mp_date"), safe(() => new Intl.DateTimeFormat(L, { dateStyle: "short", timeStyle: "short", timeZone: "UTC" }).format(day))], ...this.living(p, cc), [this.T("mp_ex"), this.exactly(cc)]])}<p class="mp-sub">${this.X("mp_c_given")}</p><p class="mp-sub">${this.X("mp_unconfirmed")}</p></details>`;
   }
   private placeHtml(c: End): string {
     const p = c.at, mine = this.live.places.find((x) => x.at[0] === p[0] && x.at[1] === p[1]), onland = !!this.land.country(p), hit = this.nameHere(c);
@@ -309,7 +314,9 @@ export class MapView extends MapFrame<MvHost> {
     return { min: l.getUTCHours() * 60 + l.getUTCMinutes(), day: mtDay({ market: this.market, holiday: next?.days === 0, weekday: l.getUTCDay() || 7, weekend: c?.weekend ?? [6, 7] }) };
   }
   /** A finished trip teaches how long the way takes, only when the person keeps their history. */
-  private taught(T: Trip): void { if (this.mx.history.on && !T.reroutes) this.times.finished({ way: T.began.way, min: T.began.min, day: T.began.day, took_s: Math.round(T.t - T.began.t), planned_s: T.began.planned_s }); }
+  private taught(T: Trip): void {
+    const cc = this.land.country(T.from); if (this.shares && cc && !T.reroutes && !T.fake) this.h.finished?.(cc, T.began.planned_s, Math.round(T.t - T.began.t));
+    if (this.mx.history.on && !T.reroutes) this.times.finished({ way: T.began.way, min: T.began.min, day: T.began.day, took_s: Math.round(T.t - T.began.t), planned_s: T.began.planned_s }); }
   /** The best time to leave today, from the person's own finished trips on this way. */
   private whenHtml(w: Way): string {
     const now = this.h.now(), key = mtWay(this.from.at, this.to.at, this.mode), d = this.localDay(this.from.at, now), b = this.times.best(key, d.day, d.min, w.r.s), n = this.times.count(key, d.day), said = (x: string): string => `<p role="status" class="mp-said">${this.h.esc(x)}</p>`;

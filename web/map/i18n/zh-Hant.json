@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "7a0de6fed7a2f340d0214f8f37bd2f2f5cf65fac5f0193ada85ddf174720bc40",
+ "source_sha256": "35dad19ee9f119c3872a97f1814e0876ae122c4379b8ffdbd3ead602804b370b",
  "texts": {
   "mp_a_booking": "預約",
   "mp_a_collection": "取貨",
@@ -154,6 +154,9 @@
   "mp_e_split_now": "它現在是兩個或更多地方",
   "mp_e_what": "發生了什麼？",
   "mp_equator": "赤道",
+  "mp_ex": "抵達時間的準確度",
+  "mp_ex_no": "這個國家還沒有測量。",
+  "mp_ex_yes": "{n}次行程中有{p}%的誤差在{w}%以內。",
   "mp_f_need": "{place} 附近。您需要什麼？",
   "mp_f_where": "您在哪裡？請輸入城市、街道或地點代碼。",
   "mp_faster": "示範速度 {n}×",

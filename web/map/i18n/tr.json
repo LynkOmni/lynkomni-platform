@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "7a0de6fed7a2f340d0214f8f37bd2f2f5cf65fac5f0193ada85ddf174720bc40",
+ "source_sha256": "35dad19ee9f119c3872a97f1814e0876ae122c4379b8ffdbd3ead602804b370b",
  "texts": {
   "mp_a_booking": "Rezervasyon",
   "mp_a_collection": "Mal teslim alma",
@@ -154,6 +154,9 @@
   "mp_e_split_now": "Artık iki veya daha fazla yer",
   "mp_e_what": "Ne oldu?",
   "mp_equator": "Ekvator",
+  "mp_ex": "Varış saatlerinin doğruluğu",
+  "mp_ex_no": "Bu ülkede henüz ölçülmedi.",
+  "mp_ex_yes": "{n} yolculuğun %{p} kadarında en çok %{w} sapmayla doğru.",
   "mp_f_need": "{place} yakınında. Neye ihtiyacınız var?",
   "mp_f_where": "Neredesiniz? Bir şehir, sokak veya yer kodu yazın.",
   "mp_faster": "Örnek hız {n}×",

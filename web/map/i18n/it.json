@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "7a0de6fed7a2f340d0214f8f37bd2f2f5cf65fac5f0193ada85ddf174720bc40",
+ "source_sha256": "35dad19ee9f119c3872a97f1814e0876ae122c4379b8ffdbd3ead602804b370b",
  "texts": {
   "mp_a_booking": "Prenotazione",
   "mp_a_collection": "Ritiro merci",
@@ -154,6 +154,9 @@
   "mp_e_split_now": "Ora sono due o più luoghi",
   "mp_e_what": "Cosa è successo?",
   "mp_equator": "Equatore",
+  "mp_ex": "Precisione degli orari di arrivo",
+  "mp_ex_no": "Non ancora misurata in questo Paese.",
+  "mp_ex_yes": "Giusto entro il {w}% nel {p}% di {n} viaggi.",
   "mp_f_need": "Vicino a {place}. Di cosa ha bisogno?",
   "mp_f_where": "Dove si trova? Scriva una città, una via o un codice luogo.",
   "mp_faster": "Velocità di esempio {n}×",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "7a0de6fed7a2f340d0214f8f37bd2f2f5cf65fac5f0193ada85ddf174720bc40",
+ "source_sha256": "35dad19ee9f119c3872a97f1814e0876ae122c4379b8ffdbd3ead602804b370b",
  "texts": {
   "mp_a_booking": "예약",
   "mp_a_collection": "물건 받기",
@@ -154,6 +154,9 @@
   "mp_e_split_now": "이제 둘 이상의 장소입니다",
   "mp_e_what": "무슨 일이 있었나요?",
   "mp_equator": "적도",
+  "mp_ex": "도착 시간의 정확도",
+  "mp_ex_no": "이 나라에서는 아직 측정하지 않았습니다.",
+  "mp_ex_yes": "이동 {n}회 중 {p}%가 오차 {w}% 이내였습니다.",
   "mp_f_need": "{place} 근처. 무엇이 필요하세요?",
   "mp_f_where": "어디에 계신가요? 도시, 거리 또는 장소 코드를 입력하세요.",
   "mp_faster": "견본 속도 {n}×",

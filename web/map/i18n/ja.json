@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "7a0de6fed7a2f340d0214f8f37bd2f2f5cf65fac5f0193ada85ddf174720bc40",
+ "source_sha256": "35dad19ee9f119c3872a97f1814e0876ae122c4379b8ffdbd3ead602804b370b",
  "texts": {
   "mp_a_booking": "予約",
   "mp_a_collection": "荷物の受け取り",
@@ -154,6 +154,9 @@
   "mp_e_split_now": "2つ以上の場所に分かれた",
   "mp_e_what": "何がありましたか？",
   "mp_equator": "赤道",
+  "mp_ex": "到着時刻の正確さ",
+  "mp_ex_no": "この国ではまだ測定していません。",
+  "mp_ex_yes": "{n}回の移動のうち{p}%で誤差{w}%以内でした。",
   "mp_f_need": "{place} の近く。何が必要ですか？",
   "mp_f_where": "どこにいますか？都市、通り、または場所コードを入力してください。",
   "mp_faster": "見本の速さ {n}×",

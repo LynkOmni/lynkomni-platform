@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "7a0de6fed7a2f340d0214f8f37bd2f2f5cf65fac5f0193ada85ddf174720bc40",
+ "source_sha256": "35dad19ee9f119c3872a97f1814e0876ae122c4379b8ffdbd3ead602804b370b",
  "texts": {
   "mp_a_booking": "Tusi o le nofoaga",
   "mp_a_collection": "Aoina o oloa",
@@ -154,6 +154,9 @@
   "mp_e_split_now": "Ua lua pe sili atu nofoaga i le taimi nei",
   "mp_e_what": "O le a le mea na tupu?",
   "mp_equator": "Ekueta",
+  "mp_ex": "Saʻo o taimi e taunuʻu ai",
+  "mp_ex_no": "E leʻi fuaina i lenei atunuʻu.",
+  "mp_ex_yes": "Saʻo i totonu o le {w}% i le {p}% o malaga e {n}.",
   "mp_f_need": "Latalata i {place}. O le ā e te manaʻomia?",
   "mp_f_where": "O fea o e i ai? Tusi se aai, se auala po o se faailoga nofoaga.",
   "mp_faster": "Saosaoa faataitai {n}×",

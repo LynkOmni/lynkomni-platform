@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "7a0de6fed7a2f340d0214f8f37bd2f2f5cf65fac5f0193ada85ddf174720bc40",
+ "source_sha256": "35dad19ee9f119c3872a97f1814e0876ae122c4379b8ffdbd3ead602804b370b",
  "texts": {
   "mp_a_booking": "Reservasi",
   "mp_a_collection": "Mengambil barang",
@@ -154,6 +154,9 @@
   "mp_e_split_now": "Sekarang menjadi dua tempat atau lebih",
   "mp_e_what": "Apa yang terjadi?",
   "mp_equator": "Khatulistiwa",
+  "mp_ex": "Ketepatan waktu tiba",
+  "mp_ex_no": "Belum diukur di negara ini.",
+  "mp_ex_yes": "Tepat dalam batas {w}% pada {p}% dari {n} perjalanan.",
   "mp_f_need": "Dekat {place}. Apa yang Anda perlukan?",
   "mp_f_where": "Di mana Anda? Ketik kota, jalan, atau kode tempat.",
   "mp_faster": "Kecepatan contoh {n}×",

@@ -567,6 +567,8 @@ class WhenLocationIsOff(unittest.TestCase):
             pick("day", "")
             self.assertEqual(pg.locator("#mp-hour").count(), 0)
             at("place")
+            pg.click("#mpLocal > summary")
+            self.assertIn("Not measured in this country yet.", pg.inner_text("#mpLocal"), "how exact arrival times are is said only once it is measured")
             pg.click("#mpPlan > summary")
             pg.click('[data-act="map:closing"]')
             pg.wait_for_timeout(300)

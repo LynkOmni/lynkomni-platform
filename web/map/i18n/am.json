@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "7a0de6fed7a2f340d0214f8f37bd2f2f5cf65fac5f0193ada85ddf174720bc40",
+ "source_sha256": "35dad19ee9f119c3872a97f1814e0876ae122c4379b8ffdbd3ead602804b370b",
  "texts": {
   "mp_a_booking": "ቦታ ማስያዝ",
   "mp_a_collection": "ዕቃ መረከብ",
@@ -154,6 +154,9 @@
   "mp_e_split_now": "አሁን ሁለት ወይም ከዚያ በላይ ቦታዎች ነው",
   "mp_e_what": "ምን ተከሰተ?",
   "mp_equator": "የምድር ወገብ",
+  "mp_ex": "የመድረሻ ሰዓት ትክክለኛነት",
+  "mp_ex_no": "በዚህ አገር ገና አልተለካም።",
+  "mp_ex_yes": "ከ{n} ጉዞዎች በ{p}% ላይ በ{w}% ልዩነት ውስጥ ትክክል ነበር።",
   "mp_f_need": "ከ{place} አጠገብ። ምን ያስፈልግዎታል?",
   "mp_f_where": "የት ነዎት? ከተማ፣ ጎዳና ወይም የቦታ ኮድ ይጻፉ።",
   "mp_faster": "የናሙና ፍጥነት {n}×",
