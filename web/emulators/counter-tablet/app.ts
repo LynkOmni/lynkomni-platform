@@ -42,6 +42,9 @@ import { applyLayout, turnedShape } from "../../../ts/src/turn.js";
 import { watchNames } from "../../../ts/src/names.js";
 import { LiveTill } from "../../../ts/src/tilllive.js";
 import { TC_LABEL, TillCart, tcItem, tcNext, tcShop } from "../../../ts/src/tillcart.js";
+import { LiveGoodEye, geDrawn, geGrab, type GeDrawn } from "../../../ts/src/goodeye.js";
+import { AccessGate } from "../../../ts/src/permissions.js";
+import { ScanCam } from "../../../ts/src/scancam.js";
 import { sfSample } from "../../../ts/src/selflive.js";
 import type { TcItem } from "../../../ts/src/tillcart.js";
 import { TillPart } from "../../../ts/src/tillpart.js";
@@ -79,10 +82,12 @@ const P = (n: number): number => n * 1000;
 /** What the kitchen knows of each dish: its station, its course and what is in it. Only the sample menu has these here; a shop sets them in Tills and prices. */
 const WITH = [{ id: "tb_with", least: 1, most: 1, options: [{ id: "p_rice_plate", price: 0 }, { id: "p_bread", price: 0 }] }];
 const KITCHEN: Record<string, Partial<TcItem>> = { p_bread: { station: "kitchen", course: 1, allergens: ["gluten"] }, p_soup: { station: "kitchen", course: 1, allergens: ["milk"] }, p_chicken: { station: "kitchen", course: 2, allergens: [], choices: WITH }, p_juice: { station: "bar", course: 1, allergens: [] }, p_water: { station: "bar", course: 1, allergens: [] }, p_soda: { station: "bar", course: 1, allergens: [] }, p_wine: { station: "bar", course: 1 } };
+/** Goods sold by weight: their number on the scale's labels, and how the practice camera draws them. */
+const LOOSE: Record<string, readonly [string, GeDrawn]> = { p_apples: ["2345", "apples"], p_bananas: ["2346", "bananas"], p_tomatoes: ["2347", "tomatoes"] };
 const CATALOG: Item[] = ([["p_rice", 1500, 1150, "food", 24, "6001"], ["p_sugar", 1400, 1100, "food", 6, "6002"], ["p_beans", 1200, 900, "food", 30, "6003"], ["p_oil", 3200, 2600, "food", 2, "6004"],
   ["p_bread", 1000, 700, "food", 12, "6005"], ["p_eggs", 4500, 3800, "food", 1, "6006"], ["p_milk", 600, 420, "drinks", 20, "6007"], ["p_water", 700, 450, "drinks", 36, "6008"],
-  ["p_soda", 500, 330, "drinks", 40, "6009"], ["p_soup", 2500, 1200, "food", 50, "6010"], ["p_chicken", 6000, 3500, "food", 50, "6011"], ["p_juice", 1500, 600, "drinks", 50, "6012"], ["p_wine", 8000, 5200, "drinks", 12, "6013"], ["p_apples", 1800, 1100, "food", 25, "6014"]] as const)
-  .map(([key, price, cost, category, level, barcode]) => ({ id: newId(), name: key, price, cost, category, barcode, level: P(level), ...(key === "p_wine" ? { age: 18 } : {}), ...(key === "p_apples" ? { scale: "2345" } : {}), ...KITCHEN[key] }));
+  ["p_soda", 500, 330, "drinks", 40, "6009"], ["p_soup", 2500, 1200, "food", 50, "6010"], ["p_chicken", 6000, 3500, "food", 50, "6011"], ["p_juice", 1500, 600, "drinks", 50, "6012"], ["p_wine", 8000, 5200, "drinks", 12, "6013"], ["p_apples", 1800, 1100, "food", 25, "6014"], ["p_bananas", 1200, 700, "food", 30, "6015"], ["p_tomatoes", 1500, 900, "food", 20, "6016"]] as const)
+  .map(([key, price, cost, category, level, barcode]) => ({ id: newId(), name: key, price, cost, category, barcode, level: P(level), ...(key === "p_wine" ? { age: 18 } : {}), ...(LOOSE[key] ? { scale: LOOSE[key]![0] } : {}), ...KITCHEN[key] }));
 S.levels = Object.fromEntries(CATALOG.map((p) => [p.id, p.level]));
 /** One till, one basket (ts/src/tillcart.ts), with the sample shop's offer and its code. The shop sets both in Tills and prices. */
 const nowSec = (): number => Math.floor(Date.now() / 1000), BREAD = CATALOG.find((p) => p.name === "p_bread")!.id;
@@ -91,8 +96,11 @@ const TILL = new LiveTill(tcShop({ items: [...CATALOG, SERVICE], people: STAFF.s
 const CART = new TillCart(TILL, () => [...CATALOG, SERVICE], () => WHO); S.cart = CART;
 /** The counter next door: a basket held there can go on here. */
 const NEXT = tcNext(TILL.shop, nowSec, [BREAD, BREAD]), SELFS = sfSample(TILL.shop, nowSec, BREAD, CATALOG.find((p) => p.age)!.id);
+/** The camera above the self-checkouts' scale learns from staff here: with this tablet's camera, or on drawn goods, labelled Sample. */
+const PLATE = new LiveGoodEye(), CAM = new ScanCam(new AccessGate({ root: () => $("#screen"), t: () => t, device: "shared", where: "android", icon: (id) => icon(id), deviceOn: () => KIT.access }), () => undefined, () => draw(), "tpVideo"); let turns = 0;
+function plateHtml(): string { const c = CAM.view(); return `${c.state === "on" ? `<video class="slf-eye" id="tpVideo" muted playsinline aria-label="${esc(t("slf_l_look"))}"></video>` : `<p class="note">${esc(t("slf_try"))}</p>`}${c.state === "none" ? "" : `<button type="button" data-act="platecam">${esc(t(c.state === "on" ? "slf_camera_off" : "slf_camera"))}</button>`}`; }
 const PART = new TillPart(CART, { t: (k, v) => t(k, v), icon: (id) => icon(id), money: (n) => money(n), name: (id) => (id.startsWith("tp_") ? t(id) : t(CATALOG.find((p) => p.id === id)?.name ?? "") || id), staff: STAFF, who: () => WHO, now: nowSec, clock: (ms) => C.clock(ms), decimals: () => new Intl.NumberFormat("en", { style: "currency", currency: C.pack().currency }).resolvedOptions().maximumFractionDigits ?? 0, digits: (x) => plain(x), gaveBack, day: (ms) => new Intl.DateTimeFormat(S.lang, { dateStyle: "medium" }).format(ms),
-  tills: () => (S.online ? [{ n: 2, till: NEXT }] : []), selfs: () => (S.online ? SELFS : []), weight: (g) => new Intl.NumberFormat(C.locale(), { style: "unit", unit: "gram" }).format(g), 
+  tills: () => (S.online ? [{ n: 2, till: NEXT }] : []), selfs: () => (S.online ? SELFS : []), eye: { eye: PLATE, html: plateHtml, look: (sku) => { const v = document.getElementById("tpVideo") as HTMLVideoElement | null, x = LOOSE[CATALOG.find((p) => p.id === sku)?.name ?? ""]; return v ? geGrab(v) : x ? geDrawn(x[1], ++turns) : null; } }, weight: (g) => new Intl.NumberFormat(C.locale(), { style: "unit", unit: "gram" }).format(g), 
   ...tillDoors(CART, { emit: (type, p) => { LOG.emit(type, p); }, currency: () => C.pack().currency, id: newId, digit: () => randomBelow(10), record: () => recordSale().sale, handed: () => { const now = S.current; S.current = null; recordSale(); S.current = now; }, shelf: (sku, n) => { S.levels = { ...S.levels, [sku]: (S.levels[sku] ?? 0) + n }; },
     paid: () => { const left = CART.due() > 0; S.view = left ? "pay" : "done"; S.cdisplay = left ? "pay" : "thanks"; }, drawer: { cash: () => S.shift?.cash ?? 0, add: (n) => { if (S.shift) { S.shift.cash += n; S.seen = false; } openDrawer(); } } }) });
 /** Tables, shared with every LynkPOS screen (ts/src/tablepart.ts): the sample house adds 10 % from six guests on. */
@@ -408,6 +416,7 @@ function act(a: string): void {
     draw(); return;
   }
   if (a === "gate:lock") { lockNow(); draw(); return; }
+  if (a === "platecam") { CAM.view().toggle(); draw(); return; }
   if (PART.act(a)) { S.cdisplay = S.cart.lines().length ? "basket" : "welcome"; if (PART.goesOn()) S.view = "pay"; const said = PART.said(); if (said) toast(said); else draw(); return; }
   if (TABLES.act(a)) { draw(); return; }
   const prod = CATALOG.find((p) => p.id === v);

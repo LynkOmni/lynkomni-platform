@@ -9,12 +9,16 @@ export interface SfHelp { id: string; sale: string; why: SfWhy; at: number; stat
 const slNo = (why: string): TlRes => ({ ok: false, why });
 
 export class LiveSelf {
-  helps: SfHelp[] = []; sale: string | null = null; /** The bag scale: what it shows now, in grams; null where there is none. */ bag: number | null = null; new_shopper = false; private n = 0; private drawn: number | null = null;
+  helps: SfHelp[] = []; sale: string | null = null; /** The bag scale: what it shows now, in grams; null where there is none. */ bag: number | null = null; /** The scale for loose goods: what lies on it now, in grams. */ plate: number | null = null; new_shopper = false; private n = 0; private drawn: number | null = null;
   /** `weigh` tells how heavy one piece is; 0 when nobody knows, and then the bag is not compared. `draw` is a number from 0 to 9,999. */
   constructor(readonly till: LiveTill, private readonly now: () => number, private readonly draw: () => number, private readonly weigh: (sku: string) => number = () => 0) {}
   basket(): TlSale | null { return this.sale ? this.till.sale(this.sale) : null; }
-  begin(): TlRes { const s = this.basket(); if (s && ["open", "paying"].includes(s.state)) return slNo("tl_why_paying"); const r = this.till.open("shopper", { self: true }); this.sale = r.id ?? null; this.bag = null; this.drawn = null; return r; }
+  begin(): TlRes { const s = this.basket(); if (s && ["open", "paying"].includes(s.state)) return slNo("tl_why_paying"); const r = this.till.open("shopper", { self: true }); this.sale = r.id ?? null; this.bag = this.plate = null; this.drawn = null; return r; }
   scan(code: string, qty = 1000): TlRes { if (!this.sale || this.waiting()) return slNo("tl_why_state"); return this.till.scan(this.sale, code, qty); }
+  /** Goods sold by weight, which carry no code of their own. */
+  loose(): string[] { return this.till.shop.items.filter((i) => i.unit === "weight" && !this.till.stopped[i.sku]).map((i) => i.sku); }
+  /** The shopper says what lies on the scale; the camera only suggested it. The scale gives the weight, never the shopper. */
+  take(sku: string): TlRes { if (!this.sale || this.waiting()) return slNo("tl_why_state"); if (!this.loose().includes(sku)) return slNo("tl_why_code"); if (!this.plate || this.plate <= 0) return slNo("tl_why_amount"); const r = this.till.add(this.sale, sku, this.plate); if (r.ok) this.plate = null; return r; }
   /** The shopper takes one piece off; how often is one of the signs. */
   less(line: string): TlRes { if (!this.sale || this.waiting()) return slNo("tl_why_state"); const l = this.basket()?.lines.find((x) => x.id === line); return l ? this.till.less(this.sale, line, l.qty % 1000 ? l.qty : 1000, "shopper") : slNo("tl_why_state"); }
   waiting(): SfHelp | null { return this.helps.find((h) => h.sale === this.sale && h.state === "waiting") ?? null; }

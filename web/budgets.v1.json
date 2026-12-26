@@ -38,8 +38,8 @@
   "counter-tablet": {
    "first_tap": "[data-act=\"d1\"]",
    "root": "#screen",
-   "file_kb": 2535,
-   "file_kb_reason": "Raised from 2485 to 2535 KB on 26 December 2026 (lane M5): LynkPOS's help at self-checkout, labels of the scale and prices for a chain, with their words in every language."
+   "file_kb": 2600,
+   "file_kb_reason": "Raised from 2535 to 2600 KB on 26 December 2026 (lane M5): goods without a code: a camera that suggests on the device itself, and its words in every language."
   },
   "kitchen-screen": {
    "first_tap": "[data-act^=\"line:\"]",
@@ -104,8 +104,8 @@
   "lynk-kiosk": {
    "first_tap": "[data-act=\"go:door\"]",
    "root": "#screen",
-   "file_kb": 2850,
-   "file_kb_reason": "Raised from 2760 to 2850 KB on 26 December 2026 (lane M5): self-checkout on LynkKiosk, with the shop's till engine and its words in every language."
+   "file_kb": 2885,
+   "file_kb_reason": "Raised from 2850 to 2885 KB on 26 December 2026 (lane M5): goods without a code: a camera that suggests on the device itself, and its words in every language."
   },
   "lynk-dscreen": {
    "first_tap": "[data-act^=\"qu:give:\"]",

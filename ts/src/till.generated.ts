@@ -89,7 +89,17 @@ export const TILL_RULES = {
    "weight",
    "taken_off",
    "age"
-  ]
+  ],
+  "eye": {
+   "side": 64,
+   "looks_least": 3,
+   "looks_most": 12,
+   "show": 3,
+   "far": 420,
+   "sure": 260,
+   "apart": 60,
+   "measure_from": 9
+  }
  },
  "table": {
   "split": [

@@ -36,6 +36,7 @@ import { readBar } from "../../../ts/src/barread.js";
 import { LiveTill } from "../../../ts/src/tilllive.js";
 import { TC_LABEL, TillCart, tcShop, type TcItem } from "../../../ts/src/tillcart.js";
 import { LiveSelf } from "../../../ts/src/selflive.js";
+import { LiveGoodEye, geDrawn, geGrab } from "../../../ts/src/goodeye.js";
 import { SelfPage } from "../../../ts/src/selfview.js";
 import { newId, randomBelow } from "../../../ts/src/emulator.js";
 
@@ -71,11 +72,16 @@ function nearHtml(): string {
 /** LynkCheck on the kiosk: anyone checks a paper, a ticket or a label, with no account; nobody is let in here and nothing is kept. */
 const CAM = new ScanCam(new AccessGate({ root: () => $("#screen"), t: () => t, device: "customer", where: "android", icon: (id) => icon(id), deviceOn: () => KIT.access }), (text) => { void CHECK.read(text); }, () => draw());
 /** Self-checkout (LynkPOS): the sample shop's goods with their own codes, and apples by the kilogram with a label of the scale. */
-const GOODS: TcItem[] = ([["p_bread", 1000, "food", "6001234500055", 400], ["p_milk", 600, "drinks", "6001234500079", 520], ["p_rice", 1500, "food", "6001234500017", 1010], ["p_wine", 8000, "drinks", "6001234500130", 1300], ["p_apples", 1800, "food", "6001234500147", 0]] as const).map(([name, price, category, barcode]) => ({ id: newId(), name, price, category, barcode, ...(name === "p_wine" ? { age: 18 } : {}), ...(name === "p_apples" ? { scale: "2345" } : {}) }));
+const LOOSE: Record<string, { no: string; drawn: "apples" | "bananas" | "tomatoes"; grams: number }> = { p_apples: { no: "2345", drawn: "apples", grams: 640 }, p_bananas: { no: "2346", drawn: "bananas", grams: 820 }, p_tomatoes: { no: "2347", drawn: "tomatoes", grams: 510 } };
+const GOODS: TcItem[] = ([["p_bread", 1000, "food", "6001234500055", 400], ["p_milk", 600, "drinks", "6001234500079", 520], ["p_rice", 1500, "food", "6001234500017", 1010], ["p_wine", 8000, "drinks", "6001234500130", 1300], ["p_apples", 1800, "food", "6001234500147", 0], ["p_bananas", 1200, "food", "6001234500154", 0], ["p_tomatoes", 1500, "food", "6001234500161", 0]] as const).map(([name, price, category, barcode]) => ({ id: newId(), name, price, category, barcode, ...(name === "p_wine" ? { age: 18 } : {}), ...(name in LOOSE ? { scale: LOOSE[name]!.no } : {}) }));
 const GRAMS: Record<string, number> = { p_bread: 400, p_milk: 520, p_rice: 1010, p_wine: 1300 }, nowSec = (): number => Math.floor(Date.now() / 1000), good = (sku: string): TcItem | undefined => GOODS.find((g) => g.id === sku);
 const STILL = new LiveTill(tcShop({ items: GOODS, people: [{ person: "s-self", role: "cashier" }], currency: "", offers: [{ id: "tp_s_offer", kind: "n_for", from: 0, to: 9e9, skus: [GOODS[0]!.id], n: 3, price: 2400 }] }), "K5", nowSec);
 const SELF = new LiveSelf(STILL, nowSec, () => randomBelow(10_000), (sku) => GRAMS[good(sku)?.name ?? ""] ?? 0), SOLD = new TillCart(STILL, () => GOODS, () => "shopper"); let off = false, receipts = 0;
+/** The camera above the scale, taught the sample goods as a member of staff would: six drawn looks each. */
+const PLATE = new LiveGoodEye(); for (const [name, x] of Object.entries(LOOSE)) for (let i = 1; i <= 6; i++) PLATE.teach(GOODS.find((g) => g.name === name)!.id, geDrawn(x.drawn, i));
 const SPAGE: SelfPage = new SelfPage(SELF, { t: (k, v) => t(k, v), icon: (id) => icon(id), money: (n) => C.money(n), weight: (g) => new Intl.NumberFormat(C.locale(), { style: "unit", unit: "gram" }).format(g), name: (sku) => t(good(sku)?.name ?? "p_bread"), online: () => S.online, camera: () => EYE.view(), redraw: () => draw(), signal: (yes) => KIT.press(yes ? "confirm" : "error"), digits: (x) => asciiDigits(x),
+  eye: PLATE, grab: () => { const v = document.getElementById("sfVideo") as HTMLVideoElement | null; SELF.plate ??= 500; return v ? geGrab(v) : null; }, price: (sku) => `${C.money(good(sku)?.price ?? 0)} / ${new Intl.NumberFormat(C.locale(), { style: "unit", unit: "kilogram" }).format(1)}`,
+  plates: () => Object.entries(LOOSE).map(([name, x]) => ({ name: t(name), grams: x.grams, pic: () => geDrawn(x.drawn, 50 + randomBelow(500)) })),
   samples: () => [...GOODS.slice(0, 4).map((g) => ({ code: g.barcode ?? "", name: t(g.name) })), { code: TC_LABEL, name: t("p_apples") }],
   paid: () => { const s = SELF.basket(), p = s?.pays.find((x) => x.state === "confirmed"); if (s && p) LOG.emit("PaymentConfirmed", { payment_id: payId, provider_reference: "SAMPLE" }, "server"); } });
 const EYE = new ScanCam(new AccessGate({ root: () => $("#screen"), t: () => t, device: "customer", where: "android", icon: (id) => icon(id), deviceOn: () => KIT.access }), (text) => { SPAGE.read(text); }, () => draw(), "sfVideo", readBar);
@@ -157,12 +163,12 @@ function panel(): void {
   $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
   const eric = PH.members.find((m) => m.set === "idcn"), aline = PH.members.find((m) => m.set === "finger_idcn");
   const typePin = (pin: string): void => { S.mode = "door"; PH.att.doorReset(); PH.att.doorDir("in"); for (const d of pin) PH.att.doorDigit(d); };
-  stateButtons($("#stateButtons"), ["home", "door", "door-finger", "door-idcn", "door-done", "self", "self-help", "self-done", "tickets", "ticket-taken", "answer", "answer-done", "check", "check-answer", "near"], (k) => {
+  stateButtons($("#stateButtons"), ["home", "door", "door-finger", "door-idcn", "door-done", "self", "self-loose", "self-help", "self-done", "tickets", "ticket-taken", "answer", "answer-done", "check", "check-answer", "near"], (k) => {
     for (const m of PH.members) if (m.state === "in") m.state = "out";            // each state starts from an empty building
     PH.q.kioskDone = null;
     if (k === "home") S.mode = "home";
     else if (k === "near") S.mode = "near";
-    else if (k.startsWith("self")) { S.mode = "self"; SPAGE.leave(); off = false; SPAGE.begin(); if (k !== "self") { for (const g of GOODS.slice(0, 2)) SELF.scan(g.barcode ?? ""); SELF.scan(TC_LABEL); } if (k === "self-help") SELF.call(); if (k === "self-done") { SELF.pay("card"); const w = SELF.waiting(); if (w) { SELF.answer(w.id, true, "s-self"); SELF.pay("card"); } const s = SELF.basket()!; STILL.answer(s.id, s.pays[0]!.id, "confirmed"); } }
+    else if (k.startsWith("self")) { S.mode = "self"; SPAGE.leave(); off = false; SPAGE.begin(); if (k === "self-loose") { SPAGE.act("sf:loose"); SPAGE.act("sf:plate:0"); } else if (k !== "self") { for (const g of GOODS.slice(0, 2)) SELF.scan(g.barcode ?? ""); SELF.scan(TC_LABEL); } if (k === "self-help") SELF.call(); if (k === "self-done") { SELF.pay("card"); const w = SELF.waiting(); if (w) { SELF.answer(w.id, true, "s-self"); SELF.pay("card"); } const s = SELF.basket()!; STILL.answer(s.id, s.pays[0]!.id, "confirmed"); } }
     else if (k === "check" || k === "check-answer") { act("go:check"); if (k === "check-answer") act("ck:scan:try:real"); return; }
     else if (k === "tickets") S.mode = "tickets";
     else if (k === "ticket-taken") { S.mode = "tickets"; act("qu:kiosk:SRV"); return; }

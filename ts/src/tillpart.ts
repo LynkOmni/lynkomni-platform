@@ -4,7 +4,8 @@
 import { staffPicker, type StaffLock } from "./devicekit.js";
 import { noticeHtml } from "./errorbox.js";
 import type { LiveSelf } from "./selflive.js";
-import { sfDeskHtml } from "./selfview.js";
+import type { GePic, LiveGoodEye } from "./goodeye.js";
+import { sfDeskHtml, sfTeachHtml } from "./selfview.js";
 import { pinPad } from "./signin.js";
 import { TILL_RULES } from "./till.generated.js";
 import type { TillCart } from "./tillcart.js";
@@ -17,7 +18,7 @@ export interface TpHost { t: TpT; icon: (id: string) => string; money: (n: numbe
   /** Paying in parts: cash came in for goods kept here; all is paid and they are handed over, or the money went back. */
   later?: { took: (sale: string, amount: number) => void; ended: (sale: string, how: "done" | "back", amount: number) => void };
   /** The shop's other tills, while the network is there: a basket held at one of them goes on here, and is gone there. */ tills?: () => readonly { n: number; till: LiveTill }[];
-  /** The shop's self-checkouts, while the network is there: who waits for a member of staff is answered here. */ selfs?: () => readonly { n: number; self: LiveSelf }[]; /** Grams as this device writes them. */ weight?: (grams: number) => string;
+  /** The shop's self-checkouts, while the network is there: who waits for a member of staff is answered here. */ selfs?: () => readonly { n: number; self: LiveSelf }[]; /** The camera above the scale of the self-checkouts, taught by staff: a picture of the goods in front of this device's camera now, and the camera's own part of the step. */ eye?: { eye: LiveGoodEye; look: (sku: string) => GePic | null; html?: () => string }; /** Grams as this device writes them. */ weight?: (grams: number) => string;
   /** What the drawer holds, and cash that went to the safe, out or in. */
   drawer?: { cash: () => number; moved: (kind: "in" | "out" | "safe", amount: number, why: string) => void; /** This device opens no shift by hand. */ auto?: boolean };
   /** The goods came back: the device writes its own event and puts the piece on the shelf again when it is still good. */ gaveBack?: (sale: string, sku: string, qty: number, amount: number, why: string) => void }
@@ -71,7 +72,7 @@ export class TillPart {
       const L = [...C.till.held().map((s) => row(C.till, s, `fetch:${s.id}`, "")), ...this.others().flatMap((x) => x.till.held().map((s) => row(x.till, s, `bring:${x.n}:${s.id}`, this.t("ppl_counter_n", { n: x.n }))))];
       return `<div class="tp-step">${head("tp_held")}${this.say()}${L.length ? `<ul class="tp-list">${L.join("")}</ul>` : `<p class="tp-note">${tpEsc(this.t("tp_none_held"))}</p>`}</div>`;
     }
-    if (v === "self") return `<div class="tp-step">${head("slf_desk")}${this.say()}${sfDeskHtml(this.h.selfs?.() ?? [], { t: this.t, money: this.h.money, weight: (g) => this.weight(g), name: this.h.name }, { primary: this.cls().primary, ghost: this.cls().ghost })}</div>`;
+    if (v === "self") return `<div class="tp-step">${head("slf_desk")}${this.say()}${sfDeskHtml(this.h.selfs?.() ?? [], { t: this.t, money: this.h.money, weight: (g) => this.weight(g), name: this.h.name }, { primary: this.cls().primary, ghost: this.cls().ghost })}${this.h.eye && this.h.selfs?.().length ? sfTeachHtml(this.h.eye.eye, this.h.selfs()[0]!.self.loose(), { t: this.t, name: this.h.name }, this.cls(), this.h.eye.html?.() ?? "") : ""}</div>`;
     if (v === "code") return `<div class="tp-step">${head("tp_code")}${this.say()}<label class="tp-field"><span>${tpEsc(this.t("tp_code"))}</span><input id="tpCode" data-tp="code" autocomplete="off" autocapitalize="characters" spellcheck="false" value="${tpEsc(this.typed)}" aria-label="${tpEsc(this.t("tp_code"))}" placeholder="SAVE10"></label><div class="tp-row">${this.btn("usecode", this.t("tp_use_code"), "primary")}</div></div>`;
     if (v === "cut") {
       const s = C.sale(); if (!s?.lines.length) return ""; const on = s.lines.some((l) => l.id === this.line) ? this.line : (this.line = s.lines[0]!.id), l = s.lines.find((x) => x.id === on)!, p = this.h.staff.find(this.h.who()), most = C.till.discountLimit((["manager", "owner"].includes(p?.role ?? "") ? p!.role : "cashier") as "cashier");
@@ -190,6 +191,7 @@ export class TillPart {
     else if (k === "fetch") { if (C.pickUp(v)) this.view = ""; else this.note = { ok: false, text: this.refused() }; }
     else if (k === "bring") { const x = this.others().find((y) => String(y.n) === v); if (x && C.bring(x.till, a.split(":")[3] ?? "")) this.view = ""; else this.note = { ok: false, text: x ? this.refused() : this.whyText("tl_why_state") }; }
     else if (k === "self") { const [, , , id = "", yes = ""] = a.split(":"), x = this.h.selfs?.().find((y) => String(y.n) === v), r = x ? x.self.answer(id, yes === "1", by) : { ok: false, why: "tl_why_state" }; this.note = r.ok ? { ok: true, text: this.t("tp_ok_held") } : { ok: false, text: this.whyText(r.why) }; }
+    else if (k === "teach" || k === "unteach") { const E = this.h.eye; if (E && k === "unteach") E.eye.forget(v); else if (E) { const p = E.look(v), r = p ? E.eye.teach(v, p) : { ok: false }; this.note = r.ok ? null : { ok: false, text: this.t("slf_l_empty") }; } }
     else if (k === "age") { const r = C.till.age(C.id, v as "id_seen", by); if (!r.ok) this.note = { ok: false, text: this.whyText(r.why) }; this.checked(v !== "refused"); }
     else if (k === "out") { C.remove(v); this.checked(true); }
     else if (k === "line") this.line = v; else if (k === "bp") this.bp = Number(v) || 0; else if (k === "why") this.why = v; else if (k === "sale") { this.sale = v; this.why = ""; }

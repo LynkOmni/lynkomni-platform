@@ -15,3 +15,4 @@
 .slf-eye { flex: 1 0 100%; inline-size: 100%; max-block-size: 220px; border-radius: var(--radius-card); background: var(--bg-subtle); object-fit: cover; }
 .slf-row { padding-block: 12px; border-block-end: 1px solid var(--border-subtle); } .slf-row p { margin: 4px 0; overflow-wrap: anywhere; }
 .slf-scan > [data-act="sf:cam"] { flex: 1 0 100%; } .slf .slf-code input { padding: 8px 12px; border: 1px solid var(--border-strong); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); font: 500 16px var(--font-body); }
+.slf-h { margin: 0; font: 700 20px var(--font-heading); } .slf-goods { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 8px; } .slf-goods button { min-block-size: 64px; overflow-wrap: anywhere; } .slf-goods small { display: block; color: var(--text-secondary); font: 400 13px var(--font-body); }

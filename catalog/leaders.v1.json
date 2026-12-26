@@ -154,8 +154,9 @@
      "id": "picture_recognition",
      "leader": "Produce and goods recognised by a camera at self-checkout",
      "lynkomni": "A suggestion the shopper confirms, on the device, with no picture kept and no face looked at",
-     "built": false,
-     "build_in": "14"
+     "built": true,
+     "build_in": "14",
+     "where": "ts/src/goodeye.ts on the device; the step Goods without a code in ts/src/selfview.ts (LynkKiosk), taught by staff on the counter tablet with how often it was right (ts/test/goodeye.test.ts)"
     },
     {
      "id": "fuel",

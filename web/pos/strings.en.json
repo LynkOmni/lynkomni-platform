@@ -690,5 +690,18 @@
  "slf_d_asked": "The shopper asked for help.",
  "slf_yes": "All is right",
  "slf_no": "Keep the basket for later",
- "p_apples": "Apples"
+ "p_apples": "Apples",
+ "slf_l_open": "Goods without a code",
+ "slf_l_rule": "Put the goods on the scale. The camera only suggests; you choose. No picture is kept.",
+ "slf_l_look": "Look at the goods",
+ "slf_l_empty": "Nothing is on the scale yet.",
+ "slf_l_one": "Is it one of these?",
+ "slf_l_else": "Something else",
+ "slf_l_teach": "Show the camera your goods",
+ "slf_l_teach_rule": "Show each good at least three times, from different sides.",
+ "slf_l_looks": "Times shown: {n}",
+ "slf_l_right": "On your own goods: right at once {a} of {n} times.",
+ "slf_l_forget": "Start again",
+ "p_bananas": "Bananas",
+ "p_tomatoes": "Tomatoes"
 }
