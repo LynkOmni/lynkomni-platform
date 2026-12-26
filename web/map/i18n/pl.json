@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "2d80f073db3a0a8c3bdfa3b17205fe2b7a0e4ef813e7d90ba7b8572bb64257bc",
+ "source_sha256": "de3fba685ca98bee9638d40e6847d54ead26d02896e02f7d29b8d024084eb2c1",
  "texts": {
   "mp_a_booking": "Rezerwacja",
   "mp_a_collection": "Odbiór towaru",
@@ -91,6 +91,9 @@
   "mp_choose": "Nie znaleziono trasy. Wybierz dwa różne miejsca.",
   "mp_clock": "Zegar {n}.",
   "mp_close": "Zamknij",
+  "mp_co_diesel": "Olej napędowy",
+  "mp_co_petrol": "Benzyna",
+  "mp_co_trip": "CO₂ ze spalin: około {n}.",
   "mp_code": "Kod odbiorcy",
   "mp_coords": "Współrzędne",
   "mp_copied": "Skopiowano",

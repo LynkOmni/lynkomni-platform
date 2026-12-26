@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hr",
  "native": "Hrvatski",
- "source_sha256": "2d80f073db3a0a8c3bdfa3b17205fe2b7a0e4ef813e7d90ba7b8572bb64257bc",
+ "source_sha256": "de3fba685ca98bee9638d40e6847d54ead26d02896e02f7d29b8d024084eb2c1",
  "texts": {
   "mp_a_booking": "Rezervacija",
   "mp_a_collection": "Preuzimanje robe",
@@ -91,6 +91,9 @@
   "mp_choose": "Ruta nije pronađena. Odaberite dva različita mjesta.",
   "mp_clock": "Sat {n}.",
   "mp_close": "Zatvori",
+  "mp_co_diesel": "Dizel",
+  "mp_co_petrol": "Benzin",
+  "mp_co_trip": "CO₂ iz ispuha: oko {n}.",
   "mp_code": "Kod primatelja",
   "mp_coords": "Koordinate",
   "mp_copied": "Kopirano",

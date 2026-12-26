@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ckb",
  "native": "کوردی",
- "source_sha256": "2d80f073db3a0a8c3bdfa3b17205fe2b7a0e4ef813e7d90ba7b8572bb64257bc",
+ "source_sha256": "de3fba685ca98bee9638d40e6847d54ead26d02896e02f7d29b8d024084eb2c1",
  "texts": {
   "mp_a_booking": "حجزکردن",
   "mp_a_collection": "وەرگرتنی کاڵا",
@@ -91,6 +91,9 @@
   "mp_choose": "هیچ ڕێڕەوێک نەدۆزرایەوە. دوو شوێنی جیاواز هەڵبژێرە.",
   "mp_clock": "کاتژمێر {n}.",
   "mp_close": "داخستن",
+  "mp_co_diesel": "گازوایل",
+  "mp_co_petrol": "بەنزین",
+  "mp_co_trip": "CO₂ لە ئەگزۆزەوە: نزیکەی {n}.",
   "mp_code": "کۆدی وەرگر",
   "mp_coords": "پۆتان",
   "mp_copied": "لەبەرگیرایەوە",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fa",
  "native": "فارسی",
- "source_sha256": "2d80f073db3a0a8c3bdfa3b17205fe2b7a0e4ef813e7d90ba7b8572bb64257bc",
+ "source_sha256": "de3fba685ca98bee9638d40e6847d54ead26d02896e02f7d29b8d024084eb2c1",
  "texts": {
   "mp_a_booking": "رزرو",
   "mp_a_collection": "گرفتن کالا",
@@ -91,6 +91,9 @@
   "mp_choose": "مسیری پیدا نشد. دو جای متفاوت انتخاب کنید.",
   "mp_clock": "ساعت {n}.",
   "mp_close": "بستن",
+  "mp_co_diesel": "گازوئیل",
+  "mp_co_petrol": "بنزین",
+  "mp_co_trip": "CO₂ از اگزوز: حدود {n}.",
   "mp_code": "کد گیرنده",
   "mp_coords": "مختصات",
   "mp_copied": "رونوشت شد",

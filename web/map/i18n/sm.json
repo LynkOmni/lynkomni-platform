@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "2d80f073db3a0a8c3bdfa3b17205fe2b7a0e4ef813e7d90ba7b8572bb64257bc",
+ "source_sha256": "de3fba685ca98bee9638d40e6847d54ead26d02896e02f7d29b8d024084eb2c1",
  "texts": {
   "mp_a_booking": "Tusi o le nofoaga",
   "mp_a_collection": "Aoina o oloa",
@@ -91,6 +91,9 @@
   "mp_choose": "E leai se auala na maua. Filifili ni nofoaga eseese e lua.",
   "mp_clock": "Uati {n}.",
   "mp_close": "Tapuni",
+  "mp_co_diesel": "Tiso",
+  "mp_co_petrol": "Penisini",
+  "mp_co_trip": "CO₂ mai le paipa asu: e tusa ma le {n}.",
   "mp_code": "Le koti a le tagata e taliaina",
   "mp_coords": "Faamaumauga o le nofoaga",
   "mp_copied": "Ua kopiina",

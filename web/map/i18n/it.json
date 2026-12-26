@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "2d80f073db3a0a8c3bdfa3b17205fe2b7a0e4ef813e7d90ba7b8572bb64257bc",
+ "source_sha256": "de3fba685ca98bee9638d40e6847d54ead26d02896e02f7d29b8d024084eb2c1",
  "texts": {
   "mp_a_booking": "Prenotazione",
   "mp_a_collection": "Ritiro merci",
@@ -91,6 +91,9 @@
   "mp_choose": "Nessun percorso trovato. Scelga due luoghi diversi.",
   "mp_clock": "Orologio {n}.",
   "mp_close": "Chiudi",
+  "mp_co_diesel": "Diesel",
+  "mp_co_petrol": "Benzina",
+  "mp_co_trip": "CO₂ dallo scarico: circa {n}.",
   "mp_code": "Il codice del destinatario",
   "mp_coords": "Coordinate",
   "mp_copied": "Copiato",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ta",
  "native": "தமிழ்",
- "source_sha256": "2d80f073db3a0a8c3bdfa3b17205fe2b7a0e4ef813e7d90ba7b8572bb64257bc",
+ "source_sha256": "de3fba685ca98bee9638d40e6847d54ead26d02896e02f7d29b8d024084eb2c1",
  "texts": {
   "mp_a_booking": "முன்பதிவு",
   "mp_a_collection": "பொருள் எடுத்தல்",
@@ -91,6 +91,9 @@
   "mp_choose": "வழி கிடைக்கவில்லை. இரு வெவ்வேறு இடங்களைத் தேர்வு செய்யுங்கள்.",
   "mp_clock": "கடிகாரம் {n}.",
   "mp_close": "மூடவும்",
+  "mp_co_diesel": "டீசல்",
+  "mp_co_petrol": "பெட்ரோல்",
+  "mp_co_trip": "வாகனப் புகையிலிருந்து CO₂: சுமார் {n}.",
   "mp_code": "பெறுநரின் குறியீடு",
   "mp_coords": "ஆயத்தொலைவுகள்",
   "mp_copied": "நகலெடுக்கப்பட்டது",

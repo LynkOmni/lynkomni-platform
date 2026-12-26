@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "el",
  "native": "Ελληνικά",
- "source_sha256": "2d80f073db3a0a8c3bdfa3b17205fe2b7a0e4ef813e7d90ba7b8572bb64257bc",
+ "source_sha256": "de3fba685ca98bee9638d40e6847d54ead26d02896e02f7d29b8d024084eb2c1",
  "texts": {
   "mp_a_booking": "Κράτηση",
   "mp_a_collection": "Παραλαβή εμπορευμάτων",
@@ -91,6 +91,9 @@
   "mp_choose": "Δεν βρέθηκε διαδρομή. Επιλέξτε δύο διαφορετικά μέρη.",
   "mp_clock": "Ρολόι {n}.",
   "mp_close": "Κλείσιμο",
+  "mp_co_diesel": "Πετρέλαιο κίνησης",
+  "mp_co_petrol": "Βενζίνη",
+  "mp_co_trip": "CO₂ από την εξάτμιση: περίπου {n}.",
   "mp_code": "Ο κωδικός του παραλήπτη",
   "mp_coords": "Συντεταγμένες",
   "mp_copied": "Αντιγράφηκε",

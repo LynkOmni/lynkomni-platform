@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "th",
  "native": "ไทย",
- "source_sha256": "2d80f073db3a0a8c3bdfa3b17205fe2b7a0e4ef813e7d90ba7b8572bb64257bc",
+ "source_sha256": "de3fba685ca98bee9638d40e6847d54ead26d02896e02f7d29b8d024084eb2c1",
  "texts": {
   "mp_a_booking": "การจอง",
   "mp_a_collection": "รับสินค้า",
@@ -91,6 +91,9 @@
   "mp_choose": "ไม่พบเส้นทาง เลือกสองสถานที่ที่ต่างกัน",
   "mp_clock": "เวลา {n}",
   "mp_close": "ปิด",
+  "mp_co_diesel": "ดีเซล",
+  "mp_co_petrol": "เบนซิน",
+  "mp_co_trip": "CO₂ จากไอเสีย: ประมาณ {n}",
   "mp_code": "รหัสของผู้รับ",
   "mp_coords": "พิกัด",
   "mp_copied": "คัดลอกแล้ว",

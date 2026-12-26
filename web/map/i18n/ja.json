@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "2d80f073db3a0a8c3bdfa3b17205fe2b7a0e4ef813e7d90ba7b8572bb64257bc",
+ "source_sha256": "de3fba685ca98bee9638d40e6847d54ead26d02896e02f7d29b8d024084eb2c1",
  "texts": {
   "mp_a_booking": "予約",
   "mp_a_collection": "荷物の受け取り",
@@ -91,6 +91,9 @@
   "mp_choose": "経路が見つかりません。違う場所を二つ選んでください。",
   "mp_clock": "時刻 {n}。",
   "mp_close": "閉じる",
+  "mp_co_diesel": "軽油",
+  "mp_co_petrol": "ガソリン",
+  "mp_co_trip": "排気の CO₂：約{n}。",
   "mp_code": "受取人のコード",
   "mp_coords": "座標",
   "mp_copied": "コピーしました",

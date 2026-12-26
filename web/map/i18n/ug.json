@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ug",
  "native": "ئۇيغۇرچە",
- "source_sha256": "2d80f073db3a0a8c3bdfa3b17205fe2b7a0e4ef813e7d90ba7b8572bb64257bc",
+ "source_sha256": "de3fba685ca98bee9638d40e6847d54ead26d02896e02f7d29b8d024084eb2c1",
  "texts": {
   "mp_a_booking": "ئالدىن بەلگىلەش",
   "mp_a_collection": "مال ئېلىش",
@@ -91,6 +91,9 @@
   "mp_choose": "يول تېپىلمىدى. ئىككى ئوخشىمىغان جاينى تاللاڭ.",
   "mp_clock": "سائەت {n}.",
   "mp_close": "يېپىش",
+  "mp_co_diesel": "دىزېل",
+  "mp_co_petrol": "بېنزىن",
+  "mp_co_trip": "ئىستىن چىققان CO₂: تەخمىنەن {n}.",
   "mp_code": "تاپشۇرۇۋالغۇچىنىڭ كودى",
   "mp_coords": "كوئوردېنات",
   "mp_copied": "كۆچۈرۈلدى",

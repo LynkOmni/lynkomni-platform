@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "2d80f073db3a0a8c3bdfa3b17205fe2b7a0e4ef813e7d90ba7b8572bb64257bc",
+ "source_sha256": "de3fba685ca98bee9638d40e6847d54ead26d02896e02f7d29b8d024084eb2c1",
  "texts": {
   "mp_a_booking": "Bestilling",
   "mp_a_collection": "Hente varer",
@@ -91,6 +91,9 @@
   "mp_choose": "Ingen rute funnet. Velg to ulike steder.",
   "mp_clock": "Klokke {n}.",
   "mp_close": "Lukk",
+  "mp_co_diesel": "Diesel",
+  "mp_co_petrol": "Bensin",
+  "mp_co_trip": "CO₂ fra eksosen: omtrent {n}.",
   "mp_code": "Mottakerens kode",
   "mp_coords": "Koordinater",
   "mp_copied": "Kopiert",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "2d80f073db3a0a8c3bdfa3b17205fe2b7a0e4ef813e7d90ba7b8572bb64257bc",
+ "source_sha256": "de3fba685ca98bee9638d40e6847d54ead26d02896e02f7d29b8d024084eb2c1",
  "texts": {
   "mp_a_booking": "Waqaychay",
   "mp_a_collection": "Qhatukunata pallay",
@@ -91,6 +91,9 @@
   "mp_choose": "Mana ñan tarikunchu. Iskay sapaq mayta akllay.",
   "mp_clock": "Pacha {n}.",
   "mp_close": "Wichq'ay",
+  "mp_co_diesel": "Diésel",
+  "mp_co_petrol": "Gasolina",
+  "mp_co_trip": "Carropa qusñinmanta CO₂: {n} hina.",
   "mp_code": "Chaskiqpa kudigun",
   "mp_coords": "Maypi kaynin",
   "mp_copied": "Copiasqa",

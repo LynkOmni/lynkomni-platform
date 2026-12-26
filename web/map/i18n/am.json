@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "2d80f073db3a0a8c3bdfa3b17205fe2b7a0e4ef813e7d90ba7b8572bb64257bc",
+ "source_sha256": "de3fba685ca98bee9638d40e6847d54ead26d02896e02f7d29b8d024084eb2c1",
  "texts": {
   "mp_a_booking": "ቦታ ማስያዝ",
   "mp_a_collection": "ዕቃ መረከብ",
@@ -91,6 +91,9 @@
   "mp_choose": "መስመር አልተገኘም። ሁለት የተለያዩ ቦታዎችን ይምረጡ።",
   "mp_clock": "ሰዓት {n}።",
   "mp_close": "ዝጋ",
+  "mp_co_diesel": "ናፍጣ",
+  "mp_co_petrol": "ቤንዚን",
+  "mp_co_trip": "ከጭስ ማውጫው የሚወጣ CO₂፦ በግምት {n}።",
   "mp_code": "የተቀባዩ ኮድ",
   "mp_coords": "መጋጠሚያዎች",
   "mp_copied": "ተቀድቷል",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "2d80f073db3a0a8c3bdfa3b17205fe2b7a0e4ef813e7d90ba7b8572bb64257bc",
+ "source_sha256": "de3fba685ca98bee9638d40e6847d54ead26d02896e02f7d29b8d024084eb2c1",
  "texts": {
   "mp_a_booking": "बुकिंग",
   "mp_a_collection": "सामान लेना",
@@ -91,6 +91,9 @@
   "mp_choose": "कोई मार्ग नहीं मिला। दो अलग जगहें चुनें।",
   "mp_clock": "घड़ी {n}।",
   "mp_close": "बंद करें",
+  "mp_co_diesel": "डीज़ल",
+  "mp_co_petrol": "पेट्रोल",
+  "mp_co_trip": "धुएँ से CO₂: लगभग {n}।",
   "mp_code": "प्राप्तकर्ता का कोड",
   "mp_coords": "निर्देशांक",
   "mp_copied": "कॉपी हो गया",

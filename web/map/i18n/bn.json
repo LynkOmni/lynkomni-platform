@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "2d80f073db3a0a8c3bdfa3b17205fe2b7a0e4ef813e7d90ba7b8572bb64257bc",
+ "source_sha256": "de3fba685ca98bee9638d40e6847d54ead26d02896e02f7d29b8d024084eb2c1",
  "texts": {
   "mp_a_booking": "বুকিং",
   "mp_a_collection": "মাল সংগ্রহ",
@@ -91,6 +91,9 @@
   "mp_choose": "কোনো পথ পাওয়া যায়নি। দুটি আলাদা জায়গা বেছে নিন।",
   "mp_clock": "ঘড়ি {n}।",
   "mp_close": "বন্ধ করুন",
+  "mp_co_diesel": "ডিজেল",
+  "mp_co_petrol": "পেট্রোল",
+  "mp_co_trip": "ধোঁয়া থেকে CO₂: প্রায় {n}।",
   "mp_code": "প্রাপকের কোড",
   "mp_coords": "স্থানাঙ্ক",
   "mp_copied": "কপি হয়েছে",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ar",
  "native": "العربية",
- "source_sha256": "2d80f073db3a0a8c3bdfa3b17205fe2b7a0e4ef813e7d90ba7b8572bb64257bc",
+ "source_sha256": "de3fba685ca98bee9638d40e6847d54ead26d02896e02f7d29b8d024084eb2c1",
  "texts": {
   "mp_a_booking": "حجز",
   "mp_a_collection": "استلام بضائع",
@@ -91,6 +91,9 @@
   "mp_choose": "لم يُعثر على مسار. اختر مكانين مختلفين.",
   "mp_clock": "الساعة {n}.",
   "mp_close": "إغلاق",
+  "mp_co_diesel": "ديزل",
+  "mp_co_petrol": "بنزين",
+  "mp_co_trip": "ثاني أكسيد الكربون من العادم: نحو {n}.",
   "mp_code": "رمز المستلم",
   "mp_coords": "إحداثيات",
   "mp_copied": "تم النسخ",

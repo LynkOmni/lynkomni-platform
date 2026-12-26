@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "be",
  "native": "Беларуская",
- "source_sha256": "2d80f073db3a0a8c3bdfa3b17205fe2b7a0e4ef813e7d90ba7b8572bb64257bc",
+ "source_sha256": "de3fba685ca98bee9638d40e6847d54ead26d02896e02f7d29b8d024084eb2c1",
  "texts": {
   "mp_a_booking": "Браніраванне",
   "mp_a_collection": "Атрыманне тавару",
@@ -91,6 +91,9 @@
   "mp_choose": "Маршрут не знойдзены. Выберыце два розныя месцы.",
   "mp_clock": "Гадзіннік {n}.",
   "mp_close": "Закрыць",
+  "mp_co_diesel": "Дызель",
+  "mp_co_petrol": "Бензін",
+  "mp_co_trip": "CO₂ з выхлапу: каля {n}.",
   "mp_code": "Код атрымальніка",
   "mp_coords": "Каардынаты",
   "mp_copied": "Скапіравана",

@@ -713,6 +713,9 @@ class WhenLocationIsOff(unittest.TestCase):
             self.assertEqual(whole, cents(r"Fuel for this trip: [^,]*,") + 25050)
             self.assertEqual(cents("For each person:"), -(-whole // 4))
             self.assertNotIn("Tolls are not known", said)
+            litres = float(re.search(r"Fuel for this trip: ([\d.]+)", said).group(1))
+            grams = float(re.search(r"exhaust: about ([\d.,]+) (?:g|kg)", said).group(1).replace(",", "")) * (1 if re.search(r"about [\d.,]+ g\b", said) else 1000)
+            self.assertAlmostEqual(grams, litres * 2348, delta=130, msg="petrol: 2,348 g a litre, the litres shown with one decimal")
             b.close()
 
     def test_a_tracker_that_will_soon_fall_silent(self):

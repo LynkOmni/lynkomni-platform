@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "2d80f073db3a0a8c3bdfa3b17205fe2b7a0e4ef813e7d90ba7b8572bb64257bc",
+ "source_sha256": "de3fba685ca98bee9638d40e6847d54ead26d02896e02f7d29b8d024084eb2c1",
  "texts": {
   "mp_a_booking": "Kuhifadhi nafasi",
   "mp_a_collection": "Kuchukua bidhaa",
@@ -91,6 +91,9 @@
   "mp_choose": "Hakuna njia iliyopatikana. Chagua maeneo mawili tofauti.",
   "mp_clock": "Saa {n}.",
   "mp_close": "Funga",
+  "mp_co_diesel": "Dizeli",
+  "mp_co_petrol": "Petroli",
+  "mp_co_trip": "CO₂ kutoka kwenye moshi wa gari: takriban {n}.",
   "mp_code": "Msimbo wa mpokeaji",
   "mp_coords": "Viwianishi",
   "mp_copied": "Imenakiliwa",

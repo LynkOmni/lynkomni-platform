@@ -455,6 +455,21 @@
   "cameras": [],
   "rule": "The limit comes only from the map itself, and is said when the speed stays more than a twentieth above it for five seconds, at most once a minute. A danger on the way ahead comes from road news, is said once with its age, and never blames anyone. Speed cameras are shown only in the countries listed here, after the country's lawyer has confirmed that the law allows it; the list is empty until then."
  },
+ "exhaust": {
+  "g_per_l": {
+   "petrol": 2348,
+   "diesel": 2689
+  },
+  "usual": {
+   "car": "petrol",
+   "motorbike": "petrol",
+   "tricycle": "petrol",
+   "bus": "diesel",
+   "truck": "diesel"
+  },
+  "source": "United States Environmental Protection Agency: 8,887 g of CO2 from a gallon of gasoline and 10,180 g from a gallon of diesel, divided by 3.785411784 litres (read 26 December 2026)",
+  "rule": "What leaves the exhaust for the fuel of the trip, worked out from the person's own fuel figure, always said as about. Making the fuel, or the power of an electric vehicle, is not counted, and nothing is called clean or green."
+ },
  "screen": {
   "cell_px": 64,
   "max_marks": 2000,

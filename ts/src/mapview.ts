@@ -8,7 +8,7 @@ import { MAP_REG } from "./map.generated.js";
 import { MAP_STYLES } from "./mapstyle.generated.js";
 import { mpAlong, mpFold, mpBearing, mpBorder, mpMinorRate, mpMoney, mpClock, mpDecimal, mpDegrees, mpGrid, mpHere, mpOffsetMin, mpPlus, mpRead, mpSun, mpTurn } from "./mapgeo.js";
 import type { MpHere, MpPack } from "./mapgeo.js";
-import { MpGuide } from "./mapnet.js";
+import { mpExhaust, MpGuide } from "./mapnet.js";
 import type { MpAsk, MpChoice, MpMode, MpNow, MpReportKind, MpRoute, MpStep, MpVehicle } from "./mapnet.js";
 import { LiveMap } from "./maplive.js";
 import type { MpSpot } from "./maplive.js";
@@ -319,14 +319,16 @@ export class MapView extends MapFrame<MvHost> {
     return `<details id="mpVehicle"${this.electric || this.vehicle.fuel_minor_l ? " open" : ""}><summary>${this.X("mp_v_title")}</summary>${this.mode === "bus" ? "" : `<div class="mp-row">${this.btn("electric", this.T("mp_v_ev"), { on: this.electric })}</div>`}${this.electric ? `${this.field("veh-batt", this.T("mp_v_batt"), this.num(50))}${this.field("veh-range", this.T("mp_v_range"), this.num(300))}${this.shareFields()}${go}${this.batteryHtml()}` : `${this.fuelFields()}${this.shareFields()}${go}${this.costHtml()}`}${this.wholeHtml()}</details>`;
   }
   /** Fuel is worked out only from the price the person types; the use is LynkMap's planning figure until they type their own. */
-  private fuelFields(): string { const cc = this.land.country(this.from.at), money = (cc && this.h.facts(cc)?.currency) || ""; return money ? `${this.field("veh-price", this.T("mp_v_price", { currency: money }), "")}${this.field("veh-use", this.T("mp_v_use"), this.num(((MAP_REG.use_per_km as Record<string, { fuel_ml: number }>)[this.mode]?.fuel_ml ?? 80) / 10))}` : ""; }
+  private fuelFields(): string { const cc = this.land.country(this.from.at), money = (cc && this.h.facts(cc)?.currency) || ""; return money ? `${this.field("veh-price", this.T("mp_v_price", { currency: money }), this.num(150))}${this.field("veh-use", this.T("mp_v_use"), this.num(((MAP_REG.use_per_km as Record<string, { fuel_ml: number }>)[this.mode]?.fuel_ml ?? 80) / 10))}${this.select("veh-fuel", this.T("mp_h_fuel"), Object.keys(MAP_REG.exhaust.g_per_l).map((k): [string, string] => [k, this.T(`mp_co_${k}`)]), this.burns())}` : ""; }
+  private burns(): string { return this.typed["veh-fuel"] ?? (MAP_REG.exhaust.usual as Record<string, string>)[this.mode] ?? "petrol"; }
+  private exhaust(ml: number): string { const g = mpExhaust(ml, this.burns()); return g === null ? "" : `<small>${this.h.esc(this.dot(this.T("mp_co_trip", { n: g < 1000 ? this.num(g, { style: "unit", unit: "gram", unitDisplay: "short" }) : this.num(g / 1000, { style: "unit", unit: "kilogram", unitDisplay: "short", maximumFractionDigits: 1 }) })))}</small>`; }
   /** The whole cost of a trip (MAP 47): fuel, and the tolls, parking and fares the person knows and types; nothing unknown is counted in. */
   private typed_extra = { minor: 0, currency: "" }; private sharing = 1;
   private get extra(): number { return this.typed_extra.currency === this.spent() ? this.typed_extra.minor : 0; }      // money typed for another country is never taken for this one
   private spent(): string { const cc = this.land.country(this.from.at); return (cc && this.h.facts(cc)?.currency) || ""; }
-  private shareFields(): string { const c = this.spent(); return c ? `${this.field("veh-other", this.T("mp_v_other", { currency: c }), "")}${this.field("veh-people", this.T("mp_v_people"), this.num(4))}` : ""; }
+  private shareFields(): string { const c = this.spent(); return c ? `${this.field("veh-other", this.T("mp_v_other", { currency: c }), this.num(500))}${this.field("veh-people", this.T("mp_v_people"), this.num(4))}` : ""; }
   private wholeHtml(): string { const c = this.spent(), w = this.ways[this.pick]?.r, fuel = !this.electric && w?.cost && w.cost.currency === c ? w.cost.minor : 0, all = fuel + this.extra; if (!all || (!this.extra && this.sharing < 2)) return ""; return `<p role="status" class="mp-said"><b>${this.X("mp_v_all", { cost: this.amount(all, c) })}</b>${this.sharing > 1 ? ` ${this.X("mp_v_each", { cost: this.amount(Math.ceil(all / this.sharing), c) })}` : ""}${((m) => (m ? `<small>${this.h.esc(m.text)} ${this.h.esc(m.rate)}</small>` : ""))(this.mine(all, c))}</p>`; }
-  private costHtml(): string { const w = this.ways[this.pick]?.r; return w?.cost && w.fuel_ml !== null ? `<p role="status" class="mp-said">${this.X("mp_v_cost", { fuel: this.num(w.fuel_ml / 1000, { style: "unit", unit: "liter", unitDisplay: "short", maximumFractionDigits: 1 }), cost: this.amount(w.cost.minor, w.cost.currency) })}${((m) => (m ? ` ${this.h.esc(m.text)}<small>${this.h.esc(m.rate)}</small>` : ""))(this.mine(w.cost.minor, w.cost.currency))}${this.extra ? "" : `<small>${this.X("mp_v_toll")}</small>`}</p>` : ""; }
+  private costHtml(): string { const w = this.ways[this.pick]?.r; return w?.cost && w.fuel_ml !== null ? `<p role="status" class="mp-said">${this.X("mp_v_cost", { fuel: this.num(w.fuel_ml / 1000, { style: "unit", unit: "liter", unitDisplay: "short", maximumFractionDigits: 1 }), cost: this.amount(w.cost.minor, w.cost.currency) })}${((m) => (m ? ` ${this.h.esc(m.text)}<small>${this.h.esc(m.rate)}</small>` : ""))(this.mine(w.cost.minor, w.cost.currency))}${this.exhaust(w.fuel_ml)}${this.extra ? "" : `<small>${this.X("mp_v_toll")}</small>`}</p>` : ""; }
   private money(): string { return this.h.facts(this.h.home().country)?.currency ?? ""; }
   /** An amount of another country in the person's own money too, only with a rate of today; the real price never changes. */
   private mine(minor: number, currency: string): { text: string; rate: string } | null {

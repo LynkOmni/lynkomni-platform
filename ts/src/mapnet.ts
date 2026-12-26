@@ -30,6 +30,8 @@ export type MpNoRoute = { ok: false; why: "same_place" | "no_place" | "no_way" |
 
 interface Arc { road: MpRoad; from: number; to: number; m: number; inB: number; outB: number }
 const mpKindOf = MAP_REG.kinds as unknown as Record<string, Record<string, number>>;
+/** Grams of CO2 that leave the exhaust for so much fuel (MAP 37); null for a fuel the register does not know. */
+export const mpExhaust = (fuel_ml: number, fuel: string): number | null => { const g = (MAP_REG.exhaust.g_per_l as Record<string, number>)[fuel]; return g ? Math.round((fuel_ml * g) / 1000) : null; };
 const mpUse = (mode: MpMode): { fuel_ml: number; wh: number } | null => (MAP_REG.use_per_km as Record<string, { fuel_ml: number; wh: number }>)[mode] ?? null;
 
 class MpHeap {

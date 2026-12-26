@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "2d80f073db3a0a8c3bdfa3b17205fe2b7a0e4ef813e7d90ba7b8572bb64257bc",
+ "source_sha256": "de3fba685ca98bee9638d40e6847d54ead26d02896e02f7d29b8d024084eb2c1",
  "texts": {
   "mp_a_booking": "Ajiyar wuri",
   "mp_a_collection": "Ɗaukar kaya",
@@ -91,6 +91,9 @@
   "mp_choose": "Ba a sami hanya ba. Zaɓi wurare biyu daban.",
   "mp_clock": "Agogo {n}.",
   "mp_close": "Rufe",
+  "mp_co_diesel": "Dizal",
+  "mp_co_petrol": "Fetur",
+  "mp_co_trip": "CO₂ daga hayaƙin mota: kusan {n}.",
   "mp_code": "Lambar sirrin mai karɓa",
   "mp_coords": "Daidaiton wuri",
   "mp_copied": "An kwafa",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "2d80f073db3a0a8c3bdfa3b17205fe2b7a0e4ef813e7d90ba7b8572bb64257bc",
+ "source_sha256": "de3fba685ca98bee9638d40e6847d54ead26d02896e02f7d29b8d024084eb2c1",
  "texts": {
   "mp_a_booking": "Buchung",
   "mp_a_collection": "Waren abholen",
@@ -91,6 +91,9 @@
   "mp_choose": "Keine Route gefunden. Wählen Sie zwei verschiedene Orte.",
   "mp_clock": "Uhr {n}.",
   "mp_close": "Schließen",
+  "mp_co_diesel": "Diesel",
+  "mp_co_petrol": "Benzin",
+  "mp_co_trip": "CO₂ aus dem Auspuff: etwa {n}.",
   "mp_code": "Der Code des Empfängers",
   "mp_coords": "Koordinaten",
   "mp_copied": "Kopiert",

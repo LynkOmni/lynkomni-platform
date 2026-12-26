@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "2d80f073db3a0a8c3bdfa3b17205fe2b7a0e4ef813e7d90ba7b8572bb64257bc",
+ "source_sha256": "de3fba685ca98bee9638d40e6847d54ead26d02896e02f7d29b8d024084eb2c1",
  "texts": {
   "mp_a_booking": "Ukubhukha",
   "mp_a_collection": "Ukulanda izimpahla",
@@ -91,6 +91,9 @@
   "mp_choose": "Awutholakalanga umzila. Khetha izindawo ezimbili ezihlukene.",
   "mp_clock": "Iwashi {n}.",
   "mp_close": "Vala",
+  "mp_co_diesel": "Udizili",
+  "mp_co_petrol": "Uphethiloli",
+  "mp_co_trip": "I-CO₂ evela entuthwini yemoto: cishe {n}.",
   "mp_code": "Ikhodi yomamukeli",
   "mp_coords": "Izixhumanisi",
   "mp_copied": "Kukopishiwe",

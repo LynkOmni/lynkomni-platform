@@ -588,5 +588,8 @@
  "mp_rm_after": "A credit is offered only after the delivery really came late. A delivery already promised keeps its rules.",
  "mp_wr_fast": "Slow down: the limit here is {n}.",
  "mp_wr_ahead": "{what} in {m}. Reported {time} ago.",
- "mp_wr_camera": "Speed camera in {m}."
+ "mp_wr_camera": "Speed camera in {m}.",
+ "mp_co_petrol": "Petrol",
+ "mp_co_diesel": "Diesel",
+ "mp_co_trip": "CO₂ from the exhaust: about {n}."
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "2d80f073db3a0a8c3bdfa3b17205fe2b7a0e4ef813e7d90ba7b8572bb64257bc",
+ "source_sha256": "de3fba685ca98bee9638d40e6847d54ead26d02896e02f7d29b8d024084eb2c1",
  "texts": {
   "mp_a_booking": "예약",
   "mp_a_collection": "물건 받기",
@@ -91,6 +91,9 @@
   "mp_choose": "경로를 찾지 못했습니다. 서로 다른 두 장소를 고르세요.",
   "mp_clock": "시계 {n}.",
   "mp_close": "닫기",
+  "mp_co_diesel": "경유",
+  "mp_co_petrol": "휘발유",
+  "mp_co_trip": "배기가스 CO₂: 약 {n}.",
   "mp_code": "받는 사람의 코드",
   "mp_coords": "좌표",
   "mp_copied": "복사됨",
