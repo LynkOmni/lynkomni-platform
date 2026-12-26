@@ -14,6 +14,6 @@ test("an empty plate, goods nobody taught, and too few looks", () => {
 });
 test("what is kept is 21 whole numbers, never a picture", () => { const l = geLook(geDrawn("apples", 3))!; assert.equal(l.length, 21); assert.ok(l.every((x) => Number.isInteger(x) && x >= 0 && x <= 1000), String(l)); assert.equal(geAway(l, l), 0); });
 test("the shopper chooses and the scale gives the weight: 640 g at 18.00 a kilogram is 11.52, once", () => {
-  const items = [{ id: "ap", name: "Apples", price: 1800, category: "food", scale: "2345" }, { id: "br", name: "Bread", price: 1000, category: "food", barcode: "6001234500055" }], S = new LiveSelf(new LiveTill(tcShop({ items: items as never, people: [], currency: "EUR" }), "K1", () => 1_000), () => 1_000, () => 9_999); S.begin();
+  const items = [{ id: "ap", name: "Apples", price: 1800, category: "food", scale: "2345" }, { id: "br", name: "Bread", price: 1000, category: "food", barcode: "6001234500055" }], S = new LiveSelf(new LiveTill(tcShop({ items: items as never, people: [], offers: [], currency: "EUR" }), "K1", () => 1_000), () => 1_000, () => 9_999); S.begin();
   assert.deepEqual(S.loose(), ["ap"]); assert.deepEqual(S.take("ap"), { ok: false, why: "tl_why_amount" }); S.plate = 640; assert.deepEqual(S.take("br"), { ok: false, why: "tl_why_code" }); assert.ok(S.take("ap").ok); assert.equal(S.till.total(S.sale!).total, 1_152); assert.equal(S.plate, null); assert.deepEqual(S.take("ap"), { ok: false, why: "tl_why_amount" }, "the same weight is never sold twice");
 });
