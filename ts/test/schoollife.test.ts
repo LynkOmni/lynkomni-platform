@@ -22,7 +22,7 @@ test("a small child's day: meals, sleep added up, a wrong line replaced and neve
 test("brought and fetched: only by somebody who may, and who is still here is a list, never a bill", () => {
   const { s, L, zoe, kai } = make(); assert.equal(L.setHours("tia", zoe, 480, 960).why, "not_allowed"); L.setHours("omar", zoe, 480, 960); L.setHours("omar", kai, 480, 1020); assert.ok(L.bring("tia", zoe, 485, "nadia").ok); assert.equal(L.bring("tia", zoe, 486, "nadia").why, "already_in"); L.bring("tia", kai, 490, "peter");
   assert.deepEqual(L.stillHere(960), []); assert.deepEqual(L.stillHere(1035), [{ learner: zoe, late: 75 }, { learner: kai, late: 15 }], "17:15 is 75 minutes after 16:00 and 15 after 17:00");
-  s.limit("ama", zoe, "marc", "no_contact", "Court order 12"); assert.equal(L.fetch("tia", zoe, 1040, "marc").why, "may_not_collect"); assert.equal(L.fetch("tia", zoe, 480, "nadia").why, "time"); assert.ok(L.fetch("tia", zoe, 1040, "nadia").ok); assert.equal(L.fetch("tia", zoe, 1041, "nadia").why, "not_in"); assert.equal(L.stillHere(1040).length, 1);
+  s.limit("ama", zoe, "marc", "no_contact", "Court order 12"); assert.equal(L.fetched("tia", zoe, 1040, "marc").why, "may_not_collect"); assert.equal(L.fetched("tia", zoe, 480, "nadia").why, "time"); assert.ok(L.fetched("tia", zoe, 1040, "nadia").ok); assert.equal(L.fetched("tia", zoe, 1041, "nadia").why, "not_in"); assert.equal(L.stillHere(1040).length, 1);
 });
 
 test("a guardian says a learner is away before the day, the register takes it once, and no mark is overwritten", () => {
