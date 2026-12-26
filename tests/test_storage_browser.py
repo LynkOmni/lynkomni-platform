@@ -84,6 +84,7 @@ class WhatPagesReallyKeep(unittest.TestCase):
             for st in pg.evaluate("() => [...document.querySelectorAll('#stateButtons [data-state]')].map((b) => b.dataset.state)"):
                 first(False); pg.evaluate("(s) => document.querySelector(`#stateButtons [data-state=\"${s}\"]`).click()", st); pg.clock.run_for(50)
                 if not pg.locator("#screen [data-wait-area]").count(): continue
+                if pg.evaluate("() => document.querySelector('[data-ctl=\"online\"]')?.checked === false"): continue   # this state is shown without internet: a first opening waits and says so
                 want = pg.evaluate("() => document.querySelector('#screen').innerText.trim().length"); first(True); pg.clock.run_for(500)
                 if not pg.locator("#screen [class*=skel]").count(): empty.append(f"{page} {st}: no shape while it waits")
                 pg.clock.run_for(2_500)

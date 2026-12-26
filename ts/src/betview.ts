@@ -29,7 +29,7 @@ export class BxView {
   private sums = (rows: readonly (readonly [string, string])[]): string => `<dl class="es-sums">${rows.map(([a, b]) => `<div><dt>${bxEsc(this.t(a))}</dt><dd>${b}</dd></div>`).join("")}</dl>`;
   private card = (id: string, title: string, body: string, wide = false): string => `<section class="of-form${wide ? " acl-wide" : ""}" data-item="${id}"><h2>${bxEsc(title)}</h2>${body}</section>`;
   private table(head: readonly string[], rows: readonly (readonly string[])[]): string {
-    const h = head.map((w) => this.t(w)); return `<div class="of-scroll"><table class="of-table"><thead><tr>${h.map((x) => `<th scope="col">${bxEsc(x)}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((x, i) => `<td data-label="${bxEsc(h[i])}">${x}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+    const h = head.map((w) => this.t(w)); return `<div class="acl-scroll"><table class="of-table"><thead><tr>${h.map((x) => `<th scope="col">${bxEsc(x)}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((x, i) => `<td data-label="${bxEsc(h[i])}">${x}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
   }
   private name = (id: string): string => this.k.operators.find((o) => o.id === id)?.name ?? "";
   private figs = (f: BsFigures): (readonly [string, string])[] => [["bx_bets", String(f.bets)], ["bx_stakes", this.m(f.stakes)], ["bx_payouts", this.m(f.payouts)], ["bx_kept", this.m(f.kept)], ["bx_refused", String(f.refused)], ["bx_cancelled", String(f.cancelled)]];

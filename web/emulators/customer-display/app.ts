@@ -53,7 +53,8 @@ function display(): string {
 const VE = new VisitEnd({ now: Date.now, place: () => "finished", busy: () => S.step !== "thanks", draw: () => draw(), end: () => { act("clear"); } });
 /** The shop's own choice: an advert on the welcome while no sale is open (ts/src/signads.ts). A sale takes the screen back at once. */
 const ADV = { on: false }, SIGN = new SignAds("customer_display_idle", { now: Date.now, ads: () => [{ id: "sample", text: t("ad_sample_text"), sample: true }], seen: () => undefined });
-const signHtml = (): string => SIGN.html(SIGN.current({ screen: "home", country_on: ADV.on, hosting: ADV.on, ad_free: S.tier !== "free" }, S.step === "welcome"), { t, esc, icon });
+/** A display nobody can touch shows no ad: Why am I seeing this? and Report this ad could not be pressed there. */
+const signHtml = (): string => !DM.touch() ? "" : SIGN.html(SIGN.current({ screen: "home", country_on: ADV.on, hosting: ADV.on, ad_free: S.tier !== "free" }, S.step === "welcome"), { t, esc, icon });
 function till(): string {
   return `<h3>${esc(t("customer_display"))}</h3><div class="tbtns">${products.map((p) => `<button data-act="add:${p.id}">+ ${esc(t(p.name))}</button>`).join("")}</div>
     <div class="tbtns"><button data-act="pay" ${cart.lines().length ? "" : "disabled"}>${esc(t("charge"))}</button><button data-act="clear">${esc(t("new_sale"))}</button></div>
