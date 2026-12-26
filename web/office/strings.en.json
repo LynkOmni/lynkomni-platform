@@ -11592,5 +11592,6 @@
  "pp_o_read": "I have read this",
  "pp_o_stop": "Stop the later parts",
  "pp_o_stopped": "Stopped. You pay the later parts yourself, on the same days.",
- "pp_o_try_next": "Sample: the next payment day"
+ "pp_o_try_next": "Sample: the next payment day",
+ "pp_o_debt": "This seller itself owes you {amount}."
 }
