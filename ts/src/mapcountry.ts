@@ -18,6 +18,8 @@ export function mcHoliday(cc: string, now: number, zone: string): { day: Date; d
   for (const x of MAP_COUNTRIES[cc]?.[4].split(",") ?? []) { const n = x ? parseInt(x, 36) : -1; if (n >= today) return { day: new Date(START + n * DAY), days: n - today, estimated: x.endsWith("~") }; }
   return null;
 }
+/** Every public holiday known for a country: [day since 1970, whether only estimated]. */
+export function mcHolidays(cc: string): [number, boolean][] { return (MAP_COUNTRIES[cc]?.[4].split(",") ?? []).filter(Boolean).map((x) => [START / DAY + parseInt(x, 36), x.endsWith("~")]); }
 /** The plugs of the second country, only when none of the first country's fits or the voltage is another one; null when nothing changes or is known. */
 export function mcPlugs(from: string | null, to: string | null): McPower | null {
   const a = from && from !== to ? mcFacts(from)?.power : null, b = to ? mcFacts(to)?.power : null;

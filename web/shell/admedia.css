@@ -13,3 +13,4 @@
 .ad-pickgoods legend { padding: 0; font: 600 13px var(--font-body); color: var(--text-secondary); }
 .ad-pickgoods .ph-why { display: none; }
 .ad-pic .ad-shade { fill: var(--bg-surface); opacity: 0.6; } .ad-pic .ad-ground { fill: var(--bg-subtle); } .ad-mark { fill: none; stroke: var(--text-primary); stroke-dasharray: 24 16; } .ad-mark.on { stroke: var(--brand-primary); stroke-dasharray: none; }
+.ad-looks { list-style: none; margin: 0 0 12px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 170px), 1fr)); gap: 12px; } .ad-looks > li { display: flex; flex-direction: column; gap: 6px; min-inline-size: 0; font-size: 13px; }

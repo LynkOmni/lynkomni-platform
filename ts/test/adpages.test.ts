@@ -286,3 +286,17 @@ test("the right kind of ad for what a business has, and a report link that ends"
   const { p, act } = make(); act("adp:tab:out"); const o = p.outside!; act("adp:o_page:finder"); const few = p.html(L); act("adp:o_has:video"); assert.notEqual(p.html(L), few); assert.match(p.html(L), /adp_fam_short|adp_video/); p.input("adp:o_wish", "contacts"); act("adp:o_wished"); assert.equal(o.goal, "contacts"); assert.ok(o.form);
   act("adp:o_back"); act("adp:o_page:known"); assert.match(p.html(L), /adp_kn_who/); act("adp:o_page:list"); act("adp:o_page:results"); act("adp:o_rp"); assert.match(p.html(L), /adp_rp_on\(/); act("adp:o_rp_off:0"); assert.doesNotMatch(p.html(L), /adp_rp_on\(/);
 });
+test("usual places stay on the device, every look at once, weak places named, one stopped with one tap, and lessons kept", () => {
+  const { p, act } = make(true); act("adp:tab:out"); const o = p.outside!; act("adp:o_new"); o.button.off = ["google:maps"]; p.input("adp:o_b_name", "Usual"); act("adp:o_b_keep"); act("adp:o_back"); o.button.sets = []; act("adp:o_new"); assert.deepEqual(o.button.sets.map((s) => [s.name, s.off]), [["Usual", ["google:maps"]]]);
+  act("adp:o_looks"); assert.match(p.html(L), /class="ad-looks"/); act("adp:o_looks"); assert.doesNotMatch(p.html(L), /class="ad-looks"/); act("adp:o_back");
+  const c = o.camps.find((x) => x.areas && Object.values(x.reach.p).filter((y) => y.state !== "failed" && y.state !== "stopped").length > 1)!; assert.ok(c, "a running sample ad with places");
+  const ks = Object.keys(c.reach.p).filter((k) => c.reach.p[k]!.state !== "failed" && c.reach.p[k]!.state !== "stopped"); ks.forEach((k, i) => { c.reach.p[k]!.spent = 10_000; c.results[k] = i ? 10 : 100; });
+  act(`adp:o_open:${c.id}`); const h = p.html(L); assert.match(h, /adp_br_weak/); assert.ok(h.includes(`adp:o_b_off:${ks[1]}`)); const n = c.areas!.off.length; act(`adp:o_b_off:${ks[1]}`); assert.ok(c.areas!.off.length > n); act("adp:o_b_undo"); assert.equal(c.areas!.off.length, n); act("adp:o_back");
+  act("adp:o_page:results"); p.input("adp:o_ls", "Fridays"); act("adp:o_ls_add"); assert.match(p.html(L), /Fridays/); act("adp:o_ls_off:0"); assert.doesNotMatch(p.html(L), /Fridays/);
+});
+test("Get ready: a day off plans an ad that ends on it, subjects and sites are kept clean, and a wrong site says so", () => {
+  const { p, act } = make(); act("adp:tab:out"); const o = p.outside!; act("adp:o_page:ready"); assert.match(p.html(L), /adp_rd_never/);
+  act("adp:o_rd_subject:news"); act("adp:o_rd_subject:adult"); assert.deepEqual(o.getready.subjects, ["news"]);
+  p.input("adp:o_rd_site", "https://www.Example.com/a"); act("adp:o_rd_site"); assert.deepEqual(o.getready.sites, ["example.com"]); p.input("adp:o_rd_site", "nothing"); act("adp:o_rd_site"); assert.match(p.html(L), /adp_rd_bad_site/); act("adp:o_rd_off:example.com"); assert.deepEqual(o.getready.sites, []);
+  const m = /adp:o_rd_plan:(\d+)/.exec(p.html(L)); if (m) { act(`adp:o_rd_plan:${m[1]}`); assert.ok(o.form); assert.equal(Date.parse(o.last) / 86_400_000, Number(m[1])); assert.ok(o.first <= o.last); }
+});

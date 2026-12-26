@@ -13,7 +13,8 @@ import { adBestLeft, adCustomers, adLeft, adOfTenThousand, adPath, adWhy, adWhyS
 import { adInboxOrder } from "../src/adinboxview.js";
 import * as AA from "../src/adareas.js";
 import { AdLent } from "../src/adlent.js";
-import { adDiffers, adGuess, adGuessCheck, adKnown, adPairs, adVerdict } from "../src/adlearn.js";
+import { adDiffers, adGuess, adGuessCheck, adKnees, adKnown, adPairs, adVerdict } from "../src/adlearn.js";
+import { adAvoid, adDoctor, adSeasons, adSite } from "../src/adready.js";
 import { adResultTable, adResultTotal } from "../src/adresults.js";
 import { adCredit } from "../src/adcredit.js";
 import type { AdCredit } from "../src/adcredit.js";
@@ -145,4 +146,10 @@ test("ads from a phone with buttons: every key leads to the same place in both l
 test("a photo or video cut around what must stay is the same in both languages", () => {
   const v = load("ad-cut"); for (const [s, w, h, keep, p, seen] of v.place) { const x = adPlace(s, w, h, keep); assert.deepEqual(x, p); assert.deepEqual(keep.map((k: any) => adMarkSeen(x, k)), seen); }
   for (const [ms, a, b, lines, must, out] of v.shorter) assert.deepEqual(adShorter(ms, a, b, lines, must), out);
+});
+
+test("where more money brings little more is found the same way in both languages", () => { let n = 0; for (const [runs, today, out] of load("ad-knees")) { assert.deepEqual(adKnees(runs, today), out); n += Object.keys(out).length; } assert.ok(n > 10); });
+test("days off, the product list and what an ad never stands beside are the same in both languages", () => {
+  const v = load("ad-ready") as unknown as { goods: any[]; days: any[]; sites: any[]; avoid: any[] };
+  for (const [g, out] of v.goods) assert.deepEqual(adDoctor(g), out); for (const [d, t, out] of v.days) assert.deepEqual(adSeasons(d, t), out); for (const [s, out] of v.sites) assert.equal(adSite(s), out, s); for (const [c, out] of v.avoid) assert.deepEqual(adAvoid(c), out);
 });
