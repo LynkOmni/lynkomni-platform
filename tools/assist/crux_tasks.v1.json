@@ -2641,7 +2641,7 @@
    "set": "fifteenth"
   },
   {
-   "id": "paletten_15",
+   "id": "paletten_15", "lang": "de",
    "question": "Wie viele Paletten braucht die Lieferung?",
    "docs": [
     {
@@ -2751,7 +2751,7 @@
    "set": "fifteenth"
   },
   {
-   "id": "borg_terug",
+   "id": "borg_terug", "lang": "nl",
    "question": "Hoeveel krijgt de huurder van de borg terug?",
    "docs": [
     {
@@ -2808,7 +2808,7 @@
    "set": "sixteenth"
   },
   {
-   "id": "bakkerij_korting",
+   "id": "bakkerij_korting", "lang": "nl",
    "question": "Hoeveel betaalt het café voor de bestelling?",
    "docs": [
     {
@@ -2827,7 +2827,7 @@
    "set": "sixteenth"
   },
   {
-   "id": "heures_sup_16",
+   "id": "heures_sup_16", "lang": "fr",
    "question": "Combien l'employé gagne-t-il pour cette semaine ?",
    "docs": [
     {
@@ -2865,7 +2865,7 @@
    "set": "sixteenth"
   },
   {
-   "id": "miete_teilen",
+   "id": "miete_teilen", "lang": "de",
    "question": "Wie viel zahlt Petra im Monat?",
    "docs": [
     {
@@ -2884,7 +2884,7 @@
    "set": "sixteenth"
   },
   {
-   "id": "cosecha_socios",
+   "id": "cosecha_socios", "lang": "es",
    "question": "¿Cuánto recibe cada socio?",
    "docs": [
     {
@@ -2922,7 +2922,7 @@
    "set": "sixteenth"
   },
   {
-   "id": "simu_salio",
+   "id": "simu_salio", "lang": "sw",
    "question": "Amebaki na shilingi ngapi?",
    "docs": [
     {
@@ -2960,7 +2960,7 @@
    "set": "sixteenth"
   },
   {
-   "id": "festa_bolo",
+   "id": "festa_bolo", "lang": "pt",
    "question": "Quantos bolos é preciso encomendar?",
    "docs": [
     {

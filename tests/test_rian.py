@@ -11,15 +11,16 @@ PLAN = '{"asks":[{"ask":"margin","kind":"number"}]}'
 READ = '{"facts":[{"name":"sales","value":"4,850,000","passage":1},{"name":"cost","value":"3,152,500","passage":1},{"name":"margin","value":"90","passage":2},{"name":"x","value":"90","passage":1}]}'
 
 
-def again(p):
+def again(p, job):
     """The second look at the numbers a sum leaves out finds nothing new."""
-    return json.dumps({"sum": p["user"].split("tried this sum: ")[1].split("\n")[0]}) if p["kind"] == "rest" else '{"fits":true}' if p["kind"] == "back" else None
+    return json.dumps({"sum": p["user"].split("tried this sum: ")[1].split("\n")[0]}) if p["kind"] == "rest" else json.dumps({"right": R.agreed_letter(job)}) if p["kind"] == "back" else None
 
 
 class Rian(unittest.TestCase):
     def go(self, replies, place="business_computer", **k):
         it = iter(replies)
-        return R.run(R.start("What is the margin?", DOCS, place, **k), lambda p: again(p) or next(it))
+        job = R.start("What is the margin?", DOCS, place, **k)
+        return R.run(job, lambda p: again(p, job) or next(it))
 
     def test_a_text_shows_its_own_decimal_sign(self):
         self.assertEqual([R.own_decimal([t]) for t in ("90.000 RWF", "90,000 RWF", "12,5", "12.5", "31.12.2026", "90.000 and 4.5")], [",", ".", ",", ".", ".", "."])
@@ -62,7 +63,7 @@ class Rian(unittest.TestCase):
             job = R.start("What do both invoices come to?", [{"name": "Bills", "text": "Invoice 1: 200 RWF.\nInvoice 2: 50 RWF, due in 30 days."}], "business_computer")
             for r in ['{"asks":[{"ask":"total","kind":"number"}]}', '{"facts":[{"name":"one","value":"200","passage":1},{"name":"two","value":"50","passage":1}]}'] + [json.dumps({"sum": "F1 + F2", "unit": u}) for u in units]:
                 R.take(job, r)
-            R.run(job, again)
+            R.run(job, lambda p: again(p, job))
             row = R.answer(job)["asks"][0]
             self.assertEqual(row["value"], "250")                            # a doubtful unit never takes the figure away
             return row["unit"]
@@ -87,7 +88,7 @@ class Rian(unittest.TestCase):
         for text, value in (("F1 + F1 * F2", None), ("F1 * (100 + F2) / 100", "212.40"), ("F2", "18")):
             job = R.start("What do the lamps cost with tax?", docs, "business_computer")
             it = iter([PLAN, read] + [json.dumps({"sum": text})] * 3)
-            R.run(job, lambda p: again(p) or next(it, ""))
+            R.run(job, lambda p: again(p, job) or next(it, ""))
             self.assertEqual(R.answer(job)["asks"][0].get("value"), value, text)
 
     def test_what_the_thirteenth_test_taught(self):
@@ -144,7 +145,7 @@ class Rian(unittest.TestCase):
     def test_an_answer_that_divides_is_put_back_into_the_text(self):
         from tools import rian_vectors as V
         got = [V.job(*x) for x in V.FOUR[3:6]]
-        self.assertIn("Someone says the answer is 7.", got[0]["steps"][-1]["prompt"]["user"]); self.assertTrue(got[0]["steps"][-1]["prompt"]["careful"])
+        self.assertIn("A: 7\nB: 108\n", got[0]["steps"][-1]["prompt"]["user"]); self.assertTrue(got[0]["steps"][-1]["prompt"]["careful"])
         self.assertEqual(["unsure", "unsure", "answered"], [g["answer"]["asks"][0]["outcome"] for g in got])
         self.assertFalse(any(s["prompt"]["kind"] == "back" for s in V.job(*V.FOUR[2])["steps"]))        # no division, no extra question
 

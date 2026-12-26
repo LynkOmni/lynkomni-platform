@@ -113,6 +113,67 @@ zu|uhhafu,ingxenye,isigamu|okukodwa kokuthathu|ikota,okukodwa kwesine
 """
 
 
+# "how many" and "how much": a question that says so asks for a number, whatever the plan calls it
+AMOUNTS = """
+en|how many,how much
+am|ስንት,ምን ያህል
+ar|كم,بكم
+be|колькі
+bg|колко
+bn|কত,কতগুলো,কয়টি,কতটি,কতজন
+bs|koliko
+ckb|چەند
+de|wie viel,wie viele,wieviel,wieviele
+el|πόσο,πόσα,πόσοι,πόσες,πόσων,πόσους
+es|cuánto,cuánta,cuántos,cuántas
+fa|چقدر,چند
+fil|magkano,ilan,ilang
+fr|combien
+ha|nawa
+he|כמה
+hi|कितना,कितनी,कितने
+hr|koliko
+hu|mennyi,mennyit,mennyibe,hány
+id|berapa
+it|quanto,quanta,quanti,quante
+ja|いくら,何個,何人,何本,何枚,何台,何日,何時間,何円
+ko|얼마,몇
+ms|berapa
+nb|hvor mange,hvor mye
+nl|hoeveel
+pl|ile,ilu
+ps|څومره,څو
+pt|quanto,quanta,quantos,quantas
+qu|hayk'a,mashkha,machka
+ro|cât,câtă,câți,câte
+ru|сколько
+rw|angahe,bangahe,zingahe,ingahe,kangahe,mangahe
+sd|ڪيترو,ڪيترا,ڪيتري
+sm|e fia
+sr|колико
+sv|hur många,hur mycket
+sw|ngapi,kiasi gani
+ta|எவ்வளவு,எத்தனை
+th|เท่าไร,เท่าไหร่,กี่
+tr|kaç,ne kadar
+ug|قانچە,نەچچە
+uk|скільки
+ur|کتنا,کتنی,کتنے
+vi|bao nhiêu,mấy
+yi|וויפֿל,וויפל
+yo|mélòó,èló
+zh-Hans|多少,几个,几天,几箱
+zh-Hant|多少,幾個,幾天,幾箱
+zu|malini,zingaki,bangaki,kangaki
+"""
+
+
+def amounts():
+    rows = [r.split("|") for r in AMOUNTS.strip().split("\n")]
+    assert all(len(r) == 2 for r in rows) and {r[0] for r in rows} == {r.split("|")[0] for r in PARTS.strip().split("\n")}, "every language once"
+    return sorted({w for r in rows for w in r[1].split(",")}, key=lambda w: (-len(w), w))
+
+
 def parts():
     rows = [r.split("|") for r in PARTS.strip().split("\n")]
     assert all(len(r) == 4 for r in rows) and len({r[0] for r in rows}) == len(rows), [r[0] for r in rows if len(r) != 4]
@@ -133,6 +194,8 @@ if __name__ == "__main__":
     s = re.sub(r'  "number_words": .*\n', lambda _: line, s) if '"number_words"' in s else s.replace('  "hour_words": ', line + '  "hour_words": ', 1)
     line2 = '  "part_words": ' + json.dumps(parts(), ensure_ascii=False) + ",\n"
     s = re.sub(r'  "part_words": .*\n', lambda _: line2, s) if '"part_words"' in s else s.replace('  "number_words": ', line2 + '  "number_words": ', 1)
+    line3 = '  "amount_words": ' + json.dumps(amounts(), ensure_ascii=False) + ",\n"
+    s = re.sub(r'  "amount_words": .*\n', lambda _: line3, s) if '"amount_words"' in s else s.replace('  "part_words": ', line3 + '  "part_words": ', 1)
     with open(path, "w", encoding="utf-8") as f:
         f.write(s)
     print(sum(map(len, table())), "words")

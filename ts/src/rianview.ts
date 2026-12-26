@@ -26,7 +26,7 @@ import { RkTask, rkCan } from "./riantaskview.js";
 import type { RkHost } from "./riantaskview.js";
 import { rzIndex, rzWords } from "./rianfind.js";
 import type { RzEntry, RzIndex } from "./rianfind.js";
-import { riAnswer, riAskModel, riNewPack, riNumbersIn, riPlain, riPreview, riStart, riStop, riTake } from "./rian.js";
+import { riAnswer, riAskModel, riHomeDecimal, riNewPack, riNumbersIn, riPlain, riPreview, riStart, riStop, riTake } from "./rian.js";
 import type { RiJob, RiPack, RiPrompt } from "./rian.js";
 import type { RfResult } from "./riandocs.js";
 import { esc } from "./shell.js";
@@ -119,7 +119,7 @@ export class RianView {
   private onServer(): boolean { return this.h.cruxPlace() === "lynkomni_server"; }
   private cruxLeft(): number { return Math.max(0, RIAN_CHOICE.plans[this.h.plan].crux_month - this.h.meter.crux_month) + this.h.meter.pack; }
   private async work(): Promise<void> {
-    const h = this.h, x = this.crux, ask = h.models.crux, job = riStart(x.q, this.docs(), h.cruxPlace(), { pack: this.cruxPack }); if (!job.ok || !ask) { x.why = job.ok ? "busy" : job.why; h.change(); return; }
+    const h = this.h, x = this.crux, ask = h.models.crux, job = riStart(x.q, this.docs(), h.cruxPlace(), { pack: this.cruxPack, home: riHomeDecimal(h.lang, h.country) }); if (!job.ok || !ask) { x.why = job.ok ? "busy" : job.why; h.change(); return; }
     x.job = job; x.step = "work"; h.change();
     try { for (let p = riAskModel(job); p && x.job === job; p = riAskModel(job)) { riTake(job, await ask(p)); h.change(); } } catch { riStop(job); x.why = "machine"; }
     if (x.job !== job) return; x.step = "done";

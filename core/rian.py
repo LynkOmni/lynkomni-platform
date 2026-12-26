@@ -121,6 +121,12 @@ def own_decimal(texts, default="."):
     return default if bool(comma) == bool(stop) else "," if comma else "."
 
 
+def home_decimal(lang, country=""):
+    """The decimal sign people write in this language and country: what counts when a text shows none itself."""
+    h = D["home_decimal"]
+    return "," if lang in h["comma"] and country not in h["stop_in"].get(lang, ()) else "."
+
+
 def number(text, decimal="."):
     """A written number as an exact fraction, or None when it is not one clear number. decimal: the document's own decimal sign."""
     t = digits(text).strip()
@@ -232,8 +238,8 @@ def shown(value, places=None):
 
 
 # ---- the job ----
-def start(question, docs, place, member="crux", decimal=None, testing=False, pack=None, kept=None):
-    """decimal: the documents' decimal sign, or None to see it from the text itself. A new job as plain data (kept: what keep() gave for the same documents, so they are not read again), or {"ok": False, "why"}."""
+def start(question, docs, place, member="crux", decimal=None, testing=False, pack=None, kept=None, home="."):
+    """decimal: the documents' decimal sign, or None to see it from the text itself; home (home_decimal) counts when the text shows none. A new job as plain data (kept: what keep() gave for the same documents, so they are not read again), or {"ok": False, "why"}."""
     ok, why = may_run(member, place, testing, pack)
     if not ok:
         return {"ok": False, "why": why}
@@ -244,7 +250,7 @@ def start(question, docs, place, member="crux", decimal=None, testing=False, pac
         return {"ok": False, "why": "documents_needed"}
     if len(ps) > D["passages_max"]:
         return {"ok": False, "why": "too_long"}
-    decimal = decimal or own_decimal([question] + [p["text"] for p in ps])
+    decimal = decimal or own_decimal([question] + [p["text"] for p in ps], home)
     if place == "lynkomni_server" and member == "crux":
         pack["running"] += 1
     left_out = [p["n"] for p in ps if orders_in(p["text"])]
@@ -336,6 +342,7 @@ def _plain_marks(t):
     return t.translate({0x2018: "'", 0x2019: "'", 0x201C: '"', 0x201D: '"'})
 
 
+_AMOUNT = re.compile("|".join(_start(_plain_marks(w)) + ("" if _UNSPACED.search(w) else r"(?!\w)") for w in D["amount_words"]))   # "how many": a number is asked for
 _PARTS = {int(n): re.compile("|".join(_start(_plain_marks(w.lower())) + ("" if _UNSPACED.search(w) else r"(?!\w)") for w in ws)) for n, ws in D["part_words"].items()}
 
 
@@ -357,8 +364,8 @@ def ask_model(job):
         return dict(_say("rest", len(a["rest"]), job, ask=a["ask"], passages=_show(_near(job, a)), facts="\n".join(f"F{i + 1} = {f['value']} ({f['name']})" for i, f in enumerate(job["facts"])), sum=t["sum"], rest="; ".join(f"{v} ({line})" for v, line in _rest(job, a))), careful=not a["rest"])
     if "back" in a:
         best = _best_tries(a)
-        value = " ".join(x for x in (shown(Fraction(best[0]["key"]))[0], _agreed_unit(best)) if x)
-        return dict(_say("back", 0, job, ask=a["ask"], passages=_show(_near(job, a)), value=value), careful=True)
+        ways = "\n".join(f"{'ABCD'[i]}: " + " ".join(x for x in (shown(Fraction(k))[0], _agreed_unit(best)) if x) for i, k in enumerate(_turned(job, a)))
+        return dict(_say("back", 0, job, ask=a["ask"], passages=_show(_near(job, a)), ways=ways), careful=True)
     if "choose" in a:
         one, two_ = _two_sums(a) if not a["choose"] else _two_sums(a)[::-1]  # the second model sees them the other way round
         apart = sorted(_used(job, [one]) ^ _used(job, [two_]), key=lambda v: (Fraction(v), v))
@@ -390,7 +397,7 @@ def take(job, reply, ms=0):
     if want["kind"] == "plan":
         asks = [x for x in r.get("asks", []) if isinstance(x, dict) and isinstance(x.get("ask"), str) and x["ask"].strip()] if isinstance(r.get("asks"), list) else []
         asks = asks[:D["asks_max"]] or [{"ask": job["question"], "kind": "words"}]
-        job["asks"] = [{"ask": x["ask"].strip(), "kind": "number" if x.get("kind") == "number" else "words", "tries": [], "outcome": None} for x in asks]
+        job["asks"] = [{"ask": x["ask"].strip(), "kind": "number" if x.get("kind") == "number" or _AMOUNT.search(_plain_marks(x["ask"].lower())) else "words", "tries": [], "outcome": None} for x in asks]
         if job["kept"] or not any(a["kind"] == "number" for a in job["asks"]) or not _open(job):
             job["state"] = "working"
     elif want["kind"] == "read":
@@ -417,7 +424,8 @@ def take(job, reply, ms=0):
         elif want["kind"] == "choose":
             _choose(job, a, _one_sum(job, r))
         elif want["kind"] == "back":
-            a["back"].append(r.get("fits") is True)
+            said = str(r.get("right", "")).strip().upper()
+            a["back"].append(len(said) == 1 and said in "ABCD" and _turned(job, a)["ABCD".index(said):][:1] == [_best(a)])
             a.update(outcome="answered" if a["back"][0] else "unsure", why=None if a["back"][0] else "tries_differ")
         elif want["kind"] == "rest":
             key = _rounded_like(_best_tries(a), _one_sum(job, r))
@@ -523,6 +531,31 @@ def months_between(text):
     return out
 
 
+_CLOCK = r"([0-9]{1,2})(?:([:h])([0-9]{2}))?\s?(am|pm|a\.m\.|p\.m\.|uhr|h)?(?![\w%])"
+_SPAN = re.compile(r"(?<![0-9:.,\w])" + _CLOCK + r"([^0-9.;!?,\n]{1,12}?)(?<![\w])" + _CLOCK)
+
+
+def clock_spans(text):
+    """[(as it stands there, first, second, hours)] for two clock times named one after the other ("7 pm to 6 am", "19:00-06:00", "de 19 h à 6 h", "von 19 bis 6 Uhr"):
+    how many hours lie between them, over midnight when the second is earlier. Only times that show they are times; one bare number beside a price is none."""
+    out, t = [], digits(text)
+    low = "".join(c.lower() if len(c.lower()) == 1 else c for c in t)
+    def minute(h, sign, m, mark):
+        h, m, half = int(h), int(m or 0), (mark or "").replace(".", "")
+        if h > 24 or m > 59 or h == 24 and m or half in ("am", "pm") and not 1 <= h <= 12:
+            return None
+        return ((h % 12 + 12 * (half == "pm")) if half in ("am", "pm") else h) * 60 + m
+    for g in _SPAN.finditer(low):
+        a, b, mark = g.groups()[:4], g.groups()[5:9], (g.group(4), g.group(9))
+        if not ((a[1] or a[3]) and (b[1] or b[3]) or mark[1] == "uhr"):
+            continue
+        one, two = minute(*a), minute(*b)
+        if one is None or two is None or (one - two) % 1440 == 0:
+            continue
+        out.append((text[g.start():g.end()], text[g.start():g.start(5)].strip(), text[g.end(5):g.end()].strip(), Fraction((two - one) % 1440, 60)))
+    return out
+
+
 def _months_note(job, a):
     seen = {}
     for t in [job["question"]] + [p["text"] for p in _near(job, a)]:
@@ -538,6 +571,9 @@ def _months_note(job, a):
             n = m.index(k)
             v = {"from": x, "change": name, "before": str(n), "after": str(len(m) - n), "first": ", ".join(D["months"][q] for q in m[:n]), "then": ", ".join(D["months"][q] for q in m[n:])}
             out += re.sub(r"\{\{(\w+)\}\}", lambda g: v[g.group(1)], RIAN["prompts"]["months_split"])  # noqa: B023
+    for x, y, n in list(dict.fromkeys((x, y, _plain(h)) for t in [job["question"]] + [p["text"] for p in _near(job, a)] for _, x, y, h in clock_spans(t) if h.denominator in (1, 2, 4)))[:2]:
+        v = {"from": x, "to": y, "n": n}
+        out += re.sub(r"\{\{(\w+)\}\}", lambda g: v[g.group(1)], RIAN["prompts"]["hours"])  # noqa: B023
     for word, n, _ in _parts(job, a)[:2]:
         out += RIAN["prompts"]["parts"].replace("{{word}}", word).replace("{{how}}", "/ 2" if n == 2 else f"/ {n}, times how many of these parts are meant")
     return out
@@ -601,7 +637,7 @@ def _plain(v):
 def _standing(job):
     """The numbers a sum may write out: those of the question and of the passages shown with it, and how many months lie between two names."""
     a = next(a for a in job["asks"] if a["outcome"] is None)
-    return [Fraction(n) for n in D["counts"]] + [v for t in [job["question"]] + [p["text"] for p in _near(job, a)] for v in numbers_in(t, job["decimal"]) + _percents(t, job["decimal"])]
+    return [Fraction(n) for n in D["counts"]] + [v for t in [job["question"]] + [p["text"] for p in _near(job, a)] for v in numbers_in(t, job["decimal"]) + _percents(t, job["decimal"]) + [s[3] for s in clock_spans(t)]]
 
 
 def _unit(job, r):
@@ -802,11 +838,31 @@ def _one_sum(job, r):
     return keys.pop() if len(keys) == 1 else "bad"
 
 
+def _turned(job, a):
+    """The agreed result and what it would be with one of its divisions a multiplication instead, the smallest first, so that its place tells nothing; at most four.
+    Only the result itself when nothing divides (by 100 and by 60 count as no division: per cent and minutes)."""
+    own = _best(a)
+    for t in _best_tries(a):
+        s = re.sub(r"\s", "", t["sum"])
+        others = {_try_sum(job, {"sum": s[:m.start()] + "*" + s[m.end():]})["key"] for m in re.finditer(r"/(?!(?:100|60)(?![0-9.]))", s)} - {own, "bad", "missing"}
+        if others:
+            others = sorted(others, key=lambda k: (abs(Fraction(k) - Fraction(own)), Fraction(k)))[:3]
+            return sorted([own, *others], key=Fraction)
+    return [own]
+
+
+def agreed_letter(job):
+    """The letter behind which the agreed result stands in the second look at a division (tests and replays)."""
+    a = next(a for a in job["asks"] if a["outcome"] is None)
+    return "ABCD"[_turned(job, a).index(_best(a))]
+
+
 def _put_back(job, a):
-    """Every model may turn a relation round in the same way ("four stones cover one square metre" divided by four). An answer whose sum divides is
-    therefore put back into the text once by the second model; when it does not come back to what stands there, nobody shows it."""
-    if a["kind"] == "number" and a["outcome"] == "answered" and "back" not in a and _best(a) != "missing" and any(re.search(r"/(?!(?:100|60)(?![0-9.]))", re.sub(r"\s", "", t["sum"])) for t in _best_tries(a)):
-        a.update(outcome=None, why=None, back=[])
+    """Every model may turn a relation round in the same way ("four stones cover one square metre" divided by four). When the sum of an agreed answer divides,
+    the second model is therefore shown both ways round and says which one the text gives; when it does not choose the agreed one, nobody shows it."""
+    if a["kind"] == "number" and a["outcome"] == "answered" and "back" not in a and _best(a) != "missing":
+        a["outcome"] = None                                                  # open again while both ways are worked out
+        a.update({"back": [], "why": None} if len(_turned(job, a)) > 1 else {"outcome": "answered"})
 
 
 def _look_again(job, a):
@@ -940,8 +996,9 @@ def _rest(job, a):
     for p in _near(job, a):
         held = used & set(map(_plain, numbers_in(p["text"], job["decimal"])))
         for line in p["text"].split("\n"):
+            clock = {_plain(v) for s, _, _, h in clock_spans(line) if _plain(h) in used for v in numbers_in(s, job["decimal"])}   # 7 pm to 6 am, used as 11 hours
             for v in map(_plain, numbers_in(line, job["decimal"])):
-                if v not in used and v not in seen and not _told_twice(v, held) and not _other_price(job, a, {"value": v, "passage": p["n"]}):
+                if v not in used and v not in clock and v not in seen and not _told_twice(v, held) and not _other_price(job, a, {"value": v, "passage": p["n"]}):
                     seen.add(v)
                     out.append((v, line.strip()[:120]))
     out += [(word, line) for word, n, line in _parts(job, a) if not all(_takes_part(job, t["sum"], n) for t in tries)]
