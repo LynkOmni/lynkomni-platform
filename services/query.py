@@ -217,6 +217,7 @@ class QueryCloud:
         s.logs = QueryLogs(s)
         from services.query_site import QuerySite
         s.site = QuerySite(s)
+        s.let_go = lambda ref: None                     # the secret store forgets a key nobody needs any more: set by the platform
         s.paid = None                                   # LynkAds: (owner, website) -> [{word, spend}], whole minor units of the last 28 days
         from services.query_near import QueryNear
         s.near = QueryNear(s)                           # its places: query_near.MapDoor(platform.map_cloud)
@@ -286,7 +287,12 @@ class QueryCloud:
 
     def end_google(s, owner, site, role):
         if role != "owner": raise PermissionError("only the owner ends it")
-        s.db.execute("update qy_site set google_ref=null where owner=? and site=?", (owner, site)); s.keep.end_google(owner, site); s.desk.end_google(owner, site)
+        s._end_google(owner, site); s.db.commit()
+
+    def _end_google(s, owner, site):
+        """What came through the connection goes with it, and the secret store forgets the key."""
+        ref = s._site(owner, site)["google_ref"]; s.db.execute("update qy_site set google_ref=null where owner=? and site=?", (owner, site)); s.keep.end_google(owner, site); s.desk.end_google(owner, site)
+        if ref: s.let_go(ref)
 
     def _site(s, owner, site):
         r = s.db.execute("select front, client, proven, google_ref, ill from qy_site where owner=? and site=?", (owner, site)).fetchone()
@@ -532,6 +538,7 @@ class QueryCloud:
     def forget(s, owner):
         """Everything of a business that leaves, in every table that has an owner."""
         s.db.execute("delete from qy_minute where site_key in (select site_key from qy_key where owner=?)", (owner,))
+        for r, in s.db.execute("select google_ref from qy_site where owner=? and google_ref is not null union select secret_ref from qy_ai where owner=?", (owner, owner)).fetchall(): s.let_go(r)
         for t in s.leave.tables(): s.db.execute(f"delete from {t} where owner=?", (owner,))
         s.begin.unwanted(); s.db.commit()
 

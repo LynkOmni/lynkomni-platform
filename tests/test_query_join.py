@@ -104,8 +104,15 @@ class On(Joined):
         from services.query_see import LISTS
         self.p.flow.tick("weekly", [self.m, "other", "third"], now=T); self.assertEqual({u: asked[u] for u in LISTS.values()}, dict(Counter(LISTS.values())), "one website publishes one list for two robots")
 
+    def test_the_owner_ends_every_connection_also_offline_and_the_key_is_forgotten(self):
+        self.begin(); q = self.j.q; gone = []; q.let_go = gone.append; q.db.execute("update qy_site set proven=1"); q.connect_google(self.m, S, "owner", True, "secret://google"); q.db.execute("insert into qy_ai values(?,'a','A','secret://ai','ama',?,10,'on')", (self.m, T)); key = q.logs.make_key(self.m, "owner", "ama", S, T)
+        self.assertEqual((self.page("ama")["screen"]["kept"]["sites"][0]["logs"], self.page("ama")["screen"]["kept"]["sites"][0]["google"]), (True, True))
+        cut = lambda who="ama", **d: (lambda c: c["why"] or c["state"])(self.page(who, "cut", d)["changes"][0]); self.assertEqual(cut("joel", what="google"), "not_allowed")
+        self.assertEqual([cut(what="google"), cut(what="ai", assistant="a"), cut(what="log"), cut(what="log"), cut(what="ai", assistant="a"), cut(what="google"), cut(what="x")], ["accepted"] * 3 + ["already_done"] * 3 + ["not_complete"])
+        self.assertEqual(gone, ["secret://google", "secret://ai"]); self.assertIsNone(q.logs.receive(key, b"x", now=T)); x = self.page("ama")["screen"]; self.assertEqual((x["kept"]["sites"][0]["logs"], x["kept"]["sites"][0]["google"], x["world"]["ai"]["accounts"]), (False, False, []))
+
     def test_the_api_answers_and_a_business_that_leaves_leaves_nothing(self):
-        self.assertEqual(self.j.permissions, sorted(QA.MINE["row"]["scopes"])); self.begin(); self.page("ama", ask="check"); self.j.gone(self.m); db = self.j.q.db
+        self.assertEqual(self.j.permissions, sorted(QA.MINE["row"]["scopes"])); self.begin(); self.page("ama", ask="check"); gone = []; self.j.q.let_go = gone.append; self.j.q.db.execute("update qy_site set google_ref='secret://google'"); self.j.gone(self.m); self.assertEqual(gone, ["secret://google"]); db = self.j.q.db
         for t, in db.execute("select name from sqlite_master where type='table' and name like 'qy_%'").fetchall():
             if "owner" in {r[1] for r in db.execute(f"pragma table_info({t})")}: self.assertEqual(db.execute(f"select count(*) from {t} where owner=?", (self.m,)).fetchone()[0], 0, t)
 

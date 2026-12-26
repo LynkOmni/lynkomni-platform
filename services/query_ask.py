@@ -65,7 +65,12 @@ class QueryAsk:
 
     def end(s, owner, role, assistant):
         if role != "owner": raise PermissionError("only the owner ends it")
-        s.db.execute("delete from qy_ai where owner=? and assistant=?", (owner, assistant)); s.db.commit()
+        s._end(owner, assistant); s.db.commit()
+
+    def _end(s, owner, assistant):
+        r = s.db.execute("select secret_ref from qy_ai where owner=? and assistant=?", (owner, assistant)).fetchone()
+        if r: s.db.execute("delete from qy_ai where owner=? and assistant=?", (owner, assistant)); s.q.let_go(r[0])
+        return r is not None
 
     def accounts(s, owner, now=None):
         month = _today(Q._now(now))[:7]

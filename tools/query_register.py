@@ -14,6 +14,7 @@ TS = os.path.join(ROOT, "ts", "src", "query.generated.ts")
 EMBED = os.path.join(ROOT, "ts", "src", "queryembed.generated.ts")
 WORDS = os.path.join(ROOT, "web", "querychecks", "strings.en.json")
 MIN_CHECKS = 350
+CLOUD = {"automations", "connections", "rule", "agreed", "version", "counter", "groups", "open", "search_box", "offline", "assist", "writing", "draw", "shop", "front_door"}
 RULES = ("pays no data supplier", "obeys each website's robots file", "never slows a website", "never reads a search engine's result pages", "never pooled, not even as totals",
          "nothing under 5", "never mixed with Google data", "missing data says no data", "an estimate is always called one", "a person approves it", "it can be undone",
          "No link is bought", "nobody who said no is written to", "never sends, publishes, spends or approves", "First place is never promised")
@@ -88,7 +89,7 @@ def problems(r):
 
 
 def text(r):
-    r = {k: v for k, v in r.items() if k not in ("automations", "connections")}   # the shared registers carry these to the screens
+    r = {k: v for k, v in r.items() if k not in CLOUD}                            # what no screen reads stays in the register
     r["logs"] = {k: v for k, v in r["logs"].items() if k != "lists"}              # only the cloud reads the robots' published lists; a page never holds an outside address
     with open(os.path.join(ROOT, "contract", "countries.v1.json"), encoding="utf-8") as f:
         r["countries"] = " ".join(sorted(json.load(f)["countries"]))

@@ -17,7 +17,7 @@ REG = Q.REG
 WORDS = REG["keywords"]
 OWN = tuple(k for k, v in REG["sources"].items() if not v["pool"])      # these figures never leave their owner
 MOST_ROWS, MOST_CHANGES, MOST_VALUE = 50_000, 500, 10 ** 12
-KINDS = {"client_send": "clients", "client_out": "clients", "guest_out": "clients", "decided": "approve", "site": "draft", "follow": "research", "unfollow": "research", "figures": "research", "goal": "research", "goal_out": "research", "client": "clients", "fact": "draft", "fact_out": "draft", "answer": "research", "corrected": "draft", "law": "approve", "links": "research", "links_out": "research", "question": "research", "question_out": "research", "name": "research", "name_out": "research", "rival": "research", "near": "research", "rival_out": "research", "watch": "research", "club": "approve", "hand": "research", "rival_words": "research", "history": "research", "history_out": "research", "no_letter": "draft", "tag": "research", "limit": "research", "mark": "research", "mark_out": "research", "tone": "research", "tone_out": "research", "announce": "approve", "sheet": "research", "sheet_out": "research", "ad_result": "research", "moved": "draft", "listing": "research", "listing_out": "research", "fix": "draft", "fix_move": "approve", "fix_ask": "draft", "prove": "connect", "counter": "connect", "harm": "approve", "meaning": "research", "site_out": "connect"}
+KINDS = {"cut": "connect", "client_send": "clients", "client_out": "clients", "guest_out": "clients", "decided": "approve", "site": "draft", "follow": "research", "unfollow": "research", "figures": "research", "goal": "research", "goal_out": "research", "client": "clients", "fact": "draft", "fact_out": "draft", "answer": "research", "corrected": "draft", "law": "approve", "links": "research", "links_out": "research", "question": "research", "question_out": "research", "name": "research", "name_out": "research", "rival": "research", "near": "research", "rival_out": "research", "watch": "research", "club": "approve", "hand": "research", "rival_words": "research", "history": "research", "history_out": "research", "no_letter": "draft", "tag": "research", "limit": "research", "mark": "research", "mark_out": "research", "tone": "research", "tone_out": "research", "announce": "approve", "sheet": "research", "sheet_out": "research", "ad_result": "research", "moved": "draft", "listing": "research", "listing_out": "research", "fix": "draft", "fix_move": "approve", "fix_ask": "draft", "prove": "connect", "counter": "connect", "harm": "approve", "meaning": "research", "site_out": "connect"}
 
 # One thing that two people may change while one of them is offline: the later change stays, whatever arrives last. Each kind names what makes
 # it one thing; taking away and adding are changes of the same thing. Facts, goals and fixes keep their own day or state.
@@ -279,7 +279,7 @@ class QueryKeep:
 
     def end_google(s, owner, site):
         """What came through the connection goes with it."""
-        n = s.db.execute("delete from qy_place where owner=? and site=?", (owner, site)).rowcount; s.db.execute("delete from qy_seat where owner=? and site=?", (owner, site)); s.anew(owner, site); s.db.commit()
+        n = s.db.execute("delete from qy_place where owner=? and site=?", (owner, site)).rowcount; s.db.execute("delete from qy_seat where owner=? and site=?", (owner, site)); s.anew(owner, site)
         return n
 
     # ---- reading

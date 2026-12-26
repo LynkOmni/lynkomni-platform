@@ -64,7 +64,7 @@ def screen(c, owner, who, role, site, team=(), client=None, now=None):
     going = {} if me else c.leave.waits(owner)
     for x in sites:
         key = db.execute("select site_key from qy_key where owner=? and site=?", (owner, x["id"])).fetchone()
-        x.update(goes=going.get(x["id"]), proof=c.proof(owner, x["id"]), counter=bool(key), key=key[0] if key and not me else None, mark=None if me or x["proven"] else c.mark(owner, x["id"]))
+        x.update(goes=going.get(x["id"]), proof=c.proof(owner, x["id"]), counter=bool(key), key=key[0] if key and not me else None, logs=not me and db.execute("select 1 from qy_log_key where owner=? and site=?", (owner, x["id"])).fetchone() is not None, mark=None if me or x["proven"] else c.mark(owner, x["id"]))
     month = today[:7]; used = db.execute("select pages from qy_used where owner=? and month=?", (owner, month)).fetchone(); drafted = sum(_today(a)[:7] == month for a, in db.execute("select at from qy_text where owner=? and at>=?", (owner, t - 32 * Q.DAY)))
     words = {}
     for w, x in db.execute("select site, word from qy_word where owner=? order by site, at, rowid", (owner,)):

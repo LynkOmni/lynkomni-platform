@@ -83,6 +83,18 @@ class QueryLeave:
             if _site_of(r[c.index("about")]) in (site, None): yield r
 
     # ---- removing a website
+    def _cut(s, owner, d, at, now):
+        """The owner ends a connection: an AI assistant's account, Google's figures of a website, or the key a server sends its log with."""
+        what = d["what"]
+        if what == "ai": ok, about = s.q.asks._end(owner, d["assistant"]), d["assistant"]
+        else:
+            about = site = s.q.keep._own(owner, d["site"])
+            if what == "google": ok = s.q._site(owner, site)["google_ref"] is not None; s.q._end_google(owner, site)
+            elif what == "log": ok = s.db.execute("delete from qy_log_key where owner=? and site=?", (owner, site)).rowcount
+            else: raise Refused("not_complete")
+        if not ok: raise Refused("already_done")
+        return about
+
     def _site_out(s, owner, d, at, now):
         site = s.q.keep._own(owner, d["site"])
         if type(d["on"]) is not bool: raise Refused("not_complete")
@@ -99,7 +111,8 @@ class QueryLeave:
         return l
 
     def remove(s, owner, site, now=None):
-        t = s.tables(); one = (owner, site)
+        t = s.tables(); one = (owner, site); ref = s.db.execute("select google_ref from qy_site where owner=? and site=?", one).fetchone()
+        if ref and ref[0]: s.q.let_go(ref[0])
         s.db.execute("delete from qy_minute where site_key in (select site_key from qy_key where owner=? and site=?)", one)
         for x in ("qy_part", "qy_part_found", "qy_listed"): s.db.execute(f"delete from {x} where owner=? and run in (select id from qy_run where owner=? and site=?)", (owner, *one))
         for i, a in s.db.execute("select id, about from qy_draft where owner=?", (owner,)).fetchall():

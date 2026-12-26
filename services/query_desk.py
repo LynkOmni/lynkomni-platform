@@ -242,7 +242,7 @@ class QueryDesk:
     def changed(s, owner, site, rows):
         s.db.executemany("insert or replace into qy_changed values(?,?,?,?)", [(owner, site, a, d[:10]) for a, d in rows if d and _day(d[:10])])
 
-    def end_google(s, owner, site): s.db.execute("delete from qy_shown where owner=? and site=?", (owner, site)); s.db.commit()
+    def end_google(s, owner, site): s.db.execute("delete from qy_shown where owner=? and site=?", (owner, site))
 
     def forget(s, owner):
         for t in s.TABLES: s.db.execute(f"delete from {t} where owner=?", (owner,))

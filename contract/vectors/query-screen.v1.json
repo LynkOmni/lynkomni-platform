@@ -45,6 +45,7 @@
       "proof": "proven",
       "counter": true,
       "key": "sampleKey0000001",
+      "logs": false,
       "mark": null
      },
      {
@@ -58,6 +59,7 @@
       "proof": "not_asked",
       "counter": false,
       "key": null,
+      "logs": false,
       "mark": "lynkquery-149fe4657436cddde4a0354b"
      },
      {
@@ -71,6 +73,7 @@
       "proof": "not_asked",
       "counter": false,
       "key": null,
+      "logs": false,
       "mark": "lynkquery-9ebefa403a7d9c9822fd76bc"
      }
     ],
@@ -1829,6 +1832,7 @@
       "proof": "proven",
       "counter": true,
       "key": null,
+      "logs": false,
       "mark": null
      },
      {
@@ -1842,6 +1846,7 @@
       "proof": "not_asked",
       "counter": false,
       "key": null,
+      "logs": false,
       "mark": null
      }
     ],
@@ -3102,6 +3107,7 @@
       "proof": "not_asked",
       "counter": false,
       "key": null,
+      "logs": false,
       "mark": "lynkquery-3b1c4d07e4075137cdcab1fe"
      }
     ],
