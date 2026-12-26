@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-clA5kwiljEmXcHjOZjfexfrRv5MmAcjwIqU3V8UItoY='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-aaIHSp4/rYDIIXJdg4E3279R6IVlqtOgMP+HMPrKAbc='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkPOS Payment Stand</title>
 <meta name="description" content="Interactive emulator of the payment stand on a counter: the till sends an amount or the customer types it, the code stands for exactly that payment for five minutes and once, and only the answer of the payment provider says paid.">
@@ -1409,7 +1409,7 @@ input::placeholder, textarea::placeholder { font-style: italic; }
 .pm-chosen .pm-link { min-block-size: 44px; }
 
 /* The LynkPOS payment stand: a small tablet on a foot beside the till. An original LynkOmni design; every colour is a design token. */
-.rig .fit { display: flex; gap: 32px; align-items: flex-end; flex-wrap: wrap; justify-content: center; }
+.rig .fit { display: flex; gap: 32px; align-items: center; flex-wrap: wrap; justify-content: center; }
 .pole { display: flex; flex-direction: column; align-items: center; gap: 0; max-inline-size: 100%; }
 .qsbody { inline-size: 400px; max-inline-size: 100%; box-sizing: border-box; padding: 16px 16px 26px; border-radius: 22px /* hardware shape */; background: linear-gradient(160deg, var(--device-shell-edge), var(--device-shell) 40%, var(--device-glass)); position: relative; }
 .qsbody .mark { position: absolute; inset-block-end: 7px; inset-inline-start: 50%; inline-size: 14px; margin-inline-start: -7px; color: var(--on-device-key); opacity: .6; } .mark svg { inline-size: 100%; block-size: auto; display: block; }
@@ -9243,7 +9243,17 @@ const TILL_RULES = {
             "weight",
             "taken_off",
             "age"
-        ]
+        ],
+        "eye": {
+            "side": 64,
+            "looks_least": 3,
+            "looks_most": 12,
+            "show": 3,
+            "far": 420,
+            "sure": 260,
+            "apart": 60,
+            "measure_from": 9
+        }
     },
     "table": {
         "split": [
@@ -9628,6 +9638,7 @@ const qsKey = (typed, k) => (k === "clear" ? "" : k === "back" ? typed.slice(0, 
 
 
 
+
 const S = { online: true, fail: false, type: "shop", tier: "plus", country: "", realUser: false, practice: false, dark: false, lang: "en", ticks: 0 };
 let visit = "", typed = "", typing = false, note = "";
 const lang = () => visit || S.lang, W = new Words(DATA.i18n, lang), t = W.t, OWN = new Words(DATA.i18n, () => S.lang);
@@ -9645,7 +9656,7 @@ const money = (n) => C.money(n), left = (a) => { const s = Q.left(a); return `${
 const btn = (a, word, main = false) => `<button type="button"${main ? ' class="primary"' : ""} data-act="${a}">${esc(t(word))}</button>`;
 function langHtml() { return `<label class="qslang"><span>${esc(t("language"))}</span><select data-in="qslang" data-own-from="languages">${Object.entries(DATA.i18n).map(([k, p]) => `<option value="${esc(k)}" lang="${esc(k)}"${k === lang() ? " selected" : ""}>${esc(p.native)}</option>`).join("")}</select></label>`; }
 function keysHtml() {
-    return `<div class="qs"><h2>${esc(t("qs_type"))}</h2><p class="qsum" role="status">${esc(money(Number(typed || 0)))}</p>${note ? `<p role="alert">${esc(t(note))}</p>` : ""}<div class="qkeys" data-order="fixed" data-why="numbered">${["1", "2", "3", "4", "5", "6", "7", "8", "9"].map((d) => `<button type="button" data-act="key:${d}">${d}</button>`).join("")}<button type="button" data-act="key:back" aria-label="${esc(t("key_clear"))}">${icon("ui-arrow-left")}</button><button type="button" data-act="key:0">0</button><span></span></div>${btn("show", "qs_show", true)}${btn("cancel", "cancel")}</div>`;
+    return `<div class="qs"><h2>${esc(t("qs_type"))}</h2><p class="qsum" role="status">${esc(money(Number(typed || 0)))}</p>${note ? noticeHtml(t, { level: "error", text: t(note), how: t(note === "qs_offline" ? "qs_check" : "qs_type") }) : ""}<div class="qkeys" data-order="fixed" data-why="numbered">${["1", "2", "3", "4", "5", "6", "7", "8", "9"].map((d) => `<button type="button" data-act="key:${d}">${d}</button>`).join("")}<button type="button" data-act="key:back" aria-label="${esc(t("key_clear"))}">${icon("ui-arrow-left")}</button><button type="button" data-act="key:0">0</button><span></span></div>${btn("show", "qs_show", true)}${btn("cancel", "cancel")}</div>`;
 }
 function screen() {
     const a = Q.current();
@@ -9660,7 +9671,7 @@ function screen() {
         return `<div class="qs" role="status"><span class="bigmark">${icon("ui-user")}</span>${sum}<h2>${esc(t("qs_check"))}</h2></div>`;
     if (a.state === "paying")
         return `<div class="qs" role="status"><span class="bigmark">${icon("ui-sync")}</span>${sum}<h2>${esc(t("qs_paying"))}</h2><p class="sub">${esc(t("waiting_partner"))}</p></div>`;
-    return `${langHtml()}<div class="qs">${sum}${a.state === "failed" ? `<p role="alert"><strong>${esc(t("qs_failed"))}</strong></p>` : ""}<div class="qsqr">${qrSvg("https://" + PAY_AT + "#" + a.code, t("pay_by_qr"), esc)}</div><p>${esc(t("qs_scan"))}</p><p class="sub" id="qsleft">${esc(t("qs_left", { t: left(a) }))}</p>${a.from === "customer" ? btn("cancel", "cancel") : ""}</div>`;
+    return `${langHtml()}<div class="qs">${sum}${a.state === "failed" ? noticeHtml(t, { level: "warning", text: t("qs_failed") }) : ""}<div class="qsqr">${qrSvg("https://" + PAY_AT + "#" + a.code, t("pay_by_qr"), esc)}</div>${a.state === "failed" ? "" : `<p>${esc(t("qs_scan"))}</p>`}<p class="sub" id="qsleft">${esc(t("qs_left", { t: left(a) }))}</p>${a.from === "customer" ? btn("cancel", "cancel") : ""}</div>`;
 }
 function till() {
     const a = Q.current(), open = a && ["ready", "failed"].includes(a.state), o = OWN.t;
