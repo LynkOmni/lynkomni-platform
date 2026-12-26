@@ -83,5 +83,3 @@ export class PlanNeed {
     if (k === "fam_0" || k === "fam_1") { this.pick[k === "fam_0" ? 0 : 1] = v; return true; } return false;
   }
 }
-/** Only what everybody may see of a layout that goes to somebody's family: no guest, no need, no wish. */
-export function ndShared(book: string): string { const b = JSON.parse(book) as PpBook; return JSON.stringify({ ...b, guests: [], at_table: {}, answers: {}, most: 0 }); }

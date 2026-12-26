@@ -1,5 +1,6 @@
 /** The door to LynkBooking's further services on the customer page: a later part (ts/src/later.ts). Each new service adds its part here. */
 import { CarePart } from "./bookcare.js";
+import { FamilyPart } from "./bookfamily.js";
 import { MixPart } from "./bookmixed.js";
 import { MoreHub } from "./bookmore.js";
 import type { MpHost } from "./bookmore.js";
@@ -7,4 +8,4 @@ import { OutPart } from "./bookout.js";
 import { RoomPart } from "./bookroom.js";
 import { ShowPart } from "./bookshow.js";
 
-export const mpOpen = (h: MpHost): MoreHub => new MoreHub([new ShowPart(h), new OutPart(h), new CarePart(h), new RoomPart(h), ...(h.find ? [new MixPart(h)] : [])], h);
+export const mpOpen = (h: MpHost): MoreHub => new MoreHub([new ShowPart(h), new OutPart(h), new CarePart(h), new RoomPart(h), new FamilyPart(h), ...(h.find ? [new MixPart(h)] : [])], h);
