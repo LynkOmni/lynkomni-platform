@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "f26247641fca147e6b9eca0b02a588d50458277aded37fd83bfbc8cf438e7da1",
+ "source_sha256": "19d28aaca7e8804f255a0fff8f8418ec699e9f545e795338dcfef7d53b3b4a1b",
  "texts": {
   "seo_desc_www-about": "LynkOmni pomaga prowadzić firmę, finanse i życie, wszystko w jednej aplikacji, online lub offline. Tworzone przez CruxOmni Group.",
   "seo_desc_www-about-facts": "Każda liczba na tej stronie pochodzi z naszych własnych zapisów. Możesz cytować tę stronę.",
@@ -334,6 +334,7 @@
   "ws_ck_kind_optional_about": "Wszystko, co nie jest potrzebne ani nie jest Twoim wyborem, pozostaje wyłączone, dopóki się nie zgodzisz.",
   "ws_ck_kind_your_choice": "Twoje własne wybory",
   "ws_ck_kind_your_choice_about": "Pamiętają Twoje wybory, aby nie trzeba ich powtarzać na tym urządzeniu. Wyczyść moje ustawienia je usuwa.",
+  "ws_ck_layouts_waiting": "Twoje układy, przechowywane na tym urządzeniu, dopóki chmura ich nie otrzyma",
   "ws_ck_lead": "LynkOmni nikogo nie śledzi, więc nie ma komunikatu o plikach cookie. Oto wszystko, co LynkOmni przechowuje na Twoim urządzeniu, i dlaczego.",
   "ws_ck_map": "Twoje kolory mapy, odległości i wybór głosu",
   "ws_ck_map_areas": "Obszary mapy zapisane na czas bez internetu",

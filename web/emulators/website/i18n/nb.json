@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "f26247641fca147e6b9eca0b02a588d50458277aded37fd83bfbc8cf438e7da1",
+ "source_sha256": "19d28aaca7e8804f255a0fff8f8418ec699e9f545e795338dcfef7d53b3b4a1b",
  "texts": {
   "seo_desc_www-about": "LynkOmni hjelper deg å drive bedriften din, styre pengene dine og livet ditt, alt i én app, på nett eller uten nett. Fra CruxOmni Group.",
   "seo_desc_www-about-facts": "Hvert tall på denne siden kommer fra våre egne registre. Du kan gjerne sitere siden.",
@@ -334,6 +334,7 @@
   "ws_ck_kind_optional_about": "Alt som ikke trengs og ikke er ditt eget valg, er av til du sier ja.",
   "ws_ck_kind_your_choice": "Dine egne valg",
   "ws_ck_kind_your_choice_about": "De husker valg du har gjort, så du slipper å gjøre dem igjen på denne enheten. Fjern innstillingene mine sletter dem.",
+  "ws_ck_layouts_waiting": "Oppsett du har laget, lagret på denne enheten til skyen har dem",
   "ws_ck_lead": "LynkOmni sporer ingen, så det finnes ingen banner for informasjonskapsler. Her er alt LynkOmni lagrer på enheten din, og hvorfor.",
   "ws_ck_map": "Kartfargene, avstandene og stemmevalget ditt",
   "ws_ck_map_areas": "Kartområdene du lagret for når det ikke er internett",

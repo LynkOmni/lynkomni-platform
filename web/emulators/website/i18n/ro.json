@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "f26247641fca147e6b9eca0b02a588d50458277aded37fd83bfbc8cf438e7da1",
+ "source_sha256": "19d28aaca7e8804f255a0fff8f8418ec699e9f545e795338dcfef7d53b3b4a1b",
  "texts": {
   "seo_desc_www-about": "LynkOmni te ajută să îți conduci afacerea, banii și viața, totul dintr-o singură aplicație, online sau offline. Creat de CruxOmni Group.",
   "seo_desc_www-about-facts": "Fiecare cifră de pe această pagină provine din propriile noastre registre. Puteți cita această pagină.",
@@ -334,6 +334,7 @@
   "ws_ck_kind_optional_about": "Tot ce nu e necesar și nu e alegerea ta rămâne oprit până spui da.",
   "ws_ck_kind_your_choice": "Alegerile tale",
   "ws_ck_kind_your_choice_about": "Acestea țin minte alegerile pe care le-ai făcut, ca să nu le faci din nou pe acest dispozitiv. Șterge setările mele le elimină.",
+  "ws_ck_layouts_waiting": "Așezările făcute de tine, păstrate pe acest dispozitiv până le are cloudul",
   "ws_ck_lead": "LynkOmni nu urmărește pe nimeni, așa că nu există banner de cookie-uri. Iată tot ce păstrează LynkOmni pe dispozitivul tău și de ce.",
   "ws_ck_map": "Culorile hărții, distanțele și alegerea vocii dvs.",
   "ws_ck_map_areas": "Zonele de hartă salvate pentru când nu este internet",

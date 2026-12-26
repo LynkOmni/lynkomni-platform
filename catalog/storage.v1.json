@@ -318,6 +318,21 @@
    "status": "in_use"
   },
   {
+   "id": "layouts_waiting",
+   "place": "local_storage",
+   "key": "lynkomni.layouts.v1.*",
+   "kind": "essential",
+   "owner": "ts/src/layoutcloud.ts",
+   "keep": "until_accepted",
+   "max_bytes": 2097152,
+   "cleared": "accepted_by_cloud",
+   "synced": false,
+   "hosts": [
+    "app.lynkomni.com"
+   ],
+   "status": "in_use"
+  },
+  {
    "id": "menu_pins",
    "place": "local_storage",
    "key": "lynkomni.menu.pins.v1",

@@ -1,0 +1,1585 @@
+{
+ "$comment": "Made by tools/layout_door_vectors.py from services/layout_door.py; ts/test/layoutcloud.test.ts plays the page's side.",
+ "say": [
+  {
+   "a": {},
+   "now": 1769817600,
+   "op": "list",
+   "r": {
+    "cents": [
+     400,
+     4000
+    ],
+    "layouts": [],
+    "ok": true,
+    "org": {
+     "tier": "free",
+     "waits": false
+    }
+   },
+   "who": "own"
+  },
+  {
+   "a": {
+    "at": 1769817600,
+    "book": {
+     "answers": {
+      "n": 9
+     },
+     "at_table": {},
+     "guests": [],
+     "kind": "concert",
+     "most": 0,
+     "name": "Hall",
+     "ok": true,
+     "parts": [
+      {
+       "bend": 0,
+       "by": "letter",
+       "chairs": 0,
+       "from": 0,
+       "gap": 0,
+       "h": 200,
+       "id": "p2",
+       "kind": "rows",
+       "lock": false,
+       "marks": {},
+       "name": "",
+       "room": 0,
+       "seats": [
+        3,
+        4
+       ],
+       "section": "s1",
+       "shape": "round",
+       "size": 100,
+       "turn": 0,
+       "w": 200,
+       "walks": [],
+       "what": "",
+       "whole": true,
+       "x": 0,
+       "y": 0
+      }
+     ],
+     "priv": false,
+     "sections": [
+      {
+       "colour": 0,
+       "id": "s1",
+       "name": "Stalls",
+       "price": 500
+      }
+     ]
+    },
+    "folder": "",
+    "key": "k1"
+   },
+   "now": 1769817600,
+   "op": "save",
+   "r": {
+    "id": "L1",
+    "ok": true
+   },
+   "who": "own"
+  },
+  {
+   "a": {
+    "at": 1769817600,
+    "book": {
+     "answers": {
+      "n": 9
+     },
+     "at_table": {
+      "g1": "p3"
+     },
+     "guests": [
+      {
+       "group": "",
+       "id": "g1",
+       "name": "Ama",
+       "need": ""
+      }
+     ],
+     "kind": "concert",
+     "most": 0,
+     "name": "Party",
+     "ok": true,
+     "parts": [
+      {
+       "bend": 0,
+       "by": "number",
+       "chairs": 0,
+       "from": 4,
+       "gap": 0,
+       "h": 200,
+       "id": "p2",
+       "kind": "rows",
+       "lock": false,
+       "marks": {},
+       "name": "",
+       "room": 0,
+       "seats": [
+        2,
+        2
+       ],
+       "section": "s1",
+       "shape": "round",
+       "size": 100,
+       "turn": 0,
+       "w": 200,
+       "walks": [],
+       "what": "",
+       "whole": true,
+       "x": 0,
+       "y": 0
+      },
+      {
+       "bend": 0,
+       "by": "letter",
+       "chairs": 3,
+       "from": 0,
+       "gap": 0,
+       "h": 200,
+       "id": "p3",
+       "kind": "table",
+       "lock": false,
+       "marks": {
+        "2": "closed"
+       },
+       "name": "Table 1",
+       "room": 0,
+       "seats": [],
+       "section": "s1",
+       "shape": "round",
+       "size": 100,
+       "turn": 0,
+       "w": 200,
+       "walks": [],
+       "what": "",
+       "whole": true,
+       "x": 0,
+       "y": 0
+      },
+      {
+       "bend": 0,
+       "by": "letter",
+       "chairs": 4,
+       "from": 0,
+       "gap": 0,
+       "h": 200,
+       "id": "p4",
+       "kind": "area",
+       "lock": false,
+       "marks": {},
+       "name": "",
+       "room": 80,
+       "seats": [],
+       "section": "s1",
+       "shape": "round",
+       "size": 100,
+       "turn": 0,
+       "w": 200,
+       "walks": [],
+       "what": "",
+       "whole": true,
+       "x": 0,
+       "y": 0
+      },
+      {
+       "bend": 0,
+       "by": "letter",
+       "chairs": 0,
+       "from": 0,
+       "gap": 0,
+       "h": 200,
+       "id": "p5",
+       "kind": "thing",
+       "lock": false,
+       "marks": {},
+       "name": "",
+       "room": 0,
+       "seats": [],
+       "section": "s1",
+       "shape": "round",
+       "size": 100,
+       "turn": 0,
+       "w": 200,
+       "walks": [],
+       "what": "stage",
+       "whole": true,
+       "x": 0,
+       "y": 0
+      }
+     ],
+     "priv": false,
+     "sections": [
+      {
+       "colour": 0,
+       "id": "s1",
+       "name": "Main",
+       "price": 500
+      }
+     ]
+    },
+    "folder": "",
+    "key": "k2"
+   },
+   "now": 1769817600,
+   "op": "save",
+   "r": {
+    "id": "L2",
+    "ok": true
+   },
+   "who": "own"
+  },
+  {
+   "a": {},
+   "now": 1769817600,
+   "op": "list",
+   "r": {
+    "cents": [
+     400,
+     4000
+    ],
+    "layouts": [
+     {
+      "book": {
+       "answers": {
+        "n": 9
+       },
+       "at_table": {},
+       "guests": [],
+       "kind": "concert",
+       "most": 0,
+       "name": "Hall",
+       "ok": true,
+       "parts": [
+        {
+         "bend": 0,
+         "by": "letter",
+         "chairs": 0,
+         "from": 0,
+         "gap": 0,
+         "h": 200,
+         "id": "p2",
+         "kind": "rows",
+         "lock": false,
+         "marks": {},
+         "name": "",
+         "room": 0,
+         "seats": [
+          3,
+          4
+         ],
+         "section": "s1",
+         "shape": "round",
+         "size": 100,
+         "turn": 0,
+         "w": 200,
+         "walks": [],
+         "what": "",
+         "whole": true,
+         "x": 0,
+         "y": 0
+        }
+       ],
+       "priv": false,
+       "sections": [
+        {
+         "colour": 0,
+         "id": "s1",
+         "name": "Stalls",
+         "price": 500
+        }
+       ]
+      },
+      "guests": false,
+      "id": "L1",
+      "kind": "concert",
+      "last": 1769817600,
+      "name": "Hall",
+      "needed": []
+     },
+     {
+      "book": {
+       "answers": {
+        "n": 9
+       },
+       "at_table": {},
+       "guests": [],
+       "kind": "concert",
+       "most": 0,
+       "name": "Party",
+       "ok": true,
+       "parts": [
+        {
+         "bend": 0,
+         "by": "number",
+         "chairs": 0,
+         "from": 4,
+         "gap": 0,
+         "h": 200,
+         "id": "p2",
+         "kind": "rows",
+         "lock": false,
+         "marks": {},
+         "name": "",
+         "room": 0,
+         "seats": [
+          2,
+          2
+         ],
+         "section": "s1",
+         "shape": "round",
+         "size": 100,
+         "turn": 0,
+         "w": 200,
+         "walks": [],
+         "what": "",
+         "whole": true,
+         "x": 0,
+         "y": 0
+        },
+        {
+         "bend": 0,
+         "by": "letter",
+         "chairs": 3,
+         "from": 0,
+         "gap": 0,
+         "h": 200,
+         "id": "p3",
+         "kind": "table",
+         "lock": false,
+         "marks": {
+          "2": "closed"
+         },
+         "name": "Table 1",
+         "room": 0,
+         "seats": [],
+         "section": "s1",
+         "shape": "round",
+         "size": 100,
+         "turn": 0,
+         "w": 200,
+         "walks": [],
+         "what": "",
+         "whole": true,
+         "x": 0,
+         "y": 0
+        },
+        {
+         "bend": 0,
+         "by": "letter",
+         "chairs": 4,
+         "from": 0,
+         "gap": 0,
+         "h": 200,
+         "id": "p4",
+         "kind": "area",
+         "lock": false,
+         "marks": {},
+         "name": "",
+         "room": 80,
+         "seats": [],
+         "section": "s1",
+         "shape": "round",
+         "size": 100,
+         "turn": 0,
+         "w": 200,
+         "walks": [],
+         "what": "",
+         "whole": true,
+         "x": 0,
+         "y": 0
+        },
+        {
+         "bend": 0,
+         "by": "letter",
+         "chairs": 0,
+         "from": 0,
+         "gap": 0,
+         "h": 200,
+         "id": "p5",
+         "kind": "thing",
+         "lock": false,
+         "marks": {},
+         "name": "",
+         "room": 0,
+         "seats": [],
+         "section": "s1",
+         "shape": "round",
+         "size": 100,
+         "turn": 0,
+         "w": 200,
+         "walks": [],
+         "what": "stage",
+         "whole": true,
+         "x": 0,
+         "y": 0
+        }
+       ],
+       "priv": false,
+       "sections": [
+        {
+         "colour": 0,
+         "id": "s1",
+         "name": "Main",
+         "price": 500
+        }
+       ]
+      },
+      "guests": true,
+      "id": "L2",
+      "kind": "concert",
+      "last": 1769817600,
+      "name": "Party",
+      "needed": []
+     }
+    ],
+    "ok": true,
+    "org": {
+     "tier": "free",
+     "waits": false
+    }
+   },
+   "who": "own"
+  },
+  {
+   "a": {
+    "at": 1769817620,
+    "book": {
+     "answers": {
+      "n": 12
+     },
+     "at_table": {},
+     "guests": [],
+     "kind": "concert",
+     "most": 0,
+     "name": "Hall",
+     "ok": true,
+     "parts": [
+      {
+       "bend": 0,
+       "by": "letter",
+       "chairs": 0,
+       "from": 0,
+       "gap": 0,
+       "h": 200,
+       "id": "p2",
+       "kind": "rows",
+       "lock": false,
+       "marks": {},
+       "name": "",
+       "room": 0,
+       "seats": [
+        3,
+        4
+       ],
+       "section": "s1",
+       "shape": "round",
+       "size": 100,
+       "turn": 0,
+       "w": 200,
+       "walks": [],
+       "what": "",
+       "whole": true,
+       "x": 0,
+       "y": 0
+      }
+     ],
+     "priv": false,
+     "sections": [
+      {
+       "colour": 0,
+       "id": "s1",
+       "name": "Stalls",
+       "price": 500
+      }
+     ]
+    },
+    "folder": "",
+    "id": "L1",
+    "key": "k1"
+   },
+   "now": 1769904000,
+   "op": "save",
+   "r": {
+    "id": "L1",
+    "ok": true
+   },
+   "who": "own"
+  },
+  {
+   "a": {
+    "folder": "Family",
+    "id": "L2"
+   },
+   "now": 1769904000,
+   "op": "file",
+   "r": {
+    "ok": true
+   },
+   "who": "own"
+  },
+  {
+   "a": {
+    "id": "L2"
+   },
+   "now": 1769904000,
+   "op": "drop",
+   "r": {
+    "ok": true
+   },
+   "who": "own"
+  },
+  {
+   "a": {},
+   "now": 1769904000,
+   "op": "list",
+   "r": {
+    "cents": [
+     400,
+     4000
+    ],
+    "layouts": [
+     {
+      "book": {
+       "answers": {
+        "n": 12
+       },
+       "at_table": {},
+       "guests": [],
+       "kind": "concert",
+       "most": 0,
+       "name": "Hall",
+       "ok": true,
+       "parts": [
+        {
+         "bend": 0,
+         "by": "letter",
+         "chairs": 0,
+         "from": 0,
+         "gap": 0,
+         "h": 200,
+         "id": "p2",
+         "kind": "rows",
+         "lock": false,
+         "marks": {},
+         "name": "",
+         "room": 0,
+         "seats": [
+          3,
+          4
+         ],
+         "section": "s1",
+         "shape": "round",
+         "size": 100,
+         "turn": 0,
+         "w": 200,
+         "walks": [],
+         "what": "",
+         "whole": true,
+         "x": 0,
+         "y": 0
+        }
+       ],
+       "priv": false,
+       "sections": [
+        {
+         "colour": 0,
+         "id": "s1",
+         "name": "Stalls",
+         "price": 500
+        }
+       ]
+      },
+      "guests": false,
+      "id": "L1",
+      "kind": "concert",
+      "last": 1769817620,
+      "name": "Hall",
+      "needed": []
+     },
+     {
+      "book": {
+       "answers": {
+        "n": 9
+       },
+       "at_table": {},
+       "guests": [],
+       "kind": "concert",
+       "most": 0,
+       "name": "Party",
+       "ok": true,
+       "parts": [
+        {
+         "bend": 0,
+         "by": "number",
+         "chairs": 0,
+         "from": 4,
+         "gap": 0,
+         "h": 200,
+         "id": "p2",
+         "kind": "rows",
+         "lock": false,
+         "marks": {},
+         "name": "",
+         "room": 0,
+         "seats": [
+          2,
+          2
+         ],
+         "section": "s1",
+         "shape": "round",
+         "size": 100,
+         "turn": 0,
+         "w": 200,
+         "walks": [],
+         "what": "",
+         "whole": true,
+         "x": 0,
+         "y": 0
+        },
+        {
+         "bend": 0,
+         "by": "letter",
+         "chairs": 3,
+         "from": 0,
+         "gap": 0,
+         "h": 200,
+         "id": "p3",
+         "kind": "table",
+         "lock": false,
+         "marks": {
+          "2": "closed"
+         },
+         "name": "Table 1",
+         "room": 0,
+         "seats": [],
+         "section": "s1",
+         "shape": "round",
+         "size": 100,
+         "turn": 0,
+         "w": 200,
+         "walks": [],
+         "what": "",
+         "whole": true,
+         "x": 0,
+         "y": 0
+        },
+        {
+         "bend": 0,
+         "by": "letter",
+         "chairs": 4,
+         "from": 0,
+         "gap": 0,
+         "h": 200,
+         "id": "p4",
+         "kind": "area",
+         "lock": false,
+         "marks": {},
+         "name": "",
+         "room": 80,
+         "seats": [],
+         "section": "s1",
+         "shape": "round",
+         "size": 100,
+         "turn": 0,
+         "w": 200,
+         "walks": [],
+         "what": "",
+         "whole": true,
+         "x": 0,
+         "y": 0
+        },
+        {
+         "bend": 0,
+         "by": "letter",
+         "chairs": 0,
+         "from": 0,
+         "gap": 0,
+         "h": 200,
+         "id": "p5",
+         "kind": "thing",
+         "lock": false,
+         "marks": {},
+         "name": "",
+         "room": 0,
+         "seats": [],
+         "section": "s1",
+         "shape": "round",
+         "size": 100,
+         "turn": 0,
+         "w": 200,
+         "walks": [],
+         "what": "stage",
+         "whole": true,
+         "x": 0,
+         "y": 0
+        }
+       ],
+       "priv": false,
+       "sections": [
+        {
+         "colour": 0,
+         "id": "s1",
+         "name": "Main",
+         "price": 500
+        }
+       ]
+      },
+      "folder": "Family",
+      "gone": 1769904000,
+      "guests": true,
+      "id": "L2",
+      "kind": "concert",
+      "last": 1769817600,
+      "name": "Party",
+      "needed": []
+     }
+    ],
+    "ok": true,
+    "org": {
+     "tier": "free",
+     "waits": false
+    }
+   },
+   "who": "own"
+  },
+  {
+   "a": {
+    "id": "L2"
+   },
+   "now": 1769904000,
+   "op": "restore",
+   "r": {
+    "ok": true
+   },
+   "who": "own"
+  },
+  {
+   "a": {},
+   "now": 1769904000,
+   "op": "list",
+   "r": {
+    "cents": [
+     400,
+     4000
+    ],
+    "layouts": [
+     {
+      "book": {
+       "answers": {
+        "n": 9
+       },
+       "at_table": {},
+       "guests": [],
+       "kind": "concert",
+       "most": 0,
+       "name": "Party",
+       "ok": true,
+       "parts": [
+        {
+         "bend": 0,
+         "by": "number",
+         "chairs": 0,
+         "from": 4,
+         "gap": 0,
+         "h": 200,
+         "id": "p2",
+         "kind": "rows",
+         "lock": false,
+         "marks": {},
+         "name": "",
+         "room": 0,
+         "seats": [
+          2,
+          2
+         ],
+         "section": "s1",
+         "shape": "round",
+         "size": 100,
+         "turn": 0,
+         "w": 200,
+         "walks": [],
+         "what": "",
+         "whole": true,
+         "x": 0,
+         "y": 0
+        },
+        {
+         "bend": 0,
+         "by": "letter",
+         "chairs": 3,
+         "from": 0,
+         "gap": 0,
+         "h": 200,
+         "id": "p3",
+         "kind": "table",
+         "lock": false,
+         "marks": {
+          "2": "closed"
+         },
+         "name": "Table 1",
+         "room": 0,
+         "seats": [],
+         "section": "s1",
+         "shape": "round",
+         "size": 100,
+         "turn": 0,
+         "w": 200,
+         "walks": [],
+         "what": "",
+         "whole": true,
+         "x": 0,
+         "y": 0
+        },
+        {
+         "bend": 0,
+         "by": "letter",
+         "chairs": 4,
+         "from": 0,
+         "gap": 0,
+         "h": 200,
+         "id": "p4",
+         "kind": "area",
+         "lock": false,
+         "marks": {},
+         "name": "",
+         "room": 80,
+         "seats": [],
+         "section": "s1",
+         "shape": "round",
+         "size": 100,
+         "turn": 0,
+         "w": 200,
+         "walks": [],
+         "what": "",
+         "whole": true,
+         "x": 0,
+         "y": 0
+        },
+        {
+         "bend": 0,
+         "by": "letter",
+         "chairs": 0,
+         "from": 0,
+         "gap": 0,
+         "h": 200,
+         "id": "p5",
+         "kind": "thing",
+         "lock": false,
+         "marks": {},
+         "name": "",
+         "room": 0,
+         "seats": [],
+         "section": "s1",
+         "shape": "round",
+         "size": 100,
+         "turn": 0,
+         "w": 200,
+         "walks": [],
+         "what": "stage",
+         "whole": true,
+         "x": 0,
+         "y": 0
+        }
+       ],
+       "priv": false,
+       "sections": [
+        {
+         "colour": 0,
+         "id": "s1",
+         "name": "Main",
+         "price": 500
+        }
+       ]
+      },
+      "folder": "Family",
+      "guests": true,
+      "id": "L2",
+      "kind": "concert",
+      "last": 1769904000,
+      "name": "Party",
+      "needed": []
+     },
+     {
+      "book": {
+       "answers": {
+        "n": 12
+       },
+       "at_table": {},
+       "guests": [],
+       "kind": "concert",
+       "most": 0,
+       "name": "Hall",
+       "ok": true,
+       "parts": [
+        {
+         "bend": 0,
+         "by": "letter",
+         "chairs": 0,
+         "from": 0,
+         "gap": 0,
+         "h": 200,
+         "id": "p2",
+         "kind": "rows",
+         "lock": false,
+         "marks": {},
+         "name": "",
+         "room": 0,
+         "seats": [
+          3,
+          4
+         ],
+         "section": "s1",
+         "shape": "round",
+         "size": 100,
+         "turn": 0,
+         "w": 200,
+         "walks": [],
+         "what": "",
+         "whole": true,
+         "x": 0,
+         "y": 0
+        }
+       ],
+       "priv": false,
+       "sections": [
+        {
+         "colour": 0,
+         "id": "s1",
+         "name": "Stalls",
+         "price": 500
+        }
+       ]
+      },
+      "guests": false,
+      "id": "L1",
+      "kind": "concert",
+      "last": 1769817620,
+      "name": "Hall",
+      "needed": []
+     }
+    ],
+    "ok": true,
+    "org": {
+     "tier": "free",
+     "waits": false
+    }
+   },
+   "who": "own"
+  },
+  {
+   "a": {
+    "id": "L2"
+   },
+   "now": 1769904000,
+   "op": "open",
+   "r": {
+    "book": {
+     "answers": {
+      "n": 9
+     },
+     "at_table": {
+      "g1": "p3"
+     },
+     "guests": [
+      {
+       "group": "",
+       "id": "g1",
+       "name": "Ama",
+       "need": ""
+      }
+     ],
+     "kind": "concert",
+     "most": 0,
+     "name": "Party",
+     "ok": true,
+     "parts": [
+      {
+       "bend": 0,
+       "by": "number",
+       "chairs": 0,
+       "from": 4,
+       "gap": 0,
+       "h": 200,
+       "id": "p2",
+       "kind": "rows",
+       "lock": false,
+       "marks": {},
+       "name": "",
+       "room": 0,
+       "seats": [
+        2,
+        2
+       ],
+       "section": "s1",
+       "shape": "round",
+       "size": 100,
+       "turn": 0,
+       "w": 200,
+       "walks": [],
+       "what": "",
+       "whole": true,
+       "x": 0,
+       "y": 0
+      },
+      {
+       "bend": 0,
+       "by": "letter",
+       "chairs": 3,
+       "from": 0,
+       "gap": 0,
+       "h": 200,
+       "id": "p3",
+       "kind": "table",
+       "lock": false,
+       "marks": {
+        "2": "closed"
+       },
+       "name": "Table 1",
+       "room": 0,
+       "seats": [],
+       "section": "s1",
+       "shape": "round",
+       "size": 100,
+       "turn": 0,
+       "w": 200,
+       "walks": [],
+       "what": "",
+       "whole": true,
+       "x": 0,
+       "y": 0
+      },
+      {
+       "bend": 0,
+       "by": "letter",
+       "chairs": 4,
+       "from": 0,
+       "gap": 0,
+       "h": 200,
+       "id": "p4",
+       "kind": "area",
+       "lock": false,
+       "marks": {},
+       "name": "",
+       "room": 80,
+       "seats": [],
+       "section": "s1",
+       "shape": "round",
+       "size": 100,
+       "turn": 0,
+       "w": 200,
+       "walks": [],
+       "what": "",
+       "whole": true,
+       "x": 0,
+       "y": 0
+      },
+      {
+       "bend": 0,
+       "by": "letter",
+       "chairs": 0,
+       "from": 0,
+       "gap": 0,
+       "h": 200,
+       "id": "p5",
+       "kind": "thing",
+       "lock": false,
+       "marks": {},
+       "name": "",
+       "room": 0,
+       "seats": [],
+       "section": "s1",
+       "shape": "round",
+       "size": 100,
+       "turn": 0,
+       "w": 200,
+       "walks": [],
+       "what": "stage",
+       "whole": true,
+       "x": 0,
+       "y": 0
+      }
+     ],
+     "priv": false,
+     "sections": [
+      {
+       "colour": 0,
+       "id": "s1",
+       "name": "Main",
+       "price": 500
+      }
+     ]
+    },
+    "ok": true
+   },
+   "who": "own"
+  },
+  {
+   "a": {
+    "yearly": true
+   },
+   "now": 1769904000,
+   "op": "forever",
+   "r": {
+    "ok": false,
+    "why": "not_allowed"
+   },
+   "who": "man"
+  },
+  {
+   "a": {
+    "yearly": true
+   },
+   "now": 1769904000,
+   "op": "forever",
+   "r": {
+    "cents": 4000,
+    "ok": true
+   },
+   "who": "own"
+  },
+  {
+   "a": {},
+   "now": 1769904000,
+   "op": "list",
+   "r": {
+    "cents": [
+     400,
+     4000
+    ],
+    "layouts": [
+     {
+      "book": {
+       "answers": {
+        "n": 9
+       },
+       "at_table": {},
+       "guests": [],
+       "kind": "concert",
+       "most": 0,
+       "name": "Party",
+       "ok": true,
+       "parts": [
+        {
+         "bend": 0,
+         "by": "number",
+         "chairs": 0,
+         "from": 4,
+         "gap": 0,
+         "h": 200,
+         "id": "p2",
+         "kind": "rows",
+         "lock": false,
+         "marks": {},
+         "name": "",
+         "room": 0,
+         "seats": [
+          2,
+          2
+         ],
+         "section": "s1",
+         "shape": "round",
+         "size": 100,
+         "turn": 0,
+         "w": 200,
+         "walks": [],
+         "what": "",
+         "whole": true,
+         "x": 0,
+         "y": 0
+        },
+        {
+         "bend": 0,
+         "by": "letter",
+         "chairs": 3,
+         "from": 0,
+         "gap": 0,
+         "h": 200,
+         "id": "p3",
+         "kind": "table",
+         "lock": false,
+         "marks": {
+          "2": "closed"
+         },
+         "name": "Table 1",
+         "room": 0,
+         "seats": [],
+         "section": "s1",
+         "shape": "round",
+         "size": 100,
+         "turn": 0,
+         "w": 200,
+         "walks": [],
+         "what": "",
+         "whole": true,
+         "x": 0,
+         "y": 0
+        },
+        {
+         "bend": 0,
+         "by": "letter",
+         "chairs": 4,
+         "from": 0,
+         "gap": 0,
+         "h": 200,
+         "id": "p4",
+         "kind": "area",
+         "lock": false,
+         "marks": {},
+         "name": "",
+         "room": 80,
+         "seats": [],
+         "section": "s1",
+         "shape": "round",
+         "size": 100,
+         "turn": 0,
+         "w": 200,
+         "walks": [],
+         "what": "",
+         "whole": true,
+         "x": 0,
+         "y": 0
+        },
+        {
+         "bend": 0,
+         "by": "letter",
+         "chairs": 0,
+         "from": 0,
+         "gap": 0,
+         "h": 200,
+         "id": "p5",
+         "kind": "thing",
+         "lock": false,
+         "marks": {},
+         "name": "",
+         "room": 0,
+         "seats": [],
+         "section": "s1",
+         "shape": "round",
+         "size": 100,
+         "turn": 0,
+         "w": 200,
+         "walks": [],
+         "what": "stage",
+         "whole": true,
+         "x": 0,
+         "y": 0
+        }
+       ],
+       "priv": false,
+       "sections": [
+        {
+         "colour": 0,
+         "id": "s1",
+         "name": "Main",
+         "price": 500
+        }
+       ]
+      },
+      "folder": "Family",
+      "guests": true,
+      "id": "L2",
+      "kind": "concert",
+      "last": 1769904000,
+      "name": "Party",
+      "needed": []
+     },
+     {
+      "book": {
+       "answers": {
+        "n": 12
+       },
+       "at_table": {},
+       "guests": [],
+       "kind": "concert",
+       "most": 0,
+       "name": "Hall",
+       "ok": true,
+       "parts": [
+        {
+         "bend": 0,
+         "by": "letter",
+         "chairs": 0,
+         "from": 0,
+         "gap": 0,
+         "h": 200,
+         "id": "p2",
+         "kind": "rows",
+         "lock": false,
+         "marks": {},
+         "name": "",
+         "room": 0,
+         "seats": [
+          3,
+          4
+         ],
+         "section": "s1",
+         "shape": "round",
+         "size": 100,
+         "turn": 0,
+         "w": 200,
+         "walks": [],
+         "what": "",
+         "whole": true,
+         "x": 0,
+         "y": 0
+        }
+       ],
+       "priv": false,
+       "sections": [
+        {
+         "colour": 0,
+         "id": "s1",
+         "name": "Stalls",
+         "price": 500
+        }
+       ]
+      },
+      "guests": false,
+      "id": "L1",
+      "kind": "concert",
+      "last": 1769817620,
+      "name": "Hall",
+      "needed": []
+     }
+    ],
+    "ok": true,
+    "org": {
+     "tier": "free",
+     "waits": true
+    }
+   },
+   "who": "own"
+  },
+  {
+   "a": {},
+   "now": 1769904000,
+   "op": "list",
+   "r": {
+    "cents": [
+     400,
+     4000
+    ],
+    "layouts": [
+     {
+      "book": {
+       "answers": {
+        "n": 9
+       },
+       "at_table": {},
+       "guests": [],
+       "kind": "concert",
+       "most": 0,
+       "name": "Party",
+       "ok": true,
+       "parts": [
+        {
+         "bend": 0,
+         "by": "number",
+         "chairs": 0,
+         "from": 4,
+         "gap": 0,
+         "h": 200,
+         "id": "p2",
+         "kind": "rows",
+         "lock": false,
+         "marks": {},
+         "name": "",
+         "room": 0,
+         "seats": [
+          2,
+          2
+         ],
+         "section": "s1",
+         "shape": "round",
+         "size": 100,
+         "turn": 0,
+         "w": 200,
+         "walks": [],
+         "what": "",
+         "whole": true,
+         "x": 0,
+         "y": 0
+        },
+        {
+         "bend": 0,
+         "by": "letter",
+         "chairs": 3,
+         "from": 0,
+         "gap": 0,
+         "h": 200,
+         "id": "p3",
+         "kind": "table",
+         "lock": false,
+         "marks": {
+          "2": "closed"
+         },
+         "name": "Table 1",
+         "room": 0,
+         "seats": [],
+         "section": "s1",
+         "shape": "round",
+         "size": 100,
+         "turn": 0,
+         "w": 200,
+         "walks": [],
+         "what": "",
+         "whole": true,
+         "x": 0,
+         "y": 0
+        },
+        {
+         "bend": 0,
+         "by": "letter",
+         "chairs": 4,
+         "from": 0,
+         "gap": 0,
+         "h": 200,
+         "id": "p4",
+         "kind": "area",
+         "lock": false,
+         "marks": {},
+         "name": "",
+         "room": 80,
+         "seats": [],
+         "section": "s1",
+         "shape": "round",
+         "size": 100,
+         "turn": 0,
+         "w": 200,
+         "walks": [],
+         "what": "",
+         "whole": true,
+         "x": 0,
+         "y": 0
+        },
+        {
+         "bend": 0,
+         "by": "letter",
+         "chairs": 0,
+         "from": 0,
+         "gap": 0,
+         "h": 200,
+         "id": "p5",
+         "kind": "thing",
+         "lock": false,
+         "marks": {},
+         "name": "",
+         "room": 0,
+         "seats": [],
+         "section": "s1",
+         "shape": "round",
+         "size": 100,
+         "turn": 0,
+         "w": 200,
+         "walks": [],
+         "what": "stage",
+         "whole": true,
+         "x": 0,
+         "y": 0
+        }
+       ],
+       "priv": false,
+       "sections": [
+        {
+         "colour": 0,
+         "id": "s1",
+         "name": "Main",
+         "price": 500
+        }
+       ]
+      },
+      "folder": "Family",
+      "guests": true,
+      "id": "L2",
+      "kind": "concert",
+      "last": 1769904000,
+      "name": "Party",
+      "needed": []
+     },
+     {
+      "book": {
+       "answers": {
+        "n": 12
+       },
+       "at_table": {},
+       "guests": [],
+       "kind": "concert",
+       "most": 0,
+       "name": "Hall",
+       "ok": true,
+       "parts": [
+        {
+         "bend": 0,
+         "by": "letter",
+         "chairs": 0,
+         "from": 0,
+         "gap": 0,
+         "h": 200,
+         "id": "p2",
+         "kind": "rows",
+         "lock": false,
+         "marks": {},
+         "name": "",
+         "room": 0,
+         "seats": [
+          3,
+          4
+         ],
+         "section": "s1",
+         "shape": "round",
+         "size": 100,
+         "turn": 0,
+         "w": 200,
+         "walks": [],
+         "what": "",
+         "whole": true,
+         "x": 0,
+         "y": 0
+        }
+       ],
+       "priv": false,
+       "sections": [
+        {
+         "colour": 0,
+         "id": "s1",
+         "name": "Stalls",
+         "price": 500
+        }
+       ]
+      },
+      "guests": false,
+      "id": "L1",
+      "kind": "concert",
+      "last": 1769817620,
+      "name": "Hall",
+      "needed": []
+     }
+    ],
+    "ok": true,
+    "org": {
+     "forever": true,
+     "tier": "free",
+     "waits": false
+    }
+   },
+   "who": "own"
+  },
+  {
+   "a": {
+    "ok": true
+   },
+   "now": 1769904000,
+   "op": "paid",
+   "r": {
+    "ok": false,
+    "why": "none"
+   },
+   "who": "own"
+  }
+ ]
+}

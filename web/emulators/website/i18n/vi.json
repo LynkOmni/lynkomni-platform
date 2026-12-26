@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "f26247641fca147e6b9eca0b02a588d50458277aded37fd83bfbc8cf438e7da1",
+ "source_sha256": "19d28aaca7e8804f255a0fff8f8418ec699e9f545e795338dcfef7d53b3b4a1b",
  "texts": {
   "seo_desc_www-about": "LynkOmni giúp bạn điều hành công việc kinh doanh, tiền bạc và cuộc sống, tất cả trong một ứng dụng, trực tuyến hay ngoại tuyến. Do CruxOmni Group phát triển.",
   "seo_desc_www-about-facts": "Mỗi con số trên trang này đều lấy từ hồ sơ của chính chúng tôi. Bạn có thể trích dẫn trang này.",
@@ -334,6 +334,7 @@
   "ws_ck_kind_optional_about": "Mọi thứ không cần thiết và không phải lựa chọn của bạn đều tắt cho đến khi bạn đồng ý.",
   "ws_ck_kind_your_choice": "Lựa chọn của riêng bạn",
   "ws_ck_kind_your_choice_about": "Chúng nhớ các lựa chọn bạn đã làm, để bạn không phải chọn lại trên thiết bị này. Xóa cài đặt của tôi sẽ gỡ chúng.",
+  "ws_ck_layouts_waiting": "Các sơ đồ bạn đã làm, lưu trên thiết bị này cho đến khi đám mây nhận được",
   "ws_ck_lead": "LynkOmni không theo dõi ai, nên không có thông báo cookie. Đây là mọi thứ LynkOmni lưu trên thiết bị của bạn, và lý do.",
   "ws_ck_map": "Màu bản đồ, khoảng cách và lựa chọn giọng nói của bạn",
   "ws_ck_map_areas": "Các khu vực bản đồ bạn lưu để dùng khi không có internet",

@@ -177,6 +177,8 @@ class Platform(_Base):
         from services.layout_sellers import LayoutSellers
         s.layout_sellers = LayoutSellers(s)                    # stalls, free places, templates, planners, workers, a hall's own page (LL)
         s.flow.on_tick.append(lambda kind, subjects, now: (s.layout_sellers.tick(now), [])[1])
+        from services.layout_door import LayoutDoor
+        s.layout_door = LayoutDoor(s)                          # the one door between LynkLayout's pages and the cloud (section 8)
         from services.layout_automations import LayoutAutomations
         s.layout_auto = LayoutAutomations(s)                   # what is told or asked around a layout, once each (LL)
         s.flow.on_tick.append(lambda kind, subjects, now: (s.layout_auto.tick(now), [])[1])

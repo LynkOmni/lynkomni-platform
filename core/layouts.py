@@ -38,6 +38,7 @@ def problems(book):
         if p["kind"] == "table" and not _whole(p.get("chairs"), 1, L["chairs"]): out.append("chairs"); break
         if p["kind"] == "area" and not _whole(p.get("room"), 0, 1000000): out.append("room"); break
         if any(m not in MARKS for m in (p.get("marks") or {}).values()): out.append("mark"); break
+        if not isinstance(p.get("called") or {}, dict) or any(not isinstance(w, str) or not 0 < len(w) <= 160 for w in (p.get("called") or {}).values()): out.append("name"); break
     return out
 
 
@@ -62,17 +63,48 @@ def places(book, now=0):
     return out
 
 
+def _title(p, secs): return (secs.get(p.get("section"), {}).get("name") or p.get("name", "")) if p["kind"] == "rows" else p.get("name", "")
+
+
 def names(book, now=0):
-    """The name that belongs to one place alone; where two sections both have an A1, their own name comes first."""
+    """The name that belongs to one place alone. Where two sections both have an A1, their own name comes first, in the whole row; and a name that
+    somebody was given before the layout changed (keep_names) stays."""
     l, many, used, out = places(book, now), {}, set(), {}
-    parts, secs = {p["id"]: p for p in book["parts"]}, {s["id"]: s for s in book["sections"]}
+    parts, secs = {p["id"]: p for p in book["parts"]}, {s["id"]: s for s in book["sections"]}; row = lambda x: (x["part"], x["id"].split(":")[1].split("-")[0] if parts[x["part"]]["kind"] == "rows" else x["id"])
     for x in l: many[x["label"]] = many.get(x["label"], 0) + 1
+    long = {row(x) for x in l if many[x["label"]] > 1}
     for x in l:
-        p = parts[x["part"]]; title = (secs.get(p.get("section"), {}).get("name") or p.get("name", "")) if p["kind"] == "rows" else p.get("name", "")
-        w, i = x["label"] if many[x["label"]] == 1 else f"{title} {x['label']}".strip(), 2
+        w = (parts[x["part"]].get("called") or {}).get(x["id"].split(":")[1])
+        if w and w not in used: used.add(w); out[x["id"]] = w
+    for x in l:
+        if x["id"] in out: continue
+        title = _title(parts[x["part"]], secs); w, i = f"{title} {x['label']}".strip() if row(x) in long else x["label"], 2
         while w in used: w = f"{title} {i} {x['label']}".strip(); i += 1
         used.add(w); out[x["id"]] = w
-    return out
+    return {x["id"]: out[x["id"]] for x in l}
+
+
+def keep_names(was, book):
+    """The next version of a layout: every place that stays keeps its name, also when a section beside it came or went, so that nobody's ticket names another place."""
+    book = json.loads(json.dumps(book))
+    for p in book["parts"]: p.pop("called", None)
+    if not was: return book
+    old, had, os, ns = names(was), {p["id"]: p for p in was["parts"]}, {s["id"]: s for s in was["sections"]}, {s["id"]: s for s in book["sections"]}
+    lab, key, used = {x["id"]: x["label"] for x in places(was)}, lambda p, secs: (p["kind"], _title(p, secs)), set(); by, now, new, pair = {}, names(book), {}, {}
+    for p in was["parts"]: by.setdefault(key(p, os), []).append(p["id"])
+    for x in places(book): new.setdefault(x["part"], []).append(x)
+    for p in book["parts"]:
+        if p["id"] in had and key(had[p["id"]], os) == key(p, ns): pair[p["id"]] = p["id"]; used.add(p["id"])
+    for p in book["parts"]:
+        l = [i for i in by.get(key(p, ns), []) if i not in used]
+        if p["id"] not in pair and len(l) == 1: pair[p["id"]] = l[0]; used.add(l[0])
+    for p in book["parts"]:
+        c = {}
+        for x in new.get(p["id"], []) if p["id"] in pair else []:
+            k = x["id"].split(":")[1]; o = f"{pair[p['id']]}:{k}"
+            if lab.get(o) == x["label"] and old[o] != now[x["id"]]: c[k] = old[o]
+        if c: p["called"] = c
+    return book
 
 
 def capacity(book, now=0):

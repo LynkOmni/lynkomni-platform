@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "f26247641fca147e6b9eca0b02a588d50458277aded37fd83bfbc8cf438e7da1",
+ "source_sha256": "19d28aaca7e8804f255a0fff8f8418ec699e9f545e795338dcfef7d53b3b4a1b",
  "texts": {
   "seo_desc_www-about": "LynkOmni helpt u uw bedrijf, uw geld en uw leven te regelen, allemaal vanuit één app, online of offline. Gemaakt door CruxOmni Group.",
   "seo_desc_www-about-facts": "Elk cijfer op deze pagina komt uit onze eigen gegevens. Je mag deze pagina citeren.",
@@ -334,6 +334,7 @@
   "ws_ck_kind_optional_about": "Alles wat niet nodig is en niet je eigen keuze is, blijft uit tot je ja zegt.",
   "ws_ck_kind_your_choice": "Je eigen keuzes",
   "ws_ck_kind_your_choice_about": "Ze onthouden keuzes die je hebt gemaakt, zodat je ze op dit apparaat niet opnieuw maakt. Mijn instellingen wissen haalt ze weg.",
+  "ws_ck_layouts_waiting": "Plattegronden die u hebt gemaakt, bewaard op dit apparaat tot de cloud ze heeft",
   "ws_ck_lead": "LynkOmni volgt niemand, dus er is geen cookiemelding. Hier staat alles wat LynkOmni op je apparaat bewaart, en waarom.",
   "ws_ck_map": "Jouw kaartkleuren, afstanden en stemkeuze",
   "ws_ck_map_areas": "De kaartgebieden die u bewaarde voor als er geen internet is",

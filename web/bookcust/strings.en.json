@@ -872,5 +872,9 @@
  "bc_j_way_how": "See the map from where you are",
  "bc_j_rooms_how": "Sleep close to the party",
  "bc_j_ride_how": "Order it now for that evening",
- "bc_j_invite_free": "Only if you want. The host does not see what you book."
+ "bc_j_invite_free": "Only if you want. The host does not see what you book.",
+ "bc_g_gone": "{name} changed its layout. These places are no longer there: {seats}",
+ "bc_g_how": "Choose {n} other free places. You pay nothing more. Or take your money back.",
+ "bc_g_new": "Your new places: {seats}",
+ "bc_g_w_chair": "A wheelchair place is only for someone who had one."
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "f26247641fca147e6b9eca0b02a588d50458277aded37fd83bfbc8cf438e7da1",
+ "source_sha256": "19d28aaca7e8804f255a0fff8f8418ec699e9f545e795338dcfef7d53b3b4a1b",
  "texts": {
   "seo_desc_www-about": "LynkOmni helps you run your business, your money and your life, all from one app, online or offline. Made by CruxOmni Group.",
   "seo_desc_www-about-facts": "Every figure here comes from our own records. You may quote this page.",
@@ -334,6 +334,7 @@
   "ws_ck_kind_optional_about": "Anything not needed and not your own choice stays off until you say yes.",
   "ws_ck_kind_your_choice": "Your own choices",
   "ws_ck_kind_your_choice_about": "These remember choices you made, so you do not make them again on this device. Clear my settings removes them.",
+  "ws_ck_layouts_waiting": "Layouts you made, kept on this device until the cloud has them",
   "ws_ck_lead": "LynkOmni tracks nobody, so there is no cookie banner. Here is everything LynkOmni keeps on your device, and why.",
   "ws_ck_map": "Your map colours, distances and voice choice",
   "ws_ck_map_areas": "The map areas you saved for no internet",

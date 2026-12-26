@@ -42,3 +42,9 @@ test("friends choose their own places on the hall's layout; the best place is be
   H.act(`pk:place:${ama}`); assert.equal(T.picks.get("me"), undefined); assert.ok(H.html().includes("pp_k_friend")); H.act("pk:best"); const mine = T.picks.get("me")!; assert.ok(mine && mine !== ama); assert.equal(mine.split("-")[0], ama.split("-")[0]);
   H.act("together"); const o = H.order(P.friends!.order)!; assert.equal(o.what.split(", ").length, 4); assert.equal(o.total, 2800);
 });
+test("the hall takes away a guest's places: others at the same price or the money back, once, and the same code", () => {
+  const { H, P } = make(); H.start("event"); P.sample("show_gone"); const o = H.order(P.S.id)!, was = o.codes.map((c) => c.code), x = H.html(); assert.ok(x.includes("bc_g_gone(") && x.includes("bc_g_how(2)") && !x.includes("choose:seats") && !x.includes("$28")); const lost = [...P.E.tickets.values()].filter((t) => t.state === "lost"); assert.equal(lost.length, 2);
+  assert.equal(P.E.scan(was[0]!, "garden").why, "no_place"); H.act("choose:seats"); assert.equal(P.S.why, "bc_e_w_limit"); H.act("pk:best"); assert.ok(H.html().includes("choose:seats")); H.act("choose:seats"); assert.ok(H.html().includes("bc_g_new(")); assert.deepEqual(o.codes.map((c) => c.code), was); assert.ok(lost.every((t) => t.state === "sold" && t.paid === 2800 && o.codes.some((c) => c.name === t.seat)));
+  assert.equal(P.E.scan(was[0]!, "garden").ok, true);
+  const w = make(); w.H.start("event"); assert.deepEqual(w.P.sample("show_gone_back"), { do: "back", order: w.P.S.id, amount: 5600 }); assert.equal(w.P.E.events.get("garden")!.sections.reduce((n, s) => n + w.P.E.taken("garden", s.id), 0), 0);
+});
