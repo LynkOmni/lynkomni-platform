@@ -311,7 +311,7 @@ export function bcAct(S: BcState, w: BcWorld, a: string, L: BcLook, codes: Map<s
   }
   if (k === "copy" && S.shares[v]) { S.copied = true; return { do: "copy", text: bcShareLink(S.shares[v]!) }; }
   if (k === "back") return go(S.place.at === "map" ? { at: "results" } : S.place.at === "way" ? (S.place.of ? { at: "ticket", id: S.place.of } : { at: "item", id: S.place.id }) : S.place.at === "chat" ? { at: "ticket", id: S.place.id } : S.place.at === "item" ? (S.shop ? { at: "shop", id: S.shop } : { at: "results" }) : S.place.at === "ticket" || S.place.at === "late" ? { at: "mine" } : { at: "home" });
-  if (k === "svc") { S.ask = { ...S.ask, svc: v as BfSvc }; S.again = false; return go({ at: "results" }); }
+  if (k === "svc") { S.ask = { ...S.ask, svc: bfService(v)?.id ?? "" }; S.again = false; return go({ at: "results" }); }
   if (k === "say") {
     S.ask.max = S.most.trim() ? amount(S.most) : null;
     if (S.text.trim()) {
@@ -324,7 +324,7 @@ export function bcAct(S: BcState, w: BcWorld, a: string, L: BcLook, codes: Map<s
   if (k === "again") { S.again = !S.again; return null; }
   if (k === "need") { const n = v as BfNeed; S.more = true; S.ask.needs = S.ask.needs.includes(n) ? S.ask.needs.filter((x) => x !== n) : [...S.ask.needs, n]; return null; }
   if (k === "notify") { S.notified.add(v); return null; }
-  if (k === "item") { const [id = "", d = ""] = v.split("~"); S.alertAt = S.alertWhy = ""; if (d) S.ask.date = d; go({ at: "item", id }); prepick(S, w); return null; }
+  if (k === "item") { const [id = "", d = ""] = v.split("~"); S.alertAt = S.alertWhy = ""; if (d) S.ask.date = realDay(d); go({ at: "item", id }); prepick(S, w); return null; }
   if (k === "time") { const l = S.place.at === "item" ? w.F.listing(S.place.id) : undefined, x = l && w.F.times(l, S.ask.date, S.ask).find((y) => (y.ask.session ?? String(y.from)) === v); if (x) S.pick = x.ask; return null; }
   if (k === "seat" && S.pick?.session) { const had = S.pick.seats ?? [], next = had.includes(v) ? had.filter((x) => x !== v) : [...had, v]; S.pick = { ...S.pick, seats: next.slice(-S.ask.guests) }; return null; }
   if (k === "pay" || k === "there") {
@@ -344,7 +344,7 @@ export function bcAct(S: BcState, w: BcWorld, a: string, L: BcLook, codes: Map<s
   if (k === "cheaper" || k === "move" || k === "moveto" || k === "fix") {
     const cut = k === "moveto" ? v.indexOf(":") : v.indexOf("~"), id = cut < 0 ? v : v.slice(0, cut), to = cut < 0 ? "" : v.slice(cut + 1), b = B.get(id), l = b && bcListing(w, b); if (!b || !l) return null;
     let ask: BkAsk = b.ask;
-    if (k === "move") ask = { ...b.ask, date: to };
+    if (k === "move") ask = { ...b.ask, date: realDay(to) || b.ask.date };
     if (k === "moveto") ask = w.F.times(l, S.ask.date, { guests: b.guests, nights: 1 }).find((x) => (x.ask.session ?? String(x.from)) === to)?.ask ?? b.ask;
     if (k === "fix" && S.place.at === "late") { const hit = B.get(S.place.id)!, x = w.F.broken(bcMine(w).map((y) => y.id), hit.id, hit.state === "cancelled" ? null : hit.to + S.lateMin * 60).find((y) => y.booking === id); ask = x?.options.find((o) => String(o.ask.session ?? o.ask.start ?? o.ask.date) === to)?.ask ?? b.ask; }
     const r = w.F.move(id, ask, w.me); if (!r.ok) { S.told = { level: "warning", text: L.t("bo_why_full") }; return null; }
@@ -358,7 +358,7 @@ export function bcAct(S: BcState, w: BcWorld, a: string, L: BcLook, codes: Map<s
     S.alertWhy = r.ok ? L.t("bc_alert_on", { price: L.money(n, B.service(l.service)!.currency) }) : r.why === "cheap_now" ? L.t("bc_alert_cheap") : L.t("bo_why_number"); return null;
   }
   if (k === "stop") { w.F.stop(v, w.me); return null; }
-  if (k === "part") { const s = v as BfSvc; S.plan = null; S.parts = S.parts.includes(s) ? S.parts.filter((x) => x !== s) : [...S.parts, s].slice(0, BOOKFIND.plan.parts_max); return null; }
+  if (k === "part") { const s = bfService(v)?.id; if (!s) return null; S.plan = null; S.parts = S.parts.includes(s) ? S.parts.filter((x) => x !== s) : [...S.parts, s].slice(0, BOOKFIND.plan.parts_max); return null; }
   if (k === "suggest") { S.ask.date ||= today(w); S.plan = w.F.plan(S.parts, { date: S.ask.date, nights: S.ask.nights, guests: S.ask.guests, needs: [], max: S.most.trim() ? amount(S.most) : null }); return null; }
   if (k === "keepall" && S.plan && w.online) {
     const made: string[] = [];
@@ -368,18 +368,20 @@ export function bcAct(S: BcState, w: BcWorld, a: string, L: BcLook, codes: Map<s
   if (k === "check") { S.signs = S.msg.trim() ? bfMessage(S.msg) : null; return null; }
   return null;
 }
-/** What was typed or chosen in a field. True when the page has to be drawn again. */
+/** A day as the page writes it, or none: a chosen value goes back into the page, so only a real day may (code scan, 25 December 2026). */
+const realDay = (v: string): string => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v); return m ? `${Number(m[1]).toString().padStart(4, "0")}-${Number(m[2]).toString().padStart(2, "0")}-${Number(m[3]).toString().padStart(2, "0")}` : ""; };
+/** What was typed or chosen in a field. True when the page has to be drawn again. A chooser takes only what it offers. */
 export function bcInput(S: BcState, w: BcWorld, f: string, v: string): boolean {
   if (f === "text") { S.text = v; return false; }
   if (f === "most") { S.most = v; S.plan = null; return false; }
   if (f === "alertAt") { S.alertAt = v; return false; }
   if (f === "msg") { S.msg = v; S.signs = null; return false; }
-  if (f === "svc") S.ask.svc = v as BfSvc | "";
+  if (f === "svc") S.ask.svc = bfService(v)?.id ?? "";
   if (f === "from") { S.from = v; return true; }
   if (f === "shareN") { S.shareN = Math.max(1, Math.min(SHARE_MOST, Number(v) || 1)); return true; }
-  if (f === "date") S.ask.date = v;
+  if (f === "date") S.ask.date = realDay(v);
   if (f === "guests" || f === "nights") S.ask[f] = Math.max(1, Number(v) || 1);
-  if (f === "sort") { S.ask.sort = v as BfSort; S.more = true; }
+  if (f === "sort") { S.ask.sort = BOOKFIND.find.sorts.find((x) => x === v) ?? S.ask.sort; S.more = true; }
   if (S.place.at === "item") prepick(S, w);
   S.plan = null; return true;
 }

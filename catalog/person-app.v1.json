@@ -33,7 +33,7 @@
   "results": ["pay", "collect", "join_queue", "connect_emulator", "open_ballot", "gift", "shop_trip", "open", "outside", "unknown"]
  },
  "pay": {
-  "rule": "The pay focus frame: only Back or Cancel and the connection chip around it, no bar, footer, advert, suggestion or LynkAssist. Never queued offline. The person sees who is paid (display name with the @username), what for and the full amount before choosing a way; cash is never offered for a remote payment. The device writes sent; only the provider's own answer, written by the cloud, makes it confirmed or failed.",
+  "rule": "The pay focus frame: only Back or Cancel and the connection chip around it, no bar, footer, ad, suggestion or LynkAssist. Never queued offline. The person sees who is paid (display name with the @username), what for and the full amount before choosing a way; cash is never offered for a remote payment. The device writes sent; only the provider's own answer, written by the cloud, makes it confirmed or failed.",
   "steps": ["review", "waiting", "done", "failed"],
   "moves": {"review": ["waiting"], "waiting": ["done", "failed"], "failed": ["review"], "done": []},
   "may_leave": {"review": "ask", "waiting": "free", "done": "free", "failed": "free"}

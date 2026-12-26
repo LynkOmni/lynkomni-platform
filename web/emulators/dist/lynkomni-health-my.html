@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-SnCQ4bNpDqZwduSY0b95QljQBUQA39QRyHdMcOBYGtE='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-XtVp0SSaYHSqY/VbiAb9mlSJBIzkVRYCCqWWTWyi7Ak='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My Health on LynkMobile</title>
 <meta name="description" content="Interactive emulator of My health on a person's own phone: medicines, tests, vaccines, an emergency card, sharing and who looked.">
@@ -1487,8 +1487,8 @@ input::placeholder, textarea::placeholder { font-style: italic; }
 .days { display: flex; flex-wrap: wrap; gap: 8px; }
 .qr { align-self: center; width: 200px; max-width: 100%; } .qr svg { width: 100%; height: auto; display: block; }
 .mdl { margin: 0; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 8px 14px; } .mdl dt { font-weight: 700; } .mdl dd { margin: 0; }
-.mtabs { display: grid; grid-template-columns: repeat(4, minmax(min-content, 1fr)); gap: 2px; padding: 6px 4px 22px; background: var(--bg-surface); border-top: 1px solid var(--border-subtle); }
-.mtabs button { min-height: 52px; min-width: 0; padding: 4px 2px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border: 0; border-radius: var(--radius-control); background: transparent; color: var(--text-primary); font: 600 12px/1.2 var(--font-body); cursor: pointer; }
+.mtabs { display: flex; gap: 0; padding: 6px 2px 22px; background: var(--bg-surface); border-top: 1px solid var(--border-subtle); }
+.mtabs button { flex: 1 1 min-content; min-height: 52px; min-width: 0; padding: 4px 1px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border: 0; border-radius: var(--radius-control); background: transparent; color: var(--text-primary); font: 600 12px/1.2 var(--font-body); cursor: pointer; }
 .mtabs button[aria-current="page"], .mtabs button[aria-current="true"] { background: var(--brand-subtle); color: var(--brand-ink); } .mtabs .ic { width: 20px; height: 20px; }
 .pscreen :focus-visible { outline: 3px solid var(--focus-ring); outline-offset: -3px; }
 .phone[data-turn="sideways"] { width: 780px; height: 380px; } .phone[data-turn="sideways"] .rtop { padding-top: 14px; } .phone[data-turn="sideways"] .notch { display: none; }
@@ -1555,8 +1555,38 @@ function keepLinksInPage(doc) {
             e.preventDefault();
     }, true);
 }
-if (typeof document !== "undefined")
+function keepPresses(doc) {
+    let el = null, owed = null;
+    const act = (n) => n?.closest?.("[data-act]") ?? null;
+    doc.addEventListener("pointerdown", (e) => { el = e.isPrimary && e.button === 0 && e.pointerType !== "touch" ? act(e.target) : null; owed = null; }, true);
+    doc.addEventListener("pointercancel", () => { el = null; }, true);
+    doc.addEventListener("pointerup", (e) => {
+        const was = el;
+        el = null;
+        if (!was || was.isConnected)
+            return;
+        const now = act(doc.elementFromPoint(e.clientX, e.clientY));
+        if (!now || now.tagName !== was.tagName || now.dataset["act"] !== was.dataset["act"])
+            return; // something else stands there now: nothing is pressed for the person
+        owed = now;
+        setTimeout(() => { const b = owed; owed = null; if (b?.isConnected)
+            b.click(); });
+    }, true);
+    doc.addEventListener("click", (e) => {
+        if (!owed)
+            return;
+        if (owed.contains(e.target))
+            owed = null;
+        else {
+            e.stopImmediatePropagation();
+            e.preventDefault();
+        }
+    }, true);
+}
+if (typeof document !== "undefined") {
+    keepPresses(document);
     keepLinksInPage(document);
+}
 
 // ---- ts/src/storage.generated.js
 const STORAGE = { "budgets": { "local_storage_bytes": 65536, "write_after_idle_ms": 400, "write_latest_ms": 2000 }, "items": [{ "id": "signin", "key": "__Host-lynk_s", "kind": "essential", "max_bytes": 200, "place": "cookie", "status": "planned" }, { "id": "draft", "key": "lynk.draft.*", "kind": "essential", "max_bytes": 8192, "place": "local_storage", "status": "in_use" }, { "id": "queue", "key": "lynkomni-queue", "kind": "essential", "max_bytes": 52428800, "place": "indexed_db", "status": "planned" }, { "id": "app_files", "key": "lynkomni-app-*", "kind": "essential", "max_bytes": 31457280, "place": "cache", "status": "planned" }, { "id": "recent_searches", "key": "lynk.recent.*", "kind": "your_choice", "max_bytes": 2048, "place": "local_storage", "status": "in_use" }, { "id": "names_first", "key": "lynkomni.names.v1", "kind": "your_choice", "max_bytes": 64, "place": "local_storage", "status": "in_use" }, { "id": "names_device", "key": "lynkomni.names.device.v1", "kind": "your_choice", "max_bytes": 64, "place": "local_storage", "status": "in_use" }, { "id": "names_brackets", "key": "lynkomni.names.keep.v1", "kind": "your_choice", "max_bytes": 16, "place": "local_storage", "status": "in_use" }, { "id": "names_seen", "key": "lynkomni.names.seen.v1", "kind": "your_choice", "max_bytes": 4096, "place": "local_storage", "status": "in_use" }, { "id": "names_welcomed", "key": "lynkomni.names.welcomed.v1", "kind": "your_choice", "max_bytes": 2048, "place": "local_storage", "status": "in_use" }, { "id": "names_renamed", "key": "lynkomni.names.renamed.v1", "kind": "your_choice", "max_bytes": 2048, "place": "local_storage", "status": "in_use" }, { "id": "sounds", "key": "lynkomni.sounds.v1", "kind": "your_choice", "max_bytes": 512, "place": "local_storage", "status": "in_use" }, { "id": "map", "key": "lynkomni.map.v1", "kind": "your_choice", "max_bytes": 256, "place": "local_storage", "status": "in_use" }, { "id": "map_mine", "key": "lynkomni.map.mine.v1", "kind": "your_choice", "max_bytes": 8192, "place": "local_storage", "status": "in_use" }, { "id": "map_areas", "key": "lynkomni.map.areas.v1", "kind": "your_choice", "max_bytes": 32768, "place": "local_storage", "status": "in_use" }, { "id": "books", "key": "lynkomni.books.v1*", "kind": "essential", "max_bytes": 2097152, "place": "local_storage", "status": "in_use" }, { "id": "menu_pins", "key": "lynkomni.menu.pins.v1", "kind": "your_choice", "max_bytes": 2048, "place": "local_storage", "status": "in_use" }, { "id": "menu_seen", "key": "lynkomni.menu.seen.v1", "kind": "your_choice", "max_bytes": 64, "place": "local_storage", "status": "in_use" }, { "id": "menu_recent", "key": "lynkomni.menu.recent.v1", "kind": "your_choice", "max_bytes": 8, "place": "local_storage", "status": "in_use" }, { "id": "saved_posts", "key": "lynkomni.blog.saved.v1", "kind": "your_choice", "max_bytes": 40960, "place": "local_storage", "status": "in_use" }, { "id": "easy_reading", "key": "lynkomni.reading.v1", "kind": "your_choice", "max_bytes": 16, "place": "local_storage", "status": "in_use" }, { "id": "site_choices", "key": "lynkomni.site.v1", "kind": "your_choice", "max_bytes": 160, "place": "local_storage", "status": "in_use" }], "kinds": ["essential", "your_choice", "optional"], "never": ["third_party_cookies", "tracking_pixels", "fingerprinting", "cross_site_tracking", "advertising_cookies", "selling_data"] };

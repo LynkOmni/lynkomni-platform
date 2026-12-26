@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "b5c711a452e853ca14f503de64717f1f94eea65e59797a0eb2d7f3d9b0612f39",
+ "source_sha256": "03b9debedc7dcc3c814a3d74c5aff669cbf73257d778ac311b2c32ba8cc30119",
  "texts": {
   "th_all": "All",
   "th_answer": "Answer it",
@@ -121,7 +121,7 @@
   "trk_joined": "Shops joined",
   "trk_joining_ready": "Ready to start",
   "trk_joining_started": "Joining started",
-  "trk_k_advert_review": "Advert review",
+  "trk_k_advert_review": "Ad review",
   "trk_k_agent_request": "Service request",
   "trk_k_app_review": "App review",
   "trk_k_approval_route": "Approval",

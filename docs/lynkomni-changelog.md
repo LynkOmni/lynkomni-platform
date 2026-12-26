@@ -2,10 +2,34 @@
 
 What changed in each version, in plain words, newest first. Version numbers: `0.MINOR.PATCH` until the first pilot (a new feature raises MINOR, a fix raises PATCH). Each version has a Git tag `v<number>`.
 
+## v0.448.2 (2026-12-25)
+Small faults GitHub's screen checks found.
+- LynkExchange on a phone: the box for a new receiver shows Name, not the word's code, and a money changer's name no longer touches the line under it.
+- Tamil: the Business app's bottom bar, LynkBooking's times and the names in LynkAcc's tax return fit; no word is cut.
+- A click is never lost: when a message went away by itself just while a mouse button was down, the button did nothing. Fixed on every page.
+- The screen checks run in 28 parts instead of 20, because two parts ran out of time; the time limit is unchanged.
+- For the build: one page can be built by itself in seconds (LYNK_ONLY), and a stopped check run no longer holds the next one up.
+
+## v0.448.1 (2026-12-25)
+LynkSchool's pages open in the Business app.
+- A tap on a LynkSchool page in the Business app now opens it; before, nothing happened. A test finds any section whose pages do not open.
+- What a chooser on the booking page and the clinic tablet says is checked before it is used, so nothing slipped into it can reach the page (GitHub security scan).
+- My Health's row of buttons fits a small phone in every language, also when the phone uses a wider letter type.
+
+## v0.448.0 (2026-12-25)
+Ads, never adverts.
+- Every screen, message and register now says ad or ads, as in LynkAds. A test refuses the old word from now on.
+
+## v0.447.0 (2026-12-25)
+One map everywhere: the rule and its list.
+- Every map in every service must be the full LynkMap with its five colours and the settings that fit the service. The list names 26 services linked to LynkMap and 6 more to link, each with its session and section.
+- A check stops a service from drawing a map of its own, and a build section cannot close while one of its maps is still plain. The shared map frame itself is built next.
+
 ## v0.446.0 (2026-12-25)
 Contract version 27.
 - The events say why a support ticket went where it went, that a booking moved, that a shared chat opened or ended and that two sides agreed, and what a school's staff phone writes without internet. No event says who, or anybody's words.
 - A business can send one of its listed products into a chat as a card with today's price.
+- The website stays inside its first download of 500 KB: the practice vote and its security code load only on the two pages that use them. A product's name on its page is never broken in two.
 
 ## v0.445.0 (2026-12-25)
 LynkBooking for customers and businesses (the LynkBooking session).
@@ -60,6 +84,12 @@ LynkSupport is a product of its own, and seven parts of the blueprint are writte
 - A business can run its own help desk: $0, $15, $49 or $149 a month for the whole organisation, with its helpers and the same LynkChat plan inside. LynkOmni's own help stays free. LynkChat's plan cards show its messages, its answers by LynkAssist and its history.
 - LynkAds' and LynkQuery's approved prices are locked in the code and shown nowhere until the lawyer clears their names.
 - Blueprint sections 122 to 128 are written: LIVE ALERTS, Continue with LynkOmni, SUPPORT, CHAT, LynkAds, LynkQuery and LynkRian, each with its build table, so no section can close with one of them open.
+## v0.433.2 (2026-12-25)
+A faster account page, and screen checks that always finish.
+- The account page opens faster on slow phones: My learning, From your suppliers and Businesses you supply load right after the first screen, and the long footer is drawn just after it, in its own place.
+- LynkVote's two answers fit on a small phone in every language (Kinyarwanda was too wide).
+- A page always carries every word of the parts it loads later. This also brought back nine words the owner's view was missing.
+- GitHub shares the owner's view out over four of its typing checks, so none runs out of time, and downloads the code a second time when the first download is stuck. Three long checks moved to the parts that finish early.
 
 ## v0.433.1 (2026-12-25)
 The checks have everything the tests need.

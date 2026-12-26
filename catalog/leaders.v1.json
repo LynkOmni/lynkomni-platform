@@ -6801,14 +6801,14 @@
     {
      "id": "report_everywhere",
      "leader": "A flagging API a platform wires into its own screens",
-     "lynkomni": "Report on every listing, shop, advert, message, review, job and property advert and profile through one shared part, with the thing reported attached by its id, never retyped; a new kind joins the register first",
+     "lynkomni": "Report on every listing, shop, ad, message, review, job and property ad and profile through one shared part, with the thing reported attached by its id, never retyped; a new kind joins the register first",
      "built": false,
      "build_in": "6"
     },
     {
      "id": "report_forms",
      "leader": "Custom queues by policy",
-     "lynkomni": "The forms of 67.14, 68.14 and 69.14 (marketplaces, a fake voting page, job and property adverts, a fake email, an ad) as rows of one register, each with its questions, urgency and desk",
+     "lynkomni": "The forms of 67.14, 68.14 and 69.14 (marketplaces, a fake voting page, job and property ads, a fake email, an ad) as rows of one register, each with its questions, urgency and desk",
      "built": true,
      "where": "catalog/safety.v1.json things and reasons (each with its urgency, desk and first look); ts/src/safetyview.ts reportFormHtml"
     },

@@ -3035,7 +3035,7 @@
    "family": "lynkquery",
    "min_tier": "pro",
    "trigger": "schedule:weekly",
-   "action": "Name the adverts paid for words the website already leads for, as a draft for LynkAds",
+   "action": "Name the ads paid for words the website already leads for, as a draft for LynkAds",
    "level": "draft",
    "assist": "draft",
    "touches": [],

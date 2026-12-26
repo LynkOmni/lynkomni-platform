@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "3f93d2e85becd44f4dd1506acefa4726fa1115abcb08fa24ca236b6a9a66559f",
+ "source_sha256": "971b0db05a574f13bbf5d892d42d744b21664e09ec7cd4a75883051a512586d2",
  "texts": {
   "adk_asks": "L’inserzionista chiede un nuovo esame",
   "adk_back": "Mostralo di nuovo",
@@ -67,6 +67,10 @@
   "sud_first": "Prima risposta",
   "sud_first_person": "Risolti dalla prima persona",
   "sud_first_team": "Risolti dal primo team",
+  "sud_fr": "Problemi nuovi o cambiati",
+  "sud_fr_give": "Dallo alla squadra",
+  "sud_fr_rule": "Una buona risposta di pratica e riceve questi ticket.",
+  "sud_fr_write": "scriva un ticket di esempio",
   "sud_goal": "Obiettivo: {n}",
   "sud_good": "Bene",
   "sud_h_back": "Di nuovo in fila",
@@ -297,10 +301,6 @@
   "sup_st_part": "Una parte non funziona",
   "sup_st_question": "Solo una domanda",
   "sup_st_trouble": "Funziona con difficoltà",
-  "title": "Assistenza",
-  "sud_fr": "Problemi nuovi o cambiati",
-  "sud_fr_give": "Dallo alla squadra",
-  "sud_fr_rule": "Una buona risposta di pratica e riceve questi ticket.",
-  "sud_fr_write": "scriva un ticket di esempio"
+  "title": "Assistenza"
  }
 }
