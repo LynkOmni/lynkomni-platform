@@ -3508,6 +3508,17 @@
    "section": 5
   },
   {
+   "id": "sh_saver_tool",
+   "kind": "feature",
+   "what": "LynkSaver for a business's own customers: the more different things a customer takes, the less each one costs, in the business's own steps and never below its cost",
+   "places": [
+    "help",
+    "search",
+    "sitemap"
+   ],
+   "section": 5
+  },
+  {
    "id": "sh_work_apps",
    "kind": "feature",
    "what": "Work apps: other companies' apps the team signs in to with a LynkOmni work account, only those the owner allows, with rules for all of them and leavers out within a minute",

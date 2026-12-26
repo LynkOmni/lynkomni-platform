@@ -1387,6 +1387,14 @@
    "side": "external"
   },
   {
+   "address": "/business/settings/saver",
+   "side": "internal"
+  },
+  {
+   "address": "/external/business/settings/saver",
+   "side": "external"
+  },
+  {
    "address": "/business/settings/work-apps",
    "side": "internal"
   },
@@ -2937,6 +2945,14 @@
    "kind": "mirrored"
   },
   {
+   "path": "/business/settings/saver",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/external/business/settings/saver",
+   "kind": "mirrored"
+  },
+  {
    "path": "/business/settings/work-apps",
    "kind": "mirrored"
   },
@@ -3461,6 +3477,10 @@
   {
    "workspace": "/map",
    "storefront": "/external/map"
+  },
+  {
+   "workspace": "/business/settings/saver",
+   "storefront": "/external/business/settings/saver"
   },
   {
    "workspace": "/business/settings/work-apps",

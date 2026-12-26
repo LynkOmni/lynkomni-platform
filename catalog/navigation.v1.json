@@ -630,6 +630,10 @@
     "via": "tap"
    },
    {
+    "screen": "saver_tool",
+    "via": "tap"
+   },
+   {
     "screen": "work_apps",
     "via": "tap"
    },

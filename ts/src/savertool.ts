@@ -24,7 +24,7 @@ export interface StOpts { country: string; tier: SvTier; practice: boolean; role
 const stSum = (a: readonly number[]): number => a.reduce((x, y) => x + y, 0);
 const stDays = (a: string, b: string): number => Math.round((Date.parse(`${b}T00:00:00Z`) - Date.parse(`${a}T00:00:00Z`)) / ST_DAY);
 const stPlus = (a: string, n: number): string => new Date(Date.parse(`${a}T00:00:00Z`) + n * ST_DAY).toISOString().slice(0, 10);
-export const stPrint = (r: StRule): string => shaHex(sha256(shaUtf8(JSON.stringify([r.area, r.by, r.steps, r.least, r.guard, r.margin, r.only, r.not, r.from, r.to, r.branches, r.ceilDay, r.ceilMonth]))));
+export const saverPrint = (r: StRule): string => shaHex(sha256(shaUtf8(JSON.stringify([r.area, r.by, r.steps, r.least, r.guard, r.margin, r.only, r.not, r.from, r.to, r.branches, r.ceilDay, r.ceilMonth]))));
 export const stStart = (area: string, id: string, name: string): StRule => ({ id, name, area, by: "item", steps: SAVER_AREAS[area]!.steps, least: SAVER_REGISTER.least_share_bps, guard: true, margin: 0, only: [], not: [], from: "", to: "", branches: [], ceilDay: 0, ceilMonth: 0 });
 
 export class LiveSaver {
@@ -46,7 +46,7 @@ export class LiveSaver {
   keep(at: string, who: string, r: StRule): string[] {
     if (!this.may(who)) { this.note(at, who, "keep", r.id, false); return ["not_allowed"]; }
     const bad = this.problems(r); if (bad.length) return bad;
-    const old = this.rules.find((x) => x.id === r.id), same = old && stPrint(old) === stPrint(r);
+    const old = this.rules.find((x) => x.id === r.id), same = old && saverPrint(old) === saverPrint(r);
     const kept: StKept = { ...structuredClone(r), on: same ? old.on : false, since: same ? old.since : "", agreed: same ? old.agreed : 0, seen: same ? old.seen : "", by_whom: same ? old.by_whom : "" };
     this.rules = old ? this.rules.map((x) => (x.id === r.id ? kept : x)) : [...this.rules, kept]; this.note(at, who, "keep", r.id); return [];
   }
@@ -58,7 +58,7 @@ export class LiveSaver {
   /** The yes: only after the effect of this very rule was seen, and to the rate that applies after the free days. */
   switchOn(day: string, who: string, id: string, agreedRate: number): string {
     const r = this.rules.find((x) => x.id === id); let bad = "";
-    if (!this.may(who)) bad = "not_allowed"; else if (!r) bad = "no_such_rule"; else if (!this.open(r.area)) bad = "law"; else if (r.seen !== stPrint(r)) bad = "see_effect"; else if (agreedRate !== this.fullRate(r.area)) bad = "see_cut";
+    if (!this.may(who)) bad = "not_allowed"; else if (!r) bad = "no_such_rule"; else if (!this.open(r.area)) bad = "law"; else if (r.seen !== saverPrint(r)) bad = "see_effect"; else if (agreedRate !== this.fullRate(r.area)) bad = "see_cut";
     this.note(day, who, "on", id, !bad); if (bad) return bad; if (!this.first) this.first = day; r!.on = true; r!.since = day; r!.agreed = agreedRate; r!.by_whom = who; return "";
   }
   switchOff(day: string, who: string, id: string): boolean { const r = this.rules.find((x) => x.id === id), ok = this.may(who) && !!r?.on; if (ok) r!.on = false; this.note(day, who, "off", id, ok); return ok; }
@@ -129,7 +129,7 @@ export class LiveSaver {
       out.normal += own; if (hit) { out.touched++; out.given += p.without_saver - pay; out.cut += cut; }
       if (cost === null) out.costKnown = false; else { out.profitBefore += p.without_saver - cost; out.profitAfter += pay - cut - cost; if (hit && pay - cut < cost && p.without_saver >= cost) out.below++; }
     }
-    r.seen = stPrint(r); this.note(at, who, "effect", id); return out;
+    r.seen = saverPrint(r); this.note(at, who, "effect", id); return out;
   }
   mayTry(): boolean { return ST.tiers[this.o.tier].trials; }
   /** After 60 days: did it bring anything? Bigger baskets a day after it was switched on, against the same time before. Never stops by itself. */

@@ -612,6 +612,8 @@
   "/health/ward/shift",
   "/business/apps",
   "/external/business/apps",
+  "/business/settings/saver",
+  "/external/business/settings/saver",
   "/business/settings/work-apps",
   "/external/business/settings/work-apps",
   "/business/settings/passes",
@@ -897,6 +899,7 @@
    "/check",
    "/support-desk",
    "/map",
+   "/business/settings/saver",
    "/business/settings/work-apps",
    "/business/settings/passes",
    "/search-research"

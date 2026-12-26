@@ -9109,6 +9109,7 @@
     "/business/settings/suggestions",
     "/business/settings/forward-by-email",
     "/business/settings/message-wording",
+    "/business/settings/saver",
     "/business/settings/work-apps",
     "/business/settings/passes"
    ]
@@ -9131,6 +9132,7 @@
     "/business/settings/suggestions",
     "/business/settings/forward-by-email",
     "/business/settings/message-wording",
+    "/business/settings/saver",
     "/business/settings/work-apps",
     "/business/settings/passes"
    ]
@@ -9153,6 +9155,7 @@
     "/business/settings/suggestions",
     "/business/settings/forward-by-email",
     "/business/settings/message-wording",
+    "/business/settings/saver",
     "/business/settings/work-apps",
     "/business/settings/passes"
    ]
@@ -11817,6 +11820,7 @@
     "/external/business/settings/suggestions",
     "/external/business/settings/forward-by-email",
     "/external/business/settings/message-wording",
+    "/external/business/settings/saver",
     "/external/business/settings/work-apps",
     "/external/business/settings/passes"
    ]
@@ -16105,6 +16109,7 @@
     "/business/settings/suggestions",
     "/business/settings/forward-by-email",
     "/business/settings/message-wording",
+    "/business/settings/saver",
     "/business/settings/work-apps",
     "/business/settings/passes"
    ]
@@ -16125,6 +16130,7 @@
     "/external/business/settings/suggestions",
     "/external/business/settings/forward-by-email",
     "/external/business/settings/message-wording",
+    "/external/business/settings/saver",
     "/external/business/settings/work-apps",
     "/external/business/settings/passes"
    ]
@@ -16147,6 +16153,7 @@
     "/business/settings/suggestions",
     "/business/settings/forward-by-email",
     "/business/settings/message-wording",
+    "/business/settings/saver",
     "/business/settings/work-apps",
     "/business/settings/passes"
    ]
@@ -16167,6 +16174,7 @@
     "/external/business/settings/suggestions",
     "/external/business/settings/forward-by-email",
     "/external/business/settings/message-wording",
+    "/external/business/settings/saver",
     "/external/business/settings/work-apps",
     "/external/business/settings/passes"
    ]
@@ -16189,6 +16197,7 @@
     "/business/settings/test-copy",
     "/business/settings/forward-by-email",
     "/business/settings/message-wording",
+    "/business/settings/saver",
     "/business/settings/work-apps",
     "/business/settings/passes"
    ]
@@ -16209,6 +16218,7 @@
     "/external/business/settings/test-copy",
     "/external/business/settings/forward-by-email",
     "/external/business/settings/message-wording",
+    "/external/business/settings/saver",
     "/external/business/settings/work-apps",
     "/external/business/settings/passes"
    ]
@@ -16414,6 +16424,7 @@
     "/business/settings/test-copy",
     "/business/settings/suggestions",
     "/business/settings/message-wording",
+    "/business/settings/saver",
     "/business/settings/work-apps",
     "/business/settings/passes"
    ]
@@ -16434,6 +16445,7 @@
     "/external/business/settings/test-copy",
     "/external/business/settings/suggestions",
     "/external/business/settings/message-wording",
+    "/external/business/settings/saver",
     "/external/business/settings/work-apps",
     "/external/business/settings/passes"
    ]
@@ -16456,6 +16468,7 @@
     "/business/settings/test-copy",
     "/business/settings/suggestions",
     "/business/settings/forward-by-email",
+    "/business/settings/saver",
     "/business/settings/work-apps",
     "/business/settings/passes"
    ]
@@ -16476,6 +16489,7 @@
     "/external/business/settings/test-copy",
     "/external/business/settings/suggestions",
     "/external/business/settings/forward-by-email",
+    "/external/business/settings/saver",
     "/external/business/settings/work-apps",
     "/external/business/settings/passes"
    ]
@@ -18397,6 +18411,50 @@
   },
   {
    "host": "app.lynkomni.com",
+   "path": "/business/settings/saver",
+   "trail": [
+    "/",
+    "/business",
+    "/business/settings",
+    "/business/settings/saver"
+   ],
+   "up": "/business/settings",
+   "siblings": [
+    "/business/settings/data-sharing",
+    "/business/settings/tips",
+    "/business/settings/brand",
+    "/business/settings/consents",
+    "/business/settings/test-copy",
+    "/business/settings/suggestions",
+    "/business/settings/forward-by-email",
+    "/business/settings/message-wording",
+    "/business/settings/work-apps",
+    "/business/settings/passes"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/external/business/settings/saver",
+   "trail": [
+    "/external",
+    "/external/business",
+    "/external/business/settings",
+    "/external/business/settings/saver"
+   ],
+   "up": "/external/business/settings",
+   "siblings": [
+    "/external/business/settings/data-sharing",
+    "/external/business/settings/consents",
+    "/external/business/settings/test-copy",
+    "/external/business/settings/suggestions",
+    "/external/business/settings/forward-by-email",
+    "/external/business/settings/message-wording",
+    "/external/business/settings/work-apps",
+    "/external/business/settings/passes"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
    "path": "/business/settings/work-apps",
    "trail": [
     "/",
@@ -18414,6 +18472,7 @@
     "/business/settings/suggestions",
     "/business/settings/forward-by-email",
     "/business/settings/message-wording",
+    "/business/settings/saver",
     "/business/settings/passes"
    ]
   },
@@ -18434,6 +18493,7 @@
     "/external/business/settings/suggestions",
     "/external/business/settings/forward-by-email",
     "/external/business/settings/message-wording",
+    "/external/business/settings/saver",
     "/external/business/settings/passes"
    ]
   },
@@ -18456,6 +18516,7 @@
     "/business/settings/suggestions",
     "/business/settings/forward-by-email",
     "/business/settings/message-wording",
+    "/business/settings/saver",
     "/business/settings/work-apps"
    ]
   },
@@ -18476,6 +18537,7 @@
     "/external/business/settings/suggestions",
     "/external/business/settings/forward-by-email",
     "/external/business/settings/message-wording",
+    "/external/business/settings/saver",
     "/external/business/settings/work-apps"
    ]
   },

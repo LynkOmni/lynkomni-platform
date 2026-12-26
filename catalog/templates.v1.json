@@ -493,6 +493,9 @@
   "own_apps": {
    "template": "list"
   },
+  "saver_tool": {
+   "template": "settings"
+  },
   "work_apps": {
    "template": "settings"
   },

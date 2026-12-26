@@ -47,6 +47,7 @@ import type { AskRow, DeskLook } from "../../../ts/src/tracklinks.js";
 import type { TowerLook } from "../../../ts/src/trackview.js";
 import { SHARED_PAGES, sampleShared, sharedPage, sharedAct, sharedInput, plansLimitsHtml } from "../../../ts/src/sharedview.js";
 import type { PlansPage, PpLook, PpProduct } from "../../../ts/src/planspage.js";
+import type { SaverTool, SxLook } from "../../../ts/src/savertoolview.js";
 import type { SharedLook, SharedPage, ConsentLink } from "../../../ts/src/sharedview.js";
 import { LeaveGuard, ScreenTrail, wireBrowserBar } from "../../../ts/src/history.js";
 import { OwnRoles } from "../../../ts/src/ownroles.js";
@@ -67,11 +68,11 @@ const SIDE_W = 200;   // px of room the 220 px sidebar gives its brand place (si
 
 interface Auto { id: string; level: string; assist: string | null; trigger: string; min_tier: string | null; default: string }
 declare const DATA: Build & { saverPlans: PpProduct[]; automations: Auto[]; autoSystem: { days: number; maxPerDay: number; afterHours: number }; planLimits: Record<string, Record<string, Record<string, number | null>>>; consentLinks: ConsentLink[]; launcher: { family: string; name: string; app: string }[]; taxBp: Record<string, number>; sgFamilies: Record<string, { name: string; from_cents: number }> };
-type Page = "today" | "sales" | "devices" | "staff" | "commissions" | "automations" | "sharing" | "tracking" | SharedPage | "plans" | "suggestions" | "work_apps" | "passes";
-const PAGES: Page[] = ["today", "sales", "devices", "staff", "commissions", "automations", "sharing", "tracking", ...SHARED_PAGES, "plans", "suggestions", "work_apps", "passes"];
+type Page = "today" | "sales" | "devices" | "staff" | "commissions" | "automations" | "sharing" | "tracking" | SharedPage | "plans" | "saver_tool" | "suggestions" | "work_apps" | "passes";
+const PAGES: Page[] = ["today", "sales", "devices", "staff", "commissions", "automations", "sharing", "tracking", ...SHARED_PAGES, "plans", "saver_tool", "suggestions", "work_apps", "passes"];
 const PATH: Record<Page, string> = { today: "/business", sales: "/pos/sales", devices: "/business/devices", staff: "/business/team", commissions: "/business/agent-earnings", automations: "/business/automations", sharing: "/business/settings/data-sharing", tracking: "/tracking",
   calendar: "/business/calendar", contacts: "/business/contacts", recycle_bin: "/business/recycle-bin", audit: "/business/audit", consents: "/business/settings/consents", test_copy: "/business/settings/test-copy", plans: "/business/plans",
-  role_inbox: "/business/team-inbox", broadcast: "/business/urgent-messages", message_results: "/business/message-results", email_in: "/business/settings/forward-by-email", message_wording: "/business/settings/message-wording", suggestions: "/business/settings/suggestions", work_apps: "/business/settings/work-apps", passes: "/business/settings/passes" };
+  role_inbox: "/business/team-inbox", broadcast: "/business/urgent-messages", message_results: "/business/message-results", email_in: "/business/settings/forward-by-email", message_wording: "/business/settings/message-wording", saver_tool: "/business/settings/saver", suggestions: "/business/settings/suggestions", work_apps: "/business/settings/work-apps", passes: "/business/settings/passes" };
 const TIERS = ["free", "plus", "pro", "max"] as const;
 const S: PanelState & { page: Page; off: Set<string>; why: string; sharing: Set<string>; notice: string; launcher: boolean; place: string; office: string } =
   { online: true, fail: false, type: "shop", tier: "plus", country: "", realUser: false, practice: false, dark: false, lang: "en", page: "today", off: new Set(), why: "", sharing: new Set(), notice: "", launcher: false, place: "", office: "" };
@@ -339,9 +340,18 @@ function plansOwner(): string {
     return { family, tier, limits: Object.entries(tiers[tier] ?? {}).map(([key, limit]) => ({ key, limit, used: key === "customers" ? 37 : 12 })) }; });
   return `<h1>${esc(t("sv_plans_limits"))}</h1>${PLP.page(plpLook())}${plansLimitsHtml(rows, shvLook())}`;
 }
+/** LynkSaver for the business's own customers (SAVER everywhere, part 4): sample goods, sample sales and one discount that is on. */
+let SX_MADE: SaverTool | null = null;
+function sxt(): SaverTool {
+  const cur = C.pack().currency; if (SX_MADE?.currency === cur) return SX_MADE;
+  const g: [string, string, number, number][] = [["rice", t("p_rice"), 1800, 1350], ["beans", t("p_beans"), 2000, 1500], ["oil", t("p_oil"), 3500, 2800], ["sugar", t("p_sugar"), 1900, 1450], ["soap", t("p_soap"), 800, 500], ["water", t("p_water"), 1000, 600]];
+  SX_MADE = new (late<typeof SaverTool>("SaverTool"))(g.map(([id, name, price, cost]) => ({ id, name, price, cost })), ["lynkpos.sale", "lynkcheckout.basket", "lynkinv.contracts"], "pro", [["rice", "oil", "sugar"], ["soap"], ["rice", "beans", "oil", "sugar", "soap"], ["water", "soap"], ["beans", "oil", "water"], ["oil"]], cur).sample("2026-10-15", t("sx_name_hint")); return SX_MADE;
+}
+const sxLook = (): SxLook => ({ t: (k, v) => t(k, v), money: (n) => C.money(n), locale: C.locale(), today: "2026-11-25", may: true, label: (f) => nameOf(f), esc, per: 10 ** (new Intl.NumberFormat("en", { style: "currency", currency: C.pack().currency }).resolvedOptions().maximumFractionDigits ?? 2), btn: "primary", ghost: "secondary" });
+function saverToolOwner(): string { if (!lateReady()) { whenLate(() => draw()); return `<h1>${esc(t("sx_title"))}</h1>${skeletonHtml("list", t("loading"))}`; } return `<h1>${esc(t("sx_title"))}</h1>${sxt().page(sxLook())}`; }
 const LABEL: Record<Page, string> = { today: "home", sales: "sales", devices: "devices", staff: "staff_shifts", commissions: "agent_commissions", automations: "automations", sharing: "data_sharing", tracking: "trk_tower",
   calendar: "sv_calendar", contacts: "sv_contacts", recycle_bin: "sv_recycle_bin", audit: "sv_audit", consents: "sv_consents", test_copy: "sv_test_copy", plans: "sv_plans_limits",
-  role_inbox: "sv_role_inbox", broadcast: "sv_broadcast", message_results: "sv_message_results", email_in: "sv_email_in", message_wording: "sv_message_wording", suggestions: "cx_title", work_apps: "pm_wa_title", passes: "ps_b_title" };
+  role_inbox: "sv_role_inbox", broadcast: "sv_broadcast", message_results: "sv_message_results", email_in: "sv_email_in", message_wording: "sv_message_wording", saver_tool: "sx_title", suggestions: "cx_title", work_apps: "pm_wa_title", passes: "ps_b_title" };
 const DSH = panelShell({
   st: S, t, icon, clock: (ms) => C.clock(ms),
   native: () => (DATA.i18n[S.lang]?.native ?? S.lang), region: () => (C.pack().sample ? t("sample_country") : C.pack().name), currency: () => C.pack().currency,
@@ -365,7 +375,7 @@ const work = (): WorkService | null => (WORK_SERVICES as readonly string[]).incl
 const office = (): OfficeService | null => (OFFICE_SERVICES as readonly string[]).includes(S.place) ? (S.place as OfficeService) : null;
 function page(): string { const o = office(), w0 = work(); if ((o || w0) && !lateReady()) { whenLate(() => draw()); return `<div class="of-room">${skeletonHtml("list", t("loading"))}</div>`; }   // the later part is still arriving
   if (o === "lynkexchange" && xdWaits()) { WY.now = Math.floor(Date.now() / 1000); WY.online = S.online; return `<div class="of-room"><div class="xd-step">${stepUpHtml(wyLook(), WY)}</div></div>`; }
-  if (o) return `<div class="of-room">${sgRoom(o, OV.draw(o, S.office || OV.pages(o)[0]!.id))}</div>`; const w = work(); if (w) return `<div class="of-room">${sgRoom(w, WV.draw(w, S.office || WV.pages(w)[0]!.id))}</div>`; return S.place ? placePage() : (SHARED_PAGES as readonly string[]).includes(S.page) ? sharedOwner(S.page as SharedPage) : S.page === "plans" ? plansOwner() : ({ today, sales, devices, staff, commissions, automations, sharing, tracking, suggestions: sgPage, work_apps: waPage, passes: psPage } as Record<string, () => string>)[S.page]!(); }
+  if (o) return `<div class="of-room">${sgRoom(o, OV.draw(o, S.office || OV.pages(o)[0]!.id))}</div>`; const w = work(); if (w) return `<div class="of-room">${sgRoom(w, WV.draw(w, S.office || WV.pages(w)[0]!.id))}</div>`; return S.place ? placePage() : (SHARED_PAGES as readonly string[]).includes(S.page) ? sharedOwner(S.page as SharedPage) : S.page === "plans" ? plansOwner() : ({ today, sales, devices, staff, commissions, automations, sharing, tracking, saver_tool: saverToolOwner, suggestions: sgPage, work_apps: waPage, passes: psPage } as Record<string, () => string>)[S.page]!(); }
 
 // ---- the app shell on a computer: the two-level side bar (INTERFACE UPDATE 73.3, ts/src/appshell.ts) ---------------------------
 const look: BarLook = { t, icon: (id) => icon(id) };
@@ -375,7 +385,7 @@ const RAIL_CURRENT: Partial<Record<Page, string>> = { today: "home", tracking: "
 /** This view's pages in the register's fixed order: Overview, the lists, Automations, Settings. */
 const SLOT: Record<Page, string> = { today: "overview", sales: "list", devices: "list", staff: "list", commissions: "list", automations: "automations", sharing: "settings", tracking: "list",
   calendar: "list", contacts: "list", recycle_bin: "settings", audit: "reports", consents: "settings", test_copy: "settings", plans: "settings",
-  role_inbox: "list", broadcast: "list", message_results: "reports", email_in: "settings", message_wording: "settings", suggestions: "settings", work_apps: "settings", passes: "settings" };
+  role_inbox: "list", broadcast: "list", message_results: "reports", email_in: "settings", message_wording: "settings", saver_tool: "settings", suggestions: "settings", work_apps: "settings", passes: "settings" };
 const MINE = MINE_ON();
 const nameOf = (f: string): string => DATA.launcher.find((x) => x.family === f)?.name ?? (f === "own_apps" ? t("of_page_ow_use") : f);
 const appOf = (f: string): string => DATA.launcher.find((x) => x.family === f)?.app ?? "";
@@ -434,6 +444,7 @@ function act(a: string): void {
   if (a.startsWith("ad:why:")) { AD.why = !AD.why; draw(); return; }
   if (a.startsWith("ad:report:")) { AD.reported = true; draw(); return; }
   const [k = "", v = ""] = a.split(":");
+  if (lateReady() && a.startsWith("sx:") && sxt().act(a, sxLook())) { draw(); document.querySelector<HTMLElement>(`#screen [data-act="${CSS.escape(a)}"]`)?.focus({ preventScroll: true }); return; }
   if (plpAct(a)) return;                                             // LynkSaver: the orbit, its panel and the Plans page
   if (menuNoticeAct(a)) { draw(); return; }                          // MENU ORDER: the one-time "Menus are now A to Z" notice
   if (SG.act(a, S.online)) { draw(); return; }                       // a suggestion card's choice, a first-open pick or the owner's switches
@@ -538,12 +549,14 @@ function main(): void {
     if (b.classList.contains("dsh-scrim") && tg.closest("[data-stop]")) return; if (!DSH.act(a)) act(a); });
   document.addEventListener("input", (e) => { const el = e.target as HTMLInputElement;
     if (el.dataset["waIn"]) { if (el.type !== "checkbox" && el.tagName !== "SELECT") WA.input(el.dataset["waIn"], el.value, el.checked); return; }
+    if ((el.dataset["in"] ?? "").startsWith("sx:")) { sxt().input(el.dataset["in"] ?? "", el.type === "checkbox" ? String(el.checked) : el.value); return; }
     if ((el.dataset["in"] ?? "").startsWith("ps:")) { if (el.tagName !== "SELECT") PD.input((el.dataset["in"] ?? "").slice(3), el.value); return; }
     if ((el.dataset["in"] ?? "").startsWith("wy:")) { WY_TYPED[el.id] = el.value; waysInput(WY, el.dataset["in"] ?? "", el.value, el.checked); waysTyped(document, WY, el.dataset["in"] ?? "", t); return; }
     if (el.dataset["in"] === "or:name") { OR.input("or:name", el.value); return; }
     if (el.id === "ofSearch" && lateReady()) { OV.search(el.value); keepFocus(el.id); return; }
     const k = el.dataset["in"] ?? ""; if (k.startsWith("shv:")) { if (sharedInput(SHV, k, el.value)) draw(); return; } if (trkInput(k, el.value)) { keepFocus(el.id); return; } if (lateReady() && WV.input(k, el.value)) { keepFocus(el.id); return; } if (OV.input(k, el.value)) { keepFocus(el.id); return; } DSH.input(el); });
   document.addEventListener("change", (e) => { const el = e.target as HTMLSelectElement;
+    if (el.dataset["in"]?.startsWith("sx:")) { const c = el as unknown as HTMLInputElement; sxt().input(el.dataset["in"], c.type === "checkbox" ? String(c.checked) : el.value); return; }
     if (el.dataset["pmIn"]) { pmChange(el.dataset["pmIn"], el.value); return; }
     if (el.dataset["act"]?.startsWith("ps:")) { psAct(el.dataset["act"].slice(3)); return; }
     if (el.dataset["in"]?.startsWith("ps:")) { if (PD.input(el.dataset["in"].slice(3), el.value)) draw(); return; }

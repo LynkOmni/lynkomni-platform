@@ -1550,6 +1550,16 @@
    "path": "/business/apps"
   },
   {
+   "id": "saver_tool",
+   "blueprint": "SAVER everywhere 4",
+   "items": [
+    "discounts",
+    "effect",
+    "try"
+   ],
+   "path": "/business/settings/saver"
+  },
+  {
    "id": "work_apps",
    "blueprint": "101",
    "items": [
