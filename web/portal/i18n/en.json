@@ -474,7 +474,7 @@
   "su_why_row_price": "Type a price above zero.",
   "su_why_row_twice": "This item is in the list twice.",
   "su_why_row_unit": "The unit is not the one in the agreement.",
-  "su_why_rows": "Add at least one row, and no more than 20,000.",
+  "su_why_rows": "Add at least one row, and no more than 20000.",
   "su_why_ship_more": "That is more than was ordered.",
   "su_why_staff": "Only an owner or a manager accepts what suppliers send.",
   "su_why_state": "This cannot be done now.",

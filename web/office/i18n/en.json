@@ -4170,7 +4170,7 @@
   "dr_why_due": "A task needs a real date, today or later.",
   "dr_why_meeting": "Give a title, a date and time from now on, and a length in minutes.",
   "dr_why_mention": "You can mention only people on this deal's team. Add them to the team first.",
-  "dr_why_note": "Write the note first, up to 4,000 characters.",
+  "dr_why_note": "Write the note first, up to 4000 characters.",
   "dr_why_open_tasks": "This person still has open tasks. Hand them over first.",
   "dr_why_own": "Each person connects only their own email and calendar.",
   "dr_why_own_note": "Only the person who wrote a note can take it back.",

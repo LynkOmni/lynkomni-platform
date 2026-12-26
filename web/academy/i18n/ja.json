@@ -47,7 +47,7 @@
   "ac_cards": "覚えるカード",
   "ac_cards_due": "今日復習するカード: {n}",
   "ac_cards_rule": "覚えたカードは後でまた出ます。ほかのカードは明日また出ます。",
-  "ac_cert_code": "コードを確認",
+  "ac_cert_code": "確認コード",
   "ac_cert_expired": "終了",
   "ac_cert_expiring": "まもなく終了",
   "ac_cert_rule": "修了証はコードで誰でも確認できます。点数が表示されることはありません。",

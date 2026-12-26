@@ -1,7 +1,7 @@
 /** The settings every map shares (ts/src/maptools.ts, MAP): measuring, heat, layers, near me, areas for no internet and replay. */
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { MapOffer, MapTools, mtCellFor, mtHeat, mtShown } from "../src/maptools.js";
+import { MapOffer, mtCrosses, MapTools, mtCellFor, mtHeat, mtShown } from "../src/maptools.js";
 import { mwLand } from "../src/mapworld.js";
 import type { LocPlace } from "../src/location.js";
 
@@ -34,4 +34,13 @@ test("road news: the newest first, who says so, and gone from the map when it is
   const O = new MapOffer({ ...base, me: () => null, clock: (t) => `t${t}`, when: (t) => `d${t}` }), o = { news: [{ at: [1, 2] as LocPlace, kind: "flood" as const, t: 5, sure: false }, { at: [3, 4] as LocPlace, kind: "closed" as const, t: 9, sure: true }] }, h = O.html(o, []);
   assert.ok(h.indexOf("mp_r_closed") < h.indexOf("mp_r_flood")); assert.ok(h.includes('mp_news_sure{"time":"d9"}')); assert.ok(h.includes('mp_news_one{"time":"d5"}')); assert.ok(h.includes('data-near="3,4"'));
   O.act("news", ""); assert.equal(O.road, false); assert.ok(!O.html(o, []).includes("mp_r_flood")); assert.ok(!O.html({}, []).includes("mp_news"));
+});
+
+test("a person's own area: named, never crossing itself, kept beside the maps for no internet, and all in it chosen with one press", () => {
+  let kept: string | null = JSON.stringify([{ name: "Town", box: { south: 0, north: 1, west: 0, east: 1 }, saved: 1, roads: 2, text: "x" }]); let shown = 0; const net = mwLand().city().net, h = { ...base, now: () => 1_800_000_000, net: () => net, box: () => ({ south: 0, north: 1, west: 0, east: 1 }), look: () => undefined, fit: (p: readonly LocPlace[]) => { shown = p.length; }, keep: (_k: "areas", v: string) => { kept = v; }, kept: () => kept, places: [] };
+  const M = new MapTools(h), items = [{ id: "in", at: [5_000, 5_000] as LocPlace }, { id: "on", at: [6_000, 4_000] as LocPlace }, { id: "out", at: [15_000, 5_000] as LocPlace }];
+  M.act("draw", ""); for (const p of [[0, 0], [10_000, 10_000], [10_000, 0], [0, 10_000]] as LocPlace[]) M.tap(p); assert.ok(mtCrosses(M.points)); M.act("dsave", ""); assert.ok(M.drawHtml().includes("mp_d_name")); M.name = " North "; M.act("dsave", ""); assert.ok(M.drawHtml().includes("mp_d_cross")); assert.equal(M.drawn.length, 0);
+  M.points = [[0, 0], [0, 10_000], [10_000, 10_000], [10_000, 0]]; assert.equal(mtCrosses(M.points), false); M.act("dsave", ""); assert.equal(M.drawn[0]!.name, "North"); assert.equal(M.drawing, false); assert.equal(M.measuring, false);
+  assert.ok(M.drawnHtml({ items, act: "p:cust" }).includes('data-act="p:cust:in+on"')); assert.ok(M.drawnHtml({ items, act: "p:cust" }).includes('mp_d_n{"n":"2"}')); assert.ok(!M.drawnHtml({ items }).includes("mp_d_all")); M.act("dsee", "0"); assert.equal(shown, 4);
+  const other = new MapTools(h); assert.equal(other.drawn.length, 1); assert.equal(other.saved.length, 1, "the map for no internet is still there"); other.act("ddrop", "0"); M.again(); assert.equal(M.drawn.length, 0); assert.equal(M.saved.length, 1);
 });

@@ -474,7 +474,7 @@
   "su_why_row_price": "请输入大于零的价格。",
   "su_why_row_twice": "此商品在列表中出现了两次。",
   "su_why_row_unit": "单位与协议不符。",
-  "su_why_rows": "请至少添加一行，且不超过 20,000 行。",
+  "su_why_rows": "请至少添加一行，且不超过 20000 行。",
   "su_why_ship_more": "超过了订购数量。",
   "su_why_staff": "只有所有者或经理才能接受供应商发送的内容。",
   "su_why_state": "现在无法执行此操作。",

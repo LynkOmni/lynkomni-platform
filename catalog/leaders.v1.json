@@ -3380,7 +3380,7 @@
     {
      "id": "street_data",
      "leader": "Own street maps of nearly every country, updated daily",
-     "lynkomni": "Not yet: LynkOmni's own street map from open data, updated every day",
+     "lynkomni": "Not yet: LynkOmni's own street map and open place data for every country, updated every day",
      "built": false,
      "build_in": "7B"
     },
@@ -3394,16 +3394,16 @@
     {
      "id": "live_traffic",
      "leader": "Live traffic from very many devices",
-     "lynkomni": "Not yet: speeds from LynkOmni's own vehicles from five up, a traffic partner per country",
-     "built": false,
-     "build_in": "7B"
+     "lynkomni": "Speeds now by road and direction from five vehicles up that chose to share them, on every map, in the route's time and round a jam; a partner per country joins once signed; proven on samples only",
+     "built": true,
+     "where": "ts/src/maptraffic.ts; services/map_cloud.py traffic"
     },
     {
      "id": "places",
      "leader": "Hundreds of millions of places with hours, photos and reviews",
-     "lynkomni": "Not yet: open place data joined with LynkMarket, Storefront and LynkPOS businesses, and reviews only from real customers",
-     "built": false,
-     "build_in": "7B"
+     "lynkomni": "Businesses put themselves on the map with their words, hours and gate photo; found by what they offer, open and nearest first, stars only from five reviews of real buyers; open place data for every country comes with LynkOmni's own street map",
+     "built": true,
+     "where": "ts/src/mapshops.ts; services/map_cloud.py businesses"
     },
     {
      "id": "map_api",

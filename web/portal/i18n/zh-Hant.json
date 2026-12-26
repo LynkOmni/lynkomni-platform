@@ -474,7 +474,7 @@
   "su_why_row_price": "請輸入大於零的價格。",
   "su_why_row_twice": "此商品在清單中出現了兩次。",
   "su_why_row_unit": "單位與協議不符。",
-  "su_why_rows": "請至少新增一列，且不超過 20,000 列。",
+  "su_why_rows": "請至少新增一列，且不超過 20000 列。",
   "su_why_ship_more": "超過了訂購數量。",
   "su_why_staff": "只有擁有者或經理才能接受供應商傳送的內容。",
   "su_why_state": "現在無法執行此操作。",

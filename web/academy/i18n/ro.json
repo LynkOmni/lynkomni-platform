@@ -47,7 +47,7 @@
   "ac_cards": "Cartonașe de ținut minte",
   "ac_cards_due": "Cartonașe de repetat azi: {n}",
   "ac_cards_rule": "Cartonașele știute revin mai târziu. Celelalte revin mâine.",
-  "ac_cert_code": "Verificați codul",
+  "ac_cert_code": "Cod de verificare",
   "ac_cert_expired": "Expirat",
   "ac_cert_expiring": "Expiră curând",
   "ac_cert_rule": "Oricine poate verifica un certificat după codul lui. Notele dumneavoastră nu apar niciodată.",

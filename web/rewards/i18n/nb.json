@@ -276,7 +276,7 @@
   "rw_why_over": "Den siste dagen er passert.",
   "rw_why_own": "Ingen endrer sine egne poeng. Be noen andre.",
   "rw_why_percent": "Ekstra poeng er fra 0 til 200%.",
-  "rw_why_points": "Poeng krever et beløp over null og 1 til 1,000 poeng for det.",
+  "rw_why_points": "Poeng krever et beløp over null og 1 til 1000 poeng for det.",
   "rw_why_points_first": "Nivåer og belønninger krever poeng. Fyll ut poengene først.",
   "rw_why_pot": "Si hvor mange poeng tilbudet kan gi i alt.",
   "rw_why_prize": "Velg poeng eller en belønning, ikke begge.",

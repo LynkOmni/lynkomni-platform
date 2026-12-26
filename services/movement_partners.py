@@ -130,8 +130,12 @@ class SandboxIotSim(IotSim):
 class WeatherData:
     """Wind and wave forecasts along a planned way, hour by hour, for LynkMotion Sea and Air. Whole numbers only: seconds,
     millimetres a second and millimetres. The answer always carries its source and the time it was made; LynkMotion reads it
-    against the owner's own limits and never calls anything safe."""
+    against the owner's own limits and never calls anything safe. LynkMap asks for the rain (MAP 46) at places of a way, in
+    thousandths of a millimetre for each hour: only places and hours are asked about, never a person or a vehicle."""
     def forecast(self, way, from_t, to_t):
+        raise NotImplementedError
+
+    def rain(self, places, from_t, to_t):
         raise NotImplementedError
 
 
@@ -147,6 +151,15 @@ class SandboxWeather(WeatherData):
         hours = min(self.MAX_HOURS, (to_t - from_t + 3599) // 3600)
         return {"ok": True, "source": "Sample", "made": from_t, "status": "sandbox",
                 "hours": [{"t": from_t + h * 3600, "wind_mms": 4000, "wave_mm": 500} for h in range(hours + 1)]}
+
+    def rain(self, places, from_t, to_t):
+        if not places or to_t <= from_t:
+            return {"ok": False, "reason": "nothing_asked"}
+        if any(not (isinstance(a, int) and isinstance(b, int) and abs(a) <= 90_000_000 and abs(b) <= 180_000_000) for a, b in places):
+            return {"ok": False, "reason": "place"}
+        first = from_t - from_t % 3600; hours = min(self.MAX_HOURS, (to_t - first + 3599) // 3600)
+        return {"ok": True, "source": "Sample", "made": from_t, "status": "sandbox",
+                "cells": [{"at": [a, b], "hours": [{"t": first + h * 3600, "um": 2000 if h < 2 else 0} for h in range(hours)]} for a, b in places]}
 
 
 class DroneZones:
@@ -185,6 +198,21 @@ class SandboxWarnings(OfficialWarnings):
             "<status>Actual</status><msgType>Alert</msgType><scope>Public</scope><info><language>en</language><category>Met</category><event>Flood</event>"
             f"<severity>Severe</severity><effective>{at(0)}</effective><expires>{at(14400)}</expires><senderName>Sample weather service</senderName>"
             "<headline>Flood warning</headline><instruction>Move to higher ground.</instruction><area><areaDesc>Sample area</areaDesc><circle>0,0 5</circle></area></info></alert>"]}
+
+
+class TrafficData:
+    """Live speeds from a traffic partner (MAP): asked about an area and roads, never about a person or a vehicle. The answer gives whole
+    millimetres a second for each road and direction with its source and time; services/map_cloud.py keeps LynkOmni's own speeds first."""
+    def speeds(self, south, west, north, east, roads, now):
+        raise NotImplementedError
+
+
+class SandboxTraffic(TrafficData):
+    """SANDBOX: a clearly labelled slow sample speed for each road asked about; real speeds come only from the partner."""
+    def speeds(self, south, west, north, east, roads, now):
+        if not all(isinstance(x, int) for x in (south, west, north, east)) or south >= north or west >= east:
+            return {"ok": False, "reason": "box"}
+        return {"ok": True, "source": "Sample", "made": now, "status": "sandbox", "speeds": [{"road": r, "on": True, "mms": 4_000} for r in roads]}
 
 
 class VehicleRegister:

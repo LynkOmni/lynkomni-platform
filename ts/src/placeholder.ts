@@ -190,11 +190,13 @@ export function counterText(len: number, max: number, el: Element): string { ret
 
 /** Drafts are kept only for a person's own typing on their own device or a staff screen, never on an answer a customer types on a
  *  shared device (the next person must never see it), and never for a sensitive field. */
+/** For a part that draws itself again without its page: only the pictures. */
+export function showPictures(root: HTMLElement): void { for (const box of root.getElementsByClassName("ph-pic")) phPicture(box as HTMLElement); }
 /** Run after every draw: counters, reasons on disabled fields, drafts offered back and recent searches. */
 export function enhanceFields(root: HTMLElement, t: (k: string) => string): void {
   if (typeof document === "undefined") return;
   phWireFields(t);
-  for (const box of root.getElementsByClassName("ph-pic")) phPicture(box as HTMLElement);
+  showPictures(root);
   // one pass over the form fields only (most screens have few or none), so a draw stays inside its tap budget
   const fields = root.getElementsByTagName("input").length + root.getElementsByTagName("textarea").length + root.getElementsByTagName("select").length;
   if (!fields) return;

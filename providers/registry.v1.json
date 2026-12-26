@@ -3437,7 +3437,7 @@
    "sandbox": "services.movement_partners:SandboxWeather",
    "needed_from_provider": [
     "commercial weather data agreement",
-    "hourly wind and wave forecasts by place",
+    "hourly wind, wave and rain forecasts by place",
     "attribution rules",
     "price inside the plan or shown first"
    ],
@@ -3451,7 +3451,7 @@
     "visual": "state-coming-soon",
     "message": "Coming to your country soon."
    },
-   "notes": "LOCATION UPDATE (blueprint 91, section 7B): LynkMotion Sea and Air. Read against the owner's own limits; an old or missing forecast is unknown and nothing is ever called safe.",
+   "notes": "LOCATION UPDATE (blueprint 91, section 7B): LynkMotion Sea and Air. LynkMap asks it for the rain on a way (MAP 46): a few rounded places and hours, never a person. Read against the owner's own limits; an old or missing forecast is unknown and nothing is ever called safe.",
    "integrate": [
     "Sign the agreement through the Partner Hub and get sandbox credentials",
     "Write the real adapter next to the sandbox one behind the same interface",
@@ -4057,6 +4057,41 @@
     "message": "Coming to your country soon."
    },
    "notes": "LynkAds (owner, 2026-12-25): the business uses its own account and the platform charges it directly; LynkOmni pays and holds nothing. Each platform joins on its own through the Partner Hub. Never betting ads.",
+   "integrate": [
+    "Sign the agreement through the Partner Hub and get sandbox credentials",
+    "Write the real adapter next to the sandbox one behind the same interface",
+    "Run the shared tests against both adapters",
+    "Set status to contract_signed, then the country switches on by itself"
+   ],
+   "who_pays": "user"
+  },
+  {
+   "id": "traffic_data",
+   "name": "Live traffic speeds",
+   "kind": "traffic_data",
+   "used_by": [
+    "traffic_data"
+   ],
+   "countries": "all",
+   "status": "sandbox",
+   "interface": "services.movement_partners:TrafficData",
+   "sandbox": "services.movement_partners:SandboxTraffic",
+   "needed_from_provider": [
+    "live speeds by road and direction, with their time",
+    "permission to show them on LynkOmni's own map, with the attribution text",
+    "the price per request"
+   ],
+   "placeholders": [
+    {
+     "file": "services/movement_partners.py",
+     "token": "SandboxTraffic"
+    }
+   ],
+   "when_off": {
+    "visual": "state-coming-soon",
+    "message": "Coming to your country soon."
+   },
+   "notes": "MAP (blueprint 120, section 7B): LynkMap. The partner's speeds stand beside those learned from LynkOmni's own vehicles, which come first where enough passed. Only an area is asked about, never a person or a vehicle.",
    "integrate": [
     "Sign the agreement through the Partner Hub and get sandbox credentials",
     "Write the real adapter next to the sandbox one behind the same interface",

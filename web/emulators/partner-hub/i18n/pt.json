@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "79abcc6110775e788cd9deb4cb6ca9a9c8de9b1c76da3bb50e4806a1a87d5f85",
+ "source_sha256": "83be5cee85ada7653830efb83b5736f6353a723f8c2cc90cab827c9e2fa62c88",
  "texts": {
   "hub_act_add_keys": "Chaves adicionadas",
   "hub_act_add_provider": "Fornecedor adicionado",
@@ -262,6 +262,7 @@
   "hub_slot_tap_to_pay": "Pagar sem contacto com o telemóvel",
   "hub_slot_tax_filing": "Entrega de declarações de impostos",
   "hub_slot_toll_network": "Redes de portagem",
+  "hub_slot_traffic_data": "Trânsito em direto",
   "hub_slot_transport_data": "Dados de posição de navios e estado de voos",
   "hub_slot_travel_activities_supplier": "Fornecedor de atividades",
   "hub_slot_travel_cover_partner": "Parceiro de seguro de viagem",

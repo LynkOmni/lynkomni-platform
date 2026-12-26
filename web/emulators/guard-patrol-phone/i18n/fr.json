@@ -7,7 +7,7 @@
  "source_sha256": "35e5df17e35467a90c6d7f10cac8436006ede81e2e8985fce9dc086be9403cc5",
  "texts": {
   "pat_alarms": "Alarmes",
-  "pat_ask": "Prévenir maintenant le propriétaire, les gérants et la salle de contrôle ?",
+  "pat_ask": "Prévenir maintenant le propriétaire, les responsables et la salle de contrôle ?",
   "pat_count": "Points vus : {n} sur {m}",
   "pat_done": "Ronde terminée à {time}",
   "pat_due": "Prévue à {time}",

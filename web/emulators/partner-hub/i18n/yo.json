@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "79abcc6110775e788cd9deb4cb6ca9a9c8de9b1c76da3bb50e4806a1a87d5f85",
+ "source_sha256": "83be5cee85ada7653830efb83b5736f6353a723f8c2cc90cab827c9e2fa62c88",
  "texts": {
   "hub_act_add_keys": "A ti fi kọ́kọ́rọ́ kún un",
   "hub_act_add_provider": "A ti fi olùpèsè kún un",
@@ -262,6 +262,7 @@
   "hub_slot_tap_to_pay": "Fọwọ́kàn láti sanwó pẹ̀lú fóònù",
   "hub_slot_tax_filing": "Fífi ìkéde owó orí ránṣẹ́",
   "hub_slot_toll_network": "Àwọn ìsokọ́ra owó ọ̀nà",
+  "hub_slot_traffic_data": "Ìrìnnà ọkọ̀ báyìí",
   "hub_slot_transport_data": "Dátà ipò ọkọ̀ ojú-omi àti ipò ọkọ̀ òfurufú",
   "hub_slot_travel_activities_supplier": "Olùpèsè ìgbòkègbodò",
   "hub_slot_travel_cover_partner": "Alábàáṣiṣẹ́ ìdánilójú ìrìnàjò",

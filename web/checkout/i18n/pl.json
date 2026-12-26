@@ -53,7 +53,7 @@
   "ck_c_start": "Zacznij subskrypcję",
   "ck_c_stop": "Zatrzymaj subskrypcję",
   "ck_c_stopped": "Twoja subskrypcja została zatrzymana. Nie pobierzemy więcej płatności.",
-  "ck_c_tax": "Podatkowa",
+  "ck_c_tax": "Podatek",
   "ck_c_tax_in": "Podatek zawarty w cenach",
   "ck_c_told": "Powiemy Ci przed każdą płatnością. Możesz przestać w każdej chwili.",
   "ck_c_trial": "Najpierw dni za darmo: {n}",

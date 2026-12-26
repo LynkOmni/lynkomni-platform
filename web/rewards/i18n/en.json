@@ -276,7 +276,7 @@
   "rw_why_over": "The last day has passed.",
   "rw_why_own": "Nobody changes their own points. Ask somebody else.",
   "rw_why_percent": "Extra points are from 0 to 200%.",
-  "rw_why_points": "Points need an amount above zero and 1 to 1,000 points for it.",
+  "rw_why_points": "Points need an amount above zero and 1 to 1000 points for it.",
   "rw_why_points_first": "Levels and rewards need points. Fill in the points first.",
   "rw_why_pot": "Say how many points the offer may give in all.",
   "rw_why_prize": "Choose points or a reward, not both.",

@@ -25,12 +25,32 @@ PAIRS = [
     ("office:mk_record_made", "office:pt_report_post", ()),              # record production / report a post
     ("office:gl_f_owner", "office:of_role_owner", ()),                   # in charge of a task / owns the business
     ("office:gw_col_owner", "office:of_role_owner", ()),
+    ("work:wk_page_hr_pay", "wallet:wl_pay", ()),      # wages / to pay
+    ("emulators/health-ward:wd_leave", "work:wf_ch_end", ("nl",)),      # wages / to pay
+    ("work:wk_col_left", "shell:ppl_at_vstate_left", ()),      # what remains / has gone
+    ("gate:ga_p_move", "pos:change", ()),      # change it / coins back
+    ("shell:ppl_qu_r_left", "office:bo_left_n", ()),      # left the line / still free
+    ("emulators/merchant-phone:drv_title", "office:gd_driver", ("hi", "sd", "ur")),  # a device's software / a person who drives
+    ("office:of_acct_4000", "office:cs_role_sales", ("am", "ar", "be", "bg", "bs", "ckb", "el", "es", "fa", "fil", "fr", "ha", "he", "hi", "hr", "id", "it", "ms", "nb", "pl", "ps", "pt", "ro", "ru", "sd", "sr", "sr-Latn", "sv", "sw", "ta", "ug", "uk", "ur", "yo")),  # what was sold / the people who sell
+    ("office:of_col_rate", "office:acl_col_rate", ()),      # money of another country / a percentage
 ]
 
 
 def text(ref, lang):
     pack, key = ref.split(":")
     return json.loads((WEB / pack / "i18n" / f"{lang}.json").read_text(encoding="utf-8"))["texts"][key].strip().lower()
+
+
+class Thousands(unittest.TestCase):
+    """In French, German, Spanish and many more, 1,000 is read as one. A number of thousands inside a text is written 1000 in every
+    language; amounts and counts the page works out are written by the page in the reader's own way. Examples to type (hint) and the
+    sample question of LynkQuery are left alone."""
+    def test_no_text_holds_a_number_with_the_english_comma(self):
+        import re
+        bad = [f"{p.relative_to(WEB)}: {k}" for p in WEB.rglob("strings.en.json") if "dist" not in p.parts
+               for k, v in json.loads(p.read_text(encoding="utf-8")).items()
+               if isinstance(v, str) and "_hint_" not in k and "query" not in p.parts and re.search(r"(?<![\d.])\d{1,3},\d{3}(?!\d)", v)]
+        self.assertEqual(bad, [])
 
 
 class WordMeanings(unittest.TestCase):
