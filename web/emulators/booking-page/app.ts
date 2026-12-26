@@ -27,7 +27,7 @@ import { paymentOptions } from "../../../ts/src/payments.js";
 import { hintFor } from "../../../ts/src/hints.js";
 import { CHAT } from "../../../ts/src/chat.generated.js";
 import { chatToEnd, setChatPictures } from "../../../ts/src/chatview.js";
-import { avatarHtml, setBrandPlaceholders } from "../../../ts/src/brandview.js";
+import { avatarHtml, setBrandPlaceholders } from "../../../ts/src/avatar.js";
 import { noticeHtml, wireNotices } from "../../../ts/src/errorbox.js";
 import { PageWait } from "../../../ts/src/placeholder.js";
 import type { BookWay } from "../../../ts/src/bookway.js";

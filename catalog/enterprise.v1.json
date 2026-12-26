@@ -20,6 +20,7 @@
   "dev",
   "booking",
   "essential",
+  "betting",
   "motion",
   "guard",
   "attend",
@@ -217,6 +218,14 @@
      "admin"
     ],
     "essential": [
+     "view",
+     "prepare",
+     "approve",
+     "post",
+     "export",
+     "admin"
+    ],
+    "betting": [
      "view",
      "prepare",
      "approve",
@@ -450,6 +459,11 @@
      "approve"
     ],
     "essential": [
+     "view",
+     "prepare",
+     "approve"
+    ],
+    "betting": [
      "view",
      "prepare",
      "approve"
@@ -1056,6 +1070,25 @@
     "known": {
      "learner_ref": "learners"
     }
+   },
+   "betting_shops": {
+    "columns": [
+     "ref",
+     "name",
+     "country",
+     "owner_amount",
+     "opening_cash"
+    ],
+    "required": [
+     "ref",
+     "name",
+     "country"
+    ],
+    "ref": "ref",
+    "types": {
+     "owner_amount": "amount",
+     "opening_cash": "amount"
+    }
    }
   },
   "date_formats": [
@@ -1108,6 +1141,7 @@
   "lynksuite": "suite",
   "lynkcheck": "check",
   "lynkmap": "map",
-  "lynksupport": "support"
+  "lynksupport": "support",
+  "lynkbet": "betting"
  }
 }

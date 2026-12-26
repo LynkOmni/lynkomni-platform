@@ -20,7 +20,7 @@ OPEN_LEAVE = ("annual", "public_holiday", "unpaid")                      # every
 CHOICES, MOVES = _choices(), D._read("project.v1.json")["moves"]
 CHOICES["storefront:listings.write category"] = MK.open_categories()             # one with its own legal rules joins when they are built
 CHOICES["voting:votes.write method"] = [m for m in CHOICES["voting:votes.write method"] if m != "budget"]              # a budget vote also needs each project's cost: made in LynkVote
-WAYS_OF = {c: MK.ways_of({"category": c}) for c in MK.open_categories()}
+WAYS_OF = {c: MK.ways_of({"category": c, "open": True}) for c in MK.open_categories()}
 
 
 def _day(v):

@@ -62,6 +62,12 @@ class LaterParts(unittest.TestCase):
         scripts = re.findall(r"<script\b[^>]*>(.*?)</script\b[^>]*>", read("web", "emulators", "dist", "lynkomni-account-site.html"), re.S | re.I); first = next(s for s in scripts if s.startswith("const DATA")); later = next(s for s in scripts if "globalThis.__lynkLateRun = " in s)
         for name in ("class LearnView", "class MyWallet", "class MyCards", "class MyNames", "class MyPicture", "class IdeasHost"): self.assertNotIn(name, first); self.assertIn(name, later)
 
+    def test_the_account_carries_a_persons_own_pages_as_its_later_part(self):
+        src = read("web", "emulators", ACCOUNT, "app.ts"); parts = ("academylearn", "mywallet", "mycards", "mynames", "myown", "myrewards", "ideasview", "brandview")
+        for m in parts: self.assertEqual(re.findall(r'^import (?!type )[^;]*from "[^"]*/' + m + r'\.js";', src, re.M), [], m)
+        scripts = re.findall(r"<script\b[^>]*>(.*?)</script\b[^>]*>", read("web", "emulators", "dist", "lynkomni-account-site.html"), re.S | re.I); first = next(s for s in scripts if s.startswith("const DATA")); later = next(s for s in scripts if "globalThis.__lynkLateRun = " in s)
+        for name in ("class LearnView", "class MyWallet", "class MyCards", "class MyNames", "class MyPicture", "class IdeasHost"): self.assertNotIn(name, first); self.assertIn(name, later)
+
     def test_pages_without_office_views_have_no_later_part(self):
         for f in os.listdir(DIST):
             if f.endswith(".html") and not any(a in f for a in (*APPS + tuple(OTHERS), WEBSITE, ACCOUNT)):

@@ -33,12 +33,14 @@ class Register(unittest.TestCase):
         self.assertIn("inside_own_plan", C.REGISTER["always_free"])
 
     def test_partner_checks_are_never_offline_and_name_a_ledger_item(self):
+        import providers
+        made = {x["id"] for x in providers.catalog_items()}                  # the slots of the services catalog are ledger items too
         with open(os.path.join(ROOT, "providers", "registry.v1.json"), encoding="utf-8") as f:
             ledger = f.read()
         for k in C.REGISTER["kinds"]:
             if k["how"] == "partner":
                 self.assertEqual(k["offline"], "never", k["id"])
-                self.assertIn(f'"{k["partner"]}"', ledger, k["id"])
+                self.assertTrue(f'"{k["partner"]}"' in ledger or k["partner"] in made, k["id"])
 
     def test_every_kind_names_code_that_exists_and_asks_the_engine(self):
         for k in C.REGISTER["kinds"]:
@@ -81,6 +83,10 @@ class CatchUp(unittest.TestCase):
         self.assertEqual(C.result("account.phone_owner", "go"), "passed")
         self.assertEqual(C.result("account.phone_owner", "wait"), "waiting")   # a recent SIM change waits, whatever the answer
         self.assertEqual(C.result("account.phone_owner", "fix"), "not_passed")
+
+    def test_bets_and_payments_ask_the_same_engine(self):
+        self.assertEqual([C.result("ticket.bet", x) for x in ("pay", "pending", "scanned_again", "not_valid")], ["passed", "waiting", "please_check", "not_passed"])
+        self.assertEqual([C.result("provider.detail", x) for x in ("name_known", "known", "no_name", "not_known")], ["passed", "passed", "please_check", "not_passed"])
 
     def test_the_cloud_gathers_one_list_and_a_persons_own_checks(self):
         from services.platform import Platform

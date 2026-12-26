@@ -2364,6 +2364,44 @@
    "note": "LynkRewards: a birthday or surprise reward, only for members who chose it (67.4)"
   },
   {
+   "id": "friend_points_given",
+   "area": "selling",
+   "trigger": "FriendPointsGiven",
+   "audience": "customer",
+   "basis": "transaction",
+   "priority": "low",
+   "channels": [
+    "bell",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "none",
+   "can_turn_off": true,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 14,
+   "note": "LynkRewards: both members' points for a friend who was brought and bought"
+  },
+  {
+   "id": "reward_nearly",
+   "area": "marketing",
+   "trigger": "RewardNearlyThere",
+   "audience": "customer",
+   "basis": "opt_in",
+   "priority": "low",
+   "channels": [
+    "bell",
+    "email"
+   ],
+   "sender": "updates@news.lynkomni.com",
+   "group": "none",
+   "can_turn_off": true,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 14,
+   "note": "LynkRewards: a level, a reward or a challenge is really close; only members who agreed, once in thirty days"
+  },
+  {
    "id": "win_back",
    "area": "marketing",
    "trigger": "WinBackDue",
@@ -2487,6 +2525,69 @@
    "note": "LynkRecover: a payment did not go through, with a link to choose another way to pay (67.9)"
   },
   {
+   "id": "payment_not_through",
+   "area": "money",
+   "trigger": "RecoveryMoved",
+   "audience": "customer",
+   "basis": "transaction",
+   "priority": "normal",
+   "channels": [
+    "bell",
+    "email"
+   ],
+   "sender": "billing@mail.lynkomni.com",
+   "group": "none",
+   "can_turn_off": true,
+   "lock_screen": "neutral",
+   "actions": [
+    "fix_payment"
+   ],
+   "build_section": 14,
+   "note": "LynkRecover: a payment did not go through; what is tried next, what the customer can choose and what happens at the end"
+  },
+  {
+   "id": "payment_ended",
+   "area": "money",
+   "trigger": "RecoveryMoved",
+   "audience": "customer",
+   "basis": "transaction",
+   "priority": "normal",
+   "channels": [
+    "bell",
+    "email"
+   ],
+   "sender": "billing@mail.lynkomni.com",
+   "group": "none",
+   "can_turn_off": true,
+   "lock_screen": "neutral",
+   "actions": [
+    "fix_payment"
+   ],
+   "build_section": 14,
+   "note": "LynkRecover: the days to pay are over; what the business does now, as it was told before"
+  },
+  {
+   "id": "way_ends_soon",
+   "area": "money",
+   "trigger": "WayEndsSoon",
+   "audience": "customer",
+   "basis": "transaction",
+   "priority": "normal",
+   "channels": [
+    "bell",
+    "email"
+   ],
+   "sender": "billing@mail.lynkomni.com",
+   "group": "none",
+   "can_turn_off": true,
+   "lock_screen": "neutral",
+   "actions": [
+    "fix_payment"
+   ],
+   "build_section": 14,
+   "note": "LynkRecover: a saved way to pay ends within thirty days, told once"
+  },
+  {
    "id": "card_renewal_soon",
    "area": "money",
    "trigger": "CardRenewalSoon",
@@ -2567,6 +2668,126 @@
    "actions": [],
    "build_section": 9,
    "note": "LynkEssential: data or prepaid power is running low (67.13)"
+  },
+  {
+   "id": "bill_due",
+   "area": "home",
+   "trigger": "schedule:daily",
+   "audience": "person",
+   "basis": "transaction",
+   "priority": "normal",
+   "channels": [
+    "bell",
+    "push",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "daily",
+   "can_turn_off": true,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 9,
+   "note": "LynkEssential: a bill the person asked to be reminded of is due soon (85.4)"
+  },
+  {
+   "id": "top_up_done",
+   "area": "home",
+   "trigger": "BalanceLow",
+   "audience": "person",
+   "basis": "transaction",
+   "priority": "normal",
+   "channels": [
+    "bell",
+    "push",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "none",
+   "can_turn_off": true,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 9,
+   "note": "LynkEssential: topped up under the person's own instruction (85.4)"
+  },
+  {
+   "id": "top_up_held",
+   "area": "home",
+   "trigger": "BalanceLow",
+   "audience": "person",
+   "basis": "transaction",
+   "priority": "normal",
+   "channels": [
+    "bell",
+    "push",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "none",
+   "can_turn_off": true,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 9,
+   "note": "LynkEssential: a top-up that needs the person's yes, and why (85.4)"
+  },
+  {
+   "id": "regular_purchase_soon",
+   "area": "home",
+   "trigger": "schedule:daily",
+   "audience": "person",
+   "basis": "transaction",
+   "priority": "normal",
+   "channels": [
+    "bell",
+    "push",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "none",
+   "can_turn_off": true,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 9,
+   "note": "LynkEssential: the next regular purchase, its day and full amount, three days before (85.4)"
+  },
+  {
+   "id": "regular_purchase_placed",
+   "area": "home",
+   "trigger": "schedule:daily",
+   "audience": "person",
+   "basis": "transaction",
+   "priority": "normal",
+   "channels": [
+    "bell",
+    "push",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "none",
+   "can_turn_off": true,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 9,
+   "note": "LynkEssential: a regular purchase was made (85.4)"
+  },
+  {
+   "id": "regular_purchase_held",
+   "area": "home",
+   "trigger": "schedule:daily",
+   "audience": "person",
+   "basis": "transaction",
+   "priority": "normal",
+   "channels": [
+    "bell",
+    "push",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "none",
+   "can_turn_off": true,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 9,
+   "note": "LynkEssential: a regular purchase was not made, and why (85.4)"
   },
   {
    "id": "split_bill_share",

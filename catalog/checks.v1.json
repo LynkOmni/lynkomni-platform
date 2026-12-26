@@ -733,6 +733,114 @@
    "code": "services/check_watch.py CheckWatch.helper_may"
   },
   {
+   "id": "provider.detail",
+   "service": "lynkessential",
+   "group": "people",
+   "what": "Before a person pays a provider: the provider's own answer about a phone number, a meter or an account, with the name it holds",
+   "how": "partner",
+   "partner": "catalog_utility_bills",
+   "consent": "none",
+   "record": "own",
+   "offline": "never",
+   "native": {
+    "name_known": "passed",
+    "known": "passed",
+    "no_name": "please_check",
+    "not_known": "not_passed",
+    "badly_written": "not_passed"
+   },
+   "billed": "inside_own_plan",
+   "status": "built",
+   "code": "services/essential.py Essential.check"
+  },
+  {
+   "id": "ticket.bet",
+   "service": "lynkbet",
+   "group": "tickets",
+   "what": "A betting ticket at the counter: only what the licensed operator answers",
+   "how": "partner",
+   "partner": "betting_operators",
+   "consent": "none",
+   "record": "own",
+   "offline": "never",
+   "native": {
+    "pay": "passed",
+    "refer": "passed",
+    "short_of_cash": "passed",
+    "pending": "waiting",
+    "lost": "not_passed",
+    "expired": "not_passed",
+    "already_paid": "not_passed",
+    "not_valid": "not_passed",
+    "scanned_again": "please_check"
+   },
+   "billed": "inside_own_plan",
+   "status": "built",
+   "code": "services/betting.py Betting.check"
+  },
+  {
+   "id": "person.works_here",
+   "service": "lynkcheck",
+   "group": "people",
+   "what": "Is this agent real? The number on a badge and the changing numbers on the person's phone say whether this person works for that business today",
+   "how": "own",
+   "partner": null,
+   "consent": "none",
+   "record": "own",
+   "offline": "never",
+   "native": {
+    "here": "passed",
+    "number_only": "please_check",
+    "wrong_proof": "not_passed",
+    "not_here": "not_passed",
+    "mistyped": "not_passed",
+    "too_many": "waiting"
+   },
+   "billed": "always_free",
+   "status": "built",
+   "code": "services/check_papers.py CheckPapers.ask, core/badges.py"
+  },
+  {
+   "id": "person.present",
+   "service": "lynkcheck",
+   "group": "people",
+   "what": "Once a year: the person on a pension or benefit list is still there, by phone, agent point or home visit",
+   "how": "own",
+   "partner": null,
+   "consent": "person",
+   "record": "own",
+   "offline": "never",
+   "native": {
+    "confirmed": "passed",
+    "in_person": "waiting",
+    "code": "not_passed",
+    "held": "please_check",
+    "closed": "waiting"
+   },
+   "billed": "own_plan",
+   "status": "built",
+   "code": "services/check_rounds.py CheckRounds.by_phone, by_agent, by_visit"
+  },
+  {
+   "id": "person.vouched",
+   "service": "lynkcheck",
+   "group": "people",
+   "what": "A person with no paper, vouched for by two trusted people with limits, only where a lawyer reviewed the country's rule",
+   "how": "own",
+   "partner": null,
+   "consent": "person",
+   "record": "own",
+   "offline": "never",
+   "native": {
+    "vouched": "passed",
+    "one_more": "waiting",
+    "held": "please_check"
+   },
+   "billed": "own_plan",
+   "status": "built",
+   "code": "services/check_rounds.py CheckRounds.vouch"
+  },
+  {
    "id": "school.fetch",
    "service": "lynkschool",
    "group": "people",
@@ -1379,6 +1487,12 @@
   "change_seconds": 30,
   "late_steps": 1,
   "length": 6,
+  "number_rule": "The number printed on a badge is for people who ask by hand. Anyone can copy it, so the number alone is Please check; it becomes Passed only with the 6 numbers the person's own phone shows at that moment. Several wrong ones from different people on one day tell the business that someone may be using a copy.",
+  "number_digits": 8,
+  "proof_digits": 6,
+  "typed_late_steps": 4,
+  "asks_per_day": 20,
+  "copied_after": 3,
   "kinds": [
    "staff",
    "rider",
@@ -1604,5 +1718,109 @@
    "new_rider",
    "school_staff"
   ]
+ },
+ "confirm": {
+  "rule": "A ministry, a pension fund or an aid body confirms everyone on its list, by number: LynkOmni never gets a name. Each person has a letter with a number and a code. They confirm by a number menu or call from the phone on record, at an agent point, at a home visit, or, where the law allows and they have no paper, by trusted people who vouch for them. Nothing is ever stopped by itself: whoever did not answer or needs a look goes to a person.",
+  "ways": [
+   "phone",
+   "agent",
+   "home",
+   "vouched"
+  ],
+  "states": [
+   "waiting",
+   "phone",
+   "agent",
+   "home",
+   "vouched",
+   "please_check",
+   "not_confirmed"
+  ],
+  "code_digits": 6,
+  "wrong_codes_a_day": 5,
+  "most_people": 5000000,
+  "open_days": {
+   "least": 14,
+   "most": 365
+  },
+  "in_person_share_bp": {
+   "least": 0,
+   "most": 10000,
+   "start": 500
+  },
+  "agent": {
+   "papers": [
+    "passport",
+    "national_id",
+    "driving_licence",
+    "voter_card",
+    "other_listed"
+   ],
+   "day_limit": {
+    "least": 1,
+    "most": 300,
+    "start": 120
+   }
+  },
+  "vouch": {
+   "kinds": [
+    "village_head",
+    "school_head",
+    "employer",
+    "aid_worker",
+    "faith_leader"
+   ],
+   "needed": 2,
+   "year_limit": {
+    "least": 1,
+    "most": 100,
+    "start": 50
+   },
+   "good_months": 12
+  },
+  "roles": {
+   "run": [
+    "owner",
+    "manager"
+   ],
+   "decide": [
+    "owner",
+    "manager",
+    "reviewer"
+   ],
+   "see": [
+    "owner",
+    "manager",
+    "reviewer",
+    "auditor"
+   ]
+  },
+  "why": [
+   "over_limit",
+   "voucher_stopped",
+   "agent_stopped",
+   "two_places"
+  ],
+  "decide": [
+   "confirmed",
+   "not_confirmed"
+  ],
+  "remind_days": [
+   30,
+   7
+  ],
+  "smallest_group": 5,
+  "inspector": {
+   "most_days": 90,
+   "sees": [
+    "counts",
+    "areas",
+    "agents",
+    "vouchers",
+    "looks"
+   ]
+  },
+  "kept": "The round's records stay in the country or region chosen before it starts. Where LynkOmni has no store there yet, the round does not start.",
+  "plan": "large_org_keys_regulator"
  }
 }

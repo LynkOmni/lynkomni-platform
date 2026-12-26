@@ -90,7 +90,7 @@ class Tasks(Vot):
     def test_vot08_code_sheets_when_no_device_is_trusted(self):
         """6 sheets of 3 codes = 18 codes, all different. A device that sends M2's code for C instead of A gets C's check number back, not the one printed beside A. Counted: A 2, B 1, C 2."""
         vid = self.start(assurance="high", vote_again=True); key, con = self.v.key(self.v.votes.get(vid)), self.v.votes.get(vid)["rules"]["contests"][0]; made = {f"M{n}": R.make_sheet(key, vid, con, f"S-{n}", self.rng) for n in range(1, 7)}
-        paper = {r: s["paper"] for r, s in made.items()}; codes = [p["code"] for s in paper.values() for p in s]; self.assertEqual((len(codes), len(set(codes))), (18, 18)); self.x.load_sheets("m1", vid, {r: {"sheet": s["sheet"], "rows": s["rows"]} for r, s in made.items()})
+        paper = {r: s["paper"] for r, s in made.items()}; codes = [p["code"] for s in paper.values() for p in s]; self.assertEqual((len(codes), len(set(codes))), (18, 18)); self.x.load_sheets("m1", vid, {r: {"sheet": s["sheet"], "rows": s["rows"], "spare": s["spare"]} for r, s in made.items()})
         go = lambda r, i: self.x.cast_by_sheet("m1", vid, self.codes[r], paper[r][i]["code"]); swapped = go("M2", 2); self.assertNotEqual(swapped["check"], paper["M2"][0]["check"]); self.assertEqual(swapped["check"], paper["M2"][2]["check"]); self.assertEqual(go("M2", 0)["check"], paper["M2"][0]["check"])
         for r, i in (("M1", 0), ("M3", 1), ("M4", 2), ("M5", 2)): self.assertEqual(go(r, i)["check"], paper[r][i]["check"])
         kept = self.every_row(); self.assertFalse([c for c in codes if c in kept or c.replace("-", "") in kept]); self.assertEqual(self.count(vid)["totals"], {"A": 2, "B": 1, "C": 2})

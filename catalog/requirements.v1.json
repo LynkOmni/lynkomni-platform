@@ -9290,6 +9290,45 @@
    "report": "tests/test_johnny_mrk.py; project doc claude/lynkomni-lynkmarket-tasks.md"
   },
   {
+   "id": "MRK-21",
+   "title": "One wine, three countries' laws and three hundred buyers",
+   "does": "One wine, three countries' laws and three hundred buyers",
+   "products": [
+    "lynkmarket"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMarket alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_mrk.py; project doc claude/lynkomni-lynkmarket-tasks.md"
+  },
+  {
+   "id": "MRK-22",
+   "title": "A pharmacy with one pharmacist and a licence that ends",
+   "does": "A pharmacy with one pharmacist and a licence that ends",
+   "products": [
+    "lynkmarket"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMarket alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_mrk.py; project doc claude/lynkomni-lynkmarket-tasks.md"
+  },
+  {
+   "id": "MRK-23",
+   "title": "Ninety-six orders on a butcher's scale",
+   "does": "Ninety-six orders on a butcher's scale",
+   "products": [
+    "lynkmarket"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMarket alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_mrk.py; project doc claude/lynkomni-lynkmarket-tasks.md"
+  },
+  {
    "id": "STK-03",
    "title": "Supplier account",
    "does": "A supplier uploads its catalogue for an agreement, ships an order in parts and turns it into invoices, and two suppliers bid in a live reverse auction that ends in an award; first on LynkStock alone, then joined with LynkAcc's incoming bills",
@@ -11948,6 +11987,19 @@
    "report": "tests/test_johnny_chk.py; project doc claude/lynkomni-lynkcheck-tasks.md"
   },
   {
+   "id": "CHK-18",
+   "title": "A ministry confirms two million people",
+   "does": "40 areas of 50,000: 60,000 with no paper through 2,400 trusted people, 1,500,000 with a phone of whom one in twenty comes in person, 400,000 at 200 agent points, 40,000 without an answer; one false trusted person sends 50 to a look; records stay in the country; an inspector only reads, for 30 days.",
+   "products": [
+    "lynkcheck"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkCheck alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_chk.py; project doc claude/lynkomni-lynkcheck-tasks.md"
+  },
+  {
    "id": "CHK-19",
    "title": "A tender with 35 sealed bids",
    "does": "36 boxes, one late bid, two openers and a lost row.",
@@ -12492,6 +12544,201 @@
    "proves": [],
    "status": "passed",
    "report": "tests/test_johnny_vot.py; project doc claude/lynkomni-lynkvote-tasks.md"
+  },
+  {
+   "id": "VOT-21",
+   "title": "A village votes on one phone",
+   "does": "8 voters, one phone. M1 to M4 choose A, M5 and M6 B, M7 C, M8 leaves it blank: A 4, B 2, C 1, blank 1; 4 + 2 + 1 + 1 = 8. The network sends M1's code twice more: still 8 on the list. Every check number is the printed one. Nothing kept holds a code, a PIN or the phone's number.",
+   "products": [
+    "lynkvote"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkVote alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_vot_phone.py; project doc claude/lynkomni-lynkvote-tasks.md"
+  },
+  {
+   "id": "VOT-22",
+   "title": "The maker never hands a sheet over and a lost one stops",
+   "does": "The printer cannot give out its own sheet. M1 loses sheet 1 before voting and gets sheet 2: 1 stops, 2 votes once. A sheet is given once; a stranger to the roll gets none. A 1, all others 0.",
+   "products": [
+    "lynkvote"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkVote alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_vot_phone.py; project doc claude/lynkomni-lynkvote-tasks.md"
+  },
+  {
+   "id": "VOT-23",
+   "title": "A guesser with a found sheet number",
+   "does": "5 wrong PINs: the sheet waits 900 seconds, even for the right PIN. 5 more: 3,600. 5 more: 86,400. 15 wrong in all, no vote taken, nothing wiped: the owner votes after the wait. Another thief tries 30 numbers nobody has: 20 get the usual answer, the last 10 are told to stop. The owner's own phone still works.",
+   "products": [
+    "lynkvote"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkVote alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_vot_phone.py; project doc claude/lynkomni-lynkvote-tasks.md"
+  },
+  {
+   "id": "VOT-24",
+   "title": "Pressed at home and a change of mind",
+   "does": "M1 is pressed to vote C by phone and uses the second PIN: the same pages, the same check number, set aside. Alone, M1 votes A. M2 votes A, then C, then A again: 2 ballots on the list, A counts. List: M1 2 + M2 2 = 4, no ballot twice. Counted: A 2. Set aside: 4 - 2 = 2. Only accredited observers can work the count out again; anyone else would see whose was set aside.",
+   "products": [
+    "lynkvote"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkVote alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_vot_phone.py; project doc claude/lynkomni-lynkvote-tasks.md"
+  },
+  {
+   "id": "VOT-25",
+   "title": "An audio ballot for someone who cannot read",
+   "does": "The call reads 3 choices and Leave my ballot blank. The voter says the name, then the code aloud: neither is taken. The keys are. The maker's device turned the sheet into 2 + 4 = 6 spoken lines, digits in twos. A 0, B 1, C 0.",
+   "products": [
+    "lynkvote"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkVote alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_vot_phone.py; project doc claude/lynkomni-lynkvote-tasks.md"
+  },
+  {
+   "id": "VOT-26",
+   "title": "Votes by text message",
+   "does": "5 texts: a vote with dashes, the same text delivered again, a code that is not on the sheet, a message that is no vote, a vote after closing. Taken: 1 ballot. Every answer asks to delete the message.",
+   "products": [
+    "lynkvote"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkVote alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_vot_phone.py; project doc claude/lynkomni-lynkvote-tasks.md"
+  },
+  {
+   "id": "VOT-27",
+   "title": "A bad batch from the printer",
+   "does": "4 batches with one fault each: a ballot worth two, a sheet with a choice missing, a number used twice, no second PIN where the vote offers one. 4 refused whole: 0 sheets kept. A vote that is not open to phones takes none; ranked ballots neither.",
+   "products": [
+    "lynkvote"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkVote alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_vot_phone.py; project doc claude/lynkomni-lynkvote-tasks.md"
+  },
+  {
+   "id": "VOT-28",
+   "title": "After closing nothing ties a voter to a ballot",
+   "does": "3 vote by phone, 1 by code sheet, 1 online. Before closing the cloud can place 4 sheets; after it, 0. The numbers answer only that the vote closed. A 5.",
+   "products": [
+    "lynkvote"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkVote alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_vot_phone.py; project doc claude/lynkomni-lynkvote-tasks.md"
+  },
+  {
+   "id": "VOT-29",
+   "title": "A union vote with five things wrong",
+   "does": "A union asks 14 days of notice and half of its members. The vote opens in 10 days with no least turnout, the choice Ama is also a trustee, and the sheets are made and given by one person: 2 errors stop it, 3 warnings (notice 14, quorum 5,000, not tested) are told. Put right one by one: half of 6 is 3 voters; 5, 4, 3, 2, 1, 0 left; then it opens on its day.",
+   "products": [
+    "lynkvote"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkVote alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_vot_desk.py; project doc claude/lynkomni-lynkvote-tasks.md"
+  },
+  {
+   "id": "VOT-30",
+   "title": "The test before the vote",
+   "does": "3 choices: 4 test ballots, 2 + 1 + 1. A name corrected afterwards makes the test old. A machine that adds one too many shows 3, 2, 2 and is not right. Nothing of a test is on the vote's own list or in the log.",
+   "products": [
+    "lynkvote"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkVote alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_vot_desk.py; project doc claude/lynkomni-lynkvote-tasks.md"
+  },
+  {
+   "id": "VOT-31",
+   "title": "A storm on the last day",
+   "does": "The vote closes at hour 48. At hour 47 Olga asks for 24 hours more. Her own yes does not count, a wrong hour is refused, Paul's yes does: it closes at hour 72. M1 votes at hour 60. At hour 72 M2 is too late. Counted: 1.",
+   "products": [
+    "lynkvote"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkVote alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_vot_desk.py; project doc claude/lynkomni-lynkvote-tasks.md"
+  },
+  {
+   "id": "VOT-32",
+   "title": "Live turnout points at nobody",
+   "does": "North 12, South 8, Office 3: 23 voters. 6, 4 and 2 vote: 12 of 23 = 52.17%. Office is under 5; hidden alone it could be worked out, so South hides with it. Shown: North 6 of 12. Reminders go to 23 - 12 = 11.",
+   "products": [
+    "lynkvote"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkVote alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_vot_desk.py; project doc claude/lynkomni-lynkvote-tasks.md"
+  },
+  {
+   "id": "VOT-33",
+   "title": "Who may say the result is official",
+   "does": "Olga set the vote up: her own yes is refused, a cashier's too; Paul's makes it official. 2 of 3 for Ama. Certified once.",
+   "products": [
+    "lynkvote"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkVote alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_vot_desk.py; project doc claude/lynkomni-lynkvote-tasks.md"
+  },
+  {
+   "id": "VOT-34",
+   "title": "A roll from an old file",
+   "does": "9 members: M8 and M9 have no way to be reached, M2 and M3 share an email, and two shareholders are the only ones with 7 and 12 shares. Told: 2, 1 and 2; nothing stops the vote. The log names nobody.",
+   "products": [
+    "lynkvote"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkVote alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_vot_desk.py; project doc claude/lynkomni-lynkvote-tasks.md"
+  },
+  {
+   "id": "VOT-35",
+   "title": "More than half of all members",
+   "does": "A by-law change needs more than half of all 6 members, not of those who came. 3 yes, 0 no: 3 is half, not more, so it fails. 4 yes, 1 no: passes. An outsider's own check of the record says the same.",
+   "products": [
+    "lynkvote"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkVote alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_vot_desk.py; project doc claude/lynkomni-lynkvote-tasks.md"
   },
   {
    "id": "ACA-01",
@@ -14246,6 +14493,1306 @@
    "proves": [],
    "status": "due",
    "report": "ts/test/johnny_cht_shared.test.ts; project doc claude/lynkomni-chat-build.md (passed with LynkChat alone; the joined run is still to come)"
+  },
+  {
+   "id": "ESS-01",
+   "title": "Four thousand purchases on a day the provider stumbles",
+   "does": "4,000 people buy 50.00 of electricity. Of every ten, the provider delivers 9 and says no to 1.",
+   "products": [
+    "lynkessential"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkEssential alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_ess.py; project doc claude/lynkomni-lynkessential-tasks.md"
+  },
+  {
+   "id": "ESS-02",
+   "title": "The network repeats everything and nothing is bought twice",
+   "does": "The phone sends the same purchase five times, the payment partner answers five times, the provider's answer comes twice.",
+   "products": [
+    "lynkessential"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkEssential alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_ess.py; project doc claude/lynkomni-lynkessential-tasks.md"
+  },
+  {
+   "id": "ESS-03",
+   "title": "The provider goes silent after the money was taken",
+   "does": "No answer: asked again after 30 seconds, 2 minutes, 10 minutes, 1 hour and 6 hours, never bought again; the late yes counts.",
+   "products": [
+    "lynkessential"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkEssential alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_ess.py; project doc claude/lynkomni-lynkessential-tasks.md"
+  },
+  {
+   "id": "ESS-04",
+   "title": "Money home to another country while the rate moves",
+   "does": "Johnny in the US tops up in a country whose provider sells for 2,900 francs. 1 franc is 1/14.5 of a cent: 200 cents. The rate is held 10 minutes.",
+   "products": [
+    "lynkessential"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkEssential alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_ess.py; project doc claude/lynkomni-lynkessential-tasks.md"
+  },
+  {
+   "id": "ESS-05",
+   "title": "The best data offer of forty",
+   "does": "Four providers with ten offers each. For 5,000 MB the least money wins, then the least for each MB; what a provider pays LynkOmni never counts.",
+   "products": [
+    "lynkessential"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkEssential alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_ess.py; project doc claude/lynkomni-lynkessential-tasks.md"
+  },
+  {
+   "id": "ESS-06",
+   "title": "A household of three and a very hot month",
+   "does": "Each of two children may spend 120.00 a month. Two purchases of 50.25 fit (100.50); the third (150.75) asks the parent; the new month starts at zero.",
+   "products": [
+    "lynkessential"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkEssential alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_ess.py; project doc claude/lynkomni-lynkessential-tasks.md"
+  },
+  {
+   "id": "ESS-07",
+   "title": "Five hundred staff get airtime and one row is wrong",
+   "does": "A list of 500 rows of 10.00. One meter is unknown: nothing is sent. Corrected, approved by someone else: 5,000.00 and 500 fees of 0.25; 20 fail and come back.",
+   "products": [
+    "lynkessential"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkEssential alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_ess.py; project doc claude/lynkomni-lynkessential-tasks.md"
+  },
+  {
+   "id": "ESS-08",
+   "title": "Cash at an agent point all day",
+   "does": "An agent takes cash 40 times for 50.25: 2,010.00 in the till and owed to the partner, never the shop's income. One goes wrong and its cash is given back.",
+   "products": [
+    "lynkessential"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkEssential alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_ess.py; project doc claude/lynkomni-lynkessential-tasks.md"
+  },
+  {
+   "id": "ESS-09",
+   "title": "A stranger on the phone asks for a voucher code",
+   "does": "The oldest trick: 'buy vouchers and read me the codes'. Every voucher needs its own yes to the warning, however often it is pressed.",
+   "products": [
+    "lynkessential"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkEssential alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_ess.py; project doc claude/lynkomni-lynkessential-tasks.md"
+  },
+  {
+   "id": "ESS-10",
+   "title": "A slip of the finger",
+   "does": "The usual purchase is 50.25; a zero too many makes 500.25, above five times the usual (251.25). The same purchase twice in ten minutes is asked about too.",
+   "products": [
+    "lynkessential"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkEssential alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_ess.py; project doc claude/lynkomni-lynkessential-tasks.md"
+  },
+  {
+   "id": "ESS-11",
+   "title": "A year of regular purchases from the 31st",
+   "does": "Every month from 31 January 2027: the last day where a month is shorter. In May the fee rises after the notice, so May is asked and not bought.",
+   "products": [
+    "lynkessential"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkEssential alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_ess.py; project doc claude/lynkomni-lynkessential-tasks.md"
+  },
+  {
+   "id": "ESS-12",
+   "title": "A prepaid pack of 28 days",
+   "does": "Bought by hand on days 0, 28 and 56: LynkAssist suggests every four weeks, not every month; set up, it stays 28 days apart.",
+   "products": [
+    "lynkessential"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkEssential alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_ess.py; project doc claude/lynkomni-lynkessential-tasks.md"
+  },
+  {
+   "id": "ESS-13",
+   "title": "Electricity that never runs out, but money that does",
+   "does": "Under 5.00 left, buy 50.00, never above 160.00 in a month: three times 50.25 is 150.75; a fourth would be 201.00. The meter reports every hour.",
+   "products": [
+    "lynkessential"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkEssential alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_ess.py; project doc claude/lynkomni-lynkessential-tasks.md"
+  },
+  {
+   "id": "ESS-14",
+   "title": "Splitting a bill that does not divide",
+   "does": "100.00 and a fee of 0.25 for seven friends: 14.32 each is 100.24; the cent over stays with the one who paid.",
+   "products": [
+    "lynkessential"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkEssential alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_ess.py; project doc claude/lynkomni-lynkessential-tasks.md"
+  },
+  {
+   "id": "ESS-15",
+   "title": "A provider that breaks and comes back",
+   "does": "Ten answers, half of them no: the provider is shown as having a problem and sells nothing; an hour later it may try again.",
+   "products": [
+    "lynkessential"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkEssential alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_ess.py; project doc claude/lynkomni-lynkessential-tasks.md"
+  },
+  {
+   "id": "ESS-16",
+   "title": "Bought by the simplest phone",
+   "does": "No smartphone, no internet: 16 screens by USSD, each within 182 characters; the total is read before the yes and the code is read again later.",
+   "products": [
+    "lynkessential"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkEssential alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_ess.py; project doc claude/lynkomni-lynkessential-tasks.md"
+  },
+  {
+   "id": "ESS-17",
+   "title": "Nothing private in the log",
+   "does": "200 purchases, complaints and refunds later: no meter, no holder, no amount and no code in any event.",
+   "products": [
+    "lynkessential"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkEssential alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_ess.py; project doc claude/lynkomni-lynkessential-tasks.md"
+  },
+  {
+   "id": "ESS-18",
+   "title": "The wrong person at every door",
+   "does": "Somebody else's quote, purchase, household, watch and list: every one is refused, and none of it changes anything.",
+   "products": [
+    "lynkessential"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkEssential alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_ess.py; project doc claude/lynkomni-lynkessential-tasks.md"
+  },
+  {
+   "id": "ESS-19",
+   "title": "The price changes under the finger",
+   "does": "Quoted 50.25. The provider raises its fee to 0.75 before the yes: the new 50.75 is shown and nothing is bought until it is accepted. An offer that ended is refused.",
+   "products": [
+    "lynkessential"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkEssential alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_ess.py; project doc claude/lynkomni-lynkessential-tasks.md"
+  },
+  {
+   "id": "ESS-20",
+   "title": "The books of a foundation after a quarter",
+   "does": "Joined with LynkAcc: 90 days of one 20.00 purchase with a fee of 0.25 for the clinic's meter; every tenth fails and comes back. 81 × 20.25 = 1,640.25 spent, 9 × 20.25 = 182.25 returned.",
+   "products": [
+    "lynkessential"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkEssential alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_ess.py; project doc claude/lynkomni-lynkessential-tasks.md"
+  },
+  {
+   "id": "BET-01",
+   "title": "A derby Saturday",
+   "does": "600 bets of 10.00 at odds of 2.00 × 1.50; 90 win 30.00 and are paid. The drawer: 1,000.00 + 6,000.00 − 2,700.00 = 4,300.00.",
+   "products": [
+    "lynkbet"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBet alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_bet.py; project doc claude/lynkomni-lynkbet-tasks.md"
+  },
+  {
+   "id": "BET-02",
+   "title": "One ticket shown at three counters",
+   "does": "The winner and two copies arrive together: the first is paid, the others hear already paid. A ticket still in play is paid early only at the operator's offer of that moment, once.",
+   "products": [
+    "lynkbet"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBet alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_bet.py; project doc claude/lynkomni-lynkbet-tasks.md"
+  },
+  {
+   "id": "BET-03",
+   "title": "The link drops with the money on the counter",
+   "does": "The operator does not answer. The same bet sent four times is one bet; it is asked about, and the late yes prints one ticket.",
+   "products": [
+    "lynkbet"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBet alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_bet.py; project doc claude/lynkomni-lynkbet-tasks.md"
+  },
+  {
+   "id": "BET-04",
+   "title": "An evening without internet",
+   "does": "Slips of 50.00 (the operator's cap) for games in two hours: four fit the shop's 200.00, a live one never. When the link is back two are taken, two refused: 100.00 back.",
+   "products": [
+    "lynkbet"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBet alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_bet.py; project doc claude/lynkomni-lynkbet-tasks.md"
+  },
+  {
+   "id": "BET-05",
+   "title": "A win larger than the drawer",
+   "does": "12,000.00 won, the shop may pay 2,000.00: referred with photos only the operator sees, moved step by step, never skipped, paid by the operator.",
+   "products": [
+    "lynkbet"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBet alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_bet.py; project doc claude/lynkomni-lynkbet-tasks.md"
+  },
+  {
+   "id": "BET-06",
+   "title": "The cashier and a friend",
+   "does": "From 500.00 a second person is needed: never the cashier, never another cashier. Below it the cashier pays alone.",
+   "products": [
+    "lynkbet"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBet alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_bet.py; project doc claude/lynkomni-lynkbet-tasks.md"
+  },
+  {
+   "id": "BET-07",
+   "title": "A system on a long slip",
+   "does": "Six picks at 2.00 in doubles and trebles: 15 + 20 = 35 lines of 1.00. Doubles pay 4.00 and trebles 8.00: 60.00 + 160.00 = 220.00. Each way doubles the lines.",
+   "products": [
+    "lynkbet"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBet alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_bet.py; project doc claude/lynkomni-lynkbet-tasks.md"
+  },
+  {
+   "id": "BET-08",
+   "title": "Somebody who asked not to bet",
+   "does": "Self-excluded with the operator: refused at the counter before any cash moves, in every shop. A daily limit of 25.00 lets two bets of 10.00 through, not three.",
+   "products": [
+    "lynkbet"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBet alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_bet.py; project doc claude/lynkomni-lynkbet-tasks.md"
+  },
+  {
+   "id": "BET-09",
+   "title": "A boy with his father's money",
+   "does": "No proof of age, no bet; credit is never a way to pay; a country without a signed operator is closed.",
+   "products": [
+    "lynkbet"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBet alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_bet.py; project doc claude/lynkomni-lynkbet-tasks.md"
+  },
+  {
+   "id": "BET-10",
+   "title": "The odds move while the customer counts coins",
+   "does": "2.00 became 1.80: nothing is taken, the cash goes back, and the new odds need a new yes.",
+   "products": [
+    "lynkbet"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBet alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_bet.py; project doc claude/lynkomni-lynkbet-tasks.md"
+  },
+  {
+   "id": "BET-11",
+   "title": "A bet on the wrong team",
+   "does": "Within 10 minutes, before the game, with a manager who is not serving: 10.00 back. The 11th minute, a started game, the cashier alone or a second time: no.",
+   "products": [
+    "lynkbet"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBet alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_bet.py; project doc claude/lynkomni-lynkbet-tasks.md"
+  },
+  {
+   "id": "BET-12",
+   "title": "A man with bags of cash",
+   "does": "The law's reporting amount is 1,000.00. Three stakes of 950.00 on one day are 90 to 100% of it: the owner is told to check, and nothing is blocked.",
+   "products": [
+    "lynkbet"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBet alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_bet.py; project doc claude/lynkomni-lynkbet-tasks.md"
+  },
+  {
+   "id": "BET-13",
+   "title": "The same ticket scanned all day",
+   "does": "A pending ticket scanned three times is one Please check, not three; many payouts at 80% of the shop's limit are another.",
+   "products": [
+    "lynkbet"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBet alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_bet.py; project doc claude/lynkomni-lynkbet-tasks.md"
+  },
+  {
+   "id": "BET-14",
+   "title": "The operator's statement does not match",
+   "does": "The shop took 100 × 10.00 and paid 300.00. The operator says 990.00, 300.00 and 5% commission (49.50): net 640.50 owed. The 10.00 missing is said, and the books are posted once.",
+   "products": [
+    "lynkbet"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBet alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_bet.py; project doc claude/lynkomni-lynkbet-tasks.md"
+  },
+  {
+   "id": "BET-15",
+   "title": "Forty shops and one head office",
+   "does": "Forty shops take 5 bets of 10.00 each: 2,000.00 in all. The head sees figures only; a Pro shop has no head office.",
+   "products": [
+    "lynkbet"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBet alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_bet.py; project doc claude/lynkomni-lynkbet-tasks.md"
+  },
+  {
+   "id": "BET-16",
+   "title": "The regulator at the door",
+   "does": "An inspector gets a read-only look for two hours: licence, age and figures. The regulator's list has every bet and nobody's name.",
+   "products": [
+    "lynkbet"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBet alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_bet.py; project doc claude/lynkomni-lynkbet-tasks.md"
+  },
+  {
+   "id": "BET-17",
+   "title": "A ticket kept on the phone",
+   "does": "Grace keeps her ticket in her account and asks for the result: told once, only won or lost. Ben did not ask and is not told.",
+   "products": [
+    "lynkbet"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBet alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_bet.py; project doc claude/lynkomni-lynkbet-tasks.md"
+  },
+  {
+   "id": "BET-18",
+   "title": "Picks prepared at home",
+   "does": "A booking code holds picks for seven days: no stake, no odds, no name, and it opens in small letters with spaces too.",
+   "products": [
+    "lynkbet"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBet alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_bet.py; project doc claude/lynkomni-lynkbet-tasks.md"
+  },
+  {
+   "id": "BET-19",
+   "title": "The operator closes the shop",
+   "does": "Paused on Friday evening: no new bets, but Thursday's winners are still paid. On Free one operator and one counter, not two.",
+   "products": [
+    "lynkbet"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBet alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_bet.py; project doc claude/lynkomni-lynkbet-tasks.md"
+  },
+  {
+   "id": "BET-20",
+   "title": "Nothing private in a month of events",
+   "does": "Bets, refusals, payouts, cancellations, a referral and a dispute: no customer reference, no staff name and no booking code in any event.",
+   "products": [
+    "lynkbet"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBet alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_bet.py; project doc claude/lynkomni-lynkbet-tasks.md"
+  },
+  {
+   "id": "RWD-01",
+   "title": "Double points and a bigger offer on one sale",
+   "does": "Double points and 50 extra run together. A 30.00 sale has 30 points: doubled gives 30 more, the other 50 more. She gets the better one, once: 80. At 80.00: 80 + 80 = 160.",
+   "products": [
+    "lynkrewards"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkRewards alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_rwd.py; project doc claude/lynkomni-lynkrewards-tasks.md"
+  },
+  {
+   "id": "RWD-02",
+   "title": "Happy hour on tuesdays for tea in one branch",
+   "does": "Only Tuesday, 15 to 18, tea, at the harbour, from 5.00. Six sales miss by one thing each; the seventh fits: 5 + 10 = 15 points.",
+   "products": [
+    "lynkrewards"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkRewards alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_rwd.py; project doc claude/lynkomni-lynkrewards-tasks.md"
+  },
+  {
+   "id": "RWD-03",
+   "title": "The pot runs dry at noon",
+   "does": "A pot of 100 points, 40 extra a sale: 40, 40, then the last 20, then nothing. A refund of the first sale puts 40 back for the next member.",
+   "products": [
+    "lynkrewards"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkRewards alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_rwd.py; project doc claude/lynkomni-lynkrewards-tasks.md"
+  },
+  {
+   "id": "RWD-04",
+   "title": "Half a basket comes back",
+   "does": "60.00 with double points: 60 + 60. Two refunds of 15.00 each take a quarter: 15 + 15, twice. She had spent 100, so 20 left − 30 leaves 10 owed, then 40, never money; the next 30.00 (60 points) pays it and leaves 20.",
+   "products": [
+    "lynkrewards"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkRewards alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_rwd.py; project doc claude/lynkomni-lynkrewards-tasks.md"
+  },
+  {
+   "id": "RWD-05",
+   "title": "A streak of four weeks",
+   "does": "Weeks 1, 2, then a missed week 3, then 4, 5, 6 and 7. The streak starts again after the miss and is won in week 7: 500 points once.",
+   "products": [
+    "lynkrewards"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkRewards alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_rwd.py; project doc claude/lynkomni-lynkrewards-tasks.md"
+  },
+  {
+   "id": "RWD-06",
+   "title": "A challenge won with goods that came back",
+   "does": "Spend 100.00 for a voucher. 60 + 40 wins it; the 40.00 comes back and the unused voucher goes. She buys 40.00 again and wins it once more.",
+   "products": [
+    "lynkrewards"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkRewards alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_rwd.py; project doc claude/lynkomni-lynkrewards-tasks.md"
+  },
+  {
+   "id": "RWD-07",
+   "title": "A friend is brought and waited for",
+   "does": "Both get 100 once ben's purchase is 14 days old and kept. A purchase given back does not count; his next one does.",
+   "products": [
+    "lynkrewards"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkRewards alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_rwd.py; project doc claude/lynkomni-lynkrewards-tasks.md"
+  },
+  {
+   "id": "RWD-08",
+   "title": "Someone farms friends",
+   "does": "Ann cannot bring herself or a member, nor the same person twice. Twenty friends count in a month; the twenty-first is a please check, and nothing is taken away.",
+   "products": [
+    "lynkrewards"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkRewards alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_rwd.py; project doc claude/lynkomni-lynkrewards-tasks.md"
+  },
+  {
+   "id": "RWD-09",
+   "title": "Points for a review never for its stars",
+   "does": "The marketplace says a review happened: 15 points, once for each. What a person claims, a twice sent review and the fourth thing in a day give nothing.",
+   "products": [
+    "lynkrewards"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkRewards alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_rwd.py; project doc claude/lynkomni-lynkrewards-tasks.md"
+  },
+  {
+   "id": "RWD-10",
+   "title": "The receipt in the coat pocket",
+   "does": "A forgotten purchase of 42.00 is claimed on day 29 with the receipt's code: 42 points, dated the day it was made. Ben cannot use the code again; day 30 is too late; a member's own sale is never open.",
+   "products": [
+    "lynkrewards"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkRewards alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_rwd.py; project doc claude/lynkomni-lynkrewards-tasks.md"
+  },
+  {
+   "id": "RWD-11",
+   "title": "A cashier who is generous",
+   "does": "Up to 500 points alone, with a reason. 501 waits for a second person who did not ask; nobody touches their own; taking off never goes below nothing.",
+   "products": [
+    "lynkrewards"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkRewards alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_rwd.py; project doc claude/lynkomni-lynkrewards-tasks.md"
+  },
+  {
+   "id": "RWD-12",
+   "title": "Twenty five ask for twenty bags",
+   "does": "20 bags, one each, for Silver and up. 25 Silver members ask: 20 get one, 5 keep their points. A member without the level and a second bag are refused before a point is taken.",
+   "products": [
+    "lynkrewards"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkRewards alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_rwd.py; project doc claude/lynkomni-lynkrewards-tasks.md"
+  },
+  {
+   "id": "RWD-13",
+   "title": "The auditor asks what the points are worth",
+   "does": "100 points are worth 1.00. 1,000 given: 200 used, 0 ran out, so 800 are left, worth 8.00; used share 200/200 = 100%. A year later the 800 ran out and 600 new ones came: the share is 200/1,000 = 20%, so 6.00 × 20% = 1.20.",
+   "products": [
+    "lynkrewards"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkRewards alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_rwd.py; project doc claude/lynkomni-lynkrewards-tasks.md"
+  },
+  {
+   "id": "RWD-14",
+   "title": "The books get a draft for a second person",
+   "does": "8.00 owed in points goes from sales to what is owed, as a draft the preparer cannot post. Next time only the change goes: 90.00 more gives 90 points and the Silver 10%: 0.99.",
+   "products": [
+    "lynkrewards"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkRewards alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_rwd.py; project doc claude/lynkomni-lynkrewards-tasks.md"
+  },
+  {
+   "id": "RWD-15",
+   "title": "Try the generous programme on last quarter",
+   "does": "Ten sales of 50.00: today 50 points each, 500 in all, worth 5.00, 1% of 500.00. With 3 points a dollar: Silver (500) is reached after four sales, so 4 × 150 + 6 × 165 = 1,590 points, 15.90, 3.18%. Nothing is written.",
+   "products": [
+    "lynkrewards"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkRewards alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_rwd.py; project doc claude/lynkomni-lynkrewards-tasks.md"
+  },
+  {
+   "id": "RWD-16",
+   "title": "Does the offer work or would they have come anyway",
+   "does": "A fifth of 100 members never gets the offer, chosen by chance and always the same ones. Those with it spend 30.00, those without 20.00: 10.00 more, shown as a view. Four members are never shown.",
+   "products": [
+    "lynkrewards"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkRewards alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_rwd.py; project doc claude/lynkomni-lynkrewards-tasks.md"
+  },
+  {
+   "id": "RWD-17",
+   "title": "Only when it is really close",
+   "does": "Silver is 500: at 400 (80%) she hears 100 to go, at 399 nothing. Told once in thirty days, whatever happens.",
+   "products": [
+    "lynkrewards"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkRewards alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_rwd.py; project doc claude/lynkomni-lynkrewards-tasks.md"
+  },
+  {
+   "id": "RWD-18",
+   "title": "Points for the school roof",
+   "does": "The shop promised 0.50 for 100 points. Ann gives 300, ben 101: 401 points are worth 2.00 to the roof (200.5 rounded down once), owed by the shop. LynkOmni holds nothing.",
+   "products": [
+    "lynkrewards"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkRewards alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_rwd.py; project doc claude/lynkomni-lynkrewards-tasks.md"
+  },
+  {
+   "id": "RWD-19",
+   "title": "A family across two shops",
+   "does": "Two shops share one programme. Offers of the home shop count in both, a challenge counts places, and the family spends together: 210 + 30 = 240, ben takes the mug with his own 30 and 170 of hers.",
+   "products": [
+    "lynkrewards"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkRewards alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_rwd.py; project doc claude/lynkomni-lynkrewards-tasks.md"
+  },
+  {
+   "id": "RWD-20",
+   "title": "A member leaves and nothing of theirs stays",
+   "does": "Ann leaves on the day of a refund. Her points, vouchers and place in the challenge end; the pot gets its points back; no event ever carried her name, a code or a contact.",
+   "products": [
+    "lynkrewards"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkRewards alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_rwd.py; project doc claude/lynkomni-lynkrewards-tasks.md"
+  },
+  {
+   "id": "REC-01",
+   "title": "No money on monday paid a week later",
+   "does": "Failed 1 March at noon. Tries on day 3 (4 March), 5 more (9 March): the second goes through. One case, two requests, won after 7 whole days.",
+   "products": [
+    "lynkrecover"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkRecover alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_rec.py; project doc claude/lynkomni-lynkrecover-tasks.md"
+  },
+  {
+   "id": "REC-02",
+   "title": "A closed card goes to the way she agreed to next",
+   "does": "Her card is closed. She agreed to mobile money as her second way: it is asked at once, the card never again.",
+   "products": [
+    "lynkrecover"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkRecover alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_rec.py; project doc claude/lynkomni-lynkrecover-tasks.md"
+  },
+  {
+   "id": "REC-03",
+   "title": "Nothing beyond her cap and nothing after she ends it",
+   "does": "Her cap is 50.00. 49.00 may be asked, 51.00 never. She ends the instruction on day 2: the try of day 3 is not made.",
+   "products": [
+    "lynkrecover"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkRecover alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_rec.py; project doc claude/lynkomni-lynkrecover-tasks.md"
+  },
+  {
+   "id": "REC-04",
+   "title": "She pays by link while the card is being asked",
+   "does": "The try is on its way when she pays with the link. The card's late yes is money owed back, never a second payment.",
+   "products": [
+    "lynkrecover"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkRecover alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_rec.py; project doc claude/lynkomni-lynkrecover-tasks.md"
+  },
+  {
+   "id": "REC-05",
+   "title": "The network is down for a night",
+   "does": "A fault of the network waits 1, 6, then 24 hours and never counts as a try of hers. The count stays 1 (the first), so three real tries are left.",
+   "products": [
+    "lynkrecover"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkRecover alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_rec.py; project doc claude/lynkomni-lynkrecover-tasks.md"
+  },
+  {
+   "id": "REC-06",
+   "title": "The provider falls over and two hundred tries wait",
+   "does": "Five of six answers in the hour are the provider's own fault: 8,333 of 10,000, over 8,000. Every due try waits an hour, the owner hears once, nobody's tries are used up.",
+   "products": [
+    "lynkrecover"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkRecover alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_rec.py; project doc claude/lynkomni-lynkrecover-tasks.md"
+  },
+  {
+   "id": "REC-07",
+   "title": "Two policies for small and large",
+   "does": "From 1,000.00 up: 45 days and the amount stays owed. 999.99 follows the small policy and is paused after 10 days.",
+   "products": [
+    "lynkrecover"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkRecover alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_rec.py; project doc claude/lynkomni-lynkrecover-tasks.md"
+  },
+  {
+   "id": "REC-08",
+   "title": "The best hour comes from the shops own answers",
+   "does": "At 08 h 9 of 10 went through, at 15 h 4 of 10: together 13 of 20, 6,500 of 10,000. 08 h has 9,000, clearly better, so the next try is at 08. With 19 answers there is no history yet and the hour of her last payment, 14, stays.",
+   "products": [
+    "lynkrecover"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkRecover alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_rec.py; project doc claude/lynkomni-lynkrecover-tasks.md"
+  },
+  {
+   "id": "REC-09",
+   "title": "The day wages come",
+   "does": "After an empty account, tries on the 25th went through 9 of 10 times, other days 2 of 10. Failed on 18 March: the plain day is the 21st; the 25th is within the week, so she is asked then. Failed on 1 March, the 25th is too far: the 4th stays.",
+   "products": [
+    "lynkrecover"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkRecover alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_rec.py; project doc claude/lynkomni-lynkrecover-tasks.md"
+  },
+  {
+   "id": "REC-10",
+   "title": "Never more than eight tries in thirty days",
+   "does": "Two subscriptions on one card: seven tries were used by the first. The second case's first failure is the eighth, so the card is not asked again until the oldest is thirty days old.",
+   "products": [
+    "lynkrecover"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkRecover alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_rec.py; project doc claude/lynkomni-lynkrecover-tasks.md"
+  },
+  {
+   "id": "REC-11",
+   "title": "The bank sends a new card",
+   "does": "The card had ended. On day 4 the provider reports the renewed card: it is tried at once and goes through, and counts as brought back by the new card.",
+   "products": [
+    "lynkrecover"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkRecover alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_rec.py; project doc claude/lynkomni-lynkrecover-tasks.md"
+  },
+  {
+   "id": "REC-12",
+   "title": "A safety stop and a dispute are never asked again",
+   "does": "A payment stopped for safety and one she disputed: no try, no second way, no message.",
+   "products": [
+    "lynkrecover"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkRecover alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_rec.py; project doc claude/lynkomni-lynkrecover-tasks.md"
+  },
+  {
+   "id": "REC-13",
+   "title": "Four messages at most and none once paid",
+   "does": "Messages on days 0, 3, 7 and 14. The round did not run from day 1 to day 8: on day 8 one message goes, not two. Paid on day 9: day 14 is silent.",
+   "products": [
+    "lynkrecover"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkRecover alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_rec.py; project doc claude/lynkomni-lynkrecover-tasks.md"
+  },
+  {
+   "id": "REC-14",
+   "title": "She pays in three parts",
+   "does": "100.00 in three parts a fortnight apart: 33.34, 33.33, 33.33, together 100.00. The large try stops. Nobody else may choose for her.",
+   "products": [
+    "lynkrecover"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkRecover alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_rec.py; project doc claude/lynkomni-lynkrecover-tasks.md"
+  },
+  {
+   "id": "REC-15",
+   "title": "Ask me on the fifth and the thirty first",
+   "does": "She asks for the 5th: the try is on 5 March. The 31st is 30 days away, past the 21 days: refused. Moving a due day: 31 becomes 28 February, and 5 after 31 January becomes 5 February.",
+   "products": [
+    "lynkrecover"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkRecover alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_rec.py; project doc claude/lynkomni-lynkrecover-tasks.md"
+  },
+  {
+   "id": "REC-16",
+   "title": "A shop nine hours ahead",
+   "does": "The shop's clock is nine hours ahead. Failed 1 March 20:00 UTC is 2 March there. The third day is 5 March, 09:00 there, 00:00 UTC.",
+   "products": [
+    "lynkrecover"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkRecover alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_rec.py; project doc claude/lynkomni-lynkrecover-tasks.md"
+  },
+  {
+   "id": "REC-17",
+   "title": "The owner reads the truth",
+   "does": "Six customers, 10.00 to 60.00. Won: 10, 20 and 30 (two by trying again, one by herself). Lost: 40 and 50. Open: 60. Rate 3 of 5: 6,000. Amount 60.00 of 150.00: 4,000. Failed 210.00. Four customers in another shop see no figures.",
+   "products": [
+    "lynkrecover"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkRecover alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_rec.py; project doc claude/lynkomni-lynkrecover-tasks.md"
+  },
+  {
+   "id": "REC-18",
+   "title": "The call list starts with the largest",
+   "does": "Only what machines did not bring back: 500.00 and 20.00 wait for the customer, 90.00 has had three tries. The order is 500, 90, 20.",
+   "products": [
+    "lynkrecover"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkRecover alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_rec.py; project doc claude/lynkomni-lynkrecover-tasks.md"
+  },
+  {
+   "id": "REC-19",
+   "title": "A card that ends soon is told before it fails",
+   "does": "Ends in 29 days: told once. Ends in 31 days: not yet. An instruction she ended: never.",
+   "products": [
+    "lynkrecover"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkRecover alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_rec.py; project doc claude/lynkomni-lynkrecover-tasks.md"
+  },
+  {
+   "id": "REC-20",
+   "title": "Offline payments left waiting and a silent log",
+   "does": "Two payments queued offline on Friday: one answered, one not. The owner hears about the second after 24 hours, once a day. The whole log holds no customer, card, reason or amount.",
+   "products": [
+    "lynkrecover"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkRecover alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_rec.py; project doc claude/lynkomni-lynkrecover-tasks.md"
+  },
+  {
+   "id": "MPY-01",
+   "title": "The cheapest of two equal providers",
+   "does": "100.00 by card. alpha costs 2.90 + 0.30 = 3.20, beta 2.50 + 0.25 = 2.75: beta is asked first. EUR is taken by alpha alone. 0.99 at 290 bp is 2.871 cents, 3 rounded, + 30 = 33.",
+   "products": [
+    "lynkmpay"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMPay alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_mpy.py; project doc claude/lynkomni-lynkmpay-tasks.md"
+  },
+  {
+   "id": "MPY-02",
+   "title": "A better provider wins over a cheaper one",
+   "does": "Forty answers each. beta said yes 30 times (7,500), alpha 38 (9,500): 2,000 apart, far more than 100, so alpha goes first although it costs more. With 38 against 38 they are equal and beta, the cheaper, is first. 29 answers say nothing.",
+   "products": [
+    "lynkmpay"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMPay alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_mpy.py; project doc claude/lynkomni-lynkmpay-tasks.md"
+  },
+  {
+   "id": "MPY-03",
+   "title": "The first provider never got it",
+   "does": "beta cannot be reached: nothing was taken, so alpha is asked at once and says yes. One payment, two providers tried, the cost is alpha's 3.20.",
+   "products": [
+    "lynkmpay"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMPay alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_mpy.py; project doc claude/lynkomni-lynkmpay-tasks.md"
+  },
+  {
+   "id": "MPY-04",
+   "title": "Nobody knows what happened",
+   "does": "The request was sent and the line went dead. alpha is never asked. beta is asked again what happened after 30 s, 2 min, 10 min, 1 h, 6 h, with the same key. After 24 hours the owner is told once. On the second day beta says yes: paid once.",
+   "products": [
+    "lynkmpay"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMPay alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_mpy.py; project doc claude/lynkomni-lynkmpay-tasks.md"
+  },
+  {
+   "id": "MPY-05",
+   "title": "He taps twice and the answer comes three times",
+   "does": "Two taps are one payment. The yes arrives three times: 100.00 once. Then a second yes with another number: that is real money taken twice, so 100.00 goes back by itself.",
+   "products": [
+    "lynkmpay"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMPay alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_mpy.py; project doc claude/lynkomni-lynkmpay-tasks.md"
+  },
+  {
+   "id": "MPY-06",
+   "title": "The no was a yes",
+   "does": "beta says no; she pays again, alpha says yes. An hour later beta says the first one went through after all: it is owed back, the sale is paid once.",
+   "products": [
+    "lynkmpay"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMPay alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_mpy.py; project doc claude/lynkomni-lynkmpay-tasks.md"
+  },
+  {
+   "id": "MPY-07",
+   "title": "A hotel holds and charges three times",
+   "does": "Held 500.00 with alpha (beta cannot hold). Charged 200.00, then 250.00, then the minibar 40.00 as the last: 490.00 charged, 10.00 given back at once. A fourth charge is refused. Cost: 5.80 + 0.30, 7.25 + 0.30, 1.16 + 0.30 = 15.11.",
+   "products": [
+    "lynkmpay"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMPay alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_mpy.py; project doc claude/lynkomni-lynkmpay-tasks.md"
+  },
+  {
+   "id": "MPY-08",
+   "title": "A tip on top and a longer stay",
+   "does": "Held 80.00; alpha allows 15% more: up to 92.00. 92.01 is refused, 92.00 is charged. Another hold of 80.00 is raised to 120.00 only when the provider says yes; the first time it says no and 80.00 stays.",
+   "products": [
+    "lynkmpay"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMPay alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_mpy.py; project doc claude/lynkomni-lynkmpay-tasks.md"
+  },
+  {
+   "id": "MPY-09",
+   "title": "The guest never came",
+   "does": "A 7-day hold from 1 March noon ends 8 March noon. Told once on 6 March (48 hours before). Nobody does anything: on 8 March 300.00 is given back by itself and nothing was earned. Charging it then is refused.",
+   "products": [
+    "lynkmpay"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMPay alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_mpy.py; project doc claude/lynkomni-lynkmpay-tasks.md"
+  },
+  {
+   "id": "MPY-10",
+   "title": "Refunds in pieces and never too much",
+   "does": "100.00 paid. 30.00 back, 50.00 back: 20.00 left. 20.01 is refused. The provider refuses the 50.00: 70.00 is left again.",
+   "products": [
+    "lynkmpay"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMPay alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_mpy.py; project doc claude/lynkomni-lynkmpay-tasks.md"
+  },
+  {
+   "id": "MPY-11",
+   "title": "A large refund needs two people",
+   "does": "From 200.00 a second person approves. Ben asks for 200.00: he cannot approve it, a cashier cannot, the owner can. 199.99 goes at once. While it waits the money is not free for another refund.",
+   "products": [
+    "lynkmpay"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMPay alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_mpy.py; project doc claude/lynkomni-lynkmpay-tasks.md"
+  },
+  {
+   "id": "MPY-12",
+   "title": "Disputed while a refund waits",
+   "does": "She asked for her 400.00 back and also told her bank. The refund still waiting stops, so she is never paid twice. The dispute is lost: 400.00 went back once.",
+   "products": [
+    "lynkmpay"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMPay alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_mpy.py; project doc claude/lynkomni-lynkmpay-tasks.md"
+  },
+  {
+   "id": "MPY-13",
+   "title": "The disputes desk",
+   "does": "Two disputes. The one that ends first is first. 'Not received' asks for four things; two are there, two are missing. 9.00 is below beta's 10.00 dispute fee, so giving in costs less. Told 7 and 2 days before. Without the missing pieces it needs a reason; after the last day it is too late.",
+   "products": [
+    "lynkmpay"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMPay alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_mpy.py; project doc claude/lynkomni-lynkmpay-tasks.md"
+  },
+  {
+   "id": "MPY-14",
+   "title": "Somebody tries card after card",
+   "does": "Five failed tries from one device in ten minutes (40) and three ways by one customer in an hour (40): 80 points, a person looks first. One signal alone never sends anyone there. Cash is never checked. Ten minutes later the tries no longer count: 40, she confirms with her bank.",
+   "products": [
+    "lynkmpay"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMPay alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_mpy.py; project doc claude/lynkomni-lynkmpay-tasks.md"
+  },
+  {
+   "id": "MPY-15",
+   "title": "Far above the usual",
+   "does": "Twenty sales of 20.00: the middle is 20.00. 200.00 is ten times that: 30 points, passed. With another country (20) it is 50: she confirms. With an earlier dispute too (30) it is 80: please check. The owner's own line, 150.00, asks for a confirmation without any signal.",
+   "products": [
+    "lynkmpay"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMPay alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_mpy.py; project doc claude/lynkomni-lynkmpay-tasks.md"
+  },
+  {
+   "id": "MPY-16",
+   "title": "The day against the providers own list",
+   "does": "Four paid with beta. Its list: one agrees, one says 49.00 where we have 50.00, one is missing, one we never heard of, and one is listed twice.",
+   "products": [
+    "lynkmpay"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMPay alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_mpy.py; project doc claude/lynkomni-lynkmpay-tasks.md"
+  },
+  {
+   "id": "MPY-17",
+   "title": "The payout is one cent short",
+   "does": "Payments 1,000.00 and 250.50, a refund 100.00, a dispute 49.00 with its 15.00 fee, fees 37.52: 1,250.50 - 201.52 = 1,048.98. The bank shows 1,048.97: 0.01 short, shown as it is.",
+   "products": [
+    "lynkmpay"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMPay alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_mpy.py; project doc claude/lynkomni-lynkmpay-tasks.md"
+  },
+  {
+   "id": "MPY-18",
+   "title": "Wages for four hundred people",
+   "does": "400 lines of 250.00 = 100,000.00. Line 7 has no number, line 9 is the same person and amount as line 8. Mended, then approved by someone who did not prepare it. 398 go through (99,500.00), line 3 fails, line 5 has no answer yet: only line 3 is sent again, with a new key. A late no for a paid line changes nothing.",
+   "products": [
+    "lynkmpay"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMPay alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_mpy.py; project doc claude/lynkomni-lynkmpay-tasks.md"
+  },
+  {
+   "id": "MPY-19",
+   "title": "An extra charge only where the law says yes",
+   "does": "200.00 by card with alpha costs 5.80 + 0.30 = 6.10. No confirmed rule: nothing. Cap 200 bp: 4.00. No cap: 6.10, never more. Not allowed: nothing. Cash: nothing.",
+   "products": [
+    "lynkmpay"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMPay alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_mpy.py; project doc claude/lynkomni-lynkmpay-tasks.md"
+  },
+  {
+   "id": "MPY-20",
+   "title": "A whole day and what the log says",
+   "does": "Cash 50.00, card 100.00 (2.75) with 40.00 back, a disputed 80.00 (2.25), a hold of 60.00, one failed. Charged 230.00, back 40.00, disputed 80.00, cost 5.00: 105.00 left; 60.00 only held. A provider with a fault is passed over. The log holds no customer, way, reason or amount, and another shop sees nothing.",
+   "products": [
+    "lynkmpay"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMPay alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_mpy.py; project doc claude/lynkomni-lynkmpay-tasks.md"
   },
   {
    "id": "CTV-01",

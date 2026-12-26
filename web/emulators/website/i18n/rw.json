@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "052480e3402141f2973edf2b4abfb448508d9b73879cf17c1653131edda7bae2",
+ "source_sha256": "dfcb3e5b70269764b5d8277758e482a313b75e2b9ea68dd1a0ffac425fddcdfc",
  "texts": {
   "seo_desc_www-about": "LynkOmni igufasha gucunga ubucuruzi bwawe, amafaranga yawe n’ubuzima bwawe, byose muri porogaramu imwe, ufite murandasi cyangwa utayifite. Ikorwa na CruxOmni Group.",
   "seo_desc_www-about-facts": "Umubare wose uri kuri uru rupapuro uva mu nyandiko zacu bwite. Ushobora gusubiramo ibiri kuri uru rupapuro.",
@@ -316,6 +316,7 @@
   "ws_ck_clear": "Siba igenamiterere ryanjye",
   "ws_ck_clear_keeps": "Kwinjira kwawe, ibyanditswe bitoherejwe n'inyandiko zitegereje koherezwa biraguma.",
   "ws_ck_cleared": "Igenamiterere ryasibwe kuri iki gikoresho: {n}.",
+  "ws_ck_data_meter": "Interineti ya telefone wakoresheje muri uku kwezi n'umupaka wawe",
   "ws_ck_device_only": "Kuri iki gikoresho gusa",
   "ws_ck_draft": "Kibika ibyo wanditse utarohereza",
   "ws_ck_easy_reading": "Niba ubufasha bwerekana interuro imwe icyarimwe",

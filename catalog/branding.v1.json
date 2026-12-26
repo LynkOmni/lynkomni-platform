@@ -375,7 +375,8 @@
    "light": 88,
    "dark": 80
   },
-  "modes": {
+  "ink_on": ["bg-base", "bg-surface", "bg-subtle"],
+   "modes": {
    "light": {
     "page": "bg-base",
     "text": "text-primary",
@@ -397,7 +398,7 @@
    "on_subtle"
   ],
   "near_lynkomni_distance_sq": 2400,
-  "note": "One colour becomes fill (buttons and bars), on_fill (text on the fill), ink (text and links in the colour on the page), subtle (a tinted surface) and on_subtle (text on it), for light and for dark. Text always reaches 4.5:1 and the fill 3:1 against the page (WCAG 2.2 AA); a colour that does not is moved step by step toward black in light mode and toward white in dark mode, and adjusted says so. Whole numbers only: the colour mix and the contrast use the shared table, so every language gives the same answer. near_lynkomni only flags a colour close to LynkOmni's own violet; a hold for review needs the name or logo too (staff review, section 12)."
+  "note": "One colour becomes fill (buttons and bars), on_fill (text on the fill), ink (text and links in the colour on the page, on a card and on a tinted box: ink_on), subtle (a tinted surface) and on_subtle (text on it), for light and for dark. Text always reaches 4.5:1 and the fill 3:1 against the page (WCAG 2.2 AA); a colour that does not is moved step by step toward black in light mode and toward white in dark mode, and adjusted says so. Whole numbers only: the colour mix and the contrast use the shared table, so every language gives the same answer. near_lynkomni only flags a colour close to LynkOmni's own violet; a hold for review needs the name or logo too (staff review, section 12)."
  },
  "themed_places": [
   "storefront",

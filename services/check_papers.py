@@ -10,6 +10,7 @@ import secrets
 import time
 import uuid
 
+from core import badges as B
 from core import checks as CK
 from core.queue_tickets import ALPHABET
 
@@ -23,6 +24,7 @@ class CheckPapers:
         s.papers, s.needs, s.told, s.had = {}, {}, set(), {}          # had: (merchant, group, holder) -> the mark as last told
         s.langs = {}                                                    # (merchant, holder) -> the language they read
         s.members, s.badges = {}, {}                                    # (merchant, holder) -> group; badge id -> row
+        s.by_number, s.asks, s.wrong, s.day_ = {}, {}, {}, None          # badge number -> badge id; today's asks and wrong tries, as digests only
         s.access, s.rounds, s.items, s.pick, s.leaving = {}, {}, {}, {}, {}                # leaving: (merchant, holder) -> their last day
 
     def _signal(s, m, type_, payload): s.p.cloud.write(m, type_, payload)
@@ -93,19 +95,55 @@ class CheckPapers:
         if kind not in R["badges"]["kinds"]: raise ValueError("unknown badge")
         for b in s.badges.values():
             if b["merchant"] == m and b["holder"] == holder and b["on"]: b["on"] = False                       # a new badge ends the old one
-        i = uuid.uuid4().hex[:12]; s.badges[i] = {"merchant": m, "holder": holder, "kind": kind, "secret": secrets.token_bytes(32), "on": True}; return i
+        i = uuid.uuid4().hex[:12]; s.badges[i] = {"merchant": m, "holder": holder, "kind": kind, "secret": secrets.token_bytes(32), "on": True}
+        n = B.number(secrets.randbits(63))
+        while n in s.by_number: n = B.number(secrets.randbits(63))                                             # a number is never used twice, not even after its badge stopped
+        s.badges[i]["number"] = n; s.by_number[n] = i; return i
 
     def _face(s, b, step):
         v = int.from_bytes(hmac.new(b["secret"], str(step).encode(), "sha256").digest()[:8], "big"); out = ""
         for _ in range(R["badges"]["length"]): v, r = divmod(v, len(ALPHABET)); out += ALPHABET[r]
         return out
 
+    def _digits(s, b, step):
+        d = R["badges"]["proof_digits"]; return f"{int.from_bytes(hmac.new(b['secret'], f'n{step}'.encode(), 'sha256').digest()[:8], 'big') % 10 ** d:0{d}d}"
+
+    def proof(s, m, holder, badge, now=None):
+        """The changing numbers, for the person's own phone only."""
+        b = s.badges[badge]
+        if (b["merchant"], b["holder"]) != (m, holder) or not b["on"]: raise PermissionError("not your badge")
+        c, t = R["badges"]["change_seconds"], int(time.time() if now is None else now); return {"numbers": s._digits(b, t // c), "seconds_left": c - t % c}
+
     def face(s, badge, now=None): return s._face(s.badges[badge], int(time.time() if now is None else now) // R["badges"]["change_seconds"])
+
+    def _today(s, b, day): return b["on"] and s.leaving.get((b["merchant"], b["holder"]), day) >= day and ((b["merchant"], b["holder"]) not in s.members or s.marked(b["merchant"], b["holder"], day))
+
+    def ask(s, number, asker, day, proof=None, now=None):
+        """Is this agent real? For anyone, with no account. asker: whatever tells one asker from another (a phone, a session); only a digest of
+        it stays, for one day, to slow down guessing."""
+        if s.day_ != day: s.day_, s.asks, s.wrong = day, {}, {}
+        num, who = B.tidy(number), hashlib.sha256(f"{day}:{asker}".encode()).hexdigest()
+        say = lambda native, b=None: {"native": native, "result": CK.result(B.KIND, native), "business": s.p.market.shop_name(b["merchant"]) if b else None, "kind": b["kind"] if b else None}
+        if not B.written_right(num): return say("mistyped")
+        s.asks[who] = s.asks.get(who, 0) + 1
+        if s.asks[who] > R["badges"]["asks_per_day"]: return say("too_many")
+        b = s.badges.get(s.by_number.get(num)); works = bool(b) and s._today(b, day); ok = None
+        if works and proof is not None:
+            step, p = int(time.time() if now is None else now) // R["badges"]["change_seconds"], B.tidy(proof) or ""
+            ok = any(hmac.compare_digest(s._digits(b, step - i), p) for i in range(R["badges"]["typed_late_steps"] + 1))
+            if not ok:
+                w = s.wrong.setdefault(num, set()); new = who not in w; w.add(who)
+                if new and len(w) == R["badges"]["copied_after"]: s._signal(b["merchant"], "BadgeMaybeCopied", {"kind": b["kind"], "day": day})      # told once a day
+        a = B.answer(works, ok); return say(a, b if a in ("here", "number_only") else None)
+
+    def copies(s, m, role):
+        """The numbers a copy may be in use of today, for the owner or a manager: a new badge ends the old number."""
+        s._may(role); return sorted(n for n, w in s.wrong.items() if B.copied(len(w)) and s.badges[s.by_number[n]]["merchant"] == m)
 
     def works_here(s, badge, code, day, now=None):
         """Does this person work here today? Yes or no, and for whom; never a name or why not."""
         b, step = s.badges.get(badge), int(time.time() if now is None else now) // R["badges"]["change_seconds"]
-        ok = bool(b) and b["on"] and s.leaving.get((b["merchant"], b["holder"]), day) >= day and any(hmac.compare_digest(s._face(b, step - i), str(code).upper()) for i in range(R["badges"]["late_steps"] + 1)) and ((b["merchant"], b["holder"]) not in s.members or s.marked(b["merchant"], b["holder"], day))
+        ok = bool(b) and s._today(b, day) and any(hmac.compare_digest(s._face(b, step - i), str(code).upper()) for i in range(R["badges"]["late_steps"] + 1))
         return {"yes": ok, "business": s.p.market.shop_name(b["merchant"]) if ok else None, "kind": b["kind"] if ok else None}
 
     def left(s, m, holder):

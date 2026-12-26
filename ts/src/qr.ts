@@ -1,5 +1,5 @@
 /** A QR code for an address a person opens on their own phone (EXTERNAL LINKS, point 4: a device with no browser shows the address
- *  and its QR, never opens it). Byte mode, error correction level M, versions 1 to 10 (up to 213 bytes), the mask chosen by the
+ *  and its QR, never opens it). Byte mode, and the denser mode for capitals and digits (printed addresses), error correction level M, versions 1 to 10 (up to 213 bytes), the mask chosen by the
  *  standard's penalty rules (ISO/IEC 18004). contract/vectors/qr.v1.json, made by tools/qr_vectors.py from an independent encoder,
  *  proves the matrices are the standard's. Drawn as one SVG path in currentColor on the theme's surface, never a web image. */
 
@@ -49,15 +49,19 @@ function qrUtf8(s: string): number[] {
   return out;
 }
 
+/** Capitals, digits and the few signs a QR code writes in half the space: printed addresses use them (blueprint 110.6 and 110.9). */
+const QR_ALNUM = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ $%*+-./:";
 /** The codewords for the text at the smallest version that holds it, data and error correction interleaved. */
-function qrCodewords(bytes: readonly number[]): { version: number; words: number[] } | null {
+function qrCodewords(text: string): { version: number; words: number[] } | null {
+  const small = text !== "" && [...text].every((c) => QR_ALNUM.includes(c)), bytes = small ? [] : qrUtf8(text), size = small ? Math.floor(text.length / 2) * 11 + (text.length % 2) * 6 : bytes.length * 8, count = (v: number): number => (small ? (v < 10 ? 9 : 11) : v < 10 ? 8 : 16);
   let version = 0;
-  for (let v = 1; v <= 10; v++) { if (4 + (v < 10 ? 8 : 16) + bytes.length * 8 <= qrCapacity(v) * 8) { version = v; break; } }
+  for (let v = 1; v <= 10; v++) { if (4 + count(v) + size <= qrCapacity(v) * 8) { version = v; break; } }
   if (!version) return null;
   const cap = qrCapacity(version) * 8, bits: number[] = [];
   const put = (val: number, n: number): void => { for (let i = n - 1; i >= 0; i--) bits.push((val >>> i) & 1); };
-  put(4, 4); put(bytes.length, version < 10 ? 8 : 16);
+  put(small ? 2 : 4, 4); put(small ? text.length : bytes.length, count(version));
   for (const b of bytes) put(b, 8);
+  if (small) for (let i = 0; i < text.length; i += 2) { const a = QR_ALNUM.indexOf(text[i]!); if (i + 1 < text.length) put(a * 45 + QR_ALNUM.indexOf(text[i + 1]!), 11); else put(a, 6); }
   put(0, Math.min(4, cap - bits.length));
   put(0, (8 - (bits.length % 8)) % 8);
   for (let pad = 0xec; bits.length < cap; pad ^= 0xec ^ 0x11) put(pad, 8);
@@ -177,7 +181,7 @@ function qrPenalty(g: QrGrid): number {
 
 /** The QR matrix for a text (true is dark), with its version and mask; null when the text is longer than QR_MAX_BYTES. */
 export function qrMatrix(text: string, forceMask?: number): { version: number; mask: number; rows: boolean[][] } | null {
-  const cw = qrCodewords(qrUtf8(text));
+  const cw = qrCodewords(text);
   if (!cw) return null;
   let best: { mask: number; rows: boolean[][] } | null = null, bestScore = Infinity;
   for (let m = 0; m < 8; m++) {

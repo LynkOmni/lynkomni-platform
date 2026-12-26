@@ -1,0 +1,201 @@
+{
+ "version": 1,
+ "description": "Short pay addresses. core/short_pay.py is the reference; ts/src/shortpay.ts must agree.",
+ "printed": [
+  {
+   "id": "LORCP-2026-1226-0002",
+   "address": "https://pay.lynkomni.com/r/LORCP-2026-1226-0002",
+   "printed": "HTTPS://PAY.LYNKOMNI.COM/R/LORCP-2026-1226-0002"
+  },
+  {
+   "id": "LOINV-2026-1226-0010",
+   "address": "https://pay.lynkomni.com/i/LOINV-2026-1226-0010",
+   "printed": "HTTPS://PAY.LYNKOMNI.COM/I/LOINV-2026-1226-0010"
+  },
+  {
+   "id": "LOQUO-2026-1226-0028",
+   "address": "https://pay.lynkomni.com/q/LOQUO-2026-1226-0028",
+   "printed": "HTTPS://PAY.LYNKOMNI.COM/Q/LOQUO-2026-1226-0028"
+  },
+  {
+   "id": "LOSUB-2026-1226-0036",
+   "address": "https://pay.lynkomni.com/s/LOSUB-2026-1226-0036",
+   "printed": "HTTPS://PAY.LYNKOMNI.COM/S/LOSUB-2026-1226-0036"
+  }
+ ],
+ "reads": [
+  {
+   "text": "https://pay.lynkomni.com/r/LORCP-2026-1226-0002",
+   "expect": {
+    "kind": "r",
+    "id": "LORCP-2026-1226-0002",
+    "path": "/r/LORCP-2026-1226-0002",
+    "code": ""
+   }
+  },
+  {
+   "text": "HTTPS://PAY.LYNKOMNI.COM/R/LORCP-2026-1226-0002",
+   "expect": {
+    "kind": "r",
+    "id": "LORCP-2026-1226-0002",
+    "path": "/r/LORCP-2026-1226-0002",
+    "code": ""
+   }
+  },
+  {
+   "text": "https://pay.lynkomni.com/i/LOINV-2026-1226-0010",
+   "expect": {
+    "kind": "i",
+    "id": "LOINV-2026-1226-0010",
+    "path": "/i/LOINV-2026-1226-0010",
+    "code": ""
+   }
+  },
+  {
+   "text": "HTTPS://PAY.LYNKOMNI.COM/I/LOINV-2026-1226-0010",
+   "expect": {
+    "kind": "i",
+    "id": "LOINV-2026-1226-0010",
+    "path": "/i/LOINV-2026-1226-0010",
+    "code": ""
+   }
+  },
+  {
+   "text": "https://pay.lynkomni.com/q/LOQUO-2026-1226-0028",
+   "expect": {
+    "kind": "q",
+    "id": "LOQUO-2026-1226-0028",
+    "path": "/quotes/LOQUO-2026-1226-0028",
+    "code": ""
+   }
+  },
+  {
+   "text": "HTTPS://PAY.LYNKOMNI.COM/Q/LOQUO-2026-1226-0028",
+   "expect": {
+    "kind": "q",
+    "id": "LOQUO-2026-1226-0028",
+    "path": "/quotes/LOQUO-2026-1226-0028",
+    "code": ""
+   }
+  },
+  {
+   "text": "https://pay.lynkomni.com/s/LOSUB-2026-1226-0036",
+   "expect": {
+    "kind": "s",
+    "id": "LOSUB-2026-1226-0036",
+    "path": "/standing/LOSUB-2026-1226-0036",
+    "code": ""
+   }
+  },
+  {
+   "text": "HTTPS://PAY.LYNKOMNI.COM/S/LOSUB-2026-1226-0036",
+   "expect": {
+    "kind": "s",
+    "id": "LOSUB-2026-1226-0036",
+    "path": "/standing/LOSUB-2026-1226-0036",
+    "code": ""
+   }
+  },
+  {
+   "text": "pay.lynkomni.com/i/LOINV-2026-1226-0010",
+   "expect": {
+    "kind": "i",
+    "id": "LOINV-2026-1226-0010",
+    "path": "/i/LOINV-2026-1226-0010",
+    "code": ""
+   }
+  },
+  {
+   "text": "  HTTPS://PAY.LYNKOMNI.COM/I/LOINV-2026-1226-0010  ",
+   "expect": {
+    "kind": "i",
+    "id": "LOINV-2026-1226-0010",
+    "path": "/i/LOINV-2026-1226-0010",
+    "code": ""
+   }
+  },
+  {
+   "text": "https://pay.lynkomni.com/i/LOINV-2026-1226-0010/",
+   "expect": {
+    "kind": "i",
+    "id": "LOINV-2026-1226-0010",
+    "path": "/i/LOINV-2026-1226-0010",
+    "code": ""
+   }
+  },
+  {
+   "text": "https://pay.lynkomni.com/i/LOINV-2026-1226-0011",
+   "expect": null
+  },
+  {
+   "text": "https://pay.lynkomni.com/r/LOINV-2026-1226-0010",
+   "expect": null
+  },
+  {
+   "text": "https://pay.lynkomni.com/x/LOINV-2026-1226-0010",
+   "expect": null
+  },
+  {
+   "text": "https://pay.lynkomni.com/i",
+   "expect": null
+  },
+  {
+   "text": "https://pay.lynkomni.com/i/LOINV-2026-1226-0010?a=1",
+   "expect": null
+  },
+  {
+   "text": "https://pay.lynkomni.com/i/LOINV-2026-1226-0010#abcdefgh12",
+   "expect": null
+  },
+  {
+   "text": "http://pay.lynkomni.com/i/LOINV-2026-1226-0010",
+   "expect": null
+  },
+  {
+   "text": "https://pay.lynkomni.com.example.com/i/LOINV-2026-1226-0010",
+   "expect": null
+  },
+  {
+   "text": "https://payxlynkomni.com/i/LOINV-2026-1226-0010",
+   "expect": null
+  },
+  {
+   "text": "https://pay.lynkomni.com/l#AbCd_ef-12345678",
+   "expect": {
+    "kind": "l",
+    "id": "",
+    "path": "/link",
+    "code": "AbCd_ef-12345678"
+   }
+  },
+  {
+   "text": "HTTPS://PAY.LYNKOMNI.COM/L#AbCd_ef-12345678",
+   "expect": {
+    "kind": "l",
+    "id": "",
+    "path": "/link",
+    "code": "AbCd_ef-12345678"
+   }
+  },
+  {
+   "text": "https://pay.lynkomni.com/l",
+   "expect": null
+  },
+  {
+   "text": "https://pay.lynkomni.com/l/LOINV-2026-1226-0010#AbCd_ef-12345678",
+   "expect": null
+  },
+  {
+   "text": "https://pay.lynkomni.com/l#short",
+   "expect": null
+  },
+  {
+   "text": "",
+   "expect": null
+  },
+  {
+   "text": "hello",
+   "expect": null
+  }
+ ]
+}

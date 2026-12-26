@@ -53,7 +53,7 @@ function modePalette(rgb: Rgb, mode: Mode): [ModePalette, boolean] {
   const white: Rgb = [255, 255, 255], black: Rgb = [0, 0, 0], t = PAL.text_min_x10, u = PAL.ui_min_x10;
   const [fill, movedFill] = toward(rgb, target, (c) => passes(c, page, u) && (passes(white, c, t) || passes(black, c, t)));
   const onFill = passes(white, fill, t) && contrastX100(white, fill) >= contrastX100(black, fill) ? white : passes(black, fill, t) ? black : white;
-  const [ink, movedInk] = toward(rgb, target, (c) => passes(c, page, t));
+  const [ink, movedInk] = toward(rgb, target, (c) => PAL.ink_on.every((b) => passes(c, parseColour(tokenOf(b, mode))!, t)));
   const [subtle] = toward(mix(rgb, page, PAL.subtle_mix_pct[mode]), page, (c) => passes(text, c, t));
   return [{ fill: hexOf(fill), on_fill: hexOf(onFill), ink: hexOf(ink), subtle: hexOf(subtle), on_subtle: hexOf(text) }, movedFill || movedInk];
 }

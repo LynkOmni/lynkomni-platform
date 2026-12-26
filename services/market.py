@@ -13,6 +13,8 @@ import secrets
 import time
 
 from contract.tools.validate_contract import uuid7
+from core import market_rules as X
+from core import my_data
 from core import picture_look as PL
 from core import market as M
 from core import regions
@@ -53,14 +55,15 @@ class Market:
 
     def _signal(s, m, type_, payload, t): return s.p.cloud.signal(m, type_, payload, now=t)
 
-    def set_shop(s, m, own=None, show_offers=False, pays_up_to=0, returns=None, regular_off_bps=None):
+    def set_shop(s, m, own=None, show_offers=False, pays_up_to=0, returns=None, regular_off_bps=None, place=None):
         """How this shop delivers: its own fee, whether buyers see the signed-up options, and how much of their fee it pays."""
         s._biz(m)
         if own is not None and (own.get("rule") not in M.MARKET["delivery"]["rules"] or own.get("by") not in ("own_rider", "own_courier")): raise ValueError("unknown delivery rule")
         if not M.whole(pays_up_to): raise ValueError("an amount is whole minor units")
         if returns is not None and not M.return_rule_ok(returns): raise ValueError("a return rule has a number of days and who pays")
         if regular_off_bps is not None and (not M.whole(regular_off_bps) or regular_off_bps > M.REGULAR["most_off_bps"]): raise ValueError("a discount is between nothing and half the price")
-        s.shops[m] = {"regular_off_bps": regular_off_bps, "returns": returns, "own": own, "show_offers": bool(show_offers), "pays_up_to": pays_up_to}
+        if place is not None and not my_data.pin_ok(place): raise ValueError("a place is two whole millionths of a degree")
+        s.shops[m] = {"place": place, "regular_off_bps": regular_off_bps, "returns": returns, "own": own, "show_offers": bool(show_offers), "pays_up_to": pays_up_to}
 
     def close(s, m, now=None):
         """A deleted Storefront: nothing is on offer any more, and every regular order ends with its instruction."""
@@ -70,19 +73,21 @@ class Market:
         for rid, r in s.regular.items():
             if r["merchant"] == m and r["state"] != "stopped": s.stop_regular(r["buyer"], rid, t)
 
-    def put(s, m, name, category, price, text="", ways=None, unit=None, on_hand_milli=None, listing=None, product=None, code=None, now=None):
+    def put(s, m, name, category, price, text="", ways=None, unit=None, on_hand_milli=None, listing=None, product=None, code=None, now=None, facts=None):
         """Lists an item, or changes one of the shop's own. `on_hand_milli` None: the shop does not count this item's stock; `code` is the
-        number under the product's barcode."""
+number under the product's barcode; `facts`: allergens, how long hot food may wait, sold by weight (services/market_rules.py)."""
         if m in s.closed: raise ValueError("this Storefront was deleted")
         if code and not M.product_code(code): raise ValueError("this is not a product's barcode number: check each digit")
         cur = s._biz(m)["currency"]
         if category not in M.open_categories(): raise ValueError("this category is not open yet")
+        no = s.p.market_rules.problem(m, category, "pickup", now)
+        if no and no != "not_now": raise ValueError("this category opens in your country once its law is confirmed" if no == "coming_soon" else "LynkOmni has to see this shop's licence first")
         if not str(name).strip() or not M.whole(price): raise ValueError("a listing has a name and a whole price")
         old = s.listings.get(listing) if listing else None
         if listing and (not old or old["merchant"] != m): raise ValueError("unknown listing")
         id_ = listing or s.p.ids.assign("LST", uuid7())
-        x = {"id": id_, "merchant": m, "shop": m, "name": str(name).strip(), "text": text, "category": category, "price": price, "currency": cur, "live": True,
-             "listed": old["listed"] if old else _now(now), "ways": ways, "unit": unit, "product": product, "code": M.product_code(code) if code else None, "slug": readable(name), "on_hand_milli": on_hand_milli, "in_stock": on_hand_milli is None or on_hand_milli > 0}
+        x = {"id": id_, "merchant": m, "shop": m, "name": str(name).strip(), "text": text, "category": category, "price": price, "currency": cur, "live": True, **({"open": True} if X.kind_of(category) else {}),
+             "listed": old["listed"] if old else _now(now), "ways": ways, "unit": unit, "product": product, "code": M.product_code(code) if code else None, "slug": readable(name), "on_hand_milli": on_hand_milli, "in_stock": on_hand_milli is None or on_hand_milli > 0, "facts": s.p.market_rules.facts(category, facts if facts is not None else (old or {}).get("facts") if old and old["category"] == category else None)}
         if old:
             x.update({k: old[k] for k in ("stars_sum", "reviews") if k in old})          # a changed listing keeps what buyers said
             x["prices"] = old.get("prices", []) if old["price"] == price else (old.get("prices", []) + [[_now(now), old["price"]]])[-M.FIGURES["price_changes"]:]
@@ -147,25 +152,38 @@ class Market:
             if free is not None and free < i["qty_milli"]: return {"why": "out_of_stock", "listing": x["id"], "left_milli": max(0, free)}
             lines.append((x if not _off else {**x, "price": M.regular_price(x["price"], _off)}, i["qty_milli"]))
         if way not in M.basket_ways([x for x, _ in lines])["ways"]: return {"why": "other_way"}
+        no = s.p.market_rules.lines_problem(m, lines, way, t)                                     # alcohol and pharmacy items: the law, the licence, the hour
+        if no: return no
         picked = None
         if way == "delivery":
             goods = sum(M.half_up(x["price"] * q, 1000) for x, q in lines)
-            d = M.delivery_choices(s.shops.get(m) or {}, goods, metres, area, offers, regions_share())
+            d = M.delivery_choices(s.shops.get(m) or {}, goods, metres, area, s.p.deliverers.offers(offers, now), regions_share())   # who is checked is said by the checks alone (services/deliverers.py), never by the caller
             picked = next((c for c in d["choices"] if c["id"] == choice), None) if choice else (d["choices"] or [None])[0]
             if not picked: return {"why": "no_delivery", "closed": d["closed"]}
         t_ = M.totals([{"price": x["price"], "qty_milli": q} for x, q in lines], way, picked)
-        return {**t_, "currency": lines[0][0]["currency"], "choice": picked, "lines": [{"listing": x["id"], "name": x["name"], "category": x["category"], "price": x["price"], "qty_milli": q} for x, q in lines]}
+        return {**t_, "currency": lines[0][0]["currency"], "choice": picked, "lines": [{"listing": x["id"], "name": x["name"], "category": x["category"], "price": x["price"], "qty_milli": q, **{k: v for k, v in (x.get("facts") or {}).items() if k in ("by_weight", "hot_minutes") and v}} for x, q in lines]}
+
+    def metres(s, person, m, address):
+        """How far this person's address is from the shop; None when one of them has no pin."""
+        return s.p.my_addresses.metres(person, address, (s.shops.get(m) or {}).get("place"))
+
+    def where(s, oid, who):
+        """The address of an order for this viewer now: the buyer always, whoever brings it only while carrying it, the shop never."""
+        return s.p.my_addresses.for_order(oid, who, s.orders[oid]["step"])
 
     # ---- ordering
-    def order(s, buyer, m, items, way, pay, seen_total, key, choice=None, metres=None, area=None, offers=(), now=None, _off=0, _regular=None):
+    def order(s, buyer, m, items, way, pay, seen_total, key, choice=None, metres=None, area=None, offers=(), now=None, _off=0, _regular=None, address=None):
         """Places an order. `seen_total` is the amount on the buyer's screen: a different one now is never charged, it is shown again.
         `key` is the buyer's device's own key for this tap: the same tap twice is one order."""
         t = s._at = _now(now)
         if (buyer, key) in s.asked: return s.view(buyer, s.asked[(buyer, key)], t)
         if pay not in ("online", "cash"): raise ValueError("unknown way to pay")
+        if way == "delivery" and address is not None: metres = s.metres(buyer, m, address)      # worked out here from the two places, never taken from the page
         q = s.quote(m, items, way, choice, metres, area, offers, t, _off)
         if "why" in q: return {"refused": q["why"], **{k: v for k, v in q.items() if k != "why"}}
         if q["total"] != seen_total: return {"refused": "price_changed", "total": q["total"], "currency": q["currency"]}
+        need = s.p.market_rules.age_problem(buyer, m, [(s.listings[l["listing"]], l["qty_milli"]) for l in q["lines"]], t)
+        if need: return {"refused": "age_check", "age": need}                                      # the licensed partner's check first; never a tick box
         if pay == "cash" and not q["cash"]: return {"refused": "cash_not_here"}                   # nobody is there to take it
         if pay == "online" and not regions.enabled(s._biz(m)["country"], "paylinks"): return {"refused": "coming_soon"}
         oid = uuid7()
@@ -177,6 +195,7 @@ class Market:
             if x["on_hand_milli"] is None: continue
             rid = f"{oid}:{n}"; s._holds(m).reserve(rid, x["id"], l["qty_milli"], oid, x["on_hand_milli"], t); o["holds"].append(rid)
         s.orders[oid], s.asked[(buyer, key)] = o, oid
+        if way == "delivery" and address is not None: s.p.my_addresses.lend(buyer, address, oid)      # the order's own copy: a later change never moves it
         if pay == "online":
             pid = uuid7(); o["payment"] = pid; s.pays[pid] = {"order": oid, "kind": "pay", "state": "asked"}
             s._signal(m, "MarketPaymentAsked", {"state": "waiting_payment", "order_id": oid, "payment_id": pid, "amount": o["total"], "currency": o["currency"], **({"regular_id": _regular} if _regular else {})}, t)
@@ -248,7 +267,7 @@ class Market:
         s._signal(o["merchant"], "MarketOrderMoved", {"state": "prepared" if to == "ready" and o["way"] == "delivery" else to, "order_id": o["id"], "to": to}, t)
 
     def _end(s, o, to, why, t):
-        s._give_back(o); o["step"], o["why"], o["hand"] = to, why, None
+        s._give_back(o); o["step"], o["why"], o["hand"] = to, why, None; s.p.my_addresses.ended(o["id"], t)
         s._signal(o["merchant"], "MarketOrderMoved", {"state": "cancelled" if to == "lapsed" else "failed" if to == "payment_failed" else to, "order_id": o["id"], "to": to, **({"reason": why} if why else {})}, t)
         s._owe(o, t)
 
@@ -263,13 +282,25 @@ class Market:
         if not o or o["merchant"] != m: raise ValueError("unknown order")
         return o
 
-    def shop_moves(s, m, oid, to, reason=None, now=None):
+    def shop_moves(s, m, oid, to, reason=None, now=None, staff=None):
         """The shop accepts, refuses, makes ready, sends out or says it could not hand over. Refusing and failing need a reason."""
         t, o = _now(now), s._shops_order(m, oid); s._at = t
         if to in ("refused", "failed") and reason not in O["refuse_reasons" if to == "refused" else "fail_reasons"]: raise ValueError("choose a reason")
         if to == "on_the_way" and o["way"] != "delivery": raise ValueError("not_now")
+        ruled = s.p.market_rules
+        if to == "accepted" and not ruled.may_accept(m, o, staff): raise PermissionError("a pharmacist of the shop says yes to this order")
+        if to == "ready" and ruled.not_weighed(o): raise ValueError("weigh_first")
+        if to == "on_the_way" and ruled.hot(o, t) == "make_again": raise ValueError("make_again")
+        if to == "on_the_way" and (o["choice"] or {}).get("by") == "matched" and not s.p.deliverers.may_deliver(o["choice"]["id"], t): raise ValueError("deliverer_not_checked")   # a check may have ended since the order
         s._move(o, to, "shop", reason, t)
+        if to == "ready": o["ready_at"] = t
         return o["step"]
+
+    def made_again(s, m, oid, now=None):
+        """Hot food that waited too long was cooked again: its time starts anew."""
+        o = s._shops_order(m, oid)
+        if o["step"] != "ready" or not s.p.market_rules.hot(o, _now(now)): raise ValueError("not_now")
+        o["ready_at"] = _now(now)
 
     def cancel(s, buyer, oid, now=None):
         o = s._own(buyer, oid); s._at = _now(now); s._move(o, "cancelled", "buyer", None, s._at)
@@ -281,7 +312,7 @@ class Market:
         for m, h in s.holds.items(): h.expire(t)
         for o in s.orders.values():
             if o["step"] == "placed" and t >= o["placed_at"] + M.ANSWER_S: s._end(o, "lapsed", None, t); out.append(o["id"])
-        s._forget(t)
+        s._forget(t); s.p.my_addresses.tick(t); s.p.market_rules.tick(t)
         for i, p in s.problems.items():
             if p["step"] == "open" and M.overdue(p["at"], t): s._problem_to(i, "with_support", "cloud", t)      # the shop did not answer in time
         return out
@@ -295,12 +326,13 @@ class Market:
         o["hand"], o["tries"] = code_hash(code), 0
         return code
 
-    def hand_over(s, m, oid, code, now=None):
+    def hand_over(s, m, oid, code, now=None, saw_id=False):
         """Received, only on the buyer's code. {ok} or {why}: no_code, wrong (with the tries left) or locked (the buyer asks for a new code)."""
         t, o = _now(now), s._shops_order(m, oid); s._at = t
         no = M.may_move(o["step"], "received", "cloud")
         if no: raise ValueError(no)
         if o["way"] == "delivery" and o["step"] != "on_the_way": raise ValueError("not_now")
+        if "age_checked" in s.p.market_rules.kinds(o) and not saw_id: return {"ok": False, "why": "look_at_id"}      # looked at each time; nothing about the ID is written down
         if not o["hand"]: return {"ok": False, "why": "no_code"}
         if o["tries"] >= O["code"]["most_tries"]: return {"ok": False, "why": "locked"}
         if not code_matches(str(code), o["hand"]):
@@ -317,11 +349,15 @@ class Market:
         return s._received(o, t)
 
     def _received(s, o, t):
-        o["step"], o["hand"], o["received_at"] = "received", None, t
+        o["step"], o["hand"], o["received_at"] = "received", None, t; s.p.my_addresses.ended(o["id"], t)
         c = o["choice"]
         if c and c["by"] == "matched": o["share"] = c["share"]             # earned only when the matched delivery arrived
-        cash = o["total"] if o["pay"] == "cash" else 0
+        less = sum(l.get("weighed_back", 0) for l in o["lines"]); cash = o["total"] - less if o["pay"] == "cash" else 0      # the scale said less: cash takes less, a card gets it back
         s._signal(o["merchant"], "MarketOrderReceived", {"state": "received", "order_id": o["id"], "currency": o["currency"], "cash": cash, "cash_owed_to_shop": bool(cash and c and c["by"] == "matched"), "delivery_share": o["share"]}, t)
+        for l in o["lines"]:
+            if not l.get("weighed_back"): continue
+            if o["pay"] == "cash": o["back"] += l["weighed_back"]; o["given"] = M.spread_back(o["lines"], {l["listing"]}, l["weighed_back"], o["given"])
+            else: s._give(o, l["weighed_back"], "weighed_less", t, {l["listing"]})
         return {"ok": True, "cash_taken": cash}
 
     # ---- giving money back
@@ -449,19 +485,26 @@ class Market:
         return s._give(o, min(M.line_value(line) - o["given"].get(r["listing"], 0), o["total"] - o["back"]), "return", t, {r["listing"]})      # the item's price, less what already went back for it; the delivery was done
 
     # ---- reviews, only from people who received the item
-    def review(s, buyer, oid, listing, stars, text="", now=None):
+    def review(s, buyer, oid, listing, stars, text="", now=None, show_name=False):
+        """One review for each item received. Nobody sees who wrote it unless the writer chooses to show the name others know them by."""
         t, o = _now(now), s._own(buyer, oid); text = str(text).strip()
         if buyer == o["merchant"] or not any(l["listing"] == listing for l in o["lines"]) or not M.may_review(o["step"], o["received_at"], t): raise ValueError("not_now")
         no = M.review_problem(stars, text)
         if no: raise ValueError(no)
         if any(r["order"] == oid and r["listing"] == listing for r in s.reviews.values()): raise ValueError("one review for each order")
         i = uuid7(); rid = s.p.ids.assign("REV", i)
-        s.reviews[rid] = {"order": oid, "listing": listing, "merchant": o["merchant"], "stars": stars, "text": text, "at": t, "answer": None, "removed": None}
+        s.reviews[rid] = {"order": oid, "listing": listing, "merchant": o["merchant"], "stars": stars, "text": text, "at": t, "answer": None, "removed": None, "named": bool(show_name)}
         s._count(listing, stars, 1); s._signal(o["merchant"], "MarketReviewPublished", {"review_id": rid, "listing": listing, "stars": stars}, t)
         return rid
 
     def _count(s, listing, stars, n):
         x = s.listings[listing]; x["stars_sum"], x["reviews"] = x.get("stars_sum", 0) + n * stars, x.get("reviews", 0) + n
+
+    def name_review(s, buyer, rid, show, now=None):
+        """The writer shows or hides their name on it, at any time."""
+        r = s.reviews.get(rid)
+        if not r or r["removed"] or s.orders[r["order"]]["buyer"] != buyer: raise ValueError("not_now")
+        r["named"] = bool(show)
 
     def answer_review(s, m, rid, text, now=None):
         r = s.reviews.get(rid); text = str(text).strip()
@@ -503,9 +546,13 @@ class Market:
         if reason not in M.REVIEWS["pictures"]["report_reasons"]: raise ValueError("unknown reason")
         x = s.p.images.report(pid, reason); s._signal(r["merchant"], "MarketReviewPictureReported", {"review_id": rid, "picture_id": pid, "reason": reason}, _now(now)); return x
 
+    def _by(s, r):
+        who = s.p.account.shown_as(s.orders[r["order"]]["buyer"]) if r.get("named") else None; return {"by": who} if who else {}
+
     def reviews_of(s, listing):
-        """What everyone sees, newest first: never who wrote it or which order it was."""
-        return [{"id": k, "stars": r["stars"], "text": r["text"], "at": r["at"], "answer": r["answer"], "pictures": s._shown_pics(k)} for k, r in sorted(s.reviews.items(), key=lambda x: -x[1]["at"]) if r["listing"] == listing and not r["removed"]]
+        """What everyone sees, newest first: never which order it was, and who wrote it only when the writer chose to show their name
+        (read from their account each time, so a changed name, or a closed account, shows here too)."""
+        return [{"id": k,  "stars": r["stars"], "text": r["text"], "at": r["at"], "answer": r["answer"], "pictures": s._shown_pics(k), **s._by(r)} for k, r in sorted(s.reviews.items(), key=lambda x: -x[1]["at"]) if r["listing"] == listing and not r["removed"]]
 
     # ---- reading
     def _own(s, buyer, oid):

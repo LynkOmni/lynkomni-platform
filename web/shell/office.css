@@ -266,6 +266,21 @@ button.fcm-c:focus-visible { outline: 3px solid var(--focus-ring); outline-offse
 .cw-look-foot { border-block-start: 1px solid var(--border-subtle); color: var(--text-secondary); }
 .cw-table td { overflow-wrap: anywhere; } .of-table.cw-table td button.link { white-space: normal; word-break: normal; overflow-wrap: anywhere; text-align: start; max-inline-size: 100%; min-inline-size: 0; block-size: auto; }   /* long words in a cell turn onto a new line on a phone */
 .cw-table .acl-acts { flex-wrap: wrap; min-inline-size: 0; }
+
+/* How people find you (ts/src/foundview.ts): groups as bars, the days as columns. */
+.hf-total { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 0; } .hf-total strong { font: 700 34px/1.1 var(--font-heading); font-variant-numeric: tabular-nums; }
+.hf-cols { columns: 300px 2; column-gap: 12px; } .hf-cols > section { break-inside: avoid; margin-block-end: 12px; }
+.hf-list, .hf-tips { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.hf-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; align-items: baseline; } .hf-k { overflow-wrap: anywhere; } .hf-list .of-bar { grid-column: 1 / -1; block-size: 8px; }
+.hf-tips li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 10px; overflow-wrap: anywhere; } .hf-tips svg { inline-size: 18px; block-size: 18px; margin-block-start: 2px; color: var(--brand-ink); }
+.hf-days { display: flex; align-items: flex-end; gap: 2px; block-size: 120px; border-block-end: 1px solid var(--border-strong); } .hf-day { flex: 1 1 0; min-inline-size: 0; block-size: 100%; display: flex; align-items: flex-end; }
+.hf-day i { inline-size: 100%; background: var(--brand-primary); border-start-start-radius: 2px; border-start-end-radius: 2px; } .hf-day i[data-few] { background: transparent; border: 1px dashed var(--border-strong); }
+.hf-ends { display: flex; justify-content: space-between; margin: 0; color: var(--text-secondary); font-size: 13px; }
+/* LynkMPay: the pieces of proof of a dispute, one per line with its own step beside it */
+.mq-proof { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 4px; }
+.mq-proof li { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-block-size: 44px; border-block-end: 1px solid var(--border-subtle); }
+.mq-proof li > span:first-child { display: flex; align-items: center; gap: 8px; min-inline-size: 0; overflow-wrap: anywhere; } .mq-proof .note { margin: 0; }
+.vg-bar { display: block; min-inline-size: 72px; block-size: 8px; border-radius: var(--radius-pill); background: var(--bg-subtle); overflow: hidden; } .vg-bar i { display: block; block-size: 100%; background: var(--brand-primary); }   /* LynkVote: a result beside its number, never the bar alone */
 /* LynkExchange for a business (ts/src/xcdesk.ts): a code that reads left to right, a second line under a name, and the card before a payment. */
 .of-sub { display: block; color: var(--text-secondary); font-size: 13px; overflow-wrap: anywhere; } .xd-code { padding: 10px 12px; border: 1px solid var(--border-subtle); border-radius: var(--radius-control); background: var(--bg-subtle); color: var(--text-primary); font-weight: 600; overflow-wrap: anywhere; user-select: all; }
 .xp { margin: 8px 0; display: grid; gap: 8px; } .xp div { display: grid; gap: 2px; } .xp dt { font-weight: 600; } .xp dd { margin: 0; overflow-wrap: anywhere; } .xp-note { display: block; color: var(--text-secondary); font-size: 13px; }

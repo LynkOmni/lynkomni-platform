@@ -3,12 +3,12 @@
  *  device; a code sheet's check number is opened here. */
 import { sha256 } from "./sha256.js";
 import { VOTE } from "./vote.generated.js";
-import { encrypt, hex, hmacSha256, lockBallot, publicBallot, seededRng } from "./votecrypto.js";
+import { encrypt, vcHex, hmacSha256, lockBallot, publicBallot, seededRng } from "./votecrypto.js";
 import type { Contest, LockedContest, Rng } from "./votecrypto.js";
 
 export const VOTER = VOTE.voter;
 const vvUtf = (s: string): Uint8Array => new TextEncoder().encode(s);
-const vvHash = (...xs: string[]): string => hex(sha256(vvUtf(xs.join("|"))));
+const vvHash = (...xs: string[]): string => vcHex(sha256(vvUtf(xs.join("|"))));
 const vvByText = (a: string, b: string): number => (a < b ? -1 : a > b ? 1 : 0);
 
 export type VvBallot = "choose" | "approve" | "rank" | "points" | "scores" | "grades" | "credits";
@@ -37,7 +37,7 @@ export function vvWindow(opens: number | null, closes: number | null, now: numbe
   return earlyFrom !== null && now >= earlyFrom && (!earlyGroups.length || (group !== null && earlyGroups.includes(group))) ? "early" : "soon";
 }
 /** A seed made on this device: every random number of one ballot comes from it, so a second device can open a test. */
-export const vvSeed = (): string => hex(globalThis.crypto.getRandomValues(new Uint8Array(32)));
+export const vvSeed = (): string => vcHex(globalThis.crypto.getRandomValues(new Uint8Array(32)));
 export const vvLockedWith = (seed: string, h: bigint, voteId: string, contests: readonly Contest[], choices: readonly number[][]): LockedContest[] => lockBallot(h, voteId, contests, choices, seededRng(seed));
 export function vvReadTest(seed: string, h: bigint, contests: readonly Contest[], ballot: readonly LockedContest[]): number[][] | null {
   const rng = seededRng(seed), out: number[][] = []; if (ballot.length !== contests.length) return null;
@@ -55,19 +55,22 @@ export const vvPrint = (ballot: readonly LockedContest[]): string => vvHash("bal
 export const vvTidy = (typed: string): string => [...typed.toUpperCase()].filter((ch) => VOTER.sheet.alphabet.includes(ch)).join("");
 export const vvSheetPrint = (voteId: string, sheet: string, code: string): string => vvHash("sheet", voteId, sheet, vvTidy(code));
 const vvMod = 10 ** VOTER.sheet.confirm_digits, vvPad = (n: number): string => String(n).padStart(VOTER.sheet.confirm_digits, "0");
-const vvNumber = (voteId: string, sheet: string, code: string): number => parseInt(hex(hmacSha256(vvUtf(vvTidy(code)), vvUtf(`check|${voteId}|${sheet}`))).slice(0, 12), 16) % vvMod;
+const vvNumber = (voteId: string, sheet: string, code: string): number => parseInt(vcHex(hmacSha256(vvUtf(vvTidy(code)), vvUtf(`check|${voteId}|${sheet}`))).slice(0, 12), 16) % vvMod;
 export const vvSeal = (voteId: string, sheet: string, code: string, number: number): string => vvPad((number + vvNumber(voteId, sheet, code)) % vvMod);
 export const vvOpenNumber = (voteId: string, sheet: string, code: string, sealed: string): string => vvPad((Number(sealed) - vvNumber(voteId, sheet, code) + vvMod) % vvMod);
-export interface VvSheet { sheet: string; paper: { option: number; code: string; check: string }[]; rows: { print: string; ballot: LockedContest[]; sealed: string }[] }
+export interface VvSheet { sheet: string; paper: { option: number; code: string; check: string }[]; rows: { print: string; ballot: LockedContest[]; sealed: string }[]; spare: { print: string; ballot: LockedContest[]; sealed: string }[] }
+/** The spare set holds other locked ballots under the same codes, for a pressure code only (core/vote_voter.py make_sheet). */
 export function vvMakeSheet(h: bigint, voteId: string, contest: Contest, sheet: string, rng: Rng): VvSheet {
   const al = VOTER.sheet.alphabet, paper: VvSheet["paper"] = [], rows: VvSheet["rows"] = [], most = contest.values[contest.values.length - 1]!;
   if (contest.values[0] !== 0 || contest.totals.length > 2 || Math.max(...contest.totals) !== most) throw new Error("code sheets are for ballots with one choice");
+  const locked = (i: number): LockedContest[] => publicBallot(lockBallot(h, voteId, [contest], [Array.from({ length: contest.options }, (_, k) => (k === i ? most : 0))], rng));
   for (let i = 0; i < contest.options; i++) {
     const code = Array.from({ length: VOTER.sheet.code_length }, () => al[Number(rng() % BigInt(al.length))]!).join(""), number = Number(rng() % BigInt(vvMod));
-    rows.push({ print: vvSheetPrint(voteId, sheet, code), ballot: publicBallot(lockBallot(h, voteId, [contest], [Array.from({ length: contest.options }, (_, k) => (k === i ? most : 0))], rng)), sealed: vvSeal(voteId, sheet, code, number) });
+    rows.push({ print: vvSheetPrint(voteId, sheet, code), ballot: locked(i), sealed: vvSeal(voteId, sheet, code, number) });
     paper.push({ option: i, code: `${code.slice(0, 4)}-${code.slice(4)}`, check: vvPad(number) });
   }
-  return { sheet, paper, rows: rows.sort((a, b) => vvByText(a.print, b.print)) };
+  const spare = rows.map((r, i) => ({ ...r, ballot: locked(i) })), order = (l: VvSheet["rows"]): VvSheet["rows"] => l.sort((a, b) => vvByText(a.print, b.print));
+  return { sheet, paper, rows: order(rows), spare: order(spare) };
 }
 
 // ---- groups, sides and shares

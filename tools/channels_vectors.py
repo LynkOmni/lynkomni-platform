@@ -81,6 +81,79 @@ def build_map():
     return {"names": ctx["names"], "places": M_PLACES, "found": M_FOUND, "sessions": out}
 
 
+K_FOUND = {"RECE-2345-AB67": {"native": "real", "name": "Mama's Kitchen", "day": "10 Dec 2026"}, "NVCE-2345-AB68": {"native": "cancelled", "name": "Mama's Kitchen", "day": "9 Dec 2026"}}
+K_SESSIONS = [["", "RECE-2345-AB67", "7", "0", "NVCE-2345-AB68", "00", "0"], ["ABCD-2345-WXYZ", "0", "0"],
+              ["1", "abc", "77", "", "111111", "654 321", "0", "1", "78", "0", "79", "654321", "00", "1", "0", "0"], ["1", "80", "654321", "5", "0", "1", "81", "654321"],
+              ["2", "x", "10000008", "", "111111", "654321", "0", "2", "10000016", "0", "2", "5", "00", "2", "10000008", "0", "0", "0"]]
+K_BADGES = {"10000008": {None: ("number_only", "Sample Money", "agent"), "654321": ("here", "Sample Money", "agent"), "111111": ("wrong_proof", None, None)}, "10000016": {None: ("not_here", None, None)}, "5": {None: ("mistyped", None, None)}}
+K_LETTERS = {"77": "confirmed", "79": "in_person", "80": "held", "81": "closed"}
+
+
+def build_check():
+    """Scripted LynkCheck sessions on a basic phone: a code typed, its answer, back and the end."""
+    ctx, out = {"find": K_FOUND.get, "confirm": lambda n, c: K_LETTERS[n] if c == "654321" else "code", "badge": lambda n, p: dict(zip(("native", "business", "kind"), K_BADGES[n][p]))}, []
+    for inputs in K_SESSIONS:
+        st = C.check_start(); steps = [{"input": None, "page": C.check_page(st, ctx), "ends": False}]
+        for x in inputs:
+            st, ends = C.check_step(st, x, ctx); steps.append({"input": x, "page": C.check_page(st, ctx), "ends": ends})
+        out.append(steps)
+    return {"found": K_FOUND, "letters": K_LETTERS, "letter_code": "654321", "badges": {n: {p or "": dict(zip(("native", "business", "kind"), x)) for p, x in b.items()} for n, b in K_BADGES.items()}, "sessions": out}
+
+
+V_DATA = {"say": {"es_first": "Choose a service", "es_mine": "My purchases", "es_other_amount": "Type another amount", "es_provider": "Provider", "es_holder": "Name the provider holds", "es_fee": "Fee", "es_total": "Total to pay", "es_code": "Your code"}, "own": "+237671234567",
+          "services": [["airtime", "Airtime"], ["power_token", "Prepaid electricity"], ["power_bill", "Electricity bill"], ["voucher", "Gift vouchers"], ["tv", "TV subscription"], ["data", "Mobile data"], ["internet", "Home internet"], ["water", "Water bill"], ["parking", "Parking"]],
+          "providers": {"airtime": [["sa", "Sample Mobile A"], ["sb", "Sample Mobile B"]], "power_token": [["sp", "Sample Power"]], "power_bill": [["sp", "Sample Power"]], "voucher": [["sv", "Sample Vouchers"]], "tv": []},
+          "offers": {"sa": [["a5", "5.00"], ["a10", "10.00"]], "sv": [["v10", "10.00"]]}, "kind": {"airtime": "open_or_offer", "power_token": "open", "power_bill": "due", "voucher": "offer", "tv": "offer"},
+          "detail": {"airtime": "phone", "power_token": "meter", "power_bill": "account", "voucher": "none", "tv": "smart_card"}, "limits": {"least": "1.00", "most": "100.00"},
+          "quotes": {"14209385": {"provider": "Sample Power", "holder": "A. S.", "fee": "0.10", "total": "20.10", "signs": []}, "14209386": {"refused": "es_n_check"}, "+237671234567": {"provider": "Sample Mobile A", "fee": "0.00", "total": "5.00", "signs": ["new_detail", "many_today"]}, "": {"provider": "Sample Vouchers", "fee": "0.00", "total": "10.00", "signs": ["nobody_asks"]}},
+          "mine": [{"name": "Prepaid electricity, 20.10", "says": "delivered", "code": "1234 5678"}, {"name": "Airtime, 5.00", "says": "refunded"}]}
+V_SESSIONS = [["1", "1", "1", "1", "1", "x", "1", "1", "1", "1"], ["1", "2", "1", "abc", "20", "14209386", "1", "0", "14209385", "1", "1"], ["1", "3", "1", "14209385", "0", "0", "0", "0", "2", "1", "0", "2", "0", "0", "0"],
+              ["1", "4", "1", "1", "0", "1", "1", "1"], ["1", "9", "1", "0", "0", "9", "00", "7"], ["1", "5", "0", "1", "2", "3", "7", "0", "0", "0", "0"]]
+
+
+def build_provider():
+    """Scripted Pay a provider sessions on a basic phone: every way through, back, typed amounts, a refusal and past purchases."""
+    D = V_DATA
+    ctx = {"say": D["say"].get, "own": D["own"], "services": lambda: D["services"], "providers": lambda s: D["providers"].get(s, []), "offers": lambda s, p: D["offers"].get(p, []), "kind": lambda s: D["kind"].get(s, "offer"), "detail": lambda s: D["detail"].get(s, "account"),
+           "limits": lambda s, p: D["limits"], "minor": lambda t: int(t) * 100 if t.isdigit() else None, "quote": lambda s: D["quotes"].get(s["detail"], {"refused": "es_n_not_known"}), "asked": lambda s: "waiting", "mine": lambda: D["mine"]}
+    out = []
+    for inputs in V_SESSIONS:
+        st = C.provider_start(); steps = [{"input": None, "page": C.provider_page(st, ctx), "ends": False, "action": None}]
+        for x in inputs:
+            st, ends, action = C.provider_step(st, x, ctx); steps.append({"input": x, "page": C.provider_page(st, ctx), "ends": ends, "action": action})
+            if ends: break
+        out.append(steps)
+    return {**D, "latest": C.PV_LATEST, "sessions": out}
+
+
+B_DATA = {"say": {"vb_vote": "Vote", "vb_arrived_ask": "Did my vote arrive?", "vb_type_code": "Type my code", "vb_blank": "Leave my ballot blank"},
+          "sheets": {"1000000001": {"pin": "123456", "look": {"choices": ["Ama", "Bola"], "blank": True, "voted": False, "again": False}, "codes": {"22334455": "4821"}},
+                     "1000000002": {"pin": "222222", "look": {"choices": [f"Choice {i}" for i in range(1, 11)], "blank": False, "voted": True, "again": True}, "codes": {"66667777": "0007"}},
+                     "1000000003": {"pin": "333333", "look": {"choices": ["Ama", "Bola"], "blank": False, "voted": True, "again": False}, "codes": {}}},
+          "closed": "1000000009"}
+B_SESSIONS = [["7", "1", "", "1000000001", "", "123456", "5", "1", "", "99999999", "2233 4455", "1"], ["1", "1000000002", "222222", "9", "9", "0", "9", "1", "0", "1", "66667777"], ["1", "1000000003", "333333", "0", "2", "1000000003", "333333", "00", "2", "1000000001", "123456", "0", "0"],
+              ["1", "1000000001", "000000", "00", "1", "0", "1", "1000000001", "0", "1000000009", "111111", "3", "0"], ["1", "1000000001", "123456", "0", "0", "0"], ["1", "1000000001", "123456", "1", "22222222", "0", "00"], ["1", "1000000001", "123456", "1", "00", "22334455"]]
+B_TEXTS = ["VOTE 1000000001 123456 22334455", "vote 100-000-0001 123 456 2233 4455", "Vote100000000112345622334455", "VOTE 1000000001 123456", "VOTES 1000000001 123456 22334455", "SELL 1 2", "VOTE 1000000001 123456 2233445X", ""]
+
+
+def build_vote():
+    """Scripted voting sessions on a basic phone: the code taken, a code that is not on the sheet, a long ballot, back from every page."""
+    from core import vote_voter as R
+    def look(n, p):
+        x = B_DATA["sheets"].get(n); return {"refused": "closed"} if n == B_DATA["closed"] else x["look"] if x and x["pin"] == p else {"refused": "wrong"}
+    def vote(n, p, c):
+        got = B_DATA["sheets"][n]["codes"].get(c); return {"check": got} if got else {"refused": "code"}
+    ctx, out = {"say": B_DATA["say"].get, "look": look, "vote": vote}, []
+    for inputs in B_SESSIONS:
+        st = C.vote_start(); steps = [{"input": None, "page": C.vote_page(st, ctx), "ends": False, "action": None}]
+        for x in inputs:
+            st, ends, action = C.vote_step(st, x, ctx); steps.append({"input": x, "page": C.vote_page(st, ctx), "ends": ends, "action": action})
+            if ends: break
+        out.append(steps)
+    P = R.RULES["phone"]
+    return {**B_DATA, "sizes": [P["number_digits"], P["pin_digits"], P["code_length"], P["text_word"]], "texts": [{"text": x, "read": R.phone_text(x)} for x in B_TEXTS], "sessions": out}
+
+
 G_NAMES = {"open": "Open my gate", "balance": "Balance", "visitor": "Code for a visitor", "plate": "Pay by plate", "pay": "Pay by mobile money"}
 G_OWED = {"LK 440 C": "3.00"}
 G_SESSIONS = [["1", "1234"], ["1", "9999", "2", "0", "0"], ["3", "8642"], ["4", "LK 000", "1", "0", "4", "LK 440 C", "1"], ["4", "0", "7", "x", "0"], ["3", "1234"]]
@@ -145,7 +218,7 @@ def build():
     return {"long_ctx": LONG, "long_sessions": long_sessions, "said": said, "per_page": C.PER_PAGE, "more": C.MORE,
             "description": "Text, USSD and voice channel vectors (core/channels.py is the reference; ts/src/channels.ts must agree). Generated by tools/channels_vectors.py.",
             "ussd_max": C.USSD_MAX, "menu": list(C.MENU), "ctx": CTX, "pin": PIN, "duress": DURESS, "sessions": sessions,
-            "sms": [{"text": t, "parsed": C.parse_sms(t)} for t in SMS], "queue": build_queue(), "survey": build_survey(), "map": build_map(), "gate": build_gate(), "exchange": build_exchange(),
+            "sms": [{"text": t, "parsed": C.parse_sms(t)} for t in SMS], "queue": build_queue(), "survey": build_survey(), "map": build_map(), "check": build_check(), "provider": build_provider(), "vote": build_vote(), "gate": build_gate(), "exchange": build_exchange(),
             "main_menu": C.MAIN_MENU, "heard": [{"text": t, "digits": C.heard(t)} for t in ("back", " Back ", "BACK", "1", "00", "backs")]}
 
 

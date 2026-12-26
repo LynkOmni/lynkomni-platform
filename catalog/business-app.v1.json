@@ -448,6 +448,8 @@
     "rw_programme",
     "rw_till",
     "rw_members",
+    "rw_offers",
+    "rw_results",
     "points",
     "coupons",
     "campaigns",
@@ -896,6 +898,7 @@
     "gr_audience",
     "gr_email",
     "gr_results",
+    "gr_found",
     "gr_pages",
     "gr_forms",
     "gr_abm",
@@ -1512,6 +1515,9 @@
     "ck_flows",
     "ck_owners",
     "ck_links",
+    "ck_rounds",
+    "ck_point",
+    "ck_badges",
     "ck_figures",
     "ck_trust"
    ],
@@ -1527,6 +1533,42 @@
     "public_items",
     "public_delete"
    ]
+  },
+  {
+   "id": "buy_many",
+   "blueprint": "85.4 (section 9, buying for many people)",
+   "service_section": 9,
+   "items": [
+    "es_many"
+   ],
+   "path": "/essential"
+  },
+  {
+   "id": "betting",
+   "blueprint": "86 (section 9, LynkBet for the shop)",
+   "service_section": 9,
+   "items": [
+    "bx_day",
+    "bx_list",
+    "bx_statements",
+    "bx_shops",
+    "bx_rules"
+   ],
+   "path": "/betting"
+  },
+  {
+   "id": "votes",
+   "blueprint": "68 (section 14, LynkVote for the organiser)",
+   "service_section": 14,
+   "items": [
+    "vg_votes",
+    "vg_setup",
+    "vg_voters",
+    "vg_trustees",
+    "vg_sheets",
+    "vg_count"
+   ],
+   "path": "/voting"
   },
   {
    "id": "own_apps",

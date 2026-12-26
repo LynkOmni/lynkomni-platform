@@ -402,6 +402,15 @@ Read next: https://lynkomni.com/developers/docs/notices.md
 
 # What changed
 
+## 2026-12-26
+
+| New |
+|---|
+| cards:tracking.events |
+| cards:tracking.read |
+| essentials:tracking.events |
+| essentials:tracking.read |
+
 ## 2026-12-25
 
 | New |
@@ -1706,6 +1715,8 @@ This API answers in practice today. Real businesses follow when the APIs open.
 | cards:cards.freeze_request | Makes changes |
 | cards:limits.write | Makes changes |
 | cards:statements.read | Reads only |
+| cards:tracking.read | Reads only |
+| cards:tracking.events | Reads only |
 
 ## What you can ask
 
@@ -1800,6 +1811,8 @@ This API answers in practice today. Real businesses follow when the APIs open.
 |---|---|
 | essentials:purchases.request | Makes changes |
 | essentials:purchases.read | Reads only |
+| essentials:tracking.read | Reads only |
+| essentials:tracking.events | Reads only |
 
 ## What you can ask
 

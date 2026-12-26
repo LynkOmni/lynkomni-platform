@@ -7,7 +7,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
-from core import market as M, picture_look as PL      # noqa: E402
+from core import market as M, market_rules as X, picture_look as PL      # noqa: E402
 from core.readable import item_id, item_part, readable      # noqa: E402
 
 NOW = 1_800_000_000
@@ -29,6 +29,7 @@ GOODS = [
     L(9, "Corner Shop", "Rice cooker", "1.8 litres", "home_and_garden", 350000, in_stock=False),
     L(10, "Old Shop", "Rice, closed listing", "", "pantry", 100, live=False),
     L(11, "Cellar", "Red wine", "", "alcohol", 100000),
+    {**L(13, "Cellar", "White wine", "", "alcohol", 90000), "open": True},
     L(12, "Кафе Мир", "Борщ с чёрным хлебом", "Горячий суп", "restaurants", 45000, "UAH"),
 ]
 LABELS = {"pantry": "Pantry", "electronics": "Electronics", "restaurants": "Restaurants"}
@@ -42,11 +43,24 @@ OWN = [{"rule": "free"}, {"rule": "fixed", "fee": 15000}, {"rule": "fixed", "fee
 OFFERS = [{"id": "rider-a", "verified": True, "fee": 12345, "minutes": 35, "stars": 47}, {"id": "firm-b", "verified": True, "fee": 9000, "minutes": 90, "stars": None}, {"id": "new-c", "verified": False, "fee": 100}]
 
 
+def ruled():
+    """Alcohol, pharmacy items, allergens, hot food and weights (core/market_rules.py; ts/src/marketrules.ts)."""
+    law = {"allowed": True, "age": 18, "delivery": True, "hours": None, "day": 100}
+    laws = [None, law, {**law, "allowed": False}, {**law, "age": None}, {**law, "delivery": False}, {**law, "hours": [480, 1320]}, {**law, "hours": [1200, 120]}]
+    sell = [{"category": c, "law": l, "day": d, "minute": n, "until": u, "way": w} for c in ("alcohol", "pharmacy", "pantry") for l in laws for d, n, u, w in ((100, 479, 100, "pickup"), (464, 480, 500, "delivery"), (465, 600, 500, "pickup"), (101, 60, 100, "pickup"), (101, 1320, None, "pickup"))]
+    facts = [{}, {"allergens": "ask"}, {"allergens": []}, {"allergens": ["milk", "egg"]}, {"allergens": ["milk", "milk"]}, {"allergens": ["love"]}, {"allergens": [], "hot_minutes": 9}, {"allergens": [], "hot_minutes": 10}, {"allergens": [], "hot_minutes": 121}]
+    return {"sell": [{**x, "out": X.may_sell(x["category"], x["law"], x["day"], x["minute"], x["until"], x["way"])} for x in sell], "food": [{"category": c, "facts": f, "out": X.food_problem(c, f)} for c in ("restaurants", "alcohol", "pantry") for f in facts],
+            "hot": [{"ready": NOW, "minutes": 45, "now": NOW + n, "out": X.hot_state(NOW, 45, NOW + n)} for n in (0, 2099, 2100, 2699, 2700)],
+            "weighed": [{"line": {"price": p, "qty_milli": q}, "real": r, "out": X.weighed({"price": p, "qty_milli": q}, r)} for p, q in ((450, 1500), (99999, 333)) for r in (0, 299, 300, 333, 1349, 1350, 1420, 1500, 1800)],
+            "most": [{"facts": f, "out": X.most_each(f)} for f in ({}, {"most_each_milli": 1000}, {"most_each_milli": 90000})]}
+
+
 def vectors():
     by = {x["id"]: x for x in GOODS}
     pick = lambda *n: [by[f"LOLST-{i}"] for i in n]
     out = {"description": "Shared cases for LynkMarket's rules; written by tools/market_vectors.py", "goods": GOODS, "labels": LABELS}
     out["words"] = [{"in": s, "out": M.words(s)} for s in ("Crème Brûlée 50kg", "ไอศกรีม มะพร้าว", "Рис, 5 кг!", "أرز بسمتي", "चावल-बासमती", "米飯 5公斤", "", "  --  ")]
+    out["ruled"] = ruled()
     out["open"] = {"all": M.open_categories(), "groups": {g: M.open_categories(g) for g in M.MARKET["groups"]}}
     out["counts"] = M.counts(GOODS)
     out["find"] = [{"q": q, "filters": f, "sort": s, "out": M.find(GOODS, q, f, s, LABELS)} for q, f, s in FINDS]

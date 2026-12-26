@@ -211,7 +211,7 @@ def register(p):
         if one is None or q.get("with") != "record": return _show(l, one, q)
         if not any(x["id"] == one for x in l): raise KeyError("there is no such record")
         try: after = int(q.get("after") or 0); step = list(itertools.islice(p.vote.record(one), after, after + 21))
-        except (PermissionError, ValueError): raise ValueError("a vote's record is published once it is counted; after is a line's number") from None
+        except (PermissionError, ValueError): raise ValueError("a vote's record is published once it is counted, and only to its accredited observers when a ballot was replaced; after is a line's number") from None
         return {"records": step[:20], "next": str(after + 20) if len(step) > 20 else None}
     d.route("voting:proofs.read", proofs)
 

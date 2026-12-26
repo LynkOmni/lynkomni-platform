@@ -36,6 +36,10 @@ class Checks:
             out.append({"service": "lynkcheck", "kind": "thing.label", "record": row["code"], "reasons": [row["sign"]], "check": row["check"]})
         for row in s.p.check_cases.please_check(merchant):
             out.append({"service": "lynkcheck", "kind": "case.review", "record": row["check_id"], "reasons": [row["sign"]], "check": row["check"]})
+        for row in s.p.betting.please_check(merchant):
+            out.append({"service": "lynkbet", "kind": "ticket.bet", "record": row["ticket"], "reasons": [row["sign"]], "check": row["check"]})
+        for n in s.p.check_papers.copies(merchant, "owner"):
+            out.append({"service": "lynkcheck", "kind": "person.works_here", "record": n, "reasons": ["badge_copied"], "check": "please_check"})
         for row in out:
             if CK.acts_alone(row["check"]): raise RuntimeError("a flag never acts by itself")
         return out

@@ -1,19 +1,19 @@
 /** LynkVote's counting methods (VOTE UPDATE, master blueprint 68.5; section 4 step E1): the TypeScript port of core/vote_count.py,
  *  checked against contract/vectors/vote.v1.json. Whole numbers and exact fractions only (BigInt); ties broken by the published
  *  draw (SHA-256 of the vote's seed and each candidate's id); "what if" is always labelled and never the official result. */
-import { hex } from "./votecrypto.js";
+import { vcHex } from "./votecrypto.js";
 import { sha256 } from "./sha256.js";
 import { VOTE } from "./vote.generated.js";
 
 // ---- exact fractions ---------------------------------------------------------------------------------------------------------
-const gcd = (a: bigint, b: bigint): bigint => { a = a < 0n ? -a : a; b = b < 0n ? -b : b; while (b) [a, b] = [b, a % b]; return a; };
+const vcGcd = (a: bigint, b: bigint): bigint => { a = a < 0n ? -a : a; b = b < 0n ? -b : b; while (b) [a, b] = [b, a % b]; return a; };
 export class Frac {
   readonly n: bigint; readonly d: bigint;
   constructor(n: bigint | number, d: bigint | number = 1n) {
     let nn = BigInt(n), dd = BigInt(d);
     if (dd === 0n) throw new Error("division by zero");
     if (dd < 0n) { nn = -nn; dd = -dd; }
-    const g = gcd(nn, dd) || 1n; this.n = nn / g; this.d = dd / g;
+    const g = vcGcd(nn, dd) || 1n; this.n = nn / g; this.d = dd / g;
   }
   add(o: Frac): Frac { return new Frac(this.n * o.d + o.n * this.d, this.d * o.d); }
   sub(o: Frac): Frac { return new Frac(this.n * o.d - o.n * this.d, this.d * o.d); }
@@ -23,12 +23,12 @@ export class Frac {
   floor(): bigint { const q = this.n / this.d; return this.n < 0n && q * this.d !== this.n ? q - 1n : q; }
   pair(): [number, number] { return [Number(this.n), Number(this.d)]; }
 }
-const F = (n: bigint | number, d: bigint | number = 1n): Frac => new Frac(n, d);
+const vcF = (n: bigint | number, d: bigint | number = 1n): Frac => new Frac(n, d);
 type Score = number | Frac;
-const cmpScore = (a: Score, b: Score): number => (a instanceof Frac || b instanceof Frac ? (a instanceof Frac ? a : F(a)).cmp(b instanceof Frac ? b : F(b)) : a - b);
+const cmpScore = (a: Score, b: Score): number => (a instanceof Frac || b instanceof Frac ? (a instanceof Frac ? a : vcF(a)).cmp(b instanceof Frac ? b : vcF(b)) : a - b);
 
 // ---- the published draw --------------------------------------------------------------------------------------------------------
-const lotKey = (seed: string, c: string): string => hex(sha256(new TextEncoder().encode(`${seed}|${c}`)));
+const lotKey = (seed: string, c: string): string => vcHex(sha256(new TextEncoder().encode(`${seed}|${c}`)));
 const strCmp = (a: string, b: string): number => (a < b ? -1 : a > b ? 1 : 0);
 export const lots = (cands: readonly string[], seed: string): string[] =>
   [...cands].sort((a, b) => strCmp(lotKey(seed, a), lotKey(seed, b)) || strCmp(a, b));
@@ -77,13 +77,13 @@ export function quadratic(ballots: readonly Record<string, number>[], cands: rea
   }
   return { counts, winners: best(counts, cands, seed, 1), refused };
 }
-export function score(ballots: readonly Record<string, number>[], cands: readonly string[], top: number, seats = 1, seed = "") {
+export function vcScore(ballots: readonly Record<string, number>[], cands: readonly string[], top: number, seats = 1, seed = "") {
   const counts = zeros(cands);
   for (const b of ballots) for (const c of cands) { const v = b[c] ?? 0; if (v < 0 || v > top) throw new Error("a score outside the scale"); counts[c]! += v; }
   return { counts, winners: best(counts, cands, seed, seats) };
 }
 export function star(ballots: readonly Record<string, number>[], cands: readonly string[], top: number, seed = "") {
-  const s = score(ballots, cands, top, 2, seed), [a, b] = s.winners as [string, string];
+  const s = vcScore(ballots, cands, top, 2, seed), [a, b] = s.winners as [string, string];
   const pa = ballots.filter((x) => (x[a] ?? 0) > (x[b] ?? 0)).length, pb = ballots.filter((x) => (x[b] ?? 0) > (x[a] ?? 0)).length;
   const win = pa !== pb ? (pa > pb ? a : b) : s.counts[a] !== s.counts[b] ? (s.counts[a]! > s.counts[b]! ? a : b) : lots([a, b], seed)[0]!;
   return { counts: s.counts, finalists: [a, b], preferred: { [a]: pa, [b]: pb }, winners: [win] };
@@ -134,18 +134,18 @@ export function irv(ballots: readonly string[][], cands: readonly string[], seed
   }
 }
 export function stv(ballots: readonly string[][], cands: readonly string[], seats: number, seed = "") {
-  const bs: [string[], Frac][] = clean(ballots, cands).filter((b) => b.length).map((b) => [b, F(1)]);
+  const bs: [string[], Frac][] = clean(ballots, cands).filter((b) => b.length).map((b) => [b, vcF(1)]);
   const quota = Math.floor(bs.length / (seats + 1)) + 1, hopeful = [...cands], elected: string[] = [], rounds: Record<string, [number, number]>[] = [];
   while (elected.length < seats) {
     if (hopeful.length + elected.length <= seats) { elected.push(...best(zeros(hopeful), hopeful, seed, hopeful.length)); break; }
     const piles: Record<string, [string[], Frac][]> = Object.fromEntries(hopeful.map((c) => [c, []]));
     for (const b of bs) { const top = b[0].find((c) => c in piles); if (top !== undefined) piles[top]!.push(b); }
-    const totals: Record<string, Frac> = Object.fromEntries(hopeful.map((c) => [c, piles[c]!.reduce((s, b) => s.add(b[1]), F(0))]));
+    const totals: Record<string, Frac> = Object.fromEntries(hopeful.map((c) => [c, piles[c]!.reduce((s, b) => s.add(b[1]), vcF(0))]));
     rounds.push(Object.fromEntries(hopeful.map((c) => [c, totals[c]!.pair()])));
     const top = best(totals, hopeful, seed)[0]!;
-    if (totals[top]!.cmp(F(quota)) >= 0) {
+    if (totals[top]!.cmp(vcF(quota)) >= 0) {
       elected.push(top); hopeful.splice(hopeful.indexOf(top), 1);
-      const keep = totals[top]!.sub(F(quota)).div(totals[top]!);
+      const keep = totals[top]!.sub(vcF(quota)).div(totals[top]!);
       for (const b of piles[top]!) b[1] = b[1].mul(keep);
     } else hopeful.splice(hopeful.indexOf(worst(totals, hopeful, seed)), 1);
   }
@@ -201,24 +201,24 @@ function passing(votes: Record<string, number>, thresholdBp: number): Record<str
 export function highestAverages(votes: Record<string, number>, seats: number, divisor: (k: number) => Frac, thresholdBp = 0, seed = ""): Record<string, number> {
   const ok = passing(votes, thresholdBp), got = zeros(Object.keys(votes)), ids = Object.keys(ok), order = lots(ids, seed);
   for (let s = 0; s < seats && ids.length; s++) {
-    const q = (p: string): Frac => F(ok[p]!).div(divisor(got[p]!));
+    const q = (p: string): Frac => vcF(ok[p]!).div(divisor(got[p]!));
     const win = [...ids].sort((a, b) => -q(a).cmp(q(b)) || order.indexOf(a) - order.indexOf(b))[0]!;
     got[win]!++;
   }
   return got;
 }
-export const dhondt = (votes: Record<string, number>, seats: number, thresholdBp = 0, seed = "") => ({ seats: highestAverages(votes, seats, (k) => F(k + 1), thresholdBp, seed) });
-export const sainteLague = (votes: Record<string, number>, seats: number, thresholdBp = 0, seed = "") => ({ seats: highestAverages(votes, seats, (k) => F(2 * k + 1), thresholdBp, seed) });
+export const dhondt = (votes: Record<string, number>, seats: number, thresholdBp = 0, seed = "") => ({ seats: highestAverages(votes, seats, (k) => vcF(k + 1), thresholdBp, seed) });
+export const sainteLague = (votes: Record<string, number>, seats: number, thresholdBp = 0, seed = "") => ({ seats: highestAverages(votes, seats, (k) => vcF(2 * k + 1), thresholdBp, seed) });
 export function modifiedSainteLague(votes: Record<string, number>, seats: number, thresholdBp = 0, seed = "") {
   const [n, d] = VOTE.methods.modified_sainte_lague.first_divisor as [number, number];
-  return { seats: highestAverages(votes, seats, (k) => (k === 0 ? F(n, d) : F(2 * k + 1)), thresholdBp, seed) };
+  return { seats: highestAverages(votes, seats, (k) => (k === 0 ? vcF(n, d) : vcF(2 * k + 1)), thresholdBp, seed) };
 }
 export function largestRemainder(votes: Record<string, number>, seats: number, quota = "hare", thresholdBp = 0, seed = "") {
   const ok = passing(votes, thresholdBp), ids = Object.keys(ok), total = ids.reduce((s, p) => s + ok[p]!, 0), got = zeros(Object.keys(votes));
   if (!ids.length || total === 0) return { seats: got, quota: null };
-  const q = quota === "hare" ? F(total, seats) : quota === "droop" ? F(Math.floor(total / (seats + 1)) + 1) : F(total, seats + 2);
+  const q = quota === "hare" ? vcF(total, seats) : quota === "droop" ? vcF(Math.floor(total / (seats + 1)) + 1) : vcF(total, seats + 2);
   const rem: Record<string, Frac> = {}, order = lots(ids, seed);
-  for (const p of ids) { const whole = Number(F(ok[p]!).div(q).floor()); got[p] = whole; rem[p] = F(ok[p]!).sub(F(whole).mul(q)); }
+  for (const p of ids) { const whole = Number(vcF(ok[p]!).div(q).floor()); got[p] = whole; rem[p] = vcF(ok[p]!).sub(vcF(whole).mul(q)); }
   const left = seats - Object.values(got).reduce((s, v) => s + v, 0);
   const byRem = [...ids].sort((a, b) => -rem[a]!.cmp(rem[b]!) || order.indexOf(a) - order.indexOf(b));
   for (const p of byRem.slice(0, Math.max(left, 0))) got[p]!++;

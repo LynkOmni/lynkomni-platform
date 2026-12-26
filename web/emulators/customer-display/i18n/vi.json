@@ -4,8 +4,12 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "179dce659afa94c830a64d5faa580f37276aab4a52c951d0a1bdbbfb581944f0",
+ "source_sha256": "f7f86e4863fdc6d73eda4288ba99e99b1b307eea45e837077a778622e9e0e947",
  "texts": {
+  "cdh_assist": "Xin chào. Tôi đang giúp thu ngân về câu hỏi của bạn.",
+  "cdh_chat": "Trò chuyện trợ giúp cho khách hàng",
+  "cdh_person": "Xin chào, tôi đang kiểm tra đơn hàng của bạn. Vui lòng chờ một chút.",
+  "cdh_team": "Thanh toán",
   "ppl_after_payment": "Đánh giá sau thanh toán",
   "ppl_off": "Tắt",
   "ppl_on": "Bật",

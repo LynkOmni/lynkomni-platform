@@ -130,6 +130,11 @@ class TranslationLayout(DarkPass, unittest.TestCase):
         pg.click('.foot [data-act="enter"]'); pg.click('.keypad [data-act="menu"]'); check("home after a sale")
         pg.click('[data-act="tile:reports"]'); check("sales")
         pg.keyboard.press("Escape"); pg.click('[data-act="tile:settings"]'); check("settings")
+        # REAL NAME UPDATE 103.9: a customer changes a name with help at a shop or agent point
+        pg.click('[data-act="go:namehelp"]'); check("name help code")
+        for box, value, go, name in (("nhCode", "222222", "nh:code", "wrong code"), ("nhCode", "4MN8RT", "nh:code", "name"), ("nhName", "Ama Serwaa Mensah", "nh:ask", "asked")):
+            pg.evaluate("([b, v, a]) => { const e = document.getElementById(b); e.value = v; e.dispatchEvent(new Event('input', { bubbles: true })); document.querySelector(`[data-act='${a}']`).click(); }", [box, value, go]); check(f"name help {name}")
+        pg.click('.keypad [data-act="menu"]'); pg.click('[data-act="tile:settings"]')
         pg.click('[data-act="go:count"]')
         for k in "5000":
             pg.keyboard.press(k)
@@ -319,7 +324,7 @@ class ShellLayout(DarkPass, unittest.TestCase):
 class AccountLayout(DarkPass, unittest.TestCase):
     """LynkOmni Account (build section 2): sign-in, the ten sign-up steps, the Can't sign in? hub, every account page, the
     step-up sheet and the shell's overlays, at computer, tablet and phone size, in every language."""
-    PAGES = ["overview", "profile", "security", "businesses", "orders", "transactions", "wallet", "billing", "memberships", "privacy", "notifications", "messages", "support", "assist", "payslips", "invoices", "buyers", "payments", "start", "me", "scan", "pay", "saved"]
+    PAGES = ["overview", "profile", "security", "businesses", "orders", "transactions", "wallet", "billing", "memberships", "privacy", "notifications", "messages", "support", "assist", "payslips", "invoices", "buyers", "payments", "start", "me", "scan", "pay", "saved", "names", "ideas", "cards", "expenses", "essential", "bets", "device", "work", "documents", "learning", "shopping"]
 
     def walk(self, pg, lang="en"):
         found = {}
@@ -419,7 +424,7 @@ class AccountLayout(DarkPass, unittest.TestCase):
         for st in ("profile", "registration", "tax_number"):
             pg.click(f'[data-act="start:step:{st}"]')
         pg.click('[data-act="start:submit"]'); check("start submitted"); pg.click('[data-act="start:poll"]'); check("start approved")
-        pg.click('#stateButtons button[data-state="privacy"]'); pg.click('[data-act="td:part:orders"]'); pg.click('[data-act="td:make"]'); check("data asked, a fresh check first"); step_ok(pg); pg.wait_for_timeout(300); check("data taken"); pg.click('[data-act="td:connect"]'); check("storage asked"); pg.fill("#tdAddr", "4111 1111 1111 1111"); pg.click('[data-act="td:addradd"]'); check("address refused")
+        pg.click('#stateButtons button[data-state="privacy"]'); pg.click('[data-act="td:part:orders"]'); pg.click('[data-act="td:make"]'); check("data asked, a fresh check first"); step_ok(pg); pg.wait_for_timeout(300); check("data taken"); pg.click('[data-act="td:connect"]'); check("storage asked"); pg.click('#stateButtons button[data-state="addresses"]'); pg.click('[data-act="ad:add"]'); pg.fill("#ad-text", "4111 1111 1111 1111"); pg.click('[data-act="ad:save"]'); check("address refused"); pg.click('#stateButtons button[data-state="privacy"]')
         pg.click('[data-act="stepup:close"]'); step_ok(pg); check("closing")
         # MASTER UPDATE section 2: Lock everything, the slow contact change, notification settings in use, LynkAssist's card and receipt, the cool-off
         pg.click('#stateButtons button[data-state="security"]'); pg.click('#display [data-act="lock:start"]'); step_ok(pg); check("everything locked")
@@ -486,6 +491,7 @@ DEVICES = {
     "gate-kiosk": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "gate-sign": (["#screen", "#till"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "gate-guard": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
+    "check-phone": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "booking-front-desk": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "booking-ticket-checker": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "booking-check-in-kiosk": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),

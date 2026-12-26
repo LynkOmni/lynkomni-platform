@@ -3,10 +3,13 @@ import unittest
 
 from core import checkcodes as C
 from core import checkcases as K
+from core import checkrounds as Q
 from core import checksealed as Z
 from services import sealing
 from tests.test_check_cases import Desk
 from tests.test_check_codes import D, T0, Shop
+
+DAY = 86400
 
 
 class Chk(Shop):
@@ -60,6 +63,50 @@ class Chk(Shop):
         self.c.recall(self.m, "owner", made[8], "The leaflet has a wrong dose. Bring the pack back to the shop.", T0 + 9 * D); _, rows = self.c.news(last); [x] = rows
         for n in (1, 6_000, 12_500): p = C.read(self.c.item(made[8], n)["token"], roots); self.assertEqual((p["code"][:4], C.state(p, x["news"], T0 + 9 * D)), (x["code"], "recalled"))        # one line of news recalls 12,500 packs
         self.assertEqual(self.c.check(self.c.item(made[8], 77)["code"], now=T0 + 9 * D)["recall"][:11], "The leaflet"); self.assertEqual(self.c.check(self.c.item(made[9], 77)["code"], now=T0 + 9 * D)["native"], "genuine")
+
+
+class Rounds(Desk):
+    def test_chk18_a_ministry_confirms_2000000_people(self):
+        """40 areas x 50,000. In each: 1,500 with no paper, 37,500 with a phone, 11,000 without; 1,000 of those never answer.
+        No paper: 40 x 1,500 = 60,000, two vouch for each: 120,000 / 50 a year = 2,400 trusted people, 60 in each area.
+        Phone: 40 x 37,500 = 1,500,000, one in twenty asked to come. Agent points: 40 x 10,000 = 400,000 and those asked to come.
+        Unanswered: 40,000. Confirmed: 60,000 + 1,500,000 + 400,000 = 1,960,000; 40,000 + 1,960,000 = 2,000,000."""
+        q = self.p.check_rounds; A = 50_000; areas = [[f"District {i}", A] for i in range(1, 41)]; ways = ["phone", "agent", "vouched"]; go = lambda keep="country", role="owner", **k: q.start(self.m, role, "Ada", "Pension 2027", "RW", 40 * A, areas, ways, 90, keep, now=T0)
+        with self.assertRaisesRegex(PermissionError, "higher plan"): go()
+        self.p.billing.set_plan(self.m, "lynkcheck", "max")
+        with self.assertRaisesRegex(PermissionError, "law_not_reviewed"): go()
+        self.k.confirm_rule("RW", "vouched", True, "Social protection law, article 9", "Lawyer Uwase", now=T0)
+        with self.assertRaisesRegex(PermissionError, "no_store_there"): go()                                                             # the records must stay in the country, and LynkOmni has no store there yet
+        q.stores.add("country:RW"); r = go(); x = q.rounds[r]; key = x["key"]; code = lambda n: Q.code(key, n); at = lambda a, i: a * A + i; phone = lambda n: f"+250788{n:07d}"
+        q.lines(self.m, "owner", r, (phone(n) if 1500 < (n - 1) % A + 1 <= 39_000 else "" for n in range(1, 40 * A + 1)))
+        self.assertEqual(q.letters(self.m, "manager", r, 77, 78), [(77, code(77)), (78, code(78))])
+        asked = [n for a in range(40) for n in range(at(a, 1501), at(a, 39_001)) if q.by_phone(r, phone(n), n, code(n), T0 + DAY) == "in_person"]                                  # 1,500,000 calls
+        self.assertAlmostEqual(len(asked), 75_000, delta=2_000)                                                                          # 5% of 1,500,000; which ones is fixed by the round's own key
+        self.assertEqual(q.by_phone(r, phone(9), at(0, 1501), code(at(0, 1501)), T0 + DAY), "confirmed" if at(0, 1501) not in asked else "in_person")
+        agents = [q.add_agent(self.m, "owner", "Ada", r, f"Point {a}-{j}") for a in range(40) for j in range(5)]                          # 200 points: 10,000 / 5 = 2,000 people each, 100 a day for 20 days
+        for a in range(40):
+            for i in range(10_000): self.assertEqual(q.in_person(agents[a * 5 + i // 2000], at(a, 39_001 + i), code(at(a, 39_001 + i)), "national_id", T0 + (2 + i % 2000 // 100) * DAY), "confirmed")
+        for k, n in enumerate(asked): self.assertEqual(q.in_person(agents[k % 200], n, code(n), "voter_card", T0 + (30 + k // 200 // 100) * DAY), "confirmed")
+        self.k.good.update({(f"v{i}", "identity"): {"check": "c", "at": T0, "until": T0 + 400 * DAY} for i in range(2400)}); V = []
+        with self.assertRaisesRegex(PermissionError, "identity_first"): q.add_voucher(self.m, "owner", "Ada", "Nobody", "village_head", "stranger", r, now=T0)
+        for i in range(2400): V.append(q.add_voucher(self.m, "owner", "Ada", f"Head {i}", "village_head", f"v{i}", r, now=T0))
+        with self.assertRaisesRegex(PermissionError, "two_people"): q.trust(self.m, "owner", "Ada", V[0])
+        for v in V: q.trust(self.m, "manager", "Ben", v)
+        t = T0 + 40 * DAY
+        for a in range(40):
+            for i in range(1500):
+                n, g = at(a, i + 1), a * 60 + i % 30 * 2; self.assertEqual((q.vouch(V[g], n, code(n), True, t), q.vouch(V[g + 1], n, code(n), True, t)), ("one_more", "vouched"))      # 30 pairs in each area x 50 = 1,500
+        with self.assertRaisesRegex(PermissionError, "limit"): q.vouch(V[0], at(0, 49_500), code(at(0, 49_500)), True, t)                # the 51st this year
+        f = q.figures(self.m, "auditor", r); self.assertEqual((f["phone"], f["agent"], f["vouched"], f["waiting"]), (1_500_000 - len(asked), 400_000 + len(asked), 60_000, 40_000)); self.assertEqual(f["areas"]["District 7"], {"people": 50_000, "confirmed": 49_000, "open": 1_000})
+        self.assertEqual(q.stop(self.m, "owner", V[2], t), 50); self.assertEqual(len(q.held(self.m, "reviewer", r)), 50); n = q.held(self.m, "reviewer", r)[0]["number"]    # one trusted person was false: 50 get a look, nobody loses anything
+        self.assertEqual(q.decide(self.m, "reviewer", "Cleo", r, n, "confirmed", "seen at home", t), "confirmed")
+        k = q.give_inspector(self.m, "owner", "Ada", r, "Audit Office", 30, t); i = q.inspect(k, t + DAY); self.assertEqual((i["people"], i["please_check"], i["vouchers"], sum(i["agents"].values())), (2_000_000, 49, 2400, 400_000 + len(asked)))
+        with self.assertRaisesRegex(PermissionError, "stays_there"): q.export(k, "region:europe", t + DAY)
+        head, body, digest = q.export(k, "country:RW", t + DAY); self.assertEqual((len(body), len(digest), body[at(0, 49_500) - 1]), (2_000_000, 64, f"{at(0, 49_500)},waiting,,"))
+        with self.assertRaisesRegex(PermissionError, "ended"): q.inspect(k, t + 30 * DAY)
+        self.assertEqual([(l["what"], l["seen"]) for l in q.looks], [("counts", True), ("export", False), ("export", True), ("counts", False)])
+        self.assertEqual(q.close(self.m, r, T0 + 90 * DAY), {"confirmed": 1_959_951, "please_check": 49, "waiting": 40_000}); self.assertEqual(len(q.still_open(self.m, "owner", r, at(3, 1), 1000)), 1000)      # 1,960,000 - 50 + 1
+        self.assertEqual(q.by_phone(r, phone(at(0, 49_500)), at(0, 49_500), code(at(0, 49_500)), T0 + 90 * DAY), "closed"); self.assertNotIn("+250", str(self.of("ConfirmRoundOpened") + self.of("ConfirmHeld") + self.of("ConfirmRoundClosed")))
 
 
 class Cases(Desk):

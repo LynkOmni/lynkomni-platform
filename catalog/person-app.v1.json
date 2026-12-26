@@ -3,39 +3,224 @@
  "agreed": "INTERFACE UPDATE (owner, 19 November 2026, master blueprint 73.3, 73.4 and 73.9), built in section 7",
  "rule": "The personal side of the one LynkOmni app: which of the five places (catalog/navigation.v1.json bottom_bar.person) each page belongs to, what the one Scan opens, and the pay focus frame. core/person_app.py is the reference and ts/src/personscan.ts must agree (python3 tools/person_register.py after a change). Every page of the person's account is in exactly one place; a new page joins a place in the change that adds it.",
  "places": {
-  "home": ["overview"],
-  "track": ["orders", "transactions", "trips", "collect", "tickets"],
-  "scan": ["scan", "shopping"],
-  "chats": ["messages", "support", "assist"],
-  "me": ["me", "answers", "attendance", "billing", "businesses", "buyers", "invoices", "memberships", "notifications", "panel", "payments", "payslips", "permissions", "privacy", "profile", "security", "start", "storefront", "wallet", "saved", "passes", "checks", "votes", "learning", "cards", "names", "ideas"]
+  "home": [
+   "overview"
+  ],
+  "track": [
+   "orders",
+   "transactions",
+   "trips",
+   "collect",
+   "tickets"
+  ],
+  "scan": [
+   "scan",
+   "shopping"
+  ],
+  "chats": [
+   "messages",
+   "support",
+   "assist"
+  ],
+  "me": [
+   "me",
+   "addresses",
+   "answers",
+   "attendance",
+   "billing",
+   "businesses",
+   "buyers",
+   "invoices",
+   "memberships",
+   "notifications",
+   "panel",
+   "payments",
+   "payslips",
+   "permissions",
+   "privacy",
+   "profile",
+   "security",
+   "start",
+   "storefront",
+   "wallet",
+   "saved",
+   "passes",
+   "checks",
+   "votes",
+   "learning",
+   "cards",
+   "names",
+   "ideas",
+   "expenses",
+   "device",
+   "work",
+   "documents",
+   "essential",
+   "bets"
+  ]
  },
  "scan": {
   "rule": "One Scan reads every LynkOmni code. A code only ever opens a step the person then goes on with themselves: scanning never pays, joins, collects or connects by itself. A private ballot code stands after the # of its address: the reader says it is a ballot and never repeats, keeps or logs the code. An address counts as LynkOmni's only by its whole host name over https; anything else on the web is outside and goes through the leaving notice; anything that is not an address is not opened at all. A code whose id fails its check digit is a damaged or changed code and is refused.",
   "max_length": 512,
-  "open_hosts": ["lynkomni.com", "shop.lynkomni.com", "pay.lynkomni.com", "account.lynkomni.com", "app.lynkomni.com", "vote.lynkomni.com", "status.lynkomni.com", "booking.lynkomni.com", "essential.lynkomni.com", "exchange.lynkomni.com", "job.lynkomni.com"],
-  "codes": [
-   {"kind": "pay", "host": "pay.lynkomni.com", "path": "/listings/{LOLST}", "offline": false},
-   {"kind": "pay", "host": "pay.lynkomni.com", "path": "/quotes/{LOQUO}", "offline": false},
-   {"kind": "collect", "host": "shop.lynkomni.com", "path": "/track/{LOSHP}", "offline": false},
-   {"kind": "join_queue", "host": "shop.lynkomni.com", "path": "/{username}/queue", "offline": false},
-   {"kind": "shop_trip", "host": "shop.lynkomni.com", "path": "/{username}/scan-and-pay", "offline": false},
-   {"kind": "gift", "host": "account.lynkomni.com", "path": "/wallet", "private": true, "offline": false},
-   {"kind": "connect_emulator", "host": "app.lynkomni.com", "path": "/business/emulators", "query": "code={lynk_code}", "offline": false},
-   {"kind": "open_ballot", "host": "vote.lynkomni.com", "path": "/ballot", "private": true, "offline": false},
-   {"kind": "open_ballot", "host": "vote.lynkomni.com", "path": "/check", "private": true, "offline": false},
-   {"kind": "open", "host": "pay.lynkomni.com", "path": "/r/{LORCP}", "offline": false},
-   {"kind": "open", "host": "pay.lynkomni.com", "path": "/standing/{LOSUB}", "offline": false},
-   {"kind": "open", "host": "shop.lynkomni.com", "path": "/track/{LOORD}", "offline": false},
-   {"kind": "open", "host": "shop.lynkomni.com", "path": "/track/{LODLV}", "offline": false},
-   {"kind": "open", "host": "shop.lynkomni.com", "path": "/track/{LOTKT}", "offline": false}
+  "open_hosts": [
+   "lynkomni.com",
+   "shop.lynkomni.com",
+   "pay.lynkomni.com",
+   "account.lynkomni.com",
+   "app.lynkomni.com",
+   "vote.lynkomni.com",
+   "status.lynkomni.com",
+   "booking.lynkomni.com",
+   "essential.lynkomni.com",
+   "exchange.lynkomni.com",
+   "job.lynkomni.com"
   ],
-  "planned": {"check_in": "8"},
-  "results": ["pay", "collect", "join_queue", "connect_emulator", "open_ballot", "gift", "shop_trip", "open", "outside", "unknown"]
+  "codes": [
+   {
+    "kind": "pay",
+    "host": "pay.lynkomni.com",
+    "path": "/listings/{LOLST}",
+    "offline": false
+   },
+   {
+    "kind": "pay",
+    "host": "pay.lynkomni.com",
+    "path": "/quotes/{LOQUO}",
+    "offline": false
+   },
+   {
+    "kind": "collect",
+    "host": "shop.lynkomni.com",
+    "path": "/track/{LOSHP}",
+    "offline": false
+   },
+   {
+    "kind": "join_queue",
+    "host": "shop.lynkomni.com",
+    "path": "/{username}/queue",
+    "offline": false
+   },
+   {
+    "kind": "shop_trip",
+    "host": "shop.lynkomni.com",
+    "path": "/{username}/scan-and-pay",
+    "offline": false
+   },
+   {
+    "kind": "gift",
+    "host": "account.lynkomni.com",
+    "path": "/wallet",
+    "private": true,
+    "offline": false
+   },
+   {
+    "kind": "keep_paper",
+    "host": "account.lynkomni.com",
+    "path": "/keep",
+    "private": true,
+    "offline": false
+   },
+   {
+    "kind": "connect_emulator",
+    "host": "app.lynkomni.com",
+    "path": "/business/emulators",
+    "query": "code={lynk_code}",
+    "offline": false
+   },
+   {
+    "kind": "open_ballot",
+    "host": "vote.lynkomni.com",
+    "path": "/ballot",
+    "private": true,
+    "offline": false
+   },
+   {
+    "kind": "open_ballot",
+    "host": "vote.lynkomni.com",
+    "path": "/check",
+    "private": true,
+    "offline": false
+   },
+   {
+    "kind": "open",
+    "host": "pay.lynkomni.com",
+    "path": "/r/{LORCP}",
+    "offline": false
+   },
+   {
+    "kind": "pay",
+    "host": "pay.lynkomni.com",
+    "path": "/i/{LOINV}",
+    "offline": false
+   },
+   {
+    "kind": "open",
+    "host": "pay.lynkomni.com",
+    "path": "/standing/{LOSUB}",
+    "offline": false
+   },
+   {
+    "kind": "open",
+    "host": "shop.lynkomni.com",
+    "path": "/track/{LOORD}",
+    "offline": false
+   },
+   {
+    "kind": "open",
+    "host": "shop.lynkomni.com",
+    "path": "/track/{LODLV}",
+    "offline": false
+   },
+   {
+    "kind": "open",
+    "host": "shop.lynkomni.com",
+    "path": "/track/{LOTKT}",
+    "offline": false
+   }
+  ],
+  "planned": {
+   "check_in": "8"
+  },
+  "results": [
+   "pay",
+   "collect",
+   "join_queue",
+   "connect_emulator",
+   "open_ballot",
+   "gift",
+   "shop_trip",
+   "keep_paper",
+   "open",
+   "outside",
+   "unknown"
+  ]
  },
  "pay": {
   "rule": "The pay focus frame: only Back or Cancel and the connection chip around it, no bar, footer, ad, suggestion or LynkAssist. Never queued offline. The person sees who is paid (display name with the @username), what for and the full amount before choosing a way; cash is never offered for a remote payment. The device writes sent; only the provider's own answer, written by the cloud, makes it confirmed or failed.",
-  "steps": ["review", "waiting", "done", "failed"],
-  "moves": {"review": ["waiting"], "waiting": ["done", "failed"], "failed": ["review"], "done": []},
-  "may_leave": {"review": "ask", "waiting": "free", "done": "free", "failed": "free"}
+  "steps": [
+   "review",
+   "waiting",
+   "done",
+   "failed"
+  ],
+  "moves": {
+   "review": [
+    "waiting"
+   ],
+   "waiting": [
+    "done",
+    "failed"
+   ],
+   "failed": [
+    "review"
+   ],
+   "done": []
+  },
+  "may_leave": {
+   "review": "ask",
+   "waiting": "free",
+   "done": "free",
+   "failed": "free"
+  }
  }
 }

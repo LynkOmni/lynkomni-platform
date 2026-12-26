@@ -41,10 +41,11 @@ class BasicPhone(unittest.TestCase):
         s, _, _ = B.step(s, "2", {})
         self.assertEqual(s["screen"], "age")
         ctx = {"age": 18, "today": (2026, 11, 26), "username_check": lambda u: None, "taken": lambda u: False}
-        for t in ("1990", "5", "14", "1", "ama.shop", "4826", "4826"):
+        for t in ("1990", "5", "14", "1", "ama.shop", "Ama Serwaa Mensah", "1", "4826", "4826"):
             s, _, _ = B.step(s, t, ctx)
         s, ends, action = B.step(s, "1", ctx)
         self.assertTrue(ends); self.assertEqual(action["create"]["username"], "ama.shop")
+        self.assertEqual((action["create"]["legal"], action["create"]["shown"], s["legal"], s["shown"]), ("Ama Serwaa Mensah", "Ama", None, None)); self.assertNotIn("Serwaa", json.dumps(B.page(s, dict(ctx, recovery="x"))))
         self.assertIsNone(s["pin"], "the PIN leaves with the request and is not kept in the session")
 
     def test_the_neutral_age_gate_never_says_the_age_or_keeps_the_date(self):

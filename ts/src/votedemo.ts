@@ -2,7 +2,7 @@
  *  (ts/src/votecrypto.ts) on the visitor's own device. Trustees make the key together, every choice is locked before it is cast, the
  *  public list is a chain, two of three trustees open only the total, and every step can be checked again on the Verify page.
  *  Nothing is sent or kept: it lives on the page until it is closed. Work is cut into small steps so the page never freezes. */
-import { checkBallot, checkPart, checkPartial, challengeDevice, combine, jointKey, lockBallot, multiply, partialOpen, publicBallot, realRng, shareFor, trackingCode, trusteePart, Q } from "./votecrypto.js";
+import { checkBallot, checkPart, checkPartial, challengeDevice, combine, jointKey, lockBallot, multiply, partialOpen, publicBallot, realRng, shareFor, trackingCode, trusteePart, VC_Q } from "./votecrypto.js";
 import type { Contest, Ct, LockedContest, Part, Partial as OpenedPart, PublicPart, Rng } from "./votecrypto.js";
 
 export const DEMO_OPTIONS = 3, DEMO_TRUSTEES = 3, DEMO_THRESHOLD = 2;
@@ -73,7 +73,7 @@ export class DemoVote {
   *count(): Generator<void> {
     if (this.view.stage === "done" || !this.ballots.length) return;
     const pubs = this.parts.map((p) => p.public), opened: OpenedPart[][] = [], totals: number[] = [];
-    const keys = this.parts.slice(0, DEMO_THRESHOLD).map((p) => ({ j: p.index, x: this.parts.reduce((s, q) => (s + shareFor(q, p.index)) % Q, 0n) }));
+    const keys = this.parts.slice(0, DEMO_THRESHOLD).map((p) => ({ j: p.index, x: this.parts.reduce((s, q) => (s + shareFor(q, p.index)) % VC_Q, 0n) }));
     for (let k = 0; k < DEMO_OPTIONS; k++) {
       const sum = multiply(this.ballots.map((b) => b[0]!.cts[k]!)), parts = keys.map((s) => partialOpen(s.j, s.x, sum, this.rng, `${VOTE_ID}:q1:${k}`));
       opened.push(parts); totals.push(combine(sum, parts, this.ballots.length)); yield;

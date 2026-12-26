@@ -16552,7 +16552,9 @@
            "ebooks_and_guides",
            "music_and_sound",
            "software_and_templates",
-           "courses"
+           "courses",
+           "alcohol",
+           "pharmacy"
           ]
          },
          "price_minor": {
@@ -16820,7 +16822,9 @@
            "ebooks_and_guides",
            "music_and_sound",
            "software_and_templates",
-           "courses"
+           "courses",
+           "alcohol",
+           "pharmacy"
           ]
          },
          "price_minor": {

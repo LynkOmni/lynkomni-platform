@@ -12,48 +12,69 @@ from core import betting as B
 
 
 class BettingOperator:
-    """A licensed betting operator: its games and odds, bets, ticket checks, payout locks and head-office referrals."""
-    def games(self, country):
+    """A licensed betting operator. Every answer is its own; {"state": "unknown"} means it has not said clearly yet and is asked again
+    with the same request number, never sent a second time."""
+    def games(self, country): raise NotImplementedError
+    def place(self, shop_ref, selections, stake, currency, method, request_id=None, bet_type="multiple", sizes=(), customer=None, slip=False): raise NotImplementedError
+    def happened(self, request_id): raise NotImplementedError
+    def check(self, ticket_code): raise NotImplementedError
+    def lock_payout(self, ticket_code, shop_ref): raise NotImplementedError
+    def refer(self, ticket_code, shop_ref, evidence_ref): raise NotImplementedError
+    def cancel(self, ticket_code, shop_ref): raise NotImplementedError
+    def early(self, ticket_code):
+        """What the operator pays now for a ticket still in play, or None when it offers nothing. Only its own figure, for this moment."""
         raise NotImplementedError
-
-    def place(self, shop_ref, selections, stake, currency, method):
-        raise NotImplementedError
-
-    def check(self, ticket_code):
-        raise NotImplementedError
-
-    def lock_payout(self, ticket_code, shop_ref):
-        raise NotImplementedError
-
-    def refer(self, ticket_code, shop_ref, evidence_ref):
+    def take_early(self, ticket_code, shop_ref, amount): raise NotImplementedError
+    def safer(self, customer, what, value=None):
+        """The customer's own limit, break or self-exclusion, kept by the operator; None for `value` reads it."""
         raise NotImplementedError
 
 
 class SandboxBettingOperator(BettingOperator):
-    """SANDBOX: a labelled sample operator with sample games and tickets; no real bet is taken and no money moves."""
+    """SANDBOX: a labelled sample operator with sample games and tickets; no real bet is taken and no money moves. `plan` says what the
+    next bets answer: "confirmed" (the default), a refusal reason, "unknown", or {"odds": [...]} for odds that moved."""
     def __init__(self):
-        self.tickets = {}
+        self.tickets, self.answers, self.plan, self.calls, self.people = {}, {}, [], 0, {}
         self._n = 0
 
     def games(self, country):
         return [{"game": f"sample-{i}", "sample": True, "odds": {"home": 1850 + 50 * i, "draw": 3200, "away": 2100 + 100 * i}} for i in range(1, 6)]
 
-    def place(self, shop_ref, selections, stake, currency, method):
+    def place(self, shop_ref, selections, stake, currency, method, request_id=None, bet_type="multiple", sizes=(), customer=None, slip=False):
+        if request_id in self.answers and request_id is not None: return dict(self.answers[request_id])      # the same request number is one bet
+        self.calls += 1
         if not B.stake_method_ok(method):
             return {"state": "failed", "reason": "method_not_allowed"}
         if not selections:
             return {"state": "failed", "reason": "no_selection"}
+        who = self.people.get(customer) or {}
+        said = "self_excluded" if who.get("excluded") or who.get("break_until") else "limit_exceeded" if who.get("left") is not None and stake > who["left"] else self.plan.pop(0) if self.plan else "confirmed"
+        if isinstance(said, dict): return {"state": "failed", "reason": "odds_changed", "odds": list(said["odds"])}
+        if said == "unknown": self.answers[request_id] = {"state": "unknown"}; self._late = getattr(self, "_late", {}); self._late[request_id] = (selections, stake, currency, bet_type, sizes); return {"state": "unknown"}
+        a = self._take(selections, stake, currency, bet_type, sizes) if said == "confirmed" else {"state": "failed", "reason": said}
+        if said == "confirmed" and who.get("left") is not None: who["left"] -= stake
+        if request_id is not None: self.answers[request_id] = a
+        return dict(a)
+
+    def _take(self, selections, stake, currency, bet_type="multiple", sizes=()):
         self._n += 1
-        code = f"SAMPLE{self._n:08d}"
-        win = B.possible_win(stake, [s["odds"] for s in selections])
-        self.tickets[code] = {"known": True, "result": "pending", "paid": False, "payable": 0, "possible_win": win, "expires": 90, "sample": True}
+        code, odds = f"SAMPLE{self._n:08d}", [s["odds"] for s in selections]
+        win = B.system_win(stake // B.lines("system", [1] * len(odds), sizes), odds, sizes) if bet_type == "system" else sum(B.possible_win(stake // len(odds), [o]) for o in odds) if bet_type == "single" and len(odds) > 1 else B.possible_win(stake, odds)
+        self.tickets[code] = {"known": True, "result": "pending", "paid": False, "payable": 0, "possible_win": win, "stake": stake, "expires": 10 ** 6, "sample": True}
         return {"state": "confirmed", "ticket_code": code, "possible_win": win, "currency": currency, "sample": True}
 
-    def settle(self, ticket_code, result):
+    def happened(self, request_id): return dict(self.answers.get(request_id, {"state": "failed", "reason": "timeout"}))
+
+    def answer_late(self, request_id, yes):
+        """Sandbox only: the clear answer to a bet it answered "unknown"."""
+        self.answers[request_id] = self._take(*self._late[request_id]) if yes else {"state": "failed", "reason": "timeout"}
+
+    def settle(self, ticket_code, result, payable=None, expires=None):
         """Sandbox only: what the operator's system does when the games end."""
         t = self.tickets[ticket_code]
         t["result"] = result
-        t["payable"] = t["possible_win"] if result == "won" else 0
+        t["payable"] = payable if payable is not None else t["possible_win"] if result == "won" else t["stake"] if result == "void" else 0
+        if expires is not None: t["expires"] = expires
         return t
 
     def check(self, ticket_code):
@@ -61,7 +82,8 @@ class SandboxBettingOperator(BettingOperator):
 
     def lock_payout(self, ticket_code, shop_ref):
         t = self.tickets.get(ticket_code)
-        if not t or t["paid"] or t["result"] not in ("won", "void"):
+        if t and t["paid"]: return {"state": "failed", "reason": "already_paid"}
+        if not t or t["result"] not in ("won", "void"):
             return {"state": "failed", "reason": "not_payable"}
         t["paid"] = True                                  # locked once: a second lock, a copy included, fails
         return {"state": "confirmed", "payable": t["payable"]}
@@ -70,3 +92,26 @@ class SandboxBettingOperator(BettingOperator):
         if not evidence_ref:
             return {"state": "failed", "reason": "photos_missing"}               # the photos went to the operator, which gave this reference
         return {"state": "sent", "step": "referred"}
+
+    def cancel(self, ticket_code, shop_ref):
+        t = self.tickets.get(ticket_code)
+        if not t or t["paid"] or t["result"] != "pending": return {"state": "failed", "reason": "not_open"}
+        t.update(paid=True, result="cancelled"); return {"state": "confirmed", "refund": t["stake"]}
+
+    def offer_early(self, ticket_code, amount):
+        """Sandbox only: the operator's offer of the moment (None ends it)."""
+        self.tickets[ticket_code]["early"] = amount
+
+    def early(self, ticket_code):
+        t = self.tickets.get(ticket_code); return t.get("early") if t and not t["paid"] and t["result"] == "pending" else None
+
+    def take_early(self, ticket_code, shop_ref, amount):
+        now = self.early(ticket_code)
+        if now is None: return {"state": "failed", "reason": "not_payable"}
+        if now != amount: return {"state": "failed", "reason": "changed", "amount": now}
+        t = self.tickets[ticket_code]; t.update(paid=True, payable=amount); return {"state": "confirmed", "payable": amount}
+
+    def safer(self, customer, what, value=None):
+        p = self.people.setdefault(customer, {})
+        if value is not None: p[{"limit": "left", "break": "break_until", "exclude": "excluded"}[what]] = value
+        return dict(p)

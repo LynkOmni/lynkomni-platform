@@ -230,6 +230,7 @@
    "open_ballot",
    "gift",
    "shop_trip",
+   "keep_paper",
    "connect_emulator"
   ]
  },
@@ -462,7 +463,10 @@
     "driver",
     "brand_settings",
     "checks",
-    "own_apps"
+    "own_apps",
+    "buy_many",
+    "betting",
+    "votes"
    ],
    "reports": "reports",
    "automations": "automations",
@@ -858,6 +862,7 @@
     "sentry-control-room",
     "motion-dispatch-desk",
     "support-desk",
+    "check-phone",
     "guard-patrol-phone",
     "shop-page",
     "control-center",

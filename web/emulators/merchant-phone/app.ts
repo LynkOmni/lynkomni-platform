@@ -6,6 +6,7 @@
  *  catalog/business-app.v1.json with its address; tests/test_business_app.py checks the emulator shows each one. Rules come from
  *  ts/src/pos.ts, merchant.ts, business.ts and agent.ts; payments and the cloud are sandboxes (test money only).
  *  Draft until a designer reviews it. Built into one offline HTML file by web/build.mjs; colours only from the design tokens. */
+import { qrSvg } from "../../../ts/src/qr.js";
 import { SHARED_PAGES, sampleShared, sharedPage, sharedTitle, sharedAct, sharedInput, plansLimitsHtml } from "../../../ts/src/sharedview.js";
 import type { SharedLook, SharedPage, ConsentLink } from "../../../ts/src/sharedview.js";
 import { hintFor } from "../../../ts/src/hints.js";
@@ -17,7 +18,8 @@ import { ACCESS_KINDS, AccessGate, BASE_ROLES, accessState, deviceAccessHtml, pe
 import type { Access, AccessState, PmPerson } from "../../../ts/src/permissions.js";
 import type { WaysLook } from "../../../ts/src/waysview.js";
 import { outsideShown } from "../../../ts/src/waysin.js";
-import { avatarHtml, setBrandPlaceholders, brandSettingsHtml, brandStart, brandAct, brandInput, brandPicture, brandColourFrom, fitBox, trimBox, smallerSize } from "../../../ts/src/brandview.js";
+import { brandSettingsHtml, brandStart, brandAct, brandInput, brandPicture, brandColourFrom, fitBox, trimBox, smallerSize } from "../../../ts/src/brandview.js";
+import { avatarHtml, setBrandPlaceholders } from "../../../ts/src/avatar.js";
 import { BRANDING } from "../../../ts/src/branding.generated.js";
 import type { BrandPic } from "../../../ts/src/brandview.js";
 import { tokens } from "../../../ts/src/tokens.js";
@@ -102,6 +104,7 @@ import type { WorkView } from "../../../ts/src/workview.js";
 import type { pfInvoicerFor } from "../../../ts/src/portlive.js";
 import { late, lateReady, madeLater, whenLate } from "../../../ts/src/later.js";
 import type { DdLook, DeskDemo } from "../../../ts/src/deskdemo.js";
+import type { MrForm } from "../../../ts/src/marketrulesview.js";
 import type { OtOrder, OutsideDesk, otSample } from "../../../ts/src/outsideview.js";
 import { paymentOptions } from "../../../ts/src/payments.js";
 import type { CartDemo, CpLook } from "../../../ts/src/cartdemo.js";
@@ -1399,12 +1402,16 @@ function storefrontListings(): string {
     <div class="card" data-item="online_orders"><h2>${esc(t("sf_orders"))}</h2>${SF.orders.length ? `<ul class="list">${SF.orders.map((o) => `<li><div class="rowbtn static"><span class="main"><span class="nm">${esc(CATALOG.find((p) => p.id === o.product)?.name ?? "")} × ${o.qty}</span><span class="sub"><code>${esc(o.id)}</code></span></span>${chip(o.state)}</div></li>`).join("")}</ul>` : `<p class="sub">${esc(t("sf_no_orders"))}</p>`}</div>
     ${heldList()}${flash()}</div>`;
 }
+/** What a new listing says about itself: allergens, sold by weight, how long it stays hot (ts/src/marketrulesview.ts, from the later part). */
+let MRF: MrForm | null = null;
+const mrForm = (): MrForm | null => (MRF ??= lateReady() ? new (late<typeof MrForm>("MrForm"))() : null);
 function storefrontNew(): string {
   const p = CATALOG[0] as Item;
   const id = SF.idCheck === "confirmed" ? `<p class="info">${icon("ui-check")}<span>${esc(t("sf_identity_ok"))}</span></p>` : SF.idCheck === "sent" ? `<p class="info">${icon("ui-sync")}<span>${esc(t("sf_identity_sent"))}</span></p>`
     : `<p class="sub">${esc(t("sf_needs_identity"))}</p><button class="ghost inline" data-act="sfidentity">${esc(t("sf_check_identity"))}</button>`;
   return `${sfBar(t("sf_new_listing"), "view:sflistings")}<div class="body"><div class="card"><p data-item="product"><strong>${esc(p.name)}</strong></p><p data-item="price">${esc(money(p.price))}</p>
     <p class="sub" data-item="stock_hold">${esc(t("sf_hold_note"))}</p></div>
+    ${mrForm()?.html(true, "mr:", { t, esc, lang: locale(), num: (n) => new Intl.NumberFormat(locale()).format(n) }) ?? ""}
     <div class="card" data-item="identity_check"><h2>${esc(t("sf_identity"))}</h2>${S.realUser ? `<p class="info">${icon("ui-info")}<span>${esc(t("coming_soon"))}</span></p>${notifyBtn("identity")}` : id}</div>
     <button class="primary inline" data-item="publish" data-act="sfpublish">${esc(t("sf_publish"))}</button>${flash()}</div>`;
 }
@@ -1690,7 +1697,7 @@ function shvPlans(): string {
   return plansLimitsHtml(rows, shvLook());
 }
 // ---- LynkAcc, LynkInv, LynkCRM and LynkStat in the Business app (section 4 row 66.10): the same office pages as the browser, drawn by ts/src/officeview.ts ----
-const OF_HUB: Record<string, OfficeService> = { books: "lynkacc", invoicing: "lynkinv", customers: "lynkcrm", reports: "lynkstat", contact_centre: "lynkchat", feedback_programme: "lynksurvey", agents: "lynkassist", flows: "lynkflow", campaigns: "lynkgrow", protect: "lynkguard", shipments: "lynktrace", bookings: "lynkbooking", driving: "lynkmotion_land", sailing: "lynkmotion_sea", flying: "lynkmotion_air", developers: "lynkdev", school: "lynkschool", exchange: "lynkexchange", own_apps: "lynkops", checks: "lynkcheck", academy: "lynkacademy", loyalty: "lynkrewards" };
+const OF_HUB: Record<string, OfficeService> = { books: "lynkacc", invoicing: "lynkinv", customers: "lynkcrm", reports: "lynkstat", contact_centre: "lynkchat", feedback_programme: "lynksurvey", agents: "lynkassist", flows: "lynkflow", campaigns: "lynkgrow", protect: "lynkguard", shipments: "lynktrace", bookings: "lynkbooking", driving: "lynkmotion_land", sailing: "lynkmotion_sea", flying: "lynkmotion_air", developers: "lynkdev", school: "lynkschool", exchange: "lynkexchange", own_apps: "lynkops", checks: "lynkcheck", academy: "lynkacademy", loyalty: "lynkrewards", buy_many: "lynkessential", betting: "lynkbet", votes: "lynkvote" };
 // the office views are made from the later part the first time they are used (ts/src/later.ts): the first screen never waits for them
 const OV: OfficeView = madeLater<OfficeView>((): OfficeView => new (late<typeof OfficeView>("OfficeView"))({ out: (href, label) => `<h3>${esc(label)}</h3>${outAddressHtml(t, href)}`, projects: (page, title) => WV.port.door(page, title), portfolio: () => WV.port.P, workforce: () => WV.wf.E, payroll: () => WV.pay.P, openAct: (f) => { const h = Object.keys(OF_HUB).find((x) => OF_HUB[x] === f) ?? Object.keys(WK_HUB).find((x) => WK_HUB[x] === f); return h ? `hub:${h}` : ""; }, t, money, icon, chip, nav: NAV, role: "owner", user: "u-owner", business: () => shop(), today: "2026-11-20", taxBp: () => DATA.taxBp[S.country] ?? 0, dark: () => S.theme === "dark", country: () => S.country, online: () => online(), lang: () => S.lang, redraw: () => draw(), gate: () => PM_GATE, tier: () => S.tier }));
 let OFP = "";                                       // the office page open inside its hub
@@ -1735,7 +1742,7 @@ function hubBody(id: string): string {
   let extra = "";
   switch (id) {
     case "daily_close": extra = `<p class="sub">${esc(t("daily_close_help"))}</p><button class="primary inline" data-act="closeday">${esc(t("close_day"))}</button>`; break;
-    case "reports": case "invoicing": case "customers": case "books": case "contact_centre": case "feedback_programme": case "agents": case "flows": case "campaigns": case "protect": case "shipments": case "bookings": case "driving": case "sailing": case "flying": case "developers": case "checks": case "own_apps": case "loyalty": case "exchange": case "school": extra = officeHub(id, OF_HUB[id]!); break;
+    case "reports": case "invoicing": case "customers": case "books": case "contact_centre": case "feedback_programme": case "agents": case "flows": case "campaigns": case "protect": case "shipments": case "bookings": case "driving": case "sailing": case "flying": case "developers": case "checks": case "loyalty": case "own_apps": case "buy_many": case "votes": case "betting": case "exchange": case "school": extra = officeHub(id, OF_HUB[id]!); break;
     case "people": case "projects": case "documents": extra = workHub(id, WK_HUB[id]!); break;
     case "assistant": extra = `<label class="field"><span>${esc(t("it_ask"))}</span><input id="askIn" data-in="ask" value="${esc(S.ask)}" autocomplete="off" placeholder="${esc(t("hint_ask"))}" aria-label="${esc(t("it_ask"))}"></label><button class="ghost inline" data-act="ask">${esc(t("send"))}</button>
       ${S.answer ? laSalesAnswer() : ""}<p class="sub">${esc(t("assist_never"))}</p>${laPreview()}${m3Assistant()}${laControls()}`; break;
@@ -2149,6 +2156,7 @@ const DM = new DeviceMode(DEVICES, "smartphone");
 /** The device side of the Emulator Panel (ts/src/emkit.ts, build section 3A): the connect request, the disconnected and locked screens,
  *  practice mode, key tones and vibration, the hardware helper and the delivery menu. */
 const KIT = new EmKit(EMULATOR_REGISTER, kitFor(EMULATOR_REGISTER, "pos.merchant_phone", "Phone", { short_side: 390, touch: true, camera: true, speaker: true, device_print: true }, "android"), (type, payload, origin) => { emit(type, payload, origin); });
+KIT.keepQr = (address, label) => qrSvg(address, label, esc);   // "To their LynkOmni account" (70.16): the customer scans it
 KIT.role = () => staffTill() ? (GATE.role() || null) : S.role;   // PERMISSIONS UPDATE: only the owner or a manager changes this device's access
 const KW = wireKit(KIT, { t, icon: (id, cls) => icon(id, cls), online: () => online(), redraw: () => draw() });
 function draw(): void { const dv = document.getElementById("cDevice"); if (dv) dv.innerHTML = deviceChoiceHtml(DM, t);   /* how this device is used (owner, 2026-11-26) */ drawScreen(); chatToEnd(document); KW.after($("#app")); wireFields($("#app"), fieldCtx()); wireNotices($("#app")); TRAIL?.seen(); }
@@ -2265,6 +2273,7 @@ function act(a: string): void {
   if ((k === "cd" || a.startsWith("toggle:cd:")) && lateReady()) { const text = cdDesk().act(a.slice(a.indexOf("cd:") + 3), cdLook()); if (text) { void navigator.clipboard?.writeText(text).catch(() => undefined); toast(t("copied")); } draw(); return; }   // LynkCart for the seller
   if ((k === "pb" || a.startsWith("toggle:pb:")) && lateReady()) { const r = pbDesk().act(a.slice(a.indexOf("pb:") + 3), online()); if (r.copy) { void navigator.clipboard?.writeText(r.copy).catch(() => undefined); toast(t("copied")); } if (r.ask === "delete") stepUpOpen(WY, "storefront_delete", "go:sfdelete"); draw(); return; }   // the Storefront's public page
   if (k === "ot" && lateReady()) { otDesk().act(a.slice(3), { online: online(), now: nowS() }); draw(); return; }                 // an order from another sales channel
+  if (a.startsWith("mr:")) { mrForm()?.act(a.slice(3)); draw(); return; }
   if ((k === "ms" || a.startsWith("toggle:ms:")) && lateReady()) { mdDesk().act(a.slice(a.indexOf("ms:") + 3), mdLook()); draw(); return; }   // the shop's side of LynkMarket
   if (k === "page" && S.view === "hub" && OF_HUB[S.hub]) { OFP = v; if (lateReady()) OV.reset(); draw(); return; }   // an office page inside its hub
   if (k === "of" && lateReady() && OV.act(a)) { if (OV.xd.pending) stepUpOpen(WY, "exchange_money", "go:exchange"); if (a.startsWith("of:go:")) { OFP = a.slice(6); OV.reset(); } const j = OV.takeJump(); if (j) OFP = j; draw(); return; }
@@ -2303,7 +2312,7 @@ function act(a: string): void {
       case "sfidentity": if (!SF.idCheck) { SF.idCheck = "sent"; emit("IdentityCheckRequested", { purpose: "first_paid_offer" }); window.setTimeout(() => { if (online()) { SF.idCheck = "confirmed"; emit("IdentityCheckConfirmed", { by: "partner" }, "server"); draw(); } }, 1500); } draw(); return;
       case "sfpublish": { const p = CATALOG[0] as Item; const id = SAMPLE_LST[SF.listings.length % SAMPLE_LST.length] as string; const ok = SF.idCheck === "confirmed";
         if (!SF.listings.some((l) => l.id === id)) SF.listings.unshift({ id, product: p.id, published: ok });
-        emit(ok ? "ListingPublished" : "ListingHeld", { listing: id, reason: ok ? null : "identity_check" }); S.view = "sflistings"; toast(t(ok ? "sf_published" : "sf_waiting_identity")); return; }
+        emit(ok ? "ListingPublished" : "ListingHeld", { listing: id, reason: ok ? null : "identity_check" }); MRF = null; S.view = "sflistings"; toast(t(ok ? "sf_published" : "sf_waiting_identity")); return; }
       case "sfcheckout": { const l = SF.listings.find((x) => x.id === v); const p = l && CATALOG.find((x) => x.id === l.product); if (!p || !l) return;
         const hold = `h${SF.orders.length + 1}`, r = HOLDS.reserve(hold, p.id, 1000, SAMPLE_ORD, level(p.id), nowS());
         if (!r.ok) { toast(t("sf_not_enough")); return; }
@@ -2474,6 +2483,7 @@ function onInput(el: HTMLInputElement): void {
   if (k.startsWith("of:")) { if (el.tagName !== "SELECT" && lateReady() && OV.input(k, el.value)) { draw(); keepOf(el.id); } return; }
   if (k.startsWith("pb:")) { if (lateReady()) pbDesk().page.input(k.slice(3), el.value); return; }
   if (k.startsWith("cd:")) { if (lateReady()) cdDesk().input(k.slice(3), el.value); return; }
+  if (k.startsWith("mr:")) { mrForm()?.input(k.slice(3), el.value); return; }
   if (k.startsWith("ms:")) { if (lateReady()) mdDesk().input(k.slice(3), el.value); return; }   // typed and kept, never redrawn
   if (k.startsWith("shv:")) { if (el.tagName !== "SELECT" && sharedInput(SHV, k, el.value)) draw(); return; }   // the message pages (CONNECT UPDATE 71.7)
   if (k.startsWith("at:")) { if (el.tagName !== "SELECT" && PH.att.input(k, el.value)) draw(); return; }

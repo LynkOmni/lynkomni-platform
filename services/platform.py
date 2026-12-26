@@ -88,8 +88,10 @@ class Platform(_Base):
         from identity.automations import register as register_section_2
         s.flow = Flow(s.c)                                   # LynkFlow: every automation in catalog/automations.v1.json runs here
         s.account = Account(s, s.flow)                        # LynkOmni Account (build section 2)
+        from services.vote_desk import VoteDesk
         from services.vote_voter import VoterSide
         s.vote_voter = VoterSide(s)                           # the voter's side of LynkVote (VOTE UPDATE 68.14, build section 7)
+        s.vote_desk = VoteDesk(s)                             # the organiser's side of LynkVote (VOTE UPDATE 68.14, build section 14)
         register_section_2(s.flow, s.account, s)
         from merchant.cloud import Cloud
         from merchant.agent import AgentPoint
@@ -138,6 +140,8 @@ class Platform(_Base):
         from services.check_papers import CheckPapers
         from services.check_sealed import CheckSealed
         s.check_papers, s.check_sealed = CheckPapers(s), CheckSealed(s)      # LynkCheck's papers, badges, access reviews and inspections; sealed bids and fair draws
+        from services.check_rounds import CheckRounds
+        s.check_rounds = CheckRounds(s)                       # LynkCheck's rounds that confirm everyone on a list, vouching and the inspector's view (section 9)
         from services.check_trust_page import CheckTrustPage
         from services.check_yes import CheckYes
         from services.check_watch import CheckWatch
@@ -181,6 +185,8 @@ class Platform(_Base):
         from services.checkout_automations import register as register_checkout_7
         s.checkout = Checkout(s)                              # LynkCart in the cloud and Fix my payment (blueprint 67.9, 67.10; section 7)
         register_checkout_7(s.flow, s)
+        from services.short_pay import ShortPay
+        s.short_pay = ShortPay(s)                             # what the QR code on a printed receipt, invoice or quote opens (blueprint 110.9; section 9)
         from services.booking_links import BookingLinks
         s.booking_links = BookingLinks(s)                     # one held booking paid by several people or by someone else (LynkBooking with LynkCart, section 8)
         from services.booking_automations import register as register_booking_8
@@ -196,11 +202,31 @@ class Platform(_Base):
         from services.domains import Domains
         s.domains = Domains(lambda m: bool(s.billing.entitlement(m, "lynkcheckout").get("custom_domain")))      # a business's own web addresses (section 7)
         s.cart = Cart(s)                                      # LynkCart's basket before paying (section 7)
+        from services.phone_self import PhoneSelf
+        s.phone_self = PhoneSelf(s)                           # names, leave and bills on a phone with no apps (blueprint 103.9 and 69.14; section 9)
+        from services.name_help import NameHelp
+        s.name_help = NameHelp(s)                             # changing a name with help at a shop or agent point (blueprint 103.9; section 9)
+        from services.my_addresses import MyAddresses
+        s.my_addresses = MyAddresses(s)                       # a person's saved addresses and delivery wishes (MAP 120.12, TRACKING 72.3; section 7)
         from services.market import Market
+        from services.market_rules import MarketRules
+        s.market_rules = MarketRules(s)                       # alcohol, pharmacy items, allergens, hot food and weights (blueprint 104.6 section 9)
         s.market = Market(s)                                  # LynkMarket's orders, saved lists and buying again (blueprint 104; section 7)
         s.account.take.join("orders", lambda person: [{"order_id": o["id"], "shop": s.market.shop_name(o["merchant"]), "total": o["total"], "paid": o["paid"], "currency": o["currency"], "step": o["step"]} for o in s.market.orders.values() if o["buyer"] == person] + s.person_side.wallet(person) + s.rewards.mine(person) + [s.wallet.mine(person)])      # the file a person takes away (LynkID)
         from services.market_pages import MarketPages
         s.market_pages = MarketPages(s)                       # a Storefront's public side: addresses, search, the feed and AI readers (110.9)
+        from services.essential import Essential
+        s.essential = Essential(s)                            # Pay a provider: everything a person buys from a provider (LynkEssential, blueprint 85)
+        s.flow.on_tick.append(lambda kind, subjects, now: (s.essential.tick(now), [])[1] if kind == "minutely" else [])
+        from services.essential_automations import register as register_essential_9
+        register_essential_9(s.flow, s)                       # LynkEssential's automations (build section 9)
+        from services.betting import Betting
+        s.betting = Betting(s)                                # LynkBet: the shop's side of a licensed operator's bets (BETTING UPDATE 86)
+        from services.betting_automations import register as register_betting_9
+        register_betting_9(s.flow, s)
+        from services.found import Found
+        s.found = Found(s)                                    # how people find a shop: totals only, for LynkGrow's report (97.6)
+        s.flow.on_tick.append(lambda kind, subjects, now: (s.found.tick(now), [])[1] if kind == "daily" else [])
         from services.outside_orders import register as register_outside_orders
         from services.market_automations import register as register_market_7
         register_market_7(s.flow, s)
@@ -209,6 +235,18 @@ class Platform(_Base):
         s.person_side = PersonSide(s)                         # a person's side of dealing with a business: hours, wallet, pre-orders, payslips told, payouts, cards (section 7)
         from services.rewards import Rewards
         s.rewards = Rewards(s)                                # LynkRewards for its members (SERVICES UPDATE 67.4; section 7)
+        from services.mpay import MPay
+        s.mpay = MPay(s)                                      # LynkMPay in depth (blueprint 67.8; section 14)
+        from services.recovery import Recovery
+        s.recovery = Recovery(s)                              # LynkRecover in depth (blueprint 67.9; section 14)
+        from services.reward_offers import RewardOffers
+        s.reward_offers = RewardOffers(s)                     # offers, challenges, referrals, care, liability and trials (section 14)
+        from services.recovery_automations import register as register_recovery_14
+        register_recovery_14(s.flow, s)
+        from services.mpay_automations import register as register_mpay_14
+        register_mpay_14(s.flow, s)
+        from services.rewards_automations import register as register_rewards_14
+        register_rewards_14(s.flow, s)
         from services.wallet import Wallet
         s.wallet = Wallet(s)                                  # gift cards, store credit, scan and pay yourself, orders waiting (SERVICES UPDATE 67.2; section 7)
         from services.card_side import CardSide

@@ -10,8 +10,8 @@ import { DEVICES } from "../../../ts/src/interfaces.generated.js";
 import { Country, EventLog, Words, applyRoot, esc, fitToWidth, newId, pageWaiting, panelChange, panelHtml, publicId, randomBelow, stateButtons, appShortFooter } from "../../../ts/src/emulator.js";
 import type { Build, PanelState } from "../../../ts/src/emulator.js";
 import { brandMark, markFor } from "../../../ts/src/brand.js";
-import { avatarHtml, setBrandPlaceholders } from "../../../ts/src/brandview.js";
-import { mkFirstDay, mkAct, mkAddress, mkHtml, mkInput, mkReceive, mkStart } from "../../../ts/src/marketview.js";
+import { avatarHtml, setBrandPlaceholders } from "../../../ts/src/avatar.js";
+import { mkAbove, mkFirstDay, mkAct, mkAddress, mkHtml, mkInput, mkPlaceName, mkReceive, mkStart } from "../../../ts/src/marketview.js";
 import type { MkLook, MkPlace, MkShopInfo, MkState, MkWorld } from "../../../ts/src/marketview.js";
 import { pfFix, pfRead } from "../../../ts/src/picturefile.js";
 import type { PfRead } from "../../../ts/src/picturefile.js";
@@ -30,15 +30,20 @@ import { mkRegularMost, mkSpreadBack } from "../../../ts/src/market.js";
 import { MC_LINES } from "../../../ts/src/marketcare.js";
 import type { McRegular } from "../../../ts/src/marketcare.js";
 import type { MkListing, MkReturnRule } from "../../../ts/src/market.js";
-import { ScreenTrail, wireBrowserBar, wireSystemBack } from "../../../ts/src/history.js";
+import { ownLookVars } from "../../../ts/src/ownlook.js";
+import { outLinkHtml, wireOutLinks } from "../../../ts/src/outlink.js";
+import { wayArrive, wayBackHtml, wayBackTo } from "../../../ts/src/wayback.js";
+import { LeaveGuard, ScreenTrail, wireBrowserBar, wireSystemBack } from "../../../ts/src/history.js";
 import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
 import { focusHeadHtml, payHtml } from "../../../ts/src/personframe.js";
-import { payMove } from "../../../ts/src/personscan.js";
+import { payLeaveAsks, payMove } from "../../../ts/src/personscan.js";
 import type { PayStep } from "../../../ts/src/personscan.js";
 import { paymentOptions } from "../../../ts/src/payments.js";
 import { hintFor } from "../../../ts/src/hints.js";
 import { noticeHtml, wireNotices } from "../../../ts/src/errorbox.js";
 import { PageWait, clearDraft } from "../../../ts/src/placeholder.js";
+import { BetSelfView, bfSample } from "../../../ts/src/betself.js";
+import { betAdultAge } from "../../../ts/src/betting.js";
 import { ckPageHtml, ktIssuersHtml, ktReportHtml } from "../../../ts/src/checkpage.js";
 import type { KtLook } from "../../../ts/src/checkpage.js";
 import { CkScan } from "../../../ts/src/scanview.js";
@@ -47,12 +52,12 @@ import { watchNames } from "../../../ts/src/names.js";
 import { DeviceKeyboard } from "../../../ts/src/keyboard.js";
 
 declare const DATA: Build & { deliveryShareBps: number; slugs: Record<string, Record<string, string>> };
-const SAMPLES = ["home", "check", "check_answer", "check_name", "check_bad", "check_empty", "check_issuer", "check_issuers", "check_no_issuer", "check_tell", "search", "nothing_found", "category", "item", "out_of_stock", "shop", "compare", "compare_full", "basket", "basket_empty", "basket_split", "receive", "receive_delivery", "too_far", "pay_review", "pay_waiting", "pay_done", "pay_failed", "ordered", "run_accepted", "run_way", "run_code", "run_cash", "run_failed", "saved", "saved_empty", "saved_two", "saved_shared", "list_opened", "again", "again_empty", "ask", "ask_found", "ask_each", "ask_over", "ask_lost", "ask_again", "ask_put", "ask_item", "ask_silent", "ask_report", "look", "look_code", "look_alike", "look_none", "look_bad", "order", "order_offer", "order_support", "order_cash_back", "report", "report_missing", "return_item", "review", "review_contact", "review_pictures", "review_refused", "picture", "repeat", "regular", "regular_waiting"] as const;
+const SAMPLES = ["home", "check", "check_answer", "check_name", "check_bad", "check_empty", "check_issuer", "check_issuers", "check_no_issuer", "check_tell", "betting", "betting_answer", "search", "nothing_found", "category", "item", "out_of_stock", "shop", "compare", "compare_full", "adults", "adults_age", "adults_late", "adults_ok", "medicine", "medicine_many", "basket", "basket_empty", "basket_split", "receive", "receive_delivery", "receive_no_address", "too_far", "pay_review", "pay_waiting", "pay_done", "pay_failed", "ordered", "run_accepted", "run_way", "run_code", "run_cash", "run_failed", "saved", "saved_empty", "saved_two", "saved_shared", "list_opened", "again", "again_empty", "ask", "ask_found", "ask_each", "ask_over", "ask_lost", "ask_again", "ask_put", "ask_item", "ask_silent", "ask_report", "look", "look_code", "look_alike", "look_none", "look_bad", "order", "order_offer", "order_support", "order_cash_back", "report", "report_missing", "return_item", "review", "review_contact", "review_pictures", "review_refused", "picture", "repeat", "regular", "regular_waiting"] as const;
 type Sample = (typeof SAMPLES)[number];
 const S: PanelState & { ticks: number } = { online: true, fail: false, type: "shop", tier: "free", country: "", realUser: false, practice: false, dark: false, lang: "en", ticks: 0 };
 const M: MkState = mkStart();
 /** `check`: LynkCheck's public pages (blueprint 117.8), a shop's check page or the list of checked issuers; null is the market. */
-const P = { step: null as PayStep | null, way: "", id: "", at: 0, order: "", notified: false, far: false, check: null as null | "issuers" | { shop: string }, find: "", kind: "", tell: false };
+const P = { step: null as PayStep | null, way: "", id: "", at: 0, order: "", notified: false, far: false, none: false, check: null as null | "issuers" | "betting" | { shop: string }, find: "", kind: "", tell: false, late: false, adult: null as number | null };
 const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
 const C = new Country(DATA, () => S.country, () => S.lang);
 const $ = <T extends HTMLElement>(sel: string): T => document.querySelector(sel) as T;
@@ -65,7 +70,7 @@ const decimals = (): number => { try { return new Intl.NumberFormat("en", { styl
 /** Sample amounts are written in the currency's own smallest unit. */
 const unit = (major: number): number => Math.round(major * 10 ** decimals());
 
-const IDS = ["chicken", "juice", "rice", "rice5", "oil", "soap", "headphones", "lesson", "book"].map((k) => [k, publicId("LST")] as const);
+const IDS = ["chicken", "juice", "rice", "rice5", "oil", "soap", "headphones", "lesson", "book", "wine", "syrup"].map((k) => [k, publicId("LST")] as const);
 const ID = Object.fromEntries(IDS) as Record<string, string>;
 /** Drawn sample pictures for the review screens: the person's own come from their device. */
 const samplePic = (id: string, back: string, front: string): { id: string; src: string; state: "confirmed" } => ({ id, state: "confirmed", src: `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" fill="${back}"/><path d="M36 44h48l8 56a8 8 0 0 1-8 8H36a8 8 0 0 1-8-8z" fill="${front}"/><path d="M40 44c0-20 40-20 40 0" fill="none" stroke="${front}" stroke-width="6"/></svg>`)}` });
@@ -94,22 +99,24 @@ function world(): MkWorld {
   const now = Math.floor(Date.now() / 1000), at = (n: number): number => now - n * 86_400;
   const L = (k: string, shop: string, name: string, category: string, price: number, n: number, more: Partial<MkListing> = {}): MkListing => ({ id: ID[k]!, shop, name: t("pn_sample", { what: t(name) }), category, price: unit(price), currency: cur(), live: true, in_stock: true, listed: at(n), slug: DATA.slugs[S.lang]?.[name] ?? "", ...(ITEM_PICS[k] ? { pic: ITEM_PICS[k] } : {}), ...(ITEM_LOOKS[k] ? { looks: [ITEM_LOOKS[k]] } : {}), ...more });
   const shop = (id: string, word: string, handle: string, metres: number, more: Partial<MkShopInfo>): MkShopInfo => ({ id, name: t(word), handle, returns: RULES[id] ?? null, metres: P.far ? 90_000 : metres, avatarHtml: avatarHtml({ name: t(word), shape: "square", size: "m" }), ...more });
-  return { currency: cur(), tracker, decimals: decimals(), online: S.online, said: { [ID["rice"]!]: [{ stars: 5, text: t("hint_answer"), answer: null, pics: SAMPLE_PICS }, { stars: 3, text: t("hint_yousaid"), answer: t("hint_answer") }] }, shareBps: DATA.deliveryShareBps,
+  return { currency: cur(), tracker, decimals: decimals(), online: S.online, me: { name: "Grace K.", username: "grace.k" }, said: { [ID["rice"]!]: [{ stars: 5, text: t("hint_answer"), answer: null, pics: SAMPLE_PICS, by: { name: "Amina B.", username: "amina.b", checked: true } }, { stars: 3, text: t("hint_yousaid"), answer: t("hint_answer") }] }, shareBps: DATA.deliveryShareBps,
     listings: [
-      L("chicken", "kitchen", "p_chicken", "restaurants", 8, 1, { stars_sum: 92, reviews: 20, metres: 900 }), L("juice", "kitchen", "p_juice", "drinks", 2, 5, { stars_sum: 13, reviews: 3, metres: 900 }),
-      L("rice", "corner", "p_rice", "pantry", 3, 9, { text: t("mk_h_sample"), code: "4006381333931", unit: { qty_milli: 1000, per: "kg" }, stars_sum: 45, reviews: 10, metres: 2400 }), L("rice5", "kitchen", "p_rice_plate", "restaurants", 5, 3, { metres: 900 }),
+      L("chicken", "kitchen", "p_chicken", "restaurants", 8, 1, { stars_sum: 92, reviews: 20, metres: 900, facts: { allergens: ["milk", "mustard"], hot_minutes: 45 } }), L("juice", "kitchen", "p_juice", "drinks", 2, 5, { stars_sum: 13, reviews: 3, metres: 900, facts: { allergens: [] } }),
+      L("rice", "corner", "p_rice", "pantry", 3, 9, { text: t("mk_h_sample"), code: "4006381333931", unit: { qty_milli: 1000, per: "kg" }, stars_sum: 45, reviews: 10, metres: 2400, facts: { by_weight: true } }), L("rice5", "kitchen", "p_rice_plate", "restaurants", 5, 3, { metres: 900, facts: { allergens: "ask" } }),
       L("oil", "corner", "p_oil", "pantry", 5, 7, { unit: { qty_milli: 1000, per: "l" }, stars_sum: 33, reviews: 8, metres: 2400 }), L("soap", "corner", "p_soap", "household_supplies", 1, 12, { unit: { qty_milli: 1000, per: "piece" }, metres: 2400, in_stock: false }),
       L("headphones", "music", "sh_headphones", "electronics", 25, 2, { condition: "new", stars_sum: 42, reviews: 9, metres: 5200, ways: ["pickup", "delivery"] }), L("lesson", "music", "sh_lesson", "lessons", 15, 4, { stars_sum: 49, reviews: 10, metres: 5200, ways: ["at_business", "online"] }),
       L("book", "kitchen", "sh_book", "ebooks_and_guides", 6, 6),
+      L("wine", "corner", "mk_c_alcohol", "alcohol", 9, 8, { metres: 2400, open: true, rule: { no: P.late ? "not_now" : null, age: 18, delivery: true } }), L("syrup", "corner", "mk_c_pharmacy", "pharmacy", 4, 8, { metres: 2400, open: true, rule: { delivery: false } }),
     ],
     shops: [
       shop("kitchen", "sample_shop", "mamas.kitchen", 900, { own: { rule: "fixed", fee: unit(1.5), free_from: unit(20), by: "own_rider", minutes: 35 }, show_offers: true }),
-      shop("corner", "hint_shop", "corner.shop", 2400, { regular_off_bps: 500, own: { rule: "distance", base: unit(1), per_km: unit(0.5), most_metres: 10_000, by: "own_rider", minutes: 60 }, show_offers: true, pays_up_to: unit(1) }),
+      shop("corner", "hint_shop", "corner.shop", 2400, { regular_off_bps: 500, own: { rule: "distance", base: unit(1), per_km: unit(0.5), most_metres: 10_000, by: "own_rider", minutes: 60 }, show_offers: true, pays_up_to: unit(1), site: "https://corner-shop.example/" }),
       shop("music", "sh_music_shop", "sound.house", 5200, { show_offers: true }),
     ],
-    offers: P.far ? [] : [{ id: "partner-1", verified: true, fee: unit(2.5), minutes: 25, stars: 47 }, { id: "partner-2", verified: true, fee: unit(2), minutes: 70, stars: null }] };
+    mine: P.none ? [] : [{ id: "home", label: "home", line: "12 Market Street", away: { kitchen: P.far ? 90_000 : 900, corner: P.far ? 90_000 : 2400, music: P.far ? 90_000 : 5200 } }, { id: "work", label: "work", line: "Main Road 4", away: {} }],   // the cloud works each distance out (services/my_addresses.py)
+    adult: P.adult, offers: P.far ? [] : [{ id: "partner-1", verified: true, fee: unit(2.5), minutes: 25, stars: 47 }, { id: "partner-2", verified: true, fee: unit(2), minutes: 70, stars: null }] };
 }
-const look = (): MkLook => ({ t, esc, icon: (id) => icon(id), lang: W.htmlLang(), money: (n) => C.money(n), num: (n, d = 0) => new Intl.NumberFormat(W.htmlLang(), { minimumFractionDigits: d, maximumFractionDigits: d }).format(n), btn: { primary: "primary", secondary: "secondary" }, searchHint: t("p_rice"), listHint: t("mk_g_groceries"), amountHint: hintFor("amount", t, W.htmlLang()) });
+const look = (): MkLook => ({ link: (href, label) => outLinkHtml({ href, label, newTab: t("ol_new_tab"), cls: "mk-link" }), t, esc, icon: (id) => icon(id), lang: W.htmlLang(), money: (n) => C.money(n), num: (n, d = 0) => new Intl.NumberFormat(W.htmlLang(), { minimumFractionDigits: d, maximumFractionDigits: d }).format(n), btn: { primary: "primary", secondary: "secondary" }, searchHint: t("p_rice"), listHint: t("mk_g_groceries"), amountHint: hintFor("amount", t, W.htmlLang()) });
 /** Digits in any of the page's scripts, one decimal mark, whole minor units; null for anything else. */
 function parse(text: string): number | null {
   const plain = text.trim().replace(/\p{Nd}/gu, (d) => { let z = d.codePointAt(0)!; while (/\p{Nd}/u.test(String.fromCodePoint(z - 1)) && d.codePointAt(0)! - z < 9) z--; return String(d.codePointAt(0)! - z); }).replace(/[٫,]/g, ".");
@@ -119,7 +126,7 @@ function parse(text: string): number | null {
 const ready = (): boolean => !S.realUser || (C.pack().ready["paylinks"]?.ok ?? false);
 const ways = () => paymentOptions(C.pack(), C.pack().sample).map((m) => ({ id: m.id, label: m.label, icon: m.icon }));
 const shopId = (): string => (M.place.at === "receive" ? M.place.shop : "kitchen");
-const address = (): string => { if (P.check) return P.check === "issuers" ? "/explore/issuers" : `/${world().shops.find((x) => x.id === (P.check as { shop: string }).shop)?.handle ?? ""}/check`; const w = world(), a = mkAddress(M.place, w); return P.step ? a.replace("step=receive", "step=pay") : a; };
+const address = (): string => { if (P.check === "betting") return `/${BET_SHOP.handle}/betting`; if (P.check) return P.check === "issuers" ? "/explore/issuers" : `/${world().shops.find((x) => x.id === (P.check as { shop: string }).shop)?.handle ?? ""}/check`; const w = world(), a = mkAddress(M.place, w); return P.step ? a.replace("step=receive", "step=pay") : a; };
 
 /** A list's link: its code is made by the cloud and kept there only as a digest (services/market.py share_list). */
 const shareLink = (): string => `shop.lynkomni.com/?step=list#${newId()}`;
@@ -185,7 +192,11 @@ const TRUST: Record<string, Omit<KtPage, "business" | "handle">> = { kitchen: { 
 const ISSUERS = (): KtIssuer[] => [["Hill University", "university", 300], ["Lake Exam Board", "exam_board", 210], ["Blue Bird School", "school", 120], ["Riverside Health Council", "licensing_body", 95], [world().shops.find((x) => x.id === "music")!.name, "training_centre", 60]].map(([business, kind, d]) => ({ business: String(business), kind: String(kind), since: ktDay(-Number(d)) }));
 const CKS = new CkScan({ t, icon: (id) => icon(id), now: () => Math.floor(Date.now() / 1000), day: (s) => new Date(s * 1000).toISOString().slice(0, 10), online: () => S.online, lang: () => W.htmlLang(), redraw: () => draw() }, undefined, "ck:scan:", false);
 const ktLook = (): KtLook => ({ t, icon: (id) => icon(id), date: (iso) => new Intl.DateTimeFormat(W.htmlLang(), { dateStyle: "medium", timeZone: "UTC" }).format(new Date(`${iso}T00:00:00Z`)), prefix: "ck:", btn: { primary: "primary", secondary: "secondary" } });
+/** A betting shop's public page (blueprint 86), only where the law allows: a sample shop; the operator answers each ticket check. */
+const BET_SHOP = { name: "Sample Betting Shop", handle: "sample.betting", address: "Sample Street 1", hours: "08:00 – 20:00", phone: "+000 000 0000", operators: [{ name: "Sample Operator 1", licence: "SAMPLE-0001" }, { name: "Sample Operator 2", licence: "SAMPLE-0002" }] };
+const BETS = new BetSelfView(bfSample(() => Math.floor(Date.now() / 1000), 100, betAdultAge(null)), { t, icon: (id) => icon(id), lang: () => W.htmlLang(), prefix: "bf:", online: () => S.online, ready: () => !S.realUser, money: (n) => C.money(n), when: (x) => C.date(x * 1000), hour: (x) => C.clock(x * 1000), days: String, chip: () => "", draw: () => draw(), classes: { primary: "primary", secondary: "secondary" } }, false);
 function checkBody(): string {
+  if (P.check === "betting") return BETS.shopHtml(BET_SHOP);
   const l = ktLook(), told = P.tell ? ktReportHtml(l) : "";
   if (P.check === "issuers") return told + ktIssuersHtml(l, ISSUERS(), P.find, P.kind);
   const s = world().shops.find((x) => x.id === (P.check as { shop: string }).shop)!;
@@ -205,11 +216,20 @@ function body(): string {
 const nav = (["back", "forward"] as const).map((k) => `<button type="button" class="navb ${k === "back" ? "bk" : "fwd"}" id="${k === "back" ? "hBack" : "hFwd"}" data-hist="${k}"`);
 function page(): string {
   return `<div class="urlbar">${nav[0]} aria-label="${esc(t("key_back"))}">${icon("ui-arrow-left")}</button>${nav[1]} aria-label="${esc(t("key_forward"))}">${icon("ui-arrow-left")}</button>${icon("ui-lock")}<span class="u">${esc(`shop.lynkomni.com${address()}`)}</span></div><div class="pbody"><div>${brandMark(DATA.brand.places, "web-header", S.dark, "plogo", 96)}</div>
-    <div class="pwait" data-wait-area data-shape="cards">${body()}</div>${appShortFooter(C)}</div>`;
+    ${P.step ? "" : wayBackHtml({ t, name: placeName }, wayBackTo(TRAIL))}<div class="pwait" data-wait-area data-shape="cards">${body()}</div>${appShortFooter(C)}</div>`;
 }
 setBrandPlaceholders({ person: DATA.icons["ui-user"] ?? "", business: markFor(DATA.brand.places, "placeholder-picture", false).svg, cover: markFor(DATA.brand.places, "placeholder-cover", false).svg, edit: DATA.icons["ui-edit"] ?? "" });
 type Copy = { M: MkState; P: typeof P };
+const GUARD = new LeaveGuard(HISTORY_RULES, () => $("#screen"), (k) => t(k));
+/** What the Back arrow names: the place kept for that address (a payment step or a check has none of its own). */
+const placeName = (a: string): string => { const c = TRAIL?.copies.get(a); return !c || c.P.step ? "" : c.P.check === "betting" ? BET_SHOP.name : c.P.check === "issuers" ? t("kt_issuers") : c.P.check ? mkPlaceName({ at: "shop", id: c.P.check.shop }, c.M, world(), t) : mkPlaceName(c.M.place, c.M, world(), t); };
 let TRAIL: ScreenTrail<Copy> | null = null, BAR: (() => void) | null = null, shown = "";
+/** A shop's own pages carry its colour; LynkMarket itself, a payment and another shop's page never do (106.9). */
+const COLOURS: Record<string, string> = { corner: "#15803D", music: "#B45309" };
+function ownLook(el: HTMLElement): void {
+  const p = M.place, id = P.step || P.check ? "" : p.at === "shop" ? p.id : p.at === "receive" ? p.shop : p.at === "item" ? world().listings.find((x) => x.id === p.id)?.shop ?? "" : "", body = el.querySelector<HTMLElement>(".pwait");
+  if (body && id) body.style.cssText = ownLookVars(p.at === "item" ? "product_page" : "storefront", { name: "", colour: COLOURS[id] ?? null }, S.dark ? "dark" : "light");
+}
 function draw(): void {
   const el = $("#screen"), was = el.querySelector(".pbody")?.scrollTop ?? 0; el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); applyRoot(el, W);
   el.innerHTML = page();
@@ -217,22 +237,26 @@ function draw(): void {
   applyLayout(el, layoutFor(DEVICES, turnedShape(turned, { interface: "phone.touch", width: 390, height: 844 })));
   const a = address(), out = document.getElementById("address"); if (out) out.textContent = `shop.lynkomni.com${a}`;
   if (a === shown) { const b = el.querySelector(".pbody"); if (b) b.scrollTop = was; }   // the same place keeps its scroll
-  shown = a; wireNotices(el);
+  ownLook(el);
+  shown = a; wireNotices(el); wireOutLinks(el, { t: () => t, icon: (id) => DATA.icons[id] ?? "", protectedNow: () => (P.step ? "payment" : null) });
   pageWaiting(WAIT, S, el, t, draw);                                  // PLACEHOLDER UPDATE 83: the page waits well on a first open
   TRAIL?.seen(); BAR?.();
 }
 function act(a: string): void {
   const [k = "", ...rest] = a.split(":"), v = rest.join(":");
+  if (a === "way:back") { TRAIL?.back(); return; }
   if (k === "notify") P.notified = true;
   if (k === "ck") {
     P.tell = v === "report" && !P.tell; const [w = "", id = ""] = v.split(":");
     if (w === "page") { P.check = { shop: id }; CKS.reset(); } else if (w === "issuers") P.check = "issuers"; else if (w === "scan") { CKS.act(v.slice(5)); }
     draw(); return;
   }
+  if (k === "bf") { BETS.doAct(a); draw(); return; }
   if (k === "mk") P.check = null;
   if (k === "mk" && /^pic:(fit|shrink|trim)$/.test(v)) { if (LAST) pfFix("review_photo", v.slice(4), LAST, prints(), chosen); return; }
   if (k === "mk" && v === "pic:ask") { if (LAST) { M.care.pics = [...M.care.pics, { id: newId(), src: LAST.src, state: "held", print: LAST.print, name: LAST.name }]; M.care.why = null; LAST = null; } draw(); return; }
   if (k === "mk") {
+    if (v === "age") { setTimeout(() => { P.adult = 18; draw(); }, 1200); return; }                     // the sample partner says yes; in use My checks asks a licensed partner
     if (v === "track") seeOrder();
     else { const asked = mkAct(M, world(), v, look()); if (asked === "pay" && mkReceive(M, world(), shopId()).repeat) { if (ready()) repeats(false); else P.step = "review"; }
     else if (asked === "pay") { P.step = "review"; P.at = 0; } if (asked === "share") { const l = M.lists.find((x) => x.id === v.slice(6)); if (l) l.share = shareLink(); } if (asked === "send") {
@@ -260,16 +284,19 @@ function act(a: string): void {
 /** While someone types a name only the list changes, so the box keeps what is typed. */
 function ktList(): void { const box = document.createElement("div"); box.innerHTML = checkBody(); const now = document.querySelector("#screen .kt-list, #screen .kt > p.kt-card"), next = box.querySelector(".kt-list, .kt > p.kt-card"); if (now && next) now.replaceWith(next); }
 function load(k: Sample): void {
-  Object.assign(M, mkStart()); Object.assign(P, { step: null, way: "", id: "", at: 0, order: "", notified: false, far: k === "too_far", check: null, find: "", kind: "", tell: false }); CKS.reset();
+  Object.assign(M, mkStart()); Object.assign(P, { step: null, way: "", id: "", at: 0, order: "", notified: false, far: k === "too_far", none: k === "receive_no_address", check: null, find: "", kind: "", tell: false, late: false, adult: null }); CKS.reset();
   const go = (p: MkPlace): void => { M.place = p; }, put = (...ids: string[]): void => ids.forEach((i) => mkAct(M, world(), `add:${ID[i]}`));
   if (k === "search") M.query = t("p_rice").split(" ")[0] ?? "";
   if (k === "nothing_found") M.query = "zzzz";
   if (k === "category") go({ at: "category", id: "pantry" });
   if (k === "item" || k === "out_of_stock") go({ at: "item", id: ID[k === "item" ? "rice" : "soap"]! });
   if (k === "shop") go({ at: "shop", id: "kitchen" });
+  if (k.startsWith("betting")) { P.check = "betting"; BETS.typed = ""; BETS.got = null; BETS.bad = ""; if (k === "betting_answer") { BETS.typed = "SAMPLEWIN1"; BETS.doAct("bf:check"); } }
   if (k.startsWith("check")) { P.check = k === "check_issuers" || k === "check_no_issuer" ? "issuers" : { shop: k === "check_empty" ? "corner" : k === "check_issuer" ? "music" : "kitchen" }; if (k === "check_no_issuer") P.find = "zzzz"; if (k === "check_answer") CKS.act("try:real"); if (k === "check_name") CKS.act("try:name"); if (k === "check_bad") CKS.act("try:recalled"); if (k === "check_tell") P.tell = true; }
   if (k === "compare") { M.compare = [ID["rice"]!, ID["oil"]!, ID["headphones"]!]; go({ at: "compare" }); }
   if (k === "compare_full") { M.compare = [ID["rice"]!, ID["oil"]!, ID["headphones"]!, ID["chicken"]!]; mkAct(M, world(), `compare:${ID["book"]}`); }
+  if (k === "medicine" || k === "adults") go({ at: "item", id: ID[k === "adults" ? "wine" : "syrup"]! });
+  if (k.startsWith("adults_") || k === "medicine_many") { put(...(k === "medicine_many" ? ["syrup", "syrup", "syrup", "syrup"] : ["wine"])); P.late = k === "adults_late"; if (k === "adults_ok") P.adult = 18; go({ at: "receive", shop: "corner" }); }
   if (k === "basket") { put("chicken", "chicken", "rice"); go({ at: "basket" }); }
   if (k === "basket_empty") go({ at: "basket" });
   if (k === "basket_split") { put("headphones", "lesson"); go({ at: "basket" }); }
@@ -328,7 +355,7 @@ function load(k: Sample): void {
 function panel(): void {
   $("#panel").innerHTML = panelHtml(["online", "firstopen", "fail", "real", "country", "dark", "lang", "turn"], S, W, C) + anyDeviceHtml(t);
   $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
-  stateButtons($("#stateButtons"), SAMPLES, (k) => { load(k as Sample); draw(); });
+  stateButtons($("#stateButtons"), SAMPLES, (k) => { load(k as Sample); draw(); if (k === "list_opened") { if (TRAIL) wayArrive(TRAIL, mkAbove(M.place, world()).map((place) => ({ address: mkAddress(place, world()), copy: structuredClone({ M: { ...M, place }, P }) }))); draw(); } });   // opened from a link: the path is built behind it
 }
 function main(): void {
   S.country = DATA.packOrder[0] ?? "";
@@ -337,6 +364,7 @@ function main(): void {
     address, snapshot: () => structuredClone({ M, P }), restore: (c) => { const { baskets, compare, lists, alerts, past, regulars, reported } = M; Object.assign(M, c.M, { baskets, compare, lists, alerts, past, regulars, reported, told: null }); Object.assign(P, c.P); draw(); },   // Back changes the place, never what is in a basket: a sent order is never offered twice
     view: () => ({ scroll: document.querySelector("#screen .pbody")?.scrollTop ?? 0 }), putView: (v) => { const b = document.querySelector("#screen .pbody"); if (b) b.scrollTop = typeof v["scroll"] === "number" ? v["scroll"] : 0; },
     flowOf: (a) => (/step=(receive|pay)$/.test(a) ? "payment" : null),
+    leaving: () => ({ screen: P.step && payLeaveAsks(P.step) ? "payment" : null, dirty: false }), ask: (q) => GUARD.ask(q, address()),   // a payment asks before it is left
   }, { device: "phone", keys: true });
   BAR = wireBrowserBar(document, { back: () => TRAIL?.back(), forward: () => TRAIL?.forward(), reload: () => draw(), canBack: () => TRAIL?.canBack() ?? false, canForward: () => TRAIL?.canForward() ?? false });
   draw(); wireSystemBack($("#screen"), () => TRAIL?.back());
@@ -349,7 +377,7 @@ function main(): void {
     else if (f === "ck:kind") { P.kind = el.value; draw(); }
     else if (f.startsWith("mk:") && el.tagName === "SELECT" && mkInput(M, f.slice(3), el.value, parse)) draw();
   });
-  $("#screen").addEventListener("input", (e) => { const el = e.target as HTMLInputElement, f = el.dataset["in"] ?? ""; if (f.startsWith("ck:scan:")) CKS.input(f.slice(8), el.value); if (f === "ck:find") { P.find = el.value; ktList(); } if (f.startsWith("mk:") && el.tagName !== "SELECT") mkInput(M, f.slice(3), el.value, parse); });   // typing never redraws: nothing typed is lost
+  $("#screen").addEventListener("input", (e) => { const el = e.target as HTMLInputElement, f = el.dataset["in"] ?? ""; if (f.startsWith("ck:scan:")) CKS.input(f.slice(8), el.value); if (f.startsWith("bf:")) BETS.input(f, el.value); if (f === "ck:find") { P.find = el.value; ktList(); } if (f.startsWith("mk:") && el.tagName !== "SELECT") mkInput(M, f.slice(3), el.value, parse); });   // typing never redraws: nothing typed is lost
   $("#screen").addEventListener("keydown", (e) => { if ((e as KeyboardEvent).key === "Enter" && (e.target as HTMLElement).tagName !== "TEXTAREA" && ["mk:query", "mk:price"].includes((e.target as HTMLElement).dataset["in"] ?? "")) act("mk:search"); });
   $("#screen").addEventListener("keydown", (e) => { const f = (e.target as HTMLElement).dataset["in"] ?? ""; if ((e as KeyboardEvent).key !== "Enter" || !/^mk:h_(text$|q:)/.test(f)) return; e.preventDefault(); act(f === "mk:h_text" ? "mk:h_ask" : f.replace("mk:h_q:", "mk:h_item:")); });   // Enter asks; it never adds a line
   $("#panel").addEventListener("change", (e) => { panelChange(e.target as HTMLSelectElement, S, DATA) && panel(); draw(); fitToWidth($("#rig"), S.turn === "sideways" ? 800 : Number($("#rig").dataset["width"]) || 400); });

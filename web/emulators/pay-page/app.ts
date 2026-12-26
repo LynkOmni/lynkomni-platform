@@ -14,8 +14,14 @@ import { brandMark } from "../../../ts/src/brand.js";
 import { CHECKOUT } from "../../../ts/src/checkout.generated.js";
 import { CK_DAY, ckDownloadState, ckEqualShares, ckFixOpen, ckParseAmount, ckReceiptKind, ckState } from "../../../ts/src/checkout.js";
 import type { CkKind } from "../../../ts/src/checkout.js";
+import type { CkChoices } from "../../../ts/src/checkoutview.js";
 import { ckAmountOf, ckDownloadHtml, ckFixHtml, ckLinkHtml, ckProblem } from "../../../ts/src/checkoutview.js";
 import type { CkLinkView, CkLook } from "../../../ts/src/checkoutview.js";
+import { spPaperHtml } from "../../../ts/src/shortpayview.js";
+import type { SpView } from "../../../ts/src/shortpayview.js";
+import { readShort, shortAddress } from "../../../ts/src/shortpay.js";
+import { SHORT_PAY } from "../../../ts/src/shortpay.generated.js";
+import { format, luhnDigit } from "../../../ts/src/idformat.js";
 import { caCode, caCodeProblem, caOffers, caPlanOk, caQuote, caQuoteOpen, caSavedUse, caSplit, caSummary, caWays } from "../../../ts/src/cart.js";
 import type { CaPromo, CaSummary } from "../../../ts/src/cart.js";
 import { caBasketHtml, caKeepHtml, caPlanHtml, caYouHtml } from "../../../ts/src/cartview.js";
@@ -24,6 +30,8 @@ import { focusHeadHtml, payHtml } from "../../../ts/src/personframe.js";
 import type { PayStep } from "../../../ts/src/personscan.js";
 import { payMove } from "../../../ts/src/personscan.js";
 import { paymentOptions } from "../../../ts/src/payments.js";
+import { LiveRecovery, rcDay, rcMoveDay, rcParts } from "../../../ts/src/recoverylive.js";
+import { RECOVERY } from "../../../ts/src/recovery.generated.js";
 import { hintFor } from "../../../ts/src/hints.js";
 import { noticeHtml, wireNotices } from "../../../ts/src/errorbox.js";
 import { PageWait } from "../../../ts/src/placeholder.js";
@@ -31,7 +39,7 @@ import { watchNames } from "../../../ts/src/names.js";
 import { DeviceKeyboard } from "../../../ts/src/keyboard.js";
 
 declare const DATA: Build & { taxBp: Record<string, number> };
-const SAMPLES = ["pay_link", "part_paid", "basket", "basket_code", "basket_refused", "basket_cards", "basket_total_first", "basket_you", "plan", "plan_waiting", "plan_on", "plan_stopped", "collect", "donation", "digital", "paid", "ended", "stopped", "fix", "fix_no_retry", "fix_ended", "download", "download_used", "pay_review", "pay_waiting", "pay_done", "pay_failed"] as const;
+const SAMPLES = ["pay_link", "part_paid", "basket", "basket_code", "basket_refused", "basket_cards", "basket_total_first", "basket_you", "plan", "plan_waiting", "plan_on", "plan_stopped", "collect", "donation", "digital", "paid", "ended", "stopped", "fix", "fix_parts", "fix_day", "fix_pause", "fix_stop", "fix_chosen", "fix_no_retry", "fix_ended", "download", "download_used", "pay_review", "pay_waiting", "pay_done", "pay_failed", "paper_invoice", "paper_part", "paper_paid", "paper_receipt", "paper_voided", "paper_quote", "paper_standing", "paper_none", "paper_wait"] as const;
 type Sample = (typeof SAMPLES)[number];
 const S: PanelState & { sample: Sample; ticks: number } = { online: true, fail: false, type: "shop", tier: "free", country: "", realUser: false, practice: false, dark: false, lang: "en", sample: "pay_link", ticks: 0 };
 /** One sample link, as the cloud would hold it; the page only ever shows what open() gives (never who made it or who paid). */
@@ -55,7 +63,24 @@ const MEMBERS = ["a", "b", "c"];
 const what = (): string => t("pn_sample", { what: L.kind === "donation" ? t("pp_fund") : L.kind === "digital" ? t("pp_book") : L.kind === "collect" ? t("pp_gift") : L.kind === "basket" ? t("products") : t("p_chicken") });
 const ready = (): boolean => !S.realUser || (C.pack().ready["paylinks"]?.ok ?? false);
 const ways = () => paymentOptions(C.pack(), C.pack().sample).map((m) => ({ id: m.id, label: m.label, icon: m.icon }));
-const address = (): string => `pay.lynkomni.com${S.sample.startsWith("fix") ? CHECKOUT.fix.path : S.sample.startsWith("download") ? CHECKOUT.digital.download_path : CHECKOUT.link.path}`;
+const address = (): string => inPaper() ? (P.at ? `${SHORT_PAY.host}${P.at}` : SHORT_PAY.host) : `pay.lynkomni.com${S.sample.startsWith("fix") ? CHECKOUT.fix.path : S.sample.startsWith("download") ? CHECKOUT.digital.download_path : CHECKOUT.link.path}`;
+
+/** What the QR code of a printed paper opens: the sample papers this page knows, as the cloud would answer (services/short_pay.py). */
+const paperId = (code: string, n: string): string => format(code, n + luhnDigit(n));
+const PAPERS: Record<string, { id: string; kind: SpView["kind"]; st: string; paid: number }> = { paper_invoice: { id: paperId("INV", "20261226001"), kind: "i", st: "to_pay", paid: 0 }, paper_part: { id: paperId("INV", "20261226002"), kind: "i", st: "part_paid", paid: 45 }, paper_paid: { id: paperId("INV", "20261226003"), kind: "i", st: "paid", paid: 120 },
+  paper_receipt: { id: paperId("RCP", "20261226004"), kind: "r", st: "real", paid: 0 }, paper_voided: { id: paperId("RCP", "20261226005"), kind: "r", st: "voided", paid: 0 }, paper_quote: { id: paperId("QUO", "20261226006"), kind: "q", st: "open", paid: 0 }, paper_standing: { id: paperId("SUB", "20261226007"), kind: "s", st: "active", paid: 0 } };
+const P = { at: "", typed: "", wrong: 0, open: "" };
+const inPaper = (): boolean => S.sample.startsWith("paper_");
+function paperView(): SpView {
+  const p = PAPERS[P.open], base = { shop: t("sample_shop"), online: S.online, typed: P.typed, soonHtml: linkView().comingSoonHtml, payReady: ready(), amount: unit(120), kind: p?.kind ?? "i", st: p?.st ?? "" };
+  if (!p) return { ...base, state: P.wrong >= SHORT_PAY.wrong_tries ? "wait" : "not_found", wait: SHORT_PAY.wait_minutes };
+  const due = unit(120) - L.paid; return { ...base, state: "open", st: p.kind === "i" && due === 0 ? "paid" : p.st, day: C.date(p.kind === "i" ? Date.now() + 14 * CK_DAY * 1000 : Date.now()), ...(p.kind === "i" ? { number: "A-204", due } : {}), ...(p.kind === "s" ? { every: 30 } : {}) };
+}
+/** The number typed from the paper goes through the real reading rules; a wrong one, five times, waits. */
+function openPaper(): void {
+  const raw = P.typed.trim().toUpperCase(), got = readShort(raw.includes("/") ? raw : shortAddress(raw)), key = got ? Object.keys(PAPERS).find((k) => PAPERS[k]!.id === got.id) : undefined;
+  if (key) { load(key as Sample); return; } P.wrong += 1;
+}
 
 /** The basket as the cloud would hold it: what is in it, what the seller offers beside it, the code, the gift cards and the ways. */
 const SHOP_COLOUR = "#B45309", CARD = "7F3A-90C2-41DE", OFFERED = [{ ref: "bread", name: "p_bread", price: 2 }, { ref: "rice", name: "p_rice", price: 3 }];
@@ -103,9 +128,34 @@ function basketAct(v: string, x: string): void {
   if (["add", "drop", "code", "nocode", "card", "nocard", "tip", "notip"].includes(v)) { B.quote = null; B.ended = false; }
 }
 
+/** Fix my payment, the customer's own choices: the failed renewal is a real case in LynkRecover's rules, so what is refused there is refused here. */
+let R = new LiveRecovery(), RCASE = "";
+const F = { open: "" as CkChoices["open"], n: 2, gap: 14, day: 0, pause: 30, done: null as CkChoices["done"] };
+const rDate = (day: string): string => C.date(Date.parse(`${day}T12:00:00Z`));
+function fixDays(): { day: number; label: string }[] {   // the days the shop still waits for, each one day of the month
+  const now = Math.floor(Date.now() / 1000), c = R.cases.get(RCASE)!, n = Math.min(27, Math.floor((c.opened - now) / CK_DAY) + c.policy.window_days - 1), out: { day: number; label: string }[] = [];
+  for (let i = 1; i <= n; i++) { const d = rcDay(now + i * CK_DAY), m = Number(d.slice(8)); if (rcMoveDay(rcDay(now), m) === d) out.push({ day: m, label: rDate(d) }); } return out;
+}
+function choices(): CkChoices {
+  const c = R.cases.get(RCASE)!, q = RECOVERY.choices, days = fixDays(); if (!days.some((d) => d.day === F.day)) F.day = days[0]?.day ?? 0;
+  const plan = c.plan ?? rcParts(c.amount, F.n, rcDay(Math.floor(Date.now() / 1000)), F.gap) ?? [];
+  return { open: F.open, parts: q.parts, n: F.n, gaps: q.parts_gap_days, gap: F.gap, plan: plan.map((p) => ({ day: rDate(p.day), amount: p.amount })), days, day: F.day, pauses: q.pause_days, pause: F.pause, canPause: c.kind === "renewal" && !c.pause, done: F.done };
+}
+function choose(v: string, x: string): void {
+  if (!S.online) return; const now = Math.floor(Date.now() / 1000), c = R.cases.get(RCASE)!;
+  if (v === "open") F.open = F.open === x ? "" : x as CkChoices["open"]; if (v === "n") F.n = Number(x); if (v === "gap") F.gap = Number(x); if (v === "pause") F.pause = Number(x);
+  if (v === "again") { F.done = null; F.open = ""; c.plan = null; }
+  if (v === "choose" && F.open && R.choose(RCASE, c.customer, F.open, now, F.open === "parts" ? { n: F.n, gap: F.gap } : F.open === "day" ? { day: F.day } : F.open === "pause" ? { days: F.pause } : {}) === null) {
+    F.done = { what: F.open, day: F.open === "day" ? rDate(rcMoveDay(rcDay(now), F.day)!) : F.open === "pause" ? C.date(c.pausedUntil! * 1000) : "" }; LOG.emit("RecoveryMoved", { case_id: LINK, state: c.state }, "server");
+  }
+}
+
 function load(sample: Sample): void {
   S.sample = sample;
   Object.assign(L, { kind: "pay_link", total: unit(120), paid: 0, stopped: false, endsIn: 30, minePaid: false, membersPaid: 1, amount: null, typed: "", tried: false, receipt: false, view: "link", step: "review", way: "", payId: "", tries: 1, fixUsed: false, used: 0, delivered: false, at: 0 });
+  const now = Math.floor(Date.now() / 1000); R = new LiveRecovery(); R.agree("me", "card", "sandbox"); RCASE = R.failed("me", "renewal", unit(120), C.pack().currency, "insufficient_funds", now, { way: "card", provider: "sandbox" });
+  Object.assign(F, { open: sample === "fix_parts" ? "parts" : sample === "fix_day" ? "day" : sample === "fix_pause" ? "pause" : sample === "fix_stop" ? "stop" : "", n: 2, gap: 14, day: 0, pause: 30, done: null });
+  if (sample === "fix_chosen") { F.open = "parts"; choose("choose", ""); }
   if (sample === "part_paid") L.paid = unit(45);
 Object.assign(B, { added: [], code: "", typed: "", refused: "", tries: 0, cards: [], cardTyped: "", cardBad: false, own: false, quote: null, ended: false, proved: false, asked: false, keep: false, saved: { most_paid: 0, last_used: 0 }, used: [], agreed: false, tried: false, way: "delivery", layout: "a" as "a" | "b", tip: 0, tipTyped: "", tipBad: false, paid: false, plan: "offer" }); if (sample.startsWith("basket")) L.total = basketSum().total;
   if (sample.startsWith("basket")) L.kind = "basket";
@@ -118,6 +168,7 @@ Object.assign(B, { added: [], code: "", typed: "", refused: "", tries: 0, cards:
   if (sample === "collect") { L.kind = "collect"; L.total = unit(100); L.paid = ckEqualShares(unit(100), MEMBERS)!["b"]!; }
   if (sample === "donation") { L.kind = "donation"; L.total = null; L.paid = unit(1350); }
   if (sample === "digital" || sample.startsWith("download")) { L.kind = "digital"; L.total = unit(12); }
+  if (inPaper()) { const p = PAPERS[sample]; P.open = p ? sample : ""; P.at = p ? new URL(shortAddress(p.id)!).pathname : ""; P.wrong = sample === "paper_wait" ? SHORT_PAY.wrong_tries : 1; P.typed = p ? "" : format("INV", "202612260000"); L.paid = unit(p?.paid ?? 0); }
   if (sample === "paid") L.paid = L.total ?? 0;
   if (sample === "ended") L.endsIn = 0;
   if (sample === "stopped") L.stopped = true;
@@ -162,10 +213,11 @@ function body(): string {
   const o = look();
   if (S.sample.startsWith("fix") && L.view === "link") {
     const made = Date.now() / 1000 - (S.sample === "fix_ended" ? CHECKOUT.fix.hours * 3600 : 600);
-    return ckFixHtml({ state: L.fixUsed ? "used" : ckFixOpen(made, L.tries, "insufficient_funds", Date.now() / 1000), reason: "insufficient_funds", shop: t("sample_shop"), amount: L.total ?? 0, triesLeft: Math.max(0, CHECKOUT.fix.most_tries - L.tries), online: S.online }, o);
+    return ckFixHtml({ state: L.fixUsed ? "used" : ckFixOpen(made, L.tries, "insufficient_funds", Date.now() / 1000), reason: "insufficient_funds", shop: t("sample_shop"), amount: L.total ?? 0, triesLeft: Math.max(0, CHECKOUT.fix.most_tries - L.tries), online: S.online, choices: choices() }, o);
   }
   if (S.sample.startsWith("download") && L.view === "link")
     return ckDownloadHtml({ state: ckDownloadState(Date.now() / 1000 - 3600, L.used, Date.now() / 1000), shop: t("sample_shop"), files: 2, left: CHECKOUT.digital.most_downloads - L.used, online: S.online }, o);
+  if (L.view === "link" && inPaper()) return spPaperHtml(paperView(), o);
   if (L.view === "you") return caYouHtml(o);
   if (L.view === "link" && inBasket() && ready() && !B.paid) return basketBody();
   if (L.view === "link" && S.sample.startsWith("plan")) return planBody();
@@ -198,6 +250,11 @@ function act(a: string): void {
     if (v === "c") basketAct(x, a.split(":").slice(3).join(":"));
     if (v === "continue" && inBasket()) { L.way = ""; L.view = "pay"; L.step = "review"; if (!basketSplit().rest) { L.step = payMove("review", "waiting"); L.step = payMove("waiting", "done"); B.paid = true; L.at = Date.now(); LOG.emit("CartPaid", { link: LINK, total: basketSum().total, currency: C.pack().currency, by_cards: basketSum().total }, "server"); } }
     else if (v === "continue") { L.tried = true; if (ckProblem(linkView()) === null) { L.view = "pay"; L.step = "review"; } }
+    if (v === "ch") choose(x, a.split(":")[3] ?? "");
+    if (v === "paper" && S.online && P.wrong < SHORT_PAY.wrong_tries) openPaper();
+    if (v === "paypaper" && S.online) { L.view = "pay"; L.step = "review"; }
+    if (v === "other" && S.online) { L.view = "pay"; L.step = "review"; }
+    if (v === "part" && S.online) { L.amount = R.cases.get(RCASE)!.plan![0]!.amount; L.view = "pay"; L.step = "review"; }
     if (v === "retry" && S.online) { L.fixUsed = true; L.view = "pay"; L.step = "review"; send(); }
     if (v === "open" && S.online && L.used < CHECKOUT.digital.most_downloads) { L.used += 1; LOG.emit("DownloadOpened", { file: Number(x) + 1 }, "server"); }
     if (v === "files") { S.sample = "download"; L.view = "link"; L.used = 0; }
@@ -220,10 +277,11 @@ function main(): void {
   S.country = DATA.packOrder[0] ?? "";
   load("pay_link"); panel(); draw();
   document.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("[data-act]"); if (b && !b.hasAttribute("disabled") && b.tagName !== "INPUT") act(b.dataset["act"] ?? ""); });
-  $("#screen").addEventListener("change", (e) => { const el = e.target as HTMLInputElement; if (el.dataset["act"]?.startsWith("toggle:")) act(el.dataset["act"]); });
+  $("#screen").addEventListener("change", (e) => { const el = e.target as HTMLInputElement; if (el.dataset["in"] === "ck:day") { F.day = Number(el.value); return; } if (el.dataset["act"]?.startsWith("toggle:")) act(el.dataset["act"]); });
   $("#screen").addEventListener("input", (e) => {
     const el = e.target as HTMLInputElement;
     if (el.dataset["in"] === "ck:c:code") B.typed = el.value; if (el.dataset["in"] === "ck:c:card") B.cardTyped = el.value; if (el.dataset["in"] === "ck:c:tip") B.tipTyped = el.value;
+    if (el.dataset["in"] === "ck:paper") P.typed = el.value;
     if (el.dataset["in"] === "ck:amount") { L.typed = el.value; L.amount = el.value.trim() ? ckParseAmount(el.value, decimals()) ?? 0 : null; }   // typing never redraws: nothing typed is lost
   });
   $("#panel").addEventListener("change", (e) => { if (panelChange(e.target as HTMLSelectElement, S, DATA)) { panel(); load(S.sample); } draw(); fitToWidth($("#rig"), S.turn === "sideways" ? 800 : Number($("#rig").dataset["width"]) || 400); });

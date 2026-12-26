@@ -1,0 +1,1981 @@
+{
+ "now": 1800000000,
+ "looks": [
+  {
+   "name": "clean",
+   "vote": {
+    "choices": [
+     "Ama",
+     "Bola"
+    ],
+    "ballot": "choose",
+    "quorum_bp": 5000,
+    "majority": "simple",
+    "opens": 1801209600,
+    "closes": 1801382400,
+    "ways": [
+     "online_link",
+     "basic_phone_menu"
+    ],
+    "trustees": [
+     "Rita",
+     "Sam",
+     "Tom"
+    ],
+    "threshold": 2,
+    "maker": "Uma",
+    "giver": "Vic",
+    "tested": true
+   },
+   "roll": [
+    {
+     "ref": "M1",
+     "contact": "m1@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M2",
+     "contact": "m2@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M3",
+     "contact": "m3@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M4",
+     "contact": "m4@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M5",
+     "contact": "m5@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M6",
+     "contact": "m6@example.org",
+     "group": null,
+     "weight": 1
+    }
+   ],
+   "bylaws": {
+    "quorum_bp": 5000,
+    "majority": "simple",
+    "notice_days": 14
+   },
+   "plan": null,
+   "found": []
+  },
+  {
+   "name": "no by-laws",
+   "vote": {
+    "choices": [
+     "Ama",
+     "Bola"
+    ],
+    "ballot": "choose",
+    "quorum_bp": null,
+    "majority": "simple",
+    "opens": 1800000060,
+    "closes": 1801382400,
+    "ways": [
+     "online_link",
+     "basic_phone_menu"
+    ],
+    "trustees": [
+     "Rita",
+     "Sam",
+     "Tom"
+    ],
+    "threshold": 2,
+    "maker": "Uma",
+    "giver": "Vic",
+    "tested": true
+   },
+   "roll": [
+    {
+     "ref": "M1",
+     "contact": "m1@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M2",
+     "contact": "m2@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M3",
+     "contact": "m3@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M4",
+     "contact": "m4@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M5",
+     "contact": "m5@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M6",
+     "contact": "m6@example.org",
+     "group": null,
+     "weight": 1
+    }
+   ],
+   "bylaws": null,
+   "plan": null,
+   "found": []
+  },
+  {
+   "name": "choices",
+   "vote": {
+    "choices": [
+     "Ama",
+     " ama ",
+     ""
+    ],
+    "ballot": "choose",
+    "quorum_bp": 5000,
+    "majority": "simple",
+    "opens": 1801209600,
+    "closes": 1801382400,
+    "ways": [
+     "online_link",
+     "basic_phone_menu"
+    ],
+    "trustees": [
+     "Rita",
+     "Sam",
+     "Tom"
+    ],
+    "threshold": 2,
+    "maker": "Uma",
+    "giver": "Vic",
+    "tested": true
+   },
+   "roll": [
+    {
+     "ref": "M1",
+     "contact": "m1@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M2",
+     "contact": "m2@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M3",
+     "contact": "m3@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M4",
+     "contact": "m4@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M5",
+     "contact": "m5@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M6",
+     "contact": "m6@example.org",
+     "group": null,
+     "weight": 1
+    }
+   ],
+   "bylaws": {
+    "quorum_bp": 5000,
+    "majority": "simple",
+    "notice_days": 14
+   },
+   "plan": null,
+   "found": [
+    {
+     "what": "same_choice",
+     "n": 1
+    }
+   ]
+  },
+  {
+   "name": "one",
+   "vote": {
+    "choices": [
+     "Ama"
+    ],
+    "ballot": "choose",
+    "quorum_bp": 5000,
+    "majority": "simple",
+    "opens": 1801209600,
+    "closes": 1801382400,
+    "ways": [
+     "online_link",
+     "basic_phone_menu"
+    ],
+    "trustees": [
+     "Rita",
+     "Sam",
+     "Tom"
+    ],
+    "threshold": 2,
+    "maker": "Uma",
+    "giver": "Vic",
+    "tested": true
+   },
+   "roll": [
+    {
+     "ref": "M1",
+     "contact": "m1@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M2",
+     "contact": "m2@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M3",
+     "contact": "m3@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M4",
+     "contact": "m4@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M5",
+     "contact": "m5@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M6",
+     "contact": "m6@example.org",
+     "group": null,
+     "weight": 1
+    }
+   ],
+   "bylaws": {
+    "quorum_bp": 5000,
+    "majority": "simple",
+    "notice_days": 14
+   },
+   "plan": null,
+   "found": [
+    {
+     "what": "few_choices",
+     "n": 1
+    }
+   ]
+  },
+  {
+   "name": "times",
+   "vote": {
+    "choices": [
+     "Ama",
+     "Bola"
+    ],
+    "ballot": "choose",
+    "quorum_bp": 5000,
+    "majority": "simple",
+    "opens": 1801209600,
+    "closes": 1801209600,
+    "ways": [
+     "online_link",
+     "basic_phone_menu"
+    ],
+    "trustees": [
+     "Rita",
+     "Sam",
+     "Tom"
+    ],
+    "threshold": 2,
+    "maker": "Uma",
+    "giver": "Vic",
+    "tested": true
+   },
+   "roll": [
+    {
+     "ref": "M1",
+     "contact": "m1@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M2",
+     "contact": "m2@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M3",
+     "contact": "m3@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M4",
+     "contact": "m4@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M5",
+     "contact": "m5@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M6",
+     "contact": "m6@example.org",
+     "group": null,
+     "weight": 1
+    }
+   ],
+   "bylaws": {
+    "quorum_bp": 5000,
+    "majority": "simple",
+    "notice_days": 14
+   },
+   "plan": null,
+   "found": [
+    {
+     "what": "closes_first",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "name": "late",
+   "vote": {
+    "choices": [
+     "Ama",
+     "Bola"
+    ],
+    "ballot": "choose",
+    "quorum_bp": 5000,
+    "majority": "simple",
+    "opens": 1799999991,
+    "closes": 1799999999,
+    "ways": [
+     "online_link",
+     "basic_phone_menu"
+    ],
+    "trustees": [
+     "Rita",
+     "Sam",
+     "Tom"
+    ],
+    "threshold": 2,
+    "maker": "Uma",
+    "giver": "Vic",
+    "tested": true
+   },
+   "roll": [
+    {
+     "ref": "M1",
+     "contact": "m1@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M2",
+     "contact": "m2@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M3",
+     "contact": "m3@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M4",
+     "contact": "m4@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M5",
+     "contact": "m5@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M6",
+     "contact": "m6@example.org",
+     "group": null,
+     "weight": 1
+    }
+   ],
+   "bylaws": null,
+   "plan": null,
+   "found": [
+    {
+     "what": "opened_late",
+     "n": 0
+    },
+    {
+     "what": "short_window",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "name": "short",
+   "vote": {
+    "choices": [
+     "Ama",
+     "Bola"
+    ],
+    "ballot": "choose",
+    "quorum_bp": 5000,
+    "majority": "simple",
+    "opens": 1801209599,
+    "closes": 1801227600,
+    "ways": [
+     "online_link",
+     "basic_phone_menu"
+    ],
+    "trustees": [
+     "Rita",
+     "Sam",
+     "Tom"
+    ],
+    "threshold": 2,
+    "maker": "Uma",
+    "giver": "Vic",
+    "tested": true
+   },
+   "roll": [
+    {
+     "ref": "M1",
+     "contact": "m1@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M2",
+     "contact": "m2@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M3",
+     "contact": "m3@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M4",
+     "contact": "m4@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M5",
+     "contact": "m5@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M6",
+     "contact": "m6@example.org",
+     "group": null,
+     "weight": 1
+    }
+   ],
+   "bylaws": {
+    "quorum_bp": 5000,
+    "majority": "simple",
+    "notice_days": 14
+   },
+   "plan": null,
+   "found": [
+    {
+     "what": "short_notice",
+     "n": 14
+    },
+    {
+     "what": "short_window",
+     "n": 5
+    }
+   ]
+  },
+  {
+   "name": "no roll",
+   "vote": {
+    "choices": [
+     "Ama",
+     "Bola"
+    ],
+    "ballot": "choose",
+    "quorum_bp": 5000,
+    "majority": "simple",
+    "opens": 1801209600,
+    "closes": 1801382400,
+    "ways": [
+     "online_link",
+     "basic_phone_menu"
+    ],
+    "trustees": [
+     "Rita",
+     "Sam",
+     "Tom"
+    ],
+    "threshold": 2,
+    "maker": "Uma",
+    "giver": "Vic",
+    "tested": true
+   },
+   "roll": [],
+   "bylaws": {
+    "quorum_bp": 5000,
+    "majority": "simple",
+    "notice_days": 14
+   },
+   "plan": null,
+   "found": [
+    {
+     "what": "empty_roll",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "name": "doubles",
+   "vote": {
+    "choices": [
+     "Ama",
+     "Bola"
+    ],
+    "ballot": "choose",
+    "quorum_bp": 5000,
+    "majority": "simple",
+    "opens": 1801209600,
+    "closes": 1801382400,
+    "ways": [
+     "online_link",
+     "basic_phone_menu"
+    ],
+    "trustees": [
+     "Rita",
+     "Sam",
+     "Tom"
+    ],
+    "threshold": 2,
+    "maker": "Uma",
+    "giver": "Vic",
+    "tested": true
+   },
+   "roll": [
+    {
+     "ref": "M1",
+     "contact": "m1@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M2",
+     "contact": "m2@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M3",
+     "contact": "m3@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M4",
+     "contact": "m4@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M5",
+     "contact": "m5@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M6",
+     "contact": "m6@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "m1 ",
+     "contact": "m1@example.org",
+     "group": null,
+     "weight": 1
+    }
+   ],
+   "bylaws": {
+    "quorum_bp": 5000,
+    "majority": "simple",
+    "notice_days": 14
+   },
+   "plan": null,
+   "found": [
+    {
+     "what": "same_ref",
+     "n": 1
+    },
+    {
+     "what": "same_contact",
+     "n": 1
+    }
+   ]
+  },
+  {
+   "name": "trustees",
+   "vote": {
+    "choices": [
+     "Ama",
+     "Bola"
+    ],
+    "ballot": "choose",
+    "quorum_bp": 5000,
+    "majority": "simple",
+    "opens": 1801209600,
+    "closes": 1801382400,
+    "ways": [
+     "online_link",
+     "basic_phone_menu"
+    ],
+    "trustees": [
+     "Rita",
+     "rita"
+    ],
+    "threshold": 1,
+    "maker": "Uma",
+    "giver": "Vic",
+    "tested": true
+   },
+   "roll": [
+    {
+     "ref": "M1",
+     "contact": "m1@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M2",
+     "contact": "m2@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M3",
+     "contact": "m3@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M4",
+     "contact": "m4@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M5",
+     "contact": "m5@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M6",
+     "contact": "m6@example.org",
+     "group": null,
+     "weight": 1
+    }
+   ],
+   "bylaws": {
+    "quorum_bp": 5000,
+    "majority": "simple",
+    "notice_days": 14
+   },
+   "plan": null,
+   "found": [
+    {
+     "what": "few_trustees",
+     "n": 1
+    },
+    {
+     "what": "same_trustee",
+     "n": 1
+    },
+    {
+     "what": "threshold",
+     "n": 2
+    }
+   ]
+  },
+  {
+   "name": "conflict",
+   "vote": {
+    "choices": [
+     "Ama",
+     "Bola"
+    ],
+    "ballot": "choose",
+    "quorum_bp": 5000,
+    "majority": "simple",
+    "opens": 1801209600,
+    "closes": 1801382400,
+    "ways": [
+     "online_link",
+     "basic_phone_menu"
+    ],
+    "trustees": [
+     "Ama",
+     "Sam",
+     "Tom"
+    ],
+    "threshold": 2,
+    "maker": "Uma",
+    "giver": "uma ",
+    "tested": true
+   },
+   "roll": [
+    {
+     "ref": "M1",
+     "contact": "m1@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M2",
+     "contact": "m2@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M3",
+     "contact": "m3@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M4",
+     "contact": "m4@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M5",
+     "contact": "m5@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M6",
+     "contact": "m6@example.org",
+     "group": null,
+     "weight": 1
+    }
+   ],
+   "bylaws": {
+    "quorum_bp": 5000,
+    "majority": "simple",
+    "notice_days": 14
+   },
+   "plan": null,
+   "found": [
+    {
+     "what": "candidate_trustee",
+     "n": 1
+    },
+    {
+     "what": "same_giver",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "name": "phones",
+   "vote": {
+    "choices": [
+     "Ama",
+     "Bola"
+    ],
+    "ballot": "rank",
+    "quorum_bp": 5000,
+    "majority": "simple",
+    "opens": 1801209600,
+    "closes": 1801382400,
+    "ways": [
+     "online_link",
+     "basic_phone_menu"
+    ],
+    "trustees": [
+     "Rita",
+     "Sam",
+     "Tom"
+    ],
+    "threshold": 2,
+    "maker": "Uma",
+    "giver": "Vic",
+    "tested": true
+   },
+   "roll": [
+    {
+     "ref": "M1",
+     "contact": "m1@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M2",
+     "contact": "m2@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M3",
+     "contact": "m3@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M4",
+     "contact": "m4@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M5",
+     "contact": "m5@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M6",
+     "contact": "m6@example.org",
+     "group": null,
+     "weight": 1
+    }
+   ],
+   "bylaws": {
+    "quorum_bp": 5000,
+    "majority": "simple",
+    "notice_days": 14
+   },
+   "plan": null,
+   "found": [
+    {
+     "what": "phone_one_choice",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "name": "online only",
+   "vote": {
+    "choices": [
+     "Ama",
+     "Bola"
+    ],
+    "ballot": "rank",
+    "quorum_bp": 5000,
+    "majority": "simple",
+    "opens": 1801209600,
+    "closes": 1801382400,
+    "ways": [
+     "online_link"
+    ],
+    "trustees": [
+     "Rita",
+     "Sam",
+     "Tom"
+    ],
+    "threshold": 2,
+    "maker": "Uma",
+    "giver": "Uma",
+    "tested": true
+   },
+   "roll": [
+    {
+     "ref": "M1",
+     "contact": "m1@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M2",
+     "contact": "m2@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M3",
+     "contact": "m3@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M4",
+     "contact": "m4@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M5",
+     "contact": "m5@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M6",
+     "contact": "m6@example.org",
+     "group": null,
+     "weight": 1
+    }
+   ],
+   "bylaws": {
+    "quorum_bp": 5000,
+    "majority": "simple",
+    "notice_days": 14
+   },
+   "plan": null,
+   "found": []
+  },
+  {
+   "name": "plan",
+   "vote": {
+    "choices": [
+     "Ama",
+     "Bola"
+    ],
+    "ballot": "choose",
+    "quorum_bp": 5000,
+    "majority": "simple",
+    "opens": 1801209600,
+    "closes": 1801382400,
+    "ways": [
+     "online_link",
+     "basic_phone_menu"
+    ],
+    "trustees": [
+     "Rita",
+     "Sam",
+     "Tom"
+    ],
+    "threshold": 2,
+    "maker": "Uma",
+    "giver": "Vic",
+    "tested": true
+   },
+   "roll": [
+    {
+     "ref": "M1",
+     "contact": "m1@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M2",
+     "contact": "m2@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M3",
+     "contact": "m3@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M4",
+     "contact": "m4@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M5",
+     "contact": "m5@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M6",
+     "contact": "m6@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M7",
+     "contact": "m7@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M8",
+     "contact": "m8@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M9",
+     "contact": "m9@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M10",
+     "contact": "m10@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M11",
+     "contact": "m11@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M12",
+     "contact": "m12@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M13",
+     "contact": "m13@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M14",
+     "contact": "m14@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M15",
+     "contact": "m15@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M16",
+     "contact": "m16@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M17",
+     "contact": "m17@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M18",
+     "contact": "m18@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M19",
+     "contact": "m19@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M20",
+     "contact": "m20@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M21",
+     "contact": "m21@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M22",
+     "contact": "m22@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M23",
+     "contact": "m23@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M24",
+     "contact": "m24@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M25",
+     "contact": "m25@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M26",
+     "contact": "m26@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M27",
+     "contact": "m27@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M28",
+     "contact": "m28@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M29",
+     "contact": "m29@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M30",
+     "contact": "m30@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M31",
+     "contact": "m31@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M32",
+     "contact": "m32@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M33",
+     "contact": "m33@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M34",
+     "contact": "m34@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M35",
+     "contact": "m35@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M36",
+     "contact": "m36@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M37",
+     "contact": "m37@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M38",
+     "contact": "m38@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M39",
+     "contact": "m39@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M40",
+     "contact": "m40@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M41",
+     "contact": "m41@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M42",
+     "contact": "m42@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M43",
+     "contact": "m43@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M44",
+     "contact": "m44@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M45",
+     "contact": "m45@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M46",
+     "contact": "m46@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M47",
+     "contact": "m47@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M48",
+     "contact": "m48@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M49",
+     "contact": "m49@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M50",
+     "contact": "m50@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M51",
+     "contact": "m51@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M52",
+     "contact": "m52@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M53",
+     "contact": "m53@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M54",
+     "contact": "m54@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M55",
+     "contact": "m55@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M56",
+     "contact": "m56@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M57",
+     "contact": "m57@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M58",
+     "contact": "m58@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M59",
+     "contact": "m59@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M60",
+     "contact": "m60@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M61",
+     "contact": "m61@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M62",
+     "contact": "m62@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M63",
+     "contact": "m63@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M64",
+     "contact": "m64@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M65",
+     "contact": "m65@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M66",
+     "contact": "m66@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M67",
+     "contact": "m67@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M68",
+     "contact": "m68@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M69",
+     "contact": "m69@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M70",
+     "contact": "m70@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M71",
+     "contact": "m71@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M72",
+     "contact": "m72@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M73",
+     "contact": "m73@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M74",
+     "contact": "m74@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M75",
+     "contact": "m75@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M76",
+     "contact": "m76@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M77",
+     "contact": "m77@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M78",
+     "contact": "m78@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M79",
+     "contact": "m79@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M80",
+     "contact": "m80@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M81",
+     "contact": "m81@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M82",
+     "contact": "m82@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M83",
+     "contact": "m83@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M84",
+     "contact": "m84@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M85",
+     "contact": "m85@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M86",
+     "contact": "m86@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M87",
+     "contact": "m87@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M88",
+     "contact": "m88@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M89",
+     "contact": "m89@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M90",
+     "contact": "m90@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M91",
+     "contact": "m91@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M92",
+     "contact": "m92@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M93",
+     "contact": "m93@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M94",
+     "contact": "m94@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M95",
+     "contact": "m95@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M96",
+     "contact": "m96@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M97",
+     "contact": "m97@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M98",
+     "contact": "m98@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M99",
+     "contact": "m99@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M100",
+     "contact": "m100@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M101",
+     "contact": "m101@example.org",
+     "group": null,
+     "weight": 1
+    }
+   ],
+   "bylaws": {
+    "quorum_bp": 5000,
+    "majority": "simple",
+    "notice_days": 14
+   },
+   "plan": 100,
+   "found": [
+    {
+     "what": "over_plan",
+     "n": 1
+    }
+   ]
+  },
+  {
+   "name": "weaker",
+   "vote": {
+    "choices": [
+     "Ama",
+     "Bola"
+    ],
+    "ballot": "choose",
+    "quorum_bp": null,
+    "majority": "simple",
+    "opens": 1801209600,
+    "closes": 1801382400,
+    "ways": [
+     "online_link",
+     "basic_phone_menu"
+    ],
+    "trustees": [
+     "Rita",
+     "Sam",
+     "Tom"
+    ],
+    "threshold": 2,
+    "maker": "Uma",
+    "giver": "Vic",
+    "tested": true
+   },
+   "roll": [
+    {
+     "ref": "M1",
+     "contact": "m1@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M2",
+     "contact": "m2@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M3",
+     "contact": "m3@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M4",
+     "contact": "m4@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M5",
+     "contact": "m5@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M6",
+     "contact": "m6@example.org",
+     "group": null,
+     "weight": 1
+    }
+   ],
+   "bylaws": {
+    "quorum_bp": 6000,
+    "majority": "two_thirds",
+    "notice_days": 21
+   },
+   "plan": null,
+   "found": [
+    {
+     "what": "short_notice",
+     "n": 21
+    },
+    {
+     "what": "low_quorum",
+     "n": 6000
+    },
+    {
+     "what": "weak_majority",
+     "n": 2
+    }
+   ]
+  },
+  {
+   "name": "contacts",
+   "vote": {
+    "choices": [
+     "Ama",
+     "Bola"
+    ],
+    "ballot": "choose",
+    "quorum_bp": 5000,
+    "majority": "simple",
+    "opens": 1801209600,
+    "closes": 1801382400,
+    "ways": [
+     "online_link",
+     "basic_phone_menu"
+    ],
+    "trustees": [
+     "Rita",
+     "Sam",
+     "Tom"
+    ],
+    "threshold": 2,
+    "maker": "Uma",
+    "giver": "Vic",
+    "tested": true
+   },
+   "roll": [
+    {
+     "ref": "M1",
+     "contact": "m1@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M2",
+     "contact": "m2@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M3",
+     "contact": "m3@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M4",
+     "contact": "m4@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M5",
+     "contact": "m5@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M6",
+     "contact": "m6@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M7",
+     "contact": "",
+     "group": "North",
+     "weight": 3
+    },
+    {
+     "ref": "M8",
+     "contact": null,
+     "group": "North",
+     "weight": 3
+    }
+   ],
+   "bylaws": {
+    "quorum_bp": 5000,
+    "majority": "simple",
+    "notice_days": 14
+   },
+   "plan": null,
+   "found": [
+    {
+     "what": "no_contact",
+     "n": 2
+    },
+    {
+     "what": "small_group",
+     "n": 1
+    }
+   ]
+  },
+  {
+   "name": "shares",
+   "vote": {
+    "choices": [
+     "Ama",
+     "Bola"
+    ],
+    "ballot": "choose",
+    "quorum_bp": 5000,
+    "majority": "simple",
+    "opens": 1801209600,
+    "closes": 1801382400,
+    "ways": [
+     "online_link",
+     "basic_phone_menu"
+    ],
+    "trustees": [
+     "Rita",
+     "Sam",
+     "Tom"
+    ],
+    "threshold": 2,
+    "maker": "Uma",
+    "giver": "Vic",
+    "tested": false
+   },
+   "roll": [
+    {
+     "ref": "M1",
+     "contact": "m1@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M2",
+     "contact": "m2@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M3",
+     "contact": "m3@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M4",
+     "contact": "m4@example.org",
+     "group": null,
+     "weight": 1
+    },
+    {
+     "ref": "M5",
+     "contact": "m5@example.org",
+     "group": null,
+     "weight": 7
+    },
+    {
+     "ref": "M6",
+     "contact": "m6@example.org",
+     "group": null,
+     "weight": 12
+    }
+   ],
+   "bylaws": {
+    "quorum_bp": 5000,
+    "majority": "simple",
+    "notice_days": 14
+   },
+   "plan": null,
+   "found": [
+    {
+     "what": "share_shows",
+     "n": 2
+    },
+    {
+     "what": "not_tested",
+     "n": 0
+    }
+   ]
+  }
+ ],
+ "later": [
+  {
+   "a": [
+    100,
+    90,
+    "x y z",
+    "a",
+    "b"
+   ],
+   "why": "earlier"
+  },
+  {
+   "a": [
+    100,
+    100,
+    "storm",
+    "a",
+    "b"
+   ],
+   "why": "earlier"
+  },
+  {
+   "a": [
+    100,
+    200,
+    " ",
+    "a",
+    "b"
+   ],
+   "why": "reason"
+  },
+  {
+   "a": [
+    100,
+    200,
+    "storm",
+    "Ama",
+    "ama "
+   ],
+   "why": "two_people"
+  },
+  {
+   "a": [
+    100,
+    200,
+    "storm",
+    "Ama",
+    ""
+   ],
+   "why": "two_people"
+  },
+  {
+   "a": [
+    100,
+    200,
+    "storm",
+    "Ama",
+    "Bo"
+   ],
+   "why": null
+  }
+ ],
+ "tests": [
+  {
+   "totals": [
+    2,
+    1,
+    1
+   ],
+   "right": true
+  },
+  {
+   "totals": [
+    1,
+    1,
+    1
+   ],
+   "right": false
+  },
+  {
+   "totals": [
+    2,
+    1,
+    2
+   ],
+   "right": false
+  },
+  {
+   "totals": [
+    2
+   ],
+   "right": false
+  },
+  {
+   "totals": [
+    2,
+    1
+   ],
+   "right": true
+  }
+ ]
+}

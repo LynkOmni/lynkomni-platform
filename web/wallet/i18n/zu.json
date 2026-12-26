@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "a07bf8a3bb82232e144bad899c6519c74d7625dea02f4f8b31e1879d3fa9bab3",
+ "source_sha256": "2cacc215aa9249087f2b3329daad087a1893f827febed56005834b2b60048e79",
  "texts": {
   "wl_add": "Engeza",
   "wl_again": "Thenga futhi",
@@ -70,6 +70,7 @@
   "wl_s_milk": "Ubisi",
   "wl_s_words": "Jabulela ikhofi!",
   "wl_sample_gift": "Isampula yesipho",
+  "wl_say_from": "Yisho ukuthi kuvela kimi",
   "wl_scan": "Skena into",
   "wl_self": "Skena uzikhokhele",
   "wl_self_why": "Skena izinto ngenkathi uthenga, khokha ngefoni yakho weqe ikheshi.",

@@ -660,12 +660,14 @@
  "receipt_check": "https://pay.lynkomni.com/r/{LORCP}",
  "account_paths": [
   "/",
+  "/addresses",
   "/billing",
   "/businesses",
   "/buyers",
   "/invoices",
   "/memberships",
   "/notifications",
+  "/essential",
   "/orders",
   "/orders/{LOORD}",
   "/payments",
@@ -715,6 +717,9 @@
   "/cards",
   "/names",
   "/ideas",
+  "/expenses",
+  "/device",
+  "/keep",
   "/health/cover",
   "/school/cards",
   "/school/plan",
@@ -722,6 +727,7 @@
  ],
  "pay_paths": [
   "/r/{LORCP}",
+  "/i/{LOINV}",
   "/quotes/{LOQUO}",
   "/standing/{LOSUB}",
   "/listings/{LOLST}",
@@ -1289,5 +1295,64 @@
     "/.well-known/change-password": "https://account.lynkomni.com/security"
    }
   }
+ },
+ "short": {
+  "rule": "Short addresses for paper and QR codes on pay.lynkomni.com (blueprint 110.6 and 110.9). A printed QR code writes the whole address in capitals, which makes the code smaller and easier to scan; it is read in any case and its check digit catches a wrong number. The number never opens anything private: the page shows only the business, the amount, the state and the day, never who the customer is or what was bought. Wrong numbers slow the asker down and an unknown number gets the same answer as a private one. A pay link has no number of its own: /l opens the pay link page and its code stays after the #, as typed.",
+  "host": "pay.lynkomni.com",
+  "kinds": {
+   "r": {
+    "id": "LORCP",
+    "to": "/r/{LORCP}",
+    "opens": "open"
+   },
+   "i": {
+    "id": "LOINV",
+    "to": "/i/{LOINV}",
+    "opens": "pay"
+   },
+   "q": {
+    "id": "LOQUO",
+    "to": "/quotes/{LOQUO}",
+    "opens": "pay"
+   },
+   "s": {
+    "id": "LOSUB",
+    "to": "/standing/{LOSUB}",
+    "opens": "open"
+   },
+   "l": {
+    "to": "/link",
+    "code": true
+   }
+  },
+  "shows": {
+   "r": [
+    "shop",
+    "amount",
+    "day",
+    "state"
+   ],
+   "i": [
+    "shop",
+    "number",
+    "amount",
+    "due",
+    "due_on",
+    "state"
+   ],
+   "q": [
+    "shop",
+    "amount",
+    "state"
+   ],
+   "s": [
+    "shop",
+    "amount",
+    "every",
+    "state"
+   ]
+  },
+  "wrong_tries": 5,
+  "wait_minutes": 10
  }
 }

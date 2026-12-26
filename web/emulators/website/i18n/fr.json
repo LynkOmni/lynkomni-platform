@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "052480e3402141f2973edf2b4abfb448508d9b73879cf17c1653131edda7bae2",
+ "source_sha256": "dfcb3e5b70269764b5d8277758e482a313b75e2b9ea68dd1a0ffac425fddcdfc",
  "texts": {
   "seo_desc_www-about": "LynkOmni vous aide à gérer votre entreprise, votre argent et votre vie, depuis une seule application, en ligne ou hors ligne. Créé par CruxOmni Group.",
   "seo_desc_www-about-facts": "Chaque chiffre de cette page vient de nos propres registres. Vous pouvez citer cette page.",
@@ -316,6 +316,7 @@
   "ws_ck_clear": "Effacer mes réglages",
   "ws_ck_clear_keeps": "Votre connexion, la saisie non envoyée et les fiches en attente d'envoi restent.",
   "ws_ck_cleared": "Réglages effacés sur cet appareil : {n}.",
+  "ws_ck_data_meter": "Vos données mobiles de ce mois et votre limite",
   "ws_ck_device_only": "Seulement sur cet appareil",
   "ws_ck_draft": "Garde ce que vous avez tapé et pas encore envoyé",
   "ws_ck_easy_reading": "Si l'aide s'affiche une phrase à la fois",

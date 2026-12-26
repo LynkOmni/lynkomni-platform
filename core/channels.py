@@ -319,6 +319,255 @@ def map_step(state, text, ctx):
     return s, True
 
 
+# LynkCheck by basic phone (CHECK UPDATE, blueprint 117; build section 7): the person types the code printed on a paper, a ticket or a
+# product label and hears whether it is real. No account is needed, nobody's name is said and nothing is kept.
+CHECK_HOW = ("replaced", "cancelled", "expired", "not_real", "not_found", "used", "scanned_too_often", "recalled")
+
+
+def check_start():
+    return {"screen": "ask", "code": "", "number": "", "answer": None, "badge": None}
+
+
+def check_page(state, ctx):
+    """ctx: find(text) -> {"native", "name", "day"} of the code, or None when no such code exists; confirm(number, code) the answer of a
+    round that confirms everyone on a list (services/check_rounds.py by_phone); badge(number, proof or None) -> {"native", "business", "kind"}
+    of Is this agent real? (services/check_papers.py ask)."""
+    if state["screen"] == "ask": return [("kc_code", {}), ("kc_here", {"n": 1}), ("kg_menu", {"n": 2}), ("ch_end", {"n": 0})]
+    if state["screen"] == "badge": return [("kg_number", {}), ("ch_back", {"n": 0})]
+    if state["screen"] in ("proof", "agent"):
+        b = state["badge"]; n = b["native"]; who = {"name": b["business"]} if b["business"] else {}
+        return [(f"kg_n_{n}", who)] + ([(f"kg_k_{b['kind']}", {})] if b["kind"] else []) + ([("kg_proof", {})] if state["screen"] == "proof" else []) + [("ch_back", {"n": 0})]
+    if state["screen"] == "letter": return [("kc_letter", {}), ("ch_back", {"n": 0})]
+    if state["screen"] == "secret": return ([("kc_a_code", {})] if state["answer"] == "code" else []) + [("kc_secret", {}), ("ch_back", {"n": 0})]
+    if state["screen"] == "answer": return [(f"kc_a_{state['answer']}", {}), ("ch_back", {"n": 0})]
+    if state["screen"] == "said":
+        x = ctx["find"](state["code"]) or {"native": "not_found"}; n = x["native"]
+        return [(f"kc_r_{n}", {})] + ([(f"kc_h_{n}", {"name": x.get("name", "")})] if n in CHECK_HOW else []) + ([("kc_made", {"name": x["name"], "day": x["day"]})] if x.get("name") else []) + [("ch_back", {"n": 0})]
+    return [("ch_bye", {})]
+
+
+def check_step(state, text, ctx):
+    """One reply. Returns (new state, ends). 0 goes back, and ends the call on the first page."""
+    s, t = dict(state), (text or "").strip()
+    if s["screen"] == "ask":
+        if t == "0": s["screen"] = "bye"; return s, True
+        if t: s.update(screen="letter") if t == "1" else s.update(screen="badge") if t == "2" else s.update(screen="said", code=t)
+        return s, False
+    if s["screen"] in ("badge", "proof"):                                    # after a wrong try the person is asked for the numbers again: they change
+        n = "".join(t.split())
+        if n == "0": return ({**check_start(), "screen": "badge"} if s["screen"] == "proof" else check_start()), False
+        if n.isdigit():
+            if s["screen"] == "badge": s["number"] = n
+            b = ctx["badge"](s["number"], n if s["screen"] == "proof" else None); s.update(badge=b, screen="proof" if b["native"] in ("number_only", "wrong_proof") else "agent")
+        return s, False
+    if s["screen"] in ("letter", "secret"):
+        n = "".join(t.split())
+        if n == "0": return ({**check_start(), "screen": "letter"} if s["screen"] == "secret" else check_start()), False
+        if s["screen"] == "letter" and n.isdigit(): s.update(screen="secret", number=n, answer=None)
+        elif s["screen"] == "secret" and n.isdigit(): r = ctx["confirm"](s["number"], n); s.update(answer=r, screen="secret" if r == "code" else "answer")
+        return s, False
+    if s["screen"] in ("answer", "agent"): return (check_start() if t in ("0", MAIN_MENU) else s), False
+    if s["screen"] == "said":
+        if t in ("0", MAIN_MENU): return check_start(), False
+        return s, False
+    return s, True
+
+
+# Pay a provider by basic phone (blueprint 85; build section 9): a person buys airtime, a power token or pays a bill with number menus.
+# The cloud asks the provider and the payment partner (services/essential_phone.py); the partner's own request comes to the phone and is
+# answered there, so no PIN is ever typed here. The code is read again under My purchases, never sent by text message.
+PV_LATEST = 5                                         # how many past purchases one page lists
+
+
+def provider_start():
+    return {"screen": "home", "off": 0, "service": None, "provider": None, "offer": None, "amount": None, "detail": "", "sign": 0, "one": None}
+
+
+def _pv_list(items, off):
+    return items[off:off + PER_PAGE], off + PER_PAGE < len(items)
+
+
+def _pv_offers(s, ctx):
+    """The offers as names, and one more line for typing an amount where the service takes any amount."""
+    return [o[1] for o in ctx["offers"](s["service"], s["provider"])] + ([ctx["say"]("es_other_amount")] if ctx["kind"](s["service"]) == "open_or_offer" else [])
+
+
+def _pv_rows(s, ctx):
+    if s["screen"] == "service": return "es_first", [x[1] for x in ctx["services"]()]
+    if s["screen"] == "provider": return "es_provider", [x[1] for x in ctx["providers"](s["service"])]
+    return "es_choose", _pv_offers(s, ctx)
+
+
+def provider_page(s, ctx):
+    """ctx: say(word), services() and providers(service) and offers(service, provider) as (id, name) lists, kind(service) how its
+    amount is set, detail(service) which number it needs, own the phone's own number, limits, minor(text) a typed amount in whole
+    minor units or None, quote(state) the checked price, mine() the latest purchases."""
+    scr, end = s["screen"], [("ch_back", {"n": 0}), ("ch_main_menu", {"n": MAIN_MENU})]
+    line = lambda n, name: ("ch_s_choice", {"n": n, "name": name})
+    if scr == "home": return [line(1, ctx["say"]("es_first")), line(2, ctx["say"]("es_mine")), ("ch_end", {"n": 0})]
+    if scr in ("service", "provider", "offer"):
+        title, rows = _pv_rows(s, ctx)
+        if not rows: return [("coming_soon", {})] + end
+        shown, more = _pv_list(rows, s["off"])
+        return [(title, {})] + [line(i + 1, x) for i, x in enumerate(shown)] + ([("ch_more", {"n": MORE})] if more else []) + end
+    if scr == "amount": return [("es_amount", {}), ("es_limits", ctx["limits"](s["service"], s["provider"]))] + end[:1]
+    if scr == "detail":
+        d = ctx["detail"](s["service"])
+        return [(f"es_d_{d}", {})] + ([line(1, ctx["own"])] if d == "phone" else []) + end[:1]
+    if scr in ("sign", "check"):
+        q = ctx["quote"](s)
+        if "refused" in q: return [(q["refused"], {})] + end
+        if scr == "sign" and s["sign"] < len(q["signs"]): return [("es_look_again", {}), (f"es_c_{q['signs'][s['sign']]}", {}), ("ch_s_yes", {"n": 1})] + end[:1]
+        val = lambda w, x: ("ch_stock_line", {"name": ctx["say"](w), "level": x})
+        return [val("es_provider", q["provider"])] + ([val("es_holder", q["holder"])] if q.get("holder") else []) + [val("es_fee", q["fee"]), val("es_total", q["total"]), ("ch_s_yes", {"n": 1})] + end[:1]
+    if scr == "asked": return [(f"es_t_{ctx['asked'](s)}", {})]
+    if scr == "mine":
+        rows = ctx["mine"]()[:PV_LATEST]
+        return ([("es_mine", {})] + [line(i + 1, x["name"]) for i, x in enumerate(rows)] if rows else [("es_mine_none", {})]) + end[:1]
+    if scr == "one":
+        x = ctx["mine"]()[s["one"]]
+        return [(f"es_t_{x['says']}", {})] + ([("ch_stock_line", {"name": ctx["say"]("es_code"), "level": x["code"]})] if x.get("code") else []) + end
+    return [("ch_bye", {})]
+
+
+def _pv_after_amount(s, ctx):
+    s["screen"] = "sign" if ctx["detail"](s["service"]) == "none" else "detail"
+    s["sign"] = 0
+    return s
+
+
+def _pv_after_provider(s, ctx):
+    k = ctx["kind"](s["service"]); s["off"] = 0
+    if k in ("due", "due_or_open"): return _pv_after_amount(s, ctx)
+    s["screen"] = "offer" if k in ("offer", "open_or_offer") else "amount"
+    return s
+
+
+def _pv_back(s, ctx):
+    """One step back; what was chosen before stays chosen."""
+    scr = s["screen"]
+    if scr in ("service", "provider", "offer") and s["off"] > 0: s["off"] = max(0, s["off"] - PER_PAGE); return s
+    k = ctx["kind"](s["service"]) if s["service"] else ""
+    before = "amount" if s["offer"] is None and k in ("open", "open_or_offer") else "provider" if k in ("due", "due_or_open") else "offer"
+    s["screen"] = {"service": "home", "mine": "home", "one": "mine", "provider": "service", "offer": "provider", "amount": "offer" if k == "open_or_offer" else "provider",
+                   "detail": before}.get(scr) or (before if ctx["detail"](s["service"]) == "none" else "detail")
+    s["off"] = 0
+    return s
+
+
+def provider_step(state, text, ctx):
+    """One reply. Returns (new state, ends, action or None); {"pay": True} is given only after Yes on the page with the full total,
+    once every line to look at twice was answered Yes."""
+    s, t = dict(state), (text or "").strip(); scr = s["screen"]
+    if scr in ("asked", "bye"): return s, True, None
+    if scr == "home":
+        if t == "0": s["screen"] = "bye"; return s, True, None
+        if t in ("1", "2"): s.update(screen="service" if t == "1" else "mine", off=0)
+        return s, False, None
+    if t == MAIN_MENU and scr not in ("amount", "detail"): return provider_start(), False, None
+    if t == "0": return _pv_back(s, ctx), False, None
+    n = int(t) if t.isascii() and t.isdigit() and len(t) < 4 else 0
+    if scr in ("service", "provider", "offer"):
+        rows = _pv_rows(s, ctx)[1]; shown, more = _pv_list(rows, s["off"])
+        if t == MORE and more: s["off"] += PER_PAGE; return s, False, None
+        if not 1 <= n <= len(shown): return s, False, None
+        i = s["off"] + n - 1; s["off"] = 0
+        if scr == "service":
+            s.update(service=ctx["services"]()[i][0], offer=None, amount=None, detail="", screen="provider")
+            return s, False, None
+        if scr == "provider": s.update(provider=ctx["providers"](s["service"])[i][0], offer=None, amount=None); return _pv_after_provider(s, ctx), False, None
+        offers = ctx["offers"](s["service"], s["provider"])
+        if i >= len(offers): s.update(offer=None, screen="amount"); return s, False, None
+        s.update(offer=offers[i][0], amount=None); return _pv_after_amount(s, ctx), False, None
+    if scr == "amount":
+        a = ctx["minor"](t)
+        if a: s["amount"] = a; _pv_after_amount(s, ctx)
+        return s, False, None
+    if scr == "detail":
+        if t: s.update(detail=ctx["own"] if t == "1" and ctx["detail"](s["service"]) == "phone" else t, screen="sign", sign=0)
+        if t and not ctx["quote"](s).get("signs"): s["screen"] = "check"
+        return s, False, None
+    if scr in ("sign", "check"):
+        q = ctx["quote"](s)
+        if "refused" in q or t != "1": return s, False, None
+        if scr == "sign" and s["sign"] < len(q["signs"]):
+            s["sign"] += 1
+            if s["sign"] >= len(q["signs"]): s["screen"] = "check"
+            return s, False, None
+        s["screen"] = "asked"
+        return s, True, {"pay": True}
+    if scr == "mine" and 1 <= n <= len(ctx["mine"]()[:PV_LATEST]): s.update(screen="one", one=n - 1)
+    return s, False, None
+
+
+# Vote by basic phone (LynkVote, VOTE UPDATE 68.14; build section 9): the voter has a voting sheet with a number, a PIN and a code for each
+# choice (catalog/vote.v1.json voter.phone). The menu reads the choices aloud and takes the code; it never learns which choice a code is.
+# The page after the code shows the check number, which must be the one printed beside the choice.
+VB_OPEN = ("number", "pin", "code")                   # pages where the voter types; 0 alone is Back, 00 is only a menu key elsewhere
+
+
+def vote_start():
+    return {"screen": "home", "off": 0, "want": "vote", "number": "", "pin": "", "look": None, "check": None, "why": None}
+
+
+def _vb_choices(s, ctx):
+    return list(s["look"]["choices"]) + ([ctx["say"]("vb_blank")] if s["look"]["blank"] else [])
+
+
+def vote_page(s, ctx):
+    """ctx: say(word), look(number, pin) what the sheet may show and vote(number, pin, code) its answer (services/vote_voter.py)."""
+    scr, back, end = s["screen"], [("ch_back", {"n": 0})], [("ch_back", {"n": 0}), ("ch_main_menu", {"n": MAIN_MENU})]
+    line = lambda n, w: ("ch_s_choice", {"n": n, "name": ctx["say"](w)})
+    if scr == "home": return [line(1, "vb_vote"), line(2, "vb_arrived_ask"), ("ch_end", {"n": 0})]
+    if scr in ("number", "pin"): return [(f"vb_{scr}", {})] + back
+    if scr == "choices":
+        shown, more = _window(s, _vb_choices(s, ctx))
+        return ([("vb_again", {})] if s["look"]["voted"] else []) + [("vb_on_ballot", {})] + [("vb_line", {"name": x}) for x in shown] + ([("ch_more", {"n": MORE})] if more else []) + [line(1, "vb_type_code")] + end
+    if scr == "code": return ([("vb_no_code", {})] if s["why"] == "code" else []) + [("vb_code", {})] + back
+    if scr == "done": return [("vb_done", {}), ("vb_compare", {"check": s["check"]})]
+    if scr == "arrived": return [("vb_in" if s["look"]["voted"] else "vb_not_in", {})] + end
+    if scr == "no": return [(f"vb_no_{s['why']}", {})] + end
+    return [("ch_bye", {})]
+
+
+def vote_step(state, text, ctx):
+    """One reply. Returns (new state, ends, action or None); {"voted": True} is given once, when the cloud took the ballot."""
+    s, t = dict(state), "".join((text or "").split()); scr = s["screen"]
+    if scr in ("done", "bye"): return s, True, None
+    if scr == "home":
+        if t == "0": s["screen"] = "bye"; return s, True, None
+        if t in ("1", "2"): s.update(screen="number", want="vote" if t == "1" else "check")
+        return s, False, None
+    if t == MAIN_MENU and scr not in VB_OPEN: return vote_start(), False, None
+    if t == "0":
+        if scr == "choices" and s["off"] > 0: s["off"] = max(0, s["off"] - PER_PAGE); return s, False, None
+        if scr in ("number", "arrived", "no"): return vote_start(), False, None
+        s.update({"pin": {"screen": "number"}, "choices": {"screen": "number", "pin": "", "look": None}, "code": {"screen": "choices", "off": 0, "why": None}}[scr])
+        return s, False, None
+    if scr == "number":
+        if t: s.update(number=t, screen="pin")
+        return s, False, None
+    if scr == "pin":
+        if not t: return s, False, None
+        r = ctx["look"](s["number"], t)
+        if "refused" in r: s.update(screen="no", why=r["refused"], pin=""); return s, False, None
+        if s["want"] == "vote" and r["voted"] and not r["again"]: s.update(screen="no", why="voted", pin=""); return s, False, None
+        s.update(pin=t if s["want"] == "vote" else "", look=r, off=0, screen="choices" if s["want"] == "vote" else "arrived")
+        return s, False, None
+    if scr == "choices":
+        if t == MORE and _window(s, _vb_choices(s, ctx))[1]: s["off"] += PER_PAGE
+        elif t == "1": s.update(screen="code", why=None)
+        return s, False, None
+    if scr == "code":
+        if not t: return s, False, None
+        r = ctx["vote"](s["number"], s["pin"], t)
+        if r.get("refused") == "code": s["why"] = "code"; return s, False, None
+        if "refused" in r: s.update(screen="no", why=r["refused"], pin=""); return s, False, None
+        s.update(screen="done", check=r["check"], pin="", why=None)
+        return s, True, {"voted": True}
+    return s, False, None
+
+
 # ---- LynkGate for a person with a basic phone (GATE UPDATE, blueprint 90): open my gate, my balance, a code for a visitor, pay by plate.
 # Opening and making a code need the person's PIN every time (a duress PIN looks the same and the action carries duress); a charge is
 # paid only when the mobile money provider says so, so the menu only asks the person to approve it on this phone.

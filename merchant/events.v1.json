@@ -1358,6 +1358,107 @@
     "by_automation"
    ],
    "note": "LynkSchool: a guardian the school and a court allow was told that a learner was marked absent, or that the mark was put right. Never a name, a contact, a reason or that a limit exists."
+  },
+  "MarketFoodWaiting": {
+   "written_by": "cloud",
+   "payload": [
+    "order_id",
+    "minutes"
+   ],
+   "note": "Hot food has waited nearly as long as it may since it was ready; told once each time it was made."
+  },
+  "PreOrderMoved": {
+   "written_by": "cloud",
+   "payload": [
+    "state",
+    "pre_order"
+   ],
+   "note": "An order waiting for goods took a step: waiting, arrived, collected or cancelled. Never who waits."
+  },
+  "ProviderPurchaseMoved": {
+   "written_by": "cloud",
+   "payload": [
+    "state",
+    "purchase_id",
+    "service"
+   ],
+   "note": "Pay a provider: a purchase took a step. Never the number, meter or account, the provider's answer or an amount."
+  },
+  "MoneyStepMoved": {
+   "written_by": "cloud",
+   "payload": [
+    "state",
+    "what",
+    "step_id"
+   ],
+   "note": "LynkMPay: a payment, refund, dispute or list of people to pay took a step. Never the customer, the way to pay, a reason or an amount."
+  },
+  "RecoveryMoved": {
+   "written_by": "cloud",
+   "payload": [
+    "state",
+    "case_id"
+   ],
+   "note": "LynkRecover: a payment that did not go through took a step. Never the customer, the way to pay, the reason or an amount."
+  },
+  "ConfirmRoundOpened": {
+   "written_by": "cloud",
+   "payload": [
+    "round",
+    "people",
+    "closes_day",
+    "kept"
+   ],
+   "note": "A round to confirm everyone on a list opened. No name is ever in it, only how many."
+  },
+  "ConfirmRoundCounted": {
+   "written_by": "cloud",
+   "payload": [
+    "round",
+    "day",
+    "phone",
+    "agent",
+    "home",
+    "vouched",
+    "please_check",
+    "waiting"
+   ],
+   "note": "A day's totals of a round."
+  },
+  "BadgeMaybeCopied": {
+   "written_by": "cloud",
+   "payload": [
+    "kind",
+    "day"
+   ],
+   "note": "Several people were shown wrong changing numbers for one badge on one day: someone may be using a copy of it. Never whose badge or who asked."
+  },
+  "ConfirmHeld": {
+   "written_by": "cloud",
+   "payload": [
+    "round",
+    "why",
+    "count"
+   ],
+   "note": "People of a round need a look by a person; nothing was stopped."
+  },
+  "ConfirmRoundClosed": {
+   "written_by": "cloud",
+   "payload": [
+    "round",
+    "confirmed",
+    "please_check",
+    "waiting"
+   ],
+   "note": "A round closed. Whoever did not answer is listed for a person."
+  },
+  "ConfirmInspectorGiven": {
+   "written_by": "cloud",
+   "payload": [
+    "round",
+    "until_day"
+   ],
+   "note": "An inspector got a view that only reads and ends by itself."
   }
  }
 }

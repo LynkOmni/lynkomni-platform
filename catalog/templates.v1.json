@@ -493,6 +493,15 @@
   "own_apps": {
    "template": "list"
   },
+  "buy_many": {
+   "template": "list"
+  },
+  "betting": {
+   "template": "list"
+  },
+  "votes": {
+   "template": "list"
+  },
   "work_apps": {
    "template": "settings"
   },
@@ -553,6 +562,7 @@
   "pay-page": "page",
   "support-page": "page",
   "safety-page": "page",
+  "check-phone": "device",
   "guard-patrol-phone": "device",
   "shop-page": "page",
   "health-clinic": "device",

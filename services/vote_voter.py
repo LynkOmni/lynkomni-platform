@@ -8,11 +8,13 @@ import hashlib, secrets, time
 
 import providers
 from core import chat, vote_voter as R
+from core.secrethash import code_hash, code_matches
 from services.billing import vote_contest_share_cents
 from services.improvements import Table
 from services.vote import REG, _fp
 
 RULES, DAY = R.RULES, 86400
+DUMMY = code_hash(secrets.token_hex(8))
 
 
 def _d(*xs): return hashlib.sha256("|".join(str(x) for x in xs).encode()).hexdigest()
@@ -35,6 +37,7 @@ class VoterSide:
         s.directory, s.outbox = directory or SandboxVoterDirectory(), []                                      # outbox: what the message engine sends, by vault reference
         s.tests, s.sheets, s.asked, s.passed = Table(db, "vv_tests"), Table(db, "vv_sheets"), Table(db, "vv_asked"), Table(db, "vv_passed")
         s.mine_, s.petitions, s.signs, s.args = Table(db, "vv_mine"), Table(db, "vv_petitions"), Table(db, "vv_signs"), Table(db, "vv_args")
+        s.phone = Table(db, "vv_phone"); s.v.at_close.append(s._forget)
         s.reports, s.buys, s.free = Table(db, "vv_reports"), Table(db, "vv_buys"), Table(db, "vv_free")
 
     def _now(s, now): return s.v.now() if now is None else now
@@ -121,7 +124,7 @@ class VoterSide:
         for k, y in s.v.voters.items():
             if k.startswith(vid + "|") and y["ref"] == x["ref"] and y.get("pressure"): s.v.voters.pop(k)
         key = f"{vid}|{_fp(new)}"; s.v.voters.put(key, {"ref": x["ref"], "used": False, "pressure": True}); sh = s.sheets.get(f"{vid}|{_fp(code)}")
-        if sh: s.sheets.put(key, dict(sh))                                                                   # the same page, sheet and all
+        if sh: s.sheets.put(key, {**dict(sh), "rows": sh["spare"]})                                                                   # the same page, sheet and all
         return new
 
     # ---- code sheets -----------------------------------------------------------------------------------------------------------------
@@ -131,10 +134,11 @@ class VoterSide:
         if v["rules"]["assurance"] not in RULES["sheet"]["assurance"] or REG["methods"][v["rules"]["method"]]["ballot"] not in RULES["sheet"]["methods"]: raise PermissionError("code sheets are for high-assurance votes with one choice")
         keys = {x["ref"]: k for k, x in s.v.voters.items() if k.startswith(vid + "|") and not x.get("pressure")}
         for ref, made in rows_by_ref.items():
-            if ref not in keys or not all(s.v_check(v, ref, r["ballot"]) for r in made["rows"]): raise ValueError("a sheet that does not check")
-        both = lambda ref: [k for k, x in s.v.voters.items() if k.startswith(vid + "|") and x["ref"] == ref]
+            if ref not in keys or not all(s.v_check(v, ref, r["ballot"]) for r in made["rows"] + made["spare"]) or [r["print"] for r in made["rows"]] != [r["print"] for r in made["spare"]]: raise ValueError("a sheet that does not check")
+        kept = lambda rows: {r["print"]: {"ballot": r["ballot"], "sealed": r["sealed"]} for r in rows}
         for ref, made in rows_by_ref.items():
-            for k in both(ref): s.sheets.put(k, {"sheet": made["sheet"], "rows": {r["print"]: {"ballot": r["ballot"], "sealed": r["sealed"]} for r in made["rows"]}})
+            for k in [k for k, x in s.v.voters.items() if k.startswith(vid + "|") and x["ref"] == ref]:
+                s.sheets.put(k, {"sheet": made["sheet"], "rows": kept(made["spare" if s.v.voters[k].get("pressure") else "rows"]), "spare": kept(made["spare"])})
         return len(rows_by_ref)
     def cast_by_sheet(s, m, vid, code, choice_code):
         """The voter types the code of their choice; the check number that comes back must be the one printed beside it."""
@@ -143,6 +147,87 @@ class VoterSide:
         row = sh["rows"].get(R.sheet_print(vid, sh["sheet"], choice_code))
         if not row: raise ValueError("no such code on the sheet")
         receipt = s.v.cast_as(m, vid, key, row["ballot"], "online_link" if "online_link" in v["rules"]["ways"] else v["rules"]["ways"][0], sheet=True); return {"receipt": receipt, "check": R.open_number(vid, sh["sheet"], choice_code, row["sealed"])}
+
+    def _forget(s, vid):
+        """The vote closed: every sheet goes, because it could tie a voter to a ballot. A voting sheet's number answers only that it closed."""
+        for k, _ in s.sheets.items():
+            if k.startswith(vid + "|"): s.sheets.pop(k)
+        for k, x in s.phone.items():
+            if x["vote"] == vid: s.phone.put(k, {"m": x["m"], "vote": vid, "over": True})
+
+    # ---- voting by basic phone: number menu, text message, call ----------------------------------------------------------------------
+    def load_phone_sheets(s, m, vid, sheets, by):
+        """What the maker's own device sends: each sheet's number, its PINs under a slow hash and locked ballots under fingerprints. No
+        voter, no code and no choice. Every ballot is checked before any sheet is kept."""
+        v = s.v._vote(m, vid); s.v._need(v, "roll_ready", "open"); P, con = RULES["phone"], v["rules"]["contests"]
+        if not set(P["ways"]) & set(v["rules"]["ways"]) or REG["methods"][v["rules"]["method"]]["ballot"] not in P["methods"]: raise PermissionError("voting sheets are for votes with one choice that are open to phones")
+        many, second, seen = con[0]["options"] + (0 in con[0]["totals"]), 2 if v["rules"].get("pressure") else 1, set()
+        for x in sheets:
+            if len(x["number"]) != P["number_digits"] or not (x["number"].isascii() and x["number"].isdigit()) or x["number"] in s.phone or x["number"] in seen: raise ValueError("a sheet number is taken or not whole")
+            seen.add(x["number"])
+            if len(x["pins"]) != second or len(x["rows"]) != second or any(len({r["print"] for r in rows}) != many or not all(R.V.check_ballot(s.v.key(v), vid, con, r["ballot"]) for r in rows) for rows in x["rows"]): raise ValueError("a sheet that does not check")
+        for x in sheets:
+            s.phone.put(x["number"], {"m": m, "vote": vid, "maker": by, "ref": None, "pins": list(x["pins"]), "rows": [{r["print"]: {"ballot": r["ballot"], "sealed": r["sealed"]} for r in rows} for rows in x["rows"]], "bad": 0, "until": 0, "over": False})
+        return len(sheets)
+    def give_phone_sheet(s, m, vid, number, ref, by):
+        """Someone other than the maker hands over a closed sheet and records its number. A second sheet for the same voter stops the first."""
+        v = s.v._vote(m, vid); s.v._need(v, "roll_ready", "open"); x = s.phone.get(str(number))
+        if not x or x["vote"] != vid or x["over"]: raise ValueError("no such sheet")
+        if x["maker"] == by: raise PermissionError("two_people")
+        if x["ref"] is not None: raise ValueError("this sheet was already given")
+        if not any(y["ref"] == ref for y in v["roll"]): raise ValueError("not on the roll")
+        for k, y in s.phone.items():
+            if y["vote"] == vid and y.get("ref") == ref: s._stop(k)
+        x["ref"] = ref
+        if len(x["pins"]) > 1: s.v.voters.put(f"{vid}|phone:{number}", {"ref": ref, "used": False, "pressure": True})
+    def _stop(s, number):
+        x = s.phone.get(number); s.v.voters.pop(f"{x['vote']}|phone:{number}"); s.phone.put(number, {**dict(x), "ref": None, "maker": None, "pins": [], "rows": []})
+    def stop_phone_sheet(s, m, vid, number):
+        """A lost or opened sheet. A ballot already cast with it stays."""
+        x = s.phone.get(str(number))
+        if not x or x["m"] != m or x["vote"] != vid or x["over"]: raise ValueError("no such sheet")
+        s._stop(str(number))
+    def _sheet(s, number, pin, line, now):
+        """The sheet, which of its PINs was typed, and why not. A number nobody was given answers exactly like a wrong PIN."""
+        P, x = RULES["phone"], s.phone.get(str(number)); k = _d("phone_line", line, int(now // DAY)); wrong = (s.asked.get(k) or {"n": 0})["n"]
+        if wrong >= P["wrong_for_one_line_a_day"]: return None, 0, "too_many"
+        if x and x["over"]: return None, 0, "closed"
+        if x and x["until"] > now: return None, 0, "wait"
+        at = next((i for i, h in enumerate(x["pins"]) if code_matches(str(pin), h)), None) if x and x["ref"] is not None else None
+        if at is not None:
+            x["bad"] = 0; return x, at, None
+        s.asked.put(k, {"n": wrong + 1})
+        if x and x["ref"] is not None:
+            x["bad"] += 1
+            if x["bad"] % P["tries"] == 0: x["until"] = now + P["waits_s"][min(x["bad"] // P["tries"], len(P["waits_s"])) - 1]
+        elif not x: code_matches(str(pin), DUMMY)                                                                # takes as long as a real one
+        return None, 0, "wrong"
+    def _phone_place(s, x, number, at):
+        vid = x["vote"]
+        if at: return f"{vid}|phone:{number}"
+        return next(k for k, y in s.v.voters.items() if k.startswith(vid + "|") and y["ref"] == x["ref"] and not y.get("pressure"))
+    def phone_look(s, number, pin, line, now=None):
+        """What a call or a menu may read out once the sheet and its PIN fit: the choices in this sheet's own order, and whether a vote came."""
+        now = s._now(now); x, at, why = s._sheet(number, pin, line, now)
+        if why: return {"refused": why}
+        v = s.v.votes.get(x["vote"]); r, y = v["rules"], s.v.voters.get(s._phone_place(x, str(number), at))
+        when = R.window(r.get("opens_at"), r.get("closes_at"), now, r.get("early_from"), r.get("early_groups") or (), s.v._place(v, x["ref"])["group"]) if v["state"] == "open" else "soon"
+        if when in ("soon", "closed"): return {"refused": when}
+        return {"choices": [r["candidates"][i] for i in R.order(r["candidates"], str(number))], "blank": 0 in r["contests"][0]["totals"], "voted": y["used"] is True, "again": bool(r["vote_again"])}
+    def phone_vote(s, number, pin, code, way, line, now=None):
+        """The voter typed the code of their choice. The check number that comes back must be the one printed beside it."""
+        now = s._now(now); x, at, why = s._sheet(number, pin, line, now)
+        if why: return {"refused": why}
+        v = s.v.votes.get(x["vote"])
+        if v["state"] != "open": return {"refused": "soon"}
+        if way not in RULES["phone"]["ways"] or way not in v["rules"]["ways"]: return {"refused": "way"}
+        who = R.phone_who(number, pin); row = x["rows"][at].get(R.sheet_print(x["vote"], who, code))
+        if not row: return {"refused": "code"}
+        look = s.phone_look(number, pin, line, now)
+        if "refused" in look: return look
+        try: s.v.cast_as(x["m"], x["vote"], s._phone_place(x, str(number), at), row["ballot"], way, sheet=True)
+        except PermissionError: return {"refused": "voted"}
+        return {"check": R.open_number(x["vote"], who, code, row["sealed"])}
 
     # ---- passing a vote on -----------------------------------------------------------------------------------------------------------
     def pass_to(s, m, vid, code, to_ref):

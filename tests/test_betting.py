@@ -92,5 +92,32 @@ class Rules(unittest.TestCase):
         self.assertEqual(e["checks"]["offline"], "partner_parts_online_only")
 
 
+
+class TheCustomersScreens(unittest.TestCase):
+    def setUp(self):
+        import uuid
+        from services.betting_partners import SandboxBettingOperator
+        from services.platform import Platform
+        os.environ["LYNK_MODE"] = "sandbox"; self.addCleanup(lambda: os.environ.pop("LYNK_MODE", None))
+        self.p = Platform(); self.k = self.p.betting; self.k.ready = lambda c: c == "RW"; self.m = str(uuid.uuid4()); self.oid = str(uuid.uuid4()); self.t0 = 1_800_000_000
+        self.p.business.create(self.m, "Contoso Betting", "shop", "XX", "USD", now=self.t0); self.p.billing.set_plan(self.m, "lynkbet", "max")
+        self.k.add_operator(self.oid, "Sample Operator", "LIC-SAMPLE-1", SandboxBettingOperator(), ("RW",), {"min_stake": 100, "max_stake": 1000}); self.k.open_shop(self.m, "RW")
+
+    def test_a_kiosk_opens_only_after_staff_checked_the_age(self):
+        a, b = self.k.kiosk_ask(self.m, self.t0), self.k.kiosk_ask(self.m, self.t0); self.assertNotEqual(a, b); self.assertFalse(self.k.kiosk_is_open(self.m, a, self.t0))
+        with self.assertRaises(PermissionError): self.k.kiosk_open(self.m, a, "x", "customer", self.t0)
+        self.assertEqual(self.k.kiosk_open(self.m, a, "ann", "cashier", self.t0 + 60), self.t0 + 60 + 1800)
+        self.assertTrue(self.k.kiosk_is_open(self.m, a, self.t0 + 1859)); self.assertFalse(self.k.kiosk_is_open(self.m, a, self.t0 + 1860)); self.assertFalse(self.k.kiosk_is_open(self.m, b, self.t0 + 60))
+        with self.assertRaises(ValueError): self.k.kiosk_open(self.m, b, "ann", "cashier", self.t0 + 600)       # the number ended after ten minutes
+
+    def test_the_public_page_shows_operators_and_never_odds(self):
+        self.assertIsNone(self.k.shop_page(self.m)); self.k.shop_status(self.m, self.oid, "approved", 1000, self.t0)
+        self.assertEqual(self.k.shop_page(self.m), {"operators": [{"name": "Sample Operator", "licence": "LIC-SAMPLE-1"}]}); self.k.ready = lambda c: False; self.assertIsNone(self.k.shop_page(self.m))
+
+    def test_a_network_moves_its_shops_in(self):
+        r = self.p.move_in.apply(self.m, "betting_shops", ["ref", "name", "country", "owner_amount"], [["N1", "North", "rw", "500.00"], ["S1", "South", "rw", ""]], "u1")
+        self.assertEqual(r["applied"], 2); self.assertEqual([(x["ref"], x["country"], x["owner_amount"]) for x in self.k.moved_in(self.m)], [("N1", "RW", 50_000), ("S1", "RW", None)])
+
+
 if __name__ == "__main__":
     unittest.main()

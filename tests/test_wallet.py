@@ -36,7 +36,7 @@ class Wallet(unittest.TestCase):
         with self.assertRaises(PermissionError): self.w.give_card(self.m, c, T0)
         self.spend(c, 1200); self.assertEqual(self.w.mine("ann", T0)["cards"][0]["held"], 3800)   # 5000 - 1200
         gift = self.w.send("ann", self.m, c, "Happy birthday", T0)
-        self.assertEqual(self.w.look(gift, T0), {"business": self.m, "held": 3800, "words": "Happy birthday"})                # never who sent it
+        self.assertEqual(self.w.look(gift, T0), {"business": self.m, "held": 3800, "words": "Happy birthday"})                # never who sent it, unless they say so
         with self.assertRaises(PermissionError): self.w.show("ann", self.m, c, T0)
         with self.assertRaises(PermissionError): self.w.take("ann", gift, T0)
         self.w.take("ben", gift, T0); self.assertEqual((self.w.mine("ann", T0)["cards"], len(self.w.mine("ben", T0)["cards"])), ([], 1))

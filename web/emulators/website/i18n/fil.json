@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "052480e3402141f2973edf2b4abfb448508d9b73879cf17c1653131edda7bae2",
+ "source_sha256": "dfcb3e5b70269764b5d8277758e482a313b75e2b9ea68dd1a0ffac425fddcdfc",
  "texts": {
   "seo_desc_www-about": "Tinutulungan ka ng LynkOmni na patakbuhin ang iyong negosyo, pera at buhay, lahat sa iisang app, online man o offline. Gawa ng CruxOmni Group.",
   "seo_desc_www-about-facts": "Galing sa sarili naming mga tala ang bawat bilang sa pahinang ito. Maaari mong sipiin ang pahinang ito.",
@@ -316,6 +316,7 @@
   "ws_ck_clear": "Burahin ang aking mga setting",
   "ws_ck_clear_keeps": "Mananatili ang pag-sign in mo, ang tinype na hindi naipadala at ang mga record na naghihintay maipadala.",
   "ws_ck_cleared": "Mga setting na nabura sa device na ito: {n}.",
+  "ws_ck_data_meter": "Ang mobile data mo ngayong buwan at ang limitasyon mo",
   "ws_ck_device_only": "Sa device na ito lang",
   "ws_ck_draft": "Itinatago ang tinype mo na hindi pa naipapadala",
   "ws_ck_easy_reading": "Kung isang pangungusap sa bawat pagkakataon ang ipinapakita ng tulong",

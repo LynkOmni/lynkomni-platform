@@ -4,8 +4,12 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "179dce659afa94c830a64d5faa580f37276aab4a52c951d0a1bdbbfb581944f0",
+ "source_sha256": "f7f86e4863fdc6d73eda4288ba99e99b1b307eea45e837077a778622e9e0e947",
  "texts": {
+  "cdh_assist": "Kumusta. Tinutulungan ko ang kahera sa tanong mo.",
+  "cdh_chat": "Chat ng tulong para sa customer",
+  "cdh_person": "Kumusta, tinitingnan ko na ang order mo. Sandali lang po.",
+  "cdh_team": "Mga bayad",
   "ppl_after_payment": "Rating pagkatapos magbayad",
   "ppl_off": "Naka-off",
   "ppl_on": "Naka-on",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "052480e3402141f2973edf2b4abfb448508d9b73879cf17c1653131edda7bae2",
+ "source_sha256": "dfcb3e5b70269764b5d8277758e482a313b75e2b9ea68dd1a0ffac425fddcdfc",
  "texts": {
   "seo_desc_www-about": "LynkOmni membantu Anda mengelola bisnis, uang, dan hidup Anda dari satu aplikasi, daring maupun luring. Dibuat oleh CruxOmni Group.",
   "seo_desc_www-about-facts": "Setiap angka di halaman ini berasal dari catatan kami sendiri. Anda boleh mengutip halaman ini.",
@@ -316,6 +316,7 @@
   "ws_ck_clear": "Hapus pengaturan saya",
   "ws_ck_clear_keeps": "Status masuk, ketikan yang belum dikirim, dan catatan yang menunggu dikirim tetap ada.",
   "ws_ck_cleared": "Pengaturan dihapus di perangkat ini: {n}.",
+  "ws_ck_data_meter": "Data seluler Anda bulan ini dan batas Anda",
   "ws_ck_device_only": "Hanya di perangkat ini",
   "ws_ck_draft": "Menyimpan ketikan yang belum dikirim",
   "ws_ck_easy_reading": "Apakah bantuan ditampilkan satu kalimat setiap kali",

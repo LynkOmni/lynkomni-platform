@@ -8,18 +8,26 @@ import { secondCurrency, fxEstimate } from "../../../ts/src/business.js";
 import { Country, EventLog, Words, applyRoot, esc, fitRig, newId, panelChange, panelHtml, reducedMotion, stateButtons } from "../../../ts/src/emulator.js";
 import { turnDevice } from "../../../ts/src/turn.js";
 import type { Build, PanelState } from "../../../ts/src/emulator.js";
-import { brandMark } from "../../../ts/src/brand.js";
+import { brandMark, markFor } from "../../../ts/src/brand.js";
+import { setBrandPlaceholders } from "../../../ts/src/avatar.js";
+import { dlHead, dressDevice } from "../../../ts/src/devicelook.js";
 import { DeviceMode, wireDevice } from "../../../ts/src/devicemode.js";
 import { DEVICES } from "../../../ts/src/interfaces.generated.js";
 import { AfterPay, afterPaymentRating } from "../../../ts/src/afterpay.js";
 import { EmKit, kitFor, wireKit } from "../../../ts/src/emkit.js";
 import { EMULATOR_REGISTER } from "../../../ts/src/emulators.generated.js";
+import { CHAT } from "../../../ts/src/chat.generated.js";
+import type { ChatMsg, ThreadView } from "../../../ts/src/chatview.js";
+import { chatToEnd, setChatPictures } from "../../../ts/src/chatview.js";
+import { chatMirrorHtml } from "../../../ts/src/chatmirror.js";
 import { watchNames } from "../../../ts/src/names.js";
 
 declare const DATA: Build & { fx: Record<string, number>; fxDecimals: Record<string, number> };
 const TIERS = ["free", "plus", "pro", "max"] as const;
+type Help = "" | "assistant" | "finding" | "person" | "passed" | "left";
+const HELPS: readonly Help[] = ["", "assistant", "finding", "person", "passed", "left"];
 type Step = "welcome" | "basket" | "pay" | "thanks";
-const S: PanelState & { step: Step; payState: UserState; ticks: number; rated: number | null } = { online: true, fail: false, type: "shop", tier: "free", country: "", realUser: false, practice: false, dark: false, lang: "en", step: "welcome", payState: "sent", ticks: 0, rated: null };
+const S: PanelState & { step: Step; payState: UserState; ticks: number; rated: number | null; help: Help } = { online: true, fail: false, type: "shop", tier: "free", country: "", realUser: false, practice: false, dark: false, lang: "en", step: "welcome", payState: "sent", ticks: 0, rated: null, help: "" };
 const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
 const C = new Country(DATA, () => S.country, () => S.lang);
 const $ = <T extends HTMLElement>(sel: string): T => document.querySelector(sel) as T;
@@ -35,10 +43,25 @@ const cart = new Cart();
 const PH = new AfterPay((type, payload, origin) => { LOG.emit(type, payload, origin); });
 const tt = (k: string, v?: Record<string, string | number>): string => t(k, v ?? {});
 
+/** When the cashier opens a help chat for this customer, their screen shows who is helping (CHAT IDENTITY 119): the picture, the lines and the
+ *  newest answer, never what was typed, and never during a payment. The sample conversation is played from the buttons beside it. */
+/** The business's own look on this device (106.9): a sample shop's name and colour, switched on from the panel. */
+setBrandPlaceholders({ person: "", business: markFor(DATA.brand.places, "placeholder-picture", false).svg, cover: "", edit: "" });
+let OWN = false;
+const own = (): { name: string; colour: string } | null => (OWN ? { name: t("sample_shop"), colour: "#15803D" } : null);
+setChatPictures(DATA.brand.identity);
+function helpHtml(): string {
+  const n = HELPS.indexOf(S.help), at = Date.now(), msg = (m: Partial<ChatMsg> & Pick<ChatMsg, "id" | "author" | "text">): ChatMsg => ({ out: false, at, state: "accepted", ...m });
+  const msgs = [msg({ id: "a", author: "assistant", text: t("cdh_assist") }), ...(n >= 3 ? [msg({ id: "j", author: "system", text: "", line: { kind: "joined", values: { name: "Ama" } } }), msg({ id: "h", author: "support", text: t("cdh_person"), from: { name: "Ama" } })] : []),
+    ...(n >= 4 ? [msg({ id: "p", author: "system", text: "", line: { kind: "passed", values: { from: "Ama", to: "Daniel", team: t("cdh_team") } } })] : []), ...(n === 5 ? [msg({ id: "l", author: "system", text: "", line: { kind: "left", values: { name: "Daniel" } } })] : [])];
+  const who: NonNullable<ThreadView["identity"]> = n === 1 || n === 5 ? { who: "assistant" } : !S.online ? { who: "support", state: "offline" } : n === 2 ? { who: "support", state: "looking" } : { who: "support", state: "online", name: n === 4 ? "Daniel" : "Ama" };
+  return chatMirrorHtml(CHAT, { t: (k, v) => t(k, v ?? {}), icon: (id) => icon(id), chip: (s) => chip(s as UserState), clock: (ms) => new Intl.DateTimeFormat(`${W.htmlLang()}-${C.pack().code}`, { timeZone: C.pack().tz, hour: "2-digit", minute: "2-digit" }).format(ms), reducedMotion: reducedMotion() }, who, msgs);
+}
 function display(): string {
+  if (S.help && S.step !== "pay") return helpHtml();
   const cur = C.pack().currency, total = cart.total();
   const pb = S.tier === "free" && S.step !== "pay" ? `<small class="pb">${esc(t("powered_by"))} LynkOmni</small>` : "";
-  if (S.step === "welcome") return `<div class="cwel" data-wait-area data-shape="text">${brandMark(DATA.brand.places, "customer-welcome", S.dark, "cmark")}<h2>${esc(t("welcome"))}</h2><p>${esc(t("sample_shop"))}</p>${pb}</div>`;
+  if (S.step === "welcome") return `<div class="cwel" data-wait-area data-shape="text">${dlHead("customer_display", "welcome", own()) || brandMark(DATA.brand.places, "customer-welcome", S.dark, "cmark")}<h2>${esc(t("welcome"))}</h2>${OWN ? "" : `<p>${esc(t("sample_shop"))}</p>`}${pb}</div>`;
   if (S.step === "thanks") return `<div class="cwel" data-wait-area data-shape="text"><span class="bigcheck">${icon("ui-check")}</span><h2>${esc(t("thank_you_visit"))}</h2><p>${esc(C.money(total))}</p>${afterPaymentRating(PH, DM.touch(), S.rated, tt, (id) => icon(id))}${pb}</div>`;
   const second = total ? secondCurrency(total, cur, cur === "USD" ? "EUR" : "USD", fxEstimate(DATA.fx, DATA.fxDecimals)) : null;
   return `<div class="cbas"><ul>${cart.lines().map((l) => `<li><span>${esc(t(l.product.name))}</span><span>${qtyText(l.qtyMilli)} × ${esc(C.money(l.product.price))}</span><strong>${esc(C.money(l.product.price * l.qtyMilli / 1000))}</strong></li>`).join("")}</ul>
@@ -48,6 +71,7 @@ function display(): string {
 function till(): string {
   return `<h3>${esc(t("customer_display"))}</h3><div class="tbtns">${products.map((p) => `<button data-act="add:${p.id}">+ ${esc(t(p.name))}</button>`).join("")}</div>
     <div class="tbtns"><button data-act="pay" ${cart.lines().length ? "" : "disabled"}>${esc(t("charge"))}</button><button data-act="clear">${esc(t("new_sale"))}</button></div>
+    <div class="tbtns"><button data-act="help" aria-pressed="${S.help !== ""}">${esc(t("cdh_chat"))}</button></div>
     <div class="tbtns"><button data-act="afterpay" aria-pressed="${PH.afterPayment}">${esc(t("ppl_after_payment"))}: ${esc(t(PH.afterPayment ? "ppl_on" : "ppl_off"))}</button></div>`;
 }
 /** Touch or display only (DEVICE 48.17.14): the customer display shows the same screens either way; without touch nothing on it
@@ -61,33 +85,35 @@ const KW = wireKit(KIT, { t, icon: (id) => icon(id), online: () => S.online, red
 let REFIT: (() => void) | undefined;
 /** Turning (owner, 2026-11-26): Upright or Sideways from the panel; the body takes its turned shape and the screen its layout. */
 const turnNow = (): void => turnDevice(DEVICES, { rig: $("#rig"), body: document.querySelector(".cdbody"), screens: [$("#screen")], turn: S.turn, width: 760, sidewaysWidth: 760, shape: { width: 800, height: 480, device: "customer-display" } }, REFIT);
-function draw(): void { drawScreen(); turnNow(); KW.after($("#screen")); }
+function draw(): void { drawScreen(); turnNow(); KW.after($("#screen")); chatToEnd($("#screen")); }
 function drawScreen(): void {
-  const el = $("#screen"); DEV.draw(el); el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); applyRoot(el, W); el.innerHTML = display();
+  const el = $("#screen"); DEV.draw(el); el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); applyRoot(el, W); el.innerHTML = display(); dressDevice(el, "customer_display", S.help ? "" : S.step, own(), S.dark ? "dark" : "light");
   const tl = $("#till"); applyRoot(tl, W); tl.innerHTML = till();
 }
 function act(a: string): void {
   const [k = "", v = ""] = a.split(":");
   if (k === "add") { const p = products.find((x) => x.id === v); if (p) { cart.add(p); S.step = "basket"; } }
   if (k === "pay" && cart.lines().length) {
+    S.help = "";                                                          // the help chat never stands beside a payment
     S.step = "pay"; S.payState = S.online ? "sent" : "queued"; LOG.emit("PaymentRecorded", { payment_id: newId(), method: "other", amount: cart.total(), status: "pending_confirmation", currency: C.pack().currency });
     window.setTimeout(() => { if (!S.online) return; S.payState = S.fail ? "failed" : "confirmed"; LOG.emit("PaymentStatusChanged", { to_status: S.fail ? "failed" : "confirmed", source: "provider_callback" }, "server"); if (!S.fail) window.setTimeout(() => { S.step = "thanks"; draw(); }, 900); draw(); }, reducedMotion() ? 300 : 1800);
   }
-  if (k === "clear") { cart.clear(); S.step = "welcome"; S.rated = null; }
+  if (k === "clear") { cart.clear(); S.step = "welcome"; S.rated = null; S.help = ""; }
+  if (k === "help") S.help = HELPS[(HELPS.indexOf(S.help) + 1) % HELPS.length] ?? "";
   if (k === "ppl" && a.startsWith("ppl:rate:") && S.step === "thanks" && S.rated === null) { const n = Number(a.slice(9)); if (PH.rate(n, "pos", S.lang)) S.rated = n; }
   if (k === "afterpay") PH.afterPayment = !PH.afterPayment;
   draw();
 }
 function panel(): void {
-  $("#panel").innerHTML = panelHtml(["online", "fail", "plan", "country", "dark", "lang", "turn"], S, W, C, { tiers: TIERS }) + DEV.control();
+  $("#panel").innerHTML = panelHtml(["online", "fail", "plan", "country", "dark", "lang", "turn"], S, W, C, { tiers: TIERS }) + `<div class="ctl-extra"><label><input type="checkbox" data-kctl="own" ${OWN ? "checked" : ""}> <span>${esc(t("bd_title"))}</span></label></div>` + DEV.control();
   $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
-  stateButtons($("#stateButtons"), ["welcome", "basket", "pay", "thanks"], (k) => { if (!cart.lines().length && products[0] && products[1]) { cart.add(products[0]); cart.add(products[1], 2000); } S.step = k as Step; S.payState = "sent"; draw(); });
+  stateButtons($("#stateButtons"), ["welcome", "basket", "pay", "thanks", "own-look", "own-basket", "help-assistant", "help-finding", "help-person", "help-passed", "help-left"], (k) => { S.help = k.startsWith("help-") ? k.slice(5) as Help : ""; if (S.help) { S.step = "welcome"; draw(); return; } if (!cart.lines().length && products[0] && products[1]) { cart.add(products[0]); cart.add(products[1], 2000); } OWN = k.startsWith("own-"); S.step = k === "own-look" ? "welcome" : k === "own-basket" ? "basket" : k as Step; S.payState = "sent"; draw(); });
 }
 function main(): void {
   S.country = DATA.packOrder[0] ?? "";
   panel(); draw();
   document.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("[data-act]"); if (b && !b.hasAttribute("disabled")) act(b.dataset["act"] ?? ""); });
-  $("#panel").addEventListener("change", (e) => { if (DEV.change(e.target as HTMLElement)) return; if (panelChange(e.target as HTMLSelectElement, S, DATA, { tiers: TIERS })) panel(); draw(); });
+  $("#panel").addEventListener("change", (e) => { if (DEV.change(e.target as HTMLElement)) return; if ((e.target as HTMLInputElement).dataset["kctl"] === "own") { OWN = (e.target as HTMLInputElement).checked; draw(); return; } if (panelChange(e.target as HTMLSelectElement, S, DATA, { tiers: TIERS })) panel(); draw(); });
   window.setInterval(() => { S.ticks += 1; LOG.tick(S.online, false, S.ticks, () => undefined); }, 400);
   REFIT = fitRig($("#rig"), 760); turnNow();
 }

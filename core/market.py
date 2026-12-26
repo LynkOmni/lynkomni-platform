@@ -29,14 +29,14 @@ def whole(n):
 
 # ---- categories ----------------------------------------------------------------------------------------------------------------
 def open_categories(group=None):
-    """The categories a shop may list in now, in the register's order; one with its own legal rules stays closed until they are built."""
-    return [c for c, r in MARKET["categories"].items() if not r.get("opens_in") and group in (None, r["group"])]
+    """The categories a shop may list in now, in the register's order; one with its own rules (core/market_rules.py) is shown only from a shop that may sell it."""
+    return [c for c, r in MARKET["categories"].items() if group in (None, r["group"])]
 
 
 def ways_of(listing):
     """How this item can be received: what the seller offers, never more than its category's kind allows."""
     c = MARKET["categories"].get(listing["category"])
-    if not c or c.get("opens_in"):
+    if not c or c.get("rules") and not listing.get("open"):        # alcohol and pharmacy items: only while the law and the licence stand
         return []
     allowed = MARKET["kinds"][c["kind"]]
     return [w for w in allowed if w in (listing.get("ways") or allowed)]
@@ -336,7 +336,7 @@ def return_rule_ok(rule):
 
 def may_return(rule, category, received_at, now):
     """None when this item can go back now, otherwise why not: no_returns, not_this_kind or too_late. The rule is the one on the day it was bought."""
-    if MARKET["categories"][category]["kind"] not in RETURNS["kinds"]: return "not_this_kind"
+    if MARKET["categories"][category]["kind"] not in RETURNS["kinds"] or MARKET["categories"][category].get("rules") == "pharmacy": return "not_this_kind"
     if not return_rule_ok(rule): return "no_returns"
     return "too_late" if now >= received_at + rule["days"] * DAY else None
 
@@ -373,7 +373,7 @@ def regular_price(price, off_bps):
 
 def may_repeat(listings):
     """Only things that are used up or worn out repeat; a service, a file or a ticket is ordered again by hand."""
-    return bool(listings) and all(MARKET["categories"][x["category"]]["kind"] in REGULAR["kinds"] for x in listings)
+    return bool(listings) and all(MARKET["categories"][x["category"]]["kind"] in REGULAR["kinds"] and not MARKET["categories"][x["category"]].get("rules") for x in listings)
 
 
 def regular_most(total, pct):

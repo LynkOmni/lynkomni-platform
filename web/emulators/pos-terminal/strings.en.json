@@ -102,5 +102,22 @@
  "pos_why_invalid_amount": "This amount can't be used: it must be a whole amount above zero.",
  "pos_why_empty_cart": "The basket is empty, so there is nothing to pay for yet.",
  "pos_why_bad_receipt_number": "The receipt number is not in the expected form.",
- "pos_why_not_enough_cash": "Not enough cash yet."
+ "pos_why_not_enough_cash": "Not enough cash yet.",
+ "nh_title": "Change a customer's name",
+ "nh_code": "Code",
+ "nh_code_how": "The customer finds this code on their own phone.",
+ "nh_bad_code": "This code does not work. Ask the customer for a new one.",
+ "nh_wait": "Too many wrong codes. Wait {n} minutes.",
+ "nh_which": "Which name changes?",
+ "nh_k_legal": "Legal name",
+ "nh_k_shown": "Display name",
+ "nh_new": "New name, as on the ID",
+ "nh_name_hint": "Amina Uwase",
+ "nh_bad_name": "This name cannot be used. Look at the ID again.",
+ "nh_ask": "Ask the customer",
+ "nh_asked": "The customer now reads the name on their phone and says yes with their PIN.",
+ "nh_done": "The new name is shown to others now.",
+ "nh_sent": "The name is sent for the ID check. The customer gets a message when it is changed.",
+ "nh_refused": "The customer said no. Nothing was changed.",
+ "nh_over": "The time is over. Ask the customer for a new code."
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "a07bf8a3bb82232e144bad899c6519c74d7625dea02f4f8b31e1879d3fa9bab3",
+ "source_sha256": "2cacc215aa9249087f2b3329daad087a1893f827febed56005834b2b60048e79",
  "texts": {
   "wl_add": "添加",
   "wl_again": "再次购物",
@@ -70,6 +70,7 @@
   "wl_s_milk": "牛奶",
   "wl_s_words": "请享用一杯咖啡！",
   "wl_sample_gift": "示例礼物",
+  "wl_say_from": "注明是我送的",
   "wl_scan": "扫描商品",
   "wl_self": "自助扫描付款",
   "wl_self_why": "边购物边扫描商品，用手机付款，无需经过收银台。",

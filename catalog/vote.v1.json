@@ -411,7 +411,29 @@
    "methods": [
     "choose"
    ],
-   "rule": "A code sheet is made and printed away from the internet by the organiser and reaches the voter by another route. Each choice has its own code and its own check number. The voter types only the code, so the device never learns the choice, and the check number that comes back shows the right one arrived. The cloud holds locked ballots under fingerprints and cannot tell which choice a code stands for."
+   "rule": "A code sheet is made and printed away from the internet by the organiser and reaches the voter by another route. Each choice has its own code and its own check number. The voter types only the code, so the device never learns the choice, and the check number that comes back shows the right one arrived. The cloud holds locked ballots under fingerprints and cannot tell which choice a code stands for. Every sheet carries a spare set of locked ballots under the same codes, used only by a pressure code, so no ballot ever stands twice on the public list; a voter who goes back to an earlier code gets the earlier receipt back and that ballot counts again. The sheets are deleted when the vote closes."
+  },
+  "phone": {
+   "ways": [
+    "basic_phone_menu",
+    "phone_call"
+   ],
+   "methods": [
+    "choose"
+   ],
+   "number_digits": 10,
+   "pin_digits": 6,
+   "code_alphabet": "23456789",
+   "code_length": 8,
+   "tries": 5,
+   "waits_s": [
+    900,
+    3600,
+    86400
+   ],
+   "wrong_for_one_line_a_day": 20,
+   "text_word": "VOTE",
+   "rule": "Voting by number menu, text message and phone call uses a voting sheet, because a basic phone cannot lock a ballot and LynkOmni must never learn a choice. The sheets are made away from the internet with no voter named on them: a sheet number, a PIN, and for each choice a code and a check number. Someone other than the maker gives each voter a closed sheet and records only its number, so neither of them can tell who voted what. The voter types the sheet number, the PIN and the code of their choice; the check number that comes back must be the one printed beside it. A call reads the choices aloud and takes the code only by the keys, never spoken. Codes use the digits 2 to 9, so a code is never taken for a menu key. After 5 wrong tries the sheet waits; it is never wiped. One phone may serve many voters. A second PIN, where the vote allows it, works the same and its ballot is set aside. The cloud keeps a PIN only as a slow hash, and deletes every sheet when the vote closes. The same words can be printed in braille or large type, or read into a recording, on the maker's own device."
   },
   "pressure": {
    "rule": "Where the rules allow, a voter can make a second code that looks and works the same but whose ballot is set aside. Nothing on any screen, list, message or event tells them apart. Only one number is published after closing: how many ballots were replaced or set aside, together."
@@ -495,5 +517,18 @@
    "ContestVotesPaid",
    "PollingProblemReported"
   ]
+ },
+ "desk": {
+  "agreed": "VOTE UPDATE 68.14, build section 14 (lane M3): the organiser's side.",
+  "rule": "Before a vote opens, the organiser sees everything that would make it wrong or unfair, worked out by core/vote_desk.py and ts/src/votedesk.ts (python3 tools/vote_desk_vectors.py after a change). An error stops the opening; a warning is shown and the organiser decides. The organisation's own by-laws and the law decide; LynkOmni gives no legal advice.",
+  "errors": ["few_choices", "same_choice", "closes_first", "opened_late", "empty_roll", "same_ref", "few_trustees", "same_trustee", "threshold", "candidate_trustee", "same_giver", "phone_one_choice", "over_plan"],
+  "warnings": ["short_notice", "low_quorum", "weak_majority", "short_window", "no_contact", "same_contact", "small_group", "share_shows", "not_tested"],
+  "short_window_hours": 24,
+  "majority_order": ["simple", "absolute", "two_thirds"],
+  "test": "The test runs the real way on a key made for the test only: one ballot for each choice and one more for the first, locked, checked, added up unopened and opened by a threshold. The first choice must have 2 and every other 1. It never touches the vote's own key or list.",
+  "states": ["set_up", "ready", "open", "closed", "counted", "certified"],
+  "roles": {"organiser": ["owner", "manager"], "certify": ["owner", "manager"]},
+  "two_people": "The person who set the vote up never certifies its result alone: someone else does. Closing later than announced needs a reason and a second person; closing earlier is never offered while the vote is open.",
+  "sheets_at_once": 20
  }
 }

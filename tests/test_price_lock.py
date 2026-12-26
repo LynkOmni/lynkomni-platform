@@ -236,7 +236,7 @@ class TestPriceLock(unittest.TestCase):
         from core import emulators as E
         for f in billing.EMULATOR_FAMILIES:
             if f not in LOCKED_EMULATORS["own_units"]:
-                for t in ("plus", "pro"):                                    # stacking extras never beats the next tier
+                for t in ("plus", "pro") if f in LOCKED_EMULATORS["extra_cents"] else ():      # LynkCheck sells no extra device until the owner sets its price; stacking extras never beats the next tier
                     nxt = billing.MT[billing.MT.index(t) + 1]
                     i = billing.MT.index(t)
                     plus3 = round(billing.FAMILIES[f][3][i] * 100) + 3 * LOCKED_EMULATORS["extra_cents"][f]

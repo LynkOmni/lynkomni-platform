@@ -133,6 +133,7 @@ def legal_name_problem(name):
 
 # ---- display names (REAL NAME UPDATE, blueprint 103) ---------------------------------------------------------------------
 DISPLAY = W["display_name"]
+NAME_HELP = W["name_help"]
 LEGAL_USES = {u["id"]: u for u in W["legal_name_uses"]}
 _CONTACT = re.compile(r"\d[\d\s().-]{5,}\d|[^\s@]+@[^\s@]+\.[^\s@]+|https?://|www\.|\b[a-z0-9-]+\.(?:com|net|org|app|io)\b", re.I)
 
@@ -488,6 +489,13 @@ def password_check(password, confirm=None, personal=(), two_factor=False, compro
     strength = [p for p in problems if p != "mismatch"]
     return {"ok": not problems, "problems": problems, "flags": flags, "min": password_min(two_factor), "max": PASSWORD["max"],
             "meter": password_meter(password, strength, bool(flags)), "meets_alone": not strength and length >= PASSWORD["min_alone"]}
+
+
+def change_password_address(path):
+    """Where a password manager is sent when a person asks it to change a password: the standard address opens the account's own page,
+    which asks for the step-up card before anything changes. Any other address is not answered here."""
+    a = PASSWORD["change_address"]
+    return a["opens"] if path == a["well_known"] else None
 
 
 def password_wait(tries):

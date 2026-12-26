@@ -33,6 +33,56 @@
    }
   },
   {
+   "text": "HTTPS://PAY.LYNKOMNI.COM/Q/LOQUO-2026-1222-0022",
+   "expect": {
+    "kind": "pay",
+    "host": "pay.lynkomni.com",
+    "path": "/quotes/LOQUO-2026-1222-0022",
+    "value": "LOQUO-2026-1222-0022",
+    "look_alike": false
+   }
+  },
+  {
+   "text": "HTTPS://PAY.LYNKOMNI.COM/I/LOINV-2026-1222-0055",
+   "expect": {
+    "kind": "pay",
+    "host": "pay.lynkomni.com",
+    "path": "/i/LOINV-2026-1222-0055",
+    "value": "LOINV-2026-1222-0055",
+    "look_alike": false
+   }
+  },
+  {
+   "text": "https://pay.lynkomni.com/r/LORCP-2026-1222-0063",
+   "expect": {
+    "kind": "open",
+    "host": "pay.lynkomni.com",
+    "path": "/r/LORCP-2026-1222-0063",
+    "value": "LORCP-2026-1222-0063",
+    "look_alike": false
+   }
+  },
+  {
+   "text": "https://pay.lynkomni.com/i/LOQUO-2026-1222-0022",
+   "expect": {
+    "kind": "unknown",
+    "host": "",
+    "path": "",
+    "value": "",
+    "look_alike": false
+   }
+  },
+  {
+   "text": "https://pay.lynkomni.com/l#AbCd_ef-12345678",
+   "expect": {
+    "kind": "pay",
+    "host": "pay.lynkomni.com",
+    "path": "/link",
+    "value": "",
+    "look_alike": false
+   }
+  },
+  {
    "text": "pay.lynkomni.com/listings/LOLST-2026-1222-0014",
    "expect": {
     "kind": "pay",

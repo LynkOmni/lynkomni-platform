@@ -17,7 +17,7 @@ export interface McUpdate { detail: "identity_paper" | "address" | "name"; who: 
 /** A message the person got about a check: its kind in catalog/messages.v1.json and when. */
 export interface McMessage { kind: string; at: string; name?: string; day?: string }
 export interface McTold { level: "success" | "error"; word: string; day?: string }
-export interface McLook { t: Tf; esc: (s: string) => string; icon: (id: string) => string; day: (iso: string) => string; usd: (cents: number) => string; prefix: string; lang?: string }
+export interface McLook { t: Tf; esc: (s: string) => string; icon: (id: string) => string; day: (iso: string) => string; usd: (cents: number) => string; prefix: string; lang?: string; /** The person's own badge with its changing numbers (ts/src/badgesview.ts bgMineHtml). */ badge?: () => string }
 
 const MC_MOVES: Record<string, { from: readonly McState[]; to: McState; word: string }> = {
   yes: { from: ["asked"], to: "running", word: "mc_ok_yes" }, no: { from: ["asked"], to: "refused", word: "mc_ok_no" },
@@ -92,7 +92,7 @@ export function myChecksHtml(M: MyChecks, L: McLook): string {
   const news = M.messages.length ? `<section aria-labelledby="mc-m"><h2 id="mc-m">${esc(t("mc_messages"))}</h2><ul class="mc-news">${M.messages.map((m) => `<li><span>${esc(t(`mm_${m.kind}`, { name: m.name ?? "", day: m.day ? L.day(m.day) : "" }))}</span><span class="muted">${esc(L.day(m.at))}</span></li>`).join("")}</ul></section>` : "";
   const said = M.told ? t(M.told.word, M.told.day ? { day: L.day(M.told.day) } : {}) : "";
   const told = !M.told ? "" : M.told.level === "error" ? noticeHtml(t, { level: "error", text: said, how: t(M.told.word === "mc_online" ? "fd_go_online" : M.told.word === "mc_up_pick" ? "mc_up_how" : "mc_wrong_eg") }) : noticeHtml(t, { level: "success", text: said });
-  return `<div class="mc"><p class="muted">${esc(t("mc_intro"))}</p>${told}${offer}${yesAnswerHtml(M.yes, { t, icon, prefix: L.prefix, lang: L.lang ?? "en" })}${asked.length ? `<section aria-labelledby="mc-w"><h2 id="mc-w">${esc(t("mc_waiting"))}</h2><div class="mc-list">${asked.map(ask).join("")}</div></section>` : ""}`
+  return `<div class="mc"><p class="muted">${esc(t("mc_intro"))}</p>${told}${offer}${L.badge ? `<section class="card" aria-labelledby="mc-b"><h2 id="mc-b">${esc(t("kg_mine"))}</h2>${L.badge()}</section>` : ""}${yesAnswerHtml(M.yes, { t, icon, prefix: L.prefix, lang: L.lang ?? "en" })}${asked.length ? `<section aria-labelledby="mc-w"><h2 id="mc-w">${esc(t("mc_waiting"))}</h2><div class="mc-list">${asked.map(ask).join("")}</div></section>` : ""}`
     + `<section aria-labelledby="mc-y"><h2 id="mc-y">${esc(t("mc_yours"))}</h2>${rest.length ? `<div class="mc-list">${rest.map(past).join("")}</div>` : `<div class="card"><p><strong>${esc(t("mc_none"))}</strong></p><p class="muted">${esc(t("mc_none_how"))}</p></div>`}</section>${rest.length ? `<section class="mc-out">${outputsHtml(t, esc, `${p}out`)}</section>` : ""}${news}</div>`;
 }
 /** One's checks as a document to keep: who asked, why, the answer and until when; the same words the page shows. */

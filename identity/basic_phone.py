@@ -20,6 +20,10 @@ Rules:
   raises the silent alert (owner rule 2026-11-24);
 - help articles are read here too (LynkFAQ, build section 6): the public ones, two titles a page, each with its short answer in the
   person's language, and the full answer sent as a link; nobody signs in to read them;
+- sign-up also asks the legal name (it goes to the vault with the request and is never shown again) and what others should see
+  (REAL NAME UPDATE, blueprint 103.9); "Me" on the home menu shows and changes what others see, fixes a typing mistake in the
+  legal name in its first days, lists the leave days left at work, and pays an invoice held on paper: rent, school fees or a
+  bill (blueprint 69.14), by the 12 digits printed on it, with the PIN again and only on the provider's confirmation;
 - the help menu is numbered; fixes that need a smartphone are sent as a link or passed to a person, with a case number;
 - the bell is read here too: unread lines, newest and most urgent first; reading one marks it read on every device;
 - no secret ever appears on a page: no PIN, code or card number (only the recovery code, once, on the screen of the person
@@ -27,23 +31,25 @@ Rules:
 - the channel stays off for real users until a gateway is signed in the country (providers ussd_gateway), shown as
   "Coming to your country soon." by the screens."""
 from identity.offline import pin_problem
-from core.ways_in import age_check
+from core.ways_in import age_check, display_name_problem, display_name_start, display_name_tidy, legal_name_problem
 from core import channels
 
 SCREENS = ("welcome", "pin", "locked", "age", "age_month", "age_day", "age_confirm", "too_young", "username", "new_pin", "pin_again", "terms", "created", "home",
-           "messages", "read", "help", "states", "state", "pin_help", "pin_reset", "pin_reset_sent", "pin_reset_shop", "link_sent", "handed", "articles", "article", "app", "app_pin", "app_done", "bye")
+           "messages", "read", "help", "states", "state", "pin_help", "pin_reset", "pin_reset_sent", "pin_reset_shop", "link_sent", "handed", "articles", "article", "app", "app_pin", "app_done",
+           "legal", "show_name", "me", "names", "name_new", "name_saved", "legal_fix", "name_code", "name_ask", "name_ask_pin", "name_kept", "leave", "bill_number", "bill", "bill_pin", "bill_sent", "bye")
+ME = ("names", "leave", "bill_number")
 WELCOME = ("sign_in", "create", "help")
 HOME = ("messages", "help")
 HELP = ("states", "pin_help", "pin_reset", "link", "person", "articles")       # section 4C point 5: Reset my PIN by menu number
 STATES = ("queued", "sent", "accepted", "confirmed", "failed")
-MENUS = ("terms", "messages", "read", "help", "states", "state", "pin_help", "pin_reset", "articles", "article", "app")   # the menus with a Back line take 00 too
+MENUS = ("terms", "messages", "read", "help", "states", "state", "pin_help", "pin_reset", "articles", "article", "app", "me", "names", "name_code", "name_ask", "leave", "bill")   # the menus with a Back line take 00 too
 MAX_LINES = 5                                   # messages listed on one page (a USSD screen holds about 182 characters)
 
 ARTICLES_SHOWN = 2                              # help article titles on one page; 9 shows more
 
 
 def start():
-    return {"screen": "welcome", "signed_in": False, "limited": False, "username": None, "pin": None, "note": None, "pick": None, "back": "welcome", "birth": None, "at": 0, "app": None}
+    return {"screen": "welcome", "signed_in": False, "limited": False, "username": None, "pin": None, "note": None, "pick": None, "back": "welcome", "birth": None, "at": 0, "app": None, "legal": None, "shown": None, "bill": None, "code": None}
 
 
 def page(state, ctx):
@@ -51,12 +57,13 @@ def page(state, ctx):
     (this number came out under age and no ID check has cleared it), lines [(nid, title)] unread newest first,
     articles [(id, title, short answer)] the public help articles in the person's language,
     signins [(id, app, screen, the facts it needs in the person's language, [numbers])] apps on other screens that wait for a yes, newest first,
+    names {"shown", "username", "fix" (the days for a typing mistake are not over), "often" (changed too often), "asked" None or [id, "shown" or "legal", the new name, where]}, leave [(what, days left)] at work,
     recovery (shown once after sign-up), case (a support case reference after a hand-over), security_unread (an unread security
     alert waits: LynkOmni never texts its own alerts, so it is shown first on the home page)."""
     s, note = state["screen"], ([(state["note"][0], state["note"][1])] if state.get("note") else [])
     back = [("ch_back", {"n": 0}), ("ch_main_menu", {"n": channels.MAIN_MENU})]   # NAVIGATION UPDATE 102.3: 0 Back, 00 Main menu
     if state.get("limited"):                                   # the duress home: the same pages, no messages
-        ctx = dict(ctx, lines=[], signins=[])
+        ctx = dict(ctx, lines=[], signins=[], leave=[])
     if s == "welcome":
         return [("bp_title", {})] + [(f"bp_{k}", {"n": i + 1}) for i, k in enumerate(WELCOME)] + [("ch_end", {"n": 0})]
     if s == "pin":
@@ -76,6 +83,10 @@ def page(state, ctx):
         return [("bp_too_young", {})]
     if s == "username":
         return note + [("bp_username", {})]
+    if s == "legal":
+        return note + [("bp_legal", {})]
+    if s == "show_name":
+        return note + [("bp_show", {"name": display_name_start(state["legal"])})]
     if s == "new_pin":
         return note + [("bp_new_pin", {})]
     if s == "pin_again":
@@ -86,7 +97,7 @@ def page(state, ctx):
         return [("bp_created", {"username": state["username"]}), ("bp_recovery", {"code": ctx.get("recovery", "")}), ("bp_limits", {})]
     if s == "home":
         alert = [("bp_alert", {})] if ctx.get("security_unread") else []   # LynkOmni never texts: an unread security alert waits here
-        return alert + [("bp_home", {}), ("bp_messages", {"n": 1, "count": len(ctx["lines"])}), ("bp_help", {"n": 2})] + ([("bp_app_line", {"n": 3, "count": len(ctx["signins"])})] if ctx.get("signins") else []) + [("ch_end", {"n": 0})]
+        return alert + [("bp_home", {}), ("bp_messages", {"n": 1, "count": len(ctx["lines"])}), ("bp_help", {"n": 2})] + ([("bp_app_line", {"n": 3, "count": len(ctx["signins"])})] if ctx.get("signins") else []) + [("bp_me", {"n": 4})] + [("ch_end", {"n": 0})]
     if s == "app":                                             # Continue with LynkOmni on another screen: who asks, what it gets, and the number that stands there
         _, app, screen, facts, numbers = state["app"]
         return [("bp_app_asks", {"app": app})] + ([("bp_msg_read", {"title": screen})] if screen else []) + ([("bp_app_gets", {"facts": facts})] if facts else []) + [("bp_app_number", {"numbers": " ".join(numbers)}), ("bp_app_no", {"n": 1})] + back
@@ -94,6 +105,38 @@ def page(state, ctx):
         return note + [("bp_enter_pin", {})]
     if s == "app_done":
         return [("bp_app_done", {})]
+    if s == "me":
+        return [(f"bp_me_{k}", {"n": i + 1}) for i, k in enumerate(ME)] + back
+    if s == "names":
+        n = ctx.get("names") or {"shown": "", "username": ""}
+        if note: return note + back                              # a USSD screen is small: the refusal alone
+        return [("bp_names_now", {"name": n["shown"], "username": n["username"]}), ("bp_names_change", {"n": 1}), ("bp_names_fix", {"n": 2}) if n.get("fix") else ("bp_names_shop", {"n": 2})] + back
+    if s == "name_code":                                       # given to the staff of a shop or agent point with the ID document (services/name_help.py)
+        return [("bp_nc_code", {"code": state["code"]}), ("bp_nc_how", {})] + back
+    if s == "name_ask":                                        # the new name the staff typed waits for this person's own word
+        _, kind, name, where = (ctx.get("names") or {})["asked"]
+        return [(f"bp_na_{kind}", {"where": where, "name": name}), ("bp_yes", {"n": 1}), ("bp_na_no", {"n": 2})] + back
+    if s == "name_ask_pin":
+        return note + [("bp_enter_pin", {})]
+    if s == "name_kept":
+        return [("bp_na_kept", {})]
+    if s == "name_new":
+        return note + [("bp_name_type", {})]
+    if s == "legal_fix":
+        return note + [("bp_legal", {})]
+    if s == "name_saved":
+        return [("bp_name_saved", {})]
+    if s == "leave":
+        return ([("bp_leave_line", {"title": t, "days": d}) for t, d in ctx.get("leave", [])[:MAX_LINES]] or [("bp_leave_none", {})]) + back
+    if s == "bill_number":
+        return note + [("bp_bill_type", {})]
+    if s == "bill":
+        _, who, amount, until, payable = state["bill"]
+        return [("bp_bill_who", {"who": who, "amount": amount})] + ([("bp_bill_due", {"date": until}), ("bp_bill_pay", {"n": 1})] if payable else [("bp_bill_closed", {})]) + back
+    if s == "bill_pin":
+        return note + [("bp_enter_pin", {})]
+    if s == "bill_sent":
+        return [("bp_bill_sent", {})]
     if s == "messages":
         lines = ctx["lines"][:MAX_LINES]
         return ([("bp_msg_line", {"n": i + 1, "title": t}) for i, (_nid, t) in enumerate(lines)] or [("bp_no_messages", {})]) + back
@@ -131,11 +174,20 @@ def _to(s, screen, note=None):
     return s
 
 
+def _quiet(s, action):
+    """In the quiet view after a duress PIN the words stay the same and the action says so: the cloud then changes and pays nothing."""
+    return dict(action, duress=True) if s.get("limited") else action
+
+
 def step(state, text, ctx):
     """One reply. Returns (state, ends, action or None). Actions: {"sign_in": True}, {"wrong_pin": n_left},
-    {"create": {"username", "pin"}} (the cloud hashes the PIN and never stores it), {"read": nid}, {"send_link": "help" or an article's id},
+    {"create": {"username", "pin", "legal", "shown"}} (the cloud hashes the PIN and never stores it, and puts the legal name in the vault),
+    {"show_name": name}, {"fix_legal": name}, {"name_answer": {"id", "yes", "pin"}} (the person's word on a name typed at a shop or agent point), {"pay_bill": id, "pin": pin} (the cloud asks the provider; with duress it changes and pays nothing), {"read": nid}, {"send_link": "help" or an article's id},
     {"app_answer": {"id", "number", "yes", "pin"}} (identity/elsewhere_phone.py answer; with duress the cloud signs nothing in), {"hand_over": "help"}, {"pin_reset": "menu"} (identity/recover.py basic_pin_reset: a code to the phone, then 24 hours). ctx: pin_check(pin) -> "ok" | "duress" | ("wrong", left) | "locked"; username_check(u) -> None or a reason
-    word key; taken(u) -> bool."""
+    word key; taken(u) -> bool;
+    name_code(quiet) -> the one-time code for a shop or agent point (services/name_help.py; after a duress PIN one that opens nothing);
+    bill(digits) -> [id, who asks, amount, pay by, payable] in the person's own way of writing, None for a number that shows nothing, or the
+    minutes to wait after too many wrong ones (services/short_pay.py)."""
     s, t = dict(state), (text or "").strip()
     scr = s["screen"]
     if t == channels.MAIN_MENU and scr in MENUS: return (_to(s, "home") if s.get("signed_in") else start()), False, None   # before sign-in nothing half typed is kept
@@ -178,13 +230,25 @@ def step(state, text, ctx):
         y, m, d = s["birth"]; s["birth"] = None              # confirmed once, then forgotten; only adult or not is used
         if age_check(y, m, d, tuple(ctx["today"]), ctx["age"]) == "under": return _to(s, "too_young"), True, {"age_refused": True}
         return _to(s, "username"), False, None
+    if scr in ("legal", "legal_fix"):
+        if scr == "legal_fix" and t == "0": return _to(s, "names"), False, None
+        if legal_name_problem(t): return _to(s, scr, ("bp_name_bad", {})), False, None
+        name = " ".join(t.split())
+        if scr == "legal_fix": return _to(s, "name_saved"), True, _quiet(s, {"fix_legal": name})
+        s["legal"] = name; return _to(s, "show_name"), False, None
+    if scr in ("show_name", "name_new"):
+        if scr == "name_new" and t == "0": return _to(s, "names"), False, None
+        name = display_name_start(s["legal"]) if scr == "show_name" and t == "1" else display_name_tidy(t)
+        if display_name_problem(name): return _to(s, scr, ("bp_name_bad", {})), False, None
+        if scr == "name_new": return _to(s, "name_saved"), True, _quiet(s, {"show_name": name})
+        s["shown"] = name; return _to(s, "new_pin"), False, None
     if scr == "username":
         u = t.lower().lstrip("@")
         why = ctx["username_check"](u)
         if why: return _to(s, "username", (f"username_{why}", {})), False, None
         if ctx["taken"](u): return _to(s, "username", ("username_taken", {})), False, None
         s["username"] = u
-        return _to(s, "new_pin"), False, None
+        return _to(s, "legal"), False, None
     if scr == "new_pin":
         why = pin_problem(t)
         if why: return _to(s, "new_pin", ("bp_pin_rule", {})), False, None
@@ -198,8 +262,8 @@ def step(state, text, ctx):
     if scr == "terms":
         if t == "0": return start(), False, None
         if t == "1":
-            action = {"create": {"username": s["username"], "pin": s["pin"]}}
-            s["pin"] = None                                  # the PIN leaves the session with the request and is not kept
+            action = {"create": {"username": s["username"], "pin": s["pin"], "legal": s["legal"], "shown": s["shown"]}}
+            s["pin"] = s["legal"] = s["shown"] = None                                  # the PIN and the legal name leave the session with the request and are not kept
             return _to(s, "created"), True, action
         return s, False, None
     if scr == "home":
@@ -207,7 +271,50 @@ def step(state, text, ctx):
         if t == "1": return _to(s, "messages"), False, None
         if t == "2": s["back"] = "home"; return _to(s, "help"), False, None
         if t == "3" and ctx.get("signins") and not s.get("limited"): s["app"] = list(ctx["signins"][0]); return _to(s, "app"), False, None
+        if t == "4": return _to(s, "me"), False, None
         return s, False, None
+    if scr == "me":
+        if t == "0": return _to(s, "home"), False, None
+        if t == "1" and (ctx.get("names") or {}).get("asked") and not s.get("limited"): return _to(s, "name_ask"), False, None
+        return (_to(s, ME[int(t) - 1]), False, None) if num and 1 <= int(t) <= len(ME) else (s, False, None)
+    if scr == "names":
+        n = ctx.get("names") or {}
+        if t == "0": return _to(s, "me"), False, None
+        if t == "1": return _to(s, "names", ("bp_name_often", {})) if n.get("often") else _to(s, "name_new"), False, None
+        if t == "2" and n.get("fix"): return _to(s, "legal_fix"), False, None
+        if t == "2": s["code"] = ctx["name_code"](bool(s.get("limited"))); return _to(s, "name_code"), False, None
+        return s, False, None
+    if scr == "name_code":
+        return (_to(s, "names"), False, None) if t == "0" else (s, False, None)
+    if scr == "name_ask":
+        i = ctx["names"]["asked"][0]
+        if t == "0": return _to(s, "me"), False, None
+        if t == "1": return _to(s, "name_ask_pin"), False, None
+        return (_to(s, "name_kept"), True, {"name_answer": {"id": i, "yes": False}}) if t == "2" else (s, False, None)
+    if scr == "name_ask_pin":                                  # the PIN again: a phone left open changes no name
+        r = ctx["pin_check"](t)
+        if r == "locked": return _to(s, "locked"), True, None
+        if r not in ("ok", "duress"): return _to(s, scr, ("bp_wrong_pin", {"left": r[1]})), False, {"wrong_pin": r[1]}
+        a = {"name_answer": {"id": ctx["names"]["asked"][0], "yes": True, "pin": t}}
+        return _to(s, "name_saved"), True, dict(a, duress=True) if r == "duress" else a
+    if scr == "leave":
+        return (_to(s, "me"), False, None) if t == "0" else (s, False, None)
+    if scr == "bill_number":                                   # the 12 digits after LOINV- on the paper, with or without the dashes
+        if t == "0": return _to(s, "me"), False, None
+        got = ctx["bill"](t.replace("-", "").replace(" ", ""))
+        if got is None: return _to(s, scr, ("bp_bill_none", {})), False, None
+        if isinstance(got, int): return _to(s, scr, ("bp_bill_wait", {"n": got})), False, None
+        s["bill"] = list(got); return _to(s, "bill"), False, None
+    if scr == "bill":
+        if t == "0": s["bill"] = None; return _to(s, "me"), False, None
+        return (_to(s, "bill_pin"), False, None) if t == "1" and s["bill"][4] else (s, False, None)
+    if scr == "bill_pin":                                      # the PIN again: a phone left open pays nothing
+        r = ctx["pin_check"](t)
+        if r == "locked": return _to(s, "locked"), True, None
+        if r not in ("ok", "duress"): return _to(s, scr, ("bp_wrong_pin", {"left": r[1]})), False, {"wrong_pin": r[1]}
+        a = {"pay_bill": s["bill"][0], "pin": t}
+        if r == "duress": a["duress"] = True
+        return _to(s, "bill_sent"), True, _quiet(s, a)
     if scr == "app":
         i, numbers = s["app"][0], s["app"][4]
         if t == "0": return _to(s, "home"), False, None

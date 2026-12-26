@@ -1,0 +1,140 @@
+/** LynkVote on the organiser's own device (VOTE UPDATE 68.14, build section 14): setting a vote up, the look and the test before it opens,
+ *  the voters, the trustees' key parts, voting sheets, live turnout, closing, opening the count and the result. The rules are
+ *  catalog/vote.v1.json (votedesk.ts, votecrypto.ts, votecount.ts); services/vote_desk.py and services/vote.py are the cloud's side.
+ *  Nobody here sees a choice: ballots arrive locked, only their sum is opened, and only by a threshold of trustees. */
+import { countOpened } from "./votecheck.js";
+import { VC_P, VC_Q, checkBallot, checkPart, checkPartial, combine, encrypt, vcHex, jointKey, lockBallot, multiply, partialOpen, publicBallot, realRng, shareFor, trusteePart } from "./votecrypto.js";
+import type { Contest, Ct, LockedContest, Part, Partial, Rng } from "./votecrypto.js";
+import { DESK, vgKey, vgLater, vgLook, vgStops, vgTestChoices, vgTestRight } from "./votedesk.js";
+import type { VgFound, VgLaw } from "./votedesk.js";
+import { VOTE } from "./vote.generated.js";
+import { VOTER, vvGroups, vvSeal, vvShareBp, vvSheetPrint } from "./votevoter.js";
+import { sha256 } from "./sha256.js";
+
+export type VgState = "set_up" | "ready" | "open" | "closed" | "counted" | "certified";
+export interface VgRow { ref: string; name: string; contact: string; group: string; weight: number }
+export interface VgSetup { title: string; method: string; choices: string[]; seats: number; blank: boolean; again: boolean; pressure: boolean; majority: string; quorum_bp: number | null; opens: number; closes: number; phones: boolean }
+export interface VgTrustee { index: number; name: string; part: Part | null; opened: Partial[] | null }
+export interface VgPaper { number: string; pins: string[]; paper: { option: number | null; code: string; check: string }[] }
+export interface VgSheet { number: string; ref: string | null; stopped: boolean }
+export interface VgResult { totals?: Record<string, number>; winners?: string[]; seats?: Record<string, number>; passed?: boolean; reason?: string; blank?: number; spoilt?: number }
+export interface VgElection extends VgSetup { id: string; by: string; state: VgState; roll: VgRow[]; trustees: VgTrustee[]; threshold: number; tested: string | null; maker: string | null; giver: string | null; sheets: Map<string, VgSheet>; voted: Set<string>; sum: Ct[]; rows: number[][] | null; result: VgResult | null; asked: { by: string; closes: number; reason: string } | null; reminded: number; certifiedBy: string | null; closedAt: number | null }
+type No = string | null;
+const voUtf = (s: string): Uint8Array => new TextEncoder().encode(s);
+
+/** A slow hash (RFC 7914 scrypt, the settings of core/secrethash.py): a sheet's PIN leaves the maker's device only like this. */
+export function voScrypt(secret: string, salt: Uint8Array, hmac: (k: Uint8Array, m: Uint8Array) => Uint8Array, N = 16384, r = 8): string {
+  const key = voUtf(secret), pbkdf = (s: Uint8Array, len: number): Uint8Array => { const out = new Uint8Array(len); for (let i = 0; i * 32 < len; i++) { const m = new Uint8Array(s.length + 4); m.set(s); m[s.length + 3] = i + 1; m[s.length + 2] = (i + 1) >> 8; out.set(hmac(key, m).subarray(0, Math.min(32, len - i * 32)), i * 32); } return out; };
+  const B = pbkdf(salt, 128 * r), n = 32 * r, X = new Uint32Array(n), V = new Uint32Array(n * N), dv = new DataView(B.buffer), T = new Uint32Array(16), Y = new Uint32Array(n); for (let i = 0; i < n; i++) X[i] = dv.getUint32(i * 4, true);
+  const rot = (a: number, b: number): number => (a << b) | (a >>> (32 - b)), mix = (): void => {
+    T.set(X.subarray(n - 16)); const x = new Uint32Array(16);
+    for (let b = 0; b < 2 * r; b++) {
+      for (let i = 0; i < 16; i++) { T[i]! ^= X[b * 16 + i]!; } x.set(T);
+      for (let k = 0; k < 4; k++) for (const [a, b1, c, d] of VO_QR) { x[b1]! ^= rot((x[a]! + x[d]!) | 0, 7); x[c]! ^= rot((x[b1]! + x[a]!) | 0, 9); x[d]! ^= rot((x[c]! + x[b1]!) | 0, 13); x[a]! ^= rot((x[d]! + x[c]!) | 0, 18); }
+      for (let i = 0; i < 16; i++) T[i] = T[i]! + x[i]!; Y.set(T, ((b & 1 ? r : 0) + (b >> 1)) * 16);
+    }
+    X.set(Y);
+  };
+  for (let i = 0; i < N; i++) { V.set(X, i * n); mix(); }
+  for (let i = 0; i < N; i++) { const j = (X[n - 16]! & (N - 1)) * n; for (let k = 0; k < n; k++) X[k]! ^= V[j + k]!; mix(); }
+  for (let i = 0; i < n; i++) dv.setUint32(i * 4, X[i]!, true); return vcHex(pbkdf(B, 64));
+}
+const VO_QR = [[0, 4, 8, 12], [5, 9, 13, 1], [10, 14, 2, 6], [15, 3, 7, 11], [0, 1, 2, 3], [5, 6, 7, 4], [10, 11, 8, 9], [15, 12, 13, 14]] as const;
+
+/** One voting sheet, made with no internet and no voter named (core/vote_voter.py make_phone_sheet). `pins` of `sent` are hashed by the caller. */
+export function voPhoneSheet(h: bigint, voteId: string, con: Contest, number: string, rng: Rng, second: boolean): { made: VgPaper; rows: { print: string; ballot: LockedContest[]; sealed: string }[][] } {
+  const F = VOTER.phone, al = F.code_alphabet, S = VOTER.sheet.confirm_digits, pins: string[] = [], codes: [number | null, string, number][] = [], most = con.values[con.values.length - 1]!, pick = (n: number): number => Number(rng() % BigInt(n));
+  while (pins.length < (second ? 2 : 1)) { const p = String(pick(10 ** F.pin_digits)).padStart(F.pin_digits, "0"); if (!pins.includes(p)) pins.push(p); }
+  for (const i of [...Array.from({ length: con.options }, (_, k) => k as number | null), ...(con.totals.includes(0) ? [null] : [])]) { let c = ""; while (!c || codes.some(([, x]) => x === c)) c = Array.from({ length: F.code_length }, () => al[pick(al.length)]!).join(""); codes.push([i, c, pick(10 ** S)]); }
+  const rows = pins.map((pin) => codes.map(([i, c, n]) => ({ print: vvSheetPrint(voteId, `${number}:${pin}`, c), ballot: publicBallot(lockBallot(h, voteId, [con], [Array.from({ length: con.options }, (_, k) => (k === i ? most : 0))], rng)), sealed: vvSeal(voteId, `${number}:${pin}`, c, n) })).sort((a, b) => (a.print < b.print ? -1 : 1)));
+  return { made: { number, pins, paper: codes.map(([option, c, n]) => ({ option, code: `${c.slice(0, 4)} ${c.slice(4)}`, check: String(n).padStart(S, "0") })) }, rows };
+}
+
+export const VO_METHODS = ["plurality", "yes_no", "two_round", "approval", "irv", "stv", "dhondt"] as const;
+export const voBallot = (method: string): string => (VOTE.methods as Record<string, { ballot: string }>)[method]?.ballot ?? "choose";
+export class LiveElections {
+  readonly votes = new Map<string, VgElection>(); law: { kind: string; rules: VgLaw } | null = null; private n = 0;
+  constructor(private readonly rng: Rng = realRng(), readonly plan: number | null = null) {}
+  private static lead(role: string): boolean { return (DESK.roles.organiser as readonly string[]).includes(role); }
+  setLaw(kind: string): void { const t = (VOTE.governance.templates as Record<string, VgLaw>)[kind]; this.law = t ? { kind, rules: t } : null; }
+  contest(v: VgElection): Contest { const n = v.choices.length; return voBallot(v.method) === "approve" ? { id: "main", options: n, values: [0, 1], totals: Array.from({ length: n + 1 }, (_, i) => i) } : { id: "main", options: n, values: [0, 1], totals: v.blank ? [0, 1] : [1] }; }
+
+  // ---- setting up
+  create(role: string, by: string, s: VgSetup): { id: string } | { why: string } {
+    if (!LiveElections.lead(role)) return { why: "role" }; if (s.title.trim().length < 3) return { why: "title" };
+    const id = `v${++this.n}`; this.votes.set(id, { ...s, choices: s.choices.map((x) => x.trim()).filter(Boolean), id, by, state: "set_up", roll: [], trustees: [], threshold: 0, tested: null, maker: null, giver: null, sheets: new Map(), voted: new Set(), sum: [], rows: voBallot(s.method) === "rank" ? [] : null, result: null, asked: null, reminded: 0, certifiedBy: null, closedAt: null }); return { id };
+  }
+  change(id: string, role: string, s: VgSetup): No { const v = this.votes.get(id)!; if (!LiveElections.lead(role)) return "role"; if (v.state !== "set_up" && v.state !== "ready") return "locked"; if (s.title.trim().length < 3) return "title"; if (v.sheets.size && this.what(v) !== [s.method, ...s.choices].join("\n")) return "sheets_made"; Object.assign(v, s, { choices: s.choices.map((x) => x.trim()).filter(Boolean), rows: voBallot(s.method) === "rank" ? [] : null }); return null; }
+  private what(v: VgElection): string { return [v.method, ...v.choices].join("\n"); }
+  isTested(v: VgElection): boolean { return v.tested === this.what(v); }
+  look(id: string, now: number): VgFound[] { const v = this.votes.get(id)!; return vgLook({ choices: v.choices, ballot: voBallot(v.method), quorum_bp: v.quorum_bp, majority: v.majority, opens: v.opens, closes: v.closes, ways: v.phones ? ["online_link", ...VOTER.phone.ways] : ["online_link"], trustees: v.trustees.map((t) => t.name), threshold: v.threshold, maker: v.maker, giver: v.giver, tested: this.isTested(v) }, v.roll, this.law?.rules ?? null, now, this.plan); }
+  /** The real way on a key made for this test only; nothing of it touches the vote. */
+  test(id: string, role: string): { right: boolean; totals: number[] } | { why: string } {
+    const v = this.votes.get(id)!, n = v.choices.length, tid = `test-${id}`, k = Math.max(v.threshold, 2), of = Math.max(v.trustees.length, VOTE.trustees.min); if (!LiveElections.lead(role)) return { why: "role" }; if (n < 2) return { why: "few_choices" }; if (v.state !== "set_up" && v.state !== "ready") return { why: "locked" };
+    const parts = Array.from({ length: of }, (_, i) => trusteePart(i + 1, k, this.rng, tid)), pubs = parts.map((p) => p.public), h = jointKey(pubs), con: Contest = { id: "main", options: n, values: [0, 1], totals: [1] }, js = Array.from({ length: k }, (_, i) => i + 1);
+    const made = vgTestChoices(n).map((i) => publicBallot(lockBallot(h, tid, [con], [Array.from({ length: n }, (_, c) => (c === i ? 1 : 0))], this.rng))), fit = checkBallot(h, tid, [con], made[made.length - 1]!) && !checkBallot(h, `${tid}-other`, [con], made[0]!);
+    const totals = Array.from({ length: n }, (_, i) => { const ct = multiply(made.map((b) => b[0]!.cts[i]!)); return combine(ct, js.map((j) => partialOpen(j, parts.reduce((a, p) => (a + shareFor(p, j)) % VC_Q, 0n), ct, this.rng, `${tid}:${i}`)), made.length); }), right = fit && vgTestRight(totals); v.tested = right ? this.what(v) : null; return { right, totals };
+  }
+
+  // ---- the voters
+  addVoters(id: string, role: string, rows: readonly VgRow[]): { row: number; why: string }[] | string {
+    const v = this.votes.get(id)!; if (!LiveElections.lead(role)) return "role"; if (v.state !== "set_up") return "roll_locked"; const seen = new Set(v.roll.map((x) => vgKey(x.ref))), bad: { row: number; why: string }[] = [];
+    rows.forEach((r, i) => { const k = vgKey(r.ref); if (!k) bad.push({ row: i, why: "ref" }); else if (seen.has(k)) bad.push({ row: i, why: "same_ref" }); else if (!vgKey(r.name)) bad.push({ row: i, why: "name" }); else if (!Number.isSafeInteger(r.weight) || r.weight < 1) bad.push({ row: i, why: "weight" }); seen.add(k); });
+    const no = new Set(bad.map((b) => b.row)); v.roll.push(...rows.filter((_, i) => !no.has(i)).map((r) => ({ ...r, ref: r.ref.trim() }))); return bad;
+  }
+  dropVoter(id: string, role: string, ref: string): No { const v = this.votes.get(id)!; if (!LiveElections.lead(role)) return "role"; if (v.state !== "set_up") return "roll_locked"; v.roll = v.roll.filter((x) => x.ref !== ref); return null; }
+  lockRoll(id: string, role: string): No { const v = this.votes.get(id)!; if (!LiveElections.lead(role)) return "role"; if (v.state !== "set_up") return "roll_locked"; if (!v.roll.length) return "empty_roll"; v.state = "ready"; return null; }
+
+  // ---- the trustees: each makes a part on their own device; only the public side with its proof comes here
+  setTrustees(id: string, role: string, names: readonly string[]): No { const v = this.votes.get(id)!, l = names.map((x) => x.trim()).filter(Boolean); if (!LiveElections.lead(role)) return "role"; if (v.trustees.some((t) => t.part)) return "parts_made"; if (l.length > VOTE.trustees.max) return "many_trustees"; v.trustees = l.map((name, i) => ({ index: i + 1, name, part: null, opened: null })); v.threshold = Math.floor(l.length / 2) + 1; return null; }
+  makePart(id: string, index: number): No {
+    const v = this.votes.get(id)!, t = v.trustees.find((x) => x.index === index); if (!t || v.trustees.length < VOTE.trustees.min) return "few_trustees"; if (t.part) return "parts_made"; if (v.state !== "set_up" && v.state !== "ready") return "locked";
+    const p = trusteePart(index, v.threshold, this.rng, id); if (!checkPart(p.public, id)) return "part_wrong"; t.part = p; return null;
+  }
+  hasKey(v: VgElection): boolean { return v.trustees.length >= VOTE.trustees.min && v.trustees.every((t) => t.part); }
+  key(v: VgElection): bigint { return jointKey(v.trustees.map((t) => t.part!.public)); }
+
+  // ---- voting sheets: made by one person, given by another
+  makeSheets(id: string, role: string, by: string, n: number): VgPaper[] | string {
+    const v = this.votes.get(id)!; if (!LiveElections.lead(role)) return "role"; if (!v.phones) return "no_phones"; if (voBallot(v.method) !== "choose") return "phone_one_choice"; if (!this.hasKey(v)) return "key_first"; if (v.state !== "ready" && v.state !== "open") return "roll_first";
+    if (v.giver && vgKey(v.giver) === vgKey(by)) return "same_giver"; if (v.maker && vgKey(v.maker) !== vgKey(by)) return "one_maker"; if (!Number.isSafeInteger(n) || n < 1 || n > DESK.sheets_at_once) return "sheets_many"; v.maker = by; const h = this.key(v), con = this.contest(v), out: VgPaper[] = [];
+    while (out.length < n) { const number = String(this.rng() % 10n ** BigInt(VOTER.phone.number_digits)).padStart(VOTER.phone.number_digits, "0"); if (v.sheets.has(number)) continue; out.push(voPhoneSheet(h, id, con, number, this.rng, v.pressure).made); v.sheets.set(number, { number, ref: null, stopped: false }); } return out;
+  }
+  giveSheet(id: string, by: string, number: string, ref: string): No {
+    const v = this.votes.get(id)!, s = v.sheets.get(number.replace(/\s/g, "")), who = v.roll.find((x) => vgKey(x.ref) === vgKey(ref)); if (v.state !== "ready" && v.state !== "open") return "locked"; if (vgKey(by) === vgKey(v.maker)) return "same_giver"; if (!s || s.stopped) return "no_sheet"; if (s.ref) return "sheet_given"; if (!who) return "not_on_roll";
+    for (const x of v.sheets.values()) if (x.ref === who.ref) x.stopped = true; s.ref = who.ref; v.giver = by; return null;
+  }
+  stopSheet(id: string, number: string): No { const s = this.votes.get(id)!.sheets.get(number); if (!s) return "no_sheet"; s.stopped = true; return null; }
+
+  // ---- while it is open
+  open(id: string, role: string, now: number): No { const v = this.votes.get(id)!; if (!LiveElections.lead(role)) return "role"; if (v.state !== "ready") return "roll_first"; if (!this.hasKey(v)) return "key_first"; if (vgStops(this.look(id, now)).length) return "not_ready"; v.state = "open"; v.sum = v.choices.map(() => [1n, 1n] as Ct); return null; }
+  running(v: VgElection, now: number): "soon" | "open" | "over" { return now < v.opens ? "soon" : now < v.closes ? "open" : "over"; }
+  /** A locked ballot from the cloud's list. It is checked again here; a voter is only marked as having voted. */
+  arrive(id: string, ref: string, ballot: readonly LockedContest[]): No { const v = this.votes.get(id)!; if (v.state !== "open") return "locked"; if (!v.roll.some((x) => x.ref === ref) || v.voted.has(ref)) return "not_on_roll"; if (!checkBallot(this.key(v), id, [this.contest(v)], ballot)) return "part_wrong"; this.take(v, ref, ballot[0]!.cts); return null; }
+  /** SANDBOX: a sample voter's vote, locked here so the emulator has something to count; a real one comes only through arrive. */
+  sampleVote(id: string, ref: string, values: readonly number[]): void { const v = this.votes.get(id)!, h = this.key(v); if (v.voted.has(ref)) return; if (v.rows) { v.rows.push([...values]); v.voted.add(ref); } else this.take(v, ref, values.map((n) => encrypt(h, n, this.rng()))); }
+  private take(v: VgElection, ref: string, cts: readonly Ct[]): void { v.sum = v.sum.map((s, i) => [(s[0] * cts[i]![0]) % VC_P, (s[1] * cts[i]![1]) % VC_P] as Ct); v.voted.add(ref); }
+  turnout(id: string): { voters: number; voted: number; bp: number; groups: [string, number, number][]; hidden: number } {
+    const v = this.votes.get(id)!, all: Record<string, number> = {}, got: Record<string, number> = {}; for (const x of v.roll) { all[x.group] = (all[x.group] ?? 0) + 1; if (v.voted.has(x.ref)) got[x.group] = (got[x.group] ?? 0) + 1; }
+    const g = vvGroups(all); return { voters: v.roll.length, voted: v.voted.size, bp: vvShareBp(v.voted.size, v.roll.length), groups: Object.entries(g.shown).map(([k, n]): [string, number, number] => [k, got[k] ?? 0, n]).sort((a, b) => a[0].localeCompare(b[0])), hidden: g.hidden };
+  }
+  remind(id: string, role: string): number | string { const v = this.votes.get(id)!; if (!LiveElections.lead(role)) return "role"; if (v.state !== "open") return "locked"; v.reminded++; return v.roll.filter((x) => !v.voted.has(x.ref) && x.contact).length; }
+  askLater(id: string, role: string, by: string, closes: number, reason: string): No { const v = this.votes.get(id)!; if (!LiveElections.lead(role)) return "role"; if (v.state !== "open") return "locked"; const why = vgLater(v.closes, closes, reason, by, "\0"); if (why) return why; v.asked = { by, closes, reason: reason.trim() }; return null; }
+  agreeLater(id: string, role: string, by: string): No { const v = this.votes.get(id)!, a = v.asked; if (!LiveElections.lead(role)) return "role"; if (!a) return "locked"; const why = vgLater(v.closes, a.closes, a.reason, a.by, by); if (why) return why; v.closes = a.closes; v.asked = null; return null; }
+  close(id: string, role: string, now: number): No { const v = this.votes.get(id)!; if (!LiveElections.lead(role)) return "role"; if (v.state !== "open") return "locked"; if (now < v.closes) return "still_open"; v.state = "closed"; v.closedAt = now; v.sheets.clear(); v.asked = null; return null; }
+
+  // ---- the count: a threshold of trustees opens the sum, each part with its proof
+  openPart(id: string, index: number): No {
+    const v = this.votes.get(id)!, t = v.trustees.find((x) => x.index === index); if (v.state !== "closed" || !t) return "locked"; if (t.opened) return "parts_made"; const cts = v.rows ? [] : v.sum, mine = v.trustees.reduce((a, p) => (a + shareFor(p.part!, index)) % VC_Q, 0n), pubs = v.trustees.map((x) => x.part!.public);
+    const parts = cts.map((ct, i) => partialOpen(index, mine, ct, this.rng, `${id}:${i}`)); if (!parts.every((p, i) => checkPartial(pubs, p, cts[i]!, `${id}:${i}`))) return "part_wrong"; t.opened = parts; return null;
+  }
+  opened(v: VgElection): number { return v.trustees.filter((t) => t.opened).length; }
+  count(id: string): No {
+    const v = this.votes.get(id)!, by = v.trustees.filter((t) => t.opened).slice(0, v.threshold); if (v.state !== "closed") return "locked"; if (by.length < v.threshold) return "more_trustees"; const most = Math.max(1, v.voted.size);
+    const values = v.rows ? v.rows.flat() : v.sum.map((ct, i) => combine(ct, by.map((t) => t.opened![i]!), most)), rules = { candidates: v.choices, method: v.method, seats: v.seats, seed: vcHex(sha256(voUtf(`${id}|${v.title}`))), majority: v.majority, members: v.roll.length, quorum: v.quorum_bp === null ? null : Math.ceil((v.quorum_bp * v.roll.length) / 10000) };
+    const r = countOpened(rules as Parameters<typeof countOpened>[0], v.rows ? "rows" : "totals", values) as VgResult; if (v.blank && !v.rows) r.blank = v.voted.size - values.reduce((a, b) => a + b, 0); v.result = r; v.state = "counted"; return null;
+  }
+  certify(id: string, role: string, by: string): No { const v = this.votes.get(id)!; if (!(DESK.roles.certify as readonly string[]).includes(role)) return "role"; if (v.state !== "counted") return "locked"; if (vgKey(by) === vgKey(v.by)) return "two_people"; v.state = "certified"; v.certifiedBy = by; return null; }
+  /** Half or another least share of the voters took part, by the vote's own rule. */
+  enough(v: VgElection): boolean { return v.quorum_bp === null || v.voted.size * 10000 >= v.quorum_bp * v.roll.length; }
+}

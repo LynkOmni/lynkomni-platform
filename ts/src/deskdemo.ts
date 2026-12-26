@@ -5,6 +5,7 @@ import { mkMayMove } from "./market.js";
 import type { MkStep } from "./market.js";
 import { parseAmount } from "./enterprise.js";
 import { MarketDesk } from "./marketdesk.js";
+import { MR, mrWeighed } from "./marketrules.js";
 import type { MsAsk, MsDesk, MsLook, MsOrder } from "./marketdesk.js";
 
 export interface DdGoods { name: string; price: number }
@@ -22,7 +23,8 @@ export function ddSample(goods: readonly DdGoods[], currency: string, now: numbe
   };
   const orders = [o("o1", "LOORD-7215-3380-1149", "placed", "delivery", true, 12 * min, [[0, 2], [3, 1]]), o("o2", "LOORD-4408-9172-6059", "placed", "pickup", false, 25 * min, [[4, 3]]),
     o("o3", "LOORD-1937-5526-8813", "accepted", "delivery", false, 70 * min, [[5, 1], [6, 4]]), o("o4", "LOORD-6602-1849-3378", "on_the_way", "delivery", true, 2 * hour, [[2, 2]]),
-    o("o5", "LOORD-3051-7794-2268", "failed", "delivery", false, 5 * hour, [[10, 2]], { why: "buyer_away", refund: "due" }), o("o6", "LOORD-9483-0617-5522", "received", "pickup", true, 2 * day, [[1, 2]])];
+    o("o5", "LOORD-3051-7794-2268", "failed", "delivery", false, 5 * hour, [[10, 2]], { why: "buyer_away", refund: "due" }), o("o7", "LOORD-5517-4302-8864", "accepted", "pickup", true, 40 * min, [[0, 2]], { rules: { weigh: [{ id: "w1", name: g(0).name, asked: 2000 }] } }), o("o8", "LOORD-2093-6648-1171", "placed", "pickup", false, 5 * min, [[8, 1]], { rules: { pharmacy: true, pharmacist: false } }),
+    o("o9", "LOORD-8840-1956-3300", "ready", "delivery", true, 65 * min, [[7, 1]], { rules: { hotBy: now - 60 } }), o("o10", "LOORD-6126-7703-4409", "ready", "pickup", true, 30 * min, [[9, 1]], { rules: { idCheck: true } }), o("o6", "LOORD-9483-0617-5522", "received", "pickup", true, 2 * day, [[1, 2]])];
   const item = (i: number, seen: number | null, seenChange: number | null, n: number, ordersChange: number | null, reviews: number, stars: number | null, was: number | null = null): MsDesk["items"][number] =>
     ({ name: g(i).name, seen, seenChange, orders: n, ordersChange, perHundred: seen === null ? null : Math.floor((2000 * n + seen) / (2 * seen)), money: n * g(i).price, currency, reviews, stars, price: g(i).price, priceWas: was });
   return { orders,
@@ -54,6 +56,11 @@ export class DeskDemo {
       const to: MkStep = a.to === "hand_over" || a.to === "done_online" ? "received" : a.to;
       if (mkMayMove(x.step, to, to === "received" ? "cloud" : "shop")) return;
       x.step = to; x.answerBy = null; if (a.reason) x.why = a.reason; if ((to === "refused" || to === "failed") && !x.cash) x.refund = "due"; return;
+    }
+    if (a.what === "made") { d.orders.find((y) => y.id === a.id)!.rules!.hotBy = o.now + MR.hot.minutes * 60; return; }
+    if (a.what === "weigh") {                                             // less comes off what the buyer pays; more is the shop's gift
+      const x = d.orders.find((y) => y.id === a.id)!, w = x.rules!.weigh!.find((y) => y.id === a.line)!, r = mrWeighed({ price: x.lines.find((l) => l.name === w.name)!.price, qty_milli: w.asked }, a.milli);
+      if ("why" in r) this.desk.R.tooLight(a.line); else { w.real = a.milli; x.total -= r.back; } return;
     }
     if (a.what === "problem") { const p = d.problems.find((y) => y.id === a.id)!, full = (a.outcome === "refund" && a.amount === p.most && p.want === "refund") || (a.outcome === "replace" && p.want === "replace"); p.answerBy = null; p.step = full ? "settled" : "offered"; if (full && a.outcome === "refund") this.owe(p.order, a.amount, p.currency, true); return; }
     if (a.what === "return") { const r = d.returns.find((y) => y.id === a.id)!, i = d.items.find((y) => y.name === r.item) ?? d.items[0]!; r.step = a.to; if (a.to === "back") this.owe(r.order, i.price, i.currency, false); return; }

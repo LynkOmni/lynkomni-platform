@@ -4,8 +4,12 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "179dce659afa94c830a64d5faa580f37276aab4a52c951d0a1bdbbfb581944f0",
+ "source_sha256": "f7f86e4863fdc6d73eda4288ba99e99b1b307eea45e837077a778622e9e0e947",
  "texts": {
+  "cdh_assist": "您好。我正在協助收銀員解答您的問題。",
+  "cdh_chat": "給顧客的協助聊天",
+  "cdh_person": "您好，我正在核對您的訂單。請稍候。",
+  "cdh_team": "收款",
   "ppl_after_payment": "付款後評分",
   "ppl_off": "關閉中",
   "ppl_on": "開啟",

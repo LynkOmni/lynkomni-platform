@@ -3,6 +3,7 @@
 import hashlib, hmac
 
 from core import vote_crypto as V
+from core.secrethash import code_hash
 
 REG = V.VOTE
 RULES = REG["voter"]
@@ -87,17 +88,48 @@ def open_number(vote_id, sheet, code, sealed):
     d = RULES["sheet"]["confirm_digits"]; return f"{(int(sealed) - _check_number(vote_id, sheet, code)) % 10 ** d:0{d}d}"
 
 
-def make_sheet(h, vote_id, contest, sheet, rng):
-    """One voter's sheet, made on the organiser's own printer with no internet: the paper, and what the cloud gets (no choice in it)."""
-    al, paper, rows = RULES["sheet"]["alphabet"], [], []
+def _one_choice(contest):
     if contest["values"][0] != 0 or len(contest["totals"]) > 2 or max(contest["totals"]) != contest["values"][-1]: raise ValueError("code sheets are for ballots with one choice")
+def _locked_row(h, vote_id, contest, option, rng):
+    vals = [contest["values"][-1] if k == option else 0 for k in range(contest["options"])]
+    return V.public_ballot(V.lock_ballot(h, vote_id, [contest], [vals], rng))
+def _sorted(rows): return sorted(rows, key=lambda r: r["print"])                                                # sorted, so the order says nothing
+def make_sheet(h, vote_id, contest, sheet, rng):
+    """One voter's sheet, made on the organiser's own printer with no internet: the paper, and what the cloud gets (no choice in it).
+    The spare set holds other locked ballots under the same codes, for a pressure code only."""
+    al, paper, made = RULES["sheet"]["alphabet"], [], []; _one_choice(contest)
     for i in range(contest["options"]):
         code = "".join(al[rng() % len(al)] for _ in range(RULES["sheet"]["code_length"])); number = rng() % 10 ** RULES["sheet"]["confirm_digits"]
-        vals = [contest["values"][-1] if k == i else 0 for k in range(contest["options"])]
-        ballot = V.public_ballot(V.lock_ballot(h, vote_id, [contest], [vals], rng))
+        made.append({"print": sheet_print(vote_id, sheet, code), "ballot": _locked_row(h, vote_id, contest, i, rng), "sealed": seal_number(vote_id, sheet, code, number)})
         paper.append({"option": i, "code": f"{code[:4]}-{code[4:]}", "check": f"{number:0{RULES['sheet']['confirm_digits']}d}"})
-        rows.append({"print": sheet_print(vote_id, sheet, code), "ballot": ballot, "sealed": seal_number(vote_id, sheet, code, number)})
-    return {"sheet": sheet, "paper": paper, "rows": sorted(rows, key=lambda r: r["print"])}                    # sorted, so the order says nothing
+    return {"sheet": sheet, "paper": paper, "rows": _sorted(made), "spare": _sorted([{**r, "ballot": _locked_row(h, vote_id, contest, i, rng)} for i, r in enumerate(made)])}
+
+
+# ---- voting sheets for a basic phone -------------------------------------------------------------------------------------------------
+def phone_who(number, pin): return f"{number}:{pin}"                                                            # what the codes are printed under: without the PIN nobody can look for them
+def make_phone_sheet(h, vote_id, contest, number, rng, second=False):
+    """One voting sheet for a phone with no apps, made with no internet and with no voter named. `made` goes on the paper, `sent` to the
+    cloud. Where a ballot may be left blank, that has a code too. A second PIN opens the same codes, with other locked ballots."""
+    P, S = RULES["phone"], RULES["sheet"]; _one_choice(contest); al, codes, paper = P["code_alphabet"], [], []
+    pins = []
+    while len(pins) < (2 if second else 1):
+        pin = f"{rng() % 10 ** P['pin_digits']:0{P['pin_digits']}d}"
+        if pin not in pins: pins.append(pin)
+    for i in [*range(contest["options"]), *([None] if 0 in contest["totals"] else [])]:
+        code = None
+        while code is None or code in [c for _, c, _ in codes]: code = "".join(al[rng() % len(al)] for _ in range(P["code_length"]))
+        n = rng() % 10 ** S["confirm_digits"]; codes.append((i, code, n)); paper.append({"option": i, "code": f"{code[:4]} {code[4:]}", "check": f"{n:0{S['confirm_digits']}d}"})
+    rows = [_sorted([{"print": sheet_print(vote_id, phone_who(number, pin), c), "ballot": _locked_row(h, vote_id, contest, i, rng), "sealed": seal_number(vote_id, phone_who(number, pin), c, n)} for i, c, n in codes]) for pin in pins]
+    return {"made": {"number": number, "pins": pins, "paper": paper}, "sent": {"number": number, "pins": [code_hash(p) for p in pins], "rows": rows}}
+
+
+def phone_text(text):
+    """A text message VOTE, the sheet number, the PIN and the code, with any spaces between the digits. None when it is not one."""
+    P = RULES["phone"]; t = str(text or "").strip(); w = P["text_word"]
+    if t[:len(w)].upper() != w or t[len(w):len(w) + 1].isalnum() and not t[len(w):len(w) + 1].isdigit(): return None
+    d = "".join(ch for ch in t[len(w):] if ch.isascii() and ch.isdigit()); a, b = P["number_digits"], P["number_digits"] + P["pin_digits"]
+    if len(d) != b + P["code_length"] or any(not (ch.isspace() or ch in "-." or ch.isascii() and ch.isdigit()) for ch in t[len(w):]): return None
+    return {"number": d[:a], "pin": d[a:b], "code": d[b:]}
 
 
 # ---- groups, sides and shares -------------------------------------------------------------------------------------------------------
