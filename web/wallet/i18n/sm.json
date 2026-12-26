@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "a07bf8a3bb82232e144bad899c6519c74d7625dea02f4f8b31e1879d3fa9bab3",
+ "source_sha256": "2cacc215aa9249087f2b3329daad087a1893f827febed56005834b2b60048e79",
  "texts": {
   "wl_add": "Faʻaopoopo",
   "wl_again": "Toe faʻatau",
@@ -70,6 +70,7 @@
   "wl_s_milk": "Susu",
   "wl_s_words": "Manuia lau kofe!",
   "wl_sample_gift": "Faʻataʻitaʻiga meaalofa",
+  "wl_say_from": "Taʻu atu e mai ia te aʻu",
   "wl_scan": "Siaki se mea i le meapuʻeata",
   "wl_self": "Siaki ma totogi e oe lava",
   "wl_self_why": "Siaki mea aʻo e faʻatau, totogi i lau telefoni ma ʻalofia le totogiga.",

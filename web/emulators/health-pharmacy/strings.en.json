@@ -112,5 +112,15 @@
  "ma_not_again": "Do not prescribe again",
  "role_doctor": "Doctor",
  "role_nurse": "Nurse",
- "role_pharmacist": "Pharmacist"
+ "role_pharmacist": "Pharmacist",
+ "rx_supplier": "Sample supplier",
+ "rx_s_ordered": "Sent",
+ "rx_s_promised": "Promised for {day}",
+ "rx_s_refused": "Refused",
+ "rx_s_short": "Too few arrived",
+ "rx_s_waits": "Waits for the internet",
+ "rx_unpack": "Count the delivery",
+ "rx_unpack_how": "Count every batch. What is missing or broken is told to the supplier.",
+ "rx_n_sent": "Sent: {n}",
+ "rx_from_supplier": "The supplier calls this batch back."
 }

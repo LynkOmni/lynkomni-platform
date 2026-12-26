@@ -1,0 +1,27 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "qu",
+ "native": "Runasimi",
+ "source_sha256": "23c13124cebbd9cd2dba61508564eb36ab662dfa0c9b719e506ee505fdcea090",
+ "texts": {
+  "ob_call": "Wakmanta waqyay",
+  "ob_cancel": "Mañakuyta tatichiy",
+  "ob_collected": "Hap'isqa",
+  "ob_look": "Yupayniykiqa risiwuykipim kachkan",
+  "ob_mark_ready": "Listo",
+  "ob_missed": "Mostradorpi tapukuy",
+  "ob_new": "Musuq mañakuy",
+  "ob_not_ready": "Manaraq listuchu",
+  "ob_page": "{n}, {total}manta",
+  "ob_prep_none": "Manam suyaq mañakuykuna kanchu",
+  "ob_preparing": "Wakichikuchkan",
+  "ob_ready": "Apanapaq listu",
+  "ob_ready_none": "Manaraq imapas listuchu",
+  "ob_say": "Mañakuy {n} listuñam. Hamuy apakunaykipaq.",
+  "ob_stale": "Kay pantallaqa manam musuqchasqachu. Mostradorpi tapukuy.",
+  "ob_undo": "Kutichiy",
+  "ob_wait": "Yaqa {n} minutu"
+ }
+}

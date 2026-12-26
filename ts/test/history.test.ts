@@ -1,7 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { moveKind, addressProblems, keyAction, leaveCheck, runScript, BrowserTrail, type WindowLike, type Device, type ViewState } from "../src/history.js";
+import { moveKind, addressProblems, keyAction, leaveCheck,  BrowserTrail, type WindowLike, type Device, type ViewState } from "../src/history.js";
+import { runScript } from "../src/historyscript.js";
 import { HISTORY_RULES as R } from "../src/history.generated.js";
 
 const root = new URL("../../..", import.meta.url).pathname;

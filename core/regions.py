@@ -14,7 +14,12 @@ SERVICES = ["pos", "accountant", "invoicing", "crm", "inventory", "dashboard", "
             "betting", "phone_owner_match", "age_id_check", "outside_sign_in",
             "travel_flights", "travel_stays", "travel_cars", "travel_activities", "travel_rail", "travel_esim", "travel_cover",
             "travel_partner_pay", "supplier_screening", "payroll_engine", "bank_feeds", "weather_data", "drone_zones", "vehicle_register", "document_reading", "tax_filing", "mail_calendar", "official_warnings",
-            "campaign_email", "campaign_text", "check_identity", "check_registry", "check_bank_account", "data_copy", "cloud_events", "app_charges"]
+            "campaign_email", "campaign_text", "ads_outside", "check_identity", "check_registry", "check_bank_account", "data_copy", "cloud_events", "app_charges", "toll_network", "emission_register"]
+# LYNKADS (owner, 2026-12-25): "ads_outside" (adverts on Facebook, Google, TikTok and the other outside platforms, in the business's own
+# account there) is off until a platform is signed (services/ad_platforms.py); adverts inside LynkOmni keep their own flag "ads".
+# GATE UPDATE (blueprint 90, section 9): "toll_network" (one tag on other operators' toll roads) and "emission_register" (a vehicle's
+# official emission class) are LynkGate's partner parts, off until signed in the country (services/gate_partners.py); every gate and car
+# park works without them, and a zone keeps its own list of classes meanwhile.
 # CAMPAIGNS (enterprise step 11, 2026-12-23): "campaign_email" and "campaign_text" (the partners that send a business's own marketing
 # messages; the business pays) are off until one is signed in the country (services/campaign_partners.py); in-app messages work everywhere.
 # LYNKID (section 7, 2026-12-24): "data_copy" (a copy of the person's own data sent to their own cloud storage; nobody pays, the storages' own

@@ -1,0 +1,20 @@
+{
+ "version": 1,
+ "agreed": "SEO UPDATE (owner, 28 November 2026, master blueprint 97; build table 97.6), built in section 7",
+ "rule": "How people find you: the business's own report inside LynkGrow, with no price of its own. It counts openings of the shop's public pages and what was done there, only as totals. Nobody is followed: no person, device, address on the internet or cookie is kept, and a robot's visit is not counted. A group below hide_below is never shown, nor the next one when the first could be worked out from it. A figure with nothing behind it is never invented, and a change is shown only when both times have enough visits.",
+ "ways": ["search", "market", "map", "link", "code", "message", "typed"],
+ "acts": ["order", "chat", "directions", "call"],
+ "hide_below": 5,
+ "keep_days": 800,
+ "periods": {"month": 30, "week": 7, "day": 1},
+ "tiers": {
+  "free": {"periods": ["month"], "parts": []},
+  "plus": {"periods": ["month"], "parts": ["ways", "pages", "acts"]},
+  "pro": {"periods": ["month", "week"], "parts": ["ways", "pages", "acts", "countries", "languages", "tips"]},
+  "max": {"periods": ["month", "week", "day"], "parts": ["ways", "pages", "acts", "countries", "languages", "tips", "days", "compare", "download"]}
+ },
+ "may": ["owner", "manager"],
+ "tips": {"at_most": 3, "language_share_bp": 1000},
+ "search_hosts": ["google", "bing", "duckduckgo", "yahoo", "yandex", "baidu", "ecosia", "qwant", "naver", "seznam", "startpage", "brave"],
+ "robot_words": ["bot", "crawler", "spider", "preview", "monitor"]
+}

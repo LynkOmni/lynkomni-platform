@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "a6a2b38e8bdeb0251dad275d89f414adccaf152c3ad6ecc581f9c9de09a22bbd",
+ "source_sha256": "b5fd09bc7a9a1623ff4fa7e45c07cf40905eadaa7be8d42dc0f092ee2c6ad5a8",
  "texts": {
   "bh_alone": "Pas d'Internet. Ce téléphone ne connaît que les billets qu'il a contrôlés lui-même.",
   "bh_already": "Ce billet est déjà enregistré.",
@@ -40,6 +40,15 @@
   "bh_room": "Votre chambre : {name}",
   "bh_scan": "Scanner un billet",
   "bh_started": "C'est commencé",
+  "bh_tr_alone": "Pas d’internet. Ce téléphone a la liste de ce trajet.",
+  "bh_tr_at": "Nous sommes à",
+  "bh_tr_off": "Descendent ici : {n}",
+  "bh_tr_on": "À bord : {n}",
+  "bh_tr_open": "Billets d’un trajet",
+  "bh_tr_other": "Ce billet est pour un autre trajet.",
+  "bh_tr_seat": "Place {seat}, jusqu’à {stop}",
+  "bh_tr_stop": "Ce billet n’est pas pour cette partie du trajet.",
+  "bh_tr_wait": "Doivent encore monter ici : {n}",
   "bh_wait": "Trop de codes faux. Attendez {n} secondes.",
   "bh_wait_how": "Vérifiez ensuite le code et réessayez."
  }
