@@ -2,7 +2,8 @@
  *  the seller's own rule for that area only, today or by a rule kept with an earlier sale. An engine never works out the discount itself. */
 import type { LiveSaver, StLine, StRule } from "./savertool.js";
 
-export interface SdThing { id: string; price: number }
+/** `cost`: what the seller paid for it, where it is known, so the rule never sells below it. */
+export interface SdThing { id: string; price: number; cost?: number }
 export interface SdToday { pay: number; saved: number; count: number; percent: number; lines: readonly number[]; rule: unknown }
 export interface SaverDoor { today(day: string, things: readonly SdThing[], branch?: string): SdToday | null; under(rule: unknown, things: readonly SdThing[]): number }
 export interface SdAdded { price: number; off: number; count: number; rule: unknown }

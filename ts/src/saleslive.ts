@@ -4,6 +4,7 @@
  *  with credit notes for no more than was invoiced. Every document names the one before it, so a quote can be followed to the
  *  ledger. LynkCRM reads these through its customer page and never writes them. Money is whole minor units, quantities whole
  *  thousandths, discounts basis points. Printed numbers run per series (Q, SO, DN, INV, RMA, CN). */
+import type { SaverDoor } from "./saverdoor.js";
 import { O2C } from "./o2c.generated.js";
 import { mulDiv } from "./books.js";
 import type { LiveBooks } from "./acclive.js";
@@ -17,7 +18,8 @@ export interface SalesPerson { id: string; role: string }
 export interface Res { ok: boolean; why?: string; id?: string }
 export interface Profile { name: string; limit: number; terms: number; billTo: string; shipTo: string; payer: string; hold: boolean; country: string; business: boolean; taxNumber: string }
 export interface PriceItem { sku: string; price: number; taxCode: string; goods: boolean; wh: string }
-export interface QLine { sku: string; qty: number; price: number; discBp: number; bundle?: string; book?: string; /** The promotion the line was given on its day (SD-002): kept on the line with its name. */ promo?: { id: string; name: string; offBp: number } }
+export interface QLine { sku: string; qty: number; price: number; discBp: number; bundle?: string; book?: string; /** The promotion the line was given on its day (SD-002): kept on the line with its name. */ promo?: { id: string; name: string; offBp: number };
+  /** What the seller's own LynkSaver rule took off this line (off of its list price), in place of every other discount. */ saver?: { off: number; of: number; count: number; percent: number; rule: unknown; cost?: number } }
 /** A promotion (catalog/o2c.v1.json promotions): a percentage off one item or every item ("*") from a minimum quantity between two days. */
 export interface Promotion { id: string; name: string; sku: string; minQty: number; offBp: number; from: string; to: string; by: string; ended: string | null }
 export interface Quote { no: string; version: number; customer: string; lines: QLine[]; orderDiscBp: number; state: typeof O2C.quote.states[number]; by: string; approvals: string[]; prev: string | null; day: string; validUntil: string; order: string | null; sign?: string | null }
@@ -117,13 +119,35 @@ export class LiveSales {
     return p ? { ...rest, promo: { id: p.id, name: p.name, offBp: p.offBp } } : rest;
   }
 
+  /** The seller's own LynkSaver rule on the different items of one order, as a door (ts/src/saverdoor.ts, area lynkstock.orders). */
+  saver: SaverDoor | null = null;
+  private listOf = (l: QLine): number => mulDiv(l.qty, l.price, 1000);
+  /** The whole order at the better of the two: its promotions and discounts, or LynkSaver; never both. */
+  private withSaver(lines: readonly QLine[], disc: number): QLine[] {
+    const plain = lines.map(({ saver: _old, ...l }): QLine => l), t = this.saver ? plain.map((l) => { const p = this.price(l.sku), unit = p && p.goods !== false ? this.stock.avgCost(l.sku, p.wh) : 0; return { id: l.sku, price: this.listOf(l), ...(unit ? { cost: mulDiv(l.qty, unit, 1000) } : {}) }; }) : [];
+    const q = t.length && t.every((x) => x.price > 0) ? this.saver!.today(this.today(), t) : null; if (!q || q.pay >= plain.reduce((s, l) => s + this.lineNet(l, disc), 0)) return plain;
+    return plain.map((l, i) => ({ ...l, saver: { off: t[i]!.price - q.lines[i]!, of: t[i]!.price, count: q.count, percent: q.percent, rule: q.rule, ...(t[i]!.cost === undefined ? {} : { cost: t[i]!.cost! }) } }));
+  }
+  /** The net of the units from `a` to `b` of a line, so that parts of a delivery always add up to the line. */
+  private netPart(l: QLine, a: number, b: number, disc: number): number { return l.saver ? this.lineNet({ ...l, qty: b }, disc) - this.lineNet({ ...l, qty: a }, disc) : this.lineNet({ ...l, qty: b - a }, disc); }
+  /** With LynkSaver a return is credited what all cost less the price of what is kept, by the rule of that day, shared over what came back. */
+  private saverBack(iv: Invoice, o: Order, lines: readonly { line: number; qty: number }[]): Map<number, number> | null {
+    const rule = o.lines.find((l) => l.saver)?.saver?.rule; if (!this.saver || !rule) return null;
+    const back = (i: number): number => this.invoices.filter((x) => x.order === o.no).reduce((n, x) => n + this.returnedQty(x.no, i), 0), now = (i: number): number => lines.filter((x) => x.line === i).reduce((n, x) => n + x.qty, 0);
+    const cost = (left: (l: QLine, i: number) => number): number => this.saver!.under(rule, o.lines.flatMap((l, i) => { const q = left(l, i); return q > 0 ? [{ id: l.sku, price: mulDiv(q, l.price, 1000), ...(l.saver?.cost === undefined ? {} : { cost: mulDiv(l.saver.cost, q, l.qty) }) }] : []; }));
+    const had = this.returns.filter((r) => r.invoice === iv.no).reduce((n, r) => n + r.net, 0), all = Math.max(0, Math.min(iv.net - had, cost((l, i) => l.qty - back(i)) - cost((l, i) => l.qty - back(i) - now(i))));
+    const each = lines.map((x) => { const il = iv.lines.find((l) => l.line === x.line)!; return mulDiv(il.net, x.qty, il.qty); }), sum = each.reduce((a, b) => a + b, 0), out = new Map<number, number>(); let run = 0, done = 0;
+    lines.forEach((x, k) => { run += each[k]!; const upto = sum ? mulDiv(all, run, sum) : 0; out.set(k, upto - done); done = upto; }); return out;
+  }
+
   // ---- money on a line ------------------------------------------------------------------------------------------------------
   /** A line's net: the promotion first, then the line discount, then the order discount, each in whole minor units. */
   lineNet(l: QLine, orderDiscBp: number): number {
+    if (l.saver) { const full = mulDiv(l.qty, l.price, 1000); return full - mulDiv(full, l.saver.off, l.saver.of); }
     const list = mulDiv(l.qty, l.price, 1000), gross = list - mulDiv(list, l.promo?.offBp ?? 0, 10000), afterLine = gross - mulDiv(gross, l.discBp, 10000);
     return afterLine - mulDiv(afterLine, orderDiscBp, 10000);
   }
-  deepest = (q: { lines: readonly QLine[]; orderDiscBp: number }): number => Math.max(0, ...q.lines.map((l) => combinedBp(l.discBp, q.orderDiscBp)));
+  deepest = (q: { lines: readonly QLine[]; orderDiscBp: number }): number => Math.max(0, ...q.lines.filter((l) => !l.saver).map((l) => combinedBp(l.discBp, q.orderDiscBp)));
   quoteNet = (q: Quote): number => q.lines.reduce((s, l) => s + this.lineNet(l, q.orderDiscBp), 0);
   private linesProblem(lines: readonly QLine[], orderDiscBp: number): string | null {
     if (!lines.length) return "so_why_lines";
@@ -138,9 +162,10 @@ export class LiveSales {
   // ---- quotes (SD-002) -------------------------------------------------------------------------------------------------------
   quote(o: { customer: string; lines: { sku: string; qty: number; price?: number; discBp?: number; bundle?: string }[]; orderDiscBp?: number; by: string }): Res {
     if (!this.profile(o.customer)) return { ok: false, why: "so_why_customer" };
-    const lines: QLine[] = o.lines.map((l) => { const from = this.cpq?.priceFor(o.customer, l.sku, this.today()); return this.withPromo({ sku: l.sku, qty: l.qty, price: l.price ?? from?.price ?? this.price(l.sku)?.price ?? -1, discBp: l.discBp ?? 0, ...(l.bundle ? { bundle: l.bundle } : {}), ...(from?.book ? { book: from.book } : {}) }, this.today()); });
+    let lines: QLine[] = o.lines.map((l) => { const from = this.cpq?.priceFor(o.customer, l.sku, this.today()); return this.withPromo({ sku: l.sku, qty: l.qty, price: l.price ?? from?.price ?? this.price(l.sku)?.price ?? -1, discBp: l.discBp ?? 0, ...(l.bundle ? { bundle: l.bundle } : {}), ...(from?.book ? { book: from.book } : {}) }, this.today()); });
     const why = this.linesProblem(lines, o.orderDiscBp ?? 0);
     if (why) return { ok: false, why };
+    lines = this.withSaver(lines, o.orderDiscBp ?? 0);
     const no = this.next("Q"), day = this.today();
     this.quotes.push({ no, version: 1, customer: o.customer.trim(), lines, orderDiscBp: o.orderDiscBp ?? 0, state: "draft", by: o.by, approvals: [], prev: null, day, validUntil: dayAdd(day, O2C.quote.valid_days), order: null });
     this.note("quote", no, null, o.by);
@@ -205,7 +230,7 @@ export class LiveSales {
     const lines = change.lines ?? q.lines, disc = change.orderDiscBp ?? q.orderDiscBp, why = this.linesProblem(lines, disc);
     if (why) { q.state = this.quotes.find((x) => x.prev === q.no) ? "revised" : "issued"; return { ok: false, why }; }
     if (q.sign && this.signer) this.signer.cancel(q.sign, by);
-    const nv: Quote = { ...q, sign: null, no: `${q.no.split("/")[0]}/${q.version + 1}`, version: q.version + 1, lines: lines.map((l) => (l.promo ? { ...l } : this.withPromo(l, this.today()))), orderDiscBp: disc, state: "draft", by, approvals: [], prev: q.no, day: this.today(), validUntil: dayAdd(this.today(), O2C.quote.valid_days) };
+    const nv: Quote = { ...q, sign: null, no: `${q.no.split("/")[0]}/${q.version + 1}`, version: q.version + 1, lines: this.withSaver(lines.map((l) => (l.promo ? { ...l } : this.withPromo(l, this.today()))), disc), orderDiscBp: disc, state: "draft", by, approvals: [], prev: q.no, day: this.today(), validUntil: dayAdd(this.today(), O2C.quote.valid_days) };
     this.quotes.push(nv); this.note("quote", nv.no, q.no, by);
     return { ok: true, id: nv.no };
   }
@@ -225,7 +250,7 @@ export class LiveSales {
     return this.books.owedBy(p) + open;
   }
   private uninvoicedValue(o: Order): number {
-    return o.lines.reduce((s, l) => { const left = l.qty - l.invoiced; if (left <= 0) return s; const net = this.lineNet({ ...l, qty: left }, o.orderDiscBp); return s + net + this.taxOf(o.customer, l.sku, net); }, 0);
+    return o.lines.reduce((s, l) => { const left = l.qty - l.invoiced; if (left <= 0) return s; const net = this.netPart(l, l.invoiced, l.qty, o.orderDiscBp); return s + net + this.taxOf(o.customer, l.sku, net); }, 0);
   }
   private taxOf(customer: string, sku: string, net: number): number { const parts = this.taxParts(customer, sku, net, this.today()); return parts ? parts.reduce((s, x) => s + x.tax, 0) : 0; }
   private taxParts(customer: string, sku: string, net: number, day: string): TaxedLine[] | null {
@@ -259,7 +284,7 @@ export class LiveSales {
     if (!this.profile(o.customer)) return { ok: false, why: "so_why_customer" };
     const why = this.linesProblem(o.lines, o.orderDiscBp ?? 0);
     if (why) return { ok: false, why };
-    if (!o.quote) o = { ...o, lines: o.lines.map((l) => this.withPromo(l, this.today())) };   // a direct order takes promotions on its day
+    if (!o.quote) o = { ...o, lines: this.withSaver(o.lines.map((l) => this.withPromo(l, this.today())), o.orderDiscBp ?? 0) };   // a direct order takes promotions on its day
     const no = this.next("SO"), disc = o.orderDiscBp ?? 0;
     const value = o.lines.reduce((s, l) => { const n = this.lineNet(l, disc); return s + n + this.taxOf(o.customer, l.sku, n); }, 0);
     const holdWhy = this.creditChecks(o.customer, value);
@@ -327,7 +352,7 @@ export class LiveSales {
     o.lines.forEach((l, i) => {
       const qty = l.delivered - l.invoiced;
       if (qty <= 0) return;
-      const net = this.lineNet({ ...l, qty }, o.orderDiscBp), parts = this.taxParts(o.customer, l.sku, net, day) ?? [];
+      const net = this.netPart(l, l.invoiced, l.invoiced + qty, o.orderDiscBp), parts = this.taxParts(o.customer, l.sku, net, day) ?? [];
       const dn = [...this.deliveries].reverse().find((d) => d.order === no && d.lines.some((x) => x.line === i))?.no ?? "";
       lines.push({ line: i, sku: l.sku, qty, net, parts, delivery: dn });
     });
@@ -385,9 +410,10 @@ export class LiveSales {
     }
     const rma = this.next("RMA"), cn = this.next("CN"), day = this.today();
     let net = 0; const taxes = new Map<string, number>(); let cost = 0;
-    for (const x of lines) {
-      const il = iv.lines.find((l) => l.line === x.line)!; net += mulDiv(il.net, x.qty, il.qty);
-      for (const p of il.parts) if (p.tax) taxes.set(p.account, (taxes.get(p.account) ?? 0) + mulDiv(p.tax, x.qty, il.qty));
+    const bySaver = this.saverBack(iv, o, lines);
+    for (const [k, x] of lines.entries()) {
+      const il = iv.lines.find((l) => l.line === x.line)!, part = bySaver?.get(k); net += part ?? mulDiv(il.net, x.qty, il.qty);
+      for (const p of il.parts) if (p.tax) taxes.set(p.account, (taxes.get(p.account) ?? 0) + (part === undefined ? mulDiv(p.tax, x.qty, il.qty) : il.net ? mulDiv(p.tax, part, il.net) : 0));
     }
     const tax = [...taxes.values()].reduce((s, n) => s + n, 0);
     // the books say yes before anything goes back on the shelf, so a refused return changes nothing at all

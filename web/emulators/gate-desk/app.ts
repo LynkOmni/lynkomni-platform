@@ -107,7 +107,7 @@ function payHtml(due: number): string {
   return `${error("given", "gGiven")}<div class="acts" role="group" aria-label="${esc(t("tendered"))}">${gvNotes(due).map((n) => `<button class="secondary" data-act="given:${n}" aria-pressed="${g === n}">${esc(money(n))}</button>`).join("")}</div>
     ${field("gGiven", "given", "tendered", gvTyped(due, decimals()), F.given, "decimal")}<p class="back" id="gBack">${esc(back ? t("ga_give_back", { amount: money(back) }) : "")}</p><div class="acts"><button class="primary" data-act="pay:cash">${esc(t("ga_take_cash"))}</button>${others}<button class="secondary" data-act="drop">${esc(t("cancel"))}</button></div>`;
 }
-const due = (): number => { const [k, id] = F.pick.split(":"); return k === "item" ? DESK.items.find((i) => i.id === id)?.price ?? 0 : PL.areas.find((a) => a.id === PL.permits.find((p) => p.id === id)?.area)?.price ?? 0; };
+const due = (): number => { const [k, id] = F.pick.split(":"); return k === "item" ? DESK.items.find((i) => i.id === id)?.price ?? 0 : (id && PL.permits.some((p) => p.id === id) ? PL.permitPrice(id).price : 0); };
 function sellView(): string {
   const one = DESK.items.find((i) => F.pick === `item:${i.id}`), rows = [...DESK.sales].reverse().slice(0, 6);
   return `<div class="cols">${DESK.items.filter((i) => i.on).map((i) => `<section class="col" aria-labelledby="i_${i.id}"><h3 id="i_${i.id}">${esc(label(i.name))}</h3><p>${esc(money(i.price))}</p>${i.kind === "pass" ? `<p class="sub">${esc(t("ga_d_days", { n: i.days }))}</p>` : ""}<button class="${one?.id === i.id ? "secondary" : "primary"}" data-act="pick:item:${i.id}" aria-pressed="${one?.id === i.id}"${CARDS.length ? " disabled" : ""}>${esc(t("ga_d_sell"))}</button></section>`).join("")}</div>

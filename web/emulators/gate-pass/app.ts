@@ -82,7 +82,7 @@ function act(a: string): void {
 function provider(): boolean {
   if (!PAY || !S.online || Date.now() - PAY.at < 1800) return false;
   const ok = !S.fail, id = PAY.id; PAY = null; F.way = "";
-  if (id === "permit") { const p = M.permit(AREA); if (ok && p) PL.take(p.id, 3000, "m1"); } else G.answered(id, ok);
+  if (id === "permit") { const p = M.permit(AREA); if (ok && p) PL.take(p.id, PL.permitPrice(p.id).price, "m1"); } else G.answered(id, ok);
   if (ok) Object.assign(F, { pay: "", adding: false, text: "" }); else F.msg = "ga_k_failed";
   return true;
 }

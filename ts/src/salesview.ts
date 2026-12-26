@@ -259,7 +259,8 @@ export class SalesView {
         <div class="acl-acts">${this.btn("savebundle", "cpq_save_bundle", "primary")}</div></section>`;
   }
   // ---- Promotions (SD-002; catalog/o2c.v1.json promotions) ------------------------------------------------------------------
-  private promoNote(lines: readonly { promo?: { name: string; offBp: number } }[]): string {
+  private promoNote(lines: readonly { promo?: { name: string; offBp: number }; saver?: { count: number; percent: number } }[]): string {
+    const sv = lines.find((l) => l.saver)?.saver; if (sv) return `<br><span class="note" data-names="off">LynkSaver ${soEsc(String(sv.count))}: ${soEsc(String(sv.percent))}%</span>`;
     const names = [...new Set(lines.filter((l) => l.promo).map((l) => `${l.promo!.name} ${soPct(l.promo!.offBp)}%`))];
     return names.length ? `<br><span class="note">${soEsc(this.t("so_promo_given", { names: names.join(", ") }))}</span>` : "";
   }

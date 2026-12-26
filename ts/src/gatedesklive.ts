@@ -53,7 +53,7 @@ export class LiveGateDesk {
   /** The season permit somebody was offered, paid at the desk. */
   permit(id: string, way: GtWay, by: string, given = 0): GtRes & GtPayParts {
     this.h.tick(); const p = this.h.permits.find((q) => q.id === id); if (!p) return gkNo("no_permit"); if (!this.may(by, "booth")) return gkNo("not_allowed"); if (p.state !== "offered") return gkNo(p.state === "waiting" ? "not_yet" : "offer_over"); if (this.paid(id)) return gkNo("already");
-    const a = this.h.areas.find((q) => q.id === p.area)!; return this.sale({ site: a.site, kind: "permit", ref: id, name: p.who, plate: "", way, amount: a.price, by }, given);
+    const a = this.h.areas.find((q) => q.id === p.area)!; return this.sale({ site: a.site, kind: "permit", ref: id, name: p.who, plate: "", way, amount: this.h.permitPrice(id).price, by }, given);
   }
   private car(site: string, ticket: string): string { const c = this.g.codeOf(`VALET${ticket}`); return ticket.trim() && c ? this.h.valet.find((v) => v.site === site && v.code === c && v.state !== "given")?.id ?? "" : ""; }
   /** Paid, or being paid, for a permit or a valet car. */
