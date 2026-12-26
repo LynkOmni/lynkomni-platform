@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "b24213de37cb349bf84ada293054a73d714a29822a4ea47309142a18ed1fceeb",
+ "source_sha256": "6811b4c4b990f333e5186816320a0870784f814ba0448c000ee8d1c034acd26d",
  "texts": {
   "seo_desc_www-about": "LynkOmni hjelper deg å drive bedriften din, styre pengene dine og livet ditt, alt i én app, på nett eller uten nett. Fra CruxOmni Group.",
   "seo_desc_www-about-facts": "Hvert tall på denne siden kommer fra våre egne registre. Du kan gjerne sitere siden.",
@@ -309,6 +309,7 @@
   "ws_cb_plan": "Hvilken plan passer for meg?",
   "ws_cb_plan_text": "Bruk planfinneren på prissiden. Kryss av for det du trenger, så nevner den planene som passer.",
   "ws_choose": "Velg {tier}",
+  "ws_ck_ad_places": "Stedene du har lagret for annonsene dine",
   "ws_ck_app_files": "Tar vare på appens egne filer så den åpner raskt og virker uten nett",
   "ws_ck_books": "Bedriftens regnskap, lagret på denne enheten til skyen har det",
   "ws_ck_choices": "Dine valg",
@@ -318,6 +319,7 @@
   "ws_ck_cleared": "Innstillinger fjernet på denne enheten: {n}.",
   "ws_ck_coming": "Det som kommer snart, så det ringer uten internett",
   "ws_ck_data_meter": "Mobildataene dine denne måneden og grensen din",
+  "ws_ck_desk_waiting": "Bestillinger gjort ved skranken din, lagret på denne enheten til skyen har dem",
   "ws_ck_device_key": "En nøkkel som låser svarene dine som venter, så ingen andre kan lese dem",
   "ws_ck_device_only": "Bare på denne enheten",
   "ws_ck_draft": "Tar vare på det du skrev og ikke har sendt ennå",
@@ -338,6 +340,8 @@
   "ws_ck_kind_optional_about": "Alt som ikke trengs og ikke er ditt eget valg, er av til du sier ja.",
   "ws_ck_kind_your_choice": "Dine egne valg",
   "ws_ck_kind_your_choice_about": "De husker valg du har gjort, så du slipper å gjøre dem igjen på denne enheten. Fjern innstillingene mine sletter dem.",
+  "ws_ck_layout_films": "At du har sett de korte filmene om oppsett",
+  "ws_ck_layouts_waiting": "Oppsett du har laget, lagret på denne enheten til skyen har dem",
   "ws_ck_lead": "LynkOmni sporer ingen, så det finnes ingen banner for informasjonskapsler. Her er alt LynkOmni lagrer på enheten din, og hvorfor.",
   "ws_ck_map": "Kartfargene, avstandene og stemmevalget ditt",
   "ws_ck_map_areas": "Kartområdene du har tegnet eller lagret for bruk uten internett",
@@ -1235,10 +1239,6 @@
   "ws_wo_title": "Utstyr som fungerer med LynkOmni",
   "ws_wo_used": "Brukes av",
   "ws_year": "{price} i året",
-  "ws_yearly": "Årlig",
-  "ws_ck_ad_places": "Stedene du har lagret for annonsene dine",
-  "ws_ck_desk_waiting": "Bestillinger gjort ved skranken din, lagret på denne enheten til skyen har dem",
-  "ws_ck_layout_films": "At du har sett de korte filmene om oppsett",
-  "ws_ck_layouts_waiting": "Oppsett du har laget, lagret på denne enheten til skyen har dem"
+  "ws_yearly": "Årlig"
  }
 }
