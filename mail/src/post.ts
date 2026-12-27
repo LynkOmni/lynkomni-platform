@@ -6,7 +6,8 @@ import type { Arrival, Job, Mailbox, Mark } from "./mailbox.js";
 import type { Keeper } from "./store.js";
 import { MAX_HOPS, NO_PROOF, PASSED, addTop, toParcel, type Proof } from "./parcel.js";
 import { addressesIn, type Trip } from "./letter.js";
-import { htmlWords } from "./mime.js";
+import { htmlWords, readMail } from "./mime.js";
+import { isTicket, ticketsIn, withTicket, type HelpDesk } from "./ticket.js";
 import { clean, escapeText } from "./clean.js";
 import { makeSignature } from "./signature.js";
 import { PHOTO_MOST, readPicture } from "./picture.js";
@@ -21,6 +22,8 @@ export interface Outgoing { key: string; mailbox: string; from: string; to: stri
 export interface World {
   registry(): Far<Registry>; company(id: string): Far<Company>; mailbox(company: string, id: string): Far<Mailbox>; keeper(company: string, branch: string): Keeper;
   send(company: string, m: Outgoing): Promise<void>; alert(company: string, mailbox: string, family: string, vip: boolean): Promise<void>;
+  /** The help desk of this mailbox's business. Null when it has none, or its plan has no tickets; an error when it can't be reached just now, and then it is asked again. */
+  desk?(company: string, mailbox: string): Promise<HelpDesk | null>;
   /** Tells the host that this mailbox has work to do now. */
   wake(company: string, mailbox: string): Promise<void>;
 }
@@ -68,7 +71,7 @@ export class PostRoom {
   private async keep(company: string, box: MailboxInfo, raw: Uint8Array, parcel: Parameters<Mailbox["deliver"]>[0], how: Arrival): Promise<boolean> {
     const k = this.w.keeper(company, box.branch), key = k.key(parcel.family);
     await k.hold(key, box.id, how.now); await k.save(key, raw);
-    return (await this.w.mailbox(company, box.id).deliver({ ...parcel, raw: key }, how)).jobs > 0;
+    return (await this.w.mailbox(company, box.id).deliver({ ...parcel, raw: key }, { ...how, desk: box.kind === "desk" })).jobs > 0;
   }
 
   /** Does what a mailbox wrote down. Safe to stop at any moment and to run twice. Returns how many jobs were done. */
@@ -101,6 +104,12 @@ export class PostRoom {
         const raw = buildMail({ from: who, to: [to], subject: a.subject || `Re: ${m.subject}`, text: [text, sig?.text].filter(Boolean).join("\n\n"), ...(page ? { html: page + (sig?.html ? `<br>${sig.html}` : "") } : {}), files: page ? sig?.files ?? [] : [], date: now, mid: `auto.${family}@${domainOf(as)}`, refs: [...m.info.refs, m.info.mid], more: [["Auto-Submitted", "auto-replied"], ["X-Auto-Response-Suppress", "All"], ["Precedence", "auto_reply"]] });
         await this.w.send(c, { key: `auto:${family}`, mailbox: me.id, from: "", to: [to.address], raw }); return [];
       }
+      case "ticket": {
+        const m = await box.message(family); if (me.kind !== "desk" || !m) return []; const desk = await this.w.desk?.(c, me.id); if (!desk) return []; if (!(await box.ticketTurn(family))) throw new MailError("ticket_waits", family);
+        const raw = await k.read(m.raw), mail = raw ? readMail(raw) : null, own = String(d["mine"] ?? ""), wroteTo = String(d["to"] ?? ""), number = await box.ticketOf(family);
+        const got = (await desk.take({ key: `${c}/${me.id}/${family}`, company: c, mailbox: me.id, at: m.at, from: m.from, to: m.info.to, wroteTo, subject: m.subject, text: (mail?.text || htmlWords(mail?.html ?? "")).slice(0, 100_000), files: m.info.files.filter((f) => !f.inline).map((f) => ({ name: f.name, size: f.size })), number, says: own ? [] : ticketsIn(m.subject, wroteTo).filter((x) => x !== number), proven: own !== "" || m.info.proof.dmarc === "pass", mine: own })).number;
+        if (!isTicket(got)) throw new MailError("ticket_wrong", got.slice(0, 60)); await box.setTicket(family, got, now); return [];
+      }
       case "files": await k.dropFile(String(d["key"])); return [];
       case "post": {
         const l = await box.leaves(String(d["id"]), now); if (!l) return [];
@@ -108,7 +117,7 @@ export class PostRoom {
         for (const f of w.files) { const bytes = await k.readFile(f.key); if (!bytes) throw new MailError("file_missing", f.name); files.push({ name: f.name, type: f.type, bytes, ...(f.cid ? { cid: f.cid } : {}) }); }
         const sig = w.signature === "" ? null : await this.signature(c, me, box, k, from, l.who, w.answers !== "", w.signature), own = w.text || htmlWords(w.html), text = [own, sig?.text, w.quote?.text].filter(Boolean).join("\n\n"); files.push(...(sig && !w.plain ? sig.files : []));
         const page = (h: string): string => clean(h, { keepCid: true, pictures: "show", via: (u) => u }).html, html = w.plain || !(w.html || sig?.html || w.quote?.html) ? "" : [w.html ? page(w.html) : `<div style="white-space:pre-wrap">${escapeText(own)}</div>`, sig?.html, w.quote?.html ? page(w.quote.html) : w.quote?.text ? `<div style="white-space:pre-wrap">${escapeText(w.quote.text)}</div>` : ""].filter(Boolean).join("<br>");
-        const raw = buildMail({ from: { name: w.name || me.name, address: from }, to: w.to, cc: w.cc, replyTo: w.replyTo, subject: w.subject, text, ...(html ? { html } : {}), date: l.due ?? now, mid: `${l.id}@${domainOf(from)}`, refs: w.refs, files });
+        const raw = buildMail({ from: { name: w.name || me.name, address: from }, to: w.to, cc: w.cc, replyTo: w.replyTo, subject: me.kind === "desk" && w.answers ? withTicket(w.subject, await box.ticketOf(w.answers)) : w.subject, text, ...(html ? { html } : {}), date: l.due ?? now, mid: `${l.id}@${domainOf(from)}`, refs: w.refs, files });
         const proof: Proof = { ...NO_PROOF, spf: "pass", dkim: "pass", dmarc: "pass", seals: [domainOf(from)] }, { parcel } = await toParcel(raw, from, proof, now), key = k.key(parcel.family);
         await k.hold(key, me.id, now); await k.save(key, raw); await box.keepOwn({ ...parcel, raw: key }, now, w.answers ? { id: w.answers, who: l.who } : undefined);
         const seen = new Set([...w.to, ...w.cc].map((p) => plain(p.address))), trips: Trip[] = [], here: string[] = [], far: string[] = [];

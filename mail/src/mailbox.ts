@@ -23,19 +23,19 @@ export interface Mark { event: string; family: string; at: number; who: string; 
 export interface Arrival {
   place?: "inbox" | "spam" | "held"; why?: string;                 // what the guard says
   wroteTo: string; steps: Step[]; path: string[]; up: string;       // the address the sender used; who gets it next; the mailboxes it passed; the one it came from
-  answered: boolean; bill: boolean; mine: string[]; now: number;    // an automatic answer was given already; it is a bill; the addresses of this mailbox
+  /** A help mailbox: its help desk gives each email from a person a ticket number. */ desk?: boolean; answered: boolean; bill: boolean; mine: string[]; now: number;    // an automatic answer was given already; it is a bill; the addresses of this mailbox
 }
 export interface Delivered { fresh: boolean; place: Place; id: string; jobs: number }
-export type JobKind = "climb" | "answer" | "mark" | "alert" | "drop" | "post" | "files";
+export type JobKind = "climb" | "answer" | "mark" | "alert" | "drop" | "post" | "files" | "ticket";
 export interface Job { n: number; key: string; kind: JobKind; data: Record<string, unknown>; tries: number }
 export interface NewRule { name: string; when: Condition[]; then: Doing[]; all?: boolean; stop?: boolean; on?: boolean }
 export interface AutoReply { on: boolean; from: number | null; until: number | null; subject: string; text: string; html: string; again_days: number; known_only: boolean; /** Other words for people of the same company. */ inside: string }
-export interface MessageRow { code: string;
+export interface MessageRow { code: string; ticket: string;
   id: string; thread: number; at: number; date: number; place: Place; mine: boolean; read: boolean; star: boolean; pin: boolean; answered: boolean; closed: boolean; wake: number | null;
   size: number; from: Person; subject: string; preview: string; raw: string; wrote_to: string[]; labels: number[]; info: MessageInfo;
 }
 export interface MessageInfo { mid: string; refs: string[]; to: Person[]; cc: Person[]; replyTo: Person[]; people: number; files: FileNote[]; machine: string; list: string; unsubscribe: string; quiet: boolean; proof: Proof; problems: string[]; path: string[]; up: string; why: string; bill: boolean; rules: number[] }
-export interface ThreadRow { /** The sign-in code in it, while it may still work. */ code: string; thread: number; at: number; count: number; unread: number; star: boolean; pin: boolean; muted: boolean; files: number; people: string[]; subject: string; preview: string; labels: number[] }
+export interface ThreadRow { /** The sign-in code in it, while it may still work. */ code: string; /** The number the help desk gave this conversation. */ ticket: string; thread: number; at: number; count: number; unread: number; star: boolean; pin: boolean; muted: boolean; files: number; people: string[]; subject: string; preview: string; labels: number[] }
 export interface Pick { ids?: string[]; threads?: number[]; search?: string }
 export type Action = "read" | "unread" | "star" | "unstar" | "pin" | "unpin" | "archive" | "inbox" | "trash" | "spam" | "not_spam" | "snooze" | "label" | "unlabel" | "mute" | "unmute" | "delete";
 export interface Label { id: number; name: string; parent: number | null; colour: string }
@@ -76,7 +76,7 @@ const SHAPE = [[
   "CREATE TABLE went (day INTEGER PRIMARY KEY, n INTEGER NOT NULL)",
   "CREATE TABLE signatures (id TEXT PRIMARY KEY, name TEXT NOT NULL, data TEXT NOT NULL)",
   "CREATE TABLE templates (id TEXT PRIMARY KEY, name TEXT NOT NULL, data TEXT NOT NULL)",
-], ["CREATE TABLE codes (n INTEGER PRIMARY KEY, code TEXT NOT NULL, due INTEGER NOT NULL)", "CREATE INDEX codes_due ON codes (due)"], ["CREATE INDEX trips_address ON trips (address, at)"]];
+], ["CREATE TABLE codes (n INTEGER PRIMARY KEY, code TEXT NOT NULL, due INTEGER NOT NULL)", "CREATE INDEX codes_due ON codes (due)"], ["CREATE INDEX trips_address ON trips (address, at)"], ["CREATE TABLE tickets (thread INTEGER PRIMARY KEY, number TEXT NOT NULL, at INTEGER NOT NULL)", "CREATE INDEX tickets_number ON tickets (number)"]];
 /** One email on its way, without its subject or words: enough to say where it is. */
 export interface Way { family: string; at: number; mine: boolean; from: string; wroteTo: string; place: string; read: boolean; proven: boolean; kin: string[]; marks: Mark[]; trips: Trip[] }
 const COLS = "m.n, m.id, m.thread, m.at, m.date, m.place, m.mine, m.read, m.star, m.pin, m.answered, m.closed, m.wake, m.size, m.from_name, m.from_address, m.subject, m.preview, m.raw, m.wrote_to, m.info";
@@ -120,6 +120,7 @@ export class Mailbox {
   // ---- arriving -------------------------------------------------------------------------------------------------------------------
   deliver(p: Parcel, how: Arrival): Delivered {
     return this.s.tx(() => {
+      if (how.desk !== undefined && how.desk !== this.get("desk", false)) this.set("desk", how.desk);
       const before = one<{ n: number; wrote_to: string; place: Place; mine: number }>(this.s, "SELECT n, wrote_to, place, mine FROM messages WHERE id = ?", p.family);
       if (before) {                                                 // the same email again, for another of its addresses or after a broken line
         const w = JSON.parse(before.wrote_to) as string[];
@@ -165,6 +166,7 @@ export class Mailbox {
     }
     for (const s of how.steps) if (s.when === "all" || (s.when === "bills" && how.bill)) this.climb(family, s.to, x.path, how.wroteTo, answered, how.now);
     for (const d of x.doings) if (d.do === "forward") this.climb(family, d.to, x.path, how.wroteTo, answered, how.now);
+    if (this.get("desk", false) && p.machine === "" && x.from && !how.mine.includes(x.from)) this.job("ticket", `ticket:${family}`, { family, to: how.wroteTo }, how.now);
     if (!x.quiet || x.vip) this.job("alert", `alert:${family}`, { family, vip: x.vip }, how.now);
     return this.made - before;
   }
@@ -180,7 +182,7 @@ export class Mailbox {
       const info: MessageInfo = { mid: p.mid, refs: p.refs, to: p.to, cc: p.cc, replyTo: p.replyTo, people: p.people, files: p.files, machine: "", list: "", unsubscribe: "", quiet: false, proof: p.proof, problems: [], path: [this.id], up: "", why: "", bill: false, rules: [] };
       this.insert(n, p, info, { thread, place: "archive", mine: 1, read: 1, star: 0, pin: 0, gone: null, wroteTo: p.from.address, at: now });
       for (const x of [...p.to, ...p.cc].slice(0, 200)) { const a = plain(x.address); if (a) this.s.run("INSERT INTO known (address, name, went, last) VALUES (?, ?, 1, ?) ON CONFLICT (address) DO UPDATE SET went = went + 1, last = excluded.last, name = CASE WHEN name = '' THEN excluded.name ELSE name END", a, x.name, now); }
-      if (answers) this.did(answers.id, "answered", answers.who, now);
+      if (answers) { this.did(answers.id, "answered", answers.who, now); if (this.get("desk", false)) this.job("ticket", `ticket:${p.family}`, { family: p.family, to: "", mine: answers.who || "?" }, now); }
       this.settle([thread]); return p.family;
     });
   }
@@ -254,11 +256,11 @@ export class Mailbox {
     const more = c && c.length === 3 && c.every(Number.isFinite) ? c : null;
     const rows = this.s.all<Row>(`SELECT l.thread, l.pin, l.at, l.unread, t.count, t.muted, t.people, t.subject, t.preview, t.files, EXISTS (SELECT 1 FROM lists x WHERE x.thread = l.thread AND x.place = 'starred') star FROM lists l JOIN threads t ON t.n = l.thread WHERE l.place = ? ${opt.unread ? "AND l.unread > 0" : ""} ${more ? "AND (l.pin, l.at, l.thread) < (?, ?, ?)" : ""} ORDER BY l.pin DESC, l.at DESC, l.thread DESC LIMIT ?`, place, ...(more ?? []), limit + 1);
     const cut = rows.slice(0, limit), last = cut[cut.length - 1];
-    return { rows: cut.map((r) => ({ thread: r["thread"] as number, at: r["at"] as number, count: r["count"] as number, unread: r["unread"] as number, star: r["star"] === 1, pin: r["pin"] === 1, muted: r["muted"] === 1, files: r["files"] as number, people: JSON.parse(r["people"] as string) as string[], subject: r["subject"] as string, preview: r["preview"] as string, code: one<{ code: string }>(this.s, "SELECT c.code FROM codes c JOIN messages m ON m.n = c.n WHERE m.thread = ? ORDER BY c.n DESC LIMIT 1", r["thread"]!)?.code ?? "",
+    return { rows: cut.map((r) => ({ thread: r["thread"] as number, at: r["at"] as number, count: r["count"] as number, unread: r["unread"] as number, star: r["star"] === 1, pin: r["pin"] === 1, muted: r["muted"] === 1, files: r["files"] as number, people: JSON.parse(r["people"] as string) as string[], subject: r["subject"] as string, preview: r["preview"] as string, code: one<{ code: string }>(this.s, "SELECT c.code FROM codes c JOIN messages m ON m.n = c.n WHERE m.thread = ? ORDER BY c.n DESC LIMIT 1", r["thread"]!)?.code ?? "", ticket: this.ticket(r["thread"] as number),
       labels: this.s.all<{ place: string }>("SELECT place FROM lists WHERE thread = ? AND place >= 'l:' AND place < 'l;'", r["thread"]!).map((x) => Number(x.place.slice(2))) })), next: rows.length > limit && last ? `${last["pin"]}_${last["at"]}_${last["thread"]}` : "" };
   }
   private row = (r: Row): MessageRow => ({ id: r["id"] as string, thread: r["thread"] as number, at: r["at"] as number, date: r["date"] as number, place: r["place"] as Place, mine: r["mine"] === 1, read: r["read"] === 1, star: r["star"] === 1, pin: r["pin"] === 1, answered: r["answered"] === 1, closed: r["closed"] === 1, wake: r["wake"] as number | null,
-    size: r["size"] as number, from: { name: r["from_name"] as string, address: r["from_address"] as string }, subject: r["subject"] as string, preview: r["preview"] as string, code: one<{ code: string }>(this.s, "SELECT code FROM codes WHERE n = ?", r["n"]!)?.code ?? "", raw: r["raw"] as string, wrote_to: JSON.parse(r["wrote_to"] as string) as string[], info: JSON.parse(r["info"] as string) as MessageInfo,
+    size: r["size"] as number, from: { name: r["from_name"] as string, address: r["from_address"] as string }, subject: r["subject"] as string, preview: r["preview"] as string, code: one<{ code: string }>(this.s, "SELECT code FROM codes WHERE n = ?", r["n"]!)?.code ?? "", ticket: this.ticket(r["thread"] as number), raw: r["raw"] as string, wrote_to: JSON.parse(r["wrote_to"] as string) as string[], info: JSON.parse(r["info"] as string) as MessageInfo,
     labels: this.s.all<{ label: number }>("SELECT label FROM message_labels WHERE message = ? ORDER BY label", r["n"]!).map((x) => x.label) });
   thread(t: number): MessageRow[] { return this.s.all(`SELECT ${COLS} FROM messages m WHERE m.thread = ? ORDER BY m.n`, t).map(this.row); }
   message(id: string): MessageRow | null { const r = one(this.s, `SELECT ${COLS} FROM messages m WHERE m.id = ?`, id); return r ? this.row(r) : null; }
@@ -538,11 +540,18 @@ export class Mailbox {
       for (const c of children) this.join(c.family, c.mailbox, now);
     });
   }
-  /** Tries again after 1, 2, 4... minutes, at most 6 hours apart, for five days; then a person has to look (state 'stuck'). Nothing is thrown away. */
+  /** Tries again after 1, 2, 4... minutes, at most 6 hours apart, for five days; then a person has to look (state 'stuck'). Nothing is thrown away. A ticket is asked for every 15 minutes, for as long as it takes. */
   failed(n: number, error: string, now: number): void {
-    const t = one<{ tries: number }>(this.s, "SELECT tries FROM jobs WHERE n = ?", n)!.tries + 1;
-    this.s.run("UPDATE jobs SET tries = ?, error = ?, due = ?, state = CASE WHEN ? >= 28 THEN 'stuck' ELSE 'open' END WHERE n = ?", t, error.slice(0, 300), now + Math.min(6 * 3_600_000, 60_000 * 2 ** (t - 1)), t, n);
+    const j = one<{ tries: number; kind: JobKind }>(this.s, "SELECT tries, kind FROM jobs WHERE n = ?", n)!, t = j.tries + 1, most = j.kind === "ticket" ? 900_000 : 6 * 3_600_000;
+    this.s.run("UPDATE jobs SET tries = ?, error = ?, due = ?, state = CASE WHEN ? >= 28 AND kind != 'ticket' THEN 'stuck' ELSE 'open' END WHERE n = ?", t, error.slice(0, 300), now + Math.min(most, 60_000 * 2 ** (t - 1)), t, n);
   }
+  /** The ticket of the conversation this email is in. */
+  ticketOf(family: string): string { return one<{ number: string }>(this.s, "SELECT k.number FROM tickets k JOIN messages m ON m.thread = k.thread WHERE m.id = ?", family)?.number ?? ""; }
+  /** An answer waits until the email before it has its number, so one conversation never becomes two tickets. */
+  ticketTurn(family: string): boolean { return !one(this.s, "SELECT 1 FROM messages a JOIN messages b ON b.thread = a.thread AND b.n < a.n JOIN jobs j ON j.key = 'ticket:' || b.id AND j.state = 'open' WHERE a.id = ? LIMIT 1", family); }
+  /** What the help desk answered. A conversation keeps one number, and a later answer of the help desk (two tickets joined) replaces it. */
+  setTicket(family: string, number: string, now: number): void { const m = one<{ thread: number }>(this.s, "SELECT thread FROM messages WHERE id = ?", family); if (m) this.s.run("INSERT INTO tickets (thread, number, at) VALUES (?, ?, ?) ON CONFLICT (thread) DO UPDATE SET number = excluded.number, at = excluded.at", m.thread, number, now); }
+  private ticket(thread: number): string { return one<{ number: string }>(this.s, "SELECT number FROM tickets WHERE thread = ?", thread)?.number ?? ""; }
   stuck(): { key: string; error: string }[] { return this.s.all("SELECT key, error FROM jobs WHERE state = 'stuck' ORDER BY n"); }
   /** What the clock does: snoozed emails come back, old trash and spam go, finished jobs are forgotten. */
   tick(now: number): { woke: number; gone: number } {

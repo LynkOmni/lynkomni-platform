@@ -5,13 +5,14 @@ import { PostRoom, type Far, type Outgoing, type World } from "../../src/post.js
 import { Keeper, type Blobs, type Sql } from "../../src/store.js";
 import { Office, laneOf, type Carrier } from "../../src/office.js";
 import { Outbox } from "../../src/outbox.js";
+import type { HelpDesk } from "../../src/ticket.js";
 import type { Seal } from "../../src/dkim.js";
 
 /** Calls a thing that is here as if it were far away, so the engine is written once for both. */
 export function far<T extends object>(open: () => T): Far<T> {
   return new Proxy({}, { get: (_t, k) => async (...a: unknown[]) => { const o = open() as Record<string, (...x: unknown[]) => unknown>; return o[k as string]!(...a); } }) as Far<T>;
 }
-export interface HouseOptions { sql: (name: string) => Sql & { close?: () => void }; blobs: Blobs; send?: (company: string, m: Outgoing) => Promise<void>; alert?: World["alert"]; limits?: (company: string) => Limits; open?: number; maxMail?: number; carrier?: Carrier; seals?: (company: string, domain: string) => Promise<Seal[]>; now?: () => number }
+export interface HouseOptions { sql: (name: string) => Sql & { close?: () => void }; blobs: Blobs; send?: (company: string, m: Outgoing) => Promise<void>; alert?: World["alert"]; desk?: World["desk"]; limits?: (company: string) => Limits; open?: number; maxMail?: number; carrier?: Carrier; seals?: (company: string, domain: string) => Promise<Seal[]>; now?: () => number }
 
 export class House implements World {
   private reg: Registry; private companies = new Map<string, Company>(); private boxes = new Map<string, { box: Mailbox; sql: Sql & { close?: () => void } }>();
@@ -34,6 +35,7 @@ export class House implements World {
   keeper(company: string, branch: string): Keeper { return new Keeper(this.o.blobs, company, branch); }
   async send(company: string, m: Outgoing): Promise<void> { if (this.o.send) await this.o.send(company, m); else if (this.office) await this.office.send(company, m, (this.o.now ?? Date.now)()); else throw new Error("sending_off"); }
   async alert(company: string, mailbox: string, family: string, vip: boolean): Promise<void> { await this.o.alert?.(company, mailbox, family, vip); }
+  async desk(company: string, mailbox: string): Promise<HelpDesk | null> { return (await this.o.desk?.(company, mailbox)) ?? null; }
   async wake(company: string, mailbox: string): Promise<void> { this.queue.add(`${company}/${mailbox}`); }
   /** Does the work that waits until none is left. Called after each email, by the clock, and once at the start for what a stop left behind. */
   async run(now: number): Promise<number> {

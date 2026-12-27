@@ -2,14 +2,14 @@ import { FileSql, MemoryBlobs } from "../hosts/node/store.js";
 import { House } from "../hosts/node/house.js";
 import { buildMail, type Draft } from "../src/build.js";
 import { NO_PROOF, type Proof } from "../src/parcel.js";
-import type { Outgoing } from "../src/post.js";
+import type { Outgoing, World } from "../src/post.js";
 import type { Limits } from "../src/company.js";
 
 export const T0 = Date.UTC(2026, 11, 28, 9, 0, 0);
 export const PASS: Proof = { ...NO_PROOF, spf: "pass", dkim: "pass", dmarc: "pass", policy: "reject" };
-export function house(limits?: (c: string) => Limits): { h: House; blobs: MemoryBlobs; sent: Outgoing[]; alerts: string[] } {
+export function house(limits?: (c: string) => Limits, desk?: World["desk"]): { h: House; blobs: MemoryBlobs; sent: Outgoing[]; alerts: string[] } {
   const blobs = new MemoryBlobs(), sent: Outgoing[] = [], alerts: string[] = [], keys = new Set<string>();
-  const h = new House({ sql: () => new FileSql(":memory:"), blobs, open: 100_000, send: async (_c, m) => { if (!keys.has(m.key)) { keys.add(m.key); sent.push(m); } }, alert: async (_c, b, f) => { alerts.push(`${b}:${f}`); }, ...(limits ? { limits } : {}) });
+  const h = new House({ sql: () => new FileSql(":memory:"), blobs, open: 100_000, send: async (_c, m) => { if (!keys.has(m.key)) { keys.add(m.key); sent.push(m); } }, alert: async (_c, b, f) => { alerts.push(`${b}:${f}`); }, ...(limits ? { limits } : {}), ...(desk ? { desk } : {}) });
   return { h, blobs, sent, alerts };
 }
 let n = 0;
