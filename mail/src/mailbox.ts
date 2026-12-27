@@ -5,7 +5,7 @@ import { cutParts, type CopyPart } from "./copy.js"; import { show as showPerson
 import { codeIn } from "./code.js";
 import { Contacts, type Hint } from "./contacts.js";
 import { Papers, type Paper, type Sender } from "./papers.js";
-import { NO_CLOCK, Rota, type Clock, type Kept, type Waiter } from "./rota.js"; import { Talk, type Given, type Side, type TaskState } from "./talk.js";
+import { dueAfter, NO_CLOCK, Rota, type Clock, type Kept, type Waiter } from "./rota.js"; import { Talk, type Given, type Side, type TaskState } from "./talk.js";
 import { comesFirst, tabOf, TABS, type Tab } from "./sort.js";
 import type { Card, Contact, Group, Loose } from "./book.js";
 import { like, marksOf, weigh, type Sign } from "./spam.js";
@@ -28,7 +28,7 @@ import type { FileNote, Parcel, Proof } from "./parcel.js";
 
 export const DAY = 86_400_000, TRASH_DAYS = 30, THREAD_MAX = 300, UNDO_MS = 30 * 60_000;
 export type Place = "inbox" | "archive" | "snoozed" | "sent" | "drafts" | "scheduled" | "trash" | "spam" | "held" | "door";
-export type What = "opened" | "answered" | "closed" | "reopened";
+export type What = "opened" | "answered" | "closed" | "reopened" | /** Nobody opened it in time, so this mailbox was called. */ "called";
 /** Someone did something with an email, told to every mailbox that holds a copy of it. */
 export interface Mark { event: string; family: string; at: number; who: string; mailbox: string; what: What }
 export interface Arrival {
@@ -37,7 +37,7 @@ export interface Arrival {
   /** Addresses of people here who have the name the sender uses. */ namesakes?: string[]; /** A help mailbox: its help desk gives each email from a person a ticket number. */ desk?: boolean; /** The plan looks for promises in emails. */ vows?: boolean; /** A message of the company that has to be read: nothing keeps it out of the inbox. */ must?: string; answered: boolean; bill: boolean; mine: string[]; now: number;    // an automatic answer was given already; it is a bill; the addresses of this mailbox
 }
 export interface Delivered { fresh: boolean; place: Place; id: string; jobs: number }
-export type JobKind = "climb" | "answer" | "mark" | "alert" | "drop" | "post" | "files" | "ticket" | "learn" | "read" | "mass" | "invite" | "ring" | "day" | "small" | "must" | "must_mine" | "must_again";
+export type JobKind = "climb" | "answer" | "mark" | "alert" | "drop" | "post" | "files" | "ticket" | "learn" | "read" | "mass" | "invite" | "ring" | "day" | "small" | "must" | "must_mine" | "must_again" | "unopened";
 /** Who changes the calendar, and what the invited read in their own words. */
 export interface CalHow { me: Person; mine: string[]; who: string; now: number; free?: string[]; limits?: SendLimits; /** Nobody is told. */ quiet?: boolean; note?: string; say?: Partial<Record<Method, { subject: string; text: string }>> }
 export interface Job { n: number; key: string; kind: JobKind; data: Record<string, unknown>; tries: number }
@@ -252,6 +252,7 @@ export class Mailbox {
       }
     }
     for (const s of how.steps) if (s.when === "all" || (s.when === "bills" && how.bill)) this.climb(family, s.to, x.path, how.wroteTo, answered, how.now);
+    if (!how.up && !x.quiet) this.watches(family, how.steps, how.bill, how.now);
     for (const d of x.doings) if (d.do === "forward") this.climb(family, d.to, x.path, how.wroteTo, answered, how.now);
     if (this.get("desk", false) && p.machine === "" && x.from && !how.mine.includes(x.from)) this.job("ticket", `ticket:${family}`, { family, to: how.wroteTo }, how.now);
     this.toRead(family, how.now); if (one(this.s, "SELECT 1 FROM files f JOIN messages m ON m.n = f.message WHERE m.id = ? AND (f.type = 'text/calendar' OR lower(f.name) LIKE '%.ics') LIMIT 1", family)) this.job("invite", `invite:${family}`, { family }, how.now);
@@ -260,6 +261,22 @@ export class Mailbox {
     return this.made - before;
   }
   private climb(family: string, to: string, path: string[], wroteTo: string, answered: boolean, now: number): void { const a = plain(to); if (a) this.job("climb", `climb:${family}:${a}`, { family, to: a, path, wroteTo, answered }, now); }
+  /** For each step with a time limit: when nobody has opened the email by then, the next ones are called. The time runs only while the mailbox is open. A copy that climbed waits for nothing until its mailbox is called itself. */
+  private watches(family: string, steps: Step[], bill: boolean, now: number): void { const c = this.rota.clock; for (const s of steps) if (s.within && (s.when !== "bills" || bill)) this.job("unopened", `unopened:${family}:${s.to}`, { family, to: s.to }, c.on ? dueAfter(c, now, s.within, this.zone()) : now + s.within * 60_000); }
+  /** Nobody below opened it in time: it lies unread at the top here, somebody is called, and from now on this mailbox has its own time. */
+  called(family: string, steps: Step[], now: number): boolean {
+    const m = one<{ n: number; thread: number; place: string }>(this.s, "SELECT n, thread, place FROM messages WHERE id = ?", family); if (!m || one(this.s, "SELECT 1 FROM marks WHERE family = ? AND what = 'called' AND mailbox = ?", family, this.id)) return false;
+    return this.s.tx(() => {
+      if (m.place !== "trash" && m.place !== "spam") this.s.run("UPDATE messages SET place = 'inbox', wake = NULL, read = 0 WHERE n = ?", m.n); this.settle([m.thread]); this.did(family, "called", "", now); this.watches(family, steps, this.message(family)!.info.bill, now);
+      const c = this.callers(m.thread, now); this.job("alert", `alert:called:${family}`, { family, vip: true, ...(c.people && c.at === now ? { people: c.people } : {}) }, now); return true;
+    });
+  }
+  /** True when its copy went up this step already. */
+  climbed(family: string, to: string): boolean { return !!one(this.s, "SELECT 1 FROM jobs WHERE key = ?", `climb:${family}:${plain(to)}`); }
+  /** True when a person did something with it, here or in any mailbox that holds a copy. */
+  touched(family: string): boolean { return !!one(this.s, "SELECT 1 FROM marks WHERE family = ? AND what IN ('opened', 'answered', 'closed') LIMIT 1", family) || !!one(this.s, "SELECT 1 FROM messages WHERE id = ? AND (answered = 1 OR closed = 1)", family); }
+  /** Where an email stands on the ladder: the mailboxes with a copy, what was done with it, and who is called when. */
+  standing(family: string): { kin: string[]; marks: Mark[]; next: { to: string; at: number }[] } { return { kin: this.s.all<{ mailbox: string }>("SELECT mailbox FROM kin WHERE family = ?", family).map((x) => x.mailbox), marks: this.handled(family), next: this.touched(family) ? [] : this.s.all<{ data: string; due: number }>("SELECT data, due FROM jobs WHERE kind = 'unopened' AND state = 'open' AND json_extract(data, '$.family') = ? ORDER BY due", family).map((r) => ({ to: (JSON.parse(r.data) as { to: string }).to, at: r.due })) }; }
   /** A person sends an email up themselves, for a step that never climbs alone. */
   sendUp(id: string, to: string, now: number): void { const m = this.message(id); need(m, "message_unknown", id); this.s.tx(() => this.climb(id, to, m!.info.path, m!.wrote_to[0] ?? "", true, now)); }
 
@@ -800,7 +817,7 @@ export class Mailbox {
     return [...l, ...sent].map((r) => { const m = this.row(r); return { family: m.id, at: m.at, mine: m.mine, from: m.from.address, wroteTo: m.wrote_to[0] ?? "", place: m.place, read: m.read, proven: m.info.proof.dmarc === "pass", kin: this.s.all<{ mailbox: string }>("SELECT mailbox FROM kin WHERE family = ?", m.id).map((x) => x.mailbox), marks: this.handled(m.id), trips: m.mine ? this.trips(m.id) : [] }; }).sort((x, y) => y.at - x.at).slice(0, limit);
   }
   /** Where one email lies in this mailbox, or null when it never came here. */
-  whereIs(family: string): { place: string; read: boolean } | null { const r = one<{ place: string; read: number }>(this.s, "SELECT place, read FROM messages WHERE id = ?", family); return r ? { place: r.place, read: r.read === 1 } : null; }
+  whereIs(family: string): { place: string; read: boolean; /** How many mailboxes it passed before this one. */ deep: number; /** The mailboxes next to it on the ladder that hold a copy. */ kin: string[] } | null { const r = one<{ place: string; read: number; info: string }>(this.s, "SELECT place, read, info FROM messages WHERE id = ?", family); return r ? { place: r.place, read: r.read === 1, deep: (JSON.parse(r.info) as MessageInfo).path.length - 1, kin: this.s.all<{ mailbox: string }>("SELECT mailbox FROM kin WHERE family = ?", family).map((x) => x.mailbox) } : null; }
 
   // ---- jobs and time -------------------------------------------------------------------------------------------------------------
   private made = 0;

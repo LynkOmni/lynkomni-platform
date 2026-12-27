@@ -1,5 +1,5 @@
 /** Small things people do with an email: a quick thumbs-up under it, saying that it was read, and taking one back. Also the list of names that comes up behind an @ while writing. */
-import { esc } from "./app.js";
+import { standingHtml } from "./rungs.js"; import { esc } from "./app.js";
 import type { Answer, Conv, Door, Msg, Trip, Who } from "./door.js";
 import type { Word } from "./words.js";
 type T = (w: Word, x?: Record<string, string | number>) => string;
@@ -23,7 +23,7 @@ export class Nods {
     return `<div class="nods" role="group" aria-label="${this.h.t("nd_title")}">${[...by].map(([e, l]) => { const own = l.some((n) => n.address === me), who = l.map((n) => n.address === me ? this.h.t("nd_you") : n.name || n.address).join(", "); return `<button class="nod ${own ? "on" : ""}" data-act="${can ? "nod" : "nodwho"}" data-v="${esc(`${m.id} ${e}`)}" ${can ? `aria-pressed="${own}"` : ""} aria-label="${esc(`${e} ${who}`)}" title="${esc(who)}"><span>${e}</span>${l.length > 1 ? `<b>${l.length}</b>` : ""}</button>`; }).join("")}</div>`;
   }
   /** Somebody asked to know when it is read: nothing is told before the reader says so. */
-  note(m: Msg): string { return this.must(m) + this.asked(m); }
+  note(m: Msg): string { return this.must(m) + this.asked(m) + (m.standing ? standingHtml(m.standing, this.h.t, this.h.i.bind(this.h)) : ""); }
   /** A message of the company waits for one tap that says it was read. */
   private must(m: Msg): string { const x = m.must, t = this.h.t; if (!x?.mine) return ""; return x.read ? `<p class="note mustdone">${this.h.i("check")}<span>${t("mu_done", { t: new Date(x.read).toLocaleString([], { day: "numeric", month: "long", hour: "numeric", minute: "2-digit" }) })}</span></p>` : x.over ? "" : `<div class="note mustread" role="group" aria-label="${t("mu_please")}">${this.h.i("read")}<span><b>${t("mu_please")}</b> ${t("mu_please_say", { x: esc(m.from.name || m.from.email) })}</span><button class="btn main" data-act="must_yes" data-v="${esc(m.id)}">${t("mu_yes")}</button></div>`; }
   private asked(m: Msg): string { return m.seen_ask && this.h.door.saw ? `<div class="note sawit" role="group">${this.h.i("read")}<span>${this.h.t("rr_ask", { x: esc(m.from.name || m.from.email) })}</span><button class="btn" data-act="saw" data-v="${esc(m.id)} 0">${this.h.t("rr_no")}</button><button class="btn main" data-act="saw" data-v="${esc(m.id)} 1">${this.h.t("rr_yes")}</button></div>` : ""; }

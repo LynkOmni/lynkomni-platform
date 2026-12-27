@@ -200,20 +200,28 @@ export class PostRoom {
         if (!stop) for (const d of then) if (d.do === "copy" && !here.includes(d.to)) await this.receive({ from, to: [d.to], raw, proof, at: now });
         await box.leftNow(l.id, parcel.family, [], now, l.who); await box.news(parcel.family, trips, now); return [];
       }
-      case "climb": {
-        const to = String(d["to"]), path = d["path"] as string[], m = await box.message(family); if (!m) return [];
-        const raw = await k.read(m.raw); if (!raw) throw new MailError("email_missing", m.raw);
-        const r = await co.route(to);
-        if (!r.found) { await this.w.send(c, { key: `climb:${family}:${to}`, mailbox: me.id, from: "", to: [to], raw: addTop(raw, [`${PASSED}: ${path.join(" ")}`]) }); return []; }
-        const { parcel } = await toParcel(raw, m.info.machine === "bounce" ? "" : m.from.address, m.info.proof, m.at), kids: { family: string; mailbox: string }[] = [];
-        for (const next of r.boxes) {
-          if (path.includes(next.id)) continue;                                                     // it was there already: no circles
-          const got = await this.keep(c, next, raw, { ...parcel, machine: m.info.machine as typeof parcel.machine }, { wroteTo: String(d["wroteTo"] ?? ""), steps: await co.stepsFrom(next.id), path, up: me.id, answered: d["answered"] === true, bill: m.info.bill, mine: await co.addressesOf(next.id), now: m.at > now ? m.at : now });
-          kids.push({ family, mailbox: next.id }); if (got) await this.w.wake(c, next.id);
-        }
-        for (const o of r.outside) await this.w.send(c, { key: `climb:${family}:${o}`, mailbox: me.id, from: "", to: [o], raw: addTop(raw, [`${PASSED}: ${path.join(" ")}`]) });
+      case "unopened": {                                                // nobody opened it in time: the next ones on the ladder are called
+        const m = await box.message(family); if (!m || ["trash", "spam", "held", "door"].includes(m.place) || await box.touched(family)) return [];
+        const to = String(d["to"]), kids = await box.climbed(family, to) ? [] : await this.up(c, me.id, family, to, m.info.path, m.wrote_to[0] ?? "", true, now);
+        for (const next of (await co.route(to)).boxes) if (!m.info.path.includes(next.id) && await this.w.mailbox(c, next.id).called(family, await co.stepsFrom(next.id), now)) await this.w.wake(c, next.id);
         return kids;
       }
+      case "climb": return this.up(c, me.id, family, String(d["to"]), d["path"] as string[], String(d["wroteTo"] ?? ""), d["answered"] === true, now);
     }
+  }
+  /** One step up the ladder: every mailbox there gets its copy, and an address outside is written to. */
+  private async up(c: string, me: string, family: string, to: string, path: string[], wroteTo: string, answered: boolean, now: number): Promise<{ family: string; mailbox: string }[]> {
+    const co = this.w.company(c), box = this.w.mailbox(c, me), m = await box.message(family); if (!m) return []; const k = this.w.keeper(c, (await co.mailbox(me)).branch);
+    const raw = await k.read(m.raw); if (!raw) throw new MailError("email_missing", m.raw);
+    const r = await co.route(to);
+    if (!r.found) { await this.w.send(c, { key: `climb:${family}:${to}`, mailbox: me, from: "", to: [to], raw: addTop(raw, [`${PASSED}: ${path.join(" ")}`]) }); return []; }
+    const { parcel } = await toParcel(raw, m.info.machine === "bounce" ? "" : m.from.address, m.info.proof, m.at), kids: { family: string; mailbox: string }[] = [];
+    for (const next of r.boxes) {
+      if (path.includes(next.id)) continue;                                                     // it was there already: no circles
+      const got = await this.keep(c, next, raw, { ...parcel, machine: m.info.machine as typeof parcel.machine }, { wroteTo: wroteTo, steps: await co.stepsFrom(next.id), path, up: me, answered: answered, bill: m.info.bill, mine: await co.addressesOf(next.id), now: m.at > now ? m.at : now });
+      kids.push({ family, mailbox: next.id }); if (got) await this.w.wake(c, next.id);
+    }
+    for (const o of r.outside) await this.w.send(c, { key: `climb:${family}:${o}`, mailbox: me, from: "", to: [o], raw: addTop(raw, [`${PASSED}: ${path.join(" ")}`]) });
+    return kids;
   }
 }

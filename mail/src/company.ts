@@ -13,7 +13,10 @@ export type MailboxKind = "person" | "shared" | "desk" | "machine";
 export interface MailboxInfo { id: string; address: string; name: string; kind: MailboxKind; state: "on" | "paused" | "closed"; secret: boolean; branch: string }
 /** When an email climbs: all of it, only bills from services, or only when a person sends it up. */
 export type When = "all" | "bills" | "person";
-export interface Step { from: string; to: string; when: When }
+export interface Step { from: string; to: string; when: When; /** So many minutes after an email came in and nobody opened it, the next ones are called; 0 is never. */ within?: number }
+/** One step of the ladder as the map shows it: which mailboxes it reaches, and which addresses outside. */
+export interface Rung extends Step { within: number; boxes: string[]; outside: string[] }
+const CALL_MOST = 14 * 1440;
 export type Right = "read" | "answer" | "manage";
 const RIGHTS: Right[] = ["read", "answer", "manage"];
 export class MailError extends Error { constructor(readonly code: string, readonly detail = "") { super(detail ? `${code}: ${detail}` : code); this.name = "MailError"; } }
@@ -44,7 +47,7 @@ const SHAPE = [[
 ], [
   "ALTER TABLE access ADD COLUMN until INTEGER", "ALTER TABLE access ADD COLUMN by_person TEXT NOT NULL DEFAULT ''", "CREATE INDEX access_until ON access (until) WHERE until IS NOT NULL",
   "CREATE TABLE hands (mailbox TEXT PRIMARY KEY, person TEXT NOT NULL, to_person TEXT NOT NULL, at INTEGER NOT NULL, until INTEGER, note TEXT NOT NULL, seen INTEGER NOT NULL DEFAULT 0)",
-]];
+], ["ALTER TABLE steps ADD COLUMN within INTEGER NOT NULL DEFAULT 0"]];
 /** Somebody who helps in another person's mailbox, on that person's word. */
 export interface Helper { person: string; name: string; may: Right; until: number | null }
 /** A mailbox that went from one person to the next, for good or for some days. */
@@ -178,16 +181,18 @@ export class Company {
   }
 
   /** Forwarding goes in levels: billing@ of a product to billing@ of the company, then finance@. Every level keeps its copy. */
-  addStep(from: string, to: string, when: When = "all"): void {
-    const m = this.mailbox(from), t = plain(to); need(t && isAddress(t), "address_wrong", to); need(!this.addressesOf(from).includes(t), "step_to_itself", m.address);
+  addStep(from: string, to: string, when: When = "all", within = 0): void {
+    const m = this.mailbox(from), t = plain(to); need(t && isAddress(t), "address_wrong", to); need(!this.addressesOf(from).includes(t), "step_to_itself", m.address); need(within === 0 || Number.isInteger(within) && within >= 5 && within <= CALL_MOST, "time_wrong");
     this.s.tx(() => {
-      this.s.run("INSERT INTO steps (from_box, to_address, climbs) VALUES (?, ?, ?) ON CONFLICT (from_box, to_address) DO UPDATE SET climbs = excluded.climbs", from, t, when);
+      this.s.run("INSERT INTO steps (from_box, to_address, climbs, within) VALUES (?, ?, ?, ?) ON CONFLICT (from_box, to_address) DO UPDATE SET climbs = excluded.climbs, within = excluded.within", from, t, when, within);
       const n = this.levels(this.root(from)); need(this.limits.levels === null || n <= this.limits.levels, "levels_full", String(this.limits.levels));
     });
   }
   dropStep(from: string, to: string): void { this.s.run("DELETE FROM steps WHERE from_box = ? AND to_address = ?", from, plain(to)); }
-  stepsFrom(id: string): Step[] { return this.s.all<Step>("SELECT from_box AS \"from\", to_address AS \"to\", climbs AS \"when\" FROM steps WHERE from_box = ? ORDER BY to_address", id); }
-  steps(): Step[] { return this.s.all<Step>("SELECT from_box AS \"from\", to_address AS \"to\", climbs AS \"when\" FROM steps ORDER BY from_box, to_address"); }
+  stepsFrom(id: string): Step[] { return this.s.all<Step>("SELECT from_box AS \"from\", to_address AS \"to\", climbs AS \"when\", within FROM steps WHERE from_box = ? ORDER BY to_address", id); }
+  steps(): Step[] { return this.s.all<Step>("SELECT from_box AS \"from\", to_address AS \"to\", climbs AS \"when\", within FROM steps ORDER BY from_box, to_address"); }
+  /** Who passes on to whom, with the mailboxes each step really reaches: a group is opened up. */
+  ladder(): Rung[] { return this.steps().map((x) => { const r = this.route(x.to); return { ...x, within: x.within ?? 0, boxes: r.boxes.map((b) => b.id), outside: r.outside }; }); }
   private root(id: string): string[] {
     const into = new Map<string, string[]>(); for (const x of this.steps()) for (const b of this.route(x.to).boxes) into.set(b.id, [...(into.get(b.id) ?? []), x.from]);
     const seen = new Set([id]), open = [id]; while (open.length) for (const p of into.get(open.pop()!) ?? []) if (!seen.has(p)) { seen.add(p); open.push(p); }
