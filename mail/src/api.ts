@@ -17,6 +17,7 @@ import { fileOf, readMail } from "./mime.js";
 import { readPicture, PHOTO_MOST } from "./picture.js";
 import type { Letter, SendLimits } from "./letter.js";
 import type { Condition, Doing } from "./rules.js";
+import type { Dns } from "./dns.js"; import { lookAt, type Home } from "./domain.js";
 import { checkDesign, makeSignature, type Design, type Details } from "./signature.js";
 
 export type AppKind = "own" | "sold";
@@ -26,6 +27,8 @@ export interface ApiWorld {
   site: string; registry(): Far<Registry>; blob(key: string): Promise<Uint8Array | null>;
   /** Asks an address on the internet for a picture. */
   fetcher: Fetcher;
+  /** The internet's address book, and where the mail of a domain of ours has to arrive. */
+  dns: Dns; home(domain: string): Promise<Home>;
   signin(shard: string): Far<SignIn>; company(id: string): Far<Company>; mailbox(company: string, id: string): Far<Mailbox>; shares(company: string, id: string): Far<Shares>; keeper(company: string, branch: string): Keeper;
   wake(company: string, mailbox: string): Promise<void>; tier(company: string): Promise<Tier>;
   /** Puts a warning into one mailbox of the person, once, however often it is asked. */
@@ -148,8 +151,14 @@ export const CALLS: Record<string, Call> = {
   "files.link.history": { fn: "large_files", may: "read", run: (k, a) => big(k).history(a.s("link")) },
 
   // ---- running the company's mail. It gives no right to read a mailbox.
-  "run": { fn: "admin_page", may: "run", run: async (k) => ({ boxes: await k.co.mailboxes(), domains: await k.co.domains(), admins: await k.co.admins(), steps: await k.co.steps(), masters: (await k.co.masters()).map((m) => ({ id: m.id, name: m.name })) }) },
-  "run.domain.add": { fn: "several_domains", may: "run", run: (k, a) => k.co.addDomain(a.s("name", 253)) },
+  "run": { fn: "admin_page", may: "run", run: async (k) => { const [boxes, domains, steps, masters, people, given, teams] = await Promise.all([k.co.mailboxes(), k.co.domains(), k.co.steps(), k.co.masters(), k.co.people(), k.co.given(), k.co.teams()]); return { me: k.who.person, owner: await k.co.admin(k.who.person) === "owner", boxes: await Promise.all(boxes.map(async (b) => ({ ...ROW(b), addresses: await k.co.addressesOf(b.id) }))), domains, steps, masters: masters.map((m) => ({ id: m.id, name: m.name })), people, given, teams }; } },
+  "run.domain.look": { fn: "delivery_doctor", may: "run", run: async (k, a) => { const d = (await k.co.domains()).find((x) => x.name === a.s("domain", 253)); need(d, "domain_unknown", a.s("domain", 253)); const lines = await lookAt(k.w.dns, d!.name, d!.proof, await k.w.home(d!.name)), mine = d!.state === "on" || lines.find((l) => l.what === "own")!.state === "right"; if (d!.state !== "on" && mine) { await k.w.registry().take(d!.name, k.who.company); await k.co.domainOn(d!.name); } return { on: mine, lines: d!.proof ? lines : lines.filter((l) => l.what !== "own") }; } },
+  "run.domain.drop": { fn: "several_domains", may: "run", run: (k, a) => k.co.dropDomain(a.s("domain", 253)) },
+  /** A new colleague in one step: their mailbox, their login and the one link that opens it. The link is shown once. */
+  "run.person.new": { fn: "admin_page", may: "run", run: async (k, a) => { const address = await k.co.freeAddress(a.s("address", 320)), name = a.s("name", 200).trim(), shard = await shardOf(address), id = `${address.split("@")[0]!.replace(/[^a-z0-9]+/g, "-").slice(0, 40).replace(/^-|-$/g, "") || "p"}-${randomName(3)}`; need(name, "name_missing"); const code = await k.w.signin(shard).add(`${shard}-${k.who.company}-${id}`, address, { company: k.who.company, person: id }, k.now); await k.co.addPerson(id, name, { role: a.so("role", 200) }); await k.co.setLogin(id, address); await k.co.addMailbox(id, address, name, { kind: "person" }); await k.co.handOver(id, id); return { id, address: `${k.w.site}/#first=${shard}.${code}` }; } },
+  "run.box.new": { fn: "admin_page", may: "run", run: async (k, a) => { const address = await k.co.freeAddress(a.s("address", 320)), id = `${address.split("@")[0]!.replace(/[^a-z0-9]+/g, "-").slice(0, 40).replace(/^-|-$/g, "") || "box"}-${randomName(3)}`, name = a.s("name", 200).trim(); need(name, "name_missing"); await k.co.addMailbox(id, address, name, { kind: a.one<MailboxKind>("kind", ["shared", "desk", "machine"]) }); return id; } },
+  "run.team.drop": { fn: "group_addresses", may: "run", run: (k, a) => k.co.dropTeam(a.s("id")) },
+  "run.domain.add": { fn: "several_domains", may: "run", run: (k, a) => k.co.askDomain(a.s("name", 253), randomName(16)) },
   "run.catch_all": { fn: "catch_every_address", may: "run", run: (k, a) => k.co.setCatchAll(a.s("domain", 253), a.has("mailbox") ? a.s("mailbox") : null) },
   "run.box.add": { fn: "admin_page", may: "run", run: (k, a) => k.co.addMailbox(a.s("id", 60), a.s("address"), a.s("name", 200), { kind: a.one<MailboxKind>("kind", ["person", "shared", "desk", "machine"]) }) },
   "run.box.state": { fn: "admin_page", may: "run", run: (k, a) => k.co.setState(a.s("mailbox"), a.one("state", ["on", "paused", "closed"])) },
@@ -159,9 +168,9 @@ export const CALLS: Record<string, Call> = {
   "run.team.members": { fn: "group_addresses", may: "run", run: (k, a) => k.co.setMembers(a.s("id"), a.l("members")) },
   "run.step.add": { fn: "forwarding_in_levels", may: "run", run: (k, a) => k.co.addStep(a.s("from"), a.s("to"), a.has("when") ? a.one<When>("when", ["all", "bills", "person"]) : "all") },
   "run.step.drop": { fn: "forwarding_in_levels", may: "run", run: (k, a) => k.co.dropStep(a.s("from"), a.s("to")) },
-  "run.person.add": { fn: "admin_page", may: "run", run: async (k, a) => { const id = a.s("id", 60), name = plain(a.s("login")); need(!await k.co.person(id), "person_there", id); await k.co.addPerson(id, a.s("name", 200), { role: a.so("role", 200), phone: a.so("phone", 60) }); const shard = await shardOf(name); return { code: await k.w.signin(shard).add(`${shard}-${k.who.company}-${id}`, name, { company: k.who.company, person: id }, k.now) }; } },
-  "run.person.left": { fn: "admin_page", may: "run", run: async (k, a) => { const id = a.s("person"); need(id !== k.who.person, "not_yourself"); need(await k.co.admin(id) !== "owner" || await k.co.admin(k.who.person) === "owner", "owner_only"); await k.co.setPersonState(id, "left"); const login = a.s("login"), shard = await shardOf(plain(login)); await k.w.signin(shard).setState(`${shard}-${k.who.company}-${id}`, "off"); } },
-  "run.person.reopen": { fn: "getting_back_in", may: "run", run: async (k, a) => { const id = a.s("person"), shard = await shardOf(plain(a.s("login"))); need(id !== k.who.person, "not_yourself"); return k.w.signin(shard).reopen(`${shard}-${k.who.company}-${id}`, [k.who.person], k.now); } },
+  "run.person.add": { fn: "admin_page", may: "run", run: async (k, a) => { const id = a.s("id", 60), name = plain(a.s("login")); need(!await k.co.person(id), "person_there", id); await k.co.addPerson(id, a.s("name", 200), { role: a.so("role", 200), phone: a.so("phone", 60) }); const shard = await shardOf(name); await k.co.setLogin(id, name); return { code: await k.w.signin(shard).add(`${shard}-${k.who.company}-${id}`, name, { company: k.who.company, person: id }, k.now) }; } },
+  "run.person.left": { fn: "admin_page", may: "run", run: async (k, a) => { const id = a.s("person"); need(id !== k.who.person, "not_yourself"); need(await k.co.admin(id) !== "owner" || await k.co.admin(k.who.person) === "owner", "owner_only"); await k.co.setPersonState(id, "left"); const login = a.so("login", 320) || await k.co.loginOf(id); if (!login) return; const shard = await shardOf(plain(login)); await k.w.signin(shard).setState(`${shard}-${k.who.company}-${id}`, "off"); } },
+  "run.person.reopen": { fn: "getting_back_in", may: "run", run: async (k, a) => { const id = a.s("person"), login = a.so("login", 320) || await k.co.loginOf(id), shard = await shardOf(plain(login)); need(id !== k.who.person, "not_yourself"); need(login, "login_unknown"); const r = await k.w.signin(shard).reopen(`${shard}-${k.who.company}-${id}`, [k.who.person], k.now); return { ...r, address: `${k.w.site}/#back=${shard}.${r.code}` }; } },
   "run.access.give": { fn: "shared_mailboxes", may: "run", run: (k, a) => k.co.give(a.s("person"), a.s("mailbox"), a.one<Right>("may", ["read", "answer", "manage"])) },
   "run.access.take": { fn: "shared_mailboxes", may: "run", run: (k, a) => k.co.take(a.s("person"), a.s("mailbox")) },
   "run.admin": { fn: "admin_page", may: "own", run: (k, a) => k.co.setAdmin(a.s("person"), a.one("kind", ["", "admin", "owner"])) },

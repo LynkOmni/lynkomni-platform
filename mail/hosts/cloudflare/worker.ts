@@ -1,5 +1,6 @@
 /** The same engine on Cloudflare. Email Routing hands each email to `email()`. Every mailbox and company is a small machine with a
  * database of its own (a Durable Object), the originals lie in R2, and an alarm wakes a mailbox when it has something to do. */
+import { webDns } from "../../src/dns.js"; import { NO_HOME, type Home } from "../../src/domain.js";
 import { Api } from "../../src/api.js";
 import { apiWorld, wayBackMail } from "../../src/notice.js";
 import { SignIn } from "../../src/signin.js";
@@ -30,7 +31,7 @@ export interface Sender { send(m: unknown): Promise<{ messageId?: string }> }
 /** The page itself, put beside the worker when it is set up. */
 export interface Assets { fetch(r: Request): Promise<Response> }
 /** SITE is the address people type, APP the name they see, KIND which of the two apps this is. Without them there is no web side at all. */
-export interface Env { SITE?: string; APP?: string; KIND?: "own" | "sold"; ASSETS?: Assets; SIGNIN?: Namespace; SHARES?: Namespace; OUTBOX?: Namespace; SENDER?: Sender; MAILBOX: Namespace; COMPANY: Namespace; REGISTRY: Namespace; MAIL: Bucket }
+export interface Env { SITE?: string; /** Where a company's domain sends its mail, as text: {"mx": [{"host", "order"}], "spf", "keys": [{"selector", "record"}], "reports"}. */ HOME?: string; APP?: string; KIND?: "own" | "sold"; ASSETS?: Assets; SIGNIN?: Namespace; SHARES?: Namespace; OUTBOX?: Namespace; SENDER?: Sender; MAILBOX: Namespace; COMPANY: Namespace; REGISTRY: Namespace; MAIL: Bucket }
 export interface CloudMail { from: string; to: string; raw: ReadableStream<Uint8Array>; rawSize: number; setReject(why: string): void }
 
 export class CloudSql implements Sql {
@@ -146,7 +147,7 @@ export const cloudFetcher: Fetcher = async (url, most) => { const r = await fetc
 let front: { env: Env; made: Promise<Front> } | null = null;
 function frontOf(env: Env): Promise<Front> {
   if (front?.env.SITE === env.SITE && front?.env.KIND === env.KIND) return front!.made; const site = env.SITE!, app = env.APP ?? "Mail", w = world(env);
-  const made = (async () => Front.make(new Api(apiWorld(w, { app, site, fetcher: cloudFetcher, blob: (k) => new CloudBlobs(env.MAIL).get(k), signin: (s) => far<SignIn>(env.SIGNIN!, s), shares: (c, id) => far<Shares>(env.SHARES!, `${c}/${id}`), tier: async () => env.KIND === "sold" ? 0 : null, wayBack: async (to, code, opens) => { const now = Date.now(); await w.send("system", wayBackMail({ app, site }, to, code, opens, now)); } }), env.KIND ?? "own"), { site, page: await (await env.ASSETS!.fetch(new Request(`${site}/index.html`))).text() }))();
+  const made = (async () => Front.make(new Api(apiWorld(w, { app, site, fetcher: cloudFetcher, dns: webDns(async (u) => { const r = await fetch(u, { headers: { accept: "application/dns-json" }, signal: AbortSignal.timeout(8000) }); if (!r.ok) throw new Error("no_answer"); return r.text(); }), home: async () => env.HOME ? JSON.parse(env.HOME) as Home : NO_HOME, blob: (k) => new CloudBlobs(env.MAIL).get(k), signin: (s) => far<SignIn>(env.SIGNIN!, s), shares: (c, id) => far<Shares>(env.SHARES!, `${c}/${id}`), tier: async () => env.KIND === "sold" ? 0 : null, wayBack: async (to, code, opens) => { const now = Date.now(); await w.send("system", wayBackMail({ app, site }, to, code, opens, now)); } }), env.KIND ?? "own"), { site, page: await (await env.ASSETS!.fetch(new Request(`${site}/index.html`))).text() }))();
   made.catch(() => { front = null; }); front = { env, made }; return made;
 }
 export default {

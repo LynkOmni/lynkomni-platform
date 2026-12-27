@@ -1,6 +1,11 @@
 /** The internet's address book, behind a small door. An empty list means there is nothing under that name; a question that got no answer
  * throws NotNow, because "I could not ask" must never be read as "there is nothing". */
 export interface Dns { txt(name: string): Promise<string[]>; a(name: string): Promise<string[]>; aaaa(name: string): Promise<string[]>; mx(name: string): Promise<{ host: string; order: number }[]> }
+/** The same questions over an ordinary web address, for a host that has no resolver of its own. */
+export const webDns = (get: (url: string) => Promise<string>, at = "https://cloudflare-dns.com/dns-query"): Dns => {
+  const ask = async (name: string, type: string, n: number): Promise<string[]> => { let r: { Status?: number; Answer?: { type: number; data: string }[] }; try { r = JSON.parse(await get(`${at}?name=${encodeURIComponent(name)}&type=${type}`)) as typeof r; } catch { throw new NotNow(name); } if (r.Status !== 0 && r.Status !== 3) throw new NotNow(name); return (r.Answer ?? []).filter((x) => x.type === n).map((x) => x.data); };
+  return { txt: async (n) => (await ask(n, "TXT", 16)).map((x) => [...x.matchAll(/"((?:[^"\\]|\\.)*)"/g)].map((m) => m[1]!.replace(/\\(.)/g, "$1")).join("") || x), a: (n) => ask(n, "A", 1), aaaa: (n) => ask(n, "AAAA", 28), mx: async (n) => (await ask(n, "MX", 15)).map((x) => { const [o, h] = x.split(/\s+/) as [string, string]; return { host: h.replace(/\.$/, ""), order: Number(o) }; }).sort((a, b) => a.order - b.order) };
+};
 export class NotNow extends Error { constructor(name: string) { super(`no_answer: ${name}`); this.name = "NotNow"; } }
 
 /** An internet address in bytes: 4 for the old kind, 16 for the new one, null for anything else. An old address written as a new one is the old one. */

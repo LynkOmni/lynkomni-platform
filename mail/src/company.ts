@@ -32,7 +32,7 @@ const SHAPE = [[
   "CREATE TABLE photos (owner TEXT PRIMARY KEY, picture TEXT NOT NULL)",
   "CREATE TABLE masters (id TEXT PRIMARY KEY, name TEXT NOT NULL, data TEXT NOT NULL)",
   "CREATE TABLE master_of (address TEXT PRIMARY KEY, master TEXT NOT NULL, person TEXT)",
-], ["CREATE TABLE admins (person TEXT PRIMARY KEY, kind TEXT NOT NULL)"], ["CREATE TABLE looks (person TEXT PRIMARY KEY, data TEXT NOT NULL)"], ["CREATE TABLE owners (mailbox TEXT PRIMARY KEY, person TEXT NOT NULL)"]];
+], ["CREATE TABLE admins (person TEXT PRIMARY KEY, kind TEXT NOT NULL)"], ["CREATE TABLE looks (person TEXT PRIMARY KEY, data TEXT NOT NULL)"], ["CREATE TABLE owners (mailbox TEXT PRIMARY KEY, person TEXT NOT NULL)"], ["ALTER TABLE people ADD COLUMN login TEXT NOT NULL DEFAULT ''", "ALTER TABLE domains ADD COLUMN proof TEXT NOT NULL DEFAULT ''"]];
 export interface Limits { mailboxes: number | null; domains: number | null; levels: number | null; teams: number | null; catch_all: boolean; masters: number | null }
 export const NO_LIMITS: Limits = { mailboxes: null, domains: null, levels: null, teams: null, catch_all: true, masters: null };
 
@@ -46,7 +46,15 @@ export class Company {
     need(this.limits.domains === null || this.count("SELECT count(*) n FROM domains") < this.limits.domains, "domains_full", String(this.limits.domains));
     this.s.run("INSERT INTO domains (name, branch) VALUES (?, ?)", d, branch); return d;
   }
-  domains(): { name: string; branch: string; catch_all: string | null; state: string }[] { return this.s.all("SELECT name, branch, catch_all, state FROM domains ORDER BY name"); }
+  /** Asks for a domain. It waits, and nothing works on it, until its owner's records hold the word given back here. */
+  askDomain(name: string, word: string): { name: string; state: string; proof: string } {
+    const d = asciiDomain(name); need(d.includes("."), "domain_wrong", name); const r = one<{ state: string; proof: string }>(this.s, "SELECT state, proof FROM domains WHERE name = ?", d); if (r) return { name: d, ...r };
+    need(this.limits.domains === null || this.count("SELECT count(*) n FROM domains") < this.limits.domains, "domains_full", String(this.limits.domains)); this.s.run("INSERT INTO domains (name, branch, state, proof) VALUES (?, 'main', 'waiting', ?)", d, word); return { name: d, state: "waiting", proof: word };
+  }
+  domainOn(name: string): void { need(this.s.run("UPDATE domains SET state = 'on' WHERE name = ?", asciiDomain(name)), "domain_unknown", name); }
+  /** Only a domain nobody has an address on can go. */
+  dropDomain(name: string): void { const d = asciiDomain(name); need(!this.s.all<{ address: string }>("SELECT address FROM addresses").some((r) => domainOf(r.address) === d), "domain_used", d); this.s.run("DELETE FROM domains WHERE name = ?", d); }
+  domains(): { name: string; branch: string; catch_all: string | null; state: string; proof: string }[] { return this.s.all("SELECT name, branch, catch_all, state, proof FROM domains ORDER BY name"); }
   /** Mail to an address nobody has arrives in this mailbox; null sends it back to its sender instead. */
   setCatchAll(domain: string, mailbox: string | null): void {
     need(this.limits.catch_all || mailbox === null, "not_in_plan", "catch_all"); if (mailbox) this.mailbox(mailbox);
@@ -55,7 +63,7 @@ export class Company {
   private ours(address: string): { address: string; branch: string } {
     const a = plain(address); need(a && isAddress(a), "address_wrong", address);
     need(!localOf(a).includes("+"), "address_plus", address);                          // name+shop@ works by itself and is nobody's own
-    const d = one<{ branch: string }>(this.s, "SELECT branch FROM domains WHERE name = ?", domainOf(a)); need(d, "domain_unknown", domainOf(a));
+    const d = one<{ branch: string; state: string }>(this.s, "SELECT branch, state FROM domains WHERE name = ?", domainOf(a)); need(d, "domain_unknown", domainOf(a)); need(d!.state === "on", "domain_waiting", domainOf(a));
     return { address: a, branch: d!.branch };
   }
   addMailbox(id: string, address: string, name: string, opt: { kind?: MailboxKind; secret?: boolean } = {}): MailboxInfo {
@@ -139,6 +147,14 @@ export class Company {
   }
 
   addPerson(id: string, name: string, about: { role?: string; phone?: string } = {}): void { this.s.run("INSERT INTO people (id, name, role, phone) VALUES (?, ?, ?, ?) ON CONFLICT (id) DO UPDATE SET name = excluded.name, role = excluded.role, phone = excluded.phone", id, name, about.role ?? "", about.phone ?? ""); }
+  setLogin(person: string, login: string): void { this.s.run("UPDATE people SET login = ? WHERE id = ?", login, person); }
+  loginOf(person: string): string { return one<{ login: string }>(this.s, "SELECT login FROM people WHERE id = ?", person)?.login ?? ""; }
+  people(): { id: string; name: string; role: string; state: string; login: string; admin: string }[] { return this.s.all("SELECT p.id, p.name, p.role, p.state, p.login, coalesce(a.kind, '') admin FROM people p LEFT JOIN admins a ON a.person = p.id ORDER BY p.name, p.id"); }
+  given(): { person: string; mailbox: string; may: Right }[] { return this.s.all("SELECT person, mailbox, may FROM access ORDER BY mailbox, person"); }
+  teams(): { id: string; address: string; name: string; members: string[] }[] { return this.s.all<{ id: string; address: string; name: string }>("SELECT id, address, name FROM teams ORDER BY address").map((t) => ({ ...t, members: this.s.all<{ member: string }>("SELECT member FROM team_members WHERE team = ? ORDER BY member", t.id).map((m) => m.member) })); }
+  dropTeam(id: string): void { this.s.tx(() => { this.s.run("DELETE FROM team_members WHERE team = ?", id); this.s.run("DELETE FROM addresses WHERE team = ?", id); this.s.run("DELETE FROM teams WHERE id = ?", id); }); }
+  /** Whether an address may still be given to someone; says why not. */
+  freeAddress(address: string): string { const o = this.ours(address); need(!one(this.s, "SELECT 1 FROM addresses WHERE address = ?", o.address), "address_taken", o.address); return o.address; }
   person(id: string): { id: string; name: string; role: string; phone: string; state: string } | undefined { return one(this.s, "SELECT * FROM people WHERE id = ?", id); }
   setPersonState(id: string, state: "on" | "left"): void { if (state === "left" && this.admin(id)) this.setAdmin(id, ""); this.s.tx(() => { this.s.run("UPDATE people SET state = ? WHERE id = ?", state, id); if (state === "left") this.s.run("DELETE FROM access WHERE person = ?", id); }); }
   /** Who may run the company's mail. Running it never opens a mailbox: that is a right of its own. There is always one owner. */
