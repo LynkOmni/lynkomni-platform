@@ -67,7 +67,7 @@ const ROW = (m: MailboxInfo): object => ({ id: m.id, address: m.address, name: m
 export const CALLS: Record<string, Call> = {
   // ---- me
   "me.look": { fn: "light_and_dark", may: "me", run: (k, a) => k.co.setLook(k.who.person, a.o<Record<string, unknown>>("look", 20_000)) },
-  "me": { fn: "many_mailboxes", may: "me", run: async (k) => { const p = await k.co.person(k.who.person), l = await k.co.mailboxesOf(k.who.person); return { look: await k.co.look(k.who.person), name: p?.name ?? "", login: (await k.si.who(k.who.login)).name, device: k.who.device, careful: k.who.careful, runs: await k.co.admin(k.who.person), recovery: await k.si.recovery(k.who.login), boxes: await Promise.all(l.filter((m) => m.state !== "closed").map(async (m) => ({ ...ROW(m), addresses: await k.co.addressesOf(m.id), photo: !!await k.co.photo("mailbox", m.id), may: { answer: await k.co.may(k.who.person, m.id, "answer"), manage: await k.co.may(k.who.person, m.id, "manage") } }))) }; } },
+  "me": { fn: "many_mailboxes", may: "me", run: async (k) => { const p = await k.co.person(k.who.person), l = await k.co.mailboxesOf(k.who.person), own = await k.co.ownBoxes(k.who.person); return { look: await k.co.look(k.who.person), name: p?.name ?? "", login: (await k.si.who(k.who.login)).name, device: k.who.device, careful: k.who.careful, runs: await k.co.admin(k.who.person), recovery: await k.si.recovery(k.who.login), boxes: await Promise.all(l.filter((m) => m.state !== "closed").map(async (m) => ({ ...ROW(m), own: own.includes(m.id), addresses: await k.co.addressesOf(m.id), photo: !!await k.co.photo("mailbox", m.id), may: { answer: await k.co.may(k.who.person, m.id, "answer"), manage: await k.co.may(k.who.person, m.id, "manage") } }))) }; } },
   "me.ways": { fn: "two_step_sign_in", may: "me", run: (k) => k.si.ways(k.who.login) },
   "me.devices": { fn: "two_step_sign_in", may: "me", run: async (k) => (await k.si.sessions(k.who.login)).map((s) => ({ ...s, here: s.id === k.who.id })) },
   "me.history": { fn: "record_of_actions", may: "me", run: (k) => k.si.history(k.who.login) },
@@ -214,8 +214,8 @@ export class Api {
     }
     await this.warnings(si); return g;
   }
-  /** Every warning goes to each mailbox of the person. One that can't be put away now stays and is tried again at the next call and by the clock. */
-  async warnings(si: Far<SignIn>): Promise<number> { let n = 0; for (const t of await si.toTell()) { try { for (const m of await this.w.company(t.company).mailboxesOf(t.person)) await this.w.warn(t.company, m.id, `${t.login}-${t.n}`, t); await si.told(t.n); n++; } catch (e) { this.w.broke("warning", e); break; } } return n; }
+  /** Every warning goes to each mailbox that is the person's own, never to one they share. One that can't be put away now stays and is tried again at the next call and by the clock. */
+  async warnings(si: Far<SignIn>): Promise<number> { let n = 0; for (const t of await si.toTell()) { try { for (const id of await this.w.company(t.company).ownBoxes(t.person)) await this.w.warn(t.company, id, `${t.login}-${t.n}`, t); await si.told(t.n); n++; } catch (e) { this.w.broke("warning", e); break; } } return n; }
 
   // ---- over the network
   /** The same door as a web address. A page of another site can't use it: the answer needs our own origin, and the secret is a cookie no script can read. */

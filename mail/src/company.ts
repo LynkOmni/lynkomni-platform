@@ -32,7 +32,7 @@ const SHAPE = [[
   "CREATE TABLE photos (owner TEXT PRIMARY KEY, picture TEXT NOT NULL)",
   "CREATE TABLE masters (id TEXT PRIMARY KEY, name TEXT NOT NULL, data TEXT NOT NULL)",
   "CREATE TABLE master_of (address TEXT PRIMARY KEY, master TEXT NOT NULL, person TEXT)",
-], ["CREATE TABLE admins (person TEXT PRIMARY KEY, kind TEXT NOT NULL)"], ["CREATE TABLE looks (person TEXT PRIMARY KEY, data TEXT NOT NULL)"]];
+], ["CREATE TABLE admins (person TEXT PRIMARY KEY, kind TEXT NOT NULL)"], ["CREATE TABLE looks (person TEXT PRIMARY KEY, data TEXT NOT NULL)"], ["CREATE TABLE owners (mailbox TEXT PRIMARY KEY, person TEXT NOT NULL)"]];
 export interface Limits { mailboxes: number | null; domains: number | null; levels: number | null; teams: number | null; catch_all: boolean; masters: number | null }
 export const NO_LIMITS: Limits = { mailboxes: null, domains: null, levels: null, teams: null, catch_all: true, masters: null };
 
@@ -148,7 +148,10 @@ export class Company {
   admin(person: string): "" | "admin" | "owner" { return one<{ kind: "admin" | "owner" }>(this.s, "SELECT a.kind FROM admins a JOIN people p ON p.id = a.person AND p.state = 'on' WHERE a.person = ?", person)?.kind ?? ""; }
   admins(): { person: string; kind: string }[] { return this.s.all("SELECT person, kind FROM admins ORDER BY kind DESC, person"); }
   setAdmin(person: string, kind: "" | "admin" | "owner"): void { need(this.person(person)?.state === "on", "person_unknown", person); need(kind === "owner" || this.admin(person) !== "owner" || this.admins().filter((a) => a.kind === "owner").length > 1, "last_owner", person); if (kind) this.s.run("INSERT INTO admins (person, kind) VALUES (?, ?) ON CONFLICT (person) DO UPDATE SET kind = excluded.kind", person, kind); else this.s.run("DELETE FROM admins WHERE person = ?", person); }
-  give(person: string, mailbox: string, may: Right): void { need(this.person(person)?.state === "on", "person_unknown", person); this.mailbox(mailbox); need(RIGHTS.includes(may), "right_unknown", may); this.s.run("INSERT INTO access (person, mailbox, may) VALUES (?, ?, ?) ON CONFLICT (person, mailbox) DO UPDATE SET may = excluded.may", person, mailbox, may); }
+  give(person: string, mailbox: string, may: Right): void { need(this.person(person)?.state === "on", "person_unknown", person); this.mailbox(mailbox); need(RIGHTS.includes(may), "right_unknown", may); this.s.run("INSERT INTO access (person, mailbox, may) VALUES (?, ?, ?) ON CONFLICT (person, mailbox) DO UPDATE SET may = excluded.may", person, mailbox, may); if (may === "manage" && this.mailbox(mailbox).kind === "person") this.s.run("INSERT INTO owners (mailbox, person) VALUES (?, ?) ON CONFLICT (mailbox) DO NOTHING", mailbox, person); }
+  /** Whose own mailbox this is: the first person who was given a personal mailbox. Others may help in it, but what is about the person themself goes only to the owner. */
+  ownBoxes(person: string): string[] { return this.s.all<{ mailbox: string }>("SELECT o.mailbox FROM owners o JOIN access a ON a.mailbox = o.mailbox AND a.person = o.person WHERE o.person = ? ORDER BY o.mailbox", person).map((r) => r.mailbox); }
+  handOver(mailbox: string, person: string): void { this.give(person, mailbox, "manage"); this.s.run("INSERT INTO owners (mailbox, person) VALUES (?, ?) ON CONFLICT (mailbox) DO UPDATE SET person = excluded.person", mailbox, person); }
   take(person: string, mailbox: string): void { this.s.run("DELETE FROM access WHERE person = ? AND mailbox = ?", person, mailbox); }
   may(person: string, mailbox: string, what: Right): boolean {
     const r = one<{ may: Right }>(this.s, "SELECT a.may FROM access a JOIN people p ON p.id = a.person AND p.state = 'on' WHERE a.person = ? AND a.mailbox = ?", person, mailbox);
