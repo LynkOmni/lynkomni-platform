@@ -1,0 +1,113 @@
+"""Looks at the mail screens in a real browser: phone, tablet and computer, light and dark. It keeps a picture of each, and fails when something is cut off,
+runs over the edge, or a button is too small to touch. Usage: python3 mail/app/shots.py [folder for the pictures] [chromium, webkit or firefox]. WebKit is what Safari is made from, Chromium what Chrome,
+Edge, Opera and Samsung Internet are made from. These are the engines on a computer that pretends the size: not a real phone."""
+import pathlib, sys
+from playwright.sync_api import sync_playwright
+ROOT = pathlib.Path(__file__).resolve().parents[2]; PAGES = {"": (ROOT / "mail/dist/page/index.html").as_uri(), "second colours ": (ROOT / "mail/dist/page/second.html").as_uri()}; PAGE = PAGES[""]; ENGINE = sys.argv[2] if len(sys.argv) > 2 else "chromium"; OUT = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "/tmp/mail-shots"); OUT.mkdir(parents=True, exist_ok=True)
+SIZES = {"phone": (390, 844), "small-phone": (320, 640), "phone-sideways": (844, 390), "fold": (673, 841), "tablet": (820, 1180), "tablet-sideways": (1180, 820), "computer": (1440, 900), "wide": (1920, 1080)}
+CHECK = r"""() => { const bad = [], W = innerWidth, H = innerHeight, seen = (e) => { const r = e.getBoundingClientRect(), s = getComputedStyle(e); return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.opacity !== '0' && r.right > 0 && r.left < W && r.bottom > 0 && r.top < H; }, says = (e) => `${e.className?.baseVal ?? e.className} ${(e.getAttribute('aria-label') || e.textContent || '').trim().slice(0, 40)}`;
+ if (document.documentElement.scrollWidth > W + 1) bad.push('the page scrolls sideways'); const top = document.querySelector('.pop.up') || document.querySelector('.mail');
+ for (const e of top.querySelectorAll('button, input:not([type=file]):not([type=checkbox]), select, h1, h2, p, b, small, time, .chip, .note')) { if (!seen(e) || e.closest('.off')) continue; const r = e.getBoundingClientRect(); const own = e.closest('.paper[tabindex="0"]'); if ((r.left < -1 || r.right > W + 1) && !(own && own.scrollWidth > own.clientWidth && own.getBoundingClientRect().right <= W)) bad.push(`over the edge: ${says(e)}`);
+  if (e.matches('button, select') && !e.closest('.quick') && (r.height < 24 || r.width < 24)) bad.push(`too small: ${says(e)} ${Math.round(r.width)}x${Math.round(r.height)}`);
+  if (e.matches('.btn, .fab, .write, .seg button, h2, legend') && e.scrollWidth > e.clientWidth + 1 && e.clientWidth) bad.push(`cut: ${says(e)}`); }
+ const words = [...top.querySelectorAll('*')].filter((e) => seen(e) && !e.closest('.off, .quick, .side, .toast:not(.up)') && [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim())), lay = (e) => { const r = document.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect(); }, holds = (r) => { const x = Math.min(Math.max(r.left + r.width / 2, 1), W - 2), y = r.top + r.height / 2; return y > 0 && y < H ? document.elementFromPoint(x, y) : null; };
+ const rgb = (c) => { const m = c.match(/[\d.]+/g).map(Number); return /^color\(/.test(c) ? [m[0] * 255, m[1] * 255, m[2] * 255, m[3] ?? 1] : [m[0], m[1], m[2], m[3] ?? 1]; }, lum = (c) => { const [r, g, b] = c.map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+ for (const e of words) { const c = [e, ...function* () { for (let b = e; b && b !== document.body; b = b.parentElement) if (getComputedStyle(b).overflowX !== 'visible' || getComputedStyle(b).overflowY !== 'visible') yield b; }()].reduce((a, b) => { const x = b === e ? lay(e) : b.getBoundingClientRect(); return { left: Math.max(a.left, x.left), right: Math.min(a.right, x.right), top: Math.max(a.top, x.top), bottom: Math.min(a.bottom, x.bottom) }; }, { left: 0, right: W, top: 0, bottom: H }), r = { left: c.left, top: c.top, width: c.right - c.left, height: c.bottom - c.top }; if (r.width < 4 || r.height < 6) continue; const at = holds(r); if (at && !e.contains(at) && !at.contains(e) && !at.matches('input') && getComputedStyle(e).pointerEvents !== 'none') { const over = at.closest('.win, .toast, .fab, .bar, .top, .menu, .sheet, .side, .shade, .shut'); if (!over || over.contains(e)) bad.push(`covered: ${says(e)} by ${says(at)}`); }
+  let back = [0, 0, 0, 0]; for (let b = e; b && back[3] < 1; b = b.parentElement) { const c = rgb(getComputedStyle(b).backgroundColor), a = back[3]; if (getComputedStyle(b).backgroundImage !== 'none') { back = null; break; } back = [0, 1, 2].map((i) => back[i] * 1 + c[i] * c[3] * (1 - a)).concat(a + c[3] * (1 - a)); } if (back) { const f = rgb(getComputedStyle(e).color), A = lum(f.slice(0, 3)), B = lum(back.slice(0, 3)), k = (Math.max(A, B) + 0.05) / (Math.min(A, B) + 0.05); if (k < 4.45) bad.push(`hard to read: ${says(e)} ${k.toFixed(1)}`); } }
+ return [...new Set(bad)]; }"""
+# the measured layout in words: what stands where, for the main parts of a screen
+PLAN = """() => [...document.querySelectorAll('.top, .find, .logo img, .side, .write, .field, .bar, .bar h1, .row, .row .who, .row .sub, .row .snip, .row time, .row .star, .row .marks .chip, .talk, .head h1, .way, .mhead, .mhead b, .msg > time, .acts, .text, .files .file, .answer .btn, .note, .win, .win .line, .win .area, .win footer > *, .win footer .btn, .menu, .sheet, .menu button, .seg button, .fab, .toast.up, .end > *, .me, .card, .card h1, .card .btn, .lf-in, .pick2, .choice, .tickb, .signed, .seen, .lines li, .folk .face, .photo')].filter((e) => { const r = e.getBoundingClientRect(); return r.width && r.height && r.top < innerHeight && r.bottom > 0 && r.right > 0 && r.left < innerWidth && getComputedStyle(e).visibility !== 'hidden'; }).slice(0, 70).map((e) => { const r = e.getBoundingClientRect(), s = getComputedStyle(e); return `${(e.className?.baseVal ?? e.className ?? '').toString().split(' ').slice(0, 2).join('.') || e.tagName.toLowerCase()} ${Math.round(r.left)},${Math.round(r.top)} ${Math.round(r.width)}x${Math.round(r.height)} ${s.fontSize} ${e.children.length ? '' : (e.textContent || '').trim().slice(0, 30)}`; }).join(' | ')"""
+# every picture: a name and what to do first
+STEPS = [("inbox", []), ("reading", ["row"]), ("designed", ["back", "designed"]), ("wide-email", ["back", "parcel"]), ("fake", ["back", "fake"]), ("menu", ["back", "drawer"]), ("snooze", ["reset", "row", "more"]), ("settings", ["reset", "settings"]), ("write", ["reset", "write"]), ("ready", ["ready"]), ("tools", ["reset", "tools"]), ("labels", ["t-labels"]), ("rule", ["t-rule"]), ("away", ["t-auto"]), ("signs", ["t-signs"]), ("sign", ["t-sign"]), ("sign-more", ["t-down"]), ("mailbox", ["t-box"]), ("links", ["t-links"]), ("ask-files", ["t-ask"]), ("contacts", ["reset", "folk"]), ("contact", ["c-one"]), ("contact-edit", ["c-edit"]), ("contacts-doubles", ["c-doubles"]), ("contacts-groups", ["c-groups"]), ("contacts-bring", ["c-bring"]), ("printed", ["reset", "row", "print"]), ("code", ["reset", "code"]), ("new-sender", ["reset", "door"]), ("company", ["reset", "firm"]), ("people", ["f-people"]), ("person", ["f-person"]), ("one-mailbox", ["f-box"]), ("domain", ["f-domain"]), ("follow", ["follow"]), ("tickets", ["reset", "desk"]), ("spam-why", ["reset", "why"]), ("company-signs", ["reset", "firm", "f-masters"]), ("company-sign", ["f-master"]), ("sign-given", ["reset", "firm", "f-masters", "f-give", "tools", "t-given"]), ("team", ["reset", "sales", "row"]), ("file-table", ["reset", "f-sheet"]), ("file-words", ["f-doc"]), ("every", ["reset", "every"]), ("weak", ["reset", "weak"]), ("below", ["below"]), ("quiet", ["quiet"]), ("empty", ["reset", "none"]), ("picked", ["reset", "pick"]), ("sign-in", ["gate"]), ("sign-in-password", ["g-name"]), ("sign-in-wrong", ["g-wrong"]), ("sign-in-code", ["g-pass"]), ("lost", ["gate", "g-lost"]), ("first", ["g-first"]), ("second-step", ["g-make"]), ("app", ["g-app"]), ("codes", ["g-codes"]), ("security", ["g-in", "security"]), ("your-data", ["data"]), ("your-copy", ["data-go"]), ("sure", ["data-back", "sure"]), ("files", ["v-files"]), ("files-locked", ["v-locked"]), ("files-door", ["v-door"])]
+def do(p, x, size):
+    act = lambda js: p.evaluate(js); app = "document.querySelector('.mail')"
+    if x == "row": p.locator(".list .row .see").first.click()
+    elif x == "back": p.locator(".read [data-act=close]").click()
+    elif x == "designed": p.locator(".row", has_text="check in is open").locator(".see").click(); p.locator("[data-act=pics]").click()
+    elif x == "parcel": p.locator(".row", has_text="parcel arrives tomorrow").locator(".see").click(); assert p.evaluate("[...document.querySelectorAll('.read .paper')].every((e) => e.scrollWidth <= e.clientWidth + 1 || (e.firstElementChild.style.zoom === '0.5' && e.tabIndex === 0))"), "an email wider than its paper"
+    elif x == "fake": p.locator(".row", has_text="confirm your account").locator(".see").click()
+    elif x == "drawer": p.locator("[data-act=drawer]").first.click()
+    elif x == "more": p.locator(".read [data-act=more]").click()
+    elif x == "settings": act("document.querySelector('.top [data-act=settings]').click()")
+    elif x == "write": act("document.querySelector('.fab').click()"); p.locator(".win [data-add=to]").fill("nad"); p.locator(".win [data-act=who]").first.click(); p.locator(".win [data-field=subject]").fill("The price for the labels"); p.locator(".win .area").click(); p.keyboard.type("Hello Nadia, 38 mm is no problem. I will send the new price today.")
+    elif x == "sales": act("document.querySelector('.side [data-act=box][data-v=sales]').click()")
+    elif x == "weak": act("document.querySelector('.top [data-act=settings]').click()"); act("document.querySelector(\"[data-act=set][data-v='data:on']\").click(); document.querySelector(\"[data-act=set][data-v='text:huge']\").click(); document.querySelector('.pop [data-act=shut]').click(); [...document.querySelectorAll('.row')].find((r) => r.textContent.includes('Your trip on Friday')).querySelector('.see').click()"); p.locator("[data-act=weigh]").click(); p.locator(".read [data-act=pics]").wait_for()
+    elif x == "below": act("document.querySelector('.top [data-act=settings]').click(); document.querySelector(\"[data-act=set][data-v='pane:below']\")?.click(); document.querySelector('.pop [data-act=shut]').click()")
+    elif x == "quiet": act("document.querySelector('.top [data-act=settings]').click(); document.querySelector(\"[data-act=set][data-v='quiet:1']\").click(); for (const [k, d] of [['quiet_from', 22], ['quiet_to', 1]]) { const s = document.querySelector(`select[data-hour=${k}]`); s.value = String((new Date().getHours() + d) % 24); s.dispatchEvent(new Event('change', { bubbles: true })); }"); act("document.querySelector('.pop [data-act=shut]').click(); document.querySelector('.side [data-act=go]').click()"); p.locator(".hush").wait_for()
+    elif x in ("f-sheet", "f-doc"): act("(() => { const k = '" + x[2:] + "', r = [...document.querySelectorAll('.row')].find((r) => r.textContent.includes(k === 'sheet' ? '.xlsx' : '.pdf')); if (document.querySelector('.peek')) document.querySelector('.peek [data-act=shut]').click(); if (k === 'doc') { document.querySelector('.read [data-act=close]')?.click(); [...document.querySelectorAll('.row')].find((r) => r.textContent.includes('.pdf')).querySelector('.see').click(); } else if (document.querySelector('.peek')) document.querySelector('.peek [data-act=shut]').click(); else r.querySelector('.see').click(); [...document.querySelectorAll('.read .msg.shut .mhead')].forEach((b) => b.click()); })()"); act("document.querySelector('.read .file." + x[2:] + "').click()"); p.locator(".peek .in p, .peek table").first.wait_for()
+    elif x == "desk": act("document.querySelector('.side [data-act=box][data-v=sales]').click()"); p.locator(".row", has_text="deliver on Saturdays").locator(".see").click(); p.locator(".head .chip.no").wait_for()
+    elif x == "why": act("document.querySelector('.side [data-act=rest]').click()"); act("document.querySelector('.side [data-act=go][data-v=spam]').click()"); p.locator(".row", has_text="won a phone").locator(".see").click(); p.locator(".signs li").first.wait_for()
+    elif x == "every": act("document.querySelector(\".side [data-act=box][data-v='*']\").click()"); p.locator(".chip.inbox").first.wait_for()
+    elif x == "ready": p.locator(".win [data-act=ready]").click(); p.wait_for_selector(".pop [data-act=readyone]")
+    elif x == "tools": act("document.querySelector('.top [data-act=settings]').click()"); p.locator(".toolsgo").click(); p.wait_for_selector(".tools2")
+    elif x == "t-labels": p.locator("[data-act=to][data-v=labels]").click(); p.locator(".tools2 .lines .dot2").first.wait_for()
+    elif x == "t-rule": p.locator("[data-act=to][data-v=home]").click(); p.locator("[data-act=to][data-v=rules]").click(); p.locator("[data-act=rule_new]").click(); p.locator("[data-act=when_add]").click(); p.locator("#w_0").fill("nadia"); p.locator("[data-act=does][data-v=label]").click()
+    elif x == "t-auto": p.locator("[data-act=to][data-v=rules]").first.click(); p.locator("[data-act=to][data-v=home]").click(); p.locator("[data-act=to][data-v=auto]").click(); p.locator("[data-act=auto_on][data-v='1']").click()
+    elif x == "t-given": p.locator("[data-act=to][data-v=signs]").click(); p.locator(".tools2 #x_phone").wait_for()
+    elif x == "t-signs": p.locator("header [data-act=to][data-v=home]").click(); p.locator("[data-act=to][data-v=signs]").click(); p.locator(".tools2 .signs .paper").first.wait_for()
+    elif x == "t-sign": p.locator("[data-act=sign_new][data-v=button]").click(); p.locator(".seen table").wait_for()
+    elif x == "t-box": p.locator("header [data-act=to][data-v=signs]").click(); p.locator("header [data-act=to][data-v=home]").click(); p.locator("[data-act=to][data-v=mailbox]").click(); p.locator("[data-act=mail_door]").wait_for()
+    elif x == "t-links": p.locator("header [data-act=to][data-v=home]").click(); p.locator("[data-act=to][data-v=files]").click(); p.locator("[data-act=ask_new]").wait_for()
+    elif x == "t-ask": p.locator("[data-act=ask_new]").click()
+    elif x == "door": act("document.querySelector('.side [data-v=door]').click()"); p.locator(".list .row .see").first.click(); p.locator(".first").wait_for()
+    elif x == "folk": act("document.querySelector('.side [data-act=contacts]').click()"); p.locator(".folk li").first.wait_for()
+    elif x == "c-one": p.locator(".tools2 [data-act=person][data-v='1']").click()
+    elif x == "c-edit": p.locator(".tools2 [data-act=edit]").click(); p.locator(".tools2 [data-act=add][data-v=emails]").click()
+    elif x == "c-doubles": p.locator("header [data-act=to]").click(); p.locator("header [data-act=to]").click(); p.locator("[data-act=to][data-v=doubles]").click()
+    elif x in ("c-groups", "c-bring"): p.locator("header [data-act=to]").click(); p.locator(f"[data-act=to][data-v={x[2:]}]").click()
+    elif x == "print":
+        act("window.print = () => 0"); p.locator(".read [data-act=more]").click(); p.locator("[data-act=print]").click(); p.emulate_media(media="print"); got = p.evaluate("[document.querySelector('.printout').offsetHeight > 100, document.querySelector('.mail').offsetHeight, document.querySelector('.printout').scrollWidth <= innerWidth + 1]"); p.screenshot(path=str(OUT / f"{size}-paper.png")); p.emulate_media(media="screen"); act("dispatchEvent(new Event('afterprint'))"); assert got == [True, 0, True], f"on paper: {got}"; assert p.locator(".printout").count() == 0
+    elif x == "code": p.locator(".row", has_text="Your sign-in code").locator(".see").click(); p.locator(".codebig").wait_for()
+    elif x == "f-masters": p.locator("[data-act=to][data-v=masters]").click(); p.locator(".starts").wait_for()
+    elif x == "f-master": p.locator("[data-act=master]").first.click(); p.locator("[data-act=look][data-v=dark]").click(); p.locator(".paper.turned img").wait_for()
+    elif x == "f-give": p.locator("select[data-pick='everyone:']").select_option(index=1, force=True); p.wait_for_timeout(900); p.locator(".tools2 button[data-act=shut]").click()
+    elif x == "firm": p.locator(".top [data-act=boxes]").click(); p.locator("[data-act=firm]").click(); p.locator("[data-act=to][data-v=people]").wait_for()
+    elif x == "follow": p.locator("header [data-act=to]").click(); p.locator("header [data-act=to]").click(); p.locator("[data-act=to][data-v=follow]").click(); p.locator("#w_ours").fill("sales@group.example"); p.locator("#w_other").fill("nadia@harbourfoods.example"); p.locator("[data-act=follow_go]").click(); p.locator(".ways li").first.wait_for()
+    elif x == "f-people": p.locator("[data-act=to][data-v=people]").click()
+    elif x == "f-person": p.locator("[data-act=person][data-v=kofi]").click()
+    elif x == "f-box": p.locator("header [data-act=to]").click(); p.locator("header [data-act=to]").click(); p.locator("[data-act=to][data-v=boxes]").click(); p.locator(".tools2 [data-act=box][data-v=sales]").click()
+    elif x == "f-domain": p.locator("header [data-act=to]").click(); p.locator("header [data-act=to]").click(); p.locator("[data-act=to][data-v=domains]").click(); p.locator("[data-act=domain]").nth(1).click(); p.locator(".rec").first.wait_for()
+    elif x == "t-down": act("(() => { const a = document.querySelector('.tools2 .in'); a.scrollTop = a.scrollHeight; })()")
+    elif x == "none": p.locator("#find").fill("zzzz"); p.keyboard.press("Enter")
+    elif x == "pick": act("document.querySelectorAll('.row [data-act=pick]')[0].click()"); act("[...document.querySelectorAll('.row')][2].querySelector('[data-act=pick]').click()")
+    elif x == "gate": p.goto("about:blank"); p.goto(PAGE + "#gate"); p.wait_for_selector(".card")
+    elif x == "g-name": p.locator("#name").fill("ama@group.example"); p.locator("[data-act=next]").click()
+    elif x == "g-wrong": p.locator("#pass").fill("short"); p.locator("[data-act=enter]").click(); p.wait_for_selector(".ebx")
+    elif x == "g-pass": p.locator("#pass").fill("four plain words here"); p.locator("[data-act=enter]").click(); p.wait_for_selector("#code")
+    elif x == "g-lost": p.locator("[data-act=lost]").click()
+    elif x == "g-first": p.goto("about:blank"); p.goto(PAGE + "#first=00." + "0" * 48); p.locator("#pw").fill("four plain words here"); p.locator("#pw2").fill("four plain words here")
+    elif x == "g-make": p.locator("[data-act=make]").click(); p.wait_for_selector("[data-act=add_app]")
+    elif x == "g-app": p.locator("[data-act=add_app]").click(); p.wait_for_selector(".qr")
+    elif x == "g-codes": p.locator("#code").fill("246810"); p.locator("[data-act=app_done]").click(); p.wait_for_selector(".codes")
+    elif x == "g-in": p.locator("[data-act=go_in]").click(); p.wait_for_selector(".row")
+    elif x == "security": p.locator(".top [data-act=boxes]").click(); p.locator("[data-act=security]").click(); p.wait_for_selector(".lines")
+    elif x == "data": p.locator(".security [data-act=data]").click()
+    elif x == "data-go": p.locator("[data-act=data_go]").click(); p.locator("#pass").fill("four plain words here"); p.locator("[data-act=prove]").click(); p.locator("[data-act=data_demo]").first.wait_for()
+    elif x == "data-back": p.locator(".security [data-act=cancel]").click(); p.locator(".security [data-act=codes]").wait_for()
+    elif x == "sure": p.locator(".security [data-act=codes]").click(); p.wait_for_selector("[data-act=prove]")
+    elif x.startswith("v-"): p.goto("about:blank"); p.goto(PAGE + "#file=" + x[2:]); p.wait_for_selector("[data-step]:not([data-step=visit-opening])")
+    elif x == "reset": p.goto(PAGE); p.wait_for_selector(".row")
+    else: raise ValueError(f"no such step: {x}")
+bad = []
+with sync_playwright() as pw:
+    b = getattr(pw, ENGINE).launch()
+    for which, PAGE in PAGES.items():
+        for size, (w, h) in SIZES.items():
+            if which and size not in ("phone", "tablet", "computer"): continue
+            for theme in ("light", "dark"):
+                c = b.new_context(viewport={"width": w, "height": h}, color_scheme=theme, reduced_motion="reduce", has_touch=w < 1200); p = c.new_page(); p.set_default_timeout(4000); at = f"{ENGINE} {which}{size} {theme}"; p.on("pageerror", lambda e: bad.append(f"{at}: {e}")); p.goto(PAGE); p.wait_for_selector(".row")
+                for name, steps in STEPS:
+                    try:
+                        for s in steps: do(p, s, size)
+                        p.wait_for_timeout(60); bad += [f"{at} {name}: {x}" for x in p.evaluate(CHECK)]
+                    except Exception as e: bad.append(f"{at} {name}: {str(e).splitlines()[0]}"); p.goto(PAGE)
+                    if not which and ENGINE == "chromium" and (size, theme) in (("phone", "light"), ("phone-sideways", "light"), ("computer", "light")): print(f"PLAN {size} {name}: {p.evaluate(PLAN)}")
+                    p.screenshot(path=str(OUT / f"{which.replace(' ', '-')}{size}-{theme}-{name}.png"))
+                # turned while writing: what was typed stays
+                if not which and theme == "light" and size in ("phone", "tablet"):
+                    do(p, "reset", size); do(p, "write", size); p.set_viewport_size({"width": h, "height": w}); p.wait_for_timeout(120); t = p.locator(".win .area").inner_text()
+                    if "38 mm is no problem" not in t: bad.append(f"{at}: turning lost what was typed")
+                    bad += [f"{at} turned: {x}" for x in p.evaluate(CHECK)]
+                c.close()
+    b.close()
+(OUT / "found.txt").write_text("\n".join(bad)); print("\n".join(bad) or "screens: ok"); sys.exit(1 if bad else 0)
