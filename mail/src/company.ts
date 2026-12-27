@@ -34,6 +34,7 @@ const SHAPE = [[
   "CREATE TABLE masters (id TEXT PRIMARY KEY, name TEXT NOT NULL, data TEXT NOT NULL)",
   "CREATE TABLE master_of (address TEXT PRIMARY KEY, master TEXT NOT NULL, person TEXT)",
 ], ["CREATE TABLE admins (person TEXT PRIMARY KEY, kind TEXT NOT NULL)"], ["CREATE TABLE looks (person TEXT PRIMARY KEY, data TEXT NOT NULL)"], ["CREATE TABLE owners (mailbox TEXT PRIMARY KEY, person TEXT NOT NULL)"], ["ALTER TABLE people ADD COLUMN login TEXT NOT NULL DEFAULT ''", "ALTER TABLE domains ADD COLUMN proof TEXT NOT NULL DEFAULT ''"], ["CREATE TABLE pushes (endpoint TEXT PRIMARY KEY, person TEXT NOT NULL, session TEXT NOT NULL, data TEXT NOT NULL, at INTEGER NOT NULL)", "CREATE INDEX pushes_person ON pushes (person, at)"], ["CREATE TABLE ready (id TEXT PRIMARY KEY, name TEXT NOT NULL, data TEXT NOT NULL)"]];
+const FILLED = /^work:([^@\n]{0,200})$/i;
 export interface Limits { mailboxes: number | null; domains: number | null; levels: number | null; teams: number | null; catch_all: boolean; masters: number | null }
 export const NO_LIMITS: Limits = { mailboxes: null, domains: null, levels: null, teams: null, catch_all: true, masters: null };
 
@@ -99,8 +100,10 @@ export class Company {
     need(this.limits.teams === null || this.count("SELECT count(*) n FROM teams") < this.limits.teams, "teams_full", String(this.limits.teams));
     this.s.tx(() => { this.s.run("INSERT INTO teams (id, address, name) VALUES (?, ?, ?)", id, o.address, name); this.s.run("INSERT INTO addresses (address, team) VALUES (?, ?)", o.address, id); this.setMembers(id, members); });
   }
+  /** A group can fill itself: "work:sales" is everybody whose work says Sales, "work:" is everybody. New people are in it from their first day, and leaving takes them out. */
+  private filled(member: string): string[] { const w = FILLED.exec(member)?.[1]; if (w === undefined) return [member]; return this.people().filter((p) => p.state === "on" && (!w || p.role.trim().toLowerCase() === w)).map((p) => this.ownBox(p.id)?.address ?? "").filter(Boolean); }
   setMembers(team: string, members: string[]): void {
-    const list = [...new Set(members.map((m) => { const a = plain(m); need(a && isAddress(a), "address_wrong", m); return a; }))];
+    const list = [...new Set(members.map((m) => { const w = FILLED.exec(m); if (w) return `work:${w[1]!.trim().toLowerCase()}`; const a = plain(m); need(a && isAddress(a), "address_wrong", m); return a; }))];
     this.s.tx(() => { this.s.run("DELETE FROM team_members WHERE team = ?", team); for (const m of list) this.s.run("INSERT INTO team_members (team, member) VALUES (?, ?)", team, m); });
   }
 
@@ -115,7 +118,7 @@ export class Company {
       if (!r) { const p = withoutPlus(addr); if (p.tag) { r = one(this.s, "SELECT mailbox, team FROM addresses WHERE address = ?", p.address); if (r && top) via = "plus"; } }
       const dom = one<{ catch_all: string | null }>(this.s, "SELECT catch_all FROM domains WHERE name = ?", domainOf(addr));
       if (!r && dom?.catch_all) { r = { mailbox: dom.catch_all, team: null }; if (top) via = "catch_all"; }
-      if (r?.team) { for (const m of this.s.all<{ member: string }>("SELECT member FROM team_members WHERE team = ? ORDER BY member", r.team)) visit(m.member, false); return; }
+      if (r?.team) { for (const m of this.s.all<{ member: string }>("SELECT member FROM team_members WHERE team = ? ORDER BY member", r.team)) for (const to of this.filled(m.member)) visit(to, false); return; }
       if (r?.mailbox) { const m = this.mailbox(r.mailbox); if (m.state !== "closed") boxes.set(m.id, m); return; }
       if (!dom && !top) outside.add(addr);
     };
