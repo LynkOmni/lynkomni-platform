@@ -2,7 +2,7 @@
 import { esc, type Bag } from "./app.js";
 import type { Ask, Trip } from "./door.js";
 import { deviceKeys } from "./gate.js";
-import { Laws, type Box, type Domain, type Run, type View } from "./laws.js"; export type { Run } from "./laws.js";
+import { Notices } from "./notices.js"; import { type Box, type Domain, type Run, type View } from "./laws.js"; export type { Run } from "./laws.js";
 import { detailsOf, START, type Sign } from "./signer.js";
 import { EN, type Word } from "./words.js";
 import type { Notice } from "../../ts/src/errorbox.js";
@@ -10,10 +10,10 @@ import type { Notice } from "../../ts/src/errorbox.js";
 interface Line { what: string; type: string; name: string; value: string; order?: number; state: string; seen: string[] }
 interface Way { at: number; mine: boolean; proven: boolean; wroteTo: string; here: { address: string; place: string; read: boolean }[]; marks: { at: number; what: string; who: string }[]; trips: Trip[] }
 interface New { name: string; address: string; role: string; phone: string; wrong: string; made: boolean; on: boolean; link?: string }
-const BACK: Partial<Record<View, View>> = { person: "people", person_new: "people", box: "boxes", box_new: "boxes", team: "teams", domain: "domains", master: "masters", many: "people", onward: "record", role: "roles", flow: "flows", keep: "keeping" }, TITLE: Record<View, Word> = { record: "ln_record", onward: "ln_onward", roles: "ln_roles", role: "ln_roles", flows: "ln_flows", flow: "ln_flows", keeping: "ln_keeping", keep: "ln_keeping", report: "ln_report", pull: "ln_pull", stops: "sl_title", many: "mn_title", masters: "ms_title", master: "ms_title", follow: "fw_title", home: "fm_title", people: "fm_people", person: "fm_people", person_new: "fm_person_new", boxes: "fm_boxes", box: "fm_boxes", box_new: "fm_box_new", teams: "fm_teams", team: "fm_teams", domains: "fm_domains", domain: "fm_domains" };
+const BACK: Partial<Record<View, View>> = { person: "people", person_new: "people", box: "boxes", box_new: "boxes", team: "teams", domain: "domains", master: "masters", many: "people", onward: "record", role: "roles", flow: "flows", keep: "keeping", must: "musts", must_new: "musts" }, TITLE: Record<View, Word> = { record: "ln_record", onward: "ln_onward", roles: "ln_roles", role: "ln_roles", flows: "ln_flows", flow: "ln_flows", keeping: "ln_keeping", keep: "ln_keeping", report: "ln_report", pull: "ln_pull", musts: "mu_title", must: "mu_title", must_new: "mu_new", stops: "sl_title", many: "mn_title", masters: "ms_title", master: "ms_title", follow: "fw_title", home: "fm_title", people: "fm_people", person: "fm_people", person_new: "fm_person_new", boxes: "fm_boxes", box: "fm_boxes", box_new: "fm_box_new", teams: "fm_teams", team: "fm_teams", domains: "fm_domains", domain: "fm_domains" };
 const by = <T extends object>(l: T[], k: keyof T): T[] => [...l].sort((a, b) => String(a[k]).localeCompare(String(b[k])));
 
-export class Firm extends Laws {
+export class Firm extends Notices {
   protected get calls(): { show: [string, Record<string, unknown>]; picture: [string, Record<string, unknown>] } { return { show: ["run.master.show", { person: this.like }], picture: ["run.master.picture", {}] }; }
   protected override photoSays: Word = "ms_photo";
   protected override filled(): string { return this.t("ms_filled", { x: ["name", "role", "phone", "email", "photo"].map((x) => `{${x}}`).join(" ") }); }

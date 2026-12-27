@@ -16,7 +16,7 @@ import { judge, looksLikeBill } from "./guard.js";
 import { buildMail } from "./build.js";
 import { domainOf, plain, type Person } from "./address.js";
 import { REACTION, seenPart, whoGets } from "./small.js"; import { sha256Hex, utf8 } from "./bytes.js";
-import { doingsOf, flowFor, type FlowDo } from "./house.js";
+import { MUST_AGAIN } from "./must.js"; import { doingsOf, flowFor, type FlowDo } from "./house.js";
 
 /** The same thing, somewhere else: on Cloudflare every mailbox and company is a small machine of its own, so each call is a message. */
 export type Far<T> = { [K in keyof T as T[K] extends (...a: never[]) => unknown ? K : never]: T[K] extends (...a: infer A) => infer R ? (...a: A) => Promise<Awaited<R>> : never };
@@ -156,6 +156,19 @@ export class PostRoom {
         const id = String(d["id"]), next = await box.massNext(id), stopped = new Set(await co.stopped(next.map((g) => g.reader.address))), go = next.filter((g) => !stopped.has(g.reader.address)), links: { n: number; link: string }[] = [];
         for (const g of go) { await this.w.registry().putLink(g.link, `${c}/${me.id}`, now + 2 * 365 * 86_400_000, now); links.push({ n: g.n, link: `${this.w.site ?? ""}/api/stop?l=${g.link}` }); }
         await box.massGo(id, Number(d["step"]), { go: links, stopped: next.filter((g) => stopped.has(g.reader.address)).map((g) => g.n) }, { mine: [me.address, ...await co.addressesOf(me.id)], free: (await co.domains()).map((x) => x.name), now }); return [];
+      }
+      case "must": {                                                    // a message of the company sets out: each block is written down before the next one
+        const id = String(d["id"]), step = Number(d["step"]), m = await co.mustGet(id); if (!m || m.over) return []; const l = await co.mustNext(id, 200); for (const r of l) { await this.w.mailbox(c, r.mailbox).mustDue(id, m.morning, now); await this.w.wake(c, r.mailbox); }
+        await co.mustHanded(id, l.map((r) => r.person)); if (l.length === 200) await box.mustGo(id, step + 1, now); else if (m.every) await box.mustAgain(id, 1, now + m.every * 86_400_000); return [];
+      }
+      case "must_mine": {
+        const id = String(d["id"]), m = await co.mustCopy(id, me.id); if (!m) return []; const from = await co.mailbox(m.mailbox), html = m.text.split(/\n{2,}/).map((p) => `<p>${escapeText(p).replace(/\n/g, "<br>")}</p>`).join(""), host = domainOf(from.address);
+        const raw = buildMail({ from: { name: from.name, address: from.address }, to: [{ name: me.name, address: me.address }], subject: m.subject, text: m.text, html, date: now, mid: `must.${id}.${me.id}@${host}` }), { parcel } = await toParcel(raw, from.address, { ...NO_PROOF, spf: "pass", dkim: "pass", dmarc: "pass", seals: [host] }, now), key = k.key(parcel.family); await k.hold(key, me.id, now); await k.save(key, raw);
+        await box.deliver({ ...parcel, raw: key }, { must: id, place: "inbox", wroteTo: me.address, steps: [], path: [], up: "", answered: true, bill: false, mine: [me.address, ...await co.addressesOf(me.id)], now }); await co.mustCame(id, me.id, parcel.family, now); return [];
+      }
+      case "must_again": {
+        const id = String(d["id"]), n = Number(d["n"]), once = d["once"] === true, m = await co.mustGet(id); if (!m || m.over) return []; const day = 86_400_000, l = await co.mustLate(id, once ? now : now - m.every * day + day / 2); for (const r of l) { await this.w.mailbox(c, r.mailbox).mustBack(r.family, now); await this.w.wake(c, r.mailbox); }
+        await co.mustAsked(id, l.map((r) => r.person)); if (!once && m.every && n < MUST_AGAIN && m.read < m.all) await box.mustAgain(id, n + 1, now + m.every * day); return [];
       }
       case "ticket": {
         const m = await box.message(family); if (me.kind !== "desk" || !m) return []; const desk = await this.w.desk?.(c, me.id); if (!desk) return []; if (!(await box.ticketTurn(family))) throw new MailError("ticket_waits", family);

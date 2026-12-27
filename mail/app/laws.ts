@@ -11,8 +11,8 @@ export interface Person { id: string; name: string; role: string; state: string;
 export interface Team { id: string; address: string; name: string; members: string[] }
 export interface Domain { name: string; state: string; proof: string; catch_all: string | null }
 export interface Role { id: string; name: string; areas: string[]; ready: boolean }
-export interface Run { me: string; owner: boolean; /** The parts of running the mail this person may do, and the only domains when it is one office. */ areas: string[]; only: string[]; boxes: Box[]; people: Person[]; given: { person: string; mailbox: string; may: Right }[]; teams: Team[]; steps: { from: string; to: string; when: string }[]; domains: Domain[]; masters: { id: string; name: string }[]; signs: { address: string; master: string; person: string | null }[]; roles: Role[]; held: { person: string; role: string; only: string[] }[]; /** What this plan has. */ has: Record<"roles" | "own_roles" | "flows" | "keeping" | "reports" | "devices" | "hand", boolean> }
-export type LawView = "record" | "onward" | "roles" | "role" | "flows" | "flow" | "keeping" | "keep" | "report" | "pull";
+export interface Run { me: string; owner: boolean; /** The parts of running the mail this person may do, and the only domains when it is one office. */ areas: string[]; only: string[]; boxes: Box[]; people: Person[]; given: { person: string; mailbox: string; may: Right }[]; teams: Team[]; steps: { from: string; to: string; when: string }[]; domains: Domain[]; masters: { id: string; name: string }[]; signs: { address: string; master: string; person: string | null }[]; roles: Role[]; held: { person: string; role: string; only: string[] }[]; /** What this plan has. */ has: Record<"roles" | "own_roles" | "flows" | "keeping" | "reports" | "devices" | "hand" | "must", boolean> }
+export type LawView = "record" | "onward" | "roles" | "role" | "flows" | "flow" | "keeping" | "keep" | "report" | "pull" | "musts" | "must" | "must_new";
 export type View = LawView | "stops" | "many" | "masters" | "master" | "follow" | "home" | "people" | "person" | "person_new" | "boxes" | "box" | "box_new" | "teams" | "team" | "domains" | "domain";
 
 export interface Deed { n: number; at: number; who: string; name: string; what: string; about: Record<string, string>; device: string }
@@ -49,7 +49,7 @@ export abstract class Laws extends SignSheet {
     if (v === "flows") { this.flows = null; void this.gets<{ flows: Flow[] }>("run.flows", {}, (x) => { this.flows = x.flows; }); } if (v === "keeping") { this.keeps = null; void this.gets<Keep[]>("run.keeping", {}, (x) => { this.keeps = x; }); }
     if (v === "report") { this.report = null; void this.gets<Report>("run.report", { days: this.span }, (x) => { this.report = x; }); } if (v === "pull") { this.found = null; this.pulled = 0; }
   }
-  private async gets<T>(name: string, args: Record<string, unknown>, set: (v: T) => void): Promise<void> { const v = this.view, a = await this.ask(name, args); if (this.view !== v) return; if (a.error) this.note = this.wrong(a, ""); else set(a.v as T); this.draw(); }
+  protected async gets<T>(name: string, args: Record<string, unknown>, set: (v: T) => void): Promise<void> { const v = this.view, a = await this.ask(name, args); if (this.view !== v) return; if (a.error) this.note = this.wrong(a, ""); else set(a.v as T); this.draw(); }
   private async deeds(more: boolean): Promise<void> { const f = this.ask3; await this.gets<{ rows: Deed[]; next: number; days: number | null }>("run.record", { ...(f.who ? { who: f.who } : {}), ...(f.kind ? { what: KINDS[f.kind]! } : {}), from: Date.now() - f.days * DAY, ...(more && this.more ? { before: this.more } : {}) }, (x) => { this.rows = more ? [...(this.rows ?? []), ...x.rows] : x.rows; this.more = x.next; this.keptDays = x.days; }); }
 
   /** True when the tap belonged to one of these pages. */
@@ -93,7 +93,7 @@ export abstract class Laws extends SignSheet {
     } return false;
   }
   private pullAsk(): Record<string, unknown> | null { const from = (this.v["u_from"] ?? "").trim(); if (!from.includes("@")) { this.need("u_from", "tl_need_to"); return null; } return { address: from, subject: (this.v["u_sub"] ?? "").trim(), days: Number(this.v["u_days"] || 7) }; }
-  private saves(name: string, text: string): void { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["\ufeff" + text.replace(/^\ufeff/, "")], { type: "text/csv" })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 60_000); }
+  protected saves(name: string, text: string): void { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["\ufeff" + text.replace(/^\ufeff/, "")], { type: "text/csv" })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 60_000); }
   private table(rows: string[][]): string { return rows.map((r) => r.map((s) => `"${(/^[=+\-@\t\r]/.test(s) ? `'${s}` : s).replace(/"/g, '""')}"`).join(",")).join("\r\n"); }
   /** What was typed goes into the rule before the page is drawn again, and back out of it. */
   private flowRead(): void { const f = this.flow; f.name = this.v["f_name"] ?? ""; f.when.forEach((c, i) => { c.value = this.v[`c_${i}`] ?? ""; }); f.endings = (this.v["f_ends"] ?? "").split(/[\s,;]+/).map((x) => x.replace(/^[*.]+/, "").toLowerCase()).filter(Boolean); for (const d of f.then) if (d.text !== undefined) d.text = this.v[`d_${d.do}`] ?? ""; }

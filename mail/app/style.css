@@ -287,3 +287,6 @@
 .mail .settings .in:has(> .two:last-child .btn.main) { scroll-padding-block-end: 84px; } .mail.gate { scroll-padding-block-end: 84px; }
 .mail .lo-selbtn.lo-empty .lo-now { color: var(--quiet); }
 .tools2 .arrives > header { flex-wrap: wrap; } .tools2 .arrives > header > span:first-child { flex: 1 1 min(13em, 100%); min-width: 0; }
+/* messages everybody confirms */
+.tools2 .mhead2 { margin: 0 0 4px; font-size: var(--text-18, 18px); font-weight: 600; overflow-wrap: anywhere; } .tools2 .readbar { display: grid; gap: 8px; margin: 4px 0 14px; } .tools2 .readbar progress { width: 100%; height: 8px; } .tools2 .mwords { margin: 8px 0 14px; overflow-wrap: anywhere; } .tools2 .two2 { margin: 14px 0; } .tools2 .two2 button b { margin-inline-start: 4px; }
+.mail .note.mustread { align-items: center; } .mail .note.mustread > span { flex: 1 1 220px; min-width: 0; } .mail .note.mustread .btn { flex: none; } .mail[data-size=phone] .note.mustread .btn { flex: 1 1 100%; } .mail .note.mustdone .i { color: var(--status-success-text); }

@@ -5,7 +5,7 @@ import { marks, one, pieces, shape, type Sql } from "./store.js";
 import { checkDesign, type Design, type Details, type Signature } from "./signature.js";
 import { Deeds, type Deed, type DeedAsk, type Doneness, type Onward } from "./deeds.js";
 import { domainIn, inside, Roles, RUNS, type Duty, type Role, type Touch } from "./roles.js";
-import { HouseRules, type Figures, type Flow, type Keep, type Report } from "./house.js";
+import { Musts, type Must, type MustAsk, type MustReader } from "./must.js"; import { HouseRules, type Figures, type Flow, type Keep, type Report } from "./house.js";
 import { asciiDomain, domainOf, isAddress, localOf, plain, withoutPlus } from "./address.js";
 
 export type MailboxKind = "person" | "shared" | "desk" | "machine";
@@ -61,8 +61,8 @@ export interface Limits { mailboxes: number | null; domains: number | null; leve
 export const NO_LIMITS: Limits = { mailboxes: null, domains: null, levels: null, teams: null, catch_all: true, masters: null };
 
 export class Company {
-  private deeds: Deeds; private roles: Roles; private house: HouseRules;
-  constructor(private s: Sql, readonly id: string, public limits: Limits = NO_LIMITS) { shape(s, "company", SHAPE); this.deeds = new Deeds(s); this.roles = new Roles(s); this.house = new HouseRules(s); }
+  private deeds: Deeds; private roles: Roles; private house: HouseRules; private must: Musts;
+  constructor(private s: Sql, readonly id: string, public limits: Limits = NO_LIMITS) { shape(s, "company", SHAPE); this.deeds = new Deeds(s); this.roles = new Roles(s); this.house = new HouseRules(s); this.must = new Musts(s); }
   private count = (sql: string, ...p: string[]): number => one<{ n: number }>(this.s, sql, ...p)!.n;
 
   addDomain(name: string, branch = "main"): string {
@@ -332,6 +332,24 @@ export class Company {
   hand(mailbox: string): (Hand & { fromName: string; toName: string }) | null { const r = one<{ person: string; to_person: string; at: number; until: number | null; note: string }>(this.s, "SELECT * FROM hands WHERE mailbox = ?", mailbox); return r ? { from: r.person, to: r.to_person, at: r.at, until: r.until, note: r.note, fromName: this.nameOf(r.person), toName: this.nameOf(r.to_person) } : null; }
 
   // ---- house rules and figures ------------------------------------------------------------------------------------------------------------
+  // ---- messages everybody confirms they have read
+  musts(): Must[] { return this.must.all(); }
+  mustGet(id: string): Must | null { return this.must.get(id); }
+  mustReaders(id: string, read: boolean, after = "", limit = 200): { rows: MustReader[]; next: string } { return this.must.readers(id, read, after, limit); }
+  /** Goes to everybody with a mailbox of their own, or to the people behind these group addresses; never to whoever sends it. */
+  mustStart(id: string, mailbox: string, person: string, x: MustAsk, now: number): number {
+    need(Array.isArray(x.to) && x.to.length > 0 && x.to.length <= 500, "nobody_to_read"); const teams = this.teams(), all = x.to.includes("*"), own = this.s.all<{ person: string; mailbox: string }>("SELECT o.person, min(o.mailbox) mailbox FROM owners o JOIN people p ON p.id = o.person AND p.state = 'on' JOIN mailboxes m ON m.id = o.mailbox AND m.state != 'closed' WHERE o.person != ? GROUP BY o.person", person).map((r) => ({ ...r }));
+    const boxes = all ? null : new Set(x.to.flatMap((t) => { const g = teams.find((y) => y.id === t); need(g, "team_unknown", t); return this.route(g!.address).boxes.map((b) => this.holder(b.id)); })); return this.s.tx(() => this.must.start(id, mailbox, person, x, own.filter((r) => !boxes || boxes.has(r.person)), now));
+  }
+  mustNext(id: string, limit: number): { person: string; mailbox: string }[] { return this.must.next(id, limit); }
+  mustHanded(id: string, people: string[]): void { this.s.tx(() => this.must.handed(id, people)); }
+  mustCopy(id: string, mailbox: string): Must | null { return this.must.copy(id, mailbox); }
+  mustCame(id: string, mailbox: string, family: string, now: number): void { this.must.came(id, mailbox, family, now); }
+  mustRead(id: string, person: string, now: number): number { return this.must.read(id, person, now); }
+  mustMine(id: string, person: string): { mine: boolean; read: number | null; over: boolean } | null { return this.must.mine(id, person); }
+  mustLate(id: string, by: number): { person: string; mailbox: string; family: string }[] { return this.must.late(id, by); }
+  mustAsked(id: string, people: string[]): void { this.s.tx(() => this.must.asked(id, people)); }
+  mustOver(id: string): void { this.must.over(id); }
   keeping(): Keep[] { return this.house.keeping(); }
   keepFor(mailbox: string): Keep[] { return this.house.keepFor(mailbox); }
   saveKeep(k: Keep): void { for (const b of k.boxes) this.mailbox(b); this.house.saveKeep(k); }

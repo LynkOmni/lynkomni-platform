@@ -1,5 +1,5 @@
 /** Made-up mail, kept in the page: every person, company and address is invented. It answers like the engine does, so the screens can be tried. */
-import { clean, EVERY, snippet } from "./door.js";
+import { SAID } from "./sample-law.js"; import { clean, EVERY, snippet } from "./door.js";
 export { snippet };
 import type { Question } from "../src/letter.js"; import type { Act, Answer, Box, Conv, Door, Draft, FileChip, Msg, News, Quick, Trip, Who, Way } from "./door.js";
 const MIN = 60_000, HOUR = 60 * MIN, DAY = 24 * HOUR, KB = 1024, MB = 1024 * KB;
@@ -44,6 +44,7 @@ export function sampleMail(now: number): Conv[] {
     conv(now, "Your parcel arrives tomorrow", [{ f: P.post, ago: 30 * HOUR, html: paper("#ffd447", "#1b1b1f", "Arriving tomorrow", "Between 10:00 and 12:00", "<p>Two parcels from Vega Print are on their way to the front desk.</p>", "Change the time").replace("max-width:600px", "width:640px"), more: { designed: true, pictures: 1, cards: [{ kind: "parcel", title: "City Post", who: "City Post", number: "CP 4471 0092 18", state: "sent", total: null, from: `${new Date(now + 24 * HOUR).toISOString().slice(0, 10)}T10:00`, to: `${new Date(now + 24 * HOUR).toISOString().slice(0, 10)}T12:00`, place: "Front desk, 14 Harbour Street", goal: "", lines: [{ name: "Shelf labels, 40 x 20 mm", n: "2,500", amount: "$300.00" }, { name: "Shelf labels, 80 x 40 mm", n: "1,500", amount: "$315.00" }], more: 0 }] } }], { labels: ["Orders"] }),
     conv(now, "Business cards: last check before printing", [{ f: P.carlos, ago: 2 * DAY, html: ways("Hola Ama,", "Please check the names one last time. When you say yes, we print in the evening.", "Carlos"), files: [file("Cards, both sides.pdf", 5.6 * MB, "doc"), file("Names.xlsx", 21 * KB, "sheet")] }], { labels: ["Orders"] }),
     conv(now, "Visit in April", [{ f: P.mei, ago: 3 * DAY, html: ways("Dear Ama,", "Two of us would like to visit your office in the second week of April. Which day suits you best?", "Mei"), more: { seen_ask: true } }], { labels: ["Customers"] }),
+    conv(now, "New door codes from Monday", [{ f: P.kofi, ago: 1.5 * HOUR, html: ways("From Monday the code of the front door changes. You get your own by text.", "Ask me if anything is unclear.", "Kofi"), more: { must: { id: "m1", mine: true, read: null, over: false } } }]),
     conv(now, "Hall for 120 people", [{ f: P.hall, ago: 5 * DAY, html: ways("We are holding the large hall for you until the 20th. Please tell us if you still want it.") }], { labels: ["Orders"] }),
     conv(now, "Invitation: Prices for the spring order", [{ f: P.nadia, ago: 9 * HOUR, to: [P.ama, P.kofi], html: ways("Hello both,", "Shall we go through the prices together before I order? One hour and a half should be enough.", "Nadia"), more: { invite: springMeeting() } }], { labels: ["Customers"] }),
     conv(now, "Your sign-in code", [{ f: who("Paper House", "no-reply@paperhouse.example"), ago: 35 * MIN, html: ways("Hello,", "Your sign-in code is 482 913. It works for 10 minutes.", "Paper House"), more: { auto: true, code: "482 913" } }], { unread: true }),
@@ -122,6 +123,7 @@ export class SampleDoor implements Door {
   async bring(_box: string, b: File, step: (part: number) => void): Promise<string> { for (const n of [0.3, 0.7, 1]) { await new Promise((ok) => setTimeout(ok, 150)); step(n); } return `${b.name}:${b.size}`; }
   drop(id: string): void { this.drafts.delete(id); this.changed(); }
   async nod(): Promise<Answer> { return { v: { back: true } }; }
+  async confirm(id: string): Promise<Answer> { const t = Date.now(); SAID.set(`${id}:ama`, t); return { v: t }; }
   async saw(): Promise<Answer> { return { v: { done: true } }; }
   private gone = new Set<string>();
   async recall(id: string): Promise<Answer> { const m = this.all.flatMap((c) => c.msgs).find((x) => x.id === id); this.gone.add(id); return { v: [...(m?.to ?? []), ...(m?.cc ?? [])].map((w, k) => ({ address: w.email, how: !w.email.endsWith("@group.example") ? "outside" : k % 2 ? "read" : "back" })) }; }
