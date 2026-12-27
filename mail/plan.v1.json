@@ -59,7 +59,7 @@
   {"id": "search_inside_files", "group": "Search", "name": "Search inside files", "step": 2, "tiers": [false, true, true, true], "state": "to_build"},
   {"id": "saved_searches", "group": "Search", "name": "Saved searches", "step": 2, "tiers": [false, "20", "No limit", "No limit"], "state": "to_build"},
   {"id": "search_all_mailboxes", "group": "Search", "name": "Search all mailboxes", "step": 1, "tiers": [false, false, true, true], "state": "to_build"},
-  {"id": "large_files", "group": "Files", "name": "Large files", "step": 1, "tiers": ["1 GB, 7 days", "3 GB, 30 days", "5 GB, 90 days", "5 GB, 1 year"], "state": "to_build"},
+  {"id": "large_files", "group": "Files", "name": "Large files", "step": 1, "tiers": ["1 GB, 7 days", "3 GB, 30 days", "5 GB, 90 days", "5 GB, 1 year"], "state": "part"},
   {"id": "preview", "group": "Files", "name": "Preview", "step": 1, "tiers": [true, true, true, true], "state": "to_build"},
   {"id": "all_attachments", "group": "Files", "name": "All attachments", "step": 2, "tiers": [true, true, true, true], "state": "to_build"},
   {"id": "save_to_lynkfiles", "group": "Files", "name": "Save to LynkFiles", "step": 3, "tiers": [false, true, true, true], "state": "to_build"},

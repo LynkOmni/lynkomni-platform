@@ -1,0 +1,12 @@
+# The mail engine's own checks (EMAIL). Apart from ci.yml, because mail/ needs nothing else of LynkOmni.
+name: mail
+on:
+  push: {branches: [main]}
+  pull_request: {paths: ["mail/**", ".github/workflows/mail.yml", "tests/test_mail.py"]}
+permissions: {contents: read}
+concurrency: {group: "mail-${{ github.ref }}", cancel-in-progress: true}
+jobs:
+  engine:                      # the owner's hard tests run at their full size
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps: [{uses: actions/checkout@v7}, {uses: actions/setup-node@v7, with: {node-version: "22"}}, {run: cd ts && npm install}, {run: ts/node_modules/.bin/tsc -p mail && node --test "mail/dist/test/*.test.js"}]

@@ -72,7 +72,7 @@ export function riskOf(f: { name: string; type: string }, bytes?: Uint8Array): R
   const name = f.name.trim().replace(/[.\s]+$/, "");
   if (/\.[a-z0-9]{2,4}\s{3,}\.?[a-z0-9]{2,4}$/i.test(name) || (PROGRAM.test(name) && /\.(pdf|docx?|xlsx?|jpe?g|png|txt|zip)\.[a-z0-9]+$/i.test(name))) return "hidden_name";   // invoice.pdf.exe
   if (PROGRAM.test(name) || /^(application\/(x-msdownload|x-dosexec|x-sh|java-archive|vnd\.android\.package-archive|x-msi)|text\/(javascript|vbscript))$/.test(f.type)) return "program";
-  if (bytes && bytes.length > 4 && ((bytes[0] === 0x4d && bytes[1] === 0x5a) || (bytes[0] === 0x7f && bytes[1] === 0x45 && bytes[2] === 0x4c && bytes[3] === 0x46) || (bytes[0] === 0x23 && bytes[1] === 0x21))) return "program";
+  if (bytes && bytes.length >= 4 && ((bytes[0] === 0x4d && bytes[1] === 0x5a) || (bytes[0] === 0x7f && bytes[1] === 0x45 && bytes[2] === 0x4c && bytes[3] === 0x46) || (bytes[0] === 0x23 && bytes[1] === 0x21))) return "program";
   return CAREFUL.test(name) ? "careful" : "";
 }
 export const senderDomain = (p: Parcel): string => domainOf(p.from.address);

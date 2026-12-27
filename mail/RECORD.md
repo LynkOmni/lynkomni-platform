@@ -24,6 +24,8 @@ The owner's rule (27 December 2026): improvements the system needs are built in 
 | 27 Dec 2026 | Hidden pictures (1 pixel, or not shown) never load, even when the reader asks for the pictures | They exist only to report who opened the email |
 | 27 Dec 2026 | A repeating email keeps its hour when the clocks change, and uses the last day of a short month | "Every month on the 31st" must not skip February |
 | 27 Dec 2026 | A picture that is gone is left out of a signature | A missing logo must never stop an email |
+| 27 Dec 2026 | The code of a file link stands after the # of its address, and we keep only a digest of it | No server on the way ever writes it down, and nobody who reads our records can open a file |
+| 27 Dec 2026 | We keep when a file was downloaded, never by whom or from where | The plan says no secret tracking |
 | 27 Dec 2026 | An email from a sender who gave up is cleaned away after a week | We keep nothing we never accepted |
 
 ## The 50 tests
@@ -42,3 +44,5 @@ A test counts as passed only for both apps, on real screens where it has them, a
 - Sending to the real world. Emails travel between two of our own servers over a locked line, sealed and checked; no email has gone to a real address, and Cloudflare's own sending service is only a stand-in.
 - Passing an email on to an address outside the company from Cloudflare: its service sends only for our own domains, so this needs our own server.
 - What Cloudflare tells later about an email it took: the door for it is there, but it is not connected yet.
+- Large files: the pieces, links and limits work; the web addresses that carry them come with the app.
+- A line in the change log with its version: main's next numbers belong to merge trains 15 and 16, so it is added once they are in.
