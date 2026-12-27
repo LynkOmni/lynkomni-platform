@@ -63,6 +63,22 @@ class OneLook(unittest.TestCase):
                 seen.setdefault(one.strip(), set()).add(shown.group(1) + (" columns" if grid else ""))
         self.assertEqual({}, {k: sorted(v) for k, v in seen.items() if len(v) > 1})
 
+    def test_what_floats_over_a_page_shares_its_name_with_nothing(self):
+        """The arrows that turn round for right-to-left once had the name of the side menu, and vanished with it on phones and tablets; the row of buttons under a signature had the name of what stands behind a swiped email."""
+        css = re.sub(r"/\*.*?\*/", "", read("mail", "app", "style.css"), flags=re.S)
+        own, floats = {}, set()
+        for sel, rule in re.findall(r"([^{}]+)\{([^{}]*)\}", css):
+            for one in re.split(r",(?![^(]*\))", sel):
+                m = re.fullmatch(r"(?:\[dir=rtl\] )?\.(mail|tools2|signin|security|gate|wing)\S* \.([a-z][\w-]*)", one.strip())
+                if m:
+                    own.setdefault(m.group(2), set()).add(m.group(1))
+                    if re.search(r"position:\s*(?:absolute|fixed)|visibility:\s*hidden", rule):
+                        floats.add(m.group(2))
+        self.assertEqual({}, {k: sorted(own[k]) for k in sorted(floats) if len(own[k]) > 1})
+        for f in ("app.ts", "gate.ts"):
+            for name in re.findall(r'class="i[^`]*?" ([a-z-]+)"', read("mail", "app", f)):
+                self.assertNotIn(name, own, f + ": a drawing has the name of a part")
+
     def test_a_name_at_the_top_of_a_page_never_breaks_inside_a_word(self):
         """A row full of buttons once let the name shrink to two letters a line; then it wraps between words instead."""
         css = read("mail", "app", "style.css")

@@ -56,7 +56,7 @@ export function sampleMail(now: number): Conv[] {
     conv(now, "Question about parking", [{ f: P.hall, ago: 6 * HOUR, to: [P.info], html: ways("Is there parking for a van in front of your office?") }], { box: "info", unread: true, way: ["info@group.example", "Lena, Ama"] }),
     conv(now, "Price for the labels", [{ f: P.ama, ago: 21 * HOUR, to: [P.nadia], html: ways("Hello Nadia,", "Here is the price as promised. It is good for 30 days.", "Ama"), files: [file("Price.pdf", 88 * KB, "doc")] }], { place: "sent", waits: { since: now - 21 * HOUR, due: now + 2 * DAY, late: false } }),
     conv(now, "Keys for the new office", [{ f: P.ama, ago: 2 * HOUR, to: [P.kofi, P.lena], html: ways("Hello both,", "The keys are at the front desk from Monday.", "Ama"), more: { nods: [{ emoji: "🎉", address: P.lena.email, name: P.lena.name }] } }], { place: "sent" }),
-    conv(now, "Thank you for yesterday", [{ f: P.ama, ago: 4 * DAY, to: [P.mei], html: ways("Dear Mei,", "Thank you for your time yesterday. I will come back to you with dates.") }], { place: "sent", waits: { since: now - 4 * DAY, due: now - DAY, late: true } }),
+    conv(now, "Thank you for yesterday", [{ f: P.ama, ago: 4 * DAY, to: [P.mei], html: ways("Dear Mei,", "Thank you for your time yesterday. I will come back to you with dates. The film of the hall is here:"), files: [{ ...file("Hall film, first cut.mp4", 1840 * MB, "film"), link: `https://mail.example/#file=${"1".repeat(32)}.${"2".repeat(48)}` }] }], { place: "sent", waits: { since: now - 4 * DAY, due: now - DAY, late: true } }),
     conv(now, "Renew the insurance", [{ f: P.greta, ago: 6 * DAY, html: ways("The insurance ends on the 28th. Shall I ask for two offers?") }], { place: "snoozed", until: now + 2 * DAY, labels: ["Contracts"] }),
     conv(now, "Your hall on the 14th", [{ f: who("Ines Duarte", "ines@duarteevents.example"), ago: 3 * HOUR, html: "<p>Hello,</p><p>A friend gave me your address. Is the large hall free on the 14th, for about 80 people?</p><p>Best,<br>Ines</p>" }], { place: "door", unread: true }),
     conv(now, "You have won a phone!!!", [{ f: who("Lucky Prize", "win@prize-now.example"), ago: 9 * HOUR, html: ways("Open the file to get your prize."), files: [file("prize.pdf.exe", 900 * KB, "program")], more: { proven: "no", signs: ["shouting", "no_proof", "words"], warn: "not_who" } }], { place: "spam", unread: true }),
@@ -118,6 +118,7 @@ export class SampleDoor implements Door {
   async money(msg: string, right: boolean): Promise<boolean> { const c = this.all.find((x) => x.msgs.some((m) => m.id === msg)), m = c?.msgs.find((x) => x.id === msg); if (!c || !m?.money) return false; m.money = { ...m.money, state: right ? "sure" : "bad", by: "ama", at: Date.now() }; if (!right) c.place = "spam"; this.changed(); return true; }
   save(d: Draft): void { this.drafts.set(d.id, { ...d }); this.changed(); }
   draft(id: string): Draft | null { return this.drafts.get(id) ?? null; }
+  async bring(_box: string, b: File, step: (part: number) => void): Promise<string> { for (const n of [0.3, 0.7, 1]) { await new Promise((ok) => setTimeout(ok, 150)); step(n); } return `${b.name}:${b.size}`; }
   drop(id: string): void { this.drafts.delete(id); this.changed(); }
   async nod(): Promise<Answer> { return { v: { back: true } }; }
   async saw(): Promise<Answer> { return { v: { done: true } }; }
