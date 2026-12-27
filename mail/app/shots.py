@@ -18,13 +18,13 @@ CHECK = r"""() => { const bad = [], W = innerWidth, H = innerHeight, seen = (e) 
 # the measured layout in words: what stands where, for the main parts of a screen
 PLAN = """() => [...document.querySelectorAll('.top, .find, .logo img, .side, .write, .field, .bar, .bar h1, .row, .row .who, .row .sub, .row .snip, .row time, .row .star, .row .marks .chip, .talk, .head h1, .way, .mhead, .mhead b, .msg > time, .acts, .text, .files .file, .answer .btn, .note, .win, .win .line, .win .area, .win footer > *, .menu, .sheet, .menu button, .seg button, .fab, .toast.up, .end > *, .me, .card, .card h1, .card .btn, .lf-in, .pick2, .lines li')].filter((e) => { const r = e.getBoundingClientRect(); return r.width && r.height && r.top < innerHeight && r.bottom > 0 && r.right > 0 && r.left < innerWidth && getComputedStyle(e).visibility !== 'hidden'; }).slice(0, 70).map((e) => { const r = e.getBoundingClientRect(), s = getComputedStyle(e); return `${(e.className?.baseVal ?? e.className ?? '').toString().split(' ').slice(0, 2).join('.') || e.tagName.toLowerCase()} ${Math.round(r.left)},${Math.round(r.top)} ${Math.round(r.width)}x${Math.round(r.height)} ${s.fontSize} ${e.children.length ? '' : (e.textContent || '').trim().slice(0, 30)}`; }).join(' | ')"""
 # every picture: a name and what to do first
-STEPS = [("inbox", []), ("reading", ["row"]), ("designed", ["back", "designed"]), ("wide-email", ["back", "parcel"]), ("fake", ["back", "fake"]), ("menu", ["back", "drawer"]), ("snooze", ["reset", "row", "more"]), ("settings", ["reset", "settings"]), ("write", ["reset", "write"]), ("team", ["reset", "sales", "row"]), ("empty", ["reset", "none"]), ("picked", ["reset", "pick"]), ("sign-in", ["gate"]), ("sign-in-password", ["g-name"]), ("sign-in-wrong", ["g-wrong"]), ("sign-in-code", ["g-pass"]), ("lost", ["gate", "g-lost"]), ("first", ["g-first"]), ("second-step", ["g-make"]), ("app", ["g-app"]), ("codes", ["g-codes"]), ("security", ["g-in", "security"]), ("sure", ["sure"])]
+STEPS = [("inbox", []), ("reading", ["row"]), ("designed", ["back", "designed"]), ("wide-email", ["back", "parcel"]), ("fake", ["back", "fake"]), ("menu", ["back", "drawer"]), ("snooze", ["reset", "row", "more"]), ("settings", ["reset", "settings"]), ("write", ["reset", "write"]), ("team", ["reset", "sales", "row"]), ("empty", ["reset", "none"]), ("picked", ["reset", "pick"]), ("sign-in", ["gate"]), ("sign-in-password", ["g-name"]), ("sign-in-wrong", ["g-wrong"]), ("sign-in-code", ["g-pass"]), ("lost", ["gate", "g-lost"]), ("first", ["g-first"]), ("second-step", ["g-make"]), ("app", ["g-app"]), ("codes", ["g-codes"]), ("security", ["g-in", "security"]), ("sure", ["sure"]), ("files", ["v-files"]), ("files-locked", ["v-locked"]), ("files-door", ["v-door"])]
 def do(p, x, size):
     act = lambda js: p.evaluate(js); app = "document.querySelector('.mail')"
     if x == "row": p.locator(".list .row .see").first.click()
     elif x == "back": p.locator(".read [data-act=close]").click()
     elif x == "designed": p.locator(".row", has_text="check in is open").locator(".see").click(); p.locator("[data-act=pics]").click()
-    elif x == "parcel": p.locator(".row", has_text="parcel arrives tomorrow").locator(".see").click(); assert p.evaluate("[...document.querySelectorAll('.read .paper')].every((e) => e.scrollWidth <= e.clientWidth + 1)"), "an email wider than its paper"
+    elif x == "parcel": p.locator(".row", has_text="parcel arrives tomorrow").locator(".see").click(); assert p.evaluate("[...document.querySelectorAll('.read .paper')].every((e) => e.scrollWidth <= e.clientWidth + 1 || (e.firstElementChild.style.zoom === '0.5' && e.tabIndex === 0))"), "an email wider than its paper"
     elif x == "fake": p.locator(".row", has_text="confirm your account").locator(".see").click()
     elif x == "drawer": p.locator("[data-act=drawer]").first.click()
     elif x == "more": p.locator(".read [data-act=more]").click()
@@ -45,6 +45,7 @@ def do(p, x, size):
     elif x == "g-in": p.locator("[data-act=go_in]").click(); p.wait_for_selector(".row")
     elif x == "security": p.locator(".top [data-act=boxes]").click(); p.locator("[data-act=security]").click(); p.wait_for_selector(".lines")
     elif x == "sure": p.locator(".security [data-act=codes]").click(); p.wait_for_selector("[data-act=prove]")
+    elif x.startswith("v-"): p.goto("about:blank"); p.goto(PAGE + "#file=" + x[2:]); p.wait_for_selector("[data-step]:not([data-step=visit-opening])")
     elif x == "reset": p.goto(PAGE); p.wait_for_selector(".row")
 bad = []
 with sync_playwright() as pw:

@@ -21,7 +21,7 @@ type Step = "name" | "password" | "second" | "first" | "add" | "app" | "codes" |
 interface Ways { password: boolean; totp: boolean; backups: number; keys: { id: string; name: string; made: number; used: number | null }[]; back: string }
 
 /** Draws words and fields the same way in both screens. */
-abstract class Page {
+export abstract class Page {
   protected busy = ""; protected note: Notice | null = null; protected v: Record<string, string> = {}; protected show = false; private words: Record<string, string>;
   constructor(protected root: HTMLElement, protected bag: Bag, protected ask: Ask, protected keys: Keys) { this.words = { ...EN, ...(bag.shared ?? {}), ...(bag.words ?? {}) }; }
   protected t = (w: Word, x: Record<string, string | number> = {}): string => this.s(w, x);
