@@ -5,7 +5,7 @@ import type { Person } from "./address.js";
 
 export interface Draft {
   from: Person; to: Person[]; cc?: Person[]; replyTo?: Person[]; sender?: Person; subject: string; text: string; html?: string; date: number; mid: string; refs?: string[];
-  /** For the calendar of whoever gets it. */ calendar?: { method: string; text: string }; files?: { name: string; type: string; bytes: Uint8Array; cid?: string }[]; more?: [string, string][];
+  /** For the calendar of whoever gets it. */ calendar?: { method: string; text: string }; files?: { name: string; type: string; bytes: Uint8Array; cid?: string }[]; /** The same said once more for mail programs, beside the words. */ also?: { type: string; text: string }; /** For the mail server of whoever gets it: it was read. */ report?: string; more?: [string, string][];
 }
 const flat = (s: string): string => s.replace(/[\x00-\x1f\x7f\u2028\u2029]+/g, " ").trim();
 /** Words with letters outside ASCII, cut between letters so that no piece is longer than the standard allows. */
@@ -38,12 +38,13 @@ const textPart = (type: string, s: string): Part => ({ head: `Content-Type: text
 export function buildMail(d: Draft): Uint8Array {
   const seed = d.mid.replace(/[^A-Za-z0-9]/g, "").slice(0, 40) || "part", files = d.files ?? [], inline = d.html ? files.filter((f) => f.cid) : [], apart = files.filter((f) => !inline.includes(f));
   const file = (f: NonNullable<Draft["files"]>[number], how: string): Part => { const type = /^[\w.+-]+\/[\w.+-]+$/.test(f.type) ? f.type : "application/octet-stream"; return { head: `Content-Type: ${type}; ${fileParam("name", f.name)}\r\nContent-Disposition: ${how}; ${fileParam("filename", f.name)}\r\nContent-Transfer-Encoding: base64\r\n${f.cid ? `Content-ID: <${f.cid.replace(/[<>\s]/g, "")}>\r\n` : ""}`, body: utf8(base64(f.bytes, true)) }; };
-  let part = textPart("plain", d.text); const dates = d.calendar ? [{ head: `Content-Type: text/calendar; charset=utf-8; method=${d.calendar.method.replace(/[^A-Z]/g, "")}\r\nContent-Transfer-Encoding: base64\r\n`, body: utf8(base64(utf8(d.calendar.text), true)) }] : [];
-  if (d.html === undefined && dates.length) part = wrap("alternative", [part, ...dates], `a_${seed}`); else if (d.html !== undefined) {
+  let part = textPart("plain", d.text); const also = d.also ? [textPart(d.also.type.replace(/^text\//, ""), d.also.text)] : [], dates = d.calendar ? [{ head: `Content-Type: text/calendar; charset=utf-8; method=${d.calendar.method.replace(/[^A-Z]/g, "")}\r\nContent-Transfer-Encoding: base64\r\n`, body: utf8(base64(utf8(d.calendar.text), true)) }] : [];
+  if (d.html === undefined && (dates.length || also.length)) part = wrap("alternative", [part, ...also, ...dates], `a_${seed}`); else if (d.html !== undefined) {
     let web = textPart("html", d.html); if (inline.length) web = wrap("related", [web, ...inline.map((f) => file(f, "inline"))], `r_${seed}`);
-    part = wrap("alternative", [part, web, ...dates], `a_${seed}`);
+    part = wrap("alternative", [part, ...also, web, ...dates], `a_${seed}`);
   }
   if (apart.length) part = wrap("mixed", [part, ...apart.map((f) => file(f, "attachment"))], `m_${seed}`);
+  if (d.report) { const r = wrap("report", [part, { head: "Content-Type: message/disposition-notification\r\n", body: utf8(d.report) }], `p_${seed}`); part = { ...r, head: r.head.replace("multipart/report;", "multipart/report; report-type=disposition-notification;") }; }
   const people = (l?: Person[]): string => (l ?? []).map(writePerson).join(", "), ids = (l: string[]): string => l.map((x) => `<${x.replace(/[<>\s]/g, "")}>`).join(" "), refs = d.refs ?? [];
   let top = headerLine("Date", mailDate(d.date)) + headerLine("From", writePerson(d.from)) + (d.sender ? headerLine("Sender", writePerson(d.sender)) : "") + (d.replyTo?.length ? headerLine("Reply-To", people(d.replyTo)) : "")
     + (d.to.length ? headerLine("To", people(d.to)) : headerLine("To", "undisclosed-recipients:;")) + (d.cc?.length ? headerLine("Cc", people(d.cc)) : "") + headerLine("Subject", encodeWords(d.subject)) + headerLine("Message-ID", ids([d.mid]));

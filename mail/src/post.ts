@@ -15,6 +15,7 @@ import { PHOTO_MOST, readPicture } from "./picture.js";
 import { judge, looksLikeBill } from "./guard.js";
 import { buildMail } from "./build.js";
 import { domainOf, plain, type Person } from "./address.js";
+import { REACTION, seenPart, whoGets } from "./small.js"; import { sha256Hex, utf8 } from "./bytes.js";
 import { doingsOf, flowFor, type FlowDo } from "./house.js";
 
 /** The same thing, somewhere else: on Cloudflare every mailbox and company is a small machine of its own, so each call is a message. */
@@ -40,6 +41,18 @@ export const MAX_MAIL = 40 * 1024 * 1024;
 
 /** The calendar file in an email: the part made for calendars first, else a file with that ending. */
 export function inviteIn(raw: Uint8Array, home: string): IcsFile | null { const l = readMail(raw).files, f = l.find((x) => x.type === "text/calendar" && x.bytes.length) ?? l.find((x) => /\.ics$/i.test(x.name)); if (!f || f.bytes.length > 20_000_000) return null; const got = readIcs(new TextDecoder().decode(f.bytes), home); return got.events.length ? got : null; }
+
+/** Takes an email back from everybody who has their mailbox on this system and has not opened it, also where it climbed on. What went to other mail services stays there: nobody can reach into those. */
+export async function takeBack(w: Pick<World, "registry" | "company" | "mailbox" | "wake">, company: string, mailbox: string, id: string, now: number): Promise<{ address: string; how: "back" | "read" | "outside" | "none" }[]> {
+  const box = w.mailbox(company, mailbox), m = await box.message(id); if (!m || !m.mine) throw new MailError("message_unknown", id); if (now - m.at > 30 * 86_400_000) throw new MailError("recall_too_old"); const out: { address: string; how: "back" | "read" | "outside" | "none" }[] = [];
+  for (const t of await box.trips(id)) {
+    if (t.state === "refused") continue; const c = await w.registry().companyOf(t.address); if (!c) { out.push({ address: t.address, how: "outside" }); continue; }
+    const seen = new Set([`${company}/${mailbox}`]), ask = (await w.company(c).route(t.address)).boxes.map((b) => b.id); let back = 0, read = 0;
+    while (ask.length && seen.size < 500) { const b = ask.shift()!; if (seen.has(`${c}/${b}`)) continue; seen.add(`${c}/${b}`); const r = await w.mailbox(c, b).takenBack(id, m.from.address, now); if (r.how === "back") { back++; await w.wake(c, b); } if (r.how === "read") read++; ask.push(...r.on); }
+    out.push({ address: t.address, how: read ? "read" : back ? "back" : "none" });
+  }
+  await box.cameBack(id, out.filter((x) => x.how === "back").map((x) => x.address), now); return out;
+}
 
 export class PostRoom {
   constructor(private w: World, private opt: { maxMail?: number } = {}) {}
@@ -110,6 +123,14 @@ export class PostRoom {
       case "alert": await this.w.alert(c, me.id, family, d["vip"] === true, ...(Array.isArray(d["people"]) ? [{ people: d["people"] as string[], key: j.key }] as const : [])); return [];
       case "invite": { const m = await box.message(family), raw = m ? await k.read(m.raw) : null, f = raw ? inviteIn(raw, await box.calHome("", now)) : null; if (f) { await box.calTake(family, f, [me.address, ...await co.addressesOf(me.id)], now); await this.w.wake(c, me.id); } return []; }
       case "ring": { if (d["task"]) { await this.w.alert(c, me.id, String(d["task"]), true, { key: j.key, event: true, task: true }); return []; } const id = String(d["id"]); let e; try { e = await box.calGet(id, d["at"] === null || d["at"] === undefined ? null : Number(d["at"])); } catch { return []; } for (const to of [me.id, ...(await co.calWith(me.id, e.cal)).filter((x) => x.may !== "busy").map((x) => x.mailbox)]) await this.w.alert(c, to, id, true, { key: j.key, event: true }); return []; }
+      case "small": {
+        const m = await box.message(family); if (!m) return []; const as = String(d["as"]), secret = await co.isHidden(as), who: Person = { name: secret ? "" : me.name, address: as }, seen = d["kind"] === "seen", emoji = String(d["emoji"] ?? ""), mine = [me.address, ...await co.addressesOf(me.id)], to = seen ? [{ name: m.from.name, address: String(d["to"]) }] : whoGets(m, mine), subject = `${seen ? "Read" : "Re"}: ${m.subject.replace(/^(re|aw|sv|read)\s*:\s*/i, "")}`;
+        const text = seen ? `${subject}\n\n${as}\n${new Date(now).toUTCString()}` : String(d["say"] || `${who.name || as} ${emoji}`), mid = `${seen ? "seen" : "nod"}.${(await sha256Hex(utf8(j.key))).slice(0, 32)}@${domainOf(as)}`;
+        const raw = buildMail({ from: who, to, subject, text, date: now, mid, refs: [...m.info.refs, m.info.mid], ...(seen ? { report: seenPart(as, m.info.mid), more: [["Auto-Submitted", "auto-replied"]] } : { html: `<div>${escapeText(text)}</div>`, also: { type: REACTION, text: JSON.stringify({ version: 1, emoji }) } }) }), from = seen ? "" : as, here: string[] = [], far: string[] = [];
+        for (const p of to) { const a = plain(p.address); if ((await this.w.registry().companyOf(a)) === null) far.push(a); else if (await this.knows(a)) here.push(a); }
+        if (here.length) { const r = await this.receive({ from, to: here, raw, proof: { ...NO_PROOF, spf: "pass", dkim: "pass", dmarc: "pass", seals: [domainOf(as)], locked: true }, at: now }); if (!r.ok) throw new MailError(r.why, r.text); }
+        if (far.length) await this.w.send(c, { key: j.key, mailbox: me.id, from, to: far, raw }); return [];
+      }
       case "drop": if (k.mine(String(d["raw"]))) await k.letGo(String(d["raw"]), me.id, now); return [];
       case "answer": {
         const m = await box.message(family); if (!m || !(await co.claim(`answer:${family}`, me.id, now))) return [];
@@ -151,7 +172,7 @@ export class PostRoom {
         const feet = then.flatMap((d) => d.do === "footer" && !(w.quote?.text ?? "").includes(d.text.split("\n")[0]!) ? [d.text] : []), under = feet.length ? `<div style="margin-top:16px;font-size:12px;color:#5b6472;white-space:pre-wrap">${escapeText(feet.join("\n\n"))}</div>` : "";           // once in a conversation is enough
         const text = [own, sig?.text, ...feet, w.quote?.text].filter(Boolean).join("\n\n"), stop = then.find((d): d is FlowDo & { do: "refuse" } => d.do === "refuse");
         const page = (h: string): string => clean(h, { keepCid: true, pictures: "show", via: (u) => u }).html, foot = w.stop ? { text: `\n\n--\n${w.stop.why}\n${w.stop.stop}: ${w.stop.link}`, html: `<div style="margin-top:24px;font-size:12px;color:#5b6472">${escapeText(w.stop.why)} <a href="${escapeText(w.stop.link)}" style="color:#5b6472">${escapeText(w.stop.stop)}</a></div>` } : null, html = w.plain || !(w.html || sig?.html || w.quote?.html) ? "" : [w.html ? page(w.html) : `<div style="white-space:pre-wrap">${escapeText(own)}</div>`, sig?.html, under, w.quote?.html ? page(w.quote.html) : w.quote?.text ? `<div style="white-space:pre-wrap">${escapeText(w.quote.text)}</div>` : ""].filter(Boolean).join("<br>");
-        const raw = buildMail({ from: { name: w.name || (secret ? "" : me.name), address: from }, to: w.to, cc: w.cc, replyTo: w.replyTo, subject: me.kind === "desk" && w.answers ? withTicket(w.subject, await box.ticketOf(w.answers)) : w.subject, text: text + (foot?.text ?? ""), ...(html ? { html: html + (foot?.html ?? "") } : {}), ...(w.stop ? { more: [["List-Unsubscribe", `<${w.stop.link}>`], ["List-Unsubscribe-Post", "List-Unsubscribe=One-Click"], ["Precedence", "bulk"]] as [string, string][] } : {}), ...(w.calendar ? { calendar: w.calendar } : {}), date: l.due ?? now, mid: `${l.id}@${domainOf(from)}`, refs: w.refs, files });
+        const raw = buildMail({ from: { name: w.name || (secret ? "" : me.name), address: from }, to: w.to, cc: w.cc, replyTo: w.replyTo, subject: me.kind === "desk" && w.answers ? withTicket(w.subject, await box.ticketOf(w.answers)) : w.subject, text: text + (foot?.text ?? ""), ...(html ? { html: html + (foot?.html ?? "") } : {}), ...(w.receipt && !w.stop ? { more: [["Disposition-Notification-To", from]] as [string, string][] } : {}), ...(w.stop ? { more: [["List-Unsubscribe", `<${w.stop.link}>`], ["List-Unsubscribe-Post", "List-Unsubscribe=One-Click"], ["Precedence", "bulk"]] as [string, string][] } : {}), ...(w.calendar ? { calendar: w.calendar } : {}), date: l.due ?? now, mid: `${l.id}@${domainOf(from)}`, refs: w.refs, files });
         const proof: Proof = { ...NO_PROOF, spf: "pass", dkim: "pass", dmarc: "pass", seals: [domainOf(from)], locked: true }, { parcel } = await toParcel(raw, from, proof, now), key = k.key(parcel.family);
         await k.hold(key, me.id, now); await k.save(key, raw); await box.keepOwn({ ...parcel, raw: key }, now, w.answers ? { id: w.answers, who: l.who } : undefined);
         const seen = new Set([...w.to, ...w.cc].map((p) => plain(p.address))), trips: Trip[] = [], here: string[] = [], far: string[] = [];
