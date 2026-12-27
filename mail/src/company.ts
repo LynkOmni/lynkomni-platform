@@ -78,6 +78,8 @@ export class Company {
   }
   private info = (r: Record<string, unknown>): MailboxInfo => ({ id: r["id"] as string, address: r["address"] as string, name: r["name"] as string, kind: r["kind"] as MailboxKind, state: r["state"] as MailboxInfo["state"], secret: r["secret"] === 1, branch: r["branch"] as string });
   mailbox(id: string): MailboxInfo { const r = one(this.s, "SELECT * FROM mailboxes WHERE id = ?", id); need(r, "mailbox_unknown", id); return this.info(r!); }
+  /** The addresses of the people here who carry this name, when the email does not come from one of them: a stranger who signs as the boss. */
+  called(name: string, from: string): string[] { const n = name.normalize("NFKC").replace(/\s+/g, " ").trim(); if (n.length < 5 || !n.includes(" ") || one(this.s, "SELECT 1 FROM addresses WHERE address = ?", plain(from))) return []; return this.s.all<{ address: string }>("SELECT address FROM mailboxes WHERE name = ? COLLATE NOCASE AND kind = 'person' AND state = 'on' LIMIT 5", n).map((r) => r.address); }
   mailboxes(): MailboxInfo[] { return this.s.all("SELECT * FROM mailboxes ORDER BY address").map(this.info); }
   setState(id: string, state: MailboxInfo["state"]): void { this.mailbox(id); this.s.run("UPDATE mailboxes SET state = ? WHERE id = ?", state, id); }
   addAlias(mailbox: string, address: string): string {

@@ -1,8 +1,10 @@
 /** What the engine carries around once an email has been read: small, plain data that can travel between servers. The email itself
  * stays whole in the store, and `raw` says where (filled in by the post room). */
-import { sha256Hex, utf8, join } from "./bytes.js";
+import { latin, sha256Hex, utf8, join } from "./bytes.js";
 import { headerOf, headersOf, htmlWords, readMail, type Mail, type Problem } from "./mime.js";
 import { domainOf, type Person } from "./address.js";
+import { Packed } from "./see.js";
+import { signsOf, type Sign } from "./spam.js";
 
 export type Verdict = "pass" | "fail" | "softfail" | "none" | "error";
 /** What the receiving server found out about the sender (Cloudflare tells it, and our own server works it out itself). `seals` are the
@@ -16,7 +18,7 @@ export interface Parcel {
   family: string; raw: string; size: number; mid: string; refs: string[]; date: number; at: number;
   from: Person; replyTo: Person[]; to: Person[]; cc: Person[]; people: number;
   subject: string; preview: string; words: string; files: FileNote[];
-  machine: Machine; list: string; unsubscribe: string; quiet: boolean; proof: Proof; problems: Problem[]; bounce: string;
+  machine: Machine; list: string; unsubscribe: string; quiet: boolean; proof: Proof; problems: Problem[]; bounce: string; /** What looks wrong in how it is made. */ signs: Sign[];
 }
 export const MAX_WORDS = 200_000, MAX_HOPS = 50;
 /** Every email we forward to an outside address carries the names of the mailboxes it already passed. */
@@ -49,7 +51,7 @@ export async function toParcel(raw: Uint8Array, returnPath: string, proof: Proof
     family, raw: "", size: raw.length, mid: mail.mid || family + "@none", refs: mail.refs, date, at, from, replyTo: mail.replyTo, to: mail.to, cc: mail.cc, people: mail.people,
     subject: mail.subject, preview: previewOf(body), words: body.slice(0, MAX_WORDS), files: mail.files.map(({ bytes, ...f }) => ({ ...f, risk: riskOf(f, bytes) })),
     machine: machineOf(mail, returnPath), list, unsubscribe: headerOf(h, "list-unsubscribe").slice(0, 2000), quiet: /oneclick/i.test(headerOf(h, "list-unsubscribe-post").replace(/[-\s]/g, "")),
-    proof, problems: mail.problems, bounce: returnPath.replace(/^<|>$/g, "").slice(0, 320) } };
+    proof, problems: mail.problems, bounce: returnPath.replace(/^<|>$/g, "").slice(0, 320), signs: signsOf({ html: mail.html, words: body, subject: mail.subject, from, replyTo: mail.replyTo }) } };
 }
 /** The first words of an email for the list: what the person wrote, without the quoted older email under it. */
 export function previewOf(text: string): string {
@@ -73,7 +75,13 @@ export function riskOf(f: { name: string; type: string }, bytes?: Uint8Array): R
   if (/\.[a-z0-9]{2,4}\s{3,}\.?[a-z0-9]{2,4}$/i.test(name) || (PROGRAM.test(name) && /\.(pdf|docx?|xlsx?|jpe?g|png|txt|zip)\.[a-z0-9]+$/i.test(name))) return "hidden_name";   // invoice.pdf.exe
   if (PROGRAM.test(name) || /^(application\/(x-msdownload|x-dosexec|x-sh|java-archive|vnd\.android\.package-archive|x-msi)|text\/(javascript|vbscript))$/.test(f.type)) return "program";
   if (bytes && bytes.length >= 4 && ((bytes[0] === 0x4d && bytes[1] === 0x5a) || (bytes[0] === 0x7f && bytes[1] === 0x45 && bytes[2] === 0x4c && bytes[3] === 0x46) || (bytes[0] === 0x23 && bytes[1] === 0x21))) return "program";
-  return CAREFUL.test(name) ? "careful" : "";
+  return CAREFUL.test(name) || (bytes && hides(bytes)) === "careful" ? "careful" : (bytes && hides(bytes)) || "";
+}
+/** Looks at what is packed inside: a program in a zip waits like a program, and a locked zip, a document with a small program of its own (a macro) or a PDF that wants to start something opens only after a warning, whatever its name says. */
+function hides(b: Uint8Array): Risk {
+  if (b[0] === 0x50 && b[1] === 0x4b && b[2] === 3 && b[3] === 4) { try { const z = new Packed(b), n = z.names(); return n.some((x) => PROGRAM.test(x.trim().replace(/[.\s]+$/, ""))) ? "program" : z.locked || n.some((x) => /(^|\/)vbaproject\.bin$|\/activex\/|(^|\/)xl\/macrosheets\//i.test(x)) ? "careful" : ""; } catch { return ""; } }
+  if (b[0] === 0xd0 && b[1] === 0xcf && b[2] === 0x11 && b[3] === 0xe0) return latin(b, 0, Math.min(b.length, 4_000_000)).includes("_\0V\0B\0A\0_\0P\0R\0O\0J\0E\0C\0T") ? "careful" : "";
+  if (b[0] === 0x25 && b[1] === 0x50 && b[2] === 0x44 && b[3] === 0x46) return /\/(JavaScript|Launch|EmbeddedFile)\b/.test(latin(b, 0, Math.min(b.length, 4_000_000))) ? "careful" : ""; return "";
 }
 export const senderDomain = (p: Parcel): string => domainOf(p.from.address);
 /** One line put in front of an email, as every server on its way does. */

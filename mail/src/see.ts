@@ -21,7 +21,7 @@ class Page {
 
 // ---- packed files (Word, Excel, PowerPoint and the open office kinds are all one)
 async function unpack(b: Uint8Array, how: "deflate" | "deflate-raw", most = SEE.open): Promise<Uint8Array> { return readUpTo(new Blob([b as Uint8Array<ArrayBuffer>]).stream().pipeThrough(new DecompressionStream(how)) as ReadableStream<Uint8Array>, most); }
-class Packed {
+export class Packed {
   private at = new Map<string, { from: number; size: number; way: number; locked: boolean }>(); private spent = 0; locked = false;
   constructor(private b: Uint8Array) {
     const v = new DataView(b.buffer, b.byteOffset, b.byteLength); let e = b.length - 22; for (const stop = Math.max(0, e - 65_535); e >= stop && v.getUint32(e, true) !== 0x06054b50; e--); if (e < 0 || v.getUint32(e, true) !== 0x06054b50) throw new Error("not_packed");

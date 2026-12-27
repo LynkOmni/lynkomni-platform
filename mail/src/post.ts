@@ -71,7 +71,7 @@ export class PostRoom {
   private async keep(company: string, box: MailboxInfo, raw: Uint8Array, parcel: Parameters<Mailbox["deliver"]>[0], how: Arrival): Promise<boolean> {
     const k = this.w.keeper(company, box.branch), key = k.key(parcel.family);
     await k.hold(key, box.id, how.now); await k.save(key, raw);
-    return (await this.w.mailbox(company, box.id).deliver({ ...parcel, raw: key }, { ...how, desk: box.kind === "desk" })).jobs > 0;
+    return (await this.w.mailbox(company, box.id).deliver({ ...parcel, raw: key }, { ...how, desk: box.kind === "desk", namesakes: parcel.from.name ? await this.w.company(company).called(parcel.from.name, parcel.from.address) : [] })).jobs > 0;
   }
 
   /** Does what a mailbox wrote down. Safe to stop at any moment and to run twice. Returns how many jobs were done. */
@@ -104,6 +104,7 @@ export class PostRoom {
         const raw = buildMail({ from: who, to: [to], subject: a.subject || `Re: ${m.subject}`, text: [text, sig?.text].filter(Boolean).join("\n\n"), ...(page ? { html: page + (sig?.html ? `<br>${sig.html}` : "") } : {}), files: page ? sig?.files ?? [] : [], date: now, mid: `auto.${family}@${domainOf(as)}`, refs: [...m.info.refs, m.info.mid], more: [["Auto-Submitted", "auto-replied"], ["X-Auto-Response-Suppress", "All"], ["Precedence", "auto_reply"]] });
         await this.w.send(c, { key: `auto:${family}`, mailbox: me.id, from: "", to: [to.address], raw }); return [];
       }
+      case "learn": { const m = await box.message(family), raw = m ? await k.read(m.raw) : null; if (m && raw) { const mail = readMail(raw); await box.learn(family, m.subject, mail.text.trim() ? mail.text : htmlWords(mail.html), d["as"] === "bad" ? "bad" : "good", now); } return []; }
       case "ticket": {
         const m = await box.message(family); if (me.kind !== "desk" || !m) return []; const desk = await this.w.desk?.(c, me.id); if (!desk) return []; if (!(await box.ticketTurn(family))) throw new MailError("ticket_waits", family);
         const raw = await k.read(m.raw), mail = raw ? readMail(raw) : null, own = String(d["mine"] ?? ""), wroteTo = String(d["to"] ?? ""), number = await box.ticketOf(family);

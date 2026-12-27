@@ -5,6 +5,8 @@ import { cutParts, type CopyPart } from "./copy.js"; import { show as showPerson
 import { codeIn } from "./code.js";
 import { Contacts, type Hint } from "./contacts.js";
 import type { Card, Contact, Group, Loose } from "./book.js";
+import { like, marksOf, weigh, type Sign } from "./spam.js";
+import { twin } from "./twin.js";
 import { marks, one, pieces, shape, type Row, type Sql, type Value } from "./store.js";
 import { compile, spaced, WORDS_TABLE } from "./search.js";
 import { decide, type Condition, type Doing, type Rule } from "./rules.js";
@@ -23,10 +25,10 @@ export interface Mark { event: string; family: string; at: number; who: string; 
 export interface Arrival {
   place?: "inbox" | "spam" | "held"; why?: string;                 // what the guard says
   wroteTo: string; steps: Step[]; path: string[]; up: string;       // the address the sender used; who gets it next; the mailboxes it passed; the one it came from
-  /** A help mailbox: its help desk gives each email from a person a ticket number. */ desk?: boolean; answered: boolean; bill: boolean; mine: string[]; now: number;    // an automatic answer was given already; it is a bill; the addresses of this mailbox
+  /** Addresses of people here who have the name the sender uses. */ namesakes?: string[]; /** A help mailbox: its help desk gives each email from a person a ticket number. */ desk?: boolean; answered: boolean; bill: boolean; mine: string[]; now: number;    // an automatic answer was given already; it is a bill; the addresses of this mailbox
 }
 export interface Delivered { fresh: boolean; place: Place; id: string; jobs: number }
-export type JobKind = "climb" | "answer" | "mark" | "alert" | "drop" | "post" | "files" | "ticket";
+export type JobKind = "climb" | "answer" | "mark" | "alert" | "drop" | "post" | "files" | "ticket" | "learn";
 export interface Job { n: number; key: string; kind: JobKind; data: Record<string, unknown>; tries: number }
 export interface NewRule { name: string; when: Condition[]; then: Doing[]; all?: boolean; stop?: boolean; on?: boolean }
 export interface AutoReply { on: boolean; from: number | null; until: number | null; subject: string; text: string; html: string; again_days: number; known_only: boolean; /** Other words for people of the same company. */ inside: string }
@@ -34,7 +36,7 @@ export interface MessageRow { code: string; ticket: string;
   id: string; thread: number; at: number; date: number; place: Place; mine: boolean; read: boolean; star: boolean; pin: boolean; answered: boolean; closed: boolean; wake: number | null;
   size: number; from: Person; subject: string; preview: string; raw: string; wrote_to: string[]; labels: number[]; info: MessageInfo;
 }
-export interface MessageInfo { mid: string; refs: string[]; to: Person[]; cc: Person[]; replyTo: Person[]; people: number; files: FileNote[]; machine: string; list: string; unsubscribe: string; quiet: boolean; proof: Proof; problems: string[]; path: string[]; up: string; why: string; bill: boolean; rules: number[] }
+export interface MessageInfo { mid: string; refs: string[]; to: Person[]; cc: Person[]; replyTo: Person[]; people: number; files: FileNote[]; machine: string; list: string; unsubscribe: string; quiet: boolean; proof: Proof; problems: string[]; path: string[]; up: string; why: string; bill: boolean; rules: number[]; /** What looked wrong about it. */ signs?: Sign[]; /** The address it could be mistaken for, or the usual one of the person whose name it uses. */ near?: { address: string; by: "name" | "look" } }
 export interface ThreadRow { /** The sign-in code in it, while it may still work. */ code: string; /** The number the help desk gave this conversation. */ ticket: string; thread: number; at: number; count: number; unread: number; star: boolean; pin: boolean; muted: boolean; files: number; people: string[]; subject: string; preview: string; labels: number[] }
 export interface Pick { ids?: string[]; threads?: number[]; search?: string }
 export type Action = "read" | "unread" | "star" | "unstar" | "pin" | "unpin" | "archive" | "inbox" | "trash" | "spam" | "not_spam" | "snooze" | "label" | "unlabel" | "mute" | "unmute" | "delete";
@@ -76,7 +78,7 @@ const SHAPE = [[
   "CREATE TABLE went (day INTEGER PRIMARY KEY, n INTEGER NOT NULL)",
   "CREATE TABLE signatures (id TEXT PRIMARY KEY, name TEXT NOT NULL, data TEXT NOT NULL)",
   "CREATE TABLE templates (id TEXT PRIMARY KEY, name TEXT NOT NULL, data TEXT NOT NULL)",
-], ["CREATE TABLE codes (n INTEGER PRIMARY KEY, code TEXT NOT NULL, due INTEGER NOT NULL)", "CREATE INDEX codes_due ON codes (due)"], ["CREATE INDEX trips_address ON trips (address, at)"], ["CREATE TABLE tickets (thread INTEGER PRIMARY KEY, number TEXT NOT NULL, at INTEGER NOT NULL)", "CREATE INDEX tickets_number ON tickets (number)"]];
+], ["CREATE TABLE codes (n INTEGER PRIMARY KEY, code TEXT NOT NULL, due INTEGER NOT NULL)", "CREATE INDEX codes_due ON codes (due)"], ["CREATE INDEX trips_address ON trips (address, at)"], ["CREATE TABLE tickets (thread INTEGER PRIMARY KEY, number TEXT NOT NULL, at INTEGER NOT NULL)", "CREATE INDEX tickets_number ON tickets (number)"], ["CREATE TABLE lore (word TEXT PRIMARY KEY, bad INTEGER NOT NULL DEFAULT 0, good INTEGER NOT NULL DEFAULT 0) WITHOUT ROWID", "CREATE TABLE lessons (family TEXT PRIMARY KEY, kind TEXT NOT NULL, at INTEGER NOT NULL) WITHOUT ROWID"]];
 /** One email on its way, without its subject or words: enough to say where it is. */
 export interface Way { family: string; at: number; mine: boolean; from: string; wroteTo: string; place: string; read: boolean; proven: boolean; kin: string[]; marks: Mark[]; trips: Trip[] }
 const COLS = "m.n, m.id, m.thread, m.at, m.date, m.place, m.mine, m.read, m.star, m.pin, m.answered, m.closed, m.wake, m.size, m.from_name, m.from_address, m.subject, m.preview, m.raw, m.wrote_to, m.info";
@@ -137,10 +139,15 @@ export class Mailbox {
       const door = place === "inbox" && !how.up && this.get("door", false) && p.machine === "" && !k?.vip && k?.state !== "in" && !k?.went && !this.folk.has(from) && !this.answers(p);
       if (door) { place = "door"; why = "first_time"; }
       if (place === "inbox") { if (ask("trash")) place = "trash"; else if (ask("archive")) place = "archive"; }
+      let signs: Sign[] = [], near: MessageInfo["near"];
+      if (!k?.vip && k?.state !== "in" && !k?.went && from && p.machine !== "bounce" && !how.mine.includes(from) && !this.folk.has(from)) {
+        const named = how.namesakes?.find((a) => a !== from), like_ = named ? "" : this.s.all<{ address: string }>("SELECT address FROM known WHERE went > 0 ORDER BY last DESC LIMIT 5000").find((x) => twin(from, x.address))?.address ?? how.mine.find((a) => twin(from, a)) ?? ""; if (named || like_) near = { address: named ?? like_, by: named ? "name" : "look" };
+        if ((place === "inbox" || place === "door") && !how.up && !this.answers(p) && !ask("never_spam")) { const seen = [...p.signs, ...(p.proof.dmarc !== "pass" && p.proof.spf !== "pass" && p.proof.dkim !== "pass" ? ["no_proof" as const] : []), ...(p.machine === "" && how.wroteTo && ![...p.to, ...p.cc].some((t) => how.mine.includes(t.address) || t.address === how.wroteTo) ? ["not_to_you" as const] : [])], w = weigh(seen, this.sayOf(p.subject, p.words)); signs = w.signs; if (w.spam) { place = "spam"; why = "looks_like_spam"; } }
+      }
       const thread = this.findThread(p), muted = one<{ muted: number }>(this.s, "SELECT muted FROM threads WHERE n = ?", thread)!.muted === 1;
       if (muted && place === "inbox" && !how.mine.some((a) => p.to.some((t) => t.address === a))) { place = "archive"; }
       const path = [...how.path, this.id], n = this.nextNumber(how.now);
-      const info: MessageInfo = { mid: p.mid, refs: p.refs, to: p.to, cc: p.cc, replyTo: p.replyTo, people: p.people, files: p.files, machine: p.machine, list: p.list, unsubscribe: p.unsubscribe, quiet: p.quiet, proof: p.proof, problems: p.problems, path, up: how.up, why, bill: how.bill, rules: used };
+      const info: MessageInfo = { mid: p.mid, refs: p.refs, to: p.to, cc: p.cc, replyTo: p.replyTo, people: p.people, files: p.files, machine: p.machine, list: p.list, unsubscribe: p.unsubscribe, quiet: p.quiet, proof: p.proof, problems: p.problems, path, up: how.up, why, bill: how.bill, rules: used, ...(signs.length ? { signs } : {}), ...(near ? { near } : {}) };
       this.insert(n, p, info, { thread, place, mine: 0, read: ask("read") ? 1 : 0, star: ask("star") ? 1 : 0, pin: ask("pin") ? 1 : 0, gone: place === "trash" || place === "spam" ? how.now : null, wroteTo: how.wroteTo, at: how.now });
       for (const d of doings) if (d.do === "label" && one(this.s, "SELECT 1 FROM labels WHERE id = ?", d.label)) this.s.run("INSERT OR IGNORE INTO message_labels (label, message) VALUES (?, ?)", d.label, n);
       if (from) this.s.run("INSERT INTO known (address, name, came, last) VALUES (?, ?, 1, ?) ON CONFLICT (address) DO UPDATE SET came = came + 1, last = excluded.last, name = CASE WHEN excluded.name != '' THEN excluded.name ELSE name END", from, p.from.name, how.now);
@@ -182,7 +189,7 @@ export class Mailbox {
       const info: MessageInfo = { mid: p.mid, refs: p.refs, to: p.to, cc: p.cc, replyTo: p.replyTo, people: p.people, files: p.files, machine: "", list: "", unsubscribe: "", quiet: false, proof: p.proof, problems: [], path: [this.id], up: "", why: "", bill: false, rules: [] };
       this.insert(n, p, info, { thread, place: "archive", mine: 1, read: 1, star: 0, pin: 0, gone: null, wroteTo: p.from.address, at: now });
       for (const x of [...p.to, ...p.cc].slice(0, 200)) { const a = plain(x.address); if (a) this.s.run("INSERT INTO known (address, name, went, last) VALUES (?, ?, 1, ?) ON CONFLICT (address) DO UPDATE SET went = went + 1, last = excluded.last, name = CASE WHEN name = '' THEN excluded.name ELSE name END", a, x.name, now); }
-      if (answers) { this.did(answers.id, "answered", answers.who, now); if (this.get("desk", false)) this.job("ticket", `ticket:${p.family}`, { family: p.family, to: "", mine: answers.who || "?" }, now); }
+      if (answers) { this.did(answers.id, "answered", answers.who, now); this.job("learn", `learn:${answers.id}`, { family: answers.id, as: "good" }, now); if (this.get("desk", false)) this.job("ticket", `ticket:${p.family}`, { family: p.family, to: "", mine: answers.who || "?" }, now); }
       this.settle([thread]); return p.family;
     });
   }
@@ -306,10 +313,10 @@ export class Mailbox {
             if (r.place !== "inbox" && r.place !== "drafts" && r.place !== "scheduled") {
               const waited = r.place === "spam" || r.place === "held" || r.place === "door";
               put(`place = ?, wake = NULL, gone_at = NULL`, r.mine && r.place === "trash" ? "archive" : "inbox");
-              if (waited) { if (r.place !== "held") this.person(r.from_address, "in"); this.release(r.id, opt.steps ?? [], opt.mine ?? [], now); }
+              if (waited) { if (r.place !== "held") this.person(r.from_address, "in"); if (r.place === "spam") this.job("learn", `learn:${r.id}:${now}`, { family: r.id, as: "good" }, now); this.release(r.id, opt.steps ?? [], opt.mine ?? [], now); }
             } break;
           case "trash": if (r.place !== "trash") put("place = 'trash', wake = NULL, gone_at = ?", now); break;
-          case "spam": if (r.place !== "spam" && !r.mine) put("place = 'spam', wake = NULL, gone_at = ?", now); break;
+          case "spam": if (r.place !== "spam" && !r.mine) { put("place = 'spam', wake = NULL, gone_at = ?", now); this.job("learn", `learn:${r.id}:${now}`, { family: r.id, as: "bad" }, now); } break;
           case "snooze": if (!away && r.place !== "drafts" && r.place !== "scheduled") put("place = 'snoozed', wake = ?", opt.until!); break;
           case "label": if (this.s.run("INSERT OR IGNORE INTO message_labels (label, message) VALUES (?, ?)", opt.label!, n)) { tags.push(n); threads.add(r.thread); count++; } break;
           case "unlabel": if (this.s.run("DELETE FROM message_labels WHERE label = ? AND message = ?", opt.label!, n)) { tags.push(n); threads.add(r.thread); count++; } break;
@@ -545,6 +552,20 @@ export class Mailbox {
     const j = one<{ tries: number; kind: JobKind }>(this.s, "SELECT tries, kind FROM jobs WHERE n = ?", n)!, t = j.tries + 1, most = j.kind === "ticket" ? 900_000 : 6 * 3_600_000;
     this.s.run("UPDATE jobs SET tries = ?, error = ?, due = ?, state = CASE WHEN ? >= 28 AND kind != 'ticket' THEN 'stuck' ELSE 'open' END WHERE n = ?", t, error.slice(0, 300), now + Math.min(most, 60_000 * 2 ** (t - 1)), t, n);
   }
+  /** What the words say, from what the owner of this mailbox called spam or good before. */
+  private sayOf(subject: string, words: string): number { const n = this.taught(); if (n.bad < 5 || n.good < 5) return 0; return like([...pieces(marksOf(subject, words))].flatMap((g) => this.s.all<{ bad: number; good: number }>(`SELECT bad, good FROM lore WHERE word IN (${marks(g.length)})`, ...g)), n.bad, n.good); }
+  private taught(): { bad: number; good: number } { const n = (k: string): number => one<{ n: number }>(this.s, "SELECT count(*) n FROM lessons WHERE kind = ?", k)!.n; return { bad: n("bad"), good: n("good") }; }
+  /** One email counts once, as the last thing said about it; saying the other thing takes the first back. */
+  learn(family: string, subject: string, words: string, as: "bad" | "good", now: number): void {
+    this.s.tx(() => {
+      const had = one<{ kind: "bad" | "good" }>(this.s, "SELECT kind FROM lessons WHERE family = ?", family)?.kind; if (had === as) return; const l = marksOf(subject, words);
+      for (const w of l) { if (had) this.s.run(`UPDATE lore SET ${had} = max(0, ${had} - 1) WHERE word = ?`, w); this.s.run(`INSERT INTO lore (word, ${as}) VALUES (?, 1) ON CONFLICT (word) DO UPDATE SET ${as} = ${as} + 1`, w); }
+      this.s.run("INSERT INTO lessons (family, kind, at) VALUES (?, ?, ?) ON CONFLICT (family) DO UPDATE SET kind = excluded.kind, at = excluded.at", family, as, now);
+      if (one<{ n: number }>(this.s, "SELECT count(*) n FROM lore")!.n > 60_000) this.s.run("DELETE FROM lore WHERE bad + good <= 1");
+    });
+  }
+  /** Forgets everything learned about spam. */
+  unlearn(): void { this.s.tx(() => { this.s.run("DELETE FROM lore"); this.s.run("DELETE FROM lessons"); }); }
   /** The ticket of the conversation this email is in. */
   ticketOf(family: string): string { return one<{ number: string }>(this.s, "SELECT k.number FROM tickets k JOIN messages m ON m.thread = k.thread WHERE m.id = ?", family)?.number ?? ""; }
   /** An answer waits until the email before it has its number, so one conversation never becomes two tickets. */

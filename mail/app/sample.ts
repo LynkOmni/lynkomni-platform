@@ -47,7 +47,7 @@ export function sampleMail(now: number): Conv[] {
     conv(now, "Thank you for yesterday", [{ f: P.ama, ago: 4 * DAY, to: [P.mei], html: ways("Dear Mei,", "Thank you for your time yesterday. I will come back to you with dates.") }], { place: "sent" }),
     conv(now, "Renew the insurance", [{ f: P.greta, ago: 6 * DAY, html: ways("The insurance ends on the 28th. Shall I ask for two offers?") }], { place: "snoozed", until: now + 2 * DAY, labels: ["Contracts"] }),
     conv(now, "Your hall on the 14th", [{ f: who("Ines Duarte", "ines@duarteevents.example"), ago: 3 * HOUR, html: "<p>Hello,</p><p>A friend gave me your address. Is the large hall free on the 14th, for about 80 people?</p><p>Best,<br>Ines</p>" }], { place: "door", unread: true }),
-    conv(now, "You have won a phone!!!", [{ f: who("Lucky Prize", "win@prize-now.example"), ago: 9 * HOUR, html: ways("Open the file to get your prize."), files: [file("prize.pdf.exe", 900 * KB, "program")], more: { proven: "no", warn: "not_who" } }], { place: "spam", unread: true }),
+    conv(now, "You have won a phone!!!", [{ f: who("Lucky Prize", "win@prize-now.example"), ago: 9 * HOUR, html: ways("Open the file to get your prize."), files: [file("prize.pdf.exe", 900 * KB, "program")], more: { proven: "no", signs: ["shouting", "no_proof", "words"], warn: "not_who" } }], { place: "spam", unread: true }),
     conv(now, "Old newsletter", [{ f: P.press, ago: 12 * DAY, html: ways("Stories from last month.") }], { place: "trash" }),
     conv(now, "Minutes of the December meeting", [{ f: P.lena, ago: 16 * DAY, html: ways("The minutes are attached. Next meeting on the 14th."), files: [file("Minutes.docx", 64 * KB, "doc")] }], { place: "archive", labels: ["Team"] }),
   ];
