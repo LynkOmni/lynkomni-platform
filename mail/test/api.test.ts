@@ -1,5 +1,6 @@
 import { test } from "node:test";
 import { execFileSync } from "node:child_process"; import { mkdtempSync, rmSync, writeFileSync } from "node:fs"; import { tmpdir } from "node:os"; import { join } from "node:path";
+import { whyOf } from "../src/letter.js";
 import { crc32, cutParts, safeName, zip } from "../src/copy.js";
 import assert from "node:assert/strict";
 import { Api, CALLS, limitsOf, shardOf, type ApiWorld, type Args, type Given, type Tier } from "../src/api.js";
@@ -166,4 +167,11 @@ test("weak internet: an email opens with words alone, says how large its picture
 });
 test("an email as plain words: lines stay, marks and hidden parts go, however they are written", () => {
   assert.equal(plainOf("<style>p{}</style><p>One &amp; two</p><p><br></p><P>3 &lt; 4 &amp;lt;<BR>five</P ><!-- no --><script >x()</script\t\n foo>six"), "One & two\n\n3 < 4 &lt;\nfive\nsix"); assert.equal(plainOf("a<scr<script>x</script>ipt>b"), "axipt>b"); /* the browser reads the first mark the same way: one mark, then plain words */ assert.equal(plainOf("1 < 2"), "1 < 2"); assert.equal(plainOf("<a href='x'>link</a>&nbsp;<li>one</li><li>two</li>"), "link one\ntwo");
+});
+test("following an email: the way it took and why one failed, without a word of it, and only for who runs the mail", async () => {
+  const x = home("own"), a = await company(x, "c1", "bank.example"), c = x.h.companyHere("c1"); c.addMailbox("bills", "bills@bank.example", "Bills", { kind: "shared" }); c.give("ama", "bills", "answer"); v(await x.ask("run.step.add", a.token, { from: "bills", to: a.login, when: "all" }));
+  await x.h.post.receive({ from: "shop@out.example", to: ["bills@bank.example"], raw: mail({ from: who("shop@out.example", "Shop"), to: [who("bills@bank.example")], subject: "Secret bill", text: "Secret words" }), proof: PASS, at: x.clock.now }); await x.h.run(x.clock.now);
+  const g = await x.ask("run.follow", a.token, { address: "bills@bank.example", other: "Shop@out.example" }), l = v<{ mine: boolean; proven: boolean; here: { address: string; place: string; read: boolean }[] }[]>(g); assert.equal(l.length, 1); assert.deepEqual(l[0]!.here, [{ address: "bills@bank.example", place: "inbox", read: false }, { address: a.login, place: "inbox", read: false }]); assert.ok(!JSON.stringify(g.body).includes("Secret"));
+  const box = x.h.mailboxHere("c1", "bills"); box.news("f1", [{ address: "gone@out.example", state: "refused", code: 550, words: "5.1.1 No such user" }], x.clock.now); says(await x.ask("run.follow", a.token, { address: "nobody@bank.example", other: "shop@out.example" }), "address_unknown"); says(await x.ask("run.follow", a.token, { address: "bills@bank.example", other: "" }), "address_wrong");
+  const w = (code: number, words: string, state = "refused"): string => whyOf({ state, code, words }); assert.deepEqual([w(550, "5.1.1 No such user"), w(552, "5.2.2 Mailbox full"), w(552, "5.3.4 message size exceeds limit"), w(554, "5.7.1 blocked by policy"), w(451, "try later", "late"), w(0, "", "there"), w(599, "odd")], ["nobody", "full", "large", "blocked", "late", "", "other"]);
 });

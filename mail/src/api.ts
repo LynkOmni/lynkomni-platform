@@ -18,7 +18,7 @@ import { clean, escapeText } from "./clean.js";
 import { fileOf, readMail } from "./mime.js";
 import { seeInto } from "./see.js";
 import { readPicture, PHOTO_MOST } from "./picture.js";
-import type { Letter, SendLimits } from "./letter.js";
+import { whyOf, type Letter, type SendLimits } from "./letter.js";
 import type { Condition, Doing } from "./rules.js";
 import type { Dns } from "./dns.js"; import { lookAt, type Home } from "./domain.js";
 import { checkDesign, makeSignature, type Design, type Details } from "./signature.js";
@@ -107,7 +107,7 @@ export const CALLS: Record<string, Call> = {
   "mail.act": { fn: "archive_trash_and_undo", may: "read", run: async (k, a) => { const what = a.one("action", ACTIONS), fn = FN_OF[what]; if (fn) allowed(fn, k.tier); if (what !== "read" && what !== "unread") need(await k.co.may(k.who.person, k.info.id, "answer"), "not_yours"); return k.box.act(pick(a), what, { now: k.now, who: k.who.person, ...(a.has("until") ? { until: a.n("until") } : {}), ...(a.has("label") ? { label: a.n("label") } : {}), mine: await mine(k) }); } },
   "mail.undo": { fn: "archive_trash_and_undo", may: "read", run: (k, a) => k.box.undo(a.s("undo"), k.now) },
   "mail.handle": { fn: "who_handled_it", may: "answer", run: (k, a) => k.box.handle(a.s("id"), a.one("what", ["closed", "reopened"]), k.who.person, k.now) },
-  "mail.trips": { fn: "follow_an_email", may: "read", run: (k, a) => k.box.trips(a.s("id")) },
+  "mail.trips": { fn: "follow_an_email", may: "read", run: async (k, a) => (await k.box.trips(a.s("id"))).map((t) => ({ ...t, why: whyOf(t) })) },
   "labels": { fn: "labels_and_folders", may: "read", run: (k) => k.box.labels() },
   "labels.add": { fn: "labels_and_folders", may: "answer", run: (k, a) => k.box.addLabel(a.s("name", 200), { parent: a.has("parent") ? a.n("parent") : null, colour: a.so("colour", 30) }) },
   "labels.change": { fn: "labels_and_folders", may: "answer", run: (k, a) => k.box.changeLabel(a.n("id"), { ...(a.has("name") ? { name: a.s("name", 200) } : {}), ...(a.has("colour") ? { colour: a.s("colour", 30) } : {}), ...(a.has("parent") ? { parent: a.n("parent") || null } : {}) }) },
@@ -183,6 +183,12 @@ export const CALLS: Record<string, Call> = {
   "run.domain.look": { fn: "delivery_doctor", may: "run", run: async (k, a) => { const d = (await k.co.domains()).find((x) => x.name === a.s("domain", 253)); need(d, "domain_unknown", a.s("domain", 253)); const lines = await lookAt(k.w.dns, d!.name, d!.proof, await k.w.home(d!.name)), mine = d!.state === "on" || lines.find((l) => l.what === "own")!.state === "right"; if (d!.state !== "on" && mine) { await k.w.registry().take(d!.name, k.who.company); await k.co.domainOn(d!.name); } return { on: mine, lines: d!.proof ? lines : lines.filter((l) => l.what !== "own") }; } },
   "run.domain.drop": { fn: "several_domains", may: "run", run: (k, a) => k.co.dropDomain(a.s("domain", 253)) },
   /** A new colleague in one step: their mailbox, their login and the one link that opens it. The link is shown once. */
+  /** Follow an email: where the last ones between one of our addresses and somebody else went, and why one failed. The person who runs the mail sees the way, never the words. */
+  "run.follow": { fn: "follow_an_email", may: "run", run: async (k, a) => {
+    const ours = plain(a.s("address", 320)), other = plain(a.s("other", 320)); need(ours && other, "address_wrong"); const to = await k.co.route(ours); need(to.found, "address_unknown", ours); const all = await k.co.mailboxes(), name = (id: string): string => all.find((b) => b.id === id)?.address ?? id, people = new Map((await k.co.people()).map((p) => [p.id, p.name])), had = new Set<string>(), out: unknown[] = [];
+    for (const b of to.boxes.slice(0, 20)) for (const w of await k.w.mailbox(k.who.company, b.id).follow(other)) { if (had.has(w.family) || out.length >= 40) continue; had.add(w.family); const kin = await Promise.all(w.kin.filter((x) => x !== b.id).slice(0, 12).map(async (id) => ({ address: name(id), ...(await k.w.mailbox(k.who.company, id).whereIs(w.family) ?? { place: "", read: false }) }))); out.push({ at: w.at, mine: w.mine, proven: w.proven, wroteTo: w.wroteTo, here: [{ address: b.address, place: w.place, read: w.read }, ...kin], marks: w.marks.map((m) => ({ at: m.at, what: m.what, who: people.get(m.who) ?? "" })), trips: w.trips.map((t) => ({ address: t.address, state: t.state, at: t.at, why: whyOf(t), words: t.words })) }); }
+    return out;
+  } },
   "run.person.new": { fn: "admin_page", may: "run", run: async (k, a) => { const address = await k.co.freeAddress(a.s("address", 320)), name = a.s("name", 200).trim(), shard = await shardOf(address), id = `${address.split("@")[0]!.replace(/[^a-z0-9]+/g, "-").slice(0, 40).replace(/^-|-$/g, "") || "p"}-${randomName(3)}`; need(name, "name_missing"); const code = await k.w.signin(shard).add(`${shard}-${k.who.company}-${id}`, address, { company: k.who.company, person: id }, k.now); await k.co.addPerson(id, name, { role: a.so("role", 200) }); await k.co.setLogin(id, address); await k.co.addMailbox(id, address, name, { kind: "person" }); await k.co.handOver(id, id); return { id, address: `${k.w.site}/#first=${shard}.${code}` }; } },
   "run.box.new": { fn: "admin_page", may: "run", run: async (k, a) => { const address = await k.co.freeAddress(a.s("address", 320)), id = `${address.split("@")[0]!.replace(/[^a-z0-9]+/g, "-").slice(0, 40).replace(/^-|-$/g, "") || "box"}-${randomName(3)}`, name = a.s("name", 200).trim(); need(name, "name_missing"); await k.co.addMailbox(id, address, name, { kind: a.one<MailboxKind>("kind", ["shared", "desk", "machine"]) }); return id; } },
   "run.team.drop": { fn: "group_addresses", may: "run", run: (k, a) => k.co.dropTeam(a.s("id")) },

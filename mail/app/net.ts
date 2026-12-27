@@ -1,7 +1,7 @@
 /** The real connection. The screens ask as if everything lay in the page; this keeps what was fetched, shows a change at once, sends it, and puts it back when the server says no.
  * Nothing is kept on the device: a closed page leaves no mail behind. */
 import { BIG, inPieces, PIECE, sizeOf } from "./pieces.js";
-import { EVERY } from "./door.js"; import type { Act, Answer, Ask, Box, Conv, Door, Draft, FileChip, Msg, News, Place, Who } from "./door.js";
+import { EVERY } from "./door.js"; import type { Act, Answer, Ask, Box, Conv, Door, Draft, FileChip, Msg, News, Place, Trip, Who } from "./door.js";
 interface Row { code?: string; thread: number; at: number; count: number; unread: number; star: boolean; pin: boolean; muted: boolean; files: number; people: string[]; subject: string; preview: string; labels: number[] }
 interface Person { name: string; address: string }
 interface Mail { code?: string; id: string; thread: number; at: number; date: number; place: string; mine: boolean; read: boolean; star: boolean; answered: boolean; wake: number | null; from: Person; subject: string; preview: string; labels: number[]; info: { to: Person[]; cc: Person[]; files: { name: string; size: number; type: string; path: string; inline: boolean; risk: string }[]; machine: string; proof: { dmarc: string; spf: string }; why: string; path: string[] } }
@@ -81,6 +81,7 @@ export class NetDoor implements Door {
     const from = m.mine ? { name: this.box.get(b)?.name ?? this.me.name, email: m.from.address } : who(m.from), lie = m.false_links[0]; for (const w of [from, ...m.info.to.map(who), ...m.info.cc.map(who)]) if (w.email && w.email !== this.me.email && !m.info.machine && m.place !== "spam") this.folk.set(w.email, w);
     return { id: m.id, from, to: m.info.to.map(who), cc: m.info.cc.map(who), at: m.date || m.at, html: `${lie ? `<i hidden data-says="${h(lie.shown)}" data-goes="${h(lie.real)}"></i>` : ""}${m.html}`, designed: m.designed && !m.mine, pictures: this.likes.pictures && !this.likes.light ? 0 : m.pictures, ...(m.waits?.n ? { waits: m.waits } : {}), files: m.info.files.filter((f) => !f.inline).map((f) => ({ name: f.name, size: f.size, kind: kindOf(f), link: `/api/file?box=${encodeURIComponent(this.real(b))}&id=${encodeURIComponent(m.id)}&path=${encodeURIComponent(f.path)}` })), proven: m.mine ? "own" : m.info.proof.dmarc === "pass" || m.info.proof.spf === "pass" ? "yes" : "no", warn: lie ? "false_link" : m.info.why.startsWith("fake") ? "not_who" : "", auto: !!m.info.machine, ...(m.code ? { code: m.code } : {}) };
   }
+  async way(id: string): Promise<Trip[]> { for (const t of this.talks.values()) if (t.c.msgs.some((m) => m.id === id)) { const a = await this.ask("mail.trips", { box: this.real(t.c.box), id }); return a.v ? a.v as Trip[] : []; } return []; }
   peek(f: FileChip): Promise<Answer> { const u = new URLSearchParams((f.link ?? "").split("?")[1] ?? ""); return this.ask("mail.see", { box: u.get("box") ?? "", id: u.get("id") ?? "", path: u.get("path") ?? "" }); }
   /** A connection that keeps people waiting is weak, also in a browser that does not say so: the middle one of the last five answers took over a second and a half. */
   private likes = { pictures: false, light: false }; like(x: { pictures: boolean; light: boolean }): void { this.likes = x; }

@@ -76,7 +76,9 @@ const SHAPE = [[
   "CREATE TABLE went (day INTEGER PRIMARY KEY, n INTEGER NOT NULL)",
   "CREATE TABLE signatures (id TEXT PRIMARY KEY, name TEXT NOT NULL, data TEXT NOT NULL)",
   "CREATE TABLE templates (id TEXT PRIMARY KEY, name TEXT NOT NULL, data TEXT NOT NULL)",
-], ["CREATE TABLE codes (n INTEGER PRIMARY KEY, code TEXT NOT NULL, due INTEGER NOT NULL)", "CREATE INDEX codes_due ON codes (due)"]];
+], ["CREATE TABLE codes (n INTEGER PRIMARY KEY, code TEXT NOT NULL, due INTEGER NOT NULL)", "CREATE INDEX codes_due ON codes (due)"], ["CREATE INDEX trips_address ON trips (address, at)"]];
+/** One email on its way, without its subject or words: enough to say where it is. */
+export interface Way { family: string; at: number; mine: boolean; from: string; wroteTo: string; place: string; read: boolean; proven: boolean; kin: string[]; marks: Mark[]; trips: Trip[] }
 const COLS = "m.n, m.id, m.thread, m.at, m.date, m.place, m.mine, m.read, m.star, m.pin, m.answered, m.closed, m.wake, m.size, m.from_name, m.from_address, m.subject, m.preview, m.raw, m.wrote_to, m.info";
 const CODE_DAYS = 1;
 const need = (ok: unknown, code: string, detail = ""): void => { if (!ok) throw new MailError(code, detail); };
@@ -516,6 +518,14 @@ export class Mailbox {
   }
   /** Where an email went, person by person. Hidden people (Bcc) are only ever shown here, to its sender. */
   trips(family: string): Trip[] { return this.s.all<Row>("SELECT address, hidden, state, code, words, at FROM trips WHERE family = ? ORDER BY hidden, address", family).map((r) => ({ address: r["address"] as string, hidden: r["hidden"] === 1, state: r["state"] as Trip["state"], code: r["code"] as number, words: r["words"] as string, at: r["at"] as number })); }
+
+  /** The last emails between this mailbox and one address, both ways. Never a subject or a word of them: this is for the person who runs the mail. */
+  follow(other: string, limit = 20): Way[] {
+    const a = plain(other), l = this.s.all<Row>(`SELECT ${COLS} FROM messages m WHERE m.from_address = ? AND m.mine = 0 ORDER BY m.n DESC LIMIT ?`, a, limit), went = this.s.all<{ family: string }>("SELECT family FROM trips WHERE address = ? ORDER BY at DESC LIMIT ?", a, limit), sent = [...pieces(went.map((x) => x.family))].flatMap((p) => this.s.all<Row>(`SELECT ${COLS} FROM messages m WHERE m.id IN (${marks(p.length)})`, ...p));
+    return [...l, ...sent].map((r) => { const m = this.row(r); return { family: m.id, at: m.at, mine: m.mine, from: m.from.address, wroteTo: m.wrote_to[0] ?? "", place: m.place, read: m.read, proven: m.info.proof.dmarc === "pass", kin: this.s.all<{ mailbox: string }>("SELECT mailbox FROM kin WHERE family = ?", m.id).map((x) => x.mailbox), marks: this.handled(m.id), trips: m.mine ? this.trips(m.id) : [] }; }).sort((x, y) => y.at - x.at).slice(0, limit);
+  }
+  /** Where one email lies in this mailbox, or null when it never came here. */
+  whereIs(family: string): { place: string; read: boolean } | null { const r = one<{ place: string; read: number }>(this.s, "SELECT place, read FROM messages WHERE id = ?", family); return r ? { place: r.place, read: r.read === 1 } : null; }
 
   // ---- jobs and time -------------------------------------------------------------------------------------------------------------
   private made = 0;

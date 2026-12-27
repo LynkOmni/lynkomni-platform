@@ -16,6 +16,12 @@ export interface LetterRow { id: string; state: LetterState; version: number; ma
 export interface SendLimits { day: number | null; month: number | null }
 /** going: on its way; late: that server asked us to wait, we keep trying; there: taken by the other side; refused: it will not arrive. */
 export interface Trip { address: string; state: "going" | "late" | "there" | "refused"; hidden?: boolean; code?: number; words?: string; at?: number }
+/** Why an email did not arrive, as one of a few reasons a person can do something about. What the other side wrote stays beside it. */
+export type Why = "nobody" | "full" | "large" | "blocked" | "late" | "other";
+export function whyOf(t: { state: string; code?: number; words?: string }): Why | "" {
+  if (t.state === "there" || t.state === "going") return ""; const w = (t.words ?? "").toLowerCase(), x = /\b[45]\.(\d{1,3})\.(\d{1,3})\b/.exec(w), s = x ? `${x[1]}.${x[2]}` : ""; if (/^2\.2$|^4\.7$/.test(s) && s === "2.2" || t.code === 552 && !/size|large|big/.test(w) || /mailbox (is )?full|quota|over.?limit/.test(w)) return "full"; if (/^(3\.4|2\.3)$/.test(s) || /too (large|big)|message size|size limit/.test(w)) return "large";
+  if (/^1\.(1|2|3|6|10)$|^0\.0$/.test(s) && !/spam|block|polic/.test(w) || /no such|unknown (user|recipient|address)|user unknown|does(n't| not) exist|not found|invalid (recipient|mailbox|address)|no mailbox|recipient rejected/.test(w)) return "nobody"; if (/^7\./.test(s) || t.code === 554 || /spam|block|polic|reputation|denied|refused|reject|dmarc|spf|dkim|suppress/.test(w)) return "blocked"; return t.state === "late" || (t.code ?? 0) >= 400 && (t.code ?? 0) < 500 ? "late" : t.code === 550 && !w ? "nobody" : "other";
+}
 export const MOST_PEOPLE = 500;
 export const noLetter = (): Letter => ({ from: "", name: "", to: [], cc: [], bcc: [], replyTo: [], subject: "", text: "", html: "", files: [], answers: "", refs: [] });
 export const addressesIn = (l: Letter): string[] => [...new Set([...l.to, ...l.cc, ...l.bcc].map((p) => plain(p.address)).filter(Boolean))];
