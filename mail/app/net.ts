@@ -39,6 +39,7 @@ export class NetDoor implements Door {
   async look(): Promise<void> { for (const b of this.box.keys()) if (await this.counts(b)) { const before = new Set(this.lists.get(this.key(b, "inbox", ""))?.rows.map((c) => `${c.id}:${c.msgs.at(-1)?.at}`)); await this.fetch(b, "inbox", "", true); for (const [k, l] of this.lists) if (k.startsWith(`${b}\n`) && k !== this.key(b, "inbox", "")) l.at = 0; for (const c of this.lists.get(this.key(b, "inbox", ""))?.rows ?? []) if (c.unread && !before.has(`${c.id}:${c.msgs.at(-1)?.at}`)) { this.talks.delete(c.id); this.tell({ kind: "mail", conv: c.id, who: c.msgs.at(-1)!.from, title: c.subject, at: c.msgs.at(-1)!.at }); } this.changed(); } }
 
   boxes(): Box[] { return [...this.box].map(([id, b]) => ({ id, name: b.name, email: b.address, shared: !b.own })); }
+  whole(msg: string): string { for (const [id, t] of this.talks) if (t.c.msgs.some((m) => m.id === msg)) return `/api/file?box=${encodeURIComponent(this.real(id.slice(0, id.lastIndexOf(":"))))}&id=${encodeURIComponent(msg)}&path=whole`; return ""; }
   private running = false; runs(): boolean { return this.running; }
   async relabel(): Promise<void> { await Promise.all([...this.box.keys()].map(async (b) => { const l = await this.ask("labels", { box: this.real(b) }); if (l.v) this.tags.set(b, l.v as { id: number; name: string }[]); })); for (const l of this.lists.values()) l.at = 0; this.changed(); }
   labels(): string[] { return [...new Set([...this.tags.values()].flat().map((l) => l.name))].sort((a, b) => a.localeCompare(b)); }

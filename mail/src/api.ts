@@ -4,6 +4,7 @@
 import { pictureFrom, type Fetcher } from "./outside.js";
 import { MailError, type Company, type Limits, type Registry, type MailboxInfo, type MailboxKind, type Right, type When } from "./company.js";
 import { UNDO_MS, type Action, type Mailbox, type MessageRow, type NewRule, type Pick } from "./mailbox.js";
+import { flat, type Loose } from "./book.js";
 import type { Keeper } from "./store.js";
 import type { Far } from "./post.js";
 import type { Proof } from "./passkey.js";
@@ -138,6 +139,22 @@ export const CALLS: Record<string, Call> = {
   "settings.set": { fn: "new_senders_at_the_door", may: "manage", run: async (k, a) => { if (a.has("door")) await k.box.setDoor(a.b("door")); if (a.has("zone")) await k.box.setZone(a.s("zone", 60)); } },
   "photo": { fn: "profile_photo", may: "manage", run: async (k, a) => k.co.setPhoto("mailbox", k.info.id, await picture(k, a)) },
 
+  // ---- the address book. The company's own people stand beside it, from the company's list, never copied into anyone's book.
+  "contacts": { fn: "contacts", may: "read", run: (k, a) => k.box.contacts({ q: a.so("q", 200), group: a.so("group", 60), next: a.so("next", 600), limit: a.has("limit") ? a.n("limit", 1, 500) : 100 }) },
+  "contacts.one": { fn: "contacts", may: "read", run: (k, a) => k.box.contact(a.s("id", 60)) },
+  "contacts.about": { fn: "contacts", may: "read", run: async (k) => { const [groups, others, doubles, all, firm] = await Promise.all([k.box.contactGroups(), k.box.contactOthers(), k.box.contactDoubles(), k.box.contacts({ limit: 1 }), colleagues(k)]); return { groups, others, doubles, count: all.count, firm }; } },
+  "contacts.hints": { fn: "contacts", may: "read", run: async (k, a) => { const q = a.s("q", 200), [own, firm] = await Promise.all([k.box.contactHints(q), colleagues(k)]), words = flat(q).split(" ").filter(Boolean), had = new Set(own.map((h) => h.address)); return [...own, ...(words.length ? firm.filter((p) => !had.has(p.address) && words.every((w) => flat(`${p.name} ${p.address}`).includes(w))) : [])].slice(0, 8); } },
+  "contacts.save": { fn: "contacts", may: "answer", run: (k, a) => k.box.saveContact(a.o("card", 60_000), k.now, a.so("id", 60), a.has("groups") ? a.l("groups", 500, 60) : null) },
+  "contacts.drop": { fn: "contacts", may: "answer", run: (k, a) => k.box.dropContacts(a.l("ids", 5000, 60), k.now) },
+  "contacts.undo": { fn: "contacts", may: "answer", run: (k, a) => k.box.undoContacts(a.s("undo", 60), k.now) },
+  "contacts.join": { fn: "contacts", may: "answer", run: (k, a) => k.box.joinContacts(a.l("ids", 50, 60), k.now) },
+  "contacts.apart": { fn: "contacts", may: "answer", run: (k, a) => k.box.apartContacts(a.l("ids", 50, 60)) },
+  "contacts.group.save": { fn: "contacts", may: "answer", run: (k, a) => k.box.saveGroup(a.s("name", 100), a.so("id", 60)) },
+  "contacts.group.drop": { fn: "contacts", may: "answer", run: (k, a) => k.box.dropGroup(a.s("id", 60)) },
+  "contacts.group.set": { fn: "contacts", may: "answer", run: (k, a) => k.box.inGroup(a.s("id", 60), a.l("ids", 5000, 60), a.b("on")) },
+  "contacts.take": { fn: "contacts", may: "answer", run: (k, a) => { const l = a.o<Loose[]>("cards", 2_900_000); need(Array.isArray(l) && l.length <= 1000 && l.every((x) => x && typeof x.card === "object" && x.card && (x.groups === undefined || Array.isArray(x.groups))), "asked_wrong", "cards"); return k.box.takeBook(l, k.now, a.so("undo", 60)); } },
+  "contacts.give": { fn: "contacts", may: "read", run: (k, a) => k.box.giveBook(a.has("ids") ? a.l("ids", 5000, 60) : null) },
+
   // ---- large files
   "files": { fn: "large_files", may: "read", run: (k, a) => big(k).files(a.has("came") ? a.one<"out" | "in">("came", ["out", "in"]) : undefined) },
   "files.begin": { fn: "large_files", may: "answer", run: (k, a) => big(k).begin({ name: a.s("name", 500), type: a.so("type", 200), size: a.n("size", 1) }, k.now) },
@@ -187,6 +204,8 @@ const rule = (a: Read): NewRule => ({ name: a.s("name", 200), when: a.o<Conditio
 const signer = async (k: Kit, at: string): Promise<Details> => ({ name: k.info.name, email: at, photo: await k.co.photo("mailbox", k.info.id) ?? "" });
 /** A signature as the reader will see it, with its pictures inside, so nothing has to be fetched to show it. */
 async function shown(k: Kit, d: Design, who: Details): Promise<string> { const m = makeSignature(d, who); let html = m.html; for (const p of m.pictures) { const b = await k.keep.readPicture(p.key); const to = b ? inside(b) : ""; html = to ? html.replaceAll(`src="cid:${p.cid}"`, `src="${to}"`) : html.replace(new RegExp(`<img src="cid:${p.cid}"[^>]*>`, "g"), ""); } return html; }
+/** Everybody in the company one can write to: mailboxes of people and desks that are open, and the group addresses. */
+const colleagues = async (k: Kit): Promise<{ name: string; address: string }[]> => { const [boxes, teams] = await Promise.all([k.co.mailboxes(), k.co.teams()]); return [...boxes.filter((b) => b.kind !== "machine" && b.state === "on" && b.id !== k.info.id), ...teams].map((b) => ({ name: b.name, address: b.address })).sort((a, b) => a.name.localeCompare(b.name)); };
 const gb = (n: number | null): number | null => n === null ? null : n * 1024 ** 3, big = (k: Kit): Far<Shares> => k.w.shares(k.who.company, k.info.id), fileLink = (box: string, id: string, path: string): string => `/api/file?box=${encodeURIComponent(box)}&id=${encodeURIComponent(id)}&path=${encodeURIComponent(path)}`;
 async function picture(k: Kit, a: Read): Promise<string | null> { if (!a.has("picture")) return null; const b = Uint8Array.from(atob(a.s("picture", 7_000_000)), (c) => c.charCodeAt(0)); return k.keep.savePicture(readPicture(b, PHOTO_MOST).bytes); }
 /** Logins lie in 256 places, by the letters of their name, so no single one ever has to serve everybody. */
@@ -279,9 +298,9 @@ export class Api {
     let url = ""; const call: Call = { fn: "tracker_blocking", may: "read", run: async (k, a) => { const mail = readMail(await rawOf(k, await message(k, a.s("id")))), want = a.s("url", 4000); need(clean(mail.html, { pictures: "ask" }).pictures.includes(want), "picture_unknown"); url = want; } }, g = await this.ask({ name: "picture", token, where, args: { box: p.get("box") ?? "", id: p.get("id") ?? "", url: p.get("url") ?? "" } }, call); if (g.status !== 200) return g;
     try { const f = await pictureFrom(url, this.w.fetcher); return new Response(f.bytes as Uint8Array<ArrayBuffer>, { headers: { "content-type": f.type, "content-security-policy": "default-src 'none'; sandbox", "x-content-type-options": "nosniff", "cache-control": "private, max-age=86400", "cross-origin-resource-policy": "same-origin" } }); } catch { return { status: 404, body: { error: "picture_gone", detail: "" } }; }
   }
-  /** A file inside an email. Only pictures of a known kind open in the page; everything else is saved, and none of it can run. */
+  /** A file inside an email, or the whole email as a file, just as it arrived. Only pictures of a known kind open in the page; everything else is saved, and none of it can run. */
   private async file(token: string, where: Where, p: URLSearchParams): Promise<Response | Given> {
-    let got: { name: string; type: string; bytes: Uint8Array } | null = null; const call: Call = { fn: "preview", may: "read", run: async (k, a) => { const f = fileOf(await rawOf(k, await message(k, a.s("id"))), a.s("path", 100)); need(f, "file_unknown"); got = f; } }, g = await this.ask({ name: "file", token, where, args: { box: p.get("box") ?? "", id: p.get("id") ?? "", path: p.get("path") ?? "" } }, call); if (g.status !== 200 || !got) return g; const f = got as { name: string; type: string; bytes: Uint8Array }; let shown = "application/octet-stream"; try { shown = readPicture(f.bytes, 30 * 1024 * 1024).type; } catch { /* not a picture */ }
+    let got: { name: string; type: string; bytes: Uint8Array } | null = null; const whole = p.get("path") === WHOLE, call: Call = { fn: whole ? "print_and_save" : "preview", may: "read", run: async (k, a) => { const m = await message(k, a.s("id")); if (whole) { got = { name: `${m.subject.trim().slice(0, 120) || "email"}.eml`, type: "message/rfc822", bytes: await rawOf(k, m) }; return; } const f = fileOf(await rawOf(k, m), a.s("path", 100)); need(f, "file_unknown"); got = f; } }, g = await this.ask({ name: "file", token, where, args: { box: p.get("box") ?? "", id: p.get("id") ?? "", path: p.get("path") ?? "" } }, call); if (g.status !== 200 || !got) return g; const f = got as { name: string; type: string; bytes: Uint8Array }; let shown = "application/octet-stream"; if (whole) shown = "message/rfc822"; else try { shown = readPicture(f.bytes, 30 * 1024 * 1024).type; } catch { /* not a picture */ }
     return new Response(f.bytes as Uint8Array<ArrayBuffer>, { headers: { "content-type": shown, "content-disposition": saveAs(f.name, shown.startsWith("image/")), "content-security-policy": "default-src 'none'; sandbox", "x-content-type-options": "nosniff", "cache-control": "private, max-age=3600", "cross-origin-resource-policy": "same-origin" } });
   }
   private async take(name: "upload" | "piece", token: string, where: Where, p: URLSearchParams, r: Request, say: (g: Given) => Response): Promise<Response> {
@@ -291,4 +310,6 @@ export class Api {
 }
 /** The name a file is saved under, in any script. */
 const saveAs = (name: string, open = false): string => `${open ? "inline" : "attachment"}; filename*=UTF-8''${encodeURIComponent(name).replace(/['()*]/g, (c) => "%" + c.charCodeAt(0).toString(16).toUpperCase())}`;
+/** The path of an email itself among its files. */
+export const WHOLE = "whole";
 export const MOST_ASKED = 3_000_000, MOST_FILE = 25 * 1024 * 1024;

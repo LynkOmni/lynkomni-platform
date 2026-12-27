@@ -12,6 +12,7 @@ export type Act = "archive" | "trash" | "spam" | "inbox" | "read" | "unread" | "
 export interface Door {
   /** Only over a real connection: still on its way, how many lines are wanted, the pictures of one email, and a file for a draft (what comes back is its key). */
   loading?(box: string, place: string, query: string): boolean; want?(n: number): void; pictures?(msg: string): Promise<void>; attach?(d: Draft, b: File, step: (part: number) => void): Promise<string>; opening?(id: string): boolean; look?(): Promise<void>; /** The mailbox's name on the server, and fetching its labels again after they changed. */ real?(box: string): string; relabel?(): Promise<void>; /** Whether this person may run the company's mail. */ runs?(): boolean;
+  /** Where one email can be fetched as a file. */ whole?(msg: string): string;
   me: Who; boxes(): Box[]; labels(): string[]; people(): Who[];
   list(box: string, place: string, query: string): Conv[]; one(id: string): Conv | null; unread(box: string, place: string): number; space(): { used: number; all: number };
   /** Does something to many conversations at once and gives back how to undo it. */

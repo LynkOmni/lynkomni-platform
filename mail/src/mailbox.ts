@@ -1,6 +1,8 @@
 /** One mailbox: one database, on Cloudflare or on a server. Every change happens whole or not at all, and everything that must happen
  * next (a copy up the ladder, an automatic answer, an alert) is written down in the same moment as the email itself, as a job. So a
  * machine that stops half way loses nothing and does nothing twice. */
+import { Contacts, type Hint } from "./contacts.js";
+import type { Card, Contact, Group, Loose } from "./book.js";
 import { marks, one, pieces, shape, type Row, type Sql, type Value } from "./store.js";
 import { compile, spaced, WORDS_TABLE } from "./search.js";
 import { decide, type Condition, type Doing, type Rule } from "./rules.js";
@@ -80,7 +82,26 @@ export const subjectKey = (s: string): string => { let t = s.trim(); for (let i 
 const RE = /^\s*(\[[^\]]{1,40}\]\s*)?(re|fwd?|aw|wg|sv|vs|tr|rv|antw|回复|答复|返信|رد|ответ)\s*(\[\d+\])?\s*[:：]/iu;
 
 export class Mailbox {
-  constructor(private s: Sql, readonly id: string) { shape(s, "mailbox", SHAPE); }
+  private folk: Contacts;
+  constructor(private s: Sql, readonly id: string) { shape(s, "mailbox", SHAPE); this.folk = new Contacts(s); }
+
+  // ---- the address book -------------------------------------------------------------------------------------------------------------
+  contacts(o: { q?: string; group?: string; next?: string; limit?: number } = {}): { rows: Contact[]; next: string; count: number } { return this.folk.list(o); }
+  contact(id: string): Contact | null { return this.folk.get(id); }
+  contactGroups(): Group[] { return this.folk.groups(); }
+  saveContact(c: Partial<Card>, now: number, id = "", groups: string[] | null = null): { undo: string; v: string } { return this.folk.save(c, now, id, groups); }
+  dropContacts(ids: string[], now: number): { undo: string; v: number } { return this.folk.drop(ids, now); }
+  undoContacts(token: string, now: number): number { return this.folk.undo(token, now); }
+  saveGroup(name: string, id = ""): string { return this.folk.saveGroup(name, id); }
+  dropGroup(id: string): void { this.folk.dropGroup(id); }
+  inGroup(group: string, ids: string[], on: boolean): void { this.folk.inGroup(group, ids, on); }
+  contactDoubles(): Contact[][] { return this.folk.doubles(); }
+  joinContacts(ids: string[], now: number): { undo: string; v: string } { return this.folk.join(ids, now); }
+  apartContacts(ids: string[]): void { this.folk.apart(ids); }
+  takeBook(cards: Loose[], now: number, undo = ""): { undo: string; v: { added: number; joined: number; same: number; bad: number } } { return this.folk.take(cards, now, undo); }
+  giveBook(ids: string[] | null = null): string { return this.folk.give(ids); }
+  contactHints(q: string): Hint[] { return this.folk.hints(q); }
+  contactOthers(): Person[] { return this.folk.others(); }
 
   // ---- small settings -----------------------------------------------------------------------------------------------------------
   private get<T>(k: string, other: T): T { const r = one<{ v: string }>(this.s, "SELECT v FROM about WHERE k = ?", k); return r ? JSON.parse(r.v) as T : other; }
@@ -107,7 +128,7 @@ export class Mailbox {
       let place: Place = how.place ?? "inbox", why = how.why ?? "";
       if (place === "spam" && (ask("never_spam") || k?.state === "in") && !why.startsWith("fake")) { place = "inbox"; why = ""; }
       if (k?.state === "blocked" && place === "inbox") { place = "spam"; why = "blocked"; }
-      const door = place === "inbox" && !how.up && this.get("door", false) && p.machine === "" && !k?.vip && k?.state !== "in" && !k?.went && !this.answers(p);
+      const door = place === "inbox" && !how.up && this.get("door", false) && p.machine === "" && !k?.vip && k?.state !== "in" && !k?.went && !this.folk.has(from) && !this.answers(p);
       if (door) { place = "door"; why = "first_time"; }
       if (place === "inbox") { if (ask("trash")) place = "trash"; else if (ask("archive")) place = "archive"; }
       const thread = this.findThread(p), muted = one<{ muted: number }>(this.s, "SELECT muted FROM threads WHERE n = ?", thread)!.muted === 1;
