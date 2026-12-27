@@ -4,7 +4,7 @@ import pathlib, sys
 from playwright.sync_api import sync_playwright
 ROOT = pathlib.Path(__file__).resolve().parents[2]; PAGE = (ROOT / "mail/dist/page/index.html").as_uri(); OUT = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "/tmp/mail-shots"); OUT.mkdir(parents=True, exist_ok=True)
 SIZES = {"phone": (390, 844), "small-phone": (320, 640), "tablet": (820, 1180), "computer": (1440, 900), "wide": (1920, 1080)}
-CHECK = """() => { const bad = [], W = innerWidth, H = innerHeight, seen = (e) => { const r = e.getBoundingClientRect(), s = getComputedStyle(e); return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.opacity !== '0' && r.right > 0 && r.left < W && r.bottom > 0 && r.top < H; }, says = (e) => `${e.className?.baseVal ?? e.className} ${(e.getAttribute('aria-label') || e.textContent || '').trim().slice(0, 40)}`;
+CHECK = r"""() => { const bad = [], W = innerWidth, H = innerHeight, seen = (e) => { const r = e.getBoundingClientRect(), s = getComputedStyle(e); return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.opacity !== '0' && r.right > 0 && r.left < W && r.bottom > 0 && r.top < H; }, says = (e) => `${e.className?.baseVal ?? e.className} ${(e.getAttribute('aria-label') || e.textContent || '').trim().slice(0, 40)}`;
  if (document.documentElement.scrollWidth > W + 1) bad.push('the page scrolls sideways'); const top = document.querySelector('.pop.up') || document.querySelector('.mail');
  for (const e of top.querySelectorAll('button, input:not([type=file]):not([type=checkbox]), select, h1, h2, p, b, small, time, .chip, .note')) { if (!seen(e) || e.closest('.off')) continue; const r = e.getBoundingClientRect(); if (r.left < -1 || r.right > W + 1) bad.push(`over the edge: ${says(e)}`);
   if (e.matches('button, select') && !e.closest('.quick') && (r.height < 24 || r.width < 24)) bad.push(`too small: ${says(e)} ${Math.round(r.width)}x${Math.round(r.height)}`);
@@ -37,7 +37,7 @@ with sync_playwright() as pw:
     b = pw.chromium.launch()
     for size, (w, h) in SIZES.items():
         for theme in ("light", "dark"):
-            c = b.new_context(viewport={"width": w, "height": h}, color_scheme=theme, reduced_motion="reduce", has_touch=w < 1024); p = c.new_page(); p.on("pageerror", lambda e: bad.append(f"{size} {theme}: {e}")); p.goto(PAGE); p.wait_for_selector(".row")
+            c = b.new_context(viewport={"width": w, "height": h}, color_scheme=theme, reduced_motion="reduce", has_touch=w < 1024); p = c.new_page(); p.set_default_timeout(4000); p.on("pageerror", lambda e: bad.append(f"{size} {theme}: {e}")); p.goto(PAGE); p.wait_for_selector(".row")
             for name, steps in STEPS:
                 try:
                     for s in steps: do(p, s, size)

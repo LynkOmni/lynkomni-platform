@@ -26,6 +26,8 @@ The owner's rule (27 December 2026): improvements the system needs are built in 
 | 27 Dec 2026 | A picture that is gone is left out of a signature | A missing logo must never stop an email |
 | 27 Dec 2026 | The code of a file link stands after the # of its address, and we keep only a digest of it | No server on the way ever writes it down, and nobody who reads our records can open a file |
 | 27 Dec 2026 | We keep when a file was downloaded, never by whom or from where | The plan says no secret tracking |
+| 27 Dec 2026 | A web name that moved opens every old link at the same place on the new one, and can never lead to a stranger or in a circle | One small program; both names are settings, and the old name's emails never pass through it |
+| 27 Dec 2026 | Closing an answer nobody wrote anything into leaves no draft | Drafts stay a list of things you really began |
 | 27 Dec 2026 | An email from a sender who gave up is cleaned away after a week | We keep nothing we never accepted |
 
 ## The 50 tests
