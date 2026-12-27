@@ -12,7 +12,7 @@ import { far, type House } from "../hosts/node/house.js";
 import { bytes, house, mail, PASS, pic, PNG, T0, text, who } from "./help.js";
 import { Phone } from "./phone.js";
 import { NotNow, webDns, type Dns } from "../src/dns.js";
-import { apart, cutLinks, NetDoor } from "../app/net.js";
+import { apart, cutLinks, NetDoor, plainOf } from "../app/net.js";
 import type { Answer, Msg, News } from "../app/door.js";
 
 const SITE = "https://mail.example.test", WORD = "four plain words here", phone: Where = { device: "Phone", known: "", net: "10.0.0.1" };
@@ -163,4 +163,7 @@ test("weak internet: an email opens with words alone, says how large its picture
   const d = await NetDoor.open(async (name, args = {}) => (await x.ask(name, a.token, args as Args)).body as Answer, { changed: () => undefined, wrong: (w) => assert.ok(false, w.error), every: 0 }) as NetDoor, wait = async (ok: () => unknown): Promise<void> => { for (let i = 0; i < 300 && !ok(); i++) await new Promise((r) => setTimeout(r, 10)); assert.ok(ok()); }; d.like({ pictures: true, light: true }); d.list("me", "inbox", ""); await wait(() => d.list("me", "inbox", "").length >= 2);
   const open = async (n: string): Promise<Msg> => { const id = d.list("me", "inbox", "").find((c) => c.subject === n)!.id; d.one(id); await wait(() => !d.opening(id)); return d.one(id)!.msgs[0]!; }, see = (n: string): Msg => d.one(d.list("me", "inbox", "").find((c) => c.subject === n)!.id)!.msgs[0]!; const l = await open("large"); assert.equal(l.pictures, 1); assert.doesNotMatch(l.html, / src=/); await d.weigh(l.id); assert.deepEqual(see("large").weight, { n: 1, bytes: big.length, more: false }); assert.doesNotMatch(see("large").html, / src=/);
   await d.pictures(l.id); assert.match(see("large").html, /api\/picture/); const s = await open("small"); await d.weigh(s.id); assert.match(see("small").html, /api\/picture/); d.like({ pictures: true, light: false }); assert.equal(d.slow(), false);
+});
+test("an email as plain words: lines stay, marks and hidden parts go, however they are written", () => {
+  assert.equal(plainOf("<style>p{}</style><p>One &amp; two</p><p><br></p><P>3 &lt; 4 &amp;lt;<BR>five</P ><!-- no --><script >x()</script\t\n foo>six"), "One & two\n\n3 < 4 &lt;\nfive\nsix"); assert.equal(plainOf("a<scr<script>x</script>ipt>b"), "axipt>b"); /* the browser reads the first mark the same way: one mark, then plain words */ assert.equal(plainOf("1 < 2"), "1 < 2"); assert.equal(plainOf("<a href='x'>link</a>&nbsp;<li>one</li><li>two</li>"), "link one\ntwo");
 });

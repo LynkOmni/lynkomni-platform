@@ -10,7 +10,7 @@ export class Front {
   private constructor(private api: Api, private site: string, private page: string, private rules: string, private tag: string) {}
   /** Only the page's own script may run: it is named by its fingerprint, so a script that got into an email could never start. */
   static async make(api: Api, o: { site: string; page: string }): Promise<Front> {
-    const hash = async (s: string): Promise<string> => b64(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s))), scripts = await Promise.all([...o.page.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g)].map(async (m) => `'sha256-${await hash(m[1]!)}'`)); if (!scripts.length) throw new Error("the page has no script");
+    const hash = async (s: string): Promise<string> => b64(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s))), scripts = await Promise.all([...o.page.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script[^>]*>/gi)].map(async (m) => `'sha256-${await hash(m[1]!)}'`)); if (!scripts.length) throw new Error("the page has no script");
     return new Front(api, new URL(o.site).origin, o.page, `default-src 'none'; script-src ${scripts.join(" ")}; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'; upgrade-insecure-requests`, `"${(await hash(o.page)).slice(0, 24)}"`);
   }
   async answer(r: Request, ip: string): Promise<Response> {

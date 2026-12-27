@@ -15,6 +15,7 @@ export interface Door {
   /** Only over a real connection: still on its way, how many lines are wanted, the pictures of one email, and a file for a draft (what comes back is its key). */
   loading?(box: string, place: string, query: string): boolean; want?(n: number): void; pictures?(msg: string): Promise<void>; attach?(d: Draft, b: File, step: (part: number) => void): Promise<string>; opening?(id: string): boolean; look?(): Promise<void>; /** The mailbox's name on the server, and fetching its labels again after they changed. */ real?(box: string): string; relabel?(): Promise<void>; /** Whether this person may run the company's mail. */ runs?(): boolean;
   /** How pictures are liked and whether the connection is weak; whether it proved slow by itself; and how large the pictures of one email are. */ like?(x: { pictures: boolean; light: boolean }): void; slow?(): boolean; weigh?(msg: string): Promise<void>;
+  /** What is in one file of an email: its words, lists and tables. */ peek?(f: FileChip): Promise<Answer>;
   /** Where one email can be fetched as a file. */ whole?(msg: string): string;
   me: Who; boxes(): Box[]; labels(): string[]; people(): Who[];
   list(box: string, place: string, query: string): Conv[]; one(id: string): Conv | null; unread(box: string, place: string): number; space(): { used: number; all: number };

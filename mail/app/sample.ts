@@ -1,7 +1,7 @@
 /** Made-up mail, kept in the page: every person, company and address is invented. It answers like the engine does, so the screens can be tried. */
 import { clean, EVERY, snippet } from "./door.js";
 export { snippet };
-import type { Act, Box, Conv, Door, Draft, FileChip, Msg, News, Who } from "./door.js";
+import type { Act, Answer, Box, Conv, Door, Draft, FileChip, Msg, News, Who } from "./door.js";
 const MIN = 60_000, HOUR = 60 * MIN, DAY = 24 * HOUR, KB = 1024, MB = 1024 * KB;
 const who = (name: string, email: string): Who => ({ name, email });
 const P = { ama: who("Ama Mensah", "ama@group.example"), kofi: who("Kofi Boateng", "kofi@group.example"), lena: who("Lena Hoffmann", "lena@group.example"), tunde: who("Tunde Adeyemi", "tunde@group.example"), team: who("Sales", "sales@group.example"), info: who("Info", "info@group.example"),
@@ -64,6 +64,10 @@ export class SampleDoor implements Door {
   renamed(old: string, now: string): void { const to = (l: string[]): string[] => [...new Set(l.map((x) => x === old ? now : x).filter(Boolean))]; this.names = old ? to(this.names) : [...this.names, now]; if (old) for (const c of this.all) c.labels = to(c.labels); }
   people(): Who[] { const m = new Map<string, Who>(); for (const c of this.all) if (c.place !== "spam" && c.msgs.every((x) => x.proven !== "no")) for (const x of c.msgs) for (const w of [x.from, ...x.to, ...x.cc]) m.set(w.email, w); m.delete(this.me.email); return [...m.values()].sort((a, b) => a.name.localeCompare(b.name)); }
   space(): { used: number; all: number } { return { used: 2.1 * 1024 * MB, all: 50 * 1024 * MB }; }
+  async peek(f: FileChip): Promise<Answer> {
+    const none = { cut: false, pages: 0 }; if (f.kind === "sheet") return { v: { ...none, kind: "table", blocks: [{ t: "table", name: "Labels", rows: [["Size", "Pieces", "Price each", "Total"], ["40 x 20 mm", "2,500", "$0.12", "$300.00"], ["80 x 40 mm", "1,500", "$0.21", "$315.00"], ["", "4,000", "", "$615.00"]] }, { t: "table", name: "Shops", rows: [["Shop", "Opens"], ["Riverside", "2 March"], ["Market Hall", "9 March"], ["Old Town", "16 March"]] }] } };
+    if (f.kind === "film" || f.kind === "picture") return { v: { ...none, kind: "none", blocks: [] } }; return { v: { ...none, kind: "pages", pages: 2, blocks: [{ t: "h", s: "1" }, { t: "p", s: f.name.replace(/\.\w+$/, "") }, { t: "p", s: "This is a made-up file, so you can see how a letter opens here." }, { t: "li", s: "The words come first" }, { t: "li", s: "Nothing in a file can run" }, { t: "h", s: "2" }, { t: "p", s: "Second page." }] } };
+  }
   async weigh(id: string): Promise<void> { for (const c of this.all) for (const m of c.msgs) if (m.id === id) m.weight = { n: Math.max(1, m.pictures), bytes: 1.4 * MB, more: false }; }
   one(id: string): Conv | null { return this.all.find((c) => c.id === id) ?? null; }
   unread(box: string, place: string): number { return place === "drafts" ? [...this.drafts.values()].filter((d) => d.box === box).length : this.list(box, place, "").filter((c) => c.unread).length; }

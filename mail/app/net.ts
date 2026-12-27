@@ -12,7 +12,11 @@ export interface Me { name: string; login: string; careful: boolean; runs: strin
 interface List { rows: Conv[]; next: string; end: boolean; going: boolean; at: number; failed: boolean }
 const who = (p: Person): Who => ({ name: p.name || p.address, email: p.address }), h = (s: string): string => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
 /** The words of an email as plain text, for people who read without styling. */
-export const plainOf = (html: string): string => html.replace(/<(style|script)[\s\S]*?<\/\1>/gi, "").replace(/<br[^>]*>|<\/(p|div|li|h\d|tr|blockquote)>/gi, "\n").replace(/<[^>]+>/g, "").replace(/&nbsp;|&#160;/g, " ").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, "&").replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
+export function plainOf(html: string): string {
+  const say: Record<string, string> = { "&nbsp;": " ", "&#160;": " ", "&lt;": "<", "&gt;": ">", "&quot;": '"', "&#39;": "'", "&amp;": "&" }; let out = "", hidden = "";
+  for (const m of html.matchAll(/<(\/?)([a-z][a-z0-9]*)\b[^>]*>|<![^>]*>|([^<]+)|</gi)) { const tag = (m[2] ?? "").toLowerCase(), shut = !!m[1]; if (hidden) { if (shut && tag === hidden) hidden = ""; } else if (m[3] !== undefined) out += m[3].replace(/&(nbsp|#160|lt|gt|quot|#39|amp);/g, (c) => say[c]!); else if (m[0] === "<") out += "<"; else if (!shut && (tag === "style" || tag === "script")) hidden = tag; else if (tag === "br" || (shut && /^(p|div|li|h\d|tr|blockquote)$/.test(tag))) out += "\n"; }
+  return out.replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
+}
 export const kindOf = (f: { name: string; type: string; risk: string }): FileChip["kind"] => f.risk === "program" || f.risk === "hidden_name" ? "program" : f.type.startsWith("image/") || /\.(png|jpe?g|gif|webp|heic|svg)$/i.test(f.name) ? "picture" : f.type.startsWith("video/") || /\.(mp4|mov|mkv|avi|webm)$/i.test(f.name) ? "film" : /sheet|excel|csv/.test(f.type) || /\.(xlsx?|csv|ods)$/i.test(f.name) ? "sheet" : "doc";
 const SHOWN: Record<string, Place> = { inbox: "inbox", archive: "archive", snoozed: "snoozed", sent: "sent", drafts: "drafts", scheduled: "scheduled", spam: "spam", trash: "trash", held: "spam", door: "door" };
 
@@ -77,6 +81,7 @@ export class NetDoor implements Door {
     const from = m.mine ? { name: this.box.get(b)?.name ?? this.me.name, email: m.from.address } : who(m.from), lie = m.false_links[0]; for (const w of [from, ...m.info.to.map(who), ...m.info.cc.map(who)]) if (w.email && w.email !== this.me.email && !m.info.machine && m.place !== "spam") this.folk.set(w.email, w);
     return { id: m.id, from, to: m.info.to.map(who), cc: m.info.cc.map(who), at: m.date || m.at, html: `${lie ? `<i hidden data-says="${h(lie.shown)}" data-goes="${h(lie.real)}"></i>` : ""}${m.html}`, designed: m.designed && !m.mine, pictures: this.likes.pictures && !this.likes.light ? 0 : m.pictures, ...(m.waits?.n ? { waits: m.waits } : {}), files: m.info.files.filter((f) => !f.inline).map((f) => ({ name: f.name, size: f.size, kind: kindOf(f), link: `/api/file?box=${encodeURIComponent(this.real(b))}&id=${encodeURIComponent(m.id)}&path=${encodeURIComponent(f.path)}` })), proven: m.mine ? "own" : m.info.proof.dmarc === "pass" || m.info.proof.spf === "pass" ? "yes" : "no", warn: lie ? "false_link" : m.info.why.startsWith("fake") ? "not_who" : "", auto: !!m.info.machine, ...(m.code ? { code: m.code } : {}) };
   }
+  peek(f: FileChip): Promise<Answer> { const u = new URLSearchParams((f.link ?? "").split("?")[1] ?? ""); return this.ask("mail.see", { box: u.get("box") ?? "", id: u.get("id") ?? "", path: u.get("path") ?? "" }); }
   /** A connection that keeps people waiting is weak, also in a browser that does not say so: the middle one of the last five answers took over a second and a half. */
   private likes = { pictures: false, light: false }; like(x: { pictures: boolean; light: boolean }): void { this.likes = x; }
   private took: number[] = []; slow(): boolean { return this.took.length > 4 && [...this.took].sort((a, b) => a - b)[2]! > 1500; }

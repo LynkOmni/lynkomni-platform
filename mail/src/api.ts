@@ -16,6 +16,7 @@ import { randomName, sha256Hex, utf8 } from "./bytes.js";
 import { plain, domainOf } from "./address.js";
 import { clean, escapeText } from "./clean.js";
 import { fileOf, readMail } from "./mime.js";
+import { seeInto } from "./see.js";
 import { readPicture, PHOTO_MOST } from "./picture.js";
 import type { Letter, SendLimits } from "./letter.js";
 import type { Condition, Doing } from "./rules.js";
@@ -101,6 +102,8 @@ export const CALLS: Record<string, Call> = {
   "mail.open": { fn: "conversations", may: "read", run: async (k, a) => { const m = await message(k, a.s("id")), mail = readMail(await rawOf(k, m)), show = a.has("pictures") && a.b("pictures"), light = !show && a.has("light") && a.b("light"), c = clean(mail.html || `<div>${escapeText(mail.text).replace(/\r?\n/g, "<br>")}</div>`, { pictures: show ? "show" : "ask", light, via: (u) => `/api/picture?box=${encodeURIComponent(k.info.id)}&id=${encodeURIComponent(m.id)}&url=${encodeURIComponent(u)}`, inside: (cid) => { const f = mail.files.find((x) => x.cid === cid); return f ? fileLink(k.info.id, m.id, f.path) : null; } }); if (!m.read) await k.box.act({ ids: [m.id] }, "read", { now: k.now, who: k.who.person }); return { ...seen(m), html: c.html, designed: !!mail.html, pictures: c.pictures.length, trackers: c.trackers, false_links: c.false_links, cut: c.cut, waits: { n: c.waits.length, bytes: c.waits.reduce((n, w) => n + (w.bytes || (mail.files.find((f) => f.cid === w.cid)?.bytes.length ?? 0)), 0) }, handled: await k.box.handled(m.id) }; } },
   /** How large the pictures from outside are, before a weak connection carries them. We fetch them ourselves, a few at a time, and stop counting at 30 MB. */
   "mail.weigh": { fn: "weak_internet_mode", may: "read", run: async (k, a) => { const m = await message(k, a.s("id")), all = clean(readMail(await rawOf(k, m)).html, { pictures: "ask" }).pictures.slice(0, 60); let bytes = 0, more = false; for (let i = 0; i < all.length; i += 4) { if (bytes > 30 * 1024 * 1024) { more = true; break; } for (const n of await Promise.all(all.slice(i, i + 4).map((u) => pictureFrom(u, k.w.fetcher).then((p) => p.bytes.length, () => 0)))) bytes += n; } return { n: all.length, bytes, more }; } },
+  /** What is in a file, for the eye: words, lists and tables, without downloading it and without a program that could be tricked by it. */
+  "mail.see": { fn: "preview", may: "read", run: async (k, a) => { const f = fileOf(await rawOf(k, await message(k, a.s("id"))), a.s("path", 100)); need(f, "file_unknown"); return { ...await seeInto(f!.bytes, f!.name, f!.type), size: f!.size }; } },
   "mail.act": { fn: "archive_trash_and_undo", may: "read", run: async (k, a) => { const what = a.one("action", ACTIONS), fn = FN_OF[what]; if (fn) allowed(fn, k.tier); if (what !== "read" && what !== "unread") need(await k.co.may(k.who.person, k.info.id, "answer"), "not_yours"); return k.box.act(pick(a), what, { now: k.now, who: k.who.person, ...(a.has("until") ? { until: a.n("until") } : {}), ...(a.has("label") ? { label: a.n("label") } : {}), mine: await mine(k) }); } },
   "mail.undo": { fn: "archive_trash_and_undo", may: "read", run: (k, a) => k.box.undo(a.s("undo"), k.now) },
   "mail.handle": { fn: "who_handled_it", may: "answer", run: (k, a) => k.box.handle(a.s("id"), a.one("what", ["closed", "reopened"]), k.who.person, k.now) },
