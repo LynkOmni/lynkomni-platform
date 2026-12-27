@@ -46,7 +46,7 @@ export function questions(l: Letter, x: { ours: string[]; people: { address: str
   const out: Question[] = [], who = addressesIn(l), known = new Map(x.people.map((p) => [p.address, p.went])), own = (l.text || htmlWords(l.html)).split("\n").filter((s) => !s.trimStart().startsWith(">")).join("\n").toLocaleLowerCase();
   if (x.answersFake) out.push({ ask: "fake_answer" });
   if (!l.subject.trim()) out.push({ ask: "subject_empty" }); if (!own.trim() && !l.files.length) out.push({ ask: "empty" });
-  if (!l.files.length && (x.fileWords ?? []).some((w) => w && (/^[\p{Script=Latin}\p{Script=Cyrillic}\p{Script=Greek}\s'-]+$/u.test(w) ? new RegExp(`(^|[^\\p{L}])${w.replace(/[-]/g, "\\-")}($|[^\\p{L}])`, "iu").test(own) : own.includes(w)))) out.push({ ask: "file_forgotten" });
+  if (!l.files.length && (x.fileWords ?? []).some((w) => w && (/^[\p{Script=Latin}\p{Script=Cyrillic}\p{Script=Greek}\s'-]+$/u.test(w) ? new RegExp(`(^|[^\\p{L}])${w}($|[^\\p{L}])`, "iu").test(own) : own.includes(w)))) out.push({ ask: "file_forgotten" });
   for (const a of who) {
     if (known.get(a) || x.ours.includes(domainOf(a))) { if (known.get(a) || !x.people.some((p) => p.went > 0 && apart(a, p.address) === 1)) continue; }
     const near = x.people.filter((p) => p.went > 0 && p.address !== a && apart(a, p.address) === 1).sort((p, q) => q.went - p.went)[0];

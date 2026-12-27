@@ -74,6 +74,8 @@ function world(env: Env, me?: { name: string; box: Mailbox }): World {
     alert: async () => undefined, wake: async (c, id) => { if (me?.name !== `${c}/${id}`) await (far<{ poke(): void }>(env.MAILBOX, `${c}/${id}`)).poke(); },
   };
 }
+/** A refusal goes back by its own short name. Anything else that broke stays in our own log and is only called broken. */
+export function codeOf(e: unknown): string { const m = e instanceof Error ? /^([a-z][a-z_]{1,40})(: [^\n]{0,500})?$/.exec(e.message) : null; if (!m) console.error("mail", e); return m ? m[0] : "broken"; }
 /** One machine that holds one thing and answers for it. Only the thing's own functions can be asked for. */
 abstract class Machine<T extends object> {
   protected thing: T | null = null;
@@ -86,7 +88,7 @@ abstract class Machine<T extends object> {
       const { do: what, a } = JSON.parse(await q.text()) as { do: string; a: unknown[] }; if (what === "poke") { await this.poke(); return new Response("{}"); }
       const t = this.open(name) as Record<string, unknown>, f = Object.prototype.hasOwnProperty.call(Object.getPrototypeOf(t), what) || Object.prototype.hasOwnProperty.call(t, what) ? t[what] : undefined; if (typeof f !== "function" || what === "constructor") throw new Error("not_there");
       const v: unknown = await (f as (...x: unknown[]) => unknown).apply(t, a); await this.after(); return new Response(JSON.stringify({ v }));
-    } catch (e) { return new Response(JSON.stringify({ e: e instanceof Error ? e.message : String(e) })); }
+    } catch (e) { return new Response(JSON.stringify({ e: codeOf(e) })); }
   }
   protected async poke(): Promise<void> { /* only a mailbox has an alarm */ }
   protected async after(): Promise<void> { /* only a mailbox has an alarm */ }

@@ -12,16 +12,17 @@ const MIN = 60_000, HOUR = 60 * MIN, DAY = 24 * HOUR;
 export const IDLE = 30 * DAY, LONGEST = 180 * DAY, TICKET = 10 * MIN, STEP_UP = 5 * MIN, RECOVERY_WAIT = 24 * HOUR, COMPANY_WAIT = 72 * HOUR, CAREFUL = 24 * HOUR;
 export type Second = { totp: string } | { backup: string } | { passkey: Proof };
 export type Notice = "new_device" | "password_changed" | "way_added" | "way_removed" | "recovery_asked" | "recovery_stopped" | "recovery_done" | "signed_out_everywhere" | "key_copied" | "backup_used" | "backup_low";
-export interface Told { login: string; what: Notice; device: string; at: number }
+/** Something a person must hear about. It waits here until every one of their mailboxes has it, so a fault never swallows a warning. */
+export interface Told { n: number; login: string; company: string; person: string; what: Notice; device: string; at: number }
 export interface Where { /** The name people see: "Chrome on Android". */ device: string; /** What this device was given at an earlier sign-in, or "". */ known: string; /** The network, only ever kept as a digest. */ net: string }
-export interface Open { token: string; device: string; login: string; fresh: boolean }
-export interface Session { id: string; login: string; device: string; made: number; seen: number; careful: boolean; setup: boolean }
+export interface Open { token: string; device: string; login: string; fresh: boolean; setup: boolean }
+export interface Session { id: string; login: string; company: string; person: string; device: string; made: number; seen: number; careful: boolean; setup: boolean }
 export type StepAction = "password_change" | "way_remove" | "way_add" | "backup_codes" | "export" | "recovery_address" | "sign_out_all";
 /** The password rule comes from LynkOmni's own shared part; what it says is wrong stops the password. */
 export type PasswordRule = (password: string, personal: string[], withSecond: boolean) => string[];
 const need = (ok: unknown, code: string, x = ""): void => { if (!ok) throw new MailError(code, x); };
 const SHAPE = [[
-  "CREATE TABLE logins (id TEXT PRIMARY KEY, name TEXT NOT NULL UNIQUE, person TEXT NOT NULL, pass TEXT NOT NULL DEFAULT '', totp TEXT NOT NULL DEFAULT '', totp_new TEXT NOT NULL DEFAULT '', totp_step INTEGER NOT NULL DEFAULT 0, back TEXT NOT NULL DEFAULT '', state TEXT NOT NULL DEFAULT 'on', careful INTEGER NOT NULL DEFAULT 0, made INTEGER NOT NULL)",
+  "CREATE TABLE logins (id TEXT PRIMARY KEY, name TEXT NOT NULL UNIQUE, company TEXT NOT NULL, person TEXT NOT NULL, pass TEXT NOT NULL DEFAULT '', totp TEXT NOT NULL DEFAULT '', totp_new TEXT NOT NULL DEFAULT '', totp_step INTEGER NOT NULL DEFAULT 0, back TEXT NOT NULL DEFAULT '', state TEXT NOT NULL DEFAULT 'on', careful INTEGER NOT NULL DEFAULT 0, made INTEGER NOT NULL)",
   "CREATE TABLE keys (id TEXT PRIMARY KEY, login TEXT NOT NULL, name TEXT NOT NULL, alg INTEGER NOT NULL, key TEXT NOT NULL, count INTEGER NOT NULL, made INTEGER NOT NULL, used INTEGER)", "CREATE INDEX keys_login ON keys (login)",
   "CREATE TABLE backups (login TEXT NOT NULL, code TEXT NOT NULL, PRIMARY KEY (login, code)) WITHOUT ROWID",
   "CREATE TABLE sessions (id TEXT PRIMARY KEY, token TEXT NOT NULL UNIQUE, login TEXT NOT NULL, device TEXT NOT NULL, made INTEGER NOT NULL, seen INTEGER NOT NULL, setup INTEGER NOT NULL DEFAULT 0, sure INTEGER NOT NULL DEFAULT 0, sure_for TEXT NOT NULL DEFAULT '')", "CREATE INDEX sessions_login ON sessions (login)",
@@ -29,7 +30,7 @@ const SHAPE = [[
   "CREATE TABLE tickets (id TEXT PRIMARY KEY, kind TEXT NOT NULL, login TEXT NOT NULL, data TEXT NOT NULL, ends INTEGER NOT NULL, wrong INTEGER NOT NULL DEFAULT 0)", "CREATE INDEX tickets_ends ON tickets (ends)",
   "CREATE TABLE tries (key TEXT PRIMARY KEY, n INTEGER NOT NULL, until INTEGER NOT NULL, at INTEGER NOT NULL) WITHOUT ROWID",
   "CREATE TABLE recoveries (id TEXT PRIMARY KEY, login TEXT NOT NULL, way TEXT NOT NULL, code TEXT NOT NULL, opens INTEGER NOT NULL, ends INTEGER NOT NULL, state TEXT NOT NULL)", "CREATE INDEX recoveries_login ON recoveries (login, state)",
-  "CREATE TABLE acts (n INTEGER PRIMARY KEY AUTOINCREMENT, login TEXT NOT NULL, what TEXT NOT NULL, device TEXT NOT NULL, at INTEGER NOT NULL)", "CREATE INDEX acts_login ON acts (login, n)",
+  "CREATE TABLE acts (n INTEGER PRIMARY KEY AUTOINCREMENT, login TEXT NOT NULL, what TEXT NOT NULL, device TEXT NOT NULL, at INTEGER NOT NULL, tell INTEGER NOT NULL)", "CREATE INDEX acts_login ON acts (login, n)", "CREATE INDEX acts_tell ON acts (n) WHERE tell = 1",
 ]];
 const B32 = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567", ABC = "23456789ABCDEFGHJKMNPQRSTVWXYZ";
 const base32 = (b: Uint8Array): string => { let bits = "", o = ""; for (const x of b) bits += x.toString(2).padStart(8, "0"); for (let i = 0; i + 5 <= bits.length; i += 5) o += B32[parseInt(bits.slice(i, i + 5), 2)]; return o; }, unbase32 = (s: string): Uint8Array => { let bits = ""; for (const c of s) bits += B32.indexOf(c).toString(2).padStart(5, "0"); return Uint8Array.from({ length: Math.floor(bits.length / 8) }, (_x, i) => parseInt(bits.slice(i * 8, i * 8 + 8), 2)); };
@@ -41,15 +42,17 @@ const digest = (s: string): Promise<string> => sha256Hex(utf8(s));
 let nobody = "";                                                     // a password nobody has, so an unknown name takes as long as a known one
 
 export class SignIn {
-  constructor(private s: Sql, private o: { site: string; app: string; rule: PasswordRule; tell?: (t: Told) => void }) { shape(s, "signin", SHAPE); }
+  constructor(private s: Sql, private o: { site: string; app: string; rule: PasswordRule }) { shape(s, "signin", SHAPE); }
   private row = (id: string): Row => { const r = one(this.s, "SELECT * FROM logins WHERE id = ?", id); need(r, "login_unknown", id); return r!; };
-  private did(login: string, what: Notice, device: string, at: number, tell = true): void { this.s.run("INSERT INTO acts (login, what, device, at) VALUES (?, ?, ?, ?)", login, what, device, at); if (tell) this.o.tell?.({ login, what, device, at }); }
+  private did(login: string, what: Notice, device: string, at: number, tell = true): void { this.s.run("INSERT INTO acts (login, what, device, at, tell) VALUES (?, ?, ?, ?, ?)", login, what, device, at, tell ? 1 : 0); }
+  toTell(most = 50): Told[] { return this.s.all("SELECT a.n, a.login, l.company, l.person, a.what, a.device, a.at FROM acts a JOIN logins l ON l.id = a.login WHERE a.tell = 1 ORDER BY a.n LIMIT ?", most); }
+  told(n: number): void { this.s.run("UPDATE acts SET tell = 0 WHERE n = ?", n); }
   history(login: string, limit = 100): { what: string; device: string; at: number }[] { return this.s.all("SELECT what, device, at FROM acts WHERE login = ? ORDER BY n DESC LIMIT ?", login, limit); }
 
   // ---- logins: one for a person, or one for a single mailbox
   /** Makes a login and gives back the code that opens it for the first time. The code works once, for seven days. */
-  async add(id: string, name: string, person: string, now: number): Promise<string> { const n = plain(name); need(n, "address_wrong", name); need(!one(this.s, "SELECT 1 FROM logins WHERE name = ? OR id = ?", n, id), "login_taken", n); this.s.run("INSERT INTO logins (id, name, person, made) VALUES (?, ?, ?, ?)", id, n, person, now); return this.ticket("invite", id, "", now, 7 * DAY); }
-  who(login: string): { name: string; person: string; state: string } { const r = this.row(login); return { name: r["name"] as string, person: r["person"] as string, state: r["state"] as string }; }
+  async add(id: string, name: string, of: { company: string; person: string }, now: number): Promise<string> { const n = plain(name); need(n, "address_wrong", name); need(!one(this.s, "SELECT 1 FROM logins WHERE name = ? OR id = ?", n, id), "login_taken", n); this.s.run("INSERT INTO logins (id, name, company, person, made) VALUES (?, ?, ?, ?, ?)", id, n, of.company, of.person, now); return this.ticket("invite", id, "", now, 7 * DAY); }
+  who(login: string): { name: string; company: string; person: string; state: string } { const r = this.row(login); return { name: r["name"] as string, company: r["company"] as string, person: r["person"] as string, state: r["state"] as string }; }
   setState(login: string, state: "on" | "off"): void { this.row(login); this.s.tx(() => { this.s.run("UPDATE logins SET state = ? WHERE id = ?", state, login); if (state === "off") for (const t of ["sessions", "devices", "tickets", "recoveries"]) this.s.run(`DELETE FROM ${t} WHERE login = ?`, login); }); }
   ways(login: string): { password: boolean; totp: boolean; backups: number; keys: { id: string; name: string; made: number; used: number | null }[]; back: string } { const r = this.row(login); return { password: r["pass"] !== "", totp: r["totp"] !== "", backups: one<{ n: number }>(this.s, "SELECT count(*) n FROM backups WHERE login = ?", login)!.n, keys: this.s.all("SELECT id, name, made, used FROM keys WHERE login = ? ORDER BY made", login), back: r["back"] as string }; }
   private hasSecond(login: string): boolean { const w = this.ways(login); return w.totp || w.keys.length > 0; }
@@ -94,11 +97,11 @@ export class SignIn {
 
   // ---- sessions
   private async start(login: string, w: Where, now: number, setup: boolean): Promise<Open> {
-    const token = randomName(32), known = await this.isKnown(login, w), first = !one(this.s, "SELECT 1 FROM devices WHERE login = ?", login), device = known ? w.known : randomName(24), name = w.device.slice(0, 80), d = await digest(device); this.s.tx(() => { this.s.run("INSERT INTO sessions (id, token, login, device, made, seen, setup) VALUES (?, ?, ?, ?, ?, ?, ?)", randomName(), "", login, name, now, now, setup ? 1 : 0); this.s.run("INSERT INTO devices (login, code, name, seen) VALUES (?, ?, ?, ?) ON CONFLICT (login, code) DO UPDATE SET seen = excluded.seen, name = excluded.name", login, d, name, now); });
-    this.s.run("UPDATE sessions SET token = ? WHERE token = ''", await digest(token)); if (!known) this.did(login, "new_device", name, now, !first); return { token, device, login, fresh: !known };
+    const token = randomName(32), known = await this.isKnown(login, w), first = !one(this.s, "SELECT 1 FROM devices WHERE login = ?", login), device = known ? w.known : randomName(24), name = w.device.slice(0, 80), d = await digest(device), kept = await digest(token); this.s.tx(() => { this.s.run("INSERT INTO sessions (id, token, login, device, made, seen, setup) VALUES (?, ?, ?, ?, ?, ?, ?)", randomName(), kept, login, name, now, now, setup ? 1 : 0); this.s.run("INSERT INTO devices (login, code, name, seen) VALUES (?, ?, ?, ?) ON CONFLICT (login, code) DO UPDATE SET seen = excluded.seen, name = excluded.name", login, d, name, now); });
+    if (!known) this.did(login, "new_device", name, now, !first); return { token, device, login, fresh: !known, setup };
   }
   /** Who this is, or nothing. A session that rests thirty days ends, and every session ends after half a year. */
-  async session(token: string, now: number): Promise<Session | null> { const r = one(this.s, "SELECT s.*, l.careful, l.state FROM sessions s JOIN logins l ON l.id = s.login WHERE s.token = ?", await digest(token)); if (!r || r["state"] !== "on" || (r["seen"] as number) < now - IDLE || (r["made"] as number) < now - LONGEST) return null; if ((r["seen"] as number) < now - 5 * MIN) this.s.run("UPDATE sessions SET seen = ? WHERE id = ?", now, r["id"]!); return { id: r["id"] as string, login: r["login"] as string, device: r["device"] as string, made: r["made"] as number, seen: r["seen"] as number, careful: (r["careful"] as number) > now, setup: r["setup"] === 1 }; }
+  async session(token: string, now: number): Promise<Session | null> { const r = one(this.s, "SELECT s.*, l.careful, l.state, l.company, l.person FROM sessions s JOIN logins l ON l.id = s.login WHERE s.token = ?", await digest(token)); if (!r || r["state"] !== "on" || (r["seen"] as number) < now - IDLE || (r["made"] as number) < now - LONGEST) return null; if ((r["seen"] as number) < now - 5 * MIN) this.s.run("UPDATE sessions SET seen = ? WHERE id = ?", now, r["id"]!); return { id: r["id"] as string, login: r["login"] as string, company: r["company"] as string, person: r["person"] as string, device: r["device"] as string, made: r["made"] as number, seen: r["seen"] as number, careful: (r["careful"] as number) > now, setup: r["setup"] === 1 }; }
   sessions(login: string): { id: string; device: string; made: number; seen: number }[] { return this.s.all("SELECT id, device, made, seen FROM sessions WHERE login = ? ORDER BY seen DESC, id", login); }
   end(login: string, id: string): void { this.s.run("DELETE FROM sessions WHERE login = ? AND id = ?", login, id); }
   /** Everywhere, at once. With `keep` this device stays in. The devices are forgotten too, so each must prove itself again. */
