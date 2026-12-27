@@ -35,6 +35,7 @@ export interface Door {
   act(ids: string[], a: Act): () => void;
   vip(email: string): boolean; setVip(email: string, on: boolean): void; block(box: string, email: string, on: boolean): void; news(tell: (n: News) => void): void;
   save(d: Draft): void; draft(id: string): Draft | null; drop(id: string): void;
+  /** Opens a draft by its name on the server. */ drafted?(box: string, id: string): Promise<Draft | null>;
   /** Puts one small picture under an email, or takes it away while it has not left. */ nod?(msg: string, emoji: string, on: boolean, say: string): Promise<Answer>; /** Tells the sender that it was read, or not. */ saw?(msg: string, yes: boolean): Promise<Answer>; /** Takes a sent email out of the mailboxes where nobody opened it yet. */ recall?(msg: string): Promise<Answer>;
   /** Stops an email that was to go out later, and gives it back as a draft. */ unplan?(id: string): Promise<Draft | null>;
   /** Sends now or later; what comes back takes the email back while it still waits. */

@@ -31,7 +31,7 @@ const SHAPE = [[
   "CREATE TABLE tries (key TEXT PRIMARY KEY, n INTEGER NOT NULL, until INTEGER NOT NULL, at INTEGER NOT NULL) WITHOUT ROWID",
   "CREATE TABLE recoveries (id TEXT PRIMARY KEY, login TEXT NOT NULL, way TEXT NOT NULL, code TEXT NOT NULL, opens INTEGER NOT NULL, ends INTEGER NOT NULL, state TEXT NOT NULL)", "CREATE INDEX recoveries_login ON recoveries (login, state)",
   "CREATE TABLE acts (n INTEGER PRIMARY KEY AUTOINCREMENT, login TEXT NOT NULL, what TEXT NOT NULL, device TEXT NOT NULL, at INTEGER NOT NULL, tell INTEGER NOT NULL)", "CREATE INDEX acts_login ON acts (login, n)", "CREATE INDEX acts_tell ON acts (n) WHERE tell = 1",
-]];
+], ["CREATE TABLE emptied (token TEXT PRIMARY KEY, at INTEGER NOT NULL) WITHOUT ROWID"]];
 const B32 = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567", ABC = "23456789ABCDEFGHJKMNPQRSTVWXYZ";
 const base32 = (b: Uint8Array): string => { let bits = "", o = ""; for (const x of b) bits += x.toString(2).padStart(8, "0"); for (let i = 0; i + 5 <= bits.length; i += 5) o += B32[parseInt(bits.slice(i, i + 5), 2)]; return o; }, unbase32 = (s: string): Uint8Array => { let bits = ""; for (const c of s) bits += B32.indexOf(c).toString(2).padStart(5, "0"); return Uint8Array.from({ length: Math.floor(bits.length / 8) }, (_x, i) => parseInt(bits.slice(i * 8, i * 8 + 8), 2)); };
 /** The six digits an authenticator app shows for a step of 30 seconds (RFC 6238). */
@@ -105,9 +105,13 @@ export class SignIn {
   /** Who this is, or nothing. A session that rests thirty days ends, and every session ends after half a year. */
   async session(token: string, now: number): Promise<Session | null> { const r = one(this.s, "SELECT s.*, l.careful, l.state, l.company, l.person FROM sessions s JOIN logins l ON l.id = s.login WHERE s.token = ?", await digest(token)); if (!r || r["state"] !== "on" || (r["seen"] as number) < now - IDLE || (r["made"] as number) < now - LONGEST) return null; if ((r["seen"] as number) < now - 5 * MIN) this.s.run("UPDATE sessions SET seen = ? WHERE id = ?", now, r["id"]!); return { id: r["id"] as string, login: r["login"] as string, company: r["company"] as string, person: r["person"] as string, device: r["device"] as string, made: r["made"] as number, seen: r["seen"] as number, careful: (r["careful"] as number) > now, setup: r["setup"] === 1 }; }
   sessions(login: string): { id: string; device: string; made: number; seen: number }[] { return this.s.all("SELECT id, device, made, seen FROM sessions WHERE login = ? ORDER BY seen DESC, id", login); }
-  end(login: string, id: string): void { this.s.run("DELETE FROM sessions WHERE login = ? AND id = ?", login, id); }
+  /** Signs one device out. With `empty` it also forgets the mail it kept for use without internet, the next time it reaches us. */
+  end(login: string, id: string, empty = 0): void { if (empty) this.empties("login = ? AND id = ?", [login, id], empty); this.s.run("DELETE FROM sessions WHERE login = ? AND id = ?", login, id); }
+  private empties(where: string, args: string[], now: number): void { this.s.run(`INSERT OR IGNORE INTO emptied (token, at) SELECT token, ? FROM sessions WHERE ${where}`, now, ...args); this.s.run("DELETE FROM emptied WHERE at < ?", now - LONGEST - 30 * 86_400_000); }
+  /** Whether a device that is signed out was signed out by somebody on purpose. Only then it empties what it kept; a session that ran out keeps it until the same person is back. */
+  async emptied(token: string): Promise<boolean> { return !!one(this.s, "SELECT 1 FROM emptied WHERE token = ?", await digest(token)); }
   /** Everywhere, at once. With `keep` this device stays in. The devices are forgotten too, so each must prove itself again. */
-  endAll(login: string, now: number, keep = "", device = ""): number { const n = this.s.run("DELETE FROM sessions WHERE login = ? AND id != ?", login, keep); this.s.run("DELETE FROM devices WHERE login = ?", login); this.did(login, "signed_out_everywhere", device, now); return n; }
+  endAll(login: string, now: number, keep = "", device = ""): number { this.empties("login = ? AND id != ?", [login, keep], now); const n = this.s.run("DELETE FROM sessions WHERE login = ? AND id != ?", login, keep); this.s.run("DELETE FROM devices WHERE login = ?", login); this.did(login, "signed_out_everywhere", device, now); return n; }
 
   // ---- once more, before something that matters
   async stepUp(s: Session, action: StepAction, how: Second | { password: string }, w: Where, now: number): Promise<void> { const l = this.row(s.login), keys = [`up:${s.id}`]; this.mayTry(keys, now); if (!("password" in how ? l["pass"] !== "" && passwordFits(how.password, l["pass"] as string) : await this.proves(s.login, how, w, now))) { this.wrong(keys, now); throw new MailError("code_wrong"); } this.right(keys); this.s.run("UPDATE sessions SET sure = ?, sure_for = ? WHERE id = ?", now + STEP_UP, action, s.id); }

@@ -1,4 +1,5 @@
 /** Made-up labels, rules, ready answers and signatures, kept only in the open page, so the tools can be tried without a server. */
+import type { Stay } from "./stay.js";
 import type { Answer } from "./door.js";
 import type { SampleDoor } from "./sample.js";
 import { checkDesign, makeSignature, type Design } from "../src/signature.js";
@@ -26,4 +27,9 @@ export function sampleTools(door?: SampleDoor): (name: string, a: Record<string,
       case "signatures.picture": { const k = `p${++n}`; pictures.set(k, `data:image/png;base64,${a["picture"]}`); return v(k); } default: return null;
     }
   };
+}
+/** Mail kept on the device, as the screens see it. Without internet one email waits, so its line and its list can be looked at. */
+export function sampleStay(redraw: () => void): Stay {
+  const s = { days: 0, files: false, emails: 0, bytes: 0, last: 0, busy: false }; let waits = true;
+  return { state: () => ({ ...s }), waiting: () => ({ letters: !navigator.onLine && waits ? [{ id: "kept1", box: "ama", subject: "Shelf labels for the new shops", to: ["nadia@harbourfoods.example"] }] : [], more: 0 }), flush: async () => undefined, choose: async (days, files = s.files) => { Object.assign(s, { days, files: !!days && files, last: 0, emails: 0, bytes: 0 }); if (days) setTimeout(() => { if (s.days) { Object.assign(s, { emails: 1_284, bytes: (files ? 212 : 46) * 1024 * 1024, last: Date.now() }); redraw(); } }, 300); waits = true; return true; } };
 }

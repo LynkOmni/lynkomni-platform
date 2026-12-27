@@ -1,25 +1,29 @@
 /** The real app: signs in, opens the connection and shows the mail. Nothing made up is in it. */
-import { MailApp, type Bag, type Look } from "./app.js";
-import type { Answer } from "./door.js";
+import { LOOK, MailApp, type Bag } from "./app.js";
+import type { Answer, Ask } from "./door.js";
 import { Firm } from "./firm.js";
-import { Gate } from "./gate.js";
+import { Gate } from "./gate.js"; import { browserDrawer, Kept, onlyKnown } from "./kept.js";
 import { NetDoor, webAsk, webPut } from "./net.js";
 import { Stop } from "./stop.js"; import { Visit } from "./visit.js";
 import { skeletonHtml } from "../../ts/src/placeholder.js";
 import { EN, type Word } from "./words.js";
 
-const KNOWN: Record<string, "string" | "number" | "boolean"> = { theme: "string", density: "string", pane: "string", undo: "number", pictures: "string", data: "string", text: "string", alerts: "string", quiet: "boolean", hold: "boolean", quiet_from: "number", quiet_to: "number" };
-/** Only what this version knows is taken over from what was kept. */
-export const lookOf = (kept: Record<string, unknown>): Partial<Look> => Object.fromEntries(Object.entries(kept).filter(([k, v]) => Object.prototype.hasOwnProperty.call(KNOWN, k) && typeof v === KNOWN[k])) as Partial<Look>;
 export function go(bag: Bag, id = "app"): void {
-  const ask = webAsk(), t = (w: Word): string => bag.words?.[w] ?? EN[w]; let door: NetDoor | null = null, app: MailApp | null = null;
+  const net = webAsk(), t = (w: Word): string => bag.words?.[w] ?? EN[w]; let door: NetDoor | null = null, app: MailApp | null = null, kept: Kept | null = null, clock: unknown = null; const off = (): boolean => !navigator.onLine;
+  /** Every question goes past what this device keeps. */
+  const ask: Ask = (n, a) => (kept ? kept.ask : net)(n, a);
+  /** Attachments come ahead only where they cost nothing: on WiFi or a cable, or on a computer that can't say. */
+  const wifi = (): boolean => { const c = (navigator as { connection?: { type?: string; saveData?: boolean } }).connection; return c?.saveData ? false : c?.type ? c.type === "wifi" || c.type === "ethernet" : matchMedia("(pointer: fine)").matches; };
+  const ahead = async (): Promise<void> => { const d = door; if (!kept || !d) return; await kept.flush(); if (!kept.state().days || document.visibilityState === "hidden") return; for (const b of d.boxes()) { const box = d.real(b.id); await Promise.all([ask("letters", { box, state: "draft" }), ask("letters", { box, state: "waiting" }), ask("labels", { box }), ask("mail.counts", { box }), ask("templates", { box }), ask("signatures.look", { box, address: b.email }), ask("sort", { box }), ask("searches", { box }), ask("steps", { box })]); } await kept.ahead(d.boxes().map((b) => d.real(b.id)), (box) => { const s = d.sorted(d.boxes().find((b) => d.real(b.id) === box)?.id ?? "")?.tabs ?? []; return ["inbox", ...s.map((x) => `t:${x}`), "first", "starred", "sent", "snoozed"]; }, wifi()); };
+  /** The app itself opens without internet only on a device that keeps mail. */
+  const shell = async (): Promise<void> => { try { if (kept?.state().days) await navigator.serviceWorker.register("/sw.js", { scope: "/" }); const w = (await navigator.serviceWorker.getRegistration("/"))?.active ?? (kept?.state().days ? (await navigator.serviceWorker.ready).active : null); w?.postMessage({ mail: kept?.state().days ? "keep" : "forget" }); } catch { /* a browser without it keeps the mail, not the page */ } };
   const fresh = (): HTMLElement => { const at = document.createElement("div"); at.id = id; document.getElementById(id)!.replaceWith(at); return at; };
-  const gate = (link = ""): void => { door?.stop(); door = null; app = null; new Gate(fresh(), { ...bag, ask }, ask, () => void inside(), undefined, typeof link === "string" ? link : ""); };
+  const gate = (link = ""): void => { clearInterval(clock as number); door?.stop(); door = null; app = null; new Gate(fresh(), { ...bag, ask }, ask, () => void inside(), undefined, typeof link === "string" ? link : ""); };
   const wrong = (a: Answer): void => { if (a.error === "signed_out" || a.error === "second_step_first") gate(); else app?.trouble(a); };
   const inside = async (): Promise<void> => {
-    const at = fresh(); at.innerHTML = `<div class="opening">${skeletonHtml("list", t("loading"), 6)}</div>`; const d = await NetDoor.open(ask, { changed: () => app?.refresh(), wrong, put: webPut() });
+    const at = fresh(); at.innerHTML = `<div class="opening">${skeletonHtml("list", t("loading"), 6)}</div>`; kept ??= await Kept.open(browserDrawer(), net, webPut(), { now: () => Date.now(), off, tell: wrong, changed: () => app?.refresh(), get: async (href) => { try { const r = await fetch(href, { credentials: "same-origin" }); return r.ok ? { bytes: new Uint8Array(await r.arrayBuffer()), type: r.headers.get("content-type") ?? "" } : null; } catch { return null; } } }); const d = await NetDoor.open(ask, { changed: () => app?.refresh(), wrong, put: (p, b) => kept!.put(p, b) });
     if (!(d instanceof NetDoor)) { if (d.error === "signed_out" || d.error === "second_step_first") { gate(); return; } const w = `x_${d.error}` as Word; at.innerHTML = `<div class="opening"><p role="alert">${w in EN ? t(w) : t("x_our_side")}</p><button class="btn main">${t("again")}</button>${d.error === "no_box" && d.detail ? `<button class="btn firm">${t("fm_title")}</button>` : ""}</div>`; at.querySelector("button")!.addEventListener("click", () => void inside(), { once: true }); at.querySelector(".firm")?.addEventListener("click", () => { const on = fresh(), see = matchMedia("(prefers-color-scheme: dark)"); on.classList.add("mail", see.matches ? "dark" : "light"); on.innerHTML = `<div class="holds alone"></div>`; new Firm(on.querySelector<HTMLElement>(".holds")!, bag, ask, () => void inside(), () => undefined); }); return; }
-    const at2 = fresh(); door = d; app = new MailApp(at2, d, { ...bag, ask, out: gate, live: true, keep: (look) => void ask("me.look", { look }).then((a) => { if (a.error) wrong(a); }) }, lookOf(d.look_)); addEventListener("online", () => void d.look()); const to = /^#mail=([a-z0-9-]{1,60}\/[0-9a-f]{32})$/.exec(location.hash); if (to) { history.replaceState(null, "", "/"); void app.goTo(to[1]!); }
+    const at2 = fresh(); door = d; app = new MailApp(at2, d, { ...bag, ask, out: gate, live: true, stay: { state: () => kept!.state(), waiting: () => kept!.waiting(), flush: () => kept!.flush(), choose: async (n, files) => { const ok = await kept!.choose(n, files); void shell(); if (ok && n) void ahead(); return ok; } }, keep: (look) => void ask("me.look", { look }).then((a) => { if (a.error) wrong(a); }) }, onlyKnown(d.look_, LOOK)); addEventListener("online", () => void ahead().then(() => { if (door === d) void d.look(); })); clearInterval(clock as number); clock = setInterval(() => void ahead(), 5 * 60_000); setTimeout(() => void ahead(), 3000); void shell(); const to = /^#mail=([a-z0-9-]{1,60}\/[0-9a-f]{32})$/.exec(location.hash); if (to) { history.replaceState(null, "", "/"); void app.goTo(to[1]!); }
   };
   const stop = /^#stop=([0-9a-f]{32})$/.exec(location.hash); if (stop) { new Stop(fresh(), { ...bag, live: true }, ask, stop[1]!); return; } const file = /^#file=([0-9a-f]{32}\.[0-9a-f]{48})$/.exec(location.hash); if (file) { new Visit(fresh(), { ...bag, live: true }, ask, webPut(), file[1]!); return; } if (/^#(first|back)=/.test(location.hash)) gate(location.hash.slice(1)); else void inside();
 }

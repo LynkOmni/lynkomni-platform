@@ -101,6 +101,9 @@ The owner's rule (27 December 2026): improvements the system needs are built in 
 | 27 Dec 2026 | A name typed behind @ also puts that person among the readers | Calling somebody in who never gets the email is a common mistake |
 | 27 Dec 2026 | Pages show the full logo; the emblem alone only where there is no room for the name | The owner's rule |
 | 27 Dec 2026 | Simple mode never hides mail: one plain list without tabs, new senders still show, and "Show everything" stands in the menu | Whoever finds a mode too simple, or got it from a helper, gets back in one tap |
+| 27 Dec 2026 | Mail without internet is off until a person switches it on for 7, 30 or 90 days; what somebody writes waits on the device always | Computers are shared, but nothing written may ever be lost |
+| 27 Dec 2026 | What lies on the device is locked with a key the browser never gives out; signing a device out empties it the next time it reaches us, and after 30 days without internet the mail on it goes by itself | A lost phone must not hold the company's mail |
+| 27 Dec 2026 | An email sent without internet leaves once, also when the connection breaks in the middle, and a list shows what still waits | Sent twice is as bad as never sent |
 
 - **Signing in (built in without being asked for each part).** By LynkOmni's own rules (catalog/ways-in.v1.json): passkeys and security keys, an authenticator app, ten backup codes, a password kept only as Argon2id and never enough by itself, waits after wrong tries that never shut the owner out, a warning for every new device that can't get lost, sign out everywhere, a session list, and one more check before a big change. Ways back in: a backup code at once; the outside address after a day and still with the second step; the company after a day (two administrators) or three (one), never for oneself. One button stops any of them. Tests: signin.test.ts with a pretend phone, argon2.test.ts against the published example and Node's own.
 - **Repaired after the code scan of pull request 518.** A word with a hyphen in the "you forgot the file" list stopped the question (now tested), and a machine on Cloudflare could hand the text of an inner fault to its caller (now only a short name; the rest stays in our log).
@@ -124,7 +127,7 @@ A test counts as passed only for both apps, on real screens where it has them, a
 - Passing an email on to an address outside the company from Cloudflare: its service sends only for our own domains, so this needs our own server.
 - What Cloudflare tells later about an email it took: the door for it is there, but it is not connected yet.
 - Keeping mail that a law says must stay, even against the person who runs it: this comes with the legal hold.
-- A lost phone is signed out at once; emptying the emails it kept for use without internet comes with that part.
 - Large files: sending, saving and sending in work, with a page for people outside; the screen where a person sees all their links and ends one comes next.
 - The real page was walked from the first sign-in to sending against the real engine in a stand-in for a browser. The three real browser engines check the same screens with made-up mail, on emulated phones, tablets and computers, never yet on real devices.
 - A line in the change log with its version: main's next numbers belong to merge trains 15 and 16, so it is added once they are in.
+- What the mail app keeps on a device joins the register of kept things (catalog/storage.v1.json) in the change that makes the app public, because that register is shown on a public page.
