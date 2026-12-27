@@ -10,10 +10,12 @@ import { comesFirst, tabOf, TABS, type Tab } from "./sort.js";
 import type { Card, Contact, Group, Loose } from "./book.js";
 import { like, marksOf, weigh, type Sign } from "./spam.js";
 import { twin } from "./twin.js";
+import { momentOf, wallOf } from "./when.js";
 import { marks, one, pieces, shape, type Row, type Sql, type Value } from "./store.js";
 import { oneEmoji, REACT_MOST, REACT_WAIT, whoGets, type Small } from "./small.js";
 import { compile, INSIDE_TABLE, spaced, WORDS_TABLE } from "./search.js";
 import { emptyFor, letterFor, Masses, PACE, AT_ONCE, type Going, type Limited, type Mass, type Reader } from "./merge.js";
+import { Vows, type Promised } from "./promise.js";
 import { Todo, type Jot, type List, type Task, type TaskIn } from "./todo.js"; import { Diary, type Cal, type Changed, type Invited, type Plan, type Scope, type Show, type Whole } from "./diary.js"; import { writeIcs, type Happening, type IcsFile, type Method } from "./ics.js";
 import { Pays, paysIn, type Money, type PayTo } from "./money.js";
 import { decide, type Condition, type Doing, type Rule } from "./rules.js";
@@ -32,7 +34,7 @@ export interface Mark { event: string; family: string; at: number; who: string; 
 export interface Arrival {
   place?: "inbox" | "spam" | "held"; why?: string;                 // what the guard says
   wroteTo: string; steps: Step[]; path: string[]; up: string;       // the address the sender used; who gets it next; the mailboxes it passed; the one it came from
-  /** Addresses of people here who have the name the sender uses. */ namesakes?: string[]; /** A help mailbox: its help desk gives each email from a person a ticket number. */ desk?: boolean; answered: boolean; bill: boolean; mine: string[]; now: number;    // an automatic answer was given already; it is a bill; the addresses of this mailbox
+  /** Addresses of people here who have the name the sender uses. */ namesakes?: string[]; /** A help mailbox: its help desk gives each email from a person a ticket number. */ desk?: boolean; /** The plan looks for promises in emails. */ vows?: boolean; answered: boolean; bill: boolean; mine: string[]; now: number;    // an automatic answer was given already; it is a bill; the addresses of this mailbox
 }
 export interface Delivered { fresh: boolean; place: Place; id: string; jobs: number }
 export type JobKind = "climb" | "answer" | "mark" | "alert" | "drop" | "post" | "files" | "ticket" | "learn" | "read" | "mass" | "invite" | "ring" | "day" | "small";
@@ -43,7 +45,9 @@ export interface Job { n: number; key: string; kind: JobKind; data: Record<strin
 export interface PullAsk { from: string; subject: string; since: number }
 interface OpenRow { id: string; thread: number; at: number; from: Person; subject: string }
 /** What is still open in a mailbox. */
-export interface Unfinished { waiting: { count: number; rows: OpenRow[] }; later: { id: string; due: number; subject: string; to: string[] }[]; reminders: OpenRow[]; tasks: { id: string; title: string; due: number | null }[]; events: { id: string; title: string; start: number; day: boolean }[] }
+export interface Unfinished { waiting: { count: number; rows: OpenRow[] }; later: { id: string; due: number; subject: string; to: string[] }[]; reminders: OpenRow[]; promises: { id: string; thread: number; mine: boolean; name: string; words: string; due: number | null }[]; tasks: { id: string; title: string; due: number | null }[]; events: { id: string; title: string; start: number; day: boolean }[] }
+/** One short page for one day: who needs an answer, what is due, and what can wait. */
+export interface Today { day: number; waiting: Unfinished["waiting"]; /** Nobody answered these in the time the person set. */ quiet: OpenRow[]; promises: (Promised & { subject: string })[]; tasks: { id: string; title: string; due: number; zone: string; late: boolean }[]; events: Show[]; later: { id: string; due: number; subject: string; to: string[] }[]; /** Unread emails that can wait: offers, news and the like. */ calm: number; /** The minute of the day the page is announced, or null. */ at: number | null }
 export interface NewRule { name: string; when: Condition[]; then: Doing[]; all?: boolean; stop?: boolean; on?: boolean }
 export interface AutoReply { on: boolean; from: number | null; until: number | null; subject: string; text: string; html: string; again_days: number; known_only: boolean; /** Other words for people of the same company. */ inside: string }
 export interface MessageRow { code: string; ticket: string; /** The file the words were found in. */ file?: string;
@@ -114,8 +118,8 @@ export const subjectKey = (s: string): string => { let t = s.trim(); for (let i 
 const RE = /^\s*(\[[^\]]{1,40}\]\s*)?(re|fwd?|aw|wg|sv|vs|tr|rv|antw|回复|答复|返信|رد|ответ)\s*(\[\d+\])?\s*[:：]/iu;
 
 export class Mailbox {
-  private folk: Contacts; private papers: Papers; private talk: Talk; private pays: Pays; private many: Masses; private dates: Diary; private todo: Todo;
-  constructor(private s: Sql, readonly id: string) { shape(s, "mailbox", SHAPE); this.folk = new Contacts(s); this.papers = new Papers(s); this.talk = new Talk(s); this.pays = new Pays(s); this.many = new Masses(s); this.dates = new Diary(s); this.todo = new Todo(s); }
+  private folk: Contacts; private papers: Papers; private talk: Talk; private pays: Pays; private many: Masses; private dates: Diary; private todo: Todo; private vow: Vows;
+  constructor(private s: Sql, readonly id: string) { shape(s, "mailbox", SHAPE); this.folk = new Contacts(s); this.papers = new Papers(s); this.talk = new Talk(s); this.pays = new Pays(s); this.many = new Masses(s); this.dates = new Diary(s); this.todo = new Todo(s); this.vow = new Vows(s); }
 
   // ---- the address book -------------------------------------------------------------------------------------------------------------
   contacts(o: { q?: string; group?: string; next?: string; limit?: number } = {}): { rows: Contact[]; next: string; count: number } { return this.folk.list(o); }
@@ -222,6 +226,7 @@ export class Mailbox {
       const info: MessageInfo = { mid: p.mid, refs: p.refs, to: p.to, cc: p.cc, replyTo: p.replyTo, people: p.people, files: p.files, machine: p.machine, list: p.list, unsubscribe: p.unsubscribe, quiet: p.quiet, proof: p.proof, problems: p.problems, path, up: how.up, why, bill: how.bill, rules: used, ...(signs.length ? { signs } : {}), ...(near ? { near } : {}), ...(money ? { money } : {}), ...(p.bounce.includes("@") ? { by: domainOf(p.bounce) } : {}), ...(p.buys ? { buys: true } : {}), ...(p.asks && p.proof.dmarc === "pass" && p.machine === "" ? { asks: p.asks } : {}), ...(called ? { called: true } : {}) };
       this.insert(n, p, info, { thread, place, mine: 0, read: ask("read") ? 1 : 0, star: ask("star") ? 1 : 0, pin: ask("pin") ? 1 : 0, gone: place === "trash" || place === "spam" ? how.now : null, wroteTo: how.wroteTo, at: how.now, tab: one<{ tab: string }>(this.s, "SELECT tab FROM known WHERE address = ? AND tab != ''", from)?.tab ?? (!p.refs.length && codeIn(p.subject, p.words) ? "main" : tabOf(p)) });
       if (place !== "spam" && place !== "held") this.papers.came(p, how.now); if (p.machine !== "auto" && p.machine !== "bounce") { this.talk.came(thread, how.now); if (place !== "spam" && place !== "held" && !how.mine.includes(from)) this.s.run("DELETE FROM waits WHERE thread = ?", thread); }
+      if (how.vows !== false && this.vowsOn() && (place === "inbox" || place === "archive") && p.machine === "" && !p.list && from && !how.mine.includes(from)) this.vow.met({ thread, family: p.family, mine: false, name: p.from.name || from, address: from, words: p.words, files: p.files.some((f) => !f.inline), now: how.now, zone: this.zone() });
       if (how.wroteTo && from && !how.up && place !== "held") this.s.run("INSERT INTO used (address, domain, came, last) VALUES (?, ?, 1, ?) ON CONFLICT (address, domain) DO UPDATE SET came = came + 1, last = excluded.last", plain(how.wroteTo), domainOf(from), how.now);
       for (const d of doings) if (d.do === "label" && one(this.s, "SELECT 1 FROM labels WHERE id = ?", d.label)) this.s.run("INSERT OR IGNORE INTO message_labels (label, message) VALUES (?, ?)", d.label, n);
       if (from) this.s.run("INSERT INTO known (address, name, came, last) VALUES (?, ?, 1, ?) ON CONFLICT (address) DO UPDATE SET came = came + 1, last = excluded.last, name = CASE WHEN excluded.name != '' THEN excluded.name ELSE name END", from, p.from.name, how.now);
@@ -257,12 +262,13 @@ export class Mailbox {
   sendUp(id: string, to: string, now: number): void { const m = this.message(id); need(m, "message_unknown", id); this.s.tx(() => this.climb(id, to, m!.info.path, m!.wrote_to[0] ?? "", true, now)); }
 
   /** An email a person of this mailbox wrote and sent: it is read, it is theirs, and the people in it are known from now on. */
-  keepOwn(p: Parcel, now: number, answers?: { id: string; who: string }): string {
+  keepOwn(p: Parcel, now: number, answers?: { id: string; who: string }, vows = true): string {
     return this.s.tx(() => {
       if (one(this.s, "SELECT 1 FROM messages WHERE id = ?", p.family)) return p.family;
       const thread = this.findThread(p), n = this.nextNumber(now);
       const info: MessageInfo = { mid: p.mid, refs: p.refs, to: p.to, cc: p.cc, replyTo: p.replyTo, people: p.people, files: p.files, machine: "", list: "", unsubscribe: "", quiet: false, proof: p.proof, problems: [], path: [this.id], up: "", why: "", bill: false, rules: [], ...(p.asks ? { asks: p.asks } : {}) };
       this.insert(n, p, info, { thread, place: "archive", mine: 1, read: 1, star: 0, pin: 0, gone: null, wroteTo: p.from.address, at: now }); this.pays.own(p.words, now); this.toRead(p.family, now);
+      if (vows && this.vowsOn() && p.to.length) this.vow.met({ thread, family: p.family, mine: true, name: p.to[0]!.name || p.to[0]!.address, address: plain(p.to[0]!.address), words: p.words, files: p.files.some((f) => !f.inline), now, zone: this.zone() });
       const met: string[] = []; for (const x of [...p.to, ...p.cc].slice(0, 200)) { const a = plain(x.address); if (a && !one(this.s, "SELECT 1 FROM known WHERE address = ? AND went > 0", a)) met.push(a); if (a) this.s.run("INSERT INTO known (address, name, went, last) VALUES (?, ?, 1, ?) ON CONFLICT (address) DO UPDATE SET went = went + 1, last = excluded.last, name = CASE WHEN name = '' THEN excluded.name ELSE name END", a, x.name, now); }
       if (answers) { this.did(answers.id, "answered", answers.who, now); this.job("learn", `learn:${answers.id}`, { family: answers.id, as: "good" }, now); if (this.get("desk", false)) this.job("ticket", `ticket:${p.family}`, { family: p.family, to: "", mine: answers.who || "?" }, now); }
       this.settle([thread, ...met.slice(0, 20).flatMap((a) => this.inboxOf(a))]); return p.family;
@@ -321,7 +327,7 @@ export class Mailbox {
       for (const t of all.slice(1)) {                                 // the email in the middle arrived last and joins the two halves
         this.s.run("UPDATE messages SET thread = ? WHERE thread = ?", keep, t); this.s.run("UPDATE OR IGNORE mids SET thread = ? WHERE thread = ?", keep, t); this.s.run("DELETE FROM mids WHERE thread = ?", t);
         if (one<{ muted: number }>(this.s, "SELECT muted FROM threads WHERE n = ?", t)?.muted) this.s.run("UPDATE threads SET muted = 1 WHERE n = ?", keep);
-        this.s.run("DELETE FROM lists WHERE thread = ?", t); this.s.run("DELETE FROM threads WHERE n = ?", t); this.talk.join(keep, t); this.todo.join(keep, t); this.s.run("UPDATE OR IGNORE waits SET thread = ? WHERE thread = ?", keep, t); this.s.run("DELETE FROM waits WHERE thread = ?", t);
+        this.s.run("DELETE FROM lists WHERE thread = ?", t); this.s.run("DELETE FROM threads WHERE n = ?", t); this.talk.join(keep, t); this.todo.join(keep, t); this.vow.join(keep, t); this.s.run("UPDATE OR IGNORE waits SET thread = ? WHERE thread = ?", keep, t); this.s.run("DELETE FROM waits WHERE thread = ?", t);
       }
       return keep;
     }
@@ -452,6 +458,12 @@ export class Mailbox {
   /** Someone takes care of these conversations from now on; an empty name gives them back to everybody. */
   give(threads: number[], person: string, by: string, now: number): void { this.s.tx(() => { for (const t of threads.slice(0, 5000)) { this.talk.give(t, person, by, now); if (person && person !== by) this.job("alert", `give:${t}:${person}:${now}`, { family: this.newest(t), people: [person] }, now); } }); }
   // ---- when nobody answers ------------------------------------------------------------------------------------------------------------
+  /** What was promised in emails and is still open: by this mailbox, and to it. A promise is only what the words say; a person says that it is kept, or that it was none. */
+  vowsOn(): boolean { return this.get("vows", true); }
+  setVows(on: boolean): void { this.set("vows", on); if (!on) this.vow.clear(); }
+  promises(now: number, thread?: number): (Promised & { subject: string })[] { return (thread === undefined ? this.vow.open(now) : this.vow.of(thread, now)).map((v) => ({ ...v, subject: one<{ subject: string }>(this.s, "SELECT subject FROM threads WHERE n = ?", v.thread)?.subject ?? "" })); }
+  promiseSay(id: string, state: Promised["state"], now: number): void { need(this.vow.set(id, state, now), "promise_unknown", id); }
+  promiseMove(id: string, day: number | null, now: number): void { need(day === null || day > now - 2 * DAY && day < now + 400 * DAY, "time_past"); need(this.vow.move(id, day, this.zone(), now), "promise_unknown", id); }
   private waits(thread: number): ThreadRow["waits"] { const r = one<{ since: number; due: number; late: number }>(this.s, "SELECT since, due, late FROM waits WHERE thread = ?", thread); return r ? { since: r.since, due: r.due, late: r.late === 1 } : null; }
   /** Comes back to the inbox at that time when nobody has answered by then; null forgets it. An answer from outside ends it by itself, an automatic one doesn't. */
   remind(thread: number, due: number | null, now: number): void {
@@ -563,7 +575,7 @@ export class Mailbox {
   private forget(n: number, now: number): void {
     const r = one<{ raw: string; id: string }>(this.s, "SELECT raw, id FROM messages WHERE n = ?", n); if (!r) return;
     for (const t of ["message_labels", "files"]) this.s.run(`DELETE FROM ${t} WHERE message = ?`, n);
-    this.s.run("DELETE FROM words WHERE rowid = ?", n); this.s.run("DELETE FROM inside WHERE rowid >= ? AND rowid < ?", n * 20, n * 20 + 20); this.pays.gone(r.id); this.s.run("DELETE FROM messages WHERE n = ?", n);
+    this.s.run("DELETE FROM words WHERE rowid = ?", n); this.s.run("DELETE FROM inside WHERE rowid >= ? AND rowid < ?", n * 20, n * 20 + 20); this.pays.gone(r.id); this.vow.gone(r.id); this.s.run("DELETE FROM messages WHERE n = ?", n);
     this.s.run("DELETE FROM kin WHERE family = ?", r.id); this.s.run("DELETE FROM nods WHERE family = ?", r.id); this.s.run("DELETE FROM marks WHERE family = ?", r.id);
     if (!one(this.s, "SELECT 1 FROM messages WHERE raw = ? LIMIT 1", r.raw)) this.job("drop", `drop:${r.raw}`, { raw: r.raw }, now);
   }
@@ -865,7 +877,21 @@ export class Mailbox {
     const OPEN = "FROM lists l JOIN messages m ON m.n = (SELECT max(x.n) FROM messages x WHERE x.thread = l.thread AND x.place NOT IN ('trash', 'spam')) WHERE l.place = 'inbox' AND m.mine = 0 AND m.answered = 0 AND m.closed = 0 AND coalesce(json_extract(m.info, '$.machine'), '') = ''";
     return { waiting: { count: one<{ c: number }>(this.s, `SELECT count(*) c ${OPEN}`)!.c, rows: this.s.all(`SELECT m.id, m.thread, m.at, m.from_name, m.from_address, m.subject ${OPEN} ORDER BY m.at LIMIT 20`).map(row) },
       later: this.letters("waiting", 20).map((l) => ({ id: l.id, due: l.due ?? now, subject: l.letter.subject, to: l.letter.to.map((p) => p.name || p.address).slice(0, 5) })), reminders: this.s.all("SELECT m.id, m.thread, w.due at, m.from_name, m.from_address, m.subject FROM waits w JOIN messages m ON m.id = w.family ORDER BY w.due LIMIT 20").map(row),
-      tasks: this.todo.tasks({ limit: 20 }).map((t) => ({ id: t.id, title: t.title, due: t.due })), events: this.dates.range(now, now + 30 * DAY, {}).filter((e) => !e.secret).slice(0, 20).map((e) => ({ id: e.id, title: e.title, start: e.start, day: e.day })) };
+      promises: this.vow.open(now, 200).map((v) => ({ id: v.id, thread: v.thread, mine: v.mine, name: v.name, words: v.words, due: v.due })), tasks: this.todo.tasks({ limit: 20 }).map((t) => ({ id: t.id, title: t.title, due: t.due })), events: this.dates.range(now, now + 30 * DAY, {}).filter((e) => !e.secret).slice(0, 20).map((e) => ({ id: e.id, title: e.title, start: e.start, day: e.day })) };
+  }
+
+  today(now: number): Today {
+    const zone = this.zone(), wall = Math.floor(wallOf(now, zone) / DAY) * DAY, from = momentOf(wall, zone), to = momentOf(wall + DAY, zone), all = this.unfinished(now);
+    return { day: wall, waiting: { count: all.waiting.count, rows: all.waiting.rows.slice(0, 8) }, quiet: all.reminders.filter((r) => r.at < to).slice(0, 8), promises: this.promises(now).filter((v) => v.due !== null && v.due < to).slice(0, 12),
+      tasks: this.todo.tasks({ from: 0, to: wall + DAY, limit: 40 }).map((t) => ({ id: t.id, title: t.title, due: t.due!, zone: t.zone, late: t.zone ? momentOf(t.due!, t.zone) < now : t.due! < wall })).sort((a, b) => a.due - b.due).slice(0, 12), events: this.dates.range(from, to).slice(0, 12), later: all.later.filter((l) => l.due < to).slice(0, 5),
+      calm: one<{ c: number }>(this.s, "SELECT count(*) c FROM lists WHERE place IN ('t:offers', 't:social', 't:forums') AND unread > 0")!.c, at: this.get("morning", null as number | null) };
+  }
+  /** Says the page every day at this minute, or never. A day with nothing on it is not said. */
+  setMorning(at: number | null, now: number): void { need(at === null || Number.isInteger(at) && at >= 0 && at < 1440, "time_wrong"); this.set("morning", at); this.set("morning_next", at === null ? null : this.nextMorning(at, now)); }
+  private nextMorning(at: number, now: number): number { const zone = this.zone(), wall = Math.floor(wallOf(now, zone) / DAY) * DAY + at * 60_000, t = momentOf(wall, zone); return t > now ? t : momentOf(wall + DAY, zone); }
+  private morning(now: number): void {
+    const next = this.get("morning_next", null as number | null), at = this.get("morning", null as number | null); if (next === null || at === null || next > now) return; this.set("morning_next", this.nextMorning(at, now)); if (now - next > 6 * 3_600_000) return;
+    const t = this.today(now); if (t.waiting.count + t.quiet.length + t.promises.length + t.tasks.length + t.events.length) this.job("ring", `today:${t.day}`, { today: true }, now);
   }
 
   /** What the clock does: snoozed emails come back, old trash and spam go, finished jobs are forgotten. */
@@ -878,6 +904,7 @@ export class Mailbox {
       const over = this.s.all<{ n: number }>("SELECT n FROM codes WHERE due <= ? LIMIT 5000", now), used: { n: number; thread: number }[] = [], clear = this.clearsCodes(); for (const { n } of over) { const m = clear ? one<{ thread: number }>(this.s, "SELECT thread FROM messages WHERE n = ? AND mine = 0 AND star = 0 AND pin = 0 AND place IN ('inbox', 'archive') AND NOT EXISTS (SELECT 1 FROM message_labels WHERE message = ?)", n, n) : undefined; if (m) { this.s.run("UPDATE messages SET place = 'trash', gone_at = ? WHERE n = ?", now, n); used.push({ n, thread: m.thread }); } this.s.run("DELETE FROM codes WHERE n = ?", n); }
       const quiet = this.s.all<{ thread: number; family: string }>("SELECT thread, family FROM waits WHERE late = 0 AND due <= ? LIMIT 5000", now); for (const q of quiet) { const m = one<{ n: number }>(this.s, "SELECT n FROM messages WHERE thread = ? AND place IN ('inbox', 'archive', 'snoozed') ORDER BY n DESC LIMIT 1", q.thread); if (!m) { this.s.run("DELETE FROM waits WHERE thread = ?", q.thread); continue; } this.s.run("UPDATE waits SET late = 1 WHERE thread = ?", q.thread); this.s.run("UPDATE messages SET place = 'inbox', wake = NULL, read = 0 WHERE n = ?", m.n); this.job("alert", `alert:quiet:${q.thread}:${now}`, { family: q.family, vip: false }, now); }
       for (const r of this.dates.rings(now)) this.job("ring", `ring:${r.id}:${r.start}:${r.minutes}`, { id: r.id, at: r.at, start: r.start }, now);
+      this.morning(now); for (const r of this.vow.rings(now)) this.job("ring", `vow:${r.id}:${now}`, { mail: r.family }, now); this.vow.tidy(now);
       for (const r of this.todo.rings(now)) this.job("ring", `task:${r.id}:${r.due}`, { task: r.id }, now);
       this.settle([...wake, ...old, ...used, ...quiet].map((x) => x.thread));
       this.s.run("DELETE FROM taken WHERE at < ?", now - 60 * DAY); this.s.run("DELETE FROM went WHERE day < ?", Math.floor(now / DAY) - 40); this.s.run("DELETE FROM undo WHERE at < ?", now - UNDO_MS); this.s.run("DELETE FROM jobs WHERE state = 'done' AND due < ?", now - 30 * DAY);
@@ -885,5 +912,5 @@ export class Mailbox {
     });
   }
   /** When this mailbox next has something to do, or null. */
-  nextWake(): number | null { const t = [one<{ t: number | null }>(this.s, "SELECT min(due) t FROM jobs WHERE state = 'open'")!.t, one<{ t: number | null }>(this.s, "SELECT min(wake) t FROM messages WHERE wake IS NOT NULL")!.t, one<{ t: number | null }>(this.s, "SELECT min(due) t FROM codes")!.t, one<{ t: number | null }>(this.s, "SELECT min(due) t FROM waits WHERE late = 0")!.t, this.dates.nextRing(), this.todo.nextRing(), (one<{ t: number | null }>(this.s, "SELECT min(gone_at) t FROM messages WHERE gone_at IS NOT NULL")!.t ?? Infinity) + TRASH_DAYS * DAY].filter((x): x is number => x !== null && Number.isFinite(x)); return t.length ? Math.min(...t) : null; }
+  nextWake(): number | null { const t = [one<{ t: number | null }>(this.s, "SELECT min(due) t FROM jobs WHERE state = 'open'")!.t, one<{ t: number | null }>(this.s, "SELECT min(wake) t FROM messages WHERE wake IS NOT NULL")!.t, one<{ t: number | null }>(this.s, "SELECT min(due) t FROM codes")!.t, one<{ t: number | null }>(this.s, "SELECT min(due) t FROM waits WHERE late = 0")!.t, this.dates.nextRing(), this.todo.nextRing(), this.vow.nextRing(), this.get("morning_next", null as number | null), (one<{ t: number | null }>(this.s, "SELECT min(gone_at) t FROM messages WHERE gone_at IS NOT NULL")!.t ?? Infinity) + TRASH_DAYS * DAY].filter((x): x is number => x !== null && Number.isFinite(x)); return t.length ? Math.min(...t) : null; }
 }

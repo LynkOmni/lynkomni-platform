@@ -26,9 +26,10 @@ export async function wayOut(co: Far<Company>, l: { from: string; name: string; 
 export interface Outgoing { key: string; mailbox: string; from: string; to: string[]; raw: Uint8Array }
 export interface World {
   registry(): Far<Registry>; company(id: string): Far<Company>; mailbox(company: string, id: string): Far<Mailbox>; keeper(company: string, branch: string): Keeper;
-  send(company: string, m: Outgoing): Promise<void>; alert(company: string, mailbox: string, family: string, vip: boolean, only?: { people?: string[]; key: string; /** An event of the calendar, not an email. */ event?: boolean; task?: boolean }): Promise<void>;
+  send(company: string, m: Outgoing): Promise<void>; alert(company: string, mailbox: string, family: string, vip: boolean, only?: { people?: string[]; key: string; /** An event of the calendar, not an email. */ event?: boolean; task?: boolean; /** An email the clock brings back to mind. */ mail?: boolean; /** The page for today. */ today?: boolean }): Promise<void>;
   /** The help desk of this mailbox's business. Null when it has none, or its plan has no tickets; an error when it can't be reached just now, and then it is asked again. */
   desk?(company: string, mailbox: string): Promise<HelpDesk | null>;
+  /** Has this company's plan this function? Left out: it has every one. */ has?(company: string, fn: string): Promise<boolean>;
   /** The web address of this app, for the links in emails. */ site?: string;
   /** How many days this company's plan keeps the record of actions; null: always. */ recordDays?(company: string): Promise<number | null>;
   /** Tells the host that this mailbox has work to do now. */
@@ -93,11 +94,12 @@ export class PostRoom {
       return { ok: true, family: parcel.family, copies };
     } catch (e) { return no(451, "busy", `Please try again in a few minutes.${e instanceof MailError ? ` (${e.code})` : ""}`); }
   }
+  private async vows(company: string): Promise<boolean> { return this.w.has ? this.w.has(company, "promises_kept") : true; }
   /** The marker first, then the email, then the mailbox: at every point in between, trying again puts it right. */
   private async keep(company: string, box: MailboxInfo, raw: Uint8Array, parcel: Parameters<Mailbox["deliver"]>[0], how: Arrival): Promise<boolean> {
     const k = this.w.keeper(company, box.branch), key = k.key(parcel.family);
     await k.hold(key, box.id, how.now); await k.save(key, raw);
-    return (await this.w.mailbox(company, box.id).deliver({ ...parcel, raw: key }, { ...how, desk: box.kind === "desk", namesakes: parcel.from.name ? await this.w.company(company).called(parcel.from.name, parcel.from.address) : [] })).jobs > 0;
+    return (await this.w.mailbox(company, box.id).deliver({ ...parcel, raw: key }, { ...how, desk: box.kind === "desk", vows: await this.vows(company), namesakes: parcel.from.name ? await this.w.company(company).called(parcel.from.name, parcel.from.address) : [] })).jobs > 0;
   }
 
   /** Does what a mailbox wrote down. Safe to stop at any moment and to run twice. Returns how many jobs were done. */
@@ -122,7 +124,7 @@ export class PostRoom {
       case "mark": await this.w.mailbox(c, String(d["to"])).takeMark(d["mark"] as Mark, me.id, now); await this.w.wake(c, String(d["to"])); return [];
       case "alert": await this.w.alert(c, me.id, family, d["vip"] === true, ...(Array.isArray(d["people"]) ? [{ people: d["people"] as string[], key: j.key }] as const : [])); return [];
       case "invite": { const m = await box.message(family), raw = m ? await k.read(m.raw) : null, f = raw ? inviteIn(raw, await box.calHome("", now)) : null; if (f) { await box.calTake(family, f, [me.address, ...await co.addressesOf(me.id)], now); await this.w.wake(c, me.id); } return []; }
-      case "ring": { if (d["task"]) { await this.w.alert(c, me.id, String(d["task"]), true, { key: j.key, event: true, task: true }); return []; } const id = String(d["id"]); let e; try { e = await box.calGet(id, d["at"] === null || d["at"] === undefined ? null : Number(d["at"])); } catch { return []; } for (const to of [me.id, ...(await co.calWith(me.id, e.cal)).filter((x) => x.may !== "busy").map((x) => x.mailbox)]) await this.w.alert(c, to, id, true, { key: j.key, event: true }); return []; }
+      case "ring": { if (d["today"]) { await this.w.alert(c, me.id, "today", true, { key: j.key, event: true, today: true }); return []; } if (d["mail"]) { await this.w.alert(c, me.id, String(d["mail"]), true, { key: j.key, event: true, mail: true }); return []; } if (d["task"]) { await this.w.alert(c, me.id, String(d["task"]), true, { key: j.key, event: true, task: true }); return []; } const id = String(d["id"]); let e; try { e = await box.calGet(id, d["at"] === null || d["at"] === undefined ? null : Number(d["at"])); } catch { return []; } for (const to of [me.id, ...(await co.calWith(me.id, e.cal)).filter((x) => x.may !== "busy").map((x) => x.mailbox)]) await this.w.alert(c, to, id, true, { key: j.key, event: true }); return []; }
       case "small": {
         const m = await box.message(family); if (!m) return []; const as = String(d["as"]), secret = await co.isHidden(as), who: Person = { name: secret ? "" : me.name, address: as }, seen = d["kind"] === "seen", emoji = String(d["emoji"] ?? ""), mine = [me.address, ...await co.addressesOf(me.id)], to = seen ? [{ name: m.from.name, address: String(d["to"]) }] : whoGets(m, mine), subject = `${seen ? "Read" : "Re"}: ${m.subject.replace(/^(re|aw|sv|read)\s*:\s*/i, "")}`;
         const text = seen ? `${subject}\n\n${as}\n${new Date(now).toUTCString()}` : String(d["say"] || `${who.name || as} ${emoji}`), mid = `${seen ? "seen" : "nod"}.${(await sha256Hex(utf8(j.key))).slice(0, 32)}@${domainOf(as)}`;
@@ -174,7 +176,7 @@ export class PostRoom {
         const page = (h: string): string => clean(h, { keepCid: true, pictures: "show", via: (u) => u }).html, foot = w.stop ? { text: `\n\n--\n${w.stop.why}\n${w.stop.stop}: ${w.stop.link}`, html: `<div style="margin-top:24px;font-size:12px;color:#5b6472">${escapeText(w.stop.why)} <a href="${escapeText(w.stop.link)}" style="color:#5b6472">${escapeText(w.stop.stop)}</a></div>` } : null, html = w.plain || !(w.html || sig?.html || w.quote?.html) ? "" : [w.html ? page(w.html) : `<div style="white-space:pre-wrap">${escapeText(own)}</div>`, sig?.html, under, w.quote?.html ? page(w.quote.html) : w.quote?.text ? `<div style="white-space:pre-wrap">${escapeText(w.quote.text)}</div>` : ""].filter(Boolean).join("<br>");
         const raw = buildMail({ from: { name: w.name || (secret ? "" : me.name), address: from }, to: w.to, cc: w.cc, replyTo: w.replyTo, subject: me.kind === "desk" && w.answers ? withTicket(w.subject, await box.ticketOf(w.answers)) : w.subject, text: text + (foot?.text ?? ""), ...(html ? { html: html + (foot?.html ?? "") } : {}), ...(w.receipt && !w.stop ? { more: [["Disposition-Notification-To", from]] as [string, string][] } : {}), ...(w.stop ? { more: [["List-Unsubscribe", `<${w.stop.link}>`], ["List-Unsubscribe-Post", "List-Unsubscribe=One-Click"], ["Precedence", "bulk"]] as [string, string][] } : {}), ...(w.calendar ? { calendar: w.calendar } : {}), date: l.due ?? now, mid: `${l.id}@${domainOf(from)}`, refs: w.refs, files });
         const proof: Proof = { ...NO_PROOF, spf: "pass", dkim: "pass", dmarc: "pass", seals: [domainOf(from)], locked: true }, { parcel } = await toParcel(raw, from, proof, now), key = k.key(parcel.family);
-        await k.hold(key, me.id, now); await k.save(key, raw); await box.keepOwn({ ...parcel, raw: key }, now, w.answers ? { id: w.answers, who: l.who } : undefined);
+        await k.hold(key, me.id, now); await k.save(key, raw); await box.keepOwn({ ...parcel, raw: key }, now, w.answers ? { id: w.answers, who: l.who } : undefined, await this.vows(c));
         const seen = new Set([...w.to, ...w.cc].map((p) => plain(p.address))), trips: Trip[] = [], here: string[] = [], far: string[] = [];
         for (const a of addressesIn(w)) {
           const hidden = !seen.has(a); if (stop) { trips.push({ address: a, hidden, state: "refused", code: 550, words: `company_rule ${stop.text}` }); continue; } const ours = (await this.w.registry().companyOf(a)) !== null;

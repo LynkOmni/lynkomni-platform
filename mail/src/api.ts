@@ -171,6 +171,13 @@ export const CALLS: Record<string, Call> = {
   "cal.leave": { fn: "shared_calendars", may: "answer", run: (k, a) => k.co.shareCal(a.s("home", 60), a.s("cal", 60), k.info.id, "") },
 
   // ---- tasks and notes
+  // ---- promises in emails: what this mailbox said it would do, and what others said to it
+  "promises": { fn: "promises_kept", may: "read", run: async (k, a) => ({ on: await k.box.vowsOn(), now: k.now, rows: await k.box.promises(k.now, a.has("thread") ? a.n("thread") : undefined) }) },
+  "promises.say": { fn: "promises_kept", may: "answer", run: (k, a) => k.box.promiseSay(a.s("id", 60), a.one("state", ["open", "kept", "dropped"]), k.now) },
+  "promises.move": { fn: "promises_kept", may: "answer", run: async (k, a) => { await k.box.promiseMove(a.s("id", 60), a.has("day") ? a.n("day") : null, k.now); await k.w.wake(k.who.company, k.info.id); } },
+  "promises.look": { fn: "promises_kept", may: "manage", run: (k, a) => k.box.setVows(a.b("on")) },
+  "today": { fn: "today_page", may: "read", run: (k) => k.box.today(k.now) },
+  "today.at": { fn: "today_page", may: "manage", run: async (k, a) => { await k.box.setMorning(a.has("at") ? a.n("at", 0, 1439) : null, k.now); await k.w.wake(k.who.company, k.info.id); } },
   "todo": { fn: "tasks_and_notes", may: "read", run: async (k, a) => { const o = { ...(a.has("list") ? { list: a.s("list", 60) } : {}), ...(a.has("from") ? { from: a.n("from", -4e12), to: a.n("to", -4e12) } : {}), ...(a.has("thread") ? { thread: a.n("thread") } : {}) }, [lists, open, done] = await Promise.all([k.box.todoLists(), k.box.todos(o), a.has("done") && a.b("done") ? k.box.todos({ ...o, done: true }) : []]); return { lists, open, done }; } },
   "todo.save": { fn: "tasks_and_notes", may: "answer", run: async (k, a) => { const r = await k.box.todoSave(a.o<TaskIn>("task", 200_000), k.now, a.so("id", 60)); await k.w.wake(k.who.company, k.info.id); return r; } },
   "todo.done": { fn: "tasks_and_notes", may: "answer", run: async (k, a) => { const r = await k.box.todoDone(a.s("id", 60), a.b("on"), k.now); await k.w.wake(k.who.company, k.info.id); return r; } },
