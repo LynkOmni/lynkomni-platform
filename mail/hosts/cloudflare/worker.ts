@@ -86,7 +86,7 @@ const cloudPush: PushAsk = async (url, headers, body) => { const r = await fetch
 function world(env: Env, me?: { name: string; box: Mailbox }): World {
   const blobs = new CloudBlobs(env.MAIL);
   return {
-    registry: () => far<Registry>(env.REGISTRY, "all"), company: (id) => far<Company>(env.COMPANY, id), keeper: (c, b) => new Keeper(blobs, c, b),
+    site: env.SITE ? new URL(env.SITE).origin : "", registry: () => far<Registry>(env.REGISTRY, "all"), company: (id) => far<Company>(env.COMPANY, id), keeper: (c, b) => new Keeper(blobs, c, b),
     mailbox: (c, id) => me?.name === `${c}/${id}` ? here(me.box) : far<Mailbox>(env.MAILBOX, `${c}/${id}`),
     send: async (c: string, m: Outgoing) => { const o = office(env); if (!o) throw new Error("sending_off"); await o.send(c, m, Date.now()); },              // while sending is not set up the job waits and nothing leaves
     desk: async (c) => { const d = env.DESKS ? (JSON.parse(env.DESKS) as Record<string, { url: string; key: string } | undefined>)[c] : undefined; return d ? new DeskLine({ ...d, now: Date.now, post: async (url, headers, body) => { const r = await fetch(url, { method: "POST", headers, body, redirect: "manual", signal: AbortSignal.timeout(10_000) }); return { status: r.status, text: new TextDecoder().decode(await readUpTo(r.body as ReadableStream<Uint8Array> | null, 10_000)) }; } }) : null; },

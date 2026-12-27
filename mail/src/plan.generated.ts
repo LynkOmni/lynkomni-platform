@@ -184,6 +184,7 @@ export const TIER_LIMITS = {
   templates: [3,50,null,null],
   saved_searches: [0,20,null,null],
   one_tap_steps: [0,10,null,null],
+  mail_merge_a_day: [0,0,500,2000],
   send_as_addresses: [1,10,30,null],
   shared_mailboxes: [0,2,null,null],
   group_addresses: [0,5,null,null],

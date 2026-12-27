@@ -33,7 +33,16 @@ const SHAPE = [[
   "CREATE TABLE photos (owner TEXT PRIMARY KEY, picture TEXT NOT NULL)",
   "CREATE TABLE masters (id TEXT PRIMARY KEY, name TEXT NOT NULL, data TEXT NOT NULL)",
   "CREATE TABLE master_of (address TEXT PRIMARY KEY, master TEXT NOT NULL, person TEXT)",
-], ["CREATE TABLE admins (person TEXT PRIMARY KEY, kind TEXT NOT NULL)"], ["CREATE TABLE looks (person TEXT PRIMARY KEY, data TEXT NOT NULL)"], ["CREATE TABLE owners (mailbox TEXT PRIMARY KEY, person TEXT NOT NULL)"], ["ALTER TABLE people ADD COLUMN login TEXT NOT NULL DEFAULT ''", "ALTER TABLE domains ADD COLUMN proof TEXT NOT NULL DEFAULT ''"], ["CREATE TABLE pushes (endpoint TEXT PRIMARY KEY, person TEXT NOT NULL, session TEXT NOT NULL, data TEXT NOT NULL, at INTEGER NOT NULL)", "CREATE INDEX pushes_person ON pushes (person, at)"], ["CREATE TABLE ready (id TEXT PRIMARY KEY, name TEXT NOT NULL, data TEXT NOT NULL)"]];
+], ["CREATE TABLE admins (person TEXT PRIMARY KEY, kind TEXT NOT NULL)"], ["CREATE TABLE looks (person TEXT PRIMARY KEY, data TEXT NOT NULL)"], ["CREATE TABLE owners (mailbox TEXT PRIMARY KEY, person TEXT NOT NULL)"], ["ALTER TABLE people ADD COLUMN login TEXT NOT NULL DEFAULT ''", "ALTER TABLE domains ADD COLUMN proof TEXT NOT NULL DEFAULT ''"], ["CREATE TABLE pushes (endpoint TEXT PRIMARY KEY, person TEXT NOT NULL, session TEXT NOT NULL, data TEXT NOT NULL, at INTEGER NOT NULL)", "CREATE INDEX pushes_person ON pushes (person, at)"], ["CREATE TABLE ready (id TEXT PRIMARY KEY, name TEXT NOT NULL, data TEXT NOT NULL)"], [
+  "CREATE TABLE hidden (address TEXT PRIMARY KEY, mailbox TEXT NOT NULL, label TEXT NOT NULL, state TEXT NOT NULL DEFAULT 'on', made INTEGER NOT NULL)", "CREATE INDEX hidden_mailbox ON hidden (mailbox)",
+  "CREATE TABLE stops (address TEXT PRIMARY KEY, at INTEGER NOT NULL, mailbox TEXT NOT NULL)",
+]];
+/** A whole number below n, each as likely as the others. */
+const below = (n: number): number => { const top = 2 ** 32 - 2 ** 32 % n; for (;;) { const x = crypto.getRandomValues(new Uint32Array(1))[0]!; if (x < top) return x % n; } };
+/** Words for addresses that say nothing about anybody. */
+const QUIET = "amber brave calm clear cool dawn early easy fair fresh gentle golden green happy jolly kind light lucky mellow merry misty noble open plain proud quick quiet rapid royal silver simple smooth soft steady still sunny swift tidy warm wise".split(" "), THINGS = "apple arrow bay bell bird boat book breeze bridge brook canyon cedar cloud coral creek delta drum field forest garden harbor hill island lake lantern leaf maple meadow moon ocean palm pebble pine reef river sail shore stone tree wave".split(" ");
+/** An address that belongs to one mailbox but not to a name: given to one shop or one page, and stopped at any time. */
+export interface Hidden { address: string; label: string; on: boolean; made: number }
 const FILLED = /^work:([^@\n]{0,200})$/i;
 export interface Limits { mailboxes: number | null; domains: number | null; levels: number | null; teams: number | null; catch_all: boolean; masters: number | null }
 export const NO_LIMITS: Limits = { mailboxes: null, domains: null, levels: null, teams: null, catch_all: true, masters: null };
@@ -70,7 +79,7 @@ export class Company {
   }
   addMailbox(id: string, address: string, name: string, opt: { kind?: MailboxKind; secret?: boolean } = {}): MailboxInfo {
     const o = this.ours(address);
-    need(/^[a-z0-9][a-z0-9_-]{2,63}$/.test(id), "id_wrong", id); need(!one(this.s, "SELECT 1 FROM addresses WHERE address = ?", o.address), "address_taken", o.address);
+    need(/^[a-z0-9][a-z0-9_-]{2,63}$/.test(id), "id_wrong", id); need(!this.isTaken(o.address), "address_taken", o.address);
     need(this.limits.mailboxes === null || this.count("SELECT count(*) n FROM mailboxes WHERE state != 'closed'") < this.limits.mailboxes, "mailboxes_full", String(this.limits.mailboxes));
     this.s.tx(() => {
       this.s.run("INSERT INTO mailboxes (id, address, name, kind, secret, branch) VALUES (?, ?, ?, ?, ?, ?)", id, o.address, name, opt.kind ?? "person", opt.secret ? 1 : 0, o.branch);
@@ -85,7 +94,7 @@ export class Company {
   mailboxes(): MailboxInfo[] { return this.s.all("SELECT * FROM mailboxes ORDER BY address").map(this.info); }
   setState(id: string, state: MailboxInfo["state"]): void { this.mailbox(id); this.s.run("UPDATE mailboxes SET state = ? WHERE id = ?", state, id); }
   addAlias(mailbox: string, address: string): string {
-    const o = this.ours(address); this.mailbox(mailbox); need(!one(this.s, "SELECT 1 FROM addresses WHERE address = ?", o.address), "address_taken", o.address);
+    const o = this.ours(address); this.mailbox(mailbox); need(!this.isTaken(o.address), "address_taken", o.address);
     this.s.run("INSERT INTO addresses (address, mailbox) VALUES (?, ?)", o.address, mailbox); return o.address;
   }
   dropAlias(address: string): void {
@@ -96,7 +105,7 @@ export class Company {
 
   /** One address that reaches a team. A member is a mailbox of ours, another team, or an outside address. */
   addTeam(id: string, address: string, name: string, members: string[]): void {
-    const o = this.ours(address); need(!one(this.s, "SELECT 1 FROM addresses WHERE address = ?", o.address), "address_taken", o.address);
+    const o = this.ours(address); need(!this.isTaken(o.address), "address_taken", o.address);
     need(this.limits.teams === null || this.count("SELECT count(*) n FROM teams") < this.limits.teams, "teams_full", String(this.limits.teams));
     this.s.tx(() => { this.s.run("INSERT INTO teams (id, address, name) VALUES (?, ?, ?)", id, o.address, name); this.s.run("INSERT INTO addresses (address, team) VALUES (?, ?)", o.address, id); this.setMembers(id, members); });
   }
@@ -107,12 +116,33 @@ export class Company {
     this.s.tx(() => { this.s.run("DELETE FROM team_members WHERE team = ?", team); for (const m of list) this.s.run("INSERT INTO team_members (team, member) VALUES (?, ?)", team, m); });
   }
 
+  /** A new address for one use. It never belonged to anybody else, and never will: a stopped one is kept, so nobody can take it over and get the mail of the person before. */
+  hide(mailbox: string, domain: string, label: string, now: number, max: number | null = null): Hidden {
+    this.mailbox(mailbox); need(max === null || this.count("SELECT count(*) n FROM hidden WHERE mailbox = ?", mailbox) < max, "hidden_full", String(max)); const pick = (l: string[]): string => l[below(l.length)]!;
+    for (let i = 0; i < 50; i++) { const { address } = this.ours(`${pick(QUIET)}-${pick(THINGS)}-${100 + below(900)}@${domain}`); if (this.isTaken(address)) continue; this.s.tx(() => { this.s.run("INSERT INTO hidden (address, mailbox, label, made) VALUES (?, ?, ?, ?)", address, mailbox, label.trim().slice(0, 100), now); this.s.run("INSERT INTO addresses (address, mailbox) VALUES (?, ?)", address, mailbox); }); return { address, label: label.trim().slice(0, 100), on: true, made: now }; }
+    throw new MailError("address_taken", domain);
+  }
+  hiddenOf(mailbox: string): Hidden[] { return this.s.all("SELECT address, label, state, made FROM hidden WHERE mailbox = ? ORDER BY made DESC, address", mailbox).map((r) => ({ address: r["address"] as string, label: r["label"] as string, on: r["state"] === "on", made: r["made"] as number })); }
+  /** Stopped, its mail is refused like that of an address nobody has. */
+  setHidden(mailbox: string, address: string, to: { on?: boolean; label?: string }): void {
+    const a = plain(address); need(one(this.s, "SELECT 1 FROM hidden WHERE address = ? AND mailbox = ?", a, mailbox), "address_unknown", a);
+    this.s.tx(() => { if (to.label !== undefined) this.s.run("UPDATE hidden SET label = ? WHERE address = ?", to.label.trim().slice(0, 100), a); if (to.on !== undefined) { this.s.run("UPDATE hidden SET state = ? WHERE address = ?", to.on ? "on" : "off", a); if (to.on) this.s.run("INSERT OR IGNORE INTO addresses (address, mailbox) VALUES (?, ?)", a, mailbox); else this.s.run("DELETE FROM addresses WHERE address = ?", a); } });
+  }
+  isHidden(address: string): boolean { return one(this.s, "SELECT 1 FROM hidden WHERE address = ?", plain(address)) !== undefined; }
+  private isTaken(a: string): boolean { return one(this.s, "SELECT 1 FROM addresses WHERE address = ? UNION SELECT 1 FROM hidden WHERE address = ?", a, a) !== undefined; }
+  /** People who asked not to get offers any more, from any mailbox of this company. Bills, answers and everything they asked for still reach them. */
+  stop(address: string, mailbox: string, now: number): void { const a = plain(address); if (a) this.s.run("INSERT OR IGNORE INTO stops (address, at, mailbox) VALUES (?, ?, ?)", a, now, mailbox); }
+  unstop(address: string): void { this.s.run("DELETE FROM stops WHERE address = ?", plain(address)); }
+  stopped(addresses: string[]): string[] { return [...pieces(addresses.map(plain))].flatMap((g) => this.s.all<{ address: string }>(`SELECT address FROM stops WHERE address IN (${marks(g.length)})`, ...g).map((r) => r.address)); }
+  stops(): { address: string; at: number }[] { return this.s.all<{ address: string; at: number }>("SELECT address, at FROM stops ORDER BY at DESC LIMIT 5000").map((r) => ({ ...r })); }
+
   /** Where an email to this address goes: the mailboxes of ours, and outside addresses a team holds. `found` false means nobody has it. */
   route(address: string): { found: boolean; boxes: MailboxInfo[]; outside: string[]; via: "address" | "plus" | "team" | "catch_all" | "" } {
     const boxes = new Map<string, MailboxInfo>(), outside = new Set<string>(), seen = new Set<string>();
     let via: "address" | "plus" | "team" | "catch_all" | "" = "";
     const visit = (addr: string, top: boolean): void => {
       if (seen.has(addr) || seen.size > 20_000) return; seen.add(addr);                 // a team inside itself ends here
+      if (one(this.s, "SELECT 1 FROM hidden WHERE address IN (?, ?) AND state = 'off'", addr, withoutPlus(addr).address)) return;
       let r = one<{ mailbox: string | null; team: string | null }>(this.s, "SELECT mailbox, team FROM addresses WHERE address = ?", addr);
       if (r && top) via = r.team ? "team" : "address";
       if (!r) { const p = withoutPlus(addr); if (p.tag) { r = one(this.s, "SELECT mailbox, team FROM addresses WHERE address = ?", p.address); if (r && top) via = "plus"; } }
@@ -160,7 +190,7 @@ export class Company {
   teams(): { id: string; address: string; name: string; members: string[] }[] { return this.s.all<{ id: string; address: string; name: string }>("SELECT id, address, name FROM teams ORDER BY address").map((t) => ({ ...t, members: this.s.all<{ member: string }>("SELECT member FROM team_members WHERE team = ? ORDER BY member", t.id).map((m) => m.member) })); }
   dropTeam(id: string): void { this.s.tx(() => { this.s.run("DELETE FROM team_members WHERE team = ?", id); this.s.run("DELETE FROM addresses WHERE team = ?", id); this.s.run("DELETE FROM teams WHERE id = ?", id); }); }
   /** Whether an address may still be given to someone; says why not. */
-  freeAddress(address: string): string { const o = this.ours(address); need(!one(this.s, "SELECT 1 FROM addresses WHERE address = ?", o.address), "address_taken", o.address); return o.address; }
+  freeAddress(address: string): string { const o = this.ours(address); need(!this.isTaken(o.address), "address_taken", o.address); return o.address; }
   person(id: string): { id: string; name: string; role: string; phone: string; state: string } | undefined { return one(this.s, "SELECT * FROM people WHERE id = ?", id); }
   setPersonState(id: string, state: "on" | "left"): void { if (state === "left" && this.admin(id)) this.setAdmin(id, ""); this.s.tx(() => { this.s.run("UPDATE people SET state = ? WHERE id = ?", state, id); if (state === "left") this.s.run("DELETE FROM access WHERE person = ?", id); }); }
   /** Who may run the company's mail. Running it never opens a mailbox: that is a right of its own. There is always one owner. */
@@ -196,7 +226,7 @@ export class Company {
   saveReady(id: string, name: string, t: { subject: string; text: string; html: string }): void { need(name.trim(), "name_missing"); need(JSON.stringify(t).length < 1_000_000, "letter_too_long"); this.s.run("INSERT INTO ready (id, name, data) VALUES (?, ?, ?) ON CONFLICT (id) DO UPDATE SET name = excluded.name, data = excluded.data", id, name.trim(), JSON.stringify(t)); }
   ready(): { id: string; name: string; subject: string; text: string; html: string }[] { return this.s.all<{ id: string; name: string; data: string }>("SELECT id, name, data FROM ready ORDER BY name, id").map((r) => ({ id: r.id, name: r.name, ...(JSON.parse(r.data) as { subject: string; text: string; html: string }) })); }
   dropReady(id: string): void { this.s.run("DELETE FROM ready WHERE id = ?", id); }
-  taken(addresses: string[]): string[] { return addresses.slice(0, 1000).map(plain).filter((a) => one(this.s, "SELECT 1 FROM addresses WHERE address = ?", a)); }
+  taken(addresses: string[]): string[] { return addresses.slice(0, 1000).map(plain).filter((a) => this.isTaken(a)); }
 
   // ---- the company's own signature ----------------------------------------------------------------------------------------------
   /** One design for the company. Changing it changes every signature made from it, from the next email on. */

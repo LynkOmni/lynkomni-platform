@@ -3,6 +3,7 @@
  * and whatever isn't listed doesn't exist for it. Nothing here reaches from one app into the other. */
 import { askToStop, pictureFrom, type Fetcher, type Poster } from "./outside.js";
 import { hidePays } from "./money.js";
+import { emptyFor, fill, holesIn, MASS_MOST, readersIn, sift, stoppedIn, type Reader } from "./merge.js";
 import { MailError, type Company, type Limits, type Registry, type MailboxInfo, type MailboxKind, type Right, type When } from "./company.js";
 import { UNDO_MS, type Action, type Mailbox, type MessageRow, type NewRule, type Pick, type QuickDo, type Sorted } from "./mailbox.js";
 import { flat, type Loose } from "./book.js";
@@ -71,10 +72,11 @@ const seen = ({ raw: _raw, ...m }: MessageRow): Omit<MessageRow, "raw"> => m;
 const message = async (k: Kit, id: string): Promise<MessageRow> => { const m = await k.box.message(id); need(m, "message_unknown", id); return m!; }, rawOf = async (k: Kit, m: MessageRow): Promise<Uint8Array> => { const r = await k.keep.read(m.raw); need(r, "message_unknown", m.id); return r!; };
 const mine = async (k: Kit): Promise<string[]> => [k.info.address, ...await k.co.addressesOf(k.info.id)], ours = async (k: Kit): Promise<string[]> => (await k.co.domains()).map((d) => d.name);
 const limits = (k: Kit): SendLimits => ({ day: k.most("emails_a_day"), month: k.most("emails_a_month") });
-const LETTER = ["from", "name", "to", "cc", "bcc", "replyTo", "subject", "text", "html", "files", "answers", "refs", "signature", "quote", "plain", "every"] as const;
+const LETTER = ["from", "name", "to", "cc", "bcc", "replyTo", "subject", "text", "html", "files", "answers", "refs", "signature", "quote", "plain", "every", "remind"] as const;
 function letter(a: Read): Partial<Letter> { const l = a.o<Record<string, unknown>>("letter", 1_900_000), out: Record<string, unknown> = {}; for (const f of LETTER) if (l[f] !== undefined) out[f] = l[f]; for (const f of ["to", "cc", "bcc", "replyTo"]) if (out[f] !== undefined) need(Array.isArray(out[f]) && (out[f] as { address?: unknown; name?: unknown }[]).every((p) => typeof p?.address === "string" && typeof p.name === "string"), "asked_wrong", f); for (const f of ["from", "name", "subject", "text", "html", "answers"]) if (out[f] !== undefined) need(typeof out[f] === "string", "asked_wrong", f); if (typeof out["html"] === "string") out["html"] = clean(out["html"], { pictures: "show", inside: (c) => `cid:${c}` }).html; const q = out["quote"] as { html?: unknown; text?: unknown } | null | undefined; if (q) { need(typeof q.html === "string" && typeof q.text === "string", "asked_wrong", "quote"); out["quote"] = { html: clean(q.html as string, { pictures: "show" }).html, text: q.text }; } if (out["signature"] !== undefined) need(typeof out["signature"] === "string", "asked_wrong", "signature"); return out as Partial<Letter>; }
 const ROW = (m: MailboxInfo): object => ({ id: m.id, address: m.address, name: m.name, kind: m.kind, state: m.state });
 
+const readers = (a: Read): Reader[] => { const l = a.o<Reader[]>("people", 2_900_000); need(Array.isArray(l) && l.length <= MASS_MOST && l.every((r) => r && typeof r.address === "string" && r.address.length <= 320 && typeof r.name === "string" && r.name.length <= 300 && (r.more === undefined || r.more && typeof r.more === "object" && Object.values(r.more).every((x) => typeof x === "string"))), "asked_wrong", "people"); return l.map((r) => ({ address: r.address, name: r.name, more: r.more ?? {} })); };
 /** Every question both apps may be asked. An app adds its own beside these when it is made; the sold app's are marked for it in the plan. */
 export const CALLS: Record<string, Call> = {
   // ---- me
@@ -153,6 +155,21 @@ export const CALLS: Record<string, Call> = {
   "clear": { fn: "clean_up_by_sender", may: "read", run: (k, a) => k.box.senders(a.so("q", 200)) },
   "clear.do": { fn: "clean_up_by_sender", may: "answer", run: (k, a) => k.box.clearOut(a.s("address", 320), a.one("action", ["trash", "archive", "label"]), { now: k.now, newest: a.has("newest") && a.b("newest"), who: k.who.person, ...(a.has("label") ? { label: a.n("label") } : {}) }) },
   "files.all": { fn: "all_attachments", may: "read", run: (k, a) => k.box.allFiles({ q: a.so("q", 200), kind: a.so("kind", 20), next: a.so("next", 300) }) },
+
+  // ---- when nobody answers, addresses for one use, and one email to many
+  "remind": { fn: "follow_up_reminder", may: "answer", run: async (k, a) => { await k.box.remind(a.n("thread"), a.has("at") ? a.n("at") : null, k.now); await k.w.wake(k.who.company, k.info.id); } },
+  "hidden": { fn: "hidden_addresses", may: "manage", run: async (k) => ({ all: await Promise.all((await k.co.hiddenOf(k.info.id)).map(async (h) => ({ ...h, used: await k.box.usedBy(h.address) }))), domains: (await k.co.domains()).filter((d) => d.state === "on").map((d) => d.name), most: k.most("hidden_addresses") }) },
+  "hidden.new": { fn: "hidden_addresses", may: "manage", run: async (k, a) => { const on = (await k.co.domains()).filter((d) => d.state === "on").map((d) => d.name), d = a.so("domain", 253) || domainOf(k.info.address); need(on.includes(d), "domain_unknown", d); return k.co.hide(k.info.id, d, a.so("label", 200), k.now, k.most("hidden_addresses")); } },
+  "hidden.set": { fn: "hidden_addresses", may: "manage", run: (k, a) => k.co.setHidden(k.info.id, a.s("address", 320), { ...(a.has("on") ? { on: a.b("on") } : {}), ...(a.has("label") ? { label: a.s("label", 200) } : {}) }) },
+  /** A list of people from a file: Excel, CSV, or a table in Word. */
+  "many.read": { fn: "mail_merge", may: "answer", run: async (k, a) => { const s = await seeInto(Uint8Array.from(atob(a.s("file", 7_000_000)), (c) => c.charCodeAt(0)), a.so("name", 200), ""), t = s.blocks.filter((x) => x.t === "table").sort((x, y) => y.rows.length - x.rows.length)[0]; need(t, "no_table_here"); return { ...readersIn((t as { rows: string[][] }).rows), cut: s.cut }; } },
+  /** Who gets it and who doesn't, what stays empty, and the email as the first people will see it. Nothing is sent. */
+  "many.look": { fn: "mail_merge", may: "answer", run: async (k, a) => { const people = readers(a), l = await k.box.letter(a.s("id", 60)); need(l, "letter_unknown"); const { good, bad } = sift(people, await mine(k), await stoppedIn(k.co, people.map((p) => plain(p.address)).filter(Boolean))), day = k.most("mail_merge_a_day"), left = await k.box.left(k.now, limits(k)), today = Math.min(day ?? Infinity, left.day ?? Infinity), show = good.slice(0, 5).map((r) => ({ name: r.name, address: r.address, subject: fill(l!.letter.subject, r), html: clean(l!.letter.html ? fill(l!.letter.html, r, true) : `<div>${escapeText(fill(l!.letter.text, r)).replace(/\n/g, "<br>")}</div>`, { pictures: "show" }).html })); return { good: good.length, bad: bad.slice(0, 500), wrong: bad.length, places: holesIn(l!.letter.subject, l!.letter.text, l!.letter.html), empty: emptyFor(l!.letter, good), show, days: Number.isFinite(today) && today > 0 ? Math.max(1, Math.ceil(good.length / today)) : 1, a_day: Number.isFinite(today) ? today : null }; } },
+  "many.start": { fn: "mail_merge", may: "answer", run: async (k, a) => { need(k.info.state === "on", "mailbox_paused", k.info.address); const people = readers(a), own = await mine(k), { good } = sift(people, own, await stoppedIn(k.co, people.map((p) => plain(p.address)).filter(Boolean))), w = { stop: a.s("stop", 100).trim(), why: a.s("why", 300).trim() }; need(w.stop && w.why, "words_missing"); await k.box.massStart(a.s("id", 60), { people: good, links: good.map(() => randomName(16)), words: w, who: k.who.person, mine: own, limits: { per_day: k.most("mail_merge_a_day"), ...limits(k) }, now: k.now }); await k.w.wake(k.who.company, k.info.id); return { people: good.length }; } },
+  "many": { fn: "mail_merge", may: "read", run: (k) => k.box.masses() },
+  "many.end": { fn: "mail_merge", may: "answer", run: (k, a) => k.box.massEnd(a.s("id", 60), k.now) },
+  "run.stops": { fn: "one_stop_list", may: "run", run: (k) => k.co.stops() },
+  "run.stops.set": { fn: "one_stop_list", may: "run", run: (k, a) => a.b("on") ? k.co.stop(a.s("address", 320), "", k.now) : k.co.unstop(a.s("address", 320)) },
   "searches": { fn: "saved_searches", may: "read", run: (k) => k.box.searches() },
   "searches.save": { fn: "saved_searches", may: "answer", run: (k, a) => k.box.saveSearch(a.so("id", 60), a.s("name", 200), a.s("words"), k.now, k.most("saved_searches")) },
   "searches.drop": { fn: "saved_searches", may: "answer", run: (k, a) => k.box.dropSearch(a.s("id", 60)) },
@@ -297,7 +314,7 @@ export interface Asked { name: string; args: Args; /** The secret this device ho
 export interface Given { status: number; body: unknown; /** A new secret to hold, or "" to let go of it. */ token?: string; known?: string }
 /** Calls that open the door itself; nobody is signed in yet. */
 /** What a visitor with a file link may ask, without a login. */
-const VISIT = ["link.open", "link.begin"];
+const VISIT = ["link.open", "link.begin", "stop.open", "stop.do", "stop.back"];
 const DOOR = ["in.password", "in.second", "in.question", "in.passkey", "in.first", "in.lost", "in.back"], SETUP = ["me", "me.ways", "me.out", "me.totp.start", "me.totp.finish", "me.key.start", "me.key.finish"];
 
 export class Api {
@@ -352,6 +369,10 @@ export class Api {
     if (r.method === "GET" && u.pathname === "/api/copy") { const g = await this.copy(token, where, u.searchParams); return g instanceof Response ? g : say(g); }
     if (r.method === "GET" && u.pathname === "/api/get") { const g = await this.get(u.searchParams, r.headers.get("range")); return g instanceof Response ? g : say(g); }
     if (r.method === "GET" && u.pathname === "/api/picture") { const g = await this.picture(token, where, u.searchParams); return g instanceof Response ? g : say(g); }
+    if (u.pathname === "/api/stop") {                                              // from an email: a person gets our page, their mail program may say it for them in one step
+      const l = u.searchParams.get("l") ?? ""; if (r.method === "GET" || r.method === "HEAD") return new Response(null, { status: 303, headers: { location: `/#stop=${/^[0-9a-f]{32}$/.test(l) ? l : ""}`, ...head } });
+      if (r.method === "POST") { const g = await this.visit("stop.do", { link: l }); return new Response("", { status: g.status, headers: head }); }
+    }
     if (r.method !== "POST" || !u.pathname.startsWith("/api/")) return wrong(405, "not_there"); if (r.headers.get("origin") !== new URL(o.site).origin) return wrong(403, "not_from_here"); const name = u.pathname.slice(5);
     if (name === "link.piece") { const most = PIECE; if (Number(r.headers.get("content-length") ?? 0) > most) return wrong(413, "too_large"); const p = u.searchParams; return say(await this.visitor(p.get("link") ?? "", async (s, now) => { const b = new Uint8Array(await r.arrayBuffer()); need(b.length && b.length <= most, "too_large"); return s.bringPiece(p.get("pass") ?? "", p.get("file") ?? "", Number(p.get("n") ?? -1), b, now); })); }
     if (name === "upload" || name === "piece") return this.take(name, token, where, u.searchParams, r, say);
@@ -363,6 +384,10 @@ export class Api {
   }
   private visit(name: string, args: Args): Promise<Given> {
     const a = new Read(args); let id = ""; try { id = a.s("link", 40); } catch (e) { return Promise.resolve(this.refused(e)); }
+    if (name.startsWith("stop.")) return this.visitor(id, async (_s, now, at) => {
+      const who = await this.w.mailbox(at.company, at.box).massBehind(id), co = this.w.company(at.company), m = await co.mailbox(at.box); need(who, "link_unknown"); if (name === "stop.do") await co.stop(who, at.box, now); if (name === "stop.back") await co.unstop(who);
+      return { from: { name: m.name, address: m.address }, to: who.replace(/^(.{1,2}).*(?=@)/, "$1•••"), stopped: (await co.stopped([who])).length > 0 };
+    });
     if (name === "link.open") return this.visitor(id, async (s, now, at) => { const v = await s.visit(id, a.s("code", 60), a.so("password", 200), now), m = await this.w.company(at.company).mailbox(at.box); return { kind: v.link.kind, note: v.link.note, ends: v.link.ends, pass: v.pass, files: v.files, most: v.most, from: { name: m.name, address: m.address } }; });
     return this.visitor(id, (s, now) => s.bring(a.s("pass", 60), { name: a.s("name", 500), type: a.so("type", 200), size: a.n("size", 1) }, a.so("from", 320), now));
   }

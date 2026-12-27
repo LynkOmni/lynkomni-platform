@@ -12,7 +12,7 @@ import type { Seal } from "../../src/dkim.js";
 export function far<T extends object>(open: () => T): Far<T> {
   return new Proxy({}, { get: (_t, k) => async (...a: unknown[]) => { const o = open() as Record<string, (...x: unknown[]) => unknown>; return o[k as string]!(...a); } }) as Far<T>;
 }
-export interface HouseOptions { sql: (name: string) => Sql & { close?: () => void }; blobs: Blobs; send?: (company: string, m: Outgoing) => Promise<void>; alert?: World["alert"]; desk?: World["desk"]; limits?: (company: string) => Limits; open?: number; maxMail?: number; carrier?: Carrier; seals?: (company: string, domain: string) => Promise<Seal[]>; now?: () => number }
+export interface HouseOptions { /** The web address people open, for the links in emails. */ site?: string; sql: (name: string) => Sql & { close?: () => void }; blobs: Blobs; send?: (company: string, m: Outgoing) => Promise<void>; alert?: World["alert"]; desk?: World["desk"]; limits?: (company: string) => Limits; open?: number; maxMail?: number; carrier?: Carrier; seals?: (company: string, domain: string) => Promise<Seal[]>; now?: () => number }
 
 export class House implements World {
   private reg: Registry; private companies = new Map<string, Company>(); private boxes = new Map<string, { box: Mailbox; sql: Sql & { close?: () => void } }>();
@@ -20,6 +20,7 @@ export class House implements World {
   constructor(private o: HouseOptions) { this.reg = new Registry(o.sql("registry")); this.post = new PostRoom(this, o.maxMail ? { maxMail: o.maxMail } : {});
     if (o.carrier) this.office = new Office({ blobs: o.blobs, carrier: o.carrier, seals: async (c, d) => (await o.seals?.(c, d)) ?? [], outbox: (c, l) => far(() => this.outboxHere(c, l)), mailbox: (c, id) => this.mailbox(c, id), wake: (c, id) => this.wake(c, id), ready: async (c, l) => { this.going.add(`${c}/${l}`); } }); }
   outboxHere(company: string, lane: string): Outbox { const k = `${company}/${lane}`; let b = this.ways.get(k); if (!b) { b = new Outbox(this.o.sql(`co/${company}/out/${lane}`)); this.ways.set(k, b); } return b; }
+  get site(): string { return this.o.site ?? ""; }
   get registryHere(): Registry { return this.reg; }
   companyHere(id: string): Company { let c = this.companies.get(id); if (!c) { c = new Company(this.o.sql(`co/${id}/company`), id, this.o.limits?.(id) ?? NO_LIMITS); this.companies.set(id, c); } return c; }
   mailboxHere(company: string, id: string): Mailbox {

@@ -9,14 +9,14 @@ const HEAD: [Col, RegExp][] = [
 const MAIL = /^[^\s@<>()",;:]+@[^\s@<>()",;:]+\.[^\s@<>()",;:]+$/, PHONE = /^\+?[\d\s().\/-]{7,20}$/;
 /** "Kofi Boateng" becomes kofi.boateng: the letters every mail program can write. */
 export const nameToAddress = (s: string): string => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/ß/g, "ss").replace(/[øœ]/g, "o").replace(/æ/g, "ae").replace(/ł/g, "l").replace(/đ/g, "d").replace(/['’ʻ]/g, "").replace(/[^a-z0-9]+/g, ".").replace(/^\.+|\.+$/g, "").slice(0, 60);
-const columns = (rows: string[][]): { at: Map<Col, number>; from: number } => {
+export const columnsOf = (rows: string[][]): { at: Map<Col, number>; from: number } => {
   const at = new Map<Col, number>(), first = rows[0] ?? []; if (!first.some((c) => c.includes("@"))) first.forEach((c, i) => { const h = c.trim().toLowerCase().replace(/[_*:]+/g, " ").trim(), k = HEAD.find(([, r]) => r.test(h))?.[0]; if (h && k && !at.has(k)) at.set(k, i); });
   if (at.has("name") || at.has("first") || at.has("address")) return { at, from: 1 }; at.clear();
   const wide = Math.max(0, ...rows.map((r) => r.length)), best = (ok: (s: string) => boolean): number => { let top = -1, most = 0; for (let i = 0; i < wide; i++) { if ([...at.values()].includes(i)) continue; const n = rows.filter((r) => ok((r[i] ?? "").trim())).length; if (n > most) { most = n; top = i; } } return top; }, put = (k: Col, i: number): void => { if (i >= 0) at.set(k, i); };
   put("address", best((s) => MAIL.test(s))); put("phone", best((s) => PHONE.test(s))); put("name", best((s) => /\p{L}{2}/u.test(s) && !/\d/.test(s))); put("role", best((s) => /\p{L}{2}/u.test(s))); return { at, from: 0 };
 };
 export function newcomers(rows: string[][], domains: string[], taken: (address: string) => boolean): Newcomer[] {
-  const { at, from } = columns(rows), out: Newcomer[] = [], here = new Set<string>(), cell = (r: string[], k: Col): string => (r[at.get(k) ?? -1] ?? "").trim();
+  const { at, from } = columnsOf(rows), out: Newcomer[] = [], here = new Set<string>(), cell = (r: string[], k: Col): string => (r[at.get(k) ?? -1] ?? "").trim();
   for (const r of rows.slice(from)) {
     if (!r.some((c) => c.trim())) continue; const name = (cell(r, "name") || [cell(r, "first"), cell(r, "last")].filter(Boolean).join(" ")).replace(/\s+/g, " ").slice(0, 200), said = cell(r, "address").replace(/^mailto:/i, "").toLowerCase(), part = said || nameToAddress(name), address = !part ? "" : part.includes("@") ? part : `${part}@${domains[0] ?? ""}`;
     const wrong: Newcomer["wrong"] = !name ? "name_missing" : !MAIL.test(address) ? "address_wrong" : !domains.includes(address.split("@")[1]!) ? "domain_unknown" : here.has(address) ? "twice" : taken(address) ? "address_taken" : ""; here.add(address);

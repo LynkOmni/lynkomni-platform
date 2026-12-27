@@ -9,9 +9,10 @@ export interface Letter {
   answers: string; refs: string[];                       // the email this one answers, and the names of the whole conversation
   /** A signature of this mailbox, "" for none, or nothing for the usual one. */ signature?: string; /** The older email under the answer. */ quote?: { text: string; html: string }; /** Words only, no styling. */ plain?: boolean;
   every?: "day" | "week" | "month";                      // sent again and again until it is called back
+  /** One of many: the link that stops it, and the words around it in the writer's language. */ stop?: { link: string; why: string; stop: string }; /** How long after it left it comes back when nobody answered. */ remind?: number;
   counted?: number; sent?: number;                       // filled in when it is sent
 }
-export type LetterState = "draft" | "waiting" | "leaving";
+export type LetterState = "draft" | "waiting" | "leaving" | "many";
 export interface LetterRow { id: string; state: LetterState; version: number; made: number; changed: number; due: number | null; later: boolean; letter: Letter }
 export interface SendLimits { day: number | null; month: number | null }
 /** going: on its way; late: that server asked us to wait, we keep trying; there: taken by the other side; refused: it will not arrive. */
