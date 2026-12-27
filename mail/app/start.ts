@@ -1,6 +1,6 @@
 export { MailApp } from "./app.js";
 export { SampleDoor } from "./sample.js";
 export { Gate, Security } from "./gate.js";
-export { Visit } from "./visit.js"; export { Stop } from "./stop.js";
+export { Asked } from "./asked.js"; export { Visit } from "./visit.js"; export { Stop } from "./stop.js";
 export { sampleAsk } from "./sample-ask.js";
 export { sampleStay } from "./sample-tools.js";
