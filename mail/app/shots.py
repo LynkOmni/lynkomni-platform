@@ -1,9 +1,10 @@
 """Looks at the mail screens in a real browser: phone, tablet and computer, light and dark. It keeps a picture of each, and fails when something is cut off,
-runs over the edge, or a button is too small to touch. Usage: python3 mail/app/shots.py [folder for the pictures]"""
+runs over the edge, or a button is too small to touch. Usage: python3 mail/app/shots.py [folder for the pictures] [chromium, webkit or firefox]. WebKit is what Safari is made from, Chromium what Chrome,
+Edge, Opera and Samsung Internet are made from. These are the engines on a computer that pretends the size: not a real phone."""
 import pathlib, sys
 from playwright.sync_api import sync_playwright
-ROOT = pathlib.Path(__file__).resolve().parents[2]; PAGE = (ROOT / "mail/dist/page/index.html").as_uri(); OUT = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "/tmp/mail-shots"); OUT.mkdir(parents=True, exist_ok=True)
-SIZES = {"phone": (390, 844), "small-phone": (320, 640), "tablet": (820, 1180), "computer": (1440, 900), "wide": (1920, 1080)}
+ROOT = pathlib.Path(__file__).resolve().parents[2]; PAGES = {"": (ROOT / "mail/dist/page/index.html").as_uri(), "second colours ": (ROOT / "mail/dist/page/second.html").as_uri()}; PAGE = PAGES[""]; ENGINE = sys.argv[2] if len(sys.argv) > 2 else "chromium"; OUT = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "/tmp/mail-shots"); OUT.mkdir(parents=True, exist_ok=True)
+SIZES = {"phone": (390, 844), "small-phone": (320, 640), "phone-sideways": (844, 390), "fold": (673, 841), "tablet": (820, 1180), "tablet-sideways": (1180, 820), "computer": (1440, 900), "wide": (1920, 1080)}
 CHECK = r"""() => { const bad = [], W = innerWidth, H = innerHeight, seen = (e) => { const r = e.getBoundingClientRect(), s = getComputedStyle(e); return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.opacity !== '0' && r.right > 0 && r.left < W && r.bottom > 0 && r.top < H; }, says = (e) => `${e.className?.baseVal ?? e.className} ${(e.getAttribute('aria-label') || e.textContent || '').trim().slice(0, 40)}`;
  if (document.documentElement.scrollWidth > W + 1) bad.push('the page scrolls sideways'); const top = document.querySelector('.pop.up') || document.querySelector('.mail');
  for (const e of top.querySelectorAll('button, input:not([type=file]):not([type=checkbox]), select, h1, h2, p, b, small, time, .chip, .note')) { if (!seen(e) || e.closest('.off')) continue; const r = e.getBoundingClientRect(); if (r.left < -1 || r.right > W + 1) bad.push(`over the edge: ${says(e)}`);
@@ -17,12 +18,13 @@ CHECK = r"""() => { const bad = [], W = innerWidth, H = innerHeight, seen = (e) 
 # the measured layout in words: what stands where, for the main parts of a screen
 PLAN = """() => [...document.querySelectorAll('.top, .find, .logo img, .side, .write, .field, .bar, .bar h1, .row, .row .who, .row .sub, .row .snip, .row time, .row .star, .row .marks .chip, .talk, .head h1, .way, .mhead, .mhead b, .msg > time, .acts, .text, .files .file, .answer .btn, .note, .win, .win .line, .win .area, .win footer > *, .menu, .sheet, .menu button, .seg button, .fab, .toast.up, .end > *, .me')].filter((e) => { const r = e.getBoundingClientRect(); return r.width && r.height && r.top < innerHeight && r.bottom > 0 && r.right > 0 && r.left < innerWidth && getComputedStyle(e).visibility !== 'hidden'; }).slice(0, 70).map((e) => { const r = e.getBoundingClientRect(), s = getComputedStyle(e); return `${(e.className?.baseVal ?? e.className ?? '').toString().split(' ').slice(0, 2).join('.') || e.tagName.toLowerCase()} ${Math.round(r.left)},${Math.round(r.top)} ${Math.round(r.width)}x${Math.round(r.height)} ${s.fontSize} ${e.children.length ? '' : (e.textContent || '').trim().slice(0, 30)}`; }).join(' | ')"""
 # every picture: a name and what to do first
-STEPS = [("inbox", []), ("reading", ["row"]), ("designed", ["back", "designed"]), ("fake", ["back", "fake"]), ("menu", ["back", "drawer"]), ("snooze", ["reset", "row", "more"]), ("settings", ["reset", "settings"]), ("write", ["reset", "write"]), ("team", ["reset", "sales", "row"]), ("empty", ["reset", "none"]), ("picked", ["reset", "pick"])]
+STEPS = [("inbox", []), ("reading", ["row"]), ("designed", ["back", "designed"]), ("wide-email", ["back", "parcel"]), ("fake", ["back", "fake"]), ("menu", ["back", "drawer"]), ("snooze", ["reset", "row", "more"]), ("settings", ["reset", "settings"]), ("write", ["reset", "write"]), ("team", ["reset", "sales", "row"]), ("empty", ["reset", "none"]), ("picked", ["reset", "pick"])]
 def do(p, x, size):
     act = lambda js: p.evaluate(js); app = "document.querySelector('.mail')"
     if x == "row": p.locator(".list .row .see").first.click()
     elif x == "back": p.locator(".read [data-act=close]").click()
     elif x == "designed": p.locator(".row", has_text="check in is open").locator(".see").click(); p.locator("[data-act=pics]").click()
+    elif x == "parcel": p.locator(".row", has_text="parcel arrives tomorrow").locator(".see").click(); assert p.evaluate("[...document.querySelectorAll('.read .paper')].every((e) => e.scrollWidth <= e.clientWidth + 1)"), "an email wider than its paper"
     elif x == "fake": p.locator(".row", has_text="confirm your account").locator(".see").click()
     elif x == "drawer": p.locator("[data-act=drawer]").first.click()
     elif x == "more": p.locator(".read [data-act=more]").click()
@@ -34,17 +36,24 @@ def do(p, x, size):
     elif x == "reset": p.goto(PAGE); p.wait_for_selector(".row")
 bad = []
 with sync_playwright() as pw:
-    b = pw.chromium.launch()
-    for size, (w, h) in SIZES.items():
-        for theme in ("light", "dark"):
-            c = b.new_context(viewport={"width": w, "height": h}, color_scheme=theme, reduced_motion="reduce", has_touch=w < 1024); p = c.new_page(); p.set_default_timeout(4000); p.on("pageerror", lambda e: bad.append(f"{size} {theme}: {e}")); p.goto(PAGE); p.wait_for_selector(".row")
-            for name, steps in STEPS:
-                try:
-                    for s in steps: do(p, s, size)
-                    p.wait_for_timeout(60); bad += [f"{size} {theme} {name}: {x}" for x in p.evaluate(CHECK)]
-                except Exception as e: bad.append(f"{size} {theme} {name}: {str(e).splitlines()[0]}"); p.goto(PAGE)
-                if (size, theme) in (("phone", "light"), ("computer", "light")): print(f"PLAN {size} {name}: {p.evaluate(PLAN)}")
-                p.screenshot(path=str(OUT / f"{size}-{theme}-{name}.png"))
-            c.close()
+    b = getattr(pw, ENGINE).launch()
+    for which, PAGE in PAGES.items():
+        for size, (w, h) in SIZES.items():
+            if which and size not in ("phone", "tablet", "computer"): continue
+            for theme in ("light", "dark"):
+                c = b.new_context(viewport={"width": w, "height": h}, color_scheme=theme, reduced_motion="reduce", has_touch=w < 1200); p = c.new_page(); p.set_default_timeout(4000); at = f"{ENGINE} {which}{size} {theme}"; p.on("pageerror", lambda e: bad.append(f"{at}: {e}")); p.goto(PAGE); p.wait_for_selector(".row")
+                for name, steps in STEPS:
+                    try:
+                        for s in steps: do(p, s, size)
+                        p.wait_for_timeout(60); bad += [f"{at} {name}: {x}" for x in p.evaluate(CHECK)]
+                    except Exception as e: bad.append(f"{at} {name}: {str(e).splitlines()[0]}"); p.goto(PAGE)
+                    if not which and ENGINE == "chromium" and (size, theme) in (("phone", "light"), ("phone-sideways", "light"), ("computer", "light")): print(f"PLAN {size} {name}: {p.evaluate(PLAN)}")
+                    p.screenshot(path=str(OUT / f"{which.replace(' ', '-')}{size}-{theme}-{name}.png"))
+                # turned while writing: what was typed stays
+                if not which and theme == "light" and size in ("phone", "tablet"):
+                    do(p, "reset", size); do(p, "write", size); p.set_viewport_size({"width": h, "height": w}); p.wait_for_timeout(120); t = p.locator(".win .area").inner_text()
+                    if "38 mm is no problem" not in t: bad.append(f"{at}: turning lost what was typed")
+                    bad += [f"{at} turned: {x}" for x in p.evaluate(CHECK)]
+                c.close()
     b.close()
 (OUT / "found.txt").write_text("\n".join(bad)); print("\n".join(bad) or "screens: ok"); sys.exit(1 if bad else 0)
