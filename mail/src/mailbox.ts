@@ -1,6 +1,7 @@
 /** One mailbox: one database, on Cloudflare or on a server. Every change happens whole or not at all, and everything that must happen
  * next (a copy up the ladder, an automatic answer, an alert) is written down in the same moment as the email itself, as a job. So a
  * machine that stops half way loses nothing and does nothing twice. */
+import { codeIn } from "./code.js";
 import { Contacts, type Hint } from "./contacts.js";
 import type { Card, Contact, Group, Loose } from "./book.js";
 import { marks, one, pieces, shape, type Row, type Sql, type Value } from "./store.js";
@@ -28,12 +29,12 @@ export type JobKind = "climb" | "answer" | "mark" | "alert" | "drop" | "post" | 
 export interface Job { n: number; key: string; kind: JobKind; data: Record<string, unknown>; tries: number }
 export interface NewRule { name: string; when: Condition[]; then: Doing[]; all?: boolean; stop?: boolean; on?: boolean }
 export interface AutoReply { on: boolean; from: number | null; until: number | null; subject: string; text: string; html: string; again_days: number; known_only: boolean; /** Other words for people of the same company. */ inside: string }
-export interface MessageRow {
+export interface MessageRow { code: string;
   id: string; thread: number; at: number; date: number; place: Place; mine: boolean; read: boolean; star: boolean; pin: boolean; answered: boolean; closed: boolean; wake: number | null;
   size: number; from: Person; subject: string; preview: string; raw: string; wrote_to: string[]; labels: number[]; info: MessageInfo;
 }
 export interface MessageInfo { mid: string; refs: string[]; to: Person[]; cc: Person[]; replyTo: Person[]; people: number; files: FileNote[]; machine: string; list: string; unsubscribe: string; quiet: boolean; proof: Proof; problems: string[]; path: string[]; up: string; why: string; bill: boolean; rules: number[] }
-export interface ThreadRow { thread: number; at: number; count: number; unread: number; star: boolean; pin: boolean; muted: boolean; files: number; people: string[]; subject: string; preview: string; labels: number[] }
+export interface ThreadRow { /** The sign-in code in it, while it may still work. */ code: string; thread: number; at: number; count: number; unread: number; star: boolean; pin: boolean; muted: boolean; files: number; people: string[]; subject: string; preview: string; labels: number[] }
 export interface Pick { ids?: string[]; threads?: number[]; search?: string }
 export type Action = "read" | "unread" | "star" | "unstar" | "pin" | "unpin" | "archive" | "inbox" | "trash" | "spam" | "not_spam" | "snooze" | "label" | "unlabel" | "mute" | "unmute" | "delete";
 export interface Label { id: number; name: string; parent: number | null; colour: string }
@@ -74,8 +75,9 @@ const SHAPE = [[
   "CREATE TABLE went (day INTEGER PRIMARY KEY, n INTEGER NOT NULL)",
   "CREATE TABLE signatures (id TEXT PRIMARY KEY, name TEXT NOT NULL, data TEXT NOT NULL)",
   "CREATE TABLE templates (id TEXT PRIMARY KEY, name TEXT NOT NULL, data TEXT NOT NULL)",
-]];
+], ["CREATE TABLE codes (n INTEGER PRIMARY KEY, code TEXT NOT NULL, due INTEGER NOT NULL)", "CREATE INDEX codes_due ON codes (due)"]];
 const COLS = "m.n, m.id, m.thread, m.at, m.date, m.place, m.mine, m.read, m.star, m.pin, m.answered, m.closed, m.wake, m.size, m.from_name, m.from_address, m.subject, m.preview, m.raw, m.wrote_to, m.info";
+const CODE_DAYS = 1;
 const need = (ok: unknown, code: string, detail = ""): void => { if (!ok) throw new MailError(code, detail); };
 /** The subject without Re:, Fwd: and what other languages write there, to find the rest of a conversation. */
 export const subjectKey = (s: string): string => { let t = s.trim(); for (let i = 0; i < 20; i++) { const n = t.replace(/^\s*(\[[^\]]{1,40}\]\s*)?(re|fwd?|aw|wg|sv|vs|tr|rv|enc|ref|odp|ynt|antw|vl|vb|doorst|rif|i|r|回复|答复|转发|返信|転送|رد|إعادة توجيه|ответ|на)\s*(\[\d+\]|\(\d+\))?\s*[:：]\s*/iu, "$1"); if (n === t) break; t = n; } return t.toLocaleLowerCase().replace(/\s+/g, " ").trim().slice(0, 200); };
@@ -139,6 +141,7 @@ export class Mailbox {
       for (const d of doings) if (d.do === "label" && one(this.s, "SELECT 1 FROM labels WHERE id = ?", d.label)) this.s.run("INSERT OR IGNORE INTO message_labels (label, message) VALUES (?, ?)", d.label, n);
       if (from) this.s.run("INSERT INTO known (address, name, came, last) VALUES (?, ?, 1, ?) ON CONFLICT (address) DO UPDATE SET came = came + 1, last = excluded.last, name = CASE WHEN excluded.name != '' THEN excluded.name ELSE name END", from, p.from.name, how.now);
       if (how.up) this.join(p.family, how.up, how.now);
+      if (place === "inbox" && !p.refs.length && (p.machine !== "" || !k?.went)) { const code = codeIn(p.subject, p.words); if (code) this.s.run("INSERT OR REPLACE INTO codes (n, code, due) VALUES (?, ?, ?)", n, code, how.now + CODE_DAYS * DAY); }
       let jobs = 0;
       if (place !== "spam" && place !== "held" && place !== "door") jobs = this.after(p.family, p, { how, path, doings, from, auto_at: k?.auto_at ?? 0, known: (k?.went ?? 0) > 0, vip: k?.vip === 1, quiet: muted || ask("quiet") || place !== "inbox" });
       this.settle([thread]);
@@ -248,11 +251,11 @@ export class Mailbox {
     const more = c && c.length === 3 && c.every(Number.isFinite) ? c : null;
     const rows = this.s.all<Row>(`SELECT l.thread, l.pin, l.at, l.unread, t.count, t.muted, t.people, t.subject, t.preview, t.files, EXISTS (SELECT 1 FROM lists x WHERE x.thread = l.thread AND x.place = 'starred') star FROM lists l JOIN threads t ON t.n = l.thread WHERE l.place = ? ${opt.unread ? "AND l.unread > 0" : ""} ${more ? "AND (l.pin, l.at, l.thread) < (?, ?, ?)" : ""} ORDER BY l.pin DESC, l.at DESC, l.thread DESC LIMIT ?`, place, ...(more ?? []), limit + 1);
     const cut = rows.slice(0, limit), last = cut[cut.length - 1];
-    return { rows: cut.map((r) => ({ thread: r["thread"] as number, at: r["at"] as number, count: r["count"] as number, unread: r["unread"] as number, star: r["star"] === 1, pin: r["pin"] === 1, muted: r["muted"] === 1, files: r["files"] as number, people: JSON.parse(r["people"] as string) as string[], subject: r["subject"] as string, preview: r["preview"] as string,
+    return { rows: cut.map((r) => ({ thread: r["thread"] as number, at: r["at"] as number, count: r["count"] as number, unread: r["unread"] as number, star: r["star"] === 1, pin: r["pin"] === 1, muted: r["muted"] === 1, files: r["files"] as number, people: JSON.parse(r["people"] as string) as string[], subject: r["subject"] as string, preview: r["preview"] as string, code: one<{ code: string }>(this.s, "SELECT c.code FROM codes c JOIN messages m ON m.n = c.n WHERE m.thread = ? ORDER BY c.n DESC LIMIT 1", r["thread"]!)?.code ?? "",
       labels: this.s.all<{ place: string }>("SELECT place FROM lists WHERE thread = ? AND place >= 'l:' AND place < 'l;'", r["thread"]!).map((x) => Number(x.place.slice(2))) })), next: rows.length > limit && last ? `${last["pin"]}_${last["at"]}_${last["thread"]}` : "" };
   }
   private row = (r: Row): MessageRow => ({ id: r["id"] as string, thread: r["thread"] as number, at: r["at"] as number, date: r["date"] as number, place: r["place"] as Place, mine: r["mine"] === 1, read: r["read"] === 1, star: r["star"] === 1, pin: r["pin"] === 1, answered: r["answered"] === 1, closed: r["closed"] === 1, wake: r["wake"] as number | null,
-    size: r["size"] as number, from: { name: r["from_name"] as string, address: r["from_address"] as string }, subject: r["subject"] as string, preview: r["preview"] as string, raw: r["raw"] as string, wrote_to: JSON.parse(r["wrote_to"] as string) as string[], info: JSON.parse(r["info"] as string) as MessageInfo,
+    size: r["size"] as number, from: { name: r["from_name"] as string, address: r["from_address"] as string }, subject: r["subject"] as string, preview: r["preview"] as string, code: one<{ code: string }>(this.s, "SELECT code FROM codes WHERE n = ?", r["n"]!)?.code ?? "", raw: r["raw"] as string, wrote_to: JSON.parse(r["wrote_to"] as string) as string[], info: JSON.parse(r["info"] as string) as MessageInfo,
     labels: this.s.all<{ label: number }>("SELECT label FROM message_labels WHERE message = ? ORDER BY label", r["n"]!).map((x) => x.label) });
   thread(t: number): MessageRow[] { return this.s.all(`SELECT ${COLS} FROM messages m WHERE m.thread = ? ORDER BY m.n`, t).map(this.row); }
   message(id: string): MessageRow | null { const r = one(this.s, `SELECT ${COLS} FROM messages m WHERE m.id = ?`, id); return r ? this.row(r) : null; }
@@ -381,6 +384,9 @@ export class Mailbox {
   person(address: string, state: "in" | "blocked" | ""): void { const a = plain(address); if (a) this.s.run("INSERT INTO known (address, state) VALUES (?, ?) ON CONFLICT (address) DO UPDATE SET state = excluded.state", a, state); }
   /** The people someone marked: important, blocked or let in, newest names first by address. */
   marked(): { address: string; name: string; vip: boolean; blocked: boolean }[] { return this.s.all("SELECT address, name, vip, state FROM known WHERE vip = 1 OR state = 'blocked' ORDER BY address LIMIT 2000").map((r) => ({ address: r["address"] as string, name: r["name"] as string, vip: r["vip"] === 1, blocked: r["state"] === "blocked" })); }
+  /** Emails with a sign-in code go to Trash by themselves a day later, unless the person switched it off or kept the email. */
+  clearsCodes(): boolean { return this.get("codes", true); }
+  setCodes(on: boolean): void { this.set("codes", on); }
   asksFirst(): boolean { return this.get("door", false); }
   setVip(address: string, on: boolean, max: number | null = null): void { const a = plain(address); need(a, "address_wrong", address); need(!on || max === null || one<{ n: number }>(this.s, "SELECT count(*) n FROM known WHERE vip = 1 AND address != ?", a)!.n < max, "vips_full", String(max)); this.s.run("INSERT INTO known (address, vip) VALUES (?, ?) ON CONFLICT (address) DO UPDATE SET vip = excluded.vip", a, on ? 1 : 0); }
   known(address: string): { came: number; went: number; vip: boolean; state: string; name: string } | null { const r = one(this.s, "SELECT * FROM known WHERE address = ?", plain(address)); return r ? { came: r["came"] as number, went: r["went"] as number, vip: r["vip"] === 1, state: r["state"] as string, name: r["name"] as string } : null; }
@@ -527,11 +533,12 @@ export class Mailbox {
       for (const w of wake) this.s.run("UPDATE messages SET place = 'inbox', wake = NULL, read = 0 WHERE n = ?", w.n);
       const old = this.s.all<{ n: number; thread: number }>("SELECT n, thread FROM messages WHERE gone_at IS NOT NULL AND gone_at <= ? LIMIT 5000", now - TRASH_DAYS * DAY);
       for (const o of old) this.forget(o.n, now);
-      this.settle([...wake, ...old].map((x) => x.thread));
+      const over = this.s.all<{ n: number }>("SELECT n FROM codes WHERE due <= ? LIMIT 5000", now), used: { n: number; thread: number }[] = [], clear = this.clearsCodes(); for (const { n } of over) { const m = clear ? one<{ thread: number }>(this.s, "SELECT thread FROM messages WHERE n = ? AND mine = 0 AND star = 0 AND pin = 0 AND place IN ('inbox', 'archive') AND NOT EXISTS (SELECT 1 FROM message_labels WHERE message = ?)", n, n) : undefined; if (m) { this.s.run("UPDATE messages SET place = 'trash', gone_at = ? WHERE n = ?", now, n); used.push({ n, thread: m.thread }); } this.s.run("DELETE FROM codes WHERE n = ?", n); }
+      this.settle([...wake, ...old, ...used].map((x) => x.thread));
       this.s.run("DELETE FROM went WHERE day < ?", Math.floor(now / DAY) - 40); this.s.run("DELETE FROM undo WHERE at < ?", now - UNDO_MS); this.s.run("DELETE FROM jobs WHERE state = 'done' AND due < ?", now - 30 * DAY);
       return { woke: wake.length, gone: old.length };
     });
   }
   /** When this mailbox next has something to do, or null. */
-  nextWake(): number | null { const t = [one<{ t: number | null }>(this.s, "SELECT min(due) t FROM jobs WHERE state = 'open'")!.t, one<{ t: number | null }>(this.s, "SELECT min(wake) t FROM messages WHERE wake IS NOT NULL")!.t, (one<{ t: number | null }>(this.s, "SELECT min(gone_at) t FROM messages WHERE gone_at IS NOT NULL")!.t ?? Infinity) + TRASH_DAYS * DAY].filter((x): x is number => x !== null && Number.isFinite(x)); return t.length ? Math.min(...t) : null; }
+  nextWake(): number | null { const t = [one<{ t: number | null }>(this.s, "SELECT min(due) t FROM jobs WHERE state = 'open'")!.t, one<{ t: number | null }>(this.s, "SELECT min(wake) t FROM messages WHERE wake IS NOT NULL")!.t, one<{ t: number | null }>(this.s, "SELECT min(due) t FROM codes")!.t, (one<{ t: number | null }>(this.s, "SELECT min(gone_at) t FROM messages WHERE gone_at IS NOT NULL")!.t ?? Infinity) + TRASH_DAYS * DAY].filter((x): x is number => x !== null && Number.isFinite(x)); return t.length ? Math.min(...t) : null; }
 }

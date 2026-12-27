@@ -1,7 +1,7 @@
 /** What a mail screen needs from the engine, and nothing more. The real app reaches it over the network; the sample keeps it in the page. */
 export interface Who { name: string; email: string }
 export interface FileChip { name: string; size: number; kind: "doc" | "picture" | "sheet" | "film" | "program"; link?: string; type?: string; /** On its way up. */ going?: boolean; done?: number }
-export interface Msg { id: string; from: Who; to: Who[]; cc: Who[]; at: number; html: string; designed: boolean; pictures: number; files: FileChip[]; proven: "yes" | "no" | "own"; warn: "" | "false_link" | "not_who"; auto: boolean }
+export interface Msg { id: string; from: Who; to: Who[]; cc: Who[]; at: number; html: string; designed: boolean; pictures: number; files: FileChip[]; proven: "yes" | "no" | "own"; warn: "" | "false_link" | "not_who"; auto: boolean; /** A sign-in code found in it, while it may still work. */ code?: string }
 export type Place = "inbox" | "snoozed" | "sent" | "drafts" | "scheduled" | "spam" | "trash" | "archive" | "door";
 export interface Conv { id: string; box: string; subject: string; place: Place; labels: string[]; star: boolean; unread: boolean; muted: boolean; until: number; msgs: Msg[]; way: string[]; holder: string; answered: string; draft: string }
 export interface Box { id: string; name: string; email: string; shared: boolean }

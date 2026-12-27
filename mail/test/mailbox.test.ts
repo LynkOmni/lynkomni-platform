@@ -104,3 +104,11 @@ test("a stop in the middle leaves nothing half done", async () => {
   }
   assert.ok(stop > 8, `${stop - 1} places to stop were tried`); assert.equal(b.counts().emails, 1); assert.equal(b.jobs(T0).length, 2);
 });
+
+test("a sign-in code is shown while it may work, and its email clears itself a day later unless it was kept", async () => {
+  const b = box(), from = who("no-reply@shop.example", "Shop"), code = (n: string): Promise<Parcel> => parcel({ from, subject: `Sign in ${n}`, text: `Your verification code is ${n}.` }), [p1, p2, p3] = [await code("482913"), await code("739204"), await code("118 204")]; for (const p of [p1, p2, p3]) b.deliver(p, how()); assert.deepEqual(b.list("inbox").rows.map((r) => r.code).sort(), ["118 204", "482913", "739204"]); assert.equal(b.message(p1.family)!.code, "482913");
+  b.act({ ids: [p2.family] }, "star", { now: T0, who: "ama" }); assert.ok(b.nextWake()! <= T0 + DAY); b.tick(T0 + DAY); assert.deepEqual(names(b, "inbox"), ["Sign in 739204"]); assert.deepEqual(names(b, "trash").sort(), ["Sign in 118 204", "Sign in 482913"]); assert.equal(b.message(p2.family)!.code, "");
+  const c = box(); c.setCodes(false); c.deliver(p1, how()); c.tick(T0 + DAY); assert.deepEqual(names(c, "inbox"), ["Sign in 482913"]);
+  // somebody one writes with never has their words taken for a code, and a fake never shows one
+  const d = box(), bob = who("bob@y.example", "Bob"); d.keepOwn(await parcel({ from: who("ama@x.example"), to: [bob], subject: "Hi" }), T0); const q = await parcel({ from: bob, subject: "Gate", text: "The access code is 482913" }); d.deliver(q, how()); assert.equal(d.message(q.family)!.code, ""); const f = box(); f.deliver(p1, how({ place: "spam", why: "fake_sender" })); assert.equal(f.message(p1.family)!.code, "");
+});

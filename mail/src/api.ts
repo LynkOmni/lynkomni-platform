@@ -135,8 +135,8 @@ export const CALLS: Record<string, Call> = {
   "signatures.show": { fn: "preview_and_test", may: "answer", run: async (k, a) => ({ html: await shown(k, checkDesign(a.o<Design>("design", 500_000)), await signer(k, k.info.address)) }) },
   "signatures.picture": { fn: "several_signatures", may: "manage", run: (k, a) => picture(k, a) },
   "signatures.drop": { fn: "several_signatures", may: "manage", run: (k, a) => k.box.dropSignature(a.s("id")) },
-  "settings": { fn: "new_senders_at_the_door", may: "read", run: async (k) => ({ door: await k.box.asksFirst(), photo: await photoOf(k), may: await k.co.may(k.who.person, k.info.id, "manage") }) },
-  "settings.set": { fn: "new_senders_at_the_door", may: "manage", run: async (k, a) => { if (a.has("door")) await k.box.setDoor(a.b("door")); if (a.has("zone")) await k.box.setZone(a.s("zone", 60)); } },
+  "settings": { fn: "new_senders_at_the_door", may: "read", run: async (k) => ({ door: await k.box.asksFirst(), codes: await k.box.clearsCodes(), photo: await photoOf(k), may: await k.co.may(k.who.person, k.info.id, "manage") }) },
+  "settings.set": { fn: "new_senders_at_the_door", may: "manage", run: async (k, a) => { if (a.has("door")) await k.box.setDoor(a.b("door")); if (a.has("codes")) { allowed("codes_made_easy", k.tier); await k.box.setCodes(a.b("codes")); } if (a.has("zone")) await k.box.setZone(a.s("zone", 60)); } },
   "photo": { fn: "profile_photo", may: "manage", run: async (k, a) => k.co.setPhoto("mailbox", k.info.id, await picture(k, a)) },
 
   // ---- the address book. The company's own people stand beside it, from the company's list, never copied into anyone's book.
