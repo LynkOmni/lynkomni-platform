@@ -1,0 +1,44 @@
+/** The whole system on one ordinary server: every company and mailbox has a database of its own, opened when it is needed. */
+import { Company, Registry, NO_LIMITS, type Limits } from "../../src/company.js";
+import { Mailbox } from "../../src/mailbox.js";
+import { PostRoom, type Far, type Outgoing, type World } from "../../src/post.js";
+import { Keeper, type Blobs, type Sql } from "../../src/store.js";
+
+/** Calls a thing that is here as if it were far away, so the engine is written once for both. */
+export function far<T extends object>(open: () => T): Far<T> {
+  return new Proxy({}, { get: (_t, k) => async (...a: unknown[]) => { const o = open() as Record<string, (...x: unknown[]) => unknown>; return o[k as string]!(...a); } }) as Far<T>;
+}
+export interface HouseOptions { sql: (name: string) => Sql & { close?: () => void }; blobs: Blobs; send?: (company: string, m: Outgoing) => Promise<void>; alert?: World["alert"]; limits?: (company: string) => Limits; open?: number; maxMail?: number }
+
+export class House implements World {
+  private reg: Registry; private companies = new Map<string, Company>(); private boxes = new Map<string, { box: Mailbox; sql: Sql & { close?: () => void } }>();
+  private queue = new Set<string>(); readonly post: PostRoom;
+  constructor(private o: HouseOptions) { this.reg = new Registry(o.sql("registry")); this.post = new PostRoom(this, o.maxMail ? { maxMail: o.maxMail } : {}); }
+  get registryHere(): Registry { return this.reg; }
+  companyHere(id: string): Company { let c = this.companies.get(id); if (!c) { c = new Company(this.o.sql(`co/${id}/company`), id, this.o.limits?.(id) ?? NO_LIMITS); this.companies.set(id, c); } return c; }
+  mailboxHere(company: string, id: string): Mailbox {
+    const k = `${company}/${id}`; let b = this.boxes.get(k);
+    if (b) { this.boxes.delete(k); this.boxes.set(k, b); return b.box; }                       // the newest used is last
+    const sql = this.o.sql(`co/${company}/box/${id}`); b = { box: new Mailbox(sql, id), sql }; this.boxes.set(k, b);
+    if (this.boxes.size > (this.o.open ?? 500) && sql.close) { const [old, x] = this.boxes.entries().next().value!; this.boxes.delete(old); x.sql.close?.(); }
+    return b.box;
+  }
+  registry(): Far<Registry> { return far(() => this.reg); }
+  company(id: string): Far<Company> { return far(() => this.companyHere(id)); }
+  mailbox(company: string, id: string): Far<Mailbox> { return far(() => this.mailboxHere(company, id)); }
+  keeper(company: string, branch: string): Keeper { return new Keeper(this.o.blobs, company, branch); }
+  async send(company: string, m: Outgoing): Promise<void> { if (!this.o.send) throw new Error("sending_off"); await this.o.send(company, m); }
+  async alert(company: string, mailbox: string, family: string, vip: boolean): Promise<void> { await this.o.alert?.(company, mailbox, family, vip); }
+  async wake(company: string, mailbox: string): Promise<void> { this.queue.add(`${company}/${mailbox}`); }
+  /** Does the work that waits until none is left. Called after each email, by the clock, and once at the start for what a stop left behind. */
+  async run(now: number): Promise<number> {
+    let n = 0;
+    while (this.queue.size) for (const k of [...this.queue]) { this.queue.delete(k); const [c, b] = k.split("/") as [string, string]; n += await this.post.work(c, b, now); }
+    return n;
+  }
+  async clock(now: number): Promise<void> {
+    for (const { company } of this.known()) for (const b of this.companyHere(company).mailboxes()) { const m = this.mailboxHere(company, b.id), t = m.nextWake(); if (t !== null && t <= now) { m.tick(now); await this.wake(company, b.id); } }
+    await this.run(now);
+  }
+  private known(): { company: string }[] { return this.reg.companies().map((company) => ({ company })); }
+}

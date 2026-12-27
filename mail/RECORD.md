@@ -1,0 +1,31 @@
+# EMAIL: the build record
+
+The owner's rule (27 December 2026): improvements the system needs are built in without asking, and written down here. Prices, money, accounts and live mail always wait for his word.
+
+## Improvements built in
+| Date | What | Why |
+|---|---|---|
+| 27 Dec 2026 | One automatic answer for each sender across days too, not only for each email | Without it, a sender who wrote again the next day got a second answer from the next level up |
+| 27 Dec 2026 | A step on the ladder has three kinds: everything, bills only, or only when a person sends it up | The ladder says a customer's question stays with the product, and a service's bill always climbs |
+| 27 Dec 2026 | An email with two different senders written in it goes to spam | It is how a false sender passes the checks |
+| 27 Dec 2026 | Two emails hidden in one are refused by our own mail server | A known trick to send mail in somebody else's name |
+| 27 Dec 2026 | Programs are recognised by what is inside the file, and by double endings such as invoice.pdf.exe | A false name must not be enough |
+| 27 Dec 2026 | An email that says it is from one of our own domains without any proof goes to spam, whatever a person's rule says | Nobody can write to staff as the owner |
+| 27 Dec 2026 | Search in languages without spaces (Chinese, Japanese, Thai, Khmer and others) and with vowel signs (Hindi, Arabic) | The ordinary index finds nothing, or the wrong word |
+| 27 Dec 2026 | An email that arrives late and belongs in the middle joins the two halves of its conversation | Mail often arrives in the wrong order |
+| 27 Dec 2026 | An email from a sender who gave up is cleaned away after a week | We keep nothing we never accepted |
+
+## The 50 tests
+A test counts as passed only for both apps, on real screens where it has them, at its full size. Nothing here has touched real mail.
+
+| Test | How far | What was shown |
+|---|---|---|
+| EML-02 The whole ladder | The engine passes it at full size. The customers' app is still to come | 20,000 bills, 80,000 copies, 20,000 automatic answers, fifty rules in circles, nothing twice (`test/johnny_eml02.test.ts`) |
+| EML-01 Ten million emails | Tried in small, not passed | 1,000 emails, 200 cuts, each arrived once |
+| EML-05 Two systems, one down | One part | The engine needs no other part of LynkOmni (`tests/test_mail.py`) |
+| EML-10 Walls between customers | One part | A company cannot read another's original, even with its exact name |
+| EML-34 The poison emails | One part | 2,000 damaged emails and ten kinds of hostile ones never stop the reader |
+
+## Not proven yet
+- Cloudflare itself. The Cloudflare side runs on a stand-in that keeps Cloudflare's limits; no account has been used.
+- Anything that sends. Automatic answers are written and wait; nothing leaves until the sending part is built.

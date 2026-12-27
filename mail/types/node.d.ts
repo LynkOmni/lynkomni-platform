@@ -1,0 +1,25 @@
+// The few parts of Node the ordinary server uses, written down here so the engine type-checks with no download (as ts/types does).
+declare module "node:sqlite" {
+  type V = string | number | null | Uint8Array;
+  export class StatementSync { run(...p: V[]): { changes: number | bigint; lastInsertRowid: number | bigint }; all(...p: V[]): unknown[]; }
+  export class DatabaseSync { constructor(path: string); exec(sql: string): void; prepare(sql: string): StatementSync; close(): void; }
+}
+declare module "node:fs/promises" {
+  export function mkdir(p: string, o?: { recursive?: boolean }): Promise<unknown>; export function readFile(p: string): Promise<Uint8Array>; export function writeFile(p: string, b: Uint8Array | string): Promise<void>;
+  export function rename(a: string, b: string): Promise<void>; export function rm(p: string, o?: { force?: boolean; recursive?: boolean }): Promise<void>; export function readdir(p: string, o: { withFileTypes: true }): Promise<{ name: string; isDirectory(): boolean }[]>;
+  export function open(p: string, flags: string): Promise<{ writeFile(b: Uint8Array): Promise<void>; sync(): Promise<void>; close(): Promise<void> }>; export function mkdtemp(p: string): Promise<string>;
+}
+declare module "node:fs" { export function mkdirSync(p: string, o?: { recursive?: boolean }): void; export function readFileSync(p: string | URL, enc: "utf8"): string; export function existsSync(p: string): boolean; }
+declare module "node:path" { export function join(...p: string[]): string; export function dirname(p: string): string; }
+declare module "node:os" { export function tmpdir(): string; }
+declare module "node:net" {
+  export interface Socket { on(e: "data", f: (b: Uint8Array) => void): this; on(e: "error", f: (e: Error) => void): this; on(e: "close" | "end" | "timeout" | "connect" | "drain", f: () => void): this; once(e: "drain" | "close" | "connect", f: () => void): this; removeAllListeners(e?: string): this;
+    write(b: Uint8Array | string): boolean; end(b?: string): void; destroy(): void; setTimeout(ms: number): this; setNoDelay(on: boolean): this; pause(): this; resume(): this; readonly remoteAddress?: string; readonly destroyed: boolean }
+  export interface Server { listen(port: number, host: string, f: () => void): this; close(f?: () => void): this; address(): { port: number }; on(e: "error", f: (e: Error) => void): this; readonly listening: boolean }
+  export function createServer(o: { pauseOnConnect?: boolean }, f: (s: Socket) => void): Server; export function connect(port: number, host: string): Socket;
+}
+declare module "node:tls" { import type { Socket } from "node:net"; export class TLSSocket { constructor(s: Socket, o: { isServer: true; secureContext: unknown }); } export function createSecureContext(o: { key: string; cert: string }): unknown; export function connect(o: { socket: Socket; servername?: string; rejectUnauthorized?: boolean }): Socket; }
+declare module "node:test" { export function test(name: string, f: () => void | Promise<void>): void; }
+declare module "node:assert/strict" { const a: { equal(x: unknown, y: unknown, m?: string): void; notEqual(x: unknown, y: unknown, m?: string): void; deepEqual(x: unknown, y: unknown, m?: string): void; ok(x: unknown, m?: string): asserts x; throws(f: () => unknown, m?: unknown, why?: string): void; rejects(f: () => Promise<unknown>, m?: unknown): Promise<void>; match(x: string, r: RegExp, m?: string): void; doesNotMatch(x: string, r: RegExp, m?: string): void }; export default a; }
+declare module "node:zlib" { export function deflateRawSync(b: Uint8Array): Uint8Array; }
+declare const process: { env: Record<string, string | undefined>; memoryUsage(): { rss: number } };

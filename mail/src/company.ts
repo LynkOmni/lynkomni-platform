@@ -1,0 +1,169 @@
+/** One company on the system: its domains, mailboxes, addresses, people, and who forwards to whom. Every company has a database of its
+ * own, so nothing here can answer a question about another one. The map from a domain to its company is `Registry`, kept apart. */
+import { marks, one, pieces, shape, type Sql } from "./store.js";
+import { asciiDomain, domainOf, isAddress, localOf, plain, withoutPlus } from "./address.js";
+
+export type MailboxKind = "person" | "shared" | "desk" | "machine";
+/** desk: a help desk gives the one answer (support@); machine: only programs read it (postmaster@, dmarc-reports@). */
+export interface MailboxInfo { id: string; address: string; name: string; kind: MailboxKind; state: "on" | "paused" | "closed"; secret: boolean; branch: string }
+/** When an email climbs: all of it, only bills from services, or only when a person sends it up. */
+export type When = "all" | "bills" | "person";
+export interface Step { from: string; to: string; when: When }
+export type Right = "read" | "answer" | "manage";
+const RIGHTS: Right[] = ["read", "answer", "manage"];
+export class MailError extends Error { constructor(readonly code: string, readonly detail = "") { super(detail ? `${code}: ${detail}` : code); this.name = "MailError"; } }
+const need = (ok: unknown, code: string, detail = ""): void => { if (!ok) throw new MailError(code, detail); };
+
+const SHAPE = [[
+  "CREATE TABLE domains (name TEXT PRIMARY KEY, branch TEXT NOT NULL, catch_all TEXT, state TEXT NOT NULL DEFAULT 'on')",
+  "CREATE TABLE mailboxes (id TEXT PRIMARY KEY, address TEXT NOT NULL UNIQUE, name TEXT NOT NULL, kind TEXT NOT NULL, state TEXT NOT NULL DEFAULT 'on', secret INTEGER NOT NULL DEFAULT 0, branch TEXT NOT NULL)",
+  "CREATE TABLE addresses (address TEXT PRIMARY KEY, mailbox TEXT, team TEXT)",
+  "CREATE INDEX addresses_mailbox ON addresses (mailbox)",
+  "CREATE TABLE teams (id TEXT PRIMARY KEY, address TEXT NOT NULL UNIQUE, name TEXT NOT NULL)",
+  "CREATE TABLE team_members (team TEXT NOT NULL, member TEXT NOT NULL, PRIMARY KEY (team, member))",
+  "CREATE TABLE steps (from_box TEXT NOT NULL, to_address TEXT NOT NULL, climbs TEXT NOT NULL, PRIMARY KEY (from_box, to_address))",
+  "CREATE TABLE people (id TEXT PRIMARY KEY, name TEXT NOT NULL, role TEXT NOT NULL DEFAULT '', phone TEXT NOT NULL DEFAULT '', state TEXT NOT NULL DEFAULT 'on')",
+  "CREATE TABLE access (person TEXT NOT NULL, mailbox TEXT NOT NULL, may TEXT NOT NULL, PRIMARY KEY (person, mailbox))",
+  "CREATE INDEX access_mailbox ON access (mailbox)",
+  "CREATE TABLE claims (name TEXT PRIMARY KEY, mailbox TEXT NOT NULL, at INTEGER NOT NULL)",
+]];
+export interface Limits { mailboxes: number | null; domains: number | null; levels: number | null; teams: number | null; catch_all: boolean }
+export const NO_LIMITS: Limits = { mailboxes: null, domains: null, levels: null, teams: null, catch_all: true };
+
+export class Company {
+  constructor(private s: Sql, readonly id: string, public limits: Limits = NO_LIMITS) { shape(s, "company", SHAPE); }
+  private count = (sql: string, ...p: string[]): number => one<{ n: number }>(this.s, sql, ...p)!.n;
+
+  addDomain(name: string, branch = "main"): string {
+    const d = asciiDomain(name); need(d.includes("."), "domain_wrong", name);
+    if (one(this.s, "SELECT 1 FROM domains WHERE name = ?", d)) return d;
+    need(this.limits.domains === null || this.count("SELECT count(*) n FROM domains") < this.limits.domains, "domains_full", String(this.limits.domains));
+    this.s.run("INSERT INTO domains (name, branch) VALUES (?, ?)", d, branch); return d;
+  }
+  domains(): { name: string; branch: string; catch_all: string | null; state: string }[] { return this.s.all("SELECT name, branch, catch_all, state FROM domains ORDER BY name"); }
+  /** Mail to an address nobody has arrives in this mailbox; null sends it back to its sender instead. */
+  setCatchAll(domain: string, mailbox: string | null): void {
+    need(this.limits.catch_all || mailbox === null, "not_in_plan", "catch_all"); if (mailbox) this.mailbox(mailbox);
+    need(this.s.run("UPDATE domains SET catch_all = ? WHERE name = ?", mailbox, asciiDomain(domain)), "domain_unknown", domain);
+  }
+  private ours(address: string): { address: string; branch: string } {
+    const a = plain(address); need(a && isAddress(a), "address_wrong", address);
+    need(!localOf(a).includes("+"), "address_plus", address);                          // name+shop@ works by itself and is nobody's own
+    const d = one<{ branch: string }>(this.s, "SELECT branch FROM domains WHERE name = ?", domainOf(a)); need(d, "domain_unknown", domainOf(a));
+    return { address: a, branch: d!.branch };
+  }
+  addMailbox(id: string, address: string, name: string, opt: { kind?: MailboxKind; secret?: boolean } = {}): MailboxInfo {
+    const o = this.ours(address);
+    need(/^[a-z0-9][a-z0-9_-]{2,63}$/.test(id), "id_wrong", id); need(!one(this.s, "SELECT 1 FROM addresses WHERE address = ?", o.address), "address_taken", o.address);
+    need(this.limits.mailboxes === null || this.count("SELECT count(*) n FROM mailboxes WHERE state != 'closed'") < this.limits.mailboxes, "mailboxes_full", String(this.limits.mailboxes));
+    this.s.tx(() => {
+      this.s.run("INSERT INTO mailboxes (id, address, name, kind, secret, branch) VALUES (?, ?, ?, ?, ?, ?)", id, o.address, name, opt.kind ?? "person", opt.secret ? 1 : 0, o.branch);
+      this.s.run("INSERT INTO addresses (address, mailbox) VALUES (?, ?)", o.address, id);
+    });
+    return this.mailbox(id);
+  }
+  private info = (r: Record<string, unknown>): MailboxInfo => ({ id: r["id"] as string, address: r["address"] as string, name: r["name"] as string, kind: r["kind"] as MailboxKind, state: r["state"] as MailboxInfo["state"], secret: r["secret"] === 1, branch: r["branch"] as string });
+  mailbox(id: string): MailboxInfo { const r = one(this.s, "SELECT * FROM mailboxes WHERE id = ?", id); need(r, "mailbox_unknown", id); return this.info(r!); }
+  mailboxes(): MailboxInfo[] { return this.s.all("SELECT * FROM mailboxes ORDER BY address").map(this.info); }
+  setState(id: string, state: MailboxInfo["state"]): void { this.mailbox(id); this.s.run("UPDATE mailboxes SET state = ? WHERE id = ?", state, id); }
+  addAlias(mailbox: string, address: string): string {
+    const o = this.ours(address); this.mailbox(mailbox); need(!one(this.s, "SELECT 1 FROM addresses WHERE address = ?", o.address), "address_taken", o.address);
+    this.s.run("INSERT INTO addresses (address, mailbox) VALUES (?, ?)", o.address, mailbox); return o.address;
+  }
+  dropAlias(address: string): void {
+    const a = plain(address); need(!one(this.s, "SELECT 1 FROM mailboxes WHERE address = ?", a), "address_main", a);
+    need(this.s.run("DELETE FROM addresses WHERE address = ? AND mailbox IS NOT NULL", a), "address_unknown", a);
+  }
+  addressesOf(mailbox: string): string[] { return this.s.all<{ address: string }>("SELECT address FROM addresses WHERE mailbox = ? ORDER BY address", mailbox).map((r) => r.address); }
+
+  /** One address that reaches a team. A member is a mailbox of ours, another team, or an outside address. */
+  addTeam(id: string, address: string, name: string, members: string[]): void {
+    const o = this.ours(address); need(!one(this.s, "SELECT 1 FROM addresses WHERE address = ?", o.address), "address_taken", o.address);
+    need(this.limits.teams === null || this.count("SELECT count(*) n FROM teams") < this.limits.teams, "teams_full", String(this.limits.teams));
+    this.s.tx(() => { this.s.run("INSERT INTO teams (id, address, name) VALUES (?, ?, ?)", id, o.address, name); this.s.run("INSERT INTO addresses (address, team) VALUES (?, ?)", o.address, id); this.setMembers(id, members); });
+  }
+  setMembers(team: string, members: string[]): void {
+    const list = [...new Set(members.map((m) => { const a = plain(m); need(a && isAddress(a), "address_wrong", m); return a; }))];
+    this.s.tx(() => { this.s.run("DELETE FROM team_members WHERE team = ?", team); for (const m of list) this.s.run("INSERT INTO team_members (team, member) VALUES (?, ?)", team, m); });
+  }
+
+  /** Where an email to this address goes: the mailboxes of ours, and outside addresses a team holds. `found` false means nobody has it. */
+  route(address: string): { found: boolean; boxes: MailboxInfo[]; outside: string[]; via: "address" | "plus" | "team" | "catch_all" | "" } {
+    const boxes = new Map<string, MailboxInfo>(), outside = new Set<string>(), seen = new Set<string>();
+    let via: "address" | "plus" | "team" | "catch_all" | "" = "";
+    const visit = (addr: string, top: boolean): void => {
+      if (seen.has(addr) || seen.size > 20_000) return; seen.add(addr);                 // a team inside itself ends here
+      let r = one<{ mailbox: string | null; team: string | null }>(this.s, "SELECT mailbox, team FROM addresses WHERE address = ?", addr);
+      if (r && top) via = r.team ? "team" : "address";
+      if (!r) { const p = withoutPlus(addr); if (p.tag) { r = one(this.s, "SELECT mailbox, team FROM addresses WHERE address = ?", p.address); if (r && top) via = "plus"; } }
+      const dom = one<{ catch_all: string | null }>(this.s, "SELECT catch_all FROM domains WHERE name = ?", domainOf(addr));
+      if (!r && dom?.catch_all) { r = { mailbox: dom.catch_all, team: null }; if (top) via = "catch_all"; }
+      if (r?.team) { for (const m of this.s.all<{ member: string }>("SELECT member FROM team_members WHERE team = ? ORDER BY member", r.team)) visit(m.member, false); return; }
+      if (r?.mailbox) { const m = this.mailbox(r.mailbox); if (m.state !== "closed") boxes.set(m.id, m); return; }
+      if (!dom && !top) outside.add(addr);
+    };
+    visit(plain(address), true);
+    return { found: via !== "", boxes: [...boxes.values()], outside: [...outside], via };
+  }
+
+  /** Forwarding goes in levels: billing@ of a product to billing@ of the company, then finance@. Every level keeps its copy. */
+  addStep(from: string, to: string, when: When = "all"): void {
+    const m = this.mailbox(from), t = plain(to); need(t && isAddress(t), "address_wrong", to); need(!this.addressesOf(from).includes(t), "step_to_itself", m.address);
+    this.s.tx(() => {
+      this.s.run("INSERT INTO steps (from_box, to_address, climbs) VALUES (?, ?, ?) ON CONFLICT (from_box, to_address) DO UPDATE SET climbs = excluded.climbs", from, t, when);
+      const n = this.levels(this.root(from)); need(this.limits.levels === null || n <= this.limits.levels, "levels_full", String(this.limits.levels));
+    });
+  }
+  dropStep(from: string, to: string): void { this.s.run("DELETE FROM steps WHERE from_box = ? AND to_address = ?", from, plain(to)); }
+  stepsFrom(id: string): Step[] { return this.s.all<Step>("SELECT from_box AS \"from\", to_address AS \"to\", climbs AS \"when\" FROM steps WHERE from_box = ? ORDER BY to_address", id); }
+  steps(): Step[] { return this.s.all<Step>("SELECT from_box AS \"from\", to_address AS \"to\", climbs AS \"when\" FROM steps ORDER BY from_box, to_address"); }
+  private root(id: string): string[] {
+    const into = new Map<string, string[]>(); for (const x of this.steps()) for (const b of this.route(x.to).boxes) into.set(b.id, [...(into.get(b.id) ?? []), x.from]);
+    const seen = new Set([id]), open = [id]; while (open.length) for (const p of into.get(open.pop()!) ?? []) if (!seen.has(p)) { seen.add(p); open.push(p); }
+    return [...seen];
+  }
+  /** The longest way up from any of these mailboxes, in levels. A circle counts each mailbox once. */
+  levels(from: string[]): number {
+    const far = (id: string, seen: Set<string>): number => {
+      if (seen.size > 60) return 0;
+      let best = 0; for (const x of this.stepsFrom(id)) { const r = this.route(x.to); if (!r.boxes.length) best = Math.max(best, 1); for (const b of r.boxes) if (!seen.has(b.id)) best = Math.max(best, 1 + far(b.id, new Set([...seen, b.id]))); }
+      return best;
+    };
+    return Math.max(0, ...from.map((id) => far(id, new Set([id]))));
+  }
+
+  addPerson(id: string, name: string, about: { role?: string; phone?: string } = {}): void { this.s.run("INSERT INTO people (id, name, role, phone) VALUES (?, ?, ?, ?) ON CONFLICT (id) DO UPDATE SET name = excluded.name, role = excluded.role, phone = excluded.phone", id, name, about.role ?? "", about.phone ?? ""); }
+  person(id: string): { id: string; name: string; role: string; phone: string; state: string } | undefined { return one(this.s, "SELECT * FROM people WHERE id = ?", id); }
+  setPersonState(id: string, state: "on" | "left"): void { this.s.tx(() => { this.s.run("UPDATE people SET state = ? WHERE id = ?", state, id); if (state === "left") this.s.run("DELETE FROM access WHERE person = ?", id); }); }
+  give(person: string, mailbox: string, may: Right): void { need(this.person(person)?.state === "on", "person_unknown", person); this.mailbox(mailbox); need(RIGHTS.includes(may), "right_unknown", may); this.s.run("INSERT INTO access (person, mailbox, may) VALUES (?, ?, ?) ON CONFLICT (person, mailbox) DO UPDATE SET may = excluded.may", person, mailbox, may); }
+  take(person: string, mailbox: string): void { this.s.run("DELETE FROM access WHERE person = ? AND mailbox = ?", person, mailbox); }
+  may(person: string, mailbox: string, what: Right): boolean {
+    const r = one<{ may: Right }>(this.s, "SELECT a.may FROM access a JOIN people p ON p.id = a.person AND p.state = 'on' WHERE a.person = ? AND a.mailbox = ?", person, mailbox);
+    return r !== undefined && RIGHTS.indexOf(r.may) >= RIGHTS.indexOf(what);
+  }
+  mailboxesOf(person: string): MailboxInfo[] { const ids = this.s.all<{ mailbox: string }>("SELECT a.mailbox FROM access a JOIN people p ON p.id = a.person AND p.state = 'on' WHERE a.person = ?", person).map((r) => r.mailbox); return [...pieces(ids)].flatMap((p) => this.s.all(`SELECT * FROM mailboxes WHERE id IN (${marks(p.length)})`, ...p).map(this.info)).sort((a, b) => a.address < b.address ? -1 : 1); }
+
+  /** The first to ask gets it, everyone else hears no (and the first hears yes again after a broken line). This is how a sender gets one automatic answer from a whole ladder. */
+  claim(name: string, mailbox: string, now: number): boolean { this.s.run("INSERT OR IGNORE INTO claims (name, mailbox, at) VALUES (?, ?, ?)", name, mailbox, now); return one<{ mailbox: string }>(this.s, "SELECT mailbox FROM claims WHERE name = ?", name)!.mailbox === mailbox; }
+  tidy(now: number): void { this.s.run("DELETE FROM claims WHERE at < ?", now - 30 * 86_400_000); }
+}
+
+/** Which company a domain belongs to. For the shared domain of free addresses, which company one address belongs to. */
+export class Registry {
+  constructor(private s: Sql) {
+    shape(s, "registry", [["CREATE TABLE domains (name TEXT PRIMARY KEY, company TEXT, shared INTEGER NOT NULL DEFAULT 0)", "CREATE TABLE shared_addresses (address TEXT PRIMARY KEY, company TEXT NOT NULL)"]]);
+  }
+  take(domain: string, company: string): void {
+    const d = asciiDomain(domain); need(d.includes("."), "domain_wrong", domain);
+    const r = one<{ company: string | null; shared: number }>(this.s, "SELECT company, shared FROM domains WHERE name = ?", d); need(!r || r.company === company, "domain_taken", d);
+    if (!r) this.s.run("INSERT INTO domains (name, company) VALUES (?, ?)", d, company);
+  }
+  share(domain: string): void { this.s.run("INSERT INTO domains (name, shared) VALUES (?, 1)", asciiDomain(domain)); }
+  takeAddress(address: string, company: string): void { const a = plain(address); need(one(this.s, "SELECT 1 FROM domains WHERE name = ? AND shared = 1", domainOf(a)), "domain_unknown", domainOf(a)); need(this.s.run("INSERT OR IGNORE INTO shared_addresses (address, company) VALUES (?, ?)", a, company) === 1, "address_taken", a); }
+  companies(): string[] { return this.s.all<{ company: string }>("SELECT company FROM domains WHERE company IS NOT NULL UNION SELECT company FROM shared_addresses ORDER BY 1").map((r) => r.company); }
+  companyOf(address: string): string | null {
+    const a = plain(address), r = one<{ company: string | null; shared: number }>(this.s, "SELECT company, shared FROM domains WHERE name = ?", domainOf(a)); if (!r) return null;
+    if (!r.shared) return r.company;
+    return one<{ company: string }>(this.s, "SELECT company FROM shared_addresses WHERE address = ?", withoutPlus(a).address)?.company ?? null;
+  }
+}
