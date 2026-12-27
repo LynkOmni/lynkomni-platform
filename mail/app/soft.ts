@@ -7,7 +7,7 @@ export function softSpots(s: string): number[] {
 }
 function soften(top: Node): void {
   if (top instanceof Element && top.closest(SKIP)) return; const l: Text[] = [], w = document.createTreeWalker(top, NodeFilter.SHOW_TEXT); for (let n = top instanceof Text ? top : w.nextNode() as Text | null; n; n = w.nextNode() as Text | null) if (LONG.test(n.data) && !n.parentElement?.closest(SKIP)) l.push(n);
-  for (const n of l) for (const at of softSpots(n.data).reverse()) { const rest = n.splitText(at); rest.before(document.createElement("wbr")); }
+  for (const n of l) { if (!softSpots(n.data).length) continue; const p = n.parentElement!; if (/flex|grid/.test(getComputedStyle(p).display)) { const s = document.createElement("span"); n.before(s); s.append(n); } for (const at of softSpots(n.data).reverse()) { const rest = n.splitText(at); rest.before(document.createElement("wbr")); } }
 }
 let on = false;
 /** Watches the whole page once, whatever is drawn into it later. */
