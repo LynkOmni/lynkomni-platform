@@ -7,14 +7,14 @@ import { TAB_WORDS } from "./tidy.js"; import type { Word } from "./words.js";
 export interface Person { id: string; name: string; may: string }
 export interface Info { how: Sorted; tabs: string[]; searches: { id: string; name: string; q: string }[]; steps: Quick[] }
 type Beside = Side & { people: Person[]; me: string };
-export interface DeskHost { t(w: Word, x?: Record<string, string | number>): string; i(name: string, cls?: string): string; when(at: number): string; ask: Ask | undefined; door: Door; real(b: string): string; trouble(a: Answer): void; draw(): void; reading(): void; toast(text: string, undo?: (() => void) | null): void; pop(html: string | null, from?: HTMLElement | null): void }
+export interface DeskHost { t(w: Word, x?: Record<string, string | number>): string; i(name: string, cls?: string): string; when(at: number): string; ask: Ask | undefined; door: Door; real(b: string): string; trouble(a: Answer): void; /** Few choices: one plain list, no tabs. */ simple(): boolean; draw(): void; reading(): void; toast(text: string, undo?: (() => void) | null): void; pop(html: string | null, from?: HTMLElement | null): void }
 const PLAIN: Info = { how: "plain", tabs: ["main"], searches: [], steps: [] };
 
 export class Desk {
   tab = "main"; private info = new Map<string, Info | null>(); private sides = new Map<string, Beside | null>(); private form = ""; private own = true; private text = ""; private edits = ""; private said = 0; private wrote = "";
   constructor(private h: DeskHost) {}
   /** What is known of a mailbox; asked for once, and again after something changed. */
-  of(box: string): Info { if (box === EVERY || !this.h.ask) return PLAIN; if (!this.info.has(box) || this.old.delete(box)) { this.info.set(box, this.info.get(box) ?? null); void this.load(box); } return this.info.get(box) ?? { ...PLAIN, ...this.h.door.sorted?.(box) }; } private old = new Set<string>();
+  of(box: string): Info { if (box === EVERY || !this.h.ask || this.h.simple()) return PLAIN; if (!this.info.has(box) || this.old.delete(box)) { this.info.set(box, this.info.get(box) ?? null); void this.load(box); } return this.info.get(box) ?? { ...PLAIN, ...this.h.door.sorted?.(box) }; } private old = new Set<string>();
   private async load(box: string): Promise<void> { const q = { box: this.h.real(box) }, ask = this.h.ask!, [s, f, k] = await Promise.all([ask("sort", q), ask("searches", q), ask("steps", q)]); const sort = s.v as { how: Sorted; tabs: string[] } | undefined; this.info.set(box, { ...(sort?.how ? sort : { how: "plain" as const, tabs: ["main"] }), searches: Array.isArray(f.v) ? f.v as Info["searches"] : [], steps: Array.isArray(k.v) ? k.v as Quick[] : [] }); this.h.draw(); }
   again(): void { for (const b of this.info.keys()) this.old.add(b); this.h.door.again?.(); }
   /** The list behind a place: a tab of the inbox is a list of its own. */
