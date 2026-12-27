@@ -95,7 +95,8 @@ export const CALLS: Record<string, Call> = {
   "me.back": { fn: "getting_back_in", may: "me", run: (k, a) => k.si.setBack(k.who, a.s("address"), k.now) },
   "me.back.stop": { fn: "getting_back_in", may: "me", run: (k) => k.si.stop(k.who, k.now) },
   "me.photo": { fn: "profile_photo", may: "me", run: async (k, a) => k.co.setPhoto("person", k.who.person, await picture(k, a)) },
-  "me.details": { fn: "assigned_to_staff", may: "me", run: (k) => k.co.details(k.who.person) },
+  /** What stands in the company's signature about this person, and what only the company may change. */
+  "me.details": { fn: "assigned_to_staff", may: "me", run: async (k) => { const { photo: _p, email: _e, ...d } = await k.co.seenAs(k.who.person); return { details: d, locked: await k.co.lockedDetails(), used: await k.co.usedDetails() }; } },
   "me.details.set": { fn: "assigned_to_staff", may: "me", run: (k, a) => k.co.setDetails(k.who.person, a.o("details", 20_000), "self") },
 
   // ---- reading and sorting
@@ -185,7 +186,7 @@ export const CALLS: Record<string, Call> = {
   "files.link.history": { fn: "large_files", may: "read", run: (k, a) => big(k).history(a.s("link")) },
 
   // ---- running the company's mail. It gives no right to read a mailbox.
-  "run": { fn: "admin_page", may: "run", run: async (k) => { const [boxes, domains, steps, masters, people, given, teams] = await Promise.all([k.co.mailboxes(), k.co.domains(), k.co.steps(), k.co.masters(), k.co.people(), k.co.given(), k.co.teams()]); return { me: k.who.person, owner: await k.co.admin(k.who.person) === "owner", boxes: await Promise.all(boxes.map(async (b) => ({ ...ROW(b), addresses: await k.co.addressesOf(b.id) }))), domains, steps, masters: masters.map((m) => ({ id: m.id, name: m.name })), people, given, teams }; } },
+  "run": { fn: "admin_page", may: "run", run: async (k) => { const [boxes, domains, steps, masters, people, given, teams, signs] = await Promise.all([k.co.mailboxes(), k.co.domains(), k.co.steps(), k.co.masters(), k.co.people(), k.co.given(), k.co.teams(), k.co.mastersGiven()]); return { me: k.who.person, owner: await k.co.admin(k.who.person) === "owner", boxes: await Promise.all(boxes.map(async (b) => ({ ...ROW(b), addresses: await k.co.addressesOf(b.id) }))), domains, steps, masters: masters.map((m) => ({ id: m.id, name: m.name })), people, given, teams, signs }; } },
   "run.domain.look": { fn: "delivery_doctor", may: "run", run: async (k, a) => { const d = (await k.co.domains()).find((x) => x.name === a.s("domain", 253)); need(d, "domain_unknown", a.s("domain", 253)); const lines = await lookAt(k.w.dns, d!.name, d!.proof, await k.w.home(d!.name)), mine = d!.state === "on" || lines.find((l) => l.what === "own")!.state === "right"; if (d!.state !== "on" && mine) { await k.w.registry().take(d!.name, k.who.company); await k.co.domainOn(d!.name); } return { on: mine, lines: d!.proof ? lines : lines.filter((l) => l.what !== "own") }; } },
   "run.domain.drop": { fn: "several_domains", may: "run", run: (k, a) => k.co.dropDomain(a.s("domain", 253)) },
   /** A new colleague in one step: their mailbox, their login and the one link that opens it. The link is shown once. */
@@ -215,8 +216,12 @@ export const CALLS: Record<string, Call> = {
   "run.access.take": { fn: "shared_mailboxes", may: "run", run: (k, a) => k.co.take(a.s("person"), a.s("mailbox")) },
   "run.admin": { fn: "admin_page", may: "own", run: (k, a) => k.co.setAdmin(a.s("person"), a.one("kind", ["", "admin", "owner"])) },
   "run.master.save": { fn: "master_signature", may: "run", run: (k, a) => k.co.saveMaster(a.s("id", 60), a.s("name", 200), a.o<Design>("design", 500_000)) },
+  "run.master.look": { fn: "master_signature", may: "run", run: async (k, a) => { const m = (await k.co.masters()).find((x) => x.id === a.s("id")); need(m, "master_unknown", a.s("id")); return { ...m!, html: await shown(k, m!.design, await k.co.seenAs(k.who.person)) }; } },
+  "run.master.show": { fn: "preview_and_test", may: "run", run: async (k, a) => { const p = a.so("person") || k.who.person; need(await k.co.person(p), "person_unknown", p); return { html: await shown(k, checkDesign(a.o<Design>("design", 500_000)), await k.co.seenAs(p)) }; } },
+  "run.master.picture": { fn: "master_signature", may: "run", run: (k, a) => picture(k, a) },
   "run.master.drop": { fn: "master_signature", may: "run", run: (k, a) => k.co.dropMaster(a.s("id")) },
   "run.master.give": { fn: "assigned_to_staff", may: "run", run: (k, a) => k.co.giveMaster(a.s("address"), a.has("master") ? a.s("master") : null, a.has("person") ? a.s("person") : null) },
+  "run.details": { fn: "assigned_to_staff", may: "run", run: async (k, a) => { const p = a.s("person"); need(await k.co.person(p), "person_unknown", p); const { photo: _p, ...d } = await k.co.seenAs(p); return d; } },
   "run.details.set": { fn: "assigned_to_staff", may: "run", run: (k, a) => k.co.setDetails(a.s("person"), a.o("details", 20_000), "company") },
 };
 /** Writes down where the link leads and gives its whole address. The code stands after the #, which no server ever sees. */

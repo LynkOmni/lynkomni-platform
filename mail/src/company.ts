@@ -200,13 +200,22 @@ export class Company {
     const a = address === "*" ? "*" : plain(address); need(a === "*" || one(this.s, "SELECT 1 FROM addresses WHERE address = ?", a), "address_unknown", address); if (master === null) { this.s.run("DELETE FROM master_of WHERE address = ?", a); return; }
     need(one(this.s, "SELECT 1 FROM masters WHERE id = ?", master), "master_unknown", master); need(person === null || this.person(person), "person_unknown", person ?? ""); this.s.run("INSERT INTO master_of (address, master, person) VALUES (?, ?, ?) ON CONFLICT (address) DO UPDATE SET master = excluded.master, person = excluded.person", a, master, person);
   }
+  /** Who gets which design. "*" is everybody without a line of their own. */
+  mastersGiven(): { address: string; master: string; person: string | null }[] { return this.s.all("SELECT address, master, person FROM master_of ORDER BY address"); }
+  /** The details a design is filled with for this person, and the address it would stand under. */
+  seenAs(person: string): Details { return { email: this.ownBox(person)?.address ?? this.loginOf(person), ...this.known(person) }; }
+  lockedDetails(): string[] { return [...new Set(this.masters().flatMap((m) => m.design.locked ?? []))]; }
+  /** The details a design of the company really shows. */
+  usedDetails(): string[] { return [...new Set(this.masters().flatMap((m) => [...JSON.stringify(m.design.columns).matchAll(/\{(\w{1,40})\}/g)].map((x) => x[1]!)))].filter((x) => x !== "photo" && x !== "email"); }
   details(person: string): Details { const r = one<{ data: string }>(this.s, "SELECT data FROM details WHERE person = ?", person); return r ? JSON.parse(r.data) as Details : {}; }
   /** A person changes their own details; the ones the company has locked in any of its designs only the company changes. */
   setDetails(person: string, d: Details, by: "company" | "self"): void {
-    need(this.person(person), "person_unknown", person); const old = this.details(person), locked = new Set(by === "self" ? this.masters().flatMap((m) => m.design.locked ?? []) : []);
-    for (const [k, v] of Object.entries(d)) { need(/^\w{1,40}$/.test(k) && v.length <= 1000, "detail_wrong", k); need(!locked.has(k) || v === (this.known(person)[k] ?? ""), "detail_locked", k); old[k] = v; } this.s.run("INSERT INTO details (person, data) VALUES (?, ?) ON CONFLICT (person) DO UPDATE SET data = excluded.data", person, JSON.stringify(old));
+    need(this.person(person), "person_unknown", person); const old = this.details(person), locked = new Set(by === "self" ? this.lockedDetails() : []);
+    for (const [k, v] of Object.entries(d)) { need(/^\w{1,40}$/.test(k) && v.length <= 1000, "detail_wrong", k); need(!locked.has(k) || v === (this.known(person)[k] ?? ""), "detail_locked", k); old[k] = v; } this.s.run("INSERT INTO details (person, data) VALUES (?, ?) ON CONFLICT (person) DO UPDATE SET data = excluded.data", person, JSON.stringify(old)); for (const k of ["role", "phone"] as const) if (d[k] !== undefined) this.s.run(`UPDATE people SET ${k} = ? WHERE id = ?`, d[k], person);
   }
-  private known(person: string): Details { const p = this.person(person); return p ? { name: p.name, role: p.role, phone: p.phone, photo: this.photo("person", person) ?? "", ...this.details(person) } : {}; }
+  /** The mailbox that is a person's own: the first one made for one person that they look after. */
+  private ownBox(person: string): MailboxInfo | undefined { const l = this.mailboxesOf(person).filter((b) => b.kind === "person" && this.may(person, b.id, "manage")); return l.find((b) => b.address === this.loginOf(person)) ?? l[0]; }
+  private known(person: string): Details { const p = this.person(person), b = p && this.ownBox(person); return p ? { name: p.name, role: p.role, phone: p.phone, photo: this.photo("person", person) ?? (b ? this.photo("mailbox", b.id) : null) ?? "", ...this.details(person) } : {}; }
   setPhoto(kind: "person" | "mailbox", id: string, picture: string | null): void { need(kind === "person" ? this.person(id) : this.mailbox(id), "person_unknown", id); if (picture === null) this.s.run("DELETE FROM photos WHERE owner = ?", `${kind}:${id}`); else this.s.run("INSERT INTO photos (owner, picture) VALUES (?, ?) ON CONFLICT (owner) DO UPDATE SET picture = excluded.picture", `${kind}:${id}`, picture); }
   photo(kind: "person" | "mailbox", id: string): string | null { return one<{ picture: string }>(this.s, "SELECT picture FROM photos WHERE owner = ?", `${kind}:${id}`)?.picture ?? null; }
   /** The company's signature for this address, filled in. Null when the company has none for it: then the mailbox's own one is used. */

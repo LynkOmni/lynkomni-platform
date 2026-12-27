@@ -11,6 +11,7 @@ import { FUNCTIONS } from "../src/plan.generated.js";
 import { FileSql } from "../hosts/node/store.js";
 import { far, type House } from "../hosts/node/house.js";
 import { bytes, house, mail, PASS, pic, PNG, T0, text, who } from "./help.js";
+import { NO_DESIGN } from "../src/signature.js";
 import { Phone } from "./phone.js";
 import { NotNow, webDns, type Dns } from "../src/dns.js";
 import { apart, cutLinks, NetDoor, plainOf } from "../app/net.js";
@@ -179,4 +180,15 @@ test("following an email: the way it took and why one failed, without a word of 
   const g = await x.ask("run.follow", a.token, { address: "bills@bank.example", other: "Shop@out.example" }), l = v<{ mine: boolean; proven: boolean; here: { address: string; place: string; read: boolean }[] }[]>(g); assert.equal(l.length, 1); assert.deepEqual(l[0]!.here, [{ address: "bills@bank.example", place: "inbox", read: false }, { address: a.login, place: "inbox", read: false }]); assert.ok(!JSON.stringify(g.body).includes("Secret"));
   const box = x.h.mailboxHere("c1", "bills"); box.news("f1", [{ address: "gone@out.example", state: "refused", code: 550, words: "5.1.1 No such user" }], x.clock.now); says(await x.ask("run.follow", a.token, { address: "nobody@bank.example", other: "shop@out.example" }), "address_unknown"); says(await x.ask("run.follow", a.token, { address: "bills@bank.example", other: "" }), "address_wrong");
   const w = (code: number, words: string, state = "refused"): string => whyOf({ state, code, words }); assert.deepEqual([w(550, "5.1.1 No such user"), w(552, "5.2.2 Mailbox full"), w(552, "5.3.4 message size exceeds limit"), w(554, "5.7.1 blocked by policy"), w(451, "try later", "late"), w(0, "", "there"), w(599, "odd")], ["nobody", "full", "large", "blocked", "late", "", "other"]);
+});
+test("One signature for the company: drawn once, seen as each person, given to everybody or one address, and only its open details are a person's own", async () => {
+  const x = home(), a = await company(x, "c1", "bank.example"), run = async <T>(name: string, args: Args = {}): Promise<T> => v<T>(await x.ask(name, a.token, args)), at = "ama@bank.example"; const box = (await run<{ boxes: { id: string }[] }>("me")).boxes[0]!.id;
+  const design = { ...NO_DESIGN, locked: ["role"], columns: [[{ kind: "picture", key: "{photo}", width: 72, alt: "{name}" }], [{ kind: "text", text: "{name}" }, { kind: "text", text: "{role}" }, { kind: "text", text: "Tel {phone}" }, { kind: "text", text: "{email}" }]] };
+  await run("run.person.add", { id: "kofi", name: "Kofi Boateng", login: "kofi@home.example", role: "Sales" }); await run("photo", { box, picture: btoa(String.fromCharCode(...PNG)) });
+  const mine = await run<{ html: string }>("run.master.show", { design }), his = await run<{ html: string }>("run.master.show", { design, person: "kofi" }); assert.match(mine.html, /data:image\/png/); assert.match(his.html, /Kofi Boateng[^]*Sales/); assert.doesNotMatch(his.html, /<img|Tel|\{/); says(await x.ask("run.master.show", a.token, { design, person: "nobody" }), "person_unknown");
+  await run("run.master.save", { id: "m1", name: "Everybody", design }); assert.equal((await run<{ signs: object[] }>("run")).signs.length, 0); assert.equal((await run<{ firm: string | null }>("signatures.look", { box, address: at })).firm, null, "a design nobody was given changes nothing");
+  await run("run.master.give", { address: "*", master: "m1" }); assert.deepEqual((await run<{ signs: object[] }>("run")).signs.map((g) => ({ ...g })), [{ address: "*", master: "m1", person: null }]); const own = await run<{ details: Args; locked: string[]; used: string[] }>("me.details"); assert.deepEqual([own.locked, own.used], [["role"], ["name", "role", "phone"]]); assert.equal(own.details["photo"], undefined);
+  says(await x.ask("me.details.set", a.token, { details: { role: "President" } }), "detail_locked"); await run("me.details.set", { details: { phone: "+237 1" } }); await run("run.details.set", { person: "ama", details: { role: "Director" } }); assert.match((await run<{ firm: string }>("signatures.look", { box, address: at })).firm, /Director[^]*Tel \+237 1[^]*ama@bank\.example/);
+  assert.equal((await run<{ people: { id: string; role: string }[] }>("run")).people.find((p) => p.id === "ama")!.role, "Director", "the list of people says the same"); assert.equal((await run<{ design: { locked: string[] } }>("run.master.look", { id: "m1" })).design.locked[0], "role");
+  await run("run.master.give", { address: "*" }); assert.equal((await run<{ firm: string | null }>("signatures.look", { box, address: at })).firm, null); await run("run.master.drop", { id: "m1" }); says(await x.ask("run.master.look", a.token, { id: "m1" }), "master_unknown");
 });
