@@ -28,3 +28,13 @@ declare module "node:zlib" { export function deflateRawSync(b: Uint8Array): Uint
 declare function setTimeout(f: () => void, ms: number): { unref(): void };
 declare const process: { env: Record<string, string | undefined>; memoryUsage(): { rss: number } };
 declare module "node:crypto" { export function createHash(a: string): { update(b: Uint8Array): { digest(e: "hex"): string } }; }
+declare module "node:http" {
+  import type { Socket } from "node:net";
+  export interface Incoming extends AsyncIterable<Uint8Array> { method?: string; url?: string; headers: Record<string, string | string[] | undefined>; statusCode?: number; socket: Socket; destroy(): void; on(e: "data", f: (b: Uint8Array) => void): this; on(e: "end", f: () => void): this; on(e: "error", f: (e: Error) => void): this }
+  export interface Outgoing { writeHead(s: number, h?: Record<string, string | string[]>): void; end(b?: Uint8Array | string): void; readonly headersSent: boolean }
+  export interface Server { listen(port: number, host: string, f: () => void): this; close(f?: () => void): this; closeAllConnections(): void; address(): { port: number } }
+  export interface Asking { on(e: "timeout", f: () => void): this; on(e: "error", f: (e: Error) => void): this; end(): void; destroy(): void }
+  export type AskOptions = { method: string; headers: Record<string, string>; timeout: number; lookup: (h: string, o: { all?: boolean }, done: (e: Error | null, a: string | { address: string; family: number }[], f?: number) => void) => void };
+  export function createServer(f: (q: Incoming, a: Outgoing) => void): Server; export function request(u: URL, o: AskOptions, f: (r: Incoming) => void): Asking;
+}
+declare module "node:https" { export { request } from "node:http"; }

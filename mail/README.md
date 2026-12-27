@@ -23,5 +23,5 @@ Who may send for whom is checked in `proof.ts`. Every email has one name, made f
 
 ## Try it
 ```
-tsc -p mail && node --test "mail/dist/test/*.test.js"
+tsc -p mail && node --test "mail/dist/mail/test/*.test.js"
 ```

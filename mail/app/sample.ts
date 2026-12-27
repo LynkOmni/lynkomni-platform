@@ -1,4 +1,6 @@
 /** Made-up mail, kept in the page: every person, company and address is invented. It answers like the engine does, so the screens can be tried. */
+import { clean, snippet } from "./door.js";
+export { snippet };
 import type { Act, Box, Conv, Door, Draft, FileChip, Msg, News, Who } from "./door.js";
 const MIN = 60_000, HOUR = 60 * MIN, DAY = 24 * HOUR, KB = 1024, MB = 1024 * KB;
 const who = (name: string, email: string): Who => ({ name, email });
@@ -48,8 +50,6 @@ export function sampleMail(now: number): Conv[] {
     conv(now, "Minutes of the December meeting", [{ f: P.lena, ago: 16 * DAY, html: ways("The minutes are attached. Next meeting on the 14th."), files: [file("Minutes.docx", 64 * KB, "doc")] }], { place: "archive", labels: ["Team"] }),
   ];
 }
-const clean = (h: string): string => h.replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/\s+/g, " ").trim();
-export const snippet = (c: Conv): string => clean(c.msgs.at(-1)?.html ?? "");
 const last = (c: Conv): number => c.msgs.at(-1)?.at ?? 0;
 
 export class SampleDoor implements Door {

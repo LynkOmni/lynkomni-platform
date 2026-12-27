@@ -1,6 +1,7 @@
 /** The one door between a mail screen and the engine. Every question a screen may ask is a line in CALLS, with the function of the plan it belongs to and who may ask it.
  * Each app has its own copy of this program, its own storage, logins and keys, and knows from birth which app it is: the sold app answers only what the plan marks for it,
  * and whatever isn't listed doesn't exist for it. Nothing here reaches from one app into the other. */
+import { pictureFrom, type Fetcher } from "./outside.js";
 import { MailError, type Company, type Limits, type MailboxInfo, type MailboxKind, type Right, type When } from "./company.js";
 import { UNDO_MS, type Action, type Mailbox, type MessageRow, type Pick } from "./mailbox.js";
 import type { Keeper } from "./store.js";
@@ -22,6 +23,8 @@ export type AppKind = "own" | "sold";
 /** Free 0, Plus 1, Pro 2, Max 3; null is the group's own app, which has no tiers. */
 export type Tier = 0 | 1 | 2 | 3 | null;
 export interface ApiWorld {
+  /** Asks an address on the internet for a picture. */
+  fetcher: Fetcher;
   signin(shard: string): Far<SignIn>; company(id: string): Far<Company>; mailbox(company: string, id: string): Far<Mailbox>; shares(company: string, id: string): Far<Shares>; keeper(company: string, branch: string): Keeper;
   wake(company: string, mailbox: string): Promise<void>; tier(company: string): Promise<Tier>;
   /** Puts a warning into one mailbox of the person, once, however often it is asked. */
@@ -63,7 +66,8 @@ const ROW = (m: MailboxInfo): object => ({ id: m.id, address: m.address, name: m
 /** Every question both apps may be asked. An app adds its own beside these when it is made; the sold app's are marked for it in the plan. */
 export const CALLS: Record<string, Call> = {
   // ---- me
-  "me": { fn: "many_mailboxes", may: "me", run: async (k) => { const p = await k.co.person(k.who.person), l = await k.co.mailboxesOf(k.who.person); return { name: p?.name ?? "", login: (await k.si.who(k.who.login)).name, device: k.who.device, careful: k.who.careful, runs: await k.co.admin(k.who.person), recovery: await k.si.recovery(k.who.login), boxes: await Promise.all(l.filter((m) => m.state !== "closed").map(async (m) => ({ ...ROW(m), addresses: await k.co.addressesOf(m.id), photo: !!await k.co.photo("mailbox", m.id), may: { answer: await k.co.may(k.who.person, m.id, "answer"), manage: await k.co.may(k.who.person, m.id, "manage") } }))) }; } },
+  "me.look": { fn: "light_and_dark", may: "me", run: (k, a) => k.co.setLook(k.who.person, a.o<Record<string, unknown>>("look", 20_000)) },
+  "me": { fn: "many_mailboxes", may: "me", run: async (k) => { const p = await k.co.person(k.who.person), l = await k.co.mailboxesOf(k.who.person); return { look: await k.co.look(k.who.person), name: p?.name ?? "", login: (await k.si.who(k.who.login)).name, device: k.who.device, careful: k.who.careful, runs: await k.co.admin(k.who.person), recovery: await k.si.recovery(k.who.login), boxes: await Promise.all(l.filter((m) => m.state !== "closed").map(async (m) => ({ ...ROW(m), addresses: await k.co.addressesOf(m.id), photo: !!await k.co.photo("mailbox", m.id), may: { answer: await k.co.may(k.who.person, m.id, "answer"), manage: await k.co.may(k.who.person, m.id, "manage") } }))) }; } },
   "me.ways": { fn: "two_step_sign_in", may: "me", run: (k) => k.si.ways(k.who.login) },
   "me.devices": { fn: "two_step_sign_in", may: "me", run: async (k) => (await k.si.sessions(k.who.login)).map((s) => ({ ...s, here: s.id === k.who.id })) },
   "me.history": { fn: "record_of_actions", may: "me", run: (k) => k.si.history(k.who.login) },
@@ -219,9 +223,15 @@ export class Api {
     const u = new URL(r.url), jar = new Map((r.headers.get("cookie") ?? "").split(/;\s*/).map((c) => [c.slice(0, c.indexOf("=")), c.slice(c.indexOf("=") + 1)] as const)), token = jar.get("__Host-mail") ?? "", where: Where = { device: o.device, known: jar.get("__Host-mail-device") ?? "", net: o.ip }, head = { "cache-control": "private, no-store", "x-content-type-options": "nosniff", "referrer-policy": "no-referrer", "cross-origin-resource-policy": "same-origin" }, say = (g: Given): Response => { const h = new Headers({ ...head, "content-type": "application/json; charset=utf-8" }), hold = (n: string, v: string, age: number): void => h.append("set-cookie", `${n}=${v}; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age=${age}`); if (g.token !== undefined) hold("__Host-mail", g.token, g.token ? 180 * 86_400 : 0); if (g.known) hold("__Host-mail-device", g.known, 400 * 86_400); return new Response(JSON.stringify(g.body), { status: g.status, headers: h }); };
     const wrong = (status: number, error: string): Response => say({ status, body: { error, detail: "" } });
     if (r.method === "GET" && u.pathname === "/api/file") { const g = await this.file(token, where, u.searchParams); return g instanceof Response ? g : say(g); }
+    if (r.method === "GET" && u.pathname === "/api/picture") { const g = await this.picture(token, where, u.searchParams); return g instanceof Response ? g : say(g); }
     if (r.method !== "POST" || !u.pathname.startsWith("/api/")) return wrong(405, "not_there"); if (r.headers.get("origin") !== new URL(o.site).origin) return wrong(403, "not_from_here"); const name = u.pathname.slice(5);
     if (name === "upload" || name === "piece") return this.take(name, token, where, u.searchParams, r, say);
     if (!(r.headers.get("content-type") ?? "").startsWith("application/json")) return wrong(415, "asked_wrong"); if (Number(r.headers.get("content-length") ?? 0) > MOST_ASKED) return wrong(413, "too_large"); const text = await r.text(); if (text.length > MOST_ASKED) return wrong(413, "too_large"); let args: unknown; try { args = JSON.parse(text || "{}"); } catch { return wrong(400, "asked_wrong"); } if (!args || typeof args !== "object" || Array.isArray(args)) return wrong(400, "asked_wrong"); return say(await this.ask({ name, args: args as Args, token, where }));
+  }
+  /** A picture from outside: only one that this very email shows, fetched by us, so the sender learns nothing about the reader. */
+  private async picture(token: string, where: Where, p: URLSearchParams): Promise<Response | Given> {
+    let url = ""; const call: Call = { fn: "tracker_blocking", may: "read", run: async (k, a) => { const mail = readMail(await rawOf(k, await message(k, a.s("id")))), want = a.s("url", 4000); need(clean(mail.html, { pictures: "ask" }).pictures.includes(want), "picture_unknown"); url = want; } }, g = await this.ask({ name: "picture", token, where, args: { box: p.get("box") ?? "", id: p.get("id") ?? "", url: p.get("url") ?? "" } }, call); if (g.status !== 200) return g;
+    try { const f = await pictureFrom(url, this.w.fetcher); return new Response(f.bytes as Uint8Array<ArrayBuffer>, { headers: { "content-type": f.type, "content-security-policy": "default-src 'none'; sandbox", "x-content-type-options": "nosniff", "cache-control": "private, max-age=86400", "cross-origin-resource-policy": "same-origin" } }); } catch { return { status: 404, body: { error: "picture_gone", detail: "" } }; }
   }
   /** A file inside an email. Only pictures of a known kind open in the page; everything else is saved, and none of it can run. */
   private async file(token: string, where: Where, p: URLSearchParams): Promise<Response | Given> {

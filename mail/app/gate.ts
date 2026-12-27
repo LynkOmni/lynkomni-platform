@@ -7,9 +7,8 @@ import { passwordCheck } from "../../ts/src/waysin.js";
 import { qrSvg } from "../../ts/src/qr.js";
 import { esc, type Bag } from "./app.js";
 import { EN, type Word } from "./words.js";
+import type { Answer, Ask } from "./door.js"; export type { Answer, Ask };
 
-export interface Answer { v?: unknown; error?: string; detail?: string }
-export type Ask = (name: string, args?: Record<string, unknown>) => Promise<Answer>;
 /** What the device itself can do with keys. A browser without them simply doesn't offer them. */
 export interface Keys { can: boolean; get(q: { challenge: string; rp: string; keys: string[] }): Promise<object>; make(q: { challenge: string; rp: string; user: string; keys: string[] }, name: string): Promise<object> }
 const raw = (s: string): Uint8Array<ArrayBuffer> => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0)), text = (b: ArrayBuffer): string => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");

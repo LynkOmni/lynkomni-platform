@@ -2,7 +2,8 @@
 import { buildMail } from "./build.js";
 import { NO_PROOF, toParcel } from "./parcel.js";
 import type { ApiWorld, Tier } from "./api.js";
-import type { Far, World } from "./post.js";
+import type { Far, Outgoing, World } from "./post.js";
+import type { Fetcher } from "./outside.js";
 import type { Notice, SignIn, Told } from "./signin.js";
 import type { Shares } from "./share.js";
 import { escapeText } from "./clean.js";
@@ -22,10 +23,15 @@ const WORDS: Record<Notice, [string, string]> = {
 };
 export function noticeWords(t: Pick<Told, "what" | "device">): { subject: string; text: string } { const f = (s: string): string => s.replace("{device}", t.device.replace(/[\x00-\x1f]/g, " ") || "another device"); return { subject: f(WORDS[t.what][0]), text: f(WORDS[t.what][1]) }; }
 
-export interface Beside { app: string; site: string; signin(shard: string): Far<SignIn>; shares(company: string, mailbox: string): Far<Shares>; tier(company: string): Promise<Tier>; wayBack(to: string, code: string, opens: number): Promise<void>; now?(): number; broke?(ref: string, e: unknown): void }
+/** The email that carries a way back in. It goes to the person's address outside and says when it opens. */
+export function wayBackMail(x: { app: string; site: string }, to: string, code: string, opens: number, now: number): Outgoing {
+  const host = new URL(x.site).hostname, link = `${new URL(x.site).origin}/#back=${code}`, hours = Math.max(0, Math.round((opens - now) / 3_600_000)), say = [`Somebody asked for a way back into your ${x.app} account.`, `If this was you, open this link in ${hours} hours, on the device you use most:`, link, "The link alone opens nothing: you still need your passkey, your authenticator code or a backup code.", "If this wasn't you, do nothing. Your account stays closed to whoever asked."];
+  return { key: `back:${code.slice(0, 12)}`, mailbox: "security", from: `security@${host}`, to: [to], raw: buildMail({ from: { name: x.app, address: `security@${host}` }, to: [{ name: "", address: to }], subject: `Your way back into ${x.app}`, text: say.join("\n\n"), html: say.map((l) => `<p>${l === link ? `<a href="${escapeText(link)}">${escapeText(link)}</a>` : escapeText(l)}</p>`).join(""), date: now, mid: `back.${code.slice(3, 15)}@${host}`, more: [["Auto-Submitted", "auto-generated"]] }) };
+}
+export interface Beside { app: string; site: string; signin(shard: string): Far<SignIn>; shares(company: string, mailbox: string): Far<Shares>; fetcher?: Fetcher; tier(company: string): Promise<Tier>; wayBack(to: string, code: string, opens: number): Promise<void>; now?(): number; broke?(ref: string, e: unknown): void }
 export function apiWorld(w: World, x: Beside): ApiWorld {
   const host = new URL(x.site).hostname;
-  return { signin: x.signin, shares: x.shares, tier: x.tier, wayBack: x.wayBack, company: (id) => w.company(id), mailbox: (c, id) => w.mailbox(c, id), keeper: (c, b) => w.keeper(c, b), wake: (c, id) => w.wake(c, id), now: x.now ?? Date.now, broke: x.broke ?? ((ref, e) => console.error("mail", ref, e)),
+  return { fetcher: x.fetcher ?? (async () => { throw new Error("no_outside"); }), signin: x.signin, shares: x.shares, tier: x.tier, wayBack: x.wayBack, company: (id) => w.company(id), mailbox: (c, id) => w.mailbox(c, id), keeper: (c, b) => w.keeper(c, b), wake: (c, id) => w.wake(c, id), now: x.now ?? Date.now, broke: x.broke ?? ((ref, e) => console.error("mail", ref, e)),
     warn: async (company, mailbox, key, t) => {
       const box = await w.company(company).mailbox(mailbox), s = noticeWords(t), from = { name: x.app, address: `security@${host}` }, raw = buildMail({ from, to: [{ name: box.name, address: box.address }], subject: s.subject, text: s.text, html: `<p>${escapeText(s.text)}</p>`, date: t.at, mid: `warning.${key}@${host}`, more: [["Auto-Submitted", "auto-generated"]] });
       const { parcel } = await toParcel(raw, "", { ...NO_PROOF, spf: "pass", dkim: "pass", dmarc: "pass", seals: [host] }, t.at), k = w.keeper(company, box.branch), at = k.key(parcel.family); await k.hold(at, mailbox, t.at); await k.save(at, raw);

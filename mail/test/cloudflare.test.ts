@@ -2,12 +2,14 @@
  * machines that forget everything but their database, and calls that travel as text. The real service has not been tried yet. */
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import worker, { make, cloudProof, OutboxMachine, CompanyMachine, MailboxMachine, RegistryMachine, type Bucket, type CloudMail, type Env, type Namespace, type State, type Storage } from "../hosts/cloudflare/worker.js";
+import worker, { make, cloudProof, OutboxMachine, CompanyMachine, MailboxMachine, RegistryMachine, SharesMachine, SignInMachine, type Bucket, type CloudMail, type Env, type Namespace, type State, type Storage } from "../hosts/cloudflare/worker.js";
 import { FileSql } from "../hosts/node/store.js";
 import type { Value } from "../src/store.js";
 import { bytes, mail, text, who } from "./help.js";
 import { LADDER, PARTS, idOf } from "./sample.js";
 import { readMail } from "../src/mime.js";
+import { shardOf } from "../src/api.js";
+import { totp } from "../src/signin.js";
 
 class Store implements Storage {
   private db = new FileSql(":memory:"); at: number | null = null;
@@ -71,4 +73,12 @@ test("sending on Cloudflare: nothing leaves until it is set up; then once each, 
     const id = ((await x.ask(x.mailbox, "co/ama", "search", "offer", { now: Date.now() })) as { rows: { id: string }[] }).rows[0]!.id, trips = async (): Promise<string[]> => ((await x.ask(x.mailbox, "co/ama", "trips", id)) as { address: string; state: string }[]).map((t) => `${t.address} ${t.state}`);
     assert.deepEqual(await trips(), ["bad@y.example refused", "busy@y.example going", "eve@y.example going"]); assert.equal(await x.ask(x.outbox, "co/ama", "heard", "<eve@y.example>", "there", 250, "ok"), true); assert.equal(await x.ask(x.outbox, "co/ama", "heard", "<eve@y.example>", "never", 550, "no"), false); soon(); await x.settle(); assert.deepEqual((await trips())[2], "eve@y.example there");
   } finally { make.message = real; }
+});
+
+test("the web side on Cloudflare: nothing until it is set up, then sign in, a file up in pieces of bytes, and reading", async () => {
+  const x = cloud(), SITE = "https://mail.x.example", signin = new Space((s, e) => new SignInMachine(s, e) as unknown as M, () => x.env), shares = new Space((s, e) => new SharesMachine(s, e) as unknown as M, () => x.env); let jar = ""; const go = (path: string, body?: unknown, raw?: Uint8Array): Promise<Response> => worker.fetch(new Request(`${SITE}${path}`, body === undefined && !raw ? { headers: { cookie: jar } } : { method: "POST", headers: { origin: SITE, cookie: jar, "content-type": raw ? "application/octet-stream" : "application/json" }, body: raw ? raw as Uint8Array<ArrayBuffer> : JSON.stringify(body) }), x.env);
+  assert.equal((await go("/")).status, 404); Object.assign(x.env, { SITE, APP: "Mail", SIGNIN: signin, SHARES: shares, ASSETS: { fetch: async () => new Response("<script>1</script>") } }); assert.equal((await go("/")).status, 200);
+  await x.ask(x.registry, "all", "take", "x.example", "co"); await x.ask(x.company, "co", "addDomain", "x.example"); await x.ask(x.company, "co", "addPerson", "ama", "Ama"); await x.ask(x.company, "co", "addMailbox", "ama", "ama@x.example", "Ama", { kind: "person" }); await x.ask(x.company, "co", "give", "ama", "ama", "manage"); const place = await shardOf("ama@x.example"), code = await x.ask(signin, place, "add", `${place}-co-ama`, "ama@x.example", { company: "co", person: "ama" }, Date.now());
+  const v = async (r: Response): Promise<unknown> => { for (const c of r.headers.getSetCookie()) jar = [...jar.split("; ").filter((y) => y && !y.startsWith(c.slice(0, c.indexOf("=") + 1))), c.split(";")[0]!].join("; "); const b = await r.json() as { v?: unknown; error?: string }; assert.equal(b.error, undefined, JSON.stringify(b)); return b.v; }; await v(await go("/api/in.first", { place, code, password: "four plain words here" })); const { secret } = await v(await go("/api/me.totp.start", {})) as { secret: string }; await v(await go("/api/me.totp.finish", { code: await totp(secret, Math.floor(Date.now() / 30_000)) }));
+  const data = new Uint8Array(300_000).map((_y, i) => i % 251), f = await v(await go("/api/files.begin", { box: "ama", name: "plan.pdf", type: "application/pdf", size: data.length })) as { id: string }; signin.forget(); shares.forget(); await v(await go(`/api/piece?box=ama&id=${f.id}&n=0`, undefined, data)); const l = await v(await go("/api/files", { box: "ama" })) as { id: string; size: number }[]; assert.ok(l.some((y) => y.id === f.id && y.size === data.length)); assert.equal(((await v(await go("/api/me", {}))) as { name: string }).name, "Ama");
 });

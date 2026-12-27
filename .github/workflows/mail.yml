@@ -9,7 +9,7 @@ jobs:
   engine:                      # the owner's hard tests run at their full size
     runs-on: ubuntu-24.04
     timeout-minutes: 15
-    steps: [{uses: actions/checkout@v7}, {uses: actions/setup-node@v7, with: {node-version: "22"}}, {run: cd ts && npm install}, {run: node mail/plan.mjs --check}, {run: ts/node_modules/.bin/tsc -p mail && node --test "mail/dist/test/*.test.js"}]
+    steps: [{uses: actions/checkout@v7}, {uses: actions/setup-node@v7, with: {node-version: "22"}}, {run: cd ts && npm install}, {run: node mail/plan.mjs --check}, {run: ts/node_modules/.bin/tsc -p mail && node --test "mail/dist/mail/test/*.test.js"}]
   screens:                     # the mail screens in the three browser engines: phone, tablet and computer, upright and sideways, light and dark; the pictures are kept a week
     strategy: {fail-fast: false, matrix: {engine: [chromium, webkit, firefox]}}
     runs-on: ubuntu-24.04

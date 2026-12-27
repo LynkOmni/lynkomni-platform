@@ -4,5 +4,5 @@
   "private": true,
   "type": "module",
   "description": "The mail engine. One engine makes two apps: the group's own mail, and the mail app for customers. It runs on Cloudflare and on an ordinary server, and needs nothing else of LynkOmni to run.",
-  "scripts": { "build": "tsc -p .", "test": "tsc -p . && node --test \"dist/test/*.test.js\"" }
+  "scripts": { "build": "tsc -p .", "test": "tsc -p . && node --test \"dist/mail/test/*.test.js\"" }
 }

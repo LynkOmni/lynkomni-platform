@@ -32,7 +32,7 @@ const SHAPE = [[
   "CREATE TABLE photos (owner TEXT PRIMARY KEY, picture TEXT NOT NULL)",
   "CREATE TABLE masters (id TEXT PRIMARY KEY, name TEXT NOT NULL, data TEXT NOT NULL)",
   "CREATE TABLE master_of (address TEXT PRIMARY KEY, master TEXT NOT NULL, person TEXT)",
-], ["CREATE TABLE admins (person TEXT PRIMARY KEY, kind TEXT NOT NULL)"]];
+], ["CREATE TABLE admins (person TEXT PRIMARY KEY, kind TEXT NOT NULL)"], ["CREATE TABLE looks (person TEXT PRIMARY KEY, data TEXT NOT NULL)"]];
 export interface Limits { mailboxes: number | null; domains: number | null; levels: number | null; teams: number | null; catch_all: boolean; masters: number | null }
 export const NO_LIMITS: Limits = { mailboxes: null, domains: null, levels: null, teams: null, catch_all: true, masters: null };
 
@@ -142,6 +142,9 @@ export class Company {
   person(id: string): { id: string; name: string; role: string; phone: string; state: string } | undefined { return one(this.s, "SELECT * FROM people WHERE id = ?", id); }
   setPersonState(id: string, state: "on" | "left"): void { if (state === "left" && this.admin(id)) this.setAdmin(id, ""); this.s.tx(() => { this.s.run("UPDATE people SET state = ? WHERE id = ?", state, id); if (state === "left") this.s.run("DELETE FROM access WHERE person = ?", id); }); }
   /** Who may run the company's mail. Running it never opens a mailbox: that is a right of its own. There is always one owner. */
+  /** How a person likes their mail to look, on every device they use. The screens decide what is in it. */
+  look(person: string): Record<string, unknown> { return JSON.parse(one<{ data: string }>(this.s, "SELECT data FROM looks WHERE person = ?", person)?.data ?? "{}") as Record<string, unknown>; }
+  setLook(person: string, look: Record<string, unknown>): void { const t = JSON.stringify(look); need(t.length <= 20_000, "too_large"); this.s.run("INSERT INTO looks (person, data) VALUES (?, ?) ON CONFLICT (person) DO UPDATE SET data = excluded.data", person, t); }
   admin(person: string): "" | "admin" | "owner" { return one<{ kind: "admin" | "owner" }>(this.s, "SELECT a.kind FROM admins a JOIN people p ON p.id = a.person AND p.state = 'on' WHERE a.person = ?", person)?.kind ?? ""; }
   admins(): { person: string; kind: string }[] { return this.s.all("SELECT person, kind FROM admins ORDER BY kind DESC, person"); }
   setAdmin(person: string, kind: "" | "admin" | "owner"): void { need(this.person(person)?.state === "on", "person_unknown", person); need(kind === "owner" || this.admin(person) !== "owner" || this.admins().filter((a) => a.kind === "owner").length > 1, "last_owner", person); if (kind) this.s.run("INSERT INTO admins (person, kind) VALUES (?, ?) ON CONFLICT (person) DO UPDATE SET kind = excluded.kind", person, kind); else this.s.run("DELETE FROM admins WHERE person = ?", person); }

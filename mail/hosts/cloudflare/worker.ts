@@ -1,12 +1,19 @@
 /** The same engine on Cloudflare. Email Routing hands each email to `email()`. Every mailbox and company is a small machine with a
  * database of its own (a Durable Object), the originals lie in R2, and an alarm wakes a mailbox when it has something to do. */
+import { Api } from "../../src/api.js";
+import { apiWorld, wayBackMail } from "../../src/notice.js";
+import { SignIn } from "../../src/signin.js";
+import { Shares } from "../../src/share.js";
+import { Front } from "../../src/front.js";
+import { readUpTo, type Fetcher } from "../../src/outside.js";
+import { lynkRule } from "../rule.js";
 import { Company, Registry, NO_LIMITS } from "../../src/company.js";
 import { Mailbox } from "../../src/mailbox.js";
 import { PostRoom, type Far, type Outgoing, type World } from "../../src/post.js";
 import { Keeper, type Blobs, type Sql, type Value } from "../../src/store.js";
 import { NO_PROOF, type Proof, type Verdict } from "../../src/parcel.js";
 import { headerOf, readMail } from "../../src/mime.js";
-import { join } from "../../src/bytes.js";
+import { base64, join, unbase64, utf8 } from "../../src/bytes.js";
 import { Office, type Carrier } from "../../src/office.js";
 import { Outbox, type Answer, type Load } from "../../src/outbox.js";
 import { domainOf } from "../../src/address.js";
@@ -20,7 +27,10 @@ export interface Namespace { idFromName(n: string): unknown; get(id: unknown): S
 export interface Bucket { put(k: string, b: Uint8Array, o?: { onlyIf?: { etagDoesNotMatch: string } }): Promise<unknown>; get(k: string): Promise<{ arrayBuffer(): Promise<ArrayBuffer> } | null>; delete(k: string): Promise<void>; list(o: { prefix: string; limit?: number; cursor?: string }): Promise<{ objects: { key: string }[]; truncated: boolean; cursor?: string }> }
 /** Cloudflare Email Service. While this binding is not set up, nothing can leave. */
 export interface Sender { send(m: unknown): Promise<{ messageId?: string }> }
-export interface Env { OUTBOX?: Namespace; SENDER?: Sender; MAILBOX: Namespace; COMPANY: Namespace; REGISTRY: Namespace; MAIL: Bucket }
+/** The page itself, put beside the worker when it is set up. */
+export interface Assets { fetch(r: Request): Promise<Response> }
+/** SITE is the address people type, APP the name they see, KIND which of the two apps this is. Without them there is no web side at all. */
+export interface Env { SITE?: string; APP?: string; KIND?: "own" | "sold"; ASSETS?: Assets; SIGNIN?: Namespace; SHARES?: Namespace; OUTBOX?: Namespace; SENDER?: Sender; MAILBOX: Namespace; COMPANY: Namespace; REGISTRY: Namespace; MAIL: Bucket }
 export interface CloudMail { from: string; to: string; raw: ReadableStream<Uint8Array>; rawSize: number; setReject(why: string): void }
 
 export class CloudSql implements Sql {
@@ -38,10 +48,12 @@ export class CloudBlobs implements Blobs {
   async del(k: string): Promise<void> { await this.b.delete(k); }
   async list(prefix: string, limit = 100_000): Promise<string[]> { const out: string[] = []; let cursor: string | undefined; do { const r = await this.b.list({ prefix, limit: Math.min(1000, limit - out.length), ...(cursor ? { cursor } : {}) }); out.push(...r.objects.map((o) => o.key)); cursor = r.truncated ? r.cursor : undefined; } while (cursor && out.length < limit); return out; }
 }
+/** Calls between machines travel as text, so the bytes of a file are written as text on the way and are bytes again on the other side. */
+const pack = (x: unknown): string => JSON.stringify(x, (_k, v: unknown) => v instanceof Uint8Array ? { "\u0000bytes": base64(v) } : v), unpack = (t: string): unknown => JSON.parse(t, (_k, v: unknown) => v && typeof v === "object" && typeof (v as Record<string, unknown>)["\u0000bytes"] === "string" ? unbase64(utf8((v as Record<string, string>)["\u0000bytes"]!)) : v);
 /** Calls a machine of ours by its name. What it answers, and what goes wrong there, comes back as if it had happened here. */
 function far<T>(ns: Namespace, name: string): Far<T> {
   return new Proxy({}, { get: (_t, k) => async (...a: unknown[]) => {
-    const r = await ns.get(ns.idFromName(name)).fetch(`https://mail/${encodeURIComponent(name)}`, { method: "POST", body: JSON.stringify({ do: k, a }) }), got = JSON.parse(await r.text()) as { v?: unknown; e?: string };
+    const r = await ns.get(ns.idFromName(name)).fetch(`https://mail/${encodeURIComponent(name)}`, { method: "POST", body: pack({ do: k, a }) }), got = unpack(await r.text()) as { v?: unknown; e?: string };
     if (got.e !== undefined) throw new Error(got.e); return got.v;
   } }) as Far<T>;
 }
@@ -85,9 +97,9 @@ abstract class Machine<T extends object> {
   async fetch(q: { url: string; text(): Promise<string> }): Promise<Response> {
     const name = decodeURIComponent(new URL(q.url).pathname.slice(1));
     try {
-      const { do: what, a } = JSON.parse(await q.text()) as { do: string; a: unknown[] }; if (what === "poke") { await this.poke(); return new Response("{}"); }
+      const { do: what, a } = unpack(await q.text()) as { do: string; a: unknown[] }; if (what === "poke") { await this.poke(); return new Response("{}"); }
       const t = this.open(name) as Record<string, unknown>, f = Object.prototype.hasOwnProperty.call(Object.getPrototypeOf(t), what) || Object.prototype.hasOwnProperty.call(t, what) ? t[what] : undefined; if (typeof f !== "function" || what === "constructor") throw new Error("not_there");
-      const v: unknown = await (f as (...x: unknown[]) => unknown).apply(t, a); await this.after(); return new Response(JSON.stringify({ v }));
+      const v: unknown = await (f as (...x: unknown[]) => unknown).apply(t, a); await this.after(); return new Response(pack({ v }));
     } catch (e) { return new Response(JSON.stringify({ e: codeOf(e) })); }
   }
   protected async poke(): Promise<void> { /* only a mailbox has an alarm */ }
@@ -95,6 +107,9 @@ abstract class Machine<T extends object> {
 }
 export class RegistryMachine extends Machine<Registry> { protected make(): Registry { return new Registry(new CloudSql(this.state.storage)); } }
 export class CompanyMachine extends Machine<Company> { protected make(name: string): Company { return new Company(new CloudSql(this.state.storage), name, NO_LIMITS); } }
+/** Logins lie in 256 machines, by the name people type, so no place holds them all. */
+export class SignInMachine extends Machine<SignIn> { protected make(): SignIn { return new SignIn(new CloudSql(this.state.storage), { site: this.env.SITE ?? "https://none.invalid", app: this.env.APP ?? "Mail", rule: lynkRule }); } }
+export class SharesMachine extends Machine<Shares> { protected make(name: string): Shares { const [c, id] = name.split("/") as [string, string]; return new Shares(new CloudSql(this.state.storage), new CloudBlobs(this.env.MAIL), c, id); } }
 /** A machine that has things to do at a certain time. It remembers its own name, because an alarm doesn't say it. */
 abstract class Timed<T extends { nextWake(): number | null }> extends Machine<T> {
   protected abstract build(s: CloudSql, name: string): T;
@@ -126,7 +141,16 @@ export function cloudProof(raw: Uint8Array): Proof {
   const policy = /dmarc=\w+[^;]*?\bpolicy\.dmarc=(none|quarantine|reject)/i.exec(h)?.[1]?.toLowerCase() as Proof["policy"] | undefined;
   return { ...NO_PROOF, spf: got("spf"), dkim: got("dkim"), dmarc: got("dmarc"), policy: policy ?? "none", seals: [...h.matchAll(/dkim=pass[^;]*?\bheader\.d=([a-z0-9.-]+)/gi)].map((m) => m[1]!.toLowerCase()) };
 }
+/** Pictures from outside. The cloud itself lets a worker reach only the open internet; the address is checked by us as well before it comes here. */
+export const cloudFetcher: Fetcher = async (url, most) => { const r = await fetch(url, { redirect: "manual", headers: { accept: "image/*", "user-agent": "Mozilla/5.0" }, signal: AbortSignal.timeout(10_000) }); return { status: r.status, to: r.headers.get("location") ?? "", bytes: r.status === 200 ? await readUpTo(r.body, most) : new Uint8Array() }; };
+let front: { env: Env; made: Promise<Front> } | null = null;
+function frontOf(env: Env): Promise<Front> {
+  if (front?.env.SITE === env.SITE && front?.env.KIND === env.KIND) return front!.made; const site = env.SITE!, app = env.APP ?? "Mail", w = world(env);
+  const made = (async () => Front.make(new Api(apiWorld(w, { app, site, fetcher: cloudFetcher, signin: (s) => far<SignIn>(env.SIGNIN!, s), shares: (c, id) => far<Shares>(env.SHARES!, `${c}/${id}`), tier: async () => env.KIND === "sold" ? 0 : null, wayBack: async (to, code, opens) => { const now = Date.now(); await w.send("system", wayBackMail({ app, site }, to, code, opens, now)); } }), env.KIND ?? "own"), { site, page: await (await env.ASSETS!.fetch(new Request(`${site}/index.html`))).text() }))();
+  made.catch(() => { front = null; }); front = { env, made }; return made;
+}
 export default {
+  async fetch(r: Request, env: Env): Promise<Response> { if (!env.SITE || !env.ASSETS || !env.SIGNIN || !env.SHARES) return new Response("", { status: 404 }); try { return await (await frontOf(env)).answer(r, r.headers.get("cf-connecting-ip") ?? ""); } catch (e) { console.error("mail", e); return new Response("", { status: 500 }); } },
   /** When keeping it fails this throws: Cloudflare then tells the sender to try again, and trying again never makes a second copy. */
   async email(m: CloudMail, env: Env): Promise<void> {
     const parts: Uint8Array[] = [], r = m.raw.getReader(); for (;;) { const { done, value } = await r.read(); if (done) break; parts.push(value); }
