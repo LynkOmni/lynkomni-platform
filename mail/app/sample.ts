@@ -56,7 +56,10 @@ export class SampleDoor implements Door {
   me = P.ama; all: Conv[]; private drafts = new Map<string, Draft>(); private made = 0;
   constructor(now: number, private changed: () => void = () => {}) { this.all = sampleMail(now); this.save({ id: "d-first", box: "me", to: ["mei@northbay.example"], cc: [], bcc: [], subject: "Re: Visit in April", html: "<p>Dear Mei,</p><p>The Wednesday would be best. We could start at</p>", files: [], reply: "", at: now - 5 * HOUR }); }
   boxes(): Box[] { return [{ id: "me", name: P.ama.name, email: P.ama.email, shared: false }, { id: "info", name: "Info", email: P.info.email, shared: true }, { id: "sales", name: "Sales", email: P.team.email, shared: true }]; }
-  labels(): string[] { return [...new Set(this.all.flatMap((c) => c.labels).concat(["Contracts", "Customers", "Money", "Orders", "Press", "Team", "Travel"]))].sort((a, b) => a.localeCompare(b)); }
+  names = ["Contracts", "Customers", "Money", "Orders", "Press", "Team", "Travel"];
+  labels(): string[] { return [...new Set(this.all.flatMap((c) => c.labels).concat(this.names))].sort((a, b) => a.localeCompare(b)); }
+  /** A label with a new name, a new label ("" before) or one that is gone ("" after). */
+  renamed(old: string, now: string): void { const to = (l: string[]): string[] => [...new Set(l.map((x) => x === old ? now : x).filter(Boolean))]; this.names = old ? to(this.names) : [...this.names, now]; if (old) for (const c of this.all) c.labels = to(c.labels); }
   people(): Who[] { const m = new Map<string, Who>(); for (const c of this.all) if (c.place !== "spam" && c.msgs.every((x) => x.proven !== "no")) for (const x of c.msgs) for (const w of [x.from, ...x.to, ...x.cc]) m.set(w.email, w); m.delete(this.me.email); return [...m.values()].sort((a, b) => a.name.localeCompare(b.name)); }
   space(): { used: number; all: number } { return { used: 2.1 * 1024 * MB, all: 50 * 1024 * MB }; }
   one(id: string): Conv | null { return this.all.find((c) => c.id === id) ?? null; }

@@ -24,6 +24,7 @@ export interface Arrival {
 export interface Delivered { fresh: boolean; place: Place; id: string; jobs: number }
 export type JobKind = "climb" | "answer" | "mark" | "alert" | "drop" | "post" | "files";
 export interface Job { n: number; key: string; kind: JobKind; data: Record<string, unknown>; tries: number }
+export interface NewRule { name: string; when: Condition[]; then: Doing[]; all?: boolean; stop?: boolean; on?: boolean }
 export interface AutoReply { on: boolean; from: number | null; until: number | null; subject: string; text: string; html: string; again_days: number; known_only: boolean; /** Other words for people of the same company. */ inside: string }
 export interface MessageRow {
   id: string; thread: number; at: number; date: number; place: Place; mine: boolean; read: boolean; star: boolean; pin: boolean; answered: boolean; closed: boolean; wake: number | null;
@@ -345,10 +346,15 @@ export class Mailbox {
     return (all.find((l) => way(l) === q) ?? all.find((l) => l.name.toLocaleLowerCase() === q) ?? all.find((l) => l.name.toLocaleLowerCase().replace(/\s+/g, "-") === q))?.id ?? null;
   }
   rules(): Rule[] { return this.s.all<{ id: number; data: string }>("SELECT id, data FROM rules ORDER BY sort, id").map((r) => ({ ...(JSON.parse(r.data) as Omit<Rule, "id">), id: r.id })); }
-  addRule(r: { name: string; when: Condition[]; then: Doing[]; all?: boolean; stop?: boolean }, max: number | null = null): number {
-    need(max === null || this.rules().length < max, "rules_full", String(max)); need(r.when.length && r.then.length && r.when.length <= 50 && r.then.length <= 20, "rule_empty");
+  addRule(r: NewRule, max: number | null = null): number {
+    need(max === null || this.rules().length < max, "rules_full", String(max)); return one<{ id: number }>(this.s, "INSERT INTO rules (sort, data) VALUES ((SELECT coalesce(max(sort), 0) + 1 FROM rules), ?) RETURNING id", this.ruleData(r))!.id;
+  }
+  /** The same rule in new words; it keeps its place among the others. */
+  changeRule(id: number, r: NewRule): void { need(one(this.s, "SELECT 1 FROM rules WHERE id = ?", id), "rule_unknown", String(id)); this.s.run("UPDATE rules SET data = ? WHERE id = ?", this.ruleData(r), id); }
+  private ruleData(r: NewRule): string {
+    need(Array.isArray(r.when) && Array.isArray(r.then), "rule_empty"); need(r.when.length && r.then.length && r.when.length <= 50 && r.then.length <= 20, "rule_empty");
     for (const d of r.then) { if (d.do === "label") need(one(this.s, "SELECT 1 FROM labels WHERE id = ?", d.label), "label_unknown"); if (d.do === "forward") need(plain(d.to), "address_wrong", d.to); }
-    return one<{ id: number }>(this.s, "INSERT INTO rules (sort, data) VALUES ((SELECT coalesce(max(sort), 0) + 1 FROM rules), ?) RETURNING id", JSON.stringify({ name: r.name, when: r.when, then: r.then, all: r.all ?? true, stop: r.stop ?? false, on: true }))!.id;
+    return JSON.stringify({ name: r.name, when: r.when, then: r.then, all: r.all ?? true, stop: r.stop ?? false, on: r.on ?? true });
   }
   dropRule(id: number): void { this.s.run("DELETE FROM rules WHERE id = ?", id); }
   person(address: string, state: "in" | "blocked" | ""): void { const a = plain(address); if (a) this.s.run("INSERT INTO known (address, state) VALUES (?, ?) ON CONFLICT (address) DO UPDATE SET state = excluded.state", a, state); }
@@ -454,6 +460,7 @@ export class Mailbox {
   dropSignature(id: string): void { this.s.run("DELETE FROM signatures WHERE id = ?", id); }
   /** Which signature an address uses, for new emails and for answers. "" means none. */
   useSignature(address: string, fresh: string, answer: string): void { const m = this.get<Record<string, { fresh: string; answer: string }>>("signs", {}); m[plain(address)] = { fresh, answer }; this.set("signs", m); }
+  signaturesUsed(address: string): { fresh: string; answer: string } { return this.get<Record<string, { fresh: string; answer: string }>>("signs", {})[plain(address)] ?? { fresh: "", answer: "" }; }
   signatureFor(address: string, answer: boolean, chosen?: string): Signature | null { const u = this.get<Record<string, { fresh: string; answer: string }>>("signs", {})[plain(address)], id = chosen ?? (answer ? u?.answer : u?.fresh) ?? ""; return id ? this.signatures().find((x) => x.id === id) ?? null : null; }
   saveTemplate(id: string, name: string, t: { subject: string; text: string; html: string }, max: number | null = null): string { need(utf8(JSON.stringify(t)).length < 1_000_000, "letter_too_long"); return this.saveNamed("templates", id, name, JSON.stringify(t), max); }
   templates(): { id: string; name: string; subject: string; text: string; html: string }[] { return this.s.all<{ id: string; name: string; data: string }>("SELECT id, name, data FROM templates ORDER BY name, id").map((r) => ({ id: r.id, name: r.name, ...(JSON.parse(r.data) as { subject: string; text: string; html: string }) })); }

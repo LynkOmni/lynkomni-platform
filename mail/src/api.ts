@@ -3,7 +3,7 @@
  * and whatever isn't listed doesn't exist for it. Nothing here reaches from one app into the other. */
 import { pictureFrom, type Fetcher } from "./outside.js";
 import { MailError, type Company, type Limits, type Registry, type MailboxInfo, type MailboxKind, type Right, type When } from "./company.js";
-import { UNDO_MS, type Action, type Mailbox, type MessageRow, type Pick } from "./mailbox.js";
+import { UNDO_MS, type Action, type Mailbox, type MessageRow, type NewRule, type Pick } from "./mailbox.js";
 import type { Keeper } from "./store.js";
 import type { Far } from "./post.js";
 import type { Proof } from "./passkey.js";
@@ -17,7 +17,7 @@ import { fileOf, readMail } from "./mime.js";
 import { readPicture, PHOTO_MOST } from "./picture.js";
 import type { Letter, SendLimits } from "./letter.js";
 import type { Condition, Doing } from "./rules.js";
-import type { Design } from "./signature.js";
+import { checkDesign, makeSignature, type Design, type Details } from "./signature.js";
 
 export type AppKind = "own" | "sold";
 /** Free 0, Plus 1, Pro 2, Max 3; null is the group's own app, which has no tiers. */
@@ -61,7 +61,7 @@ const message = async (k: Kit, id: string): Promise<MessageRow> => { const m = a
 const mine = async (k: Kit): Promise<string[]> => [k.info.address, ...await k.co.addressesOf(k.info.id)], ours = async (k: Kit): Promise<string[]> => (await k.co.domains()).map((d) => d.name);
 const limits = (k: Kit): SendLimits => ({ day: k.most("emails_a_day"), month: k.most("emails_a_month") });
 const LETTER = ["from", "name", "to", "cc", "bcc", "replyTo", "subject", "text", "html", "files", "answers", "refs", "signature", "quote", "plain", "every"] as const;
-function letter(a: Read): Partial<Letter> { const l = a.o<Record<string, unknown>>("letter", 1_900_000), out: Record<string, unknown> = {}; for (const f of LETTER) if (l[f] !== undefined) out[f] = l[f]; for (const f of ["to", "cc", "bcc", "replyTo"]) if (out[f] !== undefined) need(Array.isArray(out[f]) && (out[f] as { address?: unknown; name?: unknown }[]).every((p) => typeof p?.address === "string" && typeof p.name === "string"), "asked_wrong", f); for (const f of ["from", "name", "subject", "text", "html", "answers"]) if (out[f] !== undefined) need(typeof out[f] === "string", "asked_wrong", f); if (typeof out["html"] === "string") out["html"] = clean(out["html"], { pictures: "show", inside: (c) => `cid:${c}` }).html; return out as Partial<Letter>; }
+function letter(a: Read): Partial<Letter> { const l = a.o<Record<string, unknown>>("letter", 1_900_000), out: Record<string, unknown> = {}; for (const f of LETTER) if (l[f] !== undefined) out[f] = l[f]; for (const f of ["to", "cc", "bcc", "replyTo"]) if (out[f] !== undefined) need(Array.isArray(out[f]) && (out[f] as { address?: unknown; name?: unknown }[]).every((p) => typeof p?.address === "string" && typeof p.name === "string"), "asked_wrong", f); for (const f of ["from", "name", "subject", "text", "html", "answers"]) if (out[f] !== undefined) need(typeof out[f] === "string", "asked_wrong", f); if (typeof out["html"] === "string") out["html"] = clean(out["html"], { pictures: "show", inside: (c) => `cid:${c}` }).html; const q = out["quote"] as { html?: unknown; text?: unknown } | null | undefined; if (q) { need(typeof q.html === "string" && typeof q.text === "string", "asked_wrong", "quote"); out["quote"] = { html: clean(q.html as string, { pictures: "show" }).html, text: q.text }; } if (out["signature"] !== undefined) need(typeof out["signature"] === "string", "asked_wrong", "signature"); return out as Partial<Letter>; }
 const ROW = (m: MailboxInfo): object => ({ id: m.id, address: m.address, name: m.name, kind: m.kind, state: m.state });
 
 /** Every question both apps may be asked. An app adds its own beside these when it is made; the sold app's are marked for it in the plan. */
@@ -101,7 +101,8 @@ export const CALLS: Record<string, Call> = {
   "labels.change": { fn: "labels_and_folders", may: "answer", run: (k, a) => k.box.changeLabel(a.n("id"), { ...(a.has("name") ? { name: a.s("name", 200) } : {}), ...(a.has("colour") ? { colour: a.s("colour", 30) } : {}), ...(a.has("parent") ? { parent: a.n("parent") || null } : {}) }) },
   "labels.drop": { fn: "labels_and_folders", may: "answer", run: (k, a) => k.box.dropLabel(a.n("id")) },
   "rules": { fn: "rules", may: "read", run: (k) => k.box.rules() },
-  "rules.add": { fn: "rules", may: "manage", run: (k, a) => k.box.addRule({ name: a.s("name", 200), when: a.o<Condition[]>("when"), then: a.o<Doing[]>("then"), all: a.has("all") && a.b("all"), stop: a.has("stop") && a.b("stop") }, k.most("rules")) },
+  "rules.add": { fn: "rules", may: "manage", run: (k, a) => k.box.addRule(rule(a), k.most("rules")) },
+  "rules.change": { fn: "rules", may: "manage", run: (k, a) => k.box.changeRule(a.n("id"), rule(a)) },
   "rules.drop": { fn: "rules", may: "manage", run: (k, a) => k.box.dropRule(a.n("id")) },
   "people.one": { fn: "vip_people", may: "read", run: (k, a) => k.box.known(a.s("address")) },
   "people.vip": { fn: "vip_people", may: "answer", run: (k, a) => k.box.setVip(a.s("address"), a.b("on"), k.most("vip_people")) },
@@ -125,6 +126,9 @@ export const CALLS: Record<string, Call> = {
   "signatures": { fn: "several_signatures", may: "answer", run: (k) => k.box.signatures() },
   "signatures.save": { fn: "several_signatures", may: "manage", run: (k, a) => k.box.saveSignature(a.so("id"), a.s("name", 200), a.o<Design>("design", 500_000), k.most("signatures")) },
   "signatures.use": { fn: "several_signatures", may: "manage", run: (k, a) => k.box.useSignature(a.s("address"), a.so("fresh"), a.so("answer")) },
+  "signatures.look": { fn: "several_signatures", may: "answer", run: async (k, a) => { const at = a.has("address") ? a.s("address") : k.info.address, firm = await k.co.signatureFor(at, k.who.person), all = await k.box.signatures(), who = await signer(k, at); return { firm: firm ? await shown(k, firm.design, firm.who) : null, ...await k.box.signaturesUsed(at), all: await Promise.all(all.map(async (s) => ({ ...s, html: await shown(k, s.design, who) }))) }; } },
+  "signatures.show": { fn: "preview_and_test", may: "answer", run: async (k, a) => ({ html: await shown(k, checkDesign(a.o<Design>("design", 500_000)), await signer(k, k.info.address)) }) },
+  "signatures.picture": { fn: "several_signatures", may: "manage", run: (k, a) => picture(k, a) },
   "signatures.drop": { fn: "several_signatures", may: "manage", run: (k, a) => k.box.dropSignature(a.s("id")) },
   "settings.set": { fn: "new_senders_at_the_door", may: "manage", run: async (k, a) => { if (a.has("door")) await k.box.setDoor(a.b("door")); if (a.has("zone")) await k.box.setZone(a.s("zone", 60)); } },
   "photo": { fn: "profile_photo", may: "manage", run: async (k, a) => k.co.setPhoto("mailbox", k.info.id, await picture(k, a)) },
@@ -166,6 +170,10 @@ export const CALLS: Record<string, Call> = {
 };
 /** Writes down where the link leads and gives its whole address. The code stands after the #, which no server ever sees. */
 const led = async (k: Kit, made: Promise<{ id: string; code: string; ends: number }>): Promise<{ id: string; code: string; ends: number; address: string }> => { const l = await made; await k.w.registry().putLink(l.id, `${k.who.company}/${k.info.id}`, l.ends, k.now); return { ...l, address: `${k.w.site}/#file=${l.id}.${l.code}` }; };
+const rule = (a: Read): NewRule => ({ name: a.s("name", 200), when: a.o<Condition[]>("when"), then: a.o<Doing[]>("then"), all: a.has("all") && a.b("all"), stop: a.has("stop") && a.b("stop"), on: !a.has("on") || a.b("on") });
+const signer = async (k: Kit, at: string): Promise<Details> => ({ name: k.info.name, email: at, photo: await k.co.photo("mailbox", k.info.id) ?? "" });
+/** A signature as the reader will see it, with its pictures inside, so nothing has to be fetched to show it. */
+async function shown(k: Kit, d: Design, who: Details): Promise<string> { const m = makeSignature(d, who); let html = m.html; for (const p of m.pictures) { const b = await k.keep.readPicture(p.key); let to = ""; if (b) { const { type } = readPicture(b, PHOTO_MOST); let s = ""; for (let i = 0; i < b.length; i += 8192) s += String.fromCharCode(...b.subarray(i, i + 8192)); to = `data:${type};base64,${btoa(s)}`; } html = to ? html.replaceAll(`src="cid:${p.cid}"`, `src="${to}"`) : html.replace(new RegExp(`<img src="cid:${p.cid}"[^>]*>`, "g"), ""); } return html; }
 const gb = (n: number | null): number | null => n === null ? null : n * 1024 ** 3, big = (k: Kit): Far<Shares> => k.w.shares(k.who.company, k.info.id), fileLink = (box: string, id: string, path: string): string => `/api/file?box=${encodeURIComponent(box)}&id=${encodeURIComponent(id)}&path=${encodeURIComponent(path)}`;
 async function picture(k: Kit, a: Read): Promise<string | null> { if (!a.has("picture")) return null; const b = Uint8Array.from(atob(a.s("picture", 7_000_000)), (c) => c.charCodeAt(0)); return k.keep.savePicture(readPicture(b, PHOTO_MOST).bytes); }
 /** Logins lie in 256 places, by the letters of their name, so no single one ever has to serve everybody. */
