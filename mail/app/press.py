@@ -10,7 +10,7 @@ bad = {}
 with sync_playwright() as pw:
     b = getattr(pw, ENGINE).launch()
     for start, least in STARTS.items():
-        way, pressed, pages, t0 = {}, set(), 0, time.time(); c = p = None
+        way, pressed, left, pages, t0 = {}, set(), {}, 0, time.time(); c = p = None
         def fresh():
             global c, p, pages
             if c: c.close()
@@ -35,7 +35,14 @@ with sync_playwright() as pw:
                     path.append(s); p.wait_for_timeout(40)
                 if ok and n not in names(): p.wait_for_timeout(500)
                 if not ok or n not in names(): pressed.add(n); continue
-            pressed.add(n); r = press(n); at = " > ".join(path[-4:]); path.append(n)
+            pressed.add(n); r = press(n); at = " > ".join(path[-4:])
+            if r.get("gone"):  # a page drawn again between looking and pressing: look once more, and a button that then really has left is met again later, at most three times
+                p.wait_for_timeout(400); r = press(n)
+                if r.get("gone"):
+                    left[n] = left.get(n, 0) + 1
+                    if left[n] < 3: pressed.discard(n); p.wait_for_timeout(300)
+                    continue
+            path.append(n)
             if r["nothing"] and not r["chosen"] and not r["done"]: bad[f"does nothing: {n}"] = at
             if r["stuck"]: bad[f"the switch stays: {n}"] = at
             for e in r["wrong"]: bad[f"an error: {e}"] = f"{n} after {at}"

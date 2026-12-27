@@ -22,7 +22,7 @@ import { fileOf, htmlWords, readMail } from "./mime.js";
 import { newcomers } from "./many.js";
 import { seeInto } from "./see.js";
 import type { PushTo } from "./push.js";
-import { cardsIn } from "./card.js"; import { MOST_EVENTS, readIcs, writeIcs, type Method } from "./ics.js"; import { inviteIn } from "./post.js"; import type { CalHow } from "./mailbox.js"; import type { TaskIn } from "./todo.js"; import type { Plan, Scope, Show } from "./diary.js"; import type { CalMay } from "./company.js";
+import { cardsIn } from "./card.js"; import { MOST_EVENTS, readIcs, writeIcs, type Method } from "./ics.js"; import { inviteIn } from "./post.js"; import type { CalHow } from "./mailbox.js"; import type { TaskIn } from "./todo.js"; import type { Clock } from "./rota.js"; import type { Plan, Scope, Show } from "./diary.js"; import type { CalMay } from "./company.js";
 import { readPicture, PHOTO_MOST } from "./picture.js";
 import { addressesIn, whyOf, type Letter, type SendLimits } from "./letter.js";
 import type { Condition, Doing } from "./rules.js";
@@ -176,6 +176,9 @@ export const CALLS: Record<string, Call> = {
   "promises.say": { fn: "promises_kept", may: "answer", run: (k, a) => k.box.promiseSay(a.s("id", 60), a.one("state", ["open", "kept", "dropped"]), k.now) },
   "promises.move": { fn: "promises_kept", may: "answer", run: async (k, a) => { await k.box.promiseMove(a.s("id", 60), a.has("day") ? a.n("day") : null, k.now); await k.w.wake(k.who.company, k.info.id); } },
   "promises.look": { fn: "promises_kept", may: "manage", run: (k, a) => k.box.setVows(a.b("on")) },
+  "clock": { fn: "who_is_on_duty", may: "read", run: async (k) => ({ ...await k.box.clock(k.now), zone: await k.box.zone(), now: k.now, may: await k.co.may(k.who.person, k.info.id, "manage"), people: await k.co.whoOpens(k.info.id), alone: k.info.kind === "person" }) },
+  "clock.save": { fn: "answer_clock", may: "manage", run: async (k, a) => { const c = a.o<Clock>("clock", 60_000); for (const p of new Set((Array.isArray(c.shifts) ? c.shifts : []).map((s) => String(s?.person ?? "")))) await opens(k, p); if (a.has("zone")) await k.box.setZone(a.s("zone", 60)); await k.box.setClock(c, k.now); await k.w.wake(k.who.company, k.info.id); } },
+  "clock.waiting": { fn: "answer_clock", may: "read", run: async (k, a) => a.has("thread") ? { on: (await k.box.clock(k.now)).clock.on, one: await k.box.waitOf(a.n("thread"), k.now) } : k.box.waitingList(k.now) },
   "today": { fn: "today_page", may: "read", run: (k) => k.box.today(k.now) },
   "today.at": { fn: "today_page", may: "manage", run: async (k, a) => { await k.box.setMorning(a.has("at") ? a.n("at", 0, 1439) : null, k.now); await k.w.wake(k.who.company, k.info.id); } },
   "todo": { fn: "tasks_and_notes", may: "read", run: async (k, a) => { const o = { ...(a.has("list") ? { list: a.s("list", 60) } : {}), ...(a.has("from") ? { from: a.n("from", -4e12), to: a.n("to", -4e12) } : {}), ...(a.has("thread") ? { thread: a.n("thread") } : {}) }, [lists, open, done] = await Promise.all([k.box.todoLists(), k.box.todos(o), a.has("done") && a.b("done") ? k.box.todos({ ...o, done: true }) : []]); return { lists, open, done }; } },
