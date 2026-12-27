@@ -4,13 +4,15 @@ Edge, Opera and Samsung Internet are made from. These are the engines on a compu
 import pathlib, sys, struct, zlib
 from playwright.sync_api import sync_playwright
 ROOT = pathlib.Path(__file__).resolve().parents[2]; PAGES = {"": (ROOT / "mail/dist/page/index.html").as_uri(), "second colours ": (ROOT / "mail/dist/page/second.html").as_uri()}; PAGE = PAGES[""]; ENGINE = sys.argv[2] if len(sys.argv) > 2 else "chromium"; OUT = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "/tmp/mail-shots"); OUT.mkdir(parents=True, exist_ok=True)
-SIZES = {"phone": (390, 844), "small-phone": (320, 640), "phone-sideways": (844, 390), "fold": (673, 841), "tablet": (820, 1180), "tablet-sideways": (1180, 820), "computer": (1440, 900), "wide": (1920, 1080)}
+SIZES = {"phone": (390, 844), "small-phone": (320, 640), "usual-phone": (360, 780), "phone-sideways": (844, 390), "fold": (673, 841), "tablet": (820, 1180), "tablet-sideways": (1180, 820), "computer": (1440, 900), "wide": (1920, 1080)}
+if len(sys.argv) > 3: k, n = map(int, sys.argv[3].split("/")); SIZES = {x: SIZES[x] for x in list(SIZES)[k - 1::n]}         # GitHub looks at the sizes in parts side by side
 CHECK = r"""() => { const bad = [], W = innerWidth, H = innerHeight, seen = (e) => { const r = e.getBoundingClientRect(), s = getComputedStyle(e); return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.opacity !== '0' && r.right > 0 && r.left < W && r.bottom > 0 && r.top < H; }, says = (e) => `${e.className?.baseVal ?? e.className} ${(e.getAttribute('aria-label') || e.textContent || '').trim().slice(0, 40)}`;
  if (document.documentElement.scrollWidth > W + 1) bad.push('the page scrolls sideways'); const top = document.querySelector('.pop.up') || document.querySelector('.mail');
  for (const e of top.querySelectorAll('button, input:not([type=file]):not([type=checkbox]), select, h1, h2, p, b, small, time, .chip, .note')) { if (!seen(e) || e.closest('.off')) continue; const r = e.getBoundingClientRect(); const own = e.closest('.paper[tabindex="0"]'); if ((r.left < -1 || r.right > W + 1) && !(own && own.scrollWidth > own.clientWidth && own.getBoundingClientRect().right <= W)) bad.push(`over the edge: ${says(e)}`);
   if (e.matches('button, select') && !e.closest('.quick') && (r.height < 24 || r.width < 24)) bad.push(`too small: ${says(e)} ${Math.round(r.width)}x${Math.round(r.height)}`);
   if (e.matches('.btn, .fab, .write, .seg button, h2, legend') && e.scrollWidth > e.clientWidth + 1 && e.clientWidth) bad.push(`cut: ${says(e)}`); }
  const words = [...top.querySelectorAll('*')].filter((e) => seen(e) && !e.closest('.off, .quick, .side, .toast:not(.up)') && [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim())), lay = (e) => { const r = document.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect(); }, holds = (r) => { const x = Math.min(Math.max(r.left + r.width / 2, 1), W - 2), y = r.top + r.height / 2; return y > 0 && y < H ? document.elementFromPoint(x, y) : null; };
+ for (const e of words) for (const n of e.childNodes) if (n.nodeType === 3) for (const m of [...n.textContent.matchAll(/[^\s\-\u2010-\u2015\/@._,:;()+=&?#%\u00ad]{2,24}/g)].slice(0, 60)) { if (/[\u0e00-\u0eff\u1000-\u109f\u1780-\u17ff\u3040-\u9fff\uac00-\ud7af]/.test(m[0])) continue; const r = document.createRange(); r.setStart(n, m.index); r.setEnd(n, m.index + m[0].length); const tops = new Set([...r.getClientRects()].filter((x) => x.width > 0).map((x) => Math.round(x.top / 4))); if (Math.max(...tops) - Math.min(...tops) > 2) { bad.push(`a word broken in two: ${m[0]} in ${says(e)}`); break; } }
  const rgb = (c) => { const m = c.match(/[\d.]+/g).map(Number); return /^color\(/.test(c) ? [m[0] * 255, m[1] * 255, m[2] * 255, m[3] ?? 1] : [m[0], m[1], m[2], m[3] ?? 1]; }, lum = (c) => { const [r, g, b] = c.map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
  for (const e of words) { const c = [e, ...function* () { for (let b = e; b && b !== document.body; b = b.parentElement) if (getComputedStyle(b).overflowX !== 'visible' || getComputedStyle(b).overflowY !== 'visible') yield b; }()].reduce((a, b) => { const x = b === e ? lay(e) : b.getBoundingClientRect(); return { left: Math.max(a.left, x.left), right: Math.min(a.right, x.right), top: Math.max(a.top, x.top), bottom: Math.min(a.bottom, x.bottom) }; }, { left: 0, right: W, top: 0, bottom: H }), r = { left: c.left, top: c.top, width: c.right - c.left, height: c.bottom - c.top }; if (r.width < 4 || r.height < 6) continue; const at = holds(r); if (at && !e.contains(at) && !at.contains(e) && !at.matches('input') && getComputedStyle(e).pointerEvents !== 'none') { const over = at.closest('.win, .toast, .fab, .bar, .top, .menu, .sheet, .side, .shade, .shut'); if (!over || over.contains(e)) bad.push(`covered: ${says(e)} by ${says(at)}`); }
   let back = [0, 0, 0, 0]; for (let b = e; b && back[3] < 1; b = b.parentElement) { const c = rgb(getComputedStyle(b).backgroundColor), a = back[3]; if (getComputedStyle(b).backgroundImage !== 'none') { back = null; break; } back = [0, 1, 2].map((i) => back[i] * 1 + c[i] * c[3] * (1 - a)).concat(a + c[3] * (1 - a)); } if (back) { const f = rgb(getComputedStyle(e).color), A = lum(f.slice(0, 3)), B = lum(back.slice(0, 3)), k = (Math.max(A, B) + 0.05) / (Math.min(A, B) + 0.05); if (k < 4.45) bad.push(`hard to read: ${says(e)} ${k.toFixed(1)}`); } }
@@ -23,6 +25,7 @@ def png(w, h):
     """A small picture made here: one half dark, one half light."""
     part = lambda k, d: struct.pack(">I", len(d)) + k + d + struct.pack(">I", zlib.crc32(k + d)); rows = b"".join(b"\0" + bytes([40, 90, 140]) * (w // 2) + bytes([230, 200, 120]) * (w - w // 2) for _ in range(h))
     return b"\x89PNG\r\n\x1a\n" + part(b"IHDR", struct.pack(">IIBBBBB", w, h, 8, 2, 0, 0, 0)) + part(b"IDAT", zlib.compress(rows)) + part(b"IEND", b"")
+BIG = False       # in large letters, on the narrowest phones
 def do(p, x, size):
     act = lambda js: p.evaluate(js); app = "document.querySelector('.mail')"
     if x == "row": p.locator(".list .row .see").first.click()
@@ -153,7 +156,9 @@ def do(p, x, size):
     elif x == "data-back": p.locator(".security [data-act=cancel]").click(); p.locator(".security [data-act=codes]").wait_for()
     elif x == "sure": p.locator(".security [data-act=codes]").click(); p.wait_for_selector("[data-act=prove]")
     elif x.startswith("v-"): p.goto("about:blank"); p.goto(PAGE + "#file=" + x[2:]); p.wait_for_selector("[data-step]:not([data-step=visit-opening])")
-    elif x == "reset": p.goto(PAGE); p.wait_for_selector(".row")
+    elif x == "reset":
+        p.goto(PAGE); p.wait_for_selector(".row")
+        if BIG: act("document.querySelector('.top [data-act=settings]').click()"); act("document.querySelector('[data-act=choose][data-v=text]').click()"); act("document.querySelector(\"[data-act=set][data-v='text:huge']\").click()"); act("document.querySelector('.pop [data-act=shut]').click()")
     else: raise ValueError(f"no such step: {x}")
 bad = []
 with sync_playwright() as pw:
@@ -162,7 +167,7 @@ with sync_playwright() as pw:
         for size, (w, h) in SIZES.items():
             if which and size not in ("phone", "tablet", "computer"): continue
             for theme in ("light", "dark"):
-                c = b.new_context(viewport={"width": w, "height": h}, color_scheme=theme, reduced_motion="reduce", has_touch=w < 1200); p = c.new_page(); p.set_default_timeout(4000); at = f"{ENGINE} {which}{size} {theme}"; p.on("pageerror", lambda e: bad.append(f"{at}: {e}")); p.goto(PAGE); p.wait_for_selector(".row")
+                c = b.new_context(viewport={"width": w, "height": h}, locale="es-ES" if w <= 360 else "en-GB", color_scheme=theme, reduced_motion="reduce", has_touch=w < 1200); p = c.new_page(); p.set_default_timeout(4000); at = f"{ENGINE} {which}{size} {theme}"; p.on("pageerror", lambda e: bad.append(f"{at}: {e}")); p.goto(PAGE); p.wait_for_selector(".row")
                 for name, steps in STEPS:
                     try:
                         for s in steps: do(p, s, size)
@@ -170,6 +175,15 @@ with sync_playwright() as pw:
                     except Exception as e: bad.append(f"{at} {name}: {str(e).splitlines()[0]}"); p.goto(PAGE)
                     if not which and ENGINE == "chromium" and (size, theme) in (("phone", "light"), ("phone-sideways", "light"), ("computer", "light")): print(f"PLAN {size} {name}: {p.evaluate(PLAN)}")
                     p.screenshot(path=str(OUT / f"{which.replace(' ', '-')}{size}-{theme}-{name}.png"))
+                if not which and w <= 360 and theme == "light":                # every screen once more in the largest letters: a name beside buttons must never break
+                    BIG = True
+                    for name, steps in STEPS[next(i for i, (_n, l) in enumerate(STEPS) if l[:1] == ["reset"]):]:
+                        try:
+                            for s in steps: do(p, s, size)
+                            p.wait_for_timeout(60); bad += [f"{at} large {name}: {x}" for x in p.evaluate(CHECK)]
+                        except Exception as e: bad.append(f"{at} large {name}: {str(e).splitlines()[0]}"); do(p, "reset", size)
+                        p.screenshot(path=str(OUT / f"{size}-{theme}-large-{name}.png"))
+                    BIG = False
                 # turned while writing: what was typed stays
                 if not which and theme == "light" and size in ("phone", "tablet"):
                     do(p, "reset", size); do(p, "write", size); p.set_viewport_size({"width": h, "height": w}); p.wait_for_timeout(120); t = p.locator(".win .area").inner_text()
