@@ -5,6 +5,8 @@ export interface Msg { id: string; from: Who; to: Who[]; cc: Who[]; at: number; 
 export type Place = "inbox" | "snoozed" | "sent" | "drafts" | "scheduled" | "spam" | "trash" | "archive" | "door";
 export interface Conv { id: string; box: string; subject: string; place: Place; labels: string[]; star: boolean; unread: boolean; muted: boolean; until: number; msgs: Msg[]; way: string[]; holder: string; answered: string; draft: string }
 export interface Box { id: string; name: string; email: string; shared: boolean }
+/** The name of every mailbox at once, in one list. */
+export const EVERY = "*";
 export interface Draft { id: string; box: string; to: string[]; cc: string[]; bcc: string[]; subject: string; html: string; files: FileChip[]; reply: string; at: number; /** The signature chosen for this email; left out means the one the address always uses, empty means none. */ sign?: string }
 /** Something the engine tells the screen while it is open. */
 export interface News { kind: "mail" | "failed" | "seen" | "sign_in"; conv: string; who: Who; title: string; at: number }

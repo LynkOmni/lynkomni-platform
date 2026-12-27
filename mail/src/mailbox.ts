@@ -1,6 +1,7 @@
 /** One mailbox: one database, on Cloudflare or on a server. Every change happens whole or not at all, and everything that must happen
  * next (a copy up the ladder, an automatic answer, an alert) is written down in the same moment as the email itself, as a job. So a
  * machine that stops half way loses nothing and does nothing twice. */
+import { cutParts, type CopyPart } from "./copy.js"; import { show as showPerson } from "./address.js";
 import { codeIn } from "./code.js";
 import { Contacts, type Hint } from "./contacts.js";
 import type { Card, Contact, Group, Loose } from "./book.js";
@@ -387,6 +388,13 @@ export class Mailbox {
   /** Emails with a sign-in code go to Trash by themselves a day later, unless the person switched it off or kept the email. */
   clearsCodes(): boolean { return this.get("codes", true); }
   setCodes(on: boolean): void { this.set("codes", on); }
+  // ---- the person's own copy
+  copyParts(): CopyPart[] { return this.cuts().map(({ first: _f, last: _l, ...p }) => p); }
+  private cuts(): ReturnType<typeof cutParts> { return cutParts(this.s.all<{ n: number; size: number; at: number }>("SELECT n, size, date at FROM messages WHERE place != 'held' ORDER BY n")); }
+  copyPart(part: number): { id: string; raw: string; date: number; subject: string; from: string; to: string; place: string; labels: string; mine: boolean; read: boolean; star: boolean }[] { const c = this.cuts()[part - 1]; need(c, "part_unknown", String(part)); const l = new Map(this.labels().map((x) => [x.id, x.name])); return this.s.all(`SELECT ${COLS} FROM messages m WHERE m.n >= ? AND m.n <= ? AND m.place != 'held' ORDER BY m.n`, c!.first, c!.last).map(this.row).map((m) => ({ id: m.id, raw: m.raw, date: m.date, subject: m.subject, from: showPerson(m.from), to: m.info.to.map(showPerson).join(", "), place: m.place, labels: m.labels.map((x) => l.get(x) ?? "").filter(Boolean).join(", "), mine: m.mine, read: m.read, star: m.star })); }
+  /** One person may fetch the copy for a day, with a ticket that only they were given. */
+  allowCopy(who: string, ticket: string, until: number): void { this.set("copy", { who, ticket, until }); }
+  mayCopy(who: string, ticket: string, now: number): boolean { const c = this.get<{ who: string; ticket: string; until: number } | null>("copy", null); return !!c && c.who === who && c.ticket === ticket && c.until > now; }
   asksFirst(): boolean { return this.get("door", false); }
   setVip(address: string, on: boolean, max: number | null = null): void { const a = plain(address); need(a, "address_wrong", address); need(!on || max === null || one<{ n: number }>(this.s, "SELECT count(*) n FROM known WHERE vip = 1 AND address != ?", a)!.n < max, "vips_full", String(max)); this.s.run("INSERT INTO known (address, vip) VALUES (?, ?) ON CONFLICT (address) DO UPDATE SET vip = excluded.vip", a, on ? 1 : 0); }
   known(address: string): { came: number; went: number; vip: boolean; state: string; name: string } | null { const r = one(this.s, "SELECT * FROM known WHERE address = ?", plain(address)); return r ? { came: r["came"] as number, went: r["went"] as number, vip: r["vip"] === 1, state: r["state"] as string, name: r["name"] as string } : null; }

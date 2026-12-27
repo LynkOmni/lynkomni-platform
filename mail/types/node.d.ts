@@ -9,7 +9,7 @@ declare module "node:fs/promises" {
   export function rename(a: string, b: string): Promise<void>; export function rm(p: string, o?: { force?: boolean; recursive?: boolean }): Promise<void>; export function readdir(p: string, o: { withFileTypes: true }): Promise<{ name: string; isDirectory(): boolean }[]>;
   export function open(p: string, flags: string): Promise<{ writeFile(b: Uint8Array): Promise<void>; sync(): Promise<void>; close(): Promise<void> }>; export function mkdtemp(p: string): Promise<string>;
 }
-declare module "node:fs" { export function mkdirSync(p: string, o?: { recursive?: boolean }): void; export function readFileSync(p: string | URL, enc: "utf8"): string; export function existsSync(p: string): boolean; }
+declare module "node:fs" { export function mkdirSync(p: string, o?: { recursive?: boolean }): void; export function readFileSync(p: string | URL, enc: "utf8"): string; export function existsSync(p: string): boolean; export function mkdtempSync(p: string): string; export function writeFileSync(p: string, b: Uint8Array): void; export function rmSync(p: string, o?: { recursive?: boolean }): void; }
 declare module "node:path" { export function join(...p: string[]): string; export function dirname(p: string): string; }
 declare module "node:os" { export function tmpdir(): string; }
 declare module "node:net" {

@@ -1,5 +1,5 @@
 /** Made-up mail, kept in the page: every person, company and address is invented. It answers like the engine does, so the screens can be tried. */
-import { clean, snippet } from "./door.js";
+import { clean, EVERY, snippet } from "./door.js";
 export { snippet };
 import type { Act, Box, Conv, Door, Draft, FileChip, Msg, News, Who } from "./door.js";
 const MIN = 60_000, HOUR = 60 * MIN, DAY = 24 * HOUR, KB = 1024, MB = 1024 * KB;
@@ -38,7 +38,7 @@ export function sampleMail(now: number): Conv[] {
     conv(now, "Business cards: last check before printing", [{ f: P.carlos, ago: 2 * DAY, html: ways("Hola Ama,", "Please check the names one last time. When you say yes, we print in the evening.", "Carlos"), files: [file("Cards, both sides.pdf", 5.6 * MB, "doc"), file("Names.xlsx", 21 * KB, "sheet")] }], { labels: ["Orders"] }),
     conv(now, "Visit in April", [{ f: P.mei, ago: 3 * DAY, html: ways("Dear Ama,", "Two of us would like to visit your office in the second week of April. Which day suits you best?", "Mei") }], { labels: ["Customers"] }),
     conv(now, "Hall for 120 people", [{ f: P.hall, ago: 5 * DAY, html: ways("We are holding the large hall for you until the 20th. Please tell us if you still want it.") }], { labels: ["Orders"] }),
-    conv(now, "Your sign-in code", [{ f: who("Paper House", "no-reply@paperhouse.example"), ago: 4 * MIN, html: ways("Hello,", "Your sign-in code is 482 913. It works for 10 minutes.", "Paper House"), more: { auto: true, code: "482 913" } }], { unread: true }),
+    conv(now, "Your sign-in code", [{ f: who("Paper House", "no-reply@paperhouse.example"), ago: 35 * MIN, html: ways("Hello,", "Your sign-in code is 482 913. It works for 10 minutes.", "Paper House"), more: { auto: true, code: "482 913" } }], { unread: true }),
     conv(now, "Invoice 2041", [{ f: P.sara, ago: 40 * MIN, to: [P.team], html: ways("Hello,", "Invoice 2041 shows two deliveries, but we only had one in December. Can you check?", "Sara Lindqvist"), files: [file("Invoice 2041.pdf", 96 * KB, "doc")] }], { box: "sales", unread: true, way: ["sales@group.example", "Kofi, Ama"], holder: "" }),
     conv(now, "Do you deliver on Saturdays?", [{ f: P.ivo, ago: 3 * HOUR, to: [P.team], html: ways("Good morning, do you also deliver on Saturdays? We are closed on Mondays.") }], { box: "sales", unread: true, way: ["info@group.example", "sales@group.example", "Kofi, Ama"], holder: "Kofi Boateng" }),
     conv(now, "Price list for 2027", [{ f: P.mei, ago: 26 * HOUR, to: [P.team], html: ways("Could you send us the new price list, please?") }, { f: P.kofi, ago: 25 * HOUR, to: [P.mei], html: ways("Dear Mei, here it is. The new prices start in February."), files: [file("Prices 2027.pdf", 340 * KB, "doc")] }], { box: "sales", way: ["sales@group.example", "Kofi, Ama"], holder: "Kofi Boateng", answered: "Kofi Boateng" }),
@@ -67,7 +67,7 @@ export class SampleDoor implements Door {
   one(id: string): Conv | null { return this.all.find((c) => c.id === id) ?? null; }
   unread(box: string, place: string): number { return place === "drafts" ? [...this.drafts.values()].filter((d) => d.box === box).length : this.list(box, place, "").filter((c) => c.unread).length; }
   list(box: string, place: string, query: string): Conv[] {
-    const q = query.trim(); let l = this.all.filter((c) => c.box === box);
+    const q = query.trim(); let l = this.all.filter((c) => box === EVERY || c.box === box);
     if (q) { const words = [...q.matchAll(/(-?)(?:(\w+):)?(?:"([^"]*)"|(\S+))/g)].map((m) => ({ no: m[1] === "-", key: (m[2] ?? "").toLowerCase(), v: (m[3] ?? m[4] ?? "").toLowerCase() })), wide = words.some((w) => w.key === "in"); l = l.filter((c) => (wide || !["spam", "trash"].includes(c.place)) && words.every((w) => this.fits(c, w.key, w.v) !== w.no)); }
     else if (place === "starred") l = l.filter((c) => c.star && !["spam", "trash"].includes(c.place)); else if (place === "all") l = l.filter((c) => !["spam", "trash", "drafts", "scheduled"].includes(c.place)); else if (place.startsWith("label:")) l = l.filter((c) => c.labels.includes(place.slice(6)) && !["spam", "trash"].includes(c.place));
     else if (place === "sent") l = l.filter((c) => c.place === "sent" || (c.place !== "trash" && c.msgs.some((m) => m.from.email === this.me.email))); else l = l.filter((c) => c.place === place);
