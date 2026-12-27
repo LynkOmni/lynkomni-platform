@@ -4,6 +4,9 @@
 import { cutParts, type CopyPart } from "./copy.js"; import { show as showPerson } from "./address.js";
 import { codeIn } from "./code.js";
 import { Contacts, type Hint } from "./contacts.js";
+import { Papers, type Paper, type Sender } from "./papers.js";
+import { Talk, type Given, type Side, type TaskState } from "./talk.js";
+import { comesFirst, tabOf, TABS, type Tab } from "./sort.js";
 import type { Card, Contact, Group, Loose } from "./book.js";
 import { like, marksOf, weigh, type Sign } from "./spam.js";
 import { twin } from "./twin.js";
@@ -37,7 +40,7 @@ export interface MessageRow { code: string; ticket: string;
   size: number; from: Person; subject: string; preview: string; raw: string; wrote_to: string[]; labels: number[]; info: MessageInfo;
 }
 export interface MessageInfo { mid: string; refs: string[]; to: Person[]; cc: Person[]; replyTo: Person[]; people: number; files: FileNote[]; machine: string; list: string; unsubscribe: string; quiet: boolean; proof: Proof; problems: string[]; path: string[]; up: string; why: string; bill: boolean; rules: number[]; /** What looked wrong about it. */ signs?: Sign[]; /** The address it could be mistaken for, or the usual one of the person whose name it uses. */ near?: { address: string; by: "name" | "look" } }
-export interface ThreadRow { /** The sign-in code in it, while it may still work. */ code: string; /** The number the help desk gave this conversation. */ ticket: string; thread: number; at: number; count: number; unread: number; star: boolean; pin: boolean; muted: boolean; files: number; people: string[]; subject: string; preview: string; labels: number[] }
+export interface ThreadRow { /** The sign-in code in it, while it may still work. */ code: string; /** The number the help desk gave this conversation. */ ticket: string; thread: number; at: number; count: number; unread: number; star: boolean; pin: boolean; muted: boolean; files: number; people: string[]; subject: string; preview: string; labels: number[]; /** Who takes care of it. */ given: Given | null; notes: number }
 export interface Pick { ids?: string[]; threads?: number[]; search?: string }
 export type Action = "read" | "unread" | "star" | "unstar" | "pin" | "unpin" | "archive" | "inbox" | "trash" | "spam" | "not_spam" | "snooze" | "label" | "unlabel" | "mute" | "unmute" | "delete";
 export interface Label { id: number; name: string; parent: number | null; colour: string }
@@ -78,19 +81,29 @@ const SHAPE = [[
   "CREATE TABLE went (day INTEGER PRIMARY KEY, n INTEGER NOT NULL)",
   "CREATE TABLE signatures (id TEXT PRIMARY KEY, name TEXT NOT NULL, data TEXT NOT NULL)",
   "CREATE TABLE templates (id TEXT PRIMARY KEY, name TEXT NOT NULL, data TEXT NOT NULL)",
-], ["CREATE TABLE codes (n INTEGER PRIMARY KEY, code TEXT NOT NULL, due INTEGER NOT NULL)", "CREATE INDEX codes_due ON codes (due)"], ["CREATE INDEX trips_address ON trips (address, at)"], ["CREATE TABLE tickets (thread INTEGER PRIMARY KEY, number TEXT NOT NULL, at INTEGER NOT NULL)", "CREATE INDEX tickets_number ON tickets (number)"], ["CREATE TABLE lore (word TEXT PRIMARY KEY, bad INTEGER NOT NULL DEFAULT 0, good INTEGER NOT NULL DEFAULT 0) WITHOUT ROWID", "CREATE TABLE lessons (family TEXT PRIMARY KEY, kind TEXT NOT NULL, at INTEGER NOT NULL) WITHOUT ROWID"]];
+], ["CREATE TABLE codes (n INTEGER PRIMARY KEY, code TEXT NOT NULL, due INTEGER NOT NULL)", "CREATE INDEX codes_due ON codes (due)"], ["CREATE INDEX trips_address ON trips (address, at)"], ["CREATE TABLE tickets (thread INTEGER PRIMARY KEY, number TEXT NOT NULL, at INTEGER NOT NULL)", "CREATE INDEX tickets_number ON tickets (number)"], ["CREATE TABLE lore (word TEXT PRIMARY KEY, bad INTEGER NOT NULL DEFAULT 0, good INTEGER NOT NULL DEFAULT 0) WITHOUT ROWID", "CREATE TABLE lessons (family TEXT PRIMARY KEY, kind TEXT NOT NULL, at INTEGER NOT NULL) WITHOUT ROWID"], [
+  "ALTER TABLE messages ADD COLUMN tab TEXT NOT NULL DEFAULT 'main'", "ALTER TABLE known ADD COLUMN opened INTEGER NOT NULL DEFAULT 0", "ALTER TABLE known ADD COLUMN liked INTEGER NOT NULL DEFAULT 0", "ALTER TABLE known ADD COLUMN first INTEGER NOT NULL DEFAULT 0", "ALTER TABLE known ADD COLUMN tab TEXT NOT NULL DEFAULT ''",
+  "UPDATE messages SET tab = 'updates' WHERE mine = 0 AND json_extract(info, '$.machine') IN ('auto', 'bulk', 'list')", "INSERT INTO lists (place, thread, pin, at, unread) SELECT 't:' || (SELECT m.tab FROM messages m WHERE m.thread = l.thread AND m.place = 'inbox' ORDER BY m.n DESC LIMIT 1), thread, pin, at, unread FROM lists l WHERE place = 'inbox'",
+  "CREATE TABLE searches (id TEXT PRIMARY KEY, name TEXT NOT NULL, q TEXT NOT NULL, at INTEGER NOT NULL)", "CREATE TABLE quick (id TEXT PRIMARY KEY, name TEXT NOT NULL, data TEXT NOT NULL, at INTEGER NOT NULL)", "CREATE INDEX files_name ON files (name)",
+]];
+/** How an inbox is laid out: in tabs, with the people who matter first, or as one plain list. */
+export type Sorted = "tabs" | "first" | "plain";
+export interface Quick { id: string; name: string; /** What it does, one after the other. */ does: QuickDo[] }
+export type QuickDo = { do: "read" | "star" | "pin" | "archive" | "trash" | "mute" | "unread" | "inbox" } | { do: "label" | "unlabel"; label: number } | { do: "snooze"; when: "evening" | "tomorrow" | "monday" } | { do: "give"; person: string } | { do: "close" };
+export interface FileRow { id: string; thread: number; path: string; name: string; type: string; size: number; at: number; from: Person; subject: string }
 /** One email on its way, without its subject or words: enough to say where it is. */
 export interface Way { family: string; at: number; mine: boolean; from: string; wroteTo: string; place: string; read: boolean; proven: boolean; kin: string[]; marks: Mark[]; trips: Trip[] }
 const COLS = "m.n, m.id, m.thread, m.at, m.date, m.place, m.mine, m.read, m.star, m.pin, m.answered, m.closed, m.wake, m.size, m.from_name, m.from_address, m.subject, m.preview, m.raw, m.wrote_to, m.info";
-const CODE_DAYS = 1;
+const CODE_DAYS = 1, QUICK = ["read", "unread", "star", "pin", "archive", "inbox", "trash", "mute", "label", "unlabel", "snooze", "give", "close"];
+const KINDS: Record<string, string[]> = { pdf: ["pdf"], picture: ["jpg", "jpeg", "png", "gif", "webp", "heic", "svg", "bmp", "tif", "tiff"], words: ["doc", "docx", "odt", "rtf", "txt", "md", "pages"], table: ["xls", "xlsx", "ods", "csv", "numbers"], slides: ["ppt", "pptx", "odp", "key"], sound: ["mp3", "wav", "m4a", "ogg", "aac", "opus", "mp4", "mov", "webm", "mkv", "avi"], packed: ["zip", "rar", "7z", "gz", "tar"] };
 const need = (ok: unknown, code: string, detail = ""): void => { if (!ok) throw new MailError(code, detail); };
 /** The subject without Re:, Fwd: and what other languages write there, to find the rest of a conversation. */
 export const subjectKey = (s: string): string => { let t = s.trim(); for (let i = 0; i < 20; i++) { const n = t.replace(/^\s*(\[[^\]]{1,40}\]\s*)?(re|fwd?|aw|wg|sv|vs|tr|rv|enc|ref|odp|ynt|antw|vl|vb|doorst|rif|i|r|回复|答复|转发|返信|転送|رد|إعادة توجيه|ответ|на)\s*(\[\d+\]|\(\d+\))?\s*[:：]\s*/iu, "$1"); if (n === t) break; t = n; } return t.toLocaleLowerCase().replace(/\s+/g, " ").trim().slice(0, 200); };
 const RE = /^\s*(\[[^\]]{1,40}\]\s*)?(re|fwd?|aw|wg|sv|vs|tr|rv|antw|回复|答复|返信|رد|ответ)\s*(\[\d+\])?\s*[:：]/iu;
 
 export class Mailbox {
-  private folk: Contacts;
-  constructor(private s: Sql, readonly id: string) { shape(s, "mailbox", SHAPE); this.folk = new Contacts(s); }
+  private folk: Contacts; private papers: Papers; private talk: Talk;
+  constructor(private s: Sql, readonly id: string) { shape(s, "mailbox", SHAPE); this.folk = new Contacts(s); this.papers = new Papers(s); this.talk = new Talk(s); }
 
   // ---- the address book -------------------------------------------------------------------------------------------------------------
   contacts(o: { q?: string; group?: string; next?: string; limit?: number } = {}): { rows: Contact[]; next: string; count: number } { return this.folk.list(o); }
@@ -148,7 +161,8 @@ export class Mailbox {
       if (muted && place === "inbox" && !how.mine.some((a) => p.to.some((t) => t.address === a))) { place = "archive"; }
       const path = [...how.path, this.id], n = this.nextNumber(how.now);
       const info: MessageInfo = { mid: p.mid, refs: p.refs, to: p.to, cc: p.cc, replyTo: p.replyTo, people: p.people, files: p.files, machine: p.machine, list: p.list, unsubscribe: p.unsubscribe, quiet: p.quiet, proof: p.proof, problems: p.problems, path, up: how.up, why, bill: how.bill, rules: used, ...(signs.length ? { signs } : {}), ...(near ? { near } : {}) };
-      this.insert(n, p, info, { thread, place, mine: 0, read: ask("read") ? 1 : 0, star: ask("star") ? 1 : 0, pin: ask("pin") ? 1 : 0, gone: place === "trash" || place === "spam" ? how.now : null, wroteTo: how.wroteTo, at: how.now });
+      this.insert(n, p, info, { thread, place, mine: 0, read: ask("read") ? 1 : 0, star: ask("star") ? 1 : 0, pin: ask("pin") ? 1 : 0, gone: place === "trash" || place === "spam" ? how.now : null, wroteTo: how.wroteTo, at: how.now, tab: one<{ tab: string }>(this.s, "SELECT tab FROM known WHERE address = ? AND tab != ''", from)?.tab ?? tabOf(p) });
+      if (place !== "spam" && place !== "held") this.papers.came(p, how.now); if (p.machine !== "auto" && p.machine !== "bounce") this.talk.came(thread, how.now);
       for (const d of doings) if (d.do === "label" && one(this.s, "SELECT 1 FROM labels WHERE id = ?", d.label)) this.s.run("INSERT OR IGNORE INTO message_labels (label, message) VALUES (?, ?)", d.label, n);
       if (from) this.s.run("INSERT INTO known (address, name, came, last) VALUES (?, ?, 1, ?) ON CONFLICT (address) DO UPDATE SET came = came + 1, last = excluded.last, name = CASE WHEN excluded.name != '' THEN excluded.name ELSE name END", from, p.from.name, how.now);
       if (how.up) this.join(p.family, how.up, how.now);
@@ -188,15 +202,15 @@ export class Mailbox {
       const thread = this.findThread(p), n = this.nextNumber(now);
       const info: MessageInfo = { mid: p.mid, refs: p.refs, to: p.to, cc: p.cc, replyTo: p.replyTo, people: p.people, files: p.files, machine: "", list: "", unsubscribe: "", quiet: false, proof: p.proof, problems: [], path: [this.id], up: "", why: "", bill: false, rules: [] };
       this.insert(n, p, info, { thread, place: "archive", mine: 1, read: 1, star: 0, pin: 0, gone: null, wroteTo: p.from.address, at: now });
-      for (const x of [...p.to, ...p.cc].slice(0, 200)) { const a = plain(x.address); if (a) this.s.run("INSERT INTO known (address, name, went, last) VALUES (?, ?, 1, ?) ON CONFLICT (address) DO UPDATE SET went = went + 1, last = excluded.last, name = CASE WHEN name = '' THEN excluded.name ELSE name END", a, x.name, now); }
+      const met: string[] = []; for (const x of [...p.to, ...p.cc].slice(0, 200)) { const a = plain(x.address); if (a && !one(this.s, "SELECT 1 FROM known WHERE address = ? AND went > 0", a)) met.push(a); if (a) this.s.run("INSERT INTO known (address, name, went, last) VALUES (?, ?, 1, ?) ON CONFLICT (address) DO UPDATE SET went = went + 1, last = excluded.last, name = CASE WHEN name = '' THEN excluded.name ELSE name END", a, x.name, now); }
       if (answers) { this.did(answers.id, "answered", answers.who, now); this.job("learn", `learn:${answers.id}`, { family: answers.id, as: "good" }, now); if (this.get("desk", false)) this.job("ticket", `ticket:${p.family}`, { family: p.family, to: "", mine: answers.who || "?" }, now); }
-      this.settle([thread]); return p.family;
+      this.settle([thread, ...met.slice(0, 20).flatMap((a) => this.inboxOf(a))]); return p.family;
     });
   }
-  private insert(n: number, p: Parcel, info: MessageInfo, x: { thread: number; place: Place; mine: number; read: number; star: number; pin: number; gone: number | null; wroteTo: string; at: number }): void {
+  private insert(n: number, p: Parcel, info: MessageInfo, x: { thread: number; place: Place; mine: number; read: number; star: number; pin: number; gone: number | null; wroteTo: string; at: number; tab?: string }): void {
     const files = p.files.filter((f) => !f.inline || !f.type.startsWith("image/"));
-    this.s.run("INSERT INTO messages (n, id, thread, at, date, place, mine, read, star, pin, gone_at, size, files, from_name, from_address, subject, preview, raw, wrote_to, info) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
-      n, p.family, x.thread, x.at, p.date, x.place, x.mine, x.read, x.star, x.pin, x.gone, p.size, files.length, p.from.name, p.from.address, p.subject, p.preview, p.raw, JSON.stringify(x.wroteTo ? [x.wroteTo] : []), JSON.stringify(info));
+    this.s.run("INSERT INTO messages (n, id, thread, at, date, place, mine, read, star, pin, gone_at, size, files, from_name, from_address, subject, preview, raw, wrote_to, info, tab) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+      n, p.family, x.thread, x.at, p.date, x.place, x.mine, x.read, x.star, x.pin, x.gone, p.size, files.length, p.from.name, p.from.address, p.subject, p.preview, p.raw, JSON.stringify(x.wroteTo ? [x.wroteTo] : []), JSON.stringify(info), x.tab ?? "main");
     for (const f of p.files.slice(0, 200)) this.s.run("INSERT OR IGNORE INTO files (message, path, name, type, size) VALUES (?, ?, ?, ?, ?)", n, f.path, f.name, f.type, f.size);
     for (const mid of new Set([p.mid, ...p.refs])) this.s.run("INSERT OR IGNORE INTO mids (mid, thread) VALUES (?, ?)", mid, x.thread);
     const who = [...p.to, ...p.cc].slice(0, 300).map((y) => `${y.name} ${y.address}`).join(" ");
@@ -226,7 +240,7 @@ export class Mailbox {
       for (const t of all.slice(1)) {                                 // the email in the middle arrived last and joins the two halves
         this.s.run("UPDATE messages SET thread = ? WHERE thread = ?", keep, t); this.s.run("UPDATE OR IGNORE mids SET thread = ? WHERE thread = ?", keep, t); this.s.run("DELETE FROM mids WHERE thread = ?", t);
         if (one<{ muted: number }>(this.s, "SELECT muted FROM threads WHERE n = ?", t)?.muted) this.s.run("UPDATE threads SET muted = 1 WHERE n = ?", keep);
-        this.s.run("DELETE FROM lists WHERE thread = ?", t); this.s.run("DELETE FROM threads WHERE n = ?", t);
+        this.s.run("DELETE FROM lists WHERE thread = ?", t); this.s.run("DELETE FROM threads WHERE n = ?", t); this.talk.join(keep, t);
       }
       return keep;
     }
@@ -236,13 +250,15 @@ export class Mailbox {
   /** Works out again in which lists these conversations stand. Lists are read from here, so opening one never counts emails. */
   private settle(threads: Iterable<number>): void {
     for (const t of new Set(threads)) {
-      const rows = this.s.all<{ n: number; at: number; place: Place; mine: number; read: number; star: number; pin: number; files: number; from_name: string; from_address: string; subject: string; preview: string }>("SELECT n, at, place, mine, read, star, pin, files, from_name, from_address, subject, preview FROM messages WHERE thread = ? ORDER BY n", t);
+      const rows = this.s.all<{ n: number; at: number; place: Place; mine: number; read: number; star: number; pin: number; files: number; from_name: string; from_address: string; subject: string; preview: string; tab: string }>("SELECT n, at, place, mine, read, star, pin, files, from_name, from_address, subject, preview, tab FROM messages WHERE thread = ? ORDER BY n", t);
       this.s.run("DELETE FROM lists WHERE thread = ?", t);
-      if (!rows.length) { this.s.run("DELETE FROM threads WHERE n = ?", t); this.s.run("DELETE FROM mids WHERE thread = ?", t); continue; }
+      if (!rows.length) { this.s.run("DELETE FROM threads WHERE n = ?", t); this.s.run("DELETE FROM mids WHERE thread = ?", t); this.talk.gone(t); continue; }
+      const tabs = this.tabs(), fresh = rows.filter((r) => r.place === "inbox"), newest = fresh.filter((r) => !r.mine).pop(), own = rows.some((r) => r.mine && r.place === "archive"), tab = own || !newest || !(tabs as string[]).includes(newest.tab) ? "main" : newest.tab, first = fresh.some((r) => !r.mine && this.matters(r.from_address, r.tab));
       const lists = new Map<string, { pin: number; at: number; unread: number }>(), put = (place: string, r: typeof rows[number]): void => { const l = lists.get(place) ?? { pin: 0, at: 0, unread: 0 }; l.at = Math.max(l.at, r.at); l.pin = Math.max(l.pin, r.pin); if (!r.read) l.unread++; lists.set(place, l); };
       const labels = new Map<number, number[]>(); for (const l of this.s.all<{ label: number; message: number }>("SELECT l.label, l.message FROM message_labels l JOIN messages m ON m.n = l.message WHERE m.thread = ?", t)) labels.set(l.message, [...(labels.get(l.message) ?? []), l.label]);
       for (const r of rows) {
         if (!(r.mine && r.place === "archive")) put(r.place, r);
+        if (r.place === "inbox") { put(`t:${tab}`, r); if (first) put("first", r); }
         if (r.place === "trash" || r.place === "spam" || r.place === "held" || r.place === "door") continue;
         if (r.mine && r.place !== "drafts" && r.place !== "scheduled") put("sent", r);
         if (r.place !== "drafts" && r.place !== "scheduled") put("all", r);
@@ -257,14 +273,16 @@ export class Mailbox {
   }
 
   // ---- reading -------------------------------------------------------------------------------------------------------------------
-  /** One screen of a list: "inbox", "sent", "all", "starred", another place, or "l:7" for a label. `next` continues it. */
-  list(place: string, opt: { limit?: number; next?: string; unread?: boolean } = {}): { rows: ThreadRow[]; next: string } {
-    const limit = Math.min(Math.max(1, opt.limit ?? 50), 200), c = opt.next ? opt.next.split("_").map(Number) : null;
+  /** One screen of a list: "inbox", "sent", "all", "starred", another place, "l:7" for a label, "t:offers" for a tab, "first" for the people who matter, or "g:ama" for what was given to Ama
+   * ("g:" for everything given to anybody). `but` leaves out what stands in another list, and `next` continues. */
+  list(place: string, opt: { limit?: number; next?: string; unread?: boolean; but?: string; who?: string } = {}): { rows: ThreadRow[]; next: string } {
+    const limit = Math.min(Math.max(1, opt.limit ?? 50), 200), c = opt.next ? opt.next.split("_").map(Number) : null, given = place.startsWith("g:"), person = given ? place.slice(2) : "";
     const more = c && c.length === 3 && c.every(Number.isFinite) ? c : null;
-    const rows = this.s.all<Row>(`SELECT l.thread, l.pin, l.at, l.unread, t.count, t.muted, t.people, t.subject, t.preview, t.files, EXISTS (SELECT 1 FROM lists x WHERE x.thread = l.thread AND x.place = 'starred') star FROM lists l JOIN threads t ON t.n = l.thread WHERE l.place = ? ${opt.unread ? "AND l.unread > 0" : ""} ${more ? "AND (l.pin, l.at, l.thread) < (?, ?, ?)" : ""} ORDER BY l.pin DESC, l.at DESC, l.thread DESC LIMIT ?`, place, ...(more ?? []), limit + 1);
-    const cut = rows.slice(0, limit), last = cut[cut.length - 1];
+    const from = given ? `(SELECT g.thread, 0 pin, y.at, coalesce((SELECT z.unread FROM lists z WHERE z.place = 'all' AND z.thread = g.thread), 0) unread FROM given g JOIN threads y ON y.n = g.thread WHERE g.state != 'done' ${person ? "AND g.person = ?" : ""})` : "lists";
+    const rows = this.s.all<Row>(`SELECT l.thread, l.pin, l.at, l.unread, t.count, t.muted, t.people, t.subject, t.preview, t.files, EXISTS (SELECT 1 FROM lists x WHERE x.thread = l.thread AND x.place = 'starred') star FROM ${from} l JOIN threads t ON t.n = l.thread WHERE ${given ? "1" : "l.place = ?"} ${opt.unread ? "AND l.unread > 0" : ""} ${opt.but ? "AND NOT EXISTS (SELECT 1 FROM lists o WHERE o.place = ? AND o.thread = l.thread)" : ""} ${more ? "AND (l.pin, l.at, l.thread) < (?, ?, ?)" : ""} ORDER BY l.pin DESC, l.at DESC, l.thread DESC LIMIT ?`, ...(given ? person ? [person] : [] : [place]), ...(opt.but ? [opt.but] : []), ...(more ?? []), limit + 1);
+    const cut = rows.slice(0, limit), last = cut[cut.length - 1], ts = cut.map((r) => r["thread"] as number), who = this.talk.onThreads(ts), notes = this.talk.counts(ts, opt.who ?? "");
     return { rows: cut.map((r) => ({ thread: r["thread"] as number, at: r["at"] as number, count: r["count"] as number, unread: r["unread"] as number, star: r["star"] === 1, pin: r["pin"] === 1, muted: r["muted"] === 1, files: r["files"] as number, people: JSON.parse(r["people"] as string) as string[], subject: r["subject"] as string, preview: r["preview"] as string, code: one<{ code: string }>(this.s, "SELECT c.code FROM codes c JOIN messages m ON m.n = c.n WHERE m.thread = ? ORDER BY c.n DESC LIMIT 1", r["thread"]!)?.code ?? "", ticket: this.ticket(r["thread"] as number),
-      labels: this.s.all<{ place: string }>("SELECT place FROM lists WHERE thread = ? AND place >= 'l:' AND place < 'l;'", r["thread"]!).map((x) => Number(x.place.slice(2))) })), next: rows.length > limit && last ? `${last["pin"]}_${last["at"]}_${last["thread"]}` : "" };
+      given: who.get(r["thread"] as number) ?? null, notes: notes.get(r["thread"] as number) ?? 0, labels: this.s.all<{ place: string }>("SELECT place FROM lists WHERE thread = ? AND place >= 'l:' AND place < 'l;'", r["thread"]!).map((x) => Number(x.place.slice(2))) })), next: rows.length > limit && last ? `${last["pin"]}_${last["at"]}_${last["thread"]}` : "" };
   }
   private row = (r: Row): MessageRow => ({ id: r["id"] as string, thread: r["thread"] as number, at: r["at"] as number, date: r["date"] as number, place: r["place"] as Place, mine: r["mine"] === 1, read: r["read"] === 1, star: r["star"] === 1, pin: r["pin"] === 1, answered: r["answered"] === 1, closed: r["closed"] === 1, wake: r["wake"] as number | null,
     size: r["size"] as number, from: { name: r["from_name"] as string, address: r["from_address"] as string }, subject: r["subject"] as string, preview: r["preview"] as string, code: one<{ code: string }>(this.s, "SELECT code FROM codes WHERE n = ?", r["n"]!)?.code ?? "", ticket: this.ticket(r["thread"] as number), raw: r["raw"] as string, wrote_to: JSON.parse(r["wrote_to"] as string) as string[], info: JSON.parse(r["info"] as string) as MessageInfo,
@@ -272,15 +290,88 @@ export class Mailbox {
   thread(t: number): MessageRow[] { return this.s.all(`SELECT ${COLS} FROM messages m WHERE m.thread = ? ORDER BY m.n`, t).map(this.row); }
   message(id: string): MessageRow | null { const r = one(this.s, `SELECT ${COLS} FROM messages m WHERE m.id = ?`, id); return r ? this.row(r) : null; }
   /** How many conversations wait unread in each list, and how many emails there are. */
-  counts(): { unread: Record<string, number>; emails: number; bytes: number } {
+  counts(): { given: { person: string; c: number }[]; unread: Record<string, number>; emails: number; bytes: number } {
     const t = one<{ c: number; b: number | null }>(this.s, "SELECT count(*) c, sum(size) b FROM messages")!;
-    return { unread: Object.fromEntries(this.s.all<{ place: string; c: number }>("SELECT place, count(*) c FROM lists WHERE unread > 0 GROUP BY place").map((r) => [r.place, r.c])), emails: t.c, bytes: t.b ?? 0 };
+    return { given: this.s.all<{ person: string; c: number }>("SELECT person, count(*) c FROM given WHERE state = 'open' GROUP BY person").map((r) => ({ ...r })), unread: Object.fromEntries(this.s.all<{ place: string; c: number }>("SELECT place, count(*) c FROM lists WHERE unread > 0 GROUP BY place").map((r) => [r.place, r.c])), emails: t.c, bytes: t.b ?? 0 };
   }
   search(q: string, opt: { now: number; limit?: number; next?: string }): { rows: MessageRow[]; next: string; wrong: string[] } {
     const limit = Math.min(Math.max(1, opt.limit ?? 50), 200), c = compile(q, opt.now, this.zone(), (n) => this.labelNamed(n)); if (c.empty) return { rows: [], next: "", wrong: c.wrong };
     const rows = this.s.all(`SELECT ${COLS} FROM messages m WHERE ${c.sql} ${opt.next ? "AND m.n < ?" : ""} ORDER BY m.n DESC LIMIT ?`, ...c.values, ...(opt.next ? [Number(opt.next)] : []), limit + 1), cut = rows.slice(0, limit);
     return { rows: cut.map(this.row), next: rows.length > limit ? String(cut[cut.length - 1]!["n"]) : "", wrong: c.wrong };
   }
+
+  // ---- sorting the inbox ------------------------------------------------------------------------------------------------------------
+  /** How the inbox is laid out; empty until the person chose. */
+  sorted(): Sorted | "" { return this.get<Sorted | "">("sorted", ""); }
+  setSorted(how: Sorted): void { this.set("sorted", how); }
+  /** The tabs that are shown. What belongs to a tab that is switched off stands in Main. */
+  tabs(): Tab[] { return this.get<Tab[]>("tabs", [...TABS]); }
+  setTabs(on: string[]): void { this.s.tx(() => { const next = TABS.filter((t) => t === "main" || on.includes(t)); this.set("tabs", next); this.settle(this.s.all<{ thread: number }>("SELECT DISTINCT thread FROM messages WHERE place = 'inbox' AND tab != 'main' LIMIT 100000").map((r) => r.thread)); }); }
+  private inboxOf(address: string): number[] { return this.s.all<{ thread: number }>("SELECT DISTINCT thread FROM messages WHERE from_address = ? AND place = 'inbox' LIMIT 2000", address).map((r) => r.thread); }
+  /** From now on, and for what lies here already, this sender's emails stand under that tab. */
+  setTab(address: string, tab: string): void { const a = plain(address); need(a && (TABS as readonly string[]).includes(tab), "asked_wrong", "tab"); this.s.tx(() => { this.s.run("INSERT INTO known (address, tab) VALUES (?, ?) ON CONFLICT (address) DO UPDATE SET tab = excluded.tab", a, tab); this.s.run("UPDATE messages SET tab = ? WHERE from_address = ? AND place IN ('inbox', 'snoozed', 'archive')", tab, a); this.settle(this.inboxOf(a)); }); }
+  /** The person says whose email comes first, or never does; "" leaves it to what they do. */
+  setFirst(address: string, first: 1 | 0 | -1): void { const a = plain(address); need(a, "address_wrong", address); this.s.tx(() => { this.s.run("INSERT INTO known (address, first) VALUES (?, ?) ON CONFLICT (address) DO UPDATE SET first = excluded.first", a, first); this.settle(this.inboxOf(a)); }); }
+  private matters(address: string, tab: string): boolean { const k = one<{ vip: number; went: number; came: number; opened: number; liked: number; first: number }>(this.s, "SELECT vip, went, came, opened, liked, first FROM known WHERE address = ?", address); return !!k && comesFirst({ vip: k.vip === 1, went: k.went, came: k.came, opened: k.opened, liked: k.liked, first: k.first, known: this.folk.has(address) }, tab); }
+
+  // ---- newsletters and clearing out ------------------------------------------------------------------------------------------------
+  papersList(): Paper[] { return this.papers.list(); }
+  paper(address: string): ReturnType<Papers["one"]> { return this.papers.one(address); }
+  /** Our addresses this sender writes to, the latest first. */
+  senderWroteTo(address: string): string[] { return [...new Set(this.s.all<{ w: string }>("SELECT wrote_to w FROM messages WHERE from_address = ? AND mine = 0 ORDER BY n DESC LIMIT 5", plain(address)).flatMap((r) => JSON.parse(r.w) as string[]))]; }
+  paperStopped(address: string, now: number | null): void { this.papers.stopped(address, now); }
+  senders(q = ""): Sender[] { return this.papers.senders(q); }
+  /** Clears out one sender. A star or a pin keeps an email here, and it can all be undone. */
+  clearOut(address: string, action: "trash" | "archive" | "label", o: { now: number; newest: boolean; label?: number; who?: string }): { count: number; undo: string } { return this.act({ ids: this.papers.left(address, o.newest) }, action, { now: o.now, ...(o.label ? { label: o.label } : {}), ...(o.who ? { who: o.who } : {}) }); }
+
+  // ---- every file in one place ------------------------------------------------------------------------------------------------------
+  /** Every file that ever came in or went out, the newest first. */
+  allFiles(o: { q?: string; kind?: string; next?: string; limit?: number }): { rows: FileRow[]; next: string } {
+    const limit = Math.min(o.limit ?? 60, 200), at = (o.next ?? "").split("|"), words = (o.q ?? "").trim().toLowerCase().split(/\s+/).filter(Boolean).slice(0, 6), like = KINDS[o.kind ?? ""];
+    const where = ["m.place NOT IN ('trash', 'spam', 'held', 'door', 'drafts', 'scheduled')", "NOT (f.type LIKE 'image/%' AND EXISTS (SELECT 1 FROM json_each(m.info, '$.files') j WHERE json_extract(j.value, '$.path') = f.path AND json_extract(j.value, '$.inline') = 1))", ...words.map(() => "(instr(lower(f.name), ?) > 0 OR instr(lower(m.from_name || ' ' || m.from_address || ' ' || m.subject), ?) > 0)"), ...(like ? [`(${like.map(() => "lower(f.name) LIKE ?").join(" OR ")})`] : []), ...(o.next ? ["(m.n, f.path) < (?, ?)"] : [])];
+    const rows = this.s.all(`SELECT m.n, m.id, m.thread, m.at, m.from_name, m.from_address, m.subject, f.path, f.name, f.type, f.size FROM messages m JOIN files f ON f.message = m.n WHERE m.files > 0 AND ${where.join(" AND ")} ORDER BY m.n DESC, f.path DESC LIMIT ?`, ...words.flatMap((w) => [w, w]), ...(like ? like.map((x) => `%.${x}`) : []), ...(o.next ? [Number(at[0]), at.slice(1).join("|")] : []), limit + 1), cut = rows.slice(0, limit), last = cut[cut.length - 1];
+    return { rows: cut.map((r) => ({ id: r["id"] as string, thread: r["thread"] as number, path: r["path"] as string, name: r["name"] as string, type: r["type"] as string, size: r["size"] as number, at: r["at"] as number, from: { name: r["from_name"] as string, address: r["from_address"] as string }, subject: r["subject"] as string })), next: rows.length > limit && last ? `${last["n"]}|${last["path"]}` : "" };
+  }
+
+  // ---- saved searches and one tap steps ------------------------------------------------------------------------------------------------
+  searches(): { id: string; name: string; q: string }[] { return this.s.all<{ id: string; name: string; q: string }>("SELECT id, name, q FROM searches ORDER BY at, id").map((r) => ({ ...r })); }
+  saveSearch(id: string, name: string, q: string, now: number, max: number | null = null): string {
+    const n = name.trim().slice(0, 100); need(n, "name_missing"); const c = compile(q, now, this.zone(), (l) => this.labelNamed(l)); need(!c.empty, "search_empty"); need(!c.wrong.length, "search_wrong", c.wrong[0]); const old = !!id && !!one(this.s, "SELECT 1 FROM searches WHERE id = ?", id);
+    need(old || max === null || one<{ n: number }>(this.s, "SELECT count(*) n FROM searches")!.n < max, "searches_full", String(max)); const to = old ? id : randomName(8); this.s.run("INSERT INTO searches (id, name, q, at) VALUES (?, ?, ?, ?) ON CONFLICT (id) DO UPDATE SET name = excluded.name, q = excluded.q", to, n, q.trim(), now); return to;
+  }
+  dropSearch(id: string): void { this.s.run("DELETE FROM searches WHERE id = ?", id); }
+  quicks(): Quick[] { return this.s.all("SELECT id, name, data FROM quick ORDER BY at, id").map((r) => ({ id: r["id"] as string, name: r["name"] as string, does: JSON.parse(r["data"] as string) as QuickDo[] })); }
+  saveQuick(q: { id?: string; name: string; does: QuickDo[] }, now: number, max: number | null = null): string {
+    const n = q.name.trim().slice(0, 60); need(n, "name_missing"); need(Array.isArray(q.does) && q.does.length > 0 && q.does.length <= 8 && q.does.every((d) => QUICK.includes(d?.do)), "step_empty"); for (const d of q.does) if (d.do === "label" || d.do === "unlabel") need(one(this.s, "SELECT 1 FROM labels WHERE id = ?", d.label), "label_unknown", String(d.label)); else if (d.do === "snooze") need(["evening", "tomorrow", "monday"].includes(d.when), "asked_wrong", "when"); else if (d.do === "give") need(typeof d.person === "string" && d.person, "person_unknown");
+    const old = !!q.id && !!one(this.s, "SELECT 1 FROM quick WHERE id = ?", q.id); need(old || max === null || one<{ n: number }>(this.s, "SELECT count(*) n FROM quick")!.n < max, "steps_full", String(max));
+    const id = old ? q.id! : randomName(8); this.s.run("INSERT INTO quick (id, name, data, at) VALUES (?, ?, ?, ?) ON CONFLICT (id) DO UPDATE SET name = excluded.name, data = excluded.data", id, n, JSON.stringify(q.does), now); return id;
+  }
+  dropQuick(id: string): void { this.s.run("DELETE FROM quick WHERE id = ?", id); }
+  /** Does all of it, in order. `until` says when each time of day comes next where the person is. */
+  runQuick(id: string, pick: Pick, o: { now: number; who: string; until: Record<string, number>; mine?: string[] }): { count: number; undo: string[] } {
+    const q = this.quicks().find((x) => x.id === id); need(q, "step_unknown", id);
+    return this.s.tx(() => {
+      const ns = this.chosen(pick, o.now, 20_000), ids: string[] = [], threads = new Set<number>(), undo: string[] = []; for (const g of pieces(ns)) for (const r of this.s.all<{ id: string; thread: number }>(`SELECT id, thread FROM messages WHERE n IN (${marks(g.length)})`, ...g)) { ids.push(r.id); threads.add(r.thread); }
+      for (const d of q!.does) {
+        if (d.do === "give") { for (const t of threads) this.talk.give(t, d.person, o.who, o.now); continue; } if (d.do === "close") { for (const i of ids) if (!this.message(i)!.mine) this.did(i, "closed", o.who, o.now); continue; }
+        if ((d.do === "label" || d.do === "unlabel") && !one(this.s, "SELECT 1 FROM labels WHERE id = ?", d.label)) continue;
+        const r = this.act({ ids }, d.do, { now: o.now, who: o.who, ...(o.mine ? { mine: o.mine } : {}), ...(d.do === "label" || d.do === "unlabel" ? { label: d.label } : {}), ...(d.do === "snooze" ? { until: o.until[d.when]! } : {}) }); if (r.undo) undo.unshift(r.undo);
+      }
+      return { count: threads.size, undo };
+    });
+  }
+
+  // ---- working on it together ----------------------------------------------------------------------------------------------------------
+  beside(thread: number, who: string, now: number): Side { return this.talk.side(thread, who, now); }
+  addNote(thread: number, who: string, text: string, own: boolean, called: string[], now: number): string { return this.s.tx(() => { const id = this.talk.add(thread, who, text, own, called, now), to = own ? [] : called.filter((p) => p !== who); if (to.length) this.job("alert", `call:${id}`, { family: this.newest(thread), people: to }, now); return id; }); }
+  changeNote(id: string, who: string, text: string): void { this.talk.change(id, who, text); }
+  dropNote(id: string, who: string): void { this.talk.drop(id, who); }
+  /** Someone takes care of these conversations from now on; an empty name gives them back to everybody. */
+  give(threads: number[], person: string, by: string, now: number): void { this.s.tx(() => { for (const t of threads.slice(0, 5000)) { this.talk.give(t, person, by, now); if (person && person !== by) this.job("alert", `give:${t}:${person}:${now}`, { family: this.newest(t), people: [person] }, now); } }); }
+  setTask(thread: number, state: TaskState, now: number): void { this.talk.state(thread, state, now); }
+  writes(thread: number, who: string, now: number | null): void { this.talk.writes(thread, who, now); }
+  leftHere(person: string): void { this.s.tx(() => this.talk.left(person)); }
+  private newest(thread: number): string { return one<{ id: string }>(this.s, "SELECT id FROM messages WHERE thread = ? ORDER BY n DESC LIMIT 1", thread)?.id ?? ""; }
 
   // ---- acting --------------------------------------------------------------------------------------------------------------------
   private chosen(p: Pick, now: number, max: number): number[] {
@@ -301,10 +392,10 @@ export class Mailbox {
         const old: Value[] = [r.n, r.place, r.read, r.star, r.pin, r.wake, r.gone_at], away = r.place === "trash" || r.place === "spam" || r.place === "held" || r.place === "door", n = r.n;
         const put = (sql: string, ...v: Value[]): void => { if (this.s.run(`UPDATE messages SET ${sql} WHERE n = ?`, ...v, n)) { was.push(old); threads.add(r.thread); count++; } };
         switch (action) {
-          case "read": if (!r.read) { put("read = 1"); if (opt.who) this.did(r.id, "opened", opt.who, now, true); } break;
+          case "read": if (!r.read) { put("read = 1"); this.s.run("UPDATE known SET opened = opened + 1 WHERE address = ?", r.from_address); if (opt.who) this.did(r.id, "opened", opt.who, now, true); } break;
           case "unread": if (r.read) put("read = 0"); break;
-          case "star": if (!r.star) put("star = 1"); break;
-          case "unstar": if (r.star) put("star = 0"); break;
+          case "star": if (!r.star) { put("star = 1"); this.s.run("UPDATE known SET liked = liked + 1 WHERE address = ?", r.from_address); } break;
+          case "unstar": if (r.star) { put("star = 0"); this.s.run("UPDATE known SET liked = max(0, liked - 1) WHERE address = ?", r.from_address); } break;
           case "pin": if (!r.pin) put("pin = 1"); break;
           case "unpin": if (r.pin) put("pin = 0"); break;
           case "archive": if (r.place === "inbox" || r.place === "snoozed") put("place = 'archive', wake = NULL"); break;

@@ -21,7 +21,7 @@ export type Far<T> = { [K in keyof T as T[K] extends (...a: never[]) => unknown 
 export interface Outgoing { key: string; mailbox: string; from: string; to: string[]; raw: Uint8Array }
 export interface World {
   registry(): Far<Registry>; company(id: string): Far<Company>; mailbox(company: string, id: string): Far<Mailbox>; keeper(company: string, branch: string): Keeper;
-  send(company: string, m: Outgoing): Promise<void>; alert(company: string, mailbox: string, family: string, vip: boolean): Promise<void>;
+  send(company: string, m: Outgoing): Promise<void>; alert(company: string, mailbox: string, family: string, vip: boolean, only?: { people: string[]; key: string }): Promise<void>;
   /** The help desk of this mailbox's business. Null when it has none, or its plan has no tickets; an error when it can't be reached just now, and then it is asked again. */
   desk?(company: string, mailbox: string): Promise<HelpDesk | null>;
   /** Tells the host that this mailbox has work to do now. */
@@ -94,7 +94,7 @@ export class PostRoom {
     const d = j.data, box = this.w.mailbox(c, me.id), co = this.w.company(c), k = this.w.keeper(c, me.branch), family = String(d["family"] ?? "");
     switch (j.kind) {
       case "mark": await this.w.mailbox(c, String(d["to"])).takeMark(d["mark"] as Mark, me.id, now); await this.w.wake(c, String(d["to"])); return [];
-      case "alert": await this.w.alert(c, me.id, family, d["vip"] === true); return [];
+      case "alert": await this.w.alert(c, me.id, family, d["vip"] === true, ...(Array.isArray(d["people"]) ? [{ people: d["people"] as string[], key: j.key }] as const : [])); return [];
       case "drop": if (k.mine(String(d["raw"]))) await k.letGo(String(d["raw"]), me.id, now); return [];
       case "answer": {
         const m = await box.message(family); if (!m || !(await co.claim(`answer:${family}`, me.id, now))) return [];

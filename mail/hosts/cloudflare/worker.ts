@@ -6,7 +6,7 @@ import { apiWorld, wayBackMail } from "../../src/notice.js";
 import { SignIn } from "../../src/signin.js";
 import { Shares } from "../../src/share.js";
 import { Front } from "../../src/front.js";
-import { readUpTo, type Fetcher } from "../../src/outside.js";
+import { readUpTo, type Fetcher, type Poster } from "../../src/outside.js";
 import { lynkRule } from "../rule.js";
 import { Company, Registry, NO_LIMITS } from "../../src/company.js";
 import { Mailbox } from "../../src/mailbox.js";
@@ -90,7 +90,7 @@ function world(env: Env, me?: { name: string; box: Mailbox }): World {
     mailbox: (c, id) => me?.name === `${c}/${id}` ? here(me.box) : far<Mailbox>(env.MAILBOX, `${c}/${id}`),
     send: async (c: string, m: Outgoing) => { const o = office(env); if (!o) throw new Error("sending_off"); await o.send(c, m, Date.now()); },              // while sending is not set up the job waits and nothing leaves
     desk: async (c) => { const d = env.DESKS ? (JSON.parse(env.DESKS) as Record<string, { url: string; key: string } | undefined>)[c] : undefined; return d ? new DeskLine({ ...d, now: Date.now, post: async (url, headers, body) => { const r = await fetch(url, { method: "POST", headers, body, redirect: "manual", signal: AbortSignal.timeout(10_000) }); return { status: r.status, text: new TextDecoder().decode(await readUpTo(r.body as ReadableStream<Uint8Array> | null, 10_000)) }; } }) : null; },
-    alert: async (c, box, family, vip) => { const k = pushKey(env); if (k) await ring(far<Company>(env.COMPANY, c), await k, { mailbox: box, family, vip, now: Date.now(), ask: cloudPush }); }, wake: async (c, id) => { if (me?.name !== `${c}/${id}`) await (far<{ poke(): void }>(env.MAILBOX, `${c}/${id}`)).poke(); },
+    alert: async (c, box, family, vip, only) => { const k = pushKey(env); if (k) await ring(far<Company>(env.COMPANY, c), await k, { mailbox: box, family, vip, now: Date.now(), ask: cloudPush, ...(only ? { only } : {}) }); }, wake: async (c, id) => { if (me?.name !== `${c}/${id}`) await (far<{ poke(): void }>(env.MAILBOX, `${c}/${id}`)).poke(); },
   };
 }
 /** A refusal goes back by its own short name. Anything else that broke stays in our own log and is only called broken. */
@@ -150,10 +150,11 @@ export function cloudProof(raw: Uint8Array): Proof {
 }
 /** Pictures from outside. The cloud itself lets a worker reach only the open internet; the address is checked by us as well before it comes here. */
 export const cloudFetcher: Fetcher = async (url, most) => { const r = await fetch(url, { redirect: "manual", headers: { accept: "image/*", "user-agent": "Mozilla/5.0" }, signal: AbortSignal.timeout(10_000) }); return { status: r.status, to: r.headers.get("location") ?? "", bytes: r.status === 200 ? await readUpTo(r.body, most) : new Uint8Array() }; };
+export const cloudPoster: Poster = async (url, type, body) => { const r = await fetch(url, { method: "POST", redirect: "manual", headers: { "content-type": type, "user-agent": "Mozilla/5.0" }, body, signal: AbortSignal.timeout(15_000) }); await r.body?.cancel(); return r.status; };
 let front: { env: Env; made: Promise<Front> } | null = null;
 function frontOf(env: Env): Promise<Front> {
   if (front?.env.SITE === env.SITE && front?.env.KIND === env.KIND) return front!.made; const site = env.SITE!, app = env.APP ?? "Mail", w = world(env);
-  const made = (async () => Front.make(new Api(apiWorld(w, { app, site, fetcher: cloudFetcher, ...(pushKey(env) ? { pushKey: async () => (await pushKey(env)!).open } : {}), dns: webDns(async (u) => { const r = await fetch(u, { headers: { accept: "application/dns-json" }, signal: AbortSignal.timeout(8000) }); if (!r.ok) throw new Error("no_answer"); return r.text(); }), home: async () => env.HOME ? JSON.parse(env.HOME) as Home : NO_HOME, blob: (k) => new CloudBlobs(env.MAIL).get(k), signin: (s) => far<SignIn>(env.SIGNIN!, s), shares: (c, id) => far<Shares>(env.SHARES!, `${c}/${id}`), tier: async () => env.KIND === "sold" ? 0 : null, wayBack: async (to, code, opens) => { const now = Date.now(); await w.send("system", wayBackMail({ app, site }, to, code, opens, now)); } }), env.KIND ?? "own"), { site, page: await (await env.ASSETS!.fetch(new Request(`${site}/index.html`))).text(), file: async (n) => { const r = await env.ASSETS!.fetch(new Request(`${site}/${n}`)); return r.ok ? new Uint8Array(await r.arrayBuffer()) : null; } }))();
+  const made = (async () => Front.make(new Api(apiWorld(w, { app, site, fetcher: cloudFetcher, poster: cloudPoster, ...(pushKey(env) ? { pushKey: async () => (await pushKey(env)!).open } : {}), dns: webDns(async (u) => { const r = await fetch(u, { headers: { accept: "application/dns-json" }, signal: AbortSignal.timeout(8000) }); if (!r.ok) throw new Error("no_answer"); return r.text(); }), home: async () => env.HOME ? JSON.parse(env.HOME) as Home : NO_HOME, blob: (k) => new CloudBlobs(env.MAIL).get(k), signin: (s) => far<SignIn>(env.SIGNIN!, s), shares: (c, id) => far<Shares>(env.SHARES!, `${c}/${id}`), tier: async () => env.KIND === "sold" ? 0 : null, wayBack: async (to, code, opens) => { const now = Date.now(); await w.send("system", wayBackMail({ app, site }, to, code, opens, now)); } }), env.KIND ?? "own"), { site, page: await (await env.ASSETS!.fetch(new Request(`${site}/index.html`))).text(), file: async (n) => { const r = await env.ASSETS!.fetch(new Request(`${site}/${n}`)); return r.ok ? new Uint8Array(await r.arrayBuffer()) : null; } }))();
   made.catch(() => { front = null; }); front = { env, made }; return made;
 }
 export default {

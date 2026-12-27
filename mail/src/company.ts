@@ -184,6 +184,8 @@ export class Company {
   ownBoxes(person: string): string[] { return this.s.all<{ mailbox: string }>("SELECT o.mailbox FROM owners o JOIN access a ON a.mailbox = o.mailbox AND a.person = o.person WHERE o.person = ? ORDER BY o.mailbox", person).map((r) => r.mailbox); }
   handOver(mailbox: string, person: string): void { this.give(person, mailbox, "manage"); this.s.run("INSERT INTO owners (mailbox, person) VALUES (?, ?) ON CONFLICT (mailbox) DO UPDATE SET person = excluded.person", mailbox, person); }
   take(person: string, mailbox: string): void { this.s.run("DELETE FROM access WHERE person = ? AND mailbox = ?", person, mailbox); }
+  /** Everybody who may open a mailbox, by name. */
+  whoOpens(mailbox: string): { id: string; name: string; may: Right }[] { return this.s.all<{ id: string; name: string }>("SELECT p.id, p.name FROM access a JOIN people p ON p.id = a.person AND p.state = 'on' WHERE a.mailbox = ? ORDER BY p.name", mailbox).map((r) => ({ id: r.id, name: r.name, may: this.may(r.id, mailbox, "manage") ? "manage" : this.may(r.id, mailbox, "answer") ? "answer" : "read" })); }
   may(person: string, mailbox: string, what: Right): boolean {
     const r = one<{ may: Right }>(this.s, "SELECT a.may FROM access a JOIN people p ON p.id = a.person AND p.state = 'on' WHERE a.person = ? AND a.mailbox = ?", person, mailbox);
     return r !== undefined && RIGHTS.indexOf(r.may) >= RIGHTS.indexOf(what);

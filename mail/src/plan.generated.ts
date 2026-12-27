@@ -182,6 +182,8 @@ export const TIER_LIMITS = {
   rules: [10,100,null,null],
   vip_people: [3,50,null,null],
   templates: [3,50,null,null],
+  saved_searches: [0,20,null,null],
+  one_tap_steps: [0,10,null,null],
   send_as_addresses: [1,10,30,null],
   shared_mailboxes: [0,2,null,null],
   group_addresses: [0,5,null,null],

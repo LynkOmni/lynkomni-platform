@@ -5,6 +5,10 @@ import { inside, ipBytes } from "./dns.js";
 import { readPicture } from "./picture.js";
 /** One question to one address. It follows nothing by itself; `to` is where the other side points instead. */
 export type Fetcher = (url: string, most: number) => Promise<{ status: number; to: string; bytes: Uint8Array }>;
+/** Hands a short text to one address and tells only the number that came back. It follows nothing. */
+export type Poster = (url: string, type: string, body: string) => Promise<number>;
+/** Asks a list, on the standard way for programs (RFC 8058), to write no more. It carries nothing about the person but the link the list itself gave them. */
+export async function askToStop(url: string, post: Poster): Promise<boolean> { if (!/^https:/i.test(url) || !mayAsk(url)) return false; try { const n = await post(url, "application/x-www-form-urlencoded", "List-Unsubscribe=One-Click"); return n >= 200 && n < 300; } catch { return false; } }
 export const MOST_PICTURE = 10 * 1024 * 1024;
 /** Whether an address may be asked at all: an ordinary web address out in the world. */
 export function mayAsk(url: string): boolean {
