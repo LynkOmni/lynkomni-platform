@@ -10,6 +10,8 @@ import { FileSql } from "../hosts/node/store.js";
 import { bytes, mail, PASS, T0, text, who } from "./help.js";
 import { company, home, open, says, v, WORD, type Home } from "./home.js";
 import { readMail } from "../src/mime.js";
+import { EN } from "../app/words.js";
+import { KINDS, RISKY as SHOWN } from "../app/kinds.js";
 
 const DAY = 86_400_000;
 /** A colleague with a mailbox of their own, signed in. */
@@ -125,4 +127,8 @@ test("A bad email comes back out of every mailbox, and can be put back", async (
   const x = home("own"), a = await company(x, "c1", "bank.example"), k = await mate(x, a, "Kofi"), y = await mate(x, a, "Yaw"); for (const to of ["ama@bank.example", k.address]) for (const s of ["Your parcel", "Hello again"]) await comes(x, to, { from: who("eve@bad.example"), subject: s }); await comes(x, y.address, { from: who("eve@good.example"), subject: "Your parcel" });
   const look = v<{ address: string; count: number; opened: number }[]>(await x.ask("run.pull.look", a.token, { address: "@bad.example", subject: "parcel", days: 7 })); assert.deepEqual(look.map((r) => [r.address, r.count, r.opened]), [["ama@bank.example", 1, 0], [k.address, 1, 0]]); assert.ok(!JSON.stringify(look).includes("parcel")); assert.deepEqual(v(await x.ask("run.pull", a.token, { address: "@bad.example", subject: "parcel", days: 7 })), { count: 2, boxes: 2 });
   const box = x.h.mailboxHere("c1", k.id); assert.deepEqual(box.list("inbox").rows.map((r) => r.subject).filter((s) => s.startsWith("Hello") || s.startsWith("Your parcel")), ["Hello again"]); assert.deepEqual(box.list("spam").rows.map((r) => r.subject), ["Your parcel"]); assert.equal(x.h.mailboxHere("c1", y.id).list("inbox").rows.filter((r) => r.subject === "Your parcel").length, 1); assert.equal(v<{ count: number }>(await x.ask("run.pull.back", a.token, { address: "@bad.example", days: 7 })).count, 2); assert.equal(box.list("spam").rows.length, 0); says(await x.ask("run.pull", a.token, { address: "nonsense", days: 7 }), "address_wrong"); assert.ok(text(bytes("ok")));
+});
+test("Every action that is written down has its words and its kind on the screen", () => {
+  const all = Object.keys(CALLS).filter(noted), said = new Set(Object.values(KINDS).flat()); assert.ok(all.length > 40);
+  assert.deepEqual(all.filter((c) => !(`dd_${c.replace(/\./g, "_")}` in EN)), []); assert.deepEqual(all.filter((c) => !said.has(c)), []); assert.deepEqual([...SHOWN].sort(), [...RISKY].sort());
 });

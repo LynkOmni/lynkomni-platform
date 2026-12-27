@@ -44,6 +44,21 @@ class Plan(unittest.TestCase):
             self.assertEqual(n, sorted(n), k)
 
 
+class OneLook(unittest.TestCase):
+    def test_a_name_in_the_style_belongs_to_one_part(self):
+        """A second part that takes the same class name lays the first one out anew: the head of the month once broke the head of every email."""
+        css = re.sub(r"/\*.*?\*/", "", read("mail", "app", "style.css"), flags=re.S)
+        seen = {}
+        for sel, body in re.findall(r"([^{}]+)\{([^{}]*)\}", re.sub(r"@media[^{]*\{(?:[^{}]*\{[^{}]*\})*\s*\}", "", css)):
+            grid = re.search(r"grid-template-columns:", body)
+            shown = re.search(r"(?:^|[;\s])display:\s*([a-z-]+)", body)
+            if not shown or shown.group(1) == "none":
+                continue
+            for one in re.split(r",(?![^(]*\))", sel):
+                seen.setdefault(one.strip(), set()).add(shown.group(1) + (" columns" if grid else ""))
+        self.assertEqual({}, {k: sorted(v) for k, v in seen.items() if len(v) > 1})
+
+
 class Apart(unittest.TestCase):
     def test_the_engine_needs_nothing_else_of_lynkomni(self):
         """Our mail must work while the rest of LynkOmni is switched off, so mail/ never brings in code from outside itself, and the engine never knows which machine it runs on.

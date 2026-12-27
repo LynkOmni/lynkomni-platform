@@ -9,7 +9,7 @@ import { signsOf, type Sign } from "./spam.js";
 export type Verdict = "pass" | "fail" | "softfail" | "none" | "error";
 /** What the receiving server found out about the sender (Cloudflare tells it, and our own server works it out itself). `seals` are the
  * domains whose seal on the email is whole. */
-export interface Proof { spf: Verdict; dkim: Verdict; dmarc: Verdict; policy: "none" | "quarantine" | "reject"; listed: boolean; ip: string; seals: string[] }
+export interface Proof { spf: Verdict; dkim: Verdict; dmarc: Verdict; policy: "none" | "quarantine" | "reject"; listed: boolean; ip: string; seals: string[]; /** Whether it came to us over a locked line; left out where we can't know. */ locked?: boolean }
 export const NO_PROOF: Proof = { spf: "none", dkim: "none", dmarc: "none", policy: "none", listed: false, ip: "", seals: [] };
 /** Why an email is from a machine: it never gets an automatic answer. "" is a person. */
 export type Machine = "" | "bounce" | "auto" | "list" | "bulk";

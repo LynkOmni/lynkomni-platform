@@ -113,6 +113,6 @@ test("Two of our servers over a locked line: sealed on one side, checked on the 
   const send = async (h: House): Promise<string[]> => { const b = h.mailboxHere("out", "eve"); b.sendLetter(b.saveLetter("", { from: "eve@out.example", to: [who("ama@ama.example")], subject: "Größe 价格", text: "A line\n.\n.dot" }, T0).id, { now: T0, who: "Eve", mine: ["eve@out.example"], undo: 0 }); await h.clock(T0); return b.trips(b.thread(b.list("sent").rows[0]!.thread)[0]!.id).map((t) => t.state); };
   try {
     assert.deepEqual(await send(from(false)), ["there"]); assert.deepEqual(locks, [true]); const m = there.h.mailboxHere("ama", "ama").thread(there.h.mailboxHere("ama", "ama").list("inbox").rows[0]!.thread)[0]!;
-    assert.deepEqual([m.subject, m.info.proof.spf, m.info.proof.dkim, m.info.proof.dmarc, m.info.proof.seals], ["Größe 价格", "pass", "pass", "pass", ["out.example"]]); assert.deepEqual(await send(from(true)), ["going"], "a certificate nobody vouches for is not a real lock"); assert.equal(locks.length, 1);
+    assert.deepEqual([m.subject, m.info.proof.spf, m.info.proof.dkim, m.info.proof.dmarc, m.info.proof.seals], ["Größe 价格", "pass", "pass", "pass", ["out.example"]]); assert.deepEqual([m.info.proof.locked, m.info.by], [true, "out.example"], "the email remembers that its way was locked, and who handed it over"); assert.deepEqual(await send(from(true)), ["going"], "a certificate nobody vouches for is not a real lock"); assert.equal(locks.length, 1);
   } finally { await server.stop(200); }
 });

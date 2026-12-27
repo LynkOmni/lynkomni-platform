@@ -86,6 +86,15 @@ The owner's rule (27 December 2026): improvements the system needs are built in 
 | 27 Dec 2026 | Before a change goes out it is asked which times of a series are meant and whether the others should be told; every change can be taken back for ten seconds | A wrong letter to twenty people can't be called back |
 | 27 Dec 2026 | A colleague who shares a calendar shows by default everything, or only that they are busy; private events never show more than that | Sharing must not need courage |
 | 27 Dec 2026 | A task can have its time in the calendar, and an email can become an event with everybody in it, a task or a note from its own menu | The next step starts where the email is read |
+| 27 Dec 2026 | Whoever runs the mail without owning it can't open the owner's emails or change the owner's way in, and every try is written in the record | The person who helps with passwords must not become the owner |
+| 27 Dec 2026 | A record of actions that shows when a line was changed or taken out, and that can be sent on to a company's own security system, each line signed | A record nobody can trust is no record |
+| 27 Dec 2026 | A role opens no emails, and a role for one office works only for that office's domains | Help without reading along |
+| 27 Dec 2026 | Copies and other ways for a company's mail are set only by the owner, and only to the company's own mailboxes | A quiet copy to somebody outside is how mail gets stolen |
+| 27 Dec 2026 | Old mail goes to the trash first and is deleted 30 days later; the longest rule wins; emails with a star stay unless the company says otherwise | A wrong rule can still be put right |
+| 27 Dec 2026 | Taking back a bad email shows how many there are and who opened one, never what is in it; it can be undone | Fast against an attack, private for people |
+| 27 Dec 2026 | Whoever takes over a mailbox sees at once what is still open in it: who waits for an answer, what leaves by itself, tasks and dates | A person who leaves must not take the promises along |
+| 27 Dec 2026 | An owner of a mailbox asks a helper in and ends it by themselves, also until a day, and every answer shows who wrote it | An assistant for two weeks needs no administrator |
+
 - **Signing in (built in without being asked for each part).** By LynkOmni's own rules (catalog/ways-in.v1.json): passkeys and security keys, an authenticator app, ten backup codes, a password kept only as Argon2id and never enough by itself, waits after wrong tries that never shut the owner out, a warning for every new device that can't get lost, sign out everywhere, a session list, and one more check before a big change. Ways back in: a backup code at once; the outside address after a day and still with the second step; the company after a day (two administrators) or three (one), never for oneself. One button stops any of them. Tests: signin.test.ts with a pretend phone, argon2.test.ts against the published example and Node's own.
 - **Repaired after the code scan of pull request 518.** A word with a hyphen in the "you forgot the file" list stopped the question (now tested), and a machine on Cloudflare could hand the text of an inner fault to its caller (now only a short name; the rest stays in our log).
 
@@ -105,6 +114,8 @@ A test counts as passed only for both apps, on real screens where it has them, a
 - Sending to the real world. Emails travel between two of our own servers over a locked line, sealed and checked; no email has gone to a real address, and Cloudflare's own sending service is only a stand-in.
 - Passing an email on to an address outside the company from Cloudflare: its service sends only for our own domains, so this needs our own server.
 - What Cloudflare tells later about an email it took: the door for it is there, but it is not connected yet.
+- Keeping mail that a law says must stay, even against the person who runs it: this comes with the legal hold.
+- A lost phone is signed out at once; emptying the emails it kept for use without internet comes with that part.
 - Large files: sending, saving and sending in work, with a page for people outside; the screen where a person sees all their links and ends one comes next.
 - The real page was walked from the first sign-in to sending against the real engine in a stand-in for a browser. The three real browser engines check the same screens with made-up mail, on emulated phones, tablets and computers, never yet on real devices.
 - A line in the change log with its version: main's next numbers belong to merge trains 15 and 16, so it is added once they are in.

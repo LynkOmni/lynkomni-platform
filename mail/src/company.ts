@@ -43,7 +43,7 @@ const SHAPE = [[
   "CREATE TABLE cal_shares (home TEXT NOT NULL, cal TEXT NOT NULL, mailbox TEXT NOT NULL, may TEXT NOT NULL, PRIMARY KEY (home, cal, mailbox))", "CREATE INDEX cal_shares_to ON cal_shares (mailbox)",
 ], [
   "ALTER TABLE access ADD COLUMN until INTEGER", "ALTER TABLE access ADD COLUMN by_person TEXT NOT NULL DEFAULT ''", "CREATE INDEX access_until ON access (until) WHERE until IS NOT NULL",
-  "CREATE TABLE hands (mailbox TEXT PRIMARY KEY, person TEXT NOT NULL, to_person TEXT NOT NULL, at INTEGER NOT NULL, until INTEGER, note TEXT NOT NULL)",
+  "CREATE TABLE hands (mailbox TEXT PRIMARY KEY, person TEXT NOT NULL, to_person TEXT NOT NULL, at INTEGER NOT NULL, until INTEGER, note TEXT NOT NULL, seen INTEGER NOT NULL DEFAULT 0)",
 ]];
 /** Somebody who helps in another person's mailbox, on that person's word. */
 export interface Helper { person: string; name: string; may: Right; until: number | null }
@@ -325,7 +325,10 @@ export class Company {
   holder(mailbox: string): string { return one<{ person: string }>(this.s, "SELECT person FROM owners WHERE mailbox = ?", mailbox)?.person ?? ""; }
   helpers(mailbox: string): Helper[] { const own = this.holder(mailbox); return this.s.all<{ id: string; name: string; may: Right; until: number | null }>("SELECT p.id, p.name, a.may, a.until FROM access a JOIN people p ON p.id = a.person AND p.state = 'on' WHERE a.mailbox = ? AND a.person != ? ORDER BY p.name, p.id", mailbox, own).map((r) => ({ person: r.id, name: r.name, may: r.may, until: r.until })); }
   help(mailbox: string, person: string, may: Right, by: string, until: number | null, now: number): void { need(person !== by, "not_yourself"); need(may === "read" || may === "answer", "right_unknown", may); need(until === null || until > now, "time_past"); need(person !== this.holder(mailbox), "not_yourself"); this.give(person, mailbox, may); this.s.run("UPDATE access SET until = ?, by_person = ? WHERE person = ? AND mailbox = ?", until, by, person, mailbox); }
-  noteHand(mailbox: string, h: Hand): void { this.s.run("INSERT INTO hands (mailbox, person, to_person, at, until, note) VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT (mailbox) DO UPDATE SET person = excluded.person, to_person = excluded.to_person, at = excluded.at, until = excluded.until, note = excluded.note", mailbox, h.from, h.to, h.at, h.until, h.note.slice(0, 5000)); }
+  noteHand(mailbox: string, h: Hand): void { this.s.run("INSERT INTO hands (mailbox, person, to_person, at, until, note) VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT (mailbox) DO UPDATE SET person = excluded.person, to_person = excluded.to_person, at = excluded.at, until = excluded.until, note = excluded.note, seen = 0", mailbox, h.from, h.to, h.at, h.until, h.note.slice(0, 5000)); }
+  /** The mailboxes somebody handed to this person lately and whose list of open things they haven't put away yet. */
+  handsTo(person: string, now: number): { mailbox: string; name: string }[] { return this.s.all<{ mailbox: string; person: string }>("SELECT mailbox, person FROM hands WHERE to_person = ? AND seen = 0 AND at > ?", person, now - 30 * 86_400_000).map((r) => ({ mailbox: r.mailbox, name: this.nameOf(r.person) })); }
+  handSeen(mailbox: string, person: string): void { this.s.run("UPDATE hands SET seen = 1 WHERE mailbox = ? AND to_person = ?", mailbox, person); }
   hand(mailbox: string): (Hand & { fromName: string; toName: string }) | null { const r = one<{ person: string; to_person: string; at: number; until: number | null; note: string }>(this.s, "SELECT * FROM hands WHERE mailbox = ?", mailbox); return r ? { from: r.person, to: r.to_person, at: r.at, until: r.until, note: r.note, fromName: this.nameOf(r.person), toName: this.nameOf(r.to_person) } : null; }
 
   // ---- house rules and figures ------------------------------------------------------------------------------------------------------------

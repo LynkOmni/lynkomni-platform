@@ -100,7 +100,7 @@ class Call {
     this.kept = []; this.reading = false; const from = this.from!, to = this.to; this.fresh(); this.mails++;
     if (this.got > most + 3) { this.say(552, "5.3.4 This email is too large. Please send the files as a link"); return true; }
     const data = all.subarray(0, all.length - 3); if (tricky(join([LINE, all]))) { this.fault(550, "5.6.0 This email ends its lines in a way we can't trust"); return true; }
-    const at = (this.o.now ?? Date.now)(), body = undot(data), c: Caller = { ip: this.ip, helo: this.helo, tls: this.tls, from }, proof = this.o.proof ? await this.o.proof(c, body) : { ...NO_PROOF, ip: this.ip };
+    const at = (this.o.now ?? Date.now)(), body = undot(data), c: Caller = { ip: this.ip, helo: this.helo, tls: this.tls, from }, proof: Proof = { ...(this.o.proof ? await this.o.proof(c, body) : { ...NO_PROOF, ip: this.ip }), locked: this.tls };
     const raw = addTop(body, [`Received: from ${this.helo} ([${this.ip}]) by ${this.o.name} with ESMTP${this.tls ? "S" : ""}; ${mailDate(at)}`]), r = await this.o.post.receive({ from, to, raw, proof, at });
     if (r.ok) { this.say(250, `2.0.0 Kept as ${r.family}`); await this.o.accepted?.(at); } else this.say(r.code, `${r.code < 500 ? "4.3.0" : r.code === 552 ? "5.3.4" : r.code === 550 ? "5.1.1" : "5.4.6"} ${r.text}`);
     return true;
