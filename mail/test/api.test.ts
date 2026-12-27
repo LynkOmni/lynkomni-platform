@@ -8,6 +8,7 @@ import { FUNCTIONS } from "../src/plan.generated.js";
 import { FileSql } from "../hosts/node/store.js";
 import { far, type House } from "../hosts/node/house.js";
 import { bytes, house, mail, PASS, T0, who } from "./help.js";
+import { Phone } from "./phone.js";
 
 const SITE = "https://mail.example.test", WORD = "four plain words here", phone: Where = { device: "Phone", known: "", net: "10.0.0.1" };
 interface Home { h: House; api: Api; w: ApiWorld; clock: { now: number }; broke: unknown[]; back: { to: string; code: string }[]; ask(name: string, token?: string, args?: Args, where?: Where): Promise<Given> }
@@ -62,3 +63,8 @@ test("Signing in over the network: our own page only, a cookie no script reads, 
 });
 
 test("Something that breaks inside is told by a number only, never by its words", async () => { const x = home(), a = await company(x, "c1", "bank.example"), api = new Api({ ...x.w, mailbox: () => { throw new Error("SELECT secret FROM /disk/path"); } }, "own"), g = await api.ask({ name: "labels", args: { box: "ama" }, token: a.token, where: phone }); assert.equal(g.status, 500); assert.match(JSON.stringify(g.body), /^\{"error":"our_side","detail":"[0-9A-F]{8}"\}$/); assert.equal(x.broke.length, 1); });
+
+test("One touch with a passkey opens the right login with no name typed, from any place, and a question works once", async () => {
+  const x = home(), a = await company(x, "c1", "bank.example"), p = new Phone(SITE); v(await x.ask("me.sure", a.token, { action: "way_add", how: { password: WORD } })); const q = v<{ challenge: string; user: string }>(await x.ask("me.key.start", a.token)); v(await x.ask("me.key.finish", a.token, { key: await p.make(q.challenge), name: "Phone" }));
+  const o = v<{ challenge: string; place: string }>(await x.ask("in.question")), key = { ...await p.sign(o.challenge), user: q.user }, g = await x.ask("in.passkey", "", { place: o.place, key }); assert.equal(v<{ next: string }>(g).next, "in"); assert.equal(v<{ login: string }>(await x.ask("me", g.token)).login, a.login); says(await x.ask("in.passkey", "", { place: o.place, key }), "key_wrong"); const n = v<{ challenge: string; place: string }>(await x.ask("in.question")); says(await x.ask("in.passkey", "", { place: n.place, key: { ...await p.sign(n.challenge), user: "zz-nobody" } }), "key_wrong"); says(await x.ask("in.passkey", "", { place: n.place, key: { ...await p.sign("AAAA"), user: q.user } }), "key_wrong");
+});

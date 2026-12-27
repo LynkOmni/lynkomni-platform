@@ -5,6 +5,7 @@ import { MailError, type Company, type Limits, type MailboxInfo, type MailboxKin
 import { UNDO_MS, type Action, type Mailbox, type MessageRow, type Pick } from "./mailbox.js";
 import type { Keeper } from "./store.js";
 import type { Far } from "./post.js";
+import type { Proof } from "./passkey.js";
 import type { Second, Session, SignIn, StepAction, Told, Where } from "./signin.js";
 import type { Shares } from "./share.js";
 import { FUNCTIONS, TIER_LIMITS } from "./plan.generated.js";
@@ -196,12 +197,13 @@ export class Api {
   }
   private async ways(name: string, si: Far<SignIn>, s: Session, a: Read, now: number): Promise<unknown> { allowed("two_step_sign_in", null); if (name === "me.totp.start") return si.startTotp(s, now); if (name === "me.totp.finish") return { codes: await si.finishTotp(s, a.s("code", 20), now) }; if (name === "me.key.start") return si.startKey(s, now); if (name === "me.key.finish") return { codes: await si.finishKey(s, a.o("key", 50_000), a.so("name", 60), now) }; throw new MailError("not_there", name); }
   private async door(name: string, a: Read, w: Where, now: number): Promise<Given> {
-    const at = name === "in.second" || name === "in.first" || name === "in.back" ? a.s("place", 2) : await shardOf(plain(a.s("name", 320))); need(/^[0-9a-f]{2}$/.test(at), "code_over"); const si = this.w.signin(at), into = (o: { token: string; device: string; setup: boolean }): Given => ({ status: 200, body: { v: { next: "in", setup: o.setup } }, token: `${at}.${o.token}`, known: o.device }); let g: Given;
+    const at = ["in.second", "in.first", "in.back", "in.passkey"].includes(name) ? a.s("place", 2) : name === "in.question" && !a.so("name", 320) ? randomName(1) : await shardOf(plain(a.s("name", 320))); need(/^[0-9a-f]{2}$/.test(at), "code_over"); const si = this.w.signin(at), into = (o: { token: string; device: string; setup: boolean }): Given => ({ status: 200, body: { v: { next: "in", setup: o.setup } }, token: `${at}.${o.token}`, known: o.device }); let g: Given;
     switch (name) {
       case "in.password": { const r = await si.password(a.s("name", 320), a.s("password", 2000), w, now); g = r.next === "in" ? into(r.open) : { status: 200, body: { v: { next: "second", ticket: r.ticket, ways: r.ways, place: at } } }; break; }
       case "in.second": g = into(await si.second(a.s("ticket", 100), a.o<Second>("how", 20_000), w, now)); break;
       case "in.question": g = { status: 200, body: { v: { ...await si.question(now), place: at } } }; break;       // never says which keys a name has
-      case "in.passkey": g = into(await si.passkey(a.o("key", 20_000), w, now)); break;
+      case "in.passkey": {                                                            // one touch, no name typed: the key says whose login it is, and only that login's place can check it
+        const key = a.o<Proof & { user?: string }>("key", 20_000), home = /^([0-9a-f]{2})-/.exec(typeof key.user === "string" ? key.user : "")?.[1]; need(home, "key_wrong"); let c = ""; try { c = (JSON.parse(atob(key.clientData.replace(/-/g, "+").replace(/_/g, "/"))) as { challenge: string }).challenge; } catch { need(false, "key_wrong"); } need(typeof c === "string" && await si.spend(c, now), "key_wrong"); const there = this.w.signin(home!), o = await there.passkey({ id: key.id, clientData: key.clientData, auth: key.auth, sign: key.sign }, w, now, c); await this.warnings(there); return { ...into(o), token: `${home}.${o.token}` }; }
       case "in.first": g = into(await si.first(a.s("code", 100), a.s("password", 2000), w, now)); break;
       case "in.lost": { const r = await si.lost(a.s("name", 320), a.has("backup") ? { backup: a.s("backup", 40) } : "address", w, now); if (r.send) await this.w.wayBack(r.send.to, `${at}.${r.send.code}`, r.opens); g = { status: 200, body: { v: { place: at, code: r.code, opens: r.opens } } }; break; }
       default: { const r = await si.back(a.s("code", 100), a.s("password", 2000), w, now); g = r.next === "in" ? into(r.open) : { status: 200, body: { v: { ...r, ways: ["passkey", "totp", "backup"], place: at } } }; }

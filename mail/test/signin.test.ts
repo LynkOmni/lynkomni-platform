@@ -2,8 +2,8 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { SignIn, totp, IDLE, RECOVERY_WAIT, COMPANY_WAIT, type Open, type Session, type Told, type Where } from "../src/signin.js";
 import { b64url, unb64url, type Proof } from "../src/passkey.js";
+import { Phone } from "./phone.js";
 import { FileSql } from "../hosts/node/store.js";
-import { utf8 } from "../src/bytes.js";
 import type { Sql } from "../src/store.js";
 
 const SITE = "https://mail.example.test", T = 1_790_000_000_000, MIN = 60_000, HOUR = 60 * MIN, DAY = 24 * HOUR, PASS = "four plain words here", home: Where = { device: "Chrome on Android", known: "", net: "10.0.0.1" }, away: Where = { device: "Firefox on Windows", known: "", net: "203.0.113.9" };
@@ -11,16 +11,6 @@ const fails = async (f: () => unknown, code: string): Promise<void> => { let got
 const make = (): { s: Sql; si: SignIn; told: Told[] } => { const s = new FileSql(":memory:"), si = new SignIn(s, { site: SITE, app: "Mail", rule: (p, _w, second) => ([...p].length < (second ? 8 : 15) ? ["too_short"] : []) }); return { s, si, get told() { return si.toTell(500); } }; };
 const step = (now: number): number => Math.floor(now / 30_000);
 async function ready(si: SignIn): Promise<{ secret: string; codes: string[]; open: Open; ses: Session }> { const inv = await si.add("l1", "Ama@Example.test", { company: "c1", person: "p1" }, T), open = await si.first(inv, PASS, home, T), ses = (await si.session(open.token, T))!, a = si.startTotp(ses, T), codes = await si.finishTotp(ses, await totp(a.secret, step(T)), T); return { secret: a.secret, codes, open, ses: (await si.session(open.token, T))! }; }
-
-/** A pretend phone: it makes a passkey and signs with it, as the real standard asks. */
-const enc = (n: number, major: number): number[] => (n < 24 ? [major << 5 | n] : n < 256 ? [major << 5 | 24, n] : [major << 5 | 25, n >> 8, n & 255]), bytes = (b: Uint8Array): number[] => [...enc(b.length, 2), ...b], text = (t: string): number[] => [...enc(t.length, 3), ...utf8(t)];
-class Phone {
-  id = crypto.getRandomValues(new Uint8Array(16)); count = 0; keys!: CryptoKeyPair;
-  async auth(flags: number, extra: number[] = [], site = SITE): Promise<Uint8Array> { const h = new Uint8Array(await crypto.subtle.digest("SHA-256", utf8(new URL(site).hostname) as Uint8Array<ArrayBuffer>)); return Uint8Array.from([...h, flags, 0, 0, this.count >> 8, this.count & 255, ...extra]); }
-  said = (type: string, challenge: string, site = SITE): Uint8Array => utf8(JSON.stringify({ type, challenge, origin: site, crossOrigin: false }));
-  async make(challenge: string): Promise<{ id: string; clientData: string; attestation: string }> { this.keys = await crypto.subtle.generateKey({ name: "ECDSA", namedCurve: "P-256" }, true, ["sign", "verify"]) as CryptoKeyPair; const raw = new Uint8Array(await crypto.subtle.exportKey("raw", this.keys.publicKey) as ArrayBuffer), cose = [0xa5, 1, 2, 3, 0x26, 0x20, 1, 0x21, ...bytes(raw.slice(1, 33)), 0x22, ...bytes(raw.slice(33))], auth = await this.auth(0x45, [...new Array<number>(16).fill(0), 0, 16, ...this.id, ...cose]); return { id: b64url(this.id), clientData: b64url(this.said("webauthn.create", challenge)), attestation: b64url(Uint8Array.from([0xa3, ...text("fmt"), ...text("none"), ...text("attStmt"), 0xa0, ...text("authData"), ...bytes(auth)])) }; }
-  async sign(challenge: string, o: { flags?: number; site?: string; still?: boolean } = {}): Promise<Proof> { if (!o.still) this.count++; const auth = await this.auth(o.flags ?? 5, [], o.site), c = this.said("webauthn.get", challenge, o.site), h = new Uint8Array(await crypto.subtle.digest("SHA-256", c as Uint8Array<ArrayBuffer>)), sig = new Uint8Array(await crypto.subtle.sign({ name: "ECDSA", hash: "SHA-256" }, this.keys.privateKey, Uint8Array.from([...auth, ...h]))), n = (b: Uint8Array): number[] => { let x = [...b]; while (x.length > 1 && x[0] === 0 && x[1]! < 128) x = x.slice(1); if (x[0]! > 127) x = [0, ...x]; return [2, x.length, ...x]; }, body = [...n(sig.slice(0, 32)), ...n(sig.slice(32))]; return { id: b64url(this.id), clientData: b64url(c), auth: b64url(auth), sign: b64url(Uint8Array.from([0x30, body.length, ...body])) }; }
-}
 
 test("The authenticator codes are the ones of the published standard", async () => { const secret = "GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ"; for (const [t, c] of [[59, "287082"], [1111111109, "081804"], [1234567890, "005924"], [2000000000, "279037"], [20000000000, "353130"]] as const) assert.equal(await totp(secret, Math.floor(t / 30)), c); });
 
@@ -42,7 +32,7 @@ test("Wrong tries wait, never lock for good, and somebody else's guessing never 
 });
 
 test("A passkey opens it with one touch; a copied one, a wrong page or an unsure device does not", async () => {
-  const m = make(), { si } = m, r = await ready(si), p = new Phone(), now = T + HOUR; await fails(() => si.startKey(r.ses, now), "prove_it_is_you"); await si.stepUp(r.ses, "way_add", { password: PASS }, home, now); const q = await si.startKey(r.ses, now); assert.equal(q.rp, "mail.example.test"); const made = await p.make(q.challenge); await si.finishKey(r.ses, made, "Ama's phone", now); await fails(() => si.finishKey(r.ses, made, "again", now), "key_wrong"); assert.equal(si.ways("l1").keys[0]!.name, "Ama's phone");
+  const m = make(), { si } = m, r = await ready(si), p = new Phone(SITE), now = T + HOUR; await fails(() => si.startKey(r.ses, now), "prove_it_is_you"); await si.stepUp(r.ses, "way_add", { password: PASS }, home, now); const q = await si.startKey(r.ses, now); assert.equal(q.rp, "mail.example.test"); const made = await p.make(q.challenge); await si.finishKey(r.ses, made, "Ama's phone", now); await fails(() => si.finishKey(r.ses, made, "again", now), "key_wrong"); assert.equal(si.ways("l1").keys[0]!.name, "Ama's phone");
   const ask = async (o = {}): Promise<Proof> => p.sign((await si.question(now)).challenge, o); const good = await ask(), o = await si.passkey(good, away, now); assert.equal((await si.session(o.token, now))!.login, "l1"); await fails(() => si.passkey(good, away, now), "key_wrong"); await fails(async () => si.passkey(await ask({ site: "https://mail.examp1e.test" }), away, now), "key_wrong"); await fails(async () => si.passkey(await ask({ flags: 1 }), away, now), "key_wrong"); await fails(async () => si.passkey(await ask({ still: true }), away, now), "key_wrong"); assert.ok(m.told.some((t) => t.what === "key_copied"));
   const bad = await ask(), sig = unb64url(bad.sign); sig[sig.length - 1]! ^= 1; await fails(() => si.passkey({ ...bad, sign: b64url(sig) }, away, now), "key_wrong"); const n = await si.password("ama@example.test", PASS, away, now); if (n.next !== "second") return; assert.equal(n.ways[0], "passkey"); assert.ok((await si.second(n.ticket, { passkey: await p.sign((await si.question(now, "l1")).challenge, { flags: 1 }) }, away, now)).token);
 });
