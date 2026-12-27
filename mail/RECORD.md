@@ -34,6 +34,9 @@ The owner's rule (27 December 2026): improvements the system needs are built in 
 | 27 Dec 2026 | Our server fetches a picture only when that very email names it, from the open internet only, and only if it is a real picture | It can't be used to look at strangers' sites or at our own machines |
 | 27 Dec 2026 | The page answers only under its own name, and only its own script can run in it | A script inside an email could never start, even if the cleaning missed it |
 | 27 Dec 2026 | An email made for a wide screen is drawn smaller on a phone, down to half; what is wider still moves inside its own paper | The page itself never moves sideways |
+| 27 Dec 2026 | A company can use a domain only after its records hold a word we gave it | Nobody can write in another company's name; found while building the page that runs a company |
+| 27 Dec 2026 | The page looks at each record of a domain and gives the exact value to put, with everything the owner allowed before kept | The most common mistakes that send a company's mail to spam are seen and repaired before they happen |
+| 27 Dec 2026 | A new colleague opens their mailbox with one link that works once, and a colleague who left is shut out everywhere by one press | No password is ever sent or told |
 | 27 Dec 2026 | The signature stands between the new words and the quoted email, and the page shows it as the reader will see it | Below a long quote nobody would ever see it |
 | 27 Dec 2026 | A rule can be switched off and changed without losing its place, and reads as a sentence in the list | People see at once what a rule does |
 | 27 Dec 2026 | A person outside can save a large file by link, or send files in, on a page of ours without an account | No other service holds the file, and a broken line goes on where it stopped |
