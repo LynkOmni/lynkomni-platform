@@ -18,6 +18,7 @@ import { base64, join, unbase64, utf8 } from "../../src/bytes.js";
 import { Office, type Carrier } from "../../src/office.js";
 import { Outbox, type Answer, type Load } from "../../src/outbox.js";
 import { domainOf } from "../../src/address.js";
+import { DeskLine } from "../../src/ticket.js";
 
 // The few parts of Cloudflare the engine uses, written down here so it type-checks with no download.
 interface Cursor { toArray(): Record<string, Value>[] }
@@ -31,7 +32,7 @@ export interface Sender { send(m: unknown): Promise<{ messageId?: string }> }
 /** The page itself, put beside the worker when it is set up. */
 export interface Assets { fetch(r: Request): Promise<Response> }
 /** SITE is the address people type, APP the name they see, KIND which of the two apps this is. Without them there is no web side at all. */
-export interface Env { SITE?: string; /** Where a company's domain sends its mail, as text: {"mx": [{"host", "order"}], "spf", "keys": [{"selector", "record"}], "reports"}. */ HOME?: string; APP?: string; KIND?: "own" | "sold"; ASSETS?: Assets; SIGNIN?: Namespace; SHARES?: Namespace; OUTBOX?: Namespace; SENDER?: Sender; MAILBOX: Namespace; COMPANY: Namespace; REGISTRY: Namespace; MAIL: Bucket }
+export interface Env { SITE?: string; /** The help desk of each company, as text: {"company": {"url", "key"}}. A secret. */ DESKS?: string; /** Where a company's domain sends its mail, as text: {"mx": [{"host", "order"}], "spf", "keys": [{"selector", "record"}], "reports"}. */ HOME?: string; APP?: string; KIND?: "own" | "sold"; ASSETS?: Assets; SIGNIN?: Namespace; SHARES?: Namespace; OUTBOX?: Namespace; SENDER?: Sender; MAILBOX: Namespace; COMPANY: Namespace; REGISTRY: Namespace; MAIL: Bucket }
 export interface CloudMail { from: string; to: string; raw: ReadableStream<Uint8Array>; rawSize: number; setReject(why: string): void }
 
 export class CloudSql implements Sql {
@@ -84,6 +85,7 @@ function world(env: Env, me?: { name: string; box: Mailbox }): World {
     registry: () => far<Registry>(env.REGISTRY, "all"), company: (id) => far<Company>(env.COMPANY, id), keeper: (c, b) => new Keeper(blobs, c, b),
     mailbox: (c, id) => me?.name === `${c}/${id}` ? here(me.box) : far<Mailbox>(env.MAILBOX, `${c}/${id}`),
     send: async (c: string, m: Outgoing) => { const o = office(env); if (!o) throw new Error("sending_off"); await o.send(c, m, Date.now()); },              // while sending is not set up the job waits and nothing leaves
+    desk: async (c) => { const d = env.DESKS ? (JSON.parse(env.DESKS) as Record<string, { url: string; key: string } | undefined>)[c] : undefined; return d ? new DeskLine({ ...d, now: Date.now, post: async (url, headers, body) => { const r = await fetch(url, { method: "POST", headers, body, redirect: "manual", signal: AbortSignal.timeout(10_000) }); return { status: r.status, text: new TextDecoder().decode(await readUpTo(r.body as ReadableStream<Uint8Array> | null, 10_000)) }; } }) : null; },
     alert: async () => undefined, wake: async (c, id) => { if (me?.name !== `${c}/${id}`) await (far<{ poke(): void }>(env.MAILBOX, `${c}/${id}`)).poke(); },
   };
 }

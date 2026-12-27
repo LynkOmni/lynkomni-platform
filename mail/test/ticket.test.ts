@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { addsUp, isTicket, ticketsIn, withTicket, type HelpDesk, type TicketMail } from "../src/ticket.js";
+import { addsUp, DeskLine, sealed, isTicket, ticketsIn, withTicket, type HelpDesk, type TicketMail } from "../src/ticket.js";
 import { house, mail, PASS, T0, who } from "./help.js";
 import { luhnDigit, luhnOk } from "../../ts/src/idformat.js";
 const number = (n: number): string => { const p = String(90_000_000_000 + n), d = p + luhnDigit(p); return `LOCASE-${d.slice(0, 4)}-${d.slice(4, 8)}-${d.slice(8)}`; }, MIN = 60_000;
@@ -34,4 +34,9 @@ test("An answer from the help mailbox carries the number, and the help desk hear
   const d = desk(), t = world(d), box = t.h.mailboxHere("c", "help"), r = await t.h.post.receive({ from: "k@buyer.example", to: ["support@shop.example"], raw: mail({ from: who("k@buyer.example"), subject: "Till", mid: "q@buyer.example" }), proof: PASS, at: T0 }); assert.ok(r.ok); await t.h.run(T0);
   const l = box.saveLetter("", { from: "support@shop.example", name: "", to: [who("k@buyer.example")], cc: [], bcc: [], replyTo: [], subject: "Re: Till", text: "Try the switch", html: "", files: [], answers: r.ok ? r.family : "", refs: ["q@buyer.example"] }, T0); box.sendLetter(l.id, { now: T0 + 1, who: "ama", mine: ["support@shop.example"] }); await t.h.clock(T0 + 60 * MIN); await t.h.clock(T0 + 61 * MIN);
   assert.equal(t.sent.length, 1); assert.match(new TextDecoder().decode(t.sent[0]!.raw), new RegExp(`Subject: Re: Till \\[${number(1)}\\]`)); assert.equal(d.got.length, 2); assert.equal(d.got[1]!.mine, "ama"); assert.equal(d.got[1]!.number, number(1));
+});
+test("The line to a help desk somewhere else is sealed, and only a clear answer counts", async () => {
+  const key = "k".repeat(40), at = ["https:", "", "desk.example.com", "mail"].join("/"), m = { key: "c/help/1", subject: "Till" } as TicketMail; let reply = { status: 200, text: JSON.stringify({ number: number(7) }) }, seen: [string, Record<string, string>, string] = ["", {}, ""]; const line = new DeskLine({ url: at, key, now: () => T0, post: async (u, h, b) => { seen = [u, h, b]; return reply; } });
+  assert.equal((await line.take(m)).number, number(7)); assert.equal(seen[1]["idempotency-key"], "c/help/1"); const head = { time: seen[1]["x-mail-time"]!, seal: seen[1]["x-mail-seal"]! }; assert.ok(await sealed(key, seen[2], head, T0 + 60_000)); assert.ok(!await sealed(key, seen[2], head, T0 + 400_000)); assert.ok(!await sealed(key, `${seen[2]} `, head, T0)); assert.ok(!await sealed("x".repeat(40), seen[2], head, T0)); assert.ok(!await sealed(key, seen[2], { ...head, seal: "" }, T0));
+  for (const x of [{ status: 500, text: "" }, { status: 200, text: "<html>" }, { status: 200, text: "{}" }]) { reply = x; await assert.rejects(async () => line.take(m), /desk_away/); } for (const url of [["http:", "", "desk.example.com"].join("/"), ["https:", "", "10.0.0.1"].join("/")]) assert.throws(() => new DeskLine({ url, key, now: () => T0, post: async () => reply }), /desk_wrong/); assert.throws(() => new DeskLine({ url: at, key: "short", now: () => T0, post: async () => reply }), /desk_wrong/);
 });
