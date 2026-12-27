@@ -5,6 +5,7 @@ import { resolve4, resolve6 } from "node:dns/promises";
 import { inside, ipBytes } from "../../src/dns.js";
 import { MOST_FILE } from "../../src/api.js";
 import type { Fetcher } from "../../src/outside.js";
+import type { PushAsk } from "../../src/push.js";
 import type { Front } from "../../src/front.js";
 type Found = { address: string; family: number };
 /** The address book is asked once and only an address out in the world is called, so a name can't lead us to our own machines, not even by changing in between. */
@@ -15,6 +16,8 @@ export const nodeFetcher: Fetcher = (url, most) => new Promise((ok, bad) => {
     const parts: Uint8Array[] = []; let n = 0; r.on("data", (b) => { n += b.length; if (n > most) { q.destroy(); bad(new Error("too_large")); return; } parts.push(b); }); r.on("end", () => { const out = new Uint8Array(n); let at = 0; for (const p of parts) { out.set(p, at); at += p.length; } ok({ status: r.statusCode ?? 0, to: String(r.headers["location"] ?? ""), bytes: out }); }); r.on("error", bad);
   }); const late = setTimeout(() => { q.destroy(); bad(new Error("too_slow")); }, 15_000); late.unref(); q.on("timeout", () => { q.destroy(); bad(new Error("too_slow")); }); q.on("error", bad); q.end();
 });
+/** Carries an alert to the maker of a browser; only out into the world, and it reads no answer but the number. */
+export const nodePush: PushAsk = (url, headers, body) => new Promise((ok, bad) => { const q = lockedAsk(new URL(url), { method: "POST", headers: { ...headers, "content-length": String(body.length) }, timeout: 10_000, lookup: (h, o, done) => { lookOut(h).then((l) => { if (o.all) done(null, l); else done(null, l[0]!.address, l[0]!.family); }, (e: Error) => { done(e, "", 0); }); } }, (r) => { r.on("data", () => undefined); r.on("end", () => ok(r.statusCode ?? 0)); r.on("error", bad); }); q.on("timeout", () => { q.destroy(); bad(new Error("too_slow")); }); q.on("error", bad); q.end(body); });
 /** `site` is the address people type. `behind` says that our own machine in front tells who is calling; without it that word is not believed. */
 export function web(front: Front, o: { site: string; behind?: boolean; broke?: (e: unknown) => void }): Server {
   const home = new URL(o.site), most = MOST_FILE + 1024;

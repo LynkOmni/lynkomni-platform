@@ -17,6 +17,7 @@ import { plain, domainOf } from "./address.js";
 import { clean, escapeText } from "./clean.js";
 import { fileOf, readMail } from "./mime.js";
 import { seeInto } from "./see.js";
+import type { PushTo } from "./push.js";
 import { cardsIn } from "./card.js";
 import { readPicture, PHOTO_MOST } from "./picture.js";
 import { whyOf, type Letter, type SendLimits } from "./letter.js";
@@ -39,6 +40,7 @@ export interface ApiWorld {
   warn(company: string, mailbox: string, key: string, t: Told): Promise<void>;
   /** The way back in, sent to the address outside. */
   wayBack(to: string, code: string, opens: number): Promise<void>;
+  /** The public half of the server's key for alerts, or nothing when alerts for a closed app are not set up. */ pushKey?(): Promise<string>;
   now(): number; /** Hears what broke, with the number the person sees. */ broke(ref: string, e: unknown): void;
 }
 export type Args = Record<string, unknown>;
@@ -76,15 +78,18 @@ export const CALLS: Record<string, Call> = {
   // ---- me
   "me.look": { fn: "light_and_dark", may: "me", run: (k, a) => k.co.setLook(k.who.person, a.o<Record<string, unknown>>("look", 20_000)) },
   "me": { fn: "many_mailboxes", may: "me", run: async (k) => { const p = await k.co.person(k.who.person), l = await k.co.mailboxesOf(k.who.person), own = await k.co.ownBoxes(k.who.person); return { look: await k.co.look(k.who.person), name: p?.name ?? "", login: (await k.si.who(k.who.login)).name, device: k.who.device, careful: k.who.careful, runs: await k.co.admin(k.who.person), recovery: await k.si.recovery(k.who.login), boxes: await Promise.all(l.filter((m) => m.state !== "closed").map(async (m) => ({ ...ROW(m), own: own.includes(m.id), addresses: await k.co.addressesOf(m.id), photo: !!await k.co.photo("mailbox", m.id), may: { answer: await k.co.may(k.who.person, m.id, "answer"), manage: await k.co.may(k.who.person, m.id, "manage") } }))) }; } },
+  "me.push": { fn: "phone_tablet_computer", may: "me", run: async (k) => ({ key: k.w.pushKey ? await k.w.pushKey() : "" }) },
+  "me.push.on": { fn: "phone_tablet_computer", may: "me", run: (k, a) => k.co.setPush(k.who.person, k.who.id, a.o<PushTo & { zone: string; words: { fresh: string; vip: string } }>("device", 5000), k.now) },
+  "me.push.off": { fn: "phone_tablet_computer", may: "me", run: (k, a) => k.co.dropPush(k.who.person, { endpoint: a.s("endpoint", 1000) }) },
   "me.ways": { fn: "two_step_sign_in", may: "me", run: (k) => k.si.ways(k.who.login) },
   "me.devices": { fn: "two_step_sign_in", may: "me", run: async (k) => (await k.si.sessions(k.who.login)).map((s) => ({ ...s, here: s.id === k.who.id })) },
   "me.history": { fn: "record_of_actions", may: "me", run: (k) => k.si.history(k.who.login) },
-  "me.device.out": { fn: "two_step_sign_in", may: "me", run: (k, a) => k.si.end(k.who.login, a.s("id")) },
-  "me.out": { fn: "two_step_sign_in", may: "me", run: (k) => k.si.end(k.who.login, k.who.id) },
-  "me.out.everywhere": { fn: "two_step_sign_in", may: "me", run: (k, a) => k.si.endAll(k.who.login, k.now, a.b("here_too") ? "" : k.who.id, k.who.device) },
+  "me.device.out": { fn: "two_step_sign_in", may: "me", run: async (k, a) => { const id = a.s("id"), done = await k.si.end(k.who.login, id); await k.co.dropPush(k.who.person, { session: id }); return done; } },
+  "me.out": { fn: "two_step_sign_in", may: "me", run: async (k) => { await k.co.dropPush(k.who.person, { session: k.who.id }); return k.si.end(k.who.login, k.who.id); } },
+  "me.out.everywhere": { fn: "two_step_sign_in", may: "me", run: async (k, a) => { const but = a.b("here_too") ? "" : k.who.id; await k.co.dropPush(k.who.person, { but }); return k.si.endAll(k.who.login, k.now, but, k.who.device); } },
   "me.question": { fn: "two_step_sign_in", may: "me", run: (k) => k.si.question(k.now, k.who.login) },
   "me.sure": { fn: "two_step_sign_in", may: "me", run: (k, a) => k.si.stepUp(k.who, a.one("action", ["password_change", "way_remove", "way_add", "backup_codes", "export", "recovery_address", "sign_out_all"]), a.o<Second | { password: string }>("how", 20_000), k.where, k.now) },
-  "me.password": { fn: "two_step_sign_in", may: "me", run: (k, a) => k.si.setPassword(k.who, a.s("password", 2000), k.now) },
+  "me.password": { fn: "two_step_sign_in", may: "me", run: async (k, a) => { const done = await k.si.setPassword(k.who, a.s("password", 2000), k.now); await k.co.dropPush(k.who.person, { but: k.who.id }); return done; } },
   "me.codes": { fn: "two_step_sign_in", may: "me", run: (k) => k.si.newCodes(k.who, k.now) },
   "me.way.remove": { fn: "two_step_sign_in", may: "me", run: (k, a) => k.si.removeWay(k.who, a.has("key") ? { key: a.s("key", 2000) } : "totp", k.now) },
   "me.back": { fn: "getting_back_in", may: "me", run: (k, a) => k.si.setBack(k.who, a.s("address"), k.now) },

@@ -20,6 +20,7 @@ export interface Door {
   /** How pictures are liked and whether the connection is weak; whether it proved slow by itself; and how large the pictures of one email are. */ like?(x: { pictures: boolean; light: boolean }): void; slow?(): boolean; weigh?(msg: string): Promise<void>;
   /** Where an email this person sent is now, person by person. */ way?(msg: string): Promise<Trip[]>;
   /** What is in one file of an email: its words, lists and tables. */ peek?(f: FileChip): Promise<Answer>;
+  /** Opens the way to one email by the mailbox and name an alert carries, and says its conversation. */ reach?(at: string): Promise<string>; /** Looks for new mail now. */ look?(): Promise<void>;
   /** Where one email can be fetched as a file. */ whole?(msg: string): string;
   me: Who; boxes(): Box[]; labels(): string[]; people(): Who[];
   list(box: string, place: string, query: string): Conv[]; one(id: string): Conv | null; unread(box: string, place: string): number; space(): { used: number; all: number };

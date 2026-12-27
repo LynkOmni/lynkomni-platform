@@ -1,5 +1,6 @@
 /** One company on the system: its domains, mailboxes, addresses, people, and who forwards to whom. Every company has a database of its
  * own, so nothing here can answer a question about another one. The map from a domain to its company is `Registry`, kept apart. */
+import { pushOk, type PushTo, type Ringer } from "./push.js";
 import { marks, one, pieces, shape, type Sql } from "./store.js";
 import { checkDesign, type Design, type Details, type Signature } from "./signature.js";
 import { asciiDomain, domainOf, isAddress, localOf, plain, withoutPlus } from "./address.js";
@@ -32,7 +33,7 @@ const SHAPE = [[
   "CREATE TABLE photos (owner TEXT PRIMARY KEY, picture TEXT NOT NULL)",
   "CREATE TABLE masters (id TEXT PRIMARY KEY, name TEXT NOT NULL, data TEXT NOT NULL)",
   "CREATE TABLE master_of (address TEXT PRIMARY KEY, master TEXT NOT NULL, person TEXT)",
-], ["CREATE TABLE admins (person TEXT PRIMARY KEY, kind TEXT NOT NULL)"], ["CREATE TABLE looks (person TEXT PRIMARY KEY, data TEXT NOT NULL)"], ["CREATE TABLE owners (mailbox TEXT PRIMARY KEY, person TEXT NOT NULL)"], ["ALTER TABLE people ADD COLUMN login TEXT NOT NULL DEFAULT ''", "ALTER TABLE domains ADD COLUMN proof TEXT NOT NULL DEFAULT ''"]];
+], ["CREATE TABLE admins (person TEXT PRIMARY KEY, kind TEXT NOT NULL)"], ["CREATE TABLE looks (person TEXT PRIMARY KEY, data TEXT NOT NULL)"], ["CREATE TABLE owners (mailbox TEXT PRIMARY KEY, person TEXT NOT NULL)"], ["ALTER TABLE people ADD COLUMN login TEXT NOT NULL DEFAULT ''", "ALTER TABLE domains ADD COLUMN proof TEXT NOT NULL DEFAULT ''"], ["CREATE TABLE pushes (endpoint TEXT PRIMARY KEY, person TEXT NOT NULL, session TEXT NOT NULL, data TEXT NOT NULL, at INTEGER NOT NULL)", "CREATE INDEX pushes_person ON pushes (person, at)"]];
 export interface Limits { mailboxes: number | null; domains: number | null; levels: number | null; teams: number | null; catch_all: boolean; masters: number | null }
 export const NO_LIMITS: Limits = { mailboxes: null, domains: null, levels: null, teams: null, catch_all: true, masters: null };
 
@@ -160,6 +161,15 @@ export class Company {
   person(id: string): { id: string; name: string; role: string; phone: string; state: string } | undefined { return one(this.s, "SELECT * FROM people WHERE id = ?", id); }
   setPersonState(id: string, state: "on" | "left"): void { if (state === "left" && this.admin(id)) this.setAdmin(id, ""); this.s.tx(() => { this.s.run("UPDATE people SET state = ? WHERE id = ?", state, id); if (state === "left") this.s.run("DELETE FROM access WHERE person = ?", id); }); }
   /** Who may run the company's mail. Running it never opens a mailbox: that is a right of its own. There is always one owner. */
+  /** A device that wants to be told while the app is closed. Ten for each person; the oldest makes room. */
+  setPush(person: string, session: string, d: PushTo & { zone: string; words: { fresh: string; vip: string } }, now: number): void {
+    need(pushOk(d), "device_wrong"); const word = (x: unknown): string => { const t = typeof x === "string" ? x.replace(/[\x00-\x1f]+/g, " ").trim() : ""; need(t && t.length <= 80, "device_wrong"); return t; }, data = JSON.stringify({ p256dh: d.p256dh, auth: d.auth, zone: String(d.zone).slice(0, 60), words: { fresh: word(d.words?.fresh), vip: word(d.words?.vip) } });
+    this.s.tx(() => { this.s.run("INSERT INTO pushes (endpoint, person, session, data, at) VALUES (?, ?, ?, ?, ?) ON CONFLICT (endpoint) DO UPDATE SET person = excluded.person, session = excluded.session, data = excluded.data, at = excluded.at", d.endpoint, person, session, data, now); this.s.run("DELETE FROM pushes WHERE person = ? AND endpoint NOT IN (SELECT endpoint FROM pushes WHERE person = ? ORDER BY at DESC, endpoint LIMIT 10)", person, person); });
+  }
+  /** One device, everything of one sign-in, or everything but one. */
+  dropPush(person: string, x: { endpoint?: string; session?: string; but?: string }): number { return x.endpoint !== undefined ? this.s.run("DELETE FROM pushes WHERE person = ? AND endpoint = ?", person, x.endpoint) : x.session !== undefined ? this.s.run("DELETE FROM pushes WHERE person = ? AND session = ?", person, x.session) : this.s.run("DELETE FROM pushes WHERE person = ? AND session != ?", person, x.but ?? ""); }
+  /** Everybody who may read this mailbox and asked to be told, with how they like it. */
+  pushesFor(mailbox: string): Ringer[] { return this.s.all<{ endpoint: string; person: string; data: string }>("SELECT x.endpoint, x.person, x.data FROM pushes x JOIN access a ON a.person = x.person AND a.mailbox = ? JOIN people p ON p.id = x.person AND p.state = 'on' ORDER BY x.person, x.at", mailbox).map((r) => ({ ...(JSON.parse(r.data) as Omit<Ringer, "endpoint" | "person" | "look">), endpoint: r.endpoint, person: r.person, look: this.look(r.person) })); }
   /** How a person likes their mail to look, on every device they use. The screens decide what is in it. */
   look(person: string): Record<string, unknown> { return JSON.parse(one<{ data: string }>(this.s, "SELECT data FROM looks WHERE person = ?", person)?.data ?? "{}") as Record<string, unknown>; }
   setLook(person: string, look: Record<string, unknown>): void { const t = JSON.stringify(look); need(t.length <= 20_000, "too_large"); this.s.run("INSERT INTO looks (person, data) VALUES (?, ?) ON CONFLICT (person) DO UPDATE SET data = excluded.data", person, t); }

@@ -33,8 +33,9 @@ declare module "node:http" {
   export interface Incoming extends AsyncIterable<Uint8Array> { method?: string; url?: string; headers: Record<string, string | string[] | undefined>; statusCode?: number; socket: Socket; destroy(): void; on(e: "data", f: (b: Uint8Array) => void): this; on(e: "end", f: () => void): this; on(e: "error", f: (e: Error) => void): this }
   export interface Outgoing { writeHead(s: number, h?: Record<string, string | string[]>): void; end(b?: Uint8Array | string): void; readonly headersSent: boolean }
   export interface Server { listen(port: number, host: string, f: () => void): this; close(f?: () => void): this; closeAllConnections(): void; address(): { port: number } }
-  export interface Asking { on(e: "timeout", f: () => void): this; on(e: "error", f: (e: Error) => void): this; end(): void; destroy(): void }
+  export interface Asking { on(e: "timeout", f: () => void): this; on(e: "error", f: (e: Error) => void): this; end(b?: Uint8Array): void; destroy(): void }
   export type AskOptions = { method: string; headers: Record<string, string>; timeout: number; lookup: (h: string, o: { all?: boolean }, done: (e: Error | null, a: string | { address: string; family: number }[], f?: number) => void) => void };
   export function createServer(f: (q: Incoming, a: Outgoing) => void): Server; export function request(u: URL, o: AskOptions, f: (r: Incoming) => void): Asking;
 }
 declare module "node:https" { export { request } from "node:http"; }
+declare module "node:vm" { export function runInNewContext(code: string, x: Record<string, unknown>): unknown; }
