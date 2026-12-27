@@ -9,11 +9,11 @@ const LIST = [m("a", "email", "no-reply@notify.lynkomni.com", 2), m("b", "email"
 const look = { t: (k: string) => k, esc: (s: string) => s, when: String, emailField: (id: string) => `<input id="${id}">` };
 
 test("the address is read from what was pasted, whatever its case", () => {
-  assert.equal(smeAddress(" LynkOmni <No-Reply@Mail.LynkOmni.com> "), "no-reply@notify.lynkomni.com"); assert.equal(smeAddress("mailto:a@b.co"), "a@b.co");
+  assert.equal(smeAddress(" LynkOmni <No-Reply@Notify.LynkOmni.com> "), "no-reply@notify.lynkomni.com"); assert.equal(smeAddress("mailto:a@b.co"), "a@b.co");
 });
 test("look-alike addresses are never ours; a real address alone proves nothing", () => {
   const s = newSme(); smeAct(s, "sme:look"); assert.equal(s.asked, false, "nothing to look for yet");
-  for (const from of ["no-reply@notify.lynkomni.com.pay-now.co", "no-reply@mail-lynkomni.com", "no-reply@lynkomni.com", "LynkOmni <x@gmail.com>", "no-reply@mail.lynkomnі.com"]) { s.from = from; assert.equal(smeOutcome(LIST, s, NOW, true), "not_ours", from); }
+  for (const from of ["no-reply@notify.lynkomni.com.pay-now.co", "no-reply@notify-lynkomni.com", "no-reply@lynkomni.com", "LynkOmni <x@gmail.com>", "no-reply@notify.lynkomnі.com"]) { s.from = from; assert.equal(smeOutcome(LIST, s, NOW, true), "not_ours", from); }
   s.from = "no-reply@notify.lynkomni.com"; assert.ok(smeAct(s, "sme:look")); assert.equal(smeOutcome(LIST, s, NOW, true), "choose"); assert.deepEqual(smeListed(LIST, s, NOW).map((x) => x.id), ["a"], "not the queued one, and not the one older than the list is kept");
   smeAct(s, "sme:pick:a"); assert.equal(smeOutcome(LIST, s, NOW, true), "sent"); smeAct(s, "sme:pick:b"); assert.equal(smeOutcome(LIST, s, NOW, true), "choose", "another sender's message is not a proof"); smeAct(s, "sme:pick:none"); assert.equal(smeOutcome(LIST, s, NOW, true), "not_listed"); assert.equal(smeOutcome(LIST, s, NOW, false), "offline", "a missing message is never called fake while the list may be behind");
 });
