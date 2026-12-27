@@ -7,6 +7,9 @@ import { calledIn, oneEmoji, REACTION, SEEN, seenPart, smallIn } from "../src/sm
 import { buildMail } from "../src/build.js";
 import { readMail } from "../src/mime.js";
 import { takeBack } from "../src/post.js";
+import { NetDoor } from "../app/net.js";
+import type { Answer, Conv, Draft } from "../app/door.js";
+import type { Args } from "../src/api.js";
 
 type M = { id: string; thread: number; read: boolean; nods?: { emoji: string; address: string; name: string }[]; seen_ask?: boolean; subject: string }; type T = { address: string; state: string; seen?: number; back?: number };
 async function two(): Promise<{ x: ReturnType<typeof home>; a: Awaited<ReturnType<typeof company>>; b: Awaited<ReturnType<typeof company>>; run(): Promise<void>; send(l: object): Promise<string>; plansIn(t: string): Promise<M[]>; list(t: string, place: string): Promise<M[]>; thread(t: string, n: number): Promise<M[]> }> {
@@ -53,4 +56,10 @@ test("called in by name: a muted conversation comes back, and the list says so",
 test("a list that holds emails from several places says where each one lies, and only the trash deletes for good", async () => {
   const { x, a, b, send, list, plansIn } = await two(); void a; await send({ to: [who(b.login)], subject: "Plans" }); const t = (await plansIn(b.token))[0]!.thread, lies = async (p: string): Promise<string> => (await list(b.token, p) as unknown as { thread: number; lies: string }[]).find((r) => r.thread === t)?.lies ?? "gone", act = (action: string): Promise<unknown> => x.ask("mail.act", b.token, { box: "ama", threads: [t], action });
   assert.equal(await lies("all"), "inbox"); await act("archive"); assert.equal(await lies("all"), "archive"); await act("delete"); assert.equal(await lies("all"), "archive", "not from here"); await act("trash"); assert.equal(await lies("trash"), "trash"); await act("delete"); assert.equal(await lies("trash"), "gone");
+});
+test("the screens over the real connection: react, answer the question whether it was read, take back, and stop an email planned for later", async () => {
+  const { x, a, b, run, send } = await two(), door = async (t: string): Promise<NetDoor> => await NetDoor.open(async (name, args = {}) => (await x.ask(name, t, args as Args)).body as Answer, { changed: () => undefined, wrong: (w) => assert.ok(false, w.error), every: 0 }) as NetDoor, wait = async (ok: () => unknown): Promise<void> => { for (let i = 0; i < 400 && !ok(); i++) await new Promise((r) => setTimeout(r, 5)); assert.ok(ok()); };
+  await send({ to: [who(b.login)], receipt: true, subject: "Plans" }); const mine = await door(a.token), other = await door(b.token), row = (d: NetDoor, p: string): Conv | undefined => d.list("me", p, "").find((c) => c.subject === "Plans"); await wait(() => row(other, "inbox")); const c = row(other, "inbox")!; other.one(c.id); await wait(() => other.one(c.id)!.msgs[0]!.seen_ask); const id = other.one(c.id)!.msgs[0]!.id;
+  assert.deepEqual((await other.nod(id, "👍", true, "x")).error, undefined); assert.equal((await other.saw(id, true)).error, undefined); await run(); await run(); await wait(() => row(mine, "sent")); const m = row(mine, "sent")!; mine.one(m.id); await wait(() => mine.one(m.id)!.msgs[0]!.nods); assert.equal(mine.one(m.id)!.msgs[0]!.nods![0]!.emoji, "👍"); assert.ok((await mine.way(id))[0]!.seen! > 0); assert.deepEqual((await mine.recall(id)).v, [{ address: b.login, how: "read" }]);
+  const d: Draft = { id: "w1", box: "me", to: [b.login], cc: [], bcc: [], subject: "Later", html: "<p>See you</p>", files: [], reply: "", at: 0, receipt: true }; mine.send(d, x.clock.now + 3 * 86_400_000, 0); await wait(() => mine.list("me", "scheduled", "").length === 1); const p = mine.list("me", "scheduled", "")[0]!, back = await mine.unplan(p.id); assert.equal(back?.subject, "Later"); assert.equal(back?.receipt, true); await wait(() => mine.list("me", "drafts", "").some((y) => y.subject === "Later")); await wait(() => mine.list("me", "scheduled", "").length === 0);
 });

@@ -71,7 +71,7 @@ const FN_OF: Partial<Record<Action, string>> = { snooze: "snooze", mute: "mute",
 const pick = (a: Read, k: Kit): Pick => ({ inside: has("search_inside_files", k.tier), ...(a.has("ids") ? { ids: a.l("ids", 5000) } : {}), ...(a.has("threads") ? { threads: a.o<number[]>("threads").filter(Number.isSafeInteger) } : {}), ...(a.has("search") ? { search: a.s("search") } : {}) });
 /** What a screen may know of an email: never where it lies in the store. */
 const seen = ({ raw: _raw, ...m }: MessageRow): Omit<MessageRow, "raw"> => m;
-const message = async (k: Kit, id: string): Promise<MessageRow> => { const m = await k.box.message(id); need(m, "message_unknown", id); return m!; }, rawOf = async (k: Kit, m: MessageRow): Promise<Uint8Array> => { const r = await k.keep.read(m.raw); need(r, "message_unknown", m.id); return r!; };
+const message = async (k: Kit, id: string): Promise<MessageRow> => { const m = await k.box.message(id); if (!m) { const by = await k.box.wasTaken(id); need(!by, "mail_taken", by?.name ?? ""); } need(m, "message_unknown", id); return m!; }, rawOf = async (k: Kit, m: MessageRow): Promise<Uint8Array> => { const r = await k.keep.read(m.raw); need(r, "message_unknown", m.id); return r!; };
 const mine = async (k: Kit): Promise<string[]> => [k.info.address, ...await k.co.addressesOf(k.info.id)], ours = async (k: Kit): Promise<string[]> => (await k.co.domains()).map((d) => d.name);
 const limits = (k: Kit): SendLimits => ({ day: k.most("emails_a_day"), month: k.most("emails_a_month") });
 const LETTER = ["from", "name", "to", "cc", "bcc", "replyTo", "subject", "text", "html", "files", "answers", "refs", "signature", "quote", "plain", "every", "remind", "receipt"] as const;

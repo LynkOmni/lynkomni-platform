@@ -45,6 +45,11 @@ class Plan(unittest.TestCase):
 
 
 class OneLook(unittest.TestCase):
+    def test_a_page_shows_the_full_logo(self):
+        """The owner's rule: the emblem alone stands only where there is no room for the name (the app's icon, an alert), never on a page."""
+        for f in sorted(os.listdir(os.path.join(ROOT, "mail", "app"))):
+            if f.endswith((".ts", ".mjs", ".css")): self.assertNotRegex(read("mail", "app", f), r"\bemblem\b", f)
+
     def test_a_name_in_the_style_belongs_to_one_part(self):
         """A second part that takes the same class name lays the first one out anew: the head of the month once broke the head of every email."""
         css = re.sub(r"/\*.*?\*/", "", read("mail", "app", "style.css"), flags=re.S)
