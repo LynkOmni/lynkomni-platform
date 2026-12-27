@@ -19,6 +19,11 @@ The owner's rule (27 December 2026): improvements the system needs are built in 
 | 27 Dec 2026 | "Taken by the sending service" is shown as on its way, never as arrived | Cloudflare tells what became of an email only later |
 | 27 Dec 2026 | Limits count people outside the company, each one once; colleagues cost nothing | It is what sending costs, and it stops one email to thousands from a free account |
 | 27 Dec 2026 | Our server never calls a machine inside a private network, whatever a stranger's records say | A known way to reach what should stay closed |
+| 27 Dec 2026 | A link that says one place and leads to another is told before it is pressed | It is the commonest trick in false bank emails |
+| 27 Dec 2026 | Where a photo was taken, and the name of its owner, are taken out of every picture a person adds | A photo in a signature travels to strangers |
+| 27 Dec 2026 | Hidden pictures (1 pixel, or not shown) never load, even when the reader asks for the pictures | They exist only to report who opened the email |
+| 27 Dec 2026 | A repeating email keeps its hour when the clocks change, and uses the last day of a short month | "Every month on the 31st" must not skip February |
+| 27 Dec 2026 | A picture that is gone is left out of a signature | A missing logo must never stop an email |
 | 27 Dec 2026 | An email from a sender who gave up is cleaned away after a week | We keep nothing we never accepted |
 
 ## The 50 tests

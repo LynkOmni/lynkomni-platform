@@ -1,6 +1,7 @@
 /** One company on the system: its domains, mailboxes, addresses, people, and who forwards to whom. Every company has a database of its
  * own, so nothing here can answer a question about another one. The map from a domain to its company is `Registry`, kept apart. */
 import { marks, one, pieces, shape, type Sql } from "./store.js";
+import { checkDesign, type Design, type Details, type Signature } from "./signature.js";
 import { asciiDomain, domainOf, isAddress, localOf, plain, withoutPlus } from "./address.js";
 
 export type MailboxKind = "person" | "shared" | "desk" | "machine";
@@ -26,9 +27,14 @@ const SHAPE = [[
   "CREATE TABLE access (person TEXT NOT NULL, mailbox TEXT NOT NULL, may TEXT NOT NULL, PRIMARY KEY (person, mailbox))",
   "CREATE INDEX access_mailbox ON access (mailbox)",
   "CREATE TABLE claims (name TEXT PRIMARY KEY, mailbox TEXT NOT NULL, at INTEGER NOT NULL)",
+], [
+  "CREATE TABLE details (person TEXT PRIMARY KEY, data TEXT NOT NULL)",
+  "CREATE TABLE photos (owner TEXT PRIMARY KEY, picture TEXT NOT NULL)",
+  "CREATE TABLE masters (id TEXT PRIMARY KEY, name TEXT NOT NULL, data TEXT NOT NULL)",
+  "CREATE TABLE master_of (address TEXT PRIMARY KEY, master TEXT NOT NULL, person TEXT)",
 ]];
-export interface Limits { mailboxes: number | null; domains: number | null; levels: number | null; teams: number | null; catch_all: boolean }
-export const NO_LIMITS: Limits = { mailboxes: null, domains: null, levels: null, teams: null, catch_all: true };
+export interface Limits { mailboxes: number | null; domains: number | null; levels: number | null; teams: number | null; catch_all: boolean; masters: number | null }
+export const NO_LIMITS: Limits = { mailboxes: null, domains: null, levels: null, teams: null, catch_all: true, masters: null };
 
 export class Company {
   constructor(private s: Sql, readonly id: string, public limits: Limits = NO_LIMITS) { shape(s, "company", SHAPE); }
@@ -142,6 +148,34 @@ export class Company {
     return r !== undefined && RIGHTS.indexOf(r.may) >= RIGHTS.indexOf(what);
   }
   mailboxesOf(person: string): MailboxInfo[] { const ids = this.s.all<{ mailbox: string }>("SELECT a.mailbox FROM access a JOIN people p ON p.id = a.person AND p.state = 'on' WHERE a.person = ?", person).map((r) => r.mailbox); return [...pieces(ids)].flatMap((p) => this.s.all(`SELECT * FROM mailboxes WHERE id IN (${marks(p.length)})`, ...p).map(this.info)).sort((a, b) => a.address < b.address ? -1 : 1); }
+
+  // ---- the company's own signature ----------------------------------------------------------------------------------------------
+  /** One design for the company. Changing it changes every signature made from it, from the next email on. */
+  saveMaster(id: string, name: string, design: Design): void {
+    checkDesign(design); const old = one(this.s, "SELECT 1 FROM masters WHERE id = ?", id); need(/^[a-z0-9_-]{1,64}$/.test(id), "id_wrong", id); need(old || this.limits.masters === null || this.count("SELECT count(*) n FROM masters") < this.limits.masters, "masters_full", String(this.limits.masters));
+    this.s.run("INSERT INTO masters (id, name, data) VALUES (?, ?, ?) ON CONFLICT (id) DO UPDATE SET name = excluded.name, data = excluded.data", id, name, JSON.stringify(design));
+  }
+  masters(): Signature[] { return this.s.all<{ id: string; name: string; data: string }>("SELECT id, name, data FROM masters ORDER BY name").map((r) => ({ id: r.id, name: r.name, design: JSON.parse(r.data) as Design })); }
+  dropMaster(id: string): void { this.s.tx(() => { this.s.run("DELETE FROM master_of WHERE master = ?", id); this.s.run("DELETE FROM masters WHERE id = ?", id); }); }
+  /** An address, or "*" for every address without one of its own. `person` is whose details fill it; empty means whoever is sending. */
+  giveMaster(address: string, master: string | null, person: string | null = null): void {
+    const a = address === "*" ? "*" : plain(address); need(a === "*" || one(this.s, "SELECT 1 FROM addresses WHERE address = ?", a), "address_unknown", address); if (master === null) { this.s.run("DELETE FROM master_of WHERE address = ?", a); return; }
+    need(one(this.s, "SELECT 1 FROM masters WHERE id = ?", master), "master_unknown", master); need(person === null || this.person(person), "person_unknown", person ?? ""); this.s.run("INSERT INTO master_of (address, master, person) VALUES (?, ?, ?) ON CONFLICT (address) DO UPDATE SET master = excluded.master, person = excluded.person", a, master, person);
+  }
+  details(person: string): Details { const r = one<{ data: string }>(this.s, "SELECT data FROM details WHERE person = ?", person); return r ? JSON.parse(r.data) as Details : {}; }
+  /** A person changes their own details; the ones the company has locked in any of its designs only the company changes. */
+  setDetails(person: string, d: Details, by: "company" | "self"): void {
+    need(this.person(person), "person_unknown", person); const old = this.details(person), locked = new Set(by === "self" ? this.masters().flatMap((m) => m.design.locked ?? []) : []);
+    for (const [k, v] of Object.entries(d)) { need(/^\w{1,40}$/.test(k) && v.length <= 1000, "detail_wrong", k); need(!locked.has(k) || v === (this.known(person)[k] ?? ""), "detail_locked", k); old[k] = v; } this.s.run("INSERT INTO details (person, data) VALUES (?, ?) ON CONFLICT (person) DO UPDATE SET data = excluded.data", person, JSON.stringify(old));
+  }
+  private known(person: string): Details { const p = this.person(person); return p ? { name: p.name, role: p.role, phone: p.phone, photo: this.photo("person", person) ?? "", ...this.details(person) } : {}; }
+  setPhoto(kind: "person" | "mailbox", id: string, picture: string | null): void { need(kind === "person" ? this.person(id) : this.mailbox(id), "person_unknown", id); if (picture === null) this.s.run("DELETE FROM photos WHERE owner = ?", `${kind}:${id}`); else this.s.run("INSERT INTO photos (owner, picture) VALUES (?, ?) ON CONFLICT (owner) DO UPDATE SET picture = excluded.picture", `${kind}:${id}`, picture); }
+  photo(kind: "person" | "mailbox", id: string): string | null { return one<{ picture: string }>(this.s, "SELECT picture FROM photos WHERE owner = ?", `${kind}:${id}`)?.picture ?? null; }
+  /** The company's signature for this address, filled in. Null when the company has none for it: then the mailbox's own one is used. */
+  signatureFor(address: string, sender: string): { design: Design; who: Details } | null {
+    const a = plain(address), r = one<{ master: string; person: string | null }>(this.s, "SELECT master, person FROM master_of WHERE address = ?", a) ?? one<{ master: string; person: string | null }>(this.s, "SELECT master, person FROM master_of WHERE address = '*'"); if (!r) return null;
+    const m = this.masters().find((x) => x.id === r.master); return m ? { design: m.design, who: { email: a, ...this.known(r.person ?? sender) } } : null;
+  }
 
   /** The first to ask gets it, everyone else hears no (and the first hears yes again after a broken line). This is how a sender gets one automatic answer from a whole ladder. */
   claim(name: string, mailbox: string, now: number): boolean { this.s.run("INSERT OR IGNORE INTO claims (name, mailbox, at) VALUES (?, ?, ?)", name, mailbox, now); return one<{ mailbox: string }>(this.s, "SELECT mailbox FROM claims WHERE name = ?", name)!.mailbox === mailbox; }

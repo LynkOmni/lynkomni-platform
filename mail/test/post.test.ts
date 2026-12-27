@@ -75,7 +75,7 @@ test("companies never touch each other, and only the right people open a mailbox
 });
 
 test("plan limits: mailboxes, domains, levels, teams", () => {
-  const { h } = house(() => ({ mailboxes: 3, domains: 1, levels: 2, teams: 0, catch_all: false })), c = h.companyHere("s"); c.addDomain("s.example"); assert.throws(() => c.addDomain("t.example"), /domains_full/); for (const n of ["a", "b", "c"]) c.addMailbox(`box-${n}`, `${n}@s.example`, n); assert.throws(() => c.addMailbox("box-d", "d@s.example", "d"), /mailboxes_full/);
+  const { h } = house(() => ({ mailboxes: 3, domains: 1, levels: 2, teams: 0, catch_all: false, masters: 0 })), c = h.companyHere("s"); c.addDomain("s.example"); assert.throws(() => c.addDomain("t.example"), /domains_full/); for (const n of ["a", "b", "c"]) c.addMailbox(`box-${n}`, `${n}@s.example`, n); assert.throws(() => c.addMailbox("box-d", "d@s.example", "d"), /mailboxes_full/);
   c.addStep("box-a", "b@s.example"); c.addStep("box-b", "c@s.example"); assert.throws(() => c.addStep("box-c", "me@else.example"), /levels_full/); assert.equal(c.steps().length, 2, "a refused step is not kept"); assert.throws(() => c.addTeam("t", "t@s.example", "T", []), /teams_full/); assert.throws(() => c.setCatchAll("s.example", "box-a"), /not_in_plan/); assert.throws(() => c.addStep("box-a", "a@s.example"), /step_to_itself/);
 });
 

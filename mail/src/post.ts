@@ -7,6 +7,9 @@ import type { Keeper } from "./store.js";
 import { MAX_HOPS, NO_PROOF, PASSED, addTop, toParcel, type Proof } from "./parcel.js";
 import { addressesIn, type Trip } from "./letter.js";
 import { htmlWords } from "./mime.js";
+import { clean, escapeText } from "./clean.js";
+import { makeSignature } from "./signature.js";
+import { PHOTO_MOST, readPicture } from "./picture.js";
 import { judge, looksLikeBill } from "./guard.js";
 import { buildMail } from "./build.js";
 import { domainOf, plain, type Person } from "./address.js";
@@ -77,6 +80,13 @@ export class PostRoom {
     }
     return n;
   }
+  /** The company's signature for this address comes first; without one, the mailbox's own. A picture that is gone is left out, never an email. */
+  private async signature(c: string, me: MailboxInfo, box: Far<Mailbox>, k: Keeper, from: string, sender: string, answer: boolean, chosen?: string): Promise<{ html: string; text: string; files: { name: string; type: string; bytes: Uint8Array; cid: string }[] } | null> {
+    const firm = await this.w.company(c).signatureFor(from, sender), own = firm ? null : await box.signatureFor(from, answer, chosen); if (!firm && !own) return null;
+    const made = makeSignature(firm?.design ?? own!.design, firm?.who ?? { name: me.name, email: from, photo: (await this.w.company(c).photo("mailbox", me.id)) ?? "" }), files: { name: string; type: string; bytes: Uint8Array; cid: string }[] = []; let html = made.html;
+    for (const p of made.pictures) { const bytes = await k.readPicture(p.key); if (bytes) { const { type } = readPicture(bytes, PHOTO_MOST); files.push({ name: `${p.cid.split("@")[0]!}.${type.slice(6)}`, type, bytes, cid: p.cid }); } else html = html.replace(new RegExp(`<img src="cid:${p.cid}"[^>]*>`, "g"), ""); }
+    return { html, text: made.text, files };
+  }
   private async one(c: string, me: MailboxInfo, j: Job, now: number): Promise<{ family: string; mailbox: string }[]> {
     const d = j.data, box = this.w.mailbox(c, me.id), co = this.w.company(c), k = this.w.keeper(c, me.branch), family = String(d["family"] ?? "");
     switch (j.kind) {
@@ -87,7 +97,8 @@ export class PostRoom {
         const m = await box.message(family); if (!m || !(await co.claim(`answer:${family}`, me.id, now))) return [];
         const a = await box.autoReply(), mine = await co.addressesOf(me.id), as = mine.includes(String(d["as"])) ? String(d["as"]) : me.address, text = String(d["text"] ?? "") || a.text;
         const who: Person = { name: me.name, address: as }, to = m.info.replyTo[0]?.address ? m.info.replyTo[0] : m.from;
-        const raw = buildMail({ from: who, to: [to], subject: a.subject || `Re: ${m.subject}`, text, ...(d["text"] || !a.html ? {} : { html: a.html }), date: now, mid: `auto.${family}@${domainOf(as)}`, refs: [...m.info.refs, m.info.mid], more: [["Auto-Submitted", "auto-replied"], ["X-Auto-Response-Suppress", "All"], ["Precedence", "auto_reply"]] });
+        const sig = await this.signature(c, me, box, k, as, "", true), page = !d["text"] && a.html ? clean(a.html, { keepCid: true }).html : sig?.html ? `<div style="white-space:pre-wrap">${escapeText(text)}</div>` : "";
+        const raw = buildMail({ from: who, to: [to], subject: a.subject || `Re: ${m.subject}`, text: [text, sig?.text].filter(Boolean).join("\n\n"), ...(page ? { html: page + (sig?.html ? `<br>${sig.html}` : "") } : {}), files: page ? sig?.files ?? [] : [], date: now, mid: `auto.${family}@${domainOf(as)}`, refs: [...m.info.refs, m.info.mid], more: [["Auto-Submitted", "auto-replied"], ["X-Auto-Response-Suppress", "All"], ["Precedence", "auto_reply"]] });
         await this.w.send(c, { key: `auto:${family}`, mailbox: me.id, from: "", to: [to.address], raw }); return [];
       }
       case "files": await k.dropFile(String(d["key"])); return [];
@@ -95,7 +106,9 @@ export class PostRoom {
         const l = await box.leaves(String(d["id"]), now); if (!l) return [];
         const w = l.letter, from = plain(w.from), files: { name: string; type: string; bytes: Uint8Array; cid?: string }[] = [];
         for (const f of w.files) { const bytes = await k.readFile(f.key); if (!bytes) throw new MailError("file_missing", f.name); files.push({ name: f.name, type: f.type, bytes, ...(f.cid ? { cid: f.cid } : {}) }); }
-        const raw = buildMail({ from: { name: w.name || me.name, address: from }, to: w.to, cc: w.cc, replyTo: w.replyTo, subject: w.subject, text: w.text || htmlWords(w.html), ...(w.html ? { html: w.html } : {}), date: l.due ?? now, mid: `${l.id}@${domainOf(from)}`, refs: w.refs, files });
+        const sig = w.signature === "" ? null : await this.signature(c, me, box, k, from, l.who, w.answers !== "", w.signature), own = w.text || htmlWords(w.html), text = [own, sig?.text, w.quote?.text].filter(Boolean).join("\n\n"); files.push(...(sig && !w.plain ? sig.files : []));
+        const page = (h: string): string => clean(h, { keepCid: true, pictures: "show", via: (u) => u }).html, html = w.plain || !(w.html || sig?.html || w.quote?.html) ? "" : [w.html ? page(w.html) : `<div style="white-space:pre-wrap">${escapeText(own)}</div>`, sig?.html, w.quote?.html ? page(w.quote.html) : w.quote?.text ? `<div style="white-space:pre-wrap">${escapeText(w.quote.text)}</div>` : ""].filter(Boolean).join("<br>");
+        const raw = buildMail({ from: { name: w.name || me.name, address: from }, to: w.to, cc: w.cc, replyTo: w.replyTo, subject: w.subject, text, ...(html ? { html } : {}), date: l.due ?? now, mid: `${l.id}@${domainOf(from)}`, refs: w.refs, files });
         const proof: Proof = { ...NO_PROOF, spf: "pass", dkim: "pass", dmarc: "pass", seals: [domainOf(from)] }, { parcel } = await toParcel(raw, from, proof, now), key = k.key(parcel.family);
         await k.hold(key, me.id, now); await k.save(key, raw); await box.keepOwn({ ...parcel, raw: key }, now, w.answers ? { id: w.answers, who: l.who } : undefined);
         const seen = new Set([...w.to, ...w.cc].map((p) => plain(p.address))), trips: Trip[] = [], here: string[] = [], far: string[] = [];
@@ -105,7 +118,7 @@ export class PostRoom {
         }
         if (here.length) { const r = await this.receive({ from, to: here, raw, proof, at: now }); if (!r.ok) throw new MailError(r.why, r.text); }      // people on the same system get it at once, without leaving the house
         if (far.length) await this.w.send(c, { key: `post:${parcel.family}`, mailbox: me.id, from, to: far, raw });
-        await box.leftNow(l.id, parcel.family, [], now); await box.news(parcel.family, trips, now); return [];
+        await box.leftNow(l.id, parcel.family, [], now, l.who); await box.news(parcel.family, trips, now); return [];
       }
       case "climb": {
         const to = String(d["to"]), path = d["path"] as string[], m = await box.message(family); if (!m) return [];

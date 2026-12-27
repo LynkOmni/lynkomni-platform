@@ -5,9 +5,10 @@ import { marks, one, pieces, shape, type Row, type Sql, type Value } from "./sto
 import { compile, spaced, WORDS_TABLE } from "./search.js";
 import { decide, type Condition, type Doing, type Rule } from "./rules.js";
 import { MailError, type Step } from "./company.js";
-import { plain, type Person } from "./address.js";
+import { domainOf, plain, type Person } from "./address.js";
 import { randomName, utf8 } from "./bytes.js";
-import { addressesIn, checkLetter, noLetter, type Letter, type LetterFile, type LetterRow, type LetterState, type SendLimits, type Trip } from "./letter.js";
+import { checkDesign, type Design, type Signature } from "./signature.js";
+import { addressesIn, checkLetter, nextTime, noLetter, questions, type Question, type Letter, type LetterFile, type LetterRow, type LetterState, type SendLimits, type Trip } from "./letter.js";
 import type { FileNote, Parcel, Proof } from "./parcel.js";
 
 export const DAY = 86_400_000, TRASH_DAYS = 30, THREAD_MAX = 300, UNDO_MS = 30 * 60_000;
@@ -23,7 +24,7 @@ export interface Arrival {
 export interface Delivered { fresh: boolean; place: Place; id: string; jobs: number }
 export type JobKind = "climb" | "answer" | "mark" | "alert" | "drop" | "post" | "files";
 export interface Job { n: number; key: string; kind: JobKind; data: Record<string, unknown>; tries: number }
-export interface AutoReply { on: boolean; from: number | null; until: number | null; subject: string; text: string; html: string; again_days: number; known_only: boolean }
+export interface AutoReply { on: boolean; from: number | null; until: number | null; subject: string; text: string; html: string; again_days: number; known_only: boolean; /** Other words for people of the same company. */ inside: string }
 export interface MessageRow {
   id: string; thread: number; at: number; date: number; place: Place; mine: boolean; read: boolean; star: boolean; pin: boolean; answered: boolean; closed: boolean; wake: number | null;
   size: number; from: Person; subject: string; preview: string; raw: string; wrote_to: string[]; labels: number[]; info: MessageInfo;
@@ -68,6 +69,8 @@ const SHAPE = [[
   "CREATE INDEX letters_state ON letters (state, changed)",
   "CREATE TABLE trips (family TEXT NOT NULL, address TEXT NOT NULL, hidden INTEGER NOT NULL DEFAULT 0, state TEXT NOT NULL, code INTEGER NOT NULL DEFAULT 0, words TEXT NOT NULL DEFAULT '', at INTEGER NOT NULL, PRIMARY KEY (family, address)) WITHOUT ROWID",
   "CREATE TABLE went (day INTEGER PRIMARY KEY, n INTEGER NOT NULL)",
+  "CREATE TABLE signatures (id TEXT PRIMARY KEY, name TEXT NOT NULL, data TEXT NOT NULL)",
+  "CREATE TABLE templates (id TEXT PRIMARY KEY, name TEXT NOT NULL, data TEXT NOT NULL)",
 ]];
 const COLS = "m.n, m.id, m.thread, m.at, m.date, m.place, m.mine, m.read, m.star, m.pin, m.answered, m.closed, m.wake, m.size, m.from_name, m.from_address, m.subject, m.preview, m.raw, m.wrote_to, m.info";
 const need = (ok: unknown, code: string, detail = ""): void => { if (!ok) throw new MailError(code, detail); };
@@ -85,7 +88,7 @@ export class Mailbox {
   setZone(zone: string): void { try { new Intl.DateTimeFormat("en", { timeZone: zone }); } catch { throw new MailError("zone_unknown", zone); } this.set("zone", zone); }
   zone(): string { return this.get("zone", "UTC"); }
   setAutoReply(a: Partial<AutoReply>): AutoReply { const v = { ...this.autoReply(), ...a }; need(!v.on || v.text.trim(), "words_missing"); this.s.tx(() => { this.set("auto", v); this.s.run("UPDATE known SET auto_at = 0 WHERE auto_at > 0"); }); return v; }
-  autoReply(): AutoReply { return this.get<AutoReply>("auto", { on: false, from: null, until: null, subject: "", text: "", html: "", again_days: 4, known_only: false }); }
+  autoReply(): AutoReply { return this.get<AutoReply>("auto", { on: false, from: null, until: null, subject: "", text: "", html: "", again_days: 4, known_only: false, inside: "" }); }
 
   // ---- arriving -------------------------------------------------------------------------------------------------------------------
   deliver(p: Parcel, how: Arrival): Delivered {
@@ -123,9 +126,9 @@ export class Mailbox {
   /** What must happen after an email was let in: copies up the ladder, the one automatic answer, the alert. */
   private after(family: string, p: { machine: string; from: Person }, x: { how: Arrival; path: string[]; doings: Doing[]; from: string; auto_at: number; known: boolean; vip: boolean; quiet: boolean }): number {
     const { how } = x, before = this.made; let answered = how.answered;
-    const a = this.autoReply(), text = x.doings.find((d): d is { do: "answer"; text: string } => d.do === "answer")?.text ?? "";
+    const a = this.autoReply(), text = x.doings.find((d): d is { do: "answer"; text: string } => d.do === "answer")?.text ?? (a.inside && how.mine.some((m) => domainOf(m) === domainOf(x.from)) ? a.inside : "");
     const due = a.on && (a.from === null || how.now >= a.from) && (a.until === null || how.now < a.until) && (!a.known_only || x.known);
-    if (!answered && (due || text) && p.machine === "" && x.from && !how.mine.includes(x.from)) {
+    if (!answered && (due || x.doings.some((d) => d.do === "answer")) && p.machine === "" && x.from && !how.mine.includes(x.from)) {
       answered = true;                                                // also when this sender was answered lately: then nobody further up answers instead
       if (how.now - x.auto_at >= a.again_days * DAY) {
         this.job("answer", `answer:${family}`, { family, to: x.from, as: how.wroteTo, text }, how.now);
@@ -425,13 +428,37 @@ export class Mailbox {
     return this.s.tx(() => { const l = this.letter(id); if (!l || l.state === "draft") return null; if (l.state === "waiting") this.s.run("UPDATE letters SET state = 'leaving', due = ? WHERE id = ?", l.due ?? now, id); return { ...this.letter(id)!, who: one<{ who: string }>(this.s, "SELECT who FROM letters WHERE id = ?", id)!.who }; });
   }
   /** The email is kept among the sent ones and handed to the way out: the letter itself is no longer needed. */
-  leftNow(id: string, family: string, trips: Trip[], now: number): void {
-    this.s.tx(() => { for (const t of trips) this.trip(family, t, now); const l = this.letter(id); if (l) { this.s.run("DELETE FROM letters WHERE id = ?", id); this.letGoFiles(l.letter.files, now); } });
+  leftNow(id: string, family: string, trips: Trip[], now: number, who = ""): void {
+    this.s.tx(() => { for (const t of trips) this.trip(family, t, now); const l = this.letter(id); if (!l) return; this.s.run("DELETE FROM letters WHERE id = ?", id);
+      const { every, counted = 0 } = l.letter; if (!every) { this.letGoFiles(l.letter.files, now); return; }                       // it goes again: the next one is written down now
+      let due = nextTime(l.due ?? now, every, this.zone()); while (due <= now) due = nextTime(due, every, this.zone()); const again = randomName(12); if (counted) this.s.run("INSERT INTO went (day, n) VALUES (?, ?) ON CONFLICT (day) DO UPDATE SET n = n + excluded.n", Math.floor(due / DAY), counted);
+      this.s.run("INSERT INTO letters (id, state, version, made, changed, due, later, who, data) VALUES (?, 'waiting', 1, ?, ?, ?, 1, ?, ?)", again, l.made, now, due, who, JSON.stringify({ ...l.letter, answers: "", sent: due })); this.job("post", `post:${again}`, { id: again }, due);
+    });
   }
   private trip(family: string, t: Trip, now: number): boolean {
     const old = one<{ state: string }>(this.s, "SELECT state FROM trips WHERE family = ? AND address = ?", family, t.address); if (old && (old.state === "there" || old.state === "refused" || t.state === "going" && old.state !== "going")) return false;
     this.s.run("INSERT INTO trips (family, address, hidden, state, code, words, at) VALUES (?, ?, ?, ?, ?, ?, ?) ON CONFLICT (family, address) DO UPDATE SET state = excluded.state, code = excluded.code, words = excluded.words, at = excluded.at", family, t.address, t.hidden ? 1 : 0, t.state, t.code ?? 0, (t.words ?? "").slice(0, 500), now); return old?.state !== t.state;
   }
+  /** The questions to ask before this draft goes. The words for "attached" come from the app, in the reader's languages. */
+  ask(id: string, x: { ours: string[]; fileWords?: string[] }): Question[] {
+    const l = this.letter(id); need(l, "letter_unknown", id); const people = this.s.all<{ address: string; went: number; name: string }>("SELECT address, went, name FROM known WHERE went > 0 ORDER BY last DESC LIMIT 5000"), q = l!.letter.answers ? this.message(l!.letter.answers) : null;
+    return questions(l!.letter, { ...x, people, answersFake: q !== null && (q.place === "spam" || q.info.proof.dmarc === "fail") });
+  }
+  // ---- signatures and templates ----------------------------------------------------------------------------------------------------
+  private saveNamed(table: "signatures" | "templates", id: string, name: string, data: string, max: number | null): string {
+    const old = id && one(this.s, `SELECT 1 FROM ${table} WHERE id = ?`, id); need(old || max === null || one<{ n: number }>(this.s, `SELECT count(*) n FROM ${table}`)!.n < max, `${table}_full`, String(max)); need(name.trim(), "name_missing"); const key = id || randomName(8);
+    this.s.run(`INSERT INTO ${table} (id, name, data) VALUES (?, ?, ?) ON CONFLICT (id) DO UPDATE SET name = excluded.name, data = excluded.data`, key, name.trim().slice(0, 200), data); return key;
+  }
+  saveSignature(id: string, name: string, design: Design, max: number | null = null): string { return this.saveNamed("signatures", id, name, JSON.stringify(checkDesign(design)), max); }
+  signatures(): Signature[] { return this.s.all<{ id: string; name: string; data: string }>("SELECT id, name, data FROM signatures ORDER BY name, id").map((r) => ({ id: r.id, name: r.name, design: JSON.parse(r.data) as Design })); }
+  dropSignature(id: string): void { this.s.run("DELETE FROM signatures WHERE id = ?", id); }
+  /** Which signature an address uses, for new emails and for answers. "" means none. */
+  useSignature(address: string, fresh: string, answer: string): void { const m = this.get<Record<string, { fresh: string; answer: string }>>("signs", {}); m[plain(address)] = { fresh, answer }; this.set("signs", m); }
+  signatureFor(address: string, answer: boolean, chosen?: string): Signature | null { const u = this.get<Record<string, { fresh: string; answer: string }>>("signs", {})[plain(address)], id = chosen ?? (answer ? u?.answer : u?.fresh) ?? ""; return id ? this.signatures().find((x) => x.id === id) ?? null : null; }
+  saveTemplate(id: string, name: string, t: { subject: string; text: string; html: string }, max: number | null = null): string { need(utf8(JSON.stringify(t)).length < 1_000_000, "letter_too_long"); return this.saveNamed("templates", id, name, JSON.stringify(t), max); }
+  templates(): { id: string; name: string; subject: string; text: string; html: string }[] { return this.s.all<{ id: string; name: string; data: string }>("SELECT id, name, data FROM templates ORDER BY name, id").map((r) => ({ id: r.id, name: r.name, ...(JSON.parse(r.data) as { subject: string; text: string; html: string }) })); }
+  dropTemplate(id: string): void { this.s.run("DELETE FROM templates WHERE id = ?", id); }
+
   /** What the way out says about an email: there, late, or refused. When somebody will not get it, the conversation comes back to the
    * inbox and the person is told, with the reason: a failed email never disappears quietly. */
   news(family: string, trips: Trip[], now: number): void {

@@ -24,6 +24,6 @@ declare module "node:child_process" { export function execFileSync(f: string, a:
 declare module "cloudflare:email" { export class EmailMessage { constructor(from: string, to: string, raw: ReadableStream | string); } }
 declare module "node:test" { export function test(name: string, f: () => void | Promise<void>): void; }
 declare module "node:assert/strict" { const a: { equal(x: unknown, y: unknown, m?: string): void; notEqual(x: unknown, y: unknown, m?: string): void; deepEqual(x: unknown, y: unknown, m?: string): void; ok(x: unknown, m?: string): asserts x; throws(f: () => unknown, m?: unknown, why?: string): void; rejects(f: () => Promise<unknown>, m?: unknown): Promise<void>; match(x: string, r: RegExp, m?: string): void; doesNotMatch(x: string, r: RegExp, m?: string): void }; export default a; }
-declare module "node:zlib" { export function deflateRawSync(b: Uint8Array): Uint8Array; }
+declare module "node:zlib" { export function deflateRawSync(b: Uint8Array): Uint8Array; export function deflateSync(b: Uint8Array): Uint8Array; }
 declare function setTimeout(f: () => void, ms: number): { unref(): void };
 declare const process: { env: Record<string, string | undefined>; memoryUsage(): { rss: number } };

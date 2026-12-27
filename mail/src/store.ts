@@ -1,6 +1,6 @@
 /** The two things the engine keeps mail in, behind small doors, so the same engine runs on Cloudflare (a Durable Object's own database
  * and R2) and on an ordinary server (a file for each mailbox and a folder or any S3 store). Nothing else in the engine knows which. */
-import { guessText, randomName, utf8 } from "./bytes.js";
+import { guessText, randomName, sha256Hex, utf8 } from "./bytes.js";
 export type Value = string | number | null | Uint8Array;
 export type Row = Record<string, Value>;
 export interface Sql {
@@ -42,6 +42,9 @@ export class Keeper {
   async read(raw: string): Promise<Uint8Array | null> { return this.mine(raw) ? this.blobs.get(raw) : null; }
   /** Files a person puts with a draft: kept apart, under a name nobody can guess, until the email is made. */
   async saveFile(bytes: Uint8Array): Promise<string> { const k = `${this.home}/files/${randomName()}`; await this.blobs.put(k, bytes); return k; }
+  /** Pictures in signatures, and photos: kept once for each picture, and readable in every part of the same company. */
+  async savePicture(bytes: Uint8Array): Promise<string> { const k = `${this.home}/pictures/${await sha256Hex(bytes)}`; await this.blobs.putNew(k, bytes); return k; }
+  async readPicture(key: string): Promise<Uint8Array | null> { return key.startsWith(this.home.slice(0, this.home.lastIndexOf("/") + 1)) && /^co\/[^/]+\/[^/]+\/pictures\/[0-9a-f]{64}$/.test(key) ? this.blobs.get(key) : null; }
   async readFile(key: string): Promise<Uint8Array | null> { return this.isFile(key) ? this.blobs.get(key) : null; }
   async dropFile(key: string): Promise<void> { if (this.isFile(key)) await this.blobs.del(key); }
   private isFile(key: string): boolean { return key.startsWith(`${this.home}/files/`) && /\/files\/[0-9a-f]{32}$/.test(key); }
