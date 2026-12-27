@@ -195,13 +195,16 @@ export class Company {
 /** Which company a domain belongs to. For the shared domain of free addresses, which company one address belongs to. */
 export class Registry {
   constructor(private s: Sql) {
-    shape(s, "registry", [["CREATE TABLE domains (name TEXT PRIMARY KEY, company TEXT, shared INTEGER NOT NULL DEFAULT 0)", "CREATE TABLE shared_addresses (address TEXT PRIMARY KEY, company TEXT NOT NULL)"]]);
+    shape(s, "registry", [["CREATE TABLE domains (name TEXT PRIMARY KEY, company TEXT, shared INTEGER NOT NULL DEFAULT 0)", "CREATE TABLE shared_addresses (address TEXT PRIMARY KEY, company TEXT NOT NULL)"], ["CREATE TABLE links (id TEXT PRIMARY KEY, place TEXT NOT NULL, ends INTEGER NOT NULL)", "CREATE INDEX links_ends ON links (ends)"]]);
   }
   take(domain: string, company: string): void {
     const d = asciiDomain(domain); need(d.includes("."), "domain_wrong", domain);
     const r = one<{ company: string | null; shared: number }>(this.s, "SELECT company, shared FROM domains WHERE name = ?", d); need(!r || r.company === company, "domain_taken", d);
     if (!r) this.s.run("INSERT INTO domains (name, company) VALUES (?, ?)", d, company);
   }
+  /** Where a file link leads, so its address tells a stranger nothing about the company or the mailbox. Forgotten three months after its end. */
+  putLink(id: string, place: string, ends: number, now: number): void { this.s.run("INSERT INTO links (id, place, ends) VALUES (?, ?, ?) ON CONFLICT (id) DO NOTHING", id, place, ends); this.s.run("DELETE FROM links WHERE id IN (SELECT id FROM links WHERE ends < ? LIMIT 50)", now - 90 * 86_400_000); }
+  linkAt(id: string): string | null { return one<{ place: string }>(this.s, "SELECT place FROM links WHERE id = ?", id)?.place ?? null; }
   share(domain: string): void { this.s.run("INSERT INTO domains (name, shared) VALUES (?, 1)", asciiDomain(domain)); }
   takeAddress(address: string, company: string): void { const a = plain(address); need(one(this.s, "SELECT 1 FROM domains WHERE name = ? AND shared = 1", domainOf(a)), "domain_unknown", domainOf(a)); need(this.s.run("INSERT OR IGNORE INTO shared_addresses (address, company) VALUES (?, ?)", a, company) === 1, "address_taken", a); }
   companies(): string[] { return this.s.all<{ company: string }>("SELECT company FROM domains WHERE company IS NOT NULL UNION SELECT company FROM shared_addresses ORDER BY 1").map((r) => r.company); }

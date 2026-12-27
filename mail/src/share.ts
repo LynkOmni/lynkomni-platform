@@ -20,7 +20,7 @@ const SHAPE = [[
   "CREATE TABLE link_files (link TEXT NOT NULL, file TEXT NOT NULL, PRIMARY KEY (link, file)) WITHOUT ROWID", "CREATE INDEX link_files_file ON link_files (file)",
   "CREATE TABLE opened (link TEXT NOT NULL, file TEXT NOT NULL, at INTEGER NOT NULL)", "CREATE INDEX opened_link ON opened (link, at)",
   "CREATE TABLE door_days (door TEXT NOT NULL, day INTEGER NOT NULL, files INTEGER NOT NULL, bytes INTEGER NOT NULL, PRIMARY KEY (door, day)) WITHOUT ROWID",
-]];
+], ["CREATE TABLE passes (pass TEXT PRIMARY KEY, link TEXT NOT NULL, ends INTEGER NOT NULL)"]];
 /** Slow on purpose, so a stolen list of passwords is of little use. Cloudflare allows at most 100,000 rounds. */
 async function slow(password: string, salt: string): Promise<string> { const k = await crypto.subtle.importKey("raw", utf8(password.normalize("NFC")) as Uint8Array<ArrayBuffer>, "PBKDF2", false, ["deriveBits"]); return `${salt}:${hex(new Uint8Array(await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt: utf8(salt) as Uint8Array<ArrayBuffer>, iterations: 100_000 }, k, 256)))}`; }
 /** Compares without telling, by the time it takes, how much of it was right. */
@@ -71,6 +71,17 @@ export class Shares {
     if (r!.pass) { need(r!.wait <= now, "please_wait", String(r!.wait)); need(password, "password_needed"); if (!same(await slow(password, r!.pass.split(":")[0]!), r!.pass)) { const w = r!.wrong + 1; this.s.run("UPDATE links SET wrong = wrong + 1, wait = ? WHERE id = ?", w % 5 ? 0 : now + Math.min(DAY, 60_000 * 2 ** (w / 5 - 1)), id); throw new MailError("password_wrong"); } this.s.run("UPDATE links SET wrong = 0, wait = 0 WHERE id = ?", id); }
     return this.links().find((l) => l.id === id)!;
   }
+  /** After the right code (and password) a visitor gets a pass for a few hours, so the code itself never stands in an address a server writes down. */
+  async visit(id: string, code: string, password: string, now: number): Promise<{ link: ShareLink; files: Pick<BigFile, "id" | "name" | "size" | "type" | "risk">[]; pass: string; most: DoorRules | null }> {
+    const link = await this.enter(id, code, password, now), pass = randomName(24), digest = await sha256Hex(utf8(pass)); this.s.tx(() => { this.s.run("DELETE FROM passes WHERE ends <= ?", now); this.s.run("INSERT INTO passes (pass, link, ends) VALUES (?, ?, ?)", digest, id, Math.min(link.ends, now + 6 * 3_600_000)); });
+    return { link, pass, files: link.files.flatMap((f) => { const x = this.file(f); return x?.whole ? [{ id: x.id, name: x.name, size: x.size, type: x.type, risk: x.risk }] : []; }), most: link.kind === "door" ? JSON.parse(one<{ rules: string }>(this.s, "SELECT rules FROM links WHERE id = ?", id)!.rules) as DoorRules : null };
+  }
+  /** The link a pass still opens. Ending a link ends its passes with it. */
+  async passed(pass: string, now: number): Promise<string> { const r = one<{ link: string }>(this.s, "SELECT p.link FROM passes p JOIN links l ON l.id = p.link WHERE p.pass = ? AND p.ends > ? AND l.over = 0 AND l.ends > ?", await sha256Hex(utf8(pass)), now, now); need(r, "link_over"); return r!.link; }
+  /** For a download: which file, and under which names its pieces lie. A download counts once, when it begins at the start. */
+  async fetching(pass: string, file: string, first: boolean, now: number): Promise<BigFile & { home: string }> { const link = await this.passed(pass, now); if (first) { const l = one<{ most: number | null; used: number }>(this.s, "SELECT most, used FROM links WHERE id = ?", link)!; need(l.most === null || l.used < l.most, "link_over"); this.took(link, file, now); } else need(one(this.s, "SELECT 1 FROM link_files WHERE link = ? AND file = ?", link, file), "file_unknown", file); const f = this.file(file); need(f?.whole, "file_unknown", file); return { ...f!, home: `${this.home}/${file}` }; }
+  async bring(pass: string, f: { name: string; type: string; size: number }, from: string, now: number): Promise<{ id: string; missing: number[] }> { const b = this.comes(await this.passed(pass, now), f, from, now); return { id: b.id, missing: this.missing(b.id) }; }
+  async bringPiece(pass: string, file: string, n: number, bytes: Uint8Array, now: number): Promise<boolean> { need(one(this.s, "SELECT 1 FROM big WHERE id = ? AND door = ? AND gone = 0", file, await this.passed(pass, now)), "file_unknown", file); return this.piece(file, n, bytes, now); }
   /** Someone begins to download. Only the moment is kept: not who, and not from where. */
   took(link: string, file: string, now: number): BigFile { need(one(this.s, "SELECT 1 FROM link_files WHERE link = ? AND file = ?", link, file) && this.file(file)?.whole, "file_unknown", file); this.s.tx(() => { this.s.run("INSERT INTO opened (link, file, at) VALUES (?, ?, ?)", link, file, now); this.s.run("UPDATE links SET used = used + 1, last = ? WHERE id = ?", now, link); }); return this.file(file)!; }
   history(link: string): { file: string; at: number }[] { return this.s.all("SELECT file, at FROM opened WHERE link = ? ORDER BY at LIMIT 1000", link); }

@@ -2,13 +2,13 @@
  * Each app has its own copy of this program, its own storage, logins and keys, and knows from birth which app it is: the sold app answers only what the plan marks for it,
  * and whatever isn't listed doesn't exist for it. Nothing here reaches from one app into the other. */
 import { pictureFrom, type Fetcher } from "./outside.js";
-import { MailError, type Company, type Limits, type MailboxInfo, type MailboxKind, type Right, type When } from "./company.js";
+import { MailError, type Company, type Limits, type Registry, type MailboxInfo, type MailboxKind, type Right, type When } from "./company.js";
 import { UNDO_MS, type Action, type Mailbox, type MessageRow, type Pick } from "./mailbox.js";
 import type { Keeper } from "./store.js";
 import type { Far } from "./post.js";
 import type { Proof } from "./passkey.js";
 import type { Second, Session, SignIn, StepAction, Told, Where } from "./signin.js";
-import type { Shares } from "./share.js";
+import { PIECE, type BigFile, type Shares } from "./share.js";
 import { FUNCTIONS, TIER_LIMITS } from "./plan.generated.js";
 import { randomName, sha256Hex, utf8 } from "./bytes.js";
 import { plain, domainOf } from "./address.js";
@@ -23,6 +23,7 @@ export type AppKind = "own" | "sold";
 /** Free 0, Plus 1, Pro 2, Max 3; null is the group's own app, which has no tiers. */
 export type Tier = 0 | 1 | 2 | 3 | null;
 export interface ApiWorld {
+  site: string; registry(): Far<Registry>; blob(key: string): Promise<Uint8Array | null>;
   /** Asks an address on the internet for a picture. */
   fetcher: Fetcher;
   signin(shard: string): Far<SignIn>; company(id: string): Far<Company>; mailbox(company: string, id: string): Far<Mailbox>; shares(company: string, id: string): Far<Shares>; keeper(company: string, branch: string): Keeper;
@@ -133,8 +134,8 @@ export const CALLS: Record<string, Call> = {
   "files.begin": { fn: "large_files", may: "answer", run: (k, a) => big(k).begin({ name: a.s("name", 500), type: a.so("type", 200), size: a.n("size", 1) }, k.now) },
   "files.missing": { fn: "large_files", may: "answer", run: (k, a) => big(k).missing(a.s("id")) },
   "files.drop": { fn: "large_files", may: "answer", run: (k, a) => big(k).drop(a.s("id")) },
-  "files.link": { fn: "large_files", may: "answer", run: (k, a) => big(k).link(a.l("files", 100), { now: k.now, days: a.n("days", 1, 365), ...(a.has("password") ? { password: a.s("password", 200) } : {}), ...(a.has("most") ? { most: a.n("most", 1) } : {}) }) },
-  "files.door": { fn: "large_files", may: "manage", run: (k, a) => big(k).door({ now: k.now, days: a.n("days", 1, 365), ...(a.has("password") ? { password: a.s("password", 200) } : {}), note: a.so("note", 500) }) },
+  "files.link": { fn: "large_files", may: "answer", run: (k, a) => led(k, big(k).link(a.l("files", 100), { now: k.now, days: a.n("days", 1, 365), ...(a.has("password") ? { password: a.s("password", 200) } : {}), ...(a.has("most") ? { most: a.n("most", 1) } : {}) })) },
+  "files.door": { fn: "large_files", may: "manage", run: (k, a) => led(k, big(k).door({ now: k.now, days: a.n("days", 1, 365), ...(a.has("password") ? { password: a.s("password", 200) } : {}), note: a.so("note", 500) })) },
   "files.links": { fn: "large_files", may: "read", run: (k) => big(k).links() },
   "files.link.end": { fn: "large_files", may: "answer", run: (k, a) => big(k).cancel(a.s("id")) },
   "files.link.swap": { fn: "fix_after_sending", may: "answer", run: (k, a) => big(k).replace(a.s("link"), a.s("old"), a.s("next")) },
@@ -163,6 +164,8 @@ export const CALLS: Record<string, Call> = {
   "run.master.give": { fn: "assigned_to_staff", may: "run", run: (k, a) => k.co.giveMaster(a.s("address"), a.has("master") ? a.s("master") : null, a.has("person") ? a.s("person") : null) },
   "run.details.set": { fn: "assigned_to_staff", may: "run", run: (k, a) => k.co.setDetails(a.s("person"), a.o("details", 20_000), "company") },
 };
+/** Writes down where the link leads and gives its whole address. The code stands after the #, which no server ever sees. */
+const led = async (k: Kit, made: Promise<{ id: string; code: string; ends: number }>): Promise<{ id: string; code: string; ends: number; address: string }> => { const l = await made; await k.w.registry().putLink(l.id, `${k.who.company}/${k.info.id}`, l.ends, k.now); return { ...l, address: `${k.w.site}/#file=${l.id}.${l.code}` }; };
 const gb = (n: number | null): number | null => n === null ? null : n * 1024 ** 3, big = (k: Kit): Far<Shares> => k.w.shares(k.who.company, k.info.id), fileLink = (box: string, id: string, path: string): string => `/api/file?box=${encodeURIComponent(box)}&id=${encodeURIComponent(id)}&path=${encodeURIComponent(path)}`;
 async function picture(k: Kit, a: Read): Promise<string | null> { if (!a.has("picture")) return null; const b = Uint8Array.from(atob(a.s("picture", 7_000_000)), (c) => c.charCodeAt(0)); return k.keep.savePicture(readPicture(b, PHOTO_MOST).bytes); }
 /** Logins lie in 256 places, by the letters of their name, so no single one ever has to serve everybody. */
@@ -174,6 +177,8 @@ export const limitsOf = (t: Tier): Limits => { const m = (k: keyof typeof TIER_L
 export interface Asked { name: string; args: Args; /** The secret this device holds while signed in: place and token. */ token: string; where: Where }
 export interface Given { status: number; body: unknown; /** A new secret to hold, or "" to let go of it. */ token?: string; known?: string }
 /** Calls that open the door itself; nobody is signed in yet. */
+/** What a visitor with a file link may ask, without a login. */
+const VISIT = ["link.open", "link.begin"];
 const DOOR = ["in.password", "in.second", "in.question", "in.passkey", "in.first", "in.lost", "in.back"], SETUP = ["me", "me.ways", "me.out", "me.totp.start", "me.totp.finish", "me.key.start", "me.key.finish"];
 
 export class Api {
@@ -185,10 +190,12 @@ export class Api {
   }
   names(): string[] { return [...DOOR, ...Object.keys(this.calls), "me.totp.start", "me.totp.finish", "me.key.start", "me.key.finish"].sort(); }
   async ask(q: Asked, own?: Call): Promise<Given> {
-    try { return await this.answer(q, own); } catch (e) {
-      const m = e instanceof Error ? /^([a-z][a-z_]{1,40})(?:: ([\s\S]*))?$/.exec(e.message) : null; if (!m) { const ref = randomName(4).toUpperCase(); this.w.broke(ref, e); return { status: 500, body: { error: "our_side", detail: ref } }; }
-      const code = m[1]!; return { status: code === "signed_out" ? 401 : ["not_yours", "owner_only", "not_there", "not_in_plan"].includes(code) ? 403 : code === "please_wait" ? 429 : 400, body: { error: code, detail: (m[2] ?? "").slice(0, 300) } };
-    }
+    if (!own && VISIT.includes(q.name)) return this.visit(q.name, q.args); try { return await this.answer(q, own); } catch (e) { return this.refused(e); }
+  }
+  /** A refusal by its own short name; anything that broke is told by a number only, and its words stay in our log. */
+  private refused(e: unknown): Given {
+    const m = e instanceof Error ? /^([a-z][a-z_]{1,40})(?:: ([\s\S]*))?$/.exec(e.message) : null; if (!m) { const ref = randomName(4).toUpperCase(); this.w.broke(ref, e); return { status: 500, body: { error: "our_side", detail: ref } }; }
+    const code = m[1]!; return { status: code === "signed_out" ? 401 : ["not_yours", "owner_only", "not_there", "not_in_plan"].includes(code) ? 403 : code === "please_wait" ? 429 : 400, body: { error: code, detail: (m[2] ?? "").slice(0, 300) } };
   }
   private async answer(q: Asked, own?: Call): Promise<Given> {
     const a = new Read(q.args), now = this.w.now(); if (!own && DOOR.includes(q.name)) return this.door(q.name, a, q.where, now);
@@ -223,10 +230,28 @@ export class Api {
     const u = new URL(r.url), jar = new Map((r.headers.get("cookie") ?? "").split(/;\s*/).map((c) => [c.slice(0, c.indexOf("=")), c.slice(c.indexOf("=") + 1)] as const)), token = jar.get("__Host-mail") ?? "", where: Where = { device: o.device, known: jar.get("__Host-mail-device") ?? "", net: o.ip }, head = { "cache-control": "private, no-store", "x-content-type-options": "nosniff", "referrer-policy": "no-referrer", "cross-origin-resource-policy": "same-origin" }, say = (g: Given): Response => { const h = new Headers({ ...head, "content-type": "application/json; charset=utf-8" }), hold = (n: string, v: string, age: number): void => h.append("set-cookie", `${n}=${v}; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age=${age}`); if (g.token !== undefined) hold("__Host-mail", g.token, g.token ? 180 * 86_400 : 0); if (g.known) hold("__Host-mail-device", g.known, 400 * 86_400); return new Response(JSON.stringify(g.body), { status: g.status, headers: h }); };
     const wrong = (status: number, error: string): Response => say({ status, body: { error, detail: "" } });
     if (r.method === "GET" && u.pathname === "/api/file") { const g = await this.file(token, where, u.searchParams); return g instanceof Response ? g : say(g); }
+    if (r.method === "GET" && u.pathname === "/api/get") { const g = await this.get(u.searchParams, r.headers.get("range")); return g instanceof Response ? g : say(g); }
     if (r.method === "GET" && u.pathname === "/api/picture") { const g = await this.picture(token, where, u.searchParams); return g instanceof Response ? g : say(g); }
     if (r.method !== "POST" || !u.pathname.startsWith("/api/")) return wrong(405, "not_there"); if (r.headers.get("origin") !== new URL(o.site).origin) return wrong(403, "not_from_here"); const name = u.pathname.slice(5);
+    if (name === "link.piece") { const most = PIECE; if (Number(r.headers.get("content-length") ?? 0) > most) return wrong(413, "too_large"); const p = u.searchParams; return say(await this.visitor(p.get("link") ?? "", async (s, now) => { const b = new Uint8Array(await r.arrayBuffer()); need(b.length && b.length <= most, "too_large"); return s.bringPiece(p.get("pass") ?? "", p.get("file") ?? "", Number(p.get("n") ?? -1), b, now); })); }
     if (name === "upload" || name === "piece") return this.take(name, token, where, u.searchParams, r, say);
     if (!(r.headers.get("content-type") ?? "").startsWith("application/json")) return wrong(415, "asked_wrong"); if (Number(r.headers.get("content-length") ?? 0) > MOST_ASKED) return wrong(413, "too_large"); const text = await r.text(); if (text.length > MOST_ASKED) return wrong(413, "too_large"); let args: unknown; try { args = JSON.parse(text || "{}"); } catch { return wrong(400, "asked_wrong"); } if (!args || typeof args !== "object" || Array.isArray(args)) return wrong(400, "asked_wrong"); return say(await this.ask({ name, args: args as Args, token, where }));
+  }
+  /** What a visitor with a file link may ask. No login; the link alone says which mailbox it belongs to, and a wrong one always sounds the same. */
+  private async visitor(id: string, run: (s: Far<Shares>, now: number, place: { company: string; box: string }) => Promise<unknown>): Promise<Given> {
+    try { const place = /^[0-9a-f]{32}$/.test(id) ? await this.w.registry().linkAt(id) : null; need(place, "link_unknown"); const [company, box] = place!.split("/") as [string, string]; return { status: 200, body: { v: await run(this.w.shares(company, box), this.w.now(), { company, box }) ?? null } }; } catch (e) { return this.refused(e); }
+  }
+  private visit(name: string, args: Args): Promise<Given> {
+    const a = new Read(args); let id = ""; try { id = a.s("link", 40); } catch (e) { return Promise.resolve(this.refused(e)); }
+    if (name === "link.open") return this.visitor(id, async (s, now, at) => { const v = await s.visit(id, a.s("code", 60), a.so("password", 200), now), m = await this.w.company(at.company).mailbox(at.box); return { kind: v.link.kind, note: v.link.note, ends: v.link.ends, pass: v.pass, files: v.files, most: v.most, from: { name: m.name, address: m.address } }; });
+    return this.visitor(id, (s, now) => s.bring(a.s("pass", 60), { name: a.s("name", 500), type: a.so("type", 200), size: a.n("size", 1) }, a.so("from", 320), now));
+  }
+  /** A file behind a link, whole or from the middle on, so a broken download goes on where it stopped. It is always saved, never opened in our page. */
+  private async get(p: URLSearchParams, range: string | null): Promise<Response | Given> {
+    const m = /^bytes=(\d+)-(\d*)$/.exec(range ?? ""), from = m ? Number(m[1]) : 0; let f: (BigFile & { home: string }) | null = null; const g = await this.visitor(p.get("link") ?? "", async (s, now) => { f = await s.fetching(p.get("pass") ?? "", p.get("file") ?? "", from === 0, now); }); if (g.status !== 200 || !f) return g;
+    const x = f as BigFile & { home: string }, to = m?.[2] ? Math.min(Number(m[2]), x.size - 1) : x.size - 1; if (from > to) return new Response(null, { status: 416, headers: { "content-range": `bytes */${x.size}` } }); let n = Math.floor(from / PIECE); const w = this.w;
+    const body = new ReadableStream<Uint8Array>({ async pull(c) { if (n * PIECE > to) { c.close(); return; } const b = await w.blob(`${x.home}/${String(n).padStart(5, "0")}`); if (!b) { c.error(new Error("file_missing")); return; } c.enqueue(b.subarray(Math.max(0, from - n * PIECE), Math.min(b.length, to - n * PIECE + 1))); n++; } });
+    return new Response(body, { status: m ? 206 : 200, headers: { "content-type": "application/octet-stream", "content-length": String(to - from + 1), "accept-ranges": "bytes", ...(m ? { "content-range": `bytes ${from}-${to}/${x.size}` } : {}), "content-disposition": saveAs(x.name), "content-security-policy": "default-src 'none'; sandbox", "x-content-type-options": "nosniff", "cache-control": "private, no-store", "referrer-policy": "no-referrer" } });
   }
   /** A picture from outside: only one that this very email shows, fetched by us, so the sender learns nothing about the reader. */
   private async picture(token: string, where: Where, p: URLSearchParams): Promise<Response | Given> {
@@ -236,11 +261,13 @@ export class Api {
   /** A file inside an email. Only pictures of a known kind open in the page; everything else is saved, and none of it can run. */
   private async file(token: string, where: Where, p: URLSearchParams): Promise<Response | Given> {
     let got: { name: string; type: string; bytes: Uint8Array } | null = null; const call: Call = { fn: "preview", may: "read", run: async (k, a) => { const f = fileOf(await rawOf(k, await message(k, a.s("id"))), a.s("path", 100)); need(f, "file_unknown"); got = f; } }, g = await this.ask({ name: "file", token, where, args: { box: p.get("box") ?? "", id: p.get("id") ?? "", path: p.get("path") ?? "" } }, call); if (g.status !== 200 || !got) return g; const f = got as { name: string; type: string; bytes: Uint8Array }; let shown = "application/octet-stream"; try { shown = readPicture(f.bytes, 30 * 1024 * 1024).type; } catch { /* not a picture */ }
-    return new Response(f.bytes as Uint8Array<ArrayBuffer>, { headers: { "content-type": shown, "content-disposition": `${shown.startsWith("image/") ? "inline" : "attachment"}; filename*=UTF-8''${encodeURIComponent(f.name).replace(/['()*]/g, (c) => "%" + c.charCodeAt(0).toString(16).toUpperCase())}`, "content-security-policy": "default-src 'none'; sandbox", "x-content-type-options": "nosniff", "cache-control": "private, max-age=3600", "cross-origin-resource-policy": "same-origin" } });
+    return new Response(f.bytes as Uint8Array<ArrayBuffer>, { headers: { "content-type": shown, "content-disposition": saveAs(f.name, shown.startsWith("image/")), "content-security-policy": "default-src 'none'; sandbox", "x-content-type-options": "nosniff", "cache-control": "private, max-age=3600", "cross-origin-resource-policy": "same-origin" } });
   }
   private async take(name: "upload" | "piece", token: string, where: Where, p: URLSearchParams, r: Request, say: (g: Given) => Response): Promise<Response> {
     const most = name === "piece" ? 8 * 1024 * 1024 : MOST_FILE; if (Number(r.headers.get("content-length") ?? 0) > most) return say({ status: 413, body: { error: "too_large", detail: "" } });
     const call: Call = { fn: name === "piece" ? "large_files" : "rich_text", may: "answer", run: async (k, a) => { const b = new Uint8Array(await r.arrayBuffer()); need(b.length && b.length <= most, "too_large"); return name === "piece" ? big(k).piece(a.s("id"), a.n("n"), b, k.now) : { key: await k.keep.saveFile(b), size: b.length }; } }; return say(await this.ask({ name: "file", token, where, args: { box: p.get("box") ?? "", id: p.get("id") ?? "", n: Number(p.get("n") ?? 0) } }, call));
   }
 }
+/** The name a file is saved under, in any script. */
+const saveAs = (name: string, open = false): string => `${open ? "inline" : "attachment"}; filename*=UTF-8''${encodeURIComponent(name).replace(/['()*]/g, (c) => "%" + c.charCodeAt(0).toString(16).toUpperCase())}`;
 export const MOST_ASKED = 3_000_000, MOST_FILE = 25 * 1024 * 1024;
