@@ -2,7 +2,7 @@
 import { esc } from "./app.js";
 import type { Notice } from "../../ts/src/errorbox.js";
 import type { Answer, Ask, Box } from "./door.js";
-import { Page, deviceKeys } from "./gate.js"; import type { Bag } from "./app.js";
+import { deviceKeys } from "./gate.js"; import { Sheet } from "./sheet.js"; import type { Bag } from "./app.js";
 import { EN, type Word } from "./words.js";
 
 export interface Label { id: number; name: string; parent: number | null; colour: string }
@@ -35,9 +35,10 @@ const START: Record<string, () => Design> = {
 };
 const base = (): Design => ({ columns: [[]], line: { style: "solid", colour: "#cccccc", thick: 1, length: 100, space: 8 }, scale: 100, font: FONTS[0]!, size: 14, colour: INK, gap: 12 });
 
-export class Setup extends Page {
+const BACK: Partial<Record<View, View>> = { label: "labels", rule: "rules", template: "templates", sign: "signs", ask: "files" }, TITLE: Record<View, Word> = { home: "tl_title", labels: "labels", label: "labels", rules: "tl_rules", rule: "tl_rules", templates: "tl_templates", template: "tl_templates", auto: "tl_auto", signs: "tl_signs", sign: "tl_signs", mailbox: "tl_box", files: "lk_title", ask: "lk_ask" };
+export class Setup extends Sheet {
   private view: View = "home"; private labels: Label[] = []; private rules: Rule[] = []; private templates: Template[] = []; private auto: Auto | null = null; private signs: { firm: string | null; fresh: string; answer: string; all: Sign[] } | null = null;
-  private label: { id: number; name: string; colour: string; parent: string } = { id: 0, name: "", colour: "violet", parent: "" }; private rule: Rule = this.freshRule(); private template: Template = { id: "", name: "", subject: "", text: "", html: "" }; private sign: Sign = { id: "", name: "", design: base(), html: "" }; private sure = ""; private here = new Set<View>(); private seeing = 0; private box: Box; private own: { door: boolean; photo: string; may: boolean } | null = null; private marks: Mark[] = []; private links: Shared[] = []; private files: Sent[] = []; private made = "";
+  private label: { id: number; name: string; colour: string; parent: string } = { id: 0, name: "", colour: "violet", parent: "" }; private rule: Rule = this.freshRule(); private template: Template = { id: "", name: "", subject: "", text: "", html: "" }; private sign: Sign = { id: "", name: "", design: base(), html: "" }; private here = new Set<View>(); private seeing = 0; private box: Box; private own: { door: boolean; photo: string; may: boolean } | null = null; private marks: Mark[] = []; private links: Shared[] = []; private files: Sent[] = []; private made = "";
   constructor(root: HTMLElement, bag: Bag, ask: Ask, private boxes: Box[], at: string, private done: () => void, private changed: () => void, first: View = "home") { super(root, bag, ask, deviceKeys()); this.box = boxes.find((b) => b.id === at) ?? boxes[0]!; this.listen(); root.addEventListener("change", (e) => this.chosen(e)); this.view = first; this.draw(); void this.load(); }
   private freshRule(): Rule { return { id: 0, name: "", all: true, when: [{ field: "from", value: "" }], then: [], stop: false, on: true }; }
   private q(name: string, args: Record<string, unknown> = {}): Promise<Answer> { return this.ask(name, { box: this.box.id, ...args }); }
@@ -48,7 +49,6 @@ export class Setup extends Page {
     if (v === "auto") await take<Auto>("auto_reply", (x) => { this.auto = x; this.v = { a_sub: x.subject, a_text: x.text, a_in: x.inside, a_from: day(x.from), a_until: day(x.until) }; }); if (v === "signs") await take<NonNullable<Setup["signs"]>>("signatures.look", (x) => { this.signs = x; }, { address: this.box.email }); if (v === "mailbox") await Promise.all([take<NonNullable<Setup["own"]>>("settings", (x) => { this.own = x; }), take<Mark[]>("people.marked", (x) => { this.marks = x; })]); if (v === "files") await Promise.all([take<Shared[]>("files.links", (x) => { this.links = x; }), take<Sent[]>("files", (x) => { this.files = x; })]); if (this.view === v) { if (!this.note || this.note.level !== "error") this.here.add(v); this.draw(); }
   }
   private to(v: View, note: Notice | null = null): void { this.view = v; this.note = note; this.sure = ""; if (v === "home" || LISTS.includes(v)) { this.v = {}; void this.load(); } this.draw(); const at = this.root.querySelector(".in"); if (at) at.scrollTop = 0; }
-  protected override wrong(a: Answer, field: string): Notice { const w = `x_${a.error}`; return w in EN && !["x_offline", "x_our_side", "x_please_wait"].includes(w) ? { level: "error", ...(field ? { field } : {}), text: this.t(w as Word, { x: esc(a.detail ?? "") }), how: this.t("tl_how") } : super.wrong(a, field); }
   private save(act: string, name: string, args: Record<string, unknown>, field: string, back: View, say: Word): void { void this.go(act, name, { box: this.box.id, ...args }, field, () => { this.changed(); this.to(back, { level: "success", text: this.t(say) }); }); }
 
   protected act(a: string, v: string): void {
@@ -84,7 +84,6 @@ export class Setup extends Page {
       case "line": d.line = d.line ? null : base().line; this.see(0); this.draw(); return;
     }
   }
-  private need(field: string, w: Word): void { this.note = { level: "error", ...(field ? { field } : {}), text: this.t(w), how: this.t("tl_how") }; this.draw(); this.root.querySelector<HTMLElement>(field ? `#${field}` : ".notice, [role=alert]")?.focus(); }
   /** The boxes of a rule, from what is typed to what it means and back. */
   private ruleWords(): void { const f = this.rule.then.find((x) => x.do === "forward"), t = this.rule.then.find((x) => x.do === "answer"); this.v = { r_name: this.rule.name, t_to: f?.to ?? "", t_text: t?.text ?? "", ...Object.fromEntries(this.rule.when.map((w, i) => [`w_${i}`, w.field === "larger" || w.field === "smaller" ? (w.value ? String(Math.round(Number(w.value) / MB * 10) / 10) : "") : w.value])) }; }
   private ruleRead(): void { this.rule.when.forEach((w, i) => { const x = (this.v[`w_${i}`] ?? "").trim(); w.value = VALUELESS.includes(w.field) ? "" : w.field === "larger" || w.field === "smaller" ? (Number(x.replace(",", ".")) > 0 ? String(Math.round(Number(x.replace(",", ".")) * MB)) : "") : x; }); for (const t of this.rule.then) { if (t.do === "forward") t.to = (this.v["t_to"] ?? "").trim(); if (t.do === "answer") t.text = this.v["t_text"] ?? ""; } }
@@ -109,20 +108,12 @@ export class Setup extends Page {
   }
 
   // ---- what stands on the page
-  private line(id: string, label: string, hint = "", x = ""): string { return `<div class="lf-field"><label for="${id}">${label}</label><input id="${id}" class="text lf-in" data-in="${id}" autocomplete="off" maxlength="200" placeholder="${esc(hint)}" value="${esc(this.v[id] ?? "")}" ${x}></div>`; }
-  private many(id: string, label: string, hint = "", rows = 5): string { return `<div class="lf-field"><label for="${id}">${label}</label><textarea id="${id}" data-in="${id}" rows="${rows}" placeholder="${esc(hint)}">${esc(this.v[id] ?? "")}</textarea></div>`; }
-  private pick(name: string, label: string, all: [string, string][], now: string, fixed = false): string { return `<label class="pick"><span>${label}</span><select data-pick="${name}" ${fixed ? `data-order="fixed" data-why="time_size"` : ""}>${all.map(([v, w]) => `<option value="${esc(v)}" ${v === now ? "selected" : ""}>${esc(w)}</option>`).join("")}</select></label>`; }
-  private tick(act: string, on: boolean, label: string, v = ""): string { return `<button type="button" class="tickb" role="checkbox" aria-checked="${on}" data-act="${act}" data-v="${v}"><span class="tk">${on ? this.i("check") : ""}</span><span>${label}</span></button>`; }
-  private row(icon: string, title: string, small: string, act: string, v: string, x = ""): string { return `<li>${icon}<button type="button" class="go" data-act="${act}" data-v="${esc(v)}"><b>${title}</b>${small ? `<small>${small}</small>` : ""}</button>${x}</li>`; }
-  /** Asked once more on the same line, so nothing disappears by one wrong tap. */
-  private bin(kind: string, id: string | number, name: string, say: Word = "tl_drop"): string { const v = `${kind}:${id}`; return this.sure === v ? `<span class="asks"><button type="button" class="btn" data-act="keep">${this.t("cancel")}</button><button type="button" class="btn danger" data-act="drop" data-v="${esc(v)}">${this.t(say)}</button></span>` : `<button type="button" class="ib" data-act="ask_drop" data-v="${esc(v)}" aria-label="${esc(this.t("tl_drop_x", { x: name }))}">${this.i("trash")}</button>`; }
   private dot(c: string): string { return `<span class="dot2 c-${COLOURS.includes(c as "red") ? c : "grey"}" aria-hidden="true"></span>`; }
-  private none(w: Word): string { return `<p class="hint none">${this.t(w)}</p>`; }
-  draw(): void {
-    const had = document.activeElement as HTMLElement | null, inside = !!had && this.root.contains(had), mark = inside ? (had!.id && !had!.classList.contains("lo-selbtn") ? `#${CSS.escape(had!.id)}` : had!.dataset["act"] ? `[data-act="${had!.dataset["act"]}"][data-v="${CSS.escape(had!.dataset["v"] ?? "")}"]` : had!.dataset["pick"] ? `[data-pick="${had!.dataset["pick"]}"]` : "") : "", old = this.root.querySelector(".in")?.scrollTop ?? 0, back: Partial<Record<View, View>> = { label: "labels", rule: "rules", template: "templates", sign: "signs", ask: "files" }, title: Record<View, Word> = { home: "tl_title", labels: "labels", label: "labels", rules: "tl_rules", rule: "tl_rules", templates: "tl_templates", template: "tl_templates", auto: "tl_auto", signs: "tl_signs", sign: "tl_signs", mailbox: "tl_box", files: "lk_title", ask: "lk_ask" };
-    this.root.innerHTML = `<div class="sheet settings tools2 v-${this.view}" role="dialog" aria-label="${this.t(title[this.view])}"><header>${this.view === "home" ? "" : `<button type="button" class="ib" data-act="to" data-v="${back[this.view] ?? "home"}" aria-label="${this.t("back")}">${this.i("arrow-left")}</button>`}<h2>${this.t(title[this.view])}</h2><button type="button" class="ib" data-act="shut" aria-label="${this.t("close")}">${this.i("close")}</button></header><div class="in">${this.view === "home" && this.boxes.length > 1 ? this.pick("box", this.t("tl_box"), this.boxes.map((b): [string, string] => [b.id, `${b.name}, ${b.email}`]), this.box.id) : `<p class="whose">${esc(this.box.email)}</p>`}${this.notice()}${this.body()}</div></div>`; this.wire(); const at = this.root.querySelector(".in"); if (at) at.scrollTop = old; if (mark) this.root.querySelector<HTMLElement>(mark)?.focus({ preventScroll: true });
-  }
-  private body(): string {
+  protected get mark(): string { return this.view; }
+  protected head(): string { return this.t(TITLE[this.view]); }
+  protected before(): string | null { return this.view === "home" ? null : BACK[this.view] ?? "home"; }
+  protected top(): string { return `${this.view === "home" && this.boxes.length > 1 ? this.pick("box", this.t("tl_box"), this.boxes.map((b): [string, string] => [b.id, `${b.name}, ${b.email}`]), this.box.id) : `<p class="whose">${esc(this.box.email)}</p>`}`; }
+  protected body(): string {
     if (!this.here.has(this.view) && LISTS.includes(this.view)) return this.note ? "" : `<p class="hint" role="status">${this.t("sx_loading")}</p>`;
     const foot = (act: string, back: View): string => `<div class="two">${this.btn(act, this.t("sx_save"), true)}<button type="button" class="btn" data-act="to" data-v="${back}">${this.t("cancel")}</button></div>`, add = (act: string, w: Word): string => `<p class="adds">${this.btn(act, `${this.i("plus")}${this.t(w)}`)}</p>`;
     switch (this.view) {
