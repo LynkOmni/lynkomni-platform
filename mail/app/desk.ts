@@ -36,6 +36,8 @@ export class Desk {
   look(c: Conv | null): void { if (c && this.sides.has(c.id) && !this.form) void this.fetch(c); }
   people(c: Conv): Person[] { return this.at(c)?.people ?? []; }
   private name(s: Beside, id: string): string { return id === s.me ? this.h.t("and_me") : s.people.find((p) => p.id === id)?.name ?? id; }
+  /** The name of a colleague by the way the server calls them, or nothing while it isn't known. */
+  colleague(c: Conv, id: string): string { const s = this.at(c); return s ? id === s.me ? this.h.door.me.name : s.people.find((p) => p.id === id)?.name ?? "" : ""; }
   /** Who takes care of it, and who is writing right now. */
   givenHtml(c: Conv, box: Box): string {
     if (!box.shared) return ""; const s = this.at(c), g = s?.given, t = this.h.t.bind(this.h), who = g ? this.name(s!, g.person) : c.holder;
