@@ -19,3 +19,5 @@ export function mail(d: Partial<Draft> & { from: Draft["from"] }): Uint8Array {
 export const who = (address: string, name = ""): { name: string; address: string } => ({ name, address });
 export const bytes = (s: string): Uint8Array => new TextEncoder().encode(s);
 export const text = (b: Uint8Array): string => new TextDecoder().decode(b);
+/** The address of a made-up picture out in the world; nothing is ever loaded from it. */
+export const pic = (host: string): string => ["https:", "", host, "a.png"].join("/");

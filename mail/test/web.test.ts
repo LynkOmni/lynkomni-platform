@@ -13,7 +13,7 @@ import { far, House } from "../hosts/node/house.js";
 import { nodeFetcher, web } from "../hosts/node/web.js";
 import { lynkRule } from "../hosts/rule.js";
 import { MemoryBlobs } from "../hosts/node/store.js";
-import { mail, PASS, who } from "./help.js";
+import { mail, PASS, pic, who } from "./help.js";
 
 const PNG = Uint8Array.from(atob("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=="), (c) => c.charCodeAt(0)), SITE = "https://mail.example.test", PAGE = "<!DOCTYPE html><title>Mail</title><script type=\"module\">start()</script>";
 async function start(fetcher: Fetcher): Promise<{ h: House; front: Front; code: string; place: string }> {
@@ -22,7 +22,7 @@ async function start(fetcher: Fetcher): Promise<{ h: House; front: Front; code: 
 }
 
 test("Pictures from outside: only real pictures, only from out in the world, and never through a chain into our own machines", async () => {
-  for (const u of ["https://img.shop.com/a.png", "http://8.8.8.8/a.png"]) assert.equal(mayAsk(u), true, u);
+  for (const u of [pic("img.shop.com"), pic("8.8.8.8")]) assert.equal(mayAsk(u), true, u);
   for (const u of ["file:///etc/passwd", "ftp://a.com/x", "https://localhost/a", "https://db.internal/a", "http://127.0.0.1/a", "http://10.1.2.3/", "http://169.254.169.254/latest/meta-data", "http://[::1]/", "http://[::ffff:127.0.0.1]/", "http://2130706433/", "http://0x7f.1/", "https://a:b@img.com/x", "https://img.com:8080/x", "https://intranet/a", "nonsense"]) assert.equal(mayAsk(u), false, u);
   const asked: string[] = [], web1 = (m: Record<string, [number, string, Uint8Array?]>): Fetcher => async (u) => { asked.push(u); const [status, to, bytes = new Uint8Array()] = m[u] ?? [404, ""]; return { status, to, bytes }; };
   assert.equal((await pictureFrom("https://a.com/1", web1({ "https://a.com/1": [302, "/2"], "https://a.com/2": [200, "", PNG] }))).type, "image/png"); assert.deepEqual(asked, ["https://a.com/1", "https://a.com/2"]);
@@ -41,9 +41,9 @@ test("Over a real connection: open the page, sign in, read, and see a picture wi
   try {
     assert.equal((await call("/")).text, PAGE); assert.equal((await call("/", { host: "evil.example" })).status, 421); assert.equal((await ask("me", {})).error, "signed_out"); assert.equal((await ask("in.first", { place, code, password: "short" })).error, "password_refused"); assert.deepEqual((await ask("in.first", { place, code, password: "four plain words here" })).v, { next: "in", setup: true });
     const { secret } = (await ask("me.totp.start", {})).v as { secret: string }, { totp } = await import("../src/signin.js"); await ask("me.totp.finish", { code: await totp(secret, Math.floor(Date.now() / 30_000)) }); assert.deepEqual((await ask("me.look", { look: { theme: "dark" } })).v, null); assert.deepEqual(((await ask("me", {})).v as { look: object }).look, { theme: "dark" });
-    await h.post.receive({ from: "shop@out.example", to: ["ama@bank.example"], raw: mail({ from: who("shop@out.example", "Shop"), to: [who("ama@bank.example")], subject: "Look", text: "Look", html: "<p>Look</p><img src=\"https://img.shop.com/a.png?who=ama\" width=\"300\" height=\"200\">" }), proof: PASS, at: Date.now() });
+    await h.post.receive({ from: "shop@out.example", to: ["ama@bank.example"], raw: mail({ from: who("shop@out.example", "Shop"), to: [who("ama@bank.example")], subject: "Look", text: "Look", html: "<p>Look</p><img src=\"" + pic("img.shop.com") + "?who=ama\" width=\"300\" height=\"200\">" }), proof: PASS, at: Date.now() });
     const l = (await ask("mail.list", { box: "ama", place: "inbox" })).v as { rows: { thread: number; subject: string }[] }, t = (await ask("mail.thread", { box: "ama", thread: l.rows.find((r) => r.subject === "Look")!.thread })).v as { id: string }[], m = (await ask("mail.open", { box: "ama", id: t[0]!.id, pictures: true })).v as { html: string }, src = /src="([^"]+)"/.exec(m.html)![1]!.replaceAll("&amp;", "&"); assert.ok(src.startsWith("/api/picture?")); assert.equal(asked.length, 0);
-    const p = await call(src); assert.equal(p.status, 200); assert.equal(p.type, "image/png"); assert.deepEqual(asked, ["https://img.shop.com/a.png?who=ama"]); assert.equal((await call(src.replace(/url=.*/, `url=${encodeURIComponent("https://other.com/x.png")}`))).status, 400); jar.clear(); assert.equal((await call(src)).status, 401); assert.equal(asked.length, 1);
+    const p = await call(src); assert.equal(p.status, 200); assert.equal(p.type, "image/png"); assert.deepEqual(asked, [`${pic("img.shop.com")}?who=ama`]); assert.equal((await call(src.replace(/url=.*/, `url=${encodeURIComponent(pic("other.com"))}`))).status, 400); jar.clear(); assert.equal((await call(src)).status, 401); assert.equal(asked.length, 1);
   } finally { s.closeAllConnections(); s.close(); }
 });
 
