@@ -33,7 +33,7 @@ const SHAPE = [[
   "CREATE TABLE photos (owner TEXT PRIMARY KEY, picture TEXT NOT NULL)",
   "CREATE TABLE masters (id TEXT PRIMARY KEY, name TEXT NOT NULL, data TEXT NOT NULL)",
   "CREATE TABLE master_of (address TEXT PRIMARY KEY, master TEXT NOT NULL, person TEXT)",
-], ["CREATE TABLE admins (person TEXT PRIMARY KEY, kind TEXT NOT NULL)"], ["CREATE TABLE looks (person TEXT PRIMARY KEY, data TEXT NOT NULL)"], ["CREATE TABLE owners (mailbox TEXT PRIMARY KEY, person TEXT NOT NULL)"], ["ALTER TABLE people ADD COLUMN login TEXT NOT NULL DEFAULT ''", "ALTER TABLE domains ADD COLUMN proof TEXT NOT NULL DEFAULT ''"], ["CREATE TABLE pushes (endpoint TEXT PRIMARY KEY, person TEXT NOT NULL, session TEXT NOT NULL, data TEXT NOT NULL, at INTEGER NOT NULL)", "CREATE INDEX pushes_person ON pushes (person, at)"]];
+], ["CREATE TABLE admins (person TEXT PRIMARY KEY, kind TEXT NOT NULL)"], ["CREATE TABLE looks (person TEXT PRIMARY KEY, data TEXT NOT NULL)"], ["CREATE TABLE owners (mailbox TEXT PRIMARY KEY, person TEXT NOT NULL)"], ["ALTER TABLE people ADD COLUMN login TEXT NOT NULL DEFAULT ''", "ALTER TABLE domains ADD COLUMN proof TEXT NOT NULL DEFAULT ''"], ["CREATE TABLE pushes (endpoint TEXT PRIMARY KEY, person TEXT NOT NULL, session TEXT NOT NULL, data TEXT NOT NULL, at INTEGER NOT NULL)", "CREATE INDEX pushes_person ON pushes (person, at)"], ["CREATE TABLE ready (id TEXT PRIMARY KEY, name TEXT NOT NULL, data TEXT NOT NULL)"]];
 export interface Limits { mailboxes: number | null; domains: number | null; levels: number | null; teams: number | null; catch_all: boolean; masters: number | null }
 export const NO_LIMITS: Limits = { mailboxes: null, domains: null, levels: null, teams: null, catch_all: true, masters: null };
 
@@ -186,6 +186,12 @@ export class Company {
     return r !== undefined && RIGHTS.indexOf(r.may) >= RIGHTS.indexOf(what);
   }
   mailboxesOf(person: string): MailboxInfo[] { const ids = this.s.all<{ mailbox: string }>("SELECT a.mailbox FROM access a JOIN people p ON p.id = a.person AND p.state = 'on' WHERE a.person = ?", person).map((r) => r.mailbox); return [...pieces(ids)].flatMap((p) => this.s.all(`SELECT * FROM mailboxes WHERE id IN (${marks(p.length)})`, ...p).map(this.info)).sort((a, b) => a.address < b.address ? -1 : 1); }
+
+  /** Ready answers for everybody in the company, next to the ones of each mailbox. */
+  saveReady(id: string, name: string, t: { subject: string; text: string; html: string }): void { need(name.trim(), "name_missing"); need(JSON.stringify(t).length < 1_000_000, "letter_too_long"); this.s.run("INSERT INTO ready (id, name, data) VALUES (?, ?, ?) ON CONFLICT (id) DO UPDATE SET name = excluded.name, data = excluded.data", id, name.trim(), JSON.stringify(t)); }
+  ready(): { id: string; name: string; subject: string; text: string; html: string }[] { return this.s.all<{ id: string; name: string; data: string }>("SELECT id, name, data FROM ready ORDER BY name, id").map((r) => ({ id: r.id, name: r.name, ...(JSON.parse(r.data) as { subject: string; text: string; html: string }) })); }
+  dropReady(id: string): void { this.s.run("DELETE FROM ready WHERE id = ?", id); }
+  taken(addresses: string[]): string[] { return addresses.slice(0, 1000).map(plain).filter((a) => one(this.s, "SELECT 1 FROM addresses WHERE address = ?", a)); }
 
   // ---- the company's own signature ----------------------------------------------------------------------------------------------
   /** One design for the company. Changing it changes every signature made from it, from the next email on. */
