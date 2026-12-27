@@ -37,13 +37,13 @@ export function wants(look: Record<string, unknown>, zone: string, x: { now: num
   return !(from !== to && (from < to ? h >= from && h < to : h >= from || h < to));
 }
 /** One device of one person, and what it needs to be told in their own words. */
-export interface Ringer { endpoint: string; p256dh: string; auth: string; person: string; zone: string; words: { fresh: string; vip: string; called?: string }; look: Record<string, unknown> }
+export interface Ringer { endpoint: string; p256dh: string; auth: string; person: string; zone: string; words: { fresh: string; vip: string; called?: string; soon?: string }; look: Record<string, unknown> }
 export interface RingBook { pushesFor(mailbox: string): Promise<Ringer[]>; claim(name: string, mailbox: string, now: number): Promise<boolean>; dropPush(person: string, x: { endpoint: string }): Promise<number> }
 /** Tells everybody who reads this mailbox, on each device that asked for it. An email that lies in two mailboxes of one person rings once. */
-export async function ring(co: RingBook, k: PushKey, x: { mailbox: string; family: string; vip: boolean; now: number; ask: PushAsk; /** Only these people, for something that concerns them alone: they were called, or were given it. */ only?: { people: string[]; key: string } }): Promise<number> {
+export async function ring(co: RingBook, k: PushKey, x: { mailbox: string; family: string; vip: boolean; now: number; ask: PushAsk; /** Only these people, for something that concerns them alone: they were called, or were given it. */ only?: { people?: string[]; key: string; /** A reminder of the calendar. */ event?: boolean; task?: boolean } }): Promise<number> {
   let n = 0; const first = new Map<string, boolean>(); for (const r of await co.pushesFor(x.mailbox)) {
-    if (x.only && !x.only.people.includes(r.person)) continue; if (!wants(r.look, r.zone, x)) continue; if (!first.has(r.person)) first.set(r.person, await co.claim(x.only ? `ring:${x.only.key}:${r.person}` : `ring:${x.family}:${r.person}`, x.mailbox, x.now)); if (!first.get(r.person)) continue;
-    const how = await push(k, r, JSON.stringify({ title: x.only && r.words.called ? r.words.called : x.vip ? r.words.vip : r.words.fresh, tag: `m${x.family.slice(0, 20)}`, open: `${x.mailbox}/${x.family}` }), { ...x, high: x.vip, topic: `m${x.family}` }); if (how === "ok") n++; else if (how === "gone") await co.dropPush(r.person, { endpoint: r.endpoint });
+    if (x.only?.people && !x.only.people.includes(r.person)) continue; if (!wants(r.look, r.zone, x)) continue; if (!first.has(r.person)) first.set(r.person, await co.claim(x.only ? `ring:${x.only.key}:${r.person}` : `ring:${x.family}:${r.person}`, x.mailbox, x.now)); if (!first.get(r.person)) continue;
+    const how = await push(k, r, JSON.stringify({ title: x.only?.event ? r.words.soon ?? r.words.fresh : x.only && r.words.called ? r.words.called : x.vip ? r.words.vip : r.words.fresh, tag: `m${x.family.slice(0, 20)}`, open: `${x.mailbox}/${x.only?.task ? "task/" : x.only?.event ? "event/" : ""}${x.family}` }), { ...x, high: x.vip, topic: `m${x.family}` }); if (how === "ok") n++; else if (how === "gone") await co.dropPush(r.person, { endpoint: r.endpoint });
   }
   return n;
 }

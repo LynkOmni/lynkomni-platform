@@ -10,6 +10,7 @@ export interface Letter {
   /** A signature of this mailbox, "" for none, or nothing for the usual one. */ signature?: string; /** The older email under the answer. */ quote?: { text: string; html: string }; /** Words only, no styling. */ plain?: boolean;
   every?: "day" | "week" | "month";                      // sent again and again until it is called back
   /** One of many: the link that stops it, and the words around it in the writer's language. */ stop?: { link: string; why: string; stop: string }; /** How long after it left it comes back when nobody answered. */ remind?: number;
+  /** What the calendars of the people it goes to have to know. Only the engine writes this. */ calendar?: { method: string; text: string };
   counted?: number; sent?: number;                       // filled in when it is sent
 }
 export type LetterState = "draft" | "waiting" | "leaving" | "many";

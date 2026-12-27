@@ -36,6 +36,8 @@ const SHAPE = [[
 ], ["CREATE TABLE admins (person TEXT PRIMARY KEY, kind TEXT NOT NULL)"], ["CREATE TABLE looks (person TEXT PRIMARY KEY, data TEXT NOT NULL)"], ["CREATE TABLE owners (mailbox TEXT PRIMARY KEY, person TEXT NOT NULL)"], ["ALTER TABLE people ADD COLUMN login TEXT NOT NULL DEFAULT ''", "ALTER TABLE domains ADD COLUMN proof TEXT NOT NULL DEFAULT ''"], ["CREATE TABLE pushes (endpoint TEXT PRIMARY KEY, person TEXT NOT NULL, session TEXT NOT NULL, data TEXT NOT NULL, at INTEGER NOT NULL)", "CREATE INDEX pushes_person ON pushes (person, at)"], ["CREATE TABLE ready (id TEXT PRIMARY KEY, name TEXT NOT NULL, data TEXT NOT NULL)"], [
   "CREATE TABLE hidden (address TEXT PRIMARY KEY, mailbox TEXT NOT NULL, label TEXT NOT NULL, state TEXT NOT NULL DEFAULT 'on', made INTEGER NOT NULL)", "CREATE INDEX hidden_mailbox ON hidden (mailbox)",
   "CREATE TABLE stops (address TEXT PRIMARY KEY, at INTEGER NOT NULL, mailbox TEXT NOT NULL)",
+], [
+  "CREATE TABLE cal_shares (home TEXT NOT NULL, cal TEXT NOT NULL, mailbox TEXT NOT NULL, may TEXT NOT NULL, PRIMARY KEY (home, cal, mailbox))", "CREATE INDEX cal_shares_to ON cal_shares (mailbox)",
 ]];
 /** A whole number below n, each as likely as the others. */
 const below = (n: number): number => { const top = 2 ** 32 - 2 ** 32 % n; for (;;) { const x = crypto.getRandomValues(new Uint32Array(1))[0]!; if (x < top) return x % n; } };
@@ -44,6 +46,7 @@ const QUIET = "amber brave calm clear cool dawn early easy fair fresh gentle gol
 /** An address that belongs to one mailbox but not to a name: given to one shop or one page, and stopped at any time. */
 export interface Hidden { address: string; label: string; on: boolean; made: number }
 const FILLED = /^work:([^@\n]{0,200})$/i;
+export type CalMay = "busy" | "see" | "edit";
 export interface Limits { mailboxes: number | null; domains: number | null; levels: number | null; teams: number | null; catch_all: boolean; masters: number | null }
 export const NO_LIMITS: Limits = { mailboxes: null, domains: null, levels: null, teams: null, catch_all: true, masters: null };
 
@@ -122,6 +125,13 @@ export class Company {
     for (let i = 0; i < 50; i++) { const { address } = this.ours(`${pick(QUIET)}-${pick(THINGS)}-${100 + below(900)}@${domain}`); if (this.isTaken(address)) continue; this.s.tx(() => { this.s.run("INSERT INTO hidden (address, mailbox, label, made) VALUES (?, ?, ?, ?)", address, mailbox, label.trim().slice(0, 100), now); this.s.run("INSERT INTO addresses (address, mailbox) VALUES (?, ?)", address, mailbox); }); return { address, label: label.trim().slice(0, 100), on: true, made: now }; }
     throw new MailError("address_taken", domain);
   }
+  // ---- calendars several mailboxes share -----------------------------------------------------------------------------------------------
+  /** `cal` lies in the mailbox `home`; "" as `may` ends it. busy: only that the time is taken. */
+  shareCal(home: string, cal: string, mailbox: string, may: CalMay | ""): void { this.mailbox(home); this.mailbox(mailbox); need(home !== mailbox, "share_with_itself"); if (!may) { this.s.run("DELETE FROM cal_shares WHERE home = ? AND cal = ? AND mailbox = ?", home, cal, mailbox); return; } need(["busy", "see", "edit"].includes(may), "asked_wrong", "may"); this.s.run("INSERT INTO cal_shares (home, cal, mailbox, may) VALUES (?, ?, ?, ?) ON CONFLICT (home, cal, mailbox) DO UPDATE SET may = excluded.may", home, cal, mailbox, may); }
+  endCal(home: string, cal: string): void { this.s.run("DELETE FROM cal_shares WHERE home = ? AND cal = ?", home, cal); }
+  calWith(home: string, cal = ""): { cal: string; mailbox: string; name: string; address: string; may: CalMay }[] { return this.s.all(`SELECT c.cal, c.mailbox, c.may, m.name, m.address FROM cal_shares c JOIN mailboxes m ON m.id = c.mailbox WHERE c.home = ? ${cal ? "AND c.cal = ?" : ""} AND m.state != 'closed' ORDER BY m.name, m.address`, home, ...(cal ? [cal] : [])).map((r) => ({ cal: r["cal"] as string, mailbox: r["mailbox"] as string, name: r["name"] as string, address: r["address"] as string, may: r["may"] as CalMay })); }
+  /** The calendars of other mailboxes this one may look into. */
+  calFor(mailbox: string): { home: string; cal: string; may: CalMay; name: string; address: string }[] { return this.s.all("SELECT c.home, c.cal, c.may, m.name, m.address FROM cal_shares c JOIN mailboxes m ON m.id = c.home WHERE c.mailbox = ? AND m.state != 'closed' ORDER BY m.name, c.cal LIMIT 200", mailbox).map((r) => ({ home: r["home"] as string, cal: r["cal"] as string, may: r["may"] as CalMay, name: r["name"] as string, address: r["address"] as string })); }
   hiddenOf(mailbox: string): Hidden[] { return this.s.all("SELECT address, label, state, made FROM hidden WHERE mailbox = ? ORDER BY made DESC, address", mailbox).map((r) => ({ address: r["address"] as string, label: r["label"] as string, on: r["state"] === "on", made: r["made"] as number })); }
   /** Stopped, its mail is refused like that of an address nobody has. */
   setHidden(mailbox: string, address: string, to: { on?: boolean; label?: string }): void {

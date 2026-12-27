@@ -35,7 +35,7 @@ export class House implements World {
   mailbox(company: string, id: string): Far<Mailbox> { return far(() => this.mailboxHere(company, id)); }
   keeper(company: string, branch: string): Keeper { return new Keeper(this.o.blobs, company, branch); }
   async send(company: string, m: Outgoing): Promise<void> { if (this.o.send) await this.o.send(company, m); else if (this.office) await this.office.send(company, m, (this.o.now ?? Date.now)()); else throw new Error("sending_off"); }
-  async alert(company: string, mailbox: string, family: string, vip: boolean, only?: { people: string[]; key: string }): Promise<void> { await this.o.alert?.(company, mailbox, family, vip, only); }
+  async alert(company: string, mailbox: string, family: string, vip: boolean, only?: Parameters<World["alert"]>[4]): Promise<void> { await this.o.alert?.(company, mailbox, family, vip, only); }
   async desk(company: string, mailbox: string): Promise<HelpDesk | null> { return (await this.o.desk?.(company, mailbox)) ?? null; }
   async wake(company: string, mailbox: string): Promise<void> { this.queue.add(`${company}/${mailbox}`); }
   /** Does the work that waits until none is left. Called after each email, by the clock, and once at the start for what a stop left behind. */

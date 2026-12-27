@@ -13,6 +13,7 @@ import { twin } from "./twin.js";
 import { marks, one, pieces, shape, type Row, type Sql, type Value } from "./store.js";
 import { compile, INSIDE_TABLE, spaced, WORDS_TABLE } from "./search.js";
 import { emptyFor, letterFor, Masses, PACE, AT_ONCE, type Going, type Limited, type Mass, type Reader } from "./merge.js";
+import { Todo, type Jot, type List, type Task, type TaskIn } from "./todo.js"; import { Diary, type Cal, type Changed, type Invited, type Plan, type Scope, type Show, type Whole } from "./diary.js"; import { writeIcs, type Happening, type IcsFile, type Method } from "./ics.js";
 import { Pays, paysIn, type Money, type PayTo } from "./money.js";
 import { decide, type Condition, type Doing, type Rule } from "./rules.js";
 import { MailError, type Step } from "./company.js";
@@ -33,7 +34,9 @@ export interface Arrival {
   /** Addresses of people here who have the name the sender uses. */ namesakes?: string[]; /** A help mailbox: its help desk gives each email from a person a ticket number. */ desk?: boolean; answered: boolean; bill: boolean; mine: string[]; now: number;    // an automatic answer was given already; it is a bill; the addresses of this mailbox
 }
 export interface Delivered { fresh: boolean; place: Place; id: string; jobs: number }
-export type JobKind = "climb" | "answer" | "mark" | "alert" | "drop" | "post" | "files" | "ticket" | "learn" | "read" | "mass";
+export type JobKind = "climb" | "answer" | "mark" | "alert" | "drop" | "post" | "files" | "ticket" | "learn" | "read" | "mass" | "invite" | "ring";
+/** Who changes the calendar, and what the invited read in their own words. */
+export interface CalHow { me: Person; mine: string[]; who: string; now: number; free?: string[]; limits?: SendLimits; /** Nobody is told. */ quiet?: boolean; note?: string; say?: Partial<Record<Method, { subject: string; text: string }>> }
 export interface Job { n: number; key: string; kind: JobKind; data: Record<string, unknown>; tries: number }
 export interface NewRule { name: string; when: Condition[]; then: Doing[]; all?: boolean; stop?: boolean; on?: boolean }
 export interface AutoReply { on: boolean; from: number | null; until: number | null; subject: string; text: string; html: string; again_days: number; known_only: boolean; /** Other words for people of the same company. */ inside: string }
@@ -105,8 +108,8 @@ export const subjectKey = (s: string): string => { let t = s.trim(); for (let i 
 const RE = /^\s*(\[[^\]]{1,40}\]\s*)?(re|fwd?|aw|wg|sv|vs|tr|rv|antw|回复|答复|返信|رد|ответ)\s*(\[\d+\])?\s*[:：]/iu;
 
 export class Mailbox {
-  private folk: Contacts; private papers: Papers; private talk: Talk; private pays: Pays; private many: Masses;
-  constructor(private s: Sql, readonly id: string) { shape(s, "mailbox", SHAPE); this.folk = new Contacts(s); this.papers = new Papers(s); this.talk = new Talk(s); this.pays = new Pays(s); this.many = new Masses(s); }
+  private folk: Contacts; private papers: Papers; private talk: Talk; private pays: Pays; private many: Masses; private dates: Diary; private todo: Todo;
+  constructor(private s: Sql, readonly id: string) { shape(s, "mailbox", SHAPE); this.folk = new Contacts(s); this.papers = new Papers(s); this.talk = new Talk(s); this.pays = new Pays(s); this.many = new Masses(s); this.dates = new Diary(s); this.todo = new Todo(s); }
 
   // ---- the address book -------------------------------------------------------------------------------------------------------------
   contacts(o: { q?: string; group?: string; next?: string; limit?: number } = {}): { rows: Contact[]; next: string; count: number } { return this.folk.list(o); }
@@ -131,6 +134,49 @@ export class Mailbox {
   private set(k: string, v: unknown): void { this.s.run("INSERT INTO about (k, v) VALUES (?, ?) ON CONFLICT (k) DO UPDATE SET v = excluded.v", k, JSON.stringify(v)); }
   setDoor(on: boolean): void { this.set("door", on); }
   setZone(zone: string): void { try { new Intl.DateTimeFormat("en", { timeZone: zone }); } catch { throw new MailError("zone_unknown", zone); } this.set("zone", zone); }
+  // ---- the calendar -------------------------------------------------------------------------------------------------------------------
+  calHome(zone: string, now: number): string { if (zone) { this.dates.setHome(zone, now); if (!this.get("zone", "")) this.setZone(zone); } return this.dates.home; }
+  cals(now: number): { cals: Cal[]; takes: string; zone: string } { return { cals: this.dates.cals(now), takes: this.dates.takes, zone: this.dates.home }; }
+  calTakes(v: "known" | "all" | "none"): void { this.dates.setTakes(v); }
+  calSave(x: { name?: string; colour?: string }, now: number, id = ""): string { return this.dates.saveCal(x, now, id); }
+  calRemove(id: string, now: number): string { return this.dates.dropCal(id, now); }
+  calRange(from: number, to: number, cals: string[] | null = null): Show[] { return this.dates.range(from, to, cals ? { cals } : {}); }
+  calGet(id: string, at: number | null = null): Whole { return this.dates.get(id, at); }
+  calFind(q: string, now: number): Show[] { return this.dates.find(q, now); }
+  /** Writes a change into the calendar and hands the letters it needs to the way out, both or neither. */
+  private calTell(c: Changed, o: CalHow, me: Person): { id: string; undo: string; told: number } {
+    const ids: string[] = []; let told = 0; for (const w of o.quiet ? [] : c.words) { const e = w.events[0]!, say = o.say?.[w.method], id = randomName(12), more = o.note?.trim() ? `${o.note.trim().slice(0, 5000)}\n\n` : ""; this.saveLetter(id, { from: me.address, name: me.name, to: w.to.map((p) => ({ address: p.address, name: p.name })), subject: (say?.subject || `${w.method === "CANCEL" ? "Called off" : w.method === "REPLY" ? "Answer" : "Invitation"}: ${e.title || "-"}`).slice(0, 500), text: `${more}${(say?.text || [e.title, e.place, e.link].filter(Boolean).join("\n") || "-").slice(0, 30_000)}`, calendar: { method: w.method, text: writeIcs({ method: w.method, events: w.events, now: o.now }) } }, o.now); this.sendLetter(id, { now: o.now, who: o.who, mine: o.mine, undo: 10, ...(o.free ? { free: o.free } : {}), ...(o.limits ? { limits: o.limits } : {}) }); ids.push(id); told += w.to.length; }
+    if (c.undo) this.dates.went(c.undo, ids, o.now); return { id: c.id, undo: c.undo, told };
+  }
+  calAdd(p: Plan, o: CalHow & { cal?: string; family?: string }): { id: string; undo: string; told: number } { return this.s.tx(() => this.calTell(this.dates.add(p, { ...o, host: domainOf(o.me.address) }), o, o.me)); }
+  calChange(id: string, p: Plan, o: CalHow & { cal?: string; scope?: Scope; at?: number | null }): { id: string; undo: string; told: number } { return this.s.tx(() => this.calTell(this.dates.change(id, p, { ...o, host: domainOf(o.me.address) }), o, this.calGet(id).by ?? o.me)); }
+  calDrop(id: string, o: CalHow & { scope?: Scope; at?: number | null }): { id: string; undo: string; told: number } { return this.s.tx(() => { const by = this.dates.get(id).by; return this.calTell(this.dates.drop(id, o), o, by && o.mine.includes(by.address) ? by : o.me); }); }
+  calAnswer(id: string, says: "yes" | "no" | "maybe", o: CalHow & { at?: number | null }): { id: string; undo: string; told: number } { return this.s.tx(() => { const e = this.dates.get(id), as = e.people.find((g) => o.mine.includes(g.address)), me = as ? { address: as.address, name: as.name || o.me.name } : o.me; return this.calTell(this.dates.answer(id, says, { ...o, me }), o, me); }); }
+  /** Takes the last change back; an email about it that hasn't left yet doesn't leave. */
+  calUndo(token: string, now: number): { back: number; gone: number } { return this.s.tx(() => { const l = this.dates.wentWith(token); let gone = 0; for (const id of l) if (this.callBack(id, now)) this.dropLetter(id, now); else gone++; return { back: this.dates.undo(token, now), gone }; }); }
+  calLook(f: IcsFile, x: { mine: string[]; from: { address: string; reply: string; proven: boolean } }): Invited | null { return this.dates.look(f, x); }
+  /** What an email brought for the calendar. By itself only from people we know; `asked` when the person pressed it. */
+  calTake(family: string, f: IcsFile, mine: string[], now: number, asked = false): string { const m = this.message(family); if (!m || !asked && !["inbox", "archive", "snoozed"].includes(m.place)) return ""; const from = plain(m.from.address), k = this.known(from), by = f.events[0]?.by?.address ?? ""; return this.dates.take(family, f, { mine, from: { address: from, reply: plain(m.info.replyTo[0]?.address ?? ""), proven: m.info.proof.dmarc === "pass" }, known: !!(k && (k.went > 0 || k.vip || k.state === "in")) || this.folk.has(from) || !!by && (this.folk.has(by) || (this.known(by)?.went ?? 0) > 0) || mine.some((a) => domainOf(a) === domainOf(from)), now, asked }); }
+  calBring(events: Happening[], cal: string, now: number): { undo: string; v: { added: number; same: number } } { return this.dates.bring(events, cal, now); }
+  calGive(cal = ""): Happening[] { return this.dates.give(cal); }
+  // ---- tasks and notes ----------------------------------------------------------------------------------------------------------------
+  /** The conversation an email of this mailbox is in, so a task or a note leads back to it. */
+  private from(x: { family?: string; thread?: number | null }): { family?: string; thread?: number | null } { if (!x.family) return {}; const m = this.message(x.family); return m ? { family: x.family, thread: m.thread } : {}; }
+  todoLists(): List[] { return this.todo.lists(); }
+  todoList(name: string, now: number, id = ""): string { return this.todo.saveList(name, now, id); }
+  todoListDrop(id: string, now: number): string { return this.todo.dropList(id, now); }
+  todos(o: { list?: string; done?: boolean; from?: number; to?: number; thread?: number } = {}): Task[] { return this.todo.tasks(o); }
+  todoOne(id: string): Task { return this.todo.one(id); }
+  todoSave(x: TaskIn, now: number, id = ""): { id: string; undo: string } { const { family: _f, thread: _t, ...y } = x; return this.todo.save({ ...y, ...this.from(x) }, { now, home: this.dates.home }, id); }
+  todoDone(id: string, on: boolean, now: number): { undo: string; next: number | null } { return this.todo.done(id, on, { now, home: this.dates.home }); }
+  todoMove(id: string, after: string): void { this.todo.move(id, after); }
+  todoDrop(ids: string[], now: number): string { return this.todo.drop(ids, now); }
+  todoClear(list: string, now: number): { undo: string; count: number } { return this.todo.clear(list, now); }
+  todoFind(q: string): { tasks: Task[]; jots: Jot[] } { return this.todo.find(q); }
+  todoUndo(token: string, now: number): number { return this.todo.undo(token, now); }
+  jots(): Jot[] { return this.todo.jots(); }
+  jotSave(x: { title?: string; text?: string; colour?: string; pin?: boolean; family?: string }, now: number, id = ""): { id: string; undo: string } { const { family: _f, ...y } = x; return this.todo.saveJot({ ...y, ...this.from(x) }, now, id); }
+  jotDrop(id: string, now: number): string { return this.todo.dropJot(id, now); }
   zone(): string { return this.get("zone", "UTC"); }
   setAutoReply(a: Partial<AutoReply>): AutoReply { const v = { ...this.autoReply(), ...a }; need(!v.on || v.text.trim(), "words_missing"); this.s.tx(() => { this.set("auto", v); this.s.run("UPDATE known SET auto_at = 0 WHERE auto_at > 0"); }); return v; }
   autoReply(): AutoReply { return this.get<AutoReply>("auto", { on: false, from: null, until: null, subject: "", text: "", html: "", again_days: 4, known_only: false, inside: "" }); }
@@ -194,7 +240,7 @@ export class Mailbox {
     for (const s of how.steps) if (s.when === "all" || (s.when === "bills" && how.bill)) this.climb(family, s.to, x.path, how.wroteTo, answered, how.now);
     for (const d of x.doings) if (d.do === "forward") this.climb(family, d.to, x.path, how.wroteTo, answered, how.now);
     if (this.get("desk", false) && p.machine === "" && x.from && !how.mine.includes(x.from)) this.job("ticket", `ticket:${family}`, { family, to: how.wroteTo }, how.now);
-    this.toRead(family, how.now);
+    this.toRead(family, how.now); if (one(this.s, "SELECT 1 FROM files f JOIN messages m ON m.n = f.message WHERE m.id = ? AND (f.type = 'text/calendar' OR lower(f.name) LIKE '%.ics') LIMIT 1", family)) this.job("invite", `invite:${family}`, { family }, how.now);
     if (!x.quiet || x.vip) this.job("alert", `alert:${family}`, { family, vip: x.vip }, how.now);
     return this.made - before;
   }
@@ -267,7 +313,7 @@ export class Mailbox {
       for (const t of all.slice(1)) {                                 // the email in the middle arrived last and joins the two halves
         this.s.run("UPDATE messages SET thread = ? WHERE thread = ?", keep, t); this.s.run("UPDATE OR IGNORE mids SET thread = ? WHERE thread = ?", keep, t); this.s.run("DELETE FROM mids WHERE thread = ?", t);
         if (one<{ muted: number }>(this.s, "SELECT muted FROM threads WHERE n = ?", t)?.muted) this.s.run("UPDATE threads SET muted = 1 WHERE n = ?", keep);
-        this.s.run("DELETE FROM lists WHERE thread = ?", t); this.s.run("DELETE FROM threads WHERE n = ?", t); this.talk.join(keep, t); this.s.run("UPDATE OR IGNORE waits SET thread = ? WHERE thread = ?", keep, t); this.s.run("DELETE FROM waits WHERE thread = ?", t);
+        this.s.run("DELETE FROM lists WHERE thread = ?", t); this.s.run("DELETE FROM threads WHERE n = ?", t); this.talk.join(keep, t); this.todo.join(keep, t); this.s.run("UPDATE OR IGNORE waits SET thread = ? WHERE thread = ?", keep, t); this.s.run("DELETE FROM waits WHERE thread = ?", t);
       }
       return keep;
     }
@@ -737,11 +783,13 @@ export class Mailbox {
       for (const o of old) this.forget(o.n, now);
       const over = this.s.all<{ n: number }>("SELECT n FROM codes WHERE due <= ? LIMIT 5000", now), used: { n: number; thread: number }[] = [], clear = this.clearsCodes(); for (const { n } of over) { const m = clear ? one<{ thread: number }>(this.s, "SELECT thread FROM messages WHERE n = ? AND mine = 0 AND star = 0 AND pin = 0 AND place IN ('inbox', 'archive') AND NOT EXISTS (SELECT 1 FROM message_labels WHERE message = ?)", n, n) : undefined; if (m) { this.s.run("UPDATE messages SET place = 'trash', gone_at = ? WHERE n = ?", now, n); used.push({ n, thread: m.thread }); } this.s.run("DELETE FROM codes WHERE n = ?", n); }
       const quiet = this.s.all<{ thread: number; family: string }>("SELECT thread, family FROM waits WHERE late = 0 AND due <= ? LIMIT 5000", now); for (const q of quiet) { const m = one<{ n: number }>(this.s, "SELECT n FROM messages WHERE thread = ? AND place IN ('inbox', 'archive', 'snoozed') ORDER BY n DESC LIMIT 1", q.thread); if (!m) { this.s.run("DELETE FROM waits WHERE thread = ?", q.thread); continue; } this.s.run("UPDATE waits SET late = 1 WHERE thread = ?", q.thread); this.s.run("UPDATE messages SET place = 'inbox', wake = NULL, read = 0 WHERE n = ?", m.n); this.job("alert", `alert:quiet:${q.thread}:${now}`, { family: q.family, vip: false }, now); }
+      for (const r of this.dates.rings(now)) this.job("ring", `ring:${r.id}:${r.start}:${r.minutes}`, { id: r.id, at: r.at, start: r.start }, now);
+      for (const r of this.todo.rings(now)) this.job("ring", `task:${r.id}:${r.due}`, { task: r.id }, now);
       this.settle([...wake, ...old, ...used, ...quiet].map((x) => x.thread));
       this.s.run("DELETE FROM went WHERE day < ?", Math.floor(now / DAY) - 40); this.s.run("DELETE FROM undo WHERE at < ?", now - UNDO_MS); this.s.run("DELETE FROM jobs WHERE state = 'done' AND due < ?", now - 30 * DAY);
       return { woke: wake.length, gone: old.length };
     });
   }
   /** When this mailbox next has something to do, or null. */
-  nextWake(): number | null { const t = [one<{ t: number | null }>(this.s, "SELECT min(due) t FROM jobs WHERE state = 'open'")!.t, one<{ t: number | null }>(this.s, "SELECT min(wake) t FROM messages WHERE wake IS NOT NULL")!.t, one<{ t: number | null }>(this.s, "SELECT min(due) t FROM codes")!.t, one<{ t: number | null }>(this.s, "SELECT min(due) t FROM waits WHERE late = 0")!.t, (one<{ t: number | null }>(this.s, "SELECT min(gone_at) t FROM messages WHERE gone_at IS NOT NULL")!.t ?? Infinity) + TRASH_DAYS * DAY].filter((x): x is number => x !== null && Number.isFinite(x)); return t.length ? Math.min(...t) : null; }
+  nextWake(): number | null { const t = [one<{ t: number | null }>(this.s, "SELECT min(due) t FROM jobs WHERE state = 'open'")!.t, one<{ t: number | null }>(this.s, "SELECT min(wake) t FROM messages WHERE wake IS NOT NULL")!.t, one<{ t: number | null }>(this.s, "SELECT min(due) t FROM codes")!.t, one<{ t: number | null }>(this.s, "SELECT min(due) t FROM waits WHERE late = 0")!.t, this.dates.nextRing(), this.todo.nextRing(), (one<{ t: number | null }>(this.s, "SELECT min(gone_at) t FROM messages WHERE gone_at IS NOT NULL")!.t ?? Infinity) + TRASH_DAYS * DAY].filter((x): x is number => x !== null && Number.isFinite(x)); return t.length ? Math.min(...t) : null; }
 }

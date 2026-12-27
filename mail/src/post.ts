@@ -2,6 +2,7 @@
  * nothing itself. An email is accepted only after it is safely kept; when anything goes wrong before that, the sender is asked to try
  * again, and trying again never makes a second copy. */
 import { MailError, type Company, type MailboxInfo, type Registry } from "./company.js";
+import { readIcs, type IcsFile } from "./ics.js";
 import { READS, type Arrival, type Job, type Mailbox, type Mark } from "./mailbox.js"; import { seeInto } from "./see.js";
 import type { Keeper } from "./store.js";
 import { MAX_HOPS, NO_PROOF, PASSED, addTop, toParcel, type Proof } from "./parcel.js";
@@ -21,7 +22,7 @@ export type Far<T> = { [K in keyof T as T[K] extends (...a: never[]) => unknown 
 export interface Outgoing { key: string; mailbox: string; from: string; to: string[]; raw: Uint8Array }
 export interface World {
   registry(): Far<Registry>; company(id: string): Far<Company>; mailbox(company: string, id: string): Far<Mailbox>; keeper(company: string, branch: string): Keeper;
-  send(company: string, m: Outgoing): Promise<void>; alert(company: string, mailbox: string, family: string, vip: boolean, only?: { people: string[]; key: string }): Promise<void>;
+  send(company: string, m: Outgoing): Promise<void>; alert(company: string, mailbox: string, family: string, vip: boolean, only?: { people?: string[]; key: string; /** An event of the calendar, not an email. */ event?: boolean; task?: boolean }): Promise<void>;
   /** The help desk of this mailbox's business. Null when it has none, or its plan has no tickets; an error when it can't be reached just now, and then it is asked again. */
   desk?(company: string, mailbox: string): Promise<HelpDesk | null>;
   /** The web address of this app, for the links in emails. */ site?: string;
@@ -32,6 +33,9 @@ export interface Incoming { from: string; to: string[]; raw: Uint8Array; proof: 
 export type Reply = { ok: true; family: string; copies: number } | { ok: false; again: boolean; code: number; why: "unknown" | "too_large" | "loop" | "busy" | "nobody"; text: string };
 const no = (code: number, why: Exclude<Reply, { ok: true }>["why"], text: string): Reply => ({ ok: false, again: code < 500, code, why, text });
 export const MAX_MAIL = 40 * 1024 * 1024;
+
+/** The calendar file in an email: the part made for calendars first, else a file with that ending. */
+export function inviteIn(raw: Uint8Array, home: string): IcsFile | null { const l = readMail(raw).files, f = l.find((x) => x.type === "text/calendar" && x.bytes.length) ?? l.find((x) => /\.ics$/i.test(x.name)); if (!f || f.bytes.length > 20_000_000) return null; const got = readIcs(new TextDecoder().decode(f.bytes), home); return got.events.length ? got : null; }
 
 export class PostRoom {
   constructor(private w: World, private opt: { maxMail?: number } = {}) {}
@@ -96,6 +100,8 @@ export class PostRoom {
     switch (j.kind) {
       case "mark": await this.w.mailbox(c, String(d["to"])).takeMark(d["mark"] as Mark, me.id, now); await this.w.wake(c, String(d["to"])); return [];
       case "alert": await this.w.alert(c, me.id, family, d["vip"] === true, ...(Array.isArray(d["people"]) ? [{ people: d["people"] as string[], key: j.key }] as const : [])); return [];
+      case "invite": { const m = await box.message(family), raw = m ? await k.read(m.raw) : null, f = raw ? inviteIn(raw, await box.calHome("", now)) : null; if (f) { await box.calTake(family, f, [me.address, ...await co.addressesOf(me.id)], now); await this.w.wake(c, me.id); } return []; }
+      case "ring": { if (d["task"]) { await this.w.alert(c, me.id, String(d["task"]), true, { key: j.key, event: true, task: true }); return []; } const id = String(d["id"]); let e; try { e = await box.calGet(id, d["at"] === null || d["at"] === undefined ? null : Number(d["at"])); } catch { return []; } for (const to of [me.id, ...(await co.calWith(me.id, e.cal)).filter((x) => x.may !== "busy").map((x) => x.mailbox)]) await this.w.alert(c, to, id, true, { key: j.key, event: true }); return []; }
       case "drop": if (k.mine(String(d["raw"]))) await k.letGo(String(d["raw"]), me.id, now); return [];
       case "answer": {
         const m = await box.message(family); if (!m || !(await co.claim(`answer:${family}`, me.id, now))) return [];
@@ -130,7 +136,7 @@ export class PostRoom {
         const secret = await co.isHidden(from);                                                     // an address without a name stays without one
         const sig = w.signature === "" || secret && w.signature === undefined ? null : await this.signature(c, me, box, k, from, l.who, w.answers !== "", w.signature), own = w.text || htmlWords(w.html), text = [own, sig?.text, w.quote?.text].filter(Boolean).join("\n\n"); files.push(...(sig && !w.plain ? sig.files : []));
         const page = (h: string): string => clean(h, { keepCid: true, pictures: "show", via: (u) => u }).html, foot = w.stop ? { text: `\n\n--\n${w.stop.why}\n${w.stop.stop}: ${w.stop.link}`, html: `<div style="margin-top:24px;font-size:12px;color:#5b6472">${escapeText(w.stop.why)} <a href="${escapeText(w.stop.link)}" style="color:#5b6472">${escapeText(w.stop.stop)}</a></div>` } : null, html = w.plain || !(w.html || sig?.html || w.quote?.html) ? "" : [w.html ? page(w.html) : `<div style="white-space:pre-wrap">${escapeText(own)}</div>`, sig?.html, w.quote?.html ? page(w.quote.html) : w.quote?.text ? `<div style="white-space:pre-wrap">${escapeText(w.quote.text)}</div>` : ""].filter(Boolean).join("<br>");
-        const raw = buildMail({ from: { name: w.name || (secret ? "" : me.name), address: from }, to: w.to, cc: w.cc, replyTo: w.replyTo, subject: me.kind === "desk" && w.answers ? withTicket(w.subject, await box.ticketOf(w.answers)) : w.subject, text: text + (foot?.text ?? ""), ...(html ? { html: html + (foot?.html ?? "") } : {}), ...(w.stop ? { more: [["List-Unsubscribe", `<${w.stop.link}>`], ["List-Unsubscribe-Post", "List-Unsubscribe=One-Click"], ["Precedence", "bulk"]] as [string, string][] } : {}), date: l.due ?? now, mid: `${l.id}@${domainOf(from)}`, refs: w.refs, files });
+        const raw = buildMail({ from: { name: w.name || (secret ? "" : me.name), address: from }, to: w.to, cc: w.cc, replyTo: w.replyTo, subject: me.kind === "desk" && w.answers ? withTicket(w.subject, await box.ticketOf(w.answers)) : w.subject, text: text + (foot?.text ?? ""), ...(html ? { html: html + (foot?.html ?? "") } : {}), ...(w.stop ? { more: [["List-Unsubscribe", `<${w.stop.link}>`], ["List-Unsubscribe-Post", "List-Unsubscribe=One-Click"], ["Precedence", "bulk"]] as [string, string][] } : {}), ...(w.calendar ? { calendar: w.calendar } : {}), date: l.due ?? now, mid: `${l.id}@${domainOf(from)}`, refs: w.refs, files });
         const proof: Proof = { ...NO_PROOF, spf: "pass", dkim: "pass", dmarc: "pass", seals: [domainOf(from)] }, { parcel } = await toParcel(raw, from, proof, now), key = k.key(parcel.family);
         await k.hold(key, me.id, now); await k.save(key, raw); await box.keepOwn({ ...parcel, raw: key }, now, w.answers ? { id: w.answers, who: l.who } : undefined);
         const seen = new Set([...w.to, ...w.cc].map((p) => plain(p.address))), trips: Trip[] = [], here: string[] = [], far: string[] = [];
