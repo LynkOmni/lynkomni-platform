@@ -12,7 +12,11 @@ export interface Me { name: string; login: string; careful: boolean; runs: strin
 interface List { rows: Conv[]; next: string; end: boolean; going: boolean; at: number; failed: boolean }
 const who = (p: Person): Who => ({ name: p.name || p.address, email: p.address }), h = (s: string): string => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
 /** The words of an email as plain text, for people who read without styling. */
-export const plainOf = (html: string): string => html.replace(/<(style|script)[\s\S]*?<\/\1>/gi, "").replace(/<br[^>]*>|<\/(p|div|li|h\d|tr|blockquote)>/gi, "\n").replace(/<[^>]+>/g, "").replace(/&nbsp;|&#160;/g, " ").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, "&").replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
+export function plainOf(html: string): string {
+  const say: Record<string, string> = { "&nbsp;": " ", "&#160;": " ", "&lt;": "<", "&gt;": ">", "&quot;": '"', "&#39;": "'", "&amp;": "&" }; let out = "", hidden = "";
+  for (const m of html.matchAll(/<(\/?)([a-z][a-z0-9]*)\b[^>]*>|<![^>]*>|([^<]+)|</gi)) { const tag = (m[2] ?? "").toLowerCase(), shut = !!m[1]; if (hidden) { if (shut && tag === hidden) hidden = ""; } else if (m[3] !== undefined) out += m[3].replace(/&(nbsp|#160|lt|gt|quot|#39|amp);/g, (c) => say[c]!); else if (m[0] === "<") out += "<"; else if (!shut && (tag === "style" || tag === "script")) hidden = tag; else if (tag === "br" || (shut && /^(p|div|li|h\d|tr|blockquote)$/.test(tag))) out += "\n"; }
+  return out.replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
+}
 export const kindOf = (f: { name: string; type: string; risk: string }): FileChip["kind"] => f.risk === "program" || f.risk === "hidden_name" ? "program" : f.type.startsWith("image/") || /\.(png|jpe?g|gif|webp|heic|svg)$/i.test(f.name) ? "picture" : f.type.startsWith("video/") || /\.(mp4|mov|mkv|avi|webm)$/i.test(f.name) ? "film" : /sheet|excel|csv/.test(f.type) || /\.(xlsx?|csv|ods)$/i.test(f.name) ? "sheet" : "doc";
 const SHOWN: Record<string, Place> = { inbox: "inbox", archive: "archive", snoozed: "snoozed", sent: "sent", drafts: "drafts", scheduled: "scheduled", spam: "spam", trash: "trash", held: "spam", door: "door" };
 

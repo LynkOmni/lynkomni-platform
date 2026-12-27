@@ -60,7 +60,7 @@ export class Gate extends Page {
   private step: Step = "name"; private ways: Way[] = []; private way: Way = "totp"; private ticket = ""; private place = ""; private app = { secret: "", link: "" }; private fresh: string[] = []; private opens = 0; private setup = false; private focus = "";
   /** `link` is the part of the address after the #: first=… from an invitation, back=… from the way back in. It is taken out of the address at once. */
   constructor(root: HTMLElement, bag: Bag, ask: Ask, private done: () => void, keys: Keys = deviceKeys(), link = "", known = "") {
-    super(root, bag, ask, keys); this.v["name"] = known; const m = /^(first|back)=([0-9a-f]{2})\.([0-9a-f]{48})$/.exec(link); if (m) { this.step = m[1] as Step; this.place = m[2]!; this.ticket = m[3]!; } root.classList.add("mail", "gate"); const see = matchMedia("(prefers-color-scheme: dark)"), paint = (): void => { const d = bag.dark?.() ?? see.matches; root.classList.toggle("dark", d); root.classList.toggle("light", !d); }; see.addEventListener("change", paint); paint(); this.listen(); this.draw();
+    super(root, bag, ask, keys); this.v["name"] = known; const m = /^(first|back)=([0-9a-f]{2})\.([0-9a-f]{48})$/.exec(link); if (m) { this.step = m[1] === "first" ? "first" : "back"; this.place = m[2]!; this.ticket = m[3]!; } root.classList.add("mail", "gate"); const see = matchMedia("(prefers-color-scheme: dark)"), paint = (): void => { const d = bag.dark?.() ?? see.matches; root.classList.toggle("dark", d); root.classList.toggle("light", !d); }; see.addEventListener("change", paint); paint(); this.listen(); this.draw();
   }
   /** Signed in before the second step was set up: carry on there. */
   carryOn(): void { this.step = "add"; this.draw(); }

@@ -10,7 +10,7 @@ import { far, type House } from "../hosts/node/house.js";
 import { bytes, house, mail, PASS, pic, T0, who } from "./help.js";
 import { Phone } from "./phone.js";
 import { NotNow, webDns, type Dns } from "../src/dns.js";
-import { apart, cutLinks, NetDoor } from "../app/net.js";
+import { apart, cutLinks, NetDoor, plainOf } from "../app/net.js";
 import type { Answer, News } from "../app/door.js";
 
 const SITE = "https://mail.example.test", WORD = "four plain words here", phone: Where = { device: "Phone", known: "", net: "10.0.0.1" };
@@ -133,4 +133,7 @@ test("Running a company: a domain works only when its owner's records say so, a 
 test("The address book over the web: joined lines, no such name, and no answer is never read as nothing", async () => {
   const say: Record<string, string> = { "TXT a.example": '{"Status":0,"Answer":[{"type":16,"data":"\\"v=spf1 \\" \\"-all\\""},{"type":5,"data":"x."}]}', "MX a.example": '{"Status":0,"Answer":[{"type":15,"data":"20 b.example."},{"type":15,"data":"10 a.example."}]}', "TXT none.example": '{"Status":3}', "TXT broken.example": '{"Status":2}' }, d = webDns(async (u) => { const q = new URL(u).searchParams, r = say[`${q.get("type")} ${q.get("name")}`]; if (!r) throw new Error("down"); return r; });
   assert.deepEqual(await d.txt("a.example"), ["v=spf1 -all"]); assert.deepEqual((await d.mx("a.example")).map((m) => m.host), ["a.example", "b.example"]); assert.deepEqual(await d.txt("none.example"), []); await assert.rejects(() => d.txt("broken.example"), NotNow); await assert.rejects(() => d.a("a.example"), NotNow);
+});
+test("an email as plain words: lines stay, marks and hidden parts go, however they are written", () => {
+  assert.equal(plainOf("<style>p{}</style><p>One &amp; two</p><p><br></p><P>3 &lt; 4 &amp;lt;<BR>five</P ><!-- no --><script >x()</script\t\n foo>six"), "One & two\n\n3 < 4 &lt;\nfive\nsix"); assert.equal(plainOf("a<scr<script>x</script>ipt>b"), "axipt>b"); /* the browser reads the first mark the same way: one mark, then plain words */ assert.equal(plainOf("1 < 2"), "1 < 2"); assert.equal(plainOf("<a href='x'>link</a>&nbsp;<li>one</li><li>two</li>"), "link one\ntwo");
 });
