@@ -28,6 +28,12 @@ The owner's rule (27 December 2026): improvements the system needs are built in 
 | 27 Dec 2026 | We keep when a file was downloaded, never by whom or from where | The plan says no secret tracking |
 | 27 Dec 2026 | A web name that moved opens every old link at the same place on the new one, and can never lead to a stranger or in a circle | One small program; both names are settings, and the old name's emails never pass through it |
 | 27 Dec 2026 | Closing an answer nobody wrote anything into leaves no draft | Drafts stay a list of things you really began |
+| 27 Dec 2026 | A warning about a person's sign-in goes only to the mailbox that is theirs, never to one they share or help in | Colleagues must not read who signed in where; found by walking through the real app |
+| 27 Dec 2026 | A change shows at once and is put back when the server refuses or the line is down, with the reason in plain words | Nobody waits for a screen, and nothing is lost in silence |
+| 27 Dec 2026 | How a person likes their mail (colours, rows, signature, alerts) is kept with their account, not on the device | Every device looks the same, and nothing of a person stays on a shared one |
+| 27 Dec 2026 | Our server fetches a picture only when that very email names it, from the open internet only, and only if it is a real picture | It can't be used to look at strangers' sites or at our own machines |
+| 27 Dec 2026 | The page answers only under its own name, and only its own script can run in it | A script inside an email could never start, even if the cleaning missed it |
+| 27 Dec 2026 | An email made for a wide screen is drawn smaller on a phone, down to half; what is wider still moves inside its own paper | The page itself never moves sideways |
 | 27 Dec 2026 | An email from a sender who gave up is cleaned away after a week | We keep nothing we never accepted |
 - **Signing in (built in without being asked for each part).** By LynkOmni's own rules (catalog/ways-in.v1.json): passkeys and security keys, an authenticator app, ten backup codes, a password kept only as Argon2id and never enough by itself, waits after wrong tries that never shut the owner out, a warning for every new device that can't get lost, sign out everywhere, a session list, and one more check before a big change. Ways back in: a backup code at once; the outside address after a day and still with the second step; the company after a day (two administrators) or three (one), never for oneself. One button stops any of them. Tests: signin.test.ts with a pretend phone, argon2.test.ts against the published example and Node's own.
 - **Repaired after the code scan of pull request 518.** A word with a hyphen in the "you forgot the file" list stopped the question (now tested), and a machine on Cloudflare could hand the text of an inner fault to its caller (now only a short name; the rest stays in our log).
@@ -48,5 +54,6 @@ A test counts as passed only for both apps, on real screens where it has them, a
 - Sending to the real world. Emails travel between two of our own servers over a locked line, sealed and checked; no email has gone to a real address, and Cloudflare's own sending service is only a stand-in.
 - Passing an email on to an address outside the company from Cloudflare: its service sends only for our own domains, so this needs our own server.
 - What Cloudflare tells later about an email it took: the door for it is there, but it is not connected yet.
-- Large files: the pieces, links and limits work; the web addresses that carry them come with the app.
+- Large files: the pieces, links and limits work, and pieces go up through the app's own address; the public page where an outside person downloads a file comes next.
+- The real page was walked from the first sign-in to sending against the real engine in a stand-in for a browser. The three real browser engines check the same screens with made-up mail, on emulated phones, tablets and computers, never yet on real devices.
 - A line in the change log with its version: main's next numbers belong to merge trains 15 and 16, so it is added once they are in.

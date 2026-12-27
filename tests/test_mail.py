@@ -46,7 +46,9 @@ class Plan(unittest.TestCase):
 
 class Apart(unittest.TestCase):
     def test_the_engine_needs_nothing_else_of_lynkomni(self):
-        """Our mail must work while the rest of LynkOmni is switched off, so mail/ never brings in code from outside itself, and the engine never knows which machine it runs on."""
+        """Our mail must work while the rest of LynkOmni is switched off, so mail/ never brings in code from outside itself, and the engine never knows which machine it runs on.
+        One rule is shared as source and built in: LynkOmni's password rule, which is plain arithmetic on words and calls nothing."""
+        shared = {os.path.join("hosts", "rule.ts"): "../../ts/src/waysin.js"}
         for p in code("src", "apps", "hosts"):
             here = os.path.relpath(p, MAIL)
             with open(p, encoding="utf-8") as f:
@@ -55,11 +57,17 @@ class Apart(unittest.TestCase):
                 if m.startswith("node:"):
                     self.assertTrue(here.startswith("hosts" + os.sep + "node"), f"{here}: {m}")
                     continue
+                if shared.get(here) == m:
+                    continue
                 self.assertTrue(m.startswith("."), f"{here}: {m}")
                 to = os.path.normpath(os.path.join(os.path.dirname(p), m))
                 self.assertTrue(to.startswith(MAIL + os.sep), f"{here}: {m}")
                 if here.startswith("src" + os.sep):
                     self.assertTrue(to.startswith(os.path.join(MAIL, "src")), f"the engine never knows its apps or hosts: {here}: {m}")
+
+    def test_the_shared_rule_calls_nothing(self):
+        for f in ("waysin.ts",):
+            self.assertIsNone(re.search(r"\bfetch\(|XMLHttpRequest|WebSocket|EventSource", read("ts", "src", f)), f)
 
     def test_private_lists_stay_out_of_the_repository(self):
         """Who has which mailbox and who forwards to whom is each company's own: it is never kept with the code."""
