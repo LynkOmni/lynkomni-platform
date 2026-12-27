@@ -11,6 +11,6 @@ export class Stop extends Page {
   draw(): void {
     const b = this.bag.brand, o = this.o, x = o ? { x: `<b>${esc(o.from.name || o.from.address)}</b>`, y: `<bdi dir="ltr">${esc(o.to)}</bdi>` } : { x: "", y: "" }, head = this.over ? this.t("v_over") : !o ? this.note ? "" : this.t("loading") : this.t(o.stopped ? "so_done" : "so_title");
     const body = this.over ? `<p>${this.t("v_over_say")}</p>` : !o ? this.note ? this.btn("again", this.t("again"), true) : "" : o.stopped ? `<p>${this.t("so_done_say", x)}</p>${this.btn("back", this.t("so_back"))}` : `<p>${this.t("so_say", x)}</p>${this.btn("stop", this.t("so_go"), true)}`;
-    this.root.innerHTML = `<div class="frame"><main class="card" data-step="stop"><img class="l" alt="${esc(b.name)}" src="${b.full.light}"><img class="d" alt="${esc(b.name)}" src="${b.full.dark}"><h1 tabindex="-1">${head}</h1><div class="form2">${this.notice()}${body}</div></main></div>`; this.wire();
+    this.root.innerHTML = `<div class="frame"><main class="card" data-step="stop"><div class="ask"><img class="l" alt="${esc(b.name)}" src="${b.full.light}"><img class="d" alt="${esc(b.name)}" src="${b.full.dark}"><h1 tabindex="-1">${head}</h1></div><div class="fill"><div class="form2">${this.notice()}${body}</div></div></main></div>`; this.wire();
   }
 }

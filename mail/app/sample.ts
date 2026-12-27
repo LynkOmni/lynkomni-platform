@@ -89,6 +89,7 @@ export class SampleDoor implements Door {
     if (f.kind === "film" || f.kind === "picture") return { v: { ...none, kind: "none", blocks: [] } }; return { v: { ...none, kind: "pages", pages: 2, blocks: [{ t: "h", s: "1" }, { t: "p", s: f.name.replace(/\.\w+$/, "") }, { t: "p", s: "This is a made-up file, so you can see how a letter opens here." }, { t: "li", s: "The words come first" }, { t: "li", s: "Nothing in a file can run" }, { t: "h", s: "2" }, { t: "p", s: "Second page." }] } };
   }
   async weigh(id: string): Promise<void> { for (const c of this.all) for (const m of c.msgs) if (m.id === id) m.weight = { n: Math.max(1, m.pictures), bytes: 1.4 * MB, more: false }; }
+  async reach(at: string): Promise<string> { const [b, m] = at.split("/"); return this.all.find((c) => c.box === b && (c.id === m || c.msgs.some((x) => x.id === m)))?.id ?? ""; }
   one(id: string): Conv | null { return this.all.find((c) => c.id === id) ?? null; }
   unread(box: string, place: string): number { return place === "drafts" ? [...this.drafts.values()].filter((d) => d.box === box).length : this.list(box, place, "").filter((c) => c.unread).length; }
   list(box: string, place: string, query: string): Conv[] {

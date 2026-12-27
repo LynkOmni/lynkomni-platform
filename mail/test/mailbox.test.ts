@@ -114,7 +114,7 @@ test("a sign-in code is shown while it may work, and its email clears itself a d
 });
 
 test("one page for the day: promises, tasks and who waits, said once each morning and never for an empty day", async () => {
-  const b = box(), bob = who("bob@y.example", "Bob"); b.setZone("Africa/Douala"); assert.deepEqual({ ...b.today(T0), day: 0 }, { day: 0, waiting: { count: 0, rows: [] }, quiet: [], promises: [], tasks: [], events: [], later: [], calm: 0, at: null });
+  const b = box(), bob = who("bob@y.example", "Bob"); b.setZone("Africa/Douala"); assert.deepEqual({ ...b.today(T0), day: 0 }, { day: 0, waiting: { count: 0, rows: [] }, quiet: [], promises: [], tasks: [], events: [], later: [], calm: 0, at: null, vows: true });
   b.setMorning(8 * 60, T0); assert.equal(b.nextWake(), T0 + 22 * 3_600_000, "it is ten o'clock in Douala, so it is said tomorrow at eight"); b.tick(T0 + 22 * 3_600_000); assert.equal(b.jobs(T0 + DAY).filter((j) => j.kind === "ring").length, 0, "nothing to say");
   b.deliver(await parcel({ from: bob, subject: "Plans", mid: "p@y", text: "Hello Ama, I will send you the drawings tomorrow." }), how()); const own = await parcel({ from: who("ama@x.example"), to: [bob], subject: "Re: Plans", mid: "o@x", refs: ["p@y"], text: "Thank you. I'll send you the price by Thursday.\n\nOn Mon, 28 Dec 2026, Bob wrote:\n> I will call you on Friday." }); b.keepOwn(own, T0 + 1000);
   const l = b.promises(T0 + 2000); assert.deepEqual(l.map((p) => [p.mine, p.words, p.name, p.subject]), [[false, "I will send you the drawings tomorrow", "Bob", "Plans"], [true, "I'll send you the price by Thursday", "Bob", "Plans"]]); assert.equal(b.promises(T0, l[0]!.thread).length, 2); assert.equal(b.unfinished(T0).promises.length, 2);
