@@ -10,3 +10,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps: [{uses: actions/checkout@v7}, {uses: actions/setup-node@v7, with: {node-version: "22"}}, {run: cd ts && npm install}, {run: ts/node_modules/.bin/tsc -p mail && node --test "mail/dist/test/*.test.js"}]
+  screens:                     # the mail screens in a real browser: phone, tablet and computer, light and dark; the pictures are kept a week
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps: [{uses: actions/checkout@v7}, {uses: actions/setup-node@v7, with: {node-version: "22"}}, {uses: actions/setup-python@v7, with: {python-version: "3.12"}}, {run: cd ts && npm install}, {run: node mail/app/build.mjs}, {run: pip install playwright==1.63.0 && python -m playwright install --with-deps chromium}, {run: python mail/app/shots.py shots}, {if: always(), uses: actions/upload-artifact@v7, with: {name: screens, path: shots, retention-days: 7}}]
