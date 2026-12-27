@@ -6,7 +6,7 @@ export interface Trip { address: string; state: "going" | "late" | "there" | "re
 export interface FileChip { name: string; size: number; kind: "doc" | "picture" | "sheet" | "film" | "program"; link?: string; type?: string; /** A picture that stands in the words has a name there. */ cid?: string; /** On its way up. */ going?: boolean; done?: number }
 export interface Msg { id: string; from: Who; to: Who[]; cc: Who[]; at: number; html: string; designed: boolean; pictures: number; files: FileChip[]; proven: "yes" | "no" | "own"; warn: "" | "false_link" | "not_who"; auto: boolean; /** The address this sender could be mistaken for, or the usual one of the person whose name they use. */ near?: { address: string; by: "name" | "look" }; /** Why it went to spam. */ signs?: string[]; /** Orders, bills, parcels and bookings in it, from a proven sender. */ cards?: FactCard[]; /** Where an answer goes, when the sender asked for another place. */ reply?: Who[]; /** A sign-in code found in it, while it may still work. */ code?: string; /** Pictures inside the email that wait on a weak connection. */ waits?: { n: number; bytes: number }; /** How large all its pictures are, once the person asked. */ weight?: { n: number; bytes: number; more: boolean } }
 export type Place = "inbox" | "snoozed" | "sent" | "drafts" | "scheduled" | "spam" | "trash" | "archive" | "door";
-export interface Conv { /** The number the help desk gave it. */ ticket?: string; id: string; box: string; subject: string; place: Place; labels: string[]; star: boolean; unread: boolean; muted: boolean; until: number; msgs: Msg[]; way: string[]; holder: string; answered: string; draft: string }
+export interface Conv { /** Whoever takes care of it: waiting for somebody, or done. */ state?: "open" | "waiting" | "done"; /** How many notes lie beside it. */ notes?: number; /** The number the help desk gave it. */ ticket?: string; id: string; box: string; subject: string; place: Place; labels: string[]; star: boolean; unread: boolean; muted: boolean; until: number; msgs: Msg[]; way: string[]; holder: string; answered: string; draft: string }
 export interface Box { id: string; name: string; email: string; shared: boolean }
 /** The name of every mailbox at once, in one list. */
 export const EVERY = "*";
@@ -21,6 +21,7 @@ export interface Door {
   /** Where an email this person sent is now, person by person. */ way?(msg: string): Promise<Trip[]>;
   /** What is in one file of an email: its words, lists and tables. */ peek?(f: FileChip): Promise<Answer>;
   /** Opens the way to one email by the mailbox and name an alert carries, and says its conversation. */ reach?(at: string): Promise<string>; /** Looks for new mail now. */ look?(): Promise<void>;
+  /** Does what one saved step says, and gives back how to undo it. */ step?(ids: string[], s: Quick): () => void; /** How the inbox of a mailbox is laid out, known from the start so nothing moves while the page opens. */ sorted?(box: string): { how: "tabs" | "first" | "plain"; tabs: string[] } | undefined; /** Fetches the lists again: something about how they are sorted changed. */ again?(): void; /** How a mailbox knows this conversation. */ thread?(id: string): number;
   /** Where one email can be fetched as a file. */ whole?(msg: string): string;
   me: Who; boxes(): Box[]; labels(): string[]; people(): Who[];
   list(box: string, place: string, query: string): Conv[]; one(id: string): Conv | null; unread(box: string, place: string): number; space(): { used: number; all: number };
@@ -32,6 +33,7 @@ export interface Door {
   send(d: Draft, at: number, wait: number): () => Draft;
 }
 export interface Answer { v?: unknown; error?: string; detail?: string }
+export interface Quick { id: string; name: string; does: { do: string; label?: number; when?: string; person?: string }[] }
 export type Ask = (name: string, args?: Record<string, unknown>) => Promise<Answer>;
 /** The words of an email without its styling, for the one line in a list. */
 export const clean = (h: string): string => h.replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/\s+/g, " ").trim();

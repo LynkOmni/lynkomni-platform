@@ -1,7 +1,7 @@
 /** Made-up mail, kept in the page: every person, company and address is invented. It answers like the engine does, so the screens can be tried. */
 import { clean, EVERY, snippet } from "./door.js";
 export { snippet };
-import type { Act, Answer, Box, Conv, Door, Draft, FileChip, Msg, News, Trip, Who } from "./door.js";
+import type { Act, Answer, Box, Conv, Door, Draft, FileChip, Msg, News, Quick, Trip, Who } from "./door.js";
 const MIN = 60_000, HOUR = 60 * MIN, DAY = 24 * HOUR, KB = 1024, MB = 1024 * KB;
 const who = (name: string, email: string): Who => ({ name, email });
 const P = { ama: who("Ama Mensah", "ama@group.example"), kofi: who("Kofi Boateng", "kofi@group.example"), lena: who("Lena Hoffmann", "lena@group.example"), tunde: who("Tunde Adeyemi", "tunde@group.example"), team: who("Sales", "sales@group.example"), info: who("Info", "info@group.example"),
@@ -42,6 +42,9 @@ export function sampleMail(now: number): Conv[] {
     conv(now, "Invoice 2041", [{ f: P.sara, ago: 40 * MIN, to: [P.team], html: ways("Hello,", "Invoice 2041 shows two deliveries, but we only had one in December. Can you check?", "Sara Lindqvist"), files: [file("Invoice 2041.pdf", 96 * KB, "doc")] }], { box: "sales", unread: true, way: ["sales@group.example", "Kofi, Ama"], holder: "" }),
     conv(now, "Do you deliver on Saturdays?", [{ f: P.ivo, ago: 3 * HOUR, to: [P.team], html: ways("Good morning, do you also deliver on Saturdays? We are closed on Mondays.") }], { ticket: "LOCASE-9000-0004-1278", box: "sales", unread: true, way: ["info@group.example", "sales@group.example", "Kofi, Ama"], holder: "Kofi Boateng" }),
     conv(now, "Price list for 2027", [{ f: P.mei, ago: 26 * HOUR, to: [P.team], html: ways("Could you send us the new price list, please?") }, { f: P.kofi, ago: 25 * HOUR, to: [P.mei], html: ways("Dear Mei, here it is. The new prices start in February."), files: [file("Prices 2027.pdf", 340 * KB, "doc")] }], { box: "sales", way: ["sales@group.example", "Kofi, Ama"], holder: "Kofi Boateng", answered: "Kofi Boateng" }),
+    conv(now, "Winter sale: 30% off all paper", [{ f: who("Paper House", "offers@paperhouse.example"), ago: 7 * HOUR, html: ways("Everything made of paper costs 30% less until Sunday.") , more: { auto: true } }], { unread: true }),
+    conv(now, "Lena asked you to join Print Makers", [{ f: who("Meetround", "hello@meetround.example"), ago: 10 * HOUR, html: ways("Lena Hoffmann thinks you would like the group Print Makers. 214 people talk there."), more: { auto: true } }]),
+    conv(now, "[old-presses] Rollers for a 1962 press", [{ f: who("Old presses", "list@boatsandpresses.example"), ago: 14 * HOUR, html: ways("Does anybody still make rollers for a 1962 press? Mine have gone hard.") , more: { auto: true } }]),
     conv(now, "Question about parking", [{ f: P.hall, ago: 6 * HOUR, to: [P.info], html: ways("Is there parking for a van in front of your office?") }], { box: "info", unread: true, way: ["info@group.example", "Lena, Ama"] }),
     conv(now, "Price for the labels", [{ f: P.ama, ago: 21 * HOUR, to: [P.nadia], html: ways("Hello Nadia,", "Here is the price as promised. It is good for 30 days.", "Ama"), files: [file("Price.pdf", 88 * KB, "doc")] }], { place: "sent" }),
     conv(now, "Thank you for yesterday", [{ f: P.ama, ago: 4 * DAY, to: [P.mei], html: ways("Dear Mei,", "Thank you for your time yesterday. I will come back to you with dates.") }], { place: "sent" }),
@@ -55,6 +58,13 @@ export function sampleMail(now: number): Conv[] {
 const last = (c: Conv): number => c.msgs.at(-1)?.at ?? 0;
 
 export class SampleDoor implements Door {
+  /** How the made-up inbox is sorted, and what the person moved. */
+  tabs = ["main", "updates", "offers", "social", "forums"]; moved = new Map<string, string>(); firsts = new Map<string, boolean>();
+  tabOf(c: Conv): string { const m = c.msgs.at(-1)!, e = m.from.email, t = this.moved.get(e) ?? (c.box !== "me" || m.code || c.msgs.some((x) => x.from.email === this.me.email) ? "main" : /offers@/.test(e) ? "offers" : /@meetround/.test(e) ? "social" : /@boatsandpresses/.test(e) ? "forums" : m.auto || /trips@|statements@|parcel|post@/.test(e) ? "updates" : "main"); return this.tabs.includes(t) ? t : "main"; }
+  private leads(c: Conv): boolean { const e = c.msgs.find((m) => m.from.email !== this.me.email)?.from.email ?? "", said = this.firsts.get(e); return said ?? (this.vip(e) || c.msgs.some((m) => m.from.email === this.me.email) || /@group\.example$/.test(e)); }
+  step(ids: string[], s: Quick): () => void { const backs: (() => void)[] = []; for (const d of s.does) { const at = new Date(), t = new Date(at.getFullYear(), at.getMonth(), at.getDate() + 1, 8).getTime(); if (d.do === "label") backs.unshift(this.act(ids, { label: this.labels()[(d.label ?? 1) - 1] ?? this.labels()[0]!, on: true })); else if (d.do === "snooze") backs.unshift(this.act(ids, { snooze: t })); else if (d.do === "give") backs.unshift(this.act(ids, "take")); else if (["read", "unread", "star", "archive", "trash", "mute", "inbox"].includes(d.do)) backs.unshift(this.act(ids, d.do as Act)); } return () => { for (const b of backs) b(); }; }
+  how: "tabs" | "first" | "plain" = "tabs"; sorted(box: string): { how: "tabs" | "first" | "plain"; tabs: string[] } { return { how: box === "me" ? this.how : "plain", tabs: this.tabs }; }
+  again(): void { this.changed(); } thread(id: string): number { return Number(id.replace(/\D/g, "")) || 0; }
   me = P.ama; all: Conv[]; private drafts = new Map<string, Draft>(); private made = 0;
   constructor(now: number, private changed: () => void = () => {}) { this.all = sampleMail(now); this.save({ id: "d-first", box: "me", to: ["mei@northbay.example"], cc: [], bcc: [], subject: "Re: Visit in April", html: "<p>Dear Mei,</p><p>The Wednesday would be best. We could start at</p>", files: [], reply: "", at: now - 5 * HOUR }); }
   boxes(): Box[] { return [{ id: "me", name: P.ama.name, email: P.ama.email, shared: false }, { id: "info", name: "Info", email: P.info.email, shared: true }, { id: "sales", name: "Sales", email: P.team.email, shared: true }]; }
@@ -76,7 +86,7 @@ export class SampleDoor implements Door {
     const q = query.trim(); let l = this.all.filter((c) => box === EVERY || c.box === box);
     if (q) { const words = [...q.matchAll(/(-?)(?:(\w+):)?(?:"([^"]*)"|(\S+))/g)].map((m) => ({ no: m[1] === "-", key: (m[2] ?? "").toLowerCase(), v: (m[3] ?? m[4] ?? "").toLowerCase() })), wide = words.some((w) => w.key === "in"); l = l.filter((c) => (wide || !["spam", "trash"].includes(c.place)) && words.every((w) => this.fits(c, w.key, w.v) !== w.no)); }
     else if (place === "starred") l = l.filter((c) => c.star && !["spam", "trash"].includes(c.place)); else if (place === "all") l = l.filter((c) => !["spam", "trash", "drafts", "scheduled"].includes(c.place)); else if (place.startsWith("label:")) l = l.filter((c) => c.labels.includes(place.slice(6)) && !["spam", "trash"].includes(c.place));
-    else if (place === "sent") l = l.filter((c) => c.place === "sent" || (c.place !== "trash" && c.msgs.some((m) => m.from.email === this.me.email))); else l = l.filter((c) => c.place === place);
+    else if (place.startsWith("t:")) l = l.filter((c) => c.place === "inbox" && this.tabOf(c) === place.slice(2)); else if (place === "first") l = l.filter((c) => c.place === "inbox" && this.leads(c)); else if (place === "g:me") l = l.filter((c) => c.holder === this.me.name && c.state !== "done"); else if (place === "sent") l = l.filter((c) => c.place === "sent" || (c.place !== "trash" && c.msgs.some((m) => m.from.email === this.me.email))); else l = l.filter((c) => c.place === place);
     if (place === "drafts" && !q) return [...this.drafts.values()].filter((d) => d.box === box).sort((a, b) => b.at - a.at).map((d) => ({ id: d.id, box, subject: d.subject, place: "drafts" as const, labels: [], star: false, unread: false, muted: false, until: 0, way: [], holder: "", answered: "", draft: d.id, msgs: [{ id: d.id, from: this.me, to: d.to.map((e) => who(e, e)), cc: [], at: d.at, html: d.html, designed: false, pictures: 0, files: d.files, proven: "own" as const, warn: "" as const, auto: false }] }));
     return l.sort((a, b) => last(b) - last(a));
   }

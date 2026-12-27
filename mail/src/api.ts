@@ -78,7 +78,7 @@ const ROW = (m: MailboxInfo): object => ({ id: m.id, address: m.address, name: m
 export const CALLS: Record<string, Call> = {
   // ---- me
   "me.look": { fn: "light_and_dark", may: "me", run: (k, a) => k.co.setLook(k.who.person, a.o<Record<string, unknown>>("look", 20_000)) },
-  "me": { fn: "many_mailboxes", may: "me", run: async (k) => { const p = await k.co.person(k.who.person), l = await k.co.mailboxesOf(k.who.person), own = await k.co.ownBoxes(k.who.person); return { look: await k.co.look(k.who.person), name: p?.name ?? "", login: (await k.si.who(k.who.login)).name, device: k.who.device, careful: k.who.careful, runs: await k.co.admin(k.who.person), recovery: await k.si.recovery(k.who.login), boxes: await Promise.all(l.filter((m) => m.state !== "closed").map(async (m) => ({ ...ROW(m), own: own.includes(m.id), addresses: await k.co.addressesOf(m.id), photo: !!await k.co.photo("mailbox", m.id), may: { answer: await k.co.may(k.who.person, m.id, "answer"), manage: await k.co.may(k.who.person, m.id, "manage") } }))) }; } },
+  "me": { fn: "many_mailboxes", may: "me", run: async (k) => { const p = await k.co.person(k.who.person), l = await k.co.mailboxesOf(k.who.person), own = await k.co.ownBoxes(k.who.person); return { look: await k.co.look(k.who.person), name: p?.name ?? "", login: (await k.si.who(k.who.login)).name, device: k.who.device, careful: k.who.careful, runs: await k.co.admin(k.who.person), recovery: await k.si.recovery(k.who.login), boxes: await Promise.all(l.filter((m) => m.state !== "closed").map(async (m) => ({ ...ROW(m), own: own.includes(m.id), addresses: await k.co.addressesOf(m.id), photo: !!await k.co.photo("mailbox", m.id), may: { answer: await k.co.may(k.who.person, m.id, "answer"), manage: await k.co.may(k.who.person, m.id, "manage") }, sort: await sortedIn(k.w.mailbox(k.who.company, m.id), m) }))) }; } },
   "me.push": { fn: "phone_tablet_computer", may: "me", run: async (k) => ({ key: k.w.pushKey ? await k.w.pushKey() : "" }) },
   "me.push.on": { fn: "phone_tablet_computer", may: "me", run: (k, a) => k.co.setPush(k.who.person, k.who.id, a.o<PushTo & { zone: string; words: { fresh: string; vip: string } }>("device", 5000), k.now) },
   "me.push.off": { fn: "phone_tablet_computer", may: "me", run: (k, a) => k.co.dropPush(k.who.person, { endpoint: a.s("endpoint", 1000) }) },
@@ -101,8 +101,8 @@ export const CALLS: Record<string, Call> = {
   "me.details.set": { fn: "assigned_to_staff", may: "me", run: (k, a) => k.co.setDetails(k.who.person, a.o("details", 20_000), "self") },
 
   // ---- reading and sorting
-  "mail.list": { fn: "conversations", may: "read", run: (k, a) => k.box.list(a.s("place") === "g:me" ? `g:${k.who.person}` : a.s("place"), { limit: a.has("limit") ? a.n("limit", 1, 200) : 50, next: a.so("next"), unread: a.has("unread") && a.b("unread"), but: a.so("but", 40), who: k.who.person }) },
-  "mail.counts": { fn: "conversations", may: "read", run: async (k) => ({ ...await k.box.counts(), files: await k.w.shares(k.who.company, k.info.id).bytes(), all: gb(k.most("storage_gb")) }) },
+  "mail.list": { fn: "conversations", may: "read", run: async (k, a) => { const r = await k.box.list(a.s("place") === "g:me" ? `g:${k.who.person}` : a.s("place"), { limit: a.has("limit") ? a.n("limit", 1, 200) : 50, next: a.so("next"), unread: a.has("unread") && a.b("unread"), but: a.so("but", 40), who: k.who.person }), folk = r.rows.some((x) => x.given) ? new Map((await k.co.whoOpens(k.info.id)).map((p) => [p.id, p.name])) : null; return { ...r, rows: r.rows.map((x) => ({ ...x, given: x.given ? { person: x.given.person, state: x.given.state, name: folk!.get(x.given.person) ?? x.given.person, me: x.given.person === k.who.person } : null })) }; } },
+  "mail.counts": { fn: "conversations", may: "read", run: async (k) => ({ ...await countsFor(k), files: await k.w.shares(k.who.company, k.info.id).bytes(), all: gb(k.most("storage_gb")) }) },
   "mail.thread": { fn: "conversations", may: "read", run: async (k, a) => (await k.box.thread(a.n("thread"))).map(seen) },
   "mail.search": { fn: "search_bar_on_top", may: "read", run: async (k, a) => { const r = await k.box.search(a.s("words"), { now: k.now, limit: 50, next: a.so("next") }); return { ...r, rows: r.rows.map(seen) }; } },
   /** One search over every mailbox the person may open. Each mailbox answers for itself, so nothing they may not read can come back. */
@@ -131,7 +131,7 @@ export const CALLS: Record<string, Call> = {
   "people.let_in": { fn: "new_senders_at_the_door", may: "answer", run: (k, a) => k.box.person(a.s("address"), "in") },
 
   // ---- sorting the inbox
-  "sort": { fn: "tabs", may: "read", run: async (k) => ({ how: await sortedAs(k), tabs: await k.box.tabs() }) },
+  "sort": { fn: "tabs", may: "read", run: (k) => sortedIn(k.box, k.info) },
   "sort.set": { fn: "tabs", may: "manage", run: async (k, a) => { if (a.has("how")) { const how = a.one("how", ["tabs", "first", "plain"]); if (how === "first") allowed("important_mail_first", k.tier); await k.box.setSorted(how); } if (a.has("tabs")) await k.box.setTabs(a.l("tabs", 10, 20)); } },
   "sort.tab": { fn: "tabs", may: "answer", run: (k, a) => k.box.setTab(a.s("address", 320), a.s("tab", 20)) },
   "sort.first": { fn: "important_mail_first", may: "answer", run: (k, a) => k.box.setFirst(a.s("address", 320), a.n("first", -1, 1) as 1 | 0 | -1) },
@@ -160,10 +160,11 @@ export const CALLS: Record<string, Call> = {
 
   // ---- working on it together
   "beside": { fn: "private_notes_on_an_email", may: "read", run: async (k, a) => ({ ...await k.box.beside(a.n("thread"), k.who.person, k.now), people: await k.co.whoOpens(k.info.id), me: k.who.person }) },
+  "people.here": { fn: "give_it_to_someone", may: "read", run: (k) => k.co.whoOpens(k.info.id) },
   "note.add": { fn: "private_notes_on_an_email", may: "read", run: async (k, a) => { const own = a.b("own"), called = own || !a.has("called") ? [] : a.l("called", 50, 60); if (!own) { allowed("comments_inside", k.tier); need(await k.co.may(k.who.person, k.info.id, "answer"), "not_yours"); } for (const p of called) await opens(k, p); const id = await k.box.addNote(a.n("thread"), k.who.person, a.s("text", 10_000), own, called, k.now); if (called.length) await k.w.wake(k.who.company, k.info.id); return id; } },
   "note.change": { fn: "private_notes_on_an_email", may: "read", run: (k, a) => k.box.changeNote(a.s("id", 60), k.who.person, a.s("text", 10_000)) },
   "note.drop": { fn: "private_notes_on_an_email", may: "read", run: (k, a) => k.box.dropNote(a.s("id", 60), k.who.person) },
-  "give": { fn: "give_it_to_someone", may: "answer", run: async (k, a) => { const p = a.so("person", 60); if (p) await opens(k, p); await k.box.give(a.o<number[]>("threads").filter(Number.isSafeInteger), p, k.who.person, k.now); if (p) await k.w.wake(k.who.company, k.info.id); } },
+  "give": { fn: "give_it_to_someone", may: "answer", run: async (k, a) => { const p = a.so("person", 60) === "me" ? k.who.person : a.so("person", 60); if (p) await opens(k, p); await k.box.give(a.o<number[]>("threads").filter(Number.isSafeInteger), p, k.who.person, k.now); if (p) await k.w.wake(k.who.company, k.info.id); } },
   "give.state": { fn: "give_it_to_someone", may: "answer", run: (k, a) => k.box.setTask(a.n("thread"), a.one("state", ["open", "waiting", "done"]), k.now) },
   "writing": { fn: "give_it_to_someone", may: "answer", run: (k, a) => k.box.writes(a.n("thread"), k.who.person, a.b("on") ? k.now : null) },
 
@@ -269,8 +270,9 @@ export const CALLS: Record<string, Call> = {
 const led = async (k: Kit, made: Promise<{ id: string; code: string; ends: number }>): Promise<{ id: string; code: string; ends: number; address: string }> => { const l = await made; await k.w.registry().putLink(l.id, `${k.who.company}/${k.info.id}`, l.ends, k.now); return { ...l, address: `${k.w.site}/#file=${l.id}.${l.code}` }; };
 const inside = (b: Uint8Array): string => { let s = ""; for (let i = 0; i < b.length; i += 8192) s += String.fromCharCode(...b.subarray(i, i + 8192)); return `data:${readPicture(b, PHOTO_MOST).type};base64,${btoa(s)}`; };
 const photoOf = async (k: Kit): Promise<string> => { const key = await k.co.photo("mailbox", k.info.id), b = key ? await k.keep.readPicture(key) : null; return b ? inside(b) : ""; };
+const countsFor = async (k: Kit): Promise<object> => { const { given, ...c } = await k.box.counts(); return { ...c, given: given.find((g) => g.person === k.who.person)?.c ?? 0 }; };
 /** The inbox of one person starts with tabs; one that several people read, or a program, as a plain list. */
-const sortedAs = async (k: Kit): Promise<Sorted> => await k.box.sorted() || (k.info.kind === "person" ? "tabs" : "plain");
+const sortedIn = async (box: Far<Mailbox>, m: MailboxInfo): Promise<{ how: Sorted; tabs: string[] }> => { const [how, tabs] = await Promise.all([box.sorted(), box.tabs()]); return { how: how || (m.kind === "person" ? "tabs" : "plain"), tabs }; };
 /** Only someone who may open this mailbox can be called into it or be given something from it. */
 const opens = async (k: Kit, person: string): Promise<void> => need(await k.co.may(person, k.info.id, "read"), "person_outside", person);
 const rule = (a: Read): NewRule => ({ name: a.s("name", 200), when: a.o<Condition[]>("when"), then: a.o<Doing[]>("then"), all: a.has("all") && a.b("all"), stop: a.has("stop") && a.b("stop"), on: !a.has("on") || a.b("on") });
