@@ -1,5 +1,5 @@
 /** Made-up mail, kept in the page: every person, company and address is invented. It answers like the engine does, so the screens can be tried. */
-import type { Act, Box, Conv, Door, Draft, FileChip, Msg, Who } from "./door.js";
+import type { Act, Box, Conv, Door, Draft, FileChip, Msg, News, Who } from "./door.js";
 const MIN = 60_000, HOUR = 60 * MIN, DAY = 24 * HOUR, KB = 1024, MB = 1024 * KB;
 const who = (name: string, email: string): Who => ({ name, email });
 const P = { ama: who("Ama Mensah", "ama@group.example"), kofi: who("Kofi Boateng", "kofi@group.example"), lena: who("Lena Hoffmann", "lena@group.example"), tunde: who("Tunde Adeyemi", "tunde@group.example"), team: who("Sales", "sales@group.example"), info: who("Info", "info@group.example"),
@@ -89,6 +89,16 @@ export class SampleDoor implements Door {
     const msg: Msg = { id: `s${++this.made}`, from: d.box === "me" ? this.me : who(from.name, from.email), to: d.to.map(full), cc: d.cc.map(full), at: at || Date.now(), html: d.html, designed: false, pictures: 0, files: d.files, proven: "own", warn: "", auto: false }; void wait; this.drafts.delete(d.id);
     const c = old && !at ? old : { ...sampleOne(d.subject), id: `n${this.made}`, box: d.box, place: (at ? "scheduled" : "sent") as Conv["place"], until: at, msgs: [] as Msg[] }; const was = old?.answered ?? ""; c.msgs.push(msg); if (old && !at && old.box !== "me") old.answered = this.me.name; if (c !== old) this.all.push(c); this.changed();
     return () => { c.msgs = c.msgs.filter((m) => m !== msg); if (c !== old) this.all = this.all.filter((x) => x !== c); else if (old) old.answered = was; this.save(d); return d; };
+  }
+  private vips = new Set(["greta@olsenlaw.example"]); private tell: (n: News) => void = () => {};
+  vip(email: string): boolean { return this.vips.has(email); }
+  setVip(email: string, on: boolean): void { if (on) this.vips.add(email); else this.vips.delete(email); this.changed(); }
+  news(tell: (n: News) => void): void { this.tell = tell; }
+  /** Made-up things that happen while the page is open, so the alerts can be seen: an ordinary email, one from an important person, and one that could not be delivered. */
+  happens(step: number, now = Date.now()): boolean {
+    const one = [(): Conv => conv(now, "A question about lunch on Friday", [{ f: P.lena, ago: 0, html: ways("Hi Ama, shall we order lunch for twelve or for fifteen?") }], { unread: true, labels: ["Team"] }), (): Conv => conv(now, "The landlord has answered", [{ f: P.greta, ago: 0, html: ways("Dear Ama,", "They accept both changes. If you agree, I send you the final lease to sign today.") }], { unread: true, labels: ["Contracts"] })][step];
+    if (one) { const c = one(); c.id = `live${step}-${now}`; this.all.push(c); this.changed(); this.tell({ kind: "mail", conv: c.id, who: c.msgs[0]!.from, title: c.subject, at: now }); return true; }
+    if (step === 2) { this.tell({ kind: "failed", conv: "", who: who("", "old@northbay.example"), title: "Thank you for yesterday", at: now }); return true; } return false;
   }
   dump(): string { return JSON.stringify({ all: this.all, drafts: [...this.drafts.values()], made: this.made }); }
   load(x: string): void { const d = JSON.parse(x) as { all: Conv[]; drafts: Draft[]; made: number }; this.all = d.all; this.drafts = new Map(d.drafts.map((y) => [y.id, y])); this.made = d.made; }

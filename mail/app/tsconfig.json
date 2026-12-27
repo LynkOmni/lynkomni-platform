@@ -1,1 +1,1 @@
-{"extends": "../tsconfig.json", "compilerOptions": {"rootDir": ".", "outDir": "../dist/app", "lib": ["ES2024", "DOM", "DOM.Iterable"], "types": []}, "include": ["*.ts"]}
+{"extends": "../tsconfig.json", "compilerOptions": {"rootDir": "../..", "outDir": "../dist/app", "module": "CommonJS", "moduleResolution": "Bundler", "moduleDetection": "force", "lib": ["ES2024", "DOM", "DOM.Iterable"], "types": []}, "include": ["*.ts"]}
