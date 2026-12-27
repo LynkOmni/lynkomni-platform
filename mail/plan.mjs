@@ -1,0 +1,7 @@
+/** Writes mail/src/plan.generated.ts from mail/plan.v1.json: which app has each function, what each tier gets, and the limits. Run `node mail/plan.mjs` after a change; `--check` only compares. */
+import { readFileSync, writeFileSync } from "node:fs";
+const here = new URL(".", import.meta.url), d = JSON.parse(readFileSync(new URL("plan.v1.json", here), "utf8")), marks = new Set(["both", "sold"]);
+for (const f of d.functions) { if (!marks.has(f.for)) throw new Error(`${f.id} is not marked for an app`); if (f.tiers.length !== 4) throw new Error(`${f.id} has not four tiers`); }
+const text = `// Written by mail/plan.mjs from mail/plan.v1.json. Never edit it by hand.\nexport interface Fn { for: "both" | "sold"; tiers: readonly [boolean, boolean, boolean, boolean] }\nexport const FUNCTIONS: Readonly<Record<string, Fn>> = {\n${d.functions.map((f) => `  ${f.id}: { for: "${f.for}", tiers: [${f.tiers.map((t) => t !== false).join(", ")}] },`).join("\n")}\n};\nexport const TIER_LIMITS = {\n${Object.entries(d.limits).map(([k, v]) => `  ${k}: ${JSON.stringify(v)},`).join("\n")}\n} as const satisfies Record<string, readonly (number | null)[]>;\n`;
+const at = new URL("src/plan.generated.ts", here);
+if (process.argv.includes("--check")) { if (readFileSync(at, "utf8") !== text) { console.error("mail/src/plan.generated.ts is not the newest: run node mail/plan.mjs"); process.exit(1); } } else writeFileSync(at, text);
