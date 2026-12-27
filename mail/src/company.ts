@@ -3,6 +3,9 @@
 import { pushOk, type PushTo, type Ringer } from "./push.js";
 import { marks, one, pieces, shape, type Sql } from "./store.js";
 import { checkDesign, type Design, type Details, type Signature } from "./signature.js";
+import { Deeds, type Deed, type DeedAsk, type Doneness, type Onward } from "./deeds.js";
+import { domainIn, inside, Roles, RUNS, type Duty, type Role, type Touch } from "./roles.js";
+import { HouseRules, type Figures, type Flow, type Keep, type Report } from "./house.js";
 import { asciiDomain, domainOf, isAddress, localOf, plain, withoutPlus } from "./address.js";
 
 export type MailboxKind = "person" | "shared" | "desk" | "machine";
@@ -38,7 +41,14 @@ const SHAPE = [[
   "CREATE TABLE stops (address TEXT PRIMARY KEY, at INTEGER NOT NULL, mailbox TEXT NOT NULL)",
 ], [
   "CREATE TABLE cal_shares (home TEXT NOT NULL, cal TEXT NOT NULL, mailbox TEXT NOT NULL, may TEXT NOT NULL, PRIMARY KEY (home, cal, mailbox))", "CREATE INDEX cal_shares_to ON cal_shares (mailbox)",
+], [
+  "ALTER TABLE access ADD COLUMN until INTEGER", "ALTER TABLE access ADD COLUMN by_person TEXT NOT NULL DEFAULT ''", "CREATE INDEX access_until ON access (until) WHERE until IS NOT NULL",
+  "CREATE TABLE hands (mailbox TEXT PRIMARY KEY, person TEXT NOT NULL, to_person TEXT NOT NULL, at INTEGER NOT NULL, until INTEGER, note TEXT NOT NULL)",
 ]];
+/** Somebody who helps in another person's mailbox, on that person's word. */
+export interface Helper { person: string; name: string; may: Right; until: number | null }
+/** A mailbox that went from one person to the next, for good or for some days. */
+export interface Hand { from: string; to: string; at: number; until: number | null; note: string }
 /** A whole number below n, each as likely as the others. */
 const below = (n: number): number => { const top = 2 ** 32 - 2 ** 32 % n; for (;;) { const x = crypto.getRandomValues(new Uint32Array(1))[0]!; if (x < top) return x % n; } };
 /** Words for addresses that say nothing about anybody. */
@@ -51,7 +61,8 @@ export interface Limits { mailboxes: number | null; domains: number | null; leve
 export const NO_LIMITS: Limits = { mailboxes: null, domains: null, levels: null, teams: null, catch_all: true, masters: null };
 
 export class Company {
-  constructor(private s: Sql, readonly id: string, public limits: Limits = NO_LIMITS) { shape(s, "company", SHAPE); }
+  private deeds: Deeds; private roles: Roles; private house: HouseRules;
+  constructor(private s: Sql, readonly id: string, public limits: Limits = NO_LIMITS) { shape(s, "company", SHAPE); this.deeds = new Deeds(s); this.roles = new Roles(s); this.house = new HouseRules(s); }
   private count = (sql: string, ...p: string[]): number => one<{ n: number }>(this.s, sql, ...p)!.n;
 
   addDomain(name: string, branch = "main"): string {
@@ -202,7 +213,7 @@ export class Company {
   /** Whether an address may still be given to someone; says why not. */
   freeAddress(address: string): string { const o = this.ours(address); need(!this.isTaken(o.address), "address_taken", o.address); return o.address; }
   person(id: string): { id: string; name: string; role: string; phone: string; state: string } | undefined { return one(this.s, "SELECT * FROM people WHERE id = ?", id); }
-  setPersonState(id: string, state: "on" | "left"): void { if (state === "left" && this.admin(id)) this.setAdmin(id, ""); this.s.tx(() => { this.s.run("UPDATE people SET state = ? WHERE id = ?", state, id); if (state === "left") this.s.run("DELETE FROM access WHERE person = ?", id); }); }
+  setPersonState(id: string, state: "on" | "left"): void { if (state === "left" && this.admin(id)) this.setAdmin(id, ""); if (state === "left") this.roles.give(id, "", []); this.s.tx(() => { this.s.run("UPDATE people SET state = ? WHERE id = ?", state, id); if (state === "left") this.s.run("DELETE FROM access WHERE person = ?", id); }); }
   /** Who may run the company's mail. Running it never opens a mailbox: that is a right of its own. There is always one owner. */
   /** A device that wants to be told while the app is closed. Ten for each person; the oldest makes room. */
   setPush(person: string, session: string, d: PushTo & { zone: string; words: { fresh: string; vip: string } }, now: number): void {
@@ -212,14 +223,14 @@ export class Company {
   /** One device, everything of one sign-in, or everything but one. */
   dropPush(person: string, x: { endpoint?: string; session?: string; but?: string }): number { return x.endpoint !== undefined ? this.s.run("DELETE FROM pushes WHERE person = ? AND endpoint = ?", person, x.endpoint) : x.session !== undefined ? this.s.run("DELETE FROM pushes WHERE person = ? AND session = ?", person, x.session) : this.s.run("DELETE FROM pushes WHERE person = ? AND session != ?", person, x.but ?? ""); }
   /** Everybody who may read this mailbox and asked to be told, with how they like it. */
-  pushesFor(mailbox: string): Ringer[] { return this.s.all<{ endpoint: string; person: string; data: string }>("SELECT x.endpoint, x.person, x.data FROM pushes x JOIN access a ON a.person = x.person AND a.mailbox = ? JOIN people p ON p.id = x.person AND p.state = 'on' ORDER BY x.person, x.at", mailbox).map((r) => ({ ...(JSON.parse(r.data) as Omit<Ringer, "endpoint" | "person" | "look">), endpoint: r.endpoint, person: r.person, look: this.look(r.person) })); }
+  pushesFor(mailbox: string, now = 0): Ringer[] { if (now) this.over(now); return this.s.all<{ endpoint: string; person: string; data: string }>("SELECT x.endpoint, x.person, x.data FROM pushes x JOIN access a ON a.person = x.person AND a.mailbox = ? JOIN people p ON p.id = x.person AND p.state = 'on' ORDER BY x.person, x.at", mailbox).map((r) => ({ ...(JSON.parse(r.data) as Omit<Ringer, "endpoint" | "person" | "look">), endpoint: r.endpoint, person: r.person, look: this.look(r.person) })); }
   /** How a person likes their mail to look, on every device they use. The screens decide what is in it. */
   look(person: string): Record<string, unknown> { return JSON.parse(one<{ data: string }>(this.s, "SELECT data FROM looks WHERE person = ?", person)?.data ?? "{}") as Record<string, unknown>; }
   setLook(person: string, look: Record<string, unknown>): void { const t = JSON.stringify(look); need(t.length <= 20_000, "too_large"); this.s.run("INSERT INTO looks (person, data) VALUES (?, ?) ON CONFLICT (person) DO UPDATE SET data = excluded.data", person, t); }
   admin(person: string): "" | "admin" | "owner" { return one<{ kind: "admin" | "owner" }>(this.s, "SELECT a.kind FROM admins a JOIN people p ON p.id = a.person AND p.state = 'on' WHERE a.person = ?", person)?.kind ?? ""; }
   admins(): { person: string; kind: string }[] { return this.s.all("SELECT person, kind FROM admins ORDER BY kind DESC, person"); }
   setAdmin(person: string, kind: "" | "admin" | "owner"): void { need(this.person(person)?.state === "on", "person_unknown", person); need(kind === "owner" || this.admin(person) !== "owner" || this.admins().filter((a) => a.kind === "owner").length > 1, "last_owner", person); if (kind) this.s.run("INSERT INTO admins (person, kind) VALUES (?, ?) ON CONFLICT (person) DO UPDATE SET kind = excluded.kind", person, kind); else this.s.run("DELETE FROM admins WHERE person = ?", person); }
-  give(person: string, mailbox: string, may: Right): void { need(this.person(person)?.state === "on", "person_unknown", person); this.mailbox(mailbox); need(RIGHTS.includes(may), "right_unknown", may); this.s.run("INSERT INTO access (person, mailbox, may) VALUES (?, ?, ?) ON CONFLICT (person, mailbox) DO UPDATE SET may = excluded.may", person, mailbox, may); if (may === "manage" && this.mailbox(mailbox).kind === "person") this.s.run("INSERT INTO owners (mailbox, person) VALUES (?, ?) ON CONFLICT (mailbox) DO NOTHING", mailbox, person); }
+  give(person: string, mailbox: string, may: Right): void { need(this.person(person)?.state === "on", "person_unknown", person); this.mailbox(mailbox); need(RIGHTS.includes(may), "right_unknown", may); this.s.run("INSERT INTO access (person, mailbox, may) VALUES (?, ?, ?) ON CONFLICT (person, mailbox) DO UPDATE SET may = excluded.may, until = NULL, by_person = ''", person, mailbox, may); if (may === "manage" && this.mailbox(mailbox).kind === "person") this.s.run("INSERT INTO owners (mailbox, person) VALUES (?, ?) ON CONFLICT (mailbox) DO NOTHING", mailbox, person); }
   /** Whose own mailbox this is: the first person who was given a personal mailbox. Others may help in it, but what is about the person themself goes only to the owner. */
   ownBoxes(person: string): string[] { return this.s.all<{ mailbox: string }>("SELECT o.mailbox FROM owners o JOIN access a ON a.mailbox = o.mailbox AND a.person = o.person WHERE o.person = ? ORDER BY o.mailbox", person).map((r) => r.mailbox); }
   handOver(mailbox: string, person: string): void { this.give(person, mailbox, "manage"); this.s.run("INSERT INTO owners (mailbox, person) VALUES (?, ?) ON CONFLICT (mailbox) DO UPDATE SET person = excluded.person", mailbox, person); }
@@ -277,7 +288,56 @@ export class Company {
 
   /** The first to ask gets it, everyone else hears no (and the first hears yes again after a broken line). This is how a sender gets one automatic answer from a whole ladder. */
   claim(name: string, mailbox: string, now: number): boolean { this.s.run("INSERT OR IGNORE INTO claims (name, mailbox, at) VALUES (?, ?, ?)", name, mailbox, now); return one<{ mailbox: string }>(this.s, "SELECT mailbox FROM claims WHERE name = ?", name)!.mailbox === mailbox; }
-  tidy(now: number): void { this.s.run("DELETE FROM claims WHERE at < ?", now - 30 * 86_400_000); }
+  /** Once a day: what is over goes. `days` is how long the plan keeps the record of actions; null: always. */
+  tidy(now: number, days: number | null = null): void { this.s.run("DELETE FROM claims WHERE at < ?", now - 30 * 86_400_000); this.over(now); this.s.run("DELETE FROM hands WHERE coalesce(until, at) < ?", now - 60 * 86_400_000); this.deeds.tidy(days, now); }
+
+  // ---- who did what -------------------------------------------------------------------------------------------------------------------
+  private nameOf = (person: string): string => this.person(person)?.name ?? person;
+  note(d: Doneness, now: number): number { return this.deeds.note(d, now); }
+  record(o: DeedAsk): { rows: Deed[]; next: number } { return this.deeds.list(o, this.nameOf); }
+  recordWhole(): ReturnType<Deeds["whole"]> { return this.deeds.whole(); }
+  setOnward(url: string, secret: string): void { this.deeds.setOnward(url, secret); }
+  onward(): Onward { return this.deeds.onward(); }
+  toHand(now: number): ReturnType<Deeds["toHand"]> { return this.deeds.toHand(now, this.nameOf); }
+  handed(upto: number, ok: boolean, wrong: string, now: number): void { this.deeds.handed(upto, ok, wrong, now); }
+
+  // ---- roles --------------------------------------------------------------------------------------------------------------------------
+  duty(person: string): Duty { const kind = this.admin(person); if (kind) return { kind, areas: [], only: [], role: "" }; const r = this.person(person)?.state === "on" ? this.roles.of(person) : null; return r ? { kind: "role", areas: r.role.areas, only: r.only, role: r.role.id } : { kind: "", areas: [], only: [], role: "" }; }
+  roleList(): Role[] { return this.roles.all(); }
+  rolesGiven(): { person: string; role: string; only: string[] }[] { return this.roles.given(); }
+  saveRole(id: string, name: string, areas: string[]): void { this.roles.save(id, name, areas); }
+  dropRole(id: string): void { this.roles.drop(id); }
+  giveRole(person: string, role: string, only: string[]): void { need(this.person(person)?.state === "on", "person_unknown", person); need(!role || !this.admin(person), "role_admin", person); for (const d of only) need(this.domains().some((x) => x.name === asciiDomain(d)), "domain_unknown", d); this.roles.give(person, role, only); }
+  /** Whether a person may make this call: "" or the short name of why not. Nobody changes what belongs to somebody above them, so no role can climb into the owner's mail. */
+  whyNot(person: string, call: string, t: Touch): string {
+    const d = this.duty(person), run = RUNS[call]; if (d.kind === "owner") return ""; if (!d.kind || !run || d.kind === "role" && run.area !== "" && !d.areas.includes(run.area)) return "owner_only"; if (run.far) return "";
+    const holder = (box: string): string => one<{ person: string }>(this.s, "SELECT person FROM owners WHERE mailbox = ?", box)?.person ?? "", boxes = [...t.boxes, ...t.addresses.flatMap((a) => { const m = one<{ mailbox: string | null }>(this.s, "SELECT mailbox FROM addresses WHERE address = ?", a)?.mailbox; return m ? [m] : []; })], people = [...t.people, ...boxes.map(holder)].filter(Boolean);
+    if (!run.look && call !== "run.follow") for (const p of people) { const k = this.duty(p).kind; if (p === person ? d.kind === "role" : k === "owner" || d.kind === "role" && k !== "") return p === person ? "not_yourself" : "above_you"; }
+    if (!d.only.length) return "";
+    const at = [...t.domains, ...t.addresses.map(domainIn), ...t.boxes.map((b) => domainOf(this.mailbox(b).address)), ...t.people.map((p) => domainOf(this.ownBox(p)?.address ?? this.loginOf(p))), ...t.teams.map((x) => domainOf(one<{ address: string }>(this.s, "SELECT address FROM teams WHERE id = ?", x)?.address ?? ""))];
+    return inside(d.only, at) ? "" : "not_your_office";
+  }
+
+  // ---- helpers in one's own mailbox, and handing it on -----------------------------------------------------------------------------------
+  /** Helpers whose time is over lose the way in. */
+  over(now: number): number { return this.s.run("DELETE FROM access WHERE until IS NOT NULL AND until <= ?", now); }
+  mayNow(person: string, mailbox: string, what: Right, now: number): boolean { this.over(now); return this.may(person, mailbox, what); }
+  holder(mailbox: string): string { return one<{ person: string }>(this.s, "SELECT person FROM owners WHERE mailbox = ?", mailbox)?.person ?? ""; }
+  helpers(mailbox: string): Helper[] { const own = this.holder(mailbox); return this.s.all<{ id: string; name: string; may: Right; until: number | null }>("SELECT p.id, p.name, a.may, a.until FROM access a JOIN people p ON p.id = a.person AND p.state = 'on' WHERE a.mailbox = ? AND a.person != ? ORDER BY p.name, p.id", mailbox, own).map((r) => ({ person: r.id, name: r.name, may: r.may, until: r.until })); }
+  help(mailbox: string, person: string, may: Right, by: string, until: number | null, now: number): void { need(person !== by, "not_yourself"); need(may === "read" || may === "answer", "right_unknown", may); need(until === null || until > now, "time_past"); need(person !== this.holder(mailbox), "not_yourself"); this.give(person, mailbox, may); this.s.run("UPDATE access SET until = ?, by_person = ? WHERE person = ? AND mailbox = ?", until, by, person, mailbox); }
+  noteHand(mailbox: string, h: Hand): void { this.s.run("INSERT INTO hands (mailbox, person, to_person, at, until, note) VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT (mailbox) DO UPDATE SET person = excluded.person, to_person = excluded.to_person, at = excluded.at, until = excluded.until, note = excluded.note", mailbox, h.from, h.to, h.at, h.until, h.note.slice(0, 5000)); }
+  hand(mailbox: string): (Hand & { fromName: string; toName: string }) | null { const r = one<{ person: string; to_person: string; at: number; until: number | null; note: string }>(this.s, "SELECT * FROM hands WHERE mailbox = ?", mailbox); return r ? { from: r.person, to: r.to_person, at: r.at, until: r.until, note: r.note, fromName: this.nameOf(r.person), toName: this.nameOf(r.to_person) } : null; }
+
+  // ---- house rules and figures ------------------------------------------------------------------------------------------------------------
+  keeping(): Keep[] { return this.house.keeping(); }
+  keepFor(mailbox: string): Keep[] { return this.house.keepFor(mailbox); }
+  saveKeep(k: Keep): void { for (const b of k.boxes) this.mailbox(b); this.house.saveKeep(k); }
+  dropKeep(id: string): void { this.house.dropKeep(id); }
+  flows(): Flow[] { return this.house.flows(); }
+  saveFlow(f: Flow): void { this.house.saveFlow(f, (a) => this.route(a).boxes.length > 0); }
+  dropFlow(id: string): void { this.house.dropFlow(id); }
+  told(mailbox: string, days: ({ day: number } & Figures)[], now: number): void { this.house.told(mailbox, days, now); }
+  report(days: number, now: number): Report { return this.house.report(days, now); }
 }
 
 /** Which company a domain belongs to. For the shared domain of free addresses, which company one address belongs to. */

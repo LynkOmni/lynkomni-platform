@@ -19,7 +19,7 @@ export const nodeFetcher: Fetcher = (url, most) => new Promise((ok, bad) => {
 /** Carries an alert to the maker of a browser; only out into the world, and it reads no answer but the number. */
 export const nodePush: PushAsk = (url, headers, body) => new Promise((ok, bad) => { const q = lockedAsk(new URL(url), { method: "POST", headers: { ...headers, "content-length": String(body.length) }, timeout: 10_000, lookup: (h, o, done) => { lookOut(h).then((l) => { if (o.all) done(null, l); else done(null, l[0]!.address, l[0]!.family); }, (e: Error) => { done(e, "", 0); }); } }, (r) => { r.on("data", () => undefined); r.on("end", () => ok(r.statusCode ?? 0)); r.on("error", bad); }); q.on("timeout", () => { q.destroy(); bad(new Error("too_slow")); }); q.on("error", bad); q.end(body); });
 /** Asks a newsletter to stop: only out into the world, and nothing of the answer is kept but its number. */
-export const nodePoster: Poster = (url, type, body) => nodePush(url, { "content-type": type, "user-agent": "Mozilla/5.0" }, new TextEncoder().encode(body));
+export const nodePoster: Poster = (url, type, body, more = {}) => nodePush(url, { ...more, "content-type": type, "user-agent": "Mozilla/5.0" }, new TextEncoder().encode(body));
 /** `site` is the address people type. `behind` says that our own machine in front tells who is calling; without it that word is not believed. */
 export function web(front: Front, o: { site: string; behind?: boolean; broke?: (e: unknown) => void }): Server {
   const home = new URL(o.site), most = MOST_FILE + 1024;

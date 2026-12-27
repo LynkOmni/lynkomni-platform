@@ -1,8 +1,9 @@
 /** The one door between a mail screen and the engine. Every question a screen may ask is a line in CALLS, with the function of the plan it belongs to and who may ask it.
  * Each app has its own copy of this program, its own storage, logins and keys, and knows from birth which app it is: the sold app answers only what the plan marks for it,
  * and whatever isn't listed doesn't exist for it. Nothing here reaches from one app into the other. */
-import { askToStop, pictureFrom, type Fetcher, type Poster } from "./outside.js";
+import { askToStop, mayAsk, pictureFrom, type Fetcher, type Poster } from "./outside.js";
 import { hidePays } from "./money.js";
+import { factsOf, signedWith, type Doneness } from "./deeds.js"; import { AREAS, RUNS, touchOf } from "./roles.js"; import { KEPT, RISKY, type Flow } from "./house.js"; import { wayOut } from "./post.js"; import type { PullAsk } from "./mailbox.js";
 import { emptyFor, fill, holesIn, MASS_MOST, readersIn, sift, stoppedIn, type Reader } from "./merge.js";
 import { MailError, type Company, type Limits, type Registry, type MailboxInfo, type MailboxKind, type Right, type When } from "./company.js";
 import { UNDO_MS, type Action, type Mailbox, type MessageRow, type NewRule, type Pick, type QuickDo, type Sorted } from "./mailbox.js";
@@ -15,15 +16,15 @@ import type { Second, Session, SignIn, StepAction, Told, Where } from "./signin.
 import { PIECE, type BigFile, type Shares } from "./share.js";
 import { FUNCTIONS, TIER_LIMITS } from "./plan.generated.js";
 import { randomName, sha256Hex, utf8 } from "./bytes.js";
-import { plain, domainOf } from "./address.js";
+import { asciiDomain, domainOf, isAddress, plain } from "./address.js";
 import { clean, escapeText } from "./clean.js";
-import { fileOf, readMail } from "./mime.js";
+import { fileOf, htmlWords, readMail } from "./mime.js";
 import { newcomers } from "./many.js";
 import { seeInto } from "./see.js";
 import type { PushTo } from "./push.js";
 import { cardsIn } from "./card.js"; import { MOST_EVENTS, readIcs, writeIcs, type Method } from "./ics.js"; import { inviteIn } from "./post.js"; import type { CalHow } from "./mailbox.js"; import type { TaskIn } from "./todo.js"; import type { Plan, Scope, Show } from "./diary.js"; import type { CalMay } from "./company.js";
 import { readPicture, PHOTO_MOST } from "./picture.js";
-import { whyOf, type Letter, type SendLimits } from "./letter.js";
+import { addressesIn, whyOf, type Letter, type SendLimits } from "./letter.js";
 import type { Condition, Doing } from "./rules.js";
 import type { Dns } from "./dns.js"; import { lookAt, type Home } from "./domain.js";
 import { checkDesign, makeSignature, type Design, type Details } from "./signature.js";
@@ -51,6 +52,7 @@ export interface Kit { w: ApiWorld; who: Session; si: Far<SignIn>; co: Far<Compa
 export type May = "me" | Right | "run" | "own";
 export interface Call { fn: string; may: May; /** Asks once more who it is, for this action. */ sure?: StepAction; run(k: Kit, a: Read): Promise<unknown> }
 
+const maxed = (fn: string, tier: Tier): boolean => tier === null || tier === 3 && has(fn, tier);
 const need = (ok: unknown, code: string, x = ""): void => { if (!ok) throw new MailError(code, x); };
 /** Reads what a screen sent. Anything of the wrong kind or size stops here. */
 export class Read {
@@ -81,7 +83,7 @@ const readers = (a: Read): Reader[] => { const l = a.o<Reader[]>("people", 2_900
 export const CALLS: Record<string, Call> = {
   // ---- me
   "me.look": { fn: "light_and_dark", may: "me", run: (k, a) => k.co.setLook(k.who.person, a.o<Record<string, unknown>>("look", 20_000)) },
-  "me": { fn: "many_mailboxes", may: "me", run: async (k) => { const p = await k.co.person(k.who.person), l = await k.co.mailboxesOf(k.who.person), own = await k.co.ownBoxes(k.who.person); return { look: await k.co.look(k.who.person), name: p?.name ?? "", login: (await k.si.who(k.who.login)).name, device: k.who.device, careful: k.who.careful, runs: await k.co.admin(k.who.person), recovery: await k.si.recovery(k.who.login), boxes: await Promise.all(l.filter((m) => m.state !== "closed").map(async (m) => ({ ...ROW(m), own: own.includes(m.id), addresses: await k.co.addressesOf(m.id), photo: !!await k.co.photo("mailbox", m.id), may: { answer: await k.co.may(k.who.person, m.id, "answer"), manage: await k.co.may(k.who.person, m.id, "manage") }, sort: await sortedIn(k.w.mailbox(k.who.company, m.id), m) }))) }; } },
+  "me": { fn: "many_mailboxes", may: "me", run: async (k) => { await k.co.over(k.now); const p = await k.co.person(k.who.person), l = await k.co.mailboxesOf(k.who.person), own = await k.co.ownBoxes(k.who.person); return { look: await k.co.look(k.who.person), name: p?.name ?? "", login: (await k.si.who(k.who.login)).name, device: k.who.device, careful: k.who.careful, runs: (await k.co.duty(k.who.person)).kind, recovery: await k.si.recovery(k.who.login), boxes: await Promise.all(l.filter((m) => m.state !== "closed").map(async (m) => ({ ...ROW(m), own: own.includes(m.id), addresses: await k.co.addressesOf(m.id), photo: !!await k.co.photo("mailbox", m.id), may: { answer: await k.co.may(k.who.person, m.id, "answer"), manage: await k.co.may(k.who.person, m.id, "manage") }, sort: await sortedIn(k.w.mailbox(k.who.company, m.id), m) }))) }; } },
   "me.push": { fn: "phone_tablet_computer", may: "me", run: async (k) => ({ key: k.w.pushKey ? await k.w.pushKey() : "" }) },
   "me.push.on": { fn: "phone_tablet_computer", may: "me", run: (k, a) => k.co.setPush(k.who.person, k.who.id, a.o<PushTo & { zone: string; words: { fresh: string; vip: string; called?: string; soon?: string } }>("device", 5000), k.now) },
   "me.push.off": { fn: "phone_tablet_computer", may: "me", run: (k, a) => k.co.dropPush(k.who.person, { endpoint: a.s("endpoint", 1000) }) },
@@ -230,7 +232,7 @@ export const CALLS: Record<string, Call> = {
   "letter.save": { fn: "drafts_save_themselves", may: "answer", run: (k, a) => k.box.saveLetter(a.so("id"), letter(a), k.now, a.has("version") ? a.n("version") : 0) },
   "letter.drop": { fn: "drafts_save_themselves", may: "answer", run: (k, a) => k.box.dropLetter(a.s("id"), k.now) },
   "letter.ask": { fn: "forgotten_file_warning", may: "answer", run: async (k, a) => k.box.ask(a.s("id"), { ours: await ours(k), ...(a.has("words") ? { fileWords: a.l("words", 50, 60) } : {}) }) },
-  "letter.send": { fn: "undo_send", may: "answer", run: async (k, a) => { if (a.has("at")) allowed("send_later", k.tier); need(k.info.state === "on", "mailbox_paused", k.info.address); const r = await k.box.sendLetter(a.s("id"), { now: k.now, who: k.who.person, mine: await mine(k), undo: a.has("undo") ? a.n("undo", 0, 60) : 10, ...(a.has("at") ? { at: a.n("at") } : {}), free: await ours(k), limits: limits(k) }); await k.w.wake(k.who.company, k.info.id); return r; } },
+  "letter.send": { fn: "undo_send", may: "answer", run: async (k, a) => { if (a.has("at")) allowed("send_later", k.tier); need(k.info.state === "on", "mailbox_paused", k.info.address); await leaves(k, a.s("id")); const r = await k.box.sendLetter(a.s("id"), { now: k.now, who: k.who.person, mine: await mine(k), undo: a.has("undo") ? a.n("undo", 0, 60) : 10, ...(a.has("at") ? { at: a.n("at") } : {}), free: await ours(k), limits: limits(k) }); await k.w.wake(k.who.company, k.info.id); return r; } },
   "letter.call_back": { fn: "undo_send", may: "answer", run: (k, a) => k.box.callBack(a.s("id"), k.now) },
   "letter.left": { fn: "undo_send", may: "answer", run: (k) => k.box.left(k.now, limits(k)) },
   /** The mailbox's own, and the ones the company gives to everybody. */
@@ -246,7 +248,7 @@ export const CALLS: Record<string, Call> = {
   "signatures.show": { fn: "preview_and_test", may: "answer", run: async (k, a) => ({ html: await shown(k, checkDesign(a.o<Design>("design", 500_000)), await signer(k, k.info.address)) }) },
   "signatures.picture": { fn: "several_signatures", may: "manage", run: (k, a) => picture(k, a) },
   "signatures.drop": { fn: "several_signatures", may: "manage", run: (k, a) => k.box.dropSignature(a.s("id")) },
-  "settings": { fn: "new_senders_at_the_door", may: "read", run: async (k) => ({ door: await k.box.asksFirst(), codes: await k.box.clearsCodes(), photo: await photoOf(k), may: await k.co.may(k.who.person, k.info.id, "manage"), runs: !!await k.co.admin(k.who.person) }) },
+  "settings": { fn: "new_senders_at_the_door", may: "read", run: async (k) => ({ door: await k.box.asksFirst(), codes: await k.box.clearsCodes(), photo: await photoOf(k), may: await k.co.may(k.who.person, k.info.id, "manage"), runs: !!(await k.co.duty(k.who.person)).kind }) },
   "settings.set": { fn: "new_senders_at_the_door", may: "manage", run: async (k, a) => { if (a.has("door")) await k.box.setDoor(a.b("door")); if (a.has("codes")) { allowed("codes_made_easy", k.tier); await k.box.setCodes(a.b("codes")); } if (a.has("zone")) await k.box.setZone(a.s("zone", 60)); } },
   "photo": { fn: "profile_photo", may: "manage", run: async (k, a) => k.co.setPhoto("mailbox", k.info.id, await picture(k, a)) },
 
@@ -282,7 +284,11 @@ export const CALLS: Record<string, Call> = {
   "files.link.history": { fn: "large_files", may: "read", run: (k, a) => big(k).history(a.s("link")) },
 
   // ---- running the company's mail. It gives no right to read a mailbox.
-  "run": { fn: "admin_page", may: "run", run: async (k) => { const [boxes, domains, steps, masters, people, given, teams, signs] = await Promise.all([k.co.mailboxes(), k.co.domains(), k.co.steps(), k.co.masters(), k.co.people(), k.co.given(), k.co.teams(), k.co.mastersGiven()]); return { me: k.who.person, owner: await k.co.admin(k.who.person) === "owner", boxes: await Promise.all(boxes.map(async (b) => ({ ...ROW(b), addresses: await k.co.addressesOf(b.id) }))), domains, steps, masters: masters.map((m) => ({ id: m.id, name: m.name })), people, given, teams, signs }; } },
+  "run": { fn: "admin_page", may: "run", run: async (k) => {
+    const [boxes, domains, steps, masters, people, given, teams, signs, duty, roles, held] = await Promise.all([k.co.mailboxes(), k.co.domains(), k.co.steps(), k.co.masters(), k.co.people(), k.co.given(), k.co.teams(), k.co.mastersGiven(), k.co.duty(k.who.person), k.co.roleList(), k.co.rolesGiven()]);
+    const here = (at: string): boolean => !duty.only.length || duty.only.includes(domainOf(at)), mine = boxes.filter((b) => here(b.address)), ids = new Set(mine.map((b) => b.id)), staff = people.filter((p) => here(p.login) || p.id === k.who.person), who = new Set(staff.map((p) => p.id));       // a role for one office sees that office
+    return { me: k.who.person, owner: duty.kind === "owner", areas: duty.kind === "role" ? duty.areas : AREAS, only: duty.only, boxes: await Promise.all(mine.map(async (b) => ({ ...ROW(b), addresses: await k.co.addressesOf(b.id) }))), domains: domains.filter((d) => here(`x@${d.name}`)), steps: steps.filter((x) => ids.has(x.from)), masters: masters.map((m) => ({ id: m.id, name: m.name })), people: staff, given: given.filter((g) => ids.has(g.mailbox) && who.has(g.person)), teams: teams.filter((t) => here(t.address)), signs, roles, held, has: { roles: has("roles", k.tier), own_roles: maxed("roles", k.tier), flows: has("mail_flow_rules", k.tier), keeping: has("keeping_rules", k.tier), reports: has("reports", k.tier), devices: has("lost_device", k.tier), hand: has("handover", k.tier) } };
+  } },
   "run.domain.look": { fn: "delivery_doctor", may: "run", run: async (k, a) => { const d = (await k.co.domains()).find((x) => x.name === a.s("domain", 253)); need(d, "domain_unknown", a.s("domain", 253)); const lines = await lookAt(k.w.dns, d!.name, d!.proof, await k.w.home(d!.name)), mine = d!.state === "on" || lines.find((l) => l.what === "own")!.state === "right"; if (d!.state !== "on" && mine) { await k.w.registry().take(d!.name, k.who.company); await k.co.domainOn(d!.name); } return { on: mine, lines: d!.proof ? lines : lines.filter((l) => l.what !== "own") }; } },
   "run.domain.drop": { fn: "several_domains", may: "run", run: (k, a) => k.co.dropDomain(a.s("domain", 253)) },
   /** A new colleague in one step: their mailbox, their login and the one link that opens it. The link is shown once. */
@@ -308,9 +314,43 @@ export const CALLS: Record<string, Call> = {
   "run.step.add": { fn: "forwarding_in_levels", may: "run", run: (k, a) => k.co.addStep(a.s("from"), a.s("to"), a.has("when") ? a.one<When>("when", ["all", "bills", "person"]) : "all") },
   "run.step.drop": { fn: "forwarding_in_levels", may: "run", run: (k, a) => k.co.dropStep(a.s("from"), a.s("to")) },
   "run.person.add": { fn: "admin_page", may: "run", run: async (k, a) => { const id = a.s("id", 60), name = plain(a.s("login")); need(!await k.co.person(id), "person_there", id); await k.co.addPerson(id, a.s("name", 200), { role: a.so("role", 200), phone: a.so("phone", 60) }); const shard = await shardOf(name); await k.co.setLogin(id, name); return { code: await k.w.signin(shard).add(`${shard}-${k.who.company}-${id}`, name, { company: k.who.company, person: id }, k.now) }; } },
-  "run.person.left": { fn: "admin_page", may: "run", run: async (k, a) => { const id = a.s("person"); need(id !== k.who.person, "not_yourself"); need(await k.co.admin(id) !== "owner" || await k.co.admin(k.who.person) === "owner", "owner_only"); for (const b of await k.co.mailboxesOf(id)) await k.w.mailbox(k.who.company, b.id).leftHere(id); await k.co.setPersonState(id, "left"); const login = a.so("login", 320) || await k.co.loginOf(id); if (!login) return; const shard = await shardOf(plain(login)); await k.w.signin(shard).setState(`${shard}-${k.who.company}-${id}`, "off"); } },
+  "run.person.left": { fn: "admin_page", may: "run", run: async (k, a) => { const id = a.s("person"); need(id !== k.who.person, "not_yourself"); need(await k.co.admin(id) !== "owner" || await k.co.admin(k.who.person) === "owner", "owner_only"); const to = a.so("to"); if (to) { allowed("handover", k.tier); need(to !== id && (await k.co.person(to))?.state === "on", "person_unknown", to); for (const b of await k.co.ownBoxes(id)) { await k.co.handOver(b, to); await k.co.noteHand(b, { from: id, to, at: k.now, until: null, note: a.so("note", 5000) }); } } for (const b of await k.co.mailboxesOf(id)) await k.w.mailbox(k.who.company, b.id).leftHere(id); await k.co.setPersonState(id, "left"); const login = a.so("login", 320) || await k.co.loginOf(id); if (!login) return; const shard = await shardOf(plain(login)); await k.w.signin(shard).setState(`${shard}-${k.who.company}-${id}`, "off"); } },
   "run.person.reopen": { fn: "getting_back_in", may: "run", run: async (k, a) => { const id = a.s("person"), login = a.so("login", 320) || await k.co.loginOf(id), shard = await shardOf(plain(login)); need(id !== k.who.person, "not_yourself"); need(login, "login_unknown"); const r = await k.w.signin(shard).reopen(`${shard}-${k.who.company}-${id}`, [k.who.person], k.now); return { ...r, address: `${k.w.site}/#back=${shard}.${r.code}` }; } },
   "run.access.give": { fn: "shared_mailboxes", may: "run", run: (k, a) => k.co.give(a.s("person"), a.s("mailbox"), a.one<Right>("may", ["read", "answer", "manage"])) },
+  // ---- roles
+  "run.roles.save": { fn: "roles", may: "own", run: async (k, a) => { need(maxed("roles", k.tier), "not_in_plan", "roles"); const id = a.so("id", 40) || `role${randomName(6)}`; await k.co.saveRole(id, a.s("name", 80), a.l("areas", 20, 20)); return { id }; } },
+  "run.roles.drop": { fn: "roles", may: "own", run: (k, a) => k.co.dropRole(a.s("id", 40)) },
+  "run.roles.give": { fn: "roles", may: "own", run: (k, a) => k.co.giveRole(a.s("person"), a.so("role", 40), a.has("only") ? a.l("only", 100, 253) : []) },
+  // ---- a lost device
+  "run.devices": { fn: "lost_device", may: "run", run: async (k, a) => { const l = await loginAt(k, a.s("person")); return l ? (await l.si.sessions(l.id)).map((d) => ({ id: d.id, device: d.device, made: d.made, seen: d.seen })) : []; } },
+  /** Takes the company's mail off one device of a person, or off all of them. The app there forgets everything the next time it opens, and gets no alert any more. */
+  "run.device.out": { fn: "lost_device", may: "run", run: async (k, a) => { const person = a.s("person"), l = await loginAt(k, person), id = a.so("id", 100); need(l, "login_unknown", person); if (id) { await k.co.dropPush(person, { session: id }); await l!.si.end(l!.id, id); } else { await k.co.dropPush(person, { but: "" }); await l!.si.endAll(l!.id, k.now, "", k.who.device); } } },
+  // ---- who did what
+  "run.record": { fn: "record_of_actions", may: "run", run: async (k, a) => ({ ...await k.co.record({ ...(a.has("who") ? { who: a.s("who", 100) } : {}), ...(a.has("what") ? { what: a.l("what", 100, 60) } : {}), ...(a.has("from") ? { from: a.n("from") } : {}), ...(a.has("to") ? { to: a.n("to") } : {}), ...(a.has("q") ? { q: a.s("q", 100) } : {}), ...(a.has("before") ? { before: a.n("before") } : {}), limit: 50 }), days: k.most("record_of_actions_days") }) },
+  "run.record.check": { fn: "record_of_actions", may: "run", run: (k) => k.co.recordWhole() },
+  "run.record.file": { fn: "record_of_actions", may: "run", run: async (k, a) => { const rows: string[][] = [["Number", "Date and time (UTC)", "Person", "Action", "About", "Device", "Seal"]]; for (let before = 0; ;) { const l = await k.co.record({ from: a.n("from"), to: a.n("to"), ...(before ? { before } : {}), limit: 1000 }); for (const d of l.rows) rows.push([String(d.n), new Date(d.at).toISOString(), d.name, d.what, Object.entries(d.about).map(([x, y]) => `${x}: ${y}`).join("; "), d.device, d.seal]); if (!l.next || rows.length > 100_000) break; before = l.next; } return { name: `Record of actions ${new Date(a.n("from")).toISOString().slice(0, 10)} to ${new Date(a.n("to")).toISOString().slice(0, 10)}.csv`, text: csv(rows), count: rows.length - 1 }; } },
+  "run.record.onward": { fn: "record_of_actions", may: "run", run: (k) => k.co.onward() },
+  "run.record.onward.set": { fn: "record_of_actions", may: "own", run: async (k, a) => { const url = a.so("url", 1000).trim(); if (!url) { await k.co.setOnward("", ""); return { secret: "" }; } need(/^https:/i.test(url) && mayAsk(url), "address_wrong", url); const secret = randomName(32); await k.co.setOnward(url, secret); return { secret }; } },
+  // ---- mail on its way in and out of the company
+  "run.flows": { fn: "mail_flow_rules", may: "run", run: async (k) => ({ flows: await k.co.flows(), risky: RISKY }) },
+  "run.flows.save": { fn: "mail_flow_rules", may: "run", run: async (k, a) => { const f = a.o<Flow>("flow", 100_000), id = f.id || `flow${randomName(6)}`; need(typeof f.name === "string" && Array.isArray(f.when) && Array.isArray(f.then) && Array.isArray(f.endings), "asked_wrong", "flow"); if (f.then.some((d) => d.do === "copy" || d.do === "route")) need((await k.co.duty(k.who.person)).kind === "owner", "owner_only"); await k.co.saveFlow({ id, name: f.name, way: f.way, all: f.all !== false, when: f.when, outside: f.outside === true, endings: f.endings.map(String), then: f.then, on: f.on !== false }); return { id }; } },
+  "run.flows.drop": { fn: "mail_flow_rules", may: "run", run: (k, a) => k.co.dropFlow(a.s("id", 40)) },
+  // ---- how long mail stays
+  "run.keeping": { fn: "keeping_rules", may: "run", run: (k) => k.co.keeping() },
+  "run.keeping.save": { fn: "keeping_rules", may: "run", run: async (k, a) => { const id = a.so("id", 40) || `keep${randomName(6)}`; await k.co.saveKeep({ id, what: a.one("what", KEPT), value: a.so("value", 320), days: a.n("days", 1, 36_500), boxes: a.has("boxes") ? a.l("boxes", 5000, 100) : [], stars: !a.has("stars") || a.b("stars") }); return { id }; } },
+  "run.keeping.drop": { fn: "keeping_rules", may: "run", run: (k, a) => k.co.dropKeep(a.s("id", 40)) },
+  /** Use, storage, spam and delivery. A smaller plan sees the sums, a larger one every mailbox and every day. */
+  "run.report": { fn: "reports", may: "run", run: async (k, a) => { const r = await k.co.report(a.n("days", 1, 730), k.now), full = k.tier === null || k.tier >= 2, d = await k.co.duty(k.who.person), all = new Map((await k.co.mailboxes()).map((b) => [b.id, b])), rows = r.boxes.flatMap((b) => { const m = all.get(b.mailbox); return m && (!d.only.length || d.only.includes(domainOf(m.address))) ? [{ ...b, address: m.address, name: m.name, state: m.state }] : []; }); return { full, from: r.from, to: r.to, total: d.only.length ? rows.reduce((t, b) => ({ came: t.came + b.came, went: t.went + b.went, spam: t.spam + b.spam, failed: t.failed + b.failed, size: t.size + b.size, count: t.count + b.count }), { came: 0, went: 0, spam: 0, failed: 0, size: 0, count: 0 }): r.total, days: full && !d.only.length ? r.days : [], boxes: full ? rows : [], mailboxes: rows.length }; } },
+  // ---- a bad email, out of every mailbox again. The person who runs the mail sees how many there are, never the words.
+  "run.pull.look": { fn: "pull_back_bad_mail", may: "run", run: async (k, a) => { const x = pullOf(k, a), out: { address: string; count: number; opened: number; last: number }[] = []; await overBoxes(k, async (b, box) => { const r = await box.pullLook(x); if (r.count) out.push({ address: b.address, ...r }); }); return out.sort((p, q) => q.count - p.count || (p.address < q.address ? -1 : 1)); } },
+  "run.pull": { fn: "pull_back_bad_mail", may: "run", run: async (k, a) => { const x = pullOf(k, a); let count = 0, boxes = 0; await overBoxes(k, async (_b, box) => { const n = await box.pull(x, k.now); count += n; if (n) boxes++; }); return { count, boxes }; } },
+  "run.pull.back": { fn: "pull_back_bad_mail", may: "run", run: async (k, a) => { const x = pullOf(k, a); let count = 0; await overBoxes(k, async (_b, box) => { const n = await box.pullBack(x); count += n; }); return { count }; } },
+  // ---- somebody who helps in one's own mailbox, and handing it on
+  "help": { fn: "delegate", may: "manage", run: async (k) => ({ mine: await k.co.holder(k.info.id) === k.who.person || k.info.kind !== "person", helpers: await k.co.helpers(k.info.id), people: (await k.co.people()).filter((p) => p.state === "on" && p.id !== k.who.person).map((p) => ({ id: p.id, name: p.name, role: p.role })) }) },
+  "help.give": { fn: "delegate", may: "manage", run: async (k, a) => { await mineToGive(k); const person = a.s("person", 100), until = a.has("until") ? a.n("until") : null; await k.co.help(k.info.id, person, a.one<Right>("may", ["read", "answer"]), k.who.person, until, k.now); if (a.has("note") && until !== null) await k.co.noteHand(k.info.id, { from: k.who.person, to: person, at: k.now, until, note: a.s("note", 5000) }); } },
+  "help.take": { fn: "delegate", may: "manage", run: async (k, a) => { await mineToGive(k); need(a.s("person", 100) !== await k.co.holder(k.info.id), "not_yourself"); await k.co.take(a.s("person", 100), k.info.id); } },
+  /** What is still open in a mailbox, and what the person before left written for the next one. */
+  "hand": { fn: "handover", may: "read", run: async (k) => ({ hand: await k.co.hand(k.info.id), open: await k.box.unfinished(k.now) }) },
   "run.access.take": { fn: "shared_mailboxes", may: "run", run: (k, a) => k.co.take(a.s("person"), a.s("mailbox")) },
   "run.admin": { fn: "admin_page", may: "own", run: (k, a) => k.co.setAdmin(a.s("person"), a.one("kind", ["", "admin", "owner"])) },
   "run.master.save": { fn: "master_signature", may: "run", run: (k, a) => k.co.saveMaster(a.s("id", 60), a.s("name", 200), a.o<Design>("design", 500_000)) },
@@ -337,6 +377,14 @@ const signer = async (k: Kit, at: string): Promise<Details> => ({ name: k.info.n
 async function shown(k: Kit, d: Design, who: Details): Promise<string> { const m = makeSignature(d, who); let html = m.html; for (const p of m.pictures) { const b = await k.keep.readPicture(p.key); const to = b ? inside(b) : ""; html = to ? html.replaceAll(`src="cid:${p.cid}"`, `src="${to}"`) : html.replace(new RegExp(`<img src="cid:${p.cid}"[^>]*>`, "g"), ""); } return html; }
 /** Everybody in the company one can write to: mailboxes of people and desks that are open, and the group addresses. */
 const at = (a: Read): number | null => a.has("at") ? a.n("at", -4e12) : null, scope = (a: Read): { scope: Scope; at: number | null } => ({ scope: a.has("scope") ? a.one<Scope>("scope", ["one", "on", "all"]) : "all", at: at(a) });
+/** The login of a person of this company, and the place it lies in. */
+async function loginAt(k: Kit, person: string): Promise<{ si: Far<SignIn>; id: string } | null> { const login = await k.co.loginOf(person); if (!login) return null; const shard = await shardOf(plain(login)); return { si: k.w.signin(shard), id: `${shard}-${k.who.company}-${person}` }; }
+const mineToGive = async (k: Kit): Promise<void> => need(k.info.kind !== "person" || await k.co.holder(k.info.id) === k.who.person, "not_your_own", k.info.address);
+/** Stops here, with the company's own words, when one of its rules doesn't let this email leave. */
+async function leaves(k: Kit, id: string): Promise<void> { const l = (await k.box.letter(id))?.letter; if (!l) return; const stop = (await wayOut(k.co, { from: plain(l.from) || k.info.address, name: k.info.name, to: l.to, cc: l.cc, subject: l.subject, words: l.text || htmlWords(l.html), files: l.files.map((f) => ({ name: f.name, inline: f.cid !== undefined, size: f.size })), all: addressesIn(l) })).find((d) => d.do === "refuse"); if (stop && stop.do === "refuse") throw new MailError("company_rule", stop.text); }
+const pullOf = (k: Kit, a: Read): PullAsk => { const t = a.s("address", 320).trim(), from = t.startsWith("@") ? `@${asciiDomain(t.slice(1))}` : plain(t); need(from.startsWith("@") ? from.includes(".") : isAddress(from), "address_wrong", t); return { from, subject: a.so("subject", 200).trim(), since: k.now - a.n("days", 1, 365) * 86_400_000 }; };
+/** Every mailbox the person who asks may look after, twenty at a time. */
+async function overBoxes(k: Kit, f: (b: MailboxInfo, box: Far<Mailbox>) => Promise<void>): Promise<void> { const d = await k.co.duty(k.who.person), l = (await k.co.mailboxes()).filter((b) => b.state !== "closed" && (!d.only.length || d.only.includes(domainOf(b.address)))); for (let i = 0; i < l.length; i += 20) await Promise.all(l.slice(i, i + 20).map((b) => f(b, k.w.mailbox(k.who.company, b.id)))); }
 /** What someone else may see of an event: that the time is taken, and more only when it is not private and they were given more. */
 const shy = (e: Show, may: CalMay): Show => may === "busy" || e.secret ? { ...e, id: "", uid: "", title: "", place: "", link: "", by: null, guests: 0, remind: [], family: "" } : { ...e, family: "" };
 /** Where an event lies, and whether this mailbox may look or write there. */
@@ -354,6 +402,11 @@ async function invited(k: Kit, m: MessageRow, raw: Uint8Array | null): Promise<u
 const colleagues = async (k: Kit): Promise<{ name: string; address: string }[]> => { const [boxes, teams] = await Promise.all([k.co.mailboxes(), k.co.teams()]); return [...boxes.filter((b) => b.kind !== "machine" && b.state === "on" && b.id !== k.info.id), ...teams].map((b) => ({ name: b.name, address: b.address })).sort((a, b) => a.name.localeCompare(b.name)); };
 const gb = (n: number | null): number | null => n === null ? null : n * 1024 ** 3, big = (k: Kit): Far<Shares> => k.w.shares(k.who.company, k.info.id), fileLink = (box: string, id: string, path: string): string => `/api/file?box=${encodeURIComponent(box)}&id=${encodeURIComponent(id)}&path=${encodeURIComponent(path)}`;
 async function picture(k: Kit, a: Read): Promise<string | null> { if (!a.has("picture")) return null; const b = Uint8Array.from(atob(a.s("picture", 7_000_000)), (c) => c.charCodeAt(0)); return k.keep.savePicture(readPicture(b, PHOTO_MOST).bytes); }
+/** What goes into the record of actions: everything that changes how the company's mail is run, and what a person does to their own sign-in, or to who and what else gets their mail. */
+const WATCHED = ["me.device.out", "me.out.everywhere", "me.password", "me.codes", "me.way.remove", "me.back", "me.back.stop", "me.totp.finish", "me.key.finish", "rules.add", "rules.change", "rules.drop", "cal.share", "files.door", "files.link", "copy", "many.start", "help.give", "help.take", "hand.done"];
+export const noted = (name: string): boolean => name.startsWith("run.") ? RUNS[name]?.look !== true : WATCHED.includes(name);
+/** The name of what an action made, when it says so itself. */
+const madeOf = (v: unknown): Record<string, string> => { const id = v && typeof v === "object" && !Array.isArray(v) ? (v as { id?: unknown }).id : undefined; return typeof id === "string" ? { id: id.slice(0, 100) } : {}; };
 /** Logins lie in 256 places, by the letters of their name, so no single one ever has to serve everybody. */
 export const shardOf = async (name: string): Promise<string> => (await sha256Hex(utf8(name))).slice(0, 2);
 /** What a tier has, by the plan. The group's own app has no tiers. */
@@ -375,6 +428,7 @@ export class Api {
     this.calls = { ...CALLS }; for (const [n, c] of Object.entries(extra)) { if (this.calls[n]) throw new Error(`${n} is there already`); this.calls[n] = c; }
     for (const [n, c] of Object.entries(this.calls)) { const f = FUNCTIONS[c.fn]; if (kind === "sold" ? !f : f?.for === "sold") throw new Error(`${n} (${c.fn}) has no place in this app`); }
   }
+  /** Calls of this app that run a company, for the tests: each one must have its place in the roles. */ get running(): string[] { return Object.entries(this.calls).filter(([, c]) => c.may === "run" || c.may === "own").map(([n]) => n); }
   names(): string[] { return [...DOOR, ...Object.keys(this.calls), "me.totp.start", "me.totp.finish", "me.key.start", "me.key.finish"].sort(); }
   async ask(q: Asked, own?: Call): Promise<Given> {
     if (!own && VISIT.includes(q.name)) return this.visit(q.name, q.args); try { return await this.answer(q, own); } catch (e) { return this.refused(e); }
@@ -387,11 +441,11 @@ export class Api {
   private async answer(q: Asked, own?: Call): Promise<Given> {
     const a = new Read(q.args), now = this.w.now(); if (!own && DOOR.includes(q.name)) return this.door(q.name, a, q.where, now);
     const shard = q.token.slice(0, 2), si = this.w.signin(/^[0-9a-f]{2}$/.test(shard) ? shard : "00"), who = /^[0-9a-f]{2}\.[0-9a-f]{64}$/.test(q.token) ? await si.session(q.token.slice(3), now) : null; need(who, "signed_out"); const s = who!; need(!s.setup || SETUP.includes(q.name), "second_step_first");
-    if (q.name.startsWith("me.totp.") || q.name.startsWith("me.key.")) { const v = await this.ways(q.name, si, s, a, now); await this.warnings(si); return { status: 200, body: { v: v ?? null } }; }
+    if (q.name.startsWith("me.totp.") || q.name.startsWith("me.key.")) { const v = await this.ways(q.name, si, s, a, now); if (noted(q.name)) await this.note(this.w.company(s.company), { who: s.person, what: q.name, about: {}, device: s.device }, now); await this.warnings(si); return { status: 200, body: { v: v ?? null } }; }
     const c = own ?? (Object.prototype.hasOwnProperty.call(this.calls, q.name) ? this.calls[q.name] : undefined); need(c, "not_there", q.name); const co = this.w.company(s.company), tier = this.kind === "own" ? null : await this.w.tier(s.company); allowed(c!.fn, tier);
-    let info: MailboxInfo | null = null; if (c!.may === "read" || c!.may === "answer" || c!.may === "manage") { const id = a.s("box", 100); need(await co.may(s.person, id, c!.may), "not_yours"); info = await co.mailbox(id); need(info.state !== "closed", "not_yours"); } else if (c!.may !== "me") { const r = await co.admin(s.person); need(r === "owner" || (r === "admin" && c!.may === "run"), "owner_only"); }
+    let info: MailboxInfo | null = null; if (c!.may === "read" || c!.may === "answer" || c!.may === "manage") { const id = a.s("box", 100); need(await co.mayNow(s.person, id, c!.may, now), "not_yours"); info = await co.mailbox(id); need(info.state !== "closed", "not_yours"); } else if (c!.may !== "me") { const no = c!.may === "own" ? await co.admin(s.person) === "owner" ? "" : "owner_only" : await co.whyNot(s.person, q.name, touchOf(q.name, q.args)); if (no) { await this.note(co, { who: s.person, what: "refused", about: { ...factsOf(q.args), call: q.name }, device: s.device }, now); throw new MailError(no); } }
     const most = (k: keyof typeof TIER_LIMITS): number | null => tier === null ? null : TIER_LIMITS[k][tier]!, k: Kit = { w: this.w, who: s, si, co, info: info as MailboxInfo, box: (info ? this.w.mailbox(s.company, info.id) : null) as Far<Mailbox>, keep: this.w.keeper(s.company, info?.branch ?? "main"), now, tier, where: q.where, most };
-    if (c!.sure) await si.usePass(s, c!.sure, now); const v = await c!.run(k, a); if (q.name.startsWith("me.") || q.name.startsWith("run.person")) await this.warnings(si); return { status: 200, body: { v: v ?? null }, ...(q.name === "me.out" || (q.name === "me.out.everywhere" && a.b("here_too")) ? { token: "" } : {}) };
+    if (c!.sure) await si.usePass(s, c!.sure, now); const v = await c!.run(k, a); if (noted(q.name)) await this.note(co, { who: s.person, what: q.name, about: { ...factsOf(q.args), ...madeOf(v) }, device: s.device }, now); if (q.name.startsWith("me.") || q.name.startsWith("run.person")) await this.warnings(si); return { status: 200, body: { v: v ?? null }, ...(q.name === "me.out" || (q.name === "me.out.everywhere" && a.b("here_too")) ? { token: "" } : {}) };
   }
   private async ways(name: string, si: Far<SignIn>, s: Session, a: Read, now: number): Promise<unknown> { allowed("two_step_sign_in", null); if (name === "me.totp.start") return si.startTotp(s, now); if (name === "me.totp.finish") return { codes: await si.finishTotp(s, a.s("code", 20), now) }; if (name === "me.key.start") return si.startKey(s, now); if (name === "me.key.finish") return { codes: await si.finishKey(s, a.o("key", 50_000), a.so("name", 60), now) }; throw new MailError("not_there", name); }
   private async door(name: string, a: Read, w: Where, now: number): Promise<Given> {
@@ -406,8 +460,14 @@ export class Api {
       case "in.lost": { const r = await si.lost(a.s("name", 320), a.has("backup") ? { backup: a.s("backup", 40) } : "address", w, now); if (r.send) await this.w.wayBack(r.send.to, `${at}.${r.send.code}`, r.opens); g = { status: 200, body: { v: { place: at, code: r.code, opens: r.opens } } }; break; }
       default: { const r = await si.back(a.s("code", 100), a.s("password", 2000), w, now); g = r.next === "in" ? into(r.open) : { status: 200, body: { v: { ...r, ways: ["passkey", "totp", "backup"], place: at } } }; }
     }
+    if (g.token) { const d = this.w.signin(g.token.slice(0, 2)), who = await d.session(g.token.slice(3), now); if (who) await this.note(this.w.company(who.company), { who: who.person, what: name, about: {}, device: who.device }, now); }
     await this.warnings(si); return g;
   }
+  /** One line in the company's record of actions, and on to its own security system when it has one. That never holds up the person: what can't be handed on now goes with the next line. */
+  private async note(co: Far<Company>, d: Doneness, now: number): Promise<void> {
+    await co.note(d, now); try { const l = await co.toHand(now); if (l) await this.hand(co, l, now); } catch (e) { this.w.broke("onward", e); }
+  }
+  private async hand(co: Far<Company>, l: { url: string; secret: string; upto: number; body: string }, now: number): Promise<boolean> { let n = 0; try { n = mayAsk(l.url) ? await this.w.poster(l.url, "application/json", l.body, { "x-mail-signature": `sha256=${await signedWith(l.secret, l.body)}` }) : 0; } catch { /* the other side did not answer */ } const ok = n >= 200 && n < 300; await co.handed(l.upto, ok, ok ? "" : n ? `answer_${n}` : "no_answer", now); return ok; }
   /** Every warning goes to each mailbox that is the person's own, never to one they share. One that can't be put away now stays and is tried again at the next call and by the clock. */
   async warnings(si: Far<SignIn>): Promise<number> { let n = 0; for (const t of await si.toTell()) { try { for (const id of await this.w.company(t.company).ownBoxes(t.person)) await this.w.warn(t.company, id, `${t.login}-${t.n}`, t); await si.told(t.n); n++; } catch (e) { this.w.broke("warning", e); break; } } return n; }
 

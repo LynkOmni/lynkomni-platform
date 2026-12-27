@@ -150,7 +150,7 @@ export function cloudProof(raw: Uint8Array): Proof {
 }
 /** Pictures from outside. The cloud itself lets a worker reach only the open internet; the address is checked by us as well before it comes here. */
 export const cloudFetcher: Fetcher = async (url, most) => { const r = await fetch(url, { redirect: "manual", headers: { accept: "image/*", "user-agent": "Mozilla/5.0" }, signal: AbortSignal.timeout(10_000) }); return { status: r.status, to: r.headers.get("location") ?? "", bytes: r.status === 200 ? await readUpTo(r.body, most) : new Uint8Array() }; };
-export const cloudPoster: Poster = async (url, type, body) => { const r = await fetch(url, { method: "POST", redirect: "manual", headers: { "content-type": type, "user-agent": "Mozilla/5.0" }, body, signal: AbortSignal.timeout(15_000) }); await r.body?.cancel(); return r.status; };
+export const cloudPoster: Poster = async (url, type, body, more = {}) => { const r = await fetch(url, { method: "POST", redirect: "manual", headers: { ...more, "content-type": type, "user-agent": "Mozilla/5.0" }, body, signal: AbortSignal.timeout(15_000) }); await r.body?.cancel(); return r.status; };
 let front: { env: Env; made: Promise<Front> } | null = null;
 function frontOf(env: Env): Promise<Front> {
   if (front?.env.SITE === env.SITE && front?.env.KIND === env.KIND) return front!.made; const site = env.SITE!, app = env.APP ?? "Mail", w = world(env);

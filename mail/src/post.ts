@@ -15,9 +15,12 @@ import { PHOTO_MOST, readPicture } from "./picture.js";
 import { judge, looksLikeBill } from "./guard.js";
 import { buildMail } from "./build.js";
 import { domainOf, plain, type Person } from "./address.js";
+import { doingsOf, flowFor, type FlowDo } from "./house.js";
 
 /** The same thing, somewhere else: on Cloudflare every mailbox and company is a small machine of its own, so each call is a message. */
 export type Far<T> = { [K in keyof T as T[K] extends (...a: never[]) => unknown ? K : never]: T[K] extends (...a: infer A) => infer R ? (...a: A) => Promise<Awaited<R>> : never };
+/** What one letter would meet on its way out of the company. */
+export async function wayOut(co: Far<Company>, l: { from: string; name: string; to: Person[]; cc: Person[]; subject: string; words: string; files: { name: string; inline?: boolean; size: number }[]; all: string[] }): Promise<FlowDo[]> { const flows = (await co.flows()).filter((f) => f.on && f.way === "out"); return flows.length ? doingsOf(flowFor(flows, "out", { from: { name: l.name, address: l.from }, to: l.to, cc: l.cc, subject: l.subject, words: l.words, files: l.files, size: l.files.reduce((t, f) => t + f.size, l.words.length), list: "", machine: "" }, (await co.domains()).map((d) => d.name), l.all)) : []; }
 /** Mail that leaves for the rest of the world. `key` names it, and the same key is never sent twice. */
 export interface Outgoing { key: string; mailbox: string; from: string; to: string[]; raw: Uint8Array }
 export interface World {
@@ -26,11 +29,12 @@ export interface World {
   /** The help desk of this mailbox's business. Null when it has none, or its plan has no tickets; an error when it can't be reached just now, and then it is asked again. */
   desk?(company: string, mailbox: string): Promise<HelpDesk | null>;
   /** The web address of this app, for the links in emails. */ site?: string;
+  /** How many days this company's plan keeps the record of actions; null: always. */ recordDays?(company: string): Promise<number | null>;
   /** Tells the host that this mailbox has work to do now. */
   wake(company: string, mailbox: string): Promise<void>;
 }
 export interface Incoming { from: string; to: string[]; raw: Uint8Array; proof: Proof; at: number }
-export type Reply = { ok: true; family: string; copies: number } | { ok: false; again: boolean; code: number; why: "unknown" | "too_large" | "loop" | "busy" | "nobody"; text: string };
+export type Reply = { ok: true; family: string; copies: number } | { ok: false; again: boolean; code: number; why: "unknown" | "too_large" | "loop" | "busy" | "nobody" | "rule"; text: string };
 const no = (code: number, why: Exclude<Reply, { ok: true }>["why"], text: string): Reply => ({ ok: false, again: code < 500, code, why, text });
 export const MAX_MAIL = 40 * 1024 * 1024;
 
@@ -46,7 +50,7 @@ export class PostRoom {
   async receive(m: Incoming): Promise<Reply> {
     if (m.raw.length > this.largest) return no(552, "too_large", "This email is too large. Please send the files as a link.");
     try {
-      const homes = new Map<string, { boxes: Map<string, { box: MailboxInfo; wroteTo: string }>; outside: Map<string, string> }>(); let found = false;
+      const homes = new Map<string, { boxes: Map<string, { box: MailboxInfo; wroteTo: string; copy?: boolean }>; outside: Map<string, string> }>(); let found = false;
       for (const to of new Set(m.to.map((x) => plain(x)).filter(Boolean))) {
         const c = await this.w.registry().companyOf(to); if (!c) continue;
         const r = await this.w.company(c).route(to); if (!r.found) continue; found = true;
@@ -59,12 +63,16 @@ export class PostRoom {
       if (hops > MAX_HOPS) return no(554, "loop", "This email has gone round in a circle.");
       let copies = 0;
       for (const [c, h] of homes) {
-        const co = this.w.company(c), mine = (await co.domains()).map((d) => d.name), says = judge(parcel, mine), bill = looksLikeBill(parcel);
+        const co = this.w.company(c), mine = (await co.domains()).map((d) => d.name); let says = judge(parcel, mine); const bill = looksLikeBill(parcel);
         if (parcel.proof.dmarc === "error" && says.why === "fake_ours") return no(451, "busy", "We can't check this sender just now. Please try again in a few minutes.");
+        const flows = await co.flows(), then = flows.length ? doingsOf(flowFor(flows, "in", { ...parcel, machine: parcel.machine }, mine, [])) : [], stop = then.find((d): d is FlowDo & { do: "refuse" } => d.do === "refuse");
+        if (stop && homes.size === 1) return no(550, "rule", stop.text);                                    // when other companies are waiting for the same email, it is put away here instead, and nobody else loses it
+        if (says.place === "inbox" && (stop || then.some((d) => d.do === "spam"))) says = { place: "spam", why: "company_rule" };
+        if (says.place === "inbox") for (const d of then) if (d.do === "copy" || d.do === "route") { const to = (await co.route(d.to)).boxes; if (!to.length) continue; if (d.do === "route") h.boxes.clear(); for (const box of to) if (!h.boxes.has(box.id)) h.boxes.set(box.id, { box, wroteTo: d.to, copy: d.do === "copy" }); }
         const desk = [...h.boxes.values()].find((b) => b.box.kind === "desk")?.box.id;              // a help desk gives the one answer itself
         if (desk) await co.claim(`answer:${parcel.family}`, desk, m.at);
-        for (const { box, wroteTo } of h.boxes.values()) {
-          const got = await this.keep(c, box, m.raw, parcel, { ...says, wroteTo, steps: await co.stepsFrom(box.id), path: passed, up: "", answered: desk !== undefined, bill, mine: await co.addressesOf(box.id), now: m.at });
+        for (const { box, wroteTo, copy } of h.boxes.values()) {
+          const got = await this.keep(c, box, m.raw, parcel, { ...says, wroteTo, steps: await co.stepsFrom(box.id), path: passed, up: "", answered: desk !== undefined || copy === true, bill, mine: await co.addressesOf(box.id), now: m.at });
           copies++; if (got) await this.w.wake(c, box.id);
         }
         for (const [o] of h.outside) if (says.place === "inbox") await this.w.send(c, { key: `team:${parcel.family}:${o}`, mailbox: "", from: "", to: [o], raw: addTop(m.raw, [`${PASSED}: ${[...passed, ...h.boxes.keys()].join(" ")}`]) });
@@ -111,6 +119,10 @@ export class PostRoom {
         const raw = buildMail({ from: who, to: [to], subject: a.subject || `Re: ${m.subject}`, text: [text, sig?.text].filter(Boolean).join("\n\n"), ...(page ? { html: page + (sig?.html ? `<br>${sig.html}` : "") } : {}), files: page ? sig?.files ?? [] : [], date: now, mid: `auto.${family}@${domainOf(as)}`, refs: [...m.info.refs, m.info.mid], more: [["Auto-Submitted", "auto-replied"], ["X-Auto-Response-Suppress", "All"], ["Precedence", "auto_reply"]] });
         await this.w.send(c, { key: `auto:${family}`, mailbox: me.id, from: "", to: [to.address], raw }); return [];
       }
+      case "day": {                                                     // once a day, each mailbox at its own minute of the night
+        const n = await box.clearOld(await co.keepFor(me.id), now); if (n) await co.note({ who: "", what: "kept.over", about: { mailbox: me.id, count: String(n) }, device: "" }, now); if (n >= 3000) { await box.dayDone(now, true); return []; }
+        await co.told(me.id, await box.figures(now), now); if (await co.claim(`tidy:${Math.floor(now / 86_400_000)}`, me.id, now)) await co.tidy(now, (await this.w.recordDays?.(c)) ?? null); await box.dayDone(now); return [];
+      }
       case "learn": { const m = await box.message(family), raw = m ? await k.read(m.raw) : null; if (m && raw) { const mail = readMail(raw); await box.learn(family, m.subject, mail.text.trim() ? mail.text : htmlWords(mail.html), d["as"] === "bad" ? "bad" : "good", now); } return []; }
       case "read": {
         const m = await box.message(family), raw = m ? await k.read(m.raw) : null; if (!raw) return []; const out: { name: string; text: string }[] = [];
@@ -134,18 +146,22 @@ export class PostRoom {
         const w = l.letter, from = plain(w.from), files: { name: string; type: string; bytes: Uint8Array; cid?: string }[] = [];
         for (const f of w.files) { const bytes = await k.readFile(f.key); if (!bytes) throw new MailError("file_missing", f.name); files.push({ name: f.name, type: f.type, bytes, ...(f.cid ? { cid: f.cid } : {}) }); }
         const secret = await co.isHidden(from);                                                     // an address without a name stays without one
-        const sig = w.signature === "" || secret && w.signature === undefined ? null : await this.signature(c, me, box, k, from, l.who, w.answers !== "", w.signature), own = w.text || htmlWords(w.html), text = [own, sig?.text, w.quote?.text].filter(Boolean).join("\n\n"); files.push(...(sig && !w.plain ? sig.files : []));
-        const page = (h: string): string => clean(h, { keepCid: true, pictures: "show", via: (u) => u }).html, foot = w.stop ? { text: `\n\n--\n${w.stop.why}\n${w.stop.stop}: ${w.stop.link}`, html: `<div style="margin-top:24px;font-size:12px;color:#5b6472">${escapeText(w.stop.why)} <a href="${escapeText(w.stop.link)}" style="color:#5b6472">${escapeText(w.stop.stop)}</a></div>` } : null, html = w.plain || !(w.html || sig?.html || w.quote?.html) ? "" : [w.html ? page(w.html) : `<div style="white-space:pre-wrap">${escapeText(own)}</div>`, sig?.html, w.quote?.html ? page(w.quote.html) : w.quote?.text ? `<div style="white-space:pre-wrap">${escapeText(w.quote.text)}</div>` : ""].filter(Boolean).join("<br>");
+        const sig = w.signature === "" || secret && w.signature === undefined ? null : await this.signature(c, me, box, k, from, l.who, w.answers !== "", w.signature), own = w.text || htmlWords(w.html); files.push(...(sig && !w.plain ? sig.files : []));
+        const then = await wayOut(co, { from, name: me.name, to: w.to, cc: w.cc, subject: w.subject, words: own, files: files.map((f) => ({ name: f.name, inline: f.cid !== undefined, size: f.bytes.length })), all: addressesIn(w) });
+        const feet = then.flatMap((d) => d.do === "footer" && !(w.quote?.text ?? "").includes(d.text.split("\n")[0]!) ? [d.text] : []), under = feet.length ? `<div style="margin-top:16px;font-size:12px;color:#5b6472;white-space:pre-wrap">${escapeText(feet.join("\n\n"))}</div>` : "";           // once in a conversation is enough
+        const text = [own, sig?.text, ...feet, w.quote?.text].filter(Boolean).join("\n\n"), stop = then.find((d): d is FlowDo & { do: "refuse" } => d.do === "refuse");
+        const page = (h: string): string => clean(h, { keepCid: true, pictures: "show", via: (u) => u }).html, foot = w.stop ? { text: `\n\n--\n${w.stop.why}\n${w.stop.stop}: ${w.stop.link}`, html: `<div style="margin-top:24px;font-size:12px;color:#5b6472">${escapeText(w.stop.why)} <a href="${escapeText(w.stop.link)}" style="color:#5b6472">${escapeText(w.stop.stop)}</a></div>` } : null, html = w.plain || !(w.html || sig?.html || w.quote?.html) ? "" : [w.html ? page(w.html) : `<div style="white-space:pre-wrap">${escapeText(own)}</div>`, sig?.html, under, w.quote?.html ? page(w.quote.html) : w.quote?.text ? `<div style="white-space:pre-wrap">${escapeText(w.quote.text)}</div>` : ""].filter(Boolean).join("<br>");
         const raw = buildMail({ from: { name: w.name || (secret ? "" : me.name), address: from }, to: w.to, cc: w.cc, replyTo: w.replyTo, subject: me.kind === "desk" && w.answers ? withTicket(w.subject, await box.ticketOf(w.answers)) : w.subject, text: text + (foot?.text ?? ""), ...(html ? { html: html + (foot?.html ?? "") } : {}), ...(w.stop ? { more: [["List-Unsubscribe", `<${w.stop.link}>`], ["List-Unsubscribe-Post", "List-Unsubscribe=One-Click"], ["Precedence", "bulk"]] as [string, string][] } : {}), ...(w.calendar ? { calendar: w.calendar } : {}), date: l.due ?? now, mid: `${l.id}@${domainOf(from)}`, refs: w.refs, files });
         const proof: Proof = { ...NO_PROOF, spf: "pass", dkim: "pass", dmarc: "pass", seals: [domainOf(from)] }, { parcel } = await toParcel(raw, from, proof, now), key = k.key(parcel.family);
         await k.hold(key, me.id, now); await k.save(key, raw); await box.keepOwn({ ...parcel, raw: key }, now, w.answers ? { id: w.answers, who: l.who } : undefined);
         const seen = new Set([...w.to, ...w.cc].map((p) => plain(p.address))), trips: Trip[] = [], here: string[] = [], far: string[] = [];
         for (const a of addressesIn(w)) {
-          const hidden = !seen.has(a), ours = (await this.w.registry().companyOf(a)) !== null;
+          const hidden = !seen.has(a); if (stop) { trips.push({ address: a, hidden, state: "refused", code: 550, words: `company_rule ${stop.text}` }); continue; } const ours = (await this.w.registry().companyOf(a)) !== null;
           if (!ours) { far.push(a); trips.push({ address: a, hidden, state: "going" }); } else if (await this.knows(a)) { here.push(a); trips.push({ address: a, hidden, state: "there" }); } else trips.push({ address: a, hidden, state: "refused", code: 550, words: "There is no such address here." });
         }
         if (here.length) { const r = await this.receive({ from, to: here, raw, proof, at: now }); if (!r.ok) throw new MailError(r.why, r.text); }      // people on the same system get it at once, without leaving the house
         if (far.length) await this.w.send(c, { key: `post:${parcel.family}`, mailbox: me.id, from, to: far, raw });
+        if (!stop) for (const d of then) if (d.do === "copy" && !here.includes(d.to)) await this.receive({ from, to: [d.to], raw, proof, at: now });
         await box.leftNow(l.id, parcel.family, [], now, l.who); await box.news(parcel.family, trips, now); return [];
       }
       case "climb": {

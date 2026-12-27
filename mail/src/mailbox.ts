@@ -16,7 +16,7 @@ import { emptyFor, letterFor, Masses, PACE, AT_ONCE, type Going, type Limited, t
 import { Todo, type Jot, type List, type Task, type TaskIn } from "./todo.js"; import { Diary, type Cal, type Changed, type Invited, type Plan, type Scope, type Show, type Whole } from "./diary.js"; import { writeIcs, type Happening, type IcsFile, type Method } from "./ics.js";
 import { Pays, paysIn, type Money, type PayTo } from "./money.js";
 import { decide, type Condition, type Doing, type Rule } from "./rules.js";
-import { MailError, type Step } from "./company.js";
+import { MailError, type Step } from "./company.js"; import type { Figures, Keep } from "./house.js";
 import { domainOf, plain, type Person } from "./address.js";
 import { randomName, utf8 } from "./bytes.js";
 import { checkDesign, type Design, type Signature } from "./signature.js";
@@ -34,10 +34,15 @@ export interface Arrival {
   /** Addresses of people here who have the name the sender uses. */ namesakes?: string[]; /** A help mailbox: its help desk gives each email from a person a ticket number. */ desk?: boolean; answered: boolean; bill: boolean; mine: string[]; now: number;    // an automatic answer was given already; it is a bill; the addresses of this mailbox
 }
 export interface Delivered { fresh: boolean; place: Place; id: string; jobs: number }
-export type JobKind = "climb" | "answer" | "mark" | "alert" | "drop" | "post" | "files" | "ticket" | "learn" | "read" | "mass" | "invite" | "ring";
+export type JobKind = "climb" | "answer" | "mark" | "alert" | "drop" | "post" | "files" | "ticket" | "learn" | "read" | "mass" | "invite" | "ring" | "day";
 /** Who changes the calendar, and what the invited read in their own words. */
 export interface CalHow { me: Person; mine: string[]; who: string; now: number; free?: string[]; limits?: SendLimits; /** Nobody is told. */ quiet?: boolean; note?: string; say?: Partial<Record<Method, { subject: string; text: string }>> }
 export interface Job { n: number; key: string; kind: JobKind; data: Record<string, unknown>; tries: number }
+/** Which emails are taken back: of one address or a whole domain (as @name), since a moment, perhaps only with these words in the subject. */
+export interface PullAsk { from: string; subject: string; since: number }
+interface OpenRow { id: string; thread: number; at: number; from: Person; subject: string }
+/** What is still open in a mailbox. */
+export interface Unfinished { waiting: { count: number; rows: OpenRow[] }; later: { id: string; due: number; subject: string; to: string[] }[]; reminders: OpenRow[]; tasks: { id: string; title: string; due: number | null }[]; events: { id: string; title: string; start: number; day: boolean }[] }
 export interface NewRule { name: string; when: Condition[]; then: Doing[]; all?: boolean; stop?: boolean; on?: boolean }
 export interface AutoReply { on: boolean; from: number | null; until: number | null; subject: string; text: string; html: string; again_days: number; known_only: boolean; /** Other words for people of the same company. */ inside: string }
 export interface MessageRow { code: string; ticket: string; /** The file the words were found in. */ file?: string;
@@ -260,7 +265,7 @@ export class Mailbox {
       this.settle([thread, ...met.slice(0, 20).flatMap((a) => this.inboxOf(a))]); return p.family;
     });
   }
-  private insert(n: number, p: Parcel, info: MessageInfo, x: { thread: number; place: Place; mine: number; read: number; star: number; pin: number; gone: number | null; wroteTo: string; at: number; tab?: string }): void {
+  private insert(n: number, p: Parcel, info: MessageInfo, x: { thread: number; place: Place; mine: number; read: number; star: number; pin: number; gone: number | null; wroteTo: string; at: number; tab?: string }): void { this.daily(x.at);
     const files = p.files.filter((f) => !f.inline || !f.type.startsWith("image/"));
     this.s.run("INSERT INTO messages (n, id, thread, at, date, place, mine, read, star, pin, gone_at, size, files, from_name, from_address, subject, preview, raw, wrote_to, info, tab) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
       n, p.family, x.thread, x.at, p.date, x.place, x.mine, x.read, x.star, x.pin, x.gone, p.size, files.length, p.from.name, p.from.address, p.subject, p.preview, p.raw, JSON.stringify(x.wroteTo ? [x.wroteTo] : []), JSON.stringify(info), x.tab ?? "main");
@@ -774,6 +779,50 @@ export class Mailbox {
   setTicket(family: string, number: string, now: number): void { const m = one<{ thread: number }>(this.s, "SELECT thread FROM messages WHERE id = ?", family); if (m) this.s.run("INSERT INTO tickets (thread, number, at) VALUES (?, ?, ?) ON CONFLICT (thread) DO UPDATE SET number = excluded.number, at = excluded.at", m.thread, number, now); }
   private ticket(thread: number): string { return one<{ number: string }>(this.s, "SELECT number FROM tickets WHERE thread = ?", thread)?.number ?? ""; }
   stuck(): { key: string; error: string }[] { return this.s.all("SELECT key, error FROM jobs WHERE state = 'stuck' ORDER BY n"); }
+  // ---- once a day ------------------------------------------------------------------------------------------------------------------------
+  /** Writes down tomorrow's round: the figures of the day and the company's keeping rules. Each mailbox has its own minute in the night, so a large company is not counted all at once. */
+  private daily(now: number): void { const day = Math.floor(now / DAY); let x = 0; for (const c of this.id) x = (x * 31 + c.charCodeAt(0)) % 14_400_000; if (!one(this.s, "SELECT 1 FROM jobs WHERE key = ?", `day:${day + 1}`)) this.job("day", `day:${day + 1}`, {}, (day + 1) * DAY + x); }
+  /** What happened on each day since the last time it was told, up to forty days back. Only numbers. */
+  figures(now: number): ({ day: number } & Figures)[] {
+    const today = Math.floor(now / DAY), first = one<{ n: number | null }>(this.s, "SELECT min(n) n FROM messages")!.n, from = first === null ? today : Math.max(today - 40, Math.floor(first / DAY), Math.min(today - 1, this.get("told_day", today - 40))), all = one<{ size: number | null; count: number }>(this.s, "SELECT sum(size) size, count(*) count FROM messages")!, out: ({ day: number } & Figures)[] = [];
+    const n = new Map(this.s.all<{ day: number; came: number; went: number; spam: number }>("SELECT at / 86400000 day, sum(mine = 0) came, sum(mine) went, sum(place = 'spam') spam FROM messages WHERE n >= ? AND n < ? GROUP BY 1", from * DAY, today * DAY).map((r) => [Math.floor(r.day), r])), bad = new Map(this.s.all<{ day: number; n: number }>("SELECT at / 86400000 day, count(*) n FROM trips WHERE state = 'refused' AND at >= ? AND at < ? GROUP BY 1", from * DAY, today * DAY).map((r) => [Math.floor(r.day), r.n]));
+    for (let d = from; d < today; d++) { const r = n.get(d); out.push({ day: d, came: r?.came ?? 0, went: r?.went ?? 0, spam: r?.spam ?? 0, failed: bad.get(d) ?? 0, size: all.size ?? 0, count: all.count }); } this.set("told_day", today - 1); return out;
+  }
+  dayDone(now: number, more = false): void { if (more) this.job("day", `day:more:${now}`, {}, now + 60_000); else if (one(this.s, "SELECT 1 FROM messages LIMIT 1")) this.daily(now); }
+  /** Puts emails whose time is over into the trash, where they stay the usual days, so a rule made by mistake can be put right. The rule for everything speaks only about what no other rule speaks about; of several others the longest counts. */
+  clearOld(rules: Keep[], now: number, most = 3000): number {
+    if (!rules.length) return 0; const fit = (k: Keep): { sql: string; v: Value[] } => {
+      switch (k.what) {
+        case "sent": return { sql: "mine = 1", v: [] }; case "received": return { sql: "mine = 0", v: [] }; case "bills": return { sql: "coalesce(json_extract(info, '$.bill'), 0) = 1", v: [] };
+        case "news": return { sql: "mine = 0 AND (coalesce(json_extract(info, '$.list'), '') != '' OR json_extract(info, '$.machine') IN ('bulk', 'list'))", v: [] };
+        case "from": return k.value.startsWith("@") ? { sql: "substr(from_address, -length(?)) = ?", v: [k.value, k.value] } : { sql: "from_address = ?", v: [k.value] }; default: return { sql: "1 = 1", v: [] };
+      }
+    }, own = rules.filter((k) => k.what !== "all"), cut = (k: Keep): number => now - k.days * DAY;
+    return this.s.tx(() => {
+      const threads = new Set<number>(); let count = 0;
+      for (const k of rules) {
+        const f = fit(k), others = own.filter((o) => o !== k), not = others.map((o) => { const x = fit(o); return k.what === "all" ? { sql: `AND NOT (${x.sql})`, v: x.v } : { sql: `AND NOT ((${x.sql}) AND n >= ?)`, v: [...x.v, cut(o)] }; });
+        const rows = this.s.all<{ n: number; thread: number }>(`SELECT n, thread FROM messages WHERE n < ? AND place NOT IN ('trash', 'spam') AND (${f.sql}) ${k.stars ? "AND star = 0" : ""} ${not.map((x) => x.sql).join(" ")} ORDER BY n LIMIT ?`, cut(k), ...f.v, ...not.flatMap((x) => x.v), Math.max(0, most - count));
+        for (const r of rows) { this.s.run("UPDATE messages SET place = 'trash', wake = NULL, gone_at = ? WHERE n = ?", now, r.n); threads.add(r.thread); count++; }
+      }
+      this.settle([...threads]); return count;
+    });
+  }
+  // ---- taking a bad email back out of every mailbox ----------------------------------------------------------------------------------------
+  private ofSender(x: PullAsk): { sql: string; v: Value[] } { const a = x.from.startsWith("@") ? { sql: "substr(from_address, -length(?)) = ?", v: [x.from, x.from] } : { sql: "from_address = ?", v: [x.from] }; return { sql: `mine = 0 AND n >= ? AND ${a.sql}${x.subject ? " AND subject LIKE ? ESCAPE '!'" : ""}`, v: [x.since, ...a.v, ...(x.subject ? [`%${x.subject.replace(/[!%_]/g, "!$&")}%`] : [])] }; }
+  /** How many emails of this sender lie here and how many were opened. Never what is in them. */
+  pullLook(x: PullAsk): { count: number; opened: number; last: number } { const f = this.ofSender(x), r = one<{ c: number; o: number | null; l: number | null }>(this.s, `SELECT count(*) c, sum(read) o, max(at) l FROM messages WHERE ${f.sql} AND place NOT IN ('trash', 'spam')`, ...f.v)!; return { count: r.c, opened: r.o ?? 0, last: r.l ?? 0 }; }
+  pull(x: PullAsk, now: number): number { return this.s.tx(() => { const f = this.ofSender(x), l = this.s.all<{ n: number; thread: number }>(`SELECT n, thread FROM messages WHERE ${f.sql} AND place NOT IN ('trash', 'spam') LIMIT 5000`, ...f.v); for (const r of l) this.s.run("UPDATE messages SET place = 'spam', wake = NULL, gone_at = ?, info = json_set(info, '$.why', 'pulled') WHERE n = ?", now, r.n); this.settle(l.map((r) => r.thread)); return l.length; }); }
+  pullBack(x: PullAsk): number { return this.s.tx(() => { const f = this.ofSender(x), l = this.s.all<{ n: number; thread: number }>(`SELECT n, thread FROM messages WHERE ${f.sql} AND place = 'spam' AND json_extract(info, '$.why') = 'pulled' LIMIT 5000`, ...f.v); for (const r of l) this.s.run("UPDATE messages SET place = 'inbox', gone_at = NULL, info = json_set(info, '$.why', '') WHERE n = ?", r.n); this.settle(l.map((r) => r.thread)); return l.length; }); }
+  /** What is still open here, for whoever takes this mailbox over: who waits for an answer, what leaves later, which reminders run, and the tasks and dates ahead. */
+  unfinished(now: number): Unfinished {
+    const row = (r: Row): Unfinished["waiting"]["rows"][number] => ({ id: r["id"] as string, thread: r["thread"] as number, at: r["at"] as number, from: { name: r["from_name"] as string, address: r["from_address"] as string }, subject: r["subject"] as string });
+    const OPEN = "FROM lists l JOIN messages m ON m.n = (SELECT max(x.n) FROM messages x WHERE x.thread = l.thread AND x.place NOT IN ('trash', 'spam')) WHERE l.place = 'inbox' AND m.mine = 0 AND m.answered = 0 AND m.closed = 0 AND coalesce(json_extract(m.info, '$.machine'), '') = ''";
+    return { waiting: { count: one<{ c: number }>(this.s, `SELECT count(*) c ${OPEN}`)!.c, rows: this.s.all(`SELECT m.id, m.thread, m.at, m.from_name, m.from_address, m.subject ${OPEN} ORDER BY m.at LIMIT 20`).map(row) },
+      later: this.letters("waiting", 20).map((l) => ({ id: l.id, due: l.due ?? now, subject: l.letter.subject, to: l.letter.to.map((p) => p.name || p.address).slice(0, 5) })), reminders: this.s.all("SELECT m.id, m.thread, w.due at, m.from_name, m.from_address, m.subject FROM waits w JOIN messages m ON m.id = w.family ORDER BY w.due LIMIT 20").map(row),
+      tasks: this.todo.tasks({ limit: 20 }).map((t) => ({ id: t.id, title: t.title, due: t.due })), events: this.dates.range(now, now + 30 * DAY, {}).filter((e) => !e.secret).slice(0, 20).map((e) => ({ id: e.id, title: e.title, start: e.start, day: e.day })) };
+  }
+
   /** What the clock does: snoozed emails come back, old trash and spam go, finished jobs are forgotten. */
   tick(now: number): { woke: number; gone: number } {
     return this.s.tx(() => {
