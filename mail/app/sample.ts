@@ -97,7 +97,7 @@ export class SampleDoor implements Door {
     else if (place.startsWith("t:")) l = l.filter((c) => c.place === "inbox" && this.tabOf(c) === place.slice(2)); else if (place === "first") l = l.filter((c) => c.place === "inbox" && this.leads(c)); else if (place === "buys") l = l.filter((c) => !["spam", "trash"].includes(c.place) && c.msgs.some((m) => m.cards?.some((x) => ["order", "bill", "parcel"].includes(x.kind)))); else if (place === "out") l = []; else if (place === "waits") l = l.filter((c) => c.waits && c.place !== "trash"); else if (place === "g:me") l = l.filter((c) => c.holder === this.me.name && c.state !== "done"); else if (place === "sent") l = l.filter((c) => c.place === "sent" || (c.place !== "trash" && c.msgs.some((m) => m.from.email === this.me.email))); else l = l.filter((c) => c.place === place);
     if (q) for (const c of l) { const f = c.msgs.flatMap((m) => m.files).find((x) => /^\w{3,}$/.test(q) && INSIDE[x.name]?.toLowerCase().includes(q.toLowerCase())); c.found = f?.name ?? ""; } else for (const c of l) c.found = "";
     if (place === "drafts" && !q) return [...this.drafts.values()].filter((d) => d.box === box).sort((a, b) => b.at - a.at).map((d) => ({ id: d.id, box, subject: d.subject, place: "drafts" as const, labels: [], star: false, unread: false, muted: false, until: 0, way: [], holder: "", answered: "", draft: d.id, msgs: [{ id: d.id, from: this.me, to: d.to.map((e) => who(e, e)), cc: [], at: d.at, html: d.html, designed: false, pictures: 0, files: d.files, proven: "own" as const, warn: "" as const, auto: false }] }));
-    return l.sort((a, b) => last(b) - last(a));
+    return l.sort((a, b) => Number(b.pin ?? false) - Number(a.pin ?? false) || last(b) - last(a));
   }
   private fits(c: Conv, key: string, v: string): boolean {
     const people = (w: Who[]): boolean => w.some((x) => `${x.name} ${x.email}`.toLowerCase().includes(v)), text = `${c.subject} ${c.msgs.map((m) => `${clean(m.html)} ${m.from.name} ${m.from.email} ${m.files.map((f) => `${f.name} ${INSIDE[f.name] ?? ""}`).join(" ")}`).join(" ")}`.toLowerCase();
@@ -107,7 +107,7 @@ export class SampleDoor implements Door {
     const was = this.all.filter((c) => ids.includes(c.id)).map((c) => ({ c, old: { ...c, labels: [...c.labels] } }));
     for (const { c } of was) {
       if (typeof a === "object") { if ("snooze" in a) { c.place = "snoozed"; c.until = a.snooze; } else c.labels = a.on ? [...new Set([...c.labels, a.label])] : c.labels.filter((l) => l !== a.label); continue; }
-      switch (a) { case "archive": case "trash": case "spam": case "inbox": c.place = a; c.until = 0; break; case "read": c.unread = false; break; case "unread": c.unread = true; break; case "star": c.star = true; break; case "unstar": c.star = false; break; case "mute": c.muted = true; c.place = "archive"; break; case "unmute": c.muted = false; break; case "take": c.holder = this.me.name; break; case "leave": c.holder = ""; break; }
+      switch (a) { case "archive": case "trash": case "spam": case "inbox": c.place = a; c.until = 0; break; case "read": c.unread = false; break; case "unread": c.unread = true; break; case "star": c.star = true; break; case "unstar": c.star = false; break; case "mute": c.muted = true; c.place = "archive"; break; case "unmute": c.muted = false; break; case "pin": c.pin = true; break; case "unpin": c.pin = false; break; case "delete": this.all = this.all.filter((x) => x !== c); break; case "take": c.holder = this.me.name; break; case "leave": c.holder = ""; break; }
     }
     this.changed(); return () => { for (const { c, old } of was) Object.assign(c, old); this.changed(); };
   }
@@ -118,6 +118,7 @@ export class SampleDoor implements Door {
   save(d: Draft): void { this.drafts.set(d.id, { ...d }); this.changed(); }
   draft(id: string): Draft | null { return this.drafts.get(id) ?? null; }
   drop(id: string): void { this.drafts.delete(id); this.changed(); }
+  async unplan(id: string): Promise<Draft | null> { const c = this.all.find((x) => x.id === id), m = c?.msgs[0]; if (!c || !m) return null; this.all = this.all.filter((x) => x !== c); const d: Draft = { id: `d-${id}`, box: c.box, to: m.to.map((w) => w.email), cc: m.cc.map((w) => w.email), bcc: [], subject: c.subject, html: m.html, files: m.files, reply: "", at: Date.now() }; this.save(d); return d; }
   send(d: Draft, at: number, wait: number): () => Draft {
     const old = d.reply ? this.one(d.reply) : null, from = this.boxes().find((b) => b.id === d.box) ?? this.boxes()[0]!, people = this.people(), full = (e: string): Who => people.find((p) => p.email === e) ?? who(e, e);
     const msg: Msg = { id: `s${++this.made}`, from: d.box === "me" ? this.me : who(from.name, from.email), to: d.to.map(full), cc: d.cc.map(full), at: at || Date.now(), html: d.html, designed: false, pictures: 0, files: d.files, proven: "own", warn: "", auto: false }; void wait; this.drafts.delete(d.id);

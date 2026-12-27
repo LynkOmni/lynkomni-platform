@@ -1,6 +1,6 @@
 /** Getting in, and keeping it safe: the sign-in screens and the security page of a mailbox. The whole page on a phone, a card in the middle on a tablet, and on a computer or a phone held sideways a wide card with the question on one side and the fields on the other. It keeps nothing: what is typed lives only here until it is sent,
  * and every answer comes from the server's own door (mail/src/api.ts). The rules for passwords, codes and notices are LynkOmni's shared parts. */
-import { codeFieldHtml, wireCodes } from "../../ts/src/codefield.js";
+import { SIDEWAYS } from "./icons.js"; import { codeFieldHtml, wireCodes } from "../../ts/src/codefield.js";
 import { emailFieldHtml, wireEmails } from "../../ts/src/emailfield.js";
 import { noticeHtml, wireNotices, type Notice } from "../../ts/src/errorbox.js";
 import { passwordCheck } from "../../ts/src/waysin.js";
@@ -28,7 +28,7 @@ export abstract class Page {
   protected t = (w: Word, x: Record<string, string | number> = {}): string => this.s(w, x);
   /** A word from LynkOmni's shared lists, there in every language already. */
   protected s = (w: string, x: Record<string, string | number> = {}): string => (this.words[w] ?? w).replace(/\{(\w+)\}/g, (_m, k: string) => String(x[k] ?? ""));
-  protected i(name: string): string { return `<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${this.bag.icons[name] ?? ""}"/></svg>`; }
+  protected i(name: string): string { return `<svg class="i${SIDEWAYS.has(name) ? " side" : ""}" viewBox="0 0 24 24" aria-hidden="true"><path d="${this.bag.icons[name] ?? ""}"/></svg>`; }
   protected btn(act: string, label: string, main = false, x = ""): string { return `<button type="button" class="btn ${main ? "main" : ""}" data-act="${act}" ${x} ${this.busy ? "disabled" : ""}>${this.busy === act ? `<span class="spin" aria-hidden="true"></span>` : ""}${label}</button>`; }
   protected link(act: string, label: string): string { return `<button type="button" class="txt" data-act="${act}">${label}</button>`; }
   protected secret(id: string, label: string, fresh = false): string { return `<div class="lf-field"><label for="${id}">${label}</label><span class="pw"><input id="${id}" class="text lf-in" type="${this.show ? "text" : "password"}" data-in="${id}" data-sensitive autocomplete="${fresh ? "new-password" : "current-password"}" maxlength="256" spellcheck="false" autocapitalize="none" value="${esc(this.v[id] ?? "")}"><button type="button" class="txt" data-act="show" aria-pressed="${this.show}" aria-controls="${id}">${this.s(this.show ? "wy_pw_hide" : "wy_pw_show")}</button></span></div>`; }

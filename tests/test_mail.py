@@ -58,6 +58,22 @@ class OneLook(unittest.TestCase):
                 seen.setdefault(one.strip(), set()).add(shown.group(1) + (" columns" if grid else ""))
         self.assertEqual({}, {k: sorted(v) for k, v in seen.items() if len(v) > 1})
 
+    def test_a_name_at_the_top_of_a_page_never_breaks_inside_a_word(self):
+        """A row full of buttons once let the name shrink to two letters a line; then it wraps between words instead."""
+        css = read("mail", "app", "style.css")
+        for sel, rule in re.findall(r"([^{}]+)\{([^{}]*)\}", css):
+            if re.search(r"(header|\.ahead|\.whead)[^,]*\bh2\b", sel):
+                self.assertNotRegex(rule, r"overflow-wrap:\s*anywhere|word-break:\s*break-all", sel.strip())
+
+    def test_an_arrow_is_turned_once(self):
+        """Two rules that each turn it half round leave it pointing the wrong way."""
+        css = read("mail", "app", "style.css")
+        turned = [s.strip() for s, r in re.findall(r"([^{}]+)\{([^{}]*)\}", css) if "rotate(180deg)" in r and "hue-rotate" not in r]
+        self.assertEqual(sorted(turned), [".mail .mhead .arrow.up .i", ".mail .turn"])
+        for p in code("app"):
+            with open(p, encoding="utf-8") as f:
+                self.assertNotRegex(f.read(), r'<span class="turn[ "]', p)
+
 
 class Apart(unittest.TestCase):
     def test_the_engine_needs_nothing_else_of_lynkomni(self):
