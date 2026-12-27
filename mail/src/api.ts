@@ -104,6 +104,7 @@ export const CALLS: Record<string, Call> = {
   "rules.add": { fn: "rules", may: "manage", run: (k, a) => k.box.addRule(rule(a), k.most("rules")) },
   "rules.change": { fn: "rules", may: "manage", run: (k, a) => k.box.changeRule(a.n("id"), rule(a)) },
   "rules.drop": { fn: "rules", may: "manage", run: (k, a) => k.box.dropRule(a.n("id")) },
+  "people.marked": { fn: "vip_people", may: "read", run: (k) => k.box.marked() },
   "people.one": { fn: "vip_people", may: "read", run: (k, a) => k.box.known(a.s("address")) },
   "people.vip": { fn: "vip_people", may: "answer", run: (k, a) => k.box.setVip(a.s("address"), a.b("on"), k.most("vip_people")) },
   "people.block": { fn: "block_and_report", may: "answer", run: (k, a) => k.box.person(a.s("address"), a.b("on") ? "blocked" : "") },
@@ -130,6 +131,7 @@ export const CALLS: Record<string, Call> = {
   "signatures.show": { fn: "preview_and_test", may: "answer", run: async (k, a) => ({ html: await shown(k, checkDesign(a.o<Design>("design", 500_000)), await signer(k, k.info.address)) }) },
   "signatures.picture": { fn: "several_signatures", may: "manage", run: (k, a) => picture(k, a) },
   "signatures.drop": { fn: "several_signatures", may: "manage", run: (k, a) => k.box.dropSignature(a.s("id")) },
+  "settings": { fn: "new_senders_at_the_door", may: "read", run: async (k) => ({ door: await k.box.asksFirst(), photo: await photoOf(k), may: await k.co.may(k.who.person, k.info.id, "manage") }) },
   "settings.set": { fn: "new_senders_at_the_door", may: "manage", run: async (k, a) => { if (a.has("door")) await k.box.setDoor(a.b("door")); if (a.has("zone")) await k.box.setZone(a.s("zone", 60)); } },
   "photo": { fn: "profile_photo", may: "manage", run: async (k, a) => k.co.setPhoto("mailbox", k.info.id, await picture(k, a)) },
 
@@ -170,10 +172,12 @@ export const CALLS: Record<string, Call> = {
 };
 /** Writes down where the link leads and gives its whole address. The code stands after the #, which no server ever sees. */
 const led = async (k: Kit, made: Promise<{ id: string; code: string; ends: number }>): Promise<{ id: string; code: string; ends: number; address: string }> => { const l = await made; await k.w.registry().putLink(l.id, `${k.who.company}/${k.info.id}`, l.ends, k.now); return { ...l, address: `${k.w.site}/#file=${l.id}.${l.code}` }; };
+const inside = (b: Uint8Array): string => { let s = ""; for (let i = 0; i < b.length; i += 8192) s += String.fromCharCode(...b.subarray(i, i + 8192)); return `data:${readPicture(b, PHOTO_MOST).type};base64,${btoa(s)}`; };
+const photoOf = async (k: Kit): Promise<string> => { const key = await k.co.photo("mailbox", k.info.id), b = key ? await k.keep.readPicture(key) : null; return b ? inside(b) : ""; };
 const rule = (a: Read): NewRule => ({ name: a.s("name", 200), when: a.o<Condition[]>("when"), then: a.o<Doing[]>("then"), all: a.has("all") && a.b("all"), stop: a.has("stop") && a.b("stop"), on: !a.has("on") || a.b("on") });
 const signer = async (k: Kit, at: string): Promise<Details> => ({ name: k.info.name, email: at, photo: await k.co.photo("mailbox", k.info.id) ?? "" });
 /** A signature as the reader will see it, with its pictures inside, so nothing has to be fetched to show it. */
-async function shown(k: Kit, d: Design, who: Details): Promise<string> { const m = makeSignature(d, who); let html = m.html; for (const p of m.pictures) { const b = await k.keep.readPicture(p.key); let to = ""; if (b) { const { type } = readPicture(b, PHOTO_MOST); let s = ""; for (let i = 0; i < b.length; i += 8192) s += String.fromCharCode(...b.subarray(i, i + 8192)); to = `data:${type};base64,${btoa(s)}`; } html = to ? html.replaceAll(`src="cid:${p.cid}"`, `src="${to}"`) : html.replace(new RegExp(`<img src="cid:${p.cid}"[^>]*>`, "g"), ""); } return html; }
+async function shown(k: Kit, d: Design, who: Details): Promise<string> { const m = makeSignature(d, who); let html = m.html; for (const p of m.pictures) { const b = await k.keep.readPicture(p.key); const to = b ? inside(b) : ""; html = to ? html.replaceAll(`src="cid:${p.cid}"`, `src="${to}"`) : html.replace(new RegExp(`<img src="cid:${p.cid}"[^>]*>`, "g"), ""); } return html; }
 const gb = (n: number | null): number | null => n === null ? null : n * 1024 ** 3, big = (k: Kit): Far<Shares> => k.w.shares(k.who.company, k.info.id), fileLink = (box: string, id: string, path: string): string => `/api/file?box=${encodeURIComponent(box)}&id=${encodeURIComponent(id)}&path=${encodeURIComponent(path)}`;
 async function picture(k: Kit, a: Read): Promise<string | null> { if (!a.has("picture")) return null; const b = Uint8Array.from(atob(a.s("picture", 7_000_000)), (c) => c.charCodeAt(0)); return k.keep.savePicture(readPicture(b, PHOTO_MOST).bytes); }
 /** Logins lie in 256 places, by the letters of their name, so no single one ever has to serve everybody. */

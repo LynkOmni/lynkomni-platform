@@ -358,6 +358,9 @@ export class Mailbox {
   }
   dropRule(id: number): void { this.s.run("DELETE FROM rules WHERE id = ?", id); }
   person(address: string, state: "in" | "blocked" | ""): void { const a = plain(address); if (a) this.s.run("INSERT INTO known (address, state) VALUES (?, ?) ON CONFLICT (address) DO UPDATE SET state = excluded.state", a, state); }
+  /** The people someone marked: important, blocked or let in, newest names first by address. */
+  marked(): { address: string; name: string; vip: boolean; blocked: boolean }[] { return this.s.all("SELECT address, name, vip, state FROM known WHERE vip = 1 OR state = 'blocked' ORDER BY address LIMIT 2000").map((r) => ({ address: r["address"] as string, name: r["name"] as string, vip: r["vip"] === 1, blocked: r["state"] === "blocked" })); }
+  asksFirst(): boolean { return this.get("door", false); }
   setVip(address: string, on: boolean, max: number | null = null): void { const a = plain(address); need(a, "address_wrong", address); need(!on || max === null || one<{ n: number }>(this.s, "SELECT count(*) n FROM known WHERE vip = 1 AND address != ?", a)!.n < max, "vips_full", String(max)); this.s.run("INSERT INTO known (address, vip) VALUES (?, ?) ON CONFLICT (address) DO UPDATE SET vip = excluded.vip", a, on ? 1 : 0); }
   known(address: string): { came: number; went: number; vip: boolean; state: string; name: string } | null { const r = one(this.s, "SELECT * FROM known WHERE address = ?", plain(address)); return r ? { came: r["came"] as number, went: r["went"] as number, vip: r["vip"] === 1, state: r["state"] as string, name: r["name"] as string } : null; }
 

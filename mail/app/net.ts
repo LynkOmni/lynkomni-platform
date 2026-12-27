@@ -14,7 +14,7 @@ const who = (p: Person): Who => ({ name: p.name || p.address, email: p.address }
 /** The words of an email as plain text, for people who read without styling. */
 export const plainOf = (html: string): string => html.replace(/<(style|script)[\s\S]*?<\/\1>/gi, "").replace(/<br[^>]*>|<\/(p|div|li|h\d|tr|blockquote)>/gi, "\n").replace(/<[^>]+>/g, "").replace(/&nbsp;|&#160;/g, " ").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, "&").replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
 export const kindOf = (f: { name: string; type: string; risk: string }): FileChip["kind"] => f.risk === "program" || f.risk === "hidden_name" ? "program" : f.type.startsWith("image/") || /\.(png|jpe?g|gif|webp|heic|svg)$/i.test(f.name) ? "picture" : f.type.startsWith("video/") || /\.(mp4|mov|mkv|avi|webm)$/i.test(f.name) ? "film" : /sheet|excel|csv/.test(f.type) || /\.(xlsx?|csv|ods)$/i.test(f.name) ? "sheet" : "doc";
-const SHOWN: Record<string, Place> = { inbox: "inbox", archive: "archive", snoozed: "snoozed", sent: "sent", drafts: "drafts", scheduled: "scheduled", spam: "spam", trash: "trash", held: "spam", door: "inbox" };
+const SHOWN: Record<string, Place> = { inbox: "inbox", archive: "archive", snoozed: "snoozed", sent: "sent", drafts: "drafts", scheduled: "scheduled", spam: "spam", trash: "trash", held: "spam", door: "door" };
 
 const isLink = (f: FileChip): boolean => /^https?:/.test(f.link ?? "");
 /** Large files stand at the end of the email, each with its name, its size and its link; from there they are read back when a draft is opened again. */
@@ -85,6 +85,7 @@ export class NetDoor implements Door {
     return () => { back(); void sent.then(() => undo[0] ? this.ask("mail.undo", { box: this.real(b), undo: undo[0] }) : { v: 0 }).then((x) => { if ((x as Answer).error) { this.wrong(x as Answer); for (const l of this.lists.values()) l.at = 0; } void this.counts(b).then(() => this.changed()); }); };
   }
   vip(email: string): boolean { if (!this.vips.has(email)) { this.vips.set(email, false); void this.ask("people.one", { box: this.real("me"), address: email }).then((a) => { if ((a.v as { vip?: boolean } | null)?.vip) { this.vips.set(email, true); this.changed(); } }); } return this.vips.get(email)!; }
+  block(b: string, email: string, on: boolean): void { void this.ask("people.block", { box: this.real(b), address: email, on }).then((a) => { if (a.error) this.wrong(a); }); }
   setVip(email: string, on: boolean): void { this.vips.set(email, on); this.changed(); void this.ask("people.vip", { box: this.real("me"), address: email, on }).then((a) => { if (a.error) { this.vips.set(email, !on); this.wrong(a); this.changed(); } }); }
   news(tell: (n: News) => void): void { this.tell = tell; }
 

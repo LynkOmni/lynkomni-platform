@@ -45,6 +45,7 @@ export function sampleMail(now: number): Conv[] {
     conv(now, "Price for the labels", [{ f: P.ama, ago: 21 * HOUR, to: [P.nadia], html: ways("Hello Nadia,", "Here is the price as promised. It is good for 30 days.", "Ama"), files: [file("Price.pdf", 88 * KB, "doc")] }], { place: "sent" }),
     conv(now, "Thank you for yesterday", [{ f: P.ama, ago: 4 * DAY, to: [P.mei], html: ways("Dear Mei,", "Thank you for your time yesterday. I will come back to you with dates.") }], { place: "sent" }),
     conv(now, "Renew the insurance", [{ f: P.greta, ago: 6 * DAY, html: ways("The insurance ends on the 28th. Shall I ask for two offers?") }], { place: "snoozed", until: now + 2 * DAY, labels: ["Contracts"] }),
+    conv(now, "Your hall on the 14th", [{ f: who("Ines Duarte", "ines@duarteevents.example"), ago: 3 * HOUR, html: "<p>Hello,</p><p>A friend gave me your address. Is the large hall free on the 14th, for about 80 people?</p><p>Best,<br>Ines</p>" }], { place: "door", unread: true }),
     conv(now, "You have won a phone!!!", [{ f: who("Lucky Prize", "win@prize-now.example"), ago: 9 * HOUR, html: ways("Open the file to get your prize."), files: [file("prize.pdf.exe", 900 * KB, "program")], more: { proven: "no", warn: "not_who" } }], { place: "spam", unread: true }),
     conv(now, "Old newsletter", [{ f: P.press, ago: 12 * DAY, html: ways("Stories from last month.") }], { place: "trash" }),
     conv(now, "Minutes of the December meeting", [{ f: P.lena, ago: 16 * DAY, html: ways("The minutes are attached. Next meeting on the 14th."), files: [file("Minutes.docx", 64 * KB, "doc")] }], { place: "archive", labels: ["Team"] }),
@@ -95,6 +96,7 @@ export class SampleDoor implements Door {
   }
   private vips = new Set(["greta@olsenlaw.example"]); private tell: (n: News) => void = () => {};
   vip(email: string): boolean { return this.vips.has(email); }
+  blocked = new Set<string>(); block(_box: string, email: string, on: boolean): void { if (on) this.blocked.add(email); else this.blocked.delete(email); }
   setVip(email: string, on: boolean): void { if (on) this.vips.add(email); else this.vips.delete(email); this.changed(); }
   news(tell: (n: News) => void): void { this.tell = tell; }
   /** Made-up things that happen while the page is open, so the alerts can be seen: an ordinary email, one from an important person, and one that could not be delivered. */
