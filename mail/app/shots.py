@@ -160,7 +160,7 @@ def do(p, x, size):
     elif x == "f-master": p.locator("[data-act=master]").first.click(); p.locator("[data-act=look][data-v=dark]").click(); p.locator(".paper.turned img").wait_for()
     elif x == "f-give": p.locator("select[data-pick='everyone:']").select_option(index=1, force=True); p.wait_for_timeout(900); p.locator(".tools2 button[data-act=shut]").click()
     elif x == "ld-box": p.locator(".rung [data-act=box]").first.click(); p.locator("[data-act=step_go]").wait_for()
-    elif x == "ld-mail": BOX; p.locator(".row .see", has_text="Do you deliver").first.click(); p.locator(".stands").wait_for()
+    elif x == "ld-mail": do(p, "sales", size); p.locator(".row .see", has_text="Do you deliver").first.click(); p.locator(".stands").wait_for()
     elif x == "mu-one": p.locator("[data-act=must]").first.click(); p.locator(".readbar").wait_for()
     elif x == "mu-new": p.locator("[data-act=to][data-v=musts]").first.click(); p.locator("[data-act=must_new]").click(); p.locator("#m_text").wait_for()
     elif x == "mu-mail": p.locator(".row .see", has_text="New door codes").first.click(); p.locator(".mustread").wait_for()

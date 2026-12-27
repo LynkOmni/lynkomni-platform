@@ -86,11 +86,18 @@ class OneLook(unittest.TestCase):
             if re.search(r"(header|\.ahead|\.whead)[^,]*\bh2\b", sel):
                 self.assertNotRegex(rule, r"overflow-wrap:\s*anywhere|word-break:\s*break-all", sel.strip())
 
+    def test_words_on_the_accent_change_with_the_theme(self):
+        """The accent is light in the dark theme, so white words on it can't be read there: one colour is right in both."""
+        css = read("mail", "app", "style.css")
+        for sel, rule in re.findall(r"([^{}]+)\{([^{}]*)\}", css):
+            if re.search(r"background(-color)?:[^;]*var\(--brand-ink\)", rule) and re.search(r"(^|;)\s*color:", rule):
+                self.assertIn("color: var(--on-ink)", rule, sel.strip())
+
     def test_an_arrow_is_turned_once(self):
         """Two rules that each turn it half round leave it pointing the wrong way."""
         css = read("mail", "app", "style.css")
         turned = [s.strip() for s, r in re.findall(r"([^{}]+)\{([^{}]*)\}", css) if "rotate(180deg)" in r and "hue-rotate" not in r]
-        self.assertEqual(sorted(turned), [".mail .mhead .arrow.up .i", ".mail .turn"])
+        self.assertEqual(sorted(turned), [".mail .mhead .arrow.up .i", ".mail .note.stands[open] summary > .i:last-child", ".mail .turn"])
         for p in code("app"):
             with open(p, encoding="utf-8") as f:
                 self.assertNotRegex(f.read(), r'<span class="turn[ "]', p)
