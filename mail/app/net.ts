@@ -19,7 +19,7 @@ export function plainOf(html: string): string {
   return out.replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
 }
 export const kindOf = (f: { name: string; type: string; risk: string }): FileChip["kind"] => f.risk === "program" || f.risk === "hidden_name" ? "program" : f.type.startsWith("image/") || /\.(png|jpe?g|gif|webp|heic|svg)$/i.test(f.name) ? "picture" : f.type.startsWith("video/") || /\.(mp4|mov|mkv|avi|webm)$/i.test(f.name) ? "film" : /sheet|excel|csv/.test(f.type) || /\.(xlsx?|csv|ods)$/i.test(f.name) ? "sheet" : "doc";
-const SHOWN: Record<string, Place> = { inbox: "inbox", archive: "archive", snoozed: "snoozed", sent: "sent", drafts: "drafts", scheduled: "scheduled", spam: "spam", trash: "trash", held: "spam", door: "door", waits: "sent" };
+const SHOWN: Record<string, Place> = { inbox: "inbox", archive: "archive", snoozed: "snoozed", sent: "sent", drafts: "drafts", scheduled: "scheduled", spam: "spam", trash: "trash", held: "spam", door: "door", waits: "sent", first: "inbox", out: "sent" };
 
 const isLink = (f: FileChip): boolean => /^https?:/.test(f.link ?? "");
 /** Large files stand at the end of the email, each with its name, its size and its link; from there they are read back when a draft is opened again. */

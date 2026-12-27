@@ -63,8 +63,9 @@ test("The way out: tries again more slowly for five days, then says why; a refus
   let n = 0; const times: number[] = [], { h, clock, alerts } = home(async (l) => { n++; times.push(clock.now); return l.to.map((address) => address.startsWith("slow") ? { address, how: "later" as const, code: 451, words: "Please wait" } : { address, how: "never" as const, code: 550, words: "No such\r\nperson" }); }), b = h.mailboxHere("ama", "ama");
   b.sendLetter(b.saveLetter("", write({ to: [who("slow@x.example"), who("gone@x.example")] }), T0).id, { ...go, undo: 0 }); await h.clock(T0); const id = b.thread(b.list("sent").rows[0]!.thread)[0]!.id;
   assert.deepEqual(b.trips(id).map((t) => [t.address, t.state, t.code, t.words]), [["gone@x.example", "refused", 550, "No such person"], ["slow@x.example", "going", 0, ""]]); assert.deepEqual([b.list("inbox").rows.length, b.list("inbox").rows[0]?.unread], [1, 1]); assert.equal(alerts.length, 1);
+  assert.deepEqual([b.list("out").rows.length, b.counts().unread["out"]], [1, 1], "still on its way stands under Outbox");
   for (clock.now = T0; clock.now < T0 + 6 * DAY; clock.now += 10 * MIN) { await h.clock(clock.now); if (clock.now === T0 + 9 * 3_600_000) assert.equal(b.trips(id)[1]!.state, "late"); }
-  assert.deepEqual(b.trips(id)[1]!.state, "refused"); assert.ok(n > 20 && n < 60, String(n)); assert.ok(times[times.length - 1]! < T0 + 5 * DAY + 1); assert.equal(alerts.length, 2);
+  assert.deepEqual(b.trips(id)[1]!.state, "refused"); assert.ok(n > 20 && n < 60, String(n)); assert.ok(times[times.length - 1]! < T0 + 5 * DAY + 1); assert.equal(alerts.length, 2); assert.deepEqual([b.list("out").rows.length, b.counts().unread["out"]], [0, 0]);
 });
 test("The way out: a stop at any moment never sends a second email, and never loses one", async () => {
   for (let cut = 1; cut <= 40; cut++) {
