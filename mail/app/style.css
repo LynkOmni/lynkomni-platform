@@ -144,3 +144,4 @@
 .mail .chip.good { background: var(--status-success-bg); color: var(--status-success-text); } .mail .chip.bad { background: var(--status-danger-bg); color: var(--status-danger-text); }
 .mail .chip.no { max-width: none; font-variant-numeric: tabular-nums; } .mail[data-size=phone] .row .chip.no { display: none; }
 .mail .signs ul { margin: 4px 0 0; padding-inline-start: 18px; } .mail .signs { align-items: start; }
+.mail .note small { color: inherit; } .mail .note .btn:not(.main, .danger) { color: var(--text-primary); }
