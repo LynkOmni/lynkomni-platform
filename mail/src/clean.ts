@@ -17,9 +17,9 @@ export const escapeAttr = (s: string): string => s.replace(/&/g, "&amp;").replac
 export interface CleanOptions {
   /** ask: pictures from outside are left out and counted. show: they come through `via`, never straight from the sender's machine. */
   pictures?: "ask" | "show"; via?: (url: string) => string; /** Pictures that travelled inside the email: their name, and where the app shows them. */
-  inside?: (cid: string) => string | null; /** For a signature: pictures are kept as cid: and nothing from outside is left. */ keepCid?: boolean;
+  inside?: (cid: string) => string | null; /** Words first: pictures that travelled inside the email are left out too, and named, so the app can say how large they are. */ light?: boolean; /** For a signature: pictures are kept as cid: and nothing from outside is left. */ keepCid?: boolean;
 }
-export interface Clean { html: string; pictures: string[]; trackers: number; /** Links that say one place and lead to another. */ false_links: { shown: string; real: string }[]; cut: boolean }
+export interface Clean { html: string; pictures: string[]; trackers: number; /** Links that say one place and lead to another. */ false_links: { shown: string; real: string }[]; cut: boolean; /** The pictures inside the email that wait, by their name; one written into the text itself counts by its size. */ waits: { cid: string; bytes: number }[] }
 
 export function cleanStyle(s: string): string {
   const out: string[] = [];
@@ -41,7 +41,7 @@ const PLACE = /^\s*(?:https?:\/\/)?((?:[\p{L}\p{N}-]+\.)+[\p{L}]{2,24})(?:[/:?#]
 const house = (h: string): string => { const p = h.split("."); return p.slice(p.length > 2 && p[p.length - 1]!.length === 2 && p[p.length - 2]!.length <= 3 ? -3 : -2).join("."); };
 
 export function clean(html: string, opt: CleanOptions = {}): Clean {
-  const MOST = 5_000_000, out: string[] = [], open: string[] = [], pictures: string[] = [], falseLinks: Clean["false_links"] = []; let trackers = 0, i = 0, cut = html.length > MOST, depth = 0, link: { real: string; words: string } | null = null; const s = html.slice(0, MOST), low = s.toLowerCase();
+  const MOST = 5_000_000, waits: Clean["waits"] = [], out: string[] = [], open: string[] = [], pictures: string[] = [], falseLinks: Clean["false_links"] = []; let trackers = 0, i = 0, cut = html.length > MOST, depth = 0, link: { real: string; words: string } | null = null; const s = html.slice(0, MOST), low = s.toLowerCase();
   const shut = (): void => { const t = open.pop()!; if (t === "\u0000") return; out.push(`</${t}>`); if (t === "a" && link) { const m = PLACE.exec(plainText(link.words)); if (m) { const a = asciiDomain(m[1]!), b = asciiDomain(new URL(link.real).hostname); if (a && b && house(a) !== house(b) && falseLinks.length < 50) falseLinks.push({ shown: a, real: b }); } link = null; } };
   const words = (t: string): void => { if (!t) return; out.push(escapeText(t.replace(/\u0000/g, ""))); if (link && link.words.length < 500) link.words += t; };
   while (i < s.length) {
@@ -65,13 +65,13 @@ export function clean(html: string, opt: CleanOptions = {}): Clean {
     if (name === "a") { const to = safeLink(at.get("href") ?? ""); if (to) { extra += ` href="${escapeAttr(to)}" target="_blank" rel="noopener noreferrer nofollow"`; if (/^http/.test(to)) link = { real: to, words: "" }; } }
     if (name === "img") {
       const src = plainText(at.get("src") ?? "").trim(), cid = /^cid:(.{1,300})$/i.exec(src)?.[1], tiny = /^0*[0-3](px)?$/i.test((at.get("width") ?? "").trim()) || /^0*[0-3](px)?$/i.test((at.get("height") ?? "").trim()) || /(^|;)\s*(width|height|max-width|max-height)\s*:\s*[0-3](px)?\s*(;|$)|display\s*:\s*none|visibility\s*:\s*hidden/i.test(at.get("style") ?? "");
-      if (cid) { const url = opt.keepCid ? src : opt.inside?.(cid) ?? ""; if (!url) continue; extra += ` src="${escapeAttr(url)}"`; }
-      else if (/^data:image\/(png|jpe?g|gif|webp);base64,[a-z0-9+/=\s]+$/i.test(src) && !opt.keepCid) extra += ` src="${escapeAttr(src.replace(/\s+/g, ""))}"`;
+      if (cid) { const url = opt.keepCid ? src : opt.inside?.(cid) ?? ""; if (!url) continue; if (opt.light) { if (!waits.some((w) => w.cid === cid)) waits.push({ cid, bytes: 0 }); extra += ' data-outside="in"'; } else extra += ` src="${escapeAttr(url)}"`; }
+      else if (/^data:image\/(png|jpe?g|gif|webp);base64,[a-z0-9+/=\s]+$/i.test(src) && !opt.keepCid) { if (opt.light) { waits.push({ cid: "", bytes: Math.floor(src.length * 0.75) }); extra += ' data-outside="in"'; } else extra += ` src="${escapeAttr(src.replace(/\s+/g, ""))}"`; }
       else { const url = safeLink(src); if (!/^http/.test(url)) continue; if (tiny) { trackers++; continue; } if (opt.keepCid && !opt.via) continue; if (!pictures.includes(url) && pictures.length < 500) pictures.push(url); if (opt.pictures === "show" && opt.via) extra += ` src="${escapeAttr(opt.via(url))}"`; else extra += ` data-outside="${pictures.indexOf(url)}"`; }
       if (!at.has("alt")) extra += ' alt=""';
     }
     out.push(`<${name}${extra}${style ? ` style="${escapeAttr(style)}"` : ""}>`); if (link && name === "img") link.words += " \u0001"; if (!EMPTY.has(name)) open.push(name);
   }
   while (open.length) shut();
-  return { html: out.join(""), pictures, trackers, false_links: falseLinks, cut };
+  return { html: out.join(""), pictures, trackers, false_links: falseLinks, cut, waits };
 }

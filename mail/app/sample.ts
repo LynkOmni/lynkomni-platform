@@ -64,6 +64,7 @@ export class SampleDoor implements Door {
   renamed(old: string, now: string): void { const to = (l: string[]): string[] => [...new Set(l.map((x) => x === old ? now : x).filter(Boolean))]; this.names = old ? to(this.names) : [...this.names, now]; if (old) for (const c of this.all) c.labels = to(c.labels); }
   people(): Who[] { const m = new Map<string, Who>(); for (const c of this.all) if (c.place !== "spam" && c.msgs.every((x) => x.proven !== "no")) for (const x of c.msgs) for (const w of [x.from, ...x.to, ...x.cc]) m.set(w.email, w); m.delete(this.me.email); return [...m.values()].sort((a, b) => a.name.localeCompare(b.name)); }
   space(): { used: number; all: number } { return { used: 2.1 * 1024 * MB, all: 50 * 1024 * MB }; }
+  async weigh(id: string): Promise<void> { for (const c of this.all) for (const m of c.msgs) if (m.id === id) m.weight = { n: Math.max(1, m.pictures), bytes: 1.4 * MB, more: false }; }
   one(id: string): Conv | null { return this.all.find((c) => c.id === id) ?? null; }
   unread(box: string, place: string): number { return place === "drafts" ? [...this.drafts.values()].filter((d) => d.box === box).length : this.list(box, place, "").filter((c) => c.unread).length; }
   list(box: string, place: string, query: string): Conv[] {

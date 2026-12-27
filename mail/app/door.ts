@@ -1,7 +1,7 @@
 /** What a mail screen needs from the engine, and nothing more. The real app reaches it over the network; the sample keeps it in the page. */
 export interface Who { name: string; email: string }
 export interface FileChip { name: string; size: number; kind: "doc" | "picture" | "sheet" | "film" | "program"; link?: string; type?: string; /** On its way up. */ going?: boolean; done?: number }
-export interface Msg { id: string; from: Who; to: Who[]; cc: Who[]; at: number; html: string; designed: boolean; pictures: number; files: FileChip[]; proven: "yes" | "no" | "own"; warn: "" | "false_link" | "not_who"; auto: boolean; /** A sign-in code found in it, while it may still work. */ code?: string }
+export interface Msg { id: string; from: Who; to: Who[]; cc: Who[]; at: number; html: string; designed: boolean; pictures: number; files: FileChip[]; proven: "yes" | "no" | "own"; warn: "" | "false_link" | "not_who"; auto: boolean; /** A sign-in code found in it, while it may still work. */ code?: string; /** Pictures inside the email that wait on a weak connection. */ waits?: { n: number; bytes: number }; /** How large all its pictures are, once the person asked. */ weight?: { n: number; bytes: number; more: boolean } }
 export type Place = "inbox" | "snoozed" | "sent" | "drafts" | "scheduled" | "spam" | "trash" | "archive" | "door";
 export interface Conv { id: string; box: string; subject: string; place: Place; labels: string[]; star: boolean; unread: boolean; muted: boolean; until: number; msgs: Msg[]; way: string[]; holder: string; answered: string; draft: string }
 export interface Box { id: string; name: string; email: string; shared: boolean }
@@ -14,6 +14,7 @@ export type Act = "archive" | "trash" | "spam" | "inbox" | "read" | "unread" | "
 export interface Door {
   /** Only over a real connection: still on its way, how many lines are wanted, the pictures of one email, and a file for a draft (what comes back is its key). */
   loading?(box: string, place: string, query: string): boolean; want?(n: number): void; pictures?(msg: string): Promise<void>; attach?(d: Draft, b: File, step: (part: number) => void): Promise<string>; opening?(id: string): boolean; look?(): Promise<void>; /** The mailbox's name on the server, and fetching its labels again after they changed. */ real?(box: string): string; relabel?(): Promise<void>; /** Whether this person may run the company's mail. */ runs?(): boolean;
+  /** How pictures are liked and whether the connection is weak; whether it proved slow by itself; and how large the pictures of one email are. */ like?(x: { pictures: boolean; light: boolean }): void; slow?(): boolean; weigh?(msg: string): Promise<void>;
   /** Where one email can be fetched as a file. */ whole?(msg: string): string;
   me: Who; boxes(): Box[]; labels(): string[]; people(): Who[];
   list(box: string, place: string, query: string): Conv[]; one(id: string): Conv | null; unread(box: string, place: string): number; space(): { used: number; all: number };

@@ -9,8 +9,10 @@ export type MailAlert = "mail_new" | "mail_vip" | "mail_failed" | "mail_team" | 
 const KINDS: Record<MailAlert, [string, Priority, string, boolean]> = { mail_new: ["mail", "normal", "opt_in", true], mail_vip: ["mail", "high", "opt_in", true], mail_team: ["mail", "normal", "opt_in", true], mail_failed: ["mail", "high", "transaction", false], mail_file_seen: ["mail", "low", "opt_in", true], mail_sign_in: ["security", "critical", "security", false] };
 for (const [id, [area, priority, basis, off]] of Object.entries(KINDS)) (MESSAGES.kinds as Record<string, unknown>)[id] ??= { area, priority, basis, can_turn_off: off, lock_screen: "neutral", actions: [] };
 AREA_ICON["mail"] = "ui-mail";
-export interface AlertLook { alerts: "all" | "vip" | "none"; quiet: boolean; quiet_from: number; quiet_to: number }
-export const ALERT_LOOK: AlertLook = { alerts: "all", quiet: false, quiet_from: 21, quiet_to: 7 };
+export interface AlertLook { alerts: "all" | "vip" | "none"; quiet: boolean; quiet_from: number; quiet_to: number; /** New emails wait outside the inbox until the quiet hours end. */ hold: boolean }
+export const ALERT_LOOK: AlertLook = { alerts: "all", quiet: false, quiet_from: 21, quiet_to: 7, hold: true };
+/** When the quiet hours that run now began and when they end, or null outside them. */
+export function quietNow(l: AlertLook, now: Date): { from: number; to: number } | null { if (!isQuiet(l, now.getHours())) return null; const at = (h: number, d: number): number => new Date(now.getFullYear(), now.getMonth(), now.getDate() + d, h).getTime(), from = at(l.quiet_from, 0) > now.getTime() ? at(l.quiet_from, -1) : at(l.quiet_from, 0), to = at(l.quiet_to, 0) > now.getTime() ? at(l.quiet_to, 0) : at(l.quiet_to, 1); return { from, to }; }
 /** Whether this hour is inside the quiet hours, also when they pass midnight. */
 export const isQuiet = (l: AlertLook, hour: number): boolean => l.quiet && l.quiet_from !== l.quiet_to && (l.quiet_from < l.quiet_to ? hour >= l.quiet_from && hour < l.quiet_to : hour >= l.quiet_from || hour < l.quiet_to);
 

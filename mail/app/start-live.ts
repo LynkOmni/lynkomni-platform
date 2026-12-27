@@ -8,7 +8,7 @@ import { Visit } from "./visit.js";
 import { skeletonHtml } from "../../ts/src/placeholder.js";
 import { EN, type Word } from "./words.js";
 
-const KNOWN: Record<string, "string" | "number" | "boolean"> = { theme: "string", density: "string", pane: "string", undo: "number", pictures: "string", alerts: "string", quiet: "boolean", quiet_from: "number", quiet_to: "number" };
+const KNOWN: Record<string, "string" | "number" | "boolean"> = { theme: "string", density: "string", pane: "string", undo: "number", pictures: "string", data: "string", text: "string", alerts: "string", quiet: "boolean", hold: "boolean", quiet_from: "number", quiet_to: "number" };
 /** Only what this version knows is taken over from what was kept. */
 export const lookOf = (kept: Record<string, unknown>): Partial<Look> => Object.fromEntries(Object.entries(kept).filter(([k, v]) => Object.prototype.hasOwnProperty.call(KNOWN, k) && typeof v === KNOWN[k])) as Partial<Look>;
 export function go(bag: Bag, id = "app"): void {

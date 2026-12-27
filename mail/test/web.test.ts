@@ -13,9 +13,9 @@ import { far, House } from "../hosts/node/house.js";
 import { nodeFetcher, web } from "../hosts/node/web.js";
 import { lynkRule } from "../hosts/rule.js";
 import { MemoryBlobs } from "../hosts/node/store.js";
-import { mail, PASS, pic, who } from "./help.js";
+import { mail, PASS, pic, who, PNG } from "./help.js";
 
-const PNG = Uint8Array.from(atob("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=="), (c) => c.charCodeAt(0)), SITE = "https://mail.example.test", PAGE = "<!DOCTYPE html><title>Mail</title><script type=\"module\">start()</script>";
+const SITE = "https://mail.example.test", PAGE = "<!DOCTYPE html><title>Mail</title><script type=\"module\">start()</script>";
 async function start(fetcher: Fetcher): Promise<{ h: House; front: Front; code: string; place: string }> {
   const blobs = new MemoryBlobs(), h = new House({ sql: () => new FileSql(":memory:"), blobs, send: async () => undefined }), logins = new Map<string, SignIn>(), w = apiWorld(h, { app: "Mail", site: SITE, fetcher, tier: async () => null, blob: (k) => blobs.get(k), wayBack: async () => undefined, signin: (s) => far(() => { let l = logins.get(s); if (!l) { l = new SignIn(new FileSql(":memory:"), { site: SITE, app: "Mail", rule: lynkRule }); logins.set(s, l); } return l; }), shares: (c, id) => far(() => new Shares(new FileSql(":memory:"), blobs, c, id)) });
   h.registryHere.take("bank.example", "c1"); const c = h.companyHere("c1"); c.addDomain("bank.example"); c.addPerson("ama", "Ama"); c.addMailbox("ama", "ama@bank.example", "Ama", { kind: "person" }); c.give("ama", "ama", "manage"); const place = await shardOf("ama@bank.example"), code = await w.signin(place).add(`${place}-c1-ama`, "ama@bank.example", { company: "c1", person: "ama" }, Date.now()); return { h, front: await Front.make(new Api(w, "own"), { site: SITE, page: PAGE }), code, place };
@@ -43,6 +43,7 @@ test("Over a real connection: open the page, sign in, read, and see a picture wi
     const { secret } = (await ask("me.totp.start", {})).v as { secret: string }, { totp } = await import("../src/signin.js"); await ask("me.totp.finish", { code: await totp(secret, Math.floor(Date.now() / 30_000)) }); assert.deepEqual((await ask("me.look", { look: { theme: "dark" } })).v, null); assert.deepEqual(((await ask("me", {})).v as { look: object }).look, { theme: "dark" });
     await h.post.receive({ from: "shop@out.example", to: ["ama@bank.example"], raw: mail({ from: who("shop@out.example", "Shop"), to: [who("ama@bank.example")], subject: "Look", text: "Look", html: "<p>Look</p><img src=\"" + pic("img.shop.com") + "?who=ama\" width=\"300\" height=\"200\">" }), proof: PASS, at: Date.now() });
     const l = (await ask("mail.list", { box: "ama", place: "inbox" })).v as { rows: { thread: number; subject: string }[] }, t = (await ask("mail.thread", { box: "ama", thread: l.rows.find((r) => r.subject === "Look")!.thread })).v as { id: string }[], m = (await ask("mail.open", { box: "ama", id: t[0]!.id, pictures: true })).v as { html: string }, src = /src="([^"]+)"/.exec(m.html)![1]!.replaceAll("&amp;", "&"); assert.ok(src.startsWith("/api/picture?")); assert.equal(asked.length, 0);
+    assert.deepEqual((await ask("mail.weigh", { box: "ama", id: t[0]!.id })).v, { n: 1, bytes: PNG.length, more: false }); asked.length = 0;
     const p = await call(src); assert.equal(p.status, 200); assert.equal(p.type, "image/png"); assert.deepEqual(asked, [`${pic("img.shop.com")}?who=ama`]); assert.equal((await call(src.replace(/url=.*/, `url=${encodeURIComponent(pic("other.com"))}`))).status, 400); jar.clear(); assert.equal((await call(src)).status, 401); assert.equal(asked.length, 1);
   } finally { s.closeAllConnections(); s.close(); }
 });

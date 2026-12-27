@@ -37,6 +37,10 @@ test("Tracker blocking: pictures from outside wait, hidden ones never come, and 
   assert.deepEqual([c.pictures, c.trackers], [["https://shop.example/banner"], 2]); assert.doesNotMatch(c.html, /src="https?:/); assert.match(c.html, /data-outside="0"/); assert.match(c.html, /src="\/see\/inside\/1"/);
   const s = clean(h, { pictures: "show", via: (u) => `/see?u=${encodeURIComponent(u)}` }); assert.match(s.html, /src="\/see\?u=https%3A%2F%2Fshop/); assert.doesNotMatch(s.html, /t\.example/);
 });
+test("Weak internet: the words come first, and every picture inside the email waits with its size", () => {
+  const c = clean("<p>Hello</p><img src='cid:logo@x' width=40><img src='cid:logo@x'><img src='cid:gone@x'><img src='data:image/png;base64,AAAAAAAA'>", { light: true, inside: (x) => x === "logo@x" ? "/see/1" : null });
+  assert.doesNotMatch(c.html, /src=/); assert.equal(c.html.match(/data-outside="in"/g)!.length, 3); assert.deepEqual(c.waits.map((w) => w.cid), ["logo@x", ""]); assert.ok(c.waits[1]!.bytes > 0); assert.match(c.html, /<p>Hello<\/p>/); assert.deepEqual(clean("<img src='cid:logo@x'>", { inside: () => "/see/1" }).waits, []);
+});
 test("Links: one that says a bank and leads elsewhere is told", () => {
   const f = (h: string): unknown[] => clean(h).false_links; assert.deepEqual(f("<a href='https://evil.example/x'>https://www.bank.example.com/login</a>"), [{ shown: "www.bank.example.com", real: "evil.example" }]); assert.deepEqual(f("<a href='https://click.bank.com/x'><b>www.bank.com</b></a><a href='https://a.example'>Click here</a><a href='https://a.example'>v1.2</a>"), []);
   assert.equal(f("<a href='https://bank.com@evil.example/'>bank.com</a>").length, 1); assert.equal(safeLink("https://bank.com@evil.example/"), "https://evil.example/"); assert.equal(safeLink("//x.example/a b"), "https://x.example/a%20b"); assert.equal(safeLink("file:///etc/passwd"), ""); assert.equal(cleanStyle("margin:-999px;color:red;Position:absolute;width:10px"), "color:red;width:10px");
