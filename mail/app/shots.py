@@ -16,9 +16,9 @@ CHECK = r"""() => { const bad = [], W = innerWidth, H = innerHeight, seen = (e) 
   let back = [0, 0, 0, 0]; for (let b = e; b && back[3] < 1; b = b.parentElement) { const c = rgb(getComputedStyle(b).backgroundColor), a = back[3]; if (getComputedStyle(b).backgroundImage !== 'none') { back = null; break; } back = [0, 1, 2].map((i) => back[i] * 1 + c[i] * c[3] * (1 - a)).concat(a + c[3] * (1 - a)); } if (back) { const f = rgb(getComputedStyle(e).color), A = lum(f.slice(0, 3)), B = lum(back.slice(0, 3)), k = (Math.max(A, B) + 0.05) / (Math.min(A, B) + 0.05); if (k < 4.45) bad.push(`hard to read: ${says(e)} ${k.toFixed(1)}`); } }
  return [...new Set(bad)]; }"""
 # the measured layout in words: what stands where, for the main parts of a screen
-PLAN = """() => [...document.querySelectorAll('.top, .find, .logo img, .side, .write, .field, .bar, .bar h1, .row, .row .who, .row .sub, .row .snip, .row time, .row .star, .row .marks .chip, .talk, .head h1, .way, .mhead, .mhead b, .msg > time, .acts, .text, .files .file, .answer .btn, .note, .win, .win .line, .win .area, .win footer > *, .menu, .sheet, .menu button, .seg button, .fab, .toast.up, .end > *, .me')].filter((e) => { const r = e.getBoundingClientRect(); return r.width && r.height && r.top < innerHeight && r.bottom > 0 && r.right > 0 && r.left < innerWidth && getComputedStyle(e).visibility !== 'hidden'; }).slice(0, 70).map((e) => { const r = e.getBoundingClientRect(), s = getComputedStyle(e); return `${(e.className?.baseVal ?? e.className ?? '').toString().split(' ').slice(0, 2).join('.') || e.tagName.toLowerCase()} ${Math.round(r.left)},${Math.round(r.top)} ${Math.round(r.width)}x${Math.round(r.height)} ${s.fontSize} ${e.children.length ? '' : (e.textContent || '').trim().slice(0, 30)}`; }).join(' | ')"""
+PLAN = """() => [...document.querySelectorAll('.top, .find, .logo img, .side, .write, .field, .bar, .bar h1, .row, .row .who, .row .sub, .row .snip, .row time, .row .star, .row .marks .chip, .talk, .head h1, .way, .mhead, .mhead b, .msg > time, .acts, .text, .files .file, .answer .btn, .note, .win, .win .line, .win .area, .win footer > *, .menu, .sheet, .menu button, .seg button, .fab, .toast.up, .end > *, .me, .card, .card h1, .card .btn, .lf-in, .pick2, .lines li')].filter((e) => { const r = e.getBoundingClientRect(); return r.width && r.height && r.top < innerHeight && r.bottom > 0 && r.right > 0 && r.left < innerWidth && getComputedStyle(e).visibility !== 'hidden'; }).slice(0, 70).map((e) => { const r = e.getBoundingClientRect(), s = getComputedStyle(e); return `${(e.className?.baseVal ?? e.className ?? '').toString().split(' ').slice(0, 2).join('.') || e.tagName.toLowerCase()} ${Math.round(r.left)},${Math.round(r.top)} ${Math.round(r.width)}x${Math.round(r.height)} ${s.fontSize} ${e.children.length ? '' : (e.textContent || '').trim().slice(0, 30)}`; }).join(' | ')"""
 # every picture: a name and what to do first
-STEPS = [("inbox", []), ("reading", ["row"]), ("designed", ["back", "designed"]), ("wide-email", ["back", "parcel"]), ("fake", ["back", "fake"]), ("menu", ["back", "drawer"]), ("snooze", ["reset", "row", "more"]), ("settings", ["reset", "settings"]), ("write", ["reset", "write"]), ("team", ["reset", "sales", "row"]), ("empty", ["reset", "none"]), ("picked", ["reset", "pick"])]
+STEPS = [("inbox", []), ("reading", ["row"]), ("designed", ["back", "designed"]), ("wide-email", ["back", "parcel"]), ("fake", ["back", "fake"]), ("menu", ["back", "drawer"]), ("snooze", ["reset", "row", "more"]), ("settings", ["reset", "settings"]), ("write", ["reset", "write"]), ("team", ["reset", "sales", "row"]), ("empty", ["reset", "none"]), ("picked", ["reset", "pick"]), ("sign-in", ["gate"]), ("sign-in-password", ["g-name"]), ("sign-in-wrong", ["g-wrong"]), ("sign-in-code", ["g-pass"]), ("lost", ["gate", "g-lost"]), ("first", ["g-first"]), ("second-step", ["g-make"]), ("app", ["g-app"]), ("codes", ["g-codes"]), ("security", ["g-in", "security"]), ("sure", ["sure"])]
 def do(p, x, size):
     act = lambda js: p.evaluate(js); app = "document.querySelector('.mail')"
     if x == "row": p.locator(".list .row .see").first.click()
@@ -33,6 +33,18 @@ def do(p, x, size):
     elif x == "sales": act("document.querySelector('.side [data-act=box][data-v=sales]').click()")
     elif x == "none": p.locator("#find").fill("zzzz"); p.keyboard.press("Enter")
     elif x == "pick": act("document.querySelectorAll('.row [data-act=pick]')[0].click()"); act("[...document.querySelectorAll('.row')][2].querySelector('[data-act=pick]').click()")
+    elif x == "gate": p.goto("about:blank"); p.goto(PAGE + "#gate"); p.wait_for_selector(".card")
+    elif x == "g-name": p.locator("#name").fill("ama@group.example"); p.locator("[data-act=next]").click()
+    elif x == "g-wrong": p.locator("#pass").fill("short"); p.locator("[data-act=enter]").click(); p.wait_for_selector(".ebx")
+    elif x == "g-pass": p.locator("#pass").fill("four plain words here"); p.locator("[data-act=enter]").click(); p.wait_for_selector("#code")
+    elif x == "g-lost": p.locator("[data-act=lost]").click()
+    elif x == "g-first": p.goto("about:blank"); p.goto(PAGE + "#first=00." + "0" * 48); p.locator("#pw").fill("four plain words here"); p.locator("#pw2").fill("four plain words here")
+    elif x == "g-make": p.locator("[data-act=make]").click(); p.wait_for_selector("[data-act=add_app]")
+    elif x == "g-app": p.locator("[data-act=add_app]").click(); p.wait_for_selector(".qr")
+    elif x == "g-codes": p.locator("#code").fill("246810"); p.locator("[data-act=app_done]").click(); p.wait_for_selector(".codes")
+    elif x == "g-in": p.locator("[data-act=go_in]").click(); p.wait_for_selector(".row")
+    elif x == "security": p.locator(".top [data-act=boxes]").click(); p.locator("[data-act=security]").click(); p.wait_for_selector(".lines")
+    elif x == "sure": p.locator(".security [data-act=codes]").click(); p.wait_for_selector("[data-act=prove]")
     elif x == "reset": p.goto(PAGE); p.wait_for_selector(".row")
 bad = []
 with sync_playwright() as pw:
