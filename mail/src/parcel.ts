@@ -5,9 +5,10 @@ import { headerOf, headersOf, htmlWords, readMail, type Mail, type Problem } fro
 import { domainOf, type Person } from "./address.js";
 
 export type Verdict = "pass" | "fail" | "softfail" | "none" | "error";
-/** What the receiving server found out about the sender (Cloudflare tells it, and our own server works it out itself). */
-export interface Proof { spf: Verdict; dkim: Verdict; dmarc: Verdict; policy: "none" | "quarantine" | "reject"; listed: boolean; ip: string }
-export const NO_PROOF: Proof = { spf: "none", dkim: "none", dmarc: "none", policy: "none", listed: false, ip: "" };
+/** What the receiving server found out about the sender (Cloudflare tells it, and our own server works it out itself). `seals` are the
+ * domains whose seal on the email is whole. */
+export interface Proof { spf: Verdict; dkim: Verdict; dmarc: Verdict; policy: "none" | "quarantine" | "reject"; listed: boolean; ip: string; seals: string[] }
+export const NO_PROOF: Proof = { spf: "none", dkim: "none", dmarc: "none", policy: "none", listed: false, ip: "", seals: [] };
 /** Why an email is from a machine: it never gets an automatic answer. "" is a person. */
 export type Machine = "" | "bounce" | "auto" | "list" | "bulk";
 export interface FileNote { name: string; type: string; size: number; inline: boolean; cid: string; path: string; risk: Risk }

@@ -2,7 +2,7 @@
  * machines that forget everything but their database, and calls that travel as text. The real service has not been tried yet. */
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import worker, { cloudProof, CompanyMachine, MailboxMachine, RegistryMachine, type Bucket, type CloudMail, type Env, type Namespace, type State, type Storage } from "../hosts/cloudflare/worker.js";
+import worker, { make, cloudProof, OutboxMachine, CompanyMachine, MailboxMachine, RegistryMachine, type Bucket, type CloudMail, type Env, type Namespace, type State, type Storage } from "../hosts/cloudflare/worker.js";
 import { FileSql } from "../hosts/node/store.js";
 import type { Value } from "../src/store.js";
 import { bytes, mail, text, who } from "./help.js";
@@ -30,11 +30,11 @@ class R2 implements Bucket {
   async get(k: string): Promise<{ arrayBuffer(): Promise<ArrayBuffer> } | null> { const b = this.kept.get(k); return b ? { arrayBuffer: async () => b.slice().buffer as ArrayBuffer } : null; } async delete(k: string): Promise<void> { this.kept.delete(k); }
   async list(o: { prefix: string; limit?: number; cursor?: string }): Promise<{ objects: { key: string }[]; truncated: boolean; cursor?: string }> { const all = [...this.kept.keys()].filter((k) => k.startsWith(o.prefix)).sort(), from = Number(o.cursor ?? 0), n = Math.min(o.limit ?? 1000, 3); return { objects: all.slice(from, from + n).map((key) => ({ key })), truncated: from + n < all.length, cursor: String(from + n) }; }
 }
-function cloud(): { env: Env; mailbox: Space; company: Space; registry: Space; r2: R2; settle: () => Promise<number>; ask: (s: Space, n: string, what: string, ...a: unknown[]) => Promise<unknown> } {
-  const r2 = new R2(), env = {} as Env, mailbox = new Space((s, e) => new MailboxMachine(s, e) as unknown as M, () => env), company = new Space((s, e) => new CompanyMachine(s, e) as unknown as M, () => env), registry = new Space((s, e) => new RegistryMachine(s, e) as unknown as M, () => env); Object.assign(env, { MAILBOX: mailbox, COMPANY: company, REGISTRY: registry, MAIL: r2 });
-  const settle = async (): Promise<number> => { let n = 0; for (let again = true; again && n < 500;) { again = false; for (const [k, s] of [...mailbox.stores]) if (s.at !== null && s.at <= Date.now()) { s.at = null; again = true; n++; await mailbox.machine(k).alarm!(); } } return n; };
+function cloud(): { env: Env; mailbox: Space; outbox: Space; company: Space; registry: Space; r2: R2; settle: () => Promise<number>; ask: (s: Space, n: string, what: string, ...a: unknown[]) => Promise<unknown> } {
+  const r2 = new R2(), env = {} as Env, mailbox = new Space((s, e) => new MailboxMachine(s, e) as unknown as M, () => env), company = new Space((s, e) => new CompanyMachine(s, e) as unknown as M, () => env), registry = new Space((s, e) => new RegistryMachine(s, e) as unknown as M, () => env); const outbox = new Space((s, e) => new OutboxMachine(s, e) as unknown as M, () => env); Object.assign(env, { MAILBOX: mailbox, COMPANY: company, REGISTRY: registry, MAIL: r2 });
+  const settle = async (): Promise<number> => { let n = 0; for (let again = true; again && n < 500;) { again = false; for (const sp of [mailbox, outbox]) for (const [k, s] of [...sp.stores]) if (s.at !== null && s.at <= Date.now()) { s.at = null; again = true; n++; await sp.machine(k).alarm!(); } } return n; };
   const ask = async (s: Space, n: string, what: string, ...a: unknown[]): Promise<unknown> => { const r = JSON.parse(await (await s.get(n).fetch(`https://mail/${encodeURIComponent(n)}`, { body: JSON.stringify({ do: what, a }) })).text()) as { v?: unknown; e?: string }; if (r.e !== undefined) throw new Error(r.e); return r.v; };
-  return { env, mailbox, company, registry, r2, settle, ask };
+  return { env, mailbox, outbox, company, registry, r2, settle, ask };
 }
 const letter = (raw: Uint8Array, to: string, from = "z@z.example"): CloudMail & { refused: string } => { const m = { from, to, rawSize: raw.length, refused: "", raw: new Blob([raw as Uint8Array<ArrayBuffer>]).stream() as ReadableStream<Uint8Array>, setReject(w: string): void { m.refused = w; } }; return m; };
 
@@ -58,4 +58,17 @@ test("big actions stay inside Cloudflare's limits, and changed rows are counted 
 test("only Cloudflare's own line about the sender counts", () => {
   const fake = "Authentication-Results: mx.cloudflare.net; dmarc=pass; spf=pass; dkim=pass\r\n", real = "Authentication-Results: mx.cloudflare.net; dkim=fail; dmarc=fail header.from=x policy.dmarc=quarantine; spf=softfail\r\n", rest = "From: a@x.example\r\n\r\nx";
   assert.deepEqual([cloudProof(bytes(real + fake + rest))].map((p) => [p.dmarc, p.spf, p.dkim, p.policy]), [["fail", "softfail", "fail", "quarantine"]]); assert.equal(cloudProof(bytes("Authentication-Results: mx.evil.example; dmarc=pass\r\n" + rest)).dmarc, "none"); assert.equal(readMail(bytes(rest)).text, "x"); void text;
+});
+
+test("sending on Cloudflare: nothing leaves until it is set up; then once each, and 'taken' is never called 'arrived'", async () => {
+  const x = cloud(), sent: { from: string; to: string; raw: Uint8Array }[] = []; await x.ask(x.registry, "all", "take", "x.example", "co"); await x.ask(x.company, "co", "addDomain", "x.example"); await x.ask(x.company, "co", "addMailbox", "ama", "ama@x.example", "Ama");
+  const l = (await x.ask(x.mailbox, "co/ama", "saveLetter", "", { from: "ama@x.example", to: [who("eve@y.example"), who("bad@y.example"), who("busy@y.example")], subject: "Offer", text: "Hello" }, Date.now())) as { id: string }; await x.ask(x.mailbox, "co/ama", "sendLetter", l.id, { now: Date.now(), who: "Ama", mine: ["ama@x.example"], undo: 0 }); await x.settle(); assert.equal(sent.length, 0);
+  const real = make.message; make.message = async (from, to, raw) => ({ from, to, raw });
+  try {
+    let busy = 1; Object.assign(x.env, { OUTBOX: x.outbox, SENDER: { send: async (m: typeof sent[number]) => { if (m.to.startsWith("bad")) throw Object.assign(new Error("suppressed"), { code: "E_RECIPIENT_SUPPRESSED" }); if (m.to.startsWith("busy") && busy-- > 0) throw Object.assign(new Error("slow down"), { code: "E_RATE_LIMIT_EXCEEDED" }); sent.push(m); return { messageId: `<${m.to}>` }; } } });
+    for (const sp of [x.mailbox, x.outbox, x.company]) sp.forget(); const soon = (): void => { for (const sp of [x.mailbox, x.outbox]) for (const s of sp.stores.values()) if (s.at !== null) s.at = Date.now(); }, skip = Date.now; let ahead = 0; Date.now = () => skip() + ahead; try { for (let i = 0; i < 4; i++) { ahead += 10 * 60_000; soon(); await x.settle(); } } finally { Date.now = skip; }
+    assert.deepEqual(sent.map((m) => m.to), ["eve@y.example", "busy@y.example"]); assert.equal(sent[0]!.from, "ama@x.example"); assert.match(text(sent[0]!.raw), /^Date: [^]*Message-ID: </); assert.equal([...x.r2.kept.keys()].filter((k) => k.includes("/out/")).length, 0);
+    const id = ((await x.ask(x.mailbox, "co/ama", "search", "offer", { now: Date.now() })) as { rows: { id: string }[] }).rows[0]!.id, trips = async (): Promise<string[]> => ((await x.ask(x.mailbox, "co/ama", "trips", id)) as { address: string; state: string }[]).map((t) => `${t.address} ${t.state}`);
+    assert.deepEqual(await trips(), ["bad@y.example refused", "busy@y.example going", "eve@y.example going"]); assert.equal(await x.ask(x.outbox, "co/ama", "heard", "<eve@y.example>", "there", 250, "ok"), true); assert.equal(await x.ask(x.outbox, "co/ama", "heard", "<eve@y.example>", "never", 550, "no"), false); soon(); await x.settle(); assert.deepEqual((await trips())[2], "eve@y.example there");
+  } finally { make.message = real; }
 });

@@ -3,17 +3,22 @@ import { Company, Registry, NO_LIMITS, type Limits } from "../../src/company.js"
 import { Mailbox } from "../../src/mailbox.js";
 import { PostRoom, type Far, type Outgoing, type World } from "../../src/post.js";
 import { Keeper, type Blobs, type Sql } from "../../src/store.js";
+import { Office, laneOf, type Carrier } from "../../src/office.js";
+import { Outbox } from "../../src/outbox.js";
+import type { Seal } from "../../src/dkim.js";
 
 /** Calls a thing that is here as if it were far away, so the engine is written once for both. */
 export function far<T extends object>(open: () => T): Far<T> {
   return new Proxy({}, { get: (_t, k) => async (...a: unknown[]) => { const o = open() as Record<string, (...x: unknown[]) => unknown>; return o[k as string]!(...a); } }) as Far<T>;
 }
-export interface HouseOptions { sql: (name: string) => Sql & { close?: () => void }; blobs: Blobs; send?: (company: string, m: Outgoing) => Promise<void>; alert?: World["alert"]; limits?: (company: string) => Limits; open?: number; maxMail?: number }
+export interface HouseOptions { sql: (name: string) => Sql & { close?: () => void }; blobs: Blobs; send?: (company: string, m: Outgoing) => Promise<void>; alert?: World["alert"]; limits?: (company: string) => Limits; open?: number; maxMail?: number; carrier?: Carrier; seals?: (company: string, domain: string) => Promise<Seal[]>; now?: () => number }
 
 export class House implements World {
   private reg: Registry; private companies = new Map<string, Company>(); private boxes = new Map<string, { box: Mailbox; sql: Sql & { close?: () => void } }>();
-  private queue = new Set<string>(); readonly post: PostRoom;
-  constructor(private o: HouseOptions) { this.reg = new Registry(o.sql("registry")); this.post = new PostRoom(this, o.maxMail ? { maxMail: o.maxMail } : {}); }
+  private queue = new Set<string>(); private going = new Set<string>(); private ways = new Map<string, Outbox>(); private office: Office | null = null; readonly post: PostRoom;
+  constructor(private o: HouseOptions) { this.reg = new Registry(o.sql("registry")); this.post = new PostRoom(this, o.maxMail ? { maxMail: o.maxMail } : {});
+    if (o.carrier) this.office = new Office({ blobs: o.blobs, carrier: o.carrier, seals: async (c, d) => (await o.seals?.(c, d)) ?? [], outbox: (c, l) => far(() => this.outboxHere(c, l)), mailbox: (c, id) => this.mailbox(c, id), wake: (c, id) => this.wake(c, id), ready: async (c, l) => { this.going.add(`${c}/${l}`); } }); }
+  outboxHere(company: string, lane: string): Outbox { const k = `${company}/${lane}`; let b = this.ways.get(k); if (!b) { b = new Outbox(this.o.sql(`co/${company}/out/${lane}`)); this.ways.set(k, b); } return b; }
   get registryHere(): Registry { return this.reg; }
   companyHere(id: string): Company { let c = this.companies.get(id); if (!c) { c = new Company(this.o.sql(`co/${id}/company`), id, this.o.limits?.(id) ?? NO_LIMITS); this.companies.set(id, c); } return c; }
   mailboxHere(company: string, id: string): Mailbox {
@@ -27,17 +32,21 @@ export class House implements World {
   company(id: string): Far<Company> { return far(() => this.companyHere(id)); }
   mailbox(company: string, id: string): Far<Mailbox> { return far(() => this.mailboxHere(company, id)); }
   keeper(company: string, branch: string): Keeper { return new Keeper(this.o.blobs, company, branch); }
-  async send(company: string, m: Outgoing): Promise<void> { if (!this.o.send) throw new Error("sending_off"); await this.o.send(company, m); }
+  async send(company: string, m: Outgoing): Promise<void> { if (this.o.send) await this.o.send(company, m); else if (this.office) await this.office.send(company, m, (this.o.now ?? Date.now)()); else throw new Error("sending_off"); }
   async alert(company: string, mailbox: string, family: string, vip: boolean): Promise<void> { await this.o.alert?.(company, mailbox, family, vip); }
   async wake(company: string, mailbox: string): Promise<void> { this.queue.add(`${company}/${mailbox}`); }
   /** Does the work that waits until none is left. Called after each email, by the clock, and once at the start for what a stop left behind. */
   async run(now: number): Promise<number> {
     let n = 0;
-    while (this.queue.size) for (const k of [...this.queue]) { this.queue.delete(k); const [c, b] = k.split("/") as [string, string]; n += await this.post.work(c, b, now); }
+    while (this.queue.size || this.going.size) {
+      for (const k of [...this.queue]) { this.queue.delete(k); const [c, b] = k.split("/") as [string, string]; n += await this.post.work(c, b, now); }
+      for (const k of [...this.going]) { this.going.delete(k); const [c, l] = k.split("/") as [string, string]; n += (await this.office?.work(c, l, now)) ?? 0; }
+    }
     return n;
   }
   async clock(now: number): Promise<void> {
     for (const { company } of this.known()) for (const b of this.companyHere(company).mailboxes()) { const m = this.mailboxHere(company, b.id), t = m.nextWake(); if (t !== null && t <= now) { m.tick(now); await this.wake(company, b.id); } }
+    if (this.office) for (const { company } of this.known()) for (const l of ["", ...this.companyHere(company).mailboxes().map((b) => b.id)].map(laneOf)) { const o = this.outboxHere(company, l), t = o.nextWake(); o.tidy(now); if (t !== null && t <= now) this.going.add(`${company}/${l}`); }
     await this.run(now);
   }
   private known(): { company: string }[] { return this.reg.companies().map((company) => ({ company })); }

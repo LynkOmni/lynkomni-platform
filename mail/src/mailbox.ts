@@ -6,7 +6,8 @@ import { compile, spaced, WORDS_TABLE } from "./search.js";
 import { decide, type Condition, type Doing, type Rule } from "./rules.js";
 import { MailError, type Step } from "./company.js";
 import { plain, type Person } from "./address.js";
-import { randomName } from "./bytes.js";
+import { randomName, utf8 } from "./bytes.js";
+import { addressesIn, checkLetter, noLetter, type Letter, type LetterFile, type LetterRow, type LetterState, type SendLimits, type Trip } from "./letter.js";
 import type { FileNote, Parcel, Proof } from "./parcel.js";
 
 export const DAY = 86_400_000, TRASH_DAYS = 30, THREAD_MAX = 300, UNDO_MS = 30 * 60_000;
@@ -20,7 +21,7 @@ export interface Arrival {
   answered: boolean; bill: boolean; mine: string[]; now: number;    // an automatic answer was given already; it is a bill; the addresses of this mailbox
 }
 export interface Delivered { fresh: boolean; place: Place; id: string; jobs: number }
-export type JobKind = "climb" | "answer" | "mark" | "alert" | "drop";
+export type JobKind = "climb" | "answer" | "mark" | "alert" | "drop" | "post" | "files";
 export interface Job { n: number; key: string; kind: JobKind; data: Record<string, unknown>; tries: number }
 export interface AutoReply { on: boolean; from: number | null; until: number | null; subject: string; text: string; html: string; again_days: number; known_only: boolean }
 export interface MessageRow {
@@ -62,6 +63,11 @@ const SHAPE = [[
   "CREATE TABLE known (address TEXT PRIMARY KEY, name TEXT NOT NULL DEFAULT '', came INTEGER NOT NULL DEFAULT 0, went INTEGER NOT NULL DEFAULT 0, last INTEGER NOT NULL DEFAULT 0, vip INTEGER NOT NULL DEFAULT 0, state TEXT NOT NULL DEFAULT '', auto_at INTEGER NOT NULL DEFAULT 0)",
   "CREATE TABLE rules (id INTEGER PRIMARY KEY, sort INTEGER NOT NULL, data TEXT NOT NULL)",
   "CREATE TABLE undo (token TEXT NOT NULL, part INTEGER NOT NULL, at INTEGER NOT NULL, data TEXT NOT NULL, PRIMARY KEY (token, part)) WITHOUT ROWID",
+], [
+  "CREATE TABLE letters (id TEXT PRIMARY KEY, state TEXT NOT NULL, version INTEGER NOT NULL, made INTEGER NOT NULL, changed INTEGER NOT NULL, due INTEGER, later INTEGER NOT NULL DEFAULT 0, who TEXT NOT NULL DEFAULT '', data TEXT NOT NULL)",
+  "CREATE INDEX letters_state ON letters (state, changed)",
+  "CREATE TABLE trips (family TEXT NOT NULL, address TEXT NOT NULL, hidden INTEGER NOT NULL DEFAULT 0, state TEXT NOT NULL, code INTEGER NOT NULL DEFAULT 0, words TEXT NOT NULL DEFAULT '', at INTEGER NOT NULL, PRIMARY KEY (family, address)) WITHOUT ROWID",
+  "CREATE TABLE went (day INTEGER PRIMARY KEY, n INTEGER NOT NULL)",
 ]];
 const COLS = "m.n, m.id, m.thread, m.at, m.date, m.place, m.mine, m.read, m.star, m.pin, m.answered, m.closed, m.wake, m.size, m.from_name, m.from_address, m.subject, m.preview, m.raw, m.wrote_to, m.info";
 const need = (ok: unknown, code: string, detail = ""): void => { if (!ok) throw new MailError(code, detail); };
@@ -368,6 +374,77 @@ export class Mailbox {
   private tell(m: Mark, to: string, now: number): void { this.job("mark", `mark:${m.event}:${to}`, { mark: m, to }, now); }
   handled(id: string): Mark[] { return this.s.all<Row>("SELECT event, family, at, who, mailbox, what FROM marks WHERE family = ? ORDER BY at, event", id).map((r) => ({ ...r }) as unknown as Mark); }
 
+  // ---- writing and sending ---------------------------------------------------------------------------------------------------------
+  private letterRow = (r: Row): LetterRow => ({ id: r["id"] as string, state: r["state"] as LetterState, version: r["version"] as number, made: r["made"] as number, changed: r["changed"] as number, due: r["due"] as number | null, later: r["later"] === 1, letter: JSON.parse(r["data"] as string) as Letter });
+  letter(id: string): LetterRow | null { const r = one(this.s, "SELECT * FROM letters WHERE id = ?", id); return r ? this.letterRow(r) : null; }
+  /** The drafts, the emails that wait for their time, or the ones on their way out. */
+  letters(state: LetterState, limit = 100): LetterRow[] { return this.s.all(`SELECT * FROM letters WHERE state = ? ORDER BY ${state === "waiting" ? "due" : "changed DESC"}, id LIMIT ?`, state, Math.min(limit, 500)).map(this.letterRow); }
+  /** Saves what a person is writing. `version` is the one they started from: when another device saved a newer one meanwhile, nothing is
+   * written over it, and what was typed here becomes a draft of its own. */
+  saveLetter(id: string, l: Partial<Letter>, now: number, version = 0): { id: string; version: number; split: boolean } {
+    return this.s.tx(() => {
+      const old = id ? this.letter(id) : null; need(!old || old.state === "draft", "letter_on_its_way", id); let split = false;
+      if (old && version !== old.version) { split = true; id = ""; }
+      const next: Letter = { ...noLetter(), ...(old?.letter ?? {}), ...l }; need(utf8(JSON.stringify(next)).length < 1_900_000, "letter_too_long"); const dropped = old && !split ? old.letter.files.filter((f) => !next.files.some((g) => g.key === f.key)) : [];
+      if (!id) { id = randomName(12); this.s.run("INSERT INTO letters (id, state, version, made, changed, data) VALUES (?, 'draft', 1, ?, ?, ?)", id, now, now, JSON.stringify(next)); return { id, version: 1, split }; }
+      if (!old) { this.s.run("INSERT INTO letters (id, state, version, made, changed, data) VALUES (?, 'draft', 1, ?, ?, ?)", id, now, now, JSON.stringify(next)); return { id, version: 1, split }; }
+      this.s.run("UPDATE letters SET version = version + 1, changed = ?, data = ? WHERE id = ?", now, JSON.stringify(next), id); this.letGoFiles(dropped, now); return { id, version: old.version + 1, split };
+    });
+  }
+  dropLetter(id: string, now: number): void { this.s.tx(() => { const l = this.letter(id); if (!l) return; need(l.state === "draft", "letter_on_its_way", id); this.s.run("DELETE FROM letters WHERE id = ?", id); this.letGoFiles(l.letter.files, now); }); }
+  /** A file goes when no draft uses it any more. */
+  private letGoFiles(files: LetterFile[], now: number): void { for (const f of files) if (!one(this.s, "SELECT 1 FROM letters WHERE instr(data, ?) > 0", JSON.stringify(f.key))) this.job("files", `files:${f.key}:${now}`, { key: f.key }, now); }
+  /** How many more people this mailbox may write to today and this month. Null means no limit. */
+  left(now: number, lim: SendLimits): { day: number | null; month: number | null } {
+    const d = Math.floor(now / DAY), sum = (from: number): number => one<{ n: number | null }>(this.s, "SELECT sum(n) n FROM went WHERE day >= ? AND day <= ?", from, d)!.n ?? 0;
+    return { day: lim.day === null ? null : Math.max(0, lim.day - sum(d)), month: lim.month === null ? null : Math.max(0, lim.month - sum(d - 29)) };
+  }
+  /** Sends a draft: after a short time in which it can be called back, or at the time the person chose. `free` are the domains of the
+   * company itself, which cost nothing. Asked twice, it is sent once. */
+  sendLetter(id: string, how: { now: number; who: string; mine: string[]; undo?: number; at?: number; free?: string[]; limits?: SendLimits }): { id: string; due: number } {
+    return this.s.tx(() => {
+      const l = this.letter(id); need(l, "letter_unknown", id); if (l!.state !== "draft") return { id, due: l!.due ?? how.now };
+      const { now } = how, letter = l!.letter, at = how.at ?? 0; if (how.at !== undefined) need(at > now && at < now + 400 * DAY, "time_past"); checkLetter(letter, how.mine);
+      const due = Math.max(at, now + Math.min(60, Math.max(0, how.undo ?? 10)) * 1000), out = addressesIn(letter).filter((a) => !(how.free ?? []).includes(a.slice(a.lastIndexOf("@") + 1))).length;
+      if (out && how.limits) { const left = this.left(now, how.limits); need(left.day === null || left.day >= out, "day_full", String(left.day)); need(left.month === null || left.month >= out, "month_full", String(left.month)); }
+      if (out) this.s.run("INSERT INTO went (day, n) VALUES (?, ?) ON CONFLICT (day) DO UPDATE SET n = n + excluded.n", Math.floor(now / DAY), out);
+      this.s.run("UPDATE letters SET state = 'waiting', due = ?, later = ?, who = ?, changed = ?, data = ? WHERE id = ?", due, how.at === undefined ? 0 : 1, how.who, now, JSON.stringify({ ...letter, counted: out, sent: now }), id);
+      this.s.run("DELETE FROM jobs WHERE key = ?", `post:${id}`); this.job("post", `post:${id}`, { id }, due); return { id, due };
+    });
+  }
+  /** Calls an email back before it leaves: it is a draft again. False when it has left already. */
+  callBack(id: string, now: number): boolean {
+    return this.s.tx(() => {
+      const l = this.letter(id); if (!l || l.state === "draft") return l !== null; if (l.state !== "waiting") return false; const { counted = 0, sent = now, ...letter } = l.letter;
+      this.s.run("UPDATE letters SET state = 'draft', due = NULL, later = 0, version = version + 1, changed = ?, data = ? WHERE id = ?", now, JSON.stringify(letter), id); this.s.run("DELETE FROM jobs WHERE key = ?", `post:${id}`);
+      if (counted) this.s.run("UPDATE went SET n = max(0, n - ?) WHERE day = ?", counted, Math.floor(sent / DAY)); return true;
+    });
+  }
+  /** From this moment the email can't be called back. Asked again after a stop, it gives the same letter, so the same email is made. */
+  leaves(id: string, now: number): (LetterRow & { who: string }) | null {
+    return this.s.tx(() => { const l = this.letter(id); if (!l || l.state === "draft") return null; if (l.state === "waiting") this.s.run("UPDATE letters SET state = 'leaving', due = ? WHERE id = ?", l.due ?? now, id); return { ...this.letter(id)!, who: one<{ who: string }>(this.s, "SELECT who FROM letters WHERE id = ?", id)!.who }; });
+  }
+  /** The email is kept among the sent ones and handed to the way out: the letter itself is no longer needed. */
+  leftNow(id: string, family: string, trips: Trip[], now: number): void {
+    this.s.tx(() => { for (const t of trips) this.trip(family, t, now); const l = this.letter(id); if (l) { this.s.run("DELETE FROM letters WHERE id = ?", id); this.letGoFiles(l.letter.files, now); } });
+  }
+  private trip(family: string, t: Trip, now: number): boolean {
+    const old = one<{ state: string }>(this.s, "SELECT state FROM trips WHERE family = ? AND address = ?", family, t.address); if (old && (old.state === "there" || old.state === "refused" || t.state === "going" && old.state !== "going")) return false;
+    this.s.run("INSERT INTO trips (family, address, hidden, state, code, words, at) VALUES (?, ?, ?, ?, ?, ?, ?) ON CONFLICT (family, address) DO UPDATE SET state = excluded.state, code = excluded.code, words = excluded.words, at = excluded.at", family, t.address, t.hidden ? 1 : 0, t.state, t.code ?? 0, (t.words ?? "").slice(0, 500), now); return old?.state !== t.state;
+  }
+  /** What the way out says about an email: there, late, or refused. When somebody will not get it, the conversation comes back to the
+   * inbox and the person is told, with the reason: a failed email never disappears quietly. */
+  news(family: string, trips: Trip[], now: number): void {
+    this.s.tx(() => {
+      let bad = false; for (const t of trips) if (this.trip(family, t, now) && t.state === "refused") bad = true;
+      const m = bad ? one<{ n: number; thread: number; mine: number }>(this.s, "SELECT n, thread, mine FROM messages WHERE id = ?", family) : undefined; if (!m) return;
+      if (m.mine) { this.s.run("UPDATE messages SET place = 'inbox', read = 0 WHERE n = ? AND place = 'archive'", m.n); this.settle([m.thread]); }
+      this.job("alert", `alert:refused:${family}:${now}`, { family, vip: false, refused: true }, now);
+    });
+  }
+  /** Where an email went, person by person. Hidden people (Bcc) are only ever shown here, to its sender. */
+  trips(family: string): Trip[] { return this.s.all<Row>("SELECT address, hidden, state, code, words, at FROM trips WHERE family = ? ORDER BY hidden, address", family).map((r) => ({ address: r["address"] as string, hidden: r["hidden"] === 1, state: r["state"] as Trip["state"], code: r["code"] as number, words: r["words"] as string, at: r["at"] as number })); }
+
   // ---- jobs and time -------------------------------------------------------------------------------------------------------------
   private made = 0;
   private job(kind: JobKind, key: string, data: Record<string, unknown>, due: number): void { this.made += this.s.run("INSERT OR IGNORE INTO jobs (key, kind, data, due) VALUES (?, ?, ?, ?)", key, kind, JSON.stringify(data), due); }
@@ -393,7 +470,7 @@ export class Mailbox {
       const old = this.s.all<{ n: number; thread: number }>("SELECT n, thread FROM messages WHERE gone_at IS NOT NULL AND gone_at <= ? LIMIT 5000", now - TRASH_DAYS * DAY);
       for (const o of old) this.forget(o.n, now);
       this.settle([...wake, ...old].map((x) => x.thread));
-      this.s.run("DELETE FROM undo WHERE at < ?", now - UNDO_MS); this.s.run("DELETE FROM jobs WHERE state = 'done' AND due < ?", now - 30 * DAY);
+      this.s.run("DELETE FROM went WHERE day < ?", Math.floor(now / DAY) - 40); this.s.run("DELETE FROM undo WHERE at < ?", now - UNDO_MS); this.s.run("DELETE FROM jobs WHERE state = 'done' AND due < ?", now - 30 * DAY);
       return { woke: wake.length, gone: old.length };
     });
   }

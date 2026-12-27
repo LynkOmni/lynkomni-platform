@@ -4,7 +4,9 @@
 import { MailError, type Company, type MailboxInfo, type Registry } from "./company.js";
 import type { Arrival, Job, Mailbox, Mark } from "./mailbox.js";
 import type { Keeper } from "./store.js";
-import { MAX_HOPS, PASSED, addTop, toParcel, type Proof } from "./parcel.js";
+import { MAX_HOPS, NO_PROOF, PASSED, addTop, toParcel, type Proof } from "./parcel.js";
+import { addressesIn, type Trip } from "./letter.js";
+import { htmlWords } from "./mime.js";
 import { judge, looksLikeBill } from "./guard.js";
 import { buildMail } from "./build.js";
 import { domainOf, plain, type Person } from "./address.js";
@@ -47,6 +49,7 @@ export class PostRoom {
       let copies = 0;
       for (const [c, h] of homes) {
         const co = this.w.company(c), mine = (await co.domains()).map((d) => d.name), says = judge(parcel, mine), bill = looksLikeBill(parcel);
+        if (parcel.proof.dmarc === "error" && says.why === "fake_ours") return no(451, "busy", "We can't check this sender just now. Please try again in a few minutes.");
         const desk = [...h.boxes.values()].find((b) => b.box.kind === "desk")?.box.id;              // a help desk gives the one answer itself
         if (desk) await co.claim(`answer:${parcel.family}`, desk, m.at);
         for (const { box, wroteTo } of h.boxes.values()) {
@@ -86,6 +89,23 @@ export class PostRoom {
         const who: Person = { name: me.name, address: as }, to = m.info.replyTo[0]?.address ? m.info.replyTo[0] : m.from;
         const raw = buildMail({ from: who, to: [to], subject: a.subject || `Re: ${m.subject}`, text, ...(d["text"] || !a.html ? {} : { html: a.html }), date: now, mid: `auto.${family}@${domainOf(as)}`, refs: [...m.info.refs, m.info.mid], more: [["Auto-Submitted", "auto-replied"], ["X-Auto-Response-Suppress", "All"], ["Precedence", "auto_reply"]] });
         await this.w.send(c, { key: `auto:${family}`, mailbox: me.id, from: "", to: [to.address], raw }); return [];
+      }
+      case "files": await k.dropFile(String(d["key"])); return [];
+      case "post": {
+        const l = await box.leaves(String(d["id"]), now); if (!l) return [];
+        const w = l.letter, from = plain(w.from), files: { name: string; type: string; bytes: Uint8Array; cid?: string }[] = [];
+        for (const f of w.files) { const bytes = await k.readFile(f.key); if (!bytes) throw new MailError("file_missing", f.name); files.push({ name: f.name, type: f.type, bytes, ...(f.cid ? { cid: f.cid } : {}) }); }
+        const raw = buildMail({ from: { name: w.name || me.name, address: from }, to: w.to, cc: w.cc, replyTo: w.replyTo, subject: w.subject, text: w.text || htmlWords(w.html), ...(w.html ? { html: w.html } : {}), date: l.due ?? now, mid: `${l.id}@${domainOf(from)}`, refs: w.refs, files });
+        const proof: Proof = { ...NO_PROOF, spf: "pass", dkim: "pass", dmarc: "pass", seals: [domainOf(from)] }, { parcel } = await toParcel(raw, from, proof, now), key = k.key(parcel.family);
+        await k.hold(key, me.id, now); await k.save(key, raw); await box.keepOwn({ ...parcel, raw: key }, now, w.answers ? { id: w.answers, who: l.who } : undefined);
+        const seen = new Set([...w.to, ...w.cc].map((p) => plain(p.address))), trips: Trip[] = [], here: string[] = [], far: string[] = [];
+        for (const a of addressesIn(w)) {
+          const hidden = !seen.has(a), ours = (await this.w.registry().companyOf(a)) !== null;
+          if (!ours) { far.push(a); trips.push({ address: a, hidden, state: "going" }); } else if (await this.knows(a)) { here.push(a); trips.push({ address: a, hidden, state: "there" }); } else trips.push({ address: a, hidden, state: "refused", code: 550, words: "There is no such address here." });
+        }
+        if (here.length) { const r = await this.receive({ from, to: here, raw, proof, at: now }); if (!r.ok) throw new MailError(r.why, r.text); }      // people on the same system get it at once, without leaving the house
+        if (far.length) await this.w.send(c, { key: `post:${parcel.family}`, mailbox: me.id, from, to: far, raw });
+        await box.leftNow(l.id, parcel.family, [], now); await box.news(parcel.family, trips, now); return [];
       }
       case "climb": {
         const to = String(d["to"]), path = d["path"] as string[], m = await box.message(family); if (!m) return [];

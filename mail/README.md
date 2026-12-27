@@ -17,7 +17,9 @@ The plan is EMAIL, locked by the owner on 27 December 2026. `plan.v1.json` holds
 2. Each mailbox (`mailbox.ts`) keeps its copy and writes down what must happen next, both in one step. Only then is the email accepted.
 3. The post room does the jobs: copies up the ladder (`company.ts`), one automatic answer, alerts. Any job can stop half way and run again.
 
-Every email has one name, made from what it says. That is why trying again never makes a second copy.
+4. What a person writes is a draft (`letter.ts`) until its time comes. Colleagues get it at once; for everybody else the sending office (`office.ts`) seals it (`dkim.ts`), writes it down in the way out (`outbox.ts`) and carries it.
+
+Who may send for whom is checked in `proof.ts`. Every email has one name, made from what it says. That is why trying again never makes a second copy.
 
 ## Try it
 ```

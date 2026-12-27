@@ -1,6 +1,6 @@
 /** The two things the engine keeps mail in, behind small doors, so the same engine runs on Cloudflare (a Durable Object's own database
  * and R2) and on an ordinary server (a file for each mailbox and a folder or any S3 store). Nothing else in the engine knows which. */
-import { guessText, utf8 } from "./bytes.js";
+import { guessText, randomName, utf8 } from "./bytes.js";
 export type Value = string | number | null | Uint8Array;
 export type Row = Record<string, Value>;
 export interface Sql {
@@ -40,6 +40,11 @@ export class Keeper {
   async save(raw: string, bytes: Uint8Array): Promise<void> { await this.blobs.putNew(raw, bytes); }
   async hold(raw: string, mailbox: string, now: number): Promise<void> { await this.blobs.putNew(`${this.side(raw, "held-by")}/${mailbox}`, utf8(String(now))); }
   async read(raw: string): Promise<Uint8Array | null> { return this.mine(raw) ? this.blobs.get(raw) : null; }
+  /** Files a person puts with a draft: kept apart, under a name nobody can guess, until the email is made. */
+  async saveFile(bytes: Uint8Array): Promise<string> { const k = `${this.home}/files/${randomName()}`; await this.blobs.put(k, bytes); return k; }
+  async readFile(key: string): Promise<Uint8Array | null> { return this.isFile(key) ? this.blobs.get(key) : null; }
+  async dropFile(key: string): Promise<void> { if (this.isFile(key)) await this.blobs.del(key); }
+  private isFile(key: string): boolean { return key.startsWith(`${this.home}/files/`) && /\/files\/[0-9a-f]{32}$/.test(key); }
   async letGo(raw: string, mailbox: string, now: number): Promise<void> {
     await this.blobs.del(`${this.side(raw, "held-by")}/${mailbox}`);
     if (!(await this.blobs.list(this.side(raw, "held-by") + "/", 1)).length) await this.blobs.put(`${this.side(raw, "leaving")}/${now}`, new Uint8Array(0));

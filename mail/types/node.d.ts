@@ -19,7 +19,11 @@ declare module "node:net" {
   export function createServer(o: { pauseOnConnect?: boolean }, f: (s: Socket) => void): Server; export function connect(port: number, host: string): Socket;
 }
 declare module "node:tls" { import type { Socket } from "node:net"; export class TLSSocket { constructor(s: Socket, o: { isServer: true; secureContext: unknown }); } export function createSecureContext(o: { key: string; cert: string }): unknown; export function connect(o: { socket: Socket; servername?: string; rejectUnauthorized?: boolean }): Socket; }
+declare module "node:dns/promises" { export function resolve4(n: string): Promise<string[]>; export function resolve6(n: string): Promise<string[]>; export function resolveTxt(n: string): Promise<string[][]>; export function resolveMx(n: string): Promise<{ exchange: string; priority: number }[]>; }
+declare module "node:child_process" { export function execFileSync(f: string, a: string[], o?: { stdio?: "ignore" | "pipe" }): Uint8Array; }
+declare module "cloudflare:email" { export class EmailMessage { constructor(from: string, to: string, raw: ReadableStream | string); } }
 declare module "node:test" { export function test(name: string, f: () => void | Promise<void>): void; }
 declare module "node:assert/strict" { const a: { equal(x: unknown, y: unknown, m?: string): void; notEqual(x: unknown, y: unknown, m?: string): void; deepEqual(x: unknown, y: unknown, m?: string): void; ok(x: unknown, m?: string): asserts x; throws(f: () => unknown, m?: unknown, why?: string): void; rejects(f: () => Promise<unknown>, m?: unknown): Promise<void>; match(x: string, r: RegExp, m?: string): void; doesNotMatch(x: string, r: RegExp, m?: string): void }; export default a; }
 declare module "node:zlib" { export function deflateRawSync(b: Uint8Array): Uint8Array; }
+declare function setTimeout(f: () => void, ms: number): { unref(): void };
 declare const process: { env: Record<string, string | undefined>; memoryUsage(): { rss: number } };
