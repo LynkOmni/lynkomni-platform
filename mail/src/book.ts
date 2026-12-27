@@ -41,7 +41,7 @@ function vcards(t: string): Loose[] {
     const c = now.card, kind: Kind = /CELL|MOBILE|IPHONE/.test(about) ? "mobile" : /WORK/.test(about) ? "work" : /HOME/.test(about) ? "home" : "";
     if (name === "FN") c.name = un(value); else if (name === "N" && !c.name) { const [last = "", first = "", middle = "", before = "", after = ""] = parts(value, ";"); c.name = [before, first, middle, last, after].filter(Boolean).join(" "); }
     else if (name === "EMAIL") c.emails!.push({ v: un(value).replace(/^mailto:/i, ""), kind }); else if (name === "TEL") c.phones!.push({ v: un(value).replace(/^tel:/i, ""), kind }); else if (name === "ORG") c.company = parts(value, ";").filter(Boolean).join(", "); else if (name === "TITLE" || (name === "ROLE" && !c.role)) c.role = un(value);
-    else if (name === "ADR" && !c.address) c.address = parts(value, ";").filter(Boolean).join("\n"); else if (name === "BDAY") c.birthday = value.replace(/^--(?=\d)/, "--"); else if (name === "NOTE") c.note = un(value); else if (name === "CATEGORIES") now.groups.push(...parts(value, ","));
+    else if (name === "ADR" && !c.address) c.address = parts(value, ";").filter(Boolean).join("\n"); else if (name === "BDAY") c.birthday = value; else if (name === "NOTE") c.note = un(value); else if (name === "CATEGORIES") now.groups.push(...parts(value, ","));
   }
   return out;
 }
