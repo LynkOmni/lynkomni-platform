@@ -2,7 +2,7 @@
  * nothing itself. An email is accepted only after it is safely kept; when anything goes wrong before that, the sender is asked to try
  * again, and trying again never makes a second copy. */
 import { MailError, type Company, type MailboxInfo, type Registry } from "./company.js";
-import type { Arrival, Job, Mailbox, Mark } from "./mailbox.js";
+import { READS, type Arrival, type Job, type Mailbox, type Mark } from "./mailbox.js"; import { seeInto } from "./see.js";
 import type { Keeper } from "./store.js";
 import { MAX_HOPS, NO_PROOF, PASSED, addTop, toParcel, type Proof } from "./parcel.js";
 import { addressesIn, type Trip } from "./letter.js";
@@ -105,6 +105,11 @@ export class PostRoom {
         await this.w.send(c, { key: `auto:${family}`, mailbox: me.id, from: "", to: [to.address], raw }); return [];
       }
       case "learn": { const m = await box.message(family), raw = m ? await k.read(m.raw) : null; if (m && raw) { const mail = readMail(raw); await box.learn(family, m.subject, mail.text.trim() ? mail.text : htmlWords(mail.html), d["as"] === "bad" ? "bad" : "good", now); } return []; }
+      case "read": {
+        const m = await box.message(family), raw = m ? await k.read(m.raw) : null; if (!raw) return []; const out: { name: string; text: string }[] = [];
+        for (const f of readMail(raw).files.filter((f) => READS.includes(f.name.split(".").pop()?.toLowerCase() ?? "")).slice(0, 10)) { let text = ""; try { text = (await seeInto(f.bytes, f.name, f.type)).blocks.map((b) => b.t === "table" ? b.rows.map((r) => r.join(" ")).join("\n") : b.s).join("\n"); } catch { /* a damaged file has no words */ } out.push({ name: f.name, text }); }
+        await box.keepInside(family, out, now); return [];
+      }
       case "ticket": {
         const m = await box.message(family); if (me.kind !== "desk" || !m) return []; const desk = await this.w.desk?.(c, me.id); if (!desk) return []; if (!(await box.ticketTurn(family))) throw new MailError("ticket_waits", family);
         const raw = await k.read(m.raw), mail = raw ? readMail(raw) : null, own = String(d["mine"] ?? ""), wroteTo = String(d["to"] ?? ""), number = await box.ticketOf(family);

@@ -33,7 +33,7 @@ export function checkLetter(l: Letter, mine: string[]): void {
   for (const p of [...l.to, ...l.cc, ...l.bcc, ...l.replyTo]) if (!isAddress(plain(p.address))) no("address_wrong", p.address);
   const n = addressesIn(l).length; if (!n) no("nobody"); if (n > MOST_PEOPLE) no("people_too_many", String(MOST_PEOPLE));
 }
-export interface Question { ask: "file_forgotten" | "first_time" | "look_alike" | "outside" | "reply_all" | "subject_empty" | "empty" | "fake_answer" | "other_for_name"; address?: string; near?: string; count?: number }
+export interface Question { ask: "file_forgotten" | "first_time" | "look_alike" | "outside" | "reply_all" | "subject_empty" | "empty" | "fake_answer" | "other_for_name" | "money"; address?: string; near?: string; count?: number }
 /** The next time for an email that repeats: the same hour on the person's own clock, also when the clocks change, and the last day of a
  * month that is too short. */
 export function nextTime(at: number, every: "day" | "week" | "month", zone: string): number {
@@ -48,9 +48,9 @@ export function apart(a: string, b: string): number {
 }
 /** The questions a careful colleague would ask before an email goes. None of them stops anything. `fileWords` are the words for
  * "attached" in the reader's languages; `people` are those written to before, with how often. */
-export function questions(l: Letter, x: { ours: string[]; people: { address: string; went: number; name?: string }[]; fileWords?: string[]; answersFake?: boolean }): Question[] {
+export function questions(l: Letter, x: { ours: string[]; people: { address: string; went: number; name?: string }[]; fileWords?: string[]; answersFake?: boolean; /** The end of an account nobody has checked yet. */ money?: string }): Question[] {
   const out: Question[] = [], who = addressesIn(l), known = new Map(x.people.map((p) => [p.address, p.went])), own = (l.text || htmlWords(l.html)).split("\n").filter((s) => !s.trimStart().startsWith(">")).join("\n").toLocaleLowerCase();
-  if (x.answersFake) out.push({ ask: "fake_answer" });
+  if (x.answersFake) out.push({ ask: "fake_answer" }); if (x.money) out.push({ ask: "money", near: x.money });
   if (!l.subject.trim()) out.push({ ask: "subject_empty" }); if (!own.trim() && !l.files.length) out.push({ ask: "empty" });
   if (!l.files.length && (x.fileWords ?? []).some((w) => w && (/^[\p{Script=Latin}\p{Script=Cyrillic}\p{Script=Greek}\s'-]+$/u.test(w) ? new RegExp(`(^|[^\\p{L}])${w}($|[^\\p{L}])`, "iu").test(own) : own.includes(w)))) out.push({ ask: "file_forgotten" });
   for (const a of who) {
