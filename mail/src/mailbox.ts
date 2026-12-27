@@ -5,6 +5,7 @@ import { cutParts, type CopyPart } from "./copy.js"; import { show as showPerson
 import { codeIn } from "./code.js";
 import { Contacts, type Hint } from "./contacts.js";
 import { Papers, type Paper, type Sender } from "./papers.js";
+import { Asks, type Standing, type Track } from "./ask.js";
 import { dueAfter, NO_CLOCK, Rota, type Clock, type Kept, type Waiter } from "./rota.js"; import { Talk, type Given, type Side, type TaskState } from "./talk.js";
 import { comesFirst, tabOf, TABS, type Tab } from "./sort.js";
 import type { Card, Contact, Group, Loose } from "./book.js";
@@ -118,8 +119,8 @@ export const subjectKey = (s: string): string => { let t = s.trim(); for (let i 
 const RE = /^\s*(\[[^\]]{1,40}\]\s*)?(re|fwd?|aw|wg|sv|vs|tr|rv|antw|回复|答复|返信|رد|ответ)\s*(\[\d+\])?\s*[:：]/iu;
 
 export class Mailbox {
-  private folk: Contacts; private papers: Papers; private talk: Talk; private pays: Pays; private many: Masses; private dates: Diary; private todo: Todo; private vow: Vows; private rota: Rota;
-  constructor(private s: Sql, readonly id: string) { shape(s, "mailbox", SHAPE); this.folk = new Contacts(s); this.papers = new Papers(s); this.talk = new Talk(s); this.pays = new Pays(s); this.many = new Masses(s); this.dates = new Diary(s); this.todo = new Todo(s); this.vow = new Vows(s); this.rota = new Rota(s, () => this.zone(), () => this.get("clock", null as Clock | null), (c) => this.set("clock", c)); }
+  private asks: Asks; private folk: Contacts; private papers: Papers; private talk: Talk; private pays: Pays; private many: Masses; private dates: Diary; private todo: Todo; private vow: Vows; private rota: Rota;
+  constructor(private s: Sql, readonly id: string) { shape(s, "mailbox", SHAPE); this.folk = new Contacts(s); this.papers = new Papers(s); this.talk = new Talk(s); this.pays = new Pays(s); this.many = new Masses(s); this.dates = new Diary(s); this.todo = new Todo(s); this.asks = new Asks(s); this.vow = new Vows(s); this.rota = new Rota(s, () => this.zone(), () => this.get("clock", null as Clock | null), (c) => this.set("clock", c)); }
 
   // ---- the address book -------------------------------------------------------------------------------------------------------------
   contacts(o: { q?: string; group?: string; next?: string; limit?: number } = {}): { rows: Contact[]; next: string; count: number } { return this.folk.list(o); }
@@ -189,6 +190,17 @@ export class Mailbox {
   jotDrop(id: string, now: number): string { return this.todo.dropJot(id, now); }
   zone(): string { return this.get("zone", "UTC"); }
   setAutoReply(a: Partial<AutoReply>): AutoReply { const v = { ...this.autoReply(), ...a }; need(!v.on || v.text.trim(), "words_missing"); this.s.tx(() => { this.set("auto", v); this.s.run("UPDATE known SET auto_at = 0 WHERE auto_at > 0"); }); return v; }
+  /** Whether people who write here can follow their request, and what stands above the link. */
+  track(): Track { return this.get<Track>("track", { on: false, text: "" }); }
+  setTrack(t: Track): Track { const v = { on: !!t.on, text: t.text.trim().slice(0, 2000) }; need(!v.on || v.text, "words_missing"); this.set("track", v); return v; }
+  /** The link for the email that goes back; the code is told only here. */
+  async askLink(family: string, now: number): Promise<{ id: string; code: string; ends: number } | null> { const m = this.message(family); return m ? this.asks.link(m.thread, now) : null; }
+  /** What stands behind the link: how far the request is, and nothing of what was written or who works on it. */
+  async askOpen(id: string, code: string, now: number): Promise<Standing> {
+    const thread = await this.asks.open(id, code, now), l = this.s.all<{ id: string; at: number; mine: number; subject: string; closed: number; place: string }>("SELECT id, at, mine, subject, closed, place FROM messages WHERE thread = ? AND place != 'drafts' ORDER BY at, n", thread), theirs = l.filter((m) => !m.mine); if (!theirs.length) throw new MailError("link_over", "");
+    const first = theirs[0]!, last = theirs[theirs.length - 1]!, marks = theirs.flatMap((m) => this.handled(m.id)).filter((m) => m.at >= last.at), least = (n: number[]): number | null => n.length ? Math.min(...n) : null, answered = least([...l.filter((m) => m.mine && m.at >= last.at).map((m) => m.at), ...marks.filter((m) => m.what === "answered").map((m) => m.at)]), given = this.talk.given(thread);
+    return { subject: first.subject, first: first.at, came: last.at, handled: least([...marks.filter((m) => m.what === "opened" || m.what === "closed").map((m) => m.at), ...(given ? [Math.max(given.at, last.at)] : []), ...(answered === null ? [] : [answered])]), answered, closed: last.closed === 1, ticket: this.ticket(thread) };
+  }
   autoReply(): AutoReply { return this.get<AutoReply>("auto", { on: false, from: null, until: null, subject: "", text: "", html: "", again_days: 4, known_only: false, inside: "" }); }
 
   // ---- arriving -------------------------------------------------------------------------------------------------------------------
@@ -240,16 +252,17 @@ export class Mailbox {
     });
   }
   /** What must happen after an email was let in: copies up the ladder, the one automatic answer, the alert. */
-  private after(family: string, p: { machine: string; from: Person }, x: { how: Arrival; path: string[]; doings: Doing[]; from: string; auto_at: number; known: boolean; vip: boolean; quiet: boolean }): number {
+  private after(family: string, p: { machine: string; from: Person; list?: unknown }, x: { how: Arrival; path: string[]; doings: Doing[]; from: string; auto_at: number; known: boolean; vip: boolean; quiet: boolean }): number {
     const { how } = x, before = this.made; let answered = how.answered;
     const a = this.autoReply(), text = x.doings.find((d): d is { do: "answer"; text: string } => d.do === "answer")?.text ?? (a.inside && how.mine.some((m) => domainOf(m) === domainOf(x.from)) ? a.inside : "");
     const due = a.on && (a.from === null || how.now >= a.from) && (a.until === null || how.now < a.until) && (!a.known_only || x.known);
-    if (!answered && (due || x.doings.some((d) => d.do === "answer")) && p.machine === "" && x.from && !how.mine.includes(x.from)) {
+    const talk = one<{ thread: number }>(this.s, "SELECT thread FROM messages WHERE id = ?", family)!.thread, auto = due || x.doings.some((d) => d.do === "answer"), theirs = p.machine === "" && !!x.from && !how.mine.includes(x.from), ask = theirs && !answered && !p.list && this.track().on && !how.mine.some((m) => domainOf(m) === domainOf(x.from)) && this.asks.may(talk, x.from, how.now);
+    if (theirs) this.asks.alive(talk, how.now);
+    if (!answered && (auto || ask) && theirs) {
       answered = true;                                                // also when this sender was answered lately: then nobody further up answers instead
-      if (how.now - x.auto_at >= a.again_days * DAY) {
-        this.job("answer", `answer:${family}`, { family, to: x.from, as: how.wroteTo, text }, how.now);
-        this.s.run("UPDATE known SET auto_at = ? WHERE address = ?", how.now, x.from);
-      }
+      const now = auto && how.now - x.auto_at >= a.again_days * DAY; if (ask) this.asks.hold(talk, x.from, how.now);
+      if (now || ask) this.job("answer", `answer:${family}`, { family, to: x.from, as: how.wroteTo, text, auto: now, ...(ask ? { ask: true } : {}) }, how.now);
+      if (now) this.s.run("UPDATE known SET auto_at = ? WHERE address = ?", how.now, x.from);
     }
     for (const s of how.steps) if (s.when === "all" || (s.when === "bills" && how.bill)) this.climb(family, s.to, x.path, how.wroteTo, answered, how.now);
     if (!how.up && !x.quiet) this.watches(family, how.steps, how.bill, how.now);
@@ -347,7 +360,7 @@ export class Mailbox {
       for (const t of all.slice(1)) {                                 // the email in the middle arrived last and joins the two halves
         this.s.run("UPDATE messages SET thread = ? WHERE thread = ?", keep, t); this.s.run("UPDATE OR IGNORE mids SET thread = ? WHERE thread = ?", keep, t); this.s.run("DELETE FROM mids WHERE thread = ?", t);
         if (one<{ muted: number }>(this.s, "SELECT muted FROM threads WHERE n = ?", t)?.muted) this.s.run("UPDATE threads SET muted = 1 WHERE n = ?", keep);
-        this.s.run("DELETE FROM lists WHERE thread = ?", t); this.s.run("DELETE FROM threads WHERE n = ?", t); this.talk.join(keep, t); this.todo.join(keep, t); this.vow.join(keep, t); this.rota.join(keep, t); this.s.run("UPDATE OR IGNORE waits SET thread = ? WHERE thread = ?", keep, t); this.s.run("DELETE FROM waits WHERE thread = ?", t);
+        this.s.run("DELETE FROM lists WHERE thread = ?", t); this.s.run("DELETE FROM threads WHERE n = ?", t); this.talk.join(keep, t); this.todo.join(keep, t); this.asks.join(keep, t); this.vow.join(keep, t); this.rota.join(keep, t); this.s.run("UPDATE OR IGNORE waits SET thread = ? WHERE thread = ?", keep, t); this.s.run("DELETE FROM waits WHERE thread = ?", t);
       }
       return keep;
     }
@@ -946,7 +959,7 @@ export class Mailbox {
   }
   private clockTurns(now: number): void {
     for (const r of this.rota.calls(now)) { const g = this.talk.given(r.thread), c = this.callers(r.thread, now), people = r.late ? undefined : c.at === now ? c.people : g ? [g.person] : undefined; this.job("ring", `clock:${r.thread}:${r.family}:${r.late ? "late" : "soon"}`, { mail: r.family, ...(people ? { people } : {}) }, now); }
-    this.handOut(now); this.rota.tidy(now);
+    this.handOut(now); this.rota.tidy(now); this.asks.tidy(now);
   }
   private nextTurn(): number | null { const c = this.rota.clock; return c.on && c.turns && one(this.s, "SELECT 1 FROM clocks c LEFT JOIN given g ON g.thread = c.thread WHERE g.thread IS NULL") ? this.rota.nextDuty(this.get("clock_now", 0)) : null; }
 

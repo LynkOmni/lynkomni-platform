@@ -270,6 +270,8 @@ export const CALLS: Record<string, Call> = {
   "templates": { fn: "templates", may: "answer", run: async (k) => { const [own, all] = await Promise.all([k.box.templates(), k.co.ready()]); return [...own, ...all.map((x) => ({ ...x, all: true }))].sort((x, y) => x.name.localeCompare(y.name)); } },
   "templates.save": { fn: "templates", may: "answer", run: async (k, a) => { const t = { subject: a.so("subject"), text: a.so("text", 500_000), html: clean(a.so("html", 500_000), { pictures: "show" }).html }, all = a.has("all") && a.b("all"); if (!all) return k.box.saveTemplate(a.so("id"), a.s("name", 200), t, k.most("templates")); need(await k.co.admin(k.who.person), "not_yours"); const id = a.so("id", 60) || randomName(12); await k.co.saveReady(id, a.s("name", 200), t); return id; } },
   "templates.drop": { fn: "templates", may: "answer", run: async (k, a) => { if (!a.has("all") || !a.b("all")) return k.box.dropTemplate(a.s("id")); need(await k.co.admin(k.who.person), "not_yours"); return k.co.dropReady(a.s("id")); } },
+  "track": { fn: "follow_my_request", may: "read", run: (k) => k.box.track() },
+  "track.save": { fn: "follow_my_request", may: "manage", run: (k, a) => { need(!a.b("on") || k.info.kind !== "machine", "mailbox_of_a_machine"); return k.box.setTrack({ on: a.b("on"), text: a.so("text", 2000) }); } },
   "auto_reply": { fn: "auto_reply", may: "read", run: (k) => k.box.autoReply() },
   "auto_reply.set": { fn: "auto_reply", may: "manage", run: (k, a) => k.box.setAutoReply({ on: a.b("on"), from: a.has("from") ? a.n("from") : null, until: a.has("until") ? a.n("until") : null, subject: a.so("subject"), text: a.so("text", 50_000), html: clean(a.so("html", 200_000), { pictures: "show" }).html, known_only: a.has("known_only") && a.b("known_only"), inside: a.so("inside", 50_000) }) },
   "signatures": { fn: "several_signatures", may: "answer", run: (k) => k.box.signatures() },
@@ -458,7 +460,7 @@ export interface Asked { name: string; args: Args; /** The secret this device ho
 export interface Given { status: number; body: unknown; /** A new secret to hold, or "" to let go of it. */ token?: string; known?: string }
 /** Calls that open the door itself; nobody is signed in yet. */
 /** What a visitor with a file link may ask, without a login. */
-const VISIT = ["link.open", "link.begin", "stop.open", "stop.do", "stop.back"];
+const VISIT = ["ask.open", "link.open", "link.begin", "stop.open", "stop.do", "stop.back"];
 const DOOR = ["in.password", "in.second", "in.question", "in.passkey", "in.first", "in.lost", "in.back"], SETUP = ["me", "me.ways", "me.out", "me.totp.start", "me.totp.finish", "me.key.start", "me.key.finish"];
 
 export class Api {
@@ -539,6 +541,7 @@ export class Api {
       const who = await this.w.mailbox(at.company, at.box).massBehind(id), co = this.w.company(at.company), m = await co.mailbox(at.box); need(who, "link_unknown"); if (name === "stop.do") await co.stop(who, at.box, now); if (name === "stop.back") await co.unstop(who);
       return { from: { name: m.name, address: m.address }, to: who.replace(/^(.{1,2}).*(?=@)/, "$1•••"), stopped: (await co.stopped([who])).length > 0 };
     });
+    if (name === "ask.open") return this.visitor(id, async (_s, now, at) => { const x = await this.w.mailbox(at.company, at.box).askOpen(id, a.s("code", 60), now), m = await this.w.company(at.company).mailbox(at.box); return { ...x, now, from: { name: m.name, address: m.address } }; });
     if (name === "link.open") return this.visitor(id, async (s, now, at) => { const v = await s.visit(id, a.s("code", 60), a.so("password", 200), now), m = await this.w.company(at.company).mailbox(at.box); return { kind: v.link.kind, note: v.link.note, ends: v.link.ends, pass: v.pass, files: v.files, most: v.most, from: { name: m.name, address: m.address } }; });
     return this.visitor(id, (s, now) => s.bring(a.s("pass", 60), { name: a.s("name", 500), type: a.so("type", 200), size: a.n("size", 1) }, a.so("from", 320), now));
   }
