@@ -186,7 +186,7 @@ function peopleCard(): string {
 setIdentityPictures(DATA.brand.identity);   // a notification or an email in which LynkAssist or LynkSupport speaks carries their picture (CHAT IDENTITY 119)
 function messagesCard(): string {
   const p = pack();
-  const sent: Sent[] = [{ id: "m1", channel: "email", sender: "receipts@mail.lynkomni.com", title: t("demo_mail_title"), at: T0 - 600_000, state: "confirmed" }, { id: "m2", channel: "text", sender: "LynkOmni", title: t("demo_text"), at: T0 - 590_000, state: S.link === "offline" ? "queued" : "sent" }];
+  const sent: Sent[] = [{ id: "m1", channel: "email", sender: "receipts@notify.lynkomni.com", title: t("demo_mail_title"), at: T0 - 600_000, state: "confirmed" }, { id: "m2", channel: "text", sender: "LynkOmni", title: t("demo_text"), at: T0 - 590_000, state: S.link === "offline" ? "queued" : "sent" }];
   const logo = markFor(DATA.brand.places, "email-header", S.theme === "dark", 160).svg;
   return `<div class="card" style="grid-column:1/-1"><h2>${esc(t("demo_messages_card"))}</h2><div class="pstack">${mailPart({ title: t("demo_mail_title"), lines: [t("demo_mail_line"), money(1500)], record: "LORCP-7731-0042-9911", button: { label: t("demo_mail_title"), href: "https://pay.lynkomni.com/r/LORCP-7731-0042-9911" }, reason: t("demo_mail_reason"), optIn: false, lang: d0().lang, dir: d0().dir === "rtl" ? "rtl" : "ltr" }, logo, t)}${mailPart(supportMail("answered", { id: "LOCASE-4402-1187-3052", when: "", helper: "Ana", days: 14, lang: d0().lang, dir: d0().dir === "rtl" ? "rtl" : "ltr" }, t).mail, logo, t)}${textPart(t("demo_text"), t)}${messagesList(sent, t, icon, when)}</div><p class="note">${esc(p.sample ? t("sample_country") : p.name)}</p></div>`;
 }
