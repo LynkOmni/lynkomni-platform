@@ -234,10 +234,10 @@
  "bc_f_family": "Family name, as in the passport",
  "bc_f_born": "Date of birth",
  "bc_f_line": "First line at the bottom of the passport page",
- "bc_f_line_how": "It is read on this device and not kept.",
+ "bc_f_line_how": "It starts with P and has your name. You can leave out the signs < at the end. It is read on this device and not kept.",
  "bc_f_name_family": "The family name is not the one in the passport.",
  "bc_f_name_given": "The given names are not the ones in the passport.",
- "bc_f_name_unreadable": "This line could not be read. Type all {n} characters.",
+ "bc_f_name_unreadable": "This line could not be read. Type it from P to the end of your name, with the signs < between the names.",
  "bc_f_name_cut": "The passport shortens this name. LynkSupport has to look at it first.",
  "bc_f_fee": "LynkOmni's fee",
  "bc_f_more_bags": "More bags",
@@ -989,5 +989,6 @@
  "bc_d_no": "The lock did not open.",
  "bc_d_stopped": "Your phone does not open this door any more.",
  "bc_d_desk": "The desk has a key for you.",
- "bc_t_over": "Writing about this booking has ended. Write to the business on LynkChat."
+ "bc_t_over": "Writing about this booking has ended. Write to the business on LynkChat.",
+ "bc_f_name_second": "This is the second line. Type the line above it, which starts with P."
 }
