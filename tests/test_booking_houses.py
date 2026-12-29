@@ -1,8 +1,8 @@
 """A place to sleep on LynkBooking's full page in the cloud (services/booking_houses.py). Figures by hand."""
-import copy, os, sys, unittest
+import copy, os, subprocess, sys, unittest
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from tests.test_bookings_cloud import Base  # noqa: E402
+from tests.test_bookings_cloud import ROOT, Base  # noqa: E402
 
 
 class House(Base):
@@ -57,6 +57,10 @@ class House(Base):
         self.t = self.rooms()[i]["from"] + 60; self.ok("cu1", "self_in", booking=i); r = self.ok("cu1", "leave_early", order=o, date="2026-12-21"); self.assertEqual((r["slept"], r["keeps"], r["back"]), (13000, 10000, 16000))
         self.assertEqual(self.do("cu1", "leave_early", order=o, date="2026-12-23")["why"], "nights"); self.assertEqual(self.do("cu1", "leave_early", order=o, date="2026-12-21", back=1)["why"], "changed"); self.assertEqual(self.do("cu2", "leave_early", order=o, date="2026-12-21")["why"], "none")
         self.ok("cu1", "leave_early", order=o, date="2026-12-21", back=16000); b = self.rooms()[i]; self.assertEqual((b["owed_back"], b["quote"]["total"]), (16000, 23000))
+
+    def test_a_desk_writes_it_and_finds_it_again(self):
+        act = {"key": "a1", "t": self.t, "by": self.m, "op": "house", "a": {"place": self.place, "house": self.house}}; self.assertIsNone(self.ok(self.m, "acts", list=[act])["done"][0].get("why")); self.assertEqual(self.ok(self.m, "desk")["plus"]["houses"], {self.place: self.house})
+    def test_the_desk_and_the_cloud_still_agree(self): self.assertEqual(subprocess.run([sys.executable, os.path.join(ROOT, "tools", "booking_house_vectors.py"), "--check"], capture_output=True, text=True).stderr, "")
 
 
 del Base

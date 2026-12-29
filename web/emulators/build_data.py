@@ -50,7 +50,7 @@ LATE_CHAT = ("owner-web",)
 def page_editor_words():
     """The customers' words that the business's own page about an offer shows (ts/src/pageedit.ts), wherever the office pages travel."""
     import re
-    with open(os.path.join(ROOT, "ts", "src", "pageedit.ts"), encoding="utf-8") as f: return set(re.findall(r'"(bc_[a-z0-9_]+)"', f.read()))
+    return {w for name in ("pageedit.ts", "houseedit.ts") for w in re.findall(r'"(bc_[a-z0-9_]+)"', open(os.path.join(ROOT, "ts", "src", name), encoding="utf-8").read())}
 
 
 def shared_folders(emulator):

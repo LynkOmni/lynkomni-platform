@@ -2,7 +2,8 @@
  *  offers, repeating bookings, passes, gifts, sharing the cost, several bookings made as one, forms before the visit, reviews, company
  *  rules and calendars kept in step with other sites. Only the provider's answer makes a pass, a gift or a share paid; codes are kept
  *  only as digests; words people write are kept only as references. It brings in no other service. */
-import type { BdPage } from "./bookcloud.js";
+import type { BdPage, BdHouse } from "./bookcloud.js";
+import { hrWhy } from "./houserules.js";
 import { BOOKINGS } from "./bookings.generated.js";
 import { bkAt, bkDate, bkDay, bkMinute, bkWeekday } from "./booklive.js";
 import type { Bk, BkAsk, BkRes, BkService, BkSource, LiveBooking } from "./booklive.js";
@@ -244,6 +245,8 @@ export class LiveBookingPlus {
   // ---- what customers read about an offer, and what they ask before booking
   /** The business's own words about its offers, by service (services/booking_orders.py). */ pages = new Map<string, BdPage>(); asks: { id: string; service: string; q: string; a: string | null; t: number }[] = [];
   setPage(service: string, page: BdPage, by: string): BkRes { if (!this.sets(by)) return bpNo("not_allowed"); if (!this.book.service(service)) return bpNo("no_service"); if ((page.about ?? "").length > 2_000 || (page.meet ?? "").length > 300 || (page.area ?? "").length > 80 || (["inside", "outside", "bring", "rules"] as const).some((k) => (page[k] ?? []).length > 30 || (page[k] ?? []).some((x) => !x.trim() || x.length > 200))) return bpNo("page"); this.pages.set(service, page); return { ok: true }; }
+  /** What a place to sleep is, by place (services/booking_houses.py). */ houses = new Map<string, BdHouse>();
+  setHouse(place: string, house: BdHouse, by: string): BkRes { if (!this.sets(by)) return bpNo("not_allowed"); const why = hrWhy(this.book, place, house); if (why) return bpNo(why); this.houses.set(place, house); return { ok: true }; }
   answerFirst(id: string, words: string, by: string): BkRes { if (!this.desk(by)) return bpNo("not_allowed"); const q = this.asks.find((x) => x.id === id); if (!q) return bpNo("no_booking"); if (!words.trim()) return bpNo("answer"); q.a = words.trim(); return { ok: true }; }
 
   // ---- forms before the visit
