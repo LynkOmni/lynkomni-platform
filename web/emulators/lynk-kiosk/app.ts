@@ -152,9 +152,14 @@ function staffDemo(): void {
 }
 const chatHtml = (): string => PL.html({ t, icon, chip, clock, reducedMotion: reducedMotion(), place: t("k_place") });
 /** The helper (ts/src/askhere.ts): only approved answers, always an assistant. The demo's answers are samples. */
-const HELP_PACK = ahSample(Object.fromEntries(Object.keys(DATA.i18n).map((l) => [l, (k: string): string => DATA.i18n[l]?.texts[k] ?? DATA.i18n["en"]?.texts[k] ?? k])));
+/** Made when the helper is first opened, and only in the language on the screen: a language is unpacked only when it is used (v0.475.3). */
+const helpPacks = new Map<string, ReturnType<typeof ahSample>>(), helpLang = (): string => (DATA.i18n[S.lang] ? S.lang : "en");
+const helpPack = (): ReturnType<typeof ahSample> => {
+  const l = helpLang(), had = helpPacks.get(l); if (had) return had;
+  const made = ahSample(Object.fromEntries([...new Set(["en", l])].map((x) => [x, (k: string): string => DATA.i18n[x]?.texts[k] ?? DATA.i18n["en"]?.texts[k] ?? k]))); helpPacks.set(l, made); return made;
+};
 const KPLACES: readonly [string, string, string][] = [["go:door", "product-attend", "k_attend"], ["go:visitor", "ui-user", "vp_k_visitor"], ["go:tickets", "product-queue", "k_ticket"], ["go:answer", "product-survey", "k_answer"], ["go:track", "ui-qr", "kt_title"], ["go:real", "ui-check", "rh_title"], ["go:chat", "product-chat", "pl_title"], ["go:near", "product-map", "mp_h_near"]];
-const ASK = new AskHere({ pack: () => HELP_PACK, lang: () => (DATA.i18n[S.lang] ? S.lang : "en"), places: () => KPLACES.map(([a, i, w]) => ({ act: a, icon: i, label: t(w) })), note: (outcome, reason) => { LOG.emit("PlaceHelperAsked", { device_id: PH.att.deviceId, outcome, reason }); } });
+const ASK = new AskHere({ pack: helpPack, lang: helpLang, places: () => KPLACES.map(([a, i, w]) => ({ act: a, icon: i, label: t(w) })), note: (outcome, reason) => { LOG.emit("PlaceHelperAsked", { device_id: PH.att.deviceId, outcome, reason }); } });
 const ALOUD: ReadAloud = new ReadAloud(() => draw());
 const askHtml = (): string => ASK.html({ t, icon: (id) => icon(id), sample: true, tickets: true, aloud: (id) => readAloudHtml(t, esc, ALOUD, id) + readAloudNote(t, ALOUD, id), sort: (r) => menuOrder(r, W.htmlLang()) });
 /** One visit at a time (ts/src/visitend.ts): asks "Are you still there?", ends a forgotten visit, and shows the welcome when nobody is here. */
