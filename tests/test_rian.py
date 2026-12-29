@@ -1,5 +1,5 @@
 """LynkRian Crux (catalog/rian.v1.json, core/rian.py): what is kept, what is refused and who pays, each figure worked by hand."""
-import json, os, subprocess, sys, unittest
+import io, json, os, subprocess, sys, unittest
 
 from core import rian as R
 from services.rian_chat_runner import request  # noqa: E402
@@ -248,6 +248,11 @@ class Rian(unittest.TestCase):
         m.open = Slow(); self.assertEqual(m({"kind": "sum", "try": 2, "careful": True, "system": "", "user": ""}), "")
 
     def test_the_runner_calls_only_this_computer(self):
+        for made, kind, careful, want in (({}, "sum", True, (False, None, None)), ({"brief": 400}, "sum", False, (True, 400, None)), ({"brief": 400}, "read", False, (False, None, None)), ({"effort": "low"}, "sum", True, (None, None, "low"))):
+            x, sent = LocalModel(8080, **made), []
+            x.open = type("O", (), {"open": lambda s, r, timeout: sent.append(json.loads(r.data)) or io.BytesIO(b'{"choices":[{"message":{"content":"{}","reasoning_content":"never read"}}]}')})()
+            self.assertEqual("{}", x({"kind": kind, "try": 2, "system": "", "user": "", "careful": careful})); ways = sent[0]["chat_template_kwargs"]
+            self.assertEqual(want, (ways.get("enable_thinking"), sent[0].get("reasoning_budget_tokens"), ways.get("reasoning_effort")))   # short thinking only where something is worked out
         self.assertTrue(request(LocalModel(8080), {}).full_url.startswith("http://127.0.0.1:8080/"))
         for bad in ("8080/@evil.example", 80, 70000):
             with self.assertRaises(ValueError): LocalModel(bad)
