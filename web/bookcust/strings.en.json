@@ -1132,5 +1132,6 @@
  "bc_f_cr_use": "Pay {amount} with your credit at this airline",
  "bc_f_there": "In {city}",
  "bc_f_paid": "Paid",
- "bc_f_filters": "Filters"
+ "bc_f_filters": "Filters",
+ "bc_f_people": "People travelling"
 }
