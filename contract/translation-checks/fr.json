@@ -560,6 +560,48 @@
    "retranslated": 53,
    "texts": 53
   },
+  "health-community": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-29",
+   "fingerprint": "248711bcc278485ad1ec1331d3aa133cbf501c52cd5a28b982f1d8f259f03fb5",
+   "retranslated": 91,
+   "texts": 91
+  },
+  "health-cover": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-29",
+   "fingerprint": "65d9ff3773a8d45292ff1570ce4bd7a5b5f7f96be6ed091450ea17c5c277904e",
+   "retranslated": 80,
+   "texts": 80
+  },
+  "health-laboratory": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-29",
+   "fingerprint": "3c9eca335c9ea54ccc533fbefc241c8cad2b9f7b30a87a4bbb39c9fa4f6bf1cb",
+   "retranslated": 75,
+   "texts": 75
+  },
   "health-my": {
    "checks": [
     "counts",
@@ -570,7 +612,7 @@
     "voice"
    ],
    "date": "2026-12-29",
-   "fingerprint": "014bc09dd2c8cae89c030d0a2c9d4cf79476944918e12cb3185b6b3e77cdfaae",
+   "fingerprint": "bb5ef4145642845f261bd718f4a7f7bce1514cf3a7159b448c1d9217d6afb41b",
    "retranslated": 64,
    "texts": 64
   },
@@ -742,6 +784,48 @@
    "retranslated": 0,
    "texts": 1
   },
+  "motion-bridge": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-29",
+   "fingerprint": "5e25c4a954c4aa9a7b0860725b5cd1c5e24cfb9a89d2d2d4c23e8920113ee06b",
+   "retranslated": 91,
+   "texts": 91
+  },
+  "motion-cockpit": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-29",
+   "fingerprint": "cca9f2931cd2d5b26c893cefb26c049fb3ff66017214e3c734f7c86802df300c",
+   "retranslated": 71,
+   "texts": 71
+  },
+  "motion-crew-phone": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-29",
+   "fingerprint": "d0e63248125e1328d3a04a43a1ab8232a5fa9f2d702735e8dd8c5584654f50e7",
+   "retranslated": 74,
+   "texts": 74
+  },
   "motion-dispatch-desk": {
    "checks": [
     "counts",
@@ -769,6 +853,34 @@
    "fingerprint": "2b129c7b2d02e6aba8c665db226d7689df0a9bb6e14a6e1c767553a66422b9a4",
    "retranslated": 4,
    "texts": 41
+  },
+  "motion-drone-pilot": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-29",
+   "fingerprint": "152415c39645e2d41a669285ce59c941c1fc5f974fa6fb54ad9e0f59c022e581",
+   "retranslated": 73,
+   "texts": 73
+  },
+  "motion-flight-ops": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-29",
+   "fingerprint": "a120eb7f7b0263d233c5d1e392c3fd876bd1f54c236237eabbbb6d5f95c115dd",
+   "retranslated": 96,
+   "texts": 96
   },
   "motion-hangar": {
    "checks": [
@@ -1371,6 +1483,20 @@
    "fingerprint": "15246469d2cd0c0b0cd2966df13afe211b8146304c05e41af44707a8363788ae",
    "retranslated": 0,
    "texts": 14
+  },
+  "wallet": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-29",
+   "fingerprint": "9b77edff6ee2c80695f96a7da42cf0c3e6ac917b27ce50455e3b7bd5decd7897",
+   "retranslated": 92,
+   "texts": 92
   },
   "waysin": {
    "checks": [
