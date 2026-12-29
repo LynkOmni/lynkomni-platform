@@ -54,3 +54,6 @@
 .tick { display: flex; align-items: center; gap: 10px; min-height: 48px; } .tick input { width: 22px; height: 22px; flex: none; accent-color: var(--brand-primary); }
 .mcard button { align-self: stretch; } .days button { flex: 1 1 140px; }
 .fcm-map { inline-size: 100%; }
+.hm-more summary { min-height: 44px; padding-block: 11px; font-weight: 600; cursor: pointer; } .hm-more > * + * { margin-top: 8px; }
+.hm-pics { display: grid; grid-template-columns: repeat(auto-fill, minmax(48px, 1fr)); } .hm-pics button { padding: 8px 4px; }
+.hm-ticks { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 130px), 1fr)); gap: 0 8px; }

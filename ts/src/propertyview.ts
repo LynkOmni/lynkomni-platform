@@ -11,6 +11,7 @@ import { LiveAhead } from "./propertyahead.js";
 import { PropertyChange } from "./propertychange.js";
 import { PropertyKeys } from "./propertykeys.js";
 import { PropertyRest } from "./propertyrest.js";
+import { HomeLook } from "./homelook.js";
 import { PropertyTell } from "./propertytell.js";
 import type { PdLock } from "./propertydoors.js";
 import { paAnswer, paMay, paToday } from "./propertyassist.js";
@@ -52,8 +53,8 @@ export const PQ_WHY: Record<string, string> = { lynkvote: "prp_vote_wait",
 
 export class PropertyView {
   who = "mia"; note: { ok: boolean; text: string; how?: string } | null = null; sampleOn = false; open = ""; f: Record<string, string> = {};
-  H: LiveProperty; K: LiveUpkeep; S: LiveSpace; A: LiveAhead; more: PropertyMore; wide: PropertyWide; join: PropertyJoin; keys: PropertyKeys; change = new PropertyChange(this); rest: PropertyRest; tell = new PropertyTell(this); private n = 0;
-  constructor(readonly c: PqCtx) { this.H = this.make(); this.K = new LiveUpkeep(this.H, () => this.now()); this.S = new LiveSpace(this.H); this.A = new LiveAhead(this.H, () => this.now()); this.more = new PropertyMore(this); this.wide = new PropertyWide(this); this.join = new PropertyJoin(this); this.keys = new PropertyKeys(this, c.lock); this.rest = new PropertyRest(this); }
+  H: LiveProperty; K: LiveUpkeep; S: LiveSpace; A: LiveAhead; more: PropertyMore; wide: PropertyWide; join: PropertyJoin; keys: PropertyKeys; change = new PropertyChange(this); rest: PropertyRest; tell = new PropertyTell(this); look: HomeLook; private n = 0;
+  constructor(readonly c: PqCtx) { this.H = this.make(); this.K = new LiveUpkeep(this.H, () => this.now()); this.S = new LiveSpace(this.H); this.A = new LiveAhead(this.H, () => this.now()); this.more = new PropertyMore(this); this.wide = new PropertyWide(this); this.join = new PropertyJoin(this); this.keys = new PropertyKeys(this, c.lock); this.rest = new PropertyRest(this); this.look = new HomeLook(this); }
   private make(): LiveProperty { return new LiveProperty([...PQ_STAFF], () => this.day); }
   /** The day the engines work on; the sample walks through a year with it. */
   day = "";
@@ -206,7 +207,7 @@ export class PropertyView {
   act(a: string): boolean {
     if (!a.startsWith("of:prp:")) return false; const rest = a.slice(7), [k = "", v = "", x = ""] = rest.split(":"), H = this.H, f = this.f, w = this.who;
     this.day ||= this.c.today; const on = this.join.chart.act(a, w); if (on) { this.note = null; if (this.join.chart.chosen) { f["place"] = this.join.chart.chosen; this.open = ""; } return true; }
-    if (this.H.places.length) { if (this.tell.act(rest) || this.wide.act(rest) || this.join.act(rest)) return true; if (this.rest.act(rest) || this.more.act(rest) || this.keys.act(rest) || this.change.act(rest)) return true; }
+    if (this.H.places.length) { if (this.tell.act(rest) || this.look.act(rest) || this.wide.act(rest) || this.join.act(rest)) return true; if (this.rest.act(rest) || this.more.act(rest) || this.keys.act(rest) || this.change.act(rest)) return true; }
     if (k === "ask") { this.note = null; this.asked = (f["ask"] ?? "") as PaAsk; return true; }
     if (k === "grid") { const n = this.grid().act(rest.slice(5)); if (n > 0) this.note = { ok: true, text: this.t("of_grid_added", { n }) }; return true; }
     this.note = null; const bp = (key: string): number => { const s = (f[key] ?? "").trim().replace(",", "."); return /^\d{1,3}(\.\d{1,2})?$/.test(s) ? Math.round(Number(s) * 100) : s ? NaN : 0; };

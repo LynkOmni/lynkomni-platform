@@ -43,5 +43,21 @@
  "hms_hide_map": "Hide the map",
  "hms_map": "Where they are",
  "hms_map_rule": "Each mark is a neighbourhood, never the exact door.",
- "hms_here": "Homes chosen on the map: {n}"
+ "hms_here": "Homes chosen on the map: {n}",
+ "hms_more": "More choices",
+ "hms_least": "Rooms, at least",
+ "hms_more_rule": "You see a home here only when the business said that it has what you want.",
+ "hms_has": "What it has",
+ "hms_not_said": "Ask the business about anything that is not said here.",
+ "hms_pictures": "Pictures of the home",
+ "hms_pic_2": "Kitchen with a long worktop",
+ "hms_pic_3": "Bedroom with a large window",
+ "hms_wish": "Tell me when a home like this is free",
+ "hms_wish_note": "You hear once of each home, for {n} days. Only you see what you are looking for.",
+ "hms_wish_do": "Tell me",
+ "hms_wish_ok": "You will hear when one is free.",
+ "hms_wish_off": "Stopped. You will not hear any more.",
+ "hms_wish_many": "You can keep {n} of these. Stop one first.",
+ "hms_wishes": "What I am looking for",
+ "hms_new": "A home like yours is free"
 }

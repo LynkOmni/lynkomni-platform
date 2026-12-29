@@ -6338,6 +6338,20 @@
      "lynkomni": "A second person reads a notice first unless it is urgent; the office sees how many homes read it, never which; a shared space shows when it is taken, never by whom",
      "built": true,
      "where": "ts/src/tenantlive.ts (ts/test/tenantlive.test.ts), ts/src/tenantpage.ts and ts/src/propertytell.ts"
+    },
+    {
+     "id": "home_look",
+     "leader": "Pictures, filters and amenities on a listing",
+     "lynkomni": "Every picture passes every picture check and has words for whoever cannot see it; what a business has not said is shown as not said, never as no",
+     "built": true,
+     "where": "ts/src/homeads.ts (ts/test/homeads.test.ts), ts/src/homelook.ts and web/emulators/property-homes/app.ts"
+    },
+    {
+     "id": "home_wish",
+     "leader": "Waiting lists and alerts for a free home",
+     "lynkomni": "One message for each home, for ninety days, seen only by the person; it never gives anybody a place before others",
+     "built": true,
+     "where": "ts/src/homeads.ts (ts/test/homeads.test.ts), ts/src/homelook.ts and web/emulators/property-homes/app.ts"
     }
    ],
    "tasks_target": 20,

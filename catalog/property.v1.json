@@ -503,6 +503,33 @@
     "unfair"
    ],
    "rule": "Anyone may look at the homes a business has to let, without an account. The whole cost each month and the deposit are shown first, and only the neighbourhood, never the exact door, the business's tenants or who else applied. Booking a viewing, applying and reporting need an account. A person holds at most the viewings kept here at one time. The exact address is shown to somebody with an agreed viewing until it ends. Everybody who applies for a home is asked for the same, and a person decides. A report goes to LynkSafety, once for each person and ad, and the business is never told who reported; a report takes nothing down by itself."
+  },
+  "look": {
+   "set": [
+    "owner",
+    "manager",
+    "letting"
+   ],
+   "rooms_most": 30,
+   "floor": [
+    -5,
+    200
+   ],
+   "has": [
+    "step_free",
+    "lift",
+    "pets",
+    "furnished",
+    "parking",
+    "garden",
+    "balcony",
+    "internet"
+   ],
+   "pictures_most": 10,
+   "words_most": 80,
+   "wishes_most": 3,
+   "wish_days": 90,
+   "rule": "What a home has is ticked by the business and nothing is guessed: what is not ticked is shown as not said, never as no. Every picture has words that say what it shows, for people who cannot see it, and is checked before anybody sees it. Pets and step-free are facts about the home; nobody is asked about their own body, family or beliefs. A person may ask to hear when a home like the one they want is free: it is seen only by them, ends by itself after the days kept here, tells them once for each home, and gives nobody a place before others."
   }
  },
  "asking": {

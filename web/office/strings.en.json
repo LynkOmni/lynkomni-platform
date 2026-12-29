@@ -14539,7 +14539,7 @@
  "prp_ask_first": "Ask {who} first about {unit}. The agreement gives them that right.",
  "prp_code_end": "End this code",
  "prp_look": "What was written about your home",
- "prp_look_note": "What you see differently",
+ "prp_look_note": "Tick only what it really has. What you do not tick is shown as not said.",
  "prp_look_sign": "Sign what was written",
  "sch_free_on": "Make meals free",
  "sch_free_off": "Stop free meals",
@@ -14575,5 +14575,14 @@
  "prp_times_first": "The tenant gave times. First choose who does the work.",
  "prp_receipt": "Check a receipt",
  "prp_receipt_real": "It is real: {amount}, paid on {day}.",
- "prp_receipt_none": "No receipt has this code."
+ "prp_receipt_none": "No receipt has this code.",
+ "prp_look_title": "Pictures and what it has",
+ "prp_floor": "Floor of the building",
+ "prp_h_step_free": "Step-free",
+ "prp_h_pets": "Pets are welcome",
+ "prp_h_furnished": "Furnished",
+ "prp_h_internet": "Internet",
+ "prp_pic_words": "What the picture shows",
+ "prp_pic_eg": "Living room with two windows",
+ "prp_pic_first": "Show it first"
 }
