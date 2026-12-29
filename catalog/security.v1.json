@@ -1736,6 +1736,18 @@
    "test": "tests/test_health_cloud.py::test_a_claim_is_decided_by_the_insurer_appealed_to_another_and_paid_only_by_the_partner",
    "build_section": "9C",
    "status": "built"
+  },
+  {
+   "id": "health-door",
+   "asset": "accounts",
+   "threat": "Somebody copies, changes or repeats what a health tablet asks the cloud, or uses a lost tablet",
+   "enforced_in": [
+    "services/health_door.py",
+    "ts/src/meddoor.ts"
+   ],
+   "test": "tests/test_health_door.py::test_a_request_that_was_changed_copied_or_repeated_is_refused",
+   "build_section": "9C",
+   "status": "built"
   }
  ]
 }

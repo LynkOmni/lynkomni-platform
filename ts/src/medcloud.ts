@@ -89,7 +89,7 @@ export class LiveMedDesk {
     if (!this.online()) return { ok: false, why: "offline" };
     const turn = this.turn;
     try { const v = await f(); if (turn === this.turn) keep(v); return { ok: true }; }
-    catch (e) { const w = e instanceof Error ? e.message : ""; return { ok: false, why: ["role", "not_shared", "unknown", "reason"].includes(w) ? w : "offline" }; }
+    catch (e) { const w = e instanceof Error ? e.message : ""; return { ok: false, why: ["role", "not_shared", "unknown", "reason", "wait"].includes(w) ? w : "offline" }; }
   }
   /** Only the clinical lead and the owner see what did not fit, and only the clinical lead settles it. */
   leads(by: string): boolean { return ["clinical_lead", "owner"].includes(this.M.roleOf(by) ?? ""); }

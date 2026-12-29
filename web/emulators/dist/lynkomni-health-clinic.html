@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-LLwfZfvj8ZKmIeoMrL7Pai5fnKNukJLOqmJMmNydAvo='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-4I2IY4lyOxgqLS8vT29PHPPgCFmWAv0J6p7zoU35NM0='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Clinic on LynkTab</title>
 <meta name="description" content="Interactive emulator of a clinic's tablet: reception, nurse, doctor, pharmacist and laboratory, each with their own PIN and their own part.">
@@ -12655,7 +12655,7 @@ class LiveMedDesk {
         }
         catch (e) {
             const w = e instanceof Error ? e.message : "";
-            return { ok: false, why: ["role", "not_shared", "unknown", "reason"].includes(w) ? w : "offline" };
+            return { ok: false, why: ["role", "not_shared", "unknown", "reason", "wait"].includes(w) ? w : "offline" };
         }
     }
     leads(by) { return ["clinical_lead", "owner"].includes(this.M.roleOf(by) ?? ""); }
@@ -13953,7 +13953,7 @@ function ask(f, title, no = {}) {
     const u = me();
     void f.then((r) => { if (me() !== u)
         return; if (!r.ok)
-        S.msg = { level: "error", text: t(no[r.why] ?? (r.why === "offline" ? "offline" : "hc_need")), how: title };
+        S.msg = { level: "error", text: t(no[r.why] ?? (r.why === "offline" ? "offline" : r.why === "wait" ? "fd_wait_retry" : "hc_need")), how: title };
     else
         S.msg = null; if (GATE.open)
         draw(); });

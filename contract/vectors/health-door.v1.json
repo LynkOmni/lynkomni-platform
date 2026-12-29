@@ -1,0 +1,39 @@
+{
+ "version": 1,
+ "ask": [
+  {
+   "what": "take",
+   "body": "{\"entries\":[]}",
+   "address": "/health/door/take?body=d801aa1fb7ddcc330a5e3173372ea6af4a3d08ec58074478e85aa5603e926658",
+   "ts": 1804575600,
+   "nonce": "abababababababababababab",
+   "token": "abcdefgh_-12345678",
+   "text": "{\"address\":\"/health/door/take?body=d801aa1fb7ddcc330a5e3173372ea6af4a3d08ec58074478e85aa5603e926658\",\"method\":\"POST\",\"nonce\":\"abababababababababababab\",\"token_tail\":\"12345678\",\"ts\":1804575600}"
+  },
+  {
+   "what": "emergency",
+   "body": "{\"by\":\"ama\",\"code\":\"K7P2\",\"why\":\"Évanoui, أحد\"}",
+   "address": "/health/door/emergency?body=96db5ac3366b18977547e929abd43ccdad29576aaf5e686317172e9a9a70bdfc",
+   "ts": 1804575601,
+   "nonce": "abababababababababababab",
+   "token": "abcdefgh_-12345678",
+   "text": "{\"address\":\"/health/door/emergency?body=96db5ac3366b18977547e929abd43ccdad29576aaf5e686317172e9a9a70bdfc\",\"method\":\"POST\",\"nonce\":\"abababababababababababab\",\"token_tail\":\"12345678\",\"ts\":1804575601}"
+  }
+ ],
+ "hello": {
+  "fields": {
+   "what": "hello",
+   "device": "hd-1",
+   "ts": 1804575600,
+   "nonce": "cdcdcdcdcdcdcdcdcdcdcdcd"
+  },
+  "text": "{\"device\":\"hd-1\",\"nonce\":\"cdcdcdcdcdcdcdcdcdcdcdcd\",\"ts\":1804575600,\"what\":\"hello\"}"
+ },
+ "join": {
+  "fields": {
+   "what": "join",
+   "code": "K7P2M9QRT4"
+  },
+  "text": "{\"code\":\"K7P2M9QRT4\",\"what\":\"join\"}"
+ }
+}

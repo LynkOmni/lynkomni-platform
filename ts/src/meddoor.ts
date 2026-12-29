@@ -1,0 +1,76 @@
+/** The device's side of the one door to the cloud (MED, blueprint section 121; services/health_door.py is the other side). It takes the
+ *  place of the stand-ins of medcloud.ts, medtodo.ts and medlinks.ts on a real device. The device's own key signs every request over its
+ *  address, its time, a number used once and the fingerprint of its body; the private half never leaves the device. A session that ended
+ *  is opened again by itself, and a device whose clock is wrong takes the cloud's time for its signatures. */
+import type { MedOp } from "./medcare.js";
+import type { MedAside, MedCardFacts, MedDeskDoor, MedElsewhere, MedNamesDoor } from "./medcloud.js";
+import type { MedLinkKind, MedLinksDoor, MedLinksPage } from "./medlinks.js";
+import type { MedTask, MedTodoDoor } from "./medtodo.js";
+
+export interface MedDoorKey { pub: string; sign: (text: string) => Promise<string> }
+/** Carries one request and brings back what the cloud said; it throws when there is no internet. */
+export type MedDoorWire = (what: string, body: string, proof: { token: string; ts: number; nonce: string; sig: string } | null) => Promise<{ status: number; answer: { ok?: unknown; why?: string; now?: number } }>;
+
+const mdHex = (b: Uint8Array): string => [...b].map((x) => x.toString(16).padStart(2, "0")).join("");
+const mdHash = async (text: string): Promise<string> => mdHex(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text))));
+/** The same text on both sides: the fields in alphabetical order, without spaces. */
+export const medDoorText = (o: Record<string, string | number>): string => `{${Object.keys(o).sort().map((k) => `${JSON.stringify(k)}:${JSON.stringify(o[k])}`).join(",")}}`;
+export const medDoorAddress = async (what: string, body: string): Promise<string> => `/health/door/${what}?body=${await mdHash(body)}`;
+/** A key of the device itself; on a phone or tablet it lives in the secure hardware and cannot be taken out. */
+export async function medDoorKey(): Promise<MedDoorKey> {
+  const k = (await crypto.subtle.generateKey({ name: "Ed25519" }, false, ["sign", "verify"])) as CryptoKeyPair;
+  return { pub: mdHex(new Uint8Array(await crypto.subtle.exportKey("raw", k.publicKey))), sign: async (text) => mdHex(new Uint8Array(await crypto.subtle.sign({ name: "Ed25519" }, k.privateKey, new TextEncoder().encode(text)))) };
+}
+/** A device joins its place with the code the owner or clinical lead made. The answer is kept beside the key. */
+export async function medDoorJoin(wire: MedDoorWire, key: MedDoorKey, code: string): Promise<{ device: string; code: string; kind: string }> {
+  const sig = await key.sign(medDoorText({ what: "join", code })), r = await wire("join", JSON.stringify({ code, key: key.pub, sig }), null);
+  if (r.status !== 200) throw new Error(r.answer.why ?? "offline"); return r.answer.ok as { device: string; code: string; kind: string };
+}
+
+export class MedDoor implements MedDeskDoor, MedNamesDoor, MedTodoDoor, MedLinksDoor {
+  private token = "";
+  private ahead = 0;
+  private opening: Promise<void> | null = null;
+  /** ended: the owner took this device out of the place; the screen says so and asks no more. */
+  constructor(private readonly device: string, private readonly key: MedDoorKey, private readonly wire: MedDoorWire, private readonly now: () => number, private readonly ended: () => void = () => undefined) {}
+  private nonce(): string { return mdHex(crypto.getRandomValues(new Uint8Array(12))); }
+  private time(): number { return Math.floor(this.now() / 1000) + this.ahead; }
+  private clock(now: number | undefined): void { if (typeof now === "number") this.ahead = now - Math.floor(this.now() / 1000); }
+  private hello(): Promise<void> { return (this.opening ??= this.open().finally(() => { this.opening = null; })); }
+  private async open(): Promise<void> {
+    for (let again = true; ; again = false) {
+      const ts = this.time(), nonce = this.nonce(), sig = await this.key.sign(medDoorText({ what: "hello", device: this.device, ts, nonce })), r = await this.wire("hello", JSON.stringify({ device: this.device, ts, nonce, sig }), null);
+      if (r.status === 200) { this.token = (r.answer.ok as { token: string }).token; return; }
+      if (again && r.answer.why === "proof_too_old") { this.clock(r.answer.now); continue; }
+      if (r.answer.why === "device") this.ended(); throw new Error(r.answer.why ?? "offline");
+    }
+  }
+  private async ask<T>(what: string, d: Record<string, unknown> = {}): Promise<T> {
+    const body = JSON.stringify(d);
+    for (let again = true; ; again = false) {
+      if (!this.token) await this.hello();
+      const token = this.token, ts = this.time(), nonce = this.nonce(), sig = await this.key.sign(medDoorText({ token_tail: token.slice(-8), method: "POST", address: await medDoorAddress(what, body), ts, nonce }));
+      const r = await this.wire(what, body, { token, ts, nonce, sig });
+      if (r.status === 200) return r.answer.ok as T;
+      if (r.status === 401 && again) { if (r.answer.why === "proof_too_old") this.clock(r.answer.now); if (this.token === token) this.token = ""; continue; }
+      if (r.answer.why === "device") { this.token = ""; this.ended(); } throw new Error(r.answer.why ?? "offline");
+    }
+  }
+  take(entries: readonly MedOp[]) { return this.ask<{ got: string[]; aside: { id: string | null; why: string }[]; clock_ahead: boolean }>("take", { entries }); }
+  give(after: number) { return this.ask<{ entries: MedOp[]; at: number; more: boolean }>("give", { after }); }
+  rules() { return this.ask<Record<string, unknown>>("rules"); }
+  async handName(p: string, name: string, born: string): Promise<void> { await this.ask("hand_name", { p, name, born }); }
+  names() { return this.ask<Record<string, string>>("names"); }
+  asides(by: string) { return this.ask<MedAside[]>("asides", { by }); }
+  async settle(by: string, ref: string, takeIn: boolean): Promise<void> { await this.ask("settle", { by, ref, take_in: takeIn }); }
+  personCode(by: string, p: string) { return this.ask<string>("person_code", { by, p }); }
+  elsewhere(by: string, p: string) { return this.ask<MedElsewhere[]>("elsewhere", { by, p }); }
+  emergency(by: string, code: string, why: string) { return this.ask<MedCardFacts>("emergency", { by, code, why }); }
+  tasks(by: string) { return this.ask<MedTask[]>("tasks", { by }); }
+  async finish(by: string, task: string, note: string): Promise<void> { await this.ask("finish", { by, task, note }); }
+  overview(by: string) { return this.ask<MedLinksPage>("links", { by }); }
+  async pair(by: string, kind: MedLinkKind, theirs: string, ours: string): Promise<void> { await this.ask("link_pair", { by, kind, theirs, ours }); }
+  async notOurs(by: string, kind: MedLinkKind, theirs: string): Promise<void> { await this.ask("link_not", { by, kind, theirs }); }
+  async unpair(by: string, kind: MedLinkKind, theirs: string): Promise<void> { await this.ask("link_undo", { by, kind, theirs }); }
+  async switch(by: string, link: string, on: boolean): Promise<void> { await this.ask("link_switch", { by, link, on }); }
+}

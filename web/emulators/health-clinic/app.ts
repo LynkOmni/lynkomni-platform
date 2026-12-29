@@ -132,7 +132,7 @@ function taskSeed(omar: string, alma: string, lina: string): void {
 const typing = (): boolean => { const f = document.activeElement; return !!$("#screen").querySelector('[aria-expanded="true"]') || (!!f && $("#screen").contains(f) && /^(INPUT|SELECT|TEXTAREA)$/.test(f.tagName)); };
 /** Asks the cloud, then draws: the answer or, in plain words, why not. */
 function ask(f: Promise<{ ok: true } | { ok: false; why: string }>, title: string, no: Record<string, string> = {}): void {
-  const u = me(); void f.then((r) => { if (me() !== u) return; if (!r.ok) S.msg = { level: "error", text: t(no[r.why] ?? (r.why === "offline" ? "offline" : "hc_need")), how: title }; else S.msg = null; if (GATE.open) draw(); });
+  const u = me(); void f.then((r) => { if (me() !== u) return; if (!r.ok) S.msg = { level: "error", text: t(no[r.why] ?? (r.why === "offline" ? "offline" : r.why === "wait" ? "fd_wait_retry" : "hc_need")), how: title }; else S.msg = null; if (GATE.open) draw(); });
 }
 /** What did not fit in the cloud: only the clinical lead takes it in or leaves it out, and nothing changed is ever taken over the first. */
 const ASIDE_WORD: Readonly<Record<string, string>> = { note: "hc_notes", signs: "hc_signs", allergy: "hc_allergies", rx: "hc_medicines", order: "hc_tests", result: "hc_result", referral: "hc_refer" };
