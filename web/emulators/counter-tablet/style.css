@@ -175,13 +175,17 @@ label input { font: inherit; padding: 4px 8px; border-radius: var(--radius-contr
 /* The basket keeps the total, Sell by voice and Charge always in view; only the list of lines scrolls (owner, 19 November 2026). */
 .sell { min-height: 0; grid-template-rows: minmax(0, 1fr); }
 .sell > .basket { min-height: 0; overflow: hidden; }
+/* The line with who is serving stands above the sale, so the sale takes the height that is left: Charge is in view without scrolling
+   (29 December 2026: it stood below the edge by exactly that line). */
+.body:has(> .sell) { display: flex; flex-direction: column; overflow: hidden; }
+.body > .sell { flex: 1 1 0; height: auto; }
 .basket ul { min-height: 0; }
 /* Sell by voice and Charge side by side under the total, so the basket lines keep room on the short tablet screen. The microphone
    button carries its name for screen readers and as a tooltip. */
 .basket ul { min-height: 40px; }
 .bact { display: flex; gap: 6px; margin-block-start: 6px; }
-.bact .mic { flex: none; width: 44px; min-height: 44px; border-radius: var(--radius-control); border: 1px solid var(--border-strong); background: var(--bg-surface); color: var(--brand-ink); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
-.bact .mic .ic { width: 20px; height: 20px; display: inline-flex; }
+.bact .mic, .dk-whorow .mic { flex: none; width: 44px; min-height: 44px; border-radius: var(--radius-control); border: 1px solid var(--border-strong); background: var(--bg-surface); color: var(--brand-ink); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+.bact .mic .ic, .dk-whorow .mic .ic { width: 20px; height: 20px; display: inline-flex; }
 .bact .primary { flex: 1; min-width: 0; margin: 0; }
 
 /* TURN UPDATE 76.8: the counter tablet turned upright keeps every screen; only the shape changes */

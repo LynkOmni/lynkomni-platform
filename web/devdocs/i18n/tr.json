@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "a0aaee7042164868b810552908191c9c87155a9c6618ecfc78da1819285654c7",
+ "source_sha256": "650d3f742721c2fa04387cfa0eb62debd0008835b664f9476694eaa5bf52e536",
  "texts": {
   "dc_all": "Tüm sayfalar tek dosyada, yapay zekâ araçları için",
   "dc_answer": "Yanıt",
@@ -149,6 +149,7 @@
   "dc_x_day_used_up": "Bugünün çağrıları bitti. UTC gece yarısında yeniden başlar.",
   "dc_x_key_ended": "Anahtar sona erdi. Yenisini oluşturun.",
   "dc_x_key_stopped": "Anahtar durduruldu. Yenisini oluşturun.",
+  "dc_x_maintenance": "Üzerinde çalışıyoruz. Kaydettiğiniz hiçbir şey kaybolmaz.",
   "dc_x_never_changes": "Bu tür kayıt oluşturulduktan sonra hiç değişmez. Onu düzelten yeni bir kayıt oluşturun.",
   "dc_x_never_here": "Bu hiçbir zaman API ile yapılmaz. Kişi bunu LynkOmni içinde kendisi yapar.",
   "dc_x_no_consent": "İşletme buna izin vermedi. Bağlı uygulamalar bölümünde evet demesini isteyin.",

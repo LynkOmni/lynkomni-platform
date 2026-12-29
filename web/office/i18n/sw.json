@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "c59e95751df86c17391a6f9b69d6941e5d2336b026c875f330a4175abbe85c33",
+ "source_sha256": "9f63f74181d717d141de7069979b2da7973f1ce40a6fbbb0baa4cb3eeaddc82d",
  "texts": {
   "acl_accounts_added": "Akaunti {n} zimeongezwa.",
   "acl_accounts_how": "Ongeza akaunti nyingi kadiri unavyohitaji: andika moja kwa kila mstari, ongeza mistari, au ubandike kutoka lahajedwali.",
@@ -4207,6 +4207,7 @@
   "dp_x_day_used_up": "Miito ya leo imeisha. Huanza tena usiku wa manane UTC.",
   "dp_x_key_ended": "Ufunguo umeisha. Tengeneza mpya.",
   "dp_x_key_stopped": "Ufunguo ulisimamishwa. Tengeneza mpya.",
+  "dp_x_maintenance": "Tunaifanyia kazi. Hakuna ulichohifadhi kitakachopotea.",
   "dp_x_never_changes": "Rekodi ya aina hii haibadiliki kamwe baada ya kutengenezwa. Tengeneza mpya inayoirekebisha.",
   "dp_x_never_here": "Hili halifanywi kamwe kupitia API. Mtu hulifanya mwenyewe kwenye LynkOmni.",
   "dp_x_no_consent": "Biashara haijaruhusu hili. Iombe ikubali kwenye Programu zilizounganishwa.",

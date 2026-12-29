@@ -13,7 +13,12 @@ def status_services():
 
 
 def ask(**more):
-    return {"by": "ama", "what": "pos", "to": "off", "why": "Repair", "minutes": 60, "second": "ben", **more}
+    return {"by": "ama", "what": "pos", "to": "off", "why": "Repair", "minutes": 60, **more}
+
+
+def off(s, at=0, **more):
+    x = ask(**more)
+    return s.switch(x, at)["ok"] and s.answer(x["what"], "ben", True, at)["ok"]
 
 
 class Asking(unittest.TestCase):
@@ -24,13 +29,12 @@ class Asking(unittest.TestCase):
     def test_every_service_has_its_switch_and_the_register_agrees(self):
         self.assertEqual(problems(status_services()), [])
         for x in status_services():
-            self.assertTrue(self.s.switch(ask(what=x), 0)["ok"], x)
+            self.assertTrue(off(self.s, what=x), x)
             self.assertEqual(self.s.position(x, "RW"), "off")
 
     def test_everything_missing_is_said_at_once(self):
-        self.assertEqual(self.s.switch({"by": "ama", "what": "pos", "to": "off"}, 0), {"ok": False, "why": ["why", "until", "second"]})
-        self.assertEqual(self.s.switch(ask(minutes=481, second="ama"), 0)["why"], ["too_long", "second_same"])
-        self.assertEqual(self.s.switch(ask(second="sam"), 0)["why"], ["second_right"])
+        self.assertEqual(self.s.switch({"by": "ama", "what": "pos", "to": "off"}, 0), {"ok": False, "why": ["why", "until"]})
+        self.assertEqual(self.s.switch(ask(minutes=481, why=" "), 0)["why"], ["why", "too_long"])
         self.assertEqual(self.s.switch(ask(by="sam"), 0)["why"], ["right"])
         self.assertEqual((self.s.now, self.s.log), ({}, []))
 
@@ -38,11 +42,27 @@ class Asking(unittest.TestCase):
         self.votes = 1
         for what in ("vote", "everything"):
             self.assertEqual(self.s.switch(ask(what=what), 0)["why"], ["open_votes"])
-        self.assertTrue(self.s.switch(ask(what="website"), 0)["ok"])
+        self.assertTrue(off(self.s, what="website"))
         self.assertEqual(self.s.position("vote", "RW"), "on")
 
+    def test_the_second_person_agrees_from_their_own_sign_in(self):
+        self.assertTrue(self.s.switch(ask(), 100)["ok"])
+        self.assertEqual(self.s.position("pos", "RW"), "on", "asking switches nothing")
+        self.assertEqual([self.s.answer("pos", w, True, 101)["why"] for w in ("ama", "sam")], [["second_same"], ["second_right"]])
+        self.assertTrue(self.s.answer("pos", "ben", True, 130)["ok"])
+        self.assertEqual((self.s.now["pos"]["from"], self.s.now["pos"]["until"]), (130, 190))     # 60 minutes from the moment it is off
+        self.s.switch(ask(what="inv"), 190); self.assertTrue(self.s.answer("inv", "ama", False, 191)["ok"], "the asker takes it back"); self.assertEqual(self.s.answer("inv", "ben", True, 192)["why"], ["nothing"])
+        self.s.switch(ask(what="acc"), 200); self.assertTrue(self.s.answer("acc", "ben", False, 201)["ok"]); self.assertEqual(self.s.position("acc", "RW"), "on")
+        self.s.switch(ask(what="chat"), 300)
+        self.assertEqual((self.s.waiting(360), self.s.waiting(361)), (["chat"], []))              # it ends after 60 minutes
+        self.assertEqual(self.s.answer("chat", "ben", True, 361)["why"], ["nothing"])
+
+    def test_a_vote_that_opened_meanwhile_stops_the_yes(self):
+        self.s.switch(ask(what="vote"), 0); self.votes = 1
+        self.assertEqual(self.s.answer("vote", "ben", True, 5)["why"], ["open_votes"]); self.assertEqual(self.s.position("vote", "RW"), "on")
+
     def test_an_emergency_counts_at_once_and_the_owner_hears_after_fifteen_minutes(self):
-        self.assertTrue(self.s.switch(ask(emergency=True, second=None), 100)["ok"])
+        self.assertTrue(self.s.switch(ask(emergency=True), 100)["ok"])
         self.assertEqual(self.s.position("pos", "RW"), "off")
         self.assertEqual((self.s.owner_to_tell(114), self.s.owner_to_tell(115)), ([], ["pos"]))
         self.assertEqual(self.s.position("pos", "RW"), "off", "the clock switches nothing on")
@@ -56,20 +76,20 @@ class Working(unittest.TestCase):
         self.s = Switches(STAFF, status_services())
 
     def test_the_master_stops_everything_but_what_stays_on(self):
-        self.s.switch(ask(what="everything"), 0)
+        off(self.s, what="everything")
         for x in [*status_services(), "website"]:
             self.assertFalse(self.s.may(x, "RW", "see"))
             for thing in RULES["stays_on"]:
                 self.assertTrue(self.s.may(x, "RW", "change", thing))
 
     def test_look_only_and_the_strictest_counts(self):
-        self.s.switch(ask(to="look"), 0)
+        off(self.s, to="look")
         self.assertTrue(self.s.may("pos", "RW", "see")); self.assertFalse(self.s.may("pos", "RW", "change")); self.assertTrue(self.s.may("acc", "RW", "change"))
-        self.s.switch(ask(what="everything", countries=["KE"]), 0)
+        off(self.s, what="everything", countries=["KE"])
         self.assertEqual([self.s.position("pos", c) for c in ("RW", "KE")], ["look", "off"])
 
     def test_it_opens_step_by_step_and_only_after_its_checks(self):
-        self.s.switch(ask(), 0)
+        off(self.s)
         self.assertEqual(self.s.open("pos", "ama", "everyone", 5, True)["why"], ["step"])
         self.assertEqual(self.s.open("pos", "ama", "staff", 5, False)["why"], ["checks"])
         self.assertTrue(self.s.open("pos", "ama", "staff", 5, True)["ok"])
@@ -78,10 +98,10 @@ class Working(unittest.TestCase):
         self.assertEqual((self.s.position("pos", "RW"), self.s.position("pos", "KE")), ("on", "off"))
         self.assertTrue(self.s.open("pos", "ben", "everyone", 7, True)["ok"])
         self.assertEqual(self.s.position("pos", "KE"), "on")
-        self.assertEqual([x["act"] for x in self.s.log], ["switched", "open_staff", "open_country", "open_everyone"])
+        self.assertEqual([x["act"] for x in self.s.log], ["asked", "switched", "open_staff", "open_country", "open_everyone"])
 
     def test_the_page_is_honest_when_it_takes_longer(self):
-        self.s.switch(ask(), 1000)                                            # 60 minutes: back at 1060
+        off(self.s, 1000)                                            # 60 minutes: back at 1060
         p = self.s.page("pos", "RW", 1050)
         self.assertEqual((p["back_at"], p["late"], p["try_again_s"]), (1060, False, 600))   # 10 minutes = 600 seconds
         p = self.s.page("pos", "RW", 1061)

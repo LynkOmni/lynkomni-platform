@@ -1,0 +1,355 @@
+/** The one door between a mail screen and the engine. Every question a screen may ask is a line in CALLS, with the function of the plan it belongs to and who may ask it.
+ * Each app has its own copy of this program, its own storage, logins and keys, and knows from birth which app it is: the sold app answers only what the plan marks for it,
+ * and whatever isn't listed doesn't exist for it. Nothing here reaches from one app into the other. */
+import { pictureFrom, type Fetcher } from "./outside.js";
+import { MailError, type Company, type Limits, type Registry, type MailboxInfo, type MailboxKind, type Right, type When } from "./company.js";
+import { UNDO_MS, type Action, type Mailbox, type MessageRow, type NewRule, type Pick } from "./mailbox.js";
+import { flat, type Loose } from "./book.js";
+import { COPY_FOR, csv, safeName, zip, type Entry } from "./copy.js";
+import type { Keeper } from "./store.js";
+import type { Far } from "./post.js";
+import type { Proof } from "./passkey.js";
+import type { Second, Session, SignIn, StepAction, Told, Where } from "./signin.js";
+import { PIECE, type BigFile, type Shares } from "./share.js";
+import { FUNCTIONS, TIER_LIMITS } from "./plan.generated.js";
+import { randomName, sha256Hex, utf8 } from "./bytes.js";
+import { plain, domainOf } from "./address.js";
+import { clean, escapeText } from "./clean.js";
+import { fileOf, readMail } from "./mime.js";
+import { seeInto } from "./see.js";
+import type { PushTo } from "./push.js";
+import { cardsIn } from "./card.js";
+import { readPicture, PHOTO_MOST } from "./picture.js";
+import { whyOf, type Letter, type SendLimits } from "./letter.js";
+import type { Condition, Doing } from "./rules.js";
+import type { Dns } from "./dns.js"; import { lookAt, type Home } from "./domain.js";
+import { checkDesign, makeSignature, type Design, type Details } from "./signature.js";
+
+export type AppKind = "own" | "sold";
+/** Free 0, Plus 1, Pro 2, Max 3; null is the group's own app, which has no tiers. */
+export type Tier = 0 | 1 | 2 | 3 | null;
+export interface ApiWorld {
+  site: string; registry(): Far<Registry>; blob(key: string): Promise<Uint8Array | null>;
+  /** Asks an address on the internet for a picture. */
+  fetcher: Fetcher;
+  /** The internet's address book, and where the mail of a domain of ours has to arrive. */
+  dns: Dns; home(domain: string): Promise<Home>;
+  signin(shard: string): Far<SignIn>; company(id: string): Far<Company>; mailbox(company: string, id: string): Far<Mailbox>; shares(company: string, id: string): Far<Shares>; keeper(company: string, branch: string): Keeper;
+  wake(company: string, mailbox: string): Promise<void>; tier(company: string): Promise<Tier>;
+  /** Puts a warning into one mailbox of the person, once, however often it is asked. */
+  warn(company: string, mailbox: string, key: string, t: Told): Promise<void>;
+  /** The way back in, sent to the address outside. */
+  wayBack(to: string, code: string, opens: number): Promise<void>;
+  /** The public half of the server's key for alerts, or nothing when alerts for a closed app are not set up. */ pushKey?(): Promise<string>;
+  now(): number; /** Hears what broke, with the number the person sees. */ broke(ref: string, e: unknown): void;
+}
+export type Args = Record<string, unknown>;
+export interface Kit { w: ApiWorld; who: Session; si: Far<SignIn>; co: Far<Company>; box: Far<Mailbox>; info: MailboxInfo; keep: Keeper; now: number; tier: Tier; where: Where; most(k: keyof typeof TIER_LIMITS): number | null }
+export type May = "me" | Right | "run" | "own";
+export interface Call { fn: string; may: May; /** Asks once more who it is, for this action. */ sure?: StepAction; run(k: Kit, a: Read): Promise<unknown> }
+
+const need = (ok: unknown, code: string, x = ""): void => { if (!ok) throw new MailError(code, x); };
+/** Reads what a screen sent. Anything of the wrong kind or size stops here. */
+export class Read {
+  constructor(private a: Args) {}
+  has = (k: string): boolean => this.a[k] !== undefined && this.a[k] !== null;
+  s(k: string, most = 1000): string { const v = this.a[k]; need(typeof v === "string" && v.length <= most, "asked_wrong", k); return v as string; }
+  so(k: string, most = 1000): string { return this.has(k) ? this.s(k, most) : ""; }
+  n(k: string, low = 0, high = Number.MAX_SAFE_INTEGER): number { const v = this.a[k]; need(Number.isSafeInteger(v) && (v as number) >= low && (v as number) <= high, "asked_wrong", k); return v as number; }
+  b(k: string): boolean { const v = this.a[k]; need(typeof v === "boolean", "asked_wrong", k); return v as boolean; }
+  l(k: string, most = 1000, each = 1000): string[] { const v = this.a[k]; need(Array.isArray(v) && v.length <= most && v.every((x) => typeof x === "string" && x.length <= each), "asked_wrong", k); return v as string[]; }
+  o<T>(k: string, most = 200_000): T { const v = this.a[k]; need(v !== null && typeof v === "object" && JSON.stringify(v).length <= most, "asked_wrong", k); return v as T; }
+  one<T extends string>(k: string, of: readonly T[]): T { const v = this.s(k); need((of as readonly string[]).includes(v), "asked_wrong", k); return v as T; }
+}
+const ACTIONS = ["read", "unread", "star", "unstar", "pin", "unpin", "archive", "inbox", "trash", "spam", "not_spam", "snooze", "label", "unlabel", "mute", "unmute", "delete"] as const satisfies readonly Action[];
+const FN_OF: Partial<Record<Action, string>> = { snooze: "snooze", mute: "mute", unmute: "mute", star: "stars_flags_and_pins", unstar: "stars_flags_and_pins", pin: "stars_flags_and_pins", unpin: "stars_flags_and_pins", label: "labels_and_folders", unlabel: "labels_and_folders", spam: "block_and_report", not_spam: "block_and_report" };
+const pick = (a: Read): Pick => ({ ...(a.has("ids") ? { ids: a.l("ids", 5000) } : {}), ...(a.has("threads") ? { threads: a.o<number[]>("threads").filter(Number.isSafeInteger) } : {}), ...(a.has("search") ? { search: a.s("search") } : {}) });
+/** What a screen may know of an email: never where it lies in the store. */
+const seen = ({ raw: _raw, ...m }: MessageRow): Omit<MessageRow, "raw"> => m;
+const message = async (k: Kit, id: string): Promise<MessageRow> => { const m = await k.box.message(id); need(m, "message_unknown", id); return m!; }, rawOf = async (k: Kit, m: MessageRow): Promise<Uint8Array> => { const r = await k.keep.read(m.raw); need(r, "message_unknown", m.id); return r!; };
+const mine = async (k: Kit): Promise<string[]> => [k.info.address, ...await k.co.addressesOf(k.info.id)], ours = async (k: Kit): Promise<string[]> => (await k.co.domains()).map((d) => d.name);
+const limits = (k: Kit): SendLimits => ({ day: k.most("emails_a_day"), month: k.most("emails_a_month") });
+const LETTER = ["from", "name", "to", "cc", "bcc", "replyTo", "subject", "text", "html", "files", "answers", "refs", "signature", "quote", "plain", "every"] as const;
+function letter(a: Read): Partial<Letter> { const l = a.o<Record<string, unknown>>("letter", 1_900_000), out: Record<string, unknown> = {}; for (const f of LETTER) if (l[f] !== undefined) out[f] = l[f]; for (const f of ["to", "cc", "bcc", "replyTo"]) if (out[f] !== undefined) need(Array.isArray(out[f]) && (out[f] as { address?: unknown; name?: unknown }[]).every((p) => typeof p?.address === "string" && typeof p.name === "string"), "asked_wrong", f); for (const f of ["from", "name", "subject", "text", "html", "answers"]) if (out[f] !== undefined) need(typeof out[f] === "string", "asked_wrong", f); if (typeof out["html"] === "string") out["html"] = clean(out["html"], { pictures: "show", inside: (c) => `cid:${c}` }).html; const q = out["quote"] as { html?: unknown; text?: unknown } | null | undefined; if (q) { need(typeof q.html === "string" && typeof q.text === "string", "asked_wrong", "quote"); out["quote"] = { html: clean(q.html as string, { pictures: "show" }).html, text: q.text }; } if (out["signature"] !== undefined) need(typeof out["signature"] === "string", "asked_wrong", "signature"); return out as Partial<Letter>; }
+const ROW = (m: MailboxInfo): object => ({ id: m.id, address: m.address, name: m.name, kind: m.kind, state: m.state });
+
+/** Every question both apps may be asked. An app adds its own beside these when it is made; the sold app's are marked for it in the plan. */
+export const CALLS: Record<string, Call> = {
+  // ---- me
+  "me.look": { fn: "light_and_dark", may: "me", run: (k, a) => k.co.setLook(k.who.person, a.o<Record<string, unknown>>("look", 20_000)) },
+  "me": { fn: "many_mailboxes", may: "me", run: async (k) => { const p = await k.co.person(k.who.person), l = await k.co.mailboxesOf(k.who.person), own = await k.co.ownBoxes(k.who.person); return { look: await k.co.look(k.who.person), name: p?.name ?? "", login: (await k.si.who(k.who.login)).name, device: k.who.device, careful: k.who.careful, runs: await k.co.admin(k.who.person), recovery: await k.si.recovery(k.who.login), boxes: await Promise.all(l.filter((m) => m.state !== "closed").map(async (m) => ({ ...ROW(m), own: own.includes(m.id), addresses: await k.co.addressesOf(m.id), photo: !!await k.co.photo("mailbox", m.id), may: { answer: await k.co.may(k.who.person, m.id, "answer"), manage: await k.co.may(k.who.person, m.id, "manage") } }))) }; } },
+  "me.push": { fn: "phone_tablet_computer", may: "me", run: async (k) => ({ key: k.w.pushKey ? await k.w.pushKey() : "" }) },
+  "me.push.on": { fn: "phone_tablet_computer", may: "me", run: (k, a) => k.co.setPush(k.who.person, k.who.id, a.o<PushTo & { zone: string; words: { fresh: string; vip: string } }>("device", 5000), k.now) },
+  "me.push.off": { fn: "phone_tablet_computer", may: "me", run: (k, a) => k.co.dropPush(k.who.person, { endpoint: a.s("endpoint", 1000) }) },
+  "me.ways": { fn: "two_step_sign_in", may: "me", run: (k) => k.si.ways(k.who.login) },
+  "me.devices": { fn: "two_step_sign_in", may: "me", run: async (k) => (await k.si.sessions(k.who.login)).map((s) => ({ ...s, here: s.id === k.who.id })) },
+  "me.history": { fn: "record_of_actions", may: "me", run: (k) => k.si.history(k.who.login) },
+  "me.device.out": { fn: "two_step_sign_in", may: "me", run: async (k, a) => { const id = a.s("id"), done = await k.si.end(k.who.login, id); await k.co.dropPush(k.who.person, { session: id }); return done; } },
+  "me.out": { fn: "two_step_sign_in", may: "me", run: async (k) => { await k.co.dropPush(k.who.person, { session: k.who.id }); return k.si.end(k.who.login, k.who.id); } },
+  "me.out.everywhere": { fn: "two_step_sign_in", may: "me", run: async (k, a) => { const but = a.b("here_too") ? "" : k.who.id; await k.co.dropPush(k.who.person, { but }); return k.si.endAll(k.who.login, k.now, but, k.who.device); } },
+  "me.question": { fn: "two_step_sign_in", may: "me", run: (k) => k.si.question(k.now, k.who.login) },
+  "me.sure": { fn: "two_step_sign_in", may: "me", run: (k, a) => k.si.stepUp(k.who, a.one("action", ["password_change", "way_remove", "way_add", "backup_codes", "export", "recovery_address", "sign_out_all"]), a.o<Second | { password: string }>("how", 20_000), k.where, k.now) },
+  "me.password": { fn: "two_step_sign_in", may: "me", run: async (k, a) => { const done = await k.si.setPassword(k.who, a.s("password", 2000), k.now); await k.co.dropPush(k.who.person, { but: k.who.id }); return done; } },
+  "me.codes": { fn: "two_step_sign_in", may: "me", run: (k) => k.si.newCodes(k.who, k.now) },
+  "me.way.remove": { fn: "two_step_sign_in", may: "me", run: (k, a) => k.si.removeWay(k.who, a.has("key") ? { key: a.s("key", 2000) } : "totp", k.now) },
+  "me.back": { fn: "getting_back_in", may: "me", run: (k, a) => k.si.setBack(k.who, a.s("address"), k.now) },
+  "me.back.stop": { fn: "getting_back_in", may: "me", run: (k) => k.si.stop(k.who, k.now) },
+  "me.photo": { fn: "profile_photo", may: "me", run: async (k, a) => k.co.setPhoto("person", k.who.person, await picture(k, a)) },
+  /** What stands in the company's signature about this person, and what only the company may change. */
+  "me.details": { fn: "assigned_to_staff", may: "me", run: async (k) => { const { photo: _p, email: _e, ...d } = await k.co.seenAs(k.who.person); return { details: d, locked: await k.co.lockedDetails(), used: await k.co.usedDetails() }; } },
+  "me.details.set": { fn: "assigned_to_staff", may: "me", run: (k, a) => k.co.setDetails(k.who.person, a.o("details", 20_000), "self") },
+
+  // ---- reading and sorting
+  "mail.list": { fn: "conversations", may: "read", run: (k, a) => k.box.list(a.s("place"), { limit: a.has("limit") ? a.n("limit", 1, 200) : 50, next: a.so("next"), unread: a.has("unread") && a.b("unread") }) },
+  "mail.counts": { fn: "conversations", may: "read", run: async (k) => ({ ...await k.box.counts(), files: await k.w.shares(k.who.company, k.info.id).bytes(), all: gb(k.most("storage_gb")) }) },
+  "mail.thread": { fn: "conversations", may: "read", run: async (k, a) => (await k.box.thread(a.n("thread"))).map(seen) },
+  "mail.search": { fn: "search_bar_on_top", may: "read", run: async (k, a) => { const r = await k.box.search(a.s("words"), { now: k.now, limit: 50, next: a.so("next") }); return { ...r, rows: r.rows.map(seen) }; } },
+  /** One search over every mailbox the person may open. Each mailbox answers for itself, so nothing they may not read can come back. */
+  "mail.search.all": { fn: "search_all_mailboxes", may: "me", run: async (k, a) => { const words = a.s("words"), at = a.so("next", 20_000), from = at ? ((): Record<string, string> => { try { return JSON.parse(at) as Record<string, string>; } catch { throw new MailError("asked_wrong", "next"); } })() : null; need(!from || Object.values(from).every((x) => typeof x === "string"), "asked_wrong", "next"); const boxes = (await k.co.mailboxesOf(k.who.person)).filter((b) => b.state !== "closed" && (!from || from[b.id])).slice(0, 200), got = await Promise.all(boxes.map(async (b) => ({ b, r: await k.w.mailbox(k.who.company, b.id).search(words, { now: k.now, limit: 50, next: from?.[b.id] ?? "" }) }))), next = Object.fromEntries(got.filter((g) => g.r.next).map((g) => [g.b.id, g.r.next])); return { rows: got.flatMap((g) => g.r.rows.map((m) => ({ ...seen(m), box: g.b.id }))).sort((x, y) => y.at - x.at), next: Object.keys(next).length ? JSON.stringify(next) : "", wrong: got[0]?.r.wrong ?? [] }; } },
+  "mail.open": { fn: "conversations", may: "read", run: async (k, a) => { const m = await message(k, a.s("id")), mail = readMail(await rawOf(k, m)), show = a.has("pictures") && a.b("pictures"), light = !show && a.has("light") && a.b("light"), c = clean(mail.html || `<div>${escapeText(mail.text).replace(/\r?\n/g, "<br>")}</div>`, { pictures: show ? "show" : "ask", light, via: (u) => `/api/picture?box=${encodeURIComponent(k.info.id)}&id=${encodeURIComponent(m.id)}&url=${encodeURIComponent(u)}`, inside: (cid) => { const f = mail.files.find((x) => x.cid === cid); return f ? fileLink(k.info.id, m.id, f.path) : null; } }); if (!m.read) await k.box.act({ ids: [m.id] }, "read", { now: k.now, who: k.who.person }); return { ...seen(m), html: c.html, designed: !!mail.html, cards: m.info.proof.dmarc === "pass" && m.place !== "spam" ? cardsIn(mail.html) : [], pictures: c.pictures.length, trackers: c.trackers, false_links: c.false_links, cut: c.cut, waits: { n: c.waits.length, bytes: c.waits.reduce((n, w) => n + (w.bytes || (mail.files.find((f) => f.cid === w.cid)?.bytes.length ?? 0)), 0) }, handled: await k.box.handled(m.id) }; } },
+  /** How large the pictures from outside are, before a weak connection carries them. We fetch them ourselves, a few at a time, and stop counting at 30 MB. */
+  "mail.weigh": { fn: "weak_internet_mode", may: "read", run: async (k, a) => { const m = await message(k, a.s("id")), all = clean(readMail(await rawOf(k, m)).html, { pictures: "ask" }).pictures.slice(0, 60); let bytes = 0, more = false; for (let i = 0; i < all.length; i += 4) { if (bytes > 30 * 1024 * 1024) { more = true; break; } for (const n of await Promise.all(all.slice(i, i + 4).map((u) => pictureFrom(u, k.w.fetcher).then((p) => p.bytes.length, () => 0)))) bytes += n; } return { n: all.length, bytes, more }; } },
+  /** What is in a file, for the eye: words, lists and tables, without downloading it and without a program that could be tricked by it. */
+  "mail.see": { fn: "preview", may: "read", run: async (k, a) => { const f = fileOf(await rawOf(k, await message(k, a.s("id"))), a.s("path", 100)); need(f, "file_unknown"); return { ...await seeInto(f!.bytes, f!.name, f!.type), size: f!.size }; } },
+  "mail.act": { fn: "archive_trash_and_undo", may: "read", run: async (k, a) => { const what = a.one("action", ACTIONS), fn = FN_OF[what]; if (fn) allowed(fn, k.tier); if (what !== "read" && what !== "unread") need(await k.co.may(k.who.person, k.info.id, "answer"), "not_yours"); return k.box.act(pick(a), what, { now: k.now, who: k.who.person, ...(a.has("until") ? { until: a.n("until") } : {}), ...(a.has("label") ? { label: a.n("label") } : {}), mine: await mine(k) }); } },
+  "mail.undo": { fn: "archive_trash_and_undo", may: "read", run: (k, a) => k.box.undo(a.s("undo"), k.now) },
+  "mail.handle": { fn: "who_handled_it", may: "answer", run: (k, a) => k.box.handle(a.s("id"), a.one("what", ["closed", "reopened"]), k.who.person, k.now) },
+  "mail.trips": { fn: "follow_an_email", may: "read", run: async (k, a) => (await k.box.trips(a.s("id"))).map((t) => ({ ...t, why: whyOf(t) })) },
+  "labels": { fn: "labels_and_folders", may: "read", run: (k) => k.box.labels() },
+  "labels.add": { fn: "labels_and_folders", may: "answer", run: (k, a) => k.box.addLabel(a.s("name", 200), { parent: a.has("parent") ? a.n("parent") : null, colour: a.so("colour", 30) }) },
+  "labels.change": { fn: "labels_and_folders", may: "answer", run: (k, a) => k.box.changeLabel(a.n("id"), { ...(a.has("name") ? { name: a.s("name", 200) } : {}), ...(a.has("colour") ? { colour: a.s("colour", 30) } : {}), ...(a.has("parent") ? { parent: a.n("parent") || null } : {}) }) },
+  "labels.drop": { fn: "labels_and_folders", may: "answer", run: (k, a) => k.box.dropLabel(a.n("id")) },
+  "rules": { fn: "rules", may: "read", run: (k) => k.box.rules() },
+  "rules.add": { fn: "rules", may: "manage", run: (k, a) => k.box.addRule(rule(a), k.most("rules")) },
+  "rules.change": { fn: "rules", may: "manage", run: (k, a) => k.box.changeRule(a.n("id"), rule(a)) },
+  "rules.drop": { fn: "rules", may: "manage", run: (k, a) => k.box.dropRule(a.n("id")) },
+  "people.marked": { fn: "vip_people", may: "read", run: (k) => k.box.marked() },
+  "people.one": { fn: "vip_people", may: "read", run: (k, a) => k.box.known(a.s("address")) },
+  "people.vip": { fn: "vip_people", may: "answer", run: (k, a) => k.box.setVip(a.s("address"), a.b("on"), k.most("vip_people")) },
+  "people.block": { fn: "block_and_report", may: "answer", run: (k, a) => k.box.person(a.s("address"), a.b("on") ? "blocked" : "") },
+  "people.let_in": { fn: "new_senders_at_the_door", may: "answer", run: (k, a) => k.box.person(a.s("address"), "in") },
+
+  // ---- writing
+  "letters": { fn: "drafts_save_themselves", may: "answer", run: (k, a) => k.box.letters(a.one("state", ["draft", "waiting", "leaving"])) },
+  "letter": { fn: "drafts_save_themselves", may: "answer", run: (k, a) => k.box.letter(a.s("id")) },
+  "letter.save": { fn: "drafts_save_themselves", may: "answer", run: (k, a) => k.box.saveLetter(a.so("id"), letter(a), k.now, a.has("version") ? a.n("version") : 0) },
+  "letter.drop": { fn: "drafts_save_themselves", may: "answer", run: (k, a) => k.box.dropLetter(a.s("id"), k.now) },
+  "letter.ask": { fn: "forgotten_file_warning", may: "answer", run: async (k, a) => k.box.ask(a.s("id"), { ours: await ours(k), ...(a.has("words") ? { fileWords: a.l("words", 50, 60) } : {}) }) },
+  "letter.send": { fn: "undo_send", may: "answer", run: async (k, a) => { if (a.has("at")) allowed("send_later", k.tier); need(k.info.state === "on", "mailbox_paused", k.info.address); const r = await k.box.sendLetter(a.s("id"), { now: k.now, who: k.who.person, mine: await mine(k), undo: a.has("undo") ? a.n("undo", 0, 60) : 10, ...(a.has("at") ? { at: a.n("at") } : {}), free: await ours(k), limits: limits(k) }); await k.w.wake(k.who.company, k.info.id); return r; } },
+  "letter.call_back": { fn: "undo_send", may: "answer", run: (k, a) => k.box.callBack(a.s("id"), k.now) },
+  "letter.left": { fn: "undo_send", may: "answer", run: (k) => k.box.left(k.now, limits(k)) },
+  "templates": { fn: "templates", may: "answer", run: (k) => k.box.templates() },
+  "templates.save": { fn: "templates", may: "answer", run: (k, a) => k.box.saveTemplate(a.so("id"), a.s("name", 200), { subject: a.so("subject"), text: a.so("text", 500_000), html: clean(a.so("html", 500_000), { pictures: "show" }).html }, k.most("templates")) },
+  "templates.drop": { fn: "templates", may: "answer", run: (k, a) => k.box.dropTemplate(a.s("id")) },
+  "auto_reply": { fn: "auto_reply", may: "read", run: (k) => k.box.autoReply() },
+  "auto_reply.set": { fn: "auto_reply", may: "manage", run: (k, a) => k.box.setAutoReply({ on: a.b("on"), from: a.has("from") ? a.n("from") : null, until: a.has("until") ? a.n("until") : null, subject: a.so("subject"), text: a.so("text", 50_000), html: clean(a.so("html", 200_000), { pictures: "show" }).html, known_only: a.has("known_only") && a.b("known_only"), inside: a.so("inside", 50_000) }) },
+  "signatures": { fn: "several_signatures", may: "answer", run: (k) => k.box.signatures() },
+  "signatures.save": { fn: "several_signatures", may: "manage", run: (k, a) => k.box.saveSignature(a.so("id"), a.s("name", 200), a.o<Design>("design", 500_000), k.most("signatures")) },
+  "signatures.use": { fn: "several_signatures", may: "manage", run: (k, a) => k.box.useSignature(a.s("address"), a.so("fresh"), a.so("answer")) },
+  "signatures.look": { fn: "several_signatures", may: "answer", run: async (k, a) => { const at = a.has("address") ? a.s("address") : k.info.address, firm = await k.co.signatureFor(at, k.who.person), all = await k.box.signatures(), who = await signer(k, at); return { firm: firm ? await shown(k, firm.design, firm.who) : null, ...await k.box.signaturesUsed(at), all: await Promise.all(all.map(async (s) => ({ ...s, html: await shown(k, s.design, who) }))) }; } },
+  "signatures.show": { fn: "preview_and_test", may: "answer", run: async (k, a) => ({ html: await shown(k, checkDesign(a.o<Design>("design", 500_000)), await signer(k, k.info.address)) }) },
+  "signatures.picture": { fn: "several_signatures", may: "manage", run: (k, a) => picture(k, a) },
+  "signatures.drop": { fn: "several_signatures", may: "manage", run: (k, a) => k.box.dropSignature(a.s("id")) },
+  "settings": { fn: "new_senders_at_the_door", may: "read", run: async (k) => ({ door: await k.box.asksFirst(), codes: await k.box.clearsCodes(), photo: await photoOf(k), may: await k.co.may(k.who.person, k.info.id, "manage") }) },
+  "settings.set": { fn: "new_senders_at_the_door", may: "manage", run: async (k, a) => { if (a.has("door")) await k.box.setDoor(a.b("door")); if (a.has("codes")) { allowed("codes_made_easy", k.tier); await k.box.setCodes(a.b("codes")); } if (a.has("zone")) await k.box.setZone(a.s("zone", 60)); } },
+  "photo": { fn: "profile_photo", may: "manage", run: async (k, a) => k.co.setPhoto("mailbox", k.info.id, await picture(k, a)) },
+
+  // ---- the address book. The company's own people stand beside it, from the company's list, never copied into anyone's book.
+  "contacts": { fn: "contacts", may: "read", run: (k, a) => k.box.contacts({ q: a.so("q", 200), group: a.so("group", 60), next: a.so("next", 600), limit: a.has("limit") ? a.n("limit", 1, 500) : 100 }) },
+  "contacts.one": { fn: "contacts", may: "read", run: (k, a) => k.box.contact(a.s("id", 60)) },
+  "contacts.about": { fn: "contacts", may: "read", run: async (k) => { const [groups, others, doubles, all, firm] = await Promise.all([k.box.contactGroups(), k.box.contactOthers(), k.box.contactDoubles(), k.box.contacts({ limit: 1 }), colleagues(k)]); return { groups, others, doubles, count: all.count, firm }; } },
+  "contacts.hints": { fn: "contacts", may: "read", run: async (k, a) => { const q = a.s("q", 200), [own, firm] = await Promise.all([k.box.contactHints(q), colleagues(k)]), words = flat(q).split(" ").filter(Boolean), had = new Set(own.map((h) => h.address)); return [...own, ...(words.length ? firm.filter((p) => !had.has(p.address) && words.every((w) => flat(`${p.name} ${p.address}`).includes(w))) : [])].slice(0, 8); } },
+  "contacts.save": { fn: "contacts", may: "answer", run: (k, a) => k.box.saveContact(a.o("card", 60_000), k.now, a.so("id", 60), a.has("groups") ? a.l("groups", 500, 60) : null) },
+  "contacts.drop": { fn: "contacts", may: "answer", run: (k, a) => k.box.dropContacts(a.l("ids", 5000, 60), k.now) },
+  "contacts.undo": { fn: "contacts", may: "answer", run: (k, a) => k.box.undoContacts(a.s("undo", 60), k.now) },
+  "contacts.join": { fn: "contacts", may: "answer", run: (k, a) => k.box.joinContacts(a.l("ids", 50, 60), k.now) },
+  "contacts.apart": { fn: "contacts", may: "answer", run: (k, a) => k.box.apartContacts(a.l("ids", 50, 60)) },
+  "contacts.group.save": { fn: "contacts", may: "answer", run: (k, a) => k.box.saveGroup(a.s("name", 100), a.so("id", 60)) },
+  "contacts.group.drop": { fn: "contacts", may: "answer", run: (k, a) => k.box.dropGroup(a.s("id", 60)) },
+  "contacts.group.set": { fn: "contacts", may: "answer", run: (k, a) => k.box.inGroup(a.s("id", 60), a.l("ids", 5000, 60), a.b("on")) },
+  "contacts.take": { fn: "contacts", may: "answer", run: (k, a) => { const l = a.o<Loose[]>("cards", 2_900_000); need(Array.isArray(l) && l.length <= 1000 && l.every((x) => x && typeof x.card === "object" && x.card && (x.groups === undefined || Array.isArray(x.groups))), "asked_wrong", "cards"); return k.box.takeBook(l, k.now, a.so("undo", 60)); } },
+  "contacts.give": { fn: "contacts", may: "read", run: (k, a) => k.box.giveBook(a.has("ids") ? a.l("ids", 5000, 60) : null) },
+
+  /** The person's own full copy. It asks once more who it is; the ticket it gives works for a day, for them alone. */
+  "copy": { fn: "take_your_data", may: "manage", sure: "export", run: async (k) => { const ticket = randomName(24); await k.box.allowCopy(k.who.person, await sha256Hex(utf8(ticket)), k.now + COPY_FOR); return { ticket, parts: await k.box.copyParts(), until: k.now + COPY_FOR }; } },
+
+  // ---- large files
+  "files": { fn: "large_files", may: "read", run: (k, a) => big(k).files(a.has("came") ? a.one<"out" | "in">("came", ["out", "in"]) : undefined) },
+  "files.begin": { fn: "large_files", may: "answer", run: (k, a) => big(k).begin({ name: a.s("name", 500), type: a.so("type", 200), size: a.n("size", 1) }, k.now) },
+  "files.missing": { fn: "large_files", may: "answer", run: (k, a) => big(k).missing(a.s("id")) },
+  "files.drop": { fn: "large_files", may: "answer", run: (k, a) => big(k).drop(a.s("id")) },
+  "files.link": { fn: "large_files", may: "answer", run: (k, a) => led(k, big(k).link(a.l("files", 100), { now: k.now, days: a.n("days", 1, 365), ...(a.has("password") ? { password: a.s("password", 200) } : {}), ...(a.has("most") ? { most: a.n("most", 1) } : {}) })) },
+  "files.door": { fn: "large_files", may: "manage", run: (k, a) => led(k, big(k).door({ now: k.now, days: a.n("days", 1, 365), ...(a.has("password") ? { password: a.s("password", 200) } : {}), note: a.so("note", 500) })) },
+  "files.links": { fn: "large_files", may: "read", run: (k) => big(k).links() },
+  "files.link.end": { fn: "large_files", may: "answer", run: (k, a) => big(k).cancel(a.s("id")) },
+  "files.link.swap": { fn: "fix_after_sending", may: "answer", run: (k, a) => big(k).replace(a.s("link"), a.s("old"), a.s("next")) },
+  "files.link.history": { fn: "large_files", may: "read", run: (k, a) => big(k).history(a.s("link")) },
+
+  // ---- running the company's mail. It gives no right to read a mailbox.
+  "run": { fn: "admin_page", may: "run", run: async (k) => { const [boxes, domains, steps, masters, people, given, teams, signs] = await Promise.all([k.co.mailboxes(), k.co.domains(), k.co.steps(), k.co.masters(), k.co.people(), k.co.given(), k.co.teams(), k.co.mastersGiven()]); return { me: k.who.person, owner: await k.co.admin(k.who.person) === "owner", boxes: await Promise.all(boxes.map(async (b) => ({ ...ROW(b), addresses: await k.co.addressesOf(b.id) }))), domains, steps, masters: masters.map((m) => ({ id: m.id, name: m.name })), people, given, teams, signs }; } },
+  "run.domain.look": { fn: "delivery_doctor", may: "run", run: async (k, a) => { const d = (await k.co.domains()).find((x) => x.name === a.s("domain", 253)); need(d, "domain_unknown", a.s("domain", 253)); const lines = await lookAt(k.w.dns, d!.name, d!.proof, await k.w.home(d!.name)), mine = d!.state === "on" || lines.find((l) => l.what === "own")!.state === "right"; if (d!.state !== "on" && mine) { await k.w.registry().take(d!.name, k.who.company); await k.co.domainOn(d!.name); } return { on: mine, lines: d!.proof ? lines : lines.filter((l) => l.what !== "own") }; } },
+  "run.domain.drop": { fn: "several_domains", may: "run", run: (k, a) => k.co.dropDomain(a.s("domain", 253)) },
+  /** A new colleague in one step: their mailbox, their login and the one link that opens it. The link is shown once. */
+  /** Follow an email: where the last ones between one of our addresses and somebody else went, and why one failed. The person who runs the mail sees the way, never the words. */
+  "run.follow": { fn: "follow_an_email", may: "run", run: async (k, a) => {
+    const ours = plain(a.s("address", 320)), other = plain(a.s("other", 320)); need(ours && other, "address_wrong"); const to = await k.co.route(ours); need(to.found, "address_unknown", ours); const all = await k.co.mailboxes(), name = (id: string): string => all.find((b) => b.id === id)?.address ?? id, people = new Map((await k.co.people()).map((p) => [p.id, p.name])), had = new Set<string>(), out: unknown[] = [];
+    for (const b of to.boxes.slice(0, 20)) for (const w of await k.w.mailbox(k.who.company, b.id).follow(other)) { if (had.has(w.family) || out.length >= 40) continue; had.add(w.family); const kin = await Promise.all(w.kin.filter((x) => x !== b.id).slice(0, 12).map(async (id) => ({ address: name(id), ...(await k.w.mailbox(k.who.company, id).whereIs(w.family) ?? { place: "", read: false }) }))); out.push({ at: w.at, mine: w.mine, proven: w.proven, wroteTo: w.wroteTo, here: [{ address: b.address, place: w.place, read: w.read }, ...kin], marks: w.marks.map((m) => ({ at: m.at, what: m.what, who: people.get(m.who) ?? "" })), trips: w.trips.map((t) => ({ address: t.address, state: t.state, at: t.at, why: whyOf(t), words: t.words })) }); }
+    return out;
+  } },
+  "run.person.new": { fn: "admin_page", may: "run", run: async (k, a) => { const address = await k.co.freeAddress(a.s("address", 320)), name = a.s("name", 200).trim(), shard = await shardOf(address), id = `${address.split("@")[0]!.replace(/[^a-z0-9]+/g, "-").slice(0, 40).replace(/^-|-$/g, "") || "p"}-${randomName(3)}`; need(name, "name_missing"); const code = await k.w.signin(shard).add(`${shard}-${k.who.company}-${id}`, address, { company: k.who.company, person: id }, k.now); await k.co.addPerson(id, name, { role: a.so("role", 200) }); await k.co.setLogin(id, address); await k.co.addMailbox(id, address, name, { kind: "person" }); await k.co.handOver(id, id); return { id, address: `${k.w.site}/#first=${shard}.${code}` }; } },
+  "run.box.new": { fn: "admin_page", may: "run", run: async (k, a) => { const address = await k.co.freeAddress(a.s("address", 320)), id = `${address.split("@")[0]!.replace(/[^a-z0-9]+/g, "-").slice(0, 40).replace(/^-|-$/g, "") || "box"}-${randomName(3)}`, name = a.s("name", 200).trim(); need(name, "name_missing"); await k.co.addMailbox(id, address, name, { kind: a.one<MailboxKind>("kind", ["shared", "desk", "machine"]) }); return id; } },
+  "run.team.drop": { fn: "group_addresses", may: "run", run: (k, a) => k.co.dropTeam(a.s("id")) },
+  "run.domain.add": { fn: "several_domains", may: "run", run: (k, a) => k.co.askDomain(a.s("name", 253), randomName(16)) },
+  "run.catch_all": { fn: "catch_every_address", may: "run", run: (k, a) => k.co.setCatchAll(a.s("domain", 253), a.has("mailbox") ? a.s("mailbox") : null) },
+  "run.box.add": { fn: "admin_page", may: "run", run: (k, a) => k.co.addMailbox(a.s("id", 60), a.s("address"), a.s("name", 200), { kind: a.one<MailboxKind>("kind", ["person", "shared", "desk", "machine"]) }) },
+  "run.box.state": { fn: "admin_page", may: "run", run: (k, a) => k.co.setState(a.s("mailbox"), a.one("state", ["on", "paused", "closed"])) },
+  "run.alias.add": { fn: "send_as_any_address", may: "run", run: (k, a) => k.co.addAlias(a.s("mailbox"), a.s("address")) },
+  "run.alias.drop": { fn: "send_as_any_address", may: "run", run: (k, a) => k.co.dropAlias(a.s("address")) },
+  "run.team.add": { fn: "group_addresses", may: "run", run: (k, a) => k.co.addTeam(a.s("id", 60), a.s("address"), a.s("name", 200), a.l("members")) },
+  "run.team.members": { fn: "group_addresses", may: "run", run: (k, a) => k.co.setMembers(a.s("id"), a.l("members")) },
+  "run.step.add": { fn: "forwarding_in_levels", may: "run", run: (k, a) => k.co.addStep(a.s("from"), a.s("to"), a.has("when") ? a.one<When>("when", ["all", "bills", "person"]) : "all") },
+  "run.step.drop": { fn: "forwarding_in_levels", may: "run", run: (k, a) => k.co.dropStep(a.s("from"), a.s("to")) },
+  "run.person.add": { fn: "admin_page", may: "run", run: async (k, a) => { const id = a.s("id", 60), name = plain(a.s("login")); need(!await k.co.person(id), "person_there", id); await k.co.addPerson(id, a.s("name", 200), { role: a.so("role", 200), phone: a.so("phone", 60) }); const shard = await shardOf(name); await k.co.setLogin(id, name); return { code: await k.w.signin(shard).add(`${shard}-${k.who.company}-${id}`, name, { company: k.who.company, person: id }, k.now) }; } },
+  "run.person.left": { fn: "admin_page", may: "run", run: async (k, a) => { const id = a.s("person"); need(id !== k.who.person, "not_yourself"); need(await k.co.admin(id) !== "owner" || await k.co.admin(k.who.person) === "owner", "owner_only"); await k.co.setPersonState(id, "left"); const login = a.so("login", 320) || await k.co.loginOf(id); if (!login) return; const shard = await shardOf(plain(login)); await k.w.signin(shard).setState(`${shard}-${k.who.company}-${id}`, "off"); } },
+  "run.person.reopen": { fn: "getting_back_in", may: "run", run: async (k, a) => { const id = a.s("person"), login = a.so("login", 320) || await k.co.loginOf(id), shard = await shardOf(plain(login)); need(id !== k.who.person, "not_yourself"); need(login, "login_unknown"); const r = await k.w.signin(shard).reopen(`${shard}-${k.who.company}-${id}`, [k.who.person], k.now); return { ...r, address: `${k.w.site}/#back=${shard}.${r.code}` }; } },
+  "run.access.give": { fn: "shared_mailboxes", may: "run", run: (k, a) => k.co.give(a.s("person"), a.s("mailbox"), a.one<Right>("may", ["read", "answer", "manage"])) },
+  "run.access.take": { fn: "shared_mailboxes", may: "run", run: (k, a) => k.co.take(a.s("person"), a.s("mailbox")) },
+  "run.admin": { fn: "admin_page", may: "own", run: (k, a) => k.co.setAdmin(a.s("person"), a.one("kind", ["", "admin", "owner"])) },
+  "run.master.save": { fn: "master_signature", may: "run", run: (k, a) => k.co.saveMaster(a.s("id", 60), a.s("name", 200), a.o<Design>("design", 500_000)) },
+  "run.master.look": { fn: "master_signature", may: "run", run: async (k, a) => { const m = (await k.co.masters()).find((x) => x.id === a.s("id")); need(m, "master_unknown", a.s("id")); return { ...m!, html: await shown(k, m!.design, await k.co.seenAs(k.who.person)) }; } },
+  "run.master.show": { fn: "preview_and_test", may: "run", run: async (k, a) => { const p = a.so("person") || k.who.person; need(await k.co.person(p), "person_unknown", p); return { html: await shown(k, checkDesign(a.o<Design>("design", 500_000)), await k.co.seenAs(p)) }; } },
+  "run.master.picture": { fn: "master_signature", may: "run", run: (k, a) => picture(k, a) },
+  "run.master.drop": { fn: "master_signature", may: "run", run: (k, a) => k.co.dropMaster(a.s("id")) },
+  "run.master.give": { fn: "assigned_to_staff", may: "run", run: (k, a) => k.co.giveMaster(a.s("address"), a.has("master") ? a.s("master") : null, a.has("person") ? a.s("person") : null) },
+  "run.details": { fn: "assigned_to_staff", may: "run", run: async (k, a) => { const p = a.s("person"); need(await k.co.person(p), "person_unknown", p); const { photo: _p, ...d } = await k.co.seenAs(p); return d; } },
+  "run.details.set": { fn: "assigned_to_staff", may: "run", run: (k, a) => k.co.setDetails(a.s("person"), a.o("details", 20_000), "company") },
+};
+/** Writes down where the link leads and gives its whole address. The code stands after the #, which no server ever sees. */
+const led = async (k: Kit, made: Promise<{ id: string; code: string; ends: number }>): Promise<{ id: string; code: string; ends: number; address: string }> => { const l = await made; await k.w.registry().putLink(l.id, `${k.who.company}/${k.info.id}`, l.ends, k.now); return { ...l, address: `${k.w.site}/#file=${l.id}.${l.code}` }; };
+const inside = (b: Uint8Array): string => { let s = ""; for (let i = 0; i < b.length; i += 8192) s += String.fromCharCode(...b.subarray(i, i + 8192)); return `data:${readPicture(b, PHOTO_MOST).type};base64,${btoa(s)}`; };
+const photoOf = async (k: Kit): Promise<string> => { const key = await k.co.photo("mailbox", k.info.id), b = key ? await k.keep.readPicture(key) : null; return b ? inside(b) : ""; };
+const rule = (a: Read): NewRule => ({ name: a.s("name", 200), when: a.o<Condition[]>("when"), then: a.o<Doing[]>("then"), all: a.has("all") && a.b("all"), stop: a.has("stop") && a.b("stop"), on: !a.has("on") || a.b("on") });
+const signer = async (k: Kit, at: string): Promise<Details> => ({ name: k.info.name, email: at, photo: await k.co.photo("mailbox", k.info.id) ?? "" });
+/** A signature as the reader will see it, with its pictures inside, so nothing has to be fetched to show it. */
+async function shown(k: Kit, d: Design, who: Details): Promise<string> { const m = makeSignature(d, who); let html = m.html; for (const p of m.pictures) { const b = await k.keep.readPicture(p.key); const to = b ? inside(b) : ""; html = to ? html.replaceAll(`src="cid:${p.cid}"`, `src="${to}"`) : html.replace(new RegExp(`<img src="cid:${p.cid}"[^>]*>`, "g"), ""); } return html; }
+/** Everybody in the company one can write to: mailboxes of people and desks that are open, and the group addresses. */
+const colleagues = async (k: Kit): Promise<{ name: string; address: string }[]> => { const [boxes, teams] = await Promise.all([k.co.mailboxes(), k.co.teams()]); return [...boxes.filter((b) => b.kind !== "machine" && b.state === "on" && b.id !== k.info.id), ...teams].map((b) => ({ name: b.name, address: b.address })).sort((a, b) => a.name.localeCompare(b.name)); };
+const gb = (n: number | null): number | null => n === null ? null : n * 1024 ** 3, big = (k: Kit): Far<Shares> => k.w.shares(k.who.company, k.info.id), fileLink = (box: string, id: string, path: string): string => `/api/file?box=${encodeURIComponent(box)}&id=${encodeURIComponent(id)}&path=${encodeURIComponent(path)}`;
+async function picture(k: Kit, a: Read): Promise<string | null> { if (!a.has("picture")) return null; const b = Uint8Array.from(atob(a.s("picture", 7_000_000)), (c) => c.charCodeAt(0)); return k.keep.savePicture(readPicture(b, PHOTO_MOST).bytes); }
+/** Logins lie in 256 places, by the letters of their name, so no single one ever has to serve everybody. */
+export const shardOf = async (name: string): Promise<string> => (await sha256Hex(utf8(name))).slice(0, 2);
+/** What a tier has, by the plan. The group's own app has no tiers. */
+export function allowed(fn: string, tier: Tier): void { if (tier !== null) need(FUNCTIONS[fn]?.tiers[tier], "not_in_plan", fn); }
+export const limitsOf = (t: Tier): Limits => { const m = (k: keyof typeof TIER_LIMITS): number | null => t === null ? null : TIER_LIMITS[k][t]!; return { mailboxes: m("mailboxes"), domains: m("own_domains_most"), levels: m("forwarding_levels"), teams: m("group_addresses"), catch_all: t !== 0, masters: m("master_signatures") }; };
+
+export interface Asked { name: string; args: Args; /** The secret this device holds while signed in: place and token. */ token: string; where: Where }
+export interface Given { status: number; body: unknown; /** A new secret to hold, or "" to let go of it. */ token?: string; known?: string }
+/** Calls that open the door itself; nobody is signed in yet. */
+/** What a visitor with a file link may ask, without a login. */
+const VISIT = ["link.open", "link.begin"];
+const DOOR = ["in.password", "in.second", "in.question", "in.passkey", "in.first", "in.lost", "in.back"], SETUP = ["me", "me.ways", "me.out", "me.totp.start", "me.totp.finish", "me.key.start", "me.key.finish"];
+
+export class Api {
+  private calls: Record<string, Call>;
+  /** Refuses to be born when a call has no place in this app: a sold app can't be built with something of the group's own. */
+  constructor(private w: ApiWorld, readonly kind: AppKind, extra: Record<string, Call> = {}) {
+    this.calls = { ...CALLS }; for (const [n, c] of Object.entries(extra)) { if (this.calls[n]) throw new Error(`${n} is there already`); this.calls[n] = c; }
+    for (const [n, c] of Object.entries(this.calls)) { const f = FUNCTIONS[c.fn]; if (kind === "sold" ? !f : f?.for === "sold") throw new Error(`${n} (${c.fn}) has no place in this app`); }
+  }
+  names(): string[] { return [...DOOR, ...Object.keys(this.calls), "me.totp.start", "me.totp.finish", "me.key.start", "me.key.finish"].sort(); }
+  async ask(q: Asked, own?: Call): Promise<Given> {
+    if (!own && VISIT.includes(q.name)) return this.visit(q.name, q.args); try { return await this.answer(q, own); } catch (e) { return this.refused(e); }
+  }
+  /** A refusal by its own short name; anything that broke is told by a number only, and its words stay in our log. */
+  private refused(e: unknown): Given {
+    const m = e instanceof Error ? /^([a-z][a-z_]{1,40})(?:: ([\s\S]*))?$/.exec(e.message) : null; if (!m) { const ref = randomName(4).toUpperCase(); this.w.broke(ref, e); return { status: 500, body: { error: "our_side", detail: ref } }; }
+    const code = m[1]!; return { status: code === "signed_out" ? 401 : ["not_yours", "owner_only", "not_there", "not_in_plan"].includes(code) ? 403 : code === "please_wait" ? 429 : 400, body: { error: code, detail: (m[2] ?? "").slice(0, 300) } };
+  }
+  private async answer(q: Asked, own?: Call): Promise<Given> {
+    const a = new Read(q.args), now = this.w.now(); if (!own && DOOR.includes(q.name)) return this.door(q.name, a, q.where, now);
+    const shard = q.token.slice(0, 2), si = this.w.signin(/^[0-9a-f]{2}$/.test(shard) ? shard : "00"), who = /^[0-9a-f]{2}\.[0-9a-f]{64}$/.test(q.token) ? await si.session(q.token.slice(3), now) : null; need(who, "signed_out"); const s = who!; need(!s.setup || SETUP.includes(q.name), "second_step_first");
+    if (q.name.startsWith("me.totp.") || q.name.startsWith("me.key.")) { const v = await this.ways(q.name, si, s, a, now); await this.warnings(si); return { status: 200, body: { v: v ?? null } }; }
+    const c = own ?? (Object.prototype.hasOwnProperty.call(this.calls, q.name) ? this.calls[q.name] : undefined); need(c, "not_there", q.name); const co = this.w.company(s.company), tier = this.kind === "own" ? null : await this.w.tier(s.company); allowed(c!.fn, tier);
+    let info: MailboxInfo | null = null; if (c!.may === "read" || c!.may === "answer" || c!.may === "manage") { const id = a.s("box", 100); need(await co.may(s.person, id, c!.may), "not_yours"); info = await co.mailbox(id); need(info.state !== "closed", "not_yours"); } else if (c!.may !== "me") { const r = await co.admin(s.person); need(r === "owner" || (r === "admin" && c!.may === "run"), "owner_only"); }
+    const most = (k: keyof typeof TIER_LIMITS): number | null => tier === null ? null : TIER_LIMITS[k][tier]!, k: Kit = { w: this.w, who: s, si, co, info: info as MailboxInfo, box: (info ? this.w.mailbox(s.company, info.id) : null) as Far<Mailbox>, keep: this.w.keeper(s.company, info?.branch ?? "main"), now, tier, where: q.where, most };
+    if (c!.sure) await si.usePass(s, c!.sure, now); const v = await c!.run(k, a); if (q.name.startsWith("me.") || q.name.startsWith("run.person")) await this.warnings(si); return { status: 200, body: { v: v ?? null }, ...(q.name === "me.out" || (q.name === "me.out.everywhere" && a.b("here_too")) ? { token: "" } : {}) };
+  }
+  private async ways(name: string, si: Far<SignIn>, s: Session, a: Read, now: number): Promise<unknown> { allowed("two_step_sign_in", null); if (name === "me.totp.start") return si.startTotp(s, now); if (name === "me.totp.finish") return { codes: await si.finishTotp(s, a.s("code", 20), now) }; if (name === "me.key.start") return si.startKey(s, now); if (name === "me.key.finish") return { codes: await si.finishKey(s, a.o("key", 50_000), a.so("name", 60), now) }; throw new MailError("not_there", name); }
+  private async door(name: string, a: Read, w: Where, now: number): Promise<Given> {
+    const at = ["in.second", "in.first", "in.back", "in.passkey"].includes(name) ? a.s("place", 2) : name === "in.question" && !a.so("name", 320) ? randomName(1) : await shardOf(plain(a.s("name", 320))); need(/^[0-9a-f]{2}$/.test(at), "code_over"); const si = this.w.signin(at), into = (o: { token: string; device: string; setup: boolean }): Given => ({ status: 200, body: { v: { next: "in", setup: o.setup } }, token: `${at}.${o.token}`, known: o.device }); let g: Given;
+    switch (name) {
+      case "in.password": { const r = await si.password(a.s("name", 320), a.s("password", 2000), w, now); g = r.next === "in" ? into(r.open) : { status: 200, body: { v: { next: "second", ticket: r.ticket, ways: r.ways, place: at } } }; break; }
+      case "in.second": g = into(await si.second(a.s("ticket", 100), a.o<Second>("how", 20_000), w, now)); break;
+      case "in.question": g = { status: 200, body: { v: { ...await si.question(now), place: at } } }; break;       // never says which keys a name has
+      case "in.passkey": {                                                            // one touch, no name typed: the key says whose login it is, and only that login's place can check it
+        const key = a.o<Proof & { user?: string }>("key", 20_000), home = /^([0-9a-f]{2})-/.exec(typeof key.user === "string" ? key.user : "")?.[1]; need(home, "key_wrong"); let c = ""; try { c = (JSON.parse(atob(key.clientData.replace(/-/g, "+").replace(/_/g, "/"))) as { challenge: string }).challenge; } catch { need(false, "key_wrong"); } need(typeof c === "string" && await si.spend(c, now), "key_wrong"); const there = this.w.signin(home!), o = await there.passkey({ id: key.id, clientData: key.clientData, auth: key.auth, sign: key.sign }, w, now, c); await this.warnings(there); return { ...into(o), token: `${home}.${o.token}` }; }
+      case "in.first": g = into(await si.first(a.s("code", 100), a.s("password", 2000), w, now)); break;
+      case "in.lost": { const r = await si.lost(a.s("name", 320), a.has("backup") ? { backup: a.s("backup", 40) } : "address", w, now); if (r.send) await this.w.wayBack(r.send.to, `${at}.${r.send.code}`, r.opens); g = { status: 200, body: { v: { place: at, code: r.code, opens: r.opens } } }; break; }
+      default: { const r = await si.back(a.s("code", 100), a.s("password", 2000), w, now); g = r.next === "in" ? into(r.open) : { status: 200, body: { v: { ...r, ways: ["passkey", "totp", "backup"], place: at } } }; }
+    }
+    await this.warnings(si); return g;
+  }
+  /** Every warning goes to each mailbox that is the person's own, never to one they share. One that can't be put away now stays and is tried again at the next call and by the clock. */
+  async warnings(si: Far<SignIn>): Promise<number> { let n = 0; for (const t of await si.toTell()) { try { for (const id of await this.w.company(t.company).ownBoxes(t.person)) await this.w.warn(t.company, id, `${t.login}-${t.n}`, t); await si.told(t.n); n++; } catch (e) { this.w.broke("warning", e); break; } } return n; }
+
+  // ---- over the network
+  /** The same door as a web address. A page of another site can't use it: the answer needs our own origin, and the secret is a cookie no script can read. */
+  async handle(r: Request, o: { site: string; ip: string; device: string }): Promise<Response> {
+    const u = new URL(r.url), jar = new Map((r.headers.get("cookie") ?? "").split(/;\s*/).map((c) => [c.slice(0, c.indexOf("=")), c.slice(c.indexOf("=") + 1)] as const)), token = jar.get("__Host-mail") ?? "", where: Where = { device: o.device, known: jar.get("__Host-mail-device") ?? "", net: o.ip }, head = { "cache-control": "private, no-store", "x-content-type-options": "nosniff", "referrer-policy": "no-referrer", "cross-origin-resource-policy": "same-origin" }, say = (g: Given): Response => { const h = new Headers({ ...head, "content-type": "application/json; charset=utf-8" }), hold = (n: string, v: string, age: number): void => h.append("set-cookie", `${n}=${v}; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age=${age}`); if (g.token !== undefined) hold("__Host-mail", g.token, g.token ? 180 * 86_400 : 0); if (g.known) hold("__Host-mail-device", g.known, 400 * 86_400); return new Response(JSON.stringify(g.body), { status: g.status, headers: h }); };
+    const wrong = (status: number, error: string): Response => say({ status, body: { error, detail: "" } });
+    if (r.method === "GET" && u.pathname === "/api/file") { const g = await this.file(token, where, u.searchParams); return g instanceof Response ? g : say(g); }
+    if (r.method === "GET" && u.pathname === "/api/copy") { const g = await this.copy(token, where, u.searchParams); return g instanceof Response ? g : say(g); }
+    if (r.method === "GET" && u.pathname === "/api/get") { const g = await this.get(u.searchParams, r.headers.get("range")); return g instanceof Response ? g : say(g); }
+    if (r.method === "GET" && u.pathname === "/api/picture") { const g = await this.picture(token, where, u.searchParams); return g instanceof Response ? g : say(g); }
+    if (r.method !== "POST" || !u.pathname.startsWith("/api/")) return wrong(405, "not_there"); if (r.headers.get("origin") !== new URL(o.site).origin) return wrong(403, "not_from_here"); const name = u.pathname.slice(5);
+    if (name === "link.piece") { const most = PIECE; if (Number(r.headers.get("content-length") ?? 0) > most) return wrong(413, "too_large"); const p = u.searchParams; return say(await this.visitor(p.get("link") ?? "", async (s, now) => { const b = new Uint8Array(await r.arrayBuffer()); need(b.length && b.length <= most, "too_large"); return s.bringPiece(p.get("pass") ?? "", p.get("file") ?? "", Number(p.get("n") ?? -1), b, now); })); }
+    if (name === "upload" || name === "piece") return this.take(name, token, where, u.searchParams, r, say);
+    if (!(r.headers.get("content-type") ?? "").startsWith("application/json")) return wrong(415, "asked_wrong"); if (Number(r.headers.get("content-length") ?? 0) > MOST_ASKED) return wrong(413, "too_large"); const text = await r.text(); if (text.length > MOST_ASKED) return wrong(413, "too_large"); let args: unknown; try { args = JSON.parse(text || "{}"); } catch { return wrong(400, "asked_wrong"); } if (!args || typeof args !== "object" || Array.isArray(args)) return wrong(400, "asked_wrong"); return say(await this.ask({ name, args: args as Args, token, where }));
+  }
+  /** What a visitor with a file link may ask. No login; the link alone says which mailbox it belongs to, and a wrong one always sounds the same. */
+  private async visitor(id: string, run: (s: Far<Shares>, now: number, place: { company: string; box: string }) => Promise<unknown>): Promise<Given> {
+    try { const place = /^[0-9a-f]{32}$/.test(id) ? await this.w.registry().linkAt(id) : null; need(place, "link_unknown"); const [company, box] = place!.split("/") as [string, string]; return { status: 200, body: { v: await run(this.w.shares(company, box), this.w.now(), { company, box }) ?? null } }; } catch (e) { return this.refused(e); }
+  }
+  private visit(name: string, args: Args): Promise<Given> {
+    const a = new Read(args); let id = ""; try { id = a.s("link", 40); } catch (e) { return Promise.resolve(this.refused(e)); }
+    if (name === "link.open") return this.visitor(id, async (s, now, at) => { const v = await s.visit(id, a.s("code", 60), a.so("password", 200), now), m = await this.w.company(at.company).mailbox(at.box); return { kind: v.link.kind, note: v.link.note, ends: v.link.ends, pass: v.pass, files: v.files, most: v.most, from: { name: m.name, address: m.address } }; });
+    return this.visitor(id, (s, now) => s.bring(a.s("pass", 60), { name: a.s("name", 500), type: a.so("type", 200), size: a.n("size", 1) }, a.so("from", 320), now));
+  }
+  /** A file behind a link, whole or from the middle on, so a broken download goes on where it stopped. It is always saved, never opened in our page. */
+  private async get(p: URLSearchParams, range: string | null): Promise<Response | Given> {
+    const m = /^bytes=(\d+)-(\d*)$/.exec(range ?? ""), from = m ? Number(m[1]) : 0; let f: (BigFile & { home: string }) | null = null; const g = await this.visitor(p.get("link") ?? "", async (s, now) => { f = await s.fetching(p.get("pass") ?? "", p.get("file") ?? "", from === 0, now); }); if (g.status !== 200 || !f) return g;
+    const x = f as BigFile & { home: string }, to = m?.[2] ? Math.min(Number(m[2]), x.size - 1) : x.size - 1; if (from > to) return new Response(null, { status: 416, headers: { "content-range": `bytes */${x.size}` } }); let n = Math.floor(from / PIECE); const w = this.w;
+    const body = new ReadableStream<Uint8Array>({ async pull(c) { if (n * PIECE > to) { c.close(); return; } const b = await w.blob(`${x.home}/${String(n).padStart(5, "0")}`); if (!b) { c.error(new Error("file_missing")); return; } c.enqueue(b.subarray(Math.max(0, from - n * PIECE), Math.min(b.length, to - n * PIECE + 1))); n++; } });
+    return new Response(body, { status: m ? 206 : 200, headers: { "content-type": "application/octet-stream", "content-length": String(to - from + 1), "accept-ranges": "bytes", ...(m ? { "content-range": `bytes ${from}-${to}/${x.size}` } : {}), "content-disposition": saveAs(x.name), "content-security-policy": "default-src 'none'; sandbox", "x-content-type-options": "nosniff", "cache-control": "private, no-store", "referrer-policy": "no-referrer" } });
+  }
+  /** A picture from outside: only one that this very email shows, fetched by us, so the sender learns nothing about the reader. */
+  private async picture(token: string, where: Where, p: URLSearchParams): Promise<Response | Given> {
+    let url = ""; const call: Call = { fn: "tracker_blocking", may: "read", run: async (k, a) => { const mail = readMail(await rawOf(k, await message(k, a.s("id")))), want = a.s("url", 4000); need(clean(mail.html, { pictures: "ask" }).pictures.includes(want), "picture_unknown"); url = want; } }, g = await this.ask({ name: "picture", token, where, args: { box: p.get("box") ?? "", id: p.get("id") ?? "", url: p.get("url") ?? "" } }, call); if (g.status !== 200) return g;
+    try { const f = await pictureFrom(url, this.w.fetcher); return new Response(f.bytes as Uint8Array<ArrayBuffer>, { headers: { "content-type": f.type, "content-security-policy": "default-src 'none'; sandbox", "x-content-type-options": "nosniff", "cache-control": "private, max-age=86400", "cross-origin-resource-policy": "same-origin" } }); } catch { return { status: 404, body: { error: "picture_gone", detail: "" } }; }
+  }
+  /** A file inside an email, or the whole email as a file, just as it arrived. Only pictures of a known kind open in the page; everything else is saved, and none of it can run. */
+  private async file(token: string, where: Where, p: URLSearchParams): Promise<Response | Given> {
+    let got: { name: string; type: string; bytes: Uint8Array } | null = null; const whole = p.get("path") === WHOLE, call: Call = { fn: whole ? "print_and_save" : "preview", may: "read", run: async (k, a) => { const m = await message(k, a.s("id")); if (whole) { got = { name: `${m.subject.trim().slice(0, 120) || "email"}.eml`, type: "message/rfc822", bytes: await rawOf(k, m) }; return; } const f = fileOf(await rawOf(k, m), a.s("path", 100)); need(f, "file_unknown"); got = f; } }, g = await this.ask({ name: "file", token, where, args: { box: p.get("box") ?? "", id: p.get("id") ?? "", path: p.get("path") ?? "" } }, call); if (g.status !== 200 || !got) return g; const f = got as { name: string; type: string; bytes: Uint8Array }; let shown = "application/octet-stream"; if (whole) shown = "message/rfc822"; else try { shown = readPicture(f.bytes, 30 * 1024 * 1024).type; } catch { /* not a picture */ }
+    return new Response(f.bytes as Uint8Array<ArrayBuffer>, { headers: { "content-type": shown, "content-disposition": saveAs(f.name, shown.startsWith("image/")), "content-security-policy": "default-src 'none'; sandbox", "x-content-type-options": "nosniff", "cache-control": "private, max-age=3600", "cross-origin-resource-policy": "same-origin" } });
+  }
+  /** One part of the full copy, written while it is sent. */
+  private async copy(token: string, where: Where, p: URLSearchParams): Promise<Response | Given> {
+    let got: { name: string; entries: Entry[] } | null = null; const call: Call = { fn: "take_your_data", may: "manage", run: async (k, a) => {
+      const part = a.n("part", 1, 100_000); need(await k.box.mayCopy(k.who.person, await sha256Hex(utf8(a.s("ticket", 100))), k.now), "prove_it_is_you", "export"); const l = await k.box.copyPart(part), all = (await k.box.copyParts()).length, day = (n: number): string => new Date(n).toISOString().slice(0, 10), text = (name: string, s: string): Entry => ({ name, at: k.now, bytes: async () => utf8(s) }), json = (v: unknown): string => JSON.stringify(v, null, 2);
+      const mails: Entry[] = l.map((m) => ({ name: `Emails/${COPY_PLACES[m.place] ?? "Archive"}/${day(m.date)} ${safeName(m.subject || "No subject", 70)}.eml`, at: m.date, bytes: () => k.keep.read(m.raw) }));
+      const side: Entry[] = part > 1 ? [] : await Promise.all([k.box.giveBook(), k.box.labels(), k.box.rules(), k.box.templates(), k.box.signatures(), k.box.autoReply(), k.box.marked()]).then(([book, labels, rules, templates, signatures, auto_reply, people]) => [text("Contacts.vcf", book), text("Settings.json", json({ mailbox: k.info.address, name: k.info.name, labels, rules, ready_answers: templates, signatures, automatic_answer: auto_reply, important_and_blocked: people }))]);
+      got = { name: `${k.info.address} ${day(k.now)}${all > 1 ? ` part ${part} of ${all}` : ""}.zip`, entries: [text("Read me.txt", `This is the full copy of ${k.info.address}, made on ${day(k.now)}${all > 1 ? `, part ${part} of ${all}` : ""}.\r\n\r\nEmails: every email as it came, in its folder. A mail program such as Apple Mail, Outlook or Thunderbird opens them.\r\nEmails.csv: a list of them for a spreadsheet.\r\nContacts.vcf: your address book for any phone or mail service.\r\nSettings.json: labels, rules, ready answers and signatures.\r\nFiles larger than an email are not in it: save them from the page with your large files.\r\n`), text(all > 1 ? `Emails part ${part}.csv` : "Emails.csv", csv([["Date", "Folder", "From", "To", "Subject", "Labels", "Read", "Star"], ...l.map((m) => [new Date(m.date).toISOString(), COPY_PLACES[m.place] ?? "Archive", m.from, m.to, m.subject, m.labels, m.read ? "yes" : "no", m.star ? "yes" : "no"])])), ...side, ...mails] }; } };
+    const g = await this.ask({ name: "copy.part", token, where, args: { box: p.get("box") ?? "", part: Number(p.get("part") ?? 0), ticket: p.get("ticket") ?? "" } }, call); if (g.status !== 200 || !got) return g; const f = got as { name: string; entries: Entry[] }, z = zip(f.entries, (names) => utf8(`These emails could not be read just now. Please make the copy again.\r\n\r\n${names.join("\r\n")}\r\n`));
+    return new Response(new ReadableStream<Uint8Array>({ async pull(c) { const n = await z.next(); if (n.done) c.close(); else c.enqueue(n.value); }, async cancel() { await z.return(undefined); } }), { headers: { "content-type": "application/zip", "content-disposition": saveAs(f.name), "content-security-policy": "default-src 'none'; sandbox", "x-content-type-options": "nosniff", "cache-control": "private, no-store", "referrer-policy": "no-referrer" } });
+  }
+  private async take(name: "upload" | "piece", token: string, where: Where, p: URLSearchParams, r: Request, say: (g: Given) => Response): Promise<Response> {
+    const most = name === "piece" ? 8 * 1024 * 1024 : MOST_FILE; if (Number(r.headers.get("content-length") ?? 0) > most) return say({ status: 413, body: { error: "too_large", detail: "" } });
+    const call: Call = { fn: name === "piece" ? "large_files" : "rich_text", may: "answer", run: async (k, a) => { const b = new Uint8Array(await r.arrayBuffer()); need(b.length && b.length <= most, "too_large"); return name === "piece" ? big(k).piece(a.s("id"), a.n("n"), b, k.now) : { key: await k.keep.saveFile(b), size: b.length }; } }; return say(await this.ask({ name: "file", token, where, args: { box: p.get("box") ?? "", id: p.get("id") ?? "", n: Number(p.get("n") ?? 0) } }, call));
+  }
+}
+/** The name a file is saved under, in any script. */
+const saveAs = (name: string, open = false): string => `${open ? "inline" : "attachment"}; filename*=UTF-8''${encodeURIComponent(name).replace(/['()*]/g, (c) => "%" + c.charCodeAt(0).toString(16).toUpperCase())}`;
+const COPY_PLACES: Record<string, string> = { inbox: "Inbox", archive: "Archive", snoozed: "Snoozed", sent: "Sent", drafts: "Drafts", scheduled: "Scheduled", trash: "Trash", spam: "Spam", door: "New senders" };
+/** The path of an email itself among its files. */
+export const WHOLE = "whole";
+export const MOST_ASKED = 3_000_000, MOST_FILE = 25 * 1024 * 1024;
