@@ -1555,6 +1555,24 @@
    ],
    "note": "The owner or a manager decided what a fixed screen shows, which way it is held and when it rests (catalog/shared-screens.v1.json plan). The device keeps it."
   },
+  "SchoolGateAsked": {
+   "written_by": "device",
+   "payload": [
+    "ask_id",
+    "kind",
+    "state"
+   ],
+   "note": "Somebody stands at a school's kiosk: to collect a learner, a learner who comes late, or for help. Never who, for whom or with which code."
+  },
+  "SchoolGateAnswered": {
+   "written_by": "device",
+   "payload": [
+    "ask_id",
+    "kind",
+    "state"
+   ],
+   "note": "The office looked and said yes or no. Never who or why."
+  },
   "PlaceTrackerLooked": {
    "written_by": "device",
    "payload": [
