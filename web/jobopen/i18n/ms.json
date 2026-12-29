@@ -1,0 +1,29 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-6",
+ "kept_in_english": [],
+ "lang": "ms",
+ "native": "Bahasa Melayu",
+ "source_sha256": "f60f810954c4a10c8ccbebbf32f37567927f89a116aebe67cbc1bb4d824fc5fd",
+ "texts": {
+  "jp_open_jobs": "Kerja kosong",
+  "jp_opened": "Dipaparkan sejak {day}",
+  "jp_people": "Orang yang diperlukan: {n}",
+  "jp_work": "Tentang kerja",
+  "jp_must": "Kemahiran yang diperlukan",
+  "jp_nice": "Elok jika ada",
+  "jp_langs": "Bahasa yang diperlukan",
+  "jp_asks": "Yang mereka tanya semasa anda memohon",
+  "jp_permit": "Mereka membantu dengan permit kerja.",
+  "jp_how": "Anda memohon dengan akaun LynkOmni anda.",
+  "jp_went": "Teruskan dalam akaun anda. Kerja ini menunggu anda di sana.",
+  "jp_more": "Kerja lain di sini",
+  "jp_paused": "Kerja ini tidak mengambil orang buat masa ini.",
+  "jp_ended": "Kerja ini sudah tamat.",
+  "jp_none": "Tiada kerja di sini.",
+  "jp_none_why": "Alamat mungkin salah, atau kerja itu telah dibuang.",
+  "jp_others": "Lihat kerja lain",
+  "jp_offline": "Tiada internet. Anda membaca yang terakhir disimpan. Untuk memohon, anda perlukan internet.",
+  "jp_share": "Kongsi kerja ini"
+ }
+}

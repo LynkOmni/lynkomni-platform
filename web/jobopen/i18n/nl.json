@@ -1,0 +1,29 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-6",
+ "kept_in_english": [],
+ "lang": "nl",
+ "native": "Nederlands",
+ "source_sha256": "f60f810954c4a10c8ccbebbf32f37567927f89a116aebe67cbc1bb4d824fc5fd",
+ "texts": {
+  "jp_open_jobs": "Open vacatures",
+  "jp_opened": "Te zien sinds {day}",
+  "jp_people": "Mensen die ze zoeken: {n}",
+  "jp_work": "Over het werk",
+  "jp_must": "Vaardigheden die u nodig hebt",
+  "jp_nice": "Mooi meegenomen",
+  "jp_langs": "Talen die u nodig hebt",
+  "jp_asks": "Wat ze vragen als u solliciteert",
+  "jp_permit": "Ze helpen met de werkvergunning.",
+  "jp_how": "U solliciteert met uw LynkOmni-account.",
+  "jp_went": "U gaat verder in uw account. Deze vacature wacht daar op u.",
+  "jp_more": "Meer vacatures hier",
+  "jp_paused": "Deze vacature neemt nu niemand aan.",
+  "jp_ended": "Deze vacature is voorbij.",
+  "jp_none": "Hier is geen vacature.",
+  "jp_none_why": "Het adres klopt misschien niet, of de vacature is weggehaald.",
+  "jp_others": "Andere vacatures bekijken",
+  "jp_offline": "Geen internet. U leest wat het laatst is bewaard. Om te solliciteren hebt u internet nodig.",
+  "jp_share": "Deze vacature delen"
+ }
+}

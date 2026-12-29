@@ -1,0 +1,29 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-6",
+ "kept_in_english": [],
+ "lang": "zu",
+ "native": "isiZulu",
+ "source_sha256": "f60f810954c4a10c8ccbebbf32f37567927f89a116aebe67cbc1bb4d824fc5fd",
+ "texts": {
+  "jp_open_jobs": "Imisebenzi evuliwe",
+  "jp_opened": "Ukhonjiswa kusukela ngo-{day}",
+  "jp_people": "Abantu abadingekayo: {n}",
+  "jp_work": "Mayelana nomsebenzi",
+  "jp_must": "Amakhono adingekayo",
+  "jp_nice": "Kuhle ukuba nakho",
+  "jp_langs": "Izilimi ezidingekayo",
+  "jp_asks": "Abakubuzayo lapho ufaka isicelo",
+  "jp_permit": "Bayasiza ngemvume yokusebenza.",
+  "jp_how": "Ufaka isicelo nge-akhawunti yakho ye-LynkOmni.",
+  "jp_went": "Qhubeka ku-akhawunti yakho. Lo msebenzi ukulindile lapho.",
+  "jp_more": "Eminye imisebenzi lapha",
+  "jp_paused": "Lo msebenzi awumukeli muntu okwamanje.",
+  "jp_ended": "Lo msebenzi usuphelile.",
+  "jp_none": "Awukho umsebenzi lapha.",
+  "jp_none_why": "Ikheli lingase libe elingalungile, noma umsebenzi ususiwe.",
+  "jp_others": "Bona eminye imisebenzi",
+  "jp_offline": "Ayikho i-inthanethi. Ufunda okugcinwe okokugcina. Udinga i-inthanethi ukuze ufake isicelo.",
+  "jp_share": "Yabelana ngalo msebenzi"
+ }
+}

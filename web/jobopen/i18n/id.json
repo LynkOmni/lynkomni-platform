@@ -1,0 +1,29 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-6",
+ "kept_in_english": [],
+ "lang": "id",
+ "native": "Bahasa Indonesia",
+ "source_sha256": "f60f810954c4a10c8ccbebbf32f37567927f89a116aebe67cbc1bb4d824fc5fd",
+ "texts": {
+  "jp_open_jobs": "Lowongan kerja",
+  "jp_opened": "Tampil sejak {day}",
+  "jp_people": "Orang yang dibutuhkan: {n}",
+  "jp_work": "Tentang pekerjaan",
+  "jp_must": "Keahlian yang diperlukan",
+  "jp_nice": "Bagus jika ada",
+  "jp_langs": "Bahasa yang diperlukan",
+  "jp_asks": "Yang ditanyakan saat Anda melamar",
+  "jp_permit": "Mereka membantu mengurus izin kerja.",
+  "jp_how": "Anda melamar dengan akun LynkOmni Anda.",
+  "jp_went": "Lanjutkan di akun Anda. Lowongan ini menunggu Anda di sana.",
+  "jp_more": "Lowongan lain di sini",
+  "jp_paused": "Lowongan ini sedang tidak menerima orang.",
+  "jp_ended": "Lowongan ini sudah berakhir.",
+  "jp_none": "Tidak ada lowongan di sini.",
+  "jp_none_why": "Alamatnya mungkin salah, atau lowongannya sudah dihapus.",
+  "jp_others": "Lihat lowongan lain",
+  "jp_offline": "Tidak ada internet. Anda membaca yang terakhir disimpan. Untuk melamar, Anda perlu internet.",
+  "jp_share": "Bagikan lowongan ini"
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-6",
+ "kept_in_english": [],
+ "lang": "fil",
+ "native": "Filipino",
+ "source_sha256": "f60f810954c4a10c8ccbebbf32f37567927f89a116aebe67cbc1bb4d824fc5fd",
+ "texts": {
+  "jp_open_jobs": "Mga bukas na trabaho",
+  "jp_opened": "Ipinapakita mula {day}",
+  "jp_people": "Kailangang tao: {n}",
+  "jp_work": "Tungkol sa trabaho",
+  "jp_must": "Mga kasanayang kailangan",
+  "jp_nice": "Mas mabuti kung mayroon",
+  "jp_langs": "Mga wikang kailangan",
+  "jp_asks": "Ang itinatanong nila kapag nag-apply ka",
+  "jp_permit": "Tumutulong sila sa permit sa pagtatrabaho.",
+  "jp_how": "Mag-a-apply ka gamit ang iyong LynkOmni account.",
+  "jp_went": "Magpatuloy ka sa iyong account. Naghihintay doon ang trabahong ito.",
+  "jp_more": "Iba pang trabaho rito",
+  "jp_paused": "Hindi tumatanggap ng tao ang trabahong ito ngayon.",
+  "jp_ended": "Tapos na ang trabahong ito.",
+  "jp_none": "Walang trabaho rito.",
+  "jp_none_why": "Maaaring mali ang address, o inalis na ang trabaho.",
+  "jp_others": "Tingnan ang ibang trabaho",
+  "jp_offline": "Walang internet. Ang huling na-save ang binabasa mo. Kailangan ng internet para mag-apply.",
+  "jp_share": "Ibahagi ang trabahong ito"
+ }
+}

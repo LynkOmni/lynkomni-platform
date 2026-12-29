@@ -1,0 +1,29 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-6",
+ "kept_in_english": [],
+ "lang": "sw",
+ "native": "Kiswahili",
+ "source_sha256": "f60f810954c4a10c8ccbebbf32f37567927f89a116aebe67cbc1bb4d824fc5fd",
+ "texts": {
+  "jp_open_jobs": "Kazi zilizo wazi",
+  "jp_opened": "Inaonyeshwa tangu {day}",
+  "jp_people": "Watu wanaohitajika: {n}",
+  "jp_work": "Kuhusu kazi",
+  "jp_must": "Ujuzi unaohitajika",
+  "jp_nice": "Ni vizuri kuwa nao",
+  "jp_langs": "Lugha zinazohitajika",
+  "jp_asks": "Wanachouliza unapoomba",
+  "jp_permit": "Wanasaidia na kibali cha kazi.",
+  "jp_how": "Unaomba kwa akaunti yako ya LynkOmni.",
+  "jp_went": "Endelea katika akaunti yako. Kazi hii inakusubiri huko.",
+  "jp_more": "Kazi nyingine hapa",
+  "jp_paused": "Kazi hii haipokei watu kwa sasa.",
+  "jp_ended": "Kazi hii imekwisha.",
+  "jp_none": "Hakuna kazi hapa.",
+  "jp_none_why": "Huenda anwani si sahihi, au kazi imeondolewa.",
+  "jp_others": "Tazama kazi nyingine",
+  "jp_offline": "Hakuna intaneti. Unasoma kilichohifadhiwa mwisho. Unahitaji intaneti ili kuomba.",
+  "jp_share": "Shiriki kazi hii"
+ }
+}

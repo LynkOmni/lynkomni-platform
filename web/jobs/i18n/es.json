@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "e7e52c2260ca939b5043132135dd516c0ab35959440728415965a43de441f275",
+ "source_sha256": "91e07040c6b4f5df84aa8de1a931fe48e264f329e892706ff6121240973b12f5",
  "texts": {
   "jo_title": "Empleos",
   "jo_tab_find": "Buscar",
@@ -28,6 +28,7 @@
   "jo_alert_why": "Los nuevos empleos como estos pueden llegarle.",
   "jo_alert": "Avisarme de los nuevos",
   "jo_featured": "Lugar pagado",
+  "jo_client": "El trabajo es con {name}.",
   "jo_checked": "Empresa comprobada",
   "jo_no_pay": "Sin sueldo",
   "jo_per_hour": "{pay} por hora",

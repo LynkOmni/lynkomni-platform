@@ -1,0 +1,29 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-6",
+ "kept_in_english": [],
+ "lang": "en",
+ "native": "English",
+ "source_sha256": "f60f810954c4a10c8ccbebbf32f37567927f89a116aebe67cbc1bb4d824fc5fd",
+ "texts": {
+  "jp_open_jobs": "Open jobs",
+  "jp_opened": "Shown since {day}",
+  "jp_people": "People they need: {n}",
+  "jp_work": "About the work",
+  "jp_must": "Skills you need",
+  "jp_nice": "Good to have",
+  "jp_langs": "Languages you need",
+  "jp_asks": "What they ask when you apply",
+  "jp_permit": "They help with the permit to work.",
+  "jp_how": "You apply with your LynkOmni account.",
+  "jp_went": "You go on in your account. This job waits for you there.",
+  "jp_more": "More jobs here",
+  "jp_paused": "This job is not taking people right now.",
+  "jp_ended": "This job is over.",
+  "jp_none": "There is no job here.",
+  "jp_none_why": "The address may be wrong, or the job was taken away.",
+  "jp_others": "See other jobs",
+  "jp_offline": "No internet. You read what was last saved. To apply you need the internet.",
+  "jp_share": "Share this job"
+ }
+}

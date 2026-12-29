@@ -1,0 +1,29 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-6",
+ "kept_in_english": [],
+ "lang": "sm",
+ "native": "Gagana Sāmoa",
+ "source_sha256": "f60f810954c4a10c8ccbebbf32f37567927f89a116aebe67cbc1bb4d824fc5fd",
+ "texts": {
+  "jp_open_jobs": "Galuega tatala",
+  "jp_opened": "Faʻaalia talu mai {day}",
+  "jp_people": "Tagata e manaʻomia: {n}",
+  "jp_work": "E uiga i le galuega",
+  "jp_must": "Agavaʻa e te manaʻomia",
+  "jp_nice": "E lelei pe a iai",
+  "jp_langs": "Gagana e te manaʻomia",
+  "jp_asks": "Mea latou te fesili ai pe a e talosaga",
+  "jp_permit": "Latou te fesoasoani i le pemita faigaluega.",
+  "jp_how": "E te talosaga i lau teugatupe LynkOmni.",
+  "jp_went": "Faʻaauau i lau teugatupe. O loʻo faʻatali mai iina lenei galuega.",
+  "jp_more": "Isi galuega iinei",
+  "jp_paused": "E le o talia ni tagata i lenei galuega i le taimi nei.",
+  "jp_ended": "Ua uma lenei galuega.",
+  "jp_none": "E leai se galuega iinei.",
+  "jp_none_why": "Atonu ua sese le tuatusi, pe ua aveese le galuega.",
+  "jp_others": "Vaʻai i isi galuega",
+  "jp_offline": "E leai se initaneti. O loʻo e faitau i le mea mulimuli na teuina. E manaʻomia le initaneti e talosaga ai.",
+  "jp_share": "Faʻasoa lenei galuega"
+ }
+}

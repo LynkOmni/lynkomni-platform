@@ -1,0 +1,10 @@
+/* LynkJobs in the open (ts/src/jobspage.ts): one column on a phone, two where there is room for both. */
+.jp { container-type: inline-size; }
+.jp h1 { margin: 0; font: 700 24px/1.25 var(--font-heading); overflow-wrap: anywhere; }
+.jp .jp-words { white-space: pre-line; }
+.jp-side { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.jp-job { display: flex; flex-direction: column; gap: 14px; }
+.jp-cards { columns: 300px; column-gap: 14px; }
+.jp-cards > .jo-card { break-inside: avoid; margin-block-end: 14px; }
+@container (min-width: 700px) { .jp-job { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; } }
+.jp-look { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }

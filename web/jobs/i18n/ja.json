@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "e7e52c2260ca939b5043132135dd516c0ab35959440728415965a43de441f275",
+ "source_sha256": "91e07040c6b4f5df84aa8de1a931fe48e264f329e892706ff6121240973b12f5",
  "texts": {
   "jo_title": "求人",
   "jo_tab_find": "検索",
@@ -28,6 +28,7 @@
   "jo_alert_why": "このような新しい求人を受け取れます。",
   "jo_alert": "新しい求人を知らせる",
   "jo_featured": "有料の掲載",
+  "jo_client": "勤務先は{name}です。",
   "jo_checked": "確認済みの事業者",
   "jo_no_pay": "無給",
   "jo_per_hour": "時給 {pay}",

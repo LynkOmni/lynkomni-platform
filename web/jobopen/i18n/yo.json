@@ -1,0 +1,29 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-6",
+ "kept_in_english": [],
+ "lang": "yo",
+ "native": "Yorùbá",
+ "source_sha256": "f60f810954c4a10c8ccbebbf32f37567927f89a116aebe67cbc1bb4d824fc5fd",
+ "texts": {
+  "jp_open_jobs": "Àwọn iṣẹ́ tó ṣí sílẹ̀",
+  "jp_opened": "Ó ti hàn láti {day}",
+  "jp_people": "Iye ènìyàn tí wọ́n nílò: {n}",
+  "jp_work": "Nípa iṣẹ́ náà",
+  "jp_must": "Ọgbọ́n iṣẹ́ tí ẹ nílò",
+  "jp_nice": "Ó dára bí ó bá wà",
+  "jp_langs": "Èdè tí ẹ nílò",
+  "jp_asks": "Ohun tí wọ́n ń béèrè nígbà tí ẹ bá ń wá iṣẹ́ náà",
+  "jp_permit": "Wọ́n ń ṣèrànwọ́ fún ìwé àṣẹ iṣẹ́.",
+  "jp_how": "Ẹ ó fi àkáǹtì LynkOmni yín béèrè fún iṣẹ́ náà.",
+  "jp_went": "Ẹ máa bá a lọ nínú àkáǹtì yín. Iṣẹ́ yìí ń dúró dè yín níbẹ̀.",
+  "jp_more": "Àwọn iṣẹ́ mìíràn níbí",
+  "jp_paused": "Iṣẹ́ yìí kò gba ẹnikẹ́ni báyìí.",
+  "jp_ended": "Iṣẹ́ yìí ti parí.",
+  "jp_none": "Kò sí iṣẹ́ níbí.",
+  "jp_none_why": "Àdírẹ́sì náà lè má tọ̀nà, tàbí kí wọ́n ti yọ iṣẹ́ náà kúrò.",
+  "jp_others": "Ẹ wo àwọn iṣẹ́ mìíràn",
+  "jp_offline": "Kò sí íńtánẹ́ẹ̀tì. Ohun tí a fi pamọ́ kẹ́yìn ni ẹ ń kà. Ẹ nílò íńtánẹ́ẹ̀tì láti béèrè.",
+  "jp_share": "Ẹ pín iṣẹ́ yìí"
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-6",
+ "kept_in_english": [],
+ "lang": "bs",
+ "native": "Bosanski",
+ "source_sha256": "f60f810954c4a10c8ccbebbf32f37567927f89a116aebe67cbc1bb4d824fc5fd",
+ "texts": {
+  "jp_open_jobs": "Otvoreni poslovi",
+  "jp_opened": "Prikazano od {day}",
+  "jp_people": "Potrebno ljudi: {n}",
+  "jp_work": "O poslu",
+  "jp_must": "Potrebne vještine",
+  "jp_nice": "Dobro je imati",
+  "jp_langs": "Potrebni jezici",
+  "jp_asks": "Šta pitaju kad se prijavite",
+  "jp_permit": "Pomažu oko radne dozvole.",
+  "jp_how": "Prijavljujete se svojim LynkOmni računom.",
+  "jp_went": "Nastavite na svom računu. Ovaj posao vas čeka tamo.",
+  "jp_more": "Još poslova ovdje",
+  "jp_paused": "Ovaj posao trenutno ne prima ljude.",
+  "jp_ended": "Ovaj posao je završen.",
+  "jp_none": "Ovdje nema posla.",
+  "jp_none_why": "Adresa je možda pogrešna ili je posao uklonjen.",
+  "jp_others": "Pogledajte druge poslove",
+  "jp_offline": "Nema interneta. Čitate posljednje sačuvano. Za prijavu vam treba internet.",
+  "jp_share": "Podijelite ovaj posao"
+ }
+}

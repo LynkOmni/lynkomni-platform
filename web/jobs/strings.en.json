@@ -21,6 +21,7 @@
  "jo_alert_why": "New jobs like this can come to you.",
  "jo_alert": "Tell me about new ones",
  "jo_featured": "Paid place",
+ "jo_client": "The job is with {name}.",
  "jo_checked": "Checked business",
  "jo_no_pay": "No pay",
  "jo_per_hour": "{pay} an hour",

@@ -1,0 +1,29 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-6",
+ "kept_in_english": [],
+ "lang": "zh-Hans",
+ "native": "简体中文",
+ "source_sha256": "f60f810954c4a10c8ccbebbf32f37567927f89a116aebe67cbc1bb4d824fc5fd",
+ "texts": {
+  "jp_open_jobs": "开放的职位",
+  "jp_opened": "{day}起发布",
+  "jp_people": "需要人数：{n}",
+  "jp_work": "关于工作",
+  "jp_must": "需要的技能",
+  "jp_nice": "加分项",
+  "jp_langs": "需要的语言",
+  "jp_asks": "申请时会问的问题",
+  "jp_permit": "他们协助办理工作许可。",
+  "jp_how": "您用自己的 LynkOmni 账户申请。",
+  "jp_went": "请在您的账户中继续。这个职位在那里等着您。",
+  "jp_more": "这里的其他职位",
+  "jp_paused": "这个职位目前不招人。",
+  "jp_ended": "这个职位已结束。",
+  "jp_none": "这里没有职位。",
+  "jp_none_why": "地址可能有误，或者职位已被撤下。",
+  "jp_others": "查看其他职位",
+  "jp_offline": "没有网络。您看到的是上次保存的内容。申请需要联网。",
+  "jp_share": "分享这个职位"
+ }
+}

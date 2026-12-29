@@ -1,0 +1,29 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-6",
+ "kept_in_english": [],
+ "lang": "ko",
+ "native": "한국어",
+ "source_sha256": "f60f810954c4a10c8ccbebbf32f37567927f89a116aebe67cbc1bb4d824fc5fd",
+ "texts": {
+  "jp_open_jobs": "모집 중인 일자리",
+  "jp_opened": "{day}부터 게시",
+  "jp_people": "필요한 인원: {n}",
+  "jp_work": "하는 일",
+  "jp_must": "필요한 기술",
+  "jp_nice": "있으면 좋은 것",
+  "jp_langs": "필요한 언어",
+  "jp_asks": "지원할 때 묻는 내용",
+  "jp_permit": "취업 허가를 도와줍니다.",
+  "jp_how": "LynkOmni 계정으로 지원합니다.",
+  "jp_went": "계정에서 계속하세요. 이 일자리가 거기서 기다립니다.",
+  "jp_more": "이곳의 다른 일자리",
+  "jp_paused": "이 일자리는 지금 사람을 받지 않습니다.",
+  "jp_ended": "이 일자리는 끝났습니다.",
+  "jp_none": "여기에는 일자리가 없습니다.",
+  "jp_none_why": "주소가 잘못되었거나 일자리가 내려갔을 수 있습니다.",
+  "jp_others": "다른 일자리 보기",
+  "jp_offline": "인터넷이 없습니다. 마지막으로 저장된 내용을 보고 있습니다. 지원하려면 인터넷이 필요합니다.",
+  "jp_share": "이 일자리 공유"
+ }
+}

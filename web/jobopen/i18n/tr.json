@@ -1,0 +1,29 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-6",
+ "kept_in_english": [],
+ "lang": "tr",
+ "native": "Türkçe",
+ "source_sha256": "f60f810954c4a10c8ccbebbf32f37567927f89a116aebe67cbc1bb4d824fc5fd",
+ "texts": {
+  "jp_open_jobs": "Açık işler",
+  "jp_opened": "{day} tarihinden beri yayında",
+  "jp_people": "Aranan kişi sayısı: {n}",
+  "jp_work": "İş hakkında",
+  "jp_must": "Gereken beceriler",
+  "jp_nice": "Olması iyi olur",
+  "jp_langs": "Gereken diller",
+  "jp_asks": "Başvururken sordukları",
+  "jp_permit": "Çalışma izninde yardımcı oluyorlar.",
+  "jp_how": "LynkOmni hesabınızla başvurursunuz.",
+  "jp_went": "Hesabınızda devam edin. Bu iş orada sizi bekliyor.",
+  "jp_more": "Buradaki diğer işler",
+  "jp_paused": "Bu iş şu anda kimseyi almıyor.",
+  "jp_ended": "Bu iş ilanı sona erdi.",
+  "jp_none": "Burada iş ilanı yok.",
+  "jp_none_why": "Adres yanlış olabilir ya da ilan kaldırılmış olabilir.",
+  "jp_others": "Diğer işleri görün",
+  "jp_offline": "İnternet yok. Son kaydedileni okuyorsunuz. Başvurmak için internet gerekir.",
+  "jp_share": "Bu işi paylaşın"
+ }
+}

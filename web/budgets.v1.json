@@ -551,6 +551,12 @@
    "file_kb": 1860,
    "file_kb_reason": "Raised from 1810 to 1860 KB on 29 December 2026 (service switches and the maintenance page): the sessions' pieces each added their own words and parts to this page, each within its own stated rise; together they need this size. A real app downloads one language at a time. First-screen and tap budgets are unchanged. Raised from 1700 to 1810 KB on 26 December 2026 (merge train 17): the sessions' pieces each added their own words and parts to this page, each within its own stated rise; together they need this size. A real app downloads one language at a time. First-screen and tap budgets are unchanged. New on 26 December 2026 (section 9B, lane M4): a school's public page on anyone's phone, with the admissions, fees and letter engines, its own words and the school words it names in all 51 language packs."
   },
+  "job-page": {
+   "first_tap": "[data-act=\"jp:list\"]",
+   "root": "#screen",
+   "file_kb": 1950,
+   "file_kb_reason": "New in build section 8B (LynkJobs): the page of one job and the list of open jobs for anybody with a browser, with the same job engine and report form as the person's page, in all 51 language packs. A real page downloads one language."
+  },
   "jobs-desk": {
    "first_tap": "[data-act=\"jd:new\"]",
    "root": "#screen",

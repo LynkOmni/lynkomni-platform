@@ -1,0 +1,29 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-6",
+ "kept_in_english": [],
+ "lang": "pt",
+ "native": "Português",
+ "source_sha256": "f60f810954c4a10c8ccbebbf32f37567927f89a116aebe67cbc1bb4d824fc5fd",
+ "texts": {
+  "jp_open_jobs": "Vagas abertas",
+  "jp_opened": "Publicada desde {day}",
+  "jp_people": "Pessoas de que precisam: {n}",
+  "jp_work": "Sobre o trabalho",
+  "jp_must": "Competências necessárias",
+  "jp_nice": "Bom ter",
+  "jp_langs": "Línguas necessárias",
+  "jp_asks": "O que perguntam na candidatura",
+  "jp_permit": "Ajudam com a autorização de trabalho.",
+  "jp_how": "Candidata-se com a sua conta LynkOmni.",
+  "jp_went": "Continue na sua conta. Esta vaga espera por si lá.",
+  "jp_more": "Mais vagas aqui",
+  "jp_paused": "Esta vaga não aceita pessoas de momento.",
+  "jp_ended": "Esta vaga terminou.",
+  "jp_none": "Não há nenhuma vaga aqui.",
+  "jp_none_why": "O endereço pode estar errado ou a vaga foi retirada.",
+  "jp_others": "Ver outras vagas",
+  "jp_offline": "Sem internet. Está a ler o que foi guardado por último. Para se candidatar precisa de internet.",
+  "jp_share": "Partilhar esta vaga"
+ }
+}

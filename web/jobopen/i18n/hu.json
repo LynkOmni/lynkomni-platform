@@ -1,0 +1,29 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-6",
+ "kept_in_english": [],
+ "lang": "hu",
+ "native": "Magyar",
+ "source_sha256": "f60f810954c4a10c8ccbebbf32f37567927f89a116aebe67cbc1bb4d824fc5fd",
+ "texts": {
+  "jp_open_jobs": "Nyitott állások",
+  "jp_opened": "Látható ettől a naptól: {day}",
+  "jp_people": "Keresett emberek: {n}",
+  "jp_work": "A munkáról",
+  "jp_must": "Szükséges készségek",
+  "jp_nice": "Jó, ha van",
+  "jp_langs": "Szükséges nyelvek",
+  "jp_asks": "Amit jelentkezéskor kérdeznek",
+  "jp_permit": "Segítenek a munkavállalási engedélyben.",
+  "jp_how": "A LynkOmni-fiókjával jelentkezik.",
+  "jp_went": "A fiókjában folytathatja. Ez az állás ott várja Önt.",
+  "jp_more": "További állások itt",
+  "jp_paused": "Erre az állásra most nem vesznek fel senkit.",
+  "jp_ended": "Ez az állás lezárult.",
+  "jp_none": "Itt nincs állás.",
+  "jp_none_why": "Lehet, hogy hibás a cím, vagy az állást levették.",
+  "jp_others": "Más állások megtekintése",
+  "jp_offline": "Nincs internet. Az utoljára mentettet olvassa. A jelentkezéshez internet kell.",
+  "jp_share": "Állás megosztása"
+ }
+}

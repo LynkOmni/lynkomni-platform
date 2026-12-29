@@ -1,0 +1,29 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-6",
+ "kept_in_english": [],
+ "lang": "nb",
+ "native": "Norsk bokmål",
+ "source_sha256": "f60f810954c4a10c8ccbebbf32f37567927f89a116aebe67cbc1bb4d824fc5fd",
+ "texts": {
+  "jp_open_jobs": "Ledige jobber",
+  "jp_opened": "Vist siden {day}",
+  "jp_people": "Personer de trenger: {n}",
+  "jp_work": "Om arbeidet",
+  "jp_must": "Ferdigheter du trenger",
+  "jp_nice": "Fint å ha",
+  "jp_langs": "Språk du trenger",
+  "jp_asks": "Det de spør om når du søker",
+  "jp_permit": "De hjelper med arbeidstillatelsen.",
+  "jp_how": "Du søker med LynkOmni-kontoen din.",
+  "jp_went": "Du fortsetter i kontoen din. Jobben venter på deg der.",
+  "jp_more": "Flere jobber her",
+  "jp_paused": "Jobben tar ikke imot noen akkurat nå.",
+  "jp_ended": "Jobben er avsluttet.",
+  "jp_none": "Det er ingen jobb her.",
+  "jp_none_why": "Adressen kan være feil, eller jobben er fjernet.",
+  "jp_others": "Se andre jobber",
+  "jp_offline": "Ikke noe internett. Du leser det som sist ble lagret. For å søke trenger du internett.",
+  "jp_share": "Del jobben"
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-6",
+ "kept_in_english": [],
+ "lang": "vi",
+ "native": "Tiếng Việt",
+ "source_sha256": "f60f810954c4a10c8ccbebbf32f37567927f89a116aebe67cbc1bb4d824fc5fd",
+ "texts": {
+  "jp_open_jobs": "Việc làm đang tuyển",
+  "jp_opened": "Đăng từ {day}",
+  "jp_people": "Số người cần tuyển: {n}",
+  "jp_work": "Về công việc",
+  "jp_must": "Kỹ năng cần có",
+  "jp_nice": "Có thì tốt",
+  "jp_langs": "Ngôn ngữ cần có",
+  "jp_asks": "Điều họ hỏi khi bạn ứng tuyển",
+  "jp_permit": "Họ hỗ trợ xin giấy phép lao động.",
+  "jp_how": "Bạn ứng tuyển bằng tài khoản LynkOmni của mình.",
+  "jp_went": "Hãy tiếp tục trong tài khoản của bạn. Công việc này đang chờ bạn ở đó.",
+  "jp_more": "Việc làm khác ở đây",
+  "jp_paused": "Công việc này hiện không nhận người.",
+  "jp_ended": "Công việc này đã kết thúc.",
+  "jp_none": "Không có việc làm nào ở đây.",
+  "jp_none_why": "Có thể địa chỉ bị sai, hoặc việc làm đã bị gỡ.",
+  "jp_others": "Xem việc làm khác",
+  "jp_offline": "Không có internet. Bạn đang đọc bản lưu gần nhất. Cần có internet để ứng tuyển.",
+  "jp_share": "Chia sẻ việc làm này"
+ }
+}

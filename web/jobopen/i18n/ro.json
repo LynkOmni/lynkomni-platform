@@ -1,0 +1,29 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-6",
+ "kept_in_english": [],
+ "lang": "ro",
+ "native": "Română",
+ "source_sha256": "f60f810954c4a10c8ccbebbf32f37567927f89a116aebe67cbc1bb4d824fc5fd",
+ "texts": {
+  "jp_open_jobs": "Locuri de muncă deschise",
+  "jp_opened": "Afișat din {day}",
+  "jp_people": "Persoane căutate: {n}",
+  "jp_work": "Despre muncă",
+  "jp_must": "Abilități necesare",
+  "jp_nice": "Bine de avut",
+  "jp_langs": "Limbi necesare",
+  "jp_asks": "Ce vă întreabă când aplicați",
+  "jp_permit": "Ajută cu permisul de muncă.",
+  "jp_how": "Aplicați cu contul dumneavoastră LynkOmni.",
+  "jp_went": "Continuați în contul dumneavoastră. Acest loc de muncă vă așteaptă acolo.",
+  "jp_more": "Alte locuri de muncă aici",
+  "jp_paused": "Acest loc de muncă nu primește oameni acum.",
+  "jp_ended": "Acest loc de muncă s-a încheiat.",
+  "jp_none": "Aici nu este niciun loc de muncă.",
+  "jp_none_why": "Adresa poate fi greșită sau locul de muncă a fost retras.",
+  "jp_others": "Vedeți alte locuri de muncă",
+  "jp_offline": "Fără internet. Citiți ce s-a salvat ultima dată. Ca să aplicați aveți nevoie de internet.",
+  "jp_share": "Distribuiți acest loc de muncă"
+ }
+}

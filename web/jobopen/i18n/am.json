@@ -1,0 +1,29 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-6",
+ "kept_in_english": [],
+ "lang": "am",
+ "native": "አማርኛ",
+ "source_sha256": "f60f810954c4a10c8ccbebbf32f37567927f89a116aebe67cbc1bb4d824fc5fd",
+ "texts": {
+  "jp_open_jobs": "ክፍት ሥራዎች",
+  "jp_opened": "ከ{day} ጀምሮ ይታያል",
+  "jp_people": "የሚፈለጉ ሰዎች፦ {n}",
+  "jp_work": "ስለ ሥራው",
+  "jp_must": "የሚያስፈልጉ ክህሎቶች",
+  "jp_nice": "ቢኖር ጥሩ",
+  "jp_langs": "የሚያስፈልጉ ቋንቋዎች",
+  "jp_asks": "ሲያመለክቱ የሚጠይቁት",
+  "jp_permit": "ለሥራ ፈቃድ ይረዳሉ።",
+  "jp_how": "በLynkOmni መለያዎ ያመለክታሉ።",
+  "jp_went": "በመለያዎ ይቀጥሉ። ይህ ሥራ እዚያ ይጠብቅዎታል።",
+  "jp_more": "ተጨማሪ ሥራዎች እዚህ",
+  "jp_paused": "ይህ ሥራ አሁን ሰው አይቀበልም።",
+  "jp_ended": "ይህ ሥራ አብቅቷል።",
+  "jp_none": "እዚህ ሥራ የለም።",
+  "jp_none_why": "አድራሻው ተሳስቶ ወይም ሥራው ተነስቶ ሊሆን ይችላል።",
+  "jp_others": "ሌሎች ሥራዎችን ይመልከቱ",
+  "jp_offline": "ኢንተርኔት የለም። በመጨረሻ የተቀመጠውን እያነበቡ ነው። ለማመልከት ኢንተርኔት ያስፈልጋል።",
+  "jp_share": "ይህን ሥራ ያጋሩ"
+ }
+}

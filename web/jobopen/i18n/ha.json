@@ -1,0 +1,29 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-6",
+ "kept_in_english": [],
+ "lang": "ha",
+ "native": "Hausa",
+ "source_sha256": "f60f810954c4a10c8ccbebbf32f37567927f89a116aebe67cbc1bb4d824fc5fd",
+ "texts": {
+  "jp_open_jobs": "Ayyukan da ke buɗe",
+  "jp_opened": "Ana nunawa tun {day}",
+  "jp_people": "Mutanen da ake buƙata: {n}",
+  "jp_work": "Game da aikin",
+  "jp_must": "Ƙwarewar da ake buƙata",
+  "jp_nice": "Yana da kyau a samu",
+  "jp_langs": "Harsunan da ake buƙata",
+  "jp_asks": "Abin da suke tambaya idan ka nema",
+  "jp_permit": "Suna taimakawa da izinin aiki.",
+  "jp_how": "Kana nema da asusunka na LynkOmni.",
+  "jp_went": "Ci gaba a asusunka. Wannan aikin yana jiranka a can.",
+  "jp_more": "Ƙarin ayyuka a nan",
+  "jp_paused": "Wannan aikin ba ya karɓar mutane yanzu.",
+  "jp_ended": "Wannan aikin ya ƙare.",
+  "jp_none": "Babu aiki a nan.",
+  "jp_none_why": "Wataƙila adireshin ba daidai ba ne, ko an cire aikin.",
+  "jp_others": "Duba wasu ayyuka",
+  "jp_offline": "Babu intanet. Kana karanta abin da aka adana na ƙarshe. Neman aiki yana buƙatar intanet.",
+  "jp_share": "Raba wannan aikin"
+ }
+}

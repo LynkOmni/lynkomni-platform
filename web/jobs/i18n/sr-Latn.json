@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr-Latn",
  "native": "Srpski (latinica)",
- "source_sha256": "e7e52c2260ca939b5043132135dd516c0ab35959440728415965a43de441f275",
+ "source_sha256": "91e07040c6b4f5df84aa8de1a931fe48e264f329e892706ff6121240973b12f5",
  "texts": {
   "jo_title": "Poslovi",
   "jo_tab_find": "Pronađi",
@@ -28,6 +28,7 @@
   "jo_alert_why": "Novi poslovi poput ovih mogu da stižu do vas.",
   "jo_alert": "Javi mi za nove",
   "jo_featured": "Plaćeno mesto",
+  "jo_client": "Posao je kod {name}.",
   "jo_checked": "Proverena firma",
   "jo_no_pay": "Bez plate",
   "jo_per_hour": "{pay} na sat",

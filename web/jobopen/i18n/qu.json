@@ -1,0 +1,29 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-6",
+ "kept_in_english": [],
+ "lang": "qu",
+ "native": "Runasimi",
+ "source_sha256": "f60f810954c4a10c8ccbebbf32f37567927f89a116aebe67cbc1bb4d824fc5fd",
+ "texts": {
+  "jp_open_jobs": "Kichasqa llamkaykuna",
+  "jp_opened": "{day} punchawmanta rikurin",
+  "jp_people": "Munasqa runakuna: {n}",
+  "jp_work": "Llamkaymanta",
+  "jp_must": "Munasqa yachaykuna",
+  "jp_nice": "Kaptinqa allin",
+  "jp_langs": "Munasqa rimaykuna",
+  "jp_asks": "Mañakuptiyki imata tapusunki",
+  "jp_permit": "Llamkanapaq permisowan yanapanku.",
+  "jp_how": "LynkOmni cuentaykiwan mañakunki.",
+  "jp_went": "Cuentaykipi qatipay. Kay llamkayqa chaypi suyasunki.",
+  "jp_more": "Kaypi huk llamkaykuna",
+  "jp_paused": "Kay llamkayqa kunan manam pitapas chaskinchu.",
+  "jp_ended": "Kay llamkayqa tukurqunñam.",
+  "jp_none": "Kaypiqa manam llamkay kanchu.",
+  "jp_none_why": "Icha tiyanaqa pantasqa, icha llamkay qichusqaña.",
+  "jp_others": "Huk llamkaykunata qaway",
+  "jp_offline": "Internetqa manam kanchu. Qipa waqaychasqata ñawinchachkanki. Mañakunapaqqa internettam munanki.",
+  "jp_share": "Kay llamkayta rakinakuy"
+ }
+}

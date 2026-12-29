@@ -1,0 +1,29 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-6",
+ "kept_in_english": [],
+ "lang": "fr",
+ "native": "Français",
+ "source_sha256": "f60f810954c4a10c8ccbebbf32f37567927f89a116aebe67cbc1bb4d824fc5fd",
+ "texts": {
+  "jp_open_jobs": "Offres d’emploi",
+  "jp_opened": "Affichée depuis le {day}",
+  "jp_people": "Personnes recherchées : {n}",
+  "jp_work": "À propos du travail",
+  "jp_must": "Compétences nécessaires",
+  "jp_nice": "Un plus",
+  "jp_langs": "Langues nécessaires",
+  "jp_asks": "Ce qu’on vous demande en postulant",
+  "jp_permit": "Ils aident pour le permis de travail.",
+  "jp_how": "Vous postulez avec votre compte LynkOmni.",
+  "jp_went": "La suite se passe dans votre compte. Cette offre vous y attend.",
+  "jp_more": "Autres offres ici",
+  "jp_paused": "Cette offre ne prend personne pour l’instant.",
+  "jp_ended": "Cette offre est terminée.",
+  "jp_none": "Il n’y a pas d’offre ici.",
+  "jp_none_why": "L’adresse est peut-être fausse, ou l’offre a été retirée.",
+  "jp_others": "Voir d’autres offres",
+  "jp_offline": "Pas d’Internet. Vous lisez ce qui a été enregistré en dernier. Pour postuler, il faut Internet.",
+  "jp_share": "Partager cette offre"
+ }
+}

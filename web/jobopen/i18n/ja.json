@@ -1,0 +1,29 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-6",
+ "kept_in_english": [],
+ "lang": "ja",
+ "native": "日本語",
+ "source_sha256": "f60f810954c4a10c8ccbebbf32f37567927f89a116aebe67cbc1bb4d824fc5fd",
+ "texts": {
+  "jp_open_jobs": "募集中の仕事",
+  "jp_opened": "{day}から掲載",
+  "jp_people": "募集人数：{n}",
+  "jp_work": "仕事の内容",
+  "jp_must": "必要なスキル",
+  "jp_nice": "あるとよいもの",
+  "jp_langs": "必要な言語",
+  "jp_asks": "応募時に聞かれること",
+  "jp_permit": "就労許可の手続きを手伝ってくれます。",
+  "jp_how": "LynkOmniアカウントで応募します。",
+  "jp_went": "続きはアカウントで行います。この仕事はそこに表示されています。",
+  "jp_more": "ここのほかの仕事",
+  "jp_paused": "この仕事は現在募集を止めています。",
+  "jp_ended": "この仕事の募集は終わりました。",
+  "jp_none": "ここに仕事はありません。",
+  "jp_none_why": "アドレスが間違っているか、仕事が取り下げられた可能性があります。",
+  "jp_others": "ほかの仕事を見る",
+  "jp_offline": "インターネットがありません。最後に保存した内容を表示しています。応募にはインターネットが必要です。",
+  "jp_share": "この仕事を共有"
+ }
+}
