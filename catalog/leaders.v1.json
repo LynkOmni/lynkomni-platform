@@ -7691,6 +7691,41 @@
      "where": "services/hub_money.py, services/billing.py"
     },
     {
+     "id": "request_steps",
+     "leader": "A debug session follows a request through its policies",
+     "lynkomni": "What was checked, in order, on every request of the last 30 days; nothing to switch on first",
+     "built": true,
+     "where": "ts/src/devsafe.ts, tests: ts/test/devsafe.test.ts"
+    },
+    {
+     "id": "block_addresses",
+     "leader": "Security actions block or flag addresses",
+     "lynkomni": "One press on the request itself blocks its address for the whole app, whatever a key's own list says",
+     "built": true,
+     "where": "services/dev_safe.py, tests/test_dev_safe.py"
+    },
+    {
+     "id": "safety_check",
+     "leader": "Risk assessment gives security scores to an API's settings",
+     "lynkomni": "A safety check of each live key in plain words with the button that puts it right",
+     "built": true,
+     "where": "services/dev_safe.py, tests/test_dev_safe.py"
+    },
+    {
+     "id": "what_is_left",
+     "leader": "The quota's figures can be put into the answer",
+     "lynkomni": "Every live answer says how many requests are left today and when they start again",
+     "built": true,
+     "where": "services/dev_safe.py, tests/test_dev_safe.py"
+    },
+    {
+     "id": "big_and_deep",
+     "leader": "Policies against too big or too deep content",
+     "lynkomni": "Refused before it is read, before a key is looked up, with what to do",
+     "built": true,
+     "where": "services/developers.py, tests/test_dev_safe.py"
+    },
+    {
      "id": "practice_like_real",
      "leader": "A test environment the customer builds",
      "lynkomni": "A practice shop refuses the same fields in the same words and gives the same fields back as a real business; an agent, an automation and a batch are told before anything is sent",

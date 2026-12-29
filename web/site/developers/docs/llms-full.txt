@@ -660,7 +660,7 @@ Nothing here asks you to change your code.
 
 | Product | What it is | New |
 |---|---|---|
-| LynkAPI | Error | address_blocked, maintenance |
+| LynkAPI | Error | address_blocked, body_too_big, maintenance |
 | LynkAPI | Ready-made kits | csharp 1.1.0, go 1.1.0, java 1.1.0, javascript 1.1.0, php 1.1.0, python 1.1.0, ruby 1.1.0 |
 | LynkAcademy | Field | academy:courses.read (6), academy:courses.write (3), academy:courses.write lessons (3), academy:learners.read (7), academy:results.read (10) |
 | LynkAcademy | Notice | CertificateIssued, CourseCompleted |
