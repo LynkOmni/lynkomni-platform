@@ -51,6 +51,12 @@ def problems(r):
     for w in ("never converted by guess", "goes to LynkAcc once", "never answers about a driver", "never decides about a person"):
         if w not in f["rule"]:
             out.append(f"the fleet says: {w}")
+    k = r["work"]
+    if not 0 < k["use"]["hardly_bp"] < 10000 or k["use"]["min_days"] < 7 or k["levels"]["slack_bp"] <= 10000 or "driver" in k["pay_in"]["record"]:
+        out.append("work: a hint needs time, a tank is given slack, and a driver never writes down their own payment")
+    for w in ("a person decides", "never of a driver", "always an estimate", "never at a child", "never an accusation", "never fine", "never locks, slows or stops a vehicle"):
+        if w not in k["rule"]:
+            out.append(f"work says: {w}")
     v = r["dashcam"]
     if "driver" in v["set"] or any(e not in r["coaching"]["events"] for e in v["events"]) or set(v["before_s"]) != set(v["reasons"]) or set(v["after_s"]) != set(v["reasons"]):
         out.append("dashcams: who sets them, and which moments make a clip")

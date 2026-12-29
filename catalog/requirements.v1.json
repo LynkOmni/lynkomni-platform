@@ -5205,6 +5205,84 @@
    "report": "ts/test/johnny_dash.test.ts; project doc claude/lynkomni-location-tasks.md"
   },
   {
+   "id": "MOT-23",
+   "title": "Trailers that change trucks",
+   "does": "A trailer is taken over by another truck half way through a trip, with a second trailer behind it",
+   "products": [
+    "lynkmotion_land"
+   ],
+   "passes": "Each truck gets exactly its own part of the distance, nothing counts twice, and a trailer is never behind two trucks",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/fleetwork.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "MOT-24",
+   "title": "How much each unit is used",
+   "does": "28 days of a small fleet with a truck that hardly moves, a trip over midnight and a van that came late",
+   "products": [
+    "lynkmotion_land"
+   ],
+   "passes": "Days, distance and shares match the hand-worked figures; a hint comes only after 28 days and never about a newcomer",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/fleetwork.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "MOT-25",
+   "title": "A field worked by a wide machine",
+   "does": "One hectare worked in strips of ten metres, one strip twice and one left out",
+   "products": [
+    "lynkmotion_land"
+   ],
+   "passes": "Worked, worked twice and left out match the hand-worked areas; time without a position is counted and never filled in",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/fleetwork.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "MOT-26",
+   "title": "The walk to the back of the bus",
+   "does": "A driver ends a round without walking to the back",
+   "products": [
+    "lynkmotion_land"
+   ],
+   "passes": "The round closes only with the code fixed there; the operator is told once, after ten minutes",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/fleetwork.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "MOT-27",
+   "title": "A tank that falls overnight",
+   "does": "A tank's sensor over two days: driving, a night with 40 litres gone, a fast fall and a fill nobody wrote down",
+   "products": [
+    "lynkmotion_land"
+   ],
+   "passes": "Only the three that are not ordinary show Please check, with the lines worked by hand",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/fleetwork.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "MOT-28",
+   "title": "A motorbike taxi that pays its owner in",
+   "does": "3,000 for each working day until 30,000 is reached, with a day in the workshop, cash and an electronic payment",
+   "products": [
+    "lynkmotion_land"
+   ],
+   "passes": "The owner and the driver see the same figures; the driver never writes down their own cash; only the provider confirms the other way",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/fleetwork.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
    "id": "SEA-01",
    "title": "A voyage from the check before leaving to the voyage report",
    "does": "A voyage is checked before it leaves, and a warning needs a reason; The planned line, the arrival time and the off-line alarm; A silent vessel is told ashore from its deadline, each step once; Anchor watch sounds on board, climbs, and never goes quiet while the boat is still outside; Man overboard is never refused, shows the way back, and only who commands ends it; The logbook is sealed and corrected only by a new line; Rest against the organisation's own rule, and certificates; Fuel, the noon report and the voyage report; The weather is over the limits, within them or unknown, never safe; Areas and catches ask for a look, never accuse",
