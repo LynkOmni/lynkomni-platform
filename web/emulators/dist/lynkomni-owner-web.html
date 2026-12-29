@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-LzdrvVp4uJZORPiMAMXMoCFurcd1wOd9Uq3NIYH7L0U=' 'sha256-hl7Dw/g3iRcQK01kkCSdzzu6sOwNk400kawWZabOdkE='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-LzdrvVp4uJZORPiMAMXMoCFurcd1wOd9Uq3NIYH7L0U=' 'sha256-rzZz46/BtSGZDR1dolnmQXZ5cW3ydeVoMDIA25YLbXk='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Owner View on LynkPC</title>
 <meta name="description" content="Interactive emulator of the owner's Business app in a browser on a laptop: today at a glance, sales, devices, staff and shifts, agent commissions, the automation control panel with its history at /business/automations, and data sharing. Selling and cash run only on a registered device, so the till is not here.">
@@ -68628,6 +68628,49 @@ function rhOtherPaper(chat, i, records = []) {
     }
     return null;
 }
+function rhNamed(text, names) {
+    const plain = (x) => x.normalize("NFC").toLowerCase().split(/\s+/u).filter((w) => w).join(" "), letter = (c) => c !== undefined && /\p{L}/u.test(c), first = names.map((n) => plain(n).split(" ")[0]), out = new Set();
+    let t = Array.from(plain(text));
+    const find = (w, from) => { for (let k = from; k + w.length <= t.length; k++)
+        if (w.every((c, j) => t[k + j] === c))
+            return k; return -1; };
+    const ways = [...names.map((n) => [Array.from(plain(n)), n]), ...names.flatMap((n, k) => { const f = Array.from(first[k]); return f.length >= 4 && first.filter((x) => x === first[k]).length === 1 ? [[f, n]] : []; })];
+    for (const [w, n] of ways.sort((a, b) => b[0].length - a[0].length || (a[0].join("") < b[0].join("") ? -1 : a[0].join("") > b[0].join("") ? 1 : 0))) {
+        const free = rzUnspaced(w[0]);
+        for (let at = find(w, 0); at >= 0; at = find(w, at + 1))
+            if (free || !(at > 0 && letter(t[at - 1])) && (w.length >= 4 || !letter(t[at + w.length]))) {
+                out.add(n);
+                t = [...t.slice(0, at), ...w.map(() => "\n"), ...t.slice(at + w.length)];
+            }
+    }
+    return out;
+}
+function rhOtherPerson(chat, i, records = []) {
+    const dec = rhDecimal(chat, [...chat.files.map((f) => ({ name: f.name, text: f.passages.join("\n") })), ...records]), t = chat.turns[i], bare = (x) => x.replace(RH_CODE, " "), has = (vs, v) => vs.some((x) => riSame(x, v));
+    const rows = records.flatMap((r) => r.text.split("\n").flatMap((x) => { const p = x.split(" \u00b7 "); return p.length > 2 && rhCodesIn(p[0]).length && p[1].trim() ? [{ name: r.name, line: x.trim(), codes: rhCodesIn(p[0]), who: p[1].trim() }] : []; }));
+    const names = [...new Set(rows.map((x) => x.who))].sort(), whole = rhNamed(t.text, names), show = (x, value) => ({ value, name: x.name, line: Array.from(x.line).slice(0, RIAN_CHAT.where_chars).join("") });
+    if (!whole.size)
+        return null;
+    for (const s of rhSentences(t.text, true)[0]) {
+        const here = rhNamed(s, names), whom = here.size === 1 ? here : whole;
+        for (const c of [...new Set(rhCodesIn(s))].sort()) {
+            const own = rows.filter((x) => x.codes.includes(c));
+            if (own.length && !own.some((x) => whom.has(x.who)))
+                return show(own[0], c);
+        }
+    }
+    if (whole.size > 1)
+        return null;
+    const asked = [...chat.turns.slice(0, i)].reverse().find((x) => x.who === "person")?.text ?? "", out = new Set((t.sums ?? []).map(([, v]) => v)), others = new Set(rows.filter((x) => !whole.has(x.who)).map((x) => x.line));
+    const fine = [...riNumbersIn(asked, dec), ...records.flatMap((r) => r.text.split("\n")).filter((x) => !others.has(x.trim())).flatMap((x) => riNumbersIn(bare(x), dec))];
+    for (const m of bare(t.text).match(RH_MONEY) ?? [])
+        for (const v of riNumbersIn(m, dec)) {
+            const own = rows.filter((x) => has(riNumbersIn(bare(x.line), dec), v));
+            if (own.length && !has(fine, v) && !out.has(riShown(v).text))
+                return show(own[0], riShown(v).text);
+        }
+    return null;
+}
 function rhBeside(chat, i, records = []) {
     const stands = [...chat.files.map((f) => ({ name: f.name, text: f.passages.join("\n") })), ...records], dec = rhDecimal(chat, stands);
     const t = chat.turns[i];
@@ -71828,7 +71871,7 @@ class RianView {
             out.push(this.say(t("rn_no_costs"), "", "ui-info"));
         else if (x.state === "held")
             out.push(this.say(t(x.repeats ? "rn_repeats" : "rn_held"), "warn", "ui-warning"));
-        const recs = last && !z && x.state === "done" && !old ? this.recordsOf(this.chat.turns[i - 1]?.text ?? "", i - 1) : null, day = recs && (rhOtherDay(this.chat, i, t("rn_rq_yesterday"), recs) ?? rhOtherPaper(this.chat, i, recs) ?? rhOtherName(this.chat, i, recs) ?? rhBeside(this.chat, i, recs)); // the figure of another day or of someone else is no checked answer
+        const recs = last && !z && x.state === "done" && !old ? this.recordsOf(this.chat.turns[i - 1]?.text ?? "", i - 1) : null, day = recs && (rhOtherDay(this.chat, i, t("rn_rq_yesterday"), recs) ?? rhOtherPaper(this.chat, i, recs) ?? rhOtherPerson(this.chat, i, recs) ?? rhOtherName(this.chat, i, recs) ?? rhBeside(this.chat, i, recs)); // the figure of another day or of someone else is no checked answer
         const beside = recs ? rhAsked(this.chat, i, recs) : [], says = beside.some((f) => f.line !== undefined); // an answer that leaves out what the record says of the figure ("paid") is no checked answer
         if (recs)
             for (const f of [...beside, ...(day ? [day] : [])])
