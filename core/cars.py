@@ -67,7 +67,7 @@ class Cars:
         if len(x["codes"]) > 50 or any(not (k.isascii() and k.isalnum() and k == k.upper() and 4 <= len(k) <= 20) or not whole(n, 1) or n > 9000 for k, n in x["codes"].items()): return no("codes")
         for k, m in x["models"].items():
             if k not in s.s["rates"] or m["size"] not in SHOP["sizes"] or not (m["gear"] is None or m["gear"] in SHOP["gears"]) or not (m["fuel"] is None or m["fuel"] in SHOP["fuels"]) or any(not whole(m[n]) or m[n] > 99 for n in ("seats", "doors", "bags")) or m["air"] not in (True, False) or not (m["range_km"] is None or whole(m["range_km"])): return no("models")
-        if any(b not in s.s["branches"] or w["place"] not in SHOP["places"] or not str(w["town"]).strip() or len(w["town"]) > 80 for b, w in x["where"].items()): return no("no_branch")
+        if any(b not in s.s["branches"] or w["place"] not in SHOP["places"] or not str(w["town"]).strip() or len(w["town"]) > 80 or not (w.get("at") is None or (len(w["at"]) == 2 and all(isinstance(n, int) and not isinstance(n, bool) and abs(n) <= 180_000_000 for n in w["at"]))) for b, w in x["where"].items()): return no("no_branch")
         s.s["shop"] = json.loads(json.dumps(x)); return {"ok": True}
     def add_car(s, x, by):
         if not s.may(by, "set_up"): return no("not_allowed")
@@ -203,7 +203,7 @@ class Cars:
     # ---- booking
     def _home(s, a): return a["to"] + s.s["rules"]["way"]["home_h"] * H if a["back"] != a["out"] and s.s["rules"].get("way") else None
     def _new(s, i, a, q, x, home):
-        return {"id": i, "key": x["key"], "customer": x["customer"], "payer": x.get("payer") or x["customer"], "source": x.get("source") or "lynkbooking", "ask": a, "quote": q, "state": "held", "until": s.now() + C["hold_s"], "made": s.now(), "car": None, "out": None, "in": None, "due": a["to"], "used": [], "deposits": [], "paid": [], "drive": [], "accident": None, "home": home, "why": "", "keep": None, "group": x.get("group"), "owed_back": 0, "back": []}
+        return {"id": i, "key": x["key"], "customer": x["customer"], "payer": x.get("payer") or x["customer"], "source": x.get("source") or "lynkbooking", "ask": a, "quote": q, "state": "held", "until": s.now() + C["hold_s"], "made": s.now(), "car": None, "out": None, "in": None, "due": a["to"], "used": [], "deposits": [], "paid": [], "drive": [], "accident": None, "home": home, "why": "", "keep": "flight" if a.get("flight") else None, "group": x.get("group"), "owed_back": 0, "back": []}
     def book(s, a, x):
         """Holds a class for these days, or refuses it: nobody is promised a vehicle that is not there."""
         seen = s.keys.get(x["key"])

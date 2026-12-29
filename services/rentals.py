@@ -108,8 +108,10 @@ class Rentals(LiveDesk):
         e.sweep(); return {"ok": True, "orders": [s._card(e, r) for r in e.by_customer.get(who, []) if not (r["state"] == "cancelled" and not r["owed_back"] and not r["paid"]) and r["due"] > s.t - KEPT]}
     def _card(s, e, r):
         c = e.car(r["car"]) if r["car"] else None; me = lambda w: w.partition("#")[2]; bare = lambda x: x and {k: x[k] for k in ("km", "fuel", "at")}
-        return {**{k: r[k] for k in ("quote", "state", "until", "made", "due", "accident", "home", "owed_back", "keep")}, "id": r["told"]["id"], "ask": {**r["ask"], "drivers": [{"n": me(d["who"]), "age": d["age"], "licence": d["licence"], "checked": d["checked"]} for d in r["ask"]["drivers"]]}, "car": c and {"id": c["id"], "name": c["name"], "plate": c["plate"]}, "out": bare(r["out"]), "in": bare(r["in"]),
+        return {**{k: r[k] for k in ("quote", "state", "until", "made", "due", "accident", "home", "owed_back", "keep")}, "id": r["told"]["id"], "ask": {**r["ask"], **s._spot(r), "drivers": [{"n": me(d["who"]), "age": d["age"], "licence": d["licence"], "checked": d["checked"]} for d in r["ask"]["drivers"]]}, "car": c and {"id": c["id"], "name": c["name"], "plate": c["plate"]}, "out": bare(r["out"]), "in": bare(r["in"]),
                 "used": [{**u, "proof": u["proof"] if u["what"] not in ("damage", "cleaning") else ""} for u in r["used"]], "deposits": [{k: d[k] for k in ("amount", "state", "free_on")} for d in r["deposits"]], "paid": [{"amount": p["amount"], "ref": str(n)} for n, p in enumerate(r["paid"])], "back": [{"amount": p["amount"], "ref": str(n)} for n, p in enumerate(r["back"])], "why": "no_show" if r["why"] == "no_show" else "", "told": e.s["told"].get(r["id"]), "ready": r.get("ready"), "parts": s.p.bookings._parts(e.people.m, r["told"]["id"]) if r["state"] == "held" else [], "card": {"ready": s.p.deposits.ready(e.people.m), "now": s.p.deposits.shown(e.people.m, r["told"]["id"])}}
+
+    def _spot(s, r): return {"spot": s.p.vault.get(r["ask"]["spot"])} if r["ask"].get("spot") else {}
 
     # ---- the customer's steps
     def _drivers(s, who, l, first=0):
@@ -130,6 +132,7 @@ class Rentals(LiveDesk):
         if a.get("adds"): x["adds"] = [{"kind": str(y["kind"])[:40], "n": y["n"]} for y in a["adds"]][:30]
         if a.get("protect") and a["protect"] != "basic": x["protect"] = str(a["protect"])[:10]
         if a.get("code"): x["code"] = str(a["code"])[:20]
+        if a.get("flight"): x["flight"] = "".join(k for k in str(a["flight"]).upper() if k.isascii() and k.isalnum())[:8]
         return x
     def _more_drivers(s, e, ask, drivers):
         """A business that asks money for further drivers gets it when they are booked."""
@@ -137,10 +140,20 @@ class Rentals(LiveDesk):
     def _price(s, e, m, who, a):
         """The whole price of an ask, also with a code; nothing is held."""
         q = e.quote({**s._ask(e, a["ask"]), "drivers": s._drivers(who, a["drivers"])}); return no(q) if isinstance(q, str) else {"ok": True, "quote": q}
+    # where it is brought to is kept like a name: only the reference stands in the row
+    @staticmethod
+    def _brought(ask): return any(y["kind"] in ("deliver", "collect") for y in ask.get("adds") or [])
+    @staticmethod
+    def _words(a): return str(a.get("spot") or "").strip()[:120]
+    def _put(s, m, a): return s.p.vault.put(f"booking|{m}", "booking_answer", s._words(a))
     def _hold(s, e, m, who, a):
         """key: the page's own word for this try, so that a press sent twice after a bad connection holds one vehicle."""
         if not s._more_drivers(e, a["ask"], len(a["drivers"])): return no("adds")
-        r = e.book({**s._ask(e, a["ask"]), "drivers": s._drivers(who, a["drivers"])}, {"customer": who, "key": f"{who}|{str(a['key'])[:60]}", "source": a["source"] if a.get("source") in ("lynkbooking", "own_link") else "lynkbooking"})
+        ask = s._ask(e, a["ask"])
+        if s._brought(ask):
+            if not s._words(a["ask"]): return no("spot")
+            ask["spot"] = s._put(m, a["ask"])
+        r = e.book({**ask, "drivers": s._drivers(who, a["drivers"])}, {"customer": who, "key": f"{who}|{str(a['key'])[:60]}", "source": a["source"] if a.get("source") in ("lynkbooking", "own_link") else "lynkbooking"})
         if not r["ok"]: return r
         s._done(m, e); x = e.rental(r["id"]); return {"ok": True, "order": x["told"]["id"], "total": x["quote"]["total"], "until": x["until"]}
     def _pay(s, e, m, who, a):
@@ -166,6 +179,9 @@ class Rentals(LiveDesk):
         r, x = s._own(e, m, who, a), a["ask"]; ask = {**{k: str(x[k]) for k in ("out", "back") if k in x}, **{k: x[k] for k in ("cls", "from", "to") if k in x}, **s._with({**r["ask"], **{k: x[k] for k in ("adds", "protect") if k in x}})}
         c, start, end = ({**r["ask"], **ask}[k] for k in ("cls", "from", "to"))
         if any(isinstance(k, bool) or not isinstance(k, int) for k in (c, start, end)) or end - start > 400 * DAY or start > s.t + 730 * DAY: raise ValueError("times")
+        if s._brought(ask) and not r["ask"].get("spot"):
+            if not s._words(x): return no("spot")
+            if a.get("now") is not None: ask["spot"] = s._put(m, x)
         had = {y["kind"]: y["n"] for y in r["ask"].get("adds") or []}; new = {y["kind"]: y["n"] for y in ask.get("adds") or []}; order = list(SHOP["protect"])
         if any(new.get(k, 0) < n for k, n in had.items()) or order.index(ask.get("protect") or "basic") < order.index(r["ask"].get("protect") or "basic"): return no("too_late")
         if s.t > r["ask"]["from"] - r["quote"]["rules"]["cancel_free_h"] * 3600 and set(x) - {"adds", "protect"}: return no("too_late")      # as long as cancelling is free
@@ -246,7 +262,7 @@ class Rentals(LiveDesk):
         if not e.may(who, "see"): return no("not_allowed")
         e.sweep(); full = e.may(who, "desk"); l = [r for r in e.s["rentals"].values() if r["state"] in LIVE or r["due"] > s.t - 60 * DAY or (r["state"] == "back" and e.bill(r["id"])["open"] > 0) or r["owed_back"]]
         def bare(r):
-            x = {k: v for k, v in r.items() if k not in ("told", "off_by")} | {"customer": s._name(r["customer"]), "payer": s._name(r["payer"]), "key": r["id"], "ask": {**r["ask"], "drivers": [{**d, "who": s._name(d["who"])} for d in r["ask"]["drivers"]]}, "drive": [{**d, "who": s._name(d["who"])} for d in r["drive"]]}
+            x = {k: v for k, v in r.items() if k not in ("told", "off_by")} | {"customer": s._name(r["customer"]), "payer": s._name(r["payer"]), "key": r["id"], "ask": {**r["ask"], **s._spot(r), "drivers": [{**d, "who": s._name(d["who"])} for d in r["ask"]["drivers"]]}, "drive": [{**d, "who": s._name(d["who"])} for d in r["drive"]]}
             return x if full else x | {"quote": {**r["quote"], "lines": [], "tax": 0, "total": 0}, "used": [], "paid": [], "back": [], "owed_back": 0, "deposits": [], "ask": {**x["ask"], "drivers": [{**d, "licence": None} for d in x["ask"]["drivers"]]}}
         return {"ok": True, "n": e.s["n"], "now": s.t, "checked": s.p.account.identity_confirmed(m), "branches": [{k: v for k, v in b.items() if k != "public"} for b in e.s["branches"].values()], "rates": e.s["rates"], "rules": e.s["rules"], "ages": e.s["ages"], "shop": e.s["shop"] or None, "cars": list(e.s["cars"].values()),
                 "rentals": [bare(r) for r in l], "plan": e.s["plan"], "tolls": sorted(e.s["tolls"]) if full else [], "told": e.s["told"], "on_card": [r["id"] for r in l if full and r["state"] == "back" and (x := s.p.deposits.live(m, r["told"]["id"])) and x["state"] == "held"]}
