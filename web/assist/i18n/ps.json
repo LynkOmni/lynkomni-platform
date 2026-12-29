@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "156254f90ae583fff1a9513d0d67d50d9f3875b86c14f8203dd1378c00e2b992",
+ "source_sha256": "3c0a919c05e8b1500e31b7680b816463ede1acce461c894dad8ea1408911d8f1",
  "texts": {
   "at_across_title": "له ټولو خدمتونو وپوښتئ",
   "at_after": "وروسته",
@@ -56,6 +56,7 @@
   "at_part_drafts": "ستاسو په تمه مسودې: {n}",
   "at_part_due_today": "نن موعد: {n}",
   "at_part_hidden": "ځینې برخې ستاسو د رول له امله پټې دي.",
+  "at_part_mail": "ستاسو په تمه برېښنالیکونه: {n}",
   "at_part_needs_person": "هغه چارې چې یو کس ته اړتیا لري: {n}",
   "at_part_overdue": "ځنډېدلي بلونه: {n}",
   "at_part_owed": "پاتې بلونه: {n}",

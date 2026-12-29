@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ug",
  "native": "ئۇيغۇرچە",
- "source_sha256": "156254f90ae583fff1a9513d0d67d50d9f3875b86c14f8203dd1378c00e2b992",
+ "source_sha256": "3c0a919c05e8b1500e31b7680b816463ede1acce461c894dad8ea1408911d8f1",
  "texts": {
   "at_across_title": "بارلىق مۇلازىمەتلەردىن سوراش",
   "at_after": "كېيىن",
@@ -56,6 +56,7 @@
   "at_part_drafts": "سىزنى كۈتۈۋاتقان لايىھەلەر: {n}",
   "at_part_due_today": "بۈگۈن ۋاقتى توشىدىغان: {n}",
   "at_part_hidden": "رولىڭىز سەۋەبىدىن بەزى قىسىملار يوشۇرۇلدى.",
+  "at_part_mail": "سىزنى كۈتۈۋاتقان ئېلخەتلەر: {n}",
   "at_part_needs_person": "ئادەم كېرەك بولغان ئىشلار: {n}",
   "at_part_overdue": "ۋاقتى ئۆتكەن تالونلار: {n}",
   "at_part_owed": "تۆلىنىدىغان تالونلار: {n}",

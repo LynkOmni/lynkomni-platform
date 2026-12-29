@@ -175,6 +175,8 @@ class Platform(_Base):
         s.mail_inbox = MailInbox(s)                           # the emails of a shared mailbox in LynkChat's inbox (mail/src/chats.ts)
         from services.mail_flow import MailFlow
         s.mail_flow = MailFlow(s)                             # an email starts an automation, an automation prepares an email (mail/src/chats.ts)
+        from services.assist_mail import MailDoors
+        s.mail_doors = MailDoors(s)                           # a person's own mailbox for LynkAssist, after their own yes (mail/src/doors.ts)
         from services.mail_work import MailWork
         s.mail_work = MailWork(s)                             # an email becomes an order, an invoice, a booking, a ticket or a task (mail/src/works.ts)
         from services.tracking import PlatformTracking

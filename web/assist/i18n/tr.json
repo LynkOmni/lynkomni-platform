@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "156254f90ae583fff1a9513d0d67d50d9f3875b86c14f8203dd1378c00e2b992",
+ "source_sha256": "3c0a919c05e8b1500e31b7680b816463ede1acce461c894dad8ea1408911d8f1",
  "texts": {
   "at_across_title": "Tüm hizmetlere sor",
   "at_after": "Sonra",
@@ -56,6 +56,7 @@
   "at_part_drafts": "Sizi bekleyen taslaklar: {n}",
   "at_part_due_today": "Bugün vadesi gelen: {n}",
   "at_part_hidden": "Rolünüz nedeniyle bazı bölümler gizli.",
+  "at_part_mail": "Sizi bekleyen e-postalar: {n}",
   "at_part_needs_person": "Bir kişi gerektiren işler: {n}",
   "at_part_overdue": "Gecikmiş faturalar: {n}",
   "at_part_owed": "Alacak faturaları: {n}",

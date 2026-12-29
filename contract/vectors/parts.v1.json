@@ -31659,6 +31659,272 @@
    "class": "A"
   },
   {
+   "action": "mail_with",
+   "ask": {
+    "role": "owner"
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "mail_with",
+   "ask": {
+    "role": "owner",
+    "confirmed": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "mail_with",
+   "ask": {
+    "role": "owner",
+    "fresh_check": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "mail_with",
+   "ask": {
+    "role": "owner",
+    "fresh_check": true,
+    "confirmed": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "mail_with",
+   "ask": {
+    "role": "nobody"
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "mail_with",
+   "ask": {
+    "role": "owner",
+    "done_today": 100
+   },
+   "run": false,
+   "needs": "confirm",
+   "class": "B"
+  },
+  {
+   "action": "mail_with",
+   "ask": {
+    "role": "owner",
+    "switched_off": [
+     "mail_with"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "mail_with",
+   "ask": {
+    "role": "owner",
+    "switched_off": [
+     "mail"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "mail_with",
+   "ask": {
+    "role": "owner",
+    "country": "CM",
+    "switched_off": [
+     "country:CM"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "mail_with",
+   "ask": {
+    "role": "owner",
+    "country": "KE",
+    "switched_off": [
+     "country:CM"
+    ]
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "mail_with",
+   "ask": {
+    "role": "manager",
+    "ask_owner_first": [
+     "mail_with"
+    ]
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "mail_with",
+   "ask": {
+    "role": "owner",
+    "standing": [
+     "mail_with"
+    ]
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "mail_draft",
+   "ask": {
+    "role": "owner"
+   },
+   "run": false,
+   "needs": "confirm",
+   "class": "B"
+  },
+  {
+   "action": "mail_draft",
+   "ask": {
+    "role": "owner",
+    "confirmed": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "B"
+  },
+  {
+   "action": "mail_draft",
+   "ask": {
+    "role": "owner",
+    "fresh_check": true
+   },
+   "run": false,
+   "needs": "confirm",
+   "class": "B"
+  },
+  {
+   "action": "mail_draft",
+   "ask": {
+    "role": "owner",
+    "fresh_check": true,
+    "confirmed": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "B"
+  },
+  {
+   "action": "mail_draft",
+   "ask": {
+    "role": "nobody"
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "mail_draft",
+   "ask": {
+    "role": "owner",
+    "done_today": 50
+   },
+   "run": false,
+   "needs": "fresh_check",
+   "class": "C"
+  },
+  {
+   "action": "mail_draft",
+   "ask": {
+    "role": "owner",
+    "switched_off": [
+     "mail_draft"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "mail_draft",
+   "ask": {
+    "role": "owner",
+    "switched_off": [
+     "mail"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "mail_draft",
+   "ask": {
+    "role": "owner",
+    "country": "CM",
+    "switched_off": [
+     "country:CM"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "mail_draft",
+   "ask": {
+    "role": "owner",
+    "country": "KE",
+    "switched_off": [
+     "country:CM"
+    ]
+   },
+   "run": false,
+   "needs": "confirm",
+   "class": "B"
+  },
+  {
+   "action": "mail_draft",
+   "ask": {
+    "role": "manager",
+    "ask_owner_first": [
+     "mail_draft"
+    ]
+   },
+   "run": false,
+   "needs": "ask_owner",
+   "class": "B"
+  },
+  {
+   "action": "mail_draft",
+   "ask": {
+    "role": "owner",
+    "standing": [
+     "mail_draft"
+    ]
+   },
+   "run": true,
+   "needs": "none",
+   "class": "B"
+  },
+  {
    "action": "hr_draft_letter",
    "ask": {
     "role": "owner"
@@ -51374,6 +51640,46 @@
    "run": true,
    "needs": "none",
    "offline": "device"
+  },
+  {
+   "action": "mail_with",
+   "ask": {
+    "role": "owner"
+   },
+   "run": false,
+   "needs": "wait_for_network",
+   "offline": null
+  },
+  {
+   "action": "mail_with",
+   "ask": {
+    "role": "owner",
+    "confirmed": true,
+    "fresh_check": true
+   },
+   "run": false,
+   "needs": "wait_for_network",
+   "offline": null
+  },
+  {
+   "action": "mail_draft",
+   "ask": {
+    "role": "owner"
+   },
+   "run": false,
+   "needs": "wait_for_network",
+   "offline": null
+  },
+  {
+   "action": "mail_draft",
+   "ask": {
+    "role": "owner",
+    "confirmed": true,
+    "fresh_check": true
+   },
+   "run": false,
+   "needs": "wait_for_network",
+   "offline": null
   },
   {
    "action": "hr_draft_letter",

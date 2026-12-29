@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "be",
  "native": "Беларуская",
- "source_sha256": "156254f90ae583fff1a9513d0d67d50d9f3875b86c14f8203dd1378c00e2b992",
+ "source_sha256": "3c0a919c05e8b1500e31b7680b816463ede1acce461c894dad8ea1408911d8f1",
  "texts": {
   "at_across_title": "Пытайцеся па ўсіх сэрвісах",
   "at_after": "Пасля",
@@ -56,6 +56,7 @@
   "at_part_drafts": "Чарнавікі, што чакаюць вас: {n}",
   "at_part_due_today": "Тэрмін сёння: {n}",
   "at_part_hidden": "Некаторыя часткі схаваныя з-за вашай ролі.",
+  "at_part_mail": "Лісты, што чакаюць вас: {n}",
   "at_part_needs_person": "Справы, якім патрэбны чалавек: {n}",
   "at_part_overdue": "Пратэрмінаваныя рахункі: {n}",
   "at_part_owed": "Неаплачаныя рахункі: {n}",

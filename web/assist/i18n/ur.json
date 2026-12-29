@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ur",
  "native": "اردو",
- "source_sha256": "156254f90ae583fff1a9513d0d67d50d9f3875b86c14f8203dd1378c00e2b992",
+ "source_sha256": "3c0a919c05e8b1500e31b7680b816463ede1acce461c894dad8ea1408911d8f1",
  "texts": {
   "at_across_title": "تمام سروسز سے پوچھیں",
   "at_after": "بعد میں",
@@ -56,6 +56,7 @@
   "at_part_drafts": "آپ کے منتظر مسودے: {n}",
   "at_part_due_today": "آج واجب: {n}",
   "at_part_hidden": "آپ کے کردار کی وجہ سے کچھ حصے چھپے ہیں۔",
+  "at_part_mail": "آپ کی منتظر ای میلز: {n}",
   "at_part_needs_person": "کسی شخص کے محتاج معاملات: {n}",
   "at_part_overdue": "تاخیر شدہ انوائسز: {n}",
   "at_part_owed": "واجب الادا انوائسز: {n}",

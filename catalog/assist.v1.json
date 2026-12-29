@@ -1531,6 +1531,50 @@
    "offline": "device"
   },
   {
+   "id": "mail_with",
+   "area": "mail",
+   "class": "A",
+   "touches": [],
+   "roles": [
+    "owner",
+    "manager",
+    "accountant",
+    "sales",
+    "staff"
+   ],
+   "limits": {
+    "per_day": 100
+   },
+   "verify": "none",
+   "undo": null,
+   "build_section": 11,
+   "status": "built",
+   "note": "the last emails with somebody from the asking person's own mailbox, by subject and time and never the words, only after that person said yes in the settings of their mail",
+   "offline": "cloud_check"
+  },
+  {
+   "id": "mail_draft",
+   "area": "mail",
+   "class": "B",
+   "touches": [],
+   "roles": [
+    "owner",
+    "manager",
+    "accountant",
+    "sales",
+    "staff"
+   ],
+   "limits": {
+    "per_day": 50
+   },
+   "verify": "none",
+   "undo": null,
+   "build_section": 11,
+   "status": "built",
+   "note": "a labelled draft in the asking person's own mailbox; it waits there and only that person sends it",
+   "offline": "cloud_check"
+  },
+  {
    "id": "hr_draft_letter",
    "area": "work",
    "class": "B",

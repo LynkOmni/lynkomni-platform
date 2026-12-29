@@ -2203,6 +2203,16 @@
    "build_section": 11
   },
   {
+   "id": "mail-assist",
+   "from": "mail",
+   "to": "lynkassist",
+   "what": "LynkAssist says how many emails wait for a person, shows their last ones with somebody by subject and time and leaves a draft they asked for, only in their own mailbox and only after their own yes there; it never sends",
+   "events": [],
+   "planned_events": [],
+   "consent": "person",
+   "build_section": 11
+  },
+  {
    "id": "crm-mail-known",
    "from": "lynkcrm",
    "to": "mail",

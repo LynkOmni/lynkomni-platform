@@ -104,7 +104,7 @@ export function controlsHtml(TR: TrustRegister, look: LaLook, c: Controls): stri
 export const ACROSS_KINDS = ["week", "owed", "due_soon"] as const;
 export const PLAN_GOALS = ["chase_overdue", "month_end"] as const;
 const AX_PART_WORD: Record<string, string> = { sales: "at_part_sales", payments: "at_part_payments", owed: "at_part_owed", overdue: "at_part_overdue",
-  bills: "at_part_bills", due_today: "at_part_due_today", drafts: "at_part_drafts", needs_person: "at_part_needs_person" };
+  bills: "at_part_bills", due_today: "at_part_due_today", drafts: "at_part_drafts", needs_person: "at_part_needs_person", mail: "at_part_mail" };
 const AX_KIND_WORD: Record<string, string> = { week: "at_q_week", owed: "at_q_owed", due_soon: "at_q_due_soon" };
 const AX_GOAL_WORD: Record<string, string> = { chase_overdue: "at_goal_chase_overdue", month_end: "at_goal_month_end" };
 export interface Across {

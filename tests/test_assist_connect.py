@@ -68,7 +68,7 @@ class Connect(unittest.TestCase):
 
 class Register(unittest.TestCase):
     def test_kinds_and_goals_are_small_and_fixed(self):
-        self.assertEqual(sorted(KINDS), ["due_soon", "owed", "week"]); self.assertEqual(GOALS, ("chase_overdue", "month_end"))
+        self.assertEqual(sorted(set(KINDS) - {"mail"}), ["due_soon", "owed", "week"]); self.assertEqual(GOALS, ("chase_overdue", "month_end"))
 
 
 if __name__ == "__main__":

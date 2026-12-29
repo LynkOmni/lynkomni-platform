@@ -101,7 +101,9 @@
   },
   "assist": {
    "what": "The assistant answers from the mail and drafts in it, for the person who asks, and never sends",
-   "state": "due"
+   "state": "built",
+   "code": "services/assist_mail.py",
+   "test": "tests/test_assist_mail.py"
   },
   "bell": {
    "what": "New mail rings in LynkOmni's bell, with its own quiet hours",

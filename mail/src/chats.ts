@@ -12,7 +12,7 @@ export function answerLooked(q: Record<string, unknown>): ChatAnswer | null {
 export interface CameMail { key: string; company: string; mailbox: string; at: number; from: Person; /** Nobody here had an email from them or wrote to them before. */ first: boolean; files: number; lang: string }
 /** An email an automation prepared: it waits among the drafts, and a person sends it. */
 export interface Prepared { key: string; to: Person; subject: string; text: string }
-export const FROM_FLOW = "flow.", PREPARED_MOST = 50;
+export const FROM_FLOW = "flow.", /** One that LynkAssist wrote because its person asked for it. */ FROM_ASSIST = "assist.", PREPARED_MOST = 50;
 export function preparedLooked(q: Record<string, unknown>): { mailbox: string; run: string; letters: Prepared[] } | null {
   const run = typeof q["run"] === "string" && /^[\w-]{1,60}$/.test(q["run"]) ? q["run"] : "", mailbox = typeof q["mailbox"] === "string" ? plain(q["mailbox"].slice(0, 320)) : "", l = q["letters"]; if (!run || !Array.isArray(l) || !l.length || l.length > PREPARED_MOST) return null;
   const letters = l.flatMap((x: Partial<Prepared>) => typeof x?.key === "string" && /^[\w-]{1,60}$/.test(x.key) && typeof x.to?.address === "string" && isAddress(x.to.address) && typeof x.to.name === "string" && typeof x.subject === "string" && typeof x.text === "string" && x.text.length <= 20_000 ? [{ key: x.key, to: { name: x.to.name.replace(/[\x00-\x1f<>]/g, " ").trim().slice(0, 200), address: plain(x.to.address) }, subject: x.subject.replace(/\s+/g, " ").trim().slice(0, 300), text: x.text }] : []); return letters.length === l.length ? { mailbox, run, letters } : null;

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr-Latn",
  "native": "Srpski (latinica)",
- "source_sha256": "156254f90ae583fff1a9513d0d67d50d9f3875b86c14f8203dd1378c00e2b992",
+ "source_sha256": "3c0a919c05e8b1500e31b7680b816463ede1acce461c894dad8ea1408911d8f1",
  "texts": {
   "at_across_title": "Pitaj kroz usluge",
   "at_after": "Posle",
@@ -56,6 +56,7 @@
   "at_part_drafts": "Nacrti koji vas čekaju: {n}",
   "at_part_due_today": "Dospeva danas: {n}",
   "at_part_hidden": "Neki delovi su sakriveni zbog vaše uloge.",
+  "at_part_mail": "Imejlovi koji vas čekaju: {n}",
   "at_part_needs_person": "Stvari kojima treba osoba: {n}",
   "at_part_overdue": "Dospele fakture: {n}",
   "at_part_owed": "Nenaplaćene fakture: {n}",

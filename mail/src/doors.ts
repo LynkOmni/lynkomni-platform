@@ -1,7 +1,7 @@
-/** A person's own mailbox or calendar joined to the deals they work on in LynkCRM. LynkCRM asks, only the person says yes here, and it ends the moment they say so.
+/** A person's own mailbox or calendar joined to the deals they work on in LynkCRM, or their mailbox to LynkAssist. The other side asks, only the person says yes here, and it ends the moment they say so.
  * What goes over: of an email its number, subject, time and who outside took part; of a meeting the same and how long it is. Never a word, a file or a colleague's name, and nothing that is marked or secret. */
 import { one, shape, type Row, type Sql } from "./store.js"; import { MailError } from "./wrong.js"; import { randomName } from "./bytes.js";
-export const SCOPES = ["email", "calendar"] as const; export type Scoped = (typeof SCOPES)[number];
+export const SCOPES = ["email", "calendar", "assist"] as const; export type Scoped = (typeof SCOPES)[number];
 export interface Door { ref: string; /** The number it has on the other side. */ request: string; person: string; scope: Scoped; state: "asked" | "live"; /** When it was asked, and since the yes: from when things go over. */ at: number }
 /** One email or meeting for the deal room. seq rises when it changes; people are only those outside the company. */
 export interface Lent { uid: string; seq: number; subject: string; at: number; minutes: number; people: string[]; cancelled: boolean }

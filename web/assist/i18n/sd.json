@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "156254f90ae583fff1a9513d0d67d50d9f3875b86c14f8203dd1378c00e2b992",
+ "source_sha256": "3c0a919c05e8b1500e31b7680b816463ede1acce461c894dad8ea1408911d8f1",
  "texts": {
   "at_across_title": "سڀني سروسز کان پڇو",
   "at_after": "پوءِ",
@@ -56,6 +56,7 @@
   "at_part_drafts": "توهان جا منتظر مسودا: {n}",
   "at_part_due_today": "اڄ واجب: {n}",
   "at_part_hidden": "توهان جي ڪردار سبب ڪجهه حصا لڪيل آهن.",
+  "at_part_mail": "توهان جون منتظر اي ميلون: {n}",
   "at_part_needs_person": "ماڻهوءَ جي ضرورت وارا معاملا: {n}",
   "at_part_overdue": "دير ٿيل انوائسون: {n}",
   "at_part_owed": "باقي انوائسون: {n}",

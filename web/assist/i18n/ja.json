@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "156254f90ae583fff1a9513d0d67d50d9f3875b86c14f8203dd1378c00e2b992",
+ "source_sha256": "3c0a919c05e8b1500e31b7680b816463ede1acce461c894dad8ea1408911d8f1",
  "texts": {
   "at_across_title": "すべてのサービスに質問",
   "at_after": "変更後",
@@ -56,6 +56,7 @@
   "at_part_drafts": "あなたを待つ下書き：{n}",
   "at_part_due_today": "今日が期日：{n}",
   "at_part_hidden": "役割により一部は表示されません。",
+  "at_part_mail": "あなたを待つメール：{n}",
   "at_part_needs_person": "担当者が必要な件：{n}",
   "at_part_overdue": "期限切れの請求書：{n}",
   "at_part_owed": "未回収の請求書：{n}",
