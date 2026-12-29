@@ -11,6 +11,7 @@ import secrets
 import time
 
 from core import checkout as C
+from core import checkout_link as N
 from core import regions
 from core.secrethash import lookup_digest
 from contract.tools.validate_contract import uuid7
@@ -60,6 +61,7 @@ class Checkout:
             total = C.whole(amount)
             link["shares"] = C.own_shares(total, shares) if shares else C.equal_shares(total, list(members or []))
             link["total"], link["paid_by"], link["member_reminded"] = total, {}, {}
+        elif K["amount"] == "goods": pass                                  # the buyer chooses the numbers (services/checkout_links.py)
         else:                                                              # a donation: the donor chooses the amount
             sug = [C.whole(x) for x in (suggested or [])]
             if len(sug) > C.RULES["donation"]["most_suggested"]: raise ValueError("too many suggested amounts")
@@ -87,7 +89,16 @@ class Checkout:
     def state(s, link_id, now=None):
         link = s.links[link_id]
         many = C.RULES["kinds"][link["kind"]]["payers"] == "many"                            # a link many people pay is never "paid": it stays open until it ends
-        return C.state(link["kind"], None if many else link["total"], link["paid"], link["ends_at"], link["stopped"], _now(now))
+        return C.state(link["kind"], None if many else link["total"], link["paid"], link["ends_at"], link["stopped"], _now(now), s._full(link))
+
+    def _full(s, link):
+        """Paid as often as the seller allowed; a payment that waits for the provider holds its place."""
+        if link.get("times") is None: return False
+        mine = [p["state"] for p in s.pays.values() if p["link"] == link["id"]]
+        return N.full(link["times"], mine.count("confirmed"), mine.count("asked"))
+
+    def open_id(s, code):
+        found = s.by_code.get(lookup_digest(code)); return found[1] if found and found[0] == "link" else None
 
     def open(s, code, now=None):
         """What the pay page shows for a code: never who made it, who paid or any contact."""
@@ -130,7 +141,7 @@ class Checkout:
         amount = due if amount is None and due is not None else amount
         why = C.may_ask(link["kind"], s.state(link["id"], t), amount, due)
         if why: raise ValueError(why)
-        if any(p["link"] == link["id"] and p["state"] == "asked" and p["member"] == member and link["kind"] not in ("donation", "digital") for p in s.pays.values()):
+        if any(p["link"] == link["id"] and p["state"] == "asked" and p["member"] == member and C.RULES["kinds"][link["kind"]]["payers"] != "many" for p in s.pays.values()):
             raise ValueError("already_waiting")                            # one request at a time: never two charges for the same due amount
         pid = uuid7()
         s.pays[pid] = {"id": pid, "link": link["id"], "merchant": m, "amount": amount, "currency": link["currency"], "member": member, "state": "asked", "asked_at": t,
@@ -206,6 +217,7 @@ class Checkout:
     # ---- receipts
     def receipt_kind(s, payment_id):
         p = s.pays[payment_id]
+        if s.links[p["link"]]["kind"] != "donation": return "payment_receipt"
         return C.receipt_kind(regions.country(s._biz(p["merchant"])["country"]))
 
     # ---- Fix my payment (LynkRecover)
@@ -225,7 +237,7 @@ class Checkout:
         if not found or found[0] != "fix": return None
         f = s.fixes[found[1]]; p = s.pays[f["payment"]]; link = s.links[p["link"]]
         st = "used" if f["used"] else C.fix_open(f["made_at"], f["tries"], f["reason"], _now(now))
-        if st == "open" and s.state(link["id"], now) in ("paid", "ended", "stopped"): st = "ended"
+        if st == "open" and s.state(link["id"], now) in ("paid", "full", "ended", "stopped"): st = "ended"
         return {"state": st, **C.fix_advice(f["reason"]), "amount": p["amount"], "currency": p["currency"], "tries_left": max(0, C.RULES["fix"]["most_tries"] - f["tries"])}
 
     def fix_retry(s, code, now=None):

@@ -51,17 +51,19 @@ def own_shares(total, shares):
     return dict(shares)
 
 
-def state(kind, total, paid, ends_at, stopped, now):
-    """A link's state. Money already confirmed is never lost by an ending: a fully paid link stays paid."""
+def state(kind, total, paid, ends_at, stopped, now, full=False):
+    """A link's state. Money already confirmed is never lost by an ending: a fully paid link stays paid. `full`: it was paid as often as
+    the seller allowed (core/checkout_link.py)."""
     if total is not None and paid >= total: return "paid"
     if stopped: return "stopped"
     if now >= ends_at: return "ended"
+    if full: return "full"
     return "part_paid" if paid > 0 and RULES["kinds"][kind]["parts"] else "open"
 
 
 def may_ask(kind, link_state, amount, due):
     """Why a payment may not be asked, or None. `due` is what is still owed (None for an open amount)."""
-    if link_state in ("paid", "ended", "stopped"): return link_state
+    if link_state in ("paid", "full", "ended", "stopped"): return link_state
     if due is not None and due <= 0: return "nothing_due"
     try: whole(amount)
     except ValueError: return "bad_amount"

@@ -2,6 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { ckBasketTotal, ckDownloadState, ckEqualShares, ckFixAdvice, ckFixOpen, ckLinkDays, ckMayAsk, ckOwnShares, ckReceiptKind, ckReminderDue, ckShown, ckState } from "../src/checkout.js";
+import { clAnswerProblems, clButton, clFirst, clFull, clKept, clPoliciesProblems, clRange, clSaleTotal, clSetupProblems, clShareFree } from "../src/checkoutlink.js";
 import { CHECKOUT } from "../src/checkout.generated.js";
 
 const root = new URL("../../..", import.meta.url).pathname;
@@ -15,7 +16,7 @@ test("LynkCart's sums agree with the Python reference: baskets, shares and how l
   for (const c of V.days) same(ckLinkDays(c.in[0]), c);
 });
 test("states, what may be asked and reminders agree", () => {
-  for (const c of V.state) same(ckState(c.in[0], c.in[1], c.in[2], c.in[3], c.in[4], c.in[5]), c);
+  for (const c of V.state) same(ckState(c.in[0], c.in[1], c.in[2], c.in[3], c.in[4], c.in[5], c.in[6]), c);
   for (const c of V.ask) same(ckMayAsk(c.in[0], c.in[1], c.in[2], c.in[3]), c);
   for (const c of V.reminder) same(ckReminderDue(c.in[0], c.in[1], c.in[2], c.in[3], c.in[4]), c);
 });
@@ -27,4 +28,8 @@ test("Fix my payment, receipts and downloads agree", () => {
 });
 test("a link shows only the five states", () => {
   for (const s of CHECKOUT.states) assert.ok(["queued", "sent", "accepted", "confirmed", "failed"].includes(ckShown(s)), s);
+});
+test("what a seller sets on a link and what a buyer tells the shop agree", () => {
+  const run: Record<string, (...a: any[]) => unknown> = { setup: clSetupProblems, answers: clAnswerProblems, kept: clKept, sale: clSaleTotal, first: clFirst, range: clRange, full: clFull, share: clShareFree, policies: clPoliciesProblems, button: clButton };
+  for (const [name, fn] of Object.entries(run)) for (const c of V[`link_${name}`]) same(fn(...c.in), c);
 });

@@ -7,7 +7,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
-from core import cart as K, checkout as C  # noqa: E402
+from core import cart as K, checkout as C, checkout_link as N  # noqa: E402
 
 T0 = 1_797_900_000
 
@@ -27,6 +27,7 @@ def main():
     own = [(900, {"a": 500, "b": 400}), (900, {"a": 500, "b": 300}), (900, {"a": 900}), (900, {"a": 900, "b": 0}), (3, {"a": 1, "b": 1, "c": 1})]
     states = [{"in": [k, tot, paid, T0 + e * C.DAY, st, T0 + n * C.DAY], "out": C.state(k, tot, paid, T0 + e * C.DAY, st, T0 + n * C.DAY)}
               for k in kinds for tot in (None, 1000) for paid in (0, 400, 1000, 1200) for e in (30,) for st in (False, True) for n in (0, 29, 30, 31)]
+    states += [{"in": [k, None, 0, T0 + 30 * C.DAY, st, T0 + n * C.DAY, True], "out": C.state(k, None, 0, T0 + 30 * C.DAY, st, T0 + n * C.DAY, True)} for k in ("sale", "donation") for st in (False, True) for n in (0, 31)]
     asks = [{"in": [k, ls, amt, due], "out": C.may_ask(k, ls, amt, due)} for k in kinds for ls in C.RULES["states"] for amt in (None, 0, 1, 300, 1000, 1001, 2.5) for due in (None, 0, 300, 1000)]
     reminders = [{"in": [k, T0, r, yes, T0 + h * C.HOUR], "out": C.reminder_due(k, T0, r, yes, T0 + h * C.HOUR)} for k in kinds for r in (0, 1, 2) for yes in (False, True) for h in (0, 23, 24, 71, 72, 500)]
     reasons = list(C.RULES["fix"]["reasons"]) + ["ERR_51", "", None]
@@ -51,6 +52,26 @@ def main():
              **cart("funnel", K.funnel, [([row("visa", 200, 150, 140, 133), row("mobile_money", 4, 4, 4, 4), row("bank", 5, 5, 5, 5), row("qr", 9, 6, 3, 0)],), ([],)]),
              **cart("layout", K.layout, [("00000000ff",), ("00000001ff",), ("deadbeef",)]),
              **cart("compare", K.compare, [({"n": a, "paid": b}, {"n": c, "paid": d}) for a, b, c, d in ((99, 50, 500, 1), (1000, 120, 1000, 149), (1000, 120, 1000, 150), (1000, 150, 1000, 120), (100, 0, 100, 0), (100, 100, 100, 100), (10 ** 7, 5 * 10 ** 6, 10 ** 7, 5 * 10 ** 6 + 5000))])}
+    link = lambda name, fn, rows: {f"link_{name}": [{"in": list(r), "out": fn(*r)} for r in rows]}
+    g = lambda r, p=1000, a=0, b=5: {"ref": r, "name": r, "price": p, "least": a, "most": b}
+    q = lambda **k: {"text": "Colour?", "kind": "text", **k}
+    full = {"asks": {"email": "must", "name": "may", "company": "may", "phone": "must", "address": "must"}, "questions": [q(must=True), q(kind="number"), q(kind="choice", choices=["Red", "Blue"], must=True)], "agree": True}
+    good = {"email": "ama@example.com", "name": "Ama", "phone": "+15550100", "phone_ok": True, "address": "12 River Road", "country": "FR", "answers": ["Green", "٤٢", "Red"], "agreed": True}
+    links = {**link("setup", N.setup_problems, [("sale", {"goods": x}) for x in ([], [g("a")], [g("a"), g("a")], [g("a", 0)], [g("a", 5, 3, 2)], [g("a", 5, 0, 1000)], [g(str(i)) for i in range(21)])]
+                    + [("pay_link", {"times": 3}), ("sale", {"goods": [g("a")], "times": 0}), ("donation", {"times": 100000}), ("donation", {"times": 100001}), ("pay_link", {"days": 90}), ("pay_link", {"days": 91}),
+                       ("donation", {"least": 500, "most": 400}), ("donation", {"least": 500, "most": 5000, "first": 100}), ("donation", {"least": 500, "first": 500}), ("donation", {"least": 0}), ("pay_link", {"asks": {"email": "must", "age": "must"}}), ("pay_link", {"asks": {"name": "yes"}}),
+                       ("pay_link", {"questions": [q()] * 6}), ("pay_link", {"questions": [q(text=" "), q(kind="file"), q(text="x" * 121), q(kind="choice", choices=["A"]), q(kind="choice", choices=["A", "A"]), ][:5]}), ("pay_link", {"questions": [q(kind="choice", choices=["A", " ", "B"])]}),
+                       ("pay_link", {"after": "x" * 301, "closed": "y" * 200}), ("pay_link", {"page": "https://shop.example/thanks?x=1"}), ("pay_link", {"page": "http://shop.example"}), ("pay_link", {"page": "https://1.2.3.4/"}), ("pay_link", {"page": "javascript:alert(1)"}), ("pay_link", {"button": "book"}), ("pay_link", {"button": "buy now"})]),
+             **link("answers", N.answer_problems, [(full, good, True, ["FR", "DE"]), (full, {}, True, ["FR"]), (full, {}, False, None), (full, {**good, "email": "ama@", "phone_ok": False, "country": "KE"}, True, ["FR"]), (full, {**good, "name": "x" * 121, "company": "Ama Ltd", "tax": "9" * 41}, True, None),
+                       (full, {**good, "answers": ["4111 1111 1111 1111", "4x", "Pink"]}, True, None), (full, {**good, "answers": ["٤١١١١١١١١١١١١١١١", "", "Blue"]}, True, None), (full, {**good, "answers": ["4111 1111 1111 1112"]}, True, None), (full, {**good, "agreed": "yes"}, True, None), ({}, {"email": "bad"}, True, None)]),
+             **link("kept", N.kept, [(full, {**good, "company": "Ama Ltd", "tax": " 12 ", "age": "40"}), ({"asks": {"email": "off"}}, good), ({}, good), (full, {"tax": "12", "country": "FR"})]),
+             **link("sale", N.sale_total, [([g("a", 1999), g("b", 250, 1, 3)], p) for p in ({"a": 2, "b": 1}, {"b": 1}, {"a": 1}, {"a": 6, "b": 1}, {"a": 1, "b": 1, "c": 1}, {"b": 3, "a": 0})] + [([g("a")], {}), ([g("a")], {"a": 0})]),
+             **link("first", N.first_picked, [([g("a")],), ([g("a", 1, 3, 5)],), ([g("a"), g("b", 1, 2, 3)],)]),
+             **link("range", N.range_problem, [(a, lo, hi) for a in (99, 100, 500, 501) for lo in (None, 100) for hi in (None, 500)]),
+             **link("full", N.full, [(t, p, w) for t in (None, 1, 3) for p in (0, 2, 3) for w in (0, 1)]),
+             **link("share", N.share_free, [(["1", "2", "3"], p, w) for p in ([], ["1"], ["1", "2", "3"]) for w in ([], ["2"])]),
+             **link("policies", N.policies_problems, [({"terms": "x" * 4001, "returns": "ok", "reach": "y" * 201},), ({},)]),
+             **link("button", N.button, [(k, x) for k in kinds for x in ({}, {"button": "book"})])}
     files = {
         os.path.join("ts", "src", "checkout.generated.ts"): "// GENERATED by tools/checkout_vectors.py from catalog/checkout.v1.json. Do not edit by hand.\n"
         f"export const CHECKOUT = {json.dumps({k: v for k, v in C.RULES.items() if k not in ('version', 'agreed', 'description', 'rule')}, ensure_ascii=False)} as const;\n",
@@ -63,7 +84,7 @@ def main():
             "state": states, "ask": asks, "reminder": reminders,
             "advice": [{"in": [r], "out": C.fix_advice(r)} for r in reasons],
             "fix": [{"in": [T0, tries, r, T0 + h * C.HOUR], "out": C.fix_open(T0, tries, r, T0 + h * C.HOUR)} for tries, r, h in itertools.product((0, 1, 2, 3), ("declined", "stopped_for_safety", "ERR"), (0, 71, 72))],
-            **carts,
+            **carts, **links,
             "receipt": [{"in": [p], "out": C.receipt_kind(p)} for p in (None, {}, {"checkout": {}}, {"checkout": {"donor_receipts": "unknown"}}, {"checkout": {"donor_receipts": "confirmed"}})],
             "download": [{"in": [T0, u, T0 + d * C.DAY], "out": C.download_state(T0, u, T0 + d * C.DAY)} for u in (0, 4, 5, 6) for d in (0, 6, 7, 8)],
         }, ensure_ascii=False, indent=0) + "\n",

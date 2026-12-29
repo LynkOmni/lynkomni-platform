@@ -300,7 +300,9 @@ class Platform(_Base):
         s.market_helps = MarketHelps(s)                       # what a shop says goes well together (LynkMarket options, piece 4)
         from services.market_items import MarketItems
         from services.market_abroad import MarketAbroad
+        from services.checkout_links import CheckoutLinks
         s.market_abroad = MarketAbroad(s)                     # buyers in other countries (LynkMarket options, piece 12)
+        s.checkout_links = CheckoutLinks(s)                   # what a seller sets on a payment link and what a buyer tells the shop (LynkCart options, piece 1)
         from services.market_page import MarketPage
         s.market_page = MarketPage(s)                         # an item's details, its longer page and two versions (LynkMarket options, piece 10)
         s.market_items = MarketItems(s)                       # the shop's own items: one, many, changes to many (LynkMarket options, piece 9)

@@ -694,6 +694,22 @@
    ],
    "note": "The business stopped a link; money already confirmed stays."
   },
+  "CheckoutPoliciesSet": {
+   "written_by": "cloud",
+   "payload": [
+    "version"
+   ],
+   "note": "The shop changed its own terms, return rules or how buyers reach it. Only the version is here, never the words."
+  },
+  "CheckoutAnswersOpened": {
+   "written_by": "cloud",
+   "payload": [
+    "payment_id",
+    "link",
+    "role"
+   ],
+   "note": "Somebody of the business opened what a buyer told the shop with a payment. Never the words, and never who the buyer is."
+  },
   "CheckoutPaymentAsked": {
    "written_by": "cloud",
    "payload": [
@@ -747,6 +763,17 @@
     "by_automation"
    ],
    "note": "Digital goods were delivered once, after the provider confirmed the payment. The download code is never in an event."
+  },
+  "PayReceiptSent": {
+   "written_by": "automation",
+   "payload": [
+    "payment_id",
+    "link",
+    "channel",
+    "lang",
+    "by_automation"
+   ],
+   "note": "The receipt of a payment by link was sent to the buyer who left an email address for it."
   },
   "DonorReceiptSent": {
    "written_by": "automation",

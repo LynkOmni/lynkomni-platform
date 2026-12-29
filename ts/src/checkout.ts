@@ -40,15 +40,16 @@ export function ckOwnShares(total: number, shares: Record<string, number>): Reco
   return v.reduce((a, b) => a + b, 0) === total ? { ...shares } : null;
 }
 /** A link's state. Money already confirmed is never lost by an ending: a fully paid link stays paid. */
-export function ckState(kind: string, total: number | null, paid: number, endsAt: number, stopped: boolean, now: number): CkState {
+export function ckState(kind: string, total: number | null, paid: number, endsAt: number, stopped: boolean, now: number, full = false): CkState {
   if (total !== null && paid >= total) return "paid";
   if (stopped) return "stopped";
   if (now >= endsAt) return "ended";
+  if (full) return "full";
   return paid > 0 && CKO_KINDS[kind]!.parts ? "part_paid" : "open";
 }
 /** Why a payment may not be asked, or null. `due` is what is still owed (null for an open amount). */
 export function ckMayAsk(kind: string, linkState: string, amount: unknown, due: number | null): string | null {
-  if (linkState === "paid" || linkState === "ended" || linkState === "stopped") return linkState;
+  if (linkState === "paid" || linkState === "full" || linkState === "ended" || linkState === "stopped") return linkState;
   if (due !== null && due <= 0) return "nothing_due";
   if (!ckWhole(amount)) return "bad_amount";
   if (due === null) return null;

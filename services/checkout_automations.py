@@ -50,6 +50,13 @@ def register(flow, platform):
         _signal(f, m, "DonorReceiptSent", {"payment_id": p["payment_id"], "link": pay["link"], "receipt_kind": kind, "channel": pay["channel"], "lang": pay["lang"]}, "donor-receipt", now)
         return {"receipt_kind": kind, "why": "the provider confirmed a donation and the donor asked for a receipt; it is a donor receipt only where the country's rule is confirmed, never called a tax receipt before that"}
 
+    def pay_receipt(f, m, p, now):
+        if p.get("to_status") != "confirmed": return None
+        pay = co.pays.get(p["payment_id"])
+        if pay is None or pay["merchant"] != m or co.links[pay["link"]]["kind"] in ("donation", "digital") or not pay["wants_receipt"] or not pay["channel"]: return None
+        _signal(f, m, "PayReceiptSent", {"payment_id": p["payment_id"], "link": pay["link"], "channel": pay["channel"], "lang": pay["lang"]}, "pay-link-receipt", now)
+        return {"why": "the provider confirmed the payment and the buyer left an email address for the receipt"}
+
     def subscription(f, m, p, now):
         done = platform.cart.plans_day(m, now)
         for d in done:
@@ -63,5 +70,5 @@ def register(flow, platform):
         "pay-link-reminder": remind("pay_link", "pay-link-reminder", "an unpaid pay link is reminded once, only to a payer who said yes to a reminder"),
         "basket-reminder": remind("basket", "basket-reminder", "an unpaid basket is reminded once, only to a buyer who said yes to a reminder"),
         "collect-reminder": remind("collect", "collect-reminder", "members who have not paid their share are reminded once"),
-        "fix-my-payment-link": fix_my_payment, "digital-goods-delivery": digital_goods, "donor-receipt": donor_receipt}.items():
+        "fix-my-payment-link": fix_my_payment, "digital-goods-delivery": digital_goods, "donor-receipt": donor_receipt, "pay-link-receipt": pay_receipt}.items():
         flow.handle(aid, fn)

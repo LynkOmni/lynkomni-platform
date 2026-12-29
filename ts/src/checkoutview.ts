@@ -4,6 +4,9 @@
  *  reaches them. Words: web/checkout (prefix ck_). */
 import { CHECKOUT } from "./checkout.generated.js";
 import { ckFixAdvice, ckMayAsk, ckShown, type CkKind, type CkState } from "./checkout.js";
+import { CL_BUTTON, clAsksHtml, clGoodsHtml, clOpen, clRangeHtml, clRangeWhy, clTermsHtml } from "./checkoutlinkview.js";
+import type { ClView } from "./checkoutlinkview.js";
+import { clSaleTotal } from "./checkoutlink.js";
 import { noticeHtml } from "./errorbox.js";
 
 type T = (k: string, v?: Record<string, string | number>) => string;
@@ -16,16 +19,19 @@ export interface CkLinkView {
   suggested?: readonly number[]; goal?: number | null; receipt?: boolean; receiptKind?: "donor_receipt" | "payment_receipt";
   /** what the person typed or picked, and whether they have tried to go on (errors show only then) */
   amount: number | null; typed: string; tried: boolean;
+  /** what the seller set on this link (ts/src/checkoutlinkview.ts) */
+  link?: ClView;
   /** shown where the service waits for its licensed partner (the host's own Coming soon part) */
   comingSoonHtml: string;
 }
 const row = (o: CkLook, label: string, value: string, cls = ""): string => `<div${cls ? ` class="${cls}"` : ""}><dt>${o.esc(label)}</dt><dd>${value}</dd></div>`;
 /** The amount this page would ask for: the picked or typed amount, else all that is due. */
-export const ckAmountOf = (v: CkLinkView): number | null => (v.kind === "collect" ? (v.share?.mine ?? null) : v.amount ?? (v.kind === "donation" ? null : v.due));
+export const ckAmountOf = (v: CkLinkView): number | null => (v.kind === "sale" ? (clSaleTotal(v.link?.setup.goods ?? [], v.link?.picked ?? {})?.total ?? null) : v.kind === "collect" ? (v.share?.mine ?? null) : v.amount ?? (v.kind === "donation" ? null : v.due));
 /** Why Continue is refused (a word name for the field's message), or null. */
 export function ckProblem(v: CkLinkView): string | null {
   const why = ckMayAsk(v.kind, v.state, ckAmountOf(v), v.kind === "collect" ? (v.share && !v.share.minePaid ? v.share.mine : 0) : v.due);
-  return why === "bad_amount" || why === "more_than_due" ? why : why ? "closed" : null;
+  if (why === "bad_amount" || why === "more_than_due") return v.kind === "sale" ? "details" : why; if (why) return "closed";
+  if (!v.link) return null; const range = v.kind === "donation" ? clRangeWhy(v.link.setup, ckAmountOf(v)) : null; return range ?? (clOpen(v.link).length ? "details" : null);
 }
 /** A link's page: who asks, what for, what is paid and still due, then the amount and Continue to pay. */
 export function ckLinkHtml(v: CkLinkView, o: CkLook): string {
@@ -37,21 +43,22 @@ export function ckLinkHtml(v: CkLinkView, o: CkLook): string {
   const items = v.items?.length ? `<ul class="ck-items" role="list" data-order="fixed" data-why="numbered">${v.items.map((i) => `<li><span class="ck-qty" dir="ltr">${esc(i.qty)} ×</span><span class="ck-item" data-names="off">${esc(i.name)}</span><span class="ck-line">${esc(o.money(i.amount))}</span></li>`).join("")}</ul>` : "";
   const share = v.share ? `<dl class="ck-sums">${row(o, t("ck_share"), esc(o.money(v.share.mine)), "ck-due")}</dl><p class="ck-note">${esc(t("ck_members_paid", { paid: v.share.membersPaid, all: v.share.members }))}</p>` : "";
   const goal = v.kind === "donation" ? `<p class="ck-note">${esc(t("ck_reached", { amount: o.money(v.paid) }))}${v.goal ? ` · ${esc(t("ck_goal", { goal: o.money(v.goal) }))}` : ""}</p>` : "";
-  const closed = v.state === "paid" || v.state === "ended" || v.state === "stopped" ? noticeHtml(t, { level: v.state === "paid" ? "success" : "info", text: t(`ck_st_${v.state}`) }) : "";
+  const over = v.state === "paid" || v.state === "full" || v.state === "ended" || v.state === "stopped";
+  const closed = over ? `${noticeHtml(t, { level: v.state === "paid" ? "success" : "info", text: t(`ck_st_${v.state}`) })}${v.link?.closed ? `<p class="ck-what" data-names="off">${esc(v.link.closed)}</p>` : ""}` : "";
   const minePaid = v.share?.minePaid ? noticeHtml(t, { level: "success", text: t("ck_st_paid") }) : "";
   const body = `${head}${items}${sums ? `<dl class="ck-sums">${sums}</dl>` : ""}${share}${goal}`;
   if (closed || minePaid) return `<section class="ck-card">${body}${closed || minePaid}</section>`;
   if (!v.payReady) return `<section class="ck-card">${body}</section>${v.comingSoonHtml}`;
   const problem = v.tried ? ckProblem(v) : null;
-  const err = problem === "bad_amount" ? t("ck_e_bad_amount") : problem === "more_than_due" ? t("ck_e_more_than_due") : "";
-  const how = problem === "more_than_due" ? t("ck_e_most", { amount: o.money(v.due ?? 0) }) : t("ck_e_bad_how");
+  const err = problem === "bad_amount" ? t("ck_e_bad_amount") : problem === "more_than_due" ? t("ck_e_more_than_due") : problem === "too_little" || problem === "too_much" ? t("ck_l_outside") : "";
+  const how = problem === "too_little" ? t("ck_l_least", { amount: o.money(v.link?.setup.least ?? 0) }) : problem === "too_much" ? t("ck_e_most", { amount: o.money(v.link?.setup.most ?? 0) }) : problem === "more_than_due" ? t("ck_e_most", { amount: o.money(v.due ?? 0) }) : t("ck_e_bad_how");
   const field = v.kind === "pay_link" || v.kind === "donation"
-    ? `<div class="ck-field"><label for="ckAmount">${esc(t("ck_amount"))}</label><input id="ckAmount" data-must data-in="ck:amount" inputmode="decimal" autocomplete="off" value="${esc(v.typed)}" placeholder="${esc(o.amountHint)}"${err ? ' aria-invalid="true" aria-describedby="ckAmount-msg"' : ""}>${v.kind === "pay_link" && K.parts ? `<p class="ck-note">${esc(t("ck_part_note"))}</p>` : ""}${err ? noticeHtml(t, { level: "error", text: err, how, field: "ckAmount" }) : ""}</div>` : "";
+    ? `<div class="ck-field"><label for="ckAmount">${esc(t("ck_amount"))}</label><input id="ckAmount" data-must data-in="ck:amount" inputmode="decimal" autocomplete="off" value="${esc(v.typed)}" placeholder="${esc(o.amountHint)}"${err ? ' aria-invalid="true" aria-describedby="ckAmount-msg"' : ""}>${v.kind === "pay_link" && K.parts ? `<p class="ck-note">${esc(t("ck_part_note"))}</p>` : ""}${v.kind === "donation" && v.link ? clRangeHtml(v.link.setup, o) : ""}${err ? noticeHtml(t, { level: "error", text: err, how, field: "ckAmount" }) : ""}</div>` : "";
   const picks = v.kind === "donation" && v.suggested?.length ? `<div class="ck-picks" role="group" aria-label="${esc(t("ck_amount"))}" data-order="fixed" data-why="time_size">${v.suggested.map((a) => `<button type="button" data-act="ck:pick:${a}" aria-pressed="${v.amount === a && !v.typed}">${esc(o.money(a))}</button>`).join("")}</div>` : "";
   const receipt = v.kind === "donation" ? `<label class="ck-check"><input type="checkbox" data-act="toggle:ck:receipt"${v.receipt ? " checked" : ""}><span>${esc(t("ck_receipt"))}</span></label>${v.receiptKind === "payment_receipt" ? `<p class="ck-note">${esc(t("ck_receipt_note"))}</p>` : ""}` : "";
   const digital = v.kind === "digital" ? `<p class="ck-note">${o.icon("ui-doc")}<span>${esc(t("ck_files_after"))}</span></p>` : "";
   const offline = v.online ? "" : noticeHtml(t, { level: "info", text: t("fd_go_online") });
-  return `<section class="ck-card" data-form>${body}${digital}${picks}${field}${receipt}${offline}<div class="ck-acts"><button type="button" class="${o.btn.primary}" data-send data-act="ck:continue"${v.online ? "" : " disabled"}>${esc(t("ck_continue"))}</button></div>
+  return `<section class="ck-card" data-form>${body}${digital}${v.link ? clGoodsHtml(v.link, o, v.online) : ""}${picks}${field}${receipt}${v.link ? clAsksHtml(v.link, o, v.shop) + clTermsHtml(v.link, o, v.shop) : ""}${offline}<div class="ck-acts"><button type="button" class="${o.btn.primary}" data-send data-act="ck:continue"${v.online ? "" : " disabled"}>${esc(t(v.link ? CL_BUTTON[v.link.button] : "ck_continue"))}</button></div>
     <p class="ck-note ck-safe">${o.icon("ui-lock")}<span>${esc(t("ck_safe"))}</span></p></section>`;
 }
 

@@ -4010,6 +4010,24 @@
    "consent": "transactional"
   },
   {
+   "id": "pay-link-receipt",
+   "area": "Customer app and shop",
+   "build_section": 7,
+   "family": "lynkcheckout",
+   "min_tier": "free",
+   "trigger": "event:PaymentStatusChanged",
+   "action": "Send the receipt of a payment by link to a buyer who left an email address for it",
+   "level": "auto",
+   "assist": null,
+   "touches": [],
+   "customer_message": true,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "services/checkout_automations.py pay_receipt on services/checkout.py",
+   "consent": "transactional"
+  },
+  {
    "id": "card-renewal-alert",
    "area": "Customer app and shop",
    "build_section": 7,

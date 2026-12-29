@@ -246,7 +246,9 @@ def checkout_words(emulator, texts):
     """LynkCart's words a page can show: the pay page's are all but the seller's; the Business app's are those the seller's side (ts/src/cartdesk.ts) names."""
     import re
     if "checkoutview" in imported_modules(emulator): return {k for k in texts if not k.startswith("ckd_")}
-    with open(os.path.join(ROOT, "ts", "src", "cartdesk.ts"), encoding="utf-8") as f: src = f.read()
+    src = ""
+    for name in ("cartdesk.ts", "cartlinkdesk.ts", "cartdemo.ts"):
+        with open(os.path.join(ROOT, "ts", "src", name), encoding="utf-8") as f: src += f.read()
     named = set(re.findall(r"[\"'`](ckd?_[a-z0-9_]+)[\"'`]", src)) | {f"ck_c_every_{e}" for e in ("week", "two_weeks", "month")} | imported_literals(emulator)
     return {k for k in texts if k in named}
 
