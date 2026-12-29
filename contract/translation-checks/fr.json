@@ -462,6 +462,20 @@
    "retranslated": 162,
    "texts": 182
   },
+  "control-center": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-29",
+   "fingerprint": "9c8924b7e5e5ca86313729b8b2a2a75a55d507c6704d20dcb3e3a922f6fe6a4f",
+   "retranslated": 523,
+   "texts": 523
+  },
   "counter-tablet": {
    "checks": [
     "counts",
