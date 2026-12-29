@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "f5e5e869b9015f3568d63a43187c210253b8c0a0e4de74e09abf2b9eeda40ca8",
+ "source_sha256": "24bb118639e7243d6ced74cff3f271f0938ffafad3a91ef0368b7bc6c4b975d3",
  "texts": {
   "agr_batches": "Envíos masivos",
   "agr_bulk": "Enviar a muchos",
@@ -1489,6 +1489,16 @@
   "wk_worker_seasonal": "Temporero",
   "wk_worker_volunteer": "Voluntario",
   "wk_workload": "Carga de trabajo esta semana",
-  "wk_works_everywhere": "Funciona en cualquier navegador con sesión iniciada y en la app Business, con y sin conexión."
+  "wk_works_everywhere": "Funciona en cualquier navegador con sesión iniciada y en la app Business, con y sin conexión.",
+  "wm_title_hr": "Lugares de trabajo en el mapa",
+  "wm_title_pj": "Obras y sitios de proyectos en el mapa",
+  "wm_rule_hr": "Cada marca es un lugar de trabajo con el número de personas que trabajan allí. Nunca muestra dónde está una persona.",
+  "wm_rule_pj": "Cada marca es el sitio de un proyecto. El círculo muestra hasta dónde llega.",
+  "wm_set_hr": "Lugar de trabajo",
+  "wm_set_pj": "Sitio del proyecto",
+  "wm_radius": "Hasta dónde llega alrededor, en metros",
+  "wm_way": "En coche a los otros lugares",
+  "wm_why_place": "Escriba el lugar.",
+  "wm_why_radius": "Escriba de {from} a {to} metros."
  }
 }

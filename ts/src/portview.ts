@@ -5,6 +5,8 @@
  *  Pages are drawn only here from LynkProj's portfolio engine (ts/src/portlive.ts), which works on its own with its own people;
  *  LynkInv is a door the host may hand in. A team member never sees rates or margins. Words live in web/work (prefix po_). The host
  *  binds data-act (wk:po:...) and data-in (wk:po:...). */
+import type { PlaceBook } from "./placebook.js";
+import { WorkMap } from "./workmap.js";
 import { LivePortfolio, PfList, PfCalendar } from "./portlive.js";
 import type { BillKind, EacMethod, Method, PfRole, PfInvoicer, Project } from "./portlive.js";
 import { PORTFOLIO } from "./portfolio.generated.js";
@@ -14,7 +16,7 @@ import type { GridCol } from "./datagrid.js";
 import { parseAmount } from "./enterprise.js";
 
 type Tf = (k: string, v?: Record<string, string | number>) => string;
-export interface PortCtx { t: Tf; money: (minor: number) => string; icon: (id: string) => string; today: string; invoicer?: () => PfInvoicer | null }
+export interface PortCtx { t: Tf; money: (minor: number) => string; icon: (id: string) => string; today: string; invoicer?: () => PfInvoicer | null; /** The place book every office page shares. */ places?: PlaceBook }
 export const PORT_PAGES = ["pj_portfolio", "pj_plan", "pj_resources", "pj_money", "pj_billing"] as const;
 /** One engine, many doors: the same portfolio shown read-only in LynkAcc (money), LynkCRM (customers), LynkInv (bills) and LynkHR (people). */
 export const PORT_DOORS = ["acc_projects", "crm_projects", "iv_projects", "hr_projects"] as const;
@@ -31,7 +33,9 @@ export class PortView {
   note: { ok: boolean; text: string } | null = null; f: Record<string, string> = {}; sampleOn = false; who = "po-own"; pick = ""; status: string; statusTyped: string | null = null;
   P: LivePortfolio;
   wg = new DataGrid("pow", [], 0); tg = new DataGrid("pot", [], 0); bg = new DataGrid("pob", [], 0); mg = new DataGrid("pom", [], 0); qg = new DataGrid("poq", [], 0); open = "";
-  constructor(private c: PortCtx) { this.status = c.today; this.P = this.fresh(c.today); }
+  /** Where each project's site is and how far it reaches, on LynkMap. */
+  readonly sites: WorkMap;
+  constructor(private c: PortCtx) { this.status = c.today; this.P = this.fresh(c.today); this.sites = new WorkMap({ t: c.t, ns: "wk:po", slot: "poMap", ...(c.places ? { places: c.places } : {}), kind: "pj", now: () => Math.floor(Date.now() / 1000), refs: () => this.P.projects.map((p) => ({ id: p.id, name: `${p.code} · ${p.name}`, n: 1, note: this.t(`po_st_${p.state}`) })) }); }
   private fresh(base: string): LivePortfolio { const people = new PfList(); people.list = PO_PEOPLE.map(([id, name]) => ({ id, name })); return new LivePortfolio({ today: this.c.today, people, base }); }
   private t = (k: string, v?: Record<string, string | number>): string => this.c.t(k, v);
   private m(n: number): string { return poEsc(this.c.money(n)); }
@@ -120,7 +124,7 @@ export class PortView {
     const change = cp ? this.section("pt_change_state", `<div class="acl-form">${this.select("poCp", "cp", "po_f_project", later.map((p) => [p.id, `${p.code} · ${p.name}`] as [string, string]))}
       ${this.select("poCs2", "cst", "wf_col_state", (["on_hold", "active", "closed", "cancelled"] as const).map((s) => [s, this.t(`po_st_${s}`)] as [string, string]))}${this.field("poCr", "cr", "wf_f_reason", "wf_hint_reason")}</div>
       <div class="acl-acts">${this.btn("state", "acl_save", "primary")}</div>`) : "";
-    return `${this.top("pj_portfolio")}${this.section("po_rollup", counts + figs)}${this.section("po_projects", this.table(head, rows, money ? [2, 3, 4] : []))}${change}${form}`;
+    return `${this.top("pj_portfolio")}${this.section("po_rollup", counts + figs)}${this.section("po_projects", this.table(head, rows, money ? [2, 3, 4] : []))}${this.sites.html()}${change}${form}`;
   }
 
   // ---- the plan: work breakdown, tasks, links, schedule (PRJ-001) ------------------------------------------------------------
@@ -335,6 +339,7 @@ export class PortView {
     P.setProgress(p4, "1", { percentBp: 5000 }, "po-pm");
     // A capital project: its costs are assets being built in LynkAcc, never billed.
     const p5 = P.addProject({ code: "P-05", name: this.t("po_s_p5"), portfolio: pf, pm: "po-pm2", start, capital: true }, "po-pm2").id!;
+    this.sites.sample([[p1, "Riverside", [-1_303_200, 36_848_600], 300], [p2, "Northgate", [-1_283_600, 36_823_000], 800]], "po-pm");
     P.addWbs(p5, "1", this.t("po_s_p5"), "percent", "po-pm2");
     for (const p of [p1, p2, p3, p4, p5]) P.move(p, "approved", "po-pfm"), P.move(p, "active", "po-pfm");
     this.status = today; this.pick = p1; this.sampleOn = true; this.who = "po-own";
@@ -345,6 +350,7 @@ export class PortView {
     if (!a.startsWith("wk:po:")) return false;
     const parts = a.split(":"), k = parts[2] ?? "", v = parts[3] ?? "", x = parts[4] ?? "", who = this.who, P = this.P, f = this.f, p = this.proj;
     if (k !== "grid") this.note = null;
+    const map = this.sites.act(a, who); if (map) { this.note = map.note; return true; }
     if (k === "sample") this.loadSample();
     else if (k === "grid") { const g = [this.wbsGrid(), this.taskGrid(), this.budgetGrid(), this.msGrid(), this.weightGrid()].find((y) => y.id === v); const n = g ? g.act(parts.slice(3).join(":")) : -1; if (n > 0) this.note = { ok: true, text: this.t("of_grid_added", { n }) }; }
     else if (k === "move") this.said(P.move(v, x as never, who), "wf_ok_saved");
@@ -419,7 +425,7 @@ export class PortView {
     this.note = bad.length ? { ok: false, text: `${this.t("of_grid_added", { n })} ${this.t(`po_why_${why}`)}` } : { ok: true, text: this.t("of_grid_added", { n }) };
   }
   input(key: string, value: string): boolean {
-    if (!key.startsWith("wk:po:")) return false;
+    if (!key.startsWith("wk:po:")) return false; if (this.sites.input(key, value)) return true;
     const rest = key.slice(6);
     if (rest.startsWith("f:")) this.f[rest.slice(2)] = value;
     else if (rest === "who") this.who = value;

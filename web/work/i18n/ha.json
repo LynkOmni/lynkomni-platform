@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "f5e5e869b9015f3568d63a43187c210253b8c0a0e4de74e09abf2b9eeda40ca8",
+ "source_sha256": "24bb118639e7243d6ced74cff3f271f0938ffafad3a91ef0368b7bc6c4b975d3",
  "texts": {
   "agr_batches": "Aikawar jama'a",
   "agr_bulk": "Aika ga mutane da yawa",
@@ -1489,6 +1489,16 @@
   "wk_worker_seasonal": "Na yanayi",
   "wk_worker_volunteer": "Mai aikin sa kai",
   "wk_workload": "Nauyin aiki na wannan mako",
-  "wk_works_everywhere": "Yana aiki a kowace mashigar yanar gizo da aka shiga da kuma a manhajar Business, a kan layi da wajen layi."
+  "wk_works_everywhere": "Yana aiki a kowace mashigar yanar gizo da aka shiga da kuma a manhajar Business, a kan layi da wajen layi.",
+  "wm_title_hr": "Wuraren aiki a kan taswira",
+  "wm_title_pj": "Wuraren aikin a kan taswira",
+  "wm_rule_hr": "Kowace alama wurin aiki ne da adadin mutanen da suke aiki a can. Ba ta taɓa nuna inda mutum yake ba.",
+  "wm_rule_pj": "Kowace alama wurin wani aiki ne. Da'irar tana nuna iyakarsa.",
+  "wm_set_hr": "Wurin aiki",
+  "wm_set_pj": "Wurin aikin",
+  "wm_radius": "Nisan kewaye, a mita",
+  "wm_way": "Da mota zuwa sauran wuraren",
+  "wm_why_place": "Rubuta wurin.",
+  "wm_why_radius": "Rubuta daga {from} zuwa {to} mita."
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "f5e5e869b9015f3568d63a43187c210253b8c0a0e4de74e09abf2b9eeda40ca8",
+ "source_sha256": "24bb118639e7243d6ced74cff3f271f0938ffafad3a91ef0368b7bc6c4b975d3",
  "texts": {
   "agr_batches": "Toplu gönderimler",
   "agr_bulk": "Birçok kişiye gönder",
@@ -1489,6 +1489,16 @@
   "wk_worker_seasonal": "Mevsimlik",
   "wk_worker_volunteer": "Gönüllü",
   "wk_workload": "Bu haftaki iş yükü",
-  "wk_works_everywhere": "Oturum açılmış her tarayıcıda ve Business uygulamasında, çevrimiçi ve çevrimdışı çalışır."
+  "wk_works_everywhere": "Oturum açılmış her tarayıcıda ve Business uygulamasında, çevrimiçi ve çevrimdışı çalışır.",
+  "wm_title_hr": "Haritada iş yerleri",
+  "wm_title_pj": "Haritada proje sahaları",
+  "wm_rule_hr": "Her işaret bir iş yeri ve orada çalışan kişi sayısıdır. Bir kişinin nerede olduğunu asla göstermez.",
+  "wm_rule_pj": "Her işaret bir proje sahasıdır. Daire nereye kadar uzandığını gösterir.",
+  "wm_set_hr": "İş yeri",
+  "wm_set_pj": "Proje sahası",
+  "wm_radius": "Çevresinde ne kadar uzağa, metre olarak",
+  "wm_way": "Diğer yerlere arabayla",
+  "wm_why_place": "Yeri yazın.",
+  "wm_why_radius": "{from} ile {to} metre arasında yazın."
  }
 }

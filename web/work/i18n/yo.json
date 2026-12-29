@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "f5e5e869b9015f3568d63a43187c210253b8c0a0e4de74e09abf2b9eeda40ca8",
+ "source_sha256": "24bb118639e7243d6ced74cff3f271f0938ffafad3a91ef0368b7bc6c4b975d3",
  "texts": {
   "agr_batches": "Àwọn ìfiránṣẹ́ sí ọ̀pọ̀",
   "agr_bulk": "Fi ránṣẹ́ sí ọ̀pọ̀",
@@ -1489,6 +1489,16 @@
   "wk_worker_seasonal": "Ti àsìkò",
   "wk_worker_volunteer": "Olùyọ̀ǹda ara ẹni",
   "wk_workload": "Ẹrù iṣẹ́ ọ̀sẹ̀ yìí",
-  "wk_works_everywhere": "Ó ń ṣiṣẹ́ nínú ẹ̀rọ aṣàwákiri èyíkéyìí tí a ti wọlé àti nínú ìṣàfilọ́lẹ̀ Business, lórí ayélujára àti láìsí ayélujára."
+  "wk_works_everywhere": "Ó ń ṣiṣẹ́ nínú ẹ̀rọ aṣàwákiri èyíkéyìí tí a ti wọlé àti nínú ìṣàfilọ́lẹ̀ Business, lórí ayélujára àti láìsí ayélujára.",
+  "wm_title_hr": "Àwọn ibi iṣẹ́ lórí máàpù",
+  "wm_title_pj": "Àwọn ibi iṣẹ́ àkànṣe lórí máàpù",
+  "wm_rule_hr": "Àmì kọ̀ọ̀kan jẹ́ ibi iṣẹ́ pẹ̀lú iye ènìyàn tó ń ṣiṣẹ́ níbẹ̀. Kì í fi ibi tí ènìyàn wà hàn láé.",
+  "wm_rule_pj": "Àmì kọ̀ọ̀kan jẹ́ ibi iṣẹ́ àkànṣe kan. Àyíká náà fi ibi tó dé hàn.",
+  "wm_set_hr": "Ibi iṣẹ́",
+  "wm_set_pj": "Ibi iṣẹ́ àkànṣe",
+  "wm_radius": "Bí ó ṣe jìnnà tó ní àyíká, ní mítà",
+  "wm_way": "Pẹ̀lú ọkọ̀ sí àwọn ibi mìíràn",
+  "wm_why_place": "Ẹ tẹ ibi náà.",
+  "wm_why_radius": "Ẹ tẹ láti {from} dé {to} mítà."
  }
 }

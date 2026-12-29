@@ -8,6 +8,7 @@
  *  peer and upward answers show only from 3; cases are seen only by HR and the named investigator; a task is done only when what it
  *  waits on is done; a guest never sees money; billable time is billed once; a signer signs the version they saw; a share link
  *  always ends; each approval step is answered by its named approver, in order. */
+import type { PlaceBook } from "./placebook.js";
 import { deliverOutput, OUTPUT_KINDS, screenDoc, withOutputs } from "./outputs.js";
 import type { OutputKind } from "./outputs.js";
 import { WORK_PAGES } from "./officepages.js";
@@ -43,6 +44,8 @@ export interface WorkCtx {
   nav: NavRegister; today: string;
   /** The business's country (a new position's currency when no books are kept). */
   country?: () => string;
+  /** The place book every office page shares: a place put in once is known everywhere. */
+  places?: PlaceBook;
   /** Plans agreed with buyers on LynkCRM deals, as frozen copies (one engine, many doors: LynkProj shows them, never changes them). */
   dealPlans?: () => readonly DealPlanCopy[];
   /** LynkAcc's books, where a payroll run's journal goes (held by the office view); without them a run waits to be sent. */
@@ -112,10 +115,10 @@ export class WorkView {
   /** LynkFiles' agreement help (section 6): review, search, templates and bulk send with forms. */
   readonly agree: AgreeView;
   constructor(private c: WorkCtx) {
-    this.wf = new WorkforceView({ t: c.t, money: c.money, icon: c.icon, today: c.today, currency: () => businessCurrency(c.books?.()?.gl.entity.currency, c.country?.()) });
+    this.wf = new WorkforceView({ t: c.t, money: c.money, icon: c.icon, today: c.today, currency: () => businessCurrency(c.books?.()?.gl.entity.currency, c.country?.()), ...(c.places ? { places: c.places } : {}) });
     this.pay = new PayView({ t: c.t, money: c.money, icon: c.icon, today: c.today, wf: this.wf, ...(c.books ? { books: c.books } : {}) });
     this.talent = new TalentView({ t: c.t, money: c.money, icon: c.icon, today: c.today, wf: this.wf, pay: () => this.pay.P });
-    this.port = new PortView({ t: c.t, money: c.money, icon: c.icon, today: c.today, ...(c.invoicer ? { invoicer: c.invoicer } : {}) });
+    this.port = new PortView({ t: c.t, money: c.money, icon: c.icon, today: c.today, ...(c.invoicer ? { invoicer: c.invoicer } : {}), ...(c.places ? { places: c.places } : {}) });
     this.demand = new DemandView({ t: c.t, money: c.money, icon: c.icon, today: c.today, port: () => this.port });
     this.agree = new AgreeView({ t: c.t, icon: c.icon, today: c.today, currency: () => businessCurrency(c.books?.()?.gl.entity.currency, c.country?.()), ...(c.contractBook ? { book: c.contractBook } : {}) });
   }

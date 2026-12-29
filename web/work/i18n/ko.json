@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "f5e5e869b9015f3568d63a43187c210253b8c0a0e4de74e09abf2b9eeda40ca8",
+ "source_sha256": "24bb118639e7243d6ced74cff3f271f0938ffafad3a91ef0368b7bc6c4b975d3",
  "texts": {
   "agr_batches": "일괄 전송 기록",
   "agr_bulk": "여러 사람에게 보내기",
@@ -1489,6 +1489,16 @@
   "wk_worker_seasonal": "계절직",
   "wk_worker_volunteer": "자원봉사자",
   "wk_workload": "이번 주 업무량",
-  "wk_works_everywhere": "로그인한 모든 브라우저와 Business 앱에서, 온라인과 오프라인 모두 작동합니다."
+  "wk_works_everywhere": "로그인한 모든 브라우저와 Business 앱에서, 온라인과 오프라인 모두 작동합니다.",
+  "wm_title_hr": "지도에서 보는 근무지",
+  "wm_title_pj": "지도에서 보는 프로젝트 현장",
+  "wm_rule_hr": "표시마다 근무지와 그곳에서 일하는 사람 수입니다. 사람이 어디 있는지는 절대 보여 주지 않습니다.",
+  "wm_rule_pj": "표시마다 프로젝트 현장입니다. 원은 어디까지인지를 보여 줍니다.",
+  "wm_set_hr": "근무지",
+  "wm_set_pj": "프로젝트 현장",
+  "wm_radius": "주변 범위(미터)",
+  "wm_way": "다른 곳까지 자동차로",
+  "wm_why_place": "장소를 입력하세요.",
+  "wm_why_radius": "{from}에서 {to}미터 사이로 입력하세요."
  }
 }

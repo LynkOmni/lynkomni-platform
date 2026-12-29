@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "f5e5e869b9015f3568d63a43187c210253b8c0a0e4de74e09abf2b9eeda40ca8",
+ "source_sha256": "24bb118639e7243d6ced74cff3f271f0938ffafad3a91ef0368b7bc6c4b975d3",
  "texts": {
   "agr_batches": "In bulk verstuurd",
   "agr_bulk": "Naar velen sturen",
@@ -1489,6 +1489,16 @@
   "wk_worker_seasonal": "Seizoenskracht",
   "wk_worker_volunteer": "Vrijwilliger",
   "wk_workload": "Werkdruk deze week",
-  "wk_works_everywhere": "Werkt in elke ingelogde browser en in de Business-app, online en offline."
+  "wk_works_everywhere": "Werkt in elke ingelogde browser en in de Business-app, online en offline.",
+  "wm_title_hr": "Werkplekken op de kaart",
+  "wm_title_pj": "Projectlocaties op de kaart",
+  "wm_rule_hr": "Elk teken is een werkplek met het aantal mensen dat er werkt. Het laat nooit zien waar iemand is.",
+  "wm_rule_pj": "Elk teken is een projectlocatie. De cirkel laat zien hoe ver die reikt.",
+  "wm_set_hr": "Werkplek",
+  "wm_set_pj": "Projectlocatie",
+  "wm_radius": "Hoe ver eromheen, in meters",
+  "wm_way": "Met de auto naar de andere plekken",
+  "wm_why_place": "Typ de plek.",
+  "wm_why_radius": "Typ {from} tot {to} meter."
  }
 }

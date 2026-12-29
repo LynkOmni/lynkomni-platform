@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "f5e5e869b9015f3568d63a43187c210253b8c0a0e4de74e09abf2b9eeda40ca8",
+ "source_sha256": "24bb118639e7243d6ced74cff3f271f0938ffafad3a91ef0368b7bc6c4b975d3",
  "texts": {
   "agr_batches": "Invii multipli",
   "agr_bulk": "Invia a molti",
@@ -1489,6 +1489,16 @@
   "wk_worker_seasonal": "Stagionale",
   "wk_worker_volunteer": "Volontario",
   "wk_workload": "Carico di lavoro questa settimana",
-  "wk_works_everywhere": "Funziona in qualsiasi browser con accesso e nell'app Business, online e offline."
+  "wk_works_everywhere": "Funziona in qualsiasi browser con accesso e nell'app Business, online e offline.",
+  "wm_title_hr": "Luoghi di lavoro sulla mappa",
+  "wm_title_pj": "Sedi dei progetti sulla mappa",
+  "wm_rule_hr": "Ogni segno è un luogo di lavoro con il numero di persone che vi lavorano. Non mostra mai dove si trova una persona.",
+  "wm_rule_pj": "Ogni segno è la sede di un progetto. Il cerchio mostra fin dove arriva.",
+  "wm_set_hr": "Luogo di lavoro",
+  "wm_set_pj": "Sede del progetto",
+  "wm_radius": "Fin dove arriva intorno, in metri",
+  "wm_way": "In auto verso gli altri luoghi",
+  "wm_why_place": "Scriva il luogo.",
+  "wm_why_radius": "Scriva da {from} a {to} metri."
  }
 }

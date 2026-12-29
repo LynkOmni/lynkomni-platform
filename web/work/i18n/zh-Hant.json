@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "f5e5e869b9015f3568d63a43187c210253b8c0a0e4de74e09abf2b9eeda40ca8",
+ "source_sha256": "24bb118639e7243d6ced74cff3f271f0938ffafad3a91ef0368b7bc6c4b975d3",
  "texts": {
   "agr_batches": "批次傳送記錄",
   "agr_bulk": "傳送給多人",
@@ -1489,6 +1489,16 @@
   "wk_worker_seasonal": "季節工",
   "wk_worker_volunteer": "志願者",
   "wk_workload": "本週工作量",
-  "wk_works_everywhere": "可在任何已登入的瀏覽器和 Business 應用中使用，連線與離線均可。"
+  "wk_works_everywhere": "可在任何已登入的瀏覽器和 Business 應用中使用，連線與離線均可。",
+  "wm_title_hr": "地圖上的工作地點",
+  "wm_title_pj": "地圖上的專案地點",
+  "wm_rule_hr": "每個標記是一個工作地點和在那裡工作的人數。它從不顯示某個人在哪裡。",
+  "wm_rule_pj": "每個標記是一個專案地點。圓圈表示它的範圍。",
+  "wm_set_hr": "工作地點",
+  "wm_set_pj": "專案地點",
+  "wm_radius": "周圍多遠（公尺）",
+  "wm_way": "開車去其他地點",
+  "wm_why_place": "請輸入地點。",
+  "wm_why_radius": "請輸入 {from} 到 {to} 公尺。"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "f5e5e869b9015f3568d63a43187c210253b8c0a0e4de74e09abf2b9eeda40ca8",
+ "source_sha256": "24bb118639e7243d6ced74cff3f271f0938ffafad3a91ef0368b7bc6c4b975d3",
  "texts": {
   "agr_batches": "Kiriman massal",
   "agr_bulk": "Kirim ke banyak orang",
@@ -1489,6 +1489,16 @@
   "wk_worker_seasonal": "Musiman",
   "wk_worker_volunteer": "Relawan",
   "wk_workload": "Beban kerja minggu ini",
-  "wk_works_everywhere": "Berfungsi di setiap peramban yang sudah masuk dan di aplikasi Business, daring maupun luring."
+  "wk_works_everywhere": "Berfungsi di setiap peramban yang sudah masuk dan di aplikasi Business, daring maupun luring.",
+  "wm_title_hr": "Tempat kerja di peta",
+  "wm_title_pj": "Lokasi proyek di peta",
+  "wm_rule_hr": "Setiap tanda adalah tempat kerja dengan jumlah orang yang bekerja di sana. Tanda tidak pernah menunjukkan di mana seseorang berada.",
+  "wm_rule_pj": "Setiap tanda adalah lokasi proyek. Lingkaran menunjukkan seberapa jauh jangkauannya.",
+  "wm_set_hr": "Tempat kerja",
+  "wm_set_pj": "Lokasi proyek",
+  "wm_radius": "Seberapa jauh di sekitarnya, dalam meter",
+  "wm_way": "Dengan mobil ke tempat lain",
+  "wm_why_place": "Ketik tempatnya.",
+  "wm_why_radius": "Ketik {from} sampai {to} meter."
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "f5e5e869b9015f3568d63a43187c210253b8c0a0e4de74e09abf2b9eeda40ca8",
+ "source_sha256": "24bb118639e7243d6ced74cff3f271f0938ffafad3a91ef0368b7bc6c4b975d3",
  "texts": {
   "agr_batches": "Auina atu i le toatele ua uma",
   "agr_bulk": "Auina atu i le toatele",
@@ -1489,6 +1489,16 @@
   "wk_worker_seasonal": "Taimi o le tau",
   "wk_worker_volunteer": "Volenitia",
   "wk_workload": "Galuega i lenei vaiaso",
-  "wk_works_everywhere": "E galue i soʻo se suʻesuʻega ua ulufale ma i le polokalame pisinisi, i luga o le initaneti ma e aunoa ma le initaneti."
+  "wk_works_everywhere": "E galue i soʻo se suʻesuʻega ua ulufale ma i le polokalame pisinisi, i luga o le initaneti ma e aunoa ma le initaneti.",
+  "wm_title_hr": "Nofoaga o galuega i le faʻafanua",
+  "wm_title_pj": "Nofoaga o poloketi i le faʻafanua",
+  "wm_rule_hr": "O faʻailoga taʻitasi o se nofoaga o galuega ma le aofaʻi o tagata e galulue ai. E lē faʻaalia lava poʻo fea o i ai se tagata.",
+  "wm_rule_pj": "O faʻailoga taʻitasi o le nofoaga o se poloketi. E faʻaalia e le liʻo le mamao e oʻo i ai.",
+  "wm_set_hr": "Nofoaga o galuega",
+  "wm_set_pj": "Nofoaga o le poloketi",
+  "wm_radius": "Le mamao faataamilo, i mita",
+  "wm_way": "I le taʻavale i isi nofoaga",
+  "wm_why_place": "Taina le nofoaga.",
+  "wm_why_radius": "Taina le {from} e oʻo i le {to} mita."
  }
 }

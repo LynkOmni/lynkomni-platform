@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "f5e5e869b9015f3568d63a43187c210253b8c0a0e4de74e09abf2b9eeda40ca8",
+ "source_sha256": "24bb118639e7243d6ced74cff3f271f0938ffafad3a91ef0368b7bc6c4b975d3",
  "texts": {
   "agr_batches": "Ibyoherejwe kuri benshi",
   "agr_bulk": "Ohereza kuri benshi",
@@ -1489,6 +1489,16 @@
   "wk_worker_seasonal": "Uw'igihembwe",
   "wk_worker_volunteer": "Umukorerabushake",
   "wk_workload": "Akazi k'iki cyumweru",
-  "wk_works_everywhere": "Ikora muri mudasobwa iyo ari yo yose yinjiyemo konti no muri porogaramu ya Business, kuri murandasi no hanze yayo."
+  "wk_works_everywhere": "Ikora muri mudasobwa iyo ari yo yose yinjiyemo konti no muri porogaramu ya Business, kuri murandasi no hanze yayo.",
+  "wm_title_hr": "Aho bakorera ku ikarita",
+  "wm_title_pj": "Aho imishinga iri ku ikarita",
+  "wm_rule_hr": "Buri kimenyetso ni aho bakorera n'umubare w'abahakorera. Ntikigera cyerekana aho umuntu ari.",
+  "wm_rule_pj": "Buri kimenyetso ni aho umushinga uri. Uruziga rwerekana aho rugarukira.",
+  "wm_set_hr": "Aho bakorera",
+  "wm_set_pj": "Aho umushinga uri",
+  "wm_radius": "Intera ihakikije, muri metero",
+  "wm_way": "N'imodoka ujya ahandi",
+  "wm_why_place": "Andika ahantu.",
+  "wm_why_radius": "Andika hagati ya metero {from} na {to}."
  }
 }

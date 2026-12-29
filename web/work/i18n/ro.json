@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "f5e5e869b9015f3568d63a43187c210253b8c0a0e4de74e09abf2b9eeda40ca8",
+ "source_sha256": "24bb118639e7243d6ced74cff3f271f0938ffafad3a91ef0368b7bc6c4b975d3",
  "texts": {
   "agr_batches": "Trimiteri în masă",
   "agr_bulk": "Trimiteți la mai mulți",
@@ -1489,6 +1489,16 @@
   "wk_worker_seasonal": "Sezonier",
   "wk_worker_volunteer": "Voluntar",
   "wk_workload": "Volumul de muncă săptămâna aceasta",
-  "wk_works_everywhere": "Funcționează în orice browser conectat și în aplicația pentru afaceri, online și offline."
+  "wk_works_everywhere": "Funcționează în orice browser conectat și în aplicația pentru afaceri, online și offline.",
+  "wm_title_hr": "Locuri de muncă pe hartă",
+  "wm_title_pj": "Locurile proiectelor pe hartă",
+  "wm_rule_hr": "Fiecare semn este un loc de muncă, cu numărul de oameni care lucrează acolo. Nu arată niciodată unde este o persoană.",
+  "wm_rule_pj": "Fiecare semn este locul unui proiect. Cercul arată până unde ajunge.",
+  "wm_set_hr": "Loc de muncă",
+  "wm_set_pj": "Locul proiectului",
+  "wm_radius": "Cât de departe în jur, în metri",
+  "wm_way": "Cu mașina spre celelalte locuri",
+  "wm_why_place": "Scrieți locul.",
+  "wm_why_radius": "Scrieți de la {from} la {to} de metri."
  }
 }

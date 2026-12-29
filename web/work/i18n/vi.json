@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "f5e5e869b9015f3568d63a43187c210253b8c0a0e4de74e09abf2b9eeda40ca8",
+ "source_sha256": "24bb118639e7243d6ced74cff3f271f0938ffafad3a91ef0368b7bc6c4b975d3",
  "texts": {
   "agr_batches": "Các lần gửi hàng loạt",
   "agr_bulk": "Gửi cho nhiều người",
@@ -1489,6 +1489,16 @@
   "wk_worker_seasonal": "Theo mùa",
   "wk_worker_volunteer": "Tình nguyện viên",
   "wk_workload": "Khối lượng việc tuần này",
-  "wk_works_everywhere": "Dùng được trong mọi trình duyệt đã đăng nhập và trong ứng dụng Business, có mạng hay không có mạng."
+  "wk_works_everywhere": "Dùng được trong mọi trình duyệt đã đăng nhập và trong ứng dụng Business, có mạng hay không có mạng.",
+  "wm_title_hr": "Nơi làm việc trên bản đồ",
+  "wm_title_pj": "Địa điểm dự án trên bản đồ",
+  "wm_rule_hr": "Mỗi dấu là một nơi làm việc kèm số người làm ở đó. Dấu không bao giờ cho biết một người đang ở đâu.",
+  "wm_rule_pj": "Mỗi dấu là một địa điểm dự án. Vòng tròn cho biết phạm vi của nó.",
+  "wm_set_hr": "Nơi làm việc",
+  "wm_set_pj": "Địa điểm dự án",
+  "wm_radius": "Phạm vi xung quanh, tính bằng mét",
+  "wm_way": "Đi ô tô đến các nơi khác",
+  "wm_why_place": "Nhập địa điểm.",
+  "wm_why_radius": "Nhập từ {from} đến {to} mét."
  }
 }

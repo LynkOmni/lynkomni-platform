@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "f5e5e869b9015f3568d63a43187c210253b8c0a0e4de74e09abf2b9eeda40ca8",
+ "source_sha256": "24bb118639e7243d6ced74cff3f271f0938ffafad3a91ef0368b7bc6c4b975d3",
  "texts": {
   "agr_batches": "ለብዙዎች የተላኩ",
   "agr_bulk": "ለብዙዎች ላክ",
@@ -1489,6 +1489,16 @@
   "wk_worker_seasonal": "ወቅታዊ",
   "wk_worker_volunteer": "በጎ ፈቃደኛ",
   "wk_workload": "የዚህ ሳምንት የሥራ ጫና",
-  "wk_works_everywhere": "በማንኛውም የገባ አሳሽ እና በ Business መተግበሪያ፣ በመስመር ላይ እና ከመስመር ውጭ ይሠራል።"
+  "wk_works_everywhere": "በማንኛውም የገባ አሳሽ እና በ Business መተግበሪያ፣ በመስመር ላይ እና ከመስመር ውጭ ይሠራል።",
+  "wm_title_hr": "የሥራ ቦታዎች በካርታ ላይ",
+  "wm_title_pj": "የፕሮጀክት ቦታዎች በካርታ ላይ",
+  "wm_rule_hr": "እያንዳንዱ ምልክት የሥራ ቦታና እዚያ የሚሠሩ ሰዎች ቁጥር ነው። አንድ ሰው የት እንዳለ በፍጹም አያሳይም።",
+  "wm_rule_pj": "እያንዳንዱ ምልክት የፕሮጀክት ቦታ ነው። ክቡ ምን ያህል እንደሚደርስ ያሳያል።",
+  "wm_set_hr": "የሥራ ቦታ",
+  "wm_set_pj": "የፕሮጀክት ቦታ",
+  "wm_radius": "በዙሪያው ምን ያህል ይደርሳል፣ በሜትር",
+  "wm_way": "በመኪና ወደ ሌሎቹ ቦታዎች",
+  "wm_why_place": "ቦታውን ይጻፉ።",
+  "wm_why_radius": "ከ{from} እስከ {to} ሜትር ይጻፉ።"
  }
 }

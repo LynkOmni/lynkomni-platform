@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "f5e5e869b9015f3568d63a43187c210253b8c0a0e4de74e09abf2b9eeda40ca8",
+ "source_sha256": "24bb118639e7243d6ced74cff3f271f0938ffafad3a91ef0368b7bc6c4b975d3",
  "texts": {
   "agr_batches": "Achkaman apachisqakuna",
   "agr_bulk": "Achkaman apachiy",
@@ -1489,6 +1489,16 @@
   "wk_worker_seasonal": "Pachapaq llamk'aq",
   "wk_worker_volunteer": "Voluntario",
   "wk_workload": "Kay semanapa llamk'ay llasan",
-  "wk_works_everywhere": "Ima yaykusqa navegadorpipas, negocio aplicacionpipas llamk'an, internetwan mana internetwanpas."
+  "wk_works_everywhere": "Ima yaykusqa navegadorpipas, negocio aplicacionpipas llamk'an, internetwan mana internetwanpas.",
+  "wm_title_hr": "Llamkana kitikuna mapapi",
+  "wm_title_pj": "Ruray kitikuna mapapi",
+  "wm_rule_hr": "Sapa unanchaqa huk llamkana kitim, chaypi llamkaq runakunapa yupayninwan. Manam haykaqpas rikuchinchu runa maypi kasqanta.",
+  "wm_rule_pj": "Sapa unanchaqa huk ruraypa kitinmi. Muyuqa maykama chayasqanta rikuchin.",
+  "wm_set_hr": "Llamkana kiti",
+  "wm_set_pj": "Ruraypa kitin",
+  "wm_radius": "Maykama muyuriqninpi, metrukunapi",
+  "wm_way": "Carrowan huk kitikunaman",
+  "wm_why_place": "Kitita qillqay.",
+  "wm_why_radius": "{from} manta {to} metrukama qillqay."
  }
 }

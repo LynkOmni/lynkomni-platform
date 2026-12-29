@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "f5e5e869b9015f3568d63a43187c210253b8c0a0e4de74e09abf2b9eeda40ca8",
+ "source_sha256": "24bb118639e7243d6ced74cff3f271f0938ffafad3a91ef0368b7bc6c4b975d3",
  "texts": {
   "agr_batches": "Okuthunyelwe kwabaningi",
   "agr_bulk": "Thumela kwabaningi",
@@ -1489,6 +1489,16 @@
   "wk_worker_seasonal": "Owesizini",
   "wk_worker_volunteer": "Ivolontiya",
   "wk_workload": "Umthwalo womsebenzi waleli sonto",
-  "wk_works_everywhere": "Isebenza kunoma yisiphi isiphequluli esingenwe kuso nakuhlelo lokusebenza lwe-Business, ku-inthanethi nangaphandle kwayo."
+  "wk_works_everywhere": "Isebenza kunoma yisiphi isiphequluli esingenwe kuso nakuhlelo lokusebenza lwe-Business, ku-inthanethi nangaphandle kwayo.",
+  "wm_title_hr": "Izindawo zokusebenza kumephu",
+  "wm_title_pj": "Izindawo zamaphrojekthi kumephu",
+  "wm_rule_hr": "Uphawu ngalunye luyindawo yokusebenza nenani labantu abasebenza khona. Alukaze lubonise ukuthi umuntu ukuphi.",
+  "wm_rule_pj": "Uphawu ngalunye luyindawo yephrojekthi. Isiyingi sibonisa ukuthi ifika kuphi.",
+  "wm_set_hr": "Indawo yokusebenza",
+  "wm_set_pj": "Indawo yephrojekthi",
+  "wm_radius": "Ibanga elizungezile, ngamamitha",
+  "wm_way": "Ngemoto uya kwezinye izindawo",
+  "wm_why_place": "Bhala indawo.",
+  "wm_why_radius": "Bhala phakathi kwamamitha angu-{from} nangu-{to}."
  }
 }

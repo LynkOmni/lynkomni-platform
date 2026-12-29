@@ -390,7 +390,10 @@
     "route",
     "groups"
    ],
-   "state": "due"
+   "state": "built",
+   "screens": [
+    "ts/src/workmap.ts"
+   ]
   },
   "proj-map": {
    "service": "lynkproject",
@@ -402,7 +405,10 @@
     "measure",
     "offline"
    ],
-   "state": "due"
+   "state": "built",
+   "screens": [
+    "ts/src/workmap.ts"
+   ]
   },
   "vote-map": {
    "service": "lynkvote",

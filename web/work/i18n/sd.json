@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "f5e5e869b9015f3568d63a43187c210253b8c0a0e4de74e09abf2b9eeda40ca8",
+ "source_sha256": "24bb118639e7243d6ced74cff3f271f0938ffafad3a91ef0368b7bc6c4b975d3",
  "texts": {
   "agr_batches": "گڏيل موڪليل",
   "agr_bulk": "ڪيترن کي موڪليو",
@@ -1489,6 +1489,16 @@
   "wk_worker_seasonal": "موسمي",
   "wk_worker_volunteer": "رضاڪار",
   "wk_workload": "هن هفتي جو ڪم جو بار",
-  "wk_works_everywhere": "هر سائن ان ٿيل برائوزر ۽ Business ايپ ۾، آن لائن ۽ آف لائن ڪم ڪري ٿو."
+  "wk_works_everywhere": "هر سائن ان ٿيل برائوزر ۽ Business ايپ ۾، آن لائن ۽ آف لائن ڪم ڪري ٿو.",
+  "wm_title_hr": "نقشي تي ڪم جون جايون",
+  "wm_title_pj": "نقشي تي منصوبن جون جايون",
+  "wm_rule_hr": "هر نشان ڪم جي هڪ جاءِ ۽ اتي ڪم ڪندڙن جو تعداد آهي. اهو ڪڏهن به نٿو ڏيکاري ته ڪو ماڻهو ڪٿي آهي.",
+  "wm_rule_pj": "هر نشان هڪ منصوبي جي جاءِ آهي. دائرو ڏيکاري ٿو ته اها ڪيستائين آهي.",
+  "wm_set_hr": "ڪم جي جاءِ",
+  "wm_set_pj": "منصوبي جي جاءِ",
+  "wm_radius": "چوڌاري ڪيترو پري، ميٽرن ۾",
+  "wm_way": "گاڏيءَ ۾ ٻين جاين ڏانهن",
+  "wm_why_place": "جاءِ لکو.",
+  "wm_why_radius": "{from} کان {to} ميٽر لکو."
  }
 }

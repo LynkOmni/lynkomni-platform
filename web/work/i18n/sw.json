@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "f5e5e869b9015f3568d63a43187c210253b8c0a0e4de74e09abf2b9eeda40ca8",
+ "source_sha256": "24bb118639e7243d6ced74cff3f271f0938ffafad3a91ef0368b7bc6c4b975d3",
  "texts": {
   "agr_batches": "Zilizotumwa kwa wengi",
   "agr_bulk": "Tuma kwa wengi",
@@ -1489,6 +1489,16 @@
   "wk_worker_seasonal": "Wa msimu",
   "wk_worker_volunteer": "Anayejitolea",
   "wk_workload": "Mzigo wa kazi wiki hii",
-  "wk_works_everywhere": "Inafanya kazi katika kivinjari chochote kilichoingia na katika programu ya Business, mtandaoni na nje ya mtandao."
+  "wk_works_everywhere": "Inafanya kazi katika kivinjari chochote kilichoingia na katika programu ya Business, mtandaoni na nje ya mtandao.",
+  "wm_title_hr": "Mahali pa kazi kwenye ramani",
+  "wm_title_pj": "Maeneo ya miradi kwenye ramani",
+  "wm_rule_hr": "Kila alama ni mahali pa kazi na idadi ya watu wanaofanya kazi hapo. Haionyeshi kamwe mtu yuko wapi.",
+  "wm_rule_pj": "Kila alama ni eneo la mradi. Duara linaonyesha linafika wapi.",
+  "wm_set_hr": "Mahali pa kazi",
+  "wm_set_pj": "Eneo la mradi",
+  "wm_radius": "Umbali kuzunguka, kwa mita",
+  "wm_way": "Kwa gari kwenda maeneo mengine",
+  "wm_why_place": "Andika mahali.",
+  "wm_why_radius": "Andika mita {from} hadi {to}."
  }
 }

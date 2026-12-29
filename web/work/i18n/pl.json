@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "f5e5e869b9015f3568d63a43187c210253b8c0a0e4de74e09abf2b9eeda40ca8",
+ "source_sha256": "24bb118639e7243d6ced74cff3f271f0938ffafad3a91ef0368b7bc6c4b975d3",
  "texts": {
   "agr_batches": "Wysyłki zbiorcze",
   "agr_bulk": "Wyślij do wielu",
@@ -1489,6 +1489,16 @@
   "wk_worker_seasonal": "Sezonowy",
   "wk_worker_volunteer": "Wolontariusz",
   "wk_workload": "Obciążenie w tym tygodniu",
-  "wk_works_everywhere": "Działa w każdej zalogowanej przeglądarce i w aplikacji Business, online i offline."
+  "wk_works_everywhere": "Działa w każdej zalogowanej przeglądarce i w aplikacji Business, online i offline.",
+  "wm_title_hr": "Miejsca pracy na mapie",
+  "wm_title_pj": "Miejsca projektów na mapie",
+  "wm_rule_hr": "Każdy znak to miejsce pracy z liczbą osób, które tam pracują. Nigdy nie pokazuje, gdzie ktoś jest.",
+  "wm_rule_pj": "Każdy znak to miejsce projektu. Okrąg pokazuje, dokąd sięga.",
+  "wm_set_hr": "Miejsce pracy",
+  "wm_set_pj": "Miejsce projektu",
+  "wm_radius": "Jak daleko wokół, w metrach",
+  "wm_way": "Samochodem do innych miejsc",
+  "wm_why_place": "Wpisz miejsce.",
+  "wm_why_radius": "Wpisz od {from} do {to} metrów."
  }
 }

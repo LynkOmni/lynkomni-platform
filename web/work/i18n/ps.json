@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "f5e5e869b9015f3568d63a43187c210253b8c0a0e4de74e09abf2b9eeda40ca8",
+ "source_sha256": "24bb118639e7243d6ced74cff3f271f0938ffafad3a91ef0368b7bc6c4b975d3",
  "texts": {
   "agr_batches": "ډله ییز لېږل شوي",
   "agr_bulk": "ډېرو ته ولېږئ",
@@ -1489,6 +1489,16 @@
   "wk_worker_seasonal": "فصلي",
   "wk_worker_volunteer": "رضاکار",
   "wk_workload": "د دې اونۍ د کار بار",
-  "wk_works_everywhere": "په هر ننوتل شوي براوزر او د Business په اپلیکېشن کې، آنلاین او آفلاین کار کوي."
+  "wk_works_everywhere": "په هر ننوتل شوي براوزر او د Business په اپلیکېشن کې، آنلاین او آفلاین کار کوي.",
+  "wm_title_hr": "د کار ځایونه پر نقشه",
+  "wm_title_pj": "د پروژو ځایونه پر نقشه",
+  "wm_rule_hr": "هره نښه د کار یو ځای او هلته د کار کوونکو شمېر دی. هېڅکله نه ښيي چې یو کس چېرته دی.",
+  "wm_rule_pj": "هره نښه د یوې پروژې ځای دی. دایره ښيي چې تر کومه رسېږي.",
+  "wm_set_hr": "د کار ځای",
+  "wm_set_pj": "د پروژې ځای",
+  "wm_radius": "شاوخوا تر کومه، په مترو",
+  "wm_way": "نورو ځایونو ته په موټر کې",
+  "wm_why_place": "ځای ولیکئ.",
+  "wm_why_radius": "له {from} تر {to} مترو ولیکئ."
  }
 }

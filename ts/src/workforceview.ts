@@ -5,6 +5,8 @@
  *  only here from LynkHR's engine (ts/src/workforcelive.ts), held by the work pages (ts/src/workview.ts). Everything shown is the
  *  scope of the person working: never anyone outside it. Words live in web/work (prefix wf_). The host binds data-act (wk:wf:...)
  *  and data-in (wk:wf:...). */
+import type { PlaceBook } from "./placebook.js";
+import { WorkMap } from "./workmap.js";
 import { LiveWorkforce } from "./workforcelive.js";
 import type { Accrual, ChangeKind, Placed, UnitKind, WfRes } from "./workforcelive.js";
 import { WORKFORCE } from "./workforce.generated.js";
@@ -17,7 +19,7 @@ import { parseAmount } from "./enterprise.js";
 type Tf = (k: string, v?: Record<string, string | number>) => string;
 export interface WorkforceCtx { t: Tf; money: (minor: number) => string; icon: (id: string) => string; today: string;
   /** The business's own currency (LynkAcc's books, else its country's): sample and new positions are in it. */
-  currency: () => string }
+  currency: () => string; /** The place book every office page shares. */ places?: PlaceBook }
 export const WORKFORCE_PAGES = ["hr_org", "hr_changes", "hr_balances", "hr_hiring", "hr_cycles", "hr_skills"] as const;
 const WFV = WORKFORCE, WFHK = HR as unknown as { workers: string[]; leave: { kinds: string[] }; checklists: Record<string, { id: string; must: boolean }[]> };
 const wfEsc = (s: unknown): string => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -32,7 +34,10 @@ export class WorkforceView {
   pg = new DataGrid("wfp", [], 0); hg = new DataGrid("wfh", [], 0);
   private day: string;
   readonly E: LiveWorkforce;
-  constructor(private c: WorkforceCtx) { this.day = c.today; this.E = new LiveWorkforce(() => this.day); this.E.users = [{ id: "owner", role: "owner" }, { id: "hr", role: "hr" }, { id: "hr-de", role: "hr", countries: ["DE"] }]; }
+  /** Places of work on LynkMap: a unit's place, never a person's. */
+  readonly sites: WorkMap;
+  constructor(private c: WorkforceCtx) { this.day = c.today; this.E = new LiveWorkforce(() => this.day); this.E.users = [{ id: "owner", role: "owner" }, { id: "hr", role: "hr" }, { id: "hr-de", role: "hr", countries: ["DE"] }];
+    this.sites = new WorkMap({ t: c.t, ns: "wk:wf", slot: "wfMap", ...(c.places ? { places: c.places } : {}), kind: "hr", now: () => Math.floor(Date.now() / 1000), refs: () => { const l = this.scoped(this.day); return this.E.units.map((u) => { const n = l.filter((p) => p.unit === u.id).length; return { id: u.id, name: u.name, n, note: `${this.t("wf_col_people")}: ${n}` }; }); } }); }
   private t = (k: string, v?: Record<string, string | number>): string => this.c.t(k, v);
   private asOf(): string { const d = (this.f["asof"] ?? "").trim(); return /^\d{4}-\d{2}-\d{2}$/.test(d) ? d : this.day; }
 
@@ -125,7 +130,7 @@ export class WorkforceView {
       ${this.section("wf_people", ppl.length ? this.table(["wf_f_name", "wf_f_position", "wf_f_unit", "wf_col_manager", "wf_f_country", "wf_f_fte", "wf_f_kind"], ppl) : this.none())}
       ${this.section("wf_positions", this.table(["wf_f_position", "wf_f_unit", "wf_f_reports_to", "wf_f_fte", "wf_f_budget", "wf_col_state", "wf_col_holder", "of_col_action"], pos, [3, 4]))}
       ${this.section("wf_add_positions", `${this.grid("pg").html(this.c.t, wfEsc, "wk:wf:grid")}<div class="acl-acts">${this.btn("savepos", "acl_save", "primary")}</div>`, "wf_positions_rule")}
-      ${this.section("wf_units", this.table(["wf_f_name", "wf_f_kind", "wf_f_parent", "wf_f_cost_centre", "wf_col_people"], units, [4]))}${this.unitForm()}`;
+      ${this.section("wf_units", this.table(["wf_f_name", "wf_f_kind", "wf_f_parent", "wf_f_cost_centre", "wf_col_people"], units, [4]))}${this.unitForm()}${this.sites.html()}`;
   }
   private unitForm(): string {
     const kinds = WFV.org.unit_kinds.map((k) => [k, this.t(`wf_unit_${k}`)] as [string, string]), parents = this.E.units.map((u) => [u.id, u.name] as [string, string]);
@@ -283,6 +288,7 @@ export class WorkforceView {
       E.addPosition({ id: `${c}-M1`, title: this.t("wf_sample_manager"), unit: `${c}-T1`, reportsTo: `${c}-LEAD`, budget: 9_000_000, currency: this.c.currency(), courses: ["SEC-101"] }, "owner");
       for (let k = 1; k <= 3; k++) E.addPosition({ id: `${c}-S${k}`, title: this.t("wf_sample_engineer"), unit: `${c}-T1`, reportsTo: `${c}-M1`, budget: 6_500_000, currency: this.c.currency() }, "owner");
     }
+    this.sites.sample([["DE-T1", "Riverside", [-1_303_200, 36_848_600], null], ["IE-T1", "Northgate", [-1_283_600, 36_823_000], null]], "owner");
     const names: Record<string, string> = { "DE-LEAD": "Lena Fischer", "DE-M1": "Jonas Weber", "DE-S1": "Mia Schulz", "DE-S2": "Paul Wagner", "IE-LEAD": "Aoife Byrne", "IE-M1": "Cian Walsh", "IE-S1": "Niamh Kelly", "IE-S2": "Sean Murphy" };
     for (const [pos, name] of Object.entries(names)) E.hire({ ref: `E-${pos}`, name, kind: "permanent", day: `${y}-01-01`, position: pos, country: pos.slice(0, 2) }, "owner");
     E.setPolicy({ id: "POL-DE", country: "DE", week: ["mon", "tue", "wed", "thu", "fri"], holidays: [`${y}-10-03`, `${y}-12-25`, `${y}-12-26`], kinds: { annual: { perYear: 60, accrual: "upfront", carryCap: 20, waitingMonths: 0 }, sick: { perYear: 20, accrual: "upfront", carryCap: 0, waitingMonths: 0 } } }, "owner");
@@ -309,6 +315,7 @@ export class WorkforceView {
     const parts = a.split(":"), k = parts[2] ?? "", v = parts[3] ?? "", x = parts[4] ?? "", who = this.who, E = this.E, f = this.f;
     this.day = this.c.today;
     if (k !== "grid") this.note = null;
+    const map = this.sites.act(a, who); if (map) { this.note = map.note; return true; }
     if (k === "sample") { if (!E.units.length) this.loadSample(); }
     else if (k === "close") this.open = "";
     else if (k === "grid") { const g = this.gridById(v); if (g) { const n = g.act(parts.slice(3).join(":")); if (n > 0) this.note = { ok: true, text: this.t("of_grid_added", { n }) }; } }
@@ -387,7 +394,7 @@ export class WorkforceView {
     return all.find((x) => x.position === p?.reportsTo)?.country ?? all.find((x) => x.unit === p?.unit)?.country ?? E.policies[0]?.country ?? "";
   }
   input(key: string, value: string): boolean {
-    if (!key.startsWith("wk:wf:")) return false;
+    if (!key.startsWith("wk:wf:")) return false; if (this.sites.input(key, value)) return true;
     const rest = key.slice(6);
     if (rest === "who") { if (WF_SAMPLE_USERS.includes(value) || this.E.person(value)) this.who = value; }
     else if (rest.startsWith("f:")) this.f[rest.slice(2)] = value;

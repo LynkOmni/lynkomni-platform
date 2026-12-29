@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ar",
  "native": "العربية",
- "source_sha256": "f5e5e869b9015f3568d63a43187c210253b8c0a0e4de74e09abf2b9eeda40ca8",
+ "source_sha256": "24bb118639e7243d6ced74cff3f271f0938ffafad3a91ef0368b7bc6c4b975d3",
  "texts": {
   "agr_batches": "الإرسالات الجماعية",
   "agr_bulk": "إرسال إلى كثيرين",
@@ -1489,6 +1489,16 @@
   "wk_worker_seasonal": "موسمي",
   "wk_worker_volunteer": "متطوع",
   "wk_workload": "عبء العمل هذا الأسبوع",
-  "wk_works_everywhere": "يعمل في أي متصفح بعد تسجيل الدخول وفي تطبيق Business، متصلًا وغير متصل."
+  "wk_works_everywhere": "يعمل في أي متصفح بعد تسجيل الدخول وفي تطبيق Business، متصلًا وغير متصل.",
+  "wm_title_hr": "أماكن العمل على الخريطة",
+  "wm_title_pj": "مواقع المشاريع على الخريطة",
+  "wm_rule_hr": "كل علامة هي مكان عمل وعدد العاملين فيه. لا تُظهر أبدًا أين يوجد شخص.",
+  "wm_rule_pj": "كل علامة هي موقع مشروع. الدائرة تُظهر مداه.",
+  "wm_set_hr": "مكان العمل",
+  "wm_set_pj": "موقع المشروع",
+  "wm_radius": "المدى حوله بالأمتار",
+  "wm_way": "بالسيارة إلى الأماكن الأخرى",
+  "wm_why_place": "اكتب المكان.",
+  "wm_why_radius": "اكتب من {from} إلى {to} متر."
  }
 }

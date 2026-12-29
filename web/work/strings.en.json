@@ -1482,5 +1482,15 @@
  "agr_why_field_name": "Write field names in small letters with no spaces, such as start_day. Please change: {list}",
  "wk_assist_in_office": "These suggestions are kept in LynkAssist. Open LynkAssist to see them.",
  "wk_page_hr_assist": "LynkAssist suggestions",
- "wk_page_pj_assist": "LynkAssist suggestions"
+ "wk_page_pj_assist": "LynkAssist suggestions",
+ "wm_title_hr": "Places of work on the map",
+ "wm_title_pj": "Project sites on the map",
+ "wm_rule_hr": "Each mark is a place of work with the number of people who work there. It never shows where a person is.",
+ "wm_rule_pj": "Each mark is the site of a project. The circle shows how far it reaches.",
+ "wm_set_hr": "Place of work",
+ "wm_set_pj": "Project site",
+ "wm_radius": "How far around it, in metres",
+ "wm_way": "By car to the other places",
+ "wm_why_place": "Type the place.",
+ "wm_why_radius": "Type {from} to {to} metres."
 }

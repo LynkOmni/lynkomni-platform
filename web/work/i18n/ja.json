@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "f5e5e869b9015f3568d63a43187c210253b8c0a0e4de74e09abf2b9eeda40ca8",
+ "source_sha256": "24bb118639e7243d6ced74cff3f271f0938ffafad3a91ef0368b7bc6c4b975d3",
  "texts": {
   "agr_batches": "一括送信の履歴",
   "agr_bulk": "多くの人に送信",
@@ -1489,6 +1489,16 @@
   "wk_worker_seasonal": "季節労働",
   "wk_worker_volunteer": "ボランティア",
   "wk_workload": "今週の仕事量",
-  "wk_works_everywhere": "サインインしたどのブラウザーでも Business アプリでも、オンラインでもオフラインでも使えます。"
+  "wk_works_everywhere": "サインインしたどのブラウザーでも Business アプリでも、オンラインでもオフラインでも使えます。",
+  "wm_title_hr": "地図で見る勤務地",
+  "wm_title_pj": "地図で見る現場",
+  "wm_rule_hr": "印は勤務地と、そこで働く人数です。人がどこにいるかは決して表示しません。",
+  "wm_rule_pj": "印はプロジェクトの現場です。円は範囲を表します。",
+  "wm_set_hr": "勤務地",
+  "wm_set_pj": "プロジェクトの現場",
+  "wm_radius": "周りの範囲（メートル）",
+  "wm_way": "ほかの場所まで車で",
+  "wm_why_place": "場所を入力してください。",
+  "wm_why_radius": "{from}から{to}メートルで入力してください。"
  }
 }
