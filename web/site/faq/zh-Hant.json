@@ -101,6 +101,22 @@
   },
   {
    "@type": "Question",
+   "name": "設定這部裝置",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "幾個簡短的步驟，然後做一次會響鈴的測試。您可以隨時停止。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "把這部裝置交給別人",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "您的通知、聲音、選擇、草稿和登入會離開這部裝置。您的帳戶保持不變。"
+   }
+  },
+  {
+   "@type": "Question",
    "name": "選擇您的聲音",
    "acceptedAnswer": {
     "@type": "Answer",

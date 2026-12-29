@@ -101,6 +101,22 @@
   },
   {
    "@type": "Question",
+   "name": "Andaa kifaa hiki",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Hatua chache fupi, kisha jaribio linalolia. Unaweza kusimama wakati wowote."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Mpe mtu mwingine kifaa hiki",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Arifa zako, sauti, chaguo, rasimu na kuingia kwako vinaondoka kwenye kifaa hiki. Akaunti yako inabaki kama ilivyo."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Chagua sauti zako",
    "acceptedAnswer": {
     "@type": "Answer",

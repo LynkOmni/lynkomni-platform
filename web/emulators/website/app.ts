@@ -56,7 +56,7 @@ const installCard = (): string => {
   if (!lateReady()) { if (!noteAsked) { noteAsked = true; whenLate(() => redraw()); wantLate(); } return ""; }                    // this page alone asks for the later part; its other cards are there already
   const why = light().on && light().why !== "choice" ? light().why : null, to = NOTE.dayWas(why !== null, light().on ? "lite" : "full");
   if (to && !(NOTE.c.said["install_card"] ?? []).length) return late<typeof switchCardT>("switchCardHtml")(to, t);
-  if (APP.installed) return late<typeof installedT>("installedHtml")(t);
+  if (APP.installed) return late<typeof installedT>("installedHtml")(t, "site:app");
   const o = NOTE.installNow(why, APP.canInstall, { opened: true }); return o ? late<typeof installCardT>("installCardHtml")(NOTE, o, t, { qr: o.way === "qr" ? qrSvg("https://lynkomni.com/download", t("nx_i_qr"), esc) : "" }) : "";
 };
 const PRACTICE: DemoVote = madeLater((): DemoVote => new (late<typeof DemoVote>("DemoVote"))());                           // the demo vote: worked out on this device, never kept or sent

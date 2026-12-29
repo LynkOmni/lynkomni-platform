@@ -101,6 +101,22 @@
   },
   {
    "@type": "Question",
+   "name": "Configurer cet appareil",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Quelques étapes courtes, puis un essai qui sonne. Vous pouvez arrêter à tout moment."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Donner cet appareil à quelqu'un d'autre",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Vos notifications, vos sons, vos choix, vos brouillons et votre connexion quittent cet appareil. Votre compte reste tel quel."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Choisir vos sons",
    "acceptedAnswer": {
     "@type": "Answer",

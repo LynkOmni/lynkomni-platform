@@ -23297,6 +23297,110 @@
    "report": "ts/test/johnny_ntf.test.ts; project doc claude/lynkomni-notice-tasks.md"
   },
   {
+   "id": "NTF-61",
+   "title": "A new phone, set up in one go",
+   "does": "Not allowed yet 4 steps, allowed 5 with 1 done, then 3, 2, 1 and 0 left; a browser that cannot show notifications has 3.",
+   "products": [
+    "lynkid"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_ntf.test.ts; project doc claude/lynkomni-notice-tasks.md"
+  },
+  {
+   "id": "NTF-62",
+   "title": "The browser switched the notifications off by itself",
+   "does": "7 visits and 2 losses: told exactly for those 2, and never again once closed.",
+   "products": [
+    "lynkid"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_ntf.test.ts; project doc claude/lynkomni-notice-tasks.md"
+  },
+  {
+   "id": "NTF-63",
+   "title": "The page's own program failed",
+   "does": "1 order to 3 phones: 3 letters, 1 with the plain line the browser shows alone, 0 plain lines with the order's words; taking it back is silent.",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_ntf.py; project doc claude/lynkomni-notice-tasks.md"
+  },
+  {
+   "id": "NTF-64",
+   "title": "A phone that will be too old on 30 June",
+   "does": "Opened every day for 8 months: told 8 times, the first 183 days before, then every 30 days, the last one after the day.",
+   "products": [
+    "lynkid"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_ntf.py; project doc claude/lynkomni-notice-tasks.md"
+  },
+  {
+   "id": "NTF-65",
+   "title": "Two days abroad on an expensive line",
+   "does": "9 looks: 2 offers, ended once by Wi-Fi, never offered again the same day, and 0 offers at home.",
+   "products": [
+    "lynkid"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_ntf.py; project doc claude/lynkomni-notice-tasks.md"
+  },
+  {
+   "id": "NTF-66",
+   "title": "The shop's phone goes to a new helper",
+   "does": "3 sales not sent hold everything; once they are out, 6 parts leave in order and one refusal stops none of the other 5.",
+   "products": [
+    "lynkpos"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_ntf.test.ts; project doc claude/lynkomni-notice-tasks.md"
+  },
+  {
+   "id": "NTF-67",
+   "title": "Four phones at one counter",
+   "does": "10 orders ring 10 times on one cashier's phone and 0 on the other two; a leak rings on all 4; a silent phone is passed over after 90 seconds.",
+   "products": [
+    "lynkpos"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_ntf.test.ts; project doc claude/lynkomni-notice-tasks.md"
+  },
+  {
+   "id": "NTF-68",
+   "title": "What the copy icon may take from the top bar",
+   "does": "8 lines: 3 may be copied, 5 may not (a sign-in code, a payout, a clinic's order, a look-alike link and a locked screen).",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_ntf.py; project doc claude/lynkomni-notice-tasks.md"
+  },
+  {
    "id": "MSH-01",
    "title": "A sale reaches the cloud over seven devices in a row, and the answer comes back",
    "does": "A sale reaches the cloud over seven devices in a row, and the answer comes back",

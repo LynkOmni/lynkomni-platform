@@ -101,6 +101,22 @@
   },
   {
    "@type": "Question",
+   "name": "Ṣètò ẹ̀rọ yìí",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Àwọn ìgbésẹ̀ kúkúrú díẹ̀, lẹ́yìn náà ìdánwò kan tó ń dún. Ẹ lè dúró nígbàkigbà."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Fún ẹlòmíràn ní ẹ̀rọ yìí",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ìfitónilétí, ohùn, àṣàyàn, àkọsílẹ̀ àti ìwọlé yín ń kúrò lórí ẹ̀rọ yìí. Àkáǹtì yín dúró bó ṣe wà."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Yan àwọn ohùn yín",
    "acceptedAnswer": {
     "@type": "Answer",

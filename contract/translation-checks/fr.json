@@ -934,6 +934,7 @@
     "voice"
    ],
    "date": "2026-12-29",
+<<<<<<< HEAD
    "fingerprint": "e7e85bf6995c5b730a52e3e7182ac5c4e5516b465e2bf3cad3107c785afb3b90",
    "retranslated": 293,
    "texts": 293
@@ -951,6 +952,11 @@
    "fingerprint": "cf572160175c7fd84d7ffb147a49988f42589ff97be45de39986f4059d1ce42a",
    "retranslated": 143,
    "texts": 143
+=======
+   "fingerprint": "5cec2415f7e39d84d95c57e63c74534a74804e75b5b92f3f46b58ac8e54f2d93",
+   "retranslated": 6,
+   "texts": 284
+>>>>>>> 4544c9cc6b11350bd32f3c171c9ebb878c1b42d9
   },
   "ideas": {
    "checks": [
@@ -2197,6 +2203,20 @@
    "fingerprint": "c44a0321e94c8baece82e3424bf5dd1034f6f0f8474a444d764f34452393f946",
    "retranslated": 1484,
    "texts": 1484
+  },
+  "notice": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-29",
+   "fingerprint": "2dc3a341daa1112c6e1588b5bdd0b45f70c6068fed7eedda57fda656ae4120eb",
+   "retranslated": 30,
+   "texts": 166
   }
  },
  "voice": "vous (polite form)"

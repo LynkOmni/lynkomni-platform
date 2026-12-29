@@ -101,6 +101,22 @@
   },
   {
    "@type": "Question",
+   "name": "Kay dispositivota wakichiy",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Iskay kimsa huch'uy puriykuna, chaymanta waqaq malliy. Mayk'aqpas sayayta atinki."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Kay dispositivota huk runaman quy",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Willayniykikuna, uyariykuna, akllasqaykikuna, borradorniykikuna, yaykusqaykipas kay dispositivomanta lluqsinku. Cuentayki kasqanpi qhipan."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Uyariykunaykita akllay",
    "acceptedAnswer": {
     "@type": "Answer",

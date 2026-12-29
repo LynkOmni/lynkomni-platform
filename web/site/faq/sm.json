@@ -101,6 +101,22 @@
   },
   {
    "@type": "Question",
+   "name": "Seti lenei masini",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ni nai laasaga pupuu, sosoo ai ma se faʻataʻitaʻiga e tatagi. E mafai ona e taofi i soʻo se taimi."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Avatu lenei masini i se isi tagata",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "O au faʻasilasilaga, leo, filifiliga, tusiga e leʻi uma ma lau saini i totonu e ō ese mai lenei masini. E tumau pea lau teugatupe e pei ona iai."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Filifili au leo",
    "acceptedAnswer": {
     "@type": "Answer",

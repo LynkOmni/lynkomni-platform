@@ -101,6 +101,22 @@
   },
   {
    "@type": "Question",
+   "name": "Sediakan peranti ini",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Beberapa langkah ringkas, kemudian ujian yang berbunyi. Anda boleh berhenti pada setiap masa."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Beri peranti ini kepada orang lain",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Pemberitahuan, bunyi, pilihan, draf dan log masuk anda meninggalkan peranti ini. Akaun anda kekal seperti sedia ada."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Pilih bunyi anda",
    "acceptedAnswer": {
     "@type": "Answer",

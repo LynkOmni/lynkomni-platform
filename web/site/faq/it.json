@@ -101,6 +101,22 @@
   },
   {
    "@type": "Question",
+   "name": "Configura questo dispositivo",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Pochi passi brevi, poi una prova che suona. Può fermarsi in qualsiasi momento."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Dai questo dispositivo a un'altra persona",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Le Sue notifiche, i suoni, le scelte, le bozze e l'accesso lasciano questo dispositivo. Il Suo account resta com'è."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Scelga i Suoi suoni",
    "acceptedAnswer": {
     "@type": "Answer",

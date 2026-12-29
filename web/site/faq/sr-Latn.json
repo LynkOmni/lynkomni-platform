@@ -101,6 +101,22 @@
   },
   {
    "@type": "Question",
+   "name": "Podesite ovaj uređaj",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Nekoliko kratkih koraka, pa proba koja zvoni. Možete stati u svakom trenutku."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Dajte ovaj uređaj nekom drugom",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Vaša obaveštenja, zvuci, izbori, nacrti i prijava napuštaju ovaj uređaj. Vaš nalog ostaje kakav jeste."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Izaberite svoje zvukove",
    "acceptedAnswer": {
     "@type": "Answer",

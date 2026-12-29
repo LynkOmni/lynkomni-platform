@@ -101,6 +101,22 @@
   },
   {
    "@type": "Question",
+   "name": "Siapkan perangkat ini",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Beberapa langkah singkat, lalu uji coba yang berbunyi. Anda dapat berhenti kapan saja."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Berikan perangkat ini kepada orang lain",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Notifikasi, suara, pilihan, draf, dan sesi masuk Anda meninggalkan perangkat ini. Akun Anda tetap seperti adanya."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Pilih suara Anda",
    "acceptedAnswer": {
     "@type": "Answer",

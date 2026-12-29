@@ -101,6 +101,22 @@
   },
   {
    "@type": "Question",
+   "name": "إعداد هذا الجهاز",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "بضع خطوات قصيرة، ثم تجربة ترن. يمكنك التوقف في أي وقت."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "أعطِ هذا الجهاز لشخص آخر",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "تغادر إشعاراتك وأصواتك واختياراتك ومسوداتك وتسجيل دخولك هذا الجهاز. يبقى حسابك كما هو."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "اختر أصواتك",
    "acceptedAnswer": {
     "@type": "Answer",

@@ -101,6 +101,22 @@
   },
   {
    "@type": "Question",
+   "name": "ይህን መሣሪያ ያዘጋጁ",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "ጥቂት አጭር እርምጃዎች፣ ከዚያ የሚደውል ሙከራ። በማንኛውም ጊዜ ማቆም ይችላሉ።"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "ይህን መሣሪያ ለሌላ ሰው ይስጡ",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "ማሳወቂያዎችዎ፣ ድምፆችዎ፣ ምርጫዎችዎ፣ ረቂቆችዎ እና መግቢያዎ ከዚህ መሣሪያ ይወጣሉ። መለያዎ እንዳለ ይቆያል።"
+   }
+  },
+  {
+   "@type": "Question",
    "name": "ድምፆችዎን ይምረጡ",
    "acceptedAnswer": {
     "@type": "Answer",

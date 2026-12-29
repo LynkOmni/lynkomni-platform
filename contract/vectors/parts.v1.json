@@ -44061,6 +44061,20 @@
     "source": "catalog/help.v1.json"
    },
    {
+    "id": "help-set_device",
+    "topic": "how_to",
+    "q": "Set up this device",
+    "a": "A few short steps, then a test that rings. You can stop at any time. You find it in your account.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-give_device",
+    "topic": "how_to",
+    "q": "Give this device to someone else",
+    "a": "Your notifications, sounds, choices, drafts and sign-in leave this device. Your account stays as it is. You find it in your account.",
+    "source": "catalog/help.v1.json"
+   },
+   {
     "id": "help-sounds_choose",
     "topic": "how_to",
     "q": "Choose your sounds",
@@ -45682,6 +45696,20 @@
     "topic": "how_to",
     "q": "هل تصل الإشعارات إلى هذا الجهاز؟",
     "a": "لم يصل شيء؟ انظر في إعدادات الجهاز إلى الإشعارات ووضع التركيز وتوفير البطارية. لا يستطيع هذا المتصفح عرض الإشعارات. يستخدم LynkOmni الجرس والبريد الإلكتروني ورقمًا على علامة التبويب وصوتًا ما دامت الصفحة مفتوحة.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-set_device",
+    "topic": "how_to",
+    "q": "إعداد هذا الجهاز",
+    "a": "بضع خطوات قصيرة، ثم تجربة ترن. يمكنك التوقف في أي وقت. تجده في حسابك.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-give_device",
+    "topic": "how_to",
+    "q": "أعطِ هذا الجهاز لشخص آخر",
+    "a": "تغادر إشعاراتك وأصواتك واختياراتك ومسوداتك وتسجيل دخولك هذا الجهاز. يبقى حسابك كما هو. تجده في حسابك.",
     "source": "catalog/help.v1.json"
    },
    {
@@ -47308,6 +47336,20 @@
     "source": "catalog/help.v1.json"
    },
    {
+    "id": "help-set_device",
+    "topic": "how_to",
+    "q": "この端末を設定する",
+    "a": "短い手順がいくつかあり、最後に音が鳴るテストをします。いつでもやめられます。 アカウントの中にあります。",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-give_device",
+    "topic": "how_to",
+    "q": "この端末をほかの人に渡す",
+    "a": "あなたの通知、音、設定、下書き、サインインがこの端末からなくなります。アカウントはそのまま残ります。 アカウントの中にあります。",
+    "source": "catalog/help.v1.json"
+   },
+   {
     "id": "help-sounds_choose",
     "topic": "how_to",
     "q": "音を選ぶ",
@@ -48928,6 +48970,20 @@
     "topic": "how_to",
     "q": "Les notifications arrivent-elles sur cet appareil ?",
     "a": "Rien n'est arrivé ? Regardez dans les réglages de l'appareil les notifications, le mode concentration et l'économie de batterie. Ce navigateur ne peut pas afficher de notifications. LynkOmni utilise la cloche, l'e-mail, un nombre sur l'onglet et un son tant que la page est ouverte.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-set_device",
+    "topic": "how_to",
+    "q": "Configurer cet appareil",
+    "a": "Quelques étapes courtes, puis un essai qui sonne. Vous pouvez arrêter à tout moment. Vous le trouvez dans votre compte.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-give_device",
+    "topic": "how_to",
+    "q": "Donner cet appareil à quelqu'un d'autre",
+    "a": "Vos notifications, vos sons, vos choix, vos brouillons et votre connexion quittent cet appareil. Votre compte reste tel quel. Vous le trouvez dans votre compte.",
     "source": "catalog/help.v1.json"
    },
    {
@@ -50554,6 +50610,20 @@
     "source": "catalog/help.v1.json"
    },
    {
+    "id": "help-set_device",
+    "topic": "how_to",
+    "q": "Andaa kifaa hiki",
+    "a": "Hatua chache fupi, kisha jaribio linalolia. Unaweza kusimama wakati wowote. Unaipata kwenye akaunti yako.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-give_device",
+    "topic": "how_to",
+    "q": "Mpe mtu mwingine kifaa hiki",
+    "a": "Arifa zako, sauti, chaguo, rasimu na kuingia kwako vinaondoka kwenye kifaa hiki. Akaunti yako inabaki kama ilivyo. Unaipata kwenye akaunti yako.",
+    "source": "catalog/help.v1.json"
+   },
+   {
     "id": "help-sounds_choose",
     "topic": "how_to",
     "q": "Chagua sauti zako",
@@ -52177,6 +52247,20 @@
     "source": "catalog/help.v1.json"
    },
    {
+    "id": "help-set_device",
+    "topic": "how_to",
+    "q": "设置这台设备",
+    "a": "几个简短的步骤，然后做一次会响铃的测试。您可以随时停止。 您可以在自己的账户中找到。",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-give_device",
+    "topic": "how_to",
+    "q": "把这台设备交给别人",
+    "a": "您的通知、声音、选择、草稿和登录会离开这台设备。您的账户保持不变。 您可以在自己的账户中找到。",
+    "source": "catalog/help.v1.json"
+   },
+   {
     "id": "help-sounds_choose",
     "topic": "how_to",
     "q": "选择您的声音",
@@ -53797,6 +53881,20 @@
     "topic": "how_to",
     "q": "क्या सूचनाएँ इस डिवाइस तक पहुँचती हैं?",
     "a": "कुछ नहीं आया? डिवाइस की सेटिंग में सूचनाएँ, फ़ोकस मोड और बैटरी बचत देखें। यह ब्राउज़र सूचनाएँ नहीं दिखा सकता। LynkOmni घंटी, ईमेल, टैब पर एक संख्या और पेज खुला रहने तक ध्वनि का उपयोग करता है।",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-set_device",
+    "topic": "how_to",
+    "q": "इस डिवाइस को सेट करें",
+    "a": "कुछ छोटे चरण, फिर एक जाँच जो बजती है। आप कभी भी रुक सकते हैं। यह आपको अपने खाते में मिलेगा।",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-give_device",
+    "topic": "how_to",
+    "q": "यह डिवाइस किसी और को दें",
+    "a": "आपकी सूचनाएँ, ध्वनियाँ, पसंद, ड्राफ़्ट और साइन-इन इस डिवाइस से हट जाते हैं। आपका खाता जैसा है वैसा ही रहता है। यह आपको अपने खाते में मिलेगा।",
     "source": "catalog/help.v1.json"
    },
    {

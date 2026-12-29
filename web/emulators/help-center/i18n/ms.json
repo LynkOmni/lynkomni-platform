@@ -4,7 +4,11 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
+<<<<<<< HEAD
  "source_sha256": "b9ac7f3e03fc0b26d26a0d390e818d3f9dad41f73dc1668424fc9eefab7bf474",
+=======
+ "source_sha256": "aa2047853f1d6086ee7a294ffac76e007e534d6c4503182ad4886dd0d99c147d",
+>>>>>>> 4544c9cc6b11350bd32f3c171c9ebb878c1b42d9
  "texts": {
   "ah_a": "Dengan sendirinya: hanya perkara kecil yang tidak memudaratkan.",
   "ah_b": "Selepas anda menekan {confirm}: perubahan pada kerja anda.",
@@ -84,6 +88,9 @@
   "hp_a_free_space_s": "Buka Storan dalam aplikasi dan buang perkhidmatan yang tidak digunakan.",
   "hp_a_free_space_t": "Bagaimana mengosongkan ruang pada telefon saya?",
   "hp_a_free_space_w": "telefon saya penuh / storan penuh / aplikasi terlalu besar",
+  "hp_a_give_device_b1": "Anda menemuinya dalam akaun anda.",
+  "hp_a_give_device_s": "Pemberitahuan, bunyi, pilihan, draf dan log masuk anda meninggalkan peranti ini. Akaun anda kekal seperti sedia ada.",
+  "hp_a_give_device_t": "Beri peranti ini kepada orang lain",
   "hp_a_human_review_b1": "Anda melihat peraturan, fakta dan sebabnya. LynkAssist tidak pernah membuat keputusan tentang seseorang.",
   "hp_a_human_review_s": "Ya. Anda dijawab oleh orang yang tidak terlibat dalam keputusan itu.",
   "hp_a_human_review_t": "Bolehkah manusia menyemak semula keputusan tentang saya?",
@@ -159,6 +166,9 @@
   "hp_a_safer_betting_s": "Tetapkan sebelum bermula berapa banyak wang dan masa yang anda sanggup hilang, dan berhenti apabila mencapainya.",
   "hp_a_safer_betting_t": "Bagaimana mengawal pertaruhan?",
   "hp_a_safer_betting_w": "saya terlalu banyak bertaruh / berhenti bertaruh / hadkan pertaruhan saya",
+  "hp_a_set_device_b1": "Anda menemuinya dalam akaun anda.",
+  "hp_a_set_device_s": "Beberapa langkah ringkas, kemudian ujian yang berbunyi. Anda boleh berhenti pada setiap masa.",
+  "hp_a_set_device_t": "Sediakan peranti ini",
   "hp_a_sounds_choose_b1": "Apabila LynkOmni ditutup, pelayar memainkan bunyi standard peranti. Bunyi anda sendiri dimainkan selagi LynkOmni terbuka.",
   "hp_a_sounds_choose_s": "LynkOmni menggunakan bunyi peranti ini sendiri. Pilih bunyi untuk setiap kumpulan dan ubah mengikut kehendak anda. Bunyi anda kekal pada peranti ini.",
   "hp_a_sounds_choose_t": "Pilih bunyi anda",

@@ -12,7 +12,7 @@ import type { T } from "./shell.js";
 const NC_KEY = "lynkomni.notice.v1";
 export const ncEsc = (s: string): string => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 export const ncNow = (): number => Math.floor(Date.now() / 1000);
-export interface NoticeChoices { much: HowMuch; quiet: QuietTime[]; discreet: boolean; simple: boolean; said: Record<string, number[]>; visits: number; last_visit: number; arrived: number | null; weak: [number, boolean][] }
+export interface NoticeChoices { much: HowMuch; quiet: QuietTime[]; discreet: boolean; simple: boolean; said: Record<string, number[]>; visits: number; last_visit: number; arrived: number | null; weak: [number, boolean][]; /** One device from setting up to giving away (ts/src/noticedevices.ts DeviceKept). */ device?: { was?: "granted" | "denied" | "ask" | null; lost?: number; sounds?: boolean; privacy?: boolean; day?: string | null; day_said?: string; old_said?: string } }
 export function loadNotice(): NoticeChoices {
   const d: NoticeChoices = { much: "everything", quiet: [], discreet: false, simple: false, said: {}, visits: 0, last_visit: 0, arrived: null, weak: [] };
   try { const k = JSON.parse(keptValue(NC_KEY) ?? "{}") as Partial<NoticeChoices>; return k && typeof k === "object" ? { ...d, ...k, quiet: Array.isArray(k.quiet) ? k.quiet.slice(0, NOTICE_PERSON.quiet_most) : [], said: k.said && typeof k.said === "object" ? k.said : {} } : d; } catch { return d; }
@@ -26,7 +26,10 @@ export class InstallHost {
     if (ncNow() - this.c.last_visit > 1800) { this.c.visits += 1; }                       // a visit is a return after half an hour
     this.c.last_visit = ncNow(); this.keep();
   }
-  keep(): void { keepValue(NC_KEY, JSON.stringify(this.c)); }
+  private gone = false;
+  keep(): void { if (!this.gone) keepValue(NC_KEY, JSON.stringify(this.c)); }
+  /** The device is given to someone else: nothing of the person stays here or is written again by this page. */
+  forget(): void { this.gone = true; keepValue(NC_KEY, null); this.c = loadNotice(); }
   /** Whether this device was weak today (catalog/lite.v1.json, worked out here and never sent); three such days in a row offer the other LynkOmni once. */
   dayWas(weak: boolean, installed: "full" | "lite"): "full" | "lite" | null {
     const day = Math.floor(ncNow() / 86400); this.c.weak = [...this.c.weak.filter(([d]) => d !== day), [day, weak] as [number, boolean]].slice(-NOTICE_OUT.install.switch.days); this.keep();
@@ -55,4 +58,5 @@ export function installCardHtml(h: InstallHost, offer: InstallOffer, t: T, o: { 
 }
 /** Later, once: the other LynkOmni when the device has changed (points 59 and 60); nothing is lost. */
 export const switchCardHtml = (to: "full" | "lite", t: T): string => `<section class="nx-card"><p>${ncEsc(to === "lite" ? t("nx_i_to_lite") : t("nx_i_to_full"))}</p><div class="nx-row"><button type="button" class="nx-btn" data-act="nc:switch:${to}">${ncEsc(t("nx_i_change"))}</button><button type="button" class="nx-btn" data-act="nc:notnow">${ncEsc(t("nx_i_not_now"))}</button></div></section>`;
-export const installedHtml = (t: T): string => `<p role="status">${ncEsc(t("nx_i_have"))}</p>`;
+/** LynkOmni is on this device. open: the act that leads to the app, where Set up this device stands (point 142). */
+export const installedHtml = (t: T, open = ""): string => `<p role="status">${ncEsc(t("nx_i_have"))}</p>${open ? `<div class="nx-row"><button type="button" class="nx-btn" data-act="${ncEsc(open)}">${ncEsc(t("nx_d_set"))}</button></div>` : ""}`;

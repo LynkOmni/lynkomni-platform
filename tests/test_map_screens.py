@@ -1,7 +1,12 @@
 """Johnny's twenty LynkMap tasks (MAP-01 to MAP-20) done on the real screen, by the same buttons a person presses, with the internet
 switched off (MAP, owner 24 December 2026). ts/test/johnny_map.test.ts proves the engine with figures worked by hand; this proves that
 each task can be done and is answered on the page. The town, the vehicles and the shops are samples. CI layout job."""
+<<<<<<< HEAD
 import math, os, re, sys, time, unittest
+=======
+from tests.waits import until
+import math, os, re, unittest
+>>>>>>> 4544c9cc6b11350bd32f3c171c9ebb878c1b42d9
 
 try:
     from playwright.sync_api import sync_playwright
@@ -269,7 +274,7 @@ class WhenLocationIsOff(unittest.TestCase):
             pg = b.new_page(viewport={"width": 1400, "height": 1000})
             pg.on("pageerror", lambda e: errs.append(str(e)[:300]))
             pg.goto("file://" + PAGE.replace("map-app", "owner-web"))
-            pg.wait_for_function("()=>globalThis.__lynkLate")   # the office pages are the page's later part
+            until(pg, "()=>globalThis.__lynkLate")   # the office pages are the page's later part
             pg.wait_for_timeout(500)
             pg.context.set_offline(True)
             pg.evaluate("()=>document.querySelector('#stateButtons [data-state=\"fcm:map\"]').click()")
@@ -310,7 +315,7 @@ class WhenLocationIsOff(unittest.TestCase):
             pg = b.new_page(viewport={"width": 1400, "height": 1000})
             pg.on("pageerror", lambda e: errs.append(str(e)[:300]))
             pg.goto("file://" + PAGE.replace("map-app", "owner-web"))
-            pg.wait_for_function("()=>globalThis.__lynkLate")
+            until(pg, "()=>globalThis.__lynkLate")
             pg.wait_for_timeout(500)
             pg.context.set_offline(True)
             for page, slot, act, sample in (("crm_visits", "sdMap", "of:sd:mspot", "of:sd:sample"), ("tc_shipments", "tcMap", "of:tc:mspot", "of:tc:sample"),
@@ -342,7 +347,7 @@ class WhenLocationIsOff(unittest.TestCase):
             pg = ctx.new_page()
             pg.on("pageerror", lambda e: errs.append(str(e)[:300]))
             pg.goto("file://" + PAGE.replace("map-app", "owner-web"))
-            pg.wait_for_function("()=>globalThis.__lynkLate")
+            until(pg, "()=>globalThis.__lynkLate")
             pg.wait_for_timeout(500)
             ctx.set_offline(True)
 
@@ -399,7 +404,7 @@ class WhenLocationIsOff(unittest.TestCase):
             pg = ctx.new_page()
             pg.on("pageerror", lambda e: errs.append(str(e)[:300]))
             pg.goto("file://" + PAGE.replace("map-app", "owner-web"))
-            pg.wait_for_function("()=>globalThis.__lynkLate")
+            until(pg, "()=>globalThis.__lynkLate")
             pg.wait_for_timeout(500)
             ctx.set_offline(True)
 

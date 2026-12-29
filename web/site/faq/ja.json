@@ -101,6 +101,22 @@
   },
   {
    "@type": "Question",
+   "name": "この端末を設定する",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "短い手順がいくつかあり、最後に音が鳴るテストをします。いつでもやめられます。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "この端末をほかの人に渡す",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "あなたの通知、音、設定、下書き、サインインがこの端末からなくなります。アカウントはそのまま残ります。"
+   }
+  },
+  {
+   "@type": "Question",
    "name": "音を選ぶ",
    "acceptedAnswer": {
     "@type": "Answer",
