@@ -47,7 +47,7 @@ def text_of(body, headers):
 
 
 class QueryCheck:
-    TABLES = ("qy_run", "qy_part", "qy_part_found", "qy_listed", "qy_found", "qy_title", "qy_inside", "qy_print", "qy_own", "qy_aside", "qy_web", "qy_rule", "qy_rulehit")
+    TABLES = ("qy_run", "qy_part", "qy_part_found", "qy_listed", "qy_found", "qy_title", "qy_inside", "qy_print", "qy_own", "qy_aside", "qy_web", "qy_rule", "qy_rulehit", "qy_scope")
 
     def __init__(s, cloud, reader=node, drawer=None):
         s.q, s.db, s.reader, s.drawer = cloud, cloud.db, reader, drawer
@@ -63,6 +63,7 @@ class QueryCheck:
         create table if not exists qy_own(id integer primary key, owner text, site text, address text, path text, day text, what text, was text, now text);
         create table if not exists qy_aside(owner text, site text, id text, page text, why text, who text, at integer, primary key(owner, site, id, page));
         create table if not exists qy_rule(id integer primary key, owner text, site text, part text, how text, words text, at integer, seen integer default 0, unique(owner, site, part, how, words));
+        create table if not exists qy_scope(owner text, site text, leave text, most integer, every text, primary key(owner, site));
         create table if not exists qy_rulehit(owner text, site text, rule integer, address text, broken integer, primary key(owner, site, rule, address)) without rowid;
         create table if not exists qy_web(owner text, site text, address text, path text, links integer, taps integer, title text, about text, own_title text, own_about text, picture text, primary key(owner, site, address)) without rowid;
         create index if not exists qy_own_day on qy_own(owner, site, day, what);
@@ -82,6 +83,8 @@ class QueryCheck:
         left = s.q.left(owner, t)
         if not left or site not in s.q.within(owner): raise ValueError("plan_limit")
         i = s.db.execute("insert into qy_run(owner, site, began, most, facts) values(?,?,?,?,?)", (owner, site, t, left, json.dumps({"known": True} if s.db.execute("select 1 from qy_print where owner=? and site=?", (owner, site)).fetchone() else {}))).lastrowid
+        most = s.scope(owner, site)["most"]
+        if most and most < left: s.db.execute("update qy_run set most=? where id=?", (most, i)); left = most
         u = urllib.parse.urlsplit(front); host, other = u.hostname, u.hostname[4:] if u.hostname.startswith("www.") else "www." + u.hostname
         s._probe(owner, site, t, robots=front + "robots.txt", llms=front + "llms.txt", unknown=f"{front}lynk-{secrets.token_hex(8)}", http=f"http://{host}/" if u.scheme == "https" else None, host=f"{u.scheme}://{other}/")
         s._add(owner, site, i, left, [front], t); s.db.commit()
@@ -93,9 +96,10 @@ class QueryCheck:
 
     def _add(s, owner, site, run, most, addresses, t):
         """New addresses of this website, each once in a check and never more than the plan holds. One path with endless extras is cut short."""
-        n = s.db.execute("select count(*) from qy_part where run=?", (run,)).fetchone()[0]
+        n = s.db.execute("select count(*) from qy_part where run=?", (run,)).fetchone()[0]; leave = tuple(s.scope(owner, site)["leave"])
         for a in addresses:
             if n >= most: return
+            if leave and (urllib.parse.urlsplit(a).path or "/").startswith(leave) and a != s.q._site(owner, site)["front"]: continue
             if s.q.host_of(a) != site or len(a) > Q.ROBOT["address_max"]: continue
             p, _, extra = a.partition("?")
             if extra and s.db.execute("select count(*) from qy_part where run=? and address>=? and address<?", (run, p + "?", p + "@")).fetchone()[0] >= SAME_PATH: continue
@@ -218,6 +222,22 @@ class QueryCheck:
             out.append({"day": day, "what": what, "n": n, "pages": pages, "visits": visits})
         return out
 
+    # ---- what a check reads (through query_keep.apply)
+    def scope(s, owner, site):
+        r = s.db.execute("select leave, most, every from qy_scope where owner=? and site=?", (owner, site)).fetchone(); return {"leave": json.loads(r[0]), "most": r[1], "every": r[2]} if r else {"leave": [], "most": None, "every": "week"}
+
+    def _scope(s, owner, d, at, now):
+        site, R = s.q.keep._own(owner, d["site"]), Q.REG["scope"]; l = [str(x).strip() for x in d["leave"]] if isinstance(d["leave"], list) else None
+        if l is None or len(l) > R["leave_most"] or any(not x.startswith("/") or len(x) > R["letters"] or x == "/" for x in l) or d["every"] not in R["every"] or not (d["most"] is None or Q.REG["plans"] and type(d["most"]) is int and 1 <= d["most"] <= 1_000_000): raise Refused("not_complete")
+        s.db.execute("insert or replace into qy_scope values(?,?,?,?,?)", (owner, site, json.dumps(l), d["most"], d["every"])); s._left_out(owner, site); return site
+
+    def _left_out(s, owner, site):
+        """Findings on pages the business leaves out go away."""
+        leave = tuple(s.scope(owner, site)["leave"]); front = s.q._site(owner, site)["front"]
+        if not leave: return
+        gone = [p for p, in s.db.execute("select distinct page from qy_found where owner=? and site=?", (owner, site)) if p != front and (urllib.parse.urlsplit(p).path or "/").startswith(leave)]
+        s.db.executemany("delete from qy_found where owner=? and site=? and page=?", [(owner, site, p) for p in gone]); s.db.executemany("delete from qy_rulehit where owner=? and site=? and address=?", [(owner, site, p) for p in gone])
+
     # ---- a business's own checks (through query_keep.apply)
     def _rule(s, owner, d, at, now):
         site, R = s.q.keep._own(owner, d["site"]), Q.REG["rules"]; part, words = d["part"].strip(), " ".join(d["words"].split())
@@ -316,7 +336,7 @@ class QueryCheck:
             s.db.execute("insert into qy_found values(?,?,?,?,?,?,?,?,?,0,?) on conflict do update set about=excluded.about, level=excluded.level, last_seen=excluded.last_seen, times_back=times_back+(state='fixed'), state=excluded.state, place=excluded.place", (owner, site, f["page"], f["id"], json.dumps(f), f["level"], t, t, state, place))
         for (p, i), st in old.items():
             if st != "fixed" and (p, i) not in here and p in read: n["fixed"] += st == "open"; s.db.execute("update qy_found set state='fixed' where owner=? and site=? and page=? and id=?", (owner, site, p, i))
-        s.db.execute("update qy_run set ended=?, health=?, asked=?, pages=?, new=?, fixed=?, back=?, facts=? where id=?", (t, res["health"], res["asked"], len(pages), n["new"], n["fixed"], n["back"], json.dumps({"lost": lost}), run)); s._health(owner, site)
+        s.db.execute("update qy_run set ended=?, health=?, asked=?, pages=?, new=?, fixed=?, back=?, facts=? where id=?", (t, res["health"], res["asked"], len(pages), n["new"], n["fixed"], n["back"], json.dumps({"lost": lost}), run)); s._left_out(owner, site); s._health(owner, site)
         s._clear(owner, site)
 
     # ---- set aside: a person decided to live with it

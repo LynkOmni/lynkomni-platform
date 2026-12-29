@@ -364,3 +364,8 @@ test("a month's report shows the new parts as they were at its end, an older one
   const { v, w } = make(), d = w.drafts.find((x) => x.kind === "own_report")!; v.act(`dropen:${d.id}`); v["parts"] = ["seldom", "web", "rules"]; let h = v.draw(); assert.ok(h.includes("old bread")); for (const x of ["gluten free bread", "/easter", "3/31"]) assert.ok(!h.includes(x), x);
   v.page = "ranks"; assert.ok(v.draw().includes("gluten free bread")); delete d.figs![w.site]!.end; v.act(`dropen:${d.id}`); v["parts"] = ["seldom", "health"]; h = v.draw(); assert.ok(!h.includes("old bread") && !h.includes("gluten free bread"));
 });
+test("what a website check reads: left out addresses, most pages, how often; an owner or a manager only, and each website its own", () => {
+  const { v, w } = make(), q = w.live; v.page = "site"; assert.ok(v.draw().includes(W["qy_cr"]!)); v.f["crleave"] = "/tag\n\n /print "; v.f["crmost"] = "1,500"; v.f["crevery"] = "month"; v.act("scope"); assert.deepEqual(q.scope(w.site), { leave: ["/tag", "/print"], most: 1500, every: "month" }); assert.deepEqual(q.changes.at(-1)!.kind, "scope");
+  assert.match(v.draw(), /value="month" selected/); v.f["crleave"] = "tag"; v.act("scope"); assert.equal(v.note!.ok, false); assert.equal(v.f["crleave"], "tag", "a wrong entry stays typed"); v.f["crleave"] = ""; v.f["crmost"] = ""; v.act("scope"); assert.deepEqual(q.scope(w.site), { leave: [], most: null, every: "month" });
+  assert.deepEqual(LiveQuery.load(q.dump("Ama", w.site), w.site, () => 1).scope(w.site).every, "month"); v.who = "Keza"; assert.ok(!v.draw().includes(W["qy_cr"]!)); assert.ok(!q.setScope("Keza", w.site, { leave: [], most: null, every: "week" }).ok);
+});

@@ -247,6 +247,11 @@
       "text": "New oven"
      }
     ],
+    "scope": {
+     "leave": [],
+     "most": null,
+     "every": "week"
+    },
     "rules": [
      {
       "part": "",
@@ -2152,6 +2157,11 @@
       "text": "New oven"
      }
     ],
+    "scope": {
+     "leave": [],
+     "most": null,
+     "every": "week"
+    },
     "rules": [
      {
       "part": "",
@@ -3418,6 +3428,11 @@
     "ad_results": [],
     "sheets": [],
     "marks": [],
+    "scope": {
+     "leave": [],
+     "most": null,
+     "every": "week"
+    },
     "rules": [],
     "asides": [],
     "tones": [],

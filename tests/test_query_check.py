@@ -127,6 +127,18 @@ class Check(unittest.TestCase):
         self.assertEqual(go(how="not_say", words="cakes"), "accepted"); self.assertEqual(see()[-1], (None, None, [])); self.assertEqual(go("rule_out", part="/nowhere", words="x"), "accepted"); del self.w.pages["/sale"]; self.t += 86400; self.run_all()
         self.assertEqual(see()[0], (3, 3, ["/", "/cakes", "/rye"])); self.assertEqual(see()[-1][:2], (3, 2)); self.assertEqual(len(see()), 6); self.c.forget("m"); self.assertEqual(self.q.db.execute("select (select count(*) from qy_rule) + (select count(*) from qy_rulehit)").fetchone(), (0,))
 
+    def test_what_a_check_reads(self):
+        """Leaving /r out: /rye is not read again and its findings go, nothing is called fixed or gone; at most 2 pages; and how often it runs by itself."""
+        n = [0]
+        def go(role="manager", leave=(), most=None, every="week"): n[0] += 1; r = self.q.keep.apply("m", "Joel", role, "phone", [{"seq": n[0], "at": self.t, "kind": "scope", "data": {"site": SITE, "leave": list(leave), "most": most, "every": every}}], self.t)[0]; return r["why"] or r["state"]
+        self.run_all(); on = lambda p: self.q.db.execute("select count(*) from qy_found where page=?", (AT + p,)).fetchone()[0]; read = lambda: {p for p, in self.q.db.execute("select path from qy_web where owner='m'")}; self.assertTrue(on("/rye")); self.assertIn("/rye", read())
+        for bad in (dict(leave=["r"]), dict(leave=["/"]), dict(most=0), dict(most="5"), dict(every="hour"), dict(leave=["/x"] * 21)): self.assertEqual(go(**bad), "not_complete", bad)
+        self.assertEqual(go("staff"), "not_allowed"); self.assertEqual(go(leave=["/r"]), "accepted"); self.assertEqual(on("/rye"), 0); self.assertTrue(on("/")); self.w.asked.clear(); fixed = self.c.report("m", SITE)["last"]["fixed"]
+        self.t += 86400; self.run_all(); self.assertNotIn(AT + "/rye", self.w.asked); self.assertEqual((on("/rye"), "/rye" in read()), (0, False)); self.assertIn("/", read()); self.assertEqual(self.c.report("m", SITE)["last"]["fixed"], 0, fixed); self.assertFalse([r for r in self.c.own_changes("m", SITE, self.t) if r["what"] == "gone"])
+        self.assertEqual(go(most=2), "accepted"); self.t += 86400; self.run_all(); self.assertEqual(self.q.db.execute("select pages from qy_run order by id desc").fetchone()[0], 2)
+        a = Q.QueryAutomations(self.p, self.q); runs = lambda: self.q.db.execute("select count(*) from qy_run").fetchone()[0]; had = runs()
+        self.assertEqual(go(every="ask"), "accepted"); a.weekly_check("m", {}, self.t + 40 * 86400); self.assertEqual(runs(), had); go(every="month"); a.weekly_check("m", {}, self.t + 7 * 86400); self.assertEqual(runs(), had); a.weekly_check("m", {}, self.t + 28 * 86400); self.assertEqual(runs(), had + 1)
+
     def test_how_the_own_pages_hang_together(self):
         """Worked out by hand: / -> /a -> /b -> /c -> /d -> /e, every page back to /, /lone only in the list of pages, and /gone does not open."""
         go = lambda *to: "".join(f'<a href="{x}">Go to {x}</a> ' for x in to)
