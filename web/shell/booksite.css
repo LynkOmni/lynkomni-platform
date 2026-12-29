@@ -81,3 +81,4 @@
 .sl-bar { display: inline-block; inline-size: 90px; block-size: 6px; border-radius: var(--radius-pill); background: var(--bg-subtle); overflow: hidden; vertical-align: middle; margin-inline-end: 8px; }
 .sl-bar i { display: block; block-size: 100%; background: var(--brand-ink); }
 @container (min-width: 700px) { .sl-pic { inline-size: 200px; block-size: 150px; } .sl-way { grid-template-columns: minmax(0, 1fr) auto auto; } .sl-way > button, .sl-way > .bc-f { grid-column: auto; } }
+.sl-open .bc-price { min-inline-size: 104px; }

@@ -226,6 +226,8 @@ const more = (): MoreHub | null => {
   const X = late<typeof zqOpen>("zqOpen")({ me: WHO, by: BY, unit: unit(1), now, online: host.online, fails: () => S.fail, zone: host.zone, currency: cur, code: () => ticketCode() + ticketCode().slice(0, 2), digest: (x) => shaHex(sha256(shaUtf8(x))), friend_ms: 6000, after: () => { if (!typing()) draw(); }, refused: (why) => { X.part.refused(why); draw(); }, heard: (op, ok) => LOG.emit("PracticeCloudAnswered", { step: op, ok }, "server") }, host, (order, n) => { P.more = order; P.due = n; P.step = "review"; P.at = 0; draw(); }, () => draw());
   SHOWS_LIVE = X.Q; MV = X.hub; void X.Q.C.seek(); return MV;
 };
+/** Words the pages of places to sleep show from other areas, named here so the page carries them. */
+export const SLEEP_WORDS = ["ho_k_spa", "hm_o_lift", "ho_k_laundry", "hm_o_heating", "pp_bar", "ho_eg_tax", "bu_f_bill", "bo_why_nights", "bo_why_past", "bo_why_pay_first", "bo_why_over"] as const;
 const MORE_SVCS = ["hotel", "event", "cinema", "tour", "table", "appointment", "appointment", "class", "space", "mix", "layout", "today", "stall", "trial", "invite"], MORE_STATES = ["house", "show", "film", "tour", "dine", "visit", "clinic", "klass", "room", "mix", "layout", "today", "stall", "trial", "invite"];
 /** One event for each booking, also inside one order of several services. */
 function moreTold(o: MpOrder): void { for (const p of o.parts ?? [{ id: o.id, svc: o.svc, at: o.at, guests: Math.max(1, o.codes.length), total: o.total }]) LOG.emit("BookingConfirmed", { booking_id: p.id, kind: p.svc, starts_at: new Date(p.at * 1000).toISOString(), guests: p.guests, source: "lynkbooking", total: p.total, currency: cur() }, "server"); }
