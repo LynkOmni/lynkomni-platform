@@ -284,6 +284,17 @@ class PlanLines(unittest.TestCase):
         self.assertNotIn("Mia", json.dumps([e["payload"] for e in self.p.c.store.since("kivu") + self.p.c.store.since("_own_help")], default=str))
         k.forget("p-mia", now); left = json.dumps(k.of("kivu").find(t)); self.assertNotIn("Mia", left); self.assertNotIn("p-mia\", \"text", left); self.assertNotIn("van", left)
 
+    def test_two_languages_on_one_ticket(self):
+        class Engine:
+            round_trip = False; plain_tokens = True
+            def translate(self, texts, a, b): return [{("Ma chaise 2101 est cassée", "en"): "My chair 2101 is broken", ("We bring order 2101 today", "fr"): "Nous livrons la commande 2101 aujourd'hui", ("Call 555 now", "fr"): "Appelez maintenant"}.get((x, b), "") for x in texts]
+        k, now = self.k, MON * 60; t = k.ask("kivu", "jean", "Jean", "Ma chaise 2101 est cassée", "fr", now=now)["id"]; h = k.of("kivu").find(t)["helper"] or "ama"; k.of("kivu").find(t)["helper"] = h; k.of("kivu").find(t)["step"] = "with_helper"
+        self.assertEqual([(m["text"], m["state"]) for m in k.read("kivu", h, t, "en")], [("Ma chaise 2101 est cassée", "queued")]); self.p.chat_world.words = Engine()
+        m = k.read("kivu", h, t, "en")[0]; self.assertEqual((m["text"], m["original"], m["translated"]), ("My chair 2101 is broken", "Ma chaise 2101 est cassée", True))
+        self.assertTrue(k.say("kivu", h, t, "We bring order 2101 today", 1, now=now, lang="en")["ok"]); self.assertEqual(k.read("kivu", "jean", t, "fr")[1]["text"], "Nous livrons la commande 2101 aujourd'hui"); self.assertEqual(k.read("kivu", "kofi", t, "fr"), [])
+        d = k.of("kivu").find(t); self.assertEqual(d["messages"][1]["text"], "We bring order 2101 today"); self.assertEqual(k.in_theirs(d, d["messages"][1]), "Nous livrons la commande 2101 aujourd'hui")      # nothing translated is kept; email and the button phone say it in theirs
+        self.assertTrue(k.say("kivu", h, t, "Call 555 now", 2, now=now, lang="en")["ok"]); m = k.read("kivu", "jean", t, "fr")[2]; self.assertEqual((m["text"], m["state"]), ("Call 555 now", "failed"))                # a number that did not come back: the original stands
+
 
 class OpenApi(unittest.TestCase):
     """LynkSupport API: a business's own app, with its own key, on that business's desk only."""

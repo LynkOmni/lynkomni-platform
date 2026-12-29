@@ -76,7 +76,7 @@ export const ohAsks = (s: string): boolean => /[?？؟;፧]\s*$/u.test(s);
 export interface OhStepBy { text: Record<string, string>; /** A question (Yes, No) and not something to do (Done, I cannot). */ ask: boolean }
 export interface OhGuideSet { name: string; kind: string; words: string[]; steps: OhStepBy[] }
 export interface OhGuide extends OhGuideSet { id: string; on: boolean; runs: number; solved: number; stops: number[] }
-export interface OhMessage { from: "customer" | "helper" | "assistant" | "note"; who: string; text: string; at: number; origin: string; /** A file in place of words; nobody else sees it before its check. */ file?: OhFile }
+export interface OhMessage { from: "customer" | "helper" | "assistant" | "note"; who: string; text: string; at: number; origin: string; /** Written in this language, not the customer's; each side reads it in its own (ts/src/ownread.ts). */ lang?: string; /** A file in place of words; nobody else sees it before its check. */ file?: OhFile }
 export interface OhFile { id: string; name: string; size: number; state: "checking" | "safe" | "warned" | "held" | "refused" }
 /** A file the other side may see and open. */
 export const ohSeen = (f: OhFile): boolean => f.state === "safe" || f.state === "warned";
@@ -500,10 +500,10 @@ export class OwnHelpDesk {
   /** The ticket as this helper may see it: their teams and brands; nobody ever reads their own as staff. */
   sees(by: string, id: string): OhTicket | null { const t = this.find(id), p = this.person(by); if (!t || !p || t.customer === by || t.with?.some((w) => w.who === by && w.yes) || t.notFor?.includes(by) || !(this.may(by, "answer") || this.may(by, "review")) || (p.brands && !p.brands.includes(t.brand))) return null; return this.may(by, "review") || p.teams.includes(t.team) || t.helper === by || t.asks.some((a) => p.teams.includes(a.team) || a.person === by) ? t : null; }
   /** An answer. `read`: how many messages the writer had seen; one answered since is held until they read it. */
-  say(by: string, id: string, text: string, at: number, read: number, origin = `${by}:${id}:${at}:${ohMark(text)}`): OhRes {
+  say(by: string, id: string, text: string, at: number, read: number, origin = `${by}:${id}:${at}:${ohMark(text)}`, /** The language it is written in, when it is not the customer's; they read it in theirs. */ lang = ""): OhRes {
     const t = this.sees(by, id); if (!t) return { ok: false, why: this.find(id)?.customer === by ? "own_ticket" : "not_found" }; if (this.seen.has(origin)) return { ok: true, id }; if (!text.trim()) return { ok: false, why: "empty" }; if (t.helper !== by) return { ok: false, why: "not_yours" }; if (!this.isOpen(t)) return { ok: false, why: "step" };
     if (t.messages.slice(read).some((m) => m.from === "customer" || (m.from === "helper" && m.who !== by))) return { ok: false, why: "answered_since" };
-    this.seen.add(origin); t.messages.push({ from: "helper", who: by, text: this.clean(text.trim()), at, origin }); if (t.answered === null) t.answered = at; delete t.word; return { ok: true, id };
+    this.seen.add(origin); t.messages.push({ from: "helper", who: by, text: this.clean(text.trim()), at, origin, ...(lang && lang.split("-")[0] !== t.lang.split("-")[0] ? { lang } : {}) }); if (t.answered === null) t.answered = at; delete t.word; return { ok: true, id };
   }
   /** A file from the customer or the ticket's helper. Its size and kind were judged on the device; the cloud's check decides (ts/src/attachments.ts). */
   attach(by: string, id: string, file: { id: string; name: string; size: number }, at: number): OhRes {

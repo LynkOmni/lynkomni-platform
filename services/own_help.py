@@ -133,9 +133,9 @@ class OwnHelpDesks:
             s._keep(business, step, s._number(d, args[0]) if args else s._number(d, r.get("id")), now, step in ("remove_kind", "go_live", "take_back"))
         return r
 
-    def say(s, business, by, ticket, text, read, origin=None, now=None):
+    def say(s, business, by, ticket, text, read, origin=None, now=None, lang=""):
         s._inside(business, by, now)
-        d, at = s._desk(business), minute(time.time() if now is None else now); had = origin in d.seen; r = d.say(by, ticket, text, at, read, origin)
+        d, at = s._desk(business), minute(time.time() if now is None else now); had = origin in d.seen; r = d.say(by, ticket, text, at, read, origin, lang)
         if r["ok"] and not had:
             s._keep(business, "answered", s._number(d, ticket), now); t = d.find(ticket)
             if t["messages"][-1]["from"] == "helper": s._tell(business, t, "answered", now)
@@ -364,6 +364,26 @@ class OwnHelpDesks:
         if r["ok"]: s._keep(business, "customer_solved", s._number(d, ticket), now)
         return r
     def seen_by_customer(s, business, customer, now=None): d, at = s._desk(business), minute(time.time() if now is None else now); return [{"id": t["id"], **d.for_customer(customer, t["id"]), "finding": d.finding(t["id"], at)} for t in d.tickets if d._with_them(t, customer)]
+    # ---- two languages on one ticket: everybody writes and reads in their own; nothing translated is kept
+    def read(s, business, person, ticket, lang):
+        """The ticket's messages for one reader: each in their language with the original beside it. A translation counts only when services/translation.run accepts it;
+        otherwise the original stands and says so (state "failed", or "queued" while the engine is not there)."""
+        d = s._desk(business); mine = d.for_customer(person, ticket); t = d.find(ticket)
+        if not mine and not d.sees(person, ticket): return []
+        rows = [{**m, "source": m.get("lang", t["lang"]), "original": m["text"], "translated": False, "state": None} for m in (mine["messages"] if mine else [m for m in t["messages"] if m["from"] != "note"])]
+        s._put(rows, lang); return rows
+    def _put(s, rows, lang):
+        from services import translation
+        base, engine, todo = lambda x: x.split("-")[0], s.p.chat_world.words, {}
+        for m in rows:
+            if m["text"] and "file" not in m and base(m["source"]) != base(lang): todo.setdefault(m["source"], []).append(m)
+        for source, those in todo.items():
+            try: got = translation.run(engine, [m["text"] for m in those], source, lang) if engine else [(None, "", 0)] * len(those)
+            except Exception: got = [(None, "engine error", 0)] * len(those)
+            for m, g in zip(those, got): m.update(text=g[0], translated=True) if g[0] else m.update(state="failed" if engine else "queued")
+    def in_theirs(s, t, m):
+        """A helper's answer in the customer's language, for a way that holds one text only: email and the button phone. The original where no translation passed."""
+        row = {**m, "source": m.get("lang", t["lang"])}; s._put([row], t["lang"]); return row["text"]
     def search(s, business, text, lang): return [{"id": a["id"], "title": a["title"], "text": a["text"]} for a in s._desk(business).search(text, lang)]
 
     # ---- the business's own apps (LynkSupport API): by a ticket's public number, never with a name, a note or a contact

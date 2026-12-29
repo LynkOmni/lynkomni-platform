@@ -4,8 +4,9 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "2c504acf9ca6a2877df330e79af7b6a5fddeb050b3788f43d0ec7b3844c734de",
+ "source_sha256": "e0684784916d049a61f8040a4405dd275208bc710e44f01a9de157fc4024c4c7",
  "texts": {
+  "cw_translation": "Tikray",
   "gw_slug": "Web tiyana",
   "oha_from": "Kay tiketta paykunamanta pakay",
   "oha_give": "Tiketninkunata llamkaqmasinkunaman quy",
@@ -123,6 +124,7 @@
   "ohi_bold": "Rakhu",
   "ohi_keys": "Utqay llamkaypaq tekla",
   "ohi_see": "Hatunta qhaway",
+  "ohj_translate": "Kutichiyta tikray",
   "ohl_read": "Ñam leerqani",
   "ohm_aside": "T'aqay",
   "ohm_aside_rule": "Manam pipas kaykunapaq kutichiyta chaskirqanchu. {days} punchaw qipata qullusqa kanku.",

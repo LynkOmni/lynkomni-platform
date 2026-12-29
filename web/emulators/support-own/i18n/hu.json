@@ -4,8 +4,9 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "2c504acf9ca6a2877df330e79af7b6a5fddeb050b3788f43d0ec7b3844c734de",
+ "source_sha256": "e0684784916d049a61f8040a4405dd275208bc710e44f01a9de157fc4024c4c7",
  "texts": {
+  "cw_translation": "Fordítás",
   "gw_slug": "Webcím",
   "oha_from": "Rejtse el ezt a jegyet előlük",
   "oha_give": "Adja át a jegyeiket kollégáknak",
@@ -123,6 +124,7 @@
   "ohi_bold": "Félkövér",
   "ohi_keys": "Billentyűk a gyors munkához",
   "ohi_see": "Megnézés nagyban",
+  "ohj_translate": "Válaszom lefordítása",
   "ohl_read": "Elolvastam",
   "ohm_aside": "Félretétel",
   "ohm_aside_rule": "Ezekre az e-mailekre senki sem kapott választ. {days} nap múlva törlődnek.",

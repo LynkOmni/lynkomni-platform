@@ -4,8 +4,9 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "2c504acf9ca6a2877df330e79af7b6a5fddeb050b3788f43d0ec7b3844c734de",
+ "source_sha256": "e0684784916d049a61f8040a4405dd275208bc710e44f01a9de157fc4024c4c7",
  "texts": {
+  "cw_translation": "अनुवाद",
   "gw_slug": "वेब पता",
   "oha_from": "यह टिकट इनसे छिपाएँ",
   "oha_give": "उनके टिकट सहकर्मियों को दें",
@@ -123,6 +124,7 @@
   "ohi_bold": "मोटा",
   "ohi_keys": "तेज़ काम की कुंजियाँ",
   "ohi_see": "बड़ा देखें",
+  "ohj_translate": "मेरे जवाब का अनुवाद करें",
   "ohl_read": "मैंने पढ़ लिया",
   "ohm_aside": "अलग रखें",
   "ohm_aside_rule": "इन पर किसी को जवाब नहीं मिला। ये {days} दिन बाद हटा दिए जाते हैं।",

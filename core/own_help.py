@@ -797,8 +797,9 @@ class OwnHelp:
         if not t or not p or t["customer"] == by or any(w["who"] == by and w["yes"] for w in t.get("with", ())) or by in t.get("notFor", ()) or not (s.may(by, "answer") or s.may(by, "review")) or ("brands" in p and t["brand"] not in p["brands"]): return None
         return t if s.may(by, "review") or t["team"] in p["teams"] or t["helper"] == by or any(a["team"] in p["teams"] or a.get("person") == by for a in t["asks"]) else None
 
-    def say(s, by, id_, text, at, read, origin=None):
-        """An answer. read: how many messages the writer had seen; one answered since is held until they read it."""
+    def say(s, by, id_, text, at, read, origin=None, lang=""):
+        """An answer. read: how many messages the writer had seen; one answered since is held until they read it. lang: the language it is written in, when it is not the
+        customer's; the customer reads it in theirs (services/own_help.py read)."""
         origin = origin if origin is not None else f"{by}:{id_}:{at}:{mark(text)}"; t = s.sees(by, id_)
         if not t: mine = s.find(id_); return no("own_ticket" if mine and mine["customer"] == by else "not_found")
         if origin in s.seen: return yes(id_)
@@ -806,7 +807,7 @@ class OwnHelp:
         if t["helper"] != by: return no("not_yours")
         if not s._is_open(t): return no("step")
         if any(m["from"] == "customer" or (m["from"] == "helper" and m["who"] != by) for m in t["messages"][read:]): return no("answered_since")
-        s.seen.add(origin); t["messages"].append({"from": "helper", "who": by, "text": s.clean(text.strip()), "at": at, "origin": origin})
+        s.seen.add(origin); t["messages"].append({"from": "helper", "who": by, "text": s.clean(text.strip()), "at": at, "origin": origin, **({"lang": lang} if lang and lang.split("-")[0] != t["lang"].split("-")[0] else {})})
         if t["answered"] is None: t["answered"] = at
         t.pop("word", None); return yes(id_)
 

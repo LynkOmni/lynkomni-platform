@@ -4,8 +4,9 @@
  "kept_in_english": [],
  "lang": "ar",
  "native": "العربية",
- "source_sha256": "2c504acf9ca6a2877df330e79af7b6a5fddeb050b3788f43d0ec7b3844c734de",
+ "source_sha256": "e0684784916d049a61f8040a4405dd275208bc710e44f01a9de157fc4024c4c7",
  "texts": {
+  "cw_translation": "الترجمة",
   "gw_slug": "عنوان الويب",
   "oha_from": "إبعاد هذه التذكرة عن",
   "oha_give": "إعطاء تذاكره للزملاء",
@@ -123,6 +124,7 @@
   "ohi_bold": "غامق",
   "ohi_keys": "مفاتيح للعمل السريع",
   "ohi_see": "عرض بحجم كبير",
+  "ohj_translate": "ترجمة إجابتي",
   "ohl_read": "قرأتها",
   "ohm_aside": "تنحية جانبًا",
   "ohm_aside_rule": "لم يتلقَّ أحد ردًا على هذه الرسائل. تُحذف بعد {days} يومًا.",

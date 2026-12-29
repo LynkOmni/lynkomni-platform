@@ -656,5 +656,7 @@
  "sup_mate_from": "{name} asks you to help with a support ticket",
  "sup_mate_see": "You can read the ticket and write in it, until one of you ends it.",
  "sup_mate_of": "{name} added you to this ticket.",
- "sup_mate_leave": "Leave this ticket"
+ "sup_mate_leave": "Leave this ticket",
+ "cw_translation": "Translation",
+ "ohj_translate": "Translate my answer"
 }

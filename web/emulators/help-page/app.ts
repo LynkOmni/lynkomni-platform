@@ -27,7 +27,7 @@ import { watchNames } from "../../../ts/src/names.js";
 import { DeviceKeyboard } from "../../../ts/src/keyboard.js";
 
 declare const DATA: Build;
-const STAGES = ["help_page", "help_page_search", "help_page_sections", "help_page_article", "help_page_questions", "help_page_ticket", "help_page_rating", "help_page_low_rating", "own_tickets", "help_while_writing", "help_page_closed", "help_page_brand", "visitor", "visitor_answered", "choosing_a_time", "time_chosen", "no_time_free", "step_by_step", "all_steps_done", "a_person_comes", "letting_somebody_in", "with_somebody", "asked_to_look"] as const;
+const STAGES = ["help_page", "help_page_search", "help_page_sections", "help_page_article", "help_page_questions", "help_page_ticket", "help_page_rating", "help_page_low_rating", "own_tickets", "help_while_writing", "help_page_closed", "help_page_brand", "visitor", "visitor_answered", "choosing_a_time", "time_chosen", "no_time_free", "step_by_step", "all_steps_done", "a_person_comes", "letting_somebody_in", "with_somebody", "asked_to_look", "two_languages"] as const;
 type Stage = (typeof STAGES)[number];
 const SIZES = { phone: { interface: "phone.touch", width: 390, height: 844, rig: 400 }, tablet: { interface: "tablet.touch", width: 768, height: 1000, rig: 820 }, web: { interface: "computer.pointer", width: 1200, height: 780, rig: 1240 } } as const;
 let SIZE: keyof typeof SIZES = "phone";
@@ -51,12 +51,14 @@ function sampleLogo(): string {
   const c = document.createElement("canvas"); c.width = c.height = 160; const g = c.getContext("2d")!, css = getComputedStyle(document.documentElement), col = (k: string, or: string): string => css.getPropertyValue(k).trim() || or;
   g.fillStyle = col("--on-brand", "white"); g.fillRect(0, 0, 160, 160); g.fillStyle = col("--status-confirmed-text", "green"); g.beginPath(); g.moveTo(24, 78); g.lineTo(136, 78); g.lineTo(118, 134); g.lineTo(42, 134); g.closePath(); g.fill(); g.beginPath(); g.ellipse(62, 52, 26, 12, -0.7, 0, 7); g.ellipse(100, 50, 28, 12, 0.6, 0, 7); g.fill(); return c.toDataURL("image/png");
 }
+/** A sample of the translation: only the sample's own sentences, taken from the words this page carries; in the real app LynkOmni's own engine answers. */
+const SAID = ["sup_is_delivery_late", "ohv_article_hint"] as const, sampleRead = (text: string, from: string, to: string): string | undefined => { const k = SAID.find((x) => W.at(from, x) === text); return k && W.at(to, k); }, other = (): string => (W.htmlLang().startsWith("fr") ? "sw" : "fr");
 function sample(): OwpState {
   const lang = W.htmlLang(), D = new OwnHelpDesk("pro", { id: "ama", name: "Ama", langs: [lang] }, { team: t("sud_d_general"), hours: t("ohv_hours"), offset: 0 }, (s) => mask(CHAT, s).text), T0 = at(8);
   D.addArticle("ama", { title: { [lang]: t("sup_is_order_wrong") }, text: { [lang]: t("ohv_article_hint") }, live: true }, T0); D.setOnline("ama", true, T0);
   const ask = (customer: string, name: string, key: string, h: number, m: number): string => { const id = D.open({ customer, name, way: "help_page", text: t(key), lang, at: at(h, m), brand: "main" }).id!; D.assign(at(h, m)); return id; };
   const old = ask("jean", "Jean", "sup_is_order_wrong", 9, 0); D.say("ama", old, t("ohv_article_hint"), at(9, 5), 1); D.solve("ama", old, at(9, 20)); ask("jean", "Jean", "sup_is_delivery_late", 9, 30);
-  const L = new OwnLooks("pro", [{ look: { brand: "main", name: "Kivu Fresh Market", colour: "#0F766E", welcome: { [lang]: t("sow_welcome_hint") }, footer: [], address: "", powered: true, assistant: "", team: "Fresh Care" }, more: newOlMore() }]), p = newOwpState(D, L, at(10)); p.account = (u) => (["mia.k", "grace.n", "kofi.a"].includes(u) ? u : ""); p.logos = new Map([["main", sampleLogo()]]); p.me = { id: "jean", name: "Jean" }; return p;
+  const L = new OwnLooks("pro", [{ look: { brand: "main", name: "Kivu Fresh Market", colour: "#0F766E", welcome: { [lang]: t("sow_welcome_hint") }, footer: [], address: "", powered: true, assistant: "", team: "Fresh Care" }, more: newOlMore() }]), p = newOwpState(D, L, at(10)); p.two.door = sampleRead; p.account = (u) => (["mia.k", "grace.n", "kofi.a"].includes(u) ? u : ""); p.logos = new Map([["main", sampleLogo()]]); p.me = { id: "jean", name: "Jean" }; return p;
 }
 let P: OwpState;
 const pageAddress = (): string => `shop.lynkomni.com/kivufreshmarket/help${P.article ? `/articles/${P.article}` : P.brand === "main" ? "" : `/${P.brand}`}`;
@@ -91,6 +93,7 @@ function stage(k: Stage): void {
   else if (k === "help_page_ticket") { P.D.say("ama", jean, t("ohv_ready_hint", { name: "Jean", number: "2101" }), at(9, 40), 1); ownPageAct(L, P, `owp:open:${jean}`); }
   else if (k === "help_page_rating") ownPageAct(L, P, `owp:open:${P.D.tickets[0]!.id}`);
   else if (k === "help_page_low_rating") { P.D.setWhy("ama", "", t("sup_is_delivery_late"), at(8)); P.D.setWhy("ama", "", t("sup_is_order_wrong"), at(8)); ownPageAct(L, P, `owp:open:${P.D.tickets[0]!.id}`); ownPageAct(L, P, "owp:rate:2"); }
+  else if (k === "two_languages") { P.D.say("ama", jean, W.at(other(), "ohv_article_hint"), at(9, 40), 1, undefined, other()); ownPageAct(L, P, `owp:open:${jean}`); }
   else if (k === "letting_somebody_in" || k === "with_somebody" || k === "asked_to_look") {
     ownPageAct(L, P, `owp:open:${jean}`); ownPageAct(L, P, "owp:mate"); ownPageInput(P, "owp:mate", "mia.k"); ownPageAct(L, P, "owp:letin");
     if (k === "asked_to_look") { P.open = ""; P.me = { id: "mia.k", name: "Mia" }; }

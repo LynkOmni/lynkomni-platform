@@ -4,8 +4,9 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "2c504acf9ca6a2877df330e79af7b6a5fddeb050b3788f43d0ec7b3844c734de",
+ "source_sha256": "e0684784916d049a61f8040a4405dd275208bc710e44f01a9de157fc4024c4c7",
  "texts": {
+  "cw_translation": "翻訳",
   "gw_slug": "ウェブアドレス",
   "oha_from": "このチケットを見せない相手",
   "oha_give": "チケットを同僚に渡す",
@@ -123,6 +124,7 @@
   "ohi_bold": "太字",
   "ohi_keys": "すばやく作業するキー",
   "ohi_see": "大きく見る",
+  "ohj_translate": "自分の回答を翻訳する",
   "ohl_read": "読みました",
   "ohm_aside": "保留にする",
   "ohm_aside_rule": "これらには誰も返答を受け取っていません。{days}日後に削除されます。",

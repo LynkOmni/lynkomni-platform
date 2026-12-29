@@ -76,3 +76,9 @@ test("somebody the customer lets in: asked by username, seen only after their ye
   ownPageAct(L, st, `owp:in:${T.id}`); h = page(st); assert.ok(h.includes("Late")); assert.ok(h.includes("sup_mate_of Jean")); for (const x of ["owp:solved", "owp:mate", "owp:rate"]) assert.equal(h.includes(x), false, x); assert.equal(ownPageSay(st, "I saw it").ok, true);
   st.me = me; st.open = T.id; assert.ok(/ch-who[^>]*data-who="customer"[^]*?Mia/.test(page(st))); ownPageAct(L, st, "owp:leave:mia.k"); assert.ok(page(st).includes("Mia")); as("p2", "Mia"); assert.equal(page(st).includes("Late"), false); assert.equal(ownPageSay(st, "again").ok, false);
 });
+test("two languages on one ticket: each reads in their own with the original one press away, and what did not translate stands as written", () => {
+  const st = start(), D = st.D; st.two.door = (x, from, to) => (x === "On vient le 14" && from === "fr" && to === "en" ? "We come on the 14th" : x === "Appelez 555" ? "Call us" : undefined); D.open({ customer: "jean", name: "Jean", way: "help_page", text: "Late", lang: "en", at: AT, brand: st.brand }); const T = D.tickets[0]!; D.setOnline("ama", true, AT); D.assign(AT);
+  assert.ok(D.say("ama", T.id, "On vient le 14", AT, 1, undefined, "fr").ok); assert.equal(T.messages.at(-1)!.lang, "fr"); assert.ok(D.say("ama", T.id, "See you", AT, 2, undefined, "en-GB").ok); assert.equal(T.messages.at(-1)!.lang, undefined); ownPageAct(L, st, `owp:open:${T.id}`);
+  let h = page(st); assert.ok(h.includes("We come on the 14th")); assert.ok(h.includes("translated_from French")); assert.equal(h.includes("On vient"), false); ownPageAct(L, st, `owp:turn:${T.id}-1`); h = page(st); assert.ok(h.includes("On vient le 14")); assert.ok(h.includes("cw_translation"));
+  assert.ok(D.say("ama", T.id, "Appelez 555", AT, 3, undefined, "fr").ok); h = page(st); assert.ok(h.includes("Appelez 555")); assert.ok(h.includes("could_not_translate"));
+});

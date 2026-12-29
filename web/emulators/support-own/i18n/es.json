@@ -4,8 +4,9 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "2c504acf9ca6a2877df330e79af7b6a5fddeb050b3788f43d0ec7b3844c734de",
+ "source_sha256": "e0684784916d049a61f8040a4405dd275208bc710e44f01a9de157fc4024c4c7",
  "texts": {
+  "cw_translation": "Traducción",
   "gw_slug": "Dirección web",
   "oha_from": "Ocultar este ticket a",
   "oha_give": "Dar sus tickets a compañeros",
@@ -123,6 +124,7 @@
   "ohi_bold": "Negrita",
   "ohi_keys": "Teclas para trabajar rápido",
   "ohi_see": "Ver en grande",
+  "ohj_translate": "Traducir mi respuesta",
   "ohl_read": "Lo he leído",
   "ohm_aside": "Apartar",
   "ohm_aside_rule": "Nadie recibió respuesta a estos correos. Se eliminan después de {days} días.",

@@ -4,8 +4,9 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "2c504acf9ca6a2877df330e79af7b6a5fddeb050b3788f43d0ec7b3844c734de",
+ "source_sha256": "e0684784916d049a61f8040a4405dd275208bc710e44f01a9de157fc4024c4c7",
  "texts": {
+  "cw_translation": "Terjemahan",
   "gw_slug": "Alamat web",
   "oha_from": "Jauhkan tiket ini dari",
   "oha_give": "Berikan tiketnya kepada rekan kerja",
@@ -123,6 +124,7 @@
   "ohi_bold": "Tebal",
   "ohi_keys": "Tombol untuk kerja cepat",
   "ohi_see": "Lihat ukuran besar",
+  "ohj_translate": "Terjemahkan jawaban saya",
   "ohl_read": "Saya sudah membacanya",
   "ohm_aside": "Sisihkan",
   "ohm_aside_rule": "Tidak ada yang mendapat jawaban untuk email ini. Email dihapus setelah {days} hari.",

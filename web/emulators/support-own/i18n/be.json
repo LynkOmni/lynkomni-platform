@@ -4,8 +4,9 @@
  "kept_in_english": [],
  "lang": "be",
  "native": "Беларуская",
- "source_sha256": "2c504acf9ca6a2877df330e79af7b6a5fddeb050b3788f43d0ec7b3844c734de",
+ "source_sha256": "e0684784916d049a61f8040a4405dd275208bc710e44f01a9de157fc4024c4c7",
  "texts": {
+  "cw_translation": "Пераклад",
   "gw_slug": "Вэб-адрас",
   "oha_from": "Схаваць гэты зварот ад",
   "oha_give": "Перадаць звароты калегам",
@@ -123,6 +124,7 @@
   "ohi_bold": "Тлусты",
   "ohi_keys": "Клавішы для хуткай працы",
   "ohi_see": "Паглядзець буйна",
+  "ohj_translate": "Перакласці мой адказ",
   "ohl_read": "Я прачытаў",
   "ohm_aside": "Адкласці",
   "ohm_aside_rule": "На гэтыя лісты ніхто не атрымаў адказу. Яны выдаляюцца праз {days} дз.",

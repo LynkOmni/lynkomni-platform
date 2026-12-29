@@ -4,8 +4,9 @@
  "kept_in_english": [],
  "lang": "sr",
  "native": "Српски",
- "source_sha256": "2c504acf9ca6a2877df330e79af7b6a5fddeb050b3788f43d0ec7b3844c734de",
+ "source_sha256": "e0684784916d049a61f8040a4405dd275208bc710e44f01a9de157fc4024c4c7",
  "texts": {
+  "cw_translation": "Превод",
   "gw_slug": "Веб адреса",
   "oha_from": "Сакријте овај тикет од",
   "oha_give": "Дајте њихове тикете колегама",
@@ -123,6 +124,7 @@
   "ohi_bold": "Подебљано",
   "ohi_keys": "Тастери за брз рад",
   "ohi_see": "Види увећано",
+  "ohj_translate": "Преведи мој одговор",
   "ohl_read": "Прочитао сам",
   "ohm_aside": "Стави на страну",
   "ohm_aside_rule": "На ове имејлове нико није добио одговор. Бришу се после {days} дана.",

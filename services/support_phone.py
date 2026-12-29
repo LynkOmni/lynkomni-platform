@@ -71,7 +71,7 @@ class BusinessDesk:
         steps, out, d = {"solved": "resolved", "closed": "closed", "for_customer": "waiting_for_you", "with_helper": "with"}, [], s._d()
         for t in [x for x in reversed(d.tickets) if x["customer"] == person][:KEEP]:
             said = next((m for m in reversed(t["messages"]) if m["from"] in ("helper", "assistant") and "file" not in m), None); done = t["step"] in ("solved", "closed"); k = next((x["name"] for x in d.kinds if x["id"] == t["kind"]), None)
-            out.append({"id": t["id"], "number": t["ref"], "about": k or say("sup_t_general"), "step": say(f"sup_s_{steps.get(t['step'], 'received')}"), "by": None if said or done else t["promise"] * 60, "who": s.name, "said": no_signs(said["text"]) if said else "", "may": {"solved": "again", "closed": ""}.get(t["step"], "answer")})
+            out.append({"id": t["id"], "number": t["ref"], "about": k or say("sup_t_general"), "step": say(f"sup_s_{steps.get(t['step'], 'received')}"), "by": None if said or done else t["promise"] * 60, "who": s.name, "said": no_signs(s.p.own_help.in_theirs(t, said)) if said else "", "may": {"solved": "again", "closed": ""}.get(t["step"], "answer")})
         return out
     def say(s, person, ticket, text, key, now): return s.p.own_help.write(s.b, person, ticket, text, origin=key, now=now)["ok"]
 

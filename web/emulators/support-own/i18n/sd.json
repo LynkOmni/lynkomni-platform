@@ -4,8 +4,9 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "2c504acf9ca6a2877df330e79af7b6a5fddeb050b3788f43d0ec7b3844c734de",
+ "source_sha256": "e0684784916d049a61f8040a4405dd275208bc710e44f01a9de157fc4024c4c7",
  "texts": {
+  "cw_translation": "ترجمو",
   "gw_slug": "ويب پتو",
   "oha_from": "هي ٽڪيٽ هنن کان پري رکو",
   "oha_give": "سندن ٽڪيٽون ساٿين کي ڏيو",
@@ -123,6 +124,7 @@
   "ohi_bold": "گهاٽو",
   "ohi_keys": "تيز ڪم جون ڪنجيون",
   "ohi_see": "وڏو ڏسو",
+  "ohj_translate": "منهنجي جواب جو ترجمو ڪريو",
   "ohl_read": "مون پڙهي ورتو",
   "ohm_aside": "الڳ رکو",
   "ohm_aside_rule": "ڪنهن کي به انهن جو جواب نه مليو. اهي {days} ڏينهن کان پوءِ ختم ڪيا ويندا آهن.",

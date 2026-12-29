@@ -4,8 +4,9 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "2c504acf9ca6a2877df330e79af7b6a5fddeb050b3788f43d0ec7b3844c734de",
+ "source_sha256": "e0684784916d049a61f8040a4405dd275208bc710e44f01a9de157fc4024c4c7",
  "texts": {
+  "cw_translation": "譯文",
   "gw_slug": "網址",
   "oha_from": "不讓這些人看到此工單",
   "oha_give": "把他們的工單交給同事",
@@ -123,6 +124,7 @@
   "ohi_bold": "粗體",
   "ohi_keys": "快捷操作按鍵",
   "ohi_see": "查看大圖",
+  "ohj_translate": "翻譯我的回覆",
   "ohl_read": "我已閱讀",
   "ohm_aside": "擱置",
   "ohm_aside_rule": "這些郵件沒有人收到答覆。{days} 天後會被刪除。",

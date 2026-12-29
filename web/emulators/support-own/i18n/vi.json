@@ -4,8 +4,9 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "2c504acf9ca6a2877df330e79af7b6a5fddeb050b3788f43d0ec7b3844c734de",
+ "source_sha256": "e0684784916d049a61f8040a4405dd275208bc710e44f01a9de157fc4024c4c7",
  "texts": {
+  "cw_translation": "Bản dịch",
   "gw_slug": "Địa chỉ web",
   "oha_from": "Giấu phiếu này với",
   "oha_give": "Giao phiếu của họ cho đồng nghiệp",
@@ -123,6 +124,7 @@
   "ohi_bold": "Đậm",
   "ohi_keys": "Phím để làm nhanh",
   "ohi_see": "Xem cỡ lớn",
+  "ohj_translate": "Dịch câu trả lời của tôi",
   "ohl_read": "Tôi đã đọc",
   "ohm_aside": "Để sang bên",
   "ohm_aside_rule": "Không ai nhận được trả lời cho các thư này. Chúng bị xóa sau {days} ngày.",

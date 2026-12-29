@@ -4,8 +4,9 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "2c504acf9ca6a2877df330e79af7b6a5fddeb050b3788f43d0ec7b3844c734de",
+ "source_sha256": "e0684784916d049a61f8040a4405dd275208bc710e44f01a9de157fc4024c4c7",
  "texts": {
+  "cw_translation": "Oversettelse",
   "gw_slug": "Nettadresse",
   "oha_from": "Hold denne saken unna",
   "oha_give": "Gi sakene deres til kolleger",
@@ -123,6 +124,7 @@
   "ohi_bold": "Fet",
   "ohi_keys": "Taster for raskt arbeid",
   "ohi_see": "Se stort",
+  "ohj_translate": "Oversett svaret mitt",
   "ohl_read": "Jeg har lest den",
   "ohm_aside": "Legg til side",
   "ohm_aside_rule": "Ingen fikk svar på disse e-postene. De slettes etter {days} dager.",

@@ -4,8 +4,9 @@
  "kept_in_english": [],
  "lang": "sr-Latn",
  "native": "Srpski (latinica)",
- "source_sha256": "2c504acf9ca6a2877df330e79af7b6a5fddeb050b3788f43d0ec7b3844c734de",
+ "source_sha256": "e0684784916d049a61f8040a4405dd275208bc710e44f01a9de157fc4024c4c7",
  "texts": {
+  "cw_translation": "Prevod",
   "gw_slug": "Veb adresa",
   "oha_from": "Sakrijte ovaj tiket od",
   "oha_give": "Dajte njihove tikete kolegama",
@@ -123,6 +124,7 @@
   "ohi_bold": "Podebljano",
   "ohi_keys": "Tasteri za brz rad",
   "ohi_see": "Vidi uvećano",
+  "ohj_translate": "Prevedi moj odgovor",
   "ohl_read": "Pročitao sam",
   "ohm_aside": "Stavi na stranu",
   "ohm_aside_rule": "Na ove imejlove niko nije dobio odgovor. Brišu se posle {days} dana.",

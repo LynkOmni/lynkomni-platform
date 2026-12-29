@@ -4,8 +4,9 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "2c504acf9ca6a2877df330e79af7b6a5fddeb050b3788f43d0ec7b3844c734de",
+ "source_sha256": "e0684784916d049a61f8040a4405dd275208bc710e44f01a9de157fc4024c4c7",
  "texts": {
+  "cw_translation": "অনুবাদ",
   "gw_slug": "ওয়েব ঠিকানা",
   "oha_from": "এই টিকিট যাঁদের থেকে দূরে রাখবেন",
   "oha_give": "তাঁদের টিকিট সহকর্মীদের দিন",
@@ -123,6 +124,7 @@
   "ohi_bold": "মোটা",
   "ohi_keys": "দ্রুত কাজের কী",
   "ohi_see": "বড় করে দেখুন",
+  "ohj_translate": "আমার উত্তর অনুবাদ করুন",
   "ohl_read": "আমি পড়েছি",
   "ohm_aside": "সরিয়ে রাখুন",
   "ohm_aside_rule": "এগুলোর কোনো উত্তর কেউ পাননি। {days} দিন পর এগুলো মুছে যায়।",

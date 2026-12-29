@@ -4,8 +4,9 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "2c504acf9ca6a2877df330e79af7b6a5fddeb050b3788f43d0ec7b3844c734de",
+ "source_sha256": "e0684784916d049a61f8040a4405dd275208bc710e44f01a9de157fc4024c4c7",
  "texts": {
+  "cw_translation": "Tłumaczenie",
   "gw_slug": "Adres strony",
   "oha_from": "Ukryj to zgłoszenie przed",
   "oha_give": "Przekaż ich zgłoszenia współpracownikom",
@@ -123,6 +124,7 @@
   "ohi_bold": "Pogrubienie",
   "ohi_keys": "Klawisze do szybkiej pracy",
   "ohi_see": "Zobacz w dużym rozmiarze",
+  "ohj_translate": "Przetłumacz moją odpowiedź",
   "ohl_read": "Przeczytałem",
   "ohm_aside": "Odłóż",
   "ohm_aside_rule": "Nikt nie dostał odpowiedzi na te e-maile. Zostaną usunięte po {days} dniach.",

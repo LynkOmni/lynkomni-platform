@@ -4,8 +4,9 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "40c8782d64abaca1a040a90b3795a31cbc5bdf4bc9a2f9146b99dee786bb005c",
+ "source_sha256": "ac986ea663f34d43bcc93131970d550fba6f213fbefab744dbcc3f2ecc7d448c",
  "texts": {
+  "cw_translation": "अनुवाद",
   "hlp_size": "स्क्रीन का आकार",
   "hlp_tablet": "टैबलेट",
   "ohb_may": "शायद इससे अभी मदद मिल जाए",

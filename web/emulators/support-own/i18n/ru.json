@@ -4,8 +4,9 @@
  "kept_in_english": [],
  "lang": "ru",
  "native": "Русский",
- "source_sha256": "2c504acf9ca6a2877df330e79af7b6a5fddeb050b3788f43d0ec7b3844c734de",
+ "source_sha256": "e0684784916d049a61f8040a4405dd275208bc710e44f01a9de157fc4024c4c7",
  "texts": {
+  "cw_translation": "Перевод",
   "gw_slug": "Веб-адрес",
   "oha_from": "Скрыть это обращение от",
   "oha_give": "Передать обращения коллегам",
@@ -123,6 +124,7 @@
   "ohi_bold": "Жирный",
   "ohi_keys": "Клавиши для быстрой работы",
   "ohi_see": "Посмотреть крупно",
+  "ohj_translate": "Перевести мой ответ",
   "ohl_read": "Я прочитал",
   "ohm_aside": "Отложить",
   "ohm_aside_rule": "На эти письма никто не получил ответа. Они удаляются через {days} дн.",

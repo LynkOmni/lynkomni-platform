@@ -4,8 +4,9 @@
  "kept_in_english": [],
  "lang": "fa",
  "native": "فارسی",
- "source_sha256": "2c504acf9ca6a2877df330e79af7b6a5fddeb050b3788f43d0ec7b3844c734de",
+ "source_sha256": "e0684784916d049a61f8040a4405dd275208bc710e44f01a9de157fc4024c4c7",
  "texts": {
+  "cw_translation": "ترجمه",
   "gw_slug": "نشانی وب",
   "oha_from": "پنهان کردن این تیکت از",
   "oha_give": "تیکت‌هایشان را به همکاران بدهید",
@@ -123,6 +124,7 @@
   "ohi_bold": "پررنگ",
   "ohi_keys": "کلیدهای کار سریع",
   "ohi_see": "دیدن در اندازهٔ بزرگ",
+  "ohj_translate": "ترجمهٔ پاسخ من",
   "ohl_read": "خواندم",
   "ohm_aside": "کنار گذاشتن",
   "ohm_aside_rule": "کسی به این‌ها پاسخی نگرفت. پس از {days} روز حذف می‌شوند.",

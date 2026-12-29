@@ -4,8 +4,9 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "40c8782d64abaca1a040a90b3795a31cbc5bdf4bc9a2f9146b99dee786bb005c",
+ "source_sha256": "ac986ea663f34d43bcc93131970d550fba6f213fbefab744dbcc3f2ecc7d448c",
  "texts": {
+  "cw_translation": "译文",
   "hlp_size": "屏幕大小",
   "hlp_tablet": "平板电脑",
   "ohb_may": "这些也许已经能帮到您",

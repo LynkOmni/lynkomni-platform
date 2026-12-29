@@ -4,8 +4,9 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "2c504acf9ca6a2877df330e79af7b6a5fddeb050b3788f43d0ec7b3844c734de",
+ "source_sha256": "e0684784916d049a61f8040a4405dd275208bc710e44f01a9de157fc4024c4c7",
  "texts": {
+  "cw_translation": "Tradução",
   "gw_slug": "Endereço web",
   "oha_from": "Esconder este ticket de",
   "oha_give": "Dar os tickets desta pessoa a colegas",
@@ -123,6 +124,7 @@
   "ohi_bold": "Negrito",
   "ohi_keys": "Teclas para trabalhar rápido",
   "ohi_see": "Ver em tamanho grande",
+  "ohj_translate": "Traduzir a minha resposta",
   "ohl_read": "Já li",
   "ohm_aside": "Deixar de lado",
   "ohm_aside_rule": "Ninguém recebeu resposta a estes e-mails. São eliminados após {days} dias.",
