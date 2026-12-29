@@ -11935,5 +11935,9 @@
  "cb_reg_soon": "Asking the official vehicle register is coming to your country soon. Until then, look at the papers yourself.",
  "bo_k_set": "Deposit on the guest's card",
  "bo_k_rule": "The guest sees it before booking. It is given free three days after the stay when nothing is open.",
- "cr_k_take": "Take {amount} from the deposit"
+ "cr_k_take": "Take {amount} from the deposit",
+ "cb_ways_map": "Take the ways from LynkMap",
+ "cb_ways_look": "LynkMap found these ways. Look at them, change what you know better, then save.",
+ "cb_ways_none": "LynkMap knows no road to {places}. Write that way yourself.",
+ "cb_ways_all": "Every way between your places is already here."
 }

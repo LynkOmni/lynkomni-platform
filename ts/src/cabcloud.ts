@@ -56,6 +56,7 @@ export class CabDesk extends ActDesk<never> {
   readonly C: LiveCabs; readonly T: LiveTransfers; readonly M: CabWays; readonly money = new Map<string, CgMoney>(); private D: DeskCabs;
   /** Whether the vehicle register can be asked in this country, and what its partner charges. */ register: { open: boolean; price?: { amount: number; currency: string } } = { open: false };
   constructor(people: { id: string; role: string }[], code: () => string, private door: DkCall, private host: AdHost) { super(door, host); const M = new DeskWays(); this.D = new DeskCabs(people, host.now, this.once, M); M.deskC = this.D; this.M = M; this.C = this.D; this.T = new DeskTransfers(this.D, code); this.D.ownCar = (i) => this.T.cars.get(i)?.own === true; this.begin(this.D); }
+  /** The business's own places on LynkMap, for the ways between them. */ spots: { name: string; at: [number, number] }[] = [];
   who(by: string): void { this.D.by = by; }
   /** Asked with the price the person saw, only with internet; the answer comes later, from the register's partner alone. */
   async askRegister(driver: string): Promise<CbRes> { const price = this.register.price; if (!price) return cbNo("soon"); try { const r = await this.door("register", { driver, price }); if (r.ok) { const d = this.C.drivers.get(driver); if (d) d.register = "waiting"; } this.host.after(); return r.ok ? { ok: true } : cbNo(r.why ?? "none"); } catch { return cbNo("offline"); } }
@@ -66,7 +67,7 @@ export class CabDesk extends ActDesk<never> {
   /** Cash that was too much is given back at the desk. */
   cashBack(id: string): CbRes { const x = this.money.get(id); if (!x || x.way !== "cash" || x.owed <= 0) return cbNo("state"); const key = this.D.next("b"); return this.once.run(this.D, "cash_back", this.D.by, [id, x.owed, key], () => { this.money.set(id, { ...x, paid: x.paid - x.owed, owed: 0 }); return { ok: true }; }); }
   protected take(x: Record<string, unknown>): void {
-    if (x["register"]) this.register = x["register"] as CabDesk["register"]; const C = this.C, T = this.T; C.rules = x["rules"] as CbRules; this.M.direct = new Map(Object.entries(x["ways"] as CgWays)); C.drivers = new Map((x["drivers"] as (Omit<CbDriver, "papers"> & { papers: Record<string, "ok"> })[]).map((d) => [d.id, { ...d, papers: new Map(Object.entries(d.papers)) as CbDriver["papers"] }])); this.money.clear();
+    this.spots = (x["spots"] as CabDesk["spots"] | undefined) ?? []; if (x["register"]) this.register = x["register"] as CabDesk["register"]; const C = this.C, T = this.T; C.rules = x["rules"] as CbRules; this.M.direct = new Map(Object.entries(x["ways"] as CgWays)); C.drivers = new Map((x["drivers"] as (Omit<CbDriver, "papers"> & { papers: Record<string, "ok"> })[]).map((d) => [d.id, { ...d, papers: new Map(Object.entries(d.papers)) as CbDriver["papers"] }])); this.money.clear();
     C.rides = new Map((x["rides"] as (CbRide & { acct: CgMoney })[]).map(({ acct, ...r }) => { this.money.set(r.id, acct); return [r.id, r]; })); T.cars = new Map((x["xcars"] as XfCar[]).map((c) => [c.id, c])); T.trips = new Map((x["trips"] as (XfTrip & { acct: CgMoney })[]).map(({ acct, ...t }) => { this.money.set(t.id, acct); return [t.id, t]; })); C.drops = x["drops"] as LiveCabs["drops"]; C.help = (x["help"] as { ride: string; t: number }[]).map((h) => ({ ...h, told: [] }));
   }
 }
