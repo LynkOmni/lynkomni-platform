@@ -33,10 +33,12 @@ class HelperProofs:
         s._set(role); t = _now(now); name = " ".join(str(name or "").split())
         if not 0 < len(name) <= 60: raise ValueError("name")
         if isinstance(days, bool) or not isinstance(days, int) or not 1 <= days <= H.HP["most_days"]: raise ValueError("until")
+        by = s.p.business.db.execute("select username from biz where lynkoid=?", (m,)).fetchone()
+        if not by or not by[0]: raise ValueError("choose the business's handle first")
         n = s.p.billing.entitlement(m, "lynkcheck")["helper_proofs"]; other = sum(h["merchant"] == m and h["on"] and h["until"] > t for h in s.p.check_watch.helpers.values())
         if n is not None and other + sum(r["merchant"] == m and s._on(r, t) for _, r in s.rows.items()) >= n: raise PermissionError("plan_limit")
         if any(r["pub"] == pub and s._on(r, t) for _, r in s.rows.items()): raise ValueError("this helper has a proof already")
-        i = secrets.token_hex(6); p = {"v": 1, "id": i, "for": s.p.check_codes._by(m), "does": list(does), "most": most, "a_day": a_day, "since": t, "until": t + days * D, "pub": pub}
+        i = secrets.token_hex(6); p = {"v": 1, "id": i, "for": by[0], "does": list(does), "most": most, "a_day": a_day, "since": t, "until": t + days * D, "pub": pub}
         text = H.proof(s.p.check_codes._key(t), p)
         s.rows.put(i, {"merchant": m, "name": name, "does": p["does"], "most": most, "a_day": a_day, "since": t, "until": p["until"], "pub": pub, "stopped": None}); return {"id": i, "proof": text}
 

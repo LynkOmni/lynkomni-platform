@@ -61,7 +61,7 @@ module LynkOmni
     "exchange" => { "rates" => "lg", "quotes" => "mc", "transfers" => "lgmc", "recipients" => "lg" }.freeze,
     "bet" => { "shops" => "lg", "bets" => "lg", "tickets" => "lg", "payouts" => "lg", "referrals" => "lg", "settlements" => "lg" }.freeze,
     "voting" => { "votes" => "lgm", "rolls" => "mc", "results" => "lg", "proofs" => "lg" }.freeze,
-    "check" => { "checks" => "lgmc", "codes" => "lgmc" }.freeze,
+    "check" => { "checks" => "lgm", "codes" => "lgmc", "helpers" => "m" }.freeze,
     "hr" => { "staff" => "lgm", "leave" => "lgm" }.freeze,
     "projects" => { "projects" => "lgmc", "tasks" => "lgmc", "time" => "lg" }.freeze,
     "school" => { "classes" => "lg", "timetable" => "lg", "attendance" => "lg", "marks" => "lg", "fees" => "lg" }.freeze,

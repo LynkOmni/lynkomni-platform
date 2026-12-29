@@ -9864,6 +9864,7 @@
  "dp_si_bad_why": "Write the reason in 10 to 200 characters.",
  "dp_si_name": "Display name",
  "dp_si_adult": "Adult or not",
+ "dp_si_check": "Check with LynkOmni",
  "dp_si_continue": "Continue with LynkOmni",
  "of_page_ow_spaces": "Spaces",
  "of_page_ow_use": "Own apps",

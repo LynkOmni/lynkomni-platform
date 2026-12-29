@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "edb359a5f197c17b4f74bb9ad42068e9dc61511204180e7a75fcc8e5434cdcff",
+ "source_sha256": "57e4cd7b6bd546a5667cde58e3cdd50a8d74a23ead65177675f3f7b9cf617c0b",
  "texts": {
   "acl_accounts_added": "Ua faaopoopo teugatupe e {n}.",
   "acl_accounts_how": "Faaopoopo teugatupe e tele e te manaʻomia: tusi taitasi i se laina, faaopoopo laina, pe faapipii mai se laupepa fuainumera.",
@@ -4110,6 +4110,7 @@
   "dp_si_c_owner": "E pasi le pule i le siaki o lona faʻasinomaga",
   "dp_si_c_proved": "Faʻamaonia lau tuatusi i luga o le upega tafaʻilagi i le faʻamaumauga o loʻo i lalo",
   "dp_si_c_tried": "Faʻauma se saini faʻataʻitaʻi e tasi",
+  "dp_si_check": "Siaki i le LynkOmni",
   "dp_si_continue": "Faʻaauau ma LynkOmni",
   "dp_si_entity": "Igoa SAML o lau polokalama (entity ID)",
   "dp_si_facts": "Faʻamatalaga e te talosagaina",

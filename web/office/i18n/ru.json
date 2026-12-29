@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ru",
  "native": "Русский",
- "source_sha256": "edb359a5f197c17b4f74bb9ad42068e9dc61511204180e7a75fcc8e5434cdcff",
+ "source_sha256": "57e4cd7b6bd546a5667cde58e3cdd50a8d74a23ead65177675f3f7b9cf617c0b",
  "texts": {
   "acl_accounts_added": "Добавлено счетов: {n}.",
   "acl_accounts_how": "Добавьте столько счетов, сколько нужно: вводите по одному в строку, добавляйте строки или вставляйте их из таблицы.",
@@ -4110,6 +4110,7 @@
   "dp_si_c_owner": "Владелец проходит проверку личности",
   "dp_si_c_proved": "Подтвердите свой веб-адрес текстовой записью ниже",
   "dp_si_c_tried": "Завершите один пробный вход",
+  "dp_si_check": "Проверить через LynkOmni",
   "dp_si_continue": "Продолжить с LynkOmni",
   "dp_si_entity": "Имя SAML вашего приложения (entity ID)",
   "dp_si_facts": "Сведения, которые вы просите",

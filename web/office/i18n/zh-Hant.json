@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "edb359a5f197c17b4f74bb9ad42068e9dc61511204180e7a75fcc8e5434cdcff",
+ "source_sha256": "57e4cd7b6bd546a5667cde58e3cdd50a8d74a23ead65177675f3f7b9cf617c0b",
  "texts": {
   "acl_accounts_added": "已新增 {n} 個帳戶。",
   "acl_accounts_how": "依需要新增任意數量的帳戶：每列輸入一個、新增列，或從試算表貼上。",
@@ -4110,6 +4110,7 @@
   "dp_si_c_owner": "擁有者通過身分驗證",
   "dp_si_c_proved": "用下方的文字記錄證明您的網址",
   "dp_si_c_tried": "完成一次練習登入",
+  "dp_si_check": "使用 LynkOmni 核驗",
   "dp_si_continue": "使用LynkOmni繼續",
   "dp_si_entity": "您的應用程式的 SAML 名稱(entity ID)",
   "dp_si_facts": "你索取的資訊",

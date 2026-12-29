@@ -113,7 +113,7 @@ public final class LynkOmni {
   public final BetApi bet = new BetApi();
   public final class VotingApi { public final Records votes = new Records("voting", "votes", "lgm"); public final Records rolls = new Records("voting", "rolls", "mc"); public final Records results = new Records("voting", "results", "lg"); public final Records proofs = new Records("voting", "proofs", "lg"); }
   public final VotingApi voting = new VotingApi();
-  public final class CheckApi { public final Records checks = new Records("check", "checks", "lgmc"); public final Records codes = new Records("check", "codes", "lgmc"); }
+  public final class CheckApi { public final Records checks = new Records("check", "checks", "lgm"); public final Records codes = new Records("check", "codes", "lgmc"); public final Records helpers = new Records("check", "helpers", "m"); }
   public final CheckApi check = new CheckApi();
   public final class HrApi { public final Records staff = new Records("hr", "staff", "lgm"); public final Records leave = new Records("hr", "leave", "lgm"); }
   public final HrApi hr = new HrApi();

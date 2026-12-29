@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "edb359a5f197c17b4f74bb9ad42068e9dc61511204180e7a75fcc8e5434cdcff",
+ "source_sha256": "57e4cd7b6bd546a5667cde58e3cdd50a8d74a23ead65177675f3f7b9cf617c0b",
  "texts": {
   "acl_accounts_added": "Dodano kont: {n}.",
   "acl_accounts_how": "Dodaj tyle kont, ile potrzebujesz: wpisz po jednym w wierszu, dodaj wiersze lub wklej je z arkusza kalkulacyjnego.",
@@ -4110,6 +4110,7 @@
   "dp_si_c_owner": "Właściciel przechodzi weryfikację tożsamości",
   "dp_si_c_proved": "Potwierdź swój adres internetowy poniższym rekordem tekstowym",
   "dp_si_c_tried": "Ukończ jedno logowanie próbne",
+  "dp_si_check": "Sprawdź z LynkOmni",
   "dp_si_continue": "Kontynuuj z LynkOmni",
   "dp_si_entity": "Nazwa SAML Twojej aplikacji (entity ID)",
   "dp_si_facts": "Informacje, o które prosisz",

@@ -83,6 +83,9 @@ def _paper(place, r, now): return {"what": "document_request", "state": r["field
 def _spot(place, r, now): return {"version": len(r["history"])}
 def _area(place, r, now): f = r["fields"]; return {"state": f.get("state") or "on", "version": len(r["history"]), "currency": f.get("currency")}
 def _points(place, r, now): f = r["fields"]; return {"points": max(0, (f.get("total_minor") or 0) // 100 - (f.get("returned_minor") or 0) // 100), "vouchers": 0}      # a practice programme gives 1 point for each 100
+HELPER_PRACTICE = {"acts_for": "passed", "not_heard": "please_check", **dict.fromkeys(("unknown", "not_the_holder", "too_old", "ended", "stopped", "not_allowed", "over_limit"), "not_passed")}
+PERSON_PRACTICE = {"practice-clear": "passed", "practice-unclear": "please_check", "practice-wrong": "not_passed"}      # the test people: the result is there at the next look
+def _checked(place, r, now): f = r["fields"]; return {"service": "lynkcheck", "kind": f.get("question") or f.get("flow") or "", "result": "waiting" if now <= r["at"] else PERSON_PRACTICE.get(f.get("person") or "", "waiting"), "reasons": []}
 def _seal(place, r, now): return {"issuer": "@practice", "state": r["fields"].get("state") or "valid"}
 def _pass(place, r, now): return {"goods": f"https://shop.lynkomni.com/track/practice-{r['id']}", "state": r["fields"].get("step") or "created", "check": "passed", "lines": len(r["history"]), "holder": "@practice"}
 def _talk(place, r, now):
@@ -113,7 +116,7 @@ def _order(place, r, now):
     f = r["fields"]; name = {x["id"]: x["fields"].get("name") or "" for x in place["records"] if x["kind"] == "pos.catalog"}; end = r["at"] + MK.ANSWER_S; st = f.get("state") or ("lapsed" if now >= end else "placed")
     lines = [{"product": l["product"], "name": name.get(l["product"], ""), "quantity_thousandths": l["quantity_thousandths"], "unit_minor": l["unit_minor"], "total_minor": round_div(l["quantity_thousandths"] * l["unit_minor"], 1000)} for l in f.get("lines") or []]
     return {"state": st, "answer_by": end if st == "placed" else None, "lines": lines, "total_minor": sum(l["total_minor"] for l in lines)}
-WORKS = {"devices.connections": lambda place, r, now: {"state": r["fields"].get("state") or "connected"}, "pos.orders": _order, "stock.holds": _hold, "queue.tickets": _ticket, "storefront.listings": _listing, "voting.votes": _vote, "documents.documents": _paper, "ops.apps": _own_app, "ops.records": _own_row, "chat.conversations": _talk, "trace.passes": _pass, "check.codes": _seal, "rewards.points": _points, "map.places": _spot, "map.areas": _area, "invoicing.invoices": _invoice, "documents.files": _file, "checkout.paylinks": _link, "pos.sales": _sale, "stock.stock": _stock, "hr.leave": _leave, "projects.tasks": _task, "projects.projects": _project, "pos.catalog": _product}
+WORKS = {"devices.connections": lambda place, r, now: {"state": r["fields"].get("state") or "connected"}, "pos.orders": _order, "stock.holds": _hold, "queue.tickets": _ticket, "storefront.listings": _listing, "voting.votes": _vote, "documents.documents": _paper, "ops.apps": _own_app, "ops.records": _own_row, "chat.conversations": _talk, "trace.passes": _pass, "check.codes": _seal, "check.checks": _checked, "rewards.points": _points, "map.places": _spot, "map.areas": _area, "invoicing.invoices": _invoice, "documents.files": _file, "checkout.paylinks": _link, "pos.sales": _sale, "stock.stock": _stock, "hr.leave": _leave, "projects.tasks": _task, "projects.projects": _project, "pos.catalog": _product}
 EMPTY = {"text": "", "money": 0, "whole": 0, "yesno": False, "list": [], "object": {}}
 
 
@@ -222,6 +225,9 @@ def refused(place, scope, body, id_=None):
         if id_ is None: why = "empty" if not body["text"].strip() else None if scope != "chat:messages.write" else "placeholder" if re.search(r"\{[A-Za-z0-9_]+\}", body["text"]) else "closed" if state == "closed" else None
         else: why = "closed" if state == "closed" else "solve_first" if body.get("state") == "closed" and state != "solved" else "note" if body.get("group") and not (body.get("note") or "").strip() else "group" if body.get("group") else None
         if why: return 422, CHAT["says"][why]
+    if scope == "check:checks.write" and id_ is None:
+        if (body.get("question") is None) == (body.get("flow") is None): return 422, "either question or flow is needed"
+        if body.get("flow") is not None and (not body.get("person") or not (body.get("purpose") or "").strip()): return 422, "a flow needs person and purpose"
     if scope == "check:codes.write" and id_ is None and (len(body["sha256"]) != 64 or set(body["sha256"]) - set("0123456789abcdef")): return 422, SEAL_SAYS["sha256"]
     if scope in ("map:places.write", "map:areas.write"):
         was = r(scope.split(":")[1].replace("places.write", "map.places").replace("areas.write", "map.areas"), id_) if id_ else None; f = {**(was["fields"] if was else {}), **{k: v for k, v in body.items() if v is not None}}
@@ -266,6 +272,8 @@ def answer(place, scope, r, now):
     if scope == "assistant:assist.ask": return {"question": r["fields"]["question"], "parts": [{"part": k, "count": 0, **({"total_minor": 0} if money else {}), "source": src} for k, src, money in ASKED_PARTS[r["fields"]["question"]]], "left_out": [], "label": "from the records"}
     if scope == "assistant:drafts.write": o = shown(place, next(x for x in place["records"] if x["id"] == r["fields"]["invoice"]), r["at"])["owed_minor"]; return {"invoice": r["fields"]["invoice"], "owed_minor": o, "instalments": in_parts(o, r["fields"].get("instalments") or 3), "state": "suggestion"}
     if scope == "survey:surveys.write": return {"survey": "practice", "code": f"PRACTICE-{r['id']}"}
+    if scope == "check:checks.write": f, q = r["fields"], r["fields"].get("question"); return {"id": r["id"], "kind": q or f.get("flow") or "", "result": "waiting", "code": f"PRACTICE-{r['id']}" if q else None, "url": f"https://account.lynkomni.com/checks#practice-{r['id']}", "until": r["at"] + 600 if q else None}
+    if scope == "check:helpers.ask": f = r["fields"]; w = f["shown"].removeprefix("practice-"); w = w if f["shown"].startswith("practice-") and w in HELPER_PRACTICE else "unknown"; good = w != "unknown"; return {"result": HELPER_PRACTICE[w], "why": w, "for": "practice.shop" if good else None, "does": [f["act"]] if good else [], "most_minor": f.get("minor") if good else None, "currency": f.get("currency") if good else None, "until": r["at"] + 86400 if good else None}
     if scope == "check:codes.write": return {**shown(place, r, now), "code": f"PRACTICE-{r['id']}" if len(r["history"]) == 1 else None}
     if scope == "chat:messages.write":
         mine = [x for x in place["records"] if x["kind"] == "chat.messages" and x["fields"].get("conversation") == r["fields"]["conversation"] and x["fields"].get("kind") != "note"]; return {"id": r["id"], "conversation": r["fields"]["conversation"], "answered": int(bool(mine) and mine[0]["id"] == r["id"]), "hidden": []}

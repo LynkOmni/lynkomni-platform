@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "edb359a5f197c17b4f74bb9ad42068e9dc61511204180e7a75fcc8e5434cdcff",
+ "source_sha256": "57e4cd7b6bd546a5667cde58e3cdd50a8d74a23ead65177675f3f7b9cf617c0b",
  "texts": {
   "acl_accounts_added": "{n} حسابونه ورزیات شول.",
   "acl_accounts_how": "څومره حسابونه چې اړتیا لرئ ورزیات کړئ: هر یو په یوه کرښه کې ولیکئ، کرښې ورزیاتې کړئ، یا یې له سپریډشیټ څخه پېست کړئ.",
@@ -4110,6 +4110,7 @@
   "dp_si_c_owner": "مالک د هویت کتنه تېروي",
   "dp_si_c_proved": "خپله وېب پته د لاندې متني ریکارډ سره ثابته کړئ",
   "dp_si_c_tried": "یو تمریني ننوتل بشپړ کړئ",
+  "dp_si_check": "د LynkOmni له لارې یې وګورئ",
   "dp_si_continue": "د LynkOmni سره دوام ورکړئ",
   "dp_si_entity": "ستاسو د اپلیکېشن SAML نوم (entity ID)",
   "dp_si_facts": "هغه معلومات چې تاسو یې غواړئ",

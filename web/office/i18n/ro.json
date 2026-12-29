@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "edb359a5f197c17b4f74bb9ad42068e9dc61511204180e7a75fcc8e5434cdcff",
+ "source_sha256": "57e4cd7b6bd546a5667cde58e3cdd50a8d74a23ead65177675f3f7b9cf617c0b",
  "texts": {
   "acl_accounts_added": "{n} conturi adăugate.",
   "acl_accounts_how": "Adăugați câte conturi aveți nevoie: scrieți fiecare pe un rând, adăugați rânduri sau lipiți-le dintr-o foaie de calcul.",
@@ -4110,6 +4110,7 @@
   "dp_si_c_owner": "Proprietarul trece verificarea identității",
   "dp_si_c_proved": "Dovedește adresa web cu înregistrarea text de mai jos",
   "dp_si_c_tried": "Finalizează o conectare de probă",
+  "dp_si_check": "Verificați cu LynkOmni",
   "dp_si_continue": "Continuă cu LynkOmni",
   "dp_si_entity": "Numele SAML al aplicației dumneavoastră (entity ID)",
   "dp_si_facts": "Informații pe care le cereți",

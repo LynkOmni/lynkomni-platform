@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "edb359a5f197c17b4f74bb9ad42068e9dc61511204180e7a75fcc8e5434cdcff",
+ "source_sha256": "57e4cd7b6bd546a5667cde58e3cdd50a8d74a23ead65177675f3f7b9cf617c0b",
  "texts": {
   "acl_accounts_added": "{n} akun ditambahkan.",
   "acl_accounts_how": "Tambahkan akun sebanyak yang Anda perlukan: ketik satu per baris, tambah baris, atau tempel dari spreadsheet.",
@@ -4110,6 +4110,7 @@
   "dp_si_c_owner": "Pemilik lulus pemeriksaan identitas",
   "dp_si_c_proved": "Buktikan alamat web Anda dengan catatan teks di bawah",
   "dp_si_c_tried": "Selesaikan satu latihan masuk",
+  "dp_si_check": "Periksa dengan LynkOmni",
   "dp_si_continue": "Lanjutkan dengan LynkOmni",
   "dp_si_entity": "Nama SAML aplikasi Anda (entity ID)",
   "dp_si_facts": "Data yang Anda minta",

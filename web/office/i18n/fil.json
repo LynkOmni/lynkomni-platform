@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "edb359a5f197c17b4f74bb9ad42068e9dc61511204180e7a75fcc8e5434cdcff",
+ "source_sha256": "57e4cd7b6bd546a5667cde58e3cdd50a8d74a23ead65177675f3f7b9cf617c0b",
  "texts": {
   "acl_accounts_added": "{n} account ang naidagdag.",
   "acl_accounts_how": "Magdagdag ng kahit ilang account na kailangan mo: i-type ang isa bawat hilera, magdagdag ng hilera, o i-paste mula sa spreadsheet.",
@@ -4110,6 +4110,7 @@
   "dp_si_c_owner": "Pumapasa ang may-ari sa pagsusuri ng pagkakakilanlan",
   "dp_si_c_proved": "Patunayan ang iyong web address gamit ang text record sa ibaba",
   "dp_si_c_tried": "Tapusin ang isang pagsasanay na sign-in",
+  "dp_si_check": "Suriin gamit ang LynkOmni",
   "dp_si_continue": "Magpatuloy gamit ang LynkOmni",
   "dp_si_entity": "Pangalang SAML ng iyong app (entity ID)",
   "dp_si_facts": "Impormasyong hinihingi mo",

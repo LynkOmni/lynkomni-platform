@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "edb359a5f197c17b4f74bb9ad42068e9dc61511204180e7a75fcc8e5434cdcff",
+ "source_sha256": "57e4cd7b6bd546a5667cde58e3cdd50a8d74a23ead65177675f3f7b9cf617c0b",
  "texts": {
   "acl_accounts_added": "{n} kontoer lagt til.",
   "acl_accounts_how": "Legg til så mange kontoer du trenger: skriv hver på en rad, legg til rader eller lim dem inn fra et regneark.",
@@ -4110,6 +4110,7 @@
   "dp_si_c_owner": "Eieren består identitetskontrollen",
   "dp_si_c_proved": "Bevis nettadressen din med tekstoppføringen nedenfor",
   "dp_si_c_tried": "Fullfør én øvingspålogging",
+  "dp_si_check": "Kontroller med LynkOmni",
   "dp_si_continue": "Fortsett med LynkOmni",
   "dp_si_entity": "SAML-navnet til appen din (entity ID)",
   "dp_si_facts": "Opplysninger du ber om",

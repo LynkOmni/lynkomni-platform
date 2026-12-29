@@ -8,6 +8,7 @@ LynkOmni tells your server when a record is new or has changed. A notice carries
 | BillPaymentConfirmed | accounting:books.read | bill_id |
 | CaseOpened | crm:contacts.read | case_id |
 | CaseStateChanged | crm:contacts.read | case_id |
+| CheckResultRecorded | check:checks.read | check |
 | CheckedIn | attendance:checkins.read | record_id |
 | CheckedOut | attendance:checkins.read | record_id |
 | ConversationClosed | chat:conversations.read | conversation_id |

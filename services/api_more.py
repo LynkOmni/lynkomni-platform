@@ -1,11 +1,13 @@
 """LynkAPI, the answers of the services of sections 7 to 14 (build section 11; registered from services/api_routes.py, same rules): LynkRewards,
-LynkEssential, LynkBet, LynkRecover, LynkProperty's repairs and LynkBooking's free times. Never a person, a contact, a number that was topped up or a
+LynkEssential, LynkBet, LynkRecover, LynkProperty's repairs, LynkBooking's free times and LynkCheck. Never a person, a contact, a number that was topped up or a
 ticket's whole code: whoever holds a betting ticket's code could ask for its money, so an answer shows only its last four characters."""
 import datetime as dt
 from urllib.parse import parse_qs, urlsplit
 from core import developers as D
 
 REWARD_SAYS = {"unknown": "this voucher is not one of this shop's", "already_used": "this voucher was used for another sale", "over": "this voucher has ended"}
+
+CHECK_SAYS = {"coming_soon": "a step of this flow has no partner in that country yet", "not_allowed_here": "the law of that country does not allow this check"}
 
 
 def register(p, reads, writes):
@@ -75,3 +77,29 @@ def register(p, reads, writes):
         if not got.get("ok"): raise ValueError("there are no times to show for this service on that day")
         return {**r, "times": [x if isinstance(x, int) else x["from"] for x in got["times"]]}
     d.route("bookings:availability.read", free)
+
+    # ---- LynkCheck: a check with the person's own yes, one yes or no question, and a software helper's proof. The results a business may act on, each
+    #      with its reasons, never as an accusation, and never who was checked
+    cases, asks = p.check_cases, p.check_yes
+    ENDS = {"passed": "passed", "not_passed": "not_passed", "review": "please_check", "asked": "waiting", "running": "waiting", "waiting": "waiting"}
+    def checks(m, q):
+        got = [{"id": x["record"], "service": x["service"], "kind": x["kind"], "result": x["check"]["result"] if isinstance(x["check"], dict) else x["check"], "reasons": x["reasons"]} for x in p.checks.please_check(m)]; has = {x["id"] for x in got}
+        got += [{"id": i, "service": "lynkcheck", "kind": c["flow_name"], "result": ENDS.get(c["state"], "closed"), "reasons": []} for i, c in cases.cases.items() if c["merchant"] == m and i not in has]
+        return got + [{"id": x["id"], "service": "lynkcheck", "kind": x["question"], "result": {"yes": "passed", "waiting": "waiting"}.get(x["state"], "closed"), "reasons": []} for x in asks.mine(m)]
+    def start(m, b):
+        if (b.get("question") is None) == (b.get("flow") is None): raise D.ApiError("wrong_fields", detail=["either question or flow is needed"])
+        if b.get("question") is not None:
+            x = asks.ask(m, "staff", b["question"], b["country"]); return {"id": x["id"], "kind": b["question"], "result": "waiting", "code": x["code"], "url": f"https://account.lynkomni.com/checks#{x['code']}", "until": x["until"]}
+        if not b.get("person") or not str(b.get("purpose") or "").strip(): raise D.ApiError("wrong_fields", detail=["a flow needs person and purpose"])
+        f = next((i for i, f in cases.flows.items() if f["merchant"] == m and f["name"] == b["flow"]), None)
+        if f is None: raise KeyError("there is no such flow")
+        who = p.account.db.execute("select person from acct_people where username=? and status='active'", (b["person"].lstrip("@").lower(),)).fetchone()
+        if who is None: raise KeyError("there is no such person")
+        x = cases.ask(m, "app", "staff", f, who[0], b["country"], b["purpose"])
+        if x.get("refused"): raise ValueError(CHECK_SAYS[x["refused"]])
+        return {"id": x["check"], "kind": b["flow"], "result": "waiting", "code": None, "url": "https://account.lynkomni.com/checks", "until": None}
+    reads("check:checks.read", checks); writes("check:checks.write", start)
+    def helper(m, b):
+        x = p.helper_proofs.check(b["shown"], {k: b[k] for k in ("nonce", "to", "act", "minor", "currency") if b.get(k) is not None}); y = x["most"] or {}
+        return {"result": x["result"], "why": x["native"], "for": x["for"], "does": x["does"], "most_minor": y.get("minor"), "currency": y.get("currency"), "until": x["until"]}
+    writes("check:helpers.ask", helper)

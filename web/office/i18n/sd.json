@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "edb359a5f197c17b4f74bb9ad42068e9dc61511204180e7a75fcc8e5434cdcff",
+ "source_sha256": "57e4cd7b6bd546a5667cde58e3cdd50a8d74a23ead65177675f3f7b9cf617c0b",
  "texts": {
   "acl_accounts_added": "{n} کاتا شامل ٿيا.",
   "acl_accounts_how": "جيترا کاتا گهرجن شامل ڪريو: هر هڪ کي هڪ قطار ۾ لکو، قطارون شامل ڪريو، يا اسپريڊشيٽ مان پيسٽ ڪريو.",
@@ -4110,6 +4110,7 @@
   "dp_si_c_owner": "مالڪ سڃاڻپ جي جانچ پاس ڪري ٿو",
   "dp_si_c_proved": "هيٺ ڏنل ٽيڪسٽ رڪارڊ سان پنهنجي ويب ايڊريس ثابت ڪريو",
   "dp_si_c_tried": "هڪ مشقي سائن ان مڪمل ڪريو",
+  "dp_si_check": "LynkOmni سان جاچيو",
   "dp_si_continue": "LynkOmni سان جاري رکو",
   "dp_si_entity": "توهان جي ايپ جو SAML نالو (entity ID)",
   "dp_si_facts": "معلومات جيڪا توهان گهرو ٿا",

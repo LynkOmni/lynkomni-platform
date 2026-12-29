@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "edb359a5f197c17b4f74bb9ad42068e9dc61511204180e7a75fcc8e5434cdcff",
+ "source_sha256": "57e4cd7b6bd546a5667cde58e3cdd50a8d74a23ead65177675f3f7b9cf617c0b",
  "texts": {
   "acl_accounts_added": "{n} comptes ajoutés.",
   "acl_accounts_how": "Ajoutez autant de comptes que nécessaire : saisissez-en un par ligne, ajoutez des lignes ou collez-les depuis un tableur.",
@@ -4110,6 +4110,7 @@
   "dp_si_c_owner": "Le propriétaire réussit la vérification d'identité",
   "dp_si_c_proved": "Prouvez votre adresse web avec l'enregistrement texte ci-dessous",
   "dp_si_c_tried": "Terminez une connexion d'essai",
+  "dp_si_check": "Vérifier avec LynkOmni",
   "dp_si_continue": "Continuer avec LynkOmni",
   "dp_si_entity": "Nom SAML de votre application (entity ID)",
   "dp_si_facts": "Informations que vous demandez",

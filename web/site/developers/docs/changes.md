@@ -57,6 +57,17 @@
 | bookings:availability.read:price_minor |
 | bookings:availability.read:times |
 | bookings:availability.read:way |
+| check:checks.write:country |
+| check:checks.write:flow |
+| check:checks.write:person |
+| check:checks.write:purpose |
+| check:checks.write:question |
+| check:helpers.ask:act |
+| check:helpers.ask:currency |
+| check:helpers.ask:minor |
+| check:helpers.ask:nonce |
+| check:helpers.ask:shown |
+| check:helpers.ask:to |
 | developer:plans.read:currency |
 | developer:plans.read:every |
 | developer:plans.read:id |
@@ -94,6 +105,8 @@
 | rewards:points.write:member |
 | rewards:points.write:sale |
 | rewards:points.write:total_minor |
+| CheckResultRecorded |
+| check:helpers.ask |
 | developer:plans.read |
 
 ## 2026-12-26

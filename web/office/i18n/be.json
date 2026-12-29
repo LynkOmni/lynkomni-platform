@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "be",
  "native": "Беларуская",
- "source_sha256": "edb359a5f197c17b4f74bb9ad42068e9dc61511204180e7a75fcc8e5434cdcff",
+ "source_sha256": "57e4cd7b6bd546a5667cde58e3cdd50a8d74a23ead65177675f3f7b9cf617c0b",
  "texts": {
   "acl_accounts_added": "Дададзена рахункаў: {n}.",
   "acl_accounts_how": "Дадайце колькі трэба рахункаў: увядзіце кожны ў радок, дадайце радкі або ўстаўце іх з электроннай табліцы.",
@@ -4110,6 +4110,7 @@
   "dp_si_c_owner": "Уладальнік праходзіць праверку асобы",
   "dp_si_c_proved": "Пацвердзіце свой вэб-адрас тэкставым запісам ніжэй",
   "dp_si_c_tried": "Завяршыце адзін пробны ўваход",
+  "dp_si_check": "Праверыць праз LynkOmni",
   "dp_si_continue": "Працягнуць з LynkOmni",
   "dp_si_entity": "Назва SAML вашай праграмы (entity ID)",
   "dp_si_facts": "Звесткі, якія вы просіце",

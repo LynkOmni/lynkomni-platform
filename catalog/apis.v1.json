@@ -1161,14 +1161,15 @@
    "id": "check",
    "family": "lynkcheck",
    "name": "LynkCheck API",
-   "can": "Start a check with the person's agreement, read its result (passed, not passed or please check) and the fields the asker may see, seal a document with a check code and check a code, with signed webhooks; never an ID picture, a name or a number in any event; a request sent twice is never charged twice",
+   "can": "Start a check with the person's agreement or ask one yes or no question, read its result (passed, not passed or please check), check a software helper's proof, seal a document with a check code and check a code, with signed webhooks; never an ID picture, a name or a number in any event; a request sent twice is never charged twice",
    "usage": "plan_limits",
    "build_section": 11,
    "scopes": [
     "checks.write",
     "checks.read",
     "codes.write",
-    "codes.read"
+    "codes.read",
+    "helpers.ask"
    ],
    "own_account": true
   },

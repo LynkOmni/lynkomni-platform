@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "edb359a5f197c17b4f74bb9ad42068e9dc61511204180e7a75fcc8e5434cdcff",
+ "source_sha256": "57e4cd7b6bd546a5667cde58e3cdd50a8d74a23ead65177675f3f7b9cf617c0b",
  "texts": {
   "acl_accounts_added": "{n}টি অ্যাকাউন্ট যোগ হয়েছে।",
   "acl_accounts_how": "যত অ্যাকাউন্ট দরকার যোগ করুন: প্রতিটি এক সারিতে লিখুন, সারি যোগ করুন, বা স্প্রেডশিট থেকে পেস্ট করুন।",
@@ -4110,6 +4110,7 @@
   "dp_si_c_owner": "মালিক পরিচয় যাচাইয়ে উত্তীর্ণ হন",
   "dp_si_c_proved": "নিচের টেক্সট রেকর্ড দিয়ে আপনার ওয়েব ঠিকানা প্রমাণ করুন",
   "dp_si_c_tried": "একটি অনুশীলন সাইন ইন শেষ করুন",
+  "dp_si_check": "LynkOmni দিয়ে যাচাই করুন",
   "dp_si_continue": "LynkOmni দিয়ে চালিয়ে যান",
   "dp_si_entity": "আপনার অ্যাপের SAML নাম (entity ID)",
   "dp_si_facts": "আপনি যেসব তথ্য চান",

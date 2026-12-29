@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr",
  "native": "Српски",
- "source_sha256": "edb359a5f197c17b4f74bb9ad42068e9dc61511204180e7a75fcc8e5434cdcff",
+ "source_sha256": "57e4cd7b6bd546a5667cde58e3cdd50a8d74a23ead65177675f3f7b9cf617c0b",
  "texts": {
   "acl_accounts_added": "Додато конта: {n}.",
   "acl_accounts_how": "Додајте колико год конта вам треба: унесите свако у ред, додајте редове или их налепите из табеле.",
@@ -4110,6 +4110,7 @@
   "dp_si_c_owner": "Власник пролази проверу идентитета",
   "dp_si_c_proved": "Докажите своју веб-адресу текстуалним записом испод",
   "dp_si_c_tried": "Завршите једно пробно пријављивање",
+  "dp_si_check": "Провери преко LynkOmni",
   "dp_si_continue": "Настави са LynkOmni",
   "dp_si_entity": "SAML назив ваше апликације (entity ID)",
   "dp_si_facts": "Подаци које тражите",

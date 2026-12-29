@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "edb359a5f197c17b4f74bb9ad42068e9dc61511204180e7a75fcc8e5434cdcff",
+ "source_sha256": "57e4cd7b6bd546a5667cde58e3cdd50a8d74a23ead65177675f3f7b9cf617c0b",
  "texts": {
   "acl_accounts_added": "{n} számla hozzáadva.",
   "acl_accounts_how": "Adjon hozzá annyi számlát, amennyi kell: mindegyiket írja külön sorba, adjon hozzá sorokat, vagy illessze be őket táblázatkezelőből.",
@@ -4110,6 +4110,7 @@
   "dp_si_c_owner": "A tulajdonos átmegy a személyazonosság-ellenőrzésen",
   "dp_si_c_proved": "Igazolja webcímét az alábbi szöveges bejegyzéssel",
   "dp_si_c_tried": "Végezzen el egy próbabejelentkezést",
+  "dp_si_check": "Ellenőrzés a LynkOmni segítségével",
   "dp_si_continue": "Folytatás ezzel: LynkOmni",
   "dp_si_entity": "Az alkalmazás SAML-neve (entity ID)",
   "dp_si_facts": "A kért adatok",

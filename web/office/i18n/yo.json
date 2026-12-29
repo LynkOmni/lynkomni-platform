@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "edb359a5f197c17b4f74bb9ad42068e9dc61511204180e7a75fcc8e5434cdcff",
+ "source_sha256": "57e4cd7b6bd546a5667cde58e3cdd50a8d74a23ead65177675f3f7b9cf617c0b",
  "texts": {
   "acl_accounts_added": "A ti ṣàfikún àkáǹtì {n}.",
   "acl_accounts_how": "Ẹ ṣàfikún iye àkáǹtì tí ẹ nílò: ẹ tẹ ọ̀kan sí ìlà kọ̀ọ̀kan, ṣàfikún ìlà, tàbí lẹ̀ wọ́n láti inú àtẹ ìwé ìṣirò.",
@@ -4110,6 +4110,7 @@
   "dp_si_c_owner": "Olóhun yege nínú àyẹ̀wò ìdánimọ̀",
   "dp_si_c_proved": "Ẹ fi àkọsílẹ̀ tó wà nísàlẹ̀ jẹ́rìí àdírẹ́sì wẹ́ẹ̀bù yín",
   "dp_si_c_tried": "Parí ìwọlé ìdánrawò kan",
+  "dp_si_check": "Ẹ yẹ̀ ẹ́ wò pẹ̀lú LynkOmni",
   "dp_si_continue": "Tẹ̀síwájú pẹ̀lú LynkOmni",
   "dp_si_entity": "Orúkọ SAML ti áàpù yín (entity ID)",
   "dp_si_facts": "Àwọn ìsọfúnni tí ẹ béèrè",

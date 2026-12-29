@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "edb359a5f197c17b4f74bb9ad42068e9dc61511204180e7a75fcc8e5434cdcff",
+ "source_sha256": "57e4cd7b6bd546a5667cde58e3cdd50a8d74a23ead65177675f3f7b9cf617c0b",
  "texts": {
   "acl_accounts_added": "{n} hesap eklendi.",
   "acl_accounts_how": "İhtiyacınız kadar hesap ekleyin: her birini bir satıra yazın, satır ekleyin veya bir elektronik tablodan yapıştırın.",
@@ -4110,6 +4110,7 @@
   "dp_si_c_owner": "Sahibi kimlik kontrolünden geçer",
   "dp_si_c_proved": "Web adresinizi aşağıdaki metin kaydıyla kanıtlayın",
   "dp_si_c_tried": "Bir deneme oturumu tamamlayın",
+  "dp_si_check": "LynkOmni ile doğrula",
   "dp_si_continue": "LynkOmni ile devam et",
   "dp_si_entity": "Uygulamanızın SAML adı (entity ID)",
   "dp_si_facts": "İstediğiniz bilgiler",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "edb359a5f197c17b4f74bb9ad42068e9dc61511204180e7a75fcc8e5434cdcff",
+ "source_sha256": "57e4cd7b6bd546a5667cde58e3cdd50a8d74a23ead65177675f3f7b9cf617c0b",
  "texts": {
   "acl_accounts_added": "{n} ሂሳቦች ታክለዋል።",
   "acl_accounts_how": "የሚፈልጉትን ያህል ሂሳቦች ያክሉ፦ በእያንዳንዱ ረድፍ አንድ ይጻፉ፣ ረድፎችን ያክሉ ወይም ከተመን ሉህ ይለጥፏቸው።",
@@ -4110,6 +4110,7 @@
   "dp_si_c_owner": "ባለቤቱ የማንነት ማረጋገጫውን ያልፋል",
   "dp_si_c_proved": "ከታች ባለው የጽሑፍ መዝገብ የድር አድራሻዎን ያረጋግጡ",
   "dp_si_c_tried": "አንድ የልምምድ መግቢያ ያጠናቅቁ",
+  "dp_si_check": "በLynkOmni ያረጋግጡ",
   "dp_si_continue": "በLynkOmni ይቀጥሉ",
   "dp_si_entity": "የመተግበሪያዎ የSAML ስም (entity ID)",
   "dp_si_facts": "የሚጠይቋቸው መረጃዎች",

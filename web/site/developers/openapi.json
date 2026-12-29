@@ -26343,17 +26343,34 @@
       "application/json": {
        "schema": {
         "type": "object",
-        "minProperties": 1,
-        "maxProperties": 40,
-        "additionalProperties": {
-         "type": [
-          "string",
-          "integer",
-          "boolean",
-          "null"
-         ],
-         "description": "Money is a whole number in the smallest unit of its currency."
-        }
+        "properties": {
+         "country": {
+          "type": "string"
+         },
+         "flow": {
+          "type": "string"
+         },
+         "person": {
+          "type": "string"
+         },
+         "purpose": {
+          "type": "string"
+         },
+         "question": {
+          "type": "string",
+          "enum": [
+           "adult",
+           "lives",
+           "work",
+           "qualified",
+           "person"
+          ]
+         }
+        },
+        "required": [
+         "country"
+        ],
+        "additionalProperties": false
        }
       }
      }
@@ -26487,82 +26504,6 @@
    }
   },
   "/v1/check/checks/{record}": {
-   "patch": {
-    "operationId": "check_checks_change",
-    "tags": [
-     "LynkCheck"
-    ],
-    "security": [
-     {
-      "key": [
-       "check:checks.write"
-      ]
-     }
-    ],
-    "parameters": [
-     {
-      "name": "record",
-      "in": "path",
-      "required": true,
-      "schema": {
-       "type": "string"
-      }
-     },
-     {
-      "name": "business",
-      "in": "query",
-      "schema": {
-       "type": "string"
-      }
-     },
-     {
-      "name": "LynkOmni-Version",
-      "in": "header",
-      "schema": {
-       "type": "string",
-       "enum": [
-        "2026-12-23"
-       ]
-      }
-     }
-    ],
-    "requestBody": {
-     "required": true,
-     "content": {
-      "application/json": {
-       "schema": {
-        "type": "object",
-        "minProperties": 1,
-        "maxProperties": 40,
-        "additionalProperties": {
-         "type": [
-          "string",
-          "integer",
-          "boolean",
-          "null"
-         ],
-         "description": "Money is a whole number in the smallest unit of its currency."
-        }
-       }
-      }
-     }
-    },
-    "responses": {
-     "200": {
-      "description": "OK",
-      "content": {
-       "application/json": {
-        "schema": {
-         "$ref": "#/components/schemas/Record"
-        }
-       }
-      }
-     },
-     "default": {
-      "$ref": "#/components/responses/Problem"
-     }
-    }
-   },
    "get": {
     "operationId": "check_checks_get",
     "tags": [
@@ -27007,6 +26948,109 @@
           "state",
           "made_at"
          ]
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/v1/check/helpers": {
+   "post": {
+    "operationId": "check_helpers_make",
+    "tags": [
+     "LynkCheck"
+    ],
+    "security": [
+     {
+      "key": [
+       "check:helpers.ask"
+      ]
+     }
+    ],
+    "parameters": [
+     {
+      "name": "business",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "Idempotency-Key",
+      "in": "header",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "maxLength": 200
+      }
+     },
+     {
+      "name": "LynkOmni-Version",
+      "in": "header",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "2026-12-23"
+       ]
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "shown": {
+          "type": "string"
+         },
+         "nonce": {
+          "type": "string"
+         },
+         "to": {
+          "type": "string"
+         },
+         "act": {
+          "type": "string",
+          "enum": [
+           "ask",
+           "book",
+           "order",
+           "change",
+           "cancel",
+           "receive"
+          ]
+         },
+         "minor": {
+          "type": "integer"
+         },
+         "currency": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "shown",
+         "nonce",
+         "to",
+         "act"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Record"
         }
        }
       }

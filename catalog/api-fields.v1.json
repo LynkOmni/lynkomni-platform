@@ -103,7 +103,9 @@
   "queue:tickets.write": {"place": "text", "section": "text", "contact": "text", "language": "text?"},
   "devices:connections.write": {"device": "text", "screen": "text"},
   "voting:votes.write": {"kind": "text", "method": "text", "choices": "list"},
-  "rewards:points.write": {"member": "text", "sale": "text", "total_minor": "money"}
+  "rewards:points.write": {"member": "text", "sale": "text", "total_minor": "money"},
+  "check:checks.write": {"country": "text", "flow": "text?", "person": "text?", "purpose": "text?", "question": "text?"},
+  "check:helpers.ask": {"shown": "text", "nonce": "text", "to": "text", "act": "text", "minor": "money?", "currency": "text?"}
  },
  "changes": {
   "devices:connections.write": {"state": "text"},
@@ -138,7 +140,9 @@
   "projects:projects.write": {"id": "text", "name": "text", "method": "text", "added": "whole?", "already": "whole?", "unused": "whole?"},
   "chat:messages.write": {"id": "text", "conversation": "text", "answered": "whole", "hidden": "list"},
   "chat:notices.write": {"id": "text", "person": "text", "state": "text"},
-  "rewards:points.write": {"id": "text", "points": "whole", "added": "whole", "voucher": "text?"}
+  "rewards:points.write": {"id": "text", "points": "whole", "added": "whole", "voucher": "text?"},
+  "check:checks.write": {"id": "text", "kind": "text", "result": "text", "code": "text?", "url": "text?", "until": "time?"},
+  "check:helpers.ask": {"result": "text", "why": "text", "for": "text?", "does": "list", "most_minor": "money?", "currency": "text?", "until": "time?"}
  },
  "choices": {
   "devices:connections.write screen": "emulators.v1.json emulators",
@@ -176,7 +180,9 @@
   "documents:documents.write record_kind": "files.v1.json record_kinds",
   "documents:documents.write state": ["checked", "closed"],
   "voting:votes.write kind": "vote.v1.json kinds",
-  "voting:votes.write method": "vote.v1.json methods"
+  "voting:votes.write method": "vote.v1.json methods",
+  "check:checks.write question": ["adult", "lives", "work", "qualified", "person"],
+  "check:helpers.ask act": ["ask", "book", "order", "change", "cancel", "receive"]
  },
  "samples": {
   "devices:connections.write": {"device": "sample-13", "screen": "pos.terminal"},
@@ -231,7 +237,9 @@
   "queue:tickets.write": {"place": "sample-12", "section": "GEN", "contact": "person@example.com"},
   "voting:votes.write": {"kind": "resolution", "method": "yes_no", "choices": ["Yes", "No"]},
   "rewards:points.write": {"member": "practice-member", "sale": "order-1001", "total_minor": 2500},
-  "rewards:points.write change": {"sale": "order-1001", "returned_minor": 500}
+  "rewards:points.write change": {"sale": "order-1001", "returned_minor": 500},
+  "check:checks.write": {"question": "adult", "country": "RW"},
+  "check:helpers.ask": {"shown": "practice-acts_for", "nonce": "4f0c9a7be21d5538", "to": "your.username", "act": "order", "minor": 40000, "currency": "RWF"}
  },
  "inside": {
   "invoicing:invoices.write taxes": {"kind": "text", "rate_bp": "whole"},

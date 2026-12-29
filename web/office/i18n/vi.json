@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "edb359a5f197c17b4f74bb9ad42068e9dc61511204180e7a75fcc8e5434cdcff",
+ "source_sha256": "57e4cd7b6bd546a5667cde58e3cdd50a8d74a23ead65177675f3f7b9cf617c0b",
  "texts": {
   "acl_accounts_added": "Đã thêm {n} tài khoản.",
   "acl_accounts_how": "Thêm bao nhiêu tài khoản tùy cần: nhập mỗi tài khoản một dòng, thêm dòng, hoặc dán từ bảng tính.",
@@ -4110,6 +4110,7 @@
   "dp_si_c_owner": "Chủ sở hữu vượt qua kiểm tra danh tính",
   "dp_si_c_proved": "Chứng minh địa chỉ web của bạn bằng bản ghi văn bản bên dưới",
   "dp_si_c_tried": "Hoàn tất một lần đăng nhập thử",
+  "dp_si_check": "Kiểm tra bằng LynkOmni",
   "dp_si_continue": "Tiếp tục với LynkOmni",
   "dp_si_entity": "Tên SAML của ứng dụng (entity ID)",
   "dp_si_facts": "Thông tin bạn hỏi",

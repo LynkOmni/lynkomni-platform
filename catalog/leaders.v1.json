@@ -5535,8 +5535,8 @@
     {
      "id": "developer",
      "leader": "An API, SDKs and webhooks",
-     "lynkomni": "Not yet: the check API, signed webhooks, the Check button and test people",
-     "built": false,
+     "lynkomni": "The check API with seven kits: a check with the person's yes, one yes or no question behind the Check with LynkOmni button in 51 languages, a software helper's proof; signed notices without a name; test people in every practice place",
+     "built": true,
      "build_in": "11"
     },
     {

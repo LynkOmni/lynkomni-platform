@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bg",
  "native": "Български",
- "source_sha256": "edb359a5f197c17b4f74bb9ad42068e9dc61511204180e7a75fcc8e5434cdcff",
+ "source_sha256": "57e4cd7b6bd546a5667cde58e3cdd50a8d74a23ead65177675f3f7b9cf617c0b",
  "texts": {
   "acl_accounts_added": "Добавени сметки: {n}.",
   "acl_accounts_how": "Добавете колкото сметки са ви нужни: напишете всяка на ред, добавете редове или ги поставете от електронна таблица.",
@@ -4110,6 +4110,7 @@
   "dp_si_c_owner": "Собственикът преминава проверката на самоличността",
   "dp_si_c_proved": "Докажете уеб адреса си с текстовия запис по-долу",
   "dp_si_c_tried": "Завършете един пробен вход",
+  "dp_si_check": "Проверка с LynkOmni",
   "dp_si_continue": "Продължете с LynkOmni",
   "dp_si_entity": "SAML име на приложението ви (entity ID)",
   "dp_si_facts": "Информация, която искате",

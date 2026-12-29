@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "edb359a5f197c17b4f74bb9ad42068e9dc61511204180e7a75fcc8e5434cdcff",
+ "source_sha256": "57e4cd7b6bd546a5667cde58e3cdd50a8d74a23ead65177675f3f7b9cf617c0b",
  "texts": {
   "acl_accounts_added": "An ƙara asusu {n}.",
   "acl_accounts_how": "Ƙara asusu gwargwadon yadda kake buƙata: rubuta ɗaya a kowane layi, ƙara layuka, ko liƙa su daga maƙunsar bayanai.",
@@ -4110,6 +4110,7 @@
   "dp_si_c_owner": "Mai shi ya ci binciken asali",
   "dp_si_c_proved": "Tabbatar da adireshin yanar gizonku da rubutun da ke ƙasa",
   "dp_si_c_tried": "Kammala shiga na gwaji guda ɗaya",
+  "dp_si_check": "Tabbatar da LynkOmni",
   "dp_si_continue": "Ci gaba da LynkOmni",
   "dp_si_entity": "Sunan SAML na manhajarku (entity ID)",
   "dp_si_facts": "Bayanan da kake nema",

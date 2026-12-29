@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "edb359a5f197c17b4f74bb9ad42068e9dc61511204180e7a75fcc8e5434cdcff",
+ "source_sha256": "57e4cd7b6bd546a5667cde58e3cdd50a8d74a23ead65177675f3f7b9cf617c0b",
  "texts": {
   "acl_accounts_added": "{n} accounts added.",
   "acl_accounts_how": "Add as many accounts as you need: type each one in a row, add rows, or paste them from a spreadsheet.",
@@ -4110,6 +4110,7 @@
   "dp_si_c_owner": "The owner passes the identity check",
   "dp_si_c_proved": "Prove your web address with the text record below",
   "dp_si_c_tried": "Finish one practice sign-in",
+  "dp_si_check": "Check with LynkOmni",
   "dp_si_continue": "Continue with LynkOmni",
   "dp_si_entity": "SAML name of your app (entity ID)",
   "dp_si_facts": "Facts you ask for",

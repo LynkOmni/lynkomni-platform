@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ug",
  "native": "ئۇيغۇرچە",
- "source_sha256": "edb359a5f197c17b4f74bb9ad42068e9dc61511204180e7a75fcc8e5434cdcff",
+ "source_sha256": "57e4cd7b6bd546a5667cde58e3cdd50a8d74a23ead65177675f3f7b9cf617c0b",
  "texts": {
   "acl_accounts_added": "{n} ھېسابات قوشۇلدى.",
   "acl_accounts_how": "قانچە ھېسابات كېرەك بولسا قوشۇڭ: ھەر بىرىنى بىر قۇرغا يېزىڭ، قۇر قوشۇڭ ياكى ئېلېكترونلۇق جەدۋەلدىن چاپلاڭ.",
@@ -4110,6 +4110,7 @@
   "dp_si_c_owner": "ئىگىسى كىملىك تەكشۈرۈشتىن ئۆتىدۇ",
   "dp_si_c_proved": "تور ئادرېسىڭىزنى تۆۋەندىكى تېكىست خاتىرىسى بىلەن ئىسپاتلاڭ",
   "dp_si_c_tried": "بىر قېتىم مەشىق كىرىشنى تاماملاڭ",
+  "dp_si_check": "LynkOmni بىلەن تەكشۈرۈڭ",
   "dp_si_continue": "LynkOmni بىلەن داۋاملاشتۇرۇش",
   "dp_si_entity": "ئەپىڭىزنىڭ SAML ئىسمى (entity ID)",
   "dp_si_facts": "سىز سورايدىغان ئۇچۇرلار",

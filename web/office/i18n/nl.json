@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "edb359a5f197c17b4f74bb9ad42068e9dc61511204180e7a75fcc8e5434cdcff",
+ "source_sha256": "57e4cd7b6bd546a5667cde58e3cdd50a8d74a23ead65177675f3f7b9cf617c0b",
  "texts": {
   "acl_accounts_added": "{n} rekeningen toegevoegd.",
   "acl_accounts_how": "Voeg zoveel rekeningen toe als u nodig hebt: typ er één per rij, voeg rijen toe of plak ze uit een spreadsheet.",
@@ -4110,6 +4110,7 @@
   "dp_si_c_owner": "De eigenaar slaagt voor de identiteitscontrole",
   "dp_si_c_proved": "Bewijs uw webadres met het tekstrecord hieronder",
   "dp_si_c_tried": "Rond één oefenlogin af",
+  "dp_si_check": "Controleren met LynkOmni",
   "dp_si_continue": "Doorgaan met LynkOmni",
   "dp_si_entity": "SAML-naam van uw app (entity ID)",
   "dp_si_facts": "Gegevens die u vraagt",

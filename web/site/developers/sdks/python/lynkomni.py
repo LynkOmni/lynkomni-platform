@@ -59,7 +59,7 @@ APIS = {
     "exchange": {"rates": "lg", "quotes": "mc", "transfers": "lgmc", "recipients": "lg"},
     "bet": {"shops": "lg", "bets": "lg", "tickets": "lg", "payouts": "lg", "referrals": "lg", "settlements": "lg"},
     "voting": {"votes": "lgm", "rolls": "mc", "results": "lg", "proofs": "lg"},
-    "check": {"checks": "lgmc", "codes": "lgmc"},
+    "check": {"checks": "lgm", "codes": "lgmc", "helpers": "m"},
     "hr": {"staff": "lgm", "leave": "lgm"},
     "projects": {"projects": "lgmc", "tasks": "lgmc", "time": "lg"},
     "school": {"classes": "lg", "timetable": "lg", "attendance": "lg", "marks": "lg", "fees": "lg"},

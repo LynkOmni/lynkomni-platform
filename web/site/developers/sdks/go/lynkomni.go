@@ -275,8 +275,9 @@ type VotingAPI struct {
 	Proofs  Records
 }
 type CheckAPI struct {
-	Checks Records
-	Codes  Records
+	Checks  Records
+	Codes   Records
+	Helpers Records
 }
 type HrAPI struct {
 	Staff Records
@@ -357,7 +358,7 @@ func apis(c *Client) Apis {
 		Exchange:    ExchangeAPI{Rates: r("exchange", "rates", "lg"), Quotes: r("exchange", "quotes", "mc"), Transfers: r("exchange", "transfers", "lgmc"), Recipients: r("exchange", "recipients", "lg")},
 		Bet:         BetAPI{Shops: r("bet", "shops", "lg"), Bets: r("bet", "bets", "lg"), Tickets: r("bet", "tickets", "lg"), Payouts: r("bet", "payouts", "lg"), Referrals: r("bet", "referrals", "lg"), Settlements: r("bet", "settlements", "lg")},
 		Voting:      VotingAPI{Votes: r("voting", "votes", "lgm"), Rolls: r("voting", "rolls", "mc"), Results: r("voting", "results", "lg"), Proofs: r("voting", "proofs", "lg")},
-		Check:       CheckAPI{Checks: r("check", "checks", "lgmc"), Codes: r("check", "codes", "lgmc")},
+		Check:       CheckAPI{Checks: r("check", "checks", "lgm"), Codes: r("check", "codes", "lgmc"), Helpers: r("check", "helpers", "m")},
 		Hr:          HrAPI{Staff: r("hr", "staff", "lgm"), Leave: r("hr", "leave", "lgm")},
 		Projects:    ProjectsAPI{Projects: r("projects", "projects", "lgmc"), Tasks: r("projects", "tasks", "lgmc"), Time: r("projects", "time", "lg")},
 		School:      SchoolAPI{Classes: r("school", "classes", "lg"), Timetable: r("school", "timetable", "lg"), Attendance: r("school", "attendance", "lg"), Marks: r("school", "marks", "lg"), Fees: r("school", "fees", "lg")},
@@ -1216,6 +1217,21 @@ type RewardsPointsNew struct {
 	Member     string `json:"member"`
 	Sale       string `json:"sale"`
 	TotalMinor int64  `json:"total_minor"`
+}
+type CheckChecksNew struct {
+	Country  string  `json:"country"`
+	Flow     *string `json:"flow,omitempty"`
+	Person   *string `json:"person,omitempty"`
+	Purpose  *string `json:"purpose,omitempty"`
+	Question *string `json:"question,omitempty"`
+}
+type CheckHelpersNew struct {
+	Shown    string  `json:"shown"`
+	Nonce    string  `json:"nonce"`
+	To       string  `json:"to"`
+	Act      string  `json:"act"`
+	Minor    *int64  `json:"minor,omitempty"`
+	Currency *string `json:"currency,omitempty"`
 }
 type DevicesConnectionsChange struct {
 	State string `json:"state"`

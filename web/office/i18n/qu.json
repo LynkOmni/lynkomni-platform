@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "edb359a5f197c17b4f74bb9ad42068e9dc61511204180e7a75fcc8e5434cdcff",
+ "source_sha256": "57e4cd7b6bd546a5667cde58e3cdd50a8d74a23ead65177675f3f7b9cf617c0b",
  "texts": {
   "acl_accounts_added": "{n} cuentakuna yapasqa.",
   "acl_accounts_how": "Munasqayki hayk'a cuentakunatapas yapay: sapakamata huk siqipi qillqay, siqikunata yapay, utaq yupana tablamanta k'askachiy.",
@@ -4110,6 +4110,7 @@
   "dp_si_c_owner": "Dueñon pi kasqan qawayta atipan",
   "dp_si_c_proved": "Web direccionniykita uraypi qillqawan chiqaqchay",
   "dp_si_c_tried": "Huk yachapakuy yaykuyta tukuy",
+  "dp_si_check": "LynkOmniwan qhaway",
   "dp_si_continue": "LynkOmni nisqawan qatiy",
   "dp_si_entity": "Appniykip SAML sutin (entity ID)",
   "dp_si_facts": "Mañakusqayki willakuykuna",

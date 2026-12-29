@@ -297,7 +297,6 @@ def register(p):
     reads("ops:apps.read", lambda m, q: own_apps.apps(m)); reads("ops:records.read", lambda m, q: own_apps.records(m, q.get("app"), q.get("table"), q.get("step"))); writes("ops:records.write", own_apps.write, lambda m, i, b: own_apps.write(m, b, i))
 
     # ---- LynkCheck: the results a business may act on, each with its reasons, never as an accusation
-    reads("check:checks.read", lambda m, q: [{"id": x["record"], "service": x["service"], "kind": x["kind"], "result": x["check"]["result"] if isinstance(x["check"], dict) else x["check"], "reasons": x["reasons"]} for x in p.checks.please_check(m)])
     def sealed(fn, *a):
         try: return fn(*a)
         except ValueError as e: raise ValueError(SEAL_SAYS.get(str(e), str(e)))

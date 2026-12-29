@@ -842,6 +842,12 @@
    "api": "devices",
    "scope": "connections.read",
    "record": "device_id"
+  },
+  {
+   "type": "CheckResultRecorded",
+   "api": "check",
+   "scope": "checks.read",
+   "record": "check"
   }
  ]
 }
