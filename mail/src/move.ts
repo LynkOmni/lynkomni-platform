@@ -8,11 +8,11 @@ import { OldBox, OldError, oldHosts, type Dial, type OldFolder } from "./old.js"
 import { lockWords, openWords, type OldHome } from "./moves.js";
 import type { Dns } from "./dns.js";
 
-type Rooms = Pick<World, "company" | "keeper"> & { mailbox(company: string, id: string): Far<Mailbox> };
+const NOBODY = "nobody@unknown.invalid"; type Rooms = Pick<World, "company" | "keeper"> & { mailbox(company: string, id: string): Far<Mailbox> };
 /** The marker first, then the email, then the mailbox, as with every email: at each point in between, trying again puts it right. */
 export async function bringOne(w: Rooms, company: string, me: MailboxInfo, move: string, raw: Uint8Array, marks: Marks, mine: string[], now: number): Promise<"got" | "same" | "bad"> {
-  let p; try { p = (await toParcel(raw, "old@none", NO_PROOF, now)).parcel; } catch { return "bad"; } if (!p.from.address.includes("@") && !p.subject && !p.words.trim() && !p.files.length) return "bad";
-  const k = w.keeper(company, me.branch), key = k.key(p.family); await k.hold(key, me.id, now); await k.save(key, raw);
+  let p; try { p = (await toParcel(raw, NOBODY, NO_PROOF, now)).parcel; } catch { return "bad"; } if ((p.from.address === NOBODY || !p.from.address.includes("@")) && !p.subject && !p.words.trim() && !p.files.length) return "bad";
+  if (p.from.address === NOBODY) p.from = { ...p.from, address: "" }; const k = w.keeper(company, me.branch), key = k.key(p.family); await k.hold(key, me.id, now); await k.save(key, raw);
   return w.mailbox(company, me.id).bring({ ...p, raw: key, bounce: "" }, { ...marks, mine: marks.place === "sent" || mine.includes(plain(p.from.address)), move, now });
 }
 
