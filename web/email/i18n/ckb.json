@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ckb",
  "native": "کوردی",
- "source_sha256": "336f9528a0c5c687660def555a379fb0c9edd3577022d5f31db69a6744416846",
+ "source_sha256": "7e1e4ac9ee9df1b6a745e7e3c10f6857b137c0173f54b2c3b4c67346938656e8",
  "texts": {
   "em_account_close_requested": "هەژمارەکەت دادەخرێت",
   "em_account_created": "هەژماری LynkOmniت ئامادەیە",
@@ -24,6 +24,8 @@
   "em_blog_review_due": "بابەتێک پێویستی بە پشکنینە",
   "em_blog_weekly_digest": "ئەم هەفتەیە لە LynkBlog",
   "em_board_pack_ready": "ڕاپۆرتی ئەنجوومەن ئامادەیە",
+  "em_booking_answered": "وەڵامێک بۆ ئەوەی گوتت باش نەبوو",
+  "em_booking_left_behind": "هەواڵ دەربارەی ئەوەی لە ئۆتۆمبێلەکە بەجێتهێشت",
   "em_booking_place_free": "ئێستا شوێنێک بۆ تۆ بەتاڵە",
   "em_booking_place_gone": "تکایە شوێنێکی تر هەڵبژێرە",
   "em_booking_work_no": "گەشتی کارەکەت پەسەند نەکرا",

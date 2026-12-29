@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "uk",
  "native": "Українська",
- "source_sha256": "336f9528a0c5c687660def555a379fb0c9edd3577022d5f31db69a6744416846",
+ "source_sha256": "7e1e4ac9ee9df1b6a745e7e3c10f6857b137c0173f54b2c3b4c67346938656e8",
  "texts": {
   "em_account_close_requested": "Ваш обліковий запис буде закрито",
   "em_account_created": "Ваш обліковий запис LynkOmni готовий",
@@ -24,6 +24,8 @@
   "em_blog_review_due": "Допис треба перевірити",
   "em_blog_weekly_digest": "Цей тиждень у LynkBlog",
   "em_board_pack_ready": "Звіт для ради готовий",
+  "em_booking_answered": "Відповідь на те, що було не так",
+  "em_booking_left_behind": "Новини про те, що ви залишили в авто",
   "em_booking_place_free": "Для вас звільнилося місце",
   "em_booking_place_gone": "Будь ласка, виберіть інше місце",
   "em_booking_work_no": "Вашу робочу поїздку не схвалили",

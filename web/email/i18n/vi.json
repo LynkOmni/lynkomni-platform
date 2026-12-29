@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "336f9528a0c5c687660def555a379fb0c9edd3577022d5f31db69a6744416846",
+ "source_sha256": "7e1e4ac9ee9df1b6a745e7e3c10f6857b137c0173f54b2c3b4c67346938656e8",
  "texts": {
   "em_account_close_requested": "Tài khoản của bạn sẽ bị đóng",
   "em_account_created": "Tài khoản LynkOmni của bạn đã sẵn sàng",
@@ -24,6 +24,8 @@
   "em_blog_review_due": "Một bài viết cần được kiểm tra",
   "em_blog_weekly_digest": "Tuần này trên LynkBlog",
   "em_board_pack_ready": "Báo cáo hội đồng đã sẵn sàng",
+  "em_booking_answered": "Trả lời về điều bạn nói là không ổn",
+  "em_booking_left_behind": "Tin về đồ bạn để quên trên xe",
   "em_booking_place_free": "Hiện đã có chỗ trống cho bạn",
   "em_booking_place_gone": "Vui lòng chọn chỗ khác",
   "em_booking_work_no": "Chuyến công tác của bạn không được duyệt",

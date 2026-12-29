@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "336f9528a0c5c687660def555a379fb0c9edd3577022d5f31db69a6744416846",
+ "source_sha256": "7e1e4ac9ee9df1b6a745e7e3c10f6857b137c0173f54b2c3b4c67346938656e8",
  "texts": {
   "em_account_close_requested": "መለያዎ ይዘጋል",
   "em_account_created": "የ LynkOmni መለያዎ ዝግጁ ነው",
@@ -24,6 +24,8 @@
   "em_blog_review_due": "አንድ ጽሑፍ መፈተሽ አለበት",
   "em_blog_weekly_digest": "በዚህ ሳምንት በ LynkBlog",
   "em_board_pack_ready": "የቦርዱ ሪፖርት ዝግጁ ነው",
+  "em_booking_answered": "ትክክል አልነበረም ላሉት ነገር መልስ",
+  "em_booking_left_behind": "በመኪናው ውስጥ ስለረሱት ነገር ዜና",
   "em_booking_place_free": "አሁን ለእርስዎ ቦታ ተገኝቷል",
   "em_booking_place_gone": "እባክዎ ሌላ ቦታ ይምረጡ",
   "em_booking_work_no": "የሥራ ጉዞዎ አልጸደቀም",

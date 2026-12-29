@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "336f9528a0c5c687660def555a379fb0c9edd3577022d5f31db69a6744416846",
+ "source_sha256": "7e1e4ac9ee9df1b6a745e7e3c10f6857b137c0173f54b2c3b4c67346938656e8",
  "texts": {
   "em_account_close_requested": "Za a rufe asusunka",
   "em_account_created": "Asusunka na LynkOmni ya shirya",
@@ -24,6 +24,8 @@
   "em_blog_review_due": "Akwai rubutun da za a duba",
   "em_blog_weekly_digest": "Wannan makon a LynkBlog",
   "em_board_pack_ready": "Rahoton hukumar gudanarwa ya shirya",
+  "em_booking_answered": "Amsa ga abin da ka ce bai yi daidai ba",
+  "em_booking_left_behind": "Labari game da abin da ka bari a mota",
   "em_booking_place_free": "Yanzu akwai wuri a gare ka",
   "em_booking_place_gone": "Da fatan za a zaɓi wani wuri",
   "em_booking_work_no": "Ba a amince da tafiyarku ta aiki ba",

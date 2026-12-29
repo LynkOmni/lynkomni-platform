@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "336f9528a0c5c687660def555a379fb0c9edd3577022d5f31db69a6744416846",
+ "source_sha256": "7e1e4ac9ee9df1b6a745e7e3c10f6857b137c0173f54b2c3b4c67346938656e8",
  "texts": {
   "em_account_close_requested": "Your account will be closed",
   "em_account_created": "Your LynkOmni account is ready",
@@ -24,6 +24,8 @@
   "em_blog_review_due": "A post needs checking",
   "em_blog_weekly_digest": "This week on LynkBlog",
   "em_board_pack_ready": "The board report is ready",
+  "em_booking_answered": "An answer to what you said was not right",
+  "em_booking_left_behind": "News about what you left in the car",
   "em_booking_place_free": "A place is free for you now",
   "em_booking_place_gone": "Please choose another place",
   "em_booking_work_no": "Your trip for work was not approved",

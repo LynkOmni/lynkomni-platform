@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ar",
  "native": "العربية",
- "source_sha256": "336f9528a0c5c687660def555a379fb0c9edd3577022d5f31db69a6744416846",
+ "source_sha256": "7e1e4ac9ee9df1b6a745e7e3c10f6857b137c0173f54b2c3b4c67346938656e8",
  "texts": {
   "em_account_close_requested": "سيُغلق حسابك",
   "em_account_created": "حسابك في LynkOmni جاهز",
@@ -24,6 +24,8 @@
   "em_blog_review_due": "مقال يحتاج إلى تدقيق",
   "em_blog_weekly_digest": "هذا الأسبوع على LynkBlog",
   "em_board_pack_ready": "تقرير مجلس الإدارة جاهز",
+  "em_booking_answered": "جواب عما قلت إنه لم يكن على ما يرام",
+  "em_booking_left_behind": "أخبار عما تركته في السيارة",
   "em_booking_place_free": "يوجد مكان متاح لك الآن",
   "em_booking_place_gone": "يرجى اختيار مكان آخر",
   "em_booking_work_no": "لم تتم الموافقة على رحلة عملك",

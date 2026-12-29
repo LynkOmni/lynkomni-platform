@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "336f9528a0c5c687660def555a379fb0c9edd3577022d5f31db69a6744416846",
+ "source_sha256": "7e1e4ac9ee9df1b6a745e7e3c10f6857b137c0173f54b2c3b4c67346938656e8",
  "texts": {
   "em_account_close_requested": "Ditt konto kommer att stängas",
   "em_account_created": "Ditt LynkOmni-konto är klart",
@@ -24,6 +24,8 @@
   "em_blog_review_due": "Ett inlägg behöver kontrolleras",
   "em_blog_weekly_digest": "Den här veckan på LynkBlog",
   "em_board_pack_ready": "Styrelserapporten är klar",
+  "em_booking_answered": "Ett svar på det du sa inte var bra",
+  "em_booking_left_behind": "Nytt om det du glömde i bilen",
   "em_booking_place_free": "Nu finns en ledig plats för dig",
   "em_booking_place_gone": "Välj en annan plats",
   "em_booking_work_no": "Din arbetsresa godkändes inte",

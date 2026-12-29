@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "336f9528a0c5c687660def555a379fb0c9edd3577022d5f31db69a6744416846",
+ "source_sha256": "7e1e4ac9ee9df1b6a745e7e3c10f6857b137c0173f54b2c3b4c67346938656e8",
  "texts": {
   "em_account_close_requested": "Je account wordt gesloten",
   "em_account_created": "Je LynkOmni-account is klaar",
@@ -24,6 +24,8 @@
   "em_blog_review_due": "Een bericht moet worden nagekeken",
   "em_blog_weekly_digest": "Deze week op LynkBlog",
   "em_board_pack_ready": "Het bestuursrapport is klaar",
+  "em_booking_answered": "Een antwoord op wat volgens u niet goed was",
+  "em_booking_left_behind": "Nieuws over wat u in de auto hebt laten liggen",
   "em_booking_place_free": "Er is nu een plaats vrij voor u",
   "em_booking_place_gone": "Kies een andere plaats",
   "em_booking_work_no": "Uw zakenreis is niet goedgekeurd",
