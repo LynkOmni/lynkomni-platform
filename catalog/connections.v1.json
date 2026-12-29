@@ -1975,6 +1975,9 @@
    "consent": "none",
    "build_section": 7
   },
+  {"id": "storefront-books", "from": "storefront", "to": "lynkacc", "what": "What a LynkMarket order sold posts to the books once, when the buyer has received it, and what went back leaves the same way", "events": ["MarketOrderReceived", "MarketRefundAnswered", "MarketCashBackConfirmed"], "planned_events": [], "consent": "none", "build_section": 7},
+  {"id": "storefront-inv", "from": "storefront", "to": "lynkinv", "what": "A bill on a company's name for an order it received", "events": ["MarketOrderReceived"], "planned_events": [], "consent": "none", "build_section": 7},
+  {"id": "rewards-storefront", "from": "lynkrewards", "to": "storefront", "what": "The person's rewards, gift cards and store credit of this shop can be used on an order", "events": ["GiftCardSold", "StoreCreditIssued"], "planned_events": [], "consent": "person", "build_section": 7},
   {
    "id": "storefront-track",
    "from": "storefront",

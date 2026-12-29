@@ -1,0 +1,76 @@
+"""The shop's cards, a reward and a company's bill on a LynkMarket order (services/market_pay.py)."""
+import os
+import unittest
+import uuid
+
+from core.cart import card_code
+
+T0 = 1_800_000_000
+
+
+class Paying(unittest.TestCase):
+    def setUp(self):
+        os.environ["LYNK_MODE"] = "sandbox"; self.addCleanup(lambda: os.environ.pop("LYNK_MODE", None))
+        from services.platform import Platform
+        self.p = Platform(); self.k, self.x = self.p.market, self.p.market_pay; self.m = str(uuid.uuid4()); self.p.business.create(self.m, "Shop", "shop", "KE", "KES", now=T0)
+        self.k.set_shop(self.m, own={"rule": "fixed", "fee": 300, "by": "own_rider"}, returns={"days": 7, "who_pays": "buyer"}); self.tea = self.k.put(self.m, "Tea", "pantry", 1000, on_hand_milli=9000, now=T0); self.n = 0
+
+    def card(self, amount, person=None):
+        c = str(uuid.uuid4()); self.p.c.store.append(self.m, "device", "GiftCardSold", {"card_id": c, "amount": amount, "currency": "KES", "method": "cash", "top_up": False})
+        if person: self.p.wallet.cards[(self.m, c)] = {"person": person, "secret": "s"}
+        return c
+
+    def order(self, q=2, pay="cash", total=None, **a):
+        self.n += 1; return self.k.order("ana", self.m, [{"listing": self.tea, "qty_milli": q * 1000}], "pickup", pay, total or q * 1000, f"k{self.n}", now=T0, **a)
+
+    def hand(self, o):
+        for s in ("accepted", "ready"): self.k.shop_moves(self.m, o, s, now=T0)
+        return self.k.hand_over(self.m, o, self.k.hand_code("ana", o), now=T0)
+
+    def books(self, *kinds):
+        out = {}
+        for e in self.p.c.store.of(self.m, "journal.posted"):
+            if e["payload"]["kind"] in kinds:
+                for a, d, c in e["payload"]["lines"]: out[a] = out.get(a, 0) + d - c
+        return out
+
+    def test_a_card_pays_its_part_and_is_used_only_when_the_order_is_received(self):
+        c = self.card(1500, "ana"); self.assertEqual([(x["card"], x["held"]) for x in self.x.mine("ana", self.m)], [(c, 1500)]); v = self.order(cards=[{"card": c}]); self.assertEqual((v["by_cards"], v["rest"]), (1500, 500))
+        self.assertEqual((self.p.office_money.balance(self.m, c), self.x.mine("ana", self.m)), (1500, [])); self.assertEqual(self.hand(v["order"])["cash_taken"], 500); self.assertEqual(self.p.office_money.balance(self.m, c), 0)
+        b = self.books("market_sale"); self.assertEqual((b["1000"], b["4000"] + b.get("2100", 0)), (500, -500))
+
+    def test_a_card_that_covers_it_all_needs_nobody_and_an_order_that_ends_leaves_it_whole(self):
+        c = self.card(5000); v = self.order(pay="online", cards=[{"code": card_code(c)}]); self.assertEqual((v["pay"], v["step"], v["rest"]), ("cards", "placed", 0))
+        self.assertEqual(self.order(cards=[{"code": card_code(c)}], q=4)["by_cards"], 3000); self.k.cancel("ana", v["order"], now=T0); self.assertEqual(self.x._held(self.m, c), 2000); self.assertEqual(self.p.office_money.balance(self.m, c), 5000)
+
+    def test_a_card_is_nobody_elses_and_guessing_ends(self):
+        c = self.card(900, "ben"); self.assertEqual(self.x.mine("ana", self.m), []); self.assertEqual(self.order(cards=[{"card": c}]), {"refused": "unknown"})
+        for _ in range(9): self.x.try_code("ana", self.m, "0000-0000-0000", T0)
+        self.assertEqual(self.x.try_code("ana", self.m, card_code(c), T0), {"refused": "too_many_tries"}); self.assertEqual(self.x.try_code("ana", self.m, card_code(c), T0 + 86400)["held"], 900)
+
+    def test_money_goes_back_first_and_the_rest_as_store_credit(self):
+        c = self.card(1500, "ana"); v = self.order(cards=[{"card": c}]); self.hand(v["order"]); o = self.k.orders[v["order"]]; b = self.k._give(o, 2000, "returned", T0, {self.tea}); self.assertEqual(self.k.backs[b]["amount"], 500)
+        got = self.x.mine("ana", self.m); self.assertEqual([x["held"] for x in got], [1500]); self.k.got_back("ana", b, now=T0); self.assertEqual(self.books("market_refund"), {"6400": 500, "1000": -500})
+
+    def test_a_reward_is_used_once_and_free_again_when_the_order_ends(self):
+        self.p.rewards.set_programme(self.m, "owner", {"points": {"every": 100, "give": 1}, "rewards": [{"id": "tea", "name": "Free tea", "cost": 5}]}); self.p.rewards.join("ana", self.m, True, now=T0); self.p.rewards.sale(self.m, "s1", "ana", 100000, now=T0)
+        r = self.p.rewards.redeem("ana", self.m, "tea", now=T0); self.assertEqual([x["what"] for x in self.x.rewards("ana", self.m, T0)], ["Free tea"]); v = self.order(reward=r); self.assertEqual(v["reward"], "Free tea"); self.assertEqual(self.k.desk(self.m, T0)["orders"][0]["reward"], "Free tea")
+        with self.assertRaises(ValueError): self.order(reward=r)
+        self.k.cancel("ana", v["order"], now=T0); self.assertEqual(len(self.x.rewards("ana", self.m, T0)), 1)
+
+    def test_a_company_gets_its_bill_once_the_order_is_received(self):
+        with self.assertRaises(ValueError): self.order(company={"name": "K"})
+        v = self.order(company={"name": "Kilimo Foods Ltd", "number": "P051234567X"}); o = v["order"]; self.assertEqual((v["company"]["number"], v["bill"]), ("P051234567X", None)); self.assertNotIn("Kilimo", str(self.k.orders[o])); self.hand(o); bill = self.k.view("ana", o)["bill"]
+        self.assertEqual((self.p.invoicing.inv[bill["id"]]["state"], bill["total"]), ("paid", 2000)); self.assertIn("P051234567X", self.p.invoicing.inv[bill["id"]]["customer"]); self.assertEqual(self.books("market_sale"), {})
+        self.k.tick(T0 + 5); self.k.tick(T0 + 15 * 86400); self.assertIsNone(self.k.view("ana", o)["company"])
+
+    def test_a_changed_order_keeps_its_card_and_gives_money_back_whole(self):
+        import unittest.mock as mock
+        c = self.card(500, "ana")
+        with mock.patch("services.market.regions.enabled", return_value=True): v = self.order(q=3, pay="online", cards=[{"card": c}])
+        self.k.provider_answer(v["payment"], True, now=T0); o = v["order"]; self.assertEqual(self.k.orders[o]["paid"], 2500); w = self.p.market_wishes.change("ana", o, [{"listing": self.tea, "qty_milli": 1000}], "pickup", 1000, now=T0)
+        self.assertEqual(w["back"], 2000); self.assertEqual((next(iter(self.k.backs.values()))["amount"], self.k.orders[o]["paid"], self.k.orders[o]["rest"]), (2000, 500, 500))
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -328,8 +328,8 @@ button, input, select { font: inherit; color: inherit; }
 /* ---- LynkMarket, the shop's side (ts/src/marketdesk.ts) ---- */
 .ms, .ms-body { display: flex; flex-direction: column; gap: 12px; min-inline-size: 0; }
 .ms-tabs, .ms-acts { display: flex; flex-wrap: wrap; gap: 8px; }
-.ms-tabs { gap: 6px; }
-.ms-tabs .pk-chip { display: inline-flex; align-items: center; gap: 6px; overflow-wrap: anywhere; }
+.ms-tabs { gap: 6px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-block: 2px; }          /* a long menu scrolls; the open tab is brought into view (app.ts tabInView) */
+.ms-tabs .pk-chip { flex: none; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; overflow-wrap: anywhere; }
 .ms-n { display: inline-grid; place-items: center; min-inline-size: 22px; block-size: 22px; padding: 0 6px; border-radius: var(--radius-pill); background: var(--status-warning-bg); color: var(--status-warning-text); border: 1px solid var(--status-warning-border); font-size: 12px; font-weight: 700; flex: none; }
 .ms .ms-helph { margin: 12px 0 4px; font-size: 1rem; }
 .ms .ms-help { margin: 0; padding-inline-start: 20px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; }
@@ -380,5 +380,5 @@ button, input, select { font: inherit; color: inherit; }
 .ms .ms-sure input { inline-size: 22px; block-size: 22px; flex: none; margin: 2px 0 0; }
 .ms .ms-rep { display: grid; gap: 6px; }
 .ms-many { max-block-size: 320px; overflow-y: auto; } .ms-tick { display: flex; align-items: center; gap: 10px; min-block-size: 44px; font-weight: 600; } .ms-tick input { inline-size: 22px; block-size: 22px; flex: none; accent-color: var(--brand-primary); }
-.ms-week { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; } .ms-week li { display: grid; gap: 6px; padding-block-end: 8px; border-block-end: 1px solid var(--border-subtle); } .ms-hours { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .ms-hours input[type="time"], .ms-hours .ms-field { flex: 1 1 130px; min-inline-size: 0; } .ms-hours input { min-block-size: 48px; padding: 10px 12px; border: 1px solid var(--border-input); border-radius: var(--radius-control); background: var(--bg-base); color: var(--text-primary); font: inherit; box-sizing: border-box; } .ms-week li > button { justify-self: start; }
+.ms-week { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; } .ms-week li { display: grid; gap: 6px; padding-block-end: 8px; border-block-end: 1px solid var(--border-subtle); } .ms-hours { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .ms-hours input[type="time"] { flex: 1 1 116px; min-inline-size: 0; } .ms-hours input[type="time"] { padding-inline: 10px; } .ms-hours button { flex: 0 1 auto; } .ms-hours .ms-field { flex: 1 1 130px; min-inline-size: 0; } .ms-hours input { min-block-size: 48px; padding: 10px; border: 1px solid var(--border-input); border-radius: var(--radius-control); background: var(--bg-base); color: var(--text-primary); font: inherit; box-sizing: border-box; } .ms-week li > button { justify-self: start; }
 .ms .mk-sums { margin: 0; display: grid; gap: 8px; } .ms .mk-sums div { display: grid; gap: 2px; } .ms .mk-sums dt { color: var(--text-secondary); font-size: 14px; } .ms .mk-sums dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }

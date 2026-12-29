@@ -224,7 +224,7 @@ number under the product's barcode; `facts`: allergens, how long hot food may wa
         return s.p.my_addresses.for_order(oid, who, s.orders[oid]["step"])
 
     # ---- ordering
-    def order(s, buyer, m, items, way, pay, seen_total, key, choice=None, metres=None, area=None, offers=(), now=None, _off=0, _regular=None, address=None, code=None, slot=None, gift=None, note=None):
+    def order(s, buyer, m, items, way, pay, seen_total, key, choice=None, metres=None, area=None, offers=(), now=None, _off=0, _regular=None, address=None, code=None, slot=None, gift=None, note=None, cards=(), reward=None, company=None):
         """Places an order. `seen_total` is the amount on the buyer's screen: a different one now is never charged, it is shown again.
         `key` is the buyer's device's own key for this tap: the same tap twice is one order."""
         t = s._at = _now(now)
@@ -238,18 +238,21 @@ number under the product's barcode; `facts`: allergens, how long hot food may wa
         if q["total"] != seen_total: return {"refused": "price_changed", "total": q["total"], "currency": q["currency"], **({"code": q["code"]} if q["code"] else {})}
         need = s.p.market_rules.age_problem(buyer, m, [(s.listings[l["listing"]], l["qty_milli"]) for l in q["lines"]], t)
         if need: return {"refused": "age_check", "age": need}                                      # the licensed partner's check first; never a tick box
+        sp = s.p.market_pay.split(buyer, m, cards, q["total"], t); s.p.market_pay.check(buyer, m, reward, company, t)
+        if "refused" in sp: return sp
+        if not sp["rest"]: pay = "cards"                                                          # the shop's own cards cover it all
         if pay == "cash" and not q["cash"]: return {"refused": "cash_not_here"}                   # nobody is there to take it
         if pay == "online" and not regions.enabled(s._biz(m)["country"], "paylinks"): return {"refused": "coming_soon"}
         oid = uuid7()
         o = {"id": oid, "merchant": m, "buyer": buyer, "code": s.p.ids.assign("ORD", oid), "way": way, "pay": pay, "lines": q["lines"], "goods": q["goods"], "delivery": q["delivery"], "total": q["total"], "offers": q["offers"], "wrap": q["wrap"], "typed": code if q["code"] == "ok" else None,
              "currency": q["currency"], "choice": q["choice"], "step": "waiting_payment" if pay == "online" else "placed", "at": t, "placed_at": None if pay == "online" else t, "paid": 0, "refund": "none",
-             "holds": [], "taken": False, "why": None, "hand": None, "tries": 0, "share": 0, "received_at": None, "back": 0, "given": {}, "returns": (s.shops.get(m) or {}).get("returns")}
-        s._hold(o, t); s.p.market_wishes.keep(o, slot, gift, note)
+             "stored": sp["parts"], "rest": sp["rest"], "holds": [], "taken": False, "why": None, "hand": None, "tries": 0, "share": 0, "received_at": None, "back": 0, "given": {}, "returns": (s.shops.get(m) or {}).get("returns")}
+        s._hold(o, t); s.p.market_wishes.keep(o, slot, gift, note); s.p.market_pay.keep(o, reward, company)
         s.orders[oid], s.asked[(buyer, key)] = o, oid
         if way == "delivery" and address is not None: s.p.my_addresses.lend(buyer, address, oid)      # the order's own copy: a later change never moves it
         if pay == "online":
             pid = uuid7(); o["payment"] = pid; s.pays[pid] = {"order": oid, "kind": "pay", "state": "asked"}
-            s._signal(m, "MarketPaymentAsked", {"state": "waiting_payment", "order_id": oid, "payment_id": pid, "amount": o["total"], "currency": o["currency"], **({"regular_id": _regular} if _regular else {})}, t)
+            s._signal(m, "MarketPaymentAsked", {"state": "waiting_payment", "order_id": oid, "payment_id": pid, "amount": o["rest"], "currency": o["currency"], **({"regular_id": _regular} if _regular else {})}, t)
         else:
             s._take(o); s._placed(o, t)
         return s.view(buyer, oid, t)
@@ -297,6 +300,7 @@ number under the product's barcode; `facts`: allergens, how long hot food may wa
         o = s.orders[p["order"]]; m = o["merchant"]
         if p["kind"] == "back":
             s.backs[p["back"]]["state"] = "returned" if confirmed else "due"
+            if confirmed: s.p.market_pay.went_back(o, s.backs[p["back"]]["amount"], False)
             s._signal(m, "MarketRefundAnswered", {"state": "returned" if confirmed else "requested", "refund_id": p["back"], "order_id": o["id"], "payment_id": payment_id, "returned": bool(confirmed)}, t)
             return p["state"]
         if p["kind"] == "refund":
@@ -309,7 +313,7 @@ number under the product's barcode; `facts`: allergens, how long hot food may wa
         if not confirmed:
             if o["step"] == "waiting_payment": s._end(o, "payment_failed", None, t)
             return p["state"]
-        o["paid"] = o["total"]
+        o["paid"] = o["rest"]
         if o["step"] != "waiting_payment": s._owe(o, t); return p["state"]                       # it ended while the provider decided
         s._holds(m).expire(t)
         if any(s._holds(m).holds[r]["state"] == "released" and s._free(s.listings[s._holds(m).holds[r]["product"]], t) < s._holds(m).holds[r]["qty_milli"] for r in o["holds"]):
@@ -326,7 +330,7 @@ number under the product's barcode; `facts`: allergens, how long hot food may wa
         s._signal(o["merchant"], "MarketOrderMoved", {"state": "prepared" if to == "ready" and o["way"] == "delivery" else to, "order_id": o["id"], "to": to}, t)
 
     def _end(s, o, to, why, t):
-        s._give_back(o); o["step"], o["why"], o["hand"] = to, why, None; s.p.my_addresses.ended(o["id"], t)
+        s._give_back(o); o["step"], o["why"], o["hand"] = to, why, None; s.p.market_pay.ended(o); s.p.my_addresses.ended(o["id"], t)
         s._signal(o["merchant"], "MarketOrderMoved", {"state": "cancelled" if to == "lapsed" else "failed" if to == "payment_failed" else to, "order_id": o["id"], "to": to, **({"reason": why} if why else {})}, t)
         s._owe(o, t)
 
@@ -387,7 +391,7 @@ number under the product's barcode; `facts`: allergens, how long hot food may wa
             if o["step"] == "placed" and t >= o["placed_at"] + M.ANSWER_S: s._end(o, "lapsed", None, t); out.append(o["id"])
             elif M.order_late(o["step"], o.get("ready_by"), t) and o.get("late_told") != o["ready_by"]:          # once for each time the shop gave
                 o["late_told"] = o["ready_by"]; s._signal(o["merchant"], "MarketOrderLate", {"order_id": o["id"], "minutes": int((t - o["ready_by"]) // 60)}, t)
-        s._forget(t); s.p.my_addresses.tick(t); s.p.market_rules.tick(t); s.p.market_wishes.tick(t)
+        s._forget(t); s.p.my_addresses.tick(t); s.p.market_rules.tick(t); s.p.market_wishes.tick(t); s.p.market_pay.tick(t)
         for i, p in s.problems.items():
             if p["step"] == "open" and M.overdue(p["at"], t): s._problem_to(i, "with_support", "cloud", t)      # the shop did not answer in time
         return out
@@ -427,12 +431,13 @@ number under the product's barcode; `facts`: allergens, how long hot food may wa
         o["step"], o["hand"], o["received_at"] = "received", None, t; s.p.my_addresses.ended(o["id"], t)
         c = o["choice"]
         if c and c["by"] == "matched": o["share"] = c["share"]             # earned only when the matched delivery arrived
-        less = sum(l.get("weighed_back", 0) for l in o["lines"]); cash = o["total"] - less if o["pay"] == "cash" else 0      # the scale said less: cash takes less, a card gets it back
+        less = sum(l.get("weighed_back", 0) for l in o["lines"]); cash = max(0, o["rest"] - less) if o["pay"] == "cash" else 0      # the scale said less: cash takes less, a card gets it back
         s._signal(o["merchant"], "MarketOrderReceived", {"state": "received", "order_id": o["id"], "currency": o["currency"], "cash": cash, "cash_owed_to_shop": bool(cash and c and c["by"] == "matched"), "delivery_share": o["share"]}, t)
         for l in o["lines"]:
             if not l.get("weighed_back"): continue
             if o["pay"] == "cash": o["back"] += l["weighed_back"]; o["given"] = M.spread_back(o["lines"], {l["listing"]}, l["weighed_back"], o["given"])
             else: s._give(o, l["weighed_back"], "weighed_less", t, {l["listing"]})
+        s.p.market_pay.received(o, cash, t)
         return {"ok": True, "cash_taken": cash}
 
     # ---- giving money back
@@ -454,7 +459,9 @@ number under the product's barcode; `facts`: allergens, how long hot food may wa
 
     def _due(s, o, amount, why, t):
         """Money of an order is owed back: through the provider when it was paid that way, by hand when it was cash."""
+        amount, credit = s.p.market_pay.back(o, amount, why, t)                   # money first to where money came from; the rest as the shop's store credit
         bid, by_hand = uuid7(), o["pay"] == "cash"
+        if not amount: s.backs[bid] = {"order": o["id"], "amount": credit, "state": "returned", "by_hand": False, "credit": True}; return bid
         s.backs[bid] = {"order": o["id"], "amount": amount, "state": "due", "by_hand": by_hand}
         s._signal(o["merchant"], "MarketBackDue", {"state": "requested", "refund_id": bid, "order_id": o["id"], "back_id": bid, "amount": amount, "currency": o["currency"], "why": why, "by_hand": by_hand, "delivery_share": o["share"]}, t)
         return bid
@@ -471,7 +478,7 @@ number under the product's barcode; `facts`: allergens, how long hot food may wa
     def got_back(s, buyer, bid, now=None):
         b = s.backs.get(bid); o = s._own(buyer, b["order"]) if b else None
         if not b or not b["by_hand"] or b["state"] != "due": raise ValueError("nothing is owed by hand")
-        b["state"] = "returned"; s._signal(o["merchant"], "MarketCashBackConfirmed", {"state": "returned", "refund_id": bid, "order_id": o["id"], "back_id": bid}, _now(now))
+        b["state"] = "returned"; s.p.market_pay.went_back(o, b["amount"], True); s._signal(o["merchant"], "MarketCashBackConfirmed", {"state": "returned", "refund_id": bid, "order_id": o["id"], "back_id": bid}, _now(now))
 
     # ---- a problem with an order
     def _lines(s, o, picked):
@@ -672,8 +679,8 @@ number under the product's barcode; `facts`: allergens, how long hot food may wa
         """The buyer's own order: never the hand-over code, who brings it or anyone else's order."""
         o = s._own(buyer, oid)
         return {"order": oid, "code": o["code"] if o["placed_at"] else None, "payment": o.get("payment"), "step": o["step"], "shown": M.shown_state(o["step"]), "way": o["way"], "pay": o["pay"], "lines": [dict(x) for x in o["lines"]],
-                "goods": o["goods"], "delivery": o["delivery"], "total": o["total"], "currency": o["currency"], "paid": o["paid"], "refund": o["refund"], "owed_back": M.owed_back(o["paid"], o["step"]) if o["refund"] in ("due", "asked") else 0,
-                "ready_by": o.get("ready_by") if o["step"] == "accepted" else None, "why": o["why"], "may_cancel": M.may_move(o["step"], "cancelled", "buyer") is None, "may_change": o["step"] in MI.W["change_steps"], **s.p.market_wishes.seen(o)}
+                "goods": o["goods"], "delivery": o["delivery"], "total": o["total"], "currency": o["currency"], "paid": o["paid"], "refund": o["refund"], "owed_back": M.owed_back(o["paid"], o["step"]) if o["refund"] in ("due", "asked") else 0, "by_cards": sum(x["amount"] for x in o["stored"]), "rest": o["rest"],
+                "ready_by": o.get("ready_by") if o["step"] == "accepted" else None, "why": o["why"], "may_cancel": M.may_move(o["step"], "cancelled", "buyer") is None, "may_change": o["step"] in MI.W["change_steps"], **s.p.market_wishes.seen(o), **s.p.market_pay.seen(o)}
 
     def shop_orders(s, m):
         return [{k: o[k] for k in ("id", "code", "step", "way", "pay", "total", "currency", "refund")} for o in s.orders.values() if o["merchant"] == m and o["placed_at"]]
@@ -683,7 +690,7 @@ number under the product's barcode; `facts`: allergens, how long hot food may wa
         """The shop's orders, problems, returns and reviews with what it may do next. No name, contact, address or hand-over code."""
         s._biz(m); t = _now(now); name = lambda i: s.listings[i]["name"]
         orders = [{"id": o["id"], "code": o["code"], "step": o["step"], "way": o["way"], "pay": o["pay"], "total": o["total"], "currency": o["currency"], "at": o["placed_at"], "why": o["why"], "refund": o["refund"],
-                   "answer_by": o["placed_at"] + M.ANSWER_S if o["step"] == "placed" else None, "next": M.shop_next(o["step"], o["way"]), **s.p.market_wishes.seen(o),
+                   "answer_by": o["placed_at"] + M.ANSWER_S if o["step"] == "placed" else None, "next": M.shop_next(o["step"], o["way"]), **s.p.market_wishes.seen(o), **s.p.market_pay.seen(o),
                    "ready_by": o.get("ready_by") if o["step"] == "accepted" else None, "late": M.order_late(o["step"], o.get("ready_by"), t),
                    "lines": [{"listing": l["listing"], "name": l["name"], "qty_milli": l["qty_milli"], "price": l["price"]} for l in o["lines"]]} for o in s.orders.values() if o["merchant"] == m and o["placed_at"]]
         problems = [{"id": i, "order": s.orders[p["order"]]["code"], "kind": p["kind"], "want": p["want"], "text": p["text"], "step": p["step"], "offer": p["offer"], "outcome": p["outcome"], "reason": p.get("reason"), "items": sorted(name(x) for x in p["picked"]),

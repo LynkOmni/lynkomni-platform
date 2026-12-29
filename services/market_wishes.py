@@ -109,15 +109,16 @@ class MarketWishes:
             return why
         q = k.quote(m, items, way, choice, metres, area, offers, t, code=o.get("typed"), buyer=buyer, wrap=s.wrap(m, gift))
         if "why" in q: return restore({"refused": q["why"], **{a: b for a, b in q.items() if a != "why"}})
-        ans = MI.change_answer(o["step"], o["pay"], o["paid"], q["total"])
+        sp = k.p.market_pay.again(o, q["total"]) if o["stored"] else {"parts": [], "rest": q["total"]}
+        ans = MI.change_answer(o["step"], "online" if o["pay"] == "cards" else o["pay"], o["paid"], sp["rest"])
         if "why" in ans: return restore({"refused": ans["why"]})
         if q["total"] != seen_total: return restore({"refused": "price_changed", "total": q["total"], "currency": q["currency"]})
         if o["pay"] == "cash" and not q["cash"]: return restore({"refused": "cash_not_here"})
-        o.update({"lines": q["lines"], "goods": q["goods"], "delivery": q["delivery"], "total": q["total"], "offers": q["offers"], "way": way, "choice": q["choice"], "holds": [], "taken": False, "slot": list(slot) if slot else None})
+        o.update({"lines": q["lines"], "goods": q["goods"], "delivery": q["delivery"], "total": q["total"], "offers": q["offers"], "stored": sp["parts"], "rest": sp["rest"], "way": way, "choice": q["choice"], "holds": [], "taken": False, "slot": list(slot) if slot else None})
         k._hold(o, t); k._take(o)
         if way != "delivery": s.p.my_addresses.ended(oid, t)
         elif address is not None: s.p.my_addresses.lend(buyer, address, oid)
-        if o["pay"] == "online": o["paid"] = q["total"]
+        if o["pay"] == "online": o["paid"] = sp["rest"]
         if ans["back"]: k._due(o, ans["back"], "changed", t)
         k._signal(m, "MarketOrderChanged", {"order_id": oid, "total": o["total"], "currency": o["currency"], "lines": len(o["lines"]), "back": ans["back"]}, t)
         return {"order": oid, "total": o["total"], "back": ans["back"]}

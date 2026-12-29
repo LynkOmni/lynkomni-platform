@@ -298,6 +298,8 @@ class Platform(_Base):
         s.market_talk = MarketTalk(s)                         # reading reviews and public questions on an item (LynkMarket options, piece 3)
         from services.market_helps import MarketHelps
         s.market_helps = MarketHelps(s)                       # what a shop says goes well together (LynkMarket options, piece 4)
+        from services.market_pay import MarketPay
+        s.market_pay = MarketPay(s)                           # the shop's cards, a reward and a company's bill on an order (LynkMarket options, piece 6)
         from services.market_wishes import MarketWishes
         s.market_wishes = MarketWishes(s)                     # a day and time, a gift, a note, a shop away, changing an order (LynkMarket options, piece 5)
         from services.market_pages import MarketPages

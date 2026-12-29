@@ -28368,6 +28368,102 @@
    }
   ]
  },
+ "paying": {
+  "company": [
+   {
+    "name": "Kilimo Foods Ltd",
+    "number": "P051234567X",
+    "out": null
+   },
+   {
+    "name": "Kilimo",
+    "number": "",
+    "out": null
+   },
+   {
+    "name": "K",
+    "number": "1",
+    "out": "name"
+   },
+   {
+    "name": "  a  ",
+    "number": "",
+    "out": "name"
+   },
+   {
+    "name": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "number": "",
+    "out": "name"
+   },
+   {
+    "name": "Foods",
+    "number": "12-345/6.7 8",
+    "out": null
+   },
+   {
+    "name": "Foods",
+    "number": "<b>",
+    "out": "number"
+   },
+   {
+    "name": "Foods",
+    "number": "1111111111111111111111111111111",
+    "out": "number"
+   },
+   {
+    "name": "Foods",
+    "number": "1--2",
+    "out": "number"
+   },
+   {
+    "name": "食品",
+    "number": "九一",
+    "out": null
+   }
+  ],
+  "back": [
+   {
+    "amount": 500,
+    "left": 1000,
+    "out": {
+     "money": 500,
+     "credit": 0
+    }
+   },
+   {
+    "amount": 500,
+    "left": 200,
+    "out": {
+     "money": 200,
+     "credit": 300
+    }
+   },
+   {
+    "amount": 500,
+    "left": 0,
+    "out": {
+     "money": 0,
+     "credit": 500
+    }
+   },
+   {
+    "amount": 0,
+    "left": 5,
+    "out": {
+     "money": 0,
+     "credit": 0
+    }
+   },
+   {
+    "amount": 500,
+    "left": -3,
+    "out": {
+     "money": 0,
+     "credit": 500
+    }
+   }
+  ]
+ },
  "helps": {
   "goods": [
    {

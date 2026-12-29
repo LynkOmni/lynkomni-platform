@@ -203,6 +203,9 @@ def vectors():
     kl = {"damaged": "It came damaged", "wrong_item": "It is the wrong item", "missing_items": "Something is missing", "not_arrived": "It did not arrive"}
     hl = [{"listing": "a", "name": "Rice 5 kg"}, {"listing": "b", "name": "Headphones"}]
     out["help_report"] = {"lines": hl, "labels": kl, "cases": [{"text": s, "out": M.help_report(s, hl, list(kl), kl)} for s in ("The headphones came damaged", "The rice is missing", "I am not happy", "", "wrong and damaged", "The rice and the headphone are the wrong item")]}
+    from core import market_pay as MP
+    out["paying"] = {"company": [{"name": n, "number": x, "out": MP.company_problem(n, x)} for n, x in (("Kilimo Foods Ltd", "P051234567X"), ("Kilimo", ""), ("K", "1"), ("  a  ", ""), ("x" * 121, ""), ("Foods", "12-345/6.7 8"), ("Foods", "<b>"), ("Foods", "1" * 31), ("Foods", "1--2"), ("食品", "九一"))],
+                     "back": [{"amount": a, "left": b, "out": MP.back_split(a, b)} for a, b in ((500, 1000), (500, 200), (500, 0), (0, 5), (500, -3))]}
     from core import market_helps as MH
     hg = [{"id": i, "name": n, "title": t, "group": g, "category": c, "shop": sh, "price": 100, "currency": "KES", "live": True, "in_stock": st, "listed": li} for i, n, t, g, c, sh, st, li in (
         ("a", "Rice 5 kg", None, None, "pantry", "s", True, 1), ("b", "Red rice", None, None, "pantry", "s", True, 5), ("c", "Shirt (M, Blue)", "Shirt", "g", "fashion", "s", True, 2), ("d", "Shirt (L, Blue)", "Shirt", "g", "fashion", "s", True, 3),
