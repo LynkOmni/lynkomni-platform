@@ -158,3 +158,11 @@
 .qv-net .rival { stroke: var(--brand-ink); stroke-width: 2.5; }
 .qv-net .bad { stroke-dasharray: 3 2; stroke-width: 2.5; }
 .qv-net text { font: 600 11px var(--font-body); fill: var(--text-primary); text-anchor: middle; }
+/* ideas as a picture: a tree with lines, readable as a list too */
+.qv-tree { overflow-x: auto; padding-block: 4px; }
+.qv-tree b, .qv-tree span { display: inline-block; padding: 6px 12px; border: 1.5px solid var(--border-strong); border-radius: var(--radius-control); background: var(--bg-surface); overflow-wrap: anywhere; }
+.qv-tree > b { border-color: var(--brand-ink); color: var(--brand-ink); }
+.qv-tree ul { margin: 0; padding: 0; list-style: none; }
+.qv-tree li { position: relative; margin-inline-start: 14px; padding: 8px 0 0 0; padding-inline-start: 18px; }
+.qv-tree li::before { content: ""; position: absolute; inset-inline-start: 0; inset-block-start: 0; block-size: 26px; inline-size: 18px; border-inline-start: 1.5px solid var(--border-strong); border-block-end: 1.5px solid var(--border-strong); }
+.qv-tree li:not(:last-child)::after { content: ""; position: absolute; inset-inline-start: 0; inset-block: 0; border-inline-start: 1.5px solid var(--border-strong); }

@@ -7,7 +7,7 @@
 import { QUERY_EMBED } from "./queryembed.generated.js";
 import { QxIndex } from "./querysearch.js";
 import type { QxPage } from "./querysearch.js";
-import { qeName } from "./queryname.js";
+import { qeName, qePath, qeTidy } from "./queryname.js";
 
 export type QeSource = "search" | "assistant" | "social" | "website" | "direct";
 /** The kind of place a visitor came from. The address itself never leaves the browser. */
@@ -17,11 +17,7 @@ export function qeSource(from: string, here: string): QeSource | "inside" {
   const fits = (l: readonly string[]): boolean => l.some((x) => (x.includes(".") ? h === x || h.endsWith(`.${x}`) : h.split(".").slice(0, -1).includes(x))), H = QUERY_EMBED.counter.hosts;
   return fits(H.assistant) ? "assistant" : fits(H.social) ? "social" : fits(H.search) ? "search" : "website";
 }
-/** The page's path without anything after ? or #, and with parts that could name a person or hold a key taken out. */
-export function qePage(path: string): string {
-  let p = path.split(/[?#]/)[0]!; try { p = decodeURIComponent(p); } catch { /* kept as it is */ }
-  return `/${p.split("/").filter(Boolean).map((s) => (/@|\d{6,}/.test(s.replace(/[\s().+-]/g, "")) || (s.length >= 20 && /\d/.test(s) && !/[-_ ]/.test(s)) || /^[0-9a-f]{8}-[0-9a-f-]{27}$/i.test(s) ? "*" : s)).join("/")}`.slice(0, QUERY_EMBED.counter.page_max);
-}
+export const qePage = (p: string): string => qePath(p, QUERY_EMBED.counter.page_max);
 export const qeDevice = (width: number, touch: boolean): "phone" | "tablet" | "computer" => (touch && width < 600 ? "phone" : touch && width < 1200 ? "tablet" : width < 600 ? "phone" : "computer");
 /** What a visitor typed, only when it cannot be a person's contact. Null: nothing is counted. */
 export function qeTyped(s: string): string | null { const w = s.normalize("NFKC").toLowerCase().replace(/[\p{Z}\s]+/gu, " ").trim(), W = QUERY_EMBED.words; return !/[\p{L}\p{N}]/u.test(w) || /@|\d{6,}/.test(w.replace(/[\s().+-]/g, "")) || [...w].length > W.max_letters || w.split(" ").length > W.max_words ? null : w; }
@@ -47,9 +43,9 @@ export function qeStart(w: Window & typeof globalThis): void {
     if ((d as Document & { prerendering?: boolean }).prerendering) d.addEventListener("prerenderingchange", start, { once: true }); else start();
   }
   if ("count" in me.dataset) {
-    const told = new Set<string>(), did = (kind: string | null): void => { const page = qePage(w.location.pathname), k = `${kind} ${page}`; if (kind && !told.has(k)) { told.add(k); send("done", { page, kind }); } };
-    d.addEventListener("click", (e) => { const a = (e.composedPath()[0] as Element | undefined)?.closest?.("a[href]"); if (a) did(qeAct((a as HTMLAnchorElement).href, w.location.hostname)); }, true);
-    d.addEventListener("submit", (e) => { const f = e.target as HTMLFormElement; if (f.getAttribute("role") !== "search" && !f.querySelector("input[type=search],input[type=password]")) did("form"); }, true);
+    const told = new Set<string>(), did = (kind: string | null, name = ""): void => { const page = qePage(w.location.pathname), k = `${kind} ${page} ${name}`; if (kind && !told.has(k)) { told.add(k); send("done", { page, kind, ...(name ? { name } : {}) }); } }, own = (e: Event, form: boolean): void => { const a = (e.composedPath()[0] as Element | undefined)?.closest?.("[data-lynk]") as HTMLElement | null, x = a && (a.tagName === "FORM") === form ? qeTidy(a.dataset["lynk"]!, QUERY_EMBED.counter.name_max) : null; if (x) did("own", x); };
+    d.addEventListener("click", (e) => { own(e, false); const a = (e.composedPath()[0] as Element | undefined)?.closest?.("a[href]"); if (a) did(qeAct((a as HTMLAnchorElement).href, w.location.hostname)); }, true);
+    d.addEventListener("submit", (e) => { own(e, true); const f = e.target as HTMLFormElement; if (f.getAttribute("role") !== "search" && !f.querySelector("input[type=search],input[type=password]")) did("form"); }, true);
   }
   if ("count" in me.dataset && w.PerformanceObserver && d.visibilityState !== "hidden") {
     const x: Record<string, number> = {}, page = qePage(w.location.pathname), from = (): number => (w.performance.getEntriesByType("navigation")[0] as (PerformanceEntry & { activationStart?: number }) | undefined)?.activationStart ?? 0; let sent = false, sum = 0, first = 0, before = 0;

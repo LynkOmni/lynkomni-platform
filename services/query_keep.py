@@ -321,7 +321,7 @@ class QueryKeep:
             if not s.db.execute("select 1 from qy_word where owner=? and site=? and word=?", (owner, site, word)).fetchone(): raise Refused("not_found")
         elif kind == "done":
             word = d["word"]
-            if word not in Q.REG["shared_links"]["acts"]: raise Refused("not_found")
+            if word not in Q.REG["shared_links"]["acts"] and not (isinstance(word, str) and word.startswith("own:") and s.db.execute("select 1 from qy_done where owner=? and site=? and kind=? limit 1", (owner, site, word)).fetchone()): raise Refused("not_found")
         elif kind == "group":
             word = d["word"]
             if not isinstance(word, str) or not s.db.execute("select 1 from qy_bunch where owner=? and site=? and name=?", (owner, site, word)).fetchone(): raise Refused("not_found")

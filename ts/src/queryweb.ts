@@ -96,7 +96,7 @@ export function qyPageList(xml: string): QyPageList {
 
 // ---- one page's parts
 export interface QyTag { name: string; attrs: Record<string, string>; text: string; at: number; head: boolean; deep: number; label?: string; /** Stands inside a drawing, or inside a label. */ svg?: boolean; labelled?: boolean; /** What a table or a video holds: a heading cell, a text track. */ holds?: Set<string> }
-export interface QyParts { tags: QyTag[]; words: string[]; /** The words of the page itself: without its menus, its head, its foot and what stands beside. */ core: string[]; text: string; css: number; js: number; data: string[]; deep: number; doctype: boolean; headBroken: boolean; bytes: number }
+export interface QyParts { /** How often a sentence ends in the page's own text. */ ends: number; tags: QyTag[]; words: string[]; /** The words of the page itself: without its menus, its head, its foot and what stands beside. */ core: string[]; text: string; css: number; js: number; data: string[]; deep: number; doctype: boolean; headBroken: boolean; bytes: number }
 const QY_VOID = new Set(["area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"]);
 const QY_HEAD = new Set(["title", "meta", "link", "script", "style", "base", "noscript", "template"]);
 const QY_KEEP = new Set(["title", "h1", "h2", "h3", "h4", "h5", "h6", "a", "button", "label", "th", "video", "form", "select", "textarea", "option", "table", "iframe", "marquee", "blink"]);
@@ -107,7 +107,7 @@ const qwSplit = (s: string): string[] => s.match(/[\p{L}\p{N}]+(?:['’-][\p{L}\
 const qySpace = (c: number): boolean => c === 32 || (c >= 9 && c <= 13);
 /** Reads a page once, letter by letter: every part with its attributes, and the words a visitor sees. */
 export function qyParts(html: string): QyParts {
-  const out: QyParts = { tags: [], words: [], core: [], text: "", css: 0, js: 0, data: [], deep: 0, doctype: false, headBroken: false, bytes: new TextEncoder().encode(html).length };
+  const out: QyParts = { tags: [], words: [], core: [], text: "", css: 0, js: 0, ends: 0, data: [], deep: 0, doctype: false, headBroken: false, bytes: new TextEncoder().encode(html).length };
   const open = new Map<string, number>(), stack: QyTag[] = [], kept: { tag: QyTag; words: string[] }[] = [], seen: string[] = [], core: string[] = [], n = html.length;
   let i = 0, head = false, headDone = false, hidden = 0, around = 0; const outer = new Set<QyTag>();
   const say = (s: string): void => { const t = qyText(s).replace(/\s+/g, " "); if (!t.trim()) return; for (const k of kept) k.words.push(t); if (!hidden && !head && !kept.some((k) => k.tag.name === "title")) { seen.push(t); if (!around) core.push(t); } };
@@ -164,7 +164,7 @@ export function qyParts(html: string): QyParts {
   }
   for (const k of kept) k.tag.text = k.words.join(" ").replace(/\s+/g, " ").trim();
   out.text = seen.join(" ").replace(/\s+/g, " ").trim();
-  out.words = qwSplit(out.text); out.core = qwSplit(core.join(" "));
+  out.words = qwSplit(out.text); out.core = qwSplit(core.join(" ")); out.ends = (core.join(" ").match(/[.!?](?=\s|$)|[।。！？؟۔።]/g) ?? []).length;
   return out;
 }
 
@@ -230,4 +230,9 @@ export class QyCrawl {
   get known(): number { return this.seen.size; }
   save(): QyCrawlSave { return { site: this.start, wait: [...this.wait], seen: this.seen.save(), done: this.done, pace: this.pace, tries: [...this.tries], robots: this.robots, limit: this.limit }; }
   static from(s: QyCrawlSave): QyCrawl { const c = new QyCrawl(s.site, s.limit); c.wait = [...s.wait]; c.seen = QySeen.from(s.seen); c.done = s.done; c.pace = s.pace; c.tries = new Map(s.tries); c.robots = s.robots; return c; }
+}
+/** How long the sentences of a page are, times ten, and whether it holds a film. The length is null where a text has fewer than five sentences or is written without spaces: there it would say nothing. */
+export function qyEase(p: QyParts): { per: number | null; video: boolean } {
+  const text = p.core.join(""), close = /[\u0e00-\u0e7f\u3040-\u30ff\u3400-\u9fff]/.test(text.slice(0, 2_000));
+  return { per: p.ends < 5 || close ? null : Math.round((p.core.length * 10) / p.ends), video: p.tags.some((t) => t.name === "video" || (t.name === "iframe" && /(^|[./])(player|embed)([./]|$)/i.test(t.attrs["src"] ?? ""))) };
 }

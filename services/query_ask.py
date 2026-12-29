@@ -163,10 +163,10 @@ class QueryAsk:
         """For the screens: how often each assistant names the business (lowest and highest day, only from enough days), who is named
         instead, which websites are cited, and the answers a person should read."""
         s.q._site(owner, site); since = _today(Q._now(now) - days * Q.DAY)
-        by, rivals, cited, total, each = {}, {}, {}, 0, {}
-        for a, day, named, rv, ct in s.db.execute("select assistant, day, named, rivals, cited from qy_answer where owner=? and site=? and day>=?", (owner, site, since)):
+        by, rivals, cited, total, each, asked = {}, {}, {}, 0, {}, {}
+        for a, day, named, rv, ct, ask in s.db.execute("select assistant, day, named, rivals, cited, question from qy_answer where owner=? and site=? and day>=?", (owner, site, since)):
             d = by.setdefault(a, {}).setdefault(day, [0, 0]); d[0] += 1; d[1] += named; total += 1
-            one = each.setdefault(a, [0, 0, {}]); one[0] += 1; one[1] += named
+            one = each.setdefault(a, [0, 0, {}]); one[0] += 1; one[1] += named; q = asked.setdefault(ask, [0, 0]); q[0] += 1; q[1] += named
             for x in json.loads(rv): rivals[x] = rivals.get(x, 0) + 1; one[2][x] = one[2].get(x, 0) + 1
             for x in json.loads(ct): cited[x] = cited.get(x, 0) + 1
         out = []
@@ -175,7 +175,7 @@ class QueryAsk:
             out.append({"assistant": s._title(owner, a), "asked": sum(n for n, _ in d.values()), "low_bp": min(bp) if ok else None, "high_bp": max(bp) if ok else None})
         said = dict(s.db.execute("select tone, count(*) from qy_answer where owner=? and site=? and day>=? and tone is not null group by tone", (owner, site, since)))
         top = lambda m: [{"name": k, "n": v} for k, v in sorted(m.items(), key=lambda x: (-x[1], x[0]))[:20]]
-        return {"tone": {k: said.get(k, 0) for k in ("good", "bad", "both", "none")} if sum(said.values()) >= Q.REG["privacy"]["min_group"] else None, "asked": total, "assistants": out, "each": [{"assistant": s._title(owner, a), "asked": n, "mine": m, "names": [{"name": k, "n": v} for k, v in sorted(o.items(), key=lambda x: (-x[1], x[0]))[:20]]} for a, (n, m, o) in sorted(each.items())], "rivals": top(rivals), "cited": top(cited), "look": [{"id": i, "assistant": s._title(owner, a), "question": q, "fact": f, "text": x} for i, a, q, f, x in s.db.execute("select id, assistant, question, fact, text from qy_answer where owner=? and site=? and how='unsure' and text<>'' order by day desc, id limit 50", (owner, site)).fetchall()]}
+        return {"tone": {k: said.get(k, 0) for k in ("good", "bad", "both", "none")} if sum(said.values()) >= Q.REG["privacy"]["min_group"] else None, "asked": total, "assistants": out, "each": [{"assistant": s._title(owner, a), "asked": n, "mine": m, "names": [{"name": k, "n": v} for k, v in sorted(o.items(), key=lambda x: (-x[1], x[0]))[:20]]} for a, (n, m, o) in sorted(each.items())], "by": [{"question": k, "asked": n, "mine": m} for k, (n, m) in sorted(asked.items(), key=lambda x: (-x[1][0], x[0]))[:200]], "rivals": top(rivals), "cited": top(cited), "look": [{"id": i, "assistant": s._title(owner, a), "question": q, "fact": f, "text": x} for i, a, q, f, x in s.db.execute("select id, assistant, question, fact, text from qy_answer where owner=? and site=? and how='unsure' and text<>'' order by day desc, id limit 50", (owner, site)).fetchall()]}
 
     def questions(s, owner, site): return [{"question": q, "fact": f} for q, f in s.db.execute("select question, fact from qy_question where owner=? and site=? order by at, question", (owner, site))]
     def names(s, owner, site): return [{"name": n, "mine": bool(m)} for n, m in s.db.execute("select name, mine from qy_name where owner=? and site=? order by mine desc, name", (owner, site))]

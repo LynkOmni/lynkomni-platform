@@ -91,11 +91,12 @@ class QueryStart:
     # ---- old figures (through query_keep.apply)
     def _history(s, owner, d, at, now):
         site, tool, kind, rows = s.q.keep._own(owner, d["site"]), " ".join(d["tool"].split()), d["kind"], d["rows"]
-        if not tool or len(tool) > 60 or kind not in ("place", "searches") or not isinstance(rows, list) or not 0 < len(rows) <= H["send_rows"]: raise Refused("not_complete")
-        if any(fault(w) or not re.fullmatch(LAND, c) or not _day(day) or day > _today(now) or not _whole(v, 10 if kind == "place" else 0, *((H["place_max"] * 10,) if kind == "place" else ())) for w, c, day, v in rows): raise Refused("not_complete")
+        if not tool or len(tool) > 60 or kind not in ("place", "searches", "visits") or not isinstance(rows, list) or not 0 < len(rows) <= H["send_rows"]: raise Refused("not_complete")
+        name = (lambda w: w) if kind == "visits" else norm
+        if any((not isinstance(w, str) or not w.startswith("/") or Q.clean_page(w) != w if kind == "visits" else fault(w)) or not re.fullmatch(LAND, c) or not _day(day) or day > _today(now) or not _whole(v, 10 if kind == "place" else 0, *((H["place_max"] * 10,) if kind == "place" else ())) for w, c, day, v in rows): raise Refused("not_complete")
         tools = {t for t, in s.db.execute("select distinct tool from qy_history where owner=? and site=?", (owner, site))}
         if len(tools | {tool}) > H["tools_max"]: raise Refused("plan_limit")
-        s.db.executemany("insert or replace into qy_history values(?,?,?,?,?,?,?,?)", [(owner, site, tool, kind, norm(w), c, day, v) for w, c, day, v in rows])
+        s.db.executemany("insert or replace into qy_history values(?,?,?,?,?,?,?,?)", [(owner, site, tool, kind, name(w), c, day, v) for w, c, day, v in rows])
         if s.db.execute("select count(*) from qy_history where owner=? and site=?", (owner, site)).fetchone()[0] > H["rows_max"]: raise Refused("plan_limit")
         return site
 

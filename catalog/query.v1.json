@@ -3268,7 +3268,7 @@
   "keep_months": 25,
   "script_max_bytes": 16000,
   "files": ["pdf", "doc", "docx", "xls", "xlsx", "csv", "ppt", "pptx", "zip", "epub", "ics", "mp3", "apk"],
-  "names_a_day": 200,
+  "names_a_day": 200, "own_a_day": 20,
   "finds_a_day": 2000,
   "ways_a_day": 5000
  },

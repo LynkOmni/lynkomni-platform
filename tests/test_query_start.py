@@ -40,6 +40,9 @@ class Start(unittest.TestCase):
         for bad in (["rye", "", "2025-03-31", 9], ["rye", "", "2025-03-31", 2001], ["rye", "", "2025-03-31", 12.5], ["rye", "rwa", "2025-03-31", 10], ["rye", "", "2027-03-31", 10], ["rye", "", "31.3.2025", 10], ["a@b.example", "", "2025-03-31", 10]): self.assertEqual(self.go("history", tool="X", kind="place", rows=[row, bad]), "not_complete", bad)
         self.assertEqual(len(self.b.history("m", S)), 1, "a refused list leaves nothing behind"); self.assertEqual(self.go("history", "viewer", tool="X", kind="place", rows=[row]), "not_allowed"); self.assertEqual(self.go("history", owner="other", tool="X", kind="place", rows=[row]), "not_found")
         self.assertEqual([self.go("history", tool=f"T{i}", kind="place", rows=[row]) for i in range(10)], ["accepted"] * 9 + ["plan_limit"]); self.assertEqual(self.go("history_out", tool="T1", kind="place"), "accepted"); self.assertEqual(self.go("history_out", tool="T1", kind="place"), "not_found")
+        self.go("history_out", tool="T2", kind="place"); old = ["/Rye", "", "2025-03-31", 40]; self.assertEqual(self.go("history", tool="Rank Book", kind="visits", rows=[old, ["/", "", "2025-03-31", 0]]), "accepted")
+        self.assertEqual([x["rows"][0]["word"] for x in self.b.history("m", S) if x["kind"] == "visits"], ["/"]); self.assertIn("/Rye", str(self.b.history("m", S)), "a page keeps its capitals")
+        for bad in ("rye", "/a/ama@b.example", "/rye?x=1", "", 5): self.assertEqual(self.go("history", tool="Rank Book", kind="visits", rows=[[bad, "", "2025-03-31", 4]]), "not_complete")
 
     def test_a_season_from_old_figures_tools_never_mixed(self):
         self.go("follow", words=["cake"]); rows = [["cake", "", f"{y}-{m:02d}-01", 900 if m == 12 else 100] for y in (2024, 2025) for m in range(1, 13)]; october = T - 70 * Q.DAY

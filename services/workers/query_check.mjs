@@ -177,7 +177,7 @@ const qwSplit = (s) => s.match(/[\p{L}\p{N}]+(?:['’-][\p{L}\p{N}]+)*/gu) ?? []
 const qySpace = (c) => c === 32 || (c >= 9 && c <= 13);
 /** Reads a page once, letter by letter: every part with its attributes, and the words a visitor sees. */
 function qyParts(html) {
-    const out = { tags: [], words: [], core: [], text: "", css: 0, js: 0, data: [], deep: 0, doctype: false, headBroken: false, bytes: new TextEncoder().encode(html).length };
+    const out = { tags: [], words: [], core: [], text: "", css: 0, js: 0, ends: 0, data: [], deep: 0, doctype: false, headBroken: false, bytes: new TextEncoder().encode(html).length };
     const open = new Map(), stack = [], kept = [], seen = [], core = [], n = html.length;
     let i = 0, head = false, headDone = false, hidden = 0, around = 0;
     const outer = new Set();
@@ -357,6 +357,7 @@ function qyParts(html) {
     out.text = seen.join(" ").replace(/\s+/g, " ").trim();
     out.words = qwSplit(out.text);
     out.core = qwSplit(core.join(" "));
+    out.ends = (core.join(" ").match(/[.!?](?=\s|$)|[।。！？؟۔።]/g) ?? []).length;
     return out;
 }
 // ---- pages already seen: two whole numbers for each address, so five million pages fit in a small memory
@@ -489,7 +490,12 @@ class QyCrawl {
     save() { return { site: this.start, wait: [...this.wait], seen: this.seen.save(), done: this.done, pace: this.pace, tries: [...this.tries], robots: this.robots, limit: this.limit }; }
     static from(s) { const c = new QyCrawl(s.site, s.limit); c.wait = [...s.wait]; c.seen = QySeen.from(s.seen); c.done = s.done; c.pace = s.pace; c.tries = new Map(s.tries); c.robots = s.robots; return c; }
 }
-return { qyAddress, qyHost, qySite, qyEngineHost, qySearchEngine, qyRobots, qyRuleFor, qyAllowed, qyPageList, qyParts, QySeen, QyCrawl };
+/** How long the sentences of a page are, times ten, and whether it holds a film. The length is null where a text has fewer than five sentences or is written without spaces: there it would say nothing. */
+function qyEase(p) {
+    const text = p.core.join(""), close = /[\u0e00-\u0e7f\u3040-\u30ff\u3400-\u9fff]/.test(text.slice(0, 2_000));
+    return { per: p.ends < 5 || close ? null : Math.round((p.core.length * 10) / p.ends), video: p.tags.some((t) => t.name === "video" || (t.name === "iframe" && /(^|[./])(player|embed)([./]|$)/i.test(t.attrs["src"] ?? ""))) };
+}
+return { qyAddress, qyHost, qySite, qyEngineHost, qySearchEngine, qyRobots, qyRuleFor, qyAllowed, qyPageList, qyParts, QySeen, QyCrawl, qyEase };
 })();
 
 // ---- querycheck.js
@@ -2264,7 +2270,7 @@ const { qyCheck, qyFacts, qyFirst, qyHealth, qyTwins, qyWhole, qyWeighed } = PAR
 const { qyFrontCheck } = PART["querysite.js"];
 const { qyChanges, qyOwnChanges } = PART["queryrivals.js"];
 const { qyNorm } = PART["querywords.js"];
-const { qyAllowed, qyAddress, qyPageList, qyParts, qyRobots, qySite } = PART["queryweb.js"];
+const { qyAllowed, qyAddress, qyEase, qyPageList, qyParts, qyRobots, qySite } = PART["queryweb.js"];
 const { qyAttack } = PART["querylinks.js"];
 const { QY_AUTO } = PART["queryauto.js"];
 const { qyProve } = PART["queryrank.js"];
@@ -2332,7 +2338,7 @@ function qyOutline(html) {
 }
 /** What is kept of a rival's page, and what changed since the time before. */
 function qySeenNow(j) {
-    const p = qyFacts({ address: j.address, status: j.status, hops: j.hops, html: j.html, headers: {}, ms: 0 }), page = { address: j.address, status: j.status, hops: j.hops, hidden: p.hidden, title: p.title.slice(0, 300), words: p.words.length, linking: 0, main: p.main, heads: j.html ? qyOutline(j.html).headings : [] };
+    const p = qyFacts({ address: j.address, status: j.status, hops: j.hops, html: j.html, headers: {}, ms: 0 }), page = { address: j.address, status: j.status, hops: j.hops, hidden: p.hidden, title: p.title.slice(0, 300), words: p.words.length, linking: 0, main: p.main, heads: j.html ? qyOutline(j.html).headings : [], ...(j.html ? qyEase(qyParts(j.html)) : {}) };
     return { page, changes: qyChanges(j.old, page) };
 }
 /** One page that links to the business: does it still link, with which words, hidden or not, to how many other websites, and does it have
@@ -2363,7 +2369,7 @@ function qyJob(j) {
                 return p;
             const seen = j.list && r.status === 200 && !r.hops && !p.hidden ? { list: { heads: qyOutline(r.rendered ?? r.html).headings.join(" · ").slice(0, 1_000), text: qyParts(r.rendered ?? r.html).words.join(" ").slice(0, j.list) } } : {};
             const c = qyCheck(p.facts, p.address, p.data);
-            const kept = qyOwnChanges(j.was ?? null, { status: p.status, hops: p.hops, hidden: p.hidden, title: p.title.slice(0, 300), desc: p.desc.slice(0, 600), h1: p.h1.slice(0, 300), words: Number(p.facts["words"] ?? 0), out: p.own.length, main: p.main, drawn: r.rendered !== undefined, to: j.to ?? "" });
+            const kept = qyOwnChanges(j.was ?? null, { status: p.status, hops: p.hops, hidden: p.hidden, title: p.title.slice(0, 300), desc: p.desc.slice(0, 600), h1: p.h1.slice(0, 300), words: Number(p.facts["words"] ?? 0), out: p.own.length, main: p.main, drawn: r.rendered !== undefined, to: j.to ?? "", ...(r.html ? qyEase(qyParts(r.rendered ?? r.html)) : {}) });
             return { ...p, kept, inside: qyInsidePage(r, j.names), found: { findings: c.findings, asked: c.asked, lost: qyWeighed(c.findings) }, ...seen, ...later, ...(j.rules?.length && r.status === 200 && !r.hops ? { rules: qyRules(r.html, r.rendered, new URL(r.address).pathname, j.rules) } : {}) };
         }
         catch {

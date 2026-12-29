@@ -522,9 +522,11 @@ class QueryCloud:
     def done(s, key, origin, agent, body, now=None):
         """What a visitor did on a page (called, wrote, opened a file, left, sent a form), as a total: never the number, the address or what was typed."""
         t = _now(now); who, b = s._from(key, origin, agent, t), _small(body)
-        if who and b and set(b) == {"page", "kind"} and b["kind"] in REG["shared_links"]["acts"] and isinstance(b["page"], str) and b["page"].startswith("/"):
+        name = clean_name(b.pop("name", None)) if b and b.get("kind") == "own" else None
+        if who and b and set(b) == {"page", "kind"} and (b["kind"] in REG["shared_links"]["acts"] or name) and isinstance(b["page"], str) and b["page"].startswith("/"):
             day, page = time.strftime("%Y-%m-%d", time.gmtime(t)), clean_page(b["page"])
-            if s.db.execute("select 1 from qy_visit where owner=? and site=? and day>=? and page=? limit 1", (*who, time.strftime("%Y-%m-%d", time.gmtime(t - DAY)), page)).fetchone():       # only a page that was counted
+            if name: b["kind"] = "own:" + name                                # an action the business named itself on its own button, link or form
+            if (not name or s.db.execute("select 1 from qy_done where owner=? and site=? and day=? and kind=?", (*who, day, b["kind"])).fetchone() or s.db.execute("select count(distinct kind) from qy_done where owner=? and site=? and day=? and kind like 'own:%'", (*who, day)).fetchone()[0] < COUNTER["own_a_day"]) and s.db.execute("select 1 from qy_visit where owner=? and site=? and day>=? and page=? limit 1", (*who, time.strftime("%Y-%m-%d", time.gmtime(t - DAY)), page)).fetchone():       # only a page that was counted
                 s.db.execute("insert into qy_done values(?,?,?,?,?,1) on conflict do update set n=n+1", (*who, day, page, b["kind"]))
         s.db.commit()
 
@@ -536,7 +538,7 @@ class QueryCloud:
         started = lambda table: (s.db.execute(f"select min(day) from {table} where owner=? and site=?", (owner, site)).fetchone()[0] or today) <= at(55)
         camps, acts = started("qy_camp") and whole, started("qy_done") and whole
         month = today[:8] + "01"; some = s.db.execute("select 1 from qy_done where owner=? and site=? limit 1", (owner, site)).fetchone(); seen = dict(s.db.execute("select kind, sum(n) from qy_done where owner=? and site=? and day between ? and ? group by kind", (owner, site, month, today)))
-        return {**s._lands(owner, site, at(27), today), "month": {k: seen.get(k, 0) for k in REG["shared_links"]["acts"]} if some else {}, "camps": [[w, n, b if camps and b >= least else None] for w, n, b in two("qy_camp", "link") if n >= least][:50],
+        return {**s._lands(owner, site, at(27), today), "month": {k: seen.get(k, 0) for k in (*REG["shared_links"]["acts"], *(x for x in seen if x.startswith("own:")))} if some else {}, "camps": [[w, n, b if camps and b >= least else None] for w, n, b in two("qy_camp", "link") if n >= least][:50],
                 "acts": [[k, n, b if acts else None, [list(r) for r in s.db.execute("select page, sum(n) from qy_done where owner=? and site=? and kind=? and day between ? and ? group by page having sum(n)>=? order by sum(n) desc, page limit 5", (owner, site, k, at(27), today, least))]] for k, n, b in two("qy_done", "kind")]}
 
     def _lands(s, owner, site, a, b):

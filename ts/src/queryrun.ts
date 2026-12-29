@@ -7,7 +7,7 @@ import type { QyFacts, QyFinding, QyPage, QyRead, QySiteFacts } from "./queryche
 import { qyChanges, qyOwnChanges } from "./queryrivals.js";
 import { qyNorm } from "./querywords.js";
 import type { QyChange, QyPrint, QySeenPage } from "./queryrivals.js";
-import { qyAllowed, qyAddress, qyPageList, qyParts, qyRobots, qySite } from "./queryweb.js";
+import { qyAllowed, qyAddress, qyEase, qyPageList, qyParts, qyRobots, qySite } from "./queryweb.js";
 import { qyAttack } from "./querylinks.js";
 import { QY_AUTO } from "./queryauto.js";
 import { qyProve } from "./queryrank.js";
@@ -50,7 +50,7 @@ export function qyOutline(html: string): { lang: string; headings: string[]; wor
 }
 /** What is kept of a rival's page, and what changed since the time before. */
 export function qySeenNow(j: { address: string; status: number; hops: number; html: string; old: (QySeenPage & { heads: string[] }) | null }): { page: QySeenPage & { heads: string[] }; changes: QyChange[] } {
-  const p = qyFacts({ address: j.address, status: j.status, hops: j.hops, html: j.html, headers: {}, ms: 0 }), page = { address: j.address, status: j.status, hops: j.hops, hidden: p.hidden, title: p.title.slice(0, 300), words: p.words.length, linking: 0, main: p.main, heads: j.html ? qyOutline(j.html).headings : [] };
+  const p = qyFacts({ address: j.address, status: j.status, hops: j.hops, html: j.html, headers: {}, ms: 0 }), page = { address: j.address, status: j.status, hops: j.hops, hidden: p.hidden, title: p.title.slice(0, 300), words: p.words.length, linking: 0, main: p.main, heads: j.html ? qyOutline(j.html).headings : [], ...(j.html ? qyEase(qyParts(j.html)) : {}) };
   return { page, changes: qyChanges(j.old, page) };
 }
 /** One page that links to the business: does it still link, with which words, hidden or not, to how many other websites, and does it have
@@ -69,7 +69,7 @@ export function qyRules(html: string, drawn: string | undefined, path: string, r
 export interface QyRule { id: number; part: string; how: string; words: string }
 /** One job in, one answer out. A page that breaks the reader gives null and never stops the others. */
 export function qyJob(j: QyJob): unknown {
-  if (j.do === "pages") return j.reads.map((r) => { try { const later = r.rendered === undefined ? {} : { later: qyFacts({ ...r, html: r.rendered, rendered: undefined }).own }; const p = qyKeep(r, j.robots_text); if (!j.names) return p; const seen = j.list && r.status === 200 && !r.hops && !p.hidden ? { list: { heads: qyOutline(r.rendered ?? r.html).headings.join(" · ").slice(0, 1_000), text: qyParts(r.rendered ?? r.html).words.join(" ").slice(0, j.list) } } : {}; const c = qyCheck(p.facts, p.address, p.data); const kept = qyOwnChanges(j.was ?? null, { status: p.status, hops: p.hops, hidden: p.hidden, title: p.title.slice(0, 300), desc: p.desc.slice(0, 600), h1: p.h1.slice(0, 300), words: Number(p.facts["words"] ?? 0), out: p.own.length, main: p.main, drawn: r.rendered !== undefined, to: j.to ?? "" }); return { ...p, kept, inside: qyInsidePage(r, j.names), found: { findings: c.findings, asked: c.asked, lost: qyWeighed(c.findings) }, ...seen, ...later, ...(j.rules?.length && r.status === 200 && !r.hops ? { rules: qyRules(r.html, r.rendered, new URL(r.address).pathname, j.rules) } : {}) }; } catch { return null; } });
+  if (j.do === "pages") return j.reads.map((r) => { try { const later = r.rendered === undefined ? {} : { later: qyFacts({ ...r, html: r.rendered, rendered: undefined }).own }; const p = qyKeep(r, j.robots_text); if (!j.names) return p; const seen = j.list && r.status === 200 && !r.hops && !p.hidden ? { list: { heads: qyOutline(r.rendered ?? r.html).headings.join(" · ").slice(0, 1_000), text: qyParts(r.rendered ?? r.html).words.join(" ").slice(0, j.list) } } : {}; const c = qyCheck(p.facts, p.address, p.data); const kept = qyOwnChanges(j.was ?? null, { status: p.status, hops: p.hops, hidden: p.hidden, title: p.title.slice(0, 300), desc: p.desc.slice(0, 600), h1: p.h1.slice(0, 300), words: Number(p.facts["words"] ?? 0), out: p.own.length, main: p.main, drawn: r.rendered !== undefined, to: j.to ?? "", ...(r.html ? qyEase(qyParts(r.rendered ?? r.html)) : {}) }); return { ...p, kept, inside: qyInsidePage(r, j.names), found: { findings: c.findings, asked: c.asked, lost: qyWeighed(c.findings) }, ...seen, ...later, ...(j.rules?.length && r.status === 200 && !r.hops ? { rules: qyRules(r.html, r.rendered, new URL(r.address).pathname, j.rules) } : {}) }; } catch { return null; } });
   if (j.do === "linked") return qyLinked(j.html, j.address, j.to, j.words);
   if (j.do === "attack") return qyAttack(j.links);
   if (j.do === "fall") return QY_AUTO.fall(j.rows);

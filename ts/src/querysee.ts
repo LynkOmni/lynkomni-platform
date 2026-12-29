@@ -65,7 +65,7 @@ export interface QyPageGroup { all: number; rows: [path: string, visits: number,
 export interface QyArrivals { new: QyArrived; lost: QyArrived }
 export interface QyArrived { all: number; rows: [word: string, shows: number, clicks: number][] }
 /** One page beside another (services/query_see.py pair): only what was read already. title null: only its headings and length were kept; day null: from the last website check. */
-export interface QySide { address: string; own: boolean; title: string | null; heads: string[]; words: number | null; day: string | null }
+export interface QySide { address: string; own: boolean; title: string | null; heads: string[]; words: number | null; day: string | null; per?: number | null; video?: boolean | null }
 export interface QyTwoPages { mine: QySide; other: QySide }
 /** Headings only one of two pages has. The same words in another order or with a small word more count as the same: two of three words shared. */
 export function qyOnlyThere(a: readonly string[], b: readonly string[]): string[] {

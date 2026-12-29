@@ -212,6 +212,20 @@ class Cloud(unittest.TestCase):
         with self.assertRaises(LookupError): q.keep_page("m", "https://b.example/", "x", "", "", False)
         q.switch_off("m", "a.example", "owner"); self.assertIsNone(q.pages(k))
 
+    def test_actions_a_business_names_itself(self):
+        q = Q.QueryCloud(platform("pro"), visit=lambda a: answer(body=Q.QueryCloud.mark("m", "a.example").encode())); q.add_site("m", "https://a.example/"); q.prove("m", "a.example"); k = q.switch_on("m", "a.example", "owner"); T = 1798156800; day = "2026-12-25"
+        q.count(k, "https://a.example", "Mozilla/5.0", json.dumps({"page": "/rye", "kind_of_source": "search", "kind_of_device": "phone", "first": True}).encode(), now=T)
+        do = lambda **b: q.done(k, "https://a.example", "", json.dumps({"page": "/rye", **b}).encode(), now=T); kinds = lambda: [r[0] for r in q.db.execute("select kind from qy_done order by kind")]
+        for _ in range(3): do(kind="own", name="Tour  Booked")
+        self.assertEqual(q.db.execute("select kind, n from qy_done").fetchall(), [("own:tour booked", 3)])
+        for bad in ({"kind": "own"}, {"kind": "own", "name": "ama@b.example"}, {"kind": "own", "name": "0788 000 000"}, {"kind": "call", "name": "x"}, {"kind": "own", "name": "x", "who": 1}, {"kind": "own", "name": 5}, {"kind": "own:x"}): do(**bad)
+        self.assertEqual(kinds(), ["own:tour booked"], "nothing that could point at a person, and nothing half")
+        for i in range(REG["counter"]["own_a_day"] + 5): do(kind="own", name="name " + "abcdefghijklmnopqrstuvwxyz"[i])
+        self.assertEqual(len(kinds()), REG["counter"]["own_a_day"]); do(kind="own", name="tour booked"); self.assertEqual(q.db.execute("select n from qy_done where kind='own:tour booked'").fetchone()[0], 4)
+        self.assertEqual(q.did("m", "a.example", day)["month"]["own:tour booked"], 4)
+        go = lambda word, n: q.keep.apply("m", "Ama", "owner", "phone", [{"seq": n, "at": T, "kind": "goal", "data": {"site": "a.example", "kind": "done", "word": word, "target": 50, "by_day": "2027-06-30"}}], T)[0]
+        self.assertEqual([go("own:tour booked", 1)["state"], go("own:never", 2)["why"]], ["accepted", "not_found"])
+
     def test_watch_and_automations(self):
         now = [answer(503)]; p = platform(); q = Q.QueryCloud(p, visit=site(lambda a: now[0])); q.add_site("m", "https://a.example/"); a = Q.QueryAutomations(p, q)
         self.assertIsNone(a.watch("m", {}), "one bad look proves nothing"); self.assertEqual(a.watch("m", {})["websites"][0]["kind"], "query_site_down"); self.assertIsNone(a.watch("m", {}), "told once"); now[0] = answer(); self.assertIsNone(a.watch("m", {}))

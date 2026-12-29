@@ -309,10 +309,10 @@ class QuerySee:
             l = one("select heads from qy_list where owner=? and address=?", owner, r[0]); k = json.loads((one("select kept from qy_print where owner=? and site=? and address=?", owner, site, r[0]) or ["{}"])[0])
             heads = l[0].split(" · ") if l and l[0] else [r[2]] if r[2] else []
             if l and len(l[0]) >= 1000: heads = heads[:-1]                                    # the last one was cut off
-            return {"address": r[0], "own": True, "title": r[1], "heads": heads, "words": k.get("words"), "day": None}
+            return {"address": r[0], "own": True, "title": r[1], "heads": heads, "words": k.get("words"), "day": None, "per": k.get("per"), "video": k.get("video")}
         def theirs(a):
             r = one("select x.day, x.page from qy_seen x join qy_watch w on w.owner=x.owner and w.address=x.address where w.owner=? and w.site=? and w.address=?", owner, site, a)
-            if r: p = json.loads(r[1]); return {"address": a, "own": False, "title": p.get("title", ""), "heads": p.get("heads", []), "words": p.get("words"), "day": r[0]}
+            if r: p = json.loads(r[1]); return {"address": a, "own": False, "title": p.get("title", ""), "heads": p.get("heads", []), "words": p.get("words"), "day": r[0], "per": p.get("per"), "video": p.get("video")}
             r = one("select heads, words, asked from qy_outline where owner=? and site=? and address=? and state='read' order by asked desc limit 1", owner, site, a)
             if not r: raise LookupError("not_found")
             return {"address": a, "own": False, "title": None, "heads": json.loads(r[0] or "[]"), "words": r[1], "day": _today(r[2])}
