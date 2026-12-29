@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "053e8c590cab55ecd8aa6444b21493a2c62e329c8805e7c8535dc09b18fe691f",
+ "source_sha256": "75e157563b34336e364f902d5a07c18c135d7bd2f11bab560127148c644596e2",
  "texts": {
   "ck_a_add_money_or_other_way": "Ongeza pesa au chagua njia nyingine ya kulipa.",
   "ck_a_ask_bank_or_other_way": "Uliza benki yako au mtoa huduma, au chagua njia nyingine ya kulipa.",
@@ -288,6 +288,8 @@
   "ckd_l_more": "Mipangilio zaidi",
   "ckd_l_most_n": "Kingi zaidi kwa kila mnunuzi",
   "ckd_l_must": "Inayohitajika",
+  "ckd_l_nobill": "Bili haikutengenezwa: bili za mpango wako za mwezi huu zimeisha.",
+  "ckd_l_nobill_how": "Malipo yako kwenye vitabu vyako. Tengeneza bili mwezi ujao, au chagua mpango wa juu zaidi wa LynkInv.",
   "ckd_l_none": "Hakuna",
   "ckd_l_off": "Haiulizwi",
   "ckd_l_open_to": "Wazi hadi {date}",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "053e8c590cab55ecd8aa6444b21493a2c62e329c8805e7c8535dc09b18fe691f",
+ "source_sha256": "75e157563b34336e364f902d5a07c18c135d7bd2f11bab560127148c644596e2",
  "texts": {
   "ck_a_add_money_or_other_way": "残高を追加するか、別の支払い方法を選んでください。",
   "ck_a_ask_bank_or_other_way": "銀行または決済事業者に問い合わせるか、別の支払い方法を選んでください。",
@@ -288,6 +288,8 @@
   "ckd_l_more": "その他の設定",
   "ckd_l_most_n": "購入者ごとの最大数",
   "ckd_l_must": "必要数",
+  "ckd_l_nobill": "請求書は作成されませんでした。プランの今月分を使い切っています。",
+  "ckd_l_nobill_how": "支払いは帳簿に記録されています。来月に請求書を作成するか、LynkInvの上位プランをお選びください。",
   "ckd_l_none": "なし",
   "ckd_l_off": "尋ねない",
   "ckd_l_open_to": "{date}まで受付",

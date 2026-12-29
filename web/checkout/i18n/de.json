@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "053e8c590cab55ecd8aa6444b21493a2c62e329c8805e7c8535dc09b18fe691f",
+ "source_sha256": "75e157563b34336e364f902d5a07c18c135d7bd2f11bab560127148c644596e2",
  "texts": {
   "ck_a_add_money_or_other_way": "Laden Sie Geld auf oder wählen Sie eine andere Zahlungsart.",
   "ck_a_ask_bank_or_other_way": "Fragen Sie Ihre Bank oder Ihren Anbieter oder wählen Sie eine andere Zahlungsart.",
@@ -288,6 +288,8 @@
   "ckd_l_more": "Weitere Einstellungen",
   "ckd_l_most_n": "Höchstens je Käufer",
   "ckd_l_must": "Benötigt",
+  "ckd_l_nobill": "Keine Rechnung erstellt: Die Rechnungen Ihres Tarifs für diesen Monat sind aufgebraucht.",
+  "ckd_l_nobill_how": "Die Zahlung steht in Ihren Büchern. Erstellen Sie die Rechnung nächsten Monat oder wählen Sie einen höheren LynkInv-Tarif.",
   "ckd_l_none": "Keine",
   "ckd_l_off": "Nicht gefragt",
   "ckd_l_open_to": "Offen bis {date}",

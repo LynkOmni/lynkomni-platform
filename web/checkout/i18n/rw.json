@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "053e8c590cab55ecd8aa6444b21493a2c62e329c8805e7c8535dc09b18fe691f",
+ "source_sha256": "75e157563b34336e364f902d5a07c18c135d7bd2f11bab560127148c644596e2",
  "texts": {
   "ck_a_add_money_or_other_way": "Ongeraho amafaranga cyangwa uhitemo ubundi buryo bwo kwishyura.",
   "ck_a_ask_bank_or_other_way": "Baza banki yawe cyangwa utanga serivisi, cyangwa uhitemo ubundi buryo bwo kwishyura.",
@@ -288,6 +288,8 @@
   "ckd_l_more": "Irindi genamiterere",
   "ckd_l_most_n": "Byinshi kuri buri muguzi",
   "ckd_l_must": "Ibikenewe",
+  "ckd_l_nobill": "Nta nyemezabuguzi yakozwe: inyemezabuguzi za gahunda yawe z’uku kwezi zashize.",
+  "ckd_l_nobill_how": "Ubwishyu buri mu bitabo byawe. Kora inyemezabuguzi ukwezi gutaha, cyangwa uhitemo gahunda ya LynkInv yisumbuyeho.",
   "ckd_l_none": "Nta na kimwe",
   "ckd_l_off": "Ntibibazwa",
   "ckd_l_open_to": "Rifunguye kugeza {date}",

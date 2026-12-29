@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "053e8c590cab55ecd8aa6444b21493a2c62e329c8805e7c8535dc09b18fe691f",
+ "source_sha256": "75e157563b34336e364f902d5a07c18c135d7bd2f11bab560127148c644596e2",
  "texts": {
   "ck_a_add_money_or_other_way": "Qullqita yapay utaq huk pagana ñanta akllay.",
   "ck_a_ask_bank_or_other_way": "Bancoykita utaq quqniykita tapuy, utaq huk pagana ñanta akllay.",
@@ -288,6 +288,8 @@
   "ckd_l_more": "Astawan allichaykuna",
   "ckd_l_most_n": "Sapa rantiqpaq aswan achka",
   "ckd_l_must": "Necesitasqa",
+  "ckd_l_nobill": "Mana cuentaqa rurasqachu: planniykipa kay killa cuentankuna tukurqunña.",
+  "ckd_l_nobill_how": "Pagayqa qillqasqam kachkan librosniykipi. Hamuq killa cuentata ruway, utaq aswan hatun LynkInv planta akllay.",
   "ckd_l_none": "Manam kanchu",
   "ckd_l_off": "Mana tapukunchu",
   "ckd_l_open_to": "{date} kama kichasqa",

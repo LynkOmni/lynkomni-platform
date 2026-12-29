@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "053e8c590cab55ecd8aa6444b21493a2c62e329c8805e7c8535dc09b18fe691f",
+ "source_sha256": "75e157563b34336e364f902d5a07c18c135d7bd2f11bab560127148c644596e2",
  "texts": {
   "ck_a_add_money_or_other_way": "Faka imali noma ukhethe enye indlela yokukhokha.",
   "ck_a_ask_bank_or_other_way": "Buza ibhange lakho noma umhlinzeki wakho, noma ukhethe enye indlela yokukhokha.",
@@ -288,6 +288,8 @@
   "ckd_l_more": "Ezinye izilungiselelo",
   "ckd_l_most_n": "Okuningi kakhulu kumthengi ngamunye",
   "ckd_l_must": "Okudingekayo",
+  "ckd_l_nobill": "Ibhili ayenziwanga: amabhili ohlelo lwakho ale nyanga aphelile.",
+  "ckd_l_nobill_how": "Inkokhelo isezincwadini zakho. Yenza ibhili ngenyanga ezayo, noma ukhethe uhlelo lwe-LynkInv oluphakeme.",
   "ckd_l_none": "Akukho",
   "ckd_l_off": "Akubuzwa",
   "ckd_l_open_to": "Kuvuliwe kuze kube {date}",

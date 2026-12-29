@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "053e8c590cab55ecd8aa6444b21493a2c62e329c8805e7c8535dc09b18fe691f",
+ "source_sha256": "75e157563b34336e364f902d5a07c18c135d7bd2f11bab560127148c644596e2",
  "texts": {
   "ck_a_add_money_or_other_way": "Ƙara kuɗi ko zaɓi wata hanyar biya.",
   "ck_a_ask_bank_or_other_way": "Tambayi bankinka ko mai ba da sabis, ko zaɓi wata hanyar biya.",
@@ -288,6 +288,8 @@
   "ckd_l_more": "Ƙarin saituna",
   "ckd_l_most_n": "Mafi yawa ga kowane mai saya",
   "ckd_l_must": "Ake buƙata",
+  "ckd_l_nobill": "Ba a yi takardar kuɗi ba: takardun tsarinka na wannan wata sun ƙare.",
+  "ckd_l_nobill_how": "Biyan yana cikin littattafanka. Yi takardar kuɗi wata mai zuwa, ko zaɓi tsarin LynkInv mafi girma.",
   "ckd_l_none": "Babu",
   "ckd_l_off": "Ba a tambaya",
   "ckd_l_open_to": "A buɗe har {date}",

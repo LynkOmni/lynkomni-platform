@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "053e8c590cab55ecd8aa6444b21493a2c62e329c8805e7c8535dc09b18fe691f",
+ "source_sha256": "75e157563b34336e364f902d5a07c18c135d7bd2f11bab560127148c644596e2",
  "texts": {
   "ck_a_add_money_or_other_way": "Para ekleyin veya başka bir ödeme yöntemi seçin.",
   "ck_a_ask_bank_or_other_way": "Bankanıza veya sağlayıcınıza sorun ya da başka bir ödeme yöntemi seçin.",
@@ -288,6 +288,8 @@
   "ckd_l_more": "Diğer ayarlar",
   "ckd_l_most_n": "Her alıcı için en çok",
   "ckd_l_must": "Gerekli",
+  "ckd_l_nobill": "Fatura hazırlanmadı: planınızın bu ayki faturaları bitti.",
+  "ckd_l_nobill_how": "Ödeme defterlerinizde. Faturayı gelecek ay hazırlayın veya daha yüksek bir LynkInv planı seçin.",
   "ckd_l_none": "Yok",
   "ckd_l_off": "Sorulmuyor",
   "ckd_l_open_to": "{date} tarihine kadar açık",

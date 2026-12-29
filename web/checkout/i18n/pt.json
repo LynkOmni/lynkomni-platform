@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "053e8c590cab55ecd8aa6444b21493a2c62e329c8805e7c8535dc09b18fe691f",
+ "source_sha256": "75e157563b34336e364f902d5a07c18c135d7bd2f11bab560127148c644596e2",
  "texts": {
   "ck_a_add_money_or_other_way": "Adicione dinheiro ou escolha outra forma de pagamento.",
   "ck_a_ask_bank_or_other_way": "Consulte seu banco ou provedor, ou escolha outra forma de pagamento.",
@@ -288,6 +288,8 @@
   "ckd_l_more": "Mais definições",
   "ckd_l_most_n": "Máximo por comprador",
   "ckd_l_must": "Necessário",
+  "ckd_l_nobill": "Nenhuma fatura foi feita: as faturas do seu plano neste mês acabaram.",
+  "ckd_l_nobill_how": "O pagamento está nos seus livros. Faça a fatura no próximo mês ou escolha um plano LynkInv superior.",
   "ckd_l_none": "Nenhum",
   "ckd_l_off": "Não pedido",
   "ckd_l_open_to": "Aberto até {date}",

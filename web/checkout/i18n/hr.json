@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hr",
  "native": "Hrvatski",
- "source_sha256": "053e8c590cab55ecd8aa6444b21493a2c62e329c8805e7c8535dc09b18fe691f",
+ "source_sha256": "75e157563b34336e364f902d5a07c18c135d7bd2f11bab560127148c644596e2",
  "texts": {
   "ck_a_add_money_or_other_way": "Dodajte novac ili odaberite drugi način plaćanja.",
   "ck_a_ask_bank_or_other_way": "Pitajte svoju banku ili pružatelja usluga, ili odaberite drugi način plaćanja.",
@@ -288,6 +288,8 @@
   "ckd_l_more": "Više postavki",
   "ckd_l_most_n": "Najviše za svakog kupca",
   "ckd_l_must": "Potrebno",
+  "ckd_l_nobill": "Račun nije izrađen: potrošeni su računi vašeg plana za ovaj mjesec.",
+  "ckd_l_nobill_how": "Uplata je u vašim knjigama. Izradite račun sljedeći mjesec ili odaberite viši LynkInv plan.",
   "ckd_l_none": "Nema",
   "ckd_l_off": "Ne pita se",
   "ckd_l_open_to": "Otvorena do {date}",

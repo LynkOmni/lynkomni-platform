@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "053e8c590cab55ecd8aa6444b21493a2c62e329c8805e7c8535dc09b18fe691f",
+ "source_sha256": "75e157563b34336e364f902d5a07c18c135d7bd2f11bab560127148c644596e2",
  "texts": {
   "ck_a_add_money_or_other_way": "Tambah wang atau pilih cara bayaran lain.",
   "ck_a_ask_bank_or_other_way": "Tanya bank atau penyedia anda, atau pilih cara bayaran lain.",
@@ -288,6 +288,8 @@
   "ckd_l_more": "Tetapan lain",
   "ckd_l_most_n": "Paling banyak bagi setiap pembeli",
   "ckd_l_must": "Diperlukan",
+  "ckd_l_nobill": "Bil tidak dibuat: bil pelan anda untuk bulan ini sudah habis.",
+  "ckd_l_nobill_how": "Bayaran ada dalam buku akaun anda. Buat bil itu bulan depan, atau pilih pelan LynkInv yang lebih tinggi.",
   "ckd_l_none": "Tiada",
   "ckd_l_off": "Tidak ditanya",
   "ckd_l_open_to": "Dibuka hingga {date}",

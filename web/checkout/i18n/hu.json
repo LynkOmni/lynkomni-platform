@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "053e8c590cab55ecd8aa6444b21493a2c62e329c8805e7c8535dc09b18fe691f",
+ "source_sha256": "75e157563b34336e364f902d5a07c18c135d7bd2f11bab560127148c644596e2",
  "texts": {
   "ck_a_add_money_or_other_way": "Töltsön fel pénzt, vagy válasszon másik fizetési módot.",
   "ck_a_ask_bank_or_other_way": "Kérdezze meg a bankját vagy a szolgáltatóját, vagy válasszon másik fizetési módot.",
@@ -288,6 +288,8 @@
   "ckd_l_more": "További beállítások",
   "ckd_l_most_n": "Legtöbb vevőnként",
   "ckd_l_must": "Szükséges",
+  "ckd_l_nobill": "Nem készült számla: a csomagja e havi számlái elfogytak.",
+  "ckd_l_nobill_how": "A fizetés benne van a könyveiben. Készítse el a számlát a jövő hónapban, vagy válasszon magasabb LynkInv csomagot.",
   "ckd_l_none": "Nincs",
   "ckd_l_off": "Nem kérdezzük",
   "ckd_l_open_to": "Nyitva eddig: {date}",

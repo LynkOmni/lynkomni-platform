@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "053e8c590cab55ecd8aa6444b21493a2c62e329c8805e7c8535dc09b18fe691f",
+ "source_sha256": "75e157563b34336e364f902d5a07c18c135d7bd2f11bab560127148c644596e2",
  "texts": {
   "ck_a_add_money_or_other_way": "הוסיפו כסף או בחרו אמצעי תשלום אחר.",
   "ck_a_ask_bank_or_other_way": "שאלו את הבנק או הספק שלכם, או בחרו אמצעי תשלום אחר.",
@@ -288,6 +288,8 @@
   "ckd_l_more": "הגדרות נוספות",
   "ckd_l_most_n": "המקסימום לכל קונה",
   "ckd_l_must": "נדרש",
+  "ckd_l_nobill": "לא הופק חשבון: החשבונות של התוכנית שלכם לחודש הזה נוצלו.",
+  "ckd_l_nobill_how": "התשלום רשום בספרים שלכם. הפיקו את החשבון בחודש הבא, או בחרו תוכנית LynkInv גבוהה יותר.",
   "ckd_l_none": "אין",
   "ckd_l_off": "לא נשאל",
   "ckd_l_open_to": "פתוח עד {date}",

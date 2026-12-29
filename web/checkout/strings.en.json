@@ -335,5 +335,7 @@
  "ckd_l_copies": "Copies",
  "ckd_l_history": "Changes",
  "ckd_l_make_copy": "Make a copy",
- "ckd_l_none": "None"
+ "ckd_l_none": "None",
+ "ckd_l_nobill": "No bill was made: this month’s bills of your plan are used up.",
+ "ckd_l_nobill_how": "The payment is in your books. Make the bill next month, or choose a higher LynkInv plan."
 }

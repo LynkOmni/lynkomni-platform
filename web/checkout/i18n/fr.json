@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "053e8c590cab55ecd8aa6444b21493a2c62e329c8805e7c8535dc09b18fe691f",
+ "source_sha256": "75e157563b34336e364f902d5a07c18c135d7bd2f11bab560127148c644596e2",
  "texts": {
   "ck_a_add_money_or_other_way": "Ajoutez de l'argent ou choisissez un autre moyen de paiement.",
   "ck_a_ask_bank_or_other_way": "Renseignez-vous auprès de votre banque ou de votre prestataire, ou choisissez un autre moyen de paiement.",
@@ -288,6 +288,8 @@
   "ckd_l_more": "Plus de réglages",
   "ckd_l_most_n": "Maximum par acheteur",
   "ckd_l_must": "Nécessaire",
+  "ckd_l_nobill": "Aucune facture n’a été faite : les factures de votre formule pour ce mois sont épuisées.",
+  "ckd_l_nobill_how": "Le paiement est dans vos comptes. Faites la facture le mois prochain, ou choisissez une formule LynkInv supérieure.",
   "ckd_l_none": "Aucun",
   "ckd_l_off": "Non demandé",
   "ckd_l_open_to": "Ouvert jusqu’au {date}",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "053e8c590cab55ecd8aa6444b21493a2c62e329c8805e7c8535dc09b18fe691f",
+ "source_sha256": "75e157563b34336e364f902d5a07c18c135d7bd2f11bab560127148c644596e2",
  "texts": {
   "ck_a_add_money_or_other_way": "Ẹ fi owó kún un tàbí yan ọ̀nà ìsanwó mìíràn.",
   "ck_a_ask_bank_or_other_way": "Ẹ béèrè lọ́wọ́ báǹkì tàbí olùpèsè yín, tàbí kí ẹ yan ọ̀nà ìsanwó mìíràn.",
@@ -288,6 +288,8 @@
   "ckd_l_more": "Àwọn ètò mìíràn",
   "ckd_l_most_n": "Èyí tó pọ̀ jù fún oníbàárà kọ̀ọ̀kan",
   "ckd_l_must": "Tí a nílò",
+  "ckd_l_nobill": "A kò ṣe ìwé owó: àwọn ìwé owó ètò yín fún oṣù yìí ti tán.",
+  "ckd_l_nobill_how": "Ìsanwó náà wà nínú ìwé ìṣirò yín. Ẹ ṣe ìwé owó náà ní oṣù tó ń bọ̀, tàbí ẹ yan ètò LynkInv tó ga jù.",
   "ckd_l_none": "Kò sí",
   "ckd_l_off": "A kò béèrè",
   "ckd_l_open_to": "Ó ṣí títí di {date}",

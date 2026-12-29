@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "053e8c590cab55ecd8aa6444b21493a2c62e329c8805e7c8535dc09b18fe691f",
+ "source_sha256": "75e157563b34336e364f902d5a07c18c135d7bd2f11bab560127148c644596e2",
  "texts": {
   "ck_a_add_money_or_other_way": "Sätt in pengar eller välj ett annat betalsätt.",
   "ck_a_ask_bank_or_other_way": "Fråga din bank eller leverantör, eller välj ett annat betalsätt.",
@@ -288,6 +288,8 @@
   "ckd_l_more": "Fler inställningar",
   "ckd_l_most_n": "Mest för varje köpare",
   "ckd_l_must": "Behövs",
+  "ckd_l_nobill": "Ingen faktura gjordes: planens fakturor för den här månaden är slut.",
+  "ckd_l_nobill_how": "Betalningen finns i din bokföring. Gör fakturan nästa månad, eller välj en högre LynkInv-plan.",
   "ckd_l_none": "Ingen",
   "ckd_l_off": "Frågas inte",
   "ckd_l_open_to": "Öppen till {date}",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "053e8c590cab55ecd8aa6444b21493a2c62e329c8805e7c8535dc09b18fe691f",
+ "source_sha256": "75e157563b34336e364f902d5a07c18c135d7bd2f11bab560127148c644596e2",
  "texts": {
   "ck_a_add_money_or_other_way": "充值，或选择其他付款方式。",
   "ck_a_ask_bank_or_other_way": "请咨询你的银行或服务商，或选择其他付款方式。",
@@ -288,6 +288,8 @@
   "ckd_l_more": "更多设置",
   "ckd_l_most_n": "每位买家最多数量",
   "ckd_l_must": "需要量",
+  "ckd_l_nobill": "未开具账单：您的套餐本月账单额度已用完。",
+  "ckd_l_nobill_how": "该付款已记入您的账目。请下个月开具账单，或选择更高的 LynkInv 套餐。",
   "ckd_l_none": "无",
   "ckd_l_off": "不询问",
   "ckd_l_open_to": "开放至{date}",

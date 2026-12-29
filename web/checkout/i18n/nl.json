@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "053e8c590cab55ecd8aa6444b21493a2c62e329c8805e7c8535dc09b18fe691f",
+ "source_sha256": "75e157563b34336e364f902d5a07c18c135d7bd2f11bab560127148c644596e2",
  "texts": {
   "ck_a_add_money_or_other_way": "Zet er geld bij of kies een andere betaalwijze.",
   "ck_a_ask_bank_or_other_way": "Vraag het uw bank of aanbieder, of kies een andere betaalwijze.",
@@ -288,6 +288,8 @@
   "ckd_l_more": "Meer instellingen",
   "ckd_l_most_n": "Meeste per koper",
   "ckd_l_must": "Nodig",
+  "ckd_l_nobill": "Er is geen rekening gemaakt: de rekeningen van uw abonnement voor deze maand zijn op.",
+  "ckd_l_nobill_how": "De betaling staat in uw boeken. Maak de rekening volgende maand, of kies een hoger LynkInv-abonnement.",
   "ckd_l_none": "Geen",
   "ckd_l_off": "Niet gevraagd",
   "ckd_l_open_to": "Open tot {date}",

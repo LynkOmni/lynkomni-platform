@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "053e8c590cab55ecd8aa6444b21493a2c62e329c8805e7c8535dc09b18fe691f",
+ "source_sha256": "75e157563b34336e364f902d5a07c18c135d7bd2f11bab560127148c644596e2",
  "texts": {
   "ck_a_add_money_or_other_way": "Magdagdag ng pera o pumili ng ibang paraan ng pagbabayad.",
   "ck_a_ask_bank_or_other_way": "Magtanong sa bangko o provider mo, o pumili ng ibang paraan ng pagbabayad.",
@@ -288,6 +288,8 @@
   "ckd_l_more": "Iba pang setting",
   "ckd_l_most_n": "Pinakamarami para sa bawat bumibili",
   "ckd_l_must": "Kailangan",
+  "ckd_l_nobill": "Walang nagawang bill: ubos na ang mga bill ng plan mo ngayong buwan.",
+  "ckd_l_nobill_how": "Nasa mga libro mo ang bayad. Gawin ang bill sa susunod na buwan, o pumili ng mas mataas na plan ng LynkInv.",
   "ckd_l_none": "Wala",
   "ckd_l_off": "Hindi tinatanong",
   "ckd_l_open_to": "Bukas hanggang {date}",

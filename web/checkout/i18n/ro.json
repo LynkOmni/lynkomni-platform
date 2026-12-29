@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "053e8c590cab55ecd8aa6444b21493a2c62e329c8805e7c8535dc09b18fe691f",
+ "source_sha256": "75e157563b34336e364f902d5a07c18c135d7bd2f11bab560127148c644596e2",
  "texts": {
   "ck_a_add_money_or_other_way": "Adăugați bani sau alegeți alt mod de plată.",
   "ck_a_ask_bank_or_other_way": "Întrebați banca sau furnizorul dvs., sau alegeți alt mod de plată.",
@@ -288,6 +288,8 @@
   "ckd_l_more": "Mai multe setări",
   "ckd_l_most_n": "Maximul pentru fiecare cumpărător",
   "ckd_l_must": "Necesar",
+  "ckd_l_nobill": "Nu s-a creat nicio factură: facturile planului dumneavoastră pentru luna aceasta s-au terminat.",
+  "ckd_l_nobill_how": "Plata este în registrele dumneavoastră. Creați factura luna viitoare sau alegeți un plan LynkInv superior.",
   "ckd_l_none": "Niciuna",
   "ckd_l_off": "Nu se cere",
   "ckd_l_open_to": "Deschis până la {date}",

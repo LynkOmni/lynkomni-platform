@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "053e8c590cab55ecd8aa6444b21493a2c62e329c8805e7c8535dc09b18fe691f",
+ "source_sha256": "75e157563b34336e364f902d5a07c18c135d7bd2f11bab560127148c644596e2",
  "texts": {
   "ck_a_add_money_or_other_way": "Faʻaopoopo se tupe pe filifili se isi auala e totogi ai.",
   "ck_a_ask_bank_or_other_way": "Fesili i lau faletupe poʻo le kamupani, pe filifili se isi auala e totogi ai.",
@@ -288,6 +288,8 @@
   "ckd_l_more": "Nisi faʻatulagaga",
   "ckd_l_most_n": "Tele mo tagata faʻatau taʻitasi",
   "ckd_l_must": "Manaʻomia",
+  "ckd_l_nobill": "E leʻi faia se pili: ua uma pili o lau fuafuaga mo lenei masina.",
+  "ckd_l_nobill_how": "O loʻo i au tusi le totogi. Fai le pili i le masina fou, pe filifili se fuafuaga LynkInv e maualuga atu.",
   "ckd_l_none": "Leai",
   "ckd_l_off": "Le fesiligia",
   "ckd_l_open_to": "Tatala seia oʻo i le {date}",

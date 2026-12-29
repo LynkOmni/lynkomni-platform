@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "053e8c590cab55ecd8aa6444b21493a2c62e329c8805e7c8535dc09b18fe691f",
+ "source_sha256": "75e157563b34336e364f902d5a07c18c135d7bd2f11bab560127148c644596e2",
  "texts": {
   "ck_a_add_money_or_other_way": "Tambah saldo atau pilih cara bayar lain.",
   "ck_a_ask_bank_or_other_way": "Tanyakan kepada bank atau penyedia Anda, atau pilih cara bayar lain.",
@@ -288,6 +288,8 @@
   "ckd_l_more": "Pengaturan lain",
   "ckd_l_most_n": "Paling banyak untuk setiap pembeli",
   "ckd_l_must": "Dibutuhkan",
+  "ckd_l_nobill": "Tagihan tidak dibuat: jatah tagihan paket Anda bulan ini sudah habis.",
+  "ckd_l_nobill_how": "Pembayaran sudah tercatat di pembukuan Anda. Buat tagihannya bulan depan, atau pilih paket LynkInv yang lebih tinggi.",
   "ckd_l_none": "Tidak ada",
   "ckd_l_off": "Tidak ditanyakan",
   "ckd_l_open_to": "Terbuka sampai {date}",

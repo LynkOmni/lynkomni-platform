@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "053e8c590cab55ecd8aa6444b21493a2c62e329c8805e7c8535dc09b18fe691f",
+ "source_sha256": "75e157563b34336e364f902d5a07c18c135d7bd2f11bab560127148c644596e2",
  "texts": {
   "ck_a_add_money_or_other_way": "儲值，或選擇其他付款方式。",
   "ck_a_ask_bank_or_other_way": "請洽詢你的銀行或服務商，或選擇其他付款方式。",
@@ -288,6 +288,8 @@
   "ckd_l_more": "更多設定",
   "ckd_l_most_n": "每位買家最多數量",
   "ckd_l_must": "需要量",
+  "ckd_l_nobill": "未開立帳單：您的方案本月帳單額度已用完。",
+  "ckd_l_nobill_how": "這筆付款已記入您的帳目。請下個月開立帳單，或選擇更高的 LynkInv 方案。",
   "ckd_l_none": "無",
   "ckd_l_off": "不詢問",
   "ckd_l_open_to": "開放至{date}",

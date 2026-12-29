@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ar",
  "native": "العربية",
- "source_sha256": "053e8c590cab55ecd8aa6444b21493a2c62e329c8805e7c8535dc09b18fe691f",
+ "source_sha256": "75e157563b34336e364f902d5a07c18c135d7bd2f11bab560127148c644596e2",
  "texts": {
   "ck_a_add_money_or_other_way": "أضف مالًا أو اختر طريقة دفع أخرى.",
   "ck_a_ask_bank_or_other_way": "اسأل مصرفك أو مزوّدك، أو اختر طريقة دفع أخرى.",
@@ -288,6 +288,8 @@
   "ckd_l_more": "إعدادات أخرى",
   "ckd_l_most_n": "الأكثر لكل مشترٍ",
   "ckd_l_must": "المطلوب",
+  "ckd_l_nobill": "لم تُنشأ فاتورة: استُنفدت فواتير هذا الشهر في خطتك.",
+  "ckd_l_nobill_how": "الدفعة مسجلة في دفاترك. أنشئ الفاتورة الشهر القادم، أو اختر خطة LynkInv أعلى.",
   "ckd_l_none": "لا شيء",
   "ckd_l_off": "لا يُطلب",
   "ckd_l_open_to": "مفتوح حتى {date}",

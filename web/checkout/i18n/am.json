@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "053e8c590cab55ecd8aa6444b21493a2c62e329c8805e7c8535dc09b18fe691f",
+ "source_sha256": "75e157563b34336e364f902d5a07c18c135d7bd2f11bab560127148c644596e2",
  "texts": {
   "ck_a_add_money_or_other_way": "ገንዘብ ይጨምሩ ወይም ሌላ የመክፈያ መንገድ ይምረጡ።",
   "ck_a_ask_bank_or_other_way": "ባንክዎን ወይም አቅራቢዎን ይጠይቁ፣ ወይም ሌላ የመክፈያ መንገድ ይምረጡ።",
@@ -288,6 +288,8 @@
   "ckd_l_more": "ተጨማሪ ቅንብሮች",
   "ckd_l_most_n": "ለእያንዳንዱ ገዢ ትልቁ",
   "ckd_l_must": "የሚያስፈልግ",
+  "ckd_l_nobill": "ሂሳብ አልተዘጋጀም፦ የዚህ ወር የዕቅድዎ ሂሳቦች አልቀዋል።",
+  "ckd_l_nobill_how": "ክፍያው በመዝገብዎ ውስጥ አለ። ሂሳቡን በሚቀጥለው ወር ያዘጋጁ፣ ወይም ከፍ ያለ የLynkInv ዕቅድ ይምረጡ።",
   "ckd_l_none": "ምንም",
   "ckd_l_off": "አይጠየቅም",
   "ckd_l_open_to": "እስከ {date} ክፍት",

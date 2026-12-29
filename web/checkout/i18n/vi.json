@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "053e8c590cab55ecd8aa6444b21493a2c62e329c8805e7c8535dc09b18fe691f",
+ "source_sha256": "75e157563b34336e364f902d5a07c18c135d7bd2f11bab560127148c644596e2",
  "texts": {
   "ck_a_add_money_or_other_way": "Nạp thêm tiền hoặc chọn cách trả khác.",
   "ck_a_ask_bank_or_other_way": "Hỏi ngân hàng hoặc nhà cung cấp của bạn, hoặc chọn cách trả khác.",
@@ -288,6 +288,8 @@
   "ckd_l_more": "Cài đặt khác",
   "ckd_l_most_n": "Nhiều nhất cho mỗi người mua",
   "ckd_l_must": "Cần dùng",
+  "ckd_l_nobill": "Chưa lập hóa đơn: gói của bạn đã dùng hết hóa đơn tháng này.",
+  "ckd_l_nobill_how": "Khoản thanh toán đã có trong sổ của bạn. Hãy lập hóa đơn vào tháng sau, hoặc chọn gói LynkInv cao hơn.",
   "ckd_l_none": "Không có",
   "ckd_l_off": "Không hỏi",
   "ckd_l_open_to": "Mở đến {date}",

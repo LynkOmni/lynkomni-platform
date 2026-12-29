@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "053e8c590cab55ecd8aa6444b21493a2c62e329c8805e7c8535dc09b18fe691f",
+ "source_sha256": "75e157563b34336e364f902d5a07c18c135d7bd2f11bab560127148c644596e2",
  "texts": {
   "ck_a_add_money_or_other_way": "잔액을 채우거나 다른 결제 수단을 선택하세요.",
   "ck_a_ask_bank_or_other_way": "은행이나 결제 사업자에게 문의하거나 다른 결제 수단을 선택하세요.",
@@ -288,6 +288,8 @@
   "ckd_l_more": "더 많은 설정",
   "ckd_l_most_n": "구매자당 최대",
   "ckd_l_must": "필요 수량",
+  "ckd_l_nobill": "이번 달 요금제의 청구서를 모두 사용해 청구서를 만들지 못했습니다.",
+  "ckd_l_nobill_how": "결제는 장부에 기록되어 있습니다. 다음 달에 청구서를 만들거나 더 높은 LynkInv 요금제를 선택해 주세요.",
   "ckd_l_none": "없음",
   "ckd_l_off": "묻지 않음",
   "ckd_l_open_to": "{date}까지 열림",
