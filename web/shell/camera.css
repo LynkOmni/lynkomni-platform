@@ -28,3 +28,10 @@
 /* On its tint every word takes the full text colour, the small ones too. */
 .pscreen .cv-them .sub, .cv-them .sub, .cv-them .lpl { color: var(--text-primary); }
 .cv-them .lname-shown .lpl { color: var(--text-primary); }
+/* Watching one camera (ts/src/camplay.ts): the full screen, the parts to search, the day in pictures, and how many stand in a row. */
+.cv-full { display: grid; gap: 10px; } .cv-full .cv-pic svg { max-block-size: 72vh; } .cv-parts { position: relative; }
+.cv-part-grid { position: absolute; inset: 0 0 auto; aspect-ratio: 16 / 9; display: grid; gap: 4px; padding: 4px; grid-template-columns: repeat(var(--cols), 1fr); } .cv-part-grid button { min-block-size: 0; min-inline-size: 0; padding: 0; margin: 0; border: 1px solid var(--border-strong); border-radius: 0; background: transparent; cursor: pointer; } .cv-part-grid button[aria-pressed="true"] { background: color-mix(in srgb, var(--brand-primary) 30%, transparent); border: 3px solid var(--brand-ink); } .cv-part-grid button:focus-visible { outline: 3px solid var(--focus-ring, var(--brand-ink)); outline-offset: -3px; }
+.cv-strip { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 140px), 1fr)); gap: 8px; margin-block: 8px; }
+.cv-grid[data-row="1"] { grid-template-columns: minmax(0, 1fr); } .cv-grid[data-row="2"] { grid-template-columns: repeat(auto-fill, minmax(max(120px, calc((100% - 10px) / 2)), 1fr)); } .cv-grid[data-row="3"] { grid-template-columns: repeat(auto-fill, minmax(max(120px, calc((100% - 21px) / 3)), 1fr)); } .cv-grid[data-row="4"] { grid-template-columns: repeat(auto-fill, minmax(max(120px, calc((100% - 31px) / 4)), 1fr)); }
+.cv-under { display: grid; gap: 8px; margin-block: 8px; } .cv-under p { margin: 0; }
+.row .acts.cv-order { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }

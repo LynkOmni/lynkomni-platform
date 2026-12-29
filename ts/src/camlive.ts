@@ -137,6 +137,14 @@ export class LiveCameras {
     const c = this.camera(camera); if (!c) return cmNo("no_camera"); const no = !this.can(who, camera, what) ? "not_allowed" : what === "recorded" && this.site(c.site)!.two && (!second || second === who || !this.can(second, camera, what)) ? "needs_second" : null;
     this.note(no ? "refused" : "looked", who, `${camera}:${what}`); return no ? cmNo(no) : { ok: true, id: camera };
   }
+  /** Still pictures somebody saved: which camera, which moment and who, with a fingerprint. Only who may take video out may save one, and a
+   *  picture of people who are blurred for this person stays blurred. */
+  stills: { id: string; camera: string; at: number; t: number; by: string; blur: boolean; print: string }[] = [];
+  still(camera: string, at: number, by: string): CmRes {
+    const c = this.camera(camera), t = at || this.now(); if (!c) return cmNo("no_camera"); if (!this.can(by, camera, "export") || !this.can(by, camera, at ? "recorded" : "live")) { this.note("refused", by, `${camera}:still`); return cmNo("not_allowed"); }
+    if (at ? this.missing(camera, t - 5, t + 5).length > 0 : ["offline", "covered"].includes(c.at.state) || c.off) return cmNo("nothing_recorded");
+    const id = this.id("cp"), blur = this.clearUntil(by, camera) === 0; this.stills.push({ id, camera, at: t, t: this.now(), by, blur, print: shaHex(sha256(shaUtf8(`${this.key}|${id}|${camera}|${t}|${blur}`))) }); this.note("exported", by, `${camera}:still`); return { ok: true, id };
+  }
   /** For the owner, a manager or an auditor: every look at a camera, export, deletion and change. */
   audit(by: string, from: number, until: number): LiveCameras["log"] | null { return this.may(by, "check") ? this.log.filter((l) => l.t >= from && l.t < until) : null; }
 

@@ -4240,6 +4240,14 @@
    ],
    "gaps": [
     {
+     "id": "watching",
+     "leader": "Full screen, zooming into the picture, a still picture, any day and time, playing faster, what happened before and next, several cameras at one moment, movement in one part of the picture, and an arrangement of cameras for each person",
+     "lynkomni": "An alarm always comes first in every arrangement; a still picture is sealed, stays blurred and says who saved it; going back in time is a right of its own and is written down",
+     "built": true,
+     "build_in": "14",
+     "where": "ts/src/camplay.ts through ts/src/camdesk.ts in the control room and on the phone; still pictures in ts/src/camlive.ts; ts/test/camplay.test.ts"
+    },
+    {
      "id": "failover",
      "leader": "Recording moves to a spare server when one fails",
      "lynkomni": "A silent recorder's cameras move to the spare after 30 seconds as far as it has room, and go home only after five steady minutes",
