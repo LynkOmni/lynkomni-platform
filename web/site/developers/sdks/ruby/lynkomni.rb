@@ -50,7 +50,7 @@ module LynkOmni
     "cctv" => { "cameras" => "lg", "clips" => "lg", "alarms" => "lg" }.freeze,
     "gate" => { "lanes" => "lg", "passages" => "lg", "passes" => "lgm" }.freeze,
     "ops" => { "apps" => "lg", "records" => "lgmc" }.freeze,
-    "storefront" => { "listings" => "lgmc", "orders" => "lg", "reviews" => "lg", "returns" => "lg", "problems" => "lg" }.freeze,
+    "storefront" => { "listings" => "lgmc", "orders" => "lg", "reviews" => "lg", "returns" => "lg", "problems" => "lg", "deliveries" => "lgmc" }.freeze,
     "translation" => { "texts" => "m" }.freeze,
     "identity" => { "identity" => "lgmc" }.freeze,
     "usernames" => { "shops" => "lg" }.freeze,

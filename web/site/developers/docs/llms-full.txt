@@ -451,6 +451,7 @@ LynkOmni tells your server when a record is new or has changed. A notice carries
 | CustomerRecordCreated | crm:contacts.read | record_id |
 | CustomerRecordsMerged | crm:contacts.read | kept_id |
 | DealStageChanged | crm:contacts.read | deal_id |
+| DeliveryJobMoved | storefront:deliveries.read | job |
 | DocumentSigned | documents:documents.read | request_id |
 | EInvoiceStateChanged | invoicing:invoices.read | invoice_id |
 | EmulatorConnected | devices:connections.read | device_id |
@@ -841,6 +842,20 @@ Read next: https://lynkomni.com/developers/docs/notices.md
 | sentry:incidents.read:opened |
 | sentry:incidents.read:outcome |
 | sentry:incidents.read:taken |
+| storefront:deliveries.read:arrives_at |
+| storefront:deliveries.read:cash_minor |
+| storefront:deliveries.read:changed_at |
+| storefront:deliveries.read:currency |
+| storefront:deliveries.read:fee_minor |
+| storefront:deliveries.read:id |
+| storefront:deliveries.read:items |
+| storefront:deliveries.read:made_at |
+| storefront:deliveries.read:ready |
+| storefront:deliveries.read:reason |
+| storefront:deliveries.read:rider |
+| storefront:deliveries.read:share_minor |
+| storefront:deliveries.read:shop |
+| storefront:deliveries.read:state |
 | trace:proof.read:gaps |
 | trace:proof.read:hand_overs |
 | trace:proof.read:id |
@@ -874,6 +889,7 @@ Read next: https://lynkomni.com/developers/docs/notices.md
 | CertificateIssued |
 | CheckResultRecorded |
 | CourseCompleted |
+| DeliveryJobMoved |
 | FlightOverdue |
 | FlightPlanFiled |
 | GatePassageRecorded |
@@ -883,6 +899,8 @@ Read next: https://lynkomni.com/developers/docs/notices.md
 | TripEnded |
 | check:helpers.ask |
 | developer:plans.read |
+| storefront:deliveries.read |
+| storefront:deliveries.write |
 
 ## 2026-12-26
 
@@ -3450,6 +3468,8 @@ This API answers in practice today. Real businesses follow when the APIs open.
 | storefront:reviews.read | Reads only |
 | storefront:returns.read | Reads only |
 | storefront:problems.read | Reads only |
+| storefront:deliveries.read | Reads only |
+| storefront:deliveries.write | Makes changes |
 | storefront:tracking.read | Reads only |
 | storefront:tracking.events | Reads only |
 
@@ -3469,6 +3489,10 @@ This API answers in practice today. Real businesses follow when the APIs open.
 | GET /v1/storefront/returns/{record} | storefront:returns.read |
 | GET /v1/storefront/problems | storefront:problems.read |
 | GET /v1/storefront/problems/{record} | storefront:problems.read |
+| GET /v1/storefront/deliveries | storefront:deliveries.read |
+| GET /v1/storefront/deliveries/{record} | storefront:deliveries.read |
+| POST /v1/storefront/deliveries | storefront:deliveries.write |
+| PATCH /v1/storefront/deliveries/{record} | storefront:deliveries.write |
 
 ```
 curl "https://api.lynkomni.com/v1/storefront/listings" \
@@ -3570,7 +3594,32 @@ curl -X POST "https://api.lynkomni.com/v1/storefront/listings" \
 | listings | list | No |
 | answer_by | time | Yes |
 
-Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md
+## storefront:deliveries.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| state | text | No |
+| ready | yesno | No |
+| shop | text | No |
+| items | whole | No |
+| fee_minor | money | No |
+| share_minor | money | No |
+| cash_minor | money | No |
+| currency | text | No |
+| rider | text | Yes |
+| arrives_at | time | Yes |
+| reason | text | Yes |
+| made_at | time | No |
+| changed_at | time | No |
+
+## What your server can hear about
+
+| Notice | Record |
+|---|---|
+| DeliveryJobMoved | job |
+
+Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md https://lynkomni.com/developers/docs/notices.md
 
 ---
 

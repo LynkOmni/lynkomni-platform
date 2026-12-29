@@ -78,8 +78,8 @@ test("what is refused by name and what a practice shop answers are the same as t
   const F = V.fields; for (const c of F.wrong) assert.deepEqual(devWrong(...(c.args as [string, unknown, boolean])), c.expect, JSON.stringify(c.args));
   const p = devPlaceNew("Shop A"); devReset(p, "shop", "sample", T, "KES");
   for (const c of F.story) {
-    const no = devRefuses(p, c.scope, c.body, null); if (c.refused) { assert.deepEqual([no?.status, no?.why], c.refused, c.scope); continue; } assert.equal(no, null, c.scope);
-    const m = devMake(p, devKind(c.scope)!, devKept(c.scope, c.body), "k1", T + 60); assert.ok(m.ok); if (m.ok) assert.deepEqual(devReply(p, c.scope, m.record, T + 60), c.answer, c.scope);
+    const no = devRefuses(p, c.scope, c.body, c.id ?? null); if (c.refused) { assert.deepEqual([no?.status, no?.why], c.refused, c.scope); continue; } assert.equal(no, null, c.scope);
+    const was = c.id ? p.records.find((r) => r.id === c.id) : undefined, m = was ? devChange(p, was.id, devKind(c.scope)!, devKept(c.scope, c.body, was), "k1", T + 60) : devMake(p, devKind(c.scope)!, devKept(c.scope, c.body), "k1", T + 60); assert.ok(m.ok); if (m.ok) assert.deepEqual(devReply(p, c.scope, m.record, T + 60), c.answer, c.scope);
   }
   assert.deepEqual(p.records.map((r) => devLike(p, r, T + 40 * 86400)), F.looks);
 });
@@ -91,7 +91,7 @@ test("a key of a practice place works only there; the record page shows what hap
   X.call(k.key, "pos:catalog.write", "", "PATCH", { price_minor: 1300 }, "", undefined, "/v1/catalog/sample-1"); X.server = 503; assert.deepEqual(X.deliver(), { confirmed: 0, failed: 1 });
   X.server = 200; assert.ok(X.forwardPlace(a.id, "ana", p.place.id, 60).ok); assert.deepEqual(X.deliver(), { confirmed: 2, failed: 0 });
   const w = X.about(a, p.place.id, "sample-1")!; assert.deepEqual([w.record.history.map((x) => x.fields), w.requests.length, w.notices.map((n) => n.state)], [[["name", "price_minor"], ["price_minor"]], 2, ["confirmed", "confirmed"]]);
-  assert.equal(((X.call(k.key, "pos:catalog.read", "").body as { records: unknown[] }).records).length, 1); assert.equal(q.place.doc.records.length, 13);
+  assert.equal(((X.call(k.key, "pos:catalog.read", "").body as { records: unknown[] }).records).length, 1); assert.equal(q.place.doc.records.length, 14);
   assert.ok(X.deletePlace(a.id, "ana", p.place.id).ok); assert.equal(X.call(k.key, "pos:catalog.read", "").status, 401); now++;
 });
 test("the agents' door says the same as the reference (contract/vectors/developers.v1.json door)", () => {

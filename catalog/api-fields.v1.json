@@ -3,6 +3,7 @@
  "agreed": "owner, 23 December 2026 (leaders assigned) and 16 December 2026 (beat the leader, blueprint 112); built by lane M1 in section 11",
  "rule": "What each built permission gives and takes, so the documentation, the API description and the software kits say exactly what the service does. A test compares every real answer with this list: a field that is not here fails, and so does one that is missing. Types: text, whole (a whole number), money (whole, in the smallest unit), yesno, time (seconds, UTC), day (YYYY-MM-DD), list, object. A question mark means it can be empty. Nothing here is ever a name of a person, a contact, a PIN, pay, health or anyone's position; the places and corners of LynkMap are the business's own shop, gate or area, put there by it.",
  "gives": {
+  "storefront:deliveries.read": {"id": "text", "state": "text", "ready": "yesno", "shop": "text", "items": "whole", "fee_minor": "money", "share_minor": "money", "cash_minor": "money", "currency": "text", "rider": "text?", "arrives_at": "time?", "reason": "text?", "made_at": "time", "changed_at": "time"},
   "motion-land:units.read": {"id": "text", "name": "text", "kind": "text", "given_out": "yesno", "service": "text", "unsafe": "yesno"},
   "motion-land:trips.read": {"id": "text", "unit": "text", "start": "time", "end": "time", "distance_m": "whole", "duration_s": "whole", "stops": "whole", "gaps": "whole"},
   "motion-sea:units.read": {"id": "text", "name": "text", "capacity": "whole?"},
@@ -143,6 +144,7 @@
   "check:helpers.ask": {"shown": "text", "nonce": "text", "to": "text", "act": "text", "minor": "money?", "currency": "text?"}
  },
  "changes": {
+  "storefront:deliveries.write": {"to": "text", "rider": "text?", "arrives_at": "whole?", "reason": "text?", "code": "text?"},
   "devices:connections.write": {"state": "text"},
   "crm:contacts.write": {"fields": "object"},
   "projects:tasks.write": {"state": "text"},
@@ -183,6 +185,7 @@
   "check:helpers.ask": {"result": "text", "why": "text", "acts_for": "text?", "does": "list", "most_minor": "money?", "currency": "text?", "until": "time?"}
  },
  "choices": {
+  "storefront:deliveries.write to": "delivery-jobs.v1.json asks",
   "gate:passes.write kind": ["visitor", "delivery", "taxi", "day"],
   "property:repairs.write kind": "property.v1.json upkeep kinds",
   "devices:connections.write screen": "emulators.v1.json emulators",
@@ -207,6 +210,7 @@
   "chat:conversations.write state": ["open", "pending", "on_hold", "solved", "closed"],
   "chat:messages.write kind": "service.v1.json inbox message_kinds",
   "chat:statuses.write status": "service.v1.json contact_centre statuses",
+  "check:checks.write question": "checks.v1.json yes_no questions",
   "chat:notices.write kind": "notice.v1.json api kinds",
   "storefront:listings.write category": "market.v1.json categories",
   "pos:catalog.write unit": ["piece", "kg", "g", "litre", "ml", "pack", "box", "other"],
@@ -225,6 +229,7 @@
   "check:helpers.ask act": ["ask", "book", "order", "change", "cancel", "receive"]
  },
  "samples": {
+  "storefront:deliveries.write change": {"to": "taken", "rider": "practice-rider"},
   "gate:passes.write": {"kind": "delivery", "site": "practice-gate", "label": "Order 1001", "starts": 1830000000, "until": 1830003600, "entries": 1},
   "trace:shipments.write": {"ref": "ORDER-1001", "weights_g": [1200, 800], "legs": [{"mode": "road", "carrier": "Our own", "leaves_from": "Shop", "goes_to": "Clinic", "leave": 1830000000, "arrive": 1830007200, "cost_minor": 0, "currency": "KES"}]},
   "property:repairs.write": {"place": "practice-place", "kind": "plumbing", "what": "Sample: the kitchen tap drips"},

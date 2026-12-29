@@ -81,6 +81,21 @@ class SurveyAnswersAnswers(TypedDict):
     number: int | None
     choice: str | None
     written: bool
+class StorefrontDeliveries(TypedDict):
+    id: str
+    state: str
+    ready: bool
+    shop: str
+    items: int
+    fee_minor: int
+    share_minor: int
+    cash_minor: int
+    currency: str
+    rider: str | None
+    arrives_at: int | None
+    reason: str | None
+    made_at: int
+    changed_at: int
 class MotionLandUnits(TypedDict):
     id: str
     name: str
@@ -1038,6 +1053,12 @@ class CheckHelpersNew(TypedDict):
     act: Literal["ask", "book", "order", "change", "cancel", "receive"]
     minor: NotRequired[int | None]
     currency: NotRequired[str | None]
+class StorefrontDeliveriesChange(TypedDict):
+    to: str
+    rider: NotRequired[str | None]
+    arrives_at: NotRequired[int | None]
+    reason: NotRequired[str | None]
+    code: NotRequired[str | None]
 class DevicesConnectionsChange(TypedDict):
     state: str
 class CrmContactsChange(TypedDict):
@@ -1561,12 +1582,19 @@ class _StorefrontProblems:
     def list(self, **query: Any) -> Page[StorefrontProblems]: ...
     def each(self, **query: Any) -> Iterator[StorefrontProblems]: ...
     def get(self, id: str, **query: Any) -> StorefrontProblems: ...
+class _StorefrontDeliveries:
+    def list(self, **query: Any) -> Page[StorefrontDeliveries]: ...
+    def each(self, **query: Any) -> Iterator[StorefrontDeliveries]: ...
+    def get(self, id: str, **query: Any) -> StorefrontDeliveries: ...
+    def make(self, fields: dict[str, Any], repeat_key: str | None = None) -> StorefrontDeliveries: ...
+    def change(self, id: str, fields: StorefrontDeliveriesChange, repeat_key: str | None = None) -> StorefrontDeliveries: ...
 class _Storefront:
     listings: _StorefrontListings
     orders: _StorefrontOrders
     reviews: _StorefrontReviews
     returns: _StorefrontReturns
     problems: _StorefrontProblems
+    deliveries: _StorefrontDeliveries
 class _TranslationTexts:
     def make(self, fields: TranslationTextsNew, repeat_key: str | None = None) -> dict[str, Any]: ...
 class _Translation:

@@ -2,7 +2,7 @@
 the same answer from a practice place as from a real business. Pure rules, the same as ts/src/devfields.ts (shared cases:
 contract/vectors/developers.v1.json fields). Whole numbers only. A field or value is refused by name, and every wrong one is named at once."""
 import base64, datetime as dt, hashlib, json, os, re
-from core import academy as AC
+from core import academy as AC, delivery_jobs as DJ
 from core import developers as D, files as FL, map_rules as MR, market as MK, studio as ST, tracking_pass as TP
 from core.books import ADDED_TAXES, round_div
 from core.money import FALLBACK_CURRENCY
@@ -124,7 +124,9 @@ def _asked(scope):
         from core import device_records as DR
         x = DR.asked_row(scope, r["id"], r["fields"], "asked" if now <= r["at"] else {"gate:passes.write": "open", "property:repairs.write": "received"}.get(scope, "waiting")); return x
     return works
-WORKS = {"gate.passes": _asked("gate:passes.write"), "trace.shipments": _asked("trace:shipments.write"), "property.repairs": _asked("property:repairs.write"), "academy.courses": _course, "devices.connections": lambda place, r, now: {"state": r["fields"].get("state") or "connected"}, "pos.orders": _order, "stock.holds": _hold, "queue.tickets": _ticket, "storefront.listings": _listing, "voting.votes": _vote, "documents.documents": _paper, "ops.apps": _own_app, "ops.records": _own_row, "chat.conversations": _talk, "trace.passes": _pass, "check.codes": _seal, "check.checks": _checked, "rewards.points": _points, "map.places": _spot, "map.areas": _area, "invoicing.invoices": _invoice, "documents.files": _file, "checkout.paylinks": _link, "pos.sales": _sale, "stock.stock": _stock, "hr.leave": _leave, "projects.tasks": _task, "projects.projects": _project, "pos.catalog": _product}
+def _delivery(place, r, now): f = r["fields"]; return {"state": f.get("state") or "offered", "ready": True}
+DJ_PRACTICE = {"rider": "practice-rider", "code": "000000"}      # the made-up rider who is checked, and the made-up buyer's code
+WORKS = {"storefront.deliveries": _delivery, "gate.passes": _asked("gate:passes.write"), "trace.shipments": _asked("trace:shipments.write"), "property.repairs": _asked("property:repairs.write"), "academy.courses": _course, "devices.connections": lambda place, r, now: {"state": r["fields"].get("state") or "connected"}, "pos.orders": _order, "stock.holds": _hold, "queue.tickets": _ticket, "storefront.listings": _listing, "voting.votes": _vote, "documents.documents": _paper, "ops.apps": _own_app, "ops.records": _own_row, "chat.conversations": _talk, "trace.passes": _pass, "check.codes": _seal, "check.checks": _checked, "rewards.points": _points, "map.places": _spot, "map.areas": _area, "invoicing.invoices": _invoice, "documents.files": _file, "checkout.paylinks": _link, "pos.sales": _sale, "stock.stock": _stock, "hr.leave": _leave, "projects.tasks": _task, "projects.projects": _project, "pos.catalog": _product}
 EMPTY = {"text": "", "money": 0, "whole": 0, "yesno": False, "list": [], "object": {}}
 
 
@@ -224,6 +226,7 @@ def refused(place, scope, body, id_=None):
         try: ST.app_writes(own_apps(place), body, id_)
         except KeyError as e: return 404, e.args[0]
         except ValueError as e: return 422, e.args[0]
+    if scope == "rewards:points.write" and id_ is None and body["member"] != F["samples"]["rewards:points.write"]["member"]: return 404, "there is no such member"
     if scope == "devices:connections.write" and id_ is None and not r("devices.devices", body["device"]): return 404, "there is no such record"
     if scope == "chat:statuses.write": return (404, "there is no such record") if not r("hr.staff", body["person"]) else (422, CHAT["says"]["custom"]) if body.get("custom") is not None else None
     if scope == "chat:notices.write": return (404, "there is no such record") if not r("hr.staff", body["person"]) else None if body["about"].strip() else (422, CHAT["says"]["empty"])
@@ -234,8 +237,11 @@ def refused(place, scope, body, id_=None):
         else: why = "closed" if state == "closed" else "solve_first" if body.get("state") == "closed" and state != "solved" else "note" if body.get("group") and not (body.get("note") or "").strip() else "group" if body.get("group") else None
         if why: return 422, CHAT["says"][why]
     if scope == "check:checks.write" and id_ is None:
-        if (body.get("question") is None) == (body.get("flow") is None): return 422, "either question or flow is needed"
-        if body.get("flow") is not None and (not body.get("person") or not (body.get("purpose") or "").strip()): return 422, "a flow needs person and purpose"
+        if (not body.get("question")) == (not body.get("flow")): return 422, "either question or flow is needed"
+        if body.get("flow") and (not body.get("person") or not (body.get("purpose") or "").strip()): return 422, "a flow needs person and purpose"
+    if scope == "storefront:deliveries.write":
+        job = r("storefront.deliveries", id_); at = place["records"][-1]["at"]; why = DJ.problem(job["fields"].get("state") or "offered", body, at) or ("rider" if body.get("rider") not in (None, DJ_PRACTICE["rider"]) else "wrong" if body["to"] == "delivered" and body["code"] != DJ_PRACTICE["code"] else None)
+        if why: return 422, DJ.SAYS[why]
     if scope in ("gate:passes.write", "trace:shipments.write", "property:repairs.write"):
         from core import device_records as DR
         why = DR.ask_problem(scope, body)
@@ -272,6 +278,7 @@ def kept(scope, body, was=None):
     """What a practice place keeps of a request: a file's mark, size and type, never the file; an own app's record with the fields it had; everything
     else as it was sent."""
     if scope == "ops:records.write" and was: return {"step": body["step"]} if body.get("step") is not None else {"fields": {**was["fields"].get("fields", {}), **body["fields"]}}
+    if scope == "storefront:deliveries.write": return {"state": body["to"], **{k: body[k] for k in ("rider", "arrives_at", "reason") if body.get(k) is not None}}      # the buyer's code is never kept
     if scope != "documents:files.write": return body
     raw = base64.b64decode(body["data"]); return {**{k: v for k, v in body.items() if k != "data"}, "type": FL.sniff(raw), "size": len(raw), "sha256": hashlib.sha256(raw).hexdigest()}
 

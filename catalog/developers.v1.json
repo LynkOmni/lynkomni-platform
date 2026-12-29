@@ -324,7 +324,8 @@
      "steps": [{"id": "new", "name": "New", "to": ["check"], "who": ["owner", "manager", "staff"], "needs": ["hours"]}, {"id": "check", "name": "Check", "to": ["done", "new"], "who": ["owner", "manager"], "approve": true}, {"id": "done", "name": "Done", "to": [], "who": []}],
      "see": {"owner": "all", "manager": "all", "accountant": "all", "staff": "all"}, "edit": ["owner", "manager", "staff"]}]}],
     ["queue.places", {"sections": ["GEN"]}],
-    ["devices.devices", {"kind": "LynkTab", "online": true, "waiting_records": 0}]
+    ["devices.devices", {"kind": "LynkTab", "online": true, "waiting_records": 0}],
+    ["storefront.deliveries", {"shop": "Sample shop", "items": 2, "fee_minor": 2000, "share_minor": 200, "cash_minor": 0}]
    ]
   }
  },
@@ -920,6 +921,12 @@
    "api": "guard",
    "scope": "assets.read",
    "record": "subject_id"
+  },
+  {
+   "type": "DeliveryJobMoved",
+   "api": "storefront",
+   "scope": "deliveries.read",
+   "record": "job"
   }
  ]
 }

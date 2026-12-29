@@ -224,11 +224,12 @@ type OpsAPI struct {
 	Records Records
 }
 type StorefrontAPI struct {
-	Listings Records
-	Orders   Records
-	Reviews  Records
-	Returns  Records
-	Problems Records
+	Listings   Records
+	Orders     Records
+	Reviews    Records
+	Returns    Records
+	Problems   Records
+	Deliveries Records
 }
 type TranslationAPI struct{ Texts Records }
 type IdentityAPI struct{ Identity Records }
@@ -347,7 +348,7 @@ func apis(c *Client) Apis {
 		Cctv:        CctvAPI{Cameras: r("cctv", "cameras", "lg"), Clips: r("cctv", "clips", "lg"), Alarms: r("cctv", "alarms", "lg")},
 		Gate:        GateAPI{Lanes: r("gate", "lanes", "lg"), Passages: r("gate", "passages", "lg"), Passes: r("gate", "passes", "lgm")},
 		Ops:         OpsAPI{Apps: r("ops", "apps", "lg"), Records: r("ops", "records", "lgmc")},
-		Storefront:  StorefrontAPI{Listings: r("storefront", "listings", "lgmc"), Orders: r("storefront", "orders", "lg"), Reviews: r("storefront", "reviews", "lg"), Returns: r("storefront", "returns", "lg"), Problems: r("storefront", "problems", "lg")},
+		Storefront:  StorefrontAPI{Listings: r("storefront", "listings", "lgmc"), Orders: r("storefront", "orders", "lg"), Reviews: r("storefront", "reviews", "lg"), Returns: r("storefront", "returns", "lg"), Problems: r("storefront", "problems", "lg"), Deliveries: r("storefront", "deliveries", "lgmc")},
 		Translation: TranslationAPI{Texts: r("translation", "texts", "m")},
 		Identity:    IdentityAPI{Identity: r("identity", "identity", "lgmc")},
 		Usernames:   UsernamesAPI{Shops: r("usernames", "shops", "lg")},
@@ -464,6 +465,22 @@ type SurveyAnswersAnswers struct {
 	Number   *int64  `json:"number,omitempty"`
 	Choice   *string `json:"choice,omitempty"`
 	Written  bool    `json:"written"`
+}
+type StorefrontDeliveries struct {
+	Id         string  `json:"id"`
+	State      string  `json:"state"`
+	Ready      bool    `json:"ready"`
+	Shop       string  `json:"shop"`
+	Items      int64   `json:"items"`
+	FeeMinor   int64   `json:"fee_minor"`
+	ShareMinor int64   `json:"share_minor"`
+	CashMinor  int64   `json:"cash_minor"`
+	Currency   string  `json:"currency"`
+	Rider      *string `json:"rider,omitempty"`
+	ArrivesAt  *int64  `json:"arrives_at,omitempty"`
+	Reason     *string `json:"reason,omitempty"`
+	MadeAt     int64   `json:"made_at"`
+	ChangedAt  int64   `json:"changed_at"`
 }
 type MotionLandUnits struct {
 	Id       string `json:"id"`
@@ -1557,6 +1574,13 @@ type CheckHelpersNew struct {
 	Act      string  `json:"act"`
 	Minor    *int64  `json:"minor,omitempty"`
 	Currency *string `json:"currency,omitempty"`
+}
+type StorefrontDeliveriesChange struct {
+	To        string  `json:"to"`
+	Rider     *string `json:"rider,omitempty"`
+	ArrivesAt *int64  `json:"arrives_at,omitempty"`
+	Reason    *string `json:"reason,omitempty"`
+	Code      *string `json:"code,omitempty"`
 }
 type DevicesConnectionsChange struct {
 	State string `json:"state"`

@@ -87,10 +87,10 @@ def register(p, reads, writes):
         got += [{"id": i, "service": "lynkcheck", "kind": c["flow_name"], "result": ENDS.get(c["state"], "closed"), "reasons": []} for i, c in cases.cases.items() if c["merchant"] == m and i not in has]
         return got + [{"id": x["id"], "service": "lynkcheck", "kind": x["question"], "result": {"yes": "passed", "waiting": "waiting"}.get(x["state"], "closed"), "reasons": []} for x in asks.mine(m)]
     def start(m, b):
-        if (b.get("question") is None) == (b.get("flow") is None): raise D.ApiError("wrong_fields", detail=["either question or flow is needed"])
-        if b.get("question") is not None:
+        if (not b.get("question")) == (not b.get("flow")): raise ValueError("either question or flow is needed")
+        if b.get("question"):
             x = asks.ask(m, "staff", b["question"], b["country"]); return {"id": x["id"], "kind": b["question"], "result": "waiting", "code": x["code"], "url": f"https://account.lynkomni.com/checks#{x['code']}", "until": x["until"]}
-        if not b.get("person") or not str(b.get("purpose") or "").strip(): raise D.ApiError("wrong_fields", detail=["a flow needs person and purpose"])
+        if not b.get("person") or not str(b.get("purpose") or "").strip(): raise ValueError("a flow needs person and purpose")
         f = next((i for i, f in cases.flows.items() if f["merchant"] == m and f["name"] == b["flow"]), None)
         if f is None: raise KeyError("there is no such flow")
         who = p.account.db.execute("select person from acct_people where username=? and status='active'", (b["person"].lstrip("@").lower(),)).fetchone()
@@ -114,6 +114,9 @@ def register(p, reads, writes):
         return [x for x in [{**x, "kind": "mark", "until": None, "certificate": None} for x in ac.all(m, "result")] + certs if one(q, "course", x["course"]) and one(q, "learner", x["learner"]) and one(q, "kind", x["kind"])]
     reads("academy:courses.read", courses); writes("academy:courses.write", bring)
     reads("academy:learners.read", lambda m, q: [x for x in ac.all(m, "enrol") if one(q, "course", x["course"]) and one(q, "learner", x["learner"])]); reads("academy:results.read", results)
+
+    # ---- a delivery company LynkOmni checked: the deliveries it may take, and each step to the buyer's code
+    reads("storefront:deliveries.read", lambda m, q: [x for x in p.delivery_jobs.all(m) if q.get("state") in (None, x["state"])]); writes("storefront:deliveries.write", change=lambda m, i, b: p.delivery_jobs.move(m, i, b))
 
     # ---- the services whose records live on the business's own devices (catalog/device-records.v1.json): filtered by any plain field, ?state=open
     from_ask = {"gate:passes.read": "gate:passes.write", "trace:shipments.read": "trace:shipments.write"}; dr = p.device_records

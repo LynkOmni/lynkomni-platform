@@ -10,6 +10,8 @@ This API answers in practice today. Real businesses follow when the APIs open.
 | storefront:reviews.read | Reads only |
 | storefront:returns.read | Reads only |
 | storefront:problems.read | Reads only |
+| storefront:deliveries.read | Reads only |
+| storefront:deliveries.write | Makes changes |
 | storefront:tracking.read | Reads only |
 | storefront:tracking.events | Reads only |
 
@@ -29,6 +31,10 @@ This API answers in practice today. Real businesses follow when the APIs open.
 | GET /v1/storefront/returns/{record} | storefront:returns.read |
 | GET /v1/storefront/problems | storefront:problems.read |
 | GET /v1/storefront/problems/{record} | storefront:problems.read |
+| GET /v1/storefront/deliveries | storefront:deliveries.read |
+| GET /v1/storefront/deliveries/{record} | storefront:deliveries.read |
+| POST /v1/storefront/deliveries | storefront:deliveries.write |
+| PATCH /v1/storefront/deliveries/{record} | storefront:deliveries.write |
 
 ```
 curl "https://api.lynkomni.com/v1/storefront/listings" \
@@ -130,4 +136,29 @@ curl -X POST "https://api.lynkomni.com/v1/storefront/listings" \
 | listings | list | No |
 | answer_by | time | Yes |
 
-Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md
+## storefront:deliveries.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| state | text | No |
+| ready | yesno | No |
+| shop | text | No |
+| items | whole | No |
+| fee_minor | money | No |
+| share_minor | money | No |
+| cash_minor | money | No |
+| currency | text | No |
+| rider | text | Yes |
+| arrives_at | time | Yes |
+| reason | text | Yes |
+| made_at | time | No |
+| changed_at | time | No |
+
+## What your server can hear about
+
+| Notice | Record |
+|---|---|
+| DeliveryJobMoved | job |
+
+Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md https://lynkomni.com/developers/docs/notices.md

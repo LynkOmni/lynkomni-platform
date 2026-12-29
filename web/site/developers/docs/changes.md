@@ -329,6 +329,20 @@
 | sentry:incidents.read:opened |
 | sentry:incidents.read:outcome |
 | sentry:incidents.read:taken |
+| storefront:deliveries.read:arrives_at |
+| storefront:deliveries.read:cash_minor |
+| storefront:deliveries.read:changed_at |
+| storefront:deliveries.read:currency |
+| storefront:deliveries.read:fee_minor |
+| storefront:deliveries.read:id |
+| storefront:deliveries.read:items |
+| storefront:deliveries.read:made_at |
+| storefront:deliveries.read:ready |
+| storefront:deliveries.read:reason |
+| storefront:deliveries.read:rider |
+| storefront:deliveries.read:share_minor |
+| storefront:deliveries.read:shop |
+| storefront:deliveries.read:state |
 | trace:proof.read:gaps |
 | trace:proof.read:hand_overs |
 | trace:proof.read:id |
@@ -362,6 +376,7 @@
 | CertificateIssued |
 | CheckResultRecorded |
 | CourseCompleted |
+| DeliveryJobMoved |
 | FlightOverdue |
 | FlightPlanFiled |
 | GatePassageRecorded |
@@ -371,6 +386,8 @@
 | TripEnded |
 | check:helpers.ask |
 | developer:plans.read |
+| storefront:deliveries.read |
+| storefront:deliveries.write |
 
 ## 2026-12-26
 

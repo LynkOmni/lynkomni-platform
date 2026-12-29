@@ -20702,6 +20702,474 @@
     }
    }
   },
+  "/v1/storefront/deliveries": {
+   "get": {
+    "operationId": "storefront_deliveries_list",
+    "tags": [
+     "Storefront"
+    ],
+    "security": [
+     {
+      "key": [
+       "storefront:deliveries.read"
+      ]
+     }
+    ],
+    "parameters": [
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "after",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      },
+      "description": "A list shows 50 records at a time. To get the next ones, send the last record's number as after."
+     },
+     {
+      "name": "business",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "LynkOmni-Version",
+      "in": "header",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "2026-12-23"
+       ]
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "required": [
+          "records",
+          "next"
+         ],
+         "properties": {
+          "records": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "string"
+             },
+             "state": {
+              "type": "string"
+             },
+             "ready": {
+              "type": "boolean"
+             },
+             "shop": {
+              "type": "string"
+             },
+             "items": {
+              "type": "integer"
+             },
+             "fee_minor": {
+              "type": "integer"
+             },
+             "share_minor": {
+              "type": "integer"
+             },
+             "cash_minor": {
+              "type": "integer"
+             },
+             "currency": {
+              "type": "string"
+             },
+             "rider": {
+              "type": [
+               "string",
+               "null"
+              ]
+             },
+             "arrives_at": {
+              "type": [
+               "integer",
+               "null"
+              ]
+             },
+             "reason": {
+              "type": [
+               "string",
+               "null"
+              ]
+             },
+             "made_at": {
+              "type": "integer"
+             },
+             "changed_at": {
+              "type": "integer"
+             }
+            },
+            "required": [
+             "id",
+             "state",
+             "ready",
+             "shop",
+             "items",
+             "fee_minor",
+             "share_minor",
+             "cash_minor",
+             "currency",
+             "rider",
+             "arrives_at",
+             "reason",
+             "made_at",
+             "changed_at"
+            ]
+           }
+          },
+          "next": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         }
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   },
+   "post": {
+    "operationId": "storefront_deliveries_make",
+    "tags": [
+     "Storefront"
+    ],
+    "security": [
+     {
+      "key": [
+       "storefront:deliveries.write"
+      ]
+     }
+    ],
+    "parameters": [
+     {
+      "name": "business",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "Idempotency-Key",
+      "in": "header",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "maxLength": 200
+      }
+     },
+     {
+      "name": "LynkOmni-Version",
+      "in": "header",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "2026-12-23"
+       ]
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "minProperties": 1,
+        "maxProperties": 40,
+        "additionalProperties": {
+         "type": [
+          "string",
+          "integer",
+          "boolean",
+          "null"
+         ],
+         "description": "Money is a whole number in the smallest unit of its currency."
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Record"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/v1/storefront/deliveries/{record}": {
+   "get": {
+    "operationId": "storefront_deliveries_get",
+    "tags": [
+     "Storefront"
+    ],
+    "security": [
+     {
+      "key": [
+       "storefront:deliveries.read"
+      ]
+     }
+    ],
+    "parameters": [
+     {
+      "name": "record",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "business",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "LynkOmni-Version",
+      "in": "header",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "2026-12-23"
+       ]
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "state": {
+           "type": "string"
+          },
+          "ready": {
+           "type": "boolean"
+          },
+          "shop": {
+           "type": "string"
+          },
+          "items": {
+           "type": "integer"
+          },
+          "fee_minor": {
+           "type": "integer"
+          },
+          "share_minor": {
+           "type": "integer"
+          },
+          "cash_minor": {
+           "type": "integer"
+          },
+          "currency": {
+           "type": "string"
+          },
+          "rider": {
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "arrives_at": {
+           "type": [
+            "integer",
+            "null"
+           ]
+          },
+          "reason": {
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "made_at": {
+           "type": "integer"
+          },
+          "changed_at": {
+           "type": "integer"
+          }
+         },
+         "required": [
+          "id",
+          "state",
+          "ready",
+          "shop",
+          "items",
+          "fee_minor",
+          "share_minor",
+          "cash_minor",
+          "currency",
+          "rider",
+          "arrives_at",
+          "reason",
+          "made_at",
+          "changed_at"
+         ]
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   },
+   "patch": {
+    "operationId": "storefront_deliveries_change",
+    "tags": [
+     "Storefront"
+    ],
+    "security": [
+     {
+      "key": [
+       "storefront:deliveries.write"
+      ]
+     }
+    ],
+    "parameters": [
+     {
+      "name": "record",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "business",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "LynkOmni-Version",
+      "in": "header",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "2026-12-23"
+       ]
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "to": {
+          "type": "string",
+          "enum": [
+           "taken",
+           "turned_down",
+           "on_the_way",
+           "delivered",
+           "failed"
+          ]
+         },
+         "rider": {
+          "type": "string"
+         },
+         "arrives_at": {
+          "type": "integer"
+         },
+         "reason": {
+          "type": "string"
+         },
+         "code": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "to"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Record"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
   "/v1/custody/custody": {
    "get": {
     "operationId": "custody_custody_list",

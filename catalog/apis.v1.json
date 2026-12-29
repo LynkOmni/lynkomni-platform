@@ -929,7 +929,7 @@
    "id": "storefront",
    "family": "storefront",
    "name": "Storefront API",
-   "can": "Listings (LOLST-), offers, orders, returns, problems and verified reviews (LOREV-) of the business's own shop on LynkMarket; the Storefront share applies to sales",
+   "can": "Listings (LOLST-), offers, orders, returns, problems and verified reviews (LOREV-) of the business's own shop on LynkMarket; for a delivery company LynkOmni checked, the deliveries it may take and each step to the buyer's hand-over code; the Storefront share applies to sales",
    "usage": "none",
    "build_section": 7,
    "scopes": [
@@ -939,6 +939,8 @@
     "reviews.read",
     "returns.read",
     "problems.read",
+    "deliveries.read",
+    "deliveries.write",
     "tracking.read",
     "tracking.events"
    ],

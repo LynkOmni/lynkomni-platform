@@ -230,6 +230,7 @@ class Platform(_Base):
         s.flow.on_tick.append(lambda kind, subjects, now: (s.seller_bill.tick(now), [])[1])
         s.flow.on_tick.append(lambda kind, subjects, now: (s.helper_proofs.tick(now), [])[1])
         s.flow.on_tick.append(lambda kind, subjects, now: (s.device_records.tick(now), [])[1])
+        s.flow.on_tick.append(lambda kind, subjects, now: (s.delivery_jobs.tick(now), [])[1])
         from services.layout_money import LayoutMoney
         s.layout_money = LayoutMoney(s)                        # what a sale that began from a layout brings LynkOmni (LL); a source, never a second amount
         from services.layout_books import LayoutBooks
@@ -283,6 +284,8 @@ class Platform(_Base):
         s.my_addresses = MyAddresses(s)                       # a person's saved addresses and delivery wishes (MAP 120.12, TRACKING 72.3; section 7)
         from services.market import Market
         s.market = Market(s)                                  # LynkMarket's orders, saved lists and buying again (blueprint 104; section 7)
+        from services.delivery_jobs import DeliveryJobs
+        s.delivery_jobs = DeliveryJobs(s)                     # a checked delivery company's own system takes and moves its deliveries (blueprint 104.6, section 11)
         s.account.take.join("orders", lambda person: [{"order_id": o["id"], "shop": s.market.shop_name(o["merchant"]), "total": o["total"], "paid": o["paid"], "currency": o["currency"], "step": o["step"]} for o in s.market.orders.values() if o["buyer"] == person] + s.person_side.wallet(person) + s.rewards.mine(person) + [s.wallet.mine(person)])      # the file a person takes away (LynkID)
         from services.ad_automations import register as register_ads_12
         register_ads_12(s.flow, s)                            # LynkAds' automations and its links with stock, the queue, orders and the books (build section 12)

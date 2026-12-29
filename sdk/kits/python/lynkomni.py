@@ -48,7 +48,7 @@ APIS = {
     "cctv": {"cameras": "lg", "clips": "lg", "alarms": "lg"},
     "gate": {"lanes": "lg", "passages": "lg", "passes": "lgm"},
     "ops": {"apps": "lg", "records": "lgmc"},
-    "storefront": {"listings": "lgmc", "orders": "lg", "reviews": "lg", "returns": "lg", "problems": "lg"},
+    "storefront": {"listings": "lgmc", "orders": "lg", "reviews": "lg", "returns": "lg", "problems": "lg", "deliveries": "lgmc"},
     "translation": {"texts": "m"},
     "identity": {"identity": "lgmc"},
     "usernames": {"shops": "lg"},

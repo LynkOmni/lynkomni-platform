@@ -192,6 +192,8 @@ class Shape(Base):
         t.p.c.store.append(t.biz, "till", "PaymentRecorded", {"payment_id": "y1", "sale_id": "s1", "method": "cash", "amount": 10, "status": "cash_received", "currency": "RWF"})
         today = __import__("datetime").datetime.now(__import__("datetime").timezone.utc).date(); t.p.plans.role = lambda account, person: "owner"; q = t.p.plans.quote(t.biz, "buy", "lynkqueue", "plus", day=today); t.p.plans.accept(t.biz, "boss", q["id"]); t.p.plans.provider_answer(t.biz, q["id"], True, today)
         t.p.shared.set_role(t.biz, "own", "owner", "x"); t.p.layouts.use(t.biz, "event", "e1", LAYOUTS[0], "own", now=1_800_000_000)
+        from services.deliverers import verify_in_sandbox; verify_in_sandbox(t.p.deliverers, "co", "company", now=1_799_999_000); t.p.delivery_jobs.link(t.biz, "co", "verifier"); shop, k = "01900000-0000-7000-8000-0000000000aa", t.p.market; t.p.business.create(shop, "Kitchen", "shop", "RW", "RWF", now=1_799_999_000); k.set_shop(shop, show_offers=True, pays_up_to=0); g = k.put(shop, "Rice", "pantry", 3000, on_hand_milli=9000, now=1_799_999_000)
+        k.shop_moves(shop, k.order("ann", shop, [{"listing": g, "qty_milli": 1000}], "delivery", "cash", 4000, "dj", choice="co", offers=[{"id": "co", "fee": 1000}], now=1_799_999_000)["order"], "accepted", now=1_799_999_000)
         for scope, want in F["gives"].items():
             l = t.ok(scope)["records"]; t.assertTrue(l, scope)
             for r in l:
@@ -202,7 +204,7 @@ class Shape(Base):
             scope, field = name.split(" ")[:2]
             if name.count(" ") == 1 and scope in F["gives"]:
                 for x in [x for r in t.ok(scope, tail="?with=messages" if field == "messages" else "")["records"] for x in r[field]]: t.assertTrue(set(x) >= set(want) and all(Shape.fits(None, q, x[k]) for k, q in want.items()), (name, x))
-        built = {s for s in t.scopes if D.is_write(s)}; t.assertEqual(built, set(F["takes"]))
+        built = {s for s in t.scopes if D.is_write(s)}; t.assertEqual(built, set(F["takes"]) | {k for k in F["changes"] if k not in F["takes"]})
     def test_small_answers_and_nothing_changed(self):
         self.sale("s1", "p1", 1000, 10); self.assertEqual(self.ok("pos:sales.read", tail="?only=total_minor")["records"], [{"id": "s1", "total_minor": 10}]); call = lambda have=None: self.d.call(self.key, "pos:sales.read", "m1", "GET", "/v1/pos/sales", now=T + 500, have=have)
         a = call(); self.assertEqual((call(a["headers"]["ETag"])["status"], call(a["headers"]["ETag"])["body"]), (304, {})); self.sale("s2", "p1", 1000, 10); self.assertEqual(call(a["headers"]["ETag"])["status"], 200)

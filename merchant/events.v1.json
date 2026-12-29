@@ -822,6 +822,22 @@
    ],
    "note": "An order took its next step or ended, with the shop's reason where it gave one."
   },
+  "DeliveryJobMoved": {
+   "written_by": "cloud",
+   "payload": [
+    "job",
+    "state"
+   ],
+   "note": "A delivery was offered to a delivery company or took its next step (LynkAPI). Written for the company, by the order's tracking code: never the buyer, an address, a rider or a code."
+  },
+  "DeliveryTurnedDown": {
+   "written_by": "cloud",
+   "payload": [
+    "order_id",
+    "reason"
+   ],
+   "note": "The delivery company of a shop's order turned it down: the shop brings it another way. One reason of the register, nobody's words."
+  },
   "MarketOrderReceived": {
    "written_by": "cloud",
    "payload": [
