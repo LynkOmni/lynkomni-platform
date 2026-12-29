@@ -2460,12 +2460,42 @@
     "outputs": []
    },
    "contract_since": 29
+  },
+  {
+   "id": "exchange.rate_board",
+   "service": "lynkexchange",
+   "devices": [
+    "LynkDScreen"
+   ],
+   "built_in": "lynk-dscreen",
+   "build_section": 10,
+   "planned": false,
+   "counted": false,
+   "customer_facing": true,
+   "user": "none",
+   "shared_with": null,
+   "checks": {
+    "touch": {
+     "touch": false,
+     "why": "board"
+    },
+    "buttons_only": true,
+    "offline": "works",
+    "sides": [
+     "external"
+    ]
+   },
+   "hardware": [],
+   "needs": {
+    "min_short_side_px": 540,
+    "outputs": []
+   },
+   "contract_since": 29
   }
  ],
  "later_services": {
   "note": "These services gain their billing family in build section 4 and register their emulators in the section that builds them (blueprint 70.13 and 70.16).",
   "lynkvote": "13",
-  "lynkexchange": "10",
   "lynkproperty": "9B",
   "lynkjobs": "8B"
  },

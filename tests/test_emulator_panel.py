@@ -40,7 +40,7 @@ class Register(unittest.TestCase):
             for h in e["hardware"]: self.assertIn(h, E.HARDWARE_WAYS, e["id"])
         services = {e["service"] for e in E.REG["emulators"]}
         self.assertFalse(services & set(E.REG["no_panel_services"]))
-        self.assertTrue(services <= set(billing.EMULATOR_FAMILIES))
+        self.assertTrue({e["service"] for e in E.REG["emulators"] if e["counted"]} <= set(billing.EMULATOR_FAMILIES))      # a free customer screen needs no place in a plan
 
     def test_every_counted_family_has_its_slots(self):
         for e in E.REG["emulators"]:

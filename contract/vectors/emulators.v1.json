@@ -79,7 +79,8 @@
   "cctv.camera": "lynkcctv",
   "station.pay_at_pump": null,
   "station.charger": null,
-  "station.wash": null
+  "station.wash": null,
+  "exchange.rate_board": null
  },
  "in_use": {
   "lynkattend": 0,
@@ -6484,6 +6485,83 @@
     "ok": true,
     "refused": null,
     "missing": []
+   }
+  },
+  {
+   "emulator": "exchange.rate_board",
+   "caps": {
+    "short_side": 390,
+    "touch": true,
+    "camera": true,
+    "speaker": true,
+    "os": "android"
+   },
+   "result": {
+    "ok": false,
+    "refused": "screen_too_small",
+    "missing": []
+   }
+  },
+  {
+   "emulator": "exchange.rate_board",
+   "caps": {
+    "short_side": 1080,
+    "touch": false,
+    "keys": true,
+    "speaker": true,
+    "os": "tv"
+   },
+   "result": {
+    "ok": true,
+    "refused": null,
+    "missing": []
+   }
+  },
+  {
+   "emulator": "exchange.rate_board",
+   "caps": {
+    "short_side": 200,
+    "touch": true,
+    "os": "android"
+   },
+   "result": {
+    "ok": false,
+    "refused": "screen_too_small",
+    "missing": []
+   }
+  },
+  {
+   "emulator": "exchange.rate_board",
+   "caps": {
+    "short_side": 800,
+    "os": "windows"
+   },
+   "result": {
+    "ok": false,
+    "refused": "no_way_to_use",
+    "missing": []
+   }
+  },
+  {
+   "emulator": "exchange.rate_board",
+   "caps": {
+    "short_side": 800,
+    "touch": true,
+    "keys": false,
+    "os": "ios",
+    "hardware": [
+     "scanner"
+    ]
+   },
+   "result": {
+    "ok": true,
+    "refused": null,
+    "missing": [
+     {
+      "need": "remote_or_keys",
+      "way": "use_remote_or_keyboard"
+     }
+    ]
    }
   }
  ],
