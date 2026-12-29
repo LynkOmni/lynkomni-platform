@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-Pk/RVxR/x5tJOmCgjNc5Wy9EfAZqk5iT4s3y8ZqrwL4='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-9i5esoNyBsRtORbFffanFHXKXf3V/aZIBw5xvcbR7SA='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkJobs for Hiring</title>
 <meta name="description" content="Interactive emulator of LynkJobs for a hiring team on a phone, tablet or computer: write and open jobs, read applications, interviews and marks, offers, shifts, freelance work, looking for people and figures.">
@@ -11181,8 +11181,8 @@ const jdSplit = (s) => s.split(/[,،、，;؛]+/).map((x) => x.trim()).filter(Bo
 const jdName = (L, s) => `<bdi data-names="off">${L.esc(s)}</bdi>`;
 function jdPerson(L, E, st, a) { const v = E.H.view(st.who, a.id); return v?.gave.name || L.t(a.gone ? "jd_gone" : "jd_person", { n: L.num(E.H.apps.filter((x) => x.job === a.job).indexOf(a) + 1) }); }
 function jdBox(L, st, name, key, hint, o = {}) {
-    const id = `jd-${name.replace(/[^\w-]/g, "-")}`, v = st.f[name] ?? o.value ?? "", more = `${o.must ? " data-must" : ""} data-in="jd:${name}" placeholder="${L.esc(hint)}"`;
-    return `<label class="jo-field" for="${id}"><span>${L.esc(L.t(key))}</span>${o.area ? `<textarea id="${id}" rows="4" data-draft="jobsdesk:${name}"${more}>${L.esc(v)}</textarea>` : `<input id="${id}"${o.type ? ` type="${o.type}"` : ""}${o.num ? ' inputmode="decimal"' : ""}${more} value="${L.esc(v)}" autocomplete="off">`}</label>`;
+    const id = `jd-${name.replace(/[^\w-]/g, "-")}`, v = st.f[name] ?? o.value ?? "", more = `${o.must ? " data-must" : ""} data-in="jd:${name}"`, ph = L.esc(hint);
+    return `<label class="jo-field" for="${id}"><span>${L.esc(L.t(key))}</span>${o.area ? `<textarea id="${id}" rows="4" placeholder="${ph}" data-draft="jobsdesk:${name}"${more}>${L.esc(v)}</textarea>` : `<input id="${id}" placeholder="${ph}"${o.type ? ` type="${o.type}"` : ""}${o.num ? ' inputmode="decimal"' : ""}${more} value="${L.esc(v)}" autocomplete="off">`}</label>`;
 }
 function jdPick(L, st, name, key, options, o = {}) {
     const id = `jd-${name.replace(/[^\w-]/g, "-")}`, v = st.f[name] ?? "", l = o.sort === false ? options.map(([k, w]) => ({ id: k, label: w })) : menuOrder(options.map(([k, w]) => ({ id: k, label: w })), L.lang);

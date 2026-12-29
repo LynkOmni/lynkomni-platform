@@ -38,8 +38,8 @@ export function jdPerson(L: JdLook, E: JdEngines, st: JdState, a: JbApp): string
 
 interface JdBox { type?: string; must?: boolean; area?: boolean; num?: boolean; value?: string }
 function jdBox(L: JdLook, st: JdState, name: string, key: string, hint: string, o: JdBox = {}): string {
-  const id = `jd-${name.replace(/[^\w-]/g, "-")}`, v = st.f[name] ?? o.value ?? "", more = `${o.must ? " data-must" : ""} data-in="jd:${name}" placeholder="${L.esc(hint)}"`;
-  return `<label class="jo-field" for="${id}"><span>${L.esc(L.t(key))}</span>${o.area ? `<textarea id="${id}" rows="4" data-draft="jobsdesk:${name}"${more}>${L.esc(v)}</textarea>` : `<input id="${id}"${o.type ? ` type="${o.type}"` : ""}${o.num ? ' inputmode="decimal"' : ""}${more} value="${L.esc(v)}" autocomplete="off">`}</label>`;
+  const id = `jd-${name.replace(/[^\w-]/g, "-")}`, v = st.f[name] ?? o.value ?? "", more = `${o.must ? " data-must" : ""} data-in="jd:${name}"`, ph = L.esc(hint);
+  return `<label class="jo-field" for="${id}"><span>${L.esc(L.t(key))}</span>${o.area ? `<textarea id="${id}" rows="4" placeholder="${ph}" data-draft="jobsdesk:${name}"${more}>${L.esc(v)}</textarea>` : `<input id="${id}" placeholder="${ph}"${o.type ? ` type="${o.type}"` : ""}${o.num ? ' inputmode="decimal"' : ""}${more} value="${L.esc(v)}" autocomplete="off">`}</label>`;
 }
 function jdPick(L: JdLook, st: JdState, name: string, key: string, options: readonly (readonly [string, string])[], o: { must?: boolean; none?: string; sort?: boolean; n?: number } = {}): string {
   const id = `jd-${name.replace(/[^\w-]/g, "-")}`, v = st.f[name] ?? "", l = o.sort === false ? options.map(([k, w]) => ({ id: k, label: w })) : menuOrder(options.map(([k, w]) => ({ id: k, label: w })), L.lang);
