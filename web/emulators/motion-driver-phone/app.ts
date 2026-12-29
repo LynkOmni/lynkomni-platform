@@ -110,7 +110,7 @@ function seats(): string {
   const r = round(), open = r?.closed === null;
   return `${backLink()}<h2>${esc(t("mdp_b_title"))}</h2><p><strong><bdi>Bus 2</bdi></strong></p>${open ? `${alertNoteHtml(t, { word: r.told ? "urgent" : "please_check", text: t("mdp_b_open"), how: t("mdp_b_walk") })}
     ${S.msg ? noticeHtml(t, { level: "error", text: S.msg, field: "backCode", how: t("fd_type_again") }) : ""}
-    <label class="codebox backcode">${esc(t("mdp_b_code"))}<input id="backCode" autocapitalize="characters" spellcheck="false" placeholder="A2C-34D" data-field="back" value="${esc(S.typed)}" autocomplete="off"></label>
+    <label class="codebox backcode" for="backCode">${esc(t("mdp_b_code"))}<input id="backCode" autocapitalize="characters" spellcheck="false" placeholder="A2C-34D" data-field="back" value="${esc(S.typed)}" autocomplete="off"></label>
     <button class="primary" data-act="readback" ${S.typed.length >= MOTION.work.seats.code_min ? "" : `disabled data-why="${esc(t("mdp_b_walk"))}"`}>${esc(t("mdp_b_read"))}</button><p class="hint">${esc(t("bd_sample"))}: ${BACK}</p>`
     : r ? noticeHtml(t, { level: "success", text: t("mdp_b_done") }) : `<button class="primary" data-act="endround">${esc(t("mdp_b_end"))}</button>`}`;
 }

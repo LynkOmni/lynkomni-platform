@@ -7,8 +7,8 @@ import { locDistanceMm, locInZone, locLonDiff, locZoneMoves, locZoneProblems } f
 import type { LocKept, LocPlace, LocZone } from "./location.js";
 import type { LiveMotion, MoRes } from "./motionlive.js";
 
-const FW = MOTION.work, FW_DAY = 86_400;
-export type FwGauge = (typeof FW.gauges.kinds)[number];
+const FWORK = MOTION.work, FW_DAY = 86_400;
+export type FwGauge = (typeof FWORK.gauges.kinds)[number];
 export interface FwPull { id: string; truck: string; trailer: string; from: number; to: number | null; by: string }
 export interface FwUse { unit: string; days: number; used: number; share_bp: number; metres: number; moving_s: number; idle_s: number; hint: "hardly_used" | null }
 export interface FwVisits { place: string; visits: number; total_s: number; longest_s: number; now: boolean }
@@ -37,7 +37,7 @@ export function fwVisits(units: readonly (readonly LocKept[])[], places: readonl
       const moves = locZoneMoves(kept, zone).filter((m) => m.what !== "stayed_too_long");
       // The first state is a start, not an entry: a unit that was there from the beginning counts from its first position.
       let since: number | null = moves[0] ? (moves[0].what === "left" ? first.t : null) : locInZone([last.lat, last.lon], zone) ? first.t : null;
-      const put = (to: number): void => { const s = to - since!; if (s >= FW.visits.min_s) { r.visits++; r.total_s += s; r.longest_s = Math.max(r.longest_s, s); } since = null; };
+      const put = (to: number): void => { const s = to - since!; if (s >= FWORK.visits.min_s) { r.visits++; r.total_s += s; r.longest_s = Math.max(r.longest_s, s); } since = null; };
       for (const m of moves) if (m.what === "entered") since = m.t; else if (since !== null) put(m.t);
       if (since !== null) { r.now = true; put(last.t); }
     }
@@ -47,7 +47,7 @@ export function fwVisits(units: readonly (readonly LocKept[])[], places: readonl
 
 /** How much of a field or site was worked: from where the machine was and how wide it works. Always an estimate. */
 export function fwArea(kept: readonly LocKept[], field: readonly LocPlace[], width_cm: number, working: (t: number) => boolean = () => true): FwArea | { why: string } {
-  const A = FW.area, zone: LocZone = { shape: "polygon", points: field };
+  const A = FWORK.area, zone: LocZone = { shape: "polygon", points: field };
   if (locZoneProblems(zone).length) return { why: "field" };
   if (!fwInt(width_cm) || width_cm < A.width_cm[0]! || width_cm > A.width_cm[1]!) return { why: "width" };
   const o = field[0]!, up = locDistanceMm(o, [o[0] + 10_000, o[1]]), side = locDistanceMm(o, [o[0], o[1] + 10_000]);      // millimetres in 10,000 micro-degrees here
@@ -136,7 +136,7 @@ const first = this.M.trips.reduce((m, t) => (t.unit === u.id ? Math.min(m, t.sta
       const days = Math.max(0, Math.round((end - start) / FW_DAY)), trips = this.M.trips.filter((t) => t.unit === u.id && t.end > start && t.start < end), used = new Set<number>();
       for (const t of trips) for (let d = Math.floor(Math.max(t.start, start) / FW_DAY); d * FW_DAY < Math.min(t.end, end); d++) used.add(d);
       const share_bp = days ? fwShare(used.size, 10_000, days) : 0;
-      return { unit: u.id, days, used: used.size, share_bp, metres: this.distance(u.id, start, end), moving_s: trips.reduce((s, t) => s + t.duration_s - t.stopped_s, 0), idle_s: trips.reduce((s, t) => s + t.idle_s, 0), hint: days >= FW.use.min_days && share_bp < FW.use.hardly_bp && !this.pulls.some((p) => p.trailer === u.id) ? "hardly_used" as const : null };
+      return { unit: u.id, days, used: used.size, share_bp, metres: this.distance(u.id, start, end), moving_s: trips.reduce((s, t) => s + t.duration_s - t.stopped_s, 0), idle_s: trips.reduce((s, t) => s + t.idle_s, 0), hint: days >= FWORK.use.min_days && share_bp < FWORK.use.hardly_bp && !this.pulls.some((p) => p.trailer === u.id) ? "hardly_used" as const : null };
     }).sort((x, y) => x.share_bp - y.share_bp || (x.unit < y.unit ? -1 : 1));
   }
 
@@ -145,7 +145,7 @@ const first = this.M.trips.reduce((m, t) => (t.unit === u.id ? Math.min(m, t.sta
    *  yet and are not counted. Two vehicles at one time count once, and a trip over midnight is shared between its days. */
   workDays(driver: string, from: number, offset_s: number, who: string): { days: FwDayWork[]; unsaid: number } | null {
     if (who !== driver && !this.may(who, MOTION.roles.manage)) return null;
-    const to = from + 7 * FW_DAY, mine = this.M.trips.filter((t) => t.driver === driver && t.end > from && t.start < to), J = FW.day.join_s;
+    const to = from + 7 * FW_DAY, mine = this.M.trips.filter((t) => t.driver === driver && t.end > from && t.start < to), J = FWORK.day.join_s;
     const spans = mine.filter((t) => t.purpose === "business").map((t) => [t.start, t.end] as [number, number]).sort((a, b) => a[0] - b[0]);
     const union = (join: number): [number, number][] => { const r: [number, number][] = []; for (const [a, b] of spans) { const l = r.at(-1); if (l && a - l[1] <= join) l[1] = Math.max(l[1], b); else r.push([a, b]); } return r; };
     const drives = union(0), blocks = union(J), days: FwDayWork[] = [];
@@ -159,7 +159,7 @@ const first = this.M.trips.reduce((m, t) => (t.unit === u.id ? Math.min(m, t.sta
   }
 
   // ---- the walk to the back of the bus ----
-  setCode(unit: string, code: string, by: string): MoRes { const w = this.bad(by, unit); if (w) return fwNo(w); if (code.trim().length < FW.seats.code_min) return fwNo("code"); this.codes.set(unit, this.print(code.trim())); return { ok: true }; }
+  setCode(unit: string, code: string, by: string): MoRes { const w = this.bad(by, unit); if (w) return fwNo(w); if (code.trim().length < FWORK.seats.code_min) return fwNo("code"); this.codes.set(unit, this.print(code.trim())); return { ok: true }; }
   /** The driver ends the round. It closes only with the code from the back. */
   endRound(unit: string, driver: string): MoRes {
     const w = this.bad(driver, unit, MOTION.roles.record); if (w) return fwNo(w); if (!this.codes.has(unit)) return fwNo("no_code");
@@ -175,7 +175,7 @@ const first = this.M.trips.reduce((m, t) => (t.unit === u.id ? Math.min(m, t.sta
   // ---- tanks ----
   /** A reading of the tank's own sensor. What fell while the unit stood, or faster than it can use, is a Please check. */
   level(unit: string, ml: number, t = this.M.now()): FwLevel | null {
-    const u = this.M.unit(unit), L = FW.levels, was = this.levels.filter((x) => x.unit === unit).at(-1);
+    const u = this.M.unit(unit), L = FWORK.levels, was = this.levels.filter((x) => x.unit === unit).at(-1);
     if (!u || u.energy !== "liquid" || !fwInt(ml) || ml < 0 || (u.tank && ml > fwShare(u.tank, 11_000, 10_000)) || (was && t <= was.t) || t > this.M.now()) return null;
     const x: FwLevel = { unit, t, ml, check: null };
     if (was) {
@@ -194,20 +194,20 @@ const first = this.M.trips.reduce((m, t) => (t.unit === u.id ? Math.min(m, t.sta
   // ---- readings from on board ----
   /** The safe range is the owner's; a reading's unit is the sensor's own, in whole numbers. */
   setLimit(l: FwLimit, by: string): MoRes {
-    const w = this.bad(by, l.unit); if (w) return fwNo(w); if (!(FW.gauges.kinds as readonly string[]).includes(l.kind)) return fwNo("kind");
+    const w = this.bad(by, l.unit); if (w) return fwNo(w); if (!(FWORK.gauges.kinds as readonly string[]).includes(l.kind)) return fwNo("kind");
     if ((l.low === null && l.high === null) || [l.low, l.high].some((v) => v !== null && !fwInt(v)) || (l.low !== null && l.high !== null && l.low >= l.high)) return fwNo("range");
     this.limits = [...this.limits.filter((x) => x.unit !== l.unit || x.kind !== l.kind), { ...l }]; return { ok: true };
   }
   gauge(unit: string, kind: FwGauge, value: number, t = this.M.now()): "ok" | "low" | "high" | null {
     const l = this.limits.find((x) => x.unit === unit && x.kind === kind), was = this.readings.find((x) => x.unit === unit && x.kind === kind);
     if (!l || !fwInt(value) || t > this.M.now() || (was && t <= was.t)) return null;
-    const says = l.low !== null && value < l.low ? "low" : l.high !== null && value > l.high ? "high" : "ok", quiet = was?.told != null && t - was.told < FW.gauges.again_s;
+    const says = l.low !== null && value < l.low ? "low" : l.high !== null && value > l.high ? "high" : "ok", quiet = was?.told != null && t - was.told < FWORK.gauges.again_s;
     const told = says === "ok" ? null : quiet ? was!.told : t; if (says !== "ok" && !quiet) this.tell("gauge", unit, `${kind}:${says}`);
     this.readings = [...this.readings.filter((x) => x !== was), { unit, kind, t, value, told }]; return says;
   }
   /** What each sensor says now; one that went quiet is silent, never fine. */
   board(unit: string): { kind: FwGauge; value: number | null; says: "ok" | "low" | "high" | "silent" }[] {
-    return this.limits.filter((l) => l.unit === unit).map((l) => { const r = this.readings.find((x) => x.unit === unit && x.kind === l.kind); return !r || this.M.now() - r.t > FW.gauges.stale_s ? { kind: l.kind, value: r?.value ?? null, says: "silent" as const } : { kind: l.kind, value: r.value, says: l.low !== null && r.value < l.low ? "low" as const : l.high !== null && r.value > l.high ? "high" as const : "ok" as const }; });
+    return this.limits.filter((l) => l.unit === unit).map((l) => { const r = this.readings.find((x) => x.unit === unit && x.kind === l.kind); return !r || this.M.now() - r.t > FWORK.gauges.stale_s ? { kind: l.kind, value: r?.value ?? null, says: "silent" as const } : { kind: l.kind, value: r.value, says: l.low !== null && r.value < l.low ? "low" as const : l.high !== null && r.value > l.high ? "high" as const : "ok" as const }; });
   }
 
   // ---- a driver who pays the owner in ----
@@ -227,21 +227,21 @@ const first = this.M.trips.reduce((m, t) => (t.unit === u.id ? Math.min(m, t.sta
   /** Cash is written by whoever took it; any other way waits until the provider confirms it. */
   payIn(id: string, amount: number, way: "cash" | "electronic", by: string): MoRes {
     const p = this.payIns.find((x) => x.id === id); if (!p) return fwNo("no_agreement"); if (!fwInt(amount) || amount < 1) return fwNo("amount");
-    if (way === "cash" ? !this.may(by, FW.pay_in.record) || by === p.driver : by !== p.driver && !this.may(by, FW.pay_in.record)) return fwNo("not_allowed");
+    if (way === "cash" ? !this.may(by, FWORK.pay_in.record) || by === p.driver : by !== p.driver && !this.may(by, FWORK.pay_in.record)) return fwNo("not_allowed");
     const k = this.id("m"); p.paid.push({ id: k, day: fwDay(this.M.now()), amount, way, state: way === "cash" ? "confirmed" : "queued", by }); return { ok: true, id: k };
   }
   /** Only the cloud calls this, with the provider's own answer. */
   provider(id: string, payment: string, ok: boolean): MoRes { const x = this.payIns.find((p) => p.id === id)?.paid.find((y) => y.id === payment); if (!x || x.way !== "electronic") return fwNo("no_payment"); if (x.state === "queued") x.state = ok ? "confirmed" : "failed"; return { ok: true }; }
   /** The same figures for the owner and the driver. `ahead` is paid for days to come. */
   payState(id: string, who: string, day = fwDay(this.M.now())): { days: number; due: number; paid: number; waiting: number; late: number; ahead: number; left: number | null; own: boolean } | null {
-    const p = this.payIns.find((x) => x.id === id); if (!p || (who !== p.driver && !this.may(who, FW.pay_in.record))) return null;
+    const p = this.payIns.find((x) => x.id === id); if (!p || (who !== p.driver && !this.may(who, FWORK.pay_in.record))) return null;
     let days = 0; const last = p.ended !== null && p.ended < day ? p.ended : day;
-    for (let d = fwNo2(p.from), i = 0; d <= fwNo2(last) && i < FW.pay_in.days_max; d++, i++) if (p.weekdays.includes((d + 3) % 7) && !p.off.some((o) => fwNo2(o.day) === d)) days++;      // 1 January 1970 was a Thursday
+    for (let d = fwNo2(p.from), i = 0; d <= fwNo2(last) && i < FWORK.pay_in.days_max; d++, i++) if (p.weekdays.includes((d + 3) % 7) && !p.off.some((o) => fwNo2(o.day) === d)) days++;      // 1 January 1970 was a Thursday
     const sum = (s: string): number => p.paid.filter((x) => x.state === s).reduce((n, x) => n + x.amount, 0), paid = sum("confirmed"), due = Math.min(days * p.amount, p.total ?? Infinity);
     return { days, due, paid, waiting: sum("queued"), late: Math.max(0, due - paid), ahead: Math.max(0, paid - due), left: p.total === null ? null : Math.max(0, p.total - paid), own: p.total !== null && paid >= p.total };
   }
   endPayIn(id: string, day: string, by: string): MoRes { const p = this.payIns.find((x) => x.id === id && x.ended === null); if (!p) return fwNo("no_agreement"); if (!this.may(by, MOTION.roles.manage)) return fwNo("not_allowed"); if (!fwDayOk(day) || day < p.from) return fwNo("days"); p.ended = day; return { ok: true }; }
 
   /** Every minute: a bus whose back was not looked at in time. */
-  tick(): FwRound[] { const now = this.M.now(), late = this.rounds.filter((r) => r.closed === null && !r.told && now - r.ended >= FW.seats.late_s); for (const r of late) { r.told = true; this.tell("seats_unchecked", r.unit, r.id); } return late; }
+  tick(): FwRound[] { const now = this.M.now(), late = this.rounds.filter((r) => r.closed === null && !r.told && now - r.ended >= FWORK.seats.late_s); for (const r of late) { r.told = true; this.tell("seats_unchecked", r.unit, r.id); } return late; }
 }
