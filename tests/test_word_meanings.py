@@ -39,7 +39,8 @@ PAIRS = [
 
 def text(ref, lang):
     pack, key = ref.split(":")
-    return json.loads((WEB / pack / "i18n" / f"{lang}.json").read_text(encoding="utf-8"))["texts"][key].strip().lower()
+    folder = WEB / pack if (WEB / pack / "i18n").is_dir() else WEB / "emulators" / pack
+    return json.loads((folder / "i18n" / f"{lang}.json").read_text(encoding="utf-8"))["texts"][key].strip().lower()
 
 
 class Thousands(unittest.TestCase):
