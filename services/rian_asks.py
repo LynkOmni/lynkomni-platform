@@ -11,13 +11,13 @@ class Asks:
         self.wait, self.clock, self.n = wait, clock, itertools.count(1)
         self.open, self.new, self.app_at = {}, threading.Condition(), None
 
-    def read(self, role, branch, person, question):
+    def read(self, role, branch, person, question, before=""):
         """For services/rian_host.py Host.records: [{"name", "text"}], empty when the app does not answer in time."""
         with self.new:
             if self.app_at is None or self.clock() - self.app_at > HOLD_S + 10:   # no app is listening: the phone does not wait
                 return []
             i = next(self.n)
-            row = self.open[i] = {"ask": {"id": i, "role": role, "branch": branch, "person": person, "question": question}, "given": False, "rows": None}
+            row = self.open[i] = {"ask": {"id": i, "role": role, "branch": branch, "person": person, "question": question, "before": before}, "given": False, "rows": None}
             self.new.notify_all()
             self.new.wait_for(lambda: row["rows"] is not None, self.wait)
             self.open.pop(i, None)

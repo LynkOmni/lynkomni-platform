@@ -43,7 +43,7 @@ export interface RnHost {
   pack: readonly RzEntry[]; business: () => readonly RzEntry[]; own: RzOwn[]; stores: RhStores; meter: RcMeter; rules: RcRules;
   now: () => { online: boolean; off: readonly string[]; flex: readonly string[]; volt: readonly string[]; own: Readonly<Record<string, readonly string[]>>; server: readonly string[]; ceiling: { limit: number | null; used: number } };
   models: { flex?: RnModel; volt?: RnModel; crux?: (p: RiPrompt) => Promise<string> };
-  records: (question: string) => readonly RhSource[]; offer: (kind: RzFormKind, said: string) => Readonly<Record<string, unknown>>; onDraft: (d: { kind: RzFormKind; fields: Record<string, string> }) => void;
+  /** before: the question before this one in the chat, or "". */ records: (question: string, before: string) => readonly RhSource[]; offer: (kind: RzFormKind, said: string) => Readonly<Record<string, unknown>>; onDraft: (d: { kind: RzFormKind; fields: Record<string, string> }) => void;
   flags: (text: string) => readonly string[]; copy: (text: string) => void; pickFile: (got: (name: string, file: RfResult) => void) => void; person: () => void; help: () => void; cruxPlace: () => string;
   /** The business's own records for the one-tap tasks; without them a task is asked like any question. */
   tasks?: RkHost["tasks"];
@@ -116,10 +116,10 @@ export class RianView {
   }
   /** What the person asked to remember and stands near this question. */
   private mem(q: string): string[] { const l = this.h.memory?.lines() ?? []; return rhRemembered(q, l, rzCommon(this.pack)).map((i) => l[i]!); }
-  /** The records for a question. One that names none ("Write her a reminder") goes on with those of the question before it. at: where the question stands in the chat. */
+  /** The records for a question, which may go on with whom or what the question before it named ("Write her a reminder"). at: where the question stands in the chat. */
   private readFor(q: string, at = this.chat.turns.length - 1): readonly RhSource[] {
-    const own = this.h.records(q); if (own.length) return own; let i = Math.min(at, this.chat.turns.length - 1); while (i >= 0 && !(this.chat.turns[i]!.who === "person" && this.chat.turns[i]!.text === q)) i--;
-    for (i--; i >= 0; i--) if (this.chat.turns[i]!.who === "person") return this.h.records(this.chat.turns[i]!.text); return [];
+    const T = this.chat.turns; let i = Math.min(at, T.length - 1); while (i >= 0 && !(T[i]!.who === "person" && T[i]!.text === q)) i--; let before = ""; for (i--; i >= 0 && !before; i--) if (T[i]!.who === "person") before = T[i]!.text;
+    return this.h.records(q, before);
   }
   private recordsOf(q: string, at?: number): RhSource[] { const mem = this.mem(q); return [...this.readFor(q, at), ...(mem.length ? [{ name: this.h.t("rn_mem_title"), text: mem.join("\n") }] : [])]; }
   /** skipZap: the person saw Zap's choices and wants the model. */

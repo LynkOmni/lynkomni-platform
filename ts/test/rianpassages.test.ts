@@ -9,13 +9,18 @@ const all: RkRecords = {
   sales: [{ day: "2026-12-28", amount: 18600, currency: "EUR" }, { day: "2026-12-28", amount: 400, currency: "EUR" }], costs: [{ day: "2026-12-27", amount: 21000, currency: "EUR" }], booked: () => [{ id: "1", day: "2026-12-30", start: 540, end: 600, with: "Room 2", state: "booked" }], away: () => [{ name: "Ines", from: "2026-12-29", to: "2026-12-31" }],
 };
 const ctx = (role = "owner", lang = "en", canRead = ["invoices", "stock", "sales", "costs", "bookings"]): RqCtx => ({ t: (k, v = {}) => (packs[lang]![k] ?? en[k] ?? k).replace(/\{(\w+)\}/g, (_, x: string) => String(v[x])), money: (n, cur) => `${(n / 100).toFixed(2)} ${cur}`, count: String, day: (d) => d, today: "2026-12-29", canRead, role });
-const say = (q: string, c = ctx()): string => rqPassages(q, all, c).map((p) => `[${p.name}]\n${p.text}`).join("\n");
+const say = (q: string, c = ctx(), before = ""): string => rqPassages(q, all, c, before).map((p) => `[${p.name}]\n${p.text}`).join("\n");
 test("the lines that belong to a question, with totals worked out by LynkOmni", () => {
   const late = say("Write a friendly letter to everybody who is late with an invoice"); assert.match(late, /Owed to you: 210\.00 EUR \(2\)\nLate: 120\.00 EUR \(1\)\nInvoice INV-1 · Contoso · 120\.00 EUR · Due day: 2026-12-03 · Days late: 26\n/); assert.doesNotMatch(late, /INV-3|Kivu/);
   const one = say("Draft a reminder for Contoso, please"); assert.match(one, /INV-1/); assert.match(one, /INV-4 · Contoso · Paid · 2026-11-30/); assert.doesNotMatch(one, /Fabrikam/); assert.match(say("Why did Fabrikam not pay?"), /INV-3 .* Left out/);
   const bills = say("Which supplier should we pay first?"); assert.match(bills, /Owed to suppliers: 77\.00 EUR \(1\)\nWaiting for approval: 1\nB-1 · Kivu Paper/); assert.doesNotMatch(bills, /Contoso/);
   const item = say("Is it wise to order more Rice now?"); assert.match(item, /Rice: 9\b/); assert.match(item, /Sales · 2026-12-01 – 2026-12-28\]\nRice: 30\b/); assert.match(item, /Rice: 2\.80 EUR/); assert.doesNotMatch(item, /2\.41|Beans|999/);
   assert.match(say("Give me ideas to raise our profit margin"), /Sales · 2026-12-28: 190\.00 EUR\n?.*\n?.*Costs · 2026-12-27: 210\.00 EUR/s); assert.match(say("How shall I pay what we owe?"), /B-1/); assert.match(say("Can we pay the rent from the bank account?"), /Bank: 5555\.00 EUR/); assert.match(say("Plan my day around the bookings"), /09:00 – 10:00 · Room 2/); assert.match(say("Who covers for the people on leave?"), /Ines: 2026-12-29 – 2026-12-31/);
+});
+test("a question goes on with the one before it, the named one first", () => {
+  const one = say("Write them a kind message about the invoice", ctx(), "Is Contoso a customer to worry about?"); assert.ok(one.startsWith("[Owed to you · Contoso]\nOwed to you · Contoso: 120.00 EUR (1)")); assert.ok(one.indexOf("INV-1") < one.indexOf("Fabrikam"));
+  assert.match(say("Write to the first one", ctx(), "Who is late?"), /INV-1/); assert.doesNotMatch(say("Draft something for Fabrikam", ctx(), "What does Contoso owe?"), /Contoso/); assert.equal(say("Write to the first one", ctx("cashier"), "Who is late?"), "");
+  assert.doesNotMatch(say("Thank Kivu Paper for the invoice"), /Contoso/); assert.doesNotMatch(say("sales less costs of yesterday"), /2\.80/);
 });
 test("nothing of the records goes to a question that is not about them", () => { for (const q of ["Tell me a joke", "Write a poem about the sea", "What is a good name for a dog?", "Translate good morning into French", ""]) assert.equal(say(q), "", q); });
 test("a person sees here only what they see elsewhere", () => {

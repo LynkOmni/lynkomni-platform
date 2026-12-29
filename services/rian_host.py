@@ -63,7 +63,7 @@ def _minute():
 
 
 class Host:
-    """people: {person: {"role", "branch"}}; models: {name: a chat model}; records(role, branch, person, question) -> [{"name", "text"}] reads only what
+    """people: {person: {"role", "branch"}}; models: {name: a chat model}; records(role, branch, person, question, the question before it) -> [{"name", "text"}] reads only what
     that role may see; line: services/rian_line.py Line, for Crux; speech: {speech model: its file}; shelves: the models kept here that the
     shop's other devices may copy (services/rian_package.py Shelf); ears: the speech models the owner chose for this computer (services/rian_ears.py)."""
     def __init__(self, db, business, plan, people, models, records, clock, line=None, speech=None, shelves=(), minute=_minute, ears=None):
@@ -242,8 +242,9 @@ class Host:
         if not self.room.acquire(blocking=False):
             return reply(last=True, ok=False, why="busy")                     # the device's other ways answer
         try:
-            read = self.records(me["role"], me["branch"], who, a["question"])
             p = dict(a["prompt"], messages=[dict(x) for x in a["prompt"]["messages"]])
+            earlier = [x["content"] for x in p["messages"] if x["role"] == "user"][:-1]   # "Write her a reminder" goes on with whom the question before it named
+            read = self.records(me["role"], me["branch"], who, a["question"], earlier[-1] if earlier else "")
             if read:
                 p["messages"][-1]["content"] = "Records:\n" + "\n".join(f"({r['name']}) {r['text']}" for r in read) + "\n\n" + p["messages"][-1]["content"] + rian_chat.notes(a["question"], [r["text"] for r in read], _a_day(a.get("day")))
                 reply(last=False, records=read)                               # the device checks every figure against them

@@ -14,10 +14,10 @@ export class RnOwnDoor implements RnOwnPlace {
     const busy = this.last.speech?.some((e) => e.busy) === true; if (busy && !this.timer) this.timer = setInterval(() => void this.refresh(), 2000); else if (!busy) this.stop(); return r;
   }
   /** While the app is open it reads the records for the phones' questions: read() gets the role and the person who asks, and gives only what they may see (rqPassages). Ends with stopped(). */
-  async serve(read: (ask: { role: string; branch: string; person: string; question: string }) => readonly { name: string; text: string }[], stopped: () => boolean, rest: (ms: number) => Promise<void> = (ms) => new Promise((r) => setTimeout(r, ms))): Promise<void> {
+  async serve(read: (ask: { role: string; branch: string; person: string; question: string; before?: string }) => readonly { name: string; text: string }[], stopped: () => boolean, rest: (ms: number) => Promise<void> = (ms) => new Promise((r) => setTimeout(r, ms))): Promise<void> {
     while (!stopped()) {
       const r = await this.post({ person: this.person, do: "asked", args: {} }).catch(() => null); if (r?.["ok"] !== true) { if (!stopped()) await rest(5000); continue; }   // the program is not there now
-      const ask = r["ask"] as { id: number; role: string; branch: string; person: string; question: string } | null; if (!ask) continue;
+      const ask = r["ask"] as { id: number; role: string; branch: string; person: string; question: string; before?: string } | null; if (!ask) continue;
       let rows: readonly { name: string; text: string }[] = []; try { rows = read(ask); } catch { /* the question goes on without records */ }
       await this.post({ person: this.person, do: "tell", args: { id: ask.id, rows } }).catch(() => null);
     }

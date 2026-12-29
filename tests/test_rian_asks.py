@@ -12,7 +12,7 @@ class RianAsks(unittest.TestCase):
 
     def test_the_app_reads_for_the_person_who_asks(self):
         a, seen = Asks(5), []; t = self.app(a, lambda q: (seen.append(q), a.tell(q["id"], [{"name": "Stock", "text": "Rice: 9"}])))
-        self.assertEqual([{"name": "Stock", "text": "Rice: 9"}], a.read("cashier", "Huye", "ama", "How much rice?")); t.join(5)
+        self.assertEqual([{"name": "Stock", "text": "Rice: 9"}], a.read("cashier", "Huye", "ama", "How much rice?", "And beans?")); t.join(5); self.assertEqual("And beans?", seen[0]["before"])
         self.assertEqual(("cashier", "Huye", "ama", "How much rice?"), tuple(seen[0][k] for k in ("role", "branch", "person", "question"))); self.assertEqual({}, a.open); self.assertFalse(a.tell(seen[0]["id"], [])["ok"])
 
     def test_no_app_no_waiting_and_a_slow_one_is_left(self):
