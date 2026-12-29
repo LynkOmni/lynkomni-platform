@@ -6,9 +6,9 @@ import { MARKET } from "./market.generated.js";
 import { MPG, mpgCompare, mpgDraft, mpgMissing, mpgProblems, mpgVersionProblem, type MpgCount, type MpgDetails, type MpgPart, type MpgVersion } from "./marketpage.js";
 import { MPV_WORD } from "./marketpageview.js";
 import { pfFix, pfRead, type PfRead } from "./picturefile.js";
-import { pictureHtml } from "./placeholder.js";
+import { pictureHtml, uploadHtml } from "./placeholder.js";
 
-export interface MpdPic { id: string; src: string; print: string }
+export interface MpdPic { id: string; src: string; print: string; /** The file it came from, while the cloud looks at it. */ name?: string }
 export interface MpdPage { details: MpgDetails; parts: MpgPart[]; pictures: MpdPic[]; test: { v: MpgVersion; a: MpgCount; b: MpgCount } | null }
 export type MpdAsk = { what: "page"; id: string; details: MpgDetails; parts: MpgPart[] } | { what: "page_words"; id: string; text: string } | { what: "page_pics"; id: string; pictures: MpdPic[] } | { what: "page_try"; id: string; v: MpgVersion } | { what: "page_keep"; id: string; use: "a" | "b" };
 export interface MpdLook { t: (k: string, v?: Record<string, string | number>) => string; esc: (s: string) => string; num: (n: number, d?: number) => string; lang: string; online: boolean }
@@ -29,7 +29,7 @@ export class PageDesk {
     const list = (ks: readonly string[]): string => new Intl.ListFormat(o.lang, { type: "conjunction" }).format(ks.map((k) => t(MPV_WORD[k as keyof typeof MPV_WORD]))), lacks = mpgMissing(x.category, this.d);
     const facts = MPG.details.map((k) => `<label class="ms-field" for="mpd_${k}"><span>${esc(t(MPV_WORD[k]))}</span><input class="text" id="mpd_${k}" type="text" autocomplete="off" dir="auto" data-in="ms:i:p:d:${k}" maxlength="${MPG.longest_detail}" value="${esc(this.d[k] ?? "")}" placeholder="–"></label>${say(k, `mpd_${k}`, MPG.longest_detail)}`).join("");
     const draft = this.words ? `<div class="mpd-draft" role="status"><p><strong>${esc(t("mkp_sug"))}</strong></p><p class="mpd-words" dir="auto">${esc(this.words)}</p><p class="sub">${esc(t("mkp_draft_note"))}</p><div class="ms-acts">${btn("words", "mkp_use_words", "primary", ` data-send${off}`)}${btn("nowords", "nv_back")}</div></div>` : `<div class="ms-acts">${btn("draft", "mkp_draft")}</div>${this.asked ? noticeHtml(t, { level: "info", text: t("mkp_draft_need") }) : ""}`;
-    const pics = this.p.pictures.map((y, i) => `<li>${pictureHtml(y.src, t("mko_pic", { n: o.num(i + 1) }), "1 / 1")}<div class="ms-acts">${i ? btn(`first:${y.id}`, "mkp_first", "ghost", `${off} aria-label="${esc(`${t("mkp_first")}: ${t("mko_pic", { n: o.num(i + 1) })}`)}"`) : ""}${btn(`drop:${y.id}`, "mk_remove", "ghost", `${off} aria-label="${esc(`${t("mk_remove")}: ${t("mko_pic", { n: o.num(i + 1) })}`)}"`)}</div></li>`).join("");
+    const pics = this.p.pictures.map((y, i) => `<li>${pictureHtml(y.src, t("mko_pic", { n: o.num(i + 1) }), "1 / 1")}${y.name ? uploadHtml(y.name, 100, "accepted", t) : ""}<div class="ms-acts">${i ? btn(`first:${y.id}`, "mkp_first", "ghost", `${off} aria-label="${esc(`${t("mkp_first")}: ${t("mko_pic", { n: o.num(i + 1) })}`)}"`) : ""}${btn(`drop:${y.id}`, "mk_remove", "ghost", `${off} aria-label="${esc(`${t("mk_remove")}: ${t("mko_pic", { n: o.num(i + 1) })}`)}"`)}</div></li>`).join("");
     const refused = this.why ? `${this.why.src ? markedPictureHtml(t, this.why.src, this.why.problems) : ""}${pictureProblemsHtml(t, this.why.problems, "ms:i:p:pic", "mpdPic")}` : "";
     const add = this.p.pictures.length < MPD_MOST ? `${pictureRulesHtml(t, "product_photo")}<div class="bd-acts"><input class="bd-file" id="mpdPic" type="file" accept="image/png,image/jpeg,image/webp" data-file="ms:page"><label class="ghost inline bd-upload" for="mpdPic">${esc(t("bd_add"))}</label></div>` : "";
     const part = (y: MpgPart, n: number): string => `<fieldset class="ms-choose mpd-part"><legend>${esc(t("mkp_part", { n: o.num(n + 1) }))}</legend><label class="ms-field" for="mpdH${n}"><span>${esc(t("mkp_head"))}</span><input class="text" id="mpdH${n}" type="text" autocomplete="off" dir="auto" data-in="ms:i:p:h:${n}" maxlength="${MPG.longest_head}" value="${esc(y.head)}" placeholder="${esc(t("mkp_use"))}"></label>
@@ -62,14 +62,14 @@ export class PageDesk {
   file(f: File, draw: () => void): void { pfRead("product_photo", f, f.name, this.p.pictures.map((y) => y.print).filter(Boolean), (r) => this.took(r, draw)); }
   /** A picture that passes every rule waits for the cloud's own look; a refused one says every reason and its fix. */
   onPics: (p: MpdPic[]) => void = () => {};
-  private took(r: PfRead, draw: () => void): void { this.why = r.problems.length ? r : null; if (!r.problems.length) this.onPics([...this.p.pictures, { id: `pic-${crypto.randomUUID()}`, src: r.src, print: r.print }]); draw(); }
+  private took(r: PfRead, draw: () => void): void { this.why = r.problems.length ? r : null; if (!r.problems.length) this.onPics([...this.p.pictures, { id: `pic-${crypto.randomUUID()}`, src: r.src, print: r.print, name: r.name }]); draw(); }
   act(rest: string, o: MpdLook, draw: () => void): MpdAsk | null {
     const [what = "", id = "", more = ""] = rest.split(":"), at = Number(id), x = this.x; this.told = null;
     switch (what) {
       case "draft": { this.asked = false; this.words = mpgDraft(x.name, this.d, Object.fromEntries(MPG.details.map((k) => [k, o.t(MPV_WORD[k])]))).text; if (!this.words) this.asked = true; return null; }
       case "nowords": this.words = ""; return null;
       case "words": { const text = this.words; if (!o.online || !text) return null; this.words = ""; return { what: "page_words", id: x.id, text }; }
-      case "pic": if (this.why) { if (id === "ask") { const w = this.why; this.why = null; this.onPics([...this.p.pictures, { id: `pic-${crypto.randomUUID()}`, src: w.src, print: w.print }]); } else pfFix("product_photo", id, this.why, this.p.pictures.map((y) => y.print).filter(Boolean), (r) => this.took(r, draw)); } return null;
+      case "pic": if (this.why) { if (id === "ask") { const w = this.why; this.why = null; this.onPics([...this.p.pictures, { id: `pic-${crypto.randomUUID()}`, src: w.src, print: w.print, name: w.name }]); } else pfFix("product_photo", id, this.why, this.p.pictures.map((y) => y.print).filter(Boolean), (r) => this.took(r, draw)); } return null;
       case "first": return o.online ? { what: "page_pics", id: x.id, pictures: [...this.p.pictures.filter((y) => y.id === id), ...this.p.pictures.filter((y) => y.id !== id)] } : null;
       case "drop": for (const p of this.parts) if (p.picture === id) p.picture = null; return o.online ? { what: "page_pics", id: x.id, pictures: this.p.pictures.filter((y) => y.id !== id) } : null;
       case "add": if (this.parts.length < MPG.most_parts) this.parts.push({ head: "", text: "", picture: null }); return null;
