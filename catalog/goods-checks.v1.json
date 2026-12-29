@@ -1,0 +1,22 @@
+{
+ "version": 1,
+ "agreed": "2026-12-29 (build section 12, lane M2; leaders register entry market, gap fake_goods; blueprint 104 and 117)",
+ "rule": "LynkOmni looks at every new or changed offer of goods in LynkMarket by itself. A sign is never proof and never an accusation: enough signs together only open a case in LynkSafety, the offer stays as it is, and people decide. Hiding or removing an offer as a copy, or limiting its shop, needs two different people, and the shop can ask for another look by a third. The shop is never told which signs LynkOmni looks for.",
+ "signs": {
+  "brand": {"points": 2, "why": "It uses a protected brand's name and the shop is not on the brand's own list of sellers."},
+  "says_copy": {"points": 2, "why": "Its own words say that it is a copy."},
+  "back_again": {"points": 2, "why": "The same shop puts up again what was removed as a copy."},
+  "far_below": {"points": 1, "why": "Its price is far below what other shops ask for the same barcode."},
+  "same_picture": {"points": 1, "why": "Another shop showed the very same picture first."},
+  "removed_before": {"points": 1, "why": "Something of this shop was removed as a copy within a year."}
+ },
+ "opens_at": 2,
+ "opens_note": "One strong sign, or two weak ones together. A low price alone, or a maker's own picture alone, never opens a case.",
+ "far_below": {"bp": 4000, "shops": 5, "note": "Working values: below 40 in 100 of the middle price of at least 5 other shops with the same barcode and currency. With fewer shops there is no figure, never a guess."},
+ "removed_days": 365,
+ "copy_words": ["replica", "réplica", "réplique", "replika", "réplicas", "replicas", "counterfeit", "contrefaçon", "falsificado", "knockoff", "1:1 copy", "first copy", "super copy", "mirror copy", "aaa copy"],
+ "copy_words_note": "Whole words, any capitals. A word can be innocent (a replica ship), so it only opens a case for a person. A new word joins here first.",
+ "brands": {"approvals": 2, "most_days": 730, "longest_name": 80, "most_words": 20, "rule": "A brand is protected only after its owner proved to LynkOmni, through the Partner Hub, that the brand is theirs. One person enters it with the paper's number, another approves it, and it ends on its day unless it is proven again. The brand's owner says which shops sell for them. A shop that sells real goods it bought lawfully may still sell them: the brand's list only makes LynkOmni look, it never decides."},
+ "decisions": {"two_people": ["hide", "remove", "limit"], "reason": "counterfeit"},
+ "same_again": "An offer that people kept is not opened again for the same signs; only a new sign opens it again."
+}

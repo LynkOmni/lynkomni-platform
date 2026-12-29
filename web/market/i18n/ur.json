@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ur",
  "native": "اردو",
- "source_sha256": "08b0397e745b5299be35730e0db8d26ee431e240c3e4a25d4b7f7a5b0b25d082",
+ "source_sha256": "fce170dce374e6450da7f88181c066c78f441d302a615107c06916cdf17586a8",
  "texts": {
   "mk_accept": "قبول ہے",
   "mk_add": "ٹوکری میں ڈالیں",
@@ -353,6 +353,8 @@
   "mkd_up": "پہلے سے {n}% زیادہ",
   "mkd_visits": "وزٹ: {n}",
   "mkd_wants": "خریدار چاہتا ہے: {what}",
-  "mkd_words_few": "کوئی لفظ {n} وزٹ کے بعد ہی دکھتا ہے۔"
+  "mkd_words_few": "کوئی لفظ {n} وزٹ کے بعد ہی دکھتا ہے۔",
+  "mk_flag": "اس پیشکش کی اطلاع دیں",
+  "mk_flag_shop": "اس دکان کی اطلاع دیں"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "f98d9dacb34e3310fd22446f138b1988172e58d5dc3624f5fc0d7c6c6d78b52c",
+ "source_sha256": "94610542c25fb2e9c76629b7bf331551d5df72aec2bd7e2cfd526b970cca68ff",
  "texts": {
   "adp_alt": "Wat erop staat, voor mensen die het niet kunnen zien",
   "adp_files": "Foto of video",
@@ -745,6 +745,27 @@
   "sz_x_facts": "De maker vertelde ons dat deze tas namaak is.",
   "sz_x_back": "De bon laat zien dat de tas echt is.",
   "sz_x_say": "De tas is echt en ik heb de bon",
-  "cp_safety": "Veiligheid"
+  "cp_safety": "Veiligheid",
+  "gcs_head": "Wat onze controle zag",
+  "gcs_note": "Dit zijn aanwijzingen, geen bewijs. U beslist.",
+  "gcs_brand": "Het gebruikt de naam {name}, en deze winkel staat niet op de lijst van het merk.",
+  "gcs_copy": "De eigen tekst zegt dat het een kopie is.",
+  "gcs_back": "Deze winkel zette opnieuw te koop wat wij als kopie hebben verwijderd.",
+  "gcs_price": "De prijs ligt ver onder wat andere winkels vragen.",
+  "gcs_picture": "Een andere winkel liet dezelfde foto eerder zien.",
+  "gcs_before": "Wij hebben minder dan een jaar geleden een kopie van deze winkel verwijderd.",
+  "gcs_brands": "Beschermde merken",
+  "gcs_add": "Een merk toevoegen",
+  "gcs_name": "Naam van het merk",
+  "gcs_name_hint": "De naam op het product",
+  "gcs_sellers": "Winkels die het mogen verkopen",
+  "gcs_sellers_hint": "Hun gebruikersnamen, met komma's",
+  "gcs_proof": "Bewijs van de eigenaar",
+  "gcs_proof_hint": "Het nummer van het document",
+  "gcs_stop": "Bescherming stoppen",
+  "gcs_year": "Het eindigt na een jaar, tenzij de eigenaar het opnieuw bewijst.",
+  "gcs_e_name": "Schrijf de naam van het merk.",
+  "gcs_e_proof": "Schrijf het nummer van het document.",
+  "gcs_e_twice": "Dit merk is al beschermd."
  }
 }

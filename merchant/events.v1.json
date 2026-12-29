@@ -998,6 +998,15 @@
    ],
    "note": "A person at LynkOmni removed a review for a stated reason, never for being low."
   },
+  "MarketOfferDecided": {
+   "written_by": "cloud",
+   "payload": [
+    "listing",
+    "step",
+    "case"
+   ],
+   "note": "Two people at LynkOmni hid or removed an offer, or another look gave it back. Never who reported it, and never a reason."
+  },
   "MarketRegularChanged": {
    "written_by": "cloud",
    "payload": [

@@ -90,8 +90,8 @@ export class LiveSafety {
   }
   held(id: string, at: number): SaMeasure | null { const h = this.find(id)?.interim; return h && at >= h.from && at < h.to ? h.measure : null; }
   private namesReporter(c: SaCase, facts: string): boolean { const f = facts.toLowerCase(); return this.reports.some((r) => r.case === c.id && (f.includes(r.id.toLowerCase()) || (r.reporter !== "" && f.split(/[^\p{L}\p{N}_.@]+/u).some((w) => w.replace(/^@|\.$/g, "") === r.reporter.toLowerCase())))); }
-  /** The decision, by the person who looked. Closing an account waits for a second person. */
-  decide(who: string, id: string, x: { decision: SaDecision; rule: SaReason; facts: string; days?: number }, at: number): SaRes {
+  /** The decision, by the person who looked. Closing an account waits for a second person; so does any other step the desk asks it for (second). */
+  decide(who: string, id: string, x: { decision: SaDecision; rule: SaReason; facts: string; days?: number; second?: boolean }, at: number): SaRes {
     const c = this.find(id); if (!c) return { ok: false, why: "unknown" }; if (c.by !== who || c.decided) return { ok: false, why: "not_yours" };
     if (!(x.decision in SF.decisions)) return { ok: false, why: "decision" };
     const D = SF.decisions[x.decision] as { told: boolean; two_people?: boolean; days?: readonly number[] };
@@ -99,7 +99,7 @@ export class LiveSafety {
     if (D.told && x.facts.trim() === "") return { ok: false, why: "facts" }; if (this.namesReporter(c, x.facts)) return { ok: false, why: "names_reporter" };
     if (D.days ? !D.days.includes(x.days ?? 0) : (x.days ?? 0) !== 0) return { ok: false, why: "days" };
     c.proposed = { decision: x.decision, rule: x.rule, facts: x.facts.trim(), days: x.days ?? 0, by: who };
-    if (D.two_people) { this.log(c, who, "asked_second", at); return { ok: true, id }; }
+    if (D.two_people || x.second) { this.log(c, who, "asked_second", at); return { ok: true, id }; }
     this.settle(c, [who], at); return { ok: true, id };
   }
   /** The second person agrees, or sends it back to be looked at again. */

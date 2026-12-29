@@ -1997,6 +1997,23 @@
    "implemented_by": "identity/automations.py first_paid_listing on LynkFlow (services/flow.py): GuideOffered with the identity check, payout details and publish steps; identity/account.py request_identity_check and partner_identity_answer (cloud only); account-site My Storefront"
   },
   {
+   "id": "goods-check",
+   "area": "Safety",
+   "build_section": 12,
+   "family": "staff",
+   "min_tier": "free",
+   "trigger": "event:OfferPutUp",
+   "action": "Look at every new or changed offer of goods for signs of a copy and open a case when the signs are enough; the offer stays as it is and two people decide",
+   "level": "inform",
+   "assist": null,
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "ts/src/goodscheck.ts run"
+  },
+  {
    "id": "listing-review-notice",
    "area": "Safety",
    "build_section": 12,

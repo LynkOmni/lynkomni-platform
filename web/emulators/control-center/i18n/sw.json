@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "f98d9dacb34e3310fd22446f138b1988172e58d5dc3624f5fc0d7c6c6d78b52c",
+ "source_sha256": "94610542c25fb2e9c76629b7bf331551d5df72aec2bd7e2cfd526b970cca68ff",
  "texts": {
   "adp_alt": "Inaonyesha nini, kwa wasioweza kuona",
   "adp_files": "Picha au video",
@@ -745,6 +745,27 @@
   "sz_x_facts": "Mtengenezaji alituambia kwamba mkoba huu ni bandia.",
   "sz_x_back": "Risiti inaonyesha kwamba mkoba ni halisi.",
   "sz_x_say": "Mkoba ni halisi na nina risiti",
-  "cp_safety": "Usalama"
+  "cp_safety": "Usalama",
+  "gcs_head": "Kile ukaguzi wetu uliona",
+  "gcs_note": "Hizi ni dalili, si ushahidi. Wewe unaamua.",
+  "gcs_brand": "Inatumia jina {name}, na duka hili halipo kwenye orodha ya chapa.",
+  "gcs_copy": "Maneno yake yenyewe yanasema ni nakala.",
+  "gcs_back": "Duka hili limeweka tena tulichoondoa kama nakala.",
+  "gcs_price": "Bei yake iko chini sana ya bei za maduka mengine.",
+  "gcs_picture": "Duka jingine lilionyesha picha ileile mapema.",
+  "gcs_before": "Tuliondoa nakala ya duka hili chini ya mwaka mmoja uliopita.",
+  "gcs_brands": "Chapa zinazolindwa",
+  "gcs_add": "Ongeza chapa",
+  "gcs_name": "Jina la chapa",
+  "gcs_name_hint": "Jina lililo kwenye bidhaa",
+  "gcs_sellers": "Maduka yanayoweza kuiuza",
+  "gcs_sellers_hint": "Majina yao ya utambulisho, kwa koma",
+  "gcs_proof": "Ushahidi kutoka kwa mmiliki",
+  "gcs_proof_hint": "Nambari ya hati",
+  "gcs_stop": "Acha kuilinda",
+  "gcs_year": "Unaisha baada ya mwaka mmoja isipokuwa mmiliki athibitishe tena.",
+  "gcs_e_name": "Andika jina la chapa.",
+  "gcs_e_proof": "Andika nambari ya hati.",
+  "gcs_e_twice": "Chapa hii tayari inalindwa."
  }
 }

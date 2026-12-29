@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "08b0397e745b5299be35730e0db8d26ee431e240c3e4a25d4b7f7a5b0b25d082",
+ "source_sha256": "fce170dce374e6450da7f88181c066c78f441d302a615107c06916cdf17586a8",
  "texts": {
   "mk_accept": "Accepter",
   "mk_add": "Ajouter au panier",
@@ -353,6 +353,8 @@
   "mkd_wants": "L'acheteur souhaite : {what}",
   "mkd_words_few": "Un mot s'affiche seulement après {n} visites.",
   "mk_v_named": "Afficher mon nom avec l'avis",
-  "mk_v_unnamed": "Personne ne voit qui l'a écrit."
+  "mk_v_unnamed": "Personne ne voit qui l'a écrit.",
+  "mk_flag": "Signaler cette offre",
+  "mk_flag_shop": "Signaler cette boutique"
  }
 }

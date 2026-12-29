@@ -23,7 +23,7 @@ class CountrySafety(unittest.TestCase):
         for p in S["places"]:
             self.assertEqual(p["built"], bool(p["file"]), p["where"])
             if p["built"]:
-                self.assertIn("safetyview.js", open(os.path.join(ROOT, p["file"]), encoding="utf-8").read())
+                self.assertIn("reportform.js", open(os.path.join(ROOT, p["file"]), encoding="utf-8").read())
 
 
 if __name__ == "__main__":

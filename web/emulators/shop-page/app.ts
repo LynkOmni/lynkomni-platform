@@ -43,11 +43,14 @@ import { ckPageHtml, ktIssuersHtml, ktReportHtml } from "../../../ts/src/checkpa
 import type { KtLook } from "../../../ts/src/checkpage.js";
 import { CkScan } from "../../../ts/src/scanview.js";
 import type { KtIssuer, KtPage } from "../../../ts/src/checktrustlive.js";
+import { LiveSafety } from "../../../ts/src/safetylive.js";
+import { newSfForm, reportAct, reportFormHtml, reportInput, reportOnline } from "../../../ts/src/reportform.js";
+import type { RfState, SfLook } from "../../../ts/src/reportform.js";
 import { watchNames } from "../../../ts/src/names.js";
 import { DeviceKeyboard } from "../../../ts/src/keyboard.js";
 
 declare const DATA: Build & { deliveryShareBps: number; slugs: Record<string, Record<string, string>> };
-const SAMPLES = ["home", "check", "check_answer", "check_name", "check_bad", "check_empty", "check_issuer", "check_issuers", "check_no_issuer", "check_tell", "search", "nothing_found", "category", "item", "out_of_stock", "shop", "compare", "compare_full", "basket", "basket_empty", "basket_split", "receive", "receive_delivery", "too_far", "pay_review", "pay_waiting", "pay_done", "pay_failed", "ordered", "run_accepted", "run_way", "run_code", "run_cash", "run_failed", "saved", "saved_empty", "saved_two", "saved_shared", "list_opened", "again", "again_empty", "ask", "ask_found", "ask_each", "ask_over", "ask_lost", "ask_again", "ask_put", "ask_item", "ask_silent", "ask_report", "look", "look_code", "look_alike", "look_none", "look_bad", "order", "order_offer", "order_support", "order_cash_back", "report", "report_missing", "return_item", "review", "review_contact", "review_pictures", "review_refused", "picture", "repeat", "regular", "regular_waiting"] as const;
+const SAMPLES = ["home", "check", "check_answer", "check_name", "check_bad", "check_empty", "check_issuer", "check_issuers", "check_no_issuer", "check_tell", "search", "nothing_found", "category", "item", "flag_offer", "flag_danger", "flag_sent", "flag_offline", "flag_shop", "out_of_stock", "shop", "compare", "compare_full", "basket", "basket_empty", "basket_split", "receive", "receive_delivery", "too_far", "pay_review", "pay_waiting", "pay_done", "pay_failed", "ordered", "run_accepted", "run_way", "run_code", "run_cash", "run_failed", "saved", "saved_empty", "saved_two", "saved_shared", "list_opened", "again", "again_empty", "ask", "ask_found", "ask_each", "ask_over", "ask_lost", "ask_again", "ask_put", "ask_item", "ask_silent", "ask_report", "look", "look_code", "look_alike", "look_none", "look_bad", "order", "order_offer", "order_support", "order_cash_back", "report", "report_missing", "return_item", "review", "review_contact", "review_pictures", "review_refused", "picture", "repeat", "regular", "regular_waiting"] as const;
 type Sample = (typeof SAMPLES)[number];
 const S: PanelState & { ticks: number } = { online: true, fail: false, type: "shop", tier: "free", country: "", realUser: false, practice: false, dark: false, lang: "en", ticks: 0 };
 const M: MkState = mkStart();
@@ -109,7 +112,7 @@ function world(): MkWorld {
     ],
     offers: P.far ? [] : [{ id: "partner-1", verified: true, fee: unit(2.5), minutes: 25, stars: 47 }, { id: "partner-2", verified: true, fee: unit(2), minutes: 70, stars: null }] };
 }
-const look = (): MkLook => ({ t, esc, icon: (id) => icon(id), lang: W.htmlLang(), money: (n) => C.money(n), num: (n, d = 0) => new Intl.NumberFormat(W.htmlLang(), { minimumFractionDigits: d, maximumFractionDigits: d }).format(n), btn: { primary: "primary", secondary: "secondary" }, searchHint: t("p_rice"), listHint: t("mk_g_groceries"), amountHint: hintFor("amount", t, W.htmlLang()) });
+const look = (): MkLook => ({ t, esc, icon: (id) => icon(id), lang: W.htmlLang(), money: (n) => C.money(n), num: (n, d = 0) => new Intl.NumberFormat(W.htmlLang(), { minimumFractionDigits: d, maximumFractionDigits: d }).format(n), btn: { primary: "primary", secondary: "secondary" }, searchHint: t("p_rice"), listHint: t("mk_g_groceries"), amountHint: hintFor("amount", t, W.htmlLang()), report: () => reportHtml() });
 /** Digits in any of the page's scripts, one decimal mark, whole minor units; null for anything else. */
 function parse(text: string): number | null {
   const plain = text.trim().replace(/\p{Nd}/gu, (d) => { let z = d.codePointAt(0)!; while (/\p{Nd}/u.test(String.fromCodePoint(z - 1)) && d.codePointAt(0)! - z < 9) z--; return String(d.codePointAt(0)! - z); }).replace(/[٫,]/g, ".");
@@ -191,6 +194,19 @@ function checkBody(): string {
   const s = world().shops.find((x) => x.id === (P.check as { shop: string }).shop)!;
   return `${told}${ckPageHtml(l, { business: s.name, handle: s.handle, ...(TRUST[s.id] ?? { marks: [], issuer: null }) }, CKS, s.avatarHtml)}<div class="kt-acts"><button type="button" class="secondary" data-act="mk:shop:${esc(s.id)}">${icon("ui-cart")}<span>${esc(s.name)}</span></button></div>`;
 }
+/** Reports go to LynkSafety (the sandbox here; the cloud's desk is ts/src/safetydesk.ts). Nobody at the shop ever learns who reported. */
+const SAFE = new LiveSafety([], () => publicId("RPT"), (code) => `LO${code}-`), RF: RfState = { account: "grace.k", now: 0, online: true, form: newSfForm(), waiting: [] };
+const emergency = (): { country: string; numbers: readonly string[] } => { const p = C.pack(); let name = p.name; try { name = new Intl.DisplayNames([W.htmlLang()], { type: "region" }).of(p.code) ?? p.name; } catch { /* the pack's own name */ } return { country: name, numbers: p.em ?? [] }; };
+const sflook = (): SfLook => ({ t, esc, lang: W.htmlLang(), emergency: emergency(), when: (at) => new Intl.DateTimeFormat(C.locale(), { weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }).format(at * 60_000) });
+function reportHtml(): string {
+  const p = M.place; if (p.at !== "flag") return ""; RF.now = Math.floor(Date.now() / 60_000); RF.online = S.online;
+  const w = world(), x = w.listings.find((y) => y.id === p.id), shop = w.shops.find((y) => y.id === (x?.shop ?? p.id));
+  if (RF.form.attached?.ref !== p.id) RF.form = newSfForm({ kind: p.what, ref: p.id, label: x?.name ?? shop?.name ?? "", owner: shop?.handle ?? "", lang: S.lang });
+  if (reportOnline(SAFE, RF)) reported();
+  return reportFormHtml(sflook(), RF.form, { ...RF, titled: true });
+}
+/** The cloud hears what was reported and why, never the words or who. */
+const reported = (): void => { const c = SAFE.cases.at(-1); if (c) LOG.emit("ListingReported", { report_id: RF.form.sent, about: c.target.ref, reason: c.reason }, "server"); };
 function body(): string {
   if (P.check) return checkBody();
   const w = world();
@@ -223,6 +239,7 @@ function draw(): void {
 }
 function act(a: string): void {
   const [k = "", ...rest] = a.split(":"), v = rest.join(":");
+  if (k === "sfr") { const at = RF.form.attached; if (reportAct(SAFE, RF, a)) { if (v === "again" && at) RF.form = newSfForm(at); if (v === "send" && RF.form.sent) { clearDraft("safety:new"); if (S.online) reported(); } } draw(); return; }
   if (k === "notify") P.notified = true;
   if (k === "ck") {
     P.tell = v === "report" && !P.tell; const [w = "", id = ""] = v.split(":");
@@ -267,6 +284,10 @@ function load(k: Sample): void {
   if (k === "category") go({ at: "category", id: "pantry" });
   if (k === "item" || k === "out_of_stock") go({ at: "item", id: ID[k === "item" ? "rice" : "soap"]! });
   if (k === "shop") go({ at: "shop", id: "kitchen" });
+  if (k.startsWith("flag_")) {
+    go(k === "flag_shop" ? { at: "flag", what: "shop", id: "kitchen" } : { at: "flag", what: "offer", id: ID["headphones"]! }); RF.form = newSfForm(); RF.waiting = []; reportHtml();
+    if (k === "flag_danger") RF.form.reason = "danger"; if (k === "flag_sent" || k === "flag_offline") { RF.form.reason = "counterfeit"; if (k === "flag_offline") RF.form.sent = "queued"; else act("sfr:send"); }
+  }
   if (k.startsWith("check")) { P.check = k === "check_issuers" || k === "check_no_issuer" ? "issuers" : { shop: k === "check_empty" ? "corner" : k === "check_issuer" ? "music" : "kitchen" }; if (k === "check_no_issuer") P.find = "zzzz"; if (k === "check_answer") CKS.act("try:real"); if (k === "check_name") CKS.act("try:name"); if (k === "check_bad") CKS.act("try:recalled"); if (k === "check_tell") P.tell = true; }
   if (k === "compare") { M.compare = [ID["rice"]!, ID["oil"]!, ID["headphones"]!]; go({ at: "compare" }); }
   if (k === "compare_full") { M.compare = [ID["rice"]!, ID["oil"]!, ID["headphones"]!, ID["chicken"]!]; mkAct(M, world(), `compare:${ID["book"]}`); }
@@ -346,10 +367,11 @@ function main(): void {
     if ((e.target as HTMLElement).dataset["file"] === "mk:pic") { const i = e.target as HTMLInputElement, f = i.files?.[0]; if (f) pfRead("review_photo", f, f.name, prints(), chosen); i.value = ""; return; }
     const el = e.target as HTMLInputElement, a = el.dataset["act"] ?? "", f = el.dataset["in"] ?? "";
     if (a.startsWith("toggle:payway:")) { P.way = a.slice(14); draw(); } else if (a.startsWith("toggle:")) act(a.slice(7));
+    else if (f.startsWith("sfr:") && (el.tagName === "SELECT" || el.type === "checkbox")) { if (reportInput(RF, f, el.value, el.checked)) draw(); }
     else if (f === "ck:kind") { P.kind = el.value; draw(); }
     else if (f.startsWith("mk:") && el.tagName === "SELECT" && mkInput(M, f.slice(3), el.value, parse)) draw();
   });
-  $("#screen").addEventListener("input", (e) => { const el = e.target as HTMLInputElement, f = el.dataset["in"] ?? ""; if (f.startsWith("ck:scan:")) CKS.input(f.slice(8), el.value); if (f === "ck:find") { P.find = el.value; ktList(); } if (f.startsWith("mk:") && el.tagName !== "SELECT") mkInput(M, f.slice(3), el.value, parse); });   // typing never redraws: nothing typed is lost
+  $("#screen").addEventListener("input", (e) => { const el = e.target as HTMLInputElement, f = el.dataset["in"] ?? ""; if (f.startsWith("sfr:") && el.tagName === "TEXTAREA") reportInput(RF, f, el.value, false); if (f.startsWith("ck:scan:")) CKS.input(f.slice(8), el.value); if (f === "ck:find") { P.find = el.value; ktList(); } if (f.startsWith("mk:") && el.tagName !== "SELECT") mkInput(M, f.slice(3), el.value, parse); });   // typing never redraws: nothing typed is lost
   $("#screen").addEventListener("keydown", (e) => { if ((e as KeyboardEvent).key === "Enter" && (e.target as HTMLElement).tagName !== "TEXTAREA" && ["mk:query", "mk:price"].includes((e.target as HTMLElement).dataset["in"] ?? "")) act("mk:search"); });
   $("#screen").addEventListener("keydown", (e) => { const f = (e.target as HTMLElement).dataset["in"] ?? ""; if ((e as KeyboardEvent).key !== "Enter" || !/^mk:h_(text$|q:)/.test(f)) return; e.preventDefault(); act(f === "mk:h_text" ? "mk:h_ask" : f.replace("mk:h_q:", "mk:h_item:")); });   // Enter asks; it never adds a line
   $("#panel").addEventListener("change", (e) => { panelChange(e.target as HTMLSelectElement, S, DATA) && panel(); draw(); fitToWidth($("#rig"), S.turn === "sideways" ? 800 : Number($("#rig").dataset["width"]) || 400); });

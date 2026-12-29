@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "f98d9dacb34e3310fd22446f138b1988172e58d5dc3624f5fc0d7c6c6d78b52c",
+ "source_sha256": "94610542c25fb2e9c76629b7bf331551d5df72aec2bd7e2cfd526b970cca68ff",
  "texts": {
   "adp_alt": "Ce qu'on y voit, pour les personnes qui ne peuvent pas voir",
   "adp_files": "Photo ou vidéo",
@@ -745,6 +745,27 @@
   "sz_x_facts": "Le fabricant nous a dit que ce sac est une copie.",
   "sz_x_back": "Le reçu montre que le sac est authentique.",
   "sz_x_say": "Le sac est authentique et j'ai le reçu",
-  "cp_safety": "Sécurité"
+  "cp_safety": "Sécurité",
+  "gcs_head": "Ce que notre contrôle a vu",
+  "gcs_note": "Ce sont des indices, pas des preuves. Vous décidez.",
+  "gcs_brand": "L'offre utilise le nom {name}, et cette boutique n'est pas sur la liste de la marque.",
+  "gcs_copy": "Ses propres mots disent que c'est une copie.",
+  "gcs_back": "Cette boutique a remis en ligne ce que nous avions retiré comme copie.",
+  "gcs_price": "Son prix est très inférieur à celui des autres boutiques.",
+  "gcs_picture": "Une autre boutique a montré la même image avant.",
+  "gcs_before": "Nous avons retiré une copie de cette boutique il y a moins d'un an.",
+  "gcs_brands": "Marques protégées",
+  "gcs_add": "Ajouter une marque",
+  "gcs_name": "Nom de la marque",
+  "gcs_name_hint": "Le nom sur le produit",
+  "gcs_sellers": "Boutiques qui peuvent la vendre",
+  "gcs_sellers_hint": "Leurs identifiants, avec des virgules",
+  "gcs_proof": "Preuve du propriétaire",
+  "gcs_proof_hint": "Le numéro du document",
+  "gcs_stop": "Ne plus la protéger",
+  "gcs_year": "La protection prend fin après un an, sauf si le propriétaire la prouve de nouveau.",
+  "gcs_e_name": "Écrivez le nom de la marque.",
+  "gcs_e_proof": "Écrivez le numéro du document.",
+  "gcs_e_twice": "Cette marque est déjà protégée."
  }
 }

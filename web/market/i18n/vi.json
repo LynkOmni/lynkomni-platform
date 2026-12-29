@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "08b0397e745b5299be35730e0db8d26ee431e240c3e4a25d4b7f7a5b0b25d082",
+ "source_sha256": "fce170dce374e6450da7f88181c066c78f441d302a615107c06916cdf17586a8",
  "texts": {
   "mk_accept": "Chấp nhận",
   "mk_add": "Thêm vào giỏ",
@@ -353,6 +353,8 @@
   "mkd_up": "Nhiều hơn trước {n}%",
   "mkd_visits": "Lượt xem: {n}",
   "mkd_wants": "Người mua muốn: {what}",
-  "mkd_words_few": "Một từ chỉ hiện sau {n} lượt xem."
+  "mkd_words_few": "Một từ chỉ hiện sau {n} lượt xem.",
+  "mk_flag": "Báo cáo mặt hàng này",
+  "mk_flag_shop": "Báo cáo cửa hàng này"
  }
 }

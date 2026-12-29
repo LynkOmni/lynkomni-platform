@@ -4,6 +4,7 @@
 import { SAFETY_RULES } from "./safety.generated.js";
 import { saReasons } from "./safetylive.js";
 import type { SaCase, SaDecision, SaMeasure, SaReason, SaRes, SaThing } from "./safetylive.js";
+import { szTwo } from "./safetydesk.js";
 import type { SafetyDesk } from "./safetydesk.js";
 import { SZ_DO, SZ_WHY, szYearHtml } from "./safetyyear.js";
 import { noticeHtml } from "./errorbox.js";
@@ -26,7 +27,7 @@ function szHead(D: SafetyDesk, L: SzLook, c: SaCase, at: number): string {
   return `<h2 data-names="off">${esc(szName(L, c))}</h2><p class="cc-meta"><span class="cc-chip">${esc(t(SZ_THING[c.target.kind]))}</span><strong>${esc(t(SZ_WHY[c.reason]))}</strong>${c.looked === null ? `<span>${esc(t("crv_due", { when: L.when(c.due) }))}</span>` : ""}${n ? `<span>${esc(t("crv_s_reported", { n: szNum(L, n) }))}</span>` : ""}</p>
     ${late ? noticeHtml(t, { level: "warning", text: t("crv_late"), how: t("cp_look") }) : ""}${b ? `<p>${esc(t("sz_body", { name: b.name }))}</p>` : ""}${held ? `<p><strong>${esc(t(SZ_MEANWHILE[held]))}</strong> · ${esc(t("sz_until", { when: L.when(c.interim!.to) }))}</p>` : ""}`;
 }
-function szCase(D: SafetyDesk, L: SzLook, st: SzView, c: SaCase, me: string, at: number): string {
+function szCase(D: SafetyDesk, L: SzLook, st: SzView, c: SaCase, me: string, at: number, seen: string): string {
   const { t, esc } = L, wrote = D.live.reports.filter((r) => r.case === c.id && r.text !== ""), mine = c.by === me, p = c.proposed, days = st.decision === "limit";
   const outside = (SAFETY_RULES.things[c.target.kind] as { outside?: boolean }).outside === true, may = (SAFETY_RULES.interim.urgency as readonly string[]).includes(c.urgency) && !c.interim ? SAFETY_RULES.interim.measures.filter((m) => (SAFETY_RULES.interim.for[m] as readonly string[]).includes(c.target.kind)) : [];
   const all = (Object.keys(SAFETY_RULES.decisions) as SaDecision[]).filter((d) => !outside || d === "no_action");
@@ -34,22 +35,23 @@ function szCase(D: SafetyDesk, L: SzLook, st: SzView, c: SaCase, me: string, at:
     : !mine ? `${c.by ? `<p>${esc(L.person(c.by))}</p>` : ""}<div class="cc-acts">${szBtn(L, "take", "sz_take", "btn")}</div>`
     : `${may.length ? `<h3>${esc(t("sz_meanwhile"))}</h3><div class="cc-acts">${may.map((m) => szBtn(L, `hold:${m}`, SZ_MEANWHILE[m])).join("")}</div>` : ""}
       <div class="cc-form">${szPick(L, "szDo", "sz_decision", "decision", st.decision, [{ id: "", label: t("crv_choose") }, ...all.map((d) => ({ id: d, label: t(SZ_DO[d]) }))], "steps")}${st.decision && st.decision !== "no_action" ? szPick(L, "szRule", "sz_rule", "rule", st.rule || c.reason, menuOrder(saReasons(c.target.kind).map((r) => ({ id: r, label: t(SZ_WHY[r]) })), L.lang)) : ""}${days ? szPick(L, "szDays", "ctv_days", "days", st.days, SAFETY_RULES.decisions.limit.days.map((d) => ({ id: `${d}`, label: szNum(L, d) })), "time_size") : ""}</div>
-      ${st.decision && st.decision !== "no_action" ? `${szBox(L, "szFacts", "sz_facts", "facts", st.facts, "sz_x_facts")}<p class="cc-small">${esc(t("lrv_told"))}${st.decision === "close_account" ? ` ${esc(t("ctv_second"))}` : ""}</p>` : ""}<div class="cc-acts">${szBtn(L, "decide", "cc_save", "btn")}</div>`;
-  return `<section class="cc-block">${szHead(D, L, c, at)}${wrote.length ? `<h3>${esc(t("sz_wrote"))}</h3><ul class="cc-log" data-order="fixed" data-why="time_size">${wrote.map((r) => `<li data-names="off">${esc(r.text)}</li>`).join("")}</ul>` : ""}${what}</section>`;
+      ${st.decision && st.decision !== "no_action" ? `${szBox(L, "szFacts", "sz_facts", "facts", st.facts, "sz_x_facts")}<p class="cc-small">${esc(t("lrv_told"))}${st.decision === "close_account" || szTwo(c, { decision: st.decision, rule: st.rule || c.reason }) ? ` ${esc(t("ctv_second"))}` : ""}</p>` : ""}<div class="cc-acts">${szBtn(L, "decide", "cc_save", "btn")}</div>`;
+  return `<section class="cc-block">${szHead(D, L, c, at)}${seen}${wrote.length ? `<h3>${esc(t("sz_wrote"))}</h3><ul class="cc-log" data-order="fixed" data-why="time_size">${wrote.map((r) => `<li data-names="off">${esc(r.text)}</li>`).join("")}</ul>` : ""}${what}</section>`;
 }
 function szAppeal(D: SafetyDesk, L: SzLook, st: SzView, c: SaCase, me: string): string {
   const { t, esc } = L, s = c.statement!, part = c.decided!.by.includes(me) || c.interim?.by === me;
   return `<section class="cc-block"><h2 data-names="off">${esc(szName(L, c))}</h2><p><strong>${esc(t(SZ_DO[s.decision]))}</strong> · ${esc(t(SZ_WHY[s.rule]))}</p><p data-names="off">${esc(s.facts)}</p><h3>${esc(t("sz_they_say"))}</h3><p data-names="off">${esc(c.appeal!.text)}</p>
     ${part ? `<p>${esc(t("ctv_second"))}</p>` : `${szBox(L, "szWhy", "crv_reason", "why", st.why, "sz_x_back")}<div class="cc-acts">${szBtn(L, "restore", "sz_put_back", "btn")}${szBtn(L, "keep", "sz_stays")}</div>`}</section>`;
 }
-export function safetyDeskHtml(D: SafetyDesk, L: SzLook, st: SzView, me: string, at: number): string {
+/** seen: what LynkOmni's own check saw about a case (ts/src/goodscheckview.ts); more: what stands under the desk. */
+export function safetyDeskHtml(D: SafetyDesk, L: SzLook, st: SzView, me: string, at: number, seen: (id: string) => string = () => "", more = ""): string {
   const { t, esc } = L, q = D.queue(me), again = D.appeals(me), lead = D.lead(me), wait = D.years.find((y) => y.day === null), shown = D.publicYears()[0], last = new Date(at * 60_000).getUTCFullYear() - 1, open = q.find((c) => c.id === st.open) ?? q[0];
   const item = (c: SaCase): string => `<li><button type="button" class="cc-item" data-act="szd:open:${esc(c.id)}" aria-current="${c.id === open?.id}"><strong data-names="off">${esc(szName(L, c))}</strong><span>${esc(t(SZ_WHY[c.reason]))}</span></button></li>`;
   const work = D.desks(me).length ? `<div class="cc-grid"><div class="cc-side"><h2 class="hd-h">${esc(t("sz_first"))}</h2>${q.length ? `<ul class="cc-list" data-order="fixed" data-why="safety">${q.map(item).join("")}</ul>` : `<p class="cc-empty">${esc(t("cc_none"))}</p>`}</div>
-    <div class="cc-main">${open ? szCase(D, L, st, open, me, at) : ""}${again.length ? `<h2 class="hd-h">${esc(t("lrv_b_again"))}</h2>${again.map((c) => szAppeal(D, L, st, c, me)).join("")}` : ""}</div></div>` : "";
+    <div class="cc-main">${open ? szCase(D, L, st, open, me, at, seen(open.id)) : ""}${again.length ? `<h2 class="hd-h">${esc(t("lrv_b_again"))}</h2>${again.map((c) => szAppeal(D, L, st, c, me)).join("")}` : ""}</div></div>` : "";
   const bodies = D.bodyFigures(), box = lead ? `${bodies.length ? `<section class="cc-block"><h2>${esc(t("sz_bodies"))}</h2><ul class="cc-rows">${bodies.map((b) => `<li data-names="off"><span>${esc(b.body.name)}</span><span>${esc(b.decided < SAFETY_RULES.totals.hide_below ? t("cp_few") : t("sz_right", { n: szNum(L, b.right), of: szNum(L, b.decided) }))}</span>${b.look ? `<strong>${esc(t("cp_look"))}</strong>` : ""}</li>`).join("")}</ul></section>` : ""}` : "";
   const year = lead || !D.desks(me).length ? `<section class="cc-block"><h2>${esc(t("sz_year"))}</h2>${wait ? `${szYearHtml(L, wait)}<p>${esc(t("ctv_draft"))}</p><p>${esc(t("ctv_approvals", { n: szNum(L, wait.yes.length) }))}</p>${wait.yes.includes(me) ? `<p>${esc(t("ctv_second"))}</p>` : `<div class="cc-acts">${szBtn(L, `year_yes:${wait.year}`, "ctv_yes", "btn")}</div>`}` : shown ? szYearHtml(L, shown) : `<p class="cc-empty">${esc(t("cc_none"))}</p>`}${lead && !wait && !(shown && shown.year === last) ? `<div class="cc-acts">${szBtn(L, `year:${last}`, "sz_make")}</div>` : ""}<p class="cc-small">${esc(t("cp_min", { n: szNum(L, SAFETY_RULES.totals.hide_below) }))}</p></section>` : "";
-  return `${st.msg ? `<div class="cc-msg">${noticeHtml(t, st.msg)}</div>` : ""}${work}${box}${year}`;
+  return `${st.msg ? `<div class="cc-msg">${noticeHtml(t, st.msg)}</div>` : ""}${work}${more}${box}${year}`;
 }
 export function safetyDeskInput(st: SzView, k: string, v: string): "chosen" | "typed" | "" {
   if (!k.startsWith("szd:")) return ""; const w = k.slice(4);

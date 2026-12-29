@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "f98d9dacb34e3310fd22446f138b1988172e58d5dc3624f5fc0d7c6c6d78b52c",
+ "source_sha256": "94610542c25fb2e9c76629b7bf331551d5df72aec2bd7e2cfd526b970cca68ff",
  "texts": {
   "adp_alt": "Ce arată, pentru cei care nu pot vedea",
   "adp_files": "Fotografie sau video",
@@ -745,6 +745,27 @@
   "sz_x_facts": "Producătorul ne-a spus că această geantă este o copie.",
   "sz_x_back": "Bonul arată că geanta este autentică.",
   "sz_x_say": "Geanta este autentică și am bonul",
-  "cp_safety": "Siguranță"
+  "cp_safety": "Siguranță",
+  "gcs_head": "Ce a văzut verificarea noastră",
+  "gcs_note": "Acestea sunt indicii, nu dovezi. Dumneavoastră decideți.",
+  "gcs_brand": "Folosește numele {name}, iar acest magazin nu este pe lista mărcii.",
+  "gcs_copy": "Chiar textul ei spune că este o copie.",
+  "gcs_back": "Acest magazin a pus din nou ceea ce am eliminat ca fiind o copie.",
+  "gcs_price": "Prețul este mult sub cel cerut de alte magazine.",
+  "gcs_picture": "Alt magazin a arătat mai întâi aceeași imagine.",
+  "gcs_before": "Am eliminat o copie a acestui magazin cu mai puțin de un an în urmă.",
+  "gcs_brands": "Mărci protejate",
+  "gcs_add": "Adăugați o marcă",
+  "gcs_name": "Numele mărcii",
+  "gcs_name_hint": "Numele de pe produs",
+  "gcs_sellers": "Magazine care o pot vinde",
+  "gcs_sellers_hint": "Numele lor de utilizator, cu virgule",
+  "gcs_proof": "Dovada proprietarului",
+  "gcs_proof_hint": "Numărul documentului",
+  "gcs_stop": "Opriți protecția",
+  "gcs_year": "Se încheie după un an, dacă proprietarul nu dovedește din nou.",
+  "gcs_e_name": "Scrieți numele mărcii.",
+  "gcs_e_proof": "Scrieți numărul documentului.",
+  "gcs_e_twice": "Această marcă este deja protejată."
  }
 }

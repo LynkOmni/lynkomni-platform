@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-nXj+fptzkyZQAN4y6lKGhkx5vWdTdVZoQZ2uabTdqwI='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-AlULn1htu/7m9uKb4jGfwU2WRju2eUHGiJOfzs+zM8Q='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Safety Page</title>
 <meta name="description" content="Interactive emulator of the safety page: one report form for everything, danger first, and decisions explained with a way to ask for another look.">
@@ -1296,6 +1296,26 @@ input::placeholder, textarea::placeholder { font-style: italic; }
 .al-list { display: flex; flex-direction: column; gap: 10px; }
 .al-list .al-count { margin: 0; font-weight: 700; }
 
+/* The one report form (ts/src/reportform.ts). Text on a tinted box is always the primary text colour. */
+.sfr-card, .sfr-sec { display: flex; flex-direction: column; gap: 10px; }
+.sfr-card { padding: 14px; border-radius: var(--radius-card); background: var(--bg-surface); border: 1px solid var(--border-subtle); }
+.sfr-card h2, .sfr-sec h2 { margin: 0; font: 700 16px var(--font-heading); color: var(--brand-ink); overflow-wrap: anywhere; }
+.sfr-card h3 { margin: 0; font: 700 15px var(--font-heading); color: var(--text-primary); overflow-wrap: anywhere; }
+.sfr-card p, .sfr-sec p { margin: 0; color: var(--text-primary); overflow-wrap: anywhere; }
+.sfr-card .sfr-note, .sfr-sec .sfr-note { font-size: 13px; }
+.sfr-field { display: flex; flex-direction: column; gap: 6px; font: 600 14px var(--font-body); color: var(--text-primary); min-width: 0; }
+.sfr-field textarea, .sfr-field input { padding: 10px 12px; border-radius: var(--radius-control); border: 1px solid var(--border-input); background: var(--bg-surface); color: var(--text-primary); font: 400 16px/1.4 var(--font-body); inline-size: 100%; box-sizing: border-box; }
+.sfr-field input, .sfr-field select { min-height: 48px; inline-size: 100%; }
+.sfr-field textarea { min-height: 84px; resize: vertical; }
+.sfr-tick { display: flex; align-items: center; gap: 10px; min-height: 44px; color: var(--text-primary); font: 500 14px/1.35 var(--font-body); }
+.sfr-tick input { flex: none; inline-size: 22px; block-size: 22px; margin: 0; accent-color: var(--brand-primary); }
+.sfr-tick span { min-width: 0; overflow-wrap: anywhere; }
+.sfr-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+.sfr-btns a.sfr-call { display: inline-flex; align-items: center; text-decoration: none; }
+.sfr-btns button, .sfr-btns a.sfr-call { min-height: 44px; padding: 8px 14px; border-radius: var(--radius-control); border: 1px solid var(--border-input); background: var(--bg-surface); color: var(--text-primary); font: 600 14px var(--font-body); cursor: pointer; overflow-wrap: anywhere; text-align: start; }
+.sfr-btns button.sfr-primary, .sfr-btns a.sfr-primary { background: var(--brand-primary); border-color: var(--brand-primary); color: var(--on-brand); }
+.sfr-btns button:focus-visible, .sfr-q:focus-visible, .sfr-btns a:focus-visible, .sfr-field textarea:focus-visible, .sfr-field input:focus-visible, .sfr-tick input:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
+
 /* The safety page in a phone browser: an original LynkOmni phone body. Every colour is a design token. */
 .phone { width: 380px; height: 780px; border-radius: 52px; padding: 16px; position: relative; background: linear-gradient(160deg, var(--device-shell-edge), var(--device-shell) 30%, var(--device-glass)); box-shadow: 0 30px 60px -24px color-mix(in srgb, var(--device-glass) 60%, transparent); }
 .notch { position: absolute; top: 24px; left: 50%; width: 90px; height: 22px; margin-left: -45px; border-radius: var(--radius-control); background: var(--device-glass); z-index: 2; }
@@ -1327,23 +1347,6 @@ input::placeholder, textarea::placeholder { font-style: italic; }
 .twait { display: flex; flex-direction: column; gap: 14px; }
 
 /* LynkSafety (ts/src/safetyview.ts). Text on a tinted box is always the primary text colour. */
-.sfr-card, .sfr-sec { display: flex; flex-direction: column; gap: 10px; }
-.sfr-card { padding: 14px; border-radius: var(--radius-card); background: var(--bg-surface); border: 1px solid var(--border-subtle); }
-.sfr-card h2, .sfr-sec h2 { margin: 0; font: 700 16px var(--font-heading); color: var(--brand-ink); overflow-wrap: anywhere; }
-.sfr-card h3 { margin: 0; font: 700 15px var(--font-heading); color: var(--text-primary); overflow-wrap: anywhere; }
-.sfr-card p, .sfr-sec p { margin: 0; color: var(--text-primary); overflow-wrap: anywhere; }
-.sfr-card .sfr-note, .sfr-sec .sfr-note { font-size: 13px; }
-.sfr-field { display: flex; flex-direction: column; gap: 6px; font: 600 14px var(--font-body); color: var(--text-primary); min-width: 0; }
-.sfr-field textarea, .sfr-field input { padding: 10px 12px; border-radius: var(--radius-control); border: 1px solid var(--border-input); background: var(--bg-surface); color: var(--text-primary); font: 400 16px/1.4 var(--font-body); inline-size: 100%; box-sizing: border-box; }
-.sfr-field input, .sfr-field select { min-height: 48px; inline-size: 100%; }
-.sfr-field textarea { min-height: 84px; resize: vertical; }
-.sfr-tick { display: flex; align-items: center; gap: 10px; min-height: 44px; color: var(--text-primary); font: 500 14px/1.35 var(--font-body); }
-.sfr-tick input { flex: none; inline-size: 22px; block-size: 22px; margin: 0; accent-color: var(--brand-primary); }
-.sfr-tick span { min-width: 0; overflow-wrap: anywhere; }
-.sfr-btns { display: flex; flex-wrap: wrap; gap: 8px; }
-.sfr-btns a.sfr-call { display: inline-flex; align-items: center; text-decoration: none; }
-.sfr-btns button, .sfr-btns a.sfr-call { min-height: 44px; padding: 8px 14px; border-radius: var(--radius-control); border: 1px solid var(--border-input); background: var(--bg-surface); color: var(--text-primary); font: 600 14px var(--font-body); cursor: pointer; overflow-wrap: anywhere; text-align: start; }
-.sfr-btns button.sfr-primary, .sfr-btns a.sfr-primary { background: var(--brand-primary); border-color: var(--brand-primary); color: var(--on-brand); }
 .sfr-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; border: 1px solid var(--border-subtle); border-radius: var(--radius-card); background: var(--bg-surface); overflow: hidden; }
 .sfr-row { padding: 10px 12px; display: flex; flex-direction: column; gap: 4px; font-size: 14px; color: var(--text-primary); overflow-wrap: anywhere; }
 .sfr-help + .sfr-help { border-block-start: 1px solid var(--border-subtle); }
@@ -1354,7 +1357,6 @@ input::placeholder, textarea::placeholder { font-style: italic; }
 .sfr-step { font-weight: 600; color: var(--brand-ink); }
 .sfr-id { font-size: 12px; color: var(--text-secondary); text-align: start; }
 [dir="rtl"] .sfr-id { text-align: end; }
-.sfr-btns button:focus-visible, .sfr-q:focus-visible, .sfr-btns a:focus-visible, .sfr-field textarea:focus-visible, .sfr-field input:focus-visible, .sfr-tick input:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
 .sfr-art .ra-easy { margin: 10px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px; font-size: 18px; line-height: 1.6; }
 .sfr-art .ra-easy li { overflow-wrap: anywhere; }
 .sfr-art button[aria-pressed="true"] { background: var(--brand-subtle); border-color: var(--brand-ink); }
@@ -7908,7 +7910,7 @@ function turnDevice(reg, o, refit) {
 }
 
 // ---- ts/src/safety.generated.js
-const SAFETY_RULES = { "version": 1, "agreed": "2026-12-23 (build section 6, lane M2; leaders register entry safety; blueprint 67.14, 68.14, 69.14 and 72.9)", "rule": "LynkSafety takes every report about something unsafe, false or unfair through one form. The thing reported is attached by its number, never typed again. Danger to a person goes first and LynkOmni says plainly that it is not an emergency service. A report is never an accusation: a person looks, decides from a fixed list with the rule and the facts, and closing an account needs two people. The person affected is told what was decided, why, who found it and how to ask for another look; a different person answers that. The reporter is never shown to the other side.", "things": { "offer": { "id": "LST" }, "shop": {}, "advert": {}, "message": { "id": "CNV" }, "review": { "id": "REV" }, "job": {}, "property": {}, "profile": {}, "email": { "outside": true }, "page": { "outside": true } }, "things_rule": "id: the code of the identifier the thing carries (core/ids.py). outside: not on LynkOmni, so there is nobody to tell and nothing to hide; it goes to the security desk. A new kind of thing joins here first.", "reasons": { "danger": { "urgency": "now", "desk": "safety" }, "child": { "urgency": "now", "desk": "safety" }, "threat": { "urgency": "now", "desk": "safety" }, "sexual": { "urgency": "soon", "desk": "safety" }, "hate": { "urgency": "soon", "desk": "safety" }, "scam": { "urgency": "soon", "desk": "security" }, "fake": { "urgency": "soon", "desk": "security" }, "privacy": { "urgency": "soon", "desk": "safety" }, "job_fee": { "urgency": "soon", "desk": "security", "only": ["job", "message"] }, "pay_outside": { "urgency": "soon", "desk": "security", "not": ["email", "page"] }, "illegal": { "urgency": "soon", "desk": "safety", "not": ["email", "page", "message"] }, "counterfeit": { "urgency": "usual", "desk": "safety", "only": ["offer", "shop", "advert"] }, "copying": { "urgency": "usual", "desk": "legal", "not": ["email", "message"] }, "unfair": { "urgency": "usual", "desk": "safety", "not": ["email", "page"] }, "untrue": { "urgency": "usual", "desk": "safety" }, "spam": { "urgency": "usual", "desk": "safety" }, "other": { "urgency": "usual", "desk": "safety" } }, "first_look_minutes": { "now": 60, "soon": 1440, "usual": 4320 }, "first_look_note": "Proposed values in clock minutes, day and night, not yet approved by the owner; never advertised until they are.", "text_max": 2000, "interim": { "measures": ["hide_from_search", "pause_orders"], "for": { "hide_from_search": ["offer", "shop", "advert", "review", "job", "property", "profile"], "pause_orders": ["offer", "shop"] }, "urgency": ["now", "soon"], "max_minutes": 10080, "rule": "Only steps that can be undone, only for a serious reason, told to the person at once, ended by the decision and at the latest after 7 days." }, "decisions": { "no_action": { "told": false }, "warn": { "told": true }, "hide": { "told": true }, "remove": { "told": true }, "limit": { "told": true, "days": [7, 30, 90] }, "close_account": { "told": true, "two_people": true } }, "decisions_rule": "Always by a person, never by a tool. Every decision but no_action names the rule broken and the facts, and the facts never name the reporter.", "found_by": ["report", "own_check"], "appeal": { "days": 183, "answers": ["restored", "kept"], "rule": "The person affected may ask once per decision, within 183 days. Whoever took part in the decision never answers the appeal." }, "reporters": { "limit_after": 5, "window_days": 30, "limit_days": 30, "rule": "Reports are welcome without an account. One mistake is never held against anyone. Someone whose last 5 decided reports within 30 days were all marked as made in bad faith waits 30 days before reporting again; danger, a child or a threat can always be reported." }, "steps": ["received", "in_progress", "decided"], "totals": { "hide_below": 5, "rule": "The yearly report counts only real reports, decisions and appeals; anything under 5 is hidden and nothing is estimated." }, "desks": ["safety", "security", "legal"], "emergency": "When a report is about danger, a child or a threat, the form shows the country's emergency numbers at once from its pack (tools/country_safety.py), one tap to call. A number shows only after an official source of that country was read; otherwise the words say to contact the local emergency services. LynkOmni never makes the call and says plainly that it is not an emergency service.", "places_rule": "Every place that shows something from someone else carries Report on it, through ts/src/safetyview.ts reportFormHtml with the thing attached by its number. The lane that builds a place adds its line here with the file that carries it; built is false until then.", "places": [{ "thing": "email", "where": "the safety page", "section": "6", "file": "web/emulators/safety-page/app.ts", "built": true }, { "thing": "page", "where": "the safety page", "section": "6", "file": "web/emulators/safety-page/app.ts", "built": true }, { "thing": "advert", "where": "every ad (the shared slot's Report this ad)", "section": "7", "file": "", "built": false }, { "thing": "message", "where": "a conversation with a business", "section": "7", "file": "", "built": false }, { "thing": "offer", "where": "a shop's offer and LynkMarket", "section": "7", "file": "", "built": false }, { "thing": "shop", "where": "a shop's page", "section": "7", "file": "", "built": false }, { "thing": "review", "where": "reviews on a shop, offer or booking page", "section": "7", "file": "", "built": false }, { "thing": "profile", "where": "a person's or business's public profile", "section": "7", "file": "", "built": false }, { "thing": "job", "where": "a job ad", "section": "8B", "file": "", "built": false }, { "thing": "property", "where": "a property ad", "section": "9B", "file": "", "built": false }], "desk": { "staff": { "safety_lead": ["safety", "security", "legal"], "safety_staff": ["safety"], "security_staff": ["security"] }, "recognised": { "look_after": 20, "right_bp": 5000, "rule": "A body recognised through the Partner Hub (a consumer body, a child safety line, a brand's own office) is named by LynkOmni with its subjects and an end date. Its reports about those subjects are looked at right after danger to a person. It decides nothing, and nobody outside the desk learns that it reported. After 20 decided reports, one whose reports led to a decision less than half the time is shown to the lead, who decides; nothing happens by itself." }, "report": { "approvals": 2, "rule": "The yearly report is made from the desk's own totals after the year has ended, never typed. Two different people approve it; then it is public and never changes. A correction is a new edition with its reason." }, "told": { "owner": "safety_decided", "reporter": "safety_report_decided", "rule": "The person affected is told what was decided, by which rule and how to ask for another look; whoever reported is told only whether LynkOmni acted. Each once, and again when another look changes the decision." }, "rule": "The staff desk of LynkSafety (Control Center, part safety). Every report is sorted by urgency by itself; a person looks and decides." } };
+const SAFETY_RULES = { "version": 1, "agreed": "2026-12-23 (build section 6, lane M2; leaders register entry safety; blueprint 67.14, 68.14, 69.14 and 72.9)", "rule": "LynkSafety takes every report about something unsafe, false or unfair through one form. The thing reported is attached by its number, never typed again. Danger to a person goes first and LynkOmni says plainly that it is not an emergency service. A report is never an accusation: a person looks, decides from a fixed list with the rule and the facts, and closing an account needs two people. The person affected is told what was decided, why, who found it and how to ask for another look; a different person answers that. The reporter is never shown to the other side.", "things": { "offer": { "id": "LST" }, "shop": {}, "advert": {}, "message": { "id": "CNV" }, "review": { "id": "REV" }, "job": {}, "property": {}, "profile": {}, "email": { "outside": true }, "page": { "outside": true } }, "things_rule": "id: the code of the identifier the thing carries (core/ids.py). outside: not on LynkOmni, so there is nobody to tell and nothing to hide; it goes to the security desk. A new kind of thing joins here first.", "reasons": { "danger": { "urgency": "now", "desk": "safety" }, "child": { "urgency": "now", "desk": "safety" }, "threat": { "urgency": "now", "desk": "safety" }, "sexual": { "urgency": "soon", "desk": "safety" }, "hate": { "urgency": "soon", "desk": "safety" }, "scam": { "urgency": "soon", "desk": "security" }, "fake": { "urgency": "soon", "desk": "security" }, "privacy": { "urgency": "soon", "desk": "safety" }, "job_fee": { "urgency": "soon", "desk": "security", "only": ["job", "message"] }, "pay_outside": { "urgency": "soon", "desk": "security", "not": ["email", "page"] }, "illegal": { "urgency": "soon", "desk": "safety", "not": ["email", "page", "message"] }, "counterfeit": { "urgency": "usual", "desk": "safety", "only": ["offer", "shop", "advert"] }, "copying": { "urgency": "usual", "desk": "legal", "not": ["email", "message"] }, "unfair": { "urgency": "usual", "desk": "safety", "not": ["email", "page"] }, "untrue": { "urgency": "usual", "desk": "safety" }, "spam": { "urgency": "usual", "desk": "safety" }, "other": { "urgency": "usual", "desk": "safety" } }, "first_look_minutes": { "now": 60, "soon": 1440, "usual": 4320 }, "first_look_note": "Proposed values in clock minutes, day and night, not yet approved by the owner; never advertised until they are.", "text_max": 2000, "interim": { "measures": ["hide_from_search", "pause_orders"], "for": { "hide_from_search": ["offer", "shop", "advert", "review", "job", "property", "profile"], "pause_orders": ["offer", "shop"] }, "urgency": ["now", "soon"], "max_minutes": 10080, "rule": "Only steps that can be undone, only for a serious reason, told to the person at once, ended by the decision and at the latest after 7 days." }, "decisions": { "no_action": { "told": false }, "warn": { "told": true }, "hide": { "told": true }, "remove": { "told": true }, "limit": { "told": true, "days": [7, 30, 90] }, "close_account": { "told": true, "two_people": true } }, "decisions_rule": "Always by a person, never by a tool. Every decision but no_action names the rule broken and the facts, and the facts never name the reporter.", "found_by": ["report", "own_check"], "appeal": { "days": 183, "answers": ["restored", "kept"], "rule": "The person affected may ask once per decision, within 183 days. Whoever took part in the decision never answers the appeal." }, "reporters": { "limit_after": 5, "window_days": 30, "limit_days": 30, "rule": "Reports are welcome without an account. One mistake is never held against anyone. Someone whose last 5 decided reports within 30 days were all marked as made in bad faith waits 30 days before reporting again; danger, a child or a threat can always be reported." }, "steps": ["received", "in_progress", "decided"], "totals": { "hide_below": 5, "rule": "The yearly report counts only real reports, decisions and appeals; anything under 5 is hidden and nothing is estimated." }, "desks": ["safety", "security", "legal"], "emergency": "When a report is about danger, a child or a threat, the form shows the country's emergency numbers at once from its pack (tools/country_safety.py), one tap to call. A number shows only after an official source of that country was read; otherwise the words say to contact the local emergency services. LynkOmni never makes the call and says plainly that it is not an emergency service.", "places_rule": "Every place that shows something from someone else carries Report on it, through ts/src/reportform.ts reportFormHtml with the thing attached by its number. The lane that builds a place adds its line here with the file that carries it; built is false until then.", "places": [{ "thing": "email", "where": "the safety page", "section": "6", "file": "web/emulators/safety-page/app.ts", "built": true }, { "thing": "page", "where": "the safety page", "section": "6", "file": "web/emulators/safety-page/app.ts", "built": true }, { "thing": "advert", "where": "every ad (the shared slot's Report this ad)", "section": "7", "file": "", "built": false }, { "thing": "message", "where": "a conversation with a business", "section": "7", "file": "", "built": false }, { "thing": "offer", "where": "a shop's offer and LynkMarket", "section": "7", "file": "web/emulators/shop-page/app.ts", "built": true }, { "thing": "shop", "where": "a shop's page", "section": "7", "file": "web/emulators/shop-page/app.ts", "built": true }, { "thing": "review", "where": "reviews on a shop, offer or booking page", "section": "7", "file": "", "built": false }, { "thing": "profile", "where": "a person's or business's public profile", "section": "7", "file": "", "built": false }, { "thing": "job", "where": "a job ad", "section": "8B", "file": "", "built": false }, { "thing": "property", "where": "a property ad", "section": "9B", "file": "", "built": false }], "desk": { "staff": { "safety_lead": ["safety", "security", "legal"], "safety_staff": ["safety"], "security_staff": ["security"] }, "recognised": { "look_after": 20, "right_bp": 5000, "rule": "A body recognised through the Partner Hub (a consumer body, a child safety line, a brand's own office) is named by LynkOmni with its subjects and an end date. Its reports about those subjects are looked at right after danger to a person. It decides nothing, and nobody outside the desk learns that it reported. After 20 decided reports, one whose reports led to a decision less than half the time is shown to the lead, who decides; nothing happens by itself." }, "report": { "approvals": 2, "rule": "The yearly report is made from the desk's own totals after the year has ended, never typed. Two different people approve it; then it is public and never changes. A correction is a new edition with its reason." }, "told": { "owner": "safety_decided", "reporter": "safety_report_decided", "rule": "The person affected is told what was decided, by which rule and how to ask for another look; whoever reported is told only whether LynkOmni acted. Each once, and again when another look changes the decision." }, "rule": "The staff desk of LynkSafety (Control Center, part safety). Every report is sorted by urgency by itself; a person looks and decides." } };
 
 // ---- ts/src/safetylive.js
 
@@ -8029,7 +8031,7 @@ class LiveSafety {
         if (D.days ? !D.days.includes(x.days ?? 0) : (x.days ?? 0) !== 0)
             return { ok: false, why: "days" };
         c.proposed = { decision: x.decision, rule: x.rule, facts: x.facts.trim(), days: x.days ?? 0, by: who };
-        if (D.two_people) {
+        if (D.two_people || x.second) {
             this.log(c, who, "asked_second", at);
             return { ok: true, id };
         }
@@ -8238,9 +8240,7 @@ function szYearHtml(L, y) {
     ${why.length ? `<h3>${esc(t("crv_reason"))}</h3><ul class="cc-rows" data-order="fixed" data-why="most_used">${why.map((r) => row(SZ_WHY[r], x.byReason[r])).join("")}</ul>` : ""}<h3>${esc(t("sz_decision"))}</h3><ul class="cc-rows" data-order="fixed" data-why="steps">${Object.keys(SAFETY_RULES.decisions).map((d) => row(SZ_DO[d], x.decisions[d])).join("")}</ul>`;
 }
 
-// ---- ts/src/safetyview.js
-
-
+// ---- ts/src/reportform.js
 
 
 
@@ -8259,14 +8259,14 @@ function reportFormHtml(L, f, o) {
     if (f.sent === QUEUED)
         return `<section class="sfr-card">${noticeHtml(L.t, { level: "info", text: L.t("sfr_queued") })}${f.reason !== "" && saUrgent(f.reason) ? emergencyHtml(L) : ""}<div class="sfr-btns">${sfBtn(L, "sfr:again", "sfr_again")}</div></section>`;
     if (f.sent)
-        return `<section class="sfr-card">${noticeHtml(L.t, { level: "success", text: L.t("sfr_sent", { id: f.sent }) })}${sfP(L, L.t("sfr_sent_next"))}${f.reason !== "" && saUrgent(f.reason) ? emergencyHtml(L) : ""}<div class="sfr-btns">${sfBtn(L, "sfr:again", "sfr_again")}</div></section>`;
+        return `<section class="sfr-card">${noticeHtml(L.t, { level: "success", text: L.t("sfr_sent", { id: `\u2066${f.sent}\u2069` }) })}${sfP(L, L.t("sfr_sent_next"))}${f.reason !== "" && saUrgent(f.reason) ? emergencyHtml(L) : ""}<div class="sfr-btns">${sfBtn(L, "sfr:again", "sfr_again")}</div></section>`;
     const things = sortedOptions(Object.keys(SAFETY_RULES.things).map((k) => ({ value: k, label: L.t(`sfr_k_${k}`) })), L.lang).rest;
     const sorted = sortedOptions(saReasons(f.kind).filter((k) => k !== "other" && k !== "danger").map((k) => ({ value: k, label: L.t(`sfr_r_${k}`) })), L.lang).rest;
     const reasons = [{ value: "danger", label: L.t("sfr_r_danger") }, ...sorted, { value: "other", label: L.t("sfr_r_other") }]; // danger is always first, something else always last
     const what = f.attached
         ? `<p class="sfr-what"><strong>${L.esc(L.t("sfr_attached", { what: f.attached.label }))}</strong></p>`
         : `${sfSelect(L, "sfThing", "sfr:kind", L.t("sfr_thing"), things, f.kind)}<label class="sfr-field" for="sfRef"><span>${L.esc(L.t("sfr_ref"))}</span><input id="sfRef" data-in="sfr:ref" value="${L.esc(f.ref)}" placeholder="${L.esc(L.t("sfr_ref_hint"))}" autocomplete="off" autocapitalize="off" spellcheck="false"></label>${f.bad === "ref" ? noticeHtml(L.t, { level: "error", text: L.t("sfr_ref_missing"), fix: { label: L.t("sfr_ref"), focus: "sfRef" } }) : ""}`;
-    return `<section class="sfr-card"><h2>${L.esc(L.t("sfr_new"))}</h2>${what}
+    return `<section class="sfr-card">${o.titled ? "" : `<h2>${L.esc(L.t("sfr_new"))}</h2>`}${what}
     ${sfSelect(L, "sfReason", "sfr:reason", L.t("sfr_reason"), reasons, f.reason, L.t("sfr_choose"))}
     ${f.bad === "reason" ? noticeHtml(L.t, { level: "error", text: L.t("sfr_reason_missing"), fix: { label: L.t("sfr_reason"), focus: "sfReason" } }) : ""}
     ${f.reason !== "" && saUrgent(f.reason) ? emergencyHtml(L) : ""}
@@ -8276,6 +8276,74 @@ function reportFormHtml(L, f, o) {
     ${f.reason ? sfP(L, L.t("sfr_first", { when: L.when(saDue(f.reason, o.now)) })) : ""}${sfP(L, L.t("sfr_private"), "sfr-note")}
     <div class="sfr-btns">${sfBtn(L, "sfr:send", "sfr_send", "sfr-primary")}</div></section>`;
 }
+const sfSend = (H, st, f) => H.report({ reporter: f.noName ? "" : st.account, target: f.attached ?? { kind: f.kind, ref: f.ref, label: "", owner: "", lang: "" }, reason: f.reason, text: f.text, at: st.now });
+function reportOnline(H, st) {
+    if (!st.online || st.waiting.length === 0)
+        return false;
+    for (const f of st.waiting.splice(0)) {
+        const r = sfSend(H, st, f);
+        st.form = { ...f, sent: r.ok ? r.id : "", bad: r.ok ? "" : r.why === "wait" || r.why === "own" ? r.why : "ref" };
+    }
+    return true;
+}
+function reportInput(st, box, value, checked) {
+    const f = st.form;
+    if (box === "sfr:ref")
+        f.ref = value;
+    else if (box === "sfr:text")
+        f.text = value;
+    else if (box === "sfr:noname")
+        f.noName = checked;
+    else if (box === "sfr:kind") {
+        f.kind = value;
+        if (f.reason && !saReasons(f.kind).includes(f.reason))
+            f.reason = "";
+        f.bad = "";
+        return true;
+    }
+    else if (box === "sfr:reason") {
+        f.reason = value;
+        f.bad = "";
+        return true;
+    }
+    return false;
+}
+function reportAct(H, st, act) {
+    const f = st.form;
+    if (act === "sfr:again") {
+        st.form = newSfForm();
+        return true;
+    }
+    if (act !== "sfr:send")
+        return false;
+    f.bad = "";
+    if (!f.attached && f.ref.trim() === "") {
+        f.bad = "ref";
+        return true;
+    }
+    if (f.reason === "") {
+        f.bad = "reason";
+        return true;
+    }
+    if (!st.online) {
+        st.waiting.push({ ...f });
+        f.sent = QUEUED;
+        return true;
+    }
+    const r = sfSend(H, st, f);
+    if (r.ok)
+        f.sent = r.id;
+    else
+        f.bad = r.why === "wait" || r.why === "own" ? r.why : r.why === "reason" ? "reason" : "ref";
+    return true;
+}
+
+// ---- ts/src/safetyview.js
+
+
+
+
+
 function sfMine(H, L, st) {
     const rows = H.mine(st.account).map((r) => {
         const s = H.status(r.id), c = H.find(r.case), end = s.acted === null ? (s.step === "received" ? L.t("sfr_first", { when: L.when(s.due) }) : "") : L.t(s.acted ? "sfr_out_acted" : "sfr_out_none");
@@ -8317,76 +8385,25 @@ function safetyPageHtml(H, L, st) {
     return `${st.online ? "" : noticeHtml(L.t, { level: "info", text: L.t("sfr_offline") })}${about}${reportFormHtml(L, st.form, st)}${st.account ? sfMine(H, L, st) : sfCheck(H, L, st)}${sfStay(L, st)}`;
 }
 function safetyInput(st, box, value, checked) {
-    const f = st.form;
-    if (box === "sfr:ref")
-        f.ref = value;
-    else if (box === "sfr:text")
-        f.text = value;
-    else if (box === "sfr:why")
+    if (box === "sfr:why")
         st.why = value;
     else if (box === "sfr:check")
         st.check = value;
-    else if (box === "sfr:noname")
-        f.noName = checked;
-    else if (box === "sfr:kind") {
-        f.kind = value;
-        if (f.reason && !saReasons(f.kind).includes(f.reason))
-            f.reason = "";
-        f.bad = "";
-        return true;
-    }
-    else if (box === "sfr:reason") {
-        f.reason = value;
-        f.bad = "";
-        return true;
-    }
+    else
+        return reportInput(st, box, value, checked);
     return false;
 }
-const sfSend = (H, st, f) => H.report({ reporter: f.noName ? "" : st.account, target: f.attached ?? { kind: f.kind, ref: f.ref, label: "", owner: "", lang: "" }, reason: f.reason, text: f.text, at: st.now });
-function safetyOnline(H, st) {
-    if (!st.online || st.waiting.length === 0)
-        return false;
-    for (const f of st.waiting.splice(0)) {
-        const r = sfSend(H, st, f);
-        st.form = { ...f, sent: r.ok ? r.id : "", bad: r.ok ? "" : r.why === "wait" || r.why === "own" ? r.why : "ref" };
-    }
-    return true;
-}
 function safetyAct(H, st, act) {
-    const [, what = "", a = ""] = act.split(":"), f = st.form;
+    if (reportAct(H, st, act))
+        return true;
+    const [, what = "", a = ""] = act.split(":");
     if (what === "help") {
         st.helpOpen = st.helpOpen === a ? "" : a;
         st.aloud?.stop();
         return true;
     }
-    if (what === "again") {
-        st.form = newSfForm();
-        return true;
-    }
     if (what === "check") {
-        st.checked = st.check.trim().toUpperCase();
-        return true;
-    }
-    if (what === "send") {
-        f.bad = "";
-        if (!f.attached && f.ref.trim() === "") {
-            f.bad = "ref";
-            return true;
-        }
-        if (f.reason === "") {
-            f.bad = "reason";
-            return true;
-        }
-        if (!st.online) {
-            st.waiting.push({ ...f });
-            f.sent = QUEUED;
-            return true;
-        }
-        const r = sfSend(H, st, f);
-        if (r.ok)
-            f.sent = r.id;
-        else
-            f.bad = r.why === "wait" || r.why === "own" ? r.why : r.why === "reason" ? "reason" : "ref";
+        st.checked = st.check.replace(/[\u2066\u2069]/gu, "").trim().toUpperCase();
         return true;
     }
     if (what === "appeal") {
@@ -8409,6 +8426,7 @@ function safetyAct(H, st, act) {
 }
 
 // ---- web/emulators/safety-page/app.js
+
 
 
 
@@ -8450,7 +8468,7 @@ const yearHtml = () => YEARS.length ? `<section class="sfr-sec sfr-year"><h2>${e
 const item = (owner) => ({ kind: "offer", ref: "LOLST-SAMPLE-1", label: t("sfr_x_item"), owner, lang: S.lang });
 function page() {
     V.online = S.online;
-    safetyOnline(H, V);
+    reportOnline(H, V);
     const logo = brandMark(DATA.brand.places, "web-header", S.dark, "tlogo", 96);
     return `<div class="urlbar">${icon("ui-lock")}<span class="u">lynkomni.com/safety</span></div><div class="tbody">
     <div class="thead">${logo}</div><h1>${esc(t("sfr_heading"))}</h1>

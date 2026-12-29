@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "f98d9dacb34e3310fd22446f138b1988172e58d5dc3624f5fc0d7c6c6d78b52c",
+ "source_sha256": "94610542c25fb2e9c76629b7bf331551d5df72aec2bd7e2cfd526b970cca68ff",
  "texts": {
   "adp_alt": "Okubonisayo, kwabangaboni",
   "adp_files": "Isithombe noma ividiyo",
@@ -745,6 +745,27 @@
   "sz_x_facts": "Umkhiqizi usitshele ukuthi lesi sikhwama singumgunyathi.",
   "sz_x_back": "Irisidi ikhombisa ukuthi isikhwama singesoqobo.",
   "sz_x_say": "Isikhwama singesoqobo futhi nginayo irisidi",
-  "cp_safety": "Ukuphepha"
+  "cp_safety": "Ukuphepha",
+  "gcs_head": "Lokho ukuhlola kwethu okukubonile",
+  "gcs_note": "Lezi yizinkomba, akubona ubufakazi. Nguwe onqumayo.",
+  "gcs_brand": "Sisebenzisa igama elithi {name}, futhi lesi sitolo asikho ohlwini lomkhiqizo.",
+  "gcs_copy": "Amagama aso wona athi siyikhophi.",
+  "gcs_back": "Lesi sitolo siphinde sabeka lokho esikususile ngoba kuyikhophi.",
+  "gcs_price": "Intengo yaso iphansi kakhulu kunaleyo yezinye izitolo.",
+  "gcs_picture": "Esinye isitolo sibonise lesi sithombe kuqala.",
+  "gcs_before": "Sisuse ikhophi yalesi sitolo esikhathini esingaphansi konyaka edlule.",
+  "gcs_brands": "Imikhiqizo evikelwe",
+  "gcs_add": "Engeza umkhiqizo",
+  "gcs_name": "Igama lomkhiqizo",
+  "gcs_name_hint": "Igama elisempahleni",
+  "gcs_sellers": "Izitolo ezingawuthengisa",
+  "gcs_sellers_hint": "Amagama azo omsebenzisi, ngokhefana",
+  "gcs_proof": "Ubufakazi bomnikazi",
+  "gcs_proof_hint": "Inombolo yephepha",
+  "gcs_stop": "Yeka ukuwuvikela",
+  "gcs_year": "Kuphela ngemva konyaka ngaphandle uma umnikazi ekufakazela futhi.",
+  "gcs_e_name": "Bhala igama lomkhiqizo.",
+  "gcs_e_proof": "Bhala inombolo yephepha.",
+  "gcs_e_twice": "Lo mkhiqizo usuvikelwe kakade."
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "08b0397e745b5299be35730e0db8d26ee431e240c3e4a25d4b7f7a5b0b25d082",
+ "source_sha256": "fce170dce374e6450da7f88181c066c78f441d302a615107c06916cdf17586a8",
  "texts": {
   "mk_accept": "قبول آهي",
   "mk_add": "ٽوڪري ۾ وجهو",
@@ -353,6 +353,8 @@
   "mkd_up": "اڳي کان {n}% وڌيڪ",
   "mkd_visits": "دورا: {n}",
   "mkd_wants": "خريدار چاهي ٿو: {what}",
-  "mkd_words_few": "ڪو لفظ {n} دورن کان پوءِ ئي ڏسجي ٿو."
+  "mkd_words_few": "ڪو لفظ {n} دورن کان پوءِ ئي ڏسجي ٿو.",
+  "mk_flag": "هن آڇ جي رپورٽ ڪريو",
+  "mk_flag_shop": "هن دڪان جي رپورٽ ڪريو"
  }
 }

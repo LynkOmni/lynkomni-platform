@@ -4,10 +4,13 @@
  *  listing-review-notice), and the yearly report approved by two people. A tool never decides. Rules: catalog/safety.v1.json desk.
  *  Times are whole minutes since 1970 (UTC). */
 import { SAFETY_RULES } from "./safety.generated.js";
+import { GOODS_CHECKS } from "./goodschecks.generated.js";
 import { LiveSafety } from "./safetylive.js";
 import type { SaCase, SaDecision, SaDesk, SaReason, SaRes, SaStaff, SaTarget, SaTotals } from "./safetylive.js";
 
 const SZ = SAFETY_RULES.desk;
+/** Against an offer, a shop or an ad called a copy, two people decide (catalog/goods-checks.v1.json). */
+export const szTwo = (c: SaCase | undefined, x: { decision: SaDecision; rule: SaReason }): boolean => !!c && (c.reason === GOODS_CHECKS.decisions.reason || x.rule === GOODS_CHECKS.decisions.reason) && (GOODS_CHECKS.decisions.two_people as readonly string[]).includes(x.decision);
 /** A body named by LynkOmni through the Partner Hub, for its own subjects and until a day. */
 export interface SzBody { id: string; name: string; reasons: readonly SaReason[]; until: number; stopped: boolean }
 export interface SzSorted { case: string; desk: SaDesk; urgency: SaCase["urgency"]; due: number; reports: number; at: number; why: string }
@@ -53,7 +56,7 @@ export class SafetyDesk {
   appeals(who: string): SaCase[] { const mine = this.desks(who); return this.live.cases.filter((c) => mine.includes(c.desk) && c.appeal !== null && c.appeal.answer === null).sort((a, b) => a.appeal!.at - b.appeal!.at); }
   /** The facts never name who reported: neither the person nor a recognised body. */
   private namesBody(c: SaCase, facts: string): boolean { const f = facts.toLowerCase(); return this.live.reports.some((r) => r.case === c.id && this.from.has(r.id) && f.includes(this.bodies.find((b) => b.id === this.from.get(r.id))!.name.toLowerCase())); }
-  decide(who: string, id: string, x: { decision: SaDecision; rule: SaReason; facts: string; days?: number }, at: number): SaRes { const c = this.live.find(id); if (c && this.namesBody(c, x.facts)) return { ok: false, why: "names_reporter" }; return this.live.decide(who, id, x, at); }
+  decide(who: string, id: string, x: { decision: SaDecision; rule: SaReason; facts: string; days?: number }, at: number): SaRes { const c = this.live.find(id); if (c && this.namesBody(c, x.facts)) return { ok: false, why: "names_reporter" }; return this.live.decide(who, id, { ...x, second: szTwo(c, x) }, at); }
   answer(who: string, id: string, restore: boolean, why: string, at: number): SaRes { const c = this.live.find(id); if (c && this.namesBody(c, why)) return { ok: false, why: "names_reporter" }; return this.live.answerAppeal(who, id, restore, why, at); }
 
   /** Automation listing-review-notice: who is still to be told, each thing once. The person affected hears the decision and its rule; whoever reported

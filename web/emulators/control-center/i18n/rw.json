@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "f98d9dacb34e3310fd22446f138b1988172e58d5dc3624f5fc0d7c6c6d78b52c",
+ "source_sha256": "94610542c25fb2e9c76629b7bf331551d5df72aec2bd7e2cfd526b970cca68ff",
  "texts": {
   "adp_alt": "Ibyo yerekana, ku batabona",
   "adp_files": "Ifoto cyangwa videwo",
@@ -745,6 +745,27 @@
   "sz_x_facts": "Uwayikoze yatubwiye ko iyi sakoshi ari impimbano.",
   "sz_x_back": "Inyemezabuguzi igaragaza ko isakoshi ari umwimerere.",
   "sz_x_say": "Isakoshi ni umwimerere kandi mfite inyemezabuguzi",
-  "cp_safety": "Umutekano"
+  "cp_safety": "Umutekano",
+  "gcs_head": "Ibyo igenzura ryacu ryabonye",
+  "gcs_note": "Ibi ni ibimenyetso, si gihamya. Ni wowe ufata icyemezo.",
+  "gcs_brand": "Rikoresha izina {name}, kandi iri duka ntiriri ku rutonde rw'ikirango.",
+  "gcs_copy": "Amagambo yaryo ubwayo avuga ko ari kopi.",
+  "gcs_back": "Iri duka ryongeye gushyiraho ibyo twakuyeho kuko byari kopi.",
+  "gcs_price": "Igiciro cyaryo kiri hasi cyane y'icyo andi maduka asaba.",
+  "gcs_picture": "Irindi duka ryerekanye mbere ifoto imwe n'iyi.",
+  "gcs_before": "Twakuyeho kopi y'iri duka mu gihe kitageze ku mwaka.",
+  "gcs_brands": "Ibirango birinzwe",
+  "gcs_add": "Ongeraho ikirango",
+  "gcs_name": "Izina ry'ikirango",
+  "gcs_name_hint": "Izina riri ku gicuruzwa",
+  "gcs_sellers": "Amaduka yemerewe kukigurisha",
+  "gcs_sellers_hint": "Amazina yayo aranga, atandukanywa n'utwitso",
+  "gcs_proof": "Gihamya ya nyiracyo",
+  "gcs_proof_hint": "Nomero y'inyandiko",
+  "gcs_stop": "Hagarika kukirinda",
+  "gcs_year": "Birangira nyuma y'umwaka keretse nyiracyo yongeye kubihamya.",
+  "gcs_e_name": "Andika izina ry'ikirango.",
+  "gcs_e_proof": "Andika nomero y'inyandiko.",
+  "gcs_e_twice": "Iki kirango gisanzwe kirinzwe."
  }
 }

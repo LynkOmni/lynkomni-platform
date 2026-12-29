@@ -29,6 +29,7 @@ GOODS = [
     L(9, "Corner Shop", "Rice cooker", "1.8 litres", "home_and_garden", 350000, in_stock=False),
     L(10, "Old Shop", "Rice, closed listing", "", "pantry", 100, live=False),
     L(11, "Cellar", "Red wine", "", "alcohol", 100000),
+    L(13, "Corner Shop", "Rice in a copied bag", "Hidden by people at LynkOmni", "pantry", 200, hidden=True),
     L(12, "Кафе Мир", "Борщ с чёрным хлебом", "Горячий суп", "restaurants", 45000, "UAH"),
 ]
 LABELS = {"pantry": "Pantry", "electronics": "Electronics", "restaurants": "Restaurants"}

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "f98d9dacb34e3310fd22446f138b1988172e58d5dc3624f5fc0d7c6c6d78b52c",
+ "source_sha256": "94610542c25fb2e9c76629b7bf331551d5df72aec2bd7e2cfd526b970cca68ff",
  "texts": {
   "adp_alt": "What it shows, for people who cannot see it",
   "adp_files": "Photo or video",
@@ -745,6 +745,27 @@
   "sz_x_facts": "The maker told us that this bag is a copy.",
   "sz_x_back": "The receipt shows that the bag is real.",
   "sz_x_say": "The bag is real and I have the receipt",
-  "cp_safety": "Safety"
+  "cp_safety": "Safety",
+  "gcs_head": "What our check saw",
+  "gcs_note": "These are signs, not proof. You decide.",
+  "gcs_brand": "It uses the name {name}, and this shop is not on the brand's list.",
+  "gcs_copy": "Its own words say it is a copy.",
+  "gcs_back": "This shop put up again what we removed as a copy.",
+  "gcs_price": "Its price is far below what other shops ask.",
+  "gcs_picture": "Another shop showed the same picture first.",
+  "gcs_before": "We removed a copy from this shop less than a year ago.",
+  "gcs_brands": "Protected brands",
+  "gcs_add": "Add a brand",
+  "gcs_name": "Brand name",
+  "gcs_name_hint": "The name on the product",
+  "gcs_sellers": "Shops that may sell it",
+  "gcs_sellers_hint": "Their handles, with commas",
+  "gcs_proof": "Proof from the owner",
+  "gcs_proof_hint": "The number of the paper",
+  "gcs_stop": "Stop protecting it",
+  "gcs_year": "It ends after a year unless the owner proves it again.",
+  "gcs_e_name": "Write the brand's name.",
+  "gcs_e_proof": "Write the number of the paper.",
+  "gcs_e_twice": "This brand is already protected."
  }
 }

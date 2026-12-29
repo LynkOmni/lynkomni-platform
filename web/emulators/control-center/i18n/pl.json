@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "f98d9dacb34e3310fd22446f138b1988172e58d5dc3624f5fc0d7c6c6d78b52c",
+ "source_sha256": "94610542c25fb2e9c76629b7bf331551d5df72aec2bd7e2cfd526b970cca68ff",
  "texts": {
   "adp_alt": "Co widać, dla osób, które nie widzą",
   "adp_files": "Zdjęcie lub film",
@@ -745,6 +745,27 @@
   "sz_x_facts": "Producent powiedział nam, że ta torba to podróbka.",
   "sz_x_back": "Paragon pokazuje, że torba jest oryginalna.",
   "sz_x_say": "Torba jest oryginalna i mam paragon",
-  "cp_safety": "Bezpieczeństwo"
+  "cp_safety": "Bezpieczeństwo",
+  "gcs_head": "Co zauważyła nasza kontrola",
+  "gcs_note": "To oznaki, a nie dowody. Decyzja należy do Ciebie.",
+  "gcs_brand": "Używa nazwy {name}, a tego sklepu nie ma na liście marki.",
+  "gcs_copy": "Jej własny opis mówi, że to kopia.",
+  "gcs_back": "Ten sklep ponownie wystawił to, co usunęliśmy jako kopię.",
+  "gcs_price": "Cena jest znacznie niższa niż w innych sklepach.",
+  "gcs_picture": "Inny sklep pokazał to samo zdjęcie wcześniej.",
+  "gcs_before": "Mniej niż rok temu usunęliśmy kopię z tego sklepu.",
+  "gcs_brands": "Chronione marki",
+  "gcs_add": "Dodaj markę",
+  "gcs_name": "Nazwa marki",
+  "gcs_name_hint": "Nazwa na produkcie",
+  "gcs_sellers": "Sklepy, które mogą ją sprzedawać",
+  "gcs_sellers_hint": "Ich nazwy użytkownika, po przecinku",
+  "gcs_proof": "Dowód właściciela",
+  "gcs_proof_hint": "Numer dokumentu",
+  "gcs_stop": "Zakończ ochronę",
+  "gcs_year": "Kończy się po roku, chyba że właściciel udowodni to ponownie.",
+  "gcs_e_name": "Wpisz nazwę marki.",
+  "gcs_e_proof": "Wpisz numer dokumentu.",
+  "gcs_e_twice": "Ta marka jest już chroniona."
  }
 }

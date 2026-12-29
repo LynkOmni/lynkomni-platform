@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "f98d9dacb34e3310fd22446f138b1988172e58d5dc3624f5fc0d7c6c6d78b52c",
+ "source_sha256": "94610542c25fb2e9c76629b7bf331551d5df72aec2bd7e2cfd526b970cca68ff",
  "texts": {
   "adp_alt": "Vad den visar, för den som inte kan se",
   "adp_files": "Foto eller video",
@@ -745,6 +745,27 @@
   "sz_x_facts": "Tillverkaren sa till oss att väskan är en kopia.",
   "sz_x_back": "Kvittot visar att väskan är äkta.",
   "sz_x_say": "Väskan är äkta och jag har kvittot",
-  "cp_safety": "Säkerhet"
+  "cp_safety": "Säkerhet",
+  "gcs_head": "Vad vår kontroll såg",
+  "gcs_note": "Det här är tecken, inte bevis. Du bestämmer.",
+  "gcs_brand": "Det använder namnet {name}, och butiken finns inte på varumärkets lista.",
+  "gcs_copy": "Texten säger själv att det är en kopia.",
+  "gcs_back": "Butiken har lagt upp det vi tog bort som en kopia igen.",
+  "gcs_price": "Priset är långt under vad andra butiker tar.",
+  "gcs_picture": "En annan butik visade samma bild först.",
+  "gcs_before": "Vi tog bort en kopia från den här butiken för mindre än ett år sedan.",
+  "gcs_brands": "Skyddade varumärken",
+  "gcs_add": "Lägg till ett varumärke",
+  "gcs_name": "Varumärkets namn",
+  "gcs_name_hint": "Namnet på produkten",
+  "gcs_sellers": "Butiker som får sälja det",
+  "gcs_sellers_hint": "Deras användarnamn, med kommatecken",
+  "gcs_proof": "Ägarens bevis",
+  "gcs_proof_hint": "Dokumentets nummer",
+  "gcs_stop": "Sluta skydda",
+  "gcs_year": "Det upphör efter ett år om ägaren inte bevisar det igen.",
+  "gcs_e_name": "Skriv varumärkets namn.",
+  "gcs_e_proof": "Skriv dokumentets nummer.",
+  "gcs_e_twice": "Varumärket är redan skyddat."
  }
 }

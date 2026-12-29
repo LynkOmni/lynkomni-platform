@@ -87,3 +87,5 @@
 .sk-many { display: flex; flex-direction: column; gap: 8px; }
 .sk-reads { padding: 12px; border-radius: var(--radius-card); background: var(--bg-subtle); display: flex; flex-direction: column; gap: 8px; }
 .sk-reads .cc-chip { color: var(--text-primary); }
+
+.gc-rows li { padding-block: 8px; } .gc-rows li + li { border-block-start: 1px solid var(--border-subtle); } .gc-rows .cc-acts { flex: 1 1 100%; }

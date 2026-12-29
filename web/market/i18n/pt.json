@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "08b0397e745b5299be35730e0db8d26ee431e240c3e4a25d4b7f7a5b0b25d082",
+ "source_sha256": "fce170dce374e6450da7f88181c066c78f441d302a615107c06916cdf17586a8",
  "texts": {
   "mk_accept": "Aceitar",
   "mk_add": "Adicionar à cesta",
@@ -353,6 +353,8 @@
   "mkd_up": "{n}% mais do que antes",
   "mkd_visits": "Visitas: {n}",
   "mkd_wants": "O comprador quer: {what}",
-  "mkd_words_few": "Uma palavra só aparece depois de {n} visitas."
+  "mkd_words_few": "Uma palavra só aparece depois de {n} visitas.",
+  "mk_flag": "Denunciar esta oferta",
+  "mk_flag_shop": "Denunciar esta loja"
  }
 }

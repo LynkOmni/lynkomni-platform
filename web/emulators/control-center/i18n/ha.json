@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "f98d9dacb34e3310fd22446f138b1988172e58d5dc3624f5fc0d7c6c6d78b52c",
+ "source_sha256": "94610542c25fb2e9c76629b7bf331551d5df72aec2bd7e2cfd526b970cca68ff",
  "texts": {
   "adp_alt": "Abin da yake nunawa, ga waɗanda ba sa gani",
   "adp_files": "Hoto ko bidiyo",
@@ -745,6 +745,27 @@
   "sz_x_facts": "Mai yin jakar ya gaya mana cewa ta jabu ce.",
   "sz_x_back": "Rasit ya nuna cewa jakar ta gaske ce.",
   "sz_x_say": "Jakar ta gaske ce kuma ina da rasit",
-  "cp_safety": "Tsaro"
+  "cp_safety": "Tsaro",
+  "gcs_head": "Abin da bincikenmu ya gani",
+  "gcs_note": "Waɗannan alamu ne, ba hujja ba. Kai za ka yanke shawara.",
+  "gcs_brand": "Yana amfani da sunan {name}, kuma wannan shagon ba ya cikin jerin alamar.",
+  "gcs_copy": "Kalmominsa da kansu sun ce kwafi ne.",
+  "gcs_back": "Wannan shagon ya sake sa abin da muka cire saboda kwafi ne.",
+  "gcs_price": "Farashinsa ya yi ƙasa sosai da na sauran shaguna.",
+  "gcs_picture": "Wani shago ya nuna wannan hoton tun da farko.",
+  "gcs_before": "Mun cire wani kwafi na wannan shagon ƙasa da shekara guda da ta wuce.",
+  "gcs_brands": "Alamu masu kariya",
+  "gcs_add": "Ƙara alama",
+  "gcs_name": "Sunan alama",
+  "gcs_name_hint": "Sunan da ke kan kayan",
+  "gcs_sellers": "Shagunan da za su iya sayar da shi",
+  "gcs_sellers_hint": "Sunayensu na amfani, da waƙafi",
+  "gcs_proof": "Hujja daga mai ita",
+  "gcs_proof_hint": "Lambar takardar",
+  "gcs_stop": "Daina ba ta kariya",
+  "gcs_year": "Yana ƙarewa bayan shekara guda sai dai idan mai ita ya sake tabbatarwa.",
+  "gcs_e_name": "Rubuta sunan alamar.",
+  "gcs_e_proof": "Rubuta lambar takardar.",
+  "gcs_e_twice": "Wannan alamar tana da kariya tuni."
  }
 }

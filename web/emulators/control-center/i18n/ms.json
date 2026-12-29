@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "f98d9dacb34e3310fd22446f138b1988172e58d5dc3624f5fc0d7c6c6d78b52c",
+ "source_sha256": "94610542c25fb2e9c76629b7bf331551d5df72aec2bd7e2cfd526b970cca68ff",
  "texts": {
   "adp_alt": "Apa yang kelihatan, untuk orang yang tidak dapat melihat",
   "adp_files": "Foto atau video",
@@ -745,6 +745,27 @@
   "sz_x_facts": "Pembuatnya memberitahu kami bahawa beg ini tiruan.",
   "sz_x_back": "Resit menunjukkan bahawa beg ini tulen.",
   "sz_x_say": "Beg ini tulen dan saya ada resitnya",
-  "cp_safety": "Keselamatan"
+  "cp_safety": "Keselamatan",
+  "gcs_head": "Apa yang dilihat oleh semakan kami",
+  "gcs_note": "Ini petanda, bukan bukti. Anda yang memutuskan.",
+  "gcs_brand": "Ia menggunakan nama {name}, dan kedai ini tiada dalam senarai jenama itu.",
+  "gcs_copy": "Kata-katanya sendiri mengatakan ia barang tiruan.",
+  "gcs_back": "Kedai ini meletakkan semula barang yang kami buang kerana tiruan.",
+  "gcs_price": "Harganya jauh lebih rendah daripada harga kedai lain.",
+  "gcs_picture": "Kedai lain telah menunjukkan gambar yang sama lebih awal.",
+  "gcs_before": "Kami membuang barang tiruan kedai ini kurang daripada setahun lalu.",
+  "gcs_brands": "Jenama yang dilindungi",
+  "gcs_add": "Tambah jenama",
+  "gcs_name": "Nama jenama",
+  "gcs_name_hint": "Nama pada produk",
+  "gcs_sellers": "Kedai yang boleh menjualnya",
+  "gcs_sellers_hint": "Nama pengguna mereka, dengan koma",
+  "gcs_proof": "Bukti daripada pemilik",
+  "gcs_proof_hint": "Nombor dokumen",
+  "gcs_stop": "Berhenti melindungi",
+  "gcs_year": "Ia tamat selepas setahun kecuali pemilik membuktikannya semula.",
+  "gcs_e_name": "Tulis nama jenama.",
+  "gcs_e_proof": "Tulis nombor dokumen.",
+  "gcs_e_twice": "Jenama ini sudah dilindungi."
  }
 }

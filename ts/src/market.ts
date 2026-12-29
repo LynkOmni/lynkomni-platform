@@ -10,7 +10,7 @@ export type MkWay = keyof typeof MARKET.ways;
 export type MkSort = (typeof MARKET.find.sorts)[number];
 export interface MkListing {
   id: string; shop: string; name: string; text?: string; category: string; price: number; currency: string; live: boolean; in_stock: boolean; listed: number;
-  ways?: readonly string[]; unit?: { qty_milli: number; per: string }; code?: string | null; slug?: string; pic?: string; looks?: readonly PlLook[]; condition?: string; stars_sum?: number; reviews?: number; metres?: number;
+  ways?: readonly string[]; unit?: { qty_milli: number; per: string }; code?: string | null; slug?: string; pic?: string; looks?: readonly PlLook[]; condition?: string; stars_sum?: number; reviews?: number; metres?: number; hidden?: boolean;
 }
 export interface MkFilters { group?: string; category?: string; way?: string; currency?: string; price_from?: number; price_to?: number; in_stock?: boolean; condition?: string; stars_from?: number; metres_to?: number }
 export interface MkFee { rule: string; fee?: number; base?: number; per_km?: number; most_metres?: number; areas?: Record<string, number>; free_from?: number; by?: string; minutes?: number }
@@ -40,6 +40,8 @@ export function mkWays(x: MkListing): string[] {
   return allowed.filter((w) => (x.ways?.length ? x.ways : allowed).includes(w));
 }
 export const mkShown = (x: MkListing): boolean => x.live && mkWhole(x.price) && mkWays(x).length > 0;
+/** Shown in search, lists and likenesses. An offer people at LynkOmni hid opens only by its own address. */
+export const mkFindable = (x: MkListing): boolean => mkShown(x) && !x.hidden;
 
 /** The words of a text, for matching: small letters, no accents, split at anything that is not a letter, a mark or a digit. */
 export const mkWords = (text: string): string[] => text.normalize("NFKD").toLowerCase().replace(/[\u0300-\u036f]/g, "").match(/[\p{L}\p{M}\p{N}]+/gu) ?? [];
@@ -74,7 +76,7 @@ export function mkFind(listings: readonly MkListing[], query = "", f: MkFilters 
   const code = mkProductCode(query);                                   // a product's number finds only that product
   let other = 0; const kept: { x: MkListing; s: number; stars: number | null; metres: number | null }[] = [];
   for (const x of listings) {
-    if (!mkShown(x)) continue;
+    if (!mkFindable(x)) continue;
     const s = code ? Number(mkProductCode(x.code) === code) : asked.length ? score(x, asked, labels[x.category] ?? "") : 0, stars = mkStars(x), metres = x.metres ?? null;
     if ((asked.length && !s) || (f.group && CATS[x.category]!.group !== f.group) || (f.category && x.category !== f.category) || (f.way && !mkWays(x).includes(f.way)) || (f.in_stock && !x.in_stock)
       || (f.condition && x.condition !== f.condition) || (f.stars_from !== undefined && (stars === null || stars < f.stars_from)) || (f.metres_to !== undefined && (metres === null || metres > f.metres_to))) continue;
@@ -95,7 +97,7 @@ export function mkFind(listings: readonly MkListing[], query = "", f: MkFilters 
 /** How many items each open category has now; an empty category is not offered. */
 export function mkCounts(listings: readonly MkListing[]): Record<string, number> {
   const out: Record<string, number> = {};
-  for (const c of mkOpenCategories()) { const n = listings.filter((x) => x.category === c && mkShown(x)).length; if (n) out[c] = n; }
+  for (const c of mkOpenCategories()) { const n = listings.filter((x) => x.category === c && mkFindable(x)).length; if (n) out[c] = n; }
   return out;
 }
 export const mkPublicPage = (n: number): boolean => n >= MARKET.public_page_from;
@@ -289,7 +291,7 @@ export function mkHelpRead(typed: string, listings: readonly MkListing[], labels
   let asked = mkWords(rest.join("") + text.slice(last));
   const way = Object.keys(MARKET.ways).find((w) => { const l = mkWords(wayLabels[w] ?? ""); return l.length === 1 && asked.includes(l[0]!); }) ?? null;
   if (way) { const l = mkWords(wayLabels[way]!)[0]; asked = asked.filter((a) => a !== l); }
-  const known = [...new Set(listings.filter(mkShown).flatMap((x) => [...mkNaming(x.name), ...mkNaming(labels[x.category] ?? "")]))], terms: string[] = [];
+  const known = [...new Set(listings.filter(mkFindable).flatMap((x) => [...mkNaming(x.name), ...mkNaming(labels[x.category] ?? "")]))], terms: string[] = [];
   for (const a of asked) {
     const best = known.flatMap((w) => mkLike(a, w) ?? []).sort((x, y) => mkChars(y) - mkChars(x) || inOrder(x, y))[0];
     if (best && !terms.includes(best)) terms.push(best);
@@ -315,7 +317,7 @@ export function mkHelpSay(question: string, text: string): string[] {
 /** For its size, how many of the similar items cost more; null when nothing can truly be compared. */
 export function mkHelpValue(x: MkListing, listings: readonly MkListing[]): { cheaper: number; of: number } | null {
   const u = mkUnitPrice(x); if (!u) return null;
-  const near = listings.filter((y) => y.id !== x.id && mkShown(y) && y.category === x.category && y.currency === x.currency).map(mkUnitPrice).filter((n) => n !== null && n.per === u.per);
+  const near = listings.filter((y) => y.id !== x.id && mkFindable(y) && y.category === x.category && y.currency === x.currency).map(mkUnitPrice).filter((n) => n !== null && n.per === u.per);
   return near.length ? { cheaper: near.filter((n) => u.amount < n!.amount).length, of: near.length } : null;
 }
 /** The problem and the items a person's own words name. A kind only when one fits best; nothing is guessed. */

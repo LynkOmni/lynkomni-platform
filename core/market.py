@@ -47,6 +47,11 @@ def shown(listing):
     return bool(listing.get("live") and whole(listing.get("price")) and ways_of(listing))
 
 
+def findable(listing):
+    """Shown in search, lists and likenesses. An offer people at LynkOmni hid (LynkSafety's decision) opens only by its own address."""
+    return shown(listing) and not listing.get("hidden")
+
+
 # ---- finding -------------------------------------------------------------------------------------------------------------------
 def words(text):
     """The words of a text, for matching: small letters, no accents, split at anything that is not a letter, a mark or a digit."""
@@ -108,7 +113,7 @@ def find(listings, query="", filters=None, sort="best", labels=None):
     if (query or "").strip() and not asked:
         return {"ids": [], "other_currency": 0}
     for x in listings:
-        if not shown(x):
+        if not findable(x):
             continue
         s = int(product_code(x.get("code")) == code) if code else score(x, asked, (labels or {}).get(x["category"], "")) if asked else 0
         stars, metres = stars_tenths(x), x.get("metres")
@@ -140,7 +145,7 @@ def counts(listings):
     """How many items each open category has now (only categories with something in them are offered as a choice)."""
     out = {}
     for c in open_categories():
-        n = sum(1 for x in listings if x["category"] == c and shown(x))
+        n = sum(1 for x in listings if x["category"] == c and findable(x))
         if n:
             out[c] = n
     return out
@@ -469,7 +474,7 @@ def help_read(text, listings, labels, way_labels, decimals):
     way = next((w for w in MARKET["ways"] if len(words(way_labels.get(w, ""))) == 1 and words(way_labels[w])[0] in asked), None)
     if way:
         asked = [a for a in asked if a != words(way_labels[way])[0]]
-    known, terms = sorted({w for x in listings if shown(x) for w in _naming(x["name"]) + _naming(labels.get(x["category"], ""))}), []
+    known, terms = sorted({w for x in listings if findable(x) for w in _naming(x["name"]) + _naming(labels.get(x["category"], ""))}), []
     for a in asked:
         hits = [h for h in (_like(a, w) for w in known) if h]
         for best in ([sorted(hits, key=lambda h: (-len(h), h))[0]] if hits else []):
@@ -510,7 +515,7 @@ def help_value(listing, listings):
     u = unit_price(listing)
     if not u:
         return None
-    near = [unit_price(x) for x in listings if x["id"] != listing["id"] and shown(x) and x["category"] == listing["category"] and x["currency"] == listing["currency"]]
+    near = [unit_price(x) for x in listings if x["id"] != listing["id"] and findable(x) and x["category"] == listing["category"] and x["currency"] == listing["currency"]]
     near = [n for n in near if n and n["per"] == u["per"]]
     return {"cheaper": sum(u["amount"] < n["amount"] for n in near), "of": len(near)} if near else None
 

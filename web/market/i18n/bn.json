@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "08b0397e745b5299be35730e0db8d26ee431e240c3e4a25d4b7f7a5b0b25d082",
+ "source_sha256": "fce170dce374e6450da7f88181c066c78f441d302a615107c06916cdf17586a8",
  "texts": {
   "mk_accept": "মেনে নিচ্ছি",
   "mk_add": "ঝুড়িতে রাখুন",
@@ -353,6 +353,8 @@
   "mkd_up": "আগের চেয়ে {n}% বেশি",
   "mkd_visits": "ভিজিট: {n}",
   "mkd_wants": "ক্রেতা চান: {what}",
-  "mkd_words_few": "একটি শব্দ {n} ভিজিটের পরেই দেখায়।"
+  "mkd_words_few": "একটি শব্দ {n} ভিজিটের পরেই দেখায়।",
+  "mk_flag": "এই অফারটি জানান",
+  "mk_flag_shop": "এই দোকানটি জানান"
  }
 }

@@ -2,7 +2,7 @@
  *  and never kept. A product's barcode finds exactly that product, a LynkOmni code opens its page, and otherwise the items that look most
  *  like it are shown as a likeness (catalog/market.v1.json picture). Words: web/market (prefix mk_q_). */
 import { MARKET } from "./market.generated.js";
-import { mkFind, mkProductCode, mkShown } from "./market.js";
+import { mkFind, mkFindable, mkProductCode, mkShown } from "./market.js";
 import type { MkListing } from "./market.js";
 import { readBar } from "./barread.js";
 import { readQr } from "./qrread.js";
@@ -36,7 +36,7 @@ export function mlFile(file: Blob, done: (r: MlRead | null) => void): void {
 export function mlFind(r: MlRead, listings: readonly MkListing[]): { how: "same" | "alike" | "no_code" | "none"; ids: string[] } {
   if (r.code) { const ids = mkFind(listings, r.code).ids; return { how: ids.length ? "same" : "no_code", ids }; }
   if (r.link) { const at = r.link.toUpperCase(), x = listings.find((y) => mkShown(y) && at.includes(y.id)); return x ? { how: "same", ids: [x.id] } : { how: "none", ids: [] }; }
-  const ids = plAlike(r.look, listings, mkShown); return { how: ids.length ? "alike" : "none", ids };
+  const ids = plAlike(r.look, listings, mkFindable); return { how: ids.length ? "alike" : "none", ids };
 }
 export interface MlLook { t: (k: string, v?: Record<string, string | number>) => string; esc: (s: string) => string; icon: (id: string) => string; btn: { primary: string; secondary: string } }
 export function mlHtml(r: MlRead | null, bad: boolean, listings: readonly MkListing[], card: (x: MkListing) => string, o: MlLook): string {

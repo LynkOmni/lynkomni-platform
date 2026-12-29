@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "f98d9dacb34e3310fd22446f138b1988172e58d5dc3624f5fc0d7c6c6d78b52c",
+ "source_sha256": "94610542c25fb2e9c76629b7bf331551d5df72aec2bd7e2cfd526b970cca68ff",
  "texts": {
   "adp_alt": "Hva det viser, for dem som ikke kan se",
   "adp_files": "Bilde eller video",
@@ -745,6 +745,27 @@
   "sz_x_facts": "Produsenten fortalte oss at vesken er en kopi.",
   "sz_x_back": "Kvitteringen viser at vesken er ekte.",
   "sz_x_say": "Vesken er ekte og jeg har kvitteringen",
-  "cp_safety": "Sikkerhet"
+  "cp_safety": "Sikkerhet",
+  "gcs_head": "Hva kontrollen vår så",
+  "gcs_note": "Dette er tegn, ikke bevis. Du avgjør.",
+  "gcs_brand": "Det bruker navnet {name}, og denne butikken står ikke på merkets liste.",
+  "gcs_copy": "Teksten sier selv at det er en kopi.",
+  "gcs_back": "Butikken la ut igjen det vi fjernet som kopi.",
+  "gcs_price": "Prisen er langt under det andre butikker tar.",
+  "gcs_picture": "En annen butikk viste det samme bildet først.",
+  "gcs_before": "Vi fjernet en kopi fra denne butikken for mindre enn ett år siden.",
+  "gcs_brands": "Beskyttede merker",
+  "gcs_add": "Legg til et merke",
+  "gcs_name": "Navnet på merket",
+  "gcs_name_hint": "Navnet på produktet",
+  "gcs_sellers": "Butikker som kan selge det",
+  "gcs_sellers_hint": "Brukernavnene deres, med komma",
+  "gcs_proof": "Bevis fra eieren",
+  "gcs_proof_hint": "Nummeret på dokumentet",
+  "gcs_stop": "Stopp beskyttelsen",
+  "gcs_year": "Den slutter etter ett år hvis eieren ikke beviser det på nytt.",
+  "gcs_e_name": "Skriv navnet på merket.",
+  "gcs_e_proof": "Skriv nummeret på dokumentet.",
+  "gcs_e_twice": "Dette merket er allerede beskyttet."
  }
 }

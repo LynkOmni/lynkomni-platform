@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "f98d9dacb34e3310fd22446f138b1988172e58d5dc3624f5fc0d7c6c6d78b52c",
+ "source_sha256": "94610542c25fb2e9c76629b7bf331551d5df72aec2bd7e2cfd526b970cca68ff",
  "texts": {
   "adp_alt": "Imatam rikuchin, mana rikuqkunapaq",
   "adp_files": "Foto utaq video",
@@ -745,6 +745,27 @@
   "sz_x_facts": "Ruraqmi niwarqanku kay wayaqa yanqa rikchakuq kasqanta.",
   "sz_x_back": "Recibom rikuchin wayaqa chiqap kasqanta.",
   "sz_x_say": "Wayaqaqa chiqapmi, reciboytaq kachkan",
-  "cp_safety": "Allin kay"
+  "cp_safety": "Allin kay",
+  "gcs_head": "Qhawayniyku ima rikusqan",
+  "gcs_note": "Kaykunaqa unanchakunalla, manan pruebachu. Qanmi kamachinki.",
+  "gcs_brand": "{name} sutitan llamk'achin, kay qhatutaq manan markapa listanpichu kachkan.",
+  "gcs_copy": "Kikin simikunan nin kopian nispa.",
+  "gcs_back": "Kay qhatuqa kopia kasqanrayku qichusqaykutan watiqmanta churan.",
+  "gcs_price": "Chaninqa huk qhatukunamanta aswan pisin.",
+  "gcs_picture": "Huk qhatun ñawpaqta kikin siq'ita rikuchirqan.",
+  "gcs_before": "Manaraq huk wata kachkaptin kay qhatumanta huk kopiata qichurqayku.",
+  "gcs_brands": "Amachasqa markakuna",
+  "gcs_add": "Markata yapay",
+  "gcs_name": "Markapa sutin",
+  "gcs_name_hint": "Rurupi kaq suti",
+  "gcs_sellers": "Qatuyta atiq qhatukuna",
+  "gcs_sellers_hint": "Paykunapa ruwaqpa sutinkuna, komakunawan",
+  "gcs_proof": "Dueñonpa prueban",
+  "gcs_proof_hint": "Qillqapa yupaynin",
+  "gcs_stop": "Amachayta saqiy",
+  "gcs_year": "Huk wata qhipataqa tukukun, dueñon watiqmanta pruebata qukuptinqa manan.",
+  "gcs_e_name": "Markapa sutinta qillqay.",
+  "gcs_e_proof": "Qillqapa yupayninta qillqay.",
+  "gcs_e_twice": "Kay markaqa amachasqañan."
  }
 }

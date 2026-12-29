@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "f98d9dacb34e3310fd22446f138b1988172e58d5dc3624f5fc0d7c6c6d78b52c",
+ "source_sha256": "94610542c25fb2e9c76629b7bf331551d5df72aec2bd7e2cfd526b970cca68ff",
  "texts": {
   "adp_alt": "画面内容,给看不见的人",
   "adp_files": "照片或视频",
@@ -745,6 +745,27 @@
   "sz_x_facts": "制造商告诉我们这个包是仿冒品。",
   "sz_x_back": "收据表明这个包是正品。",
   "sz_x_say": "包是正品，我有收据",
-  "cp_safety": "安全"
+  "cp_safety": "安全",
+  "gcs_head": "我们的检查看到了什么",
+  "gcs_note": "这些是迹象，不是证据。由您决定。",
+  "gcs_brand": "它使用了 {name} 这个名称，而这家店铺不在该品牌的名单上。",
+  "gcs_copy": "它自己的文字说明这是仿制品。",
+  "gcs_back": "这家店铺又上架了我们当作仿制品移除的商品。",
+  "gcs_price": "它的价格远低于其他店铺。",
+  "gcs_picture": "另一家店铺先展示了同一张图片。",
+  "gcs_before": "不到一年前，我们移除过这家店铺的一件仿制品。",
+  "gcs_brands": "受保护的品牌",
+  "gcs_add": "添加品牌",
+  "gcs_name": "品牌名称",
+  "gcs_name_hint": "商品上的名称",
+  "gcs_sellers": "可以销售它的店铺",
+  "gcs_sellers_hint": "它们的用户名，用逗号分隔",
+  "gcs_proof": "所有者的证明",
+  "gcs_proof_hint": "文件的编号",
+  "gcs_stop": "停止保护",
+  "gcs_year": "一年后结束，除非所有者再次证明。",
+  "gcs_e_name": "请写下品牌名称。",
+  "gcs_e_proof": "请写下文件的编号。",
+  "gcs_e_twice": "这个品牌已经受到保护。"
  }
 }

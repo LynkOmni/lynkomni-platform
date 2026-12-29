@@ -3,8 +3,10 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { ReadAloud, readAloudHtml, readAloudNote } from "../src/readaloud.js";
 import { LiveSafety } from "../src/safetylive.js";
-import { newSfForm, safetyAct, safetyArticleText, safetyPageHtml } from "../src/safetyview.js";
-import type { SfLook, SfState } from "../src/safetyview.js";
+import { newSfForm } from "../src/reportform.js";
+import { safetyAct, safetyArticleText, safetyPageHtml } from "../src/safetyview.js";
+import type { SfLook } from "../src/reportform.js";
+import type { SfState } from "../src/safetyview.js";
 import { HELP_RULES } from "../src/help.generated.js";
 
 const t = (k: string): string => k, esc = (s: string): string => s;

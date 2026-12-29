@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "f98d9dacb34e3310fd22446f138b1988172e58d5dc3624f5fc0d7c6c6d78b52c",
+ "source_sha256": "94610542c25fb2e9c76629b7bf331551d5df72aec2bd7e2cfd526b970cca68ff",
  "texts": {
   "adp_alt": "Apa yang tampak, untuk orang yang tidak bisa melihat",
   "adp_files": "Foto atau video",
@@ -745,6 +745,27 @@
   "sz_x_facts": "Pembuatnya memberi tahu kami bahwa tas ini tiruan.",
   "sz_x_back": "Struk menunjukkan bahwa tas ini asli.",
   "sz_x_say": "Tas ini asli dan saya punya struknya",
-  "cp_safety": "Keamanan"
+  "cp_safety": "Keamanan",
+  "gcs_head": "Yang dilihat pemeriksaan kami",
+  "gcs_note": "Ini tanda, bukan bukti. Anda yang memutuskan.",
+  "gcs_brand": "Ini memakai nama {name}, dan toko ini tidak ada di daftar merek itu.",
+  "gcs_copy": "Kata-katanya sendiri mengatakan bahwa ini tiruan.",
+  "gcs_back": "Toko ini memasang lagi yang sudah kami hapus karena tiruan.",
+  "gcs_price": "Harganya jauh di bawah harga toko lain.",
+  "gcs_picture": "Toko lain sudah menampilkan gambar yang sama lebih dulu.",
+  "gcs_before": "Kami menghapus barang tiruan dari toko ini kurang dari setahun lalu.",
+  "gcs_brands": "Merek yang dilindungi",
+  "gcs_add": "Tambahkan merek",
+  "gcs_name": "Nama merek",
+  "gcs_name_hint": "Nama pada produk",
+  "gcs_sellers": "Toko yang boleh menjualnya",
+  "gcs_sellers_hint": "Nama pengguna mereka, dengan koma",
+  "gcs_proof": "Bukti dari pemilik",
+  "gcs_proof_hint": "Nomor dokumennya",
+  "gcs_stop": "Berhenti melindungi",
+  "gcs_year": "Berakhir setelah setahun kecuali pemiliknya membuktikannya lagi.",
+  "gcs_e_name": "Tulis nama mereknya.",
+  "gcs_e_proof": "Tulis nomor dokumennya.",
+  "gcs_e_twice": "Merek ini sudah dilindungi."
  }
 }

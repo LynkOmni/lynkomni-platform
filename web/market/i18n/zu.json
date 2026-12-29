@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "08b0397e745b5299be35730e0db8d26ee431e240c3e4a25d4b7f7a5b0b25d082",
+ "source_sha256": "fce170dce374e6450da7f88181c066c78f441d302a615107c06916cdf17586a8",
  "texts": {
   "mk_accept": "Yamukela",
   "mk_add": "Faka kubhasikidi",
@@ -353,6 +353,8 @@
   "mkd_up": "{n}% ngaphezu kwakuqala",
   "mkd_visits": "Ukuvakasha: {n}",
   "mkd_wants": "Umthengi ufuna: {what}",
-  "mkd_words_few": "Igama livela kuphela ngemva kokuvakasha okungu-{n}."
+  "mkd_words_few": "Igama livela kuphela ngemva kokuvakasha okungu-{n}.",
+  "mk_flag": "Bika lesi siphesayiso",
+  "mk_flag_shop": "Bika lesi sitolo"
  }
 }

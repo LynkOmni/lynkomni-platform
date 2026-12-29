@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bs",
  "native": "Bosanski",
- "source_sha256": "08b0397e745b5299be35730e0db8d26ee431e240c3e4a25d4b7f7a5b0b25d082",
+ "source_sha256": "fce170dce374e6450da7f88181c066c78f441d302a615107c06916cdf17586a8",
  "texts": {
   "mk_accept": "Prihvati",
   "mk_add": "Dodaj u korpu",
@@ -353,6 +353,8 @@
   "mkd_up": "{n}% više nego prije",
   "mkd_visits": "Posjete: {n}",
   "mkd_wants": "Kupac želi: {what}",
-  "mkd_words_few": "Riječ se prikazuje tek kad ima barem {n} posjeta."
+  "mkd_words_few": "Riječ se prikazuje tek kad ima barem {n} posjeta.",
+  "mk_flag": "Prijavite ovu ponudu",
+  "mk_flag_shop": "Prijavite ovu prodavnicu"
  }
 }

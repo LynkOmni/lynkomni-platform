@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "th",
  "native": "ไทย",
- "source_sha256": "08b0397e745b5299be35730e0db8d26ee431e240c3e4a25d4b7f7a5b0b25d082",
+ "source_sha256": "fce170dce374e6450da7f88181c066c78f441d302a615107c06916cdf17586a8",
  "texts": {
   "mk_accept": "ยอมรับ",
   "mk_add": "ใส่ตะกร้า",
@@ -353,6 +353,8 @@
   "mkd_up": "มากกว่าเดิม {n}%",
   "mkd_visits": "การเข้าชม: {n}",
   "mkd_wants": "ผู้ซื้อต้องการ: {what}",
-  "mkd_words_few": "คำจะแสดงหลังมีการเข้าชม {n} ครั้งเท่านั้น"
+  "mkd_words_few": "คำจะแสดงหลังมีการเข้าชม {n} ครั้งเท่านั้น",
+  "mk_flag": "รายงานข้อเสนอนี้",
+  "mk_flag_shop": "รายงานร้านนี้"
  }
 }

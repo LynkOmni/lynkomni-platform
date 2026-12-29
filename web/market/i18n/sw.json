@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "08b0397e745b5299be35730e0db8d26ee431e240c3e4a25d4b7f7a5b0b25d082",
+ "source_sha256": "fce170dce374e6450da7f88181c066c78f441d302a615107c06916cdf17586a8",
  "texts": {
   "mk_accept": "Kubali",
   "mk_add": "Weka kwenye kikapu",
@@ -353,6 +353,8 @@
   "mkd_up": "{n}% zaidi ya awali",
   "mkd_visits": "Matembezi: {n}",
   "mkd_wants": "Mnunuzi angependa: {what}",
-  "mkd_words_few": "Neno huonekana baada ya matembezi {n} tu."
+  "mkd_words_few": "Neno huonekana baada ya matembezi {n} tu.",
+  "mk_flag": "Ripoti ofa hii",
+  "mk_flag_shop": "Ripoti duka hili"
  }
 }

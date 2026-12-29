@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "08b0397e745b5299be35730e0db8d26ee431e240c3e4a25d4b7f7a5b0b25d082",
+ "source_sha256": "fce170dce374e6450da7f88181c066c78f441d302a615107c06916cdf17586a8",
  "texts": {
   "mk_accept": "स्वीकार है",
   "mk_add": "टोकरी में डालें",
@@ -353,6 +353,8 @@
   "mkd_up": "पहले से {n}% ज़्यादा",
   "mkd_visits": "विज़िट: {n}",
   "mkd_wants": "ख़रीदार चाहता है: {what}",
-  "mkd_words_few": "कोई शब्द {n} विज़िट के बाद ही दिखता है।"
+  "mkd_words_few": "कोई शब्द {n} विज़िट के बाद ही दिखता है।",
+  "mk_flag": "इस ऑफ़र की शिकायत करें",
+  "mk_flag_shop": "इस दुकान की शिकायत करें"
  }
 }

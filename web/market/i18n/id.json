@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "08b0397e745b5299be35730e0db8d26ee431e240c3e4a25d4b7f7a5b0b25d082",
+ "source_sha256": "fce170dce374e6450da7f88181c066c78f441d302a615107c06916cdf17586a8",
  "texts": {
   "mk_accept": "Terima",
   "mk_add": "Masukkan ke keranjang",
@@ -353,6 +353,8 @@
   "mkd_up": "{n}% lebih banyak dari sebelumnya",
   "mkd_visits": "Kunjungan: {n}",
   "mkd_wants": "Pembeli ingin: {what}",
-  "mkd_words_few": "Sebuah kata muncul hanya setelah {n} kunjungan."
+  "mkd_words_few": "Sebuah kata muncul hanya setelah {n} kunjungan.",
+  "mk_flag": "Laporkan penawaran ini",
+  "mk_flag_shop": "Laporkan toko ini"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "08b0397e745b5299be35730e0db8d26ee431e240c3e4a25d4b7f7a5b0b25d082",
+ "source_sha256": "fce170dce374e6450da7f88181c066c78f441d302a615107c06916cdf17586a8",
  "texts": {
   "mk_accept": "Godta",
   "mk_add": "Lägg i korgen",
@@ -353,6 +353,8 @@
   "mkd_up": "{n} % mer än förut",
   "mkd_visits": "Besök: {n}",
   "mkd_wants": "Köparen vill ha: {what}",
-  "mkd_words_few": "Ett ord visas först efter {n} besök."
+  "mkd_words_few": "Ett ord visas först efter {n} besök.",
+  "mk_flag": "Anmäl det här erbjudandet",
+  "mk_flag_shop": "Anmäl den här butiken"
  }
 }

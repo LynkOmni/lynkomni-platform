@@ -80,11 +80,12 @@ class Market:
         if not str(name).strip() or not M.whole(price): raise ValueError("a listing has a name and a whole price")
         old = s.listings.get(listing) if listing else None
         if listing and (not old or old["merchant"] != m): raise ValueError("unknown listing")
+        if old and old.get("safety") == "remove": raise ValueError("LynkOmni removed this offer: ask for another look")
         id_ = listing or s.p.ids.assign("LST", uuid7())
         x = {"id": id_, "merchant": m, "shop": m, "name": str(name).strip(), "text": text, "category": category, "price": price, "currency": cur, "live": True,
              "listed": old["listed"] if old else _now(now), "ways": ways, "unit": unit, "product": product, "code": M.product_code(code) if code else None, "slug": readable(name), "on_hand_milli": on_hand_milli, "in_stock": on_hand_milli is None or on_hand_milli > 0}
         if old:
-            x.update({k: old[k] for k in ("stars_sum", "reviews") if k in old})          # a changed listing keeps what buyers said
+            x.update({k: old[k] for k in ("stars_sum", "reviews", "hidden", "safety") if k in old})          # a changed listing keeps what buyers said and what LynkSafety decided
             x["prices"] = old.get("prices", []) if old["price"] == price else (old.get("prices", []) + [[_now(now), old["price"]]])[-M.FIGURES["price_changes"]:]
         if not M.ways_of(x): raise ValueError("say how this item is received")
         s.listings[id_] = x
@@ -112,10 +113,25 @@ class Market:
             if not M.product_code(code): raise ValueError("this is not a product's barcode number")
             return {"same": M.find(list(s.listings.values()), code)["ids"], "alike": []}
         if not PL.valid(look): raise ValueError("this is not a picture's look")
-        return {"same": [], "alike": PL.alike(look, [{**x, "looks": s._looks(x)} for x in s.listings.values() if x["live"]], M.shown)}
+        return {"same": [], "alike": PL.alike(look, [{**x, "looks": s._looks(x)} for x in s.listings.values() if x["live"]], M.findable)}
 
     def _looks(s, x):
         return [r["look"] for _, r in s.p.images.pics.items() if r["kind"] == "product_photo" and r["owner"] == x["merchant"] and r["state"] == "confirmed" and r.get("look") and r.get("for_id") in (x["id"], x["product"] or x["id"])]
+
+    def safety_step(s, listing, step, case, by, now=None):
+        """LynkSafety's decision reaches the offer (build section 12): `hide` takes it out of search, `remove` takes it down, `restore` gives
+        it back after another look. Two different people stand behind each (one is enough to give back); the shop itself can never undo it.
+        Orders already placed go on, and the shop is told by LynkSafety, never here."""
+        x, by = s.listings.get(listing), sorted({str(b) for b in by if str(b).strip()})
+        if not x or step not in ("hide", "remove", "restore") or not str(case).strip(): raise ValueError("unknown offer, step or case")
+        if x["merchant"] in by or len(by) < (1 if step == "restore" else 2): raise ValueError("two different people at LynkOmni decide")
+        if step == "restore":
+            if not x.get("safety"): raise ValueError("not_now")
+            x["live"] = x.pop("was_live", x["live"]); x.pop("safety"); x.pop("hidden", None)
+        elif x.get("safety") == "remove": raise ValueError("not_now")
+        elif step == "hide": x["safety"], x["hidden"] = "hide", True
+        else: x["was_live"], x["safety"], x["live"] = x["live"], "remove", False
+        s._signal(x["merchant"], "MarketOfferDecided", {"listing": listing, "step": step, "case": str(case)}, _now(now))
 
     def take_down(s, m, listing):
         x = s.listings.get(listing)

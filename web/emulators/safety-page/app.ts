@@ -1,6 +1,6 @@
 /** The safety page (build section 6, LynkSafety): lynkomni.com/safety, for anyone, signed in or not. Report anything unsafe, false or
  *  unfair, follow your own reports, and read decisions about you with a way to ask for another look. Everything comes from the working
- *  engine (ts/src/safetylive.ts) and is drawn by the shared view (ts/src/safetyview.ts), whose report form every other screen uses. */
+ *  engine (ts/src/safetylive.ts) and is drawn by the shared view (ts/src/safetyview.ts) with the one report form every other screen uses (ts/src/reportform.ts). */
 import { anyDeviceHtml } from "../../../ts/src/devicenote.js";
 import type { UserState } from "../../../ts/src/pos.js";
 import { layoutFor } from "../../../ts/src/interfaces.js";
@@ -11,10 +11,12 @@ import type { Build, PanelState } from "../../../ts/src/emulator.js";
 import { brandMark } from "../../../ts/src/brand.js";
 import { LiveSafety } from "../../../ts/src/safetylive.js";
 import type { SaTarget } from "../../../ts/src/safetylive.js";
-import { newSfForm, safetyArticleText, safetyAct, safetyInput, safetyOnline, safetyPageHtml } from "../../../ts/src/safetyview.js";
+import { newSfForm, reportOnline } from "../../../ts/src/reportform.js";
+import { safetyArticleText, safetyAct, safetyInput, safetyPageHtml } from "../../../ts/src/safetyview.js";
 import { szYearHtml } from "../../../ts/src/safetyyear.js";
 import type { SzYear } from "../../../ts/src/safetydesk.js";
-import type { SfLook, SfState } from "../../../ts/src/safetyview.js";
+import type { SfLook } from "../../../ts/src/reportform.js";
+import type { SfState } from "../../../ts/src/safetyview.js";
 import { wireNotices } from "../../../ts/src/errorbox.js";
 import { PageWait } from "../../../ts/src/placeholder.js";
 import { watchNames } from "../../../ts/src/names.js";
@@ -48,7 +50,7 @@ const yearHtml = (): string => YEARS.length ? `<section class="sfr-sec sfr-year"
 const item = (owner: string): SaTarget => ({ kind: "offer", ref: "LOLST-SAMPLE-1", label: t("sfr_x_item"), owner, lang: S.lang });
 
 function page(): string {
-  V.online = S.online; safetyOnline(H, V); const logo = brandMark(DATA.brand.places, "web-header", S.dark, "tlogo", 96);
+  V.online = S.online; reportOnline(H, V); const logo = brandMark(DATA.brand.places, "web-header", S.dark, "tlogo", 96);
   return `<div class="urlbar">${icon("ui-lock")}<span class="u">lynkomni.com/safety</span></div><div class="tbody">
     <div class="thead">${logo}</div><h1>${esc(t("sfr_heading"))}</h1>
     <div class="twait" data-wait-area data-shape="form">${safetyPageHtml(H, look(), V)}${yearHtml()}</div>${appShortFooter(C)}</div>`;

@@ -7657,8 +7657,8 @@
     {
      "id": "fake_goods",
      "leader": "A brand protection programme",
-     "lynkomni": "Not yet: listing checks, a report button on every listing and a review by two people",
-     "built": false,
+     "lynkomni": "Every new or changed offer of goods is checked by itself against protected brands, copy words, prices of the same barcode, pictures and what was removed before; every offer and shop carries Report; two different people decide and a third answers the shop",
+     "built": true,
      "build_in": "12"
     },
     {

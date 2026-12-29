@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "08b0397e745b5299be35730e0db8d26ee431e240c3e4a25d4b7f7a5b0b25d082",
+ "source_sha256": "fce170dce374e6450da7f88181c066c78f441d302a615107c06916cdf17586a8",
  "texts": {
   "mk_accept": "منم یې",
   "mk_add": "ټوکرۍ ته یې واچوئ",
@@ -353,6 +353,8 @@
   "mkd_up": "له پخوا {n}% ډېر",
   "mkd_visits": "لیدنې: {n}",
   "mkd_wants": "پېرودونکی غواړي: {what}",
-  "mkd_words_few": "یوه کلمه یوازې له {n} لیدنو وروسته ښکاري."
+  "mkd_words_few": "یوه کلمه یوازې له {n} لیدنو وروسته ښکاري.",
+  "mk_flag": "د دې وړاندیز راپور ورکړئ",
+  "mk_flag_shop": "د دې پلورنځي راپور ورکړئ"
  }
 }

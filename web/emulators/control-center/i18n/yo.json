@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "f98d9dacb34e3310fd22446f138b1988172e58d5dc3624f5fc0d7c6c6d78b52c",
+ "source_sha256": "94610542c25fb2e9c76629b7bf331551d5df72aec2bd7e2cfd526b970cca68ff",
  "texts": {
   "adp_alt": "Ohun tí ó fi hàn, fún àwọn tí kò lè ríran",
   "adp_files": "Fọ́tò tàbí fídíò",
@@ -745,6 +745,27 @@
   "sz_x_facts": "Ẹni tó ṣe é sọ fún wa pé ayédèrú ni àpò yìí.",
   "sz_x_back": "Rísíìtì fi hàn pé ojúlówó ni àpò náà.",
   "sz_x_say": "Ojúlówó ni àpò náà, mo sì ní rísíìtì",
-  "cp_safety": "Ààbò"
+  "cp_safety": "Ààbò",
+  "gcs_head": "Ohun tí àyẹ̀wò wa rí",
+  "gcs_note": "Àmì ni ìwọ̀nyí, wọn kì í ṣe ẹ̀rí. Ẹ̀yin ni ẹ máa pinnu.",
+  "gcs_brand": "Ó ń lo orúkọ {name}, ilé ìtajà yìí kò sì sí nínú àkójọ àmì ọjà náà.",
+  "gcs_copy": "Ọ̀rọ̀ rẹ̀ fúnra rẹ̀ sọ pé àdàkọ ni.",
+  "gcs_back": "Ilé ìtajà yìí tún gbé ohun tí a yọ kúrò nítorí pé àdàkọ ni síta.",
+  "gcs_price": "Iye rẹ̀ kéré gan-an sí ti àwọn ilé ìtajà mìíràn.",
+  "gcs_picture": "Ilé ìtajà mìíràn ti fi àwòrán kan náà hàn ṣáájú.",
+  "gcs_before": "A yọ àdàkọ kan ti ilé ìtajà yìí kúrò ní èyí tí kò tó ọdún kan sẹ́yìn.",
+  "gcs_brands": "Àwọn àmì ọjà tí a dáàbò bò",
+  "gcs_add": "Fi àmì ọjà kún un",
+  "gcs_name": "Orúkọ àmì ọjà",
+  "gcs_name_hint": "Orúkọ tó wà lára ọjà",
+  "gcs_sellers": "Àwọn ilé ìtajà tó lè tà á",
+  "gcs_sellers_hint": "Orúkọ oníṣe wọn, pẹ̀lú kọ́mà",
+  "gcs_proof": "Ẹ̀rí láti ọ̀dọ̀ onílé",
+  "gcs_proof_hint": "Nọ́ńbà ìwé náà",
+  "gcs_stop": "Dáwọ́ ààbò dúró",
+  "gcs_year": "Ó máa parí lẹ́yìn ọdún kan àyàfi tí onílé bá tún fi ẹ̀rí hàn.",
+  "gcs_e_name": "Ẹ kọ orúkọ àmì ọjà náà.",
+  "gcs_e_proof": "Ẹ kọ nọ́ńbà ìwé náà.",
+  "gcs_e_twice": "A ti ń dáàbò bo àmì ọjà yìí."
  }
 }

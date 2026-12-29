@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "f98d9dacb34e3310fd22446f138b1988172e58d5dc3624f5fc0d7c6c6d78b52c",
+ "source_sha256": "94610542c25fb2e9c76629b7bf331551d5df72aec2bd7e2cfd526b970cca68ff",
  "texts": {
   "adp_alt": "Was zu sehen ist, für Menschen, die nicht sehen können",
   "adp_files": "Foto oder Video",
@@ -745,6 +745,27 @@
   "sz_x_facts": "Der Hersteller hat uns gesagt, dass diese Tasche eine Fälschung ist.",
   "sz_x_back": "Die Quittung zeigt, dass die Tasche echt ist.",
   "sz_x_say": "Die Tasche ist echt und ich habe die Quittung",
-  "cp_safety": "Sicherheit"
+  "cp_safety": "Sicherheit",
+  "gcs_head": "Was unsere Prüfung gesehen hat",
+  "gcs_note": "Das sind Anzeichen, keine Beweise. Sie entscheiden.",
+  "gcs_brand": "Es nutzt den Namen {name}, und dieses Geschäft steht nicht auf der Liste der Marke.",
+  "gcs_copy": "Der eigene Text sagt, dass es eine Kopie ist.",
+  "gcs_back": "Dieses Geschäft hat wieder eingestellt, was wir als Kopie entfernt haben.",
+  "gcs_price": "Der Preis liegt weit unter dem, was andere Geschäfte verlangen.",
+  "gcs_picture": "Ein anderes Geschäft hat dasselbe Bild zuerst gezeigt.",
+  "gcs_before": "Wir haben vor weniger als einem Jahr eine Kopie dieses Geschäfts entfernt.",
+  "gcs_brands": "Geschützte Marken",
+  "gcs_add": "Eine Marke hinzufügen",
+  "gcs_name": "Name der Marke",
+  "gcs_name_hint": "Der Name auf dem Produkt",
+  "gcs_sellers": "Geschäfte, die sie verkaufen dürfen",
+  "gcs_sellers_hint": "Ihre Benutzernamen, mit Kommas",
+  "gcs_proof": "Nachweis des Inhabers",
+  "gcs_proof_hint": "Die Nummer des Dokuments",
+  "gcs_stop": "Schutz beenden",
+  "gcs_year": "Der Schutz endet nach einem Jahr, wenn der Inhaber ihn nicht erneut nachweist.",
+  "gcs_e_name": "Schreiben Sie den Namen der Marke.",
+  "gcs_e_proof": "Schreiben Sie die Nummer des Dokuments.",
+  "gcs_e_twice": "Diese Marke ist bereits geschützt."
  }
 }

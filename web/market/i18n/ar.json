@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ar",
  "native": "العربية",
- "source_sha256": "08b0397e745b5299be35730e0db8d26ee431e240c3e4a25d4b7f7a5b0b25d082",
+ "source_sha256": "fce170dce374e6450da7f88181c066c78f441d302a615107c06916cdf17586a8",
  "texts": {
   "mk_accept": "موافق",
   "mk_add": "أضف إلى السلة",
@@ -353,6 +353,8 @@
   "mkd_up": "أكثر من السابق بنسبة {n}%",
   "mkd_visits": "الزيارات: {n}",
   "mkd_wants": "يريد المشتري: {what}",
-  "mkd_words_few": "لا تظهر الكلمة إلا بعد {n} زيارات."
+  "mkd_words_few": "لا تظهر الكلمة إلا بعد {n} زيارات.",
+  "mk_flag": "الإبلاغ عن هذا العرض",
+  "mk_flag_shop": "الإبلاغ عن هذا المتجر"
  }
 }

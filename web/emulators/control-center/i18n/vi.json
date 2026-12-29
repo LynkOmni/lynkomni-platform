@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "f98d9dacb34e3310fd22446f138b1988172e58d5dc3624f5fc0d7c6c6d78b52c",
+ "source_sha256": "94610542c25fb2e9c76629b7bf331551d5df72aec2bd7e2cfd526b970cca68ff",
  "texts": {
   "adp_alt": "Ảnh cho thấy gì, dành cho người không nhìn được",
   "adp_files": "Ảnh hoặc video",
@@ -745,6 +745,27 @@
   "sz_x_facts": "Nhà sản xuất cho chúng tôi biết túi này là hàng giả.",
   "sz_x_back": "Biên lai cho thấy túi là hàng thật.",
   "sz_x_say": "Túi là hàng thật và tôi có biên lai",
-  "cp_safety": "An toàn"
+  "cp_safety": "An toàn",
+  "gcs_head": "Điều mà lần kiểm tra của chúng tôi thấy",
+  "gcs_note": "Đây là dấu hiệu, không phải bằng chứng. Bạn quyết định.",
+  "gcs_brand": "Nó dùng tên {name}, và cửa hàng này không có trong danh sách của thương hiệu.",
+  "gcs_copy": "Chính lời mô tả của nó nói đây là hàng nhái.",
+  "gcs_back": "Cửa hàng này đăng lại thứ chúng tôi đã gỡ vì là hàng nhái.",
+  "gcs_price": "Giá thấp hơn nhiều so với giá của các cửa hàng khác.",
+  "gcs_picture": "Một cửa hàng khác đã đăng cùng hình ảnh này trước.",
+  "gcs_before": "Chúng tôi đã gỡ một món hàng nhái của cửa hàng này chưa đầy một năm trước.",
+  "gcs_brands": "Thương hiệu được bảo vệ",
+  "gcs_add": "Thêm thương hiệu",
+  "gcs_name": "Tên thương hiệu",
+  "gcs_name_hint": "Tên trên sản phẩm",
+  "gcs_sellers": "Cửa hàng được phép bán",
+  "gcs_sellers_hint": "Tên người dùng của họ, cách nhau bằng dấu phẩy",
+  "gcs_proof": "Bằng chứng của chủ sở hữu",
+  "gcs_proof_hint": "Số của giấy tờ",
+  "gcs_stop": "Ngừng bảo vệ",
+  "gcs_year": "Kết thúc sau một năm trừ khi chủ sở hữu chứng minh lại.",
+  "gcs_e_name": "Viết tên thương hiệu.",
+  "gcs_e_proof": "Viết số của giấy tờ.",
+  "gcs_e_twice": "Thương hiệu này đã được bảo vệ."
  }
 }

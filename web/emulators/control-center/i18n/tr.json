@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "f98d9dacb34e3310fd22446f138b1988172e58d5dc3624f5fc0d7c6c6d78b52c",
+ "source_sha256": "94610542c25fb2e9c76629b7bf331551d5df72aec2bd7e2cfd526b970cca68ff",
  "texts": {
   "adp_alt": "Ne gösterdiği, göremeyenler için",
   "adp_files": "Fotoğraf veya video",
@@ -745,6 +745,27 @@
   "sz_x_facts": "Üretici bize bu çantanın taklit olduğunu söyledi.",
   "sz_x_back": "Fiş, çantanın gerçek olduğunu gösteriyor.",
   "sz_x_say": "Çanta gerçek ve fişi bende",
-  "cp_safety": "Güvenlik"
+  "cp_safety": "Güvenlik",
+  "gcs_head": "Kontrolümüzün gördükleri",
+  "gcs_note": "Bunlar işaret, kanıt değil. Karar sizin.",
+  "gcs_brand": "{name} adını kullanıyor ve bu mağaza markanın listesinde yok.",
+  "gcs_copy": "Kendi sözleri bunun bir kopya olduğunu söylüyor.",
+  "gcs_back": "Bu mağaza, kopya olduğu için kaldırdığımız ürünü yeniden koydu.",
+  "gcs_price": "Fiyatı diğer mağazaların istediğinden çok daha düşük.",
+  "gcs_picture": "Başka bir mağaza aynı resmi daha önce gösterdi.",
+  "gcs_before": "Bir yıldan kısa süre önce bu mağazadan bir kopyayı kaldırdık.",
+  "gcs_brands": "Korunan markalar",
+  "gcs_add": "Marka ekle",
+  "gcs_name": "Marka adı",
+  "gcs_name_hint": "Ürünün üzerindeki ad",
+  "gcs_sellers": "Onu satabilecek mağazalar",
+  "gcs_sellers_hint": "Kullanıcı adları, virgülle",
+  "gcs_proof": "Sahibinin kanıtı",
+  "gcs_proof_hint": "Belgenin numarası",
+  "gcs_stop": "Korumayı durdur",
+  "gcs_year": "Sahibi yeniden kanıtlamazsa bir yıl sonra sona erer.",
+  "gcs_e_name": "Markanın adını yazın.",
+  "gcs_e_proof": "Belgenin numarasını yazın.",
+  "gcs_e_twice": "Bu marka zaten korunuyor."
  }
 }

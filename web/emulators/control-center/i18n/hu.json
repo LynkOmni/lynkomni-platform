@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "f98d9dacb34e3310fd22446f138b1988172e58d5dc3624f5fc0d7c6c6d78b52c",
+ "source_sha256": "94610542c25fb2e9c76629b7bf331551d5df72aec2bd7e2cfd526b970cca68ff",
  "texts": {
   "adp_alt": "Mit mutat, azoknak, akik nem látják",
   "adp_files": "Fotó vagy videó",
@@ -745,6 +745,27 @@
   "sz_x_facts": "A gyártó szerint ez a táska hamisítvány.",
   "sz_x_back": "A nyugta igazolja, hogy a táska eredeti.",
   "sz_x_say": "A táska eredeti, és megvan a nyugta",
-  "cp_safety": "Biztonság"
+  "cp_safety": "Biztonság",
+  "gcs_head": "Mit látott az ellenőrzésünk",
+  "gcs_note": "Ezek jelek, nem bizonyítékok. Ön dönt.",
+  "gcs_brand": "A(z) {name} nevet használja, és ez az üzlet nincs a márka listáján.",
+  "gcs_copy": "A saját szövege mondja, hogy másolat.",
+  "gcs_back": "Ez az üzlet újra feltette, amit másolatként eltávolítottunk.",
+  "gcs_price": "Az ára jóval alacsonyabb, mint más üzletekben.",
+  "gcs_picture": "Egy másik üzlet korábban mutatta ugyanezt a képet.",
+  "gcs_before": "Kevesebb mint egy éve eltávolítottunk egy másolatot ebből az üzletből.",
+  "gcs_brands": "Védett márkák",
+  "gcs_add": "Márka hozzáadása",
+  "gcs_name": "A márka neve",
+  "gcs_name_hint": "A terméken lévő név",
+  "gcs_sellers": "Üzletek, amelyek árulhatják",
+  "gcs_sellers_hint": "A felhasználóneveik, vesszővel",
+  "gcs_proof": "A tulajdonos bizonyítéka",
+  "gcs_proof_hint": "Az irat száma",
+  "gcs_stop": "A védelem leállítása",
+  "gcs_year": "Egy év után véget ér, hacsak a tulajdonos újra nem igazolja.",
+  "gcs_e_name": "Írja be a márka nevét.",
+  "gcs_e_proof": "Írja be az irat számát.",
+  "gcs_e_twice": "Ez a márka már védett."
  }
 }

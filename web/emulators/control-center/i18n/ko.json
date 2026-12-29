@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "f98d9dacb34e3310fd22446f138b1988172e58d5dc3624f5fc0d7c6c6d78b52c",
+ "source_sha256": "94610542c25fb2e9c76629b7bf331551d5df72aec2bd7e2cfd526b970cca68ff",
  "texts": {
   "adp_alt": "무엇이 보이는지, 볼 수 없는 분을 위해",
   "adp_files": "사진 또는 동영상",
@@ -745,6 +745,27 @@
   "sz_x_facts": "제조사가 이 가방이 위조품이라고 알려 주었습니다.",
   "sz_x_back": "영수증으로 가방이 진품임을 확인했습니다.",
   "sz_x_say": "가방은 진품이고 영수증이 있어요",
-  "cp_safety": "안전"
+  "cp_safety": "안전",
+  "gcs_head": "자동 확인에서 발견한 것",
+  "gcs_note": "이것은 단서일 뿐 증거가 아닙니다. 결정은 직접 하세요.",
+  "gcs_brand": "{name} 이름을 쓰는데 이 가게는 브랜드 목록에 없습니다.",
+  "gcs_copy": "설명 글에 모조품이라고 쓰여 있습니다.",
+  "gcs_back": "모조품이라서 삭제한 것을 이 가게가 다시 올렸습니다.",
+  "gcs_price": "다른 가게의 가격보다 훨씬 낮습니다.",
+  "gcs_picture": "다른 가게가 같은 사진을 먼저 올렸습니다.",
+  "gcs_before": "이 가게의 모조품을 삭제한 지 1년이 되지 않았습니다.",
+  "gcs_brands": "보호되는 브랜드",
+  "gcs_add": "브랜드 추가",
+  "gcs_name": "브랜드 이름",
+  "gcs_name_hint": "상품에 적힌 이름",
+  "gcs_sellers": "판매할 수 있는 가게",
+  "gcs_sellers_hint": "사용자 이름을 쉼표로 구분",
+  "gcs_proof": "소유자의 증명",
+  "gcs_proof_hint": "문서 번호",
+  "gcs_stop": "보호 중지",
+  "gcs_year": "소유자가 다시 증명하지 않으면 1년 뒤에 끝납니다.",
+  "gcs_e_name": "브랜드 이름을 쓰세요.",
+  "gcs_e_proof": "문서 번호를 쓰세요.",
+  "gcs_e_twice": "이 브랜드는 이미 보호되고 있습니다."
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "08b0397e745b5299be35730e0db8d26ee431e240c3e4a25d4b7f7a5b0b25d082",
+ "source_sha256": "fce170dce374e6450da7f88181c066c78f441d302a615107c06916cdf17586a8",
  "texts": {
   "mk_accept": "Talia",
   "mk_add": "Tuʻu i le ato",
@@ -353,6 +353,8 @@
   "mkd_up": "{n}% sili atu i le taimi muamua",
   "mkd_visits": "Asiasiga: {n}",
   "mkd_wants": "E manaʻo le tagata faʻatau i le: {what}",
-  "mkd_words_few": "E faʻaalia se upu pe a maeʻa asiasiga e {n}."
+  "mkd_words_few": "E faʻaalia se upu pe a maeʻa asiasiga e {n}.",
+  "mk_flag": "Lipoti le ofo lenei",
+  "mk_flag_shop": "Lipoti le faleoloa lenei"
  }
 }

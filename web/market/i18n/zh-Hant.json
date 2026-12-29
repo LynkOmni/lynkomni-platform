@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "08b0397e745b5299be35730e0db8d26ee431e240c3e4a25d4b7f7a5b0b25d082",
+ "source_sha256": "fce170dce374e6450da7f88181c066c78f441d302a615107c06916cdf17586a8",
  "texts": {
   "mk_accept": "接受",
   "mk_add": "加入購物籃",
@@ -353,6 +353,8 @@
   "mkd_up": "比之前多 {n}%",
   "mkd_visits": "造訪次數：{n}",
   "mkd_wants": "買家希望：{what}",
-  "mkd_words_few": "造訪達到 {n} 次後才會顯示該詞。"
+  "mkd_words_few": "造訪達到 {n} 次後才會顯示該詞。",
+  "mk_flag": "檢舉這件商品",
+  "mk_flag_shop": "檢舉這家商店"
  }
 }

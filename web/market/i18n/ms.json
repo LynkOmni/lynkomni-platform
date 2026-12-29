@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "08b0397e745b5299be35730e0db8d26ee431e240c3e4a25d4b7f7a5b0b25d082",
+ "source_sha256": "fce170dce374e6450da7f88181c066c78f441d302a615107c06916cdf17586a8",
  "texts": {
   "mk_accept": "Terima",
   "mk_add": "Masukkan ke bakul",
@@ -353,6 +353,8 @@
   "mkd_up": "{n}% lebih daripada sebelumnya",
   "mkd_visits": "Lawatan: {n}",
   "mkd_wants": "Pembeli mahu: {what}",
-  "mkd_words_few": "Sesuatu perkataan muncul hanya selepas {n} lawatan."
+  "mkd_words_few": "Sesuatu perkataan muncul hanya selepas {n} lawatan.",
+  "mk_flag": "Laporkan tawaran ini",
+  "mk_flag_shop": "Laporkan kedai ini"
  }
 }

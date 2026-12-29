@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "08b0397e745b5299be35730e0db8d26ee431e240c3e4a25d4b7f7a5b0b25d082",
+ "source_sha256": "fce170dce374e6450da7f88181c066c78f441d302a615107c06916cdf17586a8",
  "texts": {
   "mk_accept": "Accepteren",
   "mk_add": "In winkelmand leggen",
@@ -353,6 +353,8 @@
   "mkd_wants": "De koper wil graag: {what}",
   "mkd_words_few": "Een woord verschijnt pas na {n} bezoeken.",
   "mk_v_named": "Mijn naam erbij tonen",
-  "mk_v_unnamed": "Niemand ziet wie het heeft geschreven."
+  "mk_v_unnamed": "Niemand ziet wie het heeft geschreven.",
+  "mk_flag": "Deze aanbieding melden",
+  "mk_flag_shop": "Deze winkel melden"
  }
 }

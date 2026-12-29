@@ -4,8 +4,8 @@ import assert from "node:assert/strict";
 import { LiveStatus } from "../src/statuslive.js";
 import { statusAct, statusPageHtml } from "../src/statusview.js";
 import type { StuLook, StuState } from "../src/statusview.js";
-import { newSfForm, reportFormHtml } from "../src/safetyview.js";
-import type { SfLook } from "../src/safetyview.js";
+import { newSfForm, reportFormHtml } from "../src/reportform.js";
+import type { SfLook } from "../src/reportform.js";
 
 const T0 = 29_000_000, D = 1440, esc = (s: string): string => s;
 const make = (): LiveStatus => new LiveStatus({ lead: "status_lead", eng: "engineer_on_call", probe: "signal" }, T0 - 100 * D);

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yi",
  "native": "ייִדיש",
- "source_sha256": "08b0397e745b5299be35730e0db8d26ee431e240c3e4a25d4b7f7a5b0b25d082",
+ "source_sha256": "fce170dce374e6450da7f88181c066c78f441d302a615107c06916cdf17586a8",
  "texts": {
   "mk_accept": "אָננעמען",
   "mk_add": "לייגן אין קאָרב",
@@ -353,6 +353,8 @@
   "mkd_up": "{n}% מער ווי פֿריִער",
   "mkd_visits": "באַזוכן: {n}",
   "mkd_wants": "דער קונה וויל: {what}",
-  "mkd_words_few": "אַ וואָרט ווײַזט זיך נאָר נאָך {n} באַזוכן."
+  "mkd_words_few": "אַ וואָרט ווײַזט זיך נאָר נאָך {n} באַזוכן.",
+  "mk_flag": "מעלדט דעם אָנבאָט",
+  "mk_flag_shop": "מעלדט די קראָם"
  }
 }

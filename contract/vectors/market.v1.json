@@ -162,6 +162,19 @@
    "listed": 1799960400
   },
   {
+   "id": "LOLST-13",
+   "shop": "Corner Shop",
+   "name": "Rice in a copied bag",
+   "text": "Hidden by people at LynkOmni",
+   "category": "pantry",
+   "price": 200,
+   "currency": "KES",
+   "live": true,
+   "in_stock": true,
+   "listed": 1799953200,
+   "hidden": true
+  },
+  {
    "id": "LOLST-12",
    "shop": "Кафе Мир",
    "name": "Борщ с чёрным хлебом",
@@ -14300,6 +14313,10 @@
   },
   {
    "id": "LOLST-11",
+   "out": null
+  },
+  {
+   "id": "LOLST-13",
    "out": null
   },
   {

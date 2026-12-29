@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "f98d9dacb34e3310fd22446f138b1988172e58d5dc3624f5fc0d7c6c6d78b52c",
+ "source_sha256": "94610542c25fb2e9c76629b7bf331551d5df72aec2bd7e2cfd526b970cca68ff",
  "texts": {
   "adp_alt": "Qué se ve, para quienes no pueden verlo",
   "adp_files": "Foto o vídeo",
@@ -745,6 +745,27 @@
   "sz_x_facts": "El fabricante nos dijo que este bolso es una copia.",
   "sz_x_back": "El recibo demuestra que el bolso es auténtico.",
   "sz_x_say": "El bolso es auténtico y tengo el recibo",
-  "cp_safety": "Seguridad"
+  "cp_safety": "Seguridad",
+  "gcs_head": "Lo que vio nuestro control",
+  "gcs_note": "Son señales, no pruebas. Usted decide.",
+  "gcs_brand": "Usa el nombre {name} y esta tienda no está en la lista de la marca.",
+  "gcs_copy": "Sus propias palabras dicen que es una copia.",
+  "gcs_back": "Esta tienda volvió a publicar lo que retiramos por ser una copia.",
+  "gcs_price": "Su precio está muy por debajo de lo que piden otras tiendas.",
+  "gcs_picture": "Otra tienda mostró antes la misma imagen.",
+  "gcs_before": "Retiramos una copia de esta tienda hace menos de un año.",
+  "gcs_brands": "Marcas protegidas",
+  "gcs_add": "Añadir una marca",
+  "gcs_name": "Nombre de la marca",
+  "gcs_name_hint": "El nombre en el producto",
+  "gcs_sellers": "Tiendas que pueden venderla",
+  "gcs_sellers_hint": "Sus identificadores, separados por comas",
+  "gcs_proof": "Prueba del propietario",
+  "gcs_proof_hint": "El número del documento",
+  "gcs_stop": "Dejar de protegerla",
+  "gcs_year": "Termina después de un año, salvo que el propietario lo demuestre de nuevo.",
+  "gcs_e_name": "Escriba el nombre de la marca.",
+  "gcs_e_proof": "Escriba el número del documento.",
+  "gcs_e_twice": "Esta marca ya está protegida."
  }
 }

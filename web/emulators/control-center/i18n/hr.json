@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hr",
  "native": "Hrvatski",
- "source_sha256": "f98d9dacb34e3310fd22446f138b1988172e58d5dc3624f5fc0d7c6c6d78b52c",
+ "source_sha256": "94610542c25fb2e9c76629b7bf331551d5df72aec2bd7e2cfd526b970cca68ff",
  "texts": {
   "adp_alt": "Što prikazuje, za ljude koji ne vide",
   "adp_files": "Fotografija ili videozapis",
@@ -745,6 +745,27 @@
   "sz_x_facts": "Proizvođač nam je rekao da je ova torba krivotvorena.",
   "sz_x_back": "Potvrda pokazuje da je torba prava.",
   "sz_x_say": "Torba je prava i imam potvrdu",
-  "cp_safety": "Sigurnost"
+  "cp_safety": "Sigurnost",
+  "gcs_head": "Što je naša provjera uočila",
+  "gcs_note": "Ovo su znakovi, a ne dokazi. Vi odlučujete.",
+  "gcs_brand": "Koristi naziv {name}, a ova trgovina nije na popisu marke.",
+  "gcs_copy": "Sam opis kaže da je kopija.",
+  "gcs_back": "Ova je trgovina ponovno postavila ono što smo uklonili kao kopiju.",
+  "gcs_price": "Cijena je daleko niža nego u drugim trgovinama.",
+  "gcs_picture": "Druga je trgovina ranije prikazala istu sliku.",
+  "gcs_before": "Prije manje od godinu dana uklonili smo kopiju ove trgovine.",
+  "gcs_brands": "Zaštićene marke",
+  "gcs_add": "Dodajte marku",
+  "gcs_name": "Naziv marke",
+  "gcs_name_hint": "Naziv na proizvodu",
+  "gcs_sellers": "Trgovine koje je smiju prodavati",
+  "gcs_sellers_hint": "Njihova korisnička imena, sa zarezima",
+  "gcs_proof": "Dokaz vlasnika",
+  "gcs_proof_hint": "Broj dokumenta",
+  "gcs_stop": "Prekinite zaštitu",
+  "gcs_year": "Završava nakon godinu dana, osim ako vlasnik ponovno dokaže.",
+  "gcs_e_name": "Napišite naziv marke.",
+  "gcs_e_proof": "Napišite broj dokumenta.",
+  "gcs_e_twice": "Ova je marka već zaštićena."
  }
 }

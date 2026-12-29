@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "08b0397e745b5299be35730e0db8d26ee431e240c3e4a25d4b7f7a5b0b25d082",
+ "source_sha256": "fce170dce374e6450da7f88181c066c78f441d302a615107c06916cdf17586a8",
  "texts": {
   "mk_accept": "Accept",
   "mk_add": "Add to basket",
@@ -353,6 +353,8 @@
   "mkd_up": "{n}% more than before",
   "mkd_visits": "Visits: {n}",
   "mkd_wants": "The buyer would like: {what}",
-  "mkd_words_few": "A word shows only after {n} visits."
+  "mkd_words_few": "A word shows only after {n} visits.",
+  "mk_flag": "Report this offer",
+  "mk_flag_shop": "Report this shop"
  }
 }

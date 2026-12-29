@@ -2,7 +2,7 @@
  *  compare, the baskets (one for each shop) and how an order is received, with the full amount before paying. Every rule is
  *  ts/src/market.ts; the payment itself is the shared pay focus frame (ts/src/personframe.ts). Words: web/market (prefix mk_). */
 import { MARKET } from "./market.generated.js";
-import { mkItemPart, mkMayRepeat, mkRegularMost, mkRegularPrice, mkAlertDue, mkBasketWays, mkBuyAgain, mkCompare, mkCounts, mkDeliveryChoices, mkFind, mkStars, mkTotals, mkUnitPrice, mkWays } from "./market.js";
+import { mkItemPart, mkMayRepeat, mkRegularMost, mkRegularPrice, mkAlertDue, mkBasketWays, mkBuyAgain, mkCompare, mkCounts, mkDeliveryChoices, mkFind, mkFindable, mkStars, mkTotals, mkUnitPrice, mkWays } from "./market.js";
 import type { MkCategory, MkReturnRule, MkAlert, MkChoice, MkFilters, MkListing, MkOffer, MkShop } from "./market.js";
 import { mcRegularsHtml, mcRepeatHtml, mcForm, mcMissing, mcOrderHtml, mcReportHtml, mcReturnHtml, mcReviewHtml, mcRuleText, mcSent, mcTap } from "./marketcare.js";
 import type { McForm, McOrder, McRegular, McSaid } from "./marketcare.js";
@@ -19,8 +19,10 @@ export interface MkShopInfo extends MkShop { id: string; name: string; handle: s
 export interface MkLook {
   t: (k: string, v?: Record<string, string | number>) => string; esc: (s: string) => string; icon: (id: string) => string; lang: string;
   money: (minor: number, currency: string) => string; num: (n: number, digits?: number) => string; btn: { primary: string; secondary: string }; searchHint: string; listHint: string; amountHint: string;
+  /** The report form with the thing attached (ts/src/reportform.ts); a page without it shows no way to report. */
+  report?: () => string;
 }
-export type MkPlace = { at: "home" } | { at: "category"; id: string } | { at: "item"; id: string } | { at: "picture"; item: string; pic: string } | { at: "shop"; id: string } | { at: "compare" } | { at: "basket" } | { at: "saved"; list: string } | { at: "again" } | { at: "ask" } | { at: "look" } | { at: "order" | "report" | "return" | "review"; order: string } | { at: "list"; name: string; items: string[] } | { at: "receive"; shop: string };
+export type MkPlace = { at: "home" } | { at: "category"; id: string } | { at: "item"; id: string } | { at: "picture"; item: string; pic: string } | { at: "flag"; what: "offer" | "shop"; id: string } | { at: "shop"; id: string } | { at: "compare" } | { at: "basket" } | { at: "saved"; list: string } | { at: "again" } | { at: "ask" } | { at: "look" } | { at: "order" | "report" | "return" | "review"; order: string } | { at: "list"; name: string; items: string[] } | { at: "receive"; shop: string };
 /** A saved list: the price on the day an item was saved, so a lower one can be shown. `share` is the address of the link, or "". */
 export interface MkList { id: string; name: string; items: { id: string; price: number; currency: string }[]; share: string }
 /** The person's own orders, newest first (ts/src/marketcare.ts). */
@@ -43,6 +45,7 @@ export function mkAddress(p: MkPlace, w: MkWorld): string {
     case "shop": return `/${shop(p.id)}`;
     case "item": { const x = w.listings.find((y) => y.id === p.id); return x ? `/${shop(x.shop)}/${slug(x.category)}/${mkItemPart(x)}` : "/"; }
     case "picture": { const x = mkAddress({ at: "item", id: p.item }, w); return x === "/" ? x : `${x}?step=picture`; }
+    case "flag": { const x = mkAddress(p.what === "offer" ? { at: "item", id: p.id } : { at: "shop", id: p.id }, w); return x === "/" ? x : `${x}?step=flag`; }
     case "compare": return "/?step=compare";
     case "basket": return "/?step=basket";
     case "saved": return "/?step=saved";
@@ -119,7 +122,7 @@ function browseHtml(s: MkState, w: MkWorld, o: MkLook): string {
     <div class="mk-acts"><button type="button" class="${o.btn.secondary}" data-act="mk:search">${esc(t("mk_show"))}</button><button type="button" class="${o.btn.secondary}" data-act="mk:clear">${esc(t("mk_clear"))}</button></div></details>`;
   const res = found.length ? `<ul class="mk-list" data-order="fixed" data-why="most_used">${found.slice(0, MARKET.find.page).map((x) => cardHtml(x, s, w, o)).join("")}</ul>`
     : `<div class="mk-empty">${o.icon("ui-search")}<p><strong>${esc(t("mk_none"))}</strong></p><p>${esc(t("mk_none_next"))}</p><button type="button" class="${o.btn.secondary}" data-act="mk:clear">${esc(t("mk_clear"))}</button></div>`;
-  return `${head}${find}${cats}${tools}<p class="mk-count" role="status">${esc(t("mk_found", { n: o.num(found.length) }))}</p>${r.other_currency ? noticeHtml(t, { level: "info", text: t("mk_other_currency", { n: o.num(r.other_currency) }) }) : ""}${res}<p class="mk-note">${esc(t("mk_fair"))}</p>`;
+  return `${head}${find}${cats}${tools}<p class="mk-count" role="status">${esc(t("mk_found", { n: o.num(found.length) }))}</p>${r.other_currency ? noticeHtml(t, { level: "info", text: t("mk_other_currency", { n: o.num(r.other_currency) }) }) : ""}${res}<p class="mk-note">${esc(t("mk_fair"))}</p>${shop ? flagButton("shop", shop.id, o) : ""}`;
 }
 /** Keeping an item: which lists hold it, and the messages the person asks for about it. Nothing is on until they switch it on. */
 function keepHtml(s: MkState, x: MkListing, o: MkLook): string {
@@ -171,6 +174,12 @@ function saidHtml(s: MkState, w: MkWorld, id: string, o: MkLook): string {
   const said = saidOf(s, w, id);
   return said.length ? `<h2>${o.esc(o.t("mk_reviews"))}</h2><ul class="mk-list" data-order="fixed" data-why="time_size">${said.map((r) => `<li class="mk-card">${r.by ? personNameHtml(r.by, o.t, o.icon("ui-check")) : ""}<p class="mk-lname">${o.esc(o.t("mk_out_of", { stars: o.num(r.stars) }))}</p>${r.text ? `<p>${o.esc(r.text)}</p>` : ""}${r.shown.length ? `<div class="mk-thumbs">${r.shown.map((x) => `<button type="button" class="mk-thumb" aria-label="${o.esc(o.t("mk_v_pic", { n: o.num(x.n) }))}" data-act="mk:picture:${o.esc(id)}~${o.esc(x.id)}">${pictureHtml(x.src, o.t("mk_v_pic", { n: o.num(x.n) }), "1 / 1")}</button>`).join("")}</div>` : ""}${r.answer ? `<p class="mk-sub">${o.esc(o.t("mk_v_answer", { text: r.answer }))}</p>` : ""}</li>`).join("")}</ul><p class="mk-note">${o.esc(o.t("mk_v_rule"))}</p>` : "";
 }
+/** Report this offer or shop: the one report form of LynkSafety with the thing attached (ts/src/reportform.ts). Never on the person's own work: a report opens a case, nothing more. */
+const flagButton = (what: "offer" | "shop", id: string, o: MkLook): string => (o.report ? `<button type="button" class="${o.btn.secondary}" data-act="mk:flag:${what}~${o.esc(id)}">${o.icon("ui-warning")}<span>${o.esc(o.t(what === "offer" ? "mk_flag" : "mk_flag_shop"))}</span></button>` : "");
+function flagHtml(w: MkWorld, o: MkLook, what: "offer" | "shop", id: string): string {
+  const x = what === "offer" ? w.listings.find((y) => y.id === id) : undefined, name = x?.name ?? shopOf(w, id)?.name ?? "";
+  return `<h1>${o.esc(o.t(what === "offer" ? "mk_flag" : "mk_flag_shop"))}</h1><div class="mk-flag">${o.report?.() ?? ""}</div><button type="button" class="${o.btn.secondary}" data-act="mk:${what === "offer" ? "item" : "shop"}:${o.esc(id)}">${o.esc(name)}</button>`;
+}
 /** One picture from a review, large, with what was said beside it; anyone may report it. */
 function pictureHtmlOf(s: MkState, w: MkWorld, o: MkLook, item: string, pic: string): string {
   const { t, esc } = o, r = saidOf(s, w, item).find((x) => x.shown.some((y) => y.id === pic)), x = r?.shown.find((y) => y.id === pic); if (!r || !x) return itemHtml(s, w, o, item);
@@ -182,7 +191,7 @@ const PIC_WHY = { harmful: "mk_v_pic_harmful", adult: "mk_v_pic_adult", copies_a
 function itemHtml(s: MkState, w: MkWorld, o: MkLook, id: string): string {
   const { t, esc } = o, x = w.listings.find((y) => y.id === id), shop = x && shopOf(w, x.shop);
   if (!x || !shop) return noticeHtml(t, { level: "info", text: t("mk_none") });
-  const same = w.listings.filter((y) => y.category === x.category && y.id !== x.id).slice(0, 3);
+  const same = w.listings.filter((y) => y.category === x.category && y.id !== x.id && mkFindable(y)).slice(0, 3);
   return `<article class="mk-item">${x.pic ? `<div class="mk-large">${pictureHtml(x.pic, x.name, "1 / 1")}</div>` : `<div class="mk-hero" aria-hidden="true">${catIcon(x, o)}</div>`}<h1>${esc(x.name)}</h1><p class="mk-big">${esc(o.money(x.price, x.currency))}</p>${unitHtml(x, o)}
     <p class="mk-sub">${esc(mkStars(x) === null ? t("mk_no_stars") : t("mk_stars", { stars: o.num(mkStars(x)! / 10, 1), n: o.num(x.reviews ?? 0) }))}</p>${x.text ? `<p>${esc(x.text)}</p>` : ""}
     <h2>${esc(t("mk_way"))}</h2><ul class="mk-ways" data-order="fixed" data-why="most_used">${mkWays(x).map((y) => `<li>${o.icon("ui-check")}<span>${esc(t(`mk_w_${y}`))}</span></li>`).join("")}</ul>
@@ -190,7 +199,8 @@ function itemHtml(s: MkState, w: MkWorld, o: MkLook, id: string): string {
     ${x.in_stock ? `<button type="button" class="${o.btn.primary}" data-act="mk:add:${esc(x.id)}">${esc(t("mk_add"))}</button>` : noticeHtml(t, { level: "info", text: t("mk_out") })}
     ${mhItemHtml(s.help, x, helpWorld(w), o)}
     ${keepHtml(s, x, o)}
-    <button type="button" class="mk-seller" data-act="mk:shop:${esc(shop.id)}">${shop.avatarHtml}<span><strong>${esc(shop.name)}</strong><span class="mk-sub">${esc(t("mk_visit"))}</span></span>${o.icon("ui-chevron-right")}</button></article>
+    <button type="button" class="mk-seller" data-act="mk:shop:${esc(shop.id)}">${shop.avatarHtml}<span><strong>${esc(shop.name)}</strong><span class="mk-sub">${esc(t("mk_visit"))}</span></span>${o.icon("ui-chevron-right")}</button>
+    ${flagButton("offer", x.id, o)}</article>
     ${saidHtml(s, w, x.id, o)}${same.length ? `<h2>${esc(t("mk_similar"))}</h2><ul class="mk-list" data-order="fixed" data-why="most_used">${same.map((y) => cardHtml(y, s, w, o)).join("")}</ul>` : ""}`;
 }
 function mkCompareHtml(s: MkState, w: MkWorld, o: MkLook): string {
@@ -227,7 +237,7 @@ function receiveHtml(s: MkState, w: MkWorld, o: MkLook, id: string): string {
 }
 export function mkHtml(s: MkState, w: MkWorld, o: MkLook): string {
   const p = s.place;
-  const body = p.at === "item" ? itemHtml(s, w, o, p.id) : p.at === "picture" ? pictureHtmlOf(s, w, o, p.item, p.pic) : p.at === "compare" ? mkCompareHtml(s, w, o) : p.at === "basket" ? basketHtml(s, w, o) : p.at === "saved" ? savedHtml(s, w, o, p.list) : p.at === "again" ? againHtml(s, w, o) : p.at === "look" ? mlHtml(s.look, s.lookBad, w.listings, (x) => cardHtml(x, s, w, o), o) : p.at === "ask" ? mhAskHtml(s.help, helpWorld(w), s.past, (x, more) => cardHtml(x, s, w, o, more), o) : p.at === "order" || p.at === "report" || p.at === "return" || p.at === "review" ? careHtml(s, w, o, p.at, p.order) : p.at === "list" ? sharedHtml(s, w, o, p.name, p.items) : p.at === "receive" ? receiveHtml(s, w, o, p.shop) : browseHtml(s, w, o);
+  const body = p.at === "item" ? itemHtml(s, w, o, p.id) : p.at === "picture" ? pictureHtmlOf(s, w, o, p.item, p.pic) : p.at === "flag" ? flagHtml(w, o, p.what, p.id) : p.at === "compare" ? mkCompareHtml(s, w, o) : p.at === "basket" ? basketHtml(s, w, o) : p.at === "saved" ? savedHtml(s, w, o, p.list) : p.at === "again" ? againHtml(s, w, o) : p.at === "look" ? mlHtml(s.look, s.lookBad, w.listings, (x) => cardHtml(x, s, w, o), o) : p.at === "ask" ? mhAskHtml(s.help, helpWorld(w), s.past, (x, more) => cardHtml(x, s, w, o, more), o) : p.at === "order" || p.at === "report" || p.at === "return" || p.at === "review" ? careHtml(s, w, o, p.at, p.order) : p.at === "list" ? sharedHtml(s, w, o, p.name, p.items) : p.at === "receive" ? receiveHtml(s, w, o, p.shop) : browseHtml(s, w, o);
   return `<div class="mk">${barHtml(s, o)}${told(s, o)}${body}</div>`;
 }
 
@@ -258,6 +268,7 @@ export function mkAct(s: MkState, w: MkWorld, act: string, o?: MkLook): "pay" | 
     case "category": s.place = { at: "category", id: v }; s.query = ""; break;
     case "item": if (item) s.place = { at: "item", id: v }; break;
     case "picture": { const [id = "", pic = ""] = v.split("~"); s.place = { at: "picture", item: id, pic }; break; }
+    case "flag": { const [kind = "", id = ""] = v.split("~"); if ((kind === "offer" ? w.listings.some((x) => x.id === id) : kind === "shop" && !!shopOf(w, id))) s.place = { at: "flag", what: kind as "offer" | "shop", id }; break; }
     case "picwhy": { const at = s.place; if (at.at === "picture") { s.reported = [...s.reported, at.pic]; s.told = { level: "success", word: "mk_v_pic_told" }; s.place = { at: "item", id: at.item }; } break; }
     case "pic": { const [what2 = "", n = ""] = v.split(":"); if (what2 === "drop") s.care.pics = s.care.pics.filter((_, k) => k !== Number(n)); break; }
     case "shop": s.place = { at: "shop", id: v }; s.query = ""; s.filters = {}; s.priceText = ""; break;

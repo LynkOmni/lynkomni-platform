@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "08b0397e745b5299be35730e0db8d26ee431e240c3e4a25d4b7f7a5b0b25d082",
+ "source_sha256": "fce170dce374e6450da7f88181c066c78f441d302a615107c06916cdf17586a8",
  "texts": {
   "mk_accept": "ተቀበል",
   "mk_add": "ወደ ቅርጫት ጨምር",
@@ -353,6 +353,8 @@
   "mkd_up": "ከበፊቱ {n}% ይበልጣል",
   "mkd_visits": "ጉብኝቶች፦ {n}",
   "mkd_wants": "ገዢው የሚፈልገው፦ {what}",
-  "mkd_words_few": "አንድ ቃል የሚታየው ከ{n} ጉብኝቶች በኋላ ብቻ ነው።"
+  "mkd_words_few": "አንድ ቃል የሚታየው ከ{n} ጉብኝቶች በኋላ ብቻ ነው።",
+  "mk_flag": "ይህን ቅናሽ ሪፖርት ያድርጉ",
+  "mk_flag_shop": "ይህን ሱቅ ሪፖርት ያድርጉ"
  }
 }

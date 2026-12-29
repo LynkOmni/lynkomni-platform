@@ -1,0 +1,19 @@
+/* The one report form (ts/src/reportform.ts). Text on a tinted box is always the primary text colour. */
+.sfr-card, .sfr-sec { display: flex; flex-direction: column; gap: 10px; }
+.sfr-card { padding: 14px; border-radius: var(--radius-card); background: var(--bg-surface); border: 1px solid var(--border-subtle); }
+.sfr-card h2, .sfr-sec h2 { margin: 0; font: 700 16px var(--font-heading); color: var(--brand-ink); overflow-wrap: anywhere; }
+.sfr-card h3 { margin: 0; font: 700 15px var(--font-heading); color: var(--text-primary); overflow-wrap: anywhere; }
+.sfr-card p, .sfr-sec p { margin: 0; color: var(--text-primary); overflow-wrap: anywhere; }
+.sfr-card .sfr-note, .sfr-sec .sfr-note { font-size: 13px; }
+.sfr-field { display: flex; flex-direction: column; gap: 6px; font: 600 14px var(--font-body); color: var(--text-primary); min-width: 0; }
+.sfr-field textarea, .sfr-field input { padding: 10px 12px; border-radius: var(--radius-control); border: 1px solid var(--border-input); background: var(--bg-surface); color: var(--text-primary); font: 400 16px/1.4 var(--font-body); inline-size: 100%; box-sizing: border-box; }
+.sfr-field input, .sfr-field select { min-height: 48px; inline-size: 100%; }
+.sfr-field textarea { min-height: 84px; resize: vertical; }
+.sfr-tick { display: flex; align-items: center; gap: 10px; min-height: 44px; color: var(--text-primary); font: 500 14px/1.35 var(--font-body); }
+.sfr-tick input { flex: none; inline-size: 22px; block-size: 22px; margin: 0; accent-color: var(--brand-primary); }
+.sfr-tick span { min-width: 0; overflow-wrap: anywhere; }
+.sfr-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+.sfr-btns a.sfr-call { display: inline-flex; align-items: center; text-decoration: none; }
+.sfr-btns button, .sfr-btns a.sfr-call { min-height: 44px; padding: 8px 14px; border-radius: var(--radius-control); border: 1px solid var(--border-input); background: var(--bg-surface); color: var(--text-primary); font: 600 14px var(--font-body); cursor: pointer; overflow-wrap: anywhere; text-align: start; }
+.sfr-btns button.sfr-primary, .sfr-btns a.sfr-primary { background: var(--brand-primary); border-color: var(--brand-primary); color: var(--on-brand); }
+.sfr-btns button:focus-visible, .sfr-q:focus-visible, .sfr-btns a:focus-visible, .sfr-field textarea:focus-visible, .sfr-field input:focus-visible, .sfr-tick input:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-3gV5Sh7OIm4Qt9CVhhFwI5d91rlVJ+KWD0NGIli8bgE=' 'sha256-1fvWDC9fA7iWOXgkZAog7/zz/6NK+gtap86+UrQcj9o='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-3gV5Sh7OIm4Qt9CVhhFwI5d91rlVJ+KWD0NGIli8bgE=' 'sha256-3YnUUBKMGK53Gb2XlYWstztn1EUcrHByLukh2QqVcsA='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Business App on LynkMobile</title>
 <meta name="description" content="Interactive emulator of the LynkOmni Business app on a phone or tablet: getting in, selling with every payment method, stock, chats, every Business section and setting, agent point, restaurant and invoice-only businesses, online and offline on sandbox providers.">
@@ -128912,6 +128912,7 @@ function mkWays(x) {
     return allowed.filter((w) => (x.ways?.length ? x.ways : allowed).includes(w));
 }
 const mkShown = (x) => x.live && mkWhole(x.price) && mkWays(x).length > 0;
+const mkFindable = (x) => mkShown(x) && !x.hidden;
 const mkWords = (text) => text.normalize("NFKD").toLowerCase().replace(/[\u0300-\u036f]/g, "").match(/[\p{L}\p{M}\p{N}]+/gu) ?? [];
 const joined = (w) => /[\u0e00-\u0eff\u1000-\u109f\u1780-\u17ff\u3040-\u30ff\u3400-\u9fff]/.test(w);
 function score(x, asked, label) {
@@ -128948,7 +128949,7 @@ function mkFind(listings, query = "", f = {}, sort = "best", labels = {}) {
     let other = 0;
     const kept = [];
     for (const x of listings) {
-        if (!mkShown(x))
+        if (!mkFindable(x))
             continue;
         const s = code ? Number(mkProductCode(x.code) === code) : asked.length ? score(x, asked, labels[x.category] ?? "") : 0, stars = mkStars(x), metres = x.metres ?? null;
         if ((asked.length && !s) || (f.group && CATS[x.category].group !== f.group) || (f.category && x.category !== f.category) || (f.way && !mkWays(x).includes(f.way)) || (f.in_stock && !x.in_stock)
@@ -128975,7 +128976,7 @@ function mkFind(listings, query = "", f = {}, sort = "best", labels = {}) {
 function mkCounts(listings) {
     const out = {};
     for (const c of mkOpenCategories()) {
-        const n = listings.filter((x) => x.category === c && mkShown(x)).length;
+        const n = listings.filter((x) => x.category === c && mkFindable(x)).length;
         if (n)
             out[c] = n;
     }
@@ -129183,7 +129184,7 @@ function mkHelpRead(typed, listings, labels, wayLabels, decimals) {
         const l = mkWords(wayLabels[way])[0];
         asked = asked.filter((a) => a !== l);
     }
-    const known = [...new Set(listings.filter(mkShown).flatMap((x) => [...mkNaming(x.name), ...mkNaming(labels[x.category] ?? "")]))], terms = [];
+    const known = [...new Set(listings.filter(mkFindable).flatMap((x) => [...mkNaming(x.name), ...mkNaming(labels[x.category] ?? "")]))], terms = [];
     for (const a of asked) {
         const best = known.flatMap((w) => mkLike(a, w) ?? []).sort((x, y) => mkChars(y) - mkChars(x) || inOrder(x, y))[0];
         if (best && !terms.includes(best))
@@ -129218,7 +129219,7 @@ function mkHelpValue(x, listings) {
     const u = mkUnitPrice(x);
     if (!u)
         return null;
-    const near = listings.filter((y) => y.id !== x.id && mkShown(y) && y.category === x.category && y.currency === x.currency).map(mkUnitPrice).filter((n) => n !== null && n.per === u.per);
+    const near = listings.filter((y) => y.id !== x.id && mkFindable(y) && y.category === x.category && y.currency === x.currency).map(mkUnitPrice).filter((n) => n !== null && n.per === u.per);
     return near.length ? { cheaper: near.filter((n) => u.amount < n.amount).length, of: near.length } : null;
 }
 function mkHelpReport(text, lines, kinds, kindLabels) {

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bs",
  "native": "Bosanski",
- "source_sha256": "f98d9dacb34e3310fd22446f138b1988172e58d5dc3624f5fc0d7c6c6d78b52c",
+ "source_sha256": "94610542c25fb2e9c76629b7bf331551d5df72aec2bd7e2cfd526b970cca68ff",
  "texts": {
   "adp_alt": "Šta prikazuje, za ljude koji ne vide",
   "adp_files": "Fotografija ili video",
@@ -745,6 +745,27 @@
   "sz_x_facts": "Proizvođač nam je rekao da je ova torba krivotvorena.",
   "sz_x_back": "Potvrda pokazuje da je torba prava.",
   "sz_x_say": "Torba je prava i imam potvrdu",
-  "cp_safety": "Sigurnost"
+  "cp_safety": "Sigurnost",
+  "gcs_head": "Šta je naša provjera uočila",
+  "gcs_note": "Ovo su znakovi, a ne dokazi. Vi odlučujete.",
+  "gcs_brand": "Koristi naziv {name}, a ova prodavnica nije na spisku brenda.",
+  "gcs_copy": "Sam opis kaže da je kopija.",
+  "gcs_back": "Ova prodavnica je ponovo postavila ono što smo uklonili kao kopiju.",
+  "gcs_price": "Cijena je daleko niža nego u drugim prodavnicama.",
+  "gcs_picture": "Druga prodavnica je ranije prikazala istu sliku.",
+  "gcs_before": "Prije manje od godinu dana uklonili smo kopiju ove prodavnice.",
+  "gcs_brands": "Zaštićeni brendovi",
+  "gcs_add": "Dodajte brend",
+  "gcs_name": "Naziv brenda",
+  "gcs_name_hint": "Naziv na proizvodu",
+  "gcs_sellers": "Prodavnice koje ga smiju prodavati",
+  "gcs_sellers_hint": "Njihova korisnička imena, sa zarezima",
+  "gcs_proof": "Dokaz vlasnika",
+  "gcs_proof_hint": "Broj dokumenta",
+  "gcs_stop": "Prekinite zaštitu",
+  "gcs_year": "Završava nakon godinu dana, osim ako vlasnik ponovo dokaže.",
+  "gcs_e_name": "Napišite naziv brenda.",
+  "gcs_e_proof": "Napišite broj dokumenta.",
+  "gcs_e_twice": "Ovaj brend je već zaštićen."
  }
 }

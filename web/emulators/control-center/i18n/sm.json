@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "f98d9dacb34e3310fd22446f138b1988172e58d5dc3624f5fc0d7c6c6d78b52c",
+ "source_sha256": "94610542c25fb2e9c76629b7bf331551d5df72aec2bd7e2cfd526b970cca68ff",
  "texts": {
   "adp_alt": "O le mea o loʻo faʻaali, mo i latou e le vaʻai",
   "adp_files": "Ata po o le vitio",
@@ -745,6 +745,27 @@
   "sz_x_facts": "Na taʻu mai e le na faia le ato e faʻataʻitaʻi lenei ato.",
   "sz_x_back": "O loʻo faʻaalia i le lisiti e moni le ato.",
   "sz_x_say": "E moni le ato ma o loʻo ia te aʻu le lisiti",
-  "cp_safety": "Saogalemu"
+  "cp_safety": "Saogalemu",
+  "gcs_head": "O le mea na vaʻaia e la matou siaki",
+  "gcs_note": "O faʻailoga ia, e le o ni faʻamaoniga. O oe e fai le faʻaiʻuga.",
+  "gcs_brand": "E faʻaaoga le igoa {name}, ae e le o i le lisi a le ituaiga lenei faleoloa.",
+  "gcs_copy": "O ana lava upu e taʻu mai ai o se kopi.",
+  "gcs_back": "Ua toe tuʻu mai e lenei faleoloa le mea na matou aveesea ona o se kopi.",
+  "gcs_price": "E matua maualalo lona tau i lo isi faleoloa.",
+  "gcs_picture": "Na muamua faʻaali e se isi faleoloa le ata lava lea e tasi.",
+  "gcs_before": "Na matou aveesea se kopi a lenei faleoloa i lalo ifo o le tausaga ua teʻa.",
+  "gcs_brands": "Ituaiga oloa ua puipuia",
+  "gcs_add": "Faʻaopoopo se ituaiga",
+  "gcs_name": "Igoa o le ituaiga",
+  "gcs_name_hint": "Le igoa i luga o le oloa",
+  "gcs_sellers": "Faleoloa e mafai ona faʻatau atu",
+  "gcs_sellers_hint": "O latou igoa faʻaaoga, faʻatasi ma koma",
+  "gcs_proof": "Faʻamaoniga mai le e ana",
+  "gcs_proof_hint": "Le numera o le pepa",
+  "gcs_stop": "Taofi le puipuiga",
+  "gcs_year": "E muta pe a uma le tausaga seʻi vagana ua toe faʻamaonia e le e ana.",
+  "gcs_e_name": "Tusi le igoa o le ituaiga.",
+  "gcs_e_proof": "Tusi le numera o le pepa.",
+  "gcs_e_twice": "Ua uma ona puipuia lenei ituaiga."
  }
 }

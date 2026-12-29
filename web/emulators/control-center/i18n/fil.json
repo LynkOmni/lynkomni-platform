@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "f98d9dacb34e3310fd22446f138b1988172e58d5dc3624f5fc0d7c6c6d78b52c",
+ "source_sha256": "94610542c25fb2e9c76629b7bf331551d5df72aec2bd7e2cfd526b970cca68ff",
  "texts": {
   "adp_alt": "Ano ang makikita, para sa hindi nakakakita",
   "adp_files": "Larawan o video",
@@ -745,6 +745,27 @@
   "sz_x_facts": "Sinabi sa amin ng gumawa na peke ang bag na ito.",
   "sz_x_back": "Ipinapakita ng resibo na tunay ang bag.",
   "sz_x_say": "Tunay ang bag at nasa akin ang resibo",
-  "cp_safety": "Kaligtasan"
+  "cp_safety": "Kaligtasan",
+  "gcs_head": "Ang nakita ng pagsusuri namin",
+  "gcs_note": "Mga palatandaan ito, hindi patunay. Ikaw ang magpapasya.",
+  "gcs_brand": "Ginagamit nito ang pangalang {name}, at wala sa listahan ng brand ang tindahang ito.",
+  "gcs_copy": "Sinasabi ng sarili nitong mga salita na kopya ito.",
+  "gcs_back": "Muling inilagay ng tindahang ito ang inalis namin dahil kopya.",
+  "gcs_price": "Mas mababa nang husto ang presyo nito kaysa sa ibang tindahan.",
+  "gcs_picture": "May ibang tindahan na naunang nagpakita ng parehong larawan.",
+  "gcs_before": "Nag-alis kami ng kopya ng tindahang ito wala pang isang taon ang nakaraan.",
+  "gcs_brands": "Mga protektadong brand",
+  "gcs_add": "Magdagdag ng brand",
+  "gcs_name": "Pangalan ng brand",
+  "gcs_name_hint": "Ang pangalan sa produkto",
+  "gcs_sellers": "Mga tindahang puwedeng magbenta nito",
+  "gcs_sellers_hint": "Ang mga username nila, may kuwit",
+  "gcs_proof": "Patunay mula sa may-ari",
+  "gcs_proof_hint": "Ang numero ng papel",
+  "gcs_stop": "Itigil ang proteksyon",
+  "gcs_year": "Magtatapos ito pagkalipas ng isang taon maliban kung patunayan ulit ng may-ari.",
+  "gcs_e_name": "Isulat ang pangalan ng brand.",
+  "gcs_e_proof": "Isulat ang numero ng papel.",
+  "gcs_e_twice": "Protektado na ang brand na ito."
  }
 }

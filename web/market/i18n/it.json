@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "08b0397e745b5299be35730e0db8d26ee431e240c3e4a25d4b7f7a5b0b25d082",
+ "source_sha256": "fce170dce374e6450da7f88181c066c78f441d302a615107c06916cdf17586a8",
  "texts": {
   "mk_accept": "Accetta",
   "mk_add": "Aggiungi al cestino",
@@ -353,6 +353,8 @@
   "mkd_wants": "Il cliente vorrebbe: {what}",
   "mkd_words_few": "Una parola appare solo dopo {n} visite.",
   "mk_v_named": "Mostra il mio nome con la recensione",
-  "mk_v_unnamed": "Nessuno vede chi l'ha scritta."
+  "mk_v_unnamed": "Nessuno vede chi l'ha scritta.",
+  "mk_flag": "Segnala questa offerta",
+  "mk_flag_shop": "Segnala questo negozio"
  }
 }
