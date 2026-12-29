@@ -462,6 +462,20 @@
    "retranslated": 118,
    "texts": 118
   },
+  "essential": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-29",
+   "fingerprint": "48eeb20a2d77c476eebfabafd462add4b6786c4c21947a55667eeb90eda40dbe",
+   "retranslated": 197,
+   "texts": 197
+  },
   "exchange": {
    "checks": [
     "counts",
@@ -531,6 +545,20 @@
    "fingerprint": "dd03db3441a1991faef500019f05169b8e3a45c16efc1cf7eae431f3b3730b3d",
    "retranslated": 0,
    "texts": 68
+  },
+  "gate": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-29",
+   "fingerprint": "f1e1a7ed62197b2a4c952a5587035e554e2a54de74bd584fbedf48a9fca8b9e0",
+   "retranslated": 325,
+   "texts": 325
   },
   "gate-control": {
    "checks": [
@@ -1511,6 +1539,20 @@
    "fingerprint": "de06f2f1f99f8d2910572c1a214aa1b4087095b1bb9c635493540c3bf222d81a",
    "retranslated": 22,
    "texts": 22
+  },
+  "rewards": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-29",
+   "fingerprint": "df25891002f0a5207505c6e0920063e43dd65e8607d7aa578ec2923507b87d8b",
+   "retranslated": 282,
+   "texts": 282
   },
   "rider-phone": {
    "checks": [
