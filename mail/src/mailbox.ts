@@ -1,6 +1,7 @@
 /** One mailbox: one database, on Cloudflare or on a server. Every change happens whole or not at all, and everything that must happen
  * next (a copy up the ladder, an automatic answer, an alert) is written down in the same moment as the email itself, as a job. So a
  * machine that stops half way loses nothing and does nothing twice. */
+import type { RoomUse } from "./meet.js"; import type { Hours, Taken as Busy } from "./suits.js";
 import type { CameBack } from "./doctor.js"; import type { OnPaper } from "./paper.js";
 import type { Turn } from "./turn.js";
 import { htmlWords } from "./mime.js"; import { Joints, JOINT_STEP, type Taken } from "./joint.js"; import type { Change as Piece, Writer } from "./together.js"; import { notHeld, type Found, type Hunt, type Span } from "./cases.js"; import { Past, PAST_STEP, type Back, type Change, type Lost, type Was } from "./past.js"; import { Moves, type Move, type MoveState, type OldHome } from "./moves.js"; import type { Marks } from "./bring.js"; import { cutParts, type CopyPart } from "./copy.js"; import { show as showPerson } from "./address.js";
@@ -177,6 +178,13 @@ export class Mailbox {
   calDrop(id: string, o: CalHow & { scope?: Scope; at?: number | null }): { id: string; undo: string; told: number } { return this.s.tx(() => { const by = this.dates.get(id).by; return this.calTell(this.dates.drop(id, o), o, by && o.mine.includes(by.address) ? by : o.me); }); }
   calAnswer(id: string, says: "yes" | "no" | "maybe", o: CalHow & { at?: number | null }): { id: string; undo: string; told: number } { return this.s.tx(() => { const e = this.dates.get(id), as = e.people.find((g) => o.mine.includes(g.address)), me = as ? { address: as.address, name: as.name || o.me.name } : o.me; return this.calTell(this.dates.answer(id, says, { ...o, me }), o, me); }); }
   /** Takes the last change back; an email about it that hasn't left yet doesn't leave. */
+  calHours(): { hours: Hours; seen: boolean; zone: string } { return { ...this.dates.hours, zone: this.dates.home }; }
+  calSetHours(hours: unknown, seen: boolean): void { this.dates.setHours(hours, seen); }
+  /** When this mailbox is taken, for a colleague who looks for a time: nothing when it doesn't want to be seen. */
+  calTaken(from: number, to: number, own: boolean, but = ""): { zone: string; hours: Hours; seen: boolean; taken: Busy[] } { const h = this.calHours(), seen = own || h.seen; return { zone: h.zone, hours: h.hours, seen, taken: seen ? this.dates.taken(from, to, but) : [] }; }
+  calTouched(token: string): string[] { return token ? this.dates.touched(token) : []; }
+  calRooms(uids: string[]): { uid: string; uses: RoomUse[] }[] { return uids.map((uid) => ({ uid, uses: this.dates.roomsOf(uid) })); }
+  calNoRoom(uid: string, now: number, room = ""): string { return this.s.tx(() => this.dates.noRoom(uid, now, room)); }
   calUndo(token: string, now: number): { back: number; gone: number } { return this.s.tx(() => { const l = this.dates.wentWith(token); let gone = 0; for (const id of l) if (this.callBack(id, now)) this.dropLetter(id, now); else gone++; return { back: this.dates.undo(token, now), gone }; }); }
   calLook(f: IcsFile, x: { mine: string[]; from: { address: string; reply: string; proven: boolean } }): Invited | null { return this.dates.look(f, x); }
   /** What an email brought for the calendar. By itself only from people we know; `asked` when the person pressed it. */

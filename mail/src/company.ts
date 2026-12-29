@@ -1,5 +1,6 @@
 /** One company on the system: its domains, mailboxes, addresses, people, and who forwards to whom. Every company has a database of its
  * own, so nothing here can answer a question about another one. The map from a domain to its company is `Registry`, kept apart. */
+import { Rooms, type Room, type RoomName, type RoomUse } from "./meet.js"; import type { Taken } from "./suits.js";
 import { Checks, type Check, type CheckAsk, type Checker } from "./check.js";
 import { LINK_STEP, LinkBook, houseOf, type PlaceMark, type PlaceRow, type PlaceSaid } from "./links.js"; import { LOOK_STEP, OwnLook, type HostState, type Mode, type OwnHost } from "./ownlook.js"; import type { Picture } from "./picture.js";
 import { Doctor, DOCTOR_STEP, type Health, type WentRow } from "./doctor.js"; import { Trusts, type TrustMail } from "./trust.js"; import { Shield, SHIELD_STEP, type NameReport, type ShieldSum } from "./shield.js"; import { Works, WORK_STEP } from "./works.js"; import type { WorkMade } from "./work.js";
@@ -69,8 +70,8 @@ export interface Limits { mailboxes: number | null; domains: number | null; leve
 export const NO_LIMITS: Limits = { mailboxes: null, domains: null, levels: null, teams: null, catch_all: true, masters: null };
 
 export class Company {
-  private deeds: Deeds; private roles: Roles; private house: HouseRules; private cases: Cases; private checks: Checks; private must: Musts; private smart: Smarts; private list: Stops; private made: Works; private signs: SignRules; private names: Shield; private doctor: Doctor; private trusts: Trusts; private own: OwnLook; private webs: LinkBook;
-  constructor(private s: Sql, readonly id: string, public limits: Limits = NO_LIMITS) { shape(s, "company", SHAPE); this.deeds = new Deeds(s); this.cases = new Cases(s); this.checks = new Checks(s); this.roles = new Roles(s); this.list = new Stops(s); this.signs = new SignRules(s); this.names = new Shield(s); this.doctor = new Doctor(s); this.trusts = new Trusts(s); this.own = new OwnLook(s); this.webs = new LinkBook(s); this.made = new Works(s); this.house = new HouseRules(s); this.must = new Musts(s); this.smart = new Smarts(s); }
+  private deeds: Deeds; private roles: Roles; private house: HouseRules; private cases: Cases; private checks: Checks; private places: Rooms; private must: Musts; private smart: Smarts; private list: Stops; private made: Works; private signs: SignRules; private names: Shield; private doctor: Doctor; private trusts: Trusts; private own: OwnLook; private webs: LinkBook;
+  constructor(private s: Sql, readonly id: string, public limits: Limits = NO_LIMITS) { shape(s, "company", SHAPE); this.deeds = new Deeds(s); this.cases = new Cases(s); this.checks = new Checks(s); this.places = new Rooms(s); this.roles = new Roles(s); this.list = new Stops(s); this.signs = new SignRules(s); this.names = new Shield(s); this.doctor = new Doctor(s); this.trusts = new Trusts(s); this.own = new OwnLook(s); this.webs = new LinkBook(s); this.made = new Works(s); this.house = new HouseRules(s); this.must = new Musts(s); this.smart = new Smarts(s); }
   private count = (sql: string, ...p: string[]): number => one<{ n: number }>(this.s, sql, ...p)!.n;
 
   addDomain(name: string, branch = "main"): string {
@@ -130,7 +131,7 @@ export class Company {
   /** The addresses of the people here who carry this name, when the email does not come from one of them: a stranger who signs as the boss. */
   called(name: string, from: string): string[] { const n = name.normalize("NFKC").replace(/\s+/g, " ").trim(); if (n.length < 5 || !n.includes(" ") || one(this.s, "SELECT 1 FROM addresses WHERE address = ?", plain(from))) return []; return this.s.all<{ address: string }>("SELECT address FROM mailboxes WHERE name = ? COLLATE NOCASE AND kind = 'person' AND state = 'on' LIMIT 5", n).map((r) => r.address); }
   mailboxes(): MailboxInfo[] { return this.s.all("SELECT * FROM mailboxes ORDER BY address").map(this.info); }
-  setState(id: string, state: MailboxInfo["state"]): void { this.mailbox(id); this.s.run("UPDATE mailboxes SET state = ? WHERE id = ?", state, id); }
+  setState(id: string, state: MailboxInfo["state"]): void { this.mailbox(id); if (state === "closed") this.places.gone(id); this.s.run("UPDATE mailboxes SET state = ? WHERE id = ?", state, id); }
   addAlias(mailbox: string, address: string): string {
     const o = this.ours(address); this.mailbox(mailbox); need(!this.isTaken(o.address), "address_taken", o.address);
     this.s.run("INSERT INTO addresses (address, mailbox) VALUES (?, ?)", o.address, mailbox); return o.address;
@@ -439,6 +440,17 @@ export class Company {
   checkSay(id: string, person: string, yes: boolean, words: string, now: number): Check { return this.checks.say(id, person, yes, words, this.admin(person) === "owner", now); }
   /** Who decided, as the other side sees them. */ checker(person: string): { name: string; address: string } | null { const p = this.person(person); return p ? { name: p.name, address: this.ownBox(person)?.address ?? this.loginOf(person) } : null; }
   checkGone(id: string, now: number): void { this.checks.gone(id, now); }
+  // ---- the rooms people meet in
+  /** The mailbox behind one of our addresses, or null: for a team, or for somebody outside. */
+  boxAt(address: string): MailboxInfo | null { const r = one<{ mailbox: string | null }>(this.s, "SELECT mailbox FROM addresses WHERE address = ?", withoutPlus(plain(address)).address); return r?.mailbox ? this.mailbox(r.mailbox) : null; }
+  rooms(): Room[] { return this.places.all(); }
+  roomSave(x: Partial<Room>, id = ""): string { return this.places.save(x, id); }
+  roomDrop(id: string): { home: string; uid: string }[] { return this.places.drop(id); }
+  roomNames(ids: string[]): RoomName[] { return this.places.named(ids); }
+  roomTaken(from: number, to: number, home = "", uids: string[] = []): { id: string; taken: Taken[] }[] { return [...this.places.taken(from, to, home ? { home, uids } : undefined)].map(([id, taken]) => ({ id, taken })); }
+  roomNext(id: string, now: number): (ReturnType<Rooms["next"]>[number] & { name: string })[] { return this.places.next(id, now).map((x) => ({ ...x, name: one<{ name: string }>(this.s, "SELECT name FROM mailboxes WHERE id = ?", x.home)?.name ?? "" })); }
+  roomKeep(home: string, l: { uid: string; uses: RoomUse[] }[], now: number, soft = false): string[] { return this.places.keep(home, l, now, soft); }
+  roomFree(id: string, home: string, uid: string): void { this.places.free(id, home, uid); }
   // ---- cases before a court
   caseList(): Case[] { return this.cases.all(); }
   caseSave(c: CaseAsk, by: string, now: number): void { for (const b of c.boxes) this.mailbox(b); this.cases.save(c, by, now); }
