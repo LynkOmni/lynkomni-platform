@@ -12,6 +12,7 @@
   "scr_a_gone_silent": "A încetat să raporteze",
   "scr_a_jamming": "Pozițiile sale nu mai aveau sens",
   "scr_a_moved_without_owner": "S-a mișcat în timp ce era supravegheat",
+  "scr_a_not_heard": "Nimeni nu are vești de la această persoană",
   "scr_a_power_cut": "Localizatorul a pierdut alimentarea vehiculului",
   "scr_a_seal_broken": "Un sigiliu a fost rupt",
   "scr_a_shock": "A primit o lovitură",
@@ -118,8 +119,6 @@
   "scr_so_silent": "Acesta este un apel de ajutor tăcut.",
   "scr_so_silent_how": "Nu sunați și nu scrieți acestei persoane: ar putea fi pusă în pericol.",
   "scr_so_tracker": "De la un dispozitiv de urmărire",
-  "title": "Camera de control LynkSentry",
-  "scr_a_not_heard": "Nimeni nu are vești de la această persoană",
   "scr_te_alone": "Nimeni altcineva",
   "scr_te_ask": "Cereți-le să meargă",
   "scr_te_back": "S-a întors",
@@ -152,6 +151,7 @@
   "scr_te_spoke": "Am vorbit cu {name}: totul e bine",
   "scr_te_tab": "Echipe pe teren",
   "scr_te_two": "Nimeni nu duce singur buletine de vot sau numerar.",
-  "scr_te_two_how": "Alegeți altă persoană."
+  "scr_te_two_how": "Alegeți altă persoană.",
+  "title": "Camera de control LynkSentry"
  }
 }

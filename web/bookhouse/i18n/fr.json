@@ -33,7 +33,7 @@
   "bh_name_missing": "Saisissez le nom du client.",
   "bh_next": "Le billet suivant",
   "bh_nothing": "Plus rien ne commence aujourd'hui.",
-  "bh_ok": "Ce billet est bon. Clients : {n}.",
+  "bh_ok": "Ce billet est valable. Clients : {n}.",
   "bh_open": "Entrez maintenant",
   "bh_other": "Un billet venu d'ailleurs",
   "bh_pay_desk": "Veuillez payer {amount} à l'accueil.",

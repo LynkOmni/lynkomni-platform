@@ -17,7 +17,7 @@
   "hgr_did_hint": "Pneu changé, pression vérifiée",
   "hgr_done": "Réparé et vérifié",
   "hgr_engine": "Moteur {n} : {time}",
-  "hgr_every": "Tous les combien",
+  "hgr_every": "Fréquence",
   "hgr_faults": "Pannes",
   "hgr_field": "Aérodrome {n}",
   "hgr_fix": "Enregistrer la réparation",

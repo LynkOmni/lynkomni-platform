@@ -12,6 +12,7 @@
   "scr_a_gone_silent": "Ó dáwọ́ ìjábọ̀ dúró",
   "scr_a_jamming": "Àwọn ipò rẹ̀ kò bọ́gbọ́n mu mọ́",
   "scr_a_moved_without_owner": "Ó yí padà nígbà tí a ń ṣọ́ ọ",
+  "scr_a_not_heard": "Kò sẹ́ni tó gbọ́ ìròyìn ẹni yìí",
   "scr_a_power_cut": "Ẹ̀rọ ìtọpinpin pàdánù iná ọkọ̀",
   "scr_a_seal_broken": "A já èdìdì kan",
   "scr_a_shock": "A gbá a",
@@ -118,8 +119,6 @@
   "scr_so_silent": "Ìpè ìrànlọ́wọ́ ìdákẹ́jẹ́ẹ́ ni èyí.",
   "scr_so_silent_how": "Ẹ má ṣe pe ẹni yìí tàbí kọ̀wé sí i: ó lè fi í sínú ewu.",
   "scr_so_tracker": "Láti ara ẹ̀rọ ìtọpa",
-  "title": "Yàrá ìṣàkóso LynkSentry",
-  "scr_a_not_heard": "Kò sẹ́ni tó gbọ́ ìròyìn ẹni yìí",
   "scr_te_alone": "Kò sí ẹlòmíràn",
   "scr_te_ask": "Ní kí wọ́n lọ",
   "scr_te_back": "Ti padà dé",
@@ -152,6 +151,7 @@
   "scr_te_spoke": "Mo bá {name} sọ̀rọ̀: gbogbo rẹ̀ dára",
   "scr_te_tab": "Àwọn ẹgbẹ́ tó wà níta",
   "scr_te_two": "Kò sẹ́ni tó ń dá gbé ìwé ìdìbò tàbí owó.",
-  "scr_te_two_how": "Ẹ yan ẹlòmíràn."
+  "scr_te_two_how": "Ẹ yan ẹlòmíràn.",
+  "title": "Yàrá ìṣàkóso LynkSentry"
  }
 }
