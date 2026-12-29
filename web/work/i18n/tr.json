@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "24bb118639e7243d6ced74cff3f271f0938ffafad3a91ef0368b7bc6c4b975d3",
+ "source_sha256": "9a1d94651efebf18413a701fa9a808ad15c167a3e76c1c7948eb16dc918b84da",
  "texts": {
   "agr_batches": "Toplu gönderimler",
   "agr_bulk": "Birçok kişiye gönder",
@@ -1499,6 +1499,16 @@
   "wm_radius": "Çevresinde ne kadar uzağa, metre olarak",
   "wm_way": "Diğer yerlere arabayla",
   "wm_why_place": "Yeri yazın.",
-  "wm_why_radius": "{from} ile {to} metre arasında yazın."
+  "wm_why_radius": "{from} ile {to} metre arasında yazın.",
+  "wm_title_at": "Haritadaki kapılar",
+  "wm_rule_at": "Daire, bir cihazın kapısından ne kadar uzakta durabileceğini gösterir. Yalnızca yanıt saklanır, cihazın yeri asla saklanmaz.",
+  "wm_at_here": "Kapı şu anda durduğum yerde",
+  "wm_at_check": "Bu cihazın nerede durduğunu denetle",
+  "wm_at_failed": "Yer iyi okunamadı. Kapının yanında durup yeniden deneyin ya da kapıyı haritaya elle koyun.",
+  "wm_at_none": "Önce kapıyı haritaya koyun.",
+  "wm_at_s_there": "Kapısında",
+  "wm_at_s_away": "Kontrol edin",
+  "wm_at_s_unsure": "Emin değil",
+  "wm_at_s_none": "Henüz bakılmadı"
  }
 }

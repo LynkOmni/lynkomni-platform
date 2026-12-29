@@ -2,7 +2,7 @@
 
 Every address knows its parent: the nearest shorter address on the same host that exists in catalog/addresses.v1.json, or the
 host's home. Nobody types a trail by hand, so a trail can never disagree with the menus. Storefront trails start at the
-Storefront home (/external); a record (a path ending in a public identifier such as {LOINV}) ends with that record. The
+Storefront home (/e); a record (a path ending in a public identifier such as {LOINV}) ends with that record. The
 breadcrumb part on screens is built in section 1 from this function; labels come from the translated menu names there.
 TypeScript gets the same rules in section 1, checked by shared vectors."""
 import json, os
@@ -19,7 +19,7 @@ HOSTS = {
     "pay.lynkomni.com": ADDR["pay_paths"],
     "staff.lynkomni.com": ADDR["staff_paths"],
 }
-STOREFRONT = ADDR.get("storefront", {}).get("prefix", "/external")
+STOREFRONT = ADDR["storefront"]["prefix"]
 
 
 def home(host, path):

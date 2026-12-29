@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "24bb118639e7243d6ced74cff3f271f0938ffafad3a91ef0368b7bc6c4b975d3",
+ "source_sha256": "9a1d94651efebf18413a701fa9a808ad15c167a3e76c1c7948eb16dc918b84da",
  "texts": {
   "agr_batches": "Wysyłki zbiorcze",
   "agr_bulk": "Wyślij do wielu",
@@ -1499,6 +1499,16 @@
   "wm_radius": "Jak daleko wokół, w metrach",
   "wm_way": "Samochodem do innych miejsc",
   "wm_why_place": "Wpisz miejsce.",
-  "wm_why_radius": "Wpisz od {from} do {to} metrów."
+  "wm_why_radius": "Wpisz od {from} do {to} metrów.",
+  "wm_title_at": "Drzwi na mapie",
+  "wm_rule_at": "Okrąg pokazuje, jak daleko od swoich drzwi może stać urządzenie. Zachowujemy tylko odpowiedź, nigdy miejsce urządzenia.",
+  "wm_at_here": "Drzwi są tam, gdzie teraz stoję",
+  "wm_at_check": "Sprawdź, gdzie stoi to urządzenie",
+  "wm_at_failed": "Nie udało się dobrze odczytać miejsca. Stań obok drzwi i spróbuj ponownie albo ustaw drzwi na mapie ręcznie.",
+  "wm_at_none": "Najpierw ustaw drzwi na mapie.",
+  "wm_at_s_there": "Przy swoich drzwiach",
+  "wm_at_s_away": "Do sprawdzenia",
+  "wm_at_s_unsure": "Brak pewności",
+  "wm_at_s_none": "Jeszcze nie zbadano"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "24bb118639e7243d6ced74cff3f271f0938ffafad3a91ef0368b7bc6c4b975d3",
+ "source_sha256": "9a1d94651efebf18413a701fa9a808ad15c167a3e76c1c7948eb16dc918b84da",
  "texts": {
   "agr_batches": "Các lần gửi hàng loạt",
   "agr_bulk": "Gửi cho nhiều người",
@@ -1499,6 +1499,16 @@
   "wm_radius": "Phạm vi xung quanh, tính bằng mét",
   "wm_way": "Đi ô tô đến các nơi khác",
   "wm_why_place": "Nhập địa điểm.",
-  "wm_why_radius": "Nhập từ {from} đến {to} mét."
+  "wm_why_radius": "Nhập từ {from} đến {to} mét.",
+  "wm_title_at": "Các cửa trên bản đồ",
+  "wm_rule_at": "Vòng tròn cho biết thiết bị được đặt cách cửa bao xa. Chỉ câu trả lời được giữ lại, không bao giờ giữ vị trí của thiết bị.",
+  "wm_at_here": "Cửa ở chỗ tôi đang đứng",
+  "wm_at_check": "Kiểm tra thiết bị này đang ở đâu",
+  "wm_at_failed": "Không đọc rõ được vị trí. Hãy đứng cạnh cửa rồi thử lại, hoặc tự đặt cửa lên bản đồ.",
+  "wm_at_none": "Hãy đặt cửa lên bản đồ trước.",
+  "wm_at_s_there": "Ở đúng cửa",
+  "wm_at_s_away": "Vui lòng kiểm tra",
+  "wm_at_s_unsure": "Không chắc",
+  "wm_at_s_none": "Chưa khám"
  }
 }

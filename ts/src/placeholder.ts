@@ -8,6 +8,7 @@
 
 /** The shapes a skeleton can take: one per page template and part. */
 import { drawStatusLine } from "./statusline.js";
+import { sendMarks, wireSends } from "./sendcheck.js";
 import { keptValue, keepValue } from "./storage.js";
 
 export type SkeletonShape = "list" | "cards" | "record" | "form" | "table" | "chart" | "chat" | "tracker" | "tiles" | "media" | "text";
@@ -194,6 +195,7 @@ export function counterText(len: number, max: number, el: Element): string { ret
 /** For a part that draws itself again without its page: only the pictures. */
 export function showPictures(root: HTMLElement): void { for (const box of root.getElementsByClassName("ph-pic")) phPicture(box as HTMLElement); }
 /** Run after every draw: counters, reasons on disabled fields, drafts offered back and recent searches. */
+let phSay: (k: string) => string = (k) => k;
 export function enhanceFields(root: HTMLElement, t: (k: string) => string): void {
   if (typeof document === "undefined") return;
   phWireFields(t);
@@ -201,6 +203,7 @@ export function enhanceFields(root: HTMLElement, t: (k: string) => string): void
   // one pass over the form fields only (most screens have few or none), so a draw stays inside its tap budget
   const fields = root.getElementsByTagName("input").length + root.getElementsByTagName("textarea").length + root.getElementsByTagName("select").length;
   if (!fields) return;
+  sendMarks(root, t);
   for (const el of root.querySelectorAll<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>("input, textarea, select")) {
     if (el.hasAttribute("maxlength") && el.getAttribute("data-count") !== "off" && !(el instanceof HTMLSelectElement) && !el.matches(PH_SENSITIVE) && !el.nextElementSibling?.classList.contains("ph-count")) {
       const max = Number(el.getAttribute("maxlength"));
@@ -257,8 +260,10 @@ export function rememberSearch(scope: string, query: string): void {
 }
 
 function phWireFields(t: (k: string) => string): void {
+  phSay = t;
   if (phFieldsWired) return;
   phFieldsWired = true;
+  wireSends(document, () => phSay);
   document.addEventListener("input", (e) => {
     const el = e.target as HTMLInputElement | HTMLTextAreaElement | null;
     if (!el?.matches?.("input, textarea")) return;

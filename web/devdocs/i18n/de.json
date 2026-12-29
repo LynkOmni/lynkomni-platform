@@ -16,6 +16,7 @@
   "dc_c_agent_here": "Auf Ihrem eigenen Computer startet das KI-Werkzeug diesen Befehl selbst.",
   "dc_c_batch_rule": "Eine Anfrage je Zeile. Zuerst wird die ganze Datei geprüft, und nichts läuft, solange eine Zeile falsch ist.",
   "dc_c_changes": "Ändert Daten",
+  "dc_c_code": "Code",
   "dc_c_code_language": "Programmiersprache",
   "dc_c_copied": "Kopiert",
   "dc_c_copy": "Kopieren",

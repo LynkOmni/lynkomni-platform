@@ -16,6 +16,7 @@
   "dc_c_agent_here": "Na Twoim komputerze narzędzie AI samo uruchamia to polecenie.",
   "dc_c_batch_rule": "Jedno żądanie w wierszu. Najpierw sprawdzany jest cały plik i nic nie rusza, dopóki jakiś wiersz jest błędny.",
   "dc_c_changes": "Wprowadza zmiany",
+  "dc_c_code": "Kod",
   "dc_c_code_language": "Język kodu",
   "dc_c_copied": "Skopiowano",
   "dc_c_copy": "Kopiuj",

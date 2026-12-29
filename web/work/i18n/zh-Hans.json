@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "24bb118639e7243d6ced74cff3f271f0938ffafad3a91ef0368b7bc6c4b975d3",
+ "source_sha256": "9a1d94651efebf18413a701fa9a808ad15c167a3e76c1c7948eb16dc918b84da",
  "texts": {
   "agr_batches": "批量发送记录",
   "agr_bulk": "发送给多人",
@@ -1499,6 +1499,16 @@
   "wm_radius": "周围多远（米）",
   "wm_way": "开车去其他地点",
   "wm_why_place": "请输入地点。",
-  "wm_why_radius": "请输入 {from} 到 {to} 米。"
+  "wm_why_radius": "请输入 {from} 到 {to} 米。",
+  "wm_title_at": "地图上的门",
+  "wm_rule_at": "圆圈表示设备可以离门多远。只保留结果，绝不保留设备的位置。",
+  "wm_at_here": "门就在我现在站的地方",
+  "wm_at_check": "检查此设备在哪里",
+  "wm_at_failed": "没能准确读取位置。请站到门旁再试一次，或手动把门放到地图上。",
+  "wm_at_none": "请先把门放到地图上。",
+  "wm_at_s_there": "在门口",
+  "wm_at_s_away": "请核查",
+  "wm_at_s_unsure": "不确定",
+  "wm_at_s_none": "尚未检查"
  }
 }

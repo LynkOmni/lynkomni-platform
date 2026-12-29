@@ -365,3 +365,4 @@ button, input, select { font: inherit; color: inherit; }
 .of-phone .rows li { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; padding: 10px 0; border-block-end: 1px solid var(--border-subtle); }
 .of-phone .rows li > span:first-child { flex: 1; min-inline-size: 8em; overflow-wrap: anywhere; }
 .of-phone .rows em { font-style: normal; color: var(--status-warning-text); inline-size: 100%; font-size: 13px; }
+.atp { display: grid; gap: 12px; min-inline-size: 0; } .atp > * { margin-block: 0; }

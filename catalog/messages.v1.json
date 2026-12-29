@@ -967,6 +967,25 @@
    "build_section": 6
   },
   {
+   "id": "service_back",
+   "area": "support",
+   "trigger": "switch.open_everyone",
+   "audience": "person",
+   "basis": "transaction",
+   "priority": "normal",
+   "channels": [
+    "bell",
+    "push",
+    "email"
+   ],
+   "sender": "status@notify.lynkomni.com",
+   "group": "none",
+   "can_turn_off": true,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 6
+  },
+  {
    "id": "order_step",
    "area": "orders",
    "trigger": "TrackingStepReached",

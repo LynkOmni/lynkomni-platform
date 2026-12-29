@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "24bb118639e7243d6ced74cff3f271f0938ffafad3a91ef0368b7bc6c4b975d3",
+ "source_sha256": "9a1d94651efebf18413a701fa9a808ad15c167a3e76c1c7948eb16dc918b84da",
  "texts": {
   "agr_batches": "Masseutsendinger",
   "agr_bulk": "Send til mange",
@@ -1499,6 +1499,16 @@
   "wm_radius": "Hvor langt rundt, i meter",
   "wm_way": "Med bil til de andre stedene",
   "wm_why_place": "Skriv stedet.",
-  "wm_why_radius": "Skriv fra {from} til {to} meter."
+  "wm_why_radius": "Skriv fra {from} til {to} meter.",
+  "wm_title_at": "Dører på kartet",
+  "wm_rule_at": "Sirkelen viser hvor langt fra døren en enhet kan stå. Bare svaret lagres, aldri hvor enheten er.",
+  "wm_at_here": "Døren er der jeg står nå",
+  "wm_at_check": "Sjekk hvor denne enheten står",
+  "wm_at_failed": "Stedet kunne ikke leses godt nok. Stå ved siden av døren og prøv igjen, eller sett døren på kartet for hånd.",
+  "wm_at_none": "Sett først døren på kartet.",
+  "wm_at_s_there": "Ved døren sin",
+  "wm_at_s_away": "Sjekk dette",
+  "wm_at_s_unsure": "Ikke sikkert",
+  "wm_at_s_none": "Ikke undersøkt ennå"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "24bb118639e7243d6ced74cff3f271f0938ffafad3a91ef0368b7bc6c4b975d3",
+ "source_sha256": "9a1d94651efebf18413a701fa9a808ad15c167a3e76c1c7948eb16dc918b84da",
  "texts": {
   "agr_batches": "Kiriman massal",
   "agr_bulk": "Kirim ke banyak orang",
@@ -1499,6 +1499,16 @@
   "wm_radius": "Seberapa jauh di sekitarnya, dalam meter",
   "wm_way": "Dengan mobil ke tempat lain",
   "wm_why_place": "Ketik tempatnya.",
-  "wm_why_radius": "Ketik {from} sampai {to} meter."
+  "wm_why_radius": "Ketik {from} sampai {to} meter.",
+  "wm_title_at": "Pintu di peta",
+  "wm_rule_at": "Lingkaran menunjukkan seberapa jauh dari pintunya sebuah perangkat boleh berada. Hanya jawabannya yang disimpan, bukan letaknya.",
+  "wm_at_here": "Pintunya di tempat saya berdiri sekarang",
+  "wm_at_check": "Periksa letak perangkat ini",
+  "wm_at_failed": "Tempatnya tidak terbaca dengan baik. Berdirilah di dekat pintu lalu coba lagi, atau letakkan pintunya di peta secara manual.",
+  "wm_at_none": "Letakkan dulu pintunya di peta.",
+  "wm_at_s_there": "Di pintunya",
+  "wm_at_s_away": "Mohon periksa",
+  "wm_at_s_unsure": "Belum pasti",
+  "wm_at_s_none": "Belum diperiksa"
  }
 }

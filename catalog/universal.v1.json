@@ -566,6 +566,10 @@
   "lynkproject": [
    "projects"
   ],
+  "lynkjobs": [
+   "jobs",
+   "work"
+  ],
   "lynkfiles": [
    "files"
   ],

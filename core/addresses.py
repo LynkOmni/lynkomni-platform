@@ -59,7 +59,8 @@ def path_problems(path):
 
 
 def redirect(host, path):
-    """Where an old address lives now, in one step, or None when it never moved. A retired host forwards as a whole."""
+    """Where an old address lives now, in one step, or None when it never moved. A retired host forwards as a whole. An app
+    path keeps its side (/e or none), and the ? part and the # part go along. A path that is not in the map is not a page. The answer is always a path on the same host, so an address never leads out of LynkOmni."""
     for h in ADDR["hosts"]:
         if h["host"] == host and h.get("retired"):
             return h["forward"]
@@ -67,11 +68,13 @@ def redirect(host, path):
     if path in table:
         return table[path]
     if host == "app.lynkomni.com":                                    # an app path moves with everything below it, on both sides
-        side = PREFIX if path == PREFIX or path.startswith(PREFIX + "/") else ""
-        rest = path[len(side):] if side else path
+        from core import sides
+        bare, tail = sides.cut(path)
+        side = PREFIX if sides.under(PREFIX, bare) else ""
+        rest = bare[len(side):]
         for old, new in sorted(table.items(), key=lambda kv: -len(kv[0])):
-            if rest == old or rest.startswith(old + "/"):
-                return side + new + rest[len(old):]
+            if sides.under(old, rest):
+                return side + new + rest[len(old):] + tail
     return None
 
 

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "24bb118639e7243d6ced74cff3f271f0938ffafad3a91ef0368b7bc6c4b975d3",
+ "source_sha256": "9a1d94651efebf18413a701fa9a808ad15c167a3e76c1c7948eb16dc918b84da",
  "texts": {
   "agr_batches": "Zilizotumwa kwa wengi",
   "agr_bulk": "Tuma kwa wengi",
@@ -1499,6 +1499,16 @@
   "wm_radius": "Umbali kuzunguka, kwa mita",
   "wm_way": "Kwa gari kwenda maeneo mengine",
   "wm_why_place": "Andika mahali.",
-  "wm_why_radius": "Andika mita {from} hadi {to}."
+  "wm_why_radius": "Andika mita {from} hadi {to}.",
+  "wm_title_at": "Milango kwenye ramani",
+  "wm_rule_at": "Duara linaonyesha kifaa kinaweza kuwa mbali kiasi gani na mlango wake. Jibu tu ndilo linalohifadhiwa, kamwe si mahali kilipo.",
+  "wm_at_here": "Mlango uko nilipo sasa",
+  "wm_at_check": "Angalia kifaa hiki kiko wapi",
+  "wm_at_failed": "Mahali hapakusomeka vizuri. Simama kando ya mlango ujaribu tena, au weka mlango kwenye ramani kwa mkono.",
+  "wm_at_none": "Kwanza weka mlango kwenye ramani.",
+  "wm_at_s_there": "Kwenye mlango wake",
+  "wm_at_s_away": "Tafadhali kagua",
+  "wm_at_s_unsure": "Si hakika",
+  "wm_at_s_none": "Bado hajapimwa"
  }
 }

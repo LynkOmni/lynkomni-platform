@@ -50,7 +50,7 @@ const WAIT = new PageWait();
 /** Back and Forward (NAVIGATION UPDATE 102): each tab, a chosen place and a followed vehicle are places; being guided happens in place on Navigate and is never brought back. */
 const N = { get at(): string { return V.spot(); }, set at(x: string) { V.toSpot(x); } };
 let TRAIL: ScreenTrail<Partial<typeof N>> | null = null;
-const place = (): { id: string; path: string; step?: string } => { const x = V.where(), w = x === "guide" || x === "arrived" ? "route" : x; return { id: w, path: w === "visit" ? "/safi.shop/map" : w === "shop" ? "/external/map" : "/map", ...(["explore", "visit", "shop"].includes(w) ? {} : { step: w }) }; };
+const place = (): { id: string; path: string; step?: string } => { const x = V.where(), w = x === "guide" || x === "arrived" ? "route" : x; return { id: w, path: w === "visit" ? "/safi.shop/map" : w === "shop" ? "/e/map" : "/map", ...(["explore", "visit", "shop"].includes(w) ? {} : { step: w }) }; };
 const address = (): void => { const a = document.getElementById("address"), p = place(); if (a) a.textContent = `${p.id === "visit" ? "shop" : "app"}.lynkomni.com${p.path}${p.step ? `?step=${p.step}` : ""}`; };
 const seen = (): void => { address(); TRAIL?.seen(); };
 

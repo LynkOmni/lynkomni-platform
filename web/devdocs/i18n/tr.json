@@ -16,6 +16,7 @@
   "dc_c_agent_here": "Kendi bilgisayarınızda yapay zekâ aracı bu komutu kendisi başlatır.",
   "dc_c_batch_rule": "Her satırda bir istek. Önce dosyanın tamamı denetlenir ve bir satır yanlışken hiçbir şey gönderilmez.",
   "dc_c_changes": "Değişiklik yapar",
+  "dc_c_code": "Kod",
   "dc_c_code_language": "Kod dili",
   "dc_c_copied": "Kopyalandı",
   "dc_c_copy": "Kopyala",

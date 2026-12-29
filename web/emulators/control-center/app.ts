@@ -2,7 +2,7 @@
  *  staff laptop. Its first part is the feedback desk (FEEDBACK UPDATE 115). Each person signs in with their own staff PIN. The page
  *  holds no rule of its own: the work is the engine (ts/src/ideaslive.ts), drawn by ts/src/ideasdesk.ts. */
 import { PageWait } from "../../../ts/src/placeholder.js";
-import { Country, EventLog, Words, applyRoot, esc, fitToWidth, panelChange, panelHtml, stateButtons, pageWaiting } from "../../../ts/src/emulator.js";
+import { randomBelow, Country, EventLog, Words, applyRoot, esc, fitToWidth, panelChange, panelHtml, stateButtons, pageWaiting } from "../../../ts/src/emulator.js";
 import type { Build, PanelState } from "../../../ts/src/emulator.js";
 import type { UserState } from "../../../ts/src/pos.js";
 import { hardwareNoneHtml, turnFixedHtml } from "../../../ts/src/devicenote.js";
@@ -78,8 +78,9 @@ import { SignInDesk, newSiView, signInDeskAct, signInDeskHtml, signInDeskInput, 
 import { LiveSwitches } from "../../../ts/src/switches.js";
 import { SWITCH_JOINED } from "../../../ts/src/switches.generated.js";
 import { SwitchView } from "../../../ts/src/switchview.js";
+import { stepUpHtml, stepUpOpen, waysAct, waysInput, waysStart, waysTyped, type WaysLook } from "../../../ts/src/waysview.js";
+import { codeFieldHtml, wireCodes } from "../../../ts/src/codefield.js";
 import type { SxLook } from "../../../ts/src/switchview.js";
-import { sendMarks, wireSends } from "../../../ts/src/sendcheck.js";
 import { STATUS_SERVICES } from "../../../ts/src/status.generated.js";
 
 declare const DATA: Build & { adPhoto: string };
@@ -263,9 +264,12 @@ function adverts(k: Stage): AsvData {
 const SWITCH_STAGE: Partial<Record<Stage, string>> = { switches: "rui", switch_asked: "yan", switch_emergency: "rui", switch_unconfirmed: "yan", switch_opening: "rui", switch_all_off: "rui", switch_log: "rui" };
 const SW_LANDS = (): [string, string][] => DATA.packOrder.filter((c) => !DATA.packs[c]?.sample).map((c): [string, string] => [c, look().country(c)]).sort((a, b) => a[1].localeCompare(b[1], S.lang === "xx-rtl" ? "ar" : S.lang === "xx" ? "en" : S.lang));
 const swLook = (): SxLook => ({ t, esc, icon: (id) => icon(id), lang: C.locale(), now: () => AT, me: () => GATE.me()?.person ?? "", who: qlook().person, time: (m) => clook().when(m), minutes: (n) => new Intl.NumberFormat(C.locale(), { style: "unit", unit: n % 60 ? "minute" : "hour", unitDisplay: "long" }).format(n % 60 ? n : n / 60),
-  countries: SW_LANDS(), joined: (id) => SWITCH_JOINED[id] ?? [], mark: (id) => icon(`product-${id}` in DATA.icons ? `product-${id}` : "ui-grid") });
+  num: (n) => new Intl.NumberFormat(C.locale()).format(n), running: () => ({ payments: 3, deliveries: 2 }), countries: SW_LANDS(), joined: (id) => SWITCH_JOINED[id] ?? [], mark: (id) => icon(`product-${id}` in DATA.icons ? `product-${id}` : "ui-grid") });
 const swMade = (): SwitchView => new SwitchView(new LiveSwitches({ rui: "status_lead", yan: "engineer_on_call", ola: "owner" }, STATUS_SERVICES.map((x) => x.id)), swLook);
 let SWV = swMade();
+/** A switch is a crucial action: the shared step-up card asks who it is once more (sample: any password). */
+const wySample = (k: number): number => randomBelow(k), WY = waysStart(Math.floor(Date.now() / 1000), wySample);
+const wyLook = (): WaysLook => ({ lang: S.lang, t, icon: (id) => icon(id), when: () => "", num: (n) => new Intl.NumberFormat(C.locale()).format(Number(n)), btn: { primary: "primary", secondary: "secondary" }, phoneField: () => "", emailField: () => "", codeField: (id, label) => codeFieldHtml({ t, lang: S.lang }, { id, label, value: "" }) });
 function switches(k: Stage): SwitchView {
   const x = swMade(), X = x.X, why = t("sw_why_hint"), off = (what: string, at: number, to = "off"): void => { X.switch({ by: "rui", what, to, why, minutes: 60 }, at); X.answer(what, "yan", true, at + 2); };
   if (k === "switch_asked") { X.switch({ by: "rui", what: "chat", to: "look", why, minutes: 60 }, AT - 4); x.open = "chat"; }
@@ -394,7 +398,10 @@ function act(a: string): void {
   if (PART === "safety" && !GATE.limited && gcAct(GCK, GCV, sflook(), GATE.me()?.person ?? "", S.online, AT, a, (about, what) => LOG.emit("safety.brand_step", { about, what }, "server"))) { draw(); return; }
   if (PART === "safety" && !GATE.limited && safetyDeskAct(SFD, SFV, sflook(), GATE.me()?.person ?? "", S.online, AT, a, (about, what) => { LOG.emit("safety.desk_step", { about, what }, "server"); for (const x of SFD.notices()) LOG.emit("safety.told", { message: x.message, about: x.about }, "server"); })) { draw(); return; }
   if (PART === "apps" && !GATE.limited && signInDeskAct(SI, SIV, t, GATE.me()?.person ?? "", S.online, a, (type, app) => LOG.emit(type, { app_id: app }, "server"))) { draw(); return; }
-  if (PART === "switches" && !GATE.limited && SWV.act(a)) { const l = SWV.X.log.at(-1); if (l && SWV.X.log.length !== SW_SEEN) LOG.emit(`switch.${l.act}`, { what: l.what, to: l.to, countries: l.countries }, "server"); SW_SEEN = SWV.X.log.length; draw(); if (/^sx:(open|tab|shut)/.test(a)) document.querySelector("#screen .hub-main")?.scrollTo(0, 0); return; }
+  if (a.startsWith("wy:") && PART === "switches" && !GATE.limited) { WY.now = Math.floor(Date.now() / 1000); WY.online = S.online; const r = waysAct(WY, a, wySample); if (r.go === "switch" && S.online) { WY.step = null; const p = SWV.pending; act(p); } else { if (!WY.step) SWV.pending = ""; draw(); } return; }
+  if (PART === "switches" && !GATE.limited && SWV.act(a)) {
+    if (SWV.pending) { stepUpOpen(WY, "service_switch", "go:switch"); draw(); document.querySelector("#screen .hub-main")?.scrollTo(0, 0); return; }
+    const l = SWV.X.log.at(-1); if (l && SWV.X.log.length !== SW_SEEN) LOG.emit(`switch.${l.act}`, { what: l.what, to: l.to, countries: l.countries }, "server"); SW_SEEN = SWV.X.log.length; draw(); if (/^sx:(open|tab|shut)/.test(a)) document.querySelector("#screen .hub-main")?.scrollTo(0, 0); return; }
   if (PART === "layouts" && !GATE.limited && earnAct(EV, TODAY, a)) { draw(); return; }
   const n = D.events.length;
   if (!ccDeskAct(D, V, t, S.online, NOW, a)) return;
@@ -407,7 +414,7 @@ function screen(): string {
   const wrap = (body: string): string => `${head}<main class="hub-main" id="main" tabindex="-1">${GATE.whoRow()}<div data-wait-area data-shape="list" class="cc-desk">${body}</div></main>`;
   if (GATE.limited) return wrap(ccDeskHtml(QUIET, look(), newCcView("ben"), NOW, null));
   signedIn(); { const mine = cpParts(role()); if (!mine.includes(PART)) PART = mine[0] ?? "feedback"; }
-  const L = plook(); return wrap(`${cpBarHtml(L, role(), PART)}${PART === "switches" ? SWV.html() : PART === "names" ? cpNamesHtml(L, DATA2) : PART === "finds" ? cpFindsHtml(L, DATA2) : PART === "health" ? cpHealthHtml(L, DATA2) : PART === "layouts" ? earnHtml({ t, esc, lang: C.locale(), country: look().country }, earned(S.stage), EV) : PART === "medix" ? healthDeskHtml(HZD, hzlook(), HZV, GATE.me()?.person ?? "", AT, HEALTH_VERSION) : PART === "safety" ? safetyDeskHtml(SFD, sflook(), SFV, GATE.me()?.person ?? "", AT, (id) => gcSignsHtml(GCK, sflook(), id), gcBrandsHtml(GCK, sflook(), GCV, GATE.me()?.person ?? "", AT)) : PART === "status" ? statusDeskHtml(SKD, sdlook(), SKV, GATE.me()?.person ?? "", AT) : PART === "articles" ? helpDeskHtml(HD, hdlook(), HDV, GATE.me()?.person ?? "", NOW) : PART === "apps" ? signInDeskHtml(SI, { t, esc, lang: C.locale(), person: qlook().person }, SIV, GATE.me()?.person ?? "") : PART === "checks" ? checkDeskHtml(CD, clook(), CDV, GATE.me()?.person ?? "", role(), AT, LESSONS) : PART === "senders" ? senderDeskHtml(SD, { t, esc, lang: C.locale() }, SDV, GATE.me()?.person ?? "", AT) : PART === "legal" ? legalDeskHtml(lglook(), LG, LGV, GATE.me()?.person ?? "", role(), AT) : PART === "adverts" ? adSalesHtml(ADV, advlook(), ADVV, GATE.me()?.person ?? "", role(), AT) + (GATE.limited ? "" : adStaffHtml(ADT, adtlook(), ADTV, GATE.me()?.person ?? "")) : PART === "looks" ? lookReviewHtml(LK, lklook(), LKV, GATE.me()?.person ?? "", role(), AT) : PART === "trust" ? checkTrustHtml(trlook(), TR, TRV, role(), AT) : PART === "assist" ? qualityDeskHtml(AQ, qlook(), AQV, GATE.me()?.person ?? "", role(), RIAN) : ccDeskHtml(D, look(), V, NOW, CASES)}`);
+  const L = plook(); return wrap(`${cpBarHtml(L, role(), PART)}${PART === "switches" ? (SWV.pending && WY.step ? `<div class="sx">${stepUpHtml(wyLook(), WY)}</div>` : SWV.html()) : PART === "names" ? cpNamesHtml(L, DATA2) : PART === "finds" ? cpFindsHtml(L, DATA2) : PART === "health" ? cpHealthHtml(L, DATA2) : PART === "layouts" ? earnHtml({ t, esc, lang: C.locale(), country: look().country }, earned(S.stage), EV) : PART === "medix" ? healthDeskHtml(HZD, hzlook(), HZV, GATE.me()?.person ?? "", AT, HEALTH_VERSION) : PART === "safety" ? safetyDeskHtml(SFD, sflook(), SFV, GATE.me()?.person ?? "", AT, (id) => gcSignsHtml(GCK, sflook(), id), gcBrandsHtml(GCK, sflook(), GCV, GATE.me()?.person ?? "", AT)) : PART === "status" ? statusDeskHtml(SKD, sdlook(), SKV, GATE.me()?.person ?? "", AT) : PART === "articles" ? helpDeskHtml(HD, hdlook(), HDV, GATE.me()?.person ?? "", NOW) : PART === "apps" ? signInDeskHtml(SI, { t, esc, lang: C.locale(), person: qlook().person }, SIV, GATE.me()?.person ?? "") : PART === "checks" ? checkDeskHtml(CD, clook(), CDV, GATE.me()?.person ?? "", role(), AT, LESSONS) : PART === "senders" ? senderDeskHtml(SD, { t, esc, lang: C.locale() }, SDV, GATE.me()?.person ?? "", AT) : PART === "legal" ? legalDeskHtml(lglook(), LG, LGV, GATE.me()?.person ?? "", role(), AT) : PART === "adverts" ? adSalesHtml(ADV, advlook(), ADVV, GATE.me()?.person ?? "", role(), AT) + (GATE.limited ? "" : adStaffHtml(ADT, adtlook(), ADTV, GATE.me()?.person ?? "")) : PART === "looks" ? lookReviewHtml(LK, lklook(), LKV, GATE.me()?.person ?? "", role(), AT) : PART === "trust" ? checkTrustHtml(trlook(), TR, TRV, role(), AT) : PART === "assist" ? qualityDeskHtml(AQ, qlook(), AQV, GATE.me()?.person ?? "", role(), RIAN) : ccDeskHtml(D, look(), V, NOW, CASES)}`);
 }
 function draw(): void {
   const el = $("#screen"); DM.apply(el); el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); applyRoot(el, W);
@@ -415,7 +422,7 @@ function draw(): void {
   el.innerHTML = `<div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>${navButtons()}<span class="url">${icon("ui-lock")}<span>staff.lynkomni.com${place()}</span></span></div>${screen()}`;
   const m = el.querySelector<HTMLElement>(".hub-main"); if (m) m.scrollTop = keep;
   const ad = document.getElementById("address"); if (ad) ad.textContent = `https://staff.lynkomni.com${place()}`;
-  sendMarks(el, t); wireNotices(el); pageWaiting(WAIT, { online: S.online, firstOpen: S.firstOpen }, el, t, draw);
+  wireNotices(el); wireCodes(el, { t, lang: S.lang }); pageWaiting(WAIT, { online: S.online, firstOpen: S.firstOpen }, el, t, draw);
   TRAIL?.seen(); BAR?.();
 }
 function panel(): void {
@@ -447,10 +454,10 @@ function startTrail(): void {
   BAR();
 }
 function main(): void {
-  S.country = DATA.packOrder[0] ?? ""; stage("ideas_to_check"); panel(); draw(); startTrail(); wireSends(document, () => t);
+  S.country = DATA.packOrder[0] ?? ""; stage("ideas_to_check"); panel(); draw(); startTrail();
   document.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("[data-act]"); if (b && !b.hasAttribute("disabled")) act(b.dataset["act"] ?? ""); });
   // typing is kept where the box is drawn from, and the page is never drawn again while a box is being typed in
-  document.addEventListener("input", (e) => { const i = e.target as HTMLInputElement, k = i.dataset?.["in"]; if (k?.startsWith("sx:")) { SWV.input(k, i.value, i.checked); return; } if (k && gcInput(GCV, k, i.value)) return; if (k && (i.tagName === "INPUT" || i.tagName === "TEXTAREA") && helpDeskInput(HD, HDV, GATE.me()?.person ?? "", NOW, k, i.value) === "typed") return; if (k && i.tagName !== "SELECT" && healthDeskInput(HZV, k, i.value) === "typed") return; if (k && i.tagName !== "SELECT" && safetyDeskInput(SFV, k, i.value) === "typed") return; if (k && i.tagName !== "SELECT" && statusDeskInput(SKV, k, i.value) === "typed") return; if (k && i.tagName === "INPUT" && !signInDeskInput(SIV, k, i.value) && !qualityInput(AQV, k, i.value) && !lookReviewInput(LKV, k, i.value) && !legalDeskInput(LGV, k, i.value, i.checked) && !adSalesInput(ADVV, k, i.value) && !adStaffInput(ADTV, k, i.value) && !checkDeskInput(CDV, k, i.value, i.checked) && !checkTrustInput(TRV, k, i.value)) ccDeskInput(D, V, NOW, k, i.value); });
+  document.addEventListener("input", (e) => { const i = e.target as HTMLInputElement, k = i.dataset?.["in"]; if (k?.startsWith("wy:")) { waysInput(WY, k, i.value, i.checked); waysTyped(document, WY, k, t); return; } if (k?.startsWith("sx:")) { SWV.input(k, i.value, i.checked); return; } if (k && gcInput(GCV, k, i.value)) return; if (k && (i.tagName === "INPUT" || i.tagName === "TEXTAREA") && helpDeskInput(HD, HDV, GATE.me()?.person ?? "", NOW, k, i.value) === "typed") return; if (k && i.tagName !== "SELECT" && healthDeskInput(HZV, k, i.value) === "typed") return; if (k && i.tagName !== "SELECT" && safetyDeskInput(SFV, k, i.value) === "typed") return; if (k && i.tagName !== "SELECT" && statusDeskInput(SKV, k, i.value) === "typed") return; if (k && i.tagName === "INPUT" && !signInDeskInput(SIV, k, i.value) && !qualityInput(AQV, k, i.value) && !lookReviewInput(LKV, k, i.value) && !legalDeskInput(LGV, k, i.value, i.checked) && !adSalesInput(ADVV, k, i.value) && !adStaffInput(ADTV, k, i.value) && !checkDeskInput(CDV, k, i.value, i.checked) && !checkTrustInput(TRV, k, i.value)) ccDeskInput(D, V, NOW, k, i.value); });
   document.addEventListener("keydown", (e) => { GATE.key(e); });
   document.addEventListener("change", (e) => { const i = e.target as HTMLSelectElement, k = i.dataset?.["in"]; if (k && i.tagName === "SELECT" && healthDeskInput(HZV, k, i.value) === "chosen") { draw(); return; } if (k && i.tagName === "SELECT" && safetyDeskInput(SFV, k, i.value) === "chosen") { draw(); return; } if (k && i.tagName === "SELECT" && statusDeskInput(SKV, k, i.value) === "chosen") { draw(); return; } if (k && i.tagName === "SELECT" && helpDeskInput(HD, HDV, GATE.me()?.person ?? "", NOW, k, i.value, (article) => LOG.emit("help.article_moved", { article, did: "given" }, "server")) === "chosen") { draw(); return; } if (k && i.tagName === "SELECT" && !checkTrustInput(TRV, k, i.value) && !legalDeskInput(LGV, k, i.value) && (adStaffInput(ADTV, k, i.value) || adSalesInput(ADVV, k, i.value) || lookReviewInput(LKV, k, i.value) || qualityInput(AQV, k, i.value) || checkDeskInput(CDV, k, i.value) || ccDeskInput(D, V, NOW, k, i.value)) === "chosen") draw(); });
   $("#panel").addEventListener("change", (e) => { const el = e.target as HTMLInputElement; if (el.dataset["ctl"] === "version") { DM.version = el.value === "touch" ? "touch" : "non_touch"; panel(); draw(); return; } const lang = S.lang; if (panelChange(el as unknown as HTMLSelectElement, S, DATA)) panel(); if (S.lang !== lang) stage(S.stage); draw(); });

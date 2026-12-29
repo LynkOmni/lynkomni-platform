@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "24bb118639e7243d6ced74cff3f271f0938ffafad3a91ef0368b7bc6c4b975d3",
+ "source_sha256": "9a1d94651efebf18413a701fa9a808ad15c167a3e76c1c7948eb16dc918b84da",
  "texts": {
   "agr_batches": "Invii multipli",
   "agr_bulk": "Invia a molti",
@@ -1499,6 +1499,16 @@
   "wm_radius": "Fin dove arriva intorno, in metri",
   "wm_way": "In auto verso gli altri luoghi",
   "wm_why_place": "Scriva il luogo.",
-  "wm_why_radius": "Scriva da {from} a {to} metri."
+  "wm_why_radius": "Scriva da {from} a {to} metri.",
+  "wm_title_at": "Le porte sulla mappa",
+  "wm_rule_at": "Il cerchio mostra a quale distanza dalla sua porta può stare un dispositivo. Si conserva solo la risposta, mai dove si trova.",
+  "wm_at_here": "La porta è dove mi trovo adesso",
+  "wm_at_check": "Controlla dove si trova questo dispositivo",
+  "wm_at_failed": "Il luogo non è stato letto bene. Si metta accanto alla porta e riprovi, oppure metta la porta sulla mappa a mano.",
+  "wm_at_none": "Metta prima la porta sulla mappa.",
+  "wm_at_s_there": "Alla sua porta",
+  "wm_at_s_away": "Da controllare",
+  "wm_at_s_unsure": "Non è sicuro",
+  "wm_at_s_none": "Non ancora visitato"
  }
 }

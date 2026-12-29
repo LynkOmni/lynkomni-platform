@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "24bb118639e7243d6ced74cff3f271f0938ffafad3a91ef0368b7bc6c4b975d3",
+ "source_sha256": "9a1d94651efebf18413a701fa9a808ad15c167a3e76c1c7948eb16dc918b84da",
  "texts": {
   "agr_batches": "Envois groupés",
   "agr_bulk": "Envoyer à plusieurs",
@@ -1499,6 +1499,16 @@
   "wm_radius": "Jusqu'où autour, en mètres",
   "wm_way": "En voiture vers les autres lieux",
   "wm_why_place": "Saisissez le lieu.",
-  "wm_why_radius": "Saisissez de {from} à {to} mètres."
+  "wm_why_radius": "Saisissez de {from} à {to} mètres.",
+  "wm_title_at": "Les portes sur la carte",
+  "wm_rule_at": "Le cercle montre à quelle distance de sa porte un appareil peut se trouver. Seule la réponse est gardée, jamais l’endroit où il est.",
+  "wm_at_here": "La porte est là où je me trouve",
+  "wm_at_check": "Vérifier où se trouve cet appareil",
+  "wm_at_failed": "Le lieu n’a pas pu être bien lu. Placez-vous à côté de la porte et réessayez, ou placez la porte sur la carte à la main.",
+  "wm_at_none": "Placez d’abord la porte sur la carte.",
+  "wm_at_s_there": "À sa porte",
+  "wm_at_s_away": "À vérifier",
+  "wm_at_s_unsure": "Pas sûr",
+  "wm_at_s_none": "Pas encore examiné"
  }
 }

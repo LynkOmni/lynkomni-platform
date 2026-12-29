@@ -16,6 +16,7 @@
   "dc_c_agent_here": "En su propio ordenador, la herramienta de IA inicia este comando por sí misma.",
   "dc_c_batch_rule": "Una solicitud por línea. Primero se revisa todo el archivo y nada se envía mientras una línea esté mal.",
   "dc_c_changes": "Hace cambios",
+  "dc_c_code": "Código",
   "dc_c_code_language": "Lenguaje de código",
   "dc_c_copied": "Copiado",
   "dc_c_copy": "Copiar",

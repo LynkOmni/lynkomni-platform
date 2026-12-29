@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "5a24115277ed1b0fffa832c230e755937081c2fdb23954b1b6f7d2c3ed4e0fec",
+ "source_sha256": "fdeb25a7164c35b229e39a2a8de68622b6c630c1794d767280881a1a59a31aa8",
  "texts": {
   "sw_again": "Tún ṣí i",
   "sw_agree": "Gbà",
@@ -42,6 +42,8 @@
   "sw_p_on": "Ó tàn",
   "sw_parts": "Àwọn iṣẹ́ tó so pọ̀ tí yóò pàdánù apá kan: {n}. Wọ́n ṣì wà ní títàn.",
   "sw_prepared": "A ti múra rẹ̀. Ẹnì kejì gbọ́dọ̀ fọwọ́ sí i.",
+  "sw_r_pay": "Àwọn ìsanwó tó ń dúró: {n}",
+  "sw_r_way": "Àwọn ẹrù tó wà lójú ọ̀nà: {n}",
   "sw_ready": "Ó ti padà",
   "sw_role": "Ipa yín kò fàyè gba èyí. Ẹ béèrè lọ́wọ́ olóhun òwò.",
   "sw_say_why": "Ẹ kọ́kọ́ sọ ìdí.",

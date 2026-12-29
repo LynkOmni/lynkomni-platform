@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bs",
  "native": "Bosanski",
- "source_sha256": "24bb118639e7243d6ced74cff3f271f0938ffafad3a91ef0368b7bc6c4b975d3",
+ "source_sha256": "9a1d94651efebf18413a701fa9a808ad15c167a3e76c1c7948eb16dc918b84da",
  "texts": {
   "agr_batches": "Grupna slanja",
   "agr_bulk": "Pošalji mnogima",
@@ -1499,6 +1499,16 @@
   "wm_radius": "Dokle seže okolo, u metrima",
   "wm_way": "Autom do drugih mjesta",
   "wm_why_place": "Unesite mjesto.",
-  "wm_why_radius": "Unesite od {from} do {to} metara."
+  "wm_why_radius": "Unesite od {from} do {to} metara.",
+  "wm_title_at": "Vrata na karti",
+  "wm_rule_at": "Krug pokazuje koliko daleko od vrata uređaj smije stajati. Čuva se samo odgovor, nikad mjesto uređaja.",
+  "wm_at_here": "Vrata su tu gdje sada stojim",
+  "wm_at_check": "Provjeri gdje stoji ovaj uređaj",
+  "wm_at_failed": "Mjesto se nije moglo dobro očitati. Stanite pored vrata i pokušajte ponovo ili ručno postavite vrata na kartu.",
+  "wm_at_none": "Prvo postavite vrata na kartu.",
+  "wm_at_s_there": "Kod svojih vrata",
+  "wm_at_s_away": "Molimo provjerite",
+  "wm_at_s_unsure": "Nije sigurno",
+  "wm_at_s_none": "Još nije pregledano"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "24bb118639e7243d6ced74cff3f271f0938ffafad3a91ef0368b7bc6c4b975d3",
+ "source_sha256": "9a1d94651efebf18413a701fa9a808ad15c167a3e76c1c7948eb16dc918b84da",
  "texts": {
   "agr_batches": "Trimiteri în masă",
   "agr_bulk": "Trimiteți la mai mulți",
@@ -1499,6 +1499,16 @@
   "wm_radius": "Cât de departe în jur, în metri",
   "wm_way": "Cu mașina spre celelalte locuri",
   "wm_why_place": "Scrieți locul.",
-  "wm_why_radius": "Scrieți de la {from} la {to} de metri."
+  "wm_why_radius": "Scrieți de la {from} la {to} de metri.",
+  "wm_title_at": "Ușile pe hartă",
+  "wm_rule_at": "Cercul arată cât de departe de ușa lui poate sta un dispozitiv. Se păstrează doar răspunsul, niciodată locul dispozitivului.",
+  "wm_at_here": "Ușa este unde stau acum",
+  "wm_at_check": "Verifică unde stă acest dispozitiv",
+  "wm_at_failed": "Locul nu a putut fi citit bine. Stați lângă ușă și încercați din nou sau puneți ușa pe hartă manual.",
+  "wm_at_none": "Puneți mai întâi ușa pe hartă.",
+  "wm_at_s_there": "La ușa lui",
+  "wm_at_s_away": "Verificați, vă rog",
+  "wm_at_s_unsure": "Nu este sigur",
+  "wm_at_s_none": "Neverificat încă"
  }
 }

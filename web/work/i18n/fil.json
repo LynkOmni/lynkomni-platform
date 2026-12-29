@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "24bb118639e7243d6ced74cff3f271f0938ffafad3a91ef0368b7bc6c4b975d3",
+ "source_sha256": "9a1d94651efebf18413a701fa9a808ad15c167a3e76c1c7948eb16dc918b84da",
  "texts": {
   "agr_batches": "Mga maramihang padala",
   "agr_bulk": "Ipadala sa marami",
@@ -1499,6 +1499,16 @@
   "wm_radius": "Gaano kalayo sa paligid, sa metro",
   "wm_way": "Sa kotse papunta sa ibang lugar",
   "wm_why_place": "I-type ang lugar.",
-  "wm_why_radius": "Mag-type ng {from} hanggang {to} metro."
+  "wm_why_radius": "Mag-type ng {from} hanggang {to} metro.",
+  "wm_title_at": "Mga pinto sa mapa",
+  "wm_rule_at": "Ipinapakita ng bilog kung gaano kalayo sa pinto puwedeng ilagay ang device. Sagot lang ang itinatago, hindi kailanman kung nasaan ito.",
+  "wm_at_here": "Nasa kinatatayuan ko ngayon ang pinto",
+  "wm_at_check": "Tingnan kung nasaan ang device na ito",
+  "wm_at_failed": "Hindi nabasa nang maayos ang lugar. Tumayo sa tabi ng pinto at subukan ulit, o ilagay ang pinto sa mapa gamit ang kamay.",
+  "wm_at_none": "Ilagay muna ang pinto sa mapa.",
+  "wm_at_s_there": "Nasa pinto nito",
+  "wm_at_s_away": "Pakisuri",
+  "wm_at_s_unsure": "Hindi tiyak",
+  "wm_at_s_none": "Hindi pa nasusuri"
  }
 }

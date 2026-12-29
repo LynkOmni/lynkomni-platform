@@ -16,6 +16,7 @@
   "dc_c_agent_here": "在您自己的電腦上，AI 工具會自行啟動此命令。",
   "dc_c_batch_rule": "每行一個請求。先檢查整個檔案，只要有一行錯誤就不會傳送任何內容。",
   "dc_c_changes": "會做更改",
+  "dc_c_code": "程式碼",
   "dc_c_code_language": "程式碼語言",
   "dc_c_copied": "已複製",
   "dc_c_copy": "複製",

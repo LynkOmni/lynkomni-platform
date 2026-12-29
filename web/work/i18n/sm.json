@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "24bb118639e7243d6ced74cff3f271f0938ffafad3a91ef0368b7bc6c4b975d3",
+ "source_sha256": "9a1d94651efebf18413a701fa9a808ad15c167a3e76c1c7948eb16dc918b84da",
  "texts": {
   "agr_batches": "Auina atu i le toatele ua uma",
   "agr_bulk": "Auina atu i le toatele",
@@ -1499,6 +1499,16 @@
   "wm_radius": "Le mamao faataamilo, i mita",
   "wm_way": "I le taʻavale i isi nofoaga",
   "wm_why_place": "Taina le nofoaga.",
-  "wm_why_radius": "Taina le {from} e oʻo i le {to} mita."
+  "wm_why_radius": "Taina le {from} e oʻo i le {to} mita.",
+  "wm_title_at": "Faitotoʻa i luga o le faʻafanua",
+  "wm_rule_at": "O le liʻo e faʻaalia ai le mamao e mafai ona tu ai se masini mai lona faitotoʻa. Naʻo le tali e teuina, ae lē teuina lava le mea o i ai.",
+  "wm_at_here": "O le faitotoʻa o le mea ou te tu ai nei",
+  "wm_at_check": "Siaki le mea o tu ai lenei masini",
+  "wm_at_failed": "E leʻi faitau lelei le nofoaga. Tu i tafatafa o le faitotoʻa ma toe taumafai, pe tuʻu lima le faitotoʻa i luga o le faʻafanua.",
+  "wm_at_none": "Muamua tuʻu le faitotoʻa i luga o le faʻafanua.",
+  "wm_at_s_there": "I lona faitotoʻa",
+  "wm_at_s_away": "Faʻamolemole siaki",
+  "wm_at_s_unsure": "E lē mautinoa",
+  "wm_at_s_none": "E leʻi siakiina"
  }
 }

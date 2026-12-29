@@ -259,7 +259,10 @@
    "own": [
     "zones"
    ],
-   "state": "due"
+   "state": "built",
+   "screens": [
+    "ts/src/attendplace.ts"
+   ]
   },
   "queue-map": {
    "service": "lynkqueue",

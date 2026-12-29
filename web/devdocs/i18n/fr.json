@@ -16,6 +16,7 @@
   "dc_c_agent_here": "Sur votre propre ordinateur, l'outil IA lance lui-même cette commande.",
   "dc_c_batch_rule": "Une requête par ligne. Tout le fichier est vérifié d'abord, et rien ne part tant qu'une ligne est fausse.",
   "dc_c_changes": "Fait des changements",
+  "dc_c_code": "Code",
   "dc_c_code_language": "Langage de code",
   "dc_c_copied": "Copié",
   "dc_c_copy": "Copier",

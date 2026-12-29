@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "24bb118639e7243d6ced74cff3f271f0938ffafad3a91ef0368b7bc6c4b975d3",
+ "source_sha256": "9a1d94651efebf18413a701fa9a808ad15c167a3e76c1c7948eb16dc918b84da",
  "texts": {
   "agr_batches": "Achkaman apachisqakuna",
   "agr_bulk": "Achkaman apachiy",
@@ -1499,6 +1499,16 @@
   "wm_radius": "Maykama muyuriqninpi, metrukunapi",
   "wm_way": "Carrowan huk kitikunaman",
   "wm_why_place": "Kitita qillqay.",
-  "wm_why_radius": "{from} manta {to} metrukama qillqay."
+  "wm_why_radius": "{from} manta {to} metrukama qillqay.",
+  "wm_title_at": "Mapapi punkukuna",
+  "wm_rule_at": "Muyuqa rikuchin aparato punkunmanta hayk'a karupi kayta atisqanta. Kutichiyllam waqaychasqa, manam haykaqpas maypi kasqan.",
+  "wm_at_here": "Punkuqa kunan sayasqaypim",
+  "wm_at_check": "Kay aparato maypi kasqanta qhaway",
+  "wm_at_failed": "Kitiqa manam allinta ñawinchakurqanchu. Punku ladupi sayaspa wakmanta ruway, utaq makiykiwan punkuta mapaman churay.",
+  "wm_at_none": "Ñawpaqta punkuta mapaman churay.",
+  "wm_at_s_there": "Punkunpi",
+  "wm_at_s_away": "Ama hina kaspa qhawariy",
+  "wm_at_s_unsure": "Mana seguruchu",
+  "wm_at_s_none": "Manaraq qawasqachu"
  }
 }

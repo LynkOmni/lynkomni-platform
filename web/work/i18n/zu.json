@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "24bb118639e7243d6ced74cff3f271f0938ffafad3a91ef0368b7bc6c4b975d3",
+ "source_sha256": "9a1d94651efebf18413a701fa9a808ad15c167a3e76c1c7948eb16dc918b84da",
  "texts": {
   "agr_batches": "Okuthunyelwe kwabaningi",
   "agr_bulk": "Thumela kwabaningi",
@@ -1499,6 +1499,16 @@
   "wm_radius": "Ibanga elizungezile, ngamamitha",
   "wm_way": "Ngemoto uya kwezinye izindawo",
   "wm_why_place": "Bhala indawo.",
-  "wm_why_radius": "Bhala phakathi kwamamitha angu-{from} nangu-{to}."
+  "wm_why_radius": "Bhala phakathi kwamamitha angu-{from} nangu-{to}.",
+  "wm_title_at": "Iminyango emephini",
+  "wm_rule_at": "Isiyingi sibonisa ukuthi idivayisi ingaba kude kangakanani nomnyango wayo. Kugcinwa impendulo kuphela, hhayi lapho ikhona.",
+  "wm_at_here": "Umnyango ulapho ngimi khona manje",
+  "wm_at_check": "Hlola ukuthi le divayisi ikuphi",
+  "wm_at_failed": "Indawo ayifundekanga kahle. Yima eduze komnyango uzame futhi, noma ubeke umnyango emephini ngesandla.",
+  "wm_at_none": "Qala ubeke umnyango emephini.",
+  "wm_at_s_there": "Emnyango wayo",
+  "wm_at_s_away": "Sicela uhlole",
+  "wm_at_s_unsure": "Akuqinisekiwe",
+  "wm_at_s_none": "Akakahlolwa"
  }
 }

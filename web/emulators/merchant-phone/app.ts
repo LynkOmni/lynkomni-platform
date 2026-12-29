@@ -115,6 +115,7 @@ import { outAddressHtml } from "../../../ts/src/outlink.js";
 import type { OfficeView } from "../../../ts/src/officeview.js";
 import type { WorkView } from "../../../ts/src/workview.js";
 import type { pfInvoicerFor } from "../../../ts/src/portlive.js";
+import type { AttendPlace } from "../../../ts/src/attendplace.js";
 import { late, lateReady, madeLater, whenLate } from "../../../ts/src/later.js";
 import type { MeshDemo } from "../../../ts/src/meshdemo.js";
 import type { DdLook, DeskDemo } from "../../../ts/src/deskdemo.js";
@@ -380,12 +381,16 @@ function emulatorPage(id: string): string {
 const atLook = (): AtLook => ({ t, icon, clock, money: (c) => formatMoney(c, "USD", locale()), online: online(), partner: !S.realUser, mayManage: S.role === "owner" || S.role === "manager" });
 const SPEAK = { t: (lang: string) => (k: string, vars: Record<string, string | number> = {}): string => (isTest() ? t(k, vars) : (PACKS[lang]?.texts[k] ?? PACKS["en"]?.texts[k] ?? k).replace(/\{(\w+)\}/g, (m, v: string) => (v in vars ? String(vars[v]) : m))),
   dir: (lang: string): "ltr" | "rtl" => (S.lang === "xx-rtl" ? "rtl" : isTest() ? "ltr" : PACKS[lang]?.dir ?? "ltr"), code: (lang: string): string => (isTest() ? "en" : lang), own: (): string => S.lang, native: (lang: string): string => PACKS[lang]?.native ?? lang };
+/** The door of each place of work on LynkMap, and whether this device stands at it (ts/src/attendplace.ts): only the answer is kept. */
+const ATP: AttendPlace = madeLater<AttendPlace>((): AttendPlace => { const p = new (late<typeof AttendPlace>("AttendPlace"))({ t, ns: "atp", slot: "atp", places: OV.places, root: () => document.getElementById("display"), draw: () => draw(), may: () => S.role === "owner" || S.role === "manager",
+  who: () => S.role, now: Date.now, clock, devices: () => PH.att.devices.filter((d) => !d.locked), mine: () => PH.att.deviceId }); p.sample([["Riverside", [-1_303_200, 36_848_600], 50]]); return p; });
+const attendPlaceHtml = (): string => { if (!lateReady()) { whenLate(() => draw()); return skeletonHtml("cards", t("loading")); } return ATP.html(); };
 const AT_PAGES: Record<string, { title: string; draw: () => string }> = {
   attendance_people: { title: "ppl_people", draw: () => peopleView(PH.att, atLook()) }, attendance_new: { title: "ppl_at_register", draw: () => registerView(PH.att, atLook()) },
   attendance_check_ins: { title: "ppl_at_check_ins", draw: () => checkInsView(PH.att, atLook()) + wasThisYou(PH.att, atLook()) }, attendance_visitors: { title: "ppl_at_visitors", draw: () => visitCards() + visitorsView(PH.att, atLook()) },
   attendance_checkers: { title: "ppl_checkers", draw: () => checkersView(PH.att, atLook()) }, attendance_shifts: { title: "ppl_at_shifts", draw: () => shiftsView(PH.att, atLook()) },
   attendance_leave: { title: "ppl_at_leave", draw: () => leaveView(PH.att, atLook()) }, attendance_events: { title: "ppl_at_events", draw: () => eventsView(PH.att, atLook()) },
-  attendance_devices: { title: "ppl_at_door_devices", draw: () => devicesView(PH.att, atLook()) + `<div data-item="att_add_device">${devicesCard(PH, "attendance", DEVICES, t, icon, mayAddDevice())}</div>` },
+  attendance_devices: { title: "ppl_at_door_devices", draw: () => devicesView(PH.att, atLook()) + attendPlaceHtml() + `<div data-item="att_add_device">${devicesCard(PH, "attendance", DEVICES, t, icon, mayAddDevice())}</div>` },
   attendance_door: { title: "ppl_door_title", draw: () => atDoor(PH.att, atLook(), SPEAK, true) + wasThisYou(PH.att, atLook()) + `<p class="sub">${doorSamples(PH.att, t).map((x) => esc(x)).join("<br>")}</p>` },
   attendance_reports: { title: "ppl_reports", draw: () => fullCards() + reportsView(PH.att, atLook()) },
 };
@@ -931,7 +936,7 @@ const DSH = new DeviceShell({
   locale: () => ({ language: PACKS[S.lang]?.native ?? S.lang, region: pack().sample ? t("sample_country") : pack().name, currency: pack().currency, english: S.lang === "en" }),
   run: (a) => { if (a === "pictures") { if (DSH.pictures) S.toggles.add("low_literacy"); else S.toggles.delete("low_literacy"); return; } S.screen = "app"; act(a); }, redraw: () => draw(),
   lines: () => bellLines(), knowledge: () => knowledgeFor(PACKS, S.lang), packMade: () => packDay(locale()),
-  crumbLabel: (at) => { const own = (s: string): string => s.replace(/^[a-z.]+(?=\/)/, "").split("?")[0]!, p = own(at), bare = (x: { path: string }): string => own(x.path); if (p === "/external/business") return t("sf_title"); if (TITLE && p === own(address())) return TITLE;   // the trail hands over the whole address; a part with no screen of its own takes the first screen below it
+  crumbLabel: (at) => { const own = (s: string): string => s.replace(/^[a-z.]+(?=\/)/, "").split("?")[0]!, p = own(at), bare = (x: { path: string }): string => own(x.path); if (p === "/e/business") return t("sf_title"); if (TITLE && p === own(address())) return TITLE;   // the trail hands over the whole address; a part with no screen of its own takes the first screen below it
     const reg = DATA.screens.find((x) => bare(x) === p) ?? DATA.screens.find((x) => bare(x).startsWith(`${p}/`)); if (reg && EM_PAGES[reg.id]) return t(reg.id === "emulators" ? "emp_title" : "emp_bar"); if (reg && AT_PAGES[reg.id]) return t(AT_PAGES[reg.id]!.title); if (reg && QU_PAGES[reg.id]) return t(QU_PAGES[reg.id]!.title); if (reg && SV_PAGES[reg.id]) return t(SV_PAGES[reg.id]!.title); if (reg?.id === "work_apps") return t("pm_wa_title"); if (reg?.id === "suggestions") return t("cx_title"); return reg ? t("it_" + reg.id) === "it_" + reg.id ? t("tab_" + reg.id) : t("it_" + reg.id) : p === "/" ? t("tab_home") : t("tab_" + (p.split("/")[1] ?? "home")); },
 }, { firstRun: false });
 
@@ -1396,7 +1401,7 @@ const HUB_ICON: Record<string, string> = { reports: "product-stat", daily_close:
   growth: "product-grow", assistant: "ui-info", cards: "product-vcard", online_shop: "product-checkout", agent_earnings: "ui-commission", pickup_point: "ui-qr", attendance: "product-attend", queue: "product-queue", survey: "product-survey", team: "ui-user", branches_devices: "ui-grid", emulators: "ui-grid",
   plans_billing: "ui-receipt", settings: "ui-settings", academy: "ui-info", automations: "ui-sync" };
 // ---- BIZZ & DEVICE section 3: the Storefront side of the Business app, stock held at online checkout, and LynkDriver --------
-/** The Storefront side (core/sides.py): the same products, stock and money, offered to others; addresses are /external + the workspace path. */
+/** The Storefront side (core/sides.py): the same products, stock and money, offered to others; addresses are /e + the workspace path. */
 const SF = { side: "internal" as "internal" | "external", listings: [] as { id: string; product: string; published: boolean }[], idCheck: "" as "" | "sent" | "confirmed",
   orders: [] as { id: string; hold: string; product: string; qty: number; state: UserState }[], flags: [] as string[] };
 const SAMPLE_LST = ["LOLST-5260-1815-9081", "LOLST-3016-6131-8602", "LOLST-9139-0996-0308"];
@@ -2426,6 +2431,7 @@ function act(a: string): void {
     if (a === "at:new") S.hub = "attendance_new"; else if (a === "at:donenew") S.hub = "attendance_people";
     draw(); return;
   }
+  if (a.startsWith("atp:")) { if (lateReady()) ATP.act(a); draw(); return; }
   if (a.startsWith("oc:") && FULLNESS.act(a, ocLook)) { draw(); return; }
   if (vpAct(a, VISIT, visitWho())) { draw(); return; }
   if (spAct(a, PLAN, PLAN_FORM, planMay())) { draw(); return; }
@@ -2608,6 +2614,7 @@ function onInput(el: HTMLInputElement): void {
   if (k.startsWith("wy:")) { waysInput(WY, k, el.value, el.checked); if (el.type === "checkbox") draw(); else waysTyped(document, WY, k, t); return; }
   if (k.startsWith("bd:")) { brandInput(BS, k, el.value); if (el.type === "color") draw(); return; }
   if (el.id === "ofSearch" && lateReady()) { OV.search(el.value); draw(); keepOf(el.id); return; }
+  if (k.startsWith("atp:")) { if (lateReady()) ATP.input(k, el.value); return; }
   if (k.startsWith("of:")) { if (el.tagName !== "SELECT" && lateReady() && OV.input(k, el.value)) { draw(); keepOf(el.id); } return; }
   if (k.startsWith("pb:")) { if (lateReady()) pbDesk().page.input(k.slice(3), el.value); return; }
   if (k.startsWith("rn:")) { if (lateReady() && OV.input(k, el.value)) { draw(); keepOf(el.id); } return; }   // LynkAssist's chat: typing never redraws the box

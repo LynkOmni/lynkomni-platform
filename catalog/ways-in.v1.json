@@ -378,6 +378,7 @@
       "ownership_transfer",
       "owner_role_change",
       "staff_role_change",
+      "service_switch",
       "developer_key_new",
       "unlock_everything",
       "advanced_protection_change",

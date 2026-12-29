@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "24bb118639e7243d6ced74cff3f271f0938ffafad3a91ef0368b7bc6c4b975d3",
+ "source_sha256": "9a1d94651efebf18413a701fa9a808ad15c167a3e76c1c7948eb16dc918b84da",
  "texts": {
   "agr_batches": "Aikawar jama'a",
   "agr_bulk": "Aika ga mutane da yawa",
@@ -1499,6 +1499,16 @@
   "wm_radius": "Nisan kewaye, a mita",
   "wm_way": "Da mota zuwa sauran wuraren",
   "wm_why_place": "Rubuta wurin.",
-  "wm_why_radius": "Rubuta daga {from} zuwa {to} mita."
+  "wm_why_radius": "Rubuta daga {from} zuwa {to} mita.",
+  "wm_title_at": "Ƙofofi a taswira",
+  "wm_rule_at": "Da'irar tana nuna nisan da na'ura za ta iya tsayawa daga ƙofarta. Amsar kawai ake ajiyewa, ba inda na'urar take ba.",
+  "wm_at_here": "Ƙofar tana inda nake tsaye yanzu",
+  "wm_at_check": "Duba inda wannan na'ura take",
+  "wm_at_failed": "Ba a iya karanta wurin da kyau ba. Tsaya kusa da ƙofar ka sake gwadawa, ko ka sa ƙofar a taswira da hannu.",
+  "wm_at_none": "Fara sa ƙofar a taswira.",
+  "wm_at_s_there": "Tana bakin ƙofarta",
+  "wm_at_s_away": "Da fatan a duba",
+  "wm_at_s_unsure": "Ba a tabbata ba",
+  "wm_at_s_none": "Ba a duba shi ba tukuna"
  }
 }

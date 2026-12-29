@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "24bb118639e7243d6ced74cff3f271f0938ffafad3a91ef0368b7bc6c4b975d3",
+ "source_sha256": "9a1d94651efebf18413a701fa9a808ad15c167a3e76c1c7948eb16dc918b84da",
  "texts": {
   "agr_batches": "일괄 전송 기록",
   "agr_bulk": "여러 사람에게 보내기",
@@ -1499,6 +1499,16 @@
   "wm_radius": "주변 범위(미터)",
   "wm_way": "다른 곳까지 자동차로",
   "wm_why_place": "장소를 입력하세요.",
-  "wm_why_radius": "{from}에서 {to}미터 사이로 입력하세요."
+  "wm_why_radius": "{from}에서 {to}미터 사이로 입력하세요.",
+  "wm_title_at": "지도에 표시된 출입구",
+  "wm_rule_at": "원은 기기가 출입구에서 얼마나 떨어져 있어도 되는지 보여 줍니다. 답만 보관하고 기기의 위치는 절대 보관하지 않습니다.",
+  "wm_at_here": "지금 내가 서 있는 곳이 출입구예요",
+  "wm_at_check": "이 기기가 있는 곳 확인",
+  "wm_at_failed": "위치를 잘 읽지 못했습니다. 출입구 옆에 서서 다시 시도하거나 직접 지도에 출입구를 표시하세요.",
+  "wm_at_none": "먼저 지도에 출입구를 표시하세요.",
+  "wm_at_s_there": "출입구에 있음",
+  "wm_at_s_away": "확인해 주세요",
+  "wm_at_s_unsure": "확실하지 않음",
+  "wm_at_s_none": "아직 확인 안 함"
  }
 }

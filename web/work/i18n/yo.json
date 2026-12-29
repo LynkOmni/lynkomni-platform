@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "24bb118639e7243d6ced74cff3f271f0938ffafad3a91ef0368b7bc6c4b975d3",
+ "source_sha256": "9a1d94651efebf18413a701fa9a808ad15c167a3e76c1c7948eb16dc918b84da",
  "texts": {
   "agr_batches": "Àwọn ìfiránṣẹ́ sí ọ̀pọ̀",
   "agr_bulk": "Fi ránṣẹ́ sí ọ̀pọ̀",
@@ -1499,6 +1499,16 @@
   "wm_radius": "Bí ó ṣe jìnnà tó ní àyíká, ní mítà",
   "wm_way": "Pẹ̀lú ọkọ̀ sí àwọn ibi mìíràn",
   "wm_why_place": "Ẹ tẹ ibi náà.",
-  "wm_why_radius": "Ẹ tẹ láti {from} dé {to} mítà."
+  "wm_why_radius": "Ẹ tẹ láti {from} dé {to} mítà.",
+  "wm_title_at": "Àwọn ẹnu ọ̀nà lórí àwòrán ilẹ̀",
+  "wm_rule_at": "Òbíríkítí náà ń fi bí ẹ̀rọ kan ṣe lè jìnnà sí ẹnu ọ̀nà rẹ̀ tó hàn. Ìdáhùn nìkan ni a ń tọ́jú, a kì í tọ́jú ibi tó wà láé.",
+  "wm_at_here": "Ẹnu ọ̀nà wà níbi tí mo dúró sí báyìí",
+  "wm_at_check": "Ṣàyẹ̀wò ibi tí ẹ̀rọ yìí wà",
+  "wm_at_failed": "A kò lè ka ibẹ̀ dáadáa. Ẹ dúró lẹ́gbẹ̀ẹ́ ẹnu ọ̀nà kí ẹ sì tún gbìyànjú, tàbí kí ẹ fi ọwọ́ gbé ẹnu ọ̀nà sórí àwòrán ilẹ̀.",
+  "wm_at_none": "Ẹ kọ́kọ́ gbé ẹnu ọ̀nà sórí àwòrán ilẹ̀.",
+  "wm_at_s_there": "Ní ẹnu ọ̀nà rẹ̀",
+  "wm_at_s_away": "Jọ̀wọ́ ṣàyẹ̀wò",
+  "wm_at_s_unsure": "Kò dájú",
+  "wm_at_s_none": "A kò tíì yẹ̀ ẹ́ wò"
  }
 }

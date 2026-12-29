@@ -18,8 +18,7 @@ import hashlib, hmac, json, secrets, time
 from datetime import datetime
 
 from contract.tools.validate_contract import uuid4
-from core import attendance as R, regions, checks as CK
-from core import attendance as R, regions
+from core import attend_place as DOOR, attendance as R, regions, checks as CK
 from people import common
 from people.common import EPOCH_DAY, NO_ZONE  # noqa: F401  (day numbers are counted from here)
 from services import billing
@@ -66,6 +65,8 @@ class Attendance:
         create table if not exists at_hours(merchant text, place text, day int, minutes int, kept_until real);
         create table if not exists at_names(member text primary key, name_ref text);
         create table if not exists at_id_keys(merchant text primary key, key_ref text);
+        create table if not exists at_doors(place text primary key, merchant text, lat int, lon int, radius_m int, set_by text, at real);
+        create table if not exists at_door_says(device_id text primary key, merchant text, says text, at real);
         create table if not exists at_seen(event_id text primary key);""")
 
     # ---- small helpers
@@ -138,6 +139,27 @@ class Attendance:
         """A lost or stolen door device: locked from the dashboard; what it sends afterwards is refused."""
         s._need_manager(merchant, by)
         s.db.execute("update at_devices set locked=1 where device_id=? and merchant=?", (device_id, merchant)); s._log(merchant, by, "door_device_locked", now=now); s.db.commit()
+
+    # ---- the door on LynkMap (link attend-map): the business's own place, never where anyone is
+    def set_door(s, merchant, place, by, at, radius_m=DOOR.START_M, now=None):
+        s._need_manager(merchant, by)
+        if s._place(place)["merchant"] != merchant: raise ValueError("no such place")
+        why = DOOR.door_problem(at, radius_m)
+        if why: raise ValueError(why)
+        s.db.execute("insert or replace into at_doors values(?,?,?,?,?,?,?)", (place, merchant, at[0], at[1], radius_m, by, _now(now))); s._log(merchant, by, "door_on_map", now=now); s.db.commit()
+    def door(s, place):
+        r = s.db.execute("select lat, lon, radius_m from at_doors where place=?", (place,)).fetchone()
+        return {"at": (r[0], r[1]), "radius_m": r[2]} if r else None
+    def door_device_says(s, device_id, says, now=None):
+        """The device worked the answer out itself; its position never arrives here. It is only a question to look at: check-ins go on."""
+        r = s.db.execute("select merchant, locked from at_devices where device_id=?", (device_id,)).fetchone()
+        if not r or r[1]: raise PermissionError("device_not_registered")
+        if says not in DOOR.SAYS: raise ValueError("there, away or unsure")
+        s.db.execute("insert or replace into at_door_says values(?,?,?,?)", (device_id, r[0], says, _now(now))); s.db.commit()
+    def door_devices_say(s, merchant, by):
+        """Each door device of the business with its last answer, or None when it was never checked."""
+        s._need_manager(merchant, by)
+        return [{"device_id": d, "place_id": p, "says": w, "at": a} for d, p, w, a in s.db.execute("select d.device_id, d.place, x.says, x.at from at_devices d left join at_door_says x on x.device_id=d.device_id where d.merchant=? and d.locked=0 order by d.device_id", (merchant,))]
 
     # ---- registration (once per person, by the manager)
     def sets_for(s, place):
@@ -249,7 +271,7 @@ class Attendance:
             people.append({"member_id": member, "set": set_name, "pin_check": pin_check(key, s.vault.get(pin_ref)), "idcn_check": idcn_check(key, member, s.vault.get(idcn_ref)), "blocked": state != "live", "lang": lang,
                            "open": (lambda o: {"record_id": o[0], "in_at": o[1]} if o else None)(s._open(member)),
                            "closed": (s.db.execute("select record_id from at_records where member=? and out_at is not null order by in_at desc limit 1", (member,)).fetchone() or [None])[0]})
-        return {"place_id": place, "key": key, "people": people, "checkers": s.checkers(place), "shift_end_min": pl["shift_end_min"]}
+        return {"place_id": place, "key": key, "people": people, "checkers": s.checkers(place), "shift_end_min": pl["shift_end_min"], "door": s.door(place)}
 
     # ---- records from the door
     def in_now(s, merchant):

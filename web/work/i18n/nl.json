@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "24bb118639e7243d6ced74cff3f271f0938ffafad3a91ef0368b7bc6c4b975d3",
+ "source_sha256": "9a1d94651efebf18413a701fa9a808ad15c167a3e76c1c7948eb16dc918b84da",
  "texts": {
   "agr_batches": "In bulk verstuurd",
   "agr_bulk": "Naar velen sturen",
@@ -1499,6 +1499,16 @@
   "wm_radius": "Hoe ver eromheen, in meters",
   "wm_way": "Met de auto naar de andere plekken",
   "wm_why_place": "Typ de plek.",
-  "wm_why_radius": "Typ {from} tot {to} meter."
+  "wm_why_radius": "Typ {from} tot {to} meter.",
+  "wm_title_at": "Deuren op de kaart",
+  "wm_rule_at": "De cirkel laat zien hoe ver een apparaat van zijn deur mag staan. Alleen het antwoord wordt bewaard, nooit waar het apparaat is.",
+  "wm_at_here": "De deur is waar ik nu sta",
+  "wm_at_check": "Controleren waar dit apparaat staat",
+  "wm_at_failed": "De plaats kon niet goed worden gelezen. Ga naast de deur staan en probeer het opnieuw, of zet de deur zelf op de kaart.",
+  "wm_at_none": "Zet eerst de deur op de kaart.",
+  "wm_at_s_there": "Bij zijn deur",
+  "wm_at_s_away": "Controleer",
+  "wm_at_s_unsure": "Niet zeker",
+  "wm_at_s_none": "Nog niet nagekeken"
  }
 }

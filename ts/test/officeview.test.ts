@@ -133,7 +133,7 @@ test("own apps start with a first step; the sample shows an app in use, a plan w
   // staff see what their role allows, and never the builder
   v.input("of:ow:who", "johnny"); assert.ok(!draw("ow_use").includes("Rate per hour")); assert.ok(!draw("ow_build").includes("of:ow:make")); assert.ok(draw("ow_spaces").includes("Shop floor") && !draw("ow_spaces").includes("Month end"));
   // a plan goes out and comes back in without a record
-  v.input("of:ow:who", "ana"); draw("ow_build"); const text = v.ow.X.plan(app); assert.ok(!text.includes("Water pump")); v.input("of:ow:f:p_text", text.replace(X.app(app)!.name, "Second desk")); v.act("of:ow:bring"); assert.equal(X.apps.length, 3); v.input("of:ow:f:p_text", "{}"); v.act("of:ow:bring"); assert.equal(X.apps.length, 3); draw("ow_build");
+  v.input("of:ow:who", "ana"); assert.match(draw("ow_build"), /data-copy/, "the plan is taken with the copy icon"); const text = v.ow.X.plan(app); assert.ok(!text.includes("Water pump")); v.input("of:ow:f:p_text", text.replace(X.app(app)!.name, "Second desk")); v.act("of:ow:bring"); assert.equal(X.apps.length, 3); v.input("of:ow:f:p_text", "{}"); v.act("of:ow:bring"); assert.equal(X.apps.length, 3); draw("ow_build");
 });
 test("own apps without a connection: a job is typed and moved on, waits on the device, goes in by itself, and a refused one says why", () => {
   const v = view(), draw = (): string => { const h = v.draw("lynkops", "ow_use"); assert.ok(!/MISSING:/.test(h), h.match(/MISSING:\w+/)?.[0]); return h; }; let on = true; (v.ow as unknown as { c: { online: () => boolean } }).c.online = () => on; v.draw("lynkops", "ow_build"); v.act("of:ow:sample"); v.input("of:ow:who", "johnny"); draw();

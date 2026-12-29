@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "24bb118639e7243d6ced74cff3f271f0938ffafad3a91ef0368b7bc6c4b975d3",
+ "source_sha256": "9a1d94651efebf18413a701fa9a808ad15c167a3e76c1c7948eb16dc918b84da",
  "texts": {
   "agr_batches": "一括送信の履歴",
   "agr_bulk": "多くの人に送信",
@@ -1499,6 +1499,16 @@
   "wm_radius": "周りの範囲（メートル）",
   "wm_way": "ほかの場所まで車で",
   "wm_why_place": "場所を入力してください。",
-  "wm_why_radius": "{from}から{to}メートルで入力してください。"
+  "wm_why_radius": "{from}から{to}メートルで入力してください。",
+  "wm_title_at": "地図上の入口",
+  "wm_rule_at": "円は、端末を入口からどこまで離して置けるかを示します。残すのは結果だけで、端末の場所は残しません。",
+  "wm_at_here": "今いる場所が入口です",
+  "wm_at_check": "この端末の場所を確認",
+  "wm_at_failed": "場所をうまく読み取れませんでした。入口のそばに立ってもう一度試すか、地図に手で入口を置いてください。",
+  "wm_at_none": "先に入口を地図に置いてください。",
+  "wm_at_s_there": "入口にあります",
+  "wm_at_s_away": "確認してください",
+  "wm_at_s_unsure": "確かではありません",
+  "wm_at_s_none": "まだ確認していません"
  }
 }

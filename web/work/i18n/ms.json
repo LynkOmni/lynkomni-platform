@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "24bb118639e7243d6ced74cff3f271f0938ffafad3a91ef0368b7bc6c4b975d3",
+ "source_sha256": "9a1d94651efebf18413a701fa9a808ad15c167a3e76c1c7948eb16dc918b84da",
  "texts": {
   "agr_batches": "Hantaran pukal",
   "agr_bulk": "Hantar kepada ramai",
@@ -1499,6 +1499,16 @@
   "wm_radius": "Sejauh mana di sekelilingnya, dalam meter",
   "wm_way": "Dengan kereta ke tempat lain",
   "wm_why_place": "Taip tempatnya.",
-  "wm_why_radius": "Taip {from} hingga {to} meter."
+  "wm_why_radius": "Taip {from} hingga {to} meter.",
+  "wm_title_at": "Pintu pada peta",
+  "wm_rule_at": "Bulatan menunjukkan sejauh mana dari pintunya sesuatu peranti boleh berada. Hanya jawapannya disimpan, bukan tempatnya.",
+  "wm_at_here": "Pintu ialah tempat saya berdiri sekarang",
+  "wm_at_check": "Semak tempat peranti ini",
+  "wm_at_failed": "Tempat itu tidak dapat dibaca dengan baik. Berdiri di sebelah pintu dan cuba lagi, atau letakkan pintu pada peta sendiri.",
+  "wm_at_none": "Letakkan pintu pada peta dahulu.",
+  "wm_at_s_there": "Di pintunya",
+  "wm_at_s_away": "Sila semak",
+  "wm_at_s_unsure": "Tidak pasti",
+  "wm_at_s_none": "Belum diperiksa"
  }
 }

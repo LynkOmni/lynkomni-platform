@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "24bb118639e7243d6ced74cff3f271f0938ffafad3a91ef0368b7bc6c4b975d3",
+ "source_sha256": "9a1d94651efebf18413a701fa9a808ad15c167a3e76c1c7948eb16dc918b84da",
  "texts": {
   "agr_batches": "Tömeges küldések",
   "agr_bulk": "Küldés sokaknak",
@@ -1499,6 +1499,16 @@
   "wm_radius": "Meddig ér körben, méterben",
   "wm_way": "Autóval a többi helyre",
   "wm_why_place": "Írja be a helyet.",
-  "wm_why_radius": "Írjon be {from} és {to} méter közötti számot."
+  "wm_why_radius": "Írjon be {from} és {to} méter közötti számot.",
+  "wm_title_at": "Ajtók a térképen",
+  "wm_rule_at": "A kör azt mutatja, milyen messze állhat egy eszköz az ajtajától. Csak a választ őrizzük meg, azt soha, hogy hol van.",
+  "wm_at_here": "Az ajtó ott van, ahol most állok",
+  "wm_at_check": "Annak ellenőrzése, hol áll ez az eszköz",
+  "wm_at_failed": "A helyet nem sikerült jól leolvasni. Álljon az ajtó mellé, és próbálja újra, vagy tegye az ajtót kézzel a térképre.",
+  "wm_at_none": "Először tegye az ajtót a térképre.",
+  "wm_at_s_there": "Az ajtajánál",
+  "wm_at_s_away": "Kérjük, ellenőrizze",
+  "wm_at_s_unsure": "Nem biztos",
+  "wm_at_s_none": "Még nem vizsgálták meg"
  }
 }

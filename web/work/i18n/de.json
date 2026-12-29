@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "24bb118639e7243d6ced74cff3f271f0938ffafad3a91ef0368b7bc6c4b975d3",
+ "source_sha256": "9a1d94651efebf18413a701fa9a808ad15c167a3e76c1c7948eb16dc918b84da",
  "texts": {
   "agr_batches": "Massenversand",
   "agr_bulk": "An viele senden",
@@ -1499,6 +1499,16 @@
   "wm_radius": "Wie weit rundherum, in Metern",
   "wm_way": "Mit dem Auto zu den anderen Orten",
   "wm_why_place": "Geben Sie den Ort ein.",
-  "wm_why_radius": "Geben Sie {from} bis {to} Meter ein."
+  "wm_why_radius": "Geben Sie {from} bis {to} Meter ein.",
+  "wm_title_at": "Türen auf der Karte",
+  "wm_rule_at": "Der Kreis zeigt, wie weit ein Gerät von seiner Tür entfernt stehen darf. Nur die Antwort wird behalten, nie der Standort des Geräts.",
+  "wm_at_here": "Die Tür ist da, wo ich gerade stehe",
+  "wm_at_check": "Prüfen, wo dieses Gerät steht",
+  "wm_at_failed": "Der Ort ließ sich nicht gut bestimmen. Stellen Sie sich neben die Tür und versuchen Sie es noch einmal, oder setzen Sie die Tür von Hand auf die Karte.",
+  "wm_at_none": "Setzen Sie zuerst die Tür auf die Karte.",
+  "wm_at_s_there": "An seiner Tür",
+  "wm_at_s_away": "Bitte prüfen",
+  "wm_at_s_unsure": "Nicht sicher",
+  "wm_at_s_none": "Noch nicht untersucht"
  }
 }

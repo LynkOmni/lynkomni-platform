@@ -16,6 +16,7 @@
   "dc_c_agent_here": "På din egen dator startar AI-verktyget det här kommandot själv.",
   "dc_c_batch_rule": "En begäran per rad. Hela filen kontrolleras först, och inget skickas så länge en rad är fel.",
   "dc_c_changes": "Gör ändringar",
+  "dc_c_code": "Kod",
   "dc_c_code_language": "Kodspråk",
   "dc_c_copied": "Kopierat",
   "dc_c_copy": "Kopiera",

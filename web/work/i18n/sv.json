@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "24bb118639e7243d6ced74cff3f271f0938ffafad3a91ef0368b7bc6c4b975d3",
+ "source_sha256": "9a1d94651efebf18413a701fa9a808ad15c167a3e76c1c7948eb16dc918b84da",
  "texts": {
   "agr_batches": "Massutskick",
   "agr_bulk": "Skicka till många",
@@ -1499,6 +1499,16 @@
   "wm_radius": "Hur långt runt om, i meter",
   "wm_way": "Med bil till de andra platserna",
   "wm_why_place": "Skriv platsen.",
-  "wm_why_radius": "Skriv {from} till {to} meter."
+  "wm_why_radius": "Skriv {from} till {to} meter.",
+  "wm_title_at": "Dörrar på kartan",
+  "wm_rule_at": "Cirkeln visar hur långt från sin dörr en enhet får stå. Bara svaret sparas, aldrig var enheten är.",
+  "wm_at_here": "Dörren är där jag står nu",
+  "wm_at_check": "Kontrollera var den här enheten står",
+  "wm_at_failed": "Platsen gick inte att läsa av tillräckligt bra. Ställ dig bredvid dörren och försök igen, eller sätt dörren på kartan för hand.",
+  "wm_at_none": "Sätt först dörren på kartan.",
+  "wm_at_s_there": "Vid sin dörr",
+  "wm_at_s_away": "Kontrollera",
+  "wm_at_s_unsure": "Inte säkert",
+  "wm_at_s_none": "Inte undersökt än"
  }
 }

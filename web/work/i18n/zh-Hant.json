@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "24bb118639e7243d6ced74cff3f271f0938ffafad3a91ef0368b7bc6c4b975d3",
+ "source_sha256": "9a1d94651efebf18413a701fa9a808ad15c167a3e76c1c7948eb16dc918b84da",
  "texts": {
   "agr_batches": "批次傳送記錄",
   "agr_bulk": "傳送給多人",
@@ -1499,6 +1499,16 @@
   "wm_radius": "周圍多遠（公尺）",
   "wm_way": "開車去其他地點",
   "wm_why_place": "請輸入地點。",
-  "wm_why_radius": "請輸入 {from} 到 {to} 公尺。"
+  "wm_why_radius": "請輸入 {from} 到 {to} 公尺。",
+  "wm_title_at": "地圖上的門",
+  "wm_rule_at": "圓圈表示裝置可以離門多遠。只保留結果，絕不保留裝置的位置。",
+  "wm_at_here": "門就在我現在站的地方",
+  "wm_at_check": "檢查此裝置在哪裡",
+  "wm_at_failed": "沒能準確讀取位置。請站到門旁再試一次，或手動把門放到地圖上。",
+  "wm_at_none": "請先把門放到地圖上。",
+  "wm_at_s_there": "在門口",
+  "wm_at_s_away": "請核查",
+  "wm_at_s_unsure": "不確定",
+  "wm_at_s_none": "尚未檢查"
  }
 }

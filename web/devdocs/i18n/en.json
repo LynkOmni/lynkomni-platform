@@ -16,6 +16,7 @@
   "dc_c_agent_here": "On your own computer, the AI tool starts this command by itself.",
   "dc_c_batch_rule": "One request a line. The whole file is checked first, and nothing is sent while a line is wrong.",
   "dc_c_changes": "Makes changes",
+  "dc_c_code": "Code",
   "dc_c_code_language": "Code language",
   "dc_c_copied": "Copied.",
   "dc_c_copy": "Copy",
