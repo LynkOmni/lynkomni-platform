@@ -149,7 +149,7 @@ class AdOutside:
         if bad: return None, bad, {}
         c = {**c, "groups": [{**g, "formats": [f for f in g["formats"] if F.FORMAT[f]["platform"] not in out.get(n, {})]} for n, g in enumerate(c["groups"])]}; gone = {f: x for f, x in gone.items() if not any(f in g["formats"] for g in c["groups"])}
         inside = inside and {"category": "other", "countries": c["groups"][0]["who"]["countries"], **inside, "start": c["start"], "end": c["end"]}
-        i, left = self.start(who, c["name"], brief, list(dict.fromkeys(f for g in c["groups"] for f in g["formats"])), c["total"], link=link, refused=refused, inside=inside, groups=c["groups"], days=[c["start"], c["end"]], shared=shared, button=button, pace=bool(c.get("pace") or c.get("busy")), busy=c.get("busy", []), booked=tuple(prices or ()), today=today, asks={**{f: c.get(f) for f in ("goal", "bid", "often", "about", "looks")}, "extras": extras, "lead": dict(lead) if lead else None})
+        i, left = self.start(who, c["name"], brief, list(dict.fromkeys(f for g in c["groups"] for f in g["formats"])), c["total"], link=link, refused=refused, inside=inside, groups=c["groups"], days=[c["start"], c["end"]], shared=shared, button=button, pace=bool(c.get("pace") or c.get("busy")), busy=c.get("busy", []), booked=tuple(prices or ()), today=today, asks={**{f: c.get(f) for f in ("goal", "bid", "often", "about", "looks", "without")}, "extras": extras, "lead": dict(lead) if lead else None})
         if i:
             self.stops.hold(i); x = self.camps[i]; self.booked.begin(i, seen if prices else {}); known = L.base(self._runs(x["org"]), today_ := int(time.time()) // 86400 if today is None else today)
             x.update(goal=c["goal"], end=c["end"], known=known, guess=L.guess(known, Q.split(c["total"], {k: r["has"] or r["asked"] or 0 for k, r in x["reach"].p.items()}), c["end"] - today_ + 1))
@@ -220,7 +220,7 @@ class AdOutside:
         test runs, fixed now. Returns (its id, what is wrong); nothing starts unless both can."""
         org = self._org(who); o = self._row(org); today = int(time.time()) // 86400 if today is None else today
         arms = [{"link": "", "inside": None, "groups": c["groups"], **x} for x in (a, b)]
-        said = [{"words": x["brief"]["words"].get("text"), "headline": x["brief"]["words"].get("headline"), "files": x["brief"]["files"], "link": x["link"], "places": [g["formats"] for g in x["groups"]], "hours": [g["hours"] for g in x["groups"]], "who": [g["who"] for g in x["groups"]], "bid": x.get("bid", c.get("bid"))} for x in arms]
+        said = [{"words": x["brief"]["words"].get("text"), "headline": x["brief"]["words"].get("headline"), "files": x["brief"]["files"], "link": x["link"], "places": [[g["formats"] for g in x["groups"]], x.get("without")], "hours": [g["hours"] for g in x["groups"]], "who": [g["who"] for g in x["groups"]], "bid": x.get("bid", c.get("bid"))} for x in arms]
         bad = [] if len(L.differs(*said)) == 1 else [[-1, "test", "one"]]
         if not L.T["days"][0] <= days <= min(L.T["days"][1], c["end"] - c["start"] + 1): bad.append([-1, "test", "days"])
         money = Q.split(c["total"], {0: 1, 1: 1}); bad += [x for x in K.problems({**c, "total": min(money.values())}, today)]
@@ -233,7 +233,7 @@ class AdOutside:
         if bad: return None, bad
         ids = []
         try:
-            for k, x in enumerate(arms): ids.append(self.campaign(who, {**c, "name": f"{c['name']} {'AB'[k]}", "total": money[k], "groups": x["groups"], **({"bid": x["bid"]} if "bid" in x else {})}, x["brief"], x["link"], inside=x["inside"], today=today, lead=x.get("lead"))[0])
+            for k, x in enumerate(arms): ids.append(self.campaign(who, {**c, "name": f"{c['name']} {'AB'[k]}", "total": money[k], "groups": x["groups"], **({"bid": x["bid"]} if "bid" in x else {}), "without": x.get("without")}, x["brief"], x["link"], inside=x["inside"], today=today, lead=x.get("lead"))[0])
         except ValueError:
             for i in ids: self.stop(who, i)                                            # never half a test
             raise

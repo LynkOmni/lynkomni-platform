@@ -2,7 +2,7 @@
 runs (LynkAds, EVERY OPTION piece 2), on core/ad_change.py. Nothing is sent anywhere while one platform could not take it."""
 import time
 
-from core import ad_change as G, ad_choices as CH, ad_formats as F
+from core import ad_change as G, ad_choices as CH, ad_extras as X, ad_formats as F
 from core.ad_campaign import platform_of
 
 
@@ -66,6 +66,16 @@ class AdChange:
         """On LynkOmni a person looks at the new words, and the old ones go on showing until then."""
         text = (brief["words"].get("text") or [""])[0]; c["inside"]["words"] = {lang: text for lang in c["inside"]["words"]}
         for n in self.x.world["lynkomni"].camps[c["refs"][k]]["ads"]: self.x.p.ad_sales.words(c["who"], n, dict(c["inside"]["words"]))
+
+    def leave_word(self, who, i, k, word):
+        """A search that does not suit the ad is left out from now on, where the platform has such a list and the ad has search words. "" or why not."""
+        x = self.x; c = x.control._here(who, i); f = {"google": "g_words", "microsoft": "m_words"}.get(platform_of(k)); ex = c.get("extras") or {}
+        if x.control._may(who, "start") != "yes": raise PermissionError("role")
+        if k not in c["refs"] or not c["reach"]._live(k): return "over"
+        if not f or f not in ex: return "words"
+        new = [*dict.fromkeys([*ex.get(f"{f}_no", []), word])]
+        if bad := X.wrong(f"{f}_no", new, {"link": c["link"]}, ex): return bad[0]
+        x.extras.begin(c, {**ex, f"{f}_no": new}); x.steady.due(i, k); x.control._keep(c["org"], who, "words", i, 0, 1); x._log("adchange.word_out", campaign=i, platform=k); x.turn(i); return ""
 
     # ---- many at once: first shown, then done
     def replace(self, who, a, b, ids, go=False, today=None):

@@ -114,7 +114,7 @@ class AdButton:
     def asks(self, c, k):
         """What an advert carries for the platform about its areas."""
         b = c.get("button"); s = b and b["sent"].get(K.platform_of(k))
-        if not s: return {}
+        if not s: return {"without": list(w)} if (w := (c.get("without") or {}).get(K.platform_of(k))) else {}                      # one place less, in one half of a test
         return {"places": s["places"], "at": {a["id"]: a["stream"] for a in self.list if a["side"] == "in"}, "small": [p for p in b["small"] if p in s["places"]]} if K.platform_of(k) == "lynkomni" else {"without": list(s["without"])}
 
     def differs(self, c, k, a):

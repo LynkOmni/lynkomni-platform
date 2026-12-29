@@ -51,6 +51,12 @@ class Change(Base):
         self.assertEqual(self.x.changes.mail("una", "week", ["zed"]), ["team"]); self.assertEqual(self.x.changes.mail("una", "day", []), ["every", "nobody"]); i = self.ad(("meta_feed",)); self.assertEqual(self.x.changes.mail("una", "week", ["una"]), [])
         org = self.x._org("una"); self.x.changes.mails[org]["last"] = 101; self.assertEqual(self.x.changes.mail_day(org, 102), [])                                       # a new week, and no ad ran in it; self.x.changes.mails[org]["last"] = 101; self.x.day(i, 103); self.assertEqual(self.x.changes.mail_day(org, 110), ["una"]); self.assertEqual(self.x.changes.mail_day(org, 110), []); self.x.changes.mail("una", None); self.assertEqual(self.x.changes.mail_day(org, 200), [])
 
+    def test_a_search_is_left_out_and_a_test_with_one_place_less(self):
+        i, bad, _ = self.x.campaign("una", {"name": "Bread", "goal": "visits", "total": 60_000, "start": 100, "end": 106, "groups": [{"formats": ["meta_feed", "google_search"], "weight": 1, "hours": [], "who": {"countries": ["RW"]}}]}, PIC, PAGE, today=100, now=100 * 86_400, extras={"g_words": ["fresh bread"]}); self.assertEqual(bad, [])
+        self.assertEqual([self.x.changes.leave_word("una", i, k, "bread jobs") for k in ("google", "google", "meta")], ["", "", "words"]); self.assertEqual(self.sent(i, "google")["extras"], {"g_words": ["fresh bread"], "g_words_no": ["bread jobs"]})
+        c = {"name": "Bread", "goal": "visits", "total": 60_000, "start": 100, "end": 113, "groups": [{"formats": ["meta_feed"], "weight": 1, "hours": [], "who": {"countries": ["RW"]}}]}; t, bad = self.x.test("una", c, {"brief": PIC}, {"brief": PIC, "without": {"meta": ["meta:instagram"]}}, 14, today=100)
+        self.assertEqual((bad, self.x.tests[t]["part"]), ([], "places")); a, b = self.x.tests[t]["arms"]; self.assertEqual(("without" in self.sent(a, "meta"), self.sent(b, "meta")["without"]), (False, ["meta:instagram"]))
+
     def test_a_test_of_two_bids_and_of_two_photos(self):
         c = {"name": "Bread", "goal": "visits", "total": 60_000, "start": 100, "end": 113, "groups": [{"formats": ["meta_feed"], "weight": 1, "hours": [], "who": {"countries": ["RW"]}}]}
         t, bad = self.x.test("una", c, {"brief": PIC, "bid": {"how": "each", "n": 100}}, {"brief": PIC, "bid": {"how": "each", "n": 200}}, 14, today=100); self.assertEqual(bad, []); self.assertEqual(self.x.tests[t]["part"], "bid"); i, j = self.x.tests[t]["arms"]; self.assertEqual((self.sent(i, "meta")["bid"]["n"], self.sent(j, "meta")["bid"]["n"]), (100, 200))

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-YVfoU4uRa3ALUGkH7POxgLtUQ9NJWtvqPanCBs04+SE=' 'sha256-yH9+MFGcAdkQdpKKrF/2HerjaD/mYg2+FILCtgPM2jc='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-XRCq53CbkREBme6BVpcbSr8UGLQ/Dk1kib//eKNImkU=' 'sha256-yH9+MFGcAdkQdpKKrF/2HerjaD/mYg2+FILCtgPM2jc='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Business App on LynkMobile</title>
 <meta name="description" content="Interactive emulator of the LynkOmni Business app on a phone or tablet: getting in, selling with every payment method, stock, chats, every Business section and setting, agent point, restaurant and invoice-only businesses, online and offline on sandbox providers.">
@@ -33100,7 +33100,7 @@ class AdChangePage {
         if (this.at !== id)
             return `<p class="sv-btns">${this.btn(L, "o_ch_open", "adp_ch_one")}</p>`;
         return `<section class="ad-edit" aria-label="${esc(t("adp_ch_one"))}"><h3>${esc(t("adp_ch_one"))}</h3><p class="sv-note">${esc(t("adp_ch_one_h"))}</p><label class="sv-field" for="adChText"><span>${esc(t("adp_words"))}</span><textarea id="adChText" rows="2" data-in="adp:o_ch_text" data-draft="adp:o_ch_text" placeholder="${esc(t("adp_x_bread"))}">${esc(this.text)}</textarea></label>${this.field(L, "adChHead", t("adp_o_head"), "head", this.head, t("adp_x_bread"))}
-      <label class="sv-field" for="adChLast"><span>${esc(t("adp_last"))}</span><input class="text" type="date" id="adChLast" data-in="adp:o_ch_last" value="${esc(this.last)}" autocomplete="off"></label>
+      <label class="sv-field" for="adChLast"><span>${esc(t("adp_last"))}</span><input class="text" type="date" id="adChLast" data-in="adp:o_ch_last" placeholder="" value="${esc(this.last)}" autocomplete="off"></label>
       ${photo ? `<label class="ad-tick" for="adChPhoto"><input type="checkbox" id="adChPhoto" data-act="adp:o_ch_photo"${this.again ? " checked" : ""}><span>${esc(t("adp_ch_photo"))}</span></label>${this.again ? this.studio.html(L) : ""}` : ""}<p class="sv-btns">${this.btn(L, "o_ch_send", "adp_ch_send", true)}${this.btn(L, "o_ch_close", "adp_ch_close")}</p></section>`;
     }
     becomes(L, ads) {
