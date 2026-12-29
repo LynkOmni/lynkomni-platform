@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-Wu1DOnu8hKLBwLbfqjtlmelhgpQD4ibm2fMl2WfZdXw='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-Azu/rIVtgXb95sa4NQSIfjCzZxvLeH88bPa5rEaWYAQ='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkBooking Ticket Checker</title>
 <meta name="description" content="Interactive emulator of the phone at the door with LynkBooking: sign in with your own PIN, scan a ticket or type its code, and see at once whether to let the guests in. A ticket lets in once, and it works with no internet.">
@@ -10833,6 +10833,10 @@ class LiveLine {
     setFares(route, from, upto, by) { const r = this.routes.get(route); if (!this.may(by, "set_up"))
         return lnNo("not_allowed"); if (!r || !this.fareOk(r.stops.length, upto) || from < this.now())
         return lnNo("fare"); r.fares = [...r.fares.filter((f) => f.from !== from), { from, upto: [...upto] }].sort((a, b) => a.from - b.from); return { ok: true }; }
+    setPass(route, trips, pays, by) { const r = this.routes.get(route); if (!this.may(by, "set_up"))
+        return lnNo("not_allowed"); if (!r)
+        return lnNo("no_route"); if (trips !== 0 && (!lnWhole(trips, 2) || trips > 100 || !lnWhole(pays, 1) || pays >= trips))
+        return lnNo("not_whole"); r.rules = { ...r.rules, pass: trips ? { trips, pays } : null }; return { ok: true }; }
     addVehicle(v, by) { if (!this.may(by, "set_up"))
         return lnNo("not_allowed"); if (!v.seats.length || new Set(v.seats.map((s) => s.no)).size !== v.seats.length)
         return lnNo("seats"); if (!v.lift && v.seats.some((s) => s.kind === "wheelchair"))
@@ -11121,7 +11125,7 @@ class LiveLine {
         this.note("moved", ticket, by);
         return { ok: true, id, code: this.newCode(n) };
     }
-    onTop(ticket) { const t = this.tickets.get(ticket); return bkShare(t.price, this.route(this.trips.get(t.trip)).rules.moved_bp); }
+    onTop(ticket) { const t = this.tickets.get(ticket); return bkShare(t.worth || t.price, this.route(this.trips.get(t.trip)).rules.moved_bp); }
     swap(trip, vehicle, by, from = 0) {
         const t = this.trips.get(trip), v = this.vehicles.get(vehicle);
         if (!this.may(by, "desk"))
@@ -11187,6 +11191,7 @@ class LiveLine {
         this.trips = map(x.trips.map((t) => ({ ...t, closed: new Set(t.closed), left: new Map(Object.entries(t.left ?? {}).map(([k, v]) => [Number(k), v])) })));
         this.tickets.clear();
         this.orders = map(x.orders);
+        this.passes = map(x.passes ?? []);
         for (const m of [this.on, this.keys, this.codes, this.by_trip, this.by_customer, this.seen_full])
             m.clear();
         this.held.clear();
