@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-I8qTCluf1O5OiowI66thfO8y7OmAWhTKT8UrijxwtfE='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-mjmSNo9AjrtvlCLhexBUzCZqp8l36FV2EKqEZ8+0hv4='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkMarket Shop Page</title>
 <meta name="description" content="Interactive emulator of LynkMarket and a shop page on a person's own phone (shop.lynkomni.com): every category a shop offers, search and filters, one item, comparing up to four items with the price for their size, a basket for each shop, pickup or delivery with the full amount before paying, then the payment. A payment counts only when the provider confirms it. Sample data, sandbox partners, test money only.">
@@ -14358,7 +14358,7 @@ function mvPick(all, s) {
     const light = all.map((r, i) => ({ id: String(i).padStart(5, "0"), stars: r.stars, at: r.at ?? Number.MAX_SAFE_INTEGER - i, pictures: r.shown.length }));
     return mtPick(light, s.sort, s.stars, s.pics).map((id) => all[Number(id)]);
 }
-const mvBox = (id, label, hint, value, field, most, o) => `<div class="mk-find"><label for="${id}">${o.esc(o.t(label))}</label><textarea id="${id}" rows="3" maxlength="${most}" data-must dir="auto" placeholder="${o.esc(o.t(hint))}" data-in="mk:${field}">${o.esc(value)}</textarea></div>`;
+const mvBox = (id, label, hint, value, field, most, o, of) => `<div class="mk-find"><label for="${id}">${o.esc(o.t(label))}</label><textarea id="${id}" rows="3" maxlength="${most}" data-must dir="auto" placeholder="${o.esc(o.t(hint))}" data-in="mk:${field}" data-draft="market:${field}:${o.esc(of)}">${o.esc(value)}</textarea></div>`;
 const mvBad = (text, kind, id, tried, o) => { const no = tried ? mtWordsProblem(text, kind) : null; return no ? noticeHtml(o.t, { level: "error", text: o.t(no === "contact_details" ? "mk_no_contact" : "mk_need"), field: id, how: o.t(no === "contact_details" ? "mk_no_contact_how" : "mko_q_short") }) : ""; };
 const mvQuestions = (key, cloud, s) => {
     const all = [...(s.asked[key] ?? []), ...cloud].filter((q) => !s.gone.includes(q.id)).map((q) => ({ ...q, answers: [...q.answers.filter((a) => !s.gone.includes(a.id)), ...(s.answered[q.id] && !s.gone.includes(`mine-${q.id}`) ? [{ id: `mine-${q.id}`, by: "buyer", text: s.answered[q.id], at: 0, mine: true }] : [])] }));
@@ -14369,9 +14369,9 @@ function mvTalkHtml(key, cloud, s0, online, o) {
     const report = (id) => `<details class="mk-report"><summary>${esc(t("mko_q_report"))}</summary><div class="mk-help" data-order="fixed" data-why="most_used">${MARKET.talk.report_reasons.map((r) => `<button type="button" class="${o.btn.secondary}" data-act="mk:v_report:${esc(id)}~${r}"${off}>${esc(t(MV_WHY[r]))}</button>`).join("")}</div></details>`;
     const own = (id, mine) => (mine ? `<button type="button" class="mk-plainbtn" data-act="mk:v_back:${esc(id)}">${esc(t("mk_remove"))}</button>` : report(id));
     const q = (x) => `<li class="mk-q1"><p class="mk-lname" dir="auto">${esc(x.text)}</p>${x.answers.map((a) => `<div class="mk-a1"><p dir="auto">${esc(a.text)}</p><p class="mk-sub">${a.by === "shop" ? o.icon("ui-home") : o.icon("ui-check")}<span>${esc(t(a.by === "shop" ? "mko_q_shop" : "mko_q_buyer"))}</span></p>${own(a.id, a.mine)}</div>`).join("")}
-    ${x.may && !s.answered[x.id] ? (s.open === x.id ? `<div data-form>${mvBox("mkA", "mko_q_answer", "hint_answer", s.answer, "v_answer", MARKET.talk.answer.longest, o)}${mvBad(s.answer, "answer", "mkA", s.tried, o)}<button type="button" class="${o.btn.primary}" data-send data-act="mk:v_say:${esc(x.id)}"${off}>${esc(t("mko_q_publish"))}</button></div>` : `<button type="button" class="${o.btn.secondary}" data-act="mk:v_open:${esc(x.id)}">${esc(t("mko_q_answer"))}</button>`) : ""}${own(x.id, x.mine)}</li>`;
+    ${x.may && !s.answered[x.id] ? (s.open === x.id ? `<div data-form>${mvBox("mkA", "mko_q_answer", "hint_answer", s.answer, "v_answer", MARKET.talk.answer.longest, o, x.id)}${mvBad(s.answer, "answer", "mkA", s.tried, o)}<button type="button" class="${o.btn.primary}" data-send data-act="mk:v_say:${esc(x.id)}"${off}>${esc(t("mko_q_publish"))}</button></div>` : `<button type="button" class="${o.btn.secondary}" data-act="mk:v_open:${esc(x.id)}">${esc(t("mko_q_answer"))}</button>`) : ""}${own(x.id, x.mine)}</li>`;
     return `<section class="mk-talk"><h2>${esc(t("mko_q_title"))}</h2>${s.told ? noticeHtml(t, { level: "success", text: t(s.told) }) : ""}${list.length ? `<ul data-order="fixed" data-why="time_size">${list.map(q).join("")}</ul>` : `<p class="mk-sub">${esc(t("mko_q_none"))}</p>`}${all.length > list.length ? `<button type="button" class="${o.btn.secondary}" data-act="mk:v_all">${esc(`${t("mko_q_all")} (${o.num(all.length)})`)}</button>` : ""}
-    <details class="mk-tools"${s.text || s.tried ? " open" : ""}><summary>${esc(t("mko_q_ask"))}</summary><div data-form>${mvBox("mkAsk", "mko_q_ask", "mk_h_q_hint", s.text, "v_text", MARKET.talk.question.longest, o)}${s.open ? "" : mvBad(s.text, "question", "mkAsk", s.tried, o)}<label class="mk-tick"><input type="checkbox" data-act="toggle:mk:v_tell"${s.tell ? " checked" : ""}><span>${esc(t("mko_q_tell"))}</span></label><button type="button" class="${o.btn.primary}" data-send data-act="mk:v_ask"${off}>${esc(t("mko_q_publish"))}</button><p class="mk-note">${esc(t("mko_q_note"))}</p></div></details></section>`;
+    <details class="mk-tools"${s.text || s.tried ? " open" : ""}><summary>${esc(t("mko_q_ask"))}</summary><div data-form>${mvBox("mkAsk", "mko_q_ask", "mk_h_q_hint", s.text, "v_text", MARKET.talk.question.longest, o, key)}${s.open ? "" : mvBad(s.text, "question", "mkAsk", s.tried, o)}<label class="mk-tick"><input type="checkbox" data-act="toggle:mk:v_tell"${s.tell ? " checked" : ""}><span>${esc(t("mko_q_tell"))}</span></label><button type="button" class="${o.btn.primary}" data-send data-act="mk:v_ask"${off}>${esc(t("mko_q_publish"))}</button><p class="mk-note">${esc(t("mko_q_note"))}</p></div></details></section>`;
 }
 function mvTap(s, what, v, key, online, now, id) {
     if (!what.startsWith("v_"))
@@ -14490,13 +14490,13 @@ const miChange = (step, pay, paid, total) => (!WISH.change_steps.includes(step) 
 
 
 
-const MX = MARKET.helps;
+const MX_RULES = MARKET.helps;
 function mxSuggest(listings, typed, labels = {}) {
     const asked = mkWords([...typed].slice(0, MARKET.find.longest_query).join("")).slice(0, MARKET.find.most_words), n = asked.reduce((a, w) => a + [...w].length, 0);
-    if (!asked.length || (n < MX.suggest_from_letters && !asked.some(mkJoined)))
+    if (!asked.length || (n < MX_RULES.suggest_from_letters && !asked.some(mkJoined)))
         return [];
     const on = listings.filter((x) => mkShown(x) && x.in_stock), low = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
-    const out = [...new Set(on.map((x) => x.category))].filter((c) => Object.hasOwn(labels, c)).map((c) => ({ c, f: mkFit(labels[c], asked) })).filter((x) => x.f).sort((a, b) => b.f - a.f || low(a.c, b.c)).slice(0, MX.suggest_categories).map(({ c }) => ({ kind: "category", id: c, text: labels[c] }));
+    const out = [...new Set(on.map((x) => x.category))].filter((c) => Object.hasOwn(labels, c)).map((c) => ({ c, f: mkFit(labels[c], asked) })).filter((x) => x.f).sort((a, b) => b.f - a.f || low(a.c, b.c)).slice(0, MX_RULES.suggest_categories).map(({ c }) => ({ kind: "category", id: c, text: labels[c] }));
     const had = new Set();
     for (const { x, text } of on.map((x) => { const text = x.title || x.name; return { x, text, f: mkFit(text, asked) }; }).filter((y) => y.f).sort((a, b) => b.f - a.f || b.x.listed - a.x.listed || low(a.x.id, b.x.id))) {
         const key = mkWords(text).join(" ");
@@ -14504,7 +14504,7 @@ function mxSuggest(listings, typed, labels = {}) {
             continue; // two shops with the same item: said once
         had.add(key);
         out.push({ kind: "item", id: x.id, text });
-        if (out.length === MX.suggest_most)
+        if (out.length === MX_RULES.suggest_most)
             break;
     }
     return out;
@@ -14513,7 +14513,7 @@ function mxGoesProblem(listings, item, ids) {
     const own = new Map(listings.map((x) => [x.id, x])), x = own.get(item);
     if (!x || ids.some((i) => !own.has(i)))
         return "unknown";
-    if (ids.length > MX.goes_most)
+    if (ids.length > MX_RULES.goes_most)
         return "most";
     if (new Set(ids).size !== ids.length || ids.some((i) => i === item || (x.group && own.get(i).group === x.group)))
         return "same";
