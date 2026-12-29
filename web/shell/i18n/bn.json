@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "7a498de23be73b95efadfa14c459cf226327e16974f2b3bf3c6fae25aa5bab26",
+ "source_sha256": "fdb78589612b5d24dfbcc5beb8f71b16c88c5b7c48dc96a0dfb7558482a875fe",
  "texts": {
   "account_menu": "অ্যাকাউন্ট",
   "action_add": "প্রথমটি যোগ করুন",
@@ -247,6 +247,9 @@
   "emk_em_school_staff_phone": "স্কুল কর্মীদের অ্যাপ",
   "emk_em_sentry_control_room": "নিয়ন্ত্রণ কক্ষ",
   "emk_em_station_attendant": "স্টেশন কর্মী অ্যাপ",
+  "emk_em_station_delivery": "স্টেশন ডেলিভারি অ্যাপ",
+  "emk_em_station_network": "স্টেশন নেটওয়ার্ক অ্যাপ",
+  "emk_em_station_price_sign": "দামের বোর্ড অ্যাপ",
   "emk_em_station_tanks": "স্টেশন ট্যাঙ্ক অ্যাপ",
   "emk_em_station_till": "স্টেশন কাউন্টার অ্যাপ",
   "emk_em_stock_scanner": "স্টক স্ক্যানার",

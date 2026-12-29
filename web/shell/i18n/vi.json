@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "7a498de23be73b95efadfa14c459cf226327e16974f2b3bf3c6fae25aa5bab26",
+ "source_sha256": "fdb78589612b5d24dfbcc5beb8f71b16c88c5b7c48dc96a0dfb7558482a875fe",
  "texts": {
   "account_menu": "Tài khoản",
   "action_add": "Thêm mục đầu tiên",
@@ -247,6 +247,9 @@
   "emk_em_school_staff_phone": "Ứng dụng nhân viên trường",
   "emk_em_sentry_control_room": "Phòng điều khiển",
   "emk_em_station_attendant": "Ứng dụng nhân viên bơm",
+  "emk_em_station_delivery": "Ứng dụng giao hàng của trạm",
+  "emk_em_station_network": "Ứng dụng mạng lưới trạm",
+  "emk_em_station_price_sign": "Ứng dụng bảng giá",
   "emk_em_station_tanks": "Ứng dụng bể chứa trạm",
   "emk_em_station_till": "Ứng dụng quầy trạm",
   "emk_em_stock_scanner": "Máy quét kho",

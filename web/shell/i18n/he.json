@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "7a498de23be73b95efadfa14c459cf226327e16974f2b3bf3c6fae25aa5bab26",
+ "source_sha256": "fdb78589612b5d24dfbcc5beb8f71b16c88c5b7c48dc96a0dfb7558482a875fe",
  "texts": {
   "account_menu": "חשבון",
   "action_add": "הוסיפו את הראשון",
@@ -247,6 +247,9 @@
   "emk_em_school_staff_phone": "אפליקציית צוות בית הספר",
   "emk_em_sentry_control_room": "חדר בקרה",
   "emk_em_station_attendant": "אפליקציית המתדלק",
+  "emk_em_station_delivery": "אפליקציית משלוחי התחנה",
+  "emk_em_station_network": "אפליקציית רשת התחנות",
+  "emk_em_station_price_sign": "אפליקציית שלט המחירים",
   "emk_em_station_tanks": "אפליקציית מכלי התחנה",
   "emk_em_station_till": "אפליקציית קופת התחנה",
   "emk_em_stock_scanner": "סורק מלאי",

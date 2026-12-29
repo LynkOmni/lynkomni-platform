@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "7a498de23be73b95efadfa14c459cf226327e16974f2b3bf3c6fae25aa5bab26",
+ "source_sha256": "fdb78589612b5d24dfbcc5beb8f71b16c88c5b7c48dc96a0dfb7558482a875fe",
  "texts": {
   "account_menu": "መለያ",
   "action_add": "የመጀመሪያውን ያክሉ",
@@ -247,6 +247,9 @@
   "emk_em_school_staff_phone": "የትምህርት ቤት ሠራተኞች መተግበሪያ",
   "emk_em_sentry_control_room": "መቆጣጠሪያ ክፍል",
   "emk_em_station_attendant": "የማደያ ሠራተኛ መተግበሪያ",
+  "emk_em_station_delivery": "የማደያ ማድረሻ መተግበሪያ",
+  "emk_em_station_network": "የማደያዎች አውታረ መረብ መተግበሪያ",
+  "emk_em_station_price_sign": "የዋጋ ሰሌዳ መተግበሪያ",
   "emk_em_station_tanks": "የማደያ ታንከሮች መተግበሪያ",
   "emk_em_station_till": "የማደያ ካሸር መተግበሪያ",
   "emk_em_stock_scanner": "የክምችት ስካነር",

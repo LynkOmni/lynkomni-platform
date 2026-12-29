@@ -143,7 +143,7 @@ function act(a: string): void {
 }
 /** Dealers set their own prices: a price for our own stations never reaches them. */
 function send(): void {
-  const live = BR[0]!.station.live[F.grade]!, n = fuReadPrice(F.price, decimals() + 3, S.lang, live); if (!n) { F.msg = t("ga_bad_amount"); F.how = t("fd_type_again"); return; } if (fuFarPrice(n, live) && F.sure !== n) { F.sure = n; F.msg = t("fu_far_price", { price: fvPer(V, live, "litre") }); F.how = t("fu_far_how"); return; }
+  const live = BR[0]!.station.live[F.grade]!, n = fuReadPrice(F.price, decimals() + 3, S.lang, live); if (!n) { F.msg = t("fu_w_price"); F.how = t("fd_type_again"); return; } if (fuFarPrice(n, live) && F.sure !== n) { F.sure = n; F.msg = t("fu_far_price", { price: fvPer(V, live, "litre") }); F.how = t("fu_far_how"); return; }
   const to = BR.filter((b) => !F.own || b.kind !== "dealer").map((b) => b.station.s.id), id = `net-${now()}-${F.grade}`; NET.price(id, F.grade, n, now(), me(), to); SENT = { id, to }; F.price = ""; const late = NET.without(id).filter((x) => to.includes(x)).length;
   F.done = [t("fu_n_sent", { n: num(to.length - late, 0) }), late ? t("fu_n_later", { n: num(late, 0) }) : ""].filter(Boolean).join(". ");
 }

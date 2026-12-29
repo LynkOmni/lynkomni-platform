@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "7a498de23be73b95efadfa14c459cf226327e16974f2b3bf3c6fae25aa5bab26",
+ "source_sha256": "fdb78589612b5d24dfbcc5beb8f71b16c88c5b7c48dc96a0dfb7558482a875fe",
  "texts": {
   "account_menu": "I-akhawunti",
   "action_add": "Engeza eyokuqala",
@@ -247,6 +247,9 @@
   "emk_em_school_staff_phone": "I-app yabasebenzi besikole",
   "emk_em_sentry_control_room": "Igumbi lokulawula",
   "emk_em_station_attendant": "Uhlelo lomsebenzi wesiteshi",
+  "emk_em_station_delivery": "Uhlelo lokulethwa lwesiteshi",
+  "emk_em_station_network": "Uhlelo lwenethiwekhi yeziteshi",
+  "emk_em_station_price_sign": "Uhlelo lwebhodi lamanani",
   "emk_em_station_tanks": "Uhlelo lwamathangi esiteshi",
   "emk_em_station_till": "Uhlelo lwekhawunta yesiteshi",
   "emk_em_stock_scanner": "Isithwebuli sesitoko",

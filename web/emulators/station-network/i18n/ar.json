@@ -1,0 +1,11 @@
+{
+ "dir": "rtl",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "ar",
+ "native": "العربية",
+ "source_sha256": "f33e586d5557646bc3d19a47daf1a2c18ef549398c422a9ab365846ac47dade4",
+ "texts": {
+  "title": "شبكة LynkStation"
+ }
+}

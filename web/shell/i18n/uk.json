@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "uk",
  "native": "Українська",
- "source_sha256": "7a498de23be73b95efadfa14c459cf226327e16974f2b3bf3c6fae25aa5bab26",
+ "source_sha256": "fdb78589612b5d24dfbcc5beb8f71b16c88c5b7c48dc96a0dfb7558482a875fe",
  "texts": {
   "account_menu": "Акаунт",
   "action_add": "Додати перший",
@@ -247,6 +247,9 @@
   "emk_em_school_staff_phone": "Застосунок працівників школи",
   "emk_em_sentry_control_room": "Пульт охорони",
   "emk_em_station_attendant": "Застосунок заправника",
+  "emk_em_station_delivery": "Застосунок доставки станції",
+  "emk_em_station_network": "Застосунок мережі станцій",
+  "emk_em_station_price_sign": "Застосунок табло цін",
   "emk_em_station_tanks": "Застосунок резервуарів станції",
   "emk_em_station_till": "Застосунок каси станції",
   "emk_em_stock_scanner": "Складський сканер",

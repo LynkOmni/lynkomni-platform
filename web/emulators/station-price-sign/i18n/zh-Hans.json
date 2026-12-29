@@ -1,0 +1,11 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "zh-Hans",
+ "native": "简体中文",
+ "source_sha256": "470a504104a3acfa14445952f653491e424076431fabe52553b642d87667f347",
+ "texts": {
+  "title": "LynkStation 价格牌"
+ }
+}

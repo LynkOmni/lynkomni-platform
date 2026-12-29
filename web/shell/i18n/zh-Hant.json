@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "7a498de23be73b95efadfa14c459cf226327e16974f2b3bf3c6fae25aa5bab26",
+ "source_sha256": "fdb78589612b5d24dfbcc5beb8f71b16c88c5b7c48dc96a0dfb7558482a875fe",
  "texts": {
   "account_menu": "帳戶",
   "action_add": "新增第一個",
@@ -247,6 +247,9 @@
   "emk_em_school_staff_phone": "學校教職員應用程式",
   "emk_em_sentry_control_room": "控制室",
   "emk_em_station_attendant": "加油員應用程式",
+  "emk_em_station_delivery": "加油站配送應用程式",
+  "emk_em_station_network": "加油站網路應用程式",
+  "emk_em_station_price_sign": "價格牌應用程式",
   "emk_em_station_tanks": "加油站油槽應用程式",
   "emk_em_station_till": "加油站收銀應用程式",
   "emk_em_stock_scanner": "庫存掃描器",

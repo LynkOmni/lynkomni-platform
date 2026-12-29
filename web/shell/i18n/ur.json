@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ur",
  "native": "اردو",
- "source_sha256": "7a498de23be73b95efadfa14c459cf226327e16974f2b3bf3c6fae25aa5bab26",
+ "source_sha256": "fdb78589612b5d24dfbcc5beb8f71b16c88c5b7c48dc96a0dfb7558482a875fe",
  "texts": {
   "account_menu": "اکاؤنٹ",
   "action_add": "پہلا شامل کریں",
@@ -247,6 +247,9 @@
   "emk_em_school_staff_phone": "اسکول عملے کی ایپ",
   "emk_em_sentry_control_room": "کنٹرول روم",
   "emk_em_station_attendant": "اسٹیشن اہلکار ایپ",
+  "emk_em_station_delivery": "اسٹیشن ترسیل ایپ",
+  "emk_em_station_network": "اسٹیشن نیٹ ورک ایپ",
+  "emk_em_station_price_sign": "قیمت بورڈ ایپ",
   "emk_em_station_tanks": "اسٹیشن ٹینک ایپ",
   "emk_em_station_till": "اسٹیشن کاؤنٹر ایپ",
   "emk_em_stock_scanner": "اسٹاک اسکینر",

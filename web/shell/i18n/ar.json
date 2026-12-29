@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ar",
  "native": "العربية",
- "source_sha256": "7a498de23be73b95efadfa14c459cf226327e16974f2b3bf3c6fae25aa5bab26",
+ "source_sha256": "fdb78589612b5d24dfbcc5beb8f71b16c88c5b7c48dc96a0dfb7558482a875fe",
  "texts": {
   "account_menu": "الحساب",
   "action_add": "أضف الأول",
@@ -247,6 +247,9 @@
   "emk_em_school_staff_phone": "تطبيق طاقم المدرسة",
   "emk_em_sentry_control_room": "غرفة التحكم",
   "emk_em_station_attendant": "تطبيق عامل المحطة",
+  "emk_em_station_delivery": "تطبيق توصيلات المحطة",
+  "emk_em_station_network": "تطبيق شبكة المحطات",
+  "emk_em_station_price_sign": "تطبيق لوحة الأسعار",
   "emk_em_station_tanks": "تطبيق خزانات المحطة",
   "emk_em_station_till": "تطبيق صندوق المحطة",
   "emk_em_stock_scanner": "ماسح المخزون",

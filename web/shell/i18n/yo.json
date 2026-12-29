@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "7a498de23be73b95efadfa14c459cf226327e16974f2b3bf3c6fae25aa5bab26",
+ "source_sha256": "fdb78589612b5d24dfbcc5beb8f71b16c88c5b7c48dc96a0dfb7558482a875fe",
  "texts": {
   "account_menu": "Àkáǹtì",
   "action_add": "Ṣàfikún àkọ́kọ́",
@@ -247,6 +247,9 @@
   "emk_em_school_staff_phone": "Áàpù òṣìṣẹ́ ilé-ìwé",
   "emk_em_sentry_control_room": "Yàrá ìṣàkóso",
   "emk_em_station_attendant": "Áàpù òṣìṣẹ́ ilé epo",
+  "emk_em_station_delivery": "Áàpù ìfijíṣẹ́ ilé epo",
+  "emk_em_station_network": "Áàpù nẹ́tíwọ́ọ̀kì ilé epo",
+  "emk_em_station_price_sign": "Áàpù pátákó iye owó",
   "emk_em_station_tanks": "Áàpù táǹkì ilé epo",
   "emk_em_station_till": "Áàpù ibi ìsanwó ilé epo",
   "emk_em_stock_scanner": "Ẹ̀rọ ìkà ọjà",

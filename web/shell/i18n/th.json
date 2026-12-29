@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "th",
  "native": "ไทย",
- "source_sha256": "7a498de23be73b95efadfa14c459cf226327e16974f2b3bf3c6fae25aa5bab26",
+ "source_sha256": "fdb78589612b5d24dfbcc5beb8f71b16c88c5b7c48dc96a0dfb7558482a875fe",
  "texts": {
   "account_menu": "บัญชี",
   "action_add": "เพิ่มรายการแรก",
@@ -247,6 +247,9 @@
   "emk_em_school_staff_phone": "แอปเจ้าหน้าที่โรงเรียน",
   "emk_em_sentry_control_room": "ห้องควบคุม",
   "emk_em_station_attendant": "แอปพนักงานเติม",
+  "emk_em_station_delivery": "แอปจัดส่งของสถานี",
+  "emk_em_station_network": "แอปเครือข่ายสถานี",
+  "emk_em_station_price_sign": "แอปป้ายราคา",
   "emk_em_station_tanks": "แอปถังสถานี",
   "emk_em_station_till": "แอปแคชเชียร์สถานี",
   "emk_em_stock_scanner": "เครื่องสแกนสต็อก",

@@ -1,0 +1,11 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "zh-Hans",
+ "native": "简体中文",
+ "source_sha256": "c9d4ea568a760c3854dc04a5427b76d9011458149b082ae15f2bd80c188a6c9f",
+ "texts": {
+  "title": "LynkStation 配送"
+ }
+}

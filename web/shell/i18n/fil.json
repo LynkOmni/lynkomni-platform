@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "7a498de23be73b95efadfa14c459cf226327e16974f2b3bf3c6fae25aa5bab26",
+ "source_sha256": "fdb78589612b5d24dfbcc5beb8f71b16c88c5b7c48dc96a0dfb7558482a875fe",
  "texts": {
   "account_menu": "Account",
   "action_add": "Idagdag ang una",
@@ -247,6 +247,9 @@
   "emk_em_school_staff_phone": "App ng kawani ng paaralan",
   "emk_em_sentry_control_room": "Control room",
   "emk_em_station_attendant": "App ng tagakarga ng istasyon",
+  "emk_em_station_delivery": "App ng paghahatid ng istasyon",
+  "emk_em_station_network": "App ng network ng istasyon",
+  "emk_em_station_price_sign": "App ng karatula ng presyo",
   "emk_em_station_tanks": "App ng mga tangke ng istasyon",
   "emk_em_station_till": "App ng kahera ng istasyon",
   "emk_em_stock_scanner": "Scanner ng imbentaryo",

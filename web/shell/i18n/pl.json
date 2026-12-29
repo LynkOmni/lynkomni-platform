@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "7a498de23be73b95efadfa14c459cf226327e16974f2b3bf3c6fae25aa5bab26",
+ "source_sha256": "fdb78589612b5d24dfbcc5beb8f71b16c88c5b7c48dc96a0dfb7558482a875fe",
  "texts": {
   "account_menu": "Konto",
   "action_add": "Dodaj pierwszy",
@@ -247,6 +247,9 @@
   "emk_em_school_staff_phone": "Aplikacja personelu szkoły",
   "emk_em_sentry_control_room": "Centrum nadzoru",
   "emk_em_station_attendant": "Aplikacja pracownika stacji",
+  "emk_em_station_delivery": "Aplikacja dostaw stacji",
+  "emk_em_station_network": "Aplikacja sieci stacji",
+  "emk_em_station_price_sign": "Aplikacja tablicy cen",
   "emk_em_station_tanks": "Aplikacja zbiorników stacji",
   "emk_em_station_till": "Aplikacja kasy stacji",
   "emk_em_stock_scanner": "Skaner magazynowy",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "7a498de23be73b95efadfa14c459cf226327e16974f2b3bf3c6fae25aa5bab26",
+ "source_sha256": "fdb78589612b5d24dfbcc5beb8f71b16c88c5b7c48dc96a0dfb7558482a875fe",
  "texts": {
   "account_menu": "Cont",
   "action_add": "Adăugați primul",
@@ -247,6 +247,9 @@
   "emk_em_school_staff_phone": "Aplicația personalului școlii",
   "emk_em_sentry_control_room": "Cameră de control",
   "emk_em_station_attendant": "Aplicația operatorului stației",
+  "emk_em_station_delivery": "Aplicația de livrări a stației",
+  "emk_em_station_network": "Aplicația rețelei de stații",
+  "emk_em_station_price_sign": "Aplicația panoului de prețuri",
   "emk_em_station_tanks": "Aplicația rezervoarelor stației",
   "emk_em_station_till": "Aplicația casei stației",
   "emk_em_stock_scanner": "Scaner de stoc",

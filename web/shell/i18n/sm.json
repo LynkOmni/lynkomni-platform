@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "7a498de23be73b95efadfa14c459cf226327e16974f2b3bf3c6fae25aa5bab26",
+ "source_sha256": "fdb78589612b5d24dfbcc5beb8f71b16c88c5b7c48dc96a0dfb7558482a875fe",
  "texts": {
   "account_menu": "Teugatupe",
   "action_add": "Faaopoopo le muamua",
@@ -247,6 +247,9 @@
   "emk_em_school_staff_phone": "Polokalame a tagata faigaluega aʻoga",
   "emk_em_sentry_control_room": "Potu faʻatonutonu",
   "emk_em_station_attendant": "Polokalama tagata faigaluega penisini",
+  "emk_em_station_delivery": "Polokalama momoliga o le fale penisini",
+  "emk_em_station_network": "Polokalama fesoʻotaʻiga o fale penisini",
+  "emk_em_station_price_sign": "Polokalama laupapa o tau",
   "emk_em_station_tanks": "Polokalama tane o le fale penisini",
   "emk_em_station_till": "Polokalama faʻatau o le fale penisini",
   "emk_em_stock_scanner": "Masini faitau oloa",

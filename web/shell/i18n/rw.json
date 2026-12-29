@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "7a498de23be73b95efadfa14c459cf226327e16974f2b3bf3c6fae25aa5bab26",
+ "source_sha256": "fdb78589612b5d24dfbcc5beb8f71b16c88c5b7c48dc96a0dfb7558482a875fe",
  "texts": {
   "account_menu": "Konti",
   "action_add": "Ongeraho icya mbere",
@@ -247,6 +247,9 @@
   "emk_em_school_staff_phone": "Porogaramu y’abakozi b’ishuri",
   "emk_em_sentry_control_room": "Icyumba cy'igenzura",
   "emk_em_station_attendant": "Porogaramu y'umukozi wa sitasiyo",
+  "emk_em_station_delivery": "Porogaramu y'ibizanwa",
+  "emk_em_station_network": "Porogaramu y'urusobe rwa sitasiyo",
+  "emk_em_station_price_sign": "Porogaramu y'icyapa cy'ibiciro",
   "emk_em_station_tanks": "Porogaramu y'ibigega",
   "emk_em_station_till": "Porogaramu y'aho bishyurira",
   "emk_em_stock_scanner": "Igikoresho gisoma ibicuruzwa",

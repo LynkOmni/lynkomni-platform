@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ta",
  "native": "தமிழ்",
- "source_sha256": "7a498de23be73b95efadfa14c459cf226327e16974f2b3bf3c6fae25aa5bab26",
+ "source_sha256": "fdb78589612b5d24dfbcc5beb8f71b16c88c5b7c48dc96a0dfb7558482a875fe",
  "texts": {
   "account_menu": "கணக்கு",
   "action_add": "முதலாவதைச் சேர்க்கவும்",
@@ -247,6 +247,9 @@
   "emk_em_school_staff_phone": "பள்ளிப் பணியாளர் செயலி",
   "emk_em_sentry_control_room": "கட்டுப்பாட்டு அறை",
   "emk_em_station_attendant": "நிலையப் பணியாளர் செயலி",
+  "emk_em_station_delivery": "நிலைய விநியோக செயலி",
+  "emk_em_station_network": "நிலைய வலையமைப்பு செயலி",
+  "emk_em_station_price_sign": "விலைப் பலகை செயலி",
   "emk_em_station_tanks": "நிலையத் தொட்டிகள் செயலி",
   "emk_em_station_till": "நிலைய கவுண்டர் செயலி",
   "emk_em_stock_scanner": "இருப்பு ஸ்கேனர்",

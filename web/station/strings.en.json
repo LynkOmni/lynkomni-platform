@@ -203,7 +203,6 @@
  "fu_y_count": "How many cylinders?",
  "fu_y_empties": "How many empty ones do you give back?",
  "fu_y_day": "Which day?",
- "fu_y_fee": "Delivery",
  "fu_y_free": "Free",
  "fu_y_deposit": "Deposit",
  "fu_y_total": "In all",
@@ -215,7 +214,6 @@
  "fu_y_none": "You have no orders yet.",
  "fu_o_placed": "Waiting for the station",
  "fu_o_accepted": "Accepted",
- "fu_o_delivered": "Delivered",
  "fu_o_paid": "Paid",
  "fu_o_cancelled": "Cancelled",
  "fu_y_say_yes": "The station says yes",
@@ -223,7 +221,6 @@
  "fu_y_leaves": "The van leaves",
  "fu_y_brings": "The van arrives",
  "fu_y_why_no": "No van is free that day",
- "fu_v_today": "Deliveries",
  "fu_v_none": "There is nothing to deliver.",
  "fu_v_van": "In the van",
  "fu_v_empty_van": "The van is empty.",
@@ -254,8 +251,6 @@
  "fu_n_company": "Our own station",
  "fu_n_dealer": "Dealer",
  "fu_n_consign": "Sells the supplier's fuel",
- "fu_n_low": "Low tanks: {n}",
- "fu_n_sold": "Sold: {qty}",
  "fu_n_offline": "Without internet",
  "fu_n_waits": "The new price waits until this station is back online.",
  "fu_n_who": "Which stations?",
@@ -274,5 +269,6 @@
  "fu_n_stock": "Fuel in the tanks",
  "fu_n_missing": "Fuel missing",
  "fu_far_price": "This is far from the price now: {price}.",
- "fu_far_how": "Press again if it is right."
+ "fu_far_how": "Press again if it is right.",
+ "fu_w_price": "Write the price in numbers."
 }

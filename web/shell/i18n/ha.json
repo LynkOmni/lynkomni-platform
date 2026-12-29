@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "7a498de23be73b95efadfa14c459cf226327e16974f2b3bf3c6fae25aa5bab26",
+ "source_sha256": "fdb78589612b5d24dfbcc5beb8f71b16c88c5b7c48dc96a0dfb7558482a875fe",
  "texts": {
   "account_menu": "Asusu",
   "action_add": "Ƙara na farko",
@@ -247,6 +247,9 @@
   "emk_em_school_staff_phone": "Manhajar ma’aikatan makaranta",
   "emk_em_sentry_control_room": "Ɗakin kula",
   "emk_em_station_attendant": "Manhajar ma'aikacin tasha",
+  "emk_em_station_delivery": "Manhajar kawowa ta tasha",
+  "emk_em_station_network": "Manhajar hanyar tashoshi",
+  "emk_em_station_price_sign": "Manhajar allon farashi",
   "emk_em_station_tanks": "Manhajar tankunan tasha",
   "emk_em_station_till": "Manhajar wurin biya ta tasha",
   "emk_em_stock_scanner": "Na'urar karanta kaya",

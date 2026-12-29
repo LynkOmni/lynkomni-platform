@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bs",
  "native": "Bosanski",
- "source_sha256": "7a498de23be73b95efadfa14c459cf226327e16974f2b3bf3c6fae25aa5bab26",
+ "source_sha256": "fdb78589612b5d24dfbcc5beb8f71b16c88c5b7c48dc96a0dfb7558482a875fe",
  "texts": {
   "account_menu": "Račun",
   "action_add": "Dodaj prvi",
@@ -247,6 +247,9 @@
   "emk_em_school_staff_phone": "Aplikacija za školsko osoblje",
   "emk_em_sentry_control_room": "Kontrolna soba",
   "emk_em_station_attendant": "Aplikacija točioca",
+  "emk_em_station_delivery": "Aplikacija dostava stanice",
+  "emk_em_station_network": "Aplikacija mreže stanica",
+  "emk_em_station_price_sign": "Aplikacija table s cijenama",
   "emk_em_station_tanks": "Aplikacija rezervoara stanice",
   "emk_em_station_till": "Aplikacija kase stanice",
   "emk_em_stock_scanner": "Čitač zaliha",

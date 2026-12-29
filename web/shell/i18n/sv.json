@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "7a498de23be73b95efadfa14c459cf226327e16974f2b3bf3c6fae25aa5bab26",
+ "source_sha256": "fdb78589612b5d24dfbcc5beb8f71b16c88c5b7c48dc96a0dfb7558482a875fe",
  "texts": {
   "account_menu": "Konto",
   "action_add": "Lägg till den första",
@@ -247,6 +247,9 @@
   "emk_em_school_staff_phone": "App för skolans personal",
   "emk_em_sentry_control_room": "Larmcentral",
   "emk_em_station_attendant": "App för stationsvärden",
+  "emk_em_station_delivery": "App för leveranser",
+  "emk_em_station_network": "App för stationsnätet",
+  "emk_em_station_price_sign": "App för prisskylten",
   "emk_em_station_tanks": "App för stationens tankar",
   "emk_em_station_till": "App för stationens kassa",
   "emk_em_stock_scanner": "Lagerläsare",

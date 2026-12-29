@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bg",
  "native": "Български",
- "source_sha256": "7a498de23be73b95efadfa14c459cf226327e16974f2b3bf3c6fae25aa5bab26",
+ "source_sha256": "fdb78589612b5d24dfbcc5beb8f71b16c88c5b7c48dc96a0dfb7558482a875fe",
  "texts": {
   "account_menu": "Профил",
   "action_add": "Добавете първия",
@@ -247,6 +247,9 @@
   "emk_em_school_staff_phone": "Приложение за училищния персонал",
   "emk_em_sentry_control_room": "Контролна зала",
   "emk_em_station_attendant": "Приложение за служителя на станцията",
+  "emk_em_station_delivery": "Приложение за доставки",
+  "emk_em_station_network": "Приложение за мрежата от станции",
+  "emk_em_station_price_sign": "Приложение за таблото с цени",
   "emk_em_station_tanks": "Приложение за резервоарите",
   "emk_em_station_till": "Приложение за касата на станцията",
   "emk_em_stock_scanner": "Скенер за наличност",

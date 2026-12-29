@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fa",
  "native": "فارسی",
- "source_sha256": "7a498de23be73b95efadfa14c459cf226327e16974f2b3bf3c6fae25aa5bab26",
+ "source_sha256": "fdb78589612b5d24dfbcc5beb8f71b16c88c5b7c48dc96a0dfb7558482a875fe",
  "texts": {
   "account_menu": "حساب",
   "action_add": "اولین را اضافه کنید",
@@ -247,6 +247,9 @@
   "emk_em_school_staff_phone": "برنامهٔ کارکنان مدرسه",
   "emk_em_sentry_control_room": "اتاق کنترل",
   "emk_em_station_attendant": "برنامهٔ متصدی جایگاه",
+  "emk_em_station_delivery": "برنامهٔ تحویل جایگاه",
+  "emk_em_station_network": "برنامهٔ شبکهٔ جایگاه‌ها",
+  "emk_em_station_price_sign": "برنامهٔ تابلوی قیمت",
   "emk_em_station_tanks": "برنامهٔ مخزن‌های جایگاه",
   "emk_em_station_till": "برنامهٔ صندوق جایگاه",
   "emk_em_stock_scanner": "اسکنر انبار",

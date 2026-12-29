@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "el",
  "native": "Ελληνικά",
- "source_sha256": "7a498de23be73b95efadfa14c459cf226327e16974f2b3bf3c6fae25aa5bab26",
+ "source_sha256": "fdb78589612b5d24dfbcc5beb8f71b16c88c5b7c48dc96a0dfb7558482a875fe",
  "texts": {
   "account_menu": "Λογαριασμός",
   "action_add": "Προσθήκη του πρώτου",
@@ -247,6 +247,9 @@
   "emk_em_school_staff_phone": "Εφαρμογή προσωπικού σχολείου",
   "emk_em_sentry_control_room": "Κέντρο ελέγχου",
   "emk_em_station_attendant": "Εφαρμογή υπαλλήλου πρατηρίου",
+  "emk_em_station_delivery": "Εφαρμογή παραδόσεων πρατηρίου",
+  "emk_em_station_network": "Εφαρμογή δικτύου πρατηρίων",
+  "emk_em_station_price_sign": "Εφαρμογή πινακίδας τιμών",
   "emk_em_station_tanks": "Εφαρμογή δεξαμενών πρατηρίου",
   "emk_em_station_till": "Εφαρμογή ταμείου πρατηρίου",
   "emk_em_stock_scanner": "Σαρωτής αποθέματος",
