@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "9cd3945a639b662b397503617de960d696dcd40ac4dd3e66018bffc0ad90d605",
+ "source_sha256": "3307ce18404f8d28f7f1b1adfa03c3f6d110de92ef4bf8579a9b5f35a2446d1b",
  "texts": {
   "acl_accounts_added": "{n} 件の勘定科目を追加しました。",
   "acl_accounts_how": "必要なだけ勘定科目を追加できます。1行に1つ入力するか、行を追加するか、表計算ソフトから貼り付けてください。",
@@ -10441,6 +10441,8 @@
   "sh_rows": "列",
   "sh_rows_how": "立ち見なら列を空のままにしてください。",
   "sh_screen": "スクリーン",
+  "sh_sell_rule": "購入者は上映の1時間前まで券を返せます。",
+  "sh_sell_week": "これらの上映を販売する",
   "sh_send": "{n}人を手伝いに送ってください。",
   "sh_shows": "1週間の上映回数",
   "sh_slow": "来る人の流れをゆるめることも考えてください。",

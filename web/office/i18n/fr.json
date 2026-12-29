@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "9cd3945a639b662b397503617de960d696dcd40ac4dd3e66018bffc0ad90d605",
+ "source_sha256": "3307ce18404f8d28f7f1b1adfa03c3f6d110de92ef4bf8579a9b5f35a2446d1b",
  "texts": {
   "acl_accounts_added": "{n} comptes ajoutés.",
   "acl_accounts_how": "Ajoutez autant de comptes que nécessaire : saisissez-en un par ligne, ajoutez des lignes ou collez-les depuis un tableur.",
@@ -10441,6 +10441,8 @@
   "sh_rows": "Rangées",
   "sh_rows_how": "Laissez les rangées vides pour des places debout.",
   "sh_screen": "Écran",
+  "sh_sell_rule": "Les acheteurs peuvent rendre leurs billets jusqu’à une heure avant la séance.",
+  "sh_sell_week": "Mettre ces séances en vente",
   "sh_send": "Envoyez {n} personnes en renfort.",
   "sh_shows": "Séances dans la semaine",
   "sh_slow": "Pensez à ralentir les arrivées.",

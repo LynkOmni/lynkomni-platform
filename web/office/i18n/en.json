@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "9cd3945a639b662b397503617de960d696dcd40ac4dd3e66018bffc0ad90d605",
+ "source_sha256": "3307ce18404f8d28f7f1b1adfa03c3f6d110de92ef4bf8579a9b5f35a2446d1b",
  "texts": {
   "acl_accounts_added": "{n} accounts added.",
   "acl_accounts_how": "Add as many accounts as you need: type each one in a row, add rows, or paste them from a spreadsheet.",
@@ -10441,6 +10441,8 @@
   "sh_rows": "Rows",
   "sh_rows_how": "Leave the rows empty for standing places.",
   "sh_screen": "Screen",
+  "sh_sell_rule": "Buyers can give tickets back until one hour before the show.",
+  "sh_sell_week": "Put these shows on sale",
   "sh_send": "Send {n} people to help.",
   "sh_shows": "Shows in the week",
   "sh_slow": "Think about slowing the arrivals down.",

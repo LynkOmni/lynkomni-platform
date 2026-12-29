@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "9cd3945a639b662b397503617de960d696dcd40ac4dd3e66018bffc0ad90d605",
+ "source_sha256": "3307ce18404f8d28f7f1b1adfa03c3f6d110de92ef4bf8579a9b5f35a2446d1b",
  "texts": {
   "acl_accounts_added": "{n} rekeningen toegevoegd.",
   "acl_accounts_how": "Voeg zoveel rekeningen toe als je nodig hebt: typ er één per rij, voeg rijen toe of plak ze uit een spreadsheet.",
@@ -10441,6 +10441,8 @@
   "sh_rows": "Rijen",
   "sh_rows_how": "Laat de rijen leeg voor staanplaatsen.",
   "sh_screen": "Zaal",
+  "sh_sell_rule": "Kopers kunnen kaartjes teruggeven tot een uur voor de voorstelling.",
+  "sh_sell_week": "Zet deze voorstellingen in de verkoop",
   "sh_send": "Stuur {n} mensen om te helpen.",
   "sh_shows": "Voorstellingen in de week",
   "sh_slow": "Denk eraan de toestroom af te remmen.",

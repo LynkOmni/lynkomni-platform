@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "9cd3945a639b662b397503617de960d696dcd40ac4dd3e66018bffc0ad90d605",
+ "source_sha256": "3307ce18404f8d28f7f1b1adfa03c3f6d110de92ef4bf8579a9b5f35a2446d1b",
  "texts": {
   "acl_accounts_added": "계정 {n}개를 추가했습니다.",
   "acl_accounts_how": "필요한 만큼 계정을 추가하세요: 한 행에 하나씩 입력하거나, 행을 추가하거나, 스프레드시트에서 붙여 넣으세요.",
@@ -10441,6 +10441,8 @@
   "sh_rows": "열",
   "sh_rows_how": "스탠딩이면 열을 비워 두세요.",
   "sh_screen": "스크린",
+  "sh_sell_rule": "구매자는 상영 1시간 전까지 표를 돌려줄 수 있습니다.",
+  "sh_sell_week": "이 상영 회차 판매 시작",
   "sh_send": "도울 사람 {n}명을 보내세요.",
   "sh_shows": "한 주 상영 횟수",
   "sh_slow": "도착하는 흐름을 늦추는 것을 생각해 보세요.",

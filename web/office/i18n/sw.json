@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "9cd3945a639b662b397503617de960d696dcd40ac4dd3e66018bffc0ad90d605",
+ "source_sha256": "3307ce18404f8d28f7f1b1adfa03c3f6d110de92ef4bf8579a9b5f35a2446d1b",
  "texts": {
   "acl_accounts_added": "Akaunti {n} zimeongezwa.",
   "acl_accounts_how": "Ongeza akaunti nyingi kadiri unavyohitaji: andika moja kwa kila mstari, ongeza mistari, au ubandike kutoka lahajedwali.",
@@ -10441,6 +10441,8 @@
   "sh_rows": "Safu",
   "sh_rows_how": "Acha safu wazi kwa nafasi za kusimama.",
   "sh_screen": "Skrini",
+  "sh_sell_rule": "Wanunuzi wanaweza kurudisha tiketi hadi saa moja kabla ya onyesho.",
+  "sh_sell_week": "Weka maonyesho haya kwenye mauzo",
   "sh_send": "Tuma watu {n} wasaidie.",
   "sh_shows": "Maonyesho kwa wiki",
   "sh_slow": "Fikiria kupunguza kasi ya wanaokuja.",

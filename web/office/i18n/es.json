@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "9cd3945a639b662b397503617de960d696dcd40ac4dd3e66018bffc0ad90d605",
+ "source_sha256": "3307ce18404f8d28f7f1b1adfa03c3f6d110de92ef4bf8579a9b5f35a2446d1b",
  "texts": {
   "acl_accounts_added": "{n} cuentas añadidas.",
   "acl_accounts_how": "Añade todas las cuentas que necesites: escribe una por fila, añade filas o pégalas desde una hoja de cálculo.",
@@ -10441,6 +10441,8 @@
   "sh_rows": "Filas",
   "sh_rows_how": "Deje las filas vacías para plazas de pie.",
   "sh_screen": "Pantalla",
+  "sh_sell_rule": "Los compradores pueden devolver las entradas hasta una hora antes de la función.",
+  "sh_sell_week": "Poner a la venta estas funciones",
   "sh_send": "Envíe {n} personas a ayudar.",
   "sh_shows": "Funciones por semana",
   "sh_slow": "Piense en frenar las llegadas.",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "9cd3945a639b662b397503617de960d696dcd40ac4dd3e66018bffc0ad90d605",
+ "source_sha256": "3307ce18404f8d28f7f1b1adfa03c3f6d110de92ef4bf8579a9b5f35a2446d1b",
  "texts": {
   "acl_accounts_added": "{n} conti aggiunti.",
   "acl_accounts_how": "Aggiungi tutti i conti che ti servono: scrivine uno per riga, aggiungi righe o incollali da un foglio di calcolo.",
@@ -10441,6 +10441,8 @@
   "sh_rows": "File",
   "sh_rows_how": "Lasci vuote le file per i posti in piedi.",
   "sh_screen": "Schermo",
+  "sh_sell_rule": "Gli acquirenti possono restituire i biglietti fino a un’ora prima dello spettacolo.",
+  "sh_sell_week": "Metti in vendita questi spettacoli",
   "sh_send": "Mandi {n} persone ad aiutare.",
   "sh_shows": "Spettacoli nella settimana",
   "sh_slow": "Pensi a rallentare gli arrivi.",

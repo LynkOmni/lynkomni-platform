@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "9cd3945a639b662b397503617de960d696dcd40ac4dd3e66018bffc0ad90d605",
+ "source_sha256": "3307ce18404f8d28f7f1b1adfa03c3f6d110de92ef4bf8579a9b5f35a2446d1b",
  "texts": {
   "acl_accounts_added": "Ua faaopoopo teugatupe e {n}.",
   "acl_accounts_how": "Faaopoopo teugatupe e tele e te manaʻomia: tusi taitasi i se laina, faaopoopo laina, pe faapipii mai se laupepa fuainumera.",
@@ -10441,6 +10441,8 @@
   "sh_rows": "Laina",
   "sh_rows_how": "Tuu avanoa laina mo avanoa tutu.",
   "sh_screen": "Lau ata",
+  "sh_sell_rule": "E mafai e tagata faʻatau ona toe faʻafoʻi pepa ulufale seʻia oʻo i le itula e tasi a o leʻi amata le faʻaaliga.",
+  "sh_sell_week": "Faʻatau atu nei faʻaaliga",
   "sh_send": "Auina atu ni tagata e {n} e fesoasoani.",
   "sh_shows": "Faaaliga i le vaiaso",
   "sh_slow": "Mafaufau e faagesegese le o mai.",

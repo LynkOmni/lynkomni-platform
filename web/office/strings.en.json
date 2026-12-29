@@ -11883,5 +11883,7 @@
  "cb_r_free": "Minutes to cancel free of charge",
  "cb_r_cancel": "Fee for cancelling later",
  "cb_r_small": "Start price, up to 4 seats",
- "cb_r_big": "Start price, more than 4 seats"
+ "cb_r_big": "Start price, more than 4 seats",
+ "sh_sell_week": "Put these shows on sale",
+ "sh_sell_rule": "Buyers can give tickets back until one hour before the show."
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "9cd3945a639b662b397503617de960d696dcd40ac4dd3e66018bffc0ad90d605",
+ "source_sha256": "3307ce18404f8d28f7f1b1adfa03c3f6d110de92ef4bf8579a9b5f35a2446d1b",
  "texts": {
   "acl_accounts_added": "A ti ṣàfikún àkáǹtì {n}.",
   "acl_accounts_how": "Ṣàfikún iye àkáǹtì tí o nílò: tẹ ọ̀kan sí ìlà kọ̀ọ̀kan, ṣàfikún ìlà, tàbí lẹ̀ wọ́n láti inú àtẹ ìwé ìṣirò.",
@@ -10441,6 +10441,8 @@
   "sh_rows": "Ẹsẹ̀ ìjókòó",
   "sh_rows_how": "Fi ẹsẹ̀ sílẹ̀ lófìfo fún àyè ìdúró.",
   "sh_screen": "Ojú àwòrán",
+  "sh_sell_rule": "Àwọn olùrà lè dá tíkẹ́ẹ̀tì padà títí di wákàtí kan ṣáájú ìfihàn náà.",
+  "sh_sell_week": "Fi àwọn ìfihàn wọ̀nyí sí títà",
   "sh_send": "Rán ènìyàn {n} láti ṣèrànwọ́.",
   "sh_shows": "Eré ní ọ̀sẹ̀",
   "sh_slow": "Ronú láti dín ìyára àwọn tó ń bọ̀ kù.",

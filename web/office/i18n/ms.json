@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "9cd3945a639b662b397503617de960d696dcd40ac4dd3e66018bffc0ad90d605",
+ "source_sha256": "3307ce18404f8d28f7f1b1adfa03c3f6d110de92ef4bf8579a9b5f35a2446d1b",
  "texts": {
   "acl_accounts_added": "{n} akaun ditambah.",
   "acl_accounts_how": "Tambah seberapa banyak akaun yang anda perlukan: taip satu bagi setiap baris, tambah baris, atau tampal dari hamparan.",
@@ -10441,6 +10441,8 @@
   "sh_rows": "Baris",
   "sh_rows_how": "Kosongkan baris untuk tempat berdiri.",
   "sh_screen": "Skrin",
+  "sh_sell_rule": "Pembeli boleh memulangkan tiket hingga satu jam sebelum tayangan.",
+  "sh_sell_week": "Mula jual tayangan ini",
   "sh_send": "Hantar {n} orang untuk membantu.",
   "sh_shows": "Tayangan seminggu",
   "sh_slow": "Fikirkan untuk melambatkan ketibaan.",

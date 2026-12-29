@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "9cd3945a639b662b397503617de960d696dcd40ac4dd3e66018bffc0ad90d605",
+ "source_sha256": "3307ce18404f8d28f7f1b1adfa03c3f6d110de92ef4bf8579a9b5f35a2446d1b",
  "texts": {
   "acl_accounts_added": "{n} Konten hinzugefügt.",
   "acl_accounts_how": "Fügen Sie so viele Konten hinzu, wie Sie brauchen: eines pro Zeile eingeben, Zeilen hinzufügen oder aus einer Tabelle einfügen.",
@@ -10441,6 +10441,8 @@
   "sh_rows": "Reihen",
   "sh_rows_how": "Für Stehplätze die Reihen leer lassen.",
   "sh_screen": "Kinosaal",
+  "sh_sell_rule": "Käufer können Tickets bis eine Stunde vor der Vorstellung zurückgeben.",
+  "sh_sell_week": "Diese Vorstellungen in den Verkauf geben",
   "sh_send": "Schicken Sie {n} Personen zur Hilfe.",
   "sh_shows": "Vorstellungen in der Woche",
   "sh_slow": "Überlegen Sie, den Zustrom zu bremsen.",
