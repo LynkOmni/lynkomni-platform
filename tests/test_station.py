@@ -1,0 +1,40 @@
+"""LynkStation (STATION UPDATE, master blueprint section 88): the register holds, core/station.py is the reference, and the shared cases
+and the TypeScript copy are in step. The figures below are worked by hand."""
+import copy
+import os
+import subprocess
+import sys
+import unittest
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+from core import station as S  # noqa: E402
+from tools import station_vectors as V  # noqa: E402
+
+
+class Station(unittest.TestCase):
+    def test_register_and_generated_files(self):
+        r = subprocess.run([sys.executable, "tools/station_vectors.py", "--check"], cwd=ROOT, capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+
+    def test_the_check_really_catches_a_broken_register(self):
+        for change in (lambda r: r["pay"]["offline"].remove("cash"), lambda r: r["pay"]["offline"].append("card"), lambda r: r["roles"]["decide"].append("cashier"), lambda r: r["prices"].update(regulated_people=1),
+                       lambda r: r["tanks"]["leak"].update(days_min=3), lambda r: r["tanks"].update(allow_bp=0.5), lambda r: r.update(rule="")):
+            r = copy.deepcopy(S.REG); change(r); self.assertTrue(V.problems(r))
+
+    def test_prices_with_more_decimals_than_money(self):
+        self.assertEqual(S.amount(10_000, 349_900), 3499)                        # 10 gallons at $3.499
+        self.assertEqual(S.amount(12_345, 349_900), 4320)                        # 12.345 x 349.9 = 4 319.5155 cents
+        q = S.stop_at(2000, 349_900); self.assertEqual((q, S.amount(q, 349_900), S.amount(q + 1, 349_900)), (5717, 2000, 2001))      # 5.717 x 349.9 = 2 000.3783; 5.718 gives 2 000.7282
+
+    def test_a_leak_is_told_from_days_that_go_both_ways(self):
+        both = [9000, -11_000, 8000, -9000, 10_000, -12_000, 7000] * 5
+        self.assertFalse(S.leak(both)); self.assertTrue(S.leak([x - 9000 for x in both])); self.assertFalse(S.leak([-9000] * 13))
+
+    def test_the_last_cars_wait_rather_than_pass_the_limit(self):
+        self.assertEqual(S.share_power(3000, [{"id": c, "most": 7400} for c in "abc"]), {"a": 1500, "b": 1500, "c": 0})
+        self.assertEqual(S.share_power(20_000, [{"id": "a", "most": 3000}, {"id": "b", "most": 22_000}, {"id": "c", "most": 22_000}]), {"a": 3000, "b": 8500, "c": 8500})
+
+
+if __name__ == "__main__":
+    unittest.main()

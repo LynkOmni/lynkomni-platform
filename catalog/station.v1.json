@@ -1,0 +1,199 @@
+{
+ "rule": "LynkStation (STATION UPDATE, master blueprint section 88) runs a whole station: pumps, charging, gas, the shop, the tanks, the people and the money, with or without the internet. Selling is never blocked by the internet, and cash is always one of the ways. An electronic payment counts only when the provider confirms it. The emergency stop is one tap, works offline and never needs a PIN. LynkOmni only reads a pump's or a charger's legal meter and never changes it. A price is always set by the station or by the official source with its reference, never by LynkOmni and never by LynkAssist. A flag is Please check, never an accusation. No event carries a driver's name, phone number, card number, plate or position. Money is whole minor units, a price per unit is whole thousandths of a minor unit and a quantity is whole thousandths of the legal unit: never a decimal.",
+ "units": {
+  "litre": {
+   "nl": 1000000000,
+   "digits": 3
+  },
+  "us_gallon": {
+   "nl": 3785411784,
+   "digits": 3
+  },
+  "imperial_gallon": {
+   "nl": 4546090000,
+   "digits": 3
+  },
+  "kilogram": {
+   "nl": null,
+   "digits": 3
+  },
+  "kwh": {
+   "nl": null,
+   "digits": 3
+  }
+ },
+ "grades": [
+  "petrol",
+  "premium_petrol",
+  "diesel",
+  "premium_diesel",
+  "kerosene",
+  "adblue",
+  "lpg",
+  "cng",
+  "ethanol_blend",
+  "biodiesel",
+  "renewable_diesel",
+  "hydrogen",
+  "marine",
+  "aviation"
+ ],
+ "roles": {
+  "all": [
+   "owner",
+   "manager",
+   "cashier",
+   "attendant",
+   "driver"
+  ],
+  "decide": [
+   "owner",
+   "manager"
+  ],
+  "sell": [
+   "owner",
+   "manager",
+   "cashier",
+   "attendant"
+  ],
+  "receive": [
+   "owner",
+   "manager",
+   "cashier"
+  ]
+ },
+ "pumps": {
+  "states": [
+   "free",
+   "nozzle_up",
+   "filling",
+   "finished",
+   "paid",
+   "stopped",
+   "out_of_order",
+   "needs_attention"
+  ],
+  "modes": [
+   "attendant",
+   "postpay",
+   "prepay",
+   "card"
+  ],
+  "waiting_max": 2,
+  "meter_digits": 9
+ },
+ "pay": {
+  "offline": [
+   "cash",
+   "voucher",
+   "store_credit",
+   "fleet_offline"
+  ],
+  "confirmed_by_provider": [
+   "card",
+   "mobile_money",
+   "wallet",
+   "fleet"
+  ],
+  "states": [
+   "waiting",
+   "paid",
+   "failed"
+  ]
+ },
+ "prices": {
+  "notice_max_days": 60,
+  "states": [
+   "planned",
+   "live",
+   "replaced"
+  ],
+  "regulated_people": 2
+ },
+ "rounding": {
+  "rule": "A total is worked exactly and rounded once, half up, to the smallest coin of the money. Only cash is then rounded to the country's smallest cash step."
+ },
+ "tanks": {
+  "allow_bp": 50,
+  "allow_qty": 20000,
+  "water_max_mm": 20,
+  "leak": {
+   "days_min": 14,
+   "days_max": 60,
+   "strength_sq": 9,
+   "daily_min": 2000
+  },
+  "low_bp": 2000
+ },
+ "temperature": {
+  "base_tenths": 150,
+  "rule": "Straight-line correction with the expansion factor named by the supplier's note or the country's pack, in millionths for each degree. Without a named factor nothing is corrected."
+ },
+ "delivery": {
+  "tolerance_bp": 50,
+  "checks": [
+   "water",
+   "density",
+   "colour"
+  ],
+  "states": [
+   "ordered",
+   "on_the_way",
+   "arrived",
+   "checked",
+   "unloading",
+   "done",
+   "refused"
+  ]
+ },
+ "charging": {
+  "states": [
+   "free",
+   "reserved",
+   "plugged_in",
+   "charging",
+   "waiting_power",
+   "idle",
+   "out_of_order"
+  ],
+  "least_watts": 1380,
+  "idle_free_max_s": 3600
+ },
+ "fleet": {
+  "limits": [
+   "fill",
+   "day",
+   "month"
+  ],
+  "odometer_max_jump": 2000
+ },
+ "cylinders": {
+  "states": [
+   "full",
+   "empty",
+   "with_customer",
+   "expired",
+   "away"
+  ]
+ },
+ "keeper": {
+  "rule": "One device at the station is the keeper; every act has its own key and joins once. When the keeper is gone another added device takes over from the same record.",
+  "silent_s": 15
+ },
+ "flags": [
+  "short_day",
+  "leak",
+  "water",
+  "delivery_short",
+  "quality_failed",
+  "drive_off",
+  "meter_gap",
+  "over_tank",
+  "odometer_back",
+  "offline_over_limit",
+  "cash_difference",
+  "ration_over",
+  "reading_missing",
+  "price_not_shown"
+ ]
+}
