@@ -6,7 +6,8 @@ What changed in each version, in plain words, newest first. Version numbers: `0.
 Faults GitHub's checks found, mended at their cause.
 - A press on a tick box is never lost, as a press on a button already was not, when the page is drawn again under the finger or mouse.
 - Together with friends: a form opened while the last one is still being sent is neither read nor closed by it.
-- The till's Charge button takes its own line where a language needs it, instead of being squeezed; the camera watchers' alarms stand clear of each other.
+- The counter tablet: Charge stands in view without scrolling again (it was below the edge by the height of the line that says who is serving), the sale's menu moved up to that line, and the estimate in a second currency stands on the pay screen. On the terminal and the phone a long word on the button takes its own line.
+- The camera watchers' alarms stand clear of each other.
 - LynkCCTV asks a camera's secure line for TLS 1.2 or newer. A file somebody sent in a chat is only ever saved, never opened as a page.
 - For the build: the screen checks run in 54 parts and the Python tests in 4, because some were stopped by their time limit; the limit itself is unchanged.
 

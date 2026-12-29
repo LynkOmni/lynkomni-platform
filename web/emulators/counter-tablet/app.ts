@@ -240,17 +240,17 @@ function top(title: string): string {
 function sellScreen(): string {
   const cats = ["all", "food", "drinks", "home"];
   const items = CATALOG.filter((p) => S.cat === "all" || p.category === S.cat);
-  const cur = C.pack().currency, second = total() === 0 ? null : secondCurrency(total(), cur, cur === "USD" ? "EUR" : "USD", fxEstimate(DATA.fx, DATA.fxDecimals));
   return `<div class="sell"><div class="grid-side"><div class="cats">${cats.map((c) => `<button class="pill${S.cat === c ? " on" : ""}" data-act="cat:${c}">${esc(t(`cat_${c}`))}</button>`).join("")}</div>
     <div class="pgrid">${items.map((p) => `<button class="prod${(S.levels[p.id] ?? 0) <= 0 ? " out" : ""}" data-act="add:${p.id}"><span class="nm">${esc(t(p.name))}</span><span class="pr">${esc(money(p.price))}</span><span class="lv">${esc(t("in_stock", { n: qtyText(S.levels[p.id] ?? 0) }))}</span></button>`).join("")}</div></div>
-    <div class="basket"><h2>${esc(t("basket"))}</h2><ul>${S.cart.lines().map((l) => `<li><span class="nm">${esc(t(l.product.name))}</span><span class="q"><button data-act="minus:${l.product.id}" aria-label="${esc(t("cancel"))}">${icon("ui-minus")}</button>${qtyText(l.qtyMilli)}<button data-act="add:${l.product.id}" aria-label="${esc(t("next"))}">${icon("ui-plus")}</button></span><span class="pr">${esc(money(l.product.price * l.qtyMilli / 1000))}</span></li>`).join("") || `<li class="empty">${esc(t("new_sale"))}</li>`}</ul>
-    ${PART.basketHtml()}<div class="tot"><span>${esc(t("total"))}</span><strong>${esc(money(total()))}</strong></div>${second ? `<p class="second">${esc(t("second_currency", { amount: C.money(second.amount, second.currency), currency: cur }))}</p>` : ""}
-    <div class="bact"><button class="mic" data-act="voice" aria-label="${esc(t("voice"))}" title="${esc(t("voice"))}">${icon("ui-mic")}</button>${PART.moreHtml("mic")}<button class="primary" data-act="charge" ${S.cart.lines().length ? "" : "disabled"}>${esc(t("charge"))}</button></div></div></div>`;
+    <div class="basket" role="group" aria-label="${esc(t("basket"))}"><ul>${S.cart.lines().map((l) => `<li><span class="nm">${esc(t(l.product.name))}</span><span class="q"><button data-act="minus:${l.product.id}" aria-label="${esc(t("cancel"))}">${icon("ui-minus")}</button>${qtyText(l.qtyMilli)}<button data-act="add:${l.product.id}" aria-label="${esc(t("next"))}">${icon("ui-plus")}</button></span><span class="pr">${esc(money(l.product.price * l.qtyMilli / 1000))}</span></li>`).join("") || `<li class="empty">${esc(t("new_sale"))}</li>`}</ul>
+    ${PART.basketHtml()}<div class="tot"><span>${esc(t("total"))}</span><strong>${esc(money(total()))}</strong></div>
+    <div class="bact"><button class="mic" data-act="voice" aria-label="${esc(t("voice"))}" title="${esc(t("voice"))}">${icon("ui-mic")}</button><button class="primary" data-act="charge" ${S.cart.lines().length ? "" : "disabled"}>${esc(t("charge"))}</button></div></div></div>`;
 }
 function payScreen(): string {
   const methods: PaymentMethod[] = ["cash", "card", "mobile_money", "bank_transfer"];
   const l = last(); const failed = l && l.status === "failed";
-  return `<div class="paybox"><h2>${esc(money(PART.asked() || CART.due() || total()))}</h2>${failed ? noticeHtml(t, { level: "error", text: t("failed_try_again"), how: t("fd_choose_other") }) : ""}<p class="note">${esc(t("not_proof"))}</p>${PART.payHtml()}
+  const cur = C.pack().currency, second = total() === 0 ? null : secondCurrency(total(), cur, cur === "USD" ? "EUR" : "USD", fxEstimate(DATA.fx, DATA.fxDecimals));
+  return `<div class="paybox"><h2>${esc(money(PART.asked() || CART.due() || total()))}</h2>${second ? `<p class="second">${esc(t("second_currency", { amount: C.money(second.amount, second.currency), currency: cur }))}</p>` : ""}${failed ? noticeHtml(t, { level: "error", text: t("failed_try_again"), how: t("fd_choose_other") }) : ""}<p class="note">${esc(t("not_proof"))}</p>${PART.payHtml()}
     <div class="methods">${methods.map((m) => { const ok = C.methodOk(m, S.realUser); return `<button class="method" data-act="method:${m}" ${ok ? "" : 'aria-disabled="true"'}>${icon(m === "cash" ? "ui-pay-wallet" : m === "card" ? "ui-pay-card" : m === "mobile_money" ? "ui-pay-mobile-money" : "ui-pay-bank")}<span>${esc(t(m))}</span>${ok ? "" : `<small>${esc(t("coming_soon"))}</small>`}</button>`; }).join("")}</div>
     ${restaurantLimits(ent()).tips ? `<div class="tips"><span>${esc(t("tip"))}</span>${[0, 5, 10, 15].map((p) => `<button class="pill${S.tipPct === p ? " on" : ""}" data-act="tip:${p}">${p}%</button>`).join("")}<small>${esc(t("tips_belong"))}</small></div>` : ""}
     <button class="link" data-act="back">${esc(t("back"))}</button></div>`;
@@ -360,7 +360,7 @@ function lockedScreen(): string {
 function page(): string {
   if (!S.unlocked) return lockedScreen(); const step = PART.view && (S.view === "main" || PART.view === "yes") ? PART.html() : "";
   const me = STAFF.find(WHO);
-  return (me ? staffWhoRow(me.name, me.role, t, (id) => icon(id)) : "") + (step || unlockedPage());   // who is serving, with Lock (owner, 2026-11-25)
+  return (me ? staffWhoRow(me.name, me.role, t, (id) => icon(id), !step && S.tab === "sell" && S.view === "main" ? PART.moreHtml("mic") : "") : "") + (step || unlockedPage());   // who is serving, with Lock (owner, 2026-11-25)
 }
 /** Lock now: the same as two minutes without use, by the person's own choice. */
 /** The screen a panel button chose, opened once a correct PIN is typed (owner, 2026-11-26: the panel never skips the PIN). */
