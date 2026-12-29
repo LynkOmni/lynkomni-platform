@@ -7860,7 +7860,7 @@
     {
      "id": "own_client",
      "leader": "Your own http client can be handed in",
-     "lynkomni": "The same in every language, for your own certificates or tests; a redirect never carries the key",
+     "lynkomni": "The same in every language, for your own certificates or tests",
      "built": true,
      "where": "tests/test_sdk_more.py"
     },

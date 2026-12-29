@@ -148,6 +148,14 @@ lynkdev run node invoice.mjs
 
 Open that folder in your code editor. The practice shop and your program start together from there.
 
+There is also an extension for your code editor. It shows each request of your program and marks a key written in code.
+
+```
+code --install-extension lynkomni.vsix
+
+https://lynkomni.com/developers/editor/README.md
+```
+
 The kit tries again when the connection breaks, and never makes the same change twice.
 
 Without internet, put a change in the outbox. It is sent later, in order and only once.
@@ -649,6 +657,7 @@ Nothing here asks you to change your code.
 | Product | What it is | New |
 |---|---|---|
 | LynkAPI | Error | maintenance |
+| LynkAPI | Ready-made kits | csharp 1.1.0, go 1.1.0, java 1.1.0, javascript 1.1.0, php 1.1.0, python 1.1.0, ruby 1.1.0 |
 | LynkAcademy | Field | academy:courses.read (6), academy:courses.write (3), academy:courses.write lessons (3), academy:learners.read (7), academy:results.read (10) |
 | LynkAcademy | Notice | CertificateIssued, CourseCompleted |
 | LynkBet | Field | bet:bets.read (13), bet:payouts.read (6), bet:referrals.read (7), bet:settlements.read (9), bet:shops.read (4), bet:tickets.read (4) |

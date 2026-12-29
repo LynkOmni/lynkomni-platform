@@ -32,6 +32,14 @@ lynkdev run node invoice.mjs
 
 Open that folder in your code editor. The practice shop and your program start together from there.
 
+There is also an extension for your code editor. It shows each request of your program and marks a key written in code.
+
+```
+code --install-extension lynkomni.vsix
+
+https://lynkomni.com/developers/editor/README.md
+```
+
 The kit tries again when the connection breaks, and never makes the same change twice.
 
 Without internet, put a change in the outbox. It is sent later, in order and only once.
