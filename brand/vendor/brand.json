@@ -178,6 +178,100 @@
       "auto": {
         "react": "LynkOmniWordmarkAuto"
       }
+    },
+    "lynkemail-logo": {
+      "kind": "logo",
+      "component": "LynkEmailLogo",
+      "accessibleName": "LynkEmail",
+      "minWidthPx": 96,
+      "viewBox": [
+        -8,
+        -8,
+        2284,
+        740
+      ],
+      "variants": {
+        "light": {
+          "svg": "svg/lynkomni-lynkemail-logo-light.svg",
+          "react": "LynkEmailLogoLight",
+          "android": "lynkomni_lynkemail_logo_light",
+          "ios": "lynkomni-lynkemail-logo-light"
+        },
+        "dark": {
+          "svg": "svg/lynkomni-lynkemail-logo-dark.svg",
+          "react": "LynkEmailLogoDark",
+          "android": "lynkomni_lynkemail_logo_dark",
+          "ios": "lynkomni-lynkemail-logo-dark"
+        },
+        "contrast-light": {
+          "svg": "svg/lynkomni-lynkemail-logo-contrast-light.svg",
+          "react": "LynkEmailLogoContrastLight",
+          "android": "lynkomni_lynkemail_logo_contrast_light",
+          "ios": "lynkomni-lynkemail-logo-contrast-light"
+        },
+        "contrast-dark": {
+          "svg": "svg/lynkomni-lynkemail-logo-contrast-dark.svg",
+          "react": "LynkEmailLogoContrastDark",
+          "android": "lynkomni_lynkemail_logo_contrast_dark",
+          "ios": "lynkomni-lynkemail-logo-contrast-dark"
+        },
+        "mono": {
+          "svg": "svg/lynkomni-lynkemail-logo-mono.svg",
+          "react": "LynkEmailLogoMono",
+          "android": "lynkomni_lynkemail_logo_mono",
+          "ios": "lynkomni-lynkemail-logo-mono"
+        }
+      },
+      "auto": {
+        "react": "LynkEmailLogoAuto"
+      }
+    },
+    "lynkemail-wordmark": {
+      "kind": "wordmark",
+      "component": "LynkEmailWordmark",
+      "accessibleName": "LynkEmail",
+      "minWidthPx": 80,
+      "viewBox": [
+        -8,
+        -8,
+        1629,
+        389
+      ],
+      "variants": {
+        "light": {
+          "svg": "svg/lynkomni-lynkemail-wordmark-light.svg",
+          "react": "LynkEmailWordmarkLight",
+          "android": "lynkomni_lynkemail_wordmark_light",
+          "ios": "lynkomni-lynkemail-wordmark-light"
+        },
+        "dark": {
+          "svg": "svg/lynkomni-lynkemail-wordmark-dark.svg",
+          "react": "LynkEmailWordmarkDark",
+          "android": "lynkomni_lynkemail_wordmark_dark",
+          "ios": "lynkomni-lynkemail-wordmark-dark"
+        },
+        "contrast-light": {
+          "svg": "svg/lynkomni-lynkemail-wordmark-contrast-light.svg",
+          "react": "LynkEmailWordmarkContrastLight",
+          "android": "lynkomni_lynkemail_wordmark_contrast_light",
+          "ios": "lynkomni-lynkemail-wordmark-contrast-light"
+        },
+        "contrast-dark": {
+          "svg": "svg/lynkomni-lynkemail-wordmark-contrast-dark.svg",
+          "react": "LynkEmailWordmarkContrastDark",
+          "android": "lynkomni_lynkemail_wordmark_contrast_dark",
+          "ios": "lynkomni-lynkemail-wordmark-contrast-dark"
+        },
+        "mono": {
+          "svg": "svg/lynkomni-lynkemail-wordmark-mono.svg",
+          "react": "LynkEmailWordmarkMono",
+          "android": "lynkomni_lynkemail_wordmark_mono",
+          "ios": "lynkomni-lynkemail-wordmark-mono"
+        }
+      },
+      "auto": {
+        "react": "LynkEmailWordmarkAuto"
+      }
     }
   },
   "small": {
@@ -1097,6 +1191,22 @@
       "android": "lynkomni_icon_ui_clock",
       "ios": "lynkomni-icon-ui-clock"
     },
+    "ui-eye": {
+      "group": "ui",
+      "accessibleName": "Hidden now, tap to show",
+      "svg": "icons/lynkomni-icon-ui-eye.svg",
+      "react": "UiEyeIcon",
+      "android": "lynkomni_icon_ui_eye",
+      "ios": "lynkomni-icon-ui-eye"
+    },
+    "ui-eye-bar": {
+      "group": "ui",
+      "accessibleName": "Showing now, tap to hide",
+      "svg": "icons/lynkomni-icon-ui-eye-bar.svg",
+      "react": "UiEyeBarIcon",
+      "android": "lynkomni_icon_ui_eye_bar",
+      "ios": "lynkomni-icon-ui-eye-bar"
+    },
     "lit-sell": {
       "group": "lowlit",
       "accessibleName": "Sell",
@@ -1220,6 +1330,13 @@
         "dark": "svg/lynkomni-picture-support-small-dark.svg"
       }
     }
+  },
+  "lynkemail": {
+    "accessibleName": "LynkEmail",
+    "folder": "lynkemail",
+    "logo": "lynkemail-logo",
+    "wordmark": "lynkemail-wordmark",
+    "emblem": "emblem"
   },
   "files": {
     "android/res/drawable/lynkomni_emblem_contrast_dark.xml": {
@@ -1574,6 +1691,14 @@
       "sha256": "1793fa00b2e90e152a77bb9afa4700487ca3adbc1677e8b6db9279adcbade431",
       "bytes": 533
     },
+    "android/res/drawable/lynkomni_icon_ui_eye.xml": {
+      "sha256": "c58d3936658f8322494fc300257be1cf4e20febc45929a0db5e6cfa34ddb8dd2",
+      "bytes": 711
+    },
+    "android/res/drawable/lynkomni_icon_ui_eye_bar.xml": {
+      "sha256": "27fbe4f5caa5d5c028e7fbc0bf484814e181e9964bde7c80c2bb507d36f51f15",
+      "bytes": 817
+    },
     "android/res/drawable/lynkomni_icon_ui_float.xml": {
       "sha256": "acbb665e711a6250a03092a8e5e68ca44ae377d9b4c1a07fc2e13ee269333d1d",
       "bytes": 628
@@ -1754,6 +1879,46 @@
       "sha256": "2da487b6f2bcc20addc556451cc6372aaef514e533d70dcd94a0c07819ac2287",
       "bytes": 6536
     },
+    "android/res/drawable/lynkomni_lynkemail_logo_contrast_dark.xml": {
+      "sha256": "5d6347ef1c1a7a9e8dab2c62e57def6ba62ff45b555d0366f699c4f6eac0f3c1",
+      "bytes": 7123
+    },
+    "android/res/drawable/lynkomni_lynkemail_logo_contrast_light.xml": {
+      "sha256": "3a97341eef36c40f9548e8fbef1dc6f919184d679ad8551aca9a4110b968dfdb",
+      "bytes": 7123
+    },
+    "android/res/drawable/lynkomni_lynkemail_logo_dark.xml": {
+      "sha256": "1149465e978b306850a6330d108c5a3b2ec1a0d0ca734a18b1269f65d922992f",
+      "bytes": 7123
+    },
+    "android/res/drawable/lynkomni_lynkemail_logo_light.xml": {
+      "sha256": "0499907ce8d9292d57099d0f03c0c9f1aff4fb508d9e4a76ecf52f2563084a88",
+      "bytes": 7123
+    },
+    "android/res/drawable/lynkomni_lynkemail_logo_mono.xml": {
+      "sha256": "9dc3d5bc4ee47375decc48bfc590b4ffd946ac19114e4e940850a381cda5af72",
+      "bytes": 7123
+    },
+    "android/res/drawable/lynkomni_lynkemail_wordmark_contrast_dark.xml": {
+      "sha256": "61557a10ec5fccdbc664c24e504836b09e9992c161937c9c7a0b0941d2078719",
+      "bytes": 4236
+    },
+    "android/res/drawable/lynkomni_lynkemail_wordmark_contrast_light.xml": {
+      "sha256": "f81669623e21a2e0e26b342f608a461ec6de1d425864954a052223d5bdf1b8c0",
+      "bytes": 4236
+    },
+    "android/res/drawable/lynkomni_lynkemail_wordmark_dark.xml": {
+      "sha256": "8db0d8935d9c3d190c2372ff2d4b18fc888f94ef26700601262d6043860ad564",
+      "bytes": 4236
+    },
+    "android/res/drawable/lynkomni_lynkemail_wordmark_light.xml": {
+      "sha256": "f8c90789fd43a193312b37a5c2e350c5865794315918e83149d84efb03f3c952",
+      "bytes": 4236
+    },
+    "android/res/drawable/lynkomni_lynkemail_wordmark_mono.xml": {
+      "sha256": "1d8bafb8bdf9e0333c241777857343975d309db5a06f7af5840a27530ace542b",
+      "bytes": 4236
+    },
     "android/res/drawable/lynkomni_wordmark_contrast_dark.xml": {
       "sha256": "ebff942833a0d64129913031a6b1e440ce303c72f6de91f28f468cef664e4c1c",
       "bytes": 5283
@@ -1775,12 +1940,12 @@
       "bytes": 5283
     },
     "brand/index.d.ts": {
-      "sha256": "23f39746562806982f4ac31f3b5c4e014cb8516b5b9f0a34a4913cac29434186",
-      "bytes": 1266
+      "sha256": "625487841308bd6237fd281d9b0d2d53b335f78acda68d345dfdd376d2d92998",
+      "bytes": 1308
     },
     "brand/index.js": {
-      "sha256": "ae8da1ac70b7e0f45bb3eaf1fe620adc3a2f3c1952923ea3ef3e1ae80325b933",
-      "bytes": 5881
+      "sha256": "c664ba7be19841f236ccf3ed5e3b3b70c8c3875bf1f2f062d4cfba8fa003f94e",
+      "bytes": 9077
     },
     "icons/lynkomni-icon-lit-agent.svg": {
       "sha256": "248bbc65b51f8f92f4cb11f07a6e29f3cd02326c3e3fb82c95f6cf572cffd964",
@@ -2113,6 +2278,14 @@
     "icons/lynkomni-icon-ui-edit.svg": {
       "sha256": "6dd4c6e0383a31cd3fcbfb4e69cbbcae2afbda734dd13737346b177381a130c6",
       "bytes": 210
+    },
+    "icons/lynkomni-icon-ui-eye-bar.svg": {
+      "sha256": "a171264b33070a08ecd1557676e97d991e1822886e3875eaf7295b32df9fe44b",
+      "bytes": 494
+    },
+    "icons/lynkomni-icon-ui-eye.svg": {
+      "sha256": "ff02085013a69ab28c71bb88471328b6d43d89deb4e7affd2400ba7aa06a5a1e",
+      "bytes": 388
     },
     "icons/lynkomni-icon-ui-float.svg": {
       "sha256": "5a7647a0f85e324a24457a665c841c2329069004f24b8a1f655e628ce04ba9f0",
@@ -2938,6 +3111,22 @@
       "sha256": "11e06f1c992ba04156d71fb40e3108ab46b79ed1fb0382953279d51521df862d",
       "bytes": 617
     },
+    "icons/react/UiEyeBarIcon.d.ts": {
+      "sha256": "34e2ec4b2a54007cfebd04ed889142fc5cd85fc295316b141f87bc076de6817d",
+      "bytes": 68
+    },
+    "icons/react/UiEyeBarIcon.js": {
+      "sha256": "a4a25ba8a32411356d9daa4474551c73fc98bb6da4aef21c3874ad78c8584799",
+      "bytes": 905
+    },
+    "icons/react/UiEyeIcon.d.ts": {
+      "sha256": "880b1f7b5deaf642dfde151bcf2c395b9ae54f28fc6d3c97265867226a7b2eb5",
+      "bytes": 62
+    },
+    "icons/react/UiEyeIcon.js": {
+      "sha256": "c78fc6e5cac4d85b41e2b2aa7932d14fe2d59e1ae1708068019d711dd9e3d3bf",
+      "bytes": 793
+    },
     "icons/react/UiFloatIcon.d.ts": {
       "sha256": "92705970db184170f0222ee0f1b2ff7ce83a3205f76ece93ded97a8ad53e7427",
       "bytes": 66
@@ -3259,12 +3448,12 @@
       "bytes": 628
     },
     "icons/react/index.d.ts": {
-      "sha256": "8c8add8697772af7329b577518fb712a42bdfaa93cb4b8d97e10a4a381fb361a",
-      "bytes": 10060
+      "sha256": "ddc087f0d644e5314b980e2636d2e3d2646d0c54150dffe97f71bfbae52b1422",
+      "bytes": 10213
     },
     "icons/react/index.js": {
-      "sha256": "28076bff582f1db46c70fba940332f228afdc485b9ba6f750603d855124b0b2f",
-      "bytes": 6784
+      "sha256": "f08182d9de011a05aa4959df1d80950e345d1a8bfe83e2d99a0f1f7fbca1ddd6",
+      "bytes": 6878
     },
     "ios/LynkOmniBrand.xcassets/Contents.json": {
       "sha256": "f5fb0e1f3a8142892ed092efb5955c1c2cc537003a89ad7bbdb9dade7fe8985f",
@@ -3349,6 +3538,86 @@
     "ios/LynkOmniBrand.xcassets/lynkomni-logo-mono.imageset/lynkomni-logo-mono.svg": {
       "sha256": "744f325827dc66e0d8c9cd6e1d893e5f38f4c10ac77207591bcaa9abcc2954b8",
       "bytes": 5777
+    },
+    "ios/LynkOmniBrand.xcassets/lynkomni-lynkemail-logo-contrast-dark.imageset/Contents.json": {
+      "sha256": "a0cbb7c27b3a53067ba1aaff1be9d0e637cbdbc82ca65512c0cd6ddd2f868c49",
+      "bytes": 248
+    },
+    "ios/LynkOmniBrand.xcassets/lynkomni-lynkemail-logo-contrast-dark.imageset/lynkomni-lynkemail-logo-contrast-dark.svg": {
+      "sha256": "fbcb7b28eb0b84d35be638e7b56ce722abe5a62e1cb557295b3c71b62725f6ff",
+      "bytes": 6318
+    },
+    "ios/LynkOmniBrand.xcassets/lynkomni-lynkemail-logo-contrast-light.imageset/Contents.json": {
+      "sha256": "b5ff34f327fef28c669d79280a3f4e817486d25ccb5d5d1020515577ce7ceb6e",
+      "bytes": 249
+    },
+    "ios/LynkOmniBrand.xcassets/lynkomni-lynkemail-logo-contrast-light.imageset/lynkomni-lynkemail-logo-contrast-light.svg": {
+      "sha256": "a6766602137bf74b78445aa55a6c3046010d8d40693fe1ac615b64dc17a07fc3",
+      "bytes": 6318
+    },
+    "ios/LynkOmniBrand.xcassets/lynkomni-lynkemail-logo-dark.imageset/Contents.json": {
+      "sha256": "26d21d8dee042c5199ed5e9aece2cf7fe5ef88e461145e2053c18ab1a22c996e",
+      "bytes": 239
+    },
+    "ios/LynkOmniBrand.xcassets/lynkomni-lynkemail-logo-dark.imageset/lynkomni-lynkemail-logo-dark.svg": {
+      "sha256": "04c7a95d127071cdbf5341edff37e5ebfb861878656d05536498bb12b3d41f5d",
+      "bytes": 6318
+    },
+    "ios/LynkOmniBrand.xcassets/lynkomni-lynkemail-logo-light.imageset/Contents.json": {
+      "sha256": "7bb37b307bb19194aba65c6652ce9a5c17fada9a3e13425410b619a689072d92",
+      "bytes": 240
+    },
+    "ios/LynkOmniBrand.xcassets/lynkomni-lynkemail-logo-light.imageset/lynkomni-lynkemail-logo-light.svg": {
+      "sha256": "50343b7aade25370d5a2d40762f35f674a221a2e60de137bb516d1266b0c326e",
+      "bytes": 6318
+    },
+    "ios/LynkOmniBrand.xcassets/lynkomni-lynkemail-logo-mono.imageset/Contents.json": {
+      "sha256": "d5c8db8047ddfc1bbc5b31ec32d840d9a653e23d9a86557ae3be9acf7c95be55",
+      "bytes": 284
+    },
+    "ios/LynkOmniBrand.xcassets/lynkomni-lynkemail-logo-mono.imageset/lynkomni-lynkemail-logo-mono.svg": {
+      "sha256": "35b26e2f61e2833a0d3f256e9a098c640d9b8b4816009e8d939abbd176b72954",
+      "bytes": 6338
+    },
+    "ios/LynkOmniBrand.xcassets/lynkomni-lynkemail-wordmark-contrast-dark.imageset/Contents.json": {
+      "sha256": "4d297fe87821bd25b005fb8c3168ea4a340af3dc1801c37ce6a189a98d5ede13",
+      "bytes": 252
+    },
+    "ios/LynkOmniBrand.xcassets/lynkomni-lynkemail-wordmark-contrast-dark.imageset/lynkomni-lynkemail-wordmark-contrast-dark.svg": {
+      "sha256": "4946fbe128063b39d57029b106e940186205803d3eb02a5efbe11fd59af888a2",
+      "bytes": 3701
+    },
+    "ios/LynkOmniBrand.xcassets/lynkomni-lynkemail-wordmark-contrast-light.imageset/Contents.json": {
+      "sha256": "49ce8af2f9458d33c5ac630cb02bcf1050c276bee5b50d39ce56380d6b06b724",
+      "bytes": 253
+    },
+    "ios/LynkOmniBrand.xcassets/lynkomni-lynkemail-wordmark-contrast-light.imageset/lynkomni-lynkemail-wordmark-contrast-light.svg": {
+      "sha256": "6ef5e8218cc2dea35c740c01f42ddd960ceacb6970b5717d36a68fdc13b97952",
+      "bytes": 3701
+    },
+    "ios/LynkOmniBrand.xcassets/lynkomni-lynkemail-wordmark-dark.imageset/Contents.json": {
+      "sha256": "f85ebcc1283cfeabfc2fedc6373179111e1da6aa08a49610926dc9469a894929",
+      "bytes": 243
+    },
+    "ios/LynkOmniBrand.xcassets/lynkomni-lynkemail-wordmark-dark.imageset/lynkomni-lynkemail-wordmark-dark.svg": {
+      "sha256": "65d758aa65e58d3b92a5f478fab1b5ebec8eecee5fbe1b29c0347865c18532d6",
+      "bytes": 3701
+    },
+    "ios/LynkOmniBrand.xcassets/lynkomni-lynkemail-wordmark-light.imageset/Contents.json": {
+      "sha256": "5b7a468ac7b5746df59ccbacc9b76bc4fee8c0396dd8d69cfedfe146b957ef36",
+      "bytes": 244
+    },
+    "ios/LynkOmniBrand.xcassets/lynkomni-lynkemail-wordmark-light.imageset/lynkomni-lynkemail-wordmark-light.svg": {
+      "sha256": "543a608e3ed02b4a8c2543be1dab1daacefb912f2df22b2aa58caaf1181837af",
+      "bytes": 3701
+    },
+    "ios/LynkOmniBrand.xcassets/lynkomni-lynkemail-wordmark-mono.imageset/Contents.json": {
+      "sha256": "e3295e29ba1fb9dc523b2939daf0548da68e799e309f4b185c4ba41c80470c4a",
+      "bytes": 288
+    },
+    "ios/LynkOmniBrand.xcassets/lynkomni-lynkemail-wordmark-mono.imageset/lynkomni-lynkemail-wordmark-mono.svg": {
+      "sha256": "cf0e3f2209a775882c5a2f33b65acd64a7a14ff424547c07578f6a4a0edd7868",
+      "bytes": 3711
     },
     "ios/LynkOmniBrand.xcassets/lynkomni-wordmark-contrast-dark.imageset/Contents.json": {
       "sha256": "43135aea20ff73185328fe8153dc13efdf0b3fe86f783ada8800531d9346c634",
@@ -4058,6 +4327,22 @@
       "sha256": "6dd4c6e0383a31cd3fcbfb4e69cbbcae2afbda734dd13737346b177381a130c6",
       "bytes": 210
     },
+    "ios/LynkOmniIcons.xcassets/lynkomni-icon-ui-eye-bar.imageset/Contents.json": {
+      "sha256": "7386d63085c576451aeb5f374c9a8e811d1b502b63a9c60ac7b77faa449904d4",
+      "bytes": 280
+    },
+    "ios/LynkOmniIcons.xcassets/lynkomni-icon-ui-eye-bar.imageset/lynkomni-icon-ui-eye-bar.svg": {
+      "sha256": "a171264b33070a08ecd1557676e97d991e1822886e3875eaf7295b32df9fe44b",
+      "bytes": 494
+    },
+    "ios/LynkOmniIcons.xcassets/lynkomni-icon-ui-eye.imageset/Contents.json": {
+      "sha256": "212d3350452ab4f20fdee867ef8d88a9b849bf1c3e8fa1328cdb756ac9b93e26",
+      "bytes": 276
+    },
+    "ios/LynkOmniIcons.xcassets/lynkomni-icon-ui-eye.imageset/lynkomni-icon-ui-eye.svg": {
+      "sha256": "ff02085013a69ab28c71bb88471328b6d43d89deb4e7affd2400ba7aa06a5a1e",
+      "bytes": 388
+    },
     "ios/LynkOmniIcons.xcassets/lynkomni-icon-ui-float.imageset/Contents.json": {
       "sha256": "25a9190a204d5c7f1c9869c3413108b8917d9382bc2c4a581a70c24e8dca2b22",
       "bytes": 278
@@ -4378,6 +4663,162 @@
       "sha256": "c9305e4f84cbc8b54a324693b0081dafc3e0720910bfbd3b9599ba00e4223fc2",
       "bytes": 215
     },
+    "lynkemail/android/res/drawable-night/ic_launcher_foreground.xml": {
+      "sha256": "3082fe116393f24fd0f07f9e7aea9ed7ddccab70fe89aaf4c1bfa422b9ddb76d",
+      "bytes": 4857
+    },
+    "lynkemail/android/res/drawable-night/ic_splash.xml": {
+      "sha256": "77f0e8416d02fb98949d62da33ad4fc8f4e7a44fff5795a0f88e6565a7b787f8",
+      "bytes": 4858
+    },
+    "lynkemail/android/res/drawable/ic_launcher_foreground.xml": {
+      "sha256": "d047a69c266c89ee2dd499e8d6b24f0db8adbee37794f4183fd3c3d9fb53548a",
+      "bytes": 4857
+    },
+    "lynkemail/android/res/drawable/ic_launcher_monochrome.xml": {
+      "sha256": "8bf7232edac45352d9b0192a3ca79f29e9ca5eb45292891be7eb45c32edf57b3",
+      "bytes": 4857
+    },
+    "lynkemail/android/res/drawable/ic_notification.xml": {
+      "sha256": "ca21102aa0206b32746713c2628f71d805feef2e7169842a3f6ff836458284ac",
+      "bytes": 4704
+    },
+    "lynkemail/android/res/drawable/ic_splash.xml": {
+      "sha256": "5addc4415e5c51a6b52da09388674b808591ed04064208fb4022fbee5ccec837",
+      "bytes": 4858
+    },
+    "lynkemail/android/res/mipmap-anydpi-v26/ic_launcher.xml": {
+      "sha256": "bbaf996b7b1356da55819d20c1920c34e20b1288fe7cec441aefeda5ea53d24a",
+      "bytes": 341
+    },
+    "lynkemail/android/res/mipmap-anydpi-v26/ic_launcher_round.xml": {
+      "sha256": "bbaf996b7b1356da55819d20c1920c34e20b1288fe7cec441aefeda5ea53d24a",
+      "bytes": 341
+    },
+    "lynkemail/android/res/values-night/lynkemail_app_colors.xml": {
+      "sha256": "082cdaebfa7ecd5b9496edabdef7353f5566a29090308ade64ef183df80f97bd",
+      "bytes": 173
+    },
+    "lynkemail/android/res/values/lynkemail_app_colors.xml": {
+      "sha256": "a9b9c1d42cba90d705e57839fd97c481e17b004c52f6db768df20e49e63be990",
+      "bytes": 173
+    },
+    "lynkemail/email/sender-logo.svg": {
+      "sha256": "222638cd6d3f4bbd5307e73f86c10b2d4990b171cebd37ab8310119e92ff131f",
+      "bytes": 4529
+    },
+    "lynkemail/ios/LynkEmail.xcassets/AppIcon.appiconset/Contents.json": {
+      "sha256": "5febb50395ce0f95903b703fe32878ed3115cbf1db84f9fa043d8c373a663702",
+      "bytes": 696
+    },
+    "lynkemail/ios/LynkEmail.xcassets/Contents.json": {
+      "sha256": "f5fb0e1f3a8142892ed092efb5955c1c2cc537003a89ad7bbdb9dade7fe8985f",
+      "bytes": 60
+    },
+    "lynkemail/ios/LynkEmail.xcassets/LaunchBackground.colorset/Contents.json": {
+      "sha256": "82354176d96148cac9ef93a87caf291106ad34e4ba5d608dce6dc497d03644cc",
+      "bytes": 666
+    },
+    "lynkemail/web/favicon.svg": {
+      "sha256": "afda64bed8bca686d2bbb85dee777a080ffc437261c4e8e53b2007a1946ee6c8",
+      "bytes": 4309
+    },
+    "react/LynkEmailLogoAuto.d.ts": {
+      "sha256": "f34f7d9ad1439e4796aab3dd59bc9834a3dd5f433d9535b87762ff65d456753d",
+      "bytes": 78
+    },
+    "react/LynkEmailLogoAuto.js": {
+      "sha256": "8bcdf2a0ac5844ffe6c9f539d7933fbfc4e532a7d1e060f6d3dcc579eb87b026",
+      "bytes": 6891
+    },
+    "react/LynkEmailLogoContrastDark.d.ts": {
+      "sha256": "fd32ebef712bc285354938df0abe8906e3bb6e9aeb1c2a504fd0e5e7919b52d1",
+      "bytes": 94
+    },
+    "react/LynkEmailLogoContrastDark.js": {
+      "sha256": "a9663d6304575e8955b923a3c2e76990ca8ba57c91e07e2be7ac215aa21fa572",
+      "bytes": 6743
+    },
+    "react/LynkEmailLogoContrastLight.d.ts": {
+      "sha256": "28cad9f80c171308f232bbc187191cc76eb1b36a7ce924df60b0d05fd89e7c68",
+      "bytes": 96
+    },
+    "react/LynkEmailLogoContrastLight.js": {
+      "sha256": "100295433e4aa84b8ccde9b5ed4907ef633a5cb2d418d9ebf73e0dead9012112",
+      "bytes": 6745
+    },
+    "react/LynkEmailLogoDark.d.ts": {
+      "sha256": "111024f778450ff3e0bdd50897097812ff5478920543de427467c55bc76fc451",
+      "bytes": 78
+    },
+    "react/LynkEmailLogoDark.js": {
+      "sha256": "86740f9fc563d426a6a2c5fed2e8464c50dbee0cb2c5341fb9168deaf0c22e3e",
+      "bytes": 6727
+    },
+    "react/LynkEmailLogoLight.d.ts": {
+      "sha256": "5c6b2d2600e61297cd265d43f187d46f9226b33d3d8b8969f8dc47a864cc8fd1",
+      "bytes": 80
+    },
+    "react/LynkEmailLogoLight.js": {
+      "sha256": "e6092435b3191475f8a3862e35d8ea564cebdcb55d26c5718fc127d8b0455628",
+      "bytes": 6729
+    },
+    "react/LynkEmailLogoMono.d.ts": {
+      "sha256": "1da90685b650556110d7d69861274005dd29f607f5e99c5f3575cc227c7d173b",
+      "bytes": 78
+    },
+    "react/LynkEmailLogoMono.js": {
+      "sha256": "f3b358b94e04ea518e7fbdee87219537521e4c0296d127cd82da8d1225d9f73d",
+      "bytes": 6747
+    },
+    "react/LynkEmailWordmarkAuto.d.ts": {
+      "sha256": "76bcfa3a43984e800a2a07b03f83343c9b8488c277470edf50934b16138fdcef",
+      "bytes": 86
+    },
+    "react/LynkEmailWordmarkAuto.js": {
+      "sha256": "ccde8c1706c2a52f057b5495b399d32a27e9e3e3144c0a62ebad6668c605f282",
+      "bytes": 4138
+    },
+    "react/LynkEmailWordmarkContrastDark.d.ts": {
+      "sha256": "d5e83e253d7a3ba4abb41abfbc8889da0875a142c818c0cce74c0479eec975c1",
+      "bytes": 102
+    },
+    "react/LynkEmailWordmarkContrastDark.js": {
+      "sha256": "0939f99c1a31c5ccf6db62db7cb4b90ace4a995030fdec97a5893f7e0254086d",
+      "bytes": 4072
+    },
+    "react/LynkEmailWordmarkContrastLight.d.ts": {
+      "sha256": "303a940e67dba1fa116762ad2ee9f45cf09fea1a0786fd137742bf88c19fad18",
+      "bytes": 104
+    },
+    "react/LynkEmailWordmarkContrastLight.js": {
+      "sha256": "899850d723de0bbd8f6479717b9cc6c78562bb20874bdc502651a1fcd1275b43",
+      "bytes": 4074
+    },
+    "react/LynkEmailWordmarkDark.d.ts": {
+      "sha256": "2e6ac0d7bee065293380ae6d403c97b2263b026c9497b22d8b5bccc4924a9e5b",
+      "bytes": 86
+    },
+    "react/LynkEmailWordmarkDark.js": {
+      "sha256": "21873902c250f141c0476de0cacb600feb43fa877538ad637af607789f04c225",
+      "bytes": 4056
+    },
+    "react/LynkEmailWordmarkLight.d.ts": {
+      "sha256": "93cb84bb163d48d6914d0699eea8cab3fd9a2c3dfd018ec6e4d2764ad06b060c",
+      "bytes": 88
+    },
+    "react/LynkEmailWordmarkLight.js": {
+      "sha256": "684e4a662c56e862ff5fcb30a0c85c6c89c14573c4268e9a2bdae6c98208bebb",
+      "bytes": 4058
+    },
+    "react/LynkEmailWordmarkMono.d.ts": {
+      "sha256": "73037435355a6680f564a0e8d9cd4aed51d0a4c8af6d9d7f9c3c1514cb7605b8",
+      "bytes": 86
+    },
+    "react/LynkEmailWordmarkMono.js": {
+      "sha256": "d3cdbb318f066f9c766854c1137b4cd293f2889e61799e31581a75601729d71c",
+      "bytes": 4066
+    },
     "react/LynkOmniEmblemAuto.d.ts": {
       "sha256": "1eb905eeb7e0ab394c6a5345d16864ba83a892c117ddd086f7760ac880d79474",
       "bytes": 80
@@ -4523,12 +4964,12 @@
       "bytes": 5190
     },
     "react/index.d.ts": {
-      "sha256": "92da1319c16aa1f1b787da8fd84ffdb058679995aaafddbab03aa3fa8040472c",
-      "bytes": 1752
+      "sha256": "f8167999a07c85f7934137a8a3529919af676128491666eef709ffc9e7b83644",
+      "bytes": 2808
     },
     "react/index.js": {
-      "sha256": "a8a3631db9af3858a8b1960b6023f758f795b3dca4156ed216f93d7087cf2f29",
-      "bytes": 1298
+      "sha256": "65ff9298ddbf1cb7943c1ac26074be299a6a297eb33c334294f548bea08168dc",
+      "bytes": 2138
     },
     "svg/lynkomni-emblem-contrast-dark.svg": {
       "sha256": "190520bab722a144b27a1e99aaea65919d2c76202de67819ec768597f265e080",
@@ -4589,6 +5030,46 @@
     "svg/lynkomni-logo-mono.svg": {
       "sha256": "744f325827dc66e0d8c9cd6e1d893e5f38f4c10ac77207591bcaa9abcc2954b8",
       "bytes": 5777
+    },
+    "svg/lynkomni-lynkemail-logo-contrast-dark.svg": {
+      "sha256": "fbcb7b28eb0b84d35be638e7b56ce722abe5a62e1cb557295b3c71b62725f6ff",
+      "bytes": 6318
+    },
+    "svg/lynkomni-lynkemail-logo-contrast-light.svg": {
+      "sha256": "a6766602137bf74b78445aa55a6c3046010d8d40693fe1ac615b64dc17a07fc3",
+      "bytes": 6318
+    },
+    "svg/lynkomni-lynkemail-logo-dark.svg": {
+      "sha256": "04c7a95d127071cdbf5341edff37e5ebfb861878656d05536498bb12b3d41f5d",
+      "bytes": 6318
+    },
+    "svg/lynkomni-lynkemail-logo-light.svg": {
+      "sha256": "50343b7aade25370d5a2d40762f35f674a221a2e60de137bb516d1266b0c326e",
+      "bytes": 6318
+    },
+    "svg/lynkomni-lynkemail-logo-mono.svg": {
+      "sha256": "35b26e2f61e2833a0d3f256e9a098c640d9b8b4816009e8d939abbd176b72954",
+      "bytes": 6338
+    },
+    "svg/lynkomni-lynkemail-wordmark-contrast-dark.svg": {
+      "sha256": "4946fbe128063b39d57029b106e940186205803d3eb02a5efbe11fd59af888a2",
+      "bytes": 3701
+    },
+    "svg/lynkomni-lynkemail-wordmark-contrast-light.svg": {
+      "sha256": "6ef5e8218cc2dea35c740c01f42ddd960ceacb6970b5717d36a68fdc13b97952",
+      "bytes": 3701
+    },
+    "svg/lynkomni-lynkemail-wordmark-dark.svg": {
+      "sha256": "65d758aa65e58d3b92a5f478fab1b5ebec8eecee5fbe1b29c0347865c18532d6",
+      "bytes": 3701
+    },
+    "svg/lynkomni-lynkemail-wordmark-light.svg": {
+      "sha256": "543a608e3ed02b4a8c2543be1dab1daacefb912f2df22b2aa58caaf1181837af",
+      "bytes": 3701
+    },
+    "svg/lynkomni-lynkemail-wordmark-mono.svg": {
+      "sha256": "cf0e3f2209a775882c5a2f33b65acd64a7a14ff424547c07578f6a4a0edd7868",
+      "bytes": 3711
     },
     "svg/lynkomni-picture-assistant-small.svg": {
       "sha256": "09960927e7c30b737b37f9e495f3a618c5b698a0728541a32ce07a6d3838e9bf",
@@ -4723,6 +5204,158 @@
     "email/picture-support-dark@2x.png": {
       "sha256": "1b32d82407fb508deaf12993c62d231d4e80f485c9c3e3589e12b28ef3ff16cb",
       "bytes": 6217
+    },
+    "lynkemail/web/favicon-32.png": {
+      "sha256": "4a75e2b75e94514217c535ad5c93818ae046440886015b2a90c356a42e741780",
+      "bytes": 731
+    },
+    "lynkemail/web/favicon.ico": {
+      "sha256": "6d7ebe33df06ea34d0b8547c8eac28fb8e3991690e115062042dd5a82401d706",
+      "bytes": 2224
+    },
+    "lynkemail/web/apple-touch-icon-180.png": {
+      "sha256": "2183d5862ef23226bd233aa1df09a0c2bde78d9a26c025ffbfb214dd1a8f5c2e",
+      "bytes": 2500
+    },
+    "lynkemail/web/pwa-192.png": {
+      "sha256": "095bb7045db8579d618f08b40a496ca4091b78c27eaf697bd974f34114506d29",
+      "bytes": 3118
+    },
+    "lynkemail/web/pwa-512.png": {
+      "sha256": "bfa7170c6f740e6ed03cee144655128efb1c3b4b559491da3a089d0110ae06c8",
+      "bytes": 9318
+    },
+    "lynkemail/web/pwa-maskable-512.png": {
+      "sha256": "0e38c1c57b6bdad3ad489541aa6573a30b13c2200153d9ea8683caa1e19627f0",
+      "bytes": 6857
+    },
+    "lynkemail/web/pwa-monochrome-512.png": {
+      "sha256": "b5369631c54ff57a42a4dcb4acf76c3513f0d0acbf3f37eb2723309e0a4a0d1e",
+      "bytes": 6495
+    },
+    "lynkemail/web/notification-badge-96.png": {
+      "sha256": "913c00a3180f7eb6ef8c1f5705342d35f827b900af4836187ccae39018f302be",
+      "bytes": 1418
+    },
+    "lynkemail/web/share-1200x630-light.png": {
+      "sha256": "62753c8fbe1e83e64482b109924ef121a9d69351e1736b72e419ecc4ab5391a3",
+      "bytes": 12682
+    },
+    "lynkemail/web/share-1200x630-dark.png": {
+      "sha256": "91539cbda8f5d9e396a81e4e7c325feadfb5f9c8dbd1ca18fd120dcc11d5b24d",
+      "bytes": 13345
+    },
+    "lynkemail/email/logo-light.png": {
+      "sha256": "eca8e2a496da623db7e17457b7a8bd14e652e7369e596b6e1017622964578a58",
+      "bytes": 2692
+    },
+    "lynkemail/email/logo-light@2x.png": {
+      "sha256": "e9e303c7f09845b14a9d7252c69b46973ec868cea3e6ab2f6bcb6f2c01981d82",
+      "bytes": 5195
+    },
+    "lynkemail/email/logo-dark.png": {
+      "sha256": "4a97b70ea7a672195345b63678e9b91bd350eb749756c370fa4881ac8718bc99",
+      "bytes": 2449
+    },
+    "lynkemail/email/logo-dark@2x.png": {
+      "sha256": "f06154006829a20224bf8fc14bb97f961d0cc833b49e4a80fb311241b33a7771",
+      "bytes": 4801
+    },
+    "lynkemail/email/wordmark-light.png": {
+      "sha256": "274310c776dfe38f20ab981dc2be7fa388da0725301f2f52bc1c234f8128fd6c",
+      "bytes": 1895
+    },
+    "lynkemail/email/wordmark-light@2x.png": {
+      "sha256": "5017d30301014a96c101fbf39ffddfbd4cbaa0e2643fc2754c24835030b15986",
+      "bytes": 3542
+    },
+    "lynkemail/email/wordmark-dark.png": {
+      "sha256": "0e7995716acc5a436479219f891fcc7adf17273c8fb031d612a0177128602fba",
+      "bytes": 1710
+    },
+    "lynkemail/email/wordmark-dark@2x.png": {
+      "sha256": "35c0f91304d4223373b6d0542806d087757dd5a170c1f2b71656f29e23156eee",
+      "bytes": 3215
+    },
+    "lynkemail/email/emblem-light.png": {
+      "sha256": "b56e96491e6610790e81f8a8489fd5292a21b3b2a1fd236b7a624f7a4ed0ab88",
+      "bytes": 1065
+    },
+    "lynkemail/email/emblem-light@2x.png": {
+      "sha256": "f54b51453c88783b3380a1787efe4a3c4e358999154dc6bb28b8c8f78ff05a5a",
+      "bytes": 1962
+    },
+    "lynkemail/email/emblem-dark.png": {
+      "sha256": "51724f2b674813b51f14bb1966279a10fa5cea3b331d8f65a88b4fdcdf49dd70",
+      "bytes": 985
+    },
+    "lynkemail/email/emblem-dark@2x.png": {
+      "sha256": "aea02f861d00f728d20cc20f69b0e72daf703e73986d3ed0caab28ab4759ec3d",
+      "bytes": 1821
+    },
+    "lynkemail/social/profile-1024-light.png": {
+      "sha256": "bd5142f3c32b44ff03d4149769e8b8079f32bb1d63340a9ee02717cd80ac461c",
+      "bytes": 17677
+    },
+    "lynkemail/social/profile-1024-dark.png": {
+      "sha256": "6bbb244b0aeef11a9e157c952479a59deca504f045eb7b0519b0c292b3c918fb",
+      "bytes": 18853
+    },
+    "lynkemail/android/res/mipmap-mdpi/ic_launcher.png": {
+      "sha256": "bcf9e1aa34907221aef3b6d9879f06b9194aea8cb5f45a0bf66924cbbc0fb96f",
+      "bytes": 1020
+    },
+    "lynkemail/android/res/mipmap-hdpi/ic_launcher.png": {
+      "sha256": "8c071610549a35a20d9f6b2c947a0525805e0a9cc3a975cdd8916dbba796346e",
+      "bytes": 1442
+    },
+    "lynkemail/android/res/mipmap-xhdpi/ic_launcher.png": {
+      "sha256": "53afc622ea32568bcd729d2a38162b2fd4d2de3740668f341ed5783da2a17e76",
+      "bytes": 1926
+    },
+    "lynkemail/android/res/mipmap-xxhdpi/ic_launcher.png": {
+      "sha256": "d1c4c4c5c34a9df3331ef24993652133af37ca26ff4e76481af6d73b3ee5a9a7",
+      "bytes": 2881
+    },
+    "lynkemail/android/res/mipmap-xxxhdpi/ic_launcher.png": {
+      "sha256": "40b1825576b27b5978478f860a037cee78a49f2c4523ebe92db594eab083605d",
+      "bytes": 3908
+    },
+    "lynkemail/android/res/mipmap-mdpi/ic_launcher_round.png": {
+      "sha256": "dbaad934269321dee6d5788b1da487201dac5a2e1d27cce63f73f8eaeabb7220",
+      "bytes": 1172
+    },
+    "lynkemail/android/res/mipmap-hdpi/ic_launcher_round.png": {
+      "sha256": "0f48e97826b46d4f0ed5a77a26e6a80d0d91ab5c91ffff39ff806695070e21f5",
+      "bytes": 1731
+    },
+    "lynkemail/android/res/mipmap-xhdpi/ic_launcher_round.png": {
+      "sha256": "b4d5535396600dfb7cb8ef09441944afff1698b70d779cffcf867ee62aa0766b",
+      "bytes": 2310
+    },
+    "lynkemail/android/res/mipmap-xxhdpi/ic_launcher_round.png": {
+      "sha256": "8e6498d045c3c0fbd10b90ac5c2bc966dee5d28bae2fcd11623dc063fdc9f0f3",
+      "bytes": 3464
+    },
+    "lynkemail/android/res/mipmap-xxxhdpi/ic_launcher_round.png": {
+      "sha256": "2bba866d9777e4d028e7ac5b7da10090a75c0734b7565c7f9b085358ba2cca7e",
+      "bytes": 4742
+    },
+    "lynkemail/android/play-store-512.png": {
+      "sha256": "375aa2dfed3fa585fc3c5f8fcd6ec18dd14007e23a6cdac9143c8523e7d8677a",
+      "bytes": 8203
+    },
+    "lynkemail/ios/LynkEmail.xcassets/AppIcon.appiconset/icon-light.png": {
+      "sha256": "f914bfcc7a7cccc80edac064f4dde6f0cbacc2771d1f16cbc182433a78c00b9f",
+      "bytes": 18587
+    },
+    "lynkemail/ios/LynkEmail.xcassets/AppIcon.appiconset/icon-dark.png": {
+      "sha256": "96930718805ca78d1325fcbcf45e258e128bcf46972662e25e65eeaa98ed079f",
+      "bytes": 18839
+    },
+    "lynkemail/ios/LynkEmail.xcassets/AppIcon.appiconset/icon-tinted.png": {
+      "sha256": "89b7c5346b7e560dc295f63bdf4ee0c9df1eed5bbad7b8e8f7a7a37946924166",
+      "bytes": 17972
     },
     "web/icons-snippet.json": {
       "sha256": "d1cb9898c4c8da5dac7fcf8c5cac059ca6e4ac4ad63ee35d66639bb6eddda80c",
