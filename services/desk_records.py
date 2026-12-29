@@ -32,8 +32,15 @@ def _refs(data, path):
     head, _, rest = path.partition("."); return _refs(data.get(head), rest) if rest else [data.get(head)]
 
 
+def _kept(old, new):
+    """Whether everything that was paid is still there, unchanged."""
+    if old is None: return True
+    if "parts" in old: return new is not None and all(not x["ref"] or (i < len(new["parts"]) and new["parts"][i] == x) for i, x in enumerate(old["parts"]))
+    return not old.get("ref") or old == new
+
+
 class DeskRecords:
-    def __init__(s, platform): s.p, db = platform, platform.c.store.db; s.t, s.n, s.blocks = Table(db, "dr_records"), Table(db, "dr_count"), Table(db, "dr_desks"); s.seen = {}
+    def __init__(s, platform): s.p, db = platform, platform.c.store.db; s.t, s.n, s.blocks = Table(db, "dr_records"), Table(db, "dr_count"), Table(db, "dr_desks"); s.seen = {}; s.books = Table(db, "dr_books")
     def _role(s, m, who): return s.p.bookings.engine(m).people.get(who)
 
     def _next(s, m, app): k = f"{m}|{app}"; n = (s.n.get(k) or {"n": 0})["n"] + 1; s.n.put(k, {"n": n}); return n
@@ -80,6 +87,7 @@ class DeskRecords:
             b = s.p.bookings.by_public(m, i if spec["booking"] == "key" else x.get("booking"))
             if b is None and old is None: return "no_booking"
         if new is not None and spec.get("adds") and (new["n"] * new["each"] != new["amount"] or sum(t["amount"] for t in new["to"]) != new["amount"]): return "parts"
+        if spec.get("provider") and not _kept(old, new): return "paid"                                    # what was paid stays as it was: a mistake is put right with a line of its own
         own = {p["ref"] for p in b["paid"]} if b else set()                                             # what the cloud itself knows was paid for the booking
         for path in spec.get("provider", ()):
             had, now = _refs(old, path), _refs(new, path)
@@ -88,7 +96,7 @@ class DeskRecords:
         return None
 
     def _write(s, m, who, role, app, a):
-        out, e = [], s.p.bookings.engine(m)
+        out, bills = [], set()
         for x in a["list"][:R["most"]]:
             c, i, new = str(x["c"]), str(x["id"])[:300], x.get("data"); spec = R["apps"][app]["collections"].get(c)
             try:
@@ -98,6 +106,8 @@ class DeskRecords:
                 why = "changed" if int(x.get("v") or 0) != v else s._why_not(m, spec, i, str(x["by"]), old, new)
             except (KeyError, TypeError, ValueError, AttributeError): why, v, old = "none", 0, None
             out.append({"c": c, "id": i, "ok": False, "why": why, "v": v, "data": old} if why else {"c": c, "id": i, "ok": True, "v": s._put(m, app, c, i, new)})
+            if not why and app == "hotel" and c in ("paid", "items"): bills.add((new or old)["booking"])
+        for b in sorted(bills): s._books(m, b)
         return {"ok": True, "done": out}
 
     def all(s, m, app, c):
@@ -117,4 +127,22 @@ class DeskRecords:
         if r is None or not spec.get("provider") or not reference: return B.no("none")
         d = s._data(r); x = d["parts"][part] if part is not None else d
         if x["ref"]: return {"ok": True} if x["ref"] == reference else B.no("paid_already")
-        x["ref"] = reference; s._put(m, app, c, i, d); return {"ok": True}
+        x["ref"] = reference; s._put(m, app, c, i, d)
+        if app == "hotel" and c == "paid": s._books(m, d["booking"])
+        return {"ok": True}
+
+    def _books(s, m, booking):
+        """What a guest's bill brings into the books (services/booking_office.py), each payment once: cash into the till, a provider's into the clearing account, one given back out again. What is
+        on a company's invoice belongs to the invoice. The town's tax is never the house's income: once the bill is paid it is owed to the town."""
+        b = s.p.bookings.by_public(m, booking)
+        if b is None: return
+        own, O, k = {p["ref"] for p in b["paid"]}, s.p.booking_office, f"{m}|{booking}"; had = s.books.get(k) or {"done": [], "tax": 0}; done, tax = list(had["done"]), had["tax"]
+        items = [x for x in s.all(m, "hotel", "items").values() if x["booking"] == booking]; paid = [x for x in s.all(m, "hotel", "paid").values() if x["booking"] == booking and x["ref"]]
+        for x in paid:
+            if x["key"] in done or x["ref"] in own or x["way"] == "company": continue
+            box = "1000" if x["way"] == "cash" else "1010"; done.append(x["key"])
+            if x["amount"] > 0: O.taken(m, booking, x["amount"], box)
+            else: O.back(m, booking, -x["amount"], box)
+        due = sum(x["amount"] for x in items if x["kind"] == "tax") if items and sum(x["amount"] for x in paid) >= sum(x["amount"] for x in items) else 0
+        if due != tax: O.town_tax(m, due - tax)
+        s.books.put(k, {"done": done, "tax": due})

@@ -52,6 +52,20 @@ class Records(Base):
         v = max(r["v"] for r in self.r.call("dee", self.m, "read", {"app": "hotel"}, self.t)["rows"] if r["id"] == "p1"); self.assertEqual(self.why("max", "paid", "p1", None, v), "paid"); self.assertEqual(self.why("max", "paid", "p1", self.pay("p1", b), v), "paid")
         plan = {"booking": b, "parts": [{"due": 1, "amount": 5, "ref": None, "t": None}, {"due": 2, "amount": 5, "ref": None, "t": None}], "grace_days": 1, "late_fee": 0, "fees": []}; self.good("dee", "plans", b, plan); self.assertTrue(self.r.provider(self.m, "hotel", "plans", b, "pay_3", 1)["ok"]); self.assertEqual(self.r.all(self.m, "hotel", "plans")[b]["parts"][1]["ref"], "pay_3")
 
+    def test_a_guests_bill_reaches_the_books_once(self):
+        """Two nights at 100.00, the town's tax 10.00 and breakfast 30.00: 240.00, paid 40.00 in cash and 200.00 by card. The house earns 230.00 and owes the town 10.00."""
+        def books():
+            tb = {}
+            for e in self.p.c.store.of(self.m, "journal.posted"):
+                for acct, dr, cr in e["payload"]["lines"]:
+                    tb[acct] = tb.get(acct, 0) + dr - cr
+            return {k: v for k, v in tb.items() if v}
+        self.tax(); b = self.ok("cu1", "hold", service=self.room, ask=self.stay)["id"]; code = self.ok("cu1", "book", booking=b)["code"]; self.t = T0 + 12 * D + 7 * H; self.assertEqual(self.do("dee", "door", code=code, place=self.inn)["answer"], "ok")
+        self.good("dee", "items", "q0", self.item("q0", b, 10000, 2, kind="room")); self.good("dee", "items", "q1", self.item("q1", b, 250, 4, kind="tax")); self.good("dee", "items", "k1", self.item("k1", b))
+        cash = {**self.pay("p1", b, "cash", "p1"), "amount": 4000}; v = self.good("dee", "paid", "p1", cash); self.assertEqual(books(), {"1000": 4000, "4000": -4000}); self.good("dee", "paid", "p2", {**self.pay("p2", b), "amount": 20000}); self.assertEqual(books(), {"1000": 4000, "4000": -4000}, "the card has not answered yet")
+        for _ in range(2): self.assertTrue(self.r.provider(self.m, "hotel", "paid", "p2", "pay_1")["ok"])
+        want = {"1000": 4000, "1010": 20000, "4000": -23000, "2100": -1000}; self.assertEqual(books(), want); self.good("dee", "paid", "p1", cash, v); self.assertEqual(books(), want); self.assertEqual(self.why("dee", "paid", "p1", {**cash, "amount": 100}, v), "paid", "a payment is never changed afterwards")
+
     def test_who_may_and_who_must_be_somebody_else(self):
         b = self.booked(); pic = {"print": "a", "t": 1}; c = {"id": "dm1", "booking": b, "amount": 5000, "before": pic, "after": {"print": "b", "t": 2}, "by": "max", "t": T0, "state": "disputed", "settled": None, "taken": 0}
         self.assertEqual(self.why("dee", "taxes", self.inn, []), "not_allowed"); self.assertEqual(self.r.call("cu1", self.m, "read", {"app": "hotel"}, self.t)["why"], "not_allowed"); v = self.good("max", "claims", "dm1", c); won = {**c, "state": "taken", "taken": 5000}

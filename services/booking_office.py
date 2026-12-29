@@ -78,6 +78,10 @@ class BookingOffice:
         """A pass is received in advance (2500) and earned visit by visit; a visit given back is taken out of the income again."""
         s._post(m, [(account, sold, 0), ("2500", 0, sold)]); s._post(m, [("2500", earned, 0), ("4000", 0, earned)] if earned >= 0 else [("4000", -earned, 0), ("2500", 0, -earned)])
 
+    def town_tax(s, m, a):
+        """The part of a stay's price that is a tax: owed to the town or the state (2100), never the house's income."""
+        s._post(m, [("4000", a, 0), ("2100", 0, a)] if a >= 0 else [("2100", -a, 0), ("4000", 0, -a)])
+
     def gift_sold(s, m, a, account="1010"): s._post(m, [(account, a, 0), ("2200", 0, a)])
 
     def record_commission(s, m, bid, paid_tickets=0):
