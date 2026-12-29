@@ -88,3 +88,8 @@ test("a form the helper sent: the customer fills it in on the ticket, what is mi
   assert.ok(page(st).includes("owp_aq1")); assert.equal(page(st).includes("owp_aq2"), false); press("owp:fill"); assert.equal(st.badFill, "q1"); assert.ok(page(st).includes("sud_pick"));
   assert.equal(ownPageInput(st, "owp:a:q1", "Order"), "chosen"); assert.ok(page(st).includes("owp_aq2")); ownPageInput(st, "owp:a:q2", "2101"); press("owp:fill"); assert.equal(T.messages.at(-1)!.text, "What is it?: Order\nOrder number?: 2101"); assert.equal(T.messages.at(-1)!.from, "customer"); assert.equal(page(st).includes("owp:fill"), false); assert.deepEqual(st.fill, {});
 });
+test("a known problem at the top of the page: one press makes one ticket of the customer's own, and a visitor is asked to sign in where the business wants it", () => {
+  const st = start(), press = (a: string): boolean => ownPageAct(L, st, a), D = st.D, m = D.open({ customer: "kofi", name: "Kofi", way: "chat", text: "No water", lang: "en", at: AT }).id!; assert.ok(D.setKnown("ama", "", { text: { en: "No water <today>" }, main: m }, AT).ok);
+  assert.ok(page(st).includes("No water &lt;today")); assert.equal(page(st).includes("<today>"), false); press(`owp:too:${D.known[0]!.id}`); assert.equal(D.find(st.open)!.main, m); press("owp:back"); assert.equal(page(st).includes("owp:too"), false); assert.ok(page(st).includes("owp:open")); assert.equal(D.tickets.length, 2);
+  st.me = null; assert.ok(page(st).includes("sv:text")); D.setBasic("ama", "signed_in", true, AT); assert.equal(page(st).includes("sv:text"), false); assert.ok(page(st).includes("owp:signin"));
+});
