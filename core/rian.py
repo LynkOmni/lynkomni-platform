@@ -127,11 +127,22 @@ def home_decimal(lang, country=""):
     return "," if lang in h["comma"] and country not in h["stop_in"].get(lang, ()) else "."
 
 
+def unclear(text, decimal="."):
+    """90.000 is 90 thousand to some and 90 to others: never guessed."""
+    return re.fullmatch(r"[-−]?\s*[1-9][0-9]{0,2}" + re.escape(decimal) + "000", digits(text).strip()) is not None
+
+
 def number(text, decimal="."):
-    """A written number as an exact fraction, or None when it is not one clear number. decimal: the document's own decimal sign."""
+    """A written number as an exact fraction, or None when it is not one clear number. decimal: the document's own decimal sign; a number that can only
+    be read with the other one (300,00 or 1.250,00 in a text of full stops) is read so."""
+    if unclear(text, decimal):
+        return None
+    v = _number(text, decimal)
+    return v if v is not None else _number(text, "." if decimal == "," else ",")
+
+
+def _number(text, decimal):
     t = digits(text).strip()
-    if re.fullmatch(r"[-−]?\s*[1-9][0-9]{0,2}" + re.escape(decimal) + "000", t):
-        return None                                                          # 90.000 is 90 thousand to some and 90 to others: never guessed
     neg = t[:1] in "-−"
     t = t[1:].strip() if neg else t
     if not re.fullmatch(_NUM, t):

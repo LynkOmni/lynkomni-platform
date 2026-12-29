@@ -236,6 +236,10 @@ def check(text, sources, subject, known=None, decimal="."):
     show = re.sub(r"\s*=\s*\0", "", _SUM.sub(work, text))
     left = re.sub(r"(?m)^\s*[0-9]{1,2}[.)]\s+", "", left)                     # the numbers of a list are not figures
     figures = [{"value": rian.shown(v)[0], "from": [n for n, vs in stands if v in vs] + (["sum"] if v in worked else [])} for v in rian.numbers_in(left, decimal)]
+    # one that nobody can read for sure counts only when it stands there written the same way
+    odd = {m.group() for m in rian._NUM.finditer(rian.digits(left)) if rian.unclear(m.group(), decimal)}
+    written_so = [(s["name"], {m.group() for m in rian._NUM.finditer(rian.digits(s["text"]))}) for s in sources] if odd else []
+    figures += [{"value": x, "from": [n for n, ws in written_so if x in ws]} for x in sorted(odd)]
     if mine and not bad[0]:                                                  # a right sum without its braces is looked for before the answer is held back
         for v, f in zip(rian.numbers_in(left, decimal), figures):
             how = None if f["from"] else found_sum(v, allowed, mine)

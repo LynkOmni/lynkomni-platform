@@ -72,8 +72,13 @@ export function riOwnDecimal(texts: readonly string[], base = "."): string {
   const t = texts.map(riDigits).join("\n"), comma = /(?<![0-9.,])(?:[0-9]{1,3}(?:\.[0-9]{3}){2,}|[1-9][0-9]{0,2}\.000|[0-9]+(?:\.[0-9]{3})*,[0-9]{1,2})(?![.,]?[0-9])/.test(t), stop = /(?<![0-9.,])(?:[0-9]{1,3}(?:,[0-9]{3})+|[0-9]+(?:,[0-9]{3})*\.[0-9]{1,2})(?![.,]?[0-9])/.test(t);
   return comma === stop ? base : comma ? "," : ".";
 }
-export function riNumber(text: string, decimal = "."): RiFrac | null {
-  if ((decimal === "," ? /^[-\u2212]?\s*[1-9][0-9]{0,2},000$/ : /^[-\u2212]?\s*[1-9][0-9]{0,2}\.000$/).test(riDigits(text).trim())) return null;   // 90 thousand to some and 90 to others: never guessed
+/** 90.000 is 90 thousand to some and 90 to others: never guessed. */
+export const riUnclear = (text: string, decimal = "."): boolean => (decimal === "," ? /^[-\u2212]?\s*[1-9][0-9]{0,2},000$/ : /^[-\u2212]?\s*[1-9][0-9]{0,2}\.000$/).test(riDigits(text).trim());
+/** A number that can only be read with the other decimal sign (300,00 or 1.250,00 in a text of full stops) is read so. */
+export const riNumber = (text: string, decimal = "."): RiFrac | null => (riUnclear(text, decimal) ? null : riRead(text, decimal) ?? riRead(text, decimal === "," ? "." : ","));
+/** Every written number of a text as it stands there. */
+export const riWrittenIn = (text: string): string[] => riDigits(text).match(RN) ?? [];
+function riRead(text: string, decimal: string): RiFrac | null {
   let t = riDigits(text).trim(); const neg = t[0] === "-" || t[0] === "−"; if (neg) t = t.slice(1).trim();
   if (!/^[0-9](?:[0-9.,'’\u00a0\u202f ]*[0-9])?$/.test(t)) return null;
   const at = t.indexOf(decimal), part = at < 0 ? "" : t.slice(at + 1); let whole = at < 0 ? t : t.slice(0, at);

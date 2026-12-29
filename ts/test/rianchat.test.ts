@@ -60,3 +60,10 @@ test("history, deleting and drafts agree", () => {
   for (const [k, o, r, want] of V.drafts) assert.deepEqual(R.rhTurnInto(V.chats.g, k, o, r), want);
   const c = structuredClone(V.chats.a); assert.equal(R.rhRename(c, "joe", "x"), false); assert.equal(R.rhRename(c, "ama", "  Rent   talk "), true); assert.equal(c.title, "Rent talk"); assert.deepEqual(R.rhSay(c, "hi", "2026-12-25", false), { ok: false, why: "adults_only" });
 });
+test("figures written with a comma are read, and a wrong one is held back in every way of writing", () => {
+  for (const [a, turn, where] of V.comma) { const c = R.rhNew("p", "x", "2026-12-29", true, ","); R.rhSay(c, "Wer schuldet uns was, und bei 10% weniger?", "2026-12-29", true); R.rhWrite(c, `${a} `, "records", V.comma_shop); R.rhFinish(c, "records", "volt", "device", V.comma_shop); assert.deepEqual(c.turns[1], turn, a); assert.deepEqual(R.rhWhere(c, 1, V.comma_shop), where, a); }
+  assert.deepEqual(V.comma.map((x: [string, { state: string }]) => x[1].state), ["done", "held", "done", "held", "done", "done", "done"]);
+});
+test("LynkOmni's own sums stand beside an answer about a percent that holds none of them", () => {
+  for (const [q, a, want] of V.percent_beside) { const c = R.rhNew("p", "x", "2026-12-29"); R.rhSay(c, q, "2026-12-29", true); R.rhWrite(c, `${a} `, "records", V.percent_shop); R.rhFinish(c, "records", "volt", "device", V.percent_shop); assert.deepEqual(R.rhPercentBeside(c, 1, V.percent_shop), want, q); }
+});
