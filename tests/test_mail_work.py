@@ -57,6 +57,18 @@ class Work(unittest.TestCase):
 
     def days(self, a="2027-01-01", z="2027-12-31", business="m1", key=KEY): return self.ask({"ask": "days", "company": "c1", "from": a, "to": z}, business, key)
 
+    def test_a_bill_to_pay_waits_until_a_person_takes_it_and_another_one_approves_it(self):
+        """Day 20,851 is 2 February 2027. Nothing of the sender's bank stands anywhere, and the sender is no customer."""
+        n = self.make("bill", currency="RWF", amount=45_000, day=20_851 * DAY, note="Pay to DE89 3704 0044 0532 0130 00")["number"]; b = self.p.books
+        self.assertEqual(self.p.crm.recs.items(), []); w, = self.w.waiting("m1", "bill"); self.assertEqual((w["name"], w["address"], w["amount_minor"]), ("Kofi Mensah", "kofi@far.example", 45_000)); self.assertEqual(b.bills.items(), [])
+        with self.assertRaises(KeyError): self.w.to_bills("m2", n, "ama")
+        bid = self.w.to_bills("m1", n, "ama", supplier="S1"); self.assertEqual([(x["total"], x["due"], x["by"], x["state"], x["supplier"]) for _, x in b.bills.items()], [(45_000, "2027-02-02", "ama", "draft", "S1")]); self.assertNotIn("DE89", json.dumps([x for _, x in b.bills.items()]))
+        with self.assertRaises(KeyError): self.w.to_bills("m1", n, "ama")
+        self.assertEqual(self.p.c.store.of("m1", "bill.recorded")[-1]["payload"]["source"], "email"); self.assertIn(bid, [k for k, _ in b.bills.items()])
+        o = self.make("bill", "c1/e2/bill", currency="EUR")["number"]
+        with self.assertRaises(ValueError): self.w.to_bills("m1", o, "ama")
+        self.assertEqual(len(self.w.waiting("m1", "bill")), 1)
+
     def test_the_days_of_the_other_services_after_the_businesss_yes(self):
         """1 February 2027 is day 20,850: 57 years of 365 days, 14 leap days and 31 days of January."""
         self.assertEqual(57 * 365 + 14 + 31, 20_850)

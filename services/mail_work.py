@@ -3,9 +3,9 @@
 The mail system (mail/src/works.ts) reads the email, a person there looks at every field and says yes, and the result arrives here
 over one sealed line. One key makes one record, however often it is sent, so a second press or a lost answer never doubles work.
 
-A ticket is opened in LynkCRM and a task is added in LynkProj at once. An order, an invoice and a booking are only drafts that wait
+A ticket is opened in LynkCRM and a task is added in LynkProj at once. An order, an invoice, a bill to pay and a booking are only drafts that wait
 in their own service: a person there finishes them, because prices, stock, tax and free hours are known there and not in an email.
-Nothing here issues an invoice, confirms a booking or moves money.
+A bill to pay never carries bank details out of an email. Nothing here issues an invoice, confirms a booking or moves money.
 
 The words of the email and the contact stay in the PII vault; the record keeps their references. A business without a key has no
 line, and nothing is answered."""
@@ -19,9 +19,9 @@ from services.crm import SENSITIVE_KINDS
 from services.improvements import Table
 from services.mail_stops import KEY_LEAST, LATE_S, seal
 
-KINDS = {"order": ("ORD", "/business/online-shop"), "invoice": ("DOC", "/invoicing"), "booking": ("BK", "/booking"), "ticket": ("CASE", "/crm"), "task": ("TSK", "/project")}
+KINDS = {"order": ("ORD", "/business/online-shop"), "invoice": ("DOC", "/invoicing"), "bill": ("DOC", "/accounting"), "booking": ("BK", "/booking"), "ticket": ("CASE", "/crm"), "task": ("TSK", "/project")}
 FILE_NAME_MOST = 300
-DRAFTS = ("order", "invoice", "booking")                    # these wait for a person in their own service
+DRAFTS = ("order", "invoice", "bill", "booking")                    # these wait for a person in their own service
 INVOICE_STATE = {"paid": "paid", "overdue": "late", "void": "cancelled", "voided": "cancelled", "credited": "cancelled", "written_off": "cancelled"}    # every other one still waits to be paid
 CASE_STATE = {"open": "open", "solved": "done", "closed": "done"}
 DAYS_LINK = {"lynkinv": "inv-mail-days", "lynkacc": "acc-mail-days", "lynkhr": "hr-mail-days", "lynkproject": "proj-mail-days", "lynkbooking": "booking-mail-days"}    # the business's own yes for each (catalog/connections.v1.json)
@@ -116,14 +116,16 @@ class MailWork:
         day, minute, amount, currency = s._whole(d, "day", 4_000_000_000_000), s._whole(d, "time", 1439), s._whole(d, "amount", 2 ** 53 - 1), s._text(d, "currency", 3)
         if amount and currency not in CURRENCIES:
             raise ValueError("an amount needs its currency")
-        if kind == "invoice" and not amount or kind == "booking" and day is None:
-            raise ValueError("an invoice needs an amount and a booking a day")
+        if kind in ("invoice", "bill") and not amount or kind == "booking" and day is None:
+            raise ValueError("an invoice or a bill needs an amount and a booking a day")
         by = q.get("by") if isinstance(q.get("by"), dict) else {}
         address_by = s._text(by, "address", 320, True)                       # who pressed: only in the vault, the records say "mail"
         rec = {"merchant": business, "kind": kind, "state": "waiting" if kind in DRAFTS else "made", "at": s.now(), "customer": None, "day": None if day is None else day // 86_400_000,
                "time": minute, "amount_minor": amount or None, "currency": currency if amount else None}
         words = {"title": title, "note": note, "by": address_by}
-        if kind != "task":
+        if kind == "bill":                                                  # a supplier is no customer: who sent it stays with the words until a person takes it over
+            words.update(name=name, address=address)
+        elif kind != "task":
             rec["customer"] = s._customer(business, name, address)
         if kind == "task":
             rec["number"] = s.p.projects.add_task(business, s._project(business), BY, title, source="email", due=rec["day"])
@@ -293,6 +295,18 @@ class MailWork:
             if r["merchant"] == business and r["kind"] == kind and r.get("state") == "waiting":
                 out.append({k: r[k] for k in ("number", "customer", "day", "time", "amount_minor", "currency", "at")} | json.loads(s.p.vault.get(r["words_ref"])))
         return out
+
+    def to_bills(s, business, number, by, supplier=None, account="6000"):
+        """A person takes a bill from an email into Bills to pay (services/accounting.py), where somebody else approves it before it is paid."""
+        r = next((r for _, r in s.made.items() if r["merchant"] == business and r.get("number") == number and r["kind"] == "bill"), None)
+        if not r or r["state"] != "waiting":
+            raise KeyError("no such bill waits")
+        profile = s.p.c.profile(business)
+        if r["currency"] != business_currency(profile.get("currency"), profile.get("country")):
+            raise ValueError("a bill in another currency is entered with its rate in LynkAcc")
+        got = s.p.books.record_bill(business, by, r["amount_minor"], source="email", account=account, due=None if r["day"] is None else (datetime.date(1970, 1, 1) + datetime.timedelta(days=r["day"])).isoformat(), supplier=supplier, bill_id=f"mail-{number}")
+        s.finish(business, number, got["bill"])
+        return got["bill"]
 
     def finish(s, business, number, record=None):
         """The person in that service made the real record from the draft, or let it go (no record). Once."""
