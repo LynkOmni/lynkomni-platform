@@ -521,14 +521,16 @@ function page(foot = true): string {
   return `<div class="urlbar">${nav[0]} aria-label="${esc(t("key_back"))}">${icon("ui-arrow-left")}</button>${nav[1]} aria-label="${esc(t("key_forward"))}">${icon("ui-arrow-left")}</button>${icon("ui-lock")}<span class="u">${esc(`${site()}${address()}`)}</span></div><div class="pbody"><div class="bk">${bsHeader(L, p?.id ?? "", SITE_VIEW)}<main>${open ? `${bsHero(L, p, svc, inner())}${siteCards(p)}` : `<div class="bk-main">${inner()}</div>`}${open || !p ? `${bsOthers(L, open ? p.id : "")}` : ""}${open ? bsWhy(L) : ""}</main>${foot ? siteFoot() : '<div class="bk-foot"></div>'}</div></div>`;
 }
 /** Opens a service on its own page and leaves whatever was open. */
+let still = false;
 function goSvc(svc: string): void {
   if (P.step === "waiting") return; P.step = null; P.flight = P.ride = P.car = P.cab = P.more = P.booking = ""; P.buy = null; FLYING = RIDING = GOING = MORE = RENTING = false; if (WD) WD.at = null; WD_FOR = null; WD_GO = ""; SITE_MENU = false; B.place = { at: "home" };
-  if (svc === "flight") { FLYING = true; if (FV) FV.act("search"); } else if (svc === "mine") act("bc:go:mine"); else if (svc === "search") act("bc:go:home"); else if (svc === "stall") act("bc:go:stall"); else if (svc === "layout" && more()) { more()!.start("layout"); MORE = true; } else { act(`bc:svc:${svc}`); B.again = true; if (!B.ask.date) B.ask.date = bkDay(bkDate(now(), C.pack().tz), 1); } draw(); const b = document.querySelector("#screen .pbody"); if (b) b.scrollTop = 0;
+  still = true;   // one step, one drawing: what the parts ask to draw meanwhile waits for the one below
+  if (svc === "flight") { FLYING = true; if (FV) FV.act("search"); } else if (svc === "mine") act("bc:go:mine"); else if (svc === "search") act("bc:go:home"); else if (svc === "stall") act("bc:go:stall"); else if (svc === "layout" && more()) { more()!.start("layout"); MORE = true; } else { act(`bc:svc:${svc}`); B.again = true; if (!B.ask.date) B.ask.date = bkDay(bkDate(now(), C.pack().tz), 1); } still = false; draw(); const b = document.querySelector("#screen .pbody"); if (b) b.scrollTop = 0;
 }
 type Copy = { B: BcState; P: typeof P; fly: FlightView["S"] | null; ride: RidePart["S"] | null; car: CarPart["S"] | null; cab: CabPart["S"] | null; more: { now: string; S: object } | null; who: WhoPart["at"] };
 let TRAIL: ScreenTrail<Copy> | null = null, BAR: (() => void) | null = null, shown = "", drawn = "";
 function draw(): void {
-  whoKeep();
+  if (still) return; whoKeep();
   const el = $("#screen"), was = el.querySelector(".pbody")?.scrollTop ?? 0; el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); applyRoot(el, W);
   F.tick(); F.book.tick(); far(); const key = siteKey(), part = document.getElementById("bkBody"); if (part && key === drawn) { part.innerHTML = body(); const u = el.querySelector(".urlbar .u"); if (u) u.textContent = `${site()}${address()}`; } else { const old = footed === footKey() ? el.querySelector(".bk-foot") : null; el.innerHTML = page(!old); if (old) el.querySelector(".bk-foot")!.replaceWith(old); footed = footKey(); } drawn = key;
   const turned = S.turn ?? "upright"; document.querySelector(".phone")?.setAttribute("data-turn", turned);   // TURN UPDATE 76.8
