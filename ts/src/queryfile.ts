@@ -5,14 +5,19 @@ import { readXlsx, splitCsv } from "./statements.js";
 import { qyFault, qyNorm } from "./querywords.js";
 import type { QyFault } from "./querywords.js";
 
-export interface QyTable { head: string[]; rows: { at: number; cells: string[] }[]; word: number; count: number; /** The column with what one click costs; -1 when there is none. */ price: number }
+export interface QyTable { head: string[]; rows: { at: number; cells: string[] }[]; word: number; count: number; /** The column with what one click costs; -1 when there is none. */ price: number; /** The columns with the lowest price of a click and with how many advertise for the word; -1 when there is none. */ low?: number; comp?: number }
+/** What a file says beside the price: the lowest one in cents, and how many advertise: 1 few, 2 some, 3 many. */
+export interface QyBid { low?: number; comp?: 1 | 2 | 3 }
 export type QyFileWhy = QyFault | "number" | "two" | "repeat";
-export interface QyFileRead { rows: number; good: Map<string, number>; /** Cents, only for rows that hold a price. */ prices: Map<string, number>; out: { at: number; why: QyFileWhy }[] }
+export interface QyFileRead { rows: number; good: Map<string, number>; /** Cents, only for rows that hold a price. */ prices: Map<string, number>; bids: Map<string, QyBid>; out: { at: number; why: QyFileWhy }[] }
 const QF_MOST = 5_000_000;   // bytes; a bigger file is not a word list
 export const qfNumber = (s: string): number | null => { const x = s.trim().replace(/[\u00a0\u202f]/g, " "); if (!/^(\d+|\d{1,3}([ ,.'’]\d{3})+)$/.test(x)) return null; const n = Number(x.replace(/\D/g, "")); return Number.isSafeInteger(n) ? n : null; };
 
 /** A price as whole cents, with a point or a comma and an optional currency sign; null when it is no price. */
 export const qfPrice = (s: string): number | null => { const m = /^(?:[A-Z]{0,3}\p{Sc}|[A-Z]{3}\s)?\s?(\d{1,5})(?:[.,٫](\d{1,2}))?\s?(?:\p{Sc}|[A-Z]{3})?$/u.exec(s.trim().replace(/[\u00a0\u202f]/g, " ")); return m ? Number(m[1]) * 100 + Number((m[2] ?? "").padEnd(2, "0")) : null; };
+
+/** How many advertise, from the file's own word or its number from 0 to 100 (up to 33 few, up to 66 some). */
+export const qfRivalry = (s: string): 1 | 2 | 3 | null => { const x = s.trim().toLowerCase(), n = /^\d{1,3}$/.test(x) ? Number(x) : NaN; return x === "low" || n <= 33 ? 1 : x === "medium" || (n > 33 && n <= 66) ? 2 : x === "high" || (n > 66 && n <= 100) ? 3 : null; };
 
 /** The file as text or as an Excel sheet; null when it is neither. */
 export async function qyOpenFile(b: Uint8Array): Promise<string | string[][] | null> {
@@ -34,15 +39,15 @@ export function qyLines(from: string | string[][]): { at: number; cells: string[
 export function qyFindTable(from: string | string[][]): QyTable | null {
   const lines = qyLines(from), first = lines?.[0]; if (!lines || !first || lines.length < 2) return null;
   const headed = !first.cells.some((c) => qfNumber(c) !== null), rows = headed ? lines.slice(1) : lines, wide = first.cells.length, look = rows.slice(0, 500), col = (i: number): string[] => look.map((r) => (r.cells[i] ?? "").trim());
-  let word = -1, count = -1, price = -1, most = 0; const named: number[] = [], numbers: number[] = [];
-  for (let i = 0; i < wide; i++) { const c = col(i), full = c.filter(Boolean), nums = full.filter((x) => qfNumber(x) !== null).length, words = new Set(full.filter((x) => !/^\p{Sc}?\s?\d+(?:[.,]\d+)?\s?\p{Sc}?$/u.test(x) && qfNumber(x) === null && qyFault(x) === null)).size; if (/bid|cpc|price|cost/i.test(first.cells[i] ?? "") && full.some((x) => qfPrice(x) !== null)) { if (price < 0 || /high/i.test(first.cells[i] ?? "")) price = i; continue; } if (full.length && nums * 2 >= full.length) { numbers.push(i); if (/search|volume|demand/i.test(first.cells[i] ?? "")) named.push(i); } else if (words > most) { most = words; word = i; } }
+  let word = -1, count = -1, price = -1, low = -1, comp = -1, most = 0; const named: number[] = [], numbers: number[] = [];
+  for (let i = 0; i < wide; i++) { const c = col(i), full = c.filter(Boolean); if (/competition/i.test(first.cells[i] ?? "") && full.length && full.every((x) => qfRivalry(x) !== null || x === "--" || /^unknown$/i.test(x))) { if (comp < 0) comp = i; continue; } if (/low/i.test(first.cells[i] ?? "") && /bid|cpc|price|cost/i.test(first.cells[i] ?? "") && full.some((x) => qfPrice(x) !== null)) low = i; const nums = full.filter((x) => qfNumber(x) !== null).length, words = new Set(full.filter((x) => !/^\p{Sc}?\s?\d+(?:[.,]\d+)?\s?\p{Sc}?$/u.test(x) && qfNumber(x) === null && qyFault(x) === null)).size; if (/bid|cpc|price|cost/i.test(first.cells[i] ?? "") && full.some((x) => qfPrice(x) !== null)) { if (price < 0 || /high/i.test(first.cells[i] ?? "")) price = i; continue; } if (full.length && nums * 2 >= full.length) { numbers.push(i); if (/search|volume|demand/i.test(first.cells[i] ?? "")) named.push(i); } else if (words > most) { most = words; word = i; } }
   count = named[0] ?? numbers[0] ?? -1; if (word < 0 || count < 0) return null;
-  return { head: first.cells.map((c, i) => (headed && c ? c : String(i + 1))), rows, word, count, price };
+  return { head: first.cells.map((c, i) => (headed && c ? c : String(i + 1))), rows, word, count, price, low: low === price ? -1 : low, comp };
 }
 export function qyReadTable(t: QyTable): QyFileRead {
-  const good = new Map<string, number>(), prices = new Map<string, number>(), out: QyFileRead["out"] = [];
-  for (const r of t.rows) { const raw = r.cells[t.word] ?? "", f = qyFault(raw), n = qfNumber(r.cells[t.count] ?? ""); if (f) { out.push({ at: r.at, why: f }); continue; } if (n === null) { out.push({ at: r.at, why: "number" }); continue; } const k = qyNorm(raw), old = good.get(k); if (old === undefined) { good.set(k, n); const c = t.price < 0 ? null : qfPrice(r.cells[t.price] ?? ""); if (c) prices.set(k, c); } else out.push({ at: r.at, why: old === n ? "repeat" : "two" }); }
-  return { rows: t.rows.length, good, prices, out };
+  const good = new Map<string, number>(), prices = new Map<string, number>(), bids = new Map<string, QyBid>(), out: QyFileRead["out"] = [];
+  for (const r of t.rows) { const raw = r.cells[t.word] ?? "", f = qyFault(raw), n = qfNumber(r.cells[t.count] ?? ""); if (f) { out.push({ at: r.at, why: f }); continue; } if (n === null) { out.push({ at: r.at, why: "number" }); continue; } const k = qyNorm(raw), old = good.get(k); if (old === undefined) { good.set(k, n); const c = t.price < 0 ? null : qfPrice(r.cells[t.price] ?? ""); if (c) prices.set(k, c); const l = (t.low ?? -1) < 0 ? null : qfPrice(r.cells[t.low!] ?? ""), m = (t.comp ?? -1) < 0 ? null : qfRivalry(r.cells[t.comp!] ?? ""); if ((l && c && l <= c) || m) bids.set(k, { ...(l && c && l <= c ? { low: l } : {}), ...(m ? { comp: m } : {}) }); } else out.push({ at: r.at, why: old === n ? "repeat" : "two" }); }
+  return { rows: t.rows.length, good, prices, bids, out };
 }
 /** Saves one ready file on the person's device. A page shown inside a host that saves files for it hands the file to the host, where the
  *  person still confirms; anywhere else it is the browser's own download. */

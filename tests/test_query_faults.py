@@ -63,7 +63,7 @@ def fired(w, seen=None):
     p = platform("max"); q = Q.QueryCloud(p, w); c = q.check; q.add_site("m", f"{w.scheme}://{w.site}"); t, files = T, seen.get("files", {})
     q.peek = lambda a: {**answer(files[a][0], b"", headers={"content-length": str(files[a][1])}), "address": a} if a in files else w(a)
     c.drawer = Drawer(seen["draw"]) if "draw" in seen else None; q.wire = (lambda host, now: seen["door"]) if "door" in seen else None
-    if "most" in seen: q.db.execute("insert into qy_scope values('m',?,'[]',?,'week')", (w.site, seen["most"]))
+    if "most" in seen: q.db.execute("insert into qy_scope(owner, site, leave, most, every) values('m',?,'[]',?,'week')", (w.site, seen["most"]))
     c.start("m", "staff", w.site, t)
     for _ in range(5000):
         t += seen.get("pace", 2); c.step(t, 500)

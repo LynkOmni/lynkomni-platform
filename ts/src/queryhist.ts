@@ -36,7 +36,7 @@ export function qyOldDay(typed: string, order: QyDayOrder | null): string | "ask
   if (a === b || a > 12) return qhReal(y, b, a); if (b > 12) return qhReal(y, a, b); return order === null ? "ask" : order === "dmy" ? qhReal(y, b, a) : qhReal(y, a, b);
 }
 /** A column named after a day, also with the website's name before it. */
-const qhHead = (h: string, o: QyDayOrder | null): string | "ask" | null => qyOldDay(h, o) ?? ((m) => (m ? qyOldDay(m[1]!, o) : null))(/[^\d](\d{4}[-/.]?\d{2}[-/.]?\d{2})$/.exec(asciiDigits(h).trim()));
+const qhHead = (h: string, o: QyDayOrder | null): string | "ask" | null => qyOldDay(h, o) ?? ((m) => (m ? qyOldDay(m[1]!, o) : null))(/[^\d](\d{4}[-/.]?\d{2}[-/.]?\d{2})$/.exec(asciiDigits(h).trim())) ?? (/: ?\p{L}/u.test(h) ? qyOldDay(h.slice(h.lastIndexOf(":") + 1).trim(), o) : null);
 const qhEmpty = (s: string): boolean => /^(|0|-|–|—|n\/?a|null|> ?\d+|not in top.*)$/i.test(s);
 const qhPlace = (s: string): number | null => { const m = /^(\d{1,3})(?:[.,](\d{1,6}))?$/.exec(s); if (!m) return null; const x = Number(m[1]) * 10 + (m[2] ? qyRound(Number(m[2].slice(0, 3).padEnd(3, "0")), 100) : 0); return x >= 10 && x <= QUERY_REG.history.place_max * 10 ? x : null; };
 

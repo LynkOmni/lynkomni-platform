@@ -92,7 +92,7 @@ class QueryKeep:
         s.db.executescript("""
         create table if not exists qy_word(owner text, site text, word text, at integer, primary key(owner, site, word));
         create table if not exists qy_fig(owner text, word text, source text, day text, value integer, country text, primary key(owner, word, source, day, country));
-        create table if not exists qy_price(owner text, word text, country text, day text, cents integer, primary key(owner, word, country));
+        create table if not exists qy_price(owner text, word text, country text, day text, cents integer, low integer, comp integer, primary key(owner, word, country));
         create table if not exists qy_place(owner text, site text, word text, device text, day text, place_x10 integer, shows integer, clicks integer, primary key(owner, site, word, device, day));
         -- for the newest day alone: only a question that says word<>'' may use it, so questions about words go by the word
         create index if not exists qy_place_day on qy_place(owner, site, day) where word<>'';
@@ -307,9 +307,9 @@ class QueryKeep:
         if not re.fullmatch(r"([A-Z]{2})?", land): raise Refused("not_complete")
         if src not in ("planner_file", "by_hand"): raise Refused("not_allowed")
         if not isinstance(rows, list) or not 0 < len(rows) <= MOST_ROWS: raise Refused("too_many")
-        if any(not isinstance(r, list) or len(r) not in (3, 4) or fault(r[0]) or not _whole(r[1]) or not _day(r[2]) or (len(r) == 4 and not (_whole(r[3]) and 0 < r[3] <= 10_000_000)) for r in rows): raise Refused("not_complete")
+        if any(not isinstance(r, list) or not 3 <= len(r) <= 6 or fault(r[0]) or not _whole(r[1]) or not _day(r[2]) or (len(r) > 3 and r[3] is not None and not (_whole(r[3]) and 0 < r[3] <= 10_000_000)) or (len(r) > 4 and r[4] is not None and not (_whole(r[4]) and r[3] and 0 < r[4] <= r[3])) or (len(r) > 5 and r[5] not in (None, 1, 2, 3)) for r in rows): raise Refused("not_complete")
         s.db.executemany("insert into qy_fig values(?,?,?,?,?,?) on conflict do update set value=excluded.value", [(owner, norm(r[0]), src, r[2], r[1], land) for r in rows])
-        s.db.executemany("insert into qy_price values(?,?,?,?,?) on conflict do update set cents=excluded.cents, day=excluded.day where excluded.day>=day", [(owner, norm(r[0]), land, r[2], r[3]) for r in rows if len(r) == 4])
+        s.db.executemany("insert into qy_price values(?,?,?,?,?,?,?) on conflict do update set cents=excluded.cents, low=excluded.low, comp=excluded.comp, day=excluded.day where excluded.day>=day", [(owner, norm(r[0]), land, r[2], *(*r[3:], None, None, None)[:3]) for r in rows if any(r[3:])])
         return src
 
     def _goal(s, owner, d, at, now):
@@ -377,8 +377,8 @@ class QueryKeep:
 
     def figures(s, owner, word):
         """The latest figure of each source with its day; sources that disagree are both shown."""
-        cost = dict(s.db.execute("select country, cents from qy_price where owner=? and word=?", (owner, norm(word))))
-        return [{"source": a, "day": b, "value": c, **({"country": k} if k else {}), **({"price": cost[k]} if a == "planner_file" and k in cost else {})} for a, b, c, k in s.db.execute("select source, max(day), value, country from qy_fig where owner=? and word=? group by source, country order by source, country", (owner, norm(word)))]
+        cost = {k: {a: b for a, b in zip(("price", "low", "comp"), x) if b} for k, *x in s.db.execute("select country, cents, low, comp from qy_price where owner=? and word=?", (owner, norm(word)))}
+        return [{"source": a, "day": b, "value": c, **({"country": k} if k else {}), **(cost.get(k, {}) if a == "planner_file" else {})} for a, b, c, k in s.db.execute("select source, max(day), value, country from qy_fig where owner=? and word=? group by source, country order by source, country", (owner, norm(word)))]
 
     def _newest(s, owner, site, until="9999"): return s.db.execute("select max(day) from qy_place where owner=? and site=? and day<=? and word<>''", (owner, site, until)).fetchone()[0]
 

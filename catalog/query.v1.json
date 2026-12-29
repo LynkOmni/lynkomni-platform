@@ -190,7 +190,10 @@
   }
  },
  "forecast": {
-  "spread_pct": 20
+  "spread_pct": 20,
+  "least_pct": 5,
+  "device_clicks": 30,
+  "tool": "Keyword Planner"
  },
  "links": {
   "look_days": 30,

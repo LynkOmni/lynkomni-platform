@@ -1954,6 +1954,9 @@
       ]
      }
     },
+    "click_devices": {
+     "phone": 31
+    },
     "path": {
      "days": [
       "2026-10-02",
@@ -3737,6 +3740,9 @@
       ]
      }
     },
+    "click_devices": {
+     "phone": 31
+    },
     "path": {
      "days": [
       "2026-10-02",
@@ -4127,6 +4133,7 @@
      "doubt": []
     },
     "steps": null,
+    "click_devices": {},
     "path": null,
     "arrivals": null,
     "page_search": null,

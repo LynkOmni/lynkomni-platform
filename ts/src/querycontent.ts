@@ -43,7 +43,7 @@ export interface QyThing { id: string; kind: "fix" | "write" | "link" | "answer"
 /** Three things to do this week: worth most for the time they take, one of each kind first. */
 export function qyThree(l: QyThing[]): QyThing[] { const s = [...l].filter((x) => x.worth > 0).sort((a, b) => b.worth * Math.max(1, a.minutes) - a.worth * Math.max(1, b.minutes) || (a.id < b.id ? -1 : 1)), out: QyThing[] = []; for (const x of s) if (out.length < 3 && !out.some((o) => o.kind === x.kind)) out.push(x); for (const x of s) if (out.length < 3 && !out.includes(x)) out.push(x); return out; }
 
-export interface QyAdDraft { state: "draft"; currency: string; budget: number; days: number; per_day: number[]; words: { word: string; price: number }[] }
+export interface QyAdDraft { state: "draft"; currency: string; budget: number; days: number; per_day: number[]; words: { word: string; price: number }[]; /** The same words in ad groups; a group without a name holds the rest. */ groups?: { name: string; words: string[] }[]; /** Words this ad must not show for. */ not?: string[] }
 /** A gap becomes an ad plan: the budget split into days that add up to it exactly. Nothing runs before a person approves it in LynkAds. */
 export function qyAdDraft(words: { word: string; price: number }[], budget: number, days: number, currency: string): QyAdDraft | null {
   if (!Number.isSafeInteger(budget) || budget <= 0 || !Number.isSafeInteger(days) || days < 1 || budget < days) return null; const each = Math.floor(budget / days), left = budget - each * days;

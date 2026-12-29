@@ -65,10 +65,10 @@ const qwTerms = (w: string): string[] => {
   const cut = (x: string): string[] => (QW_JOINED.test(x) && "Segmenter" in Intl ? [...new Intl.Segmenter(undefined, { granularity: "word" }).segment(x)].map((y) => y.segment).flatMap((y) => (/^[\u3400-\u9fff]{3,}$/.test(y) ? [y, ...Array.from({ length: y.length - 1 }, (_, i) => y.slice(i, i + 2))] : [y])) : [x]);
   return [...new Set(w.split(/[^\p{L}\p{N}\p{M}+#]+/u).flatMap(cut))].filter((x) => /[\u3400-\u9fff]/.test(x) || [...x].length > 2); };
 /** Words that belong together by the terms they share (catalog "together"), the largest group first. The words keep the order they came in. */
-export function qyTogether(list: readonly string[]): QyShare[] {
+export function qyTogether(list: readonly string[], least: number = QUERY_REG.together.least): QyShare[] {
   const R = QUERY_REG.together, words = [...new Set(list)], by = new Map<string, Set<number>>(); words.forEach((w, i) => { for (const x of qwTerms(w)) (by.get(x) ?? by.set(x, new Set()).get(x)!).add(i); });
   const terms = [...by.keys()].sort(); for (let i = terms.length - 1; i > 0; i--) { const long = terms[i]!; for (let j = i - 1; j >= 0 && long.startsWith(terms[j]!.slice(0, 4)) && [...terms[j]!].length > 3; j--) { const short = terms[j]!; if (long.startsWith(short) && long.length - short.length <= 2) { for (const n of by.get(long)!) by.get(short)!.add(n); by.delete(long); break; } } }          // cake and cakes
-  const same = new Map<string, string[]>(); for (const [x, s] of by) { if (s.size < R.least || (words.length >= R.common_from && s.size * 2 > words.length)) continue; const k = [...s].sort((a, b) => a - b).join(","); (same.get(k) ?? same.set(k, []).get(k)!).push(x); }
+  const same = new Map<string, string[]>(); for (const [x, s] of by) { if (s.size < least || (words.length >= R.common_from && s.size * 2 > words.length)) continue; const k = [...s].sort((a, b) => a - b).join(","); (same.get(k) ?? same.set(k, []).get(k)!).push(x); }
   return [...same].map(([k, l]) => { const at = k.split(",").map(Number), first = words[at[0]!]!; const own = l.filter((x) => !l.some((y) => y !== x && y.includes(x))).sort((a, b) => first.indexOf(a) - first.indexOf(b)); return { term: QW_JOINED.test(own[0]!) ? own[0]! : own.join(" "), words: at.map((n) => words[n]!) }; }).sort((a, b) => b.words.length - a.words.length || (a.term < b.term ? -1 : 1)).slice(0, R.shown);
 }
 /** Whether a heading shows a sign word: the whole word, or the start of a longer one when the sign has four letters or more ("bake" in "bakery", never "car" in "scarf" or "care"). Scripts written without spaces are looked through as they are. */
@@ -86,7 +86,7 @@ export function qyMeaning(results: { address: string; words: string[] }[], meani
   return { main: a ? parts[0]!.id : null, sure: a > 0 && a * 10 >= b * 12, parts: parts.map(({ id, pages }) => ({ id, pages })) };
 }
 
-export interface QyFigure { source: QySource; value: number; day: string; country?: string; /** What one click cost by the same file, in cents. */ price?: number }
+export interface QyFigure { source: QySource; value: number; day: string; country?: string; /** What one click cost by the same file, in cents. */ price?: number; /** The lowest price of a click there, and how many advertise: 1 few, 2 some, 3 many. */ low?: number; comp?: 1 | 2 | 3 }
 export type QyJoined = { state: "no_data" } | { state: "one" | "agree" | "range"; low: number; high: number; parts: QyFigure[]; oldest: string };
 export function qyJoin(figs: QyFigure[]): QyJoined {
   const ok = figs.filter((f) => Number.isSafeInteger(f.value) && f.value >= 0); if (!ok.length) return { state: "no_data" };
@@ -147,6 +147,29 @@ export function qyForecast(words: QyPlanWord[], sales_bp: number, budget?: numbe
   const rows = [...words].sort((a, b) => a.price - b.price || (a.word < b.word ? -1 : 1)).map((w) => { const most = Math.floor((w.searches * w.click_bp) / 10_000), clicks = w.price > 0 && left !== Infinity ? Math.min(most, Math.floor(left / w.price)) : most, cost = clicks * w.price; left -= cost; return { word: w.word, clicks, cost }; });
   const clicks = rows.reduce((s, r) => s + r.clicks, 0), cost = rows.reduce((s, r) => s + r.cost, 0), orders = Math.floor((clicks * sales_bp) / 10_000), sp = QUERY_REG.forecast.spread_pct;
   return { clicks, cost, orders, per_order: orders ? qyRound(cost, orders) : null, low_clicks: Math.floor((clicks * (100 - sp)) / 100), high_clicks: Math.ceil((clicks * (100 + sp)) / 100), estimate: true, rows };
+}
+/** What more or less money would bring: clicks and orders at each step of the budget. `enough`: the money that buys every click there is; more brings nothing. */
+export function qySpend(words: QyPlanWord[], sales_bp: number, budget: number): { enough: number; steps: { budget: number; clicks: number; orders: number; next: number | null }[] } {
+  const enough = qyForecast(words, sales_bp).cost, steps = [50, 100, 150, 200, 300, 500].map((p) => Math.floor((budget * p) / 100)).filter((b) => b > 0).map((b) => { const f = qyForecast(words, sales_bp, b); return { budget: b, clicks: f.clicks, orders: f.orders, cost: f.cost }; });
+  return { enough, steps: steps.map((x, i) => { const y = steps[i - 1]; return { budget: x.budget, clicks: x.clicks, orders: x.orders, next: y && x.clicks > y.clicks ? qyRound(x.cost - y.cost, x.clicks - y.clicks) : null }; }).filter((x, i, l) => i === 0 || x.clicks > l[i - 1]!.clicks) };
+}
+/** The coming months of a word, as a range: the same month a year before, moved by how the last three known months differ from the same three a
+ *  year before. The same way of working, tried on the last three known months, says how wrong it was; the range is never narrower than that.
+ *  Fifteen months in a row at least; eighteen before it can be tried on itself. */
+export function qyAhead(months: { month: string; n: number }[], ahead = 3): { rows: { month: string; low: number; high: number }[]; wrong_pct: number | null } | null {
+  const at = new Map(months.map((m) => [m.month, m.n])), next = (m: string, k: number): string => { const x = Number(m.slice(0, 4)) * 12 + Number(m.slice(5, 7)) - 1 + k; return `${Math.floor(x / 12)}-${String((x % 12) + 1).padStart(2, "0")}`; }, last = [...at.keys()].sort().pop(); if (!last) return null;
+  const say = (end: string, k: number): number | null => { let a = 0, b = 0; for (let i = 0; i < 3; i++) { const x = at.get(next(end, -i)), y = at.get(next(end, -i - 12)); if (x === undefined || y === undefined) return null; a += x; b += y; } const base = at.get(next(end, k - 12)); return base === undefined || !b ? null : qyRound(base * a, b); };
+  const rows = Array.from({ length: ahead }, (_, i) => ({ month: next(last, i + 1), v: say(last, i + 1) })); if (rows.some((r) => r.v === null)) return null;
+  const tried = [1, 2, 3].map((k) => { const v = say(next(last, -3), k), real = at.get(next(last, k - 3)); return v === null || !real ? null : qyRound(Math.abs(v - real) * 100, real); }), wrong = tried.some((x) => x === null) ? null : Math.max(...(tried as number[])), s = Math.max(wrong ?? QUERY_REG.forecast.spread_pct, QUERY_REG.forecast.least_pct);
+  return { rows: rows.map((r) => ({ month: r.month, low: Math.max(0, Math.floor((r.v! * (100 - Math.min(s, 100))) / 100)), high: Math.ceil((r.v! * (100 + s)) / 100) })), wrong_pct: wrong };
+}
+/** Whether a search holds a word an ad must not show for: whole words beside each other, never a part of a longer one; scripts written without spaces are looked through as they are. */
+export function qyKeptOut(word: string, not: readonly string[]): boolean { const flat = (x: string): string => ` ${qyNorm(x).replace(/[^\p{L}\p{N}\p{M}]+/gu, " ").trim()} `, w = flat(word); return not.some((x) => { const n = flat(x); return n.trim() !== "" && (/[\u0e00-\u0eff\u1000-\u109f\u1780-\u17ff\u3040-\u30ff\u3400-\u9fff]/.test(n) ? w.includes(n.trim()) : w.includes(n)); }); }
+/** Words put into ad groups by the term they share; what shares none stays in one last group without a name. Words an ad must not show for are left out. */
+export function qyAdGroups(words: readonly string[], not: readonly string[]): { name: string; words: string[] }[] {
+  const l = words.filter((w) => !qyKeptOut(w, not)), used = new Set<string>(), out: { name: string; words: string[] }[] = [];
+  for (const g of qyTogether([...l], 2)) { const mine = g.words.filter((w) => l.includes(w) && !used.has(w)); if (mine.length < 2) continue; for (const w of mine) used.add(w); out.push({ name: g.term, words: mine }); }
+  const rest = l.filter((w) => !used.has(w)); return rest.length ? [...out, { name: "", words: rest }] : out;
 }
 /** Ideas: phrases around a word that at least two different websites really use. */
 export function qyIdeas(seed: string, texts: { site: string; text: string }[]): { word: string; sites: number }[] {
