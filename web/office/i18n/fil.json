@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "c59e95751df86c17391a6f9b69d6941e5d2336b026c875f330a4175abbe85c33",
+ "source_sha256": "9f63f74181d717d141de7069979b2da7973f1ce40a6fbbb0baa4cb3eeaddc82d",
  "texts": {
   "acl_accounts_added": "{n} account ang naidagdag.",
   "acl_accounts_how": "Magdagdag ng kahit ilang account na kailangan mo: i-type ang isa bawat hilera, magdagdag ng hilera, o i-paste mula sa spreadsheet.",
@@ -4207,6 +4207,7 @@
   "dp_x_day_used_up": "Naubos na ang mga tawag ngayong araw. Magsisimula ulit ito sa hatinggabi UTC.",
   "dp_x_key_ended": "Tapos na ang key. Gumawa ng bago.",
   "dp_x_key_stopped": "Itinigil ang key. Gumawa ng bago.",
+  "dp_x_maintenance": "Ginagawa na namin ito. Walang mawawala sa mga na-save mo.",
   "dp_x_never_changes": "Hindi na nagbabago ang ganitong tala kapag nagawa na. Gumawa ng bagong magtatama rito.",
   "dp_x_never_here": "Hindi ito kailanman ginagawa sa API. Ang tao mismo ang gumagawa nito sa LynkOmni.",
   "dp_x_no_consent": "Hindi ito pinayagan ng negosyo. Hilingin sa kanilang pumayag sa Mga konektadong app.",

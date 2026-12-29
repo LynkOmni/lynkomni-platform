@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "a0aaee7042164868b810552908191c9c87155a9c6618ecfc78da1819285654c7",
+ "source_sha256": "650d3f742721c2fa04387cfa0eb62debd0008835b664f9476694eaa5bf52e536",
  "texts": {
   "dc_all": "Paji zose muri dosiye imwe, z’ibikoresho bya AI",
   "dc_answer": "Igisubizo",
@@ -149,6 +149,7 @@
   "dc_x_day_used_up": "Ibyagenewe uyu munsi byashize. Bitangira na none saa sita z'ijoro UTC.",
   "dc_x_key_ended": "Urufunguzo rwarangiye. Kora urundi.",
   "dc_x_key_stopped": "Urufunguzo rwahagaritswe. Kora urundi.",
+  "dc_x_maintenance": "Turimo kubikoraho. Nta cyo wabitse kizabura.",
   "dc_x_never_changes": "Inyandiko nk'iyi ntihinduka na rimwe iyo imaze gukorwa. Kora indi iyikosora.",
   "dc_x_never_here": "Ibi ntibikorwa na rimwe binyuze kuri API. Umuntu abyikorera muri LynkOmni.",
   "dc_x_no_consent": "Ubucuruzi ntibwabyemeye. Busabe kwemera muri Porogaramu zihujwe.",

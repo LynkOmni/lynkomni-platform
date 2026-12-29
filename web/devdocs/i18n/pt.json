@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "a0aaee7042164868b810552908191c9c87155a9c6618ecfc78da1819285654c7",
+ "source_sha256": "650d3f742721c2fa04387cfa0eb62debd0008835b664f9476694eaa5bf52e536",
  "texts": {
   "dc_all": "Todas as páginas num ficheiro, para ferramentas de IA",
   "dc_answer": "Resposta",
@@ -149,6 +149,7 @@
   "dc_x_day_used_up": "As chamadas de hoje acabaram. Recomeçam à meia-noite UTC.",
   "dc_x_key_ended": "A chave terminou. Crie uma nova.",
   "dc_x_key_stopped": "A chave foi parada. Crie uma nova.",
+  "dc_x_maintenance": "Estamos a trabalhar nisso. Nada do que guardou se perde.",
   "dc_x_never_changes": "Este tipo de registo nunca muda depois de criado. Crie um novo que o corrija.",
   "dc_x_never_here": "Isto nunca se faz por uma API. A pessoa faz no LynkOmni.",
   "dc_x_no_consent": "O negócio não permitiu isto. Peça-lhe que diga sim em Apps ligadas.",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "a0aaee7042164868b810552908191c9c87155a9c6618ecfc78da1819285654c7",
+ "source_sha256": "650d3f742721c2fa04387cfa0eb62debd0008835b664f9476694eaa5bf52e536",
  "texts": {
   "dc_all": "Wonke amakhasi efayeleni elilodwa, elamathuluzi e-AI",
   "dc_answer": "Impendulo",
@@ -149,6 +149,7 @@
   "dc_x_day_used_up": "Izingcingo zanamuhla seziphelile. Ziqala futhi phakathi kwamabili UTC.",
   "dc_x_key_ended": "Ukhiye uphelile. Yenza omusha.",
   "dc_x_key_stopped": "Ukhiye umisiwe. Yenza omusha.",
+  "dc_x_maintenance": "Siyakusebenza. Akukho okulondolozile okuzolahleka.",
   "dc_x_never_changes": "Lolu hlobo lwerekhodi alushintshi ngemva kokwenziwa. Yenza elisha elililungisayo.",
   "dc_x_never_here": "Lokhu akwenziwa nanini nge-API. Umuntu ukwenza ngokwakhe ku-LynkOmni.",
   "dc_x_no_consent": "Ibhizinisi alikuvumelanga lokhu. Licele livume ku-Izinhlelo ezixhunyiwe.",

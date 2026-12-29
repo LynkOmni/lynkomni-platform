@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "a0aaee7042164868b810552908191c9c87155a9c6618ecfc78da1819285654c7",
+ "source_sha256": "650d3f742721c2fa04387cfa0eb62debd0008835b664f9476694eaa5bf52e536",
  "texts": {
   "dc_all": "Kurasa zote katika faili moja, kwa zana za AI",
   "dc_answer": "Jibu",
@@ -149,6 +149,7 @@
   "dc_x_day_used_up": "Miito ya leo imeisha. Huanza tena usiku wa manane UTC.",
   "dc_x_key_ended": "Ufunguo umeisha. Tengeneza mpya.",
   "dc_x_key_stopped": "Ufunguo ulisimamishwa. Tengeneza mpya.",
+  "dc_x_maintenance": "Tunaifanyia kazi. Hakuna ulichohifadhi kitakachopotea.",
   "dc_x_never_changes": "Rekodi ya aina hii haibadiliki kamwe baada ya kutengenezwa. Tengeneza mpya inayoirekebisha.",
   "dc_x_never_here": "Hili halifanywi kamwe kupitia API. Mtu hulifanya mwenyewe kwenye LynkOmni.",
   "dc_x_no_consent": "Biashara haijaruhusu hili. Iombe ikubali kwenye Programu zilizounganishwa.",

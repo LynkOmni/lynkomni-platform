@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "a0aaee7042164868b810552908191c9c87155a9c6618ecfc78da1819285654c7",
+ "source_sha256": "650d3f742721c2fa04387cfa0eb62debd0008835b664f9476694eaa5bf52e536",
  "texts": {
   "dc_all": "모든 페이지를 한 파일로 (AI 도구용)",
   "dc_answer": "답",
@@ -149,6 +149,7 @@
   "dc_x_day_used_up": "오늘 호출을 다 썼습니다. UTC 자정에 다시 시작합니다.",
   "dc_x_key_ended": "키가 끝났습니다. 새로 만드세요.",
   "dc_x_key_stopped": "키가 중지되었습니다. 새로 만드세요.",
+  "dc_x_maintenance": "작업하고 있습니다. 저장한 내용은 사라지지 않습니다.",
   "dc_x_never_changes": "이 종류의 기록은 만든 뒤 절대 바뀌지 않습니다. 바로잡는 새 기록을 만드세요.",
   "dc_x_never_here": "이 일은 API로 절대 하지 않습니다. 본인이 LynkOmni에서 직접 합니다.",
   "dc_x_no_consent": "가게가 허용하지 않았습니다. 연결된 앱에서 동의해 달라고 하세요.",
