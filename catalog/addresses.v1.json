@@ -91,12 +91,7 @@
   },
   {
    "host": "mail.lynkomni.com",
-   "purpose": "Kept free for a web address: no sending and no pages yet",
-   "indexed": false
-  },
-  {
-   "host": "notify.lynkomni.com",
-   "purpose": "Automatic email sending only, no pages",
+   "purpose": "Email sending only, no pages",
    "indexed": false
   },
   {
