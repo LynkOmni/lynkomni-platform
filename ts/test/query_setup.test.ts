@@ -16,7 +16,7 @@ import { qyRules, qyAcross, qyFinish, qyInsidePage, qyJob, qyKeep } from "../src
 import { qyOwnChanges } from "../src/queryrivals.js";
 import type { QyPrint } from "../src/queryrivals.js";
 import { qyTopPages, qyWhatChanged } from "../src/querynews.js";
-import { qyCut, qyLabelTrail, qyOverTime, qySiteList, qyWays, qyWebParts } from "../src/querysee.js";
+import { qyCut, qyLabelTrail, qyOverTime, qySiteList, qyWays, qyWebParts, qySteps } from "../src/querysee.js";
 import { qyBandMove, qyCalendar, qyFactsPage, qyFree, qyLearn, qyLinkWords, qyThemes, qyTopicMap } from "../src/querymore.js";
 import { qyFrontCheck, qySlower, qySpeedLevel, qyWithin } from "../src/querysite.js";
 import type { QyPaceRow } from "../src/querysite.js";
@@ -424,4 +424,11 @@ test("visits over a time a person picks: worked out by hand, and nothing compare
   const b = qyOverTime({ days, doubt: [day(30)] }, day(0), 28, 7, 364); assert.deepEqual([b.now, b.before, b.year], [84, null, 28]); const c = qyOverTime({ days, doubt: [day(3)] }, day(0), 28, 7, 364); assert.deepEqual([c.before, c.year], [null, null]);
   const d = qyOverTime({ days: [[day(9), 5]], doubt: [] }, day(0), 28, 7, 364); assert.deepEqual([d.now, d.before, d.bars.map((x) => x.n)], [5, null, [5, 0]]); assert.equal(qyOverTime({ days: [], doubt: [] }, day(0), 28, 7, 364).now, null);
   const { v } = make(); v.page = "visitors"; const h = v.draw(); assert.ok(h.includes("Last 28 days: 1260")); v.f["span"] = "364"; assert.match(v.draw(), /value="364" selected/); assert.ok(JSON.stringify(v.doc("en", "ltr")).includes(W["qy_vt"]!));
+});
+test("where the followed words stand: the cloud's own figures by hand, on the page, in a report, as an answer", () => {
+  const l = ([["a", 24, 120, 5], ["b", 35, 34, 9], ["c", 104, 105, 7], ["d", 110, 90, 3], ["e", 190, 550, 1], ["f", 0, 60, 0], ["g", 0, 0, 0]] as const).map(([word, now, before, shows]) => ({ word, now, before, shows }));
+  assert.deepEqual(qySteps(l), { now: [1, 2, 2, 0, 0, 2], before: [1, 2, 2, 0, 1, 1], came: { all: 2, rows: [["c", 104, 105], ["a", 24, 120]] }, left: { all: 2, rows: [["d", 110, 90], ["f", null, 60]] }, near: { all: 1, rows: [["e", 190, 550]] } }); assert.equal(qySteps([]), null);
+  const { v, w } = make(), plain = (x: string): string => x.replace(/[\u2066\u2069]/g, ""); w.steps = qySteps(l); v.page = "ranks"; const h = plain(v.draw()); for (const x of ["Places 1 to 3", "Places 4 to 10", "Place 51 and lower", "Not seen in search", "A month ago: 12", W["qy_wd_in"]!, W["qy_wd_out"]!, W["qy_wd_near"]!]) assert.ok(h.includes(x), x);
+  w.steps!.near = { all: 40, rows: w.steps!.near.rows }; assert.ok(plain(v.draw()).includes("Shown: 1 of 40.")); w.steps!.before = null; w.steps!.came.rows = []; assert.ok(!v.draw().includes(W["qy_wd_in"]!));
+  v.page = "home"; v.f["ask"] = W["qy_ask_steps"]!; v.act("ask"); assert.ok(plain(v.draw()).includes("Places 1 to 3: 1")); v.f["rpadd"] = "steps"; v.act("partadd"); v.act("go:report"); assert.ok(JSON.stringify(v.doc("en", "ltr")).includes(W["qy_wd"]!)); w.steps = null; assert.ok(!JSON.stringify(v.doc("en", "ltr")).includes(W["qy_wd"]!));
 });

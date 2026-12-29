@@ -107,6 +107,15 @@ class Keep(unittest.TestCase):
         self.assertEqual(self.go("goal", {"site": SITE, "kind": "visits", "target": 1, "by_day": "2027-06-30"}, at=late, now=late), "accepted"); self.q.end_google("m", SITE, "owner"); self.assertIsNone(self.k.words("m")[0]["place_x10"], "ending the connection takes its figures along")
         with self.assertRaises(PermissionError): self.k.places("m", SITE, [])
 
+    def test_where_the_followed_words_stand(self):
+        """By hand, today 25 December: a 2.4 (was 12), b 3.5 is place 4 (was 3.4, place 3), c 10.4 is 10 (was 10.5, 11), d 11 (was 9), e 19 (was 55), f seen only before, g never, h not followed."""
+        self.q._site("m", SITE); self.q.db.execute("update qy_site set google_ref='secret://x' where owner='m'"); self.go("follow", {"site": SITE, "words": list("abcdefg")}); now = K._today(T)
+        self.assertIsNone(self.k.steps("m", SITE, list("abcdefg"), now)); day, old = "2026-12-22", "2026-11-24"
+        self.k.places("m", SITE, [(w, "phone", d, x, n, 0) for d, l in ((day, (("a", 24, 5), ("b", 35, 9), ("c", 104, 7), ("d", 110, 3), ("e", 190, 1), ("h", 10, 99))), (old, (("a", 120, 1), ("b", 34, 1), ("c", 105, 1), ("d", 90, 1), ("e", 550, 1), ("f", 60, 1)))) for w, x, n in l])
+        want = {"now": [1, 2, 2, 0, 0, 2], "before": [1, 2, 2, 0, 1, 1], "came": {"all": 2, "rows": [["c", 104, 105], ["a", 24, 120]]}, "left": {"all": 2, "rows": [["d", 110, 90], ["f", None, 60]]}, "near": {"all": 1, "rows": [["e", 190, 550]]}}
+        self.assertEqual(self.k.steps("m", SITE, list("abcdefg"), now), want); self.assertIsNone(self.k._place("m", SITE, "f"), "not shown for 28 days: no place, never the old one"); self.assertEqual(self.k._place("m", SITE, "f", old), 60)
+        self.assertEqual(self.k.steps("m", SITE, ["a"], now)["now"], [1, 0, 0, 0, 0, 0], "the words followed now"); self.assertEqual(self.k.steps("m", SITE, ["a", "h"], now)["now"], [2, 0, 0, 0, 0, 0], "a word followed since this morning")
+
     def test_files_seasons_and_forgetting(self):
         rows = [["Cake", 900 if m == 12 else 100, f"{y}-{m:02d}-01"] for y in (2024, 2025) for m in range(1, 13)]
         self.assertEqual(self.go("figures", {"source": "planner_file", "rows": rows}), "accepted"); self.assertEqual(self.go("figures", {"source": "planner_file", "rows": [["cake", 950, "2025-12-01"]]}), "accepted"); self.assertEqual(self.go("figures", {"source": "by_hand", "rows": [["cake", 700, "2025-11-05"]]}), "accepted")

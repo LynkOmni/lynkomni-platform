@@ -50,6 +50,14 @@ export function qyCut(text: string, most: number): { shown: string; cut: boolean
 }
 /** Two ways to more visits without a new page (services/query_desk.py chances): own pages that compete for one word, and words shown often but seldom clicked. */
 export interface QyChances { clash: { word: string; shows: number; pages: { path: string; shows: number; clicks: number }[] }[]; seldom: { word: string; path: string | null; place_x10: number; shows: number; rate_bp: number; usual_bp: number; missed: number }[]; /** Words whose place on phones and on computers differs much. */ devices: { word: string; phone_x10: number; computer_x10: number; shows: number }[] }
+/** Where the followed words stand (services/query_keep.py steps): how many on each step of a result (catalog "steps"; the last one: no place), and [word, place now, place before] of a few. */
+export interface QySteps { now: number[]; before: number[] | null; came: QyStepRows; left: QyStepRows; near: QyStepRows }
+export interface QyStepRows { all: number; rows: [string, number | null, number | null][] }
+export function qySteps(l: readonly { word: string; now: number; before: number; shows: number }[]): QySteps | null {
+  if (!l.length) return null; const R = QUERY_REG.steps, whole = (x: number): number => Math.floor((x + 5) / 10), count = (of: (x: (typeof l)[number]) => number): number[] => { const out = Array.from({ length: R.to.length + 2 }, () => 0); for (const x of l) { const p = of(x), i = p ? R.to.findIndex((n) => whole(p) <= n) : -2; out[i === -2 ? R.to.length + 1 : i < 0 ? R.to.length : i]!++; } return out; };
+  const first = (x: number): boolean => x > 0 && whole(x) <= R.first, rows = (keep: (x: (typeof l)[number]) => boolean): QyStepRows => { const k = l.filter(keep).sort((a, b) => b.shows - a.shows || (a.word < b.word ? -1 : 1)); return { all: k.length, rows: k.slice(0, R.shown).map((x) => [x.word, x.now || null, x.before || null]) }; };
+  return { now: count((x) => x.now), before: count((x) => x.before), came: rows((x) => first(x.now) && !first(x.before)), left: rows((x) => first(x.before) && !first(x.now)), near: rows((x) => x.now > 0 && !first(x.now) && !first(x.before) && whole(x.now) <= R.to[2]!) };
+}
 /** How the own pages hang together (services/query_check.py web): pages by taps from the start (null: no way there), and a few of each kind. */
 export interface QyWebRow { path: string; links: number; taps: number | null; visits: number }
 /** How one page can look when somebody shares it; `same`: how many own pages show this same picture. */

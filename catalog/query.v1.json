@@ -3316,7 +3316,8 @@
    "camps",
    "lands",
    "speed",
-   "writing"
+   "writing",
+   "steps"
   ],
   "first": [
    "health",
@@ -3483,6 +3484,13 @@
   "rule": "Two ways to more visits without a new page, from the business's own search figures alone. Pages that compete: search shows two or more own pages for one word, each at least a fifth of the times. Seldom clicked: a word on the first page that is shown often and clicked less than half as often as the middle of the business's own other words at about the same place; with fewer than five such words nothing is said. Phone and computer: words whose place differs by three or more between the two, each shown at least 20 times. The business's own names are left out, because several pages are right there."
  },
  "shared_links": {"name_max": 60, "tongue_pct": 10, "acts": ["call", "write", "file", "away", "form"]},
+ "steps": {
+  "to": [3, 10, 20, 50],
+  "first": 10,
+  "days_apart": 28,
+  "shown": 10,
+  "rule": "How many followed words stand on which step of a search result, from the business's own search figures alone, now and 28 days before, always for the words followed now. A place counts for 28 days before the newest day read: a word not shown since then has no place, never its old one."
+ },
  "to_write": {"most": 200, "months": 24, "ideas": 5},
  "trail": {
   "days_kept": 728,
@@ -3506,7 +3514,7 @@
  },
  "home": {
   "usual": ["sites", "three", "health", "goals", "fell", "news", "ask", "notes", "report"],
-  "more": {"own": "site", "web": "site", "share": "site", "rules": "site", "chances": "ranks", "parts": "site", "labels": "ranks", "near": "ranks", "top": "visitors", "ways": "visitors", "acts": "visitors", "camps": "visitors", "lands": "visitors", "writing": "words"},
+  "more": {"own": "site", "web": "site", "share": "site", "rules": "site", "chances": "ranks", "parts": "site", "labels": "ranks", "near": "ranks", "top": "visitors", "ways": "visitors", "acts": "visitors", "camps": "visitors", "lands": "visitors", "writing": "words", "steps": "ranks"},
   "rule": "Each person may choose which cards stand on Home and in which order, for themselves alone. Warnings and the first steps always stay on top. A card of a page somebody may not open is never offered to them."
  },
  "web": {

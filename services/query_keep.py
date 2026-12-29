@@ -80,6 +80,9 @@ def _whole(x, least=0, most=MOST_VALUE): return type(x) is int and least <= x <=
 class Refused(ValueError): pass
 
 
+_back = lambda day, n: (dt.date.fromisoformat(day) - dt.timedelta(days=n)).isoformat()
+
+
 class QueryKeep:
     TABLES = ("qy_word", "qy_tag", "qy_limit", "qy_home", "qy_seat", "qy_fig", "qy_price", "qy_place", "qy_client", "qy_goal", "qy_change", "qy_log", "qy_known", "qy_last")
 
@@ -90,6 +93,8 @@ class QueryKeep:
         create table if not exists qy_fig(owner text, word text, source text, day text, value integer, country text, primary key(owner, word, source, day, country));
         create table if not exists qy_price(owner text, word text, country text, day text, cents integer, primary key(owner, word, country));
         create table if not exists qy_place(owner text, site text, word text, device text, day text, place_x10 integer, shows integer, clicks integer, primary key(owner, site, word, device, day));
+        -- for the newest day alone: only a question that says word<>'' may use it, so questions about words go by the word
+        create index if not exists qy_place_day on qy_place(owner, site, day) where word<>'';
         create table if not exists qy_last(owner text, site text, thing text, at integer, primary key(owner, site, thing)) without rowid;
         create table if not exists qy_known(owner text, site text, what text, day text, value text, primary key(owner, site, what));
         create table if not exists qy_tag(owner text, site text, word text, tag text, primary key(owner, site, word, tag));
@@ -338,10 +343,42 @@ class QueryKeep:
         cost = dict(s.db.execute("select country, cents from qy_price where owner=? and word=?", (owner, norm(word))))
         return [{"source": a, "day": b, "value": c, **({"country": k} if k else {}), **({"price": cost[k]} if a == "planner_file" and k in cost else {})} for a, b, c, k in s.db.execute("select source, max(day), value, country from qy_fig where owner=? and word=? group by source, country order by source, country", (owner, norm(word)))]
 
-    def _place(s, owner, site, word, until="9999"):
-        """The latest day's place, up to a day: over all devices, weighed by how often the page was shown."""
-        r = s.db.execute("select sum(place_x10*shows), sum(shows) from qy_place where owner=? and site=? and word=? and place_x10 is not null and shows>0 and day=(select max(day) from qy_place where owner=? and site=? and word=? and day<=?)", (owner, site, word, owner, site, word, until)).fetchone()
-        return (2 * r[0] + r[1]) // (2 * r[1]) if r and r[1] else None
+    def _newest(s, owner, site, until="9999"): return s.db.execute("select max(day) from qy_place where owner=? and site=? and day<=? and word<>''", (owner, site, until)).fetchone()[0]
+
+    def _place(s, owner, site, word, until="9999"): return s.standing(owner, site, [word], until).get(word)
+
+    def standing(s, owner, site, words, until="9999"):
+        """{word: its latest day's place, up to a day}: over all devices, weighed by how often the page was shown. A word not shown in the 28
+        days before the newest day read has no place any more, never its old one."""
+        top, out = s._newest(owner, site, until), {}
+        if top is None: return out
+        since = _back(top, REG["steps"]["days_apart"] - 1)
+        for w in words:
+            a, n = s.db.execute("select sum(place_x10*shows), sum(shows) from qy_place where owner=? and site=? and word=? and place_x10 is not null and shows>0 and day=(select max(day) from qy_place where owner=? and site=? and word=? and day between ? and ?)", (owner, site, w, owner, site, w, since, top)).fetchone()
+            if n: out[w] = (2 * a + n) // (2 * n)
+        return out
+
+    def shown(s, owner, site, today):
+        """{word: [shows, clicks]} of the last 28 days, worked out once a day."""
+        return s.known(owner, site, "month", today, lambda: s.db.execute("select word, sum(shows), sum(clicks) from qy_place where owner=? and site=? and day>? group by word", (owner, site, _back(today, 28))).fetchall())
+
+    def steps(s, owner, site, words, today, had=None):
+        """Where the followed words stand (catalog "steps"): how many on each step now and 28 days before, which came into the first ten, which left, and which are near."""
+        R = REG["steps"]; back = _back(today, R["days_apart"]); mine = list(dict.fromkeys(words))
+        if not mine or s._newest(owner, site, today) is None: return None
+        get = lambda l: {w: [x.get(w), y.get(w)] for x, y in [(s.standing(owner, site, l, today), s.standing(owner, site, l, back))] for w in l}
+        at_day = s.known(owner, site, "steps", today, lambda: get(mine)) if had is None else get(mine); at_day |= get([w for w in mine if w not in at_day])        # a word followed since this morning
+        now, old = ({w: at_day[w][i] for w in mine} for i in (0, 1)); old = None if s._newest(owner, site, back) is None else old
+        shows = dict(had) if had is not None else {w: a or 0 for w, a, _ in s.shown(owner, site, today)}; whole = lambda x: (x + 5) // 10
+        at = lambda x: next((i for i, n in enumerate(R["to"]) if whole(x) <= n), len(R["to"]))
+        def count(m):
+            out = [0] * (len(R["to"]) + 2)
+            for w in mine: out[at(m[w]) if m.get(w) else -1] += 1
+            return out
+        def rows(keep):
+            l = sorted((w for w in mine if keep(now.get(w), old.get(w) if old else None)), key=lambda w: (-shows.get(w, 0), w)); return {"all": len(l), "rows": [[w, now.get(w), old.get(w) if old else None] for w in l[:R["shown"]]]}
+        first = lambda x: bool(x) and whole(x) <= R["first"]
+        return {"now": count(now), "before": None if old is None else count(old), "came": rows(lambda a, b: old is not None and first(a) and not first(b)), "left": rows(lambda a, b: first(b) and not first(a)), "near": rows(lambda a, b: bool(a) and not first(a) and not first(b) and whole(a) <= R["to"][2])}
 
     def clients(s, owner): return [{"id": i, "name": n, "send": bool(x), "websites": [w for w, in s.db.execute("select site from qy_site where owner=? and client=? order by site", (owner, i))]} for i, n, x in s.db.execute("select id, name, send from qy_client where owner=? order by name", (owner,))]
 
@@ -392,7 +429,7 @@ class QueryKeep:
         shown = dict(q("select word, sum(shows) from qy_place where owner=? and site=? and substr(day,1,7)=? group by word", month)); words = sorted((w for x, w in s.followed(owner) if x == site), key=lambda w: (-(shown.get(w) or 0), w))[:10]
         return {"visits": n[0] if n[1] else None, "sources": q(f"select source, sum(visits) {of} group by source having sum(visits)>0 order by 2 desc, 1", month), "pages": q(f"select page, sum(visits) {of} group by page having sum(visits)>0 order by 2 desc, 1 limit 5", month),
                 "places": [[w, s._place(owner, site, w, end)] for w in words], "health": run[0] if run else None,
-                "end": {"web": s.q.check._web(owner, site, (first - dt.timedelta(days=28)).isoformat()), "chances": s.q.desk._chances(owner, site, first.isoformat()), "rules": s.q.check.rules(owner, site), "did": s.q.did_month(owner, site, month), "pace": s.q.site.pace(owner, site, (first - dt.timedelta(days=1)).isoformat())}}          # as they stand when the report is prepared, on the first of the next month
+                "end": {"web": s.q.check._web(owner, site, (first - dt.timedelta(days=28)).isoformat()), "chances": s.q.desk._chances(owner, site, first.isoformat()), "rules": s.q.check.rules(owner, site), "did": s.q.did_month(owner, site, month), "pace": s.q.site.pace(owner, site, (first - dt.timedelta(days=1)).isoformat()), "steps": s.steps(owner, site, [w for x, w in s.followed(owner) if x == site], (first - dt.timedelta(days=1)).isoformat(), {w: n or 0 for w, n in shown.items()})}}          # as they stand when the report is prepared, on the first of the next month
 
     def client_reports(s, owner, now=None):
         """Last month's report of each client: its own websites only, totals only. Each is a draft for a person to send."""
