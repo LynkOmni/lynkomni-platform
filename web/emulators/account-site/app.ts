@@ -15,6 +15,7 @@ import { emailFieldHtml, wireEmails } from "../../../ts/src/emailfield.js";
 import { outLinkHtml, wireOutLinks } from "../../../ts/src/outlink.js";
 import { AccessGate, ACCESS_KINDS, accessRowHtml, accessState, openCamera, openMicrophone, permissionsPageHtml, takeContactEmail, watchPlace } from "../../../ts/src/permissions.js";
 import { SoundHost, soundChoiceHtml } from "../../../ts/src/soundview.js";
+import { takeBackOutside } from "../../../ts/src/noticeout.js";
 import { NoticeHost, healthCardHtml, muchCardHtml } from "../../../ts/src/noticecards.js";
 import { awayCardHtml, copyCardHtml, diaryCardHtml, mayCardHtml, pauseCardHtml } from "../../../ts/src/noticemore.js";
 import type { CopyState } from "../../../ts/src/noticemore.js";
@@ -108,6 +109,7 @@ import type { MyWork, mwAhead } from "../../../ts/src/mywork.js";
 import type { MW_SAMPLE } from "../../../ts/src/worksample.generated.js";
 import type { MwView } from "../../../ts/src/workdoor.js";
 import type { MyDevice } from "../../../ts/src/mydevice.js";
+import type { DeviceCare, deviceLineHtml, giveCardHtml, lightDayHtml, setupCardHtml } from "../../../ts/src/noticedevices.js";
 import { betAdultAge } from "../../../ts/src/betting.js";
 import type { BetSelfView, bfSample } from "../../../ts/src/betself.js";
 import type { LiveEssential, esSample } from "../../../ts/src/essentiallive.js";
@@ -121,7 +123,7 @@ import type { MvLook, MvVote } from "../../../ts/src/myvotes.js";
 import { MyChecks, mcDoc, myChecksHtml } from "../../../ts/src/mychecks.js";
 import type { McLook } from "../../../ts/src/mychecks.js";
 import { MyDataPage, myDataHtml } from "../../../ts/src/mydata.js";
-import { clearKept, clearMySettings, keepValue, keptBytes, keptValue } from "../../../ts/src/storage.js";
+import { clearKept, clearMySettings, forgetVisit, keepValue, keptBytes, keptValue } from "../../../ts/src/storage.js";
 import { TakeData, takeDataHtml, tdFile, tdPartWord, tdSettings } from "../../../ts/src/takedata.js";
 import { YesAnswer } from "../../../ts/src/yesno.js";
 import { deliverOutput, OUTPUT_KINDS } from "../../../ts/src/outputs.js";
@@ -438,7 +440,7 @@ function notificationSettings(): string {
   return `${pageTitle("notifications")}<div class="cards">
     <div class="card wide"><ul class="pm-list" role="list">${accessRowHtml(t, "notifications", PM_STATES["notifications"] ?? "ask")}</ul></div>
     <div class="card">${awayCardHtml(shownLines(), S.lastOpened, t, { time: (ms) => clock(ms), num: (n) => new Intl.NumberFormat(S.lang).format(n) })}</div>
-    <div class="card">${healthCardHtml(NOTE_HOST, t, { lang: S.lang })}</div>
+    <div class="card">${healthCardHtml(NOTE_HOST, t, { lang: S.lang })}<div class="actions"><button class="secondary" data-act="go:device">${esc(t("nx_d_set"))}</button></div></div>
     <div class="card">${muchCardHtml(NOTE_HOST, t, S.lines, S.lang)}</div>
     <div class="card wide"><h2>${esc(t("nset_grid"))}</h2>${rows(grid)}<p class="muted">${esc(t("security_always"))}</p></div>
     <div class="card">${mayCardHtml([["b1", t("shop_name")], ["b2", t("client_pharmacy")]].map(([id, name]) => ({ id: id ?? "", name: name ?? "", offers: !S.nset.muted.includes(id ?? "") })), t, "toggle:biz")}</div>
@@ -545,6 +547,26 @@ const MDV: MyDevice = madeLater((): MyDevice => new (late<typeof MyDevice>("MyDe
   kept: () => ({ essential: keptBytes("essential"), your_choice: keptBytes("your_choice"), files: new Blob([document.documentElement.outerHTML]).size }), waiting: () => S.pending, clear: () => { clearMySettings(); }, keep: (v) => keepValue("lynkomni.data.v1", v), read: () => keptValue("lynkomni.data.v1") },
   ([["LynkBooking", 1_900_000, "here", 0], ["LynkChat", 1_100_000, "here", 0], ["LynkSurvey", 800_000, "away", 0], ["LynkVote", 1_400_000, "away", 0], ["LynkAcademy", 2_300_000, "away", 0]] as const).map(([name, bytes, state, unsent]) => ({ id: name.toLowerCase(), name, plain: namePair(name, t).sub, bytes, state, unsent })).sort((a, b) => a.name.localeCompare(b.name)),
   { month: lvDay().slice(0, 7), by: { pages: 31_400_000, pictures: 46_200_000, messages: 3_100_000, updates: 6_800_000 }, wifi: 210_000_000 }));
+/** This device from setting it up to giving it away (NOTICE points 142 to 147). CARE_TRY: the review panel plays what a real device would say. */
+let CARE_TRY = "";
+const CARE_LOOK = { host: null as unknown as NoticeHost, redraw: () => { if (S.screen === "device" || S.screen === "overview") draw(); }, online: () => S.link !== "offline", waiting: () => S.pending, sendNow: () => { window.setTimeout(() => { S.pending = 0; CARE_LOOK.redraw(); }, 1200); }, day: (iso: string) => dateOf(Date.parse(`${iso}T12:00:00Z`) / 1000),
+  num: (n: number) => new Intl.NumberFormat(locale()).format(n), today: lvDay, home: () => CARE_TRY !== "away" && (Intl.DateTimeFormat().resolvedOptions().timeZone === pack().tz || CARE_TRY === ""), light: () => S.mode === "lite",
+  line: (): "wifi" | "mobile" | null => { const c = (navigator as { connection?: { type?: string } }).connection?.type; return CARE_TRY === "away" ? "mobile" : c === "cellular" ? "mobile" : c === "wifi" ? "wifi" : null; },
+  open: async (step: string) => { if (step === "notifications") { await NOTE_HOST.allow(); return; } if (step === "test") { void NOTE_HOST.test(t, "/device").then(() => draw()); return; } if (step === "install") { NOTE_HOST.act("nc:install:full", t); return; } if (step === "sounds") act("go:notifications"); else { draw(); document.querySelector("#display .dv")?.scrollIntoView({ block: "start" }); } },
+  lightDay: (on: boolean) => { if (on) { S.mode = "lite"; } else if (S.mode === "lite") S.mode = ""; }, ending: undefined as { browser: string; below: number; on: string }[] | undefined,
+  /** The order is the register's: what was sent out is over, then every trace of the person leaves this browser. */
+  give: async (step: string) => {
+    if (step === "notifications") { const r = await noticeReg(); await takeBackOutside(r as never); try { await (await (r as { pushManager?: PushManager } | null)?.pushManager?.getSubscription())?.unsubscribe(); } catch { /* none was made here */ } }
+    else if (step === "sounds" || step === "choices") { clearMySettings(); } else if (step === "drafts") forgetVisit([]);
+    else if (step === "sign_out") { record("SessionRevoked", "server", { by: "self" }); TRAIL?.clear("sign_out"); }
+  } };
+const CARE: DeviceCare = madeLater((): DeviceCare => { CARE_LOOK.host = NOTE_HOST; return new (late<typeof DeviceCare>("DeviceCare"))(CARE_LOOK as never); });
+const careLine = (): string => { if (!lateReady()) { whenLate(() => { if (S.screen === "overview") draw(); }); return ""; } const line = late<typeof deviceLineHtml>("deviceLineHtml")(CARE, CARE_LOOK as never, t); return line ? `<div class="cards"><div class="card wide">${line}</div></div>` : ""; };
+const careCards = (): string => `<div class="cards"><div class="card">${late<typeof setupCardHtml>("setupCardHtml")(CARE, t)}</div><div class="card">${late<typeof lightDayHtml>("lightDayHtml")(CARE, t)}</div></div>`;
+function careTry(v: string): void {
+  CARE_TRY = v; const d = (NOTE_HOST.c.device ??= {}); delete d.lost; delete d.old_said; delete d.day_said; delete d.day; if (S.mode === "lite") S.mode = ""; CARE_LOOK.ending = v === "old" ? [{ browser: "chromium", below: 9999, on: new Date((T_NOW() + 120 * DAY) * 1000).toISOString().slice(0, 10) }, { browser: "firefox", below: 9999, on: new Date((T_NOW() + 120 * DAY) * 1000).toISOString().slice(0, 10) }, { browser: "safari", below: 9999, on: new Date((T_NOW() + 120 * DAY) * 1000).toISOString().slice(0, 10) }] : undefined;
+  if (v === "lost") d.lost = T_NOW(); if (v === "waiting") S.pending = Math.max(S.pending, 2); S.screen = "device"; S.overlay = null; whenLate(() => { CARE.giving = v === "waiting" ? "sure" : ""; draw(); }); draw();
+}
 // My bets (BETTING UPDATE 86): a person's own tickets, codes for the counter, limits and breaks; sample games and tickets, and the operator writes every answer
 let BF_MADE: { country: string; view: BetSelfView } | null = null;
 function bfView(): BetSelfView {
@@ -854,6 +876,7 @@ const LATE_PAGES = new Set<string>(["addresses", "learning", "shopping", "cards"
 function page(): string {
   if (!lateReady() && LATE_PAGES.has(S.screen)) { whenLate(() => draw()); return `${pageTitle(S.screen as Page)}<div class="card">${skeletonHtml("list", t("loading"))}</div>`; }
   const now = T_NOW();
+  if (lateReady() && CARE.giving === "done" && S.screen !== "device") { CARE.giving = ""; S.screen = "signin"; }   // the device knows nobody any more
   if (S.screen === "showpass" && !PASSES.ask) S.screen = "passes";   // nobody asks any more: back to the passes
   switch (S.screen) {
     case "signin": return authSignIn();
@@ -866,7 +889,8 @@ function page(): string {
     case "work": return `${pageTitle("work")}<p class="muted xp-sample">${esc(t("mw_sample"))}</p>${MWK.html()}<div class="actions"><button class="secondary" data-act="go:payslips">${esc(t("page_payslips"))}</button><button class="secondary" data-act="go:expenses">${esc(t("page_expenses"))}</button><button class="secondary" data-act="go:learning">${esc(t("page_learning"))}</button></div>`;
     case "essential": return `${pageTitle("essential")}<p class="muted xp-sample">${esc(t("es_sample"))}</p>${esView().html()}`;
     case "bets": return `${pageTitle("bets")}${bfView().html()}`;
-    case "device": return `${pageTitle("device")}<p class="muted xp-sample">${esc(t("dv_sample"))}</p>${MDV.html()}`;
+    case "device": if (CARE.giving === "done") return `<div class="cards"><div class="card wide">${late<typeof giveCardHtml>("giveCardHtml")(CARE, CARE_LOOK as never, t)}<div class="actions"><button class="primary" data-act="go:signin">${esc(t("sign_in"))}</button></div></div></div>`;
+      return `${pageTitle("device")}<p class="muted xp-sample">${esc(t("dv_sample"))}</p>${careLine()}${careCards()}${MDV.html()}<div class="cards"><div class="card wide">${late<typeof giveCardHtml>("giveCardHtml")(CARE, CARE_LOOK as never, t)}</div></div>`;
     case "expenses": return `${pageTitle("expenses")}<p class="muted xp-sample">${esc(t("xp_sample_on"))}</p>${XP.html()}`;   // sent to the person's manager; the answers come from their business
     case "passes": return `${pageTitle("passes")}${passWalletHtml(PASSES, psLook())}`;
     case "showpass": return PASSES.ask ? authMark() + passAskHtml(PASSES, psLook()) : "";
@@ -885,7 +909,7 @@ function page(): string {
     }
     case "overview": {
       const todo = S.passkeys.length < 2;
-      return `${pageTitle("overview")}<div class="cards">${renameNotices(t, ACCOUNT_SINCE, { act: "nmr" })}
+      return `${pageTitle("overview")}${careLine()}<div class="cards">${renameNotices(t, ACCOUNT_SINCE, { act: "nmr" })}
         <div class="card"><h2>${esc(t("overview_welcome", { name: t("person_name") }))}</h2><div class="muted">${esc(t("your_lynkid"))}</div><div class="lynkid-box"><span>${esc(maskId(LYNKID))}</span><button class="copy" data-act="copy:lynkid" aria-label="${esc(t("copy"))}">${icon("ui-copy")}</button></div></div>
         <div class="card"><h2>${esc(t("page_security"))}</h2>${todo ? wait(t("overview_security_todo")) : ok(t("overview_security_ok", { n: S.passkeys.length }))}<div class="actions"><button class="secondary" data-act="go:security">${esc(t("page_security"))}</button></div></div>
         <div class="card wide"><h2>${esc(t("shortcuts"))}</h2><div class="actions">${(["businesses", "wallet", "billing", "privacy", "payments", "start"] as Page[]).map((p) => `<button class="secondary" data-act="go:${p}">${icon(PAGE_ICON[p])}<span>${esc(t(`page_${p}`))}</span></button>`).join("")}</div></div>
@@ -1134,7 +1158,9 @@ const MORE = { copy: "" as CopyState, stopped: [] as string[] };
 const SOUND_GROUP: Record<string, string> = { danger: "sy_g_danger", security: "sy_g_security", messages: "sy_g_messages", orders: "sy_g_orders", money: "sy_g_money", work: "sy_g_work", reminders: "sy_g_reminders", other: "sy_g_other" };
 /** NOTICE: whether notifications reach this device, how much may reach the person and when it is quiet (kept on this device). */
 const NOTE_HOST = new NoticeHost({ redraw: () => { if (S.screen === "notifications") draw(); }, mayAsk: async () => (await PM_GATE.need("notifications")) === "use",
-  reg: async () => (typeof navigator !== "undefined" && "serviceWorker" in navigator ? ((await navigator.serviceWorker.getRegistration()) ?? null) as never : null) });
+  reg: async () => (await noticeReg()) as never });
+/** The page's background program, or null where this browser gives none (a page opened as a file). */
+async function noticeReg(): Promise<ServiceWorkerRegistration | null> { try { return (typeof navigator !== "undefined" && "serviceWorker" in navigator ? await navigator.serviceWorker.getRegistration() : null) ?? null; } catch { return null; } }
 async function pmAsk(kind: Access): Promise<void> {
   const d = await PM_GATE.need(kind);
   PM_STATES[kind] = d === "use" ? "allowed" : await accessState(kind);
@@ -1252,6 +1278,7 @@ function act(a: string): void {
     case "bf": bfView().doAct(`bf:${v}`); draw(); return;   // My bets
     case "es": esView().doAct(`es:${v}`); draw(); return;   // Pay a provider
     case "dv": MDV.act(`dv:${v}`); draw(); return;   // This device
+    case "nd": CARE.act(plain(a)); return;           // set it up, use less data today, give it away
     case "ad": MAD.act(`ad:${v}`); draw(); return;   // saved addresses and delivery wishes
     case "rp": RPV.act(`rp:${v}`); draw(); return;   // My receipts: a scanned paper joins only on the person's yes
     case "xp": XP.act(`xp:${v}`); draw(); return;   // My expenses
@@ -1484,6 +1511,7 @@ function init(): void {
   bind("#cFirst", (el) => { FIRST.on = el.checked; draw(); });
   bind("#cMode", (el) => { S.mode = pick(["", "lite", "sunlight"] as ("" | "lite" | "sunlight")[], el.value, S.mode); draw(); });
   $<HTMLSelectElement>("#cFrom").addEventListener("change", (e) => { const el = e.target as HTMLSelectElement, to = PAGES.find((x) => x === el.value); if (to) arrived(to); el.value = ""; });
+  bind("#cCare", (el) => { careTry(["lost", "old", "away", "waiting"].find((x) => x === el.value) ?? ""); });
   bind("#cPayNo", (el) => { S.payRefused = el.checked; });
   bind("#cReal", (el) => { S.realUser = el.checked; draw(); });
   const country = $<HTMLSelectElement>("#cCountry");

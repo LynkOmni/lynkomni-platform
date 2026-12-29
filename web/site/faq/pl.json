@@ -101,6 +101,22 @@
   },
   {
    "@type": "Question",
+   "name": "Skonfiguruj to urządzenie",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Kilka krótkich kroków, potem test, który dzwoni. W każdej chwili można przerwać."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Przekaż to urządzenie komuś innemu",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Twoje powiadomienia, dźwięki, wybory, szkice i logowanie znikają z tego urządzenia. Twoje konto zostaje bez zmian."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Wybierz swoje dźwięki",
    "acceptedAnswer": {
     "@type": "Answer",

@@ -841,5 +841,67 @@
    "task_assigned"
   ],
   "rule": "A business's own app may tell one of the business's own people that something waits, never a customer and never anybody outside. It says what happened and to whom; how, when and whether it rings is the person's own choice and NOTICE's rules. The app's own reference (about) makes a repeat tell nobody twice. The answer never says whether the person is on shift, asleep or has switched something off: it says taken or already told."
+ },
+ "device": {
+  "note": "NOTICE part 2 (owner 2026-12-29, points 142 to 149): one device, from setting it up to giving it away. core/notice_device.py is the reference, ts/src/noticedevices.ts the port.",
+  "setup": {
+   "note": "One page in short steps, opened by the person from settings, help or the install card; it never comes by itself. It ends with a test that rings. A step that cannot be done here is left out, never shown as failed.",
+   "steps": [
+    "notifications",
+    "sounds",
+    "install",
+    "privacy",
+    "test"
+   ]
+  },
+  "lost": {
+   "note": "Browsers take the permission back from sites that are seldom opened. Said once for each time it happened, in one line with the way back; until then the bell and email take over."
+  },
+  "too_old": {
+   "note": "Told half a year before LynkOmni ends an old browser, at most once a month, with the ways that go on working. ending is empty while no end is decided: nothing is ever said without a decided day. browser: chromium, safari or firefox; below: the first version that goes on; on: the last day (YYYY-MM-DD).",
+   "warn_days": 183,
+   "every_days": 30,
+   "ending": [],
+   "ways": [
+    "lite",
+    "page",
+    "basic"
+   ]
+  },
+  "hand_on": {
+   "note": "Give this device to someone else. What waits to be sent goes out first and is never thrown away; then this order. Afterwards the device knows nothing of the person.",
+   "order": [
+    "notifications",
+    "sounds",
+    "choices",
+    "drafts",
+    "app",
+    "sign_out"
+   ]
+  },
+  "beside": {
+   "note": "Phones of one role at one counter ring once: the one used last rings, the others light up. The phones hear each other through the local link; one not heard for this long does not count, so silence is never risked. Danger, security and calls to one person ring on all. Never by position.",
+   "heard_s": 90,
+   "families": [
+    "waited",
+    "work",
+    "tip"
+   ]
+  },
+  "copy": {
+   "note": "What may be taken from the top bar with the copy icon: only these, only where the words show in full, never from a sensitive area. A link only when it is LynkOmni's own.",
+   "kinds": [
+    "tracking_code",
+    "pickup_code",
+    "link"
+   ]
+  },
+  "plain": {
+   "note": "Where the browser can show a message without the page's own program (declarative web push), the message carries this too. It holds only the plain line in the person's language, never the words.",
+   "number": 8030,
+   "hosts": [
+    ".push.apple.com"
+   ]
+  }
  }
 }

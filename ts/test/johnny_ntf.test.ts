@@ -1,5 +1,5 @@
 /** Johnny's NOTICE tasks NTF-45 to NTF-60 (owner, 25 December 2026): sounds and their editing, ringing without internet, the browser and
- *  Ask in LynkFlow. NTF-01 to NTF-44 are in tests/test_johnny_ntf.py. Every expected figure is worked by hand beside it (TST-001). */
+ *  Ask in LynkFlow; and NTF-61, 62, 66 and 67 (29 December 2026): one device, from setting it up to giving it away. The others are in tests/test_johnny_ntf.py. Every expected figure is worked by hand beside it (TST-001). */
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { applyRecipe, alike, joinSounds, loudnessDb, peakDb, soundMs, vibrationFrom, wavFile } from "../src/soundedit.js";
@@ -12,6 +12,10 @@ import { browserKind, installWay, outsideLine, outsideOptions, showOutside } fro
 import { bannerNow } from "../src/notice.js";
 import { outsideHtml } from "../src/noticedevice.js";
 import type { OutsideNote } from "../src/noticedevice.js";
+import { DeviceCare, nextStep, setupSteps } from "../src/noticedevices.js";
+import type { CareLook, DeviceKept } from "../src/noticedevices.js";
+import { Beside } from "../src/noticebeside.js";
+import type { BesideLink, CounterPhone } from "../src/noticebeside.js";
 import { LiveFlow, fwMemoryDoor } from "../src/flowlive.js";
 
 const R = 44100, T0 = 1_800_230_400;
@@ -97,4 +101,39 @@ test("NTF-60 ask the manager, then the owner, and never take silence for a yes",
   fw.simulate("ana", f, []); fw.submit("ana", f); fw.approve("omar", f); fw.publish("ana", f); for (const r of ["A", "B", "C"]) fw.emit({ id: r, kind: "deal_won", business: "b", record: r, data: {} });
   const run = (r: string) => fw.runs.find((x) => x.event.record === r)!; c.t = 10; assert.ok(fw.answer("ana", run("A").id, true).ok); c.t = 30; fw.tick(); c.t = 40; assert.ok(fw.answer("omar", run("B").id, true).ok); c.t = 60; fw.tick();
   assert.deepEqual([door.done.length, run("C").state, run("C").why], [2, "stopped", "unanswered"]);
+});
+
+/** One phone with its own memory; what is done to it is written down in order. */
+const phone = (o: { waiting?: number; online?: boolean } = {}) => {
+  const did: string[] = [], host = { c: { device: {} as DeviceKept, arrived: null }, keep: () => { /* kept in memory here */ }, forget: () => { did.push("forgotten"); host.c = { device: {}, arrived: null }; } }, s = { waiting: o.waiting ?? 0, online: o.online ?? true };
+  const look = { host, redraw: () => undefined, online: () => s.online, waiting: () => s.waiting, sendNow: () => { did.push("sent"); }, day: (d: string) => d, num: String, today: () => "2026-12-29", line: () => null, home: () => true, light: () => false, open: () => undefined, lightDay: () => undefined, give: async (x: string) => { did.push(x); if (x === "sounds") throw new Error("this browser keeps no sounds"); } } as unknown as CareLook;
+  return { care: new DeviceCare(look), did, s, host };
+};
+test("NTF-61 a new phone, set up in one go", () => {
+  // Not allowed yet: notifications, sounds, install, privacy = 4 steps, no test (nothing could ring). Allowed: 5 steps, 1 done. Then one by one: 4, 3, 2, 1 left, each time the next one in the same order.
+  // Installed: that step is gone, so 4 steps and all 4 done. A browser that cannot show notifications: sounds, install and privacy = 3.
+  assert.deepEqual(setupSteps("ask", { install: "button" }).map(([x]) => x), ["notifications", "sounds", "install", "privacy"]);
+  const go = [{}, { sounds: true }, { sounds: true, install: "none" as const }, { sounds: true, install: "none" as const, privacy: true }, { sounds: true, install: "none" as const, privacy: true, tested: true }].map((x) => setupSteps("granted", { install: "button", ...x }));
+  assert.deepEqual(go.map((x) => x.filter(([, d]) => d === "open").length), [4, 3, 2, 1, 0]); assert.deepEqual(go.map(nextStep), ["sounds", "install", "privacy", "test", null]); assert.deepEqual([go[0]!.length, go[4]!.length], [5, 4]);
+  assert.equal(setupSteps(null, { can: false, install: "menu" }).length, 3);
+});
+test("NTF-62 the browser switched the notifications off by itself", () => {
+  // 7 visits: allowed, allowed, taken back, taken back, (told and closed), taken back, allowed again, blocked. Told after visit 3 and still on 4; closed: not told on 5; back on at 6: nothing; blocked at 7: told again. 2 tellings for 2 losses.
+  const p = phone(), told = (): boolean => p.host.c.device.lost !== undefined, seen: boolean[] = [];
+  for (const [i, a] of (["granted", "granted", "ask", "ask", "ask", "granted", "denied"] as const).entries()) { if (i === 4) p.care.act("nd:seen:lost"); p.care.look(a); seen.push(told()); }
+  assert.deepEqual(seen, [false, false, true, true, false, false, true]);
+});
+test("NTF-66 the shop's phone goes to a new helper", async () => {
+  // 3 sales not sent, no internet: nothing leaves and nothing is lost. Internet back: the 3 go out first, still nothing leaves. All sent: the 6 parts leave in order, and one that this browser refuses (sounds) does not stop the other 5; the choices are forgotten once.
+  const p = phone({ waiting: 3, online: false }); p.care.act("nd:give:ask"); await p.care.giveNow(); assert.deepEqual([p.care.giving, p.did], ["wait", []]);
+  p.s.online = true; await p.care.giveNow(); assert.deepEqual([p.care.giving, p.did], ["wait", ["sent"]]); p.s.waiting = 0; await p.care.giveNow();
+  assert.deepEqual([p.care.giving, p.did], ["done", ["sent", "notifications", "sounds", "choices", "forgotten", "drafts", "app", "sign_out"]]);
+});
+test("NTF-67 four phones at one counter", () => {
+  // Three cashiers (a, b, c) and one rider (r). b is touched last: 10 orders ring 10 times on b and 0 on a and c (20 lights); r is alone in its role and rings 10. One leak rings on all 4. Then b goes silent for more than 90 seconds: a, touched before c, rings.
+  let now = 1000; const all: ((m: CounterPhone) => void)[] = [], link = (): BesideLink => { const mine: ((m: CounterPhone) => void)[] = []; return { say: (m) => { for (const f of all) if (!mine.includes(f)) f(m); }, heard: (f) => { mine.push(f); all.push(f); } }; };
+  const make = (id: string, role: string): Beside => { const b = new Beside(link(), () => role, () => now, id); b.hello(); return b; }, [a, b, c, r] = [make("a", "cashier"), make("b", "cashier"), make("c", "cashier"), make("r", "rider")] as [Beside, Beside, Beside, Beside];
+  assert.deepEqual([a, b, c, r].map((x) => x.near()), [2, 2, 2, 0]); now += 2; a.touched(); now += 5; b.touched(); const rang = [0, 0, 0, 0]; for (let i = 0; i < 10; i++) [a, b, c, r].forEach((x, k) => { if (x.rings("order_step") === "ring") rang[k]!++; });
+  assert.deepEqual(rang, [0, 10, 0, 10]); assert.deepEqual([a, b, c, r].map((x) => x.rings("protection_alert")), ["ring", "ring", "ring", "ring"]);
+  now += 91; for (const x of [a, c, r]) x.hello(); assert.deepEqual([a, c].map((x) => x.rings("order_step")), ["ring", "light"]); assert.equal(a.near(), 1);
 });

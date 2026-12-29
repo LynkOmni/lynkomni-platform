@@ -101,6 +101,22 @@
   },
   {
    "@type": "Question",
+   "name": "Configurar este dispositivo",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Alguns passos curtos e depois um teste que toca. Pode parar a qualquer momento."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Dar este dispositivo a outra pessoa",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "As suas notificações, sons, escolhas, rascunhos e sessão saem deste dispositivo. A sua conta fica como está."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Escolher os seus sons",
    "acceptedAnswer": {
     "@type": "Answer",

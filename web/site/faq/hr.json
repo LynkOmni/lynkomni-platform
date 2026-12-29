@@ -101,6 +101,22 @@
   },
   {
    "@type": "Question",
+   "name": "Postavite ovaj uređaj",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Nekoliko kratkih koraka, zatim proba koja zvoni. Možete stati u svakom trenutku."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Dajte ovaj uređaj nekom drugom",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Vaše obavijesti, zvukovi, izbori, skice i prijava napuštaju ovaj uređaj. Vaš račun ostaje kakav jest."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Odaberite svoje zvukove",
    "acceptedAnswer": {
     "@type": "Answer",
