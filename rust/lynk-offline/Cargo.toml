@@ -8,6 +8,7 @@ description = "LynkOmni offline engine core: identifiers, event hash chain, sess
 crate-type = ["rlib", "cdylib", "staticlib"]
 
 [dependencies]
+serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 sha2 = "0.11"
 hex = "0.4"
