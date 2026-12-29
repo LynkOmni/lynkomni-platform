@@ -10,6 +10,7 @@ import { LiveCoach } from "./coachlive.js";
 import type { CoEvent, CoSeen, CoTip, HoLimits, HoLimit } from "./coachlive.js";
 import { DW_WHY, DashView } from "./dashview.js";
 import { AW_WHY, AtWorkView } from "./atworkview.js";
+import { TimetableView } from "./timetableview.js";
 import { FleetView } from "./fleetview.js";
 import { TRIP_HOURS } from "./triphours.js";
 import { flBooksDoor } from "./fleetlive.js";
@@ -20,7 +21,7 @@ import { noticeHtml } from "./errorbox.js";
 
 type Tf = (k: string, v?: Record<string, string | number>) => string;
 export interface MvCtx { t: Tf; icon: (id: string) => string; today: string; /** Minutes between UTC and the business's own time. */ offset?: () => number; /** The country's confirmed driving hours, or nothing. */ law?: () => Partial<HoLimits> | null; books: () => LiveBooks; money: (n: number, cur: string) => string; minor: (text: string, cur: string) => number | null }
-export const DV_PAGES = ["dv_drive", "dv_hours", "dv_fleet", "dv_costs", "dv_work", "dv_video", "dv_ask"] as const;
+export const DV_PAGES = ["dv_drive", "dv_hours", "dv_fleet", "dv_costs", "dv_work", "dv_lines", "dv_video", "dv_ask"] as const;
 const mvEsc = (s: unknown): string => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const MV_STAFF = [{ id: "grace", role: "owner", word: "of_sample_staff_1", role_word: "of_role_owner" }, { id: "eric", role: "manager", word: "of_sample_staff_2", role_word: "of_role_manager" }] as const;
 const MV_DAY = 86_400, MV_WEEK = MOTION.hours.week_s;
@@ -33,12 +34,13 @@ export class DriveView {
   f: Record<string, string> = {};
   now: number;
   private people: { id: string; role: string }[] = MV_STAFF.map((p) => ({ id: p.id as string, role: p.role as string }));
-  private M: LiveMotion; private C: LiveCoach; readonly fleet: FleetView; /** Dashcams (ts/src/dashview.ts). */ readonly dash: DashView; /** Trailers, use, tanks, buses and paying in (ts/src/atworkview.ts). */ readonly work: AtWorkView;
+  private M: LiveMotion; private C: LiveCoach; readonly fleet: FleetView; /** Dashcams (ts/src/dashview.ts). */ readonly dash: DashView; /** Trailers, use, tanks, buses and paying in (ts/src/atworkview.ts). */ readonly work: AtWorkView; /** Lines and timetables (ts/src/timetableview.ts). */ readonly lines: TimetableView;
   constructor(private c: MvCtx) { this.now = Math.floor(Date.parse(`${c.today}T00:00:00Z`) / 1000) + 10 * 3600; this.M = new LiveMotion(this.people, () => this.now); this.C = this.make();
     this.fleet = new FleetView({ t: this.t, motion: () => this.M, who: () => this.who, boss: () => this.boss(), now: () => this.now, offset: () => this.off(), books: flBooksDoor(c.books), money: c.money, minor: c.minor, top: (p) => this.top(p), said: (x, w) => this.said(x, w), tell: (ok, text) => { this.note = { ok, text }; },
       addDriver: (name) => { const had = this.people.find((p) => p.id.toLowerCase() === name.toLowerCase()); if (had) return had.id; this.people.push({ id: name, role: "driver" }); return name; } });
     this.dash = new DashView({ t: this.t, motion: () => this.M, coach: () => this.C, who: () => this.who, boss: () => this.boss(), now: () => this.now, offset: () => this.off(), top: (p) => this.top(p), said: (r, w) => this.said(r, w), empty: () => this.none(), name: (id) => { const p = MV_STAFF.find((x) => x.id === id); return p ? this.t(p.word) : id; } });
     this.work = new AtWorkView({ t: this.t, motion: () => this.M, who: () => this.who, boss: () => this.boss(), now: () => this.now, offset: () => this.off(), top: (p) => this.top(p), said: (r, w) => this.said(r, w), empty: () => this.none(), drivers: () => this.drivers(), currency: () => flBooksDoor(c.books).currency(), money: c.money, minor: c.minor, week: (x) => this.C.weekOf(this.now) - (x === "now" ? 0 : MV_WEEK) });
+    this.lines = new TimetableView({ t: this.t, who: () => this.who, boss: () => this.boss(), people: () => this.people, now: () => this.now, zone: () => c.books().gl.entity.time_zone, company: () => c.books().gl.entity.name, lang: () => (typeof document === "undefined" ? "en" : document.documentElement.lang || "en"), top: (p) => this.top(p), said: (r, w) => this.said(r, w), tell: (ok, text, how) => { this.note = { ok, text, ...(how ? { how } : {}) }; } });
     TRIP_HOURS.ask = (name, monday) => this.hours(name, monday);
   }
   /** Link motion-hr: LynkHR's timesheet asks for the working days of the one driver with this name. */
@@ -89,6 +91,7 @@ export class DriveView {
   // ---- pages -------------------------------------------------------------------------------------------------------------------
   draw(page: string): string {
     if (page === "dv_fleet" || page === "dv_costs" || page === "dv_ask") return this.fleet.draw(page);
+    if (page === "dv_lines") return this.lines.draw(page);
     if (page === "dv_video") return this.dash.draw(page);
     if (page === "dv_work") return this.work.draw(page);
     const none = this.none();
@@ -167,7 +170,7 @@ export class DriveView {
       if (i === 0) { trip(day0 - MV_DAY + 7 * H, day0 - MV_DAY + 11.5 * H, 210); trip(day0 + 6 * H, day0 + 9.75 * H, 160); }
     });
     const r = C.setRule({ drive_day_s: 8 * H, drive_unbroken_s: 4 * H, break_s: H / 2, rest_s: 11 * H, drive_week_s: 40 * H }, this.t("dv_eg_source"), "grace").id!; C.approveRule(r, "eric");
-    this.dash.fresh(); this.dash.sample(M.units.map((u) => u.id), day0 - MV_DAY + 7 * H); this.fleet.fresh(); this.fleet.sample(day0, (t) => { this.now = t; }); this.work.fresh(); this.work.sample(day0, (t) => { this.now = t; }, this.t("gd_ty_trailer")); this.now = day0 + 10 * H;
+    this.dash.fresh(); this.dash.sample(M.units.map((u) => u.id), day0 - MV_DAY + 7 * H); this.fleet.fresh(); this.fleet.sample(day0, (t) => { this.now = t; }); this.work.fresh(); this.work.sample(day0, (t) => { this.now = t; }, this.t("gd_ty_trailer")); this.now = day0 + 10 * H; this.lines.sample();
     C.week("Paul", last, "Paul"); C.say(C.seen[0]!.id, "Paul", this.t("dv_eg_say")); C.tip("Paul", "keep_distance", "eric"); this.f["driver"] = "Paul";
   }
 
@@ -177,6 +180,7 @@ export class DriveView {
     const p = a.split(":"), k = p[2] ?? "", v = p[3] ?? "", f = this.f, C = this.C, clear = (...ks: string[]): void => { for (const x of ks) f[x] = ""; };
     this.note = null;
     if (k === "dw") return this.dash.act(p.slice(3));
+    if (k === "lv") return this.lines.act(p.slice(3));
     if (k === "aw") return this.work.act(p.slice(3));
     if (k === "fv") return this.fleet.act(p.slice(3));
     if (k === "sample") this.loadSample();
@@ -200,6 +204,7 @@ export class DriveView {
     if (!key.startsWith("of:dv:")) return false;
     const k = key.slice(6);
     if (k.startsWith("dw:")) return this.dash.input(k.slice(3), value);
+    if (k.startsWith("lv:")) return this.lines.input(k.slice(3), value);
     if (k.startsWith("aw:")) return this.work.input(k.slice(3), value);
     if (k.startsWith("fv:")) return this.fleet.input(k.slice(3), value);
     if (k === "who") { this.who = value; this.note = null; this.grid().reset(2); this.tgWhy = []; return true; }

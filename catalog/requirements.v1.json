@@ -5322,6 +5322,19 @@
    "report": "ts/test/boardfeed.test.ts; project doc claude/lynkomni-location-tasks.md"
   },
   {
+   "id": "MOT-32",
+   "title": "A city's timetable for every map app",
+   "does": "Three lines' worth of stops, a holiday, an extra day, a run after midnight and a night when the clocks change; a feed from another system with gaps in it",
+   "products": [
+    "lynkmotion_land"
+   ],
+   "passes": "Every moment as worked by hand; mistakes are named before anybody publishes and nobody publishes their own; the feed and the live times are read back by the standard's own tools; nothing about a driver or a passenger",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/linefeed.test.ts and ts/test/timetableview.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
    "id": "SEA-01",
    "title": "A voyage from the check before leaving to the voyage report",
    "does": "A voyage is checked before it leaves, and a warning needs a reason; The planned line, the arrival time and the off-line alarm; A silent vessel is told ashore from its deadline, each step once; Anchor watch sounds on board, climbs, and never goes quiet while the boat is still outside; Man overboard is never refused, shows the way back, and only who commands ends it; The logbook is sealed and corrected only by a new line; Rest against the organisation's own rule, and certificates; Fuel, the noon report and the voyage report; The weather is over the limits, within them or unknown, never safe; Areas and catches ask for a look, never accuse",

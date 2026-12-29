@@ -291,6 +291,36 @@
   "share_path": "/track/clip",
   "code_bytes": 24
  },
+ "lines": {
+  "kinds": {
+   "tram": {
+    "code": 0,
+    "max_kmh": 110
+   },
+   "metro": {
+    "code": 1,
+    "max_kmh": 130
+   },
+   "rail": {
+    "code": 2,
+    "max_kmh": 350
+   },
+   "bus": {
+    "code": 3,
+    "max_kmh": 120
+   },
+   "ferry": {
+    "code": 4,
+    "max_kmh": 90
+   }
+  },
+  "stops_max": 20000,
+  "runs_max": 200000,
+  "calls_max": 2000000,
+  "day_s_max": 172800,
+  "file_mb": 60,
+  "rule": "A timetable is written by one person and published by another, and a published one never changes: a correction is a new one with the day it starts. Before it is published its mistakes are named: a stop or a line that does not exist, times that go backwards, a day it never runs, and a leg faster than such a vehicle can go. The open feed uses the standard files every map app reads. It holds stops, lines and times and never a driver, a passenger, a vehicle's place or how full it is by name. Live times go out only while they are known; when nobody knows, nothing is said."
+ },
  "work": {
   "use": {
    "min_days": 28,

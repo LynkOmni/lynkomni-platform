@@ -3550,6 +3550,13 @@
      "lynkomni": "The part both phone apps share is built and proven: tracking with the screen off, the call for help and Are you OK? (rust/lynk-offline/src/track.rs and crash.rs). Still to come: the phone apps themselves, tried on real phones",
      "built": false,
      "build_in": "14"
+    },
+    {
+     "id": "open_timetable",
+     "leader": "Timetables and live times in the open format that map apps read",
+     "lynkomni": "Lines and timetables: written by one person, checked, published by another, and given out and taken in as GTFS files, with live times in GTFS Realtime",
+     "built": true,
+     "where": "ts/src/linefeed.ts and ts/src/timetableview.ts (ts/test/linefeed.test.ts, MOT-32)"
     }
    ],
    "tasks_target": 20,
@@ -3584,7 +3591,8 @@
     "MOT-28",
     "MOT-29",
     "MOT-30",
-    "MOT-31"
+    "MOT-31",
+    "MOT-32"
    ],
    "status": "building",
    "compared": "2026-12-22"
