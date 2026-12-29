@@ -14,6 +14,10 @@ BOOKING_ACTIONS = ("booking_find", "booking_plan", "booking_move", "booking_canc
 SERVICES = {x["id"] for x in FIND["services"]}
 
 
+STOPS_SHOWN = 40
+LINES = {"bus", "train", "ferry"}                                             # between two stops: LynkAssist asks where from and where to
+
+
 class BookingAssist(AccountAssist):
     def __init__(self, account, auto, desk, billing=None):
         """desk: find(service, ask) -> rows and plan(parts, ask) -> rows, each {"listing", "name", "total", "currency", "date"};
@@ -44,13 +48,19 @@ class BookingAssist(AccountAssist):
         if date < time.strftime("%Y-%m-%d", time.gmtime((time.time() if now is None else now) - 86400)): raise ValueError("that day is over")
         if not 1 <= guests <= FIND["find"]["guests_max"] or not 1 <= nights <= FIND["find"]["nights_max"]: raise ValueError("too many people or nights")
         if set(needs) - set(FIND["needs"]): raise ValueError("unknown need")
-        return {"date": date, "guests": guests, "nights": nights, "needs": list(needs)}
+        return {"date": date, "guests": guests, "nights": nights, "needs": list(needs), "now": int(time.time() if now is None else now)}
 
     @staticmethod
     def _rows(rows): return [{k: x[k] for k in ("listing", "name", "total", "currency", "date")} for x in rows]
 
-    def _find(self, person, service, date, guests=1, nights=1, needs=(), now=None):
+    def _find(self, person, service, date, guests=1, nights=1, needs=(), start="", to="", now=None):
         if service not in SERVICES: raise ValueError("unknown service")
+        if service in LINES:
+            ask = self._ask(date, guests, nights, needs, now)
+            if not str(start).strip() or not str(to).strip(): return {"label": "suggestion", "booked": False, "ask": ["start", "to"], "stops": self.desk.stops(service)[:STOPS_SHOWN], "places": []}
+            rows = self.desk.between(service, str(start)[:80], str(to)[:80], ask); keep = ("listing", "name", "what", "from", "to", "leaves", "arrives", "total", "currency", "date")
+            out = {"label": "suggestion", "booked": False, "source": "LynkBooking, free at this moment", "places": [{k: x[k] for k in keep} for x in rows]}
+            return out if rows else {**out, "stops": self.desk.stops(service)[:STOPS_SHOWN]}          # maybe the stop has another name: these are the ones there are
         return {"label": "suggestion", "booked": False, "source": "LynkBooking, free at this moment", "places": self._rows(self.desk.find(service, self._ask(date, guests, nights, needs, now)))}
 
     def _plan(self, person, parts, date, guests=1, nights=1, needs=(), most=None, currency=None, now=None):

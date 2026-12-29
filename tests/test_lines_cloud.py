@@ -108,6 +108,18 @@ class OnTheLine(Base):
         for f in ("lines_vectors", "lines_play_vectors"): self.assertEqual(subprocess.run([sys.executable, os.path.join(ROOT, "tools", f + ".py"), "--check"], capture_output=True, text=True).returncode, 0, f)
 
 
+class Found(Base):
+    """LynkAssist finds a trip between two stops; it holds nothing and names nobody."""
+    def test_trips_between_two_stops_with_the_full_price(self):
+        from services.assist_booking import BookingAssist
+        self.booked(n=2); a = BookingAssist(self.p.account, self.p.booking_auto, self.p.bookings); self.p.bookings.t = self.t; f = lambda **k: a._find("cu9", "bus", "2026-12-08", now=self.t, **k)
+        r = f(); self.assertEqual((r["ask"], r["stops"], r["places"]), (["start", "to"], ["Huye", "Kigali", "Muhanga"], []))
+        r = f(start="kigali ", to="HUYE")["places"]; self.assertEqual([(x["leaves"], x["arrives"], x["total"], x["name"], x["what"]) for x in r], [("2026-12-08T12:00:00Z", "2026-12-08T14:00:00Z", 5000, "Volta", "South"), ("2026-12-08T16:00:00Z", "2026-12-08T18:00:00Z", 5000, "Volta", "South")])
+        r = f(start="Kigali", to="Huye", guests=2)["places"]; self.assertEqual([(x["leaves"][11:16], x["total"]) for x in r], [("16:00", 10000)], "one seat is left on the first one")
+        r = f(start="Huye", to="Kigali"); self.assertEqual((r["places"], r["stops"]), ([], ["Huye", "Kigali", "Muhanga"])); self.assertNotIn("cu1", json.dumps(f(start="Kigali", to="Huye")))
+        self.t += 4 * H; self.assertEqual([x["leaves"][11:16] for x in f(start="Kigali", to="Huye")["places"]], ["16:00"], "the first one has left")
+
+
 class Passes(Base):
     """10 trips for the price of 8: Kigali to Huye is 5,000, so a pass is 40,000 and one trip on it is worth 4,000."""
     def setUp(self): super().setUp(); self.act("max", "set_pass", [self.route, 10, 8])

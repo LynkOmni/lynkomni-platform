@@ -9,6 +9,7 @@ every company, on core/lines.py.
 - One order is one booking for the log (the events of contract version 14, kind transport), the books (services/booking_office.py) and the reminders (services/booking_automations.py)."""
 import hashlib
 import time
+import unicodedata
 
 from contract.tools.validate_contract import uuid4, uuid7
 from core.bookings import DAY, date_of, no
@@ -154,6 +155,24 @@ class LiveLines:
             on = {t["route"] for t in e.s["trips"].values() if t["state"] == "planned" and e.end(t) > s.t}
             out += [{"business": m, "name": b[0], "handle": b[1] or "", "route": r["id"], "line": r["name"], "svc": r["svc"], "stops": [x["name"] for x in r["stops"]]} for r in e.s["routes"].values() if r["id"] in on and svc in (None, "", r["svc"])]
         return sorted(out, key=lambda x: (x["name"].casefold(), x["line"].casefold(), x["route"]))
+
+    def stops(s, svc, now=None):
+        """The names of all stops people can travel between now, once each."""
+        return sorted({n for r in s.shelf(svc, now) for n in r["stops"]}, key=str.casefold)
+
+    def find(s, svc, start, to, date, guests=1, now=None):
+        """Trips of a day between two stops with enough free seats, and the full price for that many adults: for LynkAssist. The order is the time they leave; nobody is put first."""
+        same, out = (lambda a, b: unicodedata.normalize("NFC", a).strip().casefold() == unicodedata.normalize("NFC", b).strip().casefold()), []
+        for r in s.shelf(svc, now):
+            e = s.engine(r["business"]); e.sweep(); R = e.s["routes"][r["route"]]; a, z = (next((i for i, x in enumerate(R["stops"]) if same(x["name"], n)), None) for n in (start, to))
+            if a is None or z is None or a >= z or R["papers"]: continue                                      # with papers to check the person books on the page, where they are asked for
+            for t in e.s["trips"].values():
+                leaves = e.at(t["id"], a, True)
+                if t["route"] != r["route"] or t["state"] != "planned" or leaves <= s.t or a in t["closed"] or z in t["closed"] or date_of(e.at(t["id"], a), R["stops"][a]["zone"]) != date: continue
+                free = e.free(t["id"], a, z, {"age": 30})[:guests]
+                if len(free) < guests: continue
+                out.append({"listing": f"{r['business']}/{t['id']}", "name": r["name"], "what": r["line"], "from": R["stops"][a]["name"], "to": R["stops"][z]["name"], "date": date, "leaves": _ts(leaves), "arrives": _ts(e.at(t["id"], z, True)), "total": sum(e.price(t["id"], a, z, {"age": 30}, x["add"])["total"] for x in free), "currency": R["currency"]})
+        return sorted(out, key=lambda x: (x["leaves"], x["name"].casefold(), x["listing"]))
 
     def _look(s, e, m, who, a):
         """Lines, vehicles and coming trips, and which stretch of which seat is taken: never by whom. A discount code is never here, only the cards anybody may show."""

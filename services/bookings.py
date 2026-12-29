@@ -525,11 +525,14 @@ class LiveBookings:
     # ---- LynkAssist's desk (services/assist_booking.py): what is free and what it costs, from here alone
     def find(s, svc, ask):
         rows = []
-        for x in s.shelf(svc, s.t or None):
+        for x in s.shelf(svc, ask.get("now") or s.t or None):
             if set(ask["needs"]) - set(x["needs"]): continue
             q = s._price_of(x["listing"], ask)
             if q: rows.append({"listing": x["listing"], "name": x["name"], "date": ask["date"], **q})
         return sorted(rows, key=lambda r: (r["currency"], r["total"], r["name"].casefold()))          # two currencies are never compared
+
+    def between(s, svc, start, to, ask): return s.p.lines.find(svc, start, to, ask["date"], ask["guests"], ask.get("now") or s.t or None)
+    def stops(s, svc): return s.p.lines.stops(svc, s.t or None)
 
     def plan(s, parts, ask): return [l[0] for l in (s.find(x, ask) for x in parts) if l]
 
