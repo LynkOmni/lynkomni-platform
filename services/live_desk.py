@@ -1,0 +1,153 @@
+"""What every live desk of LynkBooking shares (section 8; blueprint 64.12.12): one engine for each business kept in the cloud, acts that a desk did without internet counted once with the names
+they already have, the provider's own answers, and names of people in the vault. services/rentals.py stands on it; services/lines.py came first and does the same for buses, trains and boats.
+A service gives: PREFIX (its tables), KINDS and META (what its engine keeps), RECORD (the kind a customer pays for), make(m, state) and tell(m, e, r, told)."""
+import time
+
+from contract.tools.validate_contract import uuid7
+from core.bookings import DAY, no
+from services.bookings import CART, CASH, People  # noqa: F401
+from services.improvements import Table
+
+BLOCK, BACK_DAYS, KEPT = 1_000_000, 14, 400 * DAY
+WRONG = (KeyError, TypeError, ValueError, AttributeError, IndexError)
+
+
+def words(x):
+    if isinstance(x, str): return [x]
+    if isinstance(x, dict): return [w for v in x.values() for w in words(v)]
+    return [w for v in x for w in words(v)] if isinstance(x, list) else []
+
+
+class LiveDesk:
+    PREFIX, KINDS, META, RECORD = "", (), (), ""
+
+    def __init__(s, platform):
+        s.p, db = platform, platform.c.store.db; s.rows, s.meta, s.pub, s.done, s.desks = (Table(db, f"{s.PREFIX}_{k}") for k in ("rows", "meta", "public", "acts", "desks")); s.live, s.t = {}, 0; s.over, s.ops, s.does = {}, {"number": s._number, "acts": s._acts}, {}
+        links, auto = platform.booking_links, platform.booking_auto; paid, fee, options = links.paid_in_full, auto.fee, auto.options
+        links.paid_in_full = lambda m, i: s._all_paid(m, i) if s.pub.get(i) else paid(m, i)
+        auto.fee = lambda m, i: s.fee(m, i) if s.pub.get(i) else fee(m, i)
+        auto.options = lambda m, i, after: [] if s.pub.get(i) else options(m, i, after)                    # another one is the business's to offer, never moved by itself
+
+    # ---- kept and written
+    def engine(s, m):
+        e = s.live.get(m)
+        if e is None:
+            st = {**s.fresh(), **dict(s.meta.get(m) or {}), **{k: {} for k in s.KINDS}}
+            for key, r in s.rows.items():
+                own, kind, i = key.split("|", 2)
+                if own == m: st[kind][i] = dict(r)
+            for k in s.KINDS: st[k] = dict(sorted(st[k].items(), key=lambda y: int("".join(c for c in y[0] if c.isdigit()) or 0)))
+            e = s.live[m] = s.make(m, st)
+        return e
+    def fresh(s): return {}
+
+    def _done(s, m, e):
+        for i in sorted({i for k, i in e.touched if k == s.RECORD}, key=lambda i: int(i.strip("abcdefghijklmnopqrstuvwxyz"))):
+            r = e.s[s.RECORD][i]; told = r.setdefault("told", {"id": uuid7(), "state": "", "paid": 0, "back": 0, "in": False})
+            if not s.pub.get(told["id"]): s.pub.put(told["id"], {"m": m, "id": i})
+            s.tell(m, e, r, told); e.touched.add((s.RECORD, i))
+        for k, i in e.touched:
+            r = e.s[k].get(i)
+            if r is None: s.rows.pop(f"{m}|{k}|{i}")
+            else: s.rows.put(f"{m}|{k}|{i}", r)
+        e.touched.clear(); e.made = []; s.meta.put(m, {k: e.s[k] for k in s.META})
+
+    # ---- the ways in
+    def call(s, person, m, op, a=None, now=None):
+        """person: from the signed-in session, never from the page. m: the business; "" for what no single one answers."""
+        s.t = int(time.time() if now is None else now); a = a or {}
+        if not person or not isinstance(a, dict): return no("none")
+        if op == "shelf": return {"ok": True, "rows": s.shelf(s.t)}
+        f = s.ops.get(op)
+        if f is None or not m or s.p.business.db.execute("select 1 from biz where lynkoid=?", (m,)).fetchone() is None: return no("none")
+        e = s.engine(m)
+        try: r = f(e, m, person, a)
+        except WRONG: s.live.pop(m, None); return no("none")               # nothing is half done
+        s._done(m, e); return r
+
+    def _cloud(s, pub, now, f):
+        r = s.pub.get(pub)
+        if r is None: return no("no_order")
+        s.t = int(time.time() if now is None else now); e = s.engine(r["m"]); out = f(e, r["id"]); s._done(r["m"], e); return {k: v for k, v in out.items() if k != "id"}
+    def paid(s, pub, amount, reference, now=None):
+        """The provider's own answer, written by the cloud alone; the same answer twice changes nothing."""
+        return s._cloud(pub, now, lambda e, i: e.paid(i, amount, reference))
+    def refunded(s, pub, amount, reference, now=None): return s._cloud(pub, now, lambda e, i: e.refunded(i, amount, reference))
+    def _all_paid(s, m, pub):
+        x = s.p.booking_links.state(m, pub); s.paid(pub, x["amount"], CART + x["link"], s.t or None)
+
+    def tick(s, now=None):
+        """The clock: what nobody paid for in time is free again."""
+        out = []
+        for m, _ in list(s.meta.items()):
+            s.t = int(time.time() if now is None else now); e = s.engine(m); l = e.sweep(); s._done(m, e)
+            if l: out.append({"business": m, "released": [e.s[s.RECORD][i]["told"]["id"] for i in l]})
+        return out
+
+    # ---- money of one record in the log, each thing once
+    def money(s, m, r, told, total):
+        O, ev = s.p.booking_office, lambda t, **x: s.p.cloud.event(m, t, {"booking_id": told["id"], **x}, now=s.t)
+        for x in r["paid"][told["paid"]:]:
+            told["paid"] += 1; had = sum(p["amount"] for p in r["paid"][:told["paid"]])
+            if x["ref"].startswith(CASH): O.taken(m, told["id"], x["amount"], "1000")
+            elif not x["ref"].startswith(CART): ev("BookingPaid", part="full" if had >= total and told["paid"] == 1 else "balance", amount=x["amount"], currency=r["quote"]["currency"], provider_reference=x["ref"])
+    def returned(s, m, r, told):
+        for x in r["back"][told["back"]:]:
+            told["back"] += 1
+            if x["ref"].startswith(CASH): s.p.booking_office.back(m, told["id"], x["amount"], "1000")
+            else: s.p.cloud.event(m, "BookingRefunded", {"booking_id": told["id"], "amount": x["amount"], "currency": r["quote"]["currency"], "provider_reference": x["ref"]}, now=s.t)
+    def ask_money(s, m, who, pub, due, until):
+        """LynkCart's own page for what is due now; an older one for the same thing stops."""
+        K = s.p.booking_links
+        if not K.drop(m, pub, who, s.t): return no("state")
+        try: got = K.make(m, pub, due, until, who, now=s.t)
+        except (ValueError, KeyError): return no("cannot_pay")
+        return {"ok": True, "order": pub, "pay": got["code"], "amount": due, "until": until}
+
+    # ---- people
+    def _person(s, who): return not who.startswith("pii_") and "#" not in who
+    def _keep(s, m, name):
+        name = str(name).strip()[:120]
+        if not name: raise ValueError("a person needs a name")
+        return s.p.vault.put(f"{s.PREFIX}|{m}", "customer_name", name)
+    def _name(s, who):
+        if who.startswith("pii_"): return s.p.vault.get(who) or ""
+        person, _, n = who.partition("#"); return f"{s.p.bookings.name(person)}{f' ({n})' if n else ''}"
+    def _own(s, e, m, who, a):
+        r = s.pub.get(str(a["order"])); r = e.s[s.RECORD].get(r["id"]) if r and r["m"] == m else None
+        if r is None or r["customer"] != who: raise KeyError("not theirs")
+        return r
+    def open_to_all(s, m):
+        """The business's name and handle when customers may see it: its owner's identity check is done and it is no practice copy."""
+        b = s.p.business.db.execute("select name, username, practice from biz where lynkoid=?", (m,)).fetchone(); return None if not b or b[2] or not s.p.account.identity_confirmed(m) else {"business": m, "name": b[0], "handle": b[1] or ""}
+
+    # ---- a business's desks
+    def _number(s, e, m, who, a):
+        """A number of its own for each device: what it makes without internet never has a name another desk gives."""
+        if not e.may(who, "see"): return no("not_allowed")
+        k = f"{m}|{str(a['device'])[:60]}"; had = s.desks.get(k)
+        if had is None: had = {"n": 1 + sum(1 for x, _ in s.desks.items() if x.startswith(m + "|"))}; s.desks.put(k, had)
+        return {"ok": True, "desk": had["n"]}
+    def _acts(s, e, m, who, a):
+        """What a desk did, perhaps without internet, in its order and at its own times. Each counts once. The names the desk gave stay (`n`, from its own block). When the cloud made something
+        else than the desk did, what differs is remembered, and a later act on it is refused, so that nobody is ever mixed up with somebody else."""
+        if not e.may(who, "see"): return no("not_allowed")
+        out, now = [], s.t
+        for x in a["list"][:200]:
+            key = f"{m}|{str(x['key'])[:60]}"; had = s.done.get(key)
+            if had is None:
+                s.t = max(now - BACK_DAYS * DAY, min(now, int(x["t"]))); e = s.engine(m); was, n = e.s["n"], x.get("n"); mine = isinstance(n, int) and not isinstance(n, bool) and n >= BLOCK
+                if mine: e.s["n"] = n
+                e.made = []
+                try:
+                    if any(w in e.s["odd"] for w in words(x["a"])) or (x.get("made") and not mine): r = no("changed")
+                    else: r = s.does[x["op"]](e, str(x["by"]), x["a"]) if e.may(str(x["by"]), "see") else no("not_allowed")
+                except WRONG: s.live.pop(m, None); e = s.engine(m); r = no("none")
+                if mine:
+                    e.s["n"] = was                                                     # the cloud's own numbers go on where they were
+                    e.s["odd"] = (e.s["odd"] + sorted({str(i) for i in x.get("made") or []} ^ set(e.made)))[-500:]
+                if r.get("ok"): s.changed(m, e, x["op"], x["a"], r)
+                had = {"ok": r.get("ok") is True, "why": r.get("why"), "left": bool(r.get("left_over"))}; s._done(m, e); s.done.put(key, had)
+            out.append({"key": x["key"], **{k: had[k] for k in ("ok", "why", "left")}})
+        s.t = now; return {"ok": True, "done": out}
+    def changed(s, m, e, op, a, r): pass

@@ -10,7 +10,7 @@ export interface CrRes { ok: boolean; why?: string; id?: string }
 export interface CrBranch { id: string; name: string; country: string; zone: string; /** Minutes of the day. */ open: number; close: number; keybox: boolean }
 /** Prices of one class. A week is seven days at one price; the season is a share of the day's price. */
 export interface CrRate { hour: number; day: number; week: number; km_day: number | null; km_extra: number; deposit: number; excess: number }
-export interface CrRules { currency: string; tax_bp: number; young_day: number; seat_day: number; seat_most: number; seasons: { from: string; to: string; bp: number }[]; fuel_litre: number; charge_percent: number; clean_most: number; late_grace_min: number; cancel_free_h: number; late_fee_bp: number }
+export interface CrRules { currency: string; tax_bp: number; young_day: number; seat_day: number; seat_most: number; seasons: { from: string; to: string; bp: number }[]; fuel_litre: number; charge_percent: number; clean_most: number; late_grace_min: number; cancel_free_h: number; late_fee_bp: number; /** Giving it back at another branch: what it costs in the same country and over a border (null: not done), and the hours until it is home again. */ way?: { near: number | null; over: number | null; home_h: number } | null }
 export interface CrCar { id: string; name: string; plate: string; cls: number; kind: CrKind; branch: string; model: string; colour: string; /** What is really fitted, with the day a person looked. */ fitted: Map<string, string>; countries: string[]; km: number; litres: number; electric: { range_km: number; percent_h: number } | null; charge: number; owner: string | null; state: "ok" | "stopped" | "stolen" | "sold"; busy: { from: number; to: number; why: string }[] }
 export interface CrDriver { who: string; age: number; licence: { kinds: string[]; ends: string; abroad: boolean } | null; checked: number | null }
 export interface CrAsk { cls: number; kind?: CrKind; out: string; back: string; from: number; to: number; drivers: CrDriver[]; needs?: string[]; seats?: number; countries?: string[]; colour?: string; chauffeur?: boolean }
@@ -21,6 +21,8 @@ export interface CrDeposit { ref: string; amount: number; state: "held" | "relea
 export interface CrRental { id: string; key: string; customer: string; payer: string; source: "lynkbooking" | "own_link" | "front_desk"; ask: CrAsk; quote: CrQuote; state: CrState; until: number; made: number; car: string | null; out: (CrMeter & { at: number }) | null; in: (CrMeter & { at: number }) | null; due: number; used: { what: string; amount: number; proof: string }[]; deposits: CrDeposit[]; paid: { amount: number; ref: string }[]; drive: { who: string; from: number }[]; accident: string | null; home: number | null; why: string; keep: string | null; group: string | null; owed_back: number; back: { amount: number; ref: string }[] }
 export interface CrPlan { ok: boolean; cars: Map<string, string>; without: string[]; upgrades: number; least: number }
 
+/** The number in a name, so that the page and the cloud plan in the same order. */
+const crNum = (id: string): number => { const d = id.replace(/\D/g, ""); return d ? Number(d) : Infinity; };
 const crNo = (why: string): CrRes => ({ ok: false, why }), crWhole = (n: number, least = 0): boolean => Number.isSafeInteger(n) && n >= least, CR_H = 3600, CR_D = 86400;
 interface CrJob { id: string; cls: number; from: number; to: number; pin: string | null; fits: (c: CrCar) => boolean; hard: boolean }
 
@@ -29,14 +31,28 @@ export class LiveCars {
   constructor(public people: readonly { id: string; role: string }[], public now: () => number, public rules: CrRules) {}
   may(who: string, what: keyof typeof CARS.roles): boolean { const r = this.people.find((p) => p.id === who)?.role; return !!r && (CARS.roles[what] as readonly string[]).includes(r); }
   note(what: string, id: string, by: string, note = ""): void { this.log.push({ t: this.now(), what, id, by, note }); }
-  next(p: string): string { return `${p}${++this.n}`; }
+  /** The count behind every name. A desk that works without internet has its own block (ts/src/carcloud.ts). */
+  get number(): number { return this.n; }
+  set number(n: number) { this.n = n; }
+  next(p: string): string { for (;;) { const i = `${p}${++this.n}`; if (!this.branches.has(i) && !this.cars.has(i) && !this.rentals.has(i)) return i; } }
 
   // ---- setting up
   addBranch(b: CrBranch, by: string): CrRes { if (!this.may(by, "set_up")) return crNo("not_allowed"); if (!b.name.trim() || !(b.open >= 0 && b.open < b.close && b.close <= 1440)) return crNo("hours"); this.branches.set(b.id, b); return { ok: true, id: b.id }; }
   setRate(kind: CrKind, cls: number, r: CrRate, by: string): CrRes { if (!this.may(by, "set_up")) return crNo("not_allowed"); if (![r.hour, r.day, r.week, r.km_extra, r.deposit, r.excess].every((n) => crWhole(n)) || r.day < 1) return crNo("not_whole"); this.rates.set(`${kind}|${cls}`, { ...r }); return { ok: true }; }
   addCar(x: Partial<CrCar> & { branch: string; cls: number }, by: string): CrRes { if (!this.may(by, "set_up")) return crNo("not_allowed"); const b = this.branches.get(x.branch); if (!b) return crNo("no_branch"); const id = x.id ?? this.next("c"); this.cars.set(id, { name: id, plate: id, kind: "car", model: "", colour: "", fitted: new Map(), countries: [b.country], km: 0, litres: 50, electric: null, charge: 100, owner: null, state: "ok", busy: [], ...x, id }); return { ok: true, id }; }
 
+  setBranch(id: string | null, x: Omit<CrBranch, "id">, by: string): CrRes { if (!this.may(by, "set_up")) return crNo("not_allowed"); if (!x.name.trim() || !(crWhole(x.open) && crWhole(x.close) && x.open < x.close && x.close <= 1440)) return crNo("hours"); const i = id ?? this.next("b"); this.branches.set(i, { ...this.branches.get(i), ...x, name: x.name.trim(), id: i }); return { ok: true, id: i }; }
+  /** What the business asks for around a rental. Rentals that were booked keep the rules they were shown. */
+  setRules(x: CrRules, ages: Partial<Record<CrKind, number>>, by: string): CrRes {
+    if (!this.may(by, "set_up")) return crNo("not_allowed"); const w = x.way; if (![x.tax_bp, x.young_day, x.seat_day, x.seat_most, x.fuel_litre, x.charge_percent, x.clean_most, x.late_grace_min, x.cancel_free_h, x.late_fee_bp].every((n) => crWhole(n)) || x.tax_bp > 10000 || x.late_fee_bp > 10000 || Object.values(ages).some((n) => !crWhole(n) || n > 99)) return crNo("not_whole");
+    if (w && ([w.near, w.over].some((n) => n !== null && !crWhole(n)) || !crWhole(w.home_h) || w.home_h > 720)) return crNo("not_whole"); this.rules = structuredClone(x); this.ages = new Map(Object.entries(ages).filter(([, n]) => n) as [CrKind, number][]); return { ok: true };
+  }
+  /** The stopped vehicles are safe again. */
+  fixed(by: string): CrRes { if (!this.may(by, "set_up")) return crNo("not_allowed"); for (const c of this.cars.values()) if (c.state === "stopped") c.state = "ok"; return { ok: true }; }
+
   // ---- one price that holds
+  /** What it costs to give it back at another branch; null: this business does not do it. */
+  wayFee(a: CrAsk): number | null { if (a.back === a.out) return 0; const o = this.branches.get(a.out), b = this.branches.get(a.back), w = this.rules.way; return o && b && w ? w[o.country === b.country ? "near" : "over"] : null; }
   /** Weeks and days at the season's share, then the hours that are left, never dearer than one more day. */
   quote(a: CrAsk): CrQuote | string {
     const r = this.rates.get(`${a.kind ?? "car"}|${a.cls}`), R = this.rules, z = this.branches.get(a.out)?.zone; if (!r || !z) return "no_class"; if (!(a.to > a.from)) return "time";
@@ -46,7 +62,7 @@ export class LiveCars {
     const lines: CrQuote["lines"] = []; let base = 0; for (const [bp, x] of by) { const top = (r.week * x.w + 7 * r.day * x.d) * bp; base += Math.floor((top * 2 + 70000) / 140000); } if (days) lines.push({ what: "days", n: days, amount: base });
     if (hours) lines.push({ what: "hours", n: hours, amount: bkShare(hours * r.hour, bpOn(bkDay(first, days))) });
     const charged = days + (hours ? 1 : 0), young = a.drivers.filter((d) => d.age < CARS.young_under).length; if (young && !a.chauffeur && R.young_day) lines.push({ what: "young", n: young, amount: young * charged * R.young_day }); if (a.seats) lines.push({ what: "child_seat", n: a.seats, amount: a.seats * Math.min(R.seat_most, charged * R.seat_day) });
-    const net = lines.reduce((n, l) => n + l.amount, 0), tax = bkShare(net, R.tax_bp); return { weeks, days, hours, lines, tax, total: net + tax, km: r.km_day === null ? null : r.km_day * charged, rate: { ...r }, rules: structuredClone(R), currency: R.currency };
+    const fee = this.wayFee(a); if (fee !== null && a.back !== a.out) lines.push({ what: "one_way", n: 1, amount: fee }); const net = lines.reduce((n, l) => n + l.amount, 0), tax = bkShare(net, R.tax_bp); return { weeks, days, hours, lines, tax, total: net + tax, km: r.km_day === null ? null : r.km_day * charged, rate: { ...r }, rules: structuredClone(R), currency: R.currency };
   }
 
   // ---- who may drive
@@ -61,14 +77,14 @@ export class LiveCars {
 
   // ---- the plan: one vehicle, one person at a time
   private live(): CrRental[] { this.sweep(); return [...this.rentals.values()].filter((r) => ["held", "confirmed", "out"].includes(r.state)); }
-  private sweep(): void { for (const r of this.rentals.values()) if (r.state === "held" && r.until <= this.now()) r.state = "cancelled"; }
+  private sweep(): void { for (const r of this.rentals.values()) if (r.state === "held" && r.until <= this.now()) { r.state = "cancelled"; r.owed_back = this.paidIn(r); this.plan.delete(r.id); } }
   /** A vehicle is taken until it is washed, and one that ends elsewhere until it is home again. */
   private job(r: CrRental): CrJob { const a = r.ask, z = this.branches.get(a.out)!.zone, end = Math.max(r.due, r.state === "out" ? this.now() : 0); return { id: r.id, cls: a.cls, from: r.out?.at ?? a.from, to: Math.max(end + CARS.wash_min * 60, r.home ?? 0), pin: r.state === "out" ? r.car : null, hard: !!(a.needs?.length || a.colour || a.countries?.length), fits: (c) => (a.needs ?? []).every((n) => (c.fitted.get(n) ?? "9") <= bkDate(a.from, z)) && (!a.colour || c.colour === a.colour) && (a.countries ?? []).every((x) => c.countries.includes(x)) }; }
   /** Places each job in a class; what does not fit is the least that has to go up. */
   private place(jobs: readonly CrJob[], cars: readonly CrCar[]): { on: Map<string, string>; over: CrJob[] } {
     const used = new Map(cars.map((c) => [c.id, c.busy.map((b) => ({ from: b.from, to: b.to, job: null as CrJob | null }))])), on = new Map<string, string>(), over: CrJob[] = [], open = (c: CrCar, j: CrJob): boolean => used.get(c.id)!.every((u) => u.to <= j.from || u.from >= j.to), put = (c: CrCar, j: CrJob): void => { used.get(c.id)!.push({ from: j.from, to: j.to, job: j }); on.set(j.id, c.id); };
     const rest: CrJob[] = []; for (const j of jobs) if (j.pin) { const c = cars.find((x) => x.id === j.pin); if (c) put(c, j); } else rest.push(j); const rank = (j: CrJob): number => (j.hard ? 0 : 1);
-    for (const j of rest.sort((a, b) => rank(a) - rank(b) || a.from - b.from || a.to - b.to)) {
+    for (const j of rest.sort((a, b) => rank(a) - rank(b) || a.from - b.from || a.to - b.to || (crNum(a.id) === crNum(b.id) ? 0 : crNum(a.id) - crNum(b.id)))) {
       const may = cars.filter((c) => c.state === "ok" && j.fits(c)), free = may.filter((c) => open(c, j)), before = (c: CrCar): number => Math.max(0, ...used.get(c.id)!.filter((u) => u.to <= j.from).map((u) => u.to)), best = free.sort((x, y) => x.fitted.size - y.fitted.size || before(y) - before(x) || (x.id < y.id ? -1 : 1))[0]; if (best) { put(best, j); continue; }
       // full: the one that ends last goes up, because it blocks the most
       const swap = may.map((c) => ({ c, hit: used.get(c.id)!.filter((u) => u.to > j.from && u.from < j.to) })).filter((x) => x.hit.length === 1 && x.hit[0]!.job && !x.hit[0]!.job.pin && !x.hit[0]!.job.hard && x.hit[0]!.to > j.to).sort((x, y) => y.hit[0]!.to - x.hit[0]!.to)[0];
@@ -89,23 +105,31 @@ export class LiveCars {
   }
 
   /** Whether one more like this fits, without promising it to anybody. */
-  free(a: CrAsk): boolean { const q = this.quote(a); if (typeof q === "string") return false; const r = { id: "?", ask: a, state: "held", until: Infinity, car: null, out: null, due: a.to, home: null } as unknown as CrRental; return this.work(a.out, a.kind ?? "car", r).ok; }
+  free(a: CrAsk): boolean { const q = this.quote(a); if (typeof q === "string") return false; const r = { id: "?", ask: a, state: "held", until: Infinity, car: null, out: null, due: a.to, home: this.homeAt(a) } as unknown as CrRental; return this.work(a.out, a.kind ?? "car", r).ok; }
 
   // ---- booking
+  private homeAt(a: CrAsk): number | null { return a.back !== a.out && this.rules.way ? a.to + this.rules.way.home_h * CR_H : null; }
+  /** Holds a class for these days by the business's own rules, also to give it back somewhere else: nobody is promised a vehicle that is not there. */
+  book(a: CrAsk, x: Parameters<LiveCars["hold"]>[1]): ReturnType<LiveCars["hold"]> {
+    const seen = this.keys.get(x.key); if (seen) return { ok: true, id: seen, total: this.rentals.get(seen)!.quote.total }; if (a.from < this.now()) return crNo("past"); const o = this.branches.get(a.out), b = this.branches.get(a.back); if (!o || !b) return crNo("no_branch");
+    const ask = o.country === b.country ? a : { ...a, countries: [...new Set([o.country, b.country, ...(a.countries ?? [])])] }, bad = this.problems(ask); if (bad.length) return { ok: false, why: bad[0]!, problems: bad }; const q = this.quote(ask); if (typeof q === "string") return crNo(q); if (this.wayFee(ask) === null) return crNo("way_home"); return this.take(ask, q, x, this.homeAt(ask));
+  }
   hold(a: CrAsk, x: { customer: string; key: string; payer?: string; source?: CrRental["source"]; group?: string }): CrRes & { total?: number; problems?: string[] } {
     const seen = this.keys.get(x.key); if (seen) return { ok: true, id: seen, total: this.rentals.get(seen)!.quote.total }; if (a.from < this.now()) return crNo("past"); const bad = this.problems(a); if (bad.length) return { ok: false, why: bad[0]!, problems: bad }; const q = this.quote(a); if (typeof q === "string") return crNo(q); if (a.back !== a.out && !this.branches.has(a.back)) return crNo("no_branch"); if (a.back !== a.out) return crNo("one_way");
     return this.take(a, q, x, null);
   }
   /** Puts a rental in the plan, or refuses it: nobody is promised a vehicle that is not there. */
   take(a: CrAsk, q: CrQuote, x: { customer: string; key: string; payer?: string; source?: CrRental["source"]; group?: string }, home: number | null): CrRes & { total?: number } {
-    const r: CrRental = { id: this.next("r"), key: x.key, customer: x.customer, payer: x.payer ?? x.customer, source: x.source ?? "lynkbooking", ask: a, quote: q, state: "held", until: this.now() + CARS.hold_s, made: this.now(), car: null, out: null, in: null, due: a.to, used: [], deposits: [], paid: [], drive: [], accident: null, home, why: "", keep: null, group: x.group ?? null, owed_back: 0, back: [] }, p = this.work(a.out, a.kind ?? "car", r); if (!p.ok) return crNo((a.needs ?? []).length && !p.cars.has(r.id) ? "not_fitted" : "full");
+    const was = this.n, r: CrRental = { id: this.next("r"), key: x.key, customer: x.customer, payer: x.payer ?? x.customer, source: x.source ?? "lynkbooking", ask: a, quote: q, state: "held", until: this.now() + CARS.hold_s, made: this.now(), car: null, out: null, in: null, due: a.to, used: [], deposits: [], paid: [], drive: [], accident: null, home, why: "", keep: null, group: x.group ?? null, owed_back: 0, back: [] }, p = this.work(a.out, a.kind ?? "car", r); if (!p.ok) { this.n = was; return crNo((a.needs ?? []).length && !p.cars.has(r.id) ? "not_fitted" : "full"); }
     this.rentals.set(r.id, r); this.keys.set(x.key, r.id); this.plan = new Map([...this.plan, ...p.cars]); return { ok: true, id: r.id, total: q.total };
   }
   /** The provider's answer. Only this confirms. */
-  paid(id: string, amount: number, ref: string): CrRes { const r = this.rentals.get(id); if (!r) return crNo("no_booking"); if (r.paid.some((p) => p.ref === ref)) return { ok: true, id }; this.sweep(); r.paid.push({ amount, ref }); if (r.state === "cancelled") return crNo("time_over"); if (r.state === "held" && this.paidIn(r) >= r.quote.total) r.state = "confirmed"; return { ok: true, id }; }
+  paid(id: string, amount: number, ref: string): CrRes { const r = this.rentals.get(id); if (!r) return crNo("no_booking"); if (r.paid.some((p) => p.ref === ref)) return { ok: true, id }; this.sweep(); r.paid.push({ amount, ref }); if (r.state === "cancelled") { r.owed_back += amount; return crNo("time_over"); } if (r.state === "held" && this.paidIn(r) >= r.quote.total) r.state = "confirmed"; return { ok: true, id }; }
   paidIn(r: CrRental): number { return r.paid.reduce((n, p) => n + p.amount, 0); }
   cancel(id: string, who: string): CrRes & { fee?: number; owed_back?: number } { const r = this.rentals.get(id); if (!r || !["held", "confirmed"].includes(r.state)) return crNo("state"); const own = this.may(who, "desk"); if (!own && who !== r.customer) return crNo("not_allowed"); const fee = own || this.now() <= r.ask.from - r.quote.rules.cancel_free_h * CR_H ? 0 : bkShare(r.quote.total, r.quote.rules.late_fee_bp); r.state = "cancelled"; this.plan.delete(id); this.note("cancelled", id, who); r.owed_back = Math.max(0, this.paidIn(r) - fee); return { ok: true, fee: Math.min(fee, this.paidIn(r)), owed_back: r.owed_back }; }
-  refunded(id: string, amount: number, ref: string): CrRes { const r = this.rentals.get(id); if (!r || r.back.some((b) => b.ref === ref)) return { ok: !!r }; if (amount > r.owed_back) return crNo("not_whole"); r.back.push({ amount, ref }); r.owed_back -= amount; return { ok: true }; }
+  /** Nobody came for it within an hour: it ends by the rule that was shown, and the vehicle is free for somebody else. */
+  noShow(id: string, by: string): ReturnType<LiveCars["cancel"]> { const r = this.rentals.get(id); if (!this.may(by, "desk")) return crNo("not_allowed"); if (!r || r.state !== "confirmed" || r.keep || this.now() < r.ask.from + CR_H) return crNo("state"); const fee = Math.min(this.paidIn(r), bkShare(r.quote.total, r.quote.rules.late_fee_bp)); r.why = "no_show"; r.state = "cancelled"; this.plan.delete(id); r.owed_back = this.paidIn(r) - fee; this.note("no_show", id, by); return { ok: true, fee, owed_back: r.owed_back }; }
+  refunded(id: string, amount: number, ref: string): CrRes { const r = this.rentals.get(id); if (!r || r.back.some((b) => b.ref === ref)) return { ok: !!r }; if (!crWhole(amount, 1) || amount > r.owed_back) return crNo("not_whole"); r.back.push({ amount, ref }); r.owed_back -= amount; return { ok: true }; }
 
   // ---- deposits: only the bank's answer counts
   deposit(id: string, amount: number, ref: string): CrRes & { twice?: string } { const r = this.rentals.get(id); if (!r) return crNo("no_booking"); if (r.deposits.some((d) => d.ref === ref)) return { ok: true, id }; const had = r.deposits.find((d) => d.state === "held"); r.deposits.push({ ref, amount, state: "held", free_on: null }); return had ? { ok: true, id, twice: ref } : { ok: true, id }; }
@@ -113,6 +137,8 @@ export class LiveCars {
   released(id: string, ref: string, free_on: string): CrRes { const d = this.rentals.get(id)?.deposits.find((x) => x.ref === ref); if (!d || d.state !== "held") return crNo("state"); d.state = "released"; d.free_on = free_on; return { ok: true }; }
 
   // ---- handing out and taking back
+  /** The licences of everybody who will drive were looked at. */
+  seen(id: string, by: string): CrRes { const r = this.rentals.get(id); if (!this.may(by, "desk")) return crNo("not_allowed"); if (!r || !["confirmed", "out"].includes(r.state)) return crNo("state"); for (const d of r.ask.drivers) d.checked ??= this.now(); return { ok: true }; }
   out(id: string, m: CrMeter, by: string, x: { car?: string; at?: number } = {}): CrRes {
     const r = this.rentals.get(id); if (!this.may(by, "desk")) return crNo("not_allowed"); if (!r || r.state !== "confirmed") return crNo("state"); const at = x.at ?? this.now(), c = this.cars.get(x.car ?? this.plan.get(id) ?? ""); if (!c || c.state !== "ok") return crNo("car_stopped"); if (!r.ask.chauffeur && !r.ask.drivers.some((d) => d.checked !== null)) return crNo("driver_check"); if (r.quote.rate.deposit && !r.deposits.some((d) => d.state === "held" && d.amount >= r.quote.rate.deposit)) return crNo("deposit"); if (CARS.sides.some((s) => !m.photos.some((p) => p.side === s))) return crNo("photos");
     if (c.cls < r.ask.cls || [...this.rentals.values()].some((o) => o.state === "out" && o.car === c.id)) return crNo("car_taken"); r.state = "out"; r.car = c.id; r.out = { ...m, at }; r.drive = [{ who: r.ask.drivers.find((d) => d.checked !== null)?.who ?? "chauffeur", from: at }]; c.km = m.km; this.plan.set(id, c.id); this.note("out", id, by); return { ok: true, id: c.id };
