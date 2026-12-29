@@ -64,15 +64,18 @@ function panel(): void {
     + `<div class="ctl-extra"><label><input type="checkbox" data-kctl="only" ${Q.joinFrom === "only_at_the_place" ? "checked" : ""}> <span>${esc(t("ppl_qu_join_only_at_the_place"))}</span></label>
       <label><input type="checkbox" data-kctl="public" ${Q.publicPage ? "checked" : ""}> <span>${esc(t("ppl_qu_public"))}</span></label></div>`;
   $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
-  stateButtons($("#stateButtons"), ["see-the-wait", "my-ticket", "please-come", "my-turn", "missed", "public-page"], (k) => {
+  stateButtons($("#stateButtons"), ["see-the-wait", "my-ticket", "please-come", "my-turn", "missed", "video-ask", "video-waiting", "video-turn", "video-room", "public-page"], (k) => {
+    const vid = k.startsWith("video-"); { const srv = Q.sec("SRV"); if (srv) srv.video = vid; } for (const c of Q.counters) c.video = vid;
     for (const c of Q.counters) { if (c.serving) Q.finish(c.id, "served"); Q.counterState(c.id, "open"); }
     const old = Q.tk(Q.phone.ticket); if (old && old.state === "waiting") Q.leave(old.id);
     Q.phone.ticket = null; Q.phone.way = "smartphone"; Q.phone.note = ""; S.tab = k === "public-page" ? "public" : "ticket";
     const c1 = Q.counters[0];
     if (k !== "see-the-wait" && k !== "public-page" && c1) {
       while (Q.waiting("SRV").length < (k === "my-ticket" ? 7 : 2)) Q.issue("SRV", false, "reception");
-      const me = Q.phoneJoin("SRV", true);
-      if (me && (k === "my-turn" || k === "missed")) { while (Q.tk(c1.serving)?.id !== me.id) { if (c1.serving) Q.finish(c1.id, "served"); if (!Q.callNext(c1.id)) break; } }
+      const me = Q.phoneJoin("SRV", true), tap = (x: string): void => { Q.act(`qu:${x}`, { online: true, partner: true, pairCode, redraw: () => {} }); };
+      if (vid) { tap("vask"); if (k !== "video-ask") tap("vyes"); }
+      if (me && (k === "my-turn" || k === "missed" || k === "video-turn" || k === "video-room")) { while (Q.tk(c1.serving)?.id !== me.id) { if (c1.serving) Q.finish(c1.id, "served"); if (!Q.callNext(c1.id)) break; } }
+      if (k === "video-room") { tap("vin"); tap(`vdesk:${c1.id}`); }
       if (me && k === "missed") { Q.callAgain(c1.id); Q.callAgain(c1.id); Q.finish(c1.id, "missed"); }
     }
     draw();

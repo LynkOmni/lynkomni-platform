@@ -8546,6 +8546,32 @@
    "report": "tests/test_johnny_que.py; project doc claude/lynkomni-lynkqueue-tasks.md"
   },
   {
+   "id": "QUE-21",
+   "title": "Served from home, in the same line",
+   "does": "Two people in the hall, one at home who asks for video, and one more behind; two counters, one of them first without a camera",
+   "products": [
+    "lynkqueue"
+   ],
+   "passes": "Video is not offered while a counter has no camera; the person at home is third, as they came; an old link opens nothing, and nothing of the meeting is left",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_queue_video.py; project doc claude/lynkomni-m4-handover.md, point 37"
+  },
+  {
+   "id": "QUE-22",
+   "title": "The picture fails and nobody is lost",
+   "does": "One person comes in after all, another never answers the video, is missed after three calls and is put back",
+   "products": [
+    "lynkqueue"
+   ],
+   "passes": "Every place in the line as worked by hand; a room of an ended call never opens again",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_queue_video.py; project doc claude/lynkomni-m4-handover.md, point 37"
+  },
+  {
    "id": "HR-02",
    "title": "Somebody hired after the month was paid gets the days they missed, once",
    "does": "Hire after the month is posted, arrears for the days missed, next month clean",

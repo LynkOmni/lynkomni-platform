@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "dece0da485ef7f2d94c283a8200b44f3b0cbbf971b9eb9e15282c6533acec685",
+ "source_sha256": "f8b079cb5acadce793799c4e63a5c30e384ab90c5c09c55761653b55218bcf93",
  "texts": {
   "account_menu": "Account",
   "action_add": "Add the first one",
@@ -1596,6 +1596,19 @@
   "your_handle_business": "Your business handle",
   "your_handle_partner": "Your partner handle",
   "your_handle_shop": "Your shop handle",
-  "your_handle_user": "Your username"
+  "your_handle_user": "Your username",
+  "ppl_qu_v_agree": "Yes, by video",
+  "ppl_qu_v_all": "Every counter of this section needs a camera first.",
+  "ppl_qu_v_both": "You can see and hear each other.",
+  "ppl_qu_v_camera": "Camera for video",
+  "ppl_qu_v_come": "I will come in instead",
+  "ppl_qu_v_how": "You keep your place. When it is your turn, this page opens the video with the counter. Nothing is recorded.",
+  "ppl_qu_v_join": "Start the video",
+  "ppl_qu_v_meet": "Be served by video",
+  "ppl_qu_v_on": "You will be served by video. Keep this page open.",
+  "ppl_qu_v_sample": "Sample: no camera is used here.",
+  "ppl_qu_v_tag": "By video",
+  "ppl_qu_v_wait": "Waiting for the counter",
+  "ppl_qu_v_wait_person": "Waiting for the person"
  }
 }

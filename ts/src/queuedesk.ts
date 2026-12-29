@@ -6,6 +6,7 @@
  *  next follows the fair order); a ticket code given twice; a device that was not added giving out or calling tickets; a ticket
  *  given when the section is closed. Everything in the building works without internet; "Not served today" and new blocks of
  *  codes are written by the cloud alone, so those wait for it. Words are "ppl_" keys in web/shell. */
+import { qvAct, qvCameraHtml, qvCounterHtml, qvPhoneHtml, qvSectionHtml } from "./queuevideo.js";
 import { noticeHtml, type Notice } from "./errorbox.js";
 import { hintFor } from "./hints.js";
 import { planPreviewHtml } from "./placeholder.js";
@@ -49,12 +50,12 @@ const QU_DID: Record<string, string> = { priority: "ppl_priority_short", counter
 const QU_VIA_KEY: Record<string, string> = { reception: "ppl_reception_title", kiosk: "ppl_qu_kiosk", lynkchat: "ppl_at_way_lynkchat" };
 const QU_STATE_KEY: Record<string, string> = { served: "ppl_served", missed: "ppl_missed" };
 const QU_KIND_KEY: Record<string, string> = { reception: "ppl_reception_title", counter: "ppl_counter_title" };
-export interface QuSection { code: string; key: string | null; name: string; opens: number; closes: number; lastBefore: number; avg: number; /** The usual time in hundredths of a minute, once this place's own is being learned. */ usual?: number; last: string | null; block: { first: string; last: string } | null }
+export interface QuSection { code: string; key: string | null; name: string; opens: number; closes: number; lastBefore: number; avg: number; /** The usual time in hundredths of a minute, once this place's own is being learned. */ usual?: number; last: string | null; block: { first: string; last: string } | null; /** People may be served by video here. */ video?: boolean }
 export interface QuTicket { id: string; section: string; first: string; code: string; seq: number; priority: boolean; state: "waiting" | "called" | "served" | "missed" | "left" | "not_served_today"; calls: number;
   counter: string | null; at: number; via: QuVia; phone: boolean; lateUsed: boolean; missedAt: number | null; told: boolean; pager: number | null; calledAt: number | null; doneAt: number | null; /** Whole minutes since 1970 when its section opens again: a ticket is for its own day. */ until?: number;
   /** Each section the ticket went through, in whole minutes (Send to adds one); read by the journey report (queue.ts journeys). */
-  steps: JourneyStep[] }
-export interface QuCounter { id: string; n: number; state: "open" | "paused" | "closed"; serving: string | null; sections: string[] }
+  steps: JourneyStep[]; /** Served by video (ts/src/queuevideo.ts): asked once it was read, yes once the person agreed. */ video?: "asked" | "yes"; inRoom?: { person: boolean; counter: boolean; call: string | null } }
+export interface QuCounter { id: string; n: number; state: "open" | "paused" | "closed"; serving: string | null; sections: string[]; /** It has a camera for people served by video. */ video?: boolean }
 interface QuDevice { id: string; kind: QuKind; health: QuHealth; locked: boolean; pair: string | null; state: QuSt; standby: { first: string; last: string } | null }
 interface QuLine { at: number; what: string; ticket: string | null; by: "staff" | "person" | "system" }
 const QU_SEED: [string, string][] = [["SRV", "ppl_sec_srv"], ["PAY", "ppl_sec_pay"], ["CLT", "ppl_sec_clt"]];
@@ -388,7 +389,7 @@ export class QueueDesk {
       case "askq": if ((ASK_INTENTS as readonly string[]).includes(v)) this.phone.asked = `#${v}`; break;   // one of the ready questions
       case "qaok": if (v === "late") this.runningLate(this.phone.ticket ?? ""); else if (v === "leave") { this.leave(this.phone.ticket ?? ""); this.phone.ticket = null; } this.phone.asked = ""; break;
       case "qano": this.phone.asked = ""; break;
-      default: return false;
+      default: return qvAct(this, k, v, ctx.partner);
     }
     return true;
   }
@@ -466,7 +467,7 @@ export function quSectionsView(d: QueueDesk, L: QuLook): string {
   const rows = d.sections.map((s) => { const cw = d.closedWhy(s.code);
     return `<li class="ph-detail"><p class="nm"><span dir="ltr">${esc(s.code)}</span> · ${esc(quSecName(s, t))} ${cw === "section_closed" ? quTag(t("ppl_counter_closed"), "warn") : cw === "after_last_ticket_time" ? quTag(t("ppl_qu_no_new_tickets"), "warn") : ""}</p>
       <p class="sub">${esc(t("ppl_waiting_n", { n: d.waiting(s.code).length }))} · ${esc(t("ppl_qu_about_each", { m: s.avg }))} · ${esc(t("ppl_codes_left", { n: d.codesLeft(s.code) }))}</p>
-      <div class="ph-row">${hours(s, "opens", t("ppl_qu_opens"))}${hours(s, "closes", t("ppl_qu_closes"))}${last(s)}</div>
+      <div class="ph-row">${hours(s, "opens", t("ppl_qu_opens"))}${hours(s, "closes", t("ppl_qu_closes"))}${last(s)}</div>${qvSectionHtml(d, s.code, L)}
       <button type="button" class="ghost small" data-act="qu:rmsection:${s.code}" ${quOff(!L.mayManage || d.sections.length < 2 || d.waiting(s.code).length > 0)}>${esc(t("ppl_qu_remove"))}</button></li>`; }).join("");
   const add = `<label class="field"><span>${esc(t("ppl_qu_code"))}</span><input id="quCode" data-in="qu:code" value="${esc(d.draft.code)}" maxlength="3" autocomplete="off" autocapitalize="characters" spellcheck="false" dir="ltr" ${off} placeholder="${esc(hintFor("code_short", t))}" aria-label="${esc(t("ppl_qu_code"))}"></label>
     <label class="field"><span>${esc(t("ppl_qu_name"))}</span><input id="quName" data-in="qu:name" value="${esc(d.draft.name)}" maxlength="40" autocomplete="off" ${off} placeholder="${esc(t("hint_section"))}" aria-label="${esc(t("ppl_qu_name"))}"></label>
@@ -479,7 +480,7 @@ export function quCountersView(d: QueueDesk, L: QuLook): string {
   const t = L.t, off = quOff(!L.mayManage);
   const rows = d.counters.map((c) => `<li class="ph-detail"><p class="nm">${esc(t("ppl_counter_n", { n: c.n }))} ${quTag(t(`ppl_counter_${c.state}`), c.state === "open" ? "" : "warn")}</p>
     <p class="sub">${esc(t("ppl_qu_serves", { sections: c.sections.join(", ") }))}${c.serving ? ` · ${esc(t("ppl_qu_serving"))} ${quNum(d, d.tk(c.serving)!)}` : ""}</p>
-    <div class="ph-row">${d.sections.map((s) => `<button type="button" class="ghost small" data-act="qu:csec:${c.id}:${s.code}" ${quOn(c.sections.includes(s.code))} ${quOff(!L.mayManage || c.serving !== null)}><span dir="ltr">${esc(s.code)}</span></button>`).join("")}</div></li>`).join("");
+    <div class="ph-row">${d.sections.map((s) => `<button type="button" class="ghost small" data-act="qu:csec:${c.id}:${s.code}" ${quOn(c.sections.includes(s.code))} ${quOff(!L.mayManage || c.serving !== null)}><span dir="ltr">${esc(s.code)}</span></button>`).join("")}</div>${qvCameraHtml(c, L)}</li>`).join("");
   return quCard("counter_list", t("ppl_counters"), `<ul class="list">${rows}</ul><p class="sub">${esc(t("ppl_qu_counter_order"))}</p>
     <button type="button" class="primary inline" data-act="qu:addcounter" ${quOff(!L.mayManage || !d.canAddCounter())}>${esc(t("ppl_qu_add_counter"))}</button>${d.canAddCounter() ? "" : `<p class="sub">${esc(t("ppl_qu_plan_counters", { n: d.plan.counters_per_place ?? 0 }))}</p>`}`) + (off ? `<p class="sub">${esc(t("ppl_owner_manager_only"))}</p>` : "");
 }
@@ -539,7 +540,7 @@ export function quCounterView(d: QueueDesk, L: QuLook): string {
   const pick = d.counters.length > 1 ? `<div class="ph-choices small">${d.counters.map((x) => `<button type="button" class="ph-choice" data-act="qu:pick:${x.id}" ${quOn(x.id === c.id)}><strong>${esc(t("ppl_counter_n", { n: x.n }))}</strong></button>`).join("")}</div>` : "";
   const states = `<div class="ph-choices small">${(["open", "paused", "closed"] as const).map((s) => `<button type="button" class="ph-choice" data-act="qu:cstate:${c.id}:${s}" ${quOn(c.state === s)} ${quOff(tk !== undefined && s !== "open")}><strong>${esc(t(`ppl_counter_${s}`))}</strong></button>`).join("")}</div>`;
   const send = d.plan.send_to ? `<div class="ph-row">${d.sections.filter((s) => s.code !== tk?.section).map((s) => `<button type="button" class="ghost small" data-act="qu:sendto:${c.id}:${s.code}">${esc(t("ppl_send_to", { section: quSecName(s, t) }))}</button>`).join("")}</div>` : planPreviewHtml(t, "ppl_qu_plan_send_to", "ppl_qu_what_send_to");
-  const serving = tk ? `${ticketCard(quView(d, tk, t), t, L.icon)}<p class="sub">${esc(t("ppl_calls_n", { n: tk.calls, of: CALLS_BEFORE_MISSED }))}${tk.pager ? ` · ${esc(t("ppl_qu_pager_buzzed", { n: tk.pager }))}` : ""}</p><div class="ph-row">
+  const serving = tk ? `${ticketCard(quView(d, tk, t), t, L.icon)}<p class="sub">${esc(t("ppl_calls_n", { n: tk.calls, of: CALLS_BEFORE_MISSED }))}${tk.pager ? ` · ${esc(t("ppl_qu_pager_buzzed", { n: tk.pager }))}` : ""}</p>${qvCounterHtml(d, c, tk, L)}<div class="ph-row">
       <button type="button" class="primary" data-act="qu:served:${c.id}">${esc(t("ppl_served"))}</button><button type="button" class="ghost" data-act="qu:again:${c.id}" ${quOff(tk.calls >= CALLS_BEFORE_MISSED)}>${esc(t("ppl_call_again"))}</button>
       <button type="button" class="ghost" data-act="qu:missed:${c.id}" ${quOff(tk.calls < CALLS_BEFORE_MISSED)}>${esc(t("ppl_missed"))}</button></div>${send}`
     : `<button type="button" class="primary inline" data-act="qu:call:${c.id}" ${quOff(c.state !== "open" || !waiting)}>${esc(t("ppl_call_next"))}</button><p class="sub">${esc(waiting ? t("ppl_waiting_n", { n: waiting }) : t("ppl_no_one_waiting"))} · ${esc(t("ppl_qu_serves", { sections: c.sections.join(", ") }))}</p>${c.state === "paused" ? `<p class="notice" role="status">${esc(t("ppl_qu_back_soon", { counter: t("ppl_counter_n", { n: c.n }) }))}</p>` : ""}`;
@@ -581,11 +582,11 @@ export function quCDisplayView(d: QueueDesk, counterId: string, L: QuLook): stri
 export function quPhoneView(d: QueueDesk, L: QuLook): string {
   const t = L.t, tk = d.tk(d.phone.ticket), ph = d.phone;
   if (tk) {
-    const p = d.placeOf(tk), come = tk.state === "waiting" && p !== null && p <= PLEASE_COME_AT;
+    const p = d.placeOf(tk), come = tk.state === "waiting" && p !== null && p <= PLEASE_COME_AT && tk.video !== "yes", vid = tk.state === "called" && tk.video === "yes";
     const msg = tk.state === "missed" ? t("ppl_qu_msg_missed", { m: PUT_BACK_MINUTES }) : tk.state === "served" ? t("ppl_qu_msg_served") : tk.state === "not_served_today" ? t("ppl_qu_state_not_served_today") : tk.section !== tk.first && tk.state === "waiting" ? t("ppl_qu_msg_next", { section: quSecName(d.sec(tk.section), t), n: p ?? 0 }) : come ? t("ppl_qu_please_come") : "";
     return `<div class="qphone">${ticketCard(quView(d, tk, t), t, L.icon)}${msg ? `<p class="notice" role="status">${esc(msg)}</p>` : ""}
       ${tk.state === "waiting" ? `<div class="ph-row"><button type="button" class="ghost" data-act="qu:late" ${quOff(tk.lateUsed)}>${esc(t("ppl_qu_running_late"))}</button><button type="button" class="ghost" data-act="qu:leave">${esc(t("ppl_qu_leave"))}</button></div>
-      <p class="sub">${esc(t(tk.lateUsed ? "ppl_qu_late_used" : "ppl_qu_late_help", { n: RUNNING_LATE_PLACES }))}</p>` : `<button type="button" class="ghost inline" data-act="qu:pnew">${esc(t("ppl_qu_new_ticket"))}</button>`}${L.askBox ? L.askBox(d, tk) : ""}<p class="sub">${esc(t("ppl_qu_phone_privacy"))}</p></div>`;
+      <p class="sub">${esc(t(tk.lateUsed ? "ppl_qu_late_used" : "ppl_qu_late_help", { n: RUNNING_LATE_PLACES }))}</p>` : vid ? "" : `<button type="button" class="ghost inline" data-act="qu:pnew">${esc(t("ppl_qu_new_ticket"))}</button>`}${qvPhoneHtml(d, tk, L)}${L.askBox ? L.askBox(d, tk) : ""}<p class="sub">${esc(t("ppl_qu_phone_privacy"))}</p></div>`;
   }
   const why = d.wayWhy(ph.way, L.partner);
   const ways = `<div class="ph-choices small">${QU_PHONE_WAYS.map((w) => `<button type="button" class="ph-choice" data-act="qu:way:${w}" ${quOn(ph.way === w)}><strong>${esc(quVia(w, t))}</strong></button>`).join("")}</div>`;

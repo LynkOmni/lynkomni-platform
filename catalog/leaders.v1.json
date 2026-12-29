@@ -4887,9 +4887,9 @@
     {
      "id": "virtual_meetings",
      "leader": "Virtual meetings inside the journey",
-     "lynkomni": "Not yet",
-     "built": false,
-     "build_in": "8"
+     "lynkomni": "Being served by video in the same line, with the same ticket; offered only where every counter has a camera, never recorded, and the person may come in after all",
+     "built": true,
+     "where": "people/queue_video.py and ts/src/queuevideo.ts (tests/test_queue_video.py, QUE-21, QUE-22)"
     },
     {
      "id": "journey_analytics",
@@ -4934,7 +4934,9 @@
     "QUE-17",
     "QUE-18",
     "QUE-19",
-    "QUE-20"
+    "QUE-20",
+    "QUE-21",
+    "QUE-22"
    ],
    "status": "building",
    "compared": "2026-12-18",

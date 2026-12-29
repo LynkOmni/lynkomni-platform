@@ -1589,5 +1589,18 @@
  "emk_keep_wait": "This device is offline. The paper reaches the customer when it is back online.",
  "sn_title": "Names on shared screens",
  "sn_help": "Shared screens show only a first name or the name the person chose, never a whole name.",
- "sn_initials": "Initials only"
+ "sn_initials": "Initials only",
+ "ppl_qu_v_meet": "Be served by video",
+ "ppl_qu_v_how": "You keep your place. When it is your turn, this page opens the video with the counter. Nothing is recorded.",
+ "ppl_qu_v_agree": "Yes, by video",
+ "ppl_qu_v_on": "You will be served by video. Keep this page open.",
+ "ppl_qu_v_come": "I will come in instead",
+ "ppl_qu_v_join": "Start the video",
+ "ppl_qu_v_wait": "Waiting for the counter",
+ "ppl_qu_v_wait_person": "Waiting for the person",
+ "ppl_qu_v_both": "You can see and hear each other.",
+ "ppl_qu_v_tag": "By video",
+ "ppl_qu_v_camera": "Camera for video",
+ "ppl_qu_v_all": "Every counter of this section needs a camera first.",
+ "ppl_qu_v_sample": "Sample: no camera is used here."
 }
