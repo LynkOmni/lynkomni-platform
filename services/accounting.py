@@ -12,7 +12,7 @@ import time, uuid
 from core import accounts as AC
 from core import books as B
 from core.regions import country
-from services.improvements import Table, _cur
+from services.improvements import Table, _own as _cur                  # books are kept in the business's own currency, whether or not a rate for it is known
 from services.reference_rates import ReferenceRates
 
 SENSITIVE = {"payroll": "payroll", "manual": "manual_journal", "reversal": "reversal", "opening_balance": "opening_balance", "write_off": "write_off"}

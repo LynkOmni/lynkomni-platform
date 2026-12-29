@@ -193,7 +193,7 @@ class Record:
     # ---- tanks and deliveries ------------------------------------------------------------------------------------------------------
     def _tank_day(s, e, d, p):
         i = d["tank"]; a, (sold, back) = s.start[i], s.drawn(i, e["t"]); r = S.tank_day(a["level"], s.got[i] - a["got"], sold - a["sold"], back - a["back"], d["qty"]); before = [x for x in s.days if x["tank"] == i]
-        leak = S.leak([*(x["diff"] for x in before), r["diff"]]); s.days.append({"tank": i, "t": e["t"], "reading": d["qty"], "leak": leak, **r}); s.start[i] = {"sold": sold, "back": back, "got": s.got[i], "level": d["qty"]}
+        leak = S.leak([*(x["diff"] for x in before), r["diff"]]); s.days.append({"tank": i, "t": e["t"], "opening": a["level"], "delivered": s.got[i] - a["got"], "sold": sold - a["sold"], "back": back - a["back"], "reading": d["qty"], "leak": leak, **r}); s.start[i] = {"sold": sold, "back": back, "got": s.got[i], "level": d["qty"]}
         if r["check"]: s._mark(e["t"], "short_day", i)
         if leak and not (before and before[-1]["leak"]): s._mark(e["t"], "leak", i)
         if d["water"] > S.REG["tanks"]["water_max_mm"]: s._mark(e["t"], "water", i)
@@ -256,3 +256,25 @@ class Record:
         o = s.orders.get(d["id"])
         if not o: return
         o["state"] = "delivered"; o["amount"] = o["fee"] + (S.amount(d["given"], o["price"]) if o["kind"] == "fuel" else o["price"] * d["given"] + o["each"] * (d["given"] - d["back"]))
+
+
+def open_tanks(r, start, end):
+    """The tanks that were not closed on the last day: a month with one of these is not worked out."""
+    return [i for i in r.tanks if not any(d["tank"] == i and max(start, end - 86400) < d["t"] <= end for d in r.days)]
+
+
+def month(r, terms, start, end):
+    """One station's month: its fuel at cost, its sales, its losses and a dealer's commission, as lines of a journal that adds up to nothing.
+    terms: {"kind": company, dealer or consignment, "commission": thousandths of a minor unit for each unit sold, "cost": {grade: price},
+    "tax_bp"}. The same answer as FuHeadOffice in ts/src/stationbasket.ts."""
+    inn = lambda x: start < x["t"] <= end; out = {k: 0 for k in ("sold", "delivered", "diff", "closing")}; before = came = lost = stock = 0
+    for i, t in r.tanks.items():
+        days = [d for d in r.days if d["tank"] == i and inn(d)]; c = terms["cost"].get(t["grade"], 0)
+        val = lambda q: -S.amount(-q, c) if q < 0 else S.amount(q, c); add = lambda k: sum(d[k] for d in days); last = days[-1]["reading"]
+        out["sold"] += add("sold") - add("back"); out["delivered"] += add("delivered"); out["diff"] += add("diff"); out["closing"] += last
+        before += val(days[0]["opening"]); came += val(add("delivered")); lost -= val(add("diff")); stock += val(last)
+    cost = before + came - lost - stock; fills = [f for f in r.fills if f["kind"] == "sale" and inn(f)]; gross = sum(f["amount"] for f in fills)
+    net = S.half_up(gross * 10_000, 10_000 + terms["tax_bp"]); tax = gross - net; theirs = terms["kind"] == "consignment"
+    fee = S.amount(sum(f["qty"] for f in fills), terms["commission"]) if terms["kind"] == "dealer" else 0
+    lines = [("1100" if terms["kind"] == "dealer" else "1000", gross), ("4000", -net), ("2100", -tax), ("5000", cost), ("5010", lost), ("2000" if theirs else "1200", -(cost + lost)), ("6370", fee), ("2460", -fee)]
+    return {**out, "gross": gross, "net": net, "tax": tax, "cost": cost, "lost": lost, "stock": 0 if theirs else stock, "commission": fee, "lines": [[a, n] for a, n in lines if n]}

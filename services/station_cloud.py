@@ -7,7 +7,8 @@ never starts or stops a pump, and never changes an entry that was written. A cus
 import time
 
 from core import station as S
-from core.station_record import OFFLINE, Record
+from core.station_record import OFFLINE, Record, month, open_tanks
+from services.accounting import _cur
 from services.improvements import Table
 
 RULES, ROLES, DAY = S.REG["cloud"], S.REG["roles"], 86400
@@ -21,7 +22,7 @@ class StationRefused(ValueError):
 class StationCloud:
     def __init__(s, platform, now=time.time):
         s.p, s.now, db = platform, now, platform.c.store.db
-        s.sites, s.log, s.odd, s.looks, s.pays = (Table(db, f"station_{n}") for n in ("sites", "log", "odd", "looks", "pays"))
+        s.sites, s.log, s.odd, s.looks, s.pays, s.terms, s.months = (Table(db, f"station_{n}") for n in ("sites", "log", "odd", "looks", "pays", "terms", "months"))
         db.execute("create table if not exists station_seq(station text, dev text, n integer, k text, primary key(station, dev, n))"); db.commit()
         s.db, s.made = db, {}
 
@@ -151,10 +152,49 @@ class StationCloud:
         """The stations that do not show this price yet, as far as they have told: {station: "waiting" | "planned" | "none"}."""
         return {i: x for i in s.stations(m) if (x := s.record(i).prices.get(pid, {"state": "none"})["state"]) not in ("live", "replaced")}
 
+    # ---- the head office's month -------------------------------------------------------------------------------------------------
+    def set_terms(s, m, station, terms, by):
+        """Whose station it is and what its fuel cost: {"kind": company, dealer or consignment, "dealer", "commission", "cost", "tax_bp"}."""
+        x = s._site(m, station)
+        if not s._may(x, by): raise StationRefused("fu_why_role")
+        if terms["kind"] not in RULES["kinds"] or (terms["kind"] == "dealer") != bool(terms.get("dealer")) or not S.whole(terms["commission"], terms["tax_bp"], *terms["cost"].values()): raise StationRefused("fu_why_amount")
+        s.terms.put(station, terms)
+
+    def close_month(s, m, name, start, end, by):
+        """One month for every station of the business, or none: a station or a tank that is still open is named, never guessed. It waits for
+        a second person, and only then goes to LynkAcc, once."""
+        ids = s.stations(m); k = f"{m}|{name}"; had = s.months.get(k)
+        if not ids or not all(s._may(s.sites[i], by) for i in ids): raise StationRefused("fu_why_role")
+        if had is not None and had["state"] == "closed": raise StationRefused("fu_why_twice")
+        still = {i: o for i in ids if (o := ["terms"] if i not in s.terms else open_tanks(s.record(i), start, end))}
+        if still: return {"state": "open", "open": still}
+        other = {i: ["currency"] for i in ids if s.sites[i]["setup"]["currency"] != _cur(s.p, m)}                      # money of two currencies is never added, nor put into books kept in another
+        if other: return {"state": "open", "open": other}
+        rows = [{"station": i, "kind": s.terms[i]["kind"], **month(s.record(i), s.terms[i], start, end)} for i in ids]; both = {}
+        for r in rows:
+            for a, n in r["lines"]: both[a] = both.get(a, 0) + n
+        s.months.put(k, {"state": "waiting", "by": by, "rows": rows, "from": start, "to": end, "journal": [[a, max(n, 0), max(-n, 0)] for a, n in sorted(both.items()) if n]}); return {"state": "waiting"}
+
+    def approve_month(s, m, name, by):
+        k = f"{m}|{name}"; x = s.months.get(k)
+        if x is None or x["state"] != "waiting": raise StationRefused("fu_why_twice")
+        if not all(s._may(s.sites[r["station"]], by) for r in x["rows"]): raise StationRefused("fu_why_role")
+        if by == x["by"]: raise StationRefused("fu_why_second")
+        now_ = [month(s.record(r["station"]), s.terms[r["station"]], x["from"], x["to"]) for r in x["rows"]]
+        if any(n[f] != r[f] for n, r in zip(now_, x["rows"]) for f in n): s.months.pop(k); raise StationRefused("fu_why_differs")        # something came in since: worked out again first
+        x["journal_id"] = s.p.books._post_journal(m, "station", x["journal"], x["by"], by, time.strftime("%Y-%m-%d", time.gmtime(x["to"]))) if x["journal"] else None
+        x["state"] = "closed"; return x["journal_id"]
+
+    def see_month(s, m, name, by):
+        """Whoever runs every station sees them all; a dealer only their own."""
+        x = s.months.get(f"{m}|{name}"); rows = [r for r in x["rows"] if s._may(s.sites[r["station"]], by) or s.terms[r["station"]].get("dealer") == by] if x else []
+        s._saw(m, by, "month", bool(rows)); return rows
+
     # ---- what a person sees ------------------------------------------------------------------------------------------------------
+    def _saw(s, m, by, what, ok): s.looks.put(f"{m}|{s.db.execute(f'select count(*) from {s.looks.name}').fetchone()[0]:09d}", {"by": by, "what": what, "ok": ok, "t": int(s.now())})
     def _look(s, m, by, what, ids):
         mine = [i for i in ids if s._may(s.sites[i], by)]
-        s.looks.put(f"{m}|{s.db.execute(f'select count(*) from {s.looks.name}').fetchone()[0]:09d}", {"by": by, "what": what, "ok": bool(mine), "t": int(s.now())})
+        s._saw(m, by, what, bool(mine))
         if not mine: raise StationRefused("fu_why_role")
         return mine
 

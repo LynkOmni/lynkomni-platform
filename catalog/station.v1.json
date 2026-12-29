@@ -276,6 +276,7 @@
     "provider_only": ["confirmed", "food.paid", "food.refunded", "wash.paid", "wash.back"],
     "provider_when": ["given_back", "order.paid"],
     "cloud_only": ["fleet.heard"],
+    "kinds": ["company", "dealer", "consignment"],
     "entries_max": 500,
     "silent_minutes": 30,
     "flag_days": 7

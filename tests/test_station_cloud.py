@@ -3,7 +3,7 @@ provider's own answer pays (core/station_record.py, services/station_cloud.py; S
 import copy, json, os, random, unittest
 
 os.environ["LYNK_MODE"] = "sandbox"
-from core.station_record import Record
+from core.station_record import Record, month, open_tanks
 from services.station_cloud import RULES, StationRefused
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -20,6 +20,7 @@ class SameAnswer(unittest.TestCase):
             for k, v in c["truth"].items(): self.assertEqual(r.truth()[k], v, (c["setup"]["id"], k))
             for e in c["log"]: self.assertFalse(r.take(e))                              # the same key a second time changes nothing
             self.assertEqual(r.truth(), c["truth"])
+            for m in c["months"]: self.assertEqual(open_tanks(r, m["from"], m["to"]), []); self.assertEqual(month(r, m["terms"], m["from"], m["to"]), m["row"])
 
 
 def setup(i="A", **o):
@@ -39,7 +40,7 @@ class Dev:
 class Cloud(unittest.TestCase):
     def setUp(self):
         from services.platform import Platform
-        self.c = Platform().station; self.c.now = lambda: T0; self.c.site("m", setup(), ["till", "tab"])
+        p = Platform(); self.c = p.station; p.c.store.append("m", "server", "merchant.registered", {"country": "DE", "currency": "EUR"}); self.c.now = lambda: T0; self.c.site("m", setup(), ["till", "tab"])
     def refused(self, why, f, *a, **k):
         with self.assertRaises(StationRefused) as x: f(*a, **k)
         self.assertEqual(str(x.exception), why)
@@ -110,6 +111,36 @@ class Cloud(unittest.TestCase):
         for _ in range(2): self.c.take("m", "A", "till", d.out)
         [e] = self.c.since("m", "B", "b", {}); self.assertEqual((e["kind"], e["d"]["use"]["card"], e["d"]["use"]["qty"], e["d"]["use"]["amount"]), ("fleet.heard", "C1", 30_000, 6_000)); self.assertEqual(self.c.since("m", "A", "tab", {"till": 9}), []); self.assertEqual(self.c.since("n", "X", "x", {}), [])
         self.assertEqual(self.c.record("A").takings(), {"account": 6_000})                                        # 30 litres at 2.00 on the customer's account
+
+    def test_a_month_waits_for_a_second_person_and_goes_to_the_books_once(self):
+        self.c.site("m", setup("B"), ["b"]); terms = {"kind": "company", "commission": 0, "cost": {"petrol": 120_000, "diesel": 100_000}, "tax_bp": 2_000}; end = T0 + 30 * 86400
+        for i, d, meters in (("A", Dev("till"), 60_000), ("B", Dev("b"), 30_000)):
+            d.fill("P1", 1, 0, meters, t=T0 + 50); d.w("tank.day", "max", tank="T1", qty=250_000 - meters - 1_000, water=0, t=end - 60)
+            if i == "A": d.w("tank.day", "max", tank="T2", qty=900_000, water=0, t=end - 50)
+            self.c.take("m", i, d.name, d.out)
+        self.c.set_terms("m", "A", terms, "max"); self.refused("fu_why_role", self.c.set_terms, "m", "A", terms, "cy"); self.refused("fu_why_amount", self.c.set_terms, "m", "A", {**terms, "kind": "dealer"}, "max")
+        self.assertEqual(self.c.close_month("m", "2027-01", T0, end, "max"), {"state": "open", "open": {"B": ["terms"]}}); self.c.set_terms("m", "B", {**terms, "kind": "dealer", "dealer": "d1", "commission": 5_000}, "max")
+        self.assertEqual(self.c.close_month("m", "2027-01", T0, end, "max")["open"], {"B": ["T2"]}); self.c.take("m", "B", "b", d.w("tank.day", "max", tank="T2", qty=900_000, water=0, t=end - 40).out)
+        self.assertEqual(self.c.close_month("m", "2027-01", T0, end, "max"), {"state": "waiting"}); self.refused("fu_why_second", self.c.approve_month, "m", "2027-01", "max"); self.refused("fu_why_role", self.c.approve_month, "m", "2027-01", "cy")
+        # A: 60 litres at 2.00 = 120.00, a sixth is tax = 20.00; cost 60 x 1.20 = 72.00, one litre lost = 1.20. B: half of it for a dealer at 0.05 a litre = 1.50
+        posted = []; real = self.c.p.books._post_journal; self.c.p.books._post_journal = lambda m, kind, lines, a, b, day: posted.append((kind, lines, a, b, day)) or real(m, kind, lines, a, b, day)
+        self.assertTrue(self.c.approve_month("m", "2027-01", "ona")); self.refused("fu_why_twice", self.c.approve_month, "m", "2027-01", "ona"); self.refused("fu_why_twice", self.c.close_month, "m", "2027-01", T0, end, "max")
+        self.assertEqual(posted[0][:4], ("station", [["1000", 12_000, 0], ["1100", 6_000, 0], ["1200", 0, 11_040], ["2100", 0, 3_000], ["2460", 0, 150], ["4000", 0, 15_000], ["5000", 10_800, 0], ["5010", 240, 0], ["6370", 150, 0]], "max", "ona"))
+        self.assertEqual([len(self.c.see_month("m", "2027-01", x)) for x in ("ona", "d1", "cy")], [2, 1, 0])
+
+    def test_a_station_in_another_currency_is_named_and_never_added(self):
+        self.c.site("m", setup("U", currency="USD"), ["u"]); end = T0 + 86400
+        for i, d in (("A", Dev("till")), ("U", Dev("u"))):
+            self.c.set_terms("m", i, {"kind": "company", "commission": 0, "cost": {}, "tax_bp": 0}, "max")
+            for k, q in (("T1", 250_000), ("T2", 900_000)): d.w("tank.day", "max", tank=k, qty=q, water=0, t=end)
+            self.c.take("m", i, d.name, d.out)
+        self.assertEqual(self.c.close_month("m", "x", T0, end, "max"), {"state": "open", "open": {"U": ["currency"]}})
+
+    def test_what_came_in_late_is_worked_out_before_a_month_is_agreed(self):
+        terms = {"kind": "company", "commission": 0, "cost": {"petrol": 120_000}, "tax_bp": 0}; d = Dev("till"); end = T0 + 86400; self.c.set_terms("m", "A", terms, "max")
+        for i, q in (("T1", 250_000), ("T2", 900_000)): d.w("tank.day", "max", tank=i, qty=q, water=0, t=end - 5)
+        self.c.take("m", "A", "till", d.out); self.c.close_month("m", "x", T0, end, "max"); late = Dev("tab"); late.fill("P2", 1, 0, 5_000, t=T0 + 9); self.c.take("m", "A", "tab", late.out)
+        self.refused("fu_why_differs", self.c.approve_month, "m", "x", "ona"); self.assertEqual(self.c.close_month("m", "x", T0, end, "max"), {"state": "waiting"})
 
     def test_the_overview_is_for_those_who_run_the_station_and_every_look_is_kept(self):
         self.c.site("m", setup("C", people=[{"id": "zoe", "role": "owner"}]), ["c"]); d = Dev("till"); d.fill("P1", 1, 0, 60_000); self.c.take("m", "A", "till", d.out)
