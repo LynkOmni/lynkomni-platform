@@ -95,3 +95,5 @@ section.sl-filt > * + * { margin-block-start: 12px; }
 @container (min-width: 700px) { .sl-top { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 20px; align-items: center; } .sl-top .sl-onepic .sl-shot { max-inline-size: none; } .sl-acts.sl-acts > button { flex: 0 1 220px; } }
 .sl-top > div:last-child { display: grid; gap: 12px; } .sl-top > div:last-child > * { margin-block: 0; } .sl-covers input, .fv-opt input { flex: none; }
 .sl-top .bc-acts .ic, .sl-top .bc-acts svg { margin-inline-end: 6px; }
+/* The foot is laid out when it comes near: a tap answers sooner on a weak phone. */
+.bk-foot { content-visibility: auto; contain-intrinsic-size: auto 700px; }
