@@ -23,7 +23,7 @@
  "pin": {"wrong": 5, "lock_minutes": 10},
  "copies_max": 99,
  "pages_max": 2000,
- "report_people_from": 5,
+ "report_people_from": 5, "caps": {"by": ["pages", "money", "paper"], "every": ["month", "quarter", "year"]}, "caps_note": "A limit is for a team or for one person: pages or money in a month, a quarter or a year, or the most pages of one paper. Above it somebody else says yes.", "self_only": ["payslip", "health", "identity"], "self_only_note": "Papers that only their owner fetches; every other private paper may be fetched by a colleague its owner names.", "printer": {"name_max": 60, "note_max": 200}, "gives": ["all", "place", "team", "person"], "log_days": 365,
  "updates": {
   "rings_percent": [5, 25, 100],
   "wait_hours": {"normal": 24, "required": 12, "security": 2},

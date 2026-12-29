@@ -9617,6 +9617,90 @@
      "where": "catalog/drivers.v1.json"
     },
     {
+     "id": "limits_for_people",
+     "leader": "Quotas for users and groups, by pages or price, for a period",
+     "lynkomni": "For a person or a team, in pages or money, by month, quarter or year, and for one paper; what is left is shown; a sale, a label, pay and health never stop",
+     "built": true,
+     "where": "ts/src/driverfleet.ts, ts/src/printsetup.ts, ts/test/hwlive.test.ts"
+    },
+    {
+     "id": "my_printers",
+     "leader": "A portal where people install printers and set a default",
+     "lynkomni": "Printers come by themselves by place, team or person; anyone adds, takes off and chooses their first one; a dead first choice never stops a paper",
+     "built": true,
+     "where": "ts/src/driverfleet.ts, ts/src/printsetup.ts, ts/test/hwlive.test.ts"
+    },
+    {
+     "id": "printer_details",
+     "leader": "Names, notes, colour, both sides and page prices for each printer",
+     "lynkomni": "The same on one page, with exact prices of 100 pages for each way of printing",
+     "built": true,
+     "where": "ts/src/driverfleet.ts, ts/src/printsetup.ts, ts/test/hwlive.test.ts"
+    },
+    {
+     "id": "fetched_by_colleague",
+     "leader": "Release for somebody else",
+     "lynkomni": "One colleague the owner names, for one paper, with their own PIN; never pay, health or ID papers",
+     "built": true,
+     "where": "ts/src/driverfleet.ts, ts/src/printsetup.ts, ts/test/hwlive.test.ts"
+    },
+    {
+     "id": "setup_on_screen",
+     "leader": "Import, deployment and an audit log in the console",
+     "lynkomni": "Moving in from a list, a site like another, the apps that may print and what was changed, all on the phone too",
+     "built": true,
+     "where": "ts/src/driverfleet.ts, ts/src/printsetup.ts, ts/test/hwlive.test.ts"
+    },
+    {
+     "id": "file_from_browser",
+     "leader": "Web printing of a file",
+     "lynkomni": "Not built yet",
+     "built": false,
+     "build_in": "14"
+    },
+    {
+     "id": "print_by_email",
+     "leader": "Printing by email, also for guests",
+     "lynkomni": "Not built yet",
+     "built": false,
+     "build_in": "14"
+    },
+    {
+     "id": "print_elsewhere",
+     "leader": "Off-network printing to another site",
+     "lynkomni": "Not built yet",
+     "built": false,
+     "build_in": "14"
+    },
+    {
+     "id": "code_on_printer",
+     "leader": "A code on the printer",
+     "lynkomni": "Not built yet",
+     "built": false,
+     "build_in": "14"
+    },
+    {
+     "id": "floor_plan",
+     "leader": "Floor maps with the printers",
+     "lynkomni": "Not built yet",
+     "built": false,
+     "build_in": "14"
+    },
+    {
+     "id": "reports_by_themselves",
+     "leader": "Scheduled print reports",
+     "lynkomni": "Not built yet",
+     "built": false,
+     "build_in": "14"
+    },
+    {
+     "id": "scans",
+     "leader": "Copy and scan tracking, scanning to email and storage",
+     "lynkomni": "Not built yet",
+     "built": false,
+     "build_in": "14"
+    },
+    {
      "id": "installed_app",
      "leader": "An installed program on Windows, Mac and Linux, and phone apps",
      "lynkomni": "Not built yet: the rules above run on practice hardware until LynkDriver's own apps exist",
