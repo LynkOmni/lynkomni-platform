@@ -101,6 +101,22 @@
   },
   {
    "@type": "Question",
+   "name": "Setha le divayisi",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Izinyathelo ezimbalwa ezimfushane, bese kuba nokuhlola okukhalayo. Ungama noma nini."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Nika omunye umuntu le divayisi",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Izaziso zakho, imisindo, okukhethile, okusalungiswa nokungena kwakho kuyasuka kule divayisi. I-akhawunti yakho ihlala injalo."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Khetha imisindo yakho",
    "acceptedAnswer": {
     "@type": "Answer",

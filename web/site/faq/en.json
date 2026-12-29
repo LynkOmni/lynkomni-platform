@@ -101,6 +101,22 @@
   },
   {
    "@type": "Question",
+   "name": "Set up this device",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A few short steps, then a test that rings. You can stop at any time."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Give this device to someone else",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Your notifications, sounds, choices, drafts and sign-in leave this device. Your account stays as it is."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Choose your sounds",
    "acceptedAnswer": {
     "@type": "Answer",

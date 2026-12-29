@@ -1,7 +1,10 @@
 /** NOTICE on a device (owner 2026-12-25, points 9 to 22): how LynkOmni's notifications look in the device's own top bar and on its locked
  *  screen, drawn on every emulator from the same rules the real ones follow (ts/src/noticeout.ts). Private by default; a shared device
  *  shows nothing personal when locked; danger shows only its level and the service. Words: nx_ in web/notice. */
+import { copyFieldHtml } from "./copyfield.js";
+import { INSIDE_HOSTS } from "./outlink.generated.js";
 import { bannerNow, noticeFamily, presentNotice } from "./notice.js";
+import { mayCopyFrom } from "./noticebeside.js";
 import { iconCount, outsideLine } from "./noticeout.js";
 import type { LiveLine } from "./noticeout.js";
 import { lockScreen, priorityOf } from "./notify.js";
@@ -9,7 +12,7 @@ import type { Line } from "./notify.js";
 import type { Icon, T } from "./shell.js";
 
 export type OutsideMode = "open" | "bar" | "locked";
-export type OutsideNote = Line & { live?: LiveLine & { now: string; from?: string }; cause?: string; practice?: boolean };
+export type OutsideNote = Line & { live?: LiveLine & { now: string; from?: string }; cause?: string; practice?: boolean; };
 const nxEsc = (s: string): string => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 const NX_MOST = 3;   // the rest is the count: a top bar is for what matters now
 let nxLines: (() => OutsideNote[]) | null = null, nxClock: ((ms: number) => string) | null = null;
@@ -37,8 +40,9 @@ export function outsideHtml(mode: OutsideMode, notes: readonly OutsideNote[], t:
     if (l.words === "none" || out.length >= NX_MOST) continue;
     const plain = l.words === "full" ? n.title : lockScreen(service, "neutral", "", t, n.kind), title = o.discreet && noticeFamily(n.kind) !== "danger" ? t("nx_f_neutral") : plain;
     const acts = l.actions.map((a) => { const label = n.actions?.find((x) => x.id === a.id)?.label; return !label ? "" : a.way === "here" ? `<button type="button" class="nx-btn" data-act="nx:here:${nxEsc(n.nid)}:${nxEsc(a.id)}">${nxEsc(label)}</button>` : ""; }).join("");
+    const take = n.copy && mode === "bar" && !o.discreet && mayCopyFrom(n.kind, n.copy.what, n.copy.value, { words: l.words, private: n.copy.private ?? false, own: INSIDE_HOSTS }) ? `<div class="nx-take">${copyFieldHtml(t, { name: n.title, value: n.copy.value, shown: n.copy.value.replace(/^https:\/\//, "") })}</div>` : "";   // taken with COPY's one icon, without opening the app
     out.push(`<li class="nx-note p-${priorityOf(n.kind)}"><span class="nx-ic" aria-hidden="true">${icon("ui-bell")}</span><div class="nx-text"><p class="nx-head"><strong>${nxEsc(o.discreet ? "" : n.business ? t("nx_g_from", { business: n.business }) : service)}${n.practice ? ` · ${nxEsc(t("nx_t_practice"))}` : ""}</strong><span>${nxEsc(o.clock(n.at))}</span></p><p class="nx-title">${nxEsc(title)}</p>${l.words === "full" && n.cause ? `<p>${nxEsc(t("nx_f_cause", { what: n.cause }))}</p>` : n.count && n.count > 1 ? `<p>${nxEsc(t("nx_f_alike", { n: n.count }))}</p>` : ""}${l.words === "full" && n.body && !o.discreet ? `<p>${nxEsc(n.body)}</p>` : ""}${n.live && l.words === "full" ? liveHtml(n.live, t) : ""}
-      <div class="nx-acts">${acts}<button type="button" class="nx-btn" data-act="nx:open:${nxEsc(n.nid)}">${nxEsc(mode === "locked" ? t("nx_unlock_first") : t("nx_open"))}</button></div></div></li>`);
+      ${take}<div class="nx-acts">${acts}<button type="button" class="nx-btn" data-act="nx:open:${nxEsc(n.nid)}">${nxEsc(mode === "locked" ? t("nx_unlock_first") : t("nx_open"))}</button></div></div></li>`);
   }
   const count = iconCount(notes), more = count - out.length;
   const list = `${out.length ? `<ul class="nx-list">${out.join("")}</ul>` : ""}${more > 0 ? `<p class="nx-more">${nxEsc(t("nx_new_n", { n: more }))}</p>` : out.length ? "" : `<p class="nx-more">${nxEsc(t("nx_nothing"))}</p>`}`;

@@ -970,3 +970,42 @@ class NonTouchVersions(unittest.TestCase):
                     self.assertIsNotNone(pg.evaluate(self.WHO, root), f"{emu} touch={touch}: OK lost the focus")
                     cx.close()
             b.close()
+
+
+@unittest.skipUnless(sync_playwright, "Playwright with Chromium is needed")
+@unittest.skipUnless(FIRST_PART, "runs in part 1 of the layout check")
+class OneDevice(unittest.TestCase):
+    """NOTICE points 142 to 148 in a real browser: the page This device, giving it away, and two staff phones on one counter."""
+    def test_a_device_given_away_knows_nobody(self):
+        with sync_playwright() as p:
+            b = p.chromium.launch(); pg = b.new_page(viewport={"width": 1280, "height": 1400}, reduced_motion="reduce"); wrong = []; pg.on("pageerror", lambda e: wrong.append(str(e)))
+            pg.goto("file://" + os.path.join(ROOT, "web", "emulators", "dist", "lynkomni-account-site.html")); pg.wait_for_selector("html[data-ready]", state="attached")
+            for v, says in (("lost", "nd:seen:lost"), ("old", "nd:seen:old"), ("away", "nd:day:on")):
+                pg.select_option("#cCare", v); pg.wait_for_selector(f'[data-act="{says}"]')
+            pg.click('[data-act="nd:day:on"]'); pg.wait_for_selector('[data-act="nd:day:off"]')
+            pg.click('[data-act="nd:setup"]'); self.assertGreaterEqual(pg.locator(".nx-checks li").count(), 2)
+            pg.select_option("#cCare", "waiting"); pg.click('[data-act="nd:give:yes"]'); pg.wait_for_timeout(200)
+            self.assertGreater(pg.evaluate("localStorage.length"), 0, "nothing leaves while something is not sent")
+            pg.wait_for_timeout(1600); pg.click('[data-act="nd:give:yes"]'); pg.wait_for_selector('[data-act="go:signin"]')
+            self.assertEqual((pg.evaluate("Object.keys(localStorage)"), wrong), ([], []))
+            b.close()
+
+    def test_two_phones_on_one_counter_hear_each_other(self):
+        import functools, http.server, threading
+        class Quiet(http.server.SimpleHTTPRequestHandler):
+            def log_message(self, *a): pass
+        srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Quiet, directory=os.path.join(ROOT, "web", "emulators", "dist"))); threading.Thread(target=srv.serve_forever, daemon=True).start()
+        try:
+            with sync_playwright() as p:
+                b = p.chromium.launch(); cx = b.new_context(viewport={"width": 1280, "height": 1100}, reduced_motion="reduce"); near = []
+                for _ in range(2):
+                    pg = cx.new_page(); pg.goto(f"http://127.0.0.1:{srv.server_address[1]}/lynkomni-rider-phone.html"); pg.wait_for_selector("html[data-ready]", state="attached"); pg.wait_for_timeout(300)
+                    if pg.locator('[data-act="dsh:localeok"]').count(): pg.click('[data-act="dsh:localeok"]')
+                    for d in "1357": pg.click(f'[data-act="pin:{d}"]')
+                    pg.wait_for_timeout(300)
+                for pg in cx.pages:
+                    pg.click('[data-act="emk:sheet:settings"]'); near.append(pg.locator(".emk-sheet").inner_text())
+                for text in near: self.assertIn("Other phones here now: 1", text)
+                b.close()
+        finally:
+            srv.shutdown()

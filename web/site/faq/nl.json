@@ -101,6 +101,22 @@
   },
   {
    "@type": "Question",
+   "name": "Dit apparaat instellen",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Een paar korte stappen, dan een test die belt. U kunt op elk moment stoppen."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Dit apparaat aan iemand anders geven",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Uw meldingen, geluiden, keuzes, concepten en aanmelding verlaten dit apparaat. Uw account blijft zoals het is."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Kies uw geluiden",
    "acceptedAnswer": {
     "@type": "Answer",

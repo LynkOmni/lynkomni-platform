@@ -101,6 +101,22 @@
   },
   {
    "@type": "Question",
+   "name": "Tegura iki gikoresho",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Intambwe nke ngufi, hanyuma igerageza risona. Ushobora guhagarara igihe cyose."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Ha undi muntu iki gikoresho",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Imenyesha ryawe, amajwi, amahitamo, inyandiko zitarangiye no kwinjira kwawe biva kuri iki gikoresho. Konti yawe iguma uko iri."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Hitamo amajwi yawe",
    "acceptedAnswer": {
     "@type": "Answer",

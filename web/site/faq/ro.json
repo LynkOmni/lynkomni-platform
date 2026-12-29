@@ -101,6 +101,22 @@
   },
   {
    "@type": "Question",
+   "name": "Configurați acest dispozitiv",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Câțiva pași scurți, apoi un test care sună. Puteți opri oricând."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Dați acest dispozitiv altcuiva",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Notificările, sunetele, alegerile, ciornele și conectarea pleacă de pe acest dispozitiv. Contul rămâne așa cum este."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Alegeți sunetele dumneavoastră",
    "acceptedAnswer": {
     "@type": "Answer",
