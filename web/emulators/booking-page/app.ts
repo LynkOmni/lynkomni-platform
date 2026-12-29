@@ -49,7 +49,7 @@ import type { CbRide } from "../../../ts/src/cablive.js";
 import type { mpOpen } from "../../../ts/src/bookhub.js";
 import type { MoreHub, MpOrder } from "../../../ts/src/bookmore.js";
 import type { CarPart, cpOpen } from "../../../ts/src/bookcar.js";
-import { bsAt, bsCards, bsHeader, bsHero, bsMoved, bsOf, bsOthers, bsPage, bsWhy } from "../../../ts/src/booksite.js";
+import { bsAt, bsCards, bsHeader, bsHero, bsMoved, bsOf, bsOthers, bsPage, bsThumb, bsWhy } from "../../../ts/src/booksite.js";
 import type { BsCard, BsLook, BsPage } from "../../../ts/src/booksite.js";
 import { FOOTER_EMAIL_ID } from "../../../ts/src/footer.js";
 import { outLinkHtml, wireOutLinks } from "../../../ts/src/outlink.js";
@@ -478,7 +478,7 @@ function siteSvc(): string {
 /** True on the first screen of a service, where the page opens on its picture. */
 function siteStart(): boolean { return !P.step && !WD?.at && (FLYING ? (FV?.S.at ?? "search") === "search" : RIDING ? (RV?.S.at ?? "search") === "search" : GOING ? XV?.S.at === "search" : RENTING ? CV?.S.at === "search" : MORE ? MV?.part().S.at === "list" && !["mix", "today", "trial", "invite"].includes(MV.now) : B.place.at === "results" && !!bsOf(B.ask.svc)); }
 /** A picture on a card stands still: it is shown as an image, never as a moving drawing. */
-const THUMBS = new Map<string, string>(); function thumb(id: string): string { const k = `${id}${S.dark}`; let x = THUMBS.get(k); if (!x) { x = `<img alt="" loading="lazy" decoding="async" src="data:image/svg+xml,${encodeURIComponent(DATA.bookArt![S.dark ? "dark" : "light"]![id] ?? "")}">`; THUMBS.set(k, x); } return x; }
+const THUMBS = new Map<string, string>(); function thumb(id: string): string { const k = `${id}${S.dark}`; let x = THUMBS.get(k); if (!x) { x = bsThumb(DATA.bookArt![S.dark ? "dark" : "light"]![id] ?? ""); THUMBS.set(k, x); } return x; }
 const siteLook = (): BsLook => ({ t, esc, icon: (id) => icon(id), logo: `<span class="bk-mark">${brandMark(DATA.brand.places, "web-header", S.dark, "bk-lg", 128)}</span>`, hero: (id) => (DATA.bookArt![S.dark ? "dark" : "light"]![`hero-${id}`] ?? "").replace("<svg ", `<svg preserveAspectRatio="xMid${["events", "appointments"].includes(id) ? "YMid" : "YMax"} slice" `), thumb, dark: S.dark, menu: SITE_MENU,
   langs: (id) => `<select id="${id}" data-in="bk:lang" data-order="alpha">${W.options("", "").replace(/<option value="xx(-rtl)?">[^<]*<\/option>/g, "").replace(`value="${esc(S.lang)}"`, `value="${esc(S.lang)}" selected`)}</select>` });
 /** Cards under a search: where to fly, and houses with their whole price for one night. They change only with the language, the country and the day. */
@@ -488,7 +488,7 @@ function housePic(id: string): string { const l = F.listings.filter((x) => x.svc
 function siteCards(p: BsPage): string {
   const key = [p.id, S.lang, S.country, S.dark, lateReady()].join(); if (CARDS_KEPT?.key === key) return CARDS_KEPT.html; const L = siteLook(); let title = "", l: BsCard[] = [];
   if (p.id === "flights") { const V = flights(); title = t("bs_places"); l = (V?.ideas(C.pack().code) ?? []).map((x) => ({ name: x.city, sub: t("bs_one_way"), price: t("bs_from", { amount: x.price }), pic: x.pic, act: `fv:idea:${x.code}~${C.pack().code}` })); }
-  if (p.id === "stays") { const pics = HOUSE_PICS, day = bkDay(bkDate(now(), C.pack().tz), 7); title = t("bs_houses"); l = F.listings.filter((x) => x.svc === "hotel" || x.svc === "accommodation").map((x, i) => ({ name: x.name, sub: t(`bc_s_${x.svc}`), price: t("bs_from", { amount: C.money(F.book.service(x.service)!.price, cur()) }), pic: pics[i % pics.length]!, act: `bc:item:${x.id}~${day}` })); }
+  if (p.id === "stays") { const pics = HOUSE_PICS, day = bkDay(bkDate(now(), C.pack().tz), 7); title = t("bs_houses"); l = F.listings.filter((x) => x.svc === "hotel" || x.svc === "accommodation").map((x, i) => ({ name: x.name, sub: t(`bc_s_${x.svc}`), price: t("bs_from", { amount: C.money(F.book.service(x.service)!.price, cur()) }), pic: pics[i % pics.length]!, act: `bk:house:${x.id}` })); }
   const html = bsCards(L, title, l); if (l.length || !["flights", "stays"].includes(p.id)) CARDS_KEPT = { key, html }; return html;
 }
 const siteFoot = (): string => `<div class="bk-foot">${appMainFooter(W, C, DATA, (href, label) => outLinkHtml({ href, label, newTab: t("ol_new_tab") }), (label) => emailFieldHtml({ t }, { id: FOOTER_EMAIL_ID, label, text: "" }))}</div>`;
@@ -521,7 +521,7 @@ function draw(): void {
 function act(a: string): void {
   const [k = "", ...rest] = a.split(":"), v = rest.join(":");
   if (k === "notify") P.notified = true;
-  if (k === "bk") { const x = rest.slice(1).join(":"); if (rest[0] === "page") goSvc(bsPage(x)?.opens ?? "flight"); else if (rest[0] === "svc") goSvc(x); else if (rest[0] === "mine") goSvc("mine"); else { if (rest[0] === "theme") { S.dark = !S.dark; panel(); } if (rest[0] === "menu") SITE_MENU = !SITE_MENU; draw(); } return; }
+  if (k === "bk") { const x = rest.slice(1).join(":"); if (rest[0] === "page") goSvc(bsPage(x)?.opens ?? "flight"); else if (rest[0] === "svc") goSvc(x); else if (rest[0] === "house") { goSvc(F.listing(x)?.svc ?? "hotel"); const p = more()?.part(); if (p && "house" in p) (p as unknown as { house(id: string): boolean }).house(x); draw(); } else if (rest[0] === "mine") goSvc("mine"); else { if (rest[0] === "theme") { S.dark = !S.dark; panel(); } if (rest[0] === "menu") SITE_MENU = !SITE_MENU; draw(); } return; }
   if (k === "wd") { const V = who(), r = V?.act(v); if (V && r?.do === "go") { WD_FOR = { x: { need: whoNeed(r.act)!, set: structuredClone(V.S) }, was: openBooking() }; WD_GO = r.act; act(r.act); whoKeep(); if (!LIVE) WD_FOR = null; draw(); return; } draw(); if (V?.at?.tried) document.querySelector("#screen [data-bad]")?.scrollIntoView({ block: "center" }); return; }
   if (a !== WD_GO) { whoKeep(); WD_FOR = null; }
   if (whoFirst(a)) { draw(); return; }
@@ -532,7 +532,7 @@ function act(a: string): void {
   if (!LIVE && k === "bc" && v === "say" && B.text.trim() && more()?.read(B.text)) { MORE = true; draw(); return; }                // several services in one sentence are one order
   if (!LIVE && k === "bc" && (v === "go:today" || v === "go:stall") && more()) { more()!.start(v.slice(3)); MORE = true; draw(); return; }
   if (k === "mp") { const V = more(), r = V?.act(v); moreMade(); if (r?.do === "open") { MORE = false; act(r.svc === "way" ? "bc:way:lakeview-hall" : `bc:svc:${r.svc}`); return; } if (r?.do === "ticket") { MORE = false; B.place = { at: "ticket", id: r.id }; } else if (r?.do === "pay") { P.more = r.order; P.due = r.amount; P.step = "review"; P.at = 0; } else if (r?.do === "back") moreBack(r.order, r.amount); else if (!r && V && (V.part().waits.includes(v) || V.part().waits.includes(v.split(":")[0]!))) { MORE = true; const p = V.part(), id = p.S.id; window.setTimeout(() => { if (S.fail || !S.online) return; const x = p.later(v, id); if (x?.do === "back") moreBack(x.order, x.amount); draw(); }, 5000); } else if (r) { MORE = false; B.place = r.do === "mine" ? { at: "mine" } : { at: "home" }; } else MORE = true; draw(); return; }
-  if (k === "bc" && more()) { const svc = v.startsWith("svc:") ? v.slice(4) : v.startsWith("item:") ? F.listing(v.slice(5).split("~")[0]!)?.svc ?? "" : ""; if (LIVE ? more()!.has(svc) : MORE_SVCS.includes(svc) || svc === "accommodation") { more()!.start(svc, v.split("~")[1] ?? ""); if (v.startsWith("item:")) { const p = more()!.part(); if ("house" in p) (p as unknown as { house(id: string): boolean }).house(v.slice(5).split("~")[0]!); } MORE = true; draw(); return; } }
+  if (k === "bc" && more()) { const svc = v.startsWith("svc:") ? v.slice(4) : v.startsWith("item:") ? F.listing(v.slice(5).split("~")[0]!)?.svc ?? "" : ""; if (LIVE ? more()!.has(svc) : v.startsWith("svc:") ? MORE_SVCS.includes(svc) || svc === "accommodation" : svc !== "hotel" && MORE_SVCS.includes(svc)) { more()!.start(svc, v.split("~")[1] ?? ""); MORE = true; draw(); return; } }
   if (k === "cp") { const V = cars(), r = V?.act(v); if (r?.do === "pay") { P.car = r.order; P.due = r.amount; P.step = "review"; P.at = 0; } else if (r?.do === "back") carBack(r.order); else if (r) { RENTING = false; B.place = r.do === "mine" ? { at: "mine" } : { at: "home" }; } else RENTING = true; draw(); return; }
   if (k === "bc" && (v === "svc:car" || /^item:car[a-z]*~/.test(v)) && cars()) { const V = cars()!, d = v.split("~")[1]; V.act("start"); if (d) V.input("day", d); RENTING = true; draw(); return; }
   const line = k === "bc" ? RIDES[v.replace(/^svc:/, "")] && v.startsWith("svc:") ? RIDES[v.slice(4)] : RIDE_OF[/^item:([a-z]+)~/.exec(v)?.[1] ?? ""] : undefined;

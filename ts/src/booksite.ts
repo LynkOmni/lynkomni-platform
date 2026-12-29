@@ -30,6 +30,8 @@ export function bsMoved(old: string): string {
   if (!hit) return old; const to = BOOKSITE.old[hit as keyof typeof BOOKSITE.old] + path.slice(hit.length); return query ? `${to}?${query}` : to;
 }
 
+/** One of our own drawings as a still picture beside words that say the same: hidden from a screen reader by what it stands in. */
+export const bsThumb = (svg: string): string => `<img alt="" loading="lazy" decoding="async" src="data:image/svg+xml,${encodeURIComponent(svg)}">`;
 const bsGo = (L: BsLook, act: string, inner: string, cls: string, more = ""): string => `<button type="button" class="${cls}" data-act="bk:${act}"${more}>${inner}</button>`;
 export function bsHeader(L: BsLook, now: string, sample: boolean): string {
   const { t, esc } = L, links = BS_PAGES.map((p, i) => `<li${i ? "" : ' data-place="first"'}>${bsGo(L, `page:${p.id}`, esc(t(`bs_n_${p.id}`)), "bk-nav", p.id === now ? ' aria-current="page"' : "")}</li>`).join("");
