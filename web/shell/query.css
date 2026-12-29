@@ -146,4 +146,6 @@
 /* a report in the business's own look */
 .qv-paper { border-block-start: 4px solid var(--qv-l, var(--border-subtle)); }
 .dark .qv-paper { border-block-start-color: var(--qv-d, var(--border-subtle)); }
-.qv-logo { display: block; max-block-size: 64px; max-inline-size: 200px; inline-size: auto; block-size: auto; background: #fff; border-radius: var(--radius-small); }
+.qv-logo { inline-size: 64px; }
+.qv-logo .ph-pic { background: transparent; }
+.qv-logo img { object-fit: contain; }

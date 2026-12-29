@@ -12,7 +12,7 @@ import urllib.parse
 import zlib
 
 from services import query as Q
-from services.query_keep import Refused, _day, _today, _whole, fault, norm
+from services.query_keep import LAND, Refused, _day, _today, _whole, fault, norm
 
 K = Q.REG["keywords"]
 H, O, GAP = Q.REG["history"], Q.REG["open"], Q.REG["links"]["gap_rivals"]
@@ -92,7 +92,7 @@ class QueryStart:
     def _history(s, owner, d, at, now):
         site, tool, kind, rows = s.q.keep._own(owner, d["site"]), " ".join(d["tool"].split()), d["kind"], d["rows"]
         if not tool or len(tool) > 60 or kind not in ("place", "searches") or not isinstance(rows, list) or not 0 < len(rows) <= H["send_rows"]: raise Refused("not_complete")
-        if any(fault(w) or not re.fullmatch(r"([A-Z]{2})?", c) or not _day(day) or day > _today(now) or not _whole(v, 10 if kind == "place" else 0, *((H["place_max"] * 10,) if kind == "place" else ())) for w, c, day, v in rows): raise Refused("not_complete")
+        if any(fault(w) or not re.fullmatch(LAND, c) or not _day(day) or day > _today(now) or not _whole(v, 10 if kind == "place" else 0, *((H["place_max"] * 10,) if kind == "place" else ())) for w, c, day, v in rows): raise Refused("not_complete")
         tools = {t for t, in s.db.execute("select distinct tool from qy_history where owner=? and site=?", (owner, site))}
         if len(tools | {tool}) > H["tools_max"]: raise Refused("plan_limit")
         s.db.executemany("insert or replace into qy_history values(?,?,?,?,?,?,?,?)", [(owner, site, tool, kind, norm(w), c, day, v) for w, c, day, v in rows])

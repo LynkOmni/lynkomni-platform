@@ -20,13 +20,14 @@ SEE, LISTS = Q.REG["see"], Q.REG["logs"]["lists"]
 
 
 class QuerySee:
-    TABLES = ("qy_bunch", "qy_mark", "qy_writing", "qy_tone", "qy_way", "qy_tell", "qy_told_page", "qy_tell_wait", "qy_ad_result")
+    TABLES = ("qy_bunch", "qy_apart", "qy_mark", "qy_writing", "qy_tone", "qy_way", "qy_tell", "qy_told_page", "qy_tell_wait", "qy_ad_result")
 
     def __init__(s, cloud, engines=None):
         s.q, s.db, s.engines = cloud, cloud.db, engines
         s.db.executescript("""
         create table if not exists qy_mark(owner text, site text, day text, text text, primary key(owner, site, day, text));
         create table if not exists qy_bunch(owner text, site text, name text, begins text, primary key(owner, site, name));
+        create table if not exists qy_apart(owner text, site text, term text, primary key(owner, site, term));
         create table if not exists qy_writing(owner text, site text, word text, month text, page text, who text, done text, primary key(owner, site, word));
         create table if not exists qy_tone(owner text, site text, word text, good integer, primary key(owner, site, word));
         create table if not exists qy_ad_result(id integer primary key, owner text, site text, day text, clicks integer, cost integer, orders integer, expected integer);
@@ -71,6 +72,13 @@ class QuerySee:
         if not name or len(name) > Q.REG["hard"]["tag_letters"] or not l or len(l) > G["begins_most"] or any(not b.startswith("/") or len(b) > G["letters"] or " " in b for b in l): raise Refused("not_complete")
         if s.db.execute("select count(*) from qy_bunch where owner=? and site=? and name<>?", (owner, site, name)).fetchone()[0] >= G["most"]: raise Refused("plan_limit")
         s.db.execute("insert or replace into qy_bunch values(?,?,?,?)", (owner, site, name, json.dumps(l))); s.q.keep.anew(owner, site); return site
+
+    def _apart(s, owner, d, at, now):
+        """A group of words hidden from the list, or brought back; the words themselves stay as they are."""
+        site, term = s.q.keep._own(owner, d["site"]), norm(d["term"])
+        if not term or len(term) > 80 or type(d["on"]) is not bool: raise Refused("not_complete")
+        if d["on"] and s.db.execute("select count(*) from qy_apart where owner=? and site=?", (owner, site)).fetchone()[0] >= 200: raise Refused("plan_limit")
+        s.db.execute("insert or ignore into qy_apart values(?,?,?)" if d["on"] else "delete from qy_apart where owner=? and site=? and term=?", (owner, site, term)); return site
 
     def _bunch_out(s, owner, d, at, now):
         site = s.q.keep._own(owner, d["site"])

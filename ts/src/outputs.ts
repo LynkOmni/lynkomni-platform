@@ -43,8 +43,8 @@ body { font: 11pt/1.4 var(--font-body, sans-serif); color: #000; margin: 0; }
 h1 { font-size: 16pt; margin: 0 0 4pt; } h2 { font-size: 12pt; margin: 14pt 0 6pt; break-after: avoid; } .about { margin: 0; color: #333; }
 table { border-collapse: collapse; inline-size: 100%; } thead { display: table-header-group; } tr { break-inside: avoid; }
 th, td { text-align: start; padding: 4pt 6pt; border-block-end: 0.5pt solid #999; } th { font-weight: 700; } .n { text-align: end; font-variant-numeric: tabular-nums; white-space: nowrap; }
-${d.mark?.colour && /^#[0-9a-f]{6}$/i.test(d.mark.colour) ? `body { border-block-start: 4pt solid ${d.mark.colour}; padding-block-start: 8pt; }\n` : ""}.mark { display: block; max-block-size: 48pt; max-inline-size: 160pt; margin: 0 0 8pt; }
-</style></head><body>${d.mark?.logo?.startsWith("data:image/") ? `<img class="mark" alt="" src="${outXml(d.mark.logo)}">` : ""}<h1>${outXml(d.title)}</h1>${d.about.map((a) => `<p class="about">${outXml(a)}</p>`).join("")}${body}</body></html>`;
+${d.mark?.colour && /^#[0-9a-f]{6}$/i.test(d.mark.colour) ? `body { border-block-start: 4pt solid ${d.mark.colour}; padding-block-start: 8pt; }\n` : ""}.mark { display: block; inline-size: 48pt; block-size: 48pt; margin: 0 0 8pt; }
+</style></head><body>${d.mark?.logo?.startsWith("data:image/") ? `<svg class="mark" role="img" aria-label="${outXml(d.title)}" viewBox="0 0 100 100"><image href="${outXml(d.mark.logo)}" width="100" height="100" preserveAspectRatio="xMidYMid meet"/></svg>` : ""}<h1>${outXml(d.title)}</h1>${d.about.map((a) => `<p class="about">${outXml(a)}</p>`).join("")}${body}</body></html>`;
 }
 
 // ---- a plain zip (stored, no compression) -------------------------------------------------------------------------------------

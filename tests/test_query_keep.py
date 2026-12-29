@@ -54,6 +54,12 @@ class Keep(unittest.TestCase):
         self.assertEqual(row("2026-12-02", None, None, 3), "accepted"); self.assertEqual({k: v for k, v in self.k.figures("m", "rye")[0].items() if k in ("price", "low", "comp")}, {"comp": 3})
         for bad in ((80, 90, 1), (None, 20, 1), (80, 20, 4), (80, 1.5, 1), (0,), (80, 20, 1, 1)): self.assertEqual(row("2026-12-03", *bad), "not_complete", bad)
 
+    def test_a_hidden_group_and_a_city(self):
+        for on, want in ((True, ["cake"]), (True, ["cake"]), (False, [])): self.assertEqual(self.go("apart", {"site": SITE, "term": "Cake", "on": on}), "accepted"); self.assertEqual([x for x, in self.q.db.execute("select term from qy_apart")], want)
+        self.assertEqual(self.go("apart", {"site": SITE, "term": "cake", "on": True}, role="viewer"), "not_allowed"); self.assertEqual(self.go("apart", {"site": SITE, "term": "", "on": True}), "not_complete")
+        row = lambda land: self.go("figures", {"source": "planner_file", "country": land, "rows": [["rye", 90, "2026-12-01"]]})
+        self.assertEqual([row(x) for x in ("RW:Kigali", "FR:Saint-Étienne", "RW", "", "RW:", "Kigali", "RW:a@b", "RW:" + "x" * 41)], ["accepted"] * 4 + ["not_complete"] * 4); self.assertIn("RW:Kigali", [x.get("country") for x in self.k.figures("m", "rye")])
+
     def test_one_form_of_a_word(self):
         for raw, form, why in json.load(open(os.path.join(ROOT, "contract", "vectors", "query-words.v1.json"), encoding="utf-8"))["words"]:
             self.assertEqual(K.fault(raw), why, raw)
@@ -71,7 +77,7 @@ class Keep(unittest.TestCase):
     def test_what_a_device_sends_is_what_the_cloud_takes(self):
         self.p.billing.tier = lambda o, f: "pro"; l = json.load(open(os.path.join(ROOT, "contract", "vectors", "query-changes.v1.json"), encoding="utf-8"))["changes"]
         self.k.q.write.writer = SandboxTextWriter(); self.k.q.site.faces("shop", "ama-cafe.example", [{"address": "https://ama-cafe.example/rye", "title": "Rye", "desc": "", "h1": "Rye bread in Kigali every day", "status": 200, "hops": 0, "hidden": False}])
-        self.assertEqual({x["state"] for x in self.k.apply("shop", "Ama", "owner", "phone", l, T)}, {"accepted"}); self.assertEqual({c["kind"] for c in l}, set(K.KINDS) - {"writing", "writing_out", "home", "scope", "rule", "rule_out", "bunch", "bunch_out", "aside", "unfollow", "counter", "harm", "near", "client_send", "client_out", "guest_out", "decided", "cut", "looked"})
+        self.assertEqual({x["state"] for x in self.k.apply("shop", "Ama", "owner", "phone", l, T)}, {"accepted"}); self.assertEqual({c["kind"] for c in l}, set(K.KINDS) - {"show_out", "apart", "writing", "writing_out", "home", "scope", "rule", "rule_out", "bunch", "bunch_out", "aside", "unfollow", "counter", "harm", "near", "client_send", "client_out", "guest_out", "decided", "cut", "looked"})
         self.assertEqual([c["websites"] for c in self.k.clients("shop")], [["hill.example"]]); self.assertEqual([g["kind"] for g in self.k.goals("shop", T)], ["visits"]); self.assertEqual(self.k.figures("shop", "mandazi")[0]["value"], 1300)
 
     def test_who_may_and_who_is_never_let(self):
