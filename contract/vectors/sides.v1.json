@@ -1,6 +1,6 @@
 {
  "version": 1,
- "description": "The two sides: which side an address is on, what kind each app path is, and each mirrored path's Storefront twin. core/sides.py is the reference; ts/src/sides.ts must agree.",
+ "description": "The two sides: which side an address is on, what kind each app path is, each mirrored path's Storefront twin, and where each old address opens now. core/sides.py is the reference; ts/src/sides.ts must agree.",
  "sides": [
   {
    "address": "/accounting",
@@ -303,223 +303,223 @@
    "side": "internal"
   },
   {
-   "address": "/external/business",
+   "address": "/e/business",
    "side": "external"
   },
   {
-   "address": "/external/academy",
+   "address": "/e/academy",
    "side": "external"
   },
   {
-   "address": "/external/pos",
+   "address": "/e/pos",
    "side": "external"
   },
   {
-   "address": "/external/pos/sales",
+   "address": "/e/pos/sales",
    "side": "external"
   },
   {
-   "address": "/external/services",
+   "address": "/e/services",
    "side": "external"
   },
   {
-   "address": "/external/stock/marketplace",
+   "address": "/e/stock/marketplace",
    "side": "external"
   },
   {
-   "address": "/external/stock/purchase-orders",
+   "address": "/e/stock/purchase-orders",
    "side": "external"
   },
   {
-   "address": "/external/stock/products/new",
+   "address": "/e/stock/products/new",
    "side": "external"
   },
   {
-   "address": "/external/stock/products/{product_id}",
+   "address": "/e/stock/products/{product_id}",
    "side": "external"
   },
   {
-   "address": "/external/accounting",
+   "address": "/e/accounting",
    "side": "external"
   },
   {
-   "address": "/external/accounting/payroll",
+   "address": "/e/accounting/payroll",
    "side": "external"
   },
   {
-   "address": "/external/accounting/tax/returns",
+   "address": "/e/accounting/tax/returns",
    "side": "external"
   },
   {
-   "address": "/external/invoicing",
+   "address": "/e/invoicing",
    "side": "external"
   },
   {
-   "address": "/external/invoicing/recurring",
+   "address": "/e/invoicing/recurring",
    "side": "external"
   },
   {
-   "address": "/external/invoicing/get-paid-early",
+   "address": "/e/invoicing/get-paid-early",
    "side": "external"
   },
   {
-   "address": "/external/crm",
+   "address": "/e/crm",
    "side": "external"
   },
   {
-   "address": "/external/crm/reviews",
+   "address": "/e/crm/reviews",
    "side": "external"
   },
   {
-   "address": "/external/crm/returns",
+   "address": "/e/crm/returns",
    "side": "external"
   },
   {
-   "address": "/external/crm/warranties",
+   "address": "/e/crm/warranties",
    "side": "external"
   },
   {
-   "address": "/external/clients",
+   "address": "/e/clients",
    "side": "external"
   },
   {
-   "address": "/external/analytics",
+   "address": "/e/analytics",
    "side": "external"
   },
   {
-   "address": "/external/analytics/sell-through",
+   "address": "/e/analytics/sell-through",
    "side": "external"
   },
   {
-   "address": "/external/chat",
+   "address": "/e/chat",
    "side": "external"
   },
   {
-   "address": "/external/chat/{LOCNV}",
+   "address": "/e/chat/{LOCNV}",
    "side": "external"
   },
   {
-   "address": "/external/deliveries",
+   "address": "/e/deliveries",
    "side": "external"
   },
   {
-   "address": "/external/deliveries/{LODLV}",
+   "address": "/e/deliveries/{LODLV}",
    "side": "external"
   },
   {
-   "address": "/external/business/money",
+   "address": "/e/business/money",
    "side": "external"
   },
   {
-   "address": "/external/business/pay-links",
+   "address": "/e/business/pay-links",
    "side": "external"
   },
   {
-   "address": "/external/business/recovery",
+   "address": "/e/business/recovery",
    "side": "external"
   },
   {
-   "address": "/external/cards",
+   "address": "/e/cards",
    "side": "external"
   },
   {
-   "address": "/external/marketing",
+   "address": "/e/marketing",
    "side": "external"
   },
   {
-   "address": "/external/marketing/promotions",
+   "address": "/e/marketing/promotions",
    "side": "external"
   },
   {
-   "address": "/external/marketing/campaigns",
+   "address": "/e/marketing/campaigns",
    "side": "external"
   },
   {
-   "address": "/external/loyalty",
+   "address": "/e/loyalty",
    "side": "external"
   },
   {
-   "address": "/external/assistant",
+   "address": "/e/assistant",
    "side": "external"
   },
   {
-   "address": "/external/business/automations",
+   "address": "/e/business/automations",
    "side": "external"
   },
   {
-   "address": "/external/business/automations/history",
+   "address": "/e/business/automations/history",
    "side": "external"
   },
   {
-   "address": "/external/business/plans",
+   "address": "/e/business/plans",
    "side": "external"
   },
   {
-   "address": "/external/business/team",
+   "address": "/e/business/team",
    "side": "external"
   },
   {
-   "address": "/external/business/settings",
+   "address": "/e/business/settings",
    "side": "external"
   },
   {
-   "address": "/external/business/settings/data-sharing",
+   "address": "/e/business/settings/data-sharing",
    "side": "external"
   },
   {
-   "address": "/external/academy/listings",
+   "address": "/e/academy/listings",
    "side": "external"
   },
   {
-   "address": "/external/academy/listings/new",
+   "address": "/e/academy/listings/new",
    "side": "external"
   },
   {
-   "address": "/external/academy/listings/{LOLST}",
+   "address": "/e/academy/listings/{LOLST}",
    "side": "external"
   },
   {
-   "address": "/external/pos/listings",
+   "address": "/e/pos/listings",
    "side": "external"
   },
   {
-   "address": "/external/pos/listings/new",
+   "address": "/e/pos/listings/new",
    "side": "external"
   },
   {
-   "address": "/external/pos/listings/{LOLST}",
+   "address": "/e/pos/listings/{LOLST}",
    "side": "external"
   },
   {
-   "address": "/external/services/listings",
+   "address": "/e/services/listings",
    "side": "external"
   },
   {
-   "address": "/external/services/listings/new",
+   "address": "/e/services/listings/new",
    "side": "external"
   },
   {
-   "address": "/external/services/listings/{LOLST}",
+   "address": "/e/services/listings/{LOLST}",
    "side": "external"
   },
   {
-   "address": "/external/stock/listings",
+   "address": "/e/stock/listings",
    "side": "external"
   },
   {
-   "address": "/external/stock/listings/new",
+   "address": "/e/stock/listings/new",
    "side": "external"
   },
   {
-   "address": "/external/stock/listings/{LOLST}",
+   "address": "/e/stock/listings/{LOLST}",
    "side": "external"
   },
   {
-   "address": "/external/business/money/payouts",
+   "address": "/e/business/money/payouts",
    "side": "external"
   },
   {
-   "address": "/external/support",
+   "address": "/e/support",
    "side": "external"
   },
   {
@@ -639,91 +639,91 @@
    "side": "internal"
   },
   {
-   "address": "/external/tracking",
+   "address": "/e/tracking",
    "side": "external"
   },
   {
-   "address": "/external/tracking/shipments",
+   "address": "/e/tracking/shipments",
    "side": "external"
   },
   {
-   "address": "/external/tracking/shipments/new",
+   "address": "/e/tracking/shipments/new",
    "side": "external"
   },
   {
-   "address": "/external/tracking/shipments/{LOSHP}",
+   "address": "/e/tracking/shipments/{LOSHP}",
    "side": "external"
   },
   {
-   "address": "/external/tracking/deliveries",
+   "address": "/e/tracking/deliveries",
    "side": "external"
   },
   {
-   "address": "/external/tracking/returns",
+   "address": "/e/tracking/returns",
    "side": "external"
   },
   {
-   "address": "/external/tracking/exceptions",
+   "address": "/e/tracking/exceptions",
    "side": "external"
   },
   {
-   "address": "/external/tracking/pickup-points",
+   "address": "/e/tracking/pickup-points",
    "side": "external"
   },
   {
-   "address": "/external/motion",
+   "address": "/e/motion",
    "side": "external"
   },
   {
-   "address": "/external/motion/land",
+   "address": "/e/motion/land",
    "side": "external"
   },
   {
-   "address": "/external/motion/sea",
+   "address": "/e/motion/sea",
    "side": "external"
   },
   {
-   "address": "/external/motion/air",
+   "address": "/e/motion/air",
    "side": "external"
   },
   {
-   "address": "/external/motion/map",
+   "address": "/e/motion/map",
    "side": "external"
   },
   {
-   "address": "/external/motion/places",
+   "address": "/e/motion/places",
    "side": "external"
   },
   {
-   "address": "/external/motion/routes",
+   "address": "/e/motion/routes",
    "side": "external"
   },
   {
-   "address": "/external/motion/drivers",
+   "address": "/e/motion/drivers",
    "side": "external"
   },
   {
-   "address": "/external/motion/trips",
+   "address": "/e/motion/trips",
    "side": "external"
   },
   {
-   "address": "/external/motion/trips/{LOTRP}",
+   "address": "/e/motion/trips/{LOTRP}",
    "side": "external"
   },
   {
-   "address": "/external/motion/zones",
+   "address": "/e/motion/zones",
    "side": "external"
   },
   {
-   "address": "/external/protection",
+   "address": "/e/protection",
    "side": "external"
   },
   {
-   "address": "/external/guard",
+   "address": "/e/guard",
    "side": "external"
   },
   {
-   "address": "/external/guard/rentals",
+   "address": "/e/guard/rentals",
    "side": "external"
   },
   {
@@ -895,63 +895,63 @@
    "side": "internal"
   },
   {
-   "address": "/external/attendance",
+   "address": "/e/attendance",
    "side": "external"
   },
   {
-   "address": "/external/attendance/events",
+   "address": "/e/attendance/events",
    "side": "external"
   },
   {
-   "address": "/external/attendance/reports",
+   "address": "/e/attendance/reports",
    "side": "external"
   },
   {
-   "address": "/external/queue",
+   "address": "/e/queue",
    "side": "external"
   },
   {
-   "address": "/external/queue/appointments",
+   "address": "/e/queue/appointments",
    "side": "external"
   },
   {
-   "address": "/external/queue/reports",
+   "address": "/e/queue/reports",
    "side": "external"
   },
   {
-   "address": "/external/survey",
+   "address": "/e/survey",
    "side": "external"
   },
   {
-   "address": "/external/survey/surveys",
+   "address": "/e/survey/surveys",
    "side": "external"
   },
   {
-   "address": "/external/survey/surveys/new",
+   "address": "/e/survey/surveys/new",
    "side": "external"
   },
   {
-   "address": "/external/survey/surveys/{LOSRV}",
+   "address": "/e/survey/surveys/{LOSRV}",
    "side": "external"
   },
   {
-   "address": "/external/survey/results",
+   "address": "/e/survey/results",
    "side": "external"
   },
   {
-   "address": "/external/survey/results/{LOSRV}",
+   "address": "/e/survey/results/{LOSRV}",
    "side": "external"
   },
   {
-   "address": "/external/survey/reports",
+   "address": "/e/survey/reports",
    "side": "external"
   },
   {
-   "address": "/external/survey/panel",
+   "address": "/e/survey/panel",
    "side": "external"
   },
   {
-   "address": "/external/queue/public-page",
+   "address": "/e/queue/public-page",
    "side": "external"
   },
   {
@@ -979,11 +979,11 @@
    "side": "internal"
   },
   {
-   "address": "/external/business/emulators",
+   "address": "/e/business/emulators",
    "side": "external"
   },
   {
-   "address": "/external/pos/emulators",
+   "address": "/e/pos/emulators",
    "side": "external"
   },
   {
@@ -991,11 +991,11 @@
    "side": "internal"
   },
   {
-   "address": "/external/exchange",
+   "address": "/e/exchange",
    "side": "external"
   },
   {
-   "address": "/external/betting",
+   "address": "/e/betting",
    "side": "external"
   },
   {
@@ -1003,7 +1003,7 @@
    "side": "internal"
   },
   {
-   "address": "/external/voting",
+   "address": "/e/voting",
    "side": "external"
   },
   {
@@ -1011,7 +1011,7 @@
    "side": "internal"
   },
   {
-   "address": "/external/hr",
+   "address": "/e/hr",
    "side": "external"
   },
   {
@@ -1019,7 +1019,7 @@
    "side": "internal"
   },
   {
-   "address": "/external/project",
+   "address": "/e/project",
    "side": "external"
   },
   {
@@ -1027,7 +1027,7 @@
    "side": "internal"
   },
   {
-   "address": "/external/school",
+   "address": "/e/school",
    "side": "external"
   },
   {
@@ -1035,7 +1035,7 @@
    "side": "internal"
   },
   {
-   "address": "/external/property",
+   "address": "/e/property",
    "side": "external"
   },
   {
@@ -1043,7 +1043,7 @@
    "side": "internal"
   },
   {
-   "address": "/external/files",
+   "address": "/e/files",
    "side": "external"
   },
   {
@@ -1051,7 +1051,7 @@
    "side": "internal"
   },
   {
-   "address": "/external/jobs",
+   "address": "/e/jobs",
    "side": "external"
   },
   {
@@ -1059,7 +1059,7 @@
    "side": "internal"
   },
   {
-   "address": "/external/booking",
+   "address": "/e/booking",
    "side": "external"
   },
   {
@@ -1067,7 +1067,7 @@
    "side": "internal"
   },
   {
-   "address": "/external/business/calendar",
+   "address": "/e/business/calendar",
    "side": "external"
   },
   {
@@ -1075,7 +1075,7 @@
    "side": "internal"
   },
   {
-   "address": "/external/business/contacts",
+   "address": "/e/business/contacts",
    "side": "external"
   },
   {
@@ -1083,7 +1083,7 @@
    "side": "internal"
   },
   {
-   "address": "/external/business/recycle-bin",
+   "address": "/e/business/recycle-bin",
    "side": "external"
   },
   {
@@ -1091,7 +1091,7 @@
    "side": "internal"
   },
   {
-   "address": "/external/business/audit",
+   "address": "/e/business/audit",
    "side": "external"
   },
   {
@@ -1099,7 +1099,7 @@
    "side": "internal"
   },
   {
-   "address": "/external/business/settings/consents",
+   "address": "/e/business/settings/consents",
    "side": "external"
   },
   {
@@ -1107,7 +1107,7 @@
    "side": "internal"
   },
   {
-   "address": "/external/business/settings/test-copy",
+   "address": "/e/business/settings/test-copy",
    "side": "external"
   },
   {
@@ -1115,7 +1115,7 @@
    "side": "internal"
   },
   {
-   "address": "/external/business/settings/suggestions",
+   "address": "/e/business/settings/suggestions",
    "side": "external"
   },
   {
@@ -1123,7 +1123,7 @@
    "side": "internal"
   },
   {
-   "address": "/external/business/team-inbox",
+   "address": "/e/business/team-inbox",
    "side": "external"
   },
   {
@@ -1131,7 +1131,7 @@
    "side": "internal"
   },
   {
-   "address": "/external/business/urgent-messages",
+   "address": "/e/business/urgent-messages",
    "side": "external"
   },
   {
@@ -1139,7 +1139,7 @@
    "side": "internal"
   },
   {
-   "address": "/external/business/message-results",
+   "address": "/e/business/message-results",
    "side": "external"
   },
   {
@@ -1147,7 +1147,7 @@
    "side": "internal"
   },
   {
-   "address": "/external/business/settings/forward-by-email",
+   "address": "/e/business/settings/forward-by-email",
    "side": "external"
   },
   {
@@ -1155,7 +1155,7 @@
    "side": "internal"
   },
   {
-   "address": "/external/business/settings/message-wording",
+   "address": "/e/business/settings/message-wording",
    "side": "external"
   },
   {
@@ -1167,11 +1167,11 @@
    "side": "internal"
   },
   {
-   "address": "/external/cctv",
+   "address": "/e/cctv",
    "side": "external"
   },
   {
-   "address": "/external/gate",
+   "address": "/e/gate",
    "side": "external"
   },
   {
@@ -1183,7 +1183,7 @@
    "side": "internal"
   },
   {
-   "address": "/external/developers",
+   "address": "/e/developers",
    "side": "external"
   },
   {
@@ -1199,15 +1199,15 @@
    "side": "internal"
   },
   {
-   "address": "/external/motion/jobs",
+   "address": "/e/motion/jobs",
    "side": "external"
   },
   {
-   "address": "/external/motion/checks",
+   "address": "/e/motion/checks",
    "side": "external"
   },
   {
-   "address": "/external/motion/checks/new",
+   "address": "/e/motion/checks/new",
    "side": "external"
   },
   {
@@ -1223,15 +1223,15 @@
    "side": "internal"
   },
   {
-   "address": "/external/check",
+   "address": "/e/check",
    "side": "external"
   },
   {
-   "address": "/external/search-research",
+   "address": "/e/search-research",
    "side": "external"
   },
   {
-   "address": "/external/support-desk",
+   "address": "/e/support-desk",
    "side": "external"
   },
   {
@@ -1239,7 +1239,7 @@
    "side": "internal"
   },
   {
-   "address": "/external/map",
+   "address": "/e/map",
    "side": "external"
   },
   {
@@ -1247,7 +1247,7 @@
    "side": "internal"
   },
   {
-   "address": "/external/business/orders",
+   "address": "/e/business/orders",
    "side": "external"
   },
   {
@@ -1347,7 +1347,7 @@
    "side": "internal"
   },
   {
-   "address": "/external/business/public-page",
+   "address": "/e/business/public-page",
    "side": "external"
   },
   {
@@ -1383,7 +1383,7 @@
    "side": "internal"
   },
   {
-   "address": "/external/business/apps",
+   "address": "/e/business/apps",
    "side": "external"
   },
   {
@@ -1391,7 +1391,7 @@
    "side": "internal"
   },
   {
-   "address": "/external/business/settings/work-apps",
+   "address": "/e/business/settings/work-apps",
    "side": "external"
   },
   {
@@ -1399,7 +1399,7 @@
    "side": "internal"
   },
   {
-   "address": "/external/business/settings/passes",
+   "address": "/e/business/settings/passes",
    "side": "external"
   },
   {
@@ -1459,7 +1459,7 @@
    "side": "internal"
   },
   {
-   "address": "/external/gate/desk",
+   "address": "/e/gate/desk",
    "side": "external"
   },
   {
@@ -1475,7 +1475,7 @@
    "side": "internal"
   },
   {
-   "address": "/external/assistant/chat",
+   "address": "/e/assistant/chat",
    "side": "external"
   },
   {
@@ -1483,15 +1483,43 @@
    "side": "internal"
   },
   {
-   "address": "/external",
+   "address": "/e",
    "side": "external"
+  },
+  {
+   "address": "/events",
+   "side": "internal"
   },
   {
    "address": "/externality",
    "side": "internal"
   },
   {
+   "address": "/external",
+   "side": "external"
+  },
+  {
    "address": "/external/pos?view=all",
+   "side": "external"
+  },
+  {
+   "address": "/ext/pos",
+   "side": "external"
+  },
+  {
+   "address": "/extra",
+   "side": "internal"
+  },
+  {
+   "address": "app.lynkomni.com/external/chat",
+   "side": "external"
+  },
+  {
+   "address": "app.lynkomni.com/ext",
+   "side": "external"
+  },
+  {
+   "address": "/e/pos?view=all",
    "side": "external"
   },
   {
@@ -1551,7 +1579,7 @@
    "side": "internal"
   },
   {
-   "address": "app.lynkomni.com/external/business",
+   "address": "app.lynkomni.com/e/business",
    "side": "external"
   },
   {
@@ -1861,223 +1889,223 @@
    "kind": "shared"
   },
   {
-   "path": "/external/business",
+   "path": "/e/business",
    "kind": "mirrored"
   },
   {
-   "path": "/external/academy",
+   "path": "/e/academy",
    "kind": "mirrored"
   },
   {
-   "path": "/external/pos",
+   "path": "/e/pos",
    "kind": "mirrored"
   },
   {
-   "path": "/external/pos/sales",
+   "path": "/e/pos/sales",
    "kind": "mirrored"
   },
   {
-   "path": "/external/services",
+   "path": "/e/services",
    "kind": "mirrored"
   },
   {
-   "path": "/external/stock/marketplace",
+   "path": "/e/stock/marketplace",
    "kind": "mirrored"
   },
   {
-   "path": "/external/stock/purchase-orders",
+   "path": "/e/stock/purchase-orders",
    "kind": "mirrored"
   },
   {
-   "path": "/external/stock/products/new",
+   "path": "/e/stock/products/new",
    "kind": "mirrored"
   },
   {
-   "path": "/external/stock/products/{product_id}",
+   "path": "/e/stock/products/{product_id}",
    "kind": "mirrored"
   },
   {
-   "path": "/external/accounting",
+   "path": "/e/accounting",
    "kind": "mirrored"
   },
   {
-   "path": "/external/accounting/payroll",
+   "path": "/e/accounting/payroll",
    "kind": "mirrored"
   },
   {
-   "path": "/external/accounting/tax/returns",
+   "path": "/e/accounting/tax/returns",
    "kind": "mirrored"
   },
   {
-   "path": "/external/invoicing",
+   "path": "/e/invoicing",
    "kind": "mirrored"
   },
   {
-   "path": "/external/invoicing/recurring",
+   "path": "/e/invoicing/recurring",
    "kind": "mirrored"
   },
   {
-   "path": "/external/invoicing/get-paid-early",
+   "path": "/e/invoicing/get-paid-early",
    "kind": "mirrored"
   },
   {
-   "path": "/external/crm",
+   "path": "/e/crm",
    "kind": "mirrored"
   },
   {
-   "path": "/external/crm/reviews",
+   "path": "/e/crm/reviews",
    "kind": "mirrored"
   },
   {
-   "path": "/external/crm/returns",
+   "path": "/e/crm/returns",
    "kind": "mirrored"
   },
   {
-   "path": "/external/crm/warranties",
+   "path": "/e/crm/warranties",
    "kind": "mirrored"
   },
   {
-   "path": "/external/clients",
+   "path": "/e/clients",
    "kind": "mirrored"
   },
   {
-   "path": "/external/analytics",
+   "path": "/e/analytics",
    "kind": "mirrored"
   },
   {
-   "path": "/external/analytics/sell-through",
+   "path": "/e/analytics/sell-through",
    "kind": "mirrored"
   },
   {
-   "path": "/external/chat",
+   "path": "/e/chat",
    "kind": "mirrored"
   },
   {
-   "path": "/external/chat/{LOCNV}",
+   "path": "/e/chat/{LOCNV}",
    "kind": "mirrored"
   },
   {
-   "path": "/external/deliveries",
+   "path": "/e/deliveries",
    "kind": "mirrored"
   },
   {
-   "path": "/external/deliveries/{LODLV}",
+   "path": "/e/deliveries/{LODLV}",
    "kind": "mirrored"
   },
   {
-   "path": "/external/business/money",
+   "path": "/e/business/money",
    "kind": "mirrored"
   },
   {
-   "path": "/external/business/pay-links",
+   "path": "/e/business/pay-links",
    "kind": "mirrored"
   },
   {
-   "path": "/external/business/recovery",
+   "path": "/e/business/recovery",
    "kind": "mirrored"
   },
   {
-   "path": "/external/cards",
+   "path": "/e/cards",
    "kind": "mirrored"
   },
   {
-   "path": "/external/marketing",
+   "path": "/e/marketing",
    "kind": "mirrored"
   },
   {
-   "path": "/external/marketing/promotions",
+   "path": "/e/marketing/promotions",
    "kind": "mirrored"
   },
   {
-   "path": "/external/marketing/campaigns",
+   "path": "/e/marketing/campaigns",
    "kind": "mirrored"
   },
   {
-   "path": "/external/loyalty",
+   "path": "/e/loyalty",
    "kind": "mirrored"
   },
   {
-   "path": "/external/assistant",
+   "path": "/e/assistant",
    "kind": "mirrored"
   },
   {
-   "path": "/external/business/automations",
+   "path": "/e/business/automations",
    "kind": "mirrored"
   },
   {
-   "path": "/external/business/automations/history",
+   "path": "/e/business/automations/history",
    "kind": "mirrored"
   },
   {
-   "path": "/external/business/plans",
+   "path": "/e/business/plans",
    "kind": "mirrored"
   },
   {
-   "path": "/external/business/team",
+   "path": "/e/business/team",
    "kind": "mirrored"
   },
   {
-   "path": "/external/business/settings",
+   "path": "/e/business/settings",
    "kind": "mirrored"
   },
   {
-   "path": "/external/business/settings/data-sharing",
+   "path": "/e/business/settings/data-sharing",
    "kind": "mirrored"
   },
   {
-   "path": "/external/academy/listings",
+   "path": "/e/academy/listings",
    "kind": "storefront_only"
   },
   {
-   "path": "/external/academy/listings/new",
+   "path": "/e/academy/listings/new",
    "kind": "storefront_only"
   },
   {
-   "path": "/external/academy/listings/{LOLST}",
+   "path": "/e/academy/listings/{LOLST}",
    "kind": "storefront_only"
   },
   {
-   "path": "/external/pos/listings",
+   "path": "/e/pos/listings",
    "kind": "storefront_only"
   },
   {
-   "path": "/external/pos/listings/new",
+   "path": "/e/pos/listings/new",
    "kind": "storefront_only"
   },
   {
-   "path": "/external/pos/listings/{LOLST}",
+   "path": "/e/pos/listings/{LOLST}",
    "kind": "storefront_only"
   },
   {
-   "path": "/external/services/listings",
+   "path": "/e/services/listings",
    "kind": "storefront_only"
   },
   {
-   "path": "/external/services/listings/new",
+   "path": "/e/services/listings/new",
    "kind": "storefront_only"
   },
   {
-   "path": "/external/services/listings/{LOLST}",
+   "path": "/e/services/listings/{LOLST}",
    "kind": "storefront_only"
   },
   {
-   "path": "/external/stock/listings",
+   "path": "/e/stock/listings",
    "kind": "storefront_only"
   },
   {
-   "path": "/external/stock/listings/new",
+   "path": "/e/stock/listings/new",
    "kind": "storefront_only"
   },
   {
-   "path": "/external/stock/listings/{LOLST}",
+   "path": "/e/stock/listings/{LOLST}",
    "kind": "storefront_only"
   },
   {
-   "path": "/external/business/money/payouts",
+   "path": "/e/business/money/payouts",
    "kind": "storefront_only"
   },
   {
-   "path": "/external/support",
+   "path": "/e/support",
    "kind": "storefront_only"
   },
   {
@@ -2197,91 +2225,91 @@
    "kind": "workspace_only"
   },
   {
-   "path": "/external/tracking",
+   "path": "/e/tracking",
    "kind": "mirrored"
   },
   {
-   "path": "/external/tracking/shipments",
+   "path": "/e/tracking/shipments",
    "kind": "mirrored"
   },
   {
-   "path": "/external/tracking/shipments/new",
+   "path": "/e/tracking/shipments/new",
    "kind": "mirrored"
   },
   {
-   "path": "/external/tracking/shipments/{LOSHP}",
+   "path": "/e/tracking/shipments/{LOSHP}",
    "kind": "mirrored"
   },
   {
-   "path": "/external/tracking/deliveries",
+   "path": "/e/tracking/deliveries",
    "kind": "mirrored"
   },
   {
-   "path": "/external/tracking/returns",
+   "path": "/e/tracking/returns",
    "kind": "mirrored"
   },
   {
-   "path": "/external/tracking/exceptions",
+   "path": "/e/tracking/exceptions",
    "kind": "mirrored"
   },
   {
-   "path": "/external/tracking/pickup-points",
+   "path": "/e/tracking/pickup-points",
    "kind": "mirrored"
   },
   {
-   "path": "/external/motion",
+   "path": "/e/motion",
    "kind": "mirrored"
   },
   {
-   "path": "/external/motion/land",
+   "path": "/e/motion/land",
    "kind": "mirrored"
   },
   {
-   "path": "/external/motion/sea",
+   "path": "/e/motion/sea",
    "kind": "mirrored"
   },
   {
-   "path": "/external/motion/air",
+   "path": "/e/motion/air",
    "kind": "mirrored"
   },
   {
-   "path": "/external/motion/map",
+   "path": "/e/motion/map",
    "kind": "mirrored"
   },
   {
-   "path": "/external/motion/places",
+   "path": "/e/motion/places",
    "kind": "mirrored"
   },
   {
-   "path": "/external/motion/routes",
+   "path": "/e/motion/routes",
    "kind": "mirrored"
   },
   {
-   "path": "/external/motion/drivers",
+   "path": "/e/motion/drivers",
    "kind": "mirrored"
   },
   {
-   "path": "/external/motion/trips",
+   "path": "/e/motion/trips",
    "kind": "mirrored"
   },
   {
-   "path": "/external/motion/trips/{LOTRP}",
+   "path": "/e/motion/trips/{LOTRP}",
    "kind": "mirrored"
   },
   {
-   "path": "/external/motion/zones",
+   "path": "/e/motion/zones",
    "kind": "mirrored"
   },
   {
-   "path": "/external/protection",
+   "path": "/e/protection",
    "kind": "mirrored"
   },
   {
-   "path": "/external/guard",
+   "path": "/e/guard",
    "kind": "mirrored"
   },
   {
-   "path": "/external/guard/rentals",
+   "path": "/e/guard/rentals",
    "kind": "mirrored"
   },
   {
@@ -2453,63 +2481,63 @@
    "kind": "workspace_only"
   },
   {
-   "path": "/external/attendance",
+   "path": "/e/attendance",
    "kind": "mirrored"
   },
   {
-   "path": "/external/attendance/events",
+   "path": "/e/attendance/events",
    "kind": "mirrored"
   },
   {
-   "path": "/external/attendance/reports",
+   "path": "/e/attendance/reports",
    "kind": "mirrored"
   },
   {
-   "path": "/external/queue",
+   "path": "/e/queue",
    "kind": "mirrored"
   },
   {
-   "path": "/external/queue/appointments",
+   "path": "/e/queue/appointments",
    "kind": "mirrored"
   },
   {
-   "path": "/external/queue/reports",
+   "path": "/e/queue/reports",
    "kind": "mirrored"
   },
   {
-   "path": "/external/survey",
+   "path": "/e/survey",
    "kind": "mirrored"
   },
   {
-   "path": "/external/survey/surveys",
+   "path": "/e/survey/surveys",
    "kind": "mirrored"
   },
   {
-   "path": "/external/survey/surveys/new",
+   "path": "/e/survey/surveys/new",
    "kind": "mirrored"
   },
   {
-   "path": "/external/survey/surveys/{LOSRV}",
+   "path": "/e/survey/surveys/{LOSRV}",
    "kind": "mirrored"
   },
   {
-   "path": "/external/survey/results",
+   "path": "/e/survey/results",
    "kind": "mirrored"
   },
   {
-   "path": "/external/survey/results/{LOSRV}",
+   "path": "/e/survey/results/{LOSRV}",
    "kind": "mirrored"
   },
   {
-   "path": "/external/survey/reports",
+   "path": "/e/survey/reports",
    "kind": "mirrored"
   },
   {
-   "path": "/external/survey/panel",
+   "path": "/e/survey/panel",
    "kind": "storefront_only"
   },
   {
-   "path": "/external/queue/public-page",
+   "path": "/e/queue/public-page",
    "kind": "storefront_only"
   },
   {
@@ -2537,11 +2565,11 @@
    "kind": "shared"
   },
   {
-   "path": "/external/business/emulators",
+   "path": "/e/business/emulators",
    "kind": "mirrored"
   },
   {
-   "path": "/external/pos/emulators",
+   "path": "/e/pos/emulators",
    "kind": "mirrored"
   },
   {
@@ -2549,11 +2577,11 @@
    "kind": "mirrored"
   },
   {
-   "path": "/external/exchange",
+   "path": "/e/exchange",
    "kind": "mirrored"
   },
   {
-   "path": "/external/betting",
+   "path": "/e/betting",
    "kind": "mirrored"
   },
   {
@@ -2561,7 +2589,7 @@
    "kind": "mirrored"
   },
   {
-   "path": "/external/voting",
+   "path": "/e/voting",
    "kind": "mirrored"
   },
   {
@@ -2569,7 +2597,7 @@
    "kind": "mirrored"
   },
   {
-   "path": "/external/hr",
+   "path": "/e/hr",
    "kind": "mirrored"
   },
   {
@@ -2577,7 +2605,7 @@
    "kind": "mirrored"
   },
   {
-   "path": "/external/project",
+   "path": "/e/project",
    "kind": "mirrored"
   },
   {
@@ -2585,7 +2613,7 @@
    "kind": "mirrored"
   },
   {
-   "path": "/external/school",
+   "path": "/e/school",
    "kind": "mirrored"
   },
   {
@@ -2593,7 +2621,7 @@
    "kind": "mirrored"
   },
   {
-   "path": "/external/property",
+   "path": "/e/property",
    "kind": "mirrored"
   },
   {
@@ -2601,7 +2629,7 @@
    "kind": "mirrored"
   },
   {
-   "path": "/external/files",
+   "path": "/e/files",
    "kind": "mirrored"
   },
   {
@@ -2609,7 +2637,7 @@
    "kind": "mirrored"
   },
   {
-   "path": "/external/jobs",
+   "path": "/e/jobs",
    "kind": "mirrored"
   },
   {
@@ -2617,7 +2645,7 @@
    "kind": "mirrored"
   },
   {
-   "path": "/external/booking",
+   "path": "/e/booking",
    "kind": "mirrored"
   },
   {
@@ -2625,7 +2653,7 @@
    "kind": "mirrored"
   },
   {
-   "path": "/external/business/calendar",
+   "path": "/e/business/calendar",
    "kind": "mirrored"
   },
   {
@@ -2633,7 +2661,7 @@
    "kind": "mirrored"
   },
   {
-   "path": "/external/business/contacts",
+   "path": "/e/business/contacts",
    "kind": "mirrored"
   },
   {
@@ -2641,7 +2669,7 @@
    "kind": "mirrored"
   },
   {
-   "path": "/external/business/recycle-bin",
+   "path": "/e/business/recycle-bin",
    "kind": "mirrored"
   },
   {
@@ -2649,7 +2677,7 @@
    "kind": "mirrored"
   },
   {
-   "path": "/external/business/audit",
+   "path": "/e/business/audit",
    "kind": "mirrored"
   },
   {
@@ -2657,7 +2685,7 @@
    "kind": "mirrored"
   },
   {
-   "path": "/external/business/settings/consents",
+   "path": "/e/business/settings/consents",
    "kind": "mirrored"
   },
   {
@@ -2665,7 +2693,7 @@
    "kind": "mirrored"
   },
   {
-   "path": "/external/business/settings/test-copy",
+   "path": "/e/business/settings/test-copy",
    "kind": "mirrored"
   },
   {
@@ -2673,7 +2701,7 @@
    "kind": "mirrored"
   },
   {
-   "path": "/external/business/settings/suggestions",
+   "path": "/e/business/settings/suggestions",
    "kind": "mirrored"
   },
   {
@@ -2681,7 +2709,7 @@
    "kind": "mirrored"
   },
   {
-   "path": "/external/business/team-inbox",
+   "path": "/e/business/team-inbox",
    "kind": "mirrored"
   },
   {
@@ -2689,7 +2717,7 @@
    "kind": "mirrored"
   },
   {
-   "path": "/external/business/urgent-messages",
+   "path": "/e/business/urgent-messages",
    "kind": "mirrored"
   },
   {
@@ -2697,7 +2725,7 @@
    "kind": "mirrored"
   },
   {
-   "path": "/external/business/message-results",
+   "path": "/e/business/message-results",
    "kind": "mirrored"
   },
   {
@@ -2705,7 +2733,7 @@
    "kind": "mirrored"
   },
   {
-   "path": "/external/business/settings/forward-by-email",
+   "path": "/e/business/settings/forward-by-email",
    "kind": "mirrored"
   },
   {
@@ -2713,7 +2741,7 @@
    "kind": "mirrored"
   },
   {
-   "path": "/external/business/settings/message-wording",
+   "path": "/e/business/settings/message-wording",
    "kind": "mirrored"
   },
   {
@@ -2725,11 +2753,11 @@
    "kind": "mirrored"
   },
   {
-   "path": "/external/cctv",
+   "path": "/e/cctv",
    "kind": "mirrored"
   },
   {
-   "path": "/external/gate",
+   "path": "/e/gate",
    "kind": "mirrored"
   },
   {
@@ -2741,7 +2769,7 @@
    "kind": "mirrored"
   },
   {
-   "path": "/external/developers",
+   "path": "/e/developers",
    "kind": "mirrored"
   },
   {
@@ -2757,15 +2785,15 @@
    "kind": "mirrored"
   },
   {
-   "path": "/external/motion/jobs",
+   "path": "/e/motion/jobs",
    "kind": "mirrored"
   },
   {
-   "path": "/external/motion/checks",
+   "path": "/e/motion/checks",
    "kind": "mirrored"
   },
   {
-   "path": "/external/motion/checks/new",
+   "path": "/e/motion/checks/new",
    "kind": "mirrored"
   },
   {
@@ -2781,15 +2809,15 @@
    "kind": "mirrored"
   },
   {
-   "path": "/external/check",
+   "path": "/e/check",
    "kind": "mirrored"
   },
   {
-   "path": "/external/search-research",
+   "path": "/e/search-research",
    "kind": "mirrored"
   },
   {
-   "path": "/external/support-desk",
+   "path": "/e/support-desk",
    "kind": "mirrored"
   },
   {
@@ -2797,7 +2825,7 @@
    "kind": "mirrored"
   },
   {
-   "path": "/external/map",
+   "path": "/e/map",
    "kind": "mirrored"
   },
   {
@@ -2805,7 +2833,7 @@
    "kind": "workspace_only"
   },
   {
-   "path": "/external/business/orders",
+   "path": "/e/business/orders",
    "kind": "storefront_only"
   },
   {
@@ -2905,7 +2933,7 @@
    "kind": "workspace_only"
   },
   {
-   "path": "/external/business/public-page",
+   "path": "/e/business/public-page",
    "kind": "storefront_only"
   },
   {
@@ -2941,7 +2969,7 @@
    "kind": "mirrored"
   },
   {
-   "path": "/external/business/apps",
+   "path": "/e/business/apps",
    "kind": "mirrored"
   },
   {
@@ -2949,7 +2977,7 @@
    "kind": "mirrored"
   },
   {
-   "path": "/external/business/settings/work-apps",
+   "path": "/e/business/settings/work-apps",
    "kind": "mirrored"
   },
   {
@@ -2957,7 +2985,7 @@
    "kind": "mirrored"
   },
   {
-   "path": "/external/business/settings/passes",
+   "path": "/e/business/settings/passes",
    "kind": "mirrored"
   },
   {
@@ -3017,7 +3045,7 @@
    "kind": "workspace_only"
   },
   {
-   "path": "/external/gate/desk",
+   "path": "/e/gate/desk",
    "kind": "storefront_only"
   },
   {
@@ -3033,466 +3061,572 @@
    "kind": "mirrored"
   },
   {
-   "path": "/external/assistant/chat",
+   "path": "/e/assistant/chat",
    "kind": "mirrored"
   }
  ],
  "twins": [
   {
    "workspace": "/business",
-   "storefront": "/external/business"
+   "storefront": "/e/business"
   },
   {
    "workspace": "/academy",
-   "storefront": "/external/academy"
+   "storefront": "/e/academy"
   },
   {
    "workspace": "/pos",
-   "storefront": "/external/pos"
+   "storefront": "/e/pos"
   },
   {
    "workspace": "/pos/sales",
-   "storefront": "/external/pos/sales"
+   "storefront": "/e/pos/sales"
   },
   {
    "workspace": "/services",
-   "storefront": "/external/services"
+   "storefront": "/e/services"
   },
   {
    "workspace": "/stock/marketplace",
-   "storefront": "/external/stock/marketplace"
+   "storefront": "/e/stock/marketplace"
   },
   {
    "workspace": "/stock/purchase-orders",
-   "storefront": "/external/stock/purchase-orders"
+   "storefront": "/e/stock/purchase-orders"
   },
   {
    "workspace": "/stock/products/new",
-   "storefront": "/external/stock/products/new"
+   "storefront": "/e/stock/products/new"
   },
   {
    "workspace": "/stock/products/{product_id}",
-   "storefront": "/external/stock/products/{product_id}"
+   "storefront": "/e/stock/products/{product_id}"
   },
   {
    "workspace": "/accounting",
-   "storefront": "/external/accounting"
+   "storefront": "/e/accounting"
   },
   {
    "workspace": "/accounting/payroll",
-   "storefront": "/external/accounting/payroll"
+   "storefront": "/e/accounting/payroll"
   },
   {
    "workspace": "/accounting/tax/returns",
-   "storefront": "/external/accounting/tax/returns"
+   "storefront": "/e/accounting/tax/returns"
   },
   {
    "workspace": "/invoicing",
-   "storefront": "/external/invoicing"
+   "storefront": "/e/invoicing"
   },
   {
    "workspace": "/invoicing/recurring",
-   "storefront": "/external/invoicing/recurring"
+   "storefront": "/e/invoicing/recurring"
   },
   {
    "workspace": "/invoicing/get-paid-early",
-   "storefront": "/external/invoicing/get-paid-early"
+   "storefront": "/e/invoicing/get-paid-early"
   },
   {
    "workspace": "/crm",
-   "storefront": "/external/crm"
+   "storefront": "/e/crm"
   },
   {
    "workspace": "/crm/reviews",
-   "storefront": "/external/crm/reviews"
+   "storefront": "/e/crm/reviews"
   },
   {
    "workspace": "/crm/returns",
-   "storefront": "/external/crm/returns"
+   "storefront": "/e/crm/returns"
   },
   {
    "workspace": "/crm/warranties",
-   "storefront": "/external/crm/warranties"
+   "storefront": "/e/crm/warranties"
   },
   {
    "workspace": "/clients",
-   "storefront": "/external/clients"
+   "storefront": "/e/clients"
   },
   {
    "workspace": "/analytics",
-   "storefront": "/external/analytics"
+   "storefront": "/e/analytics"
   },
   {
    "workspace": "/analytics/sell-through",
-   "storefront": "/external/analytics/sell-through"
+   "storefront": "/e/analytics/sell-through"
   },
   {
    "workspace": "/chat",
-   "storefront": "/external/chat"
+   "storefront": "/e/chat"
   },
   {
    "workspace": "/chat/{LOCNV}",
-   "storefront": "/external/chat/{LOCNV}"
+   "storefront": "/e/chat/{LOCNV}"
   },
   {
    "workspace": "/deliveries",
-   "storefront": "/external/deliveries"
+   "storefront": "/e/deliveries"
   },
   {
    "workspace": "/deliveries/{LODLV}",
-   "storefront": "/external/deliveries/{LODLV}"
+   "storefront": "/e/deliveries/{LODLV}"
   },
   {
    "workspace": "/business/money",
-   "storefront": "/external/business/money"
+   "storefront": "/e/business/money"
   },
   {
    "workspace": "/business/pay-links",
-   "storefront": "/external/business/pay-links"
+   "storefront": "/e/business/pay-links"
   },
   {
    "workspace": "/business/recovery",
-   "storefront": "/external/business/recovery"
+   "storefront": "/e/business/recovery"
   },
   {
    "workspace": "/cards",
-   "storefront": "/external/cards"
+   "storefront": "/e/cards"
   },
   {
    "workspace": "/marketing",
-   "storefront": "/external/marketing"
+   "storefront": "/e/marketing"
   },
   {
    "workspace": "/marketing/promotions",
-   "storefront": "/external/marketing/promotions"
+   "storefront": "/e/marketing/promotions"
   },
   {
    "workspace": "/marketing/campaigns",
-   "storefront": "/external/marketing/campaigns"
+   "storefront": "/e/marketing/campaigns"
   },
   {
    "workspace": "/loyalty",
-   "storefront": "/external/loyalty"
+   "storefront": "/e/loyalty"
   },
   {
    "workspace": "/assistant",
-   "storefront": "/external/assistant"
+   "storefront": "/e/assistant"
   },
   {
    "workspace": "/business/apps",
-   "storefront": "/external/business/apps"
+   "storefront": "/e/business/apps"
   },
   {
    "workspace": "/business/automations",
-   "storefront": "/external/business/automations"
+   "storefront": "/e/business/automations"
   },
   {
    "workspace": "/business/automations/history",
-   "storefront": "/external/business/automations/history"
+   "storefront": "/e/business/automations/history"
   },
   {
    "workspace": "/business/plans",
-   "storefront": "/external/business/plans"
+   "storefront": "/e/business/plans"
   },
   {
    "workspace": "/business/team",
-   "storefront": "/external/business/team"
+   "storefront": "/e/business/team"
   },
   {
    "workspace": "/business/settings",
-   "storefront": "/external/business/settings"
+   "storefront": "/e/business/settings"
   },
   {
    "workspace": "/business/settings/data-sharing",
-   "storefront": "/external/business/settings/data-sharing"
+   "storefront": "/e/business/settings/data-sharing"
   },
   {
    "workspace": "/tracking",
-   "storefront": "/external/tracking"
+   "storefront": "/e/tracking"
   },
   {
    "workspace": "/tracking/shipments",
-   "storefront": "/external/tracking/shipments"
+   "storefront": "/e/tracking/shipments"
   },
   {
    "workspace": "/tracking/shipments/new",
-   "storefront": "/external/tracking/shipments/new"
+   "storefront": "/e/tracking/shipments/new"
   },
   {
    "workspace": "/tracking/shipments/{LOSHP}",
-   "storefront": "/external/tracking/shipments/{LOSHP}"
+   "storefront": "/e/tracking/shipments/{LOSHP}"
   },
   {
    "workspace": "/tracking/deliveries",
-   "storefront": "/external/tracking/deliveries"
+   "storefront": "/e/tracking/deliveries"
   },
   {
    "workspace": "/tracking/returns",
-   "storefront": "/external/tracking/returns"
+   "storefront": "/e/tracking/returns"
   },
   {
    "workspace": "/tracking/exceptions",
-   "storefront": "/external/tracking/exceptions"
+   "storefront": "/e/tracking/exceptions"
   },
   {
    "workspace": "/tracking/pickup-points",
-   "storefront": "/external/tracking/pickup-points"
+   "storefront": "/e/tracking/pickup-points"
   },
   {
    "workspace": "/motion",
-   "storefront": "/external/motion"
+   "storefront": "/e/motion"
   },
   {
    "workspace": "/motion/land",
-   "storefront": "/external/motion/land"
+   "storefront": "/e/motion/land"
   },
   {
    "workspace": "/motion/sea",
-   "storefront": "/external/motion/sea"
+   "storefront": "/e/motion/sea"
   },
   {
    "workspace": "/motion/air",
-   "storefront": "/external/motion/air"
+   "storefront": "/e/motion/air"
   },
   {
    "workspace": "/motion/map",
-   "storefront": "/external/motion/map"
+   "storefront": "/e/motion/map"
   },
   {
    "workspace": "/motion/places",
-   "storefront": "/external/motion/places"
+   "storefront": "/e/motion/places"
   },
   {
    "workspace": "/motion/routes",
-   "storefront": "/external/motion/routes"
+   "storefront": "/e/motion/routes"
   },
   {
    "workspace": "/motion/drivers",
-   "storefront": "/external/motion/drivers"
+   "storefront": "/e/motion/drivers"
   },
   {
    "workspace": "/motion/trips",
-   "storefront": "/external/motion/trips"
+   "storefront": "/e/motion/trips"
   },
   {
    "workspace": "/motion/trips/{LOTRP}",
-   "storefront": "/external/motion/trips/{LOTRP}"
+   "storefront": "/e/motion/trips/{LOTRP}"
   },
   {
    "workspace": "/motion/zones",
-   "storefront": "/external/motion/zones"
+   "storefront": "/e/motion/zones"
   },
   {
    "workspace": "/protection",
-   "storefront": "/external/protection"
+   "storefront": "/e/protection"
   },
   {
    "workspace": "/guard",
-   "storefront": "/external/guard"
+   "storefront": "/e/guard"
   },
   {
    "workspace": "/guard/rentals",
-   "storefront": "/external/guard/rentals"
+   "storefront": "/e/guard/rentals"
   },
   {
    "workspace": "/attendance",
-   "storefront": "/external/attendance"
+   "storefront": "/e/attendance"
   },
   {
    "workspace": "/attendance/events",
-   "storefront": "/external/attendance/events"
+   "storefront": "/e/attendance/events"
   },
   {
    "workspace": "/attendance/reports",
-   "storefront": "/external/attendance/reports"
+   "storefront": "/e/attendance/reports"
   },
   {
    "workspace": "/queue",
-   "storefront": "/external/queue"
+   "storefront": "/e/queue"
   },
   {
    "workspace": "/queue/appointments",
-   "storefront": "/external/queue/appointments"
+   "storefront": "/e/queue/appointments"
   },
   {
    "workspace": "/queue/reports",
-   "storefront": "/external/queue/reports"
+   "storefront": "/e/queue/reports"
   },
   {
    "workspace": "/survey",
-   "storefront": "/external/survey"
+   "storefront": "/e/survey"
   },
   {
    "workspace": "/survey/surveys",
-   "storefront": "/external/survey/surveys"
+   "storefront": "/e/survey/surveys"
   },
   {
    "workspace": "/survey/surveys/new",
-   "storefront": "/external/survey/surveys/new"
+   "storefront": "/e/survey/surveys/new"
   },
   {
    "workspace": "/survey/surveys/{LOSRV}",
-   "storefront": "/external/survey/surveys/{LOSRV}"
+   "storefront": "/e/survey/surveys/{LOSRV}"
   },
   {
    "workspace": "/survey/results",
-   "storefront": "/external/survey/results"
+   "storefront": "/e/survey/results"
   },
   {
    "workspace": "/survey/results/{LOSRV}",
-   "storefront": "/external/survey/results/{LOSRV}"
+   "storefront": "/e/survey/results/{LOSRV}"
   },
   {
    "workspace": "/survey/reports",
-   "storefront": "/external/survey/reports"
+   "storefront": "/e/survey/reports"
   },
   {
    "workspace": "/business/emulators",
-   "storefront": "/external/business/emulators"
+   "storefront": "/e/business/emulators"
   },
   {
    "workspace": "/pos/emulators",
-   "storefront": "/external/pos/emulators"
+   "storefront": "/e/pos/emulators"
   },
   {
    "workspace": "/exchange",
-   "storefront": "/external/exchange"
+   "storefront": "/e/exchange"
   },
   {
    "workspace": "/voting",
-   "storefront": "/external/voting"
+   "storefront": "/e/voting"
   },
   {
    "workspace": "/hr",
-   "storefront": "/external/hr"
+   "storefront": "/e/hr"
   },
   {
    "workspace": "/project",
-   "storefront": "/external/project"
+   "storefront": "/e/project"
   },
   {
    "workspace": "/school",
-   "storefront": "/external/school"
+   "storefront": "/e/school"
   },
   {
    "workspace": "/property",
-   "storefront": "/external/property"
+   "storefront": "/e/property"
   },
   {
    "workspace": "/files",
-   "storefront": "/external/files"
+   "storefront": "/e/files"
   },
   {
    "workspace": "/jobs",
-   "storefront": "/external/jobs"
+   "storefront": "/e/jobs"
   },
   {
    "workspace": "/booking",
-   "storefront": "/external/booking"
+   "storefront": "/e/booking"
   },
   {
    "workspace": "/betting",
-   "storefront": "/external/betting"
+   "storefront": "/e/betting"
   },
   {
    "workspace": "/business/calendar",
-   "storefront": "/external/business/calendar"
+   "storefront": "/e/business/calendar"
   },
   {
    "workspace": "/business/contacts",
-   "storefront": "/external/business/contacts"
+   "storefront": "/e/business/contacts"
   },
   {
    "workspace": "/business/recycle-bin",
-   "storefront": "/external/business/recycle-bin"
+   "storefront": "/e/business/recycle-bin"
   },
   {
    "workspace": "/business/audit",
-   "storefront": "/external/business/audit"
+   "storefront": "/e/business/audit"
   },
   {
    "workspace": "/business/settings/consents",
-   "storefront": "/external/business/settings/consents"
+   "storefront": "/e/business/settings/consents"
   },
   {
    "workspace": "/business/settings/test-copy",
-   "storefront": "/external/business/settings/test-copy"
+   "storefront": "/e/business/settings/test-copy"
   },
   {
    "workspace": "/business/settings/suggestions",
-   "storefront": "/external/business/settings/suggestions"
+   "storefront": "/e/business/settings/suggestions"
   },
   {
    "workspace": "/business/team-inbox",
-   "storefront": "/external/business/team-inbox"
+   "storefront": "/e/business/team-inbox"
   },
   {
    "workspace": "/business/urgent-messages",
-   "storefront": "/external/business/urgent-messages"
+   "storefront": "/e/business/urgent-messages"
   },
   {
    "workspace": "/business/message-results",
-   "storefront": "/external/business/message-results"
+   "storefront": "/e/business/message-results"
   },
   {
    "workspace": "/business/settings/forward-by-email",
-   "storefront": "/external/business/settings/forward-by-email"
+   "storefront": "/e/business/settings/forward-by-email"
   },
   {
    "workspace": "/business/settings/message-wording",
-   "storefront": "/external/business/settings/message-wording"
+   "storefront": "/e/business/settings/message-wording"
   },
   {
    "workspace": "/cctv",
-   "storefront": "/external/cctv"
+   "storefront": "/e/cctv"
   },
   {
    "workspace": "/gate",
-   "storefront": "/external/gate"
+   "storefront": "/e/gate"
   },
   {
    "workspace": "/developers",
-   "storefront": "/external/developers"
+   "storefront": "/e/developers"
   },
   {
    "workspace": "/motion/jobs",
-   "storefront": "/external/motion/jobs"
+   "storefront": "/e/motion/jobs"
   },
   {
    "workspace": "/motion/checks",
-   "storefront": "/external/motion/checks"
+   "storefront": "/e/motion/checks"
   },
   {
    "workspace": "/motion/checks/new",
-   "storefront": "/external/motion/checks/new"
+   "storefront": "/e/motion/checks/new"
   },
   {
    "workspace": "/check",
-   "storefront": "/external/check"
+   "storefront": "/e/check"
   },
   {
    "workspace": "/support-desk",
-   "storefront": "/external/support-desk"
+   "storefront": "/e/support-desk"
   },
   {
    "workspace": "/map",
-   "storefront": "/external/map"
+   "storefront": "/e/map"
   },
   {
    "workspace": "/business/settings/work-apps",
-   "storefront": "/external/business/settings/work-apps"
+   "storefront": "/e/business/settings/work-apps"
   },
   {
    "workspace": "/business/settings/passes",
-   "storefront": "/external/business/settings/passes"
+   "storefront": "/e/business/settings/passes"
   },
   {
    "workspace": "/search-research",
-   "storefront": "/external/search-research"
+   "storefront": "/e/search-research"
   },
   {
    "workspace": "/assistant/chat",
-   "storefront": "/external/assistant/chat"
+   "storefront": "/e/assistant/chat"
+  }
+ ],
+ "moved": [
+  {
+   "path": "/external",
+   "now": "/e"
+  },
+  {
+   "path": "/external/",
+   "now": "/e"
+  },
+  {
+   "path": "/ext",
+   "now": "/e"
+  },
+  {
+   "path": "/ext/",
+   "now": "/e"
+  },
+  {
+   "path": "/external/pos",
+   "now": "/e/pos"
+  },
+  {
+   "path": "/ext/pos",
+   "now": "/e/pos"
+  },
+  {
+   "path": "/external/pos/",
+   "now": "/e/pos"
+  },
+  {
+   "path": "/external/pos/listings/{LOLST}",
+   "now": "/e/pos/listings/{LOLST}"
+  },
+  {
+   "path": "/ext/gate/desk",
+   "now": "/e/gate/desk"
+  },
+  {
+   "path": "/external/pos?view=all",
+   "now": "/e/pos?view=all"
+  },
+  {
+   "path": "/ext/chat/{LOCNV}#last",
+   "now": "/e/chat/{LOCNV}#last"
+  },
+  {
+   "path": "/external?from=mail",
+   "now": "/e?from=mail"
+  },
+  {
+   "path": "/external/sell/sales",
+   "now": "/e/pos/sales"
+  },
+  {
+   "path": "/ext/business/growth/promotions?view=live",
+   "now": "/e/marketing/promotions?view=live"
+  },
+  {
+   "path": "/external/a-later-service",
+   "now": "/e/a-later-service"
+  },
+  {
+   "path": "/e/sell/sales",
+   "now": "/e/pos/sales"
+  },
+  {
+   "path": "/sell/payment?view=today",
+   "now": "/pos/payment?view=today"
+  },
+  {
+   "path": "/chats/{LOCNV}",
+   "now": "/chat/{LOCNV}"
+  },
+  {
+   "path": "/e",
+   "now": null
+  },
+  {
+   "path": "/e/pos",
+   "now": null
+  },
+  {
+   "path": "/pos",
+   "now": null
+  },
+  {
+   "path": "/externality",
+   "now": null
+  },
+  {
+   "path": "/extra",
+   "now": null
+  },
+  {
+   "path": "/events",
+   "now": null
+  },
+  {
+   "path": "/sellers",
+   "now": null
+  },
+  {
+   "path": "/",
+   "now": null
   }
  ]
 }

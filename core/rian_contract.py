@@ -94,6 +94,8 @@ def value_of(term, quote, said, decimal):
         minor = v * 10 ** money.CURRENCIES[code]
         return (int(minor), code) if minor.denominator == 1 and minor < 2 ** 53 else None
     elif term == "renewal":
+        if said == "manual" and not near(term, quote) and (_with_unit(quote, "day", decimal) or _with_unit(quote, "month", decimal)):
+            return None                                                      # days or months with no word of renewal speak of notice, or of looking again
         return said if said in ("auto", "manual") else None
     else:
         return None

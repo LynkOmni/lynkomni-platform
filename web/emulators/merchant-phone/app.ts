@@ -846,7 +846,7 @@ const DSH = new DeviceShell({
   run: (a) => { if (a === "pictures") { if (DSH.pictures) S.toggles.add("low_literacy"); else S.toggles.delete("low_literacy"); return; } S.screen = "app"; act(a); }, redraw: () => draw(),
   lines: () => bellLines(), knowledge: () => knowledgeFor(PACKS, S.lang), packMade: () => packDay(locale()),
   more: (q) => { if (!lateReady()) return []; const own = OV.asked(q); return own ? [{ id: "records", topic: "price", ...own, source: "records" }] : late<typeof rpEntry>("rpEntry")(q, knowledgeFor(PACKS, S.lang), t, locale()); },
-  crumbLabel: (at) => { const own = (s: string): string => s.replace(/^[a-z.]+(?=\/)/, "").split("?")[0]!, p = own(at), bare = (x: { path: string }): string => own(x.path); if (p === "/external/business") return t("sf_title"); if (TITLE && p === own(address())) return TITLE;   // the trail hands over the whole address; a part with no screen of its own takes the first screen below it
+  crumbLabel: (at) => { const own = (s: string): string => s.replace(/^[a-z.]+(?=\/)/, "").split("?")[0]!, p = own(at), bare = (x: { path: string }): string => own(x.path); if (p === "/e/business") return t("sf_title"); if (TITLE && p === own(address())) return TITLE;   // the trail hands over the whole address; a part with no screen of its own takes the first screen below it
     const reg = DATA.screens.find((x) => bare(x) === p) ?? DATA.screens.find((x) => bare(x).startsWith(`${p}/`)); if (reg && EM_PAGES[reg.id]) return t(reg.id === "emulators" ? "emp_title" : "emp_bar"); if (reg && AT_PAGES[reg.id]) return t(AT_PAGES[reg.id]!.title); if (reg && QU_PAGES[reg.id]) return t(QU_PAGES[reg.id]!.title); if (reg && SV_PAGES[reg.id]) return t(SV_PAGES[reg.id]!.title); if (reg?.id === "work_apps") return t("pm_wa_title"); if (reg?.id === "suggestions") return t("cx_title"); return reg ? t("it_" + reg.id) === "it_" + reg.id ? t("tab_" + reg.id) : t("it_" + reg.id) : p === "/" ? t("tab_home") : t("tab_" + (p.split("/")[1] ?? "home")); },
 }, { firstRun: false });
 
@@ -1311,7 +1311,7 @@ const HUB_ICON: Record<string, string> = { reports: "product-stat", daily_close:
   growth: "product-grow", assistant: "ui-info", cards: "product-vcard", online_shop: "product-checkout", agent_earnings: "ui-commission", pickup_point: "ui-qr", attendance: "product-attend", queue: "product-queue", survey: "product-survey", team: "ui-user", branches_devices: "ui-grid", emulators: "ui-grid",
   plans_billing: "ui-receipt", settings: "ui-settings", academy: "ui-info", automations: "ui-sync" };
 // ---- BIZZ & DEVICE section 3: the Storefront side of the Business app, stock held at online checkout, and LynkDriver --------
-/** The Storefront side (core/sides.py): the same products, stock and money, offered to others; addresses are /external + the workspace path. */
+/** The Storefront side (core/sides.py): the same products, stock and money, offered to others; addresses are /e + the workspace path. */
 const SF = { side: "internal" as "internal" | "external", listings: [] as { id: string; product: string; published: boolean }[], idCheck: "" as "" | "sent" | "confirmed",
   orders: [] as { id: string; hold: string; product: string; qty: number; state: UserState }[], flags: [] as string[] };
 const SAMPLE_LST = ["LOLST-5260-1815-9081", "LOLST-3016-6131-8602", "LOLST-9139-0996-0308"];

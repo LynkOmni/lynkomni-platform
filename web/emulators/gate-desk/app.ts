@@ -59,7 +59,7 @@ let P = new LiveGate(PEOPLE, "sample", now), PL = new LiveGatePlace(P), DESK = n
 const decimals = (): number => { try { return new Intl.NumberFormat("en", { style: "currency", currency: C.pack().currency }).resolvedOptions().maximumFractionDigits ?? 2; } catch { return 2; } };
 const money = (n: number): string => C.money(n), clock = (s: number): string => C.clock(s * 1000), date = (s: number): string => C.date(s * 1000);
 const drawer = (): string => P.drawers.find((d) => d.who === me() && d.closed === null)?.id ?? "";
-const PATH = "/external/gate/desk";
+const PATH = "/e/gate/desk";
 function clear(): void { for (const k of ["pick", "name", "plate", "ticket", "given", "reason", "count", "hand", "back", "msg", "how", "at"] as const) F[k] = ""; }
 /** The month that is over: from its first day to the first day of this one. */
 function lastMonth(): [number, number] { const d = new Date(Date.now()), a = Date.UTC(d.getUTCFullYear(), d.getUTCMonth() - 1, 1) / 1000, b = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), 1) / 1000; return [a, b]; }

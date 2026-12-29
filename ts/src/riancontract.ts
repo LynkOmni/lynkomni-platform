@@ -51,6 +51,7 @@ export function rtmWithUnit(text: string, unit: "day" | "month" | "year", decima
 /** What LynkOmni itself reads in the words the model pointed at, or null. said only chooses when the words hold several. */
 export function rtmValue(term: string, quote: string, said: unknown, decimal: string): string | number | [number, string] | null {
   if (term === "start" || term === "end") { const f = rtmDays(quote); return f.length === 1 ? f[0]! : f.includes(String(said)) ? String(said) : null; }
+  if (term === "renewal" && said === "manual" && !rtmNear(term, quote).length && (rtmWithUnit(quote, "day", decimal).length || rtmWithUnit(quote, "month", decimal).length)) return null;   // days or months with no word of renewal speak of notice, or of looking again
   if (term === "renewal") return said === "auto" || said === "manual" ? said : null;
   const n = riOneNumber(String(said), decimal);
   if (term === "value") {

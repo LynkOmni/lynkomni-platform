@@ -2819,7 +2819,7 @@
    "family": "storefront",
    "ui_section": 7,
    "viewers": {
-    "merchant": "app.lynkomni.com/external/business",
+    "merchant": "app.lynkomni.com/e/business",
     "customer": "shop.lynkomni.com/track/{LOORD}",
     "person": "account.lynkomni.com/orders/{LOORD}"
    },
@@ -2950,7 +2950,7 @@
    "family": "storefront",
    "ui_section": 7,
    "viewers": {
-    "merchant": "app.lynkomni.com/external/business",
+    "merchant": "app.lynkomni.com/e/business",
     "person": "account.lynkomni.com/orders/{LOORD}"
    },
    "note": "Money owed back to a buyer: refunded only when the licensed provider confirms (cash: when the buyer says it came back). A refund the provider could not make is owed again.",
@@ -3002,7 +3002,7 @@
    "family": "storefront",
    "ui_section": 7,
    "viewers": {
-    "merchant": "app.lynkomni.com/external/crm/returns",
+    "merchant": "app.lynkomni.com/e/crm/returns",
     "person": "account.lynkomni.com/orders/{LOORD}"
    },
    "note": "An item going back to a shop, by the shop's own rule on the day of the order.",
@@ -3074,7 +3074,7 @@
    "family": "storefront",
    "ui_section": 7,
    "viewers": {
-    "merchant": "app.lynkomni.com/external/business",
+    "merchant": "app.lynkomni.com/e/business",
     "person": "account.lynkomni.com/orders/{LOORD}"
    },
    "note": "A problem with an order: the shop answers in 48 hours, then a person at LynkSupport decides.",
