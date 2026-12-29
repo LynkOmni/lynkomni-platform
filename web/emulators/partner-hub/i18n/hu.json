@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "83be5cee85ada7653830efb83b5736f6353a723f8c2cc90cab827c9e2fa62c88",
+ "source_sha256": "9d4ada0770f38d6c00be2471dd09e9c889b7359dc82366e179f9d595f43b193d",
  "texts": {
   "hub_act_add_keys": "Kulcsok hozzáadva",
   "hub_act_add_provider": "Szolgáltató hozzáadva",
@@ -215,6 +215,7 @@
   "hub_slot_fx_rates": "Árfolyamok",
   "hub_slot_geo_lookup": "Ország- és helykeresés",
   "hub_slot_iot_sim": "Adatcsomagok nyomkövetőkhöz",
+  "hub_slot_licence_register": "Szakmai engedélyek nyilvántartásai",
   "hub_slot_live_video": "Élő alkalmak és órák",
   "hub_slot_logo_storage": "Fájltárolás és szkennelés",
   "hub_slot_mail_calendar": "E-mail- és naptárkapcsolat",

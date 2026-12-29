@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "83be5cee85ada7653830efb83b5736f6353a723f8c2cc90cab827c9e2fa62c88",
+ "source_sha256": "9d4ada0770f38d6c00be2471dd09e9c889b7359dc82366e179f9d595f43b193d",
  "texts": {
   "hub_act_add_keys": "An ƙara maɓallai",
   "hub_act_add_provider": "An ƙara mai bayarwa",
@@ -215,6 +215,7 @@
   "hub_slot_fx_rates": "Farashin musayar kuɗi",
   "hub_slot_geo_lookup": "Neman ƙasashe da wurare",
   "hub_slot_iot_sim": "Fakitin bayanai don na'urorin bibiya",
+  "hub_slot_licence_register": "Rajistar lasisin ƙwararru",
   "hub_slot_live_video": "Zaman kai tsaye da darussa",
   "hub_slot_logo_storage": "Ajiyar fayil da dubawa",
   "hub_slot_mail_calendar": "Haɗin imel da kalanda",

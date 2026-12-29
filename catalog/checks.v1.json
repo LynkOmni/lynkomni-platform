@@ -481,6 +481,27 @@
    "code": "services/vehicle_checks.py VehicleChecks.answer"
   },
   {
+   "id": "assist.professional_licence",
+   "service": "lynkassist",
+   "group": "people",
+   "what": "Is this professional's licence valid in this country, and until when: only what the official register or its licensed partner answers",
+   "how": "partner",
+   "partner": "licence_register",
+   "consent": "person",
+   "record": "LOVER",
+   "offline": "never",
+   "native": {
+    "valid": "passed",
+    "ended": "please_check",
+    "not_found": "please_check",
+    "not_known": "please_check",
+    "sent": "waiting"
+   },
+   "billed": "inside_own_plan",
+   "status": "built",
+   "code": "services/professionals.py Professionals.answer"
+  },
+  {
    "id": "trace.hand_over",
    "service": "lynktrace",
    "group": "things",

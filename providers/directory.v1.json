@@ -11287,6 +11287,54 @@
    "cost": "paid"
   },
   {
+   "id": "surepass",
+   "name": "Surepass (professional licence check)",
+   "slots": [
+    "licence_register"
+   ],
+   "covers": [
+    "US"
+   ],
+   "how": [
+    "rest_api"
+   ],
+   "auth": "api_key_header",
+   "sandbox": "on_request",
+   "route": "sales",
+   "signup": "https://surepass.io/global/usa/professional-license-verification-api/",
+   "docs": "https://surepass.io/global/usa/professional-license-verification-api/",
+   "ask_for": [
+    "API contract and keys",
+    "the professions and states it answers for",
+    "written confirmation that only valid, not valid or not known and the last day are returned"
+   ],
+   "cost": "paid"
+  },
+  {
+   "id": "microbilt_licences",
+   "name": "MicroBilt (professional licence check)",
+   "slots": [
+    "licence_register"
+   ],
+   "covers": [
+    "US"
+   ],
+   "how": [
+    "rest_api"
+   ],
+   "auth": "api_key_header",
+   "sandbox": "on_request",
+   "route": "sales",
+   "signup": "https://www.microbilt.com/product/professional-license-verification",
+   "docs": "https://www.microbilt.com/product/professional-license-verification",
+   "ask_for": [
+    "API contract and keys",
+    "how fresh each source is",
+    "written confirmation that no address or history is returned"
+   ],
+   "cost": "paid"
+  },
+  {
    "id": "wmo_swic",
    "name": "WMO Severe Weather Information Centre",
    "slots": [
@@ -13582,7 +13630,18 @@
     ]
    }
   },
-  "vehicle_register": {}
+  "vehicle_register": {},
+  "licence_register": {
+   "GB": {
+    "name": "Solicitors Regulation Authority",
+    "url": "https://www.sra.org.uk/datasharing",
+    "how": "rest_api",
+    "ask_for": [
+     "a data sharing API key",
+     "written terms for showing a licence as checked, with their attribution line"
+    ]
+   }
+  }
  },
  "authority_slots": [
   "e_invoice_network",
@@ -13601,7 +13660,8 @@
   "svc_transport_billers",
   "vote_identity_connectors",
   "vote_print_post",
-  "vehicle_register"
+  "vehicle_register",
+  "licence_register"
  ],
  "gap_reasons": {
   "no_residents": "No one lives there, so nothing is offered.",

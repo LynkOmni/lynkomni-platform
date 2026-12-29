@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "83be5cee85ada7653830efb83b5736f6353a723f8c2cc90cab827c9e2fa62c88",
+ "source_sha256": "9d4ada0770f38d6c00be2471dd09e9c889b7359dc82366e179f9d595f43b193d",
  "texts": {
   "hub_act_add_keys": "Funguo zimeongezwa",
   "hub_act_add_provider": "Mtoa huduma ameongezwa",
@@ -215,6 +215,7 @@
   "hub_slot_fx_rates": "Viwango vya ubadilishaji",
   "hub_slot_geo_lookup": "Utafutaji wa nchi na mahali",
   "hub_slot_iot_sim": "Vifurushi vya data kwa vifuatiliaji",
+  "hub_slot_licence_register": "Rejista za leseni za kitaalamu",
   "hub_slot_live_video": "Vipindi na madarasa ya moja kwa moja",
   "hub_slot_logo_storage": "Hifadhi na ukaguzi wa faili",
   "hub_slot_mail_calendar": "Muunganisho wa barua pepe na kalenda",

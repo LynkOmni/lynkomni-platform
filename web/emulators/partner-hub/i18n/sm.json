@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "83be5cee85ada7653830efb83b5736f6353a723f8c2cc90cab827c9e2fa62c88",
+ "source_sha256": "9d4ada0770f38d6c00be2471dd09e9c889b7359dc82366e179f9d595f43b193d",
  "texts": {
   "hub_act_add_keys": "Ua faʻaopoopo ki",
   "hub_act_add_provider": "Ua faʻaopoopo le kamupani",
@@ -215,6 +215,7 @@
   "hub_slot_fx_rates": "Tau fesuiaʻiga tupe",
   "hub_slot_geo_lookup": "Suʻe atunuʻu ma nofoaga",
   "hub_slot_iot_sim": "Fuafuaga faʻamatalaga mo masini mataʻitu",
+  "hub_slot_licence_register": "Resitala o laisene faapolofesa",
   "hub_slot_live_video": "Vasega ma sauniga ola",
   "hub_slot_logo_storage": "Teuina ma suʻesuʻeina o faila",
   "hub_slot_mail_calendar": "Fesootaʻiga o le imeli ma le kalena",

@@ -329,3 +329,12 @@ td > :not(br) + .acl-acts { margin-block-start: 8px; }
 :where(ul.rows) { list-style: none; margin: 0; padding: 0; }
 :where(ul.rows > li) { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; justify-content: space-between; padding-block: 10px; border-bottom: 1px solid var(--border-subtle); }
 .bo-needs { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0 16px; }
+/* Ask a professional (ts/src/prosview.ts) */
+.px-one { border: 1px solid var(--border-subtle); border-radius: var(--radius-card); padding: 12px 14px; margin-block-end: 12px; }
+.of-form .px-one h3 { margin-block: 0 6px; }
+.of-form .px-one > p { margin-block: 0 8px; }
+.px-one .acl-acts, .px-one .acl-form + .note { margin-block-start: 10px; }
+.px-lines { margin: 0 0 10px; padding: 0; list-style: none; }
+.px-lines li { padding-block: 4px; overflow-wrap: anywhere; }
+.px-said { margin: 0 0 10px; padding: 10px 12px; border-radius: var(--radius-control); background: var(--brand-subtle); color: var(--text-primary); overflow-wrap: anywhere; }
+.px-part > summary { min-block-size: 44px; display: flex; align-items: center; font-weight: 600; cursor: pointer; }

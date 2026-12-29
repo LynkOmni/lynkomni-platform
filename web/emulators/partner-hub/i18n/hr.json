@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hr",
  "native": "Hrvatski",
- "source_sha256": "83be5cee85ada7653830efb83b5736f6353a723f8c2cc90cab827c9e2fa62c88",
+ "source_sha256": "9d4ada0770f38d6c00be2471dd09e9c889b7359dc82366e179f9d595f43b193d",
  "texts": {
   "hub_act_add_keys": "Ključevi dodani",
   "hub_act_add_provider": "Pružatelj dodan",
@@ -215,6 +215,7 @@
   "hub_slot_fx_rates": "Tečajevi valuta",
   "hub_slot_geo_lookup": "Pretraga zemalja i mjesta",
   "hub_slot_iot_sim": "Podatkovni paketi za uređaje za praćenje",
+  "hub_slot_licence_register": "Registri profesionalnih licenci",
   "hub_slot_live_video": "Sesije i nastava uživo",
   "hub_slot_logo_storage": "Pohrana i skeniranje datoteka",
   "hub_slot_mail_calendar": "Veza s e-poštom i kalendarom",

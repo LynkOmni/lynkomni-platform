@@ -138,6 +138,8 @@ class Platform(_Base):
         s.survey = Survey(s.cloud, s, s.notifier, SandboxPeopleMessages(), SandboxSurveyVoice(), SandboxSurveyRewards())   # LynkSurvey in full (build section 3B)
         from services.vehicle_checks import VehicleChecks
         s.vehicle_checks = VehicleChecks(s)                   # LynkCheck's vehicle ownership check for LynkMotion, through a register partner (blueprint 117; section 7B)
+        from services.professionals import Professionals
+        s.professionals = Professionals(s)                    # the licence check behind Ask a professional (CONNECT UPDATE 71.9; section 7)
         from services.deliverers import Deliverers
         s.deliverers = Deliverers(s)                          # who may deliver for shops: every rider and company checked in full (blueprint 104.8)
         from services.checks import Checks

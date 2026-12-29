@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "83be5cee85ada7653830efb83b5736f6353a723f8c2cc90cab827c9e2fa62c88",
+ "source_sha256": "9d4ada0770f38d6c00be2471dd09e9c889b7359dc82366e179f9d595f43b193d",
  "texts": {
   "hub_act_add_keys": "已添加密钥",
   "hub_act_add_provider": "已添加服务商",
@@ -215,6 +215,7 @@
   "hub_slot_fx_rates": "汇率",
   "hub_slot_geo_lookup": "国家和地点查询",
   "hub_slot_iot_sim": "定位器流量套餐",
+  "hub_slot_licence_register": "职业执照登记册",
   "hub_slot_live_video": "直播课程与活动",
   "hub_slot_logo_storage": "文件存储与扫描",
   "hub_slot_mail_calendar": "邮箱和日历连接",

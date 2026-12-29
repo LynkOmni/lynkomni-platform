@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "83be5cee85ada7653830efb83b5736f6353a723f8c2cc90cab827c9e2fa62c88",
+ "source_sha256": "9d4ada0770f38d6c00be2471dd09e9c889b7359dc82366e179f9d595f43b193d",
  "texts": {
   "hub_act_add_keys": "נוספו מפתחות",
   "hub_act_add_provider": "הספק נוסף",
@@ -215,6 +215,7 @@
   "hub_slot_fx_rates": "שערי חליפין",
   "hub_slot_geo_lookup": "חיפוש מדינות ומקומות",
   "hub_slot_iot_sim": "חבילות נתונים למכשירי מעקב",
+  "hub_slot_licence_register": "מרשמי רישיונות מקצועיים",
   "hub_slot_live_video": "מפגשים ושיעורים חיים",
   "hub_slot_logo_storage": "אחסון וסריקת קבצים",
   "hub_slot_mail_calendar": "חיבור אימייל ויומן",

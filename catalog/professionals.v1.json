@@ -1,0 +1,26 @@
+{
+ "version": 1,
+ "note": "Ask a professional (CONNECT UPDATE 71.6 and 71.9, section 7): the professionals' directory and the hand-over from LynkAssist to a person. Read through ts/src/pros.generated.ts (python3 tools/professionals_register.py after a change); engine ts/src/proslive.ts, screens ts/src/prosview.ts.",
+ "rule": "LynkAssist explains in general terms and never advises on a person's own case; here it hands over to a professional the business chooses. A professional shows a page or hides it at any time; hidden is the default. A profession that needs a licence shows only in the countries where the licensed register partner confirmed the licence (LynkCheck, professional licence) and only while it is valid; every other page says plainly that LynkOmni did not check it. Results are ordered by how many words match, then by name, never by money. The owner or a manager chooses every part that goes and sees exactly what it holds. The professional first sees only the question and the names of the parts, and says a price or declines; the parts open only after the business agrees to that price, for the chosen days, and close at once when it says so. Card numbers, codes and passwords are hidden, and health and pay of staff are never offered. Every opening is written down and both sides see it. The answer is the professional's own, never LynkOmni's. A price is only agreed here: the money goes through LynkInv or LynkChat's paid advice. Health questions never come here; they belong to a clinic.",
+ "professions": [
+  {"id": "accountant", "topics": ["tax", "money"], "licensed": "tax"},
+  {"id": "bookkeeper", "topics": ["money"], "licensed": null},
+  {"id": "tax_adviser", "topics": ["tax"], "licensed": "tax"},
+  {"id": "lawyer", "topics": ["law", "staff"], "licensed": "law"},
+  {"id": "notary", "topics": ["law"], "licensed": "law"},
+  {"id": "financial_adviser", "topics": ["money", "investment"], "licensed": "money"},
+  {"id": "hr_adviser", "topics": ["staff"], "licensed": null}
+ ],
+ "parts": ["answer", "trial_balance", "unpaid", "contracts"],
+ "sends": ["owner", "manager"],
+ "days": [3, 7, 14, 30],
+ "days_first": 7,
+ "answer_days": 7,
+ "open_most": 5,
+ "about_most": 300,
+ "text_most": 2000,
+ "lines_most": 200,
+ "countries_most": 60,
+ "results_most": 20,
+ "states": ["waiting", "priced", "open", "answered", "declined", "expired", "closed"]
+}

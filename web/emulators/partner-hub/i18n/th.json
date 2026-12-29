@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "th",
  "native": "ไทย",
- "source_sha256": "83be5cee85ada7653830efb83b5736f6353a723f8c2cc90cab827c9e2fa62c88",
+ "source_sha256": "9d4ada0770f38d6c00be2471dd09e9c889b7359dc82366e179f9d595f43b193d",
  "texts": {
   "hub_act_add_keys": "เพิ่มกุญแจแล้ว",
   "hub_act_add_provider": "เพิ่มผู้ให้บริการแล้ว",
@@ -215,6 +215,7 @@
   "hub_slot_fx_rates": "อัตราแลกเปลี่ยน",
   "hub_slot_geo_lookup": "การค้นหาประเทศและสถานที่",
   "hub_slot_iot_sim": "แพ็กเกจข้อมูลสำหรับอุปกรณ์ติดตาม",
+  "hub_slot_licence_register": "ทะเบียนใบอนุญาตวิชาชีพ",
   "hub_slot_live_video": "เซสชันและชั้นเรียนสด",
   "hub_slot_logo_storage": "การจัดเก็บและตรวจไฟล์",
   "hub_slot_mail_calendar": "การเชื่อมต่ออีเมลและปฏิทิน",

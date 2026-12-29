@@ -881,6 +881,8 @@
     "ag_agents",
     "ag_suggest",
     "ag_outlook",
+    "ag_pro",
+    "ag_mypage",
     "ag_runs",
     "ag_evals",
     "ag_audit"
