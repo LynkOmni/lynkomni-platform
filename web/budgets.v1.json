@@ -566,7 +566,7 @@
   "jobs-person": {
    "first_tap": "[data-act^=\"jo:job:\"]",
    "root": "#screen",
-   "file_kb": 1880,
+   "file_kb": 1900,
    "file_kb_reason": "New in build section 8B (LynkJobs): the same shared parts and languages as the public help page, with LynkJobs' own words. A real app downloads one language at a time."
   }
  }
