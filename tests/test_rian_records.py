@@ -80,9 +80,9 @@ class RianRecords(unittest.TestCase):
         for lang in PV.langs():
             w = V.words(lang)
             for x in w["rn_rq_late"].split(", "):
-                self.assertTrue(R.owed_asked(f'{x} {w["rn_rq_all"].split(", ")[0]}', w), (lang, x))
+                self.assertTrue(any(R.owed_asked(f"{x} {y}", w) for y in w["rn_rq_all"].split(", ")), (lang, x))
             for x in w["rn_rq_not"].split(", "):                             # what the business itself owes is never told as what others owe
-                self.assertFalse(R.owed_asked(f'{x} {w["rn_rq_all"].split(", ")[0]}', w), (lang, x))
+                self.assertFalse(any(R.owed_asked(f"{x} {y}", w) for y in w["rn_rq_all"].split(", ")), (lang, x))
 
     def test_best_sellers(self):
         got = {q: bool(r) for lang, q, r in json.loads(V.files()["contract/vectors/rian-records.v1.json"])["top"]}
