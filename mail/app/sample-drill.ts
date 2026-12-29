@@ -1,0 +1,21 @@
+/** Practice scams in the made-up company: one that is over, and one that anybody can start. */
+import type { Answer } from "./door.js"; import type { Drill, DrillPerson, Practice, Sums, Trick } from "../src/drill.js";
+const DAY = 86_400_000, KINDS: Trick[] = ["password", "parcel", "bill", "share", "voice", "boss"];
+/** The practice scam that lies in the made-up inbox. */ export const LURE = { id: "", from: "calls@phone-messages.example", link: "https://phone-messages.example/listen" };
+export const taught = (did: Practice["did"], kind: Trick = "voice", from = LURE.from): Practice => ({ kind, names: false, did, from });
+export function sampleDrill(folk: () => { id: string; name: string }[], teams: () => { id: string; name: string; address: string }[], note: (call: string, a: Record<string, unknown>) => void): (name: string, a: Record<string, unknown>) => Answer | null {
+  const now = Date.now(), sums = (l: DrillPerson[]): Sums => ({ all: l.length, came: l.filter((p) => p.came).length, pressed: l.filter((p) => p.pressed).length, answered: l.filter((p) => p.answered).length, told: l.filter((p) => p.told).length, fell: l.filter((p) => p.pressed || p.answered).length });
+  const old = now - 40 * DAY, book: { one: Omit<Drill, "sums" | "few">; people: DrillPerson[]; big?: [Sums, [Trick, Sums][]] }[] = [
+    { one: { id: "p2", person: "ama", at: old, until: old + 17 * DAY, days: 5, names: true, over: true, kinds: ["password", "bill", "boss"] }, people: [] },
+    { one: { id: "p1", person: "ama", at: old - 90 * DAY, until: old - 73 * DAY, days: 5, names: false, over: true, kinds: ["password", "parcel", "share"] }, people: [], big: [{ all: 24, came: 24, pressed: 8, answered: 0, told: 6, fell: 8 }, [["password", { all: 8, came: 8, pressed: 4, answered: 0, told: 1, fell: 4 }], ["parcel", { all: 8, came: 8, pressed: 1, answered: 0, told: 4, fell: 1 }], ["share", { all: 8, came: 8, pressed: 3, answered: 0, told: 1, fell: 3 }]]] }];
+  let n = 2; const people = (id: string): DrillPerson[] => { const b = book.find((x) => x.one.id === id)!; if (id === "p2" && !b.people.length) b.people = folk().map((p, i) => ({ person: p.id, name: p.name, kind: (["password", "bill", "boss"] as Trick[])[i % 3]!, came: old + i * DAY / 2, pressed: i % 4 === 1 ? old + i * DAY : null, answered: i % 7 === 2 ? old + i * DAY : null, told: i % 4 === 0 ? old + i * DAY : null })); return b.people; };
+  const seen = (b: typeof book[0]): Drill => { const s = b.big?.[0] ?? sums(people(b.one.id)), few = !b.one.names && s.came < 5; return { ...b.one, few, sums: few ? null : s }; };
+  return (name, a) => { const id = String(a["id"] ?? ""), b = book.find((x) => x.one.id === id); switch (name) {
+    case "drill.press": return { v: taught("pressed") };
+    case "run.drills": return { v: { rows: [...book].sort((p, q) => q.one.at - p.one.at).map(seen), kinds: KINDS, teams: teams().map((t) => ({ id: t.id, name: t.name, address: t.address })) } };
+    case "run.drills.one": if (!b) return { error: "message_unknown" }; return { v: { one: seen(b), kinds: b.big?.[1].map(([kind, s]) => ({ kind, sums: s })) ?? (seen(b).few ? [] : b.one.kinds.map((kind) => { const l = people(id).filter((p) => p.kind === kind), s = sums(l); return { kind, sums: b.one.names || s.came >= 5 ? s : null }; }).filter((k) => people(id).some((p) => p.kind === k.kind))), people: b.one.names ? people(id) : [] } };
+    case "run.drills.start": { const to = a["to"] as string[], past = to.find((t) => t.startsWith("past:"))?.slice(5), who = past ? (people(past).length ? people(past).filter((p) => p.pressed || p.answered).map((p) => ({ id: p.person, name: p.name })) : folk()) : folk(), kinds = a["kinds"] as Trick[], days = Number(a["days"]), at = Date.now(); if (!a["names"] && who.length < 5) return { error: "drill_few" }; const x = `p${++n}`; book.push({ one: { id: x, person: "ama", at, until: at + (days * 2 + 7) * DAY, days, names: a["names"] === true, over: false, kinds }, people: who.map((p, i) => ({ person: p.id, name: p.name, kind: kinds[i % kinds.length]!, came: null, pressed: null, answered: null, told: null })) }); note(name, a); return { v: { id: x, count: who.length } }; }
+    case "run.drills.end": if (b) b.one.over = true; note(name, a); return { v: null };
+    default: return null;
+  } };
+}

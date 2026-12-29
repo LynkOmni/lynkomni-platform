@@ -21,7 +21,7 @@ import { judge, looksLikeBill } from "./guard.js";
 import { buildMail } from "./build.js";
 import { domainOf, plain, type Person } from "./address.js";
 import { REACTION, seenPart, whoGets } from "./small.js"; import { keyLine } from "./keyline.js"; import { hex, randomName, sha256Hex, utf8 } from "./bytes.js"; import { codeMail, lockMail } from "./lock.js"; import { tradeStops, type StopHouse } from "./stops.js";
-import { printOf } from "./sealed.js"; import { markHeads, markOn, markStays, type Marked, type Secrecy } from "./secrecy.js"; import { kindsOf, leakLook, type LeakSeen } from "./leaks.js"; import { CHECK_AGAIN, checkBackMail, checkMail } from "./check.js"; import { MUST_AGAIN } from "./must.js"; import { doingsOf, flowFor, type FlowDo } from "./house.js";
+import { printOf } from "./sealed.js"; import { lureOf } from "./drill.js"; import { markHeads, markOn, markStays, type Marked, type Secrecy } from "./secrecy.js"; import { kindsOf, leakLook, type LeakSeen } from "./leaks.js"; import { CHECK_AGAIN, checkBackMail, checkMail } from "./check.js"; import { MUST_AGAIN } from "./must.js"; import { doingsOf, flowFor, type FlowDo } from "./house.js";
 
 /** The same thing, somewhere else: on Cloudflare every mailbox and company is a small machine of its own, so each call is a message. */
 export type Far<T> = { [K in keyof T as T[K] extends (...a: never[]) => unknown ? K : never]: T[K] extends (...a: infer A) => infer R ? (...a: A) => Promise<Awaited<R>> : never };
@@ -260,6 +260,15 @@ export class PostRoom {
         const id = String(d["id"]), m = await co.mustCopy(id, me.id); if (!m) return []; const from = await co.mailbox(m.mailbox), html = m.text.split(/\n{2,}/).map((p) => `<p>${escapeText(p).replace(/\n/g, "<br>")}</p>`).join(""), host = domainOf(from.address);
         const raw = buildMail({ from: { name: from.name, address: from.address }, to: [{ name: me.name, address: me.address }], subject: m.subject, text: m.text, html, date: now, mid: `must.${id}.${me.id}@${host}` }), { parcel } = await toParcel(raw, from.address, { ...NO_PROOF, spf: "pass", dkim: "pass", dmarc: "pass", seals: [host] }, now), key = k.key(parcel.family); await k.hold(key, me.id, now); await k.save(key, raw);
         await box.deliver({ ...parcel, raw: key }, { must: id, place: "inbox", wroteTo: me.address, steps: [], path: [], up: "", answered: true, bill: false, mine: [me.address, ...await co.addressesOf(me.id)], now }); await co.mustCame(id, me.id, parcel.family, now); return [];
+      }
+      case "drill": {                                                   // a practice sets out: each mailbox picks its own hour
+        const id = String(d["id"]), step = Number(d["step"]), days = (await co.drills(now)).find((x) => x.id === id && !x.over)?.days; if (!days) return []; const l = await co.drillNext(id, 200); for (const r of l) { await this.w.mailbox(c, r.mailbox).drillDue(id, days, now); await this.w.wake(c, r.mailbox); }
+        await co.drillHanded(id, l.map((r) => r.person)); if (l.length === 200) await box.drillGo(id, step + 1, now); return [];
+      }
+      case "drill_mine": {
+        const id = String(d["id"]), one = await co.drillCopy(id, me.id, now); if (!one) return []; const l = lureOf(one.kind, me.kind === "person" ? one.name.split(/\s+/)[0] ?? "" : "", domainOf(me.address)), host = domainOf(l.from.address), html = `${l.text.split(/\n{2,}/).map((p) => `<p>${escapeText(p)}</p>`).join("")}${l.link ? `<p><a href="${l.link.url}">${escapeText(l.link.word)}</a></p>` : ""}`;
+        const raw = buildMail({ from: l.from, to: [{ name: me.name, address: me.address }], subject: l.subject, text: `${l.text}${l.link ? `\n\n${l.link.word}: ${l.link.url}` : ""}`, html, date: now, mid: `${(await sha256Hex(utf8(`${id} ${me.id}`))).slice(0, 24)}@${host}` }), { parcel } = await toParcel(raw, l.from.address, { ...NO_PROOF, spf: "pass", dkim: "pass", dmarc: "pass", seals: [host] }, now), key = k.key(parcel.family); await k.hold(key, me.id, now); await k.save(key, raw);
+        await box.deliver({ ...parcel, raw: key }, { drill: id, place: "inbox", wroteTo: me.address, steps: [], path: [], up: "", answered: true, bill: false, vows: false, mine: [me.address, ...await co.addressesOf(me.id)], now }); await co.drillCame(id, me.id, now); return [];
       }
       case "must_again": {
         const id = String(d["id"]), n = Number(d["n"]), once = d["once"] === true, m = await co.mustGet(id); if (!m || m.over) return []; const day = 86_400_000, l = await co.mustLate(id, once ? now : now - m.every * day + day / 2); for (const r of l) { await this.w.mailbox(c, r.mailbox).mustBack(r.family, now); await this.w.wake(c, r.mailbox); }
