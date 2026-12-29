@@ -197,11 +197,13 @@ export function rhContext(chat: RhChat, room: number = RIAN_CHAT.context.chars):
 const rhNaming = (s: string): string[] => [...rhAbout(s)].filter((w) => rhLen(w) >= RIAN_CHAT.unnamed.letters_least || Array.from(w).some(rzUnspaced));
 /** Whether no telling word of the question stands in any passage: sugar is asked for and only rice is there, or the languages differ. */
 export function rhUnnamed(asked: string, texts: readonly string[]): boolean { const want = rhNaming(asked), there = [...new Set(texts.flatMap(rhNaming))]; return want.length > 0 && there.length > 0 && !want.some((w) => there.some((x) => rzSame(w, x))); }
-/** The lines a figure of the question stands in, when they say more than the figure: "Jean still owes us 31,000?" beside "31,000 RWF, paid". */
+const RH_MONEY = /[0-9][0-9.,]*\s?[A-Z]{3}(?![\p{L}\p{N}])|(?<![\p{L}\p{N}])[A-Z]{3}\s?[0-9][0-9.,]*/gu;
+/** The lines a figure or a name of the question stands in, when they say more: "Jean still owes us 31,000?" beside "Jean 31,000 RWF, paid". */
 export function rhStanding(asked: string, texts: readonly string[]): string[] {
-  const lines = texts.flatMap((t) => t.split(RH_PART)).map((l) => l.trim()).filter((l) => l), out: string[] = [];
-  for (const v of riNumbersIn(asked)) if (v.n >= BigInt(RIAN_CHAT.new_figures.least) * v.d) { const l = lines.find((x) => riNumbersIn(x).some((n) => riSame(n, v))); if (l && rhAbout(l).size) out.push(Array.from(l).slice(0, RIAN_CHAT.where_chars).join("")); }
-  return [...new Set(out)].slice(0, RIAN_CHAT.standing.lines_max);
+  const lines = texts.flatMap((t) => t.split(RH_PART)).map((l) => l.trim()).filter((l) => l), out: string[] = [], names = rhNames(asked), money = riNumbersIn((asked.match(RH_MONEY) ?? []).join(" "));
+  for (const v of riNumbersIn(asked)) if (v.n >= BigInt(RIAN_CHAT.new_figures.least) * v.d || money.some((n) => riSame(n, v))) { const l = lines.find((x) => riNumbersIn(x).some((n) => riSame(n, v))); if (l && rhAbout(l).size) out.push(l); }   // a small figure counts when a currency stands beside it
+  const points = lines.map((l) => [...rhNames(l)].filter((w) => names.has(w)).length), most = Math.max(0, ...points); lines.forEach((l, k) => { if (most > 0 && points[k] === most && rhAbout(l).size > most) out.push(l); });
+  return [...new Set(out.map((l) => Array.from(l).slice(0, RIAN_CHAT.where_chars).join("")))].slice(0, RIAN_CHAT.standing.lines_max);
 }
 /** What goes to the model; files and records come as numbered passages nearest to the question. */
 export function rhPrompt(chat: RhChat, langName: string, records: readonly RhSource[] = [], room: number = RIAN_CHAT.context.chars, trade = ""): { system: string; messages: { role: "user" | "assistant"; content: string }[] } {
