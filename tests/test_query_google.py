@@ -99,7 +99,7 @@ class Google(unittest.TestCase):
             if i <= 4: put("/new", "fair", 1, 1)
             if i == 7: put("/old", "x", 8, 0)
         self.db("insert or ignore into qy_place values('m',?,'bread','phone',?,10,1,1)", (S, day(56))); self.db("update qy_google set last=?", (day(1),)); K.anew("m", S); r = K.page_search("m", S, today)
-        self.assertEqual(r, {"up": {"all": 1, "rows": [["/rye", 56, 28, 252, 1, "rye"]]}, "down": {"all": 1, "rows": [["/cakes", 0, 28, 0, 0, ""]]}, "top": {"all": 4, "rows": [["/", 84, 84, 420, 2, "bread"], ["/rye", 56, 28, 252, 1, "rye"], ["/tea", 9, 5, 18, 1, "tea"], ["/new", 4, 0, 4, 1, "fair"]]}})
+        self.assertEqual(r, {"shown": 702, "up": {"all": 1, "rows": [["/rye", 56, 28, 252, 1, "rye"]]}, "down": {"all": 1, "rows": [["/cakes", 0, 28, 0, 0, ""]]}, "top": {"all": 4, "rows": [["/", 84, 84, 420, 2, "bread"], ["/rye", 56, 28, 252, 1, "rye"], ["/tea", 9, 5, 18, 1, "tea"], ["/new", 4, 0, 4, 1, "fair"]]}})
         self.db("delete from qy_gday where day=?", (day(40),)); K.anew("m", S); self.assertIsNone(K.page_search("m", S, today))
 
     def test_words_new_in_search_and_words_that_left_it(self):

@@ -128,6 +128,15 @@ class Keep(unittest.TestCase):
         self.assertEqual(self.k.steps("m", SITE, list("abcdefg"), now), want); self.assertIsNone(self.k._place("m", SITE, "f"), "not shown for 28 days: no place, never the old one"); self.assertEqual(self.k._place("m", SITE, "f", old), 60)
         self.assertEqual(self.k.steps("m", SITE, ["a"], now)["now"], [1, 0, 0, 0, 0, 0], "the words followed now"); self.assertEqual(self.k.steps("m", SITE, ["a", "h"], now)["now"], [2, 0, 0, 0, 0, 0], "a word followed since this morning")
 
+    def test_how_much_the_places_move_from_day_to_day(self):
+        """By hand, in tenths of a place: 28 days of 5, then 5 and six days of 20: 125 / 7 = 17.9 against 5 is more than usual. Nine words, or missing days, say nothing."""
+        self.q._site("m", SITE); self.q.db.execute("update qy_site set google_ref='secret://x' where owner='m'"); words = [f"w{i}" for i in range(10)]; self.go("follow", {"site": SITE, "words": words}); now = K._today(T); at = lambda n: K._back("2026-12-22", n)
+        place = lambda n: 100 + (20 if n < 7 else 5) * (n % 2) if n != 7 else 105                                  # n days back; day 7 is the last calm one
+        self.k.places("m", SITE, [(w, "phone", at(n), place(n), 5, 0) for w in words for n in range(36)]); self.k.anew("m", SITE); r = self.k._unrest("m", SITE, words, now)
+        self.assertEqual(r, {"now": 18, "usual": 5, "state": "more"})
+        self.assertEqual(self.k.steps("m", SITE, words, now)["move"], r); self.assertIsNone(self.k._unrest("m", SITE, words[:9], now), "nine words are too few")
+        self.q.db.execute("delete from qy_place where day in (?,?,?)", (at(1), at(3), at(5))); self.assertIsNone(self.k._unrest("m", SITE, words, now), "days that do not follow each other are not compared")
+
     def test_files_seasons_and_forgetting(self):
         rows = [["Cake", 900 if m == 12 else 100, f"{y}-{m:02d}-01"] for y in (2024, 2025) for m in range(1, 13)]
         self.assertEqual(self.go("figures", {"source": "planner_file", "rows": rows}), "accepted"); self.assertEqual(self.go("figures", {"source": "planner_file", "rows": [["cake", 950, "2025-12-01"]]}), "accepted"); self.assertEqual(self.go("figures", {"source": "by_hand", "rows": [["cake", 700, "2025-11-05"]]}), "accepted")

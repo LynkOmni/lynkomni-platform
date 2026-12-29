@@ -193,7 +193,7 @@ class QueryKeep:
         if not at: return None
         rows = [[p, a, b, n, w, best[2]] for p, (a, b, n, w, best) in at.items()]; real = lambda r: abs(r[1] - r[2]) >= P["least"] and (r[1] - r[2]) ** 2 > 4 * (r[1] + r[2])
         cut = lambda l, key: {"all": len(l), "rows": sorted(l, key=lambda r: (key(r), r[0]))[:P["shown"]]}
-        return {"up": cut([r for r in rows if real(r) and r[1] > r[2]], lambda r: r[2] - r[1]), "down": cut([r for r in rows if real(r) and r[1] < r[2]], lambda r: r[1] - r[2]), "top": cut([r for r in rows if r[1]], lambda r: -r[1])}
+        return {"shown": sum(r[3] for r in rows), "up": cut([r for r in rows if real(r) and r[1] > r[2]], lambda r: r[2] - r[1]), "down": cut([r for r in rows if real(r) and r[1] < r[2]], lambda r: r[1] - r[2]), "top": cut([r for r in rows if r[1]], lambda r: -r[1])}
 
     def _label_visits(s, owner, site, today):
         spans = s._spans(owner, site, today, REG["see"]["label_months"])
@@ -424,7 +424,28 @@ class QueryKeep:
         def rows(keep):
             l = sorted((w for w in mine if keep(now.get(w), old.get(w) if old else None)), key=lambda w: (-shows.get(w, 0), w)); return {"all": len(l), "rows": [[w, now.get(w), old.get(w) if old else None] for w in l[:R["shown"]]]}
         first = lambda x: bool(x) and whole(x) <= R["first"]
-        return {"now": count(now), "before": None if old is None else count(old), "came": rows(lambda a, b: old is not None and first(a) and not first(b)), "left": rows(lambda a, b: first(b) and not first(a)), "near": rows(lambda a, b: bool(a) and not first(a) and not first(b) and whole(a) <= R["to"][2])}
+        move = s._unrest(owner, site, mine, today) if had is not None else s.known(owner, site, "unrest", today, lambda: s._unrest(owner, site, mine, today))
+        return {**({"move": move} if move else {}), "now": count(now), "before": None if old is None else count(old), "came": rows(lambda a, b: old is not None and first(a) and not first(b)), "left": rows(lambda a, b: first(b) and not first(a)), "near": rows(lambda a, b: bool(a) and not first(a) and not first(b) and whole(a) <= R["to"][2])}
+
+    def _unrest(s, owner, site, mine, today):
+        """How many places the followed words move from one day to the next (catalog "unrest"), in tenths: the last days beside those before. None: too few words or days."""
+        U, mine, day, days = REG["unrest"], set(mine), None, {}
+        newest = s._newest(owner, site, today)
+        if newest is None: return None
+        d = dt.date.fromisoformat; first = (d(newest) - dt.timedelta(days=U["now"] + U["usual"])).isoformat(); was, here = {}, {}
+        def close(at):
+            both = [abs(here[w] - was[1][w]) for w in here if w in was[1]] if was and (d(at) - d(was[0])).days == 1 else []
+            if len(both) >= U["words"]: days[at] = sum(both) / len(both)
+        for at, w, x in s.db.execute("select day, word, sum(1.0*place_x10*shows)/sum(shows) from qy_place where owner=? and site=? and day between ? and ? and shows>0 and place_x10 is not null group by day, word order by day", (owner, site, first, newest)):
+            if at != day:
+                if day: close(day); was = (day, here); here = {}
+                day = at
+            if w in mine: here[w] = x
+        if day: close(day)
+        cut = (d(newest) - dt.timedelta(days=U["now"])).isoformat(); now, usual = [v for k, v in days.items() if k > cut], [v for k, v in days.items() if k <= cut]
+        if len(now) < U["least_now"] or len(usual) < U["least_usual"]: return None
+        a, b = round(sum(now) / len(now)), round(sum(usual) / len(usual)); far = abs(a - b) >= U["step_x10"]
+        return {"now": a, "usual": b, "state": "more" if far and a * 100 >= b * U["ratio_pct"] else "less" if far and b * 100 >= a * U["ratio_pct"] else "same"}
 
     def clients(s, owner): return [{"id": i, "name": n, "send": bool(x), "websites": [w for w, in s.db.execute("select site from qy_site where owner=? and client=? order by site", (owner, i))]} for i, n, x in s.db.execute("select id, name, send from qy_client where owner=? order by name", (owner,))]
 

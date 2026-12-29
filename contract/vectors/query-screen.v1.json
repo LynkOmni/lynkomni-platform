@@ -1925,6 +1925,10 @@
        ]
       ]
      },
+     "cookies": {
+      "all": 0,
+      "rows": []
+     },
      "slips": {
       "all": 0,
       "rows": []
@@ -3858,6 +3862,10 @@
         0
        ]
       ]
+     },
+     "cookies": {
+      "all": 0,
+      "rows": []
      },
      "slips": {
       "all": 0,

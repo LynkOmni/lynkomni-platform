@@ -72,7 +72,7 @@ def _one_off(a, b):
 
 
 class QueryCheck:
-    TABLES = ("qy_run", "qy_part", "qy_part_found", "qy_listed", "qy_found", "qy_title", "qy_inside", "qy_print", "qy_own", "qy_aside", "qy_web", "qy_rule", "qy_rulehit", "qy_scope", "qy_twin", "qy_reach", "qy_file", "qy_uses", "qy_taken", "qy_slip", "qy_copy")
+    TABLES = ("qy_run", "qy_part", "qy_part_found", "qy_listed", "qy_found", "qy_title", "qy_inside", "qy_print", "qy_own", "qy_aside", "qy_web", "qy_rule", "qy_rulehit", "qy_scope", "qy_twin", "qy_reach", "qy_cookie", "qy_file", "qy_uses", "qy_taken", "qy_slip", "qy_copy")
 
     def __init__(s, cloud, reader=node, drawer=None):
         s.q, s.db, s.reader, s.drawer = cloud, cloud.db, reader, drawer
@@ -96,6 +96,7 @@ class QueryCheck:
         create table if not exists qy_copy(owner text, site text, address text, day text, body blob, primary key(owner, site, address)) without rowid;
         create table if not exists qy_uses(owner text, site text, address text, html integer, files text, links text, total integer, primary key(owner, site, address)) without rowid;
         create table if not exists qy_twin(owner text, site text, address text, path text, own integer, primary key(owner, site, address)) without rowid;
+        create table if not exists qy_cookie(owner text, site text, address text, name text, days integer, safe integer, shut integer, primary key(owner, site, address, name)) without rowid;
         create table if not exists qy_reach(owner text, site text, address text, said text, primary key(owner, site, address, said)) without rowid;
         create table if not exists qy_web(owner text, site text, address text, path text, links integer, taps integer, title text, about text, own_title text, own_about text, picture text, primary key(owner, site, address)) without rowid;
         create index if not exists qy_own_day on qy_own(owner, site, day, what);
@@ -392,6 +393,8 @@ class QueryCheck:
         for x, k in one("select said, count(*) k from qy_reach where owner=? and site=? group by said order by k desc, said", owner, site): said.append((x, k))
         told = said if len(said) <= 2 * few else said[:few] + said[-few:]
         reach = [{"said": x, "n": k, "pages": [urllib.parse.urlsplit(a).path or "/" for a, in one("select address from qy_reach where owner=? and site=? and said=? order by length(address), address limit ?", owner, site, x, few)]} for x, k in told]
+        jar = one("select name, count(*) n, max(days), sum(days is null)=count(*), min(safe), min(shut) from qy_cookie where owner=? and site=? group by name order by min(safe), n desc, name", owner, site)
+        jar = {"all": len(jar), "rows": [{"name": n, "n": k, "days": None if end else d, "safe": bool(a), "shut": bool(b), "pages": [urllib.parse.urlsplit(p).path or "/" for p, in one("select address from qy_cookie where owner=? and site=? and name=? order by length(address), address limit ?", owner, site, n, few)]} for n, k, d, end, a, b in jar[:Q.REG["cookies"]["most"]]]}
         F = Q.REG["files"]; gone = [(a, st, k, json.loads(p or "[]")) for a, st, q, k, p, kind in one("select address, status, silent, n, pages, kind from qy_file where owner=? and site=? and n>0 and (status in (0, 404, 410)) and kind='out' order by n desc, address", owner, site) if s._bad(kind, st, q)]
         big = one("select address, bytes, n, pages from qy_file where owner=? and site=? and kind='pic' and n>0 and bytes>? order by bytes*n desc, address", owner, site, F["heavy"])
         far, host = {}, {i: s.q.host_of(a) or a for i, a in one("select id, address from qy_file where owner=? and site=? and n>0 and kind='out'", owner, site)}
@@ -403,7 +406,7 @@ class QueryCheck:
         files["files"] = {"all": len(every), "rows": [[k, a, None if st is None else int(not s._bad(k, st, q)), None if b is None else -(-b // 1000), n] for k in ("pic", "js", "css") for k2, a, st, b, q, n in [x for x in every if x[0] == k][:F["listed"]] for k in (k2,)]}
         P = Q.REG["power"]; heavy = one("select u.address, u.total, coalesce(v.n,0) from qy_uses u left join (select page, sum(visits) n from qy_visit where owner=? and site=? and day>=? group by page) v on v.page=(select path from qy_web w where w.owner=u.owner and w.site=u.site and w.address=u.address) where u.owner=? and u.site=? and u.total is not null order by u.total*(1+coalesce(v.n,0)) desc, u.address", owner, site, since, owner, site)
         files["power"] = {"all": len(heavy), "rows": [[urllib.parse.urlsplit(a).path or "/", -(-b // 1000), n] for a, b, n in heavy[:P["shown"]]]}
-        return {**s.q.alike.report(owner, site), **files, "slips": s.slips(owner, site), "reach": {"all": len(said), "rows": reach}, "twins": {"all": len(near), "rows": [{"n": len(l), "pages": l[:W["shown"]]} for l in near[:W["shown"]]]}, "share": {"pages": n, "no_picture": no[0], "no_title": no[1], "no_text": no[2], "rows": nice}, "taps": sorted(([k, n] for k, n in taps.items()), key=lambda x: (x[0] is None, x[0] or 0)), "top": rows("w.links>0", "w.links desc"), "far": rows("w.taps>=?", "coalesce(v.n,0) desc, w.taps desc", W["far_from"]), "alone": rows("w.links=0 and w.taps is null", "coalesce(v.n,0) desc"),
+        return {**s.q.alike.report(owner, site), **files, "cookies": jar, "slips": s.slips(owner, site), "reach": {"all": len(said), "rows": reach}, "twins": {"all": len(near), "rows": [{"n": len(l), "pages": l[:W["shown"]]} for l in near[:W["shown"]]]}, "share": {"pages": n, "no_picture": no[0], "no_title": no[1], "no_text": no[2], "rows": nice}, "taps": sorted(([k, n] for k, n in taps.items()), key=lambda x: (x[0] is None, x[0] or 0)), "top": rows("w.links>0", "w.links desc"), "far": rows("w.taps>=?", "coalesce(v.n,0) desc, w.taps desc", W["far_from"]), "alone": rows("w.links=0 and w.taps is null", "coalesce(v.n,0) desc"),
                 "far_n": one("select count(*) from qy_web where owner=? and site=? and taps>=?", owner, site, W["far_from"])[0][0], "alone_n": one("select count(*) from qy_web where owner=? and site=? and links=0 and taps is null", owner, site)[0][0]}
 
     def _slips(s, owner, site):
@@ -493,6 +496,7 @@ class QueryCheck:
         shown = {p["address"]: (p["title"][:300], p["desc"][:600], *(p.pop("share", None) or ("",) * 3)) for p in pages}
         s._filed(owner, site, pages)
         reach = [(owner, site, p["address"], x) for p in pages for x in p.pop("reach", None) or () if p["status"] == 200 and not p["hops"]]
+        cookies = [(owner, site, p["address"], *x) for p in pages for x in p.pop("cookies", None) or () if p["status"] == 200 and not p["hops"]]
         visits = dict(s.db.execute("select page, sum(visits) from qy_visit where owner=? and site=? and day>=? group by page", (owner, site, Q.time.strftime("%Y-%m-%d", Q.time.gmtime(t - 30 * Q.DAY)))))
         whole = {k: facts[k] for k in ("two_hosts", "http_open", "unknown_status", "llms_status", "cert_days", "old_tls", "list_n") if k in facts}
         whole["closed"] = [a for a, in s.db.execute("select address from qy_page p where owner=? and site=? and json_extract(answer,'$.closed_by_robots') and exists(select 1 from qy_part q where q.run=? and q.address=p.address) order by address limit 1000", (owner, site, run))]
@@ -508,6 +512,7 @@ class QueryCheck:
         old = {(p, i): st for p, i, st in s.db.execute("select page, id, state from qy_found where owner=? and site=?", (owner, site))}
         s.db.execute("delete from qy_known where owner=? and site=? and what='web'", (owner, site)); s.db.execute("delete from qy_web where owner=? and site=?", (owner, site)); s.db.executemany("insert or ignore into qy_web values(?,?,?,?,?,?,?,?,?,?,?)", [(owner, site, a, urllib.parse.urlsplit(a).path or "/", n, d, *shown.get(a, ("",) * 5)) for a, n, d in res["web"]])
         s.db.execute("delete from qy_reach where owner=? and site=?", (owner, site)); s.db.executemany("insert or ignore into qy_reach values(?,?,?,?)", reach)
+        s.db.execute("delete from qy_cookie where owner=? and site=?", (owner, site)); s.db.executemany("insert or ignore into qy_cookie values(?,?,?,?,?,?,?)", cookies)
         s.db.execute("delete from qy_twin where owner=? and site=?", (owner, site)); s.db.executemany("insert or ignore into qy_twin values(?,?,?,?,?)", [(owner, site, a, urllib.parse.urlsplit(a).path or "/", i) for i, l in enumerate(res["twins"]) for a in l])
         for y in ("qy_rulehit", "qy_taken"): s.db.execute(f"delete from {y} where owner=? and site=? and address not in (select address from qy_web where owner=? and site=?)", (owner, site, owner, site))
         s.db.execute("update qy_rule set seen=1 where owner=? and site=? and at<=(select began from qy_run where id=?)", (owner, site, run))

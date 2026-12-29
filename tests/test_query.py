@@ -72,11 +72,11 @@ class Visits(unittest.TestCase):
                 if self.path in ("/old", "/a", "/b", "/inside"):
                     self.send_response(301); self.send_header("Location", {"/old": "/new page#x", "/a": "/b", "/b": "/a", "/inside": "http://secret.internal/"}[self.path]); self.send_header("Content-Length", "0"); self.end_headers(); return
                 z = zlib.compressobj(wbits=31); b = z.compress(b"<h1>hi</h1>" if "new" in self.path else b"0" * 50_000_000) + z.flush()
-                self.send_response(200); self.send_header("Content-Encoding", "gzip"); self.send_header("Content-Length", str(len(b))); self.end_headers(); self.wfile.write(b)
+                self.send_response(200); self.send_header("Content-Encoding", "gzip"); self.send_header("Set-Cookie", "cart=1"); self.send_header("Set-Cookie", "sid=2; Secure"); self.send_header("Content-Length", str(len(b))); self.end_headers(); self.wfile.write(b)
         srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), H); threading.Thread(target=srv.serve_forever, daemon=True).start()
         try:
             go = lambda u: Q.fetch(u, resolve=lambda h, p, type=0: [(2, 1, 6, "", ("10.0.0.1" if "internal" in h else "93.184.216.34", p))], connect=lambda a, t: socket.create_connection(srv.server_address, t))
-            r = go("http://x.example/old"); self.assertEqual((r["status"], r["body"], len(r["hops"])), (200, b"<h1>hi</h1>", 1)); self.assertEqual(seen[-1][0], "/new%20page"); self.assertIn("LynkQueryBot", seen[-1][1])
+            r = go("http://x.example/old"); self.assertEqual((r["status"], r["body"], len(r["hops"])), (200, b"<h1>hi</h1>", 1)); self.assertEqual(r["headers"]["set-cookie"], "cart=1\nsid=2; Secure", "every cookie, not only the last"); self.assertEqual(seen[-1][0], "/new%20page"); self.assertIn("LynkQueryBot", seen[-1][1])
             self.assertTrue(go("http://x.example/a")["loop"])
             with self.assertRaises(PermissionError): go("http://x.example/inside")
             self.assertEqual(len(go("http://x.example/big")["body"]), REG["robot"]["page_max_bytes"], "a small packed file never grows past the limit")

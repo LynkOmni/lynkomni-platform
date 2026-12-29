@@ -24,7 +24,7 @@ class Site:
     """A website in memory. Anything not on it answers 404."""
 
     def __init__(self):
-        self.asked, self.pages = [], {
+        self.jar = {}; self.asked, self.pages = [], {
             "/": html("Fresh bread in Kigali", LONG + '<a href="/rye">Rye bread page</a> <a href="/cakes?utm_source=x">Cakes page</a> <a href="/secret">Secret page</a> <a href="/menu.pdf">Our menu</a> <a href="https://other.example/">Elsewhere</a>'),
             "/rye": html("Rye bread every morning", "Rye. " + LONG), "/cakes": html("Birthday cakes made to order", "Cakes. " + LONG, '<meta name="robots" content="noindex">'), "/secret": html("Secret", LONG)}
         self.moved = {"/old": "/rye"}; self.robots = f"User-agent: *\nDisallow: /secret\nSitemap: {AT}/list.xml.gz"
@@ -37,7 +37,7 @@ class Site:
         if path == "/list.xml.gz": return {**answer(200, self.list, headers={"content-type": "application/gzip"}), "address": a}
         if path == "/menu.pdf": return {**answer(200, b"%PDF", headers={"content-type": "application/pdf"}), "address": a}
         if path in self.moved: return {**answer(200, self.pages[self.moved[path]], headers={"content-type": "text/html"}), "address": AT + self.moved[path], "hops": [{"from": a, "status": 301}]}
-        return {**(answer(200, self.pages[path], headers={"content-type": "text/html; charset=utf-8"}) if path in self.pages else answer(404, b"no")), "address": a}
+        return {**(answer(200, self.pages[path], headers={"content-type": "text/html; charset=utf-8", **({"set-cookie": self.jar[path], "date": "Tue, 29 Dec 2026 10:00:00 GMT"} if path in self.jar else {})}) if path in self.pages else answer(404, b"no")), "address": a}
 
 
 class Check(unittest.TestCase):
@@ -223,6 +223,10 @@ class Check(unittest.TestCase):
         tap = lambda *l: "".join(f'<a href="{x}">x</a>' for x in l).encode(); had = dict(self.w.pages)
         for i, p in enumerate(("/", "/a", "/b", "/c")): self.w.pages[p] += tap("tel:+250 788 000 000", *(["tel:0788000009", "mailto:Shop@a.example"] if p == "/c" else []))
         self.t += 86400; self.run_all(); self.assertEqual(see()["reach"], {"all": 3, "rows": [{"said": "+250788000000", "n": 4, "pages": ["/", "/a", "/b", "/c"]}, {"said": "0788000009", "n": 1, "pages": ["/c"]}, {"said": "shop@a.example", "n": 1, "pages": ["/c"]}]}); self.w.pages = had
+        # every cookie the pages set, the unprotected ones first; what is inside is kept nowhere
+        self.w.jar = {"/a": "sid=hush1; Secure; HttpOnly\ncart=hush2; Max-Age=86400", "/b": "sid=hush3; Secure; HttpOnly\ncart=hush4; Secure; Max-Age=172800"}; self.t += 86400; self.run_all()
+        self.assertEqual(see()["cookies"], {"all": 2, "rows": [{"name": "cart", "n": 2, "days": 2, "safe": False, "shut": False, "pages": ["/a", "/b"]}, {"name": "sid", "n": 2, "days": None, "safe": True, "shut": True, "pages": ["/a", "/b"]}]})
+        self.assertFalse(any("hush" in x for x in self.q.db.iterdump())); self.assertEqual([p for p, in self.q.db.execute("select page from qy_found where id='cookie_unsafe' and state='open'")], [AT + "/a"], "the unprotected one stood second"); self.w.jar = {}
         # how a page looks when somebody shares it: what it asks for itself, otherwise its own title and description
         head = lambda p, x: self.w.pages[p].replace(b"</title>", b"</title>" + x.encode(), 1); og = lambda k, v: f'<meta property="og:{k}" content="{v}">'
         self.w.pages["/e"] = head("/e", og("title", "Page e for friends") + og("image", "/pic/e.png")); self.w.pages["/a"] = head("/a", og("image", f"{AT}/pic/e.png") + og("description", "All of a")); self.t += 86400; self.run_all(); x = see()["share"]

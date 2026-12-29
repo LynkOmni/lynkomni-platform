@@ -665,3 +665,10 @@ test("what newly fits a kept filter is told each week, and looking changes nothi
   v.act(`viewtell:${i("K words")}`); assert.equal(q.views(w.site)[i("K words")]!.seen, undefined); q.keepView("Ama", w.site, "faults", "By words", { fgfind: "title" }); v.page = "site"; v.act("tog:fg"); const h = v.draw(); assert.ok(h.includes(`data-qy="viewtell:${i("K faults")}"`) && !h.includes(`data-qy="viewtell:${i("By words")}"`), "a search by words of one language is not compared");
   v.who = "Lina"; v.act(`viewtell:${i("K pages")}`); assert.ok(q.views(w.site)[i("K pages")]!.seen);
 });
+test("cookies of the own pages, each page's part in search, and how much places move", () => {
+  const read = (c: string) => qyFacts({ address: "https://a.example/", status: 200, hops: 0, ms: 1, headers: { date: "Tue, 29 Dec 2026 10:00:00 GMT", "set-cookie": c }, html: "<title>A</title>" });
+  const p = read("cart=secret1; Max-Age=90000; Path=/\nsid=secret2; Secure; HttpOnly\nold=x; max-age=0\nlang=en; Expires=Thu, 31 Dec 2026 10:00:00 GMT; Secure\nbroken"); assert.deepEqual(p.cookies, [["cart", 2, 0, 0], ["sid", null, 1, 1], ["lang", 2, 1, 0]]); assert.ok(!JSON.stringify(p).includes("secret"), "what is inside is never kept");
+  assert.equal(p.facts["cookie_unsafe"], 1, "one of several is enough"); assert.equal(read("a=1; Secure\nb=2; secure").facts["cookie_unsafe"], 0); assert.equal(read("a=secure").facts["cookie_unsafe"], 1, "the word inside the cookie is no protection");
+  const { v, w } = make(); const bare = (): string => v.draw().replace(/[\u2066-\u2069]/g, ""); v.page = "site"; const h = bare(); assert.match(h, /cart<\/b><span>Stays, in days: 30 · Also sent without protection · Scripts can read it · /); assert.match(h, /session<\/b><span>Goes when the browser is closed · /); v.page = "ranks"; const r = bare(); assert.match(r, /Part of all times your pages were shown: 44/); assert.match(r, /More than usual<\/b><\/p><p>Places a day, last 7 days: 2\.1\. In the 28 days before: 1\.2\./);
+  delete w.steps!.move; assert.doesNotMatch(v.draw(), /How much your places move/);
+});
