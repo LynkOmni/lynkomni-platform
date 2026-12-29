@@ -29,7 +29,7 @@ class OwnHelpTest(unittest.TestCase):
         self.assertEqual(self.k.mine("kivu", "ama", MON)["yours"], [t]); self.assertRegex(self.k.of("kivu").find(t)["ref"], r"^LOCASE-\d{4}-\d{4}-\d{4}$")
         self.assertTrue(self.k.say("kivu", "ama", t, "It leaves at five, card 4111 1111 1111 1111", 1, "p-1", MON + 60)["ok"]); self.assertTrue(self.k.say("kivu", "ama", t, "again", 1, "p-1", MON + 90)["ok"])
         self.do("ama", "note", t, "Driver was ill"); seen = self.k.seen_by_customer("kivu", "jean")[0]; self.assertEqual([m["from"] for m in seen["messages"]], ["customer", "helper"]); self.assertNotIn("4111 1111", seen["messages"][1]["text"])
-        self.do("ama", "solve", t, at=MON + 120); self.assertTrue(self.k.rate("kivu", "jean", t, 5, "Fast", MON + 180)["ok"]); self.assertEqual(self.k.rate("kivu", "jean", t, 1)["why"], "step"); self.k.desks.clear()
+        self.do("ama", "solve", t, at=MON + 120); self.assertTrue(self.k.rate("kivu", "jean", t, 5, "Fast", MON + 180)["ok"]); self.assertEqual(self.k.rate("kivu", "jean", t, 9)["why"], "stars"); self.k.desks.clear()
         rep = self.k.report("kivu", "ama", MON - 86400, MON + 86400); self.assertEqual((rep["tickets"], rep["solved"], rep["inTime"], rep["stars"]), (1, 1, 1, {"count": 1, "sum": 5}))
         for w in ("jean", "Jean", "delivery", "five", "Fast", "ill"): self.assertNotIn(w, self.log())
 

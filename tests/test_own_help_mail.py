@@ -56,6 +56,21 @@ class Desk(unittest.TestCase):
         rows = self.M.aside("kivu", "ama", MON); self.assertEqual(rows[-1]["why"], "automatic"); had = len(self.tickets()); self.assertEqual(self.M.make_ticket("kivu", "ama", rows[-1]["id"], MON + 5000)["state"], "opened"); self.assertEqual((len(self.tickets()), len(self.M.aside("kivu", "ama", MON))), (had + 1, len(rows) - 1))
         with self.assertRaises(PermissionError): self.M.aside("kivu", "stranger", MON)
 
+    def test_two_emails_put_together_are_answered_once(self):
+        self.mail("Where is it?", "First"); self.mail("Still nothing", "Second", at=MON + 60); a, b = self.tickets(); n = len(self.out()); do = lambda *x, at=MON + 120: self.k.do("kivu", "ama", *x, now=at)
+        self.k.say("kivu", "ama", b["id"], "I look now.", 9, now=MON + 90); self.assertTrue(do("merge", a["id"], b["id"])["ok"]); self.M.post("kivu", MON + 130); self.assertEqual(len(self.out()), n + 1)
+        self.k.say("kivu", "ama", a["id"], "It comes at three.", 9, now=MON + 180); last = self.text(self.out()[-1]); self.assertIn("It comes at three.", last); self.assertNotIn("I look now.", last); self.assertEqual(len(self.out()), n + 2)
+        self.assertEqual([m["text"].split("\n")[-1] for m in a["messages"]], ["Where is it?", "Still nothing", "I look now.", "It comes at three."]); self.assertEqual(self.k.of("kivu").for_customer(b["customer"], b["id"])["merged"], a["ref"])
+
+    def test_a_question_written_down_for_somebody(self):
+        ask = lambda **x: self.k.open_for("kivu", "ama", {"name": "Eva", "text": "The lamp is broken", "lang": "en", **x}, now=MON); self.assertEqual([ask()["why"], ask(email="not one")["why"], ask(customer="stranger")["why"]], ["not_found"] * 3)
+        self.assertEqual(self.k.open_for("kivu", "stranger", {"name": "Eva", "text": "x", "email": "eva@example.com"}, now=MON)["why"], "rights"); self.assertFalse(self.p.c.store.db.execute("select 1 from own_help_mail").fetchone())
+        self.assertTrue(ask(email="Eva@Example.com")["ok"]); t = self.tickets()[0]; self.assertEqual((t["way"], t["helper"], t["by"]), ("email", "ama", "ama")); self.assertEqual([m["To"] for m in self.out()], ["eva@example.com"])
+        self.assertTrue(ask(customer=t["customer"], text="And the cable")["ok"]); self.assertNotIn("eva@", json.dumps(self.k.of("kivu").state(), ensure_ascii=False))
+        r = self.k.do("kivu", "ama", "add_ready", {"title": "Done", "text": {"en": "It is done, {name}"}}, now=MON); self.k.do("kivu", "ama", "set_macro", r["id"], {"then": "solve", "kind": ""}, now=MON)
+        n = len(self.out()); self.assertTrue(self.k.say_ready("kivu", "ama", t["id"], r["id"], "It is done, Eva", 9, "o1", now=MON + 60)["ok"]); self.assertEqual(t["step"], "solved"); self.assertIn("It is done, Eva", " ".join(self.text(m) for m in self.out()[n:]))
+        x = self.tickets()[1]; self.k.say("kivu", "ama", x["id"], "It comes", 9, now=MON + 60); self.assertEqual(self.k.do("kivu", "ama", "many", [x["id"], t["id"]], "solve", "", "", now=MON + 90)["left"], [{"id": t["id"], "why": "step"}]); self.assertEqual(x["step"], "solved")
+
     def test_a_sender_nobody_could_prove(self):
         ref = self.tickets()[0]["ref"] if self.mail()["state"] == "opened" else ""; n = len(self.out()); r = self.mail("Send it to another address", f"Re: {ref}", proven=False)
         self.assertEqual((r["state"], len(self.tickets()), len(self.out())), ("opened", 2, n)); self.assertFalse(self.tickets()[1]["mail"]["sure"]); self.assertEqual(len(self.tickets()[0]["messages"]), 1)

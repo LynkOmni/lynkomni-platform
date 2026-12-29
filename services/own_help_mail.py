@@ -63,9 +63,16 @@ class OwnHelpMail:
         if why == "ours": return {"state": "nobody"}
         if why is None and not I.question(mail): why = "empty"
         return s._aside(business, mail, why, now) if why else s._take(business, brand, mail, addr, who, mark, now)
+    @staticmethod
+    def addressed(x): return I.address(x) if isinstance(x, str) else ""
+    def keep(s, business, addr):
+        """The customer behind an address: the address stays in the vault, the desk only has their mark."""
+        who = s._who(business, addr)
+        if not s.db.execute("select 1 from own_help_mail where customer=?", (who,)).fetchone(): s.db.execute("insert into own_help_mail values(?,?,?)", (who, business, s.p.vault.put(f"own_help_mail:{who}", "email", addr))); s.db.commit()
+        return who
     def _take(s, business, brand, mail, addr, who, mark, now):
         d, sure = s.k._desk(business), mail.get("proven") is True
-        if not s.db.execute("select 1 from own_help_mail where customer=?", (who,)).fetchone(): s.db.execute("insert into own_help_mail values(?,?,?)", (who, business, s.p.vault.put(f"own_help_mail:{who}", "email", addr))); s.db.commit()
+        s.keep(business, addr)
         ref = I.ticket_of(mail); old = next((t for t in d.tickets if t["ref"] == ref and t["customer"] == who), None) if ref and sure else None; origin = f"mail:{mark}"
         if old: r, state, words = None, "joined", I.own_words(mail.get("text")) or I.question(mail); r = s.k.write(business, who, old["id"], words, origin=origin, now=now)
         else: r, state = s.k.ask(business, who, " ".join(str(mail.get("name") or "").split())[:80], I.question(mail), s._lang(d, mail), how="email", brand=brand, origin=origin, now=now), "opened"
@@ -135,7 +142,7 @@ class OwnHelpMail:
         for t in d.tickets if d else ():
             m = t.get("mail")
             if not m or not t["customer"].startswith("mail-"): continue
-            new = [(i, x["text"]) for i, x in enumerate(t["messages"]) if i >= m["upto"] and x["from"] in ("helper", "assistant") and "file" not in x and x["text"]]; was = dict(m)
+            new = [(i, x["text"]) for i, x in enumerate(t["messages"]) if i >= m["upto"] and x["from"] in ("helper", "assistant") and not x["origin"].startswith("merged:") and "file" not in x and x["text"]]; was = dict(m)
             ids, files = s._out(t, m) if s._door_open() else ([], [])
             if ids and not files: m["files"] = [*m.get("files", []), *ids]
             if new or files:

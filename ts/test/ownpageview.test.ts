@@ -4,12 +4,12 @@ import assert from "node:assert/strict";
 import { CHAT } from "../src/chat.generated.js";
 import { OwnHelpDesk, ohStrict } from "../src/ownhelp.js";
 import { OwnLooks, newOlMore } from "../src/ownlook.js";
-import { newOwpState, ownPageAct, ownPageHtml, ownPageInput, ownPageSay } from "../src/ownpageview.js";
+import { newOwpState, owpMayHtml, ownPageAct, ownPageHtml, ownPageInput, ownPageSay } from "../src/ownpageview.js";
 import type { OwpLook, OwpState } from "../src/ownpageview.js";
 import type { ChatRegister } from "../src/chat.js";
 
 const AT = Date.UTC(2027, 0, 4, 9) / 60_000, t = (k: string, v: Record<string, string | number> = {}): string => [k, ...Object.values(v)].join(" "), esc = (s: string): string => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
-const L: OwpLook = { t, esc, lang: "en", num: String, when: String, dayAt: (x) => String(Math.floor(x / 1440)), reg: CHAT as unknown as ChatRegister, chat: { t, icon: () => "", chip: () => "", clock: String, reducedMotion: true } as OwpLook["chat"] };
+const L: OwpLook = { t, esc, lang: "en", dir: "ltr", num: String, when: String, dayAt: (x) => String(Math.floor(x / 1440)), reg: CHAT as unknown as ChatRegister, chat: { t, icon: () => "", chip: () => "", clock: String, reducedMotion: true } as OwpLook["chat"] };
 const look = (brand: string, name: string) => ({ brand, name, colour: "#0F766E", welcome: { en: `Hello from ${name}` }, footer: [], address: "", powered: true, assistant: "" });
 function start(): OwpState { const D = new OwnHelpDesk("max", { id: "ama", name: "Ama", langs: ["en"] }, { team: "Help", hours: "Shop", offset: 0 }), more = newOlMore(); more.questions = [{ id: "q1", ask: { en: "What is it?" }, kind: "choice", choices: ["Order", "Other"], must: true }, { id: "q2", ask: { en: "Order number?" }, kind: "number", choices: [], must: true, after: { id: "q1", is: "Order" } }]; const st = newOwpState(D, new OwnLooks("max", [{ look: look("main", "Kivu"), more }]), AT); st.me = { id: "jean", name: "Jean" }; return st; }
 const page = (st: OwpState): string => ownPageHtml(L, st);
@@ -49,4 +49,11 @@ test("a time instead of waiting: the free times by day, chosen, moved and given 
   assert.equal(st.D.later(st.D.find(id)!, AT), true); h = page(st); assert.ok(h.includes("ohc_yours")); assert.ok(h.includes("ohc_change")); assert.equal(h.includes("owp:time:take-"), false); assert.equal(h.includes("Ama"), false);
   const days = [...new Set(free.map((x) => String(Math.floor(x / 1440))))]; press("owp:time:pick"); ownPageInput(st, "owp:time:day", days[1]!); take(); assert.equal(Math.floor(st.D.find(id)!.time!.at / 1440), Number(days[1]));
   press("owp:time:back"); assert.equal(st.D.later(st.D.find(id)!, AT), false); assert.ok(page(st).includes("ohc_pick")); st.D.setOnline("ama", true, AT); st.D.assign(AT); assert.equal(page(st).includes("owp:time:"), false);
+});
+test("a customer finds their own tickets, says it is solved, writes with the stars and changes them, and sees a merged one", () => {
+  const st = start(), D = st.D, press = (a: string): boolean => ownPageAct(L, st, a), ask = (text: string, m: number): string => { const id = D.open({ customer: st.me!.id, name: "Jean", way: "help_page", text, lang: "en", at: AT + m }).id!; D.assign(AT + m); return id; }; D.addArticle("ama", { title: { en: "Late parcels" }, text: { en: "They come on Monday" }, live: true }, AT);
+  assert.equal(owpMayHtml(L, st), ""); st.text = "my parcels are late"; assert.ok(page(st).includes("They come on Monday")); st.text = ""; const a = ask("Late parcel", 1); assert.equal(page(st).includes("owpMine"), false); const b = ask("Late again", 2); ask("A broken lamp", 3); ask("An invoice", 4);
+  assert.equal(ownPageInput(st, "owp:mine", "LAMP"), "typed"); assert.ok(page(st).includes("A broken lamp")); assert.equal(page(st).includes("An invoice"), false); st.mine = ""; press("owp:which:solved"); assert.ok(page(st).includes("ohw_none")); press("owp:which:all");
+  D.merge("ama", a, b, AT + 5); press(`owp:open:${b}`); assert.ok(page(st).includes(`owp:open:${a}`)); assert.equal(page(st).includes("owp:solved"), false); press(`owp:open:${a}`); press("owp:solved"); assert.equal(D.find(a)!.step, "solved"); press("owp:rate:2"); press("owp:word"); assert.ok(page(st).includes("sud_empty"));
+  ownPageInput(st, "owp:word", "It took long"); press("owp:word"); assert.equal(D.find(a)!.said, "It took long"); press("owp:again"); press("owp:rate:5"); assert.deepEqual([D.find(a)!.stars, D.find(a)!.said], [5, "It took long"]);
 });

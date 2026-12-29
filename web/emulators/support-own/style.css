@@ -185,3 +185,6 @@
 /* the ticket board: a column for each step beside each other where there is room, under each other on a phone */
 .ohw-board { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 16px; align-items: start; } .ohw-col { display: flex; flex-direction: column; gap: 8px; min-inline-size: 0; } .ohw-col h3 { margin: 0; font: 700 14px var(--font-heading); color: var(--text-primary); padding-block-end: 6px; border-block-end: 3px solid var(--brand-primary); overflow-wrap: anywhere; } .ohw-col p { margin: 0; color: var(--text-secondary); }
 .ohv-by > * + * { margin-block-start: 10px; }
+.owp-may { border: 1px solid var(--border-subtle); border-radius: var(--radius-control); padding: 0 12px; margin-block-end: 8px; } .owp-may summary { min-height: 44px; padding-block: 11px; line-height: 22px; cursor: pointer; } .owp-may p { margin: 0 0 12px; } .owp-may summary:focus-visible { outline: 3px solid var(--focus-ring); }
+#owpMay:empty { display: none; }
+.sup-q[aria-pressed="true"] { background: var(--brand-subtle); }

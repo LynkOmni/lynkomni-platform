@@ -10,7 +10,7 @@ import { Country, EventLog, Words, applyRoot, esc, fitToWidth, pageWaiting, pane
 import type { Build, PanelState } from "../../../ts/src/emulator.js";
 import { OwnHelpDesk, ohAsks } from "../../../ts/src/ownhelp.js";
 import { OwnLooks, newOlMore } from "../../../ts/src/ownlook.js";
-import { newOwpState, ownPageAct, ownPageHtml, ownPageInput, ownPageSay } from "../../../ts/src/ownpageview.js";
+import { newOwpState, owpMayHtml, ownPageAct, ownPageHtml, ownPageInput, ownPageSay } from "../../../ts/src/ownpageview.js";
 import type { OwpLook, OwpState } from "../../../ts/src/ownpageview.js";
 import { CHAT } from "../../../ts/src/chat.generated.js";
 import { mask } from "../../../ts/src/chat.js";
@@ -26,7 +26,7 @@ import { watchNames } from "../../../ts/src/names.js";
 import { DeviceKeyboard } from "../../../ts/src/keyboard.js";
 
 declare const DATA: Build;
-const STAGES = ["help_page", "help_page_search", "help_page_questions", "help_page_ticket", "help_page_rating", "help_page_closed", "help_page_brand", "visitor", "visitor_answered", "choosing_a_time", "time_chosen", "no_time_free", "step_by_step", "all_steps_done", "a_person_comes"] as const;
+const STAGES = ["help_page", "help_page_search", "help_page_questions", "help_page_ticket", "help_page_rating", "own_tickets", "help_while_writing", "help_page_closed", "help_page_brand", "visitor", "visitor_answered", "choosing_a_time", "time_chosen", "no_time_free", "step_by_step", "all_steps_done", "a_person_comes"] as const;
 type Stage = (typeof STAGES)[number];
 const SIZES = { phone: { interface: "phone.touch", width: 390, height: 844, rig: 400 }, tablet: { interface: "tablet.touch", width: 768, height: 1000, rig: 820 }, web: { interface: "computer.pointer", width: 1200, height: 780, rig: 1240 } } as const;
 let SIZE: keyof typeof SIZES = "phone";
@@ -43,7 +43,7 @@ setChatPictures(DATA.brand.identity);
 /** Monday 4 January 2027 at the business, as a sample. */
 const DAY = Math.floor(Date.UTC(2027, 0, 4) / 60_000), at = (h: number, m = 0): number => DAY + h * 60 + m;
 const fmt = (x: number, o: Intl.DateTimeFormatOptions): string => new Intl.DateTimeFormat(C.locale(), { ...o, timeZone: "UTC" }).format(x * 60_000);
-const look = (): OwpLook => ({ t, esc, lang: W.htmlLang(), rtl: W.dir() === "rtl", num: (n) => new Intl.NumberFormat(C.locale()).format(n), reg: CHAT, when: (x) => fmt(x, { weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }), dayAt: (x) => fmt(x, { weekday: "long", day: "numeric", month: "short" }),
+const look = (): OwpLook => ({ t, esc, lang: W.htmlLang(), rtl: W.dir() === "rtl", dir: W.dir() === "rtl" ? "rtl" : "ltr", num: (n) => new Intl.NumberFormat(C.locale()).format(n), reg: CHAT, when: (x) => fmt(x, { weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }), dayAt: (x) => fmt(x, { weekday: "long", day: "numeric", month: "short" }),
   chat: { t, icon: (id, cls) => icon(id, cls), chip: (s) => chip(s as UserState), clock: (x) => fmt(x, { hour: "numeric", minute: "2-digit" }), reducedMotion: matchMedia("(prefers-reduced-motion: reduce)").matches } });
 /** A sample logo, drawn here: a basket with two leaves. */
 function sampleLogo(): string {
@@ -85,6 +85,8 @@ function stage(k: Stage): void {
   else if (k === "help_page_questions") { w.more.questions = [{ id: "q1", ask: { [lang]: t("sud_t_orders") }, kind: "choice", choices: [t("sup_is_delivery_late"), t("sup_is_order_wrong")], must: true }, { id: "q2", ask: { [lang]: t("olv_q_hint") }, kind: "number", choices: [], must: false, after: { id: "q1", is: t("sup_is_delivery_late") } }]; P.text = t("sup_is_delivery_late"); ownPageAct(L, P, "owp:send"); }
   else if (k === "help_page_ticket") { P.D.say("ama", jean, t("ohv_ready_hint", { name: "Jean", number: "2101" }), at(9, 40), 1); ownPageAct(L, P, `owp:open:${jean}`); }
   else if (k === "help_page_rating") ownPageAct(L, P, `owp:open:${P.D.tickets[0]!.id}`);
+  else if (k === "own_tickets") { for (const m of [40, 45, 50]) { const id = P.D.open({ customer: "jean", name: "Jean", way: "help_page", text: t("sud_t_orders"), lang, at: at(9, m), brand: "main" }).id!; if (m !== 50) P.D.customerSolved("jean", id, at(9, m + 2)); } P.which = "solved"; }
+  else if (k === "help_while_writing") P.text = t("sup_is_order_wrong");
   else if (k === "help_page_closed") { P.now = at(22); w.more.welcomes = { closed: { [lang]: t("olv_eg_closed") } }; w.more.footer = { ...w.more.footer, preset: 5, contact: "help@example.com" }; }
   else if (k === "help_page_brand") { const id = P.looks.addBrand("main", "Kivu Bakery").id; if (id) { const b = P.looks.now.get(id)!; b.look.colour = "#6D28D9"; b.look.welcome = { [lang]: t("sow_welcome_hint") }; P.brand = id; } }
   else if (k === "choosing_a_time" || k === "time_chosen" || k === "no_time_free") {
@@ -110,16 +112,23 @@ async function sendFile(f: File): Promise<void> {
   else if (p.D.attach(p.me.id, ticket, { id, name: f.name, size: f.size }, p.now).ok) { const go = (): void => { if (!S.online) { window.setTimeout(go, 1000); return; } p.D.checked(ticket, id, seen.result, p.now); if (p === P && !isTyping()) draw(); }; window.setTimeout(go, 1200); }
   draw();
 }
+/** Files chosen before asking: judged at once, and sent with the question. */
+const ASK: File[] = [];
+async function askFile(f: File): Promise<void> {
+  const p = P, R = ATTACHMENTS as unknown as AttachmentRegister, max = attachLimitMb(R, "person", p.D.tier), seen = judgeFile(R, f.name, new Uint8Array(await f.slice(0, 64).arrayBuffer()), f.size, max);
+  if (seen.result === "refused") p.msg = { level: "error", text: seen.why === "too_big" ? t("ohv_f_big", { n: look().num(max) }) : t(seen.why === "empty" ? "ohv_f_empty" : "ohv_f_program"), fix: { label: t("ohv_f_add"), act: "owp:pickfile" } }; else { ASK.push(f); p.files.push({ name: f.name, size: f.size }); p.msg = null; } draw();
+}
 /** A choice is drawn once the press that left it is over, and the place stays. */
 function drawSoon(): void { window.setTimeout(() => { const id = document.activeElement?.id ?? ""; draw(); if (id) document.getElementById(id)?.focus({ preventScroll: true }); }, 0); }
 function act(a: string): void {
+  if (a === "owp:pickfile") { document.getElementById("owpAskFile")?.click(); return; } if (a.startsWith("owp:unfile:")) ASK.splice(Number(a.slice(11)), 1);
   if (a === "ch:attach") { document.getElementById("owpFile")?.click(); return; }
   if (a === "ch:send" || a === "ch:sendmasked") { send(a === "ch:sendmasked"); return; }
   if (a === "ch:edit") { P.warn = []; draw(); document.getElementById("chIn")?.focus(); return; }
   if (a.startsWith("ch:details:")) { const id = a.slice(11); P.details = P.details === id ? "" : id; draw(); return; }
   if (a === "ch:closedetails") { P.details = ""; draw(); return; }
   if (a === "owp:signin") { P.me = { id: "jean", name: "Jean" }; draw(); return; }                                                     // the one account sign-in, already done in this sample
-  const had = P.D.tickets.length; if (visitorAct(P.ask, a) || ownPageAct(look(), P, a)) { if (P.D.tickets.length > had) { LOG.emit("CustomerAsked", { conversation: P.open }, "server"); helper(P.open); } draw(); }
+  const had = P.D.tickets.length; if (visitorAct(P.ask, a) || ownPageAct(look(), P, a)) { if (P.D.tickets.length > had) { LOG.emit("CustomerAsked", { conversation: P.open }, "server"); helper(P.open); if (ASK.length) { P.files = []; const m = P.msg; void Promise.all(ASK.splice(0).map(sendFile)).then(() => { if (!P.msg) { P.msg = m; draw(); } }); } } draw(); }
 }
 function panel(): void {
   $("#panel").innerHTML = panelHtml(["online", "firstopen", "country", "dark", "lang", "turn"], S, W, C) + `<div class="ctl-extra"><label for="cView">${esc(t("hlp_size"))}</label><select id="cView">${(["phone", "tablet", "web"] as const).map((z) => `<option value="${z}"${z === SIZE ? " selected" : ""}>${esc(t(z === "phone" ? "bd_crop_phone" : z === "web" ? "bd_crop_computer" : "hlp_tablet"))}</option>`).join("")}</select></div>` + anyDeviceHtml(t);
@@ -132,8 +141,8 @@ function main(): void {
   document.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("[data-act]"); if (b && !b.hasAttribute("disabled")) act(b.dataset["act"] ?? ""); });
   document.addEventListener("submit", (e) => { e.preventDefault(); act("owp:search"); });
   // typing is kept where the box is drawn from, and the page is never drawn again while a box is being typed in
-  document.addEventListener("input", (e) => { const i = e.target as HTMLInputElement, k = i.dataset["in"] ?? ""; if (k === "sv:text") P.ask.text = i.value; else if (k === "chat") P.draft = i.value; else if (k.startsWith("owp:") && i.matches("input:not([type=file]), textarea")) ownPageInput(P, k, i.value); });
-  document.addEventListener("change", (e) => { const i = e.target as HTMLInputElement, k = i.dataset?.["in"] ?? ""; if (k === "owp:file") { const f = i.files?.[0]; if (f) void sendFile(f); } else if ((k.startsWith("owp:q:") || k.startsWith("owp:time:")) && i.matches("select") && ownPageInput(P, k, i.value) === "chosen") drawSoon(); });
+  document.addEventListener("input", (e) => { const i = e.target as HTMLInputElement, k = i.dataset["in"] ?? ""; if (k === "sv:text") P.ask.text = i.value; else if (k === "chat") P.draft = i.value; else if (k.startsWith("owp:") && i.matches("input:not([type=file]), textarea")) { ownPageInput(P, k, i.value); if (k === "owp:text") { const el = document.getElementById("owpMay"), h = owpMayHtml(look(), P); if (el && el.innerHTML !== h) el.innerHTML = h; } } });
+  document.addEventListener("change", (e) => { const i = e.target as HTMLInputElement, k = i.dataset?.["in"] ?? ""; if (k === "owp:file") { const f = i.files?.[0]; if (f) void sendFile(f); } else if (k === "owp:askfile") { const f = i.files?.[0]; if (f) void askFile(f); } else if ((k.startsWith("owp:q:") || k.startsWith("owp:time:")) && i.matches("select") && ownPageInput(P, k, i.value) === "chosen") drawSoon(); });
   $("#panel").addEventListener("change", (e) => {
     const el = e.target as HTMLSelectElement; if (el.id === "cView") { SIZE = el.value as keyof typeof SIZES; draw(); fit(); return; }
     const lang = S.lang; if (panelChange(el, S, DATA)) panel(); if (S.lang !== lang) stage(S.stage); else draw(); fit();

@@ -25,7 +25,7 @@ test("a customer's ticket from the first word to the rating, with the promise to
   D.write("jean", id, "It came, thank you", day(5, 10)); D.solve("ama", id, day(5, 10, 20));
   assert.equal(D.clock(id, day(7, 9), "solve")!.used, 80);                                        // 60 on Monday until the wait, 20 on Tuesday after it
   const seen = D.forCustomer("jean", id)!; assert.equal(seen.messages.some((m) => m.text.includes("Driver")), false); assert.equal(seen.helper, "Ama"); assert.equal(D.forCustomer("paul", id), null);
-  assert.equal(why(D.rate("paul", id, 5)), "not_found"); assert.equal(why(D.rate("jean", id, 9)), "stars"); assert.equal(D.rate("jean", id, 5).ok, true); assert.equal(why(D.rate("jean", id, 1)), "step");
+  assert.equal(why(D.rate("paul", id, 5)), "not_found"); assert.equal(why(D.rate("jean", id, 9)), "stars"); assert.equal(D.rate("jean", id, 1).ok, true); assert.equal(D.rate("jean", id, 5).ok, true);
 });
 test("two people never answer at once, and a message sent twice after no internet joins once", () => {
   const D = desk(); D.addPerson("ama", { id: "ben", name: "Ben", role: "helper", teams: ["t1"], langs: ["en"] }, MON);

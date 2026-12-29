@@ -18,7 +18,7 @@ from core.own_help import OwnHelp  # noqa: E402
 
 OUT = os.path.join(ROOT, "contract", "vectors", "own-help.v1.json")
 MON = 29985660                                    # Tuesday 5 January 2027, 09:00 UTC, in minutes since 1970
-NAMES = {"addHours": "add_hours", "setHours": "set_hours", "addTeam": "add_team", "setTeam": "set_team", "removeTeam": "remove_team", "removeHours": "remove_hours", "setTimes": "set_times", "addPerson": "add_person", "setPerson": "set_person",
+NAMES = {"setUrgent": "set_urgent", "setAside": "set_aside", "openFor": "open_for", "customerSolved": "customer_solved", "setMacro": "set_macro", "sayReady": "say_ready", "articleFor": "article_for", "addHours": "add_hours", "setHours": "set_hours", "addTeam": "add_team", "setTeam": "set_team", "removeTeam": "remove_team", "removeHours": "remove_hours", "setTimes": "set_times", "addPerson": "add_person", "setPerson": "set_person",
          "setRole": "set_role", "removePerson": "remove_person", "setOnline": "set_online", "addKind": "add_kind", "setKind": "set_kind", "removeKind": "remove_kind", "addReady": "add_ready", "setReady": "set_ready", "removeReady": "remove_ready",
          "approveReady": "approve_ready", "readyFor": "ready_for", "addArticle": "add_article", "setArticle": "set_article", "removeArticle": "remove_article", "showArticle": "show_article", "addRule": "add_rule", "setRule": "set_rule",
          "removeRule": "remove_rule", "switchRule": "switch_rule", "waitFor": "wait_for", "assistantSolved": "assistant_solved", "pass": "pass_on", "answerAsk": "answer_ask", "answerAll": "answer_all", "toReview": "to_review", "forCustomer": "for_customer",
@@ -85,6 +85,12 @@ def walk(seed, tier, steps):
             *[lambda: ("split", [(x := d.find(t)) and x["helper"] or by, t, pick(["My invoice is wrong", "urgent leak", " "]), pick(["", ids(d.kinds)]), at])] * 2, lambda: ("tie", [by, t, [ids(d.tickets), ids(d.tickets)], at]), lambda: ("untie", [by, t, at]), lambda: ("answerAll", [by, t, pick([{"en": "Fixed", "fr": "Réparé"}, {"en": "Fixed", "fr": "", "fr@CM": "Réparé"}, {"fr": "Réparé"}, {"en": ""}]), pick([True, True, False]), at]), lambda: ("close", [at]), lambda: ("tick", [at]),
             *[lambda: ("setGuide", [lead(), pick(["", "", ids(d.guides)]), guide(), at])] * 2, lambda: ("switchGuide", [by, ids(d.guides), pick([True, True, False]), at]), *([lambda: ("removeGuide", [by, ids(d.guides), at])] if rnd.random() < .3 else []),
             *[lambda: ("guideAnswer", [(x := d.find(on_way())) and x["customer"] or "jean", x["id"] if x else t, pick([True, True, True, False]), pick([done(x), done(x), done(x), 0]), at])] * 5, lambda: ("guidePerson", [(x := d.find(on_way())) and x["customer"] or "jean", x["id"] if x else t, at]),
+            *[lambda: ("setUrgent", [(x := d.find(t)) and x["helper"] or by, t, pick([True, False]), at])] * 2, *[lambda: ("change", [(x := d.find(t)) and x["helper"] or by, t, pick([{"kind": ids(d.kinds)}, {"kind": ""}, {"lang": lang()}, {"brand": pick(["main", "b2", ""])}, {"brand": "b2", "lang": "fr"}]), at])] * 3,
+            *[lambda: ("setAside", [(x := d.find(t)) and x["helper"] or by, t, pick([at + 300, at + 3000, 0, at + 999999]), at])] * 3, *[lambda: ("merge", [(x := d.find(t)) and x["helper"] or "ama", t, pick([y["id"] for y in d.tickets if x and y["customer"] == x["customer"] and d._is_open(y)] or ["none"]), at])] * 4,
+            *[lambda: ("many", [pick(["ama", by]), [ids(d.tickets), ids(d.tickets), t], (w := pick(["solve", "wait", "urgent", "not_urgent", "kind", "pass", "gone"])), ids(d.kinds) if w == "kind" else ids(d.teams), pick(["not mine", ""]), at])] * 2,
+            *[lambda: ("openFor", [by, {"customer": pick([cust(), cust(), ""]), "name": pick(["Jean", "Jean", " "]), "way": "chat", "text": pick(SAID), "lang": lang()}, at])] * 2, *[lambda: ("customerSolved", [(x := d.find(t)) and x["customer"] or "jean", t, at])] * 2,
+            *[lambda: ("setMacro", [lead(), ids(d.ready), {"then": pick(["", "for_customer", "solve", "gone"]), "kind": pick(["", ids(d.kinds)])}, at])] * 2, *[lambda: ("sayReady", [(x := d.find(t)) and x["helper"] or by, t, ids(d.ready), "Soon", at, len(x["messages"]) if x else 0, f"r{made}"])] * 3,
+            lambda: ("articleFor", [ids(d.articles), t]), *[lambda: ("matches", [by, {"words": pick(["late", "delivery LATE", "jean refund", "elodie", "zzz", "REF"])}, at])] * 2,
             lambda: ("clock", [t, at, pick(["answer", "solve"])]), *[lambda: ("rate", [(x := d.find(t)) and x["customer"] or "jean", t, pick([1, 2, 5, 9]), "fine"])] * 2, lambda: ("review", [by, t, pick([True, False]), pick(["Good", ""])]), lambda: ("report", [by, at - pick([10000, 600000]), at + 1]), lambda: ("used", [at, MON]),
             *[lambda: ("setReport", [by, pick(["", "", ids(d.reports)]), own(), at])] * 2, lambda: ("removeReport", [by, ids(d.reports), at]), lambda: ("dueReports", [at]), lambda: ("rows", [by, pick(["kind", "team", "helper", "way", "brand", "lang", "weekday", "hour"]), at - pick([10000, 600000]), at + 1]),
             lambda: ("setOwnRole", [lead(), pick(["", ids(d.roles)]), {"name": pick(["Reader", "Night", "Money", " "]), "rights": pick([["reports"], ["review", "answer"], ["take_data", "reports", "people"], []])}, at]), lambda: ("removeOwnRole", [lead(), ids(d.roles), at]),
@@ -115,6 +121,22 @@ def busy():
     for x in ("kind", "team", "helper", "way", "brand", "lang", "weekday", "hour"): go("rows", "ama", x, at, end)
     go("hush", "ama", "lang:de:", end); go("useAdvice", "ama", f"team:{d.kinds[0]['id']}:{money}", end); go("advice", "ama", end); go("setOnline", "ben", False, end); go("advice", "ama", end + 90 * 1440)
     return {"tier": "max", "offset": 0, "steps": out, "end": print_of(d.state())}
+
+
+def by_hand():
+    """A shop on Pro, a Tuesday. Worked by hand: Jean asks at 9:00 and again at 9:20; the second is put together with the first, so one ticket of three messages in
+    the order they were written stays, promised for 9:00 + 4 hours, and what he writes to the old number lands in it. Put aside until tomorrow it leaves the helper's
+    list, and his next words bring it back at once. The ready answer "It is paid back" solves it and gives it the kind. He rates 3, then 5: one rating, 5."""
+    d = OwnHelp("pro", {"id": "ama", "name": "Ama", "langs": ["en"]}, {"team": "Help", "hours": "Shop", "offset": 0}, new_ref=lambda: "REF"); out = []; at = MON
+    def go(op, *args): r = run(d, op, list(args)); out.append([op, list(args), r]); return r
+    k = go("addKind", "ama", {"name": "Refund", "team": "t1", "words": []}, at)["id"]; r = go("addReady", "ama", {"title": "Paid", "text": {"en": "It is paid back, {name}"}}, at)["id"]; go("setMacro", "ama", r, {"then": "solve", "kind": k}, at); p = go("addArticle", "ama", {"title": {"en": "Paid back"}, "text": {"en": "It takes 3 days"}, "live": True}, at)["id"]
+    ask = lambda who, text, m: go("open", {"customer": who, "name": who.title(), "way": "chat", "text": text, "lang": "en", "at": m, "brand": "main", "origin": f"{who}{m}"})["id"]
+    a = ask("jean", "Where is my parcel", at); go("setOnline", "ama", True, at); go("assign", at); go("say", "ama", a, "I look", at + 10, 1, "s1"); b = ask("jean", "Still nothing here", at + 20); c = ask("kofi", "It is broken", at + 21); go("assign", at + 21)
+    go("merge", "ama", a, c, at + 22); go("merge", "ama", a, b, at + 22); go("merge", "ama", a, b, at + 23); go("forCustomer", "jean", b); go("write", "jean", b, "Hello?", at + 25, "w1"); go("forCustomer", "jean", a); go("setAside", "ama", a, at + 1440, at + 26); go("write", "jean", a, "Now it is there", at + 30, "w2")
+    go("setAside", "ama", a, at + 1440, at + 31); go("tick", at + 1440); go("setUrgent", "ama", c, True, at + 1441); go("change", "ama", c, {"lang": "fr", "kind": k}, at + 1441); go("say", "ama", c, "Send it back", at + 1442, 1, "s2"); go("articleFor", p, c)
+    e = go("openFor", "ama", {"customer": "grace", "name": "Grace", "way": "chat", "text": "Asked at the counter", "lang": "en"}, at + 1443)["id"]; go("matches", "ama", {"words": "parcel jean"}, at + 1443); go("matches", "ama", {"words": "COUNTER"}, at + 1443)
+    go("many", "ama", [c, e], "wait", "", "", at + 1444); go("many", "ama", [c, e], "solve", "", "", at + 1445); go("sayReady", "ama", a, r, "It is paid back, Jean", at + 1446, 5, "s3"); go("rate", "jean", a, 3, ""); go("rate", "jean", a, 5, "Thank you"); go("customerSolved", "grace", e, at + 1447); go("customerSolved", "grace", e, at + 1448)
+    go("report", "ama", at, at + 2000); go("clear", at + 400 * 1440); return {"tier": "pro", "offset": 0, "steps": out, "end": print_of(d.state())}
 
 
 def hotel():
@@ -253,7 +275,7 @@ def print_of(state):
 
 
 def text():
-    desks = [walk(seed, tier, 400) for tier in ("free", "plus", "pro", "max") for seed in range(1, 6)] + [busy(), clinic(), shop(), falling(), ring(), chosen(), guided(), hotel()]
+    desks = [walk(seed, tier, 400) for tier in ("free", "plus", "pro", "max") for seed in range(1, 6)] + [busy(), clinic(), shop(), falling(), ring(), chosen(), guided(), by_hand(), hotel()]
     return json.dumps({"about": "GENERATED by tools/own_help_vectors.py from core/own_help.py. Do not edit by hand.", "desks": desks}, ensure_ascii=False, separators=(",", ":")) + "\n"
 
 

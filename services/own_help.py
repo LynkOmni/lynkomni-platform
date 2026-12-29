@@ -19,8 +19,8 @@ SAYS = {"empty": "write the text first", "plan": "opening tickets from an app co
 minute = lambda t: int(t // 60)
 # The steps that belong to the desk's people; each is one step of the engine, in the same order of arguments.
 STAFF = ("add_hours", "set_hours", "remove_hours", "add_team", "set_team", "remove_team", "set_times", "add_person", "set_person", "set_role", "remove_person", "add_kind", "set_kind", "remove_kind", "add_ready", "set_ready", "remove_ready",
-         "approve_ready", "add_article", "set_article", "remove_article", "show_article", "add_rule", "set_rule", "remove_rule", "switch_rule", "set_report", "remove_report", "use_advice", "hush", "set_own_role", "remove_own_role", "set_sign_in", "remove_sign_in", "set_strict", "ask_data", "agree", "look", "try_start", "try_step", "try_stop", "go_live", "take_back", "take", "note", "wait_for", "solve", "pass_on", "ask", "answer_ask", "tie", "untie", "answer_all", "set_time", "remove_time", "set_view", "remove_view", "ask_expert", "add_partner", "remove_partner", "away", "give_word", "split", "keep_from", "set_guide", "switch_guide", "remove_guide")
-MOVES = ("remove_person", "set_person", "set_role", "set_own_role", "pass_on", "remove_kind", "go_live", "take_back", "away", "keep_from", "set_guide", "switch_guide", "remove_guide")         # after these a waiting ticket may have somebody new
+         "approve_ready", "add_article", "set_article", "remove_article", "show_article", "add_rule", "set_rule", "remove_rule", "switch_rule", "set_report", "remove_report", "use_advice", "hush", "set_own_role", "remove_own_role", "set_sign_in", "remove_sign_in", "set_strict", "ask_data", "agree", "look", "try_start", "try_step", "try_stop", "go_live", "take_back", "take", "note", "wait_for", "solve", "pass_on", "ask", "answer_ask", "tie", "untie", "set_urgent", "change", "set_aside", "merge", "many", "set_macro", "answer_all", "set_time", "remove_time", "set_view", "remove_view", "ask_expert", "add_partner", "remove_partner", "away", "give_word", "split", "keep_from", "set_guide", "switch_guide", "remove_guide")
+MOVES = ("change", "many", "remove_person", "set_person", "set_role", "set_own_role", "pass_on", "remove_kind", "go_live", "take_back", "away", "keep_from", "set_guide", "switch_guide", "remove_guide")         # after these a waiting ticket may have somebody new
 
 
 class OwnHelpDesks:
@@ -108,7 +108,7 @@ class OwnHelpDesks:
         r = getattr(d, step)(by, *args, at, *([show is True] if step == "ask_expert" else []))
         if r["ok"]:
             if step in MOVES: d.assign(at)
-            for t in ([d.find(args[0])] if step == "solve" else [d.find(args[0]), *(t for t in d.tickets if t["main"] == args[0])] if step == "answer_all" else []):
+            for t in ([d.find(i) for i in r["done"]] if step == "many" else [d.find(args[0])] if step == "solve" else [d.find(args[0]), *(t for t in d.tickets if t["main"] == args[0])] if step == "answer_all" else []):
                 if t["step"] == "solved" and t["solved"] == at: s._tell(business, t, "solved", now)
             if step == "ask_expert" and d._in(d.partners, args[1]):
                 t = d.find(args[0]); s.about[(args[1], "own_help_asked")] = (business, t["id"])
@@ -122,6 +122,28 @@ class OwnHelpDesks:
         if r["ok"] and not had:
             s._keep(business, "answered", s._number(d, ticket), now); t = d.find(ticket)
             if t["messages"][-1]["from"] == "helper": s._tell(business, t, "answered", now)
+        return r
+    def say_ready(s, business, by, ticket, ready, text, read, origin=None, now=None):
+        """An answer that began as a ready one, and the steps the business set for it. The customer hears once: answered, or solved."""
+        s._inside(business, by, now)
+        d, at = s._desk(business), minute(time.time() if now is None else now); had = origin in d.seen; r = d.say_ready(by, ticket, ready, text, at, read, origin)
+        if r["ok"] and not had: s._keep(business, "answered", s._number(d, ticket), now); t = d.find(ticket); s._tell(business, t, "solved" if t["step"] == "solved" else "answered", now)
+        return r
+    def open_for(s, business, by, x, now=None):
+        """A helper writes a question down for somebody who asked in person. x: name, text, lang, brand, kind and either the customer of a ticket the desk has, or their email address, kept only in the vault."""
+        s._inside(business, by, now); d, now = s._desk(business), time.time() if now is None else now; who, way_, addr = x.get("customer") or "", "chat", ""
+        if not d.may(by, "answer"): return no("rights")
+        if who: t = next((t for t in reversed(d.tickets) if t["customer"] == who and d.sees(by, t["id"])), None); way_ = t["way"] if t else ""
+        else: addr = s.mail.addressed(x.get("email")); way_ = "email" if addr else ""
+        if not way_: return no("not_found")
+        bad = way(s.tier(business), way_, s.signed)
+        if bad: return no(bad)
+        if addr: who = s.mail.keep(business, addr)
+        r = d.open_for(by, {"customer": who, "name": x.get("name") or "", "way": way_, "text": x.get("text") or "", "lang": x.get("lang") or d.person(by)["langs"][0], "brand": x.get("brand"), "kind": x.get("kind")}, minute(now))
+        if r["ok"]:
+            t = d.find(r["id"])
+            if addr or who.startswith("mail-"): s.mail._mark(t, True)
+            d.assign(minute(now)); s._keep(business, "written_down", t["ref"], now); s._tell(business, t, "received", now)
         return r
     def review(s, business, by, ticket, good, text="", now=None):
         s._inside(business, by, now)
@@ -299,6 +321,10 @@ class OwnHelpDesks:
     def rate(s, business, customer, ticket, stars, said="", now=None):
         d = s._desk(business); r = d.rate(customer, ticket, stars, said)
         if r["ok"]: s._keep(business, "rated", s._number(d, ticket), now)
+        return r
+    def customer_solved(s, business, customer, ticket, now=None):
+        d = s._desk(business); r = d.customer_solved(customer, ticket, minute(time.time() if now is None else now))
+        if r["ok"]: s._keep(business, "customer_solved", s._number(d, ticket), now)
         return r
     def seen_by_customer(s, business, customer, now=None): d, at = s._desk(business), minute(time.time() if now is None else now); return [{"id": t["id"], **d.for_customer(customer, t["id"]), "finding": d.finding(t["id"], at)} for t in d.tickets if t["customer"] == customer]
     def search(s, business, text, lang): return [{"id": a["id"], "title": a["title"], "text": a["text"]} for a in s._desk(business).search(text, lang)]
