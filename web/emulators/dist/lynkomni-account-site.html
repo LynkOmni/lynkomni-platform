@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-qExPo4gafYTOsmj7h4G34mCMJe+2TMUXD8XaZc5qOyA=' 'sha256-6HrznQ3+/umyRAP/pubtt8KkHEEF2F6u8QTE9ZApOe8='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-qExPo4gafYTOsmj7h4G34mCMJe+2TMUXD8XaZc5qOyA=' 'sha256-VQNS8DlsfXxLHlaDppOP4LxvhIesj33sCWfKOxoEftA='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Account</title>
 <meta name="description" content="Interactive emulator of LynkOmni Account (account.lynkomni.com) on a phone and in the browser: sign-up, sign-in, recovery, the Security Center and every account page, built on the shared shell.">
@@ -25873,6 +25873,22 @@ function rhOtherName(chat, i, records = []) {
         return null;
     return { value: riShown(right[0].big[0]).text, name: right[0].name, line: Array.from(right[0].line).slice(0, RIAN_CHAT.where_chars).join("") };
 }
+function rhBeside(chat, i, records = []) {
+    const t = chat.turns[i];
+    if (t.sums?.length || t.check !== "checked")
+        return null;
+    const asked = [...chat.turns.slice(0, i)].reverse().find((x) => x.who === "person")?.text ?? "", said = [];
+    for (const v of riNumbersIn(t.text.replace(/[A-Z]+-[A-Z0-9-]*[0-9]+/g, " ")))
+        if (v.n >= BigInt(RIAN_CHAT.new_figures.least) * v.d && !said.some((x) => riSame(x, v)))
+            said.push(v);
+    if (said.length !== 1)
+        return null;
+    const lines = [...chat.files.map((f) => ({ name: f.name, text: f.passages.join("\n") })), ...records].flatMap((s) => s.text.split(RH_PART).filter((l) => riNumbersIn(l).some((x) => riSame(x, said[0]))).map((l) => ({ name: s.name, line: l.trim() })));
+    const told = [...rhAbout(asked), ...rhAbout(t.text)];
+    if (!lines.length || lines.some((l) => [...rhAbout(l.line)].some((w) => told.some((x) => rzSame(w, x)))))
+        return null;
+    return { value: riShown(said[0]).text, name: lines[0].name, line: Array.from(lines[0].line).slice(0, RIAN_CHAT.where_chars).join("") };
+}
 function rhToRemember(text, leads) {
     const t = text.normalize("NFC").trim().split(/\s+/).join(" "), link = leads[0].replace(/[ .\u2026]+$/, "").split(" ").pop().toLowerCase();
     for (const lead of leads) {
@@ -29197,7 +29213,7 @@ class RianView {
             out.push(this.say(t("rn_no_costs"), "", "ui-info"));
         else if (x.state === "held")
             out.push(this.say(t(x.repeats ? "rn_repeats" : "rn_held"), "warn", "ui-warning"));
-        const recs = last && !z && x.state === "done" && !old ? this.recordsOf(this.chat.turns[i - 1]?.text ?? "") : null, day = recs && (rhOtherDay(this.chat, i, t("rn_rq_yesterday"), recs) ?? rhOtherName(this.chat, i, recs)); // the figure of another day or of someone else is no checked answer
+        const recs = last && !z && x.state === "done" && !old ? this.recordsOf(this.chat.turns[i - 1]?.text ?? "") : null, day = recs && (rhOtherDay(this.chat, i, t("rn_rq_yesterday"), recs) ?? rhOtherName(this.chat, i, recs) ?? rhBeside(this.chat, i, recs)); // the figure of another day or of someone else is no checked answer
         if (recs)
             for (const f of [...rhAsked(this.chat, i, recs), ...(day ? [day] : [])])
                 out.push(this.say(t(f.line === undefined ? "rn_asked_none" : "rn_asked_here", { figure: f.value }) + (f.line === undefined ? "" : ` ${f.line}`), "", "ui-info"));
