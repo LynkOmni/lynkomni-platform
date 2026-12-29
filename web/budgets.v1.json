@@ -338,14 +338,14 @@
   "booking-front-desk": {
    "first_tap": "[data-act=\"pin:1\"]",
    "root": "#screen",
-   "file_kb": 1990,
-   "file_kb_reason": "Raised from 1975 to 1990 KB on 26 December 2026 (build section 8, LynkLayout): the shared registers every page carries (messages, help, links, assistant) grew by LynkLayout's entries, in every language. Raised from 1950 to 1975 KB on 25 December 2026 (build section 8, LynkBooking joined with main v0.404.1): the rooms and the guest's bill at the Front Desk; first-screen limits unchanged. Set on 24 December 2026 (build section 8, lane M4): the front desk is a staff tablet with the same shared parts and words in all 51 language packs as the other devices, plus the booking engine; a real app downloads one language at a time. First-screen and tap budgets are the shared ones."
+   "file_kb": 2040,
+   "file_kb_reason": "Raised from 1990 to 2040 KB on 29 December 2026 (build section 8): child and senior tickets at the gate, a tour called off, and the shared registers every page carries; before that: Raised from 1975 to 1990 KB on 26 December 2026 (build section 8, LynkLayout): the shared registers every page carries (messages, help, links, assistant) grew by LynkLayout's entries, in every language. Raised from 1950 to 1975 KB on 25 December 2026 (build section 8, LynkBooking joined with main v0.404.1): the rooms and the guest's bill at the Front Desk; first-screen limits unchanged. Set on 24 December 2026 (build section 8, lane M4): the front desk is a staff tablet with the same shared parts and words in all 51 language packs as the other devices, plus the booking engine; a real app downloads one language at a time. First-screen and tap budgets are the shared ones."
   },
   "booking-ticket-checker": {
    "first_tap": "[data-act=\"pin:1\"]",
    "root": "#screen",
-   "file_kb": 1970,
-   "file_kb_reason": "Raised from 1950 to 1970 KB on 26 December 2026 (build section 8, LynkLayout): the shared registers every page carries (messages, help, links, assistant) grew by LynkLayout's entries, in every language. Set on 24 December 2026 (build section 8, lane M4): the ticket checker is a staff phone with the same shared parts and words in all 51 language packs as the other devices, plus the booking engine; a real app downloads one language at a time. First-screen and tap budgets are the shared ones."
+   "file_kb": 2040,
+   "file_kb_reason": "Raised from 1970 to 2040 KB on 29 December 2026 (build section 8): child and senior tickets at the gate, a tour called off, and the shared registers every page carries; before that: Raised from 1950 to 1970 KB on 26 December 2026 (build section 8, LynkLayout): the shared registers every page carries (messages, help, links, assistant) grew by LynkLayout's entries, in every language. Set on 24 December 2026 (build section 8, lane M4): the ticket checker is a staff phone with the same shared parts and words in all 51 language packs as the other devices, plus the booking engine; a real app downloads one language at a time. First-screen and tap budgets are the shared ones."
   },
   "booking-check-in-kiosk": {
    "first_tap": "[data-act=\"scan\"]",
