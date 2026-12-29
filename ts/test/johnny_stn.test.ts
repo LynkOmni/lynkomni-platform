@@ -5,6 +5,8 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { FuNetwork, LiveStation } from "../src/stationlive.js";
 import type { FuMode, FuPump, FuRes, FuSetup, FuWay } from "../src/stationlive.js";
+import { FuCylinders, FuShifts, FuTanks } from "../src/stationstock.js";
+import type { FuTank } from "../src/stationstock.js";
 import { fuAmount, fuStopAt } from "../src/station.js";
 
 const T0 = Date.UTC(2026, 11, 28, 6) / 1000, H = 3_600;
@@ -109,4 +111,53 @@ test("STN-08: prices with three decimals in three units, and no cent lost over 1
   const total = sum(s.fills.map((f) => f.amount)); assert.equal(s.takings()["cash"], total); assert.equal(s.unpaid().length, 0); assert.ok(s.check().every((c) => c.diff === 0));
   assert.ok(s.fills.every((f) => { const d = BigInt(f.amount) * 1_000_000n - BigInt(f.qty) * 349_900n; return d > -500_000n && d <= 500_000n; }), "no sale is out by more than half a cent"); assert.ok(Math.abs(total - Number(kept / 1_000_000n)) < 200, "and the halves even out");
   const q = fuStopAt(2_000, 349_900); assert.deepEqual([q, fuAmount(q, 349_900)], [5_717, 2_000]);       // $20.00 first: 5.717 gallons
+});
+
+const TANKS: FuTank[] = [{ id: "T1", grade: "petrol", size: 40_000_000, level: 5_000_000, factor: 840, base: true, owner: "own" }, { id: "T2", grade: "diesel", size: 30_000_000, level: 4_000_000, factor: 820, base: true, owner: "own", chart: [[0, 0], [1_000, 12_000_000], [2_500, 30_000_000]] }];
+
+test("STN-09 and STN-11: a tanker short in one of five compartments, warm fuel, and water in another", () => {
+  const { s, go } = world(), t = new FuTanks(s, TANKS), at = (qty: number, tenths = 150): { qty: number; water: number; tenths: number } => ({ qty, water: 0, tenths });
+  must(t.order("D-1", "Depot", [{ id: "1", tank: "T1", noted: 10_000_000, noted_tenths: 300 }, { id: "2", tank: "T1", noted: 8_000_000, noted_tenths: 300 }, { id: "3", tank: "T2", noted: 6_000_000, noted_tenths: 150 }, { id: "4", tank: "T2", noted: 5_000_000, noted_tenths: 150 }, { id: "5", tank: "T2", noted: 4_000_000, noted_tenths: 150 }], "max"));
+  assert.equal(t.begin("D-1", "1", at(5_000_000), "max").why, "fu_why_quality", "never before the check"); for (const c of ["1", "2", "3", "4"]) assert.equal(must(t.quality("D-1", c, { water: 0, density_ok: true, colour_ok: true }, "cy")).passed, true);
+  assert.equal(must(t.quality("D-1", "5", { water: 4, density_ok: true, colour_ok: true }, "cy")).passed, false); assert.equal(t.begin("D-1", "5", at(4_000_000), "max").why, "fu_why_quality", "STN-11: it never joins the tank"); assert.deepEqual(s.flags.at(-1), { t: T0, flag: "quality_failed", of: "D-1:5" });
+  must(t.begin("D-1", "1", at(5_000_000), "max")); assert.equal(t.begin("D-1", "2", at(5_000_000), "max").why, "fu_why_busy"); must(s.up("P1", "P1-1", 1_000_000, 1)); s.down("P1", 1_045_000, 1); go(1800); must(t.end("D-1", "1", at(14_870_000, 250), "max"));
+  must(t.begin("D-1", "2", at(14_870_000), "max")); must(t.end("D-1", "2", at(22_570_000, 250), "max")); assert.equal(t.finish("D-1", "max").why, "fu_why_open");
+  assert.equal(t.begin("D-1", "3", { mm: 2_600, water: 0, tenths: 150 }, "max").why, "fu_why_reading", "outside the tank's chart: never made up"); must(t.begin("D-1", "3", at(4_000_000), "max")); must(t.end("D-1", "3", at(10_010_000), "max")); must(t.begin("D-1", "4", at(10_010_000), "max")); must(t.end("D-1", "4", at(14_990_000), "max")); must(t.finish("D-1", "max"));
+  // 1: noted 10,000 at 30.0 degrees = 10,000 x (1 - 0.00084 x 15) = 9,874.000; came 9,870 + 45 sold = 9,915 at 25.0 = x 0.9916 = 9,831.714; 42.286 short, under 0.5 %
+  // 2: noted 7,899.200; came 7,700 x 0.9916 = 7,635.320; 263.880 short: paid only for what came. 3: 10 litres more: the note is paid. 4: 20 short, under 25
+  const r = t.trucks[0]!.result!; assert.deepEqual(r.parts.map((p) => [p.comp, p.short, p.check, p.pay]), [["1", 42_286, false, 9_874_000], ["2", 263_880, true, 7_635_320], ["3", -10_000, false, 6_000_000], ["4", 20_000, false, 5_000_000]]);
+  assert.deepEqual([r.short, r.pay], [263_880, 28_509_320]); assert.equal(s.flags.at(-1)!.of, "D-1:2"); assert.equal(t.finish("D-1", "max").why, "fu_why_truck", "never paid twice"); assert.deepEqual([t.book("T1"), t.book("T2")], [22_570_000, 14_990_000]);
+});
+
+test("STN-10: a small loss every day for 30 days, told apart from normal differences", () => {
+  const { s, go } = world({ pumps: pumps(1) }), t = new FuTanks(s, TANKS.map((x) => ({ ...x, level: 29_000_000, size: 100_000_000 }))), ways = [9_000, -11_000, 8_000, -9_000, 10_000, -12_000, 7_000]; let first = 0;
+  // each day 900 litres of each are sold; both tanks read a few litres up or down, and T1 loses 9 litres more every day
+  for (let d = 0; d < 30; d++) {
+    go(86_000); for (const n of [1, 2]) { const m = s.meters[`P1-${n}`]!; must(s.up("P1", `P1-${n}`, m, d * 2 + n)); s.down("P1", (m + 900_000) % 1_000_000_000, d * 2 + n); } go(400);
+    must(t.closeDay("T1", { qty: t.book("T1") + ways[d % 7]! - 9_000, water: 0, tenths: 150 }, "max")); must(t.closeDay("T2", { qty: t.book("T2") + ways[d % 7]!, water: 0, tenths: 150 }, "max")); if (!first && t.days.some((x) => x.leak)) first = d + 1;
+  }
+  assert.ok(t.days.every((x) => !x.check), "no single day is out of the ordinary: 20 litres and 0.5 % of 900"); assert.ok(first >= 14 && first <= 21, String(first)); assert.deepEqual(s.flags.map((f) => [f.flag, f.of]), [["leak", "T1"]], "one notice, for the right tank");
+  assert.equal(t.days.filter((x) => x.tank === "T1").reduce((a, x) => a + x.diff, 0), -264_000);        // 4 weeks x 2 = 8, then 9 - 11 = -2: 6 litres up, less 30 x 9 = 270
+  assert.ok(!t.days.some((x) => x.tank === "T2" && x.leak));
+});
+
+test("STN-16: 2,000 gas cylinders with deposits", () => {
+  const { s, now } = world(), c = new FuCylinders(s, [{ id: "12kg", price: 1_500, deposit: 4_000 }]), ok = now() + 365 * 86_400, old = now() - 1; let n = 0; const add = (k: number, st: "full" | "empty", e: number): string[] => Array.from({ length: k }, () => { const id = `C${n++}`; must(c.add(id, "12kg", st, e, "max")); return id; });
+  const full = add(1_700, "full", ok), badFull = add(100, "full", old), badEmpty = add(100, "empty", old); add(100, "empty", ok); assert.ok(badFull.every((x) => c.sell(x, "cy").why === "fu_why_expired")); assert.ok(badEmpty.every((x) => c.fill(x, "max").why === "fu_why_expired")); assert.equal(c.add("C0", "12kg", "full", ok, "max").why, "fu_why_twice");
+  for (const x of full.slice(0, 1000)) assert.equal(must(c.sell(x, "cy")).pay, 5_500); assert.equal(c.held, 4_000_000); for (let i = 0; i < 600; i++) assert.equal(must(c.sell(full[1000 + i]!, "abe", full[i]!)).pay, 1_500, "an empty one back: only the gas"); assert.equal(c.held, 4_000_000);
+  for (const x of full.slice(600, 800)) assert.equal(must(c.giveBack(x, "cy")).pay, 4_000); for (const x of full.slice(800, 810)) must(c.keep(x, "max")); assert.equal(c.giveBack(full[600]!, "cy").why, "fu_why_back", "a deposit goes back once"); assert.equal(c.sell(full[1600]!, "cy", "C1950").why, "fu_why_back");
+  // held 4,000,000 - 200 x 4,000 - 10 x 4,000; sold 1,600 x 15.00; with customers 1,000 + 600 - 600 - 200 - 10
+  assert.deepEqual([c.held, c.kept, c.sales, c.agrees()], [3_160_000, 40_000, 2_400_000, true]); assert.deepEqual(c.count(), { with_customer: 790, kept: 10, empty: 900, full: 100, expired: 200 });
+  const other = new FuCylinders(s.takeOver("tab"), c.kinds); assert.deepEqual([other.held, other.count()], [c.held, c.count()], "the next keeper stands at the same place");
+});
+
+test("STN-17: old mechanical pumps and three shifts, from the meter readings", () => {
+  const { s, go } = world({ pumps: pumps(1) }), h = new FuShifts(s), t = new FuTanks(s, TANKS), m = (a: number, b: number): Record<string, number> => ({ "P1-1": a, "P1-2": b });
+  const one = must(h.open("abe", m(1_000_000, 999_900_000))).id; assert.equal(h.open("cy", m(1_000_000, 999_900_000)).why, "fu_why_busy"); go(8 * H); must(h.drop(one, 40_000, "abe")); assert.equal(h.close(one, { "P1-1": 1_250_000 }, 0, 0, "abe").why, "fu_why_reading"); must(h.close(one, m(1_250_000, 100_000), 25_500, 20_000, "abe"));
+  // 250 litres at 2.00 and 200 at 1.80, over the last number of the meter: 500.00 + 360.00 = 860.00; 200.00 by phone, 660.00 due, 655.00 handed in
+  assert.deepEqual([h.list[0]!.total, h.list[0]!.cash_due, h.list[0]!.diff], [86_000, 66_000, -500]); assert.deepEqual(s.flags, [{ t: T0 + 8 * H, flag: "cash_difference", of: one }]);
+  const two = must(h.open("cy", m(1_250_000, 100_000))).id; go(H); must(h.priced(two, m(1_300_000, 100_000), { petrol: 200_000, diesel: 180_000 }, "cy")); must(s.plan("petrol", 210_000, s.clock(), "max")); go(7 * H); must(h.close(two, m(1_400_000, 160_000), 41_800, 0, "cy"));
+  assert.deepEqual([h.list[1]!.total, h.list[1]!.diff], [41_800, 0]);                       // 50 x 2.00 + 100 x 2.10 + 60 x 1.80
+  const three = must(h.open("abe", m(1_400_000, 160_000))).id; go(8 * H); must(h.close(three, m(1_401_000, 160_000), 300, 0, "abe")); assert.deepEqual([h.list[2]!.total, h.list[2]!.diff], [210, 90]);
+  assert.deepEqual([t.book("T1"), t.book("T2")], [5_000_000 - 401_000, 4_000_000 - 260_000], "the tanks know it too"); assert.ok(s.check().every((x) => x.diff === 0));
 });
