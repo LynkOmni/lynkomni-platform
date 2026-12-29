@@ -199,7 +199,7 @@ const d0 = (): HTMLElement => $("#display");
 /** The breadcrumb trail of the current address, from the address map (core/breadcrumbs.py rules); labels from the menu words. */
 function crumbs(): string {
   const path = screenPath() === "/" ? "/business" : screenPath();
-  const label: Record<string, string> = { "/": t("tab_home"), "/business": t("tab_business"), "/pos": t("tab_sell"), "/external": t("side_storefront"), "/external/business": t("tab_business"), "/external/pos": t("tab_sell"), "/business/settings": t("nav_settings"), "/analytics": t("nav_reports") };
+  const label: Record<string, string> = { "/": t("tab_home"), "/business": t("tab_business"), "/pos": t("tab_sell"), "/e": t("side_storefront"), "/e/business": t("tab_business"), "/e/pos": t("tab_sell"), "/business/settings": t("nav_settings"), "/analytics": t("nav_reports") };
   let steps: string[];
   try { steps = trail("app.lynkomni.com", path); } catch { return ""; }
   const sibs = siblings("app.lynkomni.com", path).filter((p) => label[p]).map((p) => ({ path: p, label: label[p]! }));
@@ -219,7 +219,7 @@ const navItems = (): NavItem[] => {
 };
 const screenPath = (): string => {
   const p = S.screen === "home" ? "/business" : S.screen === "payment" ? "/pos" : S.screen === "state:not_found" ? "/nowhere" : "/business";
-  return S.side === "external" && p !== "/nowhere" ? `/external${p}` : S.screen === "home" ? "/" : p;    // the Storefront is /external + the workspace path
+  return S.side === "external" && p !== "/nowhere" ? `/e${p}` : S.screen === "home" ? "/" : p;    // the Storefront is /e + the workspace path
 };
 const sync = (): SyncInfo => ({ link: S.link, pending: S.pending, lastSync: S.lastSync, dataSaver: S.dataSaver, forcedOffline: S.forced });
 const statePic = (kind: StateKind): Pic | null => {
