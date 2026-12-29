@@ -882,6 +882,20 @@
    "retranslated": 293,
    "texts": 293
   },
+  "help-page": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-29",
+   "fingerprint": "3d813875a8c6dbdf5b72e80e0d6e41c062c25a130d5ea7c615f447dd42c30fcd",
+   "retranslated": 143,
+   "texts": 143
+  },
   "ideas": {
    "checks": [
     "counts",
@@ -1525,6 +1539,20 @@
    "fingerprint": "ad7f1fe1e79753d225c90c2d7e8894c38a3643f09bc4cd731d98937e22c36e58",
    "retranslated": 45,
    "texts": 45
+  },
+  "querychecks": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-29",
+   "fingerprint": "b434a248d45bc6f71aaff93fc561a91bd1691f6a2b2206cebad62c641b81efd6",
+   "retranslated": 452,
+   "texts": 452
   },
   "queue-page": {
    "checks": [
