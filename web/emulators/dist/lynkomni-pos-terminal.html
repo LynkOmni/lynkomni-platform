@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-SYCx6ZMFr0uR/jwRc2kvoncNxgsAF+ejOiILfhk4f9k='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-aeKm+v3gYeABDSZXQURZ6qXCiArwLiMH1QavlAdKpFY='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkPOS Terminal</title>
 <meta name="description" content="Interactive emulator of the LynkPOS handheld terminal: real sale rules, sandbox providers, sample products.">
@@ -13015,7 +13015,7 @@ function devicesView(d, L) {
         + atCard("door_devices", L.t("ppl_at_door_devices"), `<ul class="list">${d.devices.map((x) => `<li><div class="rowbtn static"><span class="main"><span class="nm">${esc(x.name)}</span><span class="sub">${esc(L.t(x.locked ? "ppl_at_locked" : "ppl_at_added"))}</span></span></div></li>`).join("")}</ul>
       <p class="sub">${esc(L.t("ppl_at_only_added"))}${p.door_devices !== null ? ` ${esc(L.t("ppl_at_device_limit", { n: p.door_devices }))}` : ""}</p>`)
         + atCard("device_lock", L.t("ppl_at_lost_device"), `<ul class="list">${d.devices.map((x) => `<li><div class="rowbtn static"><span class="main"><span class="nm">${esc(x.name)}</span></span><button type="button" class="ghost small" data-act="at:lockdev:${x.id}" ${atOff(x.locked || !L.mayManage)}>${esc(L.t(x.locked ? "ppl_at_locked" : "ppl_at_lock"))}</button></div></li>`).join("")}</ul><p class="sub">${esc(L.t("ppl_at_lock_note"))}</p>`)
-        + atCard("own_phone", L.t("ppl_at_pk_title"), `<p class="sub">${esc(L.t("ppl_at_pk_note"))}</p>${d.note === "ppl_at_pk_first" || d.note === "ppl_at_pk_set" ? atNotice(L, d.note, L.t(d.note)) : ""}<button type="button" class="ghost inline" data-act="at:pkhere" ${atOff(!L.mayManage)}>${esc(L.t("ppl_at_pk_here"))}</button>
+        + atCard("own_phone", L.t("ppl_at_pk_title"), `<p class="sub">${esc(L.t("ppl_at_pk_note"))}</p>${d.note === "ppl_at_pk_first" || d.note === "ppl_at_pk_set" ? atNotice(L, d.note, L.t(d.note)) : ""}${d.note === "ppl_at_pk_first" ? "" : `<button type="button" class="ghost inline" data-act="at:pkhere" ${atOff(!L.mayManage)}>${esc(L.t("ppl_at_pk_here"))}</button>`}
       <p class="sub" id="pkR">${esc(L.t("ppl_at_pk_radius"))}</p><div class="ph-choices small" role="group" aria-labelledby="pkR" data-order="fixed" data-why="time_size">${PHONE_CLOCK.radius_m.map((m) => `<button type="button" class="ph-choice" data-act="at:pkr:${m}" ${atOn(d.phoneIn.radius === m)} ${atOff(!L.mayManage)}><strong>${esc(L.metres?.(m) ?? `${m} m`)}</strong></button>`).join("")}</div>
       <button type="button" class="ph-toggle" data-act="at:pkon" ${atOn(d.phoneIn.on)} ${atOff(!L.mayManage)}><span>${esc(L.t("ppl_at_pk_title"))}</span><strong>${esc(L.t(d.phoneIn.on ? "ppl_on" : "ppl_off"))}</strong></button>`)
         + atCard("clock_guard", L.t("ppl_at_clock_guard"), `<button type="button" class="ph-toggle" data-act="at:clock" ${atOn(d.clockWrong)}><span>${esc(L.t("ppl_at_sandbox_clock"))}</span><strong>${esc(L.t(d.clockWrong ? "ppl_on" : "ppl_off"))}</strong></button><p class="sub">${esc(L.t("ppl_at_clock_note"))}</p>
@@ -14495,7 +14495,7 @@ class SurveyDesk {
                 break;
             }
             case "preview":
-                if (["smartphone", "basic_phone", "kiosk", "pos", "voice"].includes(v))
+                if (["smartphone", "website", "basic_phone", "kiosk", "pos", "voice"].includes(v))
                     this.preview = v;
                 break;
             case "save":
@@ -14739,7 +14739,7 @@ function svBuilderView(d, L) {
         return `<button type="button" class="ghost small" data-act="sv:after:${s}" ${svOn(dr.after === s)} ${svOff(!ok)}>${esc(t(`ppl_sv_after_${s}`))}</button>`;
     }).join("")}</div><p class="sub">${esc(t("ppl_sv_after_help"))}</p>
     <button type="button" class="ph-toggle" data-act="sv:repeat" ${svOn(!!dr.repeatDays)} ${svOff(!p.repeating)}><span>${esc(t("ppl_sv_repeat"))}</span><strong>${esc(t(dr.repeatDays ? "ppl_on" : "ppl_off"))}</strong></button>`;
-    const prev = `<div class="ph-row">${["smartphone", "basic_phone", "kiosk", "pos", "voice"].map((w) => `<button type="button" class="ghost small" data-act="sv:preview:${w}" ${svOn(d.preview === w)}>${esc(w === "kiosk" ? "LynkKiosk" : w === "pos" ? "LynkPOS" : svWayName(w, t))}</button>`).join("")}</div>
+    const prev = `<div class="ph-row">${["smartphone", "website", "basic_phone", "kiosk", "pos", "voice"].map((w) => `<button type="button" class="ghost small" data-act="sv:preview:${w}" ${svOn(d.preview === w)}>${esc(w === "kiosk" ? "LynkKiosk" : w === "pos" ? "LynkPOS" : svWayName(w, t))}</button>`).join("")}</div>
     <div class="sv-preview" data-item="sv_preview">${svPreview(d, L)}</div>`;
     const saved = d.surveys.find((s) => s.id === dr.id);
     const actions = `<div class="ph-row"><button type="button" class="primary" data-act="sv:save" ${off}>${esc(t("ppl_sv_save"))}</button>${saved ? `
@@ -14764,6 +14764,10 @@ function svPreview(d, L) {
         return "";
     if (d.preview === "basic_phone" || d.preview === "voice")
         return `<pre class="bussd">1/${d.draft.questions.length}. ${esc(d.qText(first, t))}\n${esc(first.type === "score" ? t("ppl_sv_prev_score") : first.type === "yes_no" ? t("ppl_sv_prev_yes_no") : t("ppl_sv_prev_rate"))}</pre>${d.preview === "voice" ? `<p class="sub">${esc(t("ppl_sv_voice_note"))}</p>` : ""}`;
+    if (d.preview === "website") { // the quiet card on the business's own website (sdk/survey-invite) and the lines to put there
+        const n = d.draft.questions.length, m = Math.max(1, Math.round(n / 4)), org = L.place, code = `<lynk-survey at="${L.at ?? "corner.shop/LOSRV-7K2M-9P4X-Q1A8"}" name="${org.replace(/["<>&]/g, "")}" questions="${n}" minutes="${m}" when="seconds:30"></lynk-survey>\n<script src="https://lynkomni.com/developers/survey/lynk-survey.en.js" defer><\/script>`;
+        return `<p><strong>${esc(t("ppl_sv_consent_line", { org, n, m }))}</strong></p><p class="sub">${esc(t("ppl_sv_why_asked"))}</p><pre class="bussd" dir="ltr" data-names="off">${esc(code)}</pre>`;
+    }
     return `<div class="sv-q-show">${svAsk(first, null, "p", t, (x) => d.qText(x, t))}</div>`;
 }
 function svAsk(x, got, who, t, text) {

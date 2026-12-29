@@ -756,6 +756,9 @@ td > :not(br) + .acl-acts { margin-block-start: 8px; }
 .fw-card p { margin: 0; }
 .fw-paths { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-direction: column; gap: 2px; color: var(--text-secondary); font-size: 0.92em; }
 .fw-paths li { padding-inline-start: 12px; border-inline-start: 2px solid var(--border-subtle); }
+/* The recipe library: cards in even columns, each its own height */
+.fw-recipes { list-style: none; margin: 0; padding: 0; columns: 280px 3; column-gap: 12px; } .fw-recipes > li { break-inside: avoid; margin: 0 0 12px; }
+.fw-recipes .fw-paths { margin: 0 0 8px; }
 /* LynkGrow's landing page preview (ts/src/growthview.ts): consent boxes, each on its own line, never ticked to start */
 .gw-ticks { display: flex; flex-direction: column; gap: 4px; margin-block: 8px; }
 .gw-tick { display: flex; align-items: flex-start; gap: 8px; min-block-size: 44px; padding-block: 10px; cursor: pointer; }
