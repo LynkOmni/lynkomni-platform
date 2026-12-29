@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bs",
  "native": "Bosanski",
- "source_sha256": "dece0da485ef7f2d94c283a8200b44f3b0cbbf971b9eb9e15282c6533acec685",
+ "source_sha256": "046fa4472e5a83201bf0751b2b7caebb39920f4750c7226e143ab84b1b2f967c",
  "texts": {
   "account_menu": "Račun",
   "action_add": "Dodaj prvi",
@@ -1596,6 +1596,17 @@
   "your_handle_business": "Identifikator vaše kompanije",
   "your_handle_partner": "Vaš partnerski identifikator",
   "your_handle_shop": "Identifikator vaše prodavnice",
-  "your_handle_user": "Vaše korisničko ime"
+  "your_handle_user": "Vaše korisničko ime",
+  "qv_by": "Videom",
+  "qv_ask": "Usluga putem videa",
+  "qv_in_person": "Ipak ću doći lično",
+  "qv_stay": "Bit ćete usluženi putem videa. Držite telefon u blizini, vaše mjesto u redu ostaje isto.",
+  "qv_join": "Pridruži se videu",
+  "qv_open": "Video je otvoren.",
+  "qv_away": "Napusti video",
+  "qv_waiting": "Čekamo da se kupac pridruži.",
+  "qv_dropped": "Veza je prekinuta. Pritisnite „Pridruži se videu“ da se vratite.",
+  "qv_private": "Ništa se ne snima. Ući možete samo vas dvoje.",
+  "qv_come_in": "Sljedeći odjel ne uslužuje putem videa. Molimo dođite lično, vaše mjesto je sačuvano."
  }
 }

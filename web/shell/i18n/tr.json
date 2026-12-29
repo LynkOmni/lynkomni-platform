@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "dece0da485ef7f2d94c283a8200b44f3b0cbbf971b9eb9e15282c6533acec685",
+ "source_sha256": "046fa4472e5a83201bf0751b2b7caebb39920f4750c7226e143ab84b1b2f967c",
  "texts": {
   "account_menu": "Hesap",
   "action_add": "İlkini ekle",
@@ -1596,6 +1596,17 @@
   "your_handle_business": "İşletmenizin kullanıcı adı",
   "your_handle_partner": "Ortak kullanıcı adınız",
   "your_handle_shop": "Mağazanızın kullanıcı adı",
-  "your_handle_user": "Kullanıcı adınız"
+  "your_handle_user": "Kullanıcı adınız",
+  "qv_by": "Videoyla",
+  "qv_ask": "Videoyla hizmet alın",
+  "qv_in_person": "Bunun yerine kendim geleceğim",
+  "qv_stay": "Size videoyla hizmet verilecek. Telefonunuzu yakınınızda tutun; sıradaki yeriniz değişmez.",
+  "qv_join": "Videoya katıl",
+  "qv_open": "Video açık.",
+  "qv_away": "Videodan ayrıl",
+  "qv_waiting": "Müşterinin katılması bekleniyor.",
+  "qv_dropped": "Bağlantı koptu. Dönmek için Videoya katıl düğmesine basın.",
+  "qv_private": "Hiçbir şey kaydedilmez. Yalnızca ikiniz girebilirsiniz.",
+  "qv_come_in": "Sonraki bölüm videoyla hizmet vermiyor. Lütfen kendiniz gelin; yeriniz korunuyor."
  }
 }

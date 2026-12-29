@@ -1589,5 +1589,16 @@
  "emk_keep_wait": "This device is offline. The paper reaches the customer when it is back online.",
  "sn_title": "Names on shared screens",
  "sn_help": "Shared screens show only a first name or the name the person chose, never a whole name.",
- "sn_initials": "Initials only"
+ "sn_initials": "Initials only",
+ "qv_by": "By video",
+ "qv_ask": "Be served by video",
+ "qv_in_person": "Come in person instead",
+ "qv_stay": "You will be served by video. Keep your phone near; your place in line stays the same.",
+ "qv_join": "Join the video",
+ "qv_open": "The video is open.",
+ "qv_away": "Leave the video",
+ "qv_waiting": "Waiting for the customer to join.",
+ "qv_dropped": "The line dropped. Press Join the video to come back.",
+ "qv_private": "Nothing is recorded. Only the two of you can come in.",
+ "qv_come_in": "The next section does not serve by video. Please come in person; your place is kept."
 }

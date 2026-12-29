@@ -342,10 +342,16 @@ WORDS = r"""() => {
     for (let n = walk.nextNode(); n; n = walk.nextNode()) {
       const re = /\S+/g; let m;
       while ((m = re.exec(n.data))) {
-        if (m[0].length < 2) continue;
-        const r = document.createRange(); r.setStart(n, m.index); r.setEnd(n, m.index + m[0].length);
-        const tops = new Set([...r.getClientRects()].filter((x) => x.width > 0).map((x) => Math.round(x.top)));
-        if (tops.size > 1) out.add('word broken inside a button: ' + m[0].slice(0, 20));
+        // Thai, Lao, Khmer and Burmese write no spaces between words: their words come from the browser's own dictionary, the one that also breaks
+        // their lines. Chinese and Japanese may end a line after any character, so only their other words are looked at.
+        const plain = /[\u0E00-\u0EFF\u1000-\u109F\u1780-\u17FF]/.test(m[0]) ? [...new Intl.Segmenter(document.documentElement.lang || undefined, { granularity: 'word' }).segment(m[0])].map((x) => [m.index + x.index, x.segment])
+          : /[\u3040-\u30FF\u3400-\u9FFF]/.test(m[0]) ? [] : [[m.index, m[0]]];
+        for (const [at, word] of plain) {
+          if (word.length < 2) continue;
+          const r = document.createRange(); r.setStart(n, at); r.setEnd(n, at + word.length);
+          const tops = new Set([...r.getClientRects()].filter((x) => x.width > 0).map((x) => Math.round(x.top)));
+          if (tops.size > 1) out.add('word broken inside a button: ' + word.slice(0, 20));
+        }
       }
     }
   }

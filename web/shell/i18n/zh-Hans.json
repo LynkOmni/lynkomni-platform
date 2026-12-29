@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "dece0da485ef7f2d94c283a8200b44f3b0cbbf971b9eb9e15282c6533acec685",
+ "source_sha256": "046fa4472e5a83201bf0751b2b7caebb39920f4750c7226e143ab84b1b2f967c",
  "texts": {
   "account_menu": "账户",
   "action_add": "添加第一个",
@@ -1596,6 +1596,17 @@
   "your_handle_business": "你的企业账号名",
   "your_handle_partner": "你的合作伙伴账号名",
   "your_handle_shop": "你的店铺账号名",
-  "your_handle_user": "你的用户名"
+  "your_handle_user": "你的用户名",
+  "qv_by": "视频",
+  "qv_ask": "通过视频办理",
+  "qv_in_person": "改为亲自到场",
+  "qv_stay": "将通过视频为您办理。请把手机放在身边，您的排队位置不变。",
+  "qv_join": "加入视频",
+  "qv_open": "视频已接通。",
+  "qv_away": "离开视频",
+  "qv_waiting": "正在等待顾客加入。",
+  "qv_dropped": "连接已断开。按“加入视频”即可回来。",
+  "qv_private": "不会录制任何内容。只有你们两人可以进入。",
+  "qv_come_in": "下一个部门不提供视频办理。请亲自到场，您的位置会保留。"
  }
 }

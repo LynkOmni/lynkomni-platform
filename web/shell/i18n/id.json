@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "dece0da485ef7f2d94c283a8200b44f3b0cbbf971b9eb9e15282c6533acec685",
+ "source_sha256": "046fa4472e5a83201bf0751b2b7caebb39920f4750c7226e143ab84b1b2f967c",
  "texts": {
   "account_menu": "Akun",
   "action_add": "Tambahkan yang pertama",
@@ -1596,6 +1596,17 @@
   "your_handle_business": "Handle bisnis Anda",
   "your_handle_partner": "Handle mitra Anda",
   "your_handle_shop": "Handle toko Anda",
-  "your_handle_user": "Nama pengguna Anda"
+  "your_handle_user": "Nama pengguna Anda",
+  "qv_by": "Lewat video",
+  "qv_ask": "Dilayani lewat video",
+  "qv_in_person": "Datang langsung saja",
+  "qv_stay": "Anda akan dilayani lewat video. Simpan ponsel di dekat Anda; tempat Anda dalam antrean tetap sama.",
+  "qv_join": "Gabung ke video",
+  "qv_open": "Video terbuka.",
+  "qv_away": "Keluar dari video",
+  "qv_waiting": "Menunggu pelanggan bergabung.",
+  "qv_dropped": "Sambungan terputus. Tekan Gabung ke video untuk kembali.",
+  "qv_private": "Tidak ada yang direkam. Hanya kalian berdua yang bisa masuk.",
+  "qv_come_in": "Bagian berikutnya tidak melayani lewat video. Silakan datang langsung; tempat Anda disimpan."
  }
 }

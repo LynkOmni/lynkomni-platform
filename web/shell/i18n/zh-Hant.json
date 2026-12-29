@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "dece0da485ef7f2d94c283a8200b44f3b0cbbf971b9eb9e15282c6533acec685",
+ "source_sha256": "046fa4472e5a83201bf0751b2b7caebb39920f4750c7226e143ab84b1b2f967c",
  "texts": {
   "account_menu": "帳戶",
   "action_add": "新增第一個",
@@ -1596,6 +1596,17 @@
   "your_handle_business": "你的企業帳號名稱",
   "your_handle_partner": "你的合作夥伴帳號名稱",
   "your_handle_shop": "你的商店帳號名稱",
-  "your_handle_user": "你的使用者名稱"
+  "your_handle_user": "你的使用者名稱",
+  "qv_by": "視訊",
+  "qv_ask": "透過視訊辦理",
+  "qv_in_person": "改為親自到場",
+  "qv_stay": "將透過視訊為您辦理。請把手機放在身邊，您的排隊位置不變。",
+  "qv_join": "加入視訊",
+  "qv_open": "視訊已接通。",
+  "qv_away": "離開視訊",
+  "qv_waiting": "正在等待顧客加入。",
+  "qv_dropped": "連線已中斷。按「加入視訊」即可回來。",
+  "qv_private": "不會錄製任何內容。只有你們兩人可以進入。",
+  "qv_come_in": "下一個部門不提供視訊辦理。請親自到場，您的位置會保留。"
  }
 }

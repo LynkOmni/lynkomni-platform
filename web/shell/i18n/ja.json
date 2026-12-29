@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "dece0da485ef7f2d94c283a8200b44f3b0cbbf971b9eb9e15282c6533acec685",
+ "source_sha256": "046fa4472e5a83201bf0751b2b7caebb39920f4750c7226e143ab84b1b2f967c",
  "texts": {
   "account_menu": "アカウント",
   "action_add": "最初の 1 件を追加",
@@ -1596,6 +1596,17 @@
   "your_handle_business": "あなたのビジネスのハンドル",
   "your_handle_partner": "あなたのパートナーハンドル",
   "your_handle_shop": "あなたのショップのハンドル",
-  "your_handle_user": "あなたのユーザー名"
+  "your_handle_user": "あなたのユーザー名",
+  "qv_by": "ビデオ",
+  "qv_ask": "ビデオで対応を受ける",
+  "qv_in_person": "来店に変更する",
+  "qv_stay": "ビデオで対応します。電話を近くに置いてください。列の順番は変わりません。",
+  "qv_join": "ビデオに参加",
+  "qv_open": "ビデオがつながっています。",
+  "qv_away": "ビデオから出る",
+  "qv_waiting": "お客さまの参加を待っています。",
+  "qv_dropped": "接続が切れました。「ビデオに参加」を押すと戻れます。",
+  "qv_private": "録画はしません。入れるのはお二人だけです。",
+  "qv_come_in": "次の窓口はビデオに対応していません。直接お越しください。順番は取ってあります。"
  }
 }

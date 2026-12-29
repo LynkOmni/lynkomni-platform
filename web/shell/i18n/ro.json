@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "dece0da485ef7f2d94c283a8200b44f3b0cbbf971b9eb9e15282c6533acec685",
+ "source_sha256": "046fa4472e5a83201bf0751b2b7caebb39920f4750c7226e143ab84b1b2f967c",
  "texts": {
   "account_menu": "Cont",
   "action_add": "Adăugați primul",
@@ -1596,6 +1596,17 @@
   "your_handle_business": "Identificatorul firmei",
   "your_handle_partner": "Identificatorul partenerului",
   "your_handle_shop": "Identificatorul magazinului",
-  "your_handle_user": "Numele dvs. de utilizator"
+  "your_handle_user": "Numele dvs. de utilizator",
+  "qv_by": "Prin video",
+  "qv_ask": "Servire prin video",
+  "qv_in_person": "Vin mai bine personal",
+  "qv_stay": "Veți fi servit prin video. Țineți telefonul aproape; locul dumneavoastră la rând rămâne același.",
+  "qv_join": "Intră în video",
+  "qv_open": "Videoul este deschis.",
+  "qv_away": "Ieși din video",
+  "qv_waiting": "Așteptăm să intre clientul.",
+  "qv_dropped": "Legătura s-a întrerupt. Apăsați „Intră în video” ca să reveniți.",
+  "qv_private": "Nu se înregistrează nimic. Doar dumneavoastră doi puteți intra.",
+  "qv_come_in": "Următoarea secție nu servește prin video. Vă rugăm să veniți personal; locul vă este păstrat."
  }
 }

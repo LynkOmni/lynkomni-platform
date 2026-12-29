@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "dece0da485ef7f2d94c283a8200b44f3b0cbbf971b9eb9e15282c6533acec685",
+ "source_sha256": "046fa4472e5a83201bf0751b2b7caebb39920f4750c7226e143ab84b1b2f967c",
  "texts": {
   "account_menu": "계정",
   "action_add": "첫 항목 추가",
@@ -1596,6 +1596,17 @@
   "your_handle_business": "내 비즈니스 핸들",
   "your_handle_partner": "내 파트너 핸들",
   "your_handle_shop": "내 가게 핸들",
-  "your_handle_user": "내 사용자 이름"
+  "your_handle_user": "내 사용자 이름",
+  "qv_by": "영상으로",
+  "qv_ask": "영상으로 응대받기",
+  "qv_in_person": "직접 방문하기",
+  "qv_stay": "영상으로 응대해 드립니다. 대기 순서는 그대로이니 휴대전화를 가까이 두세요.",
+  "qv_join": "영상 참여",
+  "qv_open": "영상이 열려 있습니다.",
+  "qv_away": "영상 나가기",
+  "qv_waiting": "고객의 참여를 기다리는 중입니다.",
+  "qv_dropped": "연결이 끊겼습니다. 돌아오려면 '영상 참여'를 누르세요.",
+  "qv_private": "아무것도 녹화하지 않습니다. 두 분만 들어올 수 있습니다.",
+  "qv_come_in": "다음 부서는 영상으로 응대하지 않습니다. 순서는 그대로 유지되니 직접 방문해 주세요."
  }
 }

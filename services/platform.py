@@ -129,6 +129,8 @@ class Platform(_Base):
         register_occupancy_13(s.flow, s)
         from people.queue import Queue
         s.queue = Queue(s.cloud, s, s.notifier, SandboxPeopleMessages())             # LynkQueue in full (build section 3B)
+        from people.queue_video import QueueVideo
+        s.queue_video = QueueVideo(s)                         # being served by video: the ticket stays the same, never recorded, off until the video partner is signed
         from people.survey import Survey
         from services.people_partners import SandboxSurveyRewards, SandboxSurveyVoice
         s.survey = Survey(s.cloud, s, s.notifier, SandboxPeopleMessages(), SandboxSurveyVoice(), SandboxSurveyRewards())   # LynkSurvey in full (build section 3B)

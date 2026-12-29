@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "dece0da485ef7f2d94c283a8200b44f3b0cbbf971b9eb9e15282c6533acec685",
+ "source_sha256": "046fa4472e5a83201bf0751b2b7caebb39920f4750c7226e143ab84b1b2f967c",
  "texts": {
   "account_menu": "Konto",
   "action_add": "Den ersten Eintrag hinzufügen",
@@ -1596,6 +1596,17 @@
   "your_handle_business": "Das Handle Ihres Unternehmens",
   "your_handle_partner": "Ihr Partner-Handle",
   "your_handle_shop": "Das Handle Ihres Geschäfts",
-  "your_handle_user": "Ihr Benutzername"
+  "your_handle_user": "Ihr Benutzername",
+  "qv_by": "Per Video",
+  "qv_ask": "Per Video bedient werden",
+  "qv_in_person": "Lieber selbst vorbeikommen",
+  "qv_stay": "Sie werden per Video bedient. Behalten Sie Ihr Telefon in der Nähe, Ihr Platz in der Schlange bleibt gleich.",
+  "qv_join": "Am Video teilnehmen",
+  "qv_open": "Das Video ist offen.",
+  "qv_away": "Video verlassen",
+  "qv_waiting": "Wir warten, bis der Kunde teilnimmt.",
+  "qv_dropped": "Die Verbindung ist abgebrochen. Drücken Sie „Am Video teilnehmen“, um zurückzukommen.",
+  "qv_private": "Nichts wird aufgezeichnet. Nur Sie beide können hinein.",
+  "qv_come_in": "Der nächste Bereich bedient nicht per Video. Bitte kommen Sie selbst vorbei, Ihr Platz bleibt erhalten."
  }
 }

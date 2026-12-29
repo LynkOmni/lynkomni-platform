@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "dece0da485ef7f2d94c283a8200b44f3b0cbbf971b9eb9e15282c6533acec685",
+ "source_sha256": "046fa4472e5a83201bf0751b2b7caebb39920f4750c7226e143ab84b1b2f967c",
  "texts": {
   "account_menu": "Account",
   "action_add": "Voeg de eerste toe",
@@ -1596,6 +1596,17 @@
   "your_handle_business": "De handle van uw bedrijf",
   "your_handle_partner": "Uw partnerhandle",
   "your_handle_shop": "De handle van uw winkel",
-  "your_handle_user": "Uw gebruikersnaam"
+  "your_handle_user": "Uw gebruikersnaam",
+  "qv_by": "Via video",
+  "qv_ask": "Via video geholpen worden",
+  "qv_in_person": "Toch zelf komen",
+  "qv_stay": "U wordt via video geholpen. Houd uw telefoon bij de hand; uw plaats in de rij blijft gelijk.",
+  "qv_join": "Deelnemen aan de video",
+  "qv_open": "De video is open.",
+  "qv_away": "De video verlaten",
+  "qv_waiting": "Wachten tot de klant deelneemt.",
+  "qv_dropped": "De verbinding is verbroken. Druk op Deelnemen aan de video om terug te komen.",
+  "qv_private": "Er wordt niets opgenomen. Alleen u beiden kunt erin.",
+  "qv_come_in": "De volgende afdeling helpt niet via video. Kom alstublieft zelf; uw plaats blijft bewaard."
  }
 }

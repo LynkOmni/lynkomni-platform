@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "dece0da485ef7f2d94c283a8200b44f3b0cbbf971b9eb9e15282c6533acec685",
+ "source_sha256": "046fa4472e5a83201bf0751b2b7caebb39920f4750c7226e143ab84b1b2f967c",
  "texts": {
   "account_menu": "Account",
   "action_add": "Aggiungi il primo",
@@ -1596,6 +1596,17 @@
   "your_handle_business": "L'handle della sua attività",
   "your_handle_partner": "Il suo handle da partner",
   "your_handle_shop": "L'handle del suo negozio",
-  "your_handle_user": "Il suo nome utente"
+  "your_handle_user": "Il suo nome utente",
+  "qv_by": "In video",
+  "qv_ask": "Farsi servire in video",
+  "qv_in_person": "Vengo di persona",
+  "qv_stay": "Sarà servito in video. Tenga il telefono vicino; il suo posto in fila non cambia.",
+  "qv_join": "Entra nel video",
+  "qv_open": "Il video è aperto.",
+  "qv_away": "Esci dal video",
+  "qv_waiting": "In attesa che il cliente entri.",
+  "qv_dropped": "La linea è caduta. Prema «Entra nel video» per tornare.",
+  "qv_private": "Nulla viene registrato. Solo voi due potete entrare.",
+  "qv_come_in": "La prossima sezione non serve in video. Venga di persona, per favore; il suo posto è conservato."
  }
 }

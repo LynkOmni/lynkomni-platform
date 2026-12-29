@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "dece0da485ef7f2d94c283a8200b44f3b0cbbf971b9eb9e15282c6533acec685",
+ "source_sha256": "046fa4472e5a83201bf0751b2b7caebb39920f4750c7226e143ab84b1b2f967c",
  "texts": {
   "account_menu": "Tài khoản",
   "action_add": "Thêm mục đầu tiên",
@@ -1596,6 +1596,17 @@
   "your_handle_business": "Tên định danh doanh nghiệp của bạn",
   "your_handle_partner": "Tên định danh đối tác của bạn",
   "your_handle_shop": "Tên định danh cửa hàng của bạn",
-  "your_handle_user": "Tên người dùng của bạn"
+  "your_handle_user": "Tên người dùng của bạn",
+  "qv_by": "Qua video",
+  "qv_ask": "Được phục vụ qua video",
+  "qv_in_person": "Tôi sẽ đến trực tiếp",
+  "qv_stay": "Bạn sẽ được phục vụ qua video. Hãy để điện thoại gần bên; chỗ của bạn trong hàng không đổi.",
+  "qv_join": "Vào video",
+  "qv_open": "Video đang mở.",
+  "qv_away": "Rời video",
+  "qv_waiting": "Đang chờ khách vào.",
+  "qv_dropped": "Đường truyền bị ngắt. Nhấn Vào video để quay lại.",
+  "qv_private": "Không ghi lại gì cả. Chỉ hai người vào được.",
+  "qv_come_in": "Bộ phận tiếp theo không phục vụ qua video. Vui lòng đến trực tiếp; chỗ của bạn vẫn được giữ."
  }
 }

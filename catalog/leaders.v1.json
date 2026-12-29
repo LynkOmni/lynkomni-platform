@@ -4750,9 +4750,9 @@
     {
      "id": "mobile_geofence",
      "leader": "Mobile clocking inside a geofence",
-     "lynkomni": "Not yet: clocking happens at the door device",
-     "built": false,
-     "build_in": "7"
+     "lynkomni": "A phone or tablet the manager added, such as a team leader's, is the door at any site: the door stands on LynkMap with its circle, and the device says whether it stands there. Only the answer is kept, never a position, and a private phone still never counts",
+     "built": true,
+     "where": "ts/src/attendplace.ts, core/attend_place.py, people/attendance.py set_door, door_device_says"
     },
     {
      "id": "shift_swaps",
@@ -4861,9 +4861,9 @@
     {
      "id": "virtual_meetings",
      "leader": "Virtual meetings inside the journey",
-     "lynkomni": "Not yet",
-     "built": false,
-     "build_in": "8"
+     "lynkomni": "The person asks on their own ticket page; the line and the place in it stay the same, at the call a room opens for exactly two, and nothing is ever recorded. Real video starts in a country when its partner is signed",
+     "built": true,
+     "where": "core/queue_video.py, people/queue_video.py, ts/src/queuevideo.ts"
     },
     {
      "id": "journey_analytics",

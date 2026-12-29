@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "dece0da485ef7f2d94c283a8200b44f3b0cbbf971b9eb9e15282c6533acec685",
+ "source_sha256": "046fa4472e5a83201bf0751b2b7caebb39920f4750c7226e143ab84b1b2f967c",
  "texts": {
   "account_menu": "Konti",
   "action_add": "Ongeraho icya mbere",
@@ -1596,6 +1596,17 @@
   "your_handle_business": "Irangamuntu y'ubucuruzi bwawe",
   "your_handle_partner": "Irangamuntu yawe y'umufatanyabikorwa",
   "your_handle_shop": "Irangamuntu y'iduka ryawe",
-  "your_handle_user": "Izina ukoresha"
+  "your_handle_user": "Izina ukoresha",
+  "qv_by": "Kuri videwo",
+  "qv_ask": "Kwakirwa kuri videwo",
+  "qv_in_person": "Ahubwo ndaza ubwanjye",
+  "qv_stay": "Uzakirwa kuri videwo. Gumana telefone hafi; umwanya wawe ku murongo ntuhinduka.",
+  "qv_join": "Injira muri videwo",
+  "qv_open": "Videwo irafunguye.",
+  "qv_away": "Sohoka muri videwo",
+  "qv_waiting": "Dutegereje ko umukiriya yinjira.",
+  "qv_dropped": "Umurongo wacitse. Kanda Injira muri videwo kugira ngo ugaruke.",
+  "qv_private": "Nta kintu gifatwa amajwi cyangwa amashusho. Ni mwe babiri gusa mushobora kwinjira.",
+  "qv_come_in": "Igice gikurikira nticyakira kuri videwo. Uze ubwawe; umwanya wawe urabitswe."
  }
 }

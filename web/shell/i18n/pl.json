@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "dece0da485ef7f2d94c283a8200b44f3b0cbbf971b9eb9e15282c6533acec685",
+ "source_sha256": "046fa4472e5a83201bf0751b2b7caebb39920f4750c7226e143ab84b1b2f967c",
  "texts": {
   "account_menu": "Konto",
   "action_add": "Dodaj pierwszy",
@@ -1596,6 +1596,17 @@
   "your_handle_business": "Nazwa Twojej firmy",
   "your_handle_partner": "Twoja nazwa partnera",
   "your_handle_shop": "Nazwa Twojego sklepu",
-  "your_handle_user": "Twoja nazwa użytkownika"
+  "your_handle_user": "Twoja nazwa użytkownika",
+  "qv_by": "Przez wideo",
+  "qv_ask": "Obsługa przez wideo",
+  "qv_in_person": "Wolę przyjść osobiście",
+  "qv_stay": "Zostaniesz obsłużony przez wideo. Miej telefon blisko; Twoje miejsce w kolejce się nie zmienia.",
+  "qv_join": "Dołącz do wideo",
+  "qv_open": "Wideo jest otwarte.",
+  "qv_away": "Opuść wideo",
+  "qv_waiting": "Czekamy, aż klient dołączy.",
+  "qv_dropped": "Połączenie się zerwało. Naciśnij „Dołącz do wideo”, aby wrócić.",
+  "qv_private": "Nic nie jest nagrywane. Wejść możecie tylko wy dwoje.",
+  "qv_come_in": "Następny dział nie obsługuje przez wideo. Przyjdź osobiście; Twoje miejsce jest zachowane."
  }
 }

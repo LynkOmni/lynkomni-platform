@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "dece0da485ef7f2d94c283a8200b44f3b0cbbf971b9eb9e15282c6533acec685",
+ "source_sha256": "046fa4472e5a83201bf0751b2b7caebb39920f4750c7226e143ab84b1b2f967c",
  "texts": {
   "account_menu": "Cuenta",
   "action_add": "Ñawpaq kaqta yapay",
@@ -1596,6 +1596,17 @@
   "your_handle_business": "Ruranaykipa riqsichiq sutin",
   "your_handle_partner": "Yanapakuq riqsichiq sutiyki",
   "your_handle_shop": "Tiendaykipa riqsichiq sutin",
-  "your_handle_user": "Usuario sutiyki"
+  "your_handle_user": "Usuario sutiyki",
+  "qv_by": "Videowan",
+  "qv_ask": "Videowan yanapachikuy",
+  "qv_in_person": "Aswan kikiy hamusaq",
+  "qv_stay": "Videowanmi yanapasunkiku. Telefonoykita qayllapi hap'iy; filapi kitiykiqa kikillanmi.",
+  "qv_join": "Videoman yaykuy",
+  "qv_open": "Videoqa kichasqam kachkan.",
+  "qv_away": "Videomanta lluqsiy",
+  "qv_waiting": "Rantiqpa yaykunanta suyachkanchik.",
+  "qv_dropped": "Tinkiyqa p'itikurqan. Kutimunaykipaq Videoman yaykuy nisqata ñit'iy.",
+  "qv_private": "Manam imapas grabasqachu. Iskayllaykichikmi yaykuyta atinkichik.",
+  "qv_come_in": "Qatiq rakiqa manam videowanchu yanapan. Ama hina kaspa kikiyki hamuy; kitiykiqa waqaychasqam."
  }
 }

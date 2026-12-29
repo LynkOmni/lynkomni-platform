@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "dece0da485ef7f2d94c283a8200b44f3b0cbbf971b9eb9e15282c6533acec685",
+ "source_sha256": "046fa4472e5a83201bf0751b2b7caebb39920f4750c7226e143ab84b1b2f967c",
  "texts": {
   "account_menu": "Akaun",
   "action_add": "Tambah yang pertama",
@@ -1596,6 +1596,17 @@
   "your_handle_business": "Pengendali perniagaan anda",
   "your_handle_partner": "Pengendali rakan kongsi anda",
   "your_handle_shop": "Pengendali kedai anda",
-  "your_handle_user": "Nama pengguna anda"
+  "your_handle_user": "Nama pengguna anda",
+  "qv_by": "Melalui video",
+  "qv_ask": "Dilayan melalui video",
+  "qv_in_person": "Datang sendiri sahaja",
+  "qv_stay": "Anda akan dilayan melalui video. Pastikan telefon dekat dengan anda; tempat anda dalam barisan tetap sama.",
+  "qv_join": "Sertai video",
+  "qv_open": "Video terbuka.",
+  "qv_away": "Keluar dari video",
+  "qv_waiting": "Menunggu pelanggan menyertai.",
+  "qv_dropped": "Talian terputus. Tekan Sertai video untuk kembali.",
+  "qv_private": "Rakaman tidak dibuat. Hanya anda berdua boleh masuk.",
+  "qv_come_in": "Bahagian seterusnya tidak melayan melalui video. Sila datang sendiri; tempat anda disimpan."
  }
 }

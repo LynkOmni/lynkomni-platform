@@ -14,6 +14,7 @@ import type { Build, PanelState } from "../../../ts/src/emulator.js";
 import type { UserState } from "../../../ts/src/pos.js";
 import { DeviceMode, wireDevice, deviceChoiceHtml } from "../../../ts/src/devicemode.js";
 import { DEVICES } from "../../../ts/src/interfaces.generated.js";
+import { QueueVideo } from "../../../ts/src/queuevideo.js";
 import { QueueDesk, pairCode, quDriver, quPhoneView, quPublicView } from "../../../ts/src/queuedesk.js";
 import { quAskBox } from "../../../ts/src/queueask.js";
 import type { QuLook, QuPlan } from "../../../ts/src/queuedesk.js";
@@ -32,8 +33,10 @@ const icon = (id: string, cls = "ic"): string => `<span class="${cls}" aria-hidd
 const chip = (s: UserState): string => `<span class="chip st-${s}">${icon(`status-${s}`)}<span>${esc(t(`st_${s}`))}</span></span>`;
 const LOG = new EventLog(() => { const el = document.getElementById("log"); if (el) el.innerHTML = LOG.html(esc, chip, t("no_events")); });
 const Q = new QueueDesk((type, payload, origin) => { LOG.emit(type, payload, origin); }, DATA.people.queue);
+/** Being served by video: customer service offers it here; the real video runs through the partner signed for the country. */
+const QV = new QueueVideo({ t: (k, v) => t(k, v ?? {}), now: Date.now, ready: () => !S.realUser, find: (id) => Q.tk(id), may: () => false }); QV.P.switch("SRV", true);
 const clock = (ms: number): string => new Intl.DateTimeFormat(`${W.htmlLang()}-${C.pack().code}`, { timeZone: C.pack().tz, hour: "2-digit", minute: "2-digit" }).format(ms);
-const look = (): QuLook => ({ t, icon, clock, money: (c) => C.money(c, "USD"), online: S.online, partner: !S.realUser, mayManage: false, place: t("qp_place"), powered: `<small class="pb">${esc(t("ppl_qu_powered", { brand: "LynkOmni" }))}</small>`, askBox: (d, tk) => quAskBox(d, tk, look()) });
+const look = (): QuLook => ({ t, icon, clock, money: (c) => C.money(c, "USD"), online: S.online, partner: !S.realUser, mayManage: false, place: t("qp_place"), powered: `<small class="pb">${esc(t("ppl_qu_powered", { brand: "LynkOmni" }))}</small>`, askBox: (d, tk) => quAskBox(d, tk, look()), video: { phone: (id) => QV.phoneHtml(id), counter: (id) => QV.counterHtml(id), setup: () => "" } });
 const DM = new DeviceMode(DEVICES, "smartphone");
 const DEV = wireDevice(DM, { t, icon: (id) => icon(id), screen: () => document.getElementById("screen"), pad: () => null, back: () => undefined, redraw: () => draw(), rtl: () => document.getElementById("screen")?.dir === "rtl" });
 
@@ -55,6 +58,7 @@ function draw(): void {
 function act(a: string): void {
   // The person's own buttons need the internet (the page talks to the cloud); the building's own devices do not.
   const mineOnly = /^qu:(join|late|leave|way|atplace|pnew|ask|qaok|qano)/.test(a);
+  if (a.startsWith("qv:")) { if (S.online) QV.act(a); draw(); return; }
   if (a.startsWith("qu:")) { if (!mineOnly || S.online || /^qu:(way|atplace|pnew|ask|qano)/.test(a)) Q.act(a, { online: S.online, partner: !S.realUser, pairCode, redraw: draw }); }
   else if (a === "tab:ticket" || a === "tab:public") S.tab = a.slice(4) as Tab;
   draw();
@@ -64,7 +68,7 @@ function panel(): void {
     + `<div class="ctl-extra"><label><input type="checkbox" data-kctl="only" ${Q.joinFrom === "only_at_the_place" ? "checked" : ""}> <span>${esc(t("ppl_qu_join_only_at_the_place"))}</span></label>
       <label><input type="checkbox" data-kctl="public" ${Q.publicPage ? "checked" : ""}> <span>${esc(t("ppl_qu_public"))}</span></label></div>`;
   $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
-  stateButtons($("#stateButtons"), ["see-the-wait", "my-ticket", "please-come", "my-turn", "missed", "public-page"], (k) => {
+  stateButtons($("#stateButtons"), ["see-the-wait", "my-ticket", "please-come", "my-turn", "video", "video-open", "missed", "public-page"], (k) => {
     for (const c of Q.counters) { if (c.serving) Q.finish(c.id, "served"); Q.counterState(c.id, "open"); }
     const old = Q.tk(Q.phone.ticket); if (old && old.state === "waiting") Q.leave(old.id);
     Q.phone.ticket = null; Q.phone.way = "smartphone"; Q.phone.note = ""; S.tab = k === "public-page" ? "public" : "ticket";
@@ -72,7 +76,9 @@ function panel(): void {
     if (k !== "see-the-wait" && k !== "public-page" && c1) {
       while (Q.waiting("SRV").length < (k === "my-ticket" ? 7 : 2)) Q.issue("SRV", false, "reception");
       const me = Q.phoneJoin("SRV", true);
-      if (me && (k === "my-turn" || k === "missed")) { while (Q.tk(c1.serving)?.id !== me.id) { if (c1.serving) Q.finish(c1.id, "served"); if (!Q.callNext(c1.id)) break; } }
+      if (me && (k === "video" || k === "video-open")) { QV.act(`qv:on:${me.id}`); }
+      if (me && (k === "my-turn" || k === "video-open" || k === "missed")) { while (Q.tk(c1.serving)?.id !== me.id) { if (c1.serving) Q.finish(c1.id, "served"); if (!Q.callNext(c1.id)) break; } }
+      if (me && k === "video-open") { QV.phoneHtml(me.id); QV.act(`qv:join:${me.id}`); }
       if (me && k === "missed") { Q.callAgain(c1.id); Q.callAgain(c1.id); Q.finish(c1.id, "missed"); }
     }
     draw();

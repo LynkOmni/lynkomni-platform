@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "dece0da485ef7f2d94c283a8200b44f3b0cbbf971b9eb9e15282c6533acec685",
+ "source_sha256": "046fa4472e5a83201bf0751b2b7caebb39920f4750c7226e143ab84b1b2f967c",
  "texts": {
   "account_menu": "Konto",
   "action_add": "Lägg till den första",
@@ -1596,6 +1596,17 @@
   "your_handle_business": "Ditt företags identifierare",
   "your_handle_partner": "Din partneridentifierare",
   "your_handle_shop": "Din butiks identifierare",
-  "your_handle_user": "Ditt användarnamn"
+  "your_handle_user": "Ditt användarnamn",
+  "qv_by": "På video",
+  "qv_ask": "Få hjälp på video",
+  "qv_in_person": "Kom hellre själv",
+  "qv_stay": "Du får hjälp på video. Ha telefonen nära; din plats i kön är densamma.",
+  "qv_join": "Gå med i videon",
+  "qv_open": "Videon är öppen.",
+  "qv_away": "Lämna videon",
+  "qv_waiting": "Väntar på att kunden ska gå med.",
+  "qv_dropped": "Linjen bröts. Tryck på Gå med i videon för att komma tillbaka.",
+  "qv_private": "Inget spelas in. Bara ni två kan komma in.",
+  "qv_come_in": "Nästa avdelning hjälper inte på video. Kom hit själv; din plats är sparad."
  }
 }

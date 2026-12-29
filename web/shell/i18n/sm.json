@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "dece0da485ef7f2d94c283a8200b44f3b0cbbf971b9eb9e15282c6533acec685",
+ "source_sha256": "046fa4472e5a83201bf0751b2b7caebb39920f4750c7226e143ab84b1b2f967c",
  "texts": {
   "account_menu": "Teugatupe",
   "action_add": "Faaopoopo le muamua",
@@ -1596,6 +1596,17 @@
   "your_handle_business": "Le faailoa o lau pisinisi",
   "your_handle_partner": "Lou faailoa paaga",
   "your_handle_shop": "Le faailoa o lau faleoloa",
-  "your_handle_user": "Lou igoa faʻaaoga"
+  "your_handle_user": "Lou igoa faʻaaoga",
+  "qv_by": "I le vitio",
+  "qv_ask": "Maua le auaunaga i le vitio",
+  "qv_in_person": "Ou te sau lava aʻu",
+  "qv_stay": "O le a tautuaina oe i le vitio. Ia latalata lau telefoni; e lē suia lou tulaga i le laina.",
+  "qv_join": "Auai i le vitio",
+  "qv_open": "Ua matala le vitio.",
+  "qv_away": "Tuʻua le vitio",
+  "qv_waiting": "O loʻo faʻatali le tagata faʻatau.",
+  "qv_dropped": "Ua motusia le laina. Oomi le Auai i le vitio e toe foʻi mai ai.",
+  "qv_private": "E leai se mea e puʻeina. Naʻo oulua e mafai ona ulufale.",
+  "qv_come_in": "E lē tautua i le vitio le isi vaega. Faʻamolemole sau lava oe; o loʻo taofia lou tulaga."
  }
 }

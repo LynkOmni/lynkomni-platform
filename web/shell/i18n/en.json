@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "dece0da485ef7f2d94c283a8200b44f3b0cbbf971b9eb9e15282c6533acec685",
+ "source_sha256": "046fa4472e5a83201bf0751b2b7caebb39920f4750c7226e143ab84b1b2f967c",
  "texts": {
   "account_menu": "Account",
   "action_add": "Add the first one",
@@ -1596,6 +1596,17 @@
   "your_handle_business": "Your business handle",
   "your_handle_partner": "Your partner handle",
   "your_handle_shop": "Your shop handle",
-  "your_handle_user": "Your username"
+  "your_handle_user": "Your username",
+  "qv_by": "By video",
+  "qv_ask": "Be served by video",
+  "qv_in_person": "Come in person instead",
+  "qv_stay": "You will be served by video. Keep your phone near; your place in line stays the same.",
+  "qv_join": "Join the video",
+  "qv_open": "The video is open.",
+  "qv_away": "Leave the video",
+  "qv_waiting": "Waiting for the customer to join.",
+  "qv_dropped": "The line dropped. Press Join the video to come back.",
+  "qv_private": "Nothing is recorded. Only the two of you can come in.",
+  "qv_come_in": "The next section does not serve by video. Please come in person; your place is kept."
  }
 }

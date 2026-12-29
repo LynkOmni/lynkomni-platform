@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "dece0da485ef7f2d94c283a8200b44f3b0cbbf971b9eb9e15282c6533acec685",
+ "source_sha256": "046fa4472e5a83201bf0751b2b7caebb39920f4750c7226e143ab84b1b2f967c",
  "texts": {
   "account_menu": "Konto",
   "action_add": "Legg til den første",
@@ -1596,6 +1596,17 @@
   "your_handle_business": "Bedriftens identifikator",
   "your_handle_partner": "Partnerens identifikator",
   "your_handle_shop": "Butikkens identifikator",
-  "your_handle_user": "Brukernavnet ditt"
+  "your_handle_user": "Brukernavnet ditt",
+  "qv_by": "På video",
+  "qv_ask": "Få hjelp på video",
+  "qv_in_person": "Kom heller selv",
+  "qv_stay": "Du får hjelp på video. Ha telefonen i nærheten; plassen din i køen er den samme.",
+  "qv_join": "Bli med på videoen",
+  "qv_open": "Videoen er åpen.",
+  "qv_away": "Forlat videoen",
+  "qv_waiting": "Venter på at kunden blir med.",
+  "qv_dropped": "Linjen ble brutt. Trykk på «Bli med på videoen» for å komme tilbake.",
+  "qv_private": "Ingenting blir tatt opp. Bare dere to kan komme inn.",
+  "qv_come_in": "Den neste avdelingen hjelper ikke på video. Kom hit selv; plassen din er holdt av."
  }
 }

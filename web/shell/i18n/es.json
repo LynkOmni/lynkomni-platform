@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "dece0da485ef7f2d94c283a8200b44f3b0cbbf971b9eb9e15282c6533acec685",
+ "source_sha256": "046fa4472e5a83201bf0751b2b7caebb39920f4750c7226e143ab84b1b2f967c",
  "texts": {
   "account_menu": "Cuenta",
   "action_add": "Añadir el primero",
@@ -1596,6 +1596,17 @@
   "your_handle_business": "El identificador de su empresa",
   "your_handle_partner": "Su identificador de socio",
   "your_handle_shop": "El identificador de su tienda",
-  "your_handle_user": "Su nombre de usuario"
+  "your_handle_user": "Su nombre de usuario",
+  "qv_by": "Por video",
+  "qv_ask": "Atención por video",
+  "qv_in_person": "Mejor ir en persona",
+  "qv_stay": "Le atenderán por video. Tenga el teléfono cerca; su lugar en la fila no cambia.",
+  "qv_join": "Entrar al video",
+  "qv_open": "El video está abierto.",
+  "qv_away": "Salir del video",
+  "qv_waiting": "Esperando a que entre el cliente.",
+  "qv_dropped": "Se cortó la línea. Pulse «Entrar al video» para volver.",
+  "qv_private": "No se graba nada. Solo ustedes dos pueden entrar.",
+  "qv_come_in": "La siguiente sección no atiende por video. Venga en persona, por favor; su lugar está guardado."
  }
 }

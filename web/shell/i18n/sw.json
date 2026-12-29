@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "dece0da485ef7f2d94c283a8200b44f3b0cbbf971b9eb9e15282c6533acec685",
+ "source_sha256": "046fa4472e5a83201bf0751b2b7caebb39920f4750c7226e143ab84b1b2f967c",
  "texts": {
   "account_menu": "Akaunti",
   "action_add": "Ongeza ya kwanza",
@@ -1596,6 +1596,17 @@
   "your_handle_business": "Utambulisho wa biashara yako",
   "your_handle_partner": "Utambulisho wako wa mshirika",
   "your_handle_shop": "Utambulisho wa duka lako",
-  "your_handle_user": "Jina lako la mtumiaji"
+  "your_handle_user": "Jina lako la mtumiaji",
+  "qv_by": "Kwa video",
+  "qv_ask": "Hudumiwa kwa video",
+  "qv_in_person": "Nitakuja mwenyewe",
+  "qv_stay": "Utahudumiwa kwa video. Weka simu yako karibu; nafasi yako kwenye foleni haibadiliki.",
+  "qv_join": "Jiunge na video",
+  "qv_open": "Video iko wazi.",
+  "qv_away": "Ondoka kwenye video",
+  "qv_waiting": "Tunasubiri mteja ajiunge.",
+  "qv_dropped": "Laini imekatika. Bonyeza Jiunge na video ili urudi.",
+  "qv_private": "Hakuna kinachorekodiwa. Ninyi wawili tu ndio mnaweza kuingia.",
+  "qv_come_in": "Sehemu inayofuata haihudumii kwa video. Tafadhali njoo mwenyewe; nafasi yako imehifadhiwa."
  }
 }

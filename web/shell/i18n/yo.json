@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "dece0da485ef7f2d94c283a8200b44f3b0cbbf971b9eb9e15282c6533acec685",
+ "source_sha256": "046fa4472e5a83201bf0751b2b7caebb39920f4750c7226e143ab84b1b2f967c",
  "texts": {
   "account_menu": "Àkáǹtì",
   "action_add": "Ṣàfikún àkọ́kọ́",
@@ -1596,6 +1596,17 @@
   "your_handle_business": "Orúkọ ìdánimọ̀ iṣẹ́ yín",
   "your_handle_partner": "Orúkọ ìdánimọ̀ alábàáṣiṣẹ́pọ̀ yín",
   "your_handle_shop": "Orúkọ ìdánimọ̀ ṣọ́ọ̀bù yín",
-  "your_handle_user": "Orúkọ olùmúlò yín"
+  "your_handle_user": "Orúkọ olùmúlò yín",
+  "qv_by": "Nípa fídíò",
+  "qv_ask": "Kí a sìn yín nípa fídíò",
+  "qv_in_person": "Ẹ wá fúnra yín dípò rẹ̀",
+  "qv_stay": "A ó sìn yín nípa fídíò. Ẹ fi fóònù yín sí ìtòsí; ipò yín lórí ìlà kò yí padà.",
+  "qv_join": "Darapọ̀ mọ́ fídíò",
+  "qv_open": "Fídíò ti ṣí.",
+  "qv_away": "Kúrò nínú fídíò",
+  "qv_waiting": "A ń dúró kí oníbàárà darapọ̀.",
+  "qv_dropped": "Ìlà ti já. Ẹ tẹ Darapọ̀ mọ́ fídíò láti padà.",
+  "qv_private": "A kò gba ohunkóhun sílẹ̀. Ẹ̀yin méjèèjì nìkan ló lè wọlé.",
+  "qv_come_in": "Ẹ̀ka tó kàn kì í sìn nípa fídíò. Ẹ jọ̀wọ́ ẹ wá fúnra yín; a ti pa ipò yín mọ́."
  }
 }
