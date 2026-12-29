@@ -375,14 +375,19 @@ def unnamed(asked, texts):
     return bool(want and there) and not any(rian_zap._same(w, x) for w in want for x in there)
 
 
+_MONEY = re.compile(r"[0-9][0-9.,]*\s?[A-Z]{3}(?![^\W_])|(?<![^\W_])[A-Z]{3}\s?[0-9][0-9.,]*")
+
+
 def standing(asked, texts):
-    """The lines a figure of the question stands in, when they say more than the figure: "Jean still owes us 31,000?" beside "31,000 RWF, paid"."""
+    """The lines a figure or a name of the question stands in, when they say more: "Jean still owes us 31,000?" beside "Jean 31,000 RWF, paid"."""
     lines = [line.strip() for t in texts for line in re.split(_PART, t) if line.strip()]
-    out = []
+    money, names, out = rian.numbers_in(" ".join(_MONEY.findall(asked))), _names(asked), []
     for v in dict.fromkeys(rian.numbers_in(asked)):
-        if v >= CHAT["new_figures"]["least"]:
-            out += [x[:CHAT["where_chars"]] for x in [next((line for line in lines if v in rian.numbers_in(line)), "")] if _about(x)]
-    return list(dict.fromkeys(out))[:CHAT["standing"]["lines_max"]]
+        if v >= CHAT["new_figures"]["least"] or v in money:                  # a small figure counts when a currency stands beside it
+            out += [x for x in [next((line for line in lines if v in rian.numbers_in(line)), "")] if _about(x)]
+    points = [len(names & _names(x)) for x in lines]
+    out += [x for x, n in zip(lines, points) if n and n == max(points) and len(_about(x)) > n]
+    return list(dict.fromkeys(x[:CHAT["where_chars"]] for x in out))[:CHAT["standing"]["lines_max"]]
 
 
 def notes(asked, texts):
