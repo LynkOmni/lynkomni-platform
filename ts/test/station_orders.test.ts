@@ -55,3 +55,14 @@ test("a charger is kept for one driver and given back early", async () => {
   const h = must(c.hold("E1", "c1", t, t + 1800, "")); assert.equal(c.hold("E1", "c2", t + 60, t + 600, "").why, "fu_why_busy"); assert.equal(c.start("E1", { meter: 0, most: 50_000, seen: true, who: "c2" }).why, "fu_why_reserved");
   assert.equal(c.letGo(h.id!, "c2").ok, false); must(c.letGo(h.id!, "c1")); assert.equal(c.holds.length, 0); must(c.start("E1", { meter: 0, most: 50_000, seen: true, who: "c2" }));
 });
+test("the car wash: a code works once, comes back when the wash breaks down, and a guesser has to wait", async () => {
+  const { FuWash } = await import("../src/stationwash.js"); let t = T0; const base = world().s, s = new LiveStation(base.s, "x", () => t), w = new FuWash(s, [{ id: "q", name: "Quick", price: 800, minutes: 6 }], ["B1"]);
+  assert.equal(w.sell("12", "q", "cy").why, "fu_why_code"); assert.equal(w.sell("12345678", "q", "dan").why, "fu_why_role"); must(w.sell("12345678", "q", "cy")); assert.equal(w.sell("12345678", "q", "cy").why, "fu_why_twice"); assert.ok(!JSON.stringify(s.log).includes("12345678"));
+  must(w.enter("B1", "12345678")); assert.equal(w.enter("B1", "12345678").why, "fu_why_busy"); w.said("B1", "in"); assert.equal(w.left("B1"), 6); t += 250; assert.equal(w.left("B1"), 2);      // 360 - 250 = 110 s
+  w.said("B1", "broke"); assert.equal(w.enter("B1", "12345678").why, "fu_why_bay_broken"); w.said("B1", "works"); must(w.enter("B1", "12345678")); w.said("B1", "in"); w.said("B1", "done"); assert.equal(w.enter("B1", "12345678").why, "fu_why_wash_code", "used");
+  for (let i = 0; i < 3; i++) assert.equal(w.enter("B1", `0000000${i}`).why, "fu_why_wash_code"); assert.equal(w.enter("B1", "00000009").why, "fu_why_code_wait"); assert.equal(w.waits("B1"), 300); t += 299; assert.equal(w.waits("B1"), 1); t += 1; assert.equal(w.waits("B1"), 0);
+  must(w.member("87654321", "q", t + 40 * 86_400, "cy")); must(w.enter("B1", "87654321")); w.said("B1", "in"); w.said("B1", "done"); assert.equal(w.enter("B1", "87654321").why, "fu_why_member_day"); t += 86_400; must(w.enter("B1", "87654321")); w.said("B1", "broke"); w.said("B1", "works"); must(w.enter("B1", "87654321")); w.said("B1", "in"); w.said("B1", "done");
+  must(w.sell("11112222", "q", "cy")); t += 60 * 86_400; assert.equal(w.enter("B1", "11112222").why, "fu_why_wash_code", "too old");
+  must(w.buy("b1", "B1", "q")); assert.equal(w.bay("B1")!.state, "free", "not paid yet"); w.answered("b1", true); assert.equal(w.bay("B1")!.state, "drive_in"); w.said("B1", "broke"); assert.equal(w.buys[0]!.state, "refund_due"); w.answered("b1", true); assert.equal(w.buys[0]!.state, "refunded");
+  w.said("B1", "works"); must(w.buy("b2", "B1", "q")); w.answered("b2", false); assert.equal(w.buys[1]!.state, "failed"); const again = new FuWash(s, w.programmes, ["B1"]); assert.deepEqual([again.codes, again.members, again.bays, again.buys], [w.codes, w.members, w.bays, w.buys]);
+});

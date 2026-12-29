@@ -566,6 +566,7 @@
   "guard-monitoring-wall": "device",
   "guard-gate-post": "device",
   "gate-kiosk": "device",
+  "station-unit": "device",
   "gate-desk": "device",
   "gate-control": "device",
   "cctv-room": "device",

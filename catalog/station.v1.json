@@ -262,5 +262,13 @@
   ],
   "most_of_one": 20,
   "rule": "Food and drinks ordered ahead reach the kitchen only when the payment's provider has confirmed. A person may change where it goes until it is ready. What the kitchen cannot make is refund_due at once, and refunded only on the provider's answer."
+ },
+ "wash": {
+  "code_digits": 8,
+  "valid_days": 60,
+  "tries": 5,
+  "tries_wait_s": 300,
+  "member_per_day": 1,
+  "rule": "A wash code works once and is kept only as a one-way mark. A wash that breaks down gives the code back. After too many wrong codes the unit waits. A member washes once a day while the membership runs. A wash bought at the unit starts only when the payment's provider has confirmed."
  }
 }

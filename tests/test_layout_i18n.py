@@ -508,6 +508,7 @@ DEVICES = {
     "exchange-phone": (["#screen", "#till"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "gate-pass": (["#screen", "#till"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "station-driver": (["#screen", "#till"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
+    "station-unit": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "gate-kiosk": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "gate-sign": (["#screen", "#till"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "station-price-sign": (["#screen", "#till"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
