@@ -67,7 +67,7 @@ export function rcMeter(m: RcMeter, plan: RcPlan, day: string): RcRow[] {
 // ---- every figure, before it is shown ----
 /** What a model wrote between the braces: a clean sum, or one with its thousands marks, its currency or its own result after "=" still in it. */
 function rcSumIn(text: string, known: Readonly<Record<string, RiFrac>>, allowed: readonly RiFrac[], decimal: string): { v: RiFrac; unit: string } | null {
-  const clean = riWorkOut(text, known, allowed); if (clean) return { v: clean, unit: "" };
+  text = riDigits(text); const clean = riWorkOut(text, known, allowed); if (clean) return { v: clean, unit: "" };
   let t = text.split("=")[0]!.replace(/(?<=[0-9\s)])[xX×](?=[0-9\s(])/g, "*").replace(/÷/g, "/").replace(/[−–]/g, "-"); const W = /\p{L}+/gu;
   const names = (t.replace(/F[0-9]+/g, " ").match(W) ?? []).filter((w) => w !== "up" && w !== "down"); if (new Set(names).size > 1) return null;
   t = t.replace(W, (w) => (["up", "down", "F"].includes(w) ? w : " ")).replace(/[0-9](?:[0-9.,'’\u00a0\u202f ]*[0-9])?/g, (m) => { const n = riNumber(m, decimal); return n ? riPlain(n) : m; });

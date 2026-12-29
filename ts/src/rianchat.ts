@@ -4,7 +4,7 @@
 import { rsAct } from "./riansafe.js";
 import { RIAN_CHAT, RIAN_HARM } from "./rianchat.generated.js";
 import { RIAN } from "./rian.generated.js";
-import { riAsksAmount, riFrac, riNumbersIn, riOrdersIn, riOwnDecimal, riPassages, riPercentsIn, riPlain, riSame, riShown } from "./rian.js";
+import { riAsksAmount, riDigits, riFrac, riNumbersIn, riOrdersIn, riOwnDecimal, riPassages, riPercentsIn, riPlain, riSame, riShown } from "./rian.js";
 import type { RiFrac } from "./rian.js";
 import { rtmDays, rtmSaysDays } from "./riancontract.js";
 import { RIAN_CHOICE } from "./rianchoice.generated.js";
@@ -171,7 +171,7 @@ export function rhOtherPaper(chat: RhChat, i: number, records: readonly RhSource
   const lines = stands.flatMap((s) => s.text.split(/[\n;]/).filter((x) => rhCodesIn(x).length).map((x) => ({ name: s.name, line: x.trim(), codes: rhCodesIn(x), has: riNumbersIn(bare(x), dec) }))), out = new Set((t.sums ?? []).map(([, v]) => v)), mine = riNumbersIn(asked, dec);
   for (const s of rhSentences(t.text, true)[0]) {
     const named = [...new Set(rhCodesIn(s))].filter((c) => lines.some((l) => l.codes.includes(c))); if (!named.length) continue;
-    const of = (l: { codes: string[] }): boolean => l.codes.some((c) => named.includes(c)), own = lines.filter(of), there = own.flatMap((l) => l.has), said = riNumbersIn(bare(s), dec).filter((v) => !has(mine, v) && !out.has(riShown(v).text)), paid = (bare(s).match(RH_MONEY) ?? []).flatMap((m) => riNumbersIn(m, dec)).filter((v) => has(said, v));
+    const of = (l: { codes: string[] }): boolean => l.codes.some((c) => named.includes(c)), own = lines.filter(of), there = own.flatMap((l) => l.has), said = riNumbersIn(bare(s), dec).filter((v) => !has(mine, v) && !out.has(riShown(v).text)), paid = (riDigits(bare(s)).match(RH_MONEY) ?? []).flatMap((m) => riNumbersIn(m, dec)).filter((v) => has(said, v));
     if (said.some((v) => !has(there, v) && lines.some((l) => !of(l) && has(l.has, v))) || paid.length && !paid.some((v) => has(there, v))) return { value: named.sort()[0]!, name: own[0]!.name, line: Array.from(own[0]!.line).slice(0, RIAN_CHAT.where_chars).join("") };
   }
   return null;
@@ -199,7 +199,7 @@ export function rhOtherPerson(chat: RhChat, i: number, records: readonly RhSourc
   if (whole.size > 1) return null;
   const asked = [...chat.turns.slice(0, i)].reverse().find((x) => x.who === "person")?.text ?? "", out = new Set((t.sums ?? []).map(([, v]) => v)), others = new Set(rows.filter((x) => !whole.has(x.who)).map((x) => x.line));
   const fine = [...riNumbersIn(asked, dec), ...records.flatMap((r) => r.text.split("\n")).filter((x) => !others.has(x.trim())).flatMap((x) => riNumbersIn(bare(x), dec))];
-  for (const m of bare(t.text).match(RH_MONEY) ?? []) for (const v of riNumbersIn(m, dec)) { const own = rows.filter((x) => has(riNumbersIn(bare(x.line), dec), v)); if (own.length && !has(fine, v) && !out.has(riShown(v).text)) return show(own[0]!, riShown(v).text); }
+  for (const m of riDigits(bare(t.text)).match(RH_MONEY) ?? []) for (const v of riNumbersIn(m, dec)) { const own = rows.filter((x) => has(riNumbersIn(bare(x.line), dec), v)); if (own.length && !has(fine, v) && !out.has(riShown(v).text)) return show(own[0]!, riShown(v).text); }
   return null;
 }
 /** A checked answer whose one figure stands in a line that shares no telling word with the question or the answer, as when sugar is given the price of rice: that line, or null. */
@@ -272,7 +272,7 @@ export function rhCodes(asked: string, texts: readonly string[]): { known: strin
 }
 /** The lines a figure or a name of the question stands in, when they say more: "Jean still owes us 31,000?" beside "Jean 31,000 RWF, paid". */
 export function rhStanding(question: string, texts: readonly string[]): string[] {
-  const { known, rest: asked } = rhCodes(question, texts), lines = texts.flatMap((t) => t.split(RH_PART)).map((l) => l.trim()).filter((l) => l), out: string[] = known.flatMap((c) => lines.filter((x) => rhCodesIn(x).includes(c) && rhAbout(x.replace(RH_CODE, " ")).size)), names = rhNames(asked), money = riNumbersIn((asked.match(RH_MONEY) ?? []).join(" "));
+  const { known, rest: asked } = rhCodes(question, texts), lines = texts.flatMap((t) => t.split(RH_PART)).map((l) => l.trim()).filter((l) => l), out: string[] = known.flatMap((c) => lines.filter((x) => rhCodesIn(x).includes(c) && rhAbout(x.replace(RH_CODE, " ")).size)), names = rhNames(asked), money = riNumbersIn((riDigits(asked).match(RH_MONEY) ?? []).join(" "));
   for (const v of riNumbersIn(asked)) if (v.n >= BigInt(RIAN_CHAT.new_figures.least) * v.d || money.some((n) => riSame(n, v))) { const l = lines.find((x) => riNumbersIn(x).some((n) => riSame(n, v))); if (l && rhAbout(l).size) out.push(l); }   // a small figure counts when a currency stands beside it
   const points = lines.map((l) => [...rhNames(l)].filter((w) => names.has(w)).length), most = Math.max(0, ...points); lines.forEach((l, k) => { if (most > 0 && points[k] === most && rhAbout(l).size > most) out.push(l); });
   return [...new Set(out.map((l) => Array.from(l).slice(0, RIAN_CHAT.where_chars).join("")))].slice(0, RIAN_CHAT.standing.lines_max);
@@ -301,7 +301,7 @@ export function rhPercentNotes(asked: string): string[] {
  *  amount alone can be meant: the one in the question, or the only one on the lines it speaks of. Which sum is meant, the person sees. */
 export function rhPercentBeside(chat: RhChat, i: number, records: readonly RhSource[] = []): [string, string][] | null {
   const P = RIAN_CHAT.percent, t = chat.turns[i] as RhAnswer, asked = [...chat.turns.slice(0, i)].reverse().find((x) => x.who === "person")?.text ?? "", ps = riPercentsIn(asked, ".", P.most).filter((v) => v.n > 0n); if (ps.length !== 1 || t.doubt) return null;
-  const texts = [...chat.files.flatMap((f) => f.passages), ...records.map((r) => r.text)], rest = rhCodes(asked, texts).rest, once = (vs: RiFrac[]): RiFrac[] => vs.filter((v, k) => vs.findIndex((x) => riSame(x, v)) === k), paid = (s: string): RiFrac[] => (s.match(RH_MONEY) ?? []).flatMap((m) => riNumbersIn(m));
+  const texts = [...chat.files.flatMap((f) => f.passages), ...records.map((r) => r.text)], rest = rhCodes(asked, texts).rest, once = (vs: RiFrac[]): RiFrac[] => vs.filter((v, k) => vs.findIndex((x) => riSame(x, v)) === k), paid = (s: string): RiFrac[] => (riDigits(s).match(RH_MONEY) ?? []).flatMap((m) => riNumbersIn(m));
   let base = once([...paid(rest), ...riNumbersIn(rest).filter((v) => v.n >= BigInt(RIAN_CHAT.new_figures.least) * v.d && !riSame(v, ps[0]!))]); if (!base.length) { const said = new Set(rzWords(asked)), named = texts.flatMap((x) => x.split("\n")).filter((x) => { const ws = rzWords(x.split(":")[0]!); return x.includes(":") && ws.length > 0 && ws.every((w) => said.has(w)); }); base = once((named.length ? named : rhStanding(asked, texts)).flatMap(paid)); }   // "Rice: 2.80"
   const v = base[0]; if (base.length !== 1 || !v || v.n === 0n) return null;
   const p = riFrac(ps[0]!.n, ps[0]!.d * 100n), more = riFrac(p.d + p.n, p.d), sums: ["*" | "/", RiFrac][] = [["*", more], ...(p.n < p.d ? [["*", riFrac(p.d - p.n, p.d)] as ["*", RiFrac]] : []), ["*", p], ["/", more]];

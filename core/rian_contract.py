@@ -71,6 +71,8 @@ def value_of(term, quote, said, decimal):
         codes = set(_CODE.findall(quote)) | {c for s, c in _SIGNS.items() if s in quote}
         v = rian._one_number(str(said), decimal)
         there = rian.numbers_in(quote, decimal)
+        if rian.in_mills(quote):
+            return None                                                      # KWD 90.000: a person says which it is
         if len(codes) != 1 or v is None or v not in there or v <= 0:
             return None
         code = codes.pop()

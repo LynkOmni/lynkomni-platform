@@ -1,6 +1,6 @@
 /** LynkRian reads the terms of a contract for LynkFiles, the port of core/rian_contract.py: the model points at words, LynkOmni finds them in the
  *  document and reads the day, the amount or the number in them itself. RtmReader hands a finished reading to LynkAssist's own door (readlive.ts). */
-import { riDays, riDigits, riFrac, riJson, riMarks, riNamed, riNumber, riNumbersIn, riOneNumber, riOrdersIn, riOwnDecimal, riPassages, riSame, riSpaces, riWordAt } from "./rian.js";
+import { riDays, riDigits, riFrac, riInMills, riJson, riMarks, riNamed, riNumber, riNumbersIn, riOneNumber, riOrdersIn, riOwnDecimal, riPassages, riSame, riSpaces, riWordAt } from "./rian.js";
 import type { RiPassage } from "./rian.js";
 import { RIAN } from "./rian.generated.js";
 import { RIAN_CONTRACT } from "./riancontract.generated.js";
@@ -45,6 +45,7 @@ export function rtmValue(term: string, quote: string, said: unknown, decimal: st
   if (term === "renewal") return said === "auto" || said === "manual" ? said : null;
   const n = riOneNumber(String(said), decimal);
   if (term === "value") {
+    if (riInMills(quote)) return null;   // KWD 90.000: a person says which it is
     const codes = new Set([...quote.matchAll(new RegExp(`(?<![A-Z])(${RTM_CODES})(?![A-Z])`, "g"))].map((m) => m[1]!)); if (quote.includes("\u20ac")) codes.add("EUR");
     if (codes.size !== 1 || !n || n.n <= 0n || !riNumbersIn(quote, decimal).some((x) => riSame(x, n))) return null;
     const code = [...codes][0]!, minor = riFrac(n.n * 10n ** BigInt(rtmDecimals[code]!), n.d); return minor.d === 1n && minor.n < 2n ** 53n ? [Number(minor.n), code] : null;
