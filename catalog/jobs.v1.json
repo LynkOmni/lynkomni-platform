@@ -96,7 +96,8 @@
    "agent_point",
    "walk_in",
    "email",
-   "agency"
+   "agency",
+   "ad"
   ],
   "stages": [
    "sent",
@@ -286,5 +287,13 @@
  "figures": {
   "group_from": 5,
   "rule": "Figures are totals. A group of fewer than five people is hidden, and the next smallest with it when only one is hidden."
+ },
+ "links": {
+  "check_after": ["offer", "hired"],
+  "hr_worker": {"full_time": "permanent", "part_time": "part_time", "contract": "contractor", "temporary": "casual", "seasonal": "seasonal", "shift": "casual", "day": "casual", "internship": "intern", "apprenticeship": "intern", "graduate": "permanent", "volunteer": "volunteer", "household": "household_staff", "trade": "contractor", "farm": "seasonal", "public": "permanent", "executive": "permanent"},
+  "ways": ["walk", "bike", "motorcycle", "car"],
+  "travel_most_minutes": 180,
+  "ad_from": 5,
+  "rule": "LynkJobs is whole on its own; each link works only when that service is there. LynkHR gets a new colleague's details only with the person's yes, and an owner or a manager adds them. A check starts only after an offer, is the same for everybody in that job, and needs the person's yes in LynkCheck; a result never moves anybody by itself. An offer letter is signed in LynkFiles by the person. Another job site shows a job only through its signed partner, only its answer counts, and the job leaves it the day it ends. An ad for a job stops with the job, and people who came through it are a total, never below five. The travel time is worked out on the person's own device, so their home never leaves it."
  }
 }

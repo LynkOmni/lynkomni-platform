@@ -26,6 +26,7 @@ SAYS = {
     "signs": ("Please check", "never from what they sent elsewhere", "never moves, hides, ranks or refuses anybody"),
     "public": ("without an account", "nothing about who applied", "a job LynkOmni has not looked at show nothing", "made from the same job, never typed"),
     "assist": ("only from what the person filled in", "the same questions for everybody", "never ranks, scores, refuses or hires anybody", "until a person takes it"),
+    "links": ("only with the person's yes", "only after an offer", "never moves anybody by itself", "only its answer counts", "stops with the job", "never leaves it"),
     "figures": ("fewer than five people is hidden",),
 }
 

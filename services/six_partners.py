@@ -150,10 +150,16 @@ class JobListings:
     def publish(self, job_id, sites):
         raise NotImplementedError
 
+    def end(self, job_id, sites):
+        raise NotImplementedError
+
 
 class SandboxJobListings(JobListings):
     """SANDBOX: answers "pending" for each site; job seekers never pay to search, apply or be hired."""
     def publish(self, job_id, sites):
+        return _pending(job_id=job_id, sites={s: "pending" for s in sites})
+
+    def end(self, job_id, sites):
         return _pending(job_id=job_id, sites={s: "pending" for s in sites})
 
 

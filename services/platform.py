@@ -335,7 +335,9 @@ class Platform(_Base):
         from services.jobs import JobsCloud, register as register_jobs_8b
         s.jobs = JobsCloud(s)                                 # LynkJobs: each business's jobs and applications, kept encrypted, and its two automations (section 8B)
         register_jobs_8b(s.flow, s)
-        s.account.take.join("jobs", s.jobs.mine)
+        from services.job_links import JobLinks
+        s.job_links = JobLinks(s)                             # LynkJobs for the person, and its links to LynkHR, LynkCheck, LynkFiles, LynkAds and other job sites (section 8B)
+        s.account.take.join("jobs", lambda person: {"applications": s.jobs.mine(person), **s.job_links.held(person)})
         from services.location_send import LocationSending
         s.sending = LocationSending(s)                        # how records reach it when there is no network (blueprint section 49)
         from services.school import register as register_school_9b

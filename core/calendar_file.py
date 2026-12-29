@@ -1,5 +1,5 @@
 """Calendar files (.ics, the open iCalendar standard, RFC 5545): how dates and tasks leave LynkOmni for any calendar or work tool, and how tasks come
-in from one. A file is handed over, never a secret address that anyone who sees it could open. Whole days only, so no time zone can move a date."""
+in from one. A file is handed over, never a secret address that anyone who sees it could open. A date is a whole day, so no time zone can move it."""
 import datetime as dt, re
 
 MOST, LONGEST, TITLE = 2000, 5_000_000, 300
@@ -20,10 +20,10 @@ def _fold(line):
 
 
 def write(items, made, name="LynkOmni"):
-    """items: [{"ref", "title", "day": days since 1970, "state"?}]. The same record always gets the same UID, so a calendar that reads a newer file changes
+    """items: [{"ref", "title", "day": days since 1970, "state"?}]; an entry that has an hour gives "from" and "to" in seconds instead of "day", written in UTC so every calendar shows its own hour. The same record always gets the same UID, so a calendar that reads a newer file changes
     the entry instead of adding a second one. made: when the file is written, in seconds."""
-    at = dt.datetime.fromtimestamp(made, dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ"); day = lambda n: (DAY0 + dt.timedelta(days=n)).strftime("%Y%m%d"); l = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//LynkOmni//Calendar file 1//EN", "CALSCALE:GREGORIAN", f"X-WR-CALNAME:{_text(name)}"]
-    for x in items: l += ["BEGIN:VEVENT", f"UID:{_text(x['ref'])}@lynkomni.com", f"DTSTAMP:{at}", f"DTSTART;VALUE=DATE:{day(x['day'])}", f"DTEND;VALUE=DATE:{day(x['day'] + 1)}", f"SUMMARY:{_text(x['title'])}", "TRANSP:TRANSPARENT", *(["STATUS:CANCELLED"] if x.get("state") == "cancelled" else []), "END:VEVENT"]
+    hour = lambda t: dt.datetime.fromtimestamp(t, dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ"); at = hour(made); day = lambda n: (DAY0 + dt.timedelta(days=n)).strftime("%Y%m%d"); l = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//LynkOmni//Calendar file 1//EN", "CALSCALE:GREGORIAN", f"X-WR-CALNAME:{_text(name)}"]
+    for x in items: l += ["BEGIN:VEVENT", f"UID:{_text(x['ref'])}@lynkomni.com", f"DTSTAMP:{at}", *([f"DTSTART:{hour(x['from'])}", f"DTEND:{hour(x['to'])}"] if "from" in x else [f"DTSTART;VALUE=DATE:{day(x['day'])}", f"DTEND;VALUE=DATE:{day(x['day'] + 1)}"]), f"SUMMARY:{_text(x['title'])}", *([] if "from" in x else ["TRANSP:TRANSPARENT"]), *(["STATUS:CANCELLED"] if x.get("state") == "cancelled" else []), "END:VEVENT"]
     return "\r\n".join(_fold(x) for x in [*l, "END:VCALENDAR"]) + "\r\n"
 
 
