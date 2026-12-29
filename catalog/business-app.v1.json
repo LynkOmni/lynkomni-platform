@@ -1508,6 +1508,8 @@
     "tc_packing",
     "tc_claims",
     "tc_yard",
+    "tc_papers",
+    "tc_costs",
     "tc_offers",
     "tc_shared"
    ],
