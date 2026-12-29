@@ -6131,7 +6131,8 @@
     "IAM role or access key",
     "bucket names per data region"
    ],
-   "cost": "paid"
+   "cost": "paid",
+   "connect": "aws_textract"
   },
   {
    "id": "opswat",

@@ -145,6 +145,19 @@ def render(template, ctx):
     return template
 
 
+def aws_sign(method, url, headers, body, key_id, secret, region, service, stamp):
+    """Amazon's published request signing, version 4: the same headers with X-Amz-Date and Authorization added. The key itself is never sent.
+    `stamp` is the time as 20150830T123600Z; every header handed in is signed."""
+    u = urllib.parse.urlsplit(url); h = {**headers, "X-Amz-Date": stamp}; seen = {**{k.lower(): " ".join(str(v).split()) for k, v in h.items()}, "host": u.netloc}
+    names = ";".join(sorted(seen)); query = "&".join(sorted(f"{urllib.parse.quote(k, safe='-_.~')}={urllib.parse.quote(v, safe='-_.~')}" for k, v in urllib.parse.parse_qsl(u.query, keep_blank_values=True)))
+    asked = "\n".join([method, u.path or "/", query, *(f"{k}:{seen[k]}" for k in sorted(seen)), "", names, hashlib.sha256(body or b"").hexdigest()])
+    scope = f"{stamp[:8]}/{region}/{service}/aws4_request"; to_sign = "\n".join(["AWS4-HMAC-SHA256", stamp, scope, hashlib.sha256(asked.encode()).hexdigest()])
+    k = ("AWS4" + secret).encode()
+    for part in (stamp[:8], region, service, "aws4_request"):
+        k = hmac.new(k, part.encode(), hashlib.sha256).digest()
+    return {**h, "Authorization": f"AWS4-HMAC-SHA256 Credential={key_id}/{scope}, SignedHeaders={names}, Signature={hmac.new(k, to_sign.encode(), hashlib.sha256).hexdigest()}"}
+
+
 class _Strict(dict):
     def __missing__(self, k):
         raise KeyError(k)
@@ -240,7 +253,7 @@ class Connector:
             h["Authorization"] = "Bearer " + self._token_for(a)
             h["Ocp-Apim-Subscription-Key"] = self._key(a["subscription_key"])
             h["X-Target-Environment"] = self._key("target_environment") if "target_environment" in self.refs else "sandbox"
-        elif s in ("smile_signature", "user_consent"):
+        elif s in ("smile_signature", "user_consent", "aws_sigv4"):
             pass  # signed in the body; or each call carries the key of the one person who gave their consent
         else:
             raise ValueError(f"unknown auth scheme {s}")
@@ -291,7 +304,10 @@ class Connector:
             if spec.get("encode") == "form":
                 body, h["Content-Type"] = _form(filled), "application/x-www-form-urlencoded"
             else:
-                body, h["Content-Type"] = json.dumps(filled, separators=(",", ":")).encode(), "application/json"
+                body, h["Content-Type"] = json.dumps(filled, separators=(",", ":")).encode(), spec.get("content_type", "application/json")
+        a = self.m["auth"]
+        if a["scheme"] == "aws_sigv4":                                    # signed last, over everything that is sent
+            h = aws_sign(spec["method"], url, h, body, self._key(a["user"]), self._key(a["secret"]), self._key("region"), a["service"], datetime.datetime.fromtimestamp(self.clock(), datetime.timezone.utc).strftime("%Y%m%dT%H%M%SZ"))
         return spec["method"], url, h, body, ctx
 
     def health(self):

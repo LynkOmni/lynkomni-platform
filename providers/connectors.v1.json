@@ -1521,6 +1521,57 @@
     }
    },
    "confirm": "status"
+  },
+  "aws_textract": {
+   "base": {
+    "test": "https://textract.{region}.amazonaws.com",
+    "live": "https://textract.{region}.amazonaws.com"
+   },
+   "auth": {
+    "scheme": "aws_sigv4",
+    "service": "textract",
+    "user": "access_key_id",
+    "secret": "secret_access_key",
+    "extra": [
+     "region"
+    ]
+   },
+   "health": {
+    "method": "POST",
+    "path": "/",
+    "content_type": "application/x-amz-json-1.1",
+    "headers": {
+     "X-Amz-Target": "Textract.AnalyzeExpense"
+    },
+    "body": {
+     "Document": {
+      "Bytes": "AAAA"
+     }
+    },
+    "says": "UnsupportedDocument"
+   },
+   "webhook": {
+    "scheme": "status_lookup"
+   },
+   "ops": {
+    "read": {
+     "method": "POST",
+     "path": "/",
+     "content_type": "application/x-amz-json-1.1",
+     "headers": {
+      "X-Amz-Target": "Textract.AnalyzeExpense"
+     },
+     "body": {
+      "Document": {
+       "Bytes": "{file}"
+      }
+     },
+     "ref": "@key",
+     "answer": "ExpenseDocuments",
+     "exact": true
+    }
+   },
+   "confirm": "status"
   }
  }
 }
