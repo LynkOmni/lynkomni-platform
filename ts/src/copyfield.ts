@@ -4,7 +4,7 @@
  *  never touches the clipboard itself (tests/test_copy.py). Never on a password, a PIN, card details, a ballot or anything shown masked.
  *  The drawing is the icons ui-copy and ui-copy-done of lynkomni-icons. Words: web/fields (prefix fd_cop). Styles: web/shell/copyfield.css. */
 type CfT = (key: string, vars?: Record<string, string | number>) => string;
-const cfEsc = (s: string): string => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const cyEsc = (s: string): string => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 export const COPIED_FOR_MS = 2000;
 export const COPY_DRAWING = {
   back: "M5 15.3A2.4 2.4 0 0 1 3.4 13V6A2.6 2.6 0 0 1 6 3.4H13A2.4 2.4 0 0 1 15.3 5",
@@ -22,17 +22,17 @@ export const copyGives = (html: string): string | undefined => cfGives.get(/data
 /** Only the icon, for a line, a table or a larger thing the page draws itself. */
 export function copyIconHtml(t: CfT, o: CopyWhat): string {
   const id = cfId(o.name, o.value), on = (cfUntil.get(id) ?? 0) > Date.now(); cfGives.set(id, o.value);
-  return `<span class="lo-copywrap"><button type="button" class="lo-copy${on ? " on" : ""}" data-copy="${id}" data-done="${cfEsc(t("fd_copied"))}" data-hold="${cfEsc(t("fd_copy_hold"))}" aria-label="${cfEsc(`${t("fd_copy")}: ${o.name}`)}" title="${cfEsc(t("fd_copy"))}">${cfPic()}</button><span class="lo-copysay" role="status">${on ? cfEsc(t("fd_copied")) : ""}</span></span>`;
+  return `<span class="lo-copywrap"><button type="button" class="lo-copy${on ? " on" : ""}" data-copy="${id}" data-done="${cyEsc(t("fd_copied"))}" data-hold="${cyEsc(t("fd_copy_hold"))}" aria-label="${cyEsc(`${t("fd_copy")}: ${o.name}`)}" title="${cyEsc(t("fd_copy"))}">${cfPic()}</button><span class="lo-copysay" role="status">${on ? cyEsc(t("fd_copied")) : ""}</span></span>`;
 }
 /** A value in its box with the icon at the end. shown is what the box says when that is shorter than what is taken (a link without its
  *  https); long puts the icon in the top corner of a longer text or a piece of code. */
 export function copyFieldHtml(t: CfT, o: CopyWhat & { shown?: string; long?: boolean; ltr?: boolean; id?: string; cls?: string }): string {
-  const text = cfEsc(o.shown ?? o.value), at = `data-copy-of="${cfId(o.name, o.value)}" data-names="off" ${o.ltr === false ? 'dir="auto"' : 'dir="ltr"'}${o.id ? ` id="${cfEsc(o.id)}"` : ""}`;
-  return `<div class="lo-copybox${o.long ? " long" : ""}">${o.long ? `<pre${o.cls ? ` class="${cfEsc(o.cls)}"` : ""} tabindex="0" aria-label="${cfEsc(o.name)}" ${at}>${text}</pre>` : `<output ${at}>${text}</output>`}${copyIconHtml(t, o)}</div>`;
+  const text = cyEsc(o.shown ?? o.value), at = `data-copy-of="${cfId(o.name, o.value)}" data-names="off" ${o.ltr === false ? 'dir="auto"' : 'dir="ltr"'}${o.id ? ` id="${cyEsc(o.id)}"` : ""}`;
+  return `<div class="lo-copybox${o.long ? " long" : ""}">${o.long ? `<pre${o.cls ? ` class="${cyEsc(o.cls)}"` : ""} tabindex="0" aria-label="${cyEsc(o.name)}" ${at}>${text}</pre>` : `<output ${at}>${text}</output>`}${copyIconHtml(t, o)}</div>`;
 }
 /** Lines that belong together, such as the account details to pay to: an icon for each line and one for all, with the lines' names. */
 export function copyLinesHtml(t: CfT, name: string, lines: readonly CopyWhat[]): string {
-  return `<div class="lo-copylines"><div class="lo-copyhead"><strong>${cfEsc(name)}</strong>${copyIconHtml(t, { name, value: lines.map((l) => `${l.name}: ${l.value}`).join("\n") })}</div>${lines.map((l) => `<div class="lo-copyline"><span>${cfEsc(l.name)}</span>${copyFieldHtml(t, l)}</div>`).join("")}</div>`;
+  return `<div class="lo-copylines"><div class="lo-copyhead"><strong>${cyEsc(name)}</strong>${copyIconHtml(t, { name, value: lines.map((l) => `${l.name}: ${l.value}`).join("\n") })}</div>${lines.map((l) => `<div class="lo-copyline"><span>${cyEsc(l.name)}</span>${copyFieldHtml(t, l)}</div>`).join("")}</div>`;
 }
 
 // ---- working ------------------------------------------------------------------------------------------------------------------

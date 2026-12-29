@@ -158,7 +158,7 @@ for (const e of EMULATORS) if (!e.modules.includes("ts/src/hints.js") && (HINTED
 // PLACEHOLDER UPDATE 83: every page waits well (ts/src/placeholder.ts PageWait: first open, skeletons, Updating, busy buttons).
 // The shared emulator helpers use it, so the part joins every page first (it imports nothing).
 for (const e of EMULATORS) { const k = e.modules.indexOf("ts/src/brandview.js"); if (k >= 0 && !e.modules.includes("ts/src/avatar.js")) e.modules.splice(k, 0, "ts/src/avatar.js"); }   // small pictures are drawn by their own part
-for (const e of EMULATORS) { e.modules = e.modules.filter((m) => m !== "ts/src/placeholder.js"); e.modules.unshift("ts/src/placeholder.js"); }
+for (const e of EMULATORS) { const first = ["ts/src/placeholder.js", "ts/src/sendcheck.js"]; e.modules = e.modules.filter((m) => !first.includes(m)); e.modules.unshift(...first); }
 // everything a page keeps on the device goes through the one storage part (COOKIE UPDATE 99; catalog/storage.v1.json)
 for (const e of EMULATORS) { e.modules = e.modules.filter((m) => m !== "ts/src/storage.js" && m !== "ts/src/storage.generated.js"); e.modules.unshift("ts/src/storage.generated.js", "ts/src/storage.js"); }
 const ALERT_VIEWS = ["ts/src/supportleadview.js", "ts/src/supportmark.js", "ts/src/supportvisit.js", "ts/src/supportview.js", "ts/src/seaairview.js", "ts/src/medask.js", "ts/src/safetyview.js", "ts/src/workview.js", "ts/src/stockview.js", "ts/src/controlview.js", "ts/src/ideasdesk.js"];   // views that draw alerts themselves
