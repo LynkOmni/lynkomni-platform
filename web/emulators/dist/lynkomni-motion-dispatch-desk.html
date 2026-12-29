@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-BsWPwuy0Si5c9x2yGEKHrnpX2V9WpZwCPebPTSPCa7k='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-YgW9kVZENi8Nm4KrE/OaHRtWVmmCOEf5gS6NUVHMstw='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkMotion Dispatch Desk on LynkTab</title>
 <meta name="description" content="Interactive emulator of the tablet a dispatcher uses with LynkMotion: every job on one board, who could take it and why the others cannot, offers, reasons, clashes and a route as an estimate.">
@@ -8147,7 +8147,7 @@ function current(root) {
         return a;
     return lastOnScreen && root.contains(lastOnScreen) ? lastOnScreen : null;
 }
-const FOCUSABLE = "button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), [tabindex='0']";
+const FOCUSABLE = "button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex='0']";
 function moveFocus(root, dir, rtl = false) {
     const items = Array.from(root.querySelectorAll(FOCUSABLE)).filter((el) => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 && !el.closest("[hidden]") && el.getAttribute("tabindex") !== "-1" && !el.closest("[aria-hidden='true']"); });
     if (!items.length)

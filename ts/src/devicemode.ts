@@ -47,7 +47,7 @@ function current(root: HTMLElement): HTMLElement | null {
   if (a && root.contains(a)) return a;
   return lastOnScreen && root.contains(lastOnScreen) ? lastOnScreen : null;
 }
-const FOCUSABLE = "button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), [tabindex='0']";
+const FOCUSABLE = "button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex='0']";
 
 /** Moves focus to the nearest visible control in a direction (spatial navigation for arrows, remotes and pads). The first press
  *  with nothing focused lands on the first control. Returns true when focus moved. */

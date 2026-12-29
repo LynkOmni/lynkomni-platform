@@ -151,7 +151,7 @@ export class PlansPage {
   }
   private laterHtml(L: PpLook): string {
     const t = L.t, e = L.esc, most = this.onDay(this.day), lim = (n: number): string => (n ? pcIso(pcMonthOn(pcDay(this.today), n)) : pcIso(pcDay(this.today) + 1));
-    return `<label class="sx-field sx-in"><span>${e(t("sb_later_day"))}</span><input id="pl-day" type="date" placeholder="${lim(0)}" data-in="pl:day" min="${lim(0)}" max="${lim(12)}" value="${e(this.day)}"></label>${this.dayBad ? noticeHtml(t, { level: "error", field: "pl-day", text: t("sb_later_bad"), how: t("sb_later_how") }) : ""}${!most ? "" : `<p>${e(t("sb_later_says", { price: L.money(most) }))}</p>`}<p class="pl-acts"><button type="button" class="${L.btn ?? "btn"}" data-act="pl:onday">${e(t("sb_later_go"))}</button></p>`;
+    return `<label class="sx-field sx-in"><span>${e(t("sb_later_day"))}</span><input id="pl-day" type="date" aria-label="${e(t("sb_later_day"))}" placeholder="${lim(0)}" data-in="pl:day" min="${lim(0)}" max="${lim(12)}" value="${e(this.day)}"></label>${this.dayBad ? noticeHtml(t, { level: "error", field: "pl-day", text: t("sb_later_bad"), how: t("sb_later_how") }) : ""}${!most ? "" : `<p>${e(t("sb_later_says", { price: L.money(most) }))}</p>`}<p class="pl-acts"><button type="button" class="${L.btn ?? "btn"}" data-act="pl:onday">${e(t("sb_later_go"))}</button></p>`;
   }
   private plannedHtml(L: PpLook, off: string): string {
     if (!this.planned.length) return ""; const e = L.esc;

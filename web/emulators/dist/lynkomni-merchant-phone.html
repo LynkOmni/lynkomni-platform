@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-qP7G7NvAxp+gxgHVZ1SczDK2UJ/bbipgWmAtPOV2jlM=' 'sha256-WyedCmwZglckHDPTrByP5Tja2UwRWdW83k28VKyXx8U='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-cRKdk8bEVUMTmUW7sKe6y2acpSL+DcearX8yOwAsNTM=' 'sha256-OU1YoDezASdjitIZQtUT3XsS7gJtumqDHb17CS+jT+o='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Business App on LynkMobile</title>
 <meta name="description" content="Interactive emulator of the LynkOmni Business app on a phone or tablet: getting in, selling with every payment method, stock, chats, every Business section and setting, agent point, restaurant and invoice-only businesses, online and offline on sandbox providers.">
@@ -10721,7 +10721,7 @@ function current(root) {
         return a;
     return lastOnScreen && root.contains(lastOnScreen) ? lastOnScreen : null;
 }
-const FOCUSABLE = "button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), [tabindex='0']";
+const FOCUSABLE = "button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex='0']";
 function moveFocus(root, dir, rtl = false) {
     const items = Array.from(root.querySelectorAll(FOCUSABLE)).filter((el) => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 && !el.closest("[hidden]") && el.getAttribute("tabindex") !== "-1" && !el.closest("[aria-hidden='true']"); });
     if (!items.length)
@@ -29059,7 +29059,7 @@ class PlansPage {
     }
     laterHtml(L) {
         const t = L.t, e = L.esc, most = this.onDay(this.day), lim = (n) => (n ? pcIso(pcMonthOn(pcDay(this.today), n)) : pcIso(pcDay(this.today) + 1));
-        return `<label class="sx-field sx-in"><span>${e(t("sb_later_day"))}</span><input id="pl-day" type="date" placeholder="${lim(0)}" data-in="pl:day" min="${lim(0)}" max="${lim(12)}" value="${e(this.day)}"></label>${this.dayBad ? noticeHtml(t, { level: "error", field: "pl-day", text: t("sb_later_bad"), how: t("sb_later_how") }) : ""}${!most ? "" : `<p>${e(t("sb_later_says", { price: L.money(most) }))}</p>`}<p class="pl-acts"><button type="button" class="${L.btn ?? "btn"}" data-act="pl:onday">${e(t("sb_later_go"))}</button></p>`;
+        return `<label class="sx-field sx-in"><span>${e(t("sb_later_day"))}</span><input id="pl-day" type="date" aria-label="${e(t("sb_later_day"))}" placeholder="${lim(0)}" data-in="pl:day" min="${lim(0)}" max="${lim(12)}" value="${e(this.day)}"></label>${this.dayBad ? noticeHtml(t, { level: "error", field: "pl-day", text: t("sb_later_bad"), how: t("sb_later_how") }) : ""}${!most ? "" : `<p>${e(t("sb_later_says", { price: L.money(most) }))}</p>`}<p class="pl-acts"><button type="button" class="${L.btn ?? "btn"}" data-act="pl:onday">${e(t("sb_later_go"))}</button></p>`;
     }
     plannedHtml(L, off) {
         if (!this.planned.length)
