@@ -490,6 +490,20 @@
    "retranslated": 0,
    "texts": 13
   },
+  "devdocs": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-29",
+   "fingerprint": "a91442d2439990e2d5918454f4bbd6dbf9b5e9ebe1f6215460a74a7be3b926da",
+   "retranslated": 171,
+   "texts": 171
+  },
   "email": {
    "checks": [
     "counts",
