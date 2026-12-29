@@ -1,5 +1,5 @@
 /** A sealed line to another service of the same business. Each question carries its time and a seal made with a key only the two know. */
-import { mayAsk } from "./outside.js"; import { sealedHead, type Poster } from "./ticket.js"; import type { StopChange, StopHouse } from "./stops.js"; import { REFUSED } from "./filed.js"; import type { FileAsk, FileSaid } from "./work.js"; import { RECORD_STATES, WORKS, type Work, type WorkRecord, type WorkDraft, type WorkHouse } from "./work.js";
+import { mayAsk } from "./outside.js"; import { sealedHead, type Poster } from "./ticket.js"; import type { StopChange, StopHouse } from "./stops.js"; import { MARK_STATES, type MarkAnswer, type MarkHouse } from "./checked.js"; import { REFUSED } from "./filed.js"; import type { FileAsk, FileSaid } from "./work.js"; import { RECORD_STATES, WORKS, type Work, type WorkRecord, type WorkDraft, type WorkHouse } from "./work.js";
 export interface SideOptions { url: string; key: string; post: Poster; now: () => number }
 class Side {
   constructor(private o: SideOptions, private name: string) { if (!/^https:/.test(o.url) || !mayAsk(o.url) || o.key.length < 32) throw new Error(`${name}_wrong`); }
@@ -14,6 +14,13 @@ class Side {
 export class StopLine extends Side implements StopHouse {
   constructor(o: SideOptions) { super(o, "stops"); }
   async trade(m: { company: string; since: string; changes: StopChange[] }): Promise<{ changes: StopChange[]; next: string; more: boolean }> { const a = await this.ask(m); if (!Array.isArray(a["changes"]) || typeof a["next"] !== "string") throw this.away(); return { changes: a["changes"] as StopChange[], next: a["next"], more: a["more"] === true }; }
+}
+/** LynkCheck, asked by a business about the mark on its own domains. */
+export class MarkLine extends Side implements MarkHouse {
+  constructor(o: SideOptions, private opens: string) { super(o, "marks"); }
+  private one(x: unknown): MarkAnswer { const a = (x ?? {}) as Partial<MarkAnswer>; if (!MARK_STATES.includes(a.state as "none") || typeof a.name !== "string" || a.name.length > 200 || /[\x00-\x1f<>]/.test(a.name) || !Number.isSafeInteger(a.until)) throw this.away(); return { state: a.state!, name: a.name, until: a.until! }; }
+  async about(company: string, domains: string[]): Promise<{ rows: Record<string, MarkAnswer>; link: string }> { const a = await this.ask({ ask: "about", company, domains }), l = (a["rows"] ?? {}) as Record<string, unknown>; let link = ""; try { const u = new URL(String(a["link"])); if (u.protocol === "https:" && u.hostname === this.opens && !u.username) link = u.href; } catch { /* without a way there the page only says where */ } return { rows: Object.fromEntries(domains.map((d) => [d, this.one(Object.hasOwn(l, d) ? l[d] : { state: "none", name: "", until: 0 })])), link }; }
+  async put(company: string, domain: string, on: boolean): Promise<MarkAnswer> { return this.one(await this.ask({ ask: "put", company, domain, on })); }
 }
 /** The services that take orders, bills, bookings, tickets and tasks. A link is only kept when it opens at the one host named for them. */
 export class WorkLine extends Side implements WorkHouse {

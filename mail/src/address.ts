@@ -68,3 +68,5 @@ export function readPeople(line: string): { people: Person[]; total: number } {
 export const show = (p: Person): string => p.name ? `${p.name} <${p.address}>` : p.address;
 /** Where letters on paper come from: a place that can never get an email. */
 export const NOWHERE = "paper.invalid", onPaper = (address: string): boolean => plain(address).endsWith(`@${NOWHERE}`);
+/** Signs that people set beside a name to look checked. They are taken out of a sender's name before it is shown. */
+export const bareName = (name: string): string => name.replace(/[\u2713\u2714\u2705\u2611\u{1F5F8}\u{1F5F9}\u{1F6E1}\u{1F535}\u{1F539}\u{1F537}\u{1F396}\u{1F197}]\uFE0F?/gu, " ").replace(/\s+/g, " ").trim();

@@ -1,0 +1,16 @@
+{
+ "about": "One part of the list of checked businesses, signed by services/mail_checked.py with a key for the tests only.",
+ "now": 1800014400000,
+ "key": {
+  "id": "test1",
+  "jwk": {
+   "kty": "EC",
+   "crv": "P-256",
+   "x": "QmNwl17qonftsr8LlT1k61rMr7FjfSyfWjMJsKRjtuo",
+   "y": "RtRdxr2MO6Nuwvt6jk-7cri1aNp7xc1m-3knrnz72LY"
+  }
+ },
+ "domain": "bank.example",
+ "part": "05",
+ "text": "eyJwYXJ0IjoiMDUiLCJhdCI6MTgwMDAxNDQwMDAwMCwiZW5kcyI6MTgwMDYxOTIwMDAwMCwicm93cyI6W3siZG9tYWluIjoiYmFuay5leGFtcGxlIiwibmFtZSI6IktpZ2FsaSBCYW5rIiwidW50aWwiOjE4MDc3OTA0MDAwMDB9XX0.test1.FEdZM1EZJ1L3MECTYgcmWs78ecTqqU0jMow3zRba8kO2Y8Exvz48q00ziLtCo7tuJwEb5LHODceIu2rfhKZp5Q"
+}
