@@ -33,7 +33,7 @@ def uses_shell(emulator):
 
 # Word folders a page carries when it uses the module anywhere, even through another shared part (the footer and the
 # shell use ts/src/names.ts): every Lynk name a page shows must carry its plain word (catalog/names.v1.json).
-DEEP_WORDS = (("errorbox", os.path.join("web", "fields")), ("names", os.path.join("web", "names")), ("nameinfo", os.path.join("web", "nameinfo")), ("plans", os.path.join("web", "plans")), ("outlink", os.path.join("web", "outlink")), ("permissions", os.path.join("web", "permissions")), ("portalbuyer", os.path.join("web", "portal")), ("supplierpage", os.path.join("web", "portal")), ("suggestview", os.path.join("web", "suggest")), ("blogview", os.path.join("web", "blog")), ("ideasview", os.path.join("web", "ideas")), ("menuorder", os.path.join("web", "menuorder")), ("personframe", os.path.join("web", "person")), ("personframe", os.path.join("web", "navigation")), ("checkoutview", os.path.join("web", "checkout")), ("savedposts", os.path.join("web", "blog")), ("marketview", os.path.join("web", "market")), ("mapview", os.path.join("web", "map")), ("mapphone", os.path.join("web", "map")), ("bookhouse", os.path.join("web", "bookhouse")), ("bookhouse", os.path.join("web", "office")), ("bookcust", os.path.join("web", "bookcust")), ("pageedit", os.path.join("web", "bookcust")), ("bookcust", os.path.join("web", "office")), ("docsview", os.path.join("web", "devdocs")), ("hwview", os.path.join("web", "hardware")))
+DEEP_WORDS = (("errorbox", os.path.join("web", "fields")), ("names", os.path.join("web", "names")), ("nameinfo", os.path.join("web", "nameinfo")), ("plans", os.path.join("web", "plans")), ("outlink", os.path.join("web", "outlink")), ("permissions", os.path.join("web", "permissions")), ("portalbuyer", os.path.join("web", "portal")), ("supplierpage", os.path.join("web", "portal")), ("suggestview", os.path.join("web", "suggest")), ("blogview", os.path.join("web", "blog")), ("ideasview", os.path.join("web", "ideas")), ("menuorder", os.path.join("web", "menuorder")), ("personframe", os.path.join("web", "person")), ("personframe", os.path.join("web", "navigation")), ("checkoutview", os.path.join("web", "checkout")), ("savedposts", os.path.join("web", "blog")), ("marketview", os.path.join("web", "market")), ("mapview", os.path.join("web", "map")), ("mapphone", os.path.join("web", "map")), ("bookhouse", os.path.join("web", "bookhouse")), ("bookhouse", os.path.join("web", "office")), ("bookcust", os.path.join("web", "bookcust")), ("bookcust", os.path.join("web", "office")), ("docsview", os.path.join("web", "devdocs")), ("hwview", os.path.join("web", "hardware")))
 
 
 def imported_modules(emulator):
@@ -47,12 +47,18 @@ def imported_modules(emulator):
 LATE_CHAT = ("owner-web",)
 
 
+def page_editor_words():
+    """The customers' words that the business's own page about an offer shows (ts/src/pageedit.ts), wherever the office pages travel."""
+    import re
+    with open(os.path.join(ROOT, "ts", "src", "pageedit.ts"), encoding="utf-8") as f: return set(re.findall(r'"(bc_[a-z0-9_]+)"', f.read()))
+
+
 def shared_folders(emulator):
     with open(os.path.join(ROOT, "web", "emulators", emulator, "app.ts"), encoding="utf-8") as f:
         src = f.read()
     mods = imported_modules(emulator)
     deep = [folder for module, folder in DEEP_WORDS if module in mods]
-    return list(dict.fromkeys([folder for module, folder in SHARED_WORDS if module in src and os.path.isdir(os.path.join(ROOT, folder))] + deep + ([os.path.join("web", "chat")] if emulator in LATE_CHAT else [])))
+    return list(dict.fromkeys([folder for module, folder in SHARED_WORDS if module in src and os.path.isdir(os.path.join(ROOT, folder))] + deep + ([os.path.join("web", "bookcust")] if os.path.join("web", "office") in [f for m, f in SHARED_WORDS if m in src] and "officepages" in src + " ".join(mods) else []) + ([os.path.join("web", "chat")] if emulator in LATE_CHAT else [])))
 
 
 def _packs(base):
@@ -235,7 +241,7 @@ def language_packs(emulator):
             keep = imported_literals(emulator) | {f"bo_s_{x}" for x in ("held", "asked", "confirmed", "checked_in", "cancelled", "no_show")}
             shared = {lang: {**v, "texts": {k: x for k, x in v["texts"].items() if k in keep}} for lang, v in shared.items()}
         if folder.endswith("bookcust") and "bookcust" not in imported_modules(emulator):   # the business's own page about an offer: only the customers' words its code names
-            keep = imported_literals(emulator)
+            keep = page_editor_words()
             shared = {lang: {**v, "texts": {k: x for k, x in v["texts"].items() if k in keep}} for lang, v in shared.items()}
         if "bookhouse" in imported_modules(emulator) and folder.endswith(("office", "bookhouse")) and not imports_part(emulator, "officeview.ts"):   # LynkBooking's devices carry only the booking words their own code names (size budget)
             keep = imported_literals(emulator)
