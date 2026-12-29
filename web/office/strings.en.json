@@ -11990,5 +11990,17 @@
  "bo_t_how": "LynkAssist writes a draft from this booking. Read it, change it and send it yourself.",
  "bo_t_new": "New messages: {n}",
  "bo_t_hint": "Write to the guest",
- "bo_t_over": "Writing about this booking has ended."
+ "bo_t_over": "Writing about this booking has ended.",
+ "cr_pg_classes": "What each class is",
+ "cr_pg_doors": "Doors",
+ "cr_pg_bags": "Large bags",
+ "cr_pg_range": "Km on one charge",
+ "cr_pg_most": "Most for one rental",
+ "cr_pg_low": "Deposit with full protection",
+ "cr_pg_quick": "Who checks in from home takes the key from the key box",
+ "cr_pg_off": "Percent off",
+ "cr_pg_codes": "Discount codes",
+ "cr_pg_flight": "Flight {no}",
+ "cr_pg_home": "Checked in from home",
+ "cr_pg_to": "Bring it to: {place}"
 }

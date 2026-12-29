@@ -21,6 +21,7 @@ class DeskCars extends LiveCars {
   override setBranch(...a: Parameters<LiveCars["setBranch"]>): CrRes { return this.once.run(this, "set_branch", a[2], a.slice(0, 2), () => super.setBranch(...a)); }
   override setRules(...a: Parameters<LiveCars["setRules"]>): CrRes { return this.once.run(this, "set_rules", a[2], a.slice(0, 2), () => super.setRules(...a)); }
   override setRate(...a: Parameters<LiveCars["setRate"]>): CrRes { return this.once.run(this, "set_rate", a[3], a.slice(0, 3), () => super.setRate(...a)); }
+  override setShop(...a: Parameters<LiveCars["setShop"]>): CrRes { return this.once.run(this, "set_shop", a[1], a.slice(0, 1), () => super.setShop(...a)); }
   override addCar(x: Parameters<LiveCars["addCar"]>[0], by: string): CrRes { return this.once.run(this, "add_car", by, [{ ...x, ...(x.fitted ? { fitted: Object.fromEntries(x.fitted) } : {}) }], () => super.addCar(x, by)); }
   override fixed(by: string): CrRes { return this.once.run(this, "fixed", by, [], () => super.fixed(by)); }
   override seen(id: string, by: string): CrRes { return this.once.run(this, "seen", by, [id], () => super.seen(id, by)); }
@@ -55,7 +56,7 @@ export class CarDesk extends ActDesk<CcTold> {
   /** What is open on the bill comes out of the deposit; it counts once the partner said so. */
   async takeDeposit(rental: string): Promise<boolean> { try { const r = await this.door("deposit_take", { rental }); if (r.ok) this.onCard.delete(rental); else this.host.refused("deposit_take", r.why ?? ""); this.host.after(); return r.ok; } catch { this.host.refused("deposit_take", "offline"); return false; } }
   protected take(x: Record<string, unknown>): void {
-    this.onCard = new Set(x["on_card"] as string[] | undefined); const C = this.C, by = <T extends { id: string }>(l: unknown): Map<string, T> => new Map((l as T[]).map((y) => [y.id, y])); C.branches = by<CrBranch>(x["branches"]); C.rates = new Map(Object.entries(x["rates"] as Record<string, CrRate>)); C.rules = x["rules"] as CrRules; C.ages = new Map(Object.entries(x["ages"] as object)) as LiveCars["ages"];
+    this.onCard = new Set(x["on_card"] as string[] | undefined); const C = this.C, by = <T extends { id: string }>(l: unknown): Map<string, T> => new Map((l as T[]).map((y) => [y.id, y])); C.branches = by<CrBranch>(x["branches"]); C.rates = new Map(Object.entries(x["rates"] as Record<string, CrRate>)); C.rules = x["rules"] as CrRules; C.shop = (x["shop"] as CrShop | undefined) ?? null; C.ages = new Map(Object.entries(x["ages"] as object)) as LiveCars["ages"];
     C.cars = new Map((x["cars"] as CcCar[]).map((c) => [c.id, { ...c, fitted: new Map(Object.entries(c.fitted)) }])); C.rentals = by<CrRental>(x["rentals"]); C.plan = new Map(Object.entries(x["plan"] as Record<string, string>)); this.W.known(x["tolls"] as string[]);
   }
 }

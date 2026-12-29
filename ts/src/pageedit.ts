@@ -8,6 +8,7 @@ import { DataGrid } from "./datagrid.js";
 import type { GridRow } from "./datagrid.js";
 import { HouseEdit } from "./houseedit.js";
 import { OFFERS } from "./offers.generated.js";
+import { WE_CAR, WheelEdit } from "./wheeledit.js";
 
 export const PAGE_PAGES = ["bk_page"] as const;
 type PgSvc = keyof typeof OFFERS.ways;
@@ -20,7 +21,9 @@ const PG_PER: Record<BkAdd["per"], string> = { guest: "bo_per_guest", order: "bo
 
 export class PageEdit {
   private g: { of: string; G: DataGrid } | null = null; private why: (string | null)[] = []; private typed: { of: string; f: Record<string, string>; facts: Set<string> } | null = null;
-  private H: HouseEdit; constructor(private v: BookView) { this.H = new HouseEdit(v); }
+  private H: HouseEdit; private V: WheelEdit; constructor(private v: BookView) { this.H = new HouseEdit(v); this.V = new WheelEdit(v); }
+  /** The vehicles are open: chosen, or all there is. */
+  private wheels(): boolean { return this.V.has() && (this.v.f["pgs"] === "v" || (!this.list().length && !this.H.places().length)); }
   /** The place to sleep that is open, or none. */
   private house(): string { const l = this.H.places(), x = this.v.f["pgs"] ?? ""; return x.startsWith("h:") && l.some((p) => p.id === x.slice(2)) ? x.slice(2) : this.list().length || !l.length ? "" : l[0]!.id; }
   private t = (k: string, x?: Record<string, string | number>): string => this.v.t(k, x);
@@ -38,18 +41,18 @@ export class PageEdit {
   private text(key: string, label: string, eg: string, most: number): string { return `<label class="of-field" for="pg_${key}"><span>${pgEsc(this.t(label))}</span><input id="pg_${key}" maxlength="${most}" autocomplete="off" data-in="of:bo:pgf:${key}" value="${pgEsc(this.typed!.f[key] ?? "")}" placeholder="${pgEsc(this.t("of_grid_eg", { x: eg }))}"></label>`; }
   private long(key: string, label: string, eg: string, most: number): string { return `<label class="of-field" for="pg_${key}"><span>${pgEsc(this.t(label))}</span><textarea id="pg_${key}" class="of-note" rows="3" maxlength="${most}" data-in="of:bo:pgf:${key}" data-draft="pg_${key}" placeholder="${pgEsc(this.t("of_grid_eg", { x: eg }))}">${pgEsc(this.typed!.f[key] ?? "")}</textarea></label>`; }
   draw(): string {
-    const v = this.v, l = this.list(), s = this.at(), h = this.house(); if (h || (!s && this.H.places().length)) return `${v.top("bk_page")}${this.questions()}${v.manages() ? `${this.which(`h:${h}`)}${this.H.draw(h)}${this.adds(this.H.services(h)[0]!)}` : ""}`; if (!s) return `${v.top("bk_page")}<p class="note">${pgEsc(this.t("bo_pg_none"))}</p>`; const T = this.now(s), svc = PG_KIND[s.kind]!, boss = v.manages();
+    const v = this.v; if (this.wheels()) return `${v.top("bk_page")}${this.questions()}${v.manages() ? `${this.which("v")}${this.V.draw()}` : ""}`; const l = this.list(), s = this.at(), h = this.house(); if (h || (!s && this.H.places().length)) return `${v.top("bk_page")}${this.questions()}${v.manages() ? `${this.which(`h:${h}`)}${this.H.draw(h)}${this.adds(this.H.services(h)[0]!)}` : ""}`; if (!s) return `${v.top("bk_page")}<p class="note">${pgEsc(this.t("bo_pg_none"))}</p>`; const T = this.now(s), svc = PG_KIND[s.kind]!, boss = v.manages();
     const cats = (OFFERS.cats[svc] as readonly string[]).map((k): [string, string] => [k, this.t(`bc_of_k_${k}`)]), cat = `<label class="of-field" for="pg_cat"><span>${pgEsc(this.t("bc_of_kind"))}</span><select id="pg_cat" data-in="of:bo:pgf:cat"><option value="">–</option>${cats.map(([a, b]) => `<option value="${a}"${a === T.f["cat"] ? " selected" : ""}>${pgEsc(b)}</option>`).join("")}</select></label>`;
     const page = v.section(this.t("bo_pg_page"), `<div class="acl-form">${cat}${this.text("area", "bc_st_where", this.t("bo_pg_eg_area"), 80)}${this.text("age", "bo_pg_age", "6", 2)}${this.text("meet", "bc_of_meet", this.t("bo_pg_eg_meet"), 300)}</div>${this.long("about", "bo_pg_about", this.t("bo_pg_eg_about"), 2_000).replace("of-field", "of-field pg-wide")}<fieldset class="dp-ticks"><legend>${pgEsc(this.t("bo_pg_has"))}</legend>${(OFFERS.facts[svc] as readonly string[]).map((k) => `<label class="of-check"><input type="checkbox" data-act="of:bo:pgh:${k}"${T.facts.has(k) ? " checked" : ""}><span>${pgEsc(this.t(`bc_of_h_${k}`))}</span></label>`).join("")}</fieldset><p class="note">${pgEsc(this.t("bo_pg_lines"))}</p><div class="acl-form pg-lists">${PG_LISTS.map(([k, w]) => this.long(k, w, this.t(k === "rules" ? "bo_pg_eg_rule" : "bo_pg_eg_line"), 6_000)).join("")}</div>${v.acts(v.btn("pgsave", "acl_save", "primary"))}`);
     return `${v.top("bk_page")}${this.questions()}${boss ? `${this.which(s.id)}${page}${this.adds(s)}` : ""}`;
   }
-  private which(on: string): string { return `<div class="acl-form"><label class="of-field" for="bo_pgs"><span>${pgEsc(this.t("bo_what"))}</span><select id="bo_pgs" data-in="of:bo:f:pgs">${[...this.list(), ...this.H.places().map((p) => ({ id: `h:${p.id}`, name: p.name }))].map((x) => `<option value="${pgEsc(x.id)}"${x.id === on ? " selected" : ""}>${pgEsc(x.name)}</option>`).join("")}</select></label></div>`; }
+  private which(on: string): string { return `<div class="acl-form"><label class="of-field" for="bo_pgs"><span>${pgEsc(this.t("bo_what"))}</span><select id="bo_pgs" data-in="of:bo:f:pgs">${[...this.list(), ...this.H.places().map((p) => ({ id: `h:${p.id}`, name: p.name })), ...(this.V.has() ? [{ id: "v", name: this.t(WE_CAR) }] : [])].map((x) => `<option value="${pgEsc(x.id)}"${x.id === on ? " selected" : ""}>${pgEsc(x.name)}</option>`).join("")}</select></label></div>`; }
   private adds(s: BkService): string { const v = this.v; return v.section(this.t("bc_of_add"), `${this.grid(s).html(this.t, pgEsc, "of:bo:pggrid", this.why)}${v.acts(v.btn("pgadds", "acl_save", "primary"))}`, "bo_pg_adds_rule"); }
   private questions(): string {
-    const v = this.v, asks = v.more.asks.filter((x) => !x.a); return v.section(this.t("bo_pg_asks"), asks.length ? `<ul class="rows">${asks.map((x) => `<li><span><strong data-names="off">${pgEsc(x.q)}</strong><br><span class="note">${pgEsc(v.booking.service(x.service)?.name ?? "")}</span></span></li><li class="acl-form">${v.field(`pga_${x.id}`, "pt_reply", this.t("bo_pg_eg_answer"))}<span class="acl-acts">${v.btn(`pganswer:${x.id}`, "acl_save")}</span></li>`).join("")}</ul>` : `<p class="note">${pgEsc(this.t("bo_pg_no_asks"))}</p>`, "bo_pg_asks_rule");
+    const v = this.v, asks = v.more.asks.filter((x) => !x.a); return v.section(this.t("bo_pg_asks"), asks.length ? `<ul class="rows">${asks.map((x) => `<li><span><strong data-names="off">${pgEsc(x.q)}</strong><br><span class="note">${pgEsc(v.booking.service(x.service)?.name ?? (x.service === "cars" ? this.t(WE_CAR) : ""))}</span></span></li><li class="acl-form">${v.field(`pga_${x.id}`, "pt_reply", this.t("bo_pg_eg_answer"))}<span class="acl-acts">${v.btn(`pganswer:${x.id}`, "acl_save")}</span></li>`).join("")}</ul>` : `<p class="note">${pgEsc(this.t("bo_pg_no_asks"))}</p>`, "bo_pg_asks_rule");
   }
   act(k: string, x: string[]): boolean {
-    if (!k.startsWith("pg")) return false; const v = this.v, h = this.house(), all = h ? this.H.services(h) : [], s = all[0] ?? this.at();
+    if (!k.startsWith("pg")) return false; if (k.startsWith("pgv")) return this.V.act(k, x); const v = this.v, h = this.house(), all = h ? this.H.services(h) : [], s = all[0] ?? this.at();
     if (k === "pganswer") { const i = `pga_${x[0]}`; if (v.said(v.more.answerFirst(x[0]!, v.f[i] ?? "", v.who), "bo_pg_ok")) delete v.f[i]; return true; } if (h && k !== "pgadds" && k !== "pggrid") return this.H.act(h, k, x); if (!s) return true;
     if (k === "pgh") { const F = this.now(s).facts, f = x[0]!; if (!F.delete(f)) F.add(f); return true; }
     if (k === "pggrid") { this.grid(s).act(x.join(":")); return true; }
@@ -66,6 +69,6 @@ export class PageEdit {
     return true;
   }
   input(k: string, value: string): boolean {
-    const s = this.at(), h = this.house(); if (!k.startsWith("pg")) return false; if (h && !k.startsWith("pggrid:")) return this.H.input(h, k, value); const a = h ? this.H.services(h)[0] : s; if (!a) return false; if (k.startsWith("pggrid:")) { this.grid(a).input(k.slice(7), value); return true; } if (!s) return false; if (k.startsWith("pggrid:")) { this.grid(s).input(k.slice(7), value); return true; } if (k.startsWith("pgf:")) { this.now(s).f[k.slice(4)] = value; return true; } return false;
+    const s = this.at(), h = this.house(); if (!k.startsWith("pg")) return false; if (k.startsWith("pgv")) return this.V.input(k, value); if (h && !k.startsWith("pggrid:")) return this.H.input(h, k, value); const a = h ? this.H.services(h)[0] : s; if (!a) return false; if (k.startsWith("pggrid:")) { this.grid(a).input(k.slice(7), value); return true; } if (!s) return false; if (k.startsWith("pggrid:")) { this.grid(s).input(k.slice(7), value); return true; } if (k.startsWith("pgf:")) { this.now(s).f[k.slice(4)] = value; return true; } return false;
   }
 }
