@@ -45,9 +45,9 @@ def _marks(text):
     return out
 
 
-def index(entries):
+def index(entries, read=False):
     """Makes entries ready to search: [{"id", "qs": [ways to ask], "a", "source"}]. a is None for a question whose answer needs signing in:
-    Zap knows it, never answers it with the nearest open one, and says where it stands."""
+    Zap knows it, never answers it with the nearest open one, and says where it stands. read: the words of the answers help to find the choices too."""
     rows, seen = [], {}
     for n, e in enumerate(entries):
         for q in e["qs"]:
@@ -55,7 +55,11 @@ def index(entries):
             rows.append((n, m, _names(q), q))
             for k in m:
                 seen[k] = seen.get(k, 0) + 1
-    return {"entries": entries, "rows": rows, "seen": seen, "size": len(rows)}
+    told, known = [_marks(e["a"] or "") for e in entries] if read else None, {}
+    for m in told or ():
+        for k in m:
+            known[k] = known.get(k, 0) + 1
+    return {"entries": entries, "rows": rows, "seen": seen, "size": len(rows), "told": told, "known": known}
 
 
 def _names(text):
@@ -117,19 +121,26 @@ def match(ix, question, plain=None):
         if score > best.get(n, 0):
             best[n] = score
     order = sorted(best, key=lambda n: (-best[n], n))
-    if not order or best[order[0]] < Z["close"]:
-        return none
-    top = best[order[0]]
     said = ix["entries"]
-    rival = next((best[n] for n in order[1:] if said[n]["a"] != said[order[0]]["a"]), 0)
-    if top >= Z["sure"] and (top - rival >= Z["lead"] or top == 10000 > rival):   # the very same question is sure
-        return {"kind": "sure", "ids": [said[order[0]]["id"]], "score": top}
+    if order and best[order[0]] >= Z["sure"]:
+        top = best[order[0]]
+        rival = next((best[n] for n in order[1:] if said[n]["a"] != said[order[0]]["a"]), 0)
+        if top - rival >= Z["lead"] or top == 10000 > rival:                 # the very same question is sure
+            return {"kind": "sure", "ids": [said[order[0]]["id"]], "score": top}
+    offer, least = best, Z["close"]
+    if ix["told"] is not None:                                               # which answers speak of what was asked
+        tells = {k: c * (len(said) // ix["known"].get(k, 1)).bit_length() for k, c in asked.items()}
+        every, least = sum(tells.values()), Z["close_read"]
+        offer = {n: v + (10000 * sum(t for k, t in tells.items() if k in ix["told"][n]) // every) * Z["answer_share"] // 100 for n, v in best.items()}
+        order = sorted(offer, key=lambda n: (-offer[n], n))
+    if not order or offer[order[0]] < least:
+        return none
     ids, answers = [], []
     for n in order:
-        if best[n] >= Z["close"] and said[n]["a"] not in answers and len(ids) < Z["options_max"]:
+        if offer[n] >= least and said[n]["a"] not in answers and len(ids) < Z["options_max"]:
             ids.append(said[n]["id"])
             answers.append(said[n]["a"])
-    return {"kind": "close", "ids": ids, "score": top}
+    return {"kind": "close", "ids": ids, "score": best[order[0]]}
 
 
 def ask(question, own, business, pack, now):

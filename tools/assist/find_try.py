@@ -38,13 +38,13 @@ def zap(langs):
         e, asked = cases(lang)
         t, right, near, wrong = time.time(), 0, 0, 0
         for q, who in asked:
-            ix = Z.index([{**x, "qs": [w for w in x["qs"] if w != q]} for x in e])
+            ix = Z.index([{**x, "qs": [w for w in x["qs"] if w != q]} for x in e], True)
             m, same = Z.match(ix, q), next(x["a"] for x in e if x["id"] == who)
             ids = [x for x in m["ids"] if next(y["a"] for y in e if y["id"] == x) == same or x == who]
             right += m["kind"] == "sure" and bool(ids)
             wrong += m["kind"] == "sure" and not ids
             near += m["kind"] == "close" and bool(ids)
-        ix = Z.index(e)
+        ix = Z.index(e, True)
         o = [Z.match(ix, q)["kind"] for q in others(lang)]
         print(f"FIND {lang} zap: of {len(asked)} asked, sure and right {right}, right among the choices {near}, sure and wrong {wrong}; of {len(o)} not ours, sure {o.count('sure')}, choices {o.count('close')}; {time.time() - t:.0f} s", flush=True)
 
