@@ -3634,6 +3634,48 @@
      "lynkomni": "On the job itself; ready words on the way so nobody types while driving; no phone number or email kept; gone after 30 days",
      "built": true,
      "where": "ts/src/dispatchmore.ts (ts/test/dispatchmore.test.ts) and web/emulators/motion-driver-phone"
+    },
+    {
+     "id": "warranties",
+     "leader": "Warranties for vehicles and parts",
+     "lynkomni": "By day and by kilometre; an open work order it may pay for is named before the garage is paid",
+     "built": true,
+     "where": "ts/src/fleetahead.ts (ts/test/fleetahead.test.ts) and ts/src/fleetaheadview.ts"
+    },
+    {
+     "id": "maker_recalls",
+     "leader": "Recalls by the maker",
+     "lynkomni": "Open for each vehicle until the garage and the day are written down",
+     "built": true,
+     "where": "ts/src/fleetahead.ts (ts/test/fleetahead.test.ts) and ts/src/fleetaheadview.ts"
+    },
+    {
+     "id": "tyre_pressure",
+     "leader": "Tyre pressure",
+     "lynkomni": "Typed at the vehicle or reported by it, in kPa, bar or psi, against the business's own figure",
+     "built": true,
+     "where": "ts/src/fleetahead.ts (ts/test/fleetahead.test.ts) and ts/src/fleetaheadview.ts"
+    },
+    {
+     "id": "could_be_electric",
+     "leader": "Which vehicles could be electric",
+     "lynkomni": "From its own days with a fifth spare, and never said on fewer than ten days",
+     "built": true,
+     "where": "ts/src/fleetahead.ts (ts/test/fleetahead.test.ts) and ts/src/fleetaheadview.ts"
+    },
+    {
+     "id": "cheap_charging",
+     "leader": "Charging at cheap hours",
+     "lynkomni": "A plan with its cost beside the full price; the charger is never switched",
+     "built": true,
+     "where": "ts/src/fleetahead.ts (ts/test/fleetahead.test.ts) and ts/src/fleetaheadview.ts"
+    },
+    {
+     "id": "km_by_country",
+     "leader": "Kilometres and fuel by country",
+     "lynkomni": "Adds up to the vehicle's own distance; a report, never a filed return",
+     "built": true,
+     "where": "ts/src/fleetahead.ts (ts/test/fleetahead.test.ts) and ts/src/fleetaheadview.ts"
     }
    ],
    "tasks_target": 20,
