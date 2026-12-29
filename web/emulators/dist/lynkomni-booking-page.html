@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-knpqy2jqHoODmGnns7/28f085BwbDMKoXbVHL25Zjl4=' 'sha256-z0yrZcC8Rzu5uqVF3zJZTFwdW+KWRrIDIeoGUDHwMVM='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-knpqy2jqHoODmGnns7/28f085BwbDMKoXbVHL25Zjl4=' 'sha256-R3a5e1/+s+6rA1yURKvAAHPaCqB/XyfoAhkBmmcCWUU='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkBooking for Customers</title>
 <meta name="description" content="Interactive emulator of LynkBooking as a customer sees it on their own phone (lynkomni.com/booking): one search for 16 services, only what is really free with the full price first, seats and times, paying or paying at the place, the ticket that opens without internet, My bookings and what is owed back, a late part, price alerts, a whole trip suggested by LynkAssist and the check of a message. Sample data, sandbox partners, test money only.">
@@ -21386,7 +21386,7 @@ function fmEdge(z) {
 function fmGroups(at, px = 38, wide = []) {
     const out = [], done = new Set();
     at.forEach((p, i) => { if (!p || done.has(i))
-        return; const g = at.flatMap((q, j) => (j >= i && q && !done.has(j) && (Math.hypot(q.x - p.x, q.y - p.y) < px || (Math.abs(q.y - p.y) < 32 && Math.abs(q.x - p.x) < ((wide[i] ?? 0) + (wide[j] ?? 0)) / 2)) ? [j] : [])); for (const j of g)
+        return; const g = at.flatMap((q, j) => (j >= i && q && !done.has(j) && (Math.hypot(q.x - p.x, q.y - p.y) < px || (Math.abs(q.y - p.y) < 40 && Math.abs(q.x - p.x) < ((wide[i] ?? 0) + (wide[j] ?? 0)) / 2)) ? [j] : [])); for (const j of g)
         done.add(j); out.push(g); });
     return out;
 }
@@ -21456,6 +21456,8 @@ class FleetMap extends MapFrame {
             this.fit(0); }).observe(this.q(".mp-map"));
         return b;
     }
+    where() { return { at: [this.ui.cam.at[0], this.ui.cam.at[1]], zoom: this.ui.cam.zoom }; }
+    look_at(v) { this.ui.go({ at: v.at, zoom: v.zoom, tilt: 0, turn: 0, fly: true, pad: this.pad() }); }
     words() { this.names_again(); this.dress_frame(this.T("mp_search")); this.room(); this.ui.size(); this.panel(); this.moved(); this.ui.paint(); this.picture(); }
     moreTools() { return `${this.btn("whole", this.f.all())}${this.btn("full", this.T("mp_full"), { on: !!this.big })}${this.btn("more", this.T("mp_more"), { on: this.more })}`; }
     seen() { const c = this.ui.cam, half = (px) => ((px / 2) * mpMppOf(c)) / 0.111195, w = Math.max(0.05, Math.cos((c.at[0] * Math.PI) / 180e6)); return { south: Math.round(c.at[0] - half(c.h)), north: Math.round(c.at[0] + half(c.h)), west: Math.round(c.at[1] - half(c.w) / w), east: Math.round(c.at[1] + half(c.w) / w) }; }
