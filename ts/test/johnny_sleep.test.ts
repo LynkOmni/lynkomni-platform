@@ -48,6 +48,14 @@ test("SLP-11 three share the cost: every part is exact, and the room is booked w
   const P = part(); P.start("hotel", first()); P.act("one:lakeview"); P.act("take:lakeview-2"); P.act("pay"); const id = P.S.id; P.act("open:share"); P.input("t.people", "3", false); assert.equal(P.act("share"), null); // 13,600 over 3: 4,534 + 4,533 + 4,533
   assert.deepEqual(P.E.get(id)!.parts.map((p) => p.amount), [4_534, 4_533, 4_533]); const r = P.act("part"); assert.equal(r?.do === "pay" && r.amount, 4_534); P.paid(id, 4_534, "mine"); assert.equal(P.orders.get(id)!.state, "held"); P.later("share", id); assert.equal(P.orders.get(id)!.state, "booked");
 });
+test("SLP-12 a code and a gift card: the code lowers the price, the gift pays first, and a wrong code changes nothing", () => {
+  const P = part(); P.start("hotel", first()); P.act("one:lakeview"); P.act("take:lakeview-2"); P.input("code", "WRONG", false); P.act("code"); assert.match(P.html(), /bc_gift_no/); P.input("code", "sample20", false); P.act("code"); const r = P.act("pay"); assert.equal(r?.do === "pay" && r.amount, 11_600, "13,600 less 2,000");
+  const G = part(); G.start("hotel", first()); G.act("one:lakeview"); G.act("take:lakeview-2"); G.input("code", "SAMPLEGIFT", false); G.act("code"); const g = G.act("pay"); assert.equal(g?.do === "pay" && g.amount, 8_600, "13,600 less the 5,000 of the card"); G.paid(G.S.id, 8_600, "rest"); const o = G.orders.get(G.S.id)!; assert.deepEqual([o.state, o.total, o.paid], ["booked", 13_600, 13_600]);
+});
+test("SLP-13 a lender pays the whole price once it said yes, and small stays are not lent for", () => {
+  const P = part(); P.start("hotel", first(12)); P.input("nights", "3", false); P.act("one:lakeview"); P.act("take:lakeview-2"); P.act("pay"); const id = P.S.id, total = P.orders.get(id)!.total; assert.ok(total >= 15_000); assert.match(P.html(), /bc_f_parts_each/); assert.equal(P.act("lend:loan6"), null); assert.equal(P.orders.get(id)!.state, "held"); P.later("lend", id); assert.deepEqual([P.orders.get(id)!.state, P.orders.get(id)!.paid], ["booked", total]);
+  const S = part(); S.start("hotel", first()); S.act("one:hostel"); S.act("take:hostel-1"); S.act("pay"); assert.doesNotMatch(S.html(), /bc_f_parts_each/);
+});
 test("SLP-10 every page of the review panel draws, and none shows a raw state", () => {
   for (const k of ["house", "house_filters", "house_compare", "house_none", "house_one", "house_rooms", "house_extras", "house_pay", "house_later", "house_there", "house_booked", "house_nights", "house_asked", "house_room", "house_more", "house_cancel", "house_cancelled"]) { const P = part(); P.start("hotel", ""); P.sample(k); assert.ok(P.html().length > 400, k); assert.doesNotMatch(P.html(), /undefined|NaN/, k); }
 });
