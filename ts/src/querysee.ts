@@ -34,7 +34,9 @@ export type QyTableRow = { line: string; kind: "other" | "no" } | { line: string
   | { line: string; kind: "word"; word: string; figs: QyFigure[]; now: number | null; before: number | null; shows: number | null; clicks: number | null };
 /** How the own pages hang together (services/query_check.py web): pages by taps from the start (null: no way there), and a few of each kind. */
 export interface QyWebRow { path: string; links: number; taps: number | null; visits: number }
-export interface QyWeb { taps: [taps: number | null, pages: number][]; top: QyWebRow[]; far: QyWebRow[]; alone: QyWebRow[]; far_n: number; alone_n: number }
+/** How one page can look when somebody shares it; `same`: how many own pages show this same picture. */
+export interface QyShared { path: string; title: string; text: string; own_title: boolean; own_text: boolean; picture: string; visits: number; same: number }
+export interface QyWeb { share: { pages: number; no_picture: number; no_title: number; no_text: number; rows: QyShared[] }; taps: [taps: number | null, pages: number][]; top: QyWebRow[]; far: QyWebRow[]; alone: QyWebRow[]; far_n: number; alone_n: number }
 /** One row of all websites, from the cloud (services/query_see.py overview). Null: no data, never 0. */
 export interface QySiteRow { site: string; health: number | null; visits: number | null; before: number | null; up: number; down: number }
 

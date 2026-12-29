@@ -124,6 +124,11 @@ class Check(unittest.TestCase):
         self.assertEqual(w["taps"], [[0, 1], [1, 1], [2, 1], [3, 1], [4, 1], [5, 1], [None, 1]]); row = lambda p, n, d, v=0: {"path": p, "links": n, "taps": d, "visits": v}
         self.assertEqual(w["top"][:3], [row("/", 6, 0), row("/a", 2, 1), row("/b", 1, 2)]); self.assertEqual((w["far"], w["far_n"]), ([row("/e", 1, 5, 9), row("/d", 1, 4)], 2)); self.assertEqual((w["alone"], w["alone_n"]), ([row("/lone", 0, None)], 1))
         one = lambda p: next(x for x in self.q.page_rows("m", SITE) if x["id"] == AT + p); self.assertEqual([(one(p)["own_links"], one(p)["taps"]) for p in ("/a", "/lone", "/gone")], [(2, 1), (0, None), (None, None)])
+        # how a page looks when somebody shares it: what it asks for itself, otherwise its own title and description
+        head = lambda p, x: self.w.pages[p].replace(b"</title>", b"</title>" + x.encode(), 1); og = lambda k, v: f'<meta property="og:{k}" content="{v}">'
+        self.w.pages["/e"] = head("/e", og("title", "Page e for friends") + og("image", "/pic/e.png")); self.w.pages["/a"] = head("/a", og("image", f"{AT}/pic/e.png") + og("description", "All of a")); self.t += 86400; self.run_all(); x = see()["share"]
+        self.assertEqual([x[k] for k in ("pages", "no_picture", "no_title", "no_text")], [7, 5, 6, 6]); self.assertEqual(x["rows"][0], {"path": "/e", "title": "Page e for friends", "text": "About Page e", "own_title": True, "own_text": False, "picture": AT + "/pic/e.png", "visits": 9, "same": 2})
+        self.assertEqual(next(r for r in x["rows"] if r["path"] == "/")["title"], "Start"); self.assertEqual(next(r for r in x["rows"] if r["path"] == "/a")["text"], "All of a")
         # a link to the lonely page brings it near at the next check, and nothing old is left
         self.w.pages["/"] = html("Start", LONG + go("/a", "/lone")); self.t += 86400; self.run_all(); w = see(); self.assertEqual((w["alone"], w["taps"][1]), ([], [1, 2])); self.c.forget("m"); self.assertEqual(self.q.db.execute("select count(*) from qy_web").fetchone(), (0,))
 

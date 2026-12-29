@@ -298,6 +298,7 @@ test("a website checked in two parts gives exactly what one whole check gives", 
 });
 test("how the own pages hang together is shown with its figures, in the export too, and not before a first check", () => {
   const { v, w } = make(); v.page = "site"; const h = v.draw(), out = JSON.stringify(v.doc("en", "ltr")); assert.ok(h.includes(W["qy_wb"]!)); assert.ok(h.includes(W["qy_wb_no"]!)); assert.ok(h.includes("/recipes/rye/old-oven")); for (const x of ["/easter", W["qy_wb_far"]!]) assert.ok(out.includes(x), x);
+  for (const x of [W["qy_sz"]!, "bread-basket.jpg", W["qy_sz_nopic"]!]) { assert.ok(h.includes(x), x); assert.ok(out.includes(x), x); } assert.ok(!/<img|src=/.test(h), "no picture of a website is loaded");
   w.web = null; assert.ok(!v.draw().includes(W["qy_wb"]!));
 });
 test("a page made to stop the reader is read in time, and one broken sign never loses a page", () => {

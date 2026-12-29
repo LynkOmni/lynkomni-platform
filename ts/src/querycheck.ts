@@ -12,7 +12,7 @@ export interface QyRead {
   /** What each file and link answered, where it was asked: 0 is no answer. */
   files?: Record<string, { status: number; bytes: number }>;
 }
-export interface QyPage { address: string; facts: QyFacts; title: string; desc: string; h1: string; words: string[]; mark: string; main: string | null; own: string[]; hl: { lang: string; address: string }[]; hidden: boolean; status: number; hops: number; data: { type: string; missing: string[] }[]; lang: string }
+export interface QyPage { address: string; facts: QyFacts; title: string; desc: string; h1: string; words: string[]; mark: string; main: string | null; own: string[]; hl: { lang: string; address: string }[]; hidden: boolean; status: number; hops: number; data: { type: string; missing: string[] }[]; lang: string; /** What the page asks to be shown when somebody shares it: title, text, address of the picture. */ share?: [title: string, text: string, picture: string] }
 export interface QyFinding { id: string; group: string; level: QyLevel; page: string; count: number; type?: string; part?: string }
 
 const QY_LANG = /^[a-z]{2,3}(-[a-z]{4})?(-([a-z]{2}|[0-9]{3}))?$/i;
@@ -120,6 +120,7 @@ export function qyFacts(r: QyRead, robots: QyRobots | null = null): QyPage {
   // sharing
   const og = (n: string): string => (meta(`og:${n}`)[0]?.attrs["content"] ?? "").trim();
   for (const n of ["title", "description", "image", "url", "type"]) f[["og_", n].join("")] = qyYes(!!og(n));
+  page.share = [og("title").slice(0, 300), og("description").slice(0, 600), (full(og("image")) ?? "").slice(0, 1_000)];
   Object.assign(f, { og_image_rel: qyYes(!!og("image") && !/^https?:\/\//i.test(og("image"))), og_url_differs: qyYes(!!og("url") && !!main && full(og("url")) !== main), tw_card: meta("twitter:card").length });
   // speed
   const js = all("script").filter((t) => t.attrs["src"]), css = rel("stylesheet"), size = (h: string | undefined): number => file(h)?.bytes ?? 0, jsB = js.reduce((s, t) => s + size(t.attrs["src"]), 0), cssB = css.reduce((s, t) => s + size(t.attrs["href"]), 0), outside = js.filter((t) => { const a = full(t.attrs["src"]!); return !!a && qySite(a) !== qySite(r.address); });

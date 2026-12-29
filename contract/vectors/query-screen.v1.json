@@ -1670,6 +1670,44 @@
      }
     ],
     "web": {
+     "share": {
+      "pages": 3,
+      "no_picture": 3,
+      "no_title": 3,
+      "no_text": 3,
+      "rows": [
+       {
+        "path": "/",
+        "title": "Fresh bread in Kigali, baked every day",
+        "text": "",
+        "own_title": false,
+        "own_text": false,
+        "picture": "",
+        "visits": 18,
+        "same": 0
+       },
+       {
+        "path": "/cakes",
+        "title": "Birthday cakes in Kigali",
+        "text": "",
+        "own_title": false,
+        "own_text": false,
+        "picture": "",
+        "visits": 3,
+        "same": 0
+       },
+       {
+        "path": "/rye",
+        "title": "Rye",
+        "text": "",
+        "own_title": false,
+        "own_text": false,
+        "picture": "",
+        "visits": 0,
+        "same": 0
+       }
+      ]
+     },
      "taps": [
       [
        0,
@@ -3088,6 +3126,44 @@
      }
     ],
     "web": {
+     "share": {
+      "pages": 3,
+      "no_picture": 3,
+      "no_title": 3,
+      "no_text": 3,
+      "rows": [
+       {
+        "path": "/",
+        "title": "Fresh bread in Kigali, baked every day",
+        "text": "",
+        "own_title": false,
+        "own_text": false,
+        "picture": "",
+        "visits": 18,
+        "same": 0
+       },
+       {
+        "path": "/cakes",
+        "title": "Birthday cakes in Kigali",
+        "text": "",
+        "own_title": false,
+        "own_text": false,
+        "picture": "",
+        "visits": 3,
+        "same": 0
+       },
+       {
+        "path": "/rye",
+        "title": "Rye",
+        "text": "",
+        "own_title": false,
+        "own_text": false,
+        "picture": "",
+        "visits": 0,
+        "same": 0
+       }
+      ]
+     },
      "taps": [
       [
        0,

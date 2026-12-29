@@ -668,6 +668,7 @@ function qyFacts(r, robots = null) {
     const og = (n) => (meta(`og:${n}`)[0]?.attrs["content"] ?? "").trim();
     for (const n of ["title", "description", "image", "url", "type"])
         f[["og_", n].join("")] = qyYes(!!og(n));
+    page.share = [og("title").slice(0, 300), og("description").slice(0, 600), (full(og("image")) ?? "").slice(0, 1_000)];
     Object.assign(f, { og_image_rel: qyYes(!!og("image") && !/^https?:\/\//i.test(og("image"))), og_url_differs: qyYes(!!og("url") && !!main && full(og("url")) !== main), tw_card: meta("twitter:card").length });
     // speed
     const js = all("script").filter((t) => t.attrs["src"]), css = rel("stylesheet"), size = (h) => file(h)?.bytes ?? 0, jsB = js.reduce((s, t) => s + size(t.attrs["src"]), 0), cssB = css.reduce((s, t) => s + size(t.attrs["href"]), 0), outside = js.filter((t) => { const a = full(t.attrs["src"]); return !!a && qySite(a) !== qySite(r.address); });

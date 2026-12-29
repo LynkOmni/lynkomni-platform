@@ -101,6 +101,14 @@
 .qv .sf-req { font-size: 13px; }
 /* Many pages or words side by side: a table where there is room, one block for each line where there is not */
 .qv-wide { container-type: inline-size; margin-block-start: 12px; }
+.qv-shares { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); align-items: start; }
+.qv-shares > li { display: grid; gap: 4px; min-inline-size: 0; }
+.qv-share { border: 1px solid var(--border-subtle); border-radius: var(--radius-control); overflow: hidden; margin-block-end: 4px; }
+.qv-share-pic { display: grid; place-items: center; min-block-size: 88px; padding: 12px; background: var(--brand-subtle); color: var(--text-primary); font-size: 14px; text-align: center; overflow-wrap: anywhere; }
+.qv-share-pic.none { background: var(--bg-subtle); }
+.qv-share > div { display: grid; gap: 4px; padding: 12px; overflow-wrap: anywhere; }
+.qv-share span, .qv-share small { color: var(--text-secondary); font-size: 14px; }
+.qv-share small { font-size: 13px; }
 .qv-side { inline-size: 100%; border-collapse: collapse; font: 400 15px var(--font-body); }
 .qv-side th, .qv-side td { padding: 10px 8px; text-align: start; vertical-align: top; overflow-wrap: anywhere; }
 .qv-side tr { border-block-end: 1px solid var(--border-subtle); }
