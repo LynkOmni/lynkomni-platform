@@ -97,7 +97,7 @@ class OneLook(unittest.TestCase):
         """Two rules that each turn it half round leave it pointing the wrong way."""
         css = read("mail", "app", "style.css")
         turned = [s.strip() for s, r in re.findall(r"([^{}]+)\{([^{}]*)\}", css) if "rotate(180deg)" in r and "hue-rotate" not in r]
-        self.assertEqual(sorted(turned), [".mail .mhead .arrow.up .i", ".mail .note.stands[open] summary > .i:last-child", ".mail .turn", ".tools2 .services details[open] > summary > .i"])
+        self.assertEqual(sorted(turned), [".mail .mhead .arrow.up .i", ".mail .note.stands[open] summary > .i:last-child", ".mail .pollcard .still[open] > summary > .i", ".mail .turn", ".tools2 .services details[open] > summary > .i"])
         for p in code("app"):
             with open(p, encoding="utf-8") as f:
                 self.assertNotRegex(f.read(), r'<span class="turn[ "]', p)

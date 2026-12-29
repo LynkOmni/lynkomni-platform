@@ -4,7 +4,7 @@ import type { Answer, Ask } from "./door.js";
 import { Firm } from "./firm.js"; import { wear, worn } from "./clientlook.js"; import type { Worn } from "./door.js";
 import { Gate } from "./gate.js"; import { browserDrawer, Kept, onlyKnown } from "./kept.js";
 import { NetDoor, webAsk, webPut } from "./net.js";
-import { setBase, under } from "./base.js"; import { Asked } from "./asked.js"; import { Stop } from "./stop.js"; import { Locked } from "./locked.js"; import { Trusting } from "./trusting.js"; import { Visit } from "./visit.js";
+import { setBase, under } from "./base.js"; import { Asked } from "./asked.js"; import { Stop } from "./stop.js"; import { Locked } from "./locked.js"; import { Polled } from "./polled.js"; import { Trusting } from "./trusting.js"; import { Visit } from "./visit.js";
 import { skeletonHtml } from "../../ts/src/placeholder.js";
 import { EN, type Word } from "./words.js";
 
@@ -26,9 +26,10 @@ export function go(bare: Bag, id = "app"): void {
     const at2 = fresh(); door = d; app = new MailApp(at2, d, { ...bag, ask, out: gate, live: true, stay: { state: () => kept!.state(), waiting: () => kept!.waiting(), flush: () => kept!.flush(), choose: async (n, files) => { const ok = await kept!.choose(n, files); void shell(); if (ok && n) void ahead(); return ok; } }, keep: (look) => void ask("me.look", { look }).then((a) => { if (a.error) wrong(a); }) }, onlyKnown(d.look_, LOOK)); addEventListener("online", () => void ahead().then(() => { if (door === d) void d.look(); })); clearInterval(clock as number); clock = setInterval(() => void ahead(), 5 * 60_000); setTimeout(() => void ahead(), 3000); void shell(); const to = /^#mail=([a-z0-9-]{1,60}\/[0-9a-f]{32})$/.exec(location.hash); if (to) { history.replaceState(null, "", location.pathname); void app.goTo(to[1]!); } const along = (): void => { const w = /^#with=([\w-]{1,60}\.[\w-]{1,60})$/.exec(location.hash); if (w && app) { history.replaceState(null, "", location.pathname); void app.enter(w[1]!); } }; along(); addEventListener("hashchange", along);
   };
   /** A stranger who opens a link sees whose it is; at a company's own address the page knows it already. */
-  const link = /^#(?:trust|locked|ask|stop|file)=([0-9a-f]{32})/.exec(location.hash)?.[1]; if (link && !own) { const wait = fresh(); wait.innerHTML = `<div class="opening">${skeletonHtml("list", t("loading"), 3)}</div>`; void net("look.link", { link }).catch(() => ({ v: null }) as Answer).then((a) => { bag = wear(bare, a.error ? null : a.v as Worn | null); open(); }); } else open();
+  const link = /^#(?:trust|locked|poll|ask|stop|file)=([0-9a-f]{32})/.exec(location.hash)?.[1]; if (link && !own) { const wait = fresh(); wait.innerHTML = `<div class="opening">${skeletonHtml("list", t("loading"), 3)}</div>`; void net("look.link", { link }).catch(() => ({ v: null }) as Answer).then((a) => { bag = wear(bare, a.error ? null : a.v as Worn | null); open(); }); } else open();
   function open(): void {
   const trust = /^#trust=([0-9a-f]{32}\.[0-9a-f]{48})$/.exec(location.hash); if (trust) { new Trusting(fresh(), { ...bag, live: true }, ask, trust[1]!, (to) => { location.hash = to ? to.slice(to.indexOf("#") + 1) : ""; location.reload(); }); return; }
+  const poll = /^#poll=([0-9a-f]{32}(?:\.\d{1,2})?)$/.exec(location.hash); if (poll) { new Polled(fresh(), { ...bag, live: true }, ask, poll[1]!); return; }
   const locked = /^#locked=([0-9a-f]{32}\.[0-9a-f]{48})$/.exec(location.hash); if (locked) { new Locked(fresh(), { ...bag, live: true }, ask, locked[1]!); return; } const asked = /^#ask=([0-9a-f]{32}\.[0-9a-f]{48})$/.exec(location.hash); if (asked) { new Asked(fresh(), { ...bag, live: true }, ask, asked[1]!); return; } const stop = /^#stop=([0-9a-f]{32})$/.exec(location.hash); if (stop) { new Stop(fresh(), { ...bag, live: true }, ask, stop[1]!); return; } const file = /^#file=([0-9a-f]{32}\.[0-9a-f]{48})$/.exec(location.hash); if (file) { new Visit(fresh(), { ...bag, live: true }, ask, webPut(), file[1]!); return; } if (/^#(first|back)=/.test(location.hash)) gate(location.hash.slice(1)); else void inside();
   }
 }
