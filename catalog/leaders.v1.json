@@ -3557,6 +3557,62 @@
      "lynkomni": "Lines and timetables: written by one person, checked, published by another, and given out and taken in as GTFS files, with live times in GTFS Realtime",
      "built": true,
      "where": "ts/src/linefeed.ts and ts/src/timetableview.ts (ts/test/linefeed.test.ts, MOT-32)"
+    },
+    {
+     "id": "own_zones",
+     "leader": "Own zones and a report of visits",
+     "lynkomni": "Private trips are left out; a visit going on says so",
+     "built": true,
+     "where": "ts/src/fleetmore.ts (ts/test/fleetmore.test.ts) and ts/src/fleetmoreview.ts"
+    },
+    {
+     "id": "own_rules",
+     "leader": "Own rules with a warning",
+     "lynkomni": "Tried on the last 30 days first; names the vehicle, never judges the driver, told once",
+     "built": true,
+     "where": "ts/src/fleetmore.ts (ts/test/fleetmore.test.ts) and ts/src/fleetmoreview.ts"
+    },
+    {
+     "id": "vehicle_groups",
+     "leader": "Groups of vehicles, and who sees which",
+     "lynkomni": "Owner and managers see all, others only their groups",
+     "built": true,
+     "where": "ts/src/fleetmore.ts (ts/test/fleetmore.test.ts) and ts/src/fleetmoreview.ts"
+    },
+    {
+     "id": "put_away",
+     "leader": "Vehicles sold or put away",
+     "lynkomni": "Their history stays; never given out or reminded of again",
+     "built": true,
+     "where": "ts/src/fleetmore.ts (ts/test/fleetmore.test.ts) and ts/src/fleetmoreview.ts"
+    },
+    {
+     "id": "fault_codes",
+     "leader": "Engine fault codes explained",
+     "lynkomni": "In plain words which part it is; never how bad",
+     "built": true,
+     "where": "ts/src/fleetmore.ts (ts/test/fleetmore.test.ts) and ts/src/fleetmoreview.ts"
+    },
+    {
+     "id": "work_orders",
+     "leader": "Work orders with parts, hours and cost",
+     "lynkomni": "The cost joins the vehicle once, when it is finished",
+     "built": true,
+     "where": "ts/src/fleetmore.ts (ts/test/fleetmore.test.ts) and ts/src/fleetmoreview.ts"
+    },
+    {
+     "id": "fuel_cards",
+     "leader": "Fuel card files",
+     "lynkomni": "Any card; every row checked first, each joined once",
+     "built": true,
+     "where": "ts/src/fleetmore.ts (ts/test/fleetmore.test.ts) and ts/src/fleetmoreview.ts"
+    },
+    {
+     "id": "idling",
+     "leader": "Standing with the engine running",
+     "lynkomni": "In minutes, fuel and money, from the business's own figure",
+     "built": true,
+     "where": "ts/src/fleetmore.ts (ts/test/fleetmore.test.ts) and ts/src/fleetmoreview.ts"
     }
    ],
    "tasks_target": 20,
