@@ -1,0 +1,275 @@
+{
+ "rule": "The same eight visits in every form a server's log is written in give the same totals, in the cloud and on the device (ts/test/query_logs.test.ts). Written by tests/test_query_log_forms.py; never by hand.",
+ "ranges": {
+  "Googlebot": [
+   "66.249.64.0/19",
+   "2001:4860:4801::/48"
+  ],
+  "GPTBot": [
+   "20.15.240.64/28"
+  ]
+ },
+ "want": {
+  "lines": 9,
+  "broken": 1,
+  "people": 2,
+  "robots": {
+   "Googlebot": {
+    "unchecked": 0,
+    "real": 4,
+    "fake": 1,
+    "wasted": {
+     "status_404": 1,
+     "address_with_extras": 1,
+     "status_301": 1
+    },
+    "pages": {
+     "/rye": 2,
+     "/old": 1,
+     "/cakes": 1
+    }
+   },
+   "GPTBot": {
+    "unchecked": 0,
+    "real": 1,
+    "fake": 0,
+    "wasted": {},
+    "pages": {
+     "/": 1
+    }
+   }
+  }
+ },
+ "forms": {
+  "combined": [
+   "66.249.66.1 - - [28/Dec/2026:13:55:36 +0000] \"GET /rye HTTP/1.1\" 200 512 \"-\" \"Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)\"",
+   "66.249.66.1 - - [28/Dec/2026:13:55:36 +0000] \"GET /old/page HTTP/1.1\" 404 512 \"-\" \"Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)\"",
+   "66.249.66.2 - - [28/Dec/2026:13:55:36 +0000] \"GET /rye?sort=1 HTTP/1.1\" 200 512 \"-\" \"Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)\"",
+   "203.0.113.9 - - [28/Dec/2026:13:55:36 +0000] \"GET /rye HTTP/1.1\" 200 512 \"-\" \"Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)\"",
+   "20.15.240.70 - - [28/Dec/2026:13:55:36 +0000] \"GET / HTTP/1.1\" 200 512 \"-\" \"Mozilla/5.0 (compatible; GPTBot/1.2; +https://openai.com/gptbot)\"",
+   "2001:4860:4801:10::1 - - [28/Dec/2026:13:55:36 +0000] \"GET /cakes HTTP/1.1\" 301 512 \"-\" \"Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)\"",
+   "198.51.100.7 - - [28/Dec/2026:13:55:36 +0000] \"GET /rye HTTP/1.1\" 200 512 \"https://search.example/?q=Googlebot\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) Firefox/133.0\"",
+   "198.51.100.8 - - [28/Dec/2026:13:55:36 +0000] \"GET /order HTTP/1.1\" 200 512 \"-\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) Firefox/133.0\"",
+   "hello world"
+  ],
+  "nginx main": [
+   "66.249.66.1 - - [28/Dec/2026:13:55:36 +0000] \"GET /rye HTTP/1.1\" 200 512 \"-\" \"Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)\" \"-\"",
+   "66.249.66.1 - - [28/Dec/2026:13:55:36 +0000] \"GET /old/page HTTP/1.1\" 404 512 \"-\" \"Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)\" \"-\"",
+   "66.249.66.2 - - [28/Dec/2026:13:55:36 +0000] \"GET /rye?sort=1 HTTP/1.1\" 200 512 \"-\" \"Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)\" \"-\"",
+   "203.0.113.9 - - [28/Dec/2026:13:55:36 +0000] \"GET /rye HTTP/1.1\" 200 512 \"-\" \"Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)\" \"-\"",
+   "20.15.240.70 - - [28/Dec/2026:13:55:36 +0000] \"GET / HTTP/1.1\" 200 512 \"-\" \"Mozilla/5.0 (compatible; GPTBot/1.2; +https://openai.com/gptbot)\" \"-\"",
+   "2001:4860:4801:10::1 - - [28/Dec/2026:13:55:36 +0000] \"GET /cakes HTTP/1.1\" 301 512 \"-\" \"Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)\" \"-\"",
+   "198.51.100.7 - - [28/Dec/2026:13:55:36 +0000] \"GET /rye HTTP/1.1\" 200 512 \"https://search.example/?q=Googlebot\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) Firefox/133.0\" \"-\"",
+   "198.51.100.8 - - [28/Dec/2026:13:55:36 +0000] \"GET /order HTTP/1.1\" 200 512 \"-\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) Firefox/133.0\" \"-\"",
+   "hello world"
+  ],
+  "nginx main behind a proxy": [
+   "66.249.66.1 - - [28/Dec/2026:13:55:36 +0000] \"GET /rye HTTP/1.1\" 200 512 \"-\" \"Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)\" \"192.0.2.4, 10.0.0.1\"",
+   "66.249.66.1 - - [28/Dec/2026:13:55:36 +0000] \"GET /old/page HTTP/1.1\" 404 512 \"-\" \"Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)\" \"192.0.2.4, 10.0.0.1\"",
+   "66.249.66.2 - - [28/Dec/2026:13:55:36 +0000] \"GET /rye?sort=1 HTTP/1.1\" 200 512 \"-\" \"Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)\" \"192.0.2.4, 10.0.0.1\"",
+   "203.0.113.9 - - [28/Dec/2026:13:55:36 +0000] \"GET /rye HTTP/1.1\" 200 512 \"-\" \"Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)\" \"192.0.2.4, 10.0.0.1\"",
+   "20.15.240.70 - - [28/Dec/2026:13:55:36 +0000] \"GET / HTTP/1.1\" 200 512 \"-\" \"Mozilla/5.0 (compatible; GPTBot/1.2; +https://openai.com/gptbot)\" \"192.0.2.4, 10.0.0.1\"",
+   "2001:4860:4801:10::1 - - [28/Dec/2026:13:55:36 +0000] \"GET /cakes HTTP/1.1\" 301 512 \"-\" \"Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)\" \"192.0.2.4, 10.0.0.1\"",
+   "198.51.100.7 - - [28/Dec/2026:13:55:36 +0000] \"GET /rye HTTP/1.1\" 200 512 \"https://search.example/?q=Googlebot\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) Firefox/133.0\" \"192.0.2.4, 10.0.0.1\"",
+   "198.51.100.8 - - [28/Dec/2026:13:55:36 +0000] \"GET /order HTTP/1.1\" 200 512 \"-\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) Firefox/133.0\" \"192.0.2.4, 10.0.0.1\"",
+   "hello world"
+  ],
+  "nginx with times behind it": [
+   "66.249.66.1 - - [28/Dec/2026:13:55:36 +0000] \"GET /rye HTTP/1.1\" 200 512 \"-\" \"Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)\" rt=0.012 uct=\"0.001\"",
+   "66.249.66.1 - - [28/Dec/2026:13:55:36 +0000] \"GET /old/page HTTP/1.1\" 404 512 \"-\" \"Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)\" rt=0.012 uct=\"0.001\"",
+   "66.249.66.2 - - [28/Dec/2026:13:55:36 +0000] \"GET /rye?sort=1 HTTP/1.1\" 200 512 \"-\" \"Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)\" rt=0.012 uct=\"0.001\"",
+   "203.0.113.9 - - [28/Dec/2026:13:55:36 +0000] \"GET /rye HTTP/1.1\" 200 512 \"-\" \"Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)\" rt=0.012 uct=\"0.001\"",
+   "20.15.240.70 - - [28/Dec/2026:13:55:36 +0000] \"GET / HTTP/1.1\" 200 512 \"-\" \"Mozilla/5.0 (compatible; GPTBot/1.2; +https://openai.com/gptbot)\" rt=0.012 uct=\"0.001\"",
+   "2001:4860:4801:10::1 - - [28/Dec/2026:13:55:36 +0000] \"GET /cakes HTTP/1.1\" 301 512 \"-\" \"Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)\" rt=0.012 uct=\"0.001\"",
+   "198.51.100.7 - - [28/Dec/2026:13:55:36 +0000] \"GET /rye HTTP/1.1\" 200 512 \"https://search.example/?q=Googlebot\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) Firefox/133.0\" rt=0.012 uct=\"0.001\"",
+   "198.51.100.8 - - [28/Dec/2026:13:55:36 +0000] \"GET /order HTTP/1.1\" 200 512 \"-\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) Firefox/133.0\" rt=0.012 uct=\"0.001\"",
+   "hello world"
+  ],
+  "host in front": [
+   "amas-bread.example:443 66.249.66.1 - - [28/Dec/2026:13:55:36 +0000] \"GET /rye HTTP/1.1\" 200 512 \"-\" \"Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)\"",
+   "amas-bread.example:443 66.249.66.1 - - [28/Dec/2026:13:55:36 +0000] \"GET /old/page HTTP/1.1\" 404 512 \"-\" \"Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)\"",
+   "amas-bread.example:443 66.249.66.2 - - [28/Dec/2026:13:55:36 +0000] \"GET /rye?sort=1 HTTP/1.1\" 200 512 \"-\" \"Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)\"",
+   "amas-bread.example:443 203.0.113.9 - - [28/Dec/2026:13:55:36 +0000] \"GET /rye HTTP/1.1\" 200 512 \"-\" \"Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)\"",
+   "amas-bread.example:443 20.15.240.70 - - [28/Dec/2026:13:55:36 +0000] \"GET / HTTP/1.1\" 200 512 \"-\" \"Mozilla/5.0 (compatible; GPTBot/1.2; +https://openai.com/gptbot)\"",
+   "amas-bread.example:443 2001:4860:4801:10::1 - - [28/Dec/2026:13:55:36 +0000] \"GET /cakes HTTP/1.1\" 301 512 \"-\" \"Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)\"",
+   "amas-bread.example:443 198.51.100.7 - - [28/Dec/2026:13:55:36 +0000] \"GET /rye HTTP/1.1\" 200 512 \"https://search.example/?q=Googlebot\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) Firefox/133.0\"",
+   "amas-bread.example:443 198.51.100.8 - - [28/Dec/2026:13:55:36 +0000] \"GET /order HTTP/1.1\" 200 512 \"-\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) Firefox/133.0\"",
+   "hello world"
+  ],
+  "quotes inside": [
+   "66.249.66.1 - - [28/Dec/2026:13:55:36 +0000] \"GET /rye HTTP/1.1\" 200 512 \"https://a.example/\\\"b\\\"\" \"Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)\"",
+   "66.249.66.1 - - [28/Dec/2026:13:55:36 +0000] \"GET /old/page HTTP/1.1\" 404 512 \"https://a.example/\\\"b\\\"\" \"Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)\"",
+   "66.249.66.2 - - [28/Dec/2026:13:55:36 +0000] \"GET /rye?sort=1 HTTP/1.1\" 200 512 \"https://a.example/\\\"b\\\"\" \"Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)\"",
+   "203.0.113.9 - - [28/Dec/2026:13:55:36 +0000] \"GET /rye HTTP/1.1\" 200 512 \"https://a.example/\\\"b\\\"\" \"Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)\"",
+   "20.15.240.70 - - [28/Dec/2026:13:55:36 +0000] \"GET / HTTP/1.1\" 200 512 \"https://a.example/\\\"b\\\"\" \"Mozilla/5.0 (compatible; GPTBot/1.2; +https://openai.com/gptbot)\"",
+   "2001:4860:4801:10::1 - - [28/Dec/2026:13:55:36 +0000] \"GET /cakes HTTP/1.1\" 301 512 \"https://a.example/\\\"b\\\"\" \"Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)\"",
+   "198.51.100.7 - - [28/Dec/2026:13:55:36 +0000] \"GET /rye HTTP/1.1\" 200 512 \"https://search.example/?q=Googlebot\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) Firefox/133.0\"",
+   "198.51.100.8 - - [28/Dec/2026:13:55:36 +0000] \"GET /order HTTP/1.1\" 200 512 \"https://a.example/\\\"b\\\"\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) Firefox/133.0\"",
+   "hello world"
+  ],
+  "windows line ends": [
+   "66.249.66.1 - - [28/Dec/2026:13:55:36 +0000] \"GET /rye HTTP/1.1\" 200 512 \"-\" \"Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)\"\r",
+   "66.249.66.1 - - [28/Dec/2026:13:55:36 +0000] \"GET /old/page HTTP/1.1\" 404 512 \"-\" \"Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)\"\r",
+   "66.249.66.2 - - [28/Dec/2026:13:55:36 +0000] \"GET /rye?sort=1 HTTP/1.1\" 200 512 \"-\" \"Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)\"\r",
+   "203.0.113.9 - - [28/Dec/2026:13:55:36 +0000] \"GET /rye HTTP/1.1\" 200 512 \"-\" \"Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)\"\r",
+   "20.15.240.70 - - [28/Dec/2026:13:55:36 +0000] \"GET / HTTP/1.1\" 200 512 \"-\" \"Mozilla/5.0 (compatible; GPTBot/1.2; +https://openai.com/gptbot)\"\r",
+   "2001:4860:4801:10::1 - - [28/Dec/2026:13:55:36 +0000] \"GET /cakes HTTP/1.1\" 301 512 \"-\" \"Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)\"\r",
+   "198.51.100.7 - - [28/Dec/2026:13:55:36 +0000] \"GET /rye HTTP/1.1\" 200 512 \"https://search.example/?q=Googlebot\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) Firefox/133.0\"\r",
+   "198.51.100.8 - - [28/Dec/2026:13:55:36 +0000] \"GET /order HTTP/1.1\" 200 512 \"-\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) Firefox/133.0\"\r",
+   "hello world"
+  ],
+  "iis": [
+   "#Software: Microsoft Internet Information Services 10.0",
+   "#Version: 1.0",
+   "#Date: 2026-12-28 00:00:01",
+   "#Fields: date time s-ip cs-method cs-uri-stem cs-uri-query s-port cs-username c-ip cs(User-Agent) cs(Referer) sc-status sc-substatus sc-win32-status time-taken",
+   "2026-12-28 13:55:36 10.0.0.4 GET /rye - 443 - 66.249.66.1 Mozilla/5.0+(compatible;+Googlebot/2.1;++http://www.google.com/bot.html) - 200 0 0 31",
+   "2026-12-28 13:55:36 10.0.0.4 GET /old/page - 443 - 66.249.66.1 Mozilla/5.0+(compatible;+Googlebot/2.1;++http://www.google.com/bot.html) - 404 0 0 31",
+   "2026-12-28 13:55:36 10.0.0.4 GET /rye sort=1 443 - 66.249.66.2 Mozilla/5.0+(compatible;+Googlebot/2.1;++http://www.google.com/bot.html) - 200 0 0 31",
+   "2026-12-28 13:55:36 10.0.0.4 GET /rye - 443 - 203.0.113.9 Mozilla/5.0+(compatible;+Googlebot/2.1;++http://www.google.com/bot.html) - 200 0 0 31",
+   "2026-12-28 13:55:36 10.0.0.4 GET / - 443 - 20.15.240.70 Mozilla/5.0+(compatible;+GPTBot/1.2;++https://openai.com/gptbot) - 200 0 0 31",
+   "2026-12-28 13:55:36 10.0.0.4 GET /cakes - 443 - 2001:4860:4801:10::1 Mozilla/5.0+(compatible;+Googlebot/2.1;++http://www.google.com/bot.html) - 301 0 0 31",
+   "2026-12-28 13:55:36 10.0.0.4 GET /rye - 443 - 198.51.100.7 Mozilla/5.0+(Windows+NT+10.0;+Win64;+x64)+Firefox/133.0 https://search.example/?q=Googlebot 200 0 0 31",
+   "2026-12-28 13:55:36 10.0.0.4 GET /order - 443 - 198.51.100.8 Mozilla/5.0+(Windows+NT+10.0;+Win64;+x64)+Firefox/133.0 - 200 0 0 31",
+   "hello world"
+  ],
+  "iis without a day": [
+   "#Date: 2026-12-28 00:00:01",
+   "#Fields: time c-ip cs-method cs-uri-stem cs-uri-query sc-status cs(User-Agent)",
+   "13:55:36 66.249.66.1 GET /rye - 200 Mozilla/5.0+(compatible;+Googlebot/2.1;++http://www.google.com/bot.html)",
+   "13:55:36 66.249.66.1 GET /old/page - 404 Mozilla/5.0+(compatible;+Googlebot/2.1;++http://www.google.com/bot.html)",
+   "13:55:36 66.249.66.2 GET /rye sort=1 200 Mozilla/5.0+(compatible;+Googlebot/2.1;++http://www.google.com/bot.html)",
+   "13:55:36 203.0.113.9 GET /rye - 200 Mozilla/5.0+(compatible;+Googlebot/2.1;++http://www.google.com/bot.html)",
+   "13:55:36 20.15.240.70 GET / - 200 Mozilla/5.0+(compatible;+GPTBot/1.2;++https://openai.com/gptbot)",
+   "13:55:36 2001:4860:4801:10::1 GET /cakes - 301 Mozilla/5.0+(compatible;+Googlebot/2.1;++http://www.google.com/bot.html)",
+   "13:55:36 198.51.100.7 GET /rye - 200 Mozilla/5.0+(Windows+NT+10.0;+Win64;+x64)+Firefox/133.0",
+   "13:55:36 198.51.100.8 GET /order - 200 Mozilla/5.0+(Windows+NT+10.0;+Win64;+x64)+Firefox/133.0",
+   "hello world"
+  ],
+  "cloudfront": [
+   "#Version: 1.0",
+   "#Fields: date time x-edge-location sc-bytes c-ip cs-method cs(Host) cs-uri-stem sc-status cs(Referer) cs(User-Agent) cs-uri-query cs(Cookie) x-edge-result-type",
+   "2026-12-28\t13:55:36\tKGL50-P1\t512\t66.249.66.1\tGET\td111111abcdef8.cloudfront.net\t/rye\t200\t-\tMozilla/5.0%20(compatible;%20Googlebot/2.1;%20+http://www.google.com/bot.html)\t-\t-\tHit",
+   "2026-12-28\t13:55:36\tKGL50-P1\t512\t66.249.66.1\tGET\td111111abcdef8.cloudfront.net\t/old/page\t404\t-\tMozilla/5.0%20(compatible;%20Googlebot/2.1;%20+http://www.google.com/bot.html)\t-\t-\tHit",
+   "2026-12-28\t13:55:36\tKGL50-P1\t512\t66.249.66.2\tGET\td111111abcdef8.cloudfront.net\t/rye\t200\t-\tMozilla/5.0%20(compatible;%20Googlebot/2.1;%20+http://www.google.com/bot.html)\tsort=1\t-\tHit",
+   "2026-12-28\t13:55:36\tKGL50-P1\t512\t203.0.113.9\tGET\td111111abcdef8.cloudfront.net\t/rye\t200\t-\tMozilla/5.0%20(compatible;%20Googlebot/2.1;%20+http://www.google.com/bot.html)\t-\t-\tHit",
+   "2026-12-28\t13:55:36\tKGL50-P1\t512\t20.15.240.70\tGET\td111111abcdef8.cloudfront.net\t/\t200\t-\tMozilla/5.0%20(compatible;%20GPTBot/1.2;%20+https://openai.com/gptbot)\t-\t-\tHit",
+   "2026-12-28\t13:55:36\tKGL50-P1\t512\t2001:4860:4801:10::1\tGET\td111111abcdef8.cloudfront.net\t/cakes\t301\t-\tMozilla/5.0%20(compatible;%20Googlebot/2.1;%20+http://www.google.com/bot.html)\t-\t-\tHit",
+   "2026-12-28\t13:55:36\tKGL50-P1\t512\t198.51.100.7\tGET\td111111abcdef8.cloudfront.net\t/rye\t200\thttps://search.example/?q=Googlebot\tMozilla/5.0%20(Windows%20NT%2010.0;%20Win64;%20x64)%20Firefox/133.0\t-\t-\tHit",
+   "2026-12-28\t13:55:36\tKGL50-P1\t512\t198.51.100.8\tGET\td111111abcdef8.cloudfront.net\t/order\t200\t-\tMozilla/5.0%20(Windows%20NT%2010.0;%20Win64;%20x64)%20Firefox/133.0\t-\t-\tHit",
+   "hello world"
+  ],
+  "cloudfront, older": [
+   "#Version: 1.0",
+   "#Fields: date time x-edge-location sc-bytes c-ip cs-method cs(Host) cs-uri-stem sc-status cs(Referer) cs(User-Agent) cs-uri-query cs(Cookie) x-edge-result-type",
+   "2026-12-28\t13:55:36\tKGL50-P1\t512\t66.249.66.1\tGET\td111111abcdef8.cloudfront.net\t/rye\t200\t-\tMozilla/5.0%2520(compatible;%2520Googlebot/2.1;%2520+http://www.google.com/bot.html)\t-\t-\tHit",
+   "2026-12-28\t13:55:36\tKGL50-P1\t512\t66.249.66.1\tGET\td111111abcdef8.cloudfront.net\t/old/page\t404\t-\tMozilla/5.0%2520(compatible;%2520Googlebot/2.1;%2520+http://www.google.com/bot.html)\t-\t-\tHit",
+   "2026-12-28\t13:55:36\tKGL50-P1\t512\t66.249.66.2\tGET\td111111abcdef8.cloudfront.net\t/rye\t200\t-\tMozilla/5.0%2520(compatible;%2520Googlebot/2.1;%2520+http://www.google.com/bot.html)\tsort=1\t-\tHit",
+   "2026-12-28\t13:55:36\tKGL50-P1\t512\t203.0.113.9\tGET\td111111abcdef8.cloudfront.net\t/rye\t200\t-\tMozilla/5.0%2520(compatible;%2520Googlebot/2.1;%2520+http://www.google.com/bot.html)\t-\t-\tHit",
+   "2026-12-28\t13:55:36\tKGL50-P1\t512\t20.15.240.70\tGET\td111111abcdef8.cloudfront.net\t/\t200\t-\tMozilla/5.0%2520(compatible;%2520GPTBot/1.2;%2520+https://openai.com/gptbot)\t-\t-\tHit",
+   "2026-12-28\t13:55:36\tKGL50-P1\t512\t2001:4860:4801:10::1\tGET\td111111abcdef8.cloudfront.net\t/cakes\t301\t-\tMozilla/5.0%2520(compatible;%2520Googlebot/2.1;%2520+http://www.google.com/bot.html)\t-\t-\tHit",
+   "2026-12-28\t13:55:36\tKGL50-P1\t512\t198.51.100.7\tGET\td111111abcdef8.cloudfront.net\t/rye\t200\thttps://search.example/?q=Googlebot\tMozilla/5.0%2520(Windows%2520NT%252010.0;%2520Win64;%2520x64)%2520Firefox/133.0\t-\t-\tHit",
+   "2026-12-28\t13:55:36\tKGL50-P1\t512\t198.51.100.8\tGET\td111111abcdef8.cloudfront.net\t/order\t200\t-\tMozilla/5.0%2520(Windows%2520NT%252010.0;%2520Win64;%2520x64)%2520Firefox/133.0\t-\t-\tHit",
+   "hello world"
+  ],
+  "aws load balancer": [
+   "h2 2026-12-28T13:55:36.186641Z app/my-loadbalancer/50dc6c495c0c9188 66.249.66.1:2800 10.0.0.66:9000 0.000 0.002 0.000 200 200 5 257 \"GET https://amas-bread.example:443/rye HTTP/2.0\" \"Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)\" ECDHE-RSA-AES128-GCM-SHA256 TLSv1.2 arn:aws:x:y \"Root=1-58337327\" \"-\" \"-\" 1 2026-12-28T13:55:36.186641Z \"forward\" \"-\" \"-\" \"10.0.0.66:9000\" \"200\" \"-\" \"-\" TID_1234 \"-\" \"-\" \"-\"",
+   "h2 2026-12-28T13:55:36.186641Z app/my-loadbalancer/50dc6c495c0c9188 66.249.66.1:2801 10.0.0.66:9000 0.000 0.002 0.000 404 404 5 257 \"GET https://amas-bread.example:443/old/page HTTP/2.0\" \"Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)\" ECDHE-RSA-AES128-GCM-SHA256 TLSv1.2 arn:aws:x:y \"Root=1-58337327\" \"-\" \"-\" 1 2026-12-28T13:55:36.186641Z \"forward\" \"-\" \"-\" \"10.0.0.66:9000\" \"200\" \"-\" \"-\" TID_1234 \"-\" \"-\" \"-\"",
+   "h2 2026-12-28T13:55:36.186641Z app/my-loadbalancer/50dc6c495c0c9188 66.249.66.2:2802 10.0.0.66:9000 0.000 0.002 0.000 200 200 5 257 \"GET https://amas-bread.example:443/rye?sort=1 HTTP/2.0\" \"Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)\" ECDHE-RSA-AES128-GCM-SHA256 TLSv1.2 arn:aws:x:y \"Root=1-58337327\" \"-\" \"-\" 1 2026-12-28T13:55:36.186641Z \"forward\" \"-\" \"-\" \"10.0.0.66:9000\" \"200\" \"-\" \"-\" TID_1234 \"-\" \"-\" \"-\"",
+   "h2 2026-12-28T13:55:36.186641Z app/my-loadbalancer/50dc6c495c0c9188 203.0.113.9:2803 10.0.0.66:9000 0.000 0.002 0.000 200 200 5 257 \"GET https://amas-bread.example:443/rye HTTP/2.0\" \"Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)\" ECDHE-RSA-AES128-GCM-SHA256 TLSv1.2 arn:aws:x:y \"Root=1-58337327\" \"-\" \"-\" 1 2026-12-28T13:55:36.186641Z \"forward\" \"-\" \"-\" \"10.0.0.66:9000\" \"200\" \"-\" \"-\" TID_1234 \"-\" \"-\" \"-\"",
+   "h2 2026-12-28T13:55:36.186641Z app/my-loadbalancer/50dc6c495c0c9188 20.15.240.70:2804 10.0.0.66:9000 0.000 0.002 0.000 200 200 5 257 \"GET https://amas-bread.example:443/ HTTP/2.0\" \"Mozilla/5.0 (compatible; GPTBot/1.2; +https://openai.com/gptbot)\" ECDHE-RSA-AES128-GCM-SHA256 TLSv1.2 arn:aws:x:y \"Root=1-58337327\" \"-\" \"-\" 1 2026-12-28T13:55:36.186641Z \"forward\" \"-\" \"-\" \"10.0.0.66:9000\" \"200\" \"-\" \"-\" TID_1234 \"-\" \"-\" \"-\"",
+   "h2 2026-12-28T13:55:36.186641Z app/my-loadbalancer/50dc6c495c0c9188 [2001:4860:4801:10::1]:2805 10.0.0.66:9000 0.000 0.002 0.000 301 301 5 257 \"GET https://amas-bread.example:443/cakes HTTP/2.0\" \"Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)\" ECDHE-RSA-AES128-GCM-SHA256 TLSv1.2 arn:aws:x:y \"Root=1-58337327\" \"-\" \"-\" 1 2026-12-28T13:55:36.186641Z \"forward\" \"-\" \"-\" \"10.0.0.66:9000\" \"200\" \"-\" \"-\" TID_1234 \"-\" \"-\" \"-\"",
+   "h2 2026-12-28T13:55:36.186641Z app/my-loadbalancer/50dc6c495c0c9188 198.51.100.7:2806 10.0.0.66:9000 0.000 0.002 0.000 200 200 5 257 \"GET https://amas-bread.example:443/rye HTTP/2.0\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) Firefox/133.0\" ECDHE-RSA-AES128-GCM-SHA256 TLSv1.2 arn:aws:x:y \"Root=1-58337327\" \"-\" \"-\" 1 2026-12-28T13:55:36.186641Z \"forward\" \"-\" \"-\" \"10.0.0.66:9000\" \"200\" \"-\" \"-\" TID_1234 \"-\" \"-\" \"-\"",
+   "h2 2026-12-28T13:55:36.186641Z app/my-loadbalancer/50dc6c495c0c9188 198.51.100.8:2807 10.0.0.66:9000 0.000 0.002 0.000 200 200 5 257 \"GET https://amas-bread.example:443/order HTTP/2.0\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) Firefox/133.0\" ECDHE-RSA-AES128-GCM-SHA256 TLSv1.2 arn:aws:x:y \"Root=1-58337327\" \"-\" \"-\" 1 2026-12-28T13:55:36.186641Z \"forward\" \"-\" \"-\" \"10.0.0.66:9000\" \"200\" \"-\" \"-\" TID_1234 \"-\" \"-\" \"-\"",
+   "hello world"
+  ],
+  "aws classic balancer": [
+   "2026-12-28T13:55:36.186641Z my-loadbalancer 66.249.66.1:2800 10.0.0.1:80 0.000073 0.001048 0.000057 200 200 0 29 \"GET http://amas-bread.example:80/rye HTTP/1.1\" \"Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)\" - -",
+   "2026-12-28T13:55:36.186641Z my-loadbalancer 66.249.66.1:2801 10.0.0.1:80 0.000073 0.001048 0.000057 404 404 0 29 \"GET http://amas-bread.example:80/old/page HTTP/1.1\" \"Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)\" - -",
+   "2026-12-28T13:55:36.186641Z my-loadbalancer 66.249.66.2:2802 10.0.0.1:80 0.000073 0.001048 0.000057 200 200 0 29 \"GET http://amas-bread.example:80/rye?sort=1 HTTP/1.1\" \"Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)\" - -",
+   "2026-12-28T13:55:36.186641Z my-loadbalancer 203.0.113.9:2803 10.0.0.1:80 0.000073 0.001048 0.000057 200 200 0 29 \"GET http://amas-bread.example:80/rye HTTP/1.1\" \"Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)\" - -",
+   "2026-12-28T13:55:36.186641Z my-loadbalancer 20.15.240.70:2804 10.0.0.1:80 0.000073 0.001048 0.000057 200 200 0 29 \"GET http://amas-bread.example:80/ HTTP/1.1\" \"Mozilla/5.0 (compatible; GPTBot/1.2; +https://openai.com/gptbot)\" - -",
+   "2026-12-28T13:55:36.186641Z my-loadbalancer [2001:4860:4801:10::1]:2805 10.0.0.1:80 0.000073 0.001048 0.000057 301 301 0 29 \"GET http://amas-bread.example:80/cakes HTTP/1.1\" \"Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)\" - -",
+   "2026-12-28T13:55:36.186641Z my-loadbalancer 198.51.100.7:2806 10.0.0.1:80 0.000073 0.001048 0.000057 200 200 0 29 \"GET http://amas-bread.example:80/rye HTTP/1.1\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) Firefox/133.0\" - -",
+   "2026-12-28T13:55:36.186641Z my-loadbalancer 198.51.100.8:2807 10.0.0.1:80 0.000073 0.001048 0.000057 200 200 0 29 \"GET http://amas-bread.example:80/order HTTP/1.1\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) Firefox/133.0\" - -",
+   "hello world"
+  ],
+  "cloudflare": [
+   "{\"ClientIP\": \"66.249.66.1\", \"ClientRequestHost\": \"amas-bread.example\", \"ClientRequestMethod\": \"GET\", \"ClientRequestURI\": \"/rye\", \"EdgeStartTimestamp\": 1798466136000000000, \"EdgeResponseStatus\": 200, \"ClientRequestReferer\": \"-\", \"ClientRequestUserAgent\": \"Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)\", \"CacheResponseStatus\": 0}",
+   "{\"ClientIP\": \"66.249.66.1\", \"ClientRequestHost\": \"amas-bread.example\", \"ClientRequestMethod\": \"GET\", \"ClientRequestURI\": \"/old/page\", \"EdgeStartTimestamp\": 1798466136000000001, \"EdgeResponseStatus\": 404, \"ClientRequestReferer\": \"-\", \"ClientRequestUserAgent\": \"Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)\", \"CacheResponseStatus\": 0}",
+   "{\"ClientIP\": \"66.249.66.2\", \"ClientRequestHost\": \"amas-bread.example\", \"ClientRequestMethod\": \"GET\", \"ClientRequestURI\": \"/rye?sort=1\", \"EdgeStartTimestamp\": 1798466136000000002, \"EdgeResponseStatus\": 200, \"ClientRequestReferer\": \"-\", \"ClientRequestUserAgent\": \"Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)\", \"CacheResponseStatus\": 0}",
+   "{\"ClientIP\": \"203.0.113.9\", \"ClientRequestHost\": \"amas-bread.example\", \"ClientRequestMethod\": \"GET\", \"ClientRequestURI\": \"/rye\", \"EdgeStartTimestamp\": 1798466136000000003, \"EdgeResponseStatus\": 200, \"ClientRequestReferer\": \"-\", \"ClientRequestUserAgent\": \"Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)\", \"CacheResponseStatus\": 0}",
+   "{\"ClientIP\": \"20.15.240.70\", \"ClientRequestHost\": \"amas-bread.example\", \"ClientRequestMethod\": \"GET\", \"ClientRequestURI\": \"/\", \"EdgeStartTimestamp\": 1798466136000000004, \"EdgeResponseStatus\": 200, \"ClientRequestReferer\": \"-\", \"ClientRequestUserAgent\": \"Mozilla/5.0 (compatible; GPTBot/1.2; +https://openai.com/gptbot)\", \"CacheResponseStatus\": 0}",
+   "{\"ClientIP\": \"2001:4860:4801:10::1\", \"ClientRequestHost\": \"amas-bread.example\", \"ClientRequestMethod\": \"GET\", \"ClientRequestURI\": \"/cakes\", \"EdgeStartTimestamp\": 1798466136000000005, \"EdgeResponseStatus\": 301, \"ClientRequestReferer\": \"-\", \"ClientRequestUserAgent\": \"Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)\", \"CacheResponseStatus\": 0}",
+   "{\"ClientIP\": \"198.51.100.7\", \"ClientRequestHost\": \"amas-bread.example\", \"ClientRequestMethod\": \"GET\", \"ClientRequestURI\": \"/rye\", \"EdgeStartTimestamp\": 1798466136000000006, \"EdgeResponseStatus\": 200, \"ClientRequestReferer\": \"https://search.example/?q=Googlebot\", \"ClientRequestUserAgent\": \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) Firefox/133.0\", \"CacheResponseStatus\": 0}",
+   "{\"ClientIP\": \"198.51.100.8\", \"ClientRequestHost\": \"amas-bread.example\", \"ClientRequestMethod\": \"GET\", \"ClientRequestURI\": \"/order\", \"EdgeStartTimestamp\": 1798466136000000007, \"EdgeResponseStatus\": 200, \"ClientRequestReferer\": \"-\", \"ClientRequestUserAgent\": \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) Firefox/133.0\", \"CacheResponseStatus\": 0}",
+   "hello world"
+  ],
+  "cloudflare, day in words": [
+   "{\"EdgeStartTimestamp\": \"2026-12-28T13:55:36Z\", \"ClientRequestUserAgent\": \"Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)\", \"EdgeResponseStatus\": 200, \"ClientRequestURI\": \"/rye\", \"ClientIP\": \"66.249.66.1\"}",
+   "{\"EdgeStartTimestamp\": \"2026-12-28T13:55:36Z\", \"ClientRequestUserAgent\": \"Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)\", \"EdgeResponseStatus\": 404, \"ClientRequestURI\": \"/old/page\", \"ClientIP\": \"66.249.66.1\"}",
+   "{\"EdgeStartTimestamp\": \"2026-12-28T13:55:36Z\", \"ClientRequestUserAgent\": \"Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)\", \"EdgeResponseStatus\": 200, \"ClientRequestURI\": \"/rye?sort=1\", \"ClientIP\": \"66.249.66.2\"}",
+   "{\"EdgeStartTimestamp\": \"2026-12-28T13:55:36Z\", \"ClientRequestUserAgent\": \"Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)\", \"EdgeResponseStatus\": 200, \"ClientRequestURI\": \"/rye\", \"ClientIP\": \"203.0.113.9\"}",
+   "{\"EdgeStartTimestamp\": \"2026-12-28T13:55:36Z\", \"ClientRequestUserAgent\": \"Mozilla/5.0 (compatible; GPTBot/1.2; +https://openai.com/gptbot)\", \"EdgeResponseStatus\": 200, \"ClientRequestURI\": \"/\", \"ClientIP\": \"20.15.240.70\"}",
+   "{\"EdgeStartTimestamp\": \"2026-12-28T13:55:36Z\", \"ClientRequestUserAgent\": \"Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)\", \"EdgeResponseStatus\": 301, \"ClientRequestURI\": \"/cakes\", \"ClientIP\": \"2001:4860:4801:10::1\"}",
+   "{\"EdgeStartTimestamp\": \"2026-12-28T13:55:36Z\", \"ClientRequestUserAgent\": \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) Firefox/133.0\", \"EdgeResponseStatus\": 200, \"ClientRequestURI\": \"/rye\", \"ClientIP\": \"198.51.100.7\"}",
+   "{\"EdgeStartTimestamp\": \"2026-12-28T13:55:36Z\", \"ClientRequestUserAgent\": \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) Firefox/133.0\", \"EdgeResponseStatus\": 200, \"ClientRequestURI\": \"/order\", \"ClientIP\": \"198.51.100.8\"}",
+   "hello world"
+  ],
+  "google cloud": [
+   "{\"insertId\": \"x\", \"timestamp\": \"2026-12-28T13:55:36.1Z\", \"severity\": \"INFO\", \"httpRequest\": {\"requestMethod\": \"GET\", \"requestUrl\": \"https://amas-bread.example/rye\", \"status\": 200, \"userAgent\": \"Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)\", \"remoteIp\": \"66.249.66.1\", \"referer\": \"-\"}}",
+   "{\"insertId\": \"x\", \"timestamp\": \"2026-12-28T13:55:36.1Z\", \"severity\": \"INFO\", \"httpRequest\": {\"requestMethod\": \"GET\", \"requestUrl\": \"https://amas-bread.example/old/page\", \"status\": 404, \"userAgent\": \"Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)\", \"remoteIp\": \"66.249.66.1\", \"referer\": \"-\"}}",
+   "{\"insertId\": \"x\", \"timestamp\": \"2026-12-28T13:55:36.1Z\", \"severity\": \"INFO\", \"httpRequest\": {\"requestMethod\": \"GET\", \"requestUrl\": \"https://amas-bread.example/rye?sort=1\", \"status\": 200, \"userAgent\": \"Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)\", \"remoteIp\": \"66.249.66.2\", \"referer\": \"-\"}}",
+   "{\"insertId\": \"x\", \"timestamp\": \"2026-12-28T13:55:36.1Z\", \"severity\": \"INFO\", \"httpRequest\": {\"requestMethod\": \"GET\", \"requestUrl\": \"https://amas-bread.example/rye\", \"status\": 200, \"userAgent\": \"Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)\", \"remoteIp\": \"203.0.113.9\", \"referer\": \"-\"}}",
+   "{\"insertId\": \"x\", \"timestamp\": \"2026-12-28T13:55:36.1Z\", \"severity\": \"INFO\", \"httpRequest\": {\"requestMethod\": \"GET\", \"requestUrl\": \"https://amas-bread.example/\", \"status\": 200, \"userAgent\": \"Mozilla/5.0 (compatible; GPTBot/1.2; +https://openai.com/gptbot)\", \"remoteIp\": \"20.15.240.70\", \"referer\": \"-\"}}",
+   "{\"insertId\": \"x\", \"timestamp\": \"2026-12-28T13:55:36.1Z\", \"severity\": \"INFO\", \"httpRequest\": {\"requestMethod\": \"GET\", \"requestUrl\": \"https://amas-bread.example/cakes\", \"status\": 301, \"userAgent\": \"Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)\", \"remoteIp\": \"2001:4860:4801:10::1\", \"referer\": \"-\"}}",
+   "{\"insertId\": \"x\", \"timestamp\": \"2026-12-28T13:55:36.1Z\", \"severity\": \"INFO\", \"httpRequest\": {\"requestMethod\": \"GET\", \"requestUrl\": \"https://amas-bread.example/rye\", \"status\": 200, \"userAgent\": \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) Firefox/133.0\", \"remoteIp\": \"198.51.100.7\", \"referer\": \"https://search.example/?q=Googlebot\"}}",
+   "{\"insertId\": \"x\", \"timestamp\": \"2026-12-28T13:55:36.1Z\", \"severity\": \"INFO\", \"httpRequest\": {\"requestMethod\": \"GET\", \"requestUrl\": \"https://amas-bread.example/order\", \"status\": 200, \"userAgent\": \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) Firefox/133.0\", \"remoteIp\": \"198.51.100.8\", \"referer\": \"-\"}}",
+   "hello world"
+  ],
+  "azure": [
+   "{\"time\": \"2026-12-28T13:55:36.1Z\", \"category\": \"FrontdoorAccessLog\", \"properties\": {\"httpMethod\": \"GET\", \"requestUri\": \"https://amas-bread.example:443/rye\", \"clientIp\": \"66.249.66.1\", \"httpStatusCode\": \"200\", \"userAgent\": \"Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)\", \"referer\": \"-\"}}",
+   "{\"time\": \"2026-12-28T13:55:36.1Z\", \"category\": \"FrontdoorAccessLog\", \"properties\": {\"httpMethod\": \"GET\", \"requestUri\": \"https://amas-bread.example:443/old/page\", \"clientIp\": \"66.249.66.1\", \"httpStatusCode\": \"404\", \"userAgent\": \"Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)\", \"referer\": \"-\"}}",
+   "{\"time\": \"2026-12-28T13:55:36.1Z\", \"category\": \"FrontdoorAccessLog\", \"properties\": {\"httpMethod\": \"GET\", \"requestUri\": \"https://amas-bread.example:443/rye?sort=1\", \"clientIp\": \"66.249.66.2\", \"httpStatusCode\": \"200\", \"userAgent\": \"Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)\", \"referer\": \"-\"}}",
+   "{\"time\": \"2026-12-28T13:55:36.1Z\", \"category\": \"FrontdoorAccessLog\", \"properties\": {\"httpMethod\": \"GET\", \"requestUri\": \"https://amas-bread.example:443/rye\", \"clientIp\": \"203.0.113.9\", \"httpStatusCode\": \"200\", \"userAgent\": \"Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)\", \"referer\": \"-\"}}",
+   "{\"time\": \"2026-12-28T13:55:36.1Z\", \"category\": \"FrontdoorAccessLog\", \"properties\": {\"httpMethod\": \"GET\", \"requestUri\": \"https://amas-bread.example:443/\", \"clientIp\": \"20.15.240.70\", \"httpStatusCode\": \"200\", \"userAgent\": \"Mozilla/5.0 (compatible; GPTBot/1.2; +https://openai.com/gptbot)\", \"referer\": \"-\"}}",
+   "{\"time\": \"2026-12-28T13:55:36.1Z\", \"category\": \"FrontdoorAccessLog\", \"properties\": {\"httpMethod\": \"GET\", \"requestUri\": \"https://amas-bread.example:443/cakes\", \"clientIp\": \"2001:4860:4801:10::1\", \"httpStatusCode\": \"301\", \"userAgent\": \"Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)\", \"referer\": \"-\"}}",
+   "{\"time\": \"2026-12-28T13:55:36.1Z\", \"category\": \"FrontdoorAccessLog\", \"properties\": {\"httpMethod\": \"GET\", \"requestUri\": \"https://amas-bread.example:443/rye\", \"clientIp\": \"198.51.100.7\", \"httpStatusCode\": \"200\", \"userAgent\": \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) Firefox/133.0\", \"referer\": \"https://search.example/?q=Googlebot\"}}",
+   "{\"time\": \"2026-12-28T13:55:36.1Z\", \"category\": \"FrontdoorAccessLog\", \"properties\": {\"httpMethod\": \"GET\", \"requestUri\": \"https://amas-bread.example:443/order\", \"clientIp\": \"198.51.100.8\", \"httpStatusCode\": \"200\", \"userAgent\": \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) Firefox/133.0\", \"referer\": \"-\"}}",
+   "hello world"
+  ],
+  "caddy": [
+   "{\"level\": \"info\", \"ts\": 1798466136.52, \"request\": {\"remote_ip\": \"66.249.66.1\", \"client_ip\": \"66.249.66.1\", \"method\": \"GET\", \"host\": \"amas-bread.example\", \"uri\": \"/rye\", \"headers\": {\"User-Agent\": [\"Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)\"], \"Referer\": [\"-\"]}}, \"status\": 200, \"size\": 512}",
+   "{\"level\": \"info\", \"ts\": 1798466136.52, \"request\": {\"remote_ip\": \"66.249.66.1\", \"client_ip\": \"66.249.66.1\", \"method\": \"GET\", \"host\": \"amas-bread.example\", \"uri\": \"/old/page\", \"headers\": {\"User-Agent\": [\"Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)\"], \"Referer\": [\"-\"]}}, \"status\": 404, \"size\": 512}",
+   "{\"level\": \"info\", \"ts\": 1798466136.52, \"request\": {\"remote_ip\": \"66.249.66.2\", \"client_ip\": \"66.249.66.2\", \"method\": \"GET\", \"host\": \"amas-bread.example\", \"uri\": \"/rye?sort=1\", \"headers\": {\"User-Agent\": [\"Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)\"], \"Referer\": [\"-\"]}}, \"status\": 200, \"size\": 512}",
+   "{\"level\": \"info\", \"ts\": 1798466136.52, \"request\": {\"remote_ip\": \"203.0.113.9\", \"client_ip\": \"203.0.113.9\", \"method\": \"GET\", \"host\": \"amas-bread.example\", \"uri\": \"/rye\", \"headers\": {\"User-Agent\": [\"Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)\"], \"Referer\": [\"-\"]}}, \"status\": 200, \"size\": 512}",
+   "{\"level\": \"info\", \"ts\": 1798466136.52, \"request\": {\"remote_ip\": \"20.15.240.70\", \"client_ip\": \"20.15.240.70\", \"method\": \"GET\", \"host\": \"amas-bread.example\", \"uri\": \"/\", \"headers\": {\"User-Agent\": [\"Mozilla/5.0 (compatible; GPTBot/1.2; +https://openai.com/gptbot)\"], \"Referer\": [\"-\"]}}, \"status\": 200, \"size\": 512}",
+   "{\"level\": \"info\", \"ts\": 1798466136.52, \"request\": {\"remote_ip\": \"2001:4860:4801:10::1\", \"client_ip\": \"2001:4860:4801:10::1\", \"method\": \"GET\", \"host\": \"amas-bread.example\", \"uri\": \"/cakes\", \"headers\": {\"User-Agent\": [\"Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)\"], \"Referer\": [\"-\"]}}, \"status\": 301, \"size\": 512}",
+   "{\"level\": \"info\", \"ts\": 1798466136.52, \"request\": {\"remote_ip\": \"198.51.100.7\", \"client_ip\": \"198.51.100.7\", \"method\": \"GET\", \"host\": \"amas-bread.example\", \"uri\": \"/rye\", \"headers\": {\"User-Agent\": [\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) Firefox/133.0\"], \"Referer\": [\"https://search.example/?q=Googlebot\"]}}, \"status\": 200, \"size\": 512}",
+   "{\"level\": \"info\", \"ts\": 1798466136.52, \"request\": {\"remote_ip\": \"198.51.100.8\", \"client_ip\": \"198.51.100.8\", \"method\": \"GET\", \"host\": \"amas-bread.example\", \"uri\": \"/order\", \"headers\": {\"User-Agent\": [\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) Firefox/133.0\"], \"Referer\": [\"-\"]}}, \"status\": 200, \"size\": 512}",
+   "hello world"
+  ],
+  "traefik": [
+   "{\"ClientHost\": \"66.249.66.1\", \"DownstreamStatus\": 200, \"RequestMethod\": \"GET\", \"RequestPath\": \"/rye\", \"StartUTC\": \"2026-12-28T13:55:36.1Z\", \"request_User-Agent\": \"Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)\", \"time\": \"2026-12-28T13:55:37Z\"}",
+   "{\"ClientHost\": \"66.249.66.1\", \"DownstreamStatus\": 404, \"RequestMethod\": \"GET\", \"RequestPath\": \"/old/page\", \"StartUTC\": \"2026-12-28T13:55:36.1Z\", \"request_User-Agent\": \"Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)\", \"time\": \"2026-12-28T13:55:37Z\"}",
+   "{\"ClientHost\": \"66.249.66.2\", \"DownstreamStatus\": 200, \"RequestMethod\": \"GET\", \"RequestPath\": \"/rye?sort=1\", \"StartUTC\": \"2026-12-28T13:55:36.1Z\", \"request_User-Agent\": \"Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)\", \"time\": \"2026-12-28T13:55:37Z\"}",
+   "{\"ClientHost\": \"203.0.113.9\", \"DownstreamStatus\": 200, \"RequestMethod\": \"GET\", \"RequestPath\": \"/rye\", \"StartUTC\": \"2026-12-28T13:55:36.1Z\", \"request_User-Agent\": \"Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)\", \"time\": \"2026-12-28T13:55:37Z\"}",
+   "{\"ClientHost\": \"20.15.240.70\", \"DownstreamStatus\": 200, \"RequestMethod\": \"GET\", \"RequestPath\": \"/\", \"StartUTC\": \"2026-12-28T13:55:36.1Z\", \"request_User-Agent\": \"Mozilla/5.0 (compatible; GPTBot/1.2; +https://openai.com/gptbot)\", \"time\": \"2026-12-28T13:55:37Z\"}",
+   "{\"ClientHost\": \"2001:4860:4801:10::1\", \"DownstreamStatus\": 301, \"RequestMethod\": \"GET\", \"RequestPath\": \"/cakes\", \"StartUTC\": \"2026-12-28T13:55:36.1Z\", \"request_User-Agent\": \"Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)\", \"time\": \"2026-12-28T13:55:37Z\"}",
+   "{\"ClientHost\": \"198.51.100.7\", \"DownstreamStatus\": 200, \"RequestMethod\": \"GET\", \"RequestPath\": \"/rye\", \"StartUTC\": \"2026-12-28T13:55:36.1Z\", \"request_User-Agent\": \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) Firefox/133.0\", \"time\": \"2026-12-28T13:55:37Z\"}",
+   "{\"ClientHost\": \"198.51.100.8\", \"DownstreamStatus\": 200, \"RequestMethod\": \"GET\", \"RequestPath\": \"/order\", \"StartUTC\": \"2026-12-28T13:55:36.1Z\", \"request_User-Agent\": \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) Firefox/133.0\", \"time\": \"2026-12-28T13:55:37Z\"}",
+   "hello world"
+  ],
+  "nginx json": [
+   "{\"time_iso8601\": \"2026-12-28T13:55:36+00:00\", \"remote_addr\": \"66.249.66.1\", \"request\": \"GET /rye HTTP/2.0\", \"status\": \"200\", \"http_user_agent\": \"Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)\"}",
+   "{\"time_iso8601\": \"2026-12-28T13:55:36+00:00\", \"remote_addr\": \"66.249.66.1\", \"request\": \"GET /old/page HTTP/2.0\", \"status\": \"404\", \"http_user_agent\": \"Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)\"}",
+   "{\"time_iso8601\": \"2026-12-28T13:55:36+00:00\", \"remote_addr\": \"66.249.66.2\", \"request\": \"GET /rye?sort=1 HTTP/2.0\", \"status\": \"200\", \"http_user_agent\": \"Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)\"}",
+   "{\"time_iso8601\": \"2026-12-28T13:55:36+00:00\", \"remote_addr\": \"203.0.113.9\", \"request\": \"GET /rye HTTP/2.0\", \"status\": \"200\", \"http_user_agent\": \"Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)\"}",
+   "{\"time_iso8601\": \"2026-12-28T13:55:36+00:00\", \"remote_addr\": \"20.15.240.70\", \"request\": \"GET / HTTP/2.0\", \"status\": \"200\", \"http_user_agent\": \"Mozilla/5.0 (compatible; GPTBot/1.2; +https://openai.com/gptbot)\"}",
+   "{\"time_iso8601\": \"2026-12-28T13:55:36+00:00\", \"remote_addr\": \"2001:4860:4801:10::1\", \"request\": \"GET /cakes HTTP/2.0\", \"status\": \"301\", \"http_user_agent\": \"Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)\"}",
+   "{\"time_iso8601\": \"2026-12-28T13:55:36+00:00\", \"remote_addr\": \"198.51.100.7\", \"request\": \"GET /rye HTTP/2.0\", \"status\": \"200\", \"http_user_agent\": \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) Firefox/133.0\"}",
+   "{\"time_iso8601\": \"2026-12-28T13:55:36+00:00\", \"remote_addr\": \"198.51.100.8\", \"request\": \"GET /order HTTP/2.0\", \"status\": \"200\", \"http_user_agent\": \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) Firefox/133.0\"}",
+   "hello world"
+  ]
+ }
+}

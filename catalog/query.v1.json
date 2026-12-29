@@ -273,6 +273,14 @@
    "PerplexityBot": "https://www.perplexity.ai/perplexitybot.json",
    "CCBot": "https://index.commoncrawl.org/ccbot.json"
   },
+  "json": {
+   "agent": ["clientrequestuseragent", "cs(user-agent)", "http_user_agent", "useragent", "user_agent", "user-agent", "request_user-agent", "agent"],
+   "status": ["edgeresponsestatus", "sc-status", "httpstatuscode", "httpstatus", "downstreamstatus", "response_status", "elb_status_code", "statuscode", "status_code", "status"],
+   "path": ["clientrequesturi", "cs-uri-stem", "requesturi", "request_uri", "requesturl", "requestpath", "request_line", "uri", "url", "path", "request"],
+   "query": ["cs-uri-query", "querystring", "query_string"],
+   "ip": ["clientip", "c-ip", "remote_addr", "remoteip", "client_ip", "clienthost", "remote_ip", "ip"],
+   "time": ["edgestarttimestamp", "date", "timestamp", "startutc", "time_iso8601", "@timestamp", "datetime", "time", "msec", "ts"]
+  },
   "batch_bytes": 5000000,
   "batch_open_bytes": 50000000,
   "line_letters": 20000,

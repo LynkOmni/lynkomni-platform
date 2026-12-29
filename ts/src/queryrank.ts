@@ -104,17 +104,52 @@ export class QyRanges {
   has(ip: string): boolean { const a = qyIp4(ip); if (a !== null) { let l = 0, h = this.v4.length - 1; while (l <= h) { const m = (l + h) >> 1, r = this.v4[m]!; if (a < r[0]) h = m - 1; else if (a > r[1]) l = m + 1; else return true; } return false; } const b = qyIp6(ip); return b !== null && this.v6.some(([f, t]) => b >= f && b <= t); }
 }
 export interface QyLogSum { lines: number; broken: number; people: number; robots: Record<string, { /** Counted by name only, because the owner's address ranges were not at hand. */ unchecked: number; real: number; fake: number; wasted: Record<string, number>; pages: Record<string, number> }> }
+export interface QyLogVisit { ip: string; day: string | null; path: string; extra: boolean; status: number; agent: string }
+const QL_MONTHS = "JanFebMarAprMayJunJulAugSepOctNovDec", QL_WHEN = /\[?(\d{2})\/([A-Z][a-z]{2})\/(\d{4})/, QL_BALANCER = /^(?:(?:https?|h2|grpcs|wss?) )?(\d{4}-\d{2}-\d{2})T\S+ \S+ (\S+) /, QL_V4 = /^\d{1,3}(?:\.\d{1,3}){3}$/, QL_V6 = /^(?=(?:[^:]*:){2})[0-9A-Fa-f:.]+$/;
+const qlIsIp = (x: string): boolean => QL_V4.test(x) || QL_V6.test(x), qlMonth = (m: RegExpExecArray | null): string | null => { const n = m ? QL_MONTHS.indexOf(m[2]!) : -1; return n < 0 || n % 3 ? null : `${m![3]}-${String(n / 3 + 1).padStart(2, "0")}-${m![1]}`; };
+const qlDay = (x: unknown): string | null => { if (x === undefined) return null; const v = String(x); if (/^\d{9,19}(\.\d+)?$/.test(v)) { const n = Number(v.split(".")[0]!); return new Date(Math.floor(n / (n > 1e17 ? 1e9 : n > 1e14 ? 1e6 : n > 1e11 ? 1e3 : 1)) * 1000).toISOString().slice(0, 10); } return /^\d{4}-\d{2}-\d{2}/.test(v) ? v.slice(0, 10) : qlMonth(QL_WHEN.exec(v)); };
+/** ask: a path, an address, or the whole first line of a request. */
+function qlVisit(ip: string, day: string | null, ask: string, query: unknown, status: string, agent: string): QyLogVisit | null {
+  if (!/^\d{3}$/.test(status)) return null; const p = ask.split(" "), path = (p.length > 1 && /^[A-Z]{3,20}$/.test(p[0]!) ? p[1]! : p[0]!).replace(/^[a-zA-Z][a-zA-Z0-9+.-]*:\/\/[^/?#]*/, "") || "/"; let at = ip.replace(/^(\d{1,3}(?:\.\d{1,3}){3}):\d+$/, "$1"); if (/^::ffff:.*\./i.test(at)) at = at.slice(7);
+  for (let i = 0; i < 2 && agent.includes("%"); i++) try { agent = decodeURIComponent(agent); } catch { break; }                             // CloudFront writes it encoded, in older files twice
+  return { ip: at, day, path: path.split("?")[0]!, extra: path.includes("?") || !(query === undefined || query === "" || query === "-"), status: Number(status), agent };
+}
+/** One line of a server's log in the forms servers write, recognised by themselves; the same reading as services/query_logs.py LogForm, both held to
+ *  contract/vectors/query-logs.v1.json: Apache and nginx, W3C with its #Fields line (IIS, CloudFront), AWS load balancers, one JSON object on a line. */
+export class QyLogForm {
+  private fields: string[] | null = null; private day: string | null = null;
+  /** null when it cannot be read, false for a line that is no visit. */
+  read(line: string): QyLogVisit | null | false {
+    const s = line.trim(); if (s.startsWith("#")) { const i = s.indexOf(":"), k = s.slice(1, i), v = s.slice(i + 1).trim(); if (k === "Fields") this.fields = v.toLowerCase().split(/\s+/); else if (k === "Date") this.day = v.slice(0, 10); return false; }
+    if (/^[[, ]*\{/.test(s)) return this.json(s.replace(/^[[, ]+/, "").replace(/[\], ]+$/, "")); if (this.fields) return this.w3c(s, this.fields);
+    const q = [...s.matchAll(/"((?:[^"\\]|\\.)*)"/g)]; if (q.length < 2) return null; const head = s.slice(0, q[0]!.index), m = QL_BALANCER.exec(s), t = head.trim().split(/\s+/);
+    if (m && m[0].length <= head.length) return qlVisit(m[2]!.replace(/:\d+$/, "").replace(/^\[|\]$/g, ""), m[1]!, q[0]![1]!, undefined, t.length > 8 ? t[t.length - 4]! : "", q[1]![1]!);
+    if (!t[0]) return null; return qlVisit(t[1] && !qlIsIp(t[0]) && qlIsIp(t[1]) ? t[1] : t[0], qlMonth(QL_WHEN.exec(head)), q[0]![1]!, undefined, s.slice(q[0]!.index + q[0]![0].length).trim().split(/\s+/)[0]!, (q[2] ?? q[1]!)[1]!);
+  }
+  private w3c(s: string, f: string[]): QyLogVisit | null {
+    const v = s.split(s.includes("\t") ? "\t" : " "), at = (n: string): string | undefined => { const i = f.indexOf(n); return i < 0 ? undefined : v[i]; }, path = at("cs-uri-stem") ?? at("cs-uri"), agent = at("cs(user-agent)");
+    return v.length < f.length || path === undefined || agent === undefined ? null : qlVisit(at("c-ip") ?? "", at("date") ?? this.day, path, at("cs-uri-query"), at("sc-status") ?? "", agent.replaceAll("+", " "));
+  }
+  private json(s: string): QyLogVisit | null {
+    let x: unknown; try { x = JSON.parse(s); } catch { return null; } const flat = new Map<string, string | number>(); let todo: unknown[] = [x];
+    for (let i = 0; i < 4; i++) { const nxt: unknown[] = []; for (const d of todo) if (d && typeof d === "object" && !Array.isArray(d)) for (const [k, w] of Object.entries(d)) { const v: unknown = Array.isArray(w) && w.length ? w[0] : w; if (v && typeof v === "object" && !Array.isArray(v)) nxt.push(v); else if ((typeof v === "string" || typeof v === "number") && !flat.has(k.toLowerCase())) flat.set(k.toLowerCase(), v); } todo = nxt; }
+    const J = QUERY_REG.logs.json, g = (l: readonly string[]): string | number | undefined => { const n = l.find((y) => flat.has(y)); return n === undefined ? undefined : flat.get(n); }, agent = g(J.agent), path = g(J.path), status = g(J.status);
+    return agent === undefined || path === undefined || status === undefined ? null : qlVisit(String(g(J.ip) ?? ""), qlDay(g(J.time)), String(path), g(J.query), String(status), String(agent));
+  }
+}
 /** Reads a server's log line by line and keeps totals only: no visitor's address stays. */
 export class QyLogReader {
-  sum: QyLogSum = { lines: 0, broken: 0, people: 0, robots: {} }; private waste = new Set<number>(QUERY_REG.logs.waste_status); private known = new Map<string, boolean>();
-  constructor(private robots: { name: string; ranges: QyRanges | null }[]) { for (const r of robots) this.sum.robots[r.name] = { unchecked: 0, real: 0, fake: 0, wasted: {}, pages: {} }; }
+  sum: QyLogSum = { lines: 0, broken: 0, people: 0, robots: {} }; private waste = new Set<number>(QUERY_REG.logs.waste_status); private known = new Map<string, boolean>(); private form = new QyLogForm(); private names: RegExp;
+  constructor(private robots: { name: string; ranges: QyRanges | null }[]) { this.names = new RegExp(robots.map((r) => r.name).join("|") || "(?!)"); for (const r of robots) this.sum.robots[r.name] = { unchecked: 0, real: 0, fake: 0, wasted: {}, pages: {} }; }
   line(s: string): void {
-    this.sum.lines++; const a = s.indexOf(" "), q = s.indexOf("\""), q2 = s.indexOf("\"", q + 1), last = s.lastIndexOf("\""), ua = s.lastIndexOf("\"", last - 1); if (a < 1 || q < 0 || q2 < 0 || ua <= q2) { this.sum.broken++; return; }
-    const who = s.slice(ua + 1, last), r = this.robots.find((x) => who.includes(x.name)); if (!r) { this.sum.people++; return; }
-    const ip = s.slice(0, a), o = this.sum.robots[r.name]!, k = `${r.name} ${ip}`; let real = this.known.get(k); if (r.ranges === null) real = true; else if (real === undefined) { real = r.ranges.has(ip); if (this.known.size > 100_000) this.known.clear(); this.known.set(k, real); }
+    // most lines are people's: a line in the most common form without a robot's name anywhere needs no closer look
+    if (s.charCodeAt(s.length - 1) === 34 && s.charCodeAt(0) !== 123 && s.includes("] \"") && !this.names.test(s)) { this.sum.lines++; this.sum.people++; return; }
+    const v = this.form.read(s); if (v === false) return; this.sum.lines++; if (!v) { this.sum.broken++; return; }
+    const r = this.robots.find((x) => v.agent.includes(x.name)); if (!r) { this.sum.people++; return; }
+    const ip = v.ip, o = this.sum.robots[r.name]!, k = `${r.name} ${ip}`; let real = this.known.get(k); if (r.ranges === null) real = true; else if (real === undefined) { real = r.ranges.has(ip); if (this.known.size > 100_000) this.known.clear(); this.known.set(k, real); }
     if (!real) { o.fake++; return; } if (r.ranges) o.real++; else o.unchecked++;
-    const p1 = s.indexOf(" ", q), p2 = s.indexOf(" ", p1 + 1), path = s.slice(p1 + 1, p2 < 0 || p2 > q2 ? q2 : p2), status = Number(s.slice(q2 + 2, q2 + 5)), why = this.waste.has(status) ? ["status_", status].join("") : path.includes("?") ? "address_with_extras" : null;
-    if (why) o.wasted[why] = (o.wasted[why] ?? 0) + 1; const top = path.split("?")[0]!.split("/")[1] ?? "", part = `/${top}`; if (part in o.pages || Object.keys(o.pages).length < 200) o.pages[part] = (o.pages[part] ?? 0) + 1;
+    const why = this.waste.has(v.status) ? ["status_", v.status].join("") : v.extra ? "address_with_extras" : null;
+    if (why) o.wasted[why] = (o.wasted[why] ?? 0) + 1; const part = `/${v.path.split("/")[1] ?? ""}`; if (part in o.pages || Object.keys(o.pages).length < 200) o.pages[part] = (o.pages[part] ?? 0) + 1;
   }
 }
 /** Logs are read in parts on many machines; the parts add up to the whole. */

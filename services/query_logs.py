@@ -4,8 +4,11 @@ line of the log is kept. The rules of reading are the same as QyLogReader in ts/
 import datetime as dt
 import hashlib
 import ipaddress
+import json
 import re
 import secrets
+import urllib.parse
+import zlib
 
 from core.secrethash import lookup_digest
 from services import query as Q
@@ -13,7 +16,99 @@ from services.query_keep import _today
 
 L = Q.REG["logs"]
 MONTHS = {m: i + 1 for i, m in enumerate("Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split())}
-LINE = re.compile(r'(\S+) [^"]*?(?:\[(\d{2})/([A-Z][a-z]{2})/(\d{4})[^\]]*\] )?"([^"]*)" (\d{3}) .*"([^"]*)"\s*$')
+QUOTED = re.compile(r'"((?:[^"\\]|\\.)*)"')
+WHEN = re.compile(r"\[?(\d{2})/([A-Z][a-z]{2})/(\d{4})")
+BALANCER = re.compile(r"(?:(?:https?|h2|grpcs|wss?) )?(\d{4}-\d{2}-\d{2})T\S+ \S+ (\S+) ")
+V4, V6 = re.compile(r"\d{1,3}(?:\.\d{1,3}){3}\Z"), re.compile(r"(?=(?:[^:]*:){2})[0-9A-Fa-f:.]+\Z")
+
+
+class LogForm:
+    """One line of a server's log in the forms servers write, recognised by themselves: Apache and nginx (combined, with or without more fields
+    behind it, and with the host in front), W3C with its #Fields line (IIS, CloudFront), AWS load balancers, and one JSON object on a line
+    (Cloudflare and others). The same reading as ts/src/queryrank.ts qyLogLine; both are held to contract/vectors/query-logs.v1.json."""
+    def __init__(s): s.fields, s.day = None, None
+
+    def read(s, raw):
+        """{ip, day, path, extra, status, agent}; None when it cannot be read, False for a line that is no visit."""
+        raw = raw.strip("\r\n ")
+        if raw.startswith("#"):
+            k, _, v = raw[1:].partition(":")
+            if k == "Fields": s.fields = v.lower().split()
+            elif k == "Date": s.day = v.strip()[:10]
+            return False
+        if raw.lstrip("[, ").startswith("{"): return s._json(raw.lstrip("[, ").rstrip("], "))
+        if s.fields: return s._w3c(raw)
+        q = [m for m in QUOTED.finditer(raw)]
+        if len(q) < 2: return None
+        head, m = raw[:q[0].start()], BALANCER.match(raw)
+        if m and m.end() <= len(head):
+            t = head.split(); return _visit(re.sub(r":\d+$", "", m[2]).strip("[]"), m[1], q[0][1], None, t[-4] if len(t) > 8 else "", q[1][1])
+        t = head.split(); w = WHEN.search(head); after = raw[q[0].end():].split(None, 1)
+        if not t: return None
+        ip = t[1] if len(t) > 1 and not _is_ip(t[0]) and _is_ip(t[1]) else t[0]
+        return _visit(ip, _month(w), q[0][1], None, after[0] if after else "", (q[2] if len(q) > 2 else q[1])[1])
+
+    def _w3c(s, raw):
+        v = raw.split("\t") if "\t" in raw else raw.split(" ")
+        if len(v) < len(s.fields): return None
+        x = dict(zip(s.fields, v)); path = x.get("cs-uri-stem", x.get("cs-uri"))
+        if path is None or "cs(user-agent)" not in x: return None
+        return _visit(x.get("c-ip", ""), x.get("date", s.day), path, x.get("cs-uri-query"), x.get("sc-status", ""), x["cs(user-agent)"].replace("+", " "))
+
+    def _json(s, raw):
+        try: x = json.loads(raw)
+        except ValueError: return None
+        flat, todo = {}, [x]
+        for _ in range(4):
+            nxt = []
+            for d in todo:
+                for k, v in d.items() if isinstance(d, dict) else ():
+                    if isinstance(v, list) and v: v = v[0]
+                    if isinstance(v, dict): nxt.append(v)
+                    elif isinstance(v, (str, int, float)) and not isinstance(v, bool): flat.setdefault(k.lower(), v)
+            todo = nxt
+        g = {k: next((flat[n] for n in l if n in flat), None) for k, l in L["json"].items()}
+        if g["agent"] is None or g["path"] is None or g["status"] is None: return None
+        return _visit(str(g["ip"] or ""), _json_day(g["time"]), str(g["path"]), g["query"], str(g["status"]), str(g["agent"]))
+
+
+def _is_ip(x): return bool(V4.match(x) or V6.match(x))
+
+
+def _month(m):
+    if not m or m[2] not in MONTHS: return None
+    return f"{m[3]}-{MONTHS[m[2]]:02d}-{m[1]}"
+
+
+def _json_day(v):
+    if v is None: return None
+    v = str(v)
+    if re.fullmatch(r"\d{9,19}(\.\d+)?", v):
+        n = int(v.split(".")[0]); n //= 10 ** 9 if n > 10 ** 17 else 10 ** 6 if n > 10 ** 14 else 1000 if n > 10 ** 11 else 1
+        return dt.datetime.fromtimestamp(n, dt.timezone.utc).date().isoformat()
+    return v[:10] if re.match(r"\d{4}-\d{2}-\d{2}", v) else _month(WHEN.match(v))
+
+
+def _visit(ip, day, ask, query, status, agent):
+    """ask: a path, an address, or the whole first line of a request."""
+    if not re.fullmatch(r"\d{3}", status): return None
+    p = ask.split(" "); path = p[1] if len(p) > 1 and re.fullmatch(r"[A-Z]{3,20}", p[0]) else p[0]
+    path = re.sub(r"^[a-zA-Z][a-zA-Z0-9+.-]*://[^/?#]*", "", path) or "/"
+    ip = re.sub(r"^(\d{1,3}(?:\.\d{1,3}){3}):\d+$", r"\1", ip)
+    for _ in range(2): agent = urllib.parse.unquote(agent) if "%" in agent else agent             # CloudFront writes it encoded, in older files twice
+    return {"ip": ip[7:] if ip.lower().startswith("::ffff:") and "." in ip else ip, "day": day, "path": path.split("?")[0], "extra": "?" in path or query not in (None, "", "-"), "status": int(status), "agent": agent}
+
+
+def _open(body, how, most):
+    """Unpacked up to the limit, also when a packed file comes without saying so, and when several were put behind one another."""
+    if how not in ("gzip", "x-gzip") and body[:2] != b"\x1f\x8b": return Q._unpack(body, how, most)
+    out = b""
+    while body[:2] == b"\x1f\x8b" and len(out) < most:
+        d = zlib.decompressobj(31)
+        try: out += d.decompress(body, most - len(out))
+        except zlib.error: break
+        body = d.unused_data.lstrip(b"\0")
+    return out
 
 
 class QueryLogs:
@@ -48,25 +143,24 @@ class QueryLogs:
         r = s.db.execute("select owner, site from qy_log_key where digest=?", (lookup_digest(str(key)),)).fetchone() if key else None
         if not r: return None
         if len(body) > L["batch_bytes"]: raise ValueError("too_big")
-        t, text = Q._now(now), Q._unpack(body, how, L["batch_open_bytes"] + 1)
+        t, text = Q._now(now), _open(body, how, L["batch_open_bytes"] + 1)
         if len(text) > L["batch_open_bytes"]: raise ValueError("too_big")
         mark = hashlib.sha256(text).hexdigest()
         if s.db.execute("select 1 from qy_log_seen where owner=? and site=? and print=?", (*r, mark)).fetchone(): return {"lines": 0, "robots": 0}
         nets = {n: [ipaddress.ip_network(x) for x in l] for n, l in s.q.see.robots(t).items()}
         today, known, sums, lines = dt.date.fromisoformat(_today(t)), {}, {}, 0
-        for raw in text.decode("utf-8", "replace").splitlines():
-            m = LINE.match(raw[:L["line_letters"]]) if raw else None
-            if not m: continue
-            lines += 1
-            ip, d, mon, y, ask, status, who = m.groups()
-            robot = next((n for n in L["names"] if n in who), None)
+        form = LogForm()
+        for raw in text.decode("utf-8", "replace").split("\n"):
+            x = form.read(raw[:L["line_letters"]]) if raw.strip() else False
+            if not x: continue
+            lines += 1; ip, path = x["ip"], x["path"]
+            robot = next((n for n in L["names"] if n in x["agent"]), None)
             if not robot: continue
             if (robot, ip) not in known: known[robot, ip] = _kind(ip, nets.get(robot))
-            try: day = dt.date(int(y), MONTHS[mon], int(d)) if d else today
-            except (KeyError, ValueError): day = today
+            try: day = dt.date.fromisoformat(x["day"]) if x["day"] else today
+            except ValueError: day = today
             if not today - dt.timedelta(days=L["days_back"]) <= day <= today + dt.timedelta(days=1): continue           # an old log is a file for the screen, not a live line
-            path = (ask.split(" ") + [""])[1]
-            k = (min(day, today).isoformat(), robot, "/" + "/".join(path.split("?")[0].split("/")[1:2])[:100], known[robot, ip], int(int(status) in L["waste_status"] or "?" in path))
+            k = (min(day, today).isoformat(), robot, "/" + "/".join(path.split("/")[1:2])[:100], known[robot, ip], int(x["status"] in L["waste_status"] or x["extra"]))
             sums[k] = sums.get(k, 0) + 1
         for (day, robot, part, kind, waste), n in sums.items():
             have = {p for p, in s.db.execute("select distinct part from qy_robot_day where owner=? and site=? and day=? and robot=?", (*r, day, robot))}
