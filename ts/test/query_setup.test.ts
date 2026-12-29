@@ -428,6 +428,12 @@ test("all files of the pages, heaviest first, by kind, and in the file to take a
 test("own pages that assistants point to stand with their questions, the shut one said so", () => {
   const { v } = make(); v.act("go:answers"); const h = v.draw(), sec = v.doc("en", "ltr")!.sections.find((x) => x.heading === W["qy_ai_own"]!)!; assert.ok(h.includes(`${W["qy_ai_own"]!}</h2>`)); assert.equal(sec.lines!.length, 3); assert.ok(sec.lines![1]!.includes(W["qy_ai_shut"]!) && !sec.lines![0]!.includes(W["qy_ai_shut"]!));
 });
+test("a website with its subdomains: figures together, one added and all checked with a tap", () => {
+  const { v, w } = make(), sec = () => v.doc("en", "ltr")!.sections.find((x) => x.heading === W["qy_kn"]!)!; v.act("go:site"); const h = v.draw(); assert.ok(h.includes(`${W["qy_kn"]!}</h2>`) && h.includes("Pages read: 45. Visits: 1470. To fix: 12.")); assert.equal(sec().lines!.length, 3);
+  const f = w.kin!.found[0]!.host; v.act(`kinadd:${f}`); assert.equal(v.note!.ok, true, v.note!.text); assert.ok(w.live.sites.has(f)); assert.ok(sec().lines![0]!.includes(W["qy_no_data"]!), "one that was never read makes the sum unknown, not smaller"); assert.ok(!v.draw().includes(`kinadd:${f}`));
+  const asked: string[] = []; (w.live as unknown as { doors: { check: (x: string) => boolean } }).doors.check = (x) => { asked.push(x); return true; }; w.live.sites.set(`shop.${w.site}`, { ...w.live.sites.get(f)!, id: `shop.${w.site}` }); v.act("kincheck"); assert.deepEqual(asked.sort(), [f, w.site, `shop.${w.site}`].sort());
+  w.kin = null; assert.ok(!v.draw().includes(W["qy_kn"]!));
+});
 test("a report for every week names its seven days, and a check goes as deep as chosen", () => {
   const { v, w } = make(), q = w.live; v.f["rpfor"] = "Week"; v.act("keepweekly"); assert.deepEqual(q.sheets(w.site).find((x) => x.name === "Week")!.weekly, true); assert.match(v.draw(), /Week<\/b><span>Every week/); const d = w.drafts.find((x) => x.kind === "own_report")!; d.month = "2027-01-03"; v.page = "approve"; assert.match(v.draw(), /2026-12-28 – 2027-01-03/); v.act(`dropen:${d.id}`); assert.match(v.draw(), /2026-12-28 – 2027-01-03/);
   v.page = "site"; v.act("crmoreon"); assert.match(v.draw(), /id="qin-crdeep"/); v.f["crdeep"] = "3"; v.act("scope"); assert.equal(q.scope(w.site).deep, 3); assert.equal(LiveQuery.load(q.dump("Ama", w.site), w.site, () => 1).scope(w.site).deep, 3); v.draw(); v.f["crdeep"] = ""; v.act("scope"); assert.equal(q.scope(w.site).deep, null);

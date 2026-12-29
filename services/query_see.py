@@ -221,6 +221,22 @@ class QuerySee:
             out.append({"site": site, "health": r[0] if r else None, "visits": seen(day(27), day(0)), "before": seen(day(55), day(28)), "up": up, "down": down})
         return out
 
+    def kin(s, owner, site, names, today):
+        """A website with its subdomains (shop.example.com beside example.com): the business's own ones with their figures, and those its pages
+        link to that nobody added yet. Each stays a website of its own, so /menu on two of them is never mixed up. None when there are none."""
+        mine = sorted(names); base = min((x for x in mine if x == site or site.endswith("." + x)), key=len, default=site); one = lambda sql, *a: s.db.execute(sql, a).fetchone()[0]
+        l = [x for x in mine if x == base or x.endswith("." + base)]; day = lambda n: (dt.date.fromisoformat(today) - dt.timedelta(days=n)).isoformat(); found = {}
+        for x in l:
+            for a, n in s.db.execute("select address, n from qy_file where owner=? and site=? and kind='out' and n>0", (owner, x)):
+                h = s.q.host_of(a)
+                if h and h.endswith("." + base) and h not in s.q.sites(owner): found[h] = max(found.get(h, 0), n)
+        if len(l) < 2 and not found: return None
+        out = []
+        for x in sorted(l, key=lambda x: (x != base, x)):
+            read = one("select count(*) from qy_page where owner=? and site=? and json_extract(answer,'$.status')=200", owner, x)
+            out.append({"site": x, "pages": read or None, "visits": one("select sum(visits) from qy_visit where owner=? and site=? and day between ? and ?", owner, x, day(27), day(0)), "fix": one("select count(*) from qy_found where owner=? and site=? and state='open'", owner, x) if read else None})
+        return {"base": base, "sites": out, "found": [{"host": h, "pages": n} for h, n in sorted(found.items(), key=lambda x: (-x[1], x[0]))[:20]]}
+
     def _updown(s, owner, site, limit, before):
         up = down = 0
         for w, in s.db.execute("select word from qy_word where owner=? and site=?", (owner, site)).fetchall():

@@ -51,6 +51,7 @@ def full():
     for i in range(120): q.check.step(T + i * 20)
     go("listing", address="https://food-map.example/ama"); go("fix", who="Keza", role="staff", page=F + "rye", check="description", before="", after="Rye bread baked every morning in Kigali. Order before nine."); q.site.propose("m", T); q.site.day("m", T)
     for i in range(20): q.check.step(T + 4000 + i * 20)
+    q.db.execute("insert into qy_file(owner, site, kind, address, status, seen_at, n, pages) values('m',?,'out','https://blog.ama-cafe.example/',200,?,2,?)", (S, T, json.dumps([F])))
     from services.query_partners import SandboxSearchUpdates
     q.rivals.updates = SandboxSearchUpdates({"id": "s", "name": "Sample core update", "begin": "2026-12-01", "end": None}); q.rivals.engine(T)
     go("home", cards=["sites", "three", "health", "goals", "fell", "news", "ask", "notes", "report", "web"]); go("writing", word="rye bread", month="2027-02", page=""); go("bunch", name="Bread", begins=["/rye", "/bread"]); go("view", list="words", name="Cakes", set={"fifind": "cake"})

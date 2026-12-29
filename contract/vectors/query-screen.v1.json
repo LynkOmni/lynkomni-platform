@@ -1827,6 +1827,23 @@
       "end": null
      }
     ],
+    "kin": {
+     "base": "ama-cafe.example",
+     "sites": [
+      {
+       "site": "ama-cafe.example",
+       "pages": 3,
+       "visits": 21,
+       "fix": 73
+      }
+     ],
+     "found": [
+      {
+       "host": "blog.ama-cafe.example",
+       "pages": 2
+      }
+     ]
+    },
     "web": {
      "alike": null,
      "servers": {
@@ -3735,6 +3752,7 @@
       "end": null
      }
     ],
+    "kin": null,
     "web": {
      "alike": null,
      "servers": {
@@ -4370,6 +4388,7 @@
     "inside": [],
     "own_changes": [],
     "engine_days": [],
+    "kin": null,
     "web": null,
     "chances": {
      "clash": [],

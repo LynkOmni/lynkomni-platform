@@ -23,6 +23,16 @@ class See(unittest.TestCase):
     def go(self, kind, role="owner", **d):
         self.n += 1; r = self.q.keep.apply("m", "Ama", role, "phone", [{"seq": self.n, "at": T, "kind": kind, "data": {"site": S, **d}}], T)[0]; return r["why"] or r["state"]
 
+    def test_a_website_with_its_subdomains(self):
+        """bakery.example, shop.bakery.example and notbakery.example: only the first two belong together; blog. is linked to on 4 pages, www. is the same website."""
+        run, day = self.q.db.execute, Q.time.strftime("%Y-%m-%d", Q.time.gmtime(T)); own = ["bakery.example", "notbakery.example", "shop.bakery.example"]
+        self.assertIsNone(self.s.kin("m", S, [S], day)); self.q.add_site("m", "https://shop.bakery.example/"); self.q.add_site("m", "https://notbakery.example/")
+        for site, path, st in ((S, "", 200), (S, "menu", 200), (S, "x", 404), ("shop." + S, "menu", 200)): run("insert into qy_page(owner, site, address, seen_at, answer) values('m',?,?,1,?)", (site, f"https://{site}/{path}", json.dumps({"status": st})))
+        for site, d, n in ((S, day, 5), ("shop." + S, day, 7), ("shop." + S, "2020-01-01", 90)): run("insert into qy_visit values('m',?,?,'/menu','search','phone',?,?)", (site, d, n, n))
+        for a, n in (("https://blog.bakery.example/a", 4), ("https://blog.bakery.example/b", 2), ("https://www.bakery.example/", 9), ("https://shop.bakery.example/", 9), ("https://notbakery.example/", 9), ("https://other.example/", 9)): run("insert into qy_file(owner, site, kind, address, n) values('m',?,'out',?,?)", (S, a, n))
+        want = {"base": S, "sites": [{"site": S, "pages": 2, "visits": 5, "fix": 0}, {"site": "shop." + S, "pages": 1, "visits": 7, "fix": 0}], "found": [{"host": "blog.bakery.example", "pages": 4}]}
+        self.assertEqual(self.s.kin("m", S, own, day), want); self.assertEqual(self.s.kin("m", "shop." + S, own, day), want); self.assertIsNone(self.s.kin("m", "notbakery.example", own, day))
+
     def test_filters_kept_under_a_name(self):
         good = dict(list="words", name=" Cakes ", set={"fifind": "cake", "filow": "500"})
         for bad in (dict(good, list="secret"), dict(good, set={}), dict(good, set={"plstep": "1"}), dict(good, set={"fifind": "x" * 121}), dict(good, set={"fifind": 5}), dict(good, name=" "), dict(good, name="x" * 41), dict(good, set="x")): self.assertEqual(self.go("view", **bad), "not_complete")
