@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-uaLZK/vhkSud5umo1Wjf448LxhPUFvoBkDXNLaQwo4Y=' 'sha256-RXYk6lxePHG0YwLKPb50aQhI15EVRwMjkUF+PPLmsJ0='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-uaLZK/vhkSud5umo1Wjf448LxhPUFvoBkDXNLaQwo4Y=' 'sha256-J8c2g9tyfz2Tdzgkzz0L8UdhJ4kqmt84dDpx5vwLu7k='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Owner View on LynkPC</title>
 <meta name="description" content="Interactive emulator of the owner's Business app in a browser on a laptop: today at a glance, sales, devices, staff and shifts, agent commissions, the automation control panel with its history at /business/automations, and data sharing. Selling and cash run only on a registered device, so the till is not here.">
@@ -67061,7 +67061,7 @@ function riPassages(docs) {
     return out.map(([doc, text], i) => ({ n: i + 1, doc, text }));
 }
 const riOrdersIn = (text) => { const t = text.toLowerCase().replace(/\s+/g, " "); return RIR.hidden_order_signs.some((s) => t.includes(s)); };
-const RI_MILLS = (() => { const u = [...RIR.thousandths.units].sort((a, b) => b.length - a.length).map((x) => x.replace(/[.]/g, "\\.")).join("|"); return `(?:(?<!\\p{L})(?:${u})\\.?\\s?(?<![0-9.,])[0-9]{1,3}[.,][0-9]{3}|(?<![0-9.,])[0-9]{1,3}[.,][0-9]{3}\\s?(?:${u})(?!\\p{L}))(?![.,]?[0-9])`; })();
+const RI_MILLS = (() => { const u = [...RIR.thousandths.units].sort((a, b) => b.length - a.length).map((x) => x.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&")).join("|"); return `(?:(?<!\\p{L})(?:${u})\\.?\\s?(?<![0-9.,])[0-9]{1,3}[.,][0-9]{3}|(?<![0-9.,])[0-9]{1,3}[.,][0-9]{3}\\s?(?:${u})(?!\\p{L}))(?![.,]?[0-9])`; })();
 const riInMills = (text) => new RegExp(RI_MILLS, "u").test(riDigits(text));
 const riHomeDecimal = (lang, country = "") => { const h = RIR.home_decimal, stop = h.stop_in[lang]; return h.comma.includes(lang) && !stop?.includes(country) || h.comma_in[lang]?.includes(country) ? "," : "."; };
 function riOwnDecimal(texts, base = ".") {

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-H9B5pCuuOjn1tclIDHM6hK1VbOt68vNz3aikQauvhlY=' 'sha256-MCOmHOxVklA1ckdergRsbNc7IAGusp3+uWAEdxUodQ8='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-H9B5pCuuOjn1tclIDHM6hK1VbOt68vNz3aikQauvhlY=' 'sha256-Hf/tlZqMoNrwQnEhbgoBYqk8kn6XdmdJsXJ1ZTV1fNw='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Account</title>
 <meta name="description" content="Interactive emulator of LynkOmni Account (account.lynkomni.com) on a phone and in the browser: sign-up, sign-in, recovery, the Security Center and every account page, built on the shared shell.">
@@ -24536,7 +24536,7 @@ function riPassages(docs) {
     return out.map(([doc, text], i) => ({ n: i + 1, doc, text }));
 }
 const riOrdersIn = (text) => { const t = text.toLowerCase().replace(/\s+/g, " "); return RIR.hidden_order_signs.some((s) => t.includes(s)); };
-const RI_MILLS = (() => { const u = [...RIR.thousandths.units].sort((a, b) => b.length - a.length).map((x) => x.replace(/[.]/g, "\\.")).join("|"); return `(?:(?<!\\p{L})(?:${u})\\.?\\s?(?<![0-9.,])[0-9]{1,3}[.,][0-9]{3}|(?<![0-9.,])[0-9]{1,3}[.,][0-9]{3}\\s?(?:${u})(?!\\p{L}))(?![.,]?[0-9])`; })();
+const RI_MILLS = (() => { const u = [...RIR.thousandths.units].sort((a, b) => b.length - a.length).map((x) => x.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&")).join("|"); return `(?:(?<!\\p{L})(?:${u})\\.?\\s?(?<![0-9.,])[0-9]{1,3}[.,][0-9]{3}|(?<![0-9.,])[0-9]{1,3}[.,][0-9]{3}\\s?(?:${u})(?!\\p{L}))(?![.,]?[0-9])`; })();
 const riInMills = (text) => new RegExp(RI_MILLS, "u").test(riDigits(text));
 const riHomeDecimal = (lang, country = "") => { const h = RIR.home_decimal, stop = h.stop_in[lang]; return h.comma.includes(lang) && !stop?.includes(country) || h.comma_in[lang]?.includes(country) ? "," : "."; };
 function riOwnDecimal(texts, base = ".") {
