@@ -24,6 +24,7 @@ import type { FuRes, FuSetup } from "../../../ts/src/stationlive.js";
 import { fuRead } from "../../../ts/src/station.js";
 import type { FuGrade } from "../../../ts/src/station.js";
 import { FuFleet, fuPinCode } from "../../../ts/src/stationfleet.js";
+import { FuOutside } from "../../../ts/src/stationoutside.js";
 import { FuChargers } from "../../../ts/src/stationcharge.js";
 import { FuWash } from "../../../ts/src/stationwash.js";
 import { FV_GRADE, FV_WHY, fvPer, fvQty } from "../../../ts/src/stationview.js";
@@ -31,10 +32,10 @@ import type { FvCtx } from "../../../ts/src/stationview.js";
 
 declare const DATA: Build;
 type Job = "pump" | "charger" | "wash";
-type Step = "home" | "much" | "fleet" | "card" | "go" | "code" | "buy" | "run" | "done";
+type Step = "home" | "much" | "fleet" | "other" | "card" | "go" | "code" | "buy" | "run" | "done";
 const S: PanelState & { step: Step; job: Job; ticks: number } = { online: true, fail: false, type: "shop", tier: "plus", country: "", realUser: false, practice: false, dark: false, lang: "en", step: "home", job: "pump", ticks: 0 };
 /** This visit only: cleared when the person ends it or walks away. */
-const V = { speak: "", msg: "", how: "", help: false, grade: "petrol" as FuGrade, money: 0, pin: "", km: "", code: "", prog: "", wait: "" as "" | "fill" | "hold" | "pay" | "wash", ref: "", at: 0, fill: "", fleet: false, charge: "", what: "", paid: 0, back: 0 };
+const V = { speak: "", msg: "", how: "", help: false, grade: "petrol" as FuGrade, money: 0, pin: "", km: "", code: "", prog: "", wait: "" as "" | "fill" | "hold" | "pay" | "wash" | "other" | "net", ref: "", at: 0, fill: "", fleet: false, charge: "", what: "", paid: 0, back: 0 };
 const W = new Words(DATA.i18n, () => V.speak || S.lang); const t = W.t;
 const C = new Country(DATA, () => S.country, () => V.speak || S.lang);
 const $ = <E extends HTMLElement>(sel: string): E => document.querySelector(sel) as E;
@@ -49,12 +50,13 @@ const num = (n: number, places: number): string => new Intl.NumberFormat(C.local
 const price = (n: number): string => { const d = decimals(); try { return new Intl.NumberFormat(C.locale(), { style: "currency", currency: C.pack().currency, minimumFractionDigits: d, maximumFractionDigits: d + 3 }).format(n / 1000 / 10 ** d); } catch { return String(n / 1000 / 10 ** d); } };
 const money = (n: number): string => C.money(n), X: FvCtx = { t, icon: (id) => icon(id), money, price, num };
 const unitMinor = (): number => (decimals() === 0 ? 1000 : 100 * 10 ** (decimals() - 2));
-let P = null as unknown as LiveStation, FL = null as unknown as FuFleet, EV = null as unknown as FuChargers, WA = null as unknown as FuWash, NO = 0, WH = 0;
+let P = null as unknown as LiveStation, FL = null as unknown as FuFleet, EV = null as unknown as FuChargers, WA = null as unknown as FuWash, OUT = null as unknown as FuOutside, NO = 0, WH = 0;
 function seed(): void {
   const u = unitMinor(), setup: FuSetup = { id: "S1", unit: "litre", currency: C.pack().currency, cash_step: 1, digits: 9, offset: 0, regulated: false, no_discount: false, pumps: [{ id: "P1", mode: "card", nozzles: FUELS.map((grade, i) => ({ id: `P1-${i + 1}`, grade, tank: `T${i + 1}`, meter: 0 })) }], prices: { petrol: 1849 * u, diesel: 1729 * u }, people: [{ id: "m1", role: "manager" }] };
   P = new LiveStation(setup, "unit", now); NO = 0; WH = 0;
   FL = new FuFleet(P, [{ id: FLEET.card, customer: "c1", vehicle: "v1", pin: fuPinCode(FLEET.card, FLEET.pin), offline: null, state: "on", grades: null, stations: null, days: null, from_min: null, to_min: null, fill: 90_000, day: 200_000, month: null, fuel: ["diesel"], tank: 80_000 }]);
   EV = new FuChargers(P, [{ id: "E1", most: 50_000 }], 100_000, { bands: [{ from_min: 0, to_min: 0, kwh: 420 * u }], minute: 0, start: 0, idle_minute: 0, idle_free_s: 900 });
+  OUT = new FuOutside(P, EV, () => S.online);
   WA = new FuWash(P, [{ id: "quick", name: "fu_u_quick", price: 8 * u, minutes: 5 }, { id: "full", name: "fu_u_full", price: 15 * u, minutes: 9 }], ["B1"]); WA.sell(WASH_CODE, "quick", "m1");
 }
 const R = new ReadAloud(() => draw());
@@ -78,24 +80,25 @@ const head = (title: string): string => `${brandMark(DATA.brand.places, "custome
 const kept = () => EV.holds.find((h) => h.point === "E1" && h.from <= now() && now() < h.until && h.who !== "unit");
 function home(): string {
   const foot = V.help ? "" : speak();
-  if (S.job === "pump") return `<div class="khome" data-wait-area data-shape="tiles">${head(t("fu_pump", { n: 1 }))}${facts(FUELS.map((g) => [t(FV_GRADE[g]!), fvPer(X, P.live[g]!, "litre")]))}${P.now_["P1"]!.state === "stopped" ? noticeHtml(t, { level: "warning", text: t("fu_w_stopped"), how: t("fd_wait_retry") }) : `${says()}${offline()}${S.online ? choice("go:much", "ui-pay-card", t("fu_y_pay_here"), t("fu_y_only")) : ""}${choice("go:fleet", "ui-user", t("fu_u_fleet"), t("fu_u_account"))}`}${foot}</div>`;
-  if (S.job === "charger") { const k = kept(); return `<div class="khome" data-wait-area data-shape="tiles">${head(t("fu_charger", { n: 1 }))}${facts([[t("fu_charge"), fvPer(X, EV.plan.bands[0]!.kwh, "kwh")]])}${k ? noticeHtml(t, { level: "info", text: t("fu_u_kept", { time: C.clock(k.until * 1000) }) }) : `${says()}${S.online ? `<p>${esc(t("fu_u_hold"))}</p>${ways("hold")}` : offline()}`}${foot}</div>`; }
+  if (S.job === "pump") return `<div class="khome" data-wait-area data-shape="tiles">${head(t("fu_pump", { n: 1 }))}${facts(FUELS.map((g) => [t(FV_GRADE[g]!), fvPer(X, P.live[g]!, "litre")]))}${P.now_["P1"]!.state === "stopped" ? noticeHtml(t, { level: "warning", text: t("fu_w_stopped"), how: t("fd_wait_retry") }) : `${says()}${offline()}${S.online ? choice("go:much", "ui-pay-card", t("fu_y_pay_here"), t("fu_y_only")) : ""}${choice("go:fleet", "ui-user", t("fu_u_fleet"), t("fu_u_account"))}${S.online ? choice("go:other", "ui-pay-card", t("fu_u_other"), t("fu_u_account")) : ""}`}${foot}</div>`;
+  if (S.job === "charger") { const k = kept(); return `<div class="khome" data-wait-area data-shape="tiles">${head(t("fu_charger", { n: 1 }))}${facts([[t("fu_charge"), fvPer(X, EV.plan.bands[0]!.kwh, "kwh")]])}${k ? noticeHtml(t, { level: "info", text: t("fu_u_kept", { time: C.clock(k.until * 1000) }) }) : `${says()}${S.online ? `<p>${esc(t("fu_u_hold"))}</p>${ways("hold")}${choice("net", "ui-user", t("fu_u_network"), t("fu_u_net_pays"))}` : offline()}`}${foot}</div>`; }
   const b = WA.bay("B1")!; return `<div class="khome" data-wait-area data-shape="tiles">${head(t("fu_i_wash"))}${b.state === "broken" ? (V.msg ? noticeHtml(t, { level: "warning", text: V.msg, how: V.how }) : noticeHtml(t, { level: "warning", text: t("fu_u_closed"), how: t("fd_wait_retry") })) : `${says()}${choice("go:code", "ui-qr", t("fu_u_have_code"))}${S.online ? choice("go:buy", "ui-pay-card", t("fu_u_buy")) : offline()}`}${foot}</div>`;
 }
 const uPick = (act_: string, name: string, on: boolean): string => `<button type="button" class="ghost" data-act="${act_}" aria-pressed="${on}">${esc(name)}</button>`;
 const grades = (): string => `<h3>${esc(t("fu_which_fuel"))}</h3><div class="kamounts">${FUELS.map((g) => uPick(`grade:${g}`, t(FV_GRADE[g]!), V.grade === g)).join("")}</div>`;
 function much(): string { const u = unitMinor(); return `${bar(t("fu_y_pay_here"))}${says()}${grades()}<h3>${esc(t("fu_y_up_to"))}</h3><div class="kamounts">${[20, 50, 100, 150].map((n) => uPick(`money:${n * u}`, money(n * u), V.money === n * u)).join("")}</div><p class="sub">${esc(t("fu_y_only"))}</p>${V.money ? `<h3>${esc(t("fu_y_pay_way"))}</h3>${ways("fill")}` : ""}`; }
 function fleet(): string { return `${bar(t("fu_u_fleet"))}${says("kPin")}${grades()}<label class="field" for="kPin"><span>${esc(t("fu_u_pin"))}</span><input id="kPin" type="password" data-field="pin" data-sensitive value="${esc(V.pin)}" inputmode="numeric" autocomplete="off" maxlength="8" dir="ltr"></label><label class="field" for="kKm"><span>${esc(t("fu_u_km"))}</span><input id="kKm" data-field="km" value="${esc(V.km)}" placeholder="${esc(num(48_210, 0))}" inputmode="numeric" autocomplete="off" dir="ltr"></label><button type="button" class="primary" data-act="fleet">${esc(t("next"))}</button>`; }
+function other(): string { return `${bar(t("fu_u_other"))}${says()}${grades()}<p class="sub">${esc(t("fu_u_account"))}</p><button type="button" class="primary" data-act="other">${esc(t("next"))}</button>`; }
 function codeHtml(): string { return `${bar(t("fu_u_have_code"))}${says("kCode")}<label class="field" for="kCode"><span>${esc(t("fu_u_code"))}</span><input id="kCode" data-field="code" value="${esc(V.code)}" data-sensitive inputmode="numeric" autocomplete="off" maxlength="12" dir="ltr"></label><button type="button" class="primary" data-act="code">${esc(t("next"))}</button>`; }
 function buy(): string { return `${bar(t("fu_u_buy"))}${says()}<div class="kamounts">${WA.programmes.map((p) => uPick(`prog:${p.id}`, `${t(p.name)} · ${money(p.price)}`, V.prog === p.id)).join("")}</div>${V.prog ? `<h3>${esc(t("fu_y_pay_way"))}</h3>${ways("wash")}` : ""}`; }
-function card(): string { const due = V.wait === "fill" ? V.money : V.wait === "wash" ? WA.programme(V.prog)?.price ?? 0 : V.wait === "pay" ? V.paid : 0; return `<div class="khome">${icon("ui-pay-card", "ic kbig")}<h2>${esc(due ? t(V.wait === "fill" ? "fu_prepay_ok" : "fu_y_to_pay", { amount: money(due) }) : t("fu_u_hold"))}</h2><p>${esc(t("ga_k_tap"))}</p><p>${chip("sent")}</p></div>`; }
+function card(): string { if (V.wait === "other" || V.wait === "net") return `<div class="khome">${icon("ui-pay-card", "ic kbig")}<h2>${esc(t("ga_k_tap"))}</h2><p>${esc(t("fu_u_asking"))}</p><p>${chip("sent")}</p></div>`; const due = V.wait === "fill" ? V.money : V.wait === "wash" ? WA.programme(V.prog)?.price ?? 0 : V.wait === "pay" ? V.paid : 0; return `<div class="khome">${icon("ui-pay-card", "ic kbig")}<h2>${esc(due ? t(V.wait === "fill" ? "fu_prepay_ok" : "fu_y_to_pay", { amount: money(due) }) : t("fu_u_hold"))}</h2><p>${esc(t("ga_k_tap"))}</p><p>${chip("sent")}</p></div>`; }
 function run(): string {
   if (S.job === "pump") { const p = P.now_["P1"]!; return `<div class="khome" aria-live="polite">${icon("ui-check", "ic kbig")}<h2>${esc(t(p.state === "filling" ? "fu_s_filling" : "fu_y_go"))}</h2>${p.state === "filling" ? `<p class="krun"><bdi>${esc(fvQty(X, p.qty, "litre"))}</bdi></p>${V.fleet ? "" : `<p><bdi>${esc(money(P.running("P1")))}</bdi></p>`}` : `<p>${esc(t(FV_GRADE[V.grade]!))}</p>`}${V.fleet ? `<p>${esc(t("fu_u_account"))}</p>` : ""}</div>`; }
-  if (S.job === "charger") { const c = EV.list.find((x) => x.id === V.charge)!; return `<div class="khome" aria-live="polite">${icon("ui-check", "ic kbig")}<h2>${esc(t("fu_s_charging"))}</h2><p class="krun"><bdi>${esc(fvQty(X, EV.given(c), "kwh"))}</bdi></p><p>${esc(fvPer(X, EV.plan.bands[0]!.kwh, "kwh"))}</p><button type="button" class="primary" data-act="stopcharge">${esc(t("fu_y_stop"))}</button></div>`; }
+  if (S.job === "charger") { const c = EV.list.find((x) => x.id === V.charge)!; return `<div class="khome" aria-live="polite">${icon("ui-check", "ic kbig")}<h2>${esc(t("fu_s_charging"))}</h2><p class="krun"><bdi>${esc(fvQty(X, EV.given(c), "kwh"))}</bdi></p><p>${esc(fvPer(X, EV.plan.bands[0]!.kwh, "kwh"))}</p>${V.fleet ? `<p>${esc(t("fu_u_net_pays"))}</p>` : ""}<button type="button" class="primary" data-act="stopcharge">${esc(t("fu_y_stop"))}</button></div>`; }
   const b = WA.bay("B1")!; return `<div class="khome" aria-live="polite">${icon("ui-check", "ic kbig")}<h2>${esc(t(b.state === "washing" ? "fu_u_running" : "fu_u_drive"))}</h2>${b.state === "washing" ? `<p class="krun">${esc(t("fu_u_left", { n: num(WA.left("B1"), 0) }))}</p>` : ""}</div>`;
 }
 function done(): string { return `<div class="khome"><span class="bigcheck">${icon("ui-check")}</span><h2>${esc(t("thanks"))}</h2><p><strong>${esc(V.what)}</strong></p>${V.back ? `<p>${esc(t("fu_y_back", { amount: money(V.back) }))}</p>` : ""}${S.job === "wash" ? `<p>${esc(t("fu_u_out"))}</p>` : ""}<button type="button" class="primary" data-act="end">${esc(t("done"))}</button></div>`; }
-const VIEWS: Record<Step, () => string> = { home, much, fleet, card, go: run, code: codeHtml, buy, run, done };
+const VIEWS: Record<Step, () => string> = { home, much, fleet, other, card, go: run, code: codeHtml, buy, run, done };
 const screen = (): string => { if (S.step === "card" && !V.wait || S.step === "run" && S.job === "charger" && !V.charge || S.step === "done" && !V.what) S.step = "home"; return VIEWS[S.step](); };
 /** Touch or buttons only (DEVICE 48.17.14): an outdoor unit with keys works with arrows, OK and Back alone. */
 const DM = new DeviceMode(DEVICES, "self-order-kiosk");
@@ -132,12 +135,14 @@ function act(a: string): void {
   else if (k === "own") V.speak = "";
   else if (k === "end") { clear(); S.step = "home"; }
   else if (k === "back") { if (S.step === "card" || S.step === "run") { draw(); return; } if (S.step === "done") { clear(); S.step = "home"; } else if (TRAIL?.canBack()) { TRAIL.back(); return; } else { clear(); S.step = "home"; } }
-  else if (k === "go") { const l = V.speak; clear(); V.speak = l; S.step = v as Step; if (v === "fleet") V.grade = "diesel"; }
+  else if (k === "go") { const l = V.speak; clear(); V.speak = l; S.step = v as Step; if (v === "fleet" || v === "other") V.grade = "diesel"; }
   else if (k === "grade") V.grade = v as FuGrade; else if (k === "money") V.money = Number(v); else if (k === "prog") V.prog = v;
   else if (k === "pay") pay(v, w === "mobile_money" ? "mobile_money" : "card");
   else if (k === "fleet") { const km = V.km.trim() ? fuRead(V.km, 0, C.locale()) : undefined; if (km === null) { V.msg = t("fu_w_reading"); V.how = t("fd_type_again"); } else if (tell(FL.begin("P1", FLEET.card, { pin: plainDigits(V.pin), grade: V.grade, ...(km === undefined ? {} : { odometer: km }) }))) { V.fleet = true; V.pin = ""; S.step = "run"; } }
+  else if (k === "other") { const r = OUT.card("P1", "sample-card", V.grade); if (tell(r)) wait("other", r.id!); }
+  else if (k === "net") { const r = OUT.driver("roaming", "E1", "sample-driver"); if (tell(r)) wait("net", r.id!); }
   else if (k === "code") { if (tell(WA.enter("B1", plainDigits(V.code).replace(/\s/g, "")))) { V.code = ""; S.step = "run"; } }
-  else if (k === "stopcharge") { const c = EV.list.find((x) => x.id === V.charge); if (c && S.step === "run") { EV.end(c.point, Math.max(WH, EV.given(c))); EV.leave(c.point); V.paid = EV.due(c); const r = EV.pay(c.id, "card", V.paid, ""); if (tell(r)) wait("pay", r.id!); } }
+  else if (k === "stopcharge") { const c = EV.list.find((x) => x.id === V.charge); if (c && S.step === "run") { EV.end(c.point, Math.max(WH, EV.given(c))); EV.leave(c.point); if (V.fleet) { OUT.finish(V.ref); finish(`${t("fu_charge")}, ${fvQty(X, EV.given(c), "kwh")}`); draw(); return; } V.paid = EV.due(c); const r = EV.pay(c.id, "card", V.paid, ""); if (tell(r)) wait("pay", r.id!); } }
   else if (k === "play") played(v);
   draw();
 }
@@ -161,6 +166,10 @@ function finish(what: string): void { V.what = what; V.wait = ""; S.step = "done
 function provider(): boolean {
   if (S.step !== "card" || !V.wait || !S.online || Date.now() - V.at < 1800) return false; const ok = !S.fail, w = V.wait; V.wait = "";
   if (w === "fill" || w === "pay") P.confirm(V.ref, ok); if (w === "wash") WA.answered(V.ref, ok);
+  if (w === "other" || w === "net") {
+    P.write("outside.said", { id: V.ref, ok, most: null }, "provider", `outside:${V.ref}/said`); OUT.follow(); V.fleet = ok; if (!ok) { S.step = "home"; V.msg = t("fu_u_said_no"); V.how = t("fu_y_pay_way"); return true; }
+    if (w === "net") { const r = OUT.charge(V.ref, { meter: WH, most: 50_000, seen: true }); if (!r.ok) { S.step = "home"; tell(r, "fd_wait_retry"); return true; } V.charge = r.id!; } S.step = "run"; return true;
+  }
   if (w === "hold" && ok) { const r = EV.start("E1", { meter: WH, most: 50_000, seen: true, who: "unit" }); if (r.ok) { V.charge = r.id!; S.step = "run"; } else { S.step = "home"; tell(r, "fd_wait_retry"); } return true; }
   if (w === "pay" && ok) { const c = EV.list.find((x) => x.id === V.charge)!; finish(`${t("fu_charge")}, ${fvQty(X, EV.given(c), "kwh")}, ${money(V.paid)}`); return true; }
   if (ok) S.step = "run"; else { S.step = w === "fill" ? "much" : w === "wash" ? "buy" : w === "pay" ? "home" : "home"; V.msg = t("fu_y_failed"); V.how = t("fd_try_again"); } return true;
@@ -175,13 +184,15 @@ const JOBS: readonly (readonly [Job, string])[] = [["pump", "fu_y_pay_here"], ["
 function panel(): void {
   $("#panel").innerHTML = `<label class="center"><span>${esc(t("fu_u_job"))}</span> <select id="cJob">${JOBS.map(([k, w]) => `<option value="${k}"${S.job === k ? " selected" : ""}>${esc(t(w))}</option>`).join("")}</select></label>${panelHtml(["online", "fail", "country", "dark", "lang", "turn"], S, W, C)}${DEV.control()}`;
   $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
-  stateButtons($("#stateButtons"), ["pump", "how_much", "pay_waits", "not_paid", "lift_nozzle", "filling", "filled", "fleet_card", "wrong_pin", "wrong_fuel", "fleet_filled", "stopped", "charger", "charger_kept", "charging", "charge_paid", "wash", "wash_code", "wrong_code", "code_wait", "buy_wash", "drive_in", "washing", "washed", "wash_broke", "own_language", "help_called", "offline", "still-there", "welcome-screen"], (k) => {
+  stateButtons($("#stateButtons"), ["pump", "how_much", "pay_waits", "not_paid", "lift_nozzle", "filling", "filled", "fleet_card", "wrong_pin", "wrong_fuel", "fleet_filled", "other_card", "other_asks", "other_no", "other_filling", "stopped", "charger", "charger_kept", "charging", "charge_paid", "network_asks", "network_no", "network_charging", "network_charge_done", "wash", "wash_code", "wrong_code", "code_wait", "buy_wash", "drive_in", "washing", "washed", "wash_broke", "own_language", "help_called", "offline", "still-there", "welcome-screen"], (k) => {
     VE.state = "live"; WOKE = 0; seed(); clear(); S.step = "home"; S.fail = false; S.online = true; TRAIL?.clear("visit_end"); const answer = (): void => { V.at = 0; provider(); }, u = unitMinor();
-    S.job = /charg/.test(k) ? "charger" : /wash|code|drive/.test(k) ? "wash" : "pump";
+    S.job = /charg|network/.test(k) ? "charger" : /wash|code|drive/.test(k) ? "wash" : "pump";
     if (k === "still-there" || k === "welcome-screen") { if (k === "still-there") act("go:much"); VE.show(k === "still-there" ? "ask" : "welcome"); panel(); draw(); return; }
     if (["how_much", "pay_waits", "not_paid", "lift_nozzle", "filling", "filled"].includes(k)) { act("go:much"); act(`money:${50 * u}`); } if (["pay_waits", "not_paid", "lift_nozzle", "filling", "filled"].includes(k)) act("pay:fill:card"); if (k === "not_paid") { S.fail = true; answer(); S.fail = false; } if (["lift_nozzle", "filling", "filled"].includes(k)) answer();
     if (["fleet_card", "wrong_pin", "wrong_fuel", "fleet_filled"].includes(k)) { act("go:fleet"); if (k !== "fleet_card") { act("play:code"); if (k === "wrong_pin") V.pin = "1111"; if (k === "wrong_fuel") act("grade:petrol"); act("fleet"); } }
-    if (["filling", "filled", "fleet_filled"].includes(k)) { act("play:fill"); for (let i = 0; i < (k === "filling" ? 3 : 12); i++) moves(); } if (k === "stopped") P.stop(null, "");
+    if (k.startsWith("other_")) { act("go:other"); if (k !== "other_card") act("other"); if (k === "other_no") { S.fail = true; answer(); S.fail = false; } if (k === "other_filling") answer(); }
+    if (k.startsWith("network_")) { act("net"); if (k === "network_no") { S.fail = true; answer(); S.fail = false; } if (/charg/.test(k)) { answer(); WH = 12_400; EV.meter("E1", WH); } if (k === "network_charge_done") act("stopcharge"); }
+    if (["filling", "filled", "fleet_filled", "other_filling"].includes(k)) { act("play:fill"); for (let i = 0; i < (k === "filling" || k === "other_filling" ? 3 : 12); i++) moves(); } if (k === "stopped") P.stop(null, "");
     if (k === "charger_kept") act("play:away"); if (k === "charging" || k === "charge_paid") { act("pay:hold:card"); answer(); WH = 12_400; EV.meter("E1", WH); } if (k === "charge_paid") { act("stopcharge"); answer(); }
     if (["wash_code", "wrong_code", "code_wait"].includes(k)) act("go:code"); if (k === "wrong_code" || k === "code_wait") for (let i = 0; i < (k === "code_wait" ? 5 : 1); i++) { V.code = "00000000"; act("code"); }
     if (k === "buy_wash") { act("go:buy"); act("prog:full"); } if (["drive_in", "washing", "washed", "wash_broke"].includes(k)) { act("go:code"); act("play:code"); act("code"); } if (["washing", "washed", "wash_broke"].includes(k)) act("play:in"); if (k === "washed") act("play:done"); if (k === "wash_broke") act("play:broke");
