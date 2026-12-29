@@ -1,13 +1,14 @@
 /** LynkQuery's website check as the cloud runs it (services/query_check.py): pages are read one after another over hours or days, so each
  *  page is boiled down as soon as it arrives and the whole website is judged from what was kept. The same checks as on every screen
  *  (querycheck.ts); a page's text is not kept, only a mark that tells whether two pages say the same. */
+import { QUERY_REG } from "./query.generated.js";
 import { qyCheck, qyFacts, qyFirst, qyHealth, qyTwins, qyWhole, qyWeighed } from "./querycheck.js";
 import { qyFrontCheck } from "./querysite.js";
 import type { QyFacts, QyFinding, QyPage, QyRead, QySiteFacts } from "./querycheck.js";
 import { qyChanges, qyOwnChanges } from "./queryrivals.js";
 import { qyNorm } from "./querywords.js";
 import type { QyChange, QyPrint, QySeenPage } from "./queryrivals.js";
-import { qyAllowed, qyAddress, qyEase, qyPageList, qyParts, qyRobots, qySite } from "./queryweb.js";
+import { qyAllowed, qyAddress, qyBuilt, qyEase, qyPageList, qyParts, qyRobots, qySite } from "./queryweb.js";
 import { qyAttack } from "./querylinks.js";
 import { QY_AUTO } from "./queryauto.js";
 import { qyProve } from "./queryrank.js";
@@ -45,12 +46,12 @@ export function qyAcross(pages: (Omit<QyPage, "facts" | "data"> & { /** What the
   return { web, twins: qyTwins(all), findings, asked, health: asked ? Math.max(0, Math.floor(((asked - Math.min(asked, lost)) * 100) / asked)) : null };
 }
 /** What a page plan keeps of a page: its language, headings and length. */
-export function qyOutline(html: string): { lang: string; headings: string[]; words: number; kinds: string[] } {
-  const p = qyParts(html), h = p.tags.filter((t) => /^h[1-6]$/.test(t.name) && t.text).map((t) => t.text.slice(0, 200)); return { lang: (p.tags.find((t) => t.name === "html")?.attrs["lang"] ?? "").toLowerCase().split("-")[0]!, headings: [...new Set(h)].slice(0, 60), words: p.words.length, kinds: qyFacts({ address: "https://page.example/", status: 200, hops: 0, headers: {}, ms: 0, html }).data.map((d) => d.type).filter((x, i, l) => l.indexOf(x) === i).slice(0, 20) };
+export function qyOutline(html: string): { lang: string; headings: string[]; words: number; kinds: string[]; pics: number; paras: number } {
+  const p = qyParts(html), h = p.tags.filter((t) => /^h[1-6]$/.test(t.name) && t.text).map((t) => t.text.slice(0, 200)); return { lang: (p.tags.find((t) => t.name === "html")?.attrs["lang"] ?? "").toLowerCase().split("-")[0]!, headings: [...new Set(h)].slice(0, 60), words: p.words.length, pics: p.tags.filter((t) => t.name === "img").length, paras: p.tags.filter((t) => t.name === "p" && t.text).length, kinds: qyFacts({ address: "https://page.example/", status: 200, hops: 0, headers: {}, ms: 0, html }).data.map((d) => d.type).filter((x, i, l) => l.indexOf(x) === i).slice(0, 20) };
 }
 /** What is kept of a rival's page, and what changed since the time before. */
 export function qySeenNow(j: { address: string; status: number; hops: number; html: string; old: (QySeenPage & { heads: string[] }) | null }): { page: QySeenPage & { heads: string[] }; changes: QyChange[] } {
-  const p = qyFacts({ address: j.address, status: j.status, hops: j.hops, html: j.html, headers: {}, ms: 0 }), page = { address: j.address, status: j.status, hops: j.hops, hidden: p.hidden, title: p.title.slice(0, 300), words: p.words.length, linking: 0, main: p.main, heads: j.html ? qyOutline(j.html).headings : [], ...(j.html ? qyEase(qyParts(j.html)) : {}) };
+  const p = qyFacts({ address: j.address, status: j.status, hops: j.hops, html: j.html, headers: {}, ms: 0 }), page = { address: j.address, status: j.status, hops: j.hops, hidden: p.hidden, title: p.title.slice(0, 300), words: p.words.length, linking: 0, main: p.main, heads: j.html ? qyOutline(j.html).headings : [], ...(j.html ? { ...qyEase(qyParts(j.html)), built: qyBuilt(qyParts(j.html)) } : {}) };
   return { page, changes: qyChanges(j.old, page) };
 }
 /** One page that links to the business: does it still link, with which words, hidden or not, to how many other websites, and does it have
@@ -62,9 +63,11 @@ export function qyLinked(html: string, address: string, to: string, words: reado
 }
 export type QyJob = { do: "linked"; html: string; address: string; to: string; words: string[] } | { do: "attack"; links: QyArrived[] } | { do: "fall"; rows: QyDropRow[] } | { do: "lost"; broken: { address: string; linking: number; visits: number }[]; live: QyHome[] } | { do: "publish"; read: QyRead } | { do: "paid"; paid: { word: string; spend: number }[]; own: { word: string; position_x10: number }[] } | { do: "proof"; changed: QyPair[]; same: QyPair[] } | { do: "front"; read: QyRead; most: number } | ({ do: "seen" } & Parameters<typeof qySeenNow>[0]) | { do: "outline"; html: string } | { do: "pages"; /** For the website's own search box: how many letters of each page to keep. */ list?: number; reads: QyRead[]; robots_text: string | null; names?: { to: string; words: string }[]; /** The page at the check before, and where its address leads now. */ was?: QyPrint | null; to?: string; /** The business's own checks. */ rules?: QyRule[] } | { do: "list"; xml: string } | { do: "robots"; text: string } | { do: "finish"; pages: Omit<QyPage, "facts" | "data">[]; site: QySiteFacts; front: string; base: { asked: number; lost: number } };
 /** A business's own checks: which of its rules this page falls under, and which it breaks. Small and capital letters are the same, and so is any space. */
-export function qyRules(html: string, drawn: string | undefined, path: string, rules: readonly QyRule[]): { asked: number[]; broken: number[] } {
+export function qyRules(html: string, drawn: string | undefined, path: string, rules: readonly QyRule[]): { asked: number[]; broken: number[]; taken: [id: number, value: string][] } {
   const flat = (x: string): string => x.normalize("NFKC").toLowerCase().replace(/\s+/g, " "), mine = rules.filter((x) => path.startsWith(x.part)), code = mine.some((x) => x.how.endsWith("code")) ? flat(drawn === undefined ? html : `${html} ${drawn}`) : "", said = mine.some((x) => !x.how.endsWith("code")) ? flat(qyParts(drawn ?? html).text) : "";
-  return { asked: mine.map((x) => x.id), broken: mine.filter((x) => (x.how.endsWith("code") ? code : said).includes(flat(x.words).trim()) === x.how.startsWith("not_")).map((x) => x.id) };
+  /* what stands between two marks, first as people read it, then in the page's code */
+  const R = QUERY_REG.rules, seen = mine.some((x) => x.how === "take") ? [qyParts(drawn ?? html).text, drawn ?? html].map((x) => x.normalize("NFKC").replace(/\s+/g, " ")) : [], taken = mine.filter((x) => x.how === "take").flatMap((x): [number, string][] => { const [a, b] = x.words.split(R.gap) as [string, string]; for (const s of seen) { const l = s.toLowerCase(), i = l.indexOf(a.toLowerCase()), j = i < 0 ? -1 : l.indexOf(b.toLowerCase(), i + a.length); if (l.length === s.length && j > 0) { const v = s.slice(i + a.length, j).trim().slice(0, R.taken_letters); if (v) return [[x.id, v]]; } } return []; }), has = new Set(taken.map((x) => x[0]));
+  return { taken, asked: mine.map((x) => x.id), broken: mine.filter((x) => (x.how === "take" ? !has.has(x.id) : (x.how.endsWith("code") ? code : said).includes(flat(x.words).trim()) === x.how.startsWith("not_"))).map((x) => x.id) };
 }
 export interface QyRule { id: number; part: string; how: string; words: string }
 /** One job in, one answer out. A page that breaks the reader gives null and never stops the others. */

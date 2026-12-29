@@ -142,7 +142,7 @@ def _cut(wire):
     except OSError: pass
 
 
-def fetch(url, most=None, resolve=socket.getaddrinfo, connect=socket.create_connection, timeout=20, clock=time.monotonic, whole=60, how="GET", sign=None):
+def fetch(url, most=None, resolve=socket.getaddrinfo, connect=socket.create_connection, timeout=20, clock=time.monotonic, whole=60, how="GET", sign=None, lang=None):
     """One polite visit. Returns the last answer with every step it took; status 0 is no answer. Raises PermissionError for an address we never visit.
     sign: a login that travels only to its own website and folder (services/query_gate.py), asked again at every step."""
     most, hops, start = most or ROBOT["page_max_bytes"], [], clock()
@@ -169,7 +169,7 @@ def fetch(url, most=None, resolve=socket.getaddrinfo, connect=socket.create_conn
                 sock = tls.wrap_socket(sock, server_hostname=u.hostname)
             c = http.client.HTTPConnection(u.hostname, port, timeout=timeout)
             c.sock = sock
-            c.request(how, urllib.parse.quote(u.path or "/", safe="/%:@!$&'()*+,;=~-._") + (f"?{urllib.parse.quote(u.query, safe=chr(37) + '=&/?:@!$()*+,;~-._')}" if u.query else ""), headers={"User-Agent": AGENT, "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.5", "Accept-Encoding": "gzip", **({"Authorization": sign[2]} if sign and _signs(url, *sign[:2]) else {})})
+            c.request(how, urllib.parse.quote(u.path or "/", safe="/%:@!$&'()*+,;=~-._") + (f"?{urllib.parse.quote(u.query, safe=chr(37) + '=&/?:@!$()*+,;~-._')}" if u.query else ""), headers={"User-Agent": AGENT, "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.5", "Accept-Encoding": "gzip", **({"Accept-Language": lang} if lang else {}), **({"Authorization": sign[2]} if sign and _signs(url, *sign[:2]) else {})})
             r = c.getresponse()
             head = {k.lower(): v for k, v in r.getheaders()}
             body = b"" if r.status in (301, 302, 303, 307, 308) else _unpack(r.read(most), head.get("content-encoding", "").lower(), most)
@@ -436,7 +436,8 @@ class QueryCloud:
                     continue
                 least = max(ROBOT["pace_ms"], REG["scope"]["slow_pace_ms"] if mine and s.check.scope(owner, site)["slow"] else 0, min(ROBOT["pace_max_ms"], (0 if rob == "closed" else rob["delay_s"]) * 1000))
                 sign = s.gate.sign(owner, site, address) if mine or file else None
-                a = (s.peek if file else s.visit)(address, **({"sign": sign} if sign else {}))
+                lang = s.check.scope(owner, site)["lang"] if mine and not file else ""
+                a = (s.peek if file else s.visit)(address, **({"sign": sign} if sign else {}), **({"lang": lang} if lang else {}))
                 if sign and _signs(a.get("address", address), *sign[:2]): s.gate.answered(owner, site, a["status"])
             except PermissionError:
                 s.db.execute("delete from qy_wait where id=?", (i,))

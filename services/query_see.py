@@ -85,7 +85,7 @@ class QuerySee:
         site = s.q.keep._own(owner, d["site"])
         if not s.db.execute("delete from qy_bunch where owner=? and site=? and name=?", (owner, site, d["name"])).rowcount: raise Refused("not_found")
         s.db.execute("update qy_goal set gone=1, at=? where owner=? and site=? and kind='group' and word=?", (at, owner, site, d["name"]))
-        for r in s.db.execute("select id from qy_rule where owner=? and site=? and part=?", (owner, site, "group:" + d["name"])).fetchall(): s.db.execute("delete from qy_rule where id=?", r); s.db.execute("delete from qy_rulehit where owner=? and site=? and rule=?", (owner, site, r[0]))
+        for r in s.db.execute("select id from qy_rule where owner=? and site=? and part=?", (owner, site, "group:" + d["name"])).fetchall(): s.db.execute("delete from qy_taken where owner=? and site=? and rule=?", (owner, site, r[0])); s.db.execute("delete from qy_rule where id=?", r); s.db.execute("delete from qy_rulehit where owner=? and site=? and rule=?", (owner, site, r[0]))
         s.q.keep.anew(owner, site); return site
 
     def bunches(s, owner, site, today, hour=None):
@@ -251,6 +251,7 @@ class QuerySee:
         t, one = Q._now(now), lambda sql, *a: s.db.execute(sql, a).fetchone(); d = dt.date.fromisoformat(_today(t)); day = lambda n: (d - dt.timedelta(days=n)).isoformat()
         front, counted, shown = s.q._site(owner, site)["front"].rstrip("/"), one("select 1 from qy_visit where owner=? and site=? limit 1", owner, site), one("select 1 from qy_shown where owner=? and site=? limit 1", owner, site); out = []
         for x in l:
+            if x.startswith("beside:"): out.append(s._beside(owner, site, x[7:], x)); continue
             if x.startswith("group:") and (g := one("select begins from qy_bunch where owner=? and site=? and name=?", owner, site, x[6:])): out.append({"line": x, "kind": "group", "name": x[6:], "begins": json.loads(g[0]), "more": s._group(owner, site, front, json.loads(g[0]), day, counted, shown) if len(l) == 1 else None}); continue
             if " " not in x and ("/" in x or "." in x):
                 full = front + x if x.startswith("/") else x if "://" in x else "https://" + x
@@ -317,6 +318,24 @@ class QuerySee:
             if not r: raise LookupError("not_found")
             return {"address": a, "own": False, "title": None, "heads": json.loads(r[0] or "[]"), "words": r[1], "day": _today(r[2])}
         return {"mine": own(mine), "other": own(other) if other.startswith("/") else theirs(other)}
+
+    def _beside(s, owner, site, other, line):
+        """A test website beside the live one, page by page as both were at their last check. Both belong to the business."""
+        if other == site: raise ValueError("same_page")
+        s.q._site(owner, other); T = Q.REG["table"]
+        def read(w):
+            out = {}
+            for a, k in s.db.execute("select address, kept from qy_print where owner=? and site=?", (owner, w)):
+                p = json.loads(k)
+                if p["status"] < 400 and not p["hops"]: u = urllib.parse.urlsplit(a); out[(u.path.rstrip("/") or "/") + ("?" + u.query if u.query else "")] = p
+            return out
+        a, b = read(site), read(other); both = sorted(a.keys() & b.keys()); differ = []
+        for p in both:
+            x, y = a[p], b[p]; d = [[k, x[k], y[k]] for k in ("title", "desc", "h1") if x[k] != y[k]]
+            if abs(x["words"] - y["words"]) * 100 > T["beside_words_pct"] * max(x["words"], y["words"]): d.append(["words", str(x["words"]), str(y["words"])])
+            if d: differ.append([p, d])
+        few = T["beside_shown"]; live, test = sorted(a.keys() - b.keys()), sorted(b.keys() - a.keys())
+        return {"line": line, "kind": "beside", "site": other, "pages": [len(a), len(b)], "live": [len(live), live[:few]], "test": [len(test), test[:few]], "differ": [len(differ), differ[:few]], "open": sum(not p["hidden"] for p in b.values())}
 
     def _page(s, owner, site, address, path, day, shown):
         """Everything known about one page, when it is asked for alone (catalog "table")."""

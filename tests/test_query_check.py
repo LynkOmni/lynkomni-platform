@@ -133,6 +133,28 @@ class Check(unittest.TestCase):
         self.assertEqual(go(how="not_say", words="cakes"), "accepted"); self.assertEqual(see()[-1], (None, None, [])); self.assertEqual(go("rule_out", part="/nowhere", words="x"), "accepted"); del self.w.pages["/sale"]; self.t += 86400; self.run_all()
         self.assertEqual(see()[0], (3, 3, ["/", "/cakes", "/rye"])); self.assertEqual(see()[-1][:2], (3, 2)); self.assertEqual(len(see()), 6); self.c.forget("m"); self.assertEqual(self.q.db.execute("select (select count(*) from qy_rule) + (select count(*) from qy_rulehit)").fetchone(), (0,))
 
+    def test_one_thing_taken_from_every_page(self):
+        """By hand: / says no price, /rye says Price: 3,500 RWF, /cakes says it in its code only; the marks are found whatever their capitals."""
+        n = [0]
+        def go(kind="rule", **d): n[0] += 1; r = self.q.keep.apply("m", "Keza", "staff", "phone", [{"seq": n[0], "at": self.t, "kind": kind, "data": {"site": SITE, "part": "", "how": "take", **d}}], self.t)[0]; return r["why"] or r["state"]
+        self.w.pages["/rye"] = html("Rye bread every morning", "Rye. " + LONG + "<p>PRICE: <b>3,500</b> RWF</p>"); self.w.pages["/cakes"] = html("Birthday cakes", "Cakes. " + LONG, '<meta name="price" content="Price: 9,000 RWF">')
+        for bad in ("Price:", "Price: … ", "… RWF", "a … b … c"): self.assertEqual(go(words=bad), "not_complete", bad)
+        self.assertEqual(go(words="Price: … RWF"), "accepted"); self.run_all(); r = self.c.rules("m", SITE)[0]
+        self.assertEqual((r["pages"], r["broken"], r["shown"], r["taken"]), (3, 1, ["/"], [["3,500", 1, "/rye"], ["9,000", 1, "/cakes"]]))
+        self.assertEqual(go("rule_out", words="Price: … RWF"), "accepted"); self.assertEqual(self.q.db.execute("select count(*) from qy_taken").fetchone(), (0,))
+
+    def test_words_that_may_be_typed_wrong(self):
+        """The three pages that open all say collect, morning and order; /rye alone says colect and mornings. Another ending is no slip, a name with a capital neither."""
+        self.w.pages["/rye"] = html("Rye bread every morning", "Rye. " + LONG + " You colect it on mornings. Sunrsie orders. Orderd by Morring.")
+        self.w.pages["/cakes"] = html("Birthday cakes", "Cakes. " + LONG); self.run_all(); self.assertEqual(self.c.slips("m", SITE), {"all": 1, "rows": [["colect", "collect", "/rye"]]})
+        put = lambda i, role="owner", on=True: (lambda r: r["why"] or r["state"])(self.q.keep.apply("m", "Ama", role, "phone", [{"seq": 100 + len(i) + on, "at": self.t, "kind": "aside", "data": {"site": SITE, "id": i, "page": "", "why": "Right", "on": on}}], self.t)[0])
+        self.assertEqual(put("word:nothing"), "not_found"); self.assertEqual(put("word:colect"), "accepted"); self.assertEqual(self.c.slips("m", SITE)["all"], 0)
+
+    def test_the_language_a_website_is_asked_for(self):
+        self.assertEqual(self.c.scope("m", SITE)["lang"], ""); go = lambda n, lang: (lambda r: r["why"] or r["state"])(self.q.keep.apply("m", "Ama", "owner", "phone", [{"seq": n, "at": self.t, "kind": "scope", "data": {"site": SITE, "leave": [], "most": None, "every": "week", "lang": lang}}], self.t)[0])
+        for i, bad in enumerate(("french", "fr\r\nX: 1", 5)): self.assertEqual(go(i + 1, bad), "not_complete")
+        self.assertEqual(go(9, "pt-BR"), "accepted"); said = []; was = self.q.visit; self.q.visit = lambda a, **more: (said.append(more.get("lang")), was(a))[1]; self.run_all(); self.assertIn("pt-BR", said)
+
     def test_an_own_check_for_one_group_of_pages(self):
         """The group holds /rye and /cakes of the three pages that open; /cakes alone says cakes. Without the group the check goes too."""
         n = [0]

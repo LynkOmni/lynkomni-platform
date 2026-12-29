@@ -236,3 +236,9 @@ export function qyEase(p: QyParts): { per: number | null; video: boolean } {
   const text = p.core.join(""), close = /[\u0e00-\u0e7f\u3040-\u30ff\u3400-\u9fff]/.test(text.slice(0, 2_000));
   return { per: p.ends < 5 || close ? null : Math.round((p.core.length * 10) / p.ends), video: p.tags.some((t) => t.name === "video" || (t.name === "iframe" && /(^|[./])(player|embed)([./]|$)/i.test(t.attrs["src"] ?? ""))) };
 }
+const QY_BUILT: readonly [name: string, sign: RegExp][] = [["WordPress", /\/wp-(content|includes)\//], ["WooCommerce", /\/plugins\/woocommerce\//], ["Shopify", /cdn\.shopify\.com|\/cdn\/shop\//], ["Wix", /static\.(wixstatic|parastorage)\.com/], ["Squarespace", /static1?\.squarespace\.com/], ["Webflow", /website-files\.com|assets\.webflow\.com/], ["Joomla", /\/media\/(jui|system)\/js\//], ["Drupal", /\/sites\/default\/files\/|drupal\.js/], ["PrestaShop", /\/modules\/ps_/], ["Magento", /\/static\/version\d+\/frontend\//], ["Next.js", /\/_next\/static\//], ["Google Analytics", /googletagmanager\.com\/gtag|google-analytics\.com/], ["Meta Pixel", /connect\.facebook\.net/]];
+/** What a page is built with, only as far as its own code says so: the name it gives itself, and addresses only one maker uses. */
+export function qyBuilt(p: QyParts): string[] {
+  const own = p.tags.find((t) => t.name === "meta" && t.attrs["name"]?.toLowerCase() === "generator")?.attrs["content"]?.replace(/[\d.;(].*$/, "").trim().slice(0, 40), from = p.tags.flatMap((t) => [t.attrs["src"], t.attrs["href"], t.attrs["content"]]).filter(Boolean).join("\n");
+  return [...new Set([...(own ? [own] : []), ...QY_BUILT.filter(([, x]) => x.test(from)).map(([n]) => n)])].slice(0, 8);
+}

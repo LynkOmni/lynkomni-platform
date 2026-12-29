@@ -223,14 +223,14 @@ class QueryDesk:
         """One read page. Its headings and length are kept, never its text."""
         if not s.db.execute("select 1 from qy_outline where owner=? and address=? and state='waiting'", (x["owner"], x["address"])).fetchone(): return
         got = s.q.check.reader({"do": "outline", "html": text}) if x["answer"]["status"] == 200 else None
-        s.db.execute("update qy_outline set state=?, lang=?, heads=?, words=?, kinds=? where owner=? and address=? and state='waiting'", ("read" if got else "not_read", got and got["lang"], json.dumps(got["headings"]) if got else None, got and got["words"], json.dumps(got["kinds"]) if got else None, x["owner"], x["address"]))
+        s.db.execute("update qy_outline set state=?, lang=?, heads=?, words=?, kinds=? where owner=? and address=? and state='waiting'", ("read" if got else "not_read", got and got["lang"], json.dumps(got["headings"]) if got else None, got and got["words"], json.dumps({k: got[k] for k in ("kinds", "pics", "paras")}) if got else None, x["owner"], x["address"]))
 
     def outlines(s, owner, site):
         out = {}
         for w, a, st, lang, heads, n, kinds in s.db.execute("select word, address, state, lang, heads, words, kinds from qy_outline where owner=? and site=? and country='' order by asked desc, word, place", (owner, site)):
             o = out.setdefault(w, {"word": w, "waiting": 0, "closed": 0, "results": []})
             if st == "waiting": o["waiting"] += 1
-            elif st == "read": o["results"].append({"address": a, "lang": lang, "headings": json.loads(heads), "words": n, "kinds": json.loads(kinds or "[]"), **({"band": b["band"]} if (b := s.q.rivals.band(s.q.host_of(a))) else {})})
+            elif st == "read": o["results"].append({"address": a, "lang": lang, "headings": json.loads(heads), "words": n, **(k if isinstance(k := json.loads(kinds or "[]"), dict) else {"kinds": k}), **({"band": b["band"]} if (b := s.q.rivals.band(s.q.host_of(a))) else {})})
             else: o["closed"] += 1
         return list(out.values())
 

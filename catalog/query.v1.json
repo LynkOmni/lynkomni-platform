@@ -3542,12 +3542,16 @@
   "letters": 200,
   "rule": "What a website check reads: the addresses a business leaves out, the most pages in one check, and how often it runs by itself. The start page is always read. A business may name the only parts or the very pages to be read, extras behind a question mark that do not matter, a slower pace, and a day and an hour of its own clock; a time missed by more than a day is not made up. Findings of a page that is left out go away; they are not called fixed. A smaller number never takes a page for gone."
  },
+ "slips": {"pages": 2000, "letters_least": 6, "letters_most": 24, "on_least": 3, "often_most": 2, "shown": 20, "rule": "Words that may be typed wrong are found by the website's own words alone, in every language that puts spaces between words: a word on one page, one letter away from a word on three pages or more. Words with a capital are left out, because they can be names."},
  "rules": {
-  "ways": ["say", "not_say", "code", "not_code"],
+  "ways": ["say", "not_say", "code", "not_code", "take"],
+  "gap": " … ",
+  "taken": 50,
+  "taken_letters": 120,
   "most": 20,
   "letters": 200,
   "shown": 5,
-  "rule": "A business's own checks: what every page, every page whose address begins in a given way, or every page of an own group must say or must never say, in what visitors read or in the page's code. Plain words, no formulas. Judged on every page a website check reads; they never change the health, which stays comparable."
+  "rule": "A business's own checks: what every page, every page whose address begins in a given way, or every page of an own group must say or must never say, in what visitors read or in the page's code. Plain words, no formulas. A business may also take one thing from every page: what stands between two marks it names. Judged on every page a website check reads; they never change the health, which stays comparable."
  },
  "asked": {
   "start": {
@@ -3719,7 +3723,7 @@
   "rule": "How the business's own pages hang together, from the last website check: how many taps each is from the start page, which pages are linked most, which are far away, and which no page links to. The most visited come first, because they lose most."
  },
  "table": {
-  "flow_pages": 200,
+  "beside_shown": 50, "beside_words_pct": 30, "flow_pages": 200,
   "words": 10,
   "group_pages": 20,
   "found": 50,

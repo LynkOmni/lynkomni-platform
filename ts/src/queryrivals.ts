@@ -33,7 +33,7 @@ export function qyShares(sites: { site: string; owner: string; visits: number }[
   const rows = [...by].map(([owner, x]) => ({ owner, ...x })).sort((a, b) => b.visits - a.visits || (a.owner < b.owner ? -1 : 1)), p = qyParts100(rows.map((r) => r.visits)); return rows.map((r, i) => ({ ...r, share_bp: p[i]! }));
 }
 
-export interface QySeenPage { address: string; status: number; hops: number; hidden: boolean; title: string; words: number; linking: number; main: string | null; per?: number | null; video?: boolean }
+export interface QySeenPage { address: string; status: number; hops: number; hidden: boolean; title: string; words: number; linking: number; main: string | null; per?: number | null; video?: boolean; built?: string[] }
 export type QyChange = "gone" | "moved" | "hidden" | "main_address_changed" | "title_changed" | "text_cut" | "links_lost" | "new" | "back";
 export function qyChanges(old: QySeenPage | null, now: QySeenPage): QyChange[] {
   if (!old) return ["new"]; const out: QyChange[] = [], ok = (p: QySeenPage): boolean => p.status > 0 && p.status < 400;

@@ -235,7 +235,7 @@ test("every single link, on the screen and in the file", () => {
   v.f["lnstate"] = "new"; assert.equal(rows(), 4); assert.ok(v.draw().includes(W["qy_ln_need"]!)); v.f["lntime"] = "7"; v.f["lnfind"] = "travel"; v.act("lnshow"); assert.equal(rows(), 1); v.act("lnoff"); v.f["lnstate"] = "lost"; v.f["lntime"] = "28"; assert.equal(rows(), 1); assert.ok(v.draw().includes("old-blog.example/x")); v.f["lntime"] = "7"; assert.equal(rows(), 0);
   const h = v.draw(); for (const k of ["qy_lp", "qy_le", "qy_lw"]) assert.ok(h.includes(`${W[k]!}</h2>`), k);
 });
-const PLAIN = { only: [], exact: false, drop: [], slow: false, day: null, hour: null, zone: "" };
+const PLAIN = { only: [], exact: false, drop: [], slow: false, day: null, hour: null, zone: "", lang: "" };
 test("the website check: filters, all pages, two checks, what it reads, and how far it is", () => {
   const { v, w } = make(), sec = (k: string) => v.doc("en", "ltr")!.sections.find((x) => x.heading.startsWith(W[k]!)), pages = (): string[] => sec("qy_ap")!.table!.rows.map((r) => String(r[0])); v.act("go:site"); const finds = v.doc("en", "ltr")!.sections[0]!.table!.rows.length;
   v.f["fgtheme"] = "speed"; const n = v.doc("en", "ltr")!.sections[0]!.table!.rows.length; assert.ok(n > 0 && n < finds); v.f["fglevel"] = "high"; v.f["fgfind"] = "/nowhere"; v.act("fgshow"); assert.ok(v.draw().includes(W["qy_nothing"]!)); v.act("fgoff"); assert.equal(v.doc("en", "ltr")!.sections[0]!.table!.rows.length, finds);

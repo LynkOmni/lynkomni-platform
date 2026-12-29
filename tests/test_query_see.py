@@ -107,6 +107,16 @@ class See(unittest.TestCase):
         db.execute("insert into qy_open_title values('rye','map.example','Rye','x')"); db.execute("insert into qy_band(host, month, band) values('news.example','2026-11',1000)")
         self.assertEqual(self.s.link_facts("m", S), [{"site": "dull.example", "popular": False, "topic": False, "counts": True}, {"site": "map.example", "popular": False, "topic": True, "counts": False}, {"site": "news.example", "popular": True, "topic": False, "counts": True}])
 
+    def test_a_test_website_beside_the_live_one(self):
+        """By hand: / is the same; /rye has another title; /cakes only live; /new only on the test website, which one search engine may show."""
+        self.q.add_site("m", "https://try.example"); put = lambda w, path, **k: self.q.db.execute("insert into qy_print values('m',?,?,?)", (w, f"https://{w}{path}", json.dumps({"status": 200, "hops": 0, "hidden": True, "title": "T", "desc": "", "h1": "H", "words": 100, **k})))
+        put(S, "/"); put(S, "/rye", title="Rye"); put(S, "/cakes"); put(S, "/old", hops=1); put("try.example", "/", words=130); put("try.example", "/rye/", title="Rye bread"); put("try.example", "/new", hidden=False)
+        look = lambda l, role="staff": self.q.see.table("m", role, S, l, T)
+        self.assertEqual(look(["beside:try.example"]), [{"line": "beside:try.example", "kind": "beside", "site": "try.example", "pages": [3, 3], "live": [1, ["/cakes"]], "test": [1, ["/new"]], "differ": [1, [["/rye", [["title", "Rye", "Rye bread"]]]]], "open": 1}])
+        with self.assertRaises(ValueError): look(["beside:" + S])
+        with self.assertRaises(LookupError): look(["beside:not-mine.example"])
+        with self.assertRaises(PermissionError): look(["beside:try.example"], "client")
+
     def test_a_page_beside_another_only_from_what_was_read(self):
         db, pair = self.q.db.execute, lambda a, b, role="staff": self.q.see.pair("m", role, S, a, b); H = f"https://{S}"
         for p, t in (("/rye", "Rye bread"), ("/", "Bakery")): db("insert into qy_face values('m',?,?,?,'',?,'en')", (S, H + p, t, t))
