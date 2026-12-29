@@ -459,3 +459,8 @@ test("words new in search and words that left it: followed with one tap, in file
   v.page = "home"; v.f["ask"] = W["qy_ask_arrivals"]!; v.act("ask"); assert.ok(plain(v.draw()).includes("bread near kimironko: shown 60")); v.f["rpadd"] = "arrivals"; v.act("partadd"); v.act("go:report"); assert.ok(JSON.stringify(v.doc("en", "ltr")).includes(W["qy_nf"]!));
   A.new = A.lost = { all: 0, rows: [] }; v.page = "ranks"; assert.ok(v.draw().includes(W["qy_nf_none"]!)); w.arrivals = null; assert.ok(!v.draw().includes(W["qy_nf_none"]!));
 });
+test("what each page brings from search: winners, losers and most, on the page, in files, a report and an answer", () => {
+  const { v, w } = make(), plain = (x: string): string => x.replace(/[\u2066\u2069]/g, ""); v.page = "ranks"; const h = plain(v.draw()); for (const x of [W["qy_ps"]!, W["qy_ps_up"]!, W["qy_ps_down"]!, W["qy_ps_top"]!, "A month ago: 71 · Shown: 2310. Words: 24. Best word: rye bread."]) assert.ok(h.includes(x), x);
+  assert.ok(JSON.stringify(v.doc("en", "ltr")).includes(W["qy_ps_down"]!)); v.page = "home"; v.f["ask"] = W["qy_ask_page_search"]!; v.act("ask"); assert.ok(plain(v.draw()).includes(`${W["qy_ps_down"]}: /cakes: 38`)); v.f["rpadd"] = "page_search"; v.act("partadd"); v.act("go:report"); assert.ok(JSON.stringify(v.doc("en", "ltr")).includes(W["qy_ps"]!));
+  w.page_search!.up = { all: 0, rows: [] }; v.page = "ranks"; assert.ok(v.draw().includes(W["qy_ps_none"]!)); w.page_search = null; assert.ok(!v.draw().includes(W["qy_ps_none"]!));
+});

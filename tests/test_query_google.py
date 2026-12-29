@@ -89,6 +89,19 @@ class Google(unittest.TestCase):
         self.db("delete from qy_gday where day=?", (day(40),)); K.anew("m", S); r = K.label_visits("m", S, today); self.assertEqual((r["Loaves"]["now"], r["Loaves"]["before"]), (112, None), "a day that was not read: nothing is said, never less"); self.assertNotIn(day(40)[:7], [m for m, _ in r["Loaves"]["months"]])
         tag("bread kigali", "Loaves", False); self.assertEqual(K.label_visits("m", S, today)["Loaves"]["now"], 84, "always the words that carry the label now")
 
+    def test_what_each_page_brings_and_which_really_win_or_lose(self):
+        """By hand, 28 days each: / 84 now, 84 before; /rye 56 and 28: 28 x 28 = 784 > 4 x 84; /tea 9 and 5: 16 < 56, chance; /cakes 0 and 28; /new 4 and 0: fewer than 5; /old only shown."""
+        self.on(); K = self.q.keep; today = day(0); self.db("delete from qy_shown")
+        for i in range(1, 57):
+            self.db("insert into qy_gday values('m',?,?)", (S, day(i))); now = i <= 28; put = lambda p, w, n, c: self.db("insert into qy_shown values('m',?,?,?,?,?,?)", (S, f"https://{S}{p}", w, day(i), n, c)); put("/", "bread", 10, 2); put("/", "rolls", 5, 1); put("/rye", "rye", 9, 2 if now else 1)
+            if i in (1, 2, 3, 4, 5, 6, 7, 8, 9) or 30 <= i <= 34: put("/tea", "tea", 2, 1)
+            if not now: put("/cakes", "cake", 3, 1)
+            if i <= 4: put("/new", "fair", 1, 1)
+            if i == 7: put("/old", "x", 8, 0)
+        self.db("insert or ignore into qy_place values('m',?,'bread','phone',?,10,1,1)", (S, day(56))); self.db("update qy_google set last=?", (day(1),)); K.anew("m", S); r = K.page_search("m", S, today)
+        self.assertEqual(r, {"up": {"all": 1, "rows": [["/rye", 56, 28, 252, 1, "rye"]]}, "down": {"all": 1, "rows": [["/cakes", 0, 28, 0, 0, ""]]}, "top": {"all": 4, "rows": [["/", 84, 84, 420, 2, "bread"], ["/rye", 56, 28, 252, 1, "rye"], ["/tea", 9, 5, 18, 1, "tea"], ["/new", 4, 0, 4, 1, "fair"]]}})
+        self.db("delete from qy_gday where day=?", (day(40),)); K.anew("m", S); self.assertIsNone(K.page_search("m", S, today))
+
     def test_words_new_in_search_and_words_that_left_it(self):
         """By hand: a shown 1 a day in the last 28 days only (28, clicked 28); b twice in them (chance); c before only, 3 x 10 shown, clicked 0; d on both sides; e now, one day, 5 shown and never clicked."""
         self.on(); K = self.q.keep; self.db("delete from qy_place"); today = day(0)

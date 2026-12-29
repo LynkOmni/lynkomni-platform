@@ -50,6 +50,9 @@ export function qyCut(text: string, most: number): { shown: string; cut: boolean
 }
 /** Two ways to more visits without a new page (services/query_desk.py chances): own pages that compete for one word, and words shown often but seldom clicked. */
 export interface QyChances { clash: { word: string; shows: number; pages: { path: string; shows: number; clicks: number }[] }[]; seldom: { word: string; path: string | null; place_x10: number; shows: number; rate_bp: number; usual_bp: number; missed: number }[]; /** Words whose place on phones and on computers differs much. */ devices: { word: string; phone_x10: number; computer_x10: number; shows: number }[] }
+/** What each own page brings from search (services/query_keep.py page_search): [path, visits, visits before, shown, words, the word that brings most]. */
+export interface QyPageSearch { up: QyPageGroup; down: QyPageGroup; top: QyPageGroup }
+export interface QyPageGroup { all: number; rows: [path: string, visits: number, before: number, shows: number, words: number, best: string][] }
 /** Words new in search in the last 28 days, and words that showed the website no more (services/query_keep.py arrivals): [word, shown, clicked]. */
 export interface QyArrivals { new: QyArrived; lost: QyArrived }
 export interface QyArrived { all: number; rows: [word: string, shows: number, clicks: number][] }

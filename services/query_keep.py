@@ -11,6 +11,7 @@ import json
 import re
 import time
 import unicodedata
+import urllib.parse
 
 from services import query as Q
 
@@ -177,6 +178,21 @@ class QueryKeep:
         for k, a, b in (("new", "now", "before"), ("lost", "before", "now")):
             l = [[w, n, c or 0] for w, n, c in s.db.execute(q, (owner, site, *S[a], A["shows_least"])) if w not in here[b]]; out[k] = {"all": len(l), "rows": l[:A["shown"]]}
         return out
+
+    def page_search(s, owner, site, today): return s.known(owner, site, "page_search", today, lambda: s._page_search(owner, site, today))
+
+    def _page_search(s, owner, site, today):
+        """What each own page brings from search (catalog "page_search"): [path, visits, visits before, shown, words, the word that brings most]. None: a day was not read."""
+        P, S, at = REG["page_search"], s._spans(owner, site, today), {}
+        if "now" not in S or "before" not in S: return None
+        q = "select page, word, sum(case when day>=? then clicks else 0 end), sum(case when day<? then clicks else 0 end), sum(case when day>=? then shows else 0 end) from qy_shown where owner=? and site=? and day between ? and ? group by page, word"; first = S["now"][0]
+        for page, word, new, old, shows in s.db.execute(q, (first, first, first, owner, site, S["before"][0], S["now"][1])):
+            u = urllib.parse.urlsplit(page); x = at.setdefault((u.path or "/") + ("?" + u.query if u.query else ""), [0, 0, 0, 0, (0, 0, "")]); x[0] += new; x[1] += old; x[2] += shows; x[3] += shows > 0
+            if shows and (new, shows) > x[4][:2]: x[4] = (new, shows, word)
+        if not at: return None
+        rows = [[p, a, b, n, w, best[2]] for p, (a, b, n, w, best) in at.items()]; real = lambda r: abs(r[1] - r[2]) >= P["least"] and (r[1] - r[2]) ** 2 > 4 * (r[1] + r[2])
+        cut = lambda l, key: {"all": len(l), "rows": sorted(l, key=lambda r: (key(r), r[0]))[:P["shown"]]}
+        return {"up": cut([r for r in rows if real(r) and r[1] > r[2]], lambda r: r[2] - r[1]), "down": cut([r for r in rows if real(r) and r[1] < r[2]], lambda r: r[1] - r[2]), "top": cut([r for r in rows if r[1]], lambda r: -r[1])}
 
     def _label_visits(s, owner, site, today):
         spans = s._spans(owner, site, today, REG["see"]["label_months"])
@@ -447,7 +463,7 @@ class QueryKeep:
         shown = dict(q("select word, sum(shows) from qy_place where owner=? and site=? and substr(day,1,7)=? group by word", month)); words = sorted((w for x, w in s.followed(owner) if x == site), key=lambda w: (-(shown.get(w) or 0), w))[:10]
         return {"visits": n[0] if n[1] else None, "sources": q(f"select source, sum(visits) {of} group by source having sum(visits)>0 order by 2 desc, 1", month), "pages": q(f"select page, sum(visits) {of} group by page having sum(visits)>0 order by 2 desc, 1 limit 5", month),
                 "places": [[w, s._place(owner, site, w, end)] for w in words], "health": run[0] if run else None,
-                "end": {"web": s.q.check._web(owner, site, (first - dt.timedelta(days=28)).isoformat()), "chances": s.q.desk._chances(owner, site, first.isoformat()), "rules": s.q.check.rules(owner, site), "did": s.q.did_month(owner, site, month), "pace": s.q.site.pace(owner, site, (first - dt.timedelta(days=1)).isoformat()), "steps": s.steps(owner, site, [w for x, w in s.followed(owner) if x == site], (first - dt.timedelta(days=1)).isoformat(), {w: n or 0 for w, n in shown.items()}), "arrivals": s._arrivals(owner, site, first.isoformat())}}          # as they stand when the report is prepared, on the first of the next month
+                "end": {"web": s.q.check._web(owner, site, (first - dt.timedelta(days=28)).isoformat()), "chances": s.q.desk._chances(owner, site, first.isoformat()), "rules": s.q.check.rules(owner, site), "did": s.q.did_month(owner, site, month), "pace": s.q.site.pace(owner, site, (first - dt.timedelta(days=1)).isoformat()), "steps": s.steps(owner, site, [w for x, w in s.followed(owner) if x == site], (first - dt.timedelta(days=1)).isoformat(), {w: n or 0 for w, n in shown.items()}), "arrivals": s._arrivals(owner, site, first.isoformat()), "page_search": s._page_search(owner, site, first.isoformat())}}          # as they stand when the report is prepared, on the first of the next month
 
     def client_reports(s, owner, now=None):
         """Last month's report of each client: its own websites only, totals only. Each is a draft for a person to send."""

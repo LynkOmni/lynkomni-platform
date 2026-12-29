@@ -1857,6 +1857,7 @@
      }
     },
     "arrivals": null,
+    "page_search": null,
     "label_visits": {
      "Breakfast": {
       "now": 0,
@@ -3449,6 +3450,7 @@
      }
     },
     "arrivals": null,
+    "page_search": null,
     "label_visits": {
      "Breakfast": {
       "now": 0,
@@ -3731,6 +3733,7 @@
     },
     "steps": null,
     "arrivals": null,
+    "page_search": null,
     "label_visits": {},
     "pace": {
      "months": [],
