@@ -42,8 +42,11 @@
    0,
    1,
    24,
-   72
+   72,
+   168
   ],
+  "careful": ["payments:payments.request", "payments:refunds.request", "recovery:retries.write", "exchange:transfers.write", "essentials:purchases.request", "cards:limits.write", "cards:cards.freeze_request", "cards:statements.read", "developer:apps.write", "devices:connections.write", "voting:rolls.write", "identity:identity.start", "identity:identity.read", "hr:staff.read", "hr:staff.write", "hr:leave.read", "crm:contacts.read", "crm:contacts.write", "attendance:people.read", "attendance:people.write", "documents:files.read", "documents:signatures.write", "chat:conversations.read", "jobs:applications.read"],
+  "careful_note": "A permission that can move money, change access or show people or their papers: the page says so before a key gets it.",
   "step_up": "developer_key_new",
   "may_name_networks": true
  },

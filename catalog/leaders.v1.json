@@ -2012,6 +2012,62 @@
      "lynkomni": "Up to five separate practice places for an app, each with its own records, clock and keys: filled with a sample, from a file with every problem named, or as a copy of another; moved forward in time with its waiting notices; started again or deleted alone. A real card number is refused",
      "built": true,
      "where": "core/practice.py, services/practice_places.py, ts/src/devplaces.ts, tests/test_practice_places.py"
+    },
+    {
+     "id": "keys_looked_after",
+     "leader": "A key has a name, a note and its own permissions, changed later; replaced with a chosen overlap",
+     "lynkomni": "The same, and every key shows the permissions it never used with one tap to take them away; more for a live key always asks who you are",
+     "built": true,
+     "where": "ts/src/devdesk.ts, ts/src/devlive.ts, services/dev_desk.py, ts/test/devdesk.test.ts, tests/test_dev_desk.py"
+    },
+    {
+     "id": "requests_found",
+     "leader": "Requests found by filters, failures grouped by error, one request with its whole story",
+     "lynkomni": "The same, with the fix beside every reason; of a real business only the names of the fields are kept",
+     "built": true,
+     "where": "ts/src/devdesk.ts, ts/src/devlive.ts, services/dev_desk.py, ts/test/devdesk.test.ts, tests/test_dev_desk.py"
+    },
+    {
+     "id": "one_notice",
+     "leader": "Every try of a notice, one notice sent again, a description of an address",
+     "lynkomni": "The same, and the notice keeps its number so the app knows it has had it",
+     "built": true,
+     "where": "ts/src/devdesk.ts, ts/src/devlive.ts, services/dev_desk.py, ts/test/devdesk.test.ts, tests/test_dev_desk.py"
+    },
+    {
+     "id": "health_page",
+     "leader": "Health alerts with their history and the time to put them right",
+     "lynkomni": "Built in the next piece",
+     "built": false,
+     "build_in": "11"
+    },
+    {
+     "id": "page_shell",
+     "leader": "A shell inside the page",
+     "lynkomni": "The engine works in lynkdev; the page itself comes in the next piece",
+     "built": false,
+     "build_in": "11"
+    },
+    {
+     "id": "access_rules",
+     "leader": "Access rules used again for several keys, and a default for new keys",
+     "lynkomni": "Built in the next piece",
+     "built": false,
+     "build_in": "11"
+    },
+    {
+     "id": "go_live_list",
+     "leader": "A checklist before going live",
+     "lynkomni": "Built in the next piece",
+     "built": false,
+     "build_in": "11"
+    },
+    {
+     "id": "all_events",
+     "leader": "Every event of all addresses in one list, and the version an address uses",
+     "lynkomni": "Built in the next piece",
+     "built": false,
+     "build_in": "11"
     }
    ],
    "tasks_target": 20,

@@ -14267,5 +14267,15 @@
  "khp_bad_most": "Write the amount in digits.",
  "khp_bad_plan": "Your plan has no room for another helper.",
  "khp_plan_how": "Stop one you no longer need, or choose a higher plan.",
- "khp_room": "Helpers in your plan: {n} of {all}"
+ "khp_room": "Helpers in your plan: {n} of {all}",
+ "dp_use_all": "Everything the app may do",
+ "dp_use_own": "My own choice",
+ "dp_careful": "This key can move money, change access, or show people or their papers. Give it only to the program that needs it.",
+ "dp_old_for": "The old key works on for",
+ "dp_unused": "This key has never used",
+ "dp_trim": "Take away what it never used",
+ "dp_failed_by": "Failed requests by reason",
+ "dp_no_match": "No request fits this choice.",
+ "dk_number": "Number of a request or record",
+ "dp_hook_sure": "Delete this address? Notices still on their way to it will stop."
 }

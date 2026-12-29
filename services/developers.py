@@ -58,7 +58,8 @@ class Developers:
         create table if not exists dv_keys(key_id text primary key, app text, env text, digest text unique, name text, scopes text, networks text, at real, ends real, stopped real, last_used real, place text);
         create table if not exists dv_allowed(app text, business text, scope text, by text, at real, primary key(app, business, scope));
         create table if not exists dv_repeat(app text, env text, k text, mark text, state text, answer text, at real, primary key(app, env, k));
-        create table if not exists dv_log(request_id text primary key, app text, key_id text, env text, business text, scope text, method text, path text, sent text, status integer, code text, ms integer, at real, place text, record text);
+        create table if not exists dv_log(request_id text primary key, app text, key_id text, env text, business text, scope text, method text, path text, sent text, status integer, code text, ms integer, at real, place text, record text, address text);
+        create table if not exists dv_tries(send text, at real, said text); create index if not exists dv_tries_of on dv_tries(send);
         create index if not exists dv_log_app on dv_log(app, at);
         create table if not exists dv_day(owner text, day text, n integer, primary key(owner, day));
         create table if not exists dv_second(key_id text primary key, at integer, n integer);
@@ -70,6 +71,8 @@ class Developers:
         create table if not exists dv_places(place text primary key, app text, name text, doc text, at real, used real);
         create table if not exists dv_seen(business text primary key, seq integer);""")
         s.agents = AgentDoor(s)
+        from services.dev_desk import DevDesk
+        s.desk = DevDesk(s)                                   # names and notes of keys, requests found and grouped, one notice again
         from services.cloud_events import SandboxCloudEvents
         s.clouds = SandboxCloudEvents()
         from services.dev_files import SettingsFile, Batches
@@ -83,6 +86,8 @@ class Developers:
         s.gate = s.hub.gate                                                       # no permission is written down for an app nobody looked at
 
     # ---- small helpers
+    @staticmethod
+    def now(n=None): return _now(n)
     def _fact(s, type_, now=None, **facts):
         s.c.store.append(COMPANY, "server", type_, facts, ts=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(_now(now))))
     def _app(s, app):
@@ -300,8 +305,8 @@ class Developers:
             mark = '"' + D.fingerprint("GET", "", out)[:32] + '"'; headers = {**headers, "ETag": mark}
             if have and have == mark: status, out = 304, {}
         code = out["error"]["code"] if status >= 400 and "error" in out else None
-        s.db.execute("insert into dv_log values(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", (rid, seen["app"], seen["key_id"], seen["env"], business if seen["app"] else None, scope if seen["app"] else None, method.upper(),
-                     path.split("?")[0][:200] if seen["app"] else None, json.dumps(D.clean(sorted(body) if isinstance(body, dict) else None)), status, code, int((time.perf_counter() - began) * 1000), t, seen["place"], seen["record"]))
+        s.db.execute("insert into dv_log values(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", (rid, seen["app"], seen["key_id"], seen["env"], business if seen["app"] else None, scope if seen["app"] else None, method.upper(),
+                     path.split("?")[0][:200] if seen["app"] else None, json.dumps(D.clean(sorted(body) if isinstance(body, dict) else None)), status, code, int((time.perf_counter() - began) * 1000), t, seen["place"], seen["record"], (address or None) if seen["app"] else None))
         s.db.commit()
         return {"status": status, "body": out, "headers": {**headers, "Request-Id": rid}}
     def http(s, method, url, headers, raw=b"", address="", now=None):
@@ -531,7 +536,7 @@ class Developers:
             h = s._hook(hook)
             if h["state"] != "on" or s._app(h["app"])["state"] != "on" or hook in held: continue
             if s._waits(json.loads(body)["type"], business, t): continue             # its service is switched off for work: it waits, and no try is counted
-            got = s._post(h, send, body, t); ok = type(got) is int and 200 <= got < 300
+            got = s._post(h, send, body, t); s.db.execute("insert into dv_tries values(?,?,?)", (send, t, str(got))); ok = type(got) is int and 200 <= got < 300
             if ok:
                 done += 1; s.db.execute("update dv_sends set state='confirmed', tries=tries+1, last_code=?, at=? where send=?", (str(got), t, send))
                 s.db.execute("update dv_hooks set failing_since=null where hook=?", (hook,)); continue
@@ -569,7 +574,7 @@ class Developers:
     def tidy(s, now=None):
         t = _now(now)
         s.db.execute("delete from dv_log where at<?", (t - D.REG["logs"]["keep_days"] * DAY,)); s.db.execute("delete from dv_repeat where at<?", (t - D.REG["idempotency"]["keep_days"] * DAY,))
-        s.db.execute("delete from dv_sends where state in ('confirmed','failed') and first_at<?", (t - D.REG["webhooks"]["resend_days"] * DAY,)); s.places.tidy(t); s.batches.tidy(t); s.rules.tidy(t); s.db.commit()
+        s.db.execute("delete from dv_sends where state in ('confirmed','failed') and first_at<?", (t - D.REG["webhooks"]["resend_days"] * DAY,)); s.db.execute("delete from dv_tries where send not in (select send from dv_sends)"); s.places.tidy(t); s.batches.tidy(t); s.rules.tidy(t); s.db.commit()
 
 
 def register(flow, p):
