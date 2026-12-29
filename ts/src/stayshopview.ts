@@ -87,7 +87,7 @@ export class SleepPart extends MpPart<SlState> {
   override coming(): MpOrder[] { return this.h.ticket && !this.h.apart ? [] : super.coming(); }
   start(svc: string, day: string): void { if (this.cur !== this.h.currency() && !this.made1?.orders.length) this.made1 = null; const was = this.S; this.S = this.fresh(svc === "accommodation" ? "accommodation" : "hotel"); if (was.day >= this.today()) Object.assign(this.S, { day: was.day, nights: was.nights, rooms: was.rooms, adults: was.adults, young: was.young, n: was.n, pets: was.pets }); if (day && day >= this.today()) this.S.day = day; }
   /** Opens one house from a search or a card elsewhere on the page; false when it is not one of these. */
-  house(id: string, day = ""): boolean { const h = this.E.house(id) ?? this.E.houses.find((x) => x.handle === id); if (!h) return false; if (day >= this.today()) this.S.day = day; Object.assign(this.S, { at: "one", id: h.id, picks: {}, svc: SL_HOMES.includes(h.kind) ? "accommodation" : "hotel" }); return true; }
+  house(id: string, day = "", nights = 0, guests = 0): boolean { const h = this.E.house(id) ?? this.E.houses.find((x) => x.handle === id); if (!h) return false; if (day >= this.today()) this.S.day = day; if (nights) this.S.nights = nights; if (guests && guests !== this.S.n) { Object.assign(this.S, { adults: guests, young: [] }); this.guests(); } Object.assign(this.S, { at: "one", id: h.id, picks: {}, svc: SL_HOMES.includes(h.kind) ? "accommodation" : "hotel" }); return true; }
 
   // ---- words
   private has(k: StHas): string { return this.t(SL_HAS[k] ?? `bc_st_h_${k}`); }
