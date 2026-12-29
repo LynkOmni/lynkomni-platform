@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "a61da173cbc303b41af4eca2eb1efd94507ad4c95f694c7de5d63cd7f2fe9a15",
+ "source_sha256": "482e62836e6fe616ccaa27c540c0f59bbd8fd3a204945f2fc7184607ec63cca3",
  "texts": {
   "bc_a_add": "다른 것 추가",
   "bc_a_alone": "한 부분을 취소해도 나머지는 그대로입니다.",
@@ -858,6 +858,8 @@
   "bc_of_spot_eg": "예: 호텔 정문",
   "bc_of_spot_how": "장소와 출입구를 적어 주세요.",
   "bc_of_spot_no": "기사가 어디로 갈지 알아야 합니다.",
+  "bc_of_table": "테이블 선택",
+  "bc_of_table_how": "건너뛰어도 됩니다. 그러면 알맞은 테이블을 드립니다.",
   "bc_of_thanked": "감사합니다. 나머지와 함께 전달됩니다.",
   "bc_of_thanks": "감사의 마음",
   "bc_of_thanks_how": "원하실 때만 하세요. 나머지와 같은 방법으로 냅니다.",

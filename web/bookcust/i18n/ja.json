@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "a61da173cbc303b41af4eca2eb1efd94507ad4c95f694c7de5d63cd7f2fe9a15",
+ "source_sha256": "482e62836e6fe616ccaa27c540c0f59bbd8fd3a204945f2fc7184607ec63cca3",
  "texts": {
   "bc_a_add": "ほかのものを追加",
   "bc_a_alone": "1つを取り消しても、ほかは残ります。",
@@ -858,6 +858,8 @@
   "bc_of_spot_eg": "例：ホテルの正面玄関",
   "bc_of_spot_how": "場所と入口を書いてください。",
   "bc_of_spot_no": "運転手に行き先を伝える必要があります。",
+  "bc_of_table": "テーブルを選ぶ",
+  "bc_of_table_how": "選ばなくてもかまいません。その場合は人数に合うテーブルになります。",
   "bc_of_thanked": "ありがとうございます。ほかの代金と一緒に届きます。",
   "bc_of_thanks": "お礼の気持ち",
   "bc_of_thanks_how": "ご希望の場合のみ。ほかと同じ方法でお支払いします。",

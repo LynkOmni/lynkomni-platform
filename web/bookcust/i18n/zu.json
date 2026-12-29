@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "a61da173cbc303b41af4eca2eb1efd94507ad4c95f694c7de5d63cd7f2fe9a15",
+ "source_sha256": "482e62836e6fe616ccaa27c540c0f59bbd8fd3a204945f2fc7184607ec63cca3",
  "texts": {
   "bc_a_add": "Engeza okuthile",
   "bc_a_alone": "Uma ukhansela ingxenye eyodwa, ezinye ziyasala.",
@@ -858,6 +858,8 @@
   "bc_of_spot_eg": "Isibonelo: ihhotela, umnyango omkhulu",
   "bc_of_spot_how": "Bhala indawo nomnyango.",
   "bc_of_spot_no": "Umshayeli udinga ukwazi ukuthi eze kuphi.",
+  "bc_of_table": "Khetha itafula lakho",
+  "bc_of_table_how": "Ungakweqa lokhu. Uzobe usuthola itafula elifanele.",
   "bc_of_thanked": "Siyabonga. Bakuthola nokunye.",
   "bc_of_thanks": "Okungeziwe kwabo",
   "bc_of_thanks_how": "Uma ufuna kuphela. Kukhokhwa njengokunye.",

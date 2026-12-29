@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "a61da173cbc303b41af4eca2eb1efd94507ad4c95f694c7de5d63cd7f2fe9a15",
+ "source_sha256": "482e62836e6fe616ccaa27c540c0f59bbd8fd3a204945f2fc7184607ec63cca3",
  "texts": {
   "bc_a_add": "Ƙara wani abu",
   "bc_a_alone": "Idan ka soke ɓangare ɗaya, sauran suna nan.",
@@ -858,6 +858,8 @@
   "bc_of_spot_eg": "Misali: otal, babbar ƙofa",
   "bc_of_spot_how": "Rubuta wurin da ƙofar.",
   "bc_of_spot_no": "Direban yana bukatar sanin inda zai zo.",
+  "bc_of_table": "Zaɓi teburinka",
+  "bc_of_table_how": "Za ka iya barin wannan. Sai a ba ka teburin da ya dace.",
   "bc_of_thanked": "Mun gode. Za su samu tare da sauran.",
   "bc_of_thanks": "Ƙari dominsu",
   "bc_of_thanks_how": "Idan kana so kawai. Ana biya kamar sauran.",

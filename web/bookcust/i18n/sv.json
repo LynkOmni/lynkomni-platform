@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "a61da173cbc303b41af4eca2eb1efd94507ad4c95f694c7de5d63cd7f2fe9a15",
+ "source_sha256": "482e62836e6fe616ccaa27c540c0f59bbd8fd3a204945f2fc7184607ec63cca3",
  "texts": {
   "bc_a_add": "Lägg till något",
   "bc_a_alone": "Om du avbokar en del finns de andra kvar.",
@@ -858,6 +858,8 @@
   "bc_of_spot_eg": "Till exempel: hotellet, huvudentrén",
   "bc_of_spot_how": "Skriv platsen och ingången.",
   "bc_of_spot_no": "Föraren behöver veta vart han ska komma.",
+  "bc_of_table": "Välj ditt bord",
+  "bc_of_table_how": "Du kan hoppa över detta. Då får du ett bord som passar.",
   "bc_of_thanked": "Tack. De får det med resten.",
   "bc_of_thanks": "Något extra till dem",
   "bc_of_thanks_how": "Bara om du vill. Det betalas som resten.",

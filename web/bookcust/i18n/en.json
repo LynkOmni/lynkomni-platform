@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "a61da173cbc303b41af4eca2eb1efd94507ad4c95f694c7de5d63cd7f2fe9a15",
+ "source_sha256": "482e62836e6fe616ccaa27c540c0f59bbd8fd3a204945f2fc7184607ec63cca3",
  "texts": {
   "bc_a_add": "Add something",
   "bc_a_alone": "If you cancel one part, the others stay.",
@@ -858,6 +858,8 @@
   "bc_of_spot_eg": "For example: the hotel, main door",
   "bc_of_spot_how": "Write the place and the door.",
   "bc_of_spot_no": "The driver needs to know where to come.",
+  "bc_of_table": "Choose your table",
+  "bc_of_table_how": "You can leave this out. You then get a table that fits.",
   "bc_of_thanked": "Thank you. They get it with the rest.",
   "bc_of_thanks": "Something extra for them",
   "bc_of_thanks_how": "Only if you want to. It is paid like the rest.",

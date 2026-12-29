@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "a61da173cbc303b41af4eca2eb1efd94507ad4c95f694c7de5d63cd7f2fe9a15",
+ "source_sha256": "482e62836e6fe616ccaa27c540c0f59bbd8fd3a204945f2fc7184607ec63cca3",
  "texts": {
   "bc_a_add": "Thêm dịch vụ",
   "bc_a_alone": "Nếu bạn hủy một phần, các phần khác vẫn giữ.",
@@ -858,6 +858,8 @@
   "bc_of_spot_eg": "Ví dụ: khách sạn, cửa chính",
   "bc_of_spot_how": "Hãy ghi địa điểm và cửa.",
   "bc_of_spot_no": "Tài xế cần biết phải đến đâu.",
+  "bc_of_table": "Chọn bàn của bạn",
+  "bc_of_table_how": "Bạn có thể bỏ qua. Khi đó bạn nhận một bàn vừa đủ.",
   "bc_of_thanked": "Cảm ơn bạn. Họ nhận cùng phần còn lại.",
   "bc_of_thanks": "Chút quà thêm cho họ",
   "bc_of_thanks_how": "Chỉ khi bạn muốn. Trả giống như phần còn lại.",

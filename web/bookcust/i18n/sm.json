@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "a61da173cbc303b41af4eca2eb1efd94507ad4c95f694c7de5d63cd7f2fe9a15",
+ "source_sha256": "482e62836e6fe616ccaa27c540c0f59bbd8fd3a204945f2fc7184607ec63cca3",
  "texts": {
   "bc_a_add": "Faʻaopoopo se mea",
   "bc_a_alone": "Afai e te faʻaleaogā se vaega, e tumau isi.",
@@ -858,6 +858,8 @@
   "bc_of_spot_eg": "Faʻataʻitaʻiga: le faletalimalo, faitotoʻa autu",
   "bc_of_spot_how": "Tusi le nofoaga ma le faitotoʻa.",
   "bc_of_spot_no": "E tatau ona iloa e le aveʻavea le mea e sau i ai.",
+  "bc_of_table": "Filifili lau laulau",
+  "bc_of_table_how": "E mafai ona e faʻamisi lenei. Ona e maua lea o se laulau fetaui.",
   "bc_of_thanked": "Faʻafetai. Latou te maua faʻatasi ma isi mea.",
   "bc_of_thanks": "Se mea faʻaopoopo mo latou",
   "bc_of_thanks_how": "Pe a e manaʻo ai. E totogi e pei o isi mea.",

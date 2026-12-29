@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "a61da173cbc303b41af4eca2eb1efd94507ad4c95f694c7de5d63cd7f2fe9a15",
+ "source_sha256": "482e62836e6fe616ccaa27c540c0f59bbd8fd3a204945f2fc7184607ec63cca3",
  "texts": {
   "bc_a_add": "להוסיף משהו",
   "bc_a_alone": "אם מבטלים חלק אחד, האחרים נשארים.",
@@ -858,6 +858,8 @@
   "bc_of_spot_eg": "למשל: המלון, הכניסה הראשית",
   "bc_of_spot_how": "יש לכתוב את המקום ואת הכניסה.",
   "bc_of_spot_no": "הנהג צריך לדעת לאן להגיע.",
+  "bc_of_table": "בחרו שולחן",
+  "bc_of_table_how": "אפשר לדלג על זה. אז תקבלו שולחן מתאים.",
   "bc_of_thanked": "תודה. הם מקבלים את זה עם השאר.",
   "bc_of_thanks": "משהו נוסף בשבילם",
   "bc_of_thanks_how": "רק אם רוצים. משלמים כמו על השאר.",

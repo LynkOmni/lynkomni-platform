@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "a61da173cbc303b41af4eca2eb1efd94507ad4c95f694c7de5d63cd7f2fe9a15",
+ "source_sha256": "482e62836e6fe616ccaa27c540c0f59bbd8fd3a204945f2fc7184607ec63cca3",
  "texts": {
   "bc_a_add": "Tambahkan sesuatu",
   "bc_a_alone": "Jika satu bagian dibatalkan, yang lain tetap ada.",
@@ -858,6 +858,8 @@
   "bc_of_spot_eg": "Misalnya: hotel, pintu utama",
   "bc_of_spot_how": "Tulis tempat dan pintunya.",
   "bc_of_spot_no": "Pengemudi perlu tahu harus datang ke mana.",
+  "bc_of_table": "Pilih meja Anda",
+  "bc_of_table_how": "Ini boleh dilewati. Anda lalu mendapat meja yang sesuai.",
   "bc_of_thanked": "Terima kasih. Mereka menerimanya bersama yang lain.",
   "bc_of_thanks": "Sedikit tambahan untuk mereka",
   "bc_of_thanks_how": "Hanya jika Anda mau. Dibayar seperti yang lain.",

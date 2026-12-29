@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "a61da173cbc303b41af4eca2eb1efd94507ad4c95f694c7de5d63cd7f2fe9a15",
+ "source_sha256": "482e62836e6fe616ccaa27c540c0f59bbd8fd3a204945f2fc7184607ec63cca3",
  "texts": {
   "bc_a_add": "Imatapas yapay",
   "bc_a_alone": "Huk rakita sayachiptiyki, hukkunaqa qhipakun.",
@@ -858,6 +858,8 @@
   "bc_of_spot_eg": "Rikchay: hotel, hatun punku",
   "bc_of_spot_how": "Kitita punkuta qillqay.",
   "bc_of_spot_no": "Chufer yachanan maymanmi hamunan.",
+  "bc_of_table": "Mesaykita akllay",
+  "bc_of_table_how": "Kayta saqiyta atinki. Hinaptinqa allin mesata chaskinki.",
   "bc_of_thanked": "Añay. Wakinwan kuska chaskinqaku.",
   "bc_of_thanks": "Paykunapaq yapasqa",
   "bc_of_thanks_how": "Munaptiykilla. Wakinkuna hina pagasqa.",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "a61da173cbc303b41af4eca2eb1efd94507ad4c95f694c7de5d63cd7f2fe9a15",
+ "source_sha256": "482e62836e6fe616ccaa27c540c0f59bbd8fd3a204945f2fc7184607ec63cca3",
  "texts": {
   "bc_a_add": "Fi nǹkan kún un",
   "bc_a_alone": "Tí o bá fagi lé apá kan, àwọn yòókù yóò wà.",
@@ -858,6 +858,8 @@
   "bc_of_spot_eg": "Fún àpẹẹrẹ: hótẹ́ẹ̀lì, ẹnu ọ̀nà ńlá",
   "bc_of_spot_how": "Kọ ibi náà àti ẹnu ọ̀nà.",
   "bc_of_spot_no": "Awakọ̀ nílò láti mọ ibi tí yóò wá.",
+  "bc_of_table": "Yan tábìlì rẹ",
+  "bc_of_table_how": "O lè fo èyí. Nígbà náà, o máa gba tábìlì tó bá yín mu.",
   "bc_of_thanked": "O ṣeun. Wọ́n á gbà á pẹ̀lú àwọn yòókù.",
   "bc_of_thanks": "Ohun àfikún fún wọn",
   "bc_of_thanks_how": "Tí o bá fẹ́ nìkan. A máa ń san án bí àwọn yòókù.",

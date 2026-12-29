@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "a61da173cbc303b41af4eca2eb1efd94507ad4c95f694c7de5d63cd7f2fe9a15",
+ "source_sha256": "482e62836e6fe616ccaa27c540c0f59bbd8fd3a204945f2fc7184607ec63cca3",
  "texts": {
   "bc_a_add": "Etwas hinzufügen",
   "bc_a_alone": "Wenn Sie einen Teil stornieren, bleiben die anderen.",
@@ -858,6 +858,8 @@
   "bc_of_spot_eg": "Zum Beispiel: das Hotel, Haupteingang",
   "bc_of_spot_how": "Schreiben Sie den Ort und den Eingang.",
   "bc_of_spot_no": "Der Fahrer muss wissen, wohin er kommen soll.",
+  "bc_of_table": "Wählen Sie Ihren Tisch",
+  "bc_of_table_how": "Sie können das auslassen. Dann bekommen Sie einen passenden Tisch.",
   "bc_of_thanked": "Danke. Sie bekommen es mit dem Rest.",
   "bc_of_thanks": "Ein kleines Extra für sie",
   "bc_of_thanks_how": "Nur wenn Sie möchten. Es wird wie der Rest bezahlt.",

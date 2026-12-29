@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "a61da173cbc303b41af4eca2eb1efd94507ad4c95f694c7de5d63cd7f2fe9a15",
+ "source_sha256": "482e62836e6fe616ccaa27c540c0f59bbd8fd3a204945f2fc7184607ec63cca3",
  "texts": {
   "bc_a_add": "Magdagdag",
   "bc_a_alone": "Kung kanselahin mo ang isang bahagi, mananatili ang iba.",
@@ -858,6 +858,8 @@
   "bc_of_spot_eg": "Halimbawa: ang hotel, pangunahing pinto",
   "bc_of_spot_how": "Isulat ang lugar at ang pinto.",
   "bc_of_spot_no": "Kailangang malaman ng drayber kung saan pupunta.",
+  "bc_of_table": "Piliin ang iyong mesa",
+  "bc_of_table_how": "Puwede mo itong laktawan. Bibigyan ka ng mesang kasya sa inyo.",
   "bc_of_thanked": "Salamat. Makukuha nila ito kasama ng iba.",
   "bc_of_thanks": "Dagdag para sa kanila",
   "bc_of_thanks_how": "Kung gusto mo lang. Binabayaran ito gaya ng iba.",

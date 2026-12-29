@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "a61da173cbc303b41af4eca2eb1efd94507ad4c95f694c7de5d63cd7f2fe9a15",
+ "source_sha256": "482e62836e6fe616ccaa27c540c0f59bbd8fd3a204945f2fc7184607ec63cca3",
  "texts": {
   "bc_a_add": "Adăugați ceva",
   "bc_a_alone": "Dacă anulați o parte, celelalte rămân.",
@@ -858,6 +858,8 @@
   "bc_of_spot_eg": "De exemplu: hotelul, intrarea principală",
   "bc_of_spot_how": "Scrie locul și intrarea.",
   "bc_of_spot_no": "Șoferul trebuie să știe unde să vină.",
+  "bc_of_table": "Alege masa",
+  "bc_of_table_how": "Poți sări peste asta. Primești atunci o masă potrivită.",
   "bc_of_thanked": "Mulțumim. Îl primesc împreună cu restul.",
   "bc_of_thanks": "Ceva în plus pentru ei",
   "bc_of_thanks_how": "Doar dacă vrei. Se plătește ca restul.",

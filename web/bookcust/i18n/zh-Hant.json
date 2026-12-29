@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "a61da173cbc303b41af4eca2eb1efd94507ad4c95f694c7de5d63cd7f2fe9a15",
+ "source_sha256": "482e62836e6fe616ccaa27c540c0f59bbd8fd3a204945f2fc7184607ec63cca3",
  "texts": {
   "bc_a_add": "新增其他",
   "bc_a_alone": "取消其中一項，其他的仍然保留。",
@@ -858,6 +858,8 @@
   "bc_of_spot_eg": "例如：飯店正門",
   "bc_of_spot_how": "請寫明地點和入口。",
   "bc_of_spot_no": "司機需要知道去哪裡接您。",
+  "bc_of_table": "選擇您的餐桌",
+  "bc_of_table_how": "您可以跳過這一步，屆時會為您安排合適的餐桌。",
   "bc_of_thanked": "謝謝。他們會與其他款項一起收到。",
   "bc_of_thanks": "給他們的一點心意",
   "bc_of_thanks_how": "完全自願。與其他款項一同支付。",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "a61da173cbc303b41af4eca2eb1efd94507ad4c95f694c7de5d63cd7f2fe9a15",
+ "source_sha256": "482e62836e6fe616ccaa27c540c0f59bbd8fd3a204945f2fc7184607ec63cca3",
  "texts": {
   "bc_a_add": "Ajouter quelque chose",
   "bc_a_alone": "Si vous annulez une partie, les autres restent.",
@@ -858,6 +858,8 @@
   "bc_of_spot_eg": "Par exemple : l’hôtel, entrée principale",
   "bc_of_spot_how": "Écrivez le lieu et l’entrée.",
   "bc_of_spot_no": "Le chauffeur doit savoir où venir.",
+  "bc_of_table": "Choisissez votre table",
+  "bc_of_table_how": "Vous pouvez passer cette étape. Vous recevez alors une table qui convient.",
   "bc_of_thanked": "Merci. Ils le reçoivent avec le reste.",
   "bc_of_thanks": "Un petit plus pour eux",
   "bc_of_thanks_how": "Seulement si vous voulez. Il se paie comme le reste.",

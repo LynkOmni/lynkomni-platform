@@ -1811,6 +1811,8 @@
  "bc_ln_bag_less": "Luggage that is booked stays booked. You can add more.",
  "bs_events": "Events and films with free places",
  "bc_of_any_day": "Any day",
+ "bc_of_table": "Choose your table",
+ "bc_of_table_how": "You can leave this out. You then get a table that fits.",
  "bc_of_seats": "Your seats",
  "bc_of_eg_event": "For example: concert or match",
  "bc_of_eg_cinema": "For example: the name of a film",
