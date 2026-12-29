@@ -53,3 +53,5 @@ export class PracticeCloud {
   /** Money back only when the partner says that it went. */
   async back(booking: string): Promise<void> { const b = this.E.get(booking); if (b?.owed_back && !this.h.fails()) { this.E.refunded(booking, b.owed_back, `back-${booking}-${b.back.length}`); const k = this.keeps.get(booking); if (k?.state === "held") this.keeps.set(booking, { ...k, state: "freed" }); await this.C.paid(booking); } }
 }
+/** Opened once the later part has arrived. */
+export const pqOpen = (E: LiveBooking, h: PrHost): PracticeCloud => new PracticeCloud(E, h);

@@ -33,7 +33,8 @@ import { avatarHtml, setBrandPlaceholders } from "../../../ts/src/brandview.js";
 import { noticeHtml, wireNotices } from "../../../ts/src/errorbox.js";
 import { PageWait } from "../../../ts/src/placeholder.js";
 import type { BookWay } from "../../../ts/src/bookway.js";
-import { PracticeCloud } from "../../../ts/src/bookpractice.js";
+import type { PracticeCloud, pqOpen } from "../../../ts/src/bookpractice.js";
+import type { PracticeCars, cqOpen } from "../../../ts/src/carpractice.js";
 import type { bwOpen } from "../../../ts/src/bookwaypage.js";
 import type { fpOpen } from "../../../ts/src/flightpage.js";
 import type { StayPart, hsOpen } from "../../../ts/src/bookstay.js";
@@ -141,17 +142,26 @@ function rideBack(id: string): void { const V = rides(); if (V?.owes(id)) window
 /** Words that part shows from the business side, named here so the page carries them. */
 export const CAR_WORDS = ["ex_vh_car", "wh_k_van", "ln_k_truck", "ex_vh_motorbike", "ex_vh_bicycle", "ex_cat_fuel", "of_case_late", "ho_k_damage", "dv_c_toll", "co_unit_hours", "ln_days", "bo_u_vehicle", "of_page_acc_tax", "bu_f_bill", "acl_col_journal_kind", "gl_f_until", "of_doc_receipt"] as const;
 let CV: CarPart | null = null, RENTING = false, OUT_S = 0;
-const cars = (): CarPart | null => { if (CV || !lateReady()) return CV; CV = late<typeof cpOpen>("cpOpen")({ look, me: WHO, by: BY, online: () => S.online, now: () => now() + OUT_S, zone: () => C.pack().tz, country: () => C.pack().code, currency: cur, unit: () => unit(1), under: (b) => workHtml(B, view(), look(), b) }); CV.fleet(C.pack().code, C.pack().tz, DATA.packOrder.find((c) => c !== C.pack().code && !DATA.packs[c]?.sample) ?? ""); return CV; };
+let CARS_LIVE: PracticeCars | null = null;
+const cars = (): CarPart | null => {
+  if (CV || !lateReady()) return CV; const host = { look, me: WHO, by: BY, online: () => S.online, now: () => now() + OUT_S, zone: () => C.pack().tz, country: () => C.pack().code, currency: cur, unit: () => unit(1), under: (b: { id: string; state: string }) => workHtml(B, view(), look(), b) }, open = late<typeof cpOpen>("cpOpen"), own = open(host); own.fleet(C.pack().code, C.pack().tz, DATA.packOrder.find((c) => c !== C.pack().code && !DATA.packs[c]?.sample) ?? "");
+  CARS_LIVE = null; if (!LIVE) return (CV = own);
+  // on the live bookings the fleet belongs to the practice cloud, and the page only asks
+  const P2 = CARS_LIVE = late<typeof cqOpen>("cqOpen")(own.C, own.W, { me: WHO, now: host.now, online: host.online, fails: () => S.fail, code: () => ticketCode() + ticketCode().slice(0, 2), after: () => { if (!document.querySelector("#screen input:focus")) draw(); }, refused: (why) => { CV?.refused(why); draw(); }, heard: (op, ok) => LOG.emit("PracticeCloudAnswered", { step: op, ok }, "server") });
+  CV = open({ ...host, live: { C: P2.C, paying: (order, n) => { P.car = order; P.due = n; P.step = "review"; P.at = 0; draw(); }, setAside: (_o, _n, code) => { window.setTimeout(() => void P2.kept(code), 1500); }, draw: () => draw() } }); void P2.C.seek(); return CV;
+};
 /** The provider answers here as a sandbox; only then the rental stands. */
 function carPay(): void {
   const V = cars(), id = P.car, due = P.due, r = V?.C.rentals.get(id); if (P.step !== "review" || !S.online || !V || !r) return; P.step = payMove("review", "waiting"); P.id = newId(); const ref = P.id, first = r.state === "held";
   LOG.emit("CheckoutPaymentAsked", { payment_id: ref, amount: due, currency: cur() }, "server");
+  const said = (): void => { LOG.emit("PaymentStatusChanged", { payment_id: ref, from_status: "pending_confirmation", to_status: S.fail ? "failed" : "confirmed", source: "provider_callback" }, "server"); if (P.id === ref && P.step === "waiting") { P.step = payMove("waiting", S.fail ? "failed" : "done"); P.at = Date.now(); } draw(); };
+  if (CARS_LIVE) { const L = CARS_LIVE; window.setTimeout(() => void L.paid(id, due, ref).then(said), 1200); return; }
   window.setTimeout(() => {
     if (!S.fail && V.paid(id, due, ref) && first) LOG.emit("BookingConfirmed", { booking_id: id, kind: "rental", starts_at: new Date(r.ask.from * 1000).toISOString(), guests: r.ask.drivers.length, source: "lynkbooking", total: r.quote.total, currency: cur() }, "server");
     LOG.emit("PaymentStatusChanged", { payment_id: ref, from_status: "pending_confirmation", to_status: S.fail ? "failed" : "confirmed", source: "provider_callback" }, "server"); if (P.id === ref && P.step === "waiting") { P.step = payMove("waiting", S.fail ? "failed" : "done"); P.at = Date.now(); } draw();
   }, 1200);
 }
-function carBack(id: string): void { const V = cars(), r = V?.C.rentals.get(id); if (V && r?.owed_back) window.setTimeout(() => { const n = r.owed_back; if (S.fail || !n) return; V.C.refunded(id, n, `back-${id}-${r.back.length}`); LOG.emit("BookingRefunded", { booking_id: id, amount: n, currency: cur() }, "server"); draw(); }, 6000); }
+function carBack(id: string): void { if (CARS_LIVE) { const L = CARS_LIVE; window.setTimeout(() => void L.back(id), 6000); return; } const V = cars(), r = V?.C.rentals.get(id); if (V && r?.owed_back) window.setTimeout(() => { const n = r.owed_back; if (S.fail || !n) return; V.C.refunded(id, n, `back-${id}-${r.back.length}`); LOG.emit("BookingRefunded", { booking_id: id, amount: n, currency: cur() }, "server"); draw(); }, 6000); }
 
 // ---- taxis and transfers (ts/src/bookcab.ts): a later part too, on a sample town
 /** Words that part shows from the business side, named here so the page carries them. */
@@ -273,8 +283,8 @@ const forWork: BcWork = { companies: () => [{ id: "co", name: "Lakeside Trading"
 /** The live bookings, to try here: the page of a real business against a practice cloud (ts/src/bookpractice.ts). The town is the same; every step is only what that cloud answered. */
 let LIVE = document.documentElement.hasAttribute("data-live"), LV: PracticeCloud | null = null, LV_OF: LiveBooking | null = null;
 const live = (): PracticeCloud | null => {
-  if (!LIVE) return null; if (LV && LV_OF === F.book) return LV; const E = LV_OF = F.book;
-  LV = new PracticeCloud(E, { me: WHO, now, online: () => S.online, fails: () => S.fail, code: () => ticketCode() + ticketCode().slice(0, 2), digest: (x) => shaHex(sha256(shaUtf8(x))), plus: PLUS, listings: F.listings, rooms: (b) => sampleRooms(b.id), keep: (s) => (s === KEYS["lakeview"] ? unit(50) : 0), heard: (op, ok) => LOG.emit("PracticeCloudAnswered", { step: op, ok }, "server"),
+  if (!LIVE || !lateReady()) return null; if (LV && LV_OF === F.book) return LV; const E = LV_OF = F.book;
+  LV = late<typeof pqOpen>("pqOpen")(E, { me: WHO, now, online: () => S.online, fails: () => S.fail, code: () => ticketCode() + ticketCode().slice(0, 2), digest: (x) => shaHex(sha256(shaUtf8(x))), plus: PLUS, listings: F.listings, rooms: (b) => sampleRooms(b.id), keep: (s) => (s === KEYS["lakeview"] ? unit(50) : 0), heard: (op, ok) => LOG.emit("PracticeCloudAnswered", { step: op, ok }, "server"),
     page: { me: WHO, after: () => { if (!document.querySelector("#screen input:focus")) draw(); }, refused: (why) => { B.told = { level: "warning", text: t(why === "offline" ? "bc_offline" : "bo_nothing_free") }; draw(); }, code: (id, code) => void CODES.set(id, code) } });
   void LV.C.seek("", LV.F.listings); return LV;
 };
@@ -583,7 +593,7 @@ function main(): void {
     flowOf: (a) => (/step=pay$/.test(a) ? "payment" : null),
   }, { device: "phone", keys: true });
   BAR = wireBrowserBar(document, { back: () => TRAIL?.back(), forward: () => TRAIL?.forward(), reload: () => draw(), canBack: () => TRAIL?.canBack() ?? false, canForward: () => TRAIL?.canForward() ?? false });
-  whenLate(() => { if (needsMap() || FLYING || RIDING || GOING || MORE || RENTING || "id" in B.place) draw(); });
+  whenLate(() => { if (LIVE || needsMap() || FLYING || RIDING || GOING || MORE || RENTING || "id" in B.place) draw(); });
   draw(); wireSystemBack($("#screen"), () => TRAIL?.back());
   document.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("[data-act]"); if (b && !b.hasAttribute("disabled") && b.tagName !== "INPUT") act(b.dataset["act"] ?? ""); });
   $("#screen").addEventListener("change", (e) => {
@@ -601,7 +611,7 @@ function main(): void {
   $("#screen").addEventListener("toggle", (e) => { const d = e.target as HTMLDetailsElement; if (d.dataset["more"] === "1") B.more = d.open; }, true);
   $("#screen").addEventListener("input", (e) => { const el = e.target as HTMLInputElement, f = el.dataset["in"] ?? ""; if (f === "chat") B.draft = el.value; else if ((f === "tp:near" || f === "tp:flight") && XV) XV.input(f.slice(3), el.value); else if (f.startsWith("fv:") && el.tagName !== "SELECT") FV?.input(f.slice(3), el.value); else if (f.startsWith("bc:") && el.tagName !== "SELECT") bcInput(B, view(), f.slice(3), el.value); });   // typing never redraws: nothing typed is lost
   $("#screen").addEventListener("keydown", (e) => { const f = (e.target as HTMLElement).dataset["in"] ?? "", k = e as KeyboardEvent; if (k.key === "Enter" && (f === "bc:text" || (f === "bc:most" && B.place.at !== "plan"))) { e.preventDefault(); act("bc:say"); } else if (k.key === "Enter" && f === "chat") { e.preventDefault(); act("ch:send"); } });
-  $("#panel").addEventListener("change", (e) => { const box = e.target as HTMLInputElement; if (box.id === "cLiveTry") { LIVE = box.checked; LV = null; B = bcStart(); P.step = null; P.booking = ""; P.buy = null; FLYING = RIDING = GOING = MORE = RENTING = false; draw(); return; } const was = S.country; if (panelChange(e.target as HTMLSelectElement, S, DATA, TIERS)) panel(); if (S.country !== was) load("home_next"); draw(); fitToWidth($("#rig"), S.turn === "sideways" ? 800 : Number($("#rig").dataset["width"]) || 400); });
+  $("#panel").addEventListener("change", (e) => { const box = e.target as HTMLInputElement; if (box.id === "cLiveTry") { LIVE = box.checked; LV = null; CV = null; B = bcStart(); P.step = null; P.booking = ""; P.buy = null; FLYING = RIDING = GOING = MORE = RENTING = false; draw(); return; } const was = S.country; if (panelChange(e.target as HTMLSelectElement, S, DATA, TIERS)) panel(); if (S.country !== was) load("home_next"); draw(); fitToWidth($("#rig"), S.turn === "sideways" ? 800 : Number($("#rig").dataset["width"]) || 400); });
   window.setInterval(() => { S.ticks += 1; LOG.tick(S.online, false, S.ticks, () => undefined); }, 400);
   fitToWidth($("#rig"), Number($("#rig").dataset["width"]) || 400);
 }
