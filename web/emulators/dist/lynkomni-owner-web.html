@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-44qA4RlOQHAj7+y1g8zDU7dEGAkEF2vCD00dmFXRPDk=' 'sha256-rF0+jA6NDv1Y8OfCR2ajXrg2NahVZUn2BaINrl+1ZrI='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-irEBMOnSTt9KGqNTgKuO3q1WfePTttKC3/+sCI/9KJo=' 'sha256-rF0+jA6NDv1Y8OfCR2ajXrg2NahVZUn2BaINrl+1ZrI='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Owner View on LynkPC</title>
 <meta name="description" content="Interactive emulator of the owner's Business app in a browser on a laptop: today at a glance, sales, devices, staff and shifts, agent commissions, the automation control panel with its history at /business/automations, and data sharing. Selling and cash run only on a registered device, so the till is not here.">
@@ -28686,6 +28686,7 @@ const dqKindOf = (L) => (word) => DQ_KINDS.find((k) => k === word || dqKind(L, k
 
 
 
+
 const DWR = DRIVER_FLEET, DW_TABS = ["file", "mail", "scan", "plan", "reports"];
 const DW_ST = { queued: "st_queued", sent: "st_sent", accepted: "st_accepted", confirmed: "st_confirmed", failed: "st_failed" };
 const dwBtn = (L, act, word, main = false, on) => `<button type="button" class="${main ? L.primary : L.secondary}" data-act="dq:${dvEsc(act)}"${on === undefined ? "" : ` aria-pressed="${on}"`}>${dvEsc(L.t(word))}</button>`;
@@ -28698,7 +28699,7 @@ function dwHtml(A, L) {
 const dwPrinters = (A, L, only = "") => A.F.printers.filter((p) => p.works && !p.hidden && (!only || p.role === only)).map((p) => [p.id, `${p.name} · ${L.t(`dv_p_${p.place}`)}`]);
 function dwFile(A, L, D) {
     const t = L.t, f = A.file, sites = A.M.sites(), at = A.W.f["fat"] ?? "";
-    return `<p class="dv-sub">${dvEsc(t("dq_file_rule"))}</p><label class="dq-field dq-wide" for="dq_file"><span>${dvEsc(t("gl_f_file"))}</span><input type="file" id="dq_file" data-file="dq:file" accept="application/pdf,image/png,image/jpeg,image/webp"></label>${f ? `<p><strong data-names="off" dir="auto">${dvEsc(f.name)}</strong>${f.pages ? ` · ${dvEsc(t("dq_n_pages", { n: L.n(f.pages) }))}` : ""}</p>
+    return `<p class="dv-sub">${dvEsc(t("dq_file_rule"))}</p><label class="dq-field dq-wide" for="dq_file"><span>${dvEsc(t("gl_f_file"))}</span><input type="file" id="dq_file" data-file="dq:file" accept="application/pdf,image/png,image/jpeg,image/webp"></label>${f ? `${uploadHtml(f.name, 100, "queued", t)}${f.pages ? `<p class="dv-sub">${dvEsc(t("dq_n_pages", { n: L.n(f.pages) }))}</p>` : ""}
     <div class="dq-form">${f.pages ? "" : D.text("fpages", "gw_pages", "4", ' inputmode="numeric"')}${D.text("fcopies", "pp_copies", "1", ' inputmode="numeric"')}${D.pick("fat", "dq_where", [["", t("dq_near")], ...dwPrinters(A, L)])}${!at && sites.length > 1 ? D.pick("fsite", "dq_site", sites.map((s) => [s, s])) : ""}</div><div class="dq-ticks">${D.tick("fcolor", t("dq_p2"))}${D.tick("fboth", t("dq_sides"))}${D.tick("fwait", t("dq_untilhere"))}</div><div class="dv-row">${dwBtn(L, "fprint", "emk_send_print", true)}</div>` : ""}`;
 }
 function dwMail(A, L, D) {
@@ -28731,7 +28732,7 @@ function dwStand(f, id, name) { const n = f.at.size; f.at.set(id, f.P.add("thing
 function dwPlan(A, L, D) {
     const t = L.t, own = fltMay(L.role), sites = A.M.sites(), site = dwSite(A), f = lateReady() ? dwFloor(A, site) : null, here = A.F.printers.filter((p) => p.site === site && (own || !p.hidden)), on = here.filter((p) => f?.at.has(p.id)), off = here.filter((p) => !f?.at.has(p.id)), sel = on.find((p) => p.id === A.W.f["psel"]);
     if (!f)
-        return `<div data-wait-area data-shape="card"></div>`;
+        return `<div data-wait-area data-shape="media"></div>`;
     const name = new Map([...f.at].map(([a, b]) => [b, a])), pic = on.length || f.photo ? `<div class="pp"><div class="pp-box pp-see" tabindex="0" role="region" aria-label="${dvEsc(t("dq_y_plan"))}">${late("pdSvg")(f.P, { t, esc: dvEsc, num: L.n, see: true, on: new Set(sel ? [f.at.get(sel.id)] : []), part: (p) => ` data-act="dq:psel:${dvEsc(name.get(p.id) ?? "")}" role="button" tabindex="0" aria-label="${dvEsc(p.name)}"`, ...(f.photo ? { under: { src: f.photo.src, k: f.photo.deep / 1000, size: 100, clear: 60 }, box: { x: -320, y: -Math.round(0.3 * f.photo.deep) - 20, w: 640, h: Math.round(0.6 * f.photo.deep) + 40 } } : {}) }, 100, t("dq_y_plan"))}</div></div>` : `<p>${dvEsc(t("dq_plan_none"))}</p>`;
     const act = sel ? `<p><strong data-names="off">${dvEsc(sel.name)}</strong>${sel.works ? "" : ` · ${dvEsc(t("emk_hwc_broken"))}`}</p><div class="dv-row">${sel.works ? dwBtn(L, `pfile:${sel.id}`, "dq_y_file", true) : ""}${A.F.offered(A.me).some((p) => p.id === sel.id) ? dwBtn(L, `padd:${sel.id}`, "dq_plan_add") : ""}</div>${own ? `<div class="dv-row">${["left", "right", "up", "down"].map((d) => dwBtn(L, `pgo:${d}`, DW_GO[d][0])).join("")}${dwBtn(L, `poff:${sel.id}`, "dv_remove")}</div>` : ""}` : "";
     return `${sites.length > 1 ? `<div class="dq-form">${D.pick("psite", "dq_site", sites.map((s) => [s, s]))}</div>` : ""}${pic}${act}${own ? `${off.length ? `<div class="dq-form">${D.pick("pnew", "dq_printers", off.map((p) => [p.id, p.name]))}</div><div class="dv-row">${dwBtn(L, "pput", "dv_add")}</div>` : ""}<label class="dq-field dq-wide" for="dq_floor"><span>${dvEsc(t("dq_plan_photo"))}</span><input type="file" id="dq_floor" data-file="dq:floor" accept="image/png,image/jpeg"></label>` : ""}`;
