@@ -58,7 +58,7 @@
   "sb_later_go": "Planifier ce changement",
   "sb_later_how": "Choisissez un jour après aujourd’hui, dans les 12 prochains mois.",
   "sb_later_list": "Changements planifiés",
-  "sb_later_says": "Ce jour-là, vous payez {price} ou moins. Si c’était plus cher, nous vous demanderions de nouveau.",
+  "sb_later_says": "Ce jour-là, vous payez {price} ou moins. Si cela coûte plus cher, nous vous redemandons votre accord.",
   "sb_later_undo": "Annuler",
   "sb_line": "Économisez plus à chaque formule ajoutée.",
   "sb_lower_says": "{plan} commence le {date}. Rien ne change avant ce jour.",

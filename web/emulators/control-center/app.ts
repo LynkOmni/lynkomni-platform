@@ -86,12 +86,14 @@ const plook = (): CpLook => ({ t, esc, lang: C.locale(), name: (id) => nameById(
 let SVL: CpSaverLook = { view: "month", by: "service" };
 /** Sample sales of the last weeks, added up as services/control.py saver_line does it. Too few sellers in a country stay hidden. */
 function saverLine(view: CpView, by: CpBy): CpSaver[] {
-  const S1: [number, string, string, string, number, number, number][] = [[1, "pos", "KE", "KES", 0, 18_40, 6_10], [2, "market", "KE", "KES", 0, 22_75, 22_75], [3, "checkout", "RW", "RWF", 0, 9_30, 9_30], [4, "plans", "RW", "RWF", 41_65, 0, 0], [9, "pos", "KE", "KES", 0, 31_20, 12_00], [12, "market", "RW", "RWF", 0, -1_70, -1_70], [33, "plans", "KE", "KES", 63_00, 0, 0], [35, "checkout", "KE", "KES", 0, 27_45, 27_45], [36, "pos", "GH", "GHS", 0, 12_05, 12_05]];
+  const three = DATA.packOrder.filter((c) => !DATA.packs[c]!.sample).slice(0, 3);      // three real countries, whichever come first in the register
+  const S1: [number, string, number, number, number, number][] = [[1, "pos", 0, 0, 18_40, 6_10], [2, "market", 0, 0, 22_75, 22_75], [3, "checkout", 1, 0, 9_30, 9_30], [4, "plans", 1, 41_65, 0, 0], [9, "pos", 0, 0, 31_20, 12_00], [12, "market", 1, 0, -1_70, -1_70], [33, "plans", 0, 63_00, 0, 0], [35, "checkout", 0, 0, 27_45, 27_45], [36, "pos", 2, 0, 12_05, 12_05]];
   const out = new Map<string, CpSaver>();
-  for (const [ago, service, country, currency, own, earned, received] of S1) {
+  for (const [ago, service, at, own, earned, received] of S1) {
+    const country = three[at]!, currency = DATA.packs[country]!.currency;
     const d = new Date(NOW - ago * DAYMS), iso = d.toISOString().slice(0, 10), th = new Date(d.getTime() + (3 - ((d.getUTCDay() + 6) % 7)) * DAYMS), y = th.getUTCFullYear(), wk = 1 + Math.floor((th.getTime() - Date.UTC(y, 0, 1)) / (7 * DAYMS));
     const period = view === "day" ? iso : view === "month" ? iso.slice(0, 7) : view === "year" ? iso.slice(0, 4) : `${y}-W${String(wk).padStart(2, "0")}`, group = { service, country, currency }[by], id = `${period} ${group}`, x = out.get(id) ?? { period, group, own: 0, earned: 0, received: 0, apart: [] };
-    if (by === "country" && country === "GH") out.set(id, { ...x, own: null, earned: null, received: null }); else out.set(id, { ...x, own: x.own! + own, earned: x.earned! + earned, received: x.received! + received });
+    if (by === "country" && at === 2) out.set(id, { ...x, own: null, earned: null, received: null }); else out.set(id, { ...x, own: x.own! + own, earned: x.earned! + earned, received: x.received! + received });
   }
   return [...out.values()];
 }

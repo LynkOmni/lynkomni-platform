@@ -177,10 +177,10 @@
     "two_passes",
     "voice"
    ],
-   "date": "2026-12-26",
-   "fingerprint": "b955de06304efed28f4fbf81cf466336b0fa6321e423402f61adc02f965e07fd",
+   "date": "2026-12-29",
+   "fingerprint": "5668fa276d554be43d254de8520e6cedcd6b7edc2eb5af649593f2d0e0b99146",
    "retranslated": 0,
-   "texts": 383
+   "texts": 390
   },
   "counter-tablet": {
    "checks": [
@@ -289,10 +289,10 @@
     "two_passes",
     "voice"
    ],
-   "date": "2026-12-25",
-   "fingerprint": "4edd594e6993d5eef400a5d020d3fbda42471dc7736e3be91552a90daf97fadf",
-   "retranslated": 9,
-   "texts": 224
+   "date": "2026-12-29",
+   "fingerprint": "edb0b48727651f70a2cf0d9ab8bba9bc1cd2201f4d91508941af61bd51b7460e",
+   "retranslated": 1,
+   "texts": 230
   },
   "ideas": {
    "checks": [
@@ -387,10 +387,10 @@
     "two_passes",
     "voice"
    ],
-   "date": "2026-12-25",
-   "fingerprint": "ce8196acd189e91b0af5bd86014eb86c33f289d5d939a17663bc5330780d3b31",
+   "date": "2026-12-29",
+   "fingerprint": "b73a7d166f1bb35e961559c0490e761fb8e6502a7fd5ab569bdda0ce940571fe",
    "retranslated": 1,
-   "texts": 346
+   "texts": 351
   },
   "menuorder": {
    "checks": [
@@ -667,10 +667,10 @@
     "two_passes",
     "voice"
    ],
-   "date": "2026-12-26",
-   "fingerprint": "12cff20bac77f3ffaf1b94dbfa0845e5f7fe5623fe669a9d1006b0e79eb1ce12",
-   "retranslated": 0,
-   "texts": 136
+   "date": "2026-12-29",
+   "fingerprint": "9eef124777b0147b63c069bfaca074af3eb77ed245ef4deff2e4d99b12535509",
+   "retranslated": 1,
+   "texts": 180
   },
   "shared": {
    "checks": [
@@ -695,8 +695,8 @@
     "two_passes",
     "voice"
    ],
-   "date": "2026-12-26",
-   "fingerprint": "61a4838964a351c1d864f2532fbf6924a65a900b4fb10fcc9a54f8777e5af964",
+   "date": "2026-12-29",
+   "fingerprint": "80946427bb811d24b2c707f605ff8c7a3390687bfd00b4bba530a08a6434a844",
    "retranslated": 0,
    "texts": 1588
   },

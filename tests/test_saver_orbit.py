@@ -7,7 +7,8 @@ from core import saver
 from services import billing as B
 
 LANGS = sorted(x[:-5] for x in os.listdir(os.path.join(ROOT, "web", "saver", "i18n")))
-REAL, UP_TO = {"sb_on", "sb_short_on"}, {"sb_zero", "sb_short_zero", "sb_up_to", "sb_first", "sb_next", "sb_why_text"}
+REAL, UP_TO = {"sb_on", "sb_short_on"}, {"sb_zero", "sb_short_zero", "sb_up_to", "sb_first", "sb_next", "sb_why_text", "sx_step", "sx_next"}
+SHARE = {"sx_cut_says"}      # LynkOmni's share, said to the seller before the yes: no saving
 
 
 def words(folder, lang):
@@ -34,7 +35,7 @@ class Orbit(unittest.TestCase):
 
     def test_20_only_the_real_saving(self):
         en = words("saver", "en")
-        self.assertEqual({k for k, v in en.items() if "{pct}" in v}, REAL | UP_TO, "a new word with a percentage says which one it is")
+        self.assertEqual({k for k, v in en.items() if "{pct}" in v}, REAL | UP_TO | SHARE, "a new word with a percentage says which one it is")
         for lang in LANGS:
             for folder in ("saver", "names", "nameinfo"):
                 for k, v in words(folder, lang).items():

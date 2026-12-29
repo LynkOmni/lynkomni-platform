@@ -17,7 +17,7 @@
   "mk_all_go": "Commander dans toutes les boutiques",
   "mk_all_note": "Chaque boutique reçoit sa propre commande et son propre paiement, et ne voit que ce que vous lui achetez.",
   "mk_all_save": "En achetant ensemble, vous économisez {amount} ({pct}).",
-  "mk_all_sent": "Vos commandes sont arrivées aux boutiques.",
+  "mk_all_sent": "Les boutiques ont reçu vos commandes.",
   "mk_any": "Indifférent",
   "mk_ask_return": "Demander le retour",
   "mk_basket": "Votre panier",

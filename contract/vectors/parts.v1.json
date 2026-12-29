@@ -40907,6 +40907,13 @@
     "q": "Why was my ad stopped?",
     "a": "A person found that it broke a rule. We tell you which one and why. You can ask once for another look, and a different person answers. If we asked for a change, send the new words and we look again.",
     "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-saver",
+    "topic": "how_to",
+    "q": "How does LynkSaver work?",
+    "a": "The more paid plans you have, the less each one costs. It starts by itself with your second plan. The saving grows with each plan, up to the fifth. The Plans page shows what you really save before you say yes. Every plan you add costs at least a quarter of its own price, so you may save less than the highest percentage. A plan you stop counts until the end of what you have paid for. Then the other plans cost a little more. Nothing already paid is charged again. You can stop, pause or swap a plan at any time on the Plans page.",
+    "source": "catalog/help.v1.json"
    }
   ],
   "ar": [
@@ -42266,6 +42273,13 @@
     "topic": "how_to",
     "q": "لماذا أُوقف إعلاني؟",
     "a": "وجد شخص أنه خالف قاعدة. نخبرك بأي قاعدة ولماذا. يمكنك أن تطلب نظرة أخرى مرة واحدة، ويجيبك شخص مختلف. إذا طلبنا تغييرًا، فأرسل النص الجديد وسننظر فيه من جديد.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-saver",
+    "topic": "how_to",
+    "q": "كيف يعمل LynkSaver؟",
+    "a": "كلما زادت خططك المدفوعة قلّت تكلفة كل واحدة. يبدأ وحده مع خطتك الثانية. يزيد التوفير مع كل خطة حتى الخامسة. تعرض صفحة الخطط ما توفره فعلًا قبل أن توافق. كل خطة تضيفها تكلّف ربع سعرها على الأقل، لذلك قد توفر أقل من أعلى نسبة. الخطة التي توقفها تُحتسب حتى نهاية المدة المدفوعة. بعدها ترتفع تكلفة الخطط الأخرى قليلًا. لا يُحصَّل ما دُفع مرة ثانية أبدًا. يمكنك إيقاف خطة أو إيقافها مؤقتًا أو استبدالها في أي وقت من صفحة الخطط.",
     "source": "catalog/help.v1.json"
    }
   ],
@@ -43627,6 +43641,13 @@
     "q": "私の広告はなぜ停止されたのですか？",
     "a": "担当者がルール違反を確認しました。どのルールか、なぜかをお伝えします。 再確認は1回求めることができ、別の担当者が答えます。変更をお願いした場合は、新しい文面を送ってください。もう一度確認します。",
     "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-saver",
+    "topic": "how_to",
+    "q": "LynkSaverのしくみは？",
+    "a": "有料プランが多いほど、1つあたりの料金が下がります。2つ目のプランから自動で始まります。 割引は5つ目のプランまで増えていきます。プランのページでは、同意する前に実際の割引額がわかります。 追加したプランには、そのプランの料金の少なくとも4分の1がかかります。そのため、実際の割引が最大の割合より小さいことがあります。 やめたプランは、支払い済みの期間が終わるまで数えます。その後、ほかのプランが少し高くなります。支払い済みの分が再び請求されることはありません。 プランのページで、いつでもプランをやめる、一時停止する、入れ替えることができます。",
+    "source": "catalog/help.v1.json"
    }
   ],
   "fr": [
@@ -44986,6 +45007,13 @@
     "topic": "how_to",
     "q": "Pourquoi ma publicité a-t-elle été arrêtée ?",
     "a": "Une personne a constaté qu’elle ne respectait pas une règle. Nous vous disons laquelle et pourquoi. Vous pouvez demander une fois un nouvel examen, et une autre personne répond. Si nous avons demandé une modification, envoyez le nouveau texte et nous l’examinons à nouveau.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-saver",
+    "topic": "how_to",
+    "q": "Comment fonctionne LynkSaver ?",
+    "a": "Plus vous avez de formules payantes, moins chacune coûte. La remise démarre toute seule avec votre deuxième formule. L’économie augmente avec chaque formule, jusqu’à la cinquième. La page des formules montre ce que vous économisez vraiment avant votre accord. Chaque formule ajoutée coûte au moins un quart de son propre prix : vous pouvez donc économiser moins que le pourcentage le plus élevé. Une formule arrêtée compte jusqu’à la fin de la période payée. Ensuite, les autres formules coûtent un peu plus. Ce qui est déjà payé n’est jamais facturé de nouveau. Vous pouvez arrêter, mettre en pause ou échanger une formule à tout moment sur la page des formules.",
     "source": "catalog/help.v1.json"
    }
   ],
@@ -46347,6 +46375,13 @@
     "q": "Kwa nini tangazo langu lilisimamishwa?",
     "a": "Mtu aligundua kwamba lilivunja kanuni. Tunakuambia ni ipi na kwa nini. Unaweza kuomba mara moja liangaliwe tena, na mtu mwingine atajibu. Kama tuliomba mabadiliko, tuma maneno mapya nasi tutaangalia tena.",
     "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-saver",
+    "topic": "how_to",
+    "q": "LynkSaver inafanyaje kazi?",
+    "a": "Kadiri ulivyo na mipango mingi ya kulipia, ndivyo kila mmoja unavyogharimu kidogo. Huanza yenyewe na mpango wako wa pili. Akiba hukua kwa kila mpango hadi wa tano. Ukurasa wa mipango huonyesha akiba halisi kabla hujakubali. Kila mpango unaoongeza hugharimu angalau robo ya bei yake, hivyo unaweza kuokoa chini ya asilimia ya juu zaidi. Mpango unaousimamisha huhesabiwa hadi mwisho wa muda uliolipiwa. Kisha mipango mingine hugharimu zaidi kidogo. Kilicholipwa hakitozwi tena kamwe. Unaweza kuacha, kusitisha kwa muda au kubadilisha mpango wakati wowote kwenye ukurasa wa mipango.",
+    "source": "catalog/help.v1.json"
    }
   ],
   "zh-Hans": [
@@ -47707,6 +47742,13 @@
     "q": "我的广告为什么被停止？",
     "a": "工作人员发现它违反了规则。我们会告诉您是哪一条以及原因。 您可以请求再次审核一次，由另一位工作人员答复。如果我们要求修改，请发送新文案，我们会再看一次。",
     "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-saver",
+    "topic": "how_to",
+    "q": "LynkSaver 如何运作？",
+    "a": "您的付费套餐越多，每个的费用就越低。从第二个套餐起自动开始。 直到第五个套餐，每增加一个，节省就更多。套餐页面会在您同意之前显示真正节省的金额。 每个新增套餐至少要付其自身价格的四分之一，因此您节省的可能低于最高百分比。 您停用的套餐会计算到已付期限结束。之后其他套餐会稍贵一些。已付的费用绝不会再次收取。 您可以随时在套餐页面停用、暂停或更换套餐。",
+    "source": "catalog/help.v1.json"
    }
   ],
   "hi": [
@@ -49066,6 +49108,13 @@
     "topic": "how_to",
     "q": "मेरा विज्ञापन क्यों बंद हुआ?",
     "a": "एक व्यक्ति ने पाया कि इसने एक नियम तोड़ा। हम बताते हैं कि कौन सा और क्यों। आप एक बार दोबारा जाँच माँग सकते हैं, और कोई दूसरा व्यक्ति जवाब देता है। अगर हमने बदलाव माँगा हो, तो नया पाठ भेजें और हम फिर से देखेंगे।",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-saver",
+    "topic": "how_to",
+    "q": "LynkSaver कैसे काम करता है?",
+    "a": "आपके पेड प्लान जितने ज़्यादा होंगे, हर एक उतना सस्ता पड़ेगा। यह दूसरे प्लान से अपने आप शुरू होता है। पाँचवें प्लान तक हर प्लान के साथ बचत बढ़ती है। आपकी सहमति से पहले प्लान पेज असली बचत दिखाता है। जोड़ा गया हर प्लान अपनी कीमत का कम से कम चौथाई लेता है, इसलिए बचत सबसे ऊँचे प्रतिशत से कम हो सकती है। बंद किया गया प्लान चुकाई हुई अवधि के अंत तक गिना जाता है। फिर बाकी प्लान थोड़े महँगे होते हैं। जो चुका दिया गया वह फिर कभी नहीं लिया जाता। आप प्लान पेज पर कभी भी प्लान बंद कर सकते हैं, रोक सकते हैं या बदल सकते हैं।",
     "source": "catalog/help.v1.json"
    }
   ]
