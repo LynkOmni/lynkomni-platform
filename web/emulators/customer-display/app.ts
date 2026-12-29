@@ -64,7 +64,7 @@ function display(): string {
   if (S.help && S.step !== "pay") return helpHtml();
   const cur = C.pack().currency, total = cart.total();
   const pb = S.tier === "free" && S.step !== "pay" ? `<small class="pb">${esc(t("powered_by"))} LynkOmni</small>` : "";
-  const ad = signHtml();
+  const ad = signAdHtml();
   if (S.step === "welcome") return `<div class="cwel withqr" data-wait-area data-shape="text"><div class="cw-main">${dlHead("customer_display", "welcome", own()) || brandMark(DATA.brand.places, "customer-welcome", S.dark, "cmark")}<h2>${esc(t("welcome"))}</h2>${OWN ? "" : `<p>${esc(t("sample_shop"))}</p>`}${pb}</div>${ad || ideasQrHtml(t)}</div>`;
   if (S.step === "thanks") return `<div class="cwel" data-wait-area data-shape="text"><span class="bigcheck">${icon("ui-check")}</span><h2>${esc(t("thank_you_visit"))}</h2><p>${esc(C.money(total))}</p>${afterPaymentRating(PH, DM.touch(), S.rated, tt, (id) => icon(id))}${pb}</div>`;
   const second = total ? secondCurrency(total, cur, cur === "USD" ? "EUR" : "USD", fxEstimate(DATA.fx, DATA.fxDecimals)) : null;
@@ -77,7 +77,7 @@ const VE = new VisitEnd({ now: Date.now, place: () => "finished", busy: () => S.
 /** The shop's own choice: an advert on the welcome while no sale is open (ts/src/signads.ts). A sale takes the screen back at once. */
 const ADV = { on: false }, SIGN = new SignAds("customer_display_idle", { now: Date.now, ads: () => [{ id: "sample", text: t("ad_sample_text"), sample: true }], seen: () => undefined });
 /** A display nobody can touch shows no ad: Why am I seeing this? and Report this ad could not be pressed there. */
-const signHtml = (): string => !DM.touch() ? "" : SIGN.html(SIGN.current({ screen: "home", country_on: ADV.on, hosting: ADV.on, ad_free: S.tier !== "free" }, S.step === "welcome"), { t, esc, icon });
+const signAdHtml = (): string => !DM.touch() ? "" : SIGN.html(SIGN.current({ screen: "home", country_on: ADV.on, hosting: ADV.on, ad_free: S.tier !== "free" }, S.step === "welcome"), { t, esc, icon });
 function till(): string {
   return `<h3>${esc(t("customer_display"))}</h3><div class="tbtns">${products.map((p) => `<button data-act="add:${p.id}">+ ${esc(t(p.name))}</button>`).join("")}</div>
     <div class="tbtns"><button data-act="pay" ${cart.lines().length ? "" : "disabled"}>${esc(t("charge"))}</button><button data-act="clear">${esc(t("new_sale"))}</button></div>
@@ -125,7 +125,7 @@ function main(): void {
   panel(); draw();
   document.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("[data-act]"); if (b && !b.hasAttribute("disabled")) act(b.dataset["act"] ?? ""); });
   $("#panel").addEventListener("change", (e) => { const ck = e.target as HTMLInputElement; if (ck.dataset["kctl"] === "ads") { ADV.on = ck.checked; SIGN.stop(); if (ADV.on) SIGN.show(); draw(); return; } if (DEV.change(e.target as HTMLElement)) return; if ((e.target as HTMLInputElement).dataset["kctl"] === "own") { OWN = (e.target as HTMLInputElement).checked; draw(); return; } if (panelChange(e.target as HTMLSelectElement, S, DATA, { tiers: TIERS })) panel(); draw(); });
-  window.setInterval(() => { S.ticks += 1; LOG.tick(S.online, false, S.ticks, () => undefined); VE.tick(); if (ADV.on && S.step === "welcome") { const had = Boolean(document.querySelector("#screen .sa")); if (had !== Boolean(signHtml())) draw(); } }, 400);
+  window.setInterval(() => { S.ticks += 1; LOG.tick(S.online, false, S.ticks, () => undefined); VE.tick(); if (ADV.on && S.step === "welcome") { const had = Boolean(document.querySelector("#screen .sa")); if (had !== Boolean(signAdHtml())) draw(); } }, 400);
   REFIT = fitRig($("#rig"), 760); turnNow();
 }
 main();

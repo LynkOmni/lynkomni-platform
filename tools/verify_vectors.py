@@ -8,10 +8,10 @@ from core import ids, outlinks, verify as V  # noqa: E402
 GOOD = "12345678901"
 GOOD += ids.luhn_digit(GOOD)
 TEXTS = ["", "hello there", "https://lynkomni.com/pricing", "lynkomni.com", "app.lynkomni.com/pos", "https://lynkomni.com@evil.example/pay", "https://lynk-omni.example/login", "http://1ynkomni.com",
-         "https://example.org/a?b=1", "example.org.", "javascript:alert(1)", "ftp://example.org", "receipts@mail.lynkomni.com", "Receipts@mail.LynkOmni.com", "winner@lynkomni.com", "lynkomni.support@example.org",
-         "help@lynkomni-support.example", "someone@example.org", "mailto:support@lynkomni.com?subject=x", "reply+ab12cd@mail.lynkomni.com", "reply+@mail.lynkomni.com", "marvin@cruxomni.com",
+         "https://example.org/a?b=1", "example.org.", "javascript:alert(1)", "ftp://example.org", "receipts@notify.lynkomni.com", "Receipts@notify.LynkOmni.com", "winner@lynkomni.com", "lynkomni.support@example.org",
+         "help@lynkomni-support.example", "someone@example.org", "mailto:support@lynkomni.com?subject=x", "reply+ab12cd@notify.lynkomni.com", "reply+@notify.lynkomni.com", "marvin@cruxomni.com",
          ids.fmt("INV", GOOD), "loinv" + GOOD, "LOINV-1234-5678-9010", "LOINV-1234", "LOZZZ-" + GOOD, "3.14 and 10.5.2 are numbers",
-         f"Your parcel waits: https://lynkomni-parcel.example/pay, or write to receipts@mail.lynkomni.com ({ids.fmt('ORD', GOOD)}). See https://lynkomni.com/track!",
+         f"Your parcel waits: https://lynkomni-parcel.example/pay, or write to receipts@notify.lynkomni.com ({ids.fmt('ORD', GOOD)}). See https://lynkomni.com/track!",
          "Votre reçu «https://lynkomni.com/fr/pricing»", "請看 https://lynkomni.com/ja/pricing。", "https://xn--lynkmni-m1a.com/", "https://lynkomni.com https://lynkomni.com"]
 
 
