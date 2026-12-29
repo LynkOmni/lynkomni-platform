@@ -707,6 +707,14 @@ def _track_numbers():
     return {"base": "https://shop.lynkomni.com/track/", "kinds": sorted(p[len("/track/{"):-1] for p in paths if re.fullmatch(r"/track/\{LO[A-Z]+\}", p))}
 
 
+def jobs_plan(tier):
+    """What a LynkJobs plan holds, only from services/billing.py: open jobs and letters to people a month. None: no limit is set."""
+    held = {}
+    for part in billing.FEATURES["lynkjobs"][:("free", "plus", "pro", "max").index(tier) + 1]:
+        held.update(part)
+    return {"openJobs": held["open_jobs"], "contacts": held.get("profile_contacts")}
+
+
 def map_page():
     """LynkMap's page (MAP): its plans and API prices from billing, never typed in the page."""
     full, short, tiers, prices = billing.FAMILIES["lynkmap"][:4]
