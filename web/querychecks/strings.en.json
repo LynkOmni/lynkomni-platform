@@ -450,5 +450,11 @@
  "qc_page_list_no_dates_s": "The page list has no dates",
  "qc_page_list_no_dates_f": "Say when each page changed",
  "qc_robots_slow_s": "The robots file makes search robots wait long",
- "qc_robots_slow_f": "Lower the wait"
+ "qc_robots_slow_f": "Lower the wait",
+ "qc_control_state_missing_s": "A control does not say its state",
+ "qc_control_state_missing_f": "Say in the code whether it is ticked, open, or where it stands",
+ "qc_name_points_nowhere_s": "A name points to a part that is not there",
+ "qc_name_points_nowhere_f": "Point it to a part of this page",
+ "qc_direction_missing_s": "The writing direction is not said",
+ "qc_direction_missing_f": "Say in the code that this page is written from right to left"
 }

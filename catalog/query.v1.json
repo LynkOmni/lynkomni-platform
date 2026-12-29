@@ -1300,6 +1300,14 @@
    "value": 0
   },
   {
+   "id": "direction_missing",
+   "group": "basics",
+   "level": "medium",
+   "fact": "no_direction",
+   "op": "gt",
+   "value": 0
+  },
+  {
    "id": "letters_unknown",
    "group": "basics",
    "level": "medium",
@@ -2099,6 +2107,22 @@
    "group": "everyone",
    "level": "medium",
    "fact": "role_bad",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "control_state_missing",
+   "group": "everyone",
+   "level": "medium",
+   "fact": "role_half",
+   "op": "gt",
+   "value": 0
+  },
+  {
+   "id": "name_points_nowhere",
+   "group": "everyone",
+   "level": "medium",
+   "fact": "name_nowhere",
    "op": "gt",
    "value": 0
   },

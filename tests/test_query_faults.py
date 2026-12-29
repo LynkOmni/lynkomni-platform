@@ -28,7 +28,7 @@ BAD = ('<html lang="xx-yyyyyyy"><head><meta name="viewport" content="width=900, 
   '<body><title>late</title><link rel="canonical" href="/late"><h1>' + "long " * 20 + '</h1><h1>b</h1><h4></h4><p>Lorem ipsum. Call +250 788 000 000</p><p style="text-indent:-9999px">hidden</p><object></object><marquee>go</marquee>'
   '<img src="http://bad.example/a.gif" loading="lazy"><img alt="photo.jpg" src="/gone.png"><img alt="' + "x" * 251 + '" src="/big.png"><img alt="" src=""><img alt="d" src="data:image/png;base64,' + "A" * 8_001 + '">' + "<img alt='x' src='/ok.png'>" * 11 +
   '<a href="/gone">gone</a><a href="/moved">moved</a><a href="https://dead.example/">dead</a><a href="/e"></a><a href="/c">Click here</a><a href="javascript:go()">go</a><a href="http://bad.example/old">old</a><a href="/n" rel="nofollow">n</a><a href="http://localhost/x">test</a><a href="#nothing">part</a><a href="/a b">space</a><a href="tel:abc">call</a><a href="mailto:x">mail</a><a href="https://o.example/" target="_blank">o</a><a href="/s1">same</a><a href="/s2">same</a>'
-  + "".join(f'<a href="/l{i}">l{i}</a>' for i in range(301)) + '<form action="http://bad.example/send"><input><input type="email"></form><button></button><iframe src="http://bad.example/f"></iframe><table><tr><td>1</table><i id="z"></i><i id="z"></i><i tabindex="3"></i><video src="v.mp4" autoplay></video><i role="wizard"></i><a href="/h" aria-hidden="true">h</a>'
+  + "".join(f'<a href="/l{i}">l{i}</a>' for i in range(301)) + '<form action="http://bad.example/send"><input><input type="email"></form><button></button><iframe src="http://bad.example/f"></iframe><table><tr><td>1</table><i id="z"></i><i id="z"></i><i tabindex="3"></i><video src="v.mp4" autoplay></video><i role="wizard"></i><i role="checkbox">x</i><i aria-labelledby="gone">y</i><a href="/h" aria-hidden="true">h</a>'
   + "<div>" * 40 + "<i>x</i>" * 1_200 + "</body></html>")
 TWO = "<title>Same</title><meta name=description content='Same text'><h1>Same</h1>"
 
@@ -94,6 +94,7 @@ def scenes():
     text = WORDS(600, "loaf"); chain = {f"/deep{i}": page(f'<title>deep {i}</title><a href="/deep{i + 1}">next</a>') for i in range(8)}
     whole = {"/a": page(f"{TWO}<p>{text}</p>"), "/b": page(f"{TWO}<p>{text}</p>"), "/c": page(f"<title>Near</title><p>{text} extra</p>"), "/hid": page("<title>h</title><meta name=robots content=noindex>"), "/moved": page("<title>m</title>", hops=[{"from": "x", "status": 301}], address="https://bad.example/a"), "/broken": page("", status=404),
         "/nm": page("<title>nm</title><link rel=canonical href=/a>"), "/c1": page("<title>1</title><link rel=canonical href=/broken>"), "/c2": page("<title>2</title><link rel=canonical href=/moved>"), "/c3": page("<title>3</title><link rel=canonical href=/hid>"), "/c4": page("<title>4</title><link rel=canonical href=/nm>"),
+        "/rtl": page("<html lang=ar><title>rtl</title>"),
         "/hl": page("<html lang=en><title>hl</title>" + "".join(f"<link rel=alternate hreflang={k} href={h}>" for k, h in (("en", "/hl"), ("fr", "/a"), ("de", "/broken"), ("es", "/moved"), ("it", "/hid"), ("pt", "/nm")))), "/deep0": chain["/deep0"]}
     w = lead(whole); w.update(chain); w["/alone"] = page("<title>Alone</title>")
     yield "a whole website", World(w, robots="User-agent: *\nCrawl-delay: 30\nSitemap: https://bad.example/sitemap.xml\n", listed="".join(["<urlset>", *(f"<url><loc>https://bad.example{p}</loc></url>" for p in ("/", "/hid", "/moved", "/broken", "/nm", "/alone")), "</urlset>"]), other_host=True, http_open=True, unknown=200), None
@@ -111,8 +112,8 @@ def scenes():
 
 class EveryCheck(unittest.TestCase):
     def test_every_check_fires_through_the_service(self):
-        """351 checks in all. Ten once never fired here although the reader knew them, because the service did not hand over what they need."""
-        r = Q.REG; every = [c["id"] for c in r["checks"]] + [f"data_{t}_{p}" for t, v in r["page_data"].items() for p in v] + [f"reader_{b}" for b in r["answers_robots"]]; self.assertEqual(len(every), 351)
+        """354 checks in all. Ten once never fired here although the reader knew them, because the service did not hand over what they need."""
+        r = Q.REG; every = [c["id"] for c in r["checks"]] + [f"data_{t}_{p}" for t, v in r["page_data"].items() for p in v] + [f"reader_{b}" for b in r["answers_robots"]]; self.assertEqual(len(every), 354)
         got = {}
         for name, w, seen in scenes(): got[name] = fired(w, seen)
         self.assertEqual([i for i in every if not any(i in g for g in got.values())], []); self.assertEqual(set().union(*got.values()) - set(every), set())
