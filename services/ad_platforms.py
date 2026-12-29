@@ -23,6 +23,10 @@ class AdPlatform:
         """The business connects its own account there: {"ok", "currency", "per_cent": [smallest units, US cents]}."""
         raise NotImplementedError
 
+    def faces(self, account_ref):
+        """The pages or profiles this account may speak as: [{"ref", "name"}]; [] where the platform has only one or does not say."""
+        return []
+
     def put(self, account_ref, key, adverts, limit):
         """Create the campaign with its adverts [{format, words, files, link, avoid: {subjects, sites} it never stands beside}] and its limit for the whole time, in the account's own smallest
         units. {"ref"} when taken; {"refused": code} when not."""

@@ -62,12 +62,12 @@ import { ACCESS_KINDS, AccessGate, BASE_ROLES, accessState, permissionsPageHtml,
 import type { Access, AccessState, PmPerson } from "../../../ts/src/permissions.js";
 import { stepUpHtml, stepUpOpen, waysAct, waysInput, waysStart, waysTyped } from "../../../ts/src/waysview.js";
 import type { WaysLook } from "../../../ts/src/waysview.js";
-import { codeFieldHtml, wireCodes } from "../../../ts/src/codefield.js";
+import { codeFieldHtml } from "../../../ts/src/codefield.js";
 import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
 import { passDeskHtml, psDesk } from "../../../ts/src/passview.js";
 import type { PsLook } from "../../../ts/src/passview.js";
 import { WorkApps, waSample, workAppsHtml } from "../../../ts/src/workapps.js";
-import { countryNamer, type FieldPack } from "../../../ts/src/fields.js";
+import { countryNamer, phoneFieldHtml, phoneValue, wireFields, type FieldCtx, type FieldPack } from "../../../ts/src/fields.js";
 import { SuggestHost, sgCardHtml, sgCentreHtml, sgFirstHtml, sgPanelHtml } from "../../../ts/src/suggestview.js";
 import type { SgLook } from "../../../ts/src/suggestview.js";
 import { sgLinksFor } from "../../../ts/src/suggest.js";
@@ -124,8 +124,10 @@ function sgRoom(svc: string, inner: string): string {
   const after = SG.open[`after:${svc}`] ? sgCardHtml(SG, `after:${svc}`, sgLook(), sgCounts()) : "";
   return `${sgFirstHtml(SG, svc, sgLook(), sgCounts())}${after}${inner}${sgPanelHtml(SG, svc, sgLook(), sgCounts())}`;
 }
+/** The shared phone field: the number that people call from an ad. */
+const webFields = (): FieldCtx => ({ t, lang: C.locale(), packs: DATA.packs as unknown as FieldCtx["packs"], packOrder: DATA.packOrder, countryName: countryNamer(C.locale(), DATA.packs as unknown as Record<string, FieldPack>, t("sample_country")), onPhone: (id, v) => { if (id.startsWith("adLdCall")) adp().phoneTyped(id, v.country, v.digits); } });
 /** The business's own adverts (build section 12, blueprint 93.6): samples here, services/ad_sales.py in real use. */
-const adpHost: AdpHost = { languages: () => Object.keys(DATA.i18n), keyboard: () => true, me: "u-owner", org: "sample-shop", at: () => Math.floor(Date.now() / 60_000), online: () => S.online, later: (fn) => { window.setTimeout(() => { fn(); draw(); }, 700); }, home: () => S.country, sample: true, products: () => ([["Rice 1 kg", 1500, 24], ["Bread", 1000, 12], ["Milk 500 ml", 600, 20], ["Soap bar", 500, 15], ["Water 1.5 L", 700, 0]] as const).map(([name, price, left], i) => ({ id: `p${i}`, name, price: C.money(price, C.pack().currency), left, cents: price })), countries: () => Object.fromEntries(DATA.packOrder.map((c) => [c, { index: 100, blocked: [], allowed: [], on: true }])), log: (type, payload) => { LOG.emit(type, payload, "server"); } };
+const adpHost: AdpHost = { phone: { html: (id, label, country, digits, submitted) => phoneFieldHtml(webFields(), { id, label, country, digits, submitted }), value: (country, digits) => phoneValue(webFields(), country, digits) }, languages: () => Object.keys(DATA.i18n), keyboard: () => true, me: "u-owner", org: "sample-shop", at: () => Math.floor(Date.now() / 60_000), online: () => S.online, later: (fn) => { window.setTimeout(() => { fn(); draw(); }, 700); }, home: () => S.country, sample: true, products: () => ([["Rice 1 kg", 1500, 24], ["Bread", 1000, 12], ["Milk 500 ml", 600, 20], ["Soap bar", 500, 15], ["Water 1.5 L", 700, 0]] as const).map(([name, price, left], i) => ({ id: `p${i}`, name, price: C.money(price, C.pack().currency), left, cents: price })), countries: () => Object.fromEntries(DATA.packOrder.map((c) => [c, { index: 100, blocked: [], allowed: [], on: true }])), log: (type, payload) => { LOG.emit(type, payload, "server"); } };
 let ADP: AdPages | null = null;
 const adp = (): AdPages => (ADP ??= sampleAdverts(adpHost, S.lang, { bread: t("adp_x_bread"), beds: t("adp_x_beds"), why: t("adp_x_why") }));
 const adpLook = (): AdpLook => ({ t, esc, icon, lang: S.lang, locale: C.locale(), btn: { primary: "primary", secondary: "secondary" }, money: (c) => usd(c), day: (d) => new Intl.DateTimeFormat(C.locale(), { day: "numeric", month: "short", timeZone: "UTC" }).format(d * 86_400_000),
@@ -433,7 +435,7 @@ function draw(): void { SVC_LINE.refresh();
   newsWire(el);
   wireOutLinks(el, { t: () => t, icon: (id) => DATA.icons[id] ?? "" });   // every link that leaves LynkOmni asks first (EXTERNAL LINKS)
   wireNotices(el);                                                     // section 4C point 2: the field each message is about
-  wireCodes(el, { t, lang: S.lang });
+  wireFields(el, webFields());                                         // the phone, email and code fields
   pageWaiting(WAIT, { online: S.online, firstOpen: S.firstOpen }, el, t, draw);   // PLACEHOLDER UPDATE 83: a browser page is online
   const here = `${pageUrl()}|${S.office}`, now = saidOn(el);
   if (here === shownAt && (!now || now === said)) { const m = el.querySelector<HTMLElement>(".main"); if (m && top) m.scrollTop = top; if (on) el.querySelector<HTMLElement>(`[data-act="${CSS.escape(on)}"]`)?.focus({ preventScroll: true }); }

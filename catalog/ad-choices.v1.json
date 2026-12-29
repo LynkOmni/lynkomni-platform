@@ -189,7 +189,7 @@
    "knows": {"how": "exact", "source": "meta_spec", "day": "2026-12-26"},
    "similar": {"how": "hint", "source": "meta_auto", "day": "2026-12-26"},
    "lists": {"how": "exact", "source": "meta_spec", "day": "2026-12-26"},
-   "devices": {"how": "exact", "source": "meta_spec", "day": "2026-12-26", "kinds": [["phone", "tablet"], ["computer"]]}, "systems": {"how": "exact", "source": "meta_spec", "day": "2026-12-26"},
+   "devices": {"how": "exact", "source": "meta_spec", "day": "2026-12-26", "kinds": [["phone", "tablet"], ["computer"]]}, "systems": {"how": "exact", "source": "meta_spec", "day": "2026-12-26"}, "languages": {"how": "exact", "source": "meta_more", "day": "2026-12-29"},
    "goal_watch": {"how": "exact", "source": "meta_bid", "day": "2026-12-26"},
    "goal_follow": {"how": "exact", "source": "meta_bid", "day": "2026-12-26"},
    "goal_profile": {"how": "exact", "source": "meta_sets", "day": "2026-12-26", "unsure": true},

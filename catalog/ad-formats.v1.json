@@ -81,7 +81,7 @@
   "streams": {"places": "apps", "listings": "apps", "sponsor": "apps", "bookings": "apps", "till": "tills", "dashboard": "tills", "receipts": "receipts", "screens": "screens", "offers": "offers", "suppliers": "suppliers"},
   "sold": ["places", "listings", "till", "dashboard", "receipts", "screens"],
   "only": {"meta_threads": "threads", "meta_inbox": "messenger", "meta_marketplace": "facebook", "google_maps": "maps", "youtube_shorts": "youtube", "youtube_skip": "youtube", "youtube_no_skip": "youtube", "youtube_bumper": "youtube", "youtube_feed": "youtube", "youtube_top": "youtube", "youtube_sound": "youtube", "tiktok_search": "search", "tiktok_search_hub": "search", "tiktok_outdoor": "outdoor", "snap_places": "map", "x_amplify": "amplify", "x_sponsor": "amplify", "x_grok": "grok"},
-  "apart": ["maps", "youtube", "outdoor"], "itself": ["google_performance_max", "tiktok_smart", "tiktok_smart_goods", "tiktok_shop_max", "snap_smart"],
+  "apart": ["maps", "youtube", "outdoor"], "opens": {"contacts": ["form"], "calls": ["call"], "messages": ["chat"], "bookings": ["booking", "page"], "place": ["map"]}, "itself": ["google_performance_max", "tiktok_smart", "tiktok_smart_goods", "tiktok_shop_max", "snap_smart"],
   "much": {"less": 1, "normal": 2, "more": 4}, "start_pct": 5, "dear_pct": 200, "each": 500, "sets": 20,
   "lent": {"cents": 20, "minutes": 720, "late": 10080}},
  "share": {"rule": "Several businesses can share the cost of one ad, each only after its own yes and never above its own most. One of them pays the platforms; every month the others get a bill for their part, sent by a person. Who leaves owes only what was spent until then. LynkOmni pays nothing and holds nothing. Working values.", "parts": 5000},

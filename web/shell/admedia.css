@@ -30,3 +30,7 @@
 .ad-dark { margin-block-start: 12px; padding: 12px; border-radius: var(--radius-card); background: var(--bg-base); color: var(--text-primary); } .ad-paper { margin: 12px 0 0; padding: 12px; border: 1px dashed var(--border-strong); border-radius: var(--radius-small); }
 .ad-how summary { min-block-size: 44px; display: flex; align-items: center; cursor: pointer; color: var(--brand-ink); }
 .ad-how .sv-note { margin-block-start: 8px; }
+/* the word on an ad's button and the form it opens, as people see them (EVERY OPTION) */
+.ad-cta { display: inline-block; margin-block-start: 8px; padding: 6px 12px; border: 1px solid var(--border-strong); border-radius: var(--radius-control); font-weight: 600; font-size: 13px; color: var(--text-primary); overflow-wrap: anywhere; }
+.ad-form { margin-block: 8px; padding: 12px; border: 1px solid var(--border-subtle); border-radius: var(--radius-card); background: var(--bg-surface); color: var(--text-primary); overflow-wrap: anywhere; } .ad-form ul { margin: 8px 0; padding-inline-start: 20px; } .ad-form li { margin-block: 4px; } .ad-form p { margin: 0; }
+.ad-who .sv-field { margin-block-start: 10px; } .ad-who .ad-pickgoods { margin-block-start: 12px; }

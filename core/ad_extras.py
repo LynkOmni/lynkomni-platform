@@ -59,7 +59,7 @@ def wrong(i, v, c, have=()):
         w = [line(a) for a in v]
         if len(v) < x["least"]: out.append("few")
         if len(v) > x["most"] or len(set(w)) < len(w): out.append("many")
-        if any(not 1 <= len(a[0].lstrip("@") if x.get("handle") else a[0]) <= x["letters"] or (x.get("handle") and not handle(a[0])) for a in w): out.append("lines")
+        if any(not 1 <= letters(a[0].lstrip("@") if x.get("handle") else a[0], x.get("wide", 1)) <= x["letters"] or (x.get("handle") and not handle(a[0])) for a in w): out.append("lines")
     elif x["kind"] == "facts":
         if len(v) < x["least"]: out.append("few")
         if len(v) > x["most"] or len({a.strip().casefold() for a in v}) < len(v): out.append("many")

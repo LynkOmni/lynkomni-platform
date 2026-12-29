@@ -107,7 +107,7 @@ export class AdButtonPage {
   /** Why a place is good for the goal: its results cost least so far, or it shows the kind that suits the goal best. */
   private good(L: AdButtonLook, k: string, goal: Record<string, number>): string {
     if (this.waits.includes(k)) return L.t("adp_b_later"); const known = Object.entries(this.h.known()).filter(([, x]) => x[1]); if (known.length > 1 && adBestFirst(known.map(([p]) => p), Object.fromEntries(known), {})[0] === k) return L.t("adp_b_why_own");
-    return goal[k] === 0 ? L.t("adp_b_why_kind", { kind: L.t(this.h.kind()) }) : "";
+    return (goal[k] ?? 9) <= 0 ? L.t("adp_b_why_kind", { kind: L.t(this.h.kind()) }) : "";
   }
   /** The list under the choice: groups that open, every area with its tick or the reason why it cannot be used. */
   listHtml(L: AdButtonLook, state?: (id: string) => string): string {

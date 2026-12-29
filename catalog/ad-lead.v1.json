@@ -1,0 +1,71 @@
+{
+ "version": 1,
+ "agreed": "Owner, 29 December 2026 (EVERY OPTION: every single option the leader has, with improvements)",
+ "rule": "What people meet after an ad: the page it opens with the business's own marks in the link, the word on its button, the number it calls, the form it opens, the first words of a conversation; and what a platform must know about the business: who the ad is for and who pays, whether visitors count too, and whether people may comment on, save or share a video. One choice for every platform; a platform that has no such choice is named and the ad runs there without it, except a number, a form and who pays, without which the ad cannot go. A mark never carries anything about a person. A form asks only what the business ticks and always names its privacy page; its answers go to LynkCRM with the person's own yes, and the log never holds them. Nothing here is chosen for the business: without a choice each platform keeps its own usual way. Working values.",
+ "sources": {
+  "tt_open": "https://ads.tiktok.com/resources/help/article/how-to-turn-off-comments-for-an-ad-group",
+  "tt_button": "https://ads.tiktok.com/help/article?aid=10007090",
+  "meta_form": "https://adsuploader.com/blog/facebook-instant-form",
+  "meta_privacy": "https://adsuploader.com/blog/facebook-lead-ads-privacy-policy",
+  "meta_by": "https://developers.facebook.com/blog/post/2023/05/16/new-marketing-mpa-api-requirements-for-facebook-and-instagram-ads-targeting-eu/",
+  "google_place": "https://support.google.com/google-ads/answer/1704395",
+  "guide": "https://buffer.com/resources/facebook-ads-beginners-guide/"
+ },
+ "day": "2026-12-29",
+ "page": {
+  "letters": 2000
+ },
+ "tags": {
+  "most": 10,
+  "name": 40,
+  "value": 100,
+  "own": ["ad"]
+ },
+ "buttons": {
+  "words": ["apply", "book", "call", "contact", "directions", "download", "learn", "menu", "message", "offer", "order", "shop", "sign_up", "tickets", "watch"],
+  "first": {
+   "visits": "learn",
+   "messages": "message",
+   "contacts": "sign_up",
+   "sales": "shop",
+   "bookings": "book",
+   "place": "directions",
+   "apps": "download",
+   "watch": "watch",
+   "calls": "call",
+   "event": "tickets",
+   "app_back": "download"
+  },
+  "on": ["linkedin", "lynkomni", "meta", "pinterest", "reddit", "snapchat", "tiktok"]
+ },
+ "form": {
+  "asks": ["name", "phone", "email", "town", "company", "job"],
+  "own": 5,
+  "question": 80,
+  "keep_days": 90,
+  "answers": [2, 6],
+  "answer": 40,
+  "greet": 60,
+  "end": 100
+ },
+ "chat": {
+  "hello": 300,
+  "ready": 4,
+  "question": 80,
+  "on": ["lynkomni", "meta"]
+ },
+ "closed": {
+  "what": ["comments", "save", "share"],
+  "on": ["tiktok"]
+ },
+ "place": {
+  "on": ["google"]
+ },
+ "by": {
+  "name": 100,
+  "on": ["meta", "tiktok", "snapchat", "linkedin", "pinterest", "x"],
+  "unsure": true,
+  "lands": ["AT", "BE", "BG", "CY", "CZ", "DE", "DK", "EE", "ES", "FI", "FR", "GR", "HR", "HU", "IE", "IT", "LT", "LU", "LV", "MT", "NL", "PL", "PT", "RO", "SE", "SI", "SK"],
+  "why": "The Digital Services Act, article 26: an ad shown in the European Union says for whom it is and who paid. Google takes both from its own check of the business."
+ }
+}

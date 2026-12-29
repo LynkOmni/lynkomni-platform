@@ -4,7 +4,7 @@ joined, and otherwise from the business's own shop through order(). The log hold
 import secrets, time
 
 from contract.tools.validate_contract import uuid7
-from core import ad_campaign as K, ad_choices as CH, ad_credit as CREDIT, ad_cut as CUT, ad_extras as X, ad_formats as F, ad_goods as GOODS, ad_insight as N, ad_law as LAW, ad_learn as L, ad_manage as M, ad_meet as MEET, ad_plan as P, ad_ready as READY, ad_reach as Q, ad_results as T
+from core import ad_campaign as K, ad_choices as CH, ad_credit as CREDIT, ad_cut as CUT, ad_extras as X, ad_formats as F, ad_goods as GOODS, ad_insight as N, ad_law as LAW, ad_lead as LEAD, ad_learn as L, ad_manage as M, ad_meet as MEET, ad_plan as P, ad_ready as READY, ad_reach as Q, ad_results as T
 from core.regions import country, enabled
 from services.ad_audiences import AdAudiences
 from services.ad_platforms import AdPlatformDown, LynkOmniPlaces, SandboxAdPlatform
@@ -25,6 +25,7 @@ from services.ad_steady import AdSteady
 from services.ad_site import AdSite
 from services.ad_detail import AdDetail
 from services.ad_extras import AdExtras
+from services.ad_lead import AdLead
 from services.ad_shopsum import AdShopSum
 from services.ad_codes import AdCodes
 from services.ad_share import AdLift, AdShare
@@ -37,7 +38,7 @@ class AdOutside:
     def __init__(self, platform, platforms=None):
         self.p = platform
         self.world = platforms or {k: SandboxAdPlatform(k) for k in F.PLATFORM if k != "lynkomni"}
-        self.orgs, self.camps, self.orders, self.leads, self.waits, self.tests = {}, {}, {}, {}, {}, {}; self.leaving = {}; self.laws = {}; self.prices = {}; self.audiences = AdAudiences(self); self.steady = AdSteady(self); self.fair = AdFair(self); self.better = AdBetter(self); self.changed = AdWatch(self); self.stops = AdStop(self); self.more = AdMore(self); self.rest_ = AdRest(self); self.booked = AdBooked(self); self.site = AdSite(self); self.detail = AdDetail(self); self.shopsum = AdShopSum(self); self.codes = AdCodes(self); self.extras = AdExtras(self); self.letters = AdLetters(self); self.creators = AdCreators(self); self.goods = {}; self.inbox, self.lists, self.control = AdInbox(self), AdLists(self), AdControl(self); self.button = AdButton(self); self.waves, self.shares, self.lifts = AdWorld(self), AdShare(self), AdLift(self)
+        self.orgs, self.camps, self.orders, self.leads, self.waits, self.tests = {}, {}, {}, {}, {}, {}; self.leaving = {}; self.laws = {}; self.prices = {}; self.audiences = AdAudiences(self); self.steady = AdSteady(self); self.lead_ = AdLead(self); self.fair = AdFair(self); self.better = AdBetter(self); self.changed = AdWatch(self); self.stops = AdStop(self); self.more = AdMore(self); self.rest_ = AdRest(self); self.booked = AdBooked(self); self.site = AdSite(self); self.detail = AdDetail(self); self.shopsum = AdShopSum(self); self.codes = AdCodes(self); self.extras = AdExtras(self); self.letters = AdLetters(self); self.creators = AdCreators(self); self.goods = {}; self.inbox, self.lists, self.control = AdInbox(self), AdLists(self), AdControl(self); self.button = AdButton(self); self.waves, self.shares, self.lifts = AdWorld(self), AdShare(self), AdLift(self)
 
     def _log(self, what, /, **more): self.p.c.store.append(COMPANY, "server", what, more)
     def _org(self, who):
@@ -126,14 +127,14 @@ class AdOutside:
         self.camps[i].update(asks or {}); self.extras.begin(self.camps[i], self.camps[i].get("extras"), today); self._log("adreach.started", campaign=i, platforms=sorted(by), total=total)
         self.detail.follow(i); self.turn(i); return i, left
 
-    def campaign(self, who, c, brief, link="", refused=(), inside=None, today=None, shared=None, button=None, prices=None, now=None, extras=None):
+    def campaign(self, who, c, brief, link="", refused=(), inside=None, today=None, shared=None, button=None, prices=None, now=None, extras=None, lead=None):
         """A whole campaign: one goal, one budget, its days and its groups (core/ad_campaign.py). Returns (its id, what is wrong, {format: what
         it misses}); nothing starts while anything is wrong. prices: {platform: the id of the booked price that was seen and said yes to}."""
         bad = K.problems(c, int(time.time()) // 86400 if today is None else today)
         if any(k in X.E and X.E[k]["kind"] == "post" for k in extras or {}): brief = {**brief, "post": True}
         c, unfair = self.fair.wrong(self._org(who), c, brief); bad += unfair
         bad += self.lists.wrong(who, c) + [[-1, "busy", x] for x in P.busy_wrong(c.get("busy", []), c["start"], c["end"])]
-        bad += self.extras.wrong(self._org(who), c, extras, link, None if now is None else int(now) // 60)
+        link = (lead or {}).get("page") or link; bad += self.extras.wrong(self._org(who), c, extras, link, None if now is None else int(now) // 60) + self.lead_.wrong(c, lead)
         lands = list(dict.fromkeys(k for g in c["groups"] for k in g["who"].get("countries", []))); bad += self.waves.wrong(self._org(who), brief, link, lands, c["total"]) + ([] if self.waves.covers(who, self._org(who), lands) else [[-1, "who", "country"]])
         if not bad and (seen := self.offers(who, [f for g in c["groups"] for f in g["formats"]], lands, c["total"])):
             part = {}
@@ -147,7 +148,7 @@ class AdOutside:
         if bad: return None, bad, {}
         c = {**c, "groups": [{**g, "formats": [f for f in g["formats"] if F.FORMAT[f]["platform"] not in out.get(n, {})]} for n, g in enumerate(c["groups"])]}; gone = {f: x for f, x in gone.items() if not any(f in g["formats"] for g in c["groups"])}
         inside = inside and {"category": "other", "countries": c["groups"][0]["who"]["countries"], **inside, "start": c["start"], "end": c["end"]}
-        i, left = self.start(who, c["name"], brief, list(dict.fromkeys(f for g in c["groups"] for f in g["formats"])), c["total"], link=link, refused=refused, inside=inside, groups=c["groups"], days=[c["start"], c["end"]], shared=shared, button=button, pace=bool(c.get("pace") or c.get("busy")), busy=c.get("busy", []), booked=tuple(prices or ()), today=today, asks={**{f: c.get(f) for f in ("goal", "bid", "often", "about", "looks")}, "extras": extras})
+        i, left = self.start(who, c["name"], brief, list(dict.fromkeys(f for g in c["groups"] for f in g["formats"])), c["total"], link=link, refused=refused, inside=inside, groups=c["groups"], days=[c["start"], c["end"]], shared=shared, button=button, pace=bool(c.get("pace") or c.get("busy")), busy=c.get("busy", []), booked=tuple(prices or ()), today=today, asks={**{f: c.get(f) for f in ("goal", "bid", "often", "about", "looks")}, "extras": extras, "lead": dict(lead) if lead else None})
         if i:
             self.stops.hold(i); x = self.camps[i]; self.booked.begin(i, seen if prices else {}); known = L.base(self._runs(x["org"]), today_ := int(time.time()) // 86400 if today is None else today)
             x.update(goal=c["goal"], end=c["end"], known=known, guess=L.guess(known, Q.split(c["total"], {k: r["has"] or r["asked"] or 0 for k, r in x["reach"].p.items()}), c["end"] - today_ + 1))
@@ -230,7 +231,7 @@ class AdOutside:
         if bad: return None, bad
         ids = []
         try:
-            for k, x in enumerate(arms): ids.append(self.campaign(who, {**c, "name": f"{c['name']} {'AB'[k]}", "total": money[k], "groups": x["groups"]}, x["brief"], x["link"], inside=x["inside"], today=today)[0])
+            for k, x in enumerate(arms): ids.append(self.campaign(who, {**c, "name": f"{c['name']} {'AB'[k]}", "total": money[k], "groups": x["groups"]}, x["brief"], x["link"], inside=x["inside"], today=today, lead=x.get("lead"))[0])
         except ValueError:
             for i in ids: self.stop(who, i)                                            # never half a test
             raise
@@ -327,7 +328,7 @@ class AdOutside:
         when = {"hours": g["hours"], "who": {**own, **({"lists": named} if named else {}), **({"similar": [self.lists.lists[n]["ref"] for n in own["similar"]]} if own.get("similar") else {})}, "days": CH.open_days(K.platform_of(k), own["events"], *g["days"]) if own.get("events") and g["days"] else g["days"]}
         if K.platform_of(k) == "lynkomni": return [{"format": f, "extra": {**c["inside"], **self.button.asks(c, k), **({"countries": own["countries"]} if own["countries"] else {}), "hours": g["hours"]}} for f in c["by"][k]]
         post = lambda f: F.FORMAT[f].get("post"); ai = any(a.get("ai") for a in c["brief"]["files"])  # noqa: E731
-        return [{"format": f, "words": {} if post(f) else F.words(f, c["brief"]), "files": [] if post(f) else [a.get("id") for a in c["brief"]["files"]], "cuts": [] if post(f) else [self._cut(f, a) for a in c["brief"]["files"]], **({"ai": True} if ai and not post(f) else {}), "link": f"{c['link']}?ad={i}.{k}" if c["link"] else "", **self._wants(c, k, ask), **when, "avoid": self._avoid(c["org"], K.platform_of(k)), **({"extras": e} if (e := self.extras.of(c, f)) else {}), **self.button.asks(c, k)} for f in c["by"][k]]
+        return [{"format": f, "words": {} if post(f) else F.words(f, c["brief"]), "files": [] if post(f) else [a.get("id") for a in c["brief"]["files"]], "cuts": [] if post(f) else [self._cut(f, a) for a in c["brief"]["files"]], **({"ai": True} if ai and not post(f) else {}), "link": LEAD.link(c["link"], (c.get("lead") or {}).get("tags"), f"{i}.{k}"), **self.lead_.of(c, k, f), **self._wants(c, k, ask), **when, "avoid": self._avoid(c["org"], K.platform_of(k)), **({"extras": e} if (e := self.extras.of(c, f)) else {}), **self.button.asks(c, k)} for f in c["by"][k]]
 
     def _wants(self, c, k, ask):
         """The goal, and the bid in the account's own money: rounded down, so it never asks for more than the business said."""
@@ -523,10 +524,10 @@ class AdOutside:
             if c["org"] == org: self.rest(i, "security", False)
         return ""
 
-    def lead(self, org, lead_id, code, name=None, phone=None, email=None, agreed=False, talk=None):
+    def lead(self, org, lead_id, code, name=None, phone=None, email=None, agreed=False, talk=None, answers=None):
         """talk: (campaign, platform key, message id) where the person wrote inside the platform, so an answer can go there. A contact form of a platform. It is kept only with the person's own yes, in LynkCRM and its vault; the log holds its number and the advert."""
         if not agreed or lead_id in self.leads: return False
-        self.leads[lead_id] = {"org": org, "code": code, "name": name, "phone": phone, "email": email, "record": None, "talk": talk}
+        self.leads[lead_id] = {"org": org, "code": code, "name": name, "phone": phone, "email": email, "record": None, "talk": talk, "answers": [list(x) for x in answers or []], "day": int(time.time()) // 86400}
         self.p.flow.on_event(self._row(org)["shop"], {"id": f"lead:{lead_id}", "type": "AdLeadReceived", "payload": {"lead": lead_id}}); return True
 
     def from_advert(self, org, order_id, code):
@@ -540,7 +541,7 @@ class AdOutside:
         x = [sum(r["spent"] for r in c["reach"].p.values()), sum(v.get("results", 0) for v in c["seen"].values())]
         if not c["days"] or list(c["days"].values())[-1] != x or day is not None: c["days"][len(c["days"]) if day is None else day] = x
         c["by_day"][int(time.time()) // 86400 if day is None else day] = {k: [x["spent"], c["seen"].get(k, {}).get("results", 0)] for k, x in c["reach"].p.items() if k in c["refs"]}
-        self.button.day(i); self.detail.follow(i); self.extras.follow(i, day)
+        self.lead_.old(); self.button.day(i); self.detail.follow(i); self.extras.follow(i, day)
         m = None if c.get("test") and not self.tests[c["test"]]["chosen"] and not c["over"] else c["reach"].move({k: v.get("results", 0) for k, v in c["seen"].items() if not v.get("late")}, {k: Q.lately(c["by_day"], k) for k in c["refs"] if any(k in v for v in c["by_day"].values())})
         today_ = int(time.time()) // 86400 if day is None else day; self._ended(i, today_); self.changed.ended(i, today_); self.better.note(i, today_)
         self.advance(c["org"], day, i)

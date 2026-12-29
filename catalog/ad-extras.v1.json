@@ -27,7 +27,15 @@
   "tt_lineup": "https://ads.tiktok.com/resources/help/article/tiktok-pulse",
   "tt_vote": "https://ads.tiktok.com/help/article/tiktok-interactive-add-on-voting-sticker",
   "tt_count": "https://ads.tiktok.com/help/article/tiktok-interactive-add-on-countdown-sticker",
-  "tt_code": "https://ads.tiktok.com/help/article/tiktok-interactive-add-on-gift-code-sticker"
+  "tt_code": "https://ads.tiktok.com/help/article/tiktok-interactive-add-on-gift-code-sticker",
+  "g_words": "https://developers.google.com/google-ads/api/docs/best-practices/system-limits",
+  "g_words_no": "https://support.google.com/google-ads/answer/6372658",
+  "g_links": "https://support.google.com/google-ads/answer/2375416",
+  "g_more": "https://support.google.com/google-ads/answer/6079510",
+  "m_words": "https://experienceleague.adobe.com/en/docs/advertising/search-social-commerce/manage/keywords/keyword-settings-by-network/keyword-settings-microsoft",
+  "m_words_no": "https://learn.microsoft.com/en-us/advertising/msa-help/hlp_ba_proc_addnegativekeywords",
+  "m_links": "https://advertise.bingads.microsoft.com/en-us/ad-extensions-policies",
+  "m_more": "https://learn.microsoft.com/en-us/advertising/msa-help/hlp_ba_proc_addcalloutextension"
  },
  "extras": [
   {"id": "ig_tags", "platform": "meta", "kind": "products", "formats": ["meta_feed", "meta_feed_video", "meta_cards"], "least": 1, "most": 20, "each": 5, "source": "ig_tags", "day": "2026-12-26"},
@@ -50,6 +58,14 @@
   {"id": "x_amp", "platform": "x", "kind": "pick", "formats": ["x_amplify"], "least": 1, "most": 14, "options": ["beauty", "books", "business", "cars", "electronics", "fashion", "films", "food", "games", "home", "music", "pets", "sport", "travel"], "source": "x_amp", "day": "2026-12-26", "unsure": true},
   {"id": "x_amp_no", "platform": "x", "kind": "lines", "formats": ["x_amplify"], "least": 1, "most": 50, "letters": 15, "handle": true, "source": "x_amp", "day": "2026-12-26"},
   {"id": "x_with", "platform": "x", "kind": "lines", "formats": ["x_sponsor"], "least": 1, "most": 1, "letters": 15, "handle": true, "source": "x_with", "day": "2026-12-26"},
-  {"id": "sc_places", "platform": "snapchat", "kind": "places", "formats": ["snap_places"], "least": 1, "most": 1000, "lands": ["US", "SA"], "source": "sc_places", "day": "2026-12-26", "unsure": true}
+  {"id": "sc_places", "platform": "snapchat", "kind": "places", "formats": ["snap_places"], "least": 1, "most": 1000, "lands": ["US", "SA"], "source": "sc_places", "day": "2026-12-26", "unsure": true},
+  {"id": "g_words", "platform": "google", "kind": "lines", "formats": ["google_search", "google_maps"], "least": 1, "most": 2000, "letters": 80, "source": "g_words", "day": "2026-12-29"},
+  {"id": "g_words_no", "platform": "google", "kind": "lines", "formats": ["google_search", "google_maps"], "with": "g_words", "least": 1, "most": 10000, "letters": 80, "source": "g_words_no", "day": "2026-12-29"},
+  {"id": "g_links", "platform": "google", "kind": "links", "formats": ["google_search", "google_maps"], "least": 2, "most": 20, "letters": 25, "wide": 2, "source": "g_links", "day": "2026-12-29"},
+  {"id": "g_more", "platform": "google", "kind": "lines", "formats": ["google_search", "google_maps"], "least": 2, "most": 20, "letters": 25, "wide": 2, "source": "g_more", "day": "2026-12-29"},
+  {"id": "m_words", "platform": "microsoft", "kind": "lines", "formats": ["microsoft_search"], "least": 1, "most": 2000, "letters": 100, "source": "m_words", "day": "2026-12-29"},
+  {"id": "m_words_no", "platform": "microsoft", "kind": "lines", "formats": ["microsoft_search"], "with": "m_words", "least": 1, "most": 10000, "letters": 100, "source": "m_words_no", "day": "2026-12-29"},
+  {"id": "m_links", "platform": "microsoft", "kind": "links", "formats": ["microsoft_search"], "least": 2, "most": 20, "letters": 25, "wide": 2, "source": "m_links", "day": "2026-12-29"},
+  {"id": "m_more", "platform": "microsoft", "kind": "lines", "formats": ["microsoft_search"], "least": 2, "most": 20, "letters": 25, "wide": 2, "source": "m_more", "day": "2026-12-29"}
  ]
 }
