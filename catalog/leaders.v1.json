@@ -7971,8 +7971,8 @@
     {
      "id": "offline",
      "leader": "Online help centre",
-     "lynkomni": "The same articles in the offline knowledge pack per language, on every device and the basic phone's help menu, with the day the pack was made",
-     "built": false,
+     "lynkomni": "The same articles in the offline knowledge pack per language, on every device and by number on a basic phone (USSD, text and voice), with the day the pack was made",
+     "built": true,
      "build_in": "6"
     },
     {
@@ -8360,8 +8360,8 @@
     {
      "id": "in_product",
      "leader": "A status embed or widget",
-     "lynkomni": "The status line inside every service and device: only what touches this person, with what still works, and silent when all is well; the basic phone hears it in its menu",
-     "built": false,
+     "lynkomni": "The status line at the top of every service and device: only what touches this person, with what still works, in their language, and nothing at all when all is well; a basic phone hears it first in its menu",
+     "built": true,
      "build_in": "6"
     },
     {

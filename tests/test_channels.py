@@ -21,6 +21,18 @@ class Channels(unittest.TestCase):
             text = C.render(C.page(st, CTX), EN)
             self.assertLessEqual(len(text), C.USSD_MAX, f"{scr}: {len(text)} characters")
 
+    def test_the_help_by_number_fits_and_every_question_is_for_everyone(self):
+        reg = json.load(open(os.path.join(ROOT, "catalog", "help.v1.json"), encoding="utf-8")); H = json.load(open(os.path.join(ROOT, "web", "emulators", "help-center", "strings.en.json"), encoding="utf-8"))
+        S = json.load(open(os.path.join(ROOT, "web", "statusline", "strings.en.json"), encoding="utf-8")); who = {a["id"]: a["audience"] for a in reg["articles"]}
+        self.assertEqual(list(C.FAQ), reg["offline"]["basic_phone"]); self.assertEqual({who[i] for i in C.FAQ}, {"everyone"})
+        ctx = dict(CTX, faq=[[H[f"hp_a_{i}_t"], H[f"hp_a_{i}_s"]] for i in C.FAQ], faq_day="28 Dec 2026"); fits = lambda st, c: self.assertLessEqual(len(C.render(C.page(st, c), EN)), C.USSD_MAX, C.render(C.page(st, c), EN))
+        fits({"screen": "help"}, ctx)
+        for off in range(0, len(C.FAQ), C.FAQ_PER_PAGE): fits({"screen": "faq", "off": off}, ctx)
+        for i in range(len(C.FAQ)): fits({"screen": "faq_one", "one": i}, ctx)
+        for k in S:                                              # a problem is heard on the first page, and that page still fits
+            if k.startswith("stu_k_"): fits(C.start(), dict(ctx, status=S[k]))
+        self.assertNotIn("ch_say", [k for k, _ in C.page(C.start(), ctx)])
+
     def test_an_idea_in_a_few_words(self):
         """FEEDBACK UPDATE 115.2: line 5 of the menu, and "5 <words>" by text. Digits alone are not an idea; at most 160 characters go."""
         st, _, _ = C.step(C.start(), "5", CTX); self.assertEqual(st["screen"], "suggest")

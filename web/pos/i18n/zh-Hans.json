@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "681ad126189688b0c84037ee43639ac3ce57ed17806986d0863f3266df60c111",
+ "source_sha256": "a470ee06eff5628bea1f62a83cfb3f6ed5f5f461a82ad492c0abfd9298c8539c",
  "texts": {
   "academy": "学院",
   "academy_hint": "简短课程会在它所讲解的屏幕旁边打开。",
@@ -682,6 +682,9 @@
   "ch_h_eg_1": "示例：桌椅",
   "ch_h_eg_2": "示例：一个蛋糕",
   "ad_left": "剩余天数：{n}",
-  "ad_last": "最后一天"
+  "ad_last": "最后一天",
+  "ch_faq": "{n}. 问题与解答",
+  "ch_faq_day": "{day} 的解答",
+  "ch_say": "{text}"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fa",
  "native": "فارسی",
- "source_sha256": "681ad126189688b0c84037ee43639ac3ce57ed17806986d0863f3266df60c111",
+ "source_sha256": "a470ee06eff5628bea1f62a83cfb3f6ed5f5f461a82ad492c0abfd9298c8539c",
  "texts": {
   "academy": "آموزشگاه",
   "academy_hint": "یک درس کوتاه کنار صفحه‌ای که آموزش می‌دهد باز می‌شود.",
@@ -682,6 +682,9 @@
   "ch_h_eg_1": "نمونه: میز و صندلی",
   "ch_h_eg_2": "نمونه: یک کیک",
   "ad_left": "روزهای باقی‌مانده: {n}",
-  "ad_last": "آخرین روز"
+  "ad_last": "آخرین روز",
+  "ch_faq": "{n}. پرسش و پاسخ",
+  "ch_faq_day": "پاسخ‌های {day}",
+  "ch_say": "{text}"
  }
 }

@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { USSD_MAX, chPPage, chPStart, chPStep, chHeard as heardNames, chPage as page, chQPage, chQStart, chQStep, chSPage, chSStart, chSStep, parseQueueSms, parseSms, chStart as start, chStep as step } from "../src/channels.js";
+import { CH_FAQ, USSD_MAX, chPPage, chPStart, chPStep, chHeard as heardNames, chPage as page, chQPage, chQStart, chQStep, chSPage, chSStart, chSStep, parseQueueSms, parseSms, chStart as start, chStep as step } from "../src/channels.js";
 import type { ChPCtx, ChPState, ChQCtx, ChQState, ChSState } from "../src/channels.js";
 import type { ChState } from "../src/channels.js";
 
@@ -126,4 +126,10 @@ test("Pay a provider on a basic phone gives the same pages as the Python referen
 test("a seller's requests from layouts run the reference's sessions step by step", async () => {
   const { hpStart, hpPage, hpStep } = await import("../src/hirephone.js"), B = V.hire, ctx = { ...B.ctx, pin_ok: (t: string) => t === B.pin }; assert.deepEqual(hpPage(hpStart(), { requests: [] }), B.empty);
   for (const steps of B.sessions) { let st = hpStart(); assert.deepEqual(hpPage(st, ctx), steps[0].page); for (const x of steps.slice(1)) { const [next, ends, action] = hpStep(st, x.input, ctx); st = next; assert.deepEqual([hpPage(st, ctx), ends, action], [x.page, x.ends, x.action], x.input); } }
+});
+
+test("help by number on a basic phone: the same pages as the Python reference, and a problem is heard first", () => {
+  const ctx = { ...V.faq_ctx, pinOk: (t: string) => t === V.pin };
+  for (const steps of V.faq_sessions) { let s: ChState = start(); assert.deepEqual(page(s, V.faq_ctx), steps[0].page); for (const w of steps.slice(1)) { const [n, ends, action] = step(s, w.input, ctx); s = n; assert.deepEqual(page(s, V.faq_ctx), w.page, w.input); assert.equal(ends, w.ends); assert.deepEqual(action, w.action); } }
+  assert.deepEqual([...CH_FAQ], V.faq);
 });

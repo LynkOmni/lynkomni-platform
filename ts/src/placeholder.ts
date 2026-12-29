@@ -7,6 +7,7 @@
 // Cached content is always shown first; a skeleton is only for content the device has never had.
 
 /** The shapes a skeleton can take: one per page template and part. */
+import { drawStatusLine } from "./statusline.js";
 import { keptValue, keepValue } from "./storage.js";
 
 export type SkeletonShape = "list" | "cards" | "record" | "form" | "table" | "chart" | "chat" | "tracker" | "tiles" | "media" | "text";
@@ -125,7 +126,7 @@ export class PageWait {
   setFirstOpen(on: boolean): void { this.firstOpen = on; this.loaded.clear(); this.loading.clear(); }
   retry(): void { this.loading.clear(); }                            // online it arrives, offline it waits again
 
-  apply(screen: HTMLElement, o: WaitLook): void { this.wire(o); this.waitFor(screen, o); this.refreshing(screen, o); enhanceFields(screen, o.t); }
+  apply(screen: HTMLElement, o: WaitLook): void { this.wire(o); this.waitFor(screen, o); this.refreshing(screen, o); drawStatusLine(screen, o.area ?? WAIT_AREA, o.online()); enhanceFields(screen, o.t); }
 
   /** Once per page: Retry starts the wait again and buttons that ask the cloud keep their width while working. */
   private wire(o: WaitLook): void {

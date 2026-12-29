@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ckb",
  "native": "کوردی",
- "source_sha256": "681ad126189688b0c84037ee43639ac3ce57ed17806986d0863f3266df60c111",
+ "source_sha256": "a470ee06eff5628bea1f62a83cfb3f6ed5f5f461a82ad492c0abfd9298c8539c",
  "texts": {
   "academy": "ئەکادیمیا",
   "academy_hint": "وانەیەکی کورت لە تەنیشت ئەو شاشەیەی کە فێری دەکات دەکرێتەوە.",
@@ -682,6 +682,9 @@
   "ch_h_eg_1": "نموونە: مێز و کورسی",
   "ch_h_eg_2": "نموونە: کێکێک",
   "ad_left": "ڕۆژی ماوە: {n}",
-  "ad_last": "دوا ڕۆژ"
+  "ad_last": "دوا ڕۆژ",
+  "ch_faq": "{n}. پرسیار و وەڵام",
+  "ch_faq_day": "وەڵامەکانی {day}",
+  "ch_say": "{text}"
  }
 }

@@ -1,0 +1,11 @@
+/* The service line (ts/src/statusline.ts): quiet, at the top of the content, only when something touches this person. */
+.sl { margin: 0 0 12px; border: 1px solid var(--status-warning-border); border-radius: var(--radius-card); background: var(--status-warning-bg); color: var(--text-primary); font: 14px/1.4 var(--font-body); min-inline-size: 0; text-align: start; }
+.sl-planned_work { background: var(--status-info-bg); border-color: var(--status-info-border); }
+.sl summary { min-block-size: 44px; padding: 10px 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; cursor: pointer; overflow-wrap: anywhere; }
+.sl summary::after { content: ""; inline-size: 8px; block-size: 8px; margin-inline-start: auto; border-inline-end: 2px solid currentColor; border-block-end: 2px solid currentColor; transform: rotate(45deg); }
+.sl[open] summary::after { transform: rotate(-135deg); }
+.sl summary span { flex: 1 1 60%; min-inline-size: 0; }
+.sl > p, .sl > ul { margin: 0; padding: 0 12px 8px; overflow-wrap: anywhere; } .sl > ul { padding-inline-start: 30px; } .sl .sl-at { text-align: start; padding-block-end: 12px; }
+[dir="rtl"] .sl .sl-at { text-align: end; }
+.sl summary:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; border-radius: var(--radius-card); }
+#screen > .sl { margin: 8px 12px 12px; }

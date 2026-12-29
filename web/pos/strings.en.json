@@ -675,5 +675,8 @@
  "ch_h_eg_1": "Sample: tables and chairs",
  "ch_h_eg_2": "Sample: a cake",
  "ad_left": "Days left: {n}",
- "ad_last": "Last day"
+ "ad_last": "Last day",
+ "ch_faq": "{n}. Questions and answers",
+ "ch_faq_day": "Answers of {day}",
+ "ch_say": "{text}"
 }

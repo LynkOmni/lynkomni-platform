@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ar",
  "native": "العربية",
- "source_sha256": "681ad126189688b0c84037ee43639ac3ce57ed17806986d0863f3266df60c111",
+ "source_sha256": "a470ee06eff5628bea1f62a83cfb3f6ed5f5f461a82ad492c0abfd9298c8539c",
  "texts": {
   "academy": "الأكاديمية",
   "academy_hint": "تُفتح دورة قصيرة بجانب الشاشة التي تشرحها.",
@@ -682,6 +682,9 @@
   "ch_h_eg_1": "عينة: طاولات وكراسي",
   "ch_h_eg_2": "عينة: كعكة",
   "ad_left": "الأيام المتبقية: {n}",
-  "ad_last": "آخر يوم"
+  "ad_last": "آخر يوم",
+  "ch_faq": "{n}. أسئلة وأجوبة",
+  "ch_faq_day": "إجابات {day}",
+  "ch_say": "{text}"
  }
 }

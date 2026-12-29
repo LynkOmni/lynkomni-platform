@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "681ad126189688b0c84037ee43639ac3ce57ed17806986d0863f3266df60c111",
+ "source_sha256": "a470ee06eff5628bea1f62a83cfb3f6ed5f5f461a82ad492c0abfd9298c8539c",
  "texts": {
   "academy": "Akademi",
   "academy_hint": "Et kort kurs åpnes ved siden av skjermen det lærer bort.",
@@ -682,6 +682,9 @@
   "ch_h_eg_1": "Eksempel: bord og stoler",
   "ch_h_eg_2": "Eksempel: en kake",
   "ad_left": "Dager igjen: {n}",
-  "ad_last": "Siste dag"
+  "ad_last": "Siste dag",
+  "ch_faq": "{n}. Spørsmål og svar",
+  "ch_faq_day": "Svar fra {day}",
+  "ch_say": "{text}"
  }
 }

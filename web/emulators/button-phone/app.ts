@@ -1,6 +1,7 @@
 /** LynkPOS on a button phone (42 J build section 3): for phones without a touch screen. A numbered menu records a sale by
  *  product number and quantity, shows today's total and stock, and queues facts by SMS when there is no data (blueprint
  *  section 2: one sync protocol over any link). Agent services are online only, so the menu says so instead of queuing them. */
+import { StatusDemo, statusShort } from "../../../ts/src/statussay.js";
 import { DeviceMode, deviceChoiceHtml } from "../../../ts/src/devicemode.js";
 import { Cart, qtyText, salePayload } from "../../../ts/src/pos.js";
 import type { UserState } from "../../../ts/src/pos.js";
@@ -11,7 +12,7 @@ import { APP_HOST } from "../../../ts/src/deviceshell.js";
 import { chooseInterface } from "../../../ts/src/interfaces.js";
 import { DEVICES } from "../../../ts/src/interfaces.generated.js";
 import { LiveIdeas } from "../../../ts/src/ideaslive.js";
-import { chPage, chPPage, chPStart, chPStep, chQPage, chQStart, chQStep, chRender, chSPage, chSStart, chSStep, chStart, chStep, chHeard, chShownNames, parseSms } from "../../../ts/src/channels.js";
+import { chPage, chPPage, chPStart, chPStep, chQPage, chQStart, chQStep, chRender, chSPage, chSStart, chSStep, chStart, chStep, chHeard, chShownNames, parseSms, CH_FAQ } from "../../../ts/src/channels.js";
 import { cyPage, cyStart, cyStep, cyTyped } from "../../../ts/src/checkphone.js";
 import type { CyState } from "../../../ts/src/checkphone.js";
 import { pvPage, pvStart, pvStep } from "../../../ts/src/providerphone.js";
@@ -201,8 +202,10 @@ const PIC: Partial<Record<Screen, string>> = { sell: "lit-sell", today: "lit-rep
 const HELP = ["ask_assist_short", "chat_with_person", "open_case"];
 const HELP_DONE = ["assist_opening", "support_connecting", "case_opened"];
 
+/** LynkFAQ on this phone: the same articles as everywhere, with the day the pack was made. */
+const PACK_DAY = Date.now() - 86_400_000, FAQ_PACK = (): ReturnType<typeof helpArticles> => helpArticles(Object.fromEntries(CH_FAQ.flatMap((id) => ["t", "s"].map((x) => [`hp_a_${id}_${x}`, t(`hp_a_${id}_${x}`)]))));
 function chCtx() {
-  return { products: PRODUCTS.map((p): [string, string, string] => [t(p.name), C.money(p.price), qtyText(p.level)]), today: [S.count, C.money(S.total)] as [number, string], receipt: S.last, pinOk: (x: string) => x === PIN, pinDuress: (x: string) => x === DURESS_PIN };
+  return { products: PRODUCTS.map((p): [string, string, string] => [t(p.name), C.money(p.price), qtyText(p.level)]), today: [S.count, C.money(S.total)] as [number, string], receipt: S.last, pinOk: (x: string) => x === PIN, pinDuress: (x: string) => x === DURESS_PIN, status: S.link === "none" ? "" : statusShort(SVC_LINE.said()), faq: CH_FAQ.flatMap((id): [string, string][] => { const a = FAQ_PACK().find((y) => y.id === id); return a ? [[a.q, a.short]] : []; }), faq_day: new Intl.DateTimeFormat(C.locale(), { dateStyle: "medium" }).format(PACK_DAY) };
 }
 function channelBody(): string {
   const head = `<div class="bhead"><span>${esc(t("ch_idle"))}</span><span>${esc(S.link === "none" ? t("offline") : "")}</span></div>`;
@@ -414,7 +417,9 @@ function body(): string {
     case "account": return `${head}<p class="bt">${esc(t("account_menu"))}</p><p>${esc(t("role_cashier"))} · <code>LOID-…-7715</code></p><ol class="bmenu"><li class="${S.sel === 0 ? "sel" : ""}">1. ${esc(t("sign_out"))}</li><li class="${S.sel === 1 ? "sel" : ""}" role="switch" aria-checked="${S.pics}">2. ${esc(t("low_literacy"))}: ${esc(t(S.pics ? "on" : "off"))}</li></ol>${soft(t("confirm"), t("back"))}`;
   }
 }
-function draw(): void { const el = $("#screen"); if (!el) return; el.dataset["interface"] = iface(); el.dataset["deviceClass"] = DEVICES.interfaces[iface()]?.class ?? "phone"; el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); applyRoot(el, W); el.innerHTML = body(); el.querySelector(".bmenu .sel")?.scrollIntoView({ block: "nearest" });
+/** The service line, only when something touches this person (ts/src/statusline.ts; its words come from the cloud). */
+const SVC_LINE = new StatusDemo({ panel: "#panel", t: (k, v) => t(k, v), services: ["pos"], country: () => S.country, redraw: () => draw() });
+function draw(): void { SVC_LINE.refresh(); const el = $("#screen"); if (!el) return; el.dataset["interface"] = iface(); el.dataset["deviceClass"] = DEVICES.interfaces[iface()]?.class ?? "phone"; el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); applyRoot(el, W); el.innerHTML = body(); el.querySelector(".bmenu .sel")?.scrollIntoView({ block: "nearest" });
   const ad = document.getElementById("address"); if (ad) { const p = PATH[S.scr]; ad.textContent = !p.startsWith("/") ? p : `${APP_HOST}${p}`; } }
 function ok(): void {
   if (S.scr === "menu") { S.scr = MENU[S.sel]?.[0] ?? "menu"; S.sel = 0; S.last = ""; }

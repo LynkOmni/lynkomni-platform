@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "681ad126189688b0c84037ee43639ac3ce57ed17806986d0863f3266df60c111",
+ "source_sha256": "a470ee06eff5628bea1f62a83cfb3f6ed5f5f461a82ad492c0abfd9298c8539c",
  "texts": {
   "academy": "Academie",
   "academy_hint": "Een korte cursus opent naast het scherm dat hij uitlegt.",
@@ -682,6 +682,9 @@
   "ch_h_eg_1": "Voorbeeld: tafels en stoelen",
   "ch_h_eg_2": "Voorbeeld: een taart",
   "ad_left": "Dagen over: {n}",
-  "ad_last": "Laatste dag"
+  "ad_last": "Laatste dag",
+  "ch_faq": "{n}. Vragen en antwoorden",
+  "ch_faq_day": "Antwoorden van {day}",
+  "ch_say": "{text}"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "681ad126189688b0c84037ee43639ac3ce57ed17806986d0863f3266df60c111",
+ "source_sha256": "a470ee06eff5628bea1f62a83cfb3f6ed5f5f461a82ad492c0abfd9298c8539c",
  "texts": {
   "academy": "Akadémia",
   "academy_hint": "Egy rövid tanfolyam nyílik meg a képernyő mellett, amelyet bemutat.",
@@ -682,6 +682,9 @@
   "ch_h_eg_1": "Minta: asztalok és székek",
   "ch_h_eg_2": "Minta: egy torta",
   "ad_left": "Hátralévő napok: {n}",
-  "ad_last": "Utolsó nap"
+  "ad_last": "Utolsó nap",
+  "ch_faq": "{n}. Kérdések és válaszok",
+  "ch_faq_day": "{day} napi válaszok",
+  "ch_say": "{text}"
  }
 }

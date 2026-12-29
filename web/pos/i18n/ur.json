@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ur",
  "native": "اردو",
- "source_sha256": "681ad126189688b0c84037ee43639ac3ce57ed17806986d0863f3266df60c111",
+ "source_sha256": "a470ee06eff5628bea1f62a83cfb3f6ed5f5f461a82ad492c0abfd9298c8539c",
  "texts": {
   "academy": "اکیڈمی",
   "academy_hint": "ایک مختصر سبق اسی اسکرین کے ساتھ کھلتا ہے جو وہ سکھاتا ہے۔",
@@ -682,6 +682,9 @@
   "ch_h_eg_1": "نمونہ: میزیں اور کرسیاں",
   "ch_h_eg_2": "نمونہ: ایک کیک",
   "ad_left": "باقی دن: {n}",
-  "ad_last": "آخری دن"
+  "ad_last": "آخری دن",
+  "ch_faq": "{n}. سوال و جواب",
+  "ch_faq_day": "{day} کے جوابات",
+  "ch_say": "{text}"
  }
 }

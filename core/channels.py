@@ -14,14 +14,16 @@ import re
 USSD_MAX = 182
 MENU = ("sell", "today", "stock", "help", "suggest", "sos")   # suggest: an idea for LynkOmni in a few words (FEEDBACK UPDATE 115.2)
 IDEA_MIN, IDEA_MAX = 3, 160      # a new line goes at the end: a number never changes its meaning
-SCREENS = ("menu", "product", "qty", "pin", "done", "today", "stock", "help", "suggest", "suggested", "sos", "sos_sent", "bye")
+SCREENS = ("menu", "product", "qty", "pin", "done", "today", "stock", "help", "faq", "faq_one", "suggest", "suggested", "sos", "sos_sent", "bye")
 MAIN_MENU = "00"                                    # NAVIGATION UPDATE 102.3: 00 goes to the Main menu from every menu, 0 stays Back
-SUB_MENUS = ("product", "today", "stock", "help", "suggest", "sos") # the menus that have a Back line; typing screens (quantity, PIN) never take 00
+SUB_MENUS = ("product", "today", "stock", "help", "faq", "faq_one", "suggest", "sos") # the menus that have a Back line; typing screens (quantity, PIN) never take 00
 SOS_WORD = "sos"                                      # LynkSentry (catalog/protection.v1.json sos): the same word everywhere, typed or said, from any page
 VOICE_BACK = "back"                                  # the voice gateway's word for back (its recogniser gives the meaning, not the language)
 # MENU ORDER (owner 2026-12-18, catalog/navigation.v1.json menu_order basic_phone): a numbered menu keeps its numbers in every
 # language; a long list shows PER_PAGE lines and "9 More" for the next page (0 goes back a page, then to the menu).
 PER_PAGE = 8
+FAQ = ("offline", "money", "where_money", "states", "cant_sign_in", "reach_person", "fake_email", "report")   # catalog/help.v1.json offline.basic_phone
+FAQ_PER_PAGE = 3                                    # questions are long: three fit on one page of a basic phone
 MORE = "9"
 
 
@@ -62,14 +64,23 @@ def shown_names(state, ctx):
     """The names on the page the person is on, in order, for heard()."""
     if state["screen"] in ("product", "stock"):
         return [p[0] for p in _window(state, ctx["products"])[0]]
+    if state["screen"] == "faq":
+        return [q for q, _ in _faq(state, ctx)[0]]
     return []
+
+
+def _faq(state, ctx):
+    """The questions of the help pack on this page (LynkFAQ, the same articles as everywhere), and whether more follow."""
+    items, off = ctx.get("faq") or [], state.get("off", 0)
+    return items[off:off + FAQ_PER_PAGE], off + FAQ_PER_PAGE < len(items)
 
 
 def page(state, ctx):
     """The page for a state: a list of (word key, values) lines. ctx: products [(name_key, price_text, level_text)], today (count, total_text)."""
     s = state["screen"]
     if s == "menu":
-        return [("ch_title", {})] + [(f"ch_menu_{k}", {"n": i + 1}) for i, k in enumerate(MENU)] + [("ch_end", {"n": 0})]
+        # a problem that touches this person is heard first (LynkStatus, only then); nothing is said while all is well
+        return [("ch_title", {})] + ([("ch_say", {"text": ctx["status"]})] if ctx.get("status") else []) + [(f"ch_menu_{k}", {"n": i + 1}) for i, k in enumerate(MENU)] + [("ch_end", {"n": 0})]
     if s == "product":
         shown, more = _window(state, ctx["products"])
         return [("ch_pick_product", {})] + [("ch_product_line", {"n": i + 1, "name": p[0], "price": p[1]}) for i, p in enumerate(shown)] + ([("ch_more", {"n": MORE})] if more else []) + [("ch_back", {"n": 0}), ("ch_main_menu", {"n": MAIN_MENU})]
@@ -85,7 +96,12 @@ def page(state, ctx):
         shown, more = _window(state, ctx["products"])
         return [("ch_stock_line", {"name": p[0], "level": p[2]}) for p in shown] + ([("ch_more", {"n": MORE})] if more else []) + [("ch_back", {"n": 0}), ("ch_main_menu", {"n": MAIN_MENU})]
     if s == "help":
-        return [("ch_help", {}), ("ch_back", {"n": 0}), ("ch_main_menu", {"n": MAIN_MENU})]
+        return [("ch_help", {})] + ([("ch_faq", {"n": 1})] if ctx.get("faq") else []) + [("ch_back", {"n": 0}), ("ch_main_menu", {"n": MAIN_MENU})]
+    if s == "faq":
+        shown, more = _faq(state, ctx)
+        return [("ch_s_choice", {"n": i + 1, "name": q}) for i, (q, _) in enumerate(shown)] + ([("ch_more", {"n": MORE})] if more else []) + [("ch_back", {"n": 0}), ("ch_main_menu", {"n": MAIN_MENU})]
+    if s == "faq_one":                                          # the short answer, with the day the pack was made
+        return [("ch_say", {"text": (ctx.get("faq") or [["", ""]])[state.get("one", 0)][1]}), ("ch_faq_day", {"day": ctx.get("faq_day", "")}), ("ch_back", {"n": 0}), ("ch_main_menu", {"n": MAIN_MENU})]
     if s == "sos":
         return [("ch_sos", {}), ("ch_sos_yes", {"n": 1}), ("ch_back", {"n": 0}), ("ch_main_menu", {"n": MAIN_MENU})]
     if s == "sos_sent":
@@ -143,6 +159,17 @@ def step(state, text, ctx):
         i = idea(t)
         if i: s["screen"] = "suggested"; return s, True, {"suggest": i}
         return s, False, None                                    # a digit or an empty line is not an idea: the page asks again
+    if scr == "help" and t == "1" and ctx.get("faq"): s["screen"], s["off"] = "faq", 0; return s, False, None
+    if scr == "faq":
+        shown, more = _faq(s, ctx)
+        if t == MORE and more: s["off"] = s.get("off", 0) + FAQ_PER_PAGE
+        elif t == "0" and s.get("off", 0) > 0: s["off"] = max(0, s["off"] - FAQ_PER_PAGE)
+        elif t == "0": s["screen"] = "help"
+        elif t.isdigit() and 1 <= int(t) <= len(shown): s["one"], s["screen"] = s.get("off", 0) + int(t) - 1, "faq_one"
+        return s, False, None
+    if scr == "faq_one":
+        if t == "0": s["screen"] = "faq"
+        return s, False, None
     if scr in ("today", "stock", "help"):
         return (start(), False, None) if t == "0" else (s, False, None)
     return s, True, None

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "681ad126189688b0c84037ee43639ac3ce57ed17806986d0863f3266df60c111",
+ "source_sha256": "a470ee06eff5628bea1f62a83cfb3f6ed5f5f461a82ad492c0abfd9298c8539c",
  "texts": {
   "academy": "Akademi",
   "academy_hint": "Kısa bir ders, anlattığı ekranın yanında açılır.",
@@ -682,6 +682,9 @@
   "ch_h_eg_1": "Örnek: masalar ve sandalyeler",
   "ch_h_eg_2": "Örnek: bir pasta",
   "ad_left": "Kalan gün: {n}",
-  "ad_last": "Son gün"
+  "ad_last": "Son gün",
+  "ch_faq": "{n}. Sorular ve yanıtlar",
+  "ch_faq_day": "{day} tarihli yanıtlar",
+  "ch_say": "{text}"
  }
 }

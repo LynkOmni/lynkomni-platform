@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "681ad126189688b0c84037ee43639ac3ce57ed17806986d0863f3266df60c111",
+ "source_sha256": "a470ee06eff5628bea1f62a83cfb3f6ed5f5f461a82ad492c0abfd9298c8539c",
  "texts": {
   "academy": "Akademi",
   "academy_hint": "En kort kurs öppnas bredvid skärmen den lär ut.",
@@ -682,6 +682,9 @@
   "ch_h_eg_1": "Exempel: bord och stolar",
   "ch_h_eg_2": "Exempel: en tårta",
   "ad_left": "Dagar kvar: {n}",
-  "ad_last": "Sista dagen"
+  "ad_last": "Sista dagen",
+  "ch_faq": "{n}. Frågor och svar",
+  "ch_faq_day": "Svar från {day}",
+  "ch_say": "{text}"
  }
 }

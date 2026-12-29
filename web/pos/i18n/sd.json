@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "681ad126189688b0c84037ee43639ac3ce57ed17806986d0863f3266df60c111",
+ "source_sha256": "a470ee06eff5628bea1f62a83cfb3f6ed5f5f461a82ad492c0abfd9298c8539c",
  "texts": {
   "academy": "اڪيڊمي",
   "academy_hint": "مختصر سبق ان اسڪرين جي ڀرسان کلي ٿو جيڪا اهو سيکاري ٿو.",
@@ -682,6 +682,9 @@
   "ch_h_eg_1": "نمونو: ميزون ۽ ڪرسيون",
   "ch_h_eg_2": "نمونو: هڪ ڪيڪ",
   "ad_left": "باقي ڏينهن: {n}",
-  "ad_last": "آخري ڏينهن"
+  "ad_last": "آخري ڏينهن",
+  "ch_faq": "{n}. سوال ۽ جواب",
+  "ch_faq_day": "{day} جا جواب",
+  "ch_say": "{text}"
  }
 }

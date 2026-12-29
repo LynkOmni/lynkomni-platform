@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "681ad126189688b0c84037ee43639ac3ce57ed17806986d0863f3266df60c111",
+ "source_sha256": "a470ee06eff5628bea1f62a83cfb3f6ed5f5f461a82ad492c0abfd9298c8539c",
  "texts": {
   "academy": "Akademi",
   "academy_hint": "Kursus singkat terbuka di samping layar yang diajarkannya.",
@@ -682,6 +682,9 @@
   "ch_h_eg_1": "Contoh: meja dan kursi",
   "ch_h_eg_2": "Contoh: kue",
   "ad_left": "Sisa hari: {n}",
-  "ad_last": "Hari terakhir"
+  "ad_last": "Hari terakhir",
+  "ch_faq": "{n}. Tanya jawab",
+  "ch_faq_day": "Jawaban tanggal {day}",
+  "ch_say": "{text}"
  }
 }

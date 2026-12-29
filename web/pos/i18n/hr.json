@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hr",
  "native": "Hrvatski",
- "source_sha256": "681ad126189688b0c84037ee43639ac3ce57ed17806986d0863f3266df60c111",
+ "source_sha256": "a470ee06eff5628bea1f62a83cfb3f6ed5f5f461a82ad492c0abfd9298c8539c",
  "texts": {
   "academy": "Akademija",
   "academy_hint": "Kratki tečaj otvara se pokraj zaslona koji objašnjava.",
@@ -682,6 +682,9 @@
   "ch_h_eg_1": "Primjer: stolovi i stolci",
   "ch_h_eg_2": "Primjer: torta",
   "ad_left": "Preostalo dana: {n}",
-  "ad_last": "Posljednji dan"
+  "ad_last": "Posljednji dan",
+  "ch_faq": "{n}. Pitanja i odgovori",
+  "ch_faq_day": "Odgovori od {day}",
+  "ch_say": "{text}"
  }
 }

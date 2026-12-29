@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "681ad126189688b0c84037ee43639ac3ce57ed17806986d0863f3266df60c111",
+ "source_sha256": "a470ee06eff5628bea1f62a83cfb3f6ed5f5f461a82ad492c0abfd9298c8539c",
  "texts": {
   "academy": "अकादमी",
   "academy_hint": "छोटा पाठ उसी स्क्रीन के बगल में खुलता है जिसे वह सिखाता है।",
@@ -682,6 +682,9 @@
   "ch_h_eg_1": "नमूना: मेज़ें और कुर्सियाँ",
   "ch_h_eg_2": "नमूना: एक केक",
   "ad_left": "बचे हुए दिन: {n}",
-  "ad_last": "आख़िरी दिन"
+  "ad_last": "आख़िरी दिन",
+  "ch_faq": "{n}. सवाल और जवाब",
+  "ch_faq_day": "{day} के जवाब",
+  "ch_say": "{text}"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "681ad126189688b0c84037ee43639ac3ce57ed17806986d0863f3266df60c111",
+ "source_sha256": "a470ee06eff5628bea1f62a83cfb3f6ed5f5f461a82ad492c0abfd9298c8539c",
  "texts": {
   "academy": "Academie",
   "academy_hint": "Un curs scurt se deschide lângă ecranul pe care îl explică.",
@@ -682,6 +682,9 @@
   "ch_h_eg_1": "Exemplu: mese și scaune",
   "ch_h_eg_2": "Exemplu: un tort",
   "ad_left": "Zile rămase: {n}",
-  "ad_last": "Ultima zi"
+  "ad_last": "Ultima zi",
+  "ch_faq": "{n}. Întrebări și răspunsuri",
+  "ch_faq_day": "Răspunsuri din {day}",
+  "ch_say": "{text}"
  }
 }

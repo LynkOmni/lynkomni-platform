@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "681ad126189688b0c84037ee43639ac3ce57ed17806986d0863f3266df60c111",
+ "source_sha256": "a470ee06eff5628bea1f62a83cfb3f6ed5f5f461a82ad492c0abfd9298c8539c",
  "texts": {
   "academy": "Academy",
   "academy_hint": "Bumubukas ang maikling kurso sa tabi ng screen na itinuturo nito.",
@@ -682,6 +682,9 @@
   "ch_h_eg_1": "Halimbawa: mga mesa at upuan",
   "ch_h_eg_2": "Halimbawa: isang cake",
   "ad_left": "Natitirang araw: {n}",
-  "ad_last": "Huling araw"
+  "ad_last": "Huling araw",
+  "ch_faq": "{n}. Mga tanong at sagot",
+  "ch_faq_day": "Mga sagot noong {day}",
+  "ch_say": "{text}"
  }
 }

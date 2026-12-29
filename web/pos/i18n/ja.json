@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "681ad126189688b0c84037ee43639ac3ce57ed17806986d0863f3266df60c111",
+ "source_sha256": "a470ee06eff5628bea1f62a83cfb3f6ed5f5f461a82ad492c0abfd9298c8539c",
  "texts": {
   "academy": "アカデミー",
   "academy_hint": "短いレッスンが、その内容を説明する画面の横に開きます。",
@@ -682,6 +682,9 @@
   "ch_h_eg_1": "サンプル：テーブルと椅子",
   "ch_h_eg_2": "サンプル：ケーキ",
   "ad_left": "残り日数：{n}",
-  "ad_last": "最終日"
+  "ad_last": "最終日",
+  "ch_faq": "{n}. よくある質問と答え",
+  "ch_faq_day": "{day} 時点の答え",
+  "ch_say": "{text}"
  }
 }

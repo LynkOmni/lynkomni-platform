@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "681ad126189688b0c84037ee43639ac3ce57ed17806986d0863f3266df60c111",
+ "source_sha256": "a470ee06eff5628bea1f62a83cfb3f6ed5f5f461a82ad492c0abfd9298c8539c",
  "texts": {
   "academy": "Chuo",
   "academy_hint": "Somo fupi hufunguka kando ya skrini linayofundisha.",
@@ -682,6 +682,9 @@
   "ch_h_eg_1": "Mfano: meza na viti",
   "ch_h_eg_2": "Mfano: keki",
   "ad_left": "Siku zilizobaki: {n}",
-  "ad_last": "Siku ya mwisho"
+  "ad_last": "Siku ya mwisho",
+  "ch_faq": "{n}. Maswali na majibu",
+  "ch_faq_day": "Majibu ya {day}",
+  "ch_say": "{text}"
  }
 }

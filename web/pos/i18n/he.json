@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "681ad126189688b0c84037ee43639ac3ce57ed17806986d0863f3266df60c111",
+ "source_sha256": "a470ee06eff5628bea1f62a83cfb3f6ed5f5f461a82ad492c0abfd9298c8539c",
  "texts": {
   "academy": "אקדמיה",
   "academy_hint": "שיעור קצר נפתח ליד המסך שהוא מלמד.",
@@ -682,6 +682,9 @@
   "ch_h_eg_1": "דוגמה: שולחנות וכיסאות",
   "ch_h_eg_2": "דוגמה: עוגה",
   "ad_left": "ימים שנותרו: {n}",
-  "ad_last": "היום האחרון"
+  "ad_last": "היום האחרון",
+  "ch_faq": "{n}. שאלות ותשובות",
+  "ch_faq_day": "תשובות מיום {day}",
+  "ch_say": "{text}"
  }
 }

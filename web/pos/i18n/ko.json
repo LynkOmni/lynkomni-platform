@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "681ad126189688b0c84037ee43639ac3ce57ed17806986d0863f3266df60c111",
+ "source_sha256": "a470ee06eff5628bea1f62a83cfb3f6ed5f5f461a82ad492c0abfd9298c8539c",
  "texts": {
   "academy": "아카데미",
   "academy_hint": "짧은 강의가 설명하는 화면 옆에 열립니다.",
@@ -682,6 +682,9 @@
   "ch_h_eg_1": "샘플: 테이블과 의자",
   "ch_h_eg_2": "샘플: 케이크",
   "ad_left": "남은 날: {n}",
-  "ad_last": "마지막 날"
+  "ad_last": "마지막 날",
+  "ch_faq": "{n}. 질문과 답변",
+  "ch_faq_day": "{day} 기준 답변",
+  "ch_say": "{text}"
  }
 }

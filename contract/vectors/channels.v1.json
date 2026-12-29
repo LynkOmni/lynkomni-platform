@@ -1,4 +1,1081 @@
 {
+ "faq_ctx": {
+  "products": [
+   [
+    "Rice 1 kg",
+    "1,500",
+    "24"
+   ],
+   [
+    "Sugar 1 kg",
+    "1,400",
+    "6"
+   ],
+   [
+    "Bread",
+    "1,000",
+    "12"
+   ]
+  ],
+  "today": [
+   3,
+   "4,200"
+  ],
+  "receipt": "R-7",
+  "status": "Messages are arriving late.",
+  "faq": [
+   [
+    "Question 1?",
+    "Answer 1."
+   ],
+   [
+    "Question 2?",
+    "Answer 2."
+   ],
+   [
+    "Question 3?",
+    "Answer 3."
+   ],
+   [
+    "Question 4?",
+    "Answer 4."
+   ],
+   [
+    "Question 5?",
+    "Answer 5."
+   ]
+  ],
+  "faq_day": "2 Dec 2026"
+ },
+ "faq_sessions": [
+  [
+   {
+    "input": null,
+    "page": [
+     [
+      "ch_title",
+      {}
+     ],
+     [
+      "ch_say",
+      {
+       "text": "Messages are arriving late."
+      }
+     ],
+     [
+      "ch_menu_sell",
+      {
+       "n": 1
+      }
+     ],
+     [
+      "ch_menu_today",
+      {
+       "n": 2
+      }
+     ],
+     [
+      "ch_menu_stock",
+      {
+       "n": 3
+      }
+     ],
+     [
+      "ch_menu_help",
+      {
+       "n": 4
+      }
+     ],
+     [
+      "ch_menu_suggest",
+      {
+       "n": 5
+      }
+     ],
+     [
+      "ch_menu_sos",
+      {
+       "n": 6
+      }
+     ],
+     [
+      "ch_end",
+      {
+       "n": 0
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "4",
+    "page": [
+     [
+      "ch_help",
+      {}
+     ],
+     [
+      "ch_faq",
+      {
+       "n": 1
+      }
+     ],
+     [
+      "ch_back",
+      {
+       "n": 0
+      }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "1",
+    "page": [
+     [
+      "ch_s_choice",
+      {
+       "n": 1,
+       "name": "Question 1?"
+      }
+     ],
+     [
+      "ch_s_choice",
+      {
+       "n": 2,
+       "name": "Question 2?"
+      }
+     ],
+     [
+      "ch_s_choice",
+      {
+       "n": 3,
+       "name": "Question 3?"
+      }
+     ],
+     [
+      "ch_more",
+      {
+       "n": "9"
+      }
+     ],
+     [
+      "ch_back",
+      {
+       "n": 0
+      }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "2",
+    "page": [
+     [
+      "ch_say",
+      {
+       "text": "Answer 2."
+      }
+     ],
+     [
+      "ch_faq_day",
+      {
+       "day": "2 Dec 2026"
+      }
+     ],
+     [
+      "ch_back",
+      {
+       "n": 0
+      }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "0",
+    "page": [
+     [
+      "ch_s_choice",
+      {
+       "n": 1,
+       "name": "Question 1?"
+      }
+     ],
+     [
+      "ch_s_choice",
+      {
+       "n": 2,
+       "name": "Question 2?"
+      }
+     ],
+     [
+      "ch_s_choice",
+      {
+       "n": 3,
+       "name": "Question 3?"
+      }
+     ],
+     [
+      "ch_more",
+      {
+       "n": "9"
+      }
+     ],
+     [
+      "ch_back",
+      {
+       "n": 0
+      }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "9",
+    "page": [
+     [
+      "ch_s_choice",
+      {
+       "n": 1,
+       "name": "Question 4?"
+      }
+     ],
+     [
+      "ch_s_choice",
+      {
+       "n": 2,
+       "name": "Question 5?"
+      }
+     ],
+     [
+      "ch_back",
+      {
+       "n": 0
+      }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "2",
+    "page": [
+     [
+      "ch_say",
+      {
+       "text": "Answer 5."
+      }
+     ],
+     [
+      "ch_faq_day",
+      {
+       "day": "2 Dec 2026"
+      }
+     ],
+     [
+      "ch_back",
+      {
+       "n": 0
+      }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "0",
+    "page": [
+     [
+      "ch_s_choice",
+      {
+       "n": 1,
+       "name": "Question 4?"
+      }
+     ],
+     [
+      "ch_s_choice",
+      {
+       "n": 2,
+       "name": "Question 5?"
+      }
+     ],
+     [
+      "ch_back",
+      {
+       "n": 0
+      }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "0",
+    "page": [
+     [
+      "ch_s_choice",
+      {
+       "n": 1,
+       "name": "Question 1?"
+      }
+     ],
+     [
+      "ch_s_choice",
+      {
+       "n": 2,
+       "name": "Question 2?"
+      }
+     ],
+     [
+      "ch_s_choice",
+      {
+       "n": 3,
+       "name": "Question 3?"
+      }
+     ],
+     [
+      "ch_more",
+      {
+       "n": "9"
+      }
+     ],
+     [
+      "ch_back",
+      {
+       "n": 0
+      }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "9",
+    "page": [
+     [
+      "ch_s_choice",
+      {
+       "n": 1,
+       "name": "Question 4?"
+      }
+     ],
+     [
+      "ch_s_choice",
+      {
+       "n": 2,
+       "name": "Question 5?"
+      }
+     ],
+     [
+      "ch_back",
+      {
+       "n": 0
+      }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "9",
+    "page": [
+     [
+      "ch_s_choice",
+      {
+       "n": 1,
+       "name": "Question 4?"
+      }
+     ],
+     [
+      "ch_s_choice",
+      {
+       "n": 2,
+       "name": "Question 5?"
+      }
+     ],
+     [
+      "ch_back",
+      {
+       "n": 0
+      }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "00",
+    "page": [
+     [
+      "ch_title",
+      {}
+     ],
+     [
+      "ch_say",
+      {
+       "text": "Messages are arriving late."
+      }
+     ],
+     [
+      "ch_menu_sell",
+      {
+       "n": 1
+      }
+     ],
+     [
+      "ch_menu_today",
+      {
+       "n": 2
+      }
+     ],
+     [
+      "ch_menu_stock",
+      {
+       "n": 3
+      }
+     ],
+     [
+      "ch_menu_help",
+      {
+       "n": 4
+      }
+     ],
+     [
+      "ch_menu_suggest",
+      {
+       "n": 5
+      }
+     ],
+     [
+      "ch_menu_sos",
+      {
+       "n": 6
+      }
+     ],
+     [
+      "ch_end",
+      {
+       "n": 0
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   }
+  ],
+  [
+   {
+    "input": null,
+    "page": [
+     [
+      "ch_title",
+      {}
+     ],
+     [
+      "ch_say",
+      {
+       "text": "Messages are arriving late."
+      }
+     ],
+     [
+      "ch_menu_sell",
+      {
+       "n": 1
+      }
+     ],
+     [
+      "ch_menu_today",
+      {
+       "n": 2
+      }
+     ],
+     [
+      "ch_menu_stock",
+      {
+       "n": 3
+      }
+     ],
+     [
+      "ch_menu_help",
+      {
+       "n": 4
+      }
+     ],
+     [
+      "ch_menu_suggest",
+      {
+       "n": 5
+      }
+     ],
+     [
+      "ch_menu_sos",
+      {
+       "n": 6
+      }
+     ],
+     [
+      "ch_end",
+      {
+       "n": 0
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "4",
+    "page": [
+     [
+      "ch_help",
+      {}
+     ],
+     [
+      "ch_faq",
+      {
+       "n": 1
+      }
+     ],
+     [
+      "ch_back",
+      {
+       "n": 0
+      }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "2",
+    "page": [
+     [
+      "ch_help",
+      {}
+     ],
+     [
+      "ch_faq",
+      {
+       "n": 1
+      }
+     ],
+     [
+      "ch_back",
+      {
+       "n": 0
+      }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "1",
+    "page": [
+     [
+      "ch_s_choice",
+      {
+       "n": 1,
+       "name": "Question 1?"
+      }
+     ],
+     [
+      "ch_s_choice",
+      {
+       "n": 2,
+       "name": "Question 2?"
+      }
+     ],
+     [
+      "ch_s_choice",
+      {
+       "n": 3,
+       "name": "Question 3?"
+      }
+     ],
+     [
+      "ch_more",
+      {
+       "n": "9"
+      }
+     ],
+     [
+      "ch_back",
+      {
+       "n": 0
+      }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "7",
+    "page": [
+     [
+      "ch_s_choice",
+      {
+       "n": 1,
+       "name": "Question 1?"
+      }
+     ],
+     [
+      "ch_s_choice",
+      {
+       "n": 2,
+       "name": "Question 2?"
+      }
+     ],
+     [
+      "ch_s_choice",
+      {
+       "n": 3,
+       "name": "Question 3?"
+      }
+     ],
+     [
+      "ch_more",
+      {
+       "n": "9"
+      }
+     ],
+     [
+      "ch_back",
+      {
+       "n": 0
+      }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "3",
+    "page": [
+     [
+      "ch_say",
+      {
+       "text": "Answer 3."
+      }
+     ],
+     [
+      "ch_faq_day",
+      {
+       "day": "2 Dec 2026"
+      }
+     ],
+     [
+      "ch_back",
+      {
+       "n": 0
+      }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "00",
+    "page": [
+     [
+      "ch_title",
+      {}
+     ],
+     [
+      "ch_say",
+      {
+       "text": "Messages are arriving late."
+      }
+     ],
+     [
+      "ch_menu_sell",
+      {
+       "n": 1
+      }
+     ],
+     [
+      "ch_menu_today",
+      {
+       "n": 2
+      }
+     ],
+     [
+      "ch_menu_stock",
+      {
+       "n": 3
+      }
+     ],
+     [
+      "ch_menu_help",
+      {
+       "n": 4
+      }
+     ],
+     [
+      "ch_menu_suggest",
+      {
+       "n": 5
+      }
+     ],
+     [
+      "ch_menu_sos",
+      {
+       "n": 6
+      }
+     ],
+     [
+      "ch_end",
+      {
+       "n": 0
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   }
+  ],
+  [
+   {
+    "input": null,
+    "page": [
+     [
+      "ch_title",
+      {}
+     ],
+     [
+      "ch_say",
+      {
+       "text": "Messages are arriving late."
+      }
+     ],
+     [
+      "ch_menu_sell",
+      {
+       "n": 1
+      }
+     ],
+     [
+      "ch_menu_today",
+      {
+       "n": 2
+      }
+     ],
+     [
+      "ch_menu_stock",
+      {
+       "n": 3
+      }
+     ],
+     [
+      "ch_menu_help",
+      {
+       "n": 4
+      }
+     ],
+     [
+      "ch_menu_suggest",
+      {
+       "n": 5
+      }
+     ],
+     [
+      "ch_menu_sos",
+      {
+       "n": 6
+      }
+     ],
+     [
+      "ch_end",
+      {
+       "n": 0
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "4",
+    "page": [
+     [
+      "ch_help",
+      {}
+     ],
+     [
+      "ch_faq",
+      {
+       "n": 1
+      }
+     ],
+     [
+      "ch_back",
+      {
+       "n": 0
+      }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "1",
+    "page": [
+     [
+      "ch_s_choice",
+      {
+       "n": 1,
+       "name": "Question 1?"
+      }
+     ],
+     [
+      "ch_s_choice",
+      {
+       "n": 2,
+       "name": "Question 2?"
+      }
+     ],
+     [
+      "ch_s_choice",
+      {
+       "n": 3,
+       "name": "Question 3?"
+      }
+     ],
+     [
+      "ch_more",
+      {
+       "n": "9"
+      }
+     ],
+     [
+      "ch_back",
+      {
+       "n": 0
+      }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "0",
+    "page": [
+     [
+      "ch_help",
+      {}
+     ],
+     [
+      "ch_faq",
+      {
+       "n": 1
+      }
+     ],
+     [
+      "ch_back",
+      {
+       "n": 0
+      }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "0",
+    "page": [
+     [
+      "ch_title",
+      {}
+     ],
+     [
+      "ch_say",
+      {
+       "text": "Messages are arriving late."
+      }
+     ],
+     [
+      "ch_menu_sell",
+      {
+       "n": 1
+      }
+     ],
+     [
+      "ch_menu_today",
+      {
+       "n": 2
+      }
+     ],
+     [
+      "ch_menu_stock",
+      {
+       "n": 3
+      }
+     ],
+     [
+      "ch_menu_help",
+      {
+       "n": 4
+      }
+     ],
+     [
+      "ch_menu_suggest",
+      {
+       "n": 5
+      }
+     ],
+     [
+      "ch_menu_sos",
+      {
+       "n": 6
+      }
+     ],
+     [
+      "ch_end",
+      {
+       "n": 0
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "0",
+    "page": [
+     [
+      "ch_bye",
+      {}
+     ]
+    ],
+    "ends": true,
+    "action": null
+   }
+  ]
+ ],
+ "faq": [
+  "offline",
+  "money",
+  "where_money",
+  "states",
+  "cant_sign_in",
+  "reach_person",
+  "fake_email",
+  "report"
+ ],
  "long_ctx": {
   "products": [
    [

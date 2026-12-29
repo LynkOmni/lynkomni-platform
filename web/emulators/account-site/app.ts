@@ -1,6 +1,7 @@
 /* LynkOmni Account (account.lynkomni.com) in a browser window and on a phone (build section 2). Every part of the frame comes
  * from ts/src/shell.ts and every rule from ts/src/account.ts; this file holds the sample person, the screens and the event log.
  * Words come from web/shell/strings.en.json (the shell) and strings.en.json (this site) and their language packs. */
+import { StatusDemo } from "../../../ts/src/statussay.js";
 import { copyIconHtml } from "../../../ts/src/copyfield.js";
 import { anyDeviceHtml } from "../../../ts/src/devicenote.js";
 import { PAGE_RETRY, PageWait, skeletonHtml } from "../../../ts/src/placeholder.js";
@@ -1066,6 +1067,8 @@ function overlay(): string {
 
 let lastOverlay: Overlay = null;
 const WAIT = new PageWait(), FIRST = { on: false };
+/** The service line, only when something touches this person (ts/src/statusline.ts). */
+const SVC_LINE = new StatusDemo({ panel: "aside.panel", t: (k, v) => t(k, v), services: ["chat", "pos"], country: () => S.country, redraw: () => draw() });
 /** Words beside the screen are written again only when they change: the same words put back would make the browser lay the page out again. */
 const DRAWN = new Map<string, string>();
 const drawnOnce = (id: string, v: string, put: (el: HTMLElement) => void): void => { if (DRAWN.get(id) === v) return; const el = document.getElementById(id); if (!el) return; put(el); DRAWN.set(id, v); };
@@ -1075,7 +1078,7 @@ function drawTyping(el: HTMLInputElement): void {
   const a = el.selectionStart, z = el.selectionEnd; draw(); const again = el.id ? document.getElementById(el.id) as HTMLInputElement | null : null;
   if (again && again !== el && again.tagName !== "SELECT") { again.focus({ preventScroll: true }); try { again.setSelectionRange(a, z); } catch { /* this kind of box keeps no caret */ } }
 }
-function draw(): void { if (S.screen === "showpass" && !PASSES.ask) S.screen = "passes";   /* nobody asks any more: back to the passes */ const dh = anyDeviceHtml(t); drawnOnce("cDevice", dh, (el) => { el.innerHTML = dh; });   /* how this device is used (owner, 2026-11-26) */
+function draw(): void { SVC_LINE.refresh(); if (S.screen === "showpass" && !PASSES.ask) S.screen = "passes";   /* nobody asks any more: back to the passes */ const dh = anyDeviceHtml(t); drawnOnce("cDevice", dh, (el) => { el.innerHTML = dh; });   /* how this device is used (owner, 2026-11-26) */
   if (lastOverlay === "bell" && S.overlay !== "bell" && S.overlay !== "why") S.lastOpened = Date.now();   // New becomes Earlier once the bell was seen
   if (S.overlay === "bell") S.lines.forEach((l) => { l.seen = true; });
   lastOverlay = S.overlay;

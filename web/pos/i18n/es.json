@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "681ad126189688b0c84037ee43639ac3ce57ed17806986d0863f3266df60c111",
+ "source_sha256": "a470ee06eff5628bea1f62a83cfb3f6ed5f5f461a82ad492c0abfd9298c8539c",
  "texts": {
   "academy": "Academia",
   "academy_hint": "Un curso corto se abre junto a la pantalla que explica.",
@@ -682,6 +682,9 @@
   "ch_h_eg_1": "Ejemplo: mesas y sillas",
   "ch_h_eg_2": "Ejemplo: un pastel",
   "ad_left": "Días que quedan: {n}",
-  "ad_last": "Último día"
+  "ad_last": "Último día",
+  "ch_faq": "{n}. Preguntas y respuestas",
+  "ch_faq_day": "Respuestas del {day}",
+  "ch_say": "{text}"
  }
 }

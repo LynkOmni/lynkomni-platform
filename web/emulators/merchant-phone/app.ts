@@ -6,6 +6,7 @@
  *  catalog/business-app.v1.json with its address; tests/test_business_app.py checks the emulator shows each one. Rules come from
  *  ts/src/pos.ts, merchant.ts, business.ts and agent.ts; payments and the cloud are sandboxes (test money only).
  *  Draft until a designer reviews it. Built into one offline HTML file by web/build.mjs; colours only from the design tokens. */
+import { StatusDemo } from "../../../ts/src/statussay.js";
 import { copyFieldHtml, copyIconHtml } from "../../../ts/src/copyfield.js";
 import { sampleAdverts } from "../../../ts/src/adpagesview.js";
 import { studioFile } from "../../../ts/src/adstudio.js";
@@ -2276,7 +2277,9 @@ function standsAt(): () => void {
   const was = document.querySelector<HTMLElement>("#app .body"), top = was?.scrollTop ?? 0, said = newsOf(was);
   return () => { const now = document.querySelector<HTMLElement>("#app .body"), here = `${address()}|${JSON.stringify(PLACE_KEYS.map((k) => S[k] ?? null))}`, say = newsOf(now); if (now && top && here === stoodAt && (!say || say === said)) { now.scrollTop = top; now.style.overflowAnchor = "none"; /* drop-downs and names above grow a moment later; the place stays, not the pixel count */ window.setTimeout(() => { now.style.overflowAnchor = ""; }, 300); } stoodAt = here; };
 }
-function draw(): void {
+/** The service line, only when something touches this person (ts/src/statusline.ts; its words come from the cloud). */
+const SVC_LINE = new StatusDemo({ panel: "aside.panel", t: (k, v) => t(k, v), services: ["pos", "chat"], country: () => S.country, redraw: () => draw() });
+function draw(): void { SVC_LINE.refresh();
   if (AT_TABLE && !PART.view) { if (S.tab !== "sell") { AT_TABLE = false; if (TABLES.busy()) { TABLES.drop(); PART.took(); } } else if (!["pay", "cash", "momo", "credit", "waiting", "receipt", "done"].includes(S.view)) toTable(); }   // the payment of a table's bill was left
   if (!AT_TABLE && S.tab !== "tables" && TABLES.view) TABLES.shut();
   const dv = document.getElementById("cDevice"); if (dv) dv.innerHTML = deviceChoiceHtml(DM, t);   /* how this device is used (owner, 2026-11-26) */ const stay = standsAt(); const at = scroller().scrollTop, here = placeKey(), said = pageSays(); drawScreen(); stay(); if (here === LAST_PLACE && at) { scroller().scrollTop = at; const n = pageSays(); if (n && n !== said) document.querySelector(".of-phone .ebx")?.scrollIntoView({ block: "center" }); } LAST_PLACE = here; chatToEnd(document); KW.after($("#app")); wireFields($("#app"), fieldCtx()); wireNotices($("#app")); TRAIL?.seen(); }

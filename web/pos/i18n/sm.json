@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "681ad126189688b0c84037ee43639ac3ce57ed17806986d0863f3266df60c111",
+ "source_sha256": "a470ee06eff5628bea1f62a83cfb3f6ed5f5f461a82ad492c0abfd9298c8539c",
  "texts": {
   "academy": "Akatemi",
   "academy_hint": "E tatala se kosi puupuu i tafatafa o le lau e aʻoaʻo ai.",
@@ -682,6 +682,9 @@
   "ch_h_eg_1": "Faʻataʻitaʻiga: laulau ma nofoa",
   "ch_h_eg_2": "Faʻataʻitaʻiga: se keke",
   "ad_left": "Aso o loʻo totoe: {n}",
-  "ad_last": "Aso mulimuli"
+  "ad_last": "Aso mulimuli",
+  "ch_faq": "{n}. Fesili ma tali",
+  "ch_faq_day": "Tali o le {day}",
+  "ch_say": "{text}"
  }
 }

@@ -9,18 +9,21 @@ export const CH_MENU = ["sell", "today", "stock", "help", "suggest", "sos"] as c
 const CH_IDEA_MIN = 3, CH_IDEA_MAX = 160;
 /** The words of an idea as sent, or null: it needs at least three letters. */
 export function chIdea(text: string): string | null { const t = [...(text ?? "").trim().replace(/\s+/g, " ")].slice(0, CH_IDEA_MAX).join("").trim(); return (t.match(/\p{L}/gu)?.length ?? 0) >= CH_IDEA_MIN ? t : null; }
-export type ChScreen = "menu" | "product" | "qty" | "pin" | "done" | "today" | "stock" | "help" | "suggest" | "suggested" | "sos" | "sos_sent" | "bye";
-export interface ChState { screen: ChScreen; prod: number | null; qty: number | null; off?: number }
+export type ChScreen = "menu" | "product" | "qty" | "pin" | "done" | "today" | "stock" | "help" | "faq" | "faq_one" | "suggest" | "suggested" | "sos" | "sos_sent" | "bye";
+export interface ChState { screen: ChScreen; prod: number | null; qty: number | null; off?: number; one?: number }
 export type ChLine = [string, Record<string, string | number>];
-export interface ChCtx { products: [string, string, string][]; today: [number, string]; receipt?: string; pinOk: (t: string) => boolean; pinDuress?: (t: string) => boolean }
+export interface ChCtx { products: [string, string, string][]; today: [number, string]; receipt?: string; /** What touches this person now (LynkStatus), or nothing. */ status?: string; /** LynkFAQ: each question with its short answer, and the day the pack was made. */ faq?: readonly (readonly [string, string])[]; faq_day?: string; pinOk: (t: string) => boolean; pinDuress?: (t: string) => boolean }
 
 /** NAVIGATION UPDATE 102.3: 00 goes to the Main menu from every menu with a Back line; 0 stays Back; the voice word back is 0. */
 export const CH_MAIN_MENU = "00";
-export const CH_SUB_MENUS: readonly ChScreen[] = ["product", "today", "stock", "help", "suggest", "sos"];
+export const CH_SUB_MENUS: readonly ChScreen[] = ["product", "today", "stock", "help", "faq", "faq_one", "suggest", "sos"];
 export const CH_VOICE_BACK = "back";
 // MENU ORDER (owner 2026-12-18): numbered menus keep their numbers in every language; a long list shows CH_PER_PAGE lines and
 // "9 More" for the next page (0 goes back a page, then to the menu); on a voice call an item may be said by its name.
 export const CH_PER_PAGE = 8;
+/** The questions a basic phone offers, in order (catalog/help.v1.json offline.basic_phone). */
+export const CH_FAQ = ["offline", "money", "where_money", "states", "cant_sign_in", "reach_person", "fake_email", "report"] as const;
+export const CH_FAQ_PER_PAGE = 3;
 export const CH_MORE = "9";
 const chFold = (s: string): string => String(s).trim().toLowerCase().normalize("NFD").replace(/\p{M}/gu, "");
 export const chHeard = (text: string, names: readonly string[] = []): string => {
@@ -30,8 +33,10 @@ export const chHeard = (text: string, names: readonly string[] = []): string => 
   return t;
 };
 const chWindow = <T>(s: ChState, items: readonly T[]): [T[], boolean] => { const off = s.off ?? 0; return [items.slice(off, off + CH_PER_PAGE), off + CH_PER_PAGE < items.length]; };
+/** The questions of the help pack on this page, and whether more follow. */
+const chFaq = (s: ChState, ctx: Pick<ChCtx, "faq">): [(readonly [string, string])[], boolean] => { const l = ctx.faq ?? [], off = s.off ?? 0; return [l.slice(off, off + CH_FAQ_PER_PAGE), off + CH_FAQ_PER_PAGE < l.length]; };
 /** The names on the page the person is on, in order, for chHeard. */
-export const chShownNames = (s: ChState, ctx: Pick<ChCtx, "products">): string[] => (s.screen === "product" || s.screen === "stock" ? chWindow(s, ctx.products)[0].map((p) => p[0]) : []);
+export const chShownNames = (s: ChState, ctx: Pick<ChCtx, "products" | "faq">): string[] => (s.screen === "faq" ? chFaq(s, ctx)[0].map((x) => x[0]) : s.screen === "product" || s.screen === "stock" ? chWindow(s, ctx.products)[0].map((p) => p[0]) : []);
 const MM: ChLine = ["ch_main_menu", { n: CH_MAIN_MENU }];
 /** The word SOS (catalog/protection.v1.json sos), typed or said, in any case, with or without full stops or wide letters. */
 export const chAsksSos = (text: string): boolean => !/\p{Nd}/u.test(text ?? "") && (text ?? "").normalize("NFKC").toLowerCase().replace(/[^\p{L}]/gu, "") === "sos";
@@ -40,14 +45,16 @@ export const chStart = (): ChState => ({ screen: "menu", prod: null, qty: null, 
 export function chPage(s: ChState, ctx: Omit<ChCtx, "pinOk">): ChLine[] {
   const P = ctx.products;
   switch (s.screen) {
-    case "menu": return [["ch_title", {}], ...CH_MENU.map((k, i): ChLine => [`ch_menu_${k}`, { n: i + 1 }]), ["ch_end", { n: 0 }]];
+    case "menu": return [["ch_title", {}], ...(ctx.status ? [["ch_say", { text: ctx.status }] as ChLine] : []), ...CH_MENU.map((k, i): ChLine => [`ch_menu_${k}`, { n: i + 1 }]), ["ch_end", { n: 0 }]];
     case "product": { const [shown, more] = chWindow(s, P); return [["ch_pick_product", {}], ...shown.map((p, i): ChLine => ["ch_product_line", { n: i + 1, name: p[0], price: p[1] }]), ...(more ? [["ch_more", { n: CH_MORE }] as ChLine] : []), ["ch_back", { n: 0 }], MM]; }
     case "qty": return [["ch_qty", { name: P[s.prod ?? 0]?.[0] ?? "" }]];
     case "pin": return [["ch_pin", { qty: s.qty ?? 0, name: P[s.prod ?? 0]?.[0] ?? "" }]];
     case "done": return [["ch_sale_saved", { receipt: ctx.receipt ?? "" }]];
     case "today": return [["ch_today", { count: ctx.today[0], total: ctx.today[1] }], ["ch_back", { n: 0 }], MM];
     case "stock": { const [shown, more] = chWindow(s, P); return [...shown.map((p): ChLine => ["ch_stock_line", { name: p[0], level: p[2] }]), ...(more ? [["ch_more", { n: CH_MORE }] as ChLine] : []), ["ch_back", { n: 0 }], MM]; }
-    case "help": return [["ch_help", {}], ["ch_back", { n: 0 }], MM];
+    case "help": return [["ch_help", {}], ...(ctx.faq?.length ? [["ch_faq", { n: 1 }] as ChLine] : []), ["ch_back", { n: 0 }], MM];
+    case "faq": { const [shown, more] = chFaq(s, ctx); return [...shown.map(([name], i): ChLine => ["ch_s_choice", { n: i + 1, name }]), ...(more ? [["ch_more", { n: CH_MORE }] as ChLine] : []), ["ch_back", { n: 0 }], MM]; }
+    case "faq_one": return [["ch_say", { text: ctx.faq?.[s.one ?? 0]?.[1] ?? "" }], ["ch_faq_day", { day: ctx.faq_day ?? "" }], ["ch_back", { n: 0 }], MM];
     case "sos": return [["ch_sos", {}], ["ch_sos_yes", { n: 1 }], ["ch_back", { n: 0 }], MM];
     case "sos_sent": return [["ch_sos_sent", {}]];
     case "suggest": return [["ch_sg_write", {}], ["ch_back", { n: 0 }], MM];
@@ -64,6 +71,12 @@ export function chStep(state: ChState, text: string, ctx: ChCtx): [ChState, bool
   if ((s.screen === "product" || s.screen === "stock") && t === CH_MORE && chWindow(s, ctx.products)[1]) { s.off = (s.off ?? 0) + CH_PER_PAGE; return [s, false, null]; }
   if ((s.screen === "product" || s.screen === "stock") && t === "0" && (s.off ?? 0) > 0) { s.off = Math.max(0, (s.off ?? 0) - CH_PER_PAGE); return [s, false, null]; }
   switch (s.screen) {
+    case "faq": {
+      const [shown, more] = chFaq(s, ctx), off = s.off ?? 0;
+      if (t === CH_MORE && more) s.off = off + CH_FAQ_PER_PAGE; else if (t === "0" && off > 0) s.off = Math.max(0, off - CH_FAQ_PER_PAGE); else if (t === "0") s.screen = "help"; else if (digit(t) && Number(t) >= 1 && Number(t) <= shown.length) { s.one = off + Number(t) - 1; s.screen = "faq_one"; }
+      return [s, false, null];
+    }
+    case "faq_one": if (t === "0") s.screen = "faq"; return [s, false, null];
     case "menu":
       if (t === "0") { s.screen = "bye"; return [s, true, null]; }
       if (digit(t) && Number(t) >= 1 && Number(t) <= CH_MENU.length) s.screen = ({ sell: "product", today: "today", stock: "stock", help: "help", suggest: "suggest", sos: "sos" } as const)[CH_MENU[Number(t) - 1]!];
@@ -84,6 +97,7 @@ export function chStep(state: ChState, text: string, ctx: ChCtx): [ChState, bool
       return t === "0" ? [chStart(), false, null] : [s, false, null];
     case "suggest": { if (t === "0") return [chStart(), false, null]; const i = chIdea(t); if (!i) return [s, false, null]; s.screen = "suggested"; return [s, true, { suggest: i }]; }
     case "today": case "stock": case "help":
+      if (s.screen === "help" && t === "1" && ctx.faq?.length) { s.screen = "faq"; s.off = 0; return [s, false, null]; }
       return t === "0" ? [chStart(), false, null] : [s, false, null];
     default: return [s, true, null];
   }

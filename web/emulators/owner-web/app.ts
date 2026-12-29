@@ -3,6 +3,7 @@
  *  statements, the automation control panel and history at app.lynkomni.com/business/automations ("Why did this happen?" and an
  *  off switch for each), and data sharing with suppliers (one consent each, withdrawable). Selling is not here: the till needs a
  *  registered device, so "New sale" explains that instead of opening a till in the browser. */
+import { StatusDemo } from "../../../ts/src/statussay.js";
 import { sampleAdverts } from "../../../ts/src/adpagesview.js";
 import { studioFile } from "../../../ts/src/adstudio.js";
 import type { AdPages, AdpHost, AdpLook } from "../../../ts/src/adpagesview.js";
@@ -418,7 +419,9 @@ const newsWire = (root: ParentNode): void => wireEmails(root, { t, onEmail: (_id
  *  new to say, which stands at the top. */
 let shownAt = "";
 const saidOn = (el: HTMLElement): string => [...el.querySelectorAll(".main .lf-msg")].map((x) => x.textContent ?? "").join("\n");
-function draw(): void {
+/** The service line, only when something touches this person (ts/src/statusline.ts; its words come from the cloud). */
+const SVC_LINE = new StatusDemo({ panel: "#panel", t: (k, v) => t(k, v), services: ["acc", "chat"], country: () => S.country, redraw: () => draw() });
+function draw(): void { SVC_LINE.refresh();
   const el = $("#screen"), was = el.querySelector<HTMLElement>(".main"), top = was?.scrollTop ?? 0, said = saidOn(el), on = el.contains(document.activeElement) ? (document.activeElement as HTMLElement).dataset["act"] ?? "" : ""; DM.apply(el); el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); el.classList.toggle("lowlit", DSH.pictures); applyRoot(el, W);
   el.innerHTML = `<div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>${navButtons()}<span class="url">${icon("ui-lock")}${esc(pageUrl())}</span></div>
     <div class="app">${sideBar()}<main class="main"><div class="mhead">${DSH.bar()}</div>${S.online ? "" : noticeHtml(t, { level: "warning", text: t("state_offline_title"), how: t("fd_go_online") })}${!lateReady() && (office() || work()) ? "" : office() ? OV.browserNote() : work() ? WV.note() : `<p class="viewonly" role="note">${icon("ui-info")}${esc(t("view_only_computer"))}</p>`}${S.page === "today" && !office() && !work() ? menuNoticeHtml(t, true) : ""}<div data-wait-area data-wrap>${page()}</div>${appMainFooter(W, C, DATA, (href, label) => outLinkHtml({ href, label, newTab: t("ol_new_tab") }), newsBox)}</main></div>${launcherOverlay()}${DSH.overlay()}`;
