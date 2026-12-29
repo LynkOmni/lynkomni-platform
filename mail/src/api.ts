@@ -21,7 +21,7 @@ import { FUNCTIONS, TIER_LIMITS } from "./plan.generated.js";
 import { randomName, sha256Hex, utf8 } from "./bytes.js";
 import { asciiDomain, domainOf, isAddress, plain } from "./address.js";
 import { clean, escapeText } from "./clean.js";
-import { fileOf, htmlWords, readMail } from "./mime.js"; import { codeIn } from "./code.js"; import { freshWords } from "./promise.js"; import { helpShort, helpWords, helpWrite, LANGS, TONES, usable, WRITES, type Smart } from "./smart.js";
+import { fileOf, htmlWords, readMail } from "./mime.js"; import { codeIn } from "./code.js"; import { freshWords } from "./promise.js"; import { helpShort, helpSpeak, helpWords, helpWrite, LANGS, TONES, usable, WRITES, type Smart } from "./smart.js";
 import { newcomers } from "./many.js";
 import { seeInto } from "./see.js";
 import type { PushTo } from "./push.js";
@@ -136,7 +136,7 @@ export const CALLS: Record<string, Call> = {
   "me.details.set": { fn: "assigned_to_staff", may: "me", run: (k, a) => k.co.setDetails(k.who.person, a.o("details", 20_000), "self") },
 
   // ---- smart help: a model reads and writes, a person decides
-  "smart": { fn: "off_switch", may: "me", run: async (k) => ({ ready: usable(k.w.smart), most: k.most("smart_help_a_month"), ...await k.co.smartState(k.who.person, k.now) }) },
+  "smart": { fn: "off_switch", may: "me", run: async (k) => ({ ready: usable(k.w.smart), talk: has("two_languages_one_talk", k.tier), most: k.most("smart_help_a_month"), ...await k.co.smartState(k.who.person, k.now) }) },
   "smart.set": { fn: "off_switch", may: "me", run: (k, a) => k.co.setSmart(k.who.person, a.b("on")) },
   "smart.write": { fn: "write_and_reply", may: "answer", run: async (k, a) => {
     const how = a.one("how", WRITES), id = a.so("id"), l = how === "reply" ? await talkOf(k, (await message(k, id)).thread, id) : [];
@@ -150,11 +150,13 @@ export const CALLS: Record<string, Call> = {
     const m = await message(k, a.s("id")), to = a.one("to", LANGS), what = `words/${to}`, st = await k.co.smartState(k.who.person, k.now); need(m.place !== "held", "smart_unsafe"); if (st.company && st.mine) { const had = await k.box.aid(m.id, what); if (had) return had; }
     const mail = readMail(await rawOf(k, m)), v = await smartly(k, (s) => helpWords(s, { subject: m.subject, words: mail.text.trim() ? mail.text : htmlWords(mail.html) }, to)); await k.box.keepAid(m.id, what, null, v, k.now); return v;
   } },
+  "smart.talk": { fn: "two_languages_one_talk", may: "answer", run: async (k, a) => { const to = a.so("to", 20); if (to) a.one("to", LANGS); await k.box.setTongue(a.n("thread"), to); } },
+  "smart.speak": { fn: "two_languages_one_talk", may: "answer", run: (k, a) => { const to = a.one("to", LANGS), text = a.s("text", 60_000); return smartly(k, (s) => helpSpeak(s, text, to)); } },
 
   // ---- reading and sorting
   "mail.list": { fn: "conversations", may: "read", run: async (k, a) => { const r = await k.box.list(a.s("place") === "g:me" ? `g:${k.who.person}` : a.s("place"), { limit: a.has("limit") ? a.n("limit", 1, 200) : 50, next: a.so("next"), unread: a.has("unread") && a.b("unread"), but: a.so("but", 40), who: k.who.person }), folk = r.rows.some((x) => x.given) ? new Map((await k.co.whoOpens(k.info.id)).map((p) => [p.id, p.name])) : null; return { ...r, rows: r.rows.map((x) => ({ ...x, given: x.given ? { person: x.given.person, state: x.given.state, name: folk!.get(x.given.person) ?? x.given.person, me: x.given.person === k.who.person } : null })) }; } },
   "mail.counts": { fn: "conversations", may: "read", run: async (k) => ({ ...await countsFor(k), files: await k.w.shares(k.who.company, k.info.id).bytes(), all: gb(k.most("storage_gb")) }) },
-  "mail.thread": { fn: "conversations", may: "read", run: async (k, a) => { const l = await k.box.thread(a.n("thread")), n = has("reactions_and_mentions", k.tier) ? await k.box.nods(l.map((m) => m.id)) : []; return l.map((m) => { const own = n.filter((x) => x.id === m.id).map(({ id: _id, ...x }) => x); return own.length ? { ...seen(m), nods: own } : seen(m); }); } },
+  "mail.thread": { fn: "conversations", may: "read", run: async (k, a) => { const l = await k.box.thread(a.n("thread")), n = has("reactions_and_mentions", k.tier) ? await k.box.nods(l.map((m) => m.id)) : []; const tongue = has("two_languages_one_talk", k.tier) ? await k.box.tongue(a.n("thread")) : ""; return l.map((m, i) => { const own = n.filter((x) => x.id === m.id).map(({ id: _id, ...x }) => x); return { ...seen(m), ...(own.length ? { nods: own } : {}), ...(tongue && i === l.length - 1 ? { tongue } : {}) }; }); } },
   "mail.search": { fn: "search_bar_on_top", may: "read", run: async (k, a) => { const r = await k.box.search(a.s("words"), { now: k.now, limit: 50, next: a.so("next"), inside: has("search_inside_files", k.tier) }); return { ...r, rows: r.rows.map(seen) }; } },
   /** One search over every mailbox the person may open. Each mailbox answers for itself, so nothing they may not read can come back. */
   "mail.search.all": { fn: "search_all_mailboxes", may: "me", run: async (k, a) => { const words = a.s("words"), at = a.so("next", 20_000), from = at ? ((): Record<string, string> => { try { return JSON.parse(at) as Record<string, string>; } catch { throw new MailError("asked_wrong", "next"); } })() : null; need(!from || Object.values(from).every((x) => typeof x === "string"), "asked_wrong", "next"); const boxes = (await k.co.mailboxesOf(k.who.person)).filter((b) => b.state !== "closed" && (!from || from[b.id])).slice(0, 200), got = await Promise.all(boxes.map(async (b) => ({ b, r: await k.w.mailbox(k.who.company, b.id).search(words, { now: k.now, limit: 50, next: from?.[b.id] ?? "", inside: has("search_inside_files", k.tier) }) }))), next = Object.fromEntries(got.filter((g) => g.r.next).map((g) => [g.b.id, g.r.next])); return { rows: got.flatMap((g) => g.r.rows.map((m) => ({ ...seen(m), box: g.b.id }))).sort((x, y) => y.at - x.at), next: Object.keys(next).length ? JSON.stringify(next) : "", wrong: got[0]?.r.wrong ?? [] }; } },

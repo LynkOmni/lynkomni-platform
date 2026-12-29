@@ -8,7 +8,7 @@ import { plainOf } from "./net.js";
 import { skeletonHtml } from "../../ts/src/placeholder.js";
 import { LANGS } from "../src/smart.js";
 import type { Word } from "./words.js";
-interface State { ready: boolean; company: boolean; mine: boolean; used: number; most: number | null; again: number }
+interface State { talk?: boolean; ready: boolean; company: boolean; mine: boolean; used: number; most: number | null; again: number }
 interface Short { points: string[]; check: string[]; cut: boolean; count: number }
 interface Words { subject: string; text: string; from: string; check: string[] }
 export interface AssistHost { t: (w: Word, x?: Record<string, string | number>) => string; i: (n: string) => string; ask: Ask | undefined; door: Door; real(box: string): string; pop(html: string | null, from?: HTMLElement | null): void; toast(text: string, undo?: () => void): void; trouble(a: Answer): void; root(): HTMLElement; /** Whether real answers come; in the preview they are prepared ones, and it says so. */ live: boolean; reading(): void; prefs(): void
@@ -39,7 +39,7 @@ export class Assist {
   private shorts = new Map<string, Short | "busy">();
   private key(c: Conv): string { return `${c.id} ${c.msgs.at(-1)?.id ?? ""}`; }
   above(c: Conv): string {
-    if (!this.on || NEVER.has(c.place) || c.msgs.some((m) => m.warn === "false_link" || m.money?.state === "changed" || m.money?.state === "bad")) return ""; const t = this.h.t, s = this.shorts.get(this.key(c)); if (!s) return c.msgs.length > 2 || plainOf(c.msgs.at(-1)?.html ?? "").length > 1800 ? `<p class="aidline"><button class="btn" data-act="ht_short">${this.h.i("short")}${t("ht_short")}</button></p>` : "";
+    this.follow(c); if (!this.on || NEVER.has(c.place) || c.msgs.some((m) => m.warn === "false_link" || m.money?.state === "changed" || m.money?.state === "bad")) return ""; const t = this.h.t, s = this.shorts.get(this.key(c)); if (!s) return c.msgs.length > 2 || plainOf(c.msgs.at(-1)?.html ?? "").length > 1800 ? `<p class="aidline"><button class="btn" data-act="ht_short">${this.h.i("short")}${t("ht_short")}</button></p>` : "";
     if (s === "busy") return `<section class="aid" aria-busy="true" aria-label="${t("ht_short")}">${skeletonHtml("text", t("ht_reading"), 3)}</section>`;
     return `<section class="aid" aria-label="${t("ht_short")}"><header><h2>${this.h.i("short")}${t("ht_short")}</h2><button class="ib" data-act="ht_shut" aria-label="${t("close")}">${this.h.i("close")}</button></header><ul>${s.points.map((p) => `<li dir="auto">${esc(p)}</li>`).join("")}</ul>${this.check(s.check)}<p class="hint">${t("ht_machine")}${s.cut ? ` ${t("ht_cut")}` : ""}${this.sample()}</p></section>`;
   }
@@ -56,7 +56,7 @@ export class Assist {
   over(m: Msg, c: Conv | null): { line: string; html: string } | null {
     if (!this.on || !c || c.place === "drafts" || c.place === "scheduled" || c.place === "door") return null; const t = this.h.t, x = this.words.get(m.id), own = this.ui(), l = this.lang(m), v = esc(m.id);
     if (x && x.w === "busy") return { line: `<div class="aid" aria-busy="true">${skeletonHtml("text", t("ht_reading"), 3)}</div>`, html: "" };
-    if (x && typeof x.w === "object") { const from = x.w.from || l; return { line: `<div class="aidline said"><span>${this.h.i("tongues")}${t(from ? "ht_from" : "ht_from_some", { x: esc(this.name(from)), y: esc(this.name(x.to)) })}</span><button class="linkish" data-act="ht_flip" data-v="${v}">${t(x.shown ? "ht_original" : "ht_again")}</button></div>${x.shown ? this.check(x.w.check) : ""}`, html: x.shown ? `<div lang="${x.to}" dir="auto">${x.w.subject && x.w.subject !== c.subject ? `<p><b>${esc(x.w.subject)}</b></p>` : ""}${paragraphs(x.w.text)}</div>` : "" }; }
+    if (x && typeof x.w === "object") { const from = x.w.from || l; return { line: `<div class="aidline said"><span>${this.h.i("tongues")}${t(from ? "ht_from" : "ht_from_some", { x: esc(this.name(from)), y: esc(this.name(x.to)) })}</span><button class="linkish" data-act="ht_flip" data-v="${v}">${t(x.shown ? "ht_original" : "ht_again")}</button>${this.talks && !c.tongue && from ? `<button class="linkish" data-act="ht_talk" data-v="${esc(c.id)}">${t("tw_always")}</button>` : ""}</div>${x.shown ? this.check(x.w.check) : ""}`, html: x.shown ? `<div lang="${x.to}" dir="auto">${x.w.subject && x.w.subject !== c.subject ? `<p><b>${esc(x.w.subject)}</b></p>` : ""}${paragraphs(x.w.text)}</div>` : "" }; }
     if (!l || l === own.split("-")[0] || this.h.reads().includes(l)) return null;
     return { line: `<div class="aidline said"><span>${this.h.i("tongues")}${t("ht_in", { x: esc(this.name(l)) })}</span><button class="btn" data-act="ht_words" data-v="${v}">${t("ht_show", { x: esc(this.name(own)) })}</button><button class="ib" data-act="ht_known" data-v="${l}" aria-label="${esc(t("ht_known", { x: this.name(l) }))}" title="${esc(t("ht_known", { x: this.name(l) }))}">${this.h.i("close")}</button></div>`, html: "" };
   }
@@ -67,6 +67,34 @@ export class Assist {
   /** What the menu of an email offers beside the rest. */
   get offers(): boolean { return this.on; }
   tongues(id: string, from: HTMLElement | null): void { const own = this.ui(), l = [...LANGS].map((x): [string, string] => [x, this.name(x)]).sort((a, b) => a[1].localeCompare(b[1], own)); this.h.pop(`<div class="menu sheet" role="dialog" aria-label="${this.h.t("ht_translate")}"><h2>${this.h.t("ht_translate")}</h2><label class="choice"><span>${this.h.t("ht_into")}</span><select id="ht_to" data-own-from="languages">${l.map(([k, n]) => `<option value="${k}" ${k === own ? "selected" : ""}>${esc(n)}</option>`).join("")}</select></label><div class="feet"><button class="btn" data-act="shut">${this.h.t("cancel")}</button><button class="btn main" data-act="ht_into" data-v="${esc(id)}">${this.h.t("ht_translate")}</button></div></div>`, from); }
+
+  // ---- one talk in two languages: each side reads and writes its own, and the original always goes along
+  get talks(): boolean { return this.on && !!this.st!.talk && !!this.h.door.tongue; }
+  private tongue(c: Conv | null | undefined): string { return c?.tongue && this.talks ? c.tongue : ""; }
+  private them(c: Conv): Msg | undefined { return c.msgs.filter((m) => m.from.email !== this.h.door.me.email && m.proven !== "own").at(-1); }
+  /** The newest email of such a talk is put into the reader's language by itself; older ones on a tap. */
+  private follow(c: Conv): void { const m = this.tongue(c) ? this.them(c) : undefined, l = m && this.lang(m); if (m && l && !m.id.includes("#") && l !== this.ui().split("-")[0] && !this.h.reads().includes(l) && !this.words.has(m.id) && !this.tried.has(m.id)) { this.tried.add(m.id); void this.translate(m.id, this.ui()); } }
+  private tried = new Set<string>();
+  private talkSheet(c: Conv): void {
+    const t = this.h.t, own = this.ui(), on = this.tongue(c), m = this.them(c), guess = on || (m ? this.lang(m) : ""), l = LANGS.filter((x) => x !== own).map((x): [string, string] => [x, this.name(x)]).sort((a, b) => a[1].localeCompare(b[1], own)), name = esc(m?.from.name.split(" ")[0] || m?.from.email || t("tw_them"));
+    this.h.pop(`<div class="menu sheet lockup" role="dialog" aria-label="${t("tw_title")}"><h2>${t("tw_title")}</h2><p>${t("tw_say", { x: name, y: esc(this.name(own)) })}</p><label class="choice"><span>${t("tw_theirs", { x: name })}</span><select id="tw_to" data-own-from="languages">${l.map(([k, n]) => `<option value="${k}" ${k === guess ? "selected" : ""}>${esc(n)}</option>`).join("")}</select></label><p class="hint">${t("tw_first")}${this.sample()}</p><div class="feet">${on ? `<button class="btn" data-act="ht_talk_off" data-v="${esc(c.id)}">${t("tw_off")}</button><span class="gap"></span>` : ""}<button class="btn" data-act="shut">${t("cancel")}</button><button class="btn main" data-act="ht_talk_on" data-v="${esc(c.id)}">${t(on ? "tw_change" : "tw_on")}</button></div></div>`);
+  }
+  private async setTalk(id: string, to: string): Promise<void> { const a = await this.h.door.tongue!(id, to); if (a.error) { this.h.trouble(a); return; } this.h.pop(null); this.h.reading(); this.h.toast(to ? this.h.t("tw_is_on", { x: esc(this.name(to)) }) : this.h.t("tw_is_off")); }
+  /** Over the buttons of an answer in such a talk. */
+  strip(d: Draft): string { const c = d.reply ? this.h.door.one(d.reply) : null, to = this.tongue(c), m = c && this.them(c); return !to || d.crowd ? "" : `<div class="locks">${this.h.i("tongues")}<span>${this.h.t("tw_strip", { x: esc(m?.from.name.split(" ")[0] || this.h.t("tw_them")), y: esc(this.name(to)) })}</span><button class="btn" data-act="ht_talk" data-v="${esc(c!.id)}">${this.h.t("lx_change_short")}</button></div>`; }
+  private s: { d: Draft; to: string; own: string; got: { text: string; note: string; check: string[] } | null; error: string; go: () => void } | null = null;
+  /** Whether this answer first has to be put into the reader's language; then it shows what goes out, and `go` comes when the person said yes. */
+  speaks(d: Draft, go: () => void): boolean {
+    const to = d.reply && !d.crowd && !d.spoken ? this.tongue(this.h.door.one(d.reply)) : ""; if (!to) return false; const own = plainOf(halves(d.html)[0]).trim(); if (!own || languageOf(own, "") === to.split("-")[0]) return false; this.s = { d, to, own, got: null, error: "", go }; void this.speak(); return true;
+  }
+  private async speak(): Promise<void> { const s = this.s!; s.got = null; s.error = ""; this.speakSheet(); const a = await this.h.ask!("smart.speak", { box: this.h.real(s.d.box), to: s.to, text: s.own }); if (this.s !== s || !this.h.root().querySelector(".pop .spoken")) return; if (a.error) s.error = this.said(a); else s.got = a.v as NonNullable<typeof s.got>; void this.look(true); this.speakSheet(); }
+  private speakSheet(): void {
+    const s = this.s!, t = this.h.t, y = esc(this.name(s.to)), g = s.got;
+    this.h.pop(`<div class="sheet settings tools2 helps spoken" role="dialog" aria-label="${t("tw_goes", { x: y })}"><header><h2>${t("tw_goes", { x: y })}</h2><button type="button" class="ib" data-act="shut" aria-label="${t("close")}">${this.h.i("close")}</button></header><div class="in">${s.error ? `<p class="note bad" role="alert">${this.h.i("warning")}<span>${s.error}</span></p>` : !g ? `<div class="aid" aria-busy="true">${skeletonHtml("text", t("ht_writing"), 5)}</div>` : `<div class="aid got"><div class="text" lang="${s.to}" dir="auto" tabindex="0">${paragraphs(g.text)}<p><small>${esc(g.note)}</small></p></div></div>${this.check(g.check)}`}<h3>${t("tw_below")}</h3><div class="aid"><div class="text" dir="auto">${paragraphs(s.own)}</div></div><p class="hint">${t("tw_machine")}${this.sample()}</p><div class="feet"><button class="btn" data-act="tw_plain">${t("tw_plain")}</button><span class="gap"></span>${s.error ? `<button class="btn main" data-act="tw_again">${t("tw_again")}</button>` : `<button class="btn main" data-first data-act="tw_send" ${g ? "" : "disabled"}>${t("tw_send", { x: y })}</button>`}</div></div></div>`);
+  }
+  private speakGo(both: boolean): void { const s = this.s!, [own, quote] = halves(s.d.html); this.s = null; s.d.before = s.d.html; s.d.spoken = both ? s.to : "no"; if (both) s.d.html = `<div lang="${s.to}" dir="auto">${paragraphs(s.got!.text)}<p><small>${esc(s.got!.note)}</small></p></div><hr><div dir="auto">${own}</div>${quote}`; this.h.pop(null); s.go(); }
+  /** Taken back before it left: the person's own words are there again, as they wrote them. */
+  back(d: Draft): void { if (d.before !== undefined) d.html = d.before; delete d.before; delete d.spoken; }
 
   // ---- while writing
   private w: { id: string; k: number; box: string; reply: string; own: string; shaped: boolean; told: string; tone: string; how: How; got: { text: string; check: string[] } | null; busy: number; error: string } | null = null; private turn = 0;
@@ -97,10 +125,11 @@ export class Assist {
   }
 
   act(a: string, v: string, el: HTMLElement): boolean {
-    if (!a.startsWith("ht_")) return false; const c = this.now ? this.h.door.one(this.now) : null, x = this.words.get(v);
+    if (a === "tw_plain" || a === "tw_send") { this.speakGo(a === "tw_send"); return true; } if (a === "tw_again") { void this.speak(); return true; } if (!a.startsWith("ht_")) return false; const c = this.now ? this.h.door.one(this.now) : null, x = this.words.get(v);
     switch (a) {
       case "ht_short": if (c) void this.short(c); return true; case "ht_shut": if (c) { this.shorts.delete(this.key(c)); this.h.reading(); } return true;
       case "ht_words": void this.translate(v, this.ui()); return true; case "ht_flip": if (x) x.shown = !x.shown; this.h.reading(); return true; case "ht_known": this.h.read(v); this.h.reading(); this.h.toast(this.h.t("ht_known_ok", { x: esc(this.name(v)) })); return true;
+      case "ht_talk": { const y = this.h.door.one(v); if (y) this.talkSheet(y); return true; } case "ht_talk_on": void this.setTalk(v, (document.getElementById("tw_to") as HTMLSelectElement).value); return true; case "ht_talk_off": void this.setTalk(v, ""); return true;
       case "ht_translate": this.tongues(v, el); return true; case "ht_into": { const to = (document.getElementById("ht_to") as HTMLSelectElement).value; this.h.pop(null); void this.translate(v, to); return true; }
       case "ht_open": this.open(Number(el.closest<HTMLElement>(".win")?.dataset["k"] ?? 0)); return true; case "ht_tone": { const w = this.w!; w.told = (document.getElementById("ht_told") as HTMLTextAreaElement).value; w.tone = v; this.draw(); this.h.root().querySelector<HTMLElement>(`.helps [data-act=ht_tone][data-v="${v}"]`)?.focus(); return true; }
       case "ht_do": { const [how = "write", tone = ""] = v.split(" "); void this.go(how as How, tone || (how === "write" || how === "reply" ? this.w!.tone : "")); return true; } case "ht_more": this.w!.got = null; void this.go(...this.last); return true; case "ht_back": { const w = this.w!; w.busy = 0; w.got = null; this.draw(); return true; } case "ht_use": this.use(); return true;

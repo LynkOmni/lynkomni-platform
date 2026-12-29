@@ -129,6 +129,7 @@ export class SampleDoor implements Door {
   async confirm(id: string): Promise<Answer> { const t = Date.now(); SAID.set(`${id}:ama`, t); return { v: t }; }
   async saw(): Promise<Answer> { return { v: { done: true } }; }
   private gone = new Set<string>();
+  async tongue(conv: string, to: string): Promise<Answer> { const c = this.one(conv); if (c) { if (to) c.tongue = to; else delete c.tongue; } return { v: null }; }
   works(): boolean { return true; }
   async unlock(id: string): Promise<Answer> { const m = this.all.flatMap((c) => c.msgs).find((x) => x.id === id); return m?.lock ? { v: { ...m.lock, over: true, called: true } } : { error: "message_unknown" }; }
   async recall(id: string): Promise<Answer> { const m = this.all.flatMap((c) => c.msgs).find((x) => x.id === id); this.gone.add(id); return { v: [...(m?.to ?? []), ...(m?.cc ?? [])].map((w, k) => ({ address: w.email, how: !w.email.endsWith("@group.example") ? "outside" : k % 2 ? "read" : "back" })) }; }

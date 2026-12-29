@@ -89,6 +89,15 @@ export async function helpWords(s: Smart, m: { subject: string; words: string },
   need(out, "smart_later"); return { subject: m.subject.trim() ? (k < 0 ? out : out.slice(0, k)).trim() : "", text: k < 0 ? "" : out.slice(k).trim(), from: /^[a-z]{2,3}(-[A-Za-z]{2,4})?$/.test(g.from ?? "") ? g.from! : "", check: [...new Set([...apart(out, whole), ...apart(whole, out)])].slice(0, 10) };
 }
 
+/** The line that goes along with every answer a machine put into another language. */
+const TOLD_SO = "This answer was translated by a computer. The original words are below.";
+/** A person's own answer in the language of the reader, and that line in it too. The original always goes along, so nobody has to trust the machine. */
+export async function helpSpeak(s: Smart, words: string, to: string): Promise<{ text: string; note: string; check: string[] }> {
+  need((LANGS as readonly string[]).includes(to), "asked_wrong", "to"); const own = words.trim(); need(own, "smart_nothing"); need(own.length <= READS, "smart_long"); const v = new Veil(), whole = `${own}\n\n${TOLD_SO}`;
+  const g = await put(s, { task: "translate", rules: `${ALWAYS(v.mark)}\nPut all of it into the language "${to}", the last line too. Keep every paragraph, name and figure, and leave nothing out. Never explain.`, person: "", read: between(v.mark, v.hide(whole, "")), most: Math.max(4000, whole.length * 3) }), l = v.show(g.text).trim().split(/\n{2,}/), note = l.length > 1 ? l.pop()!.replace(/\s+/g, " ").trim() : "", text = l.join("\n\n").trim(); need(text && note, "smart_later");
+  return { text, note: note.slice(0, 300), check: [...new Set([...apart(text, own), ...apart(own, text)])].slice(0, 10) };
+}
+
 export interface SmartState { /** The company lets its people use it. */ company: boolean; /** This person wants it. */ mine: boolean; used: number; /** When the count starts again. */ again: number }
 const monthOf = (now: number): string => new Date(now).toISOString().slice(0, 7);
 /** Who uses how much of it, and who turned it off. The company's own line is the one without a person. */
