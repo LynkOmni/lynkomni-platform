@@ -412,6 +412,15 @@ def standing(asked, texts):
     return list(dict.fromkeys(x[:CHAT["where_chars"]] for x in out))[:CHAT["standing"]["lines_max"]]
 
 
+def percent_notes(asked):
+    """How a change by a percent of the question is written as a sum: 10% less is FIGURE * 0.9. The model only chooses which one is meant."""
+    P, out = CHAT["percent"], []
+    for v in [v for v in rian.percents_in(asked, most=P["most"]) if v > 0][:P["asked_max"]]:
+        part = {"p": rian._plain(v), "part": rian._plain(v / 100), "more": rian._plain(1 + v / 100), "less": rian._plain(1 - v / 100)}
+        out.append(re.sub(r"\{(p|part|more|less)\}", lambda m: part[m.group(1)], P["note"].replace("{less}", P["less"] if v < 100 else "")))
+    return out
+
+
 def notes(asked, texts):
     """What the model is told beside the question: figures of it that stand nowhere, what stands beside those that do, or that nothing of it is there."""
     there, least = [v for t in texts for v in rian.numbers_in(t)], CHAT["new_figures"]["least"]
@@ -420,6 +429,7 @@ def notes(asked, texts):
     says = standing(asked, texts)
     note = "\n\n" + CHAT["new_figures"]["note"].replace("{figures}", ", ".join(new)) if new else ""
     note += "\n\n" + CHAT["standing"]["note"].replace("{lines}", "\n".join(f'"{x}"' for x in says)) if says else ""
+    note += "".join("\n\n" + x for x in percent_notes(asked))
     return note + ("\n\n" + CHAT["unnamed"]["note"] if unnamed(asked, texts) else "")
 
 

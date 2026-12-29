@@ -73,6 +73,7 @@
   "sum_chars": 300,
   "unit_chars": 20,
   "unit_tries": 2,
+  "percent_first": ["%", "٪", "％", "yüzde", "asilimia", "百分之", "ร้อยละ"],
   "percent_words": [
    "%",
    "percent",

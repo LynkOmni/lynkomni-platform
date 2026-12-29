@@ -219,16 +219,27 @@ function riBarePercent(job: RiJob, s: string): boolean {
   const names = [...s.matchAll(/F([0-9]+)/g)].map((m) => job.facts[Number(m[1]) - 1]?.name.toLowerCase() ?? "");
   return s.includes("*") && !/(?<![A-Z0-9.])100(?![0-9.])/.test(s) && names.some((n) => RIR.percent_words.some((w) => n.includes(w)));
 }
+/** Whether the number standing at a to b is a percent: "10%", "10 percent", and "%10" or "asilimia 10" as some languages write it. */
+function riPercentHere(t: string, a: number, b: number): boolean {
+  const after = t.slice(b).replace(/^[ \u00a0\u202f]+/, ""); if (RIR.percent_words.some((w) => after.startsWith(w))) return true;
+  const before = t.slice(0, a).replace(/[ \u00a0\u202f]+$/, ""), word = RIR.percent_first.find((w) => before.endsWith(w));
+  return !!word && !/[0-9][ \u00a0\u202f]*$/.test(before.slice(0, before.length - word.length));   // in "10% 20 bags" the sign belongs to the 10
+}
+/** The percents standing in a text, each once and in their order. */
+export function riPercentsIn(text: string, decimal = ".", most = 100): RiFrac[] {
+  const t = riDigits(text).toLowerCase(), out: RiFrac[] = [];
+  for (const m of t.matchAll(RN)) { const v = riPercentHere(t, m.index, m.index + m[0].length) ? riNumber(m[0], decimal) ?? riNumber(m[0], decimal === "." ? "," : ".") : null; if (v && v.n <= BigInt(most) * v.d && !out.some((x) => riSame(x, v))) out.push(v); }   // "2,5 %" is never anything but two and a half
+  return out;
+}
 /** What a percent standing in a text may be written as in a sum: 5 percent as 0.05, 1.05 and 0.95. */
 function riPercents(text: string, decimal: string): RiFrac[] {
-  const t = riDigits(text).toLowerCase();
-  return [...t.matchAll(RN)].flatMap((m) => { const v = riNumber(m[0], decimal); if (!v || v.n > 100n * v.d) return []; const after = t.slice(m.index + m[0].length).replace(/^[ \u00a0\u202f]+/, ""), d = v.d * 100n; return RIR.percent_words.some((w) => after.startsWith(w)) ? [riFrac(v.n, d), riFrac(d + v.n, d), riFrac(d - v.n, d)] : []; }).concat(RI_PARTS.flatMap(([n, re]) => (n !== 3 && re.test(riMarks(text.toLowerCase())) ? (n === 2 ? [riFrac(50n)] : [riFrac(25n), riFrac(75n), riFrac(1n, 4n), riFrac(3n, 4n), riFrac(5n, 4n)]) : [])));   // "a quarter more" may be written as 1.25 or 25%
+  return riPercentsIn(text, decimal).flatMap((v) => { const d = v.d * 100n; return [riFrac(v.n, d), riFrac(d + v.n, d), riFrac(d - v.n, d)]; }).concat(RI_PARTS.flatMap(([n, re]) => (n !== 3 && re.test(riMarks(text.toLowerCase())) ? (n === 2 ? [riFrac(50n)] : [riFrac(25n), riFrac(75n), riFrac(1n, 4n), riFrac(3n, 4n), riFrac(5n, 4n)]) : [])));   // "a quarter more" may be written as 1.25 or 25%
 }
 /** 900 minus 15 percent written as 900 - 15/100: a share taken from a price as if it were money. Cents beside euros (5 + 50/100) stay. */
 function riPercentOffAPrice(job: RiJob, s: string): boolean {
   const share = (n: number): boolean => {
     const f = job.facts[n - 1]; if (!f) return false; const t = riDigits(job.passages.find((p) => p.n === f.passage)!.text).toLowerCase();
-    const ends = [...t.matchAll(RN)].filter((m) => { const v = riNumber(m[0].replace(/[.,'’]+$/, ""), job.decimal); return v && riPlain(v) === f.value; }).map((m) => { const after = t.slice(m.index + m[0].length).replace(/^[ \u00a0\u202f]+/, ""); return RIR.percent_words.some((w) => after.startsWith(w)); });
+    const ends = [...t.matchAll(RN)].filter((m) => { const v = riNumber(m[0].replace(/[.,'’]+$/, ""), job.decimal); return v && riPlain(v) === f.value; }).map((m) => riPercentHere(t, m.index, m.index + m[0].length));
     return ends.length > 0 && ends.every(Boolean);
   };
   return [...s.replace(/\s/g, "").matchAll(/(?<!\/)F([0-9]+)[-+]\(?F([0-9]+)\/100(?![0-9.]|\)*\*)/g)].some((m) => share(Number(m[2])) && !share(Number(m[1])));

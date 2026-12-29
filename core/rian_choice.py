@@ -176,13 +176,9 @@ def written(value, sources, decimal="."):
     return whole + (decimal + part if dot else "")
 
 
-_PERCENT = re.compile(r"([0-9][0-9.,]*)\s?[%\u066a\uff05]")
-
-
 def percents(text, decimal="."):
     """What a percent standing in a text is as a factor: 10% is 0.1, 1.1 and 0.9. Good only inside a sum."""
-    vs = [v for m in _PERCENT.finditer(rian.digits(text)) for v in rian.numbers_in(m.group(1), decimal)]
-    return [x for v in vs for x in (v / 100, 1 + v / 100, 1 - v / 100)]
+    return [x for v in rian.percents_in(text, decimal, 1000) for x in (v / 100, 1 + v / 100, 1 - v / 100)]
 
 
 def found_sum(value, amounts, asked):

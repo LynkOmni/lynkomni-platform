@@ -36,6 +36,9 @@ test("the model is told when no passage holds a word of the question", () => {
   for (const [q, t, want] of V.standing) assert.deepEqual(R.rhStanding(q, t), want, q);
   for (const [q, t, want] of V.unnamed) assert.equal(R.rhUnnamed(q, t), want, q); assert.deepEqual(V.unnamed.map((x: unknown[]) => x[2]), [true, false, false, true, true, false, false, false, false]);
 });
+test("a change by a percent is written out for the model, in either order of the sign", () => {
+  for (const [q, want] of V.percent) assert.deepEqual(R.rhPercentNotes(q), want, q); assert.deepEqual(V.percent.map((x: [string, string[]]) => x[1].length), [1, 1, 1, 2, 1, 0, 0, 1]); assert.match(V.percent[0][1][0], /10% less is FIGURE \* 0\.9;/);
+});
 test("sentences, the room of a long chat and the prompt agree", () => {
   for (const [t, w, want] of V.sentences) assert.deepEqual(R.rhSentences(t, w), want, t);
   for (const [room, want] of V.contexts) assert.deepEqual(R.rhContext(V.long, room), want, String(room));

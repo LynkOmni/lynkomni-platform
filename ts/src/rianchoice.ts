@@ -2,7 +2,7 @@
  *  counts, the meter, the owner's controls, the ceiling and the off switches; and the check of every figure before it is shown. Rules:
  *  catalog/rian-choice.v1.json; cases: contract/vectors/rian-choice.v1.json (python3 tools/rian_choice_vectors.py). */
 import { RIAN_CHOICE } from "./rianchoice.generated.js";
-import { riDigits, riFrac, riMarks, riNumber, riNumbersIn, riPlain, riSame, riShown, riSpaces, riWorkOut } from "./rian.js";
+import { riDigits, riFrac, riMarks, riNumber, riNumbersIn, riPercentsIn, riPlain, riSame, riShown, riSpaces, riWorkOut } from "./rian.js";
 import type { RiFrac } from "./rian.js";
 
 export type RcPlan = keyof typeof RIAN_CHOICE.plans;
@@ -82,7 +82,7 @@ export function rcWritten(v: RiFrac, sources: readonly { text: string }[], decim
 }
 /** What a percent standing in a text is as a factor: 10% is 0.1, 1.1 and 0.9. Good only inside a sum. */
 function rcPercents(text: string, decimal: string): RiFrac[] {
-  return [...riDigits(text).matchAll(/([0-9][0-9.,]*)\s?[%\u066a\uff05]/g)].flatMap((m) => riNumbersIn(m[1]!, decimal)).flatMap((v) => { const h = v.d * 100n; return [riFrac(v.n, h), riFrac(h + v.n, h), riFrac(h - v.n, h)]; });
+  return riPercentsIn(text, decimal, 1000).flatMap((v) => { const h = v.d * 100n; return [riFrac(v.n, h), riFrac(h + v.n, h), riFrac(h - v.n, h)]; });
 }
 /** The one simple sum of two figures that gives a figure the model worked out by itself: "186500 - 142000". null when there is none, when several do, or when chance alone could. */
 export function rcFoundSum(value: RiFrac, amounts: readonly RiFrac[], asked: readonly RiFrac[]): string | null {

@@ -493,13 +493,26 @@ def _one_number(text, decimal):
     return v
 
 
+def _percent_here(t, a, b):
+    """Whether the number standing at a to b is a percent: "10%", "10 percent", and "%10" or "asilimia 10" as some languages write it."""
+    if t[b:].lstrip(" \u00a0\u202f").startswith(tuple(D["percent_words"])):
+        return True
+    before = t[:a].rstrip(" \u00a0\u202f")
+    word = next((w for w in D["percent_first"] if before.endswith(w)), "")
+    return bool(word) and not re.search(r"[0-9][ \u00a0\u202f]*$", before[:len(before) - len(word)])   # in "10% 20 bags" the sign belongs to the 10
+
+
+def percents_in(text, decimal=".", most=100):
+    """The percents standing in a text, each once and in their order."""
+    t = digits(text).lower()
+    other = "," if decimal == "." else "."                                   # "2,5 %" is never anything but two and a half
+    vs = [v if (v := number(m.group(), decimal)) is not None else number(m.group(), other) for m in _NUM.finditer(t) if _percent_here(t, *m.span())]
+    return list(dict.fromkeys(v for v in vs if v is not None and v <= most))
+
+
 def _percents(text, decimal):
     """What a percent standing in a text may be written as in a sum: 5 percent as 0.05, 1.05 and 0.95."""
-    t, out = digits(text).lower(), []
-    for m in _NUM.finditer(t):
-        v = number(m.group(), decimal)
-        if v is not None and v <= 100 and t[m.end():].lstrip(" \u00a0\u202f").startswith(tuple(D["percent_words"])):
-            out += [v / 100, 1 + v / 100, 1 - v / 100]
+    out = [x for v in percents_in(text, decimal) for x in (v / 100, 1 + v / 100, 1 - v / 100)]
     low = _plain_marks(text.lower())                                         # "a quarter more" may be written as 1.25 or 25%
     for n, vs in ((2, (50,)), (4, (25, 75, Fraction(1, 4), Fraction(3, 4), Fraction(5, 4)))):
         out += [Fraction(v) for v in vs] if _PARTS[n].search(low) else []
@@ -513,7 +526,7 @@ def _percent_off_a_price(job, s):
     def share(n):
         f = facts[n - 1]
         t = digits(next(p["text"] for p in job["passages"] if p["n"] == f["passage"])).lower()
-        ends = [t[m.end():].lstrip(" \u00a0\u202f").startswith(tuple(D["percent_words"])) for m in _NUM.finditer(t) if (v := number(m.group().rstrip(".,'\u2019"), job["decimal"])) is not None and _plain(v) == f["value"]]
+        ends = [_percent_here(t, *m.span()) for m in _NUM.finditer(t) if (v := number(m.group().rstrip(".,'\u2019"), job["decimal"])) is not None and _plain(v) == f["value"]]
         return bool(ends) and all(ends)
     return any(share(int(m[2])) and not share(int(m[1])) for m in re.finditer(r"(?<!/)F([0-9]+)[-+]\(?F([0-9]+)/100(?![0-9.]|\)*\*)", re.sub(r"\s", "", s)))
 

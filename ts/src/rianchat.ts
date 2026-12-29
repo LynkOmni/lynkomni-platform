@@ -4,7 +4,7 @@
 import { rsAct } from "./riansafe.js";
 import { RIAN_CHAT, RIAN_HARM } from "./rianchat.generated.js";
 import { RIAN } from "./rian.generated.js";
-import { riNumbersIn, riOrdersIn, riPassages, riSame, riShown } from "./rian.js";
+import { riFrac, riNumbersIn, riOrdersIn, riPassages, riPercentsIn, riPlain, riSame, riShown } from "./rian.js";
 import type { RiFrac } from "./rian.js";
 import { RIAN_CHOICE } from "./rianchoice.generated.js";
 import { rcCheck } from "./rianchoice.js";
@@ -218,6 +218,14 @@ export function rhStanding(question: string, texts: readonly string[]): string[]
   const points = lines.map((l) => [...rhNames(l)].filter((w) => names.has(w)).length), most = Math.max(0, ...points); lines.forEach((l, k) => { if (most > 0 && points[k] === most && rhAbout(l).size > most) out.push(l); });
   return [...new Set(out.map((l) => Array.from(l).slice(0, RIAN_CHAT.where_chars).join("")))].slice(0, RIAN_CHAT.standing.lines_max);
 }
+/** How a change by a percent of the question is written as a sum: 10% less is FIGURE * 0.9. The model only chooses which one is meant. */
+export function rhPercentNotes(asked: string): string[] {
+  const P = RIAN_CHAT.percent;
+  return riPercentsIn(asked, ".", P.most).filter((v) => v.n > 0n).slice(0, P.asked_max).map((v) => {
+    const h = v.d * 100n, part: Record<string, string> = { p: riPlain(v), part: riPlain(riFrac(v.n, h)), more: riPlain(riFrac(h + v.n, h)), less: riPlain(riFrac(h - v.n, h)) };
+    return P.note.replace("{less}", () => (v.n < h ? P.less : "")).replace(/\{(p|part|more|less)\}/g, (_, k: string) => part[k]!);
+  });
+}
 /** What goes to the model; files and records come as numbered passages nearest to the question. */
 export function rhPrompt(chat: RhChat, langName: string, records: readonly RhSource[] = [], room: number = RIAN_CHAT.context.chars, trade = ""): { system: string; messages: { role: "user" | "assistant"; content: string }[] } {
   const fill: Record<string, string> = { lang: langName, open: "{{", close: "}}" }, system = RIAN_CHAT.prompt.replace(/\{\{(\w+)\}\}/g, (_, k: string) => fill[k]!) + trade;
@@ -228,7 +236,7 @@ export function rhPrompt(chat: RhChat, langName: string, records: readonly RhSou
     const there = ps.flatMap((p) => riNumbersIn(p.text)), asked = [...chat.turns].reverse().find((t) => t.who === "person")?.text ?? "", N = RIAN_CHAT.new_figures;   // a wrong figure in a question is easily repeated
     const papers = rhCodes(asked, ps.map((p) => p.text)), fresh = [...papers.unknown, ...new Set(riNumbersIn(papers.rest).filter((v) => v.n >= BigInt(N.least) * v.d && !there.some((x) => riSame(x, v))).map((v) => riShown(v).text))];
     const says = rhStanding(asked, ps.sort((a, b) => a.i - b.i).map((p) => p.text));
-    last.content = `Passages:\n${near.map((p, k) => `[${k + 1}] (${p.name}) ${p.text}`).join("\n")}\n\nQuestion:\n${last.content}${fresh.length ? "\n\n" + N.note.replace("{figures}", () => fresh.join(", ")) : ""}${says.length ? "\n\n" + RIAN_CHAT.standing.note.replace("{lines}", () => says.map((x) => `"${x}"`).join("\n")) : ""}${rhUnnamed(asked, ps.map((p) => p.text)) ? "\n\n" + RIAN_CHAT.unnamed.note : ""}${rhLast(chat)?.doubt ? "\n\n" + RIAN_CHAT.doubts[rhLast(chat)!.doubt!] : ""}`;
+    last.content = `Passages:\n${near.map((p, k) => `[${k + 1}] (${p.name}) ${p.text}`).join("\n")}\n\nQuestion:\n${last.content}${fresh.length ? "\n\n" + N.note.replace("{figures}", () => fresh.join(", ")) : ""}${says.length ? "\n\n" + RIAN_CHAT.standing.note.replace("{lines}", () => says.map((x) => `"${x}"`).join("\n")) : ""}${rhPercentNotes(asked).map((x) => "\n\n" + x).join("")}${rhUnnamed(asked, ps.map((p) => p.text)) ? "\n\n" + RIAN_CHAT.unnamed.note : ""}${rhLast(chat)?.doubt ? "\n\n" + RIAN_CHAT.doubts[rhLast(chat)!.doubt!] : ""}`;
   }
   return { system, messages };
 }
