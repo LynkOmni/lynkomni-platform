@@ -5,7 +5,7 @@
 import { askIntent } from "./queue.js";
 import type { AskIntent } from "./queue.js";
 export const USSD_MAX = 182;
-export const CH_MENU = ["sell", "today", "stock", "help", "suggest", "sos"] as const;
+export const CH_MENU = ["sell", "today", "stock", "help", "sos", "suggest"] as const;
 const CH_IDEA_MIN = 3, CH_IDEA_MAX = 160;
 /** The words of an idea as sent, or null: it needs at least three letters. */
 export function chIdea(text: string): string | null { const t = [...(text ?? "").trim().replace(/\s+/g, " ")].slice(0, CH_IDEA_MAX).join("").trim(); return (t.match(/\p{L}/gu)?.length ?? 0) >= CH_IDEA_MIN ? t : null; }
