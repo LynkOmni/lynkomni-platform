@@ -34,24 +34,26 @@ class ChatModel:
 
     def ask(self, prompt, more=None):
         body = {"messages": ([{"role": "system", "content": prompt["system"]}] if prompt["system"] else []) + prompt["messages"], "temperature": 0.3, "max_tokens": self.max_tokens, "stream": True, "chat_template_kwargs": {"enable_thinking": False}, **(more or {})}
-        req = request(self, body)
+        req, self.cut = request(self, body), False                                     # cut: the longest answer allowed was reached before the model was done
         with self.open.open(req, timeout=self.timeout) as r:
             for line in r:
                 line = line.decode("utf-8").strip()
                 if not line.startswith("data:") or line == "data: [DONE]":
                     continue
                 choices = json.loads(line[5:]).get("choices") or [{}]
+                self.cut = self.cut or choices[0].get("finish_reason") == "length"
                 piece = (choices[0].get("delta") or {}).get("content")
                 if piece:
                     yield piece
 
 
-def answer(chat, model, subject, lang_name, name, place, records=(), stopped=lambda: False, shown=lambda chat: None):
+def answer(chat, model, subject, lang_name, name, place, records=(), stopped=lambda: False, shown=lambda chat: None, own=""):
     """Writes one answer into the chat. stopped(): the person's Stop; shown(chat): called whenever new checked words may be drawn. A machine that
-    fails in the middle leaves what was checked so far and says so. {"answered", "why"}."""
+    fails in the middle leaves what was checked so far and says so, and an answer that grew too long stops after its last whole sentence, so the
+    person can let it go on. own: the person's own words on how to answer (rian_chat.own_words). {"answered", "why"}."""
     why = None
     try:
-        for piece in model.ask(rian_chat.prompt(chat, lang_name, records)):
+        for piece in model.ask(rian_chat.prompt(chat, lang_name, records, None, own)):
             if stopped():
                 rian_chat.stop(chat)
                 break
@@ -61,6 +63,9 @@ def answer(chat, model, subject, lang_name, name, place, records=(), stopped=lam
                 shown(chat)
             if not go_on:
                 break
+        if getattr(model, "cut", False) and rian_chat.writing(chat):
+            why = "cut"
+            rian_chat.stop(chat)
     except Harmful as e:
         why = e.why
         rian_chat.stop(chat)

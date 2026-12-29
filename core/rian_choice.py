@@ -143,21 +143,29 @@ _QUOTE = re.compile(r'"([^"]{3,})"|“([^”]{3,})”|«([^»]{3,})»')
 _WORD = re.compile(r"[^\W\d_]+")
 
 
+_SIGNS = "[$\u00a2-\u00a5\u058f\u060b\u09f2\u09f3\u0e3f\u17db\u20a0-\u20cf]|(?:[\u0621-\u064a]\\.){1,2}[\u0621-\u064a]\\.?"   # the signs of money: €, $, د.ك.
+
+
 def _sum_in(text, known, allowed, decimal):
     """(value, unit) of what a model wrote between the braces: a clean sum, or one with its thousands marks, its currency or its own result
     after "=" still in it ("186,500 RWF - 142,000 RWF = 44,500 RWF"), which is worked out again. (None, "") when it is no such sum."""
     text = rian.digits(text)
-    v = rian.work_out(text, known, allowed)
+    thousands = decimal == "," and re.search(r"(?<![0-9.,])[1-9][0-9]{0,2}\.[0-9]{3}(?![0-9])", text) or rian.unsure(text, decimal)   # there 1.000 is a thousand, or nobody knows
+    v = None if thousands else rian.work_out(text, known, allowed)
     if v is not None:
         return v, ""
+    text = re.sub("[\u200e\u200f\u061c\u2066-\u2069]", "", text)
+    signs = re.findall(_SIGNS, text.split("=")[0])
+    text = re.sub(_SIGNS, " ", text)
     t = re.sub(r"(?<=[0-9\s)])[xX×](?=[0-9\s(])", "*", text.split("=")[0]).replace("÷", "/").replace("−", "-").replace("–", "-")
     names = [w for w in _WORD.findall(re.sub(r"F[0-9]+", " ", t)) if w not in ("up", "down")]
-    if len(set(names)) > 1:
+    names += [x.rstrip(".") for x in signs]
+    if len(set(names)) > 1:                                                  # two sorts of money are never added
         return None, ""
 
     def plain(m):
         n = rian.number(m.group(), decimal)
-        return m.group() if n is None else rian._plain(n)
+        return "?" if rian.unclear(m.group(), decimal) else m.group() if n is None else rian._plain(n)
     t = rian._NUM.sub(plain, _WORD.sub(lambda m: m.group() if m.group() in ("up", "down", "F") else " ", t))
     v = rian.work_out(t.strip(), known, allowed)
     return (v, names[0] if names else "") if v is not None else (None, "")
@@ -230,7 +238,8 @@ def check(text, sources, subject, known=None, decimal="."):
             return ""
         given[0] = given[0] or yours(rian.numbers_in(how, "." if alone else decimal))
         worked.append(v)
-        said = written(v, sources, decimal) + (" " + unit if unit else "")
+        near = unit and (text[:m.start()].rstrip().endswith(unit) or text[m.end():].lstrip().startswith(unit))      # it stands beside the braces already
+        said = written(v, sources, decimal) + (" " + unit if unit and not near else "")
         sums.append([how, rian.shown(v)[0]])
         return said
     left = _SUM.sub(" ", text)

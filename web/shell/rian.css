@@ -33,6 +33,49 @@
 .rn-it { display: flex; gap: 12px; align-items: flex-start; }
 .rn-it > .rn-col { flex: 1; display: flex; flex-direction: column; gap: 10px; }
 .rn-text { white-space: pre-wrap; overflow-wrap: anywhere; }
+.rn-rich { display: flex; flex-direction: column; gap: 10px; overflow-wrap: anywhere; }
+.rn-rich h4 { margin: 4px 0 0; font: 700 17px/1.35 var(--font-heading); }
+.rn .rn-rich ul, .rn .rn-rich ol { margin: 0; padding-inline-start: 24px; display: flex; flex-direction: column; gap: 4px; }
+.rn-rich blockquote { margin: 0; padding-inline-start: 12px; border-inline-start: 3px solid var(--border-strong); color: var(--text-secondary); }
+.rn-rich code { font: 14px/1.5 ui-monospace, monospace; background: var(--bg-subtle); border-radius: var(--radius-small); padding: 1px 5px; }
+.rn-code { display: flex; align-items: flex-start; border: 1px solid var(--border-subtle); border-radius: var(--radius-control); background: var(--bg-subtle); }
+.rn-code pre { flex: 1; margin: 0; padding: 12px; overflow-x: auto; text-align: start; }
+.rn-code code { padding: 0; background: none; }
+.rn-table { overflow-x: auto; border: 1px solid var(--border-subtle); border-radius: var(--radius-control); }
+.rn-table table { border-collapse: collapse; inline-size: 100%; font-size: 15px; }
+.rn .rn-table th, .rn .rn-table td { padding: 8px 12px; text-align: start; vertical-align: top; min-inline-size: 72px; border-block-end: 1px solid var(--border-subtle); overflow-wrap: break-word; }
+.rn-table th { background: var(--bg-subtle); font-weight: 600; }
+.rn-table tr:last-child td { border-block-end: 0; }
+.rn-grow { flex: 1; overflow-wrap: anywhere; }
+.rn-talk { position: relative; }
+.rn button.rn-down { display: none; position: absolute; inset-block-end: 132px; inset-inline-end: 16px; border-color: var(--border-strong); background: var(--bg-surface); border-radius: var(--radius-pill); }
+.rn-talk[data-up] .rn-down { display: inline-flex; }
+.rn button.rn-quote { display: none; position: absolute; inset-block-end: 132px; inset-inline-start: 16px; border-color: var(--border-strong); border-radius: var(--radius-pill); }
+.rn-talk[data-picked] .rn-quote { display: inline-flex; }
+.rn-about { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+.rn-about > .rn-dim { flex: none; }
+.rn-about > q { flex: 1; color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rn-said { align-self: flex-end; max-inline-size: 94%; margin-block-end: -14px; padding-inline-start: 10px; border-inline-start: 3px solid var(--border-strong); color: var(--text-secondary); font-size: 14px; overflow-wrap: anywhere; }
+.rn-also { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; margin-inline-start: -10px; }
+.rn-also > .rn-dim { padding-inline-start: 10px; }
+.rn .rn-also button { text-align: start; color: var(--text-primary); }
+.rn-part { display: flex; flex-direction: column; gap: 4px; align-items: stretch; }
+.rn .rn-part > button { align-self: flex-start; }
+.rn-new { flex: none; font-size: 13px; color: var(--brand-ink); }
+.rn .rn-mem .rn-file { flex: 1; text-align: start; justify-content: flex-start; }
+.rn-file > span { display: flex; flex-direction: column; }
+.rn-study > .rn-dim { flex: 1; }
+.rn .out-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.rn .out-label { font-size: 14px; color: var(--text-secondary); }
+.rn-chart { margin: 0; display: flex; flex-direction: column; gap: 10px; }
+.rn-chart > figcaption { font-weight: 600; }
+.rn-chart > div { display: grid; grid-template-columns: minmax(72px, 28%) minmax(0, 1fr) minmax(56px, max-content); gap: 4px 12px; align-items: center; overflow-wrap: anywhere; }
+.rn-chart strong { font-feature-settings: var(--font-feature-tabular); text-align: end; }
+.rn-chart .rn-bar { block-size: 14px; }
+.rn-keys { display: none; }
+@media (pointer: fine) { .rn-keys { display: flex; } }
+.rn kbd { font: 14px/1.5 ui-monospace, monospace; background: var(--bg-subtle); border: 1px solid var(--border-subtle); border-radius: var(--radius-small); padding: 2px 6px; }
+.rn .rn-mem li.rn-memedit { display: flex; flex-direction: column; align-items: stretch; }
 .rn-src { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: 14px; line-height: 1.4; color: var(--text-secondary); }
 .rn-src > span { display: inline-flex; align-items: center; gap: 6px; }
 .rn-src .ic, .rn-note .ic { inline-size: 16px; block-size: 16px; }
@@ -44,6 +87,7 @@
 .rn-where dt { font-weight: 600; overflow-wrap: anywhere; }
 .rn-where dd { margin: 0; overflow-wrap: anywhere; }
 .rn-chips button[aria-pressed="true"] { background: var(--brand-subtle); border-color: var(--brand-ink); color: var(--brand-ink); }
+.rn-photo { inline-size: min(100%, 420px); overflow: hidden; border-radius: var(--radius-control); border: 1px solid var(--border-subtle); }
 .rn-seen { display: flex; flex-direction: column; gap: 6px; }
 .rn-seen > p { margin: 0; overflow-wrap: anywhere; }
 .rn-seen mark { background: var(--status-warning-bg); color: var(--status-warning-text); border-radius: var(--radius-small); padding-inline: 4px; }
@@ -72,6 +116,7 @@
 /* Every arrow follows the reading direction: back points to where the line starts, send to where it ends. */
 [dir="rtl"] .rn-head .rn-icon[data-act="rn:go:chat"] > .ic, [dir="rtl"] .rn-acts .rn-icon[data-act^="rn:version"] > .ic { transform: scaleX(-1); }
 [dir="rtl"] .rn-write .rn-send > .ic { transform: none; }
+[dir="rtl"] .rn-also button > .ic, [dir="rtl"] button[data-act="rn:goon"] > .ic { transform: scaleX(-1); }
 .rn-files { display: flex; flex-wrap: wrap; gap: 6px; font-size: 14px; }
 .rn-files > span { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: var(--radius-pill); background: var(--bg-subtle); overflow-wrap: anywhere; }
 .rn-files .ic { inline-size: 16px; block-size: 16px; }
@@ -82,7 +127,7 @@
 .rn-list button > span:first-child { overflow-wrap: anywhere; }
 .rn-mem { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
 .rn-mem li { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.rn-mem li > span { overflow-wrap: anywhere; min-inline-size: 0; }
+.rn-mem li > span { flex: 1; overflow-wrap: anywhere; min-inline-size: 0; }
 .rn-mem button { flex: none; }
 .rn-list time { color: var(--text-secondary); font-size: 13px; flex: none; }
 .rn-card { display: flex; flex-direction: column; gap: 14px; padding: 18px; border-radius: var(--radius-card); border: 1px solid var(--border-subtle); background: var(--bg-surface); }

@@ -66,7 +66,7 @@ export function riPassages(docs: readonly { name: string; text: string }[]): RiP
   return out.map(([doc, text], i) => ({ n: i + 1, doc, text }));
 }
 export const riOrdersIn = (text: string): boolean => { const t = text.toLowerCase().replace(/\s+/g, " "); return RIR.hidden_order_signs.some((s) => t.includes(s)); };
-const RI_MILLS = ((): string => { const u = [...RIR.thousandths.units].sort((a, b) => b.length - a.length).map((x) => x.replace(/[.]/g, "\\.")).join("|"); return `(?:(?<!\\p{L})(?:${u})\\.?\\s?(?<![0-9.,])[0-9]{1,3}[.,][0-9]{3}|(?<![0-9.,])[0-9]{1,3}[.,][0-9]{3}\\s?(?:${u})(?!\\p{L}))(?![.,]?[0-9])`; })();
+const RI_MILLS = ((): string => { const u = [...RIR.thousandths.units].sort((a, b) => b.length - a.length).map((x) => x.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&")).join("|"); return `(?:(?<!\\p{L})(?:${u})\\.?\\s?(?<![0-9.,])[0-9]{1,3}[.,][0-9]{3}|(?<![0-9.,])[0-9]{1,3}[.,][0-9]{3}\\s?(?:${u})(?!\\p{L}))(?![.,]?[0-9])`; })();
 /** An amount like KWD 90.000 stands in the text: ninety with three decimals to most, ninety thousand to some. */
 export const riInMills = (text: string): boolean => new RegExp(RI_MILLS, "u").test(riDigits(text));
 /** The decimal sign a text uses itself: 1.250.000, 90.000 and 12,5 show a comma; 1,250,000 and 12.5 a full stop. The default when it shows neither or both. */
@@ -233,8 +233,8 @@ function riBarePercent(job: RiJob, s: string): boolean {
 }
 /** Whether the number standing at a to b is a percent: "10%", "10 percent", and "%10" or "asilimia 10" as some languages write it. */
 function riPercentHere(t: string, a: number, b: number): boolean {
-  const after = t.slice(b).replace(/^[ \u00a0\u202f]+/, ""); if (RIR.percent_words.some((w) => after.startsWith(w))) return true;
-  const before = t.slice(0, a).replace(/[ \u00a0\u202f]+$/, ""), word = RIR.percent_first.find((w) => before.endsWith(w));
+  const after = t.slice(b).replace(/^[ \u00a0\u202f\u200e\u200f\u061c]+/, ""); if (RIR.percent_words.some((w) => after.startsWith(w))) return true;
+  const before = t.slice(0, a).replace(/[ \u00a0\u202f\u200e\u200f\u061c]+$/, ""), word = RIR.percent_first.find((w) => before.endsWith(w));
   return !!word && !/[0-9][ \u00a0\u202f]*$/.test(before.slice(0, before.length - word.length));   // in "10% 20 bags" the sign belongs to the 10
 }
 /** The percents standing in a text, each once and in their order. */
@@ -284,7 +284,7 @@ export function riMonthsBetween(text: string): [string, string, number[]][] {
   }
   return out;
 }
-const riDay = (y: string, m: number, d: string): string | null => { const s = `${y}-${String(m).padStart(2, "0")}-${d.padStart(2, "0")}`, t = Date.parse(`${s}T00:00:00Z`); return y !== "0000" && !Number.isNaN(t) && new Date(t).toISOString().slice(0, 10) === s ? s : null; };
+const riDay = (year: string, m: number, d: string): string | null => { const y = Number(year) > 2400 && Number(year) < 2700 ? Number(year) - 543 : Number(year); if (y < 1800 || y >= 2400) return null; const s = `${y}-${String(m).padStart(2, "0")}-${d.padStart(2, "0")}`, t = Date.parse(`${s}T00:00:00Z`); return !Number.isNaN(t) && new Date(t).toISOString().slice(0, 10) === s ? s : null; };
 /** How many days lie between two days ("2026-12-29"). */
 export const riDaysBetween = (from: string, to: string): number => Math.round((Date.parse(`${to}T00:00:00Z`) - Date.parse(`${from}T00:00:00Z`)) / 864e5);
 /** A day written without its year is the one nearest to today. */
@@ -292,22 +292,25 @@ function riNearestDay(month: number, day: string, today: string): string | null 
   const y = Number(today.slice(0, 4)), days = [1, 0, -1].map((k) => riDay(String(y + k), month, day)).filter((d): d is string => !!d);
   return days.sort((a, b) => Math.abs(riDaysBetween(today, a)) - Math.abs(riDaysBetween(today, b)))[0] ?? null;
 }
+const RI_SHORTS = new Map(RIR.month_short.flatMap((words, i) => words.map((w) => [w, i + 1] as [string, number]))), RI_SHORT = `(${[...RI_SHORTS.keys()].sort((a, b) => Array.from(b).length - Array.from(a).length || (a < b ? -1 : 1)).map((w) => w.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&")).join("|")})(?!\\p{L})[.\u0970\u05f3]?`, RI_GAP = "[\\s,\u060c\u200e\u200f\u061c]";   // the short names count only inside a whole day with its year
+const RI_SHORT_DAY: readonly (readonly [RegExp, number, number, number])[] = [[new RegExp(`(?<![0-9.,/-])([0-9]{1,2})[.\\s-]+(?:de\\s+|\u05d1)?${RI_SHORT}(?:-|${RI_GAP}*)(?:de\\s+)?([0-9]{4})(?![0-9])`, "gu"), 3, 2, 1], [new RegExp(`(?<!\\p{L})${RI_SHORT}\\s+([0-9]{1,2})${RI_GAP}+([0-9]{4})(?![0-9])`, "gu"), 3, 1, 2], [new RegExp(`(?<![0-9])([0-9]{4})[.\\s]+${RI_SHORT}\\s+([0-9]{1,2})(?![0-9])`, "gu"), 1, 2, 3]];
 /** Every calendar day written in a text. 03/04/2027 can be two days, so it is none. With today, also days without a year: the one nearest to today. */
 export function riDays(text: string, today?: string): string[] {
   const t = riDigits(text), low = Array.from(t).map((c) => (c.toLowerCase().length === c.length ? c.toLowerCase() : c)).join(""), out: (string | null)[] = [];
   for (const m of t.matchAll(/(?<![0-9])([0-9]{4})\s*[-/.\u5e74\ub144]\s*([0-9]{1,2})\s*[-/.\u6708\uc6d4]\s*([0-9]{1,2})(?![0-9])/g)) out.push(riDay(m[1]!, Number(m[2]), m[3]!));
-  for (const m of t.matchAll(/(?<![0-9.,/-])([0-9]{1,2})\s*([-/.])\s*([0-9]{1,2})\s*\2\s*([0-9]{4})(?![0-9])/g)) {
+  for (const m of t.matchAll(/(?<![0-9.,/-])([0-9]{1,2})[\s\u200e\u200f\u061c]*([-/.])\s*([0-9]{1,2})[\s\u200e\u200f\u061c]*\2\s*([0-9]{4})(?![0-9])/g)) {
     const a = Number(m[1]), b = Number(m[3]); out.push(a > 12 || a === b || m[2] === "." ? riDay(m[4]!, b, m[1]!) : b > 12 ? riDay(m[4]!, a, m[3]!) : null);
   }
   for (const m of low.matchAll(RI_MONTH)) {
     if (/^[0-9]/.test(m[0])) continue;
     const month = RI_MONTHS.get(m[0])! + 1, end = m.index + m[0].length, after = low.slice(end, end + 24);
-    const before = /(?<![0-9])([0-9]{1,2})(?:er|re|st|nd|rd|th|\u00ba|\u00aa|\u06cc)?[.\s,-]*(?:\p{L}{1,3}\s+)?$/u.exec(low.slice(Math.max(0, m.index - 12), m.index)), y = /^[\p{L}\p{N}_]{0,6}[.,\s]*(?:[\p{L}\p{N}_]{1,3}\s+)?([0-9]{4})(?![0-9])/u.exec(after);
-    const first = /(?<![0-9])([0-9]{4})\s+$/.exec(low.slice(Math.max(0, m.index - 12), m.index)), last = /^\s+([0-9]{1,2})(?![0-9]|[.,][0-9])/.exec(after); if (first && last) { out.push(riDay(first[1]!, month, last[1]!)); continue; }   // "2026 Ukuboza 28", as Kinyarwanda, Pashto and Sindhi write it
+    const before = /(?<![0-9])([0-9]{1,2})(?:er|re|st|nd|rd|th|\u00ba|\u00aa|\u06cc)?[.\s,-]*(?:\p{L}{1,3}\s+)?$/u.exec(low.slice(Math.max(0, m.index - 12), m.index)), y = /^(?:-|[\p{L}\p{N}_]{0,6}[.,\u060c\s]*)(?:[\p{L}\p{N}_]{1,3}\s+)?([0-9]{4})(?![0-9])/u.exec(after);
+    const first = (t[m.index] === t[m.index]!.toLowerCase() && t[m.index] !== t[m.index]!.toUpperCase() ? /(?<![0-9])([0-9]{4})\.?\s+$/ : /(?<![0-9])([0-9]{4})\s+$/).exec(low.slice(Math.max(0, m.index - 12), m.index)), last = /^\s+([0-9]{1,2})(?![0-9]|[.,][0-9])/.exec(after); if (first && last) { out.push(riDay(first[1]!, month, last[1]!)); continue; }   // "2026 Ukuboza 28", as Kinyarwanda, Pashto and Sindhi write it
     if (before && y) { out.push(riDay(y[1]!, month, before[1]!)); continue; }
     const x = /^[\p{L}\p{N}_]{0,6}[.\s]*([0-9]{1,2})(?:st|nd|rd|th)?[.,\s]+([0-9]{4})(?![0-9])/u.exec(after); if (x) { out.push(riDay(x[2]!, month, x[1]!)); continue; }
     const alone = today ? before ?? /^[\p{L}\p{N}_]{0,6}[.\s]*([0-9]{1,2})(?:st|nd|rd|th)?\s*(?=$|[.,;:!?)\u2013-]|(?:to|until|till|through)\b)/u.exec(after) : null; if (alone) out.push(riNearestDay(month, alone[1]!, today!));
   }
+  for (const [shape, y, k, d] of RI_SHORT_DAY) for (const m of low.matchAll(shape)) out.push(riDay(m[y]!, RI_SHORTS.get(m[k]!)!, m[d]!));
   if (today) for (const m of t.matchAll(/(?<![0-9\u5e74\ub144])(?<![\u5e74\ub144]\s)([0-9]{1,2})\s*[\u6708\uc6d4]\s*([0-9]{1,2})\s*[\u65e5\uc77c]/g)) out.push(riNearestDay(Number(m[1]), m[2]!, today));
   return [...new Set(out.filter((d): d is string => !!d))];
 }
@@ -333,14 +336,15 @@ export function riDayGaps(question: string, passages: readonly string[]): [RiDay
   return counted[0]!.filter((r) => counted.every((x) => x.some((y) => String(y) === String(r)))).slice(0, RIR.days_max);
 }
 const riJobGaps = (job: RiJob, a: RiAsk): [RiDayName, RiDayName, number][] => riDayGaps(job.question, riNear(job, a).map((p) => p.text));
-const RI_CLOCK_TIME = "([0-9]{1,2})(?:([:h])([0-9]{2}))?\\s?(am|pm|a\\.m\\.|p\\.m\\.|uhr|h)?(?![\\p{L}\\p{N}_%])", RI_SPAN = new RegExp(`(?<![0-9:.,\\p{L}\\p{N}_])(${RI_CLOCK_TIME})([^0-9.;!?,\\n]{1,12}?)(?<![\\p{L}\\p{N}_])(${RI_CLOCK_TIME})`, "gu");
+const RI_HALVES = new Map<string, string>(Object.entries(RIR.day_halves).flatMap(([k, ws]) => (ws as readonly string[]).map((w): [string, string] => [w, k]))), RI_HALF = [...RI_HALVES.keys()].sort((a, b) => Array.from(b).length - Array.from(a).length || (a < b ? -1 : 1)).map((w) => w.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&")).join("|");   // before or after noon, in every language, before the time or after it
+const RI_CLOCK_TIME = `(?:(${RI_HALF})\\s?)?([0-9]{1,2})(?:([:h])([0-9]{2}))?[\\s\u200e\u200f\u061c]?(${RI_HALF}|uhr|h)?(?![\\p{L}\\p{N}_%])`, RI_SPAN = new RegExp(`(?<![0-9:.,\\p{L}\\p{N}_])(${RI_CLOCK_TIME})([^0-9.;!?,\\n]{1,12}?)(?<![\\p{L}\\p{N}_])(${RI_CLOCK_TIME})`, "gu");
 /** Two clock times named one after the other: as they stand there, the first, the second and the hours between them, over midnight when the second is earlier. Only times that show they are times. */
 export function riClockSpans(text: string): [string, string, string, RiFrac][] {
   const out: [string, string, string, RiFrac][] = [], low = Array.from(riDigits(text)).map((c) => (c.toLowerCase().length === c.length ? c.toLowerCase() : c)).join("");
-  const minute = (hour: string, min: string | undefined, mark: string | undefined): number | null => { const h = Number(hour), m = Number(min ?? 0), half = (mark ?? "").replace(/\./g, ""), twelve = half === "am" || half === "pm"; return h > 24 || m > 59 || h === 24 && m || twelve && !(h >= 1 && h <= 12) ? null : (twelve ? h % 12 + (half === "pm" ? 12 : 0) : h) * 60 + m; };
+  const minute = (first: string | undefined, hour: string, min: string | undefined, mark: string | undefined): number | null => { const h = Number(hour), m = Number(min ?? 0), half = RI_HALVES.get(first ?? mark ?? ""), twelve = half !== undefined; return h > 24 || m > 59 || h === 24 && m || twelve && !(h >= 1 && h <= 12) ? null : (twelve ? h % 12 + (half === "pm" ? 12 : 0) : h) * 60 + m; };
   for (const g of low.matchAll(RI_SPAN)) {
-    if (!((g[3] || g[5]) && (g[9] || g[11]) || g[11] === "uhr")) continue; const one = minute(g[2]!, g[4], g[5]), two = minute(g[8]!, g[10], g[11]); if (one === null || two === null || (one - two) % 1440 === 0) continue;
-    const at = g.index, first = at + g[1]!.length, second = first + g[6]!.length, end = at + g[0].length;
+    if (!((g[2] || g[4] || g[6]) && (g[9] || g[11] || g[13]) || g[13] === "uhr")) continue; const one = minute(g[2], g[3]!, g[5], g[6]), two = minute(g[9], g[10]!, g[12], g[13]); if (one === null || two === null || (one - two) % 1440 === 0) continue;
+    const at = g.index, first = at + g[1]!.length, second = first + g[7]!.length, end = at + g[0].length;
     out.push([text.slice(at, end), text.slice(at, first).trim(), text.slice(second, end).trim(), riFrac(BigInt(((two - one) % 1440 + 1440) % 1440), 60n)]);
   }
   return out;

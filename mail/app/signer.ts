@@ -1,11 +1,11 @@
 /** The editor of a signature: its parts, its look and how readers will see it. The same for a mailbox's own signatures and for the one design of a company. */
 import { esc } from "./app.js";
+import { LETTERS as FONTS, web } from "./look.js";
 import { Sheet } from "./sheet.js";
 import type { Word } from "./words.js";
 interface Piece { kind: "text" | "picture" | "button" | "links" | "html"; text?: string; size?: number; colour?: string; bold?: boolean; italic?: boolean; link?: string; key?: string; width?: number; alt?: string; round?: boolean; back?: string; items?: { name: string; link: string }[]; html?: string }
 export interface Design { columns: Piece[][]; line: { style: string; colour: string; thick: number; length: number; space: number } | null; scale: number; font: string; size: number; colour: string; gap: number; locked?: string[] }
 export interface Sign { id: string; name: string; design: Design; html: string }
-const FONTS = ["Arial, Helvetica, sans-serif", "Georgia, serif", "Tahoma, Geneva, sans-serif", "Times New Roman, Times, serif", "Trebuchet MS, sans-serif", "Verdana, Geneva, sans-serif", "Courier New, monospace"];
 const INK = "#333333";
 /** Ready-made beginnings, so nobody starts from an empty page. */
 export const START: Record<string, () => Design> = {
@@ -73,5 +73,3 @@ export abstract class SignSheet extends Sheet {
     return `<h3>${this.t("sh_look")}</h3><div class="bits">${this.pick("d:font", this.t("sh_font"), FONTS.map((f): [string, string] => [f, f.split(",")[0]!]), d.font)}${num("d:size", this.t("pc_size"), d.size, 8, 40)}${num("d:scale", this.t("sh_scale"), d.scale, 25, 300)}${d.columns.length > 1 ? num("d:gap", this.t("sh_gap"), d.gap, 0, 60) : ""}${col("d:colour", this.t("tl_colour"), d.colour)}</div>${this.tick("line", !!d.line, this.t("sh_line"))}${d.line ? `<div class="bits">${this.pick("line:style", this.t("sh_style"), (["solid", "dashed", "dotted", "double"] as const).map((x): [string, string] => [x, this.t(`ls_${x}` as Word)]), d.line.style)}${num("line:thick", this.t("sh_thick"), d.line.thick, 1, 20)}${num("line:length", this.t("sh_long"), d.line.length, 5, 100)}${num("line:space", this.t("sh_space"), d.line.space, 0, 60)}${col("line:colour", this.t("tl_colour"), d.line.colour)}</div>` : ""}`;
   }
 }
-/** An address of a page as people type it: "name.com" gets its https. Mail and phone links and {details} stay as they are. */
-const web = (s: string): string => { const t = s.trim(); return !t || /^(https?:|mailto:|tel:)/i.test(t) || t.includes("{") ? t : /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(t) ? `mailto:${t}` : /^\+?[\d\s()-]{6,}$/.test(t) ? `tel:${t.replace(/[^\d+]/g, "")}` : `https://${t}`; };

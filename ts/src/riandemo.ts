@@ -7,13 +7,15 @@ import type { RnHost, RnModel } from "./rianview.js";
 import type { RzEntry } from "./rianfind.js";
 import { rcNewMeter } from "./rianchoice.js";
 import type { RcPlan } from "./rianchoice.js";
-import { riDigits } from "./rian.js";
+import { riDays, riDigits } from "./rian.js";
 import { RIAN_DIGEST } from "./riandigest.generated.js";
 import { RIAN_EXPLAIN } from "./rianexplain.generated.js";
 import { rfRead } from "./riandocs.js";
 import { rqPassages, rqTell, rqWaits } from "./rianrecords.js";
 import type { RfResult } from "./riandocs.js";
 import type { RkRecords } from "./riantaskview.js";
+import { rxIs, rxRead, rxSample } from "./rianpicture.js";
+import { deliverOutput } from "./outputs.js";
 import { esc } from "./shell.js";
 import type { Icon, T } from "./shell.js";
 
@@ -38,7 +40,7 @@ const roWait = (ms: number): Promise<void> => new Promise((done) => setTimeout(d
 
 export class RianDemo {
   private made: { lang: string; role: string; view: RianView } | null = null; private readonly meter = rcNewMeter(); private readonly rules = {}; private stores = { chats: {} };
-  constructor(private readonly c: RoCtx) {}
+  constructor(private readonly c: RoCtx) { if (typeof document === "undefined") return; const every = setInterval(() => { const d = new Date(); if (this.made) void this.made.view.tick(c.day, d.getHours() * 60 + d.getMinutes()); }, 20000); (every as unknown as { unref?: () => void }).unref?.(); /* a test's page may end */ }
   /** A question of the page's Ask box about a price, what is in stock or what a customer owes, from the page's own records; never from the samples. */
   asked(q: string): { q: string; a: string } | null {
     const c = this.c; if (c.waits) return rqWaits(q, c.waits(), c.t); return c.records && c.currency ? rqTell(q, c.records(), { t: c.t, money: (n, cur) => roMoney(n, cur, c.locale?.() ?? c.lang()), count: (n) => new Intl.NumberFormat(c.locale?.() ?? c.lang(), { maximumFractionDigits: 3 }).format(n), day: c.dayText, today: c.day, canRead: ["stock", "invoices", "sales", "costs"], role: c.role?.() ?? "owner" }) : null;
@@ -47,7 +49,8 @@ export class RianDemo {
   private papers(): string { const c = this.c; return RO_LINES.map(([name, price, count]) => `${name} · ${c.t("rn_f_price")}: ${price} · ${c.t("rn_f_quantity")}: ${count}`).join("\n"); }
   /** The sample reply, piece by piece as a model would give it. */
   private readonly say: RnModel = (p, stop) => { const c = this.c; return (async function* () { if (rxmIsLook(p)) { yield '{"kind":"none"}'; return; } await roWait(RO_WAIT); if (p.system === RIAN_DIGEST.prompt.system) { yield roPoints(p.messages[0]!.content); return; } if (p.system === RIAN_EXPLAIN.prompt.system) { yield roSides(p.messages[0]!.content); return; } const last = p.messages[p.messages.length - 1]!.content, sum = /([0-9][0-9.,]*)\s*[x\u00d7*]\s*([0-9][0-9.,]*)/i.exec(last);   // a sum the person types is worked out by the real check, so "where the figures stand" can be tried
-    for (const w of `${c.t("rn_sample_say")}${sum ? ` ${sum[1]} \u00d7 ${sum[2]} = {{${sum[1]} * ${sum[2]}}}.` : ""}`.split(/(?<=\s)/)) { if (stop()) return; yield w; await roWait(25); } })(); };
+    const own = last.slice(last.lastIndexOf("Question:\n") + 1).replace(/^uestion:\n/, ""), shaped = /^(?:#{1,4} |[-*] |\|.*\||```)/m.test(own) ? `\n\n${own}` : "";   // a list or a table the person pastes comes back drawn, so the way answers look can be tried
+    for (const w of `${c.t("rn_sample_say")}${sum ? ` ${sum[1]} \u00d7 ${sum[2]} = {{${sum[1]} * ${sum[2]}}}.` : ""}${shaped}`.split(/(?<=\s)/)) { if (stop()) return; yield w; await roWait(25); } })(); };
   /** Sample records in the business's own currency, counted from today. */
   private records(): RkRecords {
     const c = this.c, t = c.t, cur = c.currency!(), one = 10 ** roPlaces(cur), at = (n: number): string => new Date(Date.parse(`${c.day}T00:00:00Z`) + n * 864e5).toISOString().slice(0, 10), who = t("rn_h_name"), firm = t("rn_h_supplier"), money = (n: number, amount: number): { day: string; amount: number; currency: string } => ({ day: at(n), amount: amount * one, currency: cur });
@@ -71,14 +74,14 @@ export class RianDemo {
       get trade() { return c.trade?.() ?? "shop"; }, canRead: c.canRead ?? ["invoices", "stock", "sales", "costs", "customers", "message", "bookings", "rents", "school"], pack: c.ready().map((e) => ({ id: e.id, qs: [e.q, ...(e.also ?? [])], a: e.a, source: e.source })), business: () => c.answers?.() ?? [], own: [], stores: this.stores, meter: this.meter, rules: this.rules,
       now: () => ({ online: c.online(), off: [], flex: [lang], volt: [lang], own: {}, server: ["volt", "crux"], ceiling: { limit: null, used: 0 } }),
       models: { flex: this.say, volt: this.say, crux: async (p) => { await roWait(2 * RO_WAIT); return this.work(p.kind); } },
-      records: (q, before) => (c.currency ? rqPassages(q, this.records(), { t: c.t, money: (n, cur) => roPlain(n, cur, c.locale?.() ?? lang), count: (n) => host.number(String(n)), day: c.dayText, today: c.day, canRead: host.canRead, role }, before) : []), offer: () => ({}), onDraft: () => undefined, flags: () => [], copy: (text) => { void navigator.clipboard?.writeText(text).catch(() => undefined); }, pickFile: (got) => roFile(got),
+      records: (q, before) => (c.currency ? rqPassages(q, this.records(), { t: c.t, money: (n, cur) => roPlain(n, cur, c.locale?.() ?? lang), count: (n) => host.number(String(n)), day: (d) => roDay(d, c.dayText(d)), today: c.day, canRead: host.canRead, role }, before) : []), save: (name, text) => { const a = document.createElement("a"), u = URL.createObjectURL(new Blob([text], { type: "text/plain" })); a.href = u; a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(u), 1000); }, samplePhoto: rxSample, output: (doc, kind) => deliverOutput(doc, kind), offer: () => ({}), onDraft: () => undefined, flags: () => [], copy: (text) => { void navigator.clipboard?.writeText(text).catch(() => undefined); }, pickFile: (got) => roFile(got),
       person: () => c.run("support:chat"), help: () => c.run("support:chat"), cruxPlace: () => "lynkomni_server",
       ...(c.waits ? { waits: c.waits } : {}),
       ...(c.memory ? { memory: c.memory } : {}),
       ...(c.shop ? { shop: c.shop() } : {}),
       ...(c.currency ? { tasks: { records: () => this.records(), money: (n: number, cur: string) => roMoney(n, cur, c.locale?.() ?? lang), minor: roMinor } } : {}),
     };
-    const view = new RianView(host); view.crux.q = c.t("rn_crux_hint"); view.crux.docs = this.papers(); this.made = { lang, role, view }; return view;
+    const view = new RianView(host); roView = view; view.crux.q = c.t("rn_crux_hint"); view.crux.docs = this.papers(); this.made = { lang, role, view }; return view;
   }
   /** The sandbox's answer to a hard question: worked out for the sample papers only, never for anything else. */
   private work(kind: string): string {
@@ -92,7 +95,7 @@ export class RianDemo {
   html(alone = false): string { return `${alone && this.view.screen === "chat" && (this.view.chat.turns.length || this.view.task) ? "" : `<p class="of-sample">${this.c.icon("ui-info")}<span>${esc(this.c.t("rn_sample"))}</span></p>`}<div class="rn-room">${this.view.html()}</div>`; }
   act(a: string): boolean {
     const top = roLog()?.scrollTop ?? 0, was = this.view.screen; if (!a.startsWith("rn:") || !this.view.act(a)) return false;
-    requestAnimationFrame(() => { if (/^rn:(send|task|tk:item|say|again|bigger|ai|open|pick|into|ask:wrong|ask:read|ask:into)\b/.test(a)) roToNewest(a.startsWith("rn:ask:")); else if (this.view.screen === was) roBack(top); }); return true;
+    requestAnimationFrame(() => { if (/^rn:(send|goon|edit|edask|news|task|tk:item|say|again|bigger|ai|open|pick|into|ask:wrong|ask:read|ask:acts|ask:file|dn|why|ask:into)\b/.test(a)) roToNewest(a.startsWith("rn:ask:")); else if (this.view.screen === was) roBack(top); }); return true;
   }
   /** True when the page should draw again. */
   input(name: string, value: string): boolean { return name.startsWith("rn:") && this.view.input(name, value); }
@@ -100,6 +103,8 @@ export class RianDemo {
 /** The decimals of a currency, from the device's own tables. */
 const roPlaces = (cur: string): number => new Intl.NumberFormat("en", { style: "currency", currency: cur }).resolvedOptions().maximumFractionDigits ?? 0;
 /** Whole minor units as money, exact. */
+/** A day as a model and its check read it: where the person's own way of writing it cannot be read for sure (04/03/2027, \u06f8 \u062f\u06cc \u06f1\u06f4\u06f0\u06f5), the plain day stands beside it. */
+function roDay(d: string, says: string): string { const r = riDays(says); return r.length === 1 && r[0] === d ? says : `${says} (${d})`; }
 /** Money as a model and its check read it: an amount of a currency with three decimals never ends like a thousand (KWD 90.00, never KWD 90.000). */
 function roPlain(n: number, cur: string, locale: string): string { const d = roPlaces(cur), s = String(Math.abs(n)).padStart(d + 1, "0"); return d < 3 || !s.endsWith("0") ? roMoney(n, cur, locale) : new Intl.NumberFormat(locale, { style: "currency", currency: cur, minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(`${n < 0 ? "-" : ""}${s.slice(0, -d)}.${s.slice(-d, -1)}` as unknown as number); }
 function roMoney(n: number, cur: string, locale: string): string { const d = roPlaces(cur), s = String(Math.abs(n)).padStart(d + 1, "0"); return new Intl.NumberFormat(locale, { style: "currency", currency: cur }).format(`${n < 0 ? "-" : ""}${d ? `${s.slice(0, -d)}.${s.slice(-d)}` : s}` as unknown as number); }
@@ -108,9 +113,36 @@ function roMinor(typed: string, cur: string): number | null {
   const d = roPlaces(cur), m = /^([0-9]{1,12})(?:[.,\u066b]([0-9]{1,4}))?$/.exec(riDigits(typed).replace(/[\s\u00a0\u202f]/g, "")), part = m?.[2] ?? ""; return !m || part.length > d ? null : Number(m[1]! + part.padEnd(d, "0"));
 }
 /** A document from the person's own device, read here (ts/src/riandocs.ts); nothing leaves it. */
+let roView: RianView | null = null;
+/** A photo goes to the business's own computer; a page of samples has none, and says so. */
+const roRead = (b: Uint8Array): Promise<RfResult> => (rxIs(b) ? rxRead(b, null) : rfRead(b));
+/** A file dropped on the chat or pasted into it is read like a chosen one. */
+function roTake(files: FileList | undefined, at: EventTarget | null): boolean {
+  const f = files?.[0], v = roView; if (!f || !v || v.screen !== "chat" || !(at as Element | null)?.closest?.(".rn")) return false; void f.arrayBuffer().then(async (b) => v.take(f.name, await roRead(new Uint8Array(b)))); return true;
+}
+if (typeof document !== "undefined") {
+  document.addEventListener("dragover", (e) => { if (e.dataTransfer?.types.includes("Files") && (e.target as Element | null)?.closest?.(".rn")) e.preventDefault(); });
+  document.addEventListener("drop", (e) => { if (roTake(e.dataTransfer?.files, e.target)) e.preventDefault(); });
+  document.addEventListener("paste", (e) => { if (roTake(e.clipboardData?.files, e.target)) e.preventDefault(); });
+  /* What is marked in an answer can be asked about: the button shows only while something is marked. A tap that takes the mark away still counts. */
+  let gone = 0; document.addEventListener("selectionchange", () => {
+    const sel = document.getSelection(), at = sel?.anchorNode?.parentElement?.closest?.(".rn-col, .rn-me"), v = roView, talk = at?.closest(".rn-talk"), text = sel && !sel.isCollapsed && talk && at!.closest(".rn-talk") === sel.focusNode?.parentElement?.closest(".rn-talk") ? sel.toString() : "";
+    clearTimeout(gone); if (text.trim() && v) { v.picked = text; talk!.setAttribute("data-picked", ""); } else gone = setTimeout(() => { document.querySelector(".rn-talk")?.removeAttribute("data-picked"); if (v) v.picked = ""; }, 400) as unknown as number;
+  });
+  document.addEventListener("keydown", (e) => {
+    const room = document.querySelector<HTMLElement>(".rn-room"), v = roView, box = document.getElementById("rn-text") as HTMLTextAreaElement | null, cmd = e.ctrlKey || e.metaKey; if (!room?.offsetParent || !v || e.isComposing) return;
+    const last = v.chat.turns.length - 1, press = (a: string): void => { const b = room.querySelector<HTMLElement>(`[data-act="${a}"]`); if (b?.offsetParent) b.click(); }, act = cmd && !e.shiftKey && e.key === "/" ? () => { if (v.screen !== "use") { v.act("rn:go:use"); requestAnimationFrame(() => document.querySelector(".rn-keys")?.scrollIntoView({ block: "center" })); } else v.act("rn:go:chat"); }
+      : cmd && !e.shiftKey && e.key.toLowerCase() === "k" ? () => { if (!document.getElementById("rn-search-side")?.offsetParent) v.act("rn:go:history"); requestAnimationFrame(() => [...document.querySelectorAll<HTMLElement>("#rn-search, #rn-search-side")].find((x) => x.offsetParent)?.focus()); }
+      : cmd && e.shiftKey && e.key.toLowerCase() === "o" ? () => v.act("rn:new") : cmd && e.shiftKey && e.code === "Semicolon" ? () => press(`rn:copy:${last}`) : e.shiftKey && e.key === "Escape" ? () => { v.act("rn:go:chat"); requestAnimationFrame(() => document.getElementById("rn-text")?.focus()); }
+      : e.key === "Escape" && v.screen === "chat" && room.querySelector('[data-act="rn:stop"]') ? () => press("rn:stop") : e.key === "ArrowUp" && box && document.activeElement === box && !box.value && last > 0 && v.changing === null ? () => { v.act(`rn:change:${last - 1}`); requestAnimationFrame(() => { const b = document.getElementById("rn-text") as HTMLTextAreaElement | null; b?.focus(); b?.setSelectionRange(b.value.length, b.value.length); }); }
+      : e.key === (box && getComputedStyle(box).direction === "rtl" ? "ArrowLeft" : "ArrowRight") && box && document.activeElement === box && !box.value && !cmd && room.querySelector(".rn-also button") ? () => { v.text = room.querySelector<HTMLElement>(".rn-also button")!.dataset["act"]!.slice(7); v.h.change(); requestAnimationFrame(() => { const b = document.getElementById("rn-text") as HTMLTextAreaElement | null; b?.focus(); b?.setSelectionRange(b.value.length, b.value.length); }); } : null;
+    if (act) { e.preventDefault(); e.stopPropagation(); act(); }   // first of all, so the page's own keys do not open something as well
+  }, true);
+  document.addEventListener("scroll", (e) => { const l = e.target as HTMLElement; if (l.id === "rn-log") l.parentElement?.toggleAttribute("data-up", l.scrollHeight - l.scrollTop - l.clientHeight > 160); }, { capture: true, passive: true });   // the way back to the newest answer shows only when it is out of sight
+}
 function roFile(got: (name: string, file: RfResult) => void): void {
-  const i = document.createElement("input"); i.type = "file"; i.accept = ".pdf,.docx,.xlsx,.txt,.md,.csv,text/plain,application/pdf";
-  i.onchange = () => { const f = i.files?.[0]; if (f) void f.arrayBuffer().then(async (b) => got(f.name, await rfRead(new Uint8Array(b)))); }; i.click();
+  const i = document.createElement("input"); i.type = "file"; i.accept = "image/jpeg,image/png,image/webp,.pdf,.docx,.xlsx,.txt,.md,.csv,text/plain,application/pdf";
+  i.onchange = () => { const f = i.files?.[0]; if (f) void f.arrayBuffer().then(async (b) => got(f.name, await roRead(new Uint8Array(b)))); }; i.click();
 }
 /** The sandbox explains nothing: it repeats both sides of each change as they stand. */
 export function roSides(asked: string): string {
@@ -130,7 +162,7 @@ function roNear(): boolean { const foot = document.querySelector(".rn-room .rn-f
 function roToNewest(foot = false): void { const last = roLast(), log = document.querySelector<HTMLElement>(".rn-body .rn-log"); last?.scrollIntoView({ block: !foot && log && last.offsetHeight > log.clientHeight - 24 ? "start" : "end" }); }
 /** On a computer Enter sends, and Shift with Enter starts a new line; on a phone or tablet Enter starts a new line and the button sends. */
 /* A tap on a button beside the box leaves the cursor in the box: the keyboard stays, and the button does not move away under the finger. */
-if (typeof document !== "undefined") document.addEventListener("mousedown", (e) => { if ((e.target as Element | null)?.closest?.(".rn-foot button")) e.preventDefault(); });
+if (typeof document !== "undefined") document.addEventListener("mousedown", (e) => { if ((e.target as Element | null)?.closest?.(".rn-foot button, .rn-quote")) e.preventDefault(); });
 if (typeof document !== "undefined") document.addEventListener("keydown", (e) => {
   const box = e.target as HTMLElement | null; if (e.key !== "Enter" || e.shiftKey || e.isComposing || box?.id !== "rn-text" || !matchMedia("(pointer: fine)").matches) return;
   const go = box.closest(".rn-foot")?.querySelector<HTMLButtonElement>('[data-act="rn:send"]'); if (go) { e.preventDefault(); if (!go.disabled) go.click(); }

@@ -28,7 +28,7 @@ test("While the help desk is away the email is safe and waits; it arrives once, 
   let now = T0; for (let i = 0; i < 1000; i++) { now += 15 * MIN; await t.h.clock(now); } assert.deepEqual(box.stuck(), []); d.on = true; await t.h.clock(now += 15 * MIN); await t.h.clock(now += 15 * MIN); assert.equal(d.got.length, 2); assert.equal(d.tickets.size, 1); assert.equal(box.list("inbox").rows[0]!.ticket, number(1)); assert.deepEqual(d.got.map((x) => x.subject), ["One", "Re: One"]);
 });
 test("With no help desk joined the mailbox works as any other", async () => {
-  const t = world(null); await t.h.post.receive({ from: "k@buyer.example", to: ["support@shop.example"], raw: mail({ from: who("k@buyer.example") }), proof: PASS, at: T0 }); await t.h.run(T0); assert.equal(t.h.mailboxHere("c", "help").list("inbox").rows.length, 1); assert.deepEqual(t.h.mailboxHere("c", "help").jobs(T0 + 1e9), []);
+  const t = world(null); await t.h.post.receive({ from: "k@buyer.example", to: ["support@shop.example"], raw: mail({ from: who("k@buyer.example") }), proof: PASS, at: T0 }); await t.h.run(T0); assert.equal(t.h.mailboxHere("c", "help").list("inbox").rows.length, 1); assert.deepEqual(t.h.mailboxHere("c", "help").jobs(T0 + 1e9).filter((j) => j.kind !== "day"), []);
 });
 test("An answer from the help mailbox carries the number, and the help desk hears who answered", async () => {
   const d = desk(), t = world(d), box = t.h.mailboxHere("c", "help"), r = await t.h.post.receive({ from: "k@buyer.example", to: ["support@shop.example"], raw: mail({ from: who("k@buyer.example"), subject: "Till", mid: "q@buyer.example" }), proof: PASS, at: T0 }); assert.ok(r.ok); await t.h.run(T0);

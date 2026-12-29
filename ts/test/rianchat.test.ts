@@ -62,7 +62,7 @@ test("history, deleting and drafts agree", () => {
 });
 test("figures written with a comma are read, and a wrong one is held back in every way of writing", () => {
   for (const [a, turn, where] of V.comma) { const c = R.rhNew("p", "x", "2026-12-29", true, ","); R.rhSay(c, "Wer schuldet uns was, und bei 10% weniger?", "2026-12-29", true); R.rhWrite(c, `${a} `, "records", V.comma_shop); R.rhFinish(c, "records", "volt", "device", V.comma_shop); assert.deepEqual(c.turns[1], turn, a); assert.deepEqual(R.rhWhere(c, 1, V.comma_shop), where, a); }
-  assert.deepEqual(V.comma.map((x: [string, { state: string }]) => x[1].state), ["done", "held", "done", "held", "done", "done", "done"]);
+  assert.deepEqual(V.comma.map((x: [string, { state: string }]) => x[1].state), ["done", "held", "done", "held", "done", "done", "done", "done", "held", "done", "done", "held", "done"]);
 });
 test("LynkOmni's own sums stand beside an answer about a percent that holds none of them", () => {
   for (const [q, a, want] of V.percent_beside) { const c = R.rhNew("p", "x", "2026-12-29"); R.rhSay(c, q, "2026-12-29", true); R.rhWrite(c, `${a} `, "records", V.percent_shop); R.rhFinish(c, "records", "volt", "device", V.percent_shop); assert.deepEqual(R.rhPercentBeside(c, 1, V.percent_shop), want, q); }
@@ -74,4 +74,41 @@ test("one invoice with the figure of another is no checked answer", () => {
   for (const [a, want] of V.named_in) assert.deepEqual([...R.rhNamed(a, ["Ama", "Contoso Foods Ltd", "Contoso Paper", "Northwind Bikes", "\u5927\u7c73\u516c\u53f8"])].sort(), want, a);
   for (const [a, state, want] of V.other_person) { const c = R.rhNew("p", "x", "2026-12-29"); R.rhSay(c, "Write to the one who is late", "2026-12-29", true); R.rhWrite(c, `${a} `, "records", V.owed); R.rhFinish(c, "records", "volt", "device", V.owed); assert.equal((c.turns[1] as { state: string }).state, state, a); assert.deepEqual(R.rhOtherPerson(c, 1, V.owed), want, a); }
   assert.deepEqual(V.other_paper.map((x: [string, string, { value: string } | null]) => x[2]?.value ?? null), [null, "INV-201", "INV-202", null, null, null, null, null, "INV-202"]);
+});
+test("a chat is pinned, archived, kept, branched and taken along only by its own person, as the reference says", () => {
+  const k = structuredClone(V.kept_start) as Record<string, R.RhChat>, stores = { chats: k } as unknown as Parameters<typeof R.rhDelete>[0], plain = (x: unknown): unknown => JSON.parse(JSON.stringify(x ?? null));
+  for (const [act, a, want, lists] of V.keeping) {
+    let got: unknown; if (act === "mark") got = R.rhMark(k[a[0]]!, a[1], a[2], a[3]); else if (act === "branch") { const c = R.rhBranch(k[a[0]]!, a[1], a[2], "2026-12-29"); got = c; if (c) k[a[2]] = structuredClone(c); } else if (act === "drop_file") got = R.rhDropFile(k[a[0]]!, a[1]); else if (act === "keep") got = R.rhKeep(k[a[0]]!, a[1]);
+    else if (act === "mark_all") got = R.rhMarkAll(k, a[0], a[1]); else if (act === "as_text") got = R.rhAsText((a[0] as string[]).map((x) => k[x]!), "You", "LynkAssist"); else got = R.rhDeleteAll(stores, a[0]);
+    assert.deepEqual(plain(got), want, act + JSON.stringify(a)); assert.deepEqual([["", false], ["rent", false], ["", true]].map(([q, x]) => R.rhHistory(k, "ama", "max", "2026-12-29", q as string, x as boolean)), lists, act + JSON.stringify(a));
+  }
+});
+const GO_REC = [{ name: "Kivu Paper", text: "Owes 230,000 RWF since 12 May." }];
+test("an answer that stopped goes on with what stands there kept, as the reference says", () => {
+  for (const [q, first, then, ok, asks, turns, again, late] of V.going) {
+    const c = R.rhNew("p", "ama", "2026-12-29"); R.rhSay(c, q, "2026-12-29", true); R.rhPart(c, q === "Rent?" ? "  the   rent\nof May " : ""); R.rhWrite(c, `${first} `, "records", GO_REC); R.rhStop(c);
+    assert.equal(R.rhGoOn(c), ok); assert.deepEqual(R.rhPrompt(c, "English", GO_REC, undefined, R.rhOwnWords({ length: "short", about: "I sell desks" }, { id: "", by: "", name: "", files: [], how: "Prices in RWF" })), asks);
+    R.rhWrite(c, then, "records", GO_REC); R.rhFinish(c, "records", "volt", "device", GO_REC); assert.deepEqual(JSON.parse(JSON.stringify(c.turns)), turns); assert.equal(R.rhGoOn(c), again); assert.equal(R.rhPart(c, "x"), late);
+  }
+});
+test("what to ask next, how to answer, and projects agree with the reference", () => {
+  for (const [a, usual, got] of V.nexts) { const c = structuredClone(V.next_talk); c.turns[1].text = a; assert.deepEqual(R.rhNext(c, 1, V.next_asks, new Set(usual)), got); }
+  for (const [n, x, got] of V.ways) assert.deepEqual(R.rhWay(n, x), got);
+  const projects = {}, chats = structuredClone(V.chats);
+  for (const [act, a, got, after, list] of V.projects) {
+    const is = act === "save" ? R.rhProjectSave(projects, a[0], a[1], a[2], a[3]) : act === "file" ? R.rhFile((projects as Record<string, never>)[a[0]]!, a[1], a[2]) : act === "put" ? R.rhProjectPut(chats[a[0]], projects, a[1], a[2]) : R.rhProjectDelete(projects, chats, a[0], a[1]);
+    assert.deepEqual(is, got, `${act} ${a}`); assert.deepEqual(projects, after); assert.deepEqual(R.rhHistory(chats, "ama", "max", "2026-12-25"), list);
+  }
+});
+test("helpers, votes, questions at a set time and changing a text agree with the reference", () => {
+  const helpers = {}, chats = structuredClone(V.chats); chats.n = R.rhNew("n", "joe", "2026-12-29");
+  for (const [act, a, got, after, n] of V.helpers) { const is = act === "save" ? R.rhHelperSave(helpers, a[0], a[1], a[2], a[3], a[4], a[5]) : act === "use" ? R.rhHelperUse(chats[a[0]], helpers, a[1], a[2]) : R.rhHelperDelete(helpers, chats, a[0], a[1], a[2]); assert.deepEqual(is, got, `${act} ${a}`); assert.deepEqual(helpers, after); assert.deepEqual(chats.n, n); }
+  const stores = { chats: structuredClone(V.kept_start) } as unknown as R.RhStores; for (const [who, i, up, why, got, sums] of V.votes) { assert.deepEqual(R.rhVote(stores, stores.chats[who]!, i, up, why), got); assert.deepEqual(R.rhVotes(stores), sums); } R.rhDelete(stores, "a", "ama"); assert.deepEqual(R.rhVotes(stores), V.voted);
+  const plans = {}; for (const [act, a, got, after] of V.plans) { assert.deepEqual(act === "save" ? R.rhPlanSave(plans, a[0], a[1], a[2], a[3], a[4], a[5], a[6], a[7]) : R.rhPlansDue(plans, a[0], a[1], a[2]), got, `${act} ${a}`); assert.deepEqual(plans, after); }
+  const c = R.rhNew("p", "ama", "2026-12-29"); R.rhSay(c, "Make it friendlier", "2026-12-29", true); R.rhEdits(c, " Dear Jean, you owe 95,000 RWF. "); assert.deepEqual(R.rhPrompt(c, "English"), V.edit[0]); R.rhWrite(c, "Dear Jean, kindly pay the 95,000 RWF. And 7,777 RWF more. ", "records", []); R.rhFinish(c, "records", "volt", "device", []); assert.deepEqual(JSON.parse(JSON.stringify(c.turns)), V.edit[1]);
+});
+test("the tone, learning, looking back at earlier chats and a marked part agree with the reference", () => {
+  for (const [a, got, words] of V.tones) { const w = R.rhWay(a[0], a[1], a[2], a[3]); assert.deepEqual(w, got); assert.equal(R.rhOwnWords(w.ok ? w.way : null, null, null, a[3]), words); }
+  for (const [q, usual, got] of V.backs) assert.deepEqual(R.rhLookBack(V.old, "ama", "Now", q, new Set(usual)), got);
+  const c = R.rhNew("p", "ama", "2026-12-29"); R.rhSay(c, "Shorter", "2026-12-29", true); R.rhEdits(c, "Dear Jean, please pay soon.", "please pay soon"); assert.deepEqual(R.rhPrompt(c, "English"), V.marked);
 });

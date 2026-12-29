@@ -3,7 +3,8 @@ import os, stat, sys, tempfile, unittest, urllib.error
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
-from services.rian_chat_runner import ChatModel  # noqa: E402
+from core import rian_chat  # noqa: E402
+from services.rian_chat_runner import ChatModel, answer  # noqa: E402
 from services.rian_program import STARTS, WITHIN_S, Program  # noqa: E402
 
 FAKE = """#!%s
@@ -42,6 +43,17 @@ class RianProgram(unittest.TestCase):
             said = f.read()
         self.assertIn('"--host", "127.0.0.1"', said); self.assertIn('"--cache-ram", "0"', said); self.assertNotIn(self.p.key, said)
         self.p.stop(); self.assertFalse(self.p.running()); self.assertEqual("off", self.p.watch()["why"])
+
+    def test_an_answer_that_grew_too_long_stops_after_its_last_whole_sentence_and_can_go_on(self):
+        class Long:                                                                                            # a model that reaches its longest answer once
+            cut, seen = False, []
+
+            def ask(self, prompt):
+                self.cut = not self.seen; self.seen.append(prompt); yield "Know your costs. And th" if self.cut else "Then buy little."
+        c, m = rian_chat.new_chat("c", "ama", "2026-12-29"), Long(); rian_chat.say(c, "tips", "2026-12-29", True)
+        r = answer(c, m, "ideas", "English", "volt", "device", own=rian_chat.own_words({"length": "short", "about": "I sell desks"}))
+        self.assertEqual(({"answered": True, "why": "cut"}, "stopped", "Know your costs."), (r, c["turns"][-1]["state"], c["turns"][-1]["text"])); self.assertIn("I sell desks", m.seen[0]["system"])
+        self.assertTrue(rian_chat.go_on(c)); answer(c, m, "ideas", "English", "volt", "device"); self.assertEqual("Know your costs. Then buy little.", c["turns"][-1]["text"])
 
     def test_after_a_crash_it_starts_again_with_a_new_key_but_not_for_ever(self):
         m = ChatModel(program=self.p); self.p.start(20); key = self.p.key

@@ -2,7 +2,7 @@
  *  counts, the meter, the owner's controls, the ceiling and the off switches; and the check of every figure before it is shown. Rules:
  *  catalog/rian-choice.v1.json; cases: contract/vectors/rian-choice.v1.json (python3 tools/rian_choice_vectors.py). */
 import { RIAN_CHOICE } from "./rianchoice.generated.js";
-import { riDigits, riFrac, riMarks, riNumber, riNumbersIn, riPercentsIn, riPlain, riSame, riShown, riSpaces, riUnclear, riWorkOut, riWrittenIn } from "./rian.js";
+import { riDigits, riFrac, riMarks, riNumber, riNumbersIn, riPercentsIn, riPlain, riSame, riShown, riSpaces, riUnclear, riUnsure, riWorkOut, riWrittenIn } from "./rian.js";
 import type { RiFrac } from "./rian.js";
 
 export type RcPlan = keyof typeof RIAN_CHOICE.plans;
@@ -67,10 +67,11 @@ export function rcMeter(m: RcMeter, plan: RcPlan, day: string): RcRow[] {
 // ---- every figure, before it is shown ----
 /** What a model wrote between the braces: a clean sum, or one with its thousands marks, its currency or its own result after "=" still in it. */
 function rcSumIn(text: string, known: Readonly<Record<string, RiFrac>>, allowed: readonly RiFrac[], decimal: string): { v: RiFrac; unit: string } | null {
-  text = riDigits(text); const clean = riWorkOut(text, known, allowed); if (clean) return { v: clean, unit: "" };
+  text = riDigits(text); const thousands = decimal === "," && /(?<![0-9.,])[1-9][0-9]{0,2}\.[0-9]{3}(?![0-9])/.test(text) || riUnsure(text, decimal).length > 0, clean = thousands ? null : riWorkOut(text, known, allowed); if (clean) return { v: clean, unit: "" };   // there 1.000 is a thousand, or nobody knows
+  const RS = /[$\u00a2-\u00a5\u058f\u060b\u09f2\u09f3\u0e3f\u17db\u20a0-\u20cf]|(?:[\u0621-\u064a]\.){1,2}[\u0621-\u064a]\.?/g; text = text.replace(/[\u200e\u200f\u061c\u2066-\u2069]/g, ""); const signs = (text.split("=")[0]!.match(RS) ?? []).map((x) => x.replace(/\.+$/, "")); text = text.replace(RS, " ");
   let t = text.split("=")[0]!.replace(/(?<=[0-9\s)])[xX×](?=[0-9\s(])/g, "*").replace(/÷/g, "/").replace(/[−–]/g, "-"); const W = /\p{L}+/gu;
-  const names = (t.replace(/F[0-9]+/g, " ").match(W) ?? []).filter((w) => w !== "up" && w !== "down"); if (new Set(names).size > 1) return null;
-  t = t.replace(W, (w) => (["up", "down", "F"].includes(w) ? w : " ")).replace(/[0-9](?:[0-9.,'’\u00a0\u202f ]*[0-9])?/g, (m) => { const n = riNumber(m, decimal); return n ? riPlain(n) : m; });
+  const names = (t.replace(/F[0-9]+/g, " ").match(W) ?? []).filter((w) => w !== "up" && w !== "down").concat(signs); if (new Set(names).size > 1) return null;   // two sorts of money are never added
+  t = t.replace(W, (w) => (["up", "down", "F"].includes(w) ? w : " ")).replace(/[0-9](?:[0-9.,'’\u00a0\u202f ]*[0-9])?/g, (m) => { const n = riNumber(m, decimal); return riUnclear(m, decimal) ? "?" : n ? riPlain(n) : m; });
   const v = riWorkOut(t.trim(), known, allowed); return v ? { v, unit: names[0] ?? "" } : null;
 }
 /** A worked-out figure written the way the sources write theirs: 1176000 as 1,176,000 beside 28,000. */
@@ -108,7 +109,7 @@ export function rcCheck(text: string, sources: readonly { name: string; text: st
     if (step) { const v = (r ?? rcSumIn(s, known, [...allowed, ...worked, ...parts, ...riNumbersIn(s, decimal)], decimal))?.v; if (v && riSame(v, last!)) return "\0"; }
     let how: string | null = s.split("=")[0]!.trim().replace(/\s+/g, " "); const alone = !r && mine.length && !/[^0-9.,'\u2019\u00a0\u202f ]/.test(how) ? riNumbersIn(how, decimal) : [];
     if (alone.length === 1) { how = rcFoundSum(alone[0]!, allowed, mine); if (how) r = { v: alone[0]!, unit: "" }; }   // only the result stands between the braces
-    if (!r) { bad = true; return ""; } given ||= yours(riNumbersIn(how!, alone.length ? "." : decimal)); worked.push(r.v); sums.push([how!, riShown(r.v).text]); return rcWritten(r.v, sources, decimal) + (r.unit ? " " + r.unit : "");
+    if (!r) { bad = true; return ""; } given ||= yours(riNumbersIn(how!, alone.length ? "." : decimal)); worked.push(r.v); sums.push([how!, riShown(r.v).text]); return rcWritten(r.v, sources, decimal) + (r.unit && !text.slice(0, at).trimEnd().endsWith(r.unit) && !text.slice(end).trimStart().startsWith(r.unit) ? " " + r.unit : "");
   }).replace(/\s*=\s*\0/g, "");
   const left = text.replace(SUM, " ").replace(/^\s*[0-9]{1,2}[.)]\s+/gm, "");
   const figures = riNumbersIn(left, decimal).map((v) => ({ value: riShown(v).text, from: [...stands.filter((s) => s.has.some((x) => riSame(x, v))).map((s) => s.name), ...(worked.some((x) => riSame(x, v)) ? ["sum"] : [])] }));

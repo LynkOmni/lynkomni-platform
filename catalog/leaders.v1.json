@@ -1264,7 +1264,9 @@
     "https://www.salesforce.com/blog/llm-data-masking/",
     "https://www.salesforce.com/blog/?p=112783",
     "https://www.salesforce.com/blog/?p=139033",
-    "https://dev.to/latentbreach/the-ai-attack-surface-salesforce-doesnt-want-you-to-think-about-3l47"
+    "https://dev.to/latentbreach/the-ai-attack-surface-salesforce-doesnt-want-you-to-think-about-3l47",
+    "https://help.openai.com/en/articles/9260256-chatgpt-capabilities-overview",
+    "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
    ],
    "gaps": [
     {
@@ -1364,6 +1366,65 @@
      "lynkomni": "Runs started from the Business app, the browser, a chat, a voice call or email, each allowing only its own kinds of tools; a chat never sends to many, a call reads, drafts and asks, email only reads and drafts, and every confirmation is given in the app or the browser",
      "built": true,
      "where": "catalog/agents.v1.json channels; agentlive.ts decide, confirm, approvePlan (v0.216.0)"
+    },
+    {
+     "id": "chat_answers",
+     "leader": "ChatGPT: answers with headings, lists, tables, code; edit in a canvas; charts",
+     "lynkomni": "Drawn without loading any picture or page; a text is changed in place with every earlier version kept; a chart is made only from the checked figures of the answer itself",
+     "built": true,
+     "where": "ts/src/rianrich.ts; ts/src/rianview.ts, core/rian_chat.py, ts/src/rianchat.ts"
+    },
+    {
+     "id": "chat_list",
+     "leader": "ChatGPT: pin, archive, search, delete and export chats; branch in a new chat; temporary chats",
+     "lynkomni": "The same, and a deleted chat is gone from every place at once, a download is ready at once, and a chat that was not kept can be kept after all",
+     "built": true,
+     "where": "ts/src/rianview.ts, core/rian_chat.py, ts/src/rianchat.ts"
+    },
+    {
+     "id": "chat_own",
+     "leader": "ChatGPT: custom instructions, memory, projects, own GPTs, a library of files",
+     "lynkomni": "How to answer, what is remembered (each line can be changed), projects and helpers with files; the person's words change how an answer sounds, never what is checked, and a card number is never kept",
+     "built": true,
+     "where": "ts/src/rianview.ts, core/rian_chat.py, ts/src/rianchat.ts"
+    },
+    {
+     "id": "chat_help",
+     "leader": "ChatGPT: quote a part, continue generating, suggested follow-ups, feedback, keyboard shortcuts",
+     "lynkomni": "A part is asked about, an answer goes on and counts once, every suggested question has a ready answer that costs nothing, and a reason for not helpful mends something at once with no name kept",
+     "built": true,
+     "where": "ts/src/rianview.ts, core/rian_chat.py, ts/src/rianchat.ts"
+    },
+    {
+     "id": "chat_tasks",
+     "leader": "ChatGPT: scheduled tasks",
+     "lynkomni": "A question is asked every day or week on the device itself; one from the records is worked out the moment it is opened, so it is never old. With LynkOmni closed it waits until it is opened (the online account changes that)",
+     "built": true,
+     "where": "ts/src/rianview.ts, core/rian_chat.py, ts/src/rianchat.ts"
+    },
+    {
+     "id": "chat_share",
+     "leader": "ChatGPT: share a chat or a project with a link",
+     "lynkomni": "Needs the online account",
+     "built": false,
+     "where": "",
+     "build_in": "14"
+    },
+    {
+     "id": "chat_pictures",
+     "leader": "ChatGPT: ask about any picture, make a picture",
+     "lynkomni": "A photo of a paper is read on the business's own computer; other pictures wait for a model that sees and is free to use",
+     "built": false,
+     "where": "",
+     "build_in": "14"
+    },
+    {
+     "id": "chat_web",
+     "leader": "ChatGPT: search the web with sources, long research",
+     "lynkomni": "Waits for the owner's word: it needs a search service, and LynkRian was to use no provider",
+     "built": false,
+     "where": "",
+     "build_in": "14"
     }
    ],
    "tasks_target": 20,
@@ -1390,7 +1451,7 @@
     "AST-19",
     "AST-20"
    ],
-   "status": "passed",
+   "status": "building",
    "compared": "2026-12-17",
    "standalone": "ts/test/johnny_ast01.test.ts: the first two tests use LynkAssist's agent engine alone (records in memory)",
    "joined": "ts/test/johnny_ast01.test.ts: the third test joins LynkCRM's records and LynkInv's quotes",
