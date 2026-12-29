@@ -26,4 +26,33 @@ curl "https://api.lynkomni.com/v1/sentry/alerts" \
   -H "Authorization: Bearer $LYNKOMNI_KEY"
 ```
 
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| after | GET /v1/sentry/alerts?after= |
+| only | GET /v1/sentry/alerts?only= |
+
+## sentry:alerts.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| alert | text | No |
+| level | text | No |
+| at | time | No |
+
+## sentry:incidents.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| kind | text | No |
+| level | text | No |
+| opened | time | No |
+| taken | yesno | No |
+| closed | time | Yes |
+| outcome | text | Yes |
+| alerts | whole | No |
+
 Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md

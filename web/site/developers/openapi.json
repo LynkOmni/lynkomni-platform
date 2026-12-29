@@ -92,7 +92,7 @@
    "name": "LynkGate"
   },
   {
-   "name": "LynkOps"
+   "name": "Own apps"
   },
   {
    "name": "Storefront"
@@ -3211,6 +3211,128 @@
    }
   },
   "/v1/crm/tasks": {
+   "get": {
+    "operationId": "crm_tasks_list",
+    "tags": [
+     "LynkCRM"
+    ],
+    "security": [
+     {
+      "key": [
+       "crm:tasks.read"
+      ]
+     }
+    ],
+    "parameters": [
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "after",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      },
+      "description": "A list shows 50 records at a time. To get the next ones, send the last record's number as after."
+     },
+     {
+      "name": "business",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "LynkOmni-Version",
+      "in": "header",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "2026-12-23"
+       ]
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "required": [
+          "records",
+          "next"
+         ],
+         "properties": {
+          "records": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "string"
+             },
+             "deal": {
+              "type": "string"
+             },
+             "due": {
+              "type": "string",
+              "format": "date"
+             },
+             "state": {
+              "type": "string"
+             },
+             "asked": {
+              "type": [
+               "string",
+               "null"
+              ]
+             },
+             "why": {
+              "type": [
+               "string",
+               "null"
+              ]
+             }
+            },
+            "required": [
+             "id",
+             "deal",
+             "due",
+             "state",
+             "asked",
+             "why"
+            ]
+           }
+          },
+          "next": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         }
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   },
    "post": {
     "operationId": "crm_tasks_make",
     "tags": [
@@ -3257,17 +3379,28 @@
       "application/json": {
        "schema": {
         "type": "object",
-        "minProperties": 1,
-        "maxProperties": 40,
-        "additionalProperties": {
-         "type": [
-          "string",
-          "integer",
-          "boolean",
-          "null"
-         ],
-         "description": "Money is a whole number in the smallest unit of its currency."
-        }
+        "properties": {
+         "deal": {
+          "type": "string"
+         },
+         "owner": {
+          "type": "string"
+         },
+         "due": {
+          "type": "string",
+          "format": "date"
+         },
+         "text": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "deal",
+         "owner",
+         "due",
+         "text"
+        ],
+        "additionalProperties": false
        }
       }
      }
@@ -3290,15 +3423,15 @@
    }
   },
   "/v1/crm/tasks/{record}": {
-   "patch": {
-    "operationId": "crm_tasks_change",
+   "get": {
+    "operationId": "crm_tasks_get",
     "tags": [
      "LynkCRM"
     ],
     "security": [
      {
       "key": [
-       "crm:tasks.write"
+       "crm:tasks.read"
       ]
      }
     ],
@@ -3307,6 +3440,20 @@
       "name": "record",
       "in": "path",
       "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
       "schema": {
        "type": "string"
       }
@@ -3329,34 +3476,48 @@
       }
      }
     ],
-    "requestBody": {
-     "required": true,
-     "content": {
-      "application/json": {
-       "schema": {
-        "type": "object",
-        "minProperties": 1,
-        "maxProperties": 40,
-        "additionalProperties": {
-         "type": [
-          "string",
-          "integer",
-          "boolean",
-          "null"
-         ],
-         "description": "Money is a whole number in the smallest unit of its currency."
-        }
-       }
-      }
-     }
-    },
     "responses": {
      "200": {
       "description": "OK",
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Record"
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "deal": {
+           "type": "string"
+          },
+          "due": {
+           "type": "string",
+           "format": "date"
+          },
+          "state": {
+           "type": "string"
+          },
+          "asked": {
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "why": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         },
+         "required": [
+          "id",
+          "deal",
+          "due",
+          "state",
+          "asked",
+          "why"
+         ]
         }
        }
       }
@@ -3944,6 +4105,139 @@
    }
   },
   "/v1/stock/transfers": {
+   "get": {
+    "operationId": "stock_transfers_list",
+    "tags": [
+     "LynkStock"
+    ],
+    "security": [
+     {
+      "key": [
+       "stock:transfers.read"
+      ]
+     }
+    ],
+    "parameters": [
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "after",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      },
+      "description": "A list shows 50 records at a time. To get the next ones, send the last record's number as after."
+     },
+     {
+      "name": "business",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "LynkOmni-Version",
+      "in": "header",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "2026-12-23"
+       ]
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "required": [
+          "records",
+          "next"
+         ],
+         "properties": {
+          "records": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "string"
+             },
+             "leaves_from": {
+              "type": "string"
+             },
+             "goes_to": {
+              "type": "string"
+             },
+             "day": {
+              "type": [
+               "string",
+               "null"
+              ],
+              "format": "date"
+             },
+             "items": {
+              "type": "integer"
+             },
+             "state": {
+              "type": "string"
+             },
+             "asked": {
+              "type": [
+               "string",
+               "null"
+              ]
+             },
+             "why": {
+              "type": [
+               "string",
+               "null"
+              ]
+             }
+            },
+            "required": [
+             "id",
+             "leaves_from",
+             "goes_to",
+             "day",
+             "items",
+             "state",
+             "asked",
+             "why"
+            ]
+           }
+          },
+          "next": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         }
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   },
    "post": {
     "operationId": "stock_transfers_make",
     "tags": [
@@ -3990,17 +4284,39 @@
       "application/json": {
        "schema": {
         "type": "object",
-        "minProperties": 1,
-        "maxProperties": 40,
-        "additionalProperties": {
-         "type": [
-          "string",
-          "integer",
-          "boolean",
-          "null"
-         ],
-         "description": "Money is a whole number in the smallest unit of its currency."
-        }
+        "properties": {
+         "leaves_from": {
+          "type": "string"
+         },
+         "goes_to": {
+          "type": "string"
+         },
+         "lines": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "item": {
+             "type": "string"
+            },
+            "quantity_thousandths": {
+             "type": "integer"
+            }
+           },
+           "required": [
+            "item",
+            "quantity_thousandths"
+           ],
+           "additionalProperties": false
+          }
+         }
+        },
+        "required": [
+         "leaves_from",
+         "goes_to",
+         "lines"
+        ],
+        "additionalProperties": false
        }
       }
      }
@@ -4023,15 +4339,15 @@
    }
   },
   "/v1/stock/transfers/{record}": {
-   "patch": {
-    "operationId": "stock_transfers_change",
+   "get": {
+    "operationId": "stock_transfers_get",
     "tags": [
      "LynkStock"
     ],
     "security": [
      {
       "key": [
-       "stock:transfers.write"
+       "stock:transfers.read"
       ]
      }
     ],
@@ -4040,6 +4356,20 @@
       "name": "record",
       "in": "path",
       "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
       "schema": {
        "type": "string"
       }
@@ -4062,34 +4392,59 @@
       }
      }
     ],
-    "requestBody": {
-     "required": true,
-     "content": {
-      "application/json": {
-       "schema": {
-        "type": "object",
-        "minProperties": 1,
-        "maxProperties": 40,
-        "additionalProperties": {
-         "type": [
-          "string",
-          "integer",
-          "boolean",
-          "null"
-         ],
-         "description": "Money is a whole number in the smallest unit of its currency."
-        }
-       }
-      }
-     }
-    },
     "responses": {
      "200": {
       "description": "OK",
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Record"
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "leaves_from": {
+           "type": "string"
+          },
+          "goes_to": {
+           "type": "string"
+          },
+          "day": {
+           "type": [
+            "string",
+            "null"
+           ],
+           "format": "date"
+          },
+          "items": {
+           "type": "integer"
+          },
+          "state": {
+           "type": "string"
+          },
+          "asked": {
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "why": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         },
+         "required": [
+          "id",
+          "leaves_from",
+          "goes_to",
+          "day",
+          "items",
+          "state",
+          "asked",
+          "why"
+         ]
         }
        }
       }
@@ -4147,95 +4502,19 @@
       "application/json": {
        "schema": {
         "type": "object",
-        "minProperties": 1,
-        "maxProperties": 40,
-        "additionalProperties": {
-         "type": [
-          "string",
-          "integer",
-          "boolean",
-          "null"
-         ],
-         "description": "Money is a whole number in the smallest unit of its currency."
-        }
-       }
-      }
-     }
-    },
-    "responses": {
-     "200": {
-      "description": "OK",
-      "content": {
-       "application/json": {
-        "schema": {
-         "$ref": "#/components/schemas/Record"
-        }
-       }
-      }
-     },
-     "default": {
-      "$ref": "#/components/responses/Problem"
-     }
-    }
-   }
-  },
-  "/v1/stock/reorders/{record}": {
-   "patch": {
-    "operationId": "stock_reorders_change",
-    "tags": [
-     "LynkStock"
-    ],
-    "security": [
-     {
-      "key": [
-       "stock:reorders.draft"
-      ]
-     }
-    ],
-    "parameters": [
-     {
-      "name": "record",
-      "in": "path",
-      "required": true,
-      "schema": {
-       "type": "string"
-      }
-     },
-     {
-      "name": "business",
-      "in": "query",
-      "schema": {
-       "type": "string"
-      }
-     },
-     {
-      "name": "LynkOmni-Version",
-      "in": "header",
-      "schema": {
-       "type": "string",
-       "enum": [
-        "2026-12-23"
-       ]
-      }
-     }
-    ],
-    "requestBody": {
-     "required": true,
-     "content": {
-      "application/json": {
-       "schema": {
-        "type": "object",
-        "minProperties": 1,
-        "maxProperties": 40,
-        "additionalProperties": {
-         "type": [
-          "string",
-          "integer",
-          "boolean",
-          "null"
-         ],
-         "description": "Money is a whole number in the smallest unit of its currency."
-        }
+        "properties": {
+         "at_or_below_thousandths": {
+          "type": "integer"
+         },
+         "up_to_thousandths": {
+          "type": "integer"
+         }
+        },
+        "required": [
+         "at_or_below_thousandths",
+         "up_to_thousandths"
+        ],
+        "additionalProperties": false
        }
       }
      }
@@ -4317,7 +4596,53 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Page"
+         "type": "object",
+         "required": [
+          "records",
+          "next"
+         ],
+         "properties": {
+          "records": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "string"
+             },
+             "points": {
+              "type": "integer"
+             },
+             "level": {
+              "type": [
+               "integer",
+               "null"
+              ]
+             },
+             "since": {
+              "type": "string",
+              "format": "date"
+             },
+             "vouchers": {
+              "type": "integer"
+             }
+            },
+            "required": [
+             "id",
+             "points",
+             "level",
+             "since",
+             "vouchers"
+            ]
+           }
+          },
+          "next": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         }
         }
        }
       }
@@ -4373,17 +4698,23 @@
       "application/json": {
        "schema": {
         "type": "object",
-        "minProperties": 1,
-        "maxProperties": 40,
-        "additionalProperties": {
-         "type": [
-          "string",
-          "integer",
-          "boolean",
-          "null"
-         ],
-         "description": "Money is a whole number in the smallest unit of its currency."
-        }
+        "properties": {
+         "member": {
+          "type": "string"
+         },
+         "sale": {
+          "type": "string"
+         },
+         "total_minor": {
+          "type": "integer"
+         }
+        },
+        "required": [
+         "member",
+         "sale",
+         "total_minor"
+        ],
+        "additionalProperties": false
        }
       }
      }
@@ -4465,7 +4796,35 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Record"
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "points": {
+           "type": "integer"
+          },
+          "level": {
+           "type": [
+            "integer",
+            "null"
+           ]
+          },
+          "since": {
+           "type": "string",
+           "format": "date"
+          },
+          "vouchers": {
+           "type": "integer"
+          }
+         },
+         "required": [
+          "id",
+          "points",
+          "level",
+          "since",
+          "vouchers"
+         ]
         }
        }
       }
@@ -4520,17 +4879,21 @@
       "application/json": {
        "schema": {
         "type": "object",
-        "minProperties": 1,
-        "maxProperties": 40,
-        "additionalProperties": {
-         "type": [
-          "string",
-          "integer",
-          "boolean",
-          "null"
-         ],
-         "description": "Money is a whole number in the smallest unit of its currency."
-        }
+        "properties": {
+         "sale": {
+          "type": "string"
+         },
+         "voucher": {
+          "type": "string"
+         },
+         "returned_minor": {
+          "type": "integer"
+         }
+        },
+        "required": [
+         "sale"
+        ],
+        "additionalProperties": false
        }
       }
      }
@@ -4812,7 +5175,73 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Page"
+         "type": "object",
+         "required": [
+          "records",
+          "next"
+         ],
+         "properties": {
+          "records": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "string"
+             },
+             "name": {
+              "type": "string"
+             },
+             "state": {
+              "type": "string"
+             },
+             "audience": {
+              "type": "string"
+             },
+             "sent": {
+              "type": [
+               "integer",
+               "null"
+              ]
+             },
+             "reached": {
+              "type": [
+               "integer",
+               "null"
+              ]
+             },
+             "launched": {
+              "type": [
+               "integer",
+               "null"
+              ]
+             },
+             "closed": {
+              "type": [
+               "integer",
+               "null"
+              ]
+             }
+            },
+            "required": [
+             "id",
+             "name",
+             "state",
+             "audience",
+             "sent",
+             "reached",
+             "launched",
+             "closed"
+            ]
+           }
+          },
+          "next": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         }
         }
        }
       }
@@ -4883,7 +5312,55 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Record"
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "name": {
+           "type": "string"
+          },
+          "state": {
+           "type": "string"
+          },
+          "audience": {
+           "type": "string"
+          },
+          "sent": {
+           "type": [
+            "integer",
+            "null"
+           ]
+          },
+          "reached": {
+           "type": [
+            "integer",
+            "null"
+           ]
+          },
+          "launched": {
+           "type": [
+            "integer",
+            "null"
+           ]
+          },
+          "closed": {
+           "type": [
+            "integer",
+            "null"
+           ]
+          }
+         },
+         "required": [
+          "id",
+          "name",
+          "state",
+          "audience",
+          "sent",
+          "reached",
+          "launched",
+          "closed"
+         ]
         }
        }
       }
@@ -4954,7 +5431,48 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Page"
+         "type": "object",
+         "required": [
+          "records",
+          "next"
+         ],
+         "properties": {
+          "records": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "string"
+             },
+             "name": {
+              "type": "string"
+             },
+             "kind": {
+              "type": "string"
+             },
+             "people": {
+              "type": [
+               "integer",
+               "null"
+              ]
+             }
+            },
+            "required": [
+             "id",
+             "name",
+             "kind",
+             "people"
+            ]
+           }
+          },
+          "next": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         }
         }
        }
       }
@@ -5025,7 +5543,30 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Record"
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "name": {
+           "type": "string"
+          },
+          "kind": {
+           "type": "string"
+          },
+          "people": {
+           "type": [
+            "integer",
+            "null"
+           ]
+          }
+         },
+         "required": [
+          "id",
+          "name",
+          "kind",
+          "people"
+         ]
         }
        }
       }
@@ -7810,7 +8351,72 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Page"
+         "type": "object",
+         "required": [
+          "records",
+          "next"
+         ],
+         "properties": {
+          "records": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "string"
+             },
+             "ref": {
+              "type": "string"
+             },
+             "kind": {
+              "type": "string"
+             },
+             "amount_minor": {
+              "type": "integer"
+             },
+             "currency": {
+              "type": "string"
+             },
+             "state": {
+              "type": "string"
+             },
+             "reason": {
+              "type": "string"
+             },
+             "tries": {
+              "type": "integer"
+             },
+             "next_at": {
+              "type": [
+               "integer",
+               "null"
+              ]
+             },
+             "opened_at": {
+              "type": "integer"
+             }
+            },
+            "required": [
+             "id",
+             "ref",
+             "kind",
+             "amount_minor",
+             "currency",
+             "state",
+             "reason",
+             "tries",
+             "next_at",
+             "opened_at"
+            ]
+           }
+          },
+          "next": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         }
         }
        }
       }
@@ -7958,7 +8564,54 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Record"
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "ref": {
+           "type": "string"
+          },
+          "kind": {
+           "type": "string"
+          },
+          "amount_minor": {
+           "type": "integer"
+          },
+          "currency": {
+           "type": "string"
+          },
+          "state": {
+           "type": "string"
+          },
+          "reason": {
+           "type": "string"
+          },
+          "tries": {
+           "type": "integer"
+          },
+          "next_at": {
+           "type": [
+            "integer",
+            "null"
+           ]
+          },
+          "opened_at": {
+           "type": "integer"
+          }
+         },
+         "required": [
+          "id",
+          "ref",
+          "kind",
+          "amount_minor",
+          "currency",
+          "state",
+          "reason",
+          "tries",
+          "next_at",
+          "opened_at"
+         ]
         }
        }
       }
@@ -9441,6 +10094,222 @@
     }
    }
   },
+  "/v1/developer/plans": {
+   "get": {
+    "operationId": "developer_plans_list",
+    "tags": [
+     "LynkDev"
+    ],
+    "security": [
+     {
+      "key": [
+       "developer:plans.read"
+      ]
+     }
+    ],
+    "parameters": [
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "after",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      },
+      "description": "A list shows 50 records at a time. To get the next ones, send the last record's number as after."
+     },
+     {
+      "name": "business",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "LynkOmni-Version",
+      "in": "header",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "2026-12-23"
+       ]
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "required": [
+          "records",
+          "next"
+         ],
+         "properties": {
+          "records": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "string"
+             },
+             "tier": {
+              "type": "string"
+             },
+             "every": {
+              "type": "string"
+             },
+             "normal_minor": {
+              "type": "integer"
+             },
+             "pay_minor": {
+              "type": "integer"
+             },
+             "currency": {
+              "type": "string"
+             }
+            },
+            "required": [
+             "id",
+             "tier",
+             "every",
+             "normal_minor",
+             "pay_minor",
+             "currency"
+            ]
+           }
+          },
+          "next": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         }
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/v1/developer/plans/{record}": {
+   "get": {
+    "operationId": "developer_plans_get",
+    "tags": [
+     "LynkDev"
+    ],
+    "security": [
+     {
+      "key": [
+       "developer:plans.read"
+      ]
+     }
+    ],
+    "parameters": [
+     {
+      "name": "record",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "business",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "LynkOmni-Version",
+      "in": "header",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "2026-12-23"
+       ]
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "tier": {
+           "type": "string"
+          },
+          "every": {
+           "type": "string"
+          },
+          "normal_minor": {
+           "type": "integer"
+          },
+          "pay_minor": {
+           "type": "integer"
+          },
+          "currency": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "id",
+          "tier",
+          "every",
+          "normal_minor",
+          "pay_minor",
+          "currency"
+         ]
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
   "/v1/bookings/availability": {
    "get": {
     "operationId": "bookings_availability_list",
@@ -9501,7 +10370,71 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Page"
+         "type": "object",
+         "required": [
+          "records",
+          "next"
+         ],
+         "properties": {
+          "records": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "string"
+             },
+             "name": {
+              "type": "string"
+             },
+             "kind": {
+              "type": "string"
+             },
+             "way": {
+              "type": "string"
+             },
+             "minutes": {
+              "type": [
+               "integer",
+               "null"
+              ]
+             },
+             "price_minor": {
+              "type": "integer"
+             },
+             "currency": {
+              "type": "string"
+             },
+             "place": {
+              "type": "string"
+             },
+             "times": {
+              "type": [
+               "array",
+               "null"
+              ]
+             }
+            },
+            "required": [
+             "id",
+             "name",
+             "kind",
+             "way",
+             "minutes",
+             "price_minor",
+             "currency",
+             "place",
+             "times"
+            ]
+           }
+          },
+          "next": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         }
         }
        }
       }
@@ -9572,7 +10505,53 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Record"
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "name": {
+           "type": "string"
+          },
+          "kind": {
+           "type": "string"
+          },
+          "way": {
+           "type": "string"
+          },
+          "minutes": {
+           "type": [
+            "integer",
+            "null"
+           ]
+          },
+          "price_minor": {
+           "type": "integer"
+          },
+          "currency": {
+           "type": "string"
+          },
+          "place": {
+           "type": "string"
+          },
+          "times": {
+           "type": [
+            "array",
+            "null"
+           ]
+          }
+         },
+         "required": [
+          "id",
+          "name",
+          "kind",
+          "way",
+          "minutes",
+          "price_minor",
+          "currency",
+          "place",
+          "times"
+         ]
         }
        }
       }
@@ -9630,17 +10609,27 @@
       "application/json": {
        "schema": {
         "type": "object",
-        "minProperties": 1,
-        "maxProperties": 40,
-        "additionalProperties": {
-         "type": [
-          "string",
-          "integer",
-          "boolean",
-          "null"
-         ],
-         "description": "Money is a whole number in the smallest unit of its currency."
-        }
+        "properties": {
+         "service": {
+          "type": "string"
+         },
+         "start": {
+          "type": "integer"
+         },
+         "guests": {
+          "type": "integer"
+         },
+         "customer": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "service",
+         "start",
+         "guests",
+         "customer"
+        ],
+        "additionalProperties": false
        }
       }
      }
@@ -9708,17 +10697,18 @@
       "application/json": {
        "schema": {
         "type": "object",
-        "minProperties": 1,
-        "maxProperties": 40,
-        "additionalProperties": {
-         "type": [
-          "string",
-          "integer",
-          "boolean",
-          "null"
-         ],
-         "description": "Money is a whole number in the smallest unit of its currency."
-        }
+        "properties": {
+         "state": {
+          "type": "string",
+          "enum": [
+           "cancelled"
+          ]
+         }
+        },
+        "required": [
+         "state"
+        ],
+        "additionalProperties": false
        }
       }
      }
@@ -10107,7 +11097,72 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Page"
+         "type": "object",
+         "required": [
+          "records",
+          "next"
+         ],
+         "properties": {
+          "records": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "string"
+             },
+             "service": {
+              "type": "string"
+             },
+             "country": {
+              "type": "string"
+             },
+             "state": {
+              "type": "string"
+             },
+             "amount_minor": {
+              "type": "integer"
+             },
+             "amount_currency": {
+              "type": "string"
+             },
+             "total_minor": {
+              "type": "integer"
+             },
+             "currency": {
+              "type": "string"
+             },
+             "made_at": {
+              "type": "integer"
+             },
+             "delivered_at": {
+              "type": [
+               "integer",
+               "null"
+              ]
+             }
+            },
+            "required": [
+             "id",
+             "service",
+             "country",
+             "state",
+             "amount_minor",
+             "amount_currency",
+             "total_minor",
+             "currency",
+             "made_at",
+             "delivered_at"
+            ]
+           }
+          },
+          "next": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         }
         }
        }
       }
@@ -10254,7 +11309,54 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Record"
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "service": {
+           "type": "string"
+          },
+          "country": {
+           "type": "string"
+          },
+          "state": {
+           "type": "string"
+          },
+          "amount_minor": {
+           "type": "integer"
+          },
+          "amount_currency": {
+           "type": "string"
+          },
+          "total_minor": {
+           "type": "integer"
+          },
+          "currency": {
+           "type": "string"
+          },
+          "made_at": {
+           "type": "integer"
+          },
+          "delivered_at": {
+           "type": [
+            "integer",
+            "null"
+           ]
+          }
+         },
+         "required": [
+          "id",
+          "service",
+          "country",
+          "state",
+          "amount_minor",
+          "amount_currency",
+          "total_minor",
+          "currency",
+          "made_at",
+          "delivered_at"
+         ]
         }
        }
       }
@@ -10325,7 +11427,53 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Page"
+         "type": "object",
+         "required": [
+          "records",
+          "next"
+         ],
+         "properties": {
+          "records": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "string"
+             },
+             "name": {
+              "type": "string"
+             },
+             "kind": {
+              "type": "string"
+             },
+             "given_out": {
+              "type": "boolean"
+             },
+             "service": {
+              "type": "string"
+             },
+             "unsafe": {
+              "type": "boolean"
+             }
+            },
+            "required": [
+             "id",
+             "name",
+             "kind",
+             "given_out",
+             "service",
+             "unsafe"
+            ]
+           }
+          },
+          "next": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         }
         }
        }
       }
@@ -10396,7 +11544,35 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Record"
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "name": {
+           "type": "string"
+          },
+          "kind": {
+           "type": "string"
+          },
+          "given_out": {
+           "type": "boolean"
+          },
+          "service": {
+           "type": "string"
+          },
+          "unsafe": {
+           "type": "boolean"
+          }
+         },
+         "required": [
+          "id",
+          "name",
+          "kind",
+          "given_out",
+          "service",
+          "unsafe"
+         ]
         }
        }
       }
@@ -10467,7 +11643,61 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Page"
+         "type": "object",
+         "required": [
+          "records",
+          "next"
+         ],
+         "properties": {
+          "records": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "string"
+             },
+             "unit": {
+              "type": "string"
+             },
+             "start": {
+              "type": "integer"
+             },
+             "end": {
+              "type": "integer"
+             },
+             "distance_m": {
+              "type": "integer"
+             },
+             "duration_s": {
+              "type": "integer"
+             },
+             "stops": {
+              "type": "integer"
+             },
+             "gaps": {
+              "type": "integer"
+             }
+            },
+            "required": [
+             "id",
+             "unit",
+             "start",
+             "end",
+             "distance_m",
+             "duration_s",
+             "stops",
+             "gaps"
+            ]
+           }
+          },
+          "next": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         }
         }
        }
       }
@@ -10538,7 +11768,43 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Record"
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "unit": {
+           "type": "string"
+          },
+          "start": {
+           "type": "integer"
+          },
+          "end": {
+           "type": "integer"
+          },
+          "distance_m": {
+           "type": "integer"
+          },
+          "duration_s": {
+           "type": "integer"
+          },
+          "stops": {
+           "type": "integer"
+          },
+          "gaps": {
+           "type": "integer"
+          }
+         },
+         "required": [
+          "id",
+          "unit",
+          "start",
+          "end",
+          "distance_m",
+          "duration_s",
+          "stops",
+          "gaps"
+         ]
         }
        }
       }
@@ -11177,7 +12443,44 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Page"
+         "type": "object",
+         "required": [
+          "records",
+          "next"
+         ],
+         "properties": {
+          "records": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "string"
+             },
+             "name": {
+              "type": "string"
+             },
+             "capacity": {
+              "type": [
+               "integer",
+               "null"
+              ]
+             }
+            },
+            "required": [
+             "id",
+             "name",
+             "capacity"
+            ]
+           }
+          },
+          "next": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         }
         }
        }
       }
@@ -11248,7 +12551,26 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Record"
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "name": {
+           "type": "string"
+          },
+          "capacity": {
+           "type": [
+            "integer",
+            "null"
+           ]
+          }
+         },
+         "required": [
+          "id",
+          "name",
+          "capacity"
+         ]
         }
        }
       }
@@ -11319,7 +12641,75 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Page"
+         "type": "object",
+         "required": [
+          "records",
+          "next"
+         ],
+         "properties": {
+          "records": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "string"
+             },
+             "vessel": {
+              "type": "string"
+             },
+             "ref": {
+              "type": "string"
+             },
+             "state": {
+              "type": "string"
+             },
+             "leave": {
+              "type": "integer"
+             },
+             "deadline": {
+              "type": "integer"
+             },
+             "left": {
+              "type": [
+               "integer",
+               "null"
+              ]
+             },
+             "ended": {
+              "type": [
+               "integer",
+               "null"
+              ]
+             },
+             "calls": {
+              "type": "array"
+             },
+             "late": {
+              "type": "boolean"
+             }
+            },
+            "required": [
+             "id",
+             "vessel",
+             "ref",
+             "state",
+             "leave",
+             "deadline",
+             "left",
+             "ended",
+             "calls",
+             "late"
+            ]
+           }
+          },
+          "next": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         }
         }
        }
       }
@@ -11390,7 +12780,57 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Record"
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "vessel": {
+           "type": "string"
+          },
+          "ref": {
+           "type": "string"
+          },
+          "state": {
+           "type": "string"
+          },
+          "leave": {
+           "type": "integer"
+          },
+          "deadline": {
+           "type": "integer"
+          },
+          "left": {
+           "type": [
+            "integer",
+            "null"
+           ]
+          },
+          "ended": {
+           "type": [
+            "integer",
+            "null"
+           ]
+          },
+          "calls": {
+           "type": "array"
+          },
+          "late": {
+           "type": "boolean"
+          }
+         },
+         "required": [
+          "id",
+          "vessel",
+          "ref",
+          "state",
+          "leave",
+          "deadline",
+          "left",
+          "ended",
+          "calls",
+          "late"
+         ]
         }
        }
       }
@@ -11887,7 +13327,49 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Page"
+         "type": "object",
+         "required": [
+          "records",
+          "next"
+         ],
+         "properties": {
+          "records": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "string"
+             },
+             "name": {
+              "type": "string"
+             },
+             "kind": {
+              "type": "string"
+             },
+             "airframe_s": {
+              "type": "integer"
+             },
+             "landings": {
+              "type": "integer"
+             }
+            },
+            "required": [
+             "id",
+             "name",
+             "kind",
+             "airframe_s",
+             "landings"
+            ]
+           }
+          },
+          "next": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         }
         }
        }
       }
@@ -11958,7 +13440,31 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Record"
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "name": {
+           "type": "string"
+          },
+          "kind": {
+           "type": "string"
+          },
+          "airframe_s": {
+           "type": "integer"
+          },
+          "landings": {
+           "type": "integer"
+          }
+         },
+         "required": [
+          "id",
+          "name",
+          "kind",
+          "airframe_s",
+          "landings"
+         ]
         }
        }
       }
@@ -12029,7 +13535,79 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Page"
+         "type": "object",
+         "required": [
+          "records",
+          "next"
+         ],
+         "properties": {
+          "records": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "string"
+             },
+             "aircraft": {
+              "type": "string"
+             },
+             "ref": {
+              "type": "string"
+             },
+             "leaves_from": {
+              "type": "string"
+             },
+             "goes_to": {
+              "type": "string"
+             },
+             "state": {
+              "type": "string"
+             },
+             "leave": {
+              "type": "integer"
+             },
+             "deadline": {
+              "type": "integer"
+             },
+             "took_off": {
+              "type": [
+               "integer",
+               "null"
+              ]
+             },
+             "landed": {
+              "type": [
+               "integer",
+               "null"
+              ]
+             },
+             "late": {
+              "type": "boolean"
+             }
+            },
+            "required": [
+             "id",
+             "aircraft",
+             "ref",
+             "leaves_from",
+             "goes_to",
+             "state",
+             "leave",
+             "deadline",
+             "took_off",
+             "landed",
+             "late"
+            ]
+           }
+          },
+          "next": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         }
         }
        }
       }
@@ -12100,7 +13678,61 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Record"
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "aircraft": {
+           "type": "string"
+          },
+          "ref": {
+           "type": "string"
+          },
+          "leaves_from": {
+           "type": "string"
+          },
+          "goes_to": {
+           "type": "string"
+          },
+          "state": {
+           "type": "string"
+          },
+          "leave": {
+           "type": "integer"
+          },
+          "deadline": {
+           "type": "integer"
+          },
+          "took_off": {
+           "type": [
+            "integer",
+            "null"
+           ]
+          },
+          "landed": {
+           "type": [
+            "integer",
+            "null"
+           ]
+          },
+          "late": {
+           "type": "boolean"
+          }
+         },
+         "required": [
+          "id",
+          "aircraft",
+          "ref",
+          "leaves_from",
+          "goes_to",
+          "state",
+          "leave",
+          "deadline",
+          "took_off",
+          "landed",
+          "late"
+         ]
         }
        }
       }
@@ -13774,7 +15406,88 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Page"
+         "type": "object",
+         "required": [
+          "records",
+          "next"
+         ],
+         "properties": {
+          "records": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "string"
+             },
+             "ref": {
+              "type": "string"
+             },
+             "pieces": {
+              "type": "integer"
+             },
+             "delivered": {
+              "type": "integer"
+             },
+             "step": {
+              "type": "string"
+             },
+             "arrive": {
+              "type": [
+               "integer",
+               "null"
+              ]
+             },
+             "early": {
+              "type": [
+               "integer",
+               "null"
+              ]
+             },
+             "late": {
+              "type": [
+               "integer",
+               "null"
+              ]
+             },
+             "problems_open": {
+              "type": "array"
+             },
+             "asked": {
+              "type": [
+               "string",
+               "null"
+              ]
+             },
+             "why": {
+              "type": [
+               "string",
+               "null"
+              ]
+             }
+            },
+            "required": [
+             "id",
+             "ref",
+             "pieces",
+             "delivered",
+             "step",
+             "arrive",
+             "early",
+             "late",
+             "problems_open",
+             "asked",
+             "why"
+            ]
+           }
+          },
+          "next": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         }
         }
        }
       }
@@ -13830,17 +15543,66 @@
       "application/json": {
        "schema": {
         "type": "object",
-        "minProperties": 1,
-        "maxProperties": 40,
-        "additionalProperties": {
-         "type": [
-          "string",
-          "integer",
-          "boolean",
-          "null"
-         ],
-         "description": "Money is a whole number in the smallest unit of its currency."
-        }
+        "properties": {
+         "ref": {
+          "type": "string"
+         },
+         "weights_g": {
+          "type": "array"
+         },
+         "legs": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "mode": {
+             "type": "string"
+            },
+            "carrier": {
+             "type": "string"
+            },
+            "leaves_from": {
+             "type": "string"
+            },
+            "goes_to": {
+             "type": "string"
+            },
+            "leave": {
+             "type": "integer"
+            },
+            "arrive": {
+             "type": "integer"
+            },
+            "cost_minor": {
+             "type": "integer"
+            },
+            "currency": {
+             "type": "string"
+            }
+           },
+           "required": [
+            "mode",
+            "carrier",
+            "leaves_from",
+            "goes_to",
+            "leave",
+            "arrive",
+            "cost_minor",
+            "currency"
+           ],
+           "additionalProperties": false
+          }
+         },
+         "promised": {
+          "type": "integer"
+         }
+        },
+        "required": [
+         "ref",
+         "weights_g",
+         "legs"
+        ],
+        "additionalProperties": false
        }
       }
      }
@@ -13922,83 +15684,70 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Record"
-        }
-       }
-      }
-     },
-     "default": {
-      "$ref": "#/components/responses/Problem"
-     }
-    }
-   },
-   "patch": {
-    "operationId": "trace_shipments_change",
-    "tags": [
-     "LynkTrace"
-    ],
-    "security": [
-     {
-      "key": [
-       "trace:shipments.write"
-      ]
-     }
-    ],
-    "parameters": [
-     {
-      "name": "record",
-      "in": "path",
-      "required": true,
-      "schema": {
-       "type": "string"
-      }
-     },
-     {
-      "name": "business",
-      "in": "query",
-      "schema": {
-       "type": "string"
-      }
-     },
-     {
-      "name": "LynkOmni-Version",
-      "in": "header",
-      "schema": {
-       "type": "string",
-       "enum": [
-        "2026-12-23"
-       ]
-      }
-     }
-    ],
-    "requestBody": {
-     "required": true,
-     "content": {
-      "application/json": {
-       "schema": {
-        "type": "object",
-        "minProperties": 1,
-        "maxProperties": 40,
-        "additionalProperties": {
-         "type": [
-          "string",
-          "integer",
-          "boolean",
-          "null"
-         ],
-         "description": "Money is a whole number in the smallest unit of its currency."
-        }
-       }
-      }
-     }
-    },
-    "responses": {
-     "200": {
-      "description": "OK",
-      "content": {
-       "application/json": {
-        "schema": {
-         "$ref": "#/components/schemas/Record"
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "ref": {
+           "type": "string"
+          },
+          "pieces": {
+           "type": "integer"
+          },
+          "delivered": {
+           "type": "integer"
+          },
+          "step": {
+           "type": "string"
+          },
+          "arrive": {
+           "type": [
+            "integer",
+            "null"
+           ]
+          },
+          "early": {
+           "type": [
+            "integer",
+            "null"
+           ]
+          },
+          "late": {
+           "type": [
+            "integer",
+            "null"
+           ]
+          },
+          "problems_open": {
+           "type": "array"
+          },
+          "asked": {
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "why": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         },
+         "required": [
+          "id",
+          "ref",
+          "pieces",
+          "delivered",
+          "step",
+          "arrive",
+          "early",
+          "late",
+          "problems_open",
+          "asked",
+          "why"
+         ]
         }
        }
       }
@@ -14069,7 +15818,45 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Page"
+         "type": "object",
+         "required": [
+          "records",
+          "next"
+         ],
+         "properties": {
+          "records": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "string"
+             },
+             "hand_overs": {
+              "type": "array"
+             },
+             "gaps": {
+              "type": "integer"
+             },
+             "sealed": {
+              "type": "boolean"
+             }
+            },
+            "required": [
+             "id",
+             "hand_overs",
+             "gaps",
+             "sealed"
+            ]
+           }
+          },
+          "next": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         }
         }
        }
       }
@@ -14140,7 +15927,27 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Record"
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "hand_overs": {
+           "type": "array"
+          },
+          "gaps": {
+           "type": "integer"
+          },
+          "sealed": {
+           "type": "boolean"
+          }
+         },
+         "required": [
+          "id",
+          "hand_overs",
+          "gaps",
+          "sealed"
+         ]
         }
        }
       }
@@ -14652,7 +16459,56 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Page"
+         "type": "object",
+         "required": [
+          "records",
+          "next"
+         ],
+         "properties": {
+          "records": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "string"
+             },
+             "name": {
+              "type": "string"
+             },
+             "kind": {
+              "type": "string"
+             },
+             "watched": {
+              "type": "boolean"
+             },
+             "stolen": {
+              "type": "boolean"
+             },
+             "stolen_since": {
+              "type": [
+               "integer",
+               "null"
+              ]
+             }
+            },
+            "required": [
+             "id",
+             "name",
+             "kind",
+             "watched",
+             "stolen",
+             "stolen_since"
+            ]
+           }
+          },
+          "next": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         }
         }
        }
       }
@@ -14723,7 +16579,38 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Record"
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "name": {
+           "type": "string"
+          },
+          "kind": {
+           "type": "string"
+          },
+          "watched": {
+           "type": "boolean"
+          },
+          "stolen": {
+           "type": "boolean"
+          },
+          "stolen_since": {
+           "type": [
+            "integer",
+            "null"
+           ]
+          }
+         },
+         "required": [
+          "id",
+          "name",
+          "kind",
+          "watched",
+          "stolen",
+          "stolen_since"
+         ]
         }
        }
       }
@@ -14794,7 +16681,58 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Page"
+         "type": "object",
+         "required": [
+          "records",
+          "next"
+         ],
+         "properties": {
+          "records": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "string"
+             },
+             "moved_m": {
+              "type": [
+               "integer",
+               "null"
+              ]
+             },
+             "from_minute": {
+              "type": [
+               "integer",
+               "null"
+              ]
+             },
+             "to_minute": {
+              "type": [
+               "integer",
+               "null"
+              ]
+             },
+             "has_zone": {
+              "type": "boolean"
+             }
+            },
+            "required": [
+             "id",
+             "moved_m",
+             "from_minute",
+             "to_minute",
+             "has_zone"
+            ]
+           }
+          },
+          "next": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         }
         }
        }
       }
@@ -14865,7 +16803,40 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Record"
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "moved_m": {
+           "type": [
+            "integer",
+            "null"
+           ]
+          },
+          "from_minute": {
+           "type": [
+            "integer",
+            "null"
+           ]
+          },
+          "to_minute": {
+           "type": [
+            "integer",
+            "null"
+           ]
+          },
+          "has_zone": {
+           "type": "boolean"
+          }
+         },
+         "required": [
+          "id",
+          "moved_m",
+          "from_minute",
+          "to_minute",
+          "has_zone"
+         ]
         }
        }
       }
@@ -15220,7 +17191,67 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Page"
+         "type": "object",
+         "required": [
+          "records",
+          "next"
+         ],
+         "properties": {
+          "records": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "string"
+             },
+             "kind": {
+              "type": "string"
+             },
+             "level": {
+              "type": "string"
+             },
+             "opened": {
+              "type": "integer"
+             },
+             "taken": {
+              "type": "boolean"
+             },
+             "closed": {
+              "type": [
+               "integer",
+               "null"
+              ]
+             },
+             "outcome": {
+              "type": [
+               "string",
+               "null"
+              ]
+             },
+             "alerts": {
+              "type": "integer"
+             }
+            },
+            "required": [
+             "id",
+             "kind",
+             "level",
+             "opened",
+             "taken",
+             "closed",
+             "outcome",
+             "alerts"
+            ]
+           }
+          },
+          "next": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         }
         }
        }
       }
@@ -15291,7 +17322,49 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Record"
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "kind": {
+           "type": "string"
+          },
+          "level": {
+           "type": "string"
+          },
+          "opened": {
+           "type": "integer"
+          },
+          "taken": {
+           "type": "boolean"
+          },
+          "closed": {
+           "type": [
+            "integer",
+            "null"
+           ]
+          },
+          "outcome": {
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "alerts": {
+           "type": "integer"
+          }
+         },
+         "required": [
+          "id",
+          "kind",
+          "level",
+          "opened",
+          "taken",
+          "closed",
+          "outcome",
+          "alerts"
+         ]
         }
        }
       }
@@ -15362,7 +17435,57 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Page"
+         "type": "object",
+         "required": [
+          "records",
+          "next"
+         ],
+         "properties": {
+          "records": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "string"
+             },
+             "site": {
+              "type": "string"
+             },
+             "name": {
+              "type": "string"
+             },
+             "place": {
+              "type": "string"
+             },
+             "state": {
+              "type": "string"
+             },
+             "since": {
+              "type": "integer"
+             },
+             "off": {
+              "type": "boolean"
+             }
+            },
+            "required": [
+             "id",
+             "site",
+             "name",
+             "place",
+             "state",
+             "since",
+             "off"
+            ]
+           }
+          },
+          "next": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         }
         }
        }
       }
@@ -15433,7 +17556,39 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Record"
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "site": {
+           "type": "string"
+          },
+          "name": {
+           "type": "string"
+          },
+          "place": {
+           "type": "string"
+          },
+          "state": {
+           "type": "string"
+          },
+          "since": {
+           "type": "integer"
+          },
+          "off": {
+           "type": "boolean"
+          }
+         },
+         "required": [
+          "id",
+          "site",
+          "name",
+          "place",
+          "state",
+          "since",
+          "off"
+         ]
         }
        }
       }
@@ -15504,7 +17659,53 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Page"
+         "type": "object",
+         "required": [
+          "records",
+          "next"
+         ],
+         "properties": {
+          "records": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "string"
+             },
+             "camera": {
+              "type": "string"
+             },
+             "start": {
+              "type": "integer"
+             },
+             "end": {
+              "type": "integer"
+             },
+             "size": {
+              "type": "integer"
+             },
+             "sha256": {
+              "type": "string"
+             }
+            },
+            "required": [
+             "id",
+             "camera",
+             "start",
+             "end",
+             "size",
+             "sha256"
+            ]
+           }
+          },
+          "next": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         }
         }
        }
       }
@@ -15575,7 +17776,35 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Record"
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "camera": {
+           "type": "string"
+          },
+          "start": {
+           "type": "integer"
+          },
+          "end": {
+           "type": "integer"
+          },
+          "size": {
+           "type": "integer"
+          },
+          "sha256": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "id",
+          "camera",
+          "start",
+          "end",
+          "size",
+          "sha256"
+         ]
         }
        }
       }
@@ -15788,7 +18017,61 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Page"
+         "type": "object",
+         "required": [
+          "records",
+          "next"
+         ],
+         "properties": {
+          "records": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "string"
+             },
+             "site": {
+              "type": "string"
+             },
+             "name": {
+              "type": "string"
+             },
+             "way": {
+              "type": "string"
+             },
+             "turns": {
+              "type": "boolean"
+             },
+             "on_foot": {
+              "type": "boolean"
+             },
+             "shut": {
+              "type": "boolean"
+             },
+             "urgent": {
+              "type": "boolean"
+             }
+            },
+            "required": [
+             "id",
+             "site",
+             "name",
+             "way",
+             "turns",
+             "on_foot",
+             "shut",
+             "urgent"
+            ]
+           }
+          },
+          "next": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         }
         }
        }
       }
@@ -15859,7 +18142,43 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Record"
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "site": {
+           "type": "string"
+          },
+          "name": {
+           "type": "string"
+          },
+          "way": {
+           "type": "string"
+          },
+          "turns": {
+           "type": "boolean"
+          },
+          "on_foot": {
+           "type": "boolean"
+          },
+          "shut": {
+           "type": "boolean"
+          },
+          "urgent": {
+           "type": "boolean"
+          }
+         },
+         "required": [
+          "id",
+          "site",
+          "name",
+          "way",
+          "turns",
+          "on_foot",
+          "shut",
+          "urgent"
+         ]
         }
        }
       }
@@ -15930,7 +18249,73 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Page"
+         "type": "object",
+         "required": [
+          "records",
+          "next"
+         ],
+         "properties": {
+          "records": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "string"
+             },
+             "lane": {
+              "type": "string"
+             },
+             "site": {
+              "type": "string"
+             },
+             "way": {
+              "type": "string"
+             },
+             "at": {
+              "type": "integer"
+             },
+             "how": {
+              "type": "string"
+             },
+             "kind": {
+              "type": "string"
+             },
+             "flags": {
+              "type": "array"
+             },
+             "price_minor": {
+              "type": "integer"
+             },
+             "paid_minor": {
+              "type": "integer"
+             },
+             "currency": {
+              "type": "string"
+             }
+            },
+            "required": [
+             "id",
+             "lane",
+             "site",
+             "way",
+             "at",
+             "how",
+             "kind",
+             "flags",
+             "price_minor",
+             "paid_minor",
+             "currency"
+            ]
+           }
+          },
+          "next": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         }
         }
        }
       }
@@ -16001,7 +18386,55 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Record"
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "lane": {
+           "type": "string"
+          },
+          "site": {
+           "type": "string"
+          },
+          "way": {
+           "type": "string"
+          },
+          "at": {
+           "type": "integer"
+          },
+          "how": {
+           "type": "string"
+          },
+          "kind": {
+           "type": "string"
+          },
+          "flags": {
+           "type": "array"
+          },
+          "price_minor": {
+           "type": "integer"
+          },
+          "paid_minor": {
+           "type": "integer"
+          },
+          "currency": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "id",
+          "lane",
+          "site",
+          "way",
+          "at",
+          "how",
+          "kind",
+          "flags",
+          "price_minor",
+          "paid_minor",
+          "currency"
+         ]
         }
        }
       }
@@ -16059,17 +18492,40 @@
       "application/json": {
        "schema": {
         "type": "object",
-        "minProperties": 1,
-        "maxProperties": 40,
-        "additionalProperties": {
-         "type": [
-          "string",
-          "integer",
-          "boolean",
-          "null"
-         ],
-         "description": "Money is a whole number in the smallest unit of its currency."
-        }
+        "properties": {
+         "kind": {
+          "type": "string",
+          "enum": [
+           "visitor",
+           "delivery",
+           "taxi",
+           "day"
+          ]
+         },
+         "site": {
+          "type": "string"
+         },
+         "label": {
+          "type": "string"
+         },
+         "starts": {
+          "type": "integer"
+         },
+         "until": {
+          "type": "integer"
+         },
+         "entries": {
+          "type": "integer"
+         }
+        },
+        "required": [
+         "kind",
+         "site",
+         "label",
+         "starts",
+         "until"
+        ],
+        "additionalProperties": false
        }
       }
      }
@@ -16149,7 +18605,78 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Page"
+         "type": "object",
+         "required": [
+          "records",
+          "next"
+         ],
+         "properties": {
+          "records": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "string"
+             },
+             "kind": {
+              "type": "string"
+             },
+             "site": {
+              "type": "string"
+             },
+             "starts": {
+              "type": "integer"
+             },
+             "until": {
+              "type": "integer"
+             },
+             "entries": {
+              "type": [
+               "integer",
+               "null"
+              ]
+             },
+             "used": {
+              "type": "integer"
+             },
+             "state": {
+              "type": "string"
+             },
+             "asked": {
+              "type": [
+               "string",
+               "null"
+              ]
+             },
+             "why": {
+              "type": [
+               "string",
+               "null"
+              ]
+             }
+            },
+            "required": [
+             "id",
+             "kind",
+             "site",
+             "starts",
+             "until",
+             "entries",
+             "used",
+             "state",
+             "asked",
+             "why"
+            ]
+           }
+          },
+          "next": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         }
         }
        }
       }
@@ -16161,82 +18688,6 @@
    }
   },
   "/v1/gate/passes/{record}": {
-   "patch": {
-    "operationId": "gate_passes_change",
-    "tags": [
-     "LynkGate"
-    ],
-    "security": [
-     {
-      "key": [
-       "gate:passes.write"
-      ]
-     }
-    ],
-    "parameters": [
-     {
-      "name": "record",
-      "in": "path",
-      "required": true,
-      "schema": {
-       "type": "string"
-      }
-     },
-     {
-      "name": "business",
-      "in": "query",
-      "schema": {
-       "type": "string"
-      }
-     },
-     {
-      "name": "LynkOmni-Version",
-      "in": "header",
-      "schema": {
-       "type": "string",
-       "enum": [
-        "2026-12-23"
-       ]
-      }
-     }
-    ],
-    "requestBody": {
-     "required": true,
-     "content": {
-      "application/json": {
-       "schema": {
-        "type": "object",
-        "minProperties": 1,
-        "maxProperties": 40,
-        "additionalProperties": {
-         "type": [
-          "string",
-          "integer",
-          "boolean",
-          "null"
-         ],
-         "description": "Money is a whole number in the smallest unit of its currency."
-        }
-       }
-      }
-     }
-    },
-    "responses": {
-     "200": {
-      "description": "OK",
-      "content": {
-       "application/json": {
-        "schema": {
-         "$ref": "#/components/schemas/Record"
-        }
-       }
-      }
-     },
-     "default": {
-      "$ref": "#/components/responses/Problem"
-     }
-    }
-   },
    "get": {
     "operationId": "gate_passes_get",
     "tags": [
@@ -16296,7 +18747,60 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Record"
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "kind": {
+           "type": "string"
+          },
+          "site": {
+           "type": "string"
+          },
+          "starts": {
+           "type": "integer"
+          },
+          "until": {
+           "type": "integer"
+          },
+          "entries": {
+           "type": [
+            "integer",
+            "null"
+           ]
+          },
+          "used": {
+           "type": "integer"
+          },
+          "state": {
+           "type": "string"
+          },
+          "asked": {
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "why": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         },
+         "required": [
+          "id",
+          "kind",
+          "site",
+          "starts",
+          "until",
+          "entries",
+          "used",
+          "state",
+          "asked",
+          "why"
+         ]
         }
        }
       }
@@ -16311,7 +18815,7 @@
    "get": {
     "operationId": "ops_apps_list",
     "tags": [
-     "LynkOps"
+     "Own apps"
     ],
     "security": [
      {
@@ -16447,7 +18951,7 @@
    "get": {
     "operationId": "ops_apps_get",
     "tags": [
-     "LynkOps"
+     "Own apps"
     ],
     "security": [
      {
@@ -16565,7 +19069,7 @@
    "get": {
     "operationId": "ops_records_list",
     "tags": [
-     "LynkOps"
+     "Own apps"
     ],
     "security": [
      {
@@ -16695,7 +19199,7 @@
    "post": {
     "operationId": "ops_records_make",
     "tags": [
-     "LynkOps"
+     "Own apps"
     ],
     "security": [
      {
@@ -16780,7 +19284,7 @@
    "get": {
     "operationId": "ops_records_get",
     "tags": [
-     "LynkOps"
+     "Own apps"
     ],
     "security": [
      {
@@ -16892,7 +19396,7 @@
    "patch": {
     "operationId": "ops_records_change",
     "tags": [
-     "LynkOps"
+     "Own apps"
     ],
     "security": [
      {
@@ -18478,6 +20982,474 @@
           "listings",
           "answer_by"
          ]
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/v1/storefront/deliveries": {
+   "get": {
+    "operationId": "storefront_deliveries_list",
+    "tags": [
+     "Storefront"
+    ],
+    "security": [
+     {
+      "key": [
+       "storefront:deliveries.read"
+      ]
+     }
+    ],
+    "parameters": [
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "after",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      },
+      "description": "A list shows 50 records at a time. To get the next ones, send the last record's number as after."
+     },
+     {
+      "name": "business",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "LynkOmni-Version",
+      "in": "header",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "2026-12-23"
+       ]
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "required": [
+          "records",
+          "next"
+         ],
+         "properties": {
+          "records": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "string"
+             },
+             "state": {
+              "type": "string"
+             },
+             "ready": {
+              "type": "boolean"
+             },
+             "shop": {
+              "type": "string"
+             },
+             "items": {
+              "type": "integer"
+             },
+             "fee_minor": {
+              "type": "integer"
+             },
+             "share_minor": {
+              "type": "integer"
+             },
+             "cash_minor": {
+              "type": "integer"
+             },
+             "currency": {
+              "type": "string"
+             },
+             "rider": {
+              "type": [
+               "string",
+               "null"
+              ]
+             },
+             "arrives_at": {
+              "type": [
+               "integer",
+               "null"
+              ]
+             },
+             "reason": {
+              "type": [
+               "string",
+               "null"
+              ]
+             },
+             "made_at": {
+              "type": "integer"
+             },
+             "changed_at": {
+              "type": "integer"
+             }
+            },
+            "required": [
+             "id",
+             "state",
+             "ready",
+             "shop",
+             "items",
+             "fee_minor",
+             "share_minor",
+             "cash_minor",
+             "currency",
+             "rider",
+             "arrives_at",
+             "reason",
+             "made_at",
+             "changed_at"
+            ]
+           }
+          },
+          "next": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         }
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   },
+   "post": {
+    "operationId": "storefront_deliveries_make",
+    "tags": [
+     "Storefront"
+    ],
+    "security": [
+     {
+      "key": [
+       "storefront:deliveries.write"
+      ]
+     }
+    ],
+    "parameters": [
+     {
+      "name": "business",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "Idempotency-Key",
+      "in": "header",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "maxLength": 200
+      }
+     },
+     {
+      "name": "LynkOmni-Version",
+      "in": "header",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "2026-12-23"
+       ]
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "minProperties": 1,
+        "maxProperties": 40,
+        "additionalProperties": {
+         "type": [
+          "string",
+          "integer",
+          "boolean",
+          "null"
+         ],
+         "description": "Money is a whole number in the smallest unit of its currency."
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Record"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/v1/storefront/deliveries/{record}": {
+   "get": {
+    "operationId": "storefront_deliveries_get",
+    "tags": [
+     "Storefront"
+    ],
+    "security": [
+     {
+      "key": [
+       "storefront:deliveries.read"
+      ]
+     }
+    ],
+    "parameters": [
+     {
+      "name": "record",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "business",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "LynkOmni-Version",
+      "in": "header",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "2026-12-23"
+       ]
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "state": {
+           "type": "string"
+          },
+          "ready": {
+           "type": "boolean"
+          },
+          "shop": {
+           "type": "string"
+          },
+          "items": {
+           "type": "integer"
+          },
+          "fee_minor": {
+           "type": "integer"
+          },
+          "share_minor": {
+           "type": "integer"
+          },
+          "cash_minor": {
+           "type": "integer"
+          },
+          "currency": {
+           "type": "string"
+          },
+          "rider": {
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "arrives_at": {
+           "type": [
+            "integer",
+            "null"
+           ]
+          },
+          "reason": {
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "made_at": {
+           "type": "integer"
+          },
+          "changed_at": {
+           "type": "integer"
+          }
+         },
+         "required": [
+          "id",
+          "state",
+          "ready",
+          "shop",
+          "items",
+          "fee_minor",
+          "share_minor",
+          "cash_minor",
+          "currency",
+          "rider",
+          "arrives_at",
+          "reason",
+          "made_at",
+          "changed_at"
+         ]
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   },
+   "patch": {
+    "operationId": "storefront_deliveries_change",
+    "tags": [
+     "Storefront"
+    ],
+    "security": [
+     {
+      "key": [
+       "storefront:deliveries.write"
+      ]
+     }
+    ],
+    "parameters": [
+     {
+      "name": "record",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "business",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "LynkOmni-Version",
+      "in": "header",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "2026-12-23"
+       ]
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "to": {
+          "type": "string",
+          "enum": [
+           "taken",
+           "turned_down",
+           "on_the_way",
+           "delivered",
+           "failed"
+          ]
+         },
+         "rider": {
+          "type": "string"
+         },
+         "arrives_at": {
+          "type": "integer"
+         },
+         "reason": {
+          "type": "string"
+         },
+         "code": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "to"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Record"
         }
        }
       }
@@ -22693,7 +25665,53 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Page"
+         "type": "object",
+         "required": [
+          "records",
+          "next"
+         ],
+         "properties": {
+          "records": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "string"
+             },
+             "from_currency": {
+              "type": "string"
+             },
+             "to_currency": {
+              "type": "string"
+             },
+             "rate_top": {
+              "type": "integer"
+             },
+             "rate_bottom": {
+              "type": "integer"
+             },
+             "at": {
+              "type": "integer"
+             }
+            },
+            "required": [
+             "id",
+             "from_currency",
+             "to_currency",
+             "rate_top",
+             "rate_bottom",
+             "at"
+            ]
+           }
+          },
+          "next": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         }
         }
        }
       }
@@ -22764,7 +25782,35 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Record"
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "from_currency": {
+           "type": "string"
+          },
+          "to_currency": {
+           "type": "string"
+          },
+          "rate_top": {
+           "type": "integer"
+          },
+          "rate_bottom": {
+           "type": "integer"
+          },
+          "at": {
+           "type": "integer"
+          }
+         },
+         "required": [
+          "id",
+          "from_currency",
+          "to_currency",
+          "rate_top",
+          "rate_bottom",
+          "at"
+         ]
         }
        }
       }
@@ -22822,17 +25868,23 @@
       "application/json": {
        "schema": {
         "type": "object",
-        "minProperties": 1,
-        "maxProperties": 40,
-        "additionalProperties": {
-         "type": [
-          "string",
-          "integer",
-          "boolean",
-          "null"
-         ],
-         "description": "Money is a whole number in the smallest unit of its currency."
-        }
+        "properties": {
+         "from_currency": {
+          "type": "string"
+         },
+         "to_currency": {
+          "type": "string"
+         },
+         "amount_minor": {
+          "type": "integer"
+         }
+        },
+        "required": [
+         "from_currency",
+         "to_currency",
+         "amount_minor"
+        ],
+        "additionalProperties": false
        }
       }
      }
@@ -22854,16 +25906,305 @@
     }
    }
   },
-  "/v1/exchange/quotes/{record}": {
-   "patch": {
-    "operationId": "exchange_quotes_change",
+  "/v1/exchange/requests": {
+   "get": {
+    "operationId": "exchange_requests_list",
     "tags": [
      "LynkExchange"
     ],
     "security": [
      {
       "key": [
-       "exchange:quotes.write"
+       "exchange:requests.read"
+      ]
+     }
+    ],
+    "parameters": [
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "after",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      },
+      "description": "A list shows 50 records at a time. To get the next ones, send the last record's number as after."
+     },
+     {
+      "name": "business",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "LynkOmni-Version",
+      "in": "header",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "2026-12-23"
+       ]
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "required": [
+          "records",
+          "next"
+         ],
+         "properties": {
+          "records": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "string"
+             },
+             "state": {
+              "type": "string"
+             },
+             "amount_minor": {
+              "type": "integer"
+             },
+             "currency": {
+              "type": "string"
+             },
+             "until": {
+              "type": "integer"
+             }
+            },
+            "required": [
+             "id",
+             "state",
+             "amount_minor",
+             "currency",
+             "until"
+            ]
+           }
+          },
+          "next": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         }
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   },
+   "post": {
+    "operationId": "exchange_requests_make",
+    "tags": [
+     "LynkExchange"
+    ],
+    "security": [
+     {
+      "key": [
+       "exchange:requests.write"
+      ]
+     }
+    ],
+    "parameters": [
+     {
+      "name": "business",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "Idempotency-Key",
+      "in": "header",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "maxLength": 200
+      }
+     },
+     {
+      "name": "LynkOmni-Version",
+      "in": "header",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "2026-12-23"
+       ]
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "amount_minor": {
+          "type": "integer"
+         },
+         "currency": {
+          "type": "string"
+         },
+         "days": {
+          "type": "integer"
+         }
+        },
+        "required": [
+         "amount_minor",
+         "currency",
+         "days"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Record"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/v1/exchange/requests/{record}": {
+   "get": {
+    "operationId": "exchange_requests_get",
+    "tags": [
+     "LynkExchange"
+    ],
+    "security": [
+     {
+      "key": [
+       "exchange:requests.read"
+      ]
+     }
+    ],
+    "parameters": [
+     {
+      "name": "record",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "business",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "LynkOmni-Version",
+      "in": "header",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "2026-12-23"
+       ]
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "state": {
+           "type": "string"
+          },
+          "amount_minor": {
+           "type": "integer"
+          },
+          "currency": {
+           "type": "string"
+          },
+          "until": {
+           "type": "integer"
+          }
+         },
+         "required": [
+          "id",
+          "state",
+          "amount_minor",
+          "currency",
+          "until"
+         ]
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   },
+   "patch": {
+    "operationId": "exchange_requests_change",
+    "tags": [
+     "LynkExchange"
+    ],
+    "security": [
+     {
+      "key": [
+       "exchange:requests.write"
       ]
      }
     ],
@@ -22900,17 +26241,18 @@
       "application/json": {
        "schema": {
         "type": "object",
-        "minProperties": 1,
-        "maxProperties": 40,
-        "additionalProperties": {
-         "type": [
-          "string",
-          "integer",
-          "boolean",
-          "null"
-         ],
-         "description": "Money is a whole number in the smallest unit of its currency."
-        }
+        "properties": {
+         "state": {
+          "type": "string",
+          "enum": [
+           "ended"
+          ]
+         }
+        },
+        "required": [
+         "state"
+        ],
+        "additionalProperties": false
        }
       }
      }
@@ -23561,7 +26903,45 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Page"
+         "type": "object",
+         "required": [
+          "records",
+          "next"
+         ],
+         "properties": {
+          "records": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "string"
+             },
+             "state": {
+              "type": "string"
+             },
+             "most_minor": {
+              "type": "integer"
+             },
+             "currency": {
+              "type": "string"
+             }
+            },
+            "required": [
+             "id",
+             "state",
+             "most_minor",
+             "currency"
+            ]
+           }
+          },
+          "next": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         }
         }
        }
       }
@@ -23632,7 +27012,27 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Record"
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "state": {
+           "type": "string"
+          },
+          "most_minor": {
+           "type": "integer"
+          },
+          "currency": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "id",
+          "state",
+          "most_minor",
+          "currency"
+         ]
         }
        }
       }
@@ -23703,7 +27103,93 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Page"
+         "type": "object",
+         "required": [
+          "records",
+          "next"
+         ],
+         "properties": {
+          "records": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "string"
+             },
+             "operator": {
+              "type": "string"
+             },
+             "kind": {
+              "type": "string"
+             },
+             "selections": {
+              "type": "integer"
+             },
+             "stake_minor": {
+              "type": "integer"
+             },
+             "currency": {
+              "type": "string"
+             },
+             "state": {
+              "type": "string"
+             },
+             "reason": {
+              "type": [
+               "string",
+               "null"
+              ]
+             },
+             "ticket_end": {
+              "type": [
+               "string",
+               "null"
+              ]
+             },
+             "possible_win_minor": {
+              "type": [
+               "integer",
+               "null"
+              ]
+             },
+             "paid_minor": {
+              "type": [
+               "integer",
+               "null"
+              ]
+             },
+             "offline": {
+              "type": "boolean"
+             },
+             "made_at": {
+              "type": "integer"
+             }
+            },
+            "required": [
+             "id",
+             "operator",
+             "kind",
+             "selections",
+             "stake_minor",
+             "currency",
+             "state",
+             "reason",
+             "ticket_end",
+             "possible_win_minor",
+             "paid_minor",
+             "offline",
+             "made_at"
+            ]
+           }
+          },
+          "next": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         }
         }
        }
       }
@@ -23774,7 +27260,75 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Record"
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "operator": {
+           "type": "string"
+          },
+          "kind": {
+           "type": "string"
+          },
+          "selections": {
+           "type": "integer"
+          },
+          "stake_minor": {
+           "type": "integer"
+          },
+          "currency": {
+           "type": "string"
+          },
+          "state": {
+           "type": "string"
+          },
+          "reason": {
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "ticket_end": {
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "possible_win_minor": {
+           "type": [
+            "integer",
+            "null"
+           ]
+          },
+          "paid_minor": {
+           "type": [
+            "integer",
+            "null"
+           ]
+          },
+          "offline": {
+           "type": "boolean"
+          },
+          "made_at": {
+           "type": "integer"
+          }
+         },
+         "required": [
+          "id",
+          "operator",
+          "kind",
+          "selections",
+          "stake_minor",
+          "currency",
+          "state",
+          "reason",
+          "ticket_end",
+          "possible_win_minor",
+          "paid_minor",
+          "offline",
+          "made_at"
+         ]
         }
        }
       }
@@ -23845,7 +27399,46 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Page"
+         "type": "object",
+         "required": [
+          "records",
+          "next"
+         ],
+         "properties": {
+          "records": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "string"
+             },
+             "ticket_end": {
+              "type": "string"
+             },
+             "answer": {
+              "type": "string"
+             },
+             "day": {
+              "type": "string",
+              "format": "date"
+             }
+            },
+            "required": [
+             "id",
+             "ticket_end",
+             "answer",
+             "day"
+            ]
+           }
+          },
+          "next": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         }
         }
        }
       }
@@ -23916,7 +27509,28 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Record"
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "ticket_end": {
+           "type": "string"
+          },
+          "answer": {
+           "type": "string"
+          },
+          "day": {
+           "type": "string",
+           "format": "date"
+          }
+         },
+         "required": [
+          "id",
+          "ticket_end",
+          "answer",
+          "day"
+         ]
         }
        }
       }
@@ -23987,7 +27601,54 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Page"
+         "type": "object",
+         "required": [
+          "records",
+          "next"
+         ],
+         "properties": {
+          "records": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "string"
+             },
+             "ticket_end": {
+              "type": "string"
+             },
+             "paid_minor": {
+              "type": "integer"
+             },
+             "currency": {
+              "type": "string"
+             },
+             "paid_from": {
+              "type": "string"
+             },
+             "day": {
+              "type": "string",
+              "format": "date"
+             }
+            },
+            "required": [
+             "id",
+             "ticket_end",
+             "paid_minor",
+             "currency",
+             "paid_from",
+             "day"
+            ]
+           }
+          },
+          "next": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         }
         }
        }
       }
@@ -24058,7 +27719,36 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Record"
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "ticket_end": {
+           "type": "string"
+          },
+          "paid_minor": {
+           "type": "integer"
+          },
+          "currency": {
+           "type": "string"
+          },
+          "paid_from": {
+           "type": "string"
+          },
+          "day": {
+           "type": "string",
+           "format": "date"
+          }
+         },
+         "required": [
+          "id",
+          "ticket_end",
+          "paid_minor",
+          "currency",
+          "paid_from",
+          "day"
+         ]
         }
        }
       }
@@ -24129,7 +27819,57 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Page"
+         "type": "object",
+         "required": [
+          "records",
+          "next"
+         ],
+         "properties": {
+          "records": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "string"
+             },
+             "operator": {
+              "type": "string"
+             },
+             "ticket_end": {
+              "type": "string"
+             },
+             "way": {
+              "type": "string"
+             },
+             "state": {
+              "type": "string"
+             },
+             "payable_minor": {
+              "type": "integer"
+             },
+             "currency": {
+              "type": "string"
+             }
+            },
+            "required": [
+             "id",
+             "operator",
+             "ticket_end",
+             "way",
+             "state",
+             "payable_minor",
+             "currency"
+            ]
+           }
+          },
+          "next": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         }
         }
        }
       }
@@ -24200,7 +27940,39 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Record"
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "operator": {
+           "type": "string"
+          },
+          "ticket_end": {
+           "type": "string"
+          },
+          "way": {
+           "type": "string"
+          },
+          "state": {
+           "type": "string"
+          },
+          "payable_minor": {
+           "type": "integer"
+          },
+          "currency": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "id",
+          "operator",
+          "ticket_end",
+          "way",
+          "state",
+          "payable_minor",
+          "currency"
+         ]
         }
        }
       }
@@ -24271,7 +28043,66 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Page"
+         "type": "object",
+         "required": [
+          "records",
+          "next"
+         ],
+         "properties": {
+          "records": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "string"
+             },
+             "operator": {
+              "type": "string"
+             },
+             "last_day": {
+              "type": "string",
+              "format": "date"
+             },
+             "stakes_minor": {
+              "type": "integer"
+             },
+             "payouts_minor": {
+              "type": "integer"
+             },
+             "commission_minor": {
+              "type": "integer"
+             },
+             "net_minor": {
+              "type": "integer"
+             },
+             "currency": {
+              "type": "string"
+             },
+             "agrees": {
+              "type": "boolean"
+             }
+            },
+            "required": [
+             "id",
+             "operator",
+             "last_day",
+             "stakes_minor",
+             "payouts_minor",
+             "commission_minor",
+             "net_minor",
+             "currency",
+             "agrees"
+            ]
+           }
+          },
+          "next": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         }
         }
        }
       }
@@ -24342,7 +28173,48 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Record"
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "operator": {
+           "type": "string"
+          },
+          "last_day": {
+           "type": "string",
+           "format": "date"
+          },
+          "stakes_minor": {
+           "type": "integer"
+          },
+          "payouts_minor": {
+           "type": "integer"
+          },
+          "commission_minor": {
+           "type": "integer"
+          },
+          "net_minor": {
+           "type": "integer"
+          },
+          "currency": {
+           "type": "string"
+          },
+          "agrees": {
+           "type": "boolean"
+          }
+         },
+         "required": [
+          "id",
+          "operator",
+          "last_day",
+          "stakes_minor",
+          "payouts_minor",
+          "commission_minor",
+          "net_minor",
+          "currency",
+          "agrees"
+         ]
         }
        }
       }
@@ -25179,17 +29051,34 @@
       "application/json": {
        "schema": {
         "type": "object",
-        "minProperties": 1,
-        "maxProperties": 40,
-        "additionalProperties": {
-         "type": [
-          "string",
-          "integer",
-          "boolean",
-          "null"
-         ],
-         "description": "Money is a whole number in the smallest unit of its currency."
-        }
+        "properties": {
+         "country": {
+          "type": "string"
+         },
+         "flow": {
+          "type": "string"
+         },
+         "person": {
+          "type": "string"
+         },
+         "purpose": {
+          "type": "string"
+         },
+         "question": {
+          "type": "string",
+          "enum": [
+           "adult",
+           "lives",
+           "work",
+           "qualified",
+           "person"
+          ]
+         }
+        },
+        "required": [
+         "country"
+        ],
+        "additionalProperties": false
        }
       }
      }
@@ -25323,82 +29212,6 @@
    }
   },
   "/v1/check/checks/{record}": {
-   "patch": {
-    "operationId": "check_checks_change",
-    "tags": [
-     "LynkCheck"
-    ],
-    "security": [
-     {
-      "key": [
-       "check:checks.write"
-      ]
-     }
-    ],
-    "parameters": [
-     {
-      "name": "record",
-      "in": "path",
-      "required": true,
-      "schema": {
-       "type": "string"
-      }
-     },
-     {
-      "name": "business",
-      "in": "query",
-      "schema": {
-       "type": "string"
-      }
-     },
-     {
-      "name": "LynkOmni-Version",
-      "in": "header",
-      "schema": {
-       "type": "string",
-       "enum": [
-        "2026-12-23"
-       ]
-      }
-     }
-    ],
-    "requestBody": {
-     "required": true,
-     "content": {
-      "application/json": {
-       "schema": {
-        "type": "object",
-        "minProperties": 1,
-        "maxProperties": 40,
-        "additionalProperties": {
-         "type": [
-          "string",
-          "integer",
-          "boolean",
-          "null"
-         ],
-         "description": "Money is a whole number in the smallest unit of its currency."
-        }
-       }
-      }
-     }
-    },
-    "responses": {
-     "200": {
-      "description": "OK",
-      "content": {
-       "application/json": {
-        "schema": {
-         "$ref": "#/components/schemas/Record"
-        }
-       }
-      }
-     },
-     "default": {
-      "$ref": "#/components/responses/Problem"
-     }
-    }
-   },
    "get": {
     "operationId": "check_checks_get",
     "tags": [
@@ -25843,6 +29656,109 @@
           "state",
           "made_at"
          ]
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/v1/check/helpers": {
+   "post": {
+    "operationId": "check_helpers_make",
+    "tags": [
+     "LynkCheck"
+    ],
+    "security": [
+     {
+      "key": [
+       "check:helpers.ask"
+      ]
+     }
+    ],
+    "parameters": [
+     {
+      "name": "business",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "Idempotency-Key",
+      "in": "header",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "maxLength": 200
+      }
+     },
+     {
+      "name": "LynkOmni-Version",
+      "in": "header",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "2026-12-23"
+       ]
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "shown": {
+          "type": "string"
+         },
+         "nonce": {
+          "type": "string"
+         },
+         "to": {
+          "type": "string"
+         },
+         "act": {
+          "type": "string",
+          "enum": [
+           "ask",
+           "book",
+           "order",
+           "change",
+           "cancel",
+           "receive"
+          ]
+         },
+         "minor": {
+          "type": "integer"
+         },
+         "currency": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "shown",
+         "nonce",
+         "to",
+         "act"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Record"
         }
        }
       }
@@ -27566,7 +31482,48 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Page"
+         "type": "object",
+         "required": [
+          "records",
+          "next"
+         ],
+         "properties": {
+          "records": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "string"
+             },
+             "name": {
+              "type": "string"
+             },
+             "learners": {
+              "type": [
+               "integer",
+               "null"
+              ]
+             },
+             "subjects": {
+              "type": "array"
+             }
+            },
+            "required": [
+             "id",
+             "name",
+             "learners",
+             "subjects"
+            ]
+           }
+          },
+          "next": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         }
         }
        }
       }
@@ -27637,7 +31594,30 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Record"
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "name": {
+           "type": "string"
+          },
+          "learners": {
+           "type": [
+            "integer",
+            "null"
+           ]
+          },
+          "subjects": {
+           "type": "array"
+          }
+         },
+         "required": [
+          "id",
+          "name",
+          "learners",
+          "subjects"
+         ]
         }
        }
       }
@@ -27708,7 +31688,53 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Page"
+         "type": "object",
+         "required": [
+          "records",
+          "next"
+         ],
+         "properties": {
+          "records": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "string"
+             },
+             "group": {
+              "type": "string"
+             },
+             "subject": {
+              "type": "string"
+             },
+             "room": {
+              "type": "string"
+             },
+             "weekday": {
+              "type": "integer"
+             },
+             "period": {
+              "type": "integer"
+             }
+            },
+            "required": [
+             "id",
+             "group",
+             "subject",
+             "room",
+             "weekday",
+             "period"
+            ]
+           }
+          },
+          "next": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         }
         }
        }
       }
@@ -27779,7 +31805,35 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Record"
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "group": {
+           "type": "string"
+          },
+          "subject": {
+           "type": "string"
+          },
+          "room": {
+           "type": "string"
+          },
+          "weekday": {
+           "type": "integer"
+          },
+          "period": {
+           "type": "integer"
+          }
+         },
+         "required": [
+          "id",
+          "group",
+          "subject",
+          "room",
+          "weekday",
+          "period"
+         ]
         }
        }
       }
@@ -27850,7 +31904,60 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Page"
+         "type": "object",
+         "required": [
+          "records",
+          "next"
+         ],
+         "properties": {
+          "records": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "string"
+             },
+             "group": {
+              "type": "string"
+             },
+             "day": {
+              "type": "string",
+              "format": "date"
+             },
+             "part": {
+              "type": "integer"
+             },
+             "here": {
+              "type": [
+               "integer",
+               "null"
+              ]
+             },
+             "away": {
+              "type": [
+               "integer",
+               "null"
+              ]
+             }
+            },
+            "required": [
+             "id",
+             "group",
+             "day",
+             "part",
+             "here",
+             "away"
+            ]
+           }
+          },
+          "next": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         }
         }
        }
       }
@@ -27921,7 +32028,42 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Record"
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "group": {
+           "type": "string"
+          },
+          "day": {
+           "type": "string",
+           "format": "date"
+          },
+          "part": {
+           "type": "integer"
+          },
+          "here": {
+           "type": [
+            "integer",
+            "null"
+           ]
+          },
+          "away": {
+           "type": [
+            "integer",
+            "null"
+           ]
+          }
+         },
+         "required": [
+          "id",
+          "group",
+          "day",
+          "part",
+          "here",
+          "away"
+         ]
         }
        }
       }
@@ -27992,7 +32134,67 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Page"
+         "type": "object",
+         "required": [
+          "records",
+          "next"
+         ],
+         "properties": {
+          "records": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "string"
+             },
+             "group": {
+              "type": "string"
+             },
+             "subject": {
+              "type": "string"
+             },
+             "term": {
+              "type": "string"
+             },
+             "title": {
+              "type": "string"
+             },
+             "most": {
+              "type": "integer"
+             },
+             "marked": {
+              "type": [
+               "integer",
+               "null"
+              ]
+             },
+             "mean_bp": {
+              "type": [
+               "integer",
+               "null"
+              ]
+             }
+            },
+            "required": [
+             "id",
+             "group",
+             "subject",
+             "term",
+             "title",
+             "most",
+             "marked",
+             "mean_bp"
+            ]
+           }
+          },
+          "next": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         }
         }
        }
       }
@@ -28063,7 +32265,49 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Record"
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "group": {
+           "type": "string"
+          },
+          "subject": {
+           "type": "string"
+          },
+          "term": {
+           "type": "string"
+          },
+          "title": {
+           "type": "string"
+          },
+          "most": {
+           "type": "integer"
+          },
+          "marked": {
+           "type": [
+            "integer",
+            "null"
+           ]
+          },
+          "mean_bp": {
+           "type": [
+            "integer",
+            "null"
+           ]
+          }
+         },
+         "required": [
+          "id",
+          "group",
+          "subject",
+          "term",
+          "title",
+          "most",
+          "marked",
+          "mean_bp"
+         ]
         }
        }
       }
@@ -28134,7 +32378,57 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Page"
+         "type": "object",
+         "required": [
+          "records",
+          "next"
+         ],
+         "properties": {
+          "records": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "string"
+             },
+             "term": {
+              "type": "string"
+             },
+             "total_minor": {
+              "type": "integer"
+             },
+             "owed_minor": {
+              "type": "integer"
+             },
+             "currency": {
+              "type": "string"
+             },
+             "next_due": {
+              "type": [
+               "string",
+               "null"
+              ],
+              "format": "date"
+             }
+            },
+            "required": [
+             "id",
+             "term",
+             "total_minor",
+             "owed_minor",
+             "currency",
+             "next_due"
+            ]
+           }
+          },
+          "next": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         }
         }
        }
       }
@@ -28205,7 +32499,39 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Record"
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "term": {
+           "type": "string"
+          },
+          "total_minor": {
+           "type": "integer"
+          },
+          "owed_minor": {
+           "type": "integer"
+          },
+          "currency": {
+           "type": "string"
+          },
+          "next_due": {
+           "type": [
+            "string",
+            "null"
+           ],
+           "format": "date"
+          }
+         },
+         "required": [
+          "id",
+          "term",
+          "total_minor",
+          "owed_minor",
+          "currency",
+          "next_due"
+         ]
         }
        }
       }
@@ -28276,7 +32602,53 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Page"
+         "type": "object",
+         "required": [
+          "records",
+          "next"
+         ],
+         "properties": {
+          "records": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "string"
+             },
+             "title": {
+              "type": "string"
+             },
+             "state": {
+              "type": "string"
+             },
+             "version": {
+              "type": "integer"
+             },
+             "langs": {
+              "type": "array"
+             },
+             "lessons": {
+              "type": "integer"
+             }
+            },
+            "required": [
+             "id",
+             "title",
+             "state",
+             "version",
+             "langs",
+             "lessons"
+            ]
+           }
+          },
+          "next": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         }
         }
        }
       }
@@ -28332,17 +32704,42 @@
       "application/json": {
        "schema": {
         "type": "object",
-        "minProperties": 1,
-        "maxProperties": 40,
-        "additionalProperties": {
-         "type": [
-          "string",
-          "integer",
-          "boolean",
-          "null"
-         ],
-         "description": "Money is a whole number in the smallest unit of its currency."
-        }
+        "properties": {
+         "title": {
+          "type": "string"
+         },
+         "lang": {
+          "type": "string"
+         },
+         "lessons": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "title": {
+             "type": "string"
+            },
+            "text": {
+             "type": "string"
+            },
+            "minutes": {
+             "type": "integer"
+            }
+           },
+           "required": [
+            "title",
+            "text"
+           ],
+           "additionalProperties": false
+          }
+         }
+        },
+        "required": [
+         "title",
+         "lang",
+         "lessons"
+        ],
+        "additionalProperties": false
        }
       }
      }
@@ -28424,83 +32821,35 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Record"
-        }
-       }
-      }
-     },
-     "default": {
-      "$ref": "#/components/responses/Problem"
-     }
-    }
-   },
-   "patch": {
-    "operationId": "academy_courses_change",
-    "tags": [
-     "LynkAcademy"
-    ],
-    "security": [
-     {
-      "key": [
-       "academy:courses.write"
-      ]
-     }
-    ],
-    "parameters": [
-     {
-      "name": "record",
-      "in": "path",
-      "required": true,
-      "schema": {
-       "type": "string"
-      }
-     },
-     {
-      "name": "business",
-      "in": "query",
-      "schema": {
-       "type": "string"
-      }
-     },
-     {
-      "name": "LynkOmni-Version",
-      "in": "header",
-      "schema": {
-       "type": "string",
-       "enum": [
-        "2026-12-23"
-       ]
-      }
-     }
-    ],
-    "requestBody": {
-     "required": true,
-     "content": {
-      "application/json": {
-       "schema": {
-        "type": "object",
-        "minProperties": 1,
-        "maxProperties": 40,
-        "additionalProperties": {
-         "type": [
-          "string",
-          "integer",
-          "boolean",
-          "null"
-         ],
-         "description": "Money is a whole number in the smallest unit of its currency."
-        }
-       }
-      }
-     }
-    },
-    "responses": {
-     "200": {
-      "description": "OK",
-      "content": {
-       "application/json": {
-        "schema": {
-         "$ref": "#/components/schemas/Record"
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "title": {
+           "type": "string"
+          },
+          "state": {
+           "type": "string"
+          },
+          "version": {
+           "type": "integer"
+          },
+          "langs": {
+           "type": "array"
+          },
+          "lessons": {
+           "type": "integer"
+          }
+         },
+         "required": [
+          "id",
+          "title",
+          "state",
+          "version",
+          "langs",
+          "lessons"
+         ]
         }
        }
       }
@@ -28571,7 +32920,62 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Page"
+         "type": "object",
+         "required": [
+          "records",
+          "next"
+         ],
+         "properties": {
+          "records": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "string"
+             },
+             "course": {
+              "type": "string"
+             },
+             "learner": {
+              "type": "string"
+             },
+             "started": {
+              "type": "string",
+              "format": "date"
+             },
+             "done": {
+              "type": [
+               "string",
+               "null"
+              ],
+              "format": "date"
+             },
+             "lessons_done": {
+              "type": "integer"
+             },
+             "lessons_all": {
+              "type": "integer"
+             }
+            },
+            "required": [
+             "id",
+             "course",
+             "learner",
+             "started",
+             "done",
+             "lessons_done",
+             "lessons_all"
+            ]
+           }
+          },
+          "next": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         }
         }
        }
       }
@@ -28642,7 +33046,44 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Record"
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "course": {
+           "type": "string"
+          },
+          "learner": {
+           "type": "string"
+          },
+          "started": {
+           "type": "string",
+           "format": "date"
+          },
+          "done": {
+           "type": [
+            "string",
+            "null"
+           ],
+           "format": "date"
+          },
+          "lessons_done": {
+           "type": "integer"
+          },
+          "lessons_all": {
+           "type": "integer"
+          }
+         },
+         "required": [
+          "id",
+          "course",
+          "learner",
+          "started",
+          "done",
+          "lessons_done",
+          "lessons_all"
+         ]
         }
        }
       }
@@ -28713,7 +33154,83 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Page"
+         "type": "object",
+         "required": [
+          "records",
+          "next"
+         ],
+         "properties": {
+          "records": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "string"
+             },
+             "course": {
+              "type": "string"
+             },
+             "learner": {
+              "type": "string"
+             },
+             "kind": {
+              "type": "string"
+             },
+             "lesson": {
+              "type": [
+               "string",
+               "null"
+              ]
+             },
+             "mark_bp": {
+              "type": [
+               "integer",
+               "null"
+              ]
+             },
+             "passed": {
+              "type": "boolean"
+             },
+             "day": {
+              "type": "string",
+              "format": "date"
+             },
+             "until": {
+              "type": [
+               "string",
+               "null"
+              ],
+              "format": "date"
+             },
+             "certificate": {
+              "type": [
+               "string",
+               "null"
+              ]
+             }
+            },
+            "required": [
+             "id",
+             "course",
+             "learner",
+             "kind",
+             "lesson",
+             "mark_bp",
+             "passed",
+             "day",
+             "until",
+             "certificate"
+            ]
+           }
+          },
+          "next": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         }
         }
        }
       }
@@ -28784,7 +33301,65 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Record"
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "course": {
+           "type": "string"
+          },
+          "learner": {
+           "type": "string"
+          },
+          "kind": {
+           "type": "string"
+          },
+          "lesson": {
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "mark_bp": {
+           "type": [
+            "integer",
+            "null"
+           ]
+          },
+          "passed": {
+           "type": "boolean"
+          },
+          "day": {
+           "type": "string",
+           "format": "date"
+          },
+          "until": {
+           "type": [
+            "string",
+            "null"
+           ],
+           "format": "date"
+          },
+          "certificate": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         },
+         "required": [
+          "id",
+          "course",
+          "learner",
+          "kind",
+          "lesson",
+          "mark_bp",
+          "passed",
+          "day",
+          "until",
+          "certificate"
+         ]
         }
        }
       }
@@ -28855,7 +33430,53 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Page"
+         "type": "object",
+         "required": [
+          "records",
+          "next"
+         ],
+         "properties": {
+          "records": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "string"
+             },
+             "name": {
+              "type": "string"
+             },
+             "kind": {
+              "type": "string"
+             },
+             "country": {
+              "type": "string"
+             },
+             "currency": {
+              "type": "string"
+             },
+             "units": {
+              "type": "integer"
+             }
+            },
+            "required": [
+             "id",
+             "name",
+             "kind",
+             "country",
+             "currency",
+             "units"
+            ]
+           }
+          },
+          "next": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         }
         }
        }
       }
@@ -28926,7 +33547,35 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Record"
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "name": {
+           "type": "string"
+          },
+          "kind": {
+           "type": "string"
+          },
+          "country": {
+           "type": "string"
+          },
+          "currency": {
+           "type": "string"
+          },
+          "units": {
+           "type": "integer"
+          }
+         },
+         "required": [
+          "id",
+          "name",
+          "kind",
+          "country",
+          "currency",
+          "units"
+         ]
         }
        }
       }
@@ -28997,7 +33646,57 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Page"
+         "type": "object",
+         "required": [
+          "records",
+          "next"
+         ],
+         "properties": {
+          "records": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "string"
+             },
+             "property": {
+              "type": "string"
+             },
+             "name": {
+              "type": "string"
+             },
+             "kind": {
+              "type": "string"
+             },
+             "area": {
+              "type": "integer"
+             },
+             "closed": {
+              "type": "boolean"
+             },
+             "let_now": {
+              "type": "boolean"
+             }
+            },
+            "required": [
+             "id",
+             "property",
+             "name",
+             "kind",
+             "area",
+             "closed",
+             "let_now"
+            ]
+           }
+          },
+          "next": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         }
         }
        }
       }
@@ -29068,7 +33767,39 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Record"
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "property": {
+           "type": "string"
+          },
+          "name": {
+           "type": "string"
+          },
+          "kind": {
+           "type": "string"
+          },
+          "area": {
+           "type": "integer"
+          },
+          "closed": {
+           "type": "boolean"
+          },
+          "let_now": {
+           "type": "boolean"
+          }
+         },
+         "required": [
+          "id",
+          "property",
+          "name",
+          "kind",
+          "area",
+          "closed",
+          "let_now"
+         ]
         }
        }
       }
@@ -29139,7 +33870,74 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Page"
+         "type": "object",
+         "required": [
+          "records",
+          "next"
+         ],
+         "properties": {
+          "records": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "string"
+             },
+             "unit": {
+              "type": "string"
+             },
+             "kind": {
+              "type": "string"
+             },
+             "first_day": {
+              "type": "string",
+              "format": "date"
+             },
+             "last_day": {
+              "type": [
+               "string",
+               "null"
+              ],
+              "format": "date"
+             },
+             "rent_minor": {
+              "type": "integer"
+             },
+             "every": {
+              "type": "string"
+             },
+             "state": {
+              "type": "string"
+             },
+             "owed_minor": {
+              "type": "integer"
+             },
+             "currency": {
+              "type": "string"
+             }
+            },
+            "required": [
+             "id",
+             "unit",
+             "kind",
+             "first_day",
+             "last_day",
+             "rent_minor",
+             "every",
+             "state",
+             "owed_minor",
+             "currency"
+            ]
+           }
+          },
+          "next": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         }
         }
        }
       }
@@ -29210,7 +34008,56 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Record"
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "unit": {
+           "type": "string"
+          },
+          "kind": {
+           "type": "string"
+          },
+          "first_day": {
+           "type": "string",
+           "format": "date"
+          },
+          "last_day": {
+           "type": [
+            "string",
+            "null"
+           ],
+           "format": "date"
+          },
+          "rent_minor": {
+           "type": "integer"
+          },
+          "every": {
+           "type": "string"
+          },
+          "state": {
+           "type": "string"
+          },
+          "owed_minor": {
+           "type": "integer"
+          },
+          "currency": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "id",
+          "unit",
+          "kind",
+          "first_day",
+          "last_day",
+          "rent_minor",
+          "every",
+          "state",
+          "owed_minor",
+          "currency"
+         ]
         }
        }
       }
@@ -29281,7 +34128,55 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Page"
+         "type": "object",
+         "required": [
+          "records",
+          "next"
+         ],
+         "properties": {
+          "records": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "string"
+             },
+             "place": {
+              "type": "string"
+             },
+             "state": {
+              "type": "string"
+             },
+             "asked": {
+              "type": [
+               "string",
+               "null"
+              ]
+             },
+             "why": {
+              "type": [
+               "string",
+               "null"
+              ]
+             }
+            },
+            "required": [
+             "id",
+             "place",
+             "state",
+             "asked",
+             "why"
+            ]
+           }
+          },
+          "next": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         }
         }
        }
       }
@@ -29337,17 +34232,42 @@
       "application/json": {
        "schema": {
         "type": "object",
-        "minProperties": 1,
-        "maxProperties": 40,
-        "additionalProperties": {
-         "type": [
-          "string",
-          "integer",
-          "boolean",
-          "null"
-         ],
-         "description": "Money is a whole number in the smallest unit of its currency."
-        }
+        "properties": {
+         "place": {
+          "type": "string"
+         },
+         "unit": {
+          "type": "string"
+         },
+         "kind": {
+          "type": "string",
+          "enum": [
+           "gas",
+           "fire",
+           "flood",
+           "no_power",
+           "no_water",
+           "locked_out",
+           "heating",
+           "plumbing",
+           "electric",
+           "appliance",
+           "door_window",
+           "pest",
+           "shared_area",
+           "other"
+          ]
+         },
+         "what": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "place",
+         "kind",
+         "what"
+        ],
+        "additionalProperties": false
        }
       }
      }
@@ -29429,83 +34349,37 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Record"
-        }
-       }
-      }
-     },
-     "default": {
-      "$ref": "#/components/responses/Problem"
-     }
-    }
-   },
-   "patch": {
-    "operationId": "property_repairs_change",
-    "tags": [
-     "LynkProperty"
-    ],
-    "security": [
-     {
-      "key": [
-       "property:repairs.write"
-      ]
-     }
-    ],
-    "parameters": [
-     {
-      "name": "record",
-      "in": "path",
-      "required": true,
-      "schema": {
-       "type": "string"
-      }
-     },
-     {
-      "name": "business",
-      "in": "query",
-      "schema": {
-       "type": "string"
-      }
-     },
-     {
-      "name": "LynkOmni-Version",
-      "in": "header",
-      "schema": {
-       "type": "string",
-       "enum": [
-        "2026-12-23"
-       ]
-      }
-     }
-    ],
-    "requestBody": {
-     "required": true,
-     "content": {
-      "application/json": {
-       "schema": {
-        "type": "object",
-        "minProperties": 1,
-        "maxProperties": 40,
-        "additionalProperties": {
-         "type": [
-          "string",
-          "integer",
-          "boolean",
-          "null"
-         ],
-         "description": "Money is a whole number in the smallest unit of its currency."
-        }
-       }
-      }
-     }
-    },
-    "responses": {
-     "200": {
-      "description": "OK",
-      "content": {
-       "application/json": {
-        "schema": {
-         "$ref": "#/components/schemas/Record"
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "place": {
+           "type": "string"
+          },
+          "state": {
+           "type": "string"
+          },
+          "asked": {
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "why": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         },
+         "required": [
+          "id",
+          "place",
+          "state",
+          "asked",
+          "why"
+         ]
         }
        }
       }

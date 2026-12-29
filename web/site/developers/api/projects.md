@@ -56,6 +56,15 @@ curl -X POST "https://api.lynkomni.com/v1/projects/projects" \
   -d '{"name":"Sample project"}'
 ```
 
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| project | GET /v1/projects/tasks?project= |
+| project | GET /v1/projects/time?project= |
+| after | GET /v1/projects/projects?after= |
+| only | GET /v1/projects/projects?only= |
+
 ## projects:projects.read
 
 | Field | Type | Optional |
