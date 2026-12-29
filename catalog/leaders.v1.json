@@ -9019,6 +9019,55 @@
      "where": "services/market_pay.py, services/market_ahead.py, ts/src/marketpayview.ts, marketaheadview.ts"
     },
     {
+     "id": "order_ahead",
+     "leader": "Ordering an item before it is on sale",
+     "lynkomni": "Nothing is paid before the item is here; it is kept three days at the price seen or a lower one, whoever asked first comes first, and a moved day is told",
+     "built": true,
+     "where": "core/market_ahead.py, services/market_ahead.py, ts/src/marketaheadview.ts"
+    },
+    {
+     "id": "address_details",
+     "leader": "Codes of gates and hours of an address for deliveries",
+     "lynkomni": "The code is seen by whoever brings the order only while they carry it and goes the moment the order ends; only times when somebody is at the address are offered",
+     "built": true,
+     "where": "core/my_data.py, services/my_addresses.py, ts/src/myaddresses.ts, ts/src/openhours.ts"
+    },
+    {
+     "id": "reach_without_number",
+     "leader": "A driver reaches the buyer by telephone",
+     "lynkomni": "No number at all: each side taps a ready line and the other reads it in their own language; the lines go when the order ends",
+     "built": true,
+     "where": "core/market_carry.py, services/market_carry.py, ts/src/marketcarryview.ts, web/emulators/rider-phone"
+    },
+    {
+     "id": "work_expenses",
+     "leader": "Business orders with a bill",
+     "lynkomni": "The bill on the company's name makes itself, and a buyer may send the order to their own business's expense claims, where somebody else approves it",
+     "built": true,
+     "where": "services/market_pay.py firms and received, ts/src/marketpayview.ts"
+    },
+    {
+     "id": "read_aloud_and_share",
+     "leader": "Item text read aloud, sharing an item",
+     "lynkomni": "The device's own voice, nothing recorded or sent; a plain address that says nothing about who shared it",
+     "built": true,
+     "where": "ts/src/readaloud.ts, ts/src/markethelpsview.ts"
+    },
+    {
+     "id": "lists_together",
+     "leader": "Others add to a shared list",
+     "lynkomni": "Only while the owner lets them, each takes off only their own, nobody's name is shown, and what is got is marked so nobody buys it twice",
+     "built": true,
+     "where": "core/market_around.py, services/market.py add_to_list, ts/src/marketaroundview.ts"
+    },
+    {
+     "id": "guide_and_topics",
+     "leader": "Buying guides and themed pages",
+     "lynkomni": "Help me choose names the lowest price, the best price for its size and the best rated with the reason beside each; topics are chosen by people and never paid",
+     "built": true,
+     "where": "core/market_around.py, ts/src/marketaround.ts, ts/src/marketaroundview.ts"
+    },
+    {
      "id": "buyers_and_sellers",
      "leader": "754 million buyers and years of sales data",
      "lynkomni": "Not yet: Waits for real buyers and sellers; never claimed before",

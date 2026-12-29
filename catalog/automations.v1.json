@@ -5514,6 +5514,7 @@
    "trigger": "event:CarryLineSaid",
    "action": "Tell the buyer, or whoever brings the order, that the other side sent a line while it is on its way",
    "level": "auto",
+   "assist": null,
    "touches": [],
    "customer_message": true,
    "offline": false,

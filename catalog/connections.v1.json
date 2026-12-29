@@ -1976,6 +1976,7 @@
    "build_section": 7
   },
   {"id": "storefront-books", "from": "storefront", "to": "lynkacc", "what": "What a LynkMarket order sold posts to the books once, when the buyer has received it, and what went back leaves the same way", "events": ["PaymentStatusChanged", "VoucherRedeemed"], "planned_events": [], "consent": "none", "build_section": 7},
+  {"id": "storefront-expenses", "from": "storefront", "to": "lynkacc", "what": "An order a buyer received for the business they work at becomes an expense claim there, only when they said so; somebody else approves it", "events": ["ExpenseClaimSubmitted"], "planned_events": [], "consent": "none", "build_section": 7},
   {"id": "storefront-company-bill", "from": "storefront", "to": "lynkinv", "what": "A bill on a company's name for an order it received", "events": ["InvoiceIssued"], "planned_events": [], "consent": "none", "build_section": 7},
   {"id": "rewards-storefront", "from": "lynkrewards", "to": "storefront", "what": "The person's rewards, gift cards and store credit of this shop can be used on an order", "events": ["GiftCardSold", "StoreCreditIssued"], "planned_events": [], "consent": "person", "build_section": 7},
   {
