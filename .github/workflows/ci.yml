@@ -2,6 +2,7 @@ name: ci
 on:
   push: {branches: [main]}    # a branch is checked once, through its pull request; main again after each merge
   pull_request:
+env: {GIT_HTTP_LOW_SPEED_LIMIT: 50000, GIT_HTTP_LOW_SPEED_TIME: 60}   # a stuck download of the code is dropped after a minute and tried again, instead of using up the whole job
 concurrency:                  # a newer push to the same pull request cancels its older, outdated run
   group: ci-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
