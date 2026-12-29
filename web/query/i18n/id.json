@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "3012bebf2b9d8c9bcb867a4504b336703edd6bcb27a19e2f531b4f8f30bf7480",
+ "source_sha256": "670a68abd3941b221bf236acafc5a7a396b618e25c145894301fbcbacd0cdd75",
  "texts": {
   "qy_ad_do": "Buat draf iklan",
   "qy_ad_need": "Belum ada data. Di halaman “Penyiapan”, masukkan daftar kata dengan harga klik, dan ketik berapa dari 100 pencarian yang menghasilkan klik.",
@@ -119,6 +119,9 @@
   "qy_dr_sub": "{me} menyiapkannya sendiri. Tidak ada yang dikirim atau diubah sebelum seseorang memutuskan.",
   "qy_dr_to": "Arahkan alamat lama ke yang baru",
   "qy_each": "Biaya satu pesanan",
+  "qy_ed": "Google mengubah pencariannya pada saat yang sama",
+  "qy_ed_nw": "Google mengubah pencariannya: {n}",
+  "qy_ed_sub": "Ini juga bisa menjadi alasan, tetapi bukan bukti.",
   "qy_estimate": "Ini perkiraan. Harapkan antara {a} dan {b} klik.",
   "qy_f_description": "Deskripsi halaman",
   "qy_f_search": "Terlihat di pencarian",

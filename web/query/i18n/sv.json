@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "3012bebf2b9d8c9bcb867a4504b336703edd6bcb27a19e2f531b4f8f30bf7480",
+ "source_sha256": "670a68abd3941b221bf236acafc5a7a396b618e25c145894301fbcbacd0cdd75",
  "texts": {
   "qy_ad_do": "Gör ett annonsutkast",
   "qy_ad_need": "Inga data än. Hämta in en ordlista med klickpriser på sidan ”Inställning” och skriv hur många av 100 sökningar som ger ett klick.",
@@ -119,6 +119,9 @@
   "qy_dr_sub": "{me} har förberett dem på egen hand. Inget skickas eller ändras innan en människa bestämmer.",
   "qy_dr_to": "Led gamla adresser till nya",
   "qy_each": "Kostnad för en beställning",
+  "qy_ed": "Google ändrade sin sökning samtidigt",
+  "qy_ed_nw": "Google ändrar sin sökning: {n}",
+  "qy_ed_sub": "Det kan också vara en orsak, men är inget bevis.",
   "qy_estimate": "En uppskattning. Räkna med mellan {a} och {b} klick.",
   "qy_f_description": "Sidbeskrivning",
   "qy_f_search": "Hittas i sökning",

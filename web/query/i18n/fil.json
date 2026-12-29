@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "3012bebf2b9d8c9bcb867a4504b336703edd6bcb27a19e2f531b4f8f30bf7480",
+ "source_sha256": "670a68abd3941b221bf236acafc5a7a396b618e25c145894301fbcbacd0cdd75",
  "texts": {
   "qy_ad_do": "Gumawa ng draft ng ad",
   "qy_ad_need": "Wala pang data. Sa pahinang “Pag-set up”, magpasok ng listahan ng salita na may presyo ng click, at i-type kung ilan sa 100 paghahanap ang may click.",
@@ -119,6 +119,9 @@
   "qy_dr_sub": "Kusang inihanda ng {me} ang mga ito. Walang ipinapadala o binabago hangga't walang taong nagpapasya.",
   "qy_dr_to": "Ituro ang mga lumang address sa mga bago",
   "qy_each": "Gastos sa isang order",
+  "qy_ed": "Binago ng Google ang paghahanap nito sa parehong panahon",
+  "qy_ed_nw": "Binabago ng Google ang paghahanap nito: {n}",
+  "qy_ed_sub": "Maaaring dahilan din ito, pero hindi ito patunay.",
   "qy_estimate": "Tantiya ito. Asahan ang nasa pagitan ng {a} at {b} na click.",
   "qy_f_description": "Paglalarawan ng pahina",
   "qy_f_search": "Nakikita sa paghahanap",

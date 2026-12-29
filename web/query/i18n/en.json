@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "3012bebf2b9d8c9bcb867a4504b336703edd6bcb27a19e2f531b4f8f30bf7480",
+ "source_sha256": "670a68abd3941b221bf236acafc5a7a396b618e25c145894301fbcbacd0cdd75",
  "texts": {
   "qy_ad_do": "Make an ad draft",
   "qy_ad_need": "No data yet. Bring in a word list with click prices on the Set up page, and type how many of 100 searches bring a click.",
@@ -119,6 +119,9 @@
   "qy_dr_sub": "{me} prepared these by itself. Nothing is sent or changed before a person decides.",
   "qy_dr_to": "Lead old addresses to new ones",
   "qy_each": "Cost of one order",
+  "qy_ed": "Google changed its search at the same time",
+  "qy_ed_nw": "Google changes its search: {n}",
+  "qy_ed_sub": "This can be a reason too. It is not a proof.",
   "qy_estimate": "An estimate. Expect between {a} and {b} clicks.",
   "qy_f_description": "Page description",
   "qy_f_search": "Found by search",

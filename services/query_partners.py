@@ -185,6 +185,53 @@ class SandboxTopicInterest(TopicInterest):
     def weeks(self, word, n): return [100] * (n - 2) + ([260, 300] if "sourdough" in word else [100, 100])
 
 
+class SearchUpdates:
+    """The days on which a search engine changed its own order, as it tells everybody on its public status page. Free, no account."""
+
+    def since(self, day):
+        """[{id, name, begin, end}] of the changes that ended after `day` or still go on (end None), or None when nothing could be read."""
+        raise NotImplementedError
+
+
+class GoogleSearchStatus(SearchUpdates):
+    """Google's Search Status Dashboard. Its page names each ranking update with its day (seen on 29 December 2026); its feed could not be
+    opened from the build, so every field is read with care and what does not fit is left out. get(address) -> (status, bytes)."""
+    FEED = "https://status.search.google.com/incidents.json"
+
+    def __init__(self, get): self.get = get
+
+    @staticmethod
+    def _day(x):
+        import datetime as dt
+        try: d = dt.datetime.fromisoformat(str(x).replace("Z", "+00:00"))
+        except ValueError: return None
+        return (d if d.tzinfo else d.replace(tzinfo=dt.timezone.utc)).astimezone(dt.timezone.utc).date().isoformat()
+
+    def since(self, day):
+        import json
+        status, body = self.get(self.FEED)
+        try: l = json.loads(body.decode("utf-8")) if status == 200 else None
+        except (ValueError, AttributeError): l = None
+        if not isinstance(l, list): return None
+        out = []
+        for x in l:
+            if not isinstance(x, dict): continue
+            what = [x.get("service_name"), *(p.get("title") for p in x.get("affected_products") or [] if isinstance(p, dict))]
+            name, begin, end = " ".join(str(x.get("external_desc") or "").split())[:80], self._day(x.get("begin")), self._day(x.get("end")) if x.get("end") else None
+            if "Ranking" in what and x.get("id") and "update" in name.lower() and begin and (end is None or end >= max(day, begin)): out.append({"id": str(x["id"])[:60], "name": name, "begin": begin, "end": end})
+        return sorted(out, key=lambda u: (u["begin"], u["id"]))
+
+
+class SandboxSearchUpdates(SearchUpdates):
+    """Made up: one change of nineteen days and one that still goes on."""
+
+    def __init__(self, *rows): self.rows, self.asked = list(rows), 0
+
+    def since(self, day):
+        self.asked += 1
+        return [r for r in self.rows if r["end"] is None or r["end"] >= day]
+
+
 class TellEngines:
     """The open way search engines share for being told that a page is new, changed or gone. Free; it needs the website's own key file."""
 

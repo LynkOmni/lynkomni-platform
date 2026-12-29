@@ -22,7 +22,7 @@ class QueryRivals:
     TABLES = ("qy_rival", "qy_watch", "qy_seen", "qy_moved", "qy_club", "qy_hand", "qy_rivalword")
 
     def __init__(s, cloud, bands=None):
-        s.q, s.db, s.bands = cloud, cloud.db, bands
+        s.q, s.db, s.bands = cloud, cloud.db, bands; s.updates = None                    # services/query_partners.py SearchUpdates; None: nobody reads it here
         s.db.executescript("""
         create table if not exists qy_rival(owner text, site text, rival text, at integer, primary key(owner, site, rival));
         create table if not exists qy_watch(owner text, site text, rival text, address text, primary key(owner, site, address));
@@ -31,6 +31,7 @@ class QueryRivals:
         create table if not exists qy_club(owner text, site text, since text, primary key(owner, site));
         create table if not exists qy_hand(owner text, site text, word text, who text, place integer, day text, primary key(owner, site, word, who, day));
         create table if not exists qy_rivalword(owner text, site text, rival text, word text, value integer, primary key(owner, site, rival, word));
+        create table if not exists qy_engine(id text primary key, name text, begin text, until text);
         create table if not exists qy_band(host text, month text, band integer, primary key(host, month));""")
         cloud.rivals = s
 
@@ -107,6 +108,22 @@ class QueryRivals:
         got = s.bands.bands(hosts)
         s.db.executemany("insert into qy_band values(?,?,?)", [(h, m, got.get(h)) for h in hosts]); s.db.commit()
         return len(hosts)
+
+    def engine(s, now=None):
+        """Once a day for everybody: the days on which the search engine changed its own order. When nothing can be read, what is known stays."""
+        t = Q._now(now); today = _today(t)
+        if not s.updates or s.db.execute("select 1 from qy_once where owner='' and kind='engine' and about=?", (today,)).fetchone(): return None
+        if not s.q.once("", "", "engine_try", Q.time.strftime("%Y-%m-%dT%H", Q.time.gmtime(t)), t): return None                       # a page that does not answer is asked once an hour, however many businesses there are
+        l = s.updates.since(_today(t - R["engine_days"] * Q.DAY))
+        if l is None: return None
+        s.q.once("", "", "engine", today, t)
+        s.db.execute("delete from qy_engine where until is null or until>=?", (_today(t - R["engine_days"] * Q.DAY),))                # one that was named by mistake goes again
+        s.db.executemany("insert or replace into qy_engine values(?,?,?,?)", [(x["id"], x["name"], x["begin"], x["end"]) for x in l]); s.db.commit()
+        return len(l)
+
+    def engine_days(s, now=None):
+        """The changes that touch the last weeks: a fall in visits is compared over 28 days, and a change works for a few days after it."""
+        t = Q._now(now); return [dict(zip(("name", "begin", "end"), r)) for r in s.db.execute("select name, begin, until from qy_engine where begin<=? and (until is null or until>=?) order by begin desc, id", (_today(t), _today(t - R["engine_near"] * Q.DAY)))]
 
     # ---- reading
     def band(s, host):

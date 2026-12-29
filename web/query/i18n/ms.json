@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "3012bebf2b9d8c9bcb867a4504b336703edd6bcb27a19e2f531b4f8f30bf7480",
+ "source_sha256": "670a68abd3941b221bf236acafc5a7a396b618e25c145894301fbcbacd0cdd75",
  "texts": {
   "qy_ad_do": "Buat draf iklan",
   "qy_ad_need": "Belum ada data. Di halaman “Persediaan”, masukkan senarai perkataan dengan harga klik, dan taip berapa daripada 100 carian membawa klik.",
@@ -119,6 +119,9 @@
   "qy_dr_sub": "{me} menyediakannya sendiri. Tiada apa pun dihantar atau diubah sebelum seseorang membuat keputusan.",
   "qy_dr_to": "Halakan alamat lama ke alamat baharu",
   "qy_each": "Kos satu pesanan",
+  "qy_ed": "Google mengubah cariannya pada masa yang sama",
+  "qy_ed_nw": "Google mengubah cariannya: {n}",
+  "qy_ed_sub": "Ini juga boleh menjadi sebab, tetapi bukan bukti.",
   "qy_estimate": "Ini anggaran. Jangkakan antara {a} dan {b} klik.",
   "qy_f_description": "Penerangan halaman",
   "qy_f_search": "Kelihatan dalam carian",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr-Latn",
  "native": "Srpski (latinica)",
- "source_sha256": "3012bebf2b9d8c9bcb867a4504b336703edd6bcb27a19e2f531b4f8f30bf7480",
+ "source_sha256": "670a68abd3941b221bf236acafc5a7a396b618e25c145894301fbcbacd0cdd75",
  "texts": {
   "qy_ad_do": "Napravi nacrt oglasa",
   "qy_ad_need": "Još nema podataka. Na stranici „Podešavanje” unesite listu reči s cenama klikova i upišite koliko od 100 pretraga donosi klik.",
@@ -119,6 +119,9 @@
   "qy_dr_sub": "{me} ih je pripremio bez vašeg učešća. Ništa se ne šalje i ne menja pre nego što odluči čovek.",
   "qy_dr_to": "Usmeravanje starih adresa na nove",
   "qy_each": "Trošak jedne porudžbine",
+  "qy_ed": "Google je u isto vreme promenio svoju pretragu",
+  "qy_ed_nw": "Google menja svoju pretragu: {n}",
+  "qy_ed_sub": "I to može biti razlog, ali nije dokaz.",
   "qy_estimate": "Procena. Očekujte između {a} i {b} klikova.",
   "qy_f_description": "Opis stranice",
   "qy_f_search": "Vidljivo u pretrazi",

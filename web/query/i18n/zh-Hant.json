@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "3012bebf2b9d8c9bcb867a4504b336703edd6bcb27a19e2f531b4f8f30bf7480",
+ "source_sha256": "670a68abd3941b221bf236acafc5a7a396b618e25c145894301fbcbacd0cdd75",
  "texts": {
   "qy_ad_do": "製作廣告草稿",
   "qy_ad_need": "還沒有資料。請在「設定」頁面匯入帶有點擊價格的詞清單，並輸入每 100 次搜尋帶來多少次點擊。",
@@ -119,6 +119,9 @@
   "qy_dr_sub": "這些由 {me} 自動準備。在有人決定之前，不會傳送或變更任何內容。",
   "qy_dr_to": "把舊網址引到新網址",
   "qy_each": "每個訂單的費用",
+  "qy_ed": "Google 在同一時期改變了搜尋",
+  "qy_ed_nw": "Google 改變搜尋：{n}",
+  "qy_ed_sub": "這也可能是一個原因，但不是證明。",
   "qy_estimate": "這是估算。預計有 {a} 到 {b} 次點擊。",
   "qy_f_description": "頁面描述",
   "qy_f_search": "在搜尋中可見",

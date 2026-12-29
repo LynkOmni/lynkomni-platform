@@ -133,7 +133,7 @@ def screen(c, owner, who, role, site, team=(), client=None, now=None):
         "words": rows, "drop": drop, "voice": voice, "texts": [{"address": a, "text": " \n ".join(x)} for a, x in texts.items()],
         "old": old, "gone": gone, "outlines": outlines,
         "rivals": [{k: r[k] for k in ("rival", "band", "visits", "pages", "changes")} for r in rv["rivals"]], "band": rv["mine"]["band"] if rv["mine"] else None,
-        "rising": c.begin.risen(owner, site), "inside": c.check.inside(owner, site), "own_changes": c.check.own_changes(owner, site, t), "label_visits": c.keep.label_visits(owner, site, today), "open": c.begin.report(owner, site), "link_facts": see.link_facts(owner, site),
+        "rising": c.begin.risen(owner, site), "inside": c.check.inside(owner, site), "own_changes": c.check.own_changes(owner, site, t), "engine_days": c.rivals.engine_days(t), "label_visits": c.keep.label_visits(owner, site, today), "open": c.begin.report(owner, site), "link_facts": see.link_facts(owner, site),
         "ai": {"assistants": [] if me or not c.asks.source else c.asks.source.assistants(), "accounts": [] if me else c.asks.accounts(owner, t), "result": c.asks.result(owner, site, t)},
         "all": [r for r in see.overview(owner, t) if r["site"] in names], "robots": see.robots(t), "tell": {k: v for k, v in see.tell_state(owner, site).items() if k in ("key", "state")} if not me else {"key": "", "state": ""},
         "server_log": c.logs.result(owner, site, t), "drafted": [{"word": w, "text": x, "out": json.loads(o)} for w, x, o in db.execute("select word, text, out from qy_text where owner=? and site=? order by id desc limit ?", (owner, site, S["drafts"]))],

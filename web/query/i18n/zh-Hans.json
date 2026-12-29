@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "3012bebf2b9d8c9bcb867a4504b336703edd6bcb27a19e2f531b4f8f30bf7480",
+ "source_sha256": "670a68abd3941b221bf236acafc5a7a396b618e25c145894301fbcbacd0cdd75",
  "texts": {
   "qy_ad_do": "制作广告草稿",
   "qy_ad_need": "还没有数据。请在设置页面导入带有点击价格的词表，并输入每 100 次搜索带来多少次点击。",
@@ -119,6 +119,9 @@
   "qy_dr_sub": "这些由 {me} 自动准备。在有人决定之前，不会发送或更改任何内容。",
   "qy_dr_to": "把旧地址引到新地址",
   "qy_each": "每个订单的费用",
+  "qy_ed": "Google 在同一时期改变了搜索",
+  "qy_ed_nw": "Google 改变搜索：{n}",
+  "qy_ed_sub": "这也可能是一个原因，但不是证明。",
   "qy_estimate": "这是估算。预计有 {a} 到 {b} 次点击。",
   "qy_f_description": "页面描述",
   "qy_f_search": "在搜索中可见",

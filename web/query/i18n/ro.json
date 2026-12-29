@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "3012bebf2b9d8c9bcb867a4504b336703edd6bcb27a19e2f531b4f8f30bf7480",
+ "source_sha256": "670a68abd3941b221bf236acafc5a7a396b618e25c145894301fbcbacd0cdd75",
  "texts": {
   "qy_ad_do": "Fă o ciornă de reclamă",
   "qy_ad_need": "Încă nu există date. Pe pagina „Configurare” aduceți o listă de cuvinte cu prețurile clicurilor și scrieți câte din 100 de căutări aduc un clic.",
@@ -119,6 +119,9 @@
   "qy_dr_sub": "{me} le-a pregătit singur. Nimic nu se trimite și nu se schimbă înainte să decidă o persoană.",
   "qy_dr_to": "Îndreptarea adreselor vechi spre cele noi",
   "qy_each": "Costul unei comenzi",
+  "qy_ed": "Google și-a schimbat căutarea în același timp",
+  "qy_ed_nw": "Google își schimbă căutarea: {n}",
+  "qy_ed_sub": "Și acesta poate fi un motiv, dar nu este o dovadă.",
   "qy_estimate": "O estimare. Așteptați-vă la {a} până la {b} clicuri.",
   "qy_f_description": "Descrierea paginii",
   "qy_f_search": "Găsită de căutare",

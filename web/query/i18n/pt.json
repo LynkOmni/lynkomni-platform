@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "3012bebf2b9d8c9bcb867a4504b336703edd6bcb27a19e2f531b4f8f30bf7480",
+ "source_sha256": "670a68abd3941b221bf236acafc5a7a396b618e25c145894301fbcbacd0cdd75",
  "texts": {
   "qy_ad_do": "Fazer um rascunho de anúncio",
   "qy_ad_need": "Ainda não há dados. Na página de configuração, traga uma lista de palavras com preços por clique e escreva quantas de 100 pesquisas dão um clique.",
@@ -119,6 +119,9 @@
   "qy_dr_sub": "{me} preparou-os por si só. Nada é enviado nem mudado antes de uma pessoa decidir.",
   "qy_dr_to": "Levar os endereços antigos aos novos",
   "qy_each": "Custo de uma encomenda",
+  "qy_ed": "O Google mudou a sua pesquisa ao mesmo tempo",
+  "qy_ed_nw": "O Google muda a sua pesquisa: {n}",
+  "qy_ed_sub": "Isto também pode ser um motivo, mas não é uma prova.",
   "qy_estimate": "Uma estimativa. Conte com entre {a} e {b} cliques.",
   "qy_f_description": "Descrição da página",
   "qy_f_search": "Encontrada pela pesquisa",

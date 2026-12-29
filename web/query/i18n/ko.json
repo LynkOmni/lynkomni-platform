@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "3012bebf2b9d8c9bcb867a4504b336703edd6bcb27a19e2f531b4f8f30bf7480",
+ "source_sha256": "670a68abd3941b221bf236acafc5a7a396b618e25c145894301fbcbacd0cdd75",
  "texts": {
   "qy_ad_do": "광고 초안 만들기",
   "qy_ad_need": "아직 데이터가 없습니다. 설정 페이지에서 클릭 가격이 있는 단어 목록을 가져오고, 검색 100회 중 몇 회가 클릭으로 이어지는지 입력하세요.",
@@ -119,6 +119,9 @@
   "qy_dr_sub": "{me}에서 자동으로 준비했습니다. 사람이 결정하기 전에는 아무것도 보내거나 바꾸지 않습니다.",
   "qy_dr_to": "이전 주소를 새 주소로 연결",
   "qy_each": "주문 한 건의 비용",
+  "qy_ed": "같은 때에 Google이 검색을 바꿨습니다",
+  "qy_ed_nw": "Google이 검색을 바꿉니다: {n}",
+  "qy_ed_sub": "이것도 이유일 수 있지만 증거는 아닙니다.",
   "qy_estimate": "추정치입니다. 클릭 {a}회에서 {b}회를 예상하세요.",
   "qy_f_description": "페이지 설명",
   "qy_f_search": "검색에 표시됨",

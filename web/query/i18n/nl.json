@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "3012bebf2b9d8c9bcb867a4504b336703edd6bcb27a19e2f531b4f8f30bf7480",
+ "source_sha256": "670a68abd3941b221bf236acafc5a7a396b618e25c145894301fbcbacd0cdd75",
  "texts": {
   "qy_ad_do": "Een advertentieconcept maken",
   "qy_ad_need": "Nog geen gegevens. Breng op de pagina ‘Instellen’ een woordenlijst met klikprijzen in en typ hoeveel van de 100 zoekopdrachten een klik opleveren.",
@@ -119,6 +119,9 @@
   "qy_dr_sub": "{me} heeft deze zelf voorbereid. Er wordt niets verstuurd of veranderd voordat iemand beslist.",
   "qy_dr_to": "Oude adressen naar nieuwe leiden",
   "qy_each": "Kosten van één bestelling",
+  "qy_ed": "Google veranderde in dezelfde tijd zijn zoekmachine",
+  "qy_ed_nw": "Google verandert zijn zoekmachine: {n}",
+  "qy_ed_sub": "Ook dit kan een reden zijn, maar het is geen bewijs.",
   "qy_estimate": "Een schatting. Reken op {a} tot {b} klikken.",
   "qy_f_description": "Paginabeschrijving",
   "qy_f_search": "Gevonden door zoeken",

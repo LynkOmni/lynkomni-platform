@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "3012bebf2b9d8c9bcb867a4504b336703edd6bcb27a19e2f531b4f8f30bf7480",
+ "source_sha256": "670a68abd3941b221bf236acafc5a7a396b618e25c145894301fbcbacd0cdd75",
  "texts": {
   "qy_ad_do": "広告の下書きを作る",
   "qy_ad_need": "まだデータがありません。設定ページでクリック料金入りの言葉のリストを読み込み、検索100回のうち何回クリックされるかを入力してください。",
@@ -119,6 +119,9 @@
   "qy_dr_sub": "{me} が自動で用意しました。人が決めるまで、何も送信も変更もされません。",
   "qy_dr_to": "古いアドレスを新しいアドレスへつなぐ",
   "qy_each": "注文一件の費用",
+  "qy_ed": "同じころに Google が検索を変更しました",
+  "qy_ed_nw": "Google が検索を変更：{n}",
+  "qy_ed_sub": "これも理由の一つかもしれませんが、証明ではありません。",
   "qy_estimate": "推定です。{a} から {b} クリックほどを見込んでください。",
   "qy_f_description": "ページの説明",
   "qy_f_search": "検索に表示",

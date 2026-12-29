@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "3012bebf2b9d8c9bcb867a4504b336703edd6bcb27a19e2f531b4f8f30bf7480",
+ "source_sha256": "670a68abd3941b221bf236acafc5a7a396b618e25c145894301fbcbacd0cdd75",
  "texts": {
   "qy_ad_do": "Fai se tusitusiga muamua o le faʻasalalauga",
   "qy_ad_need": "E leʻi i ai ni faʻamaumauga. I le itulau “Seti”, aumai se lisi o upu ma tau o kiliki, ma taina pe fia mai suʻesuʻega e 100 e maua ai se kiliki.",
@@ -119,6 +119,9 @@
   "qy_dr_sub": "Na saunia e {me} nei mea na o ia. E leai se mea e lafoina pe suia seʻi vagana ua filifili se tagata.",
   "qy_dr_to": "Taʻitaʻi tuatusi tuai i tuatusi fou",
   "qy_each": "Tau o le oka e tasi",
+  "qy_ed": "Na suia e Google lana suʻesuʻega i le taimi lava e tasi",
+  "qy_ed_nw": "Ua suia e Google lana suʻesuʻega: {n}",
+  "qy_ed_sub": "E mafai foʻi ona avea lea ma mafuaʻaga, ae e lē o se faamaoniga.",
   "qy_estimate": "O se faʻatatau. Faʻatalitali kiliki mai le {a} i le {b}.",
   "qy_f_description": "Faʻamatalaga o le itulau",
   "qy_f_search": "E vaʻaia i suʻesuʻega",

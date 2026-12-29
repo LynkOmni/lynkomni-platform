@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "3012bebf2b9d8c9bcb867a4504b336703edd6bcb27a19e2f531b4f8f30bf7480",
+ "source_sha256": "670a68abd3941b221bf236acafc5a7a396b618e25c145894301fbcbacd0cdd75",
  "texts": {
   "qy_ad_do": "Anzeigenentwurf erstellen",
   "qy_ad_need": "Noch keine Daten. Laden Sie auf der Seite Einrichten eine Wortliste mit Klickpreisen und geben Sie ein, wie viele von 100 Suchen einen Klick bringen.",
@@ -119,6 +119,9 @@
   "qy_dr_sub": "{me} hat sie von selbst vorbereitet. Nichts wird gesendet oder geändert, bevor ein Mensch entscheidet.",
   "qy_dr_to": "Alte Adressen zu neuen führen",
   "qy_each": "Kosten pro Bestellung",
+  "qy_ed": "Google hat zur selben Zeit seine Suche geändert",
+  "qy_ed_nw": "Google ändert seine Suche: {n}",
+  "qy_ed_sub": "Auch das kann ein Grund sein. Ein Beweis ist es nicht.",
   "qy_estimate": "Eine Schätzung. Rechnen Sie mit {a} bis {b} Klicks.",
   "qy_f_description": "Seitenbeschreibung",
   "qy_f_search": "Von der Suche gefunden",

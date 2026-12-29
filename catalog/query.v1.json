@@ -2783,6 +2783,23 @@
    "implemented_by": "services/query.py popularity"
   },
   {
+   "id": "query-engine-days",
+   "area": "Growth",
+   "build_section": "12",
+   "family": "lynkquery",
+   "min_tier": "free",
+   "trigger": "schedule:daily",
+   "action": "Read once a day on which days the search engine says it changed its own order, to show them beside a fall in visits",
+   "level": "auto",
+   "assist": null,
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "services/query.py engine_days"
+  },
+  {
    "id": "query-goals",
    "area": "Growth",
    "build_section": "12",
@@ -3151,6 +3168,8 @@
   }
  ],
  "rivals": {
+  "engine_days": 400,
+  "engine_near": 35,
   "most": 10,
   "pages": 10,
   "words": 20000,

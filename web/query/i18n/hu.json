@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "3012bebf2b9d8c9bcb867a4504b336703edd6bcb27a19e2f531b4f8f30bf7480",
+ "source_sha256": "670a68abd3941b221bf236acafc5a7a396b618e25c145894301fbcbacd0cdd75",
  "texts": {
   "qy_ad_do": "Hirdetéspiszkozat készítése",
   "qy_ad_need": "Még nincs adat. A „Beállítás” oldalon hozzon be egy szólistát kattintási árakkal, és írja be, 100 keresésből hány hoz kattintást.",
@@ -119,6 +119,9 @@
   "qy_dr_sub": "A {me} magától készítette ezeket. Semmi sem indul el és semmi sem változik, amíg egy ember nem dönt.",
   "qy_dr_to": "Régi címek átirányítása az újakra",
   "qy_each": "Egy rendelés költsége",
+  "qy_ed": "A Google ugyanekkor változtatott a keresőjén",
+  "qy_ed_nw": "A Google változtat a keresőjén: {n}",
+  "qy_ed_sub": "Ez is lehet az egyik ok, de nem bizonyíték.",
   "qy_estimate": "Becslés. Számítson {a} és {b} közötti kattintásra.",
   "qy_f_description": "Oldalleírás",
   "qy_f_search": "Megtalálja a keresés",

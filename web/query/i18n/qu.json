@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "3012bebf2b9d8c9bcb867a4504b336703edd6bcb27a19e2f531b4f8f30bf7480",
+ "source_sha256": "670a68abd3941b221bf236acafc5a7a396b618e25c145894301fbcbacd0cdd75",
  "texts": {
   "qy_ad_do": "Anunciopa qallariy qillqanta ruway",
   "qy_ad_need": "Manaraq dato kanchu. «Allichay» p'anqapi simikunata ñit'iypa chaninniyuqta apamuy, hinaspa qillqay hayk'a maskay 100-manta ñit'iyta apamun.",
@@ -119,6 +119,9 @@
   "qy_dr_sub": "{me} kikillanmanta wakichirqan. Manaraq runa akllaqtinqa manan imapas apachikunchu nitaq tikrakunchu.",
   "qy_dr_to": "Mawk'a direccionkunata musuqkunaman pusay",
   "qy_each": "Sapa mañakuypa chanin",
+  "qy_ed": "Google kikin pachapi maskayninta tikrarqan",
+  "qy_ed_nw": "Google maskayninta tikrachkan: {n}",
+  "qy_ed_sub": "Kaypas imarayku kanman, ichaqa manam pruebachu.",
   "qy_estimate": "Yuyasqalla. {a} ñit'iymanta {b} ñit'iykama suyay.",
   "qy_f_description": "P'anqap willakuynin",
   "qy_f_search": "Maskaypi rikukun",

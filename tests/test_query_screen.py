@@ -51,6 +51,8 @@ def full():
     for i in range(120): q.check.step(T + i * 20)
     go("listing", address="https://food-map.example/ama"); go("fix", who="Keza", role="staff", page=F + "rye", check="description", before="", after="Rye bread baked every morning in Kigali. Order before nine."); q.site.propose("m", T); q.site.day("m", T)
     for i in range(20): q.check.step(T + 4000 + i * 20)
+    from services.query_partners import SandboxSearchUpdates
+    q.rivals.updates = SandboxSearchUpdates({"id": "s", "name": "Sample core update", "begin": "2026-12-01", "end": None}); q.rivals.engine(T)
     go("aside", id="share_kind", page="", why="We do not use social media", on=True)
     q.draft("m", "redirects", {"website": S, "redirects": [{"from": F + "old", "to": F + "rye"}], "ask": [F + "fair"]}, T)
     q.write.draft("m", "owner", S, {"word": "rye bread", "lang": "en", "parts": ["Prices"], "words_low": 10, "words_high": 50}, T)

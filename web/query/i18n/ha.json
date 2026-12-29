@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "3012bebf2b9d8c9bcb867a4504b336703edd6bcb27a19e2f531b4f8f30bf7480",
+ "source_sha256": "670a68abd3941b221bf236acafc5a7a396b618e25c145894301fbcbacd0cdd75",
  "texts": {
   "qy_ad_do": "Yi daftarin talla",
   "qy_ad_need": "Babu bayanai tukuna. A shafin “Saitawa”, shigo da jerin kalmomi masu farashin dannawa, ka rubuta nawa cikin bincike 100 suke kawo dannawa.",
@@ -119,6 +119,9 @@
   "qy_dr_sub": "{me} ya shirya waɗannan da kansa. Ba a aika komai ko canja komai kafin mutum ya yanke shawara.",
   "qy_dr_to": "Karkata tsofaffin adiresoshi zuwa sababbi",
   "qy_each": "Kuɗin oda ɗaya",
+  "qy_ed": "Google ya sauya bincikensa a lokaci guda",
+  "qy_ed_nw": "Google na sauya bincikensa: {n}",
+  "qy_ed_sub": "Wannan ma na iya zama dalili, amma ba hujja ba ne.",
   "qy_estimate": "Kimantawa ce. Yi tsammanin dannawa tsakanin {a} da {b}.",
   "qy_f_description": "Bayanin shafi",
   "qy_f_search": "Ana gani a bincike",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "3012bebf2b9d8c9bcb867a4504b336703edd6bcb27a19e2f531b4f8f30bf7480",
+ "source_sha256": "670a68abd3941b221bf236acafc5a7a396b618e25c145894301fbcbacd0cdd75",
  "texts": {
   "qy_ad_do": "Tạo bản nháp quảng cáo",
   "qy_ad_need": "Chưa có dữ liệu. Ở trang thiết lập, hãy đưa vào danh sách từ có giá mỗi lượt nhấp, và nhập bao nhiêu trong 100 lượt tìm mang lại lượt nhấp.",
@@ -119,6 +119,9 @@
   "qy_dr_sub": "{me} tự chuẩn bị những bản này. Không có gì được gửi hay thay đổi trước khi một người quyết định.",
   "qy_dr_to": "Dẫn địa chỉ cũ sang địa chỉ mới",
   "qy_each": "Chi phí cho một đơn hàng",
+  "qy_ed": "Google thay đổi tìm kiếm của mình trong cùng thời gian",
+  "qy_ed_nw": "Google thay đổi tìm kiếm của mình: {n}",
+  "qy_ed_sub": "Đây cũng có thể là một lý do, nhưng không phải là bằng chứng.",
   "qy_estimate": "Đây là ước tính. Có thể có từ {a} đến {b} lượt nhấp.",
   "qy_f_description": "Mô tả trang",
   "qy_f_search": "Thấy được trong tìm kiếm",

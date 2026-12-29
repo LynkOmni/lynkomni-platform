@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "3012bebf2b9d8c9bcb867a4504b336703edd6bcb27a19e2f531b4f8f30bf7480",
+ "source_sha256": "670a68abd3941b221bf236acafc5a7a396b618e25c145894301fbcbacd0cdd75",
  "texts": {
   "qy_ad_do": "Yenza uhlaka lwesikhangiso",
   "qy_ad_need": "Akukabi khona idatha. Ekhasini elithi “Ukusetha”, letha uhlu lwamagama olunezintengo zokuchofoza, bese uthayipha ukuthi kungaki ekusesheni okungu-100 okuletha ukuchofoza.",
@@ -119,6 +119,9 @@
   "qy_dr_sub": "I-{me} ikulungise ngokwayo. Akukho okuthunyelwayo noma okushintshwayo ngaphambi kokuba umuntu anqume.",
   "qy_dr_to": "Qondisa amakheli amadala kwamasha",
   "qy_each": "Izindleko ze-oda elilodwa",
+  "qy_ed": "I-Google iguqule usesho lwayo ngesikhathi esifanayo",
+  "qy_ed_nw": "I-Google iguqula usesho lwayo: {n}",
+  "qy_ed_sub": "Lokhu nakho kungaba yisizathu, kodwa akubona ubufakazi.",
   "qy_estimate": "Isilinganiso. Lindela ukuchofoza okuphakathi kuka-{a} no-{b}.",
   "qy_f_description": "Incazelo yekhasi",
   "qy_f_search": "Kubonakala osesheni",

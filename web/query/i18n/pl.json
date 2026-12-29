@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "3012bebf2b9d8c9bcb867a4504b336703edd6bcb27a19e2f531b4f8f30bf7480",
+ "source_sha256": "670a68abd3941b221bf236acafc5a7a396b618e25c145894301fbcbacd0cdd75",
  "texts": {
   "qy_ad_do": "Utwórz szkic reklamy",
   "qy_ad_need": "Nie ma jeszcze danych. Na stronie „Ustawienia” dodaj listę słów z cenami kliknięć i wpisz, ile ze 100 wyszukiwań daje kliknięcie.",
@@ -119,6 +119,9 @@
   "qy_dr_sub": "{me} przygotowuje je bez Twojego udziału. Nic nie jest wysyłane ani zmieniane, dopóki nie zdecyduje człowiek.",
   "qy_dr_to": "Kieruj stare adresy na nowe",
   "qy_each": "Koszt jednego zamówienia",
+  "qy_ed": "W tym samym czasie Google zmienił swoją wyszukiwarkę",
+  "qy_ed_nw": "Google zmienia swoją wyszukiwarkę: {n}",
+  "qy_ed_sub": "To też może być przyczyna, ale nie jest to dowód.",
   "qy_estimate": "To szacunek. Spodziewaj się od {a} do {b} kliknięć.",
   "qy_f_description": "Opis strony",
   "qy_f_search": "Znajdowana w wyszukiwaniu",

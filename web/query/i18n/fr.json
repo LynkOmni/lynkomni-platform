@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "3012bebf2b9d8c9bcb867a4504b336703edd6bcb27a19e2f531b4f8f30bf7480",
+ "source_sha256": "670a68abd3941b221bf236acafc5a7a396b618e25c145894301fbcbacd0cdd75",
  "texts": {
   "qy_ad_do": "Créer un brouillon d’annonce",
   "qy_ad_need": "Pas encore de données. Sur la page Configuration, importez une liste de mots avec les prix des clics, et indiquez combien de recherches sur 100 donnent un clic.",
@@ -119,6 +119,9 @@
   "qy_dr_sub": "{me} les a préparés tout seul. Rien n'est envoyé ni changé avant qu'une personne décide.",
   "qy_dr_to": "Mener les anciennes adresses vers les nouvelles",
   "qy_each": "Coût d’une commande",
+  "qy_ed": "Google a modifié sa recherche au même moment",
+  "qy_ed_nw": "Google modifie sa recherche : {n}",
+  "qy_ed_sub": "Cela peut aussi être une raison, mais ce n’est pas une preuve.",
   "qy_estimate": "Une estimation. Attendez-vous à un nombre de clics entre {a} et {b}.",
   "qy_f_description": "Description de la page",
   "qy_f_search": "Trouvée par la recherche",

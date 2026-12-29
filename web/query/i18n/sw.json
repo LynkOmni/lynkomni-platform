@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "3012bebf2b9d8c9bcb867a4504b336703edd6bcb27a19e2f531b4f8f30bf7480",
+ "source_sha256": "670a68abd3941b221bf236acafc5a7a396b618e25c145894301fbcbacd0cdd75",
  "texts": {
   "qy_ad_do": "Tengeneza rasimu ya tangazo",
   "qy_ad_need": "Bado hakuna data. Kwenye ukurasa wa “Usanidi”, leta orodha ya maneno yenye bei za mibofyo, na uandike ni mara ngapi kati ya utafutaji 100 mtu hubofya.",
@@ -119,6 +119,9 @@
   "qy_dr_sub": "{me} iliziandaa yenyewe. Hakuna kinachotumwa wala kubadilishwa kabla mtu hajaamua.",
   "qy_dr_to": "Elekeza anwani za zamani kwenye mpya",
   "qy_each": "Gharama ya oda moja",
+  "qy_ed": "Google ilibadilisha utafutaji wake wakati huohuo",
+  "qy_ed_nw": "Google inabadilisha utafutaji wake: {n}",
+  "qy_ed_sub": "Hii pia inaweza kuwa sababu, lakini si uthibitisho.",
   "qy_estimate": "Haya ni makadirio. Tarajia mibofyo kati ya {a} na {b}.",
   "qy_f_description": "Maelezo ya ukurasa",
   "qy_f_search": "Unaonekana kwenye utafutaji",

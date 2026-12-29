@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "3012bebf2b9d8c9bcb867a4504b336703edd6bcb27a19e2f531b4f8f30bf7480",
+ "source_sha256": "670a68abd3941b221bf236acafc5a7a396b618e25c145894301fbcbacd0cdd75",
  "texts": {
   "qy_ad_do": "Ẹ ṣe àkọsílẹ̀ àkọ́kọ́ ìpolówó",
   "qy_ad_need": "Kò tíì sí détà. Lórí ojú ìwé “Ìṣètò”, ẹ mú àkójọ ọ̀rọ̀ tó ní iye owó títẹ wọlé, kí ẹ sì kọ iye ìwádìí nínú 100 tó ń mú títẹ wá.",
@@ -119,6 +119,9 @@
   "qy_dr_sub": "{me} ló pèsè wọn fúnra rẹ̀. A kì í fi nǹkan kan ránṣẹ́, a kì í sì yí nǹkan kan padà kí ènìyàn tó pinnu.",
   "qy_dr_to": "Ẹ darí àwọn àdírẹ́sì àtijọ́ sí tuntun",
   "qy_each": "Iye owó ìbéèrè ọjà kan",
+  "qy_ed": "Google yí ìwádìí rẹ̀ padà ní àkókò kan náà",
+  "qy_ed_nw": "Google ń yí ìwádìí rẹ̀ padà: {n}",
+  "qy_ed_sub": "Èyí náà lè jẹ́ ìdí, àmọ́ kì í ṣe ẹ̀rí.",
   "qy_estimate": "Àfojúdá ni. Ẹ retí títẹ láàrin {a} àti {b}.",
   "qy_f_description": "Àpèjúwe ojú ìwé",
   "qy_f_search": "Ó hàn nínú ìwádìí",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "3012bebf2b9d8c9bcb867a4504b336703edd6bcb27a19e2f531b4f8f30bf7480",
+ "source_sha256": "670a68abd3941b221bf236acafc5a7a396b618e25c145894301fbcbacd0cdd75",
  "texts": {
   "qy_ad_do": "Reklam taslağı hazırla",
   "qy_ad_need": "Henüz veri yok. Kurulum sayfasında tıklama fiyatları olan bir sözcük listesi getirin ve 100 aramadan kaçının tıklama getirdiğini yazın.",
@@ -119,6 +119,9 @@
   "qy_dr_sub": "{me} bunları kendi başına hazırladı. Bir kişi karar vermeden hiçbir şey gönderilmez ya da değişmez.",
   "qy_dr_to": "Eski adresleri yenilerine yönlendirme",
   "qy_each": "Bir siparişin maliyeti",
+  "qy_ed": "Google aynı dönemde aramasını değiştirdi",
+  "qy_ed_nw": "Google aramasını değiştiriyor: {n}",
+  "qy_ed_sub": "Bu da bir neden olabilir, ama kanıt değildir.",
   "qy_estimate": "Bu bir tahmindir. {a} ile {b} arasında tıklama bekleyin.",
   "qy_f_description": "Sayfa açıklaması",
   "qy_f_search": "Aramada görünür",

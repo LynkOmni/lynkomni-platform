@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "3012bebf2b9d8c9bcb867a4504b336703edd6bcb27a19e2f531b4f8f30bf7480",
+ "source_sha256": "670a68abd3941b221bf236acafc5a7a396b618e25c145894301fbcbacd0cdd75",
  "texts": {
   "qy_ad_do": "Lag et annonseutkast",
   "qy_ad_need": "Ingen data ennå. Hent inn en ordliste med klikkpriser på siden «Oppsett», og skriv hvor mange av 100 søk som gir et klikk.",
@@ -119,6 +119,9 @@
   "qy_dr_sub": "{me} har forberedt dem på egen hånd. Ingenting sendes eller endres før et menneske bestemmer.",
   "qy_dr_to": "Led gamle adresser til nye",
   "qy_each": "Kostnad for én bestilling",
+  "qy_ed": "Google endret søket sitt samtidig",
+  "qy_ed_nw": "Google endrer søket sitt: {n}",
+  "qy_ed_sub": "Dette kan også være en grunn, men er ikke et bevis.",
   "qy_estimate": "Et anslag. Regn med mellom {a} og {b} klikk.",
   "qy_f_description": "Sidebeskrivelse",
   "qy_f_search": "Vises i søk",

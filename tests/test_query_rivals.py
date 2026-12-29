@@ -45,6 +45,22 @@ class Rivals(unittest.TestCase):
         self.go("rival", address="https://oven.example"); self.go("rival", address="https://small.example"); self.assertEqual(self.r.month(), 3); self.assertEqual(self.r.month(), 0); self.assertEqual(self.r.band("small.example")["band"], None)
         self.r.bands.m, self.r.bands.l = "2026-12", {"oven.example": 5_000}; self.r.month(); self.assertEqual(self.r.band("oven.example"), {"month": "2026-12", "band": 5_000, "before": 10_000}); self.assertIsNone(self.r.band("never.example"))
 
+    def test_days_on_which_the_search_engine_changed(self):
+        """24 December 2026. Near a fall: whatever ended within 35 days (19 November) or still goes on."""
+        U = lambda i, b, e: {"id": i, "name": f"Update {i}", "begin": b, "end": e}; src = self.r.updates = P.SandboxSearchUpdates(U("a", "2026-11-01", "2026-11-18"), U("b", "2026-11-10", "2026-11-27"), U("c", "2026-12-20", None)); auto = Q.QueryAutomations(self.p, self.q); names = lambda t=T: [x["name"][-1] for x in self.r.engine_days(t)]
+        for m in ("m", "n", "o"): auto.engine_days(m, None, T)
+        self.assertEqual((src.asked, names()), (1, ["c", "b"]), "asked once a day, however many businesses there are"); self.assertEqual(self.r.engine_days(T)[0]["end"], None)
+        src.rows[2]["end"] = "2026-12-25"; src.rows.pop(1); auto.engine_days("m", None, T + Q.DAY); self.assertEqual((src.asked, [x["end"] for x in self.r.engine_days(T + Q.DAY)]), (2, ["2026-12-25"]), "it ended, and one that was taken back is gone")
+        src.since = lambda d: setattr(src, "asked", src.asked + 1); t = T + 2 * Q.DAY; [auto.engine_days("m", None, t + 60 * i) for i in range(5)]; self.assertEqual((src.asked, names(t)), (3, ["c"]), "nothing could be read: asked once an hour, and what is known stays"); auto.engine_days("m", None, t + 3600); self.assertEqual(src.asked, 4)
+
+    def test_the_status_page_is_read_with_care(self):
+        import json
+        row = {"id": "x1", "service_name": "Ranking", "external_desc": "November 2026 core update", "begin": "2026-11-10T17:00:00+00:00", "end": "2026-11-28T02:00:00-08:00", "affected_products": [{"title": "Ranking"}]}
+        got = lambda *l, st=200, raw=None: P.GoogleSearchStatus(lambda a: (st, raw if raw is not None else json.dumps(list(l)).encode())).since("2026-10-01")
+        self.assertEqual(got(row, {**row, "id": "x2", "external_desc": "Ranking is experiencing an ongoing issue"}, {**row, "id": "x3", "service_name": "Crawling", "affected_products": []}, {**row, "id": "x4", "end": "2026-09-01T00:00:00Z", "begin": "2026-08-20T00:00:00Z"}, {**row, "id": "x5", "begin": "soon"}, "?", None),
+                         [{"id": "x1", "name": "November 2026 core update", "begin": "2026-11-10", "end": "2026-11-28"}]); self.assertEqual(got({**row, "end": None})[0]["end"], None)
+        self.assertEqual([got(st=503), got(raw=b"<html>"), got(raw=b"{}"), got()], [None, None, None, []])
+
     def test_a_range_needs_enough_members_and_gives_nobody_away(self):
         self.go("rival", address="https://oven.example"); self.r.month()
         def member(i, visits, join=True):
