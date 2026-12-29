@@ -130,3 +130,5 @@
 .ch-text a { color: inherit; font-weight: 600; text-decoration: underline; display: inline-flex; align-items: center; min-block-size: var(--touch-target); max-inline-size: 100%; overflow-wrap: anywhere; }   /* a link in a message is as easy to press as a button */
 /* The box behind the file button of a ticket (ts/src/supportfile.ts). */
 .sfi-file { position: absolute; inline-size: 1px; block-size: 1px; opacity: 0; pointer-events: none; }
+/* A file on its way, inside a message: the words stay readable on the message colour. */
+.ch-msg .ph-ustate, .ch-bubble .ph-ustate, .sud-talk .ph-ustate, .sup-open .ph-ustate { color: inherit; }
