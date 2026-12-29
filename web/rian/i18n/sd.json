@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "761605e6d5eb07523ee782785ed541da60a6193703b59470bfdafa4038e379ca",
+ "source_sha256": "fca89a03e56c6054a7305d6a05eb5a26f1042316c68282ecbfd317a9a4a3ca47",
  "texts": {
   "rn_add": "شامل ڪريو",
   "rn_add_file": "فائل شامل ڪريو",
@@ -120,6 +120,7 @@
   "rn_file_part": "{name} شامل ڪئي وئي. اسسٽنٽ کي حڪم ڏيڻ وارو حصو ڇڏيو ويو.",
   "rn_files": "توهان جون فائلون",
   "rn_files_none": "اڃا ڪا فائل ناهي.",
+  "rn_files_note": "ڳالهه ٻولهه، منصوبي يا مددگار ۾ شامل ڪيل فائلون هتي نظر اچن ٿيون.",
   "rn_from_business_computer": "توهان جي ڪاروبار جي پنهنجي ڪمپيوٽر مان",
   "rn_from_device": "هن ڊوائيس مان",
   "rn_from_lynkomni_server": "LynkOmni جي سرور مان",

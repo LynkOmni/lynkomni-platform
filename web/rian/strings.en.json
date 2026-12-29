@@ -188,6 +188,7 @@
  "rn_train": "What you write here never trains LynkRian.",
  "rn_ph_none": "A photo is read by a business’s own computer. None is connected here.",
  "rn_ph_try": "Try a sample photo",
+ "rn_files_note": "Files added to a chat, a project or a helper stand here.",
  "rn_new": "New chat",
  "rn_no_chats": "No chats yet. Ask something and it is kept here.",
  "rn_none_found": "No chat holds these words.",

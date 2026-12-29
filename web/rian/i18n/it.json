@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "761605e6d5eb07523ee782785ed541da60a6193703b59470bfdafa4038e379ca",
+ "source_sha256": "fca89a03e56c6054a7305d6a05eb5a26f1042316c68282ecbfd317a9a4a3ca47",
  "texts": {
   "rn_add": "Aggiungi",
   "rn_add_file": "Aggiungi un file",
@@ -120,6 +120,7 @@
   "rn_file_part": "{name} è stato aggiunto. Una parte che cerca di dare ordini all'assistente è stata esclusa.",
   "rn_files": "I suoi file",
   "rn_files_none": "Ancora nessun file.",
+  "rn_files_note": "Qui compaiono i file che aggiunge a una chat, a un progetto o a un aiutante.",
   "rn_from_business_computer": "Dal computer della Sua attività",
   "rn_from_device": "Da questo dispositivo",
   "rn_from_lynkomni_server": "Dal server di LynkOmni",

@@ -60,6 +60,10 @@
 .rn-also > .rn-dim { padding-inline-start: 10px; }
 .rn .rn-also button { text-align: start; color: var(--text-primary); }
 .rn-part { display: flex; flex-direction: column; gap: 4px; align-items: stretch; }
+/* The name of a group never looks like one of its entries. */
+.rn-lab { font: 700 15px/1.3 var(--font-heading); color: var(--brand-ink); }
+.rn-field > .rn-lab, .rn-card > .rn-lab { color: var(--text-primary); }
+.rn-part > .rn-lab { border-inline-start: 3px solid var(--brand-ink); padding-inline-start: 10px; }
 .rn .rn-part > button { align-self: flex-start; }
 .rn-new { flex: none; font-size: 13px; color: var(--brand-ink); }
 .rn .rn-mem .rn-file { flex: 1; text-align: start; justify-content: flex-start; }

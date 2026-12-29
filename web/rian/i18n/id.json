@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "761605e6d5eb07523ee782785ed541da60a6193703b59470bfdafa4038e379ca",
+ "source_sha256": "fca89a03e56c6054a7305d6a05eb5a26f1042316c68282ecbfd317a9a4a3ca47",
  "texts": {
   "rn_add": "Tambah",
   "rn_add_file": "Tambah berkas",
@@ -120,6 +120,7 @@
   "rn_file_part": "{name} ditambahkan. Bagian yang mencoba memberi perintah kepada asisten tidak disertakan.",
   "rn_files": "File Anda",
   "rn_files_none": "Belum ada berkas.",
+  "rn_files_note": "Berkas yang ditambahkan ke obrolan, proyek, atau pembantu tampil di sini.",
   "rn_from_business_computer": "Dari komputer usaha Anda sendiri",
   "rn_from_device": "Dari perangkat ini",
   "rn_from_lynkomni_server": "Dari server LynkOmni",

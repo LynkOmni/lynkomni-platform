@@ -95,7 +95,7 @@ export class RianDemo {
   html(alone = false): string { return `${alone && this.view.screen === "chat" && (this.view.chat.turns.length || this.view.task) ? "" : `<p class="of-sample">${this.c.icon("ui-info")}<span>${esc(this.c.t("rn_sample"))}</span></p>`}<div class="rn-room">${this.view.html()}</div>`; }
   act(a: string): boolean {
     const top = roLog()?.scrollTop ?? 0, was = this.view.screen; if (!a.startsWith("rn:") || !this.view.act(a)) return false;
-    requestAnimationFrame(() => { if (/^rn:(send|goon|edit|edask|news|task|tk:item|say|again|bigger|ai|open|pick|into|ask:wrong|ask:read|ask:acts|ask:file|dn|why|ask:into)\b/.test(a)) roToNewest(a.startsWith("rn:ask:")); else if (this.view.screen === was) roBack(top); }); return true;
+    requestAnimationFrame(() => { if (/^rn:(send|goon|edit|edask|news|task|tk:item|say|again|bigger|ai|open|pick|into|ask:wrong|ask:read|ask:acts|ask:file|dn|why|ask:into)\b/.test(a)) roToNewest(a.startsWith("rn:ask:")); else if (this.view.screen === was) { roBack(top); if (was !== "chat" && this.view.note) document.querySelector(".rn-page .rn-note")?.scrollIntoView({ block: "nearest" }); } }); return true;   // "Saved." or what is missing is never left out of sight
   }
   /** True when the page should draw again. */
   input(name: string, value: string): boolean { return name.startsWith("rn:") && this.view.input(name, value); }

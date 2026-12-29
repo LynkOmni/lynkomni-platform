@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "761605e6d5eb07523ee782785ed541da60a6193703b59470bfdafa4038e379ca",
+ "source_sha256": "fca89a03e56c6054a7305d6a05eb5a26f1042316c68282ecbfd317a9a4a3ca47",
  "texts": {
   "rn_add": "新增",
   "rn_add_file": "新增檔案",
@@ -120,6 +120,7 @@
   "rn_file_part": "已加入 {name}。其中試圖對助理下達命令的部分已略去。",
   "rn_files": "你的檔案",
   "rn_files_none": "還沒有檔案。",
+  "rn_files_note": "加入聊天、專案或助手的檔案會顯示在這裡。",
   "rn_from_business_computer": "來自您企業自己的電腦",
   "rn_from_device": "來自這部裝置",
   "rn_from_lynkomni_server": "來自 LynkOmni 的伺服器",

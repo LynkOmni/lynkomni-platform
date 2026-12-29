@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "th",
  "native": "ไทย",
- "source_sha256": "761605e6d5eb07523ee782785ed541da60a6193703b59470bfdafa4038e379ca",
+ "source_sha256": "fca89a03e56c6054a7305d6a05eb5a26f1042316c68282ecbfd317a9a4a3ca47",
  "texts": {
   "rn_add": "เพิ่ม",
   "rn_add_file": "เพิ่มไฟล์",
@@ -120,6 +120,7 @@
   "rn_file_part": "เพิ่ม {name} แล้ว ตัดส่วนที่พยายามสั่งผู้ช่วยออก",
   "rn_files": "ไฟล์ของคุณ",
   "rn_files_none": "ยังไม่มีไฟล์",
+  "rn_files_note": "ไฟล์ที่เพิ่มในแชต โครงการ หรือผู้ช่วยจะแสดงที่นี่",
   "rn_from_business_computer": "จากคอมพิวเตอร์ของธุรกิจคุณเอง",
   "rn_from_device": "จากอุปกรณ์นี้",
   "rn_from_lynkomni_server": "จากเซิร์ฟเวอร์ของ LynkOmni",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "761605e6d5eb07523ee782785ed541da60a6193703b59470bfdafa4038e379ca",
+ "source_sha256": "fca89a03e56c6054a7305d6a05eb5a26f1042316c68282ecbfd317a9a4a3ca47",
  "texts": {
   "rn_add": "Faʻaopoopo",
   "rn_add_file": "Faʻaopoopo se faila",
@@ -120,6 +120,7 @@
   "rn_file_part": "Ua faaopoopo {name}. Ua aveese se vaega e taumafai e faatonu le fesoasoani.",
   "rn_files": "Au faila",
   "rn_files_none": "E leai ni faila.",
+  "rn_files_note": "O faila e faʻaopoopo i se talanoaga, se poloketi po o se fesoasoani e vaʻaia iinei.",
   "rn_from_business_computer": "Mai le komepiuta a lau pisinisi",
   "rn_from_device": "Mai lenei masini",
   "rn_from_lynkomni_server": "Mai le sini a LynkOmni",

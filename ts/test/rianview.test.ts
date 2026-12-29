@@ -129,3 +129,6 @@ test("the larger model picked before asking: one question only, and a sure ready
   const { v, asked } = make("All is well."); v.act("rn:larger"); assert.match(v.html(), /rn-larger/); await v.send("What is LynkPOS?"); assert.deepEqual(asked, []);
   v.act("rn:larger"); await v.send("how did we do"); assert.deepEqual(asked, ["volt"]); assert.doesNotMatch(v.html(), /rn-larger/); await v.send("and how was last week for us"); assert.deepEqual(asked, ["volt", "flex"]);
 });
+test("no files yet: the page says what stands there and offers the first one", () => {
+  const { v } = make(""); v.act("rn:go:files"); assert.match(v.html(), /rn-card[^]*data-act="rn:newfile"/);
+});

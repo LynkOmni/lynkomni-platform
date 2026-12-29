@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "761605e6d5eb07523ee782785ed541da60a6193703b59470bfdafa4038e379ca",
+ "source_sha256": "fca89a03e56c6054a7305d6a05eb5a26f1042316c68282ecbfd317a9a4a3ca47",
  "texts": {
   "rn_add": "添加",
   "rn_add_file": "添加文件",
@@ -120,6 +120,7 @@
   "rn_file_part": "已添加 {name}。其中试图向助手下达命令的部分已略去。",
   "rn_files": "你的文件",
   "rn_files_none": "还没有文件。",
+  "rn_files_note": "添加到聊天、项目或助手的文件会显示在这里。",
   "rn_from_business_computer": "来自您企业自己的电脑",
   "rn_from_device": "来自这台设备",
   "rn_from_lynkomni_server": "来自 LynkOmni 的服务器",

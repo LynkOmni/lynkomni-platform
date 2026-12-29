@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ru",
  "native": "Русский",
- "source_sha256": "761605e6d5eb07523ee782785ed541da60a6193703b59470bfdafa4038e379ca",
+ "source_sha256": "fca89a03e56c6054a7305d6a05eb5a26f1042316c68282ecbfd317a9a4a3ca47",
  "texts": {
   "rn_add": "Добавить",
   "rn_add_file": "Добавить файл",
@@ -120,6 +120,7 @@
   "rn_file_part": "Файл {name} добавлен. Часть, которая пытается отдавать команды помощнику, пропущена.",
   "rn_files": "Ваши файлы",
   "rn_files_none": "Файлов пока нет.",
+  "rn_files_note": "Здесь видны файлы, добавленные в чат, проект или помощнику.",
   "rn_from_business_computer": "С компьютера вашей компании",
   "rn_from_device": "С этого устройства",
   "rn_from_lynkomni_server": "С сервера LynkOmni",

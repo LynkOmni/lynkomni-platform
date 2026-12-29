@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "761605e6d5eb07523ee782785ed541da60a6193703b59470bfdafa4038e379ca",
+ "source_sha256": "fca89a03e56c6054a7305d6a05eb5a26f1042316c68282ecbfd317a9a4a3ca47",
  "texts": {
   "rn_add": "הוספה",
   "rn_add_file": "הוספת קובץ",
@@ -120,6 +120,7 @@
   "rn_file_part": "הקובץ {name} נוסף. חלק שמנסה לתת פקודות לעוזר הושמט.",
   "rn_files": "הקבצים שלכם",
   "rn_files_none": "אין עדיין קבצים.",
+  "rn_files_note": "כאן מופיעים הקבצים שנוספו לצ׳אט, לפרויקט או לעוזר.",
   "rn_from_business_computer": "מהמחשב של העסק שלכם",
   "rn_from_device": "מהמכשיר הזה",
   "rn_from_lynkomni_server": "מהשרת של LynkOmni",

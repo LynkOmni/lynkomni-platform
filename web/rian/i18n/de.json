@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "761605e6d5eb07523ee782785ed541da60a6193703b59470bfdafa4038e379ca",
+ "source_sha256": "fca89a03e56c6054a7305d6a05eb5a26f1042316c68282ecbfd317a9a4a3ca47",
  "texts": {
   "rn_add": "Hinzufügen",
   "rn_add_file": "Datei hinzufügen",
@@ -120,6 +120,7 @@
   "rn_file_part": "{name} wurde hinzugefügt. Ein Teil, der dem Assistenten Befehle geben will, wurde weggelassen.",
   "rn_files": "Ihre Dateien",
   "rn_files_none": "Noch keine Dateien.",
+  "rn_files_note": "Hier stehen die Dateien, die Sie einem Chat, einem Projekt oder einem Helfer hinzufügen.",
   "rn_from_business_computer": "Vom Computer Ihres Unternehmens",
   "rn_from_device": "Von diesem Gerät",
   "rn_from_lynkomni_server": "Vom Server von LynkOmni",

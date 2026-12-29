@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "761605e6d5eb07523ee782785ed541da60a6193703b59470bfdafa4038e379ca",
+ "source_sha256": "fca89a03e56c6054a7305d6a05eb5a26f1042316c68282ecbfd317a9a4a3ca47",
  "texts": {
   "rn_add": "Adăugați",
   "rn_add_file": "Adaugă un fișier",
@@ -120,6 +120,7 @@
   "rn_file_part": "{name} a fost adăugat. O parte care încearcă să dea ordine asistentului a fost lăsată deoparte.",
   "rn_files": "Fișierele dvs.",
   "rn_files_none": "Încă nu sunt fișiere.",
+  "rn_files_note": "Aici apar fișierele adăugate la o conversație, un proiect sau un ajutor.",
   "rn_from_business_computer": "De pe computerul afacerii dumneavoastră",
   "rn_from_device": "De pe acest dispozitiv",
   "rn_from_lynkomni_server": "De pe serverul LynkOmni",

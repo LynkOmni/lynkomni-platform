@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ug",
  "native": "ئۇيغۇرچە",
- "source_sha256": "761605e6d5eb07523ee782785ed541da60a6193703b59470bfdafa4038e379ca",
+ "source_sha256": "fca89a03e56c6054a7305d6a05eb5a26f1042316c68282ecbfd317a9a4a3ca47",
  "texts": {
   "rn_add": "قوشۇش",
   "rn_add_file": "ھۆججەت قوشۇش",
@@ -120,6 +120,7 @@
   "rn_file_part": "{name} قوشۇلدى. ياردەمچىگە بۇيرۇق بەرمەكچى بولغان قىسمى قالدۇرۇۋېتىلدى.",
   "rn_files": "ھۆججەتلىرىڭىز",
   "rn_files_none": "تېخى ھۆججەت يوق.",
+  "rn_files_note": "سۆھبەت، تۈر ياكى ياردەمچىگە قوشۇلغان ھۆججەتلەر بۇ يەردە كۆرۈنىدۇ.",
   "rn_from_business_computer": "كەسپىڭىزنىڭ ئۆز كومپيۇتېرىدىن",
   "rn_from_device": "بۇ ئۈسكۈنىدىن",
   "rn_from_lynkomni_server": "LynkOmni مۇلازىمېتىرىدىن",

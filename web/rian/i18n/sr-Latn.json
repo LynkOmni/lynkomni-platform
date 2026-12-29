@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr-Latn",
  "native": "Srpski (latinica)",
- "source_sha256": "761605e6d5eb07523ee782785ed541da60a6193703b59470bfdafa4038e379ca",
+ "source_sha256": "fca89a03e56c6054a7305d6a05eb5a26f1042316c68282ecbfd317a9a4a3ca47",
  "texts": {
   "rn_add": "Dodaj",
   "rn_add_file": "Dodaj datoteku",
@@ -120,6 +120,7 @@
   "rn_file_part": "Dodato: {name}. Deo koji pokušava da izdaje naredbe pomoćniku je izostavljen.",
   "rn_files": "Vaše datoteke",
   "rn_files_none": "Još nema fajlova.",
+  "rn_files_note": "Ovde stoje datoteke dodate razgovoru, projektu ili pomoćniku.",
   "rn_from_business_computer": "Sa računara vašeg preduzeća",
   "rn_from_device": "Sa ovog uređaja",
   "rn_from_lynkomni_server": "Sa servera LynkOmni",

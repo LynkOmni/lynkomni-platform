@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "761605e6d5eb07523ee782785ed541da60a6193703b59470bfdafa4038e379ca",
+ "source_sha256": "fca89a03e56c6054a7305d6a05eb5a26f1042316c68282ecbfd317a9a4a3ca47",
  "texts": {
   "rn_add": "Lägg till",
   "rn_add_file": "Lägg till en fil",
@@ -120,6 +120,7 @@
   "rn_file_part": "{name} har lagts till. En del som försöker ge assistenten order utelämnades.",
   "rn_files": "Dina filer",
   "rn_files_none": "Inga filer ännu.",
+  "rn_files_note": "Här står filerna som läggs till i en chatt, ett projekt eller en hjälpare.",
   "rn_from_business_computer": "Från ditt företags egen dator",
   "rn_from_device": "Från den här enheten",
   "rn_from_lynkomni_server": "Från LynkOmnis server",

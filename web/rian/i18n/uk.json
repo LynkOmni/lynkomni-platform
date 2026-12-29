@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "uk",
  "native": "Українська",
- "source_sha256": "761605e6d5eb07523ee782785ed541da60a6193703b59470bfdafa4038e379ca",
+ "source_sha256": "fca89a03e56c6054a7305d6a05eb5a26f1042316c68282ecbfd317a9a4a3ca47",
  "texts": {
   "rn_add": "Додати",
   "rn_add_file": "Додати файл",
@@ -120,6 +120,7 @@
   "rn_file_part": "Файл {name} додано. Частину, що намагається давати команди помічнику, пропущено.",
   "rn_files": "Ваші файли",
   "rn_files_none": "Файлів ще немає.",
+  "rn_files_note": "Тут видно файли, додані до чату, проєкту або помічника.",
   "rn_from_business_computer": "З комп’ютера вашої компанії",
   "rn_from_device": "З цього пристрою",
   "rn_from_lynkomni_server": "Із сервера LynkOmni",

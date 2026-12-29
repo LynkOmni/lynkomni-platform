@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "761605e6d5eb07523ee782785ed541da60a6193703b59470bfdafa4038e379ca",
+ "source_sha256": "fca89a03e56c6054a7305d6a05eb5a26f1042316c68282ecbfd317a9a4a3ca47",
  "texts": {
   "rn_add": "追加",
   "rn_add_file": "ファイルを追加",
@@ -120,6 +120,7 @@
   "rn_file_part": "{name} を追加しました。アシスタントに命令しようとする部分は除きました。",
   "rn_files": "あなたのファイル",
   "rn_files_none": "まだファイルはありません。",
+  "rn_files_note": "チャット、プロジェクト、ヘルパーに追加したファイルがここに並びます。",
   "rn_from_business_computer": "あなたのビジネスのコンピューターから",
   "rn_from_device": "この端末から",
   "rn_from_lynkomni_server": "LynkOmni のサーバーから",

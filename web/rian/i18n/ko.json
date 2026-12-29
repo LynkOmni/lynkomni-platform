@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "761605e6d5eb07523ee782785ed541da60a6193703b59470bfdafa4038e379ca",
+ "source_sha256": "fca89a03e56c6054a7305d6a05eb5a26f1042316c68282ecbfd317a9a4a3ca47",
  "texts": {
   "rn_add": "추가",
   "rn_add_file": "파일 추가",
@@ -120,6 +120,7 @@
   "rn_file_part": "{name}을(를) 추가했습니다. 어시스턴트에게 명령하려는 부분은 제외했습니다.",
   "rn_files": "내 파일",
   "rn_files_none": "아직 파일이 없습니다.",
+  "rn_files_note": "채팅, 프로젝트 또는 도우미에 추가한 파일이 여기에 표시됩니다.",
   "rn_from_business_computer": "내 비즈니스의 컴퓨터에서",
   "rn_from_device": "이 기기에서",
   "rn_from_lynkomni_server": "LynkOmni 서버에서",

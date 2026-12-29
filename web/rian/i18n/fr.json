@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "761605e6d5eb07523ee782785ed541da60a6193703b59470bfdafa4038e379ca",
+ "source_sha256": "fca89a03e56c6054a7305d6a05eb5a26f1042316c68282ecbfd317a9a4a3ca47",
  "texts": {
   "rn_add": "Ajouter",
   "rn_add_file": "Ajouter un fichier",
@@ -120,6 +120,7 @@
   "rn_file_part": "{name} a été ajouté. Une partie qui essaie de donner des ordres à l'assistant a été laissée de côté.",
   "rn_files": "Vos fichiers",
   "rn_files_none": "Aucun fichier pour l’instant.",
+  "rn_files_note": "Les fichiers ajoutés à une discussion, à un projet ou à un assistant s’affichent ici.",
   "rn_from_business_computer": "Depuis l'ordinateur de votre entreprise",
   "rn_from_device": "Depuis cet appareil",
   "rn_from_lynkomni_server": "Depuis le serveur de LynkOmni",

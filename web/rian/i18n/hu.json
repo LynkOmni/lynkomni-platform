@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "761605e6d5eb07523ee782785ed541da60a6193703b59470bfdafa4038e379ca",
+ "source_sha256": "fca89a03e56c6054a7305d6a05eb5a26f1042316c68282ecbfd317a9a4a3ca47",
  "texts": {
   "rn_add": "Hozzáadás",
   "rn_add_file": "Fájl hozzáadása",
@@ -120,6 +120,7 @@
   "rn_file_part": "Hozzáadva: {name}. Az asszisztenst utasítani próbáló rész kimaradt.",
   "rn_files": "A fájljai",
   "rn_files_none": "Még nincs fájl.",
+  "rn_files_note": "Itt láthatók a csevegéshez, projekthez vagy segítőhöz adott fájlok.",
   "rn_from_business_computer": "A vállalkozása saját számítógépéről",
   "rn_from_device": "Erről az eszközről",
   "rn_from_lynkomni_server": "A LynkOmni szerveréről",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "761605e6d5eb07523ee782785ed541da60a6193703b59470bfdafa4038e379ca",
+ "source_sha256": "fca89a03e56c6054a7305d6a05eb5a26f1042316c68282ecbfd317a9a4a3ca47",
  "texts": {
   "rn_add": "जोड़ें",
   "rn_add_file": "फ़ाइल जोड़ें",
@@ -120,6 +120,7 @@
   "rn_file_part": "{name} जोड़ी गई। सहायक को आदेश देने वाला हिस्सा छोड़ दिया गया।",
   "rn_files": "आपकी फ़ाइलें",
   "rn_files_none": "अभी कोई फ़ाइल नहीं।",
+  "rn_files_note": "किसी चैट, प्रोजेक्ट या सहायक में जोड़ी गई फ़ाइलें यहाँ दिखती हैं।",
   "rn_from_business_computer": "आपके व्यवसाय के अपने कंप्यूटर से",
   "rn_from_device": "इस डिवाइस से",
   "rn_from_lynkomni_server": "LynkOmni के सर्वर से",

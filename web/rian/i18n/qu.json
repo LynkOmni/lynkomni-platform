@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "761605e6d5eb07523ee782785ed541da60a6193703b59470bfdafa4038e379ca",
+ "source_sha256": "fca89a03e56c6054a7305d6a05eb5a26f1042316c68282ecbfd317a9a4a3ca47",
  "texts": {
   "rn_add": "Yapay",
   "rn_add_file": "Qillqasqata yapay",
@@ -120,6 +120,7 @@
   "rn_file_part": "{name} yapasqa. Yanapaqta kamachiyta munaq rakiqa qichusqam.",
   "rn_files": "Archivoykikuna",
   "rn_files_none": "Manaraq willañiqikuna kanchu.",
+  "rn_files_note": "Rimanakuyman, ruwanaman utaq yanapaqman yapasqa archivokunaqa kaypin rikukun.",
   "rn_from_business_computer": "Qhatuynikipa computadoranmanta",
   "rn_from_device": "Kay dispositivomanta",
   "rn_from_lynkomni_server": "LynkOmnipa servidornimanta",

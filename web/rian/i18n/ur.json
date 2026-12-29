@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ur",
  "native": "اردو",
- "source_sha256": "761605e6d5eb07523ee782785ed541da60a6193703b59470bfdafa4038e379ca",
+ "source_sha256": "fca89a03e56c6054a7305d6a05eb5a26f1042316c68282ecbfd317a9a4a3ca47",
  "texts": {
   "rn_add": "شامل کریں",
   "rn_add_file": "فائل شامل کریں",
@@ -120,6 +120,7 @@
   "rn_file_part": "{name} شامل ہو گئی۔ اسسٹنٹ کو حکم دینے والا حصہ چھوڑ دیا گیا۔",
   "rn_files": "آپ کی فائلیں",
   "rn_files_none": "ابھی کوئی فائل نہیں۔",
+  "rn_files_note": "کسی بات چیت، منصوبے یا مددگار میں شامل کی گئی فائلیں یہاں نظر آتی ہیں۔",
   "rn_from_business_computer": "آپ کے کاروبار کے اپنے کمپیوٹر سے",
   "rn_from_device": "اس آلے سے",
   "rn_from_lynkomni_server": "LynkOmni کے سرور سے",
