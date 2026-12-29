@@ -280,6 +280,20 @@
    "retranslated": 67,
    "texts": 67
   },
+  "cctv": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-29",
+   "fingerprint": "816b4046d1f43a870a0bc510c156ec25edd89665f37db1bd275b9e7939ee5d1c",
+   "retranslated": 472,
+   "texts": 472
+  },
   "cctv-camera": {
    "checks": [
     "counts",
@@ -1554,6 +1568,20 @@
    "retranslated": 282,
    "texts": 282
   },
+  "rian": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-29",
+   "fingerprint": "1b687d1850983fe409ecf2cfb1aa2482aff1731a7c8e13db9e7c7f3ef5a5743f",
+   "retranslated": 309,
+   "texts": 309
+  },
   "rider-phone": {
    "checks": [
     "counts",
@@ -1721,6 +1749,20 @@
    "fingerprint": "f536bee9f12f5103633b70033e9a084bf523d7ec351ef8552dce63d385caa58e",
    "retranslated": 5,
    "texts": 5
+  },
+  "sounds": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-29",
+   "fingerprint": "8260f24b9c257bf3fe88afbea0bef3d99768a73fdb53fa225f0a64265383dd99",
+   "retranslated": 99,
+   "texts": 99
   },
   "status-page": {
    "checks": [
