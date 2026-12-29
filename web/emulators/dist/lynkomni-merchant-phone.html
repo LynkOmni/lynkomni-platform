@@ -617,8 +617,8 @@ button.lo-eye:not(.lo-eyebox > *):is(.lo-eye, #lo-eye-strong) { flex: none; disp
 .tp-label { margin: 8px 0 0; font: 600 14px var(--font-body); }
 .tp-field { display: flex; flex-direction: column; gap: 4px; font: 600 14px var(--font-body); }
 .tp-field input { block-size: 48px; inline-size: min(100%, 260px); box-sizing: border-box; padding-inline: 12px; border: 1px solid var(--border-strong); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); font: 16px var(--font-body); }
-.tp-menu { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 8px; margin-block: 8px; }
-.tp-menu > button { min-block-size: 48px; padding: 8px 14px; border: 1px solid var(--border-strong); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); font: 600 14px var(--font-body); cursor: pointer; }
+.tp-menu { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 8px; margin-block: 8px; }
+.tp-menu > button { min-inline-size: 0; overflow-wrap: anywhere; hyphens: auto; min-block-size: 48px; padding: 8px 14px; border: 1px solid var(--border-strong); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); font: 600 14px var(--font-body); cursor: pointer; }
 .tp-dots { position: relative; }
 .tp-n { position: absolute; inset-block-start: 1px; inset-inline-end: 1px; min-inline-size: 18px; padding-inline: 4px; box-sizing: border-box; border-radius: var(--radius-pill); background: var(--brand-primary); color: var(--on-brand); font: 700 11px/18px var(--font-body); }
 .tp-step .popts { display: none; }
@@ -652,7 +652,7 @@ button.lo-eye:not(.lo-eyebox > *):is(.lo-eye, #lo-eye-strong) { flex: none; disp
 .grid-side .tp-tools { padding: 0 0 8px; }
 .tp-tool { flex: 1 1 0; min-inline-size: 0; overflow-wrap: anywhere; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-block-size: 44px; padding: 6px 8px; border: 1px solid var(--border-strong); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); font: 600 12px/1.25 var(--font-body); text-align: start; cursor: pointer; }
 .tp-tool .ic, .tp-tool svg { inline-size: 18px; block-size: 18px; flex: none; }
-button.tp-ln { display: block; inline-size: 100%; grid-column: 1 / -1; min-block-size: 32px; padding: 4px 0; border: 0; background: none; color: var(--text-primary); font: inherit; text-align: start; cursor: pointer; }
+button.tp-ln { display: block; margin-block-end: 6px; inline-size: 100%; grid-column: 1 / -1; min-block-size: 32px; padding: 4px 0; border: 0; background: none; color: var(--text-primary); font: inherit; text-align: start; cursor: pointer; }
 .tp-ln .nm { text-decoration: underline; text-decoration-color: var(--border-strong); text-underline-offset: 3px; }
 .tp-said { display: block; margin: 2px 0; color: var(--text-secondary); font: 500 13px var(--font-body); overflow-wrap: anywhere; }
 .tp-two { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
