@@ -18,7 +18,7 @@ class Says:
         for i in range(0, len(self.text), 11): yield self.text[i:i + 11]
 
 
-def records(role, branch, person, question):
+def records(role, branch, person, question, before=""):
     out = [{"name": "Opening hours", "text": "Open 07:30 to 19:00"}]
     return out + [{"name": "Pay", "text": "Ama earns 180,000 RWF"}] if role == "owner" else out
 

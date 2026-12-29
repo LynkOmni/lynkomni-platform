@@ -55,6 +55,10 @@ test("the shop's own approved answers are given with no model: opening hours, in
   const { v, asked } = make("x", { business: () => A.approved("en") }); await v.send("When do you open?"); assert.match(v.html(), /We open from 9:00 to 17:00/); assert.match(v.html(), /Your business&#39;s own answer|Your business's own answer/); assert.equal(asked.length, 0);
 });
 
+test("the host learns what the question before was, also when an older answer is looked at again", async () => {
+  const got: [string, string][] = [], { v } = make("Fine.", { records: (q, before) => { got.push([q, before]); return []; } });
+  await v.send("Is Contoso a good customer in your view?"); await v.send("Write them a kind reminder"); assert.ok(got.some(([q, b]) => q.startsWith("Write") && b.startsWith("Is Contoso"))); assert.ok(got.some(([q, b]) => q.startsWith("Is Contoso") && b === "")); assert.ok(!got.some(([q, b]) => q === b));
+});
 test("the meaning finder offers its choices only where no model answers, and never stands in the way", async () => {
   const seen: string[] = [], near = async (q: string) => { seen.push(q); return [["p", 0, 6400]] as [string, number, number][]; }, pack = [{ id: "p", qs: ["How do I give money back?"], a: "Open the sale and choose Refund.", source: "help" }], q = "Reimburse someone please";
   const works = make("Fine.", { near, pack }); await works.v.send(q); assert.deepEqual([seen.length, works.asked.length], [0, 1]);

@@ -11,7 +11,7 @@ import { riDigits } from "./rian.js";
 import { RIAN_DIGEST } from "./riandigest.generated.js";
 import { RIAN_EXPLAIN } from "./rianexplain.generated.js";
 import { rfRead } from "./riandocs.js";
-import { rqTell, rqWaits } from "./rianrecords.js";
+import { rqPassages, rqTell, rqWaits } from "./rianrecords.js";
 import { rjListen } from "./rianspeech.js";
 import type { RfResult } from "./riandocs.js";
 import type { RkRecords } from "./riantaskview.js";
@@ -74,7 +74,7 @@ export class RianDemo {
       get trade() { return c.trade?.() ?? "shop"; }, canRead: c.canRead ?? ["invoices", "stock", "sales", "costs", "customers", "message", "bookings", "rents", "school"], pack: c.ready().map((e) => ({ id: e.id, qs: [e.q, ...(e.also ?? [])], a: e.a, source: e.source })), business: () => c.answers?.() ?? [], own: [], stores: this.stores, meter: this.meter, rules: this.rules,
       now: () => ({ online: c.online(), off: [], flex: [lang], volt: [lang], own: {}, server: ["volt", "crux"], ceiling: { limit: null, used: 0 } }),
       models: { flex: this.say, volt: this.say, crux: async (p) => { await roWait(2 * RO_WAIT); return this.work(p.kind); } },
-      records: () => [], offer: () => ({}), onDraft: () => undefined, flags: () => [], copy: (text) => { void navigator.clipboard?.writeText(text).catch(() => undefined); }, pickFile: (got) => roFile(got),
+      records: (q, before) => (c.currency ? rqPassages(q, this.records(), { t: c.t, money: (n, cur) => roMoney(n, cur, c.locale?.() ?? lang), count: (n) => host.number(String(n)), day: c.dayText, today: c.day, canRead: host.canRead, role }, before) : []), offer: () => ({}), onDraft: () => undefined, flags: () => [], copy: (text) => { void navigator.clipboard?.writeText(text).catch(() => undefined); }, pickFile: (got) => roFile(got),
       person: () => c.run("support:chat"), help: () => c.run("support:chat"), cruxPlace: () => "lynkomni_server",
       ...(c.mic ? { ear: { listen: async () => ((await c.mic!()) ? rjListen() : null), hear: async () => { await roWait(RO_WAIT); return { ok: true, text: c.t("rn_crux_hint") }; } } } : {}),   // the sandbox hears a sample question
       ...(c.waits ? { waits: c.waits } : {}),

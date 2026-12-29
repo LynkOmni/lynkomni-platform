@@ -55,7 +55,7 @@ def main(port, name, path, bank="chat_tasks.v1.json"):
         chat = C.new_chat(q["id"], "tester", q.get("today", "2026-12-25"))
         if q.get("file"):
             C.add_file(chat, "File", q["file"])
-        records = [{"name": "Records", "text": q["records"]}] if q.get("records") else []
+        records = q["records"] if isinstance(q.get("records"), list) else [{"name": "Records", "text": q["records"]}] if q.get("records") else []
         first, t0 = None, time.time()
         for said in q["says"]:
             C.say(chat, said, q.get("today", "2026-12-25"), True)

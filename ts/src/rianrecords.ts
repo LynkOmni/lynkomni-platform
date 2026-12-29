@@ -255,6 +255,57 @@ export function rqTell(question: string, all: RkRecords, c: RqCtx): { q: string;
   });
   if (!rows.length) return null; return rows.length === 1 ? { q: rows[0]!.q, a: rows[0]!.a.join("\n") } : { q: t("rn_from_records"), a: rows.map((r) => `${r.q}\n${r.a.join("\n")}`).join("\n\n") };
 }
+const RQ_MOST = 12, RQ_BACK = 14;
+/** The lines of the business's own records that belong to a question, for the AI model to answer from (a letter to late payers, "Which product should I order first?"). The same people see
+ *  the same things as in rqTell: never a cost price, never for whom a booking is, never why somebody is away. A list that is cut says how long it is, and its totals are worked out here.
+ *  before: the question before this one; who or what it named stands first when this one names nobody ("Write them a kind message about the invoice"). */
+export function rqPassages(question: string, all: RkRecords, c: RqCtx, before = ""): { name: string; text: string }[] {
+  const now = rqLines(question, all, c, false); if (!now.length) return before ? rqLines(before, all, c, false) : [];   // "Write to the first one" goes on with the list before it
+  const old = before ? rqLines(before, all, c, true) : []; if (!old.length || rqLines(question, all, c, true).length) return now;
+  const keys = new Set(old.map((x) => `${x.name}\n${x.text}`)); return [...old, ...now.filter((x) => !keys.has(`${x.name}\n${x.text}`))];
+}
+/** only: just the lines about somebody or something the question names. */
+function rqLines(question: string, all: RkRecords, c: RqCtx, only: boolean): { name: string; text: string }[] {
+  const t = c.t, may = (x: string): boolean => c.canRead.includes(x), role = (xs: readonly string[]): boolean => xs.includes(c.role), text = rqPlain(Array.from(question).slice(0, RIAN_FIND.question_chars).join("")), said = rzWords(text), out: { name: string; text: string }[] = [];
+  const small = new Set(rzWords(`${t("rn_rq_small")} ${t("rn_rq_did")}`.normalize("NFC"))), about = (...ks: string[]): boolean => !only && ks.some((k) => t(k).split(", ").some((p) => { const ws = rzWords(p.normalize("NFC").toLowerCase()), own = ws.filter((x) => !small.has(x)); return own.length > 0 && (ws.some((x) => rzUnspaced(x[0]!)) ? text.includes(p.toLowerCase()) : own.every((x) => said.some((y) => rpLike(y, x)))); }));
+  const named = (...xs: string[]): boolean => xs.some((x) => x.trim() !== "" && rqCut(text, rqPlain(x)) !== null), day = (n: number): string => new Date(Date.parse(`${c.today}T00:00:00Z`) - n * 864e5).toISOString().slice(0, 10), since = (d: string): number => Math.round((Date.parse(c.today) - Date.parse(d)) / 864e5);
+  const sum = (xs: readonly { currency: string; left: number }[]): string => { const m = new Map<string, number>(); for (const x of xs) m.set(x.currency, (m.get(x.currency) ?? 0) + x.left); return [...m].map(([cur, n]) => c.money(n, cur)).join(" + ") || c.count(0); };
+  const put = (name: string, head: readonly string[], rows: readonly string[], full = rows.length): void => { if (rows.length || head.length) out.push({ name, text: [...head, ...rows.slice(0, RQ_MOST), ...(full > RQ_MOST ? [`\u2026 ${c.count(RQ_MOST)} / ${c.count(full)}`] : [])].join("\n") }); };
+  const due = (d: string): string => `${t("rn_f_due")}: ${c.day(d)}${since(d) > 0 ? ` \u00b7 ${t("rn_tk_late", { n: c.count(since(d)) })}` : ""}`;
+  if (may("invoices") && role(RQ_MONEY)) {
+    const inv = all.invoices ?? [], his = inv.filter((i) => named(i.id, i.customer)), ask = about("rn_rq_owes", "rn_rq_late", "rn_rq_due", "rn_rq_paid", "rn_w_invoice", "rn_w_customer"), bills = all.bills ?? [], theirs = bills.filter((b) => named(b.id, b.supplier)), owe = about("rn_rq_bills", "rn_w_supplier") || !only && t("rn_rq_not").split(", ").some((x) => { const p = rzWords(x), one = [...p].sort().join(" "); return p.length > 0 && said.some((_, i) => said.slice(i, i + p.length).sort().join(" ") === one); });
+    if (his.length || ask && inv.length && !theirs.length && !(owe && !about("rn_w_customer", "rn_w_invoice"))) {
+      const of = his.length ? his : inv, open = of.filter((i) => i.left > 0 && !i.held).sort((a, b) => (a.due < b.due ? -1 : a.due > b.due ? 1 : 0)), late = open.filter((i) => i.due < c.today), held = of.filter((i) => i.left > 0 && i.held), paid = of.filter((i) => i.left === 0).sort((a, b) => ((a.paid ?? "") > (b.paid ?? "") ? -1 : 1)), line = (i: (typeof inv)[number], more: string): string => `${t("rn_w_invoice")} ${i.id} \u00b7 ${i.customer} \u00b7 ${more}`;
+      const whom = his.length ? ` \u00b7 ${[...new Set(his.map((i) => i.customer))].join(", ")}` : "";
+      put(`${t("rn_ow_total")}${whom}`, his.length && !open.length ? [] : [`${t("rn_ow_total")}${whom}: ${sum(open)} (${c.count(open.length)})`, `${t("rn_ow_late")}${whom}: ${sum(late)} (${c.count(late.length)})`],
+        [...open.map((i) => line(i, `${c.money(i.left, i.currency)} \u00b7 ${due(i.due)}`)), ...(his.length ? held : []).map((i) => line(i, `${c.money(i.left, i.currency)} \u00b7 ${t("rn_tk_left_out", { n: c.count(1) })}`)), ...(his.length || about("rn_rq_paid") ? paid : []).map((i) => line(i, `${t("rn_ow_paid")}${i.paid ? ` \u00b7 ${c.day(i.paid)}` : ""}`))]);
+    }
+    if (theirs.length || owe && bills.length) {
+      const of = (theirs.length ? theirs : bills).filter((b) => b.left > 0), sure = of.filter((b) => !b.held).sort((a, b) => (a.due < b.due ? -1 : a.due > b.due ? 1 : 0)), held = of.length - sure.length;
+      const whom = theirs.length ? ` \u00b7 ${[...new Set(theirs.map((b) => b.supplier))].join(", ")}` : "";
+      put(`${t("rn_ow_bills")}${whom}`, [`${t("rn_ow_bills")}${whom}: ${sum(sure)} (${c.count(sure.length)})`, ...(held ? [t("rn_ow_held", { n: c.count(held) })] : [])], sure.map((b) => `${b.id} \u00b7 ${b.supplier} \u00b7 ${c.money(b.left, b.currency)} \u00b7 ${due(b.due)}`));
+    }
+    if (all.cash?.length && about("rn_rq_cash")) put(c.day(c.today), [], all.cash.map((x) => `${x.name}: ${c.money(x.amount, x.currency)}`));
+  }
+  const items = may("stock") ? all.items ?? [] : [], prices = may("stock") ? all.prices ?? [] : [], sold = may("stock") && may("sales") && role(RQ_SOLD) ? all.sold ?? [] : [], mine = (x: { name: string }): boolean => named(x.name), anyItem = items.some(mine) || prices.some(mine);
+  if (items.length && (items.some(mine) || about("rn_rq_stock", "rn_w_stock_on_hand"))) { const of = items.some(mine) ? items.filter(mine) : [...items].sort((a, b) => a.on_hand - b.on_hand); put(t("rn_w_stock_on_hand"), [], of.map((i) => `${i.name}: ${c.count(i.on_hand / 1000)}`)); }
+  if (prices.length && (prices.some(mine) || about("rn_rq_price") && !anyItem && !(about("rn_rq_costs") && about("rn_rq_sold", "rn_rq_gain")))) put(t("rn_f_price"), [], (prices.some(mine) ? prices.filter(mine) : prices).map((x) => `${x.name}: ${c.money(x.price, x.currency)}`));
+  const names = new Map(items.map((i) => [i.id, i.name])), four = sold.filter((x) => names.has(x.item) && x.day >= day(28) && x.day < c.today);
+  if (four.length && (anyItem || about("rn_rq_top") || about("rn_rq_goods") && about("rn_rq_sold") || about("rn_rq_stock"))) {
+    const m = new Map<string, number>(); for (const x of four) m.set(x.item, (m.get(x.item) ?? 0) + x.quantity); const rows = [...m].map(([id, n]) => ({ name: names.get(id)!, n })).sort((a, b) => b.n - a.n || (a.name < b.name ? -1 : 1));
+    put(`${t("rn_tk_sales")} \u00b7 ${c.day(day(28))} \u2013 ${c.day(day(1))}`, [], (anyItem ? rows.filter(mine) : rows).map((x) => `${x.name}: ${c.count(x.n / 1000)}`));
+  }
+  if (role(RQ_OWNER)) for (const k of ["sales", "costs"] as const) {
+    const rows = (all[k] ?? []).filter((r) => r.day >= day(RQ_BACK) && r.day <= c.today); if (!may(k) || !rows.length || !about(...(k === "sales" ? ["rn_rq_sold", "rn_rq_made", "rn_rq_than"] : ["rn_rq_costs"]), "rn_rq_gain")) continue;
+    const m = new Map<string, number>(); for (const r of rows) m.set(`${r.day} ${r.currency}`, (m.get(`${r.day} ${r.currency}`) ?? 0) + r.amount);
+    out.push({ name: t(k === "sales" ? "rn_tk_sales" : "rn_tk_costs"), text: [...m].sort((a, b) => (a[0] > b[0] ? -1 : 1)).map(([x, n]) => `${t(k === "sales" ? "rn_tk_sales" : "rn_tk_costs")} \u00b7 ${c.day(x.slice(0, 10))}: ${c.money(n, x.slice(11))}`).join("\n") });
+  }
+  if (all.booked && may("bookings") && about("rn_rq_booked", "rn_w_booking", "rn_w_appointment")) {
+    const at = (m: number): string => `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`; put(t("rn_w_booking"), [], all.booked(c.today, day(-6)).filter((x) => x.state !== "cancelled").map((x) => `${c.day(x.day)} \u00b7 ${at(x.start)} \u2013 ${at(x.end)} \u00b7 ${x.with}`));
+  }
+  if (all.away && about("rn_rq_away")) put(t("rn_ow_away"), [], all.away(c.today, day(-6)).map((x) => `${x.name}${x.from && x.to ? `: ${c.day(x.from)} \u2013 ${c.day(x.to)}` : ""}`));
+  return out;
+}
 /** One thing a person waits for: its title on the Track page, what the page says about it now, and whether it has ended. more: other words people use for it. */
 export interface RqTrack { title: string; says: string; ended: boolean; more?: boolean }
 /** "Where is my order?" on a person's own page, from what the Track page knows, or null. What has ended is told only when nothing else fits. */
