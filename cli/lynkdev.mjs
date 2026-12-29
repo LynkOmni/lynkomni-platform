@@ -1,10 +1,12 @@
 #!/usr/bin/env node
 // LynkDev's command line tool on the developer's own computer: the clock, the file, the network of this computer. The rules are ts/src/devcli.ts.
 import { existsSync, mkdirSync, openSync, closeSync, readFileSync, renameSync, statSync, unlinkSync, writeFileSync } from "node:fs";
+import { spawn } from "node:child_process";
 import { createServer } from "node:http";
 import { homedir } from "node:os";
 import { join } from "node:path";
 import { createInterface } from "node:readline";
+import { NOTICES, PORT, envText, makeSample, practiceEnv } from "./samples.mjs";
 
 const built = "../ts/dist/src/devcli.js", here = existsSync(new URL(built, import.meta.url)) ? built : "./dist/devcli.js";   // in the repository the fresh build, in the package its own copy
 const { DevCli, cliWords } = await import(here), { docTerminal } = await import(here.replace("devcli", "docslive"));
@@ -43,15 +45,21 @@ async function send(d) {
 async function listen(argv, json) {
   const r = await withFile((c) => c.run(argv)); if (r.code) return show(r, json); show(r, json);
   if (!json) process.stdout.write("Waiting for notices. Use another window for commands. Press Ctrl+C to stop.\n");
-  for (;;) {
-    for (const d of await withFile((c) => c.due(r.json.listening))) { const said = await send(d), line = await withFile((c) => c.settled(d.hook, d.send, said)); if (line) process.stdout.write(`${json ? JSON.stringify({ number: d.number, type: d.type, said }) : line}\n`); }
-    await sleep(400);
-  }
+  return hand(r.json.listening, () => true, (d, said, line) => process.stdout.write(`${json ? JSON.stringify({ number: d.number, type: d.type, said }) : line}\n`));
+}
+/** Hands the notices that are due to the program that listens, for as long as `on` says. */
+async function hand(hook, on, told) {
+  while (on()) { for (const d of await withFile((c) => c.due(hook))) { const said = await send(d), line = await withFile((c) => c.settled(d.hook, d.send, said)); if (line) told(d, said, line); } await sleep(400); }
 }
 /** The practice API on this computer only: no other computer, and no web page, reaches it. */
 async function serve(argv, json) {
-  const i = argv.findIndex((x) => x.startsWith("--port")), raw = i < 0 ? "8787" : argv[i].includes("=") ? argv[i].split("=")[1] : argv[i + 1], port = Number(raw);
+  const i = argv.findIndex((x) => x.startsWith("--port")), raw = i < 0 ? String(PORT) : argv[i].includes("=") ? argv[i].split("=")[1] : argv[i + 1], port = Number(raw);
   if (!/^\d+$/.test(raw ?? "") || port > 65535) return show({ code: 2, text: "Use: lynkdev serve [--port 8787]", json: { error: { code: "usage" } } }, json);
+  const S = front(json); return new Promise((done) => { S.on("error", (e) => done(show(busy(e, port, "serve"), json))); S.listen(port, "127.0.0.1", () => show(SERVING(S.address().port), json)); });
+}
+const SERVING = (port) => ({ code: 0, text: `The practice API answers at http://localhost:${port}/v1\nThe agents' door is http://localhost:${port}/agents\nPress Ctrl+C to stop.`, json: { url: `http://localhost:${port}/v1` } });
+const busy = (e, port, cmd) => ({ code: 1, text: e.code === "EADDRINUSE" ? `Port ${port} is in use. Choose another: lynkdev ${cmd} --port ${port + 1}` : e.message, json: { error: { code: "port" } } });
+function front(json) {
   const answer = (res, status, body, id = "") => { res.writeHead(status, { "Content-Type": "application/json", "Cache-Control": "no-store", ...(id ? { "LynkOmni-Request": id } : {}) }); res.end(JSON.stringify(body)); };
   const S = createServer((req, res) => {
     if (!/^(localhost|127\.0\.0\.1)(:\d+)?$/.test(req.headers.host ?? "") || req.headers.origin) return answer(res, 403, { error: { code: "refused", message: "Only programs on this computer.", fix: "Call it from your own server code, never from a web page." } });
@@ -68,7 +76,18 @@ async function serve(argv, json) {
       catch { answer(res, 500, { error: { code: "refused", message: "The practice API could not answer.", fix: "Try again." } }); }
     });
   });
-  return new Promise((done) => { S.on("error", (e) => done(show({ code: 1, text: e.code === "EADDRINUSE" ? `Port ${port} is in use. Choose another: lynkdev serve --port ${port + 1}` : e.message, json: { error: { code: "port" } } }, json))); S.listen(port, "127.0.0.1", () => show({ code: 0, text: `The practice API answers at http://localhost:${S.address().port}/v1\nThe agents' door is http://localhost:${S.address().port}/agents\nPress Ctrl+C to stop.`, json: { url: `http://localhost:${S.address().port}/v1` } }, json)); });
+  return S;
+}
+/** Starts a program of the developer with the practice shop beside it, and stops both together. Without a command it stays, for a code editor. */
+async function runBeside(argv, json) {
+  const o = { port: PORT, notices: null, env: "" }; let i = 0; const how = () => show({ code: 2, text: "Use: lynkdev run [--notices] [--port 8787] <your command>, for example: lynkdev run node app.mjs", json: { error: { code: "usage" } } }, json);
+  for (; i < argv.length && argv[i].startsWith("--"); i++) { const [k, v] = argv[i].split("="); if (k === "--") { i++; break; } if (k === "--json") continue; if (k === "--notices") { o.notices = v ?? NOTICES; continue; } if (k !== "--port" && k !== "--env") return how(); const x = v ?? argv[++i]; if (!x || (k === "--port" && (!/^\d+$/.test(x) || Number(x) > 65535))) return how(); o[k.slice(2)] = k === "--port" ? Number(x) : x; }
+  const [program, ...words] = argv.slice(i); if (!program && !o.env) return how(); process.stderr.write("Starting the practice shop\n");
+  const g = await withFile((c) => c.given(o.notices)); if ("code" in g) return show(g, json); const S = front(true); try { await new Promise((ok, no) => { S.on("error", no); S.listen(o.port, "127.0.0.1", ok); }); } catch (e) { return show(busy(e, o.port, "run"), json); }
+  const env = practiceEnv(g.key, g.secret, S.address().port); let on = true, end; const over = new Promise((r) => (end = r)); for (const s of ["SIGINT", "SIGTERM"]) process.on(s, () => { if (!program) end(0); });
+  if (o.env) writeFileSync(o.env, envText(env), { mode: 0o600 }); process.stderr.write(`Ready. The practice shop answers at ${env.LYNKOMNI_BASE}${o.notices ? `, and its notices go to ${o.notices}` : ""}\n`); if (o.notices) void hand(g.hook, () => on, () => {}).catch((e) => process.stderr.write(`${e.message}\n`));
+  if (program) { const p = spawn(process.platform === "win32" && program === "python3" ? "python" : program, words, { stdio: "inherit", env: { ...process.env, ...env } }); for (const s of ["SIGINT", "SIGTERM"]) process.on(s, () => p.kill(s)); p.on("error", (e) => { process.stderr.write(e.code === "ENOENT" ? `There is no program "${program}" on this computer.\n` : `${e.message}\n`); end(127); }); p.on("exit", (code) => end(code ?? 1)); }
+  const code = await over; on = false; S.close(); S.closeAllConnections(); return code;
 }
 /** The agents' door over a pipe: one message a line, as the open protocol says. Only messages go to standard output. */
 async function door() {
@@ -82,7 +101,7 @@ async function door() {
 }
 async function shell() {
   process.stdout.write("Type a command, or help. Type exit to leave.\n"); const R = createInterface({ input: process.stdin, output: process.stdout, prompt: "lynkdev> " }); R.prompt();
-  for await (const line of R) { const w = cliWords(line); if (w[0] === "lynkdev") w.shift(); if (["exit", "quit"].includes(w[0])) break; if (["shell", "listen", "serve", "door"].includes(w[0])) process.stdout.write("Use another window for that.\n"); else if (w.length) await one(w, w.includes("--json")).catch((e) => process.stderr.write(`${e.message}\n`)); R.prompt(); }
+  for await (const line of R) { const w = cliWords(line); if (w[0] === "lynkdev") w.shift(); if (["exit", "quit"].includes(w[0])) break; if (["shell", "listen", "serve", "door", "run"].includes(w[0])) process.stdout.write("Use another window for that.\n"); else if (w.length) await one(w, w.includes("--json")).catch((e) => process.stderr.write(`${e.message}\n`)); R.prompt(); }
   R.close(); return 0;
 }
 const one = async (argv, json) => {
@@ -91,5 +110,5 @@ const one = async (argv, json) => {
   return show(r, json);
 };
 const argv = process.argv.slice(2), json = argv.includes("--json");
-try { const cmd = argv.find((x) => !x.startsWith("--")); process.exitCode = await (cmd === "listen" ? listen(argv, json) : cmd === "serve" ? serve(argv, json) : cmd === "door" ? door() : cmd === "shell" ? shell() : one(argv, json)); }
+try { const cmd = argv.find((x) => !x.startsWith("--")); process.exitCode = await (argv[0] === "run" ? runBeside(argv.slice(1), argv[1] === "--json") : cmd === "sample" ? withFile((c) => makeSample(argv.filter((x) => !x.startsWith("--")).slice(1), () => { const g = c.given(null); if ("code" in g) throw new Error(g.text); return practiceEnv(g.key); })).then((r) => show(r, json)) : cmd === "listen" ? listen(argv, json) : cmd === "serve" ? serve(argv, json) : cmd === "door" ? door() : cmd === "shell" ? shell() : one(argv, json)); }
 catch (e) { process.stderr.write(`${e.message}\n`); process.exitCode = 1; }

@@ -12,6 +12,25 @@
   {"id": "python", "name": "Python", "files": ["lynkomni.py", "lynkomni.pyi"], "needs": "Python 3.10"},
   {"id": "ruby", "name": "Ruby", "files": ["lynkomni.rb"], "needs": "Ruby 3.0"}
  ],
+ "samples": {
+  "note": "Small projects that already work (lynkdev sample). sdk/samples holds one program for each language; the tool adds the kit, the practice key and the settings for a code editor. tests/test_sdk_samples.py runs every one of them.",
+  "port": 8787,
+  "notices_port": 4242,
+  "list": [
+   {"id": "sales", "does": "Adds up the sales, for each currency"},
+   {"id": "invoice", "does": "Makes an invoice, even without internet"},
+   {"id": "notices", "does": "Takes the notices LynkOmni sends and checks their signature"}
+  ],
+  "run": {
+   "csharp": {"file": "{id}.cs", "command": ["dotnet", "run", "--"], "debug": {"type": "coreclr", "program": "${workspaceFolder}/bin/Debug/net8.0/{folder}.dll", "build": ["dotnet", "build"]}},
+   "go": {"file": "{id}.go", "command": ["go", "run", "."], "debug": {"type": "go", "mode": "debug", "program": "${workspaceFolder}"}},
+   "java": {"file": "{Id}.java", "command": ["java", "-cp", "build", "{Id}"], "before": ["javac", "-d", "build", "LynkOmni.java", "{Id}.java"], "debug": {"type": "java", "mainClass": "{Id}"}},
+   "javascript": {"file": "{id}.mjs", "command": ["node", "{id}.mjs"], "debug": {"type": "node", "program": "${workspaceFolder}/{id}.mjs"}},
+   "php": {"file": "{id}.php", "command": ["php", "{id}.php"], "notices": ["php", "-S", "localhost:4242", "notices.php"]},
+   "python": {"file": "{id}.py", "command": ["python3", "{id}.py"], "debug": {"type": "debugpy", "program": "${workspaceFolder}/{id}.py"}},
+   "ruby": {"file": "{id}.rb", "command": ["ruby", "{id}.rb"]}
+  }
+ },
  "tries": 4,
  "first_wait_ms": 500,
  "longest_wait_ms": 8000,
