@@ -1,5 +1,5 @@
-/** LynkGuard in the browser (section 7B; catalog/protection.v1.json things, loans, backup and evidence): what you protect, lending a
- *  vehicle, the second tracker and the owner's evidence pack. Pages are drawn only here, from LynkGuard's engines
+/** LynkGuard in the browser (section 7B; catalog/protection.v1.json things, loans, backup, finder and evidence): what you protect, lending a
+ *  vehicle, the second tracker, lost things and the owner's evidence pack. Pages are drawn only here, from LynkGuard's engines
  *  (ts/src/guardlive.ts and ts/src/guardcare.ts), which work on their own with no other LynkOmni product. Where each
  *  thing last was is shown on LynkMap to the owner and the manager only, never to a driver, and each look is written down. Words
  *  live in web/office (prefix gd_). The host binds data-act (of:gd:...) and data-in (of:gd:...). */
@@ -7,6 +7,8 @@ import { GUARDING } from "./guarding.generated.js";
 import { LiveGuard } from "./guardlive.js";
 import type { GdPerson, GdRes } from "./guardlive.js";
 import { LiveGuardCare } from "./guardcare.js";
+import { LiveFinder } from "./finder.js";
+import type { FnFix, FnPlace } from "./finder.js";
 import { vfPlace } from "./seaairview.js";
 import type { GcHealth, GcLimits, GcLoan, GcThing } from "./guardcare.js";
 import { noticeHtml } from "./errorbox.js";
@@ -21,29 +23,33 @@ import { maGuard } from "./moveassist.js";
 
 type Tf = (k: string, v?: Record<string, string | number>) => string;
 export interface GvCtx { t: Tf; icon: (id: string) => string; today: string; /** Minutes between UTC and the business's own time. */ offset?: () => number; /** LynkMotion's own word on a vehicle of this name, when the business uses it: read, never entered again. */ health?: (unit: string) => GcHealth | null }
-export const GD_PAGES = ["gd_things", "gd_lending", "gd_trackers", "gd_evidence"] as const;
+export const GD_PAGES = ["gd_things", "gd_lending", "gd_trackers", "gd_finding", "gd_evidence"] as const;
 const gdvEsc = (s: unknown): string => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const GV_STAFF: readonly (GdPerson & { word: string; role_word: string })[] = [{ id: "grace", role: "owner", word: "of_sample_staff_1", role_word: "of_role_owner" }, { id: "eric", role: "manager", word: "of_sample_staff_2", role_word: "of_role_manager" }];
 /** An animal walks about, so it is added with its area below and is not offered in this table. */
 const GV_TYPES = (Object.keys(GUARDING.things.types) as GcThing[]).filter((x) => GUARDING.things.types[x].moved_m !== null);
-const GDV_WHY = new Set(["adult_only", "lent_then", "not_agreed", "odometer", "tracker", "distance", "loan_time", "hours", "number", "driver"]);
+const GDV_WHY = new Set(["adult_only", "lent_then", "not_agreed", "odometer", "tracker", "distance", "loan_time", "hours", "number", "driver", "tag", "lent_now", "lost_now"]);
 const GV_DAY = 86_400, GV_FIRST_S = 300;                              // the first tracker's usual pace while standing still
 const gdvDay = (d: string): number | null => { const t = Date.parse(`${d}T00:00:00Z`); return /^\d{4}-\d\d-\d\d$/.test(d) && !Number.isNaN(t) && new Date(t).toISOString().slice(0, 10) === d ? t / 1000 : null; };
 const gvInt = (s: string): number => (/^\d{1,9}$/.test(s.trim()) ? Number(s.trim()) : NaN);
 const gvHour = (s: string): number | null => { const m = /^(\d{1,2}):(\d\d)$/.exec(s.trim()); const n = m ? Number(m[1]) * 60 + Number(m[2]) : NaN; return m && Number(m[2]) < 60 && n <= 1440 ? n : null; };
+
+const F0 = (x: FnPlace[] | null): FnPlace[] => x ?? [];
 
 export class GuardView {
   who = "grace"; note: { ok: boolean; text: string; how?: string } | null = null; sampleOn = false; open = "";
   f: Record<string, string> = {};
   now: number;
   private people: GdPerson[] = [...GV_STAFF];
-  private G: LiveGuard; private K: LiveGuardCare;
+  private G: LiveGuard; private K: LiveGuardCare; private F: LiveFinder; private seen: Record<string, FnFix[]> = {}; private spots: FnPlace[] = [];
   private pack: ReturnType<LiveGuardCare["evidence"]> = null;
-  constructor(private c: GvCtx) { this.now = (gdvDay(c.today) ?? 0) + 10 * 3600; this.G = new LiveGuard(this.people, () => this.now); this.K = this.make(); }
+  constructor(private c: GvCtx) { this.now = (gdvDay(c.today) ?? 0) + 10 * 3600; this.G = new LiveGuard(this.people, () => this.now); this.K = this.make(); this.F = this.search(); }
   private make(): LiveGuardCare { return new LiveGuardCare(this.G, () => undefined, (u) => this.c.health?.(u) ?? null); }
+  /** The locked places are opened on this device alone; here the sample's own. A driver who has the thing on time is never searched for. */
+  private search(): LiveFinder { return new LiveFinder(this.G, (tag) => this.seen[tag] ?? [], (u) => { const l = this.K.live(u); return !!l && l.until > this.now; }); }
   private t = (k: string, v?: Record<string, string | number>): string => this.c.t(k, v);
   get X(): LiveGuardCare { return this.K; }
-  reset(): void { this.note = null; this.open = ""; }
+  reset(): void { this.note = null; this.open = ""; this.finding = ""; this.spots = []; }
 
   // ---- parts -------------------------------------------------------------------------------------------------------------------
   private name(id: string): string { const s = GV_STAFF.find((p) => p.id === id); return s ? this.t(s.word) : id; }
@@ -97,10 +103,19 @@ export class GuardView {
       card: (u) => { const i = this.G.item(u), x = tkLast(this.kept.get(u) ?? []), t = x?.t ?? i?.armed?.t; return i ? `<p><strong>${gdvEsc(u)}</strong> · ${gdvEsc(this.t(i.theft ? "gd_stolen" : this.K.live(u) ? "gd_lent" : i.armed || i.kind === "animal" ? "gd_watched" : "gd_resting"))}${t === undefined ? "" : `<br><span class="note">${gdvEsc(this.t("vf_heard", { n: Math.max(0, Math.floor((this.now - t) / 60)) }))}</span>`}</p>` : ""; } };
   }
 
+  /** The places of the lost thing that is open, newest first, on LynkMap. */
+  private findMap = new PlaceMap((k, v) => this.t(k, v), "of:gd:fm", "gdfMap", () => this.book, () => this.onFind());
+  private onFind(): PlShow | null {
+    if (!this.spots.length) return null; const say = (x: FnPlace): string => this.when(x.until);
+    return { title: "gd_f_map", rule: "gd_f_map_rule", ways: this.spots.length > 1 ? [{ pts: [...this.spots].reverse().map((x): LocPlace => [x.lat, x.lon]), gap: true }] : [],
+      marks: this.spots.map((x, i) => ({ key: `s${i}`, at: [x.lat, x.lon] as LocPlace, layer: "own", place: "", text: i ? "" : this.finding, name: `${this.finding}, ${say(x)}` })), layers: [{ id: "own", name: this.t("gd_f_map") }],
+      card: (k) => { const x = this.spots[Number(k.slice(1))]; return x ? `<p><strong>${gdvEsc(this.finding)}</strong> · ${gdvEsc(say(x))}</p>` : ""; } };
+  }
+
   // ---- pages -------------------------------------------------------------------------------------------------------------------
   draw(page: string): string {
     if (!this.G.items.length && page !== "gd_things") return `${this.top(page)}<div class="of-empty"><p>${gdvEsc(this.t("sd_none"))}</p><p class="note">${gdvEsc(this.t("gd_first"))}</p><div class="acl-acts">${this.btn("sample", "so_load_sample", "primary")}</div></div>`;
-    return page === "gd_things" ? this.thingsPage() : page === "gd_lending" ? this.lendingPage() : page === "gd_trackers" ? this.trackersPage() : page === "gd_evidence" ? this.evidencePage() : "";
+    return page === "gd_things" ? this.thingsPage() : page === "gd_lending" ? this.lendingPage() : page === "gd_trackers" ? this.trackersPage() : page === "gd_finding" ? this.findingPage() : page === "gd_evidence" ? this.evidencePage() : "";
   }
 
   private tg = new DataGrid("gd", [], 0); private tgWhy: (string | null)[] = []; private types: Record<string, GcThing> = {};
@@ -189,6 +204,19 @@ export class GuardView {
     return `${this.top("gd_trackers")}${rows.length ? this.table(["gd_thing", "gd_main", "of_page_gd_trackers", "of_col_state"], rows) : `<p class="note">${gdvEsc(this.t("sd_none"))}</p>`}${add}`;
   }
 
+  finding = "";
+  private findingPage(): string {
+    if (!this.boss()) return `${this.top("gd_finding")}<p class="note">${gdvEsc(this.t("fd_ask_manager"))}</p>`;
+    const F = this.F, rows = F.tags.map((x, i) => [`<strong>${gdvEsc(x.unit)}</strong>`, gdvEsc(x.tag), x.lost ? `<strong>${gdvEsc(this.t("gd_f_since", { t: this.when(x.lost.t) }))}</strong>` : gdvEsc(x.back ? this.t("gd_f_back", { t: this.when(x.back.t) }) : this.t("gd_f_safe")),
+      x.lost ? this.btn(`look:${i}`, "gd_f_look", "link") + this.btn(`back:${i}`, "gd_is_back", "link") : this.btn(`lost:${i}`, "gd_f_mark", "link")]);
+    const one = F.of(this.finding)?.lost ? this.finding : "", list = !one ? "" : this.spots.length
+      ? this.findMap.html() + this.section(one, this.table(["gd_f_seen", "gd_f_times", "wh_col_where"], this.spots.map((x) => [gdvEsc(this.when(x.until)), String(x.times), `<span dir="ltr">${(x.lat / 1e6).toFixed(5)}, ${(x.lon / 1e6).toFixed(5)}</span> · ${gdvEsc(this.t("gd_f_close", { n: x.acc_m }))}`]), [1]), "gd_f_care")
+      : this.section(one, `<p>${gdvEsc(this.t("gd_f_none"))}</p>`);
+    const add = this.section(this.t("gd_f_add"), `<div class="acl-form">${this.select("gdFu", "fu", "gd_thing", this.things())}${this.field("gdFt", "ft", "gd_f_tag", "TAG 3301")}</div><div class="acl-acts">${this.btn("tagon", "acl_save", "primary")}</div>`);
+    return `${this.top("gd_finding")}${rows.length ? this.table(["gd_thing", "gd_f_tag", "of_col_state", "of_col_action"], rows) : `<p class="note">${gdvEsc(this.t("sd_none"))}</p>`}${list}${add}`;
+  }
+  private lookNow(): void { this.findMap.chosen = ""; this.spots = F0(this.F.look(this.finding, this.who)); }
+
   private evidencePage(): string {
     if (this.who !== "grace") return `${this.top("gd_evidence")}<p class="note">${gdvEsc(this.t("acl_why_owner_only"))}</p>`;
     const p = this.pack?.pack as { unit: string; from: number; to: number; alarms: { alarm: string; t: number; ended: { by: string } | null }[]; links: { to: string; ends: number }[]; safe_stops: unknown[]; lent: unknown[]; theft: { since: number } | null; protection: { moved_m: number; trackers: number } } | undefined;
@@ -220,6 +248,10 @@ export class GuardView {
     this.kept.set("Van 7", [0, 5, 10, 15, 45, 50, 55].map((m, i) => ({ device: "TRK 1042", seq: i, t: t0 + m * 60, lat: -1_287_000 + m * 110, lon: 36_816_500 + m * 150, acc_m: 8, state: "ok" as const })));
     // the motorbike's first tracker falls silent and the second one still speaks
     this.now = t0 + 3600; K.heard("TRK 1042", this.now); K.heard("TRK 2217", this.now, 82); K.heard("TRK 2218", this.now, 18); K.pairState("Motorbike 3", GV_FIRST_S);
+    // the drill disappeared from the yard: heard by three phones since, twice near the same corner
+    this.F = this.search(); this.finding = ""; this.spots = []; const F = this.F, end = this.now; this.now -= 3 * 3600; const at = (m: number, lat: number, lon: number, acc_m: number): FnFix => ({ t: this.now + m * 60, lat, lon, acc_m });
+    F.pair("Drill 12", "TAG 3301", "grace"); F.pair("Van 7", "TAG 3302", "grace"); F.pair("Trailer 2", "TAG 3303", "grace"); F.lost("Drill 12", "grace");
+    this.seen = { "TAG 3301": [at(20, -1_285_100, 36_821_300, 18), at(95, -1_279_600, 36_826_800, 25), at(170, -1_279_700, 36_826_700, 9)] }; this.now = end;
     this.sampleOn = true;
   }
 
@@ -227,6 +259,7 @@ export class GuardView {
   act(a: string): boolean {
     if (!a.startsWith("of:gd:")) return false;
     const p = a.split(":"), k = p[2] ?? "", v = p[3] ?? "", f = this.f, K = this.K, l = K.loan(this.open);
+    const fm = this.findMap.act(a, this.who); if (fm) return true;
     const on = this.chart.act(a, this.who); if (on) { if (on.note) this.note = on.note; if (this.chart.chosen) this.looks.push({ who: this.who, unit: this.chart.chosen, t: this.now }); return true; }
     this.note = null;
     const day = (key: string): number | null => { const d = gdvDay((f[key] ?? "").trim()); return d === null ? null : d - (this.c.offset?.() ?? 0) * 60; };
@@ -253,6 +286,9 @@ export class GuardView {
     else if (k === "confirm") this.said(K.confirm(this.open, v === "back" ? "back" : "out", this.who));
     else if (k === "endloan") { const r = K.endLoan(this.open, this.who, f["why"] ?? ""); if (r.why === "reason_missing") this.note = { ok: false, text: this.t("ct_why_reason") }; else if (this.said(r)) f["why"] = ""; }
     else if (k === "pair") { const e = gvInt(f["te"] ?? ""); if (this.said(e >= 1 && e <= 168 ? K.pair({ unit: f["tu"] || (this.G.items[0]?.unit ?? ""), main: (f["tm"] ?? "").trim(), backup: (f["tb"] ?? "").trim(), every_s: e * 3600, hint: (f["th"] ?? "").trim(), by: this.who }) : { ok: false, why: "tracker" })) for (const x of ["tm", "tb", "te", "th"]) f[x] = ""; }
+    else if (k === "tagon") { const u = f["fu"] || (this.things()[0]?.[0] ?? ""); if (this.said(this.F.pair(u, f["ft"] ?? "", this.who))) f["ft"] = ""; }
+    else if (k === "lost" || k === "back" || k === "look") { const x = this.F.tags[Number(v)]; if (!x) return true;
+      if (k === "look" || this.said(k === "lost" ? this.F.lost(x.unit, this.who) : this.F.back(x.unit, this.who))) { this.finding = k === "back" ? "" : x.unit; this.spots = []; if (k !== "back") this.lookNow(); } }
     else if (k === "evidence") { const from = day("e1"), to = day("e2"); this.pack = from === null || to === null ? null : K.evidence(f["eu"] || (this.G.items[0]?.unit ?? ""), from, to + GV_DAY, this.who); if (!this.pack) this.said({ ok: false, why: "time" }); }
     else return false;
     return true;
@@ -260,7 +296,7 @@ export class GuardView {
   input(key: string, value: string): boolean {
     if (!key.startsWith("of:gd:")) return false;
     const k = key.slice(6);
-    if (k === "who") { this.who = value; this.note = null; return true; }
+    if (k === "who") { this.who = value; this.note = null; this.spots = []; this.finding = ""; return true; }
     if (k.startsWith("grid:")) { this.grid().input(k.slice(5), value); return false; }
     if (k.startsWith("f:")) this.f[k.slice(2)] = value;
     return false;

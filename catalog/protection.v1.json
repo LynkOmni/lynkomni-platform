@@ -480,5 +480,28 @@
   "apart_ms": 120000,
   "pause_max_min": 120,
   "rule": "The phone asks \"Are you OK?\" when it felt a hard knock while driving faster than 25 km an hour and stands still soon after. It rings for a minute. Whoever says they are fine is left alone and nobody hears of it; whoever asks for help, or does not answer, becomes an urgent alarm in LynkSentry. Only the person switches it on, on their own phone. No place and no reading is kept or sent. With no internet the call waits on the phone and goes first when a link is back, and the screen says so. It never promises to feel every crash, and LynkOmni never calls a rescue service by itself. The lines are assumptions until they are tried on real phones and vehicles."
+ },
+ "finder": {
+  "near_s": 900,
+  "apart_s": 86400,
+  "again_s": 900,
+  "acc_max_m": 100,
+  "battery_min": 20,
+  "queue_max": 50,
+  "old_s": 86400,
+  "keep_days": 7,
+  "box_max": 400,
+  "private_m": [
+   100,
+   1000
+  ],
+  "same_place_m": 200,
+  "look": [
+   "owner",
+   "manager"
+  ],
+  "rule": "A lost thing with a tag is found by phones of people who chose to help; it is off until a person switches it on, and one tap ends it. A phone hears the tag, locks the place so that only the tag's owner can open it, and sends it without saying whose phone it was. LynkOmni cannot read the place. Nothing is sent near the places a person marked as their own, with a weak battery or from a rough position. A phone never helps to find a tag that travels with it: it warns its own person instead. A tag changes the number it calls out, every quarter of an hour near its owner and once a day when it is away, so that a followed person's phone can still notice it. Only the owner or a manager looks, only while the thing is marked as lost, and every look is written down. Whatever was sent is deleted after seven days. It is only for things, never for a person or a child, and LynkOmni never sends it to the police by itself.",
+  "told_s": 3600,
+  "hour_max": 60
  }
 }

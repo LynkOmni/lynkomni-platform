@@ -1120,6 +1120,26 @@
    "build_section": "7B"
   },
   {
+   "id": "lost_thing_seen",
+   "alert": "please_check",
+   "area": "movement",
+   "trigger": "LostThingSeen",
+   "audience": "owner",
+   "basis": "safety",
+   "priority": "high",
+   "channels": [
+    "bell",
+    "push"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "none",
+   "can_turn_off": false,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": "7B",
+   "note": "A lost thing was seen again: at most once an hour; it never says where, the owner looks in LynkGuard"
+  },
+  {
    "id": "booking_confirmed",
    "area": "bookings",
    "trigger": "DeliveryAccepted",

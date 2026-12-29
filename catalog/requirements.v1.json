@@ -6271,6 +6271,32 @@
    "report": "ts/test/johnny_grd_more.test.ts; project doc claude/lynkomni-location-tasks.md"
   },
   {
+   "id": "GRD-21",
+   "title": "A stolen drill crosses the town, is seen by four phones and comes back",
+   "does": "A stolen drill crosses the town, is seen by four phones and comes back",
+   "products": [
+    "lynkguard"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkGuard alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_finder.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "GRD-22",
+   "title": "A helper's day: silent at home, for a tag that travels along, for a weak battery and for a rough place",
+   "does": "A helper's day: silent at home, for a tag that travels along, for a weak battery and for a rough place",
+   "products": [
+    "lynkguard"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkGuard alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_finder.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
    "id": "SEN-01",
    "title": "One incident and an SOS, from the first alarm to the review",
    "does": "One incident, people told in turn, handed over, closed by a person, on LynkSentry alone; An SOS tells everyone at once, repeats, and closes only when the person is safe or someone answers for it",

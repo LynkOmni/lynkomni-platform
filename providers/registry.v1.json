@@ -4756,6 +4756,16 @@
    "blocks_note": "saying anywhere how well search with a picture works"
   },
   {
+   "id": "finder_network",
+   "name": "LynkGuard's search for lost things: real tags, real phones and the outside security review",
+   "blocks": [],
+   "status": "pending",
+   "why_not_now": "Hearing tags in the background needs the phone apps (section 14) and a tag maker's certified tag; a proof that a box comes from a real LynkOmni app without saying whose needs the phone makers' app checks.",
+   "placeholders": [],
+   "done_when": "An outside security team has reviewed the locking and the number, tags of a certified maker call out as services/finder.py expects, both phone apps hear them in the background within the battery budget, boxes carry an anonymous proof of a real app, and the unknown-tag warning was tried on phones without LynkOmni.",
+   "blocks_note": "switching the search on for real people"
+  },
+  {
    "id": "position_store_keys",
    "name": "The position store's master key in a key service",
    "blocks": [],

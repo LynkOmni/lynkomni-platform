@@ -23,7 +23,7 @@ export const OFFICE_PAGES: Record<OfficeService, readonly { id: string; slot: st
   // LynkPOS (section 14, Johnny's POS-01 to POS-20): the shop's own tills, prices, offers and rules; selling is on the devices
   lynkvcard: [{ id: "kp_cards", slot: "overview" }, { id: "kp_asks", slot: "list" }, { id: "kp_pays", slot: "list" }, { id: "kp_rules", slot: "settings" }, { id: "kp_plans", slot: "list" }, { id: "kp_file", slot: "list" }],
   lynkpos: [{ id: "tl_day", slot: "overview" }, { id: "tl_items", slot: "list" }, { id: "tl_offers", slot: "list" }, { id: "tl_rules", slot: "settings" }, { id: "tl_tables", slot: "settings" }, { id: "tl_try", slot: "list" }],
-  lynkguard: [{ id: "gd_things", slot: "overview" }, { id: "gd_lending", slot: "list" }, { id: "gd_trackers", slot: "settings" }, { id: "gd_evidence", slot: "reports" }],
+  lynkguard: [{ id: "gd_things", slot: "overview" }, { id: "gd_lending", slot: "list" }, { id: "gd_trackers", slot: "settings" }, { id: "gd_finding", slot: "list" }, { id: "gd_evidence", slot: "reports" }],
   // LynkTrace (section 7B): shipments, delivery times, details to check, carriers and their offers, and what is shown outside
   lynktrace: [{ id: "tc_shipments", slot: "overview" }, { id: "tc_windows", slot: "list" }, { id: "tc_checks", slot: "list" }, { id: "tc_packing", slot: "list" }, { id: "tc_claims", slot: "list" }, { id: "tc_yard", slot: "list" }, { id: "tc_offers", slot: "settings" }, { id: "tc_shared", slot: "settings" }],
   // LynkMotion (section 7B): safe driving, seen by the driver first, and driving hours

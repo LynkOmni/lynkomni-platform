@@ -1110,6 +1110,13 @@
    ],
    "note": "A person's own phone saw a tag that is not theirs travelling with them: a scrambled number, how many places and how long. Never a place."
   },
+  "LostThingSeen": {
+   "written_by": "cloud",
+   "payload": [
+    "unit"
+   ],
+   "note": "Something marked as lost was seen by the phone of someone who chose to help. Never where, never whose phone; the owner looks in LynkGuard."
+  },
   "FireListFiled": {
    "written_by": "automation",
    "payload": [

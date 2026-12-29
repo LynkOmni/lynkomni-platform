@@ -650,5 +650,14 @@
  "ad_no_code": "Nothing is left without your code.",
  "auth_line": "One app to run your business, money and daily life, with or without internet.",
  "page_essential": "Pay a provider",
- "page_bets": "My bets"
+ "page_bets": "My bets",
+ "ft_title": "Help find lost things",
+ "ft_intro": "Your phone can hear the tag of a lost thing nearby and show its owner the place. It never says whose phone it was.",
+ "ft_never": "It stays silent near your own places and when the battery is low. If a tag that is not yours travels with you, only you are warned.",
+ "ft_start": "Start helping",
+ "ft_stop": "Stop helping",
+ "ft_on": "You help. Your phone begins once the LynkOmni app is on it.",
+ "ft_off": "You do not help.",
+ "ft_own": "Stay silent near this place",
+ "ft_place": "Silent place {n}, 200 m around it"
 }

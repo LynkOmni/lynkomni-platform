@@ -185,6 +185,7 @@ const S = {
   testSize: "auto", override: null as string | null, choice: null as Choice | null,
   idCheck: null as null | "sent" | "confirmed", cases: [] as { side: "internal" | "external"; ref: string }[],
   // Arrive Safe and Collect Pass (NEW UPDATE 1): shares end by themselves; a trip plan is watched by the cloud
+  finding: { on: false, quiet: 0 },
   shareNo: "", shares: [] as { id: string; scope: "live" | "trips" | "zones"; until: number }[], plan: null as null | { due: number; checked: boolean }, trusted: "none" as "none" | "asking" | "invited" | "accepted", passWindow: 0,
   // NEW UPDATE 4 section 2: My details (LynkAttend), My tickets (LynkQueue), My answers and the Panel (LynkSurvey)
   att: "closed" as "closed" | "code_sent" | "open", attShow: "" as "" | "pin" | "idcn", attRequest: null as null | { kind: "delete_my_details" | "dispute"; at: number }, wasThisYou: true,
@@ -958,7 +959,10 @@ function page(): string {
       return `${pageTitle("trips")}<div class="cards">
         <div class="card wide"><p class="muted">${esc(t("trips_intro"))}</p>${S.shareNo ? shareNoHtml() : ""}${list}<div class="actions">${scopes.map((sc) => `<button class="secondary" data-act="share:start:${sc}">${esc(t(`share_scope_${sc}`))}</button>`).join("")}</div><p class="muted">${esc(t("share_visible"))}</p></div>
         <div class="card"><h2>${esc(t("tc_title"))}</h2><p class="muted">${esc(t("tc_note"))}</p>${tc}</div>
-        <div class="card"><h2>${esc(t("plan_title"))}</h2><p class="muted">${esc(t("plan_intro"))}</p>${S.trusted === "accepted" || S.plan ? "" : `<p class="muted">${esc(t("plan_needs_contact"))}</p>`}${plan}</div></div>`;
+        <div class="card"><h2>${esc(t("plan_title"))}</h2><p class="muted">${esc(t("plan_intro"))}</p>${S.trusted === "accepted" || S.plan ? "" : `<p class="muted">${esc(t("plan_needs_contact"))}</p>`}${plan}</div>
+        <div class="card wide"><h2>${esc(t("ft_title"))}</h2><p class="muted">${esc(t("ft_intro"))}</p><p class="muted">${esc(t("ft_never"))}</p>${S.finding.on ? ok(t("ft_on")) : `<p>${esc(t("ft_off"))}</p>`}
+          ${S.finding.quiet ? rows(Array.from({ length: S.finding.quiet }, (_, i) => kv(esc(t("ft_place", { n: n(i + 1) })), "", `<button class="secondary" data-act="finding:remove">${esc(t("remove"))}</button>`))) : ""}
+          <div class="actions"><button class="${S.finding.on ? "secondary" : "primary"}" data-act="finding:${S.finding.on ? "off" : "on"}">${esc(t(S.finding.on ? "ft_stop" : "ft_start"))}</button>${S.finding.on && S.finding.quiet < 5 ? `<button class="secondary" data-act="finding:quiet">${esc(t("ft_own"))}</button>` : ""}</div></div></div>`;
     }
     case "collect": {
       const w = Math.floor(now / 60) + S.passWindow;
@@ -1303,6 +1307,13 @@ function act(a: string): void {
         const said = await accessState("location"); PM_STATES["location"] = said; S.shareNo = d === "use" ? "" : said === "allowed" ? "blocked" : said; if (d !== "use") { draw(); return; }
         const at = T_NOW(), id = `share-${S.shares.length + 1}`; S.shares.push({ id, scope: x, until: at + 3 * 3600 }); record("LocationShareStarted", "device", { share_id: id, scope: x, ends_at: at + 3 * 3600 }); draw(); }); return; }
       if (what === "stop") { S.shares = S.shares.filter((y) => y.id !== x); record("LocationShareEnded", "device", { share_id: x, reason: "stopped" }); }
+      draw(); return;
+    }
+    case "finding": {                                                    // helping to find lost things (catalog/protection.v1.json finder): a choice, off until made; quiet places stay on this device
+      if (v === "on") S.finding.on = true;
+      else if (v === "off") S.finding = { on: false, quiet: 0 };
+      else if (v === "remove") S.finding.quiet = Math.max(0, S.finding.quiet - 1);
+      else if (v === "quiet") { void PM_GATE.need("location").then(async (d) => { PM_STATES["location"] = await accessState("location"); if (d === "use") S.finding.quiet++; draw(); }); return; }
       draw(); return;
     }
     case "pass": S.passWindow += 1; draw(); return;

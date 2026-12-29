@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "711c446589128f5a579b284a98db388acebc23c54671f0f908f22569f1ca880c",
+ "source_sha256": "974d9cd5e8b008b3c681c8f4dff269478d4ce5e76829a0f4ddd5fd3612456695",
  "texts": {
   "acl_accounts_added": "{n} accounts added.",
   "acl_accounts_how": "Add as many accounts as you need: type each one in a row, add rows, or paste them from a spreadsheet.",
@@ -14137,6 +14137,25 @@
   "dv_v_waits": "It waits for the camera",
   "dv_v_works": "It is recording",
   "dv_v_yes": "Say yes to this camera",
-  "of_page_dv_video": "Dashcams"
+  "of_page_dv_video": "Dashcams",
+  "gd_f_add": "Add a tag",
+  "gd_f_back": "Back since {t}",
+  "gd_f_care": "Never go there alone. If it was stolen, show the places to the police.",
+  "gd_f_close": "within {n} m",
+  "gd_f_look": "Show the places",
+  "gd_f_map": "Where it was seen",
+  "gd_f_map_rule": "You are never told whose phones heard the tag.",
+  "gd_f_mark": "Mark as lost",
+  "gd_f_none": "Not seen yet. Look again later.",
+  "gd_f_safe": "Not lost",
+  "gd_f_seen": "Last seen",
+  "gd_f_since": "Lost since {t}",
+  "gd_f_tag": "Tag number",
+  "gd_f_times": "Times seen",
+  "gd_rule_finding": "Put a tag on a thing. When you mark it as lost, phones of people who chose to help show where it was seen. Only you can open the places. LynkOmni cannot.",
+  "gd_why_lent_now": "It is lent out right now. A search would follow the driver.",
+  "gd_why_lost_now": "It is marked as lost. First say that it is back.",
+  "gd_why_tag": "Type the number on the tag. A tag belongs to one thing only.",
+  "of_page_gd_finding": "Lost things"
  }
 }

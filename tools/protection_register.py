@@ -84,6 +84,12 @@ def problems(r):
     for w in ("nobody hears of it", "Only the person switches it on", "No place and no reading is kept", "never promises to feel every crash", "never calls a rescue service by itself", "assumptions until they are tried"):
         if w not in c["rule"]:
             out.append(f"the crash rule says: {w}")
+    n = r["finder"]
+    if n["near_s"] >= n["apart_s"] or n["again_s"] < 60 or n["keep_days"] > 30 or n["private_m"][0] >= n["private_m"][1] or "driver" in n["look"]:
+        out.append("finding: a tag away from its owner keeps its number longer, and only the owner or a manager looks")
+    for w in ("off until a person switches it on", "cannot read the place", "without saying whose phone", "never helps to find a tag that travels with it", "only while the thing is marked as lost", "never for a person or a child", "never sends it to the police by itself"):
+        if w not in n["rule"]:
+            out.append(f"the finding rule says: {w}")
     if r["evidence"]["give"] != ["owner"]:
         out.append("only the owner gives an evidence pack")
     return out

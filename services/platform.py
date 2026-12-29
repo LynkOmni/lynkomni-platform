@@ -300,6 +300,9 @@ class Platform(_Base):
         register_outside_orders(s.flow, s)
         from services.location import PositionStore
         s.location = PositionStore(s)                         # the one encrypted, time-limited place a position is kept (LOCATION UPDATE, section 7B)
+        from services.finder import Finder
+        s.finder = Finder(s)                                  # LynkGuard: lost things found by phones of people who chose to help, in boxes only the owner opens (section 7B)
+        s.flow.on_tick.append(lambda kind, subjects, now: (s.finder.tick(int(now)), [])[1] if kind == "hourly" else [])
         from services.safe_checks import SafeChecks
         s.safe_checks = SafeChecks(s)                         # LynkSentry's "are you safe?" sent to everyone in a place (catalog/protection.v1.json safe_check, section 7B)
         s.flow.on_tick.append(lambda kind, subjects, now: (s.safe_checks.tick(now), [])[1] if kind == "minutely" else [])

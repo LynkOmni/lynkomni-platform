@@ -180,6 +180,9 @@ test("LynkGuard: things, lending with the driver's yes, both sides' notes, the s
   v.act("of:gd:sample");
   for (const p of GD_PAGES) assert.ok(clean(p).includes(EN["gd_sample_on"]!), `${p} is labelled Sample`);
   assert.ok(clean("gd_trackers").includes(EN["gd_took_over"]!)); assert.ok(clean("gd_things").includes(`${EN["gd_lent"]} · Paul`));
+  // the drill marked as lost was seen in two places; the van that is lent out is never searched for
+  v.act("of:gd:look:0"); const lost = clean("gd_finding"); assert.ok(lost.includes("gdfMap") && lost.includes(EN["gd_f_care"]!)); assert.equal((lost.match(/, 36\.8/g) ?? []).length, 2, "two phones at one corner are one place");
+  v.act("of:gd:lost:1"); assert.ok(clean("gd_finding").includes(EN["gd_why_lent_now"]!)); v.act("of:gd:back:0"); assert.ok(!clean("gd_finding").includes(EN["gd_f_care"]!));
   // Chantal sees only her own loan, the trackers' number and never where they are; she agrees herself
   v.input("of:gd:who", "Chantal"); const L = v.gd.X.loans.find((l) => l.driver === "Chantal")!;
   v.act(`of:gd:open:${L.id}`); const hers = clean("gd_lending");

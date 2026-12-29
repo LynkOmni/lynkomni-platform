@@ -1489,6 +1489,7 @@
    "items": [
     "gd_lending",
     "gd_trackers",
+    "gd_finding",
     "gd_evidence"
    ],
    "path": "/guard"
