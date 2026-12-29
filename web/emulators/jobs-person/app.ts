@@ -24,7 +24,7 @@ import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
 import { ReportHost } from "../../../ts/src/reportform.js";
 
 declare const DATA: Build & { jobsShareBp: number };
-const STAGES = ["find", "job_open", "apply_missing", "work_abroad", "applications", "interview_time", "offer", "not_chosen", "work", "passport", "profile", "no_profile", "waits_offline"] as const;
+const STAGES = ["find", "job_open", "apply_missing", "work_abroad", "applications", "interview_time", "offer", "not_chosen", "work", "passport", "profile", "profile_help", "no_profile", "waits_offline"] as const;
 type Stage = (typeof STAGES)[number];
 const S: PanelState & { stage: Stage; ticks: number } = { online: true, fail: false, type: "shop", tier: "free", country: "", realUser: false, practice: false, dark: false, lang: "en", stage: "find", ticks: 0 };
 const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
@@ -82,7 +82,7 @@ function stage(k: Stage): void {
   if (k === "job_open") ST.open = job("Baker"); if (k === "apply_missing") { ST.open = job("Baker"); jobsMeAct(L, X, ST, "jo:apply"); } if (k === "work_abroad") ST.open = job("Hotel cook");
   if (k === "applications" || k === "not_chosen" || k === "interview_time" || k === "offer") ST.tab = "apps"; if (k === "interview_time") ST.open = job("Shop"); if (k === "not_chosen") ST.open = job("Van");
   if (k === "offer") { jobSampleOffer(X, X.H.job(job("Shop"))!.pay.max); ST.open = job("Shop"); }
-  if (k === "work") ST.tab = "work"; if (k === "passport") ST.tab = "passport"; if (k === "profile") ST.tab = "me"; if (k === "no_profile") { X.S.forget(JB_ME); ST.tab = "me"; }
+  if (k === "work") ST.tab = "work"; if (k === "passport") ST.tab = "passport"; if (k === "profile" || k === "profile_help") ST.tab = "me"; if (k === "profile_help") ST.more = "note"; if (k === "no_profile") { X.S.forget(JB_ME); ST.tab = "me"; }
   if (k === "waits_offline") { ST.open = job("Baker"); ST.answers = { early: "yes", years: "3" }; jobsMeAct(L, X, ST, "jo:apply"); }
   panel(); draw();
 }

@@ -7,7 +7,7 @@ import type { JtSample } from "../src/jobsteam.js";
 import { JD_TABS, jdPerson, jobsDeskAct, jobsDeskDoc, jobsDeskHtml, jobsDeskInput, newJdState } from "../src/jobsdesk.js";
 import type { JdLook, JdState } from "../src/jobsdesk.js";
 
-const ROOT = existsSync("web") ? "." : "..", EN: Record<string, string> = Object.assign({}, ...["jobs", "jobsdesk", "fields", "office"].map((n) => JSON.parse(readFileSync(`${ROOT}/web/${n}/strings.en.json`, "utf8")) as Record<string, string>));
+const ROOT = existsSync("web") ? "." : "..", EN: Record<string, string> = Object.assign({}, ...["jobs", "jobsdesk", "jobhelp", "fields", "office"].map((n) => JSON.parse(readFileSync(`${ROOT}/web/${n}/strings.en.json`, "utf8")) as Record<string, string>));
 const t = (k: string, v: Record<string, string | number> = {}): string => { const w = EN[k]; if (w === undefined) throw new Error(`no word ${k}`); return w.replace(/\{(\w+)\}/g, (m, x: string) => String(v[x] ?? m)); };
 const NOW = 1_798_545_600;   // 29 December 2026, 12:00 UTC
 const look = (online = true): JdLook => ({ t, esc: (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;"), lang: "en", dir: "ltr", online, currency: "USD", money: (m, c) => `${m} ${c}`, date: (d) => d, when: (s) => new Date(s * 1000).toISOString().slice(0, 16), num: String, country: (c) => c, language: (c) => c, langs: [{ id: "en", label: "English" }],

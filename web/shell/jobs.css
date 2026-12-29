@@ -28,3 +28,5 @@
 .jo-steps { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; }
 .jo-steps li { display: flex; flex-wrap: wrap; gap: 4px 10px; justify-content: space-between; padding: 6px 10px; border-inline-start: 4px solid var(--border-subtle); }
 .jo-steps li.jo-done { border-inline-start-color: var(--brand-ink); font-weight: 600; }
+.jo-help { display: flex; flex-direction: column; gap: 8px; padding: 12px; border-radius: var(--radius-control); background: var(--brand-subtle); min-width: 0; }
+.jo-help p { white-space: pre-line; } .jo-help .jo-note { color: var(--text-primary); }

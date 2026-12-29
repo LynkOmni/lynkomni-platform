@@ -25,6 +25,7 @@ SAYS = {
     "abroad": ("licensed in both countries", "in the worker's own language", "keeps their own passport"),
     "signs": ("Please check", "never from what they sent elsewhere", "never moves, hides, ranks or refuses anybody"),
     "public": ("without an account", "nothing about who applied", "a job LynkOmni has not looked at show nothing", "made from the same job, never typed"),
+    "assist": ("only from what the person filled in", "the same questions for everybody", "never ranks, scores, refuses or hires anybody", "until a person takes it"),
     "figures": ("fewer than five people is hidden",),
 }
 

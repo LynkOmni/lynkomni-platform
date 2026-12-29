@@ -9,6 +9,7 @@ import type { JsProfile, LiveSeek } from "./jobseek.js";
 import type { JwShift, JwTake, JwWork, LiveWork } from "./jobwork.js";
 import { juBtn, juCard, juP, juPay, juPlace, juRow } from "./jobsui.js";
 import type { JuLook } from "./jobsui.js";
+import { jnDraft } from "./jobsnote.js";
 import { noticeHtml } from "./errorbox.js";
 import { sendListHtml } from "./sendcheck.js";
 import { menuOrder } from "./navigation.js";
@@ -118,11 +119,14 @@ function jmPassport(L: JmLook, E: JmEngines, st: JmState): string {
     ${jmCard(`<h2>${L.esc(L.t("jo_share"))}</h2>${jmP(L, L.t("jo_share_n", { n: L.num(st.pick.filter((p) => all.some((x) => x.id === p)).length) }), "")}${jmBox(L, "joTo", "jo_share_to", "to", st.to, L.t("jo_share_to_hint"))}<label class="jo-field" for="joDays"><span>${L.esc(L.t("jo_share_days"))}</span><input id="joDays" inputmode="numeric" data-in="jo:days" value="${L.esc(st.days)}" placeholder="${L.esc(L.t("jo_number_hint"))}" autocomplete="off"></label>${jmRow([jmBtn(L, "jo:pass", "jo_share", "jo-main")])}`)}
     ${out.length ? `<h2>${L.esc(L.t("jo_shared_now"))}</h2>${out.map((s) => jmCard(`<p><strong data-names="off" dir="auto">${L.esc(s.to)}</strong></p>${jmP(L, L.t("jo_until", { day: L.date(s.until) }), "")}${jmRow([jmBtn(L, `jo:unshare:${s.id}`, "jo_share_stop", "", s.to)])}`)).join("")}` : ""}`;
 }
+const jmSkills = (s: string): string[] => s.split(/[,،、]/).map((x) => x.trim()).filter(Boolean);
 const JM_FIELDS = [["name", "jo_me_name"], ["school", "jo_me_school"], ["skills", "jo_me_skills"], ["note", "jo_me_note"]] as const;
 function jmMe(L: JmLook, E: JmEngines, st: JmState): string {
   const p = E.S.profile(st.person), v = (k: string): string => st.answers[`me:${k}`] ?? (k === "skills" ? (p?.skills.join(", ") ?? "") : ((p as unknown as Record<string, string> | undefined)?.[k] ?? "")), open = st.answers["me:open"] ?? p?.open ?? "nobody", notes = E.S.notes.filter((n) => n.person === st.person && n.state === "sent");
+  const draft = st.more === "note" ? jnDraft(L, E.H, E.S, st.person, { skills: jmSkills(v("skills")), langs: p?.langs ?? [] }) : "";
+  const help = draft ? `<div class="jo-help" role="status"><strong>${L.esc(L.t("jh_by"))}</strong><p data-names="off" dir="auto">${L.esc(draft)}</p>${jmP(L, L.t("jh_me_from"))}${jmRow([jmBtn(L, "jo:usenote", "jh_use", "jo-main"), jmBtn(L, "jo:more:", "jh_leave")])}</div>` : `${st.more === "note" ? noticeHtml(L.t, { level: "info", text: L.t("jh_me_first") }) : ""}${jmRow([jmBtn(L, "jo:more:note", "jh_write")])}`;
   return `${notes.map((n) => jmCard(`<p><strong><bdi data-names="off">${L.esc(E.H.org(n.org)!.name)}</bdi></strong></p><p data-names="off" dir="auto">${L.esc(n.words)}</p>${jmP(L, L.t("jo_ask_rule"))}${jmRow([jmBtn(L, `jo:say:${n.id}:yes`, "jo_say_yes", "jo-main"), jmBtn(L, `jo:say:${n.id}:no`, "jo_say_no")])}`)).join("")}
-    ${jmCard(`${JM_FIELDS.map(([k, key]) => jmBox(L, `joM_${k}`, key, `me:${k}`, v(k), L.t(`${key}_hint`), k === "note")).join("")}<label class="jo-field" for="joOpen"><span>${L.esc(L.t("jo_me_open"))}</span><select id="joOpen" data-in="jo:me:open">${JOBS.seeker.open_to.map((o) => `<option value="${o}"${o === open ? " selected" : ""}>${L.esc(L.t(`jo_o_${o}`))}</option>`).join("")}</select></label>${jmP(L, L.t("jo_me_rule"))}${jmRow([jmBtn(L, "jo:keepme", "jo_keep_changes", "jo-main")])}`)}
+    ${jmCard(`${JM_FIELDS.map(([k, key]) => jmBox(L, `joM_${k}`, key, `me:${k}`, v(k), L.t(`${key}_hint`), k === "note")).join("")}${help}<label class="jo-field" for="joOpen"><span>${L.esc(L.t("jo_me_open"))}</span><select id="joOpen" data-in="jo:me:open">${JOBS.seeker.open_to.map((o) => `<option value="${o}"${o === open ? " selected" : ""}>${L.esc(L.t(`jo_o_${o}`))}</option>`).join("")}</select></label>${jmP(L, L.t("jo_me_rule"))}${jmRow([jmBtn(L, "jo:keepme", "jo_keep_changes", "jo-main")])}`)}
     ${p ? jmCard(`${jmP(L, L.t("jo_forget_why"), "")}${st.more === "forget" ? jmRow([jmBtn(L, "jo:forget", "jo_forget_yes", "jo-danger"), jmBtn(L, "jo:more:", "jo_back")]) : jmRow([jmBtn(L, "jo:more:forget", "jo_forget")])}`) : ""}`;
 }
 
@@ -167,9 +171,10 @@ export function jobsMeAct(L: JmLook, E: JmEngines, st: JmState, act: string): bo
   } else if (k === "agree") { if (net()) go(E.W.yes(me, id, Number(i)), "jo_agreed"); } else if (k === "deliver") { if (net()) go(E.W.deliver(me, id, Number(i), st.more === `${id}:${i}` ? st.words : ""), "jo_delivered"); } else if (k === "argue") { if (net()) go(E.W.argue(me, id, Number(i), L.t("jo_argue_words")), "jo_argued"); }
   else if (k === "wrong") { if (net()) go(E.S.wrong(me, id, st.words), "jo_wrong_kept"); } else if (k === "pass") { if (net()) { const own = E.S.lines.filter((x) => x.person === me && st.pick.includes(x.id)).map((x) => x.id), r = E.S.share(me, st.to, own, /^\d{1,3}$/.test(st.days) ? Number(st.days) : 0); go(r, "jo_shared"); if (r.ok) { st.pick = []; st.to = ""; } } } else if (k === "unshare") { if (net()) go(E.S.unshare(me, id), "jo_unshared"); }
   else if (k === "say") { if (net()) go(E.S.say(me, id, i === "yes"), i === "yes" ? "jo_said_yes" : "jo_said_no"); }
+  else if (k === "usenote") { const p = E.S.profile(me), text = jnDraft(L, E.H, E.S, me, { skills: jmSkills(st.answers["me:skills"] ?? p?.skills.join(", ") ?? ""), langs: p?.langs ?? [] }); if (text) st.answers["me:note"] = text; st.more = ""; }
   else if (k === "keepme") {
     if (!net()) return true; const p = E.S.profile(me), v = (n: string, d: string): string => (st.answers[`me:${n}`] ?? d).trim(), blank: JsProfile = { person: me, name: "", school: "", skills: [], langs: [L.lang], note: "", country: L.here, spot: null, far: null, kinds: [], remote: false, pay: null, from: null, hours: null, permits: [], access: [], open: "nobody", hide: [], worksAt: null }, was = p ?? blank;
-    go(E.S.keep({ ...was, name: v("name", was.name), school: v("school", was.school), note: v("note", was.note), skills: v("skills", was.skills.join(",")).split(/[,،、]/).map((x) => x.trim()).filter(Boolean), open: v("open", was.open) as JsProfile["open"] }), "jo_kept");
+    go(E.S.keep({ ...was, name: v("name", was.name), school: v("school", was.school), note: v("note", was.note), skills: jmSkills(v("skills", was.skills.join(","))), open: v("open", was.open) as JsProfile["open"] }), "jo_kept");
   } else if (k === "forget") { if (net()) { E.S.forget(me); st.more = ""; st.answers = {}; st.note = { ok: true, key: "jo_forgotten" }; } }
   else return k === "report" ? false : true;
   return true;

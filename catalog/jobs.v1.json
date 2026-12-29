@@ -276,6 +276,13 @@
   "more_most": 6,
   "rule": "Anybody can read an open job without an account, on its own page. It shows what a person who applies would read and nothing about who applied, who wrote it or which answer the business hopes for. A job for staff first, a draft and a job LynkOmni has not looked at show nothing. A job that ended says so and leaves search engines the same day. What search engines and other job sites read is made from the same job, never typed, and says the pay exactly as the page does."
  },
+ "assist": {
+  "many_skills": 6,
+  "wide_times": 2,
+  "short_letters": 80,
+  "long_letters": 1500,
+  "rule": "LynkAssist writes a draft only from what the person filled in, and says so. It names what would make a job easier to answer. It prepares an interview with the same questions for everybody, made from what is judged. It says where each point about an application comes from. It never ranks, scores, refuses or hires anybody, and nothing is used until a person takes it."
+ },
  "figures": {
   "group_from": 5,
   "rule": "Figures are totals. A group of fewer than five people is hidden, and the next smallest with it when only one is hidden."

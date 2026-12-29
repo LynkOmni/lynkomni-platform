@@ -7,8 +7,8 @@ import type { JbSample } from "../src/jobsample.js";
 import { JM_TABS, jobsMeAct, jobsMeHtml, jobsMeInput, jobsMeOnline, newJmState } from "../src/jobsme.js";
 import type { JmLook, JmState } from "../src/jobsme.js";
 
-const ROOT = existsSync("web") ? "." : "..", EN = JSON.parse(readFileSync(`${ROOT}/web/jobs/strings.en.json`, "utf8")) as Record<string, string>, MORE = JSON.parse(readFileSync(`${ROOT}/web/fields/strings.en.json`, "utf8")) as Record<string, string>;
-const t = (k: string, v: Record<string, string | number> = {}): string => { const w = EN[k] ?? MORE[k]; if (w === undefined) throw new Error(`no word ${k}`); return w.replace(/\{(\w+)\}/g, (m, x: string) => String(v[x] ?? m)); };
+const ROOT = existsSync("web") ? "." : "..", EN = JSON.parse(readFileSync(`${ROOT}/web/jobs/strings.en.json`, "utf8")) as Record<string, string>, MORE = JSON.parse(readFileSync(`${ROOT}/web/fields/strings.en.json`, "utf8")) as Record<string, string>, HELP = JSON.parse(readFileSync(`${ROOT}/web/jobhelp/strings.en.json`, "utf8")) as Record<string, string>;
+const t = (k: string, v: Record<string, string | number> = {}): string => { const w = EN[k] ?? MORE[k] ?? HELP[k]; if (w === undefined) throw new Error(`no word ${k}`); return w.replace(/\{(\w+)\}/g, (m, x: string) => String(v[x] ?? m)); };
 const NOW = 1_798_545_600;   // 29 December 2026, 12:00 UTC
 const look = (online = true): JmLook => ({ t, esc: (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;"), lang: "en", online, money: (m, c) => `${m} ${c}`, date: (d) => d, when: (s) => new Date(s * 1000).toISOString().slice(0, 16), km: (m) => `${m} m`, num: String, chip: (s) => `[${s}]`, country: (c) => c, language: (c) => c, ahead: 7200, here: "RW" });
 const make = (): { X: JbSample; st: JmState } => ({ X: jobSample({ now: () => NOW, country: "RW", other: "KE", currency: "USD", lang: "en", amt: (c) => c, shareBp: 500, spot: { lat: 1_000_000, lon: 1_000_000 } }), st: newJmState(JB_ME) });

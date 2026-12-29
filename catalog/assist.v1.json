@@ -2203,6 +2203,86 @@
    "offline": "device"
   },
   {
+   "id": "jobs_draft_ad",
+   "area": "work",
+   "class": "B",
+   "touches": [],
+   "roles": [
+    "owner",
+    "manager",
+    "staff"
+   ],
+   "limits": {
+    "per_day": 200
+   },
+   "verify": "none",
+   "undo": null,
+   "build_section": "8B",
+   "status": "built",
+   "note": "A labelled draft of a job's words, only from what the person filled in (ts/src/jobsassist.ts jaDraft); used only when they take it",
+   "offline": "device"
+  },
+  {
+   "id": "jobs_better_ad",
+   "area": "work",
+   "class": "A",
+   "touches": [],
+   "roles": [
+    "owner",
+    "manager",
+    "staff"
+   ],
+   "limits": {
+    "per_day": 200
+   },
+   "verify": "none",
+   "undo": null,
+   "build_section": "8B",
+   "status": "built",
+   "note": "What would make a job easier to answer, only about the job and never about who should apply (ts/src/jobsassist.ts jaBetter)",
+   "offline": "device"
+  },
+  {
+   "id": "jobs_interview_ready",
+   "area": "work",
+   "class": "A",
+   "touches": [],
+   "roles": [
+    "owner",
+    "manager",
+    "staff"
+   ],
+   "limits": {
+    "per_day": 200
+   },
+   "verify": "none",
+   "undo": null,
+   "build_section": "8B",
+   "status": "built",
+   "note": "The same questions for everybody, from what the job judges, and the application's facts with where they come from (ts/src/jobsassist.ts jaQuestions, jaShort); never a rank, a score or an opinion",
+   "offline": "device"
+  },
+  {
+   "id": "jobs_draft_note",
+   "area": "work",
+   "class": "B",
+   "touches": [],
+   "roles": [
+    "owner",
+    "manager",
+    "staff"
+   ],
+   "limits": {
+    "per_day": 200
+   },
+   "verify": "none",
+   "undo": null,
+   "build_section": "8B",
+   "status": "built",
+   "note": "A person's own first words about themselves, only from their profile and work passport, on their device (ts/src/jobsnote.ts jnDraft)",
+   "offline": "device"
+  },
+  {
    "id": "academy_who_is_late",
    "area": "learning",
    "class": "A",
