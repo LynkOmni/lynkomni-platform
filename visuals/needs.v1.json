@@ -2821,6 +2821,166 @@
     "booking-card"
    ],
    "budget_kb": 20
+  },
+  {
+   "id": "event-concert",
+   "kind": "place",
+   "scene": "event-concert",
+   "accent": "brand",
+   "themes": [
+    "light",
+    "dark"
+   ],
+   "alt": "A piano, drums and a microphone on a lit stage",
+   "purpose": "A kind of offer on LynkBooking's cards until a business's own photo is there",
+   "used_in": [
+    "booking-card"
+   ],
+   "budget_kb": 20
+  },
+  {
+   "id": "event-theatre",
+   "kind": "place",
+   "scene": "event-theatre",
+   "accent": "brand",
+   "themes": [
+    "light",
+    "dark"
+   ],
+   "alt": "A stage with red curtains, a table and a suitcase",
+   "purpose": "A kind of offer on LynkBooking's cards until a business's own photo is there",
+   "used_in": [
+    "booking-card"
+   ],
+   "budget_kb": 20
+  },
+  {
+   "id": "event-comedy",
+   "kind": "place",
+   "scene": "event-comedy",
+   "accent": "brand",
+   "themes": [
+    "light",
+    "dark"
+   ],
+   "alt": "A microphone and a stool in front of a brick wall",
+   "purpose": "A kind of offer on LynkBooking's cards until a business's own photo is there",
+   "used_in": [
+    "booking-card"
+   ],
+   "budget_kb": 20
+  },
+  {
+   "id": "event-festival",
+   "kind": "place",
+   "scene": "event-festival",
+   "accent": "brand",
+   "themes": [
+    "light",
+    "dark"
+   ],
+   "alt": "A tent and an open stage under coloured lights",
+   "purpose": "A kind of offer on LynkBooking's cards until a business's own photo is there",
+   "used_in": [
+    "booking-card"
+   ],
+   "budget_kb": 20
+  },
+  {
+   "id": "event-match",
+   "kind": "place",
+   "scene": "event-match",
+   "accent": "brand",
+   "themes": [
+    "light",
+    "dark"
+   ],
+   "alt": "Seats and a ball beside a lit sports ground",
+   "purpose": "A kind of offer on LynkBooking's cards until a business's own photo is there",
+   "used_in": [
+    "booking-card"
+   ],
+   "budget_kb": 20
+  },
+  {
+   "id": "event-talk",
+   "kind": "place",
+   "scene": "event-talk",
+   "accent": "brand",
+   "themes": [
+    "light",
+    "dark"
+   ],
+   "alt": "A desk for a speaker beside stars on a screen",
+   "purpose": "A kind of offer on LynkBooking's cards until a business's own photo is there",
+   "used_in": [
+    "booking-card"
+   ],
+   "budget_kb": 20
+  },
+  {
+   "id": "cinema-action",
+   "kind": "place",
+   "scene": "cinema-action",
+   "accent": "brand",
+   "themes": [
+    "light",
+    "dark"
+   ],
+   "alt": "A cinema screen with a car racing past a city",
+   "purpose": "A kind of offer on LynkBooking's cards until a business's own photo is there",
+   "used_in": [
+    "booking-card"
+   ],
+   "budget_kb": 20
+  },
+  {
+   "id": "cinema-drama",
+   "kind": "place",
+   "scene": "cinema-drama",
+   "accent": "brand",
+   "themes": [
+    "light",
+    "dark"
+   ],
+   "alt": "A cinema screen with a small house at evening",
+   "purpose": "A kind of offer on LynkBooking's cards until a business's own photo is there",
+   "used_in": [
+    "booking-card"
+   ],
+   "budget_kb": 20
+  },
+  {
+   "id": "cinema-animation",
+   "kind": "place",
+   "scene": "cinema-animation",
+   "accent": "brand",
+   "themes": [
+    "light",
+    "dark"
+   ],
+   "alt": "A cinema screen with a robot fishing from a boat",
+   "purpose": "A kind of offer on LynkBooking's cards until a business's own photo is there",
+   "used_in": [
+    "booking-card"
+   ],
+   "budget_kb": 20
+  },
+  {
+   "id": "cinema-documentary",
+   "kind": "place",
+   "scene": "cinema-documentary",
+   "accent": "brand",
+   "themes": [
+    "light",
+    "dark"
+   ],
+   "alt": "A cinema screen with an animal in a forest",
+   "purpose": "A kind of offer on LynkBooking's cards until a business's own photo is there",
+   "used_in": [
+    "booking-card"
+   ],
+   "budget_kb": 20
   }
  ]
 }

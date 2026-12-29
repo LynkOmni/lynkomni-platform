@@ -15,5 +15,5 @@ import { WheelPart } from "./wheelview.js";
 import type { WvHost } from "./wheelview.js";
 
 /** Tours, tables, visits, classes and places to hire: the full page, with what each service has beside it standing in its older part. */
-const mpOffers = (h: WvHost): OfferPart[] => { const out = new OutPart(h), care = new CarePart(h); return [new OfferPart(h, ["tour", "table"], { tour: out, table: out }), new OfferPart(h, ["appointment", "class"], { appointment: care, class: care }), new OfferPart(h, ["space"], { space: new RoomPart(h) }), new OfferPart(h, ["ride"])]; };
-export const mpOpen = (h: WvHost & LvHost): MoreHub => new MoreHub([...(h.lines ? [new LinePart(h)] : []), new SleepPart(h), new WheelPart(h), new ShowPart(h), ...mpOffers(h), new FamilyPart(h), new SellPart(h), ...(h.find ? [new MixPart(h)] : [])], h);
+const mpOffers = (h: WvHost): OfferPart[] => { const show = new ShowPart(h), out = new OutPart(h), care = new CarePart(h); return [new OfferPart(h, ["tour", "table"], { tour: out, table: out }), new OfferPart(h, ["appointment", "class"], { appointment: care, class: care }), new OfferPart(h, ["space"], { space: new RoomPart(h) }), new OfferPart(h, ["ride"]), new OfferPart(h, ["event", "cinema"], { event: show, cinema: show })]; };
+export const mpOpen = (h: WvHost & LvHost): MoreHub => new MoreHub([...(h.lines ? [new LinePart(h)] : []), new SleepPart(h), new WheelPart(h), ...mpOffers(h), new FamilyPart(h), new SellPart(h), ...(h.find ? [new MixPart(h)] : [])], h);

@@ -4370,6 +4370,236 @@
      "bytes": 5089
     }
    ]
+  },
+  "event-concert": {
+   "kind": "place",
+   "alt": "A piano, drums and a microphone on a lit stage",
+   "purpose": "A kind of offer on LynkBooking's cards until a business's own photo is there",
+   "used_in": [
+    "booking-card"
+   ],
+   "status": "draft",
+   "files": [
+    {
+     "theme": "light",
+     "file": "heroes/event-concert.light.svg",
+     "sha256": "4296981542d5750718c8b8842949af50d02d4db1453543a795ab4bbd0bbb9d24",
+     "bytes": 3484
+    },
+    {
+     "theme": "dark",
+     "file": "heroes/event-concert.dark.svg",
+     "sha256": "37268b5fa781a9beb56939809d13650f294ee899840055491ee246e5e841444b",
+     "bytes": 4854
+    }
+   ]
+  },
+  "event-theatre": {
+   "kind": "place",
+   "alt": "A stage with red curtains, a table and a suitcase",
+   "purpose": "A kind of offer on LynkBooking's cards until a business's own photo is there",
+   "used_in": [
+    "booking-card"
+   ],
+   "status": "draft",
+   "files": [
+    {
+     "theme": "light",
+     "file": "heroes/event-theatre.light.svg",
+     "sha256": "bce9bfe84bdea4d2e97fb12f7225e8ae43ba600b7534cfefa612e31a657ae782",
+     "bytes": 3544
+    },
+    {
+     "theme": "dark",
+     "file": "heroes/event-theatre.dark.svg",
+     "sha256": "c4764c7329bf2147c5485938f5946c28e8aff4442d6495d69f4f1111444daee0",
+     "bytes": 4914
+    }
+   ]
+  },
+  "event-comedy": {
+   "kind": "place",
+   "alt": "A microphone and a stool in front of a brick wall",
+   "purpose": "A kind of offer on LynkBooking's cards until a business's own photo is there",
+   "used_in": [
+    "booking-card"
+   ],
+   "status": "draft",
+   "files": [
+    {
+     "theme": "light",
+     "file": "heroes/event-comedy.light.svg",
+     "sha256": "050ff41b6bf5411760ee8e4e6e479d5cc764f1d98c56ef163e5423fe4726cbc7",
+     "bytes": 5893
+    },
+    {
+     "theme": "dark",
+     "file": "heroes/event-comedy.dark.svg",
+     "sha256": "2e18664bded06f0350c512fb212b4bdfd0e0b1a44a85514fba2addd8dd398b6c",
+     "bytes": 7263
+    }
+   ]
+  },
+  "event-festival": {
+   "kind": "place",
+   "alt": "A tent and an open stage under coloured lights",
+   "purpose": "A kind of offer on LynkBooking's cards until a business's own photo is there",
+   "used_in": [
+    "booking-card"
+   ],
+   "status": "draft",
+   "files": [
+    {
+     "theme": "light",
+     "file": "heroes/event-festival.light.svg",
+     "sha256": "bf541fcc00fe103eadf103f61a9741c9c2656da4c87f715f37b50a7c1506999e",
+     "bytes": 6986
+    },
+    {
+     "theme": "dark",
+     "file": "heroes/event-festival.dark.svg",
+     "sha256": "e45841e77ee144fbfbd98032a0248564d9aaae0e2eabbe6c5661c1e8056171a9",
+     "bytes": 8356
+    }
+   ]
+  },
+  "event-match": {
+   "kind": "place",
+   "alt": "Seats and a ball beside a lit sports ground",
+   "purpose": "A kind of offer on LynkBooking's cards until a business's own photo is there",
+   "used_in": [
+    "booking-card"
+   ],
+   "status": "draft",
+   "files": [
+    {
+     "theme": "light",
+     "file": "heroes/event-match.light.svg",
+     "sha256": "d7635575bf51e0ffdb00b2a7dc0161a4824de88c21719570aff892aedb29f491",
+     "bytes": 7382
+    },
+    {
+     "theme": "dark",
+     "file": "heroes/event-match.dark.svg",
+     "sha256": "84e1031427686b99808305f0a88f7a33cd7755dabab7bb2861c4eefa50c41136",
+     "bytes": 8752
+    }
+   ]
+  },
+  "event-talk": {
+   "kind": "place",
+   "alt": "A desk for a speaker beside stars on a screen",
+   "purpose": "A kind of offer on LynkBooking's cards until a business's own photo is there",
+   "used_in": [
+    "booking-card"
+   ],
+   "status": "draft",
+   "files": [
+    {
+     "theme": "light",
+     "file": "heroes/event-talk.light.svg",
+     "sha256": "fd898cba42ef69a4641e90d10b82260cd3c8f52112bdf5572e8f30a18ed82eb1",
+     "bytes": 3973
+    },
+    {
+     "theme": "dark",
+     "file": "heroes/event-talk.dark.svg",
+     "sha256": "fd2f6cdf122bfef4cfaf7ebb230f25fc319f39834c25bdadd119d8864e0e9f44",
+     "bytes": 5343
+    }
+   ]
+  },
+  "cinema-action": {
+   "kind": "place",
+   "alt": "A cinema screen with a car racing past a city",
+   "purpose": "A kind of offer on LynkBooking's cards until a business's own photo is there",
+   "used_in": [
+    "booking-card"
+   ],
+   "status": "draft",
+   "files": [
+    {
+     "theme": "light",
+     "file": "heroes/cinema-action.light.svg",
+     "sha256": "a64527a9085e2f08a9855eaf64cc18f7fae2132f01171f0368789abb5e354977",
+     "bytes": 5706
+    },
+    {
+     "theme": "dark",
+     "file": "heroes/cinema-action.dark.svg",
+     "sha256": "b4531ba2ba3523ddd6728e575f59c4b109351e77da9f885c9296994ca4b17a89",
+     "bytes": 7076
+    }
+   ]
+  },
+  "cinema-drama": {
+   "kind": "place",
+   "alt": "A cinema screen with a small house at evening",
+   "purpose": "A kind of offer on LynkBooking's cards until a business's own photo is there",
+   "used_in": [
+    "booking-card"
+   ],
+   "status": "draft",
+   "files": [
+    {
+     "theme": "light",
+     "file": "heroes/cinema-drama.light.svg",
+     "sha256": "3345606faeb418bdebc20671e44272cf5a75348fad922345894a8b40330aa58b",
+     "bytes": 3052
+    },
+    {
+     "theme": "dark",
+     "file": "heroes/cinema-drama.dark.svg",
+     "sha256": "0557e38b91462f718fe3d292f6ae14e8bd4b10a4b0a4335cbbcf15bf1aa2e60e",
+     "bytes": 4422
+    }
+   ]
+  },
+  "cinema-animation": {
+   "kind": "place",
+   "alt": "A cinema screen with a robot fishing from a boat",
+   "purpose": "A kind of offer on LynkBooking's cards until a business's own photo is there",
+   "used_in": [
+    "booking-card"
+   ],
+   "status": "draft",
+   "files": [
+    {
+     "theme": "light",
+     "file": "heroes/cinema-animation.light.svg",
+     "sha256": "cbc3c64239347bf9cd172d996cdeec2a97ea6f7d22c00bf6b2c56f0fd3463f8e",
+     "bytes": 2939
+    },
+    {
+     "theme": "dark",
+     "file": "heroes/cinema-animation.dark.svg",
+     "sha256": "ec6dda442bdc2a8b6b7b066851860597b5a6798b7ccda070ce06d58da71dc62c",
+     "bytes": 4309
+    }
+   ]
+  },
+  "cinema-documentary": {
+   "kind": "place",
+   "alt": "A cinema screen with an animal in a forest",
+   "purpose": "A kind of offer on LynkBooking's cards until a business's own photo is there",
+   "used_in": [
+    "booking-card"
+   ],
+   "status": "draft",
+   "files": [
+    {
+     "theme": "light",
+     "file": "heroes/cinema-documentary.light.svg",
+     "sha256": "0a56940c0122f9feee644fc636b0d21c9db26d7d025209216a67a50fd8b5741f",
+     "bytes": 3115
+    },
+    {
+     "theme": "dark",
+     "file": "heroes/cinema-documentary.dark.svg",
+     "sha256": "b8fe3c113849439c4d96f3144bff72399f41436ed83ff0dedc4c292ee8ebb9fb",
+     "bytes": 4485
+    }
+   ]
   }
  }
 }
