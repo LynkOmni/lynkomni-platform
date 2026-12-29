@@ -362,13 +362,18 @@ func apis(c *Client) Apis {
 		Hr:          HrAPI{Staff: r("hr", "staff", "lgm"), Leave: r("hr", "leave", "lgm")},
 		Projects:    ProjectsAPI{Projects: r("projects", "projects", "lgmc"), Tasks: r("projects", "tasks", "lgmc"), Time: r("projects", "time", "lg")},
 		School:      SchoolAPI{Classes: r("school", "classes", "lg"), Timetable: r("school", "timetable", "lg"), Attendance: r("school", "attendance", "lg"), Marks: r("school", "marks", "lg"), Fees: r("school", "fees", "lg")},
-		Academy:     AcademyAPI{Courses: r("academy", "courses", "lgmc"), Learners: r("academy", "learners", "lg"), Results: r("academy", "results", "lg")},
+		Academy:     AcademyAPI{Courses: r("academy", "courses", "lgm"), Learners: r("academy", "learners", "lg"), Results: r("academy", "results", "lg")},
 		Property:    PropertyAPI{Properties: r("property", "properties", "lg"), Units: r("property", "units", "lg"), Leases: r("property", "leases", "lg"), Repairs: r("property", "repairs", "lgmc")},
 		Jobs:        JobsAPI{Jobs: r("jobs", "jobs", "lgmc"), Applications: r("jobs", "applications", "lg"), Offers: r("jobs", "offers", "mc")},
 		Devices:     DevicesAPI{Devices: r("devices", "devices", "lg"), Connections: r("devices", "connections", "lgmc")},
 	}
 }
 
+type AcademyCoursesLessonsNew struct {
+	Title   string `json:"title"`
+	Text    string `json:"text"`
+	Minutes *int64 `json:"minutes,omitempty"`
+}
 type InvoicingInvoicesTaxesNew struct {
 	Kind   string `json:"kind"`
 	RateBp int64  `json:"rate_bp"`
@@ -449,6 +454,35 @@ type SurveyAnswersAnswers struct {
 	Number   *int64  `json:"number,omitempty"`
 	Choice   *string `json:"choice,omitempty"`
 	Written  bool    `json:"written"`
+}
+type AcademyCourses struct {
+	Id      string `json:"id"`
+	Title   string `json:"title"`
+	State   string `json:"state"`
+	Version int64  `json:"version"`
+	Langs   []any  `json:"langs"`
+	Lessons int64  `json:"lessons"`
+}
+type AcademyLearners struct {
+	Id          string  `json:"id"`
+	Course      string  `json:"course"`
+	Learner     string  `json:"learner"`
+	Started     string  `json:"started"`
+	Done        *string `json:"done,omitempty"`
+	LessonsDone int64   `json:"lessons_done"`
+	LessonsAll  int64   `json:"lessons_all"`
+}
+type AcademyResults struct {
+	Id          string  `json:"id"`
+	Course      string  `json:"course"`
+	Learner     string  `json:"learner"`
+	Kind        string  `json:"kind"`
+	Lesson      *string `json:"lesson,omitempty"`
+	MarkBp      *int64  `json:"mark_bp,omitempty"`
+	Passed      bool    `json:"passed"`
+	Day         string  `json:"day"`
+	Until       *string `json:"until,omitempty"`
+	Certificate *string `json:"certificate,omitempty"`
 }
 type BookingsLayouts struct {
 	Id      string         `json:"id"`
@@ -1018,6 +1052,11 @@ type BookingsAvailability struct {
 	Currency   string `json:"currency"`
 	Place      string `json:"place"`
 	Times      []any  `json:"times,omitempty"`
+}
+type AcademyCoursesNew struct {
+	Title   string                     `json:"title"`
+	Lang    string                     `json:"lang"`
+	Lessons []AcademyCoursesLessonsNew `json:"lessons"`
 }
 type InvoicingInvoicesNew struct {
 	Customer string                      `json:"customer"`

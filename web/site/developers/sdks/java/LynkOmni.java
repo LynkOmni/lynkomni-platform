@@ -121,7 +121,7 @@ public final class LynkOmni {
   public final ProjectsApi projects = new ProjectsApi();
   public final class SchoolApi { public final Records classes = new Records("school", "classes", "lg"); public final Records timetable = new Records("school", "timetable", "lg"); public final Records attendance = new Records("school", "attendance", "lg"); public final Records marks = new Records("school", "marks", "lg"); public final Records fees = new Records("school", "fees", "lg"); }
   public final SchoolApi school = new SchoolApi();
-  public final class AcademyApi { public final Records courses = new Records("academy", "courses", "lgmc"); public final Records learners = new Records("academy", "learners", "lg"); public final Records results = new Records("academy", "results", "lg"); }
+  public final class AcademyApi { public final Records courses = new Records("academy", "courses", "lgm"); public final Records learners = new Records("academy", "learners", "lg"); public final Records results = new Records("academy", "results", "lg"); }
   public final AcademyApi academy = new AcademyApi();
   public final class PropertyApi { public final Records properties = new Records("property", "properties", "lg"); public final Records units = new Records("property", "units", "lg"); public final Records leases = new Records("property", "leases", "lg"); public final Records repairs = new Records("property", "repairs", "lgmc"); }
   public final PropertyApi property = new PropertyApi();

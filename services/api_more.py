@@ -101,5 +101,16 @@ def register(p, reads, writes):
     reads("check:checks.read", checks); writes("check:checks.write", start)
     def helper(m, b):
         x = p.helper_proofs.check(b["shown"], {k: b[k] for k in ("nonce", "to", "act", "minor", "currency") if b.get(k) is not None}); y = x["most"] or {}
-        return {"result": x["result"], "why": x["native"], "for": x["for"], "does": x["does"], "most_minor": y.get("minor"), "currency": y.get("currency"), "until": x["until"]}
+        return {"result": x["result"], "why": x["native"], "acts_for": x["for"], "does": x["does"], "most_minor": y.get("minor"), "currency": y.get("currency"), "until": x["until"]}
     writes("check:helpers.ask", helper)
+
+    # ---- LynkAcademy: the organisation's courses and how its learners do, by its own code for a person; a course that comes in is a draft for a person
+    ac = p.academy; one = lambda q, k, v: q.get(k) in (None, v)
+    def courses(m, q): return [x for x in ac.all(m, "course") + [came(x) for x in ac.waiting(m)] if one(q, "state", x["state"])]
+    def came(x): return {"id": x["id"], "title": x["title"], "state": "draft", "version": 0, "langs": [x["lang"]], "lessons": len(x["lessons"])}
+    def bring(m, b): i = ac.bring(m, b["title"], b["lang"], b["lessons"]); return next(came(x) for x in ac.waiting(m) if x["id"] == i)
+    def results(m, q):
+        certs = [{"id": x["id"], "course": x["course"], "learner": x["learner"], "kind": "certificate", "lesson": None, "mark_bp": None, "passed": x["state"] == "valid", "day": x["day"], "until": x["until"], "certificate": x["code"]} for x in ac.all(m, "certificate")]
+        return [x for x in [{**x, "kind": "mark", "until": None, "certificate": None} for x in ac.all(m, "result")] + certs if one(q, "course", x["course"]) and one(q, "learner", x["learner"]) and one(q, "kind", x["kind"])]
+    reads("academy:courses.read", courses); writes("academy:courses.write", bring)
+    reads("academy:learners.read", lambda m, q: [x for x in ac.all(m, "enrol") if one(q, "course", x["course"]) and one(q, "learner", x["learner"])]); reads("academy:results.read", results)

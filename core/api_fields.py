@@ -2,6 +2,7 @@
 the same answer from a practice place as from a real business. Pure rules, the same as ts/src/devfields.ts (shared cases:
 contract/vectors/developers.v1.json fields). Whole numbers only. A field or value is refused by name, and every wrong one is named at once."""
 import base64, datetime as dt, hashlib, json, os, re
+from core import academy as AC
 from core import developers as D, files as FL, map_rules as MR, market as MK, studio as ST, tracking_pass as TP
 from core.books import ADDED_TAXES, round_div
 from core.money import FALLBACK_CURRENCY
@@ -116,7 +117,8 @@ def _order(place, r, now):
     f = r["fields"]; name = {x["id"]: x["fields"].get("name") or "" for x in place["records"] if x["kind"] == "pos.catalog"}; end = r["at"] + MK.ANSWER_S; st = f.get("state") or ("lapsed" if now >= end else "placed")
     lines = [{"product": l["product"], "name": name.get(l["product"], ""), "quantity_thousandths": l["quantity_thousandths"], "unit_minor": l["unit_minor"], "total_minor": round_div(l["quantity_thousandths"] * l["unit_minor"], 1000)} for l in f.get("lines") or []]
     return {"state": st, "answer_by": end if st == "placed" else None, "lines": lines, "total_minor": sum(l["total_minor"] for l in lines)}
-WORKS = {"devices.connections": lambda place, r, now: {"state": r["fields"].get("state") or "connected"}, "pos.orders": _order, "stock.holds": _hold, "queue.tickets": _ticket, "storefront.listings": _listing, "voting.votes": _vote, "documents.documents": _paper, "ops.apps": _own_app, "ops.records": _own_row, "chat.conversations": _talk, "trace.passes": _pass, "check.codes": _seal, "check.checks": _checked, "rewards.points": _points, "map.places": _spot, "map.areas": _area, "invoicing.invoices": _invoice, "documents.files": _file, "checkout.paylinks": _link, "pos.sales": _sale, "stock.stock": _stock, "hr.leave": _leave, "projects.tasks": _task, "projects.projects": _project, "pos.catalog": _product}
+def _course(place, r, now): f = r["fields"]; return {"state": "draft", "version": 0, "langs": [f["lang"]], "lessons": len(f["lessons"])}
+WORKS = {"academy.courses": _course, "devices.connections": lambda place, r, now: {"state": r["fields"].get("state") or "connected"}, "pos.orders": _order, "stock.holds": _hold, "queue.tickets": _ticket, "storefront.listings": _listing, "voting.votes": _vote, "documents.documents": _paper, "ops.apps": _own_app, "ops.records": _own_row, "chat.conversations": _talk, "trace.passes": _pass, "check.codes": _seal, "check.checks": _checked, "rewards.points": _points, "map.places": _spot, "map.areas": _area, "invoicing.invoices": _invoice, "documents.files": _file, "checkout.paylinks": _link, "pos.sales": _sale, "stock.stock": _stock, "hr.leave": _leave, "projects.tasks": _task, "projects.projects": _project, "pos.catalog": _product}
 EMPTY = {"text": "", "money": 0, "whole": 0, "yesno": False, "list": [], "object": {}}
 
 
@@ -228,6 +230,9 @@ def refused(place, scope, body, id_=None):
     if scope == "check:checks.write" and id_ is None:
         if (body.get("question") is None) == (body.get("flow") is None): return 422, "either question or flow is needed"
         if body.get("flow") is not None and (not body.get("person") or not (body.get("purpose") or "").strip()): return 422, "a flow needs person and purpose"
+    if scope == "academy:courses.write":
+        why = "lang" if body["lang"] not in LANGUAGES else AC.course_problem(body["title"], body["lessons"])
+        if why: return 422, AC.SAYS[why]
     if scope == "check:codes.write" and id_ is None and (len(body["sha256"]) != 64 or set(body["sha256"]) - set("0123456789abcdef")): return 422, SEAL_SAYS["sha256"]
     if scope in ("map:places.write", "map:areas.write"):
         was = r(scope.split(":")[1].replace("places.write", "map.places").replace("areas.write", "map.areas"), id_) if id_ else None; f = {**(was["fields"] if was else {}), **{k: v for k, v in body.items() if v is not None}}
@@ -273,7 +278,7 @@ def answer(place, scope, r, now):
     if scope == "assistant:drafts.write": o = shown(place, next(x for x in place["records"] if x["id"] == r["fields"]["invoice"]), r["at"])["owed_minor"]; return {"invoice": r["fields"]["invoice"], "owed_minor": o, "instalments": in_parts(o, r["fields"].get("instalments") or 3), "state": "suggestion"}
     if scope == "survey:surveys.write": return {"survey": "practice", "code": f"PRACTICE-{r['id']}"}
     if scope == "check:checks.write": f, q = r["fields"], r["fields"].get("question"); return {"id": r["id"], "kind": q or f.get("flow") or "", "result": "waiting", "code": f"PRACTICE-{r['id']}" if q else None, "url": f"https://account.lynkomni.com/checks#practice-{r['id']}", "until": r["at"] + 600 if q else None}
-    if scope == "check:helpers.ask": f = r["fields"]; w = f["shown"].removeprefix("practice-"); w = w if f["shown"].startswith("practice-") and w in HELPER_PRACTICE else "unknown"; good = w != "unknown"; return {"result": HELPER_PRACTICE[w], "why": w, "for": "practice.shop" if good else None, "does": [f["act"]] if good else [], "most_minor": f.get("minor") if good else None, "currency": f.get("currency") if good else None, "until": r["at"] + 86400 if good else None}
+    if scope == "check:helpers.ask": f = r["fields"]; w = f["shown"].removeprefix("practice-"); w = w if f["shown"].startswith("practice-") and w in HELPER_PRACTICE else "unknown"; good = w != "unknown"; return {"result": HELPER_PRACTICE[w], "why": w, "acts_for": "practice.shop" if good else None, "does": [f["act"]] if good else [], "most_minor": f.get("minor") if good else None, "currency": f.get("currency") if good else None, "until": r["at"] + 86400 if good else None}
     if scope == "check:codes.write": return {**shown(place, r, now), "code": f"PRACTICE-{r['id']}" if len(r["history"]) == 1 else None}
     if scope == "chat:messages.write":
         mine = [x for x in place["records"] if x["kind"] == "chat.messages" and x["fields"].get("conversation") == r["fields"]["conversation"] and x["fields"].get("kind") != "note"]; return {"id": r["id"], "conversation": r["fields"]["conversation"], "answered": int(bool(mine) and mine[0]["id"] == r["id"]), "hidden": []}

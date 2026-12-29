@@ -6077,8 +6077,8 @@
     {
      "id": "connected_tools",
      "leader": "Joins HR, CRM and meeting tools",
-     "lynkomni": "Not yet: the LynkAcademy API and the learning standards other systems use",
-     "built": false,
+     "lynkomni": "The LynkAcademy API (courses, learners, results, a certificate anybody can check); a course leaves as a SCORM 1.2 package, results as xAPI statements that name nobody, questions both ways as QTI; courses from other tools wait as drafts for a person",
+     "built": true,
      "build_in": "11"
     },
     {

@@ -29484,7 +29484,53 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Page"
+         "type": "object",
+         "required": [
+          "records",
+          "next"
+         ],
+         "properties": {
+          "records": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "string"
+             },
+             "title": {
+              "type": "string"
+             },
+             "state": {
+              "type": "string"
+             },
+             "version": {
+              "type": "integer"
+             },
+             "langs": {
+              "type": "array"
+             },
+             "lessons": {
+              "type": "integer"
+             }
+            },
+            "required": [
+             "id",
+             "title",
+             "state",
+             "version",
+             "langs",
+             "lessons"
+            ]
+           }
+          },
+          "next": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         }
         }
        }
       }
@@ -29540,17 +29586,42 @@
       "application/json": {
        "schema": {
         "type": "object",
-        "minProperties": 1,
-        "maxProperties": 40,
-        "additionalProperties": {
-         "type": [
-          "string",
-          "integer",
-          "boolean",
-          "null"
-         ],
-         "description": "Money is a whole number in the smallest unit of its currency."
-        }
+        "properties": {
+         "title": {
+          "type": "string"
+         },
+         "lang": {
+          "type": "string"
+         },
+         "lessons": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "title": {
+             "type": "string"
+            },
+            "text": {
+             "type": "string"
+            },
+            "minutes": {
+             "type": "integer"
+            }
+           },
+           "required": [
+            "title",
+            "text"
+           ],
+           "additionalProperties": false
+          }
+         }
+        },
+        "required": [
+         "title",
+         "lang",
+         "lessons"
+        ],
+        "additionalProperties": false
        }
       }
      }
@@ -29632,83 +29703,35 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Record"
-        }
-       }
-      }
-     },
-     "default": {
-      "$ref": "#/components/responses/Problem"
-     }
-    }
-   },
-   "patch": {
-    "operationId": "academy_courses_change",
-    "tags": [
-     "LynkAcademy"
-    ],
-    "security": [
-     {
-      "key": [
-       "academy:courses.write"
-      ]
-     }
-    ],
-    "parameters": [
-     {
-      "name": "record",
-      "in": "path",
-      "required": true,
-      "schema": {
-       "type": "string"
-      }
-     },
-     {
-      "name": "business",
-      "in": "query",
-      "schema": {
-       "type": "string"
-      }
-     },
-     {
-      "name": "LynkOmni-Version",
-      "in": "header",
-      "schema": {
-       "type": "string",
-       "enum": [
-        "2026-12-23"
-       ]
-      }
-     }
-    ],
-    "requestBody": {
-     "required": true,
-     "content": {
-      "application/json": {
-       "schema": {
-        "type": "object",
-        "minProperties": 1,
-        "maxProperties": 40,
-        "additionalProperties": {
-         "type": [
-          "string",
-          "integer",
-          "boolean",
-          "null"
-         ],
-         "description": "Money is a whole number in the smallest unit of its currency."
-        }
-       }
-      }
-     }
-    },
-    "responses": {
-     "200": {
-      "description": "OK",
-      "content": {
-       "application/json": {
-        "schema": {
-         "$ref": "#/components/schemas/Record"
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "title": {
+           "type": "string"
+          },
+          "state": {
+           "type": "string"
+          },
+          "version": {
+           "type": "integer"
+          },
+          "langs": {
+           "type": "array"
+          },
+          "lessons": {
+           "type": "integer"
+          }
+         },
+         "required": [
+          "id",
+          "title",
+          "state",
+          "version",
+          "langs",
+          "lessons"
+         ]
         }
        }
       }
@@ -29779,7 +29802,62 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Page"
+         "type": "object",
+         "required": [
+          "records",
+          "next"
+         ],
+         "properties": {
+          "records": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "string"
+             },
+             "course": {
+              "type": "string"
+             },
+             "learner": {
+              "type": "string"
+             },
+             "started": {
+              "type": "string",
+              "format": "date"
+             },
+             "done": {
+              "type": [
+               "string",
+               "null"
+              ],
+              "format": "date"
+             },
+             "lessons_done": {
+              "type": "integer"
+             },
+             "lessons_all": {
+              "type": "integer"
+             }
+            },
+            "required": [
+             "id",
+             "course",
+             "learner",
+             "started",
+             "done",
+             "lessons_done",
+             "lessons_all"
+            ]
+           }
+          },
+          "next": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         }
         }
        }
       }
@@ -29850,7 +29928,44 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Record"
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "course": {
+           "type": "string"
+          },
+          "learner": {
+           "type": "string"
+          },
+          "started": {
+           "type": "string",
+           "format": "date"
+          },
+          "done": {
+           "type": [
+            "string",
+            "null"
+           ],
+           "format": "date"
+          },
+          "lessons_done": {
+           "type": "integer"
+          },
+          "lessons_all": {
+           "type": "integer"
+          }
+         },
+         "required": [
+          "id",
+          "course",
+          "learner",
+          "started",
+          "done",
+          "lessons_done",
+          "lessons_all"
+         ]
         }
        }
       }
@@ -29921,7 +30036,83 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Page"
+         "type": "object",
+         "required": [
+          "records",
+          "next"
+         ],
+         "properties": {
+          "records": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "string"
+             },
+             "course": {
+              "type": "string"
+             },
+             "learner": {
+              "type": "string"
+             },
+             "kind": {
+              "type": "string"
+             },
+             "lesson": {
+              "type": [
+               "string",
+               "null"
+              ]
+             },
+             "mark_bp": {
+              "type": [
+               "integer",
+               "null"
+              ]
+             },
+             "passed": {
+              "type": "boolean"
+             },
+             "day": {
+              "type": "string",
+              "format": "date"
+             },
+             "until": {
+              "type": [
+               "string",
+               "null"
+              ],
+              "format": "date"
+             },
+             "certificate": {
+              "type": [
+               "string",
+               "null"
+              ]
+             }
+            },
+            "required": [
+             "id",
+             "course",
+             "learner",
+             "kind",
+             "lesson",
+             "mark_bp",
+             "passed",
+             "day",
+             "until",
+             "certificate"
+            ]
+           }
+          },
+          "next": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         }
         }
        }
       }
@@ -29992,7 +30183,65 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Record"
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "course": {
+           "type": "string"
+          },
+          "learner": {
+           "type": "string"
+          },
+          "kind": {
+           "type": "string"
+          },
+          "lesson": {
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "mark_bp": {
+           "type": [
+            "integer",
+            "null"
+           ]
+          },
+          "passed": {
+           "type": "boolean"
+          },
+          "day": {
+           "type": "string",
+           "format": "date"
+          },
+          "until": {
+           "type": [
+            "string",
+            "null"
+           ],
+           "format": "date"
+          },
+          "certificate": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         },
+         "required": [
+          "id",
+          "course",
+          "learner",
+          "kind",
+          "lesson",
+          "mark_bp",
+          "passed",
+          "day",
+          "until",
+          "certificate"
+         ]
         }
        }
       }

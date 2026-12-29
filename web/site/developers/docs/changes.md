@@ -5,6 +5,35 @@
 | New |
 |---|
 | maintenance |
+| academy:courses.read:id |
+| academy:courses.read:langs |
+| academy:courses.read:lessons |
+| academy:courses.read:state |
+| academy:courses.read:title |
+| academy:courses.read:version |
+| academy:courses.write lessons:minutes |
+| academy:courses.write lessons:text |
+| academy:courses.write lessons:title |
+| academy:courses.write:lang |
+| academy:courses.write:lessons |
+| academy:courses.write:title |
+| academy:learners.read:course |
+| academy:learners.read:done |
+| academy:learners.read:id |
+| academy:learners.read:learner |
+| academy:learners.read:lessons_all |
+| academy:learners.read:lessons_done |
+| academy:learners.read:started |
+| academy:results.read:certificate |
+| academy:results.read:course |
+| academy:results.read:day |
+| academy:results.read:id |
+| academy:results.read:kind |
+| academy:results.read:learner |
+| academy:results.read:lesson |
+| academy:results.read:mark_bp |
+| academy:results.read:passed |
+| academy:results.read:until |
 | bet:bets.read:currency |
 | bet:bets.read:id |
 | bet:bets.read:kind |

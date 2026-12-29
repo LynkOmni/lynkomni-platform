@@ -62,7 +62,7 @@ const APIS = {
   "hr": {"staff": "lgm", "leave": "lgm"},
   "projects": {"projects": "lgmc", "tasks": "lgmc", "time": "lg"},
   "school": {"classes": "lg", "timetable": "lg", "attendance": "lg", "marks": "lg", "fees": "lg"},
-  "academy": {"courses": "lgmc", "learners": "lg", "results": "lg"},
+  "academy": {"courses": "lgm", "learners": "lg", "results": "lg"},
   "property": {"properties": "lg", "units": "lg", "leases": "lg", "repairs": "lgmc"},
   "jobs": {"jobs": "lgmc", "applications": "lg", "offers": "mc"},
   "devices": {"devices": "lg", "connections": "lgmc"},

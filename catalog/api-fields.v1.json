@@ -3,6 +3,9 @@
  "agreed": "owner, 23 December 2026 (leaders assigned) and 16 December 2026 (beat the leader, blueprint 112); built by lane M1 in section 11",
  "rule": "What each built permission gives and takes, so the documentation, the API description and the software kits say exactly what the service does. A test compares every real answer with this list: a field that is not here fails, and so does one that is missing. Types: text, whole (a whole number), money (whole, in the smallest unit), yesno, time (seconds, UTC), day (YYYY-MM-DD), list, object. A question mark means it can be empty. Nothing here is ever a name of a person, a contact, a PIN, pay, health or anyone's position; the places and corners of LynkMap are the business's own shop, gate or area, put there by it.",
  "gives": {
+  "academy:courses.read": {"id": "text", "title": "text", "state": "text", "version": "whole", "langs": "list", "lessons": "whole"},
+  "academy:learners.read": {"id": "text", "course": "text", "learner": "text", "started": "day", "done": "day?", "lessons_done": "whole", "lessons_all": "whole"},
+  "academy:results.read": {"id": "text", "course": "text", "learner": "text", "kind": "text", "lesson": "text?", "mark_bp": "whole?", "passed": "yesno", "day": "day", "until": "day?", "certificate": "text?"},
   "bookings:layouts.read": {"id": "text", "service": "text", "name": "text", "set_by": "text?", "version": "whole", "places": "whole", "layout": "object"},
   "pos:sales.read": {"id": "text", "made_at": "time", "currency": "text", "total_minor": "money", "tax_minor": "money", "discount_minor": "money", "returned_minor": "money", "voided": "yesno", "lines": "list"},
   "pos:catalog.read": {"id": "text", "name": "text", "unit": "text", "price_minor": "money", "currency": "text", "barcode": "text?", "sku": "text?", "tracks_stock": "yesno", "archived": "yesno", "waiting": "yesno", "changed_at": "time"},
@@ -70,6 +73,7 @@
   "bookings:availability.read": {"id": "text", "name": "text", "kind": "text", "way": "text", "minutes": "whole?", "price_minor": "money", "currency": "text", "place": "text", "times": "list?"}
  },
  "takes": {
+  "academy:courses.write": {"title": "text", "lang": "text", "lessons": "list"},
   "invoicing:invoices.write": {"customer": "text", "lines": "list", "due_days": "whole?", "taxes": "list?"},
   "invoicing:credit_notes.write": {"invoice": "text", "amount_minor": "money", "reason": "text"},
   "crm:contacts.write": {"kind": "text", "name": "text?", "email": "text?", "phone": "text?", "tags": "list?", "fields": "object?"},
@@ -142,7 +146,7 @@
   "chat:notices.write": {"id": "text", "person": "text", "state": "text"},
   "rewards:points.write": {"id": "text", "points": "whole", "added": "whole", "voucher": "text?"},
   "check:checks.write": {"id": "text", "kind": "text", "result": "text", "code": "text?", "url": "text?", "until": "time?"},
-  "check:helpers.ask": {"result": "text", "why": "text", "for": "text?", "does": "list", "most_minor": "money?", "currency": "text?", "until": "time?"}
+  "check:helpers.ask": {"result": "text", "why": "text", "acts_for": "text?", "does": "list", "most_minor": "money?", "currency": "text?", "until": "time?"}
  },
  "choices": {
   "devices:connections.write screen": "emulators.v1.json emulators",
@@ -185,6 +189,7 @@
   "check:helpers.ask act": ["ask", "book", "order", "change", "cancel", "receive"]
  },
  "samples": {
+  "academy:courses.write": {"title": "Sample: fire safety", "lang": "en", "lessons": [{"title": "Get out first", "text": "Leave at once and close the door behind you.", "minutes": 3}]},
   "devices:connections.write": {"device": "sample-13", "screen": "pos.terminal"},
   "devices:connections.write change": {"state": "disconnected"},
   "invoicing:invoices.write": {"customer": "sample-4", "lines": [{"quantity_thousandths": 2000, "unit_minor": 1250}]},
@@ -242,6 +247,7 @@
   "check:helpers.ask": {"shown": "practice-acts_for", "nonce": "4f0c9a7be21d5538", "to": "your.username", "act": "order", "minor": 40000, "currency": "RWF"}
  },
  "inside": {
+  "academy:courses.write lessons": {"title": "text", "text": "text", "minutes": "whole?"},
   "invoicing:invoices.write taxes": {"kind": "text", "rate_bp": "whole"},
   "pos:sales.read lines": {"product": "text", "quantity_thousandths": "whole", "unit_minor": "money", "total_minor": "money"},
   "invoicing:invoices.write lines": {"quantity_thousandths": "whole", "unit_minor": "money", "discount_minor": "money?"},

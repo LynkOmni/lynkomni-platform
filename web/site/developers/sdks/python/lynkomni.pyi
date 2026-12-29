@@ -2,6 +2,10 @@
 from typing import Any, Generic, Iterator, Literal, NotRequired, Sequence, TypedDict, TypeVar
 import os
 
+class AcademyCoursesLessonsNew(TypedDict):
+    title: str
+    text: str
+    minutes: NotRequired[int | None]
 class InvoicingInvoicesTaxesNew(TypedDict):
     kind: str
     rate_bp: int
@@ -68,6 +72,32 @@ class SurveyAnswersAnswers(TypedDict):
     number: int | None
     choice: str | None
     written: bool
+class AcademyCourses(TypedDict):
+    id: str
+    title: str
+    state: str
+    version: int
+    langs: list[Any]
+    lessons: int
+class AcademyLearners(TypedDict):
+    id: str
+    course: str
+    learner: str
+    started: str
+    done: str | None
+    lessons_done: int
+    lessons_all: int
+class AcademyResults(TypedDict):
+    id: str
+    course: str
+    learner: str
+    kind: str
+    lesson: str | None
+    mark_bp: int | None
+    passed: bool
+    day: str
+    until: str | None
+    certificate: str | None
 class BookingsLayouts(TypedDict):
     id: str
     service: str
@@ -572,6 +602,10 @@ class BookingsAvailability(TypedDict):
     currency: str
     place: str
     times: list[Any] | None
+class AcademyCoursesNew(TypedDict):
+    title: str
+    lang: str
+    lessons: list[AcademyCoursesLessonsNew]
 class InvoicingInvoicesNew(TypedDict):
     customer: str
     lines: list[InvoicingInvoicesLinesNew]
@@ -1525,19 +1559,18 @@ class _School:
     marks: _SchoolMarks
     fees: _SchoolFees
 class _AcademyCourses:
-    def list(self, **query: Any) -> Page[dict[str, Any]]: ...
-    def each(self, **query: Any) -> Iterator[dict[str, Any]]: ...
-    def get(self, id: str, **query: Any) -> dict[str, Any]: ...
-    def make(self, fields: dict[str, Any], repeat_key: str | None = None) -> dict[str, Any]: ...
-    def change(self, id: str, fields: dict[str, Any], repeat_key: str | None = None) -> dict[str, Any]: ...
+    def list(self, **query: Any) -> Page[AcademyCourses]: ...
+    def each(self, **query: Any) -> Iterator[AcademyCourses]: ...
+    def get(self, id: str, **query: Any) -> AcademyCourses: ...
+    def make(self, fields: AcademyCoursesNew, repeat_key: str | None = None) -> AcademyCourses: ...
 class _AcademyLearners:
-    def list(self, **query: Any) -> Page[dict[str, Any]]: ...
-    def each(self, **query: Any) -> Iterator[dict[str, Any]]: ...
-    def get(self, id: str, **query: Any) -> dict[str, Any]: ...
+    def list(self, **query: Any) -> Page[AcademyLearners]: ...
+    def each(self, **query: Any) -> Iterator[AcademyLearners]: ...
+    def get(self, id: str, **query: Any) -> AcademyLearners: ...
 class _AcademyResults:
-    def list(self, **query: Any) -> Page[dict[str, Any]]: ...
-    def each(self, **query: Any) -> Iterator[dict[str, Any]]: ...
-    def get(self, id: str, **query: Any) -> dict[str, Any]: ...
+    def list(self, **query: Any) -> Page[AcademyResults]: ...
+    def each(self, **query: Any) -> Iterator[AcademyResults]: ...
+    def get(self, id: str, **query: Any) -> AcademyResults: ...
 class _Academy:
     courses: _AcademyCourses
     learners: _AcademyLearners
