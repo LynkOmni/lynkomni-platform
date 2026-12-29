@@ -794,7 +794,7 @@ class OwnHelp:
     def sees(s, by, id_):
         """The ticket as this helper may see it: their teams and brands; nobody ever reads their own as staff."""
         t, p = s.find(id_), s.person(by)
-        if not t or not p or t["customer"] == by or by in t.get("notFor", ()) or not (s.may(by, "answer") or s.may(by, "review")) or ("brands" in p and t["brand"] not in p["brands"]): return None
+        if not t or not p or t["customer"] == by or any(w["who"] == by and w["yes"] for w in t.get("with", ())) or by in t.get("notFor", ()) or not (s.may(by, "answer") or s.may(by, "review")) or ("brands" in p and t["brand"] not in p["brands"]): return None
         return t if s.may(by, "review") or t["team"] in p["teams"] or t["helper"] == by or any(a["team"] in p["teams"] or a.get("person") == by for a in t["asks"]) else None
 
     def say(s, by, id_, text, at, read, origin=None):
@@ -812,7 +812,7 @@ class OwnHelp:
 
     def attach(s, by, id_, file, at):
         """A file from the customer or the ticket's helper. Its size and kind were judged on the device; the cloud's check decides."""
-        t = s.find(id_); mine = bool(t) and t["customer"] == by
+        t = s.find(id_); mine = s._with_them(t, by)
         if not t or (not mine and not s.sees(by, id_)): return no("not_found")
         if any(m.get("file", {}).get("id") == file["id"] for m in t["messages"]): return yes(file["id"])
         if not mine and t["helper"] != by: return no("not_yours")
@@ -872,13 +872,40 @@ class OwnHelp:
         if t["step"] != "with_helper" or t["answered"] is None: return no("step")
         t["step"], t["paused"] = "for_customer", at; t["steps"].append({"at": at, "by": by, "what": "for_customer"}); return yes(id_)
 
+    # ---- somebody the customer lets in: t["with"] = [{"who", "name", "yes"}]
+    @staticmethod
+    def _with_them(t, who): return bool(t) and (t["customer"] == who or any(w["who"] == who and w["yes"] for w in t.get("with", ())))
+    def ask_in(s, customer, id_, who, name, at):
+        """The customer asks somebody with an account to look with them; nothing is seen before that person says yes."""
+        t = s.find(id_)
+        if not t or t["customer"] != customer or t.get("merged"): return no("not_found")
+        if s.strict["look_reason"]: return no("strict")
+        if t["step"] == "closed": return no("step")
+        if not who or who == customer or not name.strip(): return no("empty")
+        have = t.setdefault("with", [])
+        if any(w["who"] == who for w in have): return yes(id_)
+        if len(have) >= R["with_you"]["max"]: return no("limit", limit=R["with_you"]["max"])
+        have.append({"who": who, "name": name.strip(), "yes": False}); t["steps"].append({"at": at, "by": customer, "what": "asked_in"}); return yes(id_)
+    def come_in(s, who, id_, ok, at):
+        """That person says yes, or no; no leaves nothing behind."""
+        t = s.find(id_); w = next((w for w in t.get("with", ()) if w["who"] == who and not w["yes"]), None) if t else None
+        if not w: return no("not_found")
+        if ok: w["yes"] = True; t["steps"].append({"at": at, "by": who, "what": "came_in"})
+        else: t["with"].remove(w)
+        return yes(id_)
+    def leave(s, by, id_, who, at):
+        """The customer ends it for anybody, and everybody for themself."""
+        t = s.find(id_); w = next((w for w in t.get("with", ()) if w["who"] == who), None) if t else None
+        if not w or by not in (t["customer"], who): return no("not_found")
+        t["with"].remove(w); t["steps"].append({"at": at, "by": by, "what": "left"}); return yes(id_)
     def write(s, customer, id_, text, at, origin=None):
         """The customer writes again: it goes on with the same helper; a solved ticket opens again within fourteen days, later a new one is tied to it."""
         origin = origin if origin is not None else f"{customer}:{id_}:{at}:{mark(text)}"; t = s.find(id_)
-        if not t or t["customer"] != customer: return no("not_found")
+        if not s._with_them(t, customer): return no("not_found")
         if t.get("merged"): return s.write(customer, t["merged"], text, at, origin)
         if origin in s.seen: return yes(id_)
         if not text.strip(): return no("empty")
+        if (t["step"] == "closed" or (t["solved"] is not None and at - t["solved"] > R["reopen_minutes"])) and t["customer"] != customer: return no("step")
         if t["step"] == "closed" or (t["solved"] is not None and at - t["solved"] > R["reopen_minutes"]):
             return s.open(customer, t["name"], t["way"], text, t["lang"], at, brand=t["brand"], kind=t["kind"], origin=origin, after=t["id"])
         s.seen.add(origin); t["messages"].append({"from": "customer", "who": customer, "text": s.clean(text.strip()), "at": at, "origin": origin})
@@ -1776,6 +1803,6 @@ class OwnHelp:
     def for_customer(s, customer, id_):
         """What a customer sees of their own ticket: no notes, no reasons between staff, no other customer."""
         t = s.find(id_)
-        if not t or t["customer"] != customer: return None
+        if not s._with_them(t, customer): return None
         h = s.person(t["helper"]) if t["helper"] else None
-        return {"ref": t["ref"], "step": t["step"], **({"merged": s.find(t["merged"])["ref"]} if t.get("merged") else {}), "helper": h["name"] if h else "", "promise": t["promise"], **({"word": t["word"]["until"]} if t.get("word") else {}), **({"time": t["time"]["at"]} if t.get("time") and t["time"]["who"] and t["step"] == "waiting" else {}), **({"guide": {"step": s._guide_text(x, t["lang"]) if (x := s._guide_step(t)) else "", "ask": x["ask"] if x else True, "did": list(t["guide"]["did"]), "of": t["guide"]["of"]}} if s._guided(t) else {"handed": True} if t.get("guide") and t["step"] == "waiting" else {}), "messages": copy.deepcopy([m for m in t["messages"] if m["from"] != "note" and ("file" not in m or m["from"] == "customer" or m["file"]["state"] in SEEN)])}
+        return {"ref": t["ref"], "step": t["step"], **({"with": [{"name": w["name"], "yes": w["yes"], **({"who": w["who"]} if customer in (t["customer"], w["who"]) else {})} for w in t["with"]]} if t.get("with") else {}), **({"merged": s.find(t["merged"])["ref"]} if t.get("merged") else {}), "helper": h["name"] if h else "", "promise": t["promise"], **({"word": t["word"]["until"]} if t.get("word") else {}), **({"time": t["time"]["at"]} if t.get("time") and t["time"]["who"] and t["step"] == "waiting" else {}), **({"guide": {"step": s._guide_text(x, t["lang"]) if (x := s._guide_step(t)) else "", "ask": x["ask"] if x else True, "did": list(t["guide"]["did"]), "of": t["guide"]["of"]}} if s._guided(t) else {"handed": True} if t.get("guide") and t["step"] == "waiting" else {}), "messages": copy.deepcopy([m for m in t["messages"] if m["from"] != "note" and ("file" not in m or m["from"] == "customer" or m["file"]["state"] in SEEN)])}
