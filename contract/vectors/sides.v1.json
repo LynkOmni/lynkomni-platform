@@ -219,6 +219,10 @@
    "side": "internal"
   },
   {
+   "address": "/pos/office",
+   "side": "internal"
+  },
+  {
    "address": "/pos/payment",
    "side": "internal"
   },
@@ -955,6 +959,14 @@
    "side": "external"
   },
   {
+   "address": "/external/gate/desk",
+   "side": "external"
+  },
+  {
+   "address": "/external/cctv/monitoring",
+   "side": "external"
+  },
+  {
    "address": "/business/emulators",
    "side": "internal"
   },
@@ -1355,6 +1367,22 @@
    "side": "internal"
   },
   {
+   "address": "/gate/control",
+   "side": "internal"
+  },
+  {
+   "address": "/cctv/control",
+   "side": "internal"
+  },
+  {
+   "address": "/cctv/recorder",
+   "side": "internal"
+  },
+  {
+   "address": "/cctv/camera",
+   "side": "internal"
+  },
+  {
    "address": "/gate/guard",
    "side": "internal"
   },
@@ -1459,10 +1487,6 @@
    "side": "internal"
   },
   {
-   "address": "/external/gate/desk",
-   "side": "external"
-  },
-  {
    "address": "/gate/kiosk",
    "side": "internal"
   },
@@ -1517,6 +1541,26 @@
   {
    "address": "/external/business/adverts",
    "side": "external"
+  },
+  {
+   "address": "/health/calls",
+   "side": "internal"
+  },
+  {
+   "address": "/assistant/chat",
+   "side": "internal"
+  },
+  {
+   "address": "/external/assistant/chat",
+   "side": "external"
+  },
+  {
+   "address": "/cards/office",
+   "side": "internal"
+  },
+  {
+   "address": "/health/for-you",
+   "side": "internal"
   },
   {
    "address": "/",
@@ -1814,6 +1858,10 @@
   },
   {
    "path": "/pos/kitchen",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/pos/office",
    "kind": "workspace_only"
   },
   {
@@ -2553,6 +2601,14 @@
    "kind": "storefront_only"
   },
   {
+   "path": "/external/gate/desk",
+   "kind": "storefront_only"
+  },
+  {
+   "path": "/external/cctv/monitoring",
+   "kind": "storefront_only"
+  },
+  {
    "path": "/business/emulators",
    "kind": "mirrored"
   },
@@ -2953,6 +3009,22 @@
    "kind": "workspace_only"
   },
   {
+   "path": "/gate/control",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/cctv/control",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/cctv/recorder",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/cctv/camera",
+   "kind": "workspace_only"
+  },
+  {
    "path": "/gate/guard",
    "kind": "workspace_only"
   },
@@ -3057,10 +3129,6 @@
    "kind": "workspace_only"
   },
   {
-   "path": "/external/gate/desk",
-   "kind": "storefront_only"
-  },
-  {
    "path": "/gate/kiosk",
    "kind": "workspace_only"
   },
@@ -3115,6 +3183,26 @@
   {
    "path": "/external/business/adverts",
    "kind": "mirrored"
+  },
+  {
+   "path": "/health/calls",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/assistant/chat",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/external/assistant/chat",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/cards/office",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/for-you",
+   "kind": "workspace_only"
   }
  ],
  "twins": [
@@ -3573,6 +3661,10 @@
   {
    "workspace": "/business/adverts",
    "storefront": "/external/business/adverts"
+  },
+  {
+   "workspace": "/assistant/chat",
+   "storefront": "/external/assistant/chat"
   }
  ]
 }

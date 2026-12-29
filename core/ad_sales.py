@@ -84,10 +84,11 @@ def spent(ad, days):
     return min(out, ad["total"] * 1000)
 
 
-def may_show(ad, at, today, so_far):
-    """Whether an approved advert may be handed out now. today and so_far: milli spent today and in all."""
-    day, minute = at // DAY, at % DAY
-    if not ad["start"] <= day <= ad["end"]: return False
+def may_show(ad, at, today, so_far, local=None):
+    """Whether an approved advert may be handed out now. today and so_far: milli spent today and in all.
+    local: the day it is where the screen stands, so the first and last day begin and end by its own clock; the money of a day follows one clock (UTC)."""
+    minute = at % DAY
+    if not ad["start"] <= (at // DAY if local is None else local) <= ad["end"]: return False
     if ad["how"] == "month": return True
     return so_far < ad["total"] * 1000 and today < ad["day"] * 1000 * min(DAY, minute + R["pacing"]["ahead_minutes"]) // DAY
 
@@ -237,6 +238,6 @@ class Sales:
 
     def held(s, org, at): return any(d["org"] == org and d["kind"] == "invoice" and d["paid"] is None and at >= d["due"] + R["invoice"]["hold_days"] * DAY for d in s.docs)
 
-    def running(s, i, at, today, so_far):
+    def running(s, i, at, today, so_far, local=None):
         a = s.ads[i]
-        return a["state"] == "approved" and may_show(a, at, today, so_far) and not s.held(a["advertiser"], at)
+        return a["state"] == "approved" and may_show(a, at, today, so_far, local) and not s.held(a["advertiser"], at)

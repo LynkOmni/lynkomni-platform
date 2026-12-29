@@ -69,7 +69,7 @@ let REFIT: (() => void) | undefined;
 const turnNow = (): void => turnDevice(DEVICES, { rig: $("#rig"), body: document.querySelector(".tv"), screens: [$("#screen")], turn: S.turn, width: 724, sidewaysWidth: 460, shape: { width: 1920, height: 1080, device: "queue-display" } }, REFIT);
 function draw(): void { drawScreen(); turnNow(); KW.after($("#screen")); }
 function drawScreen(): void {
-  const el = $("#screen"), now = Date.now(); DEV.draw(el); el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); applyRoot(el, W);
+  const el = $("#screen"), now = Date.now(); DEV.draw(el); el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); applyRoot(el, W); el.dataset["alone"] = "";
   if (!S.silent) { for (const o of B.due(now)) B.take(B.again(o, now), now); B.heard(now); }
   const v = B.view(S.silent ? now + MIN : now, S.turn === "sideways" ? "sideways" : "upright"), key = v.call?.key ?? "", fresh = v.call !== null && now - Number(key.split(":").pop()) < 12_000;
   el.innerHTML = obBoardHtml(v, { t, place: t("sample_shop"), clock: C.clock(now), flash: fresh, bell: DATA.icons["ui-bell"] ?? "", digits, footer: `<small class="pb">${esc(t("ppl_qu_powered", { brand: "LynkOmni" }))}</small>` })

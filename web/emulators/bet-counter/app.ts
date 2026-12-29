@@ -8,6 +8,7 @@
 import { deviceTrail, type ScreenTrail } from "../../../ts/src/history.js";
 import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
 import type { UserState } from "../../../ts/src/pos.js";
+import { alertNoteHtml } from "../../../ts/src/alertcard.js";
 import { noticeHtml, type Notice as Msg } from "../../../ts/src/errorbox.js";
 import { Country, EventLog, Words, applyRoot, esc, fitToWidth, newId, panelChange, panelHtml, stateButtons } from "../../../ts/src/emulator.js";
 import { turnFixedHtml } from "../../../ts/src/devicenote.js";
@@ -49,7 +50,8 @@ const S: PanelState & { view: View; sels: Sel[]; stakeUnits: number; method: "ca
   ticket: (BetTicket & { code: string }) | null; answer: BetCheckAnswer | null; lock: UserState | null; handed: boolean; second: boolean; photos: { ticket: boolean; id: boolean }; way: string;
   placed: Placed[]; refs: Referral[]; disputes: string[]; stakes: number[]; payouts: number[]; scans: Record<string, number>; drawerOpen: boolean; ticks: number;
   offlineSlips: boolean; cancelManager: boolean; cancelled: string | null; sfOn: boolean; note: string | null;
-  who: string; picking: boolean; pin: string; limited: boolean; idle: boolean; lastInput: number; pictures: boolean; keySound: boolean; approval: Approval | null; approvedBy: string } = {
+  who: string; picking: boolean; pin: string; limited: boolean; idle: boolean; lastInput: number; pictures: boolean; keySound: boolean; approval: Approval | null; approvedBy: string; early: number | null; kiosk: string; kioskSaid: "" | "ok" | "type"; kioskWas: string } = {
+  early: null, kiosk: "", kioskSaid: "", kioskWas: "",
   online: true, fail: false, type: "agent_point", tier: "plus", country: "", realUser: false, practice: false, dark: false, lang: "en",
   view: "lock", sels: [], stakeUnits: 2, method: "cash", age: false, bet: null, operator: 1, fmt: "decimal", ticket: null, answer: null, lock: null, handed: false, second: false,
   photos: { ticket: false, id: false }, way: "mobile_money", placed: [], refs: [], disputes: [], stakes: [], payouts: [], scans: {}, drawerOpen: false, ticks: 0,
@@ -196,8 +198,11 @@ function answerView(): string {
   if (a === "refer" || a === "short_of_cash")
     return bar(t("bt_check"), "check") + head + `${noticeHtml(t, btAnswer(a, t(`bt_a_${a}`, { amount: amt })))}<p class="sub">${esc(t("bt_keep"))}</p>
       <div class="bactions"><button type="button" class="primary" data-act="go:refer"${S.online ? "" : ` disabled data-why="${esc(t("bt_payout_offline"))}"`}>${esc(t("bt_refer"))}</button></div>`;
+  // an early payout only when the customer asks for it: the operator's own offer of this moment, never suggested by the counter
+  const early = a !== "pending" ? "" : S.early === null ? `<button type="button" class="ghost" data-act="early:ask"${S.online ? "" : ` disabled data-why="${esc(t("bt_payout_offline"))}"`}>${esc(t("bt_early_ask"))}</button>`
+    : S.early ? `<p class="bnote">${esc(t("bt_early_offer", { amount: money(S.early) }))}</p><button type="button" class="primary" data-act="early:yes"${S.online ? "" : " disabled"}>${esc(t("bt_early_yes"))}</button>` : `<p class="bnote">${esc(t("bt_early_none"))}</p>`;
   const dispute = a === "lost" ? (S.disputes.includes(tk.code) ? `<p class="bnote">${esc(t("bt_dispute_sent"))}</p>` : `<button type="button" class="ghost" data-act="dispute">${esc(t("bt_dispute"))}</button>`) : "";
-  return bar(t("bt_check"), "check") + head + `<p class="bbad">${esc(t(`bt_a_${a}`))}</p><p class="sub">${esc(t("bt_keep"))}</p>${dispute}
+  return bar(t("bt_check"), "check") + head + `<p class="bbad">${esc(t(`bt_a_${a}`))}</p><p class="sub">${esc(t("bt_keep"))}</p>${early}${dispute}
     <div class="bactions"><button type="button" class="ghost" data-act="go:check">${esc(t("bt_next_ticket"))}</button></div>`;
 }
 function referView(): string {
@@ -219,11 +224,14 @@ function shiftView(): string {
   const fl = betFlags(S.scans, S.payouts, OP.shopMax());
   return bar(t("bt_shift")) + rows([[t("bt_opening"), money(OP.opening())], [t("bt_stakes"), money(stakes)], [t("bt_payouts"), money(paid)], [t("expected_cash"), money(drawer())],
     [t("commission"), money(betCommission(stakes, OP.commissionBps))]]) + `<p class="sub">${esc(t("bt_commission_note"))}</p>
-    <h3>${esc(t("bt_checks"))}</h3>${fl.length ? fl.map((f) => noticeHtml(t, { level: "warning", text: f.startsWith("repeat_scans:") ? t("bt_flag_repeat", { code: f.split(":")[1] ?? "", n: S.scans[f.split(":")[1] ?? ""] ?? 0 }) : t("bt_flag_big") })).join("") + `<p class="sub">${esc(t("bt_flag_note"))}</p>` : `<p class="sub">${esc(t("bt_no_flags"))}</p>`}`;
+    <h3>${esc(t("bt_checks"))}</h3>${fl.length ? fl.map((f) => alertNoteHtml(t, { word: "please_check", text: f.startsWith("repeat_scans:") ? t("bt_flag_repeat", { code: f.split(":")[1] ?? "", n: S.scans[f.split(":")[1] ?? ""] ?? 0 }) : t("bt_flag_big") })).join("") + `<p class="sub">${esc(t("bt_flag_note"))}</p>` : `<p class="sub">${esc(t("bt_no_flags"))}</p>`}`;
 }
 function saferView(): string {
   return bar(t("bt_safer")) + `<p>${esc(t("bt_safer_age", { age: age() }))}</p><p>${esc(t("bt_safer_limits"))}</p><p>${esc(t("bt_safer_exclude"))}</p><p>${esc(t("bt_never_credit"))}</p>
-    <p class="bnote">${esc(t("bt_safer_help"))} ${esc(t("bt_help_line"))}</p>`;
+    <p class="bnote">${esc(t("bt_safer_help"))} ${esc(t("bt_help_line"))}</p>
+    <h3>${esc(t("bt_kiosk"))}</h3><p>${esc(t("bt_kiosk_how"))}</p><label class="bfield" for="btKiosk"><span>${esc(t("bt_kiosk_number"))}</span><input id="btKiosk" inputmode="numeric" maxlength="3" autocomplete="off" dir="ltr" placeholder="418" value="${esc(S.kiosk)}"></label>
+    ${S.kioskSaid === "ok" ? noticeHtml(t, { level: "success", text: t("bt_kiosk_done", { number: S.kioskWas }) }) : S.kioskSaid ? noticeHtml(t, { level: "error", text: t("bt_kiosk_type"), field: "btKiosk", how: t("fd_type_again") }) : ""}
+    <div class="bactions"><button type="button" class="primary" data-act="kiosk"${S.online ? "" : ` disabled data-why="${esc(t("bt_payout_offline"))}"`}>${esc(t("bt_kiosk_open"))}</button></div>`;
 }
 /** The Storefront side (/external/betting): what the shop's public betting page shows, only where the law allows. */
 function storefrontView(): string {
@@ -317,7 +325,7 @@ function scanned(tk: (BetTicket & { code: string }) | null): void {
   const ticket = tk ?? (last ? { code: last.code, known: true, result: last.result, paid: last.paid, payable: last.result === "won" ? last.win : 0, expires: last.expires } : null);
   if (!ticket) { S.view = "check"; draw(); return; }
   S.scans[ticket.code] = (S.scans[ticket.code] ?? 0) + 1;
-  S.ticket = ticket; S.answer = betCheckAnswer(ticket, today(), OP.shopMax(), drawer()); S.lock = null; S.handed = false; S.second = false; S.approvedBy = ""; S.photos = { ticket: false, id: false }; S.view = "answer";
+  S.ticket = ticket; S.answer = betCheckAnswer(ticket, today(), OP.shopMax(), drawer()); S.early = null; S.lock = null; S.handed = false; S.second = false; S.approvedBy = ""; S.photos = { ticket: false, id: false }; S.view = "answer";
   LOG.emit("BetTicketChecked", { ticket_ref: ticket.code, answer: S.answer }, "device", S.online ? "sent" : "queued");
   draw();
 }
@@ -376,6 +384,8 @@ function drawScreen(): void {
   $("#drawer").classList.toggle("open", S.drawerOpen);
   const ad = document.getElementById("address"); if (ad) ad.textContent = DSH.address();
 }
+/** The operator's offer for a ticket still in play (a sample: in use services/betting.py early asks the operator). */
+const EARLY = (): number => 12 * unit();
 const SAMPLES: Record<string, () => BetTicket & { code: string }> = {
   win: () => ({ code: betSampleCode(), known: true, result: "won", payable: 35 * unit(), expires: today() + 30 }),
   win_second: () => ({ code: betSampleCode(), known: true, result: "won", payable: 150 * unit(), expires: today() + 30 }),
@@ -389,7 +399,7 @@ const SAMPLES: Record<string, () => BetTicket & { code: string }> = {
 function panel(): void {
   $("#panel").innerHTML = panelHtml(["online", "fail", "country", "real", "dark", "lang"], S, W, C, { help: t("bt_try") }) + DEV.control() + turnFixedHtml(t, "turn_fixed_counter");
   $("#panel").querySelector("h3")?.insertAdjacentHTML("afterend", `<label><input type="checkbox" data-ctl="slips" ${S.offlineSlips ? "checked" : ""}> <span>${esc(t("bt_offline_slips"))}</span></label>`);
-  stateButtons($("#stateButtons"), ["lock_screen", "pick_staff", "approve_second", "duress", "home", "games", "slip", "confirmed", "offline_slip", ...Object.keys(SAMPLES), "refer", "referrals", "shift", "safer", "storefront", "games_end_win", "games_end_lost"], (k) => {
+  stateButtons($("#stateButtons"), ["lock_screen", "pick_staff", "approve_second", "duress", "home", "games", "slip", "confirmed", "offline_slip", ...Object.keys(SAMPLES), "refer", "referrals", "shift", "ticket_checks", "safer", "storefront", "games_end_win", "games_end_lost"], (k) => {
     if (k === "lock_screen" || k === "pick_staff" || k === "duress") { lockCounter(false); if (k === "pick_staff") S.picking = true; panel(); draw(); return; }   // duress: type the sample duress PIN shown on the lock
     if (S.view === "lock" || S.limited) { if (S.limited) lockCounter(false); THEN = () => jump(k); S.picking = false; panel(); draw(); return; }   // never out of the quiet duress view either   // a panel jump never skips the PIN (owner, 2026-11-26)
     if (S.view === "approve") { S.view = "home"; S.approval = null; S.pin = ""; }
@@ -403,6 +413,7 @@ function jump(k: string): void {
     S.lastInput = Date.now();
     if (k === "approve_second") { S.online = true; scanned(SAMPLES["win_second"]!()); act("approve:second"); panel(); return; }
     if (k in SAMPLES) { S.online = true; scanned(SAMPLES[k]!()); panel(); return; }
+    if (k === "ticket_checks") { S.view = "shift"; S.scans = { [betSampleCode()]: BETTING.flags.repeat_scans }; }
     if (k === "games" || k === "home" || k === "shift" || k === "safer" || k === "storefront") S.view = k;
     if (k === "slip" || k === "confirmed" || k === "offline_slip") {
       if (!S.sels.length) S.sels = [{ game: 1, pick: "home", odds: GAMES[0]!.odds.home }, { game: 3, pick: "away", odds: GAMES[2]!.odds.away }];
@@ -459,7 +470,7 @@ function act(a: string): void {
   if (k === "approve") { if ((x === "second" || x === "cancel") && S.online) { S.approval = { purpose: x, person: null, back: S.view === "approve" ? "home" : S.view }; S.pin = ""; S.view = "approve"; draw(); } return; }
   if (S.limited && k === "go" && x !== "games" && x !== "slip" && x !== "home") return;           // the quiet duress view only takes bets for cash
   if (S.limited && k === "method") return;
-  if (k === "go") { S.approval = null; S.view = (["home", "games", "slip", "check", "answer", "refer", "refs", "shift", "safer", "storefront"] as View[]).includes(x as View) ? (x as View) : "home"; if (S.view === "slip" && S.bet?.state !== "sent") S.bet = null; S.note = null; draw(); return; }
+  if (k === "go") { S.approval = null; S.kiosk = ""; S.kioskSaid = ""; S.view = (["home", "games", "slip", "check", "answer", "refer", "refs", "shift", "safer", "storefront"] as View[]).includes(x as View) ? (x as View) : "home"; if (S.view === "slip" && S.bet?.state !== "sent") S.bet = null; S.note = null; draw(); return; }
   if (k === "pick") { const g = GAMES.find((q) => q.n === Number(x)), p = y as Pick; if (!g) return; const had = S.sels.find((s) => s.game === g.n); S.sels = S.sels.filter((s) => s.game !== g.n); if (!had || had.pick !== p) S.sels.push({ game: g.n, pick: p, odds: g.odds[p] }); S.sels.sort((m, n) => m.game - n.game); draw(); return; }
   if (k === "booking") { S.sels = [{ game: 4, pick: "home", odds: GAMES[3]!.odds.home }, { game: 5, pick: "draw", odds: GAMES[4]!.odds.draw }]; S.note = t("bt_booking_loaded", { code: "B7K2Q9" }); draw(); return; }
   if (k === "fmt") { if ((FORMATS as readonly string[]).includes(x)) S.fmt = x as BetOddsFormat; draw(); return; }
@@ -474,6 +485,12 @@ function act(a: string): void {
   if (k === "scan") { if (!S.placed.some((p) => p.state === "confirmed")) { SAMPLE_LIST = true; draw(); return; } scanned(null); return; }
   if (k === "sample") { const f = SAMPLES[x]; SAMPLE_LIST = false; if (f) scanned(f()); return; }
   if (k === "lock") { lock(); return; }
+  if (k === "early" && S.online && S.ticket) {
+    if (x === "ask") { S.early = S.fail ? 0 : EARLY(); }
+    else if (x === "yes" && S.early) { S.ticket = { ...S.ticket, result: "won", payable: S.early }; S.answer = betCheckAnswer(S.ticket, today(), OP.shopMax(), drawer()); S.early = null; }
+    draw(); return;
+  }
+  if (k === "kiosk") { const n = S.kiosk.trim(); if (/^\d{3}$/.test(n) && S.online) { S.kioskSaid = "ok"; S.kioskWas = n; S.kiosk = ""; } else S.kioskSaid = "type"; draw(); return; }
   if (k === "handover") { handover(); return; }
   if (k === "dispute") { const tk = S.ticket; if (tk) { S.disputes.push(tk.code); LOG.emit("BetDisputeOpened", { dispute_id: newId(), ticket_ref: tk.code }, "device", S.online ? "sent" : "queued"); } draw(); return; }
   if (k === "photo") { if (x === "ticket" || x === "id") S.photos[x] = !S.photos[x]; draw(); return; }
@@ -493,7 +510,7 @@ function main(): void {
     if (DSH.act(b.dataset["act"] ?? "")) return;
     act(b.dataset["act"] ?? "");
   });
-  document.addEventListener("input", (e) => { DSH.input(e.target as HTMLInputElement); });
+  document.addEventListener("input", (e) => { const el = e.target as HTMLInputElement; if (el.id === "btKiosk") { S.kiosk = el.value.replace(/\D/g, "").slice(0, 3); S.kioskSaid = ""; } DSH.input(e.target as HTMLInputElement); });
   document.addEventListener("keydown", (e) => {
     S.lastInput = Date.now();
     const onPad = (S.view === "lock" && !S.picking) || (S.view === "approve" && !!S.approval?.person);

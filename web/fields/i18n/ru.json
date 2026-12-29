@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ru",
  "native": "Русский",
- "source_sha256": "6e72271cd25d3d5be1072117cd7dde6cfedcac176ed46125e23ec4a25e15d096",
+ "source_sha256": "b315ecdc928b5bd6af68af7eda5c02c71b395c9ae51d0bfde96fae8fca4403b8",
  "texts": {
   "fd_add_item": "Сначала добавьте товар в корзину.",
   "fd_ask_manager": "Помочь может менеджер или владелец.",
@@ -24,6 +24,9 @@
   "fd_enter_cash": "Введите всю сумму, которую дал покупатель.",
   "fd_error": "Ошибка",
   "fd_example": "Пример: {sample}",
+  "fd_eye_caps": "Включены заглавные буквы.",
+  "fd_eye_hide": "Скрыть",
+  "fd_eye_show": "Показать",
   "fd_find": "Найти",
   "fd_find_none": "Ничего не найдено. Попробуйте меньше букв.",
   "fd_go_online": "Подключитесь к интернету и попробуйте снова.",

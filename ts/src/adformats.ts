@@ -3,8 +3,8 @@
 import { AD_FORMATS } from "./adformats.generated.js";
 import { cropBox } from "./branding.js";
 
-export interface AdFormatRow { id: string; platform: string; family: string; shapes: string[]; words: Record<string, [number, number]>; buy: "self" | "booked"; opens: string[]; seconds?: [number, number]; cards?: [number, number]; tier?: string; shows_offline?: boolean; still?: boolean; exact?: number[][] }
-export interface AdBrief { files: { w: number; h: number; ms?: number; crop?: Record<string, [number, number, number]> }[]; words: Record<string, string[]>; products: string[] }
+export interface AdFormatRow { id: string; platform: string; family: string; shapes: string[]; words: Record<string, [number, number]>; buy: "self" | "booked"; opens: string[]; seconds?: [number, number]; cards?: [number, number]; tier?: string; shows_offline?: boolean; still?: boolean; post?: boolean; once?: boolean; goals?: string[]; exact?: number[][] }
+export interface AdBrief { more?: Record<string, string[]>; files: { w: number; h: number; ms?: number; ai?: boolean; crop?: Record<string, [number, number, number]> }[]; words: Record<string, string[]>; products: string[]; /** a post that is there already goes with it */ post?: boolean }
 export type AdFormatStatus = "open" | "booking" | "plan" | "law" | "coming" | "join";
 const ADF = AD_FORMATS as unknown as { tiers: string[]; plans: Record<string, number[]>; ratios: Record<string, [number, number]>; min: Record<string, [number, number]>; families: { id: string; tier: string; needs: string[] }[]; platforms: { id: string; name: string; order: number }[]; goals: Record<string, string[]>; formats: AdFormatRow[] };
 const ADF_FAM = new Map(ADF.families.map((x) => [x.id, x])), ADF_PL = new Map(ADF.platforms.map((x) => [x.id, x])), ADF_ROW = new Map(ADF.formats.map((x) => [x.id, x]));
@@ -17,12 +17,12 @@ export const adFamilies = (): readonly { id: string; tier: string; needs: string
 export function adFormatTier(f: string): number { const x = adFormatRow(f); return ADF.tiers.indexOf(x.tier ?? ADF_FAM.get(x.family)!.tier); }
 export const adPlanLimit = (plan: string, what: string): number => ADF.plans[what]![ADF.tiers.indexOf(plan)]!;
 
-export function adFormatStatus(f: string, plan: string, live: readonly string[], chosen: readonly string[], refused: readonly string[] = []): AdFormatStatus {
+export function adFormatStatus(f: string, plan: string, live: readonly string[], chosen: readonly string[], refused: readonly string[] = [], booked: readonly string[] = [], ask: readonly string[] = []): AdFormatStatus {
   const x = adFormatRow(f);
   if (refused.includes(x.family)) return "law";
   if (adFormatTier(f) > ADF.tiers.indexOf(plan)) return "plan";
-  if (x.platform !== "lynkomni") { if (!live.includes(x.platform)) return "coming"; if (!chosen.includes(x.platform)) return "join"; }
-  return x.buy === "booked" ? "booking" : "open";
+  if (x.platform !== "lynkomni") { if (!live.includes(x.platform) || (x.once && !live.includes(f))) return "coming"; if (!chosen.includes(x.platform)) return "join"; }
+  return ask.includes(x.platform) || (x.buy === "booked" && !booked.includes(x.platform)) ? "booking" : "open";
 }
 export function adMayJoin(plan: string, chosen: readonly string[]): boolean { const n = adPlanLimit(plan, "platforms"); return n < 0 || chosen.length < n; }
 
@@ -38,6 +38,7 @@ export function adFormatCuts(f: string, w: number, h: number, crop: Record<strin
 /** What this brief still misses for this format, all at once, as [part, code, number]. */
 export function adFormatMisses(f: string, brief: AdBrief): [string, string, number][] {
   const x = adFormatRow(f), out: [string, string, number][] = [], files = brief.files, need = ADF_FAM.get(x.family)!.needs;
+  if (x.post) return brief.post ? [] : [["post", "none", 1]];
   if (x.shapes.length && !need.includes("products")) {
     if (!files.length) out.push(["files", "none", 1]);
     else if (x.cards && x.family !== "photo") { if (files.length < x.cards[0]) out.push(["files", "few", x.cards[0]]); if (files.length > x.cards[1]) out.push(["files", "many", x.cards[1]]); }
@@ -57,6 +58,10 @@ export function adFormatMisses(f: string, brief: AdBrief): [string, string, numb
   });
   return out;
 }
+/** The words this format is given: its own first, then the other headlines and texts that fit it, up to as many as it takes; none is ever cut. */
+export function adFormatWords(f: string, brief: Pick<AdBrief, "words" | "more">): Record<string, string[]> {
+  return Object.fromEntries(Object.entries(adFormatRow(f).words).map(([part, [most, size]]) => { const t = (brief.words[part] ?? []).filter((w) => w.trim()), more = [...new Set(brief.more?.[part] ?? [])].filter((w) => w.trim() && !t.includes(w) && adfLen(w) <= size); return [part, [...t, ...more].slice(0, Math.max(most, t.length))]; }));
+}
 export function adSpread(brief: AdBrief, plan: string, live: readonly string[], chosen: readonly string[], refused: readonly string[] = []): Record<string, [string, string, number][]> {
   return Object.fromEntries(ADF.formats.filter((x) => adFormatStatus(x.id, plan, live, chosen, refused) === "open").map((x) => [x.id, adFormatMisses(x.id, brief)]));
 }
@@ -65,8 +70,8 @@ export function adSpread(brief: AdBrief, plan: string, live: readonly string[], 
 export function adFormatFind(goal: string, have: readonly string[], plan: string, live: readonly string[], chosen: readonly string[], refused: readonly string[] = []): string[] {
   const fam = ADF.goals[goal]!, hard = ["photo", "video", "products", "sound"];
   return ADF.formats.map((x, n) => ({ x, n })).filter(({ x }) => {
-    if (!fam.includes(x.family) || adFormatStatus(x.id, plan, live, chosen, refused) !== "open") return false;
+    if (!fam.includes(x.family) || adFormatStatus(x.id, plan, live, chosen, refused) !== "open" || (x.post && !have.includes("post")) || !(x.goals ?? [goal]).includes(goal)) return false;
     const need = [...ADF_FAM.get(x.family)!.needs, ...(x.seconds && x.family !== "sound" && !x.still ? ["video"] : [])];
     return !need.some((k) => hard.includes(k) && !have.includes(k));
-  }).sort((a, b) => fam.indexOf(a.x.family) - fam.indexOf(b.x.family) || ADF_PL.get(a.x.platform)!.order - ADF_PL.get(b.x.platform)!.order || a.n - b.n).map(({ x }) => x.id);
+  }).sort((a, b) => (a.x.goals ? -1 : fam.indexOf(a.x.family)) - (b.x.goals ? -1 : fam.indexOf(b.x.family)) || ADF_PL.get(a.x.platform)!.order - ADF_PL.get(b.x.platform)!.order || a.n - b.n).map(({ x }) => x.id);
 }

@@ -93,6 +93,22 @@
   },
   {
    "@type": "Question",
+   "name": "Thông báo có đến được thiết bị này không?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Không có gì đến? Hãy xem thông báo, chế độ tập trung và tiết kiệm pin trong cài đặt thiết bị."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Chọn âm thanh của bạn",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkOmni dùng âm thanh của chính thiết bị này. Hãy chọn âm thanh cho từng nhóm và chỉnh theo ý bạn. Âm thanh của bạn chỉ ở trên thiết bị này."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Làm sao biết một dịch vụ đang gặp sự cố?",
    "acceptedAnswer": {
     "@type": "Answer",
@@ -137,6 +153,22 @@
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "Trước khi bắt đầu, hãy quyết định bạn có thể mất bao nhiêu tiền và thời gian, và dừng lại khi đến mức đó."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Làm sao để tạo sơ đồ ghế và bàn?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Chọn mục đích, lấy một sơ đồ có sẵn và thay đổi điều bạn muốn."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Sơ đồ tốn của tôi bao nhiêu?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Tạo và lưu là miễn phí. Người bán trả cho LynkOmni, không bao giờ là người tạo sơ đồ."
    }
   },
   {

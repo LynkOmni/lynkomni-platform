@@ -1,0 +1,24 @@
+{
+ "dir": "ltr",
+ "engine": "source",
+ "kept_in_english": [],
+ "lang": "en",
+ "native": "English",
+ "source_sha256": "a8043da7ec38a274b1b8e1acdf01bd75b52eccd013d34da276717707547813e0",
+ "texts": {
+  "kt_another": "Look up another number",
+  "kt_box": "Number on your receipt or ticket",
+  "kt_go": "Show it",
+  "kt_how": "Hold the code up to the reader, or type the number under it.",
+  "kt_how_type": "Type the number under the code.",
+  "kt_none": "We cannot find this number.",
+  "kt_none_how": "Check it and type it again, or ask a member of staff.",
+  "kt_offline": "This search needs the internet.",
+  "kt_offline_how": "Try again in a moment, or ask a member of staff.",
+  "kt_phone": "This code opens on your own phone.",
+  "kt_phone_how": "Scan it with your phone's camera.",
+  "kt_private": "Only the steps show here, never a name or an address.",
+  "kt_sub": "Order, delivery or ticket",
+  "kt_title": "Track an order"
+ }
+}

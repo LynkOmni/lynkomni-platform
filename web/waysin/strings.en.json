@@ -186,7 +186,7 @@
  "wy_pw_common": "This password is too common or easy to guess. Choose words that only you would put together.",
  "wy_pw_compromised": "This password has appeared in a data breach. Choose one you have never used anywhere else.",
  "wy_pw_confirm_label": "Type the password again",
- "wy_pw_hide": "Hide",
+ "wy_pw_hide": "Hide password",
  "wy_pw_label": "Password",
  "wy_pw_lv_fair": "Fair",
  "wy_pw_lv_strong": "Strong",
@@ -201,7 +201,7 @@
  "wy_pw_reset_title": "Set a new password",
  "wy_pw_rule": "At least {min} characters. Longer is stronger: a few words with spaces work well. Letters, numbers, symbols and spaces in any language are all fine, and a password manager can make one for you.",
  "wy_pw_set_note": "Your password is set. Change it only if you think someone else knows it.",
- "wy_pw_show": "Show",
+ "wy_pw_show": "Show password",
  "wy_pw_too_long": "Too long: use at most {max} characters.",
  "wy_pw_too_short": "Too short: use at least {min} characters.",
  "wy_pw_wait": "Too many wrong tries. Wait {n} minutes, then try again.",
@@ -424,5 +424,12 @@
  "wy_nm_to_landlord": "Your landlord",
  "wy_nm_to_school": "The school",
  "wy_nm_to_authority": "A public authority",
- "wy_su_act_exchange_money": "change or send money"
+ "wy_su_act_exchange_money": "change or send money",
+ "wy_pw_count": "{n} of {min} characters",
+ "wy_pw_length": "Characters: {n}",
+ "wy_pw_match": "Both passwords match.",
+ "wy_pw_typing": "Keep typing…",
+ "wy_pw_differ": "These are not the same yet. Tap an eye to check.",
+ "wy_pw_add": "Add {n} more characters, for example another word.",
+ "wy_pw_add_one": "Add 1 more character, for example a symbol."
 }

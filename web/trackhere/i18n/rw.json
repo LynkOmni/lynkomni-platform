@@ -1,0 +1,24 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "rw",
+ "native": "Ikinyarwanda",
+ "source_sha256": "a8043da7ec38a274b1b8e1acdf01bd75b52eccd013d34da276717707547813e0",
+ "texts": {
+  "kt_another": "Shaka indi nimero",
+  "kt_box": "Nimero iri ku nyemezabuguzi cyangwa itike",
+  "kt_go": "Yerekane",
+  "kt_how": "Ereka kode akuma kayisoma, cyangwa andika nimero iri munsi yayo.",
+  "kt_how_type": "Andika nimero iri munsi ya kode.",
+  "kt_none": "Iyi nimero ntitwayibonye.",
+  "kt_none_how": "Yigenzure wongere uyandike, cyangwa ubaze umukozi.",
+  "kt_offline": "Uku gushakisha gukenera interineti.",
+  "kt_offline_how": "Ongera ugerageze mu kanya, cyangwa ubaze umukozi.",
+  "kt_phone": "Iyi kode ifungurwa kuri telefone yawe.",
+  "kt_phone_how": "Yisikanishe kamera ya telefone yawe.",
+  "kt_private": "Hano hagaragara intambwe gusa, nta zina cyangwa aderesi.",
+  "kt_sub": "Ibyatumijwe, ibyoherejwe cyangwa itike",
+  "kt_title": "Kurikirana ibyo watumije"
+ }
+}

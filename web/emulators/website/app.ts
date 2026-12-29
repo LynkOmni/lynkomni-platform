@@ -20,6 +20,8 @@ import { LANGUAGE_FOLDERS, SITE_ORIGIN, addressIn, deviceHere, docsFrameHtml, li
 import type { SiteReal, DemoDevice, SiteData, SiteDevice, SiteLook } from "../../../ts/src/site.js";
 import type { DemoVote } from "../../../ts/src/votedemo.js";
 import { LiveBlog } from "../../../ts/src/bloglive.js";
+import type { InstallHost, installCardHtml as installCardT, installedHtml as installedT, switchCardHtml as switchCardT } from "../../../ts/src/noticeinstall.js";
+import { qrSvg } from "../../../ts/src/qr.js";
 import { LiteApp, PathWindow, deviceFacts, languageReady, lightMode, liteChoice, liteFiles } from "../../../ts/src/lite.js";
 import type { LiteChoice } from "../../../ts/src/lite.js";
 import { TemplateDesk, type TplKind } from "../../../ts/src/doctemplates.js";
@@ -48,6 +50,15 @@ const TPLS = new TemplateDesk(), tplHere = (): TplKind => (DATA.site.templates ?
 /** The visitor's own country, language and light mode, remembered on this device (catalog/storage.v1.json site_choices), and the Lite web app. */
 const SET = { open: false, choice: "auto" as LiteChoice, facts: deviceFacts(), missing: "" }, KEPT = "lynkomni.site.v1";
 const APP = new LiteApp(() => redraw());
+/** NOTICE: installing LynkOmni, or LynkOmni Lite where the device is weak; the steps are those of the browser it is opened in. */
+const NOTE = madeLater(() => new (late<typeof InstallHost>("InstallHost"))({ redraw: () => redraw(), install: () => APP.install() })); let noteAsked = false;
+const installCard = (): string => {
+  if (!lateReady()) { if (!noteAsked) { noteAsked = true; whenLate(() => redraw()); wantLate(); } return ""; }                    // this page alone asks for the later part; its other cards are there already
+  const why = light().on && light().why !== "choice" ? light().why : null, to = NOTE.dayWas(why !== null, light().on ? "lite" : "full");
+  if (to && !(NOTE.c.said["install_card"] ?? []).length) return late<typeof switchCardT>("switchCardHtml")(to, t);
+  if (APP.installed) return late<typeof installedT>("installedHtml")(t);
+  const o = NOTE.installNow(why, APP.canInstall, { opened: true }); return o ? late<typeof installCardT>("installCardHtml")(NOTE, o, t, { qr: o.way === "qr" ? qrSvg("https://lynkomni.com/download", t("nx_i_qr"), esc) : "" }) : "";
+};
 const PRACTICE: DemoVote = madeLater((): DemoVote => new (late<typeof DemoVote>("DemoVote"))());                           // the demo vote: worked out on this device, never kept or sent
 const DEVICES_ORDER: DemoDevice[] = ["phone", "tablet", "computer"];
 /** The full-screen copy of this page (web/emulators/dist/full/lynkomni-website.html, written by web/build.mjs): the website fills the browser it is opened in,
@@ -83,7 +94,7 @@ const CB = new SiteChat();                                             // the we
 setChatPictures(DATA.brand.identity);
 const chatLook = (): ChatLook => ({ t, icon: (id, cls) => icon(id, cls), chip: () => "", clock: (at) => { try { return new Intl.DateTimeFormat(C.locale(), { hour: "numeric", minute: "2-digit" }).format(at); } catch { return ""; } }, reducedMotion: light().on || matchMedia("(prefers-reduced-motion: reduce)").matches });
 const look = (): SiteLook => { const L = lookNow(); L.chat = { button: siteChatButton(CB, L, CHAT), panel: siteChatPanel(CB, L, chatLook(), CHAT, S.online) }; return L; };
-const lookNow = (): SiteLook => ({ t, set: { open: SET.open, langs: SET.open ? W.options("", "").replace(/<option value="xx(-rtl)?">[^<]*<\/option>/g, "") : "", countries: SET.open ? C.options(t("sample_country")) : "", choice: SET.choice, state: light(), install: APP.canInstall, installed: APP.installed, ready: APP.ready, missing: SET.missing }, lang: S.lang, dark: S.dark, country: C.pack().code, locale: C.locale(), icon, menu: S.menu, notified: S.notified,
+const lookNow = (): SiteLook => ({ t, set: { open: SET.open, langs: SET.open ? W.options("", "").replace(/<option value="xx(-rtl)?">[^<]*<\/option>/g, "") : "", countries: SET.open ? C.options(t("sample_country")) : "", choice: SET.choice, state: light(), install: APP.canInstall, card: S.path === "/download" ? installCard() : "", installed: APP.installed, ready: APP.ready, missing: SET.missing }, lang: S.lang, dark: S.dark, country: C.pack().code, locale: C.locale(), icon, menu: S.menu, notified: S.notified,
   logo: brandMark(DATA.brand.places, "web-header", S.dark, "ws-brand", 120), emblem: markFor(DATA.brand.places, "web-showcase", S.dark, 96).svg,
   demo: { device: S.device, offline: S.offline, trying: S.trying }, calcTier: S.calc, group: S.group, need: S.need, ask: S.ask, ad: AD, real: REAL, track: S.track, dev: S.dev, ...(lateReady() ? { vote: PRACTICE.view } : {}), tool: TOOL, tpl: TPLS, currency: C.pack().currency, countryName: C.pack().name, compare: S.compare, yearly: S.yearly, yearlyMonths: DATA.site.yearlyMonths, cleared: S.cleared });
 /** LynkBlog (catalog/blog.v1.json): the blog with its two sample posts, published through the engine from the English words, and the
@@ -195,6 +206,8 @@ function go(path: string): void {
   if (TRAIL.go("page", path).did === "refused") return;
   open(path, 0);
 }
+/** A link to a page, or to one part of it ("/trust/security#notifications"). */
+function goPart(to: string): void { const [path = "/", part] = to.split("#"); go(path || S.path); if (part) document.getElementById(part)?.scrollIntoView({ block: "start" }); }
 /** The browser bar's buttons follow what Back and Forward can do; their names are in the visitor's language. */
 function bar(): void {
   if (!TRAIL) return;
@@ -202,6 +215,8 @@ function bar(): void {
   set("hBack", "ws_back", TRAIL.trail.canBack()); set("hFwd", "ws_forward", TRAIL.trail.canForward()); set("hReload", "ws_reload", true);
 }
 function act(a: string): void {
+  if (a === "nc:switch:lite" || a === "nc:switch:full") { NOTE.desk.notNow("install_card"); act(`site:lite:${a.endsWith("lite") ? "on" : "off"}`); return; }
+  if (a.startsWith("nc:") && lateReady()) { NOTE.actInstall(a.split(":")[1] ?? ""); return; }                                     // the install card (NOTICE)
   const [k = "", v = "", x = ""] = a.split(":");
   if (k === "bl") { if (blogAct(blogPage(), S.path, a)) { const keep = $("#screen").scrollTop; draw(); $("#screen").scrollTop = keep; } return; }
   if (k === "fk") { IH.act(a, Date.now()); if ((v === "suggest" || v === "rate") && x) FB.service = x; if (S.path !== "/feedback" && IH.mode) { go("/feedback"); return; } const keep = $("#screen").scrollTop; draw(); $("#screen").scrollTop = keep; return; }
@@ -293,9 +308,9 @@ function main(): void {
   document.addEventListener("click", (e) => {
     if (HOSTED && (e.ctrlKey || e.metaKey || e.shiftKey)) return;      // a new tab is the browser's own business
     const g = (e.target as HTMLElement).closest<HTMLElement>("[data-go]");
-    if (g) { e.preventDefault(); go(g.dataset["go"] ?? "/"); return; }
+    if (g) { e.preventDefault(); goPart(g.dataset["go"] ?? "/"); return; }
     const f = (e.target as HTMLElement).closest<HTMLAnchorElement>("footer.mainfoot a[href^='/']");   // the footer's own pages open on the website
-    if (f) { e.preventDefault(); const [path = "/", part] = PATHS.inside(f.getAttribute("href") ?? "/").split("#"); go(path); if (part) document.getElementById(part)?.scrollIntoView({ block: "start" }); return; }
+    if (f) { e.preventDefault(); goPart(PATHS.inside(f.getAttribute("href") ?? "/")); return; }
     const h = (e.target as HTMLElement).closest<HTMLButtonElement>("[data-hist]");
     if (h && !h.disabled) { const w = h.dataset["hist"]; if (w === "back") TRAIL.back(); else if (w === "forward") TRAIL.forward(); else { const keep = $("#screen").scrollTop; draw(); $("#screen").scrollTop = keep; } return; }
     const b = (e.target as HTMLElement).closest<HTMLElement>("[data-act]"); if (b && !b.hasAttribute("disabled")) act(b.dataset["act"] ?? "");

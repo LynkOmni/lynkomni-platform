@@ -6,6 +6,7 @@
 import { IDEAS } from "./ideas.generated.js";
 import { idStarWord } from "./ideaslive.js";
 import type { IdKind, IdSplit, IdStatus, Idea, LiveIdeas } from "./ideaslive.js";
+import { alertNoteHtml } from "./alertcard.js";
 import { noticeHtml } from "./errorbox.js";
 import type { Notice } from "./errorbox.js";
 import { menuOrder } from "./navigation.js";
@@ -47,8 +48,8 @@ const ccServices = (D: LiveIdeas): string[] => [...new Set(D.ratings.map((r) => 
 /** What needs someone now: many people reporting one service, and ratings that dropped. Nothing: nothing drawn. */
 export function ccAlertsHtml(D: LiveIdeas, L: CcLook, at: number): string {
   const { t } = L, M = IDEAS.staff.many_reports;
-  const many = D.manyReports(at).map((x) => noticeHtml(t, { level: "warning", text: t("cc_alert_many", { service: L.service(x.service), n: ccNum(L, x.count), minutes: ccNum(L, M.window_minutes) }), how: t("cc_alert_many_how") }));
-  const drop = ccDrops(D, at).map((x) => noticeHtml(t, { level: "warning", text: t("cc_alert_drop", { service: L.service(x.service), group: x.split === "all" ? t("cc_all") : ccGroup(L, x.split as IdSplit, x.key), before: ccAvg(L, x.before100), now: ccAvg(L, x.now100) }), fix: { label: t("cc_look"), act: `cc:drop:${x.service}~${x.split}` } }));
+  const many = D.manyReports(at).map((x) => alertNoteHtml(t, { word: "please_check", text: t("cc_alert_many", { service: L.service(x.service), n: ccNum(L, x.count), minutes: ccNum(L, M.window_minutes) }), how: t("cc_alert_many_how") }));
+  const drop = ccDrops(D, at).map((x) => alertNoteHtml(t, { word: "please_check", text: t("cc_alert_drop", { service: L.service(x.service), group: x.split === "all" ? t("cc_all") : ccGroup(L, x.split as IdSplit, x.key), before: ccAvg(L, x.before100), now: ccAvg(L, x.now100) }), acts: [{ label: t("cc_look"), act: `cc:drop:${x.service}~${x.split}` }] }));
   return many.length + drop.length ? `<section class="cc-alerts" aria-label="${L.esc(t("cc_alerts"))}">${many.join("")}${drop.join("")}</section>` : "";
 }
 /** One line for each service: the drop for everyone, or where there is none, the group that dropped most. */

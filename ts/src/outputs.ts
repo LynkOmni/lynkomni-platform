@@ -133,14 +133,18 @@ export function outputsHtml(t: (k: string) => string, esc: (s: string) => string
   return `<div class="acl-acts out-row" role="group" aria-label="${esc(t("of_out_label"))}"><span class="out-label">${esc(t("of_out_label"))}</span>${OUTPUT_KINDS.map((k) => `<button class="${cls}" data-act="${act}:${k}">${esc(t(`of_out_${k}`))}</button>`).join("")}</div>`;
 }
 
+/** A whole page to the print window, through a hidden frame (the print dialog also saves as PDF). */
+export function printPage(html: string): void {
+  const f = document.createElement("iframe");
+  f.setAttribute("aria-hidden", "true"); f.style.position = "fixed"; f.style.inlineSize = "0"; f.style.blockSize = "0"; f.style.border = "0";
+  f.srcdoc = html; document.body.appendChild(f);
+  f.onload = () => { f.contentWindow?.focus(); f.contentWindow?.print(); setTimeout(() => f.remove(), 60000); };
+}
 /** In a browser: save the file, or print the page through a hidden frame (the print dialog also saves as PDF). */
 export function deliverOutput(d: OutDoc, kind: OutputKind): void {
   if (typeof document === "undefined") return;
   if (kind === "print" || kind === "pdf") {
-    const f = document.createElement("iframe");
-    f.setAttribute("aria-hidden", "true"); f.style.position = "fixed"; f.style.inlineSize = "0"; f.style.blockSize = "0"; f.style.border = "0";
-    f.srcdoc = toPrintHtml(d); document.body.appendChild(f);
-    f.onload = () => { f.contentWindow?.focus(); f.contentWindow?.print(); setTimeout(() => f.remove(), 60000); };
+    printPage(toPrintHtml(d));
     return;
   }
   const file = outputFile(d, kind), blob = new Blob([file.data as BlobPart], { type: file.type });

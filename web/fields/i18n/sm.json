@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "6e72271cd25d3d5be1072117cd7dde6cfedcac176ed46125e23ec4a25e15d096",
+ "source_sha256": "b315ecdc928b5bd6af68af7eda5c02c71b395c9ae51d0bfde96fae8fca4403b8",
  "texts": {
   "fd_add_item": "Faʻaopoopo muamua se oloa i le ato.",
   "fd_ask_manager": "E mafai e se pule faʻatonu poʻo le pule ona fesoasoani.",
@@ -24,6 +24,9 @@
   "fd_enter_cash": "Tusi le aofaʻi atoa na tuʻu mai e le tagata faʻatau.",
   "fd_error": "Sese",
   "fd_example": "Faʻataʻitaʻiga: {sample}",
+  "fd_eye_caps": "Ua ola mataʻitusi tetele.",
+  "fd_eye_hide": "Natia",
+  "fd_eye_show": "Faʻaali",
   "fd_find": "Suʻe",
   "fd_find_none": "E leai se mea e tutusa. Taumafai i ni mataʻitusi e laʻititi.",
   "fd_go_online": "Fesoʻotaʻi i le initaneti, ona toe taumafai lea.",

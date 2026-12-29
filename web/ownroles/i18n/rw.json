@@ -1,0 +1,24 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "rw",
+ "native": "Ikinyarwanda",
+ "source_sha256": "85b08ff33cb434a5b0168b5e3aca1e658b5e8cea5331cf89c611f6f647c3f0dc",
+ "texts": {
+  "or_close": "Hagarika",
+  "or_e_both": "Nta muntu utegura ngo yemeze ikintu kimwe. Kuramo kimwe muri byombi.",
+  "or_e_name": "Andika izina ritarengeje inyuguti {n}, indi nshingano idafite.",
+  "or_e_nothing": "Hitamo nibura ikintu kimwe iyi nshingano ishobora gukora.",
+  "or_from": "Ishingiye kuri",
+  "or_intro": "Inshingano mwubaka muhereye kuri imwe muri eshanu. Ishobora gukora bike, ntizigera ikora byinshi.",
+  "or_name": "Izina ry'inshingano",
+  "or_name_eg": "Umuyobozi w'ikipe",
+  "or_new": "Inshingano nshya",
+  "or_plan": "Izana na gahunda ya Max n'amasezerano ya Enterprise.",
+  "or_remove": "Kuraho",
+  "or_save": "Bika",
+  "or_title": "Inshingano zanyu bwite",
+  "or_used": "Abafite iyi nshingano: {n}. Banza ubahe indi nshingano."
+ }
+}

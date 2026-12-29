@@ -76,19 +76,23 @@ ol.wy-list[dir="ltr"] { font-family: var(--font-mono, monospace); }
 .auth-mark svg { inline-size: 180px; block-size: auto; }
 .auth-tag { max-inline-size: 440px; margin: 12px auto 0; padding-inline: 16px; display: grid; gap: 4px; text-align: center; color: var(--text-secondary); overflow-wrap: anywhere; } .auth-tag strong { font: 700 17px/1.3 var(--font-heading); color: var(--text-primary); }
 :is(.auth-mark, .auth-tag) + .wy-auth-wrap .wy.wy-auth, .auth-tag + .wy-stack .wy.wy-auth:first-child { margin-block-start: 20px; }
-/* PASSWORD UPDATE 107: the password box with Show beside it, the strength meter (four steps, never colour alone: the level is a
-   word beside the bar) and the step-up card with its three options, always all shown. */
-.wy-pwrow { display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch; min-inline-size: 0; }
-.wy-pwrow input { flex: 1 1 16em; min-inline-size: 0; }   /* the box keeps room for a long password; Show moves under it on a narrow screen */
-.wy-pwshow { flex: none; min-block-size: 48px; }
-.wy-pwlive { display: flex; flex-direction: column; gap: 8px; }
+/* PASSWORD UPDATE 107 with EYE (owner 2026-12-25): the strength bar right under the first box, the count and the word under it (the
+   level is always a word, in the danger, warning or success text colour, never colour alone), and under the second box whether both
+   are the same. The box and its eye: web/shell/eye.css. */
+.wy-pwlive { display: flex; flex-direction: column; gap: 8px; margin-block-start: -8px; }   /* right under its box */
 .wy-pwlive:empty { display: none; }
-.wy-meter { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
-.wy-meterbar { display: flex; gap: 4px; flex: 1 1 8em; }
+.wy-meter { --lv: var(--text-secondary); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; }
+.wy-meterbar { grid-column: 1 / -1; display: flex; gap: 4px; }
 .wy-meterbar i { flex: 1 1 0; block-size: 6px; border-radius: var(--radius-pill); background: var(--border-subtle); }
-.wy-meter[data-level="weak"] .wy-meterbar i.on { background: var(--status-danger-border); }
-.wy-meter[data-level="fair"] .wy-meterbar i.on { background: var(--status-warning-border); }
-.wy-meter[data-level="strong"] .wy-meterbar i.on, .wy-meter[data-level="very_strong"] .wy-meterbar i.on { background: var(--status-success-border); }
+.wy-meterbar i.on { background: var(--lv); }
+.wy-meter[data-level="weak"] { --lv: var(--status-danger-text); }
+.wy-meter[data-level="fair"] { --lv: var(--status-warning-text); }
+.wy-meter:is([data-level="strong"], [data-level="very_strong"]) { --lv: var(--status-success-text); }
+.wy-count { color: var(--text-secondary); min-inline-size: 0; overflow-wrap: anywhere; }
+.wy-level { color: var(--lv); font-weight: 600; }
+.wy-same { margin: 0; color: var(--text-secondary); }
+.wy-same[data-same="yes"] { color: var(--status-success-text); }
+.wy-same[data-same="no"] { color: var(--status-danger-text); }
 .wy-suopts { display: flex; flex-wrap: wrap; gap: 8px; }   /* three in a row where they fit; a lone last one grows to the full row, never a gap beside it */
 .wy-suopts > .wy-suopt { flex: 1 1 10em; min-inline-size: 0; }
 .wy-suopt { display: flex; align-items: center; gap: 10px; justify-content: flex-start; text-align: start; min-block-size: 56px; white-space: normal; }

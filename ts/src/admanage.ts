@@ -6,11 +6,11 @@ import type { AdHours } from "./adcampaign.js";
 import { parseAmount, parseDate } from "./enterprise.js";
 
 const ADM_ROWS = 200, ADM = AD_FORMATS.campaign;
-export type AdStateNow = "stopped" | "ended" | "later" | "used" | "rests" | "refused" | "waits" | "hours" | "shows";
-export function adStateNow(c: { start: number; end: number; total: number; spent: number; stopping: boolean; why: readonly string[]; rows: readonly { state: string; hours: AdHours }[] }, today: number, minute: number): AdStateNow {
+export type AdStateNow = "stopped" | "ended" | "later" | "used" | "rests" | "refused" | "now" | "waits" | "hours" | "shows";
+export function adStateNow(c: { start: number; end: number; total: number; spent: number; out?: number; stopping: boolean; why: readonly string[]; rows: readonly { state: string; hours: AdHours }[] }, today: number, minute: number): AdStateNow {
   const live = c.rows.filter((r) => r.state === "confirmed");
   if (c.stopping) return "stopped"; if (today > c.end) return "ended"; if (today < c.start) return "later"; if (c.spent >= c.total) return "used"; if (c.why.length) return "rests";
-  if (c.rows.every((r) => r.state === "failed" || r.state === "stopped")) return "refused"; if (!live.length) return "waits";
+  if (c.rows.every((r) => r.state === "failed" || r.state === "stopped")) return "refused"; if (live.length && c.spent >= (c.out ?? c.total)) return "now"; if (!live.length) return "waits";
   return live.some((r) => adOnNow(r.hours, minute)) ? "shows" : "hours";
 }
 /** Is one result dearer than the business wants? Silent until at least the price of one is spent. */

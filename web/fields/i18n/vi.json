@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "6e72271cd25d3d5be1072117cd7dde6cfedcac176ed46125e23ec4a25e15d096",
+ "source_sha256": "b315ecdc928b5bd6af68af7eda5c02c71b395c9ae51d0bfde96fae8fca4403b8",
  "texts": {
   "fd_add_item": "Thêm một món vào giỏ trước.",
   "fd_ask_manager": "Quản lý hoặc chủ cửa hàng có thể giúp.",
@@ -24,6 +24,9 @@
   "fd_enter_cash": "Nhập toàn bộ số tiền khách đưa.",
   "fd_error": "Lỗi",
   "fd_example": "Ví dụ: {sample}",
+  "fd_eye_caps": "Phím viết hoa đang bật.",
+  "fd_eye_hide": "Ẩn",
+  "fd_eye_show": "Hiện",
   "fd_find": "Tìm",
   "fd_find_none": "Không có kết quả. Hãy thử ít chữ hơn.",
   "fd_go_online": "Kết nối internet rồi thử lại.",

@@ -1,6 +1,8 @@
 """Campaign, group, advert, LynkAds Spot, and LynkOmni's own places inside one shared budget (LynkAds; build section 12). Worked by hand."""
 import os, unittest
 
+from unittest import mock
+
 from core import ad_campaign as K
 from services.ad_outside import AdOutside
 from services.ad_platforms import SandboxAdPlatform
@@ -23,7 +25,8 @@ class Rules(unittest.TestCase):
     def test_who_sees_it_is_never_about_a_person(self):
         ok = {"countries": ["RW"], "near": {"place": "Huye", "km": 12}, "languages": ["rw"], "adults": True}
         self.assertEqual(K.who_wrong(ok), [])
-        for bad in ("age", "gender", "interests", "phones", "health", "position"): self.assertEqual(K.who_wrong({**ok, bad: "x"}), [["who", "personal"]])
+        for bad in ("phones", "health", "position", "religion"): self.assertEqual(K.who_wrong({**ok, bad: "x"}), [["who", "personal"]])
+        for bad in ("age", "gender", "interests"): self.assertEqual(K.who_wrong({**ok, bad: "x"}), [["who", bad]])                    # only what the register knows (catalog/ad-choices.v1.json)
         self.assertEqual(K.who_wrong({"countries": ["RW", "KE"], "near": {"place": "Huye", "km": 81}}), [["who", "near"], ["who", "near_one"]])
 
     def test_the_budget_over_groups(self):
@@ -103,6 +106,16 @@ class World(unittest.TestCase):
         self.assertEqual((r["total"], r["before"]), ([1_400, 3, 467], [3_000, 10, 300])); self.x.order("acme", "o1", f"{i}.google"); self.assertEqual(self.x.results("una", 102, 103)["orders"]["google"], [1, 13])
         self.s.team("kai", "zeta"); self.assertEqual(self.x.results("kai", 1, 999)["platform"], [])
 
+    def test_a_report_link_with_totals_only_that_ends_by_itself(self):
+        self.x.business("acme", "max", shop="m1") if self.x.orgs["acme"]["shop"] != "m1" else None
+        i, *_ = self.inside(); g = self.w["google"]
+        for day, (spend, res) in enumerate(((1_000, 4), (2_005, 6)), 100): g.spend(spend, res); self.x.day(i, day)
+        lid, secret, did = self.x.report_link("una", 100, 101, days=3, password="long enough"); f = self.p.files; self.assertEqual(f.open_link(secret)["ok"], False)
+        r = f.open_link(secret, "long enough"); text = r["data"].decode(); self.assertIn('"google","30.05","10"', text); self.assertIn('"All together","30.05","10"', text); self.assertNotIn("Bread", text)
+        with mock.patch.object(f, "now", lambda t=f.now(): t + 3 * 86_400 + 1): self.assertEqual(f.open_link(secret, "long enough"), {"ok": False, "reason": "expired"})
+        with self.assertRaises(ValueError): self.x.report_link("una", 101, 100)
+        with self.assertRaises(PermissionError): self.x.report_link("kai", 100, 101)
+
     def test_stopping_ends_it_everywhere(self):
         i, *_ = self.inside(); self.approve(); ad = next(iter(self.s.camp))
         self.assertEqual(self.x.stop("una", i), []); self.assertTrue(self.x.camps[i]["over"]); self.assertEqual(self.s.desk.ads[ad]["state"], "ended"); self.assertFalse(self.s.serves(self.s.camp[ad], T0))
@@ -125,7 +138,7 @@ class World(unittest.TestCase):
 
     def test_nothing_starts_while_something_is_wrong(self):
         i, bad, _ = self.inside(99); self.assertIsNone(i); self.assertEqual(bad, [[-1, "total", "least"]]); self.assertEqual(self.x.camps, {})
-        i, bad, _ = self.inside(groups=[{"formats": ["google_search"], "weight": 1, "hours": [], "who": {"countries": ["RW"], "interests": ["babies"]}}]); self.assertEqual(bad, [[0, "who", "personal"]])
+        i, bad, _ = self.inside(groups=[{"formats": ["google_search"], "weight": 1, "hours": [], "who": {"countries": ["RW"], "interests": ["babies"]}}]); self.assertEqual(bad, [[0, "who", "interests"]])
 
     def test_spot_from_one_screen(self):
         i, bad, left = self.x.spot("una", WORDS, 1_500, 3, today=int(__import__("time").time()) // DAY, category="food"); self.assertEqual((bad, left), ([], {}))

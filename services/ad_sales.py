@@ -6,7 +6,7 @@ import time
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
-from core import ad_campaign, ad_media, ad_prepaid, ad_sales as A
+from core import ad_campaign, ad_lent, ad_media, ad_prepaid, ad_sales as A
 from core.regions import COUNTRIES, country, enabled
 from services.ad_files import AdFiles, FileRefused
 from services.ads import REPORT_MIN
@@ -22,13 +22,16 @@ def _week(code, minute):
     return t.weekday() * 1440 + t.hour * 60 + t.minute
 
 
+def _day_there(code, minute): return datetime.fromtimestamp(minute * 60, ZoneInfo(country(code)["tz"])).date().toordinal() - 719_163      # days since 1970 on that country's calendar
+
+
 class AdSales:
     def __init__(self, platform):
         self.p, self.c, self.ads = platform, platform.c, platform.ads
         self.desk, self.camp, self.shops, self.files, self.n = A.Sales({}), {}, {}, {}, 0
         self.ads.sales, self.studio = self, AdFiles(platform)
         self.purses, self.terms, self.settled = {}, {}, set()                                              # paid ahead by each advertiser; a signed agreement with its limit instead
-        self.hours, self.shared, self.held = {}, set(), set()                                         # adverts of one campaign over many platforms: its budget is the campaign's; held: nothing left for it now
+        self.hours, self.shared, self.held, self.lent, self.nl = {}, set(), set(), {}, 0                                         # adverts of one campaign over many platforms: its budget is the campaign's; held: nothing left for it now
 
     def _log(self, what, **more): self.c.store.append(COMPANY, "server", what, more)
 
@@ -71,6 +74,18 @@ class AdSales:
         if not r: self._log("adsale.money_answered", advertiser=org, key=key, ok=ok)
         return r
 
+    def money_disputed(self, org, key):
+        """The payment partner says that the bank took this payment back. Its ads rest at once; what they had used already is owed, and the next
+        payment covers it first. A shop that showed them keeps its share."""
+        r = self.purse(org).disputed(key, self.used(org))
+        if not r: self._log("adsale.money_disputed", advertiser=org, key=key)
+        return r
+
+    def dispute_won(self, org, key):
+        r = self.purse(org).won(key)
+        if not r: self._log("adsale.dispute_won", advertiser=org, key=key)
+        return r
+
     def money_back(self, who, key, cents):
         """A person of the advertiser asks for money nobody uses; it is returned only when the partner says so."""
         org = self.desk.teams.get(who)
@@ -87,7 +102,7 @@ class AdSales:
     def used(self, org): return {i: ad_prepaid.gross(self.cents(i), self.desk.ads[i]["managed"]) for i in self.camp if self.desk.ads[i]["advertiser"] == org}
     def balance(self, org):
         p, u = self.purse(org), self.used(org)
-        return {"left": p.left(u), "free": p.free(), "low": p.low(u), "waiting": sum(c for c, st in p.asked.values() if st == "asked")}
+        return {"left": p.left(u), "free": p.free(), "low": p.low(u), "owed": p.owed(u), "waiting": sum(c for c, st in p.asked.values() if st == "asked")}
 
     def _owes(self, org):
         """What a customer with an agreement has not paid yet: open invoices, and what no invoice holds so far."""
@@ -189,7 +204,7 @@ class AdSales:
             self.ads.review(self.camp[i], reviewer)
             return
         self.files[i] = a["media"]
-        self.c.store.append(COMPANY, "server", "ad.campaign", {**self.ads._all()[self.camp[i]], "creative": a["words"], "budget_minor": a["total"], "day_minor": a["day"] or None})
+        self.c.store.append(COMPANY, "server", "ad.campaign", {**self.ads._all()[self.camp[i]], "creative": a["words"], "budget_minor": a["total"], "day_minor": a["day"] or None, "surfaces": a["places"]})
 
     # ---- showing and cost
     def drawn(self, cid, stock=None, lite=False):
@@ -232,16 +247,42 @@ class AdSales:
         due = min(a["total"], n * max(0, ((_min(None) // A.DAY if day is None else day) - a["start"]) // A.R["days"]["month"] + 1)) if (day is None or day >= a["start"]) else 0
         return min(due, self._cap(i, due))
 
-    def serves(self, cid, now=None):
+    def serves(self, cid, now=None, land=None):
+        """land: the country the screen stands in; its clock decides the first and last day and the hours. Without it, the ad's first country."""
         i = next((k for k, v in self.camp.items() if v == cid), None)
         if i is None: return True                                                     # not sold here (LynkOmni's own managed set-up)
         if i in self.held: return False
-        at = _min(now); a = self.desk.ads[i]; so = self.milli(i)[1]
+        at = _min(now); a = self.desk.ads[i]; so = self.milli(i)[1]; land = land or (a["countries"] or ["XX"])[0]
         if a["how"] == "month": due = min(a["total"], a["price"] * len(a["countries"]) * max(1, (at // A.DAY - a["start"]) // A.R["days"]["month"] + 1)); ok = self._cap(i, due) >= due
-        else: ok = so < self._cap(i, -(-so // 1000)) * 1000
+        else: ok = so + (self.lent[i].held() if i in self.lent else 0) < self._cap(i, -(-so // 1000)) * 1000
         if not ok: return False                                                       # nothing is paid for it now
-        if i in self.hours and not ad_campaign.on_now(self.hours[i], _week(self.desk.ads[i]["countries"][0], at)): return False
-        return self.desk.running(i, at, *self.milli(i, at // A.DAY))
+        if i in self.hours and not ad_campaign.on_now(self.hours[i], _week(land, at)): return False
+        return self.desk.running(i, at, *self.milli(i, at // A.DAY), _day_there(land, at))
+
+    # ---- screens without internet (core/ad_lent.py)
+    def _lent(self, i):
+        """The allowances of this advert, over the money it has not used and nobody holds. What came online is taken off first."""
+        q = self.lent.setdefault(i, ad_lent.Lent(0, max(1, self.desk.ads[i]["price"]))); a = self.desk.ads[i]; so = self.milli(i)[1]
+        if a["advertiser"] not in self.terms: self.purse(a["advertiser"]).step(i, ad_prepaid.gross(a["total"], a["managed"]), ad_prepaid.gross(-(-(so + q.held()) // 1000), a["managed"]))
+        most = a["total"] if a["advertiser"] in self.terms else min(a["total"], ad_prepaid.net(self.purse(a["advertiser"]).held.get(i, 0), a["managed"]))
+        q.budget = most * 1000 - so + q.paid; return q
+
+    def lend(self, i, screen, place, now=None):
+        """A screen takes its next small paid allowance: (how many showings, until which minute), or (0, None)."""
+        a = self.desk.ads[i]; at = _min(now)
+        if a["how"] != "cpm" or i not in self.camp or place not in a["places"] or not self.serves(self.camp[i], now): return 0, None
+        q = self._lent(i); self.nl += 1; n = q.lend(at, f"{i}:{self.nl}", screen, place); return (n, q.open[f"{i}:{self.nl}"]["until"]) if n else (0, None)
+
+    def lent_to(self, i, screen): return next((k for k, x in self._lent(i).open.items() if x["screen"] == screen), None)
+
+    def seen_offline(self, i, key, merchant, device, hour, n, last=False, now=None):
+        """What a screen showed in one hour (hours since 1970) without internet, told once it is back. Each hour counts once; only what was lent can cost anything."""
+        q = self._lent(i); place = q.open[key]["place"] if key in q.open else None; pay = q.seen(_min(now), key, hour, n, last)
+        for _ in range(pay): self.ads.impression(merchant, device, self.camp[i], place, 100, ad_lent.VIEW_MS, time.strftime("%Y-%m-%dT%H:00:00", time.gmtime(hour * 3600)))
+        return pay
+
+    def until(self, ads, place, now):
+        t = [u for i in ads if i in self.lent and (u := self.lent[i].until(place, now))]; return max(t) if t else None
 
     def alerts(self, now=None):
         """[(advert, "low" or "ended")]: what each advertiser is told now, each once."""

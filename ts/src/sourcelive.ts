@@ -18,7 +18,7 @@ export type CertKind = (typeof SOURCING.certificates.kinds)[number];
 export type EventKind = (typeof SOURCING.events.kinds)[number];
 export type AgreementKind = (typeof SOURCING.agreements.kinds)[number];
 export type EventState = (typeof SOURCING.events.states)[number];
-export type Standing = "pending" | "approved" | "revalidate" | "certificate_expired" | "review" | "rejected";
+export type Standing = "pending" | "approved" | "revalidate" | "certificate_expired" | "held" | "review" | "rejected";
 
 export interface Certificate { kind: CertKind; number: string; expires: string }
 export interface Registration {
@@ -79,6 +79,8 @@ export class LiveSourcing {
   screening: Screening = new SandboxScreening();
   /** LynkAcc's supplier list, when the business keeps one; sourcing works without it. */
   sups: LiveSuppliers | null = null;
+  /** Held by its own answer to a stop question (ts/src/fairlive.ts), when the business asks them. */
+  hold: ((reg: string) => boolean) | null = null;
   constructor(public today: () => string) {}
   private role = (who: string): string => this.people.find((p) => p.id === who)?.role ?? "";
   private boss = (who: string): boolean => !this.people.length || ["owner", "manager"].includes(this.role(who));
@@ -170,6 +172,7 @@ export class LiveSourcing {
     if (r.state === "pending") return r.screening === "possible_match" ? "review" : "pending";
     if (this.expiredCerts(r, day).length) return "certificate_expired";
     if (r.validUntil && r.validUntil < day) return "revalidate";
+    if (this.hold?.(r.id)) return "held";
     return "approved";
   }
   eligible = (key: string, day = this.today()): boolean => { const r = this.reg(key); return !!r && this.standing(r, day) === "approved"; };

@@ -19,6 +19,7 @@ import { DeviceKeyboard } from "../../../ts/src/keyboard.js";
 import { turnDevice } from "../../../ts/src/turn.js";
 import { watchNames } from "../../../ts/src/names.js";
 import { StaffGate, StaffLock } from "../../../ts/src/devicekit.js";
+import { LiveMedTodo, MedSandTasks, MedTodoView } from "../../../ts/src/medtodo.js";
 import { LiveMed } from "../../../ts/src/medcare.js";
 import type { MedList, MedOp, MedRole } from "../../../ts/src/medcare.js";
 import { HwSim, hardwareLineHtml, hardwarePanelHtml, intakeSheetHtml } from "../../../ts/src/hardware.js";
@@ -30,7 +31,7 @@ import { MED_SAMPLE_HOMES } from "../../../ts/src/medsample.js";
 import { ReadAloud, readAloudHtml, readAloudNote } from "../../../ts/src/readaloud.js";
 
 declare const DATA: Build & { brand: { body: string } };
-type View = "today" | "homes" | "home" | "one" | "box" | "team";
+type View = "today" | "homes" | "home" | "one" | "box" | "team" | "tasks";
 type Msg = { level: "error" | "warning" | "success" | "info"; text: string; how?: string; field?: string } | null;
 const S: PanelState & { view: View; id: string; f: Record<string, string>; says: Record<string, boolean>; again: boolean; alike: string; msg: Msg; ticks: number } =
   { online: false, fail: false, type: "shop", tier: "plus", country: "", realUser: false, practice: false, dark: false, lang: "en", view: "today", id: "", f: {}, says: {}, again: false, alike: "", msg: null, ticks: 0 };
@@ -57,6 +58,13 @@ const HV_DAY = 1440, now = (): number => Math.floor(Date.now() / 60_000);
 const LIST = (): MedList => ({ day: now() - 3 * HV_DAY, of: {}, clash: [], two_people: [] });
 const iso = (at: number): string => new Date(at * 60_000).toISOString().slice(0, 10);
 let M: LiveMed, H: LiveHomes, NAMES: Record<string, string> = {}, sent = 0, TRACK: Record<string, string> = {};
+/** Sample tasks, as the automations of the cloud would write them. */
+let TASKS = new MedSandTasks(() => null);
+function taskSeed(): void {
+  TASKS = new MedSandTasks((by) => M.roleOf(by)); const s = Math.floor(Date.now() / 1000), pid = (n: string): string => Object.keys(NAMES).find((x) => NAMES[x] === n) ?? "";
+  TASKS.add("date_passed", "community", s - 7200, { p: pid("Alma") }); TASKS.add("date_passed", "community", s - 3600, { p: pid("Jean") }); TASKS.add("recall_list", "nurse", s - 9000, { p: pid("Omar") }); TASKS.add("school_consent", "nurse", s - 1200, { due: s + 9 * 86_400 });
+  TODO.use(new LiveMedTodo(TASKS, () => S.online));
+}
 function seed(): void {
   const end = now(); let at = end - 40 * HV_DAY; NAMES = {}; TRACK = {};
   M = new LiveMed("hv", [...TEAM.map((x) => ({ id: x.id, role: x.role })), { id: "pia", role: "pharmacist" }], () => (at || now()), { list: LIST() }); H = new LiveHomes(M, MED_SAMPLE_HOMES);
@@ -68,7 +76,7 @@ function seed(): void {
   at = end - 32 * HV_DAY; fine("ada", alma); fine("ada", omar); H.finish("ada", a, "seen");
   const says = { wake: false, breath: true, feed: false, fits: false, bleed: false, head: false };
   at = end - 3 * HV_DAY; H.check("ada", jean, says); H.send("ada", jean, t("hv_place")); H.finish("ada", b, "seen");
-  at = end - 1600; H.check("ben", lina, says); H.saidNo("ben", lina, t("hv_no_hint")); H.finish("ben", d, "seen"); at = 0; sent = M.log.size;
+  at = end - 1600; H.check("ben", lina, says); H.saidNo("ben", lina, t("hv_no_hint")); H.finish("ben", d, "seen"); at = 0; sent = M.log.size; taskSeed();
 }
 /** What leaves the device: a kind, a time and a tracking number, never who with what (ts/src/medreach.ts medEvent). */
 function tell(): void {
@@ -79,12 +87,12 @@ function tell(): void {
 const role = (): MedRole => M.roleOf(me()) ?? "community";
 const lead = (): boolean => M.can(me(), "assign");
 const hidden = (): boolean => GATE.limited;               // the quiet duress view shows no home
-const tabs = (): View[] => (role() === "community" ? ["today", "homes", "box"] : ["team", "homes"]);
+const tabs = (): View[] => (role() === "community" ? ["today", "tasks", "homes", "box"] : ["team", "tasks", "homes"]);
 const shown = (): MedHome[] => (hidden() ? [] : H.homes(lead() ? undefined : me()).filter((h) => !h.gone));
 const HOME: Partial<Record<View, View>> = { home: "homes", one: "homes" };
 const tabOf = (v: View): View => HOME[v] ?? v;
-const PATH: Record<View, string> = { today: "/health/homes/today", homes: "/health/homes", home: "/health/homes/home", one: "/health/homes/person", box: "/health/homes/box", team: "/health/homes/team" };
-const tabWord = (v: View): string => t(v === "today" ? "hv_today" : v === "box" ? "hv_box" : v === "team" ? "hv_team" : "hv_homes");
+const PATH: Record<View, string> = { today: "/health/homes/today", homes: "/health/homes", home: "/health/homes/home", one: "/health/homes/person", box: "/health/homes/box", team: "/health/homes/team", tasks: "/health/for-you" };
+const tabWord = (v: View): string => v === "tasks" ? TODO.tab() : t(v === "today" ? "hv_today" : v === "box" ? "hv_box" : v === "team" ? "hv_team" : "hv_homes");
 const name = (p: string): string => NAMES[p] ?? NAMES[M.id(p)] ?? "";
 const num = (n: number): string => new Intl.NumberFormat(C.locale()).format(n);
 const day = (at: number): string => new Intl.DateTimeFormat(C.locale(), { day: "numeric", month: "short", year: "numeric" }).format(new Date(at * 60_000));
@@ -92,6 +100,9 @@ const signWord = (x: string): string => t(x === "wake" ? "hv_s_wake" : x === "br
 const whyWord = (x: MedHomeWhy): string => t(x === "danger" ? "hv_r_danger" : x === "not_arrived" ? "hv_r_back" : x === "never" ? "hv_r_never" : x === "visit" ? "hv_r_visit" : "hv_r_vaccine");
 const endWord = (x: MedHomeEnd): string => t(x === "nobody" ? "hv_e_nobody" : x === "not_wanted" ? "hv_e_no" : x === "moved" ? "hv_e_moved" : "hv_finish");
 const vacWord = (x: string): string => (x === "Measles" ? t("hv_v_measles") : x === "Tetanus" ? t("hv_v_tetanus") : x);
+
+/** What waits for whoever is signed in: the same list on every health screen (ts/src/medtodo.ts). */
+const TODO = new MedTodoView({ t, esc, me, open: () => GATE.open, hidden, online: () => S.online, screen: () => $("#screen"), draw: () => draw(), who, name, num, date: (s) => C.date(s * 1000), money: (c) => C.money(c), f: () => S.f }, new LiveMedTodo(TASKS, () => S.online));
 
 const DSH = panelShell({
   st: S, t, icon: (id) => icon(id), clock: (ms) => C.clock(ms),
@@ -175,8 +186,8 @@ function draw(): void {
   DEV.draw(el); el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); applyRoot(el, W);
   const top = (bar: string): string => `<header class="rtop"><strong>${esc(t("hv_title"))}</strong>${bar}</header>`;
   if (!GATE.open) el.innerHTML = `${top("")}<div class="rbody">${GATE.view()}</div>${DSH.overlay()}`;
-  else { const T = tabs(), body = { today, homes, home, one, box, team }[S.view](), n = hidden() || lead() ? 0 : H.today(me()).length;
-    el.innerHTML = `${top(DSH.bar())}<div class="rbody" data-wait-area data-shape="list">${GATE.whoRow()}${hardwareLineHtml(t, HW)}${intakeSheetHtml(t, HW)}${body}<p class="sub">${esc(t("hv_sample"))}</p></div><nav class="mtabs" aria-label="${esc(t("hv_title"))}" data-order="fixed" data-why="most_used">${T.map((v) => `<button data-act="view:${v}" aria-current="${tabOf(S.view) === v ? "page" : "false"}">${icon(v === "today" ? "ui-check" : v === "box" ? "ui-lock" : v === "team" ? "ui-user" : "ui-doc")}<span>${esc(tabWord(v))}${v === "today" && n ? ` · ${esc(num(n))}` : ""}</span></button>`).join("")}</nav>${DSH.overlay()}`; }
+  else { const T = tabs(), body = { today, homes, home, one, box, team, tasks: () => TODO.html() }[S.view](), n = hidden() || lead() ? 0 : H.today(me()).length;
+    el.innerHTML = `${top(DSH.bar())}<div class="rbody" data-wait-area data-shape="list">${GATE.whoRow()}${hardwareLineHtml(t, HW)}${intakeSheetHtml(t, HW)}${body}<p class="sub">${esc(t("hv_sample"))}</p></div><nav class="mtabs" aria-label="${esc(t("hv_title"))}" data-order="fixed" data-why="most_used">${T.map((v) => `<button data-act="view:${v}" aria-current="${tabOf(S.view) === v ? "page" : "false"}">${icon(v === "today" ? "ui-check" : v === "box" ? "ui-lock" : v === "team" ? "ui-user" : v === "tasks" ? "ui-bell" : "ui-doc")}<span>${esc(tabWord(v))}${v === "today" && n ? ` · ${esc(num(n))}` : ""}</span></button>`).join("")}</nav>${DSH.overlay()}`; }
   const b = el.querySelector<HTMLElement>(".rbody"); if (b) b.scrollTop = keep;
   const ad = document.getElementById("address"); if (ad) ad.textContent = DSH.address();
   wireNotices(el); if (GATE.open) pageWaiting(WAIT, S, el, t, draw);
@@ -200,6 +211,7 @@ function act(a: string): void {
   if (a.startsWith("emk:")) { const [, k, v] = a.split(":"); if (k === "intake") HW.open(v!, "file"); else if (k === "paper") HW.open(v!, "paper"); else if (k === "fisample") HW.sample(v === "program" ? "program" : "good"); else if (k === "fisend") HW.send(S.online); else if (k === "ficlose") HW.close(); draw(); return; }
   if (GATE.act(a)) { if (!GATE.open) { fresh(); S.id = ""; S.view = "today"; HW.close(); } draw(); return; }
   if (!GATE.open || (hidden() && !a.startsWith("view:"))) { draw(); return; }
+  if (TODO.act(a)) return;
   if (a === "ra:signs") { RA.press("signs", ask(S.id), S.lang); return; }
   const i = a.indexOf(":"), k = i < 0 ? a : a.slice(0, i), v = i < 0 ? "" : a.slice(i + 1), u = me(), f = (x: string): string => (S.f[x] ?? "").trim();
   const go = (r: { ok: boolean; why?: string; left?: string[] }, ...clear: string[]): boolean => { if (r.ok) done(...clear); else refused(r.why ?? "", r.left); toTop(); return r.ok; };
@@ -227,9 +239,9 @@ function act(a: string): void {
 function panel(): void {
   $("#panel").innerHTML = panelHtml(["online", "firstopen", "country", "dark", "lang", "turn"], S, W, C) + DEV.control() + hardwarePanelHtml(t, HW);
   $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
-  stateButtons($("#stateButtons"), ["lock_screen", "duress", "today", "homes", "home", "person", "danger", "sent_to_clinic", "cool_box", "team"], (k) => {
+  stateButtons($("#stateButtons"), ["lock_screen", "duress", "today", "homes", "home", "person", "danger", "sent_to_clinic", "cool_box", "team", "for_you"], (k) => {
     if (k === "lock_screen" || k === "duress") { GATE.lockNow(); fresh(); S.view = "today"; S.id = ""; draw(); return; }
-    GATE.goAfterPin(() => { seed(); fresh(); const p = (n: string): string => Object.entries(NAMES).find(([, x]) => x === n)![0]; S.id = ""; S.view = k === "homes" ? "homes" : k === "cool_box" ? "box" : k === "team" ? "team" : "today";
+    GATE.goAfterPin(() => { if (k === "for_you") S.online = true; seed(); fresh(); const p = (n: string): string => Object.entries(NAMES).find(([, x]) => x === n)![0]; S.id = ""; S.view = k === "homes" ? "homes" : k === "cool_box" ? "box" : k === "team" ? "team" : k === "for_you" ? "tasks" : "today";
       if (k === "home") { S.view = "home"; S.id = H.homes("ada").find((h) => h.people.includes(p("Alma")))!.home; } if (k === "person" || k === "danger" || k === "sent_to_clinic") { S.view = "one"; S.id = p(k === "person" ? "Omar" : "Sam"); }
       if (k === "danger" || k === "sent_to_clinic") { H.check("ada", S.id, { wake: true, breath: false, feed: true, fits: false }); if (k !== "danger") H.send("ada", S.id, t("hv_place")); }
       tell(); draw(); }); draw(); });   // never skips the PIN (owner, 2026-11-26)
@@ -242,7 +254,7 @@ function main(): void {
   const typed = (e: Event): void => { const el = e.target as HTMLInputElement; if (e.type === "input" && DSH.input(el)) return; const k = el.dataset?.["field"]; if (k) S.f[k] = e.type === "input" && el.tagName === "INPUT" ? el.value.slice(0, 300) : el.value; };
   document.addEventListener("input", typed); document.addEventListener("change", typed);
   $("#panel").addEventListener("change", (e) => { const c = e.target as HTMLSelectElement & HTMLInputElement; if (c.dataset["kit"]?.startsWith("hw:")) { HW.set(c.dataset["kit"].slice(3), c.value); draw(); return; } if (DEV.change(c)) { panel(); draw(); return; } if (panelChange(e.target as HTMLSelectElement, S, DATA)) panel(); if (c.dataset["ctl"] === "turn") turnNow(); draw(); });
-  window.setInterval(() => { S.ticks += 1; LOG.tick(S.online, false, S.ticks, () => undefined); const el = document.getElementById("log"); if (el && S.ticks % 3 === 0) el.innerHTML = LOG.html(esc, chip, t("no_events")); if (GATE.tick()) draw(); }, 400);
+  window.setInterval(() => { S.ticks += 1; LOG.tick(S.online, false, S.ticks, () => undefined); TODO.tick(Date.now()); const el = document.getElementById("log"); if (el && S.ticks % 3 === 0) el.innerHTML = LOG.html(esc, chip, t("no_events")); if (GATE.tick()) draw(); }, 400);
   new DeviceKeyboard(() => document.getElementById("screen"), (k) => t(k), () => DM.touch());
   REFIT = fitRig($("#rig"), 400); turnNow();
 }

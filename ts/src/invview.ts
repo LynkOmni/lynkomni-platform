@@ -27,7 +27,7 @@ const WAYS: readonly IvWay[] = ["cash", "bank", "card", "mobile"];
 /** A whole minor amount shown with its currency's own decimals (never a float). */
 export function ivMoney(minor: number, cur: string): string {
   const d = INV_DECIMALS[cur] ?? 2, per = 10 ** d, w = Math.trunc(minor / per), f = Math.abs(minor % per), sign = minor < 0 && w === 0 ? "-" : "";
-  return `${sign}${w.toLocaleString("en").replace(/,/g, " ")}${d ? `.${String(f).padStart(d, "0")}` : ""} ${cur}`;
+  return `${sign}${(w || 0).toLocaleString("en").replace(/,/g, " ")}${d ? `.${String(f).padStart(d, "0")}` : ""} ${cur}`;
 }
 /** A typed rate "1 unit of cur = x base" as a fraction of minor units: base minor = cur minor x num / den. */
 export function ivRate(text: string, cur: string, base: string, source: string): Rate | null {

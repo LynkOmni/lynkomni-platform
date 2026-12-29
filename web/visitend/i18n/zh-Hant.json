@@ -1,0 +1,19 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "zh-Hant",
+ "native": "繁體中文",
+ "source_sha256": "56736ee8cba6a71649e179c1a01144125432b8b6c70a0097e807ff2794287939",
+ "texts": {
+  "ve_clear": "如果沒有回應，本次使用將結束，您輸入的全部內容將被清除。",
+  "ve_end": "結束本次使用",
+  "ve_left": "剩餘秒數",
+  "ve_more": "給我更多時間",
+  "ve_press": "按 OK 開始",
+  "ve_still": "您還在嗎？",
+  "ve_touch": "觸碰螢幕開始",
+  "ve_welcome": "歡迎光臨",
+  "ve_yes": "是的，繼續"
+ }
+}

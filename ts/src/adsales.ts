@@ -76,8 +76,8 @@ export function adSpent(a: AdPlan, days: Record<string, readonly [number, number
 }
 
 /** Whether an approved advert may be handed out now; the day's budget opens evenly, a little ahead. */
-export function adMayShow(a: AdPlan, at: number, today: number, soFar: number): boolean {
-  const day = asCut(at, AS_DAY), minute = at - day * AS_DAY;
+export function adMayShow(a: AdPlan, at: number, today: number, soFar: number, local?: number): boolean {
+  const utc = asCut(at, AS_DAY), minute = at - utc * AS_DAY, day = local ?? utc;      // the first and last day by the clock where the screen stands
   if (day < a.start || day > a.end) return false;
   return a.how === "month" || (soFar < a.total * 1000 && today < asCut(a.day * 1000 * Math.min(AS_DAY, minute + AS_R.pacing.ahead_minutes), AS_DAY));
 }
@@ -199,5 +199,5 @@ export class AdSalesDesk {
     return "";
   }
   held(org: string, at: number): boolean { return this.docs.some((d) => d.org === org && d.kind === "invoice" && d.paid === null && at >= d.due! + AS_R.invoice.hold_days * AS_DAY); }
-  running(i: string, at: number, today: number, soFar: number): boolean { const a = this.ads.get(i)!; return a.state === "approved" && adMayShow(a, at, today, soFar) && !this.held(a.advertiser, at); }
+  running(i: string, at: number, today: number, soFar: number, local?: number): boolean { const a = this.ads.get(i)!; return a.state === "approved" && adMayShow(a, at, today, soFar, local) && !this.held(a.advertiser, at); }
 }

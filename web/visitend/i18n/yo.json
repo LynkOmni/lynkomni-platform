@@ -1,0 +1,19 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "yo",
+ "native": "Yorùbá",
+ "source_sha256": "56736ee8cba6a71649e179c1a01144125432b8b6c70a0097e807ff2794287939",
+ "texts": {
+  "ve_clear": "Bí ẹ kò bá dáhùn, àbẹ̀wò yìí yóò parí, gbogbo ohun tí ẹ tẹ̀ yóò sì parẹ́.",
+  "ve_end": "Parí àbẹ̀wò mi",
+  "ve_left": "Ìṣẹ́jú àáyá tó kù",
+  "ve_more": "Fún mi ní àkókò sí i",
+  "ve_press": "Ẹ tẹ OK láti bẹ̀rẹ̀",
+  "ve_still": "Ṣé ẹ ṣì wà níbí?",
+  "ve_touch": "Ẹ fọwọ́ kan ojú ẹ̀rọ láti bẹ̀rẹ̀",
+  "ve_welcome": "Ẹ káàbọ̀",
+  "ve_yes": "Bẹ́ẹ̀ ni, tẹ̀síwájú"
+ }
+}

@@ -10,7 +10,8 @@ import { ASSIST, CAN_MANAGE, CARD_FORM, CARD_GROUP_NAMES, CARD_TIER_WORD, CARD_W
 import { afterWrong, pinPad, pinProblem } from "./signin.js";
 import { PIN_RULE } from "./parts.generated.js";
 import { noticeHtml } from "./errorbox.js";
-import { banner, priorityOf } from "./notify.js";
+import { banner } from "./notify.js";
+import { bannerNow } from "./notice.js";
 import type { Line } from "./notify.js";
 import { buildPack, decide } from "./assist.js";
 import type { Ask, Decision, Entry as KEntry } from "./assist.js";
@@ -219,10 +220,11 @@ export function decideOffline(actionId: string, ask: Ask, online: boolean): Offl
 export const NEVER_INSIDE = ["payment", "cash_count", "void", "signature"] as const;
 export const assistAllowedOn = (screen: string): boolean => !(NEVER_INSIDE as readonly string[]).includes(screen);
 
-/** Banners on a device screen: high and critical lines not yet acknowledged, newest first, at most two. */
-export function deviceBanners(lines: Line[], t: T, icon: Icon): string {
-  const shown = lines.filter((l) => !l.acknowledged && !l.read && (priorityOf(l.kind) === "critical" || priorityOf(l.kind) === "high")).sort((a, b) => b.at - a.at).slice(0, 2);
-  return shown.length ? `<div class="dk-banners">${shown.map((l) => banner(l, t, icon)).join("")}</div>` : "";
+/** The banner on a device screen (NOTICE): of the high and critical lines nobody has answered, the one the controller picks, danger
+ *  first; never two at once, and during a protected step only danger and security. The bell counts the rest. */
+export function deviceBanners(lines: Line[], t: T, icon: Icon, screen: string | null = null): string {
+  const now = bannerNow(lines.filter((l) => !l.acknowledged && !l.read), { screen });
+  return now ? `<div class="dk-banners">${banner(now, t, icon)}</div>` : "";
 }
 /** The device's own bell while offline: one line per kind and record, a count when it repeats. */
 export function raiseLocal(lines: Line[], kind: string, title: string, at: number, record?: string): Line[] {

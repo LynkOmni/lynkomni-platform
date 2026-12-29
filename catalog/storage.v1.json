@@ -333,6 +333,21 @@
    "status": "in_use"
   },
   {
+   "id": "eye_money",
+   "place": "local_storage",
+   "key": "lynk.eye",
+   "kind": "your_choice",
+   "owner": "ts/src/eye.ts",
+   "keep": "until_cleared",
+   "max_bytes": 512,
+   "cleared": "clear_my_settings",
+   "synced": false,
+   "hosts": [
+    "*"
+   ],
+   "status": "in_use"
+  },
+  {
    "id": "menu_pins",
    "place": "local_storage",
    "key": "lynkomni.menu.pins.v1",
@@ -434,6 +449,127 @@
    "synced": false,
    "hosts": [
     "account.lynkomni.com",
+    "app.lynkomni.com"
+   ],
+   "status": "in_use"
+  },
+  {
+   "id": "notice_choices",
+   "place": "local_storage",
+   "key": "lynkomni.notice.v1",
+   "kind": "your_choice",
+   "owner": "ts/src/noticeinstall.ts",
+   "keep": "until_cleared",
+   "max_bytes": 2048,
+   "cleared": "clear_my_settings",
+   "synced": false,
+   "hosts": [
+    "*"
+   ],
+   "status": "in_use"
+  },
+  {
+   "id": "coming",
+   "place": "local_storage",
+   "key": "lynkomni.coming.v1",
+   "kind": "essential",
+   "owner": "ts/src/noticekept.ts",
+   "keep": "until_sent",
+   "max_bytes": 32768,
+   "cleared": "sent_or_thrown_away",
+   "synced": false,
+   "hosts": [
+    "app.lynkomni.com",
+    "account.lynkomni.com"
+   ],
+   "status": "in_use"
+  },
+  {
+   "id": "sound_picks",
+   "place": "local_storage",
+   "key": "lynkomni.soundpicks.v1",
+   "kind": "your_choice",
+   "owner": "ts/src/soundplay.ts",
+   "keep": "until_cleared",
+   "max_bytes": 6144,
+   "cleared": "clear_my_settings",
+   "synced": false,
+   "hosts": [
+    "*"
+   ],
+   "status": "in_use"
+  },
+  {
+   "id": "sound_files",
+   "place": "indexed_db",
+   "key": "lynkomni-sounds",
+   "kind": "your_choice",
+   "owner": "ts/src/soundplay.ts",
+   "keep": "until_cleared",
+   "max_bytes": 62914560,
+   "cleared": "clear_my_settings",
+   "synced": false,
+   "hosts": [
+    "*"
+   ],
+   "status": "in_use"
+  },
+  {
+   "id": "ad_places",
+   "place": "local_storage",
+   "key": "lynkomni.ads.places.v1",
+   "kind": "your_choice",
+   "owner": "ts/src/adoutview.ts",
+   "keep": "until_cleared",
+   "max_bytes": 16384,
+   "cleared": "clear_my_settings",
+   "synced": false,
+   "hosts": [
+    "app.lynkomni.com"
+   ],
+   "status": "in_use"
+  },
+  {
+   "id": "desk_waiting",
+   "place": "local_storage",
+   "key": "lynkomni.desk.v1.*",
+   "kind": "essential",
+   "owner": "ts/src/deskcloud.ts",
+   "keep": "until_accepted",
+   "max_bytes": 2097152,
+   "cleared": "accepted_by_cloud",
+   "synced": false,
+   "hosts": [
+    "app.lynkomni.com"
+   ],
+   "status": "in_use"
+  },
+  {
+   "id": "layouts_waiting",
+   "place": "local_storage",
+   "key": "lynkomni.layouts.v1.*",
+   "kind": "essential",
+   "owner": "ts/src/layoutcloud.ts",
+   "keep": "until_accepted",
+   "max_bytes": 2097152,
+   "cleared": "accepted_by_cloud",
+   "synced": false,
+   "hosts": [
+    "app.lynkomni.com"
+   ],
+   "status": "in_use"
+  },
+  {
+   "id": "layout_films",
+   "place": "local_storage",
+   "key": "lynkomni.layouts.films.v1",
+   "kind": "your_choice",
+   "owner": "ts/src/planview.ts",
+   "keep": "until_cleared",
+   "max_bytes": 8,
+   "cleared": "clear_my_settings",
+   "synced": false,
+   "hosts": [
     "app.lynkomni.com"
    ],
    "status": "in_use"

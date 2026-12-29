@@ -6,6 +6,7 @@ import { deviceTrail, type ScreenTrail } from "../../../ts/src/history.js";
 import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
 import { DeviceMode, wireDevice } from "../../../ts/src/devicemode.js";
 import type { UserState } from "../../../ts/src/pos.js";
+import { alertNoteHtml } from "../../../ts/src/alertcard.js";
 import { noticeHtml, wireNotices } from "../../../ts/src/errorbox.js";
 import { nextDeliveryStep } from "../../../ts/src/restaurant.js";
 import type { DeliveryState } from "../../../ts/src/restaurant.js";
@@ -48,7 +49,7 @@ function shiftBar(): string {
 }
 function sosView(): string {
   if (RX.sos === "confirm") return `<div class="sos" role="alertdialog" aria-labelledby="sosQ"><p id="sosQ"><strong>${esc(t("sos_confirm"))}</strong></p><button class="primary" data-act="sos:send">${esc(t("sos_send"))}</button><button class="secondary" data-act="sos:cancel">${esc(t("sos_cancel"))}</button></div>`;
-  if (RX.sos === "sent") return noticeHtml(t, { level: "warning", text: t("sos_sent") });
+  if (RX.sos === "sent") return alertNoteHtml(t, { word: "sos", text: t("sos_sent") });
   return `<button class="secondary sosbtn" data-act="sos:ask">${icon("ui-warning")}${esc(t("sos"))}</button>`;
 }
 const S: PanelState & { jobs: Job[]; open: string; typed: string; msg: string; ticks: number; share: boolean; trip: number } = { online: true, fail: false, type: "shop", tier: "plus", country: "", realUser: false, practice: false, dark: false, lang: "en", jobs: [], open: "", typed: "", msg: "", ticks: 0, share: false, trip: 0 };
@@ -87,7 +88,7 @@ function list(): string {
   // designed states (41 B): changes waiting for the connection, and nothing left to deliver
   const waiting = !S.online && LOG.pending().count ? designedState("sync_pending", t, DATA.statePictures, S.dark, null) : "";
   const done = S.jobs.every((j) => j.state === "delivered") ? designedState("success", t, DATA.statePictures, S.dark, null) : "";
-  return `${batteryNote()}${shiftBar()}${waiting}${done}<h2>${esc(t("deliveries"))}</h2><ul class="jobs">${S.jobs.map((j) => `<li><button data-act="open:${j.id}"><strong>${esc(t("order", { n: j.order }))}</strong><span>${esc(t(j.area))}</span><span class="st st-${j.state}">${esc(stateWord(j.state))}</span>${icon("ui-chevron-right")}</button></li>`).join("")}</ul><p class="note">${esc(t("proof_photo"))}</p>${appShortFooter(C)}`;
+  return `${RX.sos ? sosView() : ""}${batteryNote()}${shiftBar()}${RX.sos ? "" : sosView()}${waiting}${done}<h2>${esc(t("deliveries"))}</h2><ul class="jobs">${S.jobs.map((j) => `<li><button data-act="open:${j.id}"><strong>${esc(t("order", { n: j.order }))}</strong><span>${esc(t(j.area))}</span><span class="st st-${j.state}">${esc(stateWord(j.state))}</span>${icon("ui-chevron-right")}</button></li>`).join("")}</ul><p class="note">${esc(t("proof_photo"))}</p>${appShortFooter(C)}`;
 }
 /** The job as the shared tracking engine sees it (the same steps the shop and the customer see). Trip progress is shared only
  *  while the rider has switched it on for this trip: a share of the way and the arrival time, never a position. */
@@ -185,10 +186,10 @@ function panel(): void {
     + (RK.device === "car-screen" ? `<label><input type="checkbox" data-ctl="moving"${RK.moving ? " checked" : ""}> <span>${esc(t("rk_moving"))}</span></label>` : "")
     + (RK.device === "rider-phone" ? DEV.control() : "");
   $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
-  stateButtons($("#stateButtons"), ["lock_screen", "duress", "list", "pickup", "deliver", "delivered", "wrong"], (k) => {
+  stateButtons($("#stateButtons"), ["lock_screen", "duress", "list", "pickup", "deliver", "delivered", "wrong", "sos"], (k) => {
     if (k === "lock_screen") { GATE.lockNow(); S.open = ""; draw(); return; }
     if (k === "duress") { GATE.lockNow(); S.open = ""; draw(); return; }   // type the sample duress PIN shown on the lock
-    GATE.goAfterPin(() => { seed(); const j = S.jobs[0]!; S.open = k === "list" ? "" : j.id; S.msg = "";
+    GATE.goAfterPin(() => { seed(); const j = S.jobs[0]!; S.open = k === "list" || k === "sos" ? "" : j.id; S.msg = ""; RX.sos = k === "sos" ? "sent" : "";
       if (k === "deliver" || k === "delivered" || k === "wrong") j.state = "picked_up"; if (k === "delivered") { j.state = "delivered"; } if (k === "wrong") { S.typed = "000000"; S.msg = t("wrong_code"); } draw(); }); draw(); });   // never skips the PIN (owner, 2026-11-26)
 }
 function main(): void {

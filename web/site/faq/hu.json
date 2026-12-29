@@ -93,6 +93,22 @@
   },
   {
    "@type": "Question",
+   "name": "Megérkeznek az értesítések erre az eszközre?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Nem jött semmi? Nézze meg az eszköz beállításaiban az értesítéseket, a fókusz módot és az akkumulátorkímélést."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Válassza ki a hangjait",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A LynkOmni ennek az eszköznek a saját hangjait használja. Válasszon hangot minden csoporthoz, és alakítsa tetszése szerint. A hangjai ezen az eszközön maradnak."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Honnan tudom, hogy egy szolgáltatásnak gondja van?",
    "acceptedAnswer": {
     "@type": "Answer",
@@ -137,6 +153,22 @@
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "Kezdés előtt döntse el, mennyi pénzt és időt engedhet meg magának elveszíteni, és álljon meg, ha eléri."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Hogyan készítek elrendezést ülésekből és asztalokból?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Válassza ki, mire való, vegyen egy kész elrendezést, és módosítsa, amit szeretne."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Mennyibe kerül nekem egy elrendezés?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A készítés és a mentés ingyenes. Az eladó fizet a LynkOmninak, soha nem az, aki az elrendezést készíti."
    }
   },
   {

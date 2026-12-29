@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "6e72271cd25d3d5be1072117cd7dde6cfedcac176ed46125e23ec4a25e15d096",
+ "source_sha256": "b315ecdc928b5bd6af68af7eda5c02c71b395c9ae51d0bfde96fae8fca4403b8",
  "texts": {
   "fd_add_item": "Kwanza weka bidhaa kwenye kikapu.",
   "fd_ask_manager": "Meneja au mmiliki anaweza kusaidia.",
@@ -24,6 +24,9 @@
   "fd_enter_cash": "Andika kiasi chote mteja alichotoa.",
   "fd_error": "Hitilafu",
   "fd_example": "Mfano: {sample}",
+  "fd_eye_caps": "Herufi kubwa zimewashwa.",
+  "fd_eye_hide": "Ficha",
+  "fd_eye_show": "Onyesha",
   "fd_find": "Tafuta",
   "fd_find_none": "Hakuna kinacholingana. Jaribu herufi chache.",
   "fd_go_online": "Unganisha kwenye intaneti, kisha ujaribu tena.",

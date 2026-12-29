@@ -51,3 +51,4 @@
 .kamounts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .kamounts .kchoice { justify-content: center; }
 .kscreen[dir="rtl"] .kback .ic svg { transform: scaleX(-1); }   /* Back points the way the language reads */
 .kwait { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; min-block-size: 48px; }
+.kbody:has(> .ve-ask), .kbody:has(> .ve-welcome) { display: flex; flex-direction: column; }

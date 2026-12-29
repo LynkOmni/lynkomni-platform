@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """Tries LynkRian Crux on a real open model running on this computer, with the hard questions of tools/assist/crux_tasks.v1.json, and
 writes a report. A plain ask of the same model (no checks) runs beside it, to show what Crux adds.
-  python3 tools/assist/crux_try.py PORT MODEL REPORT.json [SET]"""
+  python3 tools/assist/crux_try.py PORT MODEL REPORT.json [SET] [SECOND_PORT]   (SECOND_PORT: another maker's model, for the careful tries)"""
 import json, os, sys, time
 from fractions import Fraction
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, ROOT)
 from core import rian as R  # noqa: E402
-from services.rian_runner import LocalModel  # noqa: E402
+from services.rian_runner import LocalModel, Pair  # noqa: E402
 
 
 def same(want, got):
@@ -22,6 +22,9 @@ def judge(task, ans):
     words = [e for e in task["expect"] if e and not e.replace(".", "").isdigit()]
     if task["expect"] == [None]:
         return "wrong" if any(a["outcome"] == "answered" for a in ans["asks"]) else "right"
+    if len(ans["asks"]) == len(task["expect"]) > 1:                          # one entry for each thing asked, in the same order
+        each = [judge({"expect": [e], "decimal": task.get("decimal", ".")}, {"asks": [a]}) for e, a in zip(task["expect"], ans["asks"])]
+        return "wrong" if "wrong" in each else "unsure" if "unsure" in each else "right"
     found = set()
     for a in ans["asks"]:
         if a["outcome"] != "answered":
@@ -51,13 +54,26 @@ def plain_right(task, text):
     return ("not in" in text.lower()) if task["expect"] == [None] else v is not None and same(figures[0], v)
 
 
-def main(port, name, path, only=None):
+def main(port, name, path, only=None, second=None):
     with open(os.path.join(ROOT, "tools", "assist", "crux_tasks.v1.json"), encoding="utf-8") as f:
-        tasks = [t for t in json.load(f)["tasks"] if only in (None, t["set"])]
+        name_of, _, share = (only or "").partition("-")                          # ninth-1of2: the first half of a set, for a machine that stops early
+        tasks = [t for t in json.load(f)["tasks"] if not only or t["set"] == name_of]
+        if share:
+            k, n = map(int, share.split("of"))
+            tasks = tasks[k - 1::n]
     rows = []
     for t in tasks:
-        model = LocalModel(int(port))
-        job = R.start(t["question"], t["docs"], "free_test_machine", decimal=t.get("decimal", "."), testing=True)
+        model = first = LocalModel(int(port))
+        if second:
+            model = Pair(first, LocalModel(int(second)))
+        job = R.start(t["question"], t["docs"], "free_test_machine", decimal=t.get("decimal"), testing=True)
+        said, bare = [], model
+        def model(p):  # the sums and what changes hands, for whoever reads the log
+            r = bare(p)
+            if p["kind"] in ("sum", "side", "side_shop", "rest", "choose"):
+                j = R._json(r)
+                said.append(f"{p['kind']}: " + (str(j.get("sum") or j.get("missing") or r[-120:]) if p["kind"] in ("sum", "rest", "choose") else f"{j.get('gives')} > {j.get('gets')}"))
+            return r
         t0 = time.time()
         R.run(job, model)
         ans = R.answer(job)
@@ -68,13 +84,14 @@ def main(port, name, path, only=None):
         verdict = judge(t, ans)
         for a in ans["asks"]:
             a.pop("exact", None)
-        secs, tok = round(time.time() - t0), dict(model.tokens)
-        p = plain(model, t)
+        secs, tok = round(time.time() - t0), dict(bare.tokens)
+        p = plain(first, t)
         rows.append({"id": t["id"], "verdict": verdict, "seconds": secs, "tokens": tok, "answer": ans, "facts": job["facts"], "plain": p, "plain_right": plain_right(t, p), "tries": [[x["key"] for x in a["tries"]] for a in job["asks"]]})
         print(t["id"], verdict, secs, "s", tok, "| plain:", plain_right(t, p), p[:100].replace("\n", " "), flush=True)
         for a in ans["asks"]:
-            print("   ", {k: a.get(k) for k in ("ask", "outcome", "value", "sum", "quote", "agreed", "tries")}, flush=True)
+            print("   ", {k: a.get(k) for k in ("ask", "outcome", "value", "unit", "sum", "quote", "agreed", "tries")}, flush=True)
         print("    figures:", [(f["value"], f["name"], f["passage"]) for f in job["facts"]], "tries:", rows[-1]["tries"], flush=True)
+        print("    said:", said, flush=True)
     for part in sorted({t["set"] for t in tasks}):
         ids = {t["id"] for t in tasks if t["set"] == part}
         print("SET", part, {v: sum(r["verdict"] == v for r in rows if r["id"] in ids) for v in ("right", "unsure", "wrong")}, "plain right", sum(bool(r["plain_right"]) for r in rows if r["id"] in ids))
@@ -85,6 +102,6 @@ def main(port, name, path, only=None):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) not in (4, 5):
+    if len(sys.argv) not in (4, 5, 6):
         sys.exit(__doc__)
     main(*sys.argv[1:])

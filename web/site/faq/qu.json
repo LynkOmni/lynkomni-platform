@@ -93,6 +93,22 @@
   },
   {
    "@type": "Question",
+   "name": "Willaykuna kay dispositivoman chayamunchu?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Mana imapas hamurqanchu? Dispositivop allichayninkunapi willaykunata, yuyay huñuy modota, bateria waqaychaytapas qhaway."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Uyariykunaykita akllay",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkOmni kay dispositivop uyariyninkunata llamk'achin. Sapa huñupaq huk uyariyta akllay, munasqaykiman hina t'ikray. Uyariyniykikuna kay dispositivopi qhipanku."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "¿Imaynatataq yachasaq huk servicio sasachakuyniyuq kasqanta?",
    "acceptedAnswer": {
     "@type": "Answer",
@@ -137,6 +153,22 @@
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "Manaraq qallarispa akllay hayka qullqita, hayka pachatapas chinkachiyta atisqaykita, chayman chayaspataq sayay."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Imaynatam tiyanakunapa mesakunapa planonta ruwani?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Imapaq kasqanta akllay, ruwasqa planota hapiy, munasqaykitataq tikray."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Haykatam huk plano gastachiwan?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ruway waqaychaypas mana pagayuqmi. Rantikuqmi LynkOmniman pagan, manam plano ruwaqchu."
    }
   },
   {

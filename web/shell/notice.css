@@ -1,0 +1,47 @@
+/* NOTICE (owner 2026-12-25): the device's own top bar and locked screen on every emulator, and the notification cards of the account
+   and the website. Tokens only; logical CSS; every button is at least the touch target; long words wrap. */
+.nx-over { position: absolute; inset: 0; z-index: 400; display: flex; flex-direction: column; gap: 10px; padding: 12px; box-sizing: border-box; overflow: auto; color: var(--text-primary); background: var(--bg-subtle); }
+.nx-locked { background: var(--bg-surface); }
+.nx-clock { margin: 4vh 0 8px; text-align: center; font: 700 40px/1.1 var(--font-heading); }
+.nx-list { display: grid; gap: 8px; margin: 0 auto; padding: 0; list-style: none; inline-size: min(100%, 34rem); }
+.nx-note { display: flex; gap: 10px; padding: 10px 12px; border: 1px solid var(--border-subtle); border-radius: var(--radius-card); background: var(--bg-surface); }
+.nx-locked .nx-note { background: var(--bg-subtle); }
+.nx-note.p-critical { border-inline-start: 4px solid var(--status-danger-border); }
+.nx-ic { display: inline-grid; place-items: center; flex: none; inline-size: 32px; block-size: 32px; border-radius: var(--radius-pill); background: var(--brand-subtle); color: var(--brand-ink); }
+.nx-ic svg { inline-size: 18px; block-size: 18px; }
+.nx-text { flex: 1; min-inline-size: 0; display: grid; gap: 4px; }
+.nx-text p { margin: 0; overflow-wrap: anywhere; }
+.nx-head { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; }
+.nx-title { font-weight: 600; }
+.nx-small, .nx-more { margin: 0; font-size: 13px; text-align: center; overflow-wrap: anywhere; }
+.nx-text .nx-small { text-align: start; }
+.nx-acts { display: flex; flex-wrap: wrap; gap: 6px; }
+.nx-btn { min-block-size: var(--touch-target); min-inline-size: var(--touch-target); padding: 6px 14px; border: 1px solid var(--border-strong); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); font: 600 14px/1.3 var(--font-body); cursor: pointer; overflow-wrap: anywhere; }
+.nx-btn.primary { border-color: var(--brand-primary); background: var(--brand-primary); color: var(--on-brand); }
+.nx-btn[aria-pressed="true"] { border-color: var(--brand-primary); background: var(--brand-subtle); color: var(--brand-ink); }
+.nx-btn:focus-visible { outline: 3px solid var(--brand-primary); outline-offset: 2px; }
+.nx-back { margin: auto auto 0; }
+.nx-live { display: grid; gap: 4px; }
+.nx-live progress { inline-size: 100%; block-size: 8px; accent-color: var(--brand-primary); }
+.nx-card { display: grid; gap: 10px; min-inline-size: 0; }
+.nx-card h2, .nx-card h3 { margin: 0; overflow-wrap: anywhere; }
+.nx-card p { margin: 0; overflow-wrap: anywhere; }
+.nx-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.nx-checks { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.nx-checks li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 12px; padding: 8px 0; border-block-end: 1px solid var(--border-subtle); }
+.nx-checks span { flex: 1 1 10rem; min-inline-size: 0; overflow-wrap: anywhere; }
+.nx-checks strong { font-weight: 600; }
+.nx-steps { display: grid; gap: 6px; margin: 0; padding-inline-start: 1.4em; }
+.nx-qr { inline-size: 160px; max-inline-size: 100%; }
+.nx-field { display: grid; gap: 4px; font-weight: 600; }
+.nx-field input, .nx-field select { min-block-size: 48px; padding: 0 12px; border: 1px solid var(--border-strong); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); font: 400 16px/1.3 var(--font-body); }
+.nx-preview { display: grid; gap: 10px; container-type: inline-size; }
+.nx-preview h3 { margin: 0; }
+.nx-preview ul { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; align-items: start; }
+@container (min-width: 560px) { .nx-preview ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.nx-seen { display: grid; gap: 6px; min-inline-size: 0; }
+.nx-seen > strong { font-weight: 600; }
+.nx-paper { display: grid; gap: 2px; padding: 12px; border: 1px solid var(--border-subtle); border-radius: var(--radius-card); background: var(--bg-surface); color: var(--text-primary); }
+.nx-paper > * { min-inline-size: 0; overflow-wrap: anywhere; }
+.nx-from { font-weight: 600; }
+.nx-on-watch .nx-paper { max-inline-size: 180px; }

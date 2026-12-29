@@ -53,8 +53,8 @@ const FOCUSABLE = "button:not([disabled]), a[href], input:not([disabled]), selec
  *  with nothing focused lands on the first control. Returns true when focus moved. */
 export function moveFocus(root: HTMLElement, dir: Dir, rtl = false): boolean {
   // Only controls a person can reach: never one taken out of the order (tabindex -1) or hidden from people (aria-hidden), such as
-  // the native list under LynkOmni's own drop-down, which sits exactly under its button.
-  const items = Array.from(root.querySelectorAll<HTMLElement>(FOCUSABLE)).filter((el) => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 && !el.closest("[hidden]") && el.getAttribute("tabindex") !== "-1" && !el.closest("[aria-hidden='true']"); });
+  // the native list under LynkOmni's own drop-down, which sits exactly under its button, or what lies in a closed fold.
+  const items = Array.from(root.querySelectorAll<HTMLElement>(FOCUSABLE)).filter((el) => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 && !el.closest("[hidden]") && el.checkVisibility() && el.getAttribute("tabindex") !== "-1" && !el.closest("[aria-hidden='true']"); });
   if (!items.length) return false;
   const cur = current(root);
   if (!cur || !items.includes(cur)) { items[0]!.focus(); return true; }
@@ -184,7 +184,7 @@ export function wireDevice(mode: DeviceMode, o: { t: (k: string) => string; icon
       if (mode.touch()) return false;
       if (!e.isTrusted) return false;                              // a key the screen sent itself (padPress inside an open list)
       if (e.defaultPrevented) return true;                         // the focused control used it already (an open drop-down list)
-      if ((e.target as HTMLElement | null)?.closest?.(".panel, aside")) return false;     // the emulator's own panel keeps its keys
+      const at = e.target as HTMLElement | null; if (at?.closest?.(".panel, aside") && !o.screen()?.contains(at)) return false;     // the emulator's own panel keeps its keys; an ad on the screen (an aside too) is part of the screen
       const w = keyMeaning(e.key);
       if (!w) return false;
       e.preventDefault(); press(w); return true;

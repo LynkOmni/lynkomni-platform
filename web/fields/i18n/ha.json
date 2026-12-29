@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "6e72271cd25d3d5be1072117cd7dde6cfedcac176ed46125e23ec4a25e15d096",
+ "source_sha256": "b315ecdc928b5bd6af68af7eda5c02c71b395c9ae51d0bfde96fae8fca4403b8",
  "texts": {
   "fd_add_item": "Saka kaya a kwando da farko.",
   "fd_ask_manager": "Manaja ko mai shi zai iya taimakawa.",
@@ -24,6 +24,9 @@
   "fd_enter_cash": "Rubuta cikakken adadin da abokin ciniki ya bayar.",
   "fd_error": "Kuskure",
   "fd_example": "Misali: {sample}",
+  "fd_eye_caps": "Manyan haruffa suna a kunne.",
+  "fd_eye_hide": "Ɓoye",
+  "fd_eye_show": "Nuna",
   "fd_find": "Nema",
   "fd_find_none": "Babu abin da ya dace. Gwada ƙananan haruffa.",
   "fd_go_online": "Haɗa da intanet, sannan ka sake gwadawa.",

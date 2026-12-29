@@ -19,6 +19,8 @@ export class LiveTimetable {
   /** When a teacher cannot come: "teacher:day:period". */
   away = new Set<string>();
   extra = new Map<string, { bp: number; apart: boolean }>();
+  /** The shift of a class, where a school runs in shifts (ts/src/schoolwide.ts): the same lesson number in two shifts is another time of day. */
+  shiftOf: (cls: string) => string = () => "";
   private n = 0;
   constructor(public school: LiveSchool, public days: number, public periods: number) {}
 
@@ -35,7 +37,7 @@ export class LiveTimetable {
     lessons.forEach((a, i) => {
       if (this.away.has(`${a.teacher}:${a.day}:${a.period}`)) out.push({ why: "away", a });
       const r = this.rooms.find((x) => x.id === a.room); if (!r || r.seats < this.school.roll(a.cls).length) out.push({ why: "seats", a });
-      for (const b of lessons.slice(i + 1)) if (a.day === b.day && a.period === b.period) for (const k of ["teacher", "cls", "room"] as const) if (a[k] === b[k]) out.push({ why: k === "cls" ? "class" : k, a, b });
+      for (const b of lessons.slice(i + 1)) if (a.day === b.day && a.period === b.period && this.shiftOf(a.cls) === this.shiftOf(b.cls)) for (const k of ["teacher", "cls", "room"] as const) if (a[k] === b[k]) out.push({ why: k === "cls" ? "class" : k, a, b });
     });
     return out;
   }
@@ -53,7 +55,7 @@ export class LiveTimetable {
     const at = new Map<string, number>(), put: ({ slot: number; room: string } | null)[] = work.map(() => null), sat = new Map<number, number>(), onDay = new Map<string, number[]>(), load = new Map<string, number>();
     let seed = 7, waiting = work.map((_, i) => i), best: StLesson[] = [];
     const dice = (n: number): number => { seed = (seed * 48_271) % 2_147_483_647; return seed % n; };
-    const keys = (i: number, slot: number, room: string): string[] => [`t${work[i]!.teacher}:${slot}`, `c${work[i]!.cls}:${slot}`, `r${room}:${slot}`];
+    const sh = work.map((w) => this.shiftOf(w.cls)), keys = (i: number, slot: number, room: string): string[] => [`t${work[i]!.teacher}:${sh[i]}:${slot}`, `c${work[i]!.cls}:${slot}`, `r${room}:${sh[i]}:${slot}`];
     const dayKey = (i: number, slot: number): string => `${work[i]!.cls}|${work[i]!.subject}|${Math.floor(slot / this.periods)}`, loadKey = (i: number, slot: number): string => `${work[i]!.teacher}|${Math.floor(slot / this.periods)}`;
     const seat = (i: number, slot: number, room: string): void => { for (const k of keys(i, slot, room)) at.set(k, i); put[i] = { slot, room }; onDay.set(dayKey(i, slot), [...(onDay.get(dayKey(i, slot)) ?? []), i]); load.set(loadKey(i, slot), (load.get(loadKey(i, slot)) ?? 0) + 1); };
     const lift = (i: number): void => { const { slot, room } = put[i]!; for (const k of keys(i, slot, room)) at.delete(k); put[i] = null; onDay.set(dayKey(i, slot), onDay.get(dayKey(i, slot))!.filter((x) => x !== i)); load.set(loadKey(i, slot), load.get(loadKey(i, slot))! - 1); };
@@ -62,11 +64,11 @@ export class LiveTimetable {
       const i = waiting.shift()!, w = work[i]!; let pick: { slot: number; room: string; out: number[] } | null = null, low = Infinity, same = 0;
       for (let slot = 0; slot < slots; slot++) {
         if (this.away.has(`${w.teacher}:${Math.floor(slot / this.periods)}:${slot % this.periods}`) || !w.rooms.length) continue;
-        const out = new Set<number>(); for (const k of [`t${w.teacher}:${slot}`, `c${w.cls}:${slot}`]) { const x = at.get(k); if (x !== undefined) out.add(x); }
+        const out = new Set<number>(); for (const k of [`t${w.teacher}:${sh[i]}:${slot}`, `c${w.cls}:${slot}`]) { const x = at.get(k); if (x !== undefined) out.add(x); }
         const today = (onDay.get(dayKey(i, slot)) ?? []).filter((x) => !out.has(x)); if (today.length >= w.cap) out.add(today[0]!);
         if ((load.get(loadKey(i, slot)) ?? 0) - [...out].filter((x) => work[x]!.teacher === w.teacher && loadKey(x, put[x]!.slot) === loadKey(i, slot)).length >= STT.teacher_day_max) continue;
-        const room = w.rooms.find((r) => { const x = at.get(`r${r}:${slot}`); return x === undefined || out.has(x); }) ?? w.rooms[dice(w.rooms.length)]!;
-        const inRoom = at.get(`r${room}:${slot}`); if (inRoom !== undefined) out.add(inRoom);
+        const room = w.rooms.find((r) => { const x = at.get(`r${r}:${sh[i]}:${slot}`); return x === undefined || out.has(x); }) ?? w.rooms[dice(w.rooms.length)]!;
+        const inRoom = at.get(`r${room}:${sh[i]}:${slot}`); if (inRoom !== undefined) out.add(inRoom);
         const cost = out.size * 60 + today.length * 8 + (sat.get(i * slots + slot) ?? 0) * 20 + (slot % this.periods);
         if (cost < low) { low = cost; same = 1; pick = { slot, room, out: [...out] }; } else if (cost === low && dice(++same) === 0) pick = { slot, room, out: [...out] };
       }

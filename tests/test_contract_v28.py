@@ -39,7 +39,7 @@ class ContractV28(unittest.TestCase):
 
     def test_the_frozen_lists_are_the_registers(self):
         c, x, w = load("cctv.v1.json", "catalog"), load("exchange.v1.json", "catalog"), load("chat-world.v1.json", "catalog")
-        self.assertEqual((B.CAMERA_STATES, B.ALARMS, sorted(B.LEVELS), B.OUTCOMES, B.MODES), (c["health"]["states"], c["alarm_kinds"], sorted(c["levels"]), c["alarm"]["outcomes"], c["modes"]))
+        self.assertEqual((B.CAMERA_STATES, B.ALARMS, sorted(B.LEVELS), B.OUTCOMES, B.MODES), (c["health"]["states"], [k for k in c["alarm_kinds"] if c.get("alarm_kinds_since", {}).get(k, 28) <= 28], sorted(c["levels"]), c["alarm"]["outcomes"], c["modes"]))
         self.assertEqual((B.REQUESTS, B.REQUEST_STATES), (c["requests"]["kinds"], c["requests"]["states"])); self.assertEqual(set(B.CAMERA_PLACES), set(c["places"]) - {"never"})
         self.assertEqual((B.FLAGS, B.LINK_PLACES), (x["flags"]["kinds"], w["reach"]["link_places"]))
         self.assertLessEqual(set(ids_marked(load("emulators.v1.json", "catalog"), 28)), set(B.EMULATORS)); self.assertEqual(set(ids_marked(load("tracking.v1.json", "catalog"), 28)), set(B.TRACKING_KINDS))

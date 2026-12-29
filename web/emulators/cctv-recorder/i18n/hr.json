@@ -1,0 +1,11 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "hr",
+ "native": "Hrvatski",
+ "source_sha256": "95582a247653e979b315e979b10fdcd11a75be0bc54eaee7ffcc55ddbb5cf4b1",
+ "texts": {
+  "title": "LynkCCTV: snimač"
+ }
+}

@@ -14,7 +14,7 @@ test("prices, problems, signs, costs and odd clicks", () => {
   for (const c of V.floors) assert.equal(adFloor(c.a[0], c.a[1], c.a[2]), c.out);
   for (const c of V.problems) assert.deepEqual(adProblems(c.ad, V.countries, V.today), c.out);
   for (const c of V.signs) assert.deepEqual(adSigns(c.words), c.out);
-  for (const c of V.costs) { assert.equal(adSpent(c.ad, c.days), c.spent); assert.equal(adMayShow(c.ad, c.at, c.today, c.spent), c.show); assert.equal(adAlert(c.ad, Math.floor(c.at / 1440), c.spent), c.alert); }
+  for (const c of V.costs) { assert.equal(adSpent(c.ad, c.days), c.spent); assert.equal(adMayShow(c.ad, c.at, c.today, c.spent), c.show); assert.equal(adMayShow(c.ad, c.at, c.today, c.spent, c.local), c.there); assert.equal(adAlert(c.ad, Math.floor(c.at / 1440), c.spent), c.alert); }
   for (const c of V.odd) assert.deepEqual(adOdd(c.clicks, c.views), c.out);
 });
 test("files: what is wrong, where they fit, what shows and the captions", () => {
@@ -61,6 +61,14 @@ test("a video is approved only by someone who says they watched all of it, and e
 });
 test("money paid ahead agrees with the Python reference on every step", () => {
   const v = JSON.parse(readFileSync(new URL("../../../contract/vectors/ad-prepaid.v1.json", import.meta.url), "utf8"));
-  for (const run of v.runs) { const p = new AdPurse(); for (const s of run) { const out = (p as any)[s.do](...s.a); assert.deepEqual([out ?? null, p.held, p.free(), p.left(s.used), p.low(s.used)], [s.out, s.held, s.free, s.left, s.low], s.do); } }
+  for (const run of v.runs) { const p = new AdPurse(); for (const s of run) { const out = (p as any)[s.do](...s.a); assert.deepEqual([out ?? null, p.held, p.free(), p.left(s.used), p.low(s.used), p.owed(s.used)], [s.out, s.held, s.free, s.left, s.low, s.owed], s.do); } }
   for (const [c, g, n] of v.fee) assert.deepEqual([adGross(c, true), adNet(c, true)], [g, n]);
+});
+
+test("a link that opens another page: both addresses as plain text, a reason to stop it, and one decision for each ad", () => {
+  const T = (k: string): string => k, L: any = { t: T, esc: (s: string) => s, lang: "en", money: String, day: String, when: String, name: String, country: String, language: String }, D: any = { desk: new AdSalesDesk({}), odd: [], links: [{ campaign: "o1", advertiser: "a", text: "Beds", was: "beds.example/x", now: "prizes.example/win" }, { campaign: "o2", advertiser: "b", text: "Bread", was: "p", now: "q" }] }, v = newAsvView(), log: unknown[] = [];
+  const act = (a: string, on = true, role = "ads_reviewer"): boolean => adSalesAct(D, v, T, "ola", role, on, 0, a, (x, p) => log.push([x, p]));
+  const h = adSalesHtml(D, L, v, "ola", "ads_reviewer", 0); assert.match(h, /prizes\.example\/win/); assert.doesNotMatch(h, /href/);
+  assert.equal(act("asv:link_stop:o1", true, "helper"), false); act("asv:link_stop:o1", false); assert.equal(v.msg!.text, "offline"); act("asv:link_stop:o1"); assert.equal(v.msg!.text, "aw_need"); assert.equal(D.links.length, 2);
+  adSalesInput(v, "asv:link", "A prize page"); act("asv:link_stop:o1"); act("asv:link_ok:o2"); assert.deepEqual(log, [["adreach.link_looked", { campaign: "o1", ok: false }], ["adreach.link_looked", { campaign: "o2", ok: true }]]); assert.doesNotMatch(adSalesHtml(D, L, v, "ola", "ads_reviewer", 0), /asv_link/);
 });

@@ -1,0 +1,24 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "ha",
+ "native": "Hausa",
+ "source_sha256": "a8043da7ec38a274b1b8e1acdf01bd75b52eccd013d34da276717707547813e0",
+ "texts": {
+  "kt_another": "Nemi wata lamba",
+  "kt_box": "Lambar da ke kan rasit ko tikitinka",
+  "kt_go": "Nuna",
+  "kt_how": "Riƙe lambar a gaban na'urar karatu, ko ka rubuta lambar da ke ƙasanta.",
+  "kt_how_type": "Rubuta lambar da ke ƙasan code ɗin.",
+  "kt_none": "Ba mu sami wannan lambar ba.",
+  "kt_none_how": "Duba ta ka sake rubutawa, ko ka tambayi ma'aikaci.",
+  "kt_offline": "Wannan binciken yana buƙatar intanet.",
+  "kt_offline_how": "Sake gwadawa bayan ɗan lokaci, ko ka tambayi ma'aikaci.",
+  "kt_phone": "Wannan code yana buɗewa a wayarka.",
+  "kt_phone_how": "Yi masa sikanin da kyamarar wayarka.",
+  "kt_private": "Matakai kaɗai ake nunawa a nan, ba suna ko adireshi ba.",
+  "kt_sub": "Oda, kai kaya ko tikiti",
+  "kt_title": "Bibiyar oda"
+ }
+}

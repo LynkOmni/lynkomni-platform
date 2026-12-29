@@ -1,0 +1,23 @@
+{
+ "note": "One form of a search word and why a word cannot be followed. Written by hand; ts/test/query_setup.test.ts and tests/test_query_keep.py must both give these answers.",
+ "words": [
+  ["  Fresh   Bread ", "fresh bread", null],
+  ["\"rye bread\"", "rye bread", null],
+  ["C++", "c++", null],
+  ["100%", "100%", null],
+  ["CAFÉ", "café", null],
+  ["ＢＲＥＡＤ", "bread", null],
+  ["خبز طازج", "خبز طازج", null],
+  ["ताज़ी रोटी", "ताज़ी रोटी", null],
+  ["パン 屋", "パン 屋", null],
+  ["İstanbul ekmek", "i̇stanbul ekmek", null],
+  ["ΟΔΟΣ", "οδος", null],
+  ["bread!", "bread", null],
+  ["", "", "empty"],
+  ["???", "", "no_letters"],
+  ["ama@bread.example", null, "private"],
+  ["+250 788 000 000", null, "private"],
+  ["www.bread.example", null, "an_address"],
+  ["a b c d e f g h i j k", null, "too_many_words"]
+ ]
+}

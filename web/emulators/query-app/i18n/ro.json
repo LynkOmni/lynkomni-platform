@@ -1,0 +1,32 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "ro",
+ "native": "Română",
+ "source_sha256": "9de209c9baf46f4298beb29bf7b48befdd4b80bc387c951571005517a5847a7c",
+ "texts": {
+  "of_out_csv": "Fișier CSV",
+  "of_out_docx": "Document Word",
+  "of_out_label": "Obțineți ca",
+  "of_out_pdf": "PDF",
+  "of_out_print": "Tipărire",
+  "of_out_xlsx": "Registru Excel",
+  "of_send_email_note": "E-mailul conține un link securizat către fișier, care expiră după un timp; fișierul este păstrat în LynkFiles.",
+  "of_send_file": "Fișier",
+  "of_send_how": "Cum se trimite",
+  "of_send_line_chat": "{file} în chatul cu {to}",
+  "of_send_line_email": "{file} către {to}",
+  "of_send_now": "Trimite acum",
+  "of_send_open": "Trimite",
+  "of_send_queued": "Salvat pentru trimitere. Pleacă imediat ce sunteți online.",
+  "of_send_sent": "Trimis. Apare ca acceptat când serverele LynkOmni îl primesc.",
+  "of_send_to": "Trimite către",
+  "of_send_way_chat": "Într-un chat cu un client",
+  "of_send_way_email": "Prin e-mail",
+  "of_send_why_chat": "Alegeți clientul.",
+  "of_send_why_email": "Introduceți adresa de e-mail completă, de exemplu nume@example.com.",
+  "of_send_why_file": "Alegeți un tip de fișier.",
+  "title": "Cercetare de cuvinte cheie și poziții"
+ }
+}

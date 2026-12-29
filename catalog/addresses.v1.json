@@ -322,6 +322,7 @@
   "/pos/basket",
   "/pos/betting",
   "/pos/kitchen",
+  "/pos/office",
   "/pos/payment",
   "/pos/practice",
   "/pos/receipt",
@@ -506,6 +507,8 @@
   "/external/survey/reports",
   "/external/survey/panel",
   "/external/queue/public-page",
+  "/external/gate/desk",
+  "/external/cctv/monitoring",
   "/business/emulators",
   "/pos/emulators",
   "/stock/emulators",
@@ -606,6 +609,10 @@
   "/health/open",
   "/external/business/public-page",
   "/gate/booth",
+  "/gate/control",
+  "/cctv/control",
+  "/cctv/recorder",
+  "/cctv/camera",
   "/gate/guard",
   "/health/ward",
   "/health/ward/patient",
@@ -632,7 +639,6 @@
   "/health/cover/members",
   "/health/cover/payments",
   "/health/cover/report",
-  "/external/gate/desk",
   "/gate/kiosk",
   "/school/staff",
   "/health/medicines/orders/arrived",
@@ -646,7 +652,12 @@
   "/health/supply/report",
   "/property/care",
   "/business/adverts",
-  "/external/business/adverts"
+  "/external/business/adverts",
+  "/health/calls",
+  "/assistant/chat",
+  "/external/assistant/chat",
+  "/cards/office",
+  "/health/for-you"
  ],
  "redirects": {
   "/terms": "/legal/terms",
@@ -737,7 +748,8 @@
   "/expenses",
   "/device",
   "/addresses",
-  "/keep"
+  "/keep",
+  "/essential"
  ],
  "pay_paths": [
   "/r/{LORCP}",
@@ -768,8 +780,12 @@
   "/track/shared",
   "/{username}/check",
   "/{username}/chat",
+  "/{username}/help",
+  "/{username}/help/{brand}",
   "/{username}/map",
-  "/{username}/booking"
+  "/{username}/booking",
+  "/{username}/homes",
+  "/{username}/school"
  ],
  "username_rule": {
   "format": "instagram",
@@ -919,7 +935,8 @@
    "/business/settings/work-apps",
    "/business/settings/passes",
    "/search-research",
-   "/business/adverts"
+   "/business/adverts",
+   "/assistant/chat"
   ],
   "storefront_only": [
    "/external/academy/listings",
@@ -940,7 +957,8 @@
    "/external/support",
    "/external/survey/panel",
    "/external/queue/public-page",
-   "/external/gate/desk"
+   "/external/gate/desk",
+   "/external/cctv/monitoring"
   ],
   "shared": [
    "/stock",
@@ -972,6 +990,7 @@
   ],
   "workspace_only": [
    "/pos/basket",
+   "/pos/office",
    "/pos/payment",
    "/pos/receipt",
    "/pos/betting",
@@ -1045,6 +1064,10 @@
    "/health/medicines/questions",
    "/health/open",
    "/gate/booth",
+   "/gate/control",
+   "/cctv/control",
+   "/cctv/recorder",
+   "/cctv/camera",
    "/gate/guard",
    "/health/ward",
    "/health/ward/patient",
@@ -1076,7 +1099,10 @@
    "/health/supply/arrived",
    "/health/supply/recalls",
    "/health/supply/report",
-   "/property/care"
+   "/property/care",
+   "/health/calls",
+   "/cards/office",
+   "/health/for-you"
   ],
   "public": {
    "lists": [
@@ -1100,7 +1126,11 @@
     "shop.lynkomni.com/{username}/certificates/{LODOC}",
     "shop.lynkomni.com/{username}/check",
     "shop.lynkomni.com/{username}/chat",
-    "shop.lynkomni.com/{username}/booking"
+    "shop.lynkomni.com/{username}/help",
+    "shop.lynkomni.com/{username}/help/{brand}",
+    "shop.lynkomni.com/{username}/booking",
+    "shop.lynkomni.com/{username}/homes",
+    "shop.lynkomni.com/{username}/school"
    ]
   }
  },
@@ -1144,7 +1174,10 @@
    "exchange-phone",
    "school-family",
    "booking-page",
-   "property-home"
+   "property-home",
+   "help-page",
+   "property-homes",
+   "school-page"
   ],
   "no_browser": "Every device in catalog/emulators.v1.json (shared staff devices, kiosks, customer displays, stands and boards), the button phone, the mesh relay and the virtual card never open an outside site: they show the address as text and its QR for the person's own phone (outAddressHtml), with the same words.",
   "chat": "Links typed in a chat are never opened by themselves and always go through the notice.",

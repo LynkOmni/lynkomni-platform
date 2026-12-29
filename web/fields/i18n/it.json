@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "6e72271cd25d3d5be1072117cd7dde6cfedcac176ed46125e23ec4a25e15d096",
+ "source_sha256": "b315ecdc928b5bd6af68af7eda5c02c71b395c9ae51d0bfde96fae8fca4403b8",
  "texts": {
   "fd_add_item": "Aggiunga prima un articolo al carrello.",
   "fd_ask_manager": "Un responsabile o il titolare può aiutare.",
@@ -24,6 +24,9 @@
   "fd_enter_cash": "Scriva l'importo intero dato dal cliente.",
   "fd_error": "Errore",
   "fd_example": "Esempio: {sample}",
+  "fd_eye_caps": "Il blocco maiuscole è attivo.",
+  "fd_eye_hide": "Nascondi",
+  "fd_eye_show": "Mostra",
   "fd_find": "Cerca",
   "fd_find_none": "Nessun risultato. Provi con meno lettere.",
   "fd_go_online": "Si connetta a internet, poi riprovi.",

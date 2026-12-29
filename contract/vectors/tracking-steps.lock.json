@@ -402,6 +402,16 @@
    "sent_to_partner",
    "issued",
    "rejected"
+  ],
+  "essential_purchase": [
+   "approval_needed",
+   "requested",
+   "paid",
+   "sent_to_provider",
+   "delivered",
+   "refunded",
+   "failed",
+   "cancelled"
   ]
  }
 }

@@ -1,23 +1,23 @@
 /** LynkQuery's content and next steps (improvements 57, 61 to 66, 70; tasks QRY-34 to QRY-36, QRY-38): what to do with old pages, page
- *  plans with sourced facts, copied text, worth in money, the three things to do this week, a drafted advert plan that can never pass its
+ *  plans with sourced facts, copied text, worth in money, the three things to do this week, a drafted ad plan that can never pass its
  *  budget, and moving in from another tool with every row accounted for. */
 import { QUERY_REG } from "./query.generated.js";
 import { qyFault, qyJoin, qyNorm, qyRound } from "./querywords.js";
 import type { QyFigure, QyJoined } from "./querywords.js";
 
-export interface QyOldPage { address: string; word: string; clicks: number; shows: number; sales: number; linking: number; changed_days: number; law: boolean }
+export interface QyOldPage { address: string; word: string; clicks: number; shows: number; /** null: not known. What is not known is never a reason to remove or join a page. */ sales: number | null; linking: number | null; changed_days: number | null; law: boolean }
 export type QyOldDo = "keep" | "improve" | "join" | "remove";
 /** Old pages in four groups. A page that sells, or that the law asks for, is never removed or joined away. */
 export function qyOldPages(pages: QyOldPage[]): { group: Record<QyOldDo, string[]>; into: Record<string, string> } {
-  const R = QUERY_REG.old_pages, group: Record<QyOldDo, string[]> = { keep: [], improve: [], join: [], remove: [] }, into: Record<string, string> = {}, best = new Map<string, QyOldPage>(), worth = (p: QyOldPage): number => p.sales * 1_000 + p.clicks * 10 + p.linking;
+  const R = QUERY_REG.old_pages, group: Record<QyOldDo, string[]> = { keep: [], improve: [], join: [], remove: [] }, into: Record<string, string> = {}, best = new Map<string, QyOldPage>(), worth = (p: QyOldPage): number => (p.sales ?? 0) * 1_000 + p.clicks * 10 + (p.linking ?? 0);
   for (const p of pages) { const w = qyNorm(p.word); if (!w) continue; const b = best.get(w); if (!b || worth(p) > worth(b) || (worth(p) === worth(b) && p.address < b.address)) best.set(w, p); }
-  const nothing = (p: QyOldPage): boolean => p.clicks === 0 && p.linking === 0 && p.shows < R.min_shows && p.changed_days > R.quiet_days, safe = (p: QyOldPage): boolean => p.sales > 0 || p.law, takes = new Set<QyOldPage>();
+  const nothing = (p: QyOldPage): boolean => p.clicks === 0 && p.linking === 0 && p.shows < R.min_shows && p.changed_days !== null && p.changed_days > R.quiet_days, safe = (p: QyOldPage): boolean => p.sales === null || p.sales > 0 || p.law, takes = new Set<QyOldPage>();
   const joins = (p: QyOldPage): QyOldPage | null => { const h = best.get(qyNorm(p.word)); return !safe(p) && !nothing(p) && h && h !== p ? h : null; };
   for (const p of pages) { const h = joins(p); if (h) takes.add(h); }
   for (const p of pages) {
     const h = joins(p);
     if (h) { group.join.push(p.address); into[p.address] = h.address; } else if (!safe(p) && nothing(p) && !takes.has(p)) group.remove.push(p.address);
-    else if (!p.law && (takes.has(p) || p.changed_days > R.quiet_days || (p.shows >= R.min_shows && p.clicks * 100 < p.shows))) group.improve.push(p.address); else group.keep.push(p.address);
+    else if (!p.law && (takes.has(p) || (p.changed_days ?? 0) > R.quiet_days || (p.shows >= R.min_shows && p.clicks * 100 < p.shows))) group.improve.push(p.address); else group.keep.push(p.address);
   }
   return { group, into };
 }
@@ -44,7 +44,7 @@ export interface QyThing { id: string; kind: "fix" | "write" | "link" | "answer"
 export function qyThree(l: QyThing[]): QyThing[] { const s = [...l].filter((x) => x.worth > 0).sort((a, b) => b.worth * Math.max(1, a.minutes) - a.worth * Math.max(1, b.minutes) || (a.id < b.id ? -1 : 1)), out: QyThing[] = []; for (const x of s) if (out.length < 3 && !out.some((o) => o.kind === x.kind)) out.push(x); for (const x of s) if (out.length < 3 && !out.includes(x)) out.push(x); return out; }
 
 export interface QyAdDraft { state: "draft"; currency: string; budget: number; days: number; per_day: number[]; words: { word: string; price: number }[] }
-/** A gap becomes an advert plan: the budget split into days that add up to it exactly. Nothing runs before a person approves it in LynkAds. */
+/** A gap becomes an ad plan: the budget split into days that add up to it exactly. Nothing runs before a person approves it in LynkAds. */
 export function qyAdDraft(words: { word: string; price: number }[], budget: number, days: number, currency: string): QyAdDraft | null {
   if (!Number.isSafeInteger(budget) || budget <= 0 || !Number.isSafeInteger(days) || days < 1 || budget < days) return null; const each = Math.floor(budget / days), left = budget - each * days;
   return { state: "draft", currency, budget, days, per_day: Array.from({ length: days }, (_, i) => each + (i < left ? 1 : 0)), words: words.filter((w) => w.price > 0 && w.price <= each).map(({ word, price }) => ({ word, price })) };

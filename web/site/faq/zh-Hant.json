@@ -93,6 +93,22 @@
   },
   {
    "@type": "Question",
+   "name": "通知能送達這部裝置嗎？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "什麼都沒收到？請在裝置設定中查看通知、專注模式和省電功能。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "選擇您的聲音",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkOmni 使用這部裝置本身的聲音。為每個群組選擇聲音，並依您的喜好修改。您的聲音只保存在這部裝置上。"
+   }
+  },
+  {
+   "@type": "Question",
    "name": "如何知道某項服務出了問題？",
    "acceptedAnswer": {
     "@type": "Answer",
@@ -137,6 +153,22 @@
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "開始前先決定您能承受損失多少錢和時間，達到後就停下。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "如何製作座位和桌子的配置圖？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "選擇用途，取一個現成配置圖，再改您想改的。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "配置圖要花我多少錢？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "製作和儲存都免費。付錢給 LynkOmni 的是商家，絕不是製作配置圖的人。"
    }
   },
   {

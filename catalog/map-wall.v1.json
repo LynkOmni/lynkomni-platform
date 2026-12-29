@@ -1,0 +1,22 @@
+{
+ "version": 1,
+ "agreed": "2026-12-24",
+ "blueprint": "120.12, build section 13: wall screens and boards",
+ "rule": "A map on a fixed screen that nobody touches. Two maps, never mixed: the map of the place, for everyone (You are here and the places the business chose), and the vehicles, only on a screen no customer can see. The map is drawn only by ts/src/mapdraw.ts, with its credit, and works without internet.",
+ "place": {
+  "most": 8,
+  "name_letters": 40,
+  "rule": "Only places the business put there itself. The distance is a straight line and says 'about'."
+ },
+ "vehicles": {
+  "subjects": ["asset"],
+  "kinds": ["vehicle", "vessel", "equipment"],
+  "name_letters": 30,
+  "old_after_seconds": 300,
+  "gone_after_hours": 12,
+  "a_page": 4,
+  "page_seconds": 12,
+  "by": ["owner", "manager"],
+  "rule": "Only the organisation's own vehicles, by the name the organisation gave them: never a worker, a person or a child, never a driver's name, a number plate, a load or a customer. An owner or a manager first says that no customer can see the screen; without that word nothing is shown. A vehicle that asked for help is on every page, first. An old place says since when; after the hours above it leaves the screen, never a made-up place. Never an ad on it. Placeholder numbers until tested."
+ }
+}

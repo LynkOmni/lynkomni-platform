@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "ff556803738b7c1ffdf5ba2f8ab72afb0a8b1a2b76b88b2e0f95cd963939cfff",
+ "source_sha256": "4ea0214dfb3c9e4657a933556b559d74f9e36bb811fc3836732dcda1bc28292a",
  "texts": {
   "k_answer": "說說你的意見",
   "k_answer_sub": "調查",
@@ -13,6 +13,7 @@
   "k_camera": "攝影機正常",
   "k_choose": "請選擇您需要的服務。",
   "k_home": "重新開始",
+  "k_pay": "向服務商付款",
   "k_place": "範例場所",
   "k_reader": "指紋辨識器已連接",
   "k_ticket": "取號",

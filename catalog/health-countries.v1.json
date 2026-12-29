@@ -1,0 +1,196 @@
+{
+ "version": 1,
+ "agreed": "Owner, 24 December 2026 (MED, blueprint section 121; the lawyer's questions of the REMINDER, item 9); built 25 December 2026.",
+ "rule": "What a country's law allows in health is only what its own health lawyer confirmed, kept in that country's pack (health). Nothing is ever guessed: a question without a confirmed answer has its safe setting. A practice place has every part, on invented people only. Care in front of a person is never stopped by a missing answer: danger, the emergency card, writing down care and giving medicine in the place itself are not in this list.",
+ "must_note": "No real patient's record is opened in a country before every question marked must has a confirmed answer.",
+ "look_again_days": 365,
+ "look_again_note": "A year after the lawyer's yes the answers are to be read again. Until then they stay as they are: care never stops because a paper is a year old.",
+ "types": {
+  "years": [
+   1,
+   100
+  ],
+  "age": [
+   0,
+   30
+  ],
+  "days": [
+   1,
+   90
+  ],
+  "hours": [
+   1,
+   720
+  ]
+ },
+ "rules": [
+  {
+   "id": "record_keep_years",
+   "type": "years",
+   "must": true,
+   "until_known": "nothing is deleted",
+   "ask": "For how many full years after the last entry must an adult's health record be kept?"
+  },
+  {
+   "id": "child_keep_age",
+   "type": "age",
+   "must": true,
+   "until_known": "nothing is deleted",
+   "ask": "A child's record must be kept at least until the person is how old? (The adult years above also count.)"
+  },
+  {
+   "id": "child_decides_age",
+   "type": "age",
+   "must": true,
+   "until_known": "the country's age of adulthood, else 18",
+   "ask": "From what age does a young person decide alone who sees their health record?"
+  },
+  {
+   "id": "stays_in_country",
+   "type": "yes_no",
+   "must": true,
+   "until_known": "no real record is opened",
+   "ask": "Must health records be stored on computers inside the country?"
+  },
+  {
+   "id": "electronic_only",
+   "type": "yes_no",
+   "must": true,
+   "until_known": "no real record is opened",
+   "ask": "May a clinic keep its health records only electronically, without paper?"
+  },
+  {
+   "id": "electronic_signature",
+   "type": "yes_no",
+   "must": true,
+   "until_known": "no real record is opened",
+   "ask": "Is a note valid when the clinician signs it with a personal PIN on the clinic's device?"
+  },
+  {
+   "id": "copy_days",
+   "type": "days",
+   "must": true,
+   "until_known": "30 days",
+   "ask": "Within how many days must a person get a copy of their record after asking?"
+  },
+  {
+   "id": "breach_hours",
+   "type": "hours",
+   "must": true,
+   "until_known": "72 hours",
+   "ask": "Within how many hours must a leak of health data be reported to the authority?"
+  },
+  {
+   "id": "prescription_outside",
+   "type": "yes_no",
+   "must": false,
+   "until_known": "off",
+   "ask": "May a prescription go electronically to a pharmacy outside the clinic?"
+  },
+  {
+   "id": "controlled_electronic",
+   "type": "yes_no",
+   "must": false,
+   "until_known": "off: a paper prescription is needed",
+   "ask": "May a controlled medicine be prescribed electronically?"
+  },
+  {
+   "id": "medicine_delivery",
+   "type": "yes_no",
+   "must": false,
+   "until_known": "off",
+   "ask": "May a pharmacy send a prescribed medicine to the person's door?"
+  },
+  {
+   "id": "online_pharmacy",
+   "type": "yes_no",
+   "must": false,
+   "until_known": "off",
+   "ask": "May a licensed pharmacy sell medicines online?"
+  },
+  {
+   "id": "video_visit",
+   "type": "yes_no",
+   "must": false,
+   "until_known": "off",
+   "ask": "May a clinician see a patient by video, also at the first visit?"
+  },
+  {
+   "id": "listening",
+   "type": "yes_no",
+   "must": false,
+   "until_known": "off",
+   "ask": "May a visit be listened to by the software, with the person's yes, to draft the note?"
+  },
+  {
+   "id": "plan_calls",
+   "type": "yes_no",
+   "must": false,
+   "until_known": "off",
+   "ask": "May a clinic, with the person's yes, have a machine call them and read out their medicine plan and its times?"
+  },
+  {
+   "id": "records_abroad",
+   "type": "yes_no",
+   "must": false,
+   "until_known": "off",
+   "ask": "May a person let a clinic in another country read their record?"
+  },
+  {
+   "id": "insurer_link",
+   "type": "yes_no",
+   "must": false,
+   "until_known": "off",
+   "ask": "May LynkOmni pass claims and answers between clinics and licensed insurers without a licence of its own?"
+  },
+  {
+   "id": "new_member_fee",
+   "type": "yes_no",
+   "must": false,
+   "until_known": "off",
+   "ask": "May an insurer pay LynkOmni a fixed fee for each new member?"
+  },
+  {
+   "id": "contribution_share",
+   "type": "yes_no",
+   "must": false,
+   "until_known": "off",
+   "ask": "May LynkOmni take a small share when members pay their contributions?"
+  },
+  {
+   "id": "supplier_link",
+   "type": "yes_no",
+   "must": false,
+   "until_known": "off",
+   "ask": "May clinics and pharmacies order medicines through LynkOmni from licensed suppliers?"
+  },
+  {
+   "id": "sponsoring",
+   "type": "yes_no",
+   "must": false,
+   "until_known": "off",
+   "ask": "May a company or charity pay for a clinic's plan, without seeing any record?"
+  },
+  {
+   "id": "device_test_fee",
+   "type": "yes_no",
+   "must": false,
+   "until_known": "off",
+   "ask": "May LynkOmni charge device makers for testing a connection?"
+  },
+  {
+   "id": "studies",
+   "type": "yes_no",
+   "must": false,
+   "until_known": "off",
+   "ask": "May agreed studies use records without names, after an ethics committee's yes?"
+  },
+  {
+   "id": "assistant_draft",
+   "type": "yes_no",
+   "must": false,
+   "until_known": "off",
+   "ask": "May LynkAssist draft a note for the clinician to check, or does that count as a medical device?"
+  }
+ ]
+}

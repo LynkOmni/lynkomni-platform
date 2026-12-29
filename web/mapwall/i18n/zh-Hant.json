@@ -1,0 +1,23 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "zh-Hant",
+ "native": "繁體中文",
+ "source_sha256": "479596a9371627eccc10506a1f19839e6429d6f87573e2860919bf4ca8775d0e",
+ "texts": {
+  "mw_away": "距此約 {d}",
+  "mw_help": "{name} 需要協助",
+  "mw_here": "目前位置",
+  "mw_map": "此處地圖",
+  "mw_moving": "在路上",
+  "mw_needs": "求助",
+  "mw_none": "還沒有車輛回報位置。",
+  "mw_offline": "您目前離線。這些是最後已知的地點。",
+  "mw_parked": "自 {time} 起停放",
+  "mw_private": "沒有顧客能看到此螢幕",
+  "mw_rule": "顯示您的車輛位置。請只在顧客看不到螢幕的地方使用。",
+  "mw_silent": "自 {time} 起沒有回報",
+  "mw_vehicles": "車輛"
+ }
+}

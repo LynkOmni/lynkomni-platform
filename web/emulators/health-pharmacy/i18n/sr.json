@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr",
  "native": "Српски",
- "source_sha256": "fe08011ed3b92a53c87a8cea80fb93ab4058a79fccd71eae8409b32dbbb25cda",
+ "source_sha256": "c49701103cec48fd6e46d93d28a635dcd2f79190921e91b18fbbe3257b1e9078",
  "texts": {
   "ma_again": "Препиши поново",
   "ma_answer": "Ваш одговор",
@@ -105,6 +105,7 @@
   "rx_second_how": "Друга особа потписује сопственим PIN-ом.",
   "rx_send": "Пошаљи",
   "rx_short": "Овде их је само {n}. Остатак се издаје касније.",
+  "rx_soon": "Ускоро у вашој земљи.",
   "rx_stock": "Залихе",
   "rx_stop_batch": "Заустави ову серију",
   "rx_supplier": "Огледни добављач",

@@ -1,0 +1,24 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "hu",
+ "native": "Magyar",
+ "source_sha256": "a8043da7ec38a274b1b8e1acdf01bd75b52eccd013d34da276717707547813e0",
+ "texts": {
+  "kt_another": "Másik szám keresése",
+  "kt_box": "A nyugtán vagy sorszámon lévő szám",
+  "kt_go": "Mutat",
+  "kt_how": "Tartsa a kódot az olvasó elé, vagy írja be az alatta lévő számot.",
+  "kt_how_type": "Írja be a kód alatti számot.",
+  "kt_none": "Nem találjuk ezt a számot.",
+  "kt_none_how": "Ellenőrizze, és írja be újra, vagy kérdezzen meg egy munkatársat.",
+  "kt_offline": "Ehhez a kereséshez internet kell.",
+  "kt_offline_how": "Próbálja meg kicsit később, vagy kérdezzen meg egy munkatársat.",
+  "kt_phone": "Ez a kód a saját telefonján nyílik meg.",
+  "kt_phone_how": "Olvassa be a telefonja kamerájával.",
+  "kt_private": "Itt csak a lépések látszanak, név vagy cím soha.",
+  "kt_sub": "Rendelés, kiszállítás vagy sorszám",
+  "kt_title": "Rendelés követése"
+ }
+}
