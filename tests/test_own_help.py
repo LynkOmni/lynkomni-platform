@@ -3,7 +3,7 @@
 import json, unittest
 from core.own_help import OwnHelp
 from services.platform import Platform
-from tools import own_help_vectors as V
+from tools import own_help_vectors as V, own_move_vectors as MV
 
 MON = V.MON * 60                                        # Tuesday 5 January 2027, 09:00 UTC, in seconds
 
@@ -136,7 +136,7 @@ class OwnHelpTest(unittest.TestCase):
         t = self.ask()["id"]; mine = lambda: [x for x in self.p.notifier.lines.values() if x["kind"] == "own_help_given"]; self.assertEqual([x["person"] for x in mine()], ["ama"]); self.k.tick("kivu", MON + 60); self.assertEqual(len(mine()), 1); self.assertNotIn("delivery", json.dumps(mine(), default=str).lower())
 
     def test_all_the_business_s_data_in_one_file(self):
-        self.ask(); x = self.k.take_data("kivu", "ama", MON); self.assertEqual(len(x["tickets"]), 1); self.assertEqual(sorted(x), sorted(["made", "hours", "teams", "people", "kinds", "ready", "articles", "rules", "guides", "tickets", "reports", "times", "views", "partners", "labels", "fields", "sections", "look", "breaks", "whys"])); json.dumps(x)
+        self.ask(); x = self.k.take_data("kivu", "ama", MON); self.assertEqual(len(x["tickets"]), 1); self.assertEqual(sorted(x), sorted(["made", "hours", "teams", "people", "kinds", "ready", "articles", "rules", "guides", "tickets", "reports", "times", "views", "partners", "labels", "fields", "sections", "look", "breaks", "whys", "old_tickets"])); json.dumps(x)
 
     def test_a_change_is_tried_on_past_tickets_goes_live_and_comes_back_and_nothing_of_it_reaches_a_customer_or_the_log(self):
         """Worked by hand: 9 past tickets. The 6 about refunds were passed from Help to Money, which solved them; the 3 others stayed with Help. Now 3 of 9
@@ -294,6 +294,17 @@ class PlanLines(unittest.TestCase):
         self.assertTrue(k.say("kivu", h, t, "We bring order 2101 today", 1, now=now, lang="en")["ok"]); self.assertEqual(k.read("kivu", "jean", t, "fr")[1]["text"], "Nous livrons la commande 2101 aujourd'hui"); self.assertEqual(k.read("kivu", "kofi", t, "fr"), [])
         d = k.of("kivu").find(t); self.assertEqual(d["messages"][1]["text"], "We bring order 2101 today"); self.assertEqual(k.in_theirs(d, d["messages"][1]), "Nous livrons la commande 2101 aujourd'hui")      # nothing translated is kept; email and the button phone say it in theirs
         self.assertTrue(k.say("kivu", h, t, "Call 555 now", 2, now=now, lang="en")["ok"]); m = k.read("kivu", "jean", t, "fr")[2]; self.assertEqual((m["text"], m["state"]), ("Call 555 now", "failed"))                # a number that did not come back: the original stands
+
+    def test_moving_here_from_another_help_desk(self):
+        with open(MV.OUT, encoding="utf-8") as f: self.assertEqual(f.read(), MV.text(), "run python3 tools/own_move_vectors.py")
+        k, now, db = self.k, MON * 60, self.p.account.db; db.execute("insert into acct_people(person,username,status) values('p-ben','ben.k','active')"); files = {kind: raw for kind, raw in reversed(MV.FILES)}
+        x = k.move_check("kivu", "ama", "articles", files["articles"], now=now); self.assertEqual(len(k.of("kivu").articles), 0); self.assertEqual([b["why"] for b in x["bad"]], ["twice", "empty"])
+        k.p.billing.set_plan("kivu", "lynksupport", "max"); r = k.move_in("kivu", "ama", "articles", files["articles"], now=now); d = k.of("kivu"); self.assertEqual(r["done"], len(d.articles)); self.assertFalse(any(a["live"] for a in d.articles)); self.assertIn("Orders and more", [v for c in d.sections for v in c["name"].values()])
+        self.assertEqual(k.move_in("kivu", "ama", "articles", files["articles"], now=now)["done"], 0)                                                    # nothing joins twice
+        r = k.move_in("kivu", "ama", "people", files["people"], now=now); self.assertEqual((r["done"], {x["why"] for x in r["left"]}), (1, {"account"})); self.assertTrue(k.of("kivu").person("p-ben")); self.assertIsNone(k.move_check("kivu", "p-ben", "tickets", files["tickets"], now=now)); self.assertFalse(k.move_in("kivu", "p-ben", "tickets", files["tickets"], now=now)["ok"])
+        before = len(k.of("kivu").tickets); r = k.move_in("kivu", "ama", "tickets", files["tickets"], now=now); self.assertGreater(r["done"], 0); self.assertEqual(len(k.of("kivu").tickets), before)                    # never among the desk's own
+        got = k.past("kivu", "ama", "late", now); self.assertEqual([x["number"] for x in got], ["7"]); self.assertEqual(k.past("kivu", "p-ben", "late", now), []); k.desks.clear(); self.assertEqual(len(k.past("kivu", "ama", "late", now)), 1)
+        self.assertNotIn("j@x.com", json.dumps(k.take_data("kivu", "ama", now)["old_tickets"])); self.assertNotIn("+250", json.dumps(k.take_data("kivu", "ama", now)["old_tickets"])); self.assertTrue(k.drop_past("kivu", "ama", "7", now)["ok"]); self.assertEqual(k.past("kivu", "ama", "late", now), [])
 
 
 class OpenApi(unittest.TestCase):

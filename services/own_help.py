@@ -8,7 +8,7 @@ import json
 import re
 import time
 
-from core import own_look as OL, support_plan as SP, support_route
+from core import own_look as OL, own_move as OM, support_plan as SP, support_route
 from core.chat import mask
 from core.own_help import R, OwnHelp, no, way
 from services.contact_centre import cleared
@@ -36,7 +36,7 @@ class OwnHelpDesks:
         s.clock = time.time
         from services.own_help_mail import OwnHelpMail
         s.mail = OwnHelpMail(s)
-        s.db.execute("create table if not exists own_help(business text primary key, ref text)"); s.db.execute("create table if not exists own_help_trial(business text primary key, until real)")
+        s.db.execute("create table if not exists own_help_past(business text primary key, ref text)"); s.db.execute("create table if not exists own_help(business text primary key, ref text)"); s.db.execute("create table if not exists own_help_trial(business text primary key, until real)")
         s.db.execute("create table if not exists own_help_tickets(business text, ticket text, n int, ref text, primary key(business, ticket))"); s.db.execute("create table if not exists own_help_in(business text, person text, until real, primary key(business, person))"); s.db.execute("create table if not exists own_help_refs(ref text primary key, business text)"); s.db.commit()
 
     # ---- kept
@@ -240,7 +240,7 @@ class OwnHelpDesks:
         s._inside(business, by, now)
         d = s._desk(business); x = d.take_data(by, minute(time.time() if now is None else now))
         if x is None: raise PermissionError("only an owner takes the desk's data, and with the stricter rule only after a second person said yes")
-        s._keep(business, "data_taken", "", now); L = s.p.own_look.of(business, now); return {**x, "look": L.state()["now"] if L else []}
+        s._keep(business, "data_taken", "", now); L = s.p.own_look.of(business, now); return {**x, "old_tickets": s._past(business).state(), "look": L.state()["now"] if L else []}
 
     # ---- telling the customer, in the business's own name (message kinds own_help_received, own_help_answered, own_help_solved)
     def _tell(s, business, t, what, now, once=None):
@@ -364,6 +364,38 @@ class OwnHelpDesks:
         if r["ok"]: s._keep(business, "customer_solved", s._number(d, ticket), now)
         return r
     def seen_by_customer(s, business, customer, now=None): d, at = s._desk(business), minute(time.time() if now is None else now); return [{"id": t["id"], **d.for_customer(customer, t["id"]), "finding": d.finding(t["id"], at)} for t in d.tickets if d._with_them(t, customer)]
+    # ---- moving here from another help desk (core/own_move.py). The file itself is never kept.
+    def _past(s, business):
+        r = s.db.execute("select ref from own_help_past where business=?", (business,)).fetchone(); return OM.OldTickets(json.loads(s.p.vault.get(r[0])) if r else [])
+    def _keep_past(s, business, old):
+        sub = f"own_help:{business}:past"; s.p.vault.delete_subject(sub); s.db.execute("delete from own_help_past where business=?", (business,))
+        if old.list: s.db.execute("insert into own_help_past values(?,?)", (business, s.p.vault.put(sub, "note", json.dumps(old.state(), ensure_ascii=False))))
+        s.db.commit()
+    def move_check(s, business, by, kind, raw, cols=None, day_first=False, now=None):
+        """The report before anything joins, checked in the cloud whatever the device said. Without the right to do it: None."""
+        s._inside(business, by, now); d = s._desk(business)
+        if kind not in OM.R["kinds"] or not d.may(by, "people" if kind == "people" else "set_up"): return None
+        if len(raw.encode()) > OM.R["mb"] * 1048576: return {"good": [], "bad": [{"row": 0, "field": "", "why": "rows"}], "count": 0, "cols": {}}
+        t = OM.rows(raw); c = OM.match(kind, t[0] if t else []); c.update({k: v for k, v in (cols or {}).items() if k in c and type(v) is int}); at = minute(time.time() if now is None else now)
+        known = [v for a in d.articles for v in a["title"].values()] if kind == "articles" else s._usernames(d) if kind == "people" else s._past(business).known()
+        return {**OM.check(kind, t, c, bool(day_first), known, at, OM.kept(d.tier, d.strict["keep_days"])), "cols": c}
+    def _usernames(s, d): return [r[0] for p in d.people for r in s.p.account.db.execute("select username from acct_people where person=?", (p["id"],)).fetchall()]
+    def move_in(s, business, by, kind, raw, cols=None, day_first=False, team="", lang="en", now=None):
+        """What is right joins once; what is wrong is only told. {"done", "left", "bad"}"""
+        x = s.move_check(business, by, kind, raw, cols, day_first, now); d = s._desk(business); at = minute(time.time() if now is None else now)
+        if x is None: return no("rights")
+        if kind == "tickets": old = s._past(business); n = old.bring(x["good"], s._clean); s._keep_past(business, old); r = {"done": n, "left": [{"name": y["number"], "why": "limit"} for y in x["good"][n:]]}
+        else: r = OM.join(d, by, kind, x["good"], at, team, lang, lambda u: (s.p.account.db.execute("select person from acct_people where username=?", (u,)).fetchone() or ("",))[0])
+        s._keep(business, "moved_in", "", now); return {"ok": True, **r, "bad": x["bad"]}
+    def past(s, business, by, words, now=None):
+        """Old tickets are found and read by whoever leads the desk."""
+        s._inside(business, by, now); return s._past(business).search(words) if s._desk(business).may(by, "review") else []
+    def drop_past(s, business, by, number, now=None):
+        s._inside(business, by, now)
+        if not s._desk(business).may(by, "set_up"): return no("rights")
+        old = s._past(business); n = old.drop(str(number))
+        if n: s._keep_past(business, old); s._keep(business, "old_ticket_removed", "", now)
+        return {"ok": bool(n), **({} if n else {"why": "not_found"})}
     # ---- two languages on one ticket: everybody writes and reads in their own; nothing translated is kept
     def read(s, business, person, ticket, lang):
         """The ticket's messages for one reader: each in their language with the original beside it. A translation counts only when services/translation.run accepts it;
@@ -465,6 +497,8 @@ class OwnHelpDesks:
         d, at = s.of(business), minute(now)
         if not d: return []
         gone = any("lost" in p for p in d.people) or any(d._guided(t) for t in d.tickets); given, closed, late, cleared = s._assign(business, d, at, now), d.close(at), d.tick(at), d.clear(at); given = [*given, *s._assign(business, d, at, now)]        # what an absent helper left goes on in the same minute
+        old = s._past(business) if at % 1440 == 0 else None                                                   # once a day
+        if old and old.clear(at, OM.kept(d.tier, d.strict["keep_days"])): s._keep_past(business, old)
         for x in cleared:
             for f in x["files"]: s.p.attachments.drop(f)
         for id_ in late:
