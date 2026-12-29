@@ -5,7 +5,7 @@ What changed in each version, in plain words, newest first. Version numbers: `0.
 ## v0.475.3 (2026-12-29)
 Typing is never cut off by something that arrives.
 - When a message or an update came in while a person was typing, the page drew itself again and the box lost its cursor: the next letters went nowhere. The box now keeps its cursor and its place, on every page.
-- LynkOmni's automatic messages all go from notify.lynkomni.com.
+- LynkOmni's automatic emails all go from mail.lynkomni.com again; notify.lynkomni.com is gone (owner, 27 December 2026).
 
 ## v0.475.2 (2026-12-29)
 Faults GitHub's checks found, mended at their cause.
