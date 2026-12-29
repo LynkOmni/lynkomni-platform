@@ -734,6 +734,15 @@
    "cash",
    "toilet"
   ],
+  "report_review": [
+   "contact_details",
+   "insult",
+   "not_about_the_item",
+   "against_the_law"
+  ],
+  "good_stars": 40,
+  "soon_shut_s": 1800,
+  "park_within_m": 800,
   "week_first": 1,
   "text_max": 500,
   "flight_from_m": 300000,

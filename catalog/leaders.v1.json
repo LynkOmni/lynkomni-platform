@@ -3474,6 +3474,20 @@
      "lynkomni": "On the map itself, with one set of hours for all days or each its own, two openings a day, closed days that end by themselves, and the number already confirmed in the account; without internet too",
      "built": true,
      "where": "ts/src/mapbiz.ts, services/map_cloud.py"
+    },
+    {
+     "id": "read_reviews",
+     "leader": "Reading other people's reviews: in the order wanted, by a word, with the business's answer, and reporting one",
+     "lynkomni": "Only from people who bought or visited; a report names one of four reasons, never that it is a low one, a person decides, and nobody is told who reported",
+     "built": true,
+     "where": "ts/src/mapreviews.ts, services/market.py report_review"
+    },
+    {
+     "id": "shut_on_arrival",
+     "leader": "Told before leaving that a place is closed on arrival, and where to park near it",
+     "lynkomni": "By the place's own clock and its closed days, also when it shuts within half an hour of arriving; parking within 800 metres only where a business says it has it, never a promise of free room",
+     "built": true,
+     "where": "ts/src/mapshops.ts mbThere, mbPark"
     }
    ],
    "tasks_target": 20,

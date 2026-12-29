@@ -159,6 +159,12 @@ class MapCloud:
             out.append({"id": pid, "name": p["name"], "at": p["at"], "offers": json.loads(offers), "hours": json.loads(hours) if hours else None, "reviews": n, "stars_sum": total, **json.loads((s.db.execute("select card from map_card where place_id=?", (pid,)).fetchone() or ("{}",))[0])})
         return out
 
+    def told(s, place_id):
+        """What people wrote about a business that stands on the map, newest first; who wrote it only when the writer chose to show it."""
+        r = s.db.execute("select owner from map_shop where place_id=?", (place_id,)).fetchone(); p = s.get(r[0], place_id) if r else None
+        if not p or not p["public"]: raise LookupError("no such place")
+        return s.p.market.reviews_of_shop(r[0])
+
     def photo(s, owner, place_id, data, ask=False):
         """A photo of the gate, by the picture rules of the whole platform (services/images.py); a new one takes the place of the old, None takes it away. ask: the
         person believes the scan is wrong (a house number is writing too); the photo stays hidden until a person at LynkOmni decides."""

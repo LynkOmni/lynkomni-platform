@@ -91,6 +91,17 @@ class Care(unittest.TestCase):
         with self.assertRaises(ValueError): self.k.move_return(self.m, r, "refused", "because")
         self.k.move_return(self.m, r, "refused", "used"); self.assertEqual(self.of("MarketBackDue"), [])
 
+    def test_a_reported_review_waits_for_a_person_at_lynkomni(self):
+        o = self.bought(); rid = self.k.review("b1", o, self.rice, 1, "Call me on the number at the door.", T0 + 1)
+        self.assertTrue(self.k.report_review(rid, "contact_details", "eve", T0 + 2)); self.assertFalse(self.k.report_review(rid, "insult", "eve", T0 + 3), "one person counts once")
+        self.assertTrue(self.k.report_review(rid, "insult", "ama", T0 + 4))
+        with self.assertRaises(ValueError): self.k.report_review(rid, "too_low", "eve", T0 + 5)                                                                   # a low review is no reason
+        self.assertEqual([(x["id"], x["people"], x["why"]) for x in self.k.reported_reviews()], [(rid, 2, {"contact_details": 1, "insult": 1})])
+        self.assertEqual(len(self.k.reviews_of(self.rice)), 1, "it stays until a person decided"); self.assertNotIn("eve", str(self.k.reviews[rid]))
+        self.assertNotIn("reported", str(self.k.reviews_of(self.rice)))
+        self.k.remove_review("staff1", rid, "contact_details", T0 + 6); self.assertEqual((self.k.reported_reviews(), self.k.reviews_of(self.rice)), ([], []))
+        with self.assertRaises(ValueError): self.k.report_review(rid, "insult", "bob", T0 + 7)
+
     def test_pictures_in_a_review(self):
         import sys, os; sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools")); import picture_samples as PSM
         from services import images as I

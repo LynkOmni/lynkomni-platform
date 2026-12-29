@@ -305,6 +305,13 @@ class ListsAndCards(unittest.TestCase):
         self.assertEqual((got["phone"], got["has"]), ("+254 700 000 000", ["cash", "step_free"]))
         self.assertFalse(c("eve", "m1", "card", {"id": s, "card": {}}, self.T)["ok"])
 
+    def test_reviews_read_on_the_map_only_of_a_place_that_is_shown(self):
+        s = self.m.put("m1", "shop", "Safi", [-1_283_300, 36_830_400], "Blue door", True, now=self.T)["place_id"]
+        self.assertFalse(self.p.map_door.public("told", {"id": s}, self.T)["ok"], "it does not stand on the map yet")
+        self.m.on_the_map("m1", s, ["Bread"])
+        self.assertEqual(self.p.map_door.public("told", {"id": s}, self.T), {"ok": True, "told": []})
+        self.assertFalse(self.p.map_door.call("eve", "eve", "report_review", {"review": "LOREV-none", "why": "insult"}, self.T)["ok"])
+
     def test_what_a_business_writes_travels_with_its_place(self):
         c = self.p.map_door.call
         self.p.shared.set_role("m1", "ada", "owner", "x")

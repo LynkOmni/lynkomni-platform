@@ -992,6 +992,14 @@
    ],
    "note": "A buyer took a picture out of their own review."
   },
+  "MarketReviewReported": {
+   "written_by": "cloud",
+   "payload": [
+    "review_id",
+    "reason"
+   ],
+   "note": "Someone reported a review; a person at LynkOmni looks at it. Never who reported it, not even to the shop."
+  },
   "MarketReviewPictureReported": {
    "written_by": "cloud",
    "payload": [

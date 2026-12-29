@@ -528,6 +528,24 @@ class Market:
         if reason not in M.REVIEWS["pictures"]["report_reasons"]: raise ValueError("unknown reason")
         x = s.p.images.report(pid, reason); s._signal(r["merchant"], "MarketReviewPictureReported", {"review_id": rid, "picture_id": pid, "reason": reason}, _now(now)); return x
 
+    def report_review(s, rid, reason, who, now=None):
+        """Anyone who reads it, once for each person; a person at LynkOmni looks (remove_review), and nobody is told who reported it. It stays where it is until then."""
+        r = s.reviews.get(rid)
+        if not r or r["removed"]: raise ValueError("not_now")
+        if reason not in M.REVIEWS["remove_reasons"]: raise ValueError("unknown reason")
+        k = lookup_digest(f"{rid}|{who}"); told = r.get("reported") or {}
+        if k in told: return False
+        r["reported"] = {**told, k: reason}; s._signal(r["merchant"], "MarketReviewReported", {"review_id": rid, "reason": reason}, _now(now)); return True
+
+    def reported_reviews(s):
+        """For LynkOmni's own people, the most reported first: which review, how many people and why, never who."""
+        out = [{"id": k, "listing": r["listing"], "stars": r["stars"], "text": r["text"], "people": len(r["reported"]), "why": {w: list(r["reported"].values()).count(w) for w in M.REVIEWS["remove_reasons"] if w in r["reported"].values()}} for k, r in s.reviews.items() if r.get("reported") and not r["removed"]]
+        return sorted(out, key=lambda x: (-x["people"], x["id"]))
+
+    def reviews_of_shop(s, m, most=50):
+        """What people wrote about any of a shop's items, newest first, for its card on LynkMap."""
+        return sorted((r for l, x in s.listings.items() if x["merchant"] == m for r in s.reviews_of(l)), key=lambda r: -r["at"])[:most]
+
     def _by(s, r):
         who = s.p.account.shown_as(s.orders[r["order"]]["buyer"]) if r.get("named") else None; return {"by": who} if who else {}
 
