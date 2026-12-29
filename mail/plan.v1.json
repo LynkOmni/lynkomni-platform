@@ -148,7 +148,7 @@
   {"id": "who_is_on_duty", "group": "What makes it one of a kind", "name": "Who is on duty", "for": "both", "step": 2, "tiers": [false, false, true, true], "state": "engine"},
   {"id": "handover", "group": "What makes it one of a kind", "name": "Handover", "for": "both", "step": 2, "tiers": [false, false, true, true], "state": "engine"},
   {"id": "two_languages_one_talk", "group": "What makes it one of a kind", "name": "Two languages, one talk", "for": "both", "step": 2, "tiers": [false, true, true, true], "state": "engine"},
-  {"id": "voice_email", "group": "What makes it one of a kind", "name": "Voice email", "for": "both", "step": 2, "tiers": [false, true, true, true], "state": "to_build"},
+  {"id": "voice_email", "group": "What makes it one of a kind", "name": "Voice email", "for": "both", "step": 2, "tiers": [false, true, true, true], "state": "engine"},
   {"id": "weak_internet_mode", "group": "What makes it one of a kind", "name": "Weak internet mode", "for": "both", "step": 1, "tiers": [true, true, true, true], "state": "engine"},
   {"id": "fix_after_sending", "group": "What makes it one of a kind", "name": "Fix after sending", "for": "both", "step": 2, "tiers": [false, true, true, true], "state": "engine"},
   {"id": "time_machine", "group": "What makes it one of a kind", "name": "Time machine", "for": "both", "step": 2, "tiers": [false, false, "30 days", "1 year"], "state": "to_build"},

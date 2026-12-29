@@ -3,10 +3,10 @@
 import { esc } from "./app.js";
 import { LANGS } from "../src/smart.js";
 import type { Word } from "./words.js";
-interface Heard { resultIndex: number; results: ArrayLike<ArrayLike<{ transcript: string }> & { isFinal: boolean }> }
-interface Ear { lang: string; continuous: boolean; interimResults: boolean; processLocally?: boolean; start(): void; stop(): void; abort(): void; onresult: ((e: Heard) => void) | null; onend: (() => void) | null; onerror: ((e: { error: string }) => void) | null }
+export interface Heard { resultIndex: number; results: ArrayLike<ArrayLike<{ transcript: string }> & { isFinal: boolean }> }
+export interface Ear { lang: string; continuous: boolean; interimResults: boolean; processLocally?: boolean; start(): void; stop(): void; abort(): void; onresult: ((e: Heard) => void) | null; onend: (() => void) | null; onerror: ((e: { error: string }) => void) | null }
 type Ears = (new () => Ear) & { available?(x: { langs: string[]; processLocally: boolean }): Promise<string> };
-const EARS = (): Ears | undefined => { const g = globalThis as unknown as Record<string, Ears | undefined>; return g["SpeechRecognition"] ?? g["webkitSpeechRecognition"]; };
+export const EARS = (): Ears | undefined => { const g = globalThis as unknown as Record<string, Ears | undefined>; return g["SpeechRecognition"] ?? g["webkitSpeechRecognition"]; };
 export interface SpeakHost { t: (w: Word, x?: Record<string, string | number>) => string; i: (n: string) => string; pop(html: string | null): void; toast(text: string): void; root(): HTMLElement; area(k: number): HTMLElement | null; /** The language chosen last; kept with the other choices of this person. */ lang(): string; keep(lang: string): void }
 const SIGNS: [string, string, Word][] = [[".", ".", "sk_dot"], [",", ",", "sk_comma"], ["?", "?", "sk_ask"], ["\n", "↵", "sk_line"]];
 /** How a sentence goes on: a space where one is missing, a capital after a full stop. */
@@ -14,16 +14,17 @@ export function joined(before: string, said: string): string {
   const s = said.trim(); if (!s) return ""; const b = before.replace(/\u00a0/g, " "), start = !b.trim() || /[.!?…:]\s*$|\n\s*$/u.test(b); return `${!b || /\s$/.test(b) || /^[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Thai}]/u.test(s) || /^[.,;:!?…]/.test(s) ? "" : " "}${start && !/[:]\s*$/.test(b) ? s[0]!.toLocaleUpperCase() + s.slice(1) : s}`;
 }
 
+/** A language by its name, in the language of the app. */
+export const langName = (l: string): string => { try { return new Intl.DisplayNames([document.documentElement.lang || "en"], { type: "language" }).of(l) ?? l; } catch { return l; } };
 export class Speak {
   private ear: Ear | null = null; private on = false; private soft = ""; private local = false; private quiet = 0; /** In which window. */ private k = -1;
   constructor(private h: SpeakHost) { document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") this.stop(); }); }
   get can(): boolean { return !!EARS(); }
-  private name(l: string): string { try { return new Intl.DisplayNames([document.documentElement.lang || "en"], { type: "language" }).of(l) ?? l; } catch { return l; } }
   button(k: number): string { const on = this.on && this.k === k, w: Word = on ? "sk_stop" : "sk_open"; return this.can ? `<button class="ib ${on ? "live" : ""}" data-act="sk_open" aria-pressed="${on}" aria-label="${this.h.t(w)}" title="${this.h.t(w)}">${this.h.i("mic")}</button>` : ""; }
   strip(k: number): string { return this.on && this.k === k ? `<div class="hearing"><span class="pulse" aria-hidden="true"></span><span class="said" role="status" dir="auto">${esc(this.soft) || this.h.t("sk_now")}</span><span class="signs" role="group" aria-label="${this.h.t("sk_signs")}" data-order="fixed" data-why="most_used">${SIGNS.map(([, s, w], n) => `<button class="ib" data-act="sk_sign" data-v="${n}" aria-label="${this.h.t(w)}" title="${this.h.t(w)}"><b>${s}</b></button>`).join("")}</span><button class="btn" data-act="sk_stop">${this.h.t("sk_done")}</button></div>` : ""; }
   private paint(): void { this.h.root().querySelectorAll<HTMLElement>(".win").forEach((w, k) => { w.querySelector(".hearing")?.remove(); const b = w.querySelector<HTMLElement>("[data-act=sk_open]"), had = b && document.activeElement === b; if (b) { b.outerHTML = this.button(k); if (had) w.querySelector<HTMLElement>("[data-act=sk_open]")?.focus(); } const s = this.strip(k); if (s) w.querySelector("footer")!.insertAdjacentHTML("beforebegin", s); }); }
   private async ask(k: number): Promise<void> {
-    this.k = k; const own = this.h.lang() || navigator.language || document.documentElement.lang || "en"; this.local = await this.here(own); const l = [...new Set([own, ...(navigator.languages ?? []), ...LANGS])].map((x): [string, string] => [x, this.name(x)]), seen = new Set<string>();
+    this.k = k; const own = this.h.lang() || navigator.language || document.documentElement.lang || "en"; this.local = await this.here(own); const l = [...new Set([own, ...(navigator.languages ?? []), ...LANGS])].map((x): [string, string] => [x, langName(x)]), seen = new Set<string>();
     this.h.pop(`<div class="menu sheet speaks" role="dialog" aria-label="${this.h.t("sk_open")}"><h2>${this.h.t("sk_open")}</h2><p>${this.h.t(this.local ? "sk_here" : "sk_away")}</p><label class="choice"><span>${this.h.t("sk_lang")}</span><select id="sk_lang" data-own-from="languages">${l.filter(([, n]) => !seen.has(n) && seen.add(n)).sort((a, b) => a[1].localeCompare(b[1])).map(([x, n]) => `<option value="${esc(x)}" ${x === own ? "selected" : ""}>${esc(n)}</option>`).join("")}</select></label><div class="feet"><button class="btn" data-act="shut">${this.h.t("cancel")}</button><button class="btn main" data-first data-act="sk_go">${this.h.t("sk_go")}</button></div></div>`);
   }
   private async here(lang: string): Promise<boolean> { try { return await EARS()!.available?.({ langs: [lang], processLocally: true }) === "available"; } catch { return false; } }

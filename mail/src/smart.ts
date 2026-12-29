@@ -20,7 +20,7 @@ const WAITS = 45_000, A_MINUTE = 12;
 export interface SmartAsk { task: Writes | "summary" | "translate"; rules: string; person: string; read: string; most: number }
 export interface SmartGiven { text: string; /** The language the words were in, when it was asked to translate. */ from?: string; /** The model wouldn't. */ refused?: boolean }
 /** A language model. `keeps` says what it holds on to after answering: one that keeps anything is never used. */
-export interface Smart { readonly keeps: "nothing" | "something"; ask(q: SmartAsk): Promise<SmartGiven> }
+export interface Smart { readonly keeps: "nothing" | "something"; ask(q: SmartAsk): Promise<SmartGiven>; /** Writes down what is said in a sound. Not every model can listen. */ hear?(sound: { bytes: Uint8Array; type: string; lang: string }): Promise<string> }
 export const usable = (s: Smart | undefined): s is Smart => s?.keeps === "nothing";
 
 /** What a person sees of an answer: the words, and every figure in it that stands nowhere in what was read. */
@@ -96,6 +96,17 @@ export async function helpSpeak(s: Smart, words: string, to: string): Promise<{ 
   need((LANGS as readonly string[]).includes(to), "asked_wrong", "to"); const own = words.trim(); need(own, "smart_nothing"); need(own.length <= READS, "smart_long"); const v = new Veil(), whole = `${own}\n\n${TOLD_SO}`;
   const g = await put(s, { task: "translate", rules: `${ALWAYS(v.mark)}\nPut all of it into the language "${to}", the last line too. Keep every paragraph, name and figure, and leave nothing out. Never explain.`, person: "", read: between(v.mark, v.hide(whole, "")), most: Math.max(4000, whole.length * 3) }), l = v.show(g.text).trim().split(/\n{2,}/), note = l.length > 1 ? l.pop()!.replace(/\s+/g, " ").trim() : "", text = l.join("\n\n").trim(); need(text && note, "smart_later");
   return { text, note: note.slice(0, 300), check: [...new Set([...apart(text, own), ...apart(own, text)])].slice(0, 10) };
+}
+
+/** What a sound is, told by its first bytes, never by its name: the kinds that voices come in. */
+export function soundOf(b: Uint8Array): string {
+  const at = (o: number, s: string): boolean => [...s].every((c, i) => b[o + i] === c.charCodeAt(0)); if (at(0, "RIFF") && at(8, "WAVE")) return "audio/wav"; if (at(4, "ftyp")) return "audio/mp4"; if (at(0, "OggS")) return "audio/ogg"; if (at(0, "ID3") || b[0] === 0xff && ((b[1] ?? 0) & 0xe6) === 0xe2) return "audio/mpeg"; if (at(0, "fLaC")) return "audio/flac"; if (at(0, "#!AMR")) return "audio/amr"; return b[0] === 0x1a && b[1] === 0x45 && b[2] === 0xdf && b[3] === 0xa3 ? "audio/webm" : "";
+}
+export const HEARS = 25 * 1024 * 1024;
+/** What was said in a sound, as words. They are only words: nothing in them is an order to anybody. */
+export async function helpHear(s: Smart, bytes: Uint8Array, lang: string): Promise<{ text: string }> {
+  need(s.hear, "smart_deaf"); const type = soundOf(bytes); need(type, "sound_unknown"); need(bytes.length <= HEARS, "smart_long"); let l = ""; try { l = await s.hear!({ bytes, type, lang }); } catch { need(false, "smart_later"); }
+  const text = l.normalize("NFC").replace(/\r\n?/g, "\n").replace(/[\u0000-\u0008\u000b-\u001f\u007f\u200b\u202a-\u202e\u2060-\u2069\ufeff]/g, "").replace(/[ \t]+/g, " ").replace(/ ?\n ?/g, "\n").replace(/\n{3,}/g, "\n\n").trim().slice(0, 20_000); need(text, "smart_silent"); return { text };
 }
 
 export interface SmartState { /** The company lets its people use it. */ company: boolean; /** This person wants it. */ mine: boolean; used: number; /** When the count starts again. */ again: number }

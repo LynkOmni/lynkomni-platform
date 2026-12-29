@@ -21,7 +21,7 @@ import { FUNCTIONS, TIER_LIMITS } from "./plan.generated.js";
 import { randomName, sha256Hex, utf8 } from "./bytes.js";
 import { asciiDomain, domainOf, isAddress, plain } from "./address.js";
 import { clean, escapeText } from "./clean.js";
-import { fileOf, htmlWords, readMail } from "./mime.js"; import { codeIn } from "./code.js"; import { freshWords } from "./promise.js"; import { helpShort, helpSpeak, helpWords, helpWrite, LANGS, TONES, usable, WRITES, type Smart } from "./smart.js";
+import { fileOf, htmlWords, readMail } from "./mime.js"; import { codeIn } from "./code.js"; import { freshWords } from "./promise.js"; import { helpHear, helpShort, helpSpeak, helpWords, helpWrite, LANGS, TONES, usable, WRITES, type Smart } from "./smart.js";
 import { newcomers } from "./many.js";
 import { seeInto } from "./see.js";
 import type { PushTo } from "./push.js";
@@ -146,7 +146,7 @@ export const CALLS: Record<string, Call> = {
   "me.details.set": { fn: "assigned_to_staff", may: "me", run: (k, a) => k.co.setDetails(k.who.person, a.o("details", 20_000), "self") },
 
   // ---- smart help: a model reads and writes, a person decides
-  "smart": { fn: "off_switch", may: "me", run: async (k) => ({ ready: usable(k.w.smart), talk: has("two_languages_one_talk", k.tier), most: k.most("smart_help_a_month"), ...await k.co.smartState(k.who.person, k.now) }) },
+  "smart": { fn: "off_switch", may: "me", run: async (k) => ({ ready: usable(k.w.smart), voice: has("voice_email", k.tier), hears: usable(k.w.smart) && !!k.w.smart.hear, talk: has("two_languages_one_talk", k.tier), most: k.most("smart_help_a_month"), ...await k.co.smartState(k.who.person, k.now) }) },
   "smart.set": { fn: "off_switch", may: "me", run: (k, a) => k.co.setSmart(k.who.person, a.b("on")) },
   "smart.write": { fn: "write_and_reply", may: "answer", run: async (k, a) => {
     const how = a.one("how", WRITES), id = a.so("id"), l = how === "reply" ? await talkOf(k, (await message(k, id)).thread, id) : [];
@@ -159,6 +159,10 @@ export const CALLS: Record<string, Call> = {
   "smart.words": { fn: "translate", may: "read", run: async (k, a) => {
     const m = await message(k, a.s("id")), to = a.one("to", LANGS), what = `words/${to}`, st = await k.co.smartState(k.who.person, k.now); need(m.place !== "held", "smart_unsafe"); if (st.company && st.mine) { const had = await k.box.aid(m.id, what); if (had) return had; }
     const mail = readMail(await rawOf(k, m)), v = await smartly(k, (s) => helpWords(s, { subject: m.subject, words: mail.text.trim() ? mail.text : htmlWords(mail.html) }, to)); await k.box.keepAid(m.id, what, null, v, k.now); return v;
+  } },
+  "voice.words": { fn: "voice_email", may: "read", run: async (k, a) => {
+    const lang = a.so("lang", 20); if (a.has("key")) { const b = await k.keep.readFile(a.s("key", 300)); need(b, "file_unknown"); return smartly(k, (s) => helpHear(s, b!, lang)); }
+    const m = await message(k, a.s("id")), path = a.s("path", 100), what = `hear ${path}`, st = await k.co.smartState(k.who.person, k.now); need(m.place !== "held", "smart_unsafe"); if (st.company && st.mine) { const had = await k.box.aid(m.id, what); if (had) return had; } const f = fileOf(await rawOf(k, m), path); need(f, "file_unknown"); const v = await smartly(k, (s) => helpHear(s, f!.bytes, lang)); await k.box.keepAid(m.id, what, null, v, k.now); return v;
   } },
   "smart.talk": { fn: "two_languages_one_talk", may: "answer", run: async (k, a) => { const to = a.so("to", 20); if (to) a.one("to", LANGS); await k.box.setTongue(a.n("thread"), to); } },
   "smart.speak": { fn: "two_languages_one_talk", may: "answer", run: (k, a) => { const to = a.one("to", LANGS), text = a.s("text", 60_000); return smartly(k, (s) => helpSpeak(s, text, to)); } },

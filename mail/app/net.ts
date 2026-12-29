@@ -19,7 +19,7 @@ export function plainOf(html: string): string {
   for (const m of html.matchAll(/<(\/?)([a-z][a-z0-9]*)\b[^>]*>|<![^>]*>|([^<]+)|</gi)) { const tag = (m[2] ?? "").toLowerCase(), shut = !!m[1]; if (hidden) { if (shut && tag === hidden) hidden = ""; } else if (m[3] !== undefined) out += m[3].replace(/&(nbsp|#160|lt|gt|quot|#39|amp);/g, (c) => say[c]!); else if (m[0] === "<") out += "<"; else if (!shut && (tag === "style" || tag === "script")) hidden = tag; else if (tag === "br" || (shut && /^(p|div|li|h\d|tr|blockquote)$/.test(tag))) out += "\n"; }
   return out.replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
 }
-export const kindOf = (f: { name: string; type: string; risk: string }): FileChip["kind"] => f.risk === "program" || f.risk === "hidden_name" ? "program" : f.type.startsWith("image/") || /\.(png|jpe?g|gif|webp|heic|svg)$/i.test(f.name) ? "picture" : f.type.startsWith("video/") || /\.(mp4|mov|mkv|avi|webm)$/i.test(f.name) ? "film" : /sheet|excel|csv/.test(f.type) || /\.(xlsx?|csv|ods)$/i.test(f.name) ? "sheet" : "doc";
+export const kindOf = (f: { name: string; type: string; risk: string }): FileChip["kind"] => f.risk === "program" || f.risk === "hidden_name" ? "program" : f.type.startsWith("image/") || /\.(png|jpe?g|gif|webp|heic|svg)$/i.test(f.name) ? "picture" : f.type.startsWith("audio/") || /\.(mp3|m4a|wav|ogg|oga|opus|flac|amr|aac)$/i.test(f.name) ? "sound" : f.type.startsWith("video/") || /\.(mp4|mov|mkv|avi|webm)$/i.test(f.name) ? "film" : /sheet|excel|csv/.test(f.type) || /\.(xlsx?|csv|ods)$/i.test(f.name) ? "sheet" : "doc";
 const SHOWN: Record<string, Place> = { inbox: "inbox", archive: "archive", snoozed: "snoozed", sent: "sent", drafts: "drafts", scheduled: "scheduled", spam: "spam", trash: "trash", held: "spam", door: "door", waits: "sent", first: "inbox", out: "sent" };
 
 const isLink = (f: FileChip): boolean => /^https?:/.test(f.link ?? "");
@@ -146,6 +146,8 @@ export class NetDoor implements Door {
   confirm(id: string): Promise<Answer> { return this.ask("must.read", { id }); }
   saw(id: string, yes: boolean): Promise<Answer> { return this.ask("mail.seen", { box: this.boxOf(id), id, yes }); }
   async tongue(conv: string, to: string): Promise<Answer> { const t = this.talks.get(conv)!, a = await this.ask("smart.talk", { box: this.real(t.c.box), thread: this.thread(conv), to }); if (!a.error) { if (to) t.c.tongue = to; else delete t.c.tongue; } return a; }
+  async sound(href: string): Promise<Uint8Array | null> { if (!href.startsWith(under("/api/")) && !href.startsWith("blob:")) return null; const r = await fetch(href, { credentials: "same-origin" }); return r.ok ? new Uint8Array(await r.arrayBuffer()) : null; }
+  async hear(d: Draft, f: File, lang: string): Promise<Answer> { const a = await this.put(`upload?box=${encodeURIComponent(this.real(d.box))}`, f); return a.error ? a : this.ask("voice.words", { box: this.real(d.box), key: (a.v as { key: string }).key, lang }); }
   private asked: Knock | null = null; knock(): Knock | null { return this.asked; }
   async calm(): Promise<Answer> { const r = await this.ask("me.trust.stop", {}); if (!r.error) { this.asked = null; this.changed(); } return r; }
   private canWork = false; works(): boolean { return this.canWork; }

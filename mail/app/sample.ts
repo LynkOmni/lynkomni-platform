@@ -1,7 +1,7 @@
 /** Made-up mail, kept in the page: every person, company and address is invented. It answers like the engine does, so the screens can be tried. */
 import { FRENCH } from "./sample-smart.js"; import { SAID } from "./sample-law.js"; import { clean, EVERY, snippet } from "./door.js";
 export { snippet };
-import { samplePour } from "./sample-move.js"; import type { Question } from "../src/letter.js"; import type { Act, Answer, Box, Conv, Door, Draft, FileChip, Knock, Msg, News, Quick, Trip, Who, Way } from "./door.js";
+import { wavOf } from "./sounds.js"; import { samplePour } from "./sample-move.js"; import type { Question } from "../src/letter.js"; import type { Act, Answer, Box, Conv, Door, Draft, FileChip, Knock, Msg, News, Quick, Trip, Who, Way } from "./door.js";
 const MIN = 60_000, HOUR = 60 * MIN, DAY = 24 * HOUR, KB = 1024, MB = 1024 * KB;
 const who = (name: string, email: string): Who => ({ name, email });
 const P = { ama: who("Ama Mensah", "ama@group.example"), kofi: who("Kofi Boateng", "kofi@group.example"), lena: who("Lena Hoffmann", "lena@group.example"), tunde: who("Tunde Adeyemi", "tunde@group.example"), team: who("Sales", "sales@group.example"), info: who("Info", "info@group.example"),
@@ -34,6 +34,7 @@ export function sampleMail(now: number): Conv[] {
     conv(now, "Please confirm your account today", [{ f: P.fake, ago: 2 * HOUR, html: ways("Dear customer,", "We could not confirm your details. Open <a data-says=\"www.marlowbank.example\" data-goes=\"marlow-bank-login.example\">www.marlowbank.example</a> before midnight or your account will be closed."), more: { proven: "no", warn: "false_link" } }], { unread: true }),
     conv(now, "Interview questions for the May issue", [{ f: P.press, ago: 3 * HOUR, html: ways("Dear Ama,", "Thank you for agreeing to talk to us. Here are the five questions. Short answers are perfect, two or three sentences each.", "Could we have them by the 12th?", "The editors") }], { labels: ["Press"] }),
     conv(now, "Your January statement is ready", [{ f: P.bank, ago: 8 * HOUR, html: ways("Your statement for January is ready. Sign in on our own website to read it. We never ask for your password by email.") }], { labels: ["Money"] }),
+    conv(now, "Voice message about the music", [{ f: P.zoe, ago: 27 * HOUR, html: ways("Hi Ama,", "I am on the train, so I speak instead of typing. Please listen when you have a minute.", "Zoe"), files: [file("Voice message 2026-12-26 09.40.m4a", 190 * 1024, "sound")] }]),
     conv(now, "Film for the opening, 3.2 GB", [{ f: P.zoe, ago: 21 * HOUR, html: ways("Hi Ama,", "The film is finished! It is too big for an email, so here is the link. It works until the end of the month.", "Zoe"), files: [file("Opening film.mp4", 3.2 * 1024 * MB, "film", "30")] }], { star: true, labels: ["Team"] }),
     conv(now, "Lease for the second floor", [
       { f: P.greta, ago: 3 * DAY, html: ways("Dear Ama,", "I have read the lease. Two points need changing before anyone signs: the notice period (clause 9) and who pays for the lift (clause 14)."), files: [file("Lease, my notes.docx", 212 * KB, "doc")] },
@@ -69,6 +70,8 @@ export function sampleMail(now: number): Conv[] {
 }
 const last = (c: Conv): number => c.msgs.at(-1)?.at ?? 0;
 
+/** A made-up voice for the preview: twelve soft notes, so the player has something to play. */
+const hum = (): Uint8Array => { const rate = 8000, s = new Float32Array(rate * 6); for (let i = 0; i < s.length; i++) { const t = i / rate, n = Math.floor(t * 2), at = t * 2 - n; s[i] = Math.sin(2 * Math.PI * 220 * 2 ** ([0, 4, 7, 12, 7, 4, 2, 5, 9, 5, 2, 0][n]! / 12) * t) * Math.min(1, at * 12) * (1 - at) * 0.25; } return wavOf(s, rate); };
 export class SampleDoor implements Door {
   /** How the made-up inbox is sorted, and what the person moved. */
   tabs = ["main", "updates", "offers", "social", "forums"]; moved = new Map<string, string>(); firsts = new Map<string, boolean>();
@@ -130,6 +133,8 @@ export class SampleDoor implements Door {
   async saw(): Promise<Answer> { return { v: { done: true } }; }
   private gone = new Set<string>();
   async tongue(conv: string, to: string): Promise<Answer> { const c = this.one(conv); if (c) { if (to) c.tongue = to; else delete c.tongue; } return { v: null }; }
+  async sound(href: string): Promise<Uint8Array | null> { if (href.startsWith("blob:")) return new Uint8Array(await (await fetch(href)).arrayBuffer()); return hum(); }
+  async hear(): Promise<Answer> { await new Promise((r) => setTimeout(r, 700)); return { v: { text: "Hello, this is how my voice reads when it is written down." } }; }
   works(): boolean { return true; }
   /** Set by the walk and the pictures; nobody asks in the preview by itself. */ knocked: Knock | null = null; knock(): Knock | null { return this.knocked; }
   async calm(): Promise<Answer> { this.knocked = null; return { v: { stopped: true } }; }

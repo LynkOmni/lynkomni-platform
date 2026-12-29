@@ -4,7 +4,7 @@ import type { FactCard } from "../src/card.js"; import type { Question } from ".
 export interface Who { name: string; email: string }
 /** Where a sent email is for one person, and why it did not arrive. */
 export interface Trip { address: string; state: "going" | "late" | "there" | "refused"; why: "" | "nobody" | "full" | "large" | "blocked" | "late" | "other"; at?: number; /** When they said they read it, and when it was taken back from them. */ seen?: number; back?: number; hidden?: boolean; words?: string }
-export interface FileChip { name: string; size: number; kind: "doc" | "picture" | "sheet" | "film" | "program"; link?: string; type?: string; /** A picture that stands in the words has a name there. */ cid?: string; /** On its way up. */ going?: boolean; done?: number }
+export interface FileChip { name: string; size: number; kind: "doc" | "picture" | "sheet" | "film" | "sound" | "program"; link?: string; type?: string; /** A picture that stands in the words has a name there. */ cid?: string; /** On its way up. */ going?: boolean; done?: number }
 export interface Way { locked: boolean | null; by: string; seals: string[]; spf: string; dkim: string; dmarc: string }
 /** Where an email stands on the ladder: the mailboxes that hold it from the bottom up, who did something with it, and whom the clock calls next. */
 export interface Standing { rows: { address: string; name: string; here: boolean; place: string; did: { what: string; who: string; at: number } | null; called: number | null }[]; next: { to: string; at: number }[] }
@@ -29,6 +29,7 @@ export type Act = "archive" | "trash" | "spam" | "inbox" | "read" | "unread" | "
 export interface Knock { name: string; opens: number; open: boolean }
 export interface Door {
   /** The language the other side of this talk reads and writes; empty ends it. */ tongue?(conv: string, to: string): Promise<Answer>;
+  /** The bytes of a sound, to be played here. */ sound?(href: string): Promise<Uint8Array | null>; /** What is said in a sound of this device, as words. */ hear?(d: Draft, f: File, lang: string): Promise<Answer>;
   /** Somebody they trust asked to read this mailbox, or reads it by now. */ knock?(): Knock | null; /** Ends such a request. */ calm?(): Promise<Answer>;
   /** An email can become an order, a bill, a booking, a ticket or a task here. */ works?(): boolean;
   /** Ends the lock of a sent email at once. */ unlock?(msg: string): Promise<Answer>;
