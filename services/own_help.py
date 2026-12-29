@@ -19,8 +19,8 @@ SAYS = {"empty": "write the text first", "plan": "opening tickets from an app co
 minute = lambda t: int(t // 60)
 # The steps that belong to the desk's people; each is one step of the engine, in the same order of arguments.
 STAFF = ("add_hours", "set_hours", "remove_hours", "add_team", "set_team", "remove_team", "set_times", "add_person", "set_person", "set_role", "remove_person", "add_kind", "set_kind", "remove_kind", "add_ready", "set_ready", "remove_ready",
-         "approve_ready", "add_article", "set_article", "remove_article", "show_article", "add_rule", "set_rule", "remove_rule", "switch_rule", "set_report", "remove_report", "use_advice", "hush", "set_own_role", "remove_own_role", "set_sign_in", "remove_sign_in", "set_strict", "ask_data", "agree", "look", "try_start", "try_step", "try_stop", "go_live", "take_back", "take", "note", "wait_for", "solve", "pass_on", "ask", "answer_ask", "tie", "untie", "answer_all", "set_time", "remove_time", "set_view", "remove_view", "ask_expert", "add_partner", "remove_partner", "away", "give_word", "split", "keep_from")
-MOVES = ("remove_person", "set_person", "set_role", "set_own_role", "pass_on", "remove_kind", "go_live", "take_back", "away", "keep_from")         # after these a waiting ticket may have somebody new
+         "approve_ready", "add_article", "set_article", "remove_article", "show_article", "add_rule", "set_rule", "remove_rule", "switch_rule", "set_report", "remove_report", "use_advice", "hush", "set_own_role", "remove_own_role", "set_sign_in", "remove_sign_in", "set_strict", "ask_data", "agree", "look", "try_start", "try_step", "try_stop", "go_live", "take_back", "take", "note", "wait_for", "solve", "pass_on", "ask", "answer_ask", "tie", "untie", "answer_all", "set_time", "remove_time", "set_view", "remove_view", "ask_expert", "add_partner", "remove_partner", "away", "give_word", "split", "keep_from", "set_guide", "switch_guide", "remove_guide")
+MOVES = ("remove_person", "set_person", "set_role", "set_own_role", "pass_on", "remove_kind", "go_live", "take_back", "away", "keep_from", "set_guide", "switch_guide", "remove_guide")         # after these a waiting ticket may have somebody new
 
 
 class OwnHelpDesks:
@@ -272,6 +272,15 @@ class OwnHelpDesks:
         d, at = s._desk(business), minute(time.time() if now is None else now); r = d.give_back_time(customer, ticket, at)
         if r["ok"]: d.assign(at); s._keep(business, "time_given_back", s._number(d, ticket), now)
         return r
+    def guide_answer(s, business, customer, ticket, yes, done, now=None):
+        """The customer's own press on the step in front of them (Done or Yes; anything else brings a person)."""
+        if type(done) is not int: return {"ok": False, "why": "step"}
+        return s._guide(business, ticket, now, lambda d, at: d.guide_answer(customer, ticket, yes, done, at))
+    def guide_person(s, business, customer, ticket, now=None): return s._guide(business, ticket, now, lambda d, at: d.guide_person(customer, ticket, at))
+    def _guide(s, business, ticket, now, act):
+        d, at = s._desk(business), minute(time.time() if now is None else now); r = act(d, at)
+        if r["ok"]: d.assign(at); s._keep(business, "guide_step", s._number(d, ticket), now)
+        return r
     def remind(s, business, now):
         """Each chosen time that is near, told to its customer once."""
         d, at = s.of(business), minute(now); near = [t for t in d.tickets if d._later(t, at) and t["time"]["at"] - at <= REMIND] if d else []
@@ -339,7 +348,7 @@ class OwnHelpDesks:
         """Waiting tickets find a person who came free, long-solved ones close, and each ticket that is nearly late is told once to a lead."""
         d, at = s.of(business), minute(now)
         if not d: return []
-        gone = any("lost" in p for p in d.people); given, closed, late, cleared = d.assign(at), d.close(at), d.tick(at), d.clear(at); given = [*given, *d.assign(at)]        # what an absent helper left goes on in the same minute
+        gone = any("lost" in p for p in d.people) or any(d._guided(t) for t in d.tickets); given, closed, late, cleared = d.assign(at), d.close(at), d.tick(at), d.clear(at); given = [*given, *d.assign(at)]        # what an absent helper left goes on in the same minute
         for x in cleared:
             for f in x["files"]: s.p.attachments.drop(f)
         for id_ in late:

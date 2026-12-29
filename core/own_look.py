@@ -23,7 +23,7 @@ PAGE = re.compile(r"/(?!/)[^\s*?#]*\*?")
 
 def new_more():
     return {"ready": 0, "second": "", "message": "", "button": "", "words": {}, "welcomes": {}, "greets": [], "footer": {"preset": 0, "contact": "", "links": [], "social": [], "legal": "", "columns": 1, "shows": []},
-            "chat": {"shape": 0, "side": "end", "words": {}, "size": "medium", "hello": {}}, "letters": 0, "sounds": 0, "layout": 0, "order": [], "questions": [], "rating": {"style": "stars", "ask": {}, "marks": {}}, "code": "standard", "dark": no_dark(), "feet": []}
+            "chat": {"shape": 0, "side": "end", "words": {}, "size": "medium", "hello": {}}, "letters": 0, "sounds": 0, "layout": 0, "order": [], "questions": [], "rating": {"style": "stars", "ask": {}, "marks": {}}, "tone": "plain", "code": "standard", "dark": no_dark(), "feet": []}
 
 
 def new_look(name, colour=None):
@@ -60,7 +60,7 @@ def whole(x):
                 "footer": {"preset": number(f["preset"]), "contact": text(f["contact"]), "links": rows(f["links"], 60, lambda v: text(v, 2000)), "social": rows(f["social"], 60, lambda v: text(v, 2000)), "legal": text(f["legal"]), "columns": one(f.get("columns", 1), (1, 2)), "shows": rows(f.get("shows", []), P["foot_pictures"]["max"], lambda v: text(v, 120))},
                 "chat": {"shape": number(c["shape"]), "side": one(c["side"], ("start", "end")), "words": words(c["words"]), "size": one(c["size"], P["button_sizes"]), "hello": words(c.get("hello", {}))}, "letters": number(m["letters"]), "sounds": number(m["sounds"]), "order": order_of(m.get("order", [])), "layout": number(m.get("layout", 0)),
                 "questions": rows(m["questions"], 100, lambda q: {"id": text(q["id"], 12), "ask": words(q["ask"]), "kind": one(q["kind"], ("text", "choice", "number")), "choices": rows(q["choices"], 100, text), "must": yes(q["must"]), **({"after": {"id": text(q["after"]["id"], 12), "is": text(q["after"]["is"])}} if q.get("after") else {})}),
-                "rating": {"style": one(r["style"], tuple(P["ratings"])), "ask": words(r["ask"]), "marks": words(r.get("marks", {}))}, "code": one(m["code"], tuple(P["codes"])),
+                "rating": {"style": one(r["style"], tuple(P["ratings"])), "ask": words(r["ask"]), "marks": words(r.get("marks", {}))}, "tone": one(m.get("tone", "plain"), tuple(P["tones"]["list"])), "code": one(m["code"], tuple(P["codes"])),
                 "dark": {k: text(m.get("dark", {}).get(k, ""), 12) for k in no_dark()}, "feet": rows(m.get("feet", []), P["feet"]["max"], lambda v: {"page": text(v["page"], 300), "preset": number(v["preset"])})}
     except (KeyError, TypeError, AttributeError):
         raise ValueError("this is not a look") from None
@@ -202,6 +202,7 @@ def check(tier, m):
             else:
                 b = next((j for j, y in enumerate(qs) if y["id"] == q["after"]["id"]), -1)
                 if b < 0 or b >= i or qs[b]["kind"] != "choice" or q["after"]["is"] not in qs[b]["choices"]: no("questions", "after", f"after{i}")
+    if m.get("tone", "plain") != "plain" and not may(P["tones"]["from"]): no("assistant", "plan", "tone")
     if not may(P["ratings"][m["rating"]["style"]]): no("rating", "plan", "style")
     if m["rating"]["style"] == "own" and may(P["ratings"]["own"]) and (not said(m["rating"].get("marks")) or any(not P["own_marks"][0] <= len(marks_of(v)) <= P["own_marks"][1] for v in m["rating"]["marks"].values() if v.strip())): no("rating", "marks", "marks")
     if any(x.strip() for x in m["footer"].get("shows", [])) and not may(P["foot_pictures"]["from"]): no("footer", "plan", "shows0")
@@ -311,6 +312,7 @@ def down(tier, m):
         if not may(P["welcome_when"][k]): x["welcomes"].pop(k, None)
     if not may(P["greets"]["from"]): x["greets"] = []
     elif not may(P["greets"]["more_from"]): x["greets"] = [{**g, "second": {}} for g in x["greets"] if not (g["lang"] or g["open"] or g["days"])]
+    if not may(P["tones"]["from"]) or not x.get("tone"): x["tone"] = "plain"
     if not may(P["button_words_from"]): x["chat"]["words"] = {}
     if not may(P["button_size_from"]): x["chat"]["size"] = "medium"
     if not may(P["ratings"][x["rating"]["style"]]): x["rating"]["style"] = "stars"

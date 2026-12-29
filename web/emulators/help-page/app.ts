@@ -8,7 +8,7 @@ import { applyLayout, turnedShape } from "../../../ts/src/turn.js";
 import { DEVICES } from "../../../ts/src/interfaces.generated.js";
 import { Country, EventLog, Words, applyRoot, esc, fitToWidth, pageWaiting, panelChange, panelHtml, stateButtons } from "../../../ts/src/emulator.js";
 import type { Build, PanelState } from "../../../ts/src/emulator.js";
-import { OwnHelpDesk } from "../../../ts/src/ownhelp.js";
+import { OwnHelpDesk, ohAsks } from "../../../ts/src/ownhelp.js";
 import { OwnLooks, newOlMore } from "../../../ts/src/ownlook.js";
 import { newOwpState, ownPageAct, ownPageHtml, ownPageInput, ownPageSay } from "../../../ts/src/ownpageview.js";
 import type { OwpLook, OwpState } from "../../../ts/src/ownpageview.js";
@@ -26,7 +26,7 @@ import { watchNames } from "../../../ts/src/names.js";
 import { DeviceKeyboard } from "../../../ts/src/keyboard.js";
 
 declare const DATA: Build;
-const STAGES = ["help_page", "help_page_search", "help_page_questions", "help_page_ticket", "help_page_rating", "help_page_closed", "help_page_brand", "visitor", "visitor_answered", "choosing_a_time", "time_chosen", "no_time_free"] as const;
+const STAGES = ["help_page", "help_page_search", "help_page_questions", "help_page_ticket", "help_page_rating", "help_page_closed", "help_page_brand", "visitor", "visitor_answered", "choosing_a_time", "time_chosen", "no_time_free", "step_by_step", "all_steps_done", "a_person_comes"] as const;
 type Stage = (typeof STAGES)[number];
 const SIZES = { phone: { interface: "phone.touch", width: 390, height: 844, rig: 400 }, tablet: { interface: "tablet.touch", width: 768, height: 1000, rig: 820 }, web: { interface: "computer.pointer", width: 1200, height: 780, rig: 1240 } } as const;
 let SIZE: keyof typeof SIZES = "phone";
@@ -90,6 +90,12 @@ function stage(k: Stage): void {
   else if (k === "choosing_a_time" || k === "time_chosen" || k === "no_time_free") {
     if (k === "no_time_free") for (const h of P.D.people) h.off = true;                                 // nobody with the skill is there this week
     const id = P.D.open({ customer: "jean", name: "Jean", way: "help_page", text: t("sup_is_order_wrong"), lang, at: at(9, 58), brand: "main" }).id!; ownPageAct(L, P, `owp:open:${id}`); ownPageAct(L, P, "owp:time:pick"); if (k === "time_chosen") ownPageAct(L, P, (/owp:time:take-\d+/.exec(ownPageHtml(L, P)) ?? [""])[0]);
+  }
+  else if (k === "step_by_step" || k === "all_steps_done" || k === "a_person_comes") {
+    const w2 = P.looks.now.get("main")!; w2.look.assistant = "Kivu Guide"; w2.more.tone = "warm"; const lines = t("ohg_hint").split("\n");
+    P.D.setGuide("ama", "", { name: t("ohg_eg"), kind: "", words: [t("ohg_eg")], steps: [...lines, ...lines].map((x) => ({ text: { [lang]: x }, ask: ohAsks(x) })) }, at(8));
+    if (k === "a_person_comes") P.D.setOnline("ama", false, at(9, 57)); const id = P.D.open({ customer: "jean", name: "Jean", way: "help_page", text: t("ohg_eg"), lang, at: at(9, 58), brand: "main" }).id!; ownPageAct(L, P, `owp:open:${id}`);
+    for (let i = 0; i < (k === "all_steps_done" ? 4 : 1); i += 1) ownPageAct(L, P, `owp:gyes:${i}`); if (k === "a_person_comes") ownPageAct(L, P, "owp:gperson");
   }
   else if (k.startsWith("visitor")) { P.me = null; if (k === "visitor_answered") { P.ask.text = t("sup_is_delivery_late"); P.ask.email = { text: "name@example.com", valid: true }; visitorAct(P.ask, "sv:send"); } }
   draw();
