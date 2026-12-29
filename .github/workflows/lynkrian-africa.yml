@@ -10,7 +10,7 @@ concurrency: {group: "lynkrian-africa-${{ github.ref }}", cancel-in-progress: tr
 jobs:
   africa:
     if: ${{ !github.event.repository.private }}
-    strategy: {fail-fast: false, matrix: {model: [sunflower-qwen3.5-9b, qwen3.5-9b]}}
+    strategy: {fail-fast: false, max-parallel: 1, matrix: {model: [sunflower-qwen3.5-9b, qwen3.5-9b]}}
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     env: {MODEL_DIR: /tmp/lynkrian}

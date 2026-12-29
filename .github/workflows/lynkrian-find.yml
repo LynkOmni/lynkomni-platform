@@ -10,7 +10,7 @@ concurrency: {group: "lynkrian-find-${{ github.ref }}", cancel-in-progress: true
 jobs:
   find:
     if: ${{ !github.event.repository.private }}
-    strategy: {fail-fast: false, matrix: {model: [bekko25, gemma2, granite]}}
+    strategy: {fail-fast: false, max-parallel: 1, matrix: {model: [bekko25, gemma2, granite]}}
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     steps:
@@ -19,6 +19,6 @@ jobs:
         with: {python-version: "3.12"}
       - name: the free program that runs them
         if: matrix.model != 'zap'
-        run: pip install torch --index-url https://download.pytorch.org/whl/cpu && pip install sentence-transformers huggingface_hub einops cryptography
+        run: pip install torch --index-url https://download.pytorch.org/whl/cpu && pip install torchvision pillow sentence-transformers huggingface_hub einops cryptography
       - name: find the ready answer
         run: python tools/assist/find_try.py ${{ matrix.model }}

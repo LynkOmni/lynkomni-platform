@@ -10,7 +10,7 @@ concurrency: {group: "lynkrian-voice-${{ github.ref }}", cancel-in-progress: tru
 jobs:
   voice:
     if: ${{ !github.event.repository.private }}
-    strategy: {fail-fast: false, matrix: {langs: ["en,fr,es,pt,de,it,nl,tr", "ru,uk,bg,id,ms,vi,ja,zh-Hans", "ar,hi,fil,th,ko,pl,ro,el"]}}
+    strategy: {fail-fast: false, max-parallel: 1, matrix: {langs: ["en,fr,es,pt,de,it,nl,tr", "ru,uk,bg,id,ms,vi,ja,zh-Hans", "ar,hi,fil,th,ko,pl,ro,el"]}}
     runs-on: ubuntu-24.04
     timeout-minutes: 240
     steps:

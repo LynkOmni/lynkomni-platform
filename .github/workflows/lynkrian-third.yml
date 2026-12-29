@@ -10,7 +10,7 @@ concurrency: {group: "lynkrian-third-${{ github.ref }}", cancel-in-progress: tru
 jobs:
   third:
     if: ${{ !github.event.repository.private }}
-    strategy: {fail-fast: false, matrix: {model: [gpt-oss-20b, qwen3.5-9b], set: [seventeenth-1of2, seventeenth-2of2, eighteenth-1of2, eighteenth-2of2]}}
+    strategy: {fail-fast: false, max-parallel: 1, matrix: {model: [gpt-oss-20b, qwen3.5-9b], set: [seventeenth-1of2, seventeenth-2of2, eighteenth-1of2, eighteenth-2of2]}}
     runs-on: ubuntu-24.04
     timeout-minutes: 300
     env: {MODEL_DIR: /tmp/lynkrian}
