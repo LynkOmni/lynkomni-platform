@@ -11,7 +11,10 @@ from core.api_fields import CHAT
 from identity.arrive_safe import uuid7
 
 APP = "app"
-SAYS = {**CHAT["says"], "conversation": "there is no such conversation", "with_person": "a person is answering this customer: leave a note for them instead (kind note)", "state": "a conversation never goes back to new", "agent": "there is no such person"}
+SAYS = {**CHAT["says"], "conversation": "there is no such conversation", "with_person": "a person is answering this customer: leave a note for them instead (kind note)", "state": "a conversation never goes back to new", "agent": "there is no such person",
+        "mail_person": "nobody said which address this person has in the mail, or they may not answer in this mailbox", "mail_off": "the emails of this mailbox are no longer joined with the inbox: answer in the mail", "mail_gone": "this email is no longer in the mailbox",
+        "mail_away": "the mail doesn't answer just now: nothing was sent, try again in a moment", "mail_waits": "somebody looks at this answer before it leaves; it stands here once it did", "mail_leak": "this answer holds something that may not leave the company: look at it in the mail",
+        "mail_full": "this mailbox sent as many emails as it may today", "mail_refused": "the mail did not take this answer: write it there"}
 minute = lambda t: int(t // 60)
 
 
@@ -62,7 +65,10 @@ class ContactCentre:
     def answer(s, m, conv, person, text, kind="public", confirm=False, seen=None, now=None):
         b, at = s.of(m), minute(time.time() if now is None else now)
         if person == APP and kind == "public" and conv in b.convs and s.taken(m, conv, at): raise ValueError("with_person")
-        r = b.write(conv, person, kind, text, at, confirm, seen)
+        r = b.may_write(conv, person, kind, text, at, confirm, seen)
+        if r is None and kind == "public" and s.p.mail_inbox.here(m, conv):                 # this customer wrote an email: the answer leaves as one, and stands here only once it did
+            r = s.p.mail_inbox.send(m, conv, person, b._hide(b.convs[conv], text)[0], confirm)
+        r = r or b.write(conv, person, kind, text, at, confirm, seen)
         if r["ok"]: s._said(m, conv, "business", r)
         elif person == APP: raise (KeyError("there is no such record") if r["why"] == "conversation" else ValueError(r["why"]))
         return r
@@ -125,7 +131,7 @@ class ContactCentre:
         b, at, r, out = s.of(m), minute(now), s.reminders.get(m), []
         if not r: return out
         for c in list(b.convs.values()):
-            if c["state"] != "pending" or at - c["last"] < r["after"]: continue
+            if c["state"] != "pending" or at - c["last"] < r["after"] or s.p.mail_inbox.here(m, c["id"]): continue      # a quiet email is followed up in the mail
             f = b.fill(r["saved"], {}, c["lang"]); x = b.remind(c["id"], f["text"], at) if f["ok"] else f
             if x["ok"]: s._said(m, c["id"], "assistant", x); out.append(c["id"])
         return out

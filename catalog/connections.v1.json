@@ -2180,6 +2180,19 @@
    "build_section": 4
   },
   {
+   "id": "mail-chat-inbox",
+   "from": "mail",
+   "to": "lynkchat",
+   "what": "The emails of a mailbox several people share stand in the one inbox beside the chats, and one answer counts in both: only for mailboxes the business chose, never a marked or locked email",
+   "events": [
+    "ConversationOpened",
+    "MessagePosted"
+   ],
+   "planned_events": [],
+   "consent": "merchant",
+   "build_section": 11
+  },
+  {
    "id": "crm-mail-known",
    "from": "lynkcrm",
    "to": "mail",

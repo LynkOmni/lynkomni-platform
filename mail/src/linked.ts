@@ -18,11 +18,14 @@ export type MoneyFor = "run" | "all";
 const DAY = 86_400_000, MOST = 2000, SPAN = 800, need = (ok: unknown, code: string, x = ""): void => { if (!ok) throw new MailError(code, x); };
 
 export class Linked {
-  constructor(private s: Sql) { shape(s, "linked", [["CREATE TABLE linked (k TEXT PRIMARY KEY, v TEXT NOT NULL)"], ["CREATE TABLE staffed (number TEXT PRIMARY KEY, person TEXT NOT NULL)", "CREATE TABLE offs (person TEXT NOT NULL, first INTEGER NOT NULL, last INTEGER NOT NULL)"], ["CREATE TABLE pages (mailbox TEXT PRIMARY KEY, since INTEGER NOT NULL)"]]); }
+  constructor(private s: Sql) { shape(s, "linked", [["CREATE TABLE linked (k TEXT PRIMARY KEY, v TEXT NOT NULL)"], ["CREATE TABLE staffed (number TEXT PRIMARY KEY, person TEXT NOT NULL)", "CREATE TABLE offs (person TEXT NOT NULL, first INTEGER NOT NULL, last INTEGER NOT NULL)"], ["CREATE TABLE pages (mailbox TEXT PRIMARY KEY, since INTEGER NOT NULL)"], ["CREATE TABLE beside (mailbox TEXT PRIMARY KEY)"]]); }
   get money(): MoneyFor { return one<{ v: string }>(this.s, "SELECT v FROM linked WHERE k = 'money'")?.v === "all" ? "all" : "run"; }
   setMoney(v: MoneyFor): void { this.s.run("INSERT INTO linked (k, v) VALUES ('money', ?) ON CONFLICT (k) DO UPDATE SET v = excluded.v", v); }
   /** The mailboxes whose emails may stand on a customer's page in LynkCRM, and from when: nothing from before the yes ever does. */
   pages(): { mailbox: string; since: number }[] { return this.s.all<{ mailbox: string; since: number }>("SELECT mailbox, since FROM pages ORDER BY mailbox").map((r) => ({ mailbox: r.mailbox, since: r.since })); }
+  /** The shared mailboxes whose emails stand in the inbox of LynkChat too. */
+  beside(): string[] { return this.s.all<{ mailbox: string }>("SELECT mailbox FROM beside ORDER BY mailbox").map((r) => r.mailbox); }
+  setBeside(mailbox: string, on: boolean): void { if (on) this.s.run("INSERT OR IGNORE INTO beside (mailbox) VALUES (?)", mailbox); else this.s.run("DELETE FROM beside WHERE mailbox = ?", mailbox); }
   setPage(mailbox: string, on: boolean, now: number): void { if (on) this.s.run("INSERT OR IGNORE INTO pages (mailbox, since) VALUES (?, ?)", mailbox, now); else this.s.run("DELETE FROM pages WHERE mailbox = ?", mailbox); }
   /** Which staff record belongs to which person here. */
   staff(): Map<string, string> { return new Map(this.s.all<{ number: string; person: string }>("SELECT number, person FROM staffed ORDER BY number").map((r) => [r.number, r.person])); }

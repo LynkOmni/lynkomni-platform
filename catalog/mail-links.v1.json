@@ -89,7 +89,9 @@
   },
   "inbox": {
    "what": "The emails of a shared mailbox stand in the same inbox as its chats, and one answer counts in both",
-   "state": "due"
+   "state": "built",
+   "code": "services/mail_inbox.py",
+   "test": "tests/test_mail_inbox.py"
   },
   "flow": {
    "what": "An email can start one of the business's automations, and an automation can prepare an email",

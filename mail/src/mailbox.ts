@@ -27,7 +27,7 @@ import { MailError, type Step } from "./company.js"; import type { Figures, Keep
 import { domainOf, plain, type Person } from "./address.js";
 import { randomName, utf8 } from "./bytes.js";
 import { checkDesign, type Design, type Signature } from "./signature.js";
-import { languageOf } from "./language.js"; import { addressesIn, checkLetter, nextTime, noLetter, questions, type Question, type Head, type Letter, type LetterFile, type LetterRow, type LetterState, type SendLimits, type Trip } from "./letter.js";
+import { languageOf } from "./language.js"; import { Chats } from "./chats.js"; import { addressesIn, checkLetter, nextTime, noLetter, questions, type Question, type Head, type Letter, type LetterFile, type LetterRow, type LetterState, type SendLimits, type Trip } from "./letter.js";
 import type { FileNote, Parcel, Proof } from "./parcel.js"; import { trapIn } from "./target.js";
 
 export const DAY = 86_400_000, TRASH_DAYS = 30, THREAD_MAX = 300, UNDO_MS = 30 * 60_000;
@@ -41,7 +41,7 @@ export interface Arrival {
   /** Addresses of people here who have the name the sender uses. */ namesakes?: string[]; /** An alert of another service that the company sends to this mailbox. */ turn?: Turn; /** It belongs to somebody under Attack mode. */ tight?: boolean; /** And the sender is a colleague. */ home?: boolean; /** A help mailbox: its help desk gives each email from a person a ticket number. */ desk?: boolean; /** The plan looks for promises in emails. */ vows?: boolean; /** A message of the company that has to be read: nothing keeps it out of the inbox. */ must?: string; /** A practice scam of the company: it reaches the inbox and goes nowhere else. */ drill?: string; /** It asks to look at an email before it leaves, or brings one back: the same. */ check?: string; answered: boolean; bill: boolean; mine: string[]; now: number;    // an automatic answer was given already; it is a bill; the addresses of this mailbox
 }
 export interface Delivered { fresh: boolean; place: Place; id: string; jobs: number }
-export type JobKind = "seal" | "climb" | "answer" | "mark" | "alert" | "drop" | "post" | "files" | "ticket" | "learn" | "read" | "mass" | "invite" | "ring" | "day" | "small" | "must" | "must_mine" | "must_again" | "drill" | "drill_mine" | "alike" | "lock_code" | "stops" | "unopened" | "bring" | "unbring" | "trust" | "past" | "with" | "back" | "poll_over" | "poll_again" | "check_again" | "check_back" | "booked";
+export type JobKind = "seal" | "climb" | "answer" | "mark" | "alert" | "drop" | "post" | "files" | "ticket" | "chat" | "learn" | "read" | "mass" | "invite" | "ring" | "day" | "small" | "must" | "must_mine" | "must_again" | "drill" | "drill_mine" | "alike" | "lock_code" | "stops" | "unopened" | "bring" | "unbring" | "trust" | "past" | "with" | "back" | "poll_over" | "poll_again" | "check_again" | "check_back" | "booked";
 /** Who changes the calendar, and what the invited read in their own words. */
 export interface CalHow { me: Person; mine: string[]; who: string; now: number; free?: string[]; limits?: SendLimits; /** Nobody is told. */ quiet?: boolean; note?: string; say?: Partial<Record<Method, { subject: string; text: string }>> }
 export interface Job { n: number; key: string; kind: JobKind; data: Record<string, unknown>; tries: number }
@@ -133,8 +133,8 @@ const ruled = (k: Keep): { sql: string; v: Value[] } => {
 };
 
 export class Mailbox {
-  private asks: Asks; private learnt: LearntBook; private moves: Moves; private past: Past; private joint: Joints; private folk: Contacts; private papers: Papers; private talk: Talk; private pays: Pays; private many: Masses; private dates: Diary; private todo: Todo; private vow: Vows; private rota: Rota; private aids: Aids; private locks: Locks; private polls: Polls; private seals: SealBook; private books: Books;
-  constructor(private s: Sql, readonly id: string) { shape(s, "mailbox", SHAPE); this.moves = new Moves(s); this.past = new Past(s); this.joint = new Joints(s); this.folk = new Contacts(s); this.papers = new Papers(s); this.talk = new Talk(s); this.pays = new Pays(s); this.many = new Masses(s); this.dates = new Diary(s); this.todo = new Todo(s); this.asks = new Asks(s); this.learnt = new LearntBook(s); this.locks = new Locks(s); this.polls = new Polls(s); this.seals = new SealBook(s); this.books = new Books(s); this.vow = new Vows(s); this.aids = new Aids(s); this.rota = new Rota(s, () => this.zone(), () => this.get("clock", null as Clock | null), (c) => this.set("clock", c)); }
+  private asks: Asks; private chats: Chats; private learnt: LearntBook; private moves: Moves; private past: Past; private joint: Joints; private folk: Contacts; private papers: Papers; private talk: Talk; private pays: Pays; private many: Masses; private dates: Diary; private todo: Todo; private vow: Vows; private rota: Rota; private aids: Aids; private locks: Locks; private polls: Polls; private seals: SealBook; private books: Books;
+  constructor(private s: Sql, readonly id: string) { shape(s, "mailbox", SHAPE); this.chats = new Chats(s); this.moves = new Moves(s); this.past = new Past(s); this.joint = new Joints(s); this.folk = new Contacts(s); this.papers = new Papers(s); this.talk = new Talk(s); this.pays = new Pays(s); this.many = new Masses(s); this.dates = new Diary(s); this.todo = new Todo(s); this.asks = new Asks(s); this.learnt = new LearntBook(s); this.locks = new Locks(s); this.polls = new Polls(s); this.seals = new SealBook(s); this.books = new Books(s); this.vow = new Vows(s); this.aids = new Aids(s); this.rota = new Rota(s, () => this.zone(), () => this.get("clock", null as Clock | null), (c) => this.set("clock", c)); }
 
   // ---- the address book -------------------------------------------------------------------------------------------------------------
   contacts(o: { q?: string; group?: string; next?: string; limit?: number } = {}): { rows: Contact[]; next: string; count: number } { return this.folk.list(o); }
@@ -362,6 +362,7 @@ export class Mailbox {
     if (!how.up && !x.quiet) this.watches(family, how.steps, how.bill, how.now);
     for (const d of x.doings) if (d.do === "forward" && !how.drill) this.climb(family, d.to, x.path, how.wroteTo, answered, how.now, how.tight);
     if (this.get("desk", false) && p.machine === "" && x.from && !how.mine.includes(x.from)) this.job("ticket", `ticket:${family}`, { family, to: how.wroteTo }, how.now);
+    if (this.get("chat", false) && theirs && !p.list && !how.drill && !this.colleague(x.from, how.mine)) this.job("chat", `chat:${family}`, { family }, how.now);
     this.toRead(family, how.now); if (one(this.s, "SELECT 1 FROM files f JOIN messages m ON m.n = f.message WHERE m.id = ? AND (f.type = 'text/calendar' OR lower(f.name) LIKE '%.ics') LIMIT 1", family)) this.job("invite", `invite:${family}`, { family }, how.now);
     const thread = one<{ thread: number }>(this.s, "SELECT thread FROM messages WHERE id = ?", family)!.thread; if (p.machine === "" && !x.quiet) this.handOut(how.now);
     if (!x.quiet || x.vip) { const c = x.vip ? null : this.callers(thread, how.now); this.job("alert", `alert:${family}`, { family, vip: x.vip, ...(c?.people ? { people: c.people, fresh: true } : {}) }, c?.at ?? how.now); }
@@ -388,7 +389,7 @@ export class Mailbox {
   sendUp(id: string, to: string, now: number): void { const m = this.message(id); need(m, "message_unknown", id); this.s.tx(() => this.climb(id, to, m!.info.path, m!.wrote_to[0] ?? "", true, now)); }
 
   /** An email a person of this mailbox wrote and sent: it is read, it is theirs, and the people in it are known from now on. */
-  keepOwn(p: Parcel, now: number, answers?: { id: string; who: string }, vows = true): string {
+  keepOwn(p: Parcel, now: number, answers?: { id: string; who: string; /** The inbox of LynkChat knows it already: it was written there. */ told?: boolean }, vows = true): string {
     return this.s.tx(() => {
       if (one(this.s, "SELECT 1 FROM messages WHERE id = ?", p.family)) return p.family;
       const thread = this.findThread(p), n = this.nextNumber(now);
@@ -397,7 +398,7 @@ export class Mailbox {
       if (vows && this.vowsOn() && p.to.length) this.vow.met({ thread, family: p.family, mine: true, name: p.to[0]!.name || p.to[0]!.address, address: plain(p.to[0]!.address), words: p.words, files: p.files.some((f) => !f.inline), now, zone: this.zone() });
       if (this.rota.runs(thread) && [...p.to, ...p.cc].some((x) => one(this.s, "SELECT 1 FROM messages WHERE thread = ? AND mine = 0 AND from_address = ?", thread, plain(x.address)))) this.rota.answered(thread, now);
       const met: string[] = []; for (const x of [...p.to, ...p.cc].slice(0, 200)) { const a = plain(x.address); if (a && !one(this.s, "SELECT 1 FROM known WHERE address = ? AND went > 0", a)) met.push(a); if (a) this.s.run("INSERT INTO known (address, name, went, last) VALUES (?, ?, 1, ?) ON CONFLICT (address) DO UPDATE SET went = went + 1, last = excluded.last, name = CASE WHEN name = '' THEN excluded.name ELSE name END", a, x.name, now); }
-      if (answers) { this.did(answers.id, "answered", answers.who, now); this.job("learn", `learn:${answers.id}`, { family: answers.id, as: "good" }, now); if (this.get("desk", false)) this.job("ticket", `ticket:${p.family}`, { family: p.family, to: "", mine: answers.who || "?" }, now); }
+      if (answers) { this.did(answers.id, "answered", answers.who, now); this.job("learn", `learn:${answers.id}`, { family: answers.id, as: "good" }, now); if (this.get("desk", false)) this.job("ticket", `ticket:${p.family}`, { family: p.family, to: "", mine: answers.who || "?" }, now); if (this.get("chat", false) && !answers.told) this.job("chat", `chat:${p.family}`, { family: p.family, mine: answers.who }, now); }
       this.settle([thread, ...met.slice(0, 20).flatMap((a) => this.inboxOf(a))]); return p.family;
     });
   }
@@ -492,7 +493,7 @@ export class Mailbox {
       for (const t of all.slice(1)) {                                 // the email in the middle arrived last and joins the two halves
         this.s.run("UPDATE messages SET thread = ? WHERE thread = ?", keep, t); this.s.run("UPDATE OR IGNORE mids SET thread = ? WHERE thread = ?", keep, t); this.s.run("DELETE FROM mids WHERE thread = ?", t);
         if (one<{ muted: number }>(this.s, "SELECT muted FROM threads WHERE n = ?", t)?.muted) this.s.run("UPDATE threads SET muted = 1 WHERE n = ?", keep);
-        this.s.run("DELETE FROM lists WHERE thread = ?", t); this.s.run("DELETE FROM threads WHERE n = ?", t); this.talk.join(keep, t); this.todo.join(keep, t); this.asks.join(keep, t); this.vow.join(keep, t); this.rota.join(keep, t); this.s.run("UPDATE OR IGNORE waits SET thread = ? WHERE thread = ?", keep, t); this.s.run("DELETE FROM waits WHERE thread = ?", t);
+        this.s.run("DELETE FROM lists WHERE thread = ?", t); this.s.run("DELETE FROM threads WHERE n = ?", t); this.talk.join(keep, t); this.todo.join(keep, t); this.asks.join(keep, t); this.vow.join(keep, t); this.rota.join(keep, t); this.chats.join(keep, t); this.s.run("UPDATE OR IGNORE waits SET thread = ? WHERE thread = ?", keep, t); this.s.run("DELETE FROM waits WHERE thread = ?", t);
       }
       return keep;
     }
@@ -1097,7 +1098,7 @@ export class Mailbox {
   }
   /** Tries again after 1, 2, 4... minutes, at most 6 hours apart, for five days; then a person has to look (state 'stuck'). Nothing is thrown away. A ticket is asked for every 15 minutes, for as long as it takes. */
   failed(n: number, error: string, now: number): void {
-    const j = one<{ tries: number; kind: JobKind }>(this.s, "SELECT tries, kind FROM jobs WHERE n = ?", n)!, t = j.tries + 1, most = j.kind === "ticket" ? 900_000 : 6 * 3_600_000;
+    const j = one<{ tries: number; kind: JobKind }>(this.s, "SELECT tries, kind FROM jobs WHERE n = ?", n)!, t = j.tries + 1, most = j.kind === "ticket" || j.kind === "chat" ? 900_000 : 6 * 3_600_000;
     this.s.run("UPDATE jobs SET tries = ?, error = ?, due = ?, state = CASE WHEN ? >= 28 AND kind != 'ticket' THEN 'stuck' ELSE 'open' END WHERE n = ?", t, error.slice(0, 300), now + Math.min(most, 60_000 * 2 ** (t - 1)), t, n);
   }
   /** What the words say, from what the owner of this mailbox called spam or good before. */
@@ -1122,6 +1123,20 @@ export class Mailbox {
   ticketOf(family: string): string { return one<{ number: string }>(this.s, "SELECT k.number FROM tickets k JOIN messages m ON m.thread = k.thread WHERE m.id = ?", family)?.number ?? ""; }
   /** An answer waits until the email before it has its number, so one conversation never becomes two tickets. */
   ticketTurn(family: string): boolean { return !one(this.s, "SELECT 1 FROM messages a JOIN messages b ON b.thread = a.thread AND b.n < a.n JOIN jobs j ON j.key = 'ticket:' || b.id AND j.state = 'open' WHERE a.id = ? LIMIT 1", family); }
+  // ---- the inbox of LynkChat, where the emails of a mailbox several people share stand beside the chats
+  private colleague(from: string, mine: string[]): boolean { return mine.some((m) => domainOf(m) === domainOf(from)); }
+  setChat(on: boolean): void { this.set("chat", on); }
+  chatOf(family: string): string { const m = this.message(family); return m ? this.chats.of(m.thread) : ""; }
+  /** One after the other, so a conversation begins over there with its first email. */
+  chatTurn(family: string): boolean { return !one(this.s, "SELECT 1 FROM messages a JOIN messages b ON b.thread = a.thread AND b.n < a.n JOIN jobs j ON j.key = 'chat:' || b.id AND j.state = 'open' WHERE a.id = ? LIMIT 1", family); }
+  setChatOf(family: string, conv: string, now: number): void { const m = this.message(family); if (m) this.chats.set(m.thread, conv, now); }
+  /** An email that may stand there: not a marked or locked one, and not one that is in the spam, held back or thrown away. */
+  chatMay(family: string): boolean { return !!one(this.s, "SELECT 1 FROM messages m WHERE m.id = ? AND m.place NOT IN ('spam', 'trash', 'held', 'door') AND coalesce(json_extract(m.info, '$.secrecy'), '') = '' AND json_extract(m.info, '$.full') IS NULL AND NOT EXISTS (SELECT 1 FROM locks k WHERE k.family = m.id)", family); }
+  /** What an answer from over there answers: the last email of somebody outside in that conversation. */
+  chatLast(conv: string): { family: string; to: Person; subject: string; wroteTo: string[] } | null {
+    const t = this.chats.thread(conv), r = t === null ? undefined : one<{ id: string }>(this.s, "SELECT id FROM messages WHERE thread = ? AND mine = 0 AND coalesce(json_extract(info, '$.machine'), '') = '' AND place NOT IN ('spam', 'trash', 'held', 'door') ORDER BY n DESC LIMIT 1", t), m = r ? this.message(r.id) : null;
+    return m ? { family: m.id, to: m.info.replyTo[0]?.address ? m.info.replyTo[0] : m.from, subject: m.subject, wroteTo: m.wrote_to } : null;
+  }
   /** What the help desk answered. A conversation keeps one number, and a later answer of the help desk (two tickets joined) replaces it. */
   setTicket(family: string, number: string, now: number): void { const m = one<{ thread: number }>(this.s, "SELECT thread FROM messages WHERE id = ?", family); if (m) this.s.run("INSERT INTO tickets (thread, number, at) VALUES (?, ?, ?) ON CONFLICT (thread) DO UPDATE SET number = excluded.number, at = excluded.at", m.thread, number, now); }
   private ticket(thread: number): string { return one<{ number: string }>(this.s, "SELECT number FROM tickets WHERE thread = ?", thread)?.number ?? ""; }

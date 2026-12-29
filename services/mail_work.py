@@ -69,6 +69,8 @@ class MailWork:
                 raise ValueError("this question can't be read")
             s.p.mail_seen.heard(business, q["request"], q["ref"], q["yes"])
             return {"heard": True}
+        if q.get("ask") == "chat":
+            return s.p.mail_inbox.take(business, q)
         if q.get("ask") == "known":
             return {"people": s._known(business, q.get("words"))}
         if q.get("ask") == "file":

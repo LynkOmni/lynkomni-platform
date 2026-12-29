@@ -97,6 +97,11 @@ export class Company {
   /** The mailboxes whose emails may stand on a customer's page: only those that are open, each since its own yes. */
   crmPages(): { mailbox: string; address: string; since: number }[] { return this.linked.pages().flatMap((p) => { const r = one(this.s, "SELECT * FROM mailboxes WHERE id = ?", p.mailbox), b = r ? this.info(r) : null; return b?.state === "on" ? [{ ...p, address: b.address }] : []; }); }
   crmPage(mailbox: string, on: boolean, now: number): void { this.mailbox(mailbox); this.linked.setPage(mailbox, on, now); }
+  /** Only a mailbox that several people answer together: never somebody's own, never a secret one. */
+  chatBoxes(): string[] { const own = new Set(this.ownedBoxes()), on = new Set(this.linked.beside()); return this.mailboxes().filter((b) => on.has(b.id) && b.state === "on" && !b.secret && !own.has(b.id)).map((b) => b.id); }
+  chatBox(mailbox: string, on: boolean): void { const b = this.mailbox(mailbox); need(!on || !b.secret && b.kind !== "machine" && !this.ownedBoxes().includes(b.id), "chat_shared_only", b.name); this.linked.setBeside(mailbox, on); }
+  /** Who works here under this address, whether or not they have a mailbox of their own. */
+  mateAt(address: string): { person: string; name: string } | null { const p = this.people().find((x) => x.state === "on" && plain(x.login) === plain(address)); return p ? { person: p.id, name: p.name } : null; }
   /** The person who signs in with this address and has a mailbox of their own, for a service that asks for exactly that person. */
   doorOwner(address: string): { person: string; box: string } | null { const p = this.people().find((x) => x.state === "on" && plain(x.login) === plain(address)), box = p ? this.ownBoxes(p.id)[0] : ""; return p && box ? { person: p.id, box } : null; }
   doorAsk(request: string, person: string, scope: Scoped, now: number): { ref: string; fresh: boolean } { return this.doors.ask(request, person, scope, now); }

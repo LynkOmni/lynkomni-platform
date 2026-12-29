@@ -1,7 +1,7 @@
 /** The post room: takes an email in, finds everyone it is for, keeps it, and then does the jobs the mailboxes wrote down. It holds
  * nothing itself. An email is accepted only after it is safely kept; when anything goes wrong before that, the sender is asked to try
  * again, and trying again never makes a second copy. */
-import type { RegionState } from "./region.js";
+import { FROM_CHAT } from "./chats.js"; import type { RegionState } from "./region.js";
 import { linksIn, placeOf, pressable, houseOf } from "./links.js"; import { linkSigns, signsOf, wordSigns } from "./rings.js";
 import { siteOf } from "./ownlook.js";
 import type { AutoMail, AutoNo, AutoSaid } from "./named.js"; import { ownerWords, trustMail, type TrustMail } from "./trust.js"; import { withMail } from "./withmail.js"; import { reportsIn } from "./namereport.js"; import { languageOf } from "./language.js"; import { freshWords } from "./promise.js"; import type { WorkHouse } from "./work.js";
@@ -296,6 +296,11 @@ export class PostRoom {
         const got = (await desk.take({ key: `${c}/${me.id}/${family}`, company: c, mailbox: me.id, at: m.at, from: m.from, to: m.info.to, wroteTo, subject: m.subject, text: (mail?.text || htmlWords(mail?.html ?? "")).slice(0, 100_000), files: m.info.files.filter((f) => !f.inline).map((f) => ({ name: f.name, size: f.size })), number, says: own ? [] : ticketsIn(m.subject, wroteTo).filter((x) => x !== number), proven: own !== "" || m.info.proof.dmarc === "pass", mine: own })).number;
         if (!isTicket(got)) throw new MailError("ticket_wrong", got.slice(0, 60)); await box.setTicket(family, got, now); return [];
       }
+      case "chat": {
+        const m = await box.message(family); if (!m || this.w.has && !await this.w.has(c, "lynkomni_links") || !(await co.chatBoxes()).includes(me.id) || !await box.chatMay(family)) return []; const h = await this.w.work?.(c) ?? null; if (!h?.chat) return []; if (!await box.chatTurn(family)) throw new MailError("chat_waits", family);
+        const own = String(d["mine"] ?? ""), conv = await box.chatOf(family); if (own && !conv) return []; const raw = await k.read(m.raw), mail = raw ? readMail(raw) : null, words = freshWords(mail?.text || htmlWords(mail?.html ?? "")).trim().slice(0, 50_000), by = own ? (await co.people()).find((p) => p.id === own) : null;
+        const said = await h.chat({ key: `${c}.${family}`, company: c, mailbox: me.id, at: m.at, from: own ? { name: me.name, address: me.address } : m.from, subject: m.subject, text: words, lang: languageOf(words, ""), files: m.info.files.filter((f) => !f.inline).map((f) => f.name).slice(0, 50), conv, mine: own ? { name: by?.name ?? "", address: by?.login ?? "" } : null }); await box.setChatOf(family, said.conv, now); return [];
+      }
       case "files": await k.dropFile(String(d["key"])); return [];
       case "post": {
         if (await this.looksFirst(c, me, String(d["id"]), now) || await this.growsFirst(c, me, String(d["id"]), now)) return []; const l = await box.leaves(String(d["id"]), now); if (!l) return [];
@@ -316,7 +321,7 @@ export class PostRoom {
           const keyHead: [string, string][] = mineKey ? [["Autocrypt", keyLine(from, mineKey)]] : []; if (w.full) { if (files.length !== 1) throw new MailError("full_empty"); return buildMail({ from: { name: w.name || me.name, address: from }, to: w.to, cc: w.cc, replyTo: w.replyTo, subject: w.subject, text: "", shut: { kind: w.full, bytes: files[0]!.bytes }, more: keyHead, date: l.due ?? now, mid: `${l.id}@${domainOf(from)}`, refs: w.refs }); }
           return buildMail({ from: { name: w.name || (secret ? "" : me.name), address: from }, to: w.to, cc: w.cc, replyTo: w.replyTo, subject: titled, text: text + (foot?.text ?? ""), ...(html ? { html: html + (foot?.html ?? "") } : {}), ...(w.receipt && !w.stop || asked && !link || mineKey || w.secrecy && w.secrecy !== "public" ? { more: [...keyHead, ...markHeads(w.secrecy || undefined), ...(w.receipt && !w.stop ? [["Disposition-Notification-To", from]] : []), ...(asked && !link ? [[POLL, `${me.id}.${asked.id}`]] : [])] as [string, string][] } : {}), ...(w.stop ? { more: [["List-Unsubscribe", `<${w.stop.link}>`], ["List-Unsubscribe-Post", "List-Unsubscribe=One-Click"], ["Precedence", "bulk"]] as [string, string][] } : {}), ...(w.calendar ? { calendar: w.calendar } : {}), date: l.due ?? now, mid: `${l.id}@${domainOf(from)}`, refs: w.refs, files }); }, raw = build("");
         const proof: Proof = { ...NO_PROOF, spf: "pass", dkim: "pass", dmarc: "pass", seals: [domainOf(from)], locked: true }, { parcel } = await toParcel(raw, from, proof, now), key = k.key(parcel.family);
-        await k.hold(key, me.id, now); await k.save(key, raw); await box.keepOwn({ ...parcel, raw: key }, now, w.answers ? { id: w.answers, who: l.who } : undefined, await this.vows(c));
+        await k.hold(key, me.id, now); await k.save(key, raw); await box.keepOwn({ ...parcel, raw: key }, now, w.answers ? { id: w.answers, who: l.who, ...(l.id.startsWith(FROM_CHAT) && !w.passed ? { told: true } : {}) } : undefined, await this.vows(c));
         let go = raw, notice = ""; if (w.lock && !stop) {                                           // only the notice travels; without a link to open it, nothing does
           if (!this.w.site) throw new MailError("lock_no_link"); const who = { name: w.name || (secret ? "" : me.name), address: from }, lock = await box.lockMake(l.id, w.lock, who, addressesIn(w), now); if (!lock.key) await box.lockHolds(lock.id, await k.saveFile(raw)); await this.w.registry().putLink(lock.id, `${c}/${me.id}`, lock.ends, now);
           go = lockMail(w.lock, { from: who, to: w.to, cc: w.cc, replyTo: w.replyTo, subject: w.subject, refs: w.refs, mid: `${l.id}@${domainOf(from)}`, date: l.due ?? now, link: linkTo(await this.home(c), `locked=${lock.id}.${lock.code}`) }); notice = (await toParcel(go, from, proof, now)).parcel.family;

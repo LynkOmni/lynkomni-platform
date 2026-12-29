@@ -1,0 +1,45 @@
+/** The emails of a shared mailbox in the inbox of LynkChat: one conversation, one answer, from both sides; only after a yes, and never what stays here. */
+import { test } from "node:test"; import assert from "node:assert/strict"; import type { ChatMail } from "../src/chats.js"; import { WorkLine } from "../src/side.js"; import { sealedHead } from "../src/ticket.js"; import type { WorkHouse } from "../src/work.js";
+import { company, home, mate, says, SITE, v, type Home } from "./home.js"; import { mail, PASS, T0, who } from "./help.js"; import { noLetter } from "../src/letter.js";
+const KEY = "k".repeat(40), NADIA = "nadia@far.example", SALES = "sales@bank.example";
+async function asks(x: Home, body: object, key = KEY): Promise<{ status: number; body: Record<string, unknown> }> { const said = JSON.stringify({ company: "c1", ...body }), r = await x.api.handle(new Request(`${SITE}/api/side/ask`, { method: "POST", headers: await sealedHead(key, said, x.clock.now), body: said }), { site: SITE, ip: "10.0.0.9", device: "Service" }); return { status: r.status, body: await r.json() as Record<string, unknown> }; }
+interface Desk { x: Home; got: ChatMail[]; a: Awaited<ReturnType<typeof company>>; kofi: Awaited<ReturnType<typeof mate>>; away: { is: boolean }; comes(to: string[], subject: string, o?: { from?: string; text?: string; refs?: string[]; more?: object }): Promise<string>; run(): Promise<void> }
+async function desk(): Promise<Desk> {
+  const got: ChatMail[] = [], away = { is: false }; let n = 0;
+  const x = home("sold", 2, undefined, undefined, async () => ({ chat: async (m: ChatMail) => { if (away.is) throw new Error("work_away"); got.push(m); return { conv: m.conv || `cv-${got.filter((y) => !y.conv).length}` }; } }) as unknown as WorkHouse); x.w.sideKey = async (c) => c === "c1" ? KEY : "";
+  const a = await company(x, "c1", "bank.example"), kofi = await mate(x, a, "Kofi"), co = x.h.companyHere("c1"); co.addMailbox("sales", SALES, "Sales", { kind: "shared" }); co.give("ama", "sales", "manage"); co.give(kofi.id, "sales", "answer");
+  const run = async (): Promise<void> => { x.clock.now += 1000; await x.h.run(x.clock.now); };
+  return { x, got, a, kofi, away, run, comes: async (to, subject, o = {}) => { n++; x.clock.now += 60_000; const mid = `p${n}@far.example`, from = o.from ?? NADIA; assert.ok((await x.h.post.receive({ from, to, raw: mail({ from: who(from, "Nadia"), to: to.map((t) => who(t)), subject, text: o.text ?? "Is it in blue?", mid, ...(o.refs ? { refs: o.refs } : {}), date: x.clock.now, ...o.more }), proof: PASS, at: x.clock.now })).ok); await run(); return mid; } };
+}
+const reads = async (d: Desk, box: string, token: string): Promise<{ thread: number; subject: string }[]> => v<{ rows: { thread: number; subject: string }[] }>(await d.x.ask("mail.list", token, { box, place: "inbox" })).rows;
+
+test("An email to a shared mailbox is one conversation in LynkChat's inbox, and an answer written here is told there", async () => {
+  const d = await desk(), { x, got, a, kofi } = d; await d.comes([SALES], "Before"); assert.equal(got.length, 0); says(await x.ask("run.links.chat", kofi.token, { mailbox: "sales", on: true }), "owner_only"); says(await x.ask("run.links.chat", a.token, { mailbox: kofi.id, on: true }), "chat_shared_only"); v(await x.ask("run.links.chat", a.token, { mailbox: "sales", on: true })); assert.equal(v<{ boxes: { chat: boolean }[] }>(await x.ask("run.links", a.token)).boxes[0]!.chat, true);
+  const first = await d.comes([SALES], "The chair", { text: "Is it in blue?\n\nOn Monday, Sales wrote:\n> an old line" }); assert.equal(got.length, 1, "nothing from before"); const g = got[0]!; assert.deepEqual([g.company, g.mailbox, g.from.address, g.subject, g.conv, g.mine], ["c1", "sales", NADIA, "The chair", "", null]); assert.ok(g.text.startsWith("Is it in blue?") && !g.text.includes("an old line"), "only what is new");
+  // the other side is down: nothing is lost, and the second email waits for the first one's number
+  d.away.is = true; await d.comes([SALES], "A table"); d.away.is = false; x.clock.now += 20 * 60_000; await x.h.clock(x.clock.now); assert.deepEqual(got.map((m) => m.subject), ["The chair", "A table"]);
+  // the same conversation goes on, and our answer is told once, with who wrote it
+  await d.comes([SALES], "Re: The chair", { refs: [first], text: "And in green?" }); assert.equal(got[2]!.conv, "cv-1"); const row = (await reads(d, "sales", kofi.token)).find((r) => r.subject.includes("The chair"))!, last = v<{ id: string }[]>(await x.ask("mail.thread", kofi.token, { box: "sales", thread: row.thread })).at(-1)!;
+  const l = v<{ id: string }>(await x.ask("letter.save", kofi.token, { box: "sales", letter: { ...noLetter(), from: SALES, name: "Sales", to: [who(NADIA)], subject: "Re: The chair", text: "Yes, both.", answers: last.id } })); v(await x.ask("letter.send", kofi.token, { box: "sales", id: l.id, undo: 0 })); await d.run(); await d.run();
+  assert.equal(got.length, 4); assert.deepEqual([got[3]!.conv, got[3]!.mine, got[3]!.text.startsWith("Yes, both.")], ["cv-1", { name: "Kofi Test", address: kofi.address }, true]);
+  // what never goes over: a colleague, a newsletter, spam, a mailbox that said no
+  await d.comes([SALES], "Lunch", { from: kofi.address }); await d.comes([kofi.address], "Private"); assert.equal(got.length, 4); v(await x.ask("run.links.chat", a.token, { mailbox: "sales", on: false })); await d.comes([SALES], "After the no"); assert.equal(got.length, 4); assert.equal(x.broke.length, 0);
+});
+
+test("An answer written in LynkChat leaves from the mailbox once, by somebody who may answer there, and a second answer is held on either side", async () => {
+  const d = await desk(), { x, got, a, kofi } = d; v(await x.ask("run.links.chat", a.token, { mailbox: "sales", on: true })); await d.comes([SALES], "The chair"); const Q = { ask: "answer", key: "m-1", mailbox: "sales", conv: "cv-1", text: "Yes, in blue.", person: kofi.address }, out = (): string[] => x.sent.filter((s) => s.to.includes(NADIA)).map((s) => new TextDecoder().decode(s.raw));
+  assert.equal((await asks(x, Q, "z".repeat(40))).status, 403); for (const bad of [{ text: "" }, { key: "../x" }, { conv: "" }]) assert.equal((await asks(x, { ...Q, ...bad })).status, 400);
+  for (const [more, no] of [[{ person: "nobody@bank.example" }, "not_yours"], [{ mailbox: kofi.id }, "off"], [{ conv: "cv-9" }, "gone"]] as const) assert.equal((await asks(x, { ...Q, ...more })).body["no"], no); assert.equal(out().length, 0);
+  assert.deepEqual((await asks(x, Q)).body, { ok: true, waits: false }); assert.deepEqual((await asks(x, Q)).body, { ok: true, waits: false }, "asked twice, sent once"); await d.run(); await d.run(); assert.equal(out().length, 1); assert.match(out()[0]!, /From: "?Sales"? <sales@bank\.example>/); assert.match(out()[0]!, /Subject: Re: The chair/); assert.match(out()[0]!, /In-Reply-To: <p1@far\.example>/); assert.equal(got.length, 1, "it isn't told back to where it was written");
+  // the mailbox shows it as answered by Kofi, so nobody answers twice; a second one from the other side is held too, until its writer says yes
+  const row = (await reads(d, "sales", a.token))[0]!, last = v<{ id: string; mine: boolean }[]>(await x.ask("mail.thread", a.token, { box: "sales", thread: row.thread })).find((m) => !m.mine)!, l = v<{ id: string }>(await x.ask("letter.save", a.token, { box: "sales", letter: { ...noLetter(), from: SALES, name: "Sales", to: [who(NADIA)], subject: "Re: The chair", text: "No.", answers: last.id } })); says(await x.ask("letter.send", a.token, { box: "sales", id: l.id, undo: 0 }), "answered_meanwhile");
+  const again = { ...Q, key: "m-2", text: "One more thing.", person: a.login }; assert.deepEqual((await asks(x, again)).body, { ok: false, no: "answered", who: "Kofi Test" }); assert.deepEqual((await asks(x, { ...again, again: true })).body, { ok: true, waits: false }); await d.run(); assert.equal(out().length, 2);
+  // who may not answer any more can't do it from there either
+  x.h.companyHere("c1").take(kofi.id, "sales"); assert.equal((await asks(x, { ...Q, key: "m-3" })).body["no"], "not_yours"); assert.equal(x.broke.length, 0);
+});
+
+test("The line itself takes only a proper number, and the group's own app has no such way", async () => {
+  let text = JSON.stringify({ conv: "0192-ab" }); const line = new WorkLine({ url: ["https:", "", "work.example.com", "mail"].join("/"), key: KEY, now: () => T0, post: async () => ({ status: 200, text }) }, "app.example.com"), m: ChatMail = { key: "c1.x", company: "c1", mailbox: "s", at: T0, from: who(NADIA), subject: "", text: "a", lang: "en", files: [], conv: "", mine: null };
+  assert.deepEqual(await line.chat(m), { conv: "0192-ab" }); for (const bad of ['{"conv":"<b>"}', "{}", '{"conv":7}']) { text = bad; await assert.rejects(() => line.chat(m), /work_away/); }
+  const o = home("own"); o.w.sideKey = async () => KEY; const a = await company(o, "c1", "bank.example"); assert.equal((await asks(o, { ask: "answer" })).status, 403); says(await o.ask("run.links.chat", a.token, { mailbox: a.box, on: true }), "not_there");
+});
