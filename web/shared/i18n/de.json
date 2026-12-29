@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "3702c2df3e49b4c729d820b5b1622a5b23f60a88ef3348e58744363cb4e63175",
+ "source_sha256": "f82b9b9651c6aff45b0d338059022e147a6f5101c574468f43545d1ae8d5322b",
  "texts": {
   "sv_au_denied": "Nur Inhaber, Prüfer oder Buchhaltung können die Prüfansicht öffnen.",
   "sv_au_intro": "Jedes Ereignis dieses Kontos. Jeder Blick auf diese Seite wird festgehalten.",
@@ -68,6 +68,8 @@
   "sv_ei_intro": "Leiten Sie eine E-Mail an eine dieser Adressen weiter, und sie landet am richtigen Ort.",
   "sv_ei_let_in": "Durchlassen",
   "sv_email_in": "Per E-Mail weiterleiten",
+  "sv_end_health": "Gesundheit",
+  "sv_end_payments": "Zahlungen",
   "sv_ev_bill": "Eingangsrechnung erfasst",
   "sv_ev_bin": "In den Papierkorb verschoben",
   "sv_ev_invoice": "Rechnung ausgestellt",

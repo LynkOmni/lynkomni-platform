@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "3702c2df3e49b4c729d820b5b1622a5b23f60a88ef3348e58744363cb4e63175",
+ "source_sha256": "f82b9b9651c6aff45b0d338059022e147a6f5101c574468f43545d1ae8d5322b",
  "texts": {
   "sv_au_denied": "Only the owner, an auditor or the accountant can open the audit viewer.",
   "sv_au_intro": "Every event of this account. Each look at this page is recorded.",
@@ -68,6 +68,8 @@
   "sv_ei_intro": "Forward an email to one of these addresses and it lands in the right place.",
   "sv_ei_let_in": "Let in",
   "sv_email_in": "Forward by email",
+  "sv_end_health": "Health",
+  "sv_end_payments": "Payments",
   "sv_ev_bill": "Bill recorded",
   "sv_ev_bin": "Moved to the recycle bin",
   "sv_ev_invoice": "Invoice issued",

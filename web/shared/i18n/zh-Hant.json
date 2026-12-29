@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "3702c2df3e49b4c729d820b5b1622a5b23f60a88ef3348e58744363cb4e63175",
+ "source_sha256": "f82b9b9651c6aff45b0d338059022e147a6f5101c574468f43545d1ae8d5322b",
  "texts": {
   "sv_au_denied": "只有店主、稽核員或會計可以開啟稽核檢視器。",
   "sv_au_intro": "此帳戶的每個事件。每次檢視此頁都會被記錄。",
@@ -68,6 +68,8 @@
   "sv_ei_intro": "把郵件轉寄到以下任一地址，它就會到達正確的位置。",
   "sv_ei_let_in": "放行",
   "sv_email_in": "透過電子郵件轉寄",
+  "sv_end_health": "醫療",
+  "sv_end_payments": "付款",
   "sv_ev_bill": "已記錄供應商帳單",
   "sv_ev_bin": "已移到資源回收筒",
   "sv_ev_invoice": "已開立發票",

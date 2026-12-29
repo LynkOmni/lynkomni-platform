@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "3702c2df3e49b4c729d820b5b1622a5b23f60a88ef3348e58744363cb4e63175",
+ "source_sha256": "f82b9b9651c6aff45b0d338059022e147a6f5101c574468f43545d1ae8d5322b",
  "texts": {
   "sv_au_denied": "Solo el propietario, un auditor o el contador pueden abrir el visor de auditoría.",
   "sv_au_intro": "Cada evento de esta cuenta. Cada consulta de esta página queda registrada.",
@@ -68,6 +68,8 @@
   "sv_ei_intro": "Reenvía un correo a una de estas direcciones y llega al lugar correcto.",
   "sv_ei_let_in": "Dejar pasar",
   "sv_email_in": "Reenviar por correo",
+  "sv_end_health": "Salud",
+  "sv_end_payments": "Pagos",
   "sv_ev_bill": "Factura de proveedor registrada",
   "sv_ev_bin": "Enviado a la papelera",
   "sv_ev_invoice": "Factura emitida",

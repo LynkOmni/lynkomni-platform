@@ -14,7 +14,7 @@ except ImportError:  # pragma: no cover
 from tests.health_steps import Register, Steps  # noqa: F401  (MED-27: the ten everyday tasks run here, with their limits)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PINS = {"ama": "2580", "nia": "1357", "rosa": "2468", "paul": "3691", "leo": "4719", "sara": "5937", "cleo": "5937"}
+PINS = {"olu": "6048", "ama": "2580", "nia": "1357", "rosa": "2468", "paul": "3691", "leo": "4719", "sara": "5937", "cleo": "5937"}
 
 
 def shared(part, lang="en"):
@@ -316,6 +316,45 @@ class HealthScreens(unittest.TestCase):
             pg.wait_for_selector('#screen [data-act="as_in:A1"]')
             wide = pg.evaluate("[...document.querySelectorAll('#screen .rbody *')].filter((e) => e.scrollWidth > e.clientWidth + 1 && e.clientWidth && getComputedStyle(e).display !== 'inline').map((e) => e.className || e.tagName)")
             self.assertEqual(wide, [], lang)
+
+    def test_the_page_of_connections(self):
+        """What the other services tell this place (MED): the owner switches, each role matches its own part, and it fits in every language."""
+        pg = self.page("health-clinic")
+        pg.click('#stateButtons [data-state="links"]')
+        self.sign(pg, "olu")
+        text = lambda: pg.inner_text("#screen")
+        pg.wait_for_selector('#screen [role="switch"]')
+        self.assertEqual(pg.locator('#screen [role="switch"]').count(), 3)
+        self.assertIn("Connections · 5", text())
+        self.tap(pg, "hl:sw:stock-health:0")
+        pg.wait_for_selector('#screen [data-act="hl:sw:stock-health:1"][aria-checked="false"]')
+        self.tap(pg, "hl:pair:staff:s1")
+        self.assertIn("Fill this in first.", text(), "nothing chosen: it says what to do and nothing is matched")
+        pg.select_option('#screen [data-field="hl_v_s1"]', "nia", force=True)
+        self.tap(pg, "hl:pair:staff:s1")
+        pg.locator("#screen nav", has_text="Connections · 4").wait_for()
+        self.tap(pg, "hl:not:item:i2")
+        pg.locator("#screen nav", has_text="Connections · 3").wait_for()
+        self.tap(pg, "gate:lock")
+        self.sign(pg, "rosa")
+        self.tap(pg, "view:links")
+        pg.locator("#screen nav", has_text="Connections · 2").wait_for()
+        self.assertEqual(pg.locator('#screen [role="switch"]').count(), 0)
+        self.assertNotIn("Amoxicillin", text(), "reception matches people only")
+        self.assertIn("Only the owner can change this.", text())
+        self.tap(pg, "gate:lock")
+        self.sign(pg, "ama", "8642")
+        self.assertNotIn("Connections", text(), "the quiet view shows nobody")
+        self.tap(pg, "gate:lock")
+        self.sign(pg, "olu")
+        for lang in pg.eval_on_selector_all('#panel [data-ctl="lang"] option', "(l) => l.map((o) => o.value)"):
+            pg.eval_on_selector('#panel [data-ctl="lang"]', "(el, v) => { el.value = v; el.dispatchEvent(new Event('change', {bubbles: true})); }", lang)
+            pg.wait_for_selector('#screen [role="switch"]')
+            for w in (1280, 390):
+                pg.set_viewport_size({"width": w, "height": 844})
+                wide = pg.evaluate("[...document.querySelectorAll('#screen .rbody *')].filter((e) => e.scrollWidth > e.clientWidth + 1 && e.clientWidth && getComputedStyle(e).display !== 'inline').map((e) => e.className || e.tagName)")
+                self.assertEqual(wide, [], f"{lang} {w}")
+        self.assertEqual(self.errors, [])
 
     def test_people_to_call_and_the_alert_for_i_feel_ill(self):
         """MED-31: the alert stays until a person says what was done; the others wait in the list."""

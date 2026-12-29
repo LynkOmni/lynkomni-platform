@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "3702c2df3e49b4c729d820b5b1622a5b23f60a88ef3348e58744363cb4e63175",
+ "source_sha256": "f82b9b9651c6aff45b0d338059022e147a6f5101c574468f43545d1ae8d5322b",
  "texts": {
   "sv_au_denied": "감사 보기는 소유자, 감사인 또는 회계 담당자만 열 수 있습니다.",
   "sv_au_intro": "이 계정의 모든 이벤트입니다. 이 페이지를 볼 때마다 기록됩니다.",
@@ -68,6 +68,8 @@
   "sv_ei_intro": "이 주소 중 하나로 이메일을 전달하면 알맞은 곳에 도착합니다.",
   "sv_ei_let_in": "받기",
   "sv_email_in": "이메일로 전달",
+  "sv_end_health": "건강",
+  "sv_end_payments": "결제",
   "sv_ev_bill": "매입 청구서 기록됨",
   "sv_ev_bin": "휴지통으로 이동됨",
   "sv_ev_invoice": "청구서 발행됨",

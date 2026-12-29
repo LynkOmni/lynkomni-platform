@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "3702c2df3e49b4c729d820b5b1622a5b23f60a88ef3348e58744363cb4e63175",
+ "source_sha256": "f82b9b9651c6aff45b0d338059022e147a6f5101c574468f43545d1ae8d5322b",
  "texts": {
   "sv_au_denied": "Az ellenőrzési nézetet csak a tulajdonos, egy könyvvizsgáló vagy a könyvelő nyithatja meg.",
   "sv_au_intro": "A fiók minden eseménye. Ennek az oldalnak minden megtekintését rögzítjük.",
@@ -68,6 +68,8 @@
   "sv_ei_intro": "Továbbíts egy e-mailt ezen címek egyikére, és a megfelelő helyre kerül.",
   "sv_ei_let_in": "Beengedés",
   "sv_email_in": "Továbbítás e-mailben",
+  "sv_end_health": "Egészség",
+  "sv_end_payments": "Fizetések",
   "sv_ev_bill": "Számla rögzítve",
   "sv_ev_bin": "Áthelyezve a lomtárba",
   "sv_ev_invoice": "Számla kiállítva",

@@ -140,6 +140,7 @@ for (const e of EMULATORS) {
   const add = ["ts/src/errorbox.js", ...alerts, ...fields, ...menu, "ts/src/chooser.js", "ts/src/devicenote.js", "ts/src/names.generated.js", "ts/src/names.js", ...(NAME_INFO.includes(e.id) ? ["ts/src/nameinfo.js"] : [])];
   e.modules.splice(at < 0 ? e.modules.length - 1 : at, 0, ...add);
   if (appSrc.includes("ts/src/medtodo.js")) e.modules.splice(e.modules.length - 1, 0, "ts/src/medtodo.js");   // what waits for the person signed in (MED)
+  if (appSrc.includes("ts/src/medlinks.js")) e.modules.splice(e.modules.length - 1, 0, "ts/src/medlinks.js");   // what the other services tell a health place (MED)
   // EXTERNAL LINKS (owner 2026-12-08): a page that draws links leaving LynkOmni carries the one outside-link part, its QR and the
   // hosts inside LynkOmni (before the footer, which takes the part's link drawer)
   if (appSrc.includes("ts/src/outlink.js")) {

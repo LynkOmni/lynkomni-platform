@@ -149,5 +149,7 @@
  "sv_until": "Until {date}",
  "sv_used": "{used} of {limit}",
  "sv_used_by": "Used by {services}",
- "sv_withdraw": "Withdraw"
+ "sv_withdraw": "Withdraw",
+ "sv_end_health": "Health",
+ "sv_end_payments": "Payments"
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "3702c2df3e49b4c729d820b5b1622a5b23f60a88ef3348e58744363cb4e63175",
+ "source_sha256": "f82b9b9651c6aff45b0d338059022e147a6f5101c574468f43545d1ae8d5322b",
  "texts": {
   "sv_au_denied": "Bara ägaren, en revisor eller redovisningsekonomen kan öppna granskningsvyn.",
   "sv_au_intro": "Varje händelse på kontot. Varje titt på den här sidan registreras.",
@@ -68,6 +68,8 @@
   "sv_ei_intro": "Vidarebefordra ett mejl till någon av de här adresserna så hamnar det på rätt ställe.",
   "sv_ei_let_in": "Släpp in",
   "sv_email_in": "Vidarebefordra via e-post",
+  "sv_end_health": "Hälsa",
+  "sv_end_payments": "Betalningar",
   "sv_ev_bill": "Räkning registrerad",
   "sv_ev_bin": "Flyttad till papperskorgen",
   "sv_ev_invoice": "Faktura utfärdad",

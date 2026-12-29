@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "3702c2df3e49b4c729d820b5b1622a5b23f60a88ef3348e58744363cb4e63175",
+ "source_sha256": "f82b9b9651c6aff45b0d338059022e147a6f5101c574468f43545d1ae8d5322b",
  "texts": {
   "sv_au_denied": "Solo il titolare, un revisore o il contabile possono aprire il registro di controllo.",
   "sv_au_intro": "Ogni evento di questo account. Ogni consultazione di questa pagina viene registrata.",
@@ -68,6 +68,8 @@
   "sv_ei_intro": "Inoltra un'email a uno di questi indirizzi e arriva nel posto giusto.",
   "sv_ei_let_in": "Fai passare",
   "sv_email_in": "Inoltra per email",
+  "sv_end_health": "Salute",
+  "sv_end_payments": "Pagamenti",
   "sv_ev_bill": "Fattura fornitore registrata",
   "sv_ev_bin": "Spostato nel cestino",
   "sv_ev_invoice": "Fattura emessa",

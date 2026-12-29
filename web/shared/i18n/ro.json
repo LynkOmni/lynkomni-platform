@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "3702c2df3e49b4c729d820b5b1622a5b23f60a88ef3348e58744363cb4e63175",
+ "source_sha256": "f82b9b9651c6aff45b0d338059022e147a6f5101c574468f43545d1ae8d5322b",
  "texts": {
   "sv_au_denied": "Doar proprietarul, un auditor sau contabilul poate deschide vizualizarea de audit.",
   "sv_au_intro": "Fiecare eveniment al acestui cont. Fiecare vizită pe această pagină se înregistrează.",
@@ -68,6 +68,8 @@
   "sv_ei_intro": "Redirecționează un e-mail la una dintre aceste adrese și ajunge la locul potrivit.",
   "sv_ei_let_in": "Lasă să intre",
   "sv_email_in": "Redirecționează prin e-mail",
+  "sv_end_health": "Sănătate",
+  "sv_end_payments": "Plăți",
   "sv_ev_bill": "Factură înregistrată",
   "sv_ev_bin": "Mutat în coșul de reciclare",
   "sv_ev_invoice": "Factură emisă",

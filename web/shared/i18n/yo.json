@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "3702c2df3e49b4c729d820b5b1622a5b23f60a88ef3348e58744363cb4e63175",
+ "source_sha256": "f82b9b9651c6aff45b0d338059022e147a6f5101c574468f43545d1ae8d5322b",
  "texts": {
   "sv_au_denied": "Ẹni tó ni, olùṣàyẹ̀wò tàbí akọ̀wé owó nìkan ló lè ṣí olùwò àyẹ̀wò.",
   "sv_au_intro": "Gbogbo ìṣẹ̀lẹ̀ àkáǹtì yìí. A máa ń kọ ìgbà kọ̀ọ̀kan tí a bá wo ojú-ìwé yìí sílẹ̀.",
@@ -68,6 +68,8 @@
   "sv_ei_intro": "Firánṣẹ́ ímeèlì sí ọ̀kan nínú àwọn àdírẹ́sì wọ̀nyí, yóò sì dé ibi tó tọ́.",
   "sv_ei_let_in": "Jẹ́ kó wọlé",
   "sv_email_in": "Firánṣẹ́ nípasẹ̀ ímeèlì",
+  "sv_end_health": "Ìlera",
+  "sv_end_payments": "Ìsanwó",
   "sv_ev_bill": "A kọ ìwé owó ríra sílẹ̀",
   "sv_ev_bin": "A gbé e lọ sínú àpótí ìdọ̀tí",
   "sv_ev_invoice": "A fún ìwé owó jáde",

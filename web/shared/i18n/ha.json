@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "3702c2df3e49b4c729d820b5b1622a5b23f60a88ef3348e58744363cb4e63175",
+ "source_sha256": "f82b9b9651c6aff45b0d338059022e147a6f5101c574468f43545d1ae8d5322b",
  "texts": {
   "sv_au_denied": "Mai shi, mai bincike ko akawu ne kaɗai ke iya buɗe mai duba bincike.",
   "sv_au_intro": "Kowane abu da ya faru a wannan asusu. Kowace duba wannan shafi ana rubutawa.",
@@ -68,6 +68,8 @@
   "sv_ei_intro": "Tura imel zuwa ɗaya daga cikin waɗannan adiresoshi kuma zai isa wurin da ya dace.",
   "sv_ei_let_in": "Bari ya shigo",
   "sv_email_in": "Tura ta imel",
+  "sv_end_health": "Lafiya",
+  "sv_end_payments": "Biyan kuɗi",
   "sv_ev_bill": "An rubuta lissafin saye",
   "sv_ev_bin": "An tura zuwa kwandon shara",
   "sv_ev_invoice": "An bayar da takardar kuɗi",

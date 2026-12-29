@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "3702c2df3e49b4c729d820b5b1622a5b23f60a88ef3348e58744363cb4e63175",
+ "source_sha256": "f82b9b9651c6aff45b0d338059022e147a6f5101c574468f43545d1ae8d5322b",
  "texts": {
   "sv_au_denied": "Nyirabyo, umugenzuzi cyangwa umucungamari ni bo bonyine bashobora gufungura igenzura.",
   "sv_au_intro": "Buri gikorwa cy'iyi konti. Buri gihe uru rupapuro rurebwe birandikwa.",
@@ -68,6 +68,8 @@
   "sv_ei_intro": "Ohereza imeyili kuri imwe muri aderesi izi kandi izagera aho igomba kujya.",
   "sv_ei_let_in": "Reka byinjire",
   "sv_email_in": "Ohereza kuri imeyili",
+  "sv_end_health": "Ubuzima",
+  "sv_end_payments": "Kwishyura",
   "sv_ev_bill": "Fagitire yanditswe",
   "sv_ev_bin": "Byimuriwe mu giseke cy'imyanda",
   "sv_ev_invoice": "Inyemezabuguzi yatanzwe",

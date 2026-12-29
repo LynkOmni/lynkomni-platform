@@ -28,6 +28,8 @@ import { LiveBoard } from "../../../ts/src/medboard.js";
 import type { MedCalled } from "../../../ts/src/medboard.js";
 import { LiveMedDesk, LiveMedSync, MedSandCloud, medNewAllergies } from "../../../ts/src/medcloud.js";
 import { LiveMedTodo, MedSandTasks, MedTodoView } from "../../../ts/src/medtodo.js";
+import { MedLinksView, MedSandLinks } from "../../../ts/src/medlinks.js";
+import type { MedLinkKind } from "../../../ts/src/medlinks.js";
 import { LiveCallBacks } from "../../../ts/src/medcalls.js";
 import type { MedBack } from "../../../ts/src/medcalls.js";
 import { countryNamer, phoneDisplay, phoneFieldHtml, phoneValue, wireFields } from "../../../ts/src/fields.js";
@@ -52,7 +54,7 @@ import { SPEECH_LANGUAGES } from "../../../ts/src/speech.generated.js";
 import { MED_SAMPLE_LIMITS, MED_SAMPLE_TALK, MED_SAMPLE_TESTS, medSampleTest } from "../../../ts/src/medsample.js";
 
 declare const DATA: Build & { brand: { body: string } };
-type View = "waiting" | "patient" | "tests" | "medicines" | "open" | "calls" | "tasks";
+type View = "waiting" | "patient" | "tests" | "medicines" | "open" | "calls" | "tasks" | "links";
 type Msg = { level: "error" | "warning" | "success" | "info"; text: string; how?: string; field?: string } | null;
 const S: PanelState & { view: View; p: string; f: Record<string, string>; sure: boolean; msg: Msg; ticks: number } = { online: true, fail: false, type: "shop", tier: "plus", country: "", realUser: false, practice: false, dark: false, lang: "en", view: "waiting", p: "", f: {}, sure: false, msg: null, ticks: 0 };
 const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
@@ -66,7 +68,7 @@ const LOG = new EventLog(() => { const el = document.getElementById("log"); if (
  *  while the alert leaves silently. Samples only: a real device keeps a slow salted hash in its encrypted database. */
 const TEAM: { id: string; name: string; role: MedRole; pin: string; duress?: string }[] = [
   { id: "ama", name: "Ama", role: "doctor", pin: "2580", duress: "8642" }, { id: "nia", name: "Nia", role: "nurse", pin: "1357" }, { id: "rosa", name: "Rosa", role: "reception", pin: "2468" },
-  { id: "paul", name: "Paul", role: "pharmacist", pin: "3691" }, { id: "leo", name: "Leo", role: "laboratory", pin: "4719" }, { id: "cleo", name: "Cleo", role: "clinical_lead", pin: "5937" }];
+  { id: "paul", name: "Paul", role: "pharmacist", pin: "3691" }, { id: "leo", name: "Leo", role: "laboratory", pin: "4719" }, { id: "cleo", name: "Cleo", role: "clinical_lead", pin: "5937" }, { id: "olu", name: "Olu", role: "owner", pin: "6048" }];
 const STAFF = new StaffLock(TEAM.map((x) => ({ person: x.id, name: x.name, role: x.role, pin: x.pin, ...(x.duress ? { duress: x.duress } : {}) })));
 const GATE = new StaffGate(STAFF, { t, icon: (id) => icon(id), device: "health-clinic", online: () => S.online, redraw: () => draw(), emit: (type, payload, origin) => { LOG.emit(type, payload, origin); } });
 const me = (): string => GATE.me()?.person ?? "";
@@ -114,13 +116,18 @@ function cloudSeed(omar: string, alma: string): void {
 }
 const cloudRound = (): void => { if (S.online && SYNC.due() && SYNC.queue().length) { const n = M.log.size; void SYNC.round().then(() => { if (M.log.size !== n && GATE.open && !typing()) medMinuteDraw($("#screen"), draw); }); } };
 /** Sample tasks, as the automations of the cloud would write them. */
-let TASKS = new MedSandTasks(() => null);
+let TASKS = new MedSandTasks(() => null), MEDSENDS = new MedSandLinks(() => null);
 function taskSeed(omar: string, alma: string, lina: string): void {
   TASKS = new MedSandTasks((by) => M.roleOf(by)); const s = Math.floor(Date.now() / 1000), day = 86_400;
   TASKS.add("danger_sign", "nurse", s - 240, { p: lina }); TASKS.add("missed_visit", "nurse", s - day, { p: omar }); TASKS.add("referral_waits", "doctor", s - 2 * day, { p: alma }); TASKS.add("book_follow_up", "reception", s - 3600, { p: alma });
   TASKS.add("refill", "pharmacist", s - 7200, { p: omar, item: "Metformin" }); TASKS.add("order_stock", "pharmacist", s - 5400, { lines: [{ item: "Paracetamol", qty: 155 }] }); TASKS.add("claim_needs", "billing", s - 9000, { record: "K-2", needs: t("hc_cv_why") });
   TASKS.add("expires_soon", "owner", s - 600, { due: s + 30 * day }); TASKS.add("unusual_rise", "clinical_lead", s - 300, { this_week: 7, usual: 3 });
   TODO.use(new LiveMedTodo(TASKS, () => S.online));
+  // what the other services sent, as the cloud keeps it: two matched, the rest waits
+  const hour = s - (s % 3600);
+  const wait = (kind: MedLinkKind, theirs: string, name: string | null, n: number, ago: number, starts: number | null = null) => ({ kind, theirs, name, n, seen: s - ago * day, starts });
+  MEDSENDS = new MedSandLinks((by) => M.roleOf(by), [wait("customer", "c1", null, 2, 1, hour + 2 * day), wait("customer", "c2", null, 1, 0, hour + 5 * day + 5400), wait("staff", "s1", "Nia", 1, 0), wait("item", "i1", "Paracetamol", 1, 2), wait("item", "i2", "Zinc", 3, 3)],
+    [{ kind: "booking_place", theirs: "r1", name: null, ours: "" }, { kind: "item", theirs: "i0", name: "Amoxicillin", ours: "Amoxicillin" }]); MEDLINKS.use(MEDSENDS);
 }
 const typing = (): boolean => { const f = document.activeElement; return !!$("#screen").querySelector('[aria-expanded="true"]') || (!!f && $("#screen").contains(f) && /^(INPUT|SELECT|TEXTAREA)$/.test(f.tagName)); };
 /** Asks the cloud, then draws: the answer or, in plain words, why not. */
@@ -156,10 +163,10 @@ function tell(): void {
   sent = all.length;
 }
 const role = (): MedRole => M.roleOf(me()) ?? "reception";
-const CLINIC_TABS: Partial<Record<MedRole, View[]>> = { clinical_lead: ["waiting", "tasks", "calls", "open"], doctor: ["waiting", "tasks", "calls", "open"], nurse: ["waiting", "tasks", "calls", "open"], reception: ["waiting", "tasks"], pharmacist: ["medicines", "tasks", "calls"], laboratory: ["tests"] };
+const CLINIC_TABS: Partial<Record<MedRole, View[]>> = { owner: ["links", "tasks"], clinical_lead: ["waiting", "tasks", "calls", "open", "links"], doctor: ["waiting", "tasks", "calls", "open"], nurse: ["waiting", "tasks", "calls", "open"], reception: ["waiting", "tasks", "links"], pharmacist: ["medicines", "tasks", "calls", "links"], laboratory: ["tests"] };
 const tabs = (): View[] => CLINIC_TABS[role()] ?? ["waiting"];
-const PATH: Record<View, string> = { waiting: "/health/waiting", patient: "/health/visit", tests: "/health/tests", medicines: "/health/medicines", open: "/health/open", calls: "/health/calls", tasks: "/health/for-you" };
-const tabWord = (v: View): string => v === "tasks" ? TODO.tab() : t(v === "waiting" ? "hc_waiting" : v === "tests" ? "hc_tests" : v === "medicines" ? "hc_medicines" : v === "calls" ? "hc_cb" : "hc_open");
+const PATH: Record<View, string> = { waiting: "/health/waiting", patient: "/health/visit", tests: "/health/tests", medicines: "/health/medicines", open: "/health/open", calls: "/health/calls", tasks: "/health/for-you", links: "/health/connections" };
+const tabWord = (v: View): string => v === "tasks" ? TODO.tab() : v === "links" ? MEDLINKS.tab() : t(v === "waiting" ? "hc_waiting" : v === "tests" ? "hc_tests" : v === "medicines" ? "hc_medicines" : v === "calls" ? "hc_cb" : "hc_open");
 const name = (p: string): string => NAMES[p] ?? NAMES[M.id(p)] ?? String(M.of(p, "patient")[0]?.d["tag"] ?? "");
 const testWord = (x: string): string => t(x === "potassium" ? "hc_t_potassium" : x === "haemoglobin" ? "hc_t_haemoglobin" : "hc_t_glucose");
 /** A value with its unit, in the reader's own way of writing numbers. */
@@ -172,6 +179,10 @@ const hidden = (): boolean => GATE.limited;               // the quiet duress vi
 
 /** What waits for whoever is signed in: the same list on every health screen (ts/src/medtodo.ts). */
 const TODO = new MedTodoView({ t, esc, me, open: () => GATE.open, hidden, online: () => S.online, screen: () => $("#screen"), draw: () => draw(), who, name, num, date: (s) => C.date(s * 1000), money: (c) => C.money(c), f: () => S.f, visit: (p) => (tabs().includes("waiting") ? { label: t("hc_open_visit"), act: `open:${p}` } : null) }, new LiveMedTodo(TASKS, () => S.online));
+/** What the other services may tell this place, and which of their things is ours (ts/src/medlinks.ts). */
+const MEDLINKS = new MedLinksView({ t, esc, num, me, open: () => GATE.open, hidden, online: () => S.online, screen: () => $("#screen"), draw: () => draw(), date: (s) => C.date(s * 1000), f: () => S.f, saved: (text) => { S.msg = { level: "success", text }; },
+  moment: (s) => new Intl.DateTimeFormat(C.locale(), { timeZone: C.pack().tz, weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }).format(s * 1000),
+  ours: (kind) => kind === "staff" ? TEAM.map((x) => ({ id: x.id, label: x.name })) : kind === "item" ? ITEMS.map((x) => ({ id: x, label: x })) : kind === "customer" ? M.patients().map((p) => ({ id: p, label: [name(p), bornOf(p)].filter(Boolean).join(" · ") })) : [] }, MEDSENDS);
 
 const DSH = panelShell({
   st: S, t, icon: (id) => icon(id), clock: (ms) => C.clock(ms),
@@ -389,7 +400,7 @@ function draw(): void {
   DEV.draw(el); el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); applyRoot(el, W);
   const top = (bar: string): string => `<header class="rtop"><strong>${esc(t("hc_place"))}</strong>${bar}</header>`;
   if (!GATE.open) el.innerHTML = `${top("")}<div class="rbody">${GATE.view()}</div>${DSH.overlay()}`;
-  else { const T = tabs(), body = S.view === "patient" ? patient() : S.view === "medicines" ? medicines() : S.view === "tests" ? tests() : S.view === "open" ? open() : S.view === "calls" ? people() : S.view === "tasks" ? TODO.html() : waiting();
+  else { const T = tabs(), body = S.view === "patient" ? patient() : S.view === "medicines" ? medicines() : S.view === "tests" ? tests() : S.view === "open" ? open() : S.view === "calls" ? people() : S.view === "tasks" ? TODO.html() : S.view === "links" ? notice() + MEDLINKS.html() : waiting();
     el.innerHTML = `${top(DSH.bar())}<div class="rbody" data-wait-area data-shape="list">${GATE.whoRow()}${T.length > 1 ? `<nav class="acts" aria-label="${esc(t("hc_place"))}" data-order="fixed" data-why="most_used">${T.map((v) => `<button class="secondary" data-act="view:${v}" aria-pressed="${S.view === v}">${esc(tabWord(v))}</button>`).join("")}</nav>` : ""}${calls()}${body}<p class="sub">${esc(t("hc_sample"))}</p></div>${DSH.overlay()}`; }
   $("#mark").innerHTML = DATA.brand.body; const ad = document.getElementById("address"); if (ad) ad.textContent = DSH.address();
   wireFields(el, fieldCtx()); wireNotices(el); if (GATE.open) pageWaiting(WAIT, S, el, t, draw);
@@ -405,7 +416,7 @@ const done = (...k: string[]): void => { for (const x of k) delete S.f[x]; S.msg
 function act(a: string): void {
   if (GATE.act(a)) { if (!GATE.open) { S.f = {}; S.msg = null; WARN = null; S.p = ""; S.view = "waiting"; SHOWN = {}; CDESK.clear(); } draw(); return; }
   if (!GATE.open || (hidden() && !a.startsWith("view:"))) { draw(); return; }
-  if (TODO.act(a)) return;
+  if (TODO.act(a)) return; if (a.startsWith("hl:")) { S.msg = null; MEDLINKS.act(a); return; }
   { const r = medAlertAct(KIOSK.calls().some((x) => a.split(":")[2] === x.number) ? KIOSK : BACKS.open().some((x) => a.split(":")[2] === x.id) ? BACKS : M, me(), a, S.f.al_text ?? ""); if (r) { BOX = r.box; if (!BOX) delete S.f.al_text; if (r.wrote) S.msg = null; tell(); draw(); return; } }
   const i = a.indexOf(":"), k = i < 0 ? a : a.slice(0, i), v = i < 0 ? "" : a.slice(i + 1), u = me(), p = S.p, f = (x: string): string => (S.f[x] ?? "").trim();
   if (k === "back") { back(); return; }
@@ -470,9 +481,9 @@ function act(a: string): void {
 function panel(): void {
   $("#panel").innerHTML = panelHtml(["online", "firstopen", "country", "dark", "lang", "turn"], S, W, C) + DEV.control() + hardwareNoneHtml(t);
   $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
-  stateButtons($("#stateButtons"), ["lock_screen", "duress", "waiting", "calling", "look_for", "visit", "heard", "cover", "cover_no", "allergy_warning", "critical", "medicines", "tests", "open", "calls", "feels_ill", "elsewhere", "own_code", "life", "set_aside", "same_person", "parting", "parted", "for_you"], (k) => {
+  stateButtons($("#stateButtons"), ["lock_screen", "duress", "waiting", "calling", "look_for", "visit", "heard", "cover", "cover_no", "allergy_warning", "critical", "medicines", "tests", "open", "calls", "feels_ill", "elsewhere", "own_code", "life", "set_aside", "same_person", "parting", "parted", "for_you", "links"], (k) => {
     if (k === "lock_screen" || k === "duress") { GATE.lockNow(); S.view = "waiting"; S.p = ""; draw(); return; }
-    GATE.goAfterPin(() => { seed(); S.msg = null; S.f = {}; WARN = null; S.p = ""; S.view = k === "set_aside" ? "open" : (k === "medicines" || k === "tests" || k === "open" || k === "calls") ? k : k === "for_you" ? "tasks" : k === "feels_ill" ? "calls" : "waiting"; const byName = (x: string): string => M.patients().find((q) => NAMES[q] === x) ?? "", alma = byName("Alma"), omar = byName("Omar");
+    GATE.goAfterPin(() => { seed(); S.msg = null; S.f = {}; WARN = null; S.p = ""; S.view = k === "set_aside" ? "open" : (k === "medicines" || k === "tests" || k === "open" || k === "calls") ? k : k === "for_you" ? "tasks" : k === "links" ? "links" : k === "feels_ill" ? "calls" : "waiting"; const byName = (x: string): string => M.patients().find((q) => NAMES[q] === x) ?? "", alma = byName("Alma"), omar = byName("Omar");
       if (k === "same_person") { const sam = byName("Sam"), r = KIOSK.withName(() => [], "Sam", "1984", "vault-Sam-2", { lang: "en" }), p = r.ok ? KIOSK.arrivals().find((x) => x.number === r.ticket.number)?.p : ""; if (p) { NAMES[p] = "Sam"; M.put("machine", p, "maybe_same", { with: [sam] }); tell(); if (!M.can(me(), "join")) act(`open:${p}`); } }
       if (k === "parting" || k === "parted") { const sam = byName("Sam"), r = KIOSK.withName(() => [], "Sam", "1984-11-02", "vault-Sam-2", { lang: "en" }), p = r.ok ? KIOSK.arrivals().find((x) => x.number === r.ticket.number)?.p : ""; if (p) { NAMES[p] = "Sam"; M.put("machine", p, "maybe_same", { with: [sam] }); KIOSK.same("rosa", p, sam); M.allergy("nia", sam, "latex"); M.note("ama", sam, t("hc_note_hint")); M.order("ama", sam, "glucose"); if (k === "parted") M.part("ama", p, t("hc_un_why_hint"), Object.fromEntries(M.unsorted(p).map((o) => [o.id, "gone" as const]))); tell(); act(`open:${sam}`); if (k === "parting" && M.can(me(), "settle")) act(`un_open:${p}`); } }
       if (k === "set_aside") act("view:open"); if (k === "elsewhere" || k === "own_code") { act(`open:${alma}`); act(k === "elsewhere" ? "else" : "pcode"); } if (k === "life") { act("em_sample"); S.f.em_why = t("hc_em_hint"); act("em_open"); }
@@ -491,7 +502,7 @@ function main(): void {
   const typed = (e: Event): void => { const el = e.target as HTMLInputElement; if (e.type === "input" && DSH.input(el)) return; const k = el.dataset?.["field"]; if (k === "room") { const room = ROOMS.find((x) => x === el.value); if (e.type === "change" && room && ROOM_OF[me()] !== room) { ROOM_OF[me()] = room; S.msg = null; draw(); } return; } if (k && el.type === "checkbox") { S.f[k] = el.checked ? "1" : ""; return; } if (k) S.f[k] = e.type === "input" && el.tagName === "INPUT" ? el.value.slice(0, 300) : el.value; if (k === "name" && e.type === "input") { S.sure = false; const b = document.getElementById("known"); if (b) b.innerHTML = knownHtml(); } };
   document.addEventListener("input", typed); document.addEventListener("change", typed);
   $("#panel").addEventListener("change", (e) => { const c = e.target as HTMLSelectElement & HTMLInputElement; if (DEV.change(c)) { panel(); draw(); return; } if (panelChange(e.target as HTMLSelectElement, S, DATA)) panel(); if (c.dataset["ctl"] === "turn") turnNow(); draw(); });
-  window.setInterval(() => { S.ticks += 1; LOG.tick(S.online, false, S.ticks, () => undefined); TODO.tick(Date.now()); if (COV.flush() && GATE.open && S.view === "patient" && !(document.activeElement instanceof HTMLInputElement)) draw(); const el = document.getElementById("log"); if (el && S.ticks % 3 === 0) el.innerHTML = LOG.html(esc, chip, t("no_events")); if (GATE.tick()) { CDESK.clear(); draw(); } listening(); cloudRound(); ringNow(); }, 400);
+  window.setInterval(() => { S.ticks += 1; LOG.tick(S.online, false, S.ticks, () => undefined); TODO.tick(Date.now()); MEDLINKS.tick(Date.now(), tabs().includes("links")); if (COV.flush() && GATE.open && S.view === "patient" && !(document.activeElement instanceof HTMLInputElement)) draw(); const el = document.getElementById("log"); if (el && S.ticks % 3 === 0) el.innerHTML = LOG.html(esc, chip, t("no_events")); if (GATE.tick()) { CDESK.clear(); draw(); } listening(); cloudRound(); ringNow(); }, 400);
   new DeviceKeyboard(() => document.getElementById("screen"), (k) => t(k), () => DM.touch());
   REFIT = fitRig($("#rig"), 760); turnNow();
 }

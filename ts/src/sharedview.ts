@@ -160,6 +160,9 @@ export function auditHtml(st: SharedState, o: SharedLook): string {
     <p class="sv-note" data-item="looks_recorded">${o.icon("ui-info")}<span>${o.esc(o.t("sv_au_looks", { n: st.looks }))}</span></p></section>`;
 }
 
+/** The ends of a link that are no product of their own have a plain word, never their code name. */
+const END_WORD: Record<string, string> = { health: "sv_end_health", lynkmpay: "sv_end_payments" };
+const endName = (o: SharedLook, f: string): string => (END_WORD[f] ? o.t(END_WORD[f]) : o.name(f));
 /** Consents: what is shared with others, the links that need the business's consent and how many contacts agreed per channel. */
 export function consentsHtml(st: SharedState, o: SharedLook, links: readonly ConsentLink[]): string {
   const canSwitch = sharedMay("base", st.role, "crm", "admin");
@@ -167,7 +170,7 @@ export function consentsHtml(st: SharedState, o: SharedLook, links: readonly Con
   return `<section class="sv" data-item="shared_with_others"><h2>${o.esc(o.t("sv_cs_shared"))}</h2>${intro(o, "sv_cs_shared_help")}
     ${shared.length ? `<ul class="rows sv-rows">${shared.map((x) => `<li><span class="sv-main"><span class="sv-nm">${o.esc(o.t(x.word))}</span><span class="sv-sub">${o.esc(o.t("sv_until", { date: o.date(x.until) }))}</span></span><button class="${o.btn.secondary}" data-act="shv:withdraw:${o.esc(x.id)}">${o.esc(o.t("sv_withdraw"))}</button></li>`).join("")}</ul>` : `<p class="sv-note">${o.esc(o.t("sv_cs_none"))}</p>`}</section>
     <section class="sv" data-item="links"><h2>${o.esc(o.t("sv_cs_links"))}</h2><p class="sv-note">${o.esc(o.t("sv_cs_links_help"))}</p><ul class="rows sv-rows">${links.map((l) => { const on = !!st.links[l.id];
-      return `<li><span class="sv-main"><span class="sv-nm">${o.esc(o.t("sv_link_pair", { from: o.name(l.from), to: o.name(l.to) }))}</span></span>${o.toggle(on, `shv:link:${l.id}`, o.t("sv_link_pair", { from: o.name(l.from), to: o.name(l.to) }), canSwitch ? null : o.t("sv_owner_only"))}</li>`; }).join("")}</ul></section>
+      return `<li><span class="sv-main"><span class="sv-nm">${o.esc(o.t("sv_link_pair", { from: endName(o, l.from), to: endName(o, l.to) }))}</span></span>${o.toggle(on, `shv:link:${l.id}`, o.t("sv_link_pair", { from: endName(o, l.from), to: endName(o, l.to) }), canSwitch ? null : o.t("sv_owner_only"))}</li>`; }).join("")}</ul></section>
     <section class="sv" data-item="contact_channels"><h2>${o.esc(o.t("sv_cs_channels"))}</h2><ul class="rows sv-rows">${Object.entries(st.channels).map(([ch, n]) => `<li><span class="sv-main"><span class="sv-nm">${o.esc(o.t(word(CH_WORD, ch)))}</span><span class="sv-sub">${o.esc(o.t("sv_cs_count", { n }))}</span></span></li>`).join("")}</ul></section>`;
 }
 

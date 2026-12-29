@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "3702c2df3e49b4c729d820b5b1622a5b23f60a88ef3348e58744363cb4e63175",
+ "source_sha256": "f82b9b9651c6aff45b0d338059022e147a6f5101c574468f43545d1ae8d5322b",
  "texts": {
   "sv_au_denied": "監査ビューアーを開けるのはオーナー、監査人、会計担当だけです。",
   "sv_au_intro": "このアカウントのすべての出来事。このページを見るたびに記録されます。",
@@ -68,6 +68,8 @@
   "sv_ei_intro": "これらのアドレスのどれかへメールを転送すると、正しい場所に届きます。",
   "sv_ei_let_in": "受け入れる",
   "sv_email_in": "メールで転送",
+  "sv_end_health": "医療",
+  "sv_end_payments": "お支払い",
   "sv_ev_bill": "仕入れ請求書を記録",
   "sv_ev_bin": "ごみ箱へ移動",
   "sv_ev_invoice": "請求書を発行",

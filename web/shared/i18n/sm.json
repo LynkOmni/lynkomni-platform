@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "3702c2df3e49b4c729d820b5b1622a5b23f60a88ef3348e58744363cb4e63175",
+ "source_sha256": "f82b9b9651c6aff45b0d338059022e147a6f5101c574468f43545d1ae8d5322b",
  "texts": {
   "sv_au_denied": "Na o le pule, se tagata suʻesuʻe tusi pe le tausitusi e mafai ona tatala le vaaiga suʻesuʻe.",
   "sv_au_intro": "Mea uma na tutupu i lenei teugatupe. O vaʻaiga uma i lenei itulau e faʻamaumauina.",
@@ -68,6 +68,8 @@
   "sv_ei_intro": "Auina atu se imeli i se tasi o nei tuatusi ma o le a oʻo i le nofoaga saʻo.",
   "sv_ei_let_in": "Faʻataga e ulufale",
   "sv_email_in": "Auina atu i le imeli",
+  "sv_end_health": "Soifua maloloina",
+  "sv_end_payments": "Totogi",
   "sv_ev_bill": "Ua faʻamaumauina le pili",
   "sv_ev_bin": "Ua siitia i le pusa lapisi",
   "sv_ev_invoice": "Ua tuʻuina le pili",

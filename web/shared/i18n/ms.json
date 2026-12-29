@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "3702c2df3e49b4c729d820b5b1622a5b23f60a88ef3348e58744363cb4e63175",
+ "source_sha256": "f82b9b9651c6aff45b0d338059022e147a6f5101c574468f43545d1ae8d5322b",
  "texts": {
   "sv_au_denied": "Hanya pemilik, juruaudit atau akauntan boleh membuka pemapar audit.",
   "sv_au_intro": "Setiap peristiwa akaun ini. Setiap kali halaman ini dilihat ia direkodkan.",
@@ -68,6 +68,8 @@
   "sv_ei_intro": "Majukan e-mel ke salah satu alamat ini dan ia sampai di tempat yang betul.",
   "sv_ei_let_in": "Benarkan masuk",
   "sv_email_in": "Majukan melalui e-mel",
+  "sv_end_health": "Kesihatan",
+  "sv_end_payments": "Bayaran",
   "sv_ev_bill": "Bil direkodkan",
   "sv_ev_bin": "Dipindah ke tong kitar semula",
   "sv_ev_invoice": "Invois dikeluarkan",

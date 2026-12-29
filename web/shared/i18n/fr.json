@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "3702c2df3e49b4c729d820b5b1622a5b23f60a88ef3348e58744363cb4e63175",
+ "source_sha256": "f82b9b9651c6aff45b0d338059022e147a6f5101c574468f43545d1ae8d5322b",
  "texts": {
   "sv_au_denied": "Seuls le propriétaire, un auditeur ou le comptable peuvent ouvrir le journal d'audit.",
   "sv_au_intro": "Chaque événement de ce compte. Chaque consultation de cette page est enregistrée.",
@@ -68,6 +68,8 @@
   "sv_ei_intro": "Transférez un e-mail à l'une de ces adresses et il arrive au bon endroit.",
   "sv_ei_let_in": "Laisser passer",
   "sv_email_in": "Transférer par e-mail",
+  "sv_end_health": "Santé",
+  "sv_end_payments": "Paiements",
   "sv_ev_bill": "Facture fournisseur enregistrée",
   "sv_ev_bin": "Mis à la corbeille",
   "sv_ev_invoice": "Facture émise",

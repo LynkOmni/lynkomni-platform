@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "3702c2df3e49b4c729d820b5b1622a5b23f60a88ef3348e58744363cb4e63175",
+ "source_sha256": "f82b9b9651c6aff45b0d338059022e147a6f5101c574468f43545d1ae8d5322b",
  "texts": {
   "sv_au_denied": "Dueño, auditor utaq contadorlla qhawarina qhawayta kicharinkuman.",
   "sv_au_intro": "Kay cuentapa llapan pasakuyninkuna. Kay p'anqata sapa qhawaypas qillqakun.",
@@ -68,6 +68,8 @@
   "sv_ei_intro": "Kay tiyanakunamanta hukninman correota pasachiy, allin kitimantaq chayanqa.",
   "sv_ei_let_in": "Yaykuchiy",
   "sv_email_in": "Correowan pasachiy",
+  "sv_end_health": "Qhali kawsay",
+  "sv_end_payments": "Qullqi qaykuna",
   "sv_ev_bill": "Factura qillqasqa",
   "sv_ev_bin": "Wikch'una canastaman astasqa",
   "sv_ev_invoice": "Factura qusqa",

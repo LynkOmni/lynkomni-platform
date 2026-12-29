@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "3702c2df3e49b4c729d820b5b1622a5b23f60a88ef3348e58744363cb4e63175",
+ "source_sha256": "f82b9b9651c6aff45b0d338059022e147a6f5101c574468f43545d1ae8d5322b",
  "texts": {
   "sv_au_denied": "Denetim görünümünü yalnızca sahip, denetçi veya muhasebeci açabilir.",
   "sv_au_intro": "Bu hesabın her olayı. Bu sayfaya her bakış kaydedilir.",
@@ -68,6 +68,8 @@
   "sv_ei_intro": "Bu adreslerden birine bir e-posta iletin, doğru yere ulaşsın.",
   "sv_ei_let_in": "İçeri al",
   "sv_email_in": "E-postayla ilet",
+  "sv_end_health": "Sağlık",
+  "sv_end_payments": "Ödemeler",
   "sv_ev_bill": "Alış faturası kaydedildi",
   "sv_ev_bin": "Geri dönüşüm kutusuna taşındı",
   "sv_ev_invoice": "Fatura kesildi",

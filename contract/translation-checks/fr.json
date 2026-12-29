@@ -541,10 +541,10 @@
     "two_passes",
     "voice"
    ],
-   "date": "2026-12-22",
-   "fingerprint": "e5db84ef7126c602508a1a9eb27e8d6c158607af6f5255c948ffc0ffbe629d47",
-   "retranslated": 1,
-   "texts": 151
+   "date": "2026-12-29",
+   "fingerprint": "85c6bb05d4dd6187ec9a795098e2b3a10982084509ffaf2eaf74cd547de5b190",
+   "retranslated": 0,
+   "texts": 153
   },
   "shell": {
    "checks": [

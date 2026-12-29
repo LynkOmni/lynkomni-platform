@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "3702c2df3e49b4c729d820b5b1622a5b23f60a88ef3348e58744363cb4e63175",
+ "source_sha256": "f82b9b9651c6aff45b0d338059022e147a6f5101c574468f43545d1ae8d5322b",
  "texts": {
   "sv_au_denied": "Mmiliki, mkaguzi au mhasibu pekee ndio wanaweza kufungua kitazamaji cha ukaguzi.",
   "sv_au_intro": "Kila tukio la akaunti hii. Kila mara ukurasa huu unapotazamwa hurekodiwa.",
@@ -68,6 +68,8 @@
   "sv_ei_intro": "Tuma barua pepe kwa mojawapo ya anwani hizi nayo itafika mahali sahihi.",
   "sv_ei_let_in": "Ruhusu",
   "sv_email_in": "Tuma kwa barua pepe",
+  "sv_end_health": "Afya",
+  "sv_end_payments": "Malipo",
   "sv_ev_bill": "Bili imerekodiwa",
   "sv_ev_bin": "Imehamishiwa kwenye pipa la taka",
   "sv_ev_invoice": "Ankara imetolewa",

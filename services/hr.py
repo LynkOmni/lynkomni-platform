@@ -47,6 +47,11 @@ class People:
     def _staff_uuid(s, m, sid):
         return s._staff(m, sid)["uuid"]
 
+    def name_of(s, m, staff_uuid):
+        """The name of a member of staff behind the reference its events carry, for the business's own people."""
+        r = next((v for _, v in s.staff.items() if v["merchant"] == m and v["uuid"] == staff_uuid), None)
+        return s.p.vault.get(r["name_ref"]) if r else None
+
     # ---- records -------------------------------------------------------------------------------------------------------------
     def add(s, m, by, worker_kind, start_date, name, role="staff", manager=None, branch=None, department=None, salary=0, hourly_minor=0):
         if worker_kind not in H.HR["workers"]:

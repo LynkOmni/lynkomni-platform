@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "3702c2df3e49b4c729d820b5b1622a5b23f60a88ef3348e58744363cb4e63175",
+ "source_sha256": "f82b9b9651c6aff45b0d338059022e147a6f5101c574468f43545d1ae8d5322b",
  "texts": {
   "sv_au_denied": "Umnikazi, umcwaningi noma umgcinimabhuku kuphela abangavula isibukeli sokucwaninga.",
   "sv_au_intro": "Yonke imicimbi yale akhawunti. Isikhathi ngasinye leli khasi libhekwa kuyarekhodwa.",
@@ -68,6 +68,8 @@
   "sv_ei_intro": "Dlulisela i-imeyili kwelinye lala makheli izofika endaweni efanele.",
   "sv_ei_let_in": "Mvumele angene",
   "sv_email_in": "Dlulisela nge-imeyili",
+  "sv_end_health": "Impilo",
+  "sv_end_payments": "Izinkokhelo",
   "sv_ev_bill": "Isikweletu sirekhodiwe",
   "sv_ev_bin": "Kudluliselwe kumgqomo kadoti",
   "sv_ev_invoice": "I-invoyisi ikhishiwe",

@@ -143,6 +143,91 @@ class Links(Case):
         a, b = self.book(T0 + D), self.book(T0 + D, cust=uuid7())
         self.assertEqual((self.l.reminds("m-clinic", a), self.l.reminds("m-clinic", b)), (True, False), "the second chose no way with the clinic")
 
+    # ---- the page where the links are switched and matched
+    def one(self, by="own", now=None):
+        return self.l.overview(self.place, by, now or self.now)
+
+    def test_only_the_owner_switches_and_each_role_sees_its_own_part(self):
+        self.assertEqual(self.one()["links"], [{"id": x, "on": True} for x in ("booking-health", "hr-health", "stock-health")])
+        self.l.switch(self.place, "own", "hr-health", False)
+        self.assertFalse(self.p.shared.link_on("m-clinic", "hr-health"), "the same switch as on the owner's page of consents")
+        for by in ("rex", "nia", "pia"):
+            with self.assertRaises(PermissionError):
+                self.l.switch(self.place, by, "hr-health", True)
+        with self.assertRaises(ValueError):
+            self.l.switch(self.place, "own", "proj-acc", True)
+        self.assertEqual({d["kind"] for d in self.one()["done"]}, {"booking_place", "customer"})
+        self.assertEqual({d["kind"] for d in self.one("rex")["done"]}, {"customer"}, "reception matches people only")
+        self.assertEqual(self.one("pia")["done"], [], "the pharmacist matches medicines only")
+        with self.assertRaises(PermissionError):
+            self.one("stranger")
+
+    def test_an_appointment_waits_for_its_match_and_then_comes_in(self):
+        room, cust, when = uuid7(), uuid7(), T0 + 3 * D
+        self.book(when, room=room, cust=cust)
+        self.book(when + H, room=room, cust=cust)
+        w, = self.one()["open"]
+        self.assertEqual((w["kind"], w["theirs"], w["n"]), ("booking_place", room, 2))
+        self.assertEqual(self.made(), [])
+        self.l.pair(self.place, "own", "booking_place", room, now=self.now)
+        self.assertEqual(len(self.made()), 2)
+        w, = self.one("rex")["open"]
+        self.assertEqual((w["kind"], w["theirs"], w["starts"], w["n"]), ("customer", cust, when, 2), "now reception is asked who it is")
+        self.assertEqual(self.told("appointment"), [])
+        self.now += 60                                                                                  # a minute later at the desk
+        self.l.pair(self.place, "rex", "customer", cust, self.ann, now=self.now)
+        self.assertEqual(sorted(t["at"] for t in self.told("appointment") if t["record"] == self.ref(self.ann)), [when, when + H])
+        self.assertEqual((len(self.made()), self.one()["open"]), (2, []), "still two visits, not four")
+
+    def test_what_was_called_off_or_is_past_no_longer_waits(self):
+        cust = uuid7()
+        b = self.book(T0 + D, cust=cust)
+        self.book(T0 - H, cust=cust)
+        self.assertEqual([w["n"] for w in self.one("rex")["open"]], [1], "yesterday's booking needs no reminder")
+        self.ev("BookingCancelled", booking_id=b, by="customer", fee=0, currency="RWF")
+        self.assertEqual(self.one("rex")["open"], [])
+        self.book(T0 + 40 * D, cust=cust)
+        self.clock("minutely", T0 + 30 * D + 60)
+        self.assertEqual(self.one("rex")["open"], [], "after 30 days nobody is asked any more")
+
+    def test_goods_and_colleagues_have_their_names_and_not_ours_ends_the_question(self):
+        soap, pills = uuid7(), uuid7()
+        for p, n in ((soap, "Hand soap"), (pills, "Sample A 500")):
+            self.ev("ProductCreated", product_id=p, name=n, unit="each", price=100, currency="RWF", track_stock=True)
+        got = lambda: self.ev("StockReceived", stock_receipt_id=uuid7(), lines=[{"product_id": soap, "quantity_milli": 9_000}, {"product_id": pills, "quantity_milli": 40_000}])
+        got()
+        self.assertEqual({w["name"] for w in self.one("pia")["open"]}, {"Hand soap", "Sample A 500"})
+        self.l.not_ours(self.place, "pia", "item", soap)
+        self.l.pair(self.place, "pia", "item", pills, "Sample A", now=self.now)
+        t, = self.tasks("receive_stock", "pia")
+        self.assertEqual(t["lines"], [{"item": "Sample A", "qty": 40}])
+        got()
+        self.assertEqual(self.one()["open"], [])
+        self.assertEqual(self.l.db.execute("select count(*) from hl_later").fetchone()[0], 0, "what is nobody's is not kept")
+        self.assertIn({"kind": "item", "theirs": soap, "name": "Hand soap", "ours": None}, self.one()["done"])
+        self.l.unpair(self.place, "own", "item", soap)
+        got()
+        self.assertEqual([w["name"] for w in self.one()["open"]], ["Hand soap"], "taken back: asked again")
+        with self.assertRaises(ValueError):
+            self.l.not_ours(self.place, "own", "customer", uuid7())
+
+    def test_an_absence_waits_for_its_match_too(self):
+        sid = self.p.hr.add("m-clinic", "own", "permanent", "2026-01-05", "Nia K.")
+        staff, r = self.p.hr.staff[sid]["uuid"], uuid7()
+        self.ev("LeaveRequested", request_id=r, staff_id=staff, kind="sick", half_days=4, first_day="2027-03-10", last_day="2027-03-11")
+        self.assertEqual(self.one()["open"], [])
+        self.ev("LeaveAnswered", request_id=r, answer="approved", by="own")
+        w, = self.one()["open"]
+        self.assertEqual((w["kind"], w["name"]), ("staff", "Nia K."))
+        self.assertNotIn("sick", str([self.l.db.execute(f"select * from {x}").fetchall() for x in ("hl_in", "hl_later", "hl_leave")]))
+        self.l.pair(self.place, "own", "staff", staff, "nia", now=self.now)
+        self.assertEqual(len(self.tasks("find_cover")), 1)
+
+    def test_an_erased_person_is_no_longer_matched(self):
+        self.l._erased(self.place, {self.ann})
+        self.assertEqual([d["kind"] for d in self.one()["done"]], ["booking_place"])
+
+
 del Case
 if __name__ == "__main__":
     unittest.main()
