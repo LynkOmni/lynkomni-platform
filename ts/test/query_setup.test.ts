@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import { QUERY_REG } from "../src/query.generated.js";
 import { QY_ASKS, qyAsk } from "../src/queryask.js";
-import { qyOnlyThere } from "../src/querysee.js";
+import { qyKnownReach, qyOnlyThere } from "../src/querysee.js";
 import { qyLinkText, qyLostSites, qyReadLinks, qySaidLinks, qyWordColumns, qyWouldWin } from "../src/queryown.js";
 import { qyCarries, qyNamed, qyWrongDesk } from "../src/querydesk.js";
 import { qyOldPages } from "../src/querycontent.js";
@@ -315,6 +315,12 @@ test("own pages that say nearly the same stand together: not a hidden one, one t
   assert.deepEqual(qyTwins(m).map((g) => g.map((x) => x.slice(F.length))), [["m2", "m3"], ["j1", "j2"]]);
   const { v, w } = make(); v.page = "site"; assert.ok(v.draw().includes(W["qy_tw_sub"]!) && v.draw().replace(/[\u2066-\u2069]|<[^>]*>/g, "").includes("Most visited: /recipes/rye/old-oven · Visits: 38")); assert.ok(JSON.stringify(v.doc("en", "ltr")).replace(/[\u2066-\u2069]/g, "").includes("/recipes/rye/old-oven, /recipes/rye"));
   v.act("twintask:/recipes/rye/old-oven"); assert.equal(v.note!.text, W["qy_said_task"]); assert.ok(!v.draw().includes("twintask:")); w.web!.twins!.rows = []; assert.ok(!v.draw().includes(W["qy_tw_sub"]!));
+});
+test("phone numbers and email addresses on the own pages: from links to tap, each in one form, beside the business's own facts", () => {
+  const p = qyKeep({ address: "https://a.example/", status: 200, hops: 0, headers: {}, ms: 1, html: `<html><title>A</title>${["tel:+250 788-000 (000)", "TEL:+250788000000;ext=5", "tel:12", "mailto:Shop%40A.example?subject=Hi", "mailto:two@a.example,three@a.example", "mailto:nobody", "mailto:%E0%A4%A", "/contact"].map((h) => `<a href="${h}">x</a>`).join("")}` });
+  assert.deepEqual(p.reach, ["+250788000000", "shop@a.example", "two@a.example"]);
+  for (const [said, fact, yes] of [["+250788000000", "0788 000 000", true], ["0788000000", "Call +250 (788) 000-000 or 0722 111 222", true], ["0722111222", "Call +250 (788) 000-000 or 0722 111 222", true], ["+250788000009", "+250 788 000 000", false], ["12345", "12345", false], ["shop@a.example", "Shop@A.example, two@a.example", true], ["hop@a.example", "shop@a.example", false], ["0788000000", "3,500", false]] as const) assert.equal(qyKnownReach(said, [fact]), yes, `${said} ${fact}`);
+  const { v, w } = make(), n = (): number => v.draw().split(W["qy_cg_fact"]!).length - 1; v.page = "site"; assert.equal(n(), 0); assert.ok(v.draw().includes("+250788000009")); w.live.setFact("Ama", w.site, "Phone", "+250 788 000 000", ""); assert.equal(n(), 1); assert.ok(JSON.stringify(v.doc("en", "ltr")).includes("orders@amas-bread.example")); w.web!.reach!.rows = []; assert.ok(!v.draw().includes(W["qy_cg_sub"]!));
 });
 test("how the own pages hang together is shown with its figures, in the export too, and not before a first check", () => {
   const { v, w } = make(); v.page = "site"; const h = v.draw(), out = JSON.stringify(v.doc("en", "ltr")); assert.ok(h.includes(W["qy_wb"]!)); assert.ok(h.includes(W["qy_wb_no"]!)); assert.ok(h.includes("/recipes/rye/old-oven")); for (const x of ["/easter", W["qy_wb_far"]!]) assert.ok(out.includes(x), x);

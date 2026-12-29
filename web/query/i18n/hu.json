@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "0896a04a9b1ce933842a07da2017d2d3be3eac2fbab409e44e2406c50ed29c76",
+ "source_sha256": "7c0e00ce2cee8372abecdafe04b99b571f12630b6aef98411580dc8f805c42fc",
  "texts": {
   "qy_ac": "Mit tettek a látogatók",
   "qy_ac_away": "Másik webhelyre mentek",
@@ -106,6 +106,9 @@
   "qy_c_position": "Hátrébb a találatok között",
   "qy_came": "Honnan jöttek a látogatók",
   "qy_came_sub": "Sütik nélkül számolva. Senkit sem követünk, és nevet sem őrzünk.",
+  "qy_cg": "Telefonszámok és e-mail-címek az oldalain",
+  "qy_cg_fact": "A tényei között van",
+  "qy_cg_sub": "Azokból a linkekből, amelyekre koppintani lehet. Ami csak néhány oldalon szerepel, régi vagy elírt lehet.",
   "qy_ck_do": "A webhely ellenőrzése most",
   "qy_ck_hist": "Állapot az idő során",
   "qy_ck_last": "Utolsó ellenőrzés: {d}. Új: {a}. Javítva: {b}. Visszatért: {c}.",

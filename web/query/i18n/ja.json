@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "0896a04a9b1ce933842a07da2017d2d3be3eac2fbab409e44e2406c50ed29c76",
+ "source_sha256": "7c0e00ce2cee8372abecdafe04b99b571f12630b6aef98411580dc8f805c42fc",
  "texts": {
   "qy_ac": "訪問者がしたこと",
   "qy_ac_away": "別のサイトへ移動した",
@@ -106,6 +106,9 @@
   "qy_c_position": "検索結果での順位が下がった",
   "qy_came": "訪問者がどこから来たか",
   "qy_came_sub": "Cookie を使わずに数えます。誰も追跡せず、名前も保存しません。",
+  "qy_cg": "ページ上の電話番号とメールアドレス",
+  "qy_cg_fact": "事実に登録済み",
+  "qy_cg_sub": "タップできるリンクから集めたものです。少ないページにしかないものは、古いか、書き間違いかもしれません。",
   "qy_ck_do": "今すぐサイトを調べる",
   "qy_ck_hist": "健康度の推移",
   "qy_ck_last": "前回の確認：{d}。新規：{a}。修正済み：{b}。再発：{c}。",

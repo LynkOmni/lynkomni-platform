@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "0896a04a9b1ce933842a07da2017d2d3be3eac2fbab409e44e2406c50ed29c76",
+ "source_sha256": "7c0e00ce2cee8372abecdafe04b99b571f12630b6aef98411580dc8f805c42fc",
  "texts": {
   "qy_ac": "Yang dilakukan pengunjung",
   "qy_ac_away": "Pergi ke situs lain",
@@ -106,6 +106,9 @@
   "qy_c_position": "Posisi lebih rendah di hasil pencarian",
   "qy_came": "Dari mana pengunjung datang",
   "qy_came_sub": "Dihitung tanpa cookie. Tidak ada yang dilacak dan tidak ada nama yang disimpan.",
+  "qy_cg": "Nomor telepon dan alamat email di halaman Anda",
+  "qy_cg_fact": "Ada di antara fakta Anda",
+  "qy_cg_sub": "Dari tautan yang bisa diketuk. Yang hanya ada di beberapa halaman mungkin sudah lama atau salah ketik.",
   "qy_ck_do": "Periksa situs sekarang",
   "qy_ck_hist": "Kesehatan dari waktu ke waktu",
   "qy_ck_last": "Pemeriksaan terakhir: {d}. Baru: {a}. Diperbaiki: {b}. Muncul lagi: {c}.",

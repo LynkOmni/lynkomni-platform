@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "0896a04a9b1ce933842a07da2017d2d3be3eac2fbab409e44e2406c50ed29c76",
+ "source_sha256": "7c0e00ce2cee8372abecdafe04b99b571f12630b6aef98411580dc8f805c42fc",
  "texts": {
   "qy_ac": "Abin da baƙi suka yi",
   "qy_ac_away": "Sun tafi wani gidan yanar gizo",
@@ -106,6 +106,9 @@
   "qy_c_position": "Matsayi na ƙasa a sakamako",
   "qy_came": "Daga ina baƙi suka zo",
   "qy_came_sub": "Ana ƙirga su babu kuki. Ba a bin kowa kuma ba a ajiye suna.",
+  "qy_cg": "Lambobin waya da adiresoshin imel a shafukanka",
+  "qy_cg_fact": "Yana cikin bayananka",
+  "qy_cg_sub": "Daga hanyoyin haɗi da mutane za su iya taɓawa. Wanda yake a shafuka kaɗan kawai yana iya zama tsoho ko an rubuta shi da kuskure.",
   "qy_ck_do": "Duba shafin yanar gizo yanzu",
   "qy_ck_hist": "Lafiyar shafi a tsawon lokaci",
   "qy_ck_last": "Dubawa ta ƙarshe: {d}. Sabo: {a}. An gyara: {b}. Ya dawo: {c}.",

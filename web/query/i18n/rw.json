@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "0896a04a9b1ce933842a07da2017d2d3be3eac2fbab409e44e2406c50ed29c76",
+ "source_sha256": "7c0e00ce2cee8372abecdafe04b99b571f12630b6aef98411580dc8f805c42fc",
  "texts": {
   "qy_ac": "Ibyo abashyitsi bakoze",
   "qy_ac_away": "Bagiye ku rundi rubuga",
@@ -106,6 +106,9 @@
   "qy_c_position": "Umwanya wo hasi mu bisubizo",
   "qy_came": "Aho abashyitsi baturutse",
   "qy_came_sub": "Babarwa nta kuki. Nta ukurikiranwa kandi nta mazina abikwa.",
+  "qy_cg": "Numero za telefoni na aderesi za imeyili ziri ku mpapuro zawe",
+  "qy_cg_fact": "Biri mu makuru yawe",
+  "qy_cg_sub": "Zivuye ku mahuza abantu bashobora gukandaho. Ibiri ku mpapuro nke gusa bishobora kuba bishaje cyangwa byanditswe nabi.",
   "qy_ck_do": "Genzura urubuga ubu",
   "qy_ck_hist": "Ubuzima bw'urubuga uko igihe gihita",
   "qy_ck_last": "Igenzura rya nyuma: {d}. Bishya: {a}. Byakosowe: {b}. Byagarutse: {c}.",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "0896a04a9b1ce933842a07da2017d2d3be3eac2fbab409e44e2406c50ed29c76",
+ "source_sha256": "7c0e00ce2cee8372abecdafe04b99b571f12630b6aef98411580dc8f805c42fc",
  "texts": {
   "qy_ac": "What visitors did",
   "qy_ac_away": "Went to another website",
@@ -106,6 +106,9 @@
   "qy_c_position": "Lower place in results",
   "qy_came": "Where visitors came from",
   "qy_came_sub": "Counted without cookies. Nobody is followed and no name is kept.",
+  "qy_cg": "Phone numbers and email addresses on your pages",
+  "qy_cg_fact": "Among your facts",
+  "qy_cg_sub": "From the links people can tap. One that stands on only a few pages may be old or mistyped.",
   "qy_ck_do": "Check the website now",
   "qy_ck_hist": "Health over time",
   "qy_ck_last": "Last check: {d}. New: {a}. Fixed: {b}. Came back: {c}.",

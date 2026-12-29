@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "0896a04a9b1ce933842a07da2017d2d3be3eac2fbab409e44e2406c50ed29c76",
+ "source_sha256": "7c0e00ce2cee8372abecdafe04b99b571f12630b6aef98411580dc8f805c42fc",
  "texts": {
   "qy_ac": "Che cosa hanno fatto i visitatori",
   "qy_ac_away": "Sono andati su un altro sito",
@@ -106,6 +106,9 @@
   "qy_c_position": "Posto più basso nei risultati",
   "qy_came": "Da dove sono venuti i visitatori",
   "qy_came_sub": "Contati senza cookie. Nessuno viene seguito e nessun nome viene conservato.",
+  "qy_cg": "Numeri di telefono e indirizzi e-mail nelle Sue pagine",
+  "qy_cg_fact": "Tra i Suoi dati",
+  "qy_cg_sub": "Dai link che si possono toccare. Ciò che compare solo in poche pagine può essere vecchio o scritto male.",
   "qy_ck_do": "Controlla il sito ora",
   "qy_ck_hist": "La salute nel tempo",
   "qy_ck_last": "Ultimo controllo: {d}. Nuovi: {a}. Corretti: {b}. Tornati: {c}.",

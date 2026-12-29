@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "0896a04a9b1ce933842a07da2017d2d3be3eac2fbab409e44e2406c50ed29c76",
+ "source_sha256": "7c0e00ce2cee8372abecdafe04b99b571f12630b6aef98411580dc8f805c42fc",
  "texts": {
   "qy_ac": "Apa yang dilakukan pelawat",
   "qy_ac_away": "Pergi ke laman web lain",
@@ -106,6 +106,9 @@
   "qy_c_position": "Kedudukan lebih rendah dalam hasil carian",
   "qy_came": "Dari mana pelawat datang",
   "qy_came_sub": "Dikira tanpa kuki. Tiada sesiapa dijejak dan tiada nama disimpan.",
+  "qy_cg": "Nombor telefon dan alamat e-mel pada halaman anda",
+  "qy_cg_fact": "Ada dalam fakta anda",
+  "qy_cg_sub": "Daripada pautan yang boleh diketik. Yang hanya ada pada beberapa halaman mungkin sudah lama atau salah taip.",
   "qy_ck_do": "Semak laman web sekarang",
   "qy_ck_hist": "Kesihatan dari semasa ke semasa",
   "qy_ck_last": "Semakan terakhir: {d}. Baharu: {a}. Dibetulkan: {b}. Muncul semula: {c}.",

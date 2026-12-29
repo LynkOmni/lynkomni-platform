@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "0896a04a9b1ce933842a07da2017d2d3be3eac2fbab409e44e2406c50ed29c76",
+ "source_sha256": "7c0e00ce2cee8372abecdafe04b99b571f12630b6aef98411580dc8f805c42fc",
  "texts": {
   "qy_ac": "방문자가 한 일",
   "qy_ac_away": "다른 웹사이트로 이동함",
@@ -106,6 +106,9 @@
   "qy_c_position": "검색 결과에서 더 낮은 순위",
   "qy_came": "방문자가 온 곳",
   "qy_came_sub": "쿠키 없이 셉니다. 아무도 추적하지 않고 이름도 보관하지 않습니다.",
+  "qy_cg": "내 페이지의 전화번호와 이메일 주소",
+  "qy_cg_fact": "내 사실에 있음",
+  "qy_cg_sub": "사람들이 누를 수 있는 링크에서 가져왔습니다. 몇몇 페이지에만 있는 것은 오래되었거나 잘못 적혔을 수 있습니다.",
   "qy_ck_do": "지금 웹사이트 검사하기",
   "qy_ck_hist": "시간에 따른 상태",
   "qy_ck_last": "마지막 검사: {d}. 새 문제: {a}. 고침: {b}. 다시 나타남: {c}.",

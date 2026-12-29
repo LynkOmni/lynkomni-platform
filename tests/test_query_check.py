@@ -158,6 +158,10 @@ class Check(unittest.TestCase):
         self.assertEqual(w["top"][:3], [row("/", 6, 0), row("/a", 2, 1), row("/b", 1, 2)]); self.assertEqual((w["far"], w["far_n"]), ([row("/e", 1, 5, 9), row("/d", 1, 4)], 2)); self.assertEqual((w["alone"], w["alone_n"]), ([row("/lone", 0, None)], 1))
         self.assertEqual(w["twins"], {"all": 2, "rows": [{"n": 2, "pages": [["/e", 9], ["/d", 0]]}, {"n": 5, "pages": [["/", 0], ["/a", 0], ["/b", 0], ["/c", 0], ["/lone", 0]]}]})      # the group with visits first
         one = lambda p: next(x for x in self.q.page_rows("m", SITE) if x["id"] == AT + p); self.assertEqual([(one(p)["own_links"], one(p)["taps"]) for p in ("/a", "/lone", "/gone")], [(2, 1), (0, None), (None, None)])
+        # phone numbers and email addresses people can tap: the most used first; /gone and hidden texts give none
+        tap = lambda *l: "".join(f'<a href="{x}">x</a>' for x in l).encode(); had = dict(self.w.pages)
+        for i, p in enumerate(("/", "/a", "/b", "/c")): self.w.pages[p] += tap("tel:+250 788 000 000", *(["tel:0788000009", "mailto:Shop@a.example"] if p == "/c" else []))
+        self.t += 86400; self.run_all(); self.assertEqual(see()["reach"], {"all": 3, "rows": [{"said": "+250788000000", "n": 4, "pages": ["/", "/a", "/b", "/c"]}, {"said": "0788000009", "n": 1, "pages": ["/c"]}, {"said": "shop@a.example", "n": 1, "pages": ["/c"]}]}); self.w.pages = had
         # how a page looks when somebody shares it: what it asks for itself, otherwise its own title and description
         head = lambda p, x: self.w.pages[p].replace(b"</title>", b"</title>" + x.encode(), 1); og = lambda k, v: f'<meta property="og:{k}" content="{v}">'
         self.w.pages["/e"] = head("/e", og("title", "Page e for friends") + og("image", "/pic/e.png")); self.w.pages["/a"] = head("/a", og("image", f"{AT}/pic/e.png") + og("description", "All of a")); self.t += 86400; self.run_all(); x = see()["share"]

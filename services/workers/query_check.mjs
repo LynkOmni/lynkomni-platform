@@ -170,10 +170,10 @@ function qyPageList(xml) {
 const QY_VOID = new Set(["area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"]);
 const QY_HEAD = new Set(["title", "meta", "link", "script", "style", "base", "noscript", "template"]);
 const QY_KEEP = new Set(["title", "h1", "h2", "h3", "h4", "h5", "h6", "a", "button", "label", "th", "video", "form", "select", "textarea", "option", "table", "iframe", "marquee", "blink"]);
-const QY_ROLES = new Set(["navigation", "contentinfo", "banner", "complementary", "search"]);
+const QW_ROLES = new Set(["navigation", "contentinfo", "banner", "complementary", "search"]);
 /** What stands around a page and is the same on every page of a website. The head of an article or of the main part belongs to the page. */
-const qyAround = (t, inside) => t.name === "nav" || t.name === "aside" || t.name === "footer" || (t.name === "header" && !inside) || QY_ROLES.has((t.attrs["role"] ?? "").toLowerCase());
-const qySplit = (s) => s.match(/[\p{L}\p{N}]+(?:['’-][\p{L}\p{N}]+)*/gu) ?? [];
+const qwAround = (t, inside) => t.name === "nav" || t.name === "aside" || t.name === "footer" || (t.name === "header" && !inside) || QW_ROLES.has((t.attrs["role"] ?? "").toLowerCase());
+const qwSplit = (s) => s.match(/[\p{L}\p{N}]+(?:['’-][\p{L}\p{N}]+)*/gu) ?? [];
 const qySpace = (c) => c === 32 || (c >= 9 && c <= 13);
 /** Reads a page once, letter by letter: every part with its attributes, and the words a visitor sees. */
 function qyParts(html) {
@@ -341,7 +341,7 @@ function qyParts(html) {
             open.set(name, (open.get(name) ?? 0) + 1);
             if ("hidden" in attrs)
                 hidden++;
-            if (qyAround(tag, !!open.get("main") || !!open.get("article"))) {
+            if (qwAround(tag, !!open.get("main") || !!open.get("article"))) {
                 outer.add(tag);
                 around++;
             }
@@ -355,8 +355,8 @@ function qyParts(html) {
     for (const k of kept)
         k.tag.text = k.words.join(" ").replace(/\s+/g, " ").trim();
     out.text = seen.join(" ").replace(/\s+/g, " ").trim();
-    out.words = qySplit(out.text);
-    out.core = qySplit(core.join(" "));
+    out.words = qwSplit(out.text);
+    out.core = qwSplit(core.join(" "));
     return out;
 }
 // ---- pages already seen: two whole numbers for each address, so five million pages fit in a small memory
@@ -687,6 +687,15 @@ function qyFacts(r, robots = null) {
         f[["og_", n].join("")] = qyYes(!!og(n));
     page.share = [og("title").slice(0, 300), og("description").slice(0, 600), (full(og("image")) ?? "").slice(0, 1_000)];
     Object.assign(f, { og_image_rel: qyYes(!!og("image") && !/^https?:\/\//i.test(og("image"))), og_url_differs: qyYes(!!og("url") && !!main && full(og("url")) !== main), tw_card: meta("twitter:card").length });
+    page.reach = [...new Set(as.map((t) => { const h = (t.attrs["href"] ?? "").trim(); let x = h.replace(/^(tel|mailto):/i, "").split(/[?;,]/)[0]; try {
+            x = decodeURIComponent(x);
+        }
+        catch {
+            return "";
+        } if (/^tel:/i.test(h)) {
+            const n = x.replace(/[^0-9+]/g, "");
+            return /^\+?\d{5,15}$/.test(n) ? n : "";
+        } x = x.trim().toLowerCase(); return /^mailto:/i.test(h) && /^[^\s@<>]{1,64}@[^\s@<>]+\.[^\s@<>.]+$/.test(x) && x.length <= 120 ? x : ""; }).filter(Boolean))].slice(0, 10);
     // speed
     const js = all("script").filter((t) => t.attrs["src"]), css = rel("stylesheet"), size = (h) => file(h)?.bytes ?? 0, jsB = js.reduce((s, t) => s + size(t.attrs["src"]), 0), cssB = css.reduce((s, t) => s + size(t.attrs["href"]), 0), outside = js.filter((t) => { const a = full(t.attrs["src"]); return !!a && qySite(a) !== qySite(r.address); });
     Object.assign(f, { ms_first: r.ms, bytes_html: p.bytes, css_n: css.length, js_n: js.length, bytes_js: jsB, bytes_css: cssB, bytes_total: p.bytes + jsB + cssB + im.reduce((s, t) => s + size(src(t)), 0), js_blocking: js.filter((t) => t.head && !("async" in t.attrs) && !("defer" in t.attrs) && t.attrs["type"] !== "module").length, not_compressed: qyYes(p.bytes > 1_400 && !/gzip|br|zstd|deflate/i.test(H["content-encoding"] ?? "")), no_cache: qyYes(!H["cache-control"] && !H["expires"]), inline_css: p.css, inline_js: p.js, dom_n: p.tags.length, dom_deep: p.deep,

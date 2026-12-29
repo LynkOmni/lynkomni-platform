@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "0896a04a9b1ce933842a07da2017d2d3be3eac2fbab409e44e2406c50ed29c76",
+ "source_sha256": "7c0e00ce2cee8372abecdafe04b99b571f12630b6aef98411580dc8f805c42fc",
  "texts": {
   "qy_ac": "Walichofanya wageni",
   "qy_ac_away": "Walienda tovuti nyingine",
@@ -106,6 +106,9 @@
   "qy_c_position": "Nafasi ya chini zaidi kwenye matokeo",
   "qy_came": "Wageni walitoka wapi",
   "qy_came_sub": "Wanahesabiwa bila vidakuzi. Hakuna anayefuatiliwa na hakuna majina yanayohifadhiwa.",
+  "qy_cg": "Nambari za simu na anwani za barua pepe kwenye kurasa zako",
+  "qy_cg_fact": "Ipo kwenye ukweli wako",
+  "qy_cg_sub": "Kutoka kwenye viungo ambavyo watu wanaweza kugusa. Iliyopo kwenye kurasa chache tu inaweza kuwa ya zamani au imeandikwa vibaya.",
   "qy_ck_do": "Kagua tovuti sasa",
   "qy_ck_hist": "Afya kadiri muda unavyopita",
   "qy_ck_last": "Ukaguzi wa mwisho: {d}. Mapya: {a}. Yaliyorekebishwa: {b}. Yaliyorudi: {c}.",

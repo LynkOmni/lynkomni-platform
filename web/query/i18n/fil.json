@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "0896a04a9b1ce933842a07da2017d2d3be3eac2fbab409e44e2406c50ed29c76",
+ "source_sha256": "7c0e00ce2cee8372abecdafe04b99b571f12630b6aef98411580dc8f805c42fc",
  "texts": {
   "qy_ac": "Ang ginawa ng mga bisita",
   "qy_ac_away": "Pumunta sa ibang website",
@@ -106,6 +106,9 @@
   "qy_c_position": "Mas mababang puwesto sa mga resulta",
   "qy_came": "Saan nanggaling ang mga bisita",
   "qy_came_sub": "Binilang nang walang cookie. Walang sinusundan at walang itinatagong pangalan.",
+  "qy_cg": "Mga numero ng telepono at email address sa mga pahina mo",
+  "qy_cg_fact": "Kabilang sa mga katotohanan mo",
+  "qy_cg_sub": "Mula sa mga link na puwedeng pindutin. Ang nasa iilang pahina lang ay maaaring luma na o mali ang pagkakasulat.",
   "qy_ck_do": "Suriin ang website ngayon",
   "qy_ck_hist": "Kalusugan sa paglipas ng panahon",
   "qy_ck_last": "Huling pagsusuri: {d}. Bago: {a}. Naayos: {b}. Bumalik: {c}.",

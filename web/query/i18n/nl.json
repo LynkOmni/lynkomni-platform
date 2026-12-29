@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "0896a04a9b1ce933842a07da2017d2d3be3eac2fbab409e44e2406c50ed29c76",
+ "source_sha256": "7c0e00ce2cee8372abecdafe04b99b571f12630b6aef98411580dc8f805c42fc",
  "texts": {
   "qy_ac": "Wat bezoekers deden",
   "qy_ac_away": "Gingen naar een andere website",
@@ -106,6 +106,9 @@
   "qy_c_position": "Lagere plaats in de resultaten",
   "qy_came": "Waar bezoekers vandaan kwamen",
   "qy_came_sub": "Geteld zonder cookies. Niemand wordt gevolgd en er wordt geen naam bewaard.",
+  "qy_cg": "Telefoonnummers en e-mailadressen op uw pagina's",
+  "qy_cg_fact": "Staat bij uw feiten",
+  "qy_cg_sub": "Uit de links waarop mensen kunnen tikken. Wat maar op een paar pagina's staat, kan oud of verkeerd getypt zijn.",
   "qy_ck_do": "Controleer de website nu",
   "qy_ck_hist": "Gezondheid door de tijd heen",
   "qy_ck_last": "Laatste controle: {d}. Nieuw: {a}. Verbeterd: {b}. Teruggekomen: {c}.",

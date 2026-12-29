@@ -100,10 +100,10 @@ export interface QyParts { tags: QyTag[]; words: string[]; /** The words of the 
 const QY_VOID = new Set(["area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"]);
 const QY_HEAD = new Set(["title", "meta", "link", "script", "style", "base", "noscript", "template"]);
 const QY_KEEP = new Set(["title", "h1", "h2", "h3", "h4", "h5", "h6", "a", "button", "label", "th", "video", "form", "select", "textarea", "option", "table", "iframe", "marquee", "blink"]);
-const QY_ROLES = new Set(["navigation", "contentinfo", "banner", "complementary", "search"]);
+const QW_ROLES = new Set(["navigation", "contentinfo", "banner", "complementary", "search"]);
 /** What stands around a page and is the same on every page of a website. The head of an article or of the main part belongs to the page. */
-const qyAround = (t: QyTag, inside: boolean): boolean => t.name === "nav" || t.name === "aside" || t.name === "footer" || (t.name === "header" && !inside) || QY_ROLES.has((t.attrs["role"] ?? "").toLowerCase());
-const qySplit = (s: string): string[] => s.match(/[\p{L}\p{N}]+(?:['’-][\p{L}\p{N}]+)*/gu) ?? [];
+const qwAround = (t: QyTag, inside: boolean): boolean => t.name === "nav" || t.name === "aside" || t.name === "footer" || (t.name === "header" && !inside) || QW_ROLES.has((t.attrs["role"] ?? "").toLowerCase());
+const qwSplit = (s: string): string[] => s.match(/[\p{L}\p{N}]+(?:['’-][\p{L}\p{N}]+)*/gu) ?? [];
 const qySpace = (c: number): boolean => c === 32 || (c >= 9 && c <= 13);
 /** Reads a page once, letter by letter: every part with its attributes, and the words a visitor sees. */
 export function qyParts(html: string): QyParts {
@@ -159,12 +159,12 @@ export function qyParts(html: string): QyParts {
       i = end <= 0 ? n : end; continue;
     }
     if (name === "br" || name === "p" || name === "li" || name === "td" || name === "div") say(" ");
-    if (!QY_VOID.has(name) && !html.startsWith("/>", p - 1)) { stack.push(tag); open.set(name, (open.get(name) ?? 0) + 1); if ("hidden" in attrs) hidden++; if (qyAround(tag, !!open.get("main") || !!open.get("article"))) { outer.add(tag); around++; } if (QY_KEEP.has(name) && kept.length < 50) kept.push({ tag, words: [] }); }
+    if (!QY_VOID.has(name) && !html.startsWith("/>", p - 1)) { stack.push(tag); open.set(name, (open.get(name) ?? 0) + 1); if ("hidden" in attrs) hidden++; if (qwAround(tag, !!open.get("main") || !!open.get("article"))) { outer.add(tag); around++; } if (QY_KEEP.has(name) && kept.length < 50) kept.push({ tag, words: [] }); }
     if (name === "img" && attrs["alt"]) for (const k of kept) k.words.push(attrs["alt"]);
   }
   for (const k of kept) k.tag.text = k.words.join(" ").replace(/\s+/g, " ").trim();
   out.text = seen.join(" ").replace(/\s+/g, " ").trim();
-  out.words = qySplit(out.text); out.core = qySplit(core.join(" "));
+  out.words = qwSplit(out.text); out.core = qwSplit(core.join(" "));
   return out;
 }
 

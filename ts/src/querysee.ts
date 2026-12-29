@@ -83,7 +83,8 @@ export function qySteps(l: readonly { word: string; now: number; before: number;
 export interface QyWebRow { path: string; links: number; taps: number | null; visits: number }
 /** How one page can look when somebody shares it; `same`: how many own pages show this same picture. */
 export interface QyShared { path: string; title: string; text: string; own_title: boolean; own_text: boolean; picture: string; visits: number; same: number }
-export interface QyWeb { share: { pages: number; no_picture: number; no_title: number; no_text: number; rows: QyShared[] }; taps: [taps: number | null, pages: number][]; top: QyWebRow[]; far: QyWebRow[]; alone: QyWebRow[]; far_n: number; alone_n: number; /** Pages that say nearly the same, together: the most visited first; `n` of them. */ twins?: { all: number; rows: QyTwins[] } }
+export interface QyWeb { share: { pages: number; no_picture: number; no_title: number; no_text: number; rows: QyShared[] }; taps: [taps: number | null, pages: number][]; top: QyWebRow[]; far: QyWebRow[]; alone: QyWebRow[]; far_n: number; alone_n: number; /** Pages that say nearly the same, together: the most visited first; `n` of them. */ twins?: { all: number; rows: QyTwins[] }; /** Phone numbers and email addresses people can tap: the most used first, and the rarest. */ reach?: { all: number; rows: QyReach[] } }
+export interface QyReach { said: string; n: number; pages: string[] }
 export interface QyTwins { n: number; pages: [path: string, visits: number][] }
 /** Visits by day, two years back, and the days on which the service itself did not count. */
 export interface QyTrail { days: [day: string, visits: number][]; doubt: string[] }
@@ -111,4 +112,8 @@ export interface QySiteRow { site: string; health: number | null; visits: number
 export function qySiteList(pages: readonly Pick<QyPage, "address" | "status" | "hops" | "hidden" | "main">[]): { xml: string; n: number } {
   const ok = [...new Set(pages.filter((p) => p.status === 200 && !p.hops && !p.hidden && (!p.main || p.main === p.address)).map((p) => p.address))].sort().slice(0, QUERY_REG.see.list_most), x = (s: string): string => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&apos;");
   return { xml: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="${["http", "www.sitemaps.org/schemas/sitemap/0.9"].join("://")}">\n${ok.map((a) => `<url><loc>${x(a)}</loc></url>\n`).join("")}</urlset>\n`, n: ok.length };
+}
+/** Is this phone number or email address among what the business says of itself? A number counts by its last eight digits, so +250 788 and 0788 are one. */
+export function qyKnownReach(said: string, facts: readonly string[]): boolean {
+  if (said.includes("@")) return facts.some((f) => f.toLowerCase().split(/[\s,;]+/).includes(said)); const n = said.replace(/\D/g, "").slice(-8); return n.length === 8 && facts.some((f) => (f.match(/\+?\d[\d().\s-]{6,}/g) ?? []).some((x) => x.replace(/\D/g, "").endsWith(n)));
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "0896a04a9b1ce933842a07da2017d2d3be3eac2fbab409e44e2406c50ed29c76",
+ "source_sha256": "7c0e00ce2cee8372abecdafe04b99b571f12630b6aef98411580dc8f805c42fc",
  "texts": {
   "qy_ac": "Mea na fai e tagata asiasi",
   "qy_ac_away": "Na alu i se isi upega tafailagi",
@@ -106,6 +106,9 @@
   "qy_c_position": "Se tulaga maualalo i iʻuga",
   "qy_came": "O fea na sau ai tagata asiasi",
   "qy_came_sub": "E faitau e aunoa ma ni kuki. E leai se tagata e mulimulitaʻia ma e leai se igoa e teu.",
+  "qy_cg": "Numera telefoni ma tuatusi imeli i au itulau",
+  "qy_cg_fact": "O loʻo i au mea moni",
+  "qy_cg_sub": "Mai soʻotaga e mafai ona taʻi e tagata. O le mea e naʻo ni nai itulau o iai, atonu ua tuai pe sese le tusiga.",
   "qy_ck_do": "Siaki nei le upega tafailagi",
   "qy_ck_hist": "Soifua maloloina i le aluga o taimi",
   "qy_ck_last": "Siaki mulimuli: {d}. Fou: {a}. Ua faʻaleleia: {b}. Ua toe foʻi mai: {c}.",

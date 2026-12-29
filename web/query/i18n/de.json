@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "0896a04a9b1ce933842a07da2017d2d3be3eac2fbab409e44e2406c50ed29c76",
+ "source_sha256": "7c0e00ce2cee8372abecdafe04b99b571f12630b6aef98411580dc8f805c42fc",
  "texts": {
   "qy_ac": "Was Besucher getan haben",
   "qy_ac_away": "Zu einer anderen Website gegangen",
@@ -106,6 +106,9 @@
   "qy_c_position": "Tieferer Platz in den Ergebnissen",
   "qy_came": "Woher die Besucher kamen",
   "qy_came_sub": "Ohne Cookies gezählt. Niemand wird verfolgt und kein Name gespeichert.",
+  "qy_cg": "Telefonnummern und E-Mail-Adressen auf Ihren Seiten",
+  "qy_cg_fact": "Unter Ihren Fakten",
+  "qy_cg_sub": "Aus den Links, die man antippen kann. Was nur auf wenigen Seiten steht, kann alt oder vertippt sein.",
   "qy_ck_do": "Website jetzt prüfen",
   "qy_ck_hist": "Zustand im Lauf der Zeit",
   "qy_ck_last": "Letzte Prüfung: {d}. Neu: {a}. Behoben: {b}. Wieder da: {c}.",

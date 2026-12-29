@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "0896a04a9b1ce933842a07da2017d2d3be3eac2fbab409e44e2406c50ed29c76",
+ "source_sha256": "7c0e00ce2cee8372abecdafe04b99b571f12630b6aef98411580dc8f805c42fc",
  "texts": {
   "qy_ac": "访客做了什么",
   "qy_ac_away": "去了其他网站",
@@ -106,6 +106,9 @@
   "qy_c_position": "在结果中的位置更低",
   "qy_came": "访客来自哪里",
   "qy_came_sub": "计数不使用 Cookie。不跟踪任何人，也不保存姓名。",
+  "qy_cg": "您页面上的电话号码和邮箱地址",
+  "qy_cg_fact": "在您的事实中",
+  "qy_cg_sub": "来自可以点按的链接。只出现在少数页面上的，可能已经过时或写错了。",
   "qy_ck_do": "立即检查网站",
   "qy_ck_hist": "健康变化",
   "qy_ck_last": "上次检查：{d}。新问题：{a}。已修正：{b}。再次出现：{c}。",

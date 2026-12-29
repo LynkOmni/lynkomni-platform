@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "0896a04a9b1ce933842a07da2017d2d3be3eac2fbab409e44e2406c50ed29c76",
+ "source_sha256": "7c0e00ce2cee8372abecdafe04b99b571f12630b6aef98411580dc8f805c42fc",
  "texts": {
   "qy_ac": "Vad besökarna gjorde",
   "qy_ac_away": "Gick till en annan webbplats",
@@ -106,6 +106,9 @@
   "qy_c_position": "Lägre plats i resultaten",
   "qy_came": "Varifrån besökarna kom",
   "qy_came_sub": "Räknade utan kakor. Ingen följs och inget namn sparas.",
+  "qy_cg": "Telefonnummer och e-postadresser på dina sidor",
+  "qy_cg_fact": "Bland dina fakta",
+  "qy_cg_sub": "Från länkarna som går att trycka på. Det som bara står på några få sidor kan vara gammalt eller felskrivet.",
   "qy_ck_do": "Kontrollera webbplatsen nu",
   "qy_ck_hist": "Hälsan över tid",
   "qy_ck_last": "Senaste kontroll: {d}. Nytt: {a}. Rättat: {b}. Kom tillbaka: {c}.",

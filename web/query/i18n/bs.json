@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bs",
  "native": "Bosanski",
- "source_sha256": "0896a04a9b1ce933842a07da2017d2d3be3eac2fbab409e44e2406c50ed29c76",
+ "source_sha256": "7c0e00ce2cee8372abecdafe04b99b571f12630b6aef98411580dc8f805c42fc",
  "texts": {
   "qy_ac": "Šta su posjetioci uradili",
   "qy_ac_away": "Otišli na drugi sajt",
@@ -106,6 +106,9 @@
   "qy_c_position": "Niže mjesto u rezultatima",
   "qy_came": "Odakle su posjetioci došli",
   "qy_came_sub": "Brojeni bez kolačića. Nikoga ne pratimo i ne čuvamo imena.",
+  "qy_cg": "Brojevi telefona i adrese e-pošte na vašim stranicama",
+  "qy_cg_fact": "Među vašim činjenicama",
+  "qy_cg_sub": "Iz linkova koje ljudi mogu dodirnuti. Ono što stoji samo na nekoliko stranica može biti staro ili pogrešno napisano.",
   "qy_ck_do": "Provjeri sajt sada",
   "qy_ck_hist": "Zdravlje kroz vrijeme",
   "qy_ck_last": "Posljednja provjera: {d}. Novo: {a}. Ispravljeno: {b}. Vratilo se: {c}.",
