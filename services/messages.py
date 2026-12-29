@@ -88,6 +88,7 @@ class Notifier:
         self.lines, self.seen_keys, self.backlog, self.sent_today, self.summary = {}, set(), {}, {}, {}
         self.outbox, self.away = {}, {}          # what went outside the app (the Messages page) and what a deputy handled
         self.on_state = None                      # the platform writes each message's state to the event store (tracking kind message_delivery)
+        self.hold, self.held = (lambda kind, business, country, now: False), []   # set by the platform: an ordinary message of a service switched off for work waits
         self.used_channels = {}                   # person -> {channel: last time they acted from it} (smart routing)
         self.rotas, self.stopped = {}, set()      # team -> rota; (person, business) that replied STOP
         self.inboxes = {}                         # (business, role) -> [nid of the inbox line]
@@ -121,6 +122,10 @@ class Notifier:
         if k["basis"] == "opt_in" and (person, business) in self.stopped:
             return {"state": "refused", "reason": "stopped"}
         prefs = prefs or {}
+        if self.hold(k, business, country, now):              # its service is switched off for work: an ordinary message waits
+            self.held.append((until, dict(kid=kid, person=person, event_id=event_id, facts=facts, record=record, lang=lang, country=country, business=business,
+                                          consent=consent, prefs=prefs, contacts=contacts, online=online, role=role, until=until, private=private)))
+            return {"state": "queued", "reason": "maintenance"}
         if k["can_turn_off"] and (kid in prefs.get("muted", ()) or prefs.get("paused_optional")):
             return {"state": "suppressed", "reason": "muted"}
         if record and record in prefs.get("muted_records", ()) and k["can_turn_off"]:
@@ -142,6 +147,13 @@ class Notifier:
             self._state(line, "queued")
             return {"state": "queued", "nid": line["nid"]}
         return self._deliver(k, line, person, now, lang, country, prefs, contacts, business)
+
+    def release(self, now):
+        """After a switch opened: what waited goes out in order; what is over by now (a booking whose hour has passed) does not."""
+        rows, self.held = self.held, []
+        for until, x in rows:
+            if until is not None and until <= now: continue
+            self.seen_keys.discard((x["event_id"], x["kid"], x["person"])); self.notify(now=now, **x)
 
     def _line(self, k, person, event_id, now, record, business, role, facts):
         for l in self.lines.values() if k["group"] in ("update", "burst") else ():      # in-place updates and bursts reuse a line

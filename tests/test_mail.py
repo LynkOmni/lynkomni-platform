@@ -44,6 +44,65 @@ class Plan(unittest.TestCase):
             self.assertEqual(n, sorted(n), k)
 
 
+class OneLook(unittest.TestCase):
+    def test_a_page_shows_the_full_logo(self):
+        """The owner's rule: the emblem alone stands only where there is no room for the name (the app's icon, an alert), never on a page."""
+        for f in sorted(os.listdir(os.path.join(ROOT, "mail", "app"))):
+            if f.endswith((".ts", ".mjs", ".css")): self.assertNotRegex(read("mail", "app", f), r"\bemblem\b", f)
+
+    def test_a_name_in_the_style_belongs_to_one_part(self):
+        """A second part that takes the same class name lays the first one out anew: the head of the month once broke the head of every email."""
+        css = re.sub(r"/\*.*?\*/", "", read("mail", "app", "style.css"), flags=re.S)
+        seen = {}
+        for sel, body in re.findall(r"([^{}]+)\{([^{}]*)\}", re.sub(r"@media[^{]*\{(?:[^{}]*\{[^{}]*\})*\s*\}", "", css)):
+            grid = re.search(r"grid-template-columns:", body)
+            shown = re.search(r"(?:^|[;\s])display:\s*([a-z-]+)", body)
+            if not shown or shown.group(1) == "none":
+                continue
+            for one in re.split(r",(?![^(]*\))", sel):
+                seen.setdefault(one.strip(), set()).add(shown.group(1) + (" columns" if grid else ""))
+        self.assertEqual({}, {k: sorted(v) for k, v in seen.items() if len(v) > 1})
+
+    def test_what_floats_over_a_page_shares_its_name_with_nothing(self):
+        """The arrows that turn round for right-to-left once had the name of the side menu, and vanished with it on phones and tablets; the row of buttons under a signature had the name of what stands behind a swiped email."""
+        css = re.sub(r"/\*.*?\*/", "", read("mail", "app", "style.css"), flags=re.S)
+        own, floats = {}, set()
+        for sel, rule in re.findall(r"([^{}]+)\{([^{}]*)\}", css):
+            for one in re.split(r",(?![^(]*\))", sel):
+                m = re.fullmatch(r"(?:\[dir=rtl\] )?\.(mail|tools2|signin|security|gate|wing)\S* \.([a-z][\w-]*)", one.strip())
+                if m:
+                    own.setdefault(m.group(2), set()).add(m.group(1))
+                    if re.search(r"position:\s*(?:absolute|fixed)|visibility:\s*hidden", rule):
+                        floats.add(m.group(2))
+        self.assertEqual({}, {k: sorted(own[k]) for k in sorted(floats) if len(own[k]) > 1})
+        for f in ("app.ts", "gate.ts"):
+            for name in re.findall(r'class="i[^`]*?" ([a-z-]+)"', read("mail", "app", f)):
+                self.assertNotIn(name, own, f + ": a drawing has the name of a part")
+
+    def test_a_name_at_the_top_of_a_page_never_breaks_inside_a_word(self):
+        """A row full of buttons once let the name shrink to two letters a line; then it wraps between words instead."""
+        css = read("mail", "app", "style.css")
+        for sel, rule in re.findall(r"([^{}]+)\{([^{}]*)\}", css):
+            if re.search(r"(header|\.ahead|\.whead)[^,]*\bh2\b", sel):
+                self.assertNotRegex(rule, r"overflow-wrap:\s*anywhere|word-break:\s*break-all", sel.strip())
+
+    def test_words_on_the_accent_change_with_the_theme(self):
+        """The accent is light in the dark theme, so white words on it can't be read there: one colour is right in both."""
+        css = read("mail", "app", "style.css")
+        for sel, rule in re.findall(r"([^{}]+)\{([^{}]*)\}", css):
+            if re.search(r"background(-color)?:[^;]*var\(--brand-ink\)", rule) and re.search(r"(^|;)\s*color:", rule):
+                self.assertIn("color: var(--on-ink)", rule, sel.strip())
+
+    def test_an_arrow_is_turned_once(self):
+        """Two rules that each turn it half round leave it pointing the wrong way."""
+        css = read("mail", "app", "style.css")
+        turned = [s.strip() for s, r in re.findall(r"([^{}]+)\{([^{}]*)\}", css) if "rotate(180deg)" in r and "hue-rotate" not in r]
+        self.assertEqual(sorted(turned), [".mail .mhead .arrow.up .i", ".mail .note.stands[open] summary > .i:last-child", ".mail .turn"])
+        for p in code("app"):
+            with open(p, encoding="utf-8") as f:
+                self.assertNotRegex(f.read(), r'<span class="turn[ "]', p)
+
+
 class Apart(unittest.TestCase):
     def test_the_engine_needs_nothing_else_of_lynkomni(self):
         """Our mail must work while the rest of LynkOmni is switched off, so mail/ never brings in code from outside itself, and the engine never knows which machine it runs on.

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hr",
  "native": "Hrvatski",
- "source_sha256": "5a24115277ed1b0fffa832c230e755937081c2fdb23954b1b6f7d2c3ed4e0fec",
+ "source_sha256": "fdeb25a7164c35b229e39a2a8de68622b6c630c1794d767280881a1a59a31aa8",
  "texts": {
   "sw_again": "Ponovno otvori",
   "sw_agree": "Prihvati",
@@ -42,6 +42,8 @@
   "sw_p_on": "Uključeno",
   "sw_parts": "Povezane usluge koje gube dio: {n}. Ostaju uključene.",
   "sw_prepared": "Pripremljeno. Druga osoba mora odobriti.",
+  "sw_r_pay": "Plaćanja na čekanju: {n}",
+  "sw_r_way": "Dostave na putu: {n}",
   "sw_ready": "Ponovno radi",
   "sw_role": "Vaša uloga to ne dopušta. Pitajte vlasnika.",
   "sw_say_why": "Najprije recite zašto.",

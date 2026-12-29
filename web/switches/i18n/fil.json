@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "5a24115277ed1b0fffa832c230e755937081c2fdb23954b1b6f7d2c3ed4e0fec",
+ "source_sha256": "fdeb25a7164c35b229e39a2a8de68622b6c630c1794d767280881a1a59a31aa8",
  "texts": {
   "sw_again": "Buksan muli",
   "sw_agree": "Pumayag",
@@ -42,6 +42,8 @@
   "sw_p_on": "Bukas",
   "sw_parts": "Mga konektadong serbisyong mawawalan ng bahagi: {n}. Mananatili silang bukas.",
   "sw_prepared": "Naihanda. Kailangang aprubahan ng pangalawang tao.",
+  "sw_r_pay": "Mga bayad na naghihintay: {n}",
+  "sw_r_way": "Mga delivery na nasa daan: {n}",
   "sw_ready": "Balik na ito",
   "sw_role": "Hindi ito pinapayagan ng iyong tungkulin. Tanungin ang may-ari.",
   "sw_say_why": "Sabihin muna kung bakit.",

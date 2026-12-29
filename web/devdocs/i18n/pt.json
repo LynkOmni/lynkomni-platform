@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "650d3f742721c2fa04387cfa0eb62debd0008835b664f9476694eaa5bf52e536",
+ "source_sha256": "2d733654ca04b5e4b5725eed61f4eff6982372f16e53052cfcb0e85d8ed6f988",
  "texts": {
   "dc_all": "Todas as páginas num ficheiro, para ferramentas de IA",
   "dc_answer": "Resposta",
@@ -16,6 +16,7 @@
   "dc_c_agent_here": "No seu próprio computador, a ferramenta de IA inicia este comando sozinha.",
   "dc_c_batch_rule": "Um pedido por linha. Todo o ficheiro é verificado primeiro e nada é enviado enquanto uma linha estiver errada.",
   "dc_c_changes": "Faz alterações",
+  "dc_c_code": "Código",
   "dc_c_code_language": "Linguagem de código",
   "dc_c_copied": "Copiado",
   "dc_c_copy": "Copiar",

@@ -316,8 +316,8 @@ class Developers:
         r = s.call(key, scope, business, method, path, body, h.get("idempotency-key"), address, h.get("lynkomni-version"), now, None, h.get("if-none-match"))
         return r["status"], {"Content-Type": "application/json", "Cache-Control": "private, no-store", **r["headers"]}, b"" if r["status"] == 304 else json.dumps(r["body"], ensure_ascii=False).encode()
     def _land(s, m):
-        """The business's own country, from its registration or from when it was set up; empty when neither says."""
-        made = s.c.store.of(m, "BusinessCreated"); return s.c.profile(m).get("country") or (made[-1]["payload"].get("country") if made else None) or ""
+        """The business's own country; empty when nothing says it."""
+        return s.p.switches.land(m)
     def _answer(s, key, scope, business, method, path, body, repeat_key, address, version, t, seen, door=None):
         if not key and not door: raise D.ApiError("no_key")
         q = "select key_id,app,env,scopes,networks,ends,stopped,place from dv_keys where "
@@ -527,6 +527,7 @@ class Developers:
         for hook, send, business, body, tries, first, seq in due:
             h = s._hook(hook)
             if h["state"] != "on" or s._app(h["app"])["state"] != "on" or hook in held: continue
+            if s._waits(json.loads(body)["type"], business, t): continue             # its service is switched off for work: it waits, and no try is counted
             got = s._post(h, send, body, t); ok = type(got) is int and 200 <= got < 300
             if ok:
                 done += 1; s.db.execute("update dv_sends set state='confirmed', tries=tries+1, last_code=?, at=? where send=?", (str(got), t, send))
@@ -541,6 +542,8 @@ class Developers:
                 s.db.execute("update dv_sends set state='failed', last_code=coalesce(last_code,'endpoint_stopped') where hook=? and state in ('queued','sent')", (hook,)); s._fact("dev.endpoint.stopped", now, app_id=h["app"], hook=hook)
                 s._tell(s._app(h["app"]), "dev_endpoint_stopped", hook, {"last": str(got)})
         s.db.commit(); return {"confirmed": done, "failed": failed}
+    def _waits(s, type_, business, t):
+        e = D.EVENTS.get(type_); return bool(e) and s.p.switches.door(D.APIS[e["api"]]["family"], s._land(business), False, now=t) is not None
     def sends(s, hook, by, state=None):
         s._need(s._hook(hook)["app"], by, "read")
         return [dict(zip(("send", "event", "type", "sequence", "state", "tries", "last_code", "next_at"), r)) for r in s.db.execute(

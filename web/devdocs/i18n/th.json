@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "th",
  "native": "ไทย",
- "source_sha256": "650d3f742721c2fa04387cfa0eb62debd0008835b664f9476694eaa5bf52e536",
+ "source_sha256": "2d733654ca04b5e4b5725eed61f4eff6982372f16e53052cfcb0e85d8ed6f988",
  "texts": {
   "dc_all": "ทุกหน้าในไฟล์เดียว สำหรับเครื่องมือ AI",
   "dc_answer": "คำตอบ",
@@ -16,6 +16,7 @@
   "dc_c_agent_here": "บนคอมพิวเตอร์ของคุณ เครื่องมือ AI จะเริ่มคำสั่งนี้เอง",
   "dc_c_batch_rule": "หนึ่งคำขอต่อบรรทัด ตรวจทั้งไฟล์ก่อน และไม่ส่งสิ่งใดตราบที่ยังมีบรรทัดผิด",
   "dc_c_changes": "แก้ไขได้",
+  "dc_c_code": "โค้ด",
   "dc_c_code_language": "ภาษาโค้ด",
   "dc_c_copied": "คัดลอกแล้ว",
   "dc_c_copy": "คัดลอก",

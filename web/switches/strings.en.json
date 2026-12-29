@@ -59,5 +59,7 @@
  "sw_works": "What still works",
  "sw_cancel": "Cancel",
  "sw_w_sos": "SOS and real-life alerts",
- "sw_prepared": "Prepared. A second person has to approve it."
+ "sw_prepared": "Prepared. A second person has to approve it.",
+ "sw_r_pay": "Payments waiting: {n}",
+ "sw_r_way": "Deliveries on the way: {n}"
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "5de151bcb1c3c3646e6e8e7d37bcf431fefd21c70c670012539dd96fb304de7e",
+ "source_sha256": "32d5033ba03e560a1a1d4b7d406ae33ac7b9646c08f8bbff7af60c4f46ccf570",
  "texts": {
   "wy_activity_title": "የደህንነት እንቅስቃሴ",
   "wy_add_contact": "ሰው ያክሉ",
@@ -380,6 +380,7 @@
   "wy_su_act_recovery_contacts_change": "የመልሶ ማግኛ እውቂያዎችዎን ለመቀየር",
   "wy_su_act_remove_passkey": "የይለፍ ቁልፍ ለማስወገድ",
   "wy_su_act_remove_security_key": "የደህንነት ቁልፍ ለማስወገድ",
+  "wy_su_act_service_switch": "አገልግሎት ማብራት ወይም ማጥፋት",
   "wy_su_act_sign_out_everywhere": "ሁሉንም ቆልፎ ከሁሉም ቦታ ለመውጣት",
   "wy_su_act_staff_role_change": "የቡድን አባልን ሚና መቀየር",
   "wy_su_act_storefront_delete": "የመሸጫ መደብርዎን ለመሰረዝ",
