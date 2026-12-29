@@ -32,7 +32,10 @@
   "file_repo": "PaddlePaddle/PaddleOCR-VL-1.6-GGUF",
   "licence": "apache-2.0",
   "memory_gb": 8,
-  "seconds_max": 90,
+  "megabytes": 1818,
+  "wait_s": 10,
+  "start_s": 40,
+  "seconds_max": 50,
   "quiet_s": 300,
   "seen_least_percent": 50
  },

@@ -3,12 +3,20 @@ does the travelling and the checking). Only models with a language that passed i
 import os, shutil, tarfile, threading
 
 from core.rian_speech import SPEECH, reader
+from core.rian_photo import PHOTO
+from services import rian_eye
 from services.rian_package import PACKAGE, Shelf, genuine
+
+EYE = PHOTO["second"]["id"]                                                   # the second reader of photographed bills is chosen on the same page
 
 
 def languages(model):
     """The open languages a speech model hears."""
     return [lang for lang in SPEECH["open"] if reader(lang)[0] == model]
+
+
+def ours(model):
+    return model == EYE or bool(languages(model))
 
 
 def _open_folder(path, folder):
@@ -39,12 +47,12 @@ class Ears:
 
     def shelves_all(self):
         """Every speech model's shelf, for the shop's other computers to copy from."""
-        return [self._shelf(m) for m in [SPEECH["model"]["id"], *(o["id"] for o in SPEECH["others"])] if languages(m)]
+        return [self._shelf(m) for m in [SPEECH["model"]["id"], *(o["id"] for o in SPEECH["others"]), EYE] if ours(m)]
 
     def _offered(self):
         out = {}
         for m in self.lists():
-            if genuine(m, self.public) == "" and languages(m["model"]) and (m["model"] not in out or m["step"] > out[m["model"]]["step"]):
+            if genuine(m, self.public) == "" and ours(m["model"]) and (m["model"] not in out or m["step"] > out[m["model"]]["step"]):
                 out[m["model"]] = m
         return out
 
@@ -55,7 +63,7 @@ class Ears:
         """One row for each speech model: {"model", "languages", "size", "left": bytes still to fetch, "state": "none", "coming", "ready" or "newer", "busy"}."""
         out = []
         offered = self._offered()
-        kept = [n for n in os.listdir(self.folder) if languages(n) and self._shelf(n).current()]
+        kept = [n for n in os.listdir(self.folder) if ours(n) and self._shelf(n).current()]
         for model in sorted(set(offered) | set(kept), key=lambda x: (-len(languages(x)), x)):
             shelf, m = self._shelf(model), offered.get(model)
             now, look = shelf.current(), shelf.offer(m) if m else {"ok": False}
@@ -94,7 +102,7 @@ class Ears:
             if not got["ok"]:
                 return {"ok": False, "why": got["why"]}
             before, opened = shelf.current(), self._unpacked(model, m)
-            done = shelf.switch(m, lambda path: _open_folder(path, opened) and self.works(model, opened) if tarfile.is_tarfile(path) else self.works(model, path))
+            done = shelf.switch(m, lambda path: (rian_eye.unpack if model == EYE else _open_folder)(path, opened) and self.works(model, opened) if model == EYE or tarfile.is_tarfile(path) else self.works(model, path))
             if not done["ok"]:
                 shutil.rmtree(opened, ignore_errors=True)
             elif before:
@@ -115,7 +123,7 @@ class Ears:
         with self.lock:
             if self.busy == model:
                 return {"ok": False, "why": "busy"}
-            if not languages(model) or not os.path.isdir(os.path.join(self.folder, model)):
+            if not ours(model) or not os.path.isdir(os.path.join(self.folder, model)):
                 return {"ok": False, "why": "unknown"}
             if self._shelf(model).current() is None and not os.listdir(self._shelf(model).folder):
                 return {"ok": False, "why": "unknown"}
@@ -124,6 +132,11 @@ class Ears:
                     shutil.rmtree(os.path.join(self.folder, model, n))
             self._shelf(model).remove()
         return {"ok": True}
+
+    def eye(self):
+        """The second reader's (archive, step) that is in use, or None, for services/rian_eye.py."""
+        now = self._shelf(EYE).current()
+        return (self._shelf(EYE).file(now), now["step"]) if now else None
 
     def files(self):
         """{speech model: its file or folder}, for services/rian_speech.py hear."""

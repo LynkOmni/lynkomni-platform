@@ -3,7 +3,8 @@ the door and hands its page the key of this start. It listens to this computer o
 passes the owner's role in services/rian_host.py."""
 import http.server, json, secrets, threading
 
-from services import rian_host
+from core.rian_photo import PHOTO
+from services import rian_ears, rian_host
 
 MOST = 20_000
 
@@ -100,4 +101,4 @@ class Door:
         """What ts/src/rianownview.ts RnOwnState holds."""
         s, h = self.shop, self.shop.host
         out = {"on": h.on, "weak": not set(rian_host.strong_enough(s.facts())["models"]) & {"flex", "volt"}, "used": (1 if h.on else 0) + h.beside + len(h.computers()), "devices": h.devices(), "computers": h.computers(), "hours": s.line.hours()}
-        return {**out, "speech": h.ears.rows()} if h.ears else out
+        return {**out, "speech": [r for r in h.ears.rows() if r["model"] != rian_ears.EYE or s.facts()["memory_gb"] >= PHOTO["second"]["memory_gb"]]} if h.ears else out

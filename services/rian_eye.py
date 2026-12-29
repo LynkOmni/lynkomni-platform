@@ -1,6 +1,7 @@
 """The second reader of photographed bills on a business's own computer (catalog/rian-photo.v1.json second): PaddleOCR-VL (Apache 2.0) run by llama.cpp
 (MIT). It starts when a photo comes and stops after a quiet while, so it takes no memory from the shop's other work. The picture goes to this
-computer's own program only and is held only while it is read. Whatever goes wrong, the first reader's rules stand alone."""
+computer's own program only and is held only while it is read. A phone waits two minutes at most, so whatever
+takes longer or goes wrong leaves the first reader's rules alone."""
 import base64, json, os, shutil, struct, tarfile, threading, time, urllib.request, zlib
 
 from core.rian_photo import PHOTO
@@ -53,11 +54,11 @@ class Eye:
                 if n.startswith("open-") and n != f"open-{step}":
                     shutil.rmtree(os.path.join(self.folder, n), ignore_errors=True)
             self.program, self.step = self.make(os.path.join(at, FILES[0]), eye=os.path.join(at, FILES[1])), step
-        return self.program.start()["ok"]
+        return self.program.start(S["start_s"])["ok"]
 
     def read(self, w, h, grey):
         """All the second reader writes for a picture, or None when it is not here, too slow or stops."""
-        if not self.here() or not self.lock.acquire(timeout=S["seconds_max"]):
+        if not self.here() or not self.lock.acquire(timeout=S["wait_s"]):
             return None
         try:
             if not self._ready():
