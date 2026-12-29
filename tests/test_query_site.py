@@ -65,6 +65,9 @@ class Site(unittest.TestCase):
         pen.says = None; self.assertEqual([ask("rye"), ask("rye")], ["accepted", "already_done"]); self.assertEqual([(f["after"], f["by"], f["state"]) for f in self.s.fixes("m", S)], [("Dark rye bread baked in Kigali", "LynkAssist", "draft")])
         for n, (path, i) in enumerate((("rye", "title_short"), ("tea", "title_short"), ("tea", "slow"), ("gone", "title_short"))): self.q.db.execute("insert into qy_found(owner, site, page, id, about, level, state, place) values('m',?,?,?,'{}','low','open',?)", (S, F + path, i, n))
         self.assertEqual([self.s.propose("m", T), self.s.propose("m", T + 7 * Q.DAY)], [1, 0]); self.go("fix_move", page=F + "tea", check="title", to="refused", reason="No"); self.assertEqual([self.s.propose("m", T + 8 * Q.DAY), self.s.propose("m", T + 100 * Q.DAY)], [0, 1], "a refused one is left alone for 90 days")
+        # a page whose word is seen often but clicked rarely gets a draft too, without any finding
+        self.s.faces("m", S, [face("cake", "Cake", "Cakes for every birthday and day")]); from services.query_keep import _today
+        t = T + 200 * Q.DAY; self.q.db.execute("insert or replace into qy_known values('m',?,'chances',?,?)", (S, _today(t), json.dumps({"clash": [], "seldom": [{"path": "/cake"}, {"path": None}]}))); self.q.db.execute("delete from qy_found"); self.assertEqual(self.s.propose("m", t), 1); self.assertIn((F + "cake", "draft"), [(f["page"], f["state"]) for f in self.s.fixes("m", S)])
         r = self.q.draft_rows("m"); self.assertEqual((r[0]["id"], r[0]["kind"], r[0]["page"], r[0]["becomes"]), ("page 1", "title", F + "rye", "Dark rye bread baked in Kigali"))
 
     def test_old_addresses_are_watched_and_told_once(self):

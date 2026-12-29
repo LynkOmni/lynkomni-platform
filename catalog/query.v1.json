@@ -387,6 +387,7 @@
    ]
   },
   "drafts_a_week": 10,
+  "seldom_a_week": 3,
   "refused_days": 90
  },
  "assist": {

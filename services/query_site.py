@@ -145,9 +145,10 @@ class QuerySite:
 
     def propose(s, owner, now=None):
         """The week's drafts, for the findings worth most. What a person refused lately is not written again."""
-        t, n, parts = Q._now(now), 0, {i: p for p, l in FIX["from_checks"].items() for i in l}
+        t, n, parts = Q._now(now), 0, {i: p for p, l in FIX["from_checks"].items() for i in l} | {"seldom": "title"}
         if not s.q.write.writer: return 0
-        for site, page, i in s.db.execute("select site, page, id from qy_found where owner=? and state='open' order by site, place", (owner,)).fetchall():
+        seldom = [(site, urllib.parse.urljoin(s.q._site(owner, site)["front"], x["path"]), "seldom") for site in s.q.sites(owner) for x in s.q.desk.chances(owner, site, _today(t))["seldom"][:FIX["seldom_a_week"]] if x["path"]]   # words seen often but clicked rarely: a better title for their page
+        for site, page, i in seldom + s.db.execute("select site, page, id from qy_found where owner=? and state='open' order by site, place", (owner,)).fetchall():
             if i not in parts or n >= FIX["drafts_a_week"]: continue
             if s.db.execute("select 1 from qy_fix where owner=? and page=? and part=? and (state in ('draft','approved','live') or made>?)", (owner, page, parts[i], t - FIX["refused_days"] * Q.DAY)).fetchone(): continue
             try: s._line(owner, site, page, parts[i], t); n += 1
