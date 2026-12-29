@@ -38,4 +38,4 @@ test("SUP-22: the app and the server choose the same helper for 5,000 tickets, f
   }
   assert.equal(createHash("sha256").update(out.join("\n")).digest("hex"), V.many.sha256);
 });
-test("every service has its family, and only the health desk helps LynkMedix", () => { assert.equal(srFamily("lynkpos"), "selling"); assert.equal(suDesk({ topic: "technical", side: "internal", asks: "business", service: "lynkmedix" }), "health"); assert.equal(suDesk({ topic: "technical", side: "internal", asks: "business", service: "api" }), "developers"); });
+test("every service has its family, and only the health desk helps LynkMedix", () => { assert.equal(srFamily("lynkpos"), "selling"); assert.equal(suDesk({ topic: "technical", side: "internal", asks: "business", service: "lynkmedix_care" }), "health"); assert.equal(suDesk({ topic: "technical", side: "internal", asks: "business", service: "api" }), "developers"); });

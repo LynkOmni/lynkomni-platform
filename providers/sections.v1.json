@@ -393,6 +393,29 @@
     "six_background_checks",
     "six_employer_of_record"
    ]
+  },
+  {
+   "id": "lynkmedix_care",
+   "slots": [
+    "check_identity",
+    "live_video",
+    "delivery_partners"
+   ]
+  },
+  {
+   "id": "lynkmedix_cover",
+   "slots": [
+    "check_identity",
+    "bank_transfer",
+    "protection_partner"
+   ]
+  },
+  {
+   "id": "lynkmedix_supply",
+   "slots": [
+    "delivery_partners",
+    "supplier_screening"
+   ]
   }
  ]
 }

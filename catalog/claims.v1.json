@@ -1042,6 +1042,18 @@
    ],
    "pf_extra_1000_conversations_cents": [
     "price_list"
+   ],
+   "pf_extra_1000_visits_cents": [
+    "price_list"
+   ],
+   "pf_extra_10_beds_cents": [
+    "price_list"
+   ],
+   "pf_extra_1000_listening_minutes_cents": [
+    "price_list"
+   ],
+   "pf_extra_1000_members_cents": [
+    "price_list"
    ]
   },
   "web/nameinfo": {

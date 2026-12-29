@@ -288,7 +288,7 @@
    "name": "¿Quién puede ver mi historial de salud?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Las personas que te atienden y aquellas a las que digas que sí."
+    "text": "Las personas que le atienden y aquellas a las que usted dé permiso."
    }
   },
   {
@@ -296,7 +296,7 @@
    "name": "¿Qué hago en una emergencia médica?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Llama al número de emergencias de tu zona o ve al hospital más cercano. LynkMedix no llama por ti."
+    "text": "Llame al número de emergencias de su zona o vaya al hospital más cercano. LynkMedix no llama por usted."
    }
   },
   {
@@ -304,7 +304,7 @@
    "name": "¿LynkMedix da consejos médicos?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "No. Es un programa. Tu clínica te atiende y es responsable de ello."
+    "text": "No. Es un programa. Su clínica le atiende y es responsable de ello."
    }
   },
   {
@@ -312,7 +312,7 @@
    "name": "¿Quién decide sobre mi reclamación al seguro?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Tu aseguradora, nunca LynkMedix."
+    "text": "Su aseguradora, nunca LynkMedix."
    }
   }
  ]

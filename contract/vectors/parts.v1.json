@@ -43752,6 +43752,54 @@
     ],
     "a": "A person found that it broke a rule. We tell you which one and why. You can ask once for another look, and a different person answers. If we asked for a change, send the new words and we look again.",
     "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-health_who",
+    "topic": "how_to",
+    "q": "Who can see my health record?",
+    "also": [
+     "who opened my record",
+     "stop sharing my health data",
+     "is my medical record private"
+    ],
+    "a": "The people who care for you, and anyone you say yes to. You see everyone who opened it, and you can stop sharing at any moment. In an emergency, staff can open your emergency card, and you are told.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-health_emergency",
+    "topic": "how_to",
+    "q": "What do I do in a medical emergency?",
+    "also": [
+     "I need a doctor now",
+     "emergency card",
+     "ambulance"
+    ],
+    "a": "Call your local emergency number or go to the nearest hospital. LynkMedix does not call for you. Your emergency card shows what helps staff fast: allergies, medicines and who to call. Show its code.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-health_advice",
+    "topic": "how_to",
+    "q": "Does LynkMedix give medical advice?",
+    "also": [
+     "can the assistant diagnose me",
+     "which medicine should I take",
+     "medical advice"
+    ],
+    "a": "No. It is software. Your clinic gives the care and is responsible for it. LynkAssist never says which illness you have and never chooses a medicine. Ask your clinic about your health.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-health_claim",
+    "topic": "how_to",
+    "q": "Who decides on my insurance claim?",
+    "also": [
+     "my claim was refused",
+     "appeal to my insurer",
+     "is my treatment covered"
+    ],
+    "a": "Your insurer, never LynkMedix. If the answer is no, you see the reason and who decided, and you can ask the insurer to look again. Emergency care never waits for an answer.",
+    "source": "catalog/help.v1.json"
    }
   ],
   "ar": [
@@ -45388,6 +45436,54 @@
      "إعادة إعلاني"
     ],
     "a": "وجد شخص أنه خالف قاعدة. نخبرك بأي قاعدة ولماذا. يمكنك أن تطلب نظرة أخرى مرة واحدة، ويجيبك شخص مختلف. إذا طلبنا تغييرًا، فأرسل النص الجديد وسننظر فيه من جديد.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-health_who",
+    "topic": "how_to",
+    "q": "من يمكنه رؤية سجلي الصحي؟",
+    "also": [
+     "من فتح سجلي",
+     "إيقاف مشاركة بياناتي الصحية",
+     "هل سجلي الطبي خاص"
+    ],
+    "a": "من يعتنون بك، ومن توافق على اطلاعه. ترى كل من فتحه، ويمكنك إيقاف المشاركة في أي وقت. وفي حالة الطوارئ يمكن للعاملين فتح بطاقة الطوارئ الخاصة بك، ويصلك إشعار بذلك.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-health_emergency",
+    "topic": "how_to",
+    "q": "ماذا أفعل في حالة طوارئ طبية؟",
+    "also": [
+     "أحتاج إلى طبيب الآن",
+     "بطاقة الطوارئ",
+     "سيارة إسعاف"
+    ],
+    "a": "اتصل برقم الطوارئ في منطقتك أو اذهب إلى أقرب مستشفى. لا يتصل LynkMedix بدلًا عنك. تعرض بطاقة الطوارئ ما يساعد العاملين بسرعة: الحساسية والأدوية ومن يُتصل به. أظهر رمزها.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-health_advice",
+    "topic": "how_to",
+    "q": "هل يقدم LynkMedix نصائح طبية؟",
+    "also": [
+     "هل يمكن للمساعد تشخيصي",
+     "أي دواء آخذ",
+     "نصيحة طبية"
+    ],
+    "a": "لا. إنه برنامج. عيادتك هي التي تقدم الرعاية وهي المسؤولة عنها. لا يقول LynkAssist أبدًا ما مرضك ولا يختار دواءً. اسأل عيادتك عن صحتك.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-health_claim",
+    "topic": "how_to",
+    "q": "من يقرر في مطالبتي التأمينية؟",
+    "also": [
+     "رُفضت مطالبتي",
+     "الاعتراض لدى شركة التأمين",
+     "هل علاجي مغطى"
+    ],
+    "a": "شركة التأمين، وليس LynkMedix أبدًا. إذا كان الجواب لا، ترى السبب ومن قرر، ويمكنك أن تطلب من شركة التأمين النظر من جديد. الرعاية الطارئة لا تنتظر جوابًا أبدًا.",
     "source": "catalog/help.v1.json"
    }
   ],
@@ -47026,6 +47122,54 @@
     ],
     "a": "担当者がルール違反を確認しました。どのルールか、なぜかをお伝えします。 再確認は1回求めることができ、別の担当者が答えます。変更をお願いした場合は、新しい文面を送ってください。もう一度確認します。",
     "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-health_who",
+    "topic": "how_to",
+    "q": "私の健康記録を見られるのは誰ですか？",
+    "also": [
+     "誰が私の記録を開いたか",
+     "健康データの共有をやめる",
+     "医療記録は非公開ですか"
+    ],
+    "a": "あなたを診療する人と、あなたが同意した人です。 開いた人をすべて確認でき、いつでも共有をやめられます。緊急時には職員が緊急カードを開くことがあり、あなたに知らせます。",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-health_emergency",
+    "topic": "how_to",
+    "q": "医療の緊急時はどうすればよいですか？",
+    "also": [
+     "今すぐ医師が必要",
+     "緊急カード",
+     "救急車"
+    ],
+    "a": "お住まいの地域の緊急番号に電話するか、最寄りの病院へ行ってください。LynkMedix が代わりに電話することはありません。 緊急カードには、職員がすぐに役立てられるアレルギー、薬、連絡先が表示されます。コードを見せてください。",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-health_advice",
+    "topic": "how_to",
+    "q": "LynkMedix は医療の助言をしますか？",
+    "also": [
+     "アシスタントは診断できますか",
+     "どの薬を飲めばよいか",
+     "医療の助言"
+    ],
+    "a": "いいえ。ソフトウェアです。診療はあなたの診療所が行い、責任を負います。 LynkAssist が病名を伝えたり、薬を選んだりすることはありません。健康については診療所に尋ねてください。",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-health_claim",
+    "topic": "how_to",
+    "q": "保険の請求は誰が決めますか？",
+    "also": [
+     "請求が断られた",
+     "保険会社への不服申し立て",
+     "治療は保険の対象ですか"
+    ],
+    "a": "保険会社です。LynkMedix が決めることはありません。 認められなかった場合は、理由と決めた人が表示され、保険会社に再確認を求められます。救急の診療が回答を待つことはありません。",
+    "source": "catalog/help.v1.json"
    }
   ],
   "fr": [
@@ -48662,6 +48806,54 @@
      "remettre ma publicité"
     ],
     "a": "Une personne a constaté qu’elle ne respectait pas une règle. Nous vous disons laquelle et pourquoi. Vous pouvez demander une fois un nouvel examen, et une autre personne répond. Si nous avons demandé une modification, envoyez le nouveau texte et nous l’examinons à nouveau.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-health_who",
+    "topic": "how_to",
+    "q": "Qui peut voir mon dossier de santé ?",
+    "also": [
+     "qui a ouvert mon dossier",
+     "arrêter de partager mes données de santé",
+     "mon dossier médical est-il privé"
+    ],
+    "a": "Les personnes qui vous soignent, et celles à qui vous dites oui. Vous voyez chaque personne qui l'a ouvert, et vous pouvez arrêter le partage à tout moment. En cas d'urgence, le personnel peut ouvrir votre carte d'urgence, et vous en êtes informé.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-health_emergency",
+    "topic": "how_to",
+    "q": "Que faire en cas d'urgence médicale ?",
+    "also": [
+     "j'ai besoin d'un médecin maintenant",
+     "carte d'urgence",
+     "ambulance"
+    ],
+    "a": "Appelez le numéro d'urgence de votre région ou allez à l'hôpital le plus proche. LynkMedix n'appelle pas à votre place. Votre carte d'urgence montre ce qui aide vite le personnel : allergies, médicaments et personne à appeler. Montrez son code.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-health_advice",
+    "topic": "how_to",
+    "q": "LynkMedix donne-t-il des conseils médicaux ?",
+    "also": [
+     "l'assistant peut-il faire un diagnostic",
+     "quel médicament prendre",
+     "conseil médical"
+    ],
+    "a": "Non. C'est un logiciel. Votre clinique vous soigne et en est responsable. LynkAssist ne dit jamais quelle maladie vous avez et ne choisit jamais un médicament. Parlez de votre santé à votre clinique.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-health_claim",
+    "topic": "how_to",
+    "q": "Qui décide de ma demande de remboursement ?",
+    "also": [
+     "ma demande a été refusée",
+     "faire appel auprès de mon assureur",
+     "mon traitement est-il couvert"
+    ],
+    "a": "Votre assureur, jamais LynkMedix. Si la réponse est non, vous voyez la raison et qui a décidé, et vous pouvez demander à l'assureur de regarder de nouveau. Les soins d'urgence n'attendent jamais une réponse.",
     "source": "catalog/help.v1.json"
    }
   ],
@@ -50300,6 +50492,54 @@
     ],
     "a": "Mtu aligundua kwamba lilivunja kanuni. Tunakuambia ni ipi na kwa nini. Unaweza kuomba mara moja liangaliwe tena, na mtu mwingine atajibu. Kama tuliomba mabadiliko, tuma maneno mapya nasi tutaangalia tena.",
     "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-health_who",
+    "topic": "how_to",
+    "q": "Nani anaweza kuona rekodi yangu ya afya?",
+    "also": [
+     "nani alifungua rekodi yangu",
+     "acha kushiriki data yangu ya afya",
+     "rekodi yangu ya matibabu ni ya faragha"
+    ],
+    "a": "Watu wanaokuhudumia, na yeyote unayemkubalia. Unaona kila aliyeifungua, na unaweza kuacha kushiriki wakati wowote. Wakati wa dharura, wafanyakazi wanaweza kufungua kadi yako ya dharura, nawe unaarifiwa.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-health_emergency",
+    "topic": "how_to",
+    "q": "Nifanye nini wakati wa dharura ya kiafya?",
+    "also": [
+     "nahitaji daktari sasa",
+     "kadi ya dharura",
+     "gari la wagonjwa"
+    ],
+    "a": "Piga nambari ya dharura ya eneo lako au nenda hospitali iliyo karibu. LynkMedix haipigi simu kwa niaba yako. Kadi yako ya dharura inaonyesha kinachosaidia wafanyakazi haraka: mzio, dawa na wa kupigiwa simu. Onyesha msimbo wake.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-health_advice",
+    "topic": "how_to",
+    "q": "Je, LynkMedix inatoa ushauri wa matibabu?",
+    "also": [
+     "msaidizi anaweza kunitambulia ugonjwa",
+     "nitumie dawa gani",
+     "ushauri wa daktari"
+    ],
+    "a": "Hapana. Ni programu. Kliniki yako ndiyo inayotoa huduma na kuwajibika nayo. LynkAssist haisemi kamwe una ugonjwa gani wala haichagui dawa. Uliza kliniki yako kuhusu afya yako.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-health_claim",
+    "topic": "how_to",
+    "q": "Nani anaamua dai langu la bima?",
+    "also": [
+     "dai langu limekataliwa",
+     "kata rufaa kwa bima",
+     "je matibabu yangu yanalipiwa"
+    ],
+    "a": "Kampuni yako ya bima, kamwe si LynkMedix. Jibu likiwa hapana, unaona sababu na aliyeamua, na unaweza kuomba kampuni ya bima iangalie tena. Huduma ya dharura haisubiri jibu kamwe.",
+    "source": "catalog/help.v1.json"
    }
   ],
   "zh-Hans": [
@@ -51937,6 +52177,54 @@
     ],
     "a": "工作人员发现它违反了规则。我们会告诉您是哪一条以及原因。 您可以请求再次审核一次，由另一位工作人员答复。如果我们要求修改，请发送新文案，我们会再看一次。",
     "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-health_who",
+    "topic": "how_to",
+    "q": "谁可以看我的健康记录？",
+    "also": [
+     "谁打开了我的记录",
+     "停止分享我的健康数据",
+     "我的病历是私密的吗"
+    ],
+    "a": "为您治疗的人，以及您同意的任何人。 您可以看到每个打开过记录的人，并可随时停止分享。紧急情况下，工作人员可以打开您的急救卡，您会收到通知。",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-health_emergency",
+    "topic": "how_to",
+    "q": "遇到医疗紧急情况怎么办？",
+    "also": [
+     "我现在需要医生",
+     "急救卡",
+     "救护车"
+    ],
+    "a": "请拨打当地急救电话或前往最近的医院。LynkMedix 不会替您拨打。 您的急救卡显示能迅速帮助工作人员的内容：过敏、药物和联系人。请出示卡上的代码。",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-health_advice",
+    "topic": "how_to",
+    "q": "LynkMedix 提供医疗建议吗？",
+    "also": [
+     "助手能诊断我吗",
+     "我该吃什么药",
+     "医疗建议"
+    ],
+    "a": "不提供。它是软件。治疗由您的诊所提供，并由诊所负责。 LynkAssist 从不说您得了什么病，也从不选择药物。健康问题请询问您的诊所。",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-health_claim",
+    "topic": "how_to",
+    "q": "谁决定我的保险理赔？",
+    "also": [
+     "我的理赔被拒",
+     "向保险公司申诉",
+     "我的治疗在保障范围内吗"
+    ],
+    "a": "您的保险公司，绝不是 LynkMedix。 如果答复是否定的，您会看到原因和决定人，并可请保险公司重新审核。急救从不等待答复。",
+    "source": "catalog/help.v1.json"
    }
   ],
   "hi": [
@@ -53573,6 +53861,54 @@
      "मेरा विज्ञापन वापस लगाएँ"
     ],
     "a": "एक व्यक्ति ने पाया कि इसने एक नियम तोड़ा। हम बताते हैं कि कौन सा और क्यों। आप एक बार दोबारा जाँच माँग सकते हैं, और कोई दूसरा व्यक्ति जवाब देता है। अगर हमने बदलाव माँगा हो, तो नया पाठ भेजें और हम फिर से देखेंगे।",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-health_who",
+    "topic": "how_to",
+    "q": "मेरा स्वास्थ्य रिकॉर्ड कौन देख सकता है?",
+    "also": [
+     "मेरा रिकॉर्ड किसने खोला",
+     "स्वास्थ्य डेटा साझा करना बंद करें",
+     "क्या मेरा मेडिकल रिकॉर्ड निजी है"
+    ],
+    "a": "वे लोग जो आपकी देखभाल करते हैं, और जिसे आप हाँ कहें। आप देखते हैं कि इसे किसने खोला, और कभी भी साझा करना रोक सकते हैं। आपात स्थिति में कर्मचारी आपका आपातकालीन कार्ड खोल सकते हैं, और आपको बताया जाता है।",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-health_emergency",
+    "topic": "how_to",
+    "q": "मेडिकल इमरजेंसी में मैं क्या करूँ?",
+    "also": [
+     "मुझे अभी डॉक्टर चाहिए",
+     "आपातकालीन कार्ड",
+     "एम्बुलेंस"
+    ],
+    "a": "अपने इलाक़े के आपातकालीन नंबर पर कॉल करें या सबसे नज़दीकी अस्पताल जाएँ। LynkMedix आपकी ओर से कॉल नहीं करता। आपका आपातकालीन कार्ड वह दिखाता है जो कर्मचारियों की जल्दी मदद करता है: एलर्जी, दवाएँ और किसे कॉल करें। उसका कोड दिखाएँ।",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-health_advice",
+    "topic": "how_to",
+    "q": "क्या LynkMedix चिकित्सा सलाह देता है?",
+    "also": [
+     "क्या सहायक मेरी बीमारी बता सकता है",
+     "कौन सी दवा लूँ",
+     "चिकित्सा सलाह"
+    ],
+    "a": "नहीं। यह सॉफ़्टवेयर है। इलाज आपका क्लिनिक करता है और वही ज़िम्मेदार है। LynkAssist कभी नहीं बताता कि आपको कौन सी बीमारी है और कभी दवा नहीं चुनता। अपने स्वास्थ्य के बारे में अपने क्लिनिक से पूछें।",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-health_claim",
+    "topic": "how_to",
+    "q": "मेरे बीमा दावे का फ़ैसला कौन करता है?",
+    "also": [
+     "मेरा दावा ठुकराया गया",
+     "बीमा कंपनी से अपील",
+     "क्या मेरा इलाज शामिल है"
+    ],
+    "a": "आपकी बीमा कंपनी, LynkMedix कभी नहीं। अगर जवाब नहीं है, तो आप कारण और फ़ैसला करने वाले को देखते हैं, और बीमा कंपनी से दोबारा देखने को कह सकते हैं। आपातकालीन इलाज कभी जवाब का इंतज़ार नहीं करता।",
     "source": "catalog/help.v1.json"
    }
   ]

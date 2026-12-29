@@ -412,6 +412,18 @@
     "offline"
    ],
    "state": "due"
+  },
+  "medix-care-map": {
+   "service": "lynkmedix_care",
+   "section": "9C",
+   "session": "MED",
+   "own": [
+    "groups",
+    "route",
+    "near_me",
+    "offline"
+   ],
+   "state": "due"
   }
  },
  "to_link": [
@@ -437,19 +449,6 @@
     "route"
    ],
    "what": "A shared trip or a delivery followed by the person it was shared with, until it ends"
-  },
-  {
-   "id": "medix-map",
-   "service": "lynkmedix",
-   "session": "MED",
-   "section": "9C",
-   "own": [
-    "groups",
-    "route",
-    "near_me",
-    "offline"
-   ],
-   "what": "Clinics, pharmacies and home visits, never who is ill"
   },
   {
    "id": "ads-map",
