@@ -179,6 +179,20 @@ def gain_asked(question, w, today):
     return {"from": r["from"], "to": r["to"]} if asks and all(x in ok or x in beside for x in r["left"]) else None
 
 
+def _ahead(r, today):
+    """The days of a question about what is due: a week and a month whole, a day or a month by its name the next one."""
+    now, one, first, last = datetime.date.fromisoformat(today), datetime.timedelta(days=1), datetime.date.fromisoformat(r["from"]), datetime.date.fromisoformat(r["to"])
+    if isinstance(r["when"], tuple):
+        kind, n = r["when"]
+        first = now + ((n - now.weekday()) % 7) * one if kind == "day" else datetime.date(now.year + (n + 1 < now.month), n + 1, 1)
+        last = first
+    if r["when"] == "this_week":
+        last = first + 6 * one
+    elif r["when"] == "this_month" or isinstance(r["when"], tuple) and r["when"][0] == "month":
+        last = (first + 31 * one).replace(day=1) - one
+    return {"from": first.isoformat(), "to": last.isoformat()}
+
+
 def due_asked(question, w, today):
     """"What is due this week?", "Which invoices are due in January?", "due on Friday": {"from", "to"}, or None. A week and a month count whole here, and a day or
     a month by its name is the next one, because what is due mostly lies ahead."""
@@ -194,16 +208,40 @@ def due_asked(question, w, today):
     beside = P._beside(said, ok)
     if not any(like(x, due) for x in said) or not all(x in ok or x in beside for x in r["left"]):
         return None
-    now, one, first, last = datetime.date.fromisoformat(today), datetime.timedelta(days=1), datetime.date.fromisoformat(r["from"]), datetime.date.fromisoformat(r["to"])
-    if isinstance(r["when"], tuple):
-        kind, n = r["when"]
-        first = now + ((n - now.weekday()) % 7) * one if kind == "day" else datetime.date(now.year + (n + 1 < now.month), n + 1, 1)
-        last = first
-    if r["when"] == "this_week":
-        last = first + 6 * one
-    elif r["when"] == "this_month" or isinstance(r["when"], tuple) and r["when"][0] == "month":
-        last = (first + 31 * one).replace(day=1) - one
-    return {"from": first.isoformat(), "to": last.isoformat()}
+    return _ahead(r, today)
+
+
+def bills_asked(question, w, today, names=()):
+    """What the business itself owes: "What do we owe Kivu Paper?", "Which bills are due this week?", "How much do we owe our suppliers?". names: the suppliers it has.
+    {"who": those the question names, "from", "to": the time it asks for or None, "late": only what is late}, or None. "We owe" or a word for suppliers or their bills must
+    stand in it: in many languages a bill and an invoice are the same word, and then it is what customers owe. "What do the suppliers owe us?" is no such question."""
+    text = " ".join(unicodedata.normalize("NFC", question[:Z.Z["question_chars"]]).lower().split())
+    mine = [y for x in w["rn_rq_not"].split(", ") if _run(Z.words(text), Z.words(x)) for y in Z.words(x)]
+    of = lambda *ks: Z.words(" ".join(unicodedata.normalize("NFC", w[f"rn_rq_{k}"]) for k in ks))  # noqa: E731
+    like = lambda x, ys: any(P._like(x, y) for y in ys)  # noqa: E731
+    small, due = of("small", "did"), of("due")
+    bills = [y for y in of("bills") if not like(y, small + of("all"))]
+    owes = [y for y in of("owes") if y not in small]
+    late = [y for y in of("late") if not like(y, small + due + owes + mine)]   # "past due" also holds the word due
+    cuts = [(len(n), n, _cut(text, n)) for n in dict.fromkeys(" ".join(unicodedata.normalize("NFC", x).lower().split()) for x in names) if n and Z.words(n)]
+    cuts = sorted((x for x in cuts if x[2] is not None), key=lambda x: (-x[0], x[1]))
+    rest = cuts[0][2] if cuts else text
+    said = Z.words(rest)
+    if not mine and (any(like(x, owes) for x in said) or not any(like(x, bills) for x in said)):
+        return None
+    ok = {x for x in said if like(x, small + due + bills + owes + mine + of("late", "all"))}
+    r, dated = _asked(rest, w, today), any(like(x, due) for x in said)
+    if r and (r["what"] or not dated and r["when"] in ("yesterday", "last_week", "last_month")) or not mine and not dated and not any(like(x, late) for x in said):
+        return None                                                          # what was owed at another time is not known here, and a supplier's name alone asks nothing
+    beside = P._beside(said, ok)
+    left = [x for x in (r["left"] if r else said) if x not in ok and x not in beside and (len(x) > 1 or Z._number(x))]
+    who = [n for n in names if cuts and " ".join(unicodedata.normalize("NFC", n).lower().split()) == cuts[0][1]]
+    if left:
+        who = [] if cuts else [n for n in names if all(any(P._like(x, y) for y in Z.words(unicodedata.normalize("NFC", n))) for x in left)]
+        if not 0 < len(who) <= LINES_MAX:
+            return None
+    span = _ahead(r, today) if r else {"from": None, "to": None}
+    return {"who": who, "from": span["from"], "to": span["to"], "late": any(like(x, late) for x in said)}
 
 
 _UNITS = {"yesterday": "day", "today": "day", "this_week": "week", "last_week": "week", "this_month": "month", "last_month": "month"}

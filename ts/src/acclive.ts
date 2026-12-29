@@ -485,6 +485,12 @@ export class LiveBooks {
     return aclYes(id);
   }
   /** What is still owed on a bill (approved, not yet paid), with tax. */
+  /** What the business still has to pay its suppliers, from the suppliers account itself (so released retention, notes and advances count), and the bills that wait: held,
+   *  because nobody has approved them yet or they are held back. */
+  openBills(): { id: string; supplier: string; due: string; left: number; currency: string; held?: boolean }[] {
+    const currency = this.gl.entity.currency, waits = this.bills.filter((b) => b.state === "awaiting_approval" || b.state === "held");
+    return [...this.openItems("suppliers").items.filter((x) => x.open > 0).map((x) => ({ id: x.no || x.item, supplier: x.party, due: x.due, left: x.open, currency })), ...waits.map((b) => ({ id: b.number, supplier: b.supplier, due: b.due, left: b.net + b.tax, currency, held: true }))];
+  }
   billOwed = (b: Bill): number => b.approved + taxOf(b.approved, b.taxBp) - b.paid;
   payBill(id: string, o: { date: string; way: Way; by: string }): Result {
     const b = this.bills.find((x) => x.id === id);

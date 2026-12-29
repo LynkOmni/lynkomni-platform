@@ -341,12 +341,14 @@ export class OfficeView {
   /** A page the office asks the host to open next (read once). */
   /** A page a LynkAcc dashboard figure or saved view asks to open. */
   private glJump: string | null = null;
-  /** What LynkAssist's one-tap tasks read from this page's own records, once the business has any: open and paid invoices (LynkInv), sales and costs by day (LynkAcc), stock
+  /** What LynkAssist's one-tap tasks read from this page's own records, once the business has any: open and paid invoices (LynkInv), bills of suppliers (LynkAcc), sales and costs by day (LynkAcc), stock
    *  with what each weekday sold (LynkStock), prices beside what the stock cost, and tomorrow's bookings (LynkBooking). The rest stays a sample, and the page says so. */
   private chatRecords(): RkRecords {
     const L = this.inv.L, S = this.sales.stock, today = this.c.today, out: RkRecords = {};
     if (L.invoices.some((i) => i.issued)) out.invoices = L.openAndPaid().map((q) => ({ id: q.no, customer: L.customers.find((c) => c.id === q.customer)?.name ?? "", due: q.due, left: q.open, currency: q.currency, held: q.disputed ? "dispute" as const : null, ...(q.paid !== null ? { paid: q.paid } : {}) }));
     const B = this.acc.books;
+    const owe = B.openBills(); if (owe.length || B.bills.length) out.bills = owe;
+    if (!out.invoices) { const own = B.openItems("customers").items.filter((x) => x.open > 0); if (own.length) out.invoices = own.map((x) => ({ id: x.no || x.item, customer: x.party, due: x.due, left: x.open, currency: B.gl.entity.currency, held: x.disputed ? "dispute" as const : null })); }   // LynkAcc used by itself, without LynkInv
     if (B.entries.length) {
       const chart = B.chart(), parent = new Map(B.own.map((o) => [o.code, o.parent])), sales = new Map<string, number>(), costs = new Map<string, number>(), sold = new Set<string>(RIAN_TASKS.week_summary.sales_accounts), from = ivAddDays(today, -14), cur = B.gl.entity.currency;
       for (const e of B.entries) if (e.date >= from && e.date < today && e.kind !== "adj_year_end" && B.inLedger(e)) for (const [code, debit, credit] of e.lines) {

@@ -47,6 +47,12 @@ DUE = {"en": ["What is due this week?", "Which invoices are due in January?", "d
        "de": ["Welche Rechnungen sind diese Woche fällig?", "Was ist am Montag fällig?"], "es": ["¿Qué facturas vencen esta semana?"], "pt": ["Que faturas vencem hoje?"], "zh-Hans": ["本周到期的发票"], "ja": ["今週期限の請求書"], "ru": ["Какой срок оплаты на этой неделе?"], "tr": ["Bu hafta vadesi dolan faturalar"]}
 
 
+SUPPLIERS = ["Kivu Paper", "Kivu Power", "Umoja Foods"]
+BILLS = {"en": ["What do we owe Kivu Paper?", "What do we owe Kivu?", "How much do we owe?", "How much do we owe our suppliers?", "Which bills are due this week?", "bills due on Friday", "Which bills are late?", "What do I owe Umoja in January?", "What do the suppliers owe us?", "What does Kivu Paper owe us?", "How much do we owe Contoso?",
+                "Pay the bills", "supplier", "Who is our supplier Kivu Paper?", "What do we owe for rice?", "Which invoices are due this week?", "How much did we owe last week?", "Bills and sales this week"], "fr": ["Combien devons-nous à Kivu Paper ?", "Quelles factures sont en retard ?"], "de": ["Was schulden wir Kivu Paper?", "Welche Lieferanten sind überfällig?"],
+         "es": ["¿Cuánto debemos a los proveedores?"], "zh-Hans": ["我们欠Kivu Paper多少？"], "ru": ["Сколько мы должны Kivu Paper?"], "sw": ["Tunadaiwa Kivu Paper"], "th": ["เราเป็นหนี้ Kivu Paper"]}
+
+
 def words(lang):
     w = PV.words(lang)
     return {k: w[k] for k in w if k.startswith(("rn_rq_", "rn_rx_"))}
@@ -59,7 +65,7 @@ def files():
         w = words(lang)
         qs = [q for q, _ in asked] + [w[f"rn_rx_{k}"].replace("{name}", n) for k, (n, _) in OF.items()]
         cases.append({"lang": lang, "asked": [[q, R.find(q, w, RECORDS)] for q in qs]})
-    return {"contract/vectors/rian-records.v1.json": json.dumps({"due": [[l, q, R.due_asked(q, words(l), "2026-12-26")] for l, qs in DUE.items() for q in qs], "owed": [[l, q, R.owed_asked(q, words(l))] for l, qs in OWED.items() for q in qs], "gain": [[l, q, R.gain_asked(q, words(l), "2026-12-26")] for l, qs in GAIN.items() for q in qs], "than": [[l, q, R.than_asked(q, words(l), "2026-12-26")] for l, qs in THAN.items() for q in qs], "top": [[l, q, R.top_asked(q, words(l), "2026-12-26")] for l, qs in TOP.items() for q in qs], "sold": [[l, q, R.sold_asked(q, words(l), "2026-12-26", [[i, n] for k, i, n in RECORDS if k == "item"])] for l, qs in SOLD.items() for q in qs], "days": [[l, q, R.day_asked(q, words(l), "2026-12-26")] for l, qs in DAYS.items() for q in qs], "waits": WAITS, "asked_waits": [[q, R.find(q, words("en"), WAITS)] for q, _ in ASKED_WAITS], "records": RECORDS, "cases": cases}, ensure_ascii=False, separators=(",", ":")) + "\n"}
+    return {"contract/vectors/rian-records.v1.json": json.dumps({"suppliers": SUPPLIERS, "bills": [[l, q, R.bills_asked(q, words(l), "2026-12-26", SUPPLIERS)] for l, qs in BILLS.items() for q in qs], "due": [[l, q, R.due_asked(q, words(l), "2026-12-26")] for l, qs in DUE.items() for q in qs], "owed": [[l, q, R.owed_asked(q, words(l))] for l, qs in OWED.items() for q in qs], "gain": [[l, q, R.gain_asked(q, words(l), "2026-12-26")] for l, qs in GAIN.items() for q in qs], "than": [[l, q, R.than_asked(q, words(l), "2026-12-26")] for l, qs in THAN.items() for q in qs], "top": [[l, q, R.top_asked(q, words(l), "2026-12-26")] for l, qs in TOP.items() for q in qs], "sold": [[l, q, R.sold_asked(q, words(l), "2026-12-26", [[i, n] for k, i, n in RECORDS if k == "item"])] for l, qs in SOLD.items() for q in qs], "days": [[l, q, R.day_asked(q, words(l), "2026-12-26")] for l, qs in DAYS.items() for q in qs], "waits": WAITS, "asked_waits": [[q, R.find(q, words("en"), WAITS)] for q, _ in ASKED_WAITS], "records": RECORDS, "cases": cases}, ensure_ascii=False, separators=(",", ":")) + "\n"}
 
 
 if __name__ == "__main__":
