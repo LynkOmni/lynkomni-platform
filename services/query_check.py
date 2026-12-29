@@ -78,7 +78,7 @@ class QueryCheck:
         s.q, s.db, s.reader, s.drawer = cloud, cloud.db, reader, drawer
         s.db.executescript("""
         create table if not exists qy_run(id integer primary key, owner text, site text, began integer, ended integer, most integer, facts text, health integer, asked integer, pages integer, new integer, fixed integer, back integer);
-        create table if not exists qy_part(run integer, owner text, address text, page text, primary key(run, address));
+        create table if not exists qy_part(run integer, owner text, address text, page text, taps integer, primary key(run, address));
         create table if not exists qy_listed(run integer, owner text, address text, changed text, primary key(run, address)) without rowid;
         create table if not exists qy_part_found(run integer, owner text, address text, asked integer, lost integer, findings text, primary key(run, address));
         create table if not exists qy_found(owner text, site text, page text, id text, about text, level text, first_seen integer, last_seen integer, state text, times_back integer default 0, place integer, fixed_at integer, primary key(owner, site, page, id));
@@ -119,16 +119,17 @@ class QueryCheck:
         if most and most < left: s.db.execute("update qy_run set most=? where id=?", (most, i)); left = most
         u = urllib.parse.urlsplit(front); host, other = u.hostname, u.hostname[4:] if u.hostname.startswith("www.") else "www." + u.hostname
         s._probe(owner, site, t, robots=front + "robots.txt", llms=front + "llms.txt", unknown=f"{front}lynk-{secrets.token_hex(8)}", http=f"http://{host}/" if u.scheme == "https" else None, host=f"{u.scheme}://{other}/")
-        c = s.scope(owner, site); s._add(owner, site, i, left, [front, *(urllib.parse.urljoin(front, p) for p in (c["only"] if c["exact"] else []))], t); s.db.commit()
+        c = s.scope(owner, site); s._add(owner, site, i, left, [front, *(urllib.parse.urljoin(front, p) for p in (c["only"] if c["exact"] else []))], t, 0); s.db.commit()
         return i
 
     def _probe(s, owner, site, t, **what):
         for k, a in what.items():
             if a: s.db.execute("insert or ignore into qy_wait(owner, site, address, why, tries, due) values(?,?,?,?,0,?)", (owner, site, a, f"probe:{k}", t))
 
-    def _add(s, owner, site, run, most, addresses, t):
+    def _add(s, owner, site, run, most, addresses, t, taps=None):
         """New addresses of this website, each once in a check and never more than the plan holds. One path with endless extras is cut short."""
         n = s.db.execute("select count(*) from qy_part where run=?", (run,)).fetchone()[0]; c, front = s.scope(owner, site), s.q._site(owner, site)["front"]
+        if c["deep"] is not None and (taps is None or taps > c["deep"]): return                       # deeper than the business wants; a page only the page list names has no known depth. Neither is ever called gone
         for a in addresses:
             if n >= most: return
             if c["drop"]: a = strip(a, c["drop"])
@@ -136,7 +137,7 @@ class QueryCheck:
             if s.q.host_of(a) != site or len(a) > Q.ROBOT["address_max"]: continue
             p, _, extra = a.partition("?")
             if extra and s.db.execute("select count(*) from qy_part where run=? and address>=? and address<?", (run, p + "?", p + "@")).fetchone()[0] >= SAME_PATH: continue
-            if s.db.execute("insert or ignore into qy_part values(?,?,?,null)", (run, owner, a)).rowcount:
+            if s.db.execute("insert or ignore into qy_part values(?,?,?,null,?)", (run, owner, a, taps)).rowcount:
                 n += 1; s.db.execute("insert into qy_wait(owner, site, address, why, tries, due) values(?,?,?,'run',0,?) on conflict(owner, address) do update set why='run' where why='prove'", (owner, site, a, t))
 
     def step(s, now=None, most=50):
@@ -147,7 +148,7 @@ class QueryCheck:
             try: s._take(x, t)
             except Exception:                                  # one answer nobody foresaw never stops the others; its page counts as not read
                 s.db.execute("rollback to taken"); r = s.running(x["owner"], x["site"])
-                if r and not x["why"].startswith("file:") and not x["why"].startswith("probe:"): s.db.execute("insert or replace into qy_part values(?,?,?,null)", (r[0], x["owner"], x["address"]))
+                if r and not x["why"].startswith("file:") and not x["why"].startswith("probe:"): s.db.execute("insert into qy_part values(?,?,?,null,0) on conflict do update set page=null", (r[0], x["owner"], x["address"]))
                 s.broke += 1
             s.db.execute("release taken")
         for run, owner, site in s.db.execute("select id, owner, site from qy_run r where ended is null and not exists(select 1 from qy_wait w where w.owner=r.owner and w.site=r.site and (w.why='run' or w.why like 'probe:%')) and not exists(select 1 from qy_wait w where w.owner=r.owner and w.why='file:'||r.id)").fetchall():
@@ -268,8 +269,9 @@ class QueryCheck:
         if page:
             s._uses(x["owner"], x["site"], x["address"], page.pop("uses", None)); f = page.pop("found"); page.pop("facts"); page.pop("data")
             s.db.execute("insert or replace into qy_part_found values(?,?,?,?,?,?)", (run, x["owner"], x["address"], f["asked"], f["lost"], json.dumps(f["findings"])))
-        s.db.execute("insert or replace into qy_part values(?,?,?,?)", (run, x["owner"], x["address"], json.dumps(page) if page else None))
-        s._add(x["owner"], x["site"], run, most, ([a["address"]] if a["hops"] else []) + (page["own"] if page else []) + later, t)
+        s.db.execute("insert into qy_part values(?,?,?,?,null) on conflict do update set page=excluded.page", (run, x["owner"], x["address"], json.dumps(page) if page else None)); taps = s.db.execute("select taps from qy_part where run=? and address=?", (run, x["address"])).fetchone()[0]
+        if a["hops"]: s._add(x["owner"], x["site"], run, most, [a["address"]], t, taps)                    # a forwarded address is the same tap
+        s._add(x["owner"], x["site"], run, most, (page["own"] if page else []) + later, t, None if taps is None else taps + 1)
 
     def _copy(s, x, a, t):
         """The newest copy of an own page, for a business that asked for it; never of a page behind a password."""
@@ -311,7 +313,7 @@ class QueryCheck:
 
     # ---- what a check reads (through query_keep.apply)
     def scope(s, owner, site):
-        r = s.db.execute("select leave, most, every, more from qy_scope where owner=? and site=?", (owner, site)).fetchone(); plain = {"only": [], "exact": False, "drop": [], "slow": False, "day": None, "hour": None, "zone": "", "lang": "", "limits": {}, "copy": False}
+        r = s.db.execute("select leave, most, every, more from qy_scope where owner=? and site=?", (owner, site)).fetchone(); plain = {"only": [], "exact": False, "drop": [], "slow": False, "day": None, "hour": None, "zone": "", "lang": "", "limits": {}, "copy": False, "deep": None}
         return {"leave": json.loads(r[0]), "most": r[1], "every": r[2], **plain, **json.loads(r[3] or "{}")} if r else {"leave": [], "most": None, "every": "week", **plain}
 
     def _scope(s, owner, d, at, now):
@@ -320,8 +322,9 @@ class QueryCheck:
         only, drop = ([str(x).strip() for x in d.get(k) or []] if isinstance(d.get(k) or [], list) else None for k in ("only", "drop")); day, hour, zone = d.get("day"), d.get("hour"), d.get("zone") or ""
         if only is None or drop is None or len(only) > R["only_most"] or len(drop) > R["drop_most"] or any(not x.startswith("/") or len(x) > R["letters"] for x in only) or any(not re.fullmatch(r"[\w.\[\]-]{1,60}\*?|\*", x) for x in drop): raise Refused("not_complete")
         if (day is not None and (type(day) is not int or not 0 <= day <= 6)) or (hour is not None and (type(hour) is not int or not 0 <= hour <= 23)) or ((day is None) != (hour is None)) or (day is not None and zone not in zoneinfo.available_timezones()): raise Refused("not_complete")
-        more = {"only": only, "exact": bool(d.get("exact")) and bool(only), "drop": drop, "slow": bool(d.get("slow")), "day": day, "hour": hour, "zone": zone if day is not None else "", "lang": d.get("lang") or "", "limits": d.get("limits") or {}, "copy": bool(d.get("copy"))}
+        more = {"only": only, "exact": bool(d.get("exact")) and bool(only), "drop": drop, "slow": bool(d.get("slow")), "day": day, "hour": hour, "zone": zone if day is not None else "", "lang": d.get("lang") or "", "limits": d.get("limits") or {}, "copy": bool(d.get("copy")), "deep": d.get("deep")}
         if not isinstance(more["limits"], dict) or not set(more["limits"]) <= set(R["limits"]) or any(type(v) is not int or not 2 <= v <= R["limit_most"] for v in more["limits"].values()): raise Refused("not_complete")
+        if more["deep"] is not None and (type(more["deep"]) is not int or not 0 <= more["deep"] <= R["deep_most"]): raise Refused("not_complete")
         if not more["copy"]: s.db.execute("delete from qy_copy where owner=? and site=?", (owner, site))
         if not isinstance(more["lang"], str) or not re.fullmatch(r"([a-z]{2,3}(-[A-Za-z]{2,4})?)?", more["lang"]): raise Refused("not_complete")
         s.db.execute("insert or replace into qy_scope values(?,?,?,?,?,?)", (owner, site, json.dumps(l), d["most"], d["every"], json.dumps(more))); s._left_out(owner, site); return site

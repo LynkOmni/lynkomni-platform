@@ -235,7 +235,7 @@ test("every single link, on the screen and in the file", () => {
   v.f["lnstate"] = "new"; assert.equal(rows(), 4); assert.ok(v.draw().includes(W["qy_ln_need"]!)); v.f["lntime"] = "7"; v.f["lnfind"] = "travel"; v.act("lnshow"); assert.equal(rows(), 1); v.act("lnoff"); v.f["lnstate"] = "lost"; v.f["lntime"] = "28"; assert.equal(rows(), 1); assert.ok(v.draw().includes("old-blog.example/x")); v.f["lntime"] = "7"; assert.equal(rows(), 0);
   const h = v.draw(); for (const k of ["qy_lp", "qy_le", "qy_lw"]) assert.ok(h.includes(`${W[k]!}</h2>`), k);
 });
-const PLAIN = { only: [], exact: false, drop: [], slow: false, day: null, hour: null, zone: "", lang: "", limits: {}, copy: false };
+const PLAIN = { only: [], exact: false, drop: [], slow: false, day: null, hour: null, zone: "", lang: "", limits: {}, copy: false, deep: null };
 test("the website check: filters, all pages, two checks, what it reads, and how far it is", () => {
   const { v, w } = make(), sec = (k: string) => v.doc("en", "ltr")!.sections.find((x) => x.heading.startsWith(W[k]!)), pages = (): string[] => sec("qy_ap")!.table!.rows.map((r) => String(r[0])); v.act("go:site"); const finds = v.doc("en", "ltr")!.sections[0]!.table!.rows.length;
   v.f["fgtheme"] = "speed"; const n = v.doc("en", "ltr")!.sections[0]!.table!.rows.length; assert.ok(n > 0 && n < finds); v.f["fglevel"] = "high"; v.f["fgfind"] = "/nowhere"; v.act("fgshow"); assert.ok(v.draw().includes(W["qy_nothing"]!)); v.act("fgoff"); assert.equal(v.doc("en", "ltr")!.sections[0]!.table!.rows.length, finds);
@@ -424,6 +424,13 @@ test("competing pages and words seldom clicked stand on Rankings with their figu
 test("all files of the pages, heaviest first, by kind, and in the file to take away", () => {
   const { v } = make(); v.page = "site"; let h = v.draw().split(`${W["qy_af"]!}</h2>`)[1]!.split("</section>")[0]!; assert.ok(h.indexOf("bread-basket.jpg") < h.indexOf("shop.js") && h.indexOf("shop.js") < h.indexOf("old-oven.png"), "weight times pages"); assert.match(h, /old-style.css[\s\S]*Pages: 2/); assert.ok(h.includes(W["qc_style_broken_s"] ?? "qc_style_broken_s"));
   assert.ok(JSON.stringify(v.doc("en", "ltr")).includes("shop.js")); v.f["afkind"] = "js"; h = v.draw().split(`${W["qy_af"]!}</h2>`)[1]!.split("</section>")[0]!; assert.ok(h.includes("shop.js") && !h.includes("bread-basket.jpg"));
+});
+test("own pages that assistants point to stand with their questions, the shut one said so", () => {
+  const { v } = make(); v.act("go:answers"); const h = v.draw(), sec = v.doc("en", "ltr")!.sections.find((x) => x.heading === W["qy_ai_own"]!)!; assert.ok(h.includes(`${W["qy_ai_own"]!}</h2>`)); assert.equal(sec.lines!.length, 3); assert.ok(sec.lines![1]!.includes(W["qy_ai_shut"]!) && !sec.lines![0]!.includes(W["qy_ai_shut"]!));
+});
+test("a report for every week names its seven days, and a check goes as deep as chosen", () => {
+  const { v, w } = make(), q = w.live; v.f["rpfor"] = "Week"; v.act("keepweekly"); assert.deepEqual(q.sheets(w.site).find((x) => x.name === "Week")!.weekly, true); assert.match(v.draw(), /Week<\/b><span>Every week/); const d = w.drafts.find((x) => x.kind === "own_report")!; d.month = "2027-01-03"; v.page = "approve"; assert.match(v.draw(), /2026-12-28 – 2027-01-03/); v.act(`dropen:${d.id}`); assert.match(v.draw(), /2026-12-28 – 2027-01-03/);
+  v.page = "site"; v.act("crmoreon"); assert.match(v.draw(), /id="qin-crdeep"/); v.f["crdeep"] = "3"; v.act("scope"); assert.equal(q.scope(w.site).deep, 3); assert.equal(LiveQuery.load(q.dump("Ama", w.site), w.site, () => 1).scope(w.site).deep, 3); v.draw(); v.f["crdeep"] = ""; v.act("scope"); assert.equal(q.scope(w.site).deep, null);
 });
 test("filters are kept under a name, open again on the newest list, and only who may changes them", () => {
   const { v, w } = make(), q = w.live; v.page = "words"; assert.match(v.draw(), /Kept filters/); assert.doesNotMatch(v.draw(), /data-qy="viewkeep/, "only with the filters open"); const at = q.views(w.site).findIndex((x) => x.name === "Cakes, many searches"); v.act(`viewopen:${at}`); assert.equal(v.f["fifind"], "cake"); assert.equal(v.f["filow"], "500"); assert.ok(v["sifting"]); const h = v.draw(); assert.match(h, /data-qy="viewkeep:words"/); assert.ok(v["wordRows"]().every((x) => x.word.includes("cake")));

@@ -38,6 +38,13 @@ class Ask(unittest.TestCase):
         self.on(most=7); self.assertEqual(self.a.step("m", T), 5); self.assertEqual(self.a.step("m", T + Q.DAY), 0); self.assertEqual(self.a.step("m", T + 7 * Q.DAY), 5, "a new month begins on 1 January")
         self.assertEqual(self.a.step("m", T + 14 * Q.DAY), 2); self.assertEqual(self.a.step("m", T + 15 * Q.DAY), 0); self.assertEqual(self.a.accounts("m", T + 15 * Q.DAY)[0]["used"], 7)
 
+    def test_own_pages_the_answers_point_to(self):
+        """Two answers point to /cakes, one of them twice; / is named once, without its slash; nothing after "?" is kept."""
+        self.go("question", question="A", fact=None); self.go("question", question="B", fact=None); self.on(); w = lambda *l: {"ok": True, "text": "Yes.", "cited": list(l)}
+        self.s.say = {"A": w(f"https://{S}/cakes?who=ama", f"https://www.{S}/cakes", "https://other.example/x"), "B": w(f"https://{S}/cakes", f"https://{S}")}; self.a.step("m", T); r = self.a.result("m", S, T)["own"]
+        self.assertEqual([(x["path"], x["n"], sorted(x["questions"]), x["shut"]) for x in r], [("/cakes", 2, ["A", "B"], False), ("/", 1, ["B"], False)]); self.assertNotIn("who=ama", str(self.q.db.execute("select * from qy_answer").fetchall()))
+        self.q.db.execute("insert into qy_page(owner, site, address, seen_at, answer) values('m',?,?,1,'{\"status\": 404}')", (S, f"https://{S}/cakes")); self.assertTrue(self.a.result("m", S, T)["own"][0]["shut"]); self.assertEqual(self.a.result("m", S, T + 91 * Q.DAY)["own"], [])
+
     def test_named_rivals_cited_and_the_range(self):
         self.go("name", name="Ama's Bread", mine=True); self.go("name", name="Good Oven", mine=False); self.go("question", question="A", fact=None); self.go("question", question="B", fact=None); self.on()
         self.s.say = {"A": "Try AMA'S BREAD or Good Oven.", "B": "Good Ovens are hot."}; self.a.step("m", T); self.assertIsNone(self.a.result("m", S, T)["assistants"][0]["low_bp"]); self.s.say["B"] = f"See {S} today"; self.a.step("m", T + 7 * Q.DAY); self.s.say = {}; self.a.step("m", T + 14 * Q.DAY); r = self.a.result("m", S, T + 14 * Q.DAY)

@@ -5,6 +5,7 @@ A draft is made only from a page plan and the business's own facts. Every senten
 those facts holds is taken out and shown apart, so nothing is claimed that the business did not say. A draft is never published here."""
 import json
 import re
+import time
 
 from services import query as Q
 from services.query_desk import plain
@@ -59,9 +60,9 @@ class QueryWrite:
     # ---- the business's own reports (through query_keep.apply)
     def _sheet(s, owner, d, at, now):
         site, name, note = s.q.keep._own(owner, d["site"]), " ".join(d["name"].split()), d["note"].strip()
-        if not 0 < len(name) <= B["name_letters"] or len(note) > B["note_letters"] or type(d["monthly"]) is not bool or not d["parts"] or len(set(d["parts"])) != len(d["parts"]) or set(d["parts"]) - set(B["parts"]): raise Refused("not_complete")
+        if not 0 < len(name) <= B["name_letters"] or len(note) > B["note_letters"] or type(d["monthly"]) is not bool or type(d.get("weekly", False)) is not bool or (d["monthly"] and d.get("weekly")) or not d["parts"] or len(set(d["parts"])) != len(d["parts"]) or set(d["parts"]) - set(B["parts"]): raise Refused("not_complete")
         if s.db.execute("select count(*) from qy_sheet where owner=? and site=? and name<>?", (owner, site, name)).fetchone()[0] >= B["most"]: raise Refused("plan_limit")
-        s.db.execute("insert or replace into qy_sheet values(?,?,?,?,?,?)", (owner, site, name, note, json.dumps(d["parts"]), int(d["monthly"])))
+        s.db.execute("insert or replace into qy_sheet values(?,?,?,?,?,?)", (owner, site, name, note, json.dumps(d["parts"]), 2 if d.get("weekly") else int(d["monthly"])))          # 1: every month, 2: every week
         return site
 
     def _sheet_out(s, owner, d, at, now):
@@ -69,14 +70,20 @@ class QueryWrite:
         if not s.db.execute("delete from qy_sheet where owner=? and site=? and name=?", (owner, site, d["name"])).rowcount: raise Refused("not_found")
         return site
 
-    def sheets(s, owner, site=None): return [{"site": a, "name": b, "note": c, "parts": json.loads(p), "monthly": bool(m)} for a, b, c, p, m in s.db.execute("select site, name, note, parts, monthly from qy_sheet where owner=? and (? is null or site=?) order by site, name", (owner, site, site))]
+    def sheets(s, owner, site=None): return [{"site": a, "name": b, "note": c, "parts": json.loads(p), "monthly": m == 1, "weekly": m == 2} for a, b, c, p, m in s.db.execute("select site, name, note, parts, monthly from qy_sheet where owner=? and (? is null or site=?) order by site, name", (owner, site, site))]
 
     def month(s, owner, now=None):
         """On the 1st, each monthly report of the month that ended, once, as a draft for a person to open, read and send."""
-        month, out = _today(Q._now(now) - int(_today(Q._now(now))[8:]) * Q.DAY)[:7], []
-        have = {(a["website"], a["name"], a["month"]) for a, in ((json.loads(x),) for x, in s.db.execute("select about from qy_draft where owner=? and kind='own_report'", (owner,)))}
+        return s._due(owner, "monthly", _today(Q._now(now) - int(_today(Q._now(now))[8:]) * Q.DAY)[:7], now)
+
+    def week(s, owner, now=None):
+        """The same for the week that ended last Sunday, named by its last day."""
+        t = Q._now(now); return s._due(owner, "weekly", _today(t - (time.gmtime(t).tm_wday + 1) * Q.DAY), now)
+
+    def _due(s, owner, how, span, now):
+        have = {(a["website"], a["name"], a["month"]) for a, in ((json.loads(x),) for x, in s.db.execute("select about from qy_draft where owner=? and kind='own_report'", (owner,)))}; out = []
         for x in s.sheets(owner):
-            if x["monthly"] and (x["site"], x["name"], month) not in have: out.append(s.q.draft(owner, "own_report", {"website": x["site"], "name": x["name"], "month": month, "parts": x["parts"], "figs": {x["site"]: s.q.keep.month_figures(owner, x["site"], month)}}, now))
+            if x[how] and (x["site"], x["name"], span) not in have: out.append(s.q.draft(owner, "own_report", {"website": x["site"], "name": x["name"], "month": span, "parts": x["parts"], "figs": {x["site"]: s.q.keep.month_figures(owner, x["site"], span)}}, now))
         return out
 
     def forget(s, owner):

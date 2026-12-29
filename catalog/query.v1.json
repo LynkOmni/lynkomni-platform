@@ -3560,6 +3560,7 @@
  "scope": {
   "limits": ["title_long", "title_short", "description_long", "description_short"],
   "limit_most": 500,
+  "deep_most": 20,
   "copies_most": 5000,
   "copy_bytes": 1000000,
   "every": ["week", "month", "ask"],

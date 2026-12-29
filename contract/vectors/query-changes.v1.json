@@ -567,7 +567,8 @@
      "news",
      "visits"
     ],
-    "monthly": true
+    "monthly": true,
+    "weekly": false
    }
   },
   {
@@ -581,7 +582,8 @@
     "parts": [
      "goals"
     ],
-    "monthly": false
+    "monthly": false,
+    "weekly": false
    }
   },
   {

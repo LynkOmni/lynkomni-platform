@@ -75,6 +75,15 @@ class Logs(Base):
     def test_behind_another_server_nothing_is_called_false(self):
         self.l.receive(self.key, "\n".join([self.line("9.9.9.9", "Googlebot/2.1", "/", 404)] * 3).encode(), now=T); self.assertEqual(self.l.result("m", S, T), [{"name": "Googlebot", "real": 0, "fake": 0, "unchecked": 3, "wasted": 3}])
 
+    def test_a_weekly_report_holds_the_week_that_ended_on_sunday(self):
+        """Monday 21 to Sunday 27 December 2026, by hand: 3 + 4 = 7 visits; the Sunday before and the Monday after are not in it."""
+        run = self.q.db.execute; run("delete from qy_visit"); tue = 1798761600 - 3 * Q.DAY + 3600                # Tuesday, 29 December 2026
+        for day, n in (("2026-12-20", 50), ("2026-12-21", 3), ("2026-12-27", 4), ("2026-12-28", 60)): run("insert into qy_visit values('m',?,?,'/','search','phone',?,?)", (S, day, n, n))
+        self.assertEqual(self.go("sheet", name="x", note="", parts=["visits"], monthly=True, weekly=True), "not_complete"); self.assertEqual(self.go("sheet", name="Week", note="", parts=["visits"], monthly=False, weekly=True), "accepted"); x = next(x for x in self.q.write.sheets("m") if x["name"] == "Week"); self.assertEqual((x["monthly"], x["weekly"]), (False, True))
+        self.assertEqual(len(self.q.write.week("m", tue)), 1); self.assertEqual(self.q.write.week("m", tue + 4 * Q.DAY), [], "once for a week"); self.assertEqual(self.q.write.month("m", tue + 4 * Q.DAY) and [d for d in self.q.draft_cards("m", 9) if d["name"] == "Week" and d["month"] == "2026-12"], [], "not every month too")
+        d = next(x for x in self.q.draft_cards("m", 9) if x["name"] == "Week"); self.assertEqual((d["month"], d["figs"][S]["visits"], d["figs"][S]["pages"]), ("2026-12-27", 7, [["/", 7]])); self.assertEqual(len(self.q.write.week("m", tue + 6 * Q.DAY)), 1)
+        self.assertEqual(Q.span("2028-02"), ("2028-02-01", "2028-02-29")); self.assertEqual(Q.span("2027-01-03"), ("2026-12-28", "2027-01-03"))
+
     def test_a_monthly_report_holds_the_month_that_ended_and_never_changes(self):
         """December 2026, by hand: search 7 + 4, social 5 = 16 visits; /rye 11, / 5; one visit on 30 November and nine on 1 January are not in it."""
         run = self.q.db.execute; run("delete from qy_visit"); run("delete from qy_word"); run("delete from qy_place"); run("delete from qy_run")

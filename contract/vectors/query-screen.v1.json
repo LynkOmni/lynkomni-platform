@@ -241,7 +241,8 @@
        "news",
        "visits"
       ],
-      "monthly": true
+      "monthly": true,
+      "weekly": false
      }
     ],
     "marks": [
@@ -272,7 +273,8 @@
      "zone": "",
      "lang": "",
      "limits": {},
-     "copy": false
+     "copy": false,
+     "deep": null
     },
     "rules": [
      {
@@ -2283,6 +2285,7 @@
         "n": 2
        }
       ],
+      "own": [],
       "look": [
        {
         "id": 1,
@@ -2606,7 +2609,8 @@
        "news",
        "visits"
       ],
-      "monthly": true
+      "monthly": true,
+      "weekly": false
      }
     ],
     "marks": [
@@ -2637,7 +2641,8 @@
      "zone": "",
      "lang": "",
      "limits": {},
-     "copy": false
+     "copy": false,
+     "deep": null
     },
     "rules": [
      {
@@ -4153,6 +4158,7 @@
         "n": 2
        }
       ],
+      "own": [],
       "look": []
      }
     },
@@ -4310,7 +4316,8 @@
      "zone": "",
      "lang": "",
      "limits": {},
-     "copy": false
+     "copy": false,
+     "deep": null
     },
     "rules": [],
     "apart": [],
@@ -4431,6 +4438,7 @@
       "by": [],
       "rivals": [],
       "cited": [],
+      "own": [],
       "look": []
      }
     },

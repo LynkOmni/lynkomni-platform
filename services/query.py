@@ -222,6 +222,13 @@ def door(host, now, resolve=socket.getaddrinfo, connect=socket.create_connection
     return out
 
 
+def span(key):
+    """First and last day of a month (2026-12), or of the week that ends on a day (2026-12-27)."""
+    import datetime as dt
+    if len(key) == 10: d = dt.date.fromisoformat(key); return (d - dt.timedelta(days=6)).isoformat(), key
+    d = dt.date.fromisoformat(key + "-01"); return d.isoformat(), ((d + dt.timedelta(days=32)).replace(day=1) - dt.timedelta(days=1)).isoformat()
+
+
 class QueryCloud:
     """Websites, whose turn it is, and what waits. visit: how a page is fetched (tests hand in their own)."""
 
@@ -554,9 +561,10 @@ class QueryCloud:
         return {"lands": [list(r) for r in q("country")], "tongues": [[v, n, v in have if have else None] for v, n in q("language")]}
 
     def did_month(s, owner, site, month):
-        """The same for one month as it ended, for its report."""
-        least = REG["privacy"]["min_group"]; q = lambda sql, *a: s.db.execute(sql, (owner, site, month, *a)).fetchall(); of = "where owner=? and site=? and substr(day,1,7)=?"
-        return {**s._lands(owner, site, month + "-01", month + "-31"), "month": {}, "camps": [[w, n, None] for w, n in q(f"select link, sum(n) from qy_camp {of} group by link having sum(n)>=? order by 2 desc, 1 limit 50", least)],
+        """The same for one month, or one week named by its last day, as it ended, for its report."""
+        a, b = span(month)
+        least = REG["privacy"]["min_group"]; q = lambda sql, *x: s.db.execute(sql, (owner, site, a, b, *x)).fetchall(); of = "where owner=? and site=? and day between ? and ?"
+        return {**s._lands(owner, site, a, b), "month": {}, "camps": [[w, n, None] for w, n in q(f"select link, sum(n) from qy_camp {of} group by link having sum(n)>=? order by 2 desc, 1 limit 50", least)],
                 "acts": [[k, n, None, [list(r) for r in q(f"select page, sum(n) from qy_done {of} and kind=? group by page having sum(n)>=? order by 2 desc, 1 limit 5", k, least)]] for k, n in q(f"select kind, sum(n) from qy_done {of} group by kind order by 2 desc, 1")]}
 
     def found(s, key, origin, agent, body, now=None):
@@ -720,7 +728,7 @@ class QueryAutomations:
             if every == "ask" or s.q.check.scope(subject, x)["day"] is not None or (every == "month" and s.q.db.execute("select 1 from qy_run where owner=? and site=? and began>?", (subject, x, _now(now) - REG["scope"]["month_days"] * DAY + 3600)).fetchone()): continue
             try: s.q.check.start(subject, "owner", x, now); n += 1
             except ValueError: break                           # the month's pages are used
-        return {"waiting": n} if n else None
+        l = s.q.write.week(subject, now); return {"waiting": n, **({"drafts": l} if l else {})} if n or l else None
 
     def page_moved(s, subject, payload, now=None):
         old, new = payload.get("from"), payload.get("to")
