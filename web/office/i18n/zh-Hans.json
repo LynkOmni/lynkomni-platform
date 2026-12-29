@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "c59e95751df86c17391a6f9b69d6941e5d2336b026c875f330a4175abbe85c33",
+ "source_sha256": "9f63f74181d717d141de7069979b2da7973f1ce40a6fbbb0baa4cb3eeaddc82d",
  "texts": {
   "acl_accounts_added": "已添加 {n} 个账户。",
   "acl_accounts_how": "按需添加任意数量的账户：每行输入一个、添加行，或从电子表格粘贴。",
@@ -4207,6 +4207,7 @@
   "dp_x_day_used_up": "今天的调用已用完。将在 UTC 午夜重新开始。",
   "dp_x_key_ended": "密钥已结束。请新建一个。",
   "dp_x_key_stopped": "密钥已停止。请新建一个。",
+  "dp_x_maintenance": "我们正在处理。您保存的内容不会丢失。",
   "dp_x_never_changes": "这类记录创建后绝不更改。请新建一条来更正它。",
   "dp_x_never_here": "此操作绝不通过 API 进行。由本人在 LynkOmni 中完成。",
   "dp_x_no_consent": "商家未允许此操作。请让商家在“已连接的应用”中同意。",

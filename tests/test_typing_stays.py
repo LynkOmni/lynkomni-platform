@@ -14,7 +14,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DIST = os.path.join(ROOT, "web", "emulators", "dist")
 BOXES = ("input[data-in]:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]):not([disabled]):not([readonly]),"
          " textarea[data-in]:not([disabled])")
-QUARTER = {"17": 0, "18": 1, "19": 2, "20": 3}.get(os.environ.get("LAYOUT_SHARD", "").split("/")[0])
+QUARTER = {"48": 0, "49": 1, "50": 2, "51": 3}.get(os.environ.get("LAYOUT_SHARD", "").split("/")[0])
 SHARED_OUT = ("lynkomni-owner-web.html",)   # pages whose screens are shared out over the four parts, not the page as a whole
 VISIBLE = "e => e.filter((x) => x.offsetParent && x.id && !x.closest('#panel')).map((x) => x.id)"
 

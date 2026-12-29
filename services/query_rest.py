@@ -13,7 +13,6 @@ import json
 
 from services import query as Q
 
-SERVICE = "lynkquery"
 R = Q.REG["rest"]
 
 

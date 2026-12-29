@@ -478,4 +478,4 @@ export function ownDeskFile(L: OhvLook, st: OhvState, id: string, file: { name: 
   st.files.set(id, file.blob); st.read = st.D.find(st.open)!.messages.length; st.msg = null; return true;
 }
 function ohvFile(name: string, text: string): void { ohvKeep(name, new Blob([text], { type: "application/json" })); }
-function ohvKeep(name: string, b: Blob): void { const u = URL.createObjectURL(b), a = document.createElement("a"); a.href = u; a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(u), 1000); }
+function ohvKeep(name: string, b: Blob): void { const u = URL.createObjectURL(new Blob([b], { type: "application/octet-stream" })), a = document.createElement("a"); a.href = u; a.download = name; a.click(); /* a file somebody sent is only ever saved, never opened as a page */ setTimeout(() => URL.revokeObjectURL(u), 1000); }

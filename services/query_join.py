@@ -12,6 +12,7 @@ import os
 import types
 
 from services import query as Q
+from services.switches import HOME
 
 ROLES = {"owner": "owner", "manager": "manager", "staff": "staff", "accountant": "viewer", "auditor": "viewer"}        # an accountant and an auditor read, and change nothing
 
@@ -23,16 +24,19 @@ def _names():
 
 class QueryJoin:
     def __init__(s, platform, visit=Q.fetch):
-        from services import query_api, query_market, query_near, query_partners, query_rest
+        from services import query_api, query_market, query_near, query_partners
         s.p = platform; s.q = platform.query = Q.QueryCloud(platform, visit)
-        s.q.rest.page = lambda country, minute: platform.switches.page(query_rest.SERVICE, country, minute) if getattr(platform, "switches", None) else None          # SWITCHES: core/switches.py, once the platform holds it
-        s.q.rest.country = lambda owner: platform.c.profile(owner)["country"]
+        s.q.rest.page = s._switch                         # SWITCHES (services/switches.py): LynkQuery's own switch or the master, as every server meets it
+        s.q.rest.country = platform.developers._land      # the same country the front door of every API goes by
         s.q.near.places = query_near.MapDoor(platform.map_cloud)
         if getattr(platform, "rian_model", None): s.q.write.writer = query_partners.RianWriter(platform.rian_model, _names())          # LynkRian on LynkOmni's own server, once it runs
         s.q.shop.shop = query_market.MarketDoor(platform.market)
         s.q.site.others = lambda owner, me: any(r in ("owner", "manager") and s.q.site.whose(owner, n) != s.q.site.whose(owner, me) for n, r in s.team(owner))
         s.automations = Q.register(platform.flow, platform, s.q)
         s.permissions = query_api.register(platform)
+
+    def _switch(s, country, minute):
+        l = s.p.switches.public(country, minute * 60); return l.get(HOME.get("lynkquery", "")) or l.get("everything")
 
     # ---- people
     def _name(s, person):

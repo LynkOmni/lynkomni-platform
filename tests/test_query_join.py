@@ -11,7 +11,7 @@ from unittest import mock
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 from core import api_fields as F, developers as D  # noqa: E402
-from services import billing, flow, query as Q, query_api as QA, query_join as J  # noqa: E402
+from services import billing, flow, query as Q, query_api as QA, query_join as J, switches as SV  # noqa: E402
 from tests.test_query_screen import web  # noqa: E402
 
 T, S, AT = 1798156800, "bakery.example", (-1_950_000, 30_060_000)
@@ -21,7 +21,7 @@ def lines():
     """LynkQuery's lines of the registers, until Lynk Build M puts them there: [(register, what joins it)]."""
     a = billing.APPROVED_PLANS["lynkquery"]
     return [(billing.FAMILIES, {"lynkquery": ("LynkOmni Search Research", a["name"], billing.MT, a["prices"], "growth", False)}), (billing.SERVICES, {"lynkquery": billing.MT}), (flow.REGISTER, {x["id"]: x for x in Q.REG["automations"]}),
-            (D.APIS, {"query": QA.MINE["row"]}), *((F.F[k], v) for k, v in QA.MINE["fields"].items())]
+            (D.APIS, {"query": QA.MINE["row"]}), (SV.HOME, {"lynkquery": "query"}), *((F.F[k], v) for k, v in QA.MINE["fields"].items())]
 
 
 def person(p, who, name, user):

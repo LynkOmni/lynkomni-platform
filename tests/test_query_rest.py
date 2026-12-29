@@ -3,7 +3,6 @@ import json
 import unittest
 from unittest import mock
 
-from core import developers as D
 from core.switches import RULES, Switches
 from services import query as Q, query_public as P
 from tests.test_query import platform
@@ -19,11 +18,14 @@ def switches(): return Switches({"lena": "status_lead", "omar": "owner", "eng": 
 
 
 def turn(sw, to, t, minutes=120, what="lynkquery", countries=None):
-    r = sw.switch({"by": "lena", "second": "omar", "what": what, "to": to, "why": "New storage", "minutes": minutes, "countries": countries}, t // 60); assert r["ok"], r
+    """One person asks, a second agrees."""
+    at = t if hasattr(sw, "public") else t // 60; r = sw.switch({"by": "lena", "what": what, "to": to, "why": "New storage", "minutes": minutes, "countries": countries}, at); assert r["ok"], r
+    r = sw.answer(what, "omar", True, at); assert r["ok"], r
 
 
 def back(sw, t, what="lynkquery"):
-    for step in ("staff", "country", "everyone"): r = sw.open(what, "eng", step, t // 60, True, "RW"); assert r["ok"], r
+    for step in ("staff", "country", "everyone"):
+        r = sw.open(what, "eng", step, True, "RW", t) if hasattr(sw, "public") else sw.open(what, "eng", step, t // 60, True, "RW"); assert r["ok"], r
 
 
 class Rest(unittest.TestCase):
@@ -92,25 +94,26 @@ class Rest(unittest.TestCase):
 
 class OnThePlatform(Joined):
     def setUp(self):
-        super().setUp(); self.begin(); self.p.switches = self.sw = switches()
+        super().setUp(); self.begin(); self.sw = self.p.switches
+        for who, role in (("omar", "owner"), ("lena", "status_lead"), ("eng", "engineer_on_call")): self.sw.set_staff(who, role, "omar")
 
     def test_an_automation_waits_and_runs_once_afterwards(self):
         ran = []; f = self.j.q
         with mock.patch.object(type(self.j.automations), "goals", lambda s, m, p, now=None: ran.append(now)):
             h = self.p.flow.handlers["query-goals"]; fn = h[0] if isinstance(h, tuple) else h
             hold = lambda t: f.rest.wait("query-goals", self.m, None, lambda m, p, t: ran.append(t), t)
-            turn(self.sw, "off", T); self.assertIsNone(fn(self.p.flow, self.m, None, T + 60)); self.assertEqual(len(f.rest.jobs), 1); self.assertTrue(hold(T)); self.assertTrue(hold(T + 3600)); self.assertEqual(len(f.rest.jobs), 1, "asked for three times, waits once"); self.assertEqual(ran, []); back(self.sw, T + 7200)
+            turn(self.sw, "off", T, what="query"); self.assertIsNone(fn(self.p.flow, self.m, None, T + 60)); self.assertEqual(len(f.rest.jobs), 1); self.assertTrue(hold(T)); self.assertTrue(hold(T + 3600)); self.assertEqual(len(f.rest.jobs), 1, "asked for three times, waits once"); self.assertEqual(ran, []); back(self.sw, T + 7200, "query")
             self.j.automations.crawl(self.m, None, T + 7200); self.assertEqual(ran, [T + 7200]); self.j.automations.crawl(self.m, None, T + 7260); self.assertEqual(len(ran), 1)
 
     def test_an_app_gets_the_time_to_try_again(self):
-        run = self.p.developers.routes["query:websites.read"]; self.assertTrue(run(self.m, "GET", "/", None)); turn(self.sw, "look", T, 480); now = mock.patch.object(self.j.q.rest, "at", lambda o=None, t=None: {"position": pos[0], "try_again_s": 600})
-        pos = ["look"]
-        with now:
-            self.assertTrue(run(self.m, "GET", "/", None)); w = next(x for x in self.p.developers.routes if x.startswith("query:") and D.is_write(x))
-            for pos[0], scope in (("look", w), ("off", "query:websites.read")):
-                with self.assertRaises(D.ApiError) as e: self.p.developers.routes[scope](self.m, "GET", "/", None)
-                self.assertEqual((e.exception.code, e.exception.status, e.exception.retry_after), ("maintenance", 503, 600)); self.assertIn("Retry-After", e.exception.fix)
+        """Through the front door of every API: reading goes on while LynkQuery can only be looked at, and nothing answers while it is off."""
+        d, scopes, n = self.p.developers, ["query:websites.read", "query:words.write"], [0]; d.gate = lambda *a: None; self.p.account.ways.step_up_valid = lambda *a, **k: True
+        self.p.billing.set_plan("dev", "lynkdev", "enterprise"); self.p.billing.set_plan(self.m, "lynkquery", "pro"); app = d.create_app("dev", "Books", scopes, now=T); d.allow(self.m, app, scopes, "ama", now=T); key = d.new_key(app, "dev", "live", token="x", now=T)["key"]
+        def ask(scope, method="GET", body=None):
+            n[0] += 1; a, r = scope.split(":"); r = d.call(key, scope, self.m, method, f"/v1/{a}/{r.rsplit('.', 1)[0]}", body, f"k{n[0]}" if method != "GET" else None, now=T + 600); return r["status"], r["headers"].get("Retry-After")
+        word = {"website": S if S in self.j.q.sites(self.m) else self.j.q.sites(self.m)[0], "word": "rye bread"}; self.assertEqual((ask(scopes[0])[0], ask(scopes[1], "POST", word)[0]), (200, 200))
+        turn(self.sw, "look", T, what="query"); self.assertEqual((ask(scopes[0])[0], ask(scopes[1], "POST", word)), (200, (503, "6600")), "10 of 120 minutes have passed"); turn(self.sw, "off", T, what="query"); self.assertEqual(ask(scopes[0]), (503, "6600"))
 
-    def test_everything_off_counts_too_and_the_platform_without_switches_goes_on(self):
-        self.assertIsNone(self.j.q.rest.at(self.m, T)); turn(self.sw, "off", T, what="everything"); self.assertEqual(self.j.q.rest.at(self.m, T)["position"], "off"); self.assertEqual(self.page("ama")["state"], "rest"); del self.p.switches; self.assertIsNone(self.j.q.rest.at(self.m, T))
-        self.assertEqual(self.page("ama")["state"], "ok"); self.assertEqual(RULES["page"]["status"], 503)
+    def test_everything_off_counts_too_and_only_where_it_is_said(self):
+        at = lambda: (self.j.q.rest.at(self.m, T) or {}).get("position"); self.assertIsNone(at()); turn(self.sw, "look", T, what="query"); self.assertEqual((at(), self.page("ama")["state"]), ("look", self.page("ama")["state"])); turn(self.sw, "off", T, what="everything"); self.assertEqual((at(), self.page("ama")["state"]), ("off", "rest"))
+        back(self.sw, T, "everything"); self.assertEqual(at(), "look"); back(self.sw, T, "query"); self.assertIsNone(at()); turn(self.sw, "off", T, what="query", countries=["RW"]); self.assertIsNone(at(), "this business is in another country"); self.assertEqual((self.page("ama")["state"], RULES["page"]["status"]), ("ok", 503))

@@ -166,6 +166,7 @@ class Stream:
         try:
             if u.scheme == "rtsps":
                 ctx = ssl.create_default_context()
+                ctx.minimum_version = ssl.TLSVersion.TLSv1_2
                 ctx.check_hostname, ctx.verify_mode = False, ssl.CERT_NONE
                 self.s = ctx.wrap_socket(self.s)
             _, sdp = self._say("DESCRIBE", url, Accept="application/sdp", **self.ALSO)

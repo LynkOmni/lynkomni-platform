@@ -101,8 +101,8 @@ export interface GateHooks { t: T; icon: Icon; device: string; online: () => boo
   onLock?: () => void }
 /** Who is signed in on a shared staff device, with Lock beside the name. Every screen that opened with a staff PIN shows it, so the
  *  person can lock the device the moment they step away (owner, 2026-11-25); the act is "gate:lock". */
-export function staffWhoRow(name: string, role: string, t: (k: string) => string, icon: (id: string) => string): string {
-  return `<div class="dk-whorow"><span>${icon("ui-user")}<span>${esc(name)} · ${esc(t(`role_${role}`))}</span></span><button type="button" class="dk-link" data-act="gate:lock">${icon("ui-lock")}<span>${esc(t("dk_lock"))}</span></button></div>`;
+export function staffWhoRow(name: string, role: string, t: (k: string) => string, icon: (id: string) => string, /** A small button of the open screen that has no room elsewhere, such as the sale's menu. */ more = ""): string {
+  return `<div class="dk-whorow"><span>${icon("ui-user")}<span>${esc(name)} · ${esc(t(`role_${role}`))}</span></span>${more}<button type="button" class="dk-link" data-act="gate:lock">${icon("ui-lock")}<span>${esc(t("dk_lock"))}</span></button></div>`;
 }
 /** Whose PIN the lock asks for, as one button that picks another person (owner, 2026-11-26: a lock screen always fits its
  *  screen, so the name and "Not you? Change" share one line). Screen readers hear the name and "Not you? Change". */

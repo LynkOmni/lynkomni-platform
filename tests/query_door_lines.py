@@ -63,7 +63,7 @@ def main():
             out = {"done": at(*x["args"]) is None}
         elif "switch" in x:                    # LynkOmni's own switch (core/switches.py): "look", "off", or "on" again
             if x["switch"] == "on": sw.now.pop("lynkquery", None)
-            else: r = sw.switch({"by": "lena", "second": "omar", "what": "lynkquery", "to": x["switch"], "why": "New storage", "minutes": 60}, now[0] // 60); assert r["ok"], r
+            else: sw.switch({"by": "lena", "what": "lynkquery", "to": x["switch"], "why": "New storage", "minutes": 60}, now[0] // 60); r = sw.answer("lynkquery", "omar", True, now[0] // 60); assert r["ok"], r
             out = {}
         elif "sql" in x: q.db.execute(x["sql"]); q.db.commit(); out = {}
         elif "line" in x: extra["line"] = x["line"]; out = {}

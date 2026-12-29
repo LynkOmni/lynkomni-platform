@@ -134,6 +134,27 @@ class QueryKeep:
         v = json.dumps(work(), ensure_ascii=False); s.db.execute("insert or replace into qy_known values(?,?,?,?,?)", (owner, site, what, day, v)); s.db.commit()
         return json.loads(v)
 
+    def label_visits(s, owner, site, today):
+        """{label: visits from search for its words}: the last 28 days whose figures are read beside the 28 before, and whole months. Always
+        the words that carry the label now, on both sides; a stretch with a day that was not read says nothing (None), never less."""
+        if not s.db.execute("select 1 from qy_tag where owner=? and site=?", (owner, site)).fetchone(): return {}
+        return s.known(owner, site, "labels", today, lambda: s._label_visits(owner, site, today))
+
+    def _label_visits(s, owner, site, today):
+        end = s.q.google.until(owner, site, today); a, b = s.db.execute("select min(day), max(day) from qy_place where owner=? and site=? and clicks is not null", (owner, site)).fetchone()
+        if end is None or not a: return {}
+        read, d = {x for x, in s.db.execute("select day from qy_gday where owner=? and site=?", (owner, site))}, dt.date.fromisoformat
+        whole = lambda f, t: all((f + dt.timedelta(days=i)).isoformat() in read for i in range((t - f).days + 1)) if read else a <= f.isoformat() and t.isoformat() <= max(b, (d(end) - dt.timedelta(days=1)).isoformat())
+        last = d(end) - dt.timedelta(days=1); spans = {"now": (last - dt.timedelta(days=27), last), "before": (last - dt.timedelta(days=55), last - dt.timedelta(days=28))}; m = d(end).replace(day=1)
+        for _ in range(REG["see"]["label_months"]): t = m - dt.timedelta(days=1); m = t.replace(day=1); spans[m.isoformat()[:7]] = (m, t)
+        spans = {k: (f.isoformat(), t.isoformat()) for k, (f, t) in spans.items() if whole(f, t)}; out = {t: {"now": None, "before": None, "months": []} for t, in s.db.execute("select distinct tag from qy_tag where owner=? and site=?", (owner, site))}
+        for k in sorted(spans):
+            got = dict(s.db.execute("select g.tag, sum(p.clicks) from qy_tag g join qy_place p on p.owner=g.owner and p.site=g.site and p.word=g.word where g.owner=? and g.site=? and p.day between ? and ? group by g.tag", (owner, site, *spans[k])))
+            for t, x in out.items():
+                if k in ("now", "before"): x[k] = got.get(t) or 0
+                else: x["months"].append([k, got.get(t) or 0])
+        return out
+
     def anew(s, owner, site): s.db.execute("delete from qy_known where owner=? and site=?", (owner, site))
 
     def _one(s, owner, kind, d, at):
@@ -188,10 +209,10 @@ class QueryKeep:
         site, w, tag = s._own(owner, d["site"]), norm(d["word"]), " ".join(d["tag"].split())
         if not tag or len(tag) > REG["hard"]["tag_letters"]: raise Refused("not_complete")
         if not s.db.execute("select 1 from qy_word where owner=? and site=? and word=?", (owner, site, w)).fetchone(): raise Refused("not_found")
-        if not d["on"]: s.db.execute("delete from qy_tag where owner=? and site=? and word=? and tag=?", (owner, site, w, tag)); return site
+        if not d["on"]: s.db.execute("delete from qy_tag where owner=? and site=? and word=? and tag=?", (owner, site, w, tag)); s.anew(owner, site); return site
         have = {t for t, in s.db.execute("select distinct tag from qy_tag where owner=? and site=?", (owner, site))}
         if len(have | {tag}) > REG["hard"]["tags_most"]: raise Refused("plan_limit")
-        s.db.execute("insert or ignore into qy_tag values(?,?,?,?)", (owner, site, w, tag))
+        s.db.execute("insert or ignore into qy_tag values(?,?,?,?)", (owner, site, w, tag)); s.anew(owner, site)
         return site
 
     def _limit(s, owner, d, at, now):

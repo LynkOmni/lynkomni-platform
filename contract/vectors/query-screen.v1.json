@@ -1667,6 +1667,13 @@
       "visits": null
      }
     ],
+    "label_visits": {
+     "Breakfast": {
+      "now": 0,
+      "before": null,
+      "months": []
+     }
+    },
     "open": null,
     "link_facts": [],
     "ai": {
@@ -3046,6 +3053,13 @@
       "visits": null
      }
     ],
+    "label_visits": {
+     "Breakfast": {
+      "now": 0,
+      "before": null,
+      "months": []
+     }
+    },
     "open": null,
     "link_facts": [],
     "ai": {
@@ -3254,6 +3268,7 @@
     "rising": [],
     "inside": [],
     "own_changes": [],
+    "label_visits": {},
     "open": null,
     "link_facts": [],
     "ai": {

@@ -72,6 +72,23 @@ class Google(unittest.TestCase):
         for _ in range(2): self.g.step("m", T + 30 * Q.DAY)
         self.assertEqual(V.drops(self.q, "m", S, T + 30 * Q.DAY, 5)[1], 0); self.assertEqual(self.g.until("m", S, day(-30)), day(-29))
 
+    def test_what_a_label_brings_from_search(self):
+        """Worked out by hand: rye bread brings 3 a day now and 2 before, bread kigali 1, cakes 50."""
+        self.on(); K = self.q.keep
+        for w in ("rye bread", "bread kigali", "cakes"): self.db("insert into qy_word values('m',?,?,?)", (S, w, T))
+        self.db("delete from qy_place"); n = 240
+        for i in range(1, n + 1):
+            self.db("insert into qy_gday values('m',?,?)", (S, day(i)))
+            for w, c in (("rye bread", 3 if i <= 28 else 2), ("bread kigali", 1), ("cakes", 50)): self.db("insert into qy_place values('m',?,?,'phone',?,10,100,?)", (S, w, day(i), c))
+        self.db("update qy_google set last=?", (day(1),)); i = [0]
+        def tag(w, l, on=True):
+            i[0] += 1; r = K.apply("m", "Ama", "owner", "phone", [{"seq": i[0], "at": T, "kind": "tag", "data": {"site": S, "word": w, "tag": l, "on": on}}], T)[0]; self.assertEqual(r["state"], "accepted", r)
+        today = day(0); self.assertEqual(K.label_visits("m", S, today), {}); tag("rye bread", "Loaves"); tag("bread kigali", "Loaves"); tag("cakes", "Sweet"); r = K.label_visits("m", S, today)
+        self.assertEqual([(r[k]["now"], r[k]["before"]) for k in ("Loaves", "Sweet")], [(28 * 4, 28 * 3), (28 * 50, 28 * 50)])
+        import calendar; months = r["Sweet"]["months"]; self.assertEqual(len(months), 6); self.assertEqual(months, [[m, 50 * calendar.monthrange(int(m[:4]), int(m[5:]))[1]] for m, _ in months]); self.assertLess(months[-1][0], today[:7], "the month under way is not a month yet")
+        self.db("delete from qy_gday where day=?", (day(40),)); K.anew("m", S); r = K.label_visits("m", S, today); self.assertEqual((r["Loaves"]["now"], r["Loaves"]["before"]), (112, None), "a day that was not read: nothing is said, never less"); self.assertNotIn(day(40)[:7], [m for m, _ in r["Loaves"]["months"]])
+        tag("bread kigali", "Loaves", False); self.assertEqual(K.label_visits("m", S, today)["Loaves"]["now"], 84, "always the words that carry the label now")
+
     def test_ending_it_takes_everything_that_came_through_it(self):
         self.on(); self.g.step("m", T); self.q.end_google("m", S, "owner")
         self.assertEqual([self.one(f"select count(*) from {t}") for t in ("qy_place", "qy_shown", "qy_google", "qy_gday")], [0] * 4); self.assertEqual(self.g.state("m", S), "off"); self.src.asked = []; self.assertEqual((self.g.step("m", T), self.src.asked), (({}, []), []))

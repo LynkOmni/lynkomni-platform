@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "c59e95751df86c17391a6f9b69d6941e5d2336b026c875f330a4175abbe85c33",
+ "source_sha256": "9f63f74181d717d141de7069979b2da7973f1ce40a6fbbb0baa4cb3eeaddc82d",
  "texts": {
   "acl_accounts_added": "{n} számla hozzáadva.",
   "acl_accounts_how": "Adjon hozzá annyi számlát, amennyi kell: mindegyiket írja külön sorba, adjon hozzá sorokat, vagy illessze be őket táblázatkezelőből.",
@@ -4207,6 +4207,7 @@
   "dp_x_day_used_up": "A mai hívások elfogytak. UTC szerint éjfélkor újraindulnak.",
   "dp_x_key_ended": "A kulcs lejárt. Készítsen újat.",
   "dp_x_key_stopped": "A kulcsot leállították. Készítsen újat.",
+  "dp_x_maintenance": "Dolgozunk rajta. Semmi sem vész el abból, amit elmentett.",
   "dp_x_never_changes": "Az ilyen bejegyzés létrehozása után soha nem változik. Készítsen újat, amely kijavítja.",
   "dp_x_never_here": "Ez soha nem történik API-n keresztül. A személy maga végzi el a LynkOmni alkalmazásban.",
   "dp_x_no_consent": "A vállalkozás ezt nem engedte. Kérje meg, hogy mondjon igent a Csatlakoztatott alkalmazásoknál.",

@@ -3249,6 +3249,7 @@
   "limit_most": 50
  },
  "see": {
+  "label_months": 6,
   "notes_most": 500,
   "note_letters": 120,
   "tone_most": 100,
