@@ -3821,7 +3821,7 @@
    "lock_screen": "neutral",
    "actions": [],
    "build_section": 7,
-   "note": "LynkCart: a subscription's next payment, a few days before, or why it is held"
+   "note": "LynkCart: a subscription's next payment, a few days before, or why it is held, or when free days without a way to pay end by themselves"
   },
   {
    "id": "safe_check",

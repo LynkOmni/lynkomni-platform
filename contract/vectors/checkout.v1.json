@@ -24053,6 +24053,33 @@ null,
 {
 "in": [
 20834,
+0,
+"year",
+0
+],
+"out": 20834
+},
+{
+"in": [
+20834,
+0,
+"year",
+1
+],
+"out": 21199
+},
+{
+"in": [
+20834,
+0,
+"year",
+12
+],
+"out": 25217
+},
+{
+"in": [
+20834,
 14,
 "week",
 0
@@ -24130,6 +24157,383 @@ null,
 12
 ],
 "out": 21213
+},
+{
+"in": [
+20834,
+14,
+"year",
+0
+],
+"out": 20848
+},
+{
+"in": [
+20834,
+14,
+"year",
+1
+],
+"out": 21213
+},
+{
+"in": [
+20834,
+14,
+"year",
+12
+],
+"out": 25231
+}
+],
+"cart_plan_other": [
+{
+"in": [
+"month",
+1000,
+{
+"every": "month",
+"amount": 9000,
+"most": 9000
+}
+],
+"out": "every"
+},
+{
+"in": [
+"month",
+1000,
+{
+"every": "month",
+"amount": 9001,
+"most": 9000
+}
+],
+"out": "every"
+},
+{
+"in": [
+"month",
+1000,
+{
+"every": "year",
+"amount": 9000,
+"most": 9000
+}
+],
+"out": null
+},
+{
+"in": [
+"month",
+1000,
+{
+"every": "year",
+"amount": 9001,
+"most": 9000
+}
+],
+"out": "over_most"
+},
+{
+"in": [
+"month",
+1000,
+{
+"every": "week",
+"amount": 9000,
+"most": 9000
+}
+],
+"out": "every"
+},
+{
+"in": [
+"month",
+1000,
+{
+"every": "week",
+"amount": 9001,
+"most": 9000
+}
+],
+"out": "every"
+},
+{
+"in": [
+"year",
+1000,
+{
+"every": "month",
+"amount": 9000,
+"most": 9000
+}
+],
+"out": null
+},
+{
+"in": [
+"year",
+1000,
+{
+"every": "month",
+"amount": 9001,
+"most": 9000
+}
+],
+"out": "over_most"
+},
+{
+"in": [
+"year",
+1000,
+{
+"every": "year",
+"amount": 9000,
+"most": 9000
+}
+],
+"out": "every"
+},
+{
+"in": [
+"year",
+1000,
+{
+"every": "year",
+"amount": 9001,
+"most": 9000
+}
+],
+"out": "every"
+},
+{
+"in": [
+"year",
+1000,
+{
+"every": "week",
+"amount": 9000,
+"most": 9000
+}
+],
+"out": "every"
+},
+{
+"in": [
+"year",
+1000,
+{
+"every": "week",
+"amount": 9001,
+"most": 9000
+}
+],
+"out": "every"
+},
+{
+"in": [
+"week",
+1000,
+{
+"every": "month",
+"amount": 9000,
+"most": 9000
+}
+],
+"out": "every"
+},
+{
+"in": [
+"week",
+1000,
+{
+"every": "month",
+"amount": 9001,
+"most": 9000
+}
+],
+"out": "every"
+},
+{
+"in": [
+"week",
+1000,
+{
+"every": "year",
+"amount": 9000,
+"most": 9000
+}
+],
+"out": "every"
+},
+{
+"in": [
+"week",
+1000,
+{
+"every": "year",
+"amount": 9001,
+"most": 9000
+}
+],
+"out": "every"
+},
+{
+"in": [
+"week",
+1000,
+{
+"every": "week",
+"amount": 9000,
+"most": 9000
+}
+],
+"out": "every"
+},
+{
+"in": [
+"week",
+1000,
+{
+"every": "week",
+"amount": 9001,
+"most": 9000
+}
+],
+"out": "every"
+}
+],
+"cart_plan_compare": [
+{
+"in": [
+"month",
+1500,
+{
+"every": "year",
+"amount": 15000,
+"most": 15000
+}
+],
+"out": {
+"this": 18000,
+"other": 15000,
+"less": 3000
+}
+},
+{
+"in": [
+"month",
+1500,
+{
+"every": "year",
+"amount": 18000,
+"most": 18000
+}
+],
+"out": {
+"this": 18000,
+"other": 18000,
+"less": 0
+}
+},
+{
+"in": [
+"month",
+1500,
+{
+"every": "year",
+"amount": 19000,
+"most": 19000
+}
+],
+"out": {
+"this": 18000,
+"other": 19000,
+"less": 1000
+}
+}
+],
+"cart_free_due": [
+{
+"in": [
+100,
+96,
+false
+],
+"out": null
+},
+{
+"in": [
+100,
+96,
+true
+],
+"out": null
+},
+{
+"in": [
+100,
+97,
+false
+],
+"out": "tell"
+},
+{
+"in": [
+100,
+97,
+true
+],
+"out": null
+},
+{
+"in": [
+100,
+99,
+false
+],
+"out": "tell"
+},
+{
+"in": [
+100,
+99,
+true
+],
+"out": null
+},
+{
+"in": [
+100,
+100,
+false
+],
+"out": "end"
+},
+{
+"in": [
+100,
+100,
+true
+],
+"out": "end"
+},
+{
+"in": [
+100,
+101,
+false
+],
+"out": "end"
+},
+{
+"in": [
+100,
+101,
+true
+],
+"out": "end"
 }
 ],
 "cart_plan_due": [

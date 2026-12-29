@@ -158,12 +158,39 @@ class InTheCloud(unittest.TestCase):
         self.assertEqual(self.c.make_plan(self.m, "owner", "Tea box", 1000, "month", 0, 1200, T0), {"refused": "plan"}); self.plan(2)
         made = self.c.make_plan(self.m, "owner", "Tea box", 1000, "month", 0, 1200, T0); code = made["code"]; self.assertEqual(self.c.plan_page(code)["most"], 1200)
         self.assertEqual(self.c.join_plan(code, "buyer-one", False, T0), {"refused": "not_agreed"}); a = self.c.join_plan(code, "buyer-one", True, T0)["plan"]; self.c.instruction_answer(a, True, T0)
-        self.assertEqual(self.c.join_plan(code, "buyer-one", True, T0), {"refused": "already_on"})
+        self.assertEqual(self.c.join_plan(code, "buyer-one", True, T0), {"refused": "already_on", "plan": a})
         x = self.c.sold_plans(self.m, T0)[0]; self.assertEqual((x["buyers"], x["next"], x["over"]), (1, int(T0 // D), 0)); self.assertNotIn("buyer-one", json.dumps(x))
         self.c.price_plan(self.m, x["id"], 1300); self.assertEqual(self.c.sold_plans(self.m, T0)[0]["over"], 1)              # 1300 is above the 1200 agreed: held until they agree again
         with self.assertRaises(ValueError): self.c.agree_more("b2", a, 1300)
         self.c.agree_more("buyer-one", a, 1300); self.assertEqual(self.c.sold_plans(self.m, T0)[0]["over"], 0)
         self.c.close_plan(self.m, x["id"]); self.assertIsNone(self.c.plan_page(code)); self.assertEqual(self.c.join_plan(code, "b2", True, T0), {"refused": "ended"})
+
+    def test_a_month_or_a_year_beside_each_other(self):
+        self.plan(2); other = {"every": "year", "amount": 15000, "most": 16000}
+        self.assertEqual(self.c.make_plan(self.m, "owner", "Tea box", 1500, "week", 0, 1500, T0, other=other), {"refused": "every"})
+        code = self.c.make_plan(self.m, "owner", "Tea box", 1500, "month", 0, 1500, T0, other=other)["code"]
+        self.assertEqual(self.c.plan_page(code)["compare"], {"this": 18000, "other": 15000, "less": 3000})             # 12 x 15.00 against 150.00
+        self.assertEqual(self.c.join_plan(code, "b1", True, T0), {"refused": "choose"}); r = self.c.join_plan(code, "b1", True, T0, every="year")
+        self.c.instruction_answer(r["plan"], True, T0); self.assertEqual(self.c.plans_day(self.m, T0)[0]["amount"], 15000); self.assertEqual(K.plan_day(int(T0 // D), 0, "year", 1) - int(T0 // D), 365)
+        i = self.c.sold_plans(self.m, T0)[0]["id"]; self.c.price_plan(self.m, i, 1600); self.assertEqual(self.c.plans[r["plan"]]["amount"], 15000); self.c.price_plan(self.m, i, 15500, "year"); self.assertEqual(self.c.plans[r["plan"]]["amount"], 15500)
+
+    def test_free_days_without_a_way_to_pay_end_by_themselves(self):
+        self.plan(2); self.assertEqual(self.c.make_plan(self.m, "owner", "Tea box", 1000, "month", 0, 1000, T0, no_way=True), {"refused": "trial"})
+        code = self.c.make_plan(self.m, "owner", "Tea box", 1000, "month", 14, 1000, T0, no_way=True)["code"]; day = lambda n: T0 + n * D
+        a, b = (self.c.join_plan(code, who, None, T0)["plan"] for who in ("b1", "b2")); self.assertEqual(self.c.plans[a]["state"], "free"); self.assertEqual(self.c.plans_day(self.m, day(10)), [])
+        self.assertEqual([(x["why"], x["day"]) for x in self.c.plans_day(self.m, day(11))], [("free_ends", int(T0 // D) + 14)] * 2); self.assertEqual(self.c.plans_day(self.m, day(12)), [])
+        self.assertEqual(self.c.go_on("b1", a, False, day(12)), {"refused": "not_agreed"}); self.assertIn("first", self.c.go_on("b1", a, True, day(12))); self.c.instruction_answer(a, True, day(12))
+        self.assertEqual([(x["what"], x["plan"]) for x in self.c.plans_day(self.m, day(14))], [("pay", a)]); self.assertEqual(self.c.plans[b]["state"], "stopped")      # nothing was ever taken from b2
+        self.assertEqual(self.c.go_on("b2", b, True, day(15)), {"refused": "ended"}); self.assertEqual(self.c.plan_page(code, "b2")["trial"], 0)                      # free days once
+        self.assertEqual(self.c.join_plan(code, "b2", None, day(15)), {"refused": "not_agreed"}); self.assertEqual(self.c.join_plan(code, "b2", True, day(15)), {"refused": "free_used"}); self.assertIn("plan", self.c.join_plan(code, "b2", True, day(15), trial=0))
+
+    def test_items_once_and_a_subscription_in_one_go(self):
+        self.plan(2); code = self.c.make_plan(self.m, "owner", "Coffee", 1200, "month", 0, 1200, T0, once=[{"ref": "mill", "name": "Mill", "price": 8900}, {"ref": "cup", "name": "Cup", "price": 450, "qty": 2000}])["code"]
+        self.assertEqual(self.c.plan_page(code)["today"], 9800); r = self.c.join_plan(code, "b1", True, T0)                # 8,900 + 2 x 450
+        with self.assertRaises(ValueError): self.c.instruction_answer(r["plan"], True, T0)                               # nothing begins before today's part is paid
+        pay = self.c.pay(r["today"], 9800, "mobile_money" if "mobile_money" in self.c.ways(r["today"], None, T0)["ways"] else self.c.ways(r["today"], None, T0)["ways"][0], now=T0); self.co.provider_answer(pay["payment"], True, now=T0 + 1)
+        self.c.instruction_answer(r["plan"], True, T0 + 2); self.assertEqual(self.c.plans[r["plan"]]["state"], "on")
+        self.assertEqual(self.c.join_plan(code, "b1", True, T0 + 3), {"refused": "already_on", "plan": r["plan"]}); self.assertEqual(self.c.plan_page(code, "b1")["have"], r["plan"])
 
     def test_the_subscription_automation_tells_then_asks_the_provider(self):
         self.plan(2); r = self.c.start_plan(self.m, "buyer-one", 1000, "week", 0, 1000, "tea-box", T0 - D); self.c.instruction_answer(r["plan"], True, T0 - D)

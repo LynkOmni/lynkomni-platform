@@ -127,7 +127,30 @@ def plan_ok(every, trial_days, amount, most):
 
 def plan_day(start, trial_days, every, n):
     """The day (from 1 January 1970) of the n-th payment; the first comes when the trial ends."""
-    return regular_day(start + trial_days, every, n)
+    return regular_day(start + trial_days, "month", 12 * n) if every == "year" else regular_day(start + trial_days, every, n)
+
+
+def plan_year(every, amount):
+    """What 12 months of it cost, or None where the payments do not fit 12 months exactly (weeks)."""
+    return {"month": 12, "year": 1}.get(every, 0) * whole(amount) or None
+
+
+def plan_other(every, amount, other):
+    """Why the other rhythm a seller offers beside the first cannot be, or None."""
+    if other["every"] == every or plan_year(other["every"], 1) is None or plan_year(every, 1) is None: return "every"
+    return "over_most" if whole(other["amount"]) > whole(other["most"]) else None
+
+
+def plan_compare(every, amount, other):
+    """The same 12 months both ways: {this, other, less}. `less` is what the cheaper one spares, 0 when neither is cheaper."""
+    a, b = plan_year(every, amount), plan_year(other["every"], other["amount"])
+    return {"this": a, "other": b, "less": abs(a - b)}
+
+
+def free_due(end, today, told):
+    """Free days without a way to pay: "tell" once in the last days, "end" on the day they are over, or None."""
+    if today >= end: return "end"
+    return "tell" if not told and end - today <= CART["plan"]["tell_days"] else None
 
 
 def plan_due(day, today, told_amount, amount, most):

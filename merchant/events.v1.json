@@ -1091,7 +1091,7 @@
     "channel",
     "lang"
    ],
-   "note": "The buyer is told of a subscription's next payment, or why it is held. Never a name or a contact."
+   "note": "The buyer is told of a subscription's next payment, why it is held, or when free days without a way to pay end by themselves (free_ends). Never a name or a contact."
   },
   "CartPlanMoved": {
    "written_by": "cloud",
@@ -1099,7 +1099,7 @@
     "plan",
     "state"
    ],
-   "note": "A subscription waits for the buyer's instruction, is on or is stopped."
+   "note": "A subscription is in free days without a way to pay, waits for the buyer's instruction, is on or is stopped."
   },
   "MoveTold": {
    "written_by": "automation",

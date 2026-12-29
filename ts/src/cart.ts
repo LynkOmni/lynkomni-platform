@@ -51,6 +51,14 @@ export function caQuote(amount: number, rate: { num: number; den: number; at: nu
   if (!rate || now < rate.at || now >= rate.at + CART.rate.oldest_hours * 3600 || !caInt(amount)) return null; return { amount: Math.max(1, caHalf(amount, rate.num, rate.den)), until: now + CART.rate.hold_minutes * 60 };
 }
 export const caQuoteOpen = (q: { until: number } | null, now: number): boolean => !!q && now < q.until;
+/** What 12 months cost, or null where the payments do not fit 12 months exactly (weeks). */
+export const caPlanYear = (every: string, amount: number): number | null => (every === "month" ? 12 * amount : every === "year" ? amount : null);
+export interface CaOther { every: string; amount: number; most: number }
+export const caPlanOther = (every: string, amount: number, other: CaOther): "every" | "over_most" | null => (other.every === every || caPlanYear(other.every, 1) === null || caPlanYear(every, amount) === null ? "every" : other.amount > other.most ? "over_most" : null);
+/** The same 12 months both ways; `less` is what the cheaper one spares. */
+export function caPlanCompare(every: string, amount: number, other: CaOther): { this: number; other: number; less: number } { const a = caPlanYear(every, amount)!, b = caPlanYear(other.every, other.amount)!; return { this: a, other: b, less: Math.abs(a - b) }; }
+/** Free days without a way to pay: told once in the last days, over by themselves. */
+export const caFreeDue = (end: number, today: number, told: boolean): "tell" | "end" | null => (today >= end ? "end" : !told && end - today <= CART.plan.tell_days ? "tell" : null);
 export const caPlanOk = (every: string, trial: number, amount: number, most: number): "every" | "trial" | "over_most" | null => (!(CART.plan.every as readonly string[]).includes(every) ? "every" : !caInt(trial, 0) || trial > CART.plan.longest_trial_days ? "trial" : amount > most ? "over_most" : null);
 export function caPlanDue(day: number, today: number, told: number | null, amount: number, most: number): "tell" | "pay" | "hold" | "missed" | null {
   if (today < day) return day - today <= CART.plan.tell_days && told === null ? "tell" : null; if (today > day) return "missed"; return amount > most || told === null || amount > told ? "hold" : "pay";

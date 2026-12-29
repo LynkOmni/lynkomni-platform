@@ -243,24 +243,42 @@ class Cart:
         if x: x["most_paid"], x["last_used"] = max(x["most_paid"], p["amount"]), t
 
     # ---- subscriptions
-    def make_plan(s, m, by, what, amount, every, trial_days, most, now=None):
-        """What a seller offers: a page any buyer opens with its link. `what` is the seller's own words."""
-        why = K.plan_ok(every, trial_days, amount, most)
+    def make_plan(s, m, by, what, amount, every, trial_days, most, now=None, other=None, no_way=False, once=()):
+        """What a seller offers: a page any buyer opens with its link. `what` is the seller's own words. `other`: the same subscription in another
+        rhythm {every, amount, most}; `no_way`: the free days start without a way to pay; `once`: items paid once, on the first day."""
+        why = K.plan_ok(every, trial_days, amount, most) or (K.plan_other(every, amount, other) if other else None) or ("trial" if no_way and not trial_days else None)
+        once = [{"ref": str(x["ref"]), "name": str(x["name"]).strip()[:120], "price": C.whole(x["price"]), "qty": C.whole(x.get("qty", 1000)), "tax_bp": C.whole(x.get("tax_bp", 0), 0)} for x in once]
+        if len(once) > K.CART["plan"]["once_most"] or any(not x["price"] or not x["qty"] for x in once): why = why or "once"
         if why: return {"refused": why}
         if not s._has(m, "recurring"): return {"refused": "plan"}
-        code = secrets.token_urlsafe(24); s.sold[lookup_digest(code)] = {"id": uuid7(), "merchant": m, "by": by, "what": str(what).strip()[:120], "amount": amount, "every": every, "trial": trial_days, "most": most, "currency": s.co._biz(m)["currency"], "open": True}
+        code = secrets.token_urlsafe(24); s.sold[lookup_digest(code)] = {"id": uuid7(), "merchant": m, "by": by, "what": str(what).strip()[:120], "amount": amount, "every": every, "trial": trial_days, "most": most, "currency": s.co._biz(m)["currency"], "open": True, "other": {k: other[k] for k in ("every", "amount", "most")} if other else None, "no_way": bool(no_way), "once": once}
         return {"code": code, "url": f"https://pay.lynkomni.com{C.RULES['link']['path']}#{code}"}
 
-    def plan_page(s, code):
-        x = s.sold.get(lookup_digest(code)); return {k: x[k] for k in ("what", "amount", "every", "trial", "most", "currency")} if x and x["open"] else None
+    def _have(s, x, buyer): return next((i for i, p in s.plans.items() if p["buyer"] == buyer and p["ref"] == x["id"] and p["state"] != "stopped"), None)
+    def _free(s, x, buyer): return 0 if any(p["buyer"] == buyer and p["ref"] == x["id"] and p["trial"] for p in s.plans.values()) else x["trial"]
 
-    def join_plan(s, code, buyer, agreed, now=None, channel="email", lang="en"):
-        """The buyer's yes to the payments, up to the highest price shown. Without it nothing starts."""
+    def plan_page(s, code, buyer=None):
+        """What the page shows; to a buyer who is known also the subscription they have, and no free days a second time."""
+        x = s.sold.get(lookup_digest(code)); have = s._have(x, buyer) if x and buyer else None
+        if not x or not (x["open"] or have): return None
+        return {**{k: x[k] for k in ("what", "amount", "every", "most", "currency", "other", "no_way", "once")}, "trial": s._free(x, buyer) if buyer else x["trial"], "have": have, "today": K.summary(x["once"], True)["total"] if x["once"] else 0, "compare": K.plan_compare(x["every"], x["amount"], x["other"]) if x["other"] else None}
+
+
+    def join_plan(s, code, buyer, agreed, now=None, channel="email", lang="en", every=None, trial=None):
+        """The buyer's yes to the payments, up to the highest price shown. Without it nothing starts, except free days that need no way to pay.
+        `every`: the rhythm they chose where two are offered; `trial`: the free days the page showed."""
         x = s.sold.get(lookup_digest(code))
         if not x or not x["open"]: return {"refused": "ended"}
-        if agreed is not True: return {"refused": "not_agreed"}
-        if any(p["buyer"] == buyer and p["ref"] == x["id"] and p["state"] != "stopped" for p in s.plans.values()): return {"refused": "already_on"}
-        return s.start_plan(x["merchant"], buyer, x["amount"], x["every"], x["trial"], x["most"], x["id"], now, channel, lang)
+        free, have = s._free(x, buyer), s._have(x, buyer); quiet = x["no_way"] and free > 0 and agreed is not True
+        if have: return {"refused": "already_on", "plan": have}
+        if agreed is not True and not quiet: return {"refused": "not_agreed"}
+        if x["other"] and every not in (x["every"], x["other"]["every"]): return {"refused": "choose"}
+        if (x["trial"] if trial is None else trial) != free: return {"refused": "free_used"}
+        how = x["other"] if x["other"] and every == x["other"]["every"] else x; r = s.start_plan(x["merchant"], buyer, how["amount"], how["every"], free, how["most"], x["id"], now, channel, lang, quiet)
+        if x["once"] and "plan" in r:
+            first = s.make(x["merchant"], x["by"], x["once"], included=True, now=now)
+            s.plans[r["plan"]]["today"] = first["link"]; r["today"] = first["code"]
+        return r
 
     def sold_plans(s, m, now=None):
         """The seller's subscriptions: how many are on, the next payment's day and how many payments are held. Never who."""
@@ -268,16 +286,18 @@ class Cart:
         for x in s.sold.values():
             if x["merchant"] != m: continue
             on = [p for p in s.plans.values() if p["ref"] == x["id"] and p["state"] == "on"]
-            out.append({**{k: x[k] for k in ("id", "what", "amount", "every", "trial", "most", "currency", "open")}, "buyers": len(on), "next": min([d for d in (K.plan_day(p["start"], p["trial"], p["every"], p["n"]) for p in on) if d >= today], default=None), "over": sum(p["amount"] > p["most"] for p in on)})
+            out.append({**{k: x[k] for k in ("id", "what", "amount", "every", "trial", "most", "currency", "open", "other", "no_way", "once")}, "buyers": len(on), "free": sum(p["ref"] == x["id"] and p["state"] == "free" for p in s.plans.values()), "next": min([d for d in (K.plan_day(p["start"], p["trial"], p["every"], p["n"]) for p in on) if d >= today], default=None), "over": sum(p["amount"] > p["most"] for p in on)})
         return out
 
-    def price_plan(s, m, i, amount):
+    def price_plan(s, m, i, amount, every=None):
         """A new price for everyone on it: told before the next payment, and never taken from a buyer above what they agreed to."""
         x = next((x for x in s.sold.values() if x["id"] == i and x["merchant"] == m), None)
         if not x: raise ValueError("unknown subscription")
-        x["amount"] = C.whole(amount); x["most"] = max(x["most"], x["amount"])
+        every = every or x["every"]; how = x if every == x["every"] else x["other"]
+        if not how or how["every"] != every: raise ValueError("unknown rhythm")
+        how["amount"] = C.whole(amount); how["most"] = max(how["most"], how["amount"])
         for k, p in s.plans.items():
-            if p["ref"] == i: s.set_plan_price(m, k, amount)
+            if p["ref"] == i and p["every"] == every: s.set_plan_price(m, k, amount)
 
     def close_plan(s, m, i):
         """No new buyer can join; the ones on it stay until they stop."""
@@ -285,15 +305,16 @@ class Cart:
         if not x: raise ValueError("unknown subscription")
         x["open"] = False
 
-    def start_plan(s, m, buyer, amount, every, trial_days, most, ref, now=None, channel="email", lang="en"):
+    def start_plan(s, m, buyer, amount, every, trial_days, most, ref, now=None, channel="email", lang="en", free=False):
         """A subscription waits until the provider holds the buyer's own instruction; `amount` is the price today, `most` the highest they agree to.
         When the first payment comes within the days of notice, the page where they said yes told them its day and amount."""
         t = _now(now); why = K.plan_ok(every, trial_days, amount, most); biz = s.co._biz(m)
         if why: return {"refused": why}
         if not s._has(m, "recurring"): return {"refused": "plan"}
         if not regions.enabled(biz["country"], "paylinks"): return {"refused": "coming_soon"}
-        i = uuid7(); s.plans[i] = {"merchant": m, "buyer": buyer, "amount": amount, "currency": biz["currency"], "every": every, "trial": trial_days, "most": most, "ref": ref, "start": int(t // K.DAY), "n": 0, "told": amount if trial_days <= K.CART["plan"]["tell_days"] else None, "state": "waiting", "paid": [], "channel": channel, "lang": lang}
-        s._emit(m, "CartPlanMoved", {"plan": i, "state": "waiting"}, t); return {"plan": i, "first": K.plan_day(int(t // K.DAY), trial_days, every, 0)}
+        i = uuid7(); s.plans[i] = {"merchant": m, "buyer": buyer, "amount": amount, "currency": biz["currency"], "every": every, "trial": trial_days, "most": most, "ref": ref, "start": int(t // K.DAY), "n": 0, "told": amount if trial_days <= K.CART["plan"]["tell_days"] else None, "state": "free" if free else "waiting", "free": free, "paid": [], "channel": channel, "lang": lang}
+        if free: s.plans[i]["told"] = None
+        s._emit(m, "CartPlanMoved", {"plan": i, "state": s.plans[i]["state"]}, t); return {"plan": i, "first": K.plan_day(int(t // K.DAY), trial_days, every, 0)}
 
     def _plan_to(s, i, state, t):
         x = s.plans[i]
@@ -302,7 +323,19 @@ class Cart:
 
     def instruction_answer(s, i, held, now=None):
         """The provider's answer, once: it holds the buyer's instruction, or not."""
-        if s.plans[i]["state"] == "waiting": s._plan_to(i, "on" if held else "stopped", _now(now))
+        x, t = s.plans[i], _now(now)
+        if x["state"] != "waiting": return
+        if held and x.get("today") and s.co.state(x["today"], t) != "paid": raise ValueError("today_first")      # the items of the first day are paid first
+        s._plan_to(i, "on" if held else "free" if x["free"] and int(t // K.DAY) < x["start"] + x["trial"] else "stopped", t)
+
+    def go_on(s, buyer, i, agreed, now=None):
+        """The buyer's yes during free days that began without a way to pay: from here it is a subscription like any other."""
+        x, t = s.plans.get(i, {}), _now(now)
+        if x.get("buyer") != buyer: raise ValueError("unknown subscription")
+        if agreed is not True: return {"refused": "not_agreed"}
+        if x["state"] != "free": return {"refused": "ended" if x["state"] == "stopped" else "already_on"}
+        first = K.plan_day(x["start"], x["trial"], x["every"], 0); x["told"] = x["amount"] if first - int(t // K.DAY) <= K.CART["plan"]["tell_days"] else None
+        s._plan_to(i, "waiting", t); return {"plan": i, "first": first}
 
     def set_plan_price(s, m, i, amount):
         x = s.plans.get(i)
@@ -322,7 +355,12 @@ class Cart:
         """The day's work for one seller: who is told, what is asked of the provider and what is held. A day missed is never paid later."""
         t = _now(now); today, out = int(t // K.DAY), []
         for i, x in s.plans.items():
-            if x["merchant"] != m or x["state"] != "on": continue
+            if x["merchant"] != m: continue
+            if x["state"] == "free":
+                end = x["start"] + x["trial"]; due = K.free_due(end, today, x.get("said"))
+                if due == "tell": x["said"] = True; out.append({"what": "tell", "plan": i, "day": end, "amount": x["amount"], "why": "free_ends"})
+                if due == "end": s._plan_to(i, "stopped", t)
+            if x["state"] != "on": continue
             day = K.plan_day(x["start"], x["trial"], x["every"], x["n"])
             while K.plan_due(day, today, None, 1, 1) == "missed": x["n"], x["told"] = x["n"] + 1, None; day = K.plan_day(x["start"], x["trial"], x["every"], x["n"])
             what = K.plan_due(day, today, x["told"], x["amount"], x["most"])
