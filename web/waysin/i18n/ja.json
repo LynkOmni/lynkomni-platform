@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "5de151bcb1c3c3646e6e8e7d37bcf431fefd21c70c670012539dd96fb304de7e",
+ "source_sha256": "32d5033ba03e560a1a1d4b7d406ae33ac7b9646c08f8bbff7af60c4f46ccf570",
  "texts": {
   "wy_activity_title": "セキュリティの記録",
   "wy_add_contact": "人を追加",
@@ -380,6 +380,7 @@
   "wy_su_act_recovery_contacts_change": "復元用連絡先の変更",
   "wy_su_act_remove_passkey": "パスキーの削除",
   "wy_su_act_remove_security_key": "セキュリティキーの削除",
+  "wy_su_act_service_switch": "サービスのオンとオフを切り替える",
   "wy_su_act_sign_out_everywhere": "すべてをロックしてすべての場所からサインアウトすること",
   "wy_su_act_staff_role_change": "チームメンバーの役割を変更する",
   "wy_su_act_storefront_delete": "ストアフロントの削除",

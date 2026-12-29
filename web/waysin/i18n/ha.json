@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "5de151bcb1c3c3646e6e8e7d37bcf431fefd21c70c670012539dd96fb304de7e",
+ "source_sha256": "32d5033ba03e560a1a1d4b7d406ae33ac7b9646c08f8bbff7af60c4f46ccf570",
  "texts": {
   "wy_activity_title": "Ayyukan tsaro",
   "wy_add_contact": "Ƙara mutum",
@@ -380,6 +380,7 @@
   "wy_su_act_recovery_contacts_change": "canza abokan hulɗar dawo da asusu",
   "wy_su_act_remove_passkey": "cire maɓallin shiga",
   "wy_su_act_remove_security_key": "cire maɓallin tsaro",
+  "wy_su_act_service_switch": "kunna ko kashe wani sabis",
   "wy_su_act_sign_out_everywhere": "kulle komai ka fita a ko'ina",
   "wy_su_act_staff_role_change": "canza matsayin wani a ƙungiya",
   "wy_su_act_storefront_delete": "goge kantin intanet ɗinka",

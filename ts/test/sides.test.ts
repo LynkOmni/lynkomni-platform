@@ -23,7 +23,7 @@ test("an old address opens the same page as in the Python reference, in one step
 });
 test("the old side prefixes do not work: no page, no twin, no redirect", () => {
   const S = SIDE_RULE; assert.equal("retired_prefixes" in S, false);
-  for (const old of ["/e", "/e"]) for (const p of [old, `${old}/pos`, `${old}/sell/sales?view=all`]) {
+  for (const old of ["/external", "/ext"]) for (const p of [old, `${old}/pos`, `${old}/sell/sales?view=all`]) {
     assert.equal(appRedirect(S, p), null, p); assert.throws(() => pathKind(S, p)); assert.throws(() => storefrontPath(S, p));
   }
 });

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "5a24115277ed1b0fffa832c230e755937081c2fdb23954b1b6f7d2c3ed4e0fec",
+ "source_sha256": "fdeb25a7164c35b229e39a2a8de68622b6c630c1794d767280881a1a59a31aa8",
  "texts": {
   "sw_again": "重新打开",
   "sw_agree": "同意",
@@ -42,6 +42,8 @@
   "sw_p_on": "开",
   "sw_parts": "会失去部分功能的关联服务：{n}。它们保持开启。",
   "sw_prepared": "已准备。需要第二个人批准。",
+  "sw_r_pay": "等待中的付款：{n}",
+  "sw_r_way": "配送途中：{n}",
   "sw_ready": "已恢复",
   "sw_role": "您的角色不允许此操作。请询问所有者。",
   "sw_say_why": "请先说明原因。",
