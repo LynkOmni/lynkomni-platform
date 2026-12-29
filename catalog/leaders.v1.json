@@ -8935,6 +8935,90 @@
      "where": "core/market_rules.py, services/market_rules.py, ts/src/marketrules.ts, ts/src/marketrulesview.ts"
     },
     {
+     "id": "item_choices",
+     "leader": "Sizes, colours and other variations of one item",
+     "lynkomni": "Each choice with its own price, stock and picture; what is out of stock says so before it is chosen; a size guide in the reader's unit; how it fits, from five answers up",
+     "built": true,
+     "where": "core/market_choices.py, ts/src/marketchoice.ts, marketchoiceview.ts, marketchoicedesk.ts"
+    },
+    {
+     "id": "exchange_choice",
+     "leader": "Exchange for another size or colour",
+     "lynkomni": "The new one is held from the moment it is asked for; a lower price goes back",
+     "built": true,
+     "where": "services/market.py ask_return, ts/src/marketcare.ts"
+    },
+    {
+     "id": "offers_and_codes",
+     "leader": "Money off, percent off, buy one get one, codes, deals page",
+     "lynkomni": "The best mix by itself; the true lowest price of the 30 days before; no countdown; a code always says why; the shop sees what an offer would cost before it starts",
+     "built": true,
+     "where": "core/offers.py, core/market_offers.py, services/market_offers.py, ts/src/marketoffers.ts, marketofferview.ts, marketofferdesk.ts"
+    },
+    {
+     "id": "quantity_prices",
+     "leader": "Lower prices for larger numbers for businesses",
+     "lynkomni": "Shown to everybody who buys that many",
+     "built": true,
+     "where": "core/market_offers.py step_price, ts/src/marketofferdesk.ts"
+    },
+    {
+     "id": "review_tools",
+     "leader": "Sorting and filtering reviews, how the stars are spread",
+     "lynkomni": "All reviews counted alike",
+     "built": false,
+     "build_in": "14"
+    },
+    {
+     "id": "item_questions",
+     "leader": "Public questions and answers on an item",
+     "lynkomni": "People who own it and the shop answer; no names",
+     "built": false,
+     "build_in": "14"
+    },
+    {
+     "id": "gift_orders",
+     "leader": "A gift with a message, wrapping and no price inside",
+     "lynkomni": "The receiver never sees a price",
+     "built": false,
+     "build_in": "14"
+    },
+    {
+     "id": "order_wishes",
+     "leader": "A note, the day and time, and another receiver",
+     "lynkomni": "Only real times of the shop; the number is seen only by who brings it",
+     "built": false,
+     "build_in": "14"
+    },
+    {
+     "id": "change_order",
+     "leader": "Changing or partly cancelling an order",
+     "lynkomni": "Until the shop starts; the new amount is asked again",
+     "built": false,
+     "build_in": "14"
+    },
+    {
+     "id": "closed_days",
+     "leader": "A shop away for some days",
+     "lynkomni": "Buyers see the day it opens again",
+     "built": false,
+     "build_in": "14"
+    },
+    {
+     "id": "small_helps",
+     "leader": "Suggestions while typing, bought together, save for later, buy now",
+     "lynkomni": "Nothing about the person is kept",
+     "built": false,
+     "build_in": "14"
+    },
+    {
+     "id": "points_and_company",
+     "leader": "Paying with points or gift cards, a company's bill, ordering before it is on sale",
+     "lynkomni": "In the same step before paying",
+     "built": false,
+     "build_in": "14"
+    },
+    {
      "id": "buyers_and_sellers",
      "leader": "754 million buyers and years of sales data",
      "lynkomni": "Not yet: Waits for real buyers and sellers; never claimed before",

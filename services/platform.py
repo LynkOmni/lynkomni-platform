@@ -294,6 +294,8 @@ class Platform(_Base):
         register_ads_12(s.flow, s)                            # LynkAds' automations and its links with stock, the queue, orders and the books (build section 12)
         from services.market_offers import MarketOffers
         s.market_offers = MarketOffers(s)                     # a shop's own offers, codes and prices for larger numbers (LynkMarket options, piece 2)
+        from services.market_talk import MarketTalk
+        s.market_talk = MarketTalk(s)                         # reading reviews and public questions on an item (LynkMarket options, piece 3)
         from services.market_pages import MarketPages
         s.market_pages = MarketPages(s)                       # a Storefront's public side: addresses, search, the feed and AI readers (110.9)
         from services.essential import Essential

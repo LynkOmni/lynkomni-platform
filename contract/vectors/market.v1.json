@@ -18907,6 +18907,271 @@
    }
   ]
  },
+ "talk": {
+  "reviews": [
+   {
+    "id": "r0",
+    "stars": 5,
+    "at": 10,
+    "pictures": 0
+   },
+   {
+    "id": "r1",
+    "stars": 1,
+    "at": 20,
+    "pictures": 2
+   },
+   {
+    "id": "r2",
+    "stars": 3,
+    "at": 20,
+    "pictures": 0
+   },
+   {
+    "id": "r3",
+    "stars": 5,
+    "at": 30,
+    "pictures": 1
+   },
+   {
+    "id": "r4",
+    "stars": 4,
+    "at": 5,
+    "pictures": 0
+   },
+   {
+    "id": "r5",
+    "stars": 1,
+    "at": 20,
+    "pictures": 0
+   }
+  ],
+  "spread": [
+   [
+    5,
+    2
+   ],
+   [
+    4,
+    1
+   ],
+   [
+    3,
+    1
+   ],
+   [
+    2,
+    0
+   ],
+   [
+    1,
+    2
+   ]
+  ],
+  "pick": [
+   {
+    "sort": "newest",
+    "stars": 0,
+    "pictures": false,
+    "out": [
+     "r3",
+     "r1",
+     "r2",
+     "r5",
+     "r0",
+     "r4"
+    ]
+   },
+   {
+    "sort": "newest",
+    "stars": 5,
+    "pictures": false,
+    "out": [
+     "r3",
+     "r0"
+    ]
+   },
+   {
+    "sort": "newest",
+    "stars": 1,
+    "pictures": true,
+    "out": [
+     "r1"
+    ]
+   },
+   {
+    "sort": "newest",
+    "stars": 2,
+    "pictures": false,
+    "out": []
+   },
+   {
+    "sort": "highest",
+    "stars": 0,
+    "pictures": false,
+    "out": [
+     "r3",
+     "r0",
+     "r4",
+     "r2",
+     "r1",
+     "r5"
+    ]
+   },
+   {
+    "sort": "highest",
+    "stars": 5,
+    "pictures": false,
+    "out": [
+     "r3",
+     "r0"
+    ]
+   },
+   {
+    "sort": "highest",
+    "stars": 1,
+    "pictures": true,
+    "out": [
+     "r1"
+    ]
+   },
+   {
+    "sort": "highest",
+    "stars": 2,
+    "pictures": false,
+    "out": []
+   },
+   {
+    "sort": "lowest",
+    "stars": 0,
+    "pictures": false,
+    "out": [
+     "r1",
+     "r5",
+     "r2",
+     "r4",
+     "r3",
+     "r0"
+    ]
+   },
+   {
+    "sort": "lowest",
+    "stars": 5,
+    "pictures": false,
+    "out": [
+     "r3",
+     "r0"
+    ]
+   },
+   {
+    "sort": "lowest",
+    "stars": 1,
+    "pictures": true,
+    "out": [
+     "r1"
+    ]
+   },
+   {
+    "sort": "lowest",
+    "stars": 2,
+    "pictures": false,
+    "out": []
+   }
+  ],
+  "words": [
+   {
+    "text": "Is it cotton?",
+    "kind": "question",
+    "out": null
+   },
+   {
+    "text": "  Hi ",
+    "kind": "question",
+    "out": "short"
+   },
+   {
+    "text": "Yes",
+    "kind": "answer",
+    "out": null
+   },
+   {
+    "text": "",
+    "kind": "answer",
+    "out": "short"
+   },
+   {
+    "text": "Call me on 0712 345 678",
+    "kind": "question",
+    "out": "contact_details"
+   },
+   {
+    "text": "See www.example.com",
+    "kind": "answer",
+    "out": "contact_details"
+   },
+   {
+    "text": "Écrivez à a@b.co",
+    "kind": "answer",
+    "out": "contact_details"
+   },
+   {
+    "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "kind": "question",
+    "out": "long"
+   },
+   {
+    "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "kind": "answer",
+    "out": null
+   },
+   {
+    "text": "😀😀😀😀😀",
+    "kind": "question",
+    "out": null
+   }
+  ],
+  "questions": [
+   {
+    "id": "a",
+    "at": 5,
+    "answers": []
+   },
+   {
+    "id": "b",
+    "at": 9,
+    "answers": []
+   },
+   {
+    "id": "c",
+    "at": 1,
+    "answers": [
+     {},
+     {}
+    ]
+   },
+   {
+    "id": "d",
+    "at": 1,
+    "answers": [
+     {}
+    ]
+   },
+   {
+    "id": "e",
+    "at": 7,
+    "answers": [
+     {}
+    ]
+   }
+  ],
+  "order": [
+   "e",
+   "c",
+   "d",
+   "b",
+   "a"
+  ]
+ },
  "item_choices": {
   "group": [
    {

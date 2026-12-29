@@ -18,7 +18,7 @@ def register(flow, platform):
                 r = platform.notifier.notify(message, a["buyer"], ref, now, facts={"item": a["name"], "price": a["price"], "currency": a["currency"]}, record=a["listing"], lang=a["lang"], consent=True)
                 told += r["state"] not in ("refused", "suppressed", "duplicate")
             for x in sorted({a["listing"] for a in due}):
-                f.emit(m, signal, {"listing": x, "price": k.listings[x]["price"], "currency": k.listings[x]["currency"]}, aid, now)
+                f.emit(m, signal, {"listing": x, "price": next(a["price"] for a in due if a["listing"] == x), "currency": k.listings[x]["currency"]}, aid, now)
             return {"told": told, "why": why} if due else None
         return run
 
@@ -34,6 +34,20 @@ def register(flow, platform):
         return {"soon": sum(d["what"] == "soon" for d in done), "placed": sum(d["what"] == "placed" for d in done), "held": sum(d["what"] == "held" for d in done), "why": "the buyers asked for these orders to repeat; each is told before and after"} if done else None
 
     flow.handle("regular-orders", regular)
+
+    talk = platform.market_talk
+
+    def question_asked(f, m, p, now):
+        platform.notifier.notify("item_question", m, p["question_id"], now, facts={"item": k.listings[p["listing"]]["name"]}, record=p["listing"], business=m)
+        return {"why": "a buyer asked a public question about one of the shop's items"}
+
+    def question_answered(f, m, p, now):
+        q = talk.questions.get(p["question_id"])
+        if not q or not q["tell"]: return None
+        platform.notifier.notify("item_answered", q["person"], f"{p['question_id']}:{p['by']}", now, facts={"item": k.listings[p["listing"]]["name"]}, record=p["listing"], consent=True)
+        return {"why": "the person who asked ticked that they want to hear of an answer"}
+
+    flow.handle("item-question-told", question_asked); flow.handle("item-answer-told", question_answered)
 
     c = platform.brand_care
 

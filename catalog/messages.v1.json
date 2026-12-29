@@ -3507,6 +3507,46 @@
    "note": "LynkMarket: the price of an item you asked about dropped, once for each lower price (104)"
   },
   {
+   "id": "item_answered",
+   "area": "orders",
+   "trigger": "ItemQuestionAnswered",
+   "audience": "customer",
+   "basis": "opt_in",
+   "priority": "low",
+   "channels": [
+    "bell",
+    "push",
+    "email"
+   ],
+   "sender": "updates@news.lynkomni.com",
+   "group": "none",
+   "can_turn_off": true,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 7,
+   "note": "LynkMarket: your question about an item was answered; only when you ticked that you want to hear (104)"
+  },
+  {
+   "id": "item_question",
+   "area": "orders",
+   "trigger": "ItemQuestionAsked",
+   "audience": "merchant_owner",
+   "basis": "transaction",
+   "priority": "normal",
+   "channels": [
+    "bell",
+    "push",
+    "email"
+   ],
+   "sender": "notifications@notify.lynkomni.com",
+   "group": "none",
+   "can_turn_off": true,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 7,
+   "note": "LynkMarket: a buyer asked a public question about one of your items; the message names the item and never who asked (104)"
+  },
+  {
    "id": "regular_order_soon",
    "area": "orders",
    "trigger": "MarketRegularChanged",

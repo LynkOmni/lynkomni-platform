@@ -881,6 +881,7 @@ number under the product's barcode; `facts`: allergens, how long hot food may wa
         t, out = _now(now), []
         for (buyer, listing, k), a in s.alerts.items():
             x = s.listings.get(listing)
+            if x: x = {**x, "price": MO.one_price(x, s.p.market_offers.all.get(x["merchant"], []), t)["price"]}      # a lower price through an offer counts too
             if k == kind and x and x["merchant"] == m and M.alert_due(a, x, t):
                 a["told"] = x["price"]; out.append({"buyer": buyer, "listing": listing, "name": x["name"], "price": x["price"], "was": a["price"], "currency": x["currency"], "asked": int(a["asked"]), "lang": a["lang"]})
         return out

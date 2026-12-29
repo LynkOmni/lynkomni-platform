@@ -1129,6 +1129,39 @@
    ],
    "note": "The deadline of a voyage's plan passed with no arrival (services/move_watch.py): each step once, to the shore office, then the contacts in the plan, then the line that a person must call the rescue service. Never a position or a name."
   },
+  "ItemQuestionAsked": {
+   "written_by": "cloud",
+   "payload": [
+    "question_id",
+    "listing"
+   ],
+   "note": "A public question was asked about an item of the shop: never the words or who asked."
+  },
+  "ItemQuestionAnswered": {
+   "written_by": "cloud",
+   "payload": [
+    "question_id",
+    "listing",
+    "by"
+   ],
+   "note": "A public question was answered, by the shop or by somebody who received the item: never the words or who."
+  },
+  "ItemTalkReported": {
+   "written_by": "cloud",
+   "payload": [
+    "question_id",
+    "reason"
+   ],
+   "note": "Somebody reported a public question or an answer to it; a person at LynkOmni looks. Never who reported."
+  },
+  "ItemTalkRemoved": {
+   "written_by": "cloud",
+   "payload": [
+    "question_id",
+    "reason"
+   ],
+   "note": "A person at LynkOmni removed a public question or an answer for a stated reason."
+  },
   "ShopOfferChanged": {
    "written_by": "cloud",
    "payload": [

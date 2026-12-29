@@ -142,6 +142,11 @@ def vectors():
     ch = lambda i, pick, price=2000, stock=True, live=True: {"id": i, "group": "g1", "title": "Shirt", "pick": pick, "price": price, "in_stock": stock, "live": live, "shop": "s", "name": i, "category": "fashion", "currency": "KES", "listed": 1}
     shirts = [ch("a", {"size": "M", "colour": "Blue"}), ch("b", {"size": "L", "colour": "Blue"}, 2200), ch("c", {"size": "S", "colour": "Blue"}, 2000, False), ch("d", {"size": "M", "colour": "Red"}, 1800), ch("e", {"size": "XL", "colour": "Red"}, 2500), ch("f", {"size": "XS", "colour": "Red"}, 100, True, False)]
     out["shop_offers"] = offer_cases()
+    from core import market_talk as MT
+    revs = [{"id": f"r{i}", "stars": s, "at": a, "pictures": p} for i, (s, a, p) in enumerate(((5, 10, 0), (1, 20, 2), (3, 20, 0), (5, 30, 1), (4, 5, 0), (1, 20, 0)))]; ask = [{"id": i, "at": a, "answers": [{}] * n} for i, a, n in (("a", 5, 0), ("b", 9, 0), ("c", 1, 2), ("d", 1, 1), ("e", 7, 1))]
+    out["talk"] = {"reviews": revs, "spread": MT.spread(revs), "pick": [{"sort": s, "stars": n, "pictures": p, "out": MT.pick(revs, s, n, p)} for s in ("newest", "highest", "lowest") for n, p in ((0, False), (5, False), (1, True), (2, False))],
+                   "words": [{"text": t, "kind": k, "out": MT.words_problem(t, k)} for t, k in (("Is it cotton?", "question"), ("  Hi ", "question"), ("Yes", "answer"), ("", "answer"), ("Call me on 0712 345 678", "question"), ("See www.example.com", "answer"), ("Écrivez à a@b.co", "answer"), ("x" * 301, "question"), ("x" * 500, "answer"), ("😀" * 5, "question"))],
+                   "questions": ask, "order": MT.order(ask)}
     out["item_choices"] = {
         "group": shirts, "rows": [{"here": x["id"], "out": MC.rows(shirts, x)} for x in shirts[:5]], "card": [{"ids": i, "out": MC.card([x for x in shirts if x["id"] in i])} for i in (["a", "b", "c", "d", "e", "f"], ["c"], ["c", "f"])],
         "order": [{"in": v, "out": MC.in_order(v)} for v in (["L", "s", "XXL", "M"], ["42", "38,5", "38", "9.5"], ["500 ml", "1 l", "250 ml"], ["Red", "Blue"], ["10", "Large"])],
