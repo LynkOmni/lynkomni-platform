@@ -601,7 +601,19 @@ _CLOCK = r"([0-9]{1,2})(?:([:h])([0-9]{2}))?\s?(am|pm|a\.m\.|p\.m\.|uhr|h)?(?![\
 _SPAN = re.compile(r"(?<![0-9:.,\w])" + _CLOCK + r"([^0-9.;!?,\n]{1,12}?)(?<![\w])" + _CLOCK)
 
 
+_SHORTS = {w: i + 1 for i, words in enumerate(D["month_short"]) for w in words}
+_SHORT = "(" + "|".join(re.escape(w) for w in sorted(_SHORTS, key=lambda w: (-len(w), w))) + r")(?![^\W\d_])[.\u0970\u05f3]?"
+_GAP = r"[\s,\u060c\u200e\u200f\u061c]"                                            # what may stand between the parts of a day, with the marks of writing from the right
+_SHORT_DAY = [(re.compile(r"(?<![0-9.,/-])([0-9]{1,2})[.\s-]+(?:de\s+|\u05d1)?" + _SHORT + r"(?:-|" + _GAP + r"*)(?:de\s+)?([0-9]{4})(?![0-9])"), (3, 2, 1)),
+              (re.compile(r"(?<![^\W\d_])" + _SHORT + r"\s+([0-9]{1,2})" + _GAP + r"+([0-9]{4})(?![0-9])"), (3, 1, 2)),
+              (re.compile(r"(?<![0-9])([0-9]{4})[.\s]+" + _SHORT + r"\s+([0-9]{1,2})(?![0-9])"), (1, 2, 3))]
+
+
 def _day(y, m, d):
+    if 2400 < y < 2700:
+        y -= 543                                                              # the years of Thailand: 2569 is 2026
+    if not 1800 <= y < 2400:
+        return None                                                           # another calendar, or no year at all
     try:
         return datetime.date(y, m, d).isoformat()
     except ValueError:
@@ -623,7 +635,7 @@ def days_in(text, today=None):
     out = []
     for m in re.finditer(r"(?<![0-9])([0-9]{4})\s*[-/.\u5e74\ub144]\s*([0-9]{1,2})\s*[-/.\u6708\uc6d4]\s*([0-9]{1,2})(?![0-9])", t):
         out.append(_day(int(m[1]), int(m[2]), int(m[3])))
-    for m in re.finditer(r"(?<![0-9.,/-])([0-9]{1,2})\s*([-/.])\s*([0-9]{1,2})\s*\2\s*([0-9]{4})(?![0-9])", t):
+    for m in re.finditer(r"(?<![0-9.,/-])([0-9]{1,2})[\s\u200e\u200f\u061c]*([-/.])\s*([0-9]{1,2})[\s\u200e\u200f\u061c]*\2\s*([0-9]{4})(?![0-9])", t):
         a, b, y = int(m[1]), int(m[3]), int(m[4])
         out.append(_day(y, b, a) if a > 12 or a == b or m[2] == "." else _day(y, a, b) if b > 12 else None)
     for m in _MONTH.finditer(low):
@@ -631,11 +643,11 @@ def days_in(text, today=None):
             continue                                                          # 3月 stands in the first form
         month = _MONTHS[m.group()] + 1
         before, after = re.search(r"(?<![0-9])([0-9]{1,2})(?:er|re|st|nd|rd|th|\u00ba|\u00aa|\u06cc)?[.\s,-]*(?:[^\W\d_]{1,3}\s+)?$", low[max(0, m.start() - 12):m.start()]), low[m.end():m.end() + 24]
-        first, x = re.search(r"(?<![0-9])([0-9]{4})\s+$", low[max(0, m.start() - 12):m.start()]), re.match(r"\s+([0-9]{1,2})(?![0-9]|[.,][0-9])", after)
+        first, x = re.search(r"(?<![0-9])([0-9]{4})" + (r"\.?" if t[m.start()].islower() else "") + r"\s+$", low[max(0, m.start() - 12):m.start()]), re.match(r"\s+([0-9]{1,2})(?![0-9]|[.,][0-9])", after)
         if first and x:                                                       # "2026 Ukuboza 28", as Kinyarwanda, Pashto and Sindhi write it
             out.append(_day(int(first[1]), month, int(x[1])))
             continue
-        y = re.match(r"\w{0,6}[.,\s]*(?:\w{1,3}\s+)?([0-9]{4})(?![0-9])", after)
+        y = re.match(r"(?:-|\w{0,6}[.,\u060c\s]*)(?:\w{1,3}\s+)?([0-9]{4})(?![0-9])", after)
         if before and y:
             out.append(_day(int(y[1]), month, int(before[1])))
             continue
@@ -646,6 +658,8 @@ def days_in(text, today=None):
         x = today and (before or re.match(r"\w{0,6}[.\s]*([0-9]{1,2})(?:st|nd|rd|th)?\s*(?=$|[.,;:!?)\u2013-]|(?:to|until|till|through)\b)", after))
         if x:
             out.append(_nearest(month, int(x[1]), today))
+    for shape, (y, k, d) in _SHORT_DAY:
+        out += [_day(int(m[y]), _SHORTS[m[k]], int(m[d])) for m in shape.finditer(low)]
     for m in re.finditer(r"(?<![0-9\u5e74\ub144])(?<![\u5e74\ub144]\s)([0-9]{1,2})\s*[\u6708\uc6d4]\s*([0-9]{1,2})\s*[\u65e5\uc77c]", t) if today else ():
         out.append(_nearest(int(m[1]), int(m[2]), today))
     return list(dict.fromkeys(d for d in out if d))

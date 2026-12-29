@@ -284,7 +284,7 @@ export function riMonthsBetween(text: string): [string, string, number[]][] {
   }
   return out;
 }
-const riDay = (y: string, m: number, d: string): string | null => { const s = `${y}-${String(m).padStart(2, "0")}-${d.padStart(2, "0")}`, t = Date.parse(`${s}T00:00:00Z`); return y !== "0000" && !Number.isNaN(t) && new Date(t).toISOString().slice(0, 10) === s ? s : null; };
+const riDay = (year: string, m: number, d: string): string | null => { const y = Number(year) > 2400 && Number(year) < 2700 ? Number(year) - 543 : Number(year); if (y < 1800 || y >= 2400) return null; const s = `${y}-${String(m).padStart(2, "0")}-${d.padStart(2, "0")}`, t = Date.parse(`${s}T00:00:00Z`); return !Number.isNaN(t) && new Date(t).toISOString().slice(0, 10) === s ? s : null; };
 /** How many days lie between two days ("2026-12-29"). */
 export const riDaysBetween = (from: string, to: string): number => Math.round((Date.parse(`${to}T00:00:00Z`) - Date.parse(`${from}T00:00:00Z`)) / 864e5);
 /** A day written without its year is the one nearest to today. */
@@ -292,22 +292,25 @@ function riNearestDay(month: number, day: string, today: string): string | null 
   const y = Number(today.slice(0, 4)), days = [1, 0, -1].map((k) => riDay(String(y + k), month, day)).filter((d): d is string => !!d);
   return days.sort((a, b) => Math.abs(riDaysBetween(today, a)) - Math.abs(riDaysBetween(today, b)))[0] ?? null;
 }
+const RI_SHORTS = new Map(RIR.month_short.flatMap((words, i) => words.map((w) => [w, i + 1] as [string, number]))), RI_SHORT = `(${[...RI_SHORTS.keys()].sort((a, b) => Array.from(b).length - Array.from(a).length || (a < b ? -1 : 1)).map((w) => w.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&")).join("|")})(?!\\p{L})[.\u0970\u05f3]?`, RI_GAP = "[\\s,\u060c\u200e\u200f\u061c]";   // the short names count only inside a whole day with its year
+const RI_SHORT_DAY: readonly (readonly [RegExp, number, number, number])[] = [[new RegExp(`(?<![0-9.,/-])([0-9]{1,2})[.\\s-]+(?:de\\s+|\u05d1)?${RI_SHORT}(?:-|${RI_GAP}*)(?:de\\s+)?([0-9]{4})(?![0-9])`, "gu"), 3, 2, 1], [new RegExp(`(?<!\\p{L})${RI_SHORT}\\s+([0-9]{1,2})${RI_GAP}+([0-9]{4})(?![0-9])`, "gu"), 3, 1, 2], [new RegExp(`(?<![0-9])([0-9]{4})[.\\s]+${RI_SHORT}\\s+([0-9]{1,2})(?![0-9])`, "gu"), 1, 2, 3]];
 /** Every calendar day written in a text. 03/04/2027 can be two days, so it is none. With today, also days without a year: the one nearest to today. */
 export function riDays(text: string, today?: string): string[] {
   const t = riDigits(text), low = Array.from(t).map((c) => (c.toLowerCase().length === c.length ? c.toLowerCase() : c)).join(""), out: (string | null)[] = [];
   for (const m of t.matchAll(/(?<![0-9])([0-9]{4})\s*[-/.\u5e74\ub144]\s*([0-9]{1,2})\s*[-/.\u6708\uc6d4]\s*([0-9]{1,2})(?![0-9])/g)) out.push(riDay(m[1]!, Number(m[2]), m[3]!));
-  for (const m of t.matchAll(/(?<![0-9.,/-])([0-9]{1,2})\s*([-/.])\s*([0-9]{1,2})\s*\2\s*([0-9]{4})(?![0-9])/g)) {
+  for (const m of t.matchAll(/(?<![0-9.,/-])([0-9]{1,2})[\s\u200e\u200f\u061c]*([-/.])\s*([0-9]{1,2})[\s\u200e\u200f\u061c]*\2\s*([0-9]{4})(?![0-9])/g)) {
     const a = Number(m[1]), b = Number(m[3]); out.push(a > 12 || a === b || m[2] === "." ? riDay(m[4]!, b, m[1]!) : b > 12 ? riDay(m[4]!, a, m[3]!) : null);
   }
   for (const m of low.matchAll(RI_MONTH)) {
     if (/^[0-9]/.test(m[0])) continue;
     const month = RI_MONTHS.get(m[0])! + 1, end = m.index + m[0].length, after = low.slice(end, end + 24);
-    const before = /(?<![0-9])([0-9]{1,2})(?:er|re|st|nd|rd|th|\u00ba|\u00aa|\u06cc)?[.\s,-]*(?:\p{L}{1,3}\s+)?$/u.exec(low.slice(Math.max(0, m.index - 12), m.index)), y = /^[\p{L}\p{N}_]{0,6}[.,\s]*(?:[\p{L}\p{N}_]{1,3}\s+)?([0-9]{4})(?![0-9])/u.exec(after);
-    const first = /(?<![0-9])([0-9]{4})\s+$/.exec(low.slice(Math.max(0, m.index - 12), m.index)), last = /^\s+([0-9]{1,2})(?![0-9]|[.,][0-9])/.exec(after); if (first && last) { out.push(riDay(first[1]!, month, last[1]!)); continue; }   // "2026 Ukuboza 28", as Kinyarwanda, Pashto and Sindhi write it
+    const before = /(?<![0-9])([0-9]{1,2})(?:er|re|st|nd|rd|th|\u00ba|\u00aa|\u06cc)?[.\s,-]*(?:\p{L}{1,3}\s+)?$/u.exec(low.slice(Math.max(0, m.index - 12), m.index)), y = /^(?:-|[\p{L}\p{N}_]{0,6}[.,\u060c\s]*)(?:[\p{L}\p{N}_]{1,3}\s+)?([0-9]{4})(?![0-9])/u.exec(after);
+    const first = (t[m.index] === t[m.index]!.toLowerCase() && t[m.index] !== t[m.index]!.toUpperCase() ? /(?<![0-9])([0-9]{4})\.?\s+$/ : /(?<![0-9])([0-9]{4})\s+$/).exec(low.slice(Math.max(0, m.index - 12), m.index)), last = /^\s+([0-9]{1,2})(?![0-9]|[.,][0-9])/.exec(after); if (first && last) { out.push(riDay(first[1]!, month, last[1]!)); continue; }   // "2026 Ukuboza 28", as Kinyarwanda, Pashto and Sindhi write it
     if (before && y) { out.push(riDay(y[1]!, month, before[1]!)); continue; }
     const x = /^[\p{L}\p{N}_]{0,6}[.\s]*([0-9]{1,2})(?:st|nd|rd|th)?[.,\s]+([0-9]{4})(?![0-9])/u.exec(after); if (x) { out.push(riDay(x[2]!, month, x[1]!)); continue; }
     const alone = today ? before ?? /^[\p{L}\p{N}_]{0,6}[.\s]*([0-9]{1,2})(?:st|nd|rd|th)?\s*(?=$|[.,;:!?)\u2013-]|(?:to|until|till|through)\b)/u.exec(after) : null; if (alone) out.push(riNearestDay(month, alone[1]!, today!));
   }
+  for (const [shape, y, k, d] of RI_SHORT_DAY) for (const m of low.matchAll(shape)) out.push(riDay(m[y]!, RI_SHORTS.get(m[k]!)!, m[d]!));
   if (today) for (const m of t.matchAll(/(?<![0-9\u5e74\ub144])(?<![\u5e74\ub144]\s)([0-9]{1,2})\s*[\u6708\uc6d4]\s*([0-9]{1,2})\s*[\u65e5\uc77c]/g)) out.push(riNearestDay(Number(m[1]), m[2]!, today));
   return [...new Set(out.filter((d): d is string => !!d))];
 }
