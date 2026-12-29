@@ -1182,6 +1182,5 @@
  "bc_f_reach": "Where can the airline reach you?",
  "bc_f_reach_how": "Your ticket and every change of the flight go here.",
  "bc_f_mail": "Email",
- "bc_f_phone": "Phone number",
- "bc_f_reach_no": "The email and the phone number are needed."
+ "bc_f_phone": "Phone number"
 }

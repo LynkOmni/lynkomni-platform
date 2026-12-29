@@ -109,3 +109,4 @@
 .pp-two { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); } .pp-two .pp-large { block-size: 230px; } .pp-two .bc-sub { margin-block: 2px 10px; } .pp-two button { inline-size: 100%; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
 .bc-sums > .bc-total:only-child { border-block-start: 0; padding-block-start: 0; }
 .fv-pass { display: grid; gap: 10px; padding: 12px; border-radius: var(--radius-card); background: var(--bg-subtle); } .fv-pass h3, .fv-pass p { margin: 0; } .fv-pass .bc-sub { color: var(--text-primary); } .fv-has { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+.fv-p.fv-in { border: 0; padding: 0; display: grid; gap: 10px; }
