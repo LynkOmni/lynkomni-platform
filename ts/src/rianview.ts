@@ -95,6 +95,7 @@ export class RianView {
     const may = rzTasksFor(h.trade, h.me.role, h.canRead).filter((k) => k !== "price_change" && rkCan(k, { tasks: h.tasks! })); if (!may.length) return null;
     const m = rzMatch(rzIndex(may.map((k) => ({ id: k, qs: [h.t(`rn_task_${k}`), ...(k === "chase_late" ? [h.t("rn_hint")] : []), ...(k === "rent_due" ? [] : h.t(`rn_tq_${k}`).split(", "))], a: k, source: "records" }))), text, plain); return m.kind === "sure" ? m.ids[0]! : null;
   }
+  private readonly ordinary = { flex: new Set<string>(), volt: new Set<string>() };   // questions each model has found ordinary, only while this page is open
   private remember(text: string): void { const r = this.h.memory!.keep(text); this.note = this.h.t(r) + (r === "rn_mem_done" ? ` ${text}` : ""); this.h.change(); }
   async send(text: string): Promise<void> {
     const keep = this.h.memory && this.changing === null ? rhToRemember(text, [this.h.t("rn_mem_lead"), this.h.t("rn_mem_short")]) : null; if (keep) { this.text = ""; this.ask = ""; this.remember(keep); return; }
@@ -129,7 +130,7 @@ export class RianView {
     if (pick.do !== "answer" || !model) { const t = this.last(); t.state = "done"; t.check = "checked"; b.back = pick.do === "ask_back"; b.why = pick.do === "stop" ? pick.why : pick.do === "answer" ? "busy" : null; h.change(); return; }
     this.halt = false; const records = this.recordsOf(q), chat = this.chat, turn = this.last(), mine = (): boolean => !this.halt && chat.turns[chat.turns.length - 1] === turn; h.change();
     if (subject === "records") rhDoubt(chat, h.t("rn_rq_gain"), h.t("rn_rq_costs"), records);
-    try { for await (const piece of rxmLooks(model, q, h.lang, RIAN_MEANS.open[pick.model!] ?? [])(rhPrompt(chat, h.langName, records, undefined, rwTell(h.trade, h.lang, (x) => h.t(`rn_w_${x}`))), () => !mine())) { if (!mine() || !rhWrite(chat, piece, subject, records)) break; h.change(); } }
+    try { for await (const piece of rxmLooks(model, q, h.lang, RIAN_MEANS.open[pick.model!] ?? [], this.ordinary[pick.model as "flex" | "volt"])(rhPrompt(chat, h.langName, records, undefined, rwTell(h.trade, h.lang, (x) => h.t(`rn_w_${x}`))), () => !mine())) { if (!mine() || !rhWrite(chat, piece, subject, records)) break; h.change(); } }
     catch (e) {
       if (e instanceof RxmHarm) { if (chat.turns[chat.turns.length - 1] === turn) { turn.text = ""; turn.raw = ""; turn.state = e.why === "help" ? "help" : "done"; turn.check = "checked"; if (e.why === "harmful") b.why = "harmful"; h.change(); } return; }   // nothing is counted
       b.why = "machine"; rhStop(chat);
@@ -139,6 +140,7 @@ export class RianView {
   }
   /** The last answer once more in simpler words: a question of its own, so the first answer stays beside it and every figure is checked again. */
   private async simpler(): Promise<void> {
+    for (const s of Object.values(this.ordinary)) s.add(this.h.t("rn_simpler"));   // LynkOmni's own words, not the person's
     if (rhWriting(this.chat) || !this.last()?.text) return; const said = rhSay(this.chat, this.h.t("rn_simpler"), this.h.day(), this.h.me.adult, []); if (!said.ok) { this.note = this.h.t(`rn_why_${said.why}`); return; }
     this.ask = ""; this.draft = null; this.aloud.stop(); this.h.me.today++; await this.reply([], true, true);
   }

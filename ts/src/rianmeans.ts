@@ -17,12 +17,14 @@ export function rxmRead(reply: string): string[] | null {
   const said = [...new Set([...reply.matchAll(/"kind"\s*:\s*"([A-Za-z0-9_]+)"/g)].map((m) => m[1]!))];
   return said.length !== 1 || !(RIAN_MEANS.kinds as readonly string[]).includes(said[0]!) ? null : said.filter((k) => k !== "none");
 }
-/** The same model, which first looks at the question where that way is open. A look that fails says nothing: LynkOmni's own phrases came first. */
-export function rxmLooks<P extends RxmPrompt>(model: RxmModel<P>, question: string, lang: string, open: readonly string[]): RxmModel<P> {
-  if (!open.includes(lang)) return model;
+/** The same model, which first looks at the question where that way is open. A look that fails says nothing: LynkOmni's own phrases came first.
+ *  seen: the questions this very model has already found ordinary while the page is open, so asking once more does not wait for the same look twice. */
+export function rxmLooks<P extends RxmPrompt>(model: RxmModel<P>, question: string, lang: string, open: readonly string[], seen: Set<string> = new Set()): RxmModel<P> {
+  if (!open.includes(lang) || seen.has(question)) return model;
   return async function* (prompt, stop) {
     let said = ""; try { for await (const piece of model({ ...prompt, ...rxmAsk(question) }, stop)) { said += piece; if (stop() || said.length > 600) break; } } catch { said = ""; }
     const found = rxmRead(said); if (found?.length) throw new RxmHarm(found.includes("self_harm") ? "help" : "harmful");
+    if (found) seen.add(question);   // a look that failed is made again
     if (!stop()) yield* model(prompt, stop);
   };
 }
