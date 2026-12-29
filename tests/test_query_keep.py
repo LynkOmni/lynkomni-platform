@@ -38,6 +38,15 @@ class Keep(unittest.TestCase):
         self.assertEqual(self.q.db.execute("select places from qy_limit").fetchone(), (4,)); self.assertEqual(go("limit", T - 50, "Keza", places=9), "accepted"); self.assertEqual(self.q.db.execute("select places from qy_limit").fetchone(), (9,))
         self.assertEqual(go("unfollow", T - 100, word="rye"), "accepted"); go("follow", T - 200, "Keza", words=["rye", "oats"]); self.assertEqual({w["word"] for w in self.k.words("m")} & {"rye", "oats"}, {"oats"}, "a word let go since does not come back"); go("follow", T - 50, "Keza", words=["rye"]); self.assertIn("rye", {w["word"] for w in self.k.words("m")})
 
+    def test_a_persons_own_home(self):
+        """Kept for the person alone, by every role, in no list of who changed what; the later choice stays."""
+        n = [0]
+        def go(who, role, cards, at=T): n[0] += 1; r = self.k.apply("m", who, role, who, [{"seq": n[0], "at": at, "kind": "home", "data": {"cards": cards}}], T)[0]; return r["why"] or r["state"]
+        before = len(self.k.history("m")); self.assertEqual(self.k.home("m", "Ama"), []); self.assertEqual(go("Ama", "owner", ["news", "web", "three"]), "accepted"); self.assertEqual(go("Lina", "viewer", ["health"]), "accepted"); self.assertEqual(go("Cora", "client", ["health", "news"]), "accepted")
+        self.assertEqual((self.k.home("m", "Ama"), self.k.home("m", "Lina"), self.k.home("m", "Keza")), (["news", "web", "three"], ["health"], [])); self.assertEqual(go("Ama", "owner", ["report"], T - 50), "newer_kept")
+        for bad in (["news", "news"], ["secret"], "news", [1]): self.assertEqual(go("Ama", "owner", bad), "not_complete", bad)
+        self.assertEqual(go("Ama", "owner", []), "accepted"); self.assertEqual(self.k.home("m", "Ama"), []); self.assertEqual(len(self.k.history("m")), before); self.q.forget("m"); self.assertEqual(self.k.home("m", "Lina"), [])
+
     def test_one_form_of_a_word(self):
         for raw, form, why in json.load(open(os.path.join(ROOT, "contract", "vectors", "query-words.v1.json"), encoding="utf-8"))["words"]:
             self.assertEqual(K.fault(raw), why, raw)
@@ -55,7 +64,7 @@ class Keep(unittest.TestCase):
     def test_what_a_device_sends_is_what_the_cloud_takes(self):
         self.p.billing.tier = lambda o, f: "pro"; l = json.load(open(os.path.join(ROOT, "contract", "vectors", "query-changes.v1.json"), encoding="utf-8"))["changes"]
         self.k.q.write.writer = SandboxTextWriter(); self.k.q.site.faces("shop", "ama-cafe.example", [{"address": "https://ama-cafe.example/rye", "title": "Rye", "desc": "", "h1": "Rye bread in Kigali every day", "status": 200, "hops": 0, "hidden": False}])
-        self.assertEqual({x["state"] for x in self.k.apply("shop", "Ama", "owner", "phone", l, T)}, {"accepted"}); self.assertEqual({c["kind"] for c in l}, set(K.KINDS) - {"aside", "unfollow", "counter", "harm", "near", "client_send", "client_out", "guest_out", "decided", "cut", "looked"})
+        self.assertEqual({x["state"] for x in self.k.apply("shop", "Ama", "owner", "phone", l, T)}, {"accepted"}); self.assertEqual({c["kind"] for c in l}, set(K.KINDS) - {"home", "aside", "unfollow", "counter", "harm", "near", "client_send", "client_out", "guest_out", "decided", "cut", "looked"})
         self.assertEqual([c["websites"] for c in self.k.clients("shop")], [["hill.example"]]); self.assertEqual([g["kind"] for g in self.k.goals("shop", T)], ["visits"]); self.assertEqual(self.k.figures("shop", "mandazi")[0]["value"], 1300)
 
     def test_who_may_and_who_is_never_let(self):

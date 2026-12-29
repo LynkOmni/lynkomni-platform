@@ -208,6 +208,18 @@
     "said_no": [
      "news.example"
     ],
+    "home": [
+     "sites",
+     "three",
+     "health",
+     "goals",
+     "fell",
+     "news",
+     "ask",
+     "notes",
+     "report",
+     "web"
+    ],
     "limit": 5,
     "ad_results": [
      {
@@ -2100,6 +2112,7 @@
      }
     ],
     "said_no": [],
+    "home": [],
     "limit": 5,
     "ad_results": [],
     "sheets": [
@@ -3366,6 +3379,7 @@
     "hand": [],
     "rival_words": [],
     "said_no": [],
+    "home": [],
     "limit": null,
     "ad_results": [],
     "sheets": [],

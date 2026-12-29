@@ -3452,6 +3452,11 @@
   "letters": 200,
   "rule": "An owner or a manager may set a finding aside, for one page or for the whole website, with the reason. It no longer counts in the health, in what is new or back, or in what LynkAssist drafts, and stands in a list of its own until somebody counts it again. What the check finds does not change: a page that hides itself from search is still told as hidden."
  },
+ "home": {
+  "usual": ["sites", "three", "health", "goals", "fell", "news", "ask", "notes", "report"],
+  "more": {"own": "site", "web": "site", "share": "site", "parts": "site", "labels": "ranks", "near": "ranks", "top": "visitors", "ways": "visitors"},
+  "rule": "Each person may choose which cards stand on Home and in which order, for themselves alone. Warnings and the first steps always stay on top. A card of a page somebody may not open is never offered to them."
+ },
  "web": {
   "shown": 5,
   "far_from": 4,

@@ -2,6 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
+import { QUERY_REG } from "../src/query.generated.js";
 import { QY_ASKS, qyAsk } from "../src/queryask.js";
 import { qyLostSites, qyReadLinks, qyWouldWin } from "../src/queryown.js";
 import { qyCarries, qyNamed, qyWrongDesk } from "../src/querydesk.js";
@@ -327,4 +328,11 @@ test("a finding is set aside with a reason, for one page or everywhere, and coun
   assert.ok(w.live.setAside("Joel", w.site, "few_words", page, " Short  on purpose ").ok); assert.equal(out(), all - 1); assert.deepEqual(w.live.asides(w.site)[0], { id: "few_words", page, why: "Short on purpose", who: "Joel", day: "2026-12-29", n: 1 });
   assert.ok(w.live.setAside("Joel", w.site, "few_words", "", "All short").ok); assert.equal(out(), all - 4); assert.ok(w.live.countAgain("Ama", w.site, "few_words", "").ok); assert.equal(out(), all - 1); assert.ok(w.live.countAgain("Ama", w.site, "few_words", page).ok); assert.equal(w.live.asides(w.site).length, W0); assert.equal(w.live.countAgain("Ama", w.site, "few_words", page).ok, false);
   assert.deepEqual(w.live.send().map((c) => [c.kind, c.data["on"]]).slice(-4), [["aside", true], ["aside", true], ["aside", false], ["aside", false]]);
+});
+test("a person arranges the own Home: order, cards of other pages, back to the usual one, and warnings stay on top", () => {
+  const { v, w } = make(), q = w.live, at = (k: string): number => v.draw().indexOf(`<h2>${W[k]!}</h2>`); v.page = "home"; const usual = v.draw(); assert.ok(at("qy_three") < at("qy_nw")); assert.equal(at("qy_wb"), -1);
+  v.act("homeup:health"); assert.ok(at("qy_health") < at("qy_three")); v.f["hoadd"] = "web"; v.act("homeadd"); assert.ok(at("qy_wb") > 0); v.act("homeout:three"); assert.equal(at("qy_three"), -1); assert.deepEqual(q.changes.slice(-3).map((c) => c.kind), ["home", "home", "home"]);
+  q.sites.get(w.site)!.ill = "down"; const h = v.draw(); assert.ok(h.indexOf(W["qy_c_page_broken"]!) < h.indexOf('class="qv-cols"')); q.sites.get(w.site)!.ill = null;
+  const mine = q.home(v.who); v.who = "Keza"; assert.ok(at("qy_three") > 0, "nobody else's Home changes"); v.who = "Ama"; assert.deepEqual(LiveQuery.load(q.dump("Ama", w.site), w.site, () => 1).home("Ama"), mine); v.act("homeback"); assert.equal(v.draw().split("<main")[1], usual.split("<main")[1]);
+  assert.ok(!q.setHome("Ama", ["news", "news"]).ok); assert.ok(!q.setHome("Ama", ["secret"]).ok); for (const c of [...QUERY_REG.home.usual, ...Object.keys(QUERY_REG.home.more)]) { assert.ok(q.setHome("Ama", [c]).ok); assert.doesNotMatch(v.draw(), /undefined/, c); }
 });

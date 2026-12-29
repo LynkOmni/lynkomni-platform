@@ -87,7 +87,7 @@ def screen(c, owner, who, role, site, team=(), client=None, now=None):
         "goals": [{"site": g["website"], "kind": g["kind"], "word": g["word"], "target": g["target"], "by_day": g["by_day"]} for g in c.keep.goals(owner, t) if g["website"] in names],
         "facts": desk.facts(owner, site), "meanings": desk.meanings(owner, site), "noted": desk.noted(owner, site), "law": [p for p, in db.execute("select page from qy_law where owner=? and site=? order by page", (owner, site))], "links": lists,
         "questions": c.asks.questions(owner, site), "names": c.asks.names(owner, site), "rivals": [r["rival"] for r in rv["rivals"]], "club": rv["club"], "hand": rv["places"], "rival_words": rv["words"], "said_no": c.begin.said_no(owner),
-        "limit": (db.execute("select places from qy_limit where owner=? and site=?", (owner, site)).fetchone() or [None])[0], "ad_results": see.ad_results(owner, site),
+        "home": c.keep.home(owner, who), "limit": (db.execute("select places from qy_limit where owner=? and site=?", (owner, site)).fetchone() or [None])[0], "ad_results": see.ad_results(owner, site),
         "sheets": [{k: x[k] for k in ("name", "note", "parts", "monthly")} for x in c.write.sheets(owner, site)], "marks": see.marks(owner, site), "asides": [{**x, "who": "" if me else x["who"]} for x in c.check.asides(owner, site)], "tones": see.tones(owner, site),
         "announcing": bool((db.execute("select on_now from qy_tell where owner=? and site=?", (owner, site)).fetchone() or [0])[0]), "history": [], "tags": c.keep.tags(owner, site),
         "listings": [x["address"] for x in st.listings(owner, site)], "fixes": [{"site": site, **f} for f in st.fixes(owner, site)], "log": [x for x in reversed(c.keep.history(owner, S["log"]))],

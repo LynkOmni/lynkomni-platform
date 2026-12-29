@@ -123,3 +123,4 @@
   .qv-side :is(th, td).n { text-align: start; }
   .qv-side td::before { content: attr(data-l) ": "; color: var(--text-secondary); }
 }
+@container qv (max-width: 520px) { .qv-row > .qv-main:has(+ .qv-btn + .qv-btn) > b { flex: 1 0 100%; } }
