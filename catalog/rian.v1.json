@@ -601,6 +601,7 @@
    "state": "to_test",
    "note": "Makes the careful tries beside qwen3.5-9b: another maker, so it does not share its misreadings."
   },
+  {"id": "gpt-oss-20b", "for": "crux", "licence": "apache-2.0", "repo": "openai/gpt-oss-20b", "memory_gb": 16, "disk_gb": 12, "state": "to_test", "note": "A third maker's opinion for Crux (29 December 2026). Apache 2.0 with a usage policy the lawyer reads first."},
   {
    "id": "gemma-4-e2b",
    "for": "flex",
