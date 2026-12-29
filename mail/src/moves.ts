@@ -9,8 +9,8 @@ export const OLD_KEPT = 14 * DAY, LOOKS_HOUR = 10, LOOKS_DAY = 30;
 export type MoveState = "ready" | "going" | "stopped" | "failed" | "done" | "undone";
 export interface OldPart { raw: string; way: string[]; use: string; count: number; last: number; valid: number; over: boolean }
 export interface OldHome { host: string; user: string; /** The old password, locked with a key that lies in another database. */ box: string; parts: OldPart[] }
-export interface Move { id: string; kind: "sign-in" | "file"; name: string; state: MoveState; at: number; ended: number | null; all: number; got: number; same: number; bad: number; /** Why it stopped by itself. */ why: string }
-const COLS = "id, kind, name, state, at, ended, total \"all\", got, same, bad, why";
+export interface Move { id: string; kind: "sign-in" | "file"; name: string; state: MoveState; at: number; ended: number | null; all: number; got: number; same: number; bad: number; /** Why it stopped by itself. */ why: string; /** How many emails of a file are up, so it goes on behind them. */ round: number }
+const COLS = "id, kind, name, state, at, ended, total \"all\", got, same, bad, why, round";
 export class Moves {
   constructor(private s: Sql) { shape(s, "moves", [["CREATE TABLE moves (id TEXT PRIMARY KEY, kind TEXT NOT NULL, name TEXT NOT NULL, state TEXT NOT NULL, at INTEGER NOT NULL, ended INTEGER, total INTEGER NOT NULL DEFAULT 0, got INTEGER NOT NULL DEFAULT 0, same INTEGER NOT NULL DEFAULT 0, bad INTEGER NOT NULL DEFAULT 0, why TEXT NOT NULL DEFAULT '', round INTEGER NOT NULL DEFAULT 0, old TEXT NOT NULL DEFAULT '')", "CREATE TABLE moved (move TEXT NOT NULL, message INTEGER NOT NULL, PRIMARY KEY (move, message)) WITHOUT ROWID", "CREATE TABLE looks (at INTEGER NOT NULL)"]]); }
   /** How often a password may be tried at another service from here: nobody guesses passwords through us. */
@@ -24,6 +24,7 @@ export class Moves {
   old(id: string): OldHome | null { const o = one<{ old: string }>(this.s, "SELECT old FROM moves WHERE id = ?", id)?.old; return o ? JSON.parse(o) as OldHome : null; }
   setOld(id: string, o: OldHome): void { this.s.run("UPDATE moves SET old = ? WHERE id = ?", JSON.stringify(o), id); }
   round(id: string): number { this.s.run("UPDATE moves SET round = round + 1 WHERE id = ?", id); return one<{ round: number }>(this.s, "SELECT round FROM moves WHERE id = ?", id)!.round; }
+  up(id: string, n: number): void { this.s.run("UPDATE moves SET round = max(round, ?) WHERE id = ? AND kind = 'file'", n, id); }
   count(id: string, how: "got" | "same" | "bad", n = 1): void { this.s.run(`UPDATE moves SET ${how} = ${how} + ? WHERE id = ?`, n, id); }
   all(id: string, n: number): void { this.s.run("UPDATE moves SET total = ? WHERE id = ?", n, id); }
   note(id: string, why: string): void { this.s.run("UPDATE moves SET why = ? WHERE id = ?", why.slice(0, 60), id); }

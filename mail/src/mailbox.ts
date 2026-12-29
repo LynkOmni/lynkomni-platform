@@ -332,6 +332,7 @@ export class Mailbox {
   moveOld(id: string): OldHome | null { return this.moves.old(id); }
   moveNote(id: string, why: string): void { this.moves.note(id, why); }
   moveCount(id: string, how: "same" | "bad", n: number): void { this.moves.count(id, how, n); }
+  moveUp(id: string, n: number): void { this.moves.up(id, n); }
   moveSet(id: string, state: MoveState, now: number, why = ""): void { this.moves.set(id, state, now, why); }
   /** Starts, or goes on where it stopped. `parts`: only these folders. */
   moveGo(id: string, now: number, parts?: number[]): Move { const m = this.moves.one(id), old = this.moves.old(id); need(m.state === "ready" || m.state === "stopped", "move_over"); if (m.kind === "sign-in") { need(old, "move_over"); if (parts) { old!.parts = old!.parts.filter((_p, n) => parts.includes(n)); need(old!.parts.length, "choose_folder"); this.moves.setOld(id, old!); this.moves.all(id, old!.parts.reduce((n, p) => n + p.count, 0)); } this.moves.set(id, "going", now); this.job("bring", `bring:${id}:${this.moves.round(id)}`, { move: id }, now); } else this.moves.set(id, "going", now); return this.moves.one(id); }

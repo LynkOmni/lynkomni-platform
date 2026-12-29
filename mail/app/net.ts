@@ -136,6 +136,7 @@ export class NetDoor implements Door {
     if (b.size > BIG) {
       const box = this.real(d.box), id = await this.bring(box, b, step); if (!id) return ""; const l = await this.ask("files.link", { box, files: [id], days: 30 }); if (l.error) { this.wrong(l); return ""; } return (l.v as { address: string }).address;
     } const a = await this.put(`upload?box=${encodeURIComponent(this.real(d.box))}`, b); if (a.error) { this.wrong(a); return ""; } return (a.v as { key: string }).key; }
+  pour(box: string, id: string, b: Uint8Array, n: number): Promise<Answer> { return this.put(`bring?box=${encodeURIComponent(box)}&id=${encodeURIComponent(id)}&n=${n}`, new Blob([b as Uint8Array<ArrayBuffer>])); }
   async bring(box: string, b: File, step: (part: number) => void): Promise<string> {
     const g = await this.ask("files.begin", { box, name: b.name, type: b.type, size: b.size }); if (g.error) { this.wrong(g); return ""; } const { id } = g.v as { id: string }, need = Array.from({ length: Math.ceil(b.size / PIECE) }, (_x, i) => i);
     const up = await inPieces(b, need, (n, x) => this.put(`piece?box=${encodeURIComponent(box)}&id=${id}&n=${n}`, x), (n) => step(n / b.size)); if (up.error) { this.wrong(up); return ""; } return id; }

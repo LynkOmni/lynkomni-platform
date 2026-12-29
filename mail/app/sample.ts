@@ -1,7 +1,7 @@
 /** Made-up mail, kept in the page: every person, company and address is invented. It answers like the engine does, so the screens can be tried. */
 import { SAID } from "./sample-law.js"; import { clean, EVERY, snippet } from "./door.js";
 export { snippet };
-import type { Question } from "../src/letter.js"; import type { Act, Answer, Box, Conv, Door, Draft, FileChip, Msg, News, Quick, Trip, Who, Way } from "./door.js";
+import { samplePour } from "./sample-move.js"; import type { Question } from "../src/letter.js"; import type { Act, Answer, Box, Conv, Door, Draft, FileChip, Msg, News, Quick, Trip, Who, Way } from "./door.js";
 const MIN = 60_000, HOUR = 60 * MIN, DAY = 24 * HOUR, KB = 1024, MB = 1024 * KB;
 const who = (name: string, email: string): Who => ({ name, email });
 const P = { ama: who("Ama Mensah", "ama@group.example"), kofi: who("Kofi Boateng", "kofi@group.example"), lena: who("Lena Hoffmann", "lena@group.example"), tunde: who("Tunde Adeyemi", "tunde@group.example"), team: who("Sales", "sales@group.example"), info: who("Info", "info@group.example"),
@@ -74,6 +74,7 @@ export class SampleDoor implements Door {
   private leads(c: Conv): boolean { const e = c.msgs.find((m) => m.from.email !== this.me.email)?.from.email ?? "", said = this.firsts.get(e); return said ?? (this.vip(e) || c.msgs.some((m) => m.from.email === this.me.email) || /@group\.example$/.test(e)); }
   step(ids: string[], s: Quick): () => void { const backs: (() => void)[] = []; for (const d of s.does) { const at = new Date(), t = new Date(at.getFullYear(), at.getMonth(), at.getDate() + 1, 8).getTime(); if (d.do === "label") backs.unshift(this.act(ids, { label: this.labels()[(d.label ?? 1) - 1] ?? this.labels()[0]!, on: true })); else if (d.do === "snooze") backs.unshift(this.act(ids, { snooze: t })); else if (d.do === "give") backs.unshift(this.act(ids, "take")); else if (["read", "unread", "star", "archive", "trash", "mute", "inbox"].includes(d.do)) backs.unshift(this.act(ids, d.do as Act)); } return () => { for (const b of backs) b(); }; }
   how: "tabs" | "first" | "plain" = "tabs"; sorted(box: string): { how: "tabs" | "first" | "plain"; tabs: string[] } { return { how: box === "me" ? this.how : "plain", tabs: this.tabs }; }
+  pour(_box: string, id: string, b: Uint8Array, n: number): Promise<Answer> { return Promise.resolve(samplePour(this, id, b, n)); }
   again(): void { this.changed(); } thread(id: string): number { return Number(id.replace(/\D/g, "")) || 0; }
   me = P.ama; all: Conv[]; private drafts = new Map<string, Draft>(); private made = 0;
   constructor(now: number, private changed: () => void = () => {}) { this.all = sampleMail(now); this.save({ id: "d-first", box: "me", to: ["mei@northbay.example"], cc: [], bcc: [], subject: "Re: Visit in April", html: "<p>Dear Mei,</p><p>The Wednesday would be best. We could start at</p>", files: [], reply: "", at: now - 5 * HOUR }); }
