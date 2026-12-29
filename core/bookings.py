@@ -93,7 +93,7 @@ class Bookings:
         if not name.strip(): return no("name")
         v = {"id": "", "place": place, "name": name.strip(), "way": way, "kind": kind, "per": "night" if way == "nights" else "guest" if way in ("seats", "tickets", "class") else "booking", "price": price, "currency": currency,
              "minutes": 60, "before": 0, "after": 0, "step": 15, "needs": [], "joins": [], "rule": "flexible", "late_bp": 0, "no_show_bp": 0, "deposit_bp": 0, "cash": True, "approve": False, "long_hold_s": 0,
-             "per_person": None, "groups": {}, "seasons": [], "codes": {}, "enter": 900, "leave": 660}
+             "per_person": None, "groups": {}, "seasons": [], "codes": {}, "enter": 900, "leave": 660, "adds": []}
         if set(x) - set(v): return no("not_whole")
         v.update(x)
         if v["per"] not in R["per"] or v["rule"] not in R["cancel"] or v["rule"] == "rule": return no("kind")
@@ -101,6 +101,7 @@ class Bookings:
         if any(not whole(b) or b > 10000 for b in [v["late_bp"], v["no_show_bp"], v["deposit_bp"], *v["codes"].values()]) or any(not whole(b) or b > 100000 for b in [*v["groups"].values(), *(y["bp"] for y in v["seasons"])]): return no("share")
         if any(not good_date(y["from"]) or not good_date(y["to"]) or y["to"] < y["from"] for y in v["seasons"]): return no("season")
         if v["long_hold_s"] > R["hold"]["ask_max_s"] or (v["per_person"] is not None and not 1 <= v["per_person"] <= R["fair"]["per_person_max"]): return no("limit")
+        if len(v["adds"]) > 30 or len({x["kind"] for x in v["adds"]}) != len(v["adds"]) or any(set(x) != {"kind", "name", "price", "per", "most"} or not str(x["kind"]).strip() or x["kind"] == "thanks" or not str(x["name"]).strip() or not whole(x["price"]) or x["per"] not in ("guest", "order", "night") or not whole(x["most"]) or not 1 <= x["most"] <= 99 for x in v["adds"]): return no("adds")
         U = s.s["units"]
         if any(not n or any(u not in U or U[u]["place"] != place for u in n) for n in v["needs"]) or any(len(j) < 2 or any(not any(u in n for n in v["needs"]) for u in j) for j in v["joins"]): return no("units")
         if way in ("time", "nights", "table", "thing") and not v["needs"]: return no("units")
@@ -223,10 +224,27 @@ class Bookings:
             for i, l in enumerate(nights): x = left if i == len(nights) - 1 else l["amount"] * cut // max(1, every); left -= x; net.append({"date": l["tag"], "amount": x})
             for f in s.taxes_on:
                 for x in f(v, a, w[0], net): lines.append({"what": "tax", **x}); total += x["amount"]
-        if total > SAFE: return "not_whole"
+        more = s._adds(v, a)
+        if isinstance(more, str): return more
+        if total + sum(x["amount"] for x in more) > SAFE: return "not_whole"
         until, fixed = R["cancel"][v["rule"]]["free_until_s"], v["rule"] == "fixed"
-        return {"lines": lines, "total": total, "currency": v["currency"], "deposit": share(total, v["deposit_bp"]), "late_fee": total if fixed else share(total, v["late_bp"]),
-                "no_show_fee": total if fixed else share(total, v["no_show_bp"]), "rule": v["rule"], "free_until": None if until is None else w[0] - until, "start": w[0]}
+        return s._with({"lines": lines, "total": total, "currency": v["currency"], "deposit": share(total, v["deposit_bp"]), "late_fee": total if fixed else share(total, v["late_bp"]),
+                        "no_show_fee": total if fixed else share(total, v["no_show_bp"]), "rule": v["rule"], "free_until": None if until is None else w[0] - until, "start": w[0]}, more)
+
+    def _adds(s, v, a):
+        """What the customer adds, at the business's own prices: never more than its most, for each guest at most once, and nothing twice."""
+        out, l = [], a.get("adds") or []
+        for x in l:
+            k = next((y for y in v.get("adds", []) if y["kind"] == x["kind"]), None)
+            if k is None or not whole(x["n"]) or x["n"] < 1 or x["n"] > (min(k["most"] * a["guests"], 99) if k["per"] == "guest" else k["most"]) or sum(y["kind"] == x["kind"] for y in l) > 1: return "adds"
+            each = k["price"] * (max(1, a.get("nights") or 1) if k["per"] == "night" else 1); out.append({"what": "add", "n": x["n"], "each": each, "amount": x["n"] * each, "tag": k["kind"]})
+        return out
+
+    @staticmethod
+    def _with(q, more):
+        """The price of the booking itself with what was added: it comes back in full until a day before, and is kept with a no-show."""
+        n = sum(x["amount"] for x in more); base = [x for x in q["lines"] if x["what"] != "add"]; had = q.get("adds", 0); out = {k: y for k, y in q.items() if k != "adds"}
+        return {**out, "lines": [*base, *more], "total": q["total"] - had + n, "no_show_fee": q["no_show_fee"] - had + n, **({"adds": n} if more else {})}
 
     # ---- booking
     def _fit(s, v, a, customer, but="", joined=False):
@@ -316,9 +334,19 @@ class Bookings:
             if over > 0: s._owe(b, over)
             return {"ok": True, "id": i, "code": s._ticket(b)}
         if b["state"] in ("cancelled", "no_show"): s._owe(b, s.paid_in(b) - s.given_back(b) - b["fee"]); return {"ok": True, "id": i, "owed_back": b["owed_back"]}
+        if b.get("tip") and not b["tip"]["paid"] and over == b["tip"]["amount"]:
+            b["tip"]["paid"], over, q = True, 0, b["quote"]; b["quote"] = {**q, "lines": [*q["lines"], {"what": "add", "n": 1, "each": amount, "amount": amount, "tag": "thanks"}], "total": total + amount}
         if over > 0: s._owe(b, over - s.given_back(b))
         if s.paid_in(b) >= total: b["cash"] = False
         return {"ok": True, "id": i}
+
+    def tip(s, i, amount, who):
+        """Something extra for the people who did it: after the visit, once, only from the customer, and it counts only when it is paid."""
+        b = s.get(i)
+        if not b or b["customer"] != who: return no("not_allowed")
+        if b["state"] != "checked_in" or s.now() < b["from"] or s.now() > b["to"] + 14 * DAY or (b.get("tip") or {}).get("paid") or s.paid_in(b) < b["quote"]["total"]: return no("state")
+        if not whole(amount) or amount < 1: return no("not_whole")
+        b["tip"] = {"amount": amount, "paid": False}; s.touched.add(i); return {"ok": True, "id": i, "ask": amount}
 
     def refunded(s, i, amount, ref):
         b = s.get(i)
@@ -335,7 +363,9 @@ class Bookings:
         s._set(b, "cancelled", by); s._owe(b, s.paid_in(b)); s._freed(); return {"ok": True, "id": i}
 
     # ---- changing and cancelling
-    def fee_now(s, b): return 0 if b["quote"]["free_until"] is not None and s.now() <= b["quote"]["free_until"] else b["quote"]["late_fee"]
+    def fee_now(s, b):
+        """What cancelling costs now: the booking by its own rule, and what was added only in the last day."""
+        q = b["quote"]; return (0 if q["free_until"] is not None and s.now() <= q["free_until"] else q["late_fee"]) + (q.get("adds", 0) if s.now() > b["from"] - DAY else 0)
 
     def cancel(s, i, by, who):
         b = s.get(i)
@@ -361,8 +391,14 @@ class Bookings:
         if not b or b["state"] != "confirmed": return no("state" if b else "no_booking")
         desk = s.may(who, "desk")
         if not desk and who != b["customer"]: return no("not_allowed")
+        ask, v = {**b["ask"], **a}, s.service(b["service"])
+        if set(a) == {"adds"}:                                       # only more of what is added: the price of the booking itself stays as it was
+            had, more = {x["kind"]: x["n"] for x in b["ask"].get("adds") or []}, s._adds(v, ask)
+            if isinstance(more, str): return no(more)
+            if b["from"] <= s.now() or any(next((x["n"] for x in a["adds"] if x["kind"] == k), 0) < n for k, n in had.items()): return no("too_late")
+            was = b["quote"]["total"]; b["ask"], b["quote"] = ask, s._with(b["quote"], more); s._log(b, "changed", who); s._owe(b, s.paid_in(b) - s.given_back(b) - b["quote"]["total"]); return {"ok": True, "id": i, "more": b["quote"]["total"] - was}
         if not desk and s.fee_now(b) > 0: return no("too_late")
-        ask, v = {**b["ask"], **a}, s.service(b["service"]); q = s.quote(b["service"], ask)
+        q = s.quote(b["service"], ask)
         if isinstance(q, str): return no(q)
         f = s._fit(v, ask, b["customer"], i)
         if isinstance(f, str): return no(f)
@@ -370,6 +406,19 @@ class Bookings:
         b.update(ask=ask, **{"from": f["from"]}, to=f["to"], units=f["units"], seats=f["seats"], session=ask.get("session") or None, guests=ask["guests"], quote=q, asked=None, coming=False)
         s._index(b); s._log(b, "changed", who); s._owe(b, s.paid_in(b) - s.given_back(b) - q["total"]); s._freed()
         return {"ok": True, "id": i, "more": q["total"] - was, "code": s._ticket(b)}
+
+    def can_move(s, i, a, who):
+        """What the same booking would cost with this change, its own place counted as free; or why it does not work. Nothing changes."""
+        b = s.get(i)
+        if not b or b["state"] != "confirmed": return "state" if b else "no_booking"
+        ask, v = {**b["ask"], **a}, s.service(b["service"])
+        if set(a) == {"adds"}:
+            more = s._adds(v, ask); had = {x["kind"]: x["n"] for x in b["ask"].get("adds") or []}
+            return more if isinstance(more, str) else "too_late" if b["from"] <= s.now() or any(next((x["n"] for x in a["adds"] if x["kind"] == k), 0) < n for k, n in had.items()) else s._with(b["quote"], more)
+        if not s.may(who, "desk") and s.fee_now(b) > 0: return "too_late"
+        q = s.quote(b["service"], ask)
+        if isinstance(q, str): return q
+        f = s._fit(v, ask, b["customer"], i); return f if isinstance(f, str) else q
 
     def no_show(s, i, by):
         b = s.get(i)

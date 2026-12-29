@@ -11,6 +11,7 @@ from core import bookings as B  # noqa: E402
 
 OUT = os.path.join(ROOT, "contract", "vectors", "bookings.v1.json")
 PEOPLE = {"ann": "owner", "max": "manager", "dee": "desk", "sam": "staff"}
+ADDS = [{"kind": "drink", "name": "Drink", "price": 350, "per": "guest", "most": 2}, {"kind": "photo", "name": "Photo", "price": 1999, "per": "order", "most": 3}, {"kind": "cot", "name": "Cot", "price": 700, "per": "night", "most": 1}]
 HOURS = [[[540, 720], [780, 1080]]] * 5 + [[[600, 840]], []]
 
 
@@ -29,8 +30,8 @@ def set_up(zone, start):
     return [["add_place", ["Main", zone, "ann"]], ["add_place", ["", zone, "ann"]], ["add_place", ["Other", "No/Where", "ann"]], ["add_place", ["Other", zone, "sam"]],
             ["add_unit", ["pl1", "Ann", "person", "ann", 1, HOURS]], ["add_unit", ["pl1", "Ben", "person", "max", 1, None]], ["add_unit", ["pl1", "Chair", "thing", "ann", 1, None]],
             ["add_unit", ["pl1", "Room 1", "room", "ann", 2, None]], ["add_unit", ["pl1", "Room 2", "room", "ann", 4, None]], ["add_unit", ["pl1", "Table 1", "table", "ann", 2, None]], ["add_unit", ["pl1", "Table 2", "table", "ann", 2, None]], ["add_unit", ["pl1", "Hall", "space", "ann", 80, None]],
-            ["add_service", ["ann", "pl1", "Cut", "time", "appointment", 2500, "EUR", {"minutes": 45, "after": 15, "needs": [["un2", "un3"], ["un4"]], "late_bp": 5000, "no_show_bp": 10000, "codes": {"TEN": 1000}}]],
-            ["add_service", ["ann", "pl1", "Room", "nights", "stay", 8000, "EUR", {"needs": [["un5", "un6"]], "rule": "standard", "late_bp": 10000, "deposit_bp": 2000, "seasons": [{"from": "2027-03-26", "to": "2027-03-30", "days": None, "minutes": None, "bp": 15000}], "long_hold_s": 7200}]],
+            ["add_service", ["ann", "pl1", "Cut", "time", "appointment", 2500, "EUR", {"minutes": 45, "after": 15, "needs": [["un2", "un3"], ["un4"]], "late_bp": 5000, "no_show_bp": 10000, "codes": {"TEN": 1000}, "adds": ADDS}]],
+            ["add_service", ["ann", "pl1", "Room", "nights", "stay", 8000, "EUR", {"needs": [["un5", "un6"]], "rule": "standard", "late_bp": 10000, "deposit_bp": 2000, "adds": ADDS, "seasons": [{"from": "2027-03-26", "to": "2027-03-30", "days": None, "minutes": None, "bp": 15000}], "long_hold_s": 7200}]],
             ["add_service", ["ann", "pl1", "Dinner", "table", "table", 0, "EUR", {"minutes": 90, "step": 30, "needs": [["un7", "un8"]], "joins": [["un7", "un8"]]}]],
             ["add_service", ["max", "pl1", "Bus", "seats", "transport", 1500, "EUR", {"cash": False, "rule": "fixed", "groups": {"child": 5000, "senior": 7500}, "per_person": 4}]],
             ["add_service", ["ann", "pl1", "Yoga", "class", "class", 1200, "EUR", {"approve": True}]],
@@ -39,7 +40,16 @@ def set_up(zone, start):
             ["add_session", ["max", "sv13", start + 3 * 86400, 120, 0, ["1A", "1B", "2A", "2B", "3A", "3B"]]], ["add_session", ["max", "sv14", start + 2 * 86400, None, 3, None]], ["add_session", ["max", "sv14", start - 1, None, 3, None]], ["add_session", ["max", "sv13", start + 86400, 60, 5, None]]]
 
 
+def adds_for(r): return [{"kind": k, "n": r.randrange(1, 4)} for k in r.sample(["drink", "photo", "cot", "nope"] if r.random() < .2 else ["drink", "photo", "cot"], r.randrange(1, 3))]
+
+
 def ask_for(r, svc, now, zone):
+    a = bare_ask(r, svc, now, zone)
+    if svc in ("sv10", "sv11") and (now // 5) % 3 == 0: a["adds"] = adds_for(random.Random(now))
+    return a
+
+
+def bare_ask(r, svc, now, zone):
     d = B.day_plus(B.date_of(now, zone), r.randrange(0, 5))
     if svc == "sv11": return {"date": d, "nights": r.randrange(0, 4), "guests": r.randrange(1, 6)}
     if svc == "sv13": n = r.randrange(1, 4); return {"session": "ss16", "seats": r.sample(["1A", "1B", "2A", "2B", "3A", "3B"], n if r.random() < .9 else 1), "guests": n, "groups": {"child": 1} if r.random() < .3 else {}}
@@ -90,6 +100,12 @@ def case(seed, zone, day0, steps):
         elif m < .96: act("settle_clash", [i, "cancel", "max"])
         elif m < .98: act("free", [r.choice(["sv10", "sv12", "sv15"]), B.day_plus(B.date_of(c.t, zone), r.randrange(0, 4)), r.randrange(1, 4)])
         else: act("day", ["pl1", B.day_plus(B.date_of(c.t, zone), r.randrange(0, 4)), r.choice(["sam", "cu1"])]); act("left", ["ss16"])
+        o = random.Random(seed * 1000 + k)                           # its own row of chances, so the acts above stay as they were
+        if o.random() < .25 and B_:
+            i = o.choice([x for x in B_ if e.get(x)["service"] in ("sv10", "sv11") and e.get(x)["state"] == "confirmed"] or B_); act("change", [i, {"adds": adds_for(o)}, e.get(i)["customer"] if o.random() < .8 else "cu9"])
+        if o.random() < .2:
+            i = o.choice([x for x in B_ if e.get(x)["state"] == "checked_in"] or B_ or ["bk0"]); who = (e.get(i) or {}).get("customer", "x"); t = act("tip", [i, o.choice([0, 500, 500]), who if o.random() < .8 else "cu9"])
+            if t["ok"]: act("paid", [i, o.choice([500, 500, 400]), f"tip{k}"])
         if k == steps - 15: [act("call_off", x) for x in (["ss16", "dee"], ["ss99", "ann"], ["ss16", "ann"], ["ss16", "max"])]; act("left", ["ss16"])
         if k % 40 == 39 or k == steps - 1: done[-1]["all"] = [e.status_for(x) | {"owed_back": e.get(x)["owed_back"], "units": e.get(x)["units"]} for x in e.s["bookings"]]
     return {"zone": zone, "steps": done}
