@@ -3,7 +3,7 @@
 import { RIAN } from "./rian.generated.js";
 import { rhSentences } from "./rianchat.js";
 import { RIAN_DIGEST } from "./riandigest.generated.js";
-import { RI_MONTH, RI_MONTHS, riJson, riMarks, riNamed, riNumbersIn, riOrdersIn, riOwnDecimal, riPassages, riSame, riSpaces, riStrange, riWordAt } from "./rian.js";
+import { RI_MONTH, RI_MONTHS, riJson, riMarks, riNamed, riNumbersIn, riOrdersIn, riOwnDecimal, riPassages, riSame, riSpaces, riStrange, riUnsure, riWordAt } from "./rian.js";
 
 export interface RgPassage { n: number; page: number; text: string }
 export interface RgPoint { point: string; page: number; quote: string; passage: number }
@@ -55,7 +55,7 @@ function rgChecked(job: RgJob, part: readonly RgPassage[], x: Record<string, unk
 export function rgStop(job: RgJob): RgJob { if (job.state === "reading") job.state = "stopped"; return job; }
 /** The sentences of a passage that hold a figure and that no quote taken from it covers. */
 function rgUnsaid(job: RgJob, p: RgPassage, quotes: readonly string[]): { page: number; text: string }[] {
-  return p.text.split("\n").flatMap((line) => rhSentences(line, true)[0].map(riSpaces).filter((s) => riNumbersIn(s, job.decimal).length > 0 && (/[\u0e00-\u0eff\u3040-\u30ff\u3400-\u9fff]/.test(s) || s.split(" ").length >= RGD.unsaid_words_min) && !quotes.some((q) => s.includes(q) || q.includes(s.replace(/^[ .,;:!?\u3002\u061f\u0964]+|[ .,;:!?\u3002\u061f\u0964]+$/g, "")))).map((text) => ({ page: p.page, text })));
+  return p.text.split("\n").flatMap((line) => rhSentences(line, true)[0].map(riSpaces).filter((s) => riNumbersIn(s, job.decimal).length + riUnsure(s, job.decimal).length > 0 && (/[\u0e00-\u0eff\u3040-\u30ff\u3400-\u9fff]/.test(s) || s.split(" ").length >= RGD.unsaid_words_min) && !quotes.some((q) => s.includes(q) || q.includes(s.replace(/^[ .,;:!?\u3002\u061f\u0964]+|[ .,;:!?\u3002\u061f\u0964]+$/g, "")))).map((text) => ({ page: p.page, text })));
 }
 /** The points in the document's order, and what a reader must know about the summary itself: unsaid are the sentences read that hold a figure and that no point quotes. */
 export function rgResult(job: RgJob): { state: string; points: RgPoint[]; dropped: number; left_out: number; unsaid: { page: number; text: string }[]; read: number; of: number } {
