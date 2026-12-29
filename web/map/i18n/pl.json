@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "1ca00ca103d35ada53a2c1904d934215e35a552cccad878dc662ea3eaa928c6b",
+ "source_sha256": "1640eed74a9c2a5b07d8409b1a10e0582f7181a4691f6415d5a4478178ebeea5",
  "texts": {
   "mp_a_booking": "Rezerwacja",
   "mp_a_collection": "Odbiór towaru",
@@ -238,6 +238,7 @@
   "mp_in_door": "Układ potrzebuje drzwi wejściowych.",
   "mp_in_flat": "Bez schodów",
   "mp_in_goods": "Produkty i ich miejsca",
+  "mp_in_goods_eg": "Ryż: Półka 01",
   "mp_in_goods_s": "Po jednym w wierszu: produkt, dwukropek, potem jego miejsce.",
   "mp_in_h": "Wewnątrz tego budynku",
   "mp_in_hide": "Czego inni nigdy nie widzą",

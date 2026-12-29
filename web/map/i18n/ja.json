@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "1ca00ca103d35ada53a2c1904d934215e35a552cccad878dc662ea3eaa928c6b",
+ "source_sha256": "1640eed74a9c2a5b07d8409b1a10e0582f7181a4691f6415d5a4478178ebeea5",
  "texts": {
   "mp_a_booking": "予約",
   "mp_a_collection": "荷物の受け取り",
@@ -238,6 +238,7 @@
   "mp_in_door": "配置図には入口のドアが必要です。",
   "mp_in_flat": "階段を使わない",
   "mp_in_goods": "商品と置き場所",
+  "mp_in_goods_eg": "米: 棚 01",
   "mp_in_goods_s": "1行に1つ：商品、コロン、置き場所の順に書きます。",
   "mp_in_h": "この建物の中",
   "mp_in_hide": "ほかの人には決して見えないもの",

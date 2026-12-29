@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "1ca00ca103d35ada53a2c1904d934215e35a552cccad878dc662ea3eaa928c6b",
+ "source_sha256": "1640eed74a9c2a5b07d8409b1a10e0582f7181a4691f6415d5a4478178ebeea5",
  "texts": {
   "mp_a_booking": "বুকিং",
   "mp_a_collection": "মাল সংগ্রহ",
@@ -238,6 +238,7 @@
   "mp_in_door": "নকশায় একটি প্রবেশদ্বার দরকার।",
   "mp_in_flat": "সিঁড়ি ছাড়া",
   "mp_in_goods": "পণ্য এবং সেগুলো কোথায় আছে",
+  "mp_in_goods_eg": "চাল: তাক 01",
   "mp_in_goods_s": "প্রতি লাইনে একটি: পণ্য, কোলন, তারপর তার জায়গা।",
   "mp_in_h": "এই ভবনের ভেতরে",
   "mp_in_hide": "অন্যরা যা কখনও দেখে না",

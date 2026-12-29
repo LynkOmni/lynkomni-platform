@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "1ca00ca103d35ada53a2c1904d934215e35a552cccad878dc662ea3eaa928c6b",
+ "source_sha256": "1640eed74a9c2a5b07d8409b1a10e0582f7181a4691f6415d5a4478178ebeea5",
  "texts": {
   "mp_a_booking": "Ìfipamọ́ àyè",
   "mp_a_collection": "Gbígba ẹrù",
@@ -238,6 +238,7 @@
   "mp_in_door": "Ètò náà nílò ilẹ̀kùn àbáwọlé.",
   "mp_in_flat": "Láìsí àtẹ̀gùn",
   "mp_in_goods": "Àwọn ọjà àti ibi tí wọ́n wà",
+  "mp_in_goods_eg": "Ìrẹsì: Pẹpẹ 01",
   "mp_in_goods_s": "Ọ̀kan lórí ìlà kọ̀ọ̀kan: ọjà náà, àmì kólónì, lẹ́yìn náà ibi tí ó wà.",
   "mp_in_h": "Nínú ilé yìí",
   "mp_in_hide": "Ohun tí àwọn ẹlòmíràn kì í rí láé",

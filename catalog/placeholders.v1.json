@@ -160,7 +160,8 @@
    "ts/src/planmore.ts": "A photo of the hall to draw a layout on is read on the person's own device and never sent, so there is no upload to show (LynkLayout).",
    "ts/src/planview.ts": "A guest list is read on the host's own device into the layout, so there is no upload to show (LynkLayout).",
    "ts/src/soundview.ts": "The sound a person picks is read, edited and kept on their own device and never sent, so there is no upload to show (catalog/notice.v1.json sound_groups).",
-   "ts/src/queryview.ts": "A person's own list of search words is read on their own device and never sent, so there is no upload to show (ts/src/queryfile.ts)."
+   "ts/src/queryview.ts": "A person's own list of search words is read on their own device and never sent, so there is no upload to show (ts/src/queryfile.ts).",
+   "ts/src/insideview.ts": "A building's layout is read on the team's own device first; only the confirmed plan is shown to visitors, so there is no upload of the file to show (catalog/map.v1.json inside)."
   },
   "no_draft": {
    "id=\"kp-file\"": "The card partner's own file of payments, pasted to compare it with the books: it is read on the screen and never kept, not even as a draft.",

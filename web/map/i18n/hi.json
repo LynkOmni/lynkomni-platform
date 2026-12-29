@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "1ca00ca103d35ada53a2c1904d934215e35a552cccad878dc662ea3eaa928c6b",
+ "source_sha256": "1640eed74a9c2a5b07d8409b1a10e0582f7181a4691f6415d5a4478178ebeea5",
  "texts": {
   "mp_a_booking": "बुकिंग",
   "mp_a_collection": "सामान लेना",
@@ -238,6 +238,7 @@
   "mp_in_door": "नक्शे में प्रवेश द्वार होना चाहिए।",
   "mp_in_flat": "बिना सीढ़ियों के",
   "mp_in_goods": "उत्पाद और वे कहाँ रखे हैं",
+  "mp_in_goods_eg": "चावल: शेल्फ़ 01",
   "mp_in_goods_s": "हर पंक्ति में एक: उत्पाद, कोलन, फिर उसकी जगह।",
   "mp_in_h": "इस इमारत के अंदर",
   "mp_in_hide": "जो दूसरे कभी नहीं देखते",

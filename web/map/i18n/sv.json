@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "1ca00ca103d35ada53a2c1904d934215e35a552cccad878dc662ea3eaa928c6b",
+ "source_sha256": "1640eed74a9c2a5b07d8409b1a10e0582f7181a4691f6415d5a4478178ebeea5",
  "texts": {
   "mp_a_booking": "Bokning",
   "mp_a_collection": "Hämta varor",
@@ -238,6 +238,7 @@
   "mp_in_door": "Layouten behöver en entrédörr.",
   "mp_in_flat": "Utan trappor",
   "mp_in_goods": "Produkter och var de står",
+  "mp_in_goods_eg": "Ris: Hylla 01",
   "mp_in_goods_s": "En på varje rad: produkten, kolon, sedan platsen.",
   "mp_in_h": "Inne i den här byggnaden",
   "mp_in_hide": "Det andra aldrig ser",

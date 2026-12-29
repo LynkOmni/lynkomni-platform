@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ar",
  "native": "العربية",
- "source_sha256": "1ca00ca103d35ada53a2c1904d934215e35a552cccad878dc662ea3eaa928c6b",
+ "source_sha256": "1640eed74a9c2a5b07d8409b1a10e0582f7181a4691f6415d5a4478178ebeea5",
  "texts": {
   "mp_a_booking": "حجز",
   "mp_a_collection": "استلام بضائع",
@@ -238,6 +238,7 @@
   "mp_in_door": "يحتاج المخطط إلى باب دخول.",
   "mp_in_flat": "من دون درج",
   "mp_in_goods": "المنتجات وأماكنها",
+  "mp_in_goods_eg": "أرز: رف 01",
   "mp_in_goods_s": "واحد في كل سطر: المنتج، ثم نقطتان، ثم مكانه.",
   "mp_in_h": "داخل هذا المبنى",
   "mp_in_hide": "ما لا يراه الآخرون أبدًا",

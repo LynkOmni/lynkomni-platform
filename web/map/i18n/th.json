@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "th",
  "native": "ไทย",
- "source_sha256": "1ca00ca103d35ada53a2c1904d934215e35a552cccad878dc662ea3eaa928c6b",
+ "source_sha256": "1640eed74a9c2a5b07d8409b1a10e0582f7181a4691f6415d5a4478178ebeea5",
  "texts": {
   "mp_a_booking": "การจอง",
   "mp_a_collection": "รับสินค้า",
@@ -238,6 +238,7 @@
   "mp_in_door": "ผังต้องมีประตูทางเข้า",
   "mp_in_flat": "ไม่ใช้บันได",
   "mp_in_goods": "สินค้าและจุดที่วาง",
+  "mp_in_goods_eg": "ข้าวสาร: ชั้นวาง 01",
   "mp_in_goods_s": "บรรทัดละหนึ่งอย่าง: สินค้า เครื่องหมายทวิภาค แล้วตามด้วยจุดที่วาง",
   "mp_in_h": "ภายในอาคารนี้",
   "mp_in_hide": "สิ่งที่คนอื่นไม่มีวันเห็น",

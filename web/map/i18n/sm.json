@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "1ca00ca103d35ada53a2c1904d934215e35a552cccad878dc662ea3eaa928c6b",
+ "source_sha256": "1640eed74a9c2a5b07d8409b1a10e0582f7181a4691f6415d5a4478178ebeea5",
  "texts": {
   "mp_a_booking": "Tusi o le nofoaga",
   "mp_a_collection": "Aoina o oloa",
@@ -238,6 +238,7 @@
   "mp_in_door": "E manaʻomia e le ata se faitotoʻa ulufale.",
   "mp_in_flat": "Aunoa ma se faʻasitepu",
   "mp_in_goods": "Oloa ma mea o loʻo iai",
+  "mp_in_goods_eg": "Araisa: Fata 01",
   "mp_in_goods_s": "Taʻitasi i le laina: le oloa, le koloni, ona sosoʻo lea ma lona nofoaga.",
   "mp_in_h": "I totonu o lenei fale",
   "mp_in_hide": "Mea e lē vaʻaia lava e isi",

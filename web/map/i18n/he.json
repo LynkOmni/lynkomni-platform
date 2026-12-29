@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "1ca00ca103d35ada53a2c1904d934215e35a552cccad878dc662ea3eaa928c6b",
+ "source_sha256": "1640eed74a9c2a5b07d8409b1a10e0582f7181a4691f6415d5a4478178ebeea5",
  "texts": {
   "mp_a_booking": "הזמנת מקום",
   "mp_a_collection": "איסוף סחורה",
@@ -238,6 +238,7 @@
   "mp_in_door": "הפריסה צריכה דלת כניסה.",
   "mp_in_flat": "בלי מדרגות",
   "mp_in_goods": "מוצרים ומקומם",
+  "mp_in_goods_eg": "אורז: מדף 01",
   "mp_in_goods_s": "אחד בכל שורה: המוצר, נקודתיים, ואז מקומו.",
   "mp_in_h": "בתוך הבניין הזה",
   "mp_in_hide": "מה שאחרים אף פעם לא רואים",

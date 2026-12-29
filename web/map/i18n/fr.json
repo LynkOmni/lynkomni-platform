@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "1ca00ca103d35ada53a2c1904d934215e35a552cccad878dc662ea3eaa928c6b",
+ "source_sha256": "1640eed74a9c2a5b07d8409b1a10e0582f7181a4691f6415d5a4478178ebeea5",
  "texts": {
   "mp_a_booking": "Réservation",
   "mp_a_collection": "Retrait de marchandises",
@@ -238,6 +238,7 @@
   "mp_in_door": "Il manque une porte d'entrée à la disposition.",
   "mp_in_flat": "Sans escalier",
   "mp_in_goods": "Produits et leur emplacement",
+  "mp_in_goods_eg": "Riz: Étagère 01",
   "mp_in_goods_s": "Un par ligne : le produit, deux-points, puis son emplacement.",
   "mp_in_h": "À l'intérieur de ce bâtiment",
   "mp_in_hide": "Ce que les autres ne voient jamais",

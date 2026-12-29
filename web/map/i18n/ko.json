@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "1ca00ca103d35ada53a2c1904d934215e35a552cccad878dc662ea3eaa928c6b",
+ "source_sha256": "1640eed74a9c2a5b07d8409b1a10e0582f7181a4691f6415d5a4478178ebeea5",
  "texts": {
   "mp_a_booking": "예약",
   "mp_a_collection": "물건 받기",
@@ -238,6 +238,7 @@
   "mp_in_door": "배치도에 출입문이 필요합니다.",
   "mp_in_flat": "계단 없이",
   "mp_in_goods": "상품과 놓인 곳",
+  "mp_in_goods_eg": "쌀: 선반 01",
   "mp_in_goods_s": "한 줄에 하나씩: 상품, 쌍점, 그다음 놓인 곳.",
   "mp_in_h": "이 건물 안",
   "mp_in_hide": "다른 사람이 절대 보지 못하는 것",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "1ca00ca103d35ada53a2c1904d934215e35a552cccad878dc662ea3eaa928c6b",
+ "source_sha256": "1640eed74a9c2a5b07d8409b1a10e0582f7181a4691f6415d5a4478178ebeea5",
  "texts": {
   "mp_a_booking": "Reserva",
   "mp_a_collection": "Recoger mercancía",
@@ -238,6 +238,7 @@
   "mp_in_door": "El plano necesita una puerta de entrada.",
   "mp_in_flat": "Sin escaleras",
   "mp_in_goods": "Productos y dónde están",
+  "mp_in_goods_eg": "Arroz: Estante 01",
   "mp_in_goods_s": "Uno en cada línea: el producto, dos puntos y su lugar.",
   "mp_in_h": "Dentro de este edificio",
   "mp_in_hide": "Lo que los demás nunca ven",

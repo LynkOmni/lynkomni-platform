@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "1ca00ca103d35ada53a2c1904d934215e35a552cccad878dc662ea3eaa928c6b",
+ "source_sha256": "1640eed74a9c2a5b07d8409b1a10e0582f7181a4691f6415d5a4478178ebeea5",
  "texts": {
   "mp_a_booking": "Đặt chỗ",
   "mp_a_collection": "Lấy hàng",
@@ -238,6 +238,7 @@
   "mp_in_door": "Sơ đồ cần có cửa ra vào.",
   "mp_in_flat": "Không dùng cầu thang",
   "mp_in_goods": "Sản phẩm và chỗ đặt",
+  "mp_in_goods_eg": "Gạo: Kệ 01",
   "mp_in_goods_s": "Mỗi dòng một món: sản phẩm, dấu hai chấm, rồi chỗ đặt.",
   "mp_in_h": "Bên trong tòa nhà này",
   "mp_in_hide": "Những gì người khác không bao giờ thấy",

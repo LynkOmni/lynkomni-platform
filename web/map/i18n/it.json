@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "1ca00ca103d35ada53a2c1904d934215e35a552cccad878dc662ea3eaa928c6b",
+ "source_sha256": "1640eed74a9c2a5b07d8409b1a10e0582f7181a4691f6415d5a4478178ebeea5",
  "texts": {
   "mp_a_booking": "Prenotazione",
   "mp_a_collection": "Ritiro merci",
@@ -238,6 +238,7 @@
   "mp_in_door": "La pianta ha bisogno di una porta d'ingresso.",
   "mp_in_flat": "Senza scale",
   "mp_in_goods": "Prodotti e dove si trovano",
+  "mp_in_goods_eg": "Riso: Scaffale 01",
   "mp_in_goods_s": "Uno per riga: il prodotto, due punti, poi il suo posto.",
   "mp_in_h": "Dentro questo edificio",
   "mp_in_hide": "Ciò che gli altri non vedono mai",

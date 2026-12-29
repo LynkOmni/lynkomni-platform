@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ur",
  "native": "اردو",
- "source_sha256": "1ca00ca103d35ada53a2c1904d934215e35a552cccad878dc662ea3eaa928c6b",
+ "source_sha256": "1640eed74a9c2a5b07d8409b1a10e0582f7181a4691f6415d5a4478178ebeea5",
  "texts": {
   "mp_a_booking": "بکنگ",
   "mp_a_collection": "سامان لینا",
@@ -238,6 +238,7 @@
   "mp_in_door": "نقشے میں داخلی دروازہ ہونا چاہیے۔",
   "mp_in_flat": "سیڑھیوں کے بغیر",
   "mp_in_goods": "مصنوعات اور ان کی جگہ",
+  "mp_in_goods_eg": "چاول: شیلف 01",
   "mp_in_goods_s": "ہر سطر میں ایک: مصنوع، کولن، پھر اس کی جگہ۔",
   "mp_in_h": "اس عمارت کے اندر",
   "mp_in_hide": "جو دوسرے کبھی نہیں دیکھتے",

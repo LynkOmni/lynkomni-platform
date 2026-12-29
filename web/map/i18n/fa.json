@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fa",
  "native": "فارسی",
- "source_sha256": "1ca00ca103d35ada53a2c1904d934215e35a552cccad878dc662ea3eaa928c6b",
+ "source_sha256": "1640eed74a9c2a5b07d8409b1a10e0582f7181a4691f6415d5a4478178ebeea5",
  "texts": {
   "mp_a_booking": "رزرو",
   "mp_a_collection": "گرفتن کالا",
@@ -238,6 +238,7 @@
   "mp_in_door": "چیدمان به یک در ورودی نیاز دارد.",
   "mp_in_flat": "بدون پله",
   "mp_in_goods": "محصولات و جای آن‌ها",
+  "mp_in_goods_eg": "برنج: قفسه 01",
   "mp_in_goods_s": "در هر خط یکی: محصول، دونقطه، سپس جای آن.",
   "mp_in_h": "داخل این ساختمان",
   "mp_in_hide": "آنچه دیگران هرگز نمی‌بینند",

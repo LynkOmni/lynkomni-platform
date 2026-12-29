@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "1ca00ca103d35ada53a2c1904d934215e35a552cccad878dc662ea3eaa928c6b",
+ "source_sha256": "1640eed74a9c2a5b07d8409b1a10e0582f7181a4691f6415d5a4478178ebeea5",
  "texts": {
   "mp_a_booking": "Foglalás",
   "mp_a_collection": "Áru átvétele",
@@ -238,6 +238,7 @@
   "mp_in_door": "Az elrendezésnek bejárati ajtó kell.",
   "mp_in_flat": "Lépcső nélkül",
   "mp_in_goods": "Termékek és a helyük",
+  "mp_in_goods_eg": "Rizs: 01. polc",
   "mp_in_goods_s": "Soronként egy: a termék, kettőspont, majd a helye.",
   "mp_in_h": "Az épület belseje",
   "mp_in_hide": "Amit mások soha nem látnak",

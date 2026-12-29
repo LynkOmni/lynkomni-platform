@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "1ca00ca103d35ada53a2c1904d934215e35a552cccad878dc662ea3eaa928c6b",
+ "source_sha256": "1640eed74a9c2a5b07d8409b1a10e0582f7181a4691f6415d5a4478178ebeea5",
  "texts": {
   "mp_a_booking": "預約",
   "mp_a_collection": "取貨",
@@ -238,6 +238,7 @@
   "mp_in_door": "配置圖需要一個入口門。",
   "mp_in_flat": "不走樓梯",
   "mp_in_goods": "商品及其位置",
+  "mp_in_goods_eg": "大米: 貨架 01",
   "mp_in_goods_s": "每行一個：商品、冒號，然後是位置。",
   "mp_in_h": "這座建築內部",
   "mp_in_hide": "其他人永遠看不到的內容",

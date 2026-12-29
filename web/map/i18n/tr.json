@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "1ca00ca103d35ada53a2c1904d934215e35a552cccad878dc662ea3eaa928c6b",
+ "source_sha256": "1640eed74a9c2a5b07d8409b1a10e0582f7181a4691f6415d5a4478178ebeea5",
  "texts": {
   "mp_a_booking": "Rezervasyon",
   "mp_a_collection": "Mal teslim alma",
@@ -238,6 +238,7 @@
   "mp_in_door": "Yerleşimin bir giriş kapısı olmalı.",
   "mp_in_flat": "Merdivensiz",
   "mp_in_goods": "Ürünler ve durdukları yer",
+  "mp_in_goods_eg": "Pirinç: Raf 01",
   "mp_in_goods_s": "Her satıra bir tane: ürün, iki nokta, sonra yeri.",
   "mp_in_h": "Bu binanın içi",
   "mp_in_hide": "Başkalarının asla görmediği",

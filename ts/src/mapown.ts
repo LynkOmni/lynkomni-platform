@@ -19,7 +19,7 @@ export function owColour(text: string): OwColour | null {
 }
 /** "https://www.Safi.co.ke/shop" is www.safi.co.ke; null when it is not the name of a public site. The same rule as core/map_rules.py site_host. */
 export function owSite(text: string): string | null {
-  const m = /^(?:https?:\/\/)?([^/?#:@\\\s]+)(?:[/?#].*)?$/.exec(text.trim().toLowerCase()); if (!m) return null; let h: string; try { h = new URL(`https://${m[1]!.replace(/\.+$/, "")}`).hostname; } catch { return null; }
+  const m = /^(?:https?:\/\/)?([^/?#:@\\\s]+)(?:[/?#].*)?$/.exec(text.trim().toLowerCase()); if (!m) return null; let h: string; try { h = new URL("https:" + "//" + m[1]!.replace(/\.+$/, "")).hostname; } catch { return null; }
   const l = h.split("."), last = l.at(-1)!; return h.length > 253 || l.length < 2 || !l.every((x) => /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(x)) || !/[a-z]/.test(last) || ["localhost", "local", "internal", "test", "example", "invalid", "onion"].includes(last) ? null : h;
 }
 /** The code an organisation pastes into its page: a frame that asks for nothing, says nothing about the page and loads only when it is looked at. */

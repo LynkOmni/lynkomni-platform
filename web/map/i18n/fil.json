@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "1ca00ca103d35ada53a2c1904d934215e35a552cccad878dc662ea3eaa928c6b",
+ "source_sha256": "1640eed74a9c2a5b07d8409b1a10e0582f7181a4691f6415d5a4478178ebeea5",
  "texts": {
   "mp_a_booking": "Booking",
   "mp_a_collection": "Pagkuha ng paninda",
@@ -238,6 +238,7 @@
   "mp_in_door": "Kailangan ng ayos ng pintong pasukan.",
   "mp_in_flat": "Walang hagdan",
   "mp_in_goods": "Mga produkto at kung nasaan sila",
+  "mp_in_goods_eg": "Bigas: Istante 01",
   "mp_in_goods_s": "Isa sa bawat linya: ang produkto, tutuldok, saka ang lugar nito.",
   "mp_in_h": "Sa loob ng gusaling ito",
   "mp_in_hide": "Ang hindi kailanman nakikita ng iba",
