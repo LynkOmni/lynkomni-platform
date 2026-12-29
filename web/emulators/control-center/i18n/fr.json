@@ -286,7 +286,7 @@
   "crv_training": "Formation",
   "crv_waiting": "Contrôles en attente",
   "crv_why": "Pourquoi c’est ici",
-  "ctv_approvals": "{n} validation(s) sur 2",
+  "ctv_approvals": "Validations : {n} sur 2",
   "ctv_ask": "Demander une deuxième validation",
   "ctv_basic": "Téléphone basique",
   "ctv_body": "Qui demande",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "9f63f74181d717d141de7069979b2da7973f1ce40a6fbbb0baa4cb3eeaddc82d",
+ "source_sha256": "802a54a8b99d09c21f4e9e2ff4edd0390884713162ef11285d4739213b36ce8f",
  "texts": {
   "acl_accounts_added": "{n} accounts added.",
   "acl_accounts_how": "Add as many accounts as you need: type each one in a row, add rows, or paste them from a spreadsheet.",
@@ -6746,6 +6746,7 @@
   "gv_hint_ref": "Letter of 5 January",
   "gv_issue_account": "This list does not add up to its balance in the opening balances",
   "gv_k_activities": "Past activities",
+  "gv_k_chart": "Chart of accounts",
   "gv_keep": "Keep access",
   "gv_later": "Let 30 minutes pass",
   "gv_laws": "Changes in the law",

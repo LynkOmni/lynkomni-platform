@@ -462,6 +462,20 @@
    "retranslated": 162,
    "texts": 182
   },
+  "control-center": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-29",
+   "fingerprint": "9c8924b7e5e5ca86313729b8b2a2a75a55d507c6704d20dcb3e3a922f6fe6a4f",
+   "retranslated": 523,
+   "texts": 523
+  },
   "counter-tablet": {
    "checks": [
     "counts",
@@ -1596,6 +1610,20 @@
    "retranslated": 45,
    "texts": 45
   },
+  "query": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-29",
+   "fingerprint": "abb055f02d9ca35d8f1f649111e9dcb7db37d91f7a13c3bce8c5a38f11907350",
+   "retranslated": 787,
+   "texts": 787
+  },
   "querychecks": {
    "checks": [
     "counts",
@@ -1946,6 +1974,20 @@
    "retranslated": 1,
    "texts": 5
   },
+  "switches": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-29",
+   "fingerprint": "81875d34838e40fba952fff31f10fdd591b9cd03db6ead2b4d3fa6bfa894acdc",
+   "retranslated": 63,
+   "texts": 63
+  },
   "todo": {
    "checks": [
     "counts",
@@ -2123,10 +2165,10 @@
     "two_passes",
     "voice"
    ],
-   "date": "2026-12-25",
-   "fingerprint": "e158b61f4c88908fe44457323d9620d968f38389cf7cecd9f58951eae7b0a8c2",
-   "retranslated": 9,
-   "texts": 433
+   "date": "2026-12-29",
+   "fingerprint": "75d6a0a34a398e46fe0225de42dbb6626f4e6a5f02fbcd914e445d133d377040",
+   "retranslated": 434,
+   "texts": 434
   },
   "website": {
    "checks": [
