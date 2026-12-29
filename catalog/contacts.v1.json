@@ -4,24 +4,28 @@
  "inbound": [
   {
    "address": "support@lynkomni.com",
+   "opens": "general",
    "shown_on": "/support",
    "lands_in": "support case (LOCASE-)",
    "reply": "case number in the writer's language"
   },
   {
    "address": "billing@lynkomni.com",
+   "opens": "billing",
    "shown_on": "account.lynkomni.com/billing",
    "lands_in": "support case, billing queue",
    "reply": "case number"
   },
   {
    "address": "security@lynkomni.com",
+   "opens": "security",
    "shown_on": "/trust/disclosure",
    "lands_in": "security queue",
    "reply": "case number, a person within 2 working days"
   },
   {
    "address": "privacy@lynkomni.com",
+   "opens": "privacy",
    "shown_on": "/legal/privacy",
    "lands_in": "privacy queue",
    "reply": "case number"
@@ -34,6 +38,7 @@
   },
   {
    "address": "accessibility@lynkomni.com",
+   "opens": "general",
    "shown_on": "/legal/accessibility",
    "lands_in": "support case, accessibility",
    "reply": "case number"

@@ -191,6 +191,9 @@ class Platform(_Base):
         register_own_help(s.flow, s)
         s.message_desk.places["LOCASE"] = ("case", s.own_help.by_mail)   # an answer by email to a ticket of a business's own help desk joins it (SUPPORT)
         register_support(s.flow, s)
+        from services.support_mail import SupportMail, register as register_support_mail
+        s.support_mail = SupportMail(s)                       # LynkOmni's own support by email (SUPPORT)
+        register_support_mail(s.flow, s)
         from services.own_look import OwnLooks, register as register_own_look
         s.own_look = OwnLooks(s)                              # Your look: the page of a business's own help desk (core/own_look.py)
         register_own_look(s.flow, s)

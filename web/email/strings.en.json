@@ -118,5 +118,9 @@
  "em_health_share_ending": "An access you gave ends soon",
  "em_health_survey": "How was your visit?",
  "em_own_help_time": "Your time with {name} is soon",
- "em_support_time": "Your time with {name} is soon"
+ "em_support_time": "Your time with {name} is soon",
+ "em_support_request_received": "We have your request",
+ "em_support_answered": "LynkSupport answered your request",
+ "em_support_solved": "Your request is solved",
+ "em_support_sign_in": "Questions about an account need a sign-in. We cannot say here whether an account exists."
 }

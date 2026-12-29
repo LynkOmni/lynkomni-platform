@@ -292,5 +292,8 @@
  "sud_fr": "New or changed problems",
  "sud_fr_rule": "One good practice answer, and you get these tickets.",
  "sud_fr_write": "write a sample ticket",
- "sud_fr_give": "Give it to the team"
+ "sud_fr_give": "Give it to the team",
+ "sud_mail": "This person wrote by email and is not signed in.",
+ "sud_mail_how": "Give general help only.",
+ "sud_unsure": "It is not proven that this address sent this email."
 }

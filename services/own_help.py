@@ -212,6 +212,7 @@ class OwnHelpDesks:
         return s.p.notifier.notify(kind, t["customer"], f"{kind}:{t['ref']}:{n if once is None else once}", time.time() if now is None else now, record=t["ref"], lang=t["lang"], country=t.get("country"), business=business)
     def letter(s, person, kind, lang):
         """What the email about a ticket adds to the one template: the business's look, its own words for the moment, the number and the way to its page. Read for the one email and never kept."""
+        if kind.startswith("support_"): return s.p.support_mail.letter(person, kind, lang)                           # LynkOmni's own support
         at = s.about.get((person, kind)); d = s.of(at[0]) if at else None; t = d.find(at[1]) if d else None
         if t and kind == "own_help_asked" and any(a.get("outside") and a.get("person") == person for a in t["asks"]):
             look = s.p.own_look.letter(at[0], "main"); return {"record": t["ref"], **({"business": look["name"], "look": look} if look else {})}
@@ -221,8 +222,9 @@ class OwnHelpDesks:
         return {"record": t["ref"], "reply_to": s.p.message_desk.reply_address(at[0], t["ref"], s.clock()), "lines": [says] if says else [], **({"business": look["name"], "look": look} if look else {}), **({"link": link} if link else {})}
 
     def by_mail(s, ref, business, text, event):
-        """An answer to a ticket's reply address: a help desk's ticket takes it; a case of LynkOmni's own support goes where it went before."""
+        """An answer to a ticket's reply address: a help desk's ticket takes it; a case of LynkOmni's own support joins that one (services/support_mail.py)."""
         if s.of_ticket(ref): return s.mail.reply(ref, business, text, event)
+        if s.p.support_mail.reply(ref, business, text, event): return True
         D = s.p.message_desk; D.land("case", ref, business, text) if D.land else D.threads.setdefault((business, ref), []).append({"from": "email", "at": s.clock(), "text": text}); return True
 
     # ---- files on a ticket, sent and checked by the one attachment engine (services/attachments.py); the conversation is the ticket's number

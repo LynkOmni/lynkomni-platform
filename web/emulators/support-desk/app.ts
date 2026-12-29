@@ -35,7 +35,7 @@ import { adDeskAct, adDeskHtml, adDeskInput, adkMineHtml, newAdkView } from "../
 import type { AdkLook } from "../../../ts/src/addeskview.js";
 
 declare const DATA: Build;
-const STAGES = ["signed_in", "lock_screen", "duress", "morning", "at_risk", "overdue", "waiting_for_person", "same_person", "opened_again", "evening", "wrong_answers", "adverts", "offered", "end_of_shift", "ticket_board", "linked_tickets", "team_board", "covered", "resting", "practice", "practice_to_read", "change_tried", "new_problem", "new_problem_lead", "in_danger"] as const;
+const STAGES = ["signed_in", "lock_screen", "duress", "morning", "at_risk", "overdue", "waiting_for_person", "same_person", "opened_again", "came_by_email", "evening", "wrong_answers", "adverts", "offered", "end_of_shift", "ticket_board", "linked_tickets", "team_board", "covered", "resting", "practice", "practice_to_read", "change_tried", "new_problem", "new_problem_lead", "in_danger"] as const;
 type Stage = (typeof STAGES)[number];
 const S: PanelState & { stage: Stage } = { online: true, fail: false, type: "shop", tier: "max", country: "", realUser: false, practice: false, dark: false, lang: "en", stage: "morning" };
 const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
@@ -104,6 +104,7 @@ function stage(k: Stage): void {
     H.helpers[0]!.desk = "advertisers"; V.open = ask("dora", "adk_x_ask", m(9, 15), { topic: "general", asks: "advertiser" }); H.assign(m(9, 16));
   }
   H.opened("ana", a, m(9, 56));
+  if (k === "came_by_email") H.find(a)!.mail = { sure: true };
   if (k === "ticket_board") { H.helpers.push({ id: "bilal", desk: "technical", langs: ["en", S.lang], lead: false, online: true, last: 0 }); for (const [who, text, h] of [["grace", "sud_x_same", 7], ["dora", "sud_x_printer", 8]] as const) { const x = ask(who, text, m(h)); H.assign(m(h)); const by = H.find(x)!.helper; if (h === 7 && by) { H.say(by, x, t("sud_x_fix"), m(h, 5)); H.resolve(by, x, m(h, 6)); } } V.board2.on = true; }
   if (k === "linked_tickets") { H.split("ana", a, [{ topic: "payments", text: t("sud_x_drawer") }, { topic: "billing", text: t("sud_x_same") }], m(9, 57)); H.helpers.push({ id: "bilal", desk: "payments", langs: ["en"], lead: false, online: true, last: 0 }); H.assign(m(9, 58)); H.askExpert("ana", a, "bilal", 30, m(9, 58)); H.giveWord("ana", a, m(11), m(9, 58)); H.planStep("ana", a, t("sup_plan_hint"), m(9, 58)); }
   if (k === "covered" || k === "resting") { H.say("ana", a, t("sud_x_fix"), m(9, 57)); H.setNeeds("ama", ["more_time", "simple_words"], true); H.invite("ama", a, "kofi", "for_me", m(9, 57)); H.answerInvite("kofi", a, true, m(9, 57)); H.write(a, t("sud_x_same"), m(9, 58), "kofi"); H.cover("ana", a, H.find(a)!.messages.length - 1, m(9, 58)); if (k === "resting") H.rest("ana", m(9, 59)); }

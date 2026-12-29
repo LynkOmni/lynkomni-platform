@@ -44,6 +44,7 @@ export interface SuMate { who: string; as: "colleague" | "for_me"; yes: boolean;
 /** A sample ticket a helper answers to earn a skill, and what the lead said about it. */
 export interface SuPractice { id: string; who: string; skill: string; case: string; text: string; answer: string; state: "open" | "sent" | "good" | "again"; /** A new or changed problem: one good answer is enough. */ issue?: string }
 export interface SuCase extends SuAsk {
+  /** They wrote by email and are not signed in: general help only; sure: the sender was proven (services/support_mail.py). */ mail?: { sure: boolean };
   id: string; /** The number people see (LOCASE-); the id is the engine's own key. */ ref: string; desk: SuDeskId; fast: boolean;
   /** Since when the helper has the ticket open and is in the conversation; before that they are still reading. */ on: number | null; step: SuStep; helper: string | null; messages: SuMessage[]; tried: string[];
   asked: number | null;                  // when a person was asked for: the reply clock starts here

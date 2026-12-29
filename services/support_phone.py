@@ -25,20 +25,22 @@ class LynkOmniDesk:
     def _put(s, conv, who, text, now, key):
         if text and not s.db.execute("select 1 from support_phone where key=?", (key,)).fetchone(): s.db.execute("insert into support_phone(conv,who,ref,at,key) values(?,?,?,?,?)", (conv, who, s.p.vault.put(conv, "support_words", mask(text, ())["text"]), int(now), key)); s.db.commit()
     def words(s, conv): return [{"who": w, "text": s.p.vault.get(r), "at": at} for w, r, at in s.db.execute("select who,ref,at from support_phone where conv=? order by n", (conv,))]
-    def ask(s, person, topic, stops, text, lang, country, key, now):
+    def ask(s, person, topic, stops, text, lang, country, key, now, signed_in=True):
+        """signed_in: the person's own confirmed phone or account; someone who wrote by email is not (services/support_mail.py)."""
         had = s.db.execute("select conv,promise from support_phone_of where conv=(select conv from support_phone where key=?)", (key,)).fetchone()
         if had: return {"number": s._no(had[0]), "by": had[1]}
-        conv = s.p.support.open_conversation(person, topic, lang, account=person, authenticated=True, case_id=s.p.support.open_case(person, topic), now=now, country=country); desk = SR.desk(topic)
+        conv = s.p.support.open_conversation(person, topic, lang, account=person if signed_in else None, authenticated=signed_in, case_id=s.p.support.open_case(person, topic), now=now, country=country); desk = SR.desk(topic)
         cal = SR.REG["calendars"][next(x["calendar"] for x in SR.REG["desks"] if x["id"] == desk)]; n = SR.REG["fast_targets" if topic in FAST else "targets"]; n = n["reply"] if topic in FAST else n[SR.REG["levels"][s.p.support.priority_for(person)]]["reply"]
         by = bizcal.add(cal, int(now // 60), n) * 60; s.db.execute("insert into support_phone_of values(?,?,?)", (conv, person, by)); s._put(conv, "person", text or f"({topic}{', ' + stops if stops else ''})", now, key); return {"number": s._no(conv), "by": by}
     def _no(s, conv): return s.p.support.get(conv)["case_id"]
     def answer(s, agent, conv, text, now=None):
-        """The helper who has the ticket answers; the person hears it when they dial again."""
+        """The helper who has the ticket answers; the person hears it when they dial again, and by their own ways or by email (services/support_mail.py)."""
         c = s.p.support.get(conv)
         if c["owner"] != agent: raise PermissionError("only the responsible agent can act")
         if not text.strip(): raise ValueError("write the text first")
         now = time.time() if now is None else now; s._put(conv, agent, text.strip(), now, f"{agent}:{conv}:{now}")
         if c["state"] in ("assigned", "in_progress", "transferred"): s.p.support._state(conv, "pending_customer")
+        s.p.support_mail.tell(conv, now)
     def mine(s, person, say):
         out = []
         for conv, by in s.db.execute("select conv,promise from support_phone_of where person=? order by rowid desc limit ?", (person, KEEP)).fetchall():

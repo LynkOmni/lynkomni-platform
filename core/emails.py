@@ -268,5 +268,5 @@ def problems():
             out.append(f"{p}: no such page")
     out += [f"{k}: no such message" for k in REG["open_at"] if k not in KINDS]
     out += [f"{b[0]}: no such word" for b in REG["buttons"].values() if b[0] not in words("en")]
-    out += [f"em_{x}: no such message" for x in (w[3:] for w in _load("web", "email", "strings.en.json")) if x not in KINDS and x not in ("word", *[s for v in REG["signs"].values() for s in v])]
+    out += [f"em_{x}: no such message" for x in (w[3:] for w in _load("web", "email", "strings.en.json")) if x not in KINDS and x not in ("word", "support_sign_in", *[s for v in REG["signs"].values() for s in v])]
     return out
