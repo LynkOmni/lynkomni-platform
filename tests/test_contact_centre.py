@@ -60,6 +60,14 @@ class Centre(unittest.TestCase):
         self.assertTrue(self.k.answer("m1", a, "ama", "", confirm=True, now=T + 300, files=[{"id": "f", "kind": "photo", "name": "a.jpg", "size": 9}], reply_to=m)["ok"]); self.assertEqual(self.b.of(a)[-1]["reply_to"], m)
         self.assertTrue(d(a, "list", {"name": "Parcels", "ask": {"words": "parcel"}})["ok"]); self.assertEqual((len(self.b.lists_for("ama")), len(self.b.lists_for(lead))), (1, 0))
 
+    def test_a_colleague_named_in_a_note_is_told_and_saved_replies_have_an_owner(self):
+        a = self.k.receive("m1", "chat", "LOCST-9", "Where is my parcel?", now=T)["conv"]; ids = [(x["id"], x["name"]) for x in self.b.agents.values()]; lead = next(x["id"] for x in self.b.agents.values() if x["role"] in ("lead", "admin")); other = next((i, n) for i, n in ids if i != "ama")
+        r = self.k.answer("m1", a, "ama", f"@{other[1]} secret matter", kind="note", now=T + 60); self.assertEqual(r["named"], [other[0]]); x = [e for e in self.events("AlertSent") if e["kind"] == "chat_mention"]
+        self.assertEqual((len(x), x[0]["ref"], x[0]["detail"]["to"]), (1, a, [other[0]])); self.assertNotIn("secret", str(x)); self.assertNotIn("named", self.k.answer("m1", a, "ama", f"@{other[1]}", confirm=True, now=T + 60), "an answer to the customer tells no colleague")
+        d = lambda step, v, by="ama": self.k.desk("m1", None, by, step, v, now=T + 120); self.assertEqual(d("save_reply", {"title": "Late", "text": "On its way."})["why"], "role"); mine = d("save_reply", {"title": "Late", "text": "On its way.", "mine": True})["id"]; team = d("save_reply", {"title": "Hours", "text": "We open at 8."}, lead)["id"]
+        self.assertTrue(d("save_reply", {"id": mine, "title": "Late", "text": "It left today.", "mine": True})["ok"]); self.assertEqual(d("save_reply", {"id": mine, "title": "x", "text": "x"}, lead)["why"], "saved_reply", "nobody changes another person's own reply"); self.assertEqual(d("drop_reply", team)["why"], "role")
+        self.k.set_reminder("m1", lead, team); self.assertEqual(d("drop_reply", team, lead)["why"], "used"); self.assertTrue(d("drop_reply", mine)["ok"])
+
     def test_an_app_never_speaks_over_a_person(self):
         c = self.ask(); self.assertEqual(self.k.answer("m1", c, C.APP, "It leaves today", now=T + 60)["answered"], 1); self.assertEqual(self.k.answer("m1", c, C.APP, "At noon", now=T + 120)["answered"], 0)
         self.k.answer("m1", c, "ama", "I am here now", confirm=True, now=T + 1200)

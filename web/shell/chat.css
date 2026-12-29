@@ -157,3 +157,18 @@
 .ch-msg .oc-size { color: inherit; }
 .cc-files { display: grid; gap: 8px; justify-items: start; margin-block-start: 6px; }
 .cc-files .oc-photo { inline-size: min(240px, 100%); }
+/* Bold words and lists in a message; what fits while a person writes; the keys of the inbox on a computer (ts/src/chatstyle.ts, ts/src/ccview.ts) */
+.ch-text:has(> ul, > ol) { display: block; }
+.ch-text > :is(ul, ol) { margin: 4px 0; padding-inline-start: 24px; list-style: disc; white-space: normal; }
+.ch-text > ol { list-style: decimal; }
+.ch-text li { margin: 2px 0; }
+.cc-asks { min-block-size: 0; }
+.cc-asks:not(:empty) { margin-block: 8px; padding: 12px; border: 1px solid var(--border-strong); border-radius: var(--radius-control); background: var(--bg-surface); }
+.cc-asks p { margin: 8px 0 0; }
+.cc-marks { margin-block: 10px; }
+.cc-keys { display: none; }
+[data-interface="computer.pointer"] .cc-keys { display: block; }
+.cc-key { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px 16px; margin: 0 0 12px; }
+.cc-key div { display: flex; align-items: center; gap: 10px; }
+.cc-key dd { margin: 0; min-inline-size: 0; overflow-wrap: anywhere; }
+.cc-key kbd { display: inline-block; min-inline-size: 28px; padding: 4px 8px; border: 1px solid var(--border-strong); border-radius: var(--radius-small); background: var(--bg-subtle); font: inherit; font-weight: 600; text-align: center; white-space: nowrap; flex: none; }

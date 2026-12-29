@@ -32,7 +32,7 @@ class Inbox:
     def __init__(s, targets=None):
         s.convs, s.saved, s.agents, s.queues, s.calendars, s.custom = {}, [], {}, [], [bizcal.ALWAYS], []
         s.targets = json.loads(json.dumps(targets or CC["targets"]))
-        s.msgs, s.by_msg, s.refs, s.seen, s.lists, s.n = {}, {}, {}, {}, [], 0
+        s.msgs, s.by_msg, s.refs, s.seen, s.lists, s.named, s.n = {}, {}, {}, {}, [], [], 0
     def _id(s, p): s.n += 1; return f"{p}-{s.n}"
     def _hide(s, c, text): r = mask(text, [*(WORDS.get(c["lang"]) or WORDS.get(base(c["lang"])) or []), *WORDS["en"]]); return r["text"], r["found"]
     def _keep(s, m): s.by_msg[m["id"]] = m; s.msgs.setdefault(m["conv"], []).append(m)
@@ -82,6 +82,7 @@ class Inbox:
         return {"ok": True, "id": i, "conv": conv, **({"masked": found} if found else {})}
     def look(s, conv, person, at):
         s.seen[conv] = [x for x in s.seen.get(conv, []) if x[0] != person and at - x[1] < IN["collision_seconds"] / 60 + 1] + [(person, at)]; s._active(person, at)
+        s.named = [x for x in s.named if not (x["to"] == person and x["conv"] == conv)]
     def others(s, conv, person, at): return [p for p, t in s.seen.get(conv, []) if p != person and (at - t) * 60 < IN["collision_seconds"]]
     def _answering(s, conv, person, at): return any((s.agents.get(p) or {}).get("role") != "observer" for p in s.others(conv, person, at))
     def unanswered(s, conv): return [m for m in s.of(conv) if m["from_customer"] and not m["answered_by"]]
@@ -110,7 +111,9 @@ class Inbox:
         s._keep({"id": i, "conv": conv, "kind": kind, "author": person, "from_customer": False, "text": safe, "at": at, "channel": c["channel"], "answers": [m["id"] for m in read], "answered_by": None, **({"files": files} if files else {}), **({"reply_to": to} if to else {})})
         c["last"] = max(c["last"], at); newer = len(waits) - len(read)
         if kind == "public" and c["state"] == "new": s._move(c, "open", at, person)
-        return {"ok": True, "id": i, "answered": len(read), **({"newer": newer} if newer else {}), **({"masked": found} if found else {})}
+        told = [a for a in D.named(safe, [(a["id"], a["name"]) for a in s.agents.values() if not a["gone"]]) if a != person] if kind == "note" else []
+        s.named += [{"to": a, "conv": conv, "msg": i, "by": person, "at": at} for a in told]
+        return {"ok": True, "id": i, "answered": len(read), **({"named": told} if told else {}), **({"newer": newer} if newer else {}), **({"masked": found} if found else {})}
     def assist(s, conv, text, at, answering):
         c = s.convs.get(conv)
         if not c: return no("conversation")
@@ -259,6 +262,20 @@ class Inbox:
         if not title.strip() or not text.strip(): return no("empty")
         if state == "new": return no("state")
         i = s._id("sr"); s.saved.append({"id": i, "title": title, "text": text, "variants": dict(variants or {}), "owner": owner, "state": state, "tags": list(tags), "uses": 0}); return {"ok": True, "id": i}
+    def _reply_of(s, by, id_):
+        """The saved reply this person may change: their own, or one of the whole team when they are a lead."""
+        r = next((x for x in s.saved if x["id"] == id_), None)
+        return no("saved_reply") if not r or r["owner"] not in (None, by) else no("role") if r["owner"] is None and not s._lead(by) else r
+    def set_saved(s, by, id_, title, text, variants=None):
+        r = s._reply_of(by, id_)
+        if "ok" in r: return r
+        if not title.strip() or not text.strip(): return no("empty")
+        r.update(title=title, text=text, variants=dict(r["variants"] if variants is None else variants)); return {"ok": True, "id": id_}
+    def drop_saved(s, by, id_):
+        r = s._reply_of(by, id_)
+        if "ok" in r: return r
+        s.saved.remove(r); return {"ok": True}
+    def named_for(s, person): return [x for x in s.named if x["to"] == person]
     def fill(s, id_, vars_, lang=None):
         r = next((x for x in s.saved if x["id"] == id_), None)
         if not r: return no("saved_reply")
@@ -301,7 +318,7 @@ class Inbox:
         a = s.agents.get(agent)
         if not a or a["gone"]: return no("agent")
         if not s._lead(by) or agent == by: return no("role")
-        a.update(status="offline", custom=None, gone=True); s.lists = [x for x in s.lists if x["owner"] != agent]; n = 0
+        a.update(status="offline", custom=None, gone=True); s.lists = [x for x in s.lists if x["owner"] != agent]; s.named = [x for x in s.named if x["to"] != agent]; s.saved = [x for x in s.saved if x["owner"] != agent]; n = 0
         for c in s._held(agent):
             mine = (c["offered"] or {}).get("to") == agent; s._give(c, None)
             if c["state"] not in ("solved", "closed"):

@@ -1528,8 +1528,15 @@
      "where": "ts/src/chatfiles.ts, ts/src/chatdesk.ts, core/chat_desk.py, ts/src/inboxlive.ts and core/inbox.py join, hidePart, addList; ts/src/ccview.ts; services/contact_centre.py desk"
     },
     {
-     "id": "writing_and_rules",
-     "leader": "Text styles, saved replies by /, naming a colleague, keys, own states, own opening days, the customer's time, starting a chat, rules",
+     "id": "writing",
+     "leader": "Text styles, saved replies by /, saved replies of one's own, naming a colleague, keys",
+     "lynkomni": "The same; a web address in a message is always shown in full and leaves only through the notice; a colleague is told without the note's words; the keys can be switched off",
+     "built": true,
+     "where": "core/chat_desk.py plain, named; ts/src/chatstyle.ts; core/inbox.py and ts/src/inboxlive.ts set_saved, named; ts/src/ccview.ts; services/contact_centre.py desk"
+    },
+    {
+     "id": "states_and_rules",
+     "leader": "Own states, own opening days, the customer's time and earlier chats, starting a chat, spelling, the way an answer goes out, rules",
      "lynkomni": "Still to build, piece 4",
      "built": false,
      "build_in": "14",

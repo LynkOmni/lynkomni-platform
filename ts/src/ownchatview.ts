@@ -5,6 +5,7 @@
 import { chatFileHtml, chatSign, chatSignsHtml, pictureAgain, readChatFile } from "./chatfiles.js";
 import type { ChatFile, ChatFileIn, PictureAgain } from "./chatfiles.js";
 import type { ChatMsg } from "./chatview.js";
+import { dkPlain } from "./chatdesk.js";
 import { OwnChats } from "./chatown.js";
 import { crLang, crRead } from "./chatread.js";
 import type { CrDoor } from "./chatread.js";
@@ -57,7 +58,7 @@ export class OwnChatView {
     return rows.filter((r) => !(this.own.isGone(r.id) && r.at === null) && this.own.shows(r.id, this.at()) !== "nothing").filter((r) => (this.list === "archived" ? this.own.isAway(r.id) : !this.own.isAway(r.id) && (this.list === "all" || (this.list === "unread" ? r.unread > 0 : marked.has(r.id)))));
   }
   /** What the list may say of a chat's last message. */
-  last(conv: string, words: string): string { return this.may(conv) ? words : this.t("oc_locked"); }
+  last(conv: string, words: string): string { return this.may(conv) ? dkPlain(words) : this.t("oc_locked"); }
   topHtml(all: readonly OcMsg[]): string {
     const e = this.p.esc, found = this.q.trim() ? this.own.find(all.filter((m) => !m.removed).map((m) => ({ id: m.id, conv: m.conv, text: `${this.p.words(m)} ${this.files.get(m.card?.label ?? "")?.name ?? ""}`, at: Math.floor(m.at / OC_MIN), kind: m.card?.kind ?? "text" })), this.q, this.p.lang(), "UTC", this.at(), { photo: this.t("pc_card_photo"), file: this.t("oc_file_word") }) : null, by = new Map(all.map((m) => [m.id, m]));
     const tabs = `<div class="pc-picks oc-lists" role="group" aria-label="${e(this.t("pc_chats"))}" data-order="fixed" data-why="most_used">${OC_LISTS.map((x) => `<button type="button" class="secondary oc-tab" aria-pressed="${this.list === x}" data-act="oc:list:${x}">${e(this.t(`oc_l_${x}`))}</button>`).join("")}</div>`;

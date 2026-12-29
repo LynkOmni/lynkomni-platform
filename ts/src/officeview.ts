@@ -132,7 +132,7 @@ export interface OfficeCtx {
   /** The page's own country code (examples in country fields). */
   country?: () => string;
   /** Draws an address outside LynkOmni: outLinkHtml in the person's own browser, outAddressHtml on a device (EXTERNAL LINKS). */
-  out?: (href: string, label: string) => string;
+  out?: (href: string, label: string) => string; /** A chat message with its web addresses as links, in the person's own browser only. */ chatWords?: (text: string) => string;
   /** The reader's language, a redraw once a later answer is in, and the host's own question before the camera opens (LynkCheck's scanner, ts/src/scanview.ts). */
   /** Every language the page carries, and a word in one of them (a school's letter or report card in two languages). */
   langs?: () => { code: string; name: string; dir: "ltr" | "rtl" }[]; say?: (lang: string, k: string, v?: Record<string, string | number>) => string;
@@ -338,7 +338,7 @@ export class OfficeView {
     this.gv = new GvView({ t: c.t, icon: c.icon, today: c.today, own: () => ({ books: this.acc.books, crm: this.crm.crm, leads: this.pipe.leads, deals: this.pipe.deals, stock: this.sales.stock, service: this.sd.X }), ...(c.country ? { country: c.country } : {}) });
     this.cu = new CuView({ t: c.t, icon: c.icon, today: c.today, service: () => this.sd.X });
     if (c.pictures) setChatPictures(c.pictures); this.kd = new KdView({ t: c.t, icon: c.icon, now: () => Math.floor(Date.now() / 1000), day: (s) => new Date(s * 1000).toISOString().slice(0, 10), online: () => c.online?.() ?? true, lang: () => ofLocale(c.lang?.()), redraw: () => c.redraw?.(), currency: () => this.acc.books.gl.entity.currency, ...(c.gate ? { gate: c.gate } : {}), ...(c.country ? { country: c.country } : {}), ...(c.tier ? { tier: c.tier } : {}) });
-    this.cc = new CcView({ t: c.t, icon: c.icon, today: c.today, chip: c.chip, lang: () => { const l = c.lang?.() ?? "en"; return l.startsWith("xx") ? "en" : l; }, online: () => c.online?.() ?? true, ...(c.business ? { business: c.business } : {}),
+    this.cc = new CcView({ t: c.t, icon: c.icon, today: c.today, chip: c.chip, lang: () => { const l = c.lang?.() ?? "en"; return l.startsWith("xx") ? "en" : l; }, online: () => c.online?.() ?? true, ...(c.chatWords ? { words: c.chatWords } : {}), ...(c.business ? { business: c.business } : {}),
       bill: (name, what, amount, by) => {                                    // a draft only: LynkInv's own rules, numbers and approval follow
         const L = this.inv.L, cur = this.acc.books.gl.entity.currency, minor = flMinor(amount, INV_DECIMALS[cur] ?? 2); if (!what) return { ok: false, why: "sd_why_empty" }; if (!minor) return { ok: false, why: "cw_why_number" };
         const had = L.customers.find((x) => x.name === name)?.id, made = had ? null : L.addCustomer({ name, currency: cur }); if (made && !made.ok) return { ok: false, why: made.why! };

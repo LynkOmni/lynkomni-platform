@@ -88,6 +88,7 @@ import { CHAT } from "../../../ts/src/chat.generated.js";
 import { late, lateReady, madeLater, whenLate } from "../../../ts/src/later.js";
 import type { RianDemo } from "../../../ts/src/riandemo.js";
 import { chatDigest, chatHeaderHtml, chatPictureHtml, chatToEnd, prepareSend, setChatPictures, threadHtml } from "../../../ts/src/chatview.js";
+import { chatStyled } from "../../../ts/src/chatstyle.js";
 import { chatWords } from "../../../ts/src/chatlinks.js";
 import type { ChatLook, ChatMsg } from "../../../ts/src/chatview.js";
 import { dkBackWhy, dkFixWhy } from "../../../ts/src/chatdesk.js";
@@ -722,7 +723,7 @@ function pcChange(th: PcThread, m: ChatMsg | undefined, text: string | null): vo
 }
 const pcOnline = (): boolean => S.link !== "offline";
 const pcChip = (s: UserState): string => `<span class="chip st-${s}">${icon(`status-${s}`)}<span>${esc(t(`st_${s}`))}</span></span>`;
-const pcLook = (): PcLook => ({ words: (x) => chatWords(x, t("ol_new_tab")), t, icon: (id, cls) => icon(id, cls), chip: pcChip, clock: (at) => whenOf(at / 1000), esc, btn: { primary: "primary", secondary: "secondary" }, online: pcOnline(),
+const pcLook = (): PcLook => ({ words: (x) => chatStyled(x, (y) => chatWords(y, t("ol_new_tab"))), t, icon: (id, cls) => icon(id, cls), chip: pcChip, clock: (at) => whenOf(at / 1000), esc, btn: { primary: "primary", secondary: "secondary" }, online: pcOnline(),
   card: (kind, label) => (kind === "photo" || kind === "file") && lateReady() && OCV.files.has(label) ? OCV.fileHtml(OCV.files.get(label)!) : kind === "place" && lateReady() ? OCV.placeHtml(label) : kind === "invoice" && lateReady() && PC_BILLS[label] ? OCV.billHtml(label, { amount: money(PC_BILLS[label]!.amount), what: t(PC_BILLS[label]!.what), paid: PC_BILLS[label]!.paid }) : kind === "vote_invitation" && MV.list.some((x) => x.id === label) ? `<span class="pc-card">${icon("product-vote")}${voteCardHtml(mvIn(MV.list.find((x) => x.id === label)!), mvLook())}</span>` : `<span class="pc-card">${icon("ui-doc")}<span>${esc(t(`pc_card_${kind}`))}</span></span>`,
   reducedMotion: S.mode === "lite" || matchMedia("(prefers-reduced-motion: reduce)").matches });
 /** What the person can do in their own chats beside writing (ts/src/ownchatview.ts): find, mark, answer one, send a photo or a file, archive, delete, lock, end, rate, keep a copy. */

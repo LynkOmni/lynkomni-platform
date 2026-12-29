@@ -23,5 +23,17 @@ export const DK_HIDDEN = "\u2022\u2022\u2022";
 export function dkHide(text: string, part: string, reason: string, reasons: readonly string[]): { text: string; why: string } {
   const p = part.trim(); return !reasons.includes(reason) ? { text, why: "reason" } : !p || DK_HIDDEN.includes(p) || !text.includes(p) ? { text, why: "part" } : { text: text.split(p).join(DK_HIDDEN), why: "" };
 }
+/** The words without the marks for bold, for a way that cannot show them (a text, a basic phone, a voice). */
+export const dkPlain = (text: string): string => text.replace(DK_BOLD, "$1$2");
+export const DK_BOLD = /(^|[^\p{L}\p{N}_*])\*(?=[^\s*])([^*\n]*[^\s*])\*(?![\p{L}\p{N}_*])/gu;
+/** Who is named with @ in a note; the longest name that fits wins. */
+export function dkNamed(text: string, people: readonly { id: string; name: string }[]): string[] {
+  const out: string[] = [];
+  for (const m of text.matchAll(/(?<![\p{L}\p{N}_])@/gu)) {
+    const rest = text.slice(m.index + 1).toLowerCase(), fit = people.filter((p) => p.name && rest.startsWith(p.name.toLowerCase()) && !/^[\p{L}\p{N}_]/u.test(rest.slice(p.name.length))).sort((a, b) => b.name.length - a.name.length || (a.id < b.id ? 1 : -1))[0];
+    if (fit && !out.includes(fit.id)) out.push(fit.id);
+  }
+  return out;
+}
 export const dkLabel = (text: string): string => text.split(/\s+/).filter(Boolean).join(" ");
 export const dkLabelWhy = (text: string, has: readonly string[], r: DkRule): string => { const t = dkLabel(text), n = [...t].length; return n < 1 || n > r.label_chars || (has.length >= r.labels_max && !has.some((x) => x.toLowerCase() === t.toLowerCase())) ? "label" : ""; };

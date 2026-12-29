@@ -13,7 +13,7 @@ import { ALWAYS, bizAdd, bizMinutes } from "./bizcal.js";
 import type { BizCalendar } from "./bizcal.js";
 import { CHAT } from "./chat.generated.js";
 import { mask } from "./chat.js";
-import { dkBackWhy, dkFixWhy, dkHide, dkJoinWhy, dkLabel, dkLabelWhy } from "./chatdesk.js";
+import { dkBackWhy, dkFixWhy, dkHide, dkJoinWhy, dkLabel, dkLabelWhy, dkNamed } from "./chatdesk.js";
 import type { DkMsg } from "./chatdesk.js";
 
 const IN = SERVICE.inbox;
@@ -29,7 +29,7 @@ export type CcMetric = keyof typeof CC.metrics;
 export type CcRole = (typeof CC.agent_roles)[number];
 export type CcMode = (typeof CC.assignment)[number];
 export const CC_METRICS = Object.keys(CC.metrics) as CcMetric[];
-export interface InRes { ok: boolean; why?: string; id?: string; held?: boolean; answered?: number; /** This answer came before: nothing was added. */ again?: boolean; /** Customer messages that came after the writer looked and still wait. */ newer?: number; /** Card numbers or codes that were hidden. */ masked?: string[]; /** The customer waits for an answer again. */ waits?: boolean; /** The conversation the message joined, when the old one was closed. */ conv?: string }
+export interface InRes { ok: boolean; why?: string; id?: string; held?: boolean; answered?: number; /** This answer came before: nothing was added. */ again?: boolean; /** Customer messages that came after the writer looked and still wait. */ newer?: number; /** Card numbers or codes that were hidden. */ masked?: string[]; /** The customer waits for an answer again. */ waits?: boolean; /** The colleagues a note names. */ named?: string[]; /** The conversation the message joined, when the old one was closed. */ conv?: string }
 export interface InMessage { id: string; conv: string; kind: InKind; author: string; fromCustomer: boolean; text: string; at: number; channel: InChannel; answers: string[]; answeredBy: string | null; /** The channel's own number for the message: a second delivery is the same message. */ ref?: string; /** When its writer corrected it, or took it back. */ edited?: number; removed?: number; /** When a lead hid a part of it for good. */ hidden?: number; replyTo?: string; files?: InFile[] }
 /** A photo or a file with an answer: what it is called and how big it is; the file itself stays with the page or the cloud. */
 export interface InFile { id: string; kind: "photo" | "file"; name: string; size: number }
@@ -56,6 +56,8 @@ export class LiveInbox {
   convs: Conversation[] = [];
   messages: InMessage[] = [];
   saved: SavedReply[] = [];
+  /** Who was named in a note and has not opened that chat since. */
+  named: { to: string; conv: string; msg: string; by: string; at: number }[] = [];
   agents: CcAgent[] = [];
   queues: CcQueue[] = [];
   calendars: BizCalendar[] = [ALWAYS];
@@ -134,7 +136,7 @@ export class LiveInbox {
   /** Someone of the organisation opens the conversation or starts answering: the guard remembers it for collision_seconds. */
   look(conv: string, person: string, at: number): void {
     const list = (this.seen.get(conv) ?? []).filter((x) => x.person !== person && at - x.at < IN.collision_seconds / 60 + 1);
-    list.push({ person, at }); this.seen.set(conv, list);
+    list.push({ person, at }); this.seen.set(conv, list); this.named = this.named.filter((x) => !(x.to === person && x.conv === conv));
     this.active(person, at);
   }
   /** Others looking at the same conversation within the guard's time. */
@@ -174,7 +176,8 @@ export class LiveInbox {
     this.keep(m); if (own) this.refs.set(own, m);
     c.last = Math.max(c.last, at);
     if (kind === "public" && c.state === "new") this.move(c, "open", at, person);
-    return { ok: true, id, answered: answers.length, ...(newer ? { newer } : {}), ...(safe.found.length ? { masked: safe.found } : {}) };
+    const told = kind === "note" ? dkNamed(safe.text, this.agents.filter((a) => !a.gone)).filter((a) => a !== person) : []; for (const to of told) this.named.push({ to, conv, msg: id, by: person, at });
+    return { ok: true, id, answered: answers.length, ...(told.length ? { named: told } : {}), ...(newer ? { newer } : {}), ...(safe.found.length ? { masked: safe.found } : {}) };
   }
   /** Did this answer (by its own reference) already come in? */
   hasAnswer(ref: string): boolean { return this.refs.has(`answer|${ref}`); }
@@ -341,6 +344,16 @@ export class LiveInbox {
     this.saved.push({ id, title, text, variants: { ...(o.variants ?? {}) }, owner: o.owner ?? null, state: o.state ?? null, tags: [...(o.tags ?? [])], uses: 0 });
     return { ok: true, id };
   }
+  /** The saved reply this person may change: their own, or one of the whole team when they are a lead. */
+  private replyOf(by: string, id: string): SavedReply | InRes { const s = this.saved.find((x) => x.id === id); return !s || (s.owner !== null && s.owner !== by) ? { ok: false, why: "saved_reply" } : s.owner === null && !this.lead(by) ? { ok: false, why: "role" } : s; }
+  maySave(by: string, id: string): boolean { return !("ok" in this.replyOf(by, id)); }
+  setSaved(by: string, id: string, title: string, text: string, variants?: Record<string, string>): InRes {
+    const s = this.replyOf(by, id); if ("ok" in s) return s;
+    if (!title.trim() || !text.trim()) return { ok: false, why: "empty" };
+    s.title = title; s.text = text; if (variants) s.variants = { ...variants }; return { ok: true, id };
+  }
+  dropSaved(by: string, id: string): InRes { const s = this.replyOf(by, id); if ("ok" in s) return s; this.saved = this.saved.filter((x) => x !== s); return { ok: true }; }
+  namedFor(person: string): { conv: string; msg: string; by: string; at: number }[] { return this.named.filter((x) => x.to === person); }
   /** The saved replies a person may use: the shared ones and their own. */
   savedFor(person: string): SavedReply[] { return this.saved.filter((s) => s.owner === null || s.owner === person); }
   /** A saved reply with its placeholders filled, in the given language when it has that variant; refused while any placeholder is left. */
@@ -380,7 +393,7 @@ export class LiveInbox {
   leave(agent: string, by: string, at: number): InRes & { returned?: number } {
     const a = this.agent(agent); if (!a || a.gone) return { ok: false, why: "agent" };
     if (!this.lead(by) || agent === by) return { ok: false, why: "role" };
-    a.status = "offline"; a.custom = null; a.gone = true; this.lists = this.lists.filter((x) => x.owner !== agent); let n = 0;
+    a.status = "offline"; a.custom = null; a.gone = true; this.lists = this.lists.filter((x) => x.owner !== agent); this.named = this.named.filter((x) => x.to !== agent); this.saved = this.saved.filter((x) => x.owner !== agent); let n = 0;
     for (const c of [...(this.held.get(agent) ?? [])]) {
       const open = c.state !== "solved" && c.state !== "closed", mine = c.offered?.to === agent; if (!mine && c.assignee !== agent) continue;
       this.give(c, null); if (open) { if (!mine) c.waitingSince = this.unanswered(c.id)[0]?.at ?? at; n++; } c.history.push({ at, what: "returned", by });

@@ -37,6 +37,10 @@ class ContactCentre:
         msg = s.of(m).by_msg[r["id"]]
         if msg["kind"] == "public": s._event(m, "MessagePosted", message_id=r["id"], conversation_id=conv, author=author, body="text", masked=bool(r.get("masked")), content_sha256=hashlib.sha256(msg["text"].encode()).hexdigest())
 
+    def _told(s, m, conv, by, r):
+        """Each colleague a note names is told once; the alert names the chat, never the note's words."""
+        for to in r.get("named", []): s._event(m, "AlertSent", kind="chat_mention", ref=conv, detail={"to": [to], "by": by})
+
     # ---- customers
     def receive(s, m, channel, customer, text, lang="en", subject="", priority=None, ref=None, conv=None, now=None):
         """A customer writes: into their conversation when it is named, or into a new one. The channel's own number (ref) twice is one message."""
@@ -64,7 +68,8 @@ class ContactCentre:
         if person == APP and kind == "public" and conv in b.convs and s.taken(m, conv, at): raise ValueError("with_person")
         r = b.write(conv, person, kind, text, at, confirm, seen, {"files": list(files), "reply_to": reply_to})
         if r["ok"]: s._said(m, conv, "business", r)
-        elif person == APP: raise (KeyError("there is no such record") if r["why"] == "conversation" else ValueError(r["why"]))
+        s._told(m, conv, person, r)
+        if not r["ok"] and person == APP: raise (KeyError("there is no such record") if r["why"] == "conversation" else ValueError(r["why"]))
         return r
     def move(s, m, conv, by, state=None, tags=None, group=None, note=None, now=None):
         """A new state, more tags, or another group with a note. Checked whole before anything changes."""
@@ -79,6 +84,7 @@ class ContactCentre:
         if note:
             r = b.write(conv, by, "note", note, at)
             if not r["ok"]: raise ValueError(r["why"])
+            s._told(m, conv, by, r)
         if group: c["group"] = c["handed"] = group; b._give(c, None); c["declined"] = []; c["waiting_since"] = at; b._mark(c, at, "transferred", by); s._event(m, "ConversationHandedOver", conversation_id=conv, **{"from": "staff", "to": "staff"})
         if tags: b.tag(conv, tags)
         if state:
@@ -87,16 +93,22 @@ class ContactCentre:
         b.route(at); return c
     def desk(s, m, conv, by, step, value=None, msg=None, now=None, why=None):
         """The everyday steps of a person of the team (core/chat_desk.py): give, urgent, label, unlabel, correct, take_back, join (value: the other chat),
-        hide (value: the words, why: one of the reasons; a lead only), list (value: name and search) and unlist. A changed message is told
+        hide (value: the words, why: one of the reasons; a lead only), list (value: name and search), unlist, save_reply (value: title, text, variants, mine, id to change one) and drop_reply. A reply the reminder uses stays. A changed message is told
         with the fingerprint of what stands now; the first words are not kept."""
         b, at = s.of(m), minute(time.time() if now is None else now)
         r = {"give": lambda: b.give_to(conv, value, by, at), "urgent": lambda: b.set_priority(conv, value, by, at), "label": lambda: b.add_label(conv, value or "", by), "unlabel": lambda: b.drop_label(conv, value, by),
              "correct": lambda: b.correct(conv, msg, by, value or "", at), "take_back": lambda: b.take_back(conv, msg, by, at), "join": lambda: b.join(conv, value, by, at), "hide": lambda: b.hide_part(conv, msg, value or "", why, by, at),
-             "list": lambda: b.add_list(by, value["name"], value["ask"]), "unlist": lambda: b.drop_list(by, value)}[step]() if by in b.agents else {"ok": False, "why": "agent"}
+             "list": lambda: b.add_list(by, value["name"], value["ask"]), "unlist": lambda: b.drop_list(by, value),
+             "save_reply": lambda: s._save_reply(b, by, value), "drop_reply": lambda: {"ok": False, "why": "used"} if (s.reminders.get(m) or {}).get("saved") == value else b.drop_saved(by, value)}[step]() if by in b.agents else {"ok": False, "why": "agent"}
         x = b.by_msg.get(msg)
         if r["ok"] and step in ("correct", "take_back", "hide") and x["kind"] == "public": s._event(m, "MessageEdited", message_id=msg, content_sha256=hashlib.sha256(x["text"].encode()).hexdigest())
         if r["ok"]: b.route(at)
         return r
+    @staticmethod
+    def _save_reply(b, by, v):
+        """One's own reply, or the whole team's by a lead; with an id it changes that one."""
+        if v.get("id"): return b.set_saved(by, v["id"], v["title"], v["text"], v.get("variants"))
+        return {"ok": False, "why": "role"} if not v.get("mine") and not b._lead(by) else b.add_saved(v["title"], v["text"], by if v.get("mine") else None, variants=v.get("variants"))
     def status(s, m, person, status, custom=None, now=None):
         b, at = s.of(m), minute(time.time() if now is None else now)
         if person not in b.agents or b.agents[person]["gone"]: raise KeyError("there is no such record")

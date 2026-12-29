@@ -1,6 +1,6 @@
 """The everyday steps of a chat: correcting or taking back a message, lists, their order and labels (catalog/service.v1.json
 contact_centre.desk). The TypeScript side is ts/src/chatdesk.ts; the shared cases are in contract/vectors/inbox.v1.json. Times are whole minutes."""
-import json, os
+import json, os, re
 from core.chat import CHAT
 with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "catalog", "service.v1.json"), encoding="utf-8") as f: RULE = json.load(f)["contact_centre"]["desk"]
 RULE["fix_minutes"] = CHAT["edit"]["window_minutes"]
@@ -38,6 +38,19 @@ def hide(text, part, reason):
     """(the text without the part, why not). Every place it stands is hidden; the part itself is kept nowhere."""
     p = part.strip()
     return (text, "reason") if reason not in RULE["hide_reasons"] else (text, "part") if not p or p in HIDDEN or p not in text else (text.replace(p, HIDDEN), "")
+
+BOLD = re.compile(r"(^|[^\w*])\*(?=[^\s*])([^*\n]*[^\s*])\*(?![\w*])")
+def plain(text):
+    """The words without the marks for bold, for a way that cannot show them (a text, a basic phone, a voice). Lists read well as they stand."""
+    return BOLD.sub(r"\1\2", text)
+
+def named(text, people):
+    """Who is named with @ in a note: people is [(id, name)]; the longest name that fits wins, so "@Ama Doe" is never read as Ama."""
+    out = []
+    for m in re.finditer(r"(?<!\w)@", text):
+        rest = text[m.end():].casefold(); fit = [(len(n), i) for i, n in people if n and rest.startswith(n.casefold()) and not re.match(r"\w", rest[len(n.casefold()):])]
+        if fit and (i := max(fit)[1]) not in out: out.append(i)
+    return out
 
 def label(text): return " ".join(text.split())
 def label_why(text, has):

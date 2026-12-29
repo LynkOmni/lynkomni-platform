@@ -2,6 +2,7 @@
 the same steps on ts/src/inboxlive.ts, so the cloud and the device never disagree. Run after a change to catalog/service.v1.json or either engine."""
 import json, os, random, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from core import chat_desk as D
 from core.inbox import CC, CHANNELS, Inbox, METRICS
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -9,12 +10,16 @@ OUT = os.path.join(ROOT, "contract", "vectors", "inbox.v1.json")
 WEEK = {"id": "office", "offset": 120, "days": [1, 2, 3, 4, 5], "open": 480, "close": 1020, "holidays": ["2026-12-25"]}
 WORDS = ["Where is my order?", "Thank you", "My card is 4111 1111 1111 1111", "My PIN is 4821", "Hello", "It is broken"]
 
+MARKS = ["*Ready* today", "It is *ready now*, come by", "2*3*4", "* not bold *", "*a* and *b*", "**x**", "(*yes*)", "*one\ntwo*", "شكرا *جاهز* الآن", "*", "a*b", "*x"]
+PEOPLE = [["ama", "Ama"], ["amad", "Ama Doe"], ["yaa", "Yaa É"], ["shin", "신"]]
+NAMED = ["@Ama hi", "@ama doe, look", "@Ama Does", "x@Ama", "@Amara", "@Yaa é and @ama and @Ama", "(@Ama)", "@신 봐요", "@신이", "@", ""]
 
 def picture(b, now):
     """Everything both engines must agree on after a step."""
     return {"convs": [[c["id"], c["state"], c["assignee"], (c["offered"] or {}).get("to"), c["waiting_since"], c["priority"], len(c["history"])] for c in b.convs.values()],
             "waiting": [c["id"] for c in b.waiting(now)], "nobody": b.nobody(now), "board": b.board(now), "report": b.report(now),
             "words": [[m["id"], m["text"], m["answered_by"], m.get("edited"), m.get("removed"), m["conv"], m.get("hidden"), m.get("reply_to"), len(m.get("files") or [])] for m in b.by_msg.values()][-40:],
+            "named": [[x["to"], x["conv"], x["msg"], x["by"], x["at"]] for x in b.named], "saved": [[x["id"], x["title"], x["owner"]] for x in b.saved],
             "sla": [[c, m, t["elapsed"], t["state"], t["due"]] for c in b.convs for m in METRICS for t in b.sla_all(c, m, now)]}
 
 
@@ -34,7 +39,7 @@ def story(seed, steps):
         if c is None or k < .14: do("open", r.choice(CHANNELS), f"cust{r.randrange(5)}", "org", r.choice(["en", "fr", "sw"]), "Subject", now, r.choice(CC["priorities"]), r.choice([[], ["refund"]]), r.choice([None, "help"]), r.choice(["always", "office"]))
         elif k < .34: do("from_customer", c, r.choice(WORDS), now, None, r.choice([None, f"r{r.randrange(40)}"]))
         elif k < .5: do("write", c, p, r.choice(["public", "public", "note"]), r.choice(WORDS + ["Dear {name}"]), now, r.random() < .5, seen)
-        elif k < .54: do("use_saved", c, b.saved[0]["id"], p, r.choice([{"name": "Kofi"}, {}]), now, True, seen)
+        elif k < .54: do("use_saved", c, b.saved[0]["id"] if b.saved else "sr-0", p, r.choice([{"name": "Kofi"}, {}]), now, True, seen)
         elif k < .68: do("tick", now)
         elif k < .76:
             o = next((x for x in b.convs.values() if x["offered"]), None)
@@ -64,12 +69,18 @@ def story(seed, steps):
             elif j < .75 and m: do("hide_part", c, m, r.choice(["order", "Hello", " ", "nothing"]), r.choice(["card", "health", "none"]), r.choice(["lea", "lea", p]), now)
             elif j < .92: do("add_list", p, r.choice(["Late", "late", "Parcels", "", "x" * 31]), r.choice([{"words": "parcel"}, {"channel": "chat", "state": "open"}, {}]))
             elif b.lists: do("drop_list", r.choice([p, b.lists[0]["owner"]]), b.lists[0]["id"])
+        if seed % 2 and r.random() < .1:                         # a colleague named in a note, saved replies of one's own
+            j = r.random(); x = r.choice(b.saved)["id"] if b.saved else "sr-0"
+            if j < .4 and c: do("write", c, p, "note", r.choice(["@Ama please look", "Ask @eva, @Ben and @Lea", "@Benno or me@ola.com", "@" + p.title()]), now, True, None)
+            elif j < .6: do("add_saved", "Mine", "It leaves today.", p, None, [], {})
+            elif j < .85: do("set_saved", r.choice(["lea", p]), x, r.choice(["Thanks", " "]), "Thank you.", r.choice([None, {"sw": "Asante."}]))
+            else: do("drop_saved", r.choice(["lea", p]), x)
         if _ % 10 == 9: out.append(["picture", [now], picture(b, now)])
     out.append(["picture", [now], picture(b, now)]); return out
 
 
 if __name__ == "__main__":
-    data = {"$note": "Written by tools/inbox_vectors.py from core/inbox.py. Never edit by hand.", "calendar": WEEK, "stories": [[s if s[0] != "add_agent" else [s[0], s[1], {"ok": True}] for s in story(i, 150)] for i in range(6)]}
+    data = {"$note": "Written by tools/inbox_vectors.py from core/inbox.py. Never edit by hand.", "calendar": WEEK, "plain": [[x, D.plain(x)] for x in MARKS], "names": [[x, D.named(x, PEOPLE)] for x in NAMED], "people": PEOPLE, "stories": [[s if s[0] != "add_agent" else [s[0], s[1], {"ok": True}] for s in story(i, 150)] for i in range(6)]}
     text = json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n"
     if "--check" in sys.argv: sys.exit(0 if open(OUT, encoding="utf-8").read() == text else "contract/vectors/inbox.v1.json is out of date: run python3 tools/inbox_vectors.py")
     open(OUT, "w", encoding="utf-8").write(text); print("wrote", OUT, len(text) // 1024, "KB")
