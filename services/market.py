@@ -14,6 +14,7 @@ import time
 
 from contract.tools.validate_contract import uuid7
 from core import market_choices as MC
+from core import market_offers as MO
 from core import market_rules as X
 from core import my_data
 from core import picture_look as PL
@@ -94,11 +95,17 @@ number under the product's barcode; `facts`: allergens, how long hot food may wa
         x = {"id": id_, "merchant": m, "shop": m, "name": str(name).strip(), "text": text, "category": category, "price": price, "currency": cur, "live": True, **({"open": True} if X.kind_of(category) else {}),
              "listed": old["listed"] if old else _now(now), "ways": ways, "unit": unit, "product": product, "code": M.product_code(code) if code else None, "slug": readable(name), "on_hand_milli": on_hand_milli, "in_stock": on_hand_milli is None or on_hand_milli > 0, "facts": s.p.market_rules.facts(category, facts if facts is not None else (old or {}).get("facts") if old and old["category"] == category else None)}
         if old:
-            x.update({k: old[k] for k in ("stars_sum", "reviews", "fits", "group", "title", "pick") if k in old})          # a changed listing keeps what buyers said
-            x["prices"] = old.get("prices", []) if old["price"] == price else (old.get("prices", []) + [[_now(now), old["price"]]])[-M.FIGURES["price_changes"]:]
+            x.update({k: old[k] for k in ("stars_sum", "reviews", "fits", "group", "title", "pick", "steps") if k in old})          # a changed listing keeps what buyers said
+            x["prices"] = old.get("prices", []) if old["price"] == price else s._prices(old, _now(now))
+        if x.get("steps") and MO.steps_problem(price, x["steps"]): x.pop("steps")              # a new price under them: prices for larger numbers would no longer be lower
         if not M.ways_of(x): raise ValueError("say how this item is received")
         s.listings[id_] = x; s.p.brand_care.listed(id_, now)
         return id_
+
+    def _prices(s, old, t):
+        """Every earlier price of the last 120 days (the longest offer and the 30 days before it), and never fewer than the last 20 changes."""
+        all_ = old.get("prices", []) + [[t, old["price"]]]; keep = (M.MARKET["offers"]["longest_days"] + M.MARKET["offers"]["before_days"]) * 86400; n = sum(e > t - keep for e, _ in all_)
+        return all_[-max(n, M.FIGURES["price_changes"]):]
 
     def put_choices(s, m, name, category, kinds, rows, group=None, chart=None, now=None, **base):
         """An item in several sizes, colours and the like: one listing for each row {pick, price, on_hand_milli?, code?, listing?}. Saving again
@@ -181,7 +188,7 @@ number under the product's barcode; `facts`: allergens, how long hot food may wa
             x["on_hand_milli"] += milli; x["in_stock"] = x["on_hand_milli"] > 0
 
     # ---- what the buyer would pay
-    def quote(s, m, items, way, choice=None, metres=None, area=None, offers=(), now=None, _off=0):
+    def quote(s, m, items, way, choice=None, metres=None, area=None, offers=(), now=None, _off=0, code=None, buyer=None):
         """The full amount now, or {why}: unknown_item, out_of_stock, other_way, no_delivery. items: [{listing, qty_milli}]."""
         t, lines = _now(now), []
         if not items or len(items) > O["most_lines"]: raise ValueError("an order has between 1 and %d lines" % O["most_lines"])
@@ -192,18 +199,19 @@ number under the product's barcode; `facts`: allergens, how long hot food may wa
             if not M.whole(i["qty_milli"]) or not i["qty_milli"]: raise ValueError("a quantity is a positive whole number of thousandths")
             free = s._free(x, t)
             if free is not None and free < i["qty_milli"]: return {"why": "out_of_stock", "listing": x["id"], "left_milli": max(0, free)}
-            lines.append((x if not _off else {**x, "price": M.regular_price(x["price"], _off)}, i["qty_milli"]))
+            lines.append((x, i["qty_milli"]))
         if way not in M.basket_ways([x for x, _ in lines])["ways"]: return {"why": "other_way"}
         no = s.p.market_rules.lines_problem(m, lines, way, t)                                     # alcohol and pharmacy items: the law, the licence, the hour
         if no: return no
-        picked = None
+        priced, used, code_why = s.p.market_offers.price(m, lines, t, buyer, code, _off); picked = None
+        lines = [(x, q) for x, q, _ in priced]; rows = [{"price": x["price"], "qty_milli": q, **({"off": n} if n else {})} for x, q, n in priced]
         if way == "delivery":
-            goods = sum(M.half_up(x["price"] * q, 1000) for x, q in lines)
+            goods = sum(M.line_value(r) for r in rows)
             d = M.delivery_choices(s.shops.get(m) or {}, goods, metres, area, s.p.deliverers.offers(offers, now), regions_share())   # who is checked is said by the checks alone (services/deliverers.py), never by the caller
             picked = next((c for c in d["choices"] if c["id"] == choice), None) if choice else (d["choices"] or [None])[0]
             if not picked: return {"why": "no_delivery", "closed": d["closed"]}
-        t_ = M.totals([{"price": x["price"], "qty_milli": q} for x, q in lines], way, picked)
-        return {**t_, "currency": lines[0][0]["currency"], "choice": picked, "lines": [{"listing": x["id"], "name": x["name"], "category": x["category"], "price": x["price"], "qty_milli": q, **{k: v for k, v in (x.get("facts") or {}).items() if k in ("by_weight", "hot_minutes") and v}} for x, q in lines]}
+        t_ = M.totals(rows, way, picked)
+        return {**t_, "currency": lines[0][0]["currency"], "offers": used, "off": sum(r.get("off", 0) for r in rows), "code": None if not code else code_why or "ok", "choice": picked, "lines": [{"listing": x["id"], "name": x["name"], "category": x["category"], **r, **{k: v for k, v in (x.get("facts") or {}).items() if k in ("by_weight", "hot_minutes") and v}} for (x, q), r in zip(lines, rows)]}
 
     def metres(s, person, m, address):
         """How far this person's address is from the shop; None when one of them has no pin."""
@@ -214,22 +222,22 @@ number under the product's barcode; `facts`: allergens, how long hot food may wa
         return s.p.my_addresses.for_order(oid, who, s.orders[oid]["step"])
 
     # ---- ordering
-    def order(s, buyer, m, items, way, pay, seen_total, key, choice=None, metres=None, area=None, offers=(), now=None, _off=0, _regular=None, address=None):
+    def order(s, buyer, m, items, way, pay, seen_total, key, choice=None, metres=None, area=None, offers=(), now=None, _off=0, _regular=None, address=None, code=None):
         """Places an order. `seen_total` is the amount on the buyer's screen: a different one now is never charged, it is shown again.
         `key` is the buyer's device's own key for this tap: the same tap twice is one order."""
         t = s._at = _now(now)
         if (buyer, key) in s.asked: return s.view(buyer, s.asked[(buyer, key)], t)
         if pay not in ("online", "cash"): raise ValueError("unknown way to pay")
         if way == "delivery" and address is not None: metres = s.metres(buyer, m, address)      # worked out here from the two places, never taken from the page
-        q = s.quote(m, items, way, choice, metres, area, offers, t, _off)
+        q = s.quote(m, items, way, choice, metres, area, offers, t, _off, code, buyer)
         if "why" in q: return {"refused": q["why"], **{k: v for k, v in q.items() if k != "why"}}
-        if q["total"] != seen_total: return {"refused": "price_changed", "total": q["total"], "currency": q["currency"]}
+        if q["total"] != seen_total: return {"refused": "price_changed", "total": q["total"], "currency": q["currency"], **({"code": q["code"]} if q["code"] else {})}
         need = s.p.market_rules.age_problem(buyer, m, [(s.listings[l["listing"]], l["qty_milli"]) for l in q["lines"]], t)
         if need: return {"refused": "age_check", "age": need}                                      # the licensed partner's check first; never a tick box
         if pay == "cash" and not q["cash"]: return {"refused": "cash_not_here"}                   # nobody is there to take it
         if pay == "online" and not regions.enabled(s._biz(m)["country"], "paylinks"): return {"refused": "coming_soon"}
         oid = uuid7()
-        o = {"id": oid, "merchant": m, "buyer": buyer, "code": s.p.ids.assign("ORD", oid), "way": way, "pay": pay, "lines": q["lines"], "goods": q["goods"], "delivery": q["delivery"], "total": q["total"],
+        o = {"id": oid, "merchant": m, "buyer": buyer, "code": s.p.ids.assign("ORD", oid), "way": way, "pay": pay, "lines": q["lines"], "goods": q["goods"], "delivery": q["delivery"], "total": q["total"], "offers": q["offers"],
              "currency": q["currency"], "choice": q["choice"], "step": "waiting_payment" if pay == "online" else "placed", "at": t, "placed_at": None if pay == "online" else t, "paid": 0, "refund": "none",
              "holds": [], "taken": False, "why": None, "hand": None, "tries": 0, "share": 0, "received_at": None, "back": 0, "given": {}, "returns": (s.shops.get(m) or {}).get("returns")}
         for n, l in enumerate(q["lines"]):
@@ -529,7 +537,7 @@ number under the product's barcode; `facts`: allergens, how long hot food may wa
         if to is not None:                                                    # another size or colour instead of the money: held from now on
             new = s.listings.get(to)
             if not new or new["merchant"] != o["merchant"] or any(l["listing"] == to for l in o["lines"]): raise ValueError("other_item")
-            no = MC.exchange_problem(s.listings[listing], line["price"], new, line["qty_milli"], s._free(new, t))
+            no = MC.exchange_problem(s.listings[listing], M.line_value(line) * 1000 // line["qty_milli"], new, line["qty_milli"], s._free(new, t))
             if no: raise ValueError(no)
             s._at = t; s._stock(new, -line["qty_milli"])
         rid = uuid7(); s.returns[rid] = {"order": oid, "buyer": buyer, "merchant": o["merchant"], "listing": listing, "step": "asked", "who_pays": o["returns"]["who_pays"], "why": None, "to": to}
@@ -550,7 +558,7 @@ number under the product's barcode; `facts`: allergens, how long hot food may wa
         if to != "back": return None
         s._stock(s.listings[r["listing"]], line["qty_milli"])
         if r.get("to"):                                                       # the new one is in the buyer's hands: the order now holds that one, and a lower price goes back
-            new, less = s.listings[r["to"]], M.line_value(line); line.update({"listing": new["id"], "name": new["name"], "price": new["price"]}); less -= M.line_value(line) + o["given"].pop(r["listing"], 0)
+            new, less = s.listings[r["to"]], M.line_value(line); line.pop("off", None); line.update({"listing": new["id"], "name": new["name"], "price": new["price"]}); less -= M.line_value(line) + o["given"].pop(r["listing"], 0)
             b = s._give(o, min(less, o["total"] - o["back"]), "return", t, {new["id"]}) if less > 0 else None
             o["given"].pop(new["id"], None); return b                          # the line now stands at the new price, so nothing of it was given back yet
         return s._give(o, min(M.line_value(line) - o["given"].get(r["listing"], 0), o["total"] - o["back"]), "return", t, {r["listing"]})      # the item's price, less what already went back for it; the delivery was done
@@ -741,7 +749,7 @@ number under the product's barcode; `facts`: allergens, how long hot food may wa
         r["state"] = state; s._signal(r["merchant"], "MarketRegularChanged", {"regular_id": rid, "state": state}, t)
 
     def _regular_quote(s, r, t):
-        return s.quote(r["merchant"], r["items"], r["way"], None, r["metres"], r["area"], (), t, (s.shops.get(r["merchant"]) or {}).get("regular_off_bps") or 0)
+        return s.quote(r["merchant"], r["items"], r["way"], None, r["metres"], r["area"], (), t, (s.shops.get(r["merchant"]) or {}).get("regular_off_bps") or 0, buyer=r["buyer"])
 
     def start_regular(s, buyer, m, items, way, pay, every, first_day, most, metres=None, area=None, lang="en", now=None):
         """The buyer asks for these items again and again, at the shop's discount, up to `most` each time. Paid online it waits until the

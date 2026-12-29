@@ -1129,6 +1129,17 @@
    ],
    "note": "The deadline of a voyage's plan passed with no arrival (services/move_watch.py): each step once, to the shore office, then the contacts in the plan, then the line that a person must call the rescue service. Never a position or a name."
   },
+  "ShopOfferChanged": {
+   "written_by": "cloud",
+   "payload": [
+    "offer_id",
+    "change",
+    "kind",
+    "with_code",
+    "role"
+   ],
+   "note": "The owner or a manager made or ended an offer of the Storefront: its kind and whether it needs a code, never the code itself."
+  },
   "ShopPublicSet": {
    "written_by": "cloud",
    "payload": [

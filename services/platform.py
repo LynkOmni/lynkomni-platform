@@ -292,6 +292,8 @@ class Platform(_Base):
         s.account.take.join("orders", lambda person: [{"order_id": o["id"], "shop": s.market.shop_name(o["merchant"]), "total": o["total"], "paid": o["paid"], "currency": o["currency"], "step": o["step"]} for o in s.market.orders.values() if o["buyer"] == person] + s.person_side.wallet(person) + s.rewards.mine(person) + [s.wallet.mine(person)])      # the file a person takes away (LynkID)
         from services.ad_automations import register as register_ads_12
         register_ads_12(s.flow, s)                            # LynkAds' automations and its links with stock, the queue, orders and the books (build section 12)
+        from services.market_offers import MarketOffers
+        s.market_offers = MarketOffers(s)                     # a shop's own offers, codes and prices for larger numbers (LynkMarket options, piece 2)
         from services.market_pages import MarketPages
         s.market_pages = MarketPages(s)                       # a Storefront's public side: addresses, search, the feed and AI readers (110.9)
         from services.essential import Essential
