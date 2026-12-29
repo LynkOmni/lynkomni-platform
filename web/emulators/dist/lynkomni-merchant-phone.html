@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-uZOVGrgEAy4DUX/5UehGpVnXToo/6gDdC4uit+NGTvU=' 'sha256-3n/FLBXdXZ4fjWyZvhf1DhY9mg6sQLTt9EQeLX69/yM='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-uZOVGrgEAy4DUX/5UehGpVnXToo/6gDdC4uit+NGTvU=' 'sha256-wVTtPR4ku6DHuVgGGCkmtbaevwlEJiMRlQgyMxz06Lc='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Business App on LynkMobile</title>
 <meta name="description" content="Interactive emulator of the LynkOmni Business app on a phone or tablet: getting in, selling with every payment method, stock, chats, every Business section and setting, agent point, restaurant and invoice-only businesses, online and offline on sandbox providers.">
@@ -90587,6 +90587,19 @@ function rhFile(chat, name, text) {
 const rhBlank = (state, before = []) => ({ who: "assistant", text: "", raw: "", state, check: null, model: null, place: null, before });
 const rhLast = (chat) => { const t = chat.turns[chat.turns.length - 1]; return t?.who === "assistant" ? t : null; };
 const rhWriting = (chat) => rhLast(chat)?.state === "writing";
+function rhHeading(text) {
+    const out = [];
+    for (const line of text.split("\n")) {
+        let x = line.trim();
+        if (/^\x60{3}/.test(x) || /^[|:\-\s]*-[|:\-\s]*$/.test(x))
+            continue; // the edge of a piece of code, the line under a table's head
+        x = x.replace(/^(?:#{1,6} |[-*>] )+/, "");
+        if (x.startsWith("|"))
+            x = x.replace(/^\|+|\|+$/g, "").split("|").map((c) => c.trim()).filter((c) => c).join(", ");
+        out.push(x.replace(/\*\*|\x60/g, ""));
+    }
+    return out.join(" ").replace(/\s+/g, " ").trim() || text.replace(/\s+/g, " ").trim();
+}
 function rhSay(chat, text, day, adult, flags = []) {
     const t = text.trim();
     if (adult !== true)
@@ -90603,7 +90616,7 @@ function rhSay(chat, text, day, adult, flags = []) {
     if (day > chat.day)
         chat.day = day;
     if (!chat.title) {
-        const line = Array.from(t.replace(/\s+/g, " ")), most = RIAN_CHAT.title_chars;
+        const line = Array.from(rhHeading(t)), most = RIAN_CHAT.title_chars;
         chat.title = line.length <= most ? line.join("") : line.slice(0, most - 1).join("").trimEnd() + "…";
     }
     chat.turns = [...chat.turns, { who: "person", text: t }, rhBlank(help ? "help" : "writing")];

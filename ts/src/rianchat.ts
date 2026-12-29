@@ -50,13 +50,23 @@ export function rhFile(chat: RhChat | RhProject, name: string, text: string): { 
 const rhBlank = (state: RhState, before: string[] = []): RhAnswer => ({ who: "assistant", text: "", raw: "", state, check: null, model: null, place: null, before });
 const rhLast = (chat: RhChat): RhAnswer | null => { const t = chat.turns[chat.turns.length - 1]; return t?.who === "assistant" ? t : null; };
 export const rhWriting = (chat: RhChat): boolean => rhLast(chat)?.state === "writing";
+/** The first words of a chat as its name in the list: a pasted table, list or piece of code without its marks. */
+export function rhHeading(text: string): string {
+  const out: string[] = [];
+  for (const line of text.split("\n")) {
+    let x = line.trim(); if (/^\x60{3}/.test(x) || /^[|:\-\s]*-[|:\-\s]*$/.test(x)) continue;   // the edge of a piece of code, the line under a table's head
+    x = x.replace(/^(?:#{1,6} |[-*>] )+/, ""); if (x.startsWith("|")) x = x.replace(/^\|+|\|+$/g, "").split("|").map((c) => c.trim()).filter((c) => c).join(", ");
+    out.push(x.replace(/\*\*|\x60/g, ""));
+  }
+  return out.join(" ").replace(/\s+/g, " ").trim() || text.replace(/\s+/g, " ").trim();
+}
 /** The person writes. flags: what LynkOmni's wider check found. A sign of self-harm is never refused: people who can help are shown. */
 export function rhSay(chat: RhChat, text: string, day: string, adult: boolean, flags: readonly string[] = []): RhSaid {
   const t = text.trim(); if (adult !== true) return { ok: false, why: "adults_only" }; if (!t) return { ok: false, why: "empty" };
   if (rhLen(t) > RIAN_CHAT.text_max) return { ok: false, why: "too_long" }; if (rhWriting(chat)) return { ok: false, why: "still_writing" };
   const act = rsAct(t), found: string[] = [...(act ? [act] : []), ...flags], help = found.length > 0; if (help && !found.includes("help") && !found.includes("self_harm")) return { ok: false, why: "harmful" };
   if (day > chat.day) chat.day = day;
-  if (!chat.title) { const line = Array.from(t.replace(/\s+/g, " ")), most = RIAN_CHAT.title_chars; chat.title = line.length <= most ? line.join("") : line.slice(0, most - 1).join("").trimEnd() + "…"; }
+  if (!chat.title) { const line = Array.from(rhHeading(t)), most = RIAN_CHAT.title_chars; chat.title = line.length <= most ? line.join("") : line.slice(0, most - 1).join("").trimEnd() + "…"; }
   chat.turns = [...chat.turns, { who: "person", text: t }, rhBlank(help ? "help" : "writing")]; return { ok: true, help };
 }
 /** The finished sentences of a text and what is still open. */
