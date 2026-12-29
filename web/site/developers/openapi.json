@@ -15162,6 +15162,18 @@
              },
              "problems_open": {
               "type": "array"
+             },
+             "asked": {
+              "type": [
+               "string",
+               "null"
+              ]
+             },
+             "why": {
+              "type": [
+               "string",
+               "null"
+              ]
              }
             },
             "required": [
@@ -15173,7 +15185,9 @@
              "arrive",
              "early",
              "late",
-             "problems_open"
+             "problems_open",
+             "asked",
+             "why"
             ]
            }
           },
@@ -15239,17 +15253,66 @@
       "application/json": {
        "schema": {
         "type": "object",
-        "minProperties": 1,
-        "maxProperties": 40,
-        "additionalProperties": {
-         "type": [
-          "string",
-          "integer",
-          "boolean",
-          "null"
-         ],
-         "description": "Money is a whole number in the smallest unit of its currency."
-        }
+        "properties": {
+         "ref": {
+          "type": "string"
+         },
+         "weights_g": {
+          "type": "array"
+         },
+         "legs": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "mode": {
+             "type": "string"
+            },
+            "carrier": {
+             "type": "string"
+            },
+            "leaves_from": {
+             "type": "string"
+            },
+            "goes_to": {
+             "type": "string"
+            },
+            "leave": {
+             "type": "integer"
+            },
+            "arrive": {
+             "type": "integer"
+            },
+            "cost_minor": {
+             "type": "integer"
+            },
+            "currency": {
+             "type": "string"
+            }
+           },
+           "required": [
+            "mode",
+            "carrier",
+            "leaves_from",
+            "goes_to",
+            "leave",
+            "arrive",
+            "cost_minor",
+            "currency"
+           ],
+           "additionalProperties": false
+          }
+         },
+         "promised": {
+          "type": "integer"
+         }
+        },
+        "required": [
+         "ref",
+         "weights_g",
+         "legs"
+        ],
+        "additionalProperties": false
        }
       }
      }
@@ -15368,6 +15431,18 @@
           },
           "problems_open": {
            "type": "array"
+          },
+          "asked": {
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "why": {
+           "type": [
+            "string",
+            "null"
+           ]
           }
          },
          "required": [
@@ -15379,84 +15454,10 @@
           "arrive",
           "early",
           "late",
-          "problems_open"
+          "problems_open",
+          "asked",
+          "why"
          ]
-        }
-       }
-      }
-     },
-     "default": {
-      "$ref": "#/components/responses/Problem"
-     }
-    }
-   },
-   "patch": {
-    "operationId": "trace_shipments_change",
-    "tags": [
-     "LynkTrace"
-    ],
-    "security": [
-     {
-      "key": [
-       "trace:shipments.write"
-      ]
-     }
-    ],
-    "parameters": [
-     {
-      "name": "record",
-      "in": "path",
-      "required": true,
-      "schema": {
-       "type": "string"
-      }
-     },
-     {
-      "name": "business",
-      "in": "query",
-      "schema": {
-       "type": "string"
-      }
-     },
-     {
-      "name": "LynkOmni-Version",
-      "in": "header",
-      "schema": {
-       "type": "string",
-       "enum": [
-        "2026-12-23"
-       ]
-      }
-     }
-    ],
-    "requestBody": {
-     "required": true,
-     "content": {
-      "application/json": {
-       "schema": {
-        "type": "object",
-        "minProperties": 1,
-        "maxProperties": 40,
-        "additionalProperties": {
-         "type": [
-          "string",
-          "integer",
-          "boolean",
-          "null"
-         ],
-         "description": "Money is a whole number in the smallest unit of its currency."
-        }
-       }
-      }
-     }
-    },
-    "responses": {
-     "200": {
-      "description": "OK",
-      "content": {
-       "application/json": {
-        "schema": {
-         "$ref": "#/components/schemas/Record"
         }
        }
       }
@@ -18201,17 +18202,40 @@
       "application/json": {
        "schema": {
         "type": "object",
-        "minProperties": 1,
-        "maxProperties": 40,
-        "additionalProperties": {
-         "type": [
-          "string",
-          "integer",
-          "boolean",
-          "null"
-         ],
-         "description": "Money is a whole number in the smallest unit of its currency."
-        }
+        "properties": {
+         "kind": {
+          "type": "string",
+          "enum": [
+           "visitor",
+           "delivery",
+           "taxi",
+           "day"
+          ]
+         },
+         "site": {
+          "type": "string"
+         },
+         "label": {
+          "type": "string"
+         },
+         "starts": {
+          "type": "integer"
+         },
+         "until": {
+          "type": "integer"
+         },
+         "entries": {
+          "type": "integer"
+         }
+        },
+        "required": [
+         "kind",
+         "site",
+         "label",
+         "starts",
+         "until"
+        ],
+        "additionalProperties": false
        }
       }
      }
@@ -18326,8 +18350,20 @@
              "used": {
               "type": "integer"
              },
-             "cancelled": {
-              "type": "boolean"
+             "state": {
+              "type": "string"
+             },
+             "asked": {
+              "type": [
+               "string",
+               "null"
+              ]
+             },
+             "why": {
+              "type": [
+               "string",
+               "null"
+              ]
              }
             },
             "required": [
@@ -18338,7 +18374,9 @@
              "until",
              "entries",
              "used",
-             "cancelled"
+             "state",
+             "asked",
+             "why"
             ]
            }
           },
@@ -18360,82 +18398,6 @@
    }
   },
   "/v1/gate/passes/{record}": {
-   "patch": {
-    "operationId": "gate_passes_change",
-    "tags": [
-     "LynkGate"
-    ],
-    "security": [
-     {
-      "key": [
-       "gate:passes.write"
-      ]
-     }
-    ],
-    "parameters": [
-     {
-      "name": "record",
-      "in": "path",
-      "required": true,
-      "schema": {
-       "type": "string"
-      }
-     },
-     {
-      "name": "business",
-      "in": "query",
-      "schema": {
-       "type": "string"
-      }
-     },
-     {
-      "name": "LynkOmni-Version",
-      "in": "header",
-      "schema": {
-       "type": "string",
-       "enum": [
-        "2026-12-23"
-       ]
-      }
-     }
-    ],
-    "requestBody": {
-     "required": true,
-     "content": {
-      "application/json": {
-       "schema": {
-        "type": "object",
-        "minProperties": 1,
-        "maxProperties": 40,
-        "additionalProperties": {
-         "type": [
-          "string",
-          "integer",
-          "boolean",
-          "null"
-         ],
-         "description": "Money is a whole number in the smallest unit of its currency."
-        }
-       }
-      }
-     }
-    },
-    "responses": {
-     "200": {
-      "description": "OK",
-      "content": {
-       "application/json": {
-        "schema": {
-         "$ref": "#/components/schemas/Record"
-        }
-       }
-      }
-     },
-     "default": {
-      "$ref": "#/components/responses/Problem"
-     }
-    }
-   },
    "get": {
     "operationId": "gate_passes_get",
     "tags": [
@@ -18521,8 +18483,20 @@
           "used": {
            "type": "integer"
           },
-          "cancelled": {
-           "type": "boolean"
+          "state": {
+           "type": "string"
+          },
+          "asked": {
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "why": {
+           "type": [
+            "string",
+            "null"
+           ]
           }
          },
          "required": [
@@ -18533,7 +18507,9 @@
           "until",
           "entries",
           "used",
-          "cancelled"
+          "state",
+          "asked",
+          "why"
          ]
         }
        }
@@ -33043,12 +33019,26 @@
              },
              "state": {
               "type": "string"
+             },
+             "asked": {
+              "type": [
+               "string",
+               "null"
+              ]
+             },
+             "why": {
+              "type": [
+               "string",
+               "null"
+              ]
              }
             },
             "required": [
              "id",
              "place",
-             "state"
+             "state",
+             "asked",
+             "why"
             ]
            }
           },
@@ -33114,17 +33104,42 @@
       "application/json": {
        "schema": {
         "type": "object",
-        "minProperties": 1,
-        "maxProperties": 40,
-        "additionalProperties": {
-         "type": [
-          "string",
-          "integer",
-          "boolean",
-          "null"
-         ],
-         "description": "Money is a whole number in the smallest unit of its currency."
-        }
+        "properties": {
+         "place": {
+          "type": "string"
+         },
+         "unit": {
+          "type": "string"
+         },
+         "kind": {
+          "type": "string",
+          "enum": [
+           "gas",
+           "fire",
+           "flood",
+           "no_power",
+           "no_water",
+           "locked_out",
+           "heating",
+           "plumbing",
+           "electric",
+           "appliance",
+           "door_window",
+           "pest",
+           "shared_area",
+           "other"
+          ]
+         },
+         "what": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "place",
+         "kind",
+         "what"
+        ],
+        "additionalProperties": false
        }
       }
      }
@@ -33216,89 +33231,27 @@
           },
           "state": {
            "type": "string"
+          },
+          "asked": {
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "why": {
+           "type": [
+            "string",
+            "null"
+           ]
           }
          },
          "required": [
           "id",
           "place",
-          "state"
+          "state",
+          "asked",
+          "why"
          ]
-        }
-       }
-      }
-     },
-     "default": {
-      "$ref": "#/components/responses/Problem"
-     }
-    }
-   },
-   "patch": {
-    "operationId": "property_repairs_change",
-    "tags": [
-     "LynkProperty"
-    ],
-    "security": [
-     {
-      "key": [
-       "property:repairs.write"
-      ]
-     }
-    ],
-    "parameters": [
-     {
-      "name": "record",
-      "in": "path",
-      "required": true,
-      "schema": {
-       "type": "string"
-      }
-     },
-     {
-      "name": "business",
-      "in": "query",
-      "schema": {
-       "type": "string"
-      }
-     },
-     {
-      "name": "LynkOmni-Version",
-      "in": "header",
-      "schema": {
-       "type": "string",
-       "enum": [
-        "2026-12-23"
-       ]
-      }
-     }
-    ],
-    "requestBody": {
-     "required": true,
-     "content": {
-      "application/json": {
-       "schema": {
-        "type": "object",
-        "minProperties": 1,
-        "maxProperties": 40,
-        "additionalProperties": {
-         "type": [
-          "string",
-          "integer",
-          "boolean",
-          "null"
-         ],
-         "description": "Money is a whole number in the smallest unit of its currency."
-        }
-       }
-      }
-     }
-    },
-    "responses": {
-     "200": {
-      "description": "OK",
-      "content": {
-       "application/json": {
-        "schema": {
-         "$ref": "#/components/schemas/Record"
         }
        }
       }

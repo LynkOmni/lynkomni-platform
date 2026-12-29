@@ -59,7 +59,7 @@ def register(p, reads, writes):
                                                  for c in p.recovery.cases.values() if c["m"] == m and q.get("state") in (None, c["state"])])
 
     # ---- LynkProperty: where each repair stands, never what a tenant wrote
-    reads("property:repairs.read", lambda m, q: [{"id": i.split("|", 1)[1], "place": r["place"], "state": r["state"]} for i, r in p.property.jobs.items() if r["m"] == m and q.get("place") in (None, r["place"])])
+    reads("property:repairs.read", lambda m, q: [x for x in p.device_records.with_asks(m, [{"id": i.split("|", 1)[1], "place": r["place"], "state": r["state"]} for i, r in p.property.jobs.items() if r["m"] == m], "property:repairs.write") if q.get("place") in (None, x["place"])])
 
     # ---- LynkBooking: what can be booked, and the free times of one day; never who booked or how many
     def service(v): return {"id": v["id"], "name": v["name"], "kind": v["kind"], "way": v["way"], "minutes": v["minutes"] or None, "price_minor": v["price"], "currency": v["currency"], "place": v["place"], "times": None}
@@ -116,7 +116,11 @@ def register(p, reads, writes):
     reads("academy:learners.read", lambda m, q: [x for x in ac.all(m, "enrol") if one(q, "course", x["course"]) and one(q, "learner", x["learner"])]); reads("academy:results.read", results)
 
     # ---- the services whose records live on the business's own devices (catalog/device-records.v1.json): filtered by any plain field, ?state=open
+    from_ask = {"gate:passes.read": "gate:passes.write", "trace:shipments.read": "trace:shipments.write"}; dr = p.device_records
+    def listed(m, scope): l = dr.all(m, scope); return dr.with_asks(m, l, from_ask[scope]) if scope in from_ask else l
+    def put(scope): return lambda m, b: {"id": dr.ask(m, scope, b), "state": "asked"}
+    for scope in DR.REG["asks"]["scopes"]: writes(scope, put(scope))
     def kept(scope):
         plain = {k for k, t in AF.F["gives"][scope].items() if t.rstrip("?") in ("text", "yesno")}
-        return lambda m, q: [x for x in p.device_records.all(m, scope) if all(str(x[k]).lower() == str(v).lower() for k, v in q.items() if k in plain)]
+        return lambda m, q: [x for x in listed(m, scope) if all(str(x[k]).lower() == str(v).lower() for k, v in q.items() if k in plain)]
     for scope in DR.REG["scopes"]: reads(scope, kept(scope))

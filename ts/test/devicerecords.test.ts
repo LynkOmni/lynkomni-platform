@@ -20,7 +20,7 @@ import { LiveSentry } from "../src/sentrylive.js";
 import { LiveTrace } from "../src/tracelive.js";
 
 const read = (p: string) => JSON.parse(readFileSync(new URL(`../../../catalog/${p}`, import.meta.url), "utf8"));
-const GIVES = read("api-fields.v1.json").gives as Record<string, Record<string, string>>, SCOPES = read("device-records.v1.json").scopes as string[];
+const GIVES = read("api-fields.v1.json").gives as Record<string, Record<string, string>>, SCOPES = read("device-records.v1.json").scopes as string[], ADDED = read("device-records.v1.json").added as string[];
 const T = 1_800_000_000, H = 3600, now = (): number => T, x = <A>(v: unknown): A => v as A, WHO = [{ id: "own", role: "owner" }, { id: "g", role: "guard" }];
 
 function world(): { all: DrRows; secrets: string[] } {
@@ -47,7 +47,7 @@ function world(): { all: DrRows; secrets: string[] } {
 }
 test("every kind is there, with exactly the fields other tools may read, and nobody in it", () => {
   const { all, secrets } = world(); assert.deepEqual(Object.keys(all).sort(), [...SCOPES].sort());
-  for (const [k, rows] of Object.entries(all)) { assert.ok(rows.length, k); for (const r of rows) assert.deepEqual(Object.keys(r).sort(), Object.keys(GIVES[k]!).sort(), k); }
+  for (const [k, rows] of Object.entries(all)) { assert.ok(rows.length, k); for (const r of rows) assert.deepEqual(Object.keys(r).sort(), Object.keys(GIVES[k]!).filter((f) => !ADDED.includes(f)).sort(), k); }
   const text = JSON.stringify(all); for (const s of secrets) assert.ok(!text.includes(s), s); if (process.env["DR_OUT"]) writeFileSync(process.env["DR_OUT"], text);
 });
 test("what stays home: a person's trips, private trips, a quiet call for help and the camera of a private place", () => {

@@ -79,7 +79,7 @@ public final class LynkOmni {
   public final MotionAirApi motionAir = new MotionAirApi();
   public final class MapApi { public final Records maps = new Records("map", "maps", "lg"); public final Records places = new Records("map", "places", "lgmc"); public final Records areas = new Records("map", "areas", "lgmc"); }
   public final MapApi map = new MapApi();
-  public final class TraceApi { public final Records shipments = new Records("trace", "shipments", "lgmc"); public final Records proof = new Records("trace", "proof", "lg"); public final Records passes = new Records("trace", "passes", "lgmc"); }
+  public final class TraceApi { public final Records shipments = new Records("trace", "shipments", "lgm"); public final Records proof = new Records("trace", "proof", "lg"); public final Records passes = new Records("trace", "passes", "lgmc"); }
   public final TraceApi trace = new TraceApi();
   public final class GuardApi { public final Records assets = new Records("guard", "assets", "lg"); public final Records rules = new Records("guard", "rules", "lg"); }
   public final GuardApi guard = new GuardApi();
@@ -87,7 +87,7 @@ public final class LynkOmni {
   public final SentryApi sentry = new SentryApi();
   public final class CctvApi { public final Records cameras = new Records("cctv", "cameras", "lg"); public final Records clips = new Records("cctv", "clips", "lg"); public final Records alarms = new Records("cctv", "alarms", "lg"); }
   public final CctvApi cctv = new CctvApi();
-  public final class GateApi { public final Records lanes = new Records("gate", "lanes", "lg"); public final Records passages = new Records("gate", "passages", "lg"); public final Records passes = new Records("gate", "passes", "lgmc"); }
+  public final class GateApi { public final Records lanes = new Records("gate", "lanes", "lg"); public final Records passages = new Records("gate", "passages", "lg"); public final Records passes = new Records("gate", "passes", "lgm"); }
   public final GateApi gate = new GateApi();
   public final class OpsApi { public final Records apps = new Records("ops", "apps", "lg"); public final Records records = new Records("ops", "records", "lgmc"); }
   public final OpsApi ops = new OpsApi();
@@ -123,7 +123,7 @@ public final class LynkOmni {
   public final SchoolApi school = new SchoolApi();
   public final class AcademyApi { public final Records courses = new Records("academy", "courses", "lgm"); public final Records learners = new Records("academy", "learners", "lg"); public final Records results = new Records("academy", "results", "lg"); }
   public final AcademyApi academy = new AcademyApi();
-  public final class PropertyApi { public final Records properties = new Records("property", "properties", "lg"); public final Records units = new Records("property", "units", "lg"); public final Records leases = new Records("property", "leases", "lg"); public final Records repairs = new Records("property", "repairs", "lgmc"); }
+  public final class PropertyApi { public final Records properties = new Records("property", "properties", "lg"); public final Records units = new Records("property", "units", "lg"); public final Records leases = new Records("property", "leases", "lg"); public final Records repairs = new Records("property", "repairs", "lgm"); }
   public final PropertyApi property = new PropertyApi();
   public final class JobsApi { public final Records jobs = new Records("jobs", "jobs", "lgmc"); public final Records applications = new Records("jobs", "applications", "lg"); public final Records offers = new Records("jobs", "offers", "mc"); }
   public final JobsApi jobs = new JobsApi();

@@ -26,11 +26,18 @@ This API answers in practice today. Real businesses follow when the APIs open.
 | GET /v1/property/repairs | property:repairs.read |
 | GET /v1/property/repairs/{record} | property:repairs.read |
 | POST /v1/property/repairs | property:repairs.write |
-| PATCH /v1/property/repairs/{record} | property:repairs.write |
 
 ```
 curl "https://api.lynkomni.com/v1/property/properties" \
   -H "Authorization: Bearer $LYNKOMNI_KEY"
+```
+
+```
+curl -X POST "https://api.lynkomni.com/v1/property/repairs" \
+  -H "Authorization: Bearer $LYNKOMNI_KEY" \
+  -H "Content-Type: application/json" \
+  -H "Idempotency-Key: $(openssl rand -hex 16)" \
+  -d '{"place":"practice-place","kind":"plumbing","what":"Sample: the kitchen tap drips"}'
 ```
 
 ## property:properties.read
@@ -78,5 +85,16 @@ curl "https://api.lynkomni.com/v1/property/properties" \
 | id | text | No |
 | place | text | No |
 | state | text | No |
+| asked | text | Yes |
+| why | text | Yes |
+
+## property:repairs.write
+
+| Field | Type | Optional |
+|---|---|---|
+| place | text | No |
+| unit | text | Yes |
+| kind | text | No |
+| what | text | No |
 
 Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md

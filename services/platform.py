@@ -229,6 +229,7 @@ class Platform(_Base):
         s.seller_bill = SellerBill(s)                          # a seller's one monthly LynkOmni bill, for every source (LL, SAVER)
         s.flow.on_tick.append(lambda kind, subjects, now: (s.seller_bill.tick(now), [])[1])
         s.flow.on_tick.append(lambda kind, subjects, now: (s.helper_proofs.tick(now), [])[1])
+        s.flow.on_tick.append(lambda kind, subjects, now: (s.device_records.tick(now), [])[1])
         from services.layout_money import LayoutMoney
         s.layout_money = LayoutMoney(s)                        # what a sale that began from a layout brings LynkOmni (LL); a source, never a second amount
         from services.layout_books import LayoutBooks

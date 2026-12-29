@@ -49,7 +49,7 @@ class More(Base):
         told = str([self.ok(f"bet:{s}.read") for s in ("shops", "bets", "tickets", "payouts", "referrals", "settlements")]); [self.assertNotIn(t["ticket"], told) for t in self.w["bets"]]; self.assertNotIn("ann", told)
     def test_the_others_say_figures_and_states_never_who(self):
         e = self.ok("essentials:purchases.read")["records"][0]; self.assertEqual((e["amount_minor"], e["total_minor"], e["state"]), (5000, 5025, "waiting_payment")); c = self.ok("recovery:retries.read")["records"][0]; self.assertEqual((c["amount_minor"], c["ref"]), (4900, "inv-1"))
-        self.assertEqual(self.ok("property:repairs.read")["records"], [{"id": "job-1", "place": "place-1", "state": "received"}]); told = str([self.ok(s) for s in ("essentials:purchases.read", "recovery:retries.read", "rewards:points.read", "bookings:availability.read")])
+        self.assertEqual(self.ok("property:repairs.read")["records"], [{"id": "job-1", "place": "place-1", "state": "received", "asked": None, "why": None}]); told = str([self.ok(s) for s in ("essentials:purchases.read", "recovery:retries.read", "rewards:points.read", "bookings:availability.read")])
         for x in (*NAMES, "100000"): self.assertNotIn(x, told)
     def test_free_times_of_one_day(self):
         """Ann works 8:00 to 12:00 and a cut takes an hour: the first at 8:00, the last at 11:00."""

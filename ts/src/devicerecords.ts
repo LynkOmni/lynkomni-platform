@@ -43,7 +43,7 @@ export const drSentry = (S: LiveSentry, quiet: (incident: string) => boolean): D
 export const drGate = (G: LiveGate): DrRows => { const money = (site: string): string => G.sites.find((s) => s.id === site)!.currency; return {
   "gate:lanes.read": G.lanes.map((l) => ({ id: l.id, site: l.site, name: l.name, way: l.dir, turns: l.turns, on_foot: l.people, shut: l.shut !== null, urgent: l.urgent !== null })),
   "gate:passages.read": G.passed.map((p) => ({ id: p.id, lane: p.lane, site: p.site, way: p.dir, at: p.t, how: p.how, kind: p.cls, flags: [...p.flags], price_minor: p.price, paid_minor: p.paid, currency: money(p.site) })),
-  "gate:passes.read": G.passes.map((p) => ({ id: p.id, kind: p.kind, site: p.site, starts: p.from, until: p.until, entries: p.entries, used: p.used.length, cancelled: p.cancelled })) }; };
+  "gate:passes.read": G.passes.map((p) => ({ id: p.id, kind: p.kind, site: p.site, starts: p.from, until: p.until, entries: p.entries, used: p.used.length, state: p.cancelled ? "cancelled" : p.until <= G.now() ? "ended" : p.entries !== null && p.used.length >= p.entries ? "used_up" : "open" })) }; };
 /** Cameras, alarms and what is kept: never a picture, and never the camera of a private place. */
 export const drCctv = (C: LiveCameras, A: LiveCameraAlarms): DrRows => { const l = C.cameras.filter((c) => c.place !== "private"), own = new Set(l.map((c) => c.id)); return {
   "cctv:cameras.read": l.map((c) => ({ id: c.id, site: c.site, name: c.name, place: c.place, state: c.at.state, since: c.at.t, off: c.off })),

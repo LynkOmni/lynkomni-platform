@@ -9,7 +9,7 @@
   "motion-sea:voyages.read": {"id": "text", "vessel": "text", "ref": "text", "state": "text", "leave": "time", "deadline": "time", "left": "time?", "ended": "time?", "calls": "list", "late": "yesno"},
   "motion-air:units.read": {"id": "text", "name": "text", "kind": "text", "airframe_s": "whole", "landings": "whole"},
   "motion-air:flights.read": {"id": "text", "aircraft": "text", "ref": "text", "leaves_from": "text", "goes_to": "text", "state": "text", "leave": "time", "deadline": "time", "took_off": "time?", "landed": "time?", "late": "yesno"},
-  "trace:shipments.read": {"id": "text", "ref": "text", "pieces": "whole", "delivered": "whole", "step": "text", "arrive": "time?", "early": "time?", "late": "time?", "problems_open": "list"},
+  "trace:shipments.read": {"id": "text", "ref": "text", "pieces": "whole", "delivered": "whole", "step": "text", "arrive": "time?", "early": "time?", "late": "time?", "problems_open": "list", "asked": "text?", "why": "text?"},
   "trace:proof.read": {"id": "text", "hand_overs": "list", "gaps": "whole", "sealed": "yesno"},
   "guard:assets.read": {"id": "text", "name": "text", "kind": "text", "watched": "yesno", "stolen": "yesno", "stolen_since": "time?"},
   "guard:rules.read": {"id": "text", "moved_m": "whole?", "from_minute": "whole?", "to_minute": "whole?", "has_zone": "yesno"},
@@ -17,7 +17,7 @@
   "sentry:incidents.read": {"id": "text", "kind": "text", "level": "text", "opened": "time", "taken": "yesno", "closed": "time?", "outcome": "text?", "alerts": "whole"},
   "gate:lanes.read": {"id": "text", "site": "text", "name": "text", "way": "text", "turns": "yesno", "on_foot": "yesno", "shut": "yesno", "urgent": "yesno"},
   "gate:passages.read": {"id": "text", "lane": "text", "site": "text", "way": "text", "at": "time", "how": "text", "kind": "text", "flags": "list", "price_minor": "money", "paid_minor": "money", "currency": "text"},
-  "gate:passes.read": {"id": "text", "kind": "text", "site": "text", "starts": "time", "until": "time", "entries": "whole?", "used": "whole", "cancelled": "yesno"},
+  "gate:passes.read": {"id": "text", "kind": "text", "site": "text", "starts": "time", "until": "time", "entries": "whole?", "used": "whole", "state": "text", "asked": "text?", "why": "text?"},
   "cctv:cameras.read": {"id": "text", "site": "text", "name": "text", "place": "text", "state": "text", "since": "time", "off": "yesno"},
   "cctv:alarms.read": {"id": "text", "site": "text", "camera": "text?", "kind": "text", "level": "text", "at": "time", "times": "whole", "seen": "yesno", "done": "yesno", "outcome": "text?"},
   "cctv:clips.read": {"id": "text", "camera": "text", "start": "time", "end": "time", "size": "whole", "sha256": "text"},
@@ -97,10 +97,13 @@
   "bet:referrals.read": {"id": "text", "operator": "text", "ticket_end": "text", "way": "text", "state": "text", "payable_minor": "money", "currency": "text"},
   "bet:settlements.read": {"id": "text", "operator": "text", "last_day": "day", "stakes_minor": "money", "payouts_minor": "money", "commission_minor": "money", "net_minor": "money", "currency": "text", "agrees": "yesno"},
   "recovery:retries.read": {"id": "text", "ref": "text", "kind": "text", "amount_minor": "money", "currency": "text", "state": "text", "reason": "text", "tries": "whole", "next_at": "time?", "opened_at": "time"},
-  "property:repairs.read": {"id": "text", "place": "text", "state": "text"},
+  "property:repairs.read": {"id": "text", "place": "text", "state": "text", "asked": "text?", "why": "text?"},
   "bookings:availability.read": {"id": "text", "name": "text", "kind": "text", "way": "text", "minutes": "whole?", "price_minor": "money", "currency": "text", "place": "text", "times": "list?"}
  },
  "takes": {
+  "gate:passes.write": {"kind": "text", "site": "text", "label": "text", "starts": "whole", "until": "whole", "entries": "whole?"},
+  "trace:shipments.write": {"ref": "text", "weights_g": "list", "legs": "list", "promised": "whole?"},
+  "property:repairs.write": {"place": "text", "unit": "text?", "kind": "text", "what": "text"},
   "academy:courses.write": {"title": "text", "lang": "text", "lessons": "list"},
   "invoicing:invoices.write": {"customer": "text", "lines": "list", "due_days": "whole?", "taxes": "list?"},
   "invoicing:credit_notes.write": {"invoice": "text", "amount_minor": "money", "reason": "text"},
@@ -161,6 +164,9 @@
   "rewards:points.write": {"sale": "text", "voucher": "text?", "returned_minor": "money?"}
  },
  "answers": {
+  "gate:passes.write": {"id": "text", "state": "text"},
+  "trace:shipments.write": {"id": "text", "state": "text"},
+  "property:repairs.write": {"id": "text", "state": "text"},
   "translation:texts.write": {"source": "text", "to": "text", "texts": "list", "characters": "whole"},
   "assistant:drafts.write": {"invoice": "text", "owed_minor": "money", "instalments": "list", "state": "text"},
   "assistant:assist.ask": {"question": "text", "parts": "list", "left_out": "list", "label": "text"},
@@ -177,6 +183,8 @@
   "check:helpers.ask": {"result": "text", "why": "text", "acts_for": "text?", "does": "list", "most_minor": "money?", "currency": "text?", "until": "time?"}
  },
  "choices": {
+  "gate:passes.write kind": ["visitor", "delivery", "taxi", "day"],
+  "property:repairs.write kind": "property.v1.json upkeep kinds",
   "devices:connections.write screen": "emulators.v1.json emulators",
   "devices:connections.write state": ["disconnected"],
   "crm:contacts.write kind": "crm.v1.json kinds",
@@ -217,6 +225,9 @@
   "check:helpers.ask act": ["ask", "book", "order", "change", "cancel", "receive"]
  },
  "samples": {
+  "gate:passes.write": {"kind": "delivery", "site": "practice-gate", "label": "Order 1001", "starts": 1830000000, "until": 1830003600, "entries": 1},
+  "trace:shipments.write": {"ref": "ORDER-1001", "weights_g": [1200, 800], "legs": [{"mode": "road", "carrier": "Our own", "leaves_from": "Shop", "goes_to": "Clinic", "leave": 1830000000, "arrive": 1830007200, "cost_minor": 0, "currency": "KES"}]},
+  "property:repairs.write": {"place": "practice-place", "kind": "plumbing", "what": "Sample: the kitchen tap drips"},
   "academy:courses.write": {"title": "Sample: fire safety", "lang": "en", "lessons": [{"title": "Get out first", "text": "Leave at once and close the door behind you.", "minutes": 3}]},
   "devices:connections.write": {"device": "sample-13", "screen": "pos.terminal"},
   "devices:connections.write change": {"state": "disconnected"},
@@ -275,6 +286,7 @@
   "check:helpers.ask": {"shown": "practice-acts_for", "nonce": "4f0c9a7be21d5538", "to": "your.username", "act": "order", "minor": 40000, "currency": "RWF"}
  },
  "inside": {
+  "trace:shipments.write legs": {"mode": "text", "carrier": "text", "leaves_from": "text", "goes_to": "text", "leave": "whole", "arrive": "whole", "cost_minor": "money", "currency": "text"},
   "academy:courses.write lessons": {"title": "text", "text": "text", "minutes": "whole?"},
   "invoicing:invoices.write taxes": {"kind": "text", "rate_bp": "whole"},
   "pos:sales.read lines": {"product": "text", "quantity_thousandths": "whole", "unit_minor": "money", "total_minor": "money"},

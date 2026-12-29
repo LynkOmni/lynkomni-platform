@@ -7,7 +7,7 @@ import { LiveStudio, stProblems, stShaped, type StVal } from "./studiolive.js";
 import type { DevFields, DevPlace, DevRecord } from "./devplaces.js";
 
 type Dict = Record<string, Record<string, string>>;
-const RFX = DEVELOPERS.fields as unknown as { gives: Dict; takes: Dict; changes: Dict; answers: Dict; inside: Dict; choices: Record<string, readonly string[]>; moves: Record<string, readonly string[]>; samples: Record<string, DevFields>; person_practice: Record<string, string>; helper_practice: Record<string, string>; open_leave: readonly string[]; added_taxes: readonly string[]; ways_of: Record<string, readonly string[]>; queue_says: Record<string, string>; languages: readonly string[]; asked_parts: Record<string, readonly (readonly [string, string, boolean])[]>; order_answer_s: number; order_lines: number; map_says: Record<string, string>; seal_says: Record<string, string>; academy: { says: Record<string, string>; most_lessons: number; most_letters: number }; chat: { targets: Record<string, number>; at_risk_bp: number; says: Record<string, string> }; pass_says: Record<string, string>; pass_ends: readonly string[]; currency: string; allowed: Record<string, string | null>; blocked: readonly string[] };
+const RFX = DEVELOPERS.fields as unknown as { gives: Dict; takes: Dict; changes: Dict; answers: Dict; inside: Dict; choices: Record<string, readonly string[]>; moves: Record<string, readonly string[]>; samples: Record<string, DevFields>; person_practice: Record<string, string>; helper_practice: Record<string, string>; open_leave: readonly string[]; added_taxes: readonly string[]; ways_of: Record<string, readonly string[]>; queue_says: Record<string, string>; languages: readonly string[]; asked_parts: Record<string, readonly (readonly [string, string, boolean])[]>; order_answer_s: number; order_lines: number; map_says: Record<string, string>; seal_says: Record<string, string>; asks_say: Record<string, string>; academy: { says: Record<string, string>; most_lessons: number; most_letters: number }; chat: { targets: Record<string, number>; at_risk_bp: number; says: Record<string, string> }; pass_says: Record<string, string>; pass_ends: readonly string[]; currency: string; allowed: Record<string, string | null>; blocked: readonly string[] };
 const RFX_DAY = 86400, rfxObj = (v: unknown): v is DevFields => !!v && typeof v === "object" && !Array.isArray(v), rfxWhole = (v: unknown): v is number => Number.isSafeInteger(v), rfxOwn = <T>(d: Record<string, T>, k: string): T | undefined => (Object.hasOwn(d, k) ? d[k] : undefined);
 const rfxDay = (v: unknown): boolean => typeof v === "string" && /^\d{4}-\d\d-\d\d$/.test(v) && !Number.isNaN(Date.parse(v)) && new Date(Date.parse(v)).toISOString().slice(0, 10) === v;
 const RFX_IS: Record<string, (v: unknown) => boolean> = { text: (v) => typeof v === "string", day: rfxDay, whole: rfxWhole, money: rfxWhole, yesno: (v) => typeof v === "boolean", list: Array.isArray, object: rfxObj }, RFX_A: Record<string, string> = { text: "text", day: "a day such as 2027-01-31", whole: "a whole number", money: "a whole number", yesno: "true or false", list: "a list", object: "an object" };
@@ -71,6 +71,21 @@ function rfxProduct(f: DevFields): string | null {
 }
 /** Why an item cannot be listed, in the shop's own order of checks. */
 const rfxListing = (f: DevFields): string | null => (f["barcode"] && !rfxBar(f["barcode"] as string) ? "this is not a product's barcode number: check each digit" : !(f["name"] as string).trim() || (f["price_minor"] as number) < 0 ? "a listing has a name and a whole price" : rfxInt(f["on_hand_thousandths"]) < 0 ? "a count is nothing or more" : !rfxWaysOf(f).length ? "say how this item is received" : null);
+/** What another tool asks of a service on the business's own devices: asked first, made at the next look. The same rules as core/device_records.py. */
+function rfxAsked(scope: string, r: DevRecord, now: number, after: string): DevFields {
+  const f = r.fields, state = now <= r.at ? "asked" : after, more = { asked: r.id, why: null };
+  if (scope === "gate:passes.write") return { id: r.id, kind: f["kind"], site: f["site"], starts: f["starts"], until: f["until"], entries: f["entries"] ?? null, used: 0, state, ...more };
+  if (scope === "property:repairs.write") return { id: r.id, place: f["place"], state, ...more };
+  return { id: r.id, ref: f["ref"], pieces: (f["weights_g"] as unknown[]).length, delivered: 0, step: state, arrive: null, early: null, late: null, problems_open: [], ...more };
+}
+function rfxAskWrong(scope: string, b: DevFields): "pass" | "shipment" | "repair" | null {
+  const fits = (v: unknown, most: number): boolean => { const n = [...String(v).trim()].length; return n >= 1 && n <= most; }, n = (k: string): number => b[k] as number, e = (b["entries"] ?? null) as number | null, p = (b["promised"] ?? null) as number | null;
+  if (scope === "gate:passes.write") return fits(b["label"], 60) && n("starts") >= 0 && n("starts") < n("until") && (e === null || (e >= 1 && e <= 1000)) ? null : "pass";
+  if (scope === "property:repairs.write") return fits(b["what"], 1000) ? null : "repair";
+  const w = b["weights_g"] as unknown[], l = b["legs"] as { leave: number; arrive: number; cost_minor: number }[];
+  return fits(b["ref"], 60) && w.length >= 1 && w.length <= 500 && w.every((x) => rfxWhole(x) && (x as number) > 0) && l.length >= 1 && l.length <= 50 && (p === null || p >= 0) && l.every((x, i) => x.leave >= 0 && x.arrive > x.leave && x.cost_minor >= 0 && (i === 0 || x.leave >= l[i - 1]!.arrive)) ? null : "shipment";
+}
+const RFX_ASKS = ["gate:passes.write", "trace:shipments.write", "property:repairs.write"];
 const RFX_WORKS: Record<string, (p: DevPlace, r: DevRecord, now: number) => DevFields> = {
   "devices.connections": (_p, r) => ({ state: r.fields["state"] ?? "connected" }), "ops.apps": (p, r) => { const x = rfxOwnApps(p), a = x.app(r.id); return a ? stAppShown(x, a) : {}; }, "ops.records": (p, r) => { const x = rfxOwnApps(p), y = x.rows.find((z) => z.id === r.id); return y ? stRowShown(x, y) : {}; },
   "pos.orders": (p, r, now) => {
@@ -80,6 +95,7 @@ const RFX_WORKS: Record<string, (p: DevPlace, r: DevRecord, now: number) => DevF
   "stock.holds": (_, r, now) => rfxHold(r, now), "queue.tickets": () => ({ number: "", state: "asked" }), "storefront.listings": (_, r) => ({ live: r.fields["live"] !== false, ways: rfxWaysOf(r.fields) }), "voting.votes": () => ({ state: "set_up" }), "documents.documents": (_, r) => ({ what: "document_request", state: r.fields["state"] || "asked" }),
   "chat.conversations": rfxTalk, "trace.passes": (_, r) => ({ goods: `https://shop.lynkomni.com/track/practice-${r.id}`, state: r.fields["step"] || "created", check: "passed", lines: r.history.length, holder: "@practice" }),
   "rewards.points": (_, r) => ({ points: rfxPoints(r.fields), vouchers: 0 }),
+  "gate.passes": (_, r, now) => rfxAsked("gate:passes.write", r, now, "open"), "trace.shipments": (_, r, now) => rfxAsked("trace:shipments.write", r, now, "waiting"), "property.repairs": (_, r, now) => rfxAsked("property:repairs.write", r, now, "received"),
   "academy.courses": (_, r) => ({ state: "draft", version: 0, langs: [r.fields["lang"]], lessons: (r.fields["lessons"] as unknown[]).length }),
   "check.checks": (_, r, now) => ({ service: "lynkcheck", kind: r.fields["question"] || r.fields["flow"] || "", result: now <= r.at ? "waiting" : RFX.person_practice[(r.fields["person"] as string) || ""] ?? "waiting", reasons: [] }),
   "check.codes": (_, r) => ({ issuer: "@practice", state: r.fields["state"] || "valid" }), "map.places": (_, r) => ({ version: r.history.length }), "map.areas": (_, r) => ({ state: r.fields["state"] || "on", version: r.history.length, currency: r.fields["currency"] ?? null }),
@@ -171,6 +187,7 @@ export function devRefuses(p: DevPlace, scope: string, body: DevFields, id: stri
     if (why) return no(422, RFX.chat.says[why]!);
   }
   if (scope === "check:checks.write" && !id) { if ((body["question"] ?? null) === null === ((body["flow"] ?? null) === null)) return no(422, "either question or flow is needed"); if ((body["flow"] ?? null) !== null && (!body["person"] || !((body["purpose"] as string) || "").trim())) return no(422, "a flow needs person and purpose"); }
+  if (RFX_ASKS.includes(scope)) { const w = rfxAskWrong(scope, body); if (w) return no(422, RFX.asks_say[w]!); }
   if (scope === "academy:courses.write") {
     const l = body["lessons"] as { title: string; text: string; minutes?: number | null }[], A = RFX.academy, fits = (x: string, most: number): boolean => { const n = [...x.trim()].length; return n >= 1 && n <= most; };
     const w = !RFX.languages.includes(body["lang"] as string) ? "lang" : !fits(body["title"] as string, 120) ? "title" : l.length < 1 || l.length > A.most_lessons || l.some((x) => !fits(x.title, 120) || !fits(x.text, A.most_letters)) ? "lessons" : l.some((x) => (x.minutes ?? null) !== null && !(x.minutes! >= 1 && x.minutes! <= 600)) ? "minutes" : null; if (w) return no(422, A.says[w]!);
@@ -192,6 +209,7 @@ export function devReply(p: DevPlace, scope: string, r: DevRecord, now: number):
   if (scope === "survey:surveys.write") return { survey: "practice", code: `PRACTICE-${r.id}` };
   if (scope === "check:checks.write") { const f = r.fields, q = f["question"] ?? null; return { id: r.id, kind: q || f["flow"] || "", result: "waiting", code: q ? `PRACTICE-${r.id}` : null, url: `https://account.lynkomni.com/checks#practice-${r.id}`, until: q ? r.at + 600 : null }; }
   if (scope === "check:helpers.ask") { const f = r.fields, s = f["shown"] as string, w0 = s.replace(/^practice-/, ""), w = s.startsWith("practice-") && Object.hasOwn(RFX.helper_practice, w0) ? w0 : "unknown", good = w !== "unknown"; return { result: RFX.helper_practice[w], why: w, acts_for: good ? "practice.shop" : null, does: good ? [f["act"]] : [], most_minor: good ? f["minor"] ?? null : null, currency: good ? f["currency"] ?? null : null, until: good ? r.at + 86400 : null }; }
+  if (RFX_ASKS.includes(scope)) return { id: r.id, state: "asked" };
   if (scope === "check:codes.write") return { ...x, code: r.history.length === 1 ? `PRACTICE-${r.id}` : null }; if (scope === "checkout:paylinks.write") return r.history.length === 1 ? { ...x, url: `https://pay.lynkomni.com/link#practice-${r.id}` } : x;
   if (scope === "chat:notices.write") return { id: r.fields["about"], person: r.fields["person"], state: p.records.some((x) => x.kind === "chat.notices" && x.id !== r.id && (["person", "kind", "about"] as const).every((k) => x.fields[k] === r.fields[k])) ? "told_before" : "taken" };
   if (scope === "chat:messages.write") return { id: r.id, conversation: r.fields["conversation"], answered: rfxTold(p, r.fields["conversation"])[0]?.id === r.id ? 1 : 0, hidden: [] };

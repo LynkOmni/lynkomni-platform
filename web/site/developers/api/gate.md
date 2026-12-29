@@ -20,13 +20,20 @@ This API answers in practice today. Real businesses follow when the APIs open.
 | GET /v1/gate/passages | gate:passages.read |
 | GET /v1/gate/passages/{record} | gate:passages.read |
 | POST /v1/gate/passes | gate:passes.write |
-| PATCH /v1/gate/passes/{record} | gate:passes.write |
 | GET /v1/gate/passes | gate:passes.read |
 | GET /v1/gate/passes/{record} | gate:passes.read |
 
 ```
 curl "https://api.lynkomni.com/v1/gate/lanes" \
   -H "Authorization: Bearer $LYNKOMNI_KEY"
+```
+
+```
+curl -X POST "https://api.lynkomni.com/v1/gate/passes" \
+  -H "Authorization: Bearer $LYNKOMNI_KEY" \
+  -H "Content-Type: application/json" \
+  -H "Idempotency-Key: $(openssl rand -hex 16)" \
+  -d '{"kind":"delivery","site":"practice-gate","label":"Order 1001","starts":1830000000,"until":1830003600,"entries":1}'
 ```
 
 ## gate:lanes.read
@@ -58,6 +65,17 @@ curl "https://api.lynkomni.com/v1/gate/lanes" \
 | paid_minor | money | No |
 | currency | text | No |
 
+## gate:passes.write
+
+| Field | Type | Optional |
+|---|---|---|
+| kind | text | No |
+| site | text | No |
+| label | text | No |
+| starts | whole | No |
+| until | whole | No |
+| entries | whole | Yes |
+
 ## gate:passes.read
 
 | Field | Type | Optional |
@@ -69,7 +87,9 @@ curl "https://api.lynkomni.com/v1/gate/lanes" \
 | until | time | No |
 | entries | whole | Yes |
 | used | whole | No |
-| cancelled | yesno | No |
+| state | text | No |
+| asked | text | Yes |
+| why | text | Yes |
 
 ## What your server can hear about
 

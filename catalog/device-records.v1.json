@@ -8,6 +8,10 @@
   "owner",
   "manager"
  ],
+ "added": ["asked", "why"],
+ "asks": {"scopes": ["gate:passes.write", "trace:shipments.write", "property:repairs.write"], "most_waiting": 200, "keep_days": 30,
+  "says": {"pass": "a pass has a label of 1 to 60 characters, an end after its start, and 1 to 1000 entries or none given", "shipment": "a shipment has a reference of 1 to 60 characters, 1 to 500 whole weights and 1 to 50 legs in order, each arriving after it leaves", "repair": "a repair says in 1 to 1000 characters what is wrong", "full": "too many requests wait for this business's devices"},
+  "rule": "Another tool only asks. The service on the business's own device makes it, with the same checks as for a person there, or refuses it with its reason. What was asked is erased once it is answered."},
  "scopes": [
   "motion-land:units.read",
   "motion-land:trips.read",

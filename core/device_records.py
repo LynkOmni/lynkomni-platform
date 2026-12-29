@@ -23,8 +23,26 @@ KIND = {"text": _text, "whole": _whole, "money": _whole, "time": lambda v: _whol
 
 def fits(scope, row):
     """A row with exactly this scope's fields, each of its type, and a plain id."""
-    want = AF.F["gives"].get(scope) if scope in SCOPES else None
+    want = {k: t for k, t in AF.F["gives"][scope].items() if k not in REG["added"]} if scope in SCOPES else None      # what was asked, and why it was refused, the cloud adds itself
     return want is not None and isinstance(row, dict) and set(row) == set(want) and bool(re.fullmatch(r"[A-Za-z0-9._:-]{1,120}", str(row["id"]))) and all((row[k] is None and t.endswith("?")) or KIND[t.rstrip("?")](row[k]) for k, t in want.items())
+
+
+def ask_problem(scope, b):
+    """Why a request cannot wait for the business's devices, for real and practice alike, or None. The service itself checks the rest."""
+    short = lambda v, most: 1 <= len(v.strip()) <= most
+    if scope == "gate:passes.write": return None if short(b["label"], 60) and 0 <= b["starts"] < b["until"] and (b.get("entries") is None or 1 <= b["entries"] <= 1000) else "pass"
+    if scope == "property:repairs.write": return None if short(b["what"], 1000) else "repair"
+    w, legs = b["weights_g"], b["legs"]
+    ok = short(b["ref"], 60) and 1 <= len(w) <= 500 and all(isinstance(x, int) and not isinstance(x, bool) and x > 0 for x in w) and 1 <= len(legs) <= 50 and (b.get("promised") is None or b["promised"] >= 0)
+    return None if ok and all(l["arrive"] > l["leave"] >= 0 and l["cost_minor"] >= 0 and (i == 0 or l["leave"] >= legs[i - 1]["arrive"]) for i, l in enumerate(legs)) else "shipment"
+
+
+def asked_row(scope, i, b, state, why=None):
+    """A request as it shows among the records until the record itself is there."""
+    more = {"asked": i, "why": why}
+    if scope == "gate:passes.write": return {"id": i, "kind": b["kind"], "site": b["site"], "starts": b["starts"], "until": b["until"], "entries": b.get("entries"), "used": 0, "state": state, **more}
+    if scope == "property:repairs.write": return {"id": i, "place": b["place"], "state": state, **more}
+    return {"id": i, "ref": b["ref"], "pieces": len(b["weights_g"]), "delivered": 0, "step": state, "arrive": None, "early": None, "late": None, "problems_open": [], **more}
 
 
 def problems():

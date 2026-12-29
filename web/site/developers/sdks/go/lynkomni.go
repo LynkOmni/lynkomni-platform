@@ -341,11 +341,11 @@ func apis(c *Client) Apis {
 		MotionSea:   MotionSeaAPI{Units: r("motion-sea", "units", "lg"), Voyages: r("motion-sea", "voyages", "lg"), Places: r("motion-sea", "places", "lg"), Maps: r("motion-sea", "maps", "lg")},
 		MotionAir:   MotionAirAPI{Units: r("motion-air", "units", "lg"), Flights: r("motion-air", "flights", "lg"), Places: r("motion-air", "places", "lg"), Maps: r("motion-air", "maps", "lg")},
 		Map:         MapAPI{Maps: r("map", "maps", "lg"), Places: r("map", "places", "lgmc"), Areas: r("map", "areas", "lgmc")},
-		Trace:       TraceAPI{Shipments: r("trace", "shipments", "lgmc"), Proof: r("trace", "proof", "lg"), Passes: r("trace", "passes", "lgmc")},
+		Trace:       TraceAPI{Shipments: r("trace", "shipments", "lgm"), Proof: r("trace", "proof", "lg"), Passes: r("trace", "passes", "lgmc")},
 		Guard:       GuardAPI{Assets: r("guard", "assets", "lg"), Rules: r("guard", "rules", "lg")},
 		Sentry:      SentryAPI{Alerts: r("sentry", "alerts", "lg"), Incidents: r("sentry", "incidents", "lg")},
 		Cctv:        CctvAPI{Cameras: r("cctv", "cameras", "lg"), Clips: r("cctv", "clips", "lg"), Alarms: r("cctv", "alarms", "lg")},
-		Gate:        GateAPI{Lanes: r("gate", "lanes", "lg"), Passages: r("gate", "passages", "lg"), Passes: r("gate", "passes", "lgmc")},
+		Gate:        GateAPI{Lanes: r("gate", "lanes", "lg"), Passages: r("gate", "passages", "lg"), Passes: r("gate", "passes", "lgm")},
 		Ops:         OpsAPI{Apps: r("ops", "apps", "lg"), Records: r("ops", "records", "lgmc")},
 		Storefront:  StorefrontAPI{Listings: r("storefront", "listings", "lgmc"), Orders: r("storefront", "orders", "lg"), Reviews: r("storefront", "reviews", "lg"), Returns: r("storefront", "returns", "lg"), Problems: r("storefront", "problems", "lg")},
 		Translation: TranslationAPI{Texts: r("translation", "texts", "m")},
@@ -363,12 +363,22 @@ func apis(c *Client) Apis {
 		Projects:    ProjectsAPI{Projects: r("projects", "projects", "lgmc"), Tasks: r("projects", "tasks", "lgmc"), Time: r("projects", "time", "lg")},
 		School:      SchoolAPI{Classes: r("school", "classes", "lg"), Timetable: r("school", "timetable", "lg"), Attendance: r("school", "attendance", "lg"), Marks: r("school", "marks", "lg"), Fees: r("school", "fees", "lg")},
 		Academy:     AcademyAPI{Courses: r("academy", "courses", "lgm"), Learners: r("academy", "learners", "lg"), Results: r("academy", "results", "lg")},
-		Property:    PropertyAPI{Properties: r("property", "properties", "lg"), Units: r("property", "units", "lg"), Leases: r("property", "leases", "lg"), Repairs: r("property", "repairs", "lgmc")},
+		Property:    PropertyAPI{Properties: r("property", "properties", "lg"), Units: r("property", "units", "lg"), Leases: r("property", "leases", "lg"), Repairs: r("property", "repairs", "lgm")},
 		Jobs:        JobsAPI{Jobs: r("jobs", "jobs", "lgmc"), Applications: r("jobs", "applications", "lg"), Offers: r("jobs", "offers", "mc")},
 		Devices:     DevicesAPI{Devices: r("devices", "devices", "lg"), Connections: r("devices", "connections", "lgmc")},
 	}
 }
 
+type TraceShipmentsLegsNew struct {
+	Mode       string `json:"mode"`
+	Carrier    string `json:"carrier"`
+	LeavesFrom string `json:"leaves_from"`
+	GoesTo     string `json:"goes_to"`
+	Leave      int64  `json:"leave"`
+	Arrive     int64  `json:"arrive"`
+	CostMinor  int64  `json:"cost_minor"`
+	Currency   string `json:"currency"`
+}
 type AcademyCoursesLessonsNew struct {
 	Title   string `json:"title"`
 	Text    string `json:"text"`
@@ -511,15 +521,17 @@ type MotionAirFlights struct {
 	Late       bool   `json:"late"`
 }
 type TraceShipments struct {
-	Id           string `json:"id"`
-	Ref          string `json:"ref"`
-	Pieces       int64  `json:"pieces"`
-	Delivered    int64  `json:"delivered"`
-	Step         string `json:"step"`
-	Arrive       *int64 `json:"arrive,omitempty"`
-	Early        *int64 `json:"early,omitempty"`
-	Late         *int64 `json:"late,omitempty"`
-	ProblemsOpen []any  `json:"problems_open"`
+	Id           string  `json:"id"`
+	Ref          string  `json:"ref"`
+	Pieces       int64   `json:"pieces"`
+	Delivered    int64   `json:"delivered"`
+	Step         string  `json:"step"`
+	Arrive       *int64  `json:"arrive,omitempty"`
+	Early        *int64  `json:"early,omitempty"`
+	Late         *int64  `json:"late,omitempty"`
+	ProblemsOpen []any   `json:"problems_open"`
+	Asked        *string `json:"asked,omitempty"`
+	Why          *string `json:"why,omitempty"`
 }
 type TraceProof struct {
 	Id        string `json:"id"`
@@ -582,14 +594,16 @@ type GatePassages struct {
 	Currency   string `json:"currency"`
 }
 type GatePasses struct {
-	Id        string `json:"id"`
-	Kind      string `json:"kind"`
-	Site      string `json:"site"`
-	Starts    int64  `json:"starts"`
-	Until     int64  `json:"until"`
-	Entries   *int64 `json:"entries,omitempty"`
-	Used      int64  `json:"used"`
-	Cancelled bool   `json:"cancelled"`
+	Id      string  `json:"id"`
+	Kind    string  `json:"kind"`
+	Site    string  `json:"site"`
+	Starts  int64   `json:"starts"`
+	Until   int64   `json:"until"`
+	Entries *int64  `json:"entries,omitempty"`
+	Used    int64   `json:"used"`
+	State   string  `json:"state"`
+	Asked   *string `json:"asked,omitempty"`
+	Why     *string `json:"why,omitempty"`
 }
 type CctvCameras struct {
 	Id    string `json:"id"`
@@ -1288,9 +1302,11 @@ type RecoveryRetries struct {
 	OpenedAt    int64  `json:"opened_at"`
 }
 type PropertyRepairs struct {
-	Id    string `json:"id"`
-	Place string `json:"place"`
-	State string `json:"state"`
+	Id    string  `json:"id"`
+	Place string  `json:"place"`
+	State string  `json:"state"`
+	Asked *string `json:"asked,omitempty"`
+	Why   *string `json:"why,omitempty"`
 }
 type BookingsAvailability struct {
 	Id         string `json:"id"`
@@ -1302,6 +1318,26 @@ type BookingsAvailability struct {
 	Currency   string `json:"currency"`
 	Place      string `json:"place"`
 	Times      []any  `json:"times,omitempty"`
+}
+type GatePassesNew struct {
+	Kind    string `json:"kind"`
+	Site    string `json:"site"`
+	Label   string `json:"label"`
+	Starts  int64  `json:"starts"`
+	Until   int64  `json:"until"`
+	Entries *int64 `json:"entries,omitempty"`
+}
+type TraceShipmentsNew struct {
+	Ref      string                  `json:"ref"`
+	WeightsG []any                   `json:"weights_g"`
+	Legs     []TraceShipmentsLegsNew `json:"legs"`
+	Promised *int64                  `json:"promised,omitempty"`
+}
+type PropertyRepairsNew struct {
+	Place string  `json:"place"`
+	Unit  *string `json:"unit,omitempty"`
+	Kind  string  `json:"kind"`
+	What  string  `json:"what"`
 }
 type AcademyCoursesNew struct {
 	Title   string                     `json:"title"`

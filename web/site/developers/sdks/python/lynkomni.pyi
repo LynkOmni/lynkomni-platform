@@ -2,6 +2,15 @@
 from typing import Any, Generic, Iterator, Literal, NotRequired, Sequence, TypedDict, TypeVar
 import os
 
+class TraceShipmentsLegsNew(TypedDict):
+    mode: str
+    carrier: str
+    leaves_from: str
+    goes_to: str
+    leave: int
+    arrive: int
+    cost_minor: int
+    currency: str
 class AcademyCoursesLessonsNew(TypedDict):
     title: str
     text: str
@@ -131,6 +140,8 @@ class TraceShipments(TypedDict):
     early: int | None
     late: int | None
     problems_open: list[Any]
+    asked: str | None
+    why: str | None
 class TraceProof(TypedDict):
     id: str
     hand_overs: list[Any]
@@ -192,7 +203,9 @@ class GatePasses(TypedDict):
     until: int
     entries: int | None
     used: int
-    cancelled: bool
+    state: str
+    asked: str | None
+    why: str | None
 class CctvCameras(TypedDict):
     id: str
     site: str
@@ -814,6 +827,8 @@ class PropertyRepairs(TypedDict):
     id: str
     place: str
     state: str
+    asked: str | None
+    why: str | None
 class BookingsAvailability(TypedDict):
     id: str
     name: str
@@ -824,6 +839,23 @@ class BookingsAvailability(TypedDict):
     currency: str
     place: str
     times: list[Any] | None
+class GatePassesNew(TypedDict):
+    kind: Literal["visitor", "delivery", "taxi", "day"]
+    site: str
+    label: str
+    starts: int
+    until: int
+    entries: NotRequired[int | None]
+class TraceShipmentsNew(TypedDict):
+    ref: str
+    weights_g: list[Any]
+    legs: list[TraceShipmentsLegsNew]
+    promised: NotRequired[int | None]
+class PropertyRepairsNew(TypedDict):
+    place: str
+    unit: NotRequired[str | None]
+    kind: Literal["gas", "fire", "flood", "no_power", "no_water", "locked_out", "heating", "plumbing", "electric", "appliance", "door_window", "pest", "shared_area", "other"]
+    what: str
 class AcademyCoursesNew(TypedDict):
     title: str
     lang: str
@@ -1424,8 +1456,7 @@ class _TraceShipments:
     def list(self, **query: Any) -> Page[TraceShipments]: ...
     def each(self, **query: Any) -> Iterator[TraceShipments]: ...
     def get(self, id: str, **query: Any) -> TraceShipments: ...
-    def make(self, fields: dict[str, Any], repeat_key: str | None = None) -> TraceShipments: ...
-    def change(self, id: str, fields: dict[str, Any], repeat_key: str | None = None) -> TraceShipments: ...
+    def make(self, fields: TraceShipmentsNew, repeat_key: str | None = None) -> TraceShipments: ...
 class _TraceProof:
     def list(self, **query: Any) -> Page[TraceProof]: ...
     def each(self, **query: Any) -> Iterator[TraceProof]: ...
@@ -1490,8 +1521,7 @@ class _GatePasses:
     def list(self, **query: Any) -> Page[GatePasses]: ...
     def each(self, **query: Any) -> Iterator[GatePasses]: ...
     def get(self, id: str, **query: Any) -> GatePasses: ...
-    def make(self, fields: dict[str, Any], repeat_key: str | None = None) -> GatePasses: ...
-    def change(self, id: str, fields: dict[str, Any], repeat_key: str | None = None) -> GatePasses: ...
+    def make(self, fields: GatePassesNew, repeat_key: str | None = None) -> GatePasses: ...
 class _Gate:
     lanes: _GateLanes
     passages: _GatePassages
@@ -1813,8 +1843,7 @@ class _PropertyRepairs:
     def list(self, **query: Any) -> Page[PropertyRepairs]: ...
     def each(self, **query: Any) -> Iterator[PropertyRepairs]: ...
     def get(self, id: str, **query: Any) -> PropertyRepairs: ...
-    def make(self, fields: dict[str, Any], repeat_key: str | None = None) -> PropertyRepairs: ...
-    def change(self, id: str, fields: dict[str, Any], repeat_key: str | None = None) -> PropertyRepairs: ...
+    def make(self, fields: PropertyRepairsNew, repeat_key: str | None = None) -> PropertyRepairs: ...
 class _Property:
     properties: _PropertyProperties
     units: _PropertyUnits

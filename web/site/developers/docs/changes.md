@@ -155,14 +155,22 @@
 | gate:passages.read:price_minor |
 | gate:passages.read:site |
 | gate:passages.read:way |
-| gate:passes.read:cancelled |
+| gate:passes.read:asked |
 | gate:passes.read:entries |
 | gate:passes.read:id |
 | gate:passes.read:kind |
 | gate:passes.read:site |
 | gate:passes.read:starts |
+| gate:passes.read:state |
 | gate:passes.read:until |
 | gate:passes.read:used |
+| gate:passes.read:why |
+| gate:passes.write:entries |
+| gate:passes.write:kind |
+| gate:passes.write:label |
+| gate:passes.write:site |
+| gate:passes.write:starts |
+| gate:passes.write:until |
 | growth:audiences.read:id |
 | growth:audiences.read:kind |
 | growth:audiences.read:name |
@@ -245,9 +253,15 @@
 | property:properties.read:kind |
 | property:properties.read:name |
 | property:properties.read:units |
+| property:repairs.read:asked |
 | property:repairs.read:id |
 | property:repairs.read:place |
 | property:repairs.read:state |
+| property:repairs.read:why |
+| property:repairs.write:kind |
+| property:repairs.write:place |
+| property:repairs.write:unit |
+| property:repairs.write:what |
 | property:units.read:area |
 | property:units.read:closed |
 | property:units.read:id |
@@ -320,6 +334,7 @@
 | trace:proof.read:id |
 | trace:proof.read:sealed |
 | trace:shipments.read:arrive |
+| trace:shipments.read:asked |
 | trace:shipments.read:delivered |
 | trace:shipments.read:early |
 | trace:shipments.read:id |
@@ -328,6 +343,19 @@
 | trace:shipments.read:problems_open |
 | trace:shipments.read:ref |
 | trace:shipments.read:step |
+| trace:shipments.read:why |
+| trace:shipments.write legs:arrive |
+| trace:shipments.write legs:carrier |
+| trace:shipments.write legs:cost_minor |
+| trace:shipments.write legs:currency |
+| trace:shipments.write legs:goes_to |
+| trace:shipments.write legs:leave |
+| trace:shipments.write legs:leaves_from |
+| trace:shipments.write legs:mode |
+| trace:shipments.write:legs |
+| trace:shipments.write:promised |
+| trace:shipments.write:ref |
+| trace:shipments.write:weights_g |
 | CameraAlarmClosed |
 | CameraAlarmRaised |
 | CameraHealthChanged |
