@@ -5,6 +5,7 @@ import { fuAmount, fuHalfUp } from "./station.js";
 import type { FuGrade } from "./station.js";
 import { fuNo } from "./stationlive.js";
 import type { FuRes, LiveStation } from "./stationlive.js";
+import type { FuChargers } from "./stationcharge.js";
 import type { FuTanks } from "./stationstock.js";
 import type { LiveTill } from "./tilllive.js";
 
@@ -12,22 +13,29 @@ import type { LiveTill } from "./tilllive.js";
 export interface FuPoints { unit: number; money: number }
 export class FuBasket {
   private lines = new Map<string, { sale: string; fill: string }>();
-  constructor(readonly s: LiveStation, readonly till: LiveTill, /** The till's own article for each grade, with its tax. */ readonly sku: Partial<Record<FuGrade, string>>, readonly points: FuPoints, /** What goes back on the shelf when it is returned. */ readonly shelf: readonly string[] = []) {}
+  constructor(readonly s: LiveStation, readonly till: LiveTill, /** The till's own article for each grade, with its tax. */ readonly sku: Partial<Record<FuGrade, string>>, readonly points: FuPoints, /** What goes back on the shelf when it is returned. */ readonly shelf: readonly string[] = [], /** The chargers and the till's article for a charge. */ readonly power?: { chargers: FuChargers; sku: string }) {}
+  /** Is this fill or charge in a basket already? */
+  has(id: string): boolean { return [...this.lines].some(([l, x]) => { const s = this.till.sale(x.sale); return x.fill === id && !!s && s.state !== "dropped" && s.lines.some((y) => y.id === l); }); }
+  /** A finished charge joins the basket once the car has gone or its bill is asked for, at exactly its own bill. */
+  addCharge(sale: string, id: string): FuRes {
+    const c = this.power?.chargers.list.find((x) => x.id === id); if (!c?.bill || c.state !== "done" || c.pays.length || !c.bill.total) return fuNo("fu_why_fill"); if (this.has(id)) return fuNo("fu_why_twice");
+    const r = this.till.add(sale, this.power!.sku, 1000, { price: c.bill.total }); if (!r.ok) return { ok: false, why: r.why ?? "" }; this.lines.set(r.id!, { sale, fill: id }); return { ok: true, id: r.id! };
+  }
   /** A finished fill joins the shop's basket, once, and only while nothing is paid on it. */
   add(sale: string, fill: string): FuRes {
-    const f = this.s.fill(fill), sku = f && this.sku[f.grade]; if (!f || !sku || f.kind !== "sale" || f.pays.length || !f.amount) return fuNo("fu_why_fill"); if ([...this.lines.values()].some((x) => x.fill === fill && !["dropped"].includes(this.till.sale(x.sale)?.state ?? "dropped") && this.till.sale(x.sale)!.lines.some((l) => this.lines.get(l.id)?.fill === fill))) return fuNo("fu_why_twice");
+    const f = this.s.fill(fill), sku = f && this.sku[f.grade]; if (!f || !sku || f.kind !== "sale" || f.pays.length || !f.amount) return fuNo("fu_why_fill"); if (this.has(fill)) return fuNo("fu_why_twice");
     const r = this.till.add(sale, sku, 1000, { price: f.amount }); if (!r.ok) return { ok: false, why: r.why ?? "" }; this.lines.set(r.id!, { sale, fill }); return { ok: true, id: r.id! };
   }
   /** When the basket is paid in full, its fills are paid too. */
   settle(sale: string): string[] {
     const x = this.till.sale(sale); if (!x || x.state !== "done" || x.practice) return []; const out: string[] = [];
-    for (const l of x.lines) { const f = this.s.fill(this.lines.get(l.id)?.fill ?? ""); if (f && this.s.due(f) > 0) { this.s.write("paid", { fill: f.id, way: "basket", amount: f.amount, pay: `${sale}/${l.id}` }, x.by, `basket:${sale}/${l.id}`); out.push(f.id); } } return out;
+    for (const l of x.lines) { const f = this.s.fill(this.lines.get(l.id)?.fill ?? ""); if (f && this.s.due(f) > 0) { this.s.write("paid", { fill: f.id, way: "basket", amount: f.amount, pay: `${sale}/${l.id}` }, x.by, `basket:${sale}/${l.id}`); out.push(f.id); } const c = this.power?.chargers.list.find((y) => y.id === this.lines.get(l.id)?.fill); if (c && this.power!.chargers.due(c) > 0 && this.power!.chargers.pay(c.id, "basket", c.bill!.total, x.by).ok) out.push(c.id); } return out;
   }
   private kept(sale: string): { sku: string; qty: number; of: number; net: number; fill: string | undefined }[] {
     const x = this.till.sale(sale)!, t = this.till.total(sale); return x.lines.map((l, i) => { const back = x.back[l.id] ?? 0, net = t.lines[i]!.net; return { sku: l.sku, qty: l.qty - back, of: l.qty, net: net - fuHalfUp(BigInt(net) * BigInt(back), BigInt(l.qty)), fill: this.lines.get(l.id)?.fill }; });
   }
   /** Points for what the customer kept: after a refund only the rest counts. */
-  earned(sale: string): number { const k = this.kept(sale); return k.reduce((a, l) => a + (l.fill && l.qty ? Math.floor(this.s.fill(l.fill)!.qty / 1000) * this.points.unit : 0), 0) + Math.floor(k.reduce((a, l) => a + (l.fill ? 0 : l.net), 0) / this.points.money); }
+  earned(sale: string): number { const k = this.kept(sale); return k.reduce((a, l) => a + (l.fill && l.qty ? Math.floor((this.s.fill(l.fill)?.qty ?? this.power?.chargers.list.filter((c) => c.id === l.fill).map((c) => this.power!.chargers.given(c))[0] ?? 0) / 1000) * this.points.unit : 0), 0) + Math.floor(k.reduce((a, l) => a + (l.fill ? 0 : l.net), 0) / this.points.money); }
   /** What left the shelf for good. Fuel, food and a wash never go back into the stock when the money does. */
   left(sale: string): Record<string, number> { const out: Record<string, number> = {}; for (const l of this.kept(sale)) if (!l.fill) { const n = this.shelf.includes(l.sku) ? l.qty : l.of; if (n) out[l.sku] = (out[l.sku] ?? 0) + n; } return out; }
   /** Tax inside what was kept, by the till's own tax codes. */

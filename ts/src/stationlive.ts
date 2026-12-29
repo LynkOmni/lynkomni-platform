@@ -153,6 +153,8 @@ export class LiveStation {
   }
   /** The most this fill may still give, in thousandths; null: no limit; 0: it must stand still. */
   mayGive(pump: string): number | null { const p = this.now_[pump]!; return p.state !== "filling" ? 0 : p.stop === null ? null : Math.max(0, p.stop - p.qty); }
+  /** What the pump shows while it fills. */
+  running(pump: string): number { const p = this.now_[pump]!, g = p.nozzle ? this.nozzle(p.nozzle).grade : null; return g ? fuAmount(p.qty, fuDiscounted(p.price[g] ?? 0, p.off, this.s.no_discount ? p.price[g] ?? 0 : null)) : 0; }
   flow(pump: string, meter: number): void { if (this.now_[pump]?.nozzle) this.put("flow", { pump, meter }, ""); }
   down(pump: string, meter: number, no: number): void { this.put("nozzle_down", { pump, meter }, "", `${pump}/${no}/down`); }
   /** Pay a finished fill, all or a part. Cash counts at once; any other way when the provider says so. */

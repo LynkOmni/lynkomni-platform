@@ -594,6 +594,7 @@
   "health-my": "page",
   "vote-page": "page",
   "gate-lane-booth": "device",
+  "station-till": "device",
   "gate-guard": "device",
   "health-ward": "device",
   "support-own": "page",
