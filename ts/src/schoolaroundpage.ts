@@ -1,7 +1,7 @@
 /** Around the lessons, on a guardian's phone (build section 9B; account.lynkomni.com/school/around), from ts/src/schoolaround.ts: times
  *  with teachers, clubs with a draw the family can check, trips with quiet help, the family's calendar, and the child's own page. */
 import type { LiveSchool, ScRes } from "./schoollive.js";
-import { agIcs } from "./schoolaround.js";
+import { sarIcs } from "./schoolaround.js";
 import type { AgLine, LiveSchoolAround } from "./schoolaround.js";
 import type { StExam } from "./schooltime.js";
 
@@ -36,7 +36,7 @@ export class FamilyAround {
   html(): string { const o = this.o; o.A().tick(); if (!o.A().speaks(o.me(), o.child())) return `<p class="note">${this.e("fam_nothing")}</p>`; const w = o.online() ? "" : `<p class="note">${this.e("fd_go_online")}</p>`; return `${w}${this.times()}${this.clubs()}${this.trips()}${this.calendar()}`; }
   act(rest: string): void {
     const [k = "", a = "", b = "", c = ""] = rest.split(":"), o = this.o, A = o.A(), me = o.me(), l = o.child();
-    if (k === "ics") { const url = URL.createObjectURL(new Blob([agIcs(this.lines(), (x) => this.title(x), o.t("sch_ar_cal"))], { type: "text/calendar" })), x = document.createElement("a"); x.href = url; x.download = "school.ics"; x.click(); setTimeout(() => URL.revokeObjectURL(url), 1000); return; }
+    if (k === "ics") { const url = URL.createObjectURL(new Blob([sarIcs(this.lines(), (x) => this.title(x), o.t("sch_ar_cal"))], { type: "text/calendar" })), x = document.createElement("a"); x.href = url; x.download = "school.ics"; x.click(); setTimeout(() => URL.revokeObjectURL(url), 1000); return; }
     if (!o.online()) return; if (k === "book") { const r = A.book(me, a, l, b, Number(c), this.f["lang"] ?? ""); o.said(r); if (r.ok) this.f["lang"] = ""; } else if (k === "unbook") o.said(A.unbook(me, a, l, b)); else if (k === "club") o.said(A.askClub(me, a, l)); else if (k === "seat") o.said(A.answerClub(me, a, l, b === "yes")); else if (k === "trip") { const help = this.f[`help${a}`]; o.said(A.sayTrip(me, a, l, b === "yes", help === undefined ? !!A.tripsFor(me, l).find((x) => x.id === a)?.help : help === "true")); }
   }
 }

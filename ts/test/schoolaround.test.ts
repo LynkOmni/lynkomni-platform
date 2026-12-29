@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { agIcs, agOrder, LiveSchoolAround } from "../src/schoolaround.js";
+import { sarIcs, sarOrder, LiveSchoolAround } from "../src/schoolaround.js";
 import { LiveFees } from "../src/schoolfees.js";
 import { LiveSchool } from "../src/schoollive.js";
 import { sha256, shaHex, shaUtf8 } from "../src/sha256.js";
@@ -17,7 +17,7 @@ test("times with teachers: families choose, nobody twice at one time, and nobody
 test("a club's draw: the order comes from a word locked before anybody asked, and anybody can work it out again", () => {
   const { A, F, term, zoe, sam, kai, go } = set(), d = { name: "Chess", leads: "ben", weekday: 2, from: 900, to: 960, places: 1, price: 2500, term, classes: [], closes: "2026-11-05" }, c = A.addClub("omar", d).id!; assert.equal(A.clubsFor("Nadia", zoe)[0]!.word, null); const lock = A.clubsFor("Nadia", zoe)[0]!.lock;
   for (const [g, l] of [["Nadia", zoe], ["Nadia", sam], ["Peter", kai]] as const) assert.equal(A.askClub(g, c, l).ok, true); assert.equal(A.askClub("Marc", c, zoe).why, "already"); assert.equal(A.draw("omar", c).why, "asks_open"); go("2026-11-06"); const got = A.draw("omar", c).offered!; assert.equal(got.length, 1);
-  const word = A.clubsFor("Nadia", zoe)[0]!.word!; assert.equal(shaHex(sha256(shaUtf8(word))), lock); assert.deepEqual(agOrder(c, word, [kai, sam, zoe]), A.clubs[0]!.order); const first = got[0]!, g = first === kai ? "Peter" : "Nadia"; assert.equal(A.answerClub("Zed", c, first, true).why, "not_allowed"); A.answerClub(g, c, first, false); const second = A.clubs[0]!.order[1]!; assert.equal(A.clubs[0]!.seats.at(-1)!.learner, second);
+  const word = A.clubsFor("Nadia", zoe)[0]!.word!; assert.equal(shaHex(sha256(shaUtf8(word))), lock); assert.deepEqual(sarOrder(c, word, [kai, sam, zoe]), A.clubs[0]!.order); const first = got[0]!, g = first === kai ? "Peter" : "Nadia"; assert.equal(A.answerClub("Zed", c, first, true).why, "not_allowed"); A.answerClub(g, c, first, false); const second = A.clubs[0]!.order[1]!; assert.equal(A.clubs[0]!.seats.at(-1)!.learner, second);
   go("2026-11-12"); assert.deepEqual(A.tick(), [A.clubs[0]!.order[2]], "an offer nobody answered goes on"); const third = A.clubs[0]!.order[2]!; assert.equal(A.answerClub(third === kai ? "Peter" : "Nadia", c, third, true).ok, true); assert.equal(F.bills.length, 1); assert.equal(F.bills[0]!.total, 2500); assert.deepEqual(A.members(c), [third]); assert.equal(A.came("tia", c, third).why, "not_allowed"); A.came("ben", c, third); assert.deepEqual(A.clubs[0]!.here["2026-11-12"], [third]);
 });
 test("two clubs at one time cannot both be taken; the term's own bill still comes", () => {
@@ -32,5 +32,5 @@ test("a trip: a yes from the family, quiet help, and the teacher sees nothing ab
 test("the family's calendar holds only their own, and goes into their own calendar", () => {
   const { A, cls, zoe, sam, kai, term, go } = set(), e = A.addEvent("omar", { title: "Sports day; all", day: "2026-11-11", to: "2026-11-11", from: 540, classes: [cls], closed: false }).id!; assert.deepEqual(A.calendar("Nadia", [zoe, sam]), []); A.okEvent("ama", e); const c = A.addClub("omar", { name: "Chess", leads: "ben", weekday: 2, from: 900, to: 960, places: 5, price: 0, term, classes: [], closes: "2026-11-02" }).id!; A.askClub("Nadia", c, zoe); go("2026-11-03"); A.draw("omar", c); A.answerClub("Nadia", c, zoe, true);
   const l = A.calendar("Nadia", [zoe, sam, kai], [{ paper: "Maths", date: "2026-12-01", from: 540, minutes: 60, takers: [zoe, kai] }]); assert.deepEqual(l.map((x) => [x.kind, x.day]).slice(0, 3), [["club", "2026-11-04"], ["event", "2026-11-11"], ["club", "2026-11-11"]]); assert.equal(l.filter((x) => x.kind === "exam").length, 1, "never another child's"); assert.equal(l.filter((x) => x.kind === "club").length, 7);
-  const ics = agIcs(l.slice(0, 2), (x) => x.title, "School"); assert.ok(ics.includes("SUMMARY:Sports day\\; all") && ics.includes("DTSTART:20261111T090000") && ics.endsWith("END:VCALENDAR\r\n")); assert.ok(ics.split("\r\n").every((x) => x.length <= 75)); assert.ok(!ics.includes("Zoe"));
+  const ics = sarIcs(l.slice(0, 2), (x) => x.title, "School"); assert.ok(ics.includes("SUMMARY:Sports day\\; all") && ics.includes("DTSTART:20261111T090000") && ics.endsWith("END:VCALENDAR\r\n")); assert.ok(ics.split("\r\n").every((x) => x.length <= 75)); assert.ok(!ics.includes("Zoe"));
 });
