@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-Jt/rtqkrO/k7zQitsqlbE4054pY/YIoG8OkJnE70iqw='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-v9QTIXci9tv9bc3cI3UZhuJG/SP/q9TfTcBM+ezUR28='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Shell on LynkPC</title>
 <meta name="description" content="Interactive emulator of the shared LynkOmni shell in a browser window at computer, tablet and phone size: header, navigation, launcher, account menu, every screen state, chat translation, username field and charts.">
@@ -1450,16 +1450,24 @@ function keepLinksInPage(doc) {
     }, true);
 }
 function keepPresses(doc) {
-    let el = null, owed = null;
+    let el = null, owed = null, x = 0, y = 0;
     const act = (n) => n?.closest?.("[data-act]") ?? n?.closest?.("label:has(input[type=checkbox],input[type=radio]),input[type=checkbox],input[type=radio]") ?? null;
     const same = (n) => { const b = n.matches("label") ? n.querySelector("input") : n, d = b.dataset; return [n.tagName, d["act"] ?? "", d["in"] ?? "", d["field"] ?? "", b.id, d["act"] === undefined && b.tagName === "INPUT" ? `${b.name}=${b.value}` : ""].join("|"); };
-    doc.addEventListener("pointerdown", (e) => { el = e.isPrimary && e.button === 0 && e.pointerType !== "touch" ? act(e.target) : null; owed = null; }, true);
+    doc.addEventListener("pointerdown", (e) => { el = e.isPrimary && e.button === 0 && e.pointerType !== "touch" ? act(e.target) : null; owed = null; x = e.clientX; y = e.clientY; }, true);
     doc.addEventListener("pointercancel", () => { el = null; }, true);
     doc.addEventListener("pointerup", (e) => {
         const was = el;
         el = null;
-        if (!was || was.isConnected)
+        if (!was)
             return;
+        if (was.isConnected) { // the page moved under a still pointer (a line of help came above as another box was left): the button that was pressed gets the press (29 December 2026)
+            if (Math.abs(e.clientX - x) > 3 || Math.abs(e.clientY - y) > 3 || was.contains(doc.elementFromPoint(e.clientX, e.clientY)))
+                return;
+            owed = was;
+            setTimeout(() => { const b = owed; owed = null; if (b?.isConnected)
+                b.click(); });
+            return;
+        }
         const now = act(doc.elementFromPoint(e.clientX, e.clientY));
         if (!now || same(now) !== same(was))
             return; // something else stands there now: nothing is pressed for the person

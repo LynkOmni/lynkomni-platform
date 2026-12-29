@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-1FXFUBo/o23HxuMdfbYilSaWuEtS73aZFg7NV/g4tkg=' 'sha256-GImnTpV/X+go3DTZRUxtWf7vB/kYr3JFd5/LvJFdmGo='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-xt0MU2XShjBtF3HWTcZ0zcH57N1CC2BtbTMRTT07btI=' 'sha256-GImnTpV/X+go3DTZRUxtWf7vB/kYr3JFd5/LvJFdmGo='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkBooking for Customers</title>
 <meta name="description" content="Interactive emulator of LynkBooking as a customer sees it on their own phone (lynkomni.com/booking): one search for 16 services, only what is really free with the full price first, seats and times, paying or paying at the place, the ticket that opens without internet, My bookings and what is owed back, a late part, price alerts, a whole trip suggested by LynkAssist and the check of a message. Sample data, sandbox partners, test money only.">
@@ -2207,16 +2207,24 @@ function keepLinksInPage(doc) {
     }, true);
 }
 function keepPresses(doc) {
-    let el = null, owed = null;
+    let el = null, owed = null, x = 0, y = 0;
     const act = (n) => n?.closest?.("[data-act]") ?? n?.closest?.("label:has(input[type=checkbox],input[type=radio]),input[type=checkbox],input[type=radio]") ?? null;
     const same = (n) => { const b = n.matches("label") ? n.querySelector("input") : n, d = b.dataset; return [n.tagName, d["act"] ?? "", d["in"] ?? "", d["field"] ?? "", b.id, d["act"] === undefined && b.tagName === "INPUT" ? `${b.name}=${b.value}` : ""].join("|"); };
-    doc.addEventListener("pointerdown", (e) => { el = e.isPrimary && e.button === 0 && e.pointerType !== "touch" ? act(e.target) : null; owed = null; }, true);
+    doc.addEventListener("pointerdown", (e) => { el = e.isPrimary && e.button === 0 && e.pointerType !== "touch" ? act(e.target) : null; owed = null; x = e.clientX; y = e.clientY; }, true);
     doc.addEventListener("pointercancel", () => { el = null; }, true);
     doc.addEventListener("pointerup", (e) => {
         const was = el;
         el = null;
-        if (!was || was.isConnected)
+        if (!was)
             return;
+        if (was.isConnected) { // the page moved under a still pointer (a line of help came above as another box was left): the button that was pressed gets the press (29 December 2026)
+            if (Math.abs(e.clientX - x) > 3 || Math.abs(e.clientY - y) > 3 || was.contains(doc.elementFromPoint(e.clientX, e.clientY)))
+                return;
+            owed = was;
+            setTimeout(() => { const b = owed; owed = null; if (b?.isConnected)
+                b.click(); });
+            return;
+        }
         const now = act(doc.elementFromPoint(e.clientX, e.clientY));
         if (!now || same(now) !== same(was))
             return; // something else stands there now: nothing is pressed for the person
