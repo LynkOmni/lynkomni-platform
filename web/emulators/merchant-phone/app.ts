@@ -1808,9 +1808,10 @@ let SX_MADE: SaverTool | null = null;
 function sxt(): SaverTool {
   const cur = pack().currency; if (SX_MADE?.currency === cur) return SX_MADE;
   const g: [string, string, number, number][] = [["rice", t("p_rice"), 1800, 1350], ["beans", t("p_beans"), 2000, 1500], ["oil", t("p_oil"), 3500, 2800], ["sugar", t("p_sugar"), 1900, 1450], ["soap", t("p_soap"), 800, 500], ["water", t("p_water"), 1000, 600]];
-  SX_MADE = new (late<typeof SaverTool>("SaverTool"))(g.map(([id, name, price, cost]) => ({ id, name, price, cost })), ["lynkpos.sale", "lynkcheckout.basket", "market.basket", "lynkinv.contracts", "lynkstock.orders"], "pro", [["rice", "oil", "sugar"], ["soap"], ["rice", "beans", "oil", "sugar", "soap"], ["water", "soap"], ["beans", "oil", "water"], ["oil"]], cur).sample("2026-10-15", t("sx_name_hint"));
+  SX_MADE = new (late<typeof SaverTool>("SaverTool"))(g.map(([id, name, price, cost]) => { const group = id === "soap" ? "home" : id === "water" ? "drinks" : "food"; return { id, name, price, cost, group, groupName: t(`cat_${group}`) }; }), ["lynkpos.sale", "lynkcheckout.basket", "market.basket", "lynkinv.contracts", "lynkstock.orders"], "pro", [["rice", "oil", "sugar"], ["soap"], ["rice", "beans", "oil", "sugar", "soap"], ["water", "soap"], ["beans", "oil", "water"], ["oil"]], cur).sample("2026-10-15", t("sx_name_hint"), t("sx_rd_pair"));
   OV.inv.L.saver = late<typeof saverDoor>("saverDoor")(() => SX_MADE!.E, "lynkinv.contracts");
   OV.sales.sales.saver = late<typeof saverDoor>("saverDoor")(() => SX_MADE!.E, "lynkstock.orders");          // the same rules price a client's subscriptions in LynkInv
+  SX_MADE.branches = [{ id: "one", name: t("ppl_sv_place_a") }, { id: "two", name: t("ppl_sv_place_b") }];
   SX_MADE.shops = [{ id: "lake", name: "Lake Bakery" }, { id: "hill", name: "Hill Tailors" }];
   return SX_MADE;
 }
@@ -2658,7 +2659,7 @@ function onInput(el: HTMLInputElement): void {
   if (k.startsWith("cd:")) { if (lateReady()) cdDesk().input(k.slice(3), el.value); return; }
   if (k.startsWith("ms:")) { if (lateReady()) mdDesk().input(k.slice(3), el.value); return; }   // typed and kept, never redrawn
   if ((el.dataset["in"] ?? "").startsWith("pl:")) { if (plp().input(el.dataset["in"] ?? "", el.value)) draw(); return; }
-  if (k.startsWith("sx:")) { const c = el as unknown as HTMLInputElement; sxt().input(k, c.type === "checkbox" ? String(c.checked) : el.value); return; }
+  if (k.startsWith("sx:")) { const c = el as unknown as HTMLInputElement; if (sxt().input(k, c.type === "checkbox" ? String(c.checked) : el.value) && c.type === "search") { const at = c.selectionStart; draw(); const n = document.getElementById(c.id) as HTMLInputElement | null; n?.focus(); n?.setSelectionRange(at, at); } return; }
   if (k.startsWith("adp:")) { if (el.tagName !== "SELECT" && adp().input(k, el.value) === "redraw") draw(); else { adp().left(document, { t }); if (/^adp:stu_(x|y|zoom)$/.test(k)) adp().desk.moved(document, esc); } return; }
   if (k.startsWith("shv:")) { if (el.tagName !== "SELECT" && sharedInput(SHV, k, el.value)) draw(); return; }   // the message pages (CONNECT UPDATE 71.7)
   if (k.startsWith("at:")) { if (el.tagName !== "SELECT" && PH.att.input(k, el.value)) draw(); return; }
@@ -2712,7 +2713,7 @@ function onChange(el: HTMLInputElement & HTMLSelectElement): void {
   if ((el.dataset["file"] ?? "").startsWith("of:")) { const inp = el as HTMLInputElement, f = inp.files?.[0]; if (f && inp.dataset["file"] === "of:ac:std") { void f.arrayBuffer().then((b) => OV.ac.file("of:ac:std", f.name, new Uint8Array(b))).then(() => draw()); return; } if (f && inp.dataset["file"]!.startsWith("of:hb:")) { OV.dp.hb.file(inp.dataset["file"]!, f, f.name, draw); return; } if (f && inp.dataset["file"]!.startsWith("of:kd:")) { void f.arrayBuffer().then((b) => { OV.kd.file(inp.dataset["file"]!, new Uint8Array(b), f.name); draw(); }); return; } if (f) void f.arrayBuffer().then((b) => OV.acc.fileIn(inp.dataset["file"] ?? "", f.name, new Uint8Array(b))).then(() => draw()); return; }   // a statement or cashbook file for LynkAcc
   if (k.startsWith("bd:")) { brandInput(BS, k, el.value); draw(); return; }   // a colour typed in full, or the zoom let go
   if ((el.dataset["in"] ?? "").startsWith("pl:")) { if (plp().input(el.dataset["in"] ?? "", el.value)) draw(); return; }
-  if (k.startsWith("sx:")) { const c = el as unknown as HTMLInputElement; sxt().input(k, c.type === "checkbox" ? String(c.checked) : el.value); return; }
+  if (k.startsWith("sx:")) { const c = el as unknown as HTMLInputElement; if (sxt().input(k, c.type === "checkbox" ? String(c.checked) : el.value)) draw(); return; }
   if (k.startsWith("adp:")) { if (el.tagName === "SELECT" && adp().input(k, el.value) === "redraw") draw(); return; }
   if (k.startsWith("shv:")) { if (el.tagName === "SELECT" && sharedInput(SHV, k, el.value)) draw(); return; }
   if (k.startsWith("of:")) { if (el.tagName === "SELECT" && lateReady() && OV.input(k, el.value)) draw(); return; }

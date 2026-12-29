@@ -20,6 +20,11 @@ export interface StKept extends StRule { on: boolean; since: string; agreed: num
 export interface StSale { id: string; day: string; branch: string; rule: StRule | null; lines: StLine[]; pay: number; normal: number; saved: number; cut: number; rate: number; device: string; cash: boolean }
 export interface StQuote { rule: StKept | null; price: SvPrice | null; pay: number; normal: number; saved: number; percent: number; count: number; cut: number; rate: number; lines: number[]; why: { rule: string; reason: StReason }[]; next: { more: number; up_to_bps: number } | null }
 export interface StEffect { sales: number; touched: number; normal: number; given: number; cut: number; profitBefore: number; profitAfter: number; costKnown: boolean; below: number }
+/** Two discounts compared: they take turns, one day each, so everybody sees the same price on the same day. */
+export interface StTrial { a: string; b: string; from: string; days: number }
+export interface StStat { orders: number; paid: number; given: number; cut: number; profit: number | null }
+/** Whose day it is: a, b, or nobody's before the first and after the last day. */
+export function stTurn(t: StTrial | null, day: string): "a" | "b" | "" { if (!t || day < t.from) return ""; const n = stDays(t.from, day); return n >= t.days ? "" : n % 2 ? "b" : "a"; }
 export interface StOpts { country: string; tier: SvTier; practice: boolean; role: (person: string) => string; ceiling: number | null; coin?: number }
 const stSum = (a: readonly number[]): number => a.reduce((x, y) => x + y, 0);
 const stDays = (a: string, b: string): number => Math.round((Date.parse(`${b}T00:00:00Z`) - Date.parse(`${a}T00:00:00Z`)) / ST_DAY);
@@ -28,7 +33,7 @@ export const saverPrint = (r: StRule): string => shaHex(sha256(shaUtf8(JSON.stri
 export const stStart = (area: string, id: string, name: string): StRule => ({ id, name, area, by: "item", steps: SAVER_AREAS[area]!.steps, least: SAVER_REGISTER.least_share_bps, guard: true, margin: 0, only: [], not: [], from: "", to: "", branches: [], ceilDay: 0, ceilMonth: 0 });
 
 export class LiveSaver {
-  rules: StKept[] = []; sales: StSale[] = []; first = ""; log: { at: string; who: string; what: string; rule: string; ok: boolean }[] = []; private n = 0;
+  rules: StKept[] = []; sales: StSale[] = []; trial: StTrial | null = null; first = ""; log: { at: string; who: string; what: string; rule: string; ok: boolean }[] = []; private n = 0;
   constructor(readonly o: StOpts) {}
   private may(who: string): boolean { return ST.may.includes(this.o.role(who)); }
   private note(at: string, who: string, what: string, rule: string, ok = true): void { this.log.push({ at, who, what, rule, ok }); }
@@ -51,7 +56,7 @@ export class LiveSaver {
     this.rules = old ? this.rules.map((x) => (x.id === r.id ? kept : x)) : [...this.rules, kept]; this.note(at, who, "keep", r.id); return [];
   }
   newId(): string { let id = ""; do id = `r${++this.n}`; while (this.rules.some((r) => r.id === id)); return id; }
-  remove(at: string, who: string, id: string): boolean { const ok = this.may(who) && this.rules.some((r) => r.id === id); if (ok) this.rules = this.rules.filter((r) => r.id !== id); this.note(at, who, "remove", id, ok); return ok; }
+  remove(at: string, who: string, id: string): boolean { const ok = this.may(who) && this.rules.some((r) => r.id === id); if (ok) { this.rules = this.rules.filter((r) => r.id !== id); if (this.trial && (this.trial.a === id || this.trial.b === id)) this.trial = null; } this.note(at, who, "remove", id, ok); return ok; }
   /** The cut's rate on a day: free for the first 30 days of a seller. */
   rate(area: string, day: string): number { const f = this.first; return !f || stDays(f, day) < SAVER_REGISTER.cut.free_days ? 0 : SAVER_REGISTER.cut.rates_bps[SAVER_AREAS[area]!.group][this.o.tier]; }
   fullRate(area: string): number { return SAVER_REGISTER.cut.rates_bps[SAVER_AREAS[area]!.group][this.o.tier]; }
@@ -93,6 +98,7 @@ export class LiveSaver {
     for (const r of this.rules.filter((x) => !area || x.area === area)) {
       const no = (reason: StReason): void => { why.push({ rule: r.id, reason }); };
       if (!r.on) { no("not_on"); continue; } if (!this.open(r.area)) { no("law"); continue; }
+      const turn = stTurn(this.trial, day); if (turn && (r.id === this.trial!.a || r.id === this.trial!.b) && this.trial![turn] !== r.id) { no("dates"); continue; }
       if ((r.from && day < r.from) || (r.to && day > r.to)) { no("dates"); continue; } if (r.branches.length && !r.branches.includes(branch)) { no("branch"); continue; }
       const x = this.priceWith(r, lines); if (x.p.next && (!next || x.p.next.more < next.more)) next = x.p.next;
       if (x.p.count < r.steps[0]![0]) { no("first_step"); continue; } if (x.p.pay >= own.pay) { no(lines.some((l) => l.deal) ? "bigger_deal" : "lowest_price"); continue; }
@@ -133,6 +139,24 @@ export class LiveSaver {
       if (cost === null) out.costKnown = false; else { out.profitBefore += p.without_saver - cost; out.profitAfter += pay - cut - cost; if (hit && pay - cut < cost && p.without_saver >= cost) out.below++; }
     }
     r.seen = saverPrint(r); this.note(at, who, "effect", id); return out;
+  }
+  /** A second discount like one that is there; it starts off, and its effect is looked at first. */
+  copy(at: string, who: string, id: string, name: string): string[] { const r = this.rules.find((x) => x.id === id); return r ? this.keep(at, who, { ...stripped(r), id: this.newId(), name }) : ["no_such_rule"]; }
+  /** What a discount did between two days, both counted. The profit is known only when every cost is. */
+  stat(id: string, from: string, to: string): StStat { return this.count(this.sales.filter((s) => s.rule?.id === id && s.day >= from && s.day <= to)); }
+  private count(l: readonly StSale[]): StStat { const cost = l.map((s) => (s.lines.every((x) => x.cost !== undefined) ? stSum(s.lines.map((x) => x.cost!)) : null)), paid = stSum(l.map((s) => s.pay)), cut = stSum(l.map((s) => s.cut)); return { orders: l.length, paid, given: stSum(l.map((s) => s.saved)), cut, profit: cost.includes(null) ? null : paid - cut - stSum(cost as number[]) }; }
+  /** Told once a discount ran for 60 days and brought no bigger baskets than the same time before it. */
+  nudge(id: string, day: string): { given: number; days: number } | null { const r = this.rules.find((x) => x.id === id); if (!r) return null; const w = this.worth(id, day, this.sales.filter((s) => s.day < r.since).map((s) => ({ day: s.day, things: this.things(r, s.lines, 0).items.filter((x) => x.counts).length }))); return w?.ask ? { given: w.given, days: ST.warn_after_days } : null; }
+  compare(day: string, who: string, a: string, b: string, days: number): string {
+    const x = this.rules.find((r) => r.id === a), y = this.rules.find((r) => r.id === b); let bad = "";
+    if (!this.may(who)) bad = "not_allowed"; else if (!this.mayTry()) bad = "plan_trials"; else if (!x?.on || !y?.on || a === b || x.area !== y.area) bad = "two_on"; else if (!(ST.trial_lengths as readonly number[]).includes(days)) bad = "not_whole"; else if (stTurn(this.trial, day)) bad = "running";
+    this.note(day, who, "compare", `${a}+${b}`, !bad); if (!bad) this.trial = { a, b, from: day, days }; return bad;
+  }
+  endCompare(day: string, who: string): boolean { const ok = this.may(who) && !!this.trial; if (ok) this.trial = null; this.note(day, who, "compare_end", "", ok); return ok; }
+  /** Everything sold on the days of each, also without a discount, over whole pairs of days; nothing is said on too few sales, and nothing is ever chosen by itself. */
+  compared(day: string): { a: StStat; b: StStat; better: "a" | "b" | "same" | "few" } | null {
+    const T = this.trial; if (!T) return null; const over = Math.min(Math.max(0, stDays(T.from, day)), T.days), whole = over - (over % 2), l = this.sales.filter((s) => s.day >= T.from && stDays(T.from, s.day) < whole), side = (k: "a" | "b"): StStat => this.count(l.filter((s) => stTurn(T, s.day) === k)), a = side("a"), b = side("b");
+    return { a, b, better: a.orders < ST.trial_sales || b.orders < ST.trial_sales || a.profit === null || b.profit === null ? "few" : a.profit > b.profit ? "a" : b.profit > a.profit ? "b" : "same" };
   }
   mayTry(): boolean { return ST.tiers[this.o.tier].trials; }
   /** After 60 days: did it bring anything? Bigger baskets a day after it was switched on, against the same time before. Never stops by itself. */

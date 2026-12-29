@@ -370,9 +370,10 @@ let SX_MADE: SaverTool | null = null;
 function sxt(): SaverTool {
   const cur = C.pack().currency; if (SX_MADE?.currency === cur) return SX_MADE;
   const g: [string, string, number, number][] = [["rice", t("p_rice"), 1800, 1350], ["beans", t("p_beans"), 2000, 1500], ["oil", t("p_oil"), 3500, 2800], ["sugar", t("p_sugar"), 1900, 1450], ["soap", t("p_soap"), 800, 500], ["water", t("p_water"), 1000, 600]];
-  SX_MADE = new (late<typeof SaverTool>("SaverTool"))(g.map(([id, name, price, cost]) => ({ id, name, price, cost })), ["lynkpos.sale", "lynkcheckout.basket", "market.basket", "lynkinv.contracts", "lynkstock.orders"], "max", [["rice", "oil", "sugar"], ["soap"], ["rice", "beans", "oil", "sugar", "soap"], ["water", "soap"], ["beans", "oil", "water"], ["oil"]], cur).sample("2026-10-15", t("sx_name_hint"));
+  SX_MADE = new (late<typeof SaverTool>("SaverTool"))(g.map(([id, name, price, cost]) => { const group = id === "soap" ? "home" : id === "water" ? "drinks" : "food"; return { id, name, price, cost, group, groupName: t(`cat_${group}`) }; }), ["lynkpos.sale", "lynkcheckout.basket", "market.basket", "lynkinv.contracts", "lynkstock.orders"], "max", [["rice", "oil", "sugar"], ["soap"], ["rice", "beans", "oil", "sugar", "soap"], ["water", "soap"], ["beans", "oil", "water"], ["oil"]], cur).sample("2026-10-15", t("sx_name_hint"), t("sx_rd_pair"));
   OV.inv.L.saver = late<typeof saverDoor>("saverDoor")(() => SX_MADE!.E, "lynkinv.contracts");
   OV.sales.sales.saver = late<typeof saverDoor>("saverDoor")(() => SX_MADE!.E, "lynkstock.orders");          // the same rules price a client's subscriptions in LynkInv
+  SX_MADE.branches = [{ id: "one", name: t("ppl_sv_place_a") }, { id: "two", name: t("ppl_sv_place_b") }];
   SX_MADE.shops = [{ id: "lake", name: "Lake Bakery" }, { id: "hill", name: "Hill Tailors" }];
   return SX_MADE;
 }
@@ -600,7 +601,7 @@ function main(): void {
     if ((el.dataset["in"] ?? "").startsWith("dq:")) { if (el.tagName !== "SELECT") printingInput(PRT, el.dataset["in"] ?? "", el.value); return; }
     if (el.dataset["waIn"]) { if (el.type !== "checkbox" && el.tagName !== "SELECT") WA.input(el.dataset["waIn"], el.value, el.checked); return; }
     if ((el.dataset["in"] ?? "").startsWith("pl:")) { if (PLP.input(el.dataset["in"] ?? "", el.value)) draw(); return; }
-    if ((el.dataset["in"] ?? "").startsWith("sx:")) { sxt().input(el.dataset["in"] ?? "", el.type === "checkbox" ? String(el.checked) : el.value); return; }
+    if ((el.dataset["in"] ?? "").startsWith("sx:")) { if (sxt().input(el.dataset["in"] ?? "", el.type === "checkbox" ? String(el.checked) : el.value) && el.type === "search") keepFocus(el.id); return; }
     if ((el.dataset["in"] ?? "").startsWith("ps:")) { if (el.tagName !== "SELECT") PD.input((el.dataset["in"] ?? "").slice(3), el.value); return; }
     if ((el.dataset["in"] ?? "").startsWith("wy:")) { WY_TYPED[el.id] = el.value; waysInput(WY, el.dataset["in"] ?? "", el.value, el.checked); waysTyped(document, WY, el.dataset["in"] ?? "", t); return; }
     if (el.dataset["in"] === "or:name") { OR.input("or:name", el.value); return; }
@@ -609,7 +610,7 @@ function main(): void {
   document.addEventListener("change", (e) => { const el = e.target as HTMLSelectElement;
     if ((el.dataset["in"] ?? "").startsWith("dq:")) { if (printingInput(PRT, el.dataset["in"] ?? "", el.value)) draw(); return; }
     if ((el.dataset["in"] ?? "").startsWith("pl:")) { if (PLP.input(el.dataset["in"] ?? "", el.value)) draw(); return; }
-    if (el.dataset["in"]?.startsWith("sx:")) { const c = el as unknown as HTMLInputElement; sxt().input(el.dataset["in"], c.type === "checkbox" ? String(c.checked) : el.value); return; }
+    if (el.dataset["in"]?.startsWith("sx:")) { const c = el as unknown as HTMLInputElement; if (sxt().input(el.dataset["in"], c.type === "checkbox" ? String(c.checked) : el.value)) draw(); return; }
     if (el.dataset["pmIn"]) { pmChange(el.dataset["pmIn"], el.value); return; }
     if ((el.dataset["in"] ?? "").startsWith("or:")) { OR.input(el.dataset["in"] ?? "", el.value, (el as unknown as HTMLInputElement).checked); if (el.dataset["in"] !== "or:name") draw(); return; }
     if ((el.dataset["file"] ?? "").startsWith("dq:")) { const x = (el as unknown as HTMLInputElement).files?.[0]; if (x) printingFile(PRT, el.dataset["file"] ?? "", x, draw); return; }
