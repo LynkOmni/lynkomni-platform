@@ -403,5 +403,12 @@
  "mkd_f_none": "None of these",
  "mkd_f_unsure": "Buyers will see: ask the shop.",
  "mkd_f_hot": "Minutes it stays hot",
- "mkd_f_weight": "Sold by weight"
+ "mkd_f_weight": "Sold by weight",
+ "mk_ready_by": "The shop says it is ready by {time}.",
+ "mkd_ready_in": "Ready in",
+ "mkd_ready_by": "Ready by {time}",
+ "mkd_late": "This order is late",
+ "mkd_new_time": "Give a new time",
+ "mkd_new_note": "The buyer is told the new time.",
+ "mkd_see_order": "See the order"
 }

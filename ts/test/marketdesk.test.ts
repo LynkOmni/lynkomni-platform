@@ -9,10 +9,10 @@ const desk = (o: Partial<MsDesk> = {}): MsDesk => ({ orders: [order()], problems
 const look = (o: Partial<MsLook> = {}): MsLook => ({ t: (k, v) => (v ? `${k}(${Object.values(v).join(",")})` : k), esc: (s) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`), icon: () => "", lang: "en", dir: "ltr", money: (n, c) => `${c} ${n}`, num: (n) => String(n), clock: (s) => `@${s}`, parse: (x) => (/^\d+$/.test(x) ? Number(x) : null), decimals: 2, online: true, now: 2000, ...o });
 
 test("what waits on the shop is counted, and nothing a person typed becomes page code", () => {
-  assert.equal(MarketDesk.waiting(desk()), 3); const h = new MarketDesk(desk()).html(look()); assert.match(h, /mkd_answer_by\(@4600\)/); assert.doesNotMatch(h, /<b>Rice/);
+  assert.equal(MarketDesk.waiting(desk(), 2000), 3); const h = new MarketDesk(desk()).html(look()); assert.match(h, /mkd_answer_by\(@4600\)/); assert.doesNotMatch(h, /<b>Rice/);
 });
 test("refusing needs a reason, and offline nothing is asked", () => {
-  const m = new MarketDesk(desk()), L = look(); m.act("open:o1", L); assert.deepEqual(m.act("do:accepted", L), { what: "order", id: "o1", to: "accepted" });
+  const m = new MarketDesk(desk()), L = look(); m.act("open:o1", L); assert.deepEqual(m.act("do:accepted", L), { what: "order", id: "o1", to: "accepted", minutes: 60 });
   m.act("ask", L); assert.equal(m.act("do:refused", L), null); assert.match(m.html(L), /mkd_choose/); m.act("why:closed", L); assert.equal(m.act("do:refused", look({ online: false })), null); assert.deepEqual(m.act("do:refused", L), { what: "order", id: "o1", to: "refused", reason: "closed" });
   assert.equal(m.act("do:received", L), null);                                    // the shop never says itself that it was received
 });
@@ -31,4 +31,10 @@ test("a return and a review are answered once, with a reason or words and no con
 test("figures say too few, a change and an earlier price, and money owed shows how it goes back", () => {
   const m = new MarketDesk(desk()), L = look(); m.show("figures"); const h = m.html(L); assert.match(h, /mkd_few\(5\)/); assert.match(h, /mkd_down\(40\)/); assert.match(h, /mkd_price_was\(KES 30000\)/); assert.match(h, /rice 5kg/); assert.match(h, /ms:out:csv/);
   const n = new MarketDesk(desk({ owed: [{ id: "b1", order: "LOORD-1", amount: 500, currency: "KES", byHand: false, state: "due" }] })); n.act("open:o1", L); assert.match(n.html(L), /mkd_give\(KES 500\)/); assert.deepEqual(n.act("back:b1", L), { what: "back", id: "b1" });
+});
+test("accepting says when it is ready; a late order is on top as a live alert, and only a later time can be given", () => {
+  const d = desk(), m = new MarketDesk(d), L = look(); m.act("open:o1", L); assert.match(m.html(L), /mkd_ready_in[\s\S]*15 minutes[\s\S]*1 hour[\s\S]*3 days/); m.act("in:120", L); assert.deepEqual(m.act("do:accepted", L), { what: "order", id: "o1", to: "accepted", minutes: 120 });
+  const o = d.orders.find((x) => x.id === "o1")!; o.step = "accepted"; o.answerBy = null; o.readyBy = 2000 + 7200; assert.doesNotMatch(m.html(L), /mkd_late/); assert.match(m.html(L), /mkd_ready_by\(@9200\)/);
+  const late = look({ now: 9200 }); m.show("orders"); assert.match(m.html(late), /data-alert="overdue"[\s\S]*ms:open:o1/); assert.equal(MarketDesk.waiting(d, 9200), MarketDesk.waiting(d, 9199) + 1);
+  o.readyBy = 2000 + 7200; m.act("open:o1", L); m.act("later", L); assert.doesNotMatch(m.html(L), /ms:in:120"/); assert.match(m.html(L), /ms:in:240" checked/); assert.deepEqual(m.act("time", L), { what: "time", id: "o1", minutes: 240 });
 });

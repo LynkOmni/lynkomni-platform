@@ -31,6 +31,7 @@ def _now(n): return time.time() if n is None else n
 class Market:
     def __init__(s, platform):
         s.p = platform
+        s.ready_in = {}                                                  # merchant -> the minutes it said last
         s.shops, s.listings, s.orders, s.asked = {}, {}, {}, {}        # merchant -> settings; listing id -> listing; order id -> order; (buyer, key) -> order id
         s.pays, s.holds, s.lists, s.alerts = {}, {}, {}, {}
         s.regular, s.closed = {}, set()                                   # closed: shops whose Storefront was deleted for good
@@ -282,11 +283,13 @@ number under the product's barcode; `facts`: allergens, how long hot food may wa
         if not o or o["merchant"] != m: raise ValueError("unknown order")
         return o
 
-    def shop_moves(s, m, oid, to, reason=None, now=None, staff=None):
-        """The shop accepts, refuses, makes ready, sends out or says it could not hand over. Refusing and failing need a reason."""
+    def shop_moves(s, m, oid, to, reason=None, now=None, staff=None, minutes=None):
+        """The shop accepts (saying in how many minutes it is ready), refuses, makes ready, sends out or says it could not hand over.
+        Refusing and failing need a reason."""
         t, o = _now(now), s._shops_order(m, oid); s._at = t
         if to in ("refused", "failed") and reason not in O["refuse_reasons" if to == "refused" else "fail_reasons"]: raise ValueError("choose a reason")
         if to == "on_the_way" and o["way"] != "delivery": raise ValueError("not_now")
+        if minutes is not None and (to != "accepted" or minutes not in M.READY_IN["choices"]): raise ValueError("choose a time")
         ruled = s.p.market_rules
         if to == "accepted" and not ruled.may_accept(m, o, staff): raise PermissionError("a pharmacist of the shop says yes to this order")
         if to == "ready" and ruled.not_weighed(o): raise ValueError("weigh_first")
@@ -294,7 +297,19 @@ number under the product's barcode; `facts`: allergens, how long hot food may wa
         if to == "on_the_way" and (o["choice"] or {}).get("by") == "matched" and not s.p.deliverers.may_deliver(o["choice"]["id"], t): raise ValueError("deliverer_not_checked")   # a check may have ended since the order
         s._move(o, to, "shop", reason, t)
         if to == "ready": o["ready_at"] = t
+        if to == "accepted":
+            n = s.ready_in[m] = minutes or s.ready_in.get(m, M.READY_IN["first"]); o["ready_by"], o["late_told"] = t + 60 * n, None
         return o["step"]
+
+    def new_time(s, m, oid, minutes, now=None):
+        """An order that takes longer: the shop gives a new time, counted from now and later than the one before, and the buyer is told once for it."""
+        t, o = _now(now), s._shops_order(m, oid)
+        if o["step"] != "accepted": raise ValueError("not_now")
+        if minutes not in M.READY_IN["choices"] or t + 60 * minutes <= o["ready_by"]: raise ValueError("choose a time")
+        o["ready_by"], o["late_told"] = t + 60 * minutes, None
+        s._signal(m, "MarketOrderNewTime", {"order_id": oid, "ready_by": int(o["ready_by"])}, t)
+        s.p.notifier.notify("tracking_delay", o["buyer"], f"{oid}:{int(o['ready_by'])}", t, facts={"ready_by": int(o["ready_by"])}, record=o["code"])
+        return o["ready_by"]
 
     def made_again(s, m, oid, now=None):
         """Hot food that waited too long was cooked again: its time starts anew."""
@@ -312,6 +327,8 @@ number under the product's barcode; `facts`: allergens, how long hot food may wa
         for m, h in s.holds.items(): h.expire(t)
         for o in s.orders.values():
             if o["step"] == "placed" and t >= o["placed_at"] + M.ANSWER_S: s._end(o, "lapsed", None, t); out.append(o["id"])
+            elif M.order_late(o["step"], o.get("ready_by"), t) and o.get("late_told") != o["ready_by"]:          # once for each time the shop gave
+                o["late_told"] = o["ready_by"]; s._signal(o["merchant"], "MarketOrderLate", {"order_id": o["id"], "minutes": int((t - o["ready_by"]) // 60)}, t)
         s._forget(t); s.p.my_addresses.tick(t); s.p.market_rules.tick(t)
         for i, p in s.problems.items():
             if p["step"] == "open" and M.overdue(p["at"], t): s._problem_to(i, "with_support", "cloud", t)      # the shop did not answer in time
@@ -565,7 +582,7 @@ number under the product's barcode; `facts`: allergens, how long hot food may wa
         o = s._own(buyer, oid)
         return {"order": oid, "code": o["code"] if o["placed_at"] else None, "payment": o.get("payment"), "step": o["step"], "shown": M.shown_state(o["step"]), "way": o["way"], "pay": o["pay"], "lines": [dict(x) for x in o["lines"]],
                 "goods": o["goods"], "delivery": o["delivery"], "total": o["total"], "currency": o["currency"], "paid": o["paid"], "refund": o["refund"], "owed_back": M.owed_back(o["paid"], o["step"]) if o["refund"] in ("due", "asked") else 0,
-                "why": o["why"], "may_cancel": M.may_move(o["step"], "cancelled", "buyer") is None}
+                "ready_by": o.get("ready_by") if o["step"] == "accepted" else None, "why": o["why"], "may_cancel": M.may_move(o["step"], "cancelled", "buyer") is None}
 
     def shop_orders(s, m):
         return [{k: o[k] for k in ("id", "code", "step", "way", "pay", "total", "currency", "refund")} for o in s.orders.values() if o["merchant"] == m and o["placed_at"]]
@@ -576,6 +593,7 @@ number under the product's barcode; `facts`: allergens, how long hot food may wa
         s._biz(m); t = _now(now); name = lambda i: s.listings[i]["name"]
         orders = [{"id": o["id"], "code": o["code"], "step": o["step"], "way": o["way"], "pay": o["pay"], "total": o["total"], "currency": o["currency"], "at": o["placed_at"], "why": o["why"], "refund": o["refund"],
                    "answer_by": o["placed_at"] + M.ANSWER_S if o["step"] == "placed" else None, "next": M.shop_next(o["step"], o["way"]),
+                   "ready_by": o.get("ready_by") if o["step"] == "accepted" else None, "late": M.order_late(o["step"], o.get("ready_by"), t),
                    "lines": [{"listing": l["listing"], "name": l["name"], "qty_milli": l["qty_milli"], "price": l["price"]} for l in o["lines"]]} for o in s.orders.values() if o["merchant"] == m and o["placed_at"]]
         problems = [{"id": i, "order": s.orders[p["order"]]["code"], "kind": p["kind"], "want": p["want"], "text": p["text"], "step": p["step"], "offer": p["offer"], "outcome": p["outcome"], "reason": p.get("reason"), "items": sorted(name(x) for x in p["picked"]),
                      "most": s.most_back(i) if p["step"] == "open" else 0, "currency": s.orders[p["order"]]["currency"], "answer_by": p["at"] + 3600 * M.PROBLEMS["answer_hours"] if p["step"] == "open" else None} for i, p in s.problems.items() if p["merchant"] == m]
@@ -583,8 +601,8 @@ number under the product's barcode; `facts`: allergens, how long hot food may wa
                     "next": [x for x in M.RETURNS["steps"][r["step"]] if x in M.RETURNS["by"]["shop"]]} for i, r in s.returns.items() if r["merchant"] == m]
         reviews = [{"id": i, "item": name(r["listing"]), "stars": r["stars"], "text": r["text"], "answer": r["answer"], "pictures": s._shown_pics(i)} for i, r in s.reviews.items() if r["merchant"] == m and not r["removed"]]
         owed = [{"id": i, "order": s.orders[b["order"]]["code"], "amount": b["amount"], "currency": s.orders[b["order"]]["currency"], "by_hand": b["by_hand"], "state": b["state"]} for i, b in s.backs.items() if s.orders[b["order"]]["merchant"] == m and b["state"] != "returned"]
-        return {"orders": sorted(orders, key=lambda o: (not o["next"], o["answer_by"] or t + 1e9, -o["at"])), "problems": sorted(problems, key=lambda p: (p["step"] != "open", p["answer_by"] or 0)), "returns": returns, "reviews": reviews, "owed": owed,
-                "waiting": sum(o["step"] == "placed" for o in orders) + sum(p["step"] == "open" for p in problems) + sum(r["step"] == "asked" for r in returns)}
+        return {"orders": sorted(orders, key=lambda o: (not o["late"], not o["next"], o["answer_by"] or t + 1e9, -o["at"])), "problems": sorted(problems, key=lambda p: (p["step"] != "open", p["answer_by"] or 0)), "returns": returns, "reviews": reviews, "owed": owed,
+                "ready_in": s.ready_in.get(m, M.READY_IN["first"]), "waiting": sum(o["step"] == "placed" or o["late"] for o in orders) + sum(p["step"] == "open" for p in problems) + sum(r["step"] == "asked" for r in returns)}
 
     # ---- the shop's figures
     def _once(s, day, *what):

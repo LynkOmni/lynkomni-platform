@@ -42,6 +42,9 @@ import type { SvPlan } from "../../../ts/src/surveydesk.js";
 import { doorSamples, atDoor, wasThisYou } from "../../../ts/src/attenddesk.js";
 import type { AtLook, AtPlan, AtTier } from "../../../ts/src/attenddesk.js";
 import { ticketNumber } from "../../../ts/src/queue.js";
+import { HC_WORD, HelpCalls, HelpDesk, type HcStaff } from "../../../ts/src/helpcall.js";
+import { AlertBell, alertRing } from "../../../ts/src/alertcard.js";
+import { feelFor } from "../../../ts/src/notify.js";
 import { EmKit, kitFor, wireKit } from "../../../ts/src/emkit.js";
 import { EMULATOR_REGISTER } from "../../../ts/src/emulators.generated.js";
 import { watchNames } from "../../../ts/src/names.js";
@@ -101,6 +104,15 @@ const STAFF = new StaffLock([
   { person: "m1", name: "Eric", role: "manager", pin: "2580" },
   { person: "o1", name: "Grace", role: "owner", pin: "4719" },
 ]);
+
+/** A person at the kiosk asks for help with buying (LIVE ALERTS 122.4): one card on this counter until somebody went and wrote what was done.
+ *  Never over a payment: only on the first screen, the products and the sales. */
+const HELP = new HelpCalls({ now: () => Math.floor(Date.now() / 1000), line: () => STAFF.staff.map((x) => x.person), say: (type, payload) => emit(type, payload) }), HELP_DESK = new HelpDesk(HELP), HELP_BELL = new AlertBell();
+const helpStaff = (): HcStaff[] => STAFF.staff.map((x) => ({ id: x.person, name: x.name, manages: x.role !== "cashier" }));
+const helpMe = (): HcStaff => helpStaff().find((x) => x.id === S.who)!;
+const helpHtml = (): string => (S.view === "limited" || !["home", "sell", "sales"].includes(S.screen) ? "" : HELP_DESK.html((k, v) => t(k, v), helpMe(), helpStaff(), "buying", Math.floor(Date.now() / 1000), (n) => new Intl.NumberFormat(S.lang.startsWith("xx") ? "en" : S.lang).format(n)));
+/** Rings when a call comes and again at each call, as loud as this device's switch says (security and safety always sound). */
+const helpRing = (): void => { const s = HELP_BELL.due(HELP.open("buying").map((c) => ({ id: c.id, word: HC_WORD, st: HELP.state(c) }))); if (s) alertRing(feelFor(s, { quiet: false, silent: false, lowData: false }).tones, EMULATOR_REGISTER.sounds.volume_gain[KIT.now().volume] ?? 0.06); };
 
 // ADS UPDATE 79 (section 4 row 79.10): the idle screen and after a sale on LynkPOS Free; the receipt line only once the shop hosts it
 const AD = { on: false, host: false, why: false, reported: false };
@@ -180,6 +192,7 @@ function tick(): void {
     }
     for (const s of S.sales) for (const p of s.payments) if (p.status === "pending_confirmation" && !pendingTimers.has(p.payment_id)) askProvider(s, p);
   }
+  if (S.screen !== "lock") helpRing();
   if (changed) { drawLog(); if (S.screen === "sales" || S.screen === "sale") draw(); drawStatus(); }
 }
 const pendingTimers = new Set<string>();
@@ -695,7 +708,7 @@ function drawScreen(): void {
   const wantDir = S.lang === "xx-rtl" ? "rtl" : S.lang === "xx" ? "ltr" : PACKS[S.lang]?.dir ?? "ltr";
   if (d.dir !== wantDir) d.dir = wantDir;
   for (const p of document.querySelectorAll<HTMLElement>("#panel, #log, #emkCtl")) { if (p.lang !== d.lang) p.lang = d.lang; if (p.dir !== d.dir) p.dir = d.dir; }   // the "Try it" controls speak the same language
-  d.querySelector(".app")!.innerHTML = view() + DSH.overlay();
+  d.querySelector(".app")!.innerHTML = helpHtml() + view() + DSH.overlay();
   DEV.draw(d);
   const a = document.getElementById("address"); if (a) a.textContent = DSH.address();
   drawStatus();
@@ -718,6 +731,7 @@ function drawLog(): void {
 function settled(): void { if (PART.goesOn()) S.screen = "pay"; const x = PART.said(); if (x) { S.flash = x; window.setTimeout(() => { S.flash = ""; toastGone(); }, 1600); } if (S.screen === "cart" && !S.cart.lines().length && !PART.view) S.screen = "sell"; draw(); }
 function act(a: string): void {
   if (DSH.act(a)) return;
+  if (a.startsWith("al:") && S.view !== "limited" && HELP_DESK.act(a, helpMe())) { draw(); return; }
   if (a.startsWith("nh:")) { NH.act(a.slice(3)); draw(); return; }
   if (a.startsWith("es:")) {  pvView().doAct(a); draw(); return; }
   if (a.startsWith("ad:why:")) { AD.why = !AD.why; draw(); return; }
@@ -819,7 +833,7 @@ function wire(): void {
     if (el && !(el as HTMLButtonElement).disabled) act(el.dataset["act"] ?? "");
   });
   $("#display").addEventListener("focusin", (ev) => { const b = ev.target as HTMLInputElement; if (b.closest?.(".es") && b.matches("input")) PV_BOX = b.id; });
-  $("#display").addEventListener("input", (ev) => { const b = ev.target as HTMLInputElement; if (b.dataset["in"]?.startsWith("es:")) { pvView().input(b.dataset["in"], b.value); return; } if (b.dataset["in"]?.startsWith("nh:")) { NH.input(b.dataset["in"].slice(3), b.value); return; } DSH.input(ev.target as HTMLInputElement); });
+  $("#display").addEventListener("input", (ev) => { const b = ev.target as HTMLInputElement; if (b.dataset["field"] === "al_text") { HELP_DESK.input(b.value); return; } if (b.dataset["in"]?.startsWith("es:")) { pvView().input(b.dataset["in"], b.value); return; } if (b.dataset["in"]?.startsWith("nh:")) { NH.input(b.dataset["in"].slice(3), b.value); return; } DSH.input(ev.target as HTMLInputElement); });
   $("#display").addEventListener("change", (ev) => { const el = ev.target as HTMLSelectElement; if (el.dataset["act"] === "ppl:checker") { PH.pickChecker(el.value); draw(); } });
   (window as unknown as { __settle: () => void }).__settle = () => { DSH.settle(); draw(); };
   $("#tapzone").addEventListener("click", tapCard);
@@ -845,7 +859,7 @@ function wire(): void {
   sel.value = "en";
   $<HTMLSelectElement>("#cLang").addEventListener("change", (e) => { S.lang = (e.target as HTMLSelectElement).value as Lang; draw(); });
   const vc = document.getElementById("versionCtl");
-  if (vc) { vc.innerHTML = DEV.control() + turnFixedHtml(t, "turn_fixed_terminal"); vc.addEventListener("change", (e) => { DEV.change(e.target as HTMLElement); }); }
+  if (vc) { vc.innerHTML = `<label class="ctl"><input type="checkbox" id="cHelp"> <span>${esc(t("al_c_at", { place: t("nm_kiosk") }))}</span></label>` + DEV.control() + turnFixedHtml(t, "turn_fixed_terminal"); vc.addEventListener("change", (e) => { const h = e.target as HTMLInputElement; if (h.id === "cHelp") { if (h.checked) HELP.ask("buying", t("nm_kiosk")); else HELP.all.length = 0; draw(); return; } DEV.change(e.target as HTMLElement); }); }
   document.addEventListener("keydown", (e) => {
     if (DSH.key(e)) return;
     if (DEV.key(e)) return;

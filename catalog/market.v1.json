@@ -86,6 +86,20 @@
   "by": {"buyer": ["cancelled"], "shop": ["accepted", "refused", "ready", "on_the_way", "failed"], "cloud": ["placed", "payment_failed", "lapsed", "received"]},
   "buyer_may_cancel": ["waiting_payment", "placed"],
   "answer_minutes": 60,
+  "ready_in": {
+   "choices": [
+    15,
+    30,
+    60,
+    120,
+    240,
+    1440,
+    2880,
+    4320
+   ],
+   "first": 60,
+   "note": "When the shop accepts, it says in how many minutes the order is ready; its last answer is offered next time. The buyer sees the time. An order still being prepared after it is a live alert at the shop (catalog/alerts.v1.json order_late); the shop gets it ready or gives a new time, and the buyer is told each new time."
+  },
   "most_lines": 100,
   "refuse_reasons": ["out_of_stock", "closed", "too_far", "other"],
   "fail_reasons": ["no_id", "not_found", "damaged", "shop_could_not", "buyer_away", "other"],

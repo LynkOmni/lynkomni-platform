@@ -241,6 +241,8 @@ export const mkRegularMost = (total: number, pct: number): number => total + mkH
 // ---- the shop's own side: the same rules as core/market.py
 export type MkShopAct = MkStep | "hand_over" | "done_online";
 /** What the shop may do with an order now, the good way first. Handing over needs the buyer's own code. */
+/** An accepted order the shop is still preparing after the time it gave itself; without a time it is never called late. */
+export const mkOrderLate = (step: MkStep, readyBy: number | null | undefined, now: number): boolean => step === "accepted" && readyBy !== null && readyBy !== undefined && now >= readyBy;
 export function mkShopNext(step: MkStep, way: string): MkShopAct[] {
   switch (step) {
     case "placed": return ["accepted", "refused"];

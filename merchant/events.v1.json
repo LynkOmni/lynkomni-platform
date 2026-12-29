@@ -1563,6 +1563,37 @@
    ],
    "note": "Somebody looked up a number on a shared screen: found, none, on their own phone, or offline. Never the number."
   },
+  "CounterHelpAsked": {
+   "written_by": "device",
+   "payload": [
+    "help_id",
+    "about"
+   ],
+   "note": "A person at a self-service screen asked the staff to come. Never who asked, what they typed or the money."
+  },
+  "CounterHelpDone": {
+   "written_by": "device",
+   "payload": [
+    "help_id"
+   ],
+   "note": "Somebody went and wrote what was done, or the person had left. The words stay on the counter."
+  },
+  "MarketOrderLate": {
+   "written_by": "cloud",
+   "payload": [
+    "order_id",
+    "minutes"
+   ],
+   "note": "An accepted order is still being prepared after the time the shop gave; told once for each time it gave."
+  },
+  "MarketOrderNewTime": {
+   "written_by": "cloud",
+   "payload": [
+    "order_id",
+    "ready_by"
+   ],
+   "note": "The shop gave an order a new, later time; the buyer is told. Never who bought."
+  },
   "MarketFoodWaiting": {
    "written_by": "cloud",
    "payload": [

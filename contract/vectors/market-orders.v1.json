@@ -13,7 +13,8 @@
      "ans": null,
      "step": "placed",
      "refund": "none",
-     "paid": 3000
+     "paid": 3000,
+     "ready_by": null
     },
     {
      "op": "accepted",
@@ -21,7 +22,8 @@
      "ans": null,
      "step": "accepted",
      "refund": "none",
-     "paid": 3000
+     "paid": 3000,
+     "ready_by": 1800003620
     },
     {
      "op": "ready",
@@ -29,7 +31,8 @@
      "ans": null,
      "step": "ready",
      "refund": "none",
-     "paid": 3000
+     "paid": 3000,
+     "ready_by": 1800003620
     },
     {
      "op": "code",
@@ -37,7 +40,8 @@
      "ans": "code",
      "step": "ready",
      "refund": "none",
-     "paid": 3000
+     "paid": 3000,
+     "ready_by": 1800003620
     },
     {
      "op": "hand",
@@ -45,7 +49,8 @@
      "ans": "no",
      "step": "ready",
      "refund": "none",
-     "paid": 3000
+     "paid": 3000,
+     "ready_by": 1800003620
     },
     {
      "op": "on_the_way",
@@ -53,7 +58,8 @@
      "ans": null,
      "step": "on_the_way",
      "refund": "none",
-     "paid": 3000
+     "paid": 3000,
+     "ready_by": 1800003620
     },
     {
      "op": "code",
@@ -61,7 +67,8 @@
      "ans": "code",
      "step": "on_the_way",
      "refund": "none",
-     "paid": 3000
+     "paid": 3000,
+     "ready_by": 1800003620
     },
     {
      "op": "hand",
@@ -69,7 +76,8 @@
      "ans": "ok",
      "step": "received",
      "refund": "none",
-     "paid": 3000
+     "paid": 3000,
+     "ready_by": 1800003620
     },
     {
      "op": "hand",
@@ -77,7 +85,8 @@
      "ans": "no",
      "step": "received",
      "refund": "none",
-     "paid": 3000
+     "paid": 3000,
+     "ready_by": 1800003620
     },
     {
      "op": "cancel",
@@ -85,7 +94,8 @@
      "ans": "no",
      "step": "received",
      "refund": "none",
-     "paid": 3000
+     "paid": 3000,
+     "ready_by": 1800003620
     }
    ]
   },
@@ -101,7 +111,8 @@
      "ans": null,
      "step": "payment_failed",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": null
     },
     {
      "op": "pay",
@@ -109,7 +120,8 @@
      "ans": null,
      "step": "payment_failed",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": null
     },
     {
      "op": "accepted",
@@ -117,7 +129,8 @@
      "ans": "no",
      "step": "payment_failed",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": null
     },
     {
      "op": "cancel",
@@ -125,7 +138,8 @@
      "ans": "no",
      "step": "payment_failed",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": null
     }
    ]
   },
@@ -141,7 +155,8 @@
      "ans": null,
      "step": "placed",
      "refund": "none",
-     "paid": 3000
+     "paid": 3000,
+     "ready_by": null
     },
     {
      "op": "cancel",
@@ -149,7 +164,8 @@
      "ans": null,
      "step": "cancelled",
      "refund": "due",
-     "paid": 3000
+     "paid": 3000,
+     "ready_by": null
     },
     {
      "op": "refund",
@@ -157,7 +173,8 @@
      "ans": null,
      "step": "cancelled",
      "refund": "asked",
-     "paid": 3000
+     "paid": 3000,
+     "ready_by": null
     },
     {
      "op": "refund_no",
@@ -165,7 +182,8 @@
      "ans": null,
      "step": "cancelled",
      "refund": "due",
-     "paid": 3000
+     "paid": 3000,
+     "ready_by": null
     },
     {
      "op": "refund",
@@ -173,7 +191,8 @@
      "ans": null,
      "step": "cancelled",
      "refund": "asked",
-     "paid": 3000
+     "paid": 3000,
+     "ready_by": null
     },
     {
      "op": "refund_yes",
@@ -181,7 +200,8 @@
      "ans": null,
      "step": "cancelled",
      "refund": "returned",
-     "paid": 3000
+     "paid": 3000,
+     "ready_by": null
     },
     {
      "op": "refund",
@@ -189,7 +209,8 @@
      "ans": "no",
      "step": "cancelled",
      "refund": "returned",
-     "paid": 3000
+     "paid": 3000,
+     "ready_by": null
     }
    ]
   },
@@ -205,7 +226,8 @@
      "ans": null,
      "step": "cancelled",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": null
     },
     {
      "op": "pay",
@@ -213,7 +235,8 @@
      "ans": null,
      "step": "cancelled",
      "refund": "due",
-     "paid": 3000
+     "paid": 3000,
+     "ready_by": null
     },
     {
      "op": "refund",
@@ -221,7 +244,8 @@
      "ans": null,
      "step": "cancelled",
      "refund": "asked",
-     "paid": 3000
+     "paid": 3000,
+     "ready_by": null
     },
     {
      "op": "refund_yes",
@@ -229,7 +253,8 @@
      "ans": null,
      "step": "cancelled",
      "refund": "returned",
-     "paid": 3000
+     "paid": 3000,
+     "ready_by": null
     }
    ]
   },
@@ -245,7 +270,8 @@
      "ans": null,
      "step": "placed",
      "refund": "none",
-     "paid": 3000
+     "paid": 3000,
+     "ready_by": null
     },
     {
      "op": "tick59",
@@ -253,7 +279,8 @@
      "ans": null,
      "step": "placed",
      "refund": "none",
-     "paid": 3000
+     "paid": 3000,
+     "ready_by": null
     },
     {
      "op": "tick60",
@@ -261,7 +288,8 @@
      "ans": null,
      "step": "lapsed",
      "refund": "due",
-     "paid": 3000
+     "paid": 3000,
+     "ready_by": null
     },
     {
      "op": "accepted",
@@ -269,7 +297,8 @@
      "ans": "no",
      "step": "lapsed",
      "refund": "due",
-     "paid": 3000
+     "paid": 3000,
+     "ready_by": null
     },
     {
      "op": "refund",
@@ -277,7 +306,8 @@
      "ans": null,
      "step": "lapsed",
      "refund": "asked",
-     "paid": 3000
+     "paid": 3000,
+     "ready_by": null
     }
    ]
   },
@@ -293,7 +323,8 @@
      "ans": null,
      "step": "placed",
      "refund": "none",
-     "paid": 3000
+     "paid": 3000,
+     "ready_by": null
     },
     {
      "op": "refused",
@@ -301,7 +332,8 @@
      "ans": null,
      "step": "refused",
      "refund": "due",
-     "paid": 3000
+     "paid": 3000,
+     "ready_by": null
     },
     {
      "op": "accepted",
@@ -309,7 +341,8 @@
      "ans": "no",
      "step": "refused",
      "refund": "due",
-     "paid": 3000
+     "paid": 3000,
+     "ready_by": null
     }
    ]
   },
@@ -325,7 +358,8 @@
      "ans": null,
      "step": "placed",
      "refund": "none",
-     "paid": 3000
+     "paid": 3000,
+     "ready_by": null
     },
     {
      "op": "accepted",
@@ -333,7 +367,8 @@
      "ans": null,
      "step": "accepted",
      "refund": "none",
-     "paid": 3000
+     "paid": 3000,
+     "ready_by": 1800003620
     },
     {
      "op": "cancel",
@@ -341,7 +376,8 @@
      "ans": "no",
      "step": "accepted",
      "refund": "none",
-     "paid": 3000
+     "paid": 3000,
+     "ready_by": 1800003620
     },
     {
      "op": "ready",
@@ -349,7 +385,8 @@
      "ans": null,
      "step": "ready",
      "refund": "none",
-     "paid": 3000
+     "paid": 3000,
+     "ready_by": 1800003620
     },
     {
      "op": "on_the_way",
@@ -357,7 +394,8 @@
      "ans": null,
      "step": "on_the_way",
      "refund": "none",
-     "paid": 3000
+     "paid": 3000,
+     "ready_by": 1800003620
     },
     {
      "op": "failed",
@@ -365,7 +403,8 @@
      "ans": null,
      "step": "failed",
      "refund": "due",
-     "paid": 3000
+     "paid": 3000,
+     "ready_by": 1800003620
     },
     {
      "op": "refund",
@@ -373,7 +412,8 @@
      "ans": null,
      "step": "failed",
      "refund": "asked",
-     "paid": 3000
+     "paid": 3000,
+     "ready_by": 1800003620
     },
     {
      "op": "refund_yes",
@@ -381,7 +421,8 @@
      "ans": null,
      "step": "failed",
      "refund": "returned",
-     "paid": 3000
+     "paid": 3000,
+     "ready_by": 1800003620
     }
    ]
   },
@@ -397,7 +438,8 @@
      "ans": null,
      "step": "placed",
      "refund": "none",
-     "paid": 3000
+     "paid": 3000,
+     "ready_by": null
     },
     {
      "op": "on_the_way",
@@ -405,7 +447,8 @@
      "ans": "no",
      "step": "placed",
      "refund": "none",
-     "paid": 3000
+     "paid": 3000,
+     "ready_by": null
     },
     {
      "op": "hand",
@@ -413,7 +456,8 @@
      "ans": "no",
      "step": "placed",
      "refund": "none",
-     "paid": 3000
+     "paid": 3000,
+     "ready_by": null
     },
     {
      "op": "accepted",
@@ -421,7 +465,8 @@
      "ans": null,
      "step": "accepted",
      "refund": "none",
-     "paid": 3000
+     "paid": 3000,
+     "ready_by": 1800003640
     },
     {
      "op": "ready",
@@ -429,7 +474,8 @@
      "ans": null,
      "step": "ready",
      "refund": "none",
-     "paid": 3000
+     "paid": 3000,
+     "ready_by": 1800003640
     },
     {
      "op": "on_the_way",
@@ -437,7 +483,8 @@
      "ans": null,
      "step": "on_the_way",
      "refund": "none",
-     "paid": 3000
+     "paid": 3000,
+     "ready_by": 1800003640
     },
     {
      "op": "hand",
@@ -445,7 +492,8 @@
      "ans": "no_code",
      "step": "on_the_way",
      "refund": "none",
-     "paid": 3000
+     "paid": 3000,
+     "ready_by": 1800003640
     },
     {
      "op": "code",
@@ -453,7 +501,8 @@
      "ans": "code",
      "step": "on_the_way",
      "refund": "none",
-     "paid": 3000
+     "paid": 3000,
+     "ready_by": 1800003640
     },
     {
      "op": "wrong",
@@ -461,7 +510,8 @@
      "ans": "wrong",
      "step": "on_the_way",
      "refund": "none",
-     "paid": 3000
+     "paid": 3000,
+     "ready_by": 1800003640
     },
     {
      "op": "wrong",
@@ -469,7 +519,8 @@
      "ans": "wrong",
      "step": "on_the_way",
      "refund": "none",
-     "paid": 3000
+     "paid": 3000,
+     "ready_by": 1800003640
     },
     {
      "op": "wrong",
@@ -477,7 +528,8 @@
      "ans": "wrong",
      "step": "on_the_way",
      "refund": "none",
-     "paid": 3000
+     "paid": 3000,
+     "ready_by": 1800003640
     },
     {
      "op": "wrong",
@@ -485,7 +537,8 @@
      "ans": "wrong",
      "step": "on_the_way",
      "refund": "none",
-     "paid": 3000
+     "paid": 3000,
+     "ready_by": 1800003640
     },
     {
      "op": "wrong",
@@ -493,7 +546,8 @@
      "ans": "wrong",
      "step": "on_the_way",
      "refund": "none",
-     "paid": 3000
+     "paid": 3000,
+     "ready_by": 1800003640
     },
     {
      "op": "hand",
@@ -501,7 +555,8 @@
      "ans": "locked",
      "step": "on_the_way",
      "refund": "none",
-     "paid": 3000
+     "paid": 3000,
+     "ready_by": 1800003640
     },
     {
      "op": "code",
@@ -509,7 +564,8 @@
      "ans": "code",
      "step": "on_the_way",
      "refund": "none",
-     "paid": 3000
+     "paid": 3000,
+     "ready_by": 1800003640
     },
     {
      "op": "hand",
@@ -517,7 +573,8 @@
      "ans": "ok",
      "step": "received",
      "refund": "none",
-     "paid": 3000
+     "paid": 3000,
+     "ready_by": 1800003640
     }
    ]
   },
@@ -533,7 +590,8 @@
      "ans": null,
      "step": "placed",
      "refund": "none",
-     "paid": 3000
+     "paid": 3000,
+     "ready_by": null
     },
     {
      "op": "pay",
@@ -541,7 +599,8 @@
      "ans": null,
      "step": "placed",
      "refund": "none",
-     "paid": 3000
+     "paid": 3000,
+     "ready_by": null
     },
     {
      "op": "fail",
@@ -549,7 +608,8 @@
      "ans": null,
      "step": "placed",
      "refund": "none",
-     "paid": 3000
+     "paid": 3000,
+     "ready_by": null
     },
     {
      "op": "tick60",
@@ -557,7 +617,106 @@
      "ans": null,
      "step": "lapsed",
      "refund": "due",
-     "paid": 3000
+     "paid": 3000,
+     "ready_by": null
+    }
+   ]
+  },
+  {
+   "way": "delivery",
+   "cash": false,
+   "total": 3000,
+   "at": 1800000000,
+   "moves": [
+    {
+     "op": "time120",
+     "at": 1800000010,
+     "ans": "no",
+     "step": "waiting_payment",
+     "refund": "none",
+     "paid": 0,
+     "ready_by": null
+    },
+    {
+     "op": "pay",
+     "at": 1800000020,
+     "ans": null,
+     "step": "placed",
+     "refund": "none",
+     "paid": 3000,
+     "ready_by": null
+    },
+    {
+     "op": "time120",
+     "at": 1800000030,
+     "ans": "no",
+     "step": "placed",
+     "refund": "none",
+     "paid": 3000,
+     "ready_by": null
+    },
+    {
+     "op": "accepted",
+     "at": 1800000040,
+     "ans": null,
+     "step": "accepted",
+     "refund": "none",
+     "paid": 3000,
+     "ready_by": 1800003640
+    },
+    {
+     "op": "time60",
+     "at": 1800000050,
+     "ans": null,
+     "step": "accepted",
+     "refund": "none",
+     "paid": 3000,
+     "ready_by": 1800003650
+    },
+    {
+     "op": "time7",
+     "at": 1800000060,
+     "ans": "no",
+     "step": "accepted",
+     "refund": "none",
+     "paid": 3000,
+     "ready_by": 1800003650
+    },
+    {
+     "op": "time120",
+     "at": 1800000070,
+     "ans": null,
+     "step": "accepted",
+     "refund": "none",
+     "paid": 3000,
+     "ready_by": 1800007270
+    },
+    {
+     "op": "time15",
+     "at": 1800000080,
+     "ans": "no",
+     "step": "accepted",
+     "refund": "none",
+     "paid": 3000,
+     "ready_by": 1800007270
+    },
+    {
+     "op": "ready",
+     "at": 1800000090,
+     "ans": null,
+     "step": "ready",
+     "refund": "none",
+     "paid": 3000,
+     "ready_by": 1800007270
+    },
+    {
+     "op": "time240",
+     "at": 1800000100,
+     "ans": "no",
+     "step": "ready",
+     "refund": "none",
+     "paid": 3000,
+     "ready_by": 1800007270
     }
    ]
   },
@@ -573,7 +732,8 @@
      "ans": null,
      "step": "placed",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": null
     },
     {
      "op": "accepted",
@@ -581,7 +741,8 @@
      "ans": null,
      "step": "accepted",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": 1800003620
     },
     {
      "op": "ready",
@@ -589,7 +750,8 @@
      "ans": null,
      "step": "ready",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": 1800003620
     },
     {
      "op": "code",
@@ -597,7 +759,8 @@
      "ans": "code",
      "step": "ready",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": 1800003620
     },
     {
      "op": "hand",
@@ -605,7 +768,8 @@
      "ans": "no",
      "step": "ready",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": 1800003620
     },
     {
      "op": "on_the_way",
@@ -613,7 +777,8 @@
      "ans": null,
      "step": "on_the_way",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": 1800003620
     },
     {
      "op": "code",
@@ -621,7 +786,8 @@
      "ans": "code",
      "step": "on_the_way",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": 1800003620
     },
     {
      "op": "hand",
@@ -629,7 +795,8 @@
      "ans": "ok",
      "step": "received",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": 1800003620
     },
     {
      "op": "hand",
@@ -637,7 +804,8 @@
      "ans": "no",
      "step": "received",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": 1800003620
     },
     {
      "op": "cancel",
@@ -645,7 +813,8 @@
      "ans": "no",
      "step": "received",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": 1800003620
     }
    ]
   },
@@ -661,7 +830,8 @@
      "ans": null,
      "step": "placed",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": null
     },
     {
      "op": "pay",
@@ -669,7 +839,8 @@
      "ans": null,
      "step": "placed",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": null
     },
     {
      "op": "accepted",
@@ -677,7 +848,8 @@
      "ans": null,
      "step": "accepted",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": 1800003630
     },
     {
      "op": "cancel",
@@ -685,7 +857,8 @@
      "ans": "no",
      "step": "accepted",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": 1800003630
     }
    ]
   },
@@ -701,7 +874,8 @@
      "ans": null,
      "step": "placed",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": null
     },
     {
      "op": "cancel",
@@ -709,7 +883,8 @@
      "ans": null,
      "step": "cancelled",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": null
     },
     {
      "op": "refund",
@@ -717,7 +892,8 @@
      "ans": "no",
      "step": "cancelled",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": null
     },
     {
      "op": "refund_no",
@@ -725,7 +901,8 @@
      "ans": null,
      "step": "cancelled",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": null
     },
     {
      "op": "refund",
@@ -733,7 +910,8 @@
      "ans": "no",
      "step": "cancelled",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": null
     },
     {
      "op": "refund_yes",
@@ -741,7 +919,8 @@
      "ans": null,
      "step": "cancelled",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": null
     },
     {
      "op": "refund",
@@ -749,7 +928,8 @@
      "ans": "no",
      "step": "cancelled",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": null
     }
    ]
   },
@@ -765,7 +945,8 @@
      "ans": null,
      "step": "cancelled",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": null
     },
     {
      "op": "pay",
@@ -773,7 +954,8 @@
      "ans": null,
      "step": "cancelled",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": null
     },
     {
      "op": "refund",
@@ -781,7 +963,8 @@
      "ans": "no",
      "step": "cancelled",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": null
     },
     {
      "op": "refund_yes",
@@ -789,7 +972,8 @@
      "ans": null,
      "step": "cancelled",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": null
     }
    ]
   },
@@ -805,7 +989,8 @@
      "ans": null,
      "step": "placed",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": null
     },
     {
      "op": "tick59",
@@ -813,7 +998,8 @@
      "ans": null,
      "step": "placed",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": null
     },
     {
      "op": "tick60",
@@ -821,7 +1007,8 @@
      "ans": null,
      "step": "lapsed",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": null
     },
     {
      "op": "accepted",
@@ -829,7 +1016,8 @@
      "ans": "no",
      "step": "lapsed",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": null
     },
     {
      "op": "refund",
@@ -837,7 +1025,8 @@
      "ans": "no",
      "step": "lapsed",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": null
     }
    ]
   },
@@ -853,7 +1042,8 @@
      "ans": null,
      "step": "placed",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": null
     },
     {
      "op": "refused",
@@ -861,7 +1051,8 @@
      "ans": null,
      "step": "refused",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": null
     },
     {
      "op": "accepted",
@@ -869,7 +1060,8 @@
      "ans": "no",
      "step": "refused",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": null
     }
    ]
   },
@@ -885,7 +1077,8 @@
      "ans": null,
      "step": "placed",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": null
     },
     {
      "op": "accepted",
@@ -893,7 +1086,8 @@
      "ans": null,
      "step": "accepted",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": 1800003620
     },
     {
      "op": "cancel",
@@ -901,7 +1095,8 @@
      "ans": "no",
      "step": "accepted",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": 1800003620
     },
     {
      "op": "ready",
@@ -909,7 +1104,8 @@
      "ans": null,
      "step": "ready",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": 1800003620
     },
     {
      "op": "on_the_way",
@@ -917,7 +1113,8 @@
      "ans": null,
      "step": "on_the_way",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": 1800003620
     },
     {
      "op": "failed",
@@ -925,7 +1122,8 @@
      "ans": null,
      "step": "failed",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": 1800003620
     },
     {
      "op": "refund",
@@ -933,7 +1131,8 @@
      "ans": "no",
      "step": "failed",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": 1800003620
     },
     {
      "op": "refund_yes",
@@ -941,7 +1140,8 @@
      "ans": null,
      "step": "failed",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": 1800003620
     }
    ]
   },
@@ -957,7 +1157,8 @@
      "ans": null,
      "step": "placed",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": null
     },
     {
      "op": "on_the_way",
@@ -965,7 +1166,8 @@
      "ans": "no",
      "step": "placed",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": null
     },
     {
      "op": "hand",
@@ -973,7 +1175,8 @@
      "ans": "no",
      "step": "placed",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": null
     },
     {
      "op": "accepted",
@@ -981,7 +1184,8 @@
      "ans": null,
      "step": "accepted",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": 1800003640
     },
     {
      "op": "ready",
@@ -989,7 +1193,8 @@
      "ans": null,
      "step": "ready",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": 1800003640
     },
     {
      "op": "on_the_way",
@@ -997,7 +1202,8 @@
      "ans": null,
      "step": "on_the_way",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": 1800003640
     },
     {
      "op": "hand",
@@ -1005,7 +1211,8 @@
      "ans": "no_code",
      "step": "on_the_way",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": 1800003640
     },
     {
      "op": "code",
@@ -1013,7 +1220,8 @@
      "ans": "code",
      "step": "on_the_way",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": 1800003640
     },
     {
      "op": "wrong",
@@ -1021,7 +1229,8 @@
      "ans": "wrong",
      "step": "on_the_way",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": 1800003640
     },
     {
      "op": "wrong",
@@ -1029,7 +1238,8 @@
      "ans": "wrong",
      "step": "on_the_way",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": 1800003640
     },
     {
      "op": "wrong",
@@ -1037,7 +1247,8 @@
      "ans": "wrong",
      "step": "on_the_way",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": 1800003640
     },
     {
      "op": "wrong",
@@ -1045,7 +1256,8 @@
      "ans": "wrong",
      "step": "on_the_way",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": 1800003640
     },
     {
      "op": "wrong",
@@ -1053,7 +1265,8 @@
      "ans": "wrong",
      "step": "on_the_way",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": 1800003640
     },
     {
      "op": "hand",
@@ -1061,7 +1274,8 @@
      "ans": "locked",
      "step": "on_the_way",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": 1800003640
     },
     {
      "op": "code",
@@ -1069,7 +1283,8 @@
      "ans": "code",
      "step": "on_the_way",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": 1800003640
     },
     {
      "op": "hand",
@@ -1077,7 +1292,8 @@
      "ans": "ok",
      "step": "received",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": 1800003640
     }
    ]
   },
@@ -1093,7 +1309,8 @@
      "ans": null,
      "step": "placed",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": null
     },
     {
      "op": "pay",
@@ -1101,7 +1318,8 @@
      "ans": null,
      "step": "placed",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": null
     },
     {
      "op": "fail",
@@ -1109,7 +1327,8 @@
      "ans": null,
      "step": "placed",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": null
     },
     {
      "op": "tick60",
@@ -1117,7 +1336,106 @@
      "ans": null,
      "step": "lapsed",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": null
+    }
+   ]
+  },
+  {
+   "way": "delivery",
+   "cash": true,
+   "total": 3000,
+   "at": 1800000000,
+   "moves": [
+    {
+     "op": "time120",
+     "at": 1800000010,
+     "ans": "no",
+     "step": "placed",
+     "refund": "none",
+     "paid": 0,
+     "ready_by": null
+    },
+    {
+     "op": "pay",
+     "at": 1800000020,
+     "ans": null,
+     "step": "placed",
+     "refund": "none",
+     "paid": 0,
+     "ready_by": null
+    },
+    {
+     "op": "time120",
+     "at": 1800000030,
+     "ans": "no",
+     "step": "placed",
+     "refund": "none",
+     "paid": 0,
+     "ready_by": null
+    },
+    {
+     "op": "accepted",
+     "at": 1800000040,
+     "ans": null,
+     "step": "accepted",
+     "refund": "none",
+     "paid": 0,
+     "ready_by": 1800003640
+    },
+    {
+     "op": "time60",
+     "at": 1800000050,
+     "ans": null,
+     "step": "accepted",
+     "refund": "none",
+     "paid": 0,
+     "ready_by": 1800003650
+    },
+    {
+     "op": "time7",
+     "at": 1800000060,
+     "ans": "no",
+     "step": "accepted",
+     "refund": "none",
+     "paid": 0,
+     "ready_by": 1800003650
+    },
+    {
+     "op": "time120",
+     "at": 1800000070,
+     "ans": null,
+     "step": "accepted",
+     "refund": "none",
+     "paid": 0,
+     "ready_by": 1800007270
+    },
+    {
+     "op": "time15",
+     "at": 1800000080,
+     "ans": "no",
+     "step": "accepted",
+     "refund": "none",
+     "paid": 0,
+     "ready_by": 1800007270
+    },
+    {
+     "op": "ready",
+     "at": 1800000090,
+     "ans": null,
+     "step": "ready",
+     "refund": "none",
+     "paid": 0,
+     "ready_by": 1800007270
+    },
+    {
+     "op": "time240",
+     "at": 1800000100,
+     "ans": "no",
+     "step": "ready",
+     "refund": "none",
+     "paid": 0,
+     "ready_by": 1800007270
     }
    ]
   },
@@ -1133,7 +1451,8 @@
      "ans": null,
      "step": "placed",
      "refund": "none",
-     "paid": 2500
+     "paid": 2500,
+     "ready_by": null
     },
     {
      "op": "accepted",
@@ -1141,7 +1460,8 @@
      "ans": null,
      "step": "accepted",
      "refund": "none",
-     "paid": 2500
+     "paid": 2500,
+     "ready_by": 1800003620
     },
     {
      "op": "ready",
@@ -1149,7 +1469,8 @@
      "ans": null,
      "step": "ready",
      "refund": "none",
-     "paid": 2500
+     "paid": 2500,
+     "ready_by": 1800003620
     },
     {
      "op": "code",
@@ -1157,7 +1478,8 @@
      "ans": "code",
      "step": "ready",
      "refund": "none",
-     "paid": 2500
+     "paid": 2500,
+     "ready_by": 1800003620
     },
     {
      "op": "hand",
@@ -1165,7 +1487,8 @@
      "ans": "ok",
      "step": "received",
      "refund": "none",
-     "paid": 2500
+     "paid": 2500,
+     "ready_by": 1800003620
     },
     {
      "op": "on_the_way",
@@ -1173,7 +1496,8 @@
      "ans": "no",
      "step": "received",
      "refund": "none",
-     "paid": 2500
+     "paid": 2500,
+     "ready_by": 1800003620
     },
     {
      "op": "code",
@@ -1181,7 +1505,8 @@
      "ans": "no",
      "step": "received",
      "refund": "none",
-     "paid": 2500
+     "paid": 2500,
+     "ready_by": 1800003620
     },
     {
      "op": "hand",
@@ -1189,7 +1514,8 @@
      "ans": "no",
      "step": "received",
      "refund": "none",
-     "paid": 2500
+     "paid": 2500,
+     "ready_by": 1800003620
     },
     {
      "op": "hand",
@@ -1197,7 +1523,8 @@
      "ans": "no",
      "step": "received",
      "refund": "none",
-     "paid": 2500
+     "paid": 2500,
+     "ready_by": 1800003620
     },
     {
      "op": "cancel",
@@ -1205,7 +1532,8 @@
      "ans": "no",
      "step": "received",
      "refund": "none",
-     "paid": 2500
+     "paid": 2500,
+     "ready_by": 1800003620
     }
    ]
   },
@@ -1221,7 +1549,8 @@
      "ans": null,
      "step": "payment_failed",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": null
     },
     {
      "op": "pay",
@@ -1229,7 +1558,8 @@
      "ans": null,
      "step": "payment_failed",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": null
     },
     {
      "op": "accepted",
@@ -1237,7 +1567,8 @@
      "ans": "no",
      "step": "payment_failed",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": null
     },
     {
      "op": "cancel",
@@ -1245,7 +1576,8 @@
      "ans": "no",
      "step": "payment_failed",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": null
     }
    ]
   },
@@ -1261,7 +1593,8 @@
      "ans": null,
      "step": "placed",
      "refund": "none",
-     "paid": 2500
+     "paid": 2500,
+     "ready_by": null
     },
     {
      "op": "cancel",
@@ -1269,7 +1602,8 @@
      "ans": null,
      "step": "cancelled",
      "refund": "due",
-     "paid": 2500
+     "paid": 2500,
+     "ready_by": null
     },
     {
      "op": "refund",
@@ -1277,7 +1611,8 @@
      "ans": null,
      "step": "cancelled",
      "refund": "asked",
-     "paid": 2500
+     "paid": 2500,
+     "ready_by": null
     },
     {
      "op": "refund_no",
@@ -1285,7 +1620,8 @@
      "ans": null,
      "step": "cancelled",
      "refund": "due",
-     "paid": 2500
+     "paid": 2500,
+     "ready_by": null
     },
     {
      "op": "refund",
@@ -1293,7 +1629,8 @@
      "ans": null,
      "step": "cancelled",
      "refund": "asked",
-     "paid": 2500
+     "paid": 2500,
+     "ready_by": null
     },
     {
      "op": "refund_yes",
@@ -1301,7 +1638,8 @@
      "ans": null,
      "step": "cancelled",
      "refund": "returned",
-     "paid": 2500
+     "paid": 2500,
+     "ready_by": null
     },
     {
      "op": "refund",
@@ -1309,7 +1647,8 @@
      "ans": "no",
      "step": "cancelled",
      "refund": "returned",
-     "paid": 2500
+     "paid": 2500,
+     "ready_by": null
     }
    ]
   },
@@ -1325,7 +1664,8 @@
      "ans": null,
      "step": "cancelled",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": null
     },
     {
      "op": "pay",
@@ -1333,7 +1673,8 @@
      "ans": null,
      "step": "cancelled",
      "refund": "due",
-     "paid": 2500
+     "paid": 2500,
+     "ready_by": null
     },
     {
      "op": "refund",
@@ -1341,7 +1682,8 @@
      "ans": null,
      "step": "cancelled",
      "refund": "asked",
-     "paid": 2500
+     "paid": 2500,
+     "ready_by": null
     },
     {
      "op": "refund_yes",
@@ -1349,7 +1691,8 @@
      "ans": null,
      "step": "cancelled",
      "refund": "returned",
-     "paid": 2500
+     "paid": 2500,
+     "ready_by": null
     }
    ]
   },
@@ -1365,7 +1708,8 @@
      "ans": null,
      "step": "placed",
      "refund": "none",
-     "paid": 2500
+     "paid": 2500,
+     "ready_by": null
     },
     {
      "op": "tick59",
@@ -1373,7 +1717,8 @@
      "ans": null,
      "step": "placed",
      "refund": "none",
-     "paid": 2500
+     "paid": 2500,
+     "ready_by": null
     },
     {
      "op": "tick60",
@@ -1381,7 +1726,8 @@
      "ans": null,
      "step": "lapsed",
      "refund": "due",
-     "paid": 2500
+     "paid": 2500,
+     "ready_by": null
     },
     {
      "op": "accepted",
@@ -1389,7 +1735,8 @@
      "ans": "no",
      "step": "lapsed",
      "refund": "due",
-     "paid": 2500
+     "paid": 2500,
+     "ready_by": null
     },
     {
      "op": "refund",
@@ -1397,7 +1744,8 @@
      "ans": null,
      "step": "lapsed",
      "refund": "asked",
-     "paid": 2500
+     "paid": 2500,
+     "ready_by": null
     }
    ]
   },
@@ -1413,7 +1761,8 @@
      "ans": null,
      "step": "placed",
      "refund": "none",
-     "paid": 2500
+     "paid": 2500,
+     "ready_by": null
     },
     {
      "op": "refused",
@@ -1421,7 +1770,8 @@
      "ans": null,
      "step": "refused",
      "refund": "due",
-     "paid": 2500
+     "paid": 2500,
+     "ready_by": null
     },
     {
      "op": "accepted",
@@ -1429,7 +1779,8 @@
      "ans": "no",
      "step": "refused",
      "refund": "due",
-     "paid": 2500
+     "paid": 2500,
+     "ready_by": null
     }
    ]
   },
@@ -1445,7 +1796,8 @@
      "ans": null,
      "step": "placed",
      "refund": "none",
-     "paid": 2500
+     "paid": 2500,
+     "ready_by": null
     },
     {
      "op": "accepted",
@@ -1453,7 +1805,8 @@
      "ans": null,
      "step": "accepted",
      "refund": "none",
-     "paid": 2500
+     "paid": 2500,
+     "ready_by": 1800003620
     },
     {
      "op": "cancel",
@@ -1461,7 +1814,8 @@
      "ans": "no",
      "step": "accepted",
      "refund": "none",
-     "paid": 2500
+     "paid": 2500,
+     "ready_by": 1800003620
     },
     {
      "op": "ready",
@@ -1469,7 +1823,8 @@
      "ans": null,
      "step": "ready",
      "refund": "none",
-     "paid": 2500
+     "paid": 2500,
+     "ready_by": 1800003620
     },
     {
      "op": "on_the_way",
@@ -1477,7 +1832,8 @@
      "ans": "no",
      "step": "ready",
      "refund": "none",
-     "paid": 2500
+     "paid": 2500,
+     "ready_by": 1800003620
     },
     {
      "op": "failed",
@@ -1485,7 +1841,8 @@
      "ans": null,
      "step": "failed",
      "refund": "due",
-     "paid": 2500
+     "paid": 2500,
+     "ready_by": 1800003620
     },
     {
      "op": "refund",
@@ -1493,7 +1850,8 @@
      "ans": null,
      "step": "failed",
      "refund": "asked",
-     "paid": 2500
+     "paid": 2500,
+     "ready_by": 1800003620
     },
     {
      "op": "refund_yes",
@@ -1501,7 +1859,8 @@
      "ans": null,
      "step": "failed",
      "refund": "returned",
-     "paid": 2500
+     "paid": 2500,
+     "ready_by": 1800003620
     }
    ]
   },
@@ -1517,7 +1876,8 @@
      "ans": null,
      "step": "placed",
      "refund": "none",
-     "paid": 2500
+     "paid": 2500,
+     "ready_by": null
     },
     {
      "op": "on_the_way",
@@ -1525,7 +1885,8 @@
      "ans": "no",
      "step": "placed",
      "refund": "none",
-     "paid": 2500
+     "paid": 2500,
+     "ready_by": null
     },
     {
      "op": "hand",
@@ -1533,7 +1894,8 @@
      "ans": "no",
      "step": "placed",
      "refund": "none",
-     "paid": 2500
+     "paid": 2500,
+     "ready_by": null
     },
     {
      "op": "accepted",
@@ -1541,7 +1903,8 @@
      "ans": null,
      "step": "accepted",
      "refund": "none",
-     "paid": 2500
+     "paid": 2500,
+     "ready_by": 1800003640
     },
     {
      "op": "ready",
@@ -1549,7 +1912,8 @@
      "ans": null,
      "step": "ready",
      "refund": "none",
-     "paid": 2500
+     "paid": 2500,
+     "ready_by": 1800003640
     },
     {
      "op": "on_the_way",
@@ -1557,7 +1921,8 @@
      "ans": "no",
      "step": "ready",
      "refund": "none",
-     "paid": 2500
+     "paid": 2500,
+     "ready_by": 1800003640
     },
     {
      "op": "hand",
@@ -1565,7 +1930,8 @@
      "ans": "no_code",
      "step": "ready",
      "refund": "none",
-     "paid": 2500
+     "paid": 2500,
+     "ready_by": 1800003640
     },
     {
      "op": "code",
@@ -1573,7 +1939,8 @@
      "ans": "code",
      "step": "ready",
      "refund": "none",
-     "paid": 2500
+     "paid": 2500,
+     "ready_by": 1800003640
     },
     {
      "op": "wrong",
@@ -1581,7 +1948,8 @@
      "ans": "wrong",
      "step": "ready",
      "refund": "none",
-     "paid": 2500
+     "paid": 2500,
+     "ready_by": 1800003640
     },
     {
      "op": "wrong",
@@ -1589,7 +1957,8 @@
      "ans": "wrong",
      "step": "ready",
      "refund": "none",
-     "paid": 2500
+     "paid": 2500,
+     "ready_by": 1800003640
     },
     {
      "op": "wrong",
@@ -1597,7 +1966,8 @@
      "ans": "wrong",
      "step": "ready",
      "refund": "none",
-     "paid": 2500
+     "paid": 2500,
+     "ready_by": 1800003640
     },
     {
      "op": "wrong",
@@ -1605,7 +1975,8 @@
      "ans": "wrong",
      "step": "ready",
      "refund": "none",
-     "paid": 2500
+     "paid": 2500,
+     "ready_by": 1800003640
     },
     {
      "op": "wrong",
@@ -1613,7 +1984,8 @@
      "ans": "wrong",
      "step": "ready",
      "refund": "none",
-     "paid": 2500
+     "paid": 2500,
+     "ready_by": 1800003640
     },
     {
      "op": "hand",
@@ -1621,7 +1993,8 @@
      "ans": "locked",
      "step": "ready",
      "refund": "none",
-     "paid": 2500
+     "paid": 2500,
+     "ready_by": 1800003640
     },
     {
      "op": "code",
@@ -1629,7 +2002,8 @@
      "ans": "code",
      "step": "ready",
      "refund": "none",
-     "paid": 2500
+     "paid": 2500,
+     "ready_by": 1800003640
     },
     {
      "op": "hand",
@@ -1637,7 +2011,8 @@
      "ans": "ok",
      "step": "received",
      "refund": "none",
-     "paid": 2500
+     "paid": 2500,
+     "ready_by": 1800003640
     }
    ]
   },
@@ -1653,7 +2028,8 @@
      "ans": null,
      "step": "placed",
      "refund": "none",
-     "paid": 2500
+     "paid": 2500,
+     "ready_by": null
     },
     {
      "op": "pay",
@@ -1661,7 +2037,8 @@
      "ans": null,
      "step": "placed",
      "refund": "none",
-     "paid": 2500
+     "paid": 2500,
+     "ready_by": null
     },
     {
      "op": "fail",
@@ -1669,7 +2046,8 @@
      "ans": null,
      "step": "placed",
      "refund": "none",
-     "paid": 2500
+     "paid": 2500,
+     "ready_by": null
     },
     {
      "op": "tick60",
@@ -1677,7 +2055,106 @@
      "ans": null,
      "step": "lapsed",
      "refund": "due",
-     "paid": 2500
+     "paid": 2500,
+     "ready_by": null
+    }
+   ]
+  },
+  {
+   "way": "pickup",
+   "cash": false,
+   "total": 2500,
+   "at": 1800000000,
+   "moves": [
+    {
+     "op": "time120",
+     "at": 1800000010,
+     "ans": "no",
+     "step": "waiting_payment",
+     "refund": "none",
+     "paid": 0,
+     "ready_by": null
+    },
+    {
+     "op": "pay",
+     "at": 1800000020,
+     "ans": null,
+     "step": "placed",
+     "refund": "none",
+     "paid": 2500,
+     "ready_by": null
+    },
+    {
+     "op": "time120",
+     "at": 1800000030,
+     "ans": "no",
+     "step": "placed",
+     "refund": "none",
+     "paid": 2500,
+     "ready_by": null
+    },
+    {
+     "op": "accepted",
+     "at": 1800000040,
+     "ans": null,
+     "step": "accepted",
+     "refund": "none",
+     "paid": 2500,
+     "ready_by": 1800003640
+    },
+    {
+     "op": "time60",
+     "at": 1800000050,
+     "ans": null,
+     "step": "accepted",
+     "refund": "none",
+     "paid": 2500,
+     "ready_by": 1800003650
+    },
+    {
+     "op": "time7",
+     "at": 1800000060,
+     "ans": "no",
+     "step": "accepted",
+     "refund": "none",
+     "paid": 2500,
+     "ready_by": 1800003650
+    },
+    {
+     "op": "time120",
+     "at": 1800000070,
+     "ans": null,
+     "step": "accepted",
+     "refund": "none",
+     "paid": 2500,
+     "ready_by": 1800007270
+    },
+    {
+     "op": "time15",
+     "at": 1800000080,
+     "ans": "no",
+     "step": "accepted",
+     "refund": "none",
+     "paid": 2500,
+     "ready_by": 1800007270
+    },
+    {
+     "op": "ready",
+     "at": 1800000090,
+     "ans": null,
+     "step": "ready",
+     "refund": "none",
+     "paid": 2500,
+     "ready_by": 1800007270
+    },
+    {
+     "op": "time240",
+     "at": 1800000100,
+     "ans": "no",
+     "step": "ready",
+     "refund": "none",
+     "paid": 2500,
+     "ready_by": 1800007270
     }
    ]
   },
@@ -1693,7 +2170,8 @@
      "ans": null,
      "step": "placed",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": null
     },
     {
      "op": "accepted",
@@ -1701,7 +2179,8 @@
      "ans": null,
      "step": "accepted",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": 1800003620
     },
     {
      "op": "ready",
@@ -1709,7 +2188,8 @@
      "ans": null,
      "step": "ready",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": 1800003620
     },
     {
      "op": "code",
@@ -1717,7 +2197,8 @@
      "ans": "code",
      "step": "ready",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": 1800003620
     },
     {
      "op": "hand",
@@ -1725,7 +2206,8 @@
      "ans": "ok",
      "step": "received",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": 1800003620
     },
     {
      "op": "on_the_way",
@@ -1733,7 +2215,8 @@
      "ans": "no",
      "step": "received",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": 1800003620
     },
     {
      "op": "code",
@@ -1741,7 +2224,8 @@
      "ans": "no",
      "step": "received",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": 1800003620
     },
     {
      "op": "hand",
@@ -1749,7 +2233,8 @@
      "ans": "no",
      "step": "received",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": 1800003620
     },
     {
      "op": "hand",
@@ -1757,7 +2242,8 @@
      "ans": "no",
      "step": "received",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": 1800003620
     },
     {
      "op": "cancel",
@@ -1765,7 +2251,8 @@
      "ans": "no",
      "step": "received",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": 1800003620
     }
    ]
   },
@@ -1781,7 +2268,8 @@
      "ans": null,
      "step": "placed",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": null
     },
     {
      "op": "pay",
@@ -1789,7 +2277,8 @@
      "ans": null,
      "step": "placed",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": null
     },
     {
      "op": "accepted",
@@ -1797,7 +2286,8 @@
      "ans": null,
      "step": "accepted",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": 1800003630
     },
     {
      "op": "cancel",
@@ -1805,7 +2295,8 @@
      "ans": "no",
      "step": "accepted",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": 1800003630
     }
    ]
   },
@@ -1821,7 +2312,8 @@
      "ans": null,
      "step": "placed",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": null
     },
     {
      "op": "cancel",
@@ -1829,7 +2321,8 @@
      "ans": null,
      "step": "cancelled",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": null
     },
     {
      "op": "refund",
@@ -1837,7 +2330,8 @@
      "ans": "no",
      "step": "cancelled",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": null
     },
     {
      "op": "refund_no",
@@ -1845,7 +2339,8 @@
      "ans": null,
      "step": "cancelled",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": null
     },
     {
      "op": "refund",
@@ -1853,7 +2348,8 @@
      "ans": "no",
      "step": "cancelled",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": null
     },
     {
      "op": "refund_yes",
@@ -1861,7 +2357,8 @@
      "ans": null,
      "step": "cancelled",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": null
     },
     {
      "op": "refund",
@@ -1869,7 +2366,8 @@
      "ans": "no",
      "step": "cancelled",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": null
     }
    ]
   },
@@ -1885,7 +2383,8 @@
      "ans": null,
      "step": "cancelled",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": null
     },
     {
      "op": "pay",
@@ -1893,7 +2392,8 @@
      "ans": null,
      "step": "cancelled",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": null
     },
     {
      "op": "refund",
@@ -1901,7 +2401,8 @@
      "ans": "no",
      "step": "cancelled",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": null
     },
     {
      "op": "refund_yes",
@@ -1909,7 +2410,8 @@
      "ans": null,
      "step": "cancelled",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": null
     }
    ]
   },
@@ -1925,7 +2427,8 @@
      "ans": null,
      "step": "placed",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": null
     },
     {
      "op": "tick59",
@@ -1933,7 +2436,8 @@
      "ans": null,
      "step": "placed",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": null
     },
     {
      "op": "tick60",
@@ -1941,7 +2445,8 @@
      "ans": null,
      "step": "lapsed",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": null
     },
     {
      "op": "accepted",
@@ -1949,7 +2454,8 @@
      "ans": "no",
      "step": "lapsed",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": null
     },
     {
      "op": "refund",
@@ -1957,7 +2463,8 @@
      "ans": "no",
      "step": "lapsed",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": null
     }
    ]
   },
@@ -1973,7 +2480,8 @@
      "ans": null,
      "step": "placed",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": null
     },
     {
      "op": "refused",
@@ -1981,7 +2489,8 @@
      "ans": null,
      "step": "refused",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": null
     },
     {
      "op": "accepted",
@@ -1989,7 +2498,8 @@
      "ans": "no",
      "step": "refused",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": null
     }
    ]
   },
@@ -2005,7 +2515,8 @@
      "ans": null,
      "step": "placed",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": null
     },
     {
      "op": "accepted",
@@ -2013,7 +2524,8 @@
      "ans": null,
      "step": "accepted",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": 1800003620
     },
     {
      "op": "cancel",
@@ -2021,7 +2533,8 @@
      "ans": "no",
      "step": "accepted",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": 1800003620
     },
     {
      "op": "ready",
@@ -2029,7 +2542,8 @@
      "ans": null,
      "step": "ready",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": 1800003620
     },
     {
      "op": "on_the_way",
@@ -2037,7 +2551,8 @@
      "ans": "no",
      "step": "ready",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": 1800003620
     },
     {
      "op": "failed",
@@ -2045,7 +2560,8 @@
      "ans": null,
      "step": "failed",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": 1800003620
     },
     {
      "op": "refund",
@@ -2053,7 +2569,8 @@
      "ans": "no",
      "step": "failed",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": 1800003620
     },
     {
      "op": "refund_yes",
@@ -2061,7 +2578,8 @@
      "ans": null,
      "step": "failed",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": 1800003620
     }
    ]
   },
@@ -2077,7 +2595,8 @@
      "ans": null,
      "step": "placed",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": null
     },
     {
      "op": "on_the_way",
@@ -2085,7 +2604,8 @@
      "ans": "no",
      "step": "placed",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": null
     },
     {
      "op": "hand",
@@ -2093,7 +2613,8 @@
      "ans": "no",
      "step": "placed",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": null
     },
     {
      "op": "accepted",
@@ -2101,7 +2622,8 @@
      "ans": null,
      "step": "accepted",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": 1800003640
     },
     {
      "op": "ready",
@@ -2109,7 +2631,8 @@
      "ans": null,
      "step": "ready",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": 1800003640
     },
     {
      "op": "on_the_way",
@@ -2117,7 +2640,8 @@
      "ans": "no",
      "step": "ready",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": 1800003640
     },
     {
      "op": "hand",
@@ -2125,7 +2649,8 @@
      "ans": "no_code",
      "step": "ready",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": 1800003640
     },
     {
      "op": "code",
@@ -2133,7 +2658,8 @@
      "ans": "code",
      "step": "ready",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": 1800003640
     },
     {
      "op": "wrong",
@@ -2141,7 +2667,8 @@
      "ans": "wrong",
      "step": "ready",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": 1800003640
     },
     {
      "op": "wrong",
@@ -2149,7 +2676,8 @@
      "ans": "wrong",
      "step": "ready",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": 1800003640
     },
     {
      "op": "wrong",
@@ -2157,7 +2685,8 @@
      "ans": "wrong",
      "step": "ready",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": 1800003640
     },
     {
      "op": "wrong",
@@ -2165,7 +2694,8 @@
      "ans": "wrong",
      "step": "ready",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": 1800003640
     },
     {
      "op": "wrong",
@@ -2173,7 +2703,8 @@
      "ans": "wrong",
      "step": "ready",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": 1800003640
     },
     {
      "op": "hand",
@@ -2181,7 +2712,8 @@
      "ans": "locked",
      "step": "ready",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": 1800003640
     },
     {
      "op": "code",
@@ -2189,7 +2721,8 @@
      "ans": "code",
      "step": "ready",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": 1800003640
     },
     {
      "op": "hand",
@@ -2197,7 +2730,8 @@
      "ans": "ok",
      "step": "received",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": 1800003640
     }
    ]
   },
@@ -2213,7 +2747,8 @@
      "ans": null,
      "step": "placed",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": null
     },
     {
      "op": "pay",
@@ -2221,7 +2756,8 @@
      "ans": null,
      "step": "placed",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": null
     },
     {
      "op": "fail",
@@ -2229,7 +2765,8 @@
      "ans": null,
      "step": "placed",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": null
     },
     {
      "op": "tick60",
@@ -2237,7 +2774,106 @@
      "ans": null,
      "step": "lapsed",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": null
+    }
+   ]
+  },
+  {
+   "way": "pickup",
+   "cash": true,
+   "total": 2500,
+   "at": 1800000000,
+   "moves": [
+    {
+     "op": "time120",
+     "at": 1800000010,
+     "ans": "no",
+     "step": "placed",
+     "refund": "none",
+     "paid": 0,
+     "ready_by": null
+    },
+    {
+     "op": "pay",
+     "at": 1800000020,
+     "ans": null,
+     "step": "placed",
+     "refund": "none",
+     "paid": 0,
+     "ready_by": null
+    },
+    {
+     "op": "time120",
+     "at": 1800000030,
+     "ans": "no",
+     "step": "placed",
+     "refund": "none",
+     "paid": 0,
+     "ready_by": null
+    },
+    {
+     "op": "accepted",
+     "at": 1800000040,
+     "ans": null,
+     "step": "accepted",
+     "refund": "none",
+     "paid": 0,
+     "ready_by": 1800003640
+    },
+    {
+     "op": "time60",
+     "at": 1800000050,
+     "ans": null,
+     "step": "accepted",
+     "refund": "none",
+     "paid": 0,
+     "ready_by": 1800003650
+    },
+    {
+     "op": "time7",
+     "at": 1800000060,
+     "ans": "no",
+     "step": "accepted",
+     "refund": "none",
+     "paid": 0,
+     "ready_by": 1800003650
+    },
+    {
+     "op": "time120",
+     "at": 1800000070,
+     "ans": null,
+     "step": "accepted",
+     "refund": "none",
+     "paid": 0,
+     "ready_by": 1800007270
+    },
+    {
+     "op": "time15",
+     "at": 1800000080,
+     "ans": "no",
+     "step": "accepted",
+     "refund": "none",
+     "paid": 0,
+     "ready_by": 1800007270
+    },
+    {
+     "op": "ready",
+     "at": 1800000090,
+     "ans": null,
+     "step": "ready",
+     "refund": "none",
+     "paid": 0,
+     "ready_by": 1800007270
+    },
+    {
+     "op": "time240",
+     "at": 1800000100,
+     "ans": "no",
+     "step": "ready",
+     "refund": "none",
+     "paid": 0,
+     "ready_by": 1800007270
     }
    ]
   },
@@ -2253,7 +2889,8 @@
      "ans": null,
      "step": "placed",
      "refund": "none",
-     "paid": 2500
+     "paid": 2500,
+     "ready_by": null
     },
     {
      "op": "accepted",
@@ -2261,7 +2898,8 @@
      "ans": null,
      "step": "accepted",
      "refund": "none",
-     "paid": 2500
+     "paid": 2500,
+     "ready_by": 1800003620
     },
     {
      "op": "ready",
@@ -2269,7 +2907,8 @@
      "ans": null,
      "step": "ready",
      "refund": "none",
-     "paid": 2500
+     "paid": 2500,
+     "ready_by": 1800003620
     },
     {
      "op": "code",
@@ -2277,7 +2916,8 @@
      "ans": "no",
      "step": "ready",
      "refund": "none",
-     "paid": 2500
+     "paid": 2500,
+     "ready_by": 1800003620
     },
     {
      "op": "hand",
@@ -2285,7 +2925,8 @@
      "ans": "no_code",
      "step": "ready",
      "refund": "none",
-     "paid": 2500
+     "paid": 2500,
+     "ready_by": 1800003620
     },
     {
      "op": "on_the_way",
@@ -2293,7 +2934,8 @@
      "ans": "no",
      "step": "ready",
      "refund": "none",
-     "paid": 2500
+     "paid": 2500,
+     "ready_by": 1800003620
     },
     {
      "op": "code",
@@ -2301,7 +2943,8 @@
      "ans": "no",
      "step": "ready",
      "refund": "none",
-     "paid": 2500
+     "paid": 2500,
+     "ready_by": 1800003620
     },
     {
      "op": "hand",
@@ -2309,7 +2952,8 @@
      "ans": "no_code",
      "step": "ready",
      "refund": "none",
-     "paid": 2500
+     "paid": 2500,
+     "ready_by": 1800003620
     },
     {
      "op": "hand",
@@ -2317,7 +2961,8 @@
      "ans": "no_code",
      "step": "ready",
      "refund": "none",
-     "paid": 2500
+     "paid": 2500,
+     "ready_by": 1800003620
     },
     {
      "op": "cancel",
@@ -2325,7 +2970,8 @@
      "ans": "no",
      "step": "ready",
      "refund": "none",
-     "paid": 2500
+     "paid": 2500,
+     "ready_by": 1800003620
     }
    ]
   },
@@ -2341,7 +2987,8 @@
      "ans": null,
      "step": "payment_failed",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": null
     },
     {
      "op": "pay",
@@ -2349,7 +2996,8 @@
      "ans": null,
      "step": "payment_failed",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": null
     },
     {
      "op": "accepted",
@@ -2357,7 +3005,8 @@
      "ans": "no",
      "step": "payment_failed",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": null
     },
     {
      "op": "cancel",
@@ -2365,7 +3014,8 @@
      "ans": "no",
      "step": "payment_failed",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": null
     }
    ]
   },
@@ -2381,7 +3031,8 @@
      "ans": null,
      "step": "placed",
      "refund": "none",
-     "paid": 2500
+     "paid": 2500,
+     "ready_by": null
     },
     {
      "op": "cancel",
@@ -2389,7 +3040,8 @@
      "ans": null,
      "step": "cancelled",
      "refund": "due",
-     "paid": 2500
+     "paid": 2500,
+     "ready_by": null
     },
     {
      "op": "refund",
@@ -2397,7 +3049,8 @@
      "ans": null,
      "step": "cancelled",
      "refund": "asked",
-     "paid": 2500
+     "paid": 2500,
+     "ready_by": null
     },
     {
      "op": "refund_no",
@@ -2405,7 +3058,8 @@
      "ans": null,
      "step": "cancelled",
      "refund": "due",
-     "paid": 2500
+     "paid": 2500,
+     "ready_by": null
     },
     {
      "op": "refund",
@@ -2413,7 +3067,8 @@
      "ans": null,
      "step": "cancelled",
      "refund": "asked",
-     "paid": 2500
+     "paid": 2500,
+     "ready_by": null
     },
     {
      "op": "refund_yes",
@@ -2421,7 +3076,8 @@
      "ans": null,
      "step": "cancelled",
      "refund": "returned",
-     "paid": 2500
+     "paid": 2500,
+     "ready_by": null
     },
     {
      "op": "refund",
@@ -2429,7 +3085,8 @@
      "ans": "no",
      "step": "cancelled",
      "refund": "returned",
-     "paid": 2500
+     "paid": 2500,
+     "ready_by": null
     }
    ]
   },
@@ -2445,7 +3102,8 @@
      "ans": null,
      "step": "cancelled",
      "refund": "none",
-     "paid": 0
+     "paid": 0,
+     "ready_by": null
     },
     {
      "op": "pay",
@@ -2453,7 +3111,8 @@
      "ans": null,
      "step": "cancelled",
      "refund": "due",
-     "paid": 2500
+     "paid": 2500,
+     "ready_by": null
     },
     {
      "op": "refund",
@@ -2461,7 +3120,8 @@
      "ans": null,
      "step": "cancelled",
      "refund": "asked",
-     "paid": 2500
+     "paid": 2500,
+     "ready_by": null
     },
     {
      "op": "refund_yes",
@@ -2469,7 +3129,8 @@
      "ans": null,
      "step": "cancelled",
      "refund": "returned",
-     "paid": 2500
+     "paid": 2500,
+     "ready_by": null
     }
    ]
   },
@@ -2485,7 +3146,8 @@
      "ans": null,
      "step": "placed",
      "refund": "none",
-     "paid": 2500
+     "paid": 2500,
+     "ready_by": null
     },
     {
      "op": "tick59",
@@ -2493,7 +3155,8 @@
      "ans": null,
      "step": "placed",
      "refund": "none",
-     "paid": 2500
+     "paid": 2500,
+     "ready_by": null
     },
     {
      "op": "tick60",
@@ -2501,7 +3164,8 @@
      "ans": null,
      "step": "lapsed",
      "refund": "due",
-     "paid": 2500
+     "paid": 2500,
+     "ready_by": null
     },
     {
      "op": "accepted",
@@ -2509,7 +3173,8 @@
      "ans": "no",
      "step": "lapsed",
      "refund": "due",
-     "paid": 2500
+     "paid": 2500,
+     "ready_by": null
     },
     {
      "op": "refund",
@@ -2517,7 +3182,8 @@
      "ans": null,
      "step": "lapsed",
      "refund": "asked",
-     "paid": 2500
+     "paid": 2500,
+     "ready_by": null
     }
    ]
   },
@@ -2533,7 +3199,8 @@
      "ans": null,
      "step": "placed",
      "refund": "none",
-     "paid": 2500
+     "paid": 2500,
+     "ready_by": null
     },
     {
      "op": "refused",
@@ -2541,7 +3208,8 @@
      "ans": null,
      "step": "refused",
      "refund": "due",
-     "paid": 2500
+     "paid": 2500,
+     "ready_by": null
     },
     {
      "op": "accepted",
@@ -2549,7 +3217,8 @@
      "ans": "no",
      "step": "refused",
      "refund": "due",
-     "paid": 2500
+     "paid": 2500,
+     "ready_by": null
     }
    ]
   },
@@ -2565,7 +3234,8 @@
      "ans": null,
      "step": "placed",
      "refund": "none",
-     "paid": 2500
+     "paid": 2500,
+     "ready_by": null
     },
     {
      "op": "accepted",
@@ -2573,7 +3243,8 @@
      "ans": null,
      "step": "accepted",
      "refund": "none",
-     "paid": 2500
+     "paid": 2500,
+     "ready_by": 1800003620
     },
     {
      "op": "cancel",
@@ -2581,7 +3252,8 @@
      "ans": "no",
      "step": "accepted",
      "refund": "none",
-     "paid": 2500
+     "paid": 2500,
+     "ready_by": 1800003620
     },
     {
      "op": "ready",
@@ -2589,7 +3261,8 @@
      "ans": null,
      "step": "ready",
      "refund": "none",
-     "paid": 2500
+     "paid": 2500,
+     "ready_by": 1800003620
     },
     {
      "op": "on_the_way",
@@ -2597,7 +3270,8 @@
      "ans": "no",
      "step": "ready",
      "refund": "none",
-     "paid": 2500
+     "paid": 2500,
+     "ready_by": 1800003620
     },
     {
      "op": "failed",
@@ -2605,7 +3279,8 @@
      "ans": null,
      "step": "failed",
      "refund": "due",
-     "paid": 2500
+     "paid": 2500,
+     "ready_by": 1800003620
     },
     {
      "op": "refund",
@@ -2613,7 +3288,8 @@
      "ans": null,
      "step": "failed",
      "refund": "asked",
-     "paid": 2500
+     "paid": 2500,
+     "ready_by": 1800003620
     },
     {
      "op": "refund_yes",
@@ -2621,7 +3297,8 @@
      "ans": null,
      "step": "failed",
      "refund": "returned",
-     "paid": 2500
+     "paid": 2500,
+     "ready_by": 1800003620
     }
    ]
   },
@@ -2637,7 +3314,8 @@
      "ans": null,
      "step": "placed",
      "refund": "none",
-     "paid": 2500
+     "paid": 2500,
+     "ready_by": null
     },
     {
      "op": "on_the_way",
@@ -2645,7 +3323,8 @@
      "ans": "no",
      "step": "placed",
      "refund": "none",
-     "paid": 2500
+     "paid": 2500,
+     "ready_by": null
     },
     {
      "op": "hand",
@@ -2653,7 +3332,8 @@
      "ans": "no",
      "step": "placed",
      "refund": "none",
-     "paid": 2500
+     "paid": 2500,
+     "ready_by": null
     },
     {
      "op": "accepted",
@@ -2661,7 +3341,8 @@
      "ans": null,
      "step": "accepted",
      "refund": "none",
-     "paid": 2500
+     "paid": 2500,
+     "ready_by": 1800003640
     },
     {
      "op": "ready",
@@ -2669,7 +3350,8 @@
      "ans": null,
      "step": "ready",
      "refund": "none",
-     "paid": 2500
+     "paid": 2500,
+     "ready_by": 1800003640
     },
     {
      "op": "on_the_way",
@@ -2677,7 +3359,8 @@
      "ans": "no",
      "step": "ready",
      "refund": "none",
-     "paid": 2500
+     "paid": 2500,
+     "ready_by": 1800003640
     },
     {
      "op": "hand",
@@ -2685,7 +3368,8 @@
      "ans": "no_code",
      "step": "ready",
      "refund": "none",
-     "paid": 2500
+     "paid": 2500,
+     "ready_by": 1800003640
     },
     {
      "op": "code",
@@ -2693,7 +3377,8 @@
      "ans": "no",
      "step": "ready",
      "refund": "none",
-     "paid": 2500
+     "paid": 2500,
+     "ready_by": 1800003640
     },
     {
      "op": "wrong",
@@ -2701,7 +3386,8 @@
      "ans": "no_code",
      "step": "ready",
      "refund": "none",
-     "paid": 2500
+     "paid": 2500,
+     "ready_by": 1800003640
     },
     {
      "op": "wrong",
@@ -2709,7 +3395,8 @@
      "ans": "no_code",
      "step": "ready",
      "refund": "none",
-     "paid": 2500
+     "paid": 2500,
+     "ready_by": 1800003640
     },
     {
      "op": "wrong",
@@ -2717,7 +3404,8 @@
      "ans": "no_code",
      "step": "ready",
      "refund": "none",
-     "paid": 2500
+     "paid": 2500,
+     "ready_by": 1800003640
     },
     {
      "op": "wrong",
@@ -2725,7 +3413,8 @@
      "ans": "no_code",
      "step": "ready",
      "refund": "none",
-     "paid": 2500
+     "paid": 2500,
+     "ready_by": 1800003640
     },
     {
      "op": "wrong",
@@ -2733,7 +3422,8 @@
      "ans": "no_code",
      "step": "ready",
      "refund": "none",
-     "paid": 2500
+     "paid": 2500,
+     "ready_by": 1800003640
     },
     {
      "op": "hand",
@@ -2741,7 +3431,8 @@
      "ans": "no_code",
      "step": "ready",
      "refund": "none",
-     "paid": 2500
+     "paid": 2500,
+     "ready_by": 1800003640
     },
     {
      "op": "code",
@@ -2749,7 +3440,8 @@
      "ans": "no",
      "step": "ready",
      "refund": "none",
-     "paid": 2500
+     "paid": 2500,
+     "ready_by": 1800003640
     },
     {
      "op": "hand",
@@ -2757,7 +3449,8 @@
      "ans": "no_code",
      "step": "ready",
      "refund": "none",
-     "paid": 2500
+     "paid": 2500,
+     "ready_by": 1800003640
     }
    ]
   },
@@ -2773,7 +3466,8 @@
      "ans": null,
      "step": "placed",
      "refund": "none",
-     "paid": 2500
+     "paid": 2500,
+     "ready_by": null
     },
     {
      "op": "pay",
@@ -2781,7 +3475,8 @@
      "ans": null,
      "step": "placed",
      "refund": "none",
-     "paid": 2500
+     "paid": 2500,
+     "ready_by": null
     },
     {
      "op": "fail",
@@ -2789,7 +3484,8 @@
      "ans": null,
      "step": "placed",
      "refund": "none",
-     "paid": 2500
+     "paid": 2500,
+     "ready_by": null
     },
     {
      "op": "tick60",
@@ -2797,7 +3493,106 @@
      "ans": null,
      "step": "lapsed",
      "refund": "due",
-     "paid": 2500
+     "paid": 2500,
+     "ready_by": null
+    }
+   ]
+  },
+  {
+   "way": "online",
+   "cash": false,
+   "total": 2500,
+   "at": 1800000000,
+   "moves": [
+    {
+     "op": "time120",
+     "at": 1800000010,
+     "ans": "no",
+     "step": "waiting_payment",
+     "refund": "none",
+     "paid": 0,
+     "ready_by": null
+    },
+    {
+     "op": "pay",
+     "at": 1800000020,
+     "ans": null,
+     "step": "placed",
+     "refund": "none",
+     "paid": 2500,
+     "ready_by": null
+    },
+    {
+     "op": "time120",
+     "at": 1800000030,
+     "ans": "no",
+     "step": "placed",
+     "refund": "none",
+     "paid": 2500,
+     "ready_by": null
+    },
+    {
+     "op": "accepted",
+     "at": 1800000040,
+     "ans": null,
+     "step": "accepted",
+     "refund": "none",
+     "paid": 2500,
+     "ready_by": 1800003640
+    },
+    {
+     "op": "time60",
+     "at": 1800000050,
+     "ans": null,
+     "step": "accepted",
+     "refund": "none",
+     "paid": 2500,
+     "ready_by": 1800003650
+    },
+    {
+     "op": "time7",
+     "at": 1800000060,
+     "ans": "no",
+     "step": "accepted",
+     "refund": "none",
+     "paid": 2500,
+     "ready_by": 1800003650
+    },
+    {
+     "op": "time120",
+     "at": 1800000070,
+     "ans": null,
+     "step": "accepted",
+     "refund": "none",
+     "paid": 2500,
+     "ready_by": 1800007270
+    },
+    {
+     "op": "time15",
+     "at": 1800000080,
+     "ans": "no",
+     "step": "accepted",
+     "refund": "none",
+     "paid": 2500,
+     "ready_by": 1800007270
+    },
+    {
+     "op": "ready",
+     "at": 1800000090,
+     "ans": null,
+     "step": "ready",
+     "refund": "none",
+     "paid": 2500,
+     "ready_by": 1800007270
+    },
+    {
+     "op": "time240",
+     "at": 1800000100,
+     "ans": "no",
+     "step": "ready",
+     "refund": "none",
+     "paid": 2500,
+     "ready_by": 1800007270
     }
    ]
   }

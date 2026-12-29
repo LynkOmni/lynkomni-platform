@@ -69,7 +69,7 @@ def shared_folders(emulator):
         src = f.read()
     mods = imported_modules(emulator)
     deep = [folder for module, folder in DEEP_WORDS if module in mods]
-    return list(dict.fromkeys([folder for module, folder in SHARED_WORDS if module in src and os.path.isdir(os.path.join(ROOT, folder))] + deep + ([os.path.join("web", "chat")] if emulator in LATE_CHAT else []) + ([os.path.join("web", "exchange")] if emulator in LATE_EXCHANGE else []) + ([os.path.join("web", "alerts")] if emulator in LATE_ALERTS else []) + ([os.path.join("web", "map")] if emulator in LATE_MAPS else [])))
+    return list(dict.fromkeys([folder for module, folder in SHARED_WORDS if module in src and os.path.isdir(os.path.join(ROOT, folder))] + deep + ([os.path.join("web", "chat")] if emulator in LATE_CHAT else []) + ([os.path.join("web", "exchange")] if emulator in LATE_EXCHANGE else []) + ([os.path.join("web", "alerts")] if emulator in LATE_ALERTS else []) + ([os.path.join("web", "pos")] if emulator == "account-site" else []) + ([os.path.join("web", "map")] if emulator in LATE_MAPS else [])))
 
 
 def _packs(base):
@@ -370,6 +370,8 @@ def language_packs(emulator):
                     with open(os.path.join(ROOT, "ts", "src", f"{part}.ts"), encoding="utf-8") as f: keep |= set(re.findall(r'"([a-z][a-z0-9]*_[a-z0-9_]+)"', f.read()))
                 keep |= {k for k in shared.get("en", {}).get("texts", {}) if k.startswith(("xd_p_", "xd_paper_", "of_page_xd_"))}
             shared = {lang: {**v, "texts": {k: x for k, x in v["texts"].items() if k in keep}} for lang, v in shared.items()}
+        if folder.endswith(os.path.join("web", "pos")) and emulator == "account-site":   # the one offer card of LynkEssential Free, and nothing else of LynkPOS
+            shared = {lang: {**v, "texts": {k: x for k, x in v["texts"].items() if k.startswith("ad_")}} for lang, v in shared.items()}
         if folder.endswith("checkout"):
             keep = checkout_words(emulator, shared.get("en", {}).get("texts", {}))
             shared = {lang: {**v, "texts": {k: x for k, x in v["texts"].items() if k in keep}} for lang, v in shared.items()}

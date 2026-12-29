@@ -29,5 +29,9 @@
  "al_practice": "Practice",
  "al_often": "Often not answered at the first call",
  "al_needs_now": "{name} needs someone now",
- "al_needs_soon": "{name} needs someone very soon"
+ "al_needs_soon": "{name} needs someone very soon",
+ "al_c_ask": "Ask the staff to come",
+ "al_c_told": "The staff have been told. Please stay here.",
+ "al_c_coming": "Somebody is coming to you.",
+ "al_c_at": "{place}: a person asks for help"
 }

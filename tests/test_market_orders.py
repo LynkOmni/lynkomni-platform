@@ -33,6 +33,19 @@ class Orders(unittest.TestCase):
         self.rice = self.k.put(self.m, "Rice", "pantry", 30000, on_hand_milli=5000, now=T0); self.oil = self.k.put(self.m, "Oil", "pantry", 50000, now=T0)
         self.n = 0
 
+    def test_the_shop_says_when_it_is_ready_and_a_late_order_is_said_once_for_each_time(self):
+        v = self.buy(60000); oid = v["order"]; self.k.provider_answer(v["payment"], True, now=T0)
+        with self.assertRaises(ValueError): self.k.shop_moves(self.m, oid, "accepted", now=T0, minutes=45)                       # only the register's times
+        self.k.shop_moves(self.m, oid, "accepted", now=T0, minutes=30); self.assertEqual(self.k.view("b1", oid, T0)["ready_by"], T0 + 1800)
+        d = self.k.desk(self.m, T0 + 1799); self.assertFalse(d["orders"][0]["late"]); self.assertEqual((d["waiting"], d["ready_in"]), (0, 30))      # its last answer is offered next time
+        self.k.tick(T0 + 1799); self.assertEqual(self.of("MarketOrderLate"), []); self.k.tick(T0 + 1980); self.k.tick(T0 + 2040); self.assertEqual([e["minutes"] for e in self.of("MarketOrderLate")], [3])
+        self.assertEqual(self.k.desk(self.m, T0 + 1980)["waiting"], 1)
+        with self.assertRaises(ValueError): self.k.new_time(self.m, oid, 15, now=T0 + 600)                                        # 600 + 900 = 1500, earlier than 1800
+        self.k.new_time(self.m, oid, 60, now=T0 + 2100); self.assertEqual(self.k.view("b1", oid, T0 + 2100)["ready_by"], T0 + 5700)
+        self.k.tick(T0 + 5699); self.assertEqual(len(self.of("MarketOrderLate")), 1); self.k.tick(T0 + 5700); self.assertEqual([e["minutes"] for e in self.of("MarketOrderLate")], [3, 0])
+        self.k.shop_moves(self.m, oid, "ready", now=T0 + 5800); self.assertIsNone(self.k.view("b1", oid, T0 + 5800)["ready_by"]); self.k.tick(T0 + 9000); self.assertEqual(len(self.of("MarketOrderLate")), 2)
+        with self.assertRaises(ValueError): self.k.new_time(self.m, oid, 60, now=T0 + 9000)
+
     def of(self, t): return [{k: v for k, v in e["payload"].items() if k not in ("state", "refund_id")} for e in self.p.c.store.of(self.m, t)]
     def buy(self, total, pay="online", way="pickup", items=None, key=None, t=T0, buyer="b1", **k):
         self.n += 1
