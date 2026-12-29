@@ -63,12 +63,16 @@ class Basket(unittest.TestCase):
         """Two sales of 270.00, one in cash. On Free 2% of 180.00 = 3.60 each. The bill asks 3.60; the item that comes back next month leaves two at
         190.00, 2% of 95.00 = 1.90, so 1.70 goes back: with nothing else to pay it waits, and next month it lowers the bill."""
         self.on(); t = T0 + 40 * D; bill, S, C = self.p.billing, self.s, self.p.control; day = lambda x: S.day(self.m, x); self.got(27000, t=t); o = self.got(27000, "cash", t=t); f = R.full_rate(AREA, S.tier(self.m, AREA)); one = 18000 * f // 10000
-        self.assertEqual(one, 360); b = bill.invoice(self.m, day(t)[:7]); self.assertEqual([(l["family"], l["amount_minor"], l["name"]) for l in b["lines"]], [("lynksaver", 360, "LynkSaver")]); self.assertEqual(b["total_minor"], 360); self.assertEqual(bill.invoice(self.m, day(t)[:7])["status"], "already_invoiced")
+        self.assertEqual(one, 360); B, A = self.p.seller_bill, self.p.control; B.least = lambda seller, cur: 100
+        self.assertEqual(bill.invoice(self.m, day(t)[:7])["lines"], [])                                       # the plans' own bill never holds the share
         row = lambda v="year", by="service": C.saver_line(v, by); y = row(); self.assertEqual(sum(r["earned"] for r in y), 720); self.assertEqual(sum(r["received"] for r in y), 360)      # the partner's at once, the bill's when it is paid
-        S.bill_paid(self.m, day(t)[:7], t + 5); S.bill_paid(self.m, day(t)[:7], t + 6); self.assertEqual(sum(r["received"] for r in row()), 720)
-        late = t + 12 * D; r = self.k.ask_return("b1", o, self.a, late); self.k.move_return(self.m, r, "accepted", now=late); self.k.move_return(self.m, r, "back", now=late); self.assertEqual(S.bill_line(self.m, day(late)[:7], 0), 0)
-        nxt = day(late)[:7]; self.assertEqual(S.bill_line(self.m, nxt, 10_000), -170); bill.set_plan(self.m, "lynkpos", "plus"); plain = bill.bill(self.m)["total_minor"]; self.assertEqual(bill.invoice(self.m, nxt)["total_minor"], plain - 170)
-        self.assertEqual(S.bill_line(self.m, "2099-01", 10_000), 0); self.assertEqual(sum(r["earned"] for r in row()), 720 - 170)
+        i, = B.close(day(t)[:7], t + 40 * D); self.assertEqual([(x["source"], x["amount"]) for x in B.b.get(i)["lines"]], [("saver", 360)]); self.assertEqual(B.close(day(t)[:7], t + 40 * D), [])
+        B.paid(i, "p1", 360, t + 41 * D); B.paid(i, "p1", 360, t + 42 * D); self.assertEqual(sum(r["received"] for r in row()), 720)
+        late = t + 12 * D; r = self.k.ask_return("b1", o, self.a, late); self.k.move_return(self.m, r, "accepted", now=late); self.k.move_return(self.m, r, "back", now=late)
+        self.assertEqual([x["amount"] for _, x in B.l.items() if not x["bill"]], [-170]); nxt = day(late)[:7]
+        if nxt != day(t)[:7]: self.assertEqual(B.close(nxt, t + 80 * D), [])                                  # below nothing: it waits and lowers the next bill
+        self.got(27000, "cash", t=late + 1); self.got(27000, "cash", t=late + 2); n = [i for i in B.close(day(late + 40 * D)[:7], t + 120 * D)]; self.assertEqual([B.b.get(x) and sum(l["amount"] for l in B.b.get(x)["lines"]) for x in n], [720 - 170])
+        self.assertEqual(sum(r["earned"] for r in row()), 1440 - 170)
         self.assertEqual(sum(r["earned"] for r in row("day")), sum(r["earned"] for r in row("month"))); self.assertTrue(all(r["suppressed"] and r["earned"] is None for r in row(by="country")))       # one seller in a country is never shown
         self.assertNotIn("saver", str([e["payload"]["stream"] for e in self.p.c.store.of("_company", "revenue.earned") if e["payload"]["stream"].startswith("subscription")]))
 

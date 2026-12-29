@@ -162,7 +162,10 @@ type CardsAPI struct {
 	Limits     Records
 	Statements Records
 }
-type DeveloperAPI struct{ Apps Records }
+type DeveloperAPI struct {
+	Apps  Records
+	Plans Records
+}
 type BookingsAPI struct {
 	Availability Records
 	Bookings     Records
@@ -330,7 +333,7 @@ func apis(c *Client) Apis {
 		Checkout:    CheckoutAPI{Paylinks: r("checkout", "paylinks", "lgmc")},
 		Assistant:   AssistantAPI{Assist: r("assistant", "assist", "m"), Drafts: r("assistant", "drafts", "m")},
 		Cards:       CardsAPI{Cards: r("cards", "cards", "mc"), Limits: r("cards", "limits", "mc"), Statements: r("cards", "statements", "lg")},
-		Developer:   DeveloperAPI{Apps: r("developer", "apps", "lgmc")},
+		Developer:   DeveloperAPI{Apps: r("developer", "apps", "lgmc"), Plans: r("developer", "plans", "lg")},
 		Bookings:    BookingsAPI{Availability: r("bookings", "availability", "lg"), Bookings: r("bookings", "bookings", "mc"), Layouts: r("bookings", "layouts", "lg")},
 		Essentials:  EssentialsAPI{Purchases: r("essentials", "purchases", "lgmc")},
 		MotionLand:  MotionLandAPI{Units: r("motion-land", "units", "lg"), Trips: r("motion-land", "trips", "lg"), Places: r("motion-land", "places", "lg"), Routes: r("motion-land", "routes", "lg"), Maps: r("motion-land", "maps", "lg")},
@@ -897,6 +900,14 @@ type CheckChecks struct {
 	Kind    string `json:"kind"`
 	Result  string `json:"result"`
 	Reasons []any  `json:"reasons"`
+}
+type DeveloperPlans struct {
+	Id          string `json:"id"`
+	Tier        string `json:"tier"`
+	Every       string `json:"every"`
+	NormalMinor int64  `json:"normal_minor"`
+	PayMinor    int64  `json:"pay_minor"`
+	Currency    string `json:"currency"`
 }
 type DeveloperApps struct {
 	Id          string `json:"id"`

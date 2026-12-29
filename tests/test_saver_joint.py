@@ -44,7 +44,7 @@ class Joint(unittest.TestCase):
         id_ = self.offer()["offer"]; self.yes(id_, "bread", "fruit"); q = self.j.quote(id_, self.basket(), D40)
         for _ in range(2): self.j.sold("s1", self.basket(), q, D40, True)
         me = self.j.look("fruit", "ana")[0]; self.assertEqual((me["sales"], me["given"], me["share"]), (1, 100, 4)); self.assertEqual(self.j.look("fruit", "cy"), [])
-        self.assertEqual([x["amount"] for x in self.t.cash["bread"]], [9]); self.assertNotIn("fruit", str(self.p.c.store.of("bread", "SaverGiven")))
+        self.assertEqual([x["amount"] for _, x in self.p.seller_bill.l.items() if x["seller"] == "bread"], [9]); self.assertNotIn("fruit", str(self.p.c.store.of("bread", "SaverGiven")))
 
     def test_what_comes_back_is_the_shop_s_own_matter(self):
         id_ = self.offer()["offer"]; self.yes(id_, "bread", "fruit"); q = self.j.quote(id_, self.basket(), D40); self.j.sold("s1", self.basket(), q, D40, False)

@@ -77,7 +77,7 @@ class JointOffers:
         for m, x in q["parts"].items():
             k = (q["offer"], m, sale)
             if k in s.sales: continue
-            s.sales[k] = y = {"day": day, "area": o["rule"]["area"], "lines": copy.deepcopy(baskets[m]), "each": x["lines"], "pay": x["pay"], "saved": x["saved"], "cut": x["cut"], "rate": x["rate"], "cash": bool(cash)}
+            s.sales[k] = y = {"id": f"{q['offer']}|{sale}", "day": day, "area": o["rule"]["area"], "lines": copy.deepcopy(baskets[m]), "each": x["lines"], "pay": x["pay"], "saved": x["saved"], "cut": x["cut"], "rate": x["rate"], "cash": bool(cash)}
             s.t._share(m, y, y["cut"], day, now); s.t._emit(m, "SaverGiven", {"sale": sale, "rule": q["offer"], "area": y["area"], "count": q["count"], "saved": y["saved"], "share": y["cut"], "taken_by": "bill" if cash else "partner"}, now)
 
     def _keeps(s, id_, sale, m, keep):

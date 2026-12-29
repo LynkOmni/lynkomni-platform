@@ -92,7 +92,7 @@
    "name": "LynkGate"
   },
   {
-   "name": "LynkOps"
+   "name": "Own apps"
   },
   {
    "name": "Storefront"
@@ -9441,6 +9441,222 @@
     }
    }
   },
+  "/v1/developer/plans": {
+   "get": {
+    "operationId": "developer_plans_list",
+    "tags": [
+     "LynkDev"
+    ],
+    "security": [
+     {
+      "key": [
+       "developer:plans.read"
+      ]
+     }
+    ],
+    "parameters": [
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "after",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      },
+      "description": "A list shows 50 records at a time. To get the next ones, send the last record's number as after."
+     },
+     {
+      "name": "business",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "LynkOmni-Version",
+      "in": "header",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "2026-12-23"
+       ]
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "required": [
+          "records",
+          "next"
+         ],
+         "properties": {
+          "records": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "string"
+             },
+             "tier": {
+              "type": "string"
+             },
+             "every": {
+              "type": "string"
+             },
+             "normal_minor": {
+              "type": "integer"
+             },
+             "pay_minor": {
+              "type": "integer"
+             },
+             "currency": {
+              "type": "string"
+             }
+            },
+            "required": [
+             "id",
+             "tier",
+             "every",
+             "normal_minor",
+             "pay_minor",
+             "currency"
+            ]
+           }
+          },
+          "next": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         }
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/v1/developer/plans/{record}": {
+   "get": {
+    "operationId": "developer_plans_get",
+    "tags": [
+     "LynkDev"
+    ],
+    "security": [
+     {
+      "key": [
+       "developer:plans.read"
+      ]
+     }
+    ],
+    "parameters": [
+     {
+      "name": "record",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "business",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "LynkOmni-Version",
+      "in": "header",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "2026-12-23"
+       ]
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "tier": {
+           "type": "string"
+          },
+          "every": {
+           "type": "string"
+          },
+          "normal_minor": {
+           "type": "integer"
+          },
+          "pay_minor": {
+           "type": "integer"
+          },
+          "currency": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "id",
+          "tier",
+          "every",
+          "normal_minor",
+          "pay_minor",
+          "currency"
+         ]
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
   "/v1/bookings/availability": {
    "get": {
     "operationId": "bookings_availability_list",
@@ -16311,7 +16527,7 @@
    "get": {
     "operationId": "ops_apps_list",
     "tags": [
-     "LynkOps"
+     "Own apps"
     ],
     "security": [
      {
@@ -16447,7 +16663,7 @@
    "get": {
     "operationId": "ops_apps_get",
     "tags": [
-     "LynkOps"
+     "Own apps"
     ],
     "security": [
      {
@@ -16565,7 +16781,7 @@
    "get": {
     "operationId": "ops_records_list",
     "tags": [
-     "LynkOps"
+     "Own apps"
     ],
     "security": [
      {
@@ -16695,7 +16911,7 @@
    "post": {
     "operationId": "ops_records_make",
     "tags": [
-     "LynkOps"
+     "Own apps"
     ],
     "security": [
      {
@@ -16780,7 +16996,7 @@
    "get": {
     "operationId": "ops_records_get",
     "tags": [
-     "LynkOps"
+     "Own apps"
     ],
     "security": [
      {
@@ -16892,7 +17108,7 @@
    "patch": {
     "operationId": "ops_records_change",
     "tags": [
-     "LynkOps"
+     "Own apps"
     ],
     "security": [
      {
@@ -30823,6 +31039,7 @@
          "day_used_up",
          "key_ended",
          "key_stopped",
+         "maintenance",
          "never_changes",
          "never_here",
          "no_consent",

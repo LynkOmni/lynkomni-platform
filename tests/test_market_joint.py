@@ -30,7 +30,7 @@ class Joint(unittest.TestCase):
         self.assertEqual(self.k.order_together("b1", self.shops(), "cash", {self.m: 5000, self.n: 1000}, "t1", T0)["refused"], "price_changed"); self.assertEqual(self.k.orders, {})
         r = self.k.order_together("b1", self.shops(), "cash", {self.m: 4500, self.n: 900}, "t1", T0)["orders"]; again = self.k.order_together("b1", self.shops(), "cash", {self.m: 4500, self.n: 900}, "t1", T0)["orders"]
         self.assertEqual([r[m]["order"] for m in r], [again[m]["order"] for m in r]); self.assertEqual(len(self.k.orders), 2)
-        self.assertEqual([x["amount"] for x in self.t.cash[self.m]], [9])     # 0.5% of 18.00: the dearest thing (30.00) is left out
+        self.assertEqual([x["amount"] for _, x in self.p.seller_bill.l.items() if x["seller"] == self.m], [9])     # 0.5% of 18.00: the dearest thing (30.00) is left out
         self.assertNotIn(self.c, str(self.p.c.store.of(self.m, "SaverGiven", "MarketOrderPlaced"))); o = r[self.m]["order"]; self.done(self.m, o)
         i = self.k.ask_return("b1", o, self.b, T0)
         for to in ("accepted", "back"): self.k.move_return(self.m, i, to, now=T0)

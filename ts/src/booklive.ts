@@ -278,7 +278,7 @@ export class LiveBooking {
     }
     if (!Number.isSafeInteger(total)) return "not_whole";
     const until = R.cancel[s.rule].free_until_s;
-    return { lines, total, currency: s.currency, deposit: bkShare(total, s.deposit_bp), late_fee: s.rule === "fixed" ? total : bkShare(total, s.late_bp), no_show_fee: s.rule === "fixed" ? total : bkShare(total, s.no_show_bp), rule: s.rule, free_until: until === null ? null : w[0] - until, start: w[0], list, ...(saver ? { saver } : {}) };
+    return { lines, total, currency: s.currency, deposit: bkShare(total, s.deposit_bp), late_fee: s.rule === "fixed" ? total : bkShare(total, s.late_bp), no_show_fee: s.rule === "fixed" ? total : bkShare(total, s.no_show_bp), rule: s.rule, free_until: until === null ? null : w[0] - until, start: w[0], ...(this.saver ? { list } : {}), ...(saver ? { saver } : {}) };
   }
 
   // ---- booking

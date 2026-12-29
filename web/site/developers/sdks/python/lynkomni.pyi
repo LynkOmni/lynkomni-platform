@@ -468,6 +468,13 @@ class CheckChecks(TypedDict):
     kind: str
     result: str
     reasons: list[Any]
+class DeveloperPlans(TypedDict):
+    id: str
+    tier: str
+    every: str
+    normal_minor: int
+    pay_minor: int
+    currency: str
 class DeveloperApps(TypedDict):
     id: str
     name: str
@@ -927,8 +934,13 @@ class _DeveloperApps:
     def get(self, id: str, **query: Any) -> DeveloperApps: ...
     def make(self, fields: dict[str, Any], repeat_key: str | None = None) -> DeveloperApps: ...
     def change(self, id: str, fields: dict[str, Any], repeat_key: str | None = None) -> DeveloperApps: ...
+class _DeveloperPlans:
+    def list(self, **query: Any) -> Page[DeveloperPlans]: ...
+    def each(self, **query: Any) -> Iterator[DeveloperPlans]: ...
+    def get(self, id: str, **query: Any) -> DeveloperPlans: ...
 class _Developer:
     apps: _DeveloperApps
+    plans: _DeveloperPlans
 class _BookingsAvailability:
     def list(self, **query: Any) -> Page[dict[str, Any]]: ...
     def each(self, **query: Any) -> Iterator[dict[str, Any]]: ...

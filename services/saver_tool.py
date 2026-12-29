@@ -17,7 +17,7 @@ from core.secrethash import lookup_digest
 
 
 class SaverTool:
-    def __init__(s, platform): s.p, s.rules, s.sales, s.first, s.cash, s.billed = platform, {}, {}, {}, {}, {}      # merchant -> {rule id: rule}; -> {sale id: sale}; -> the day of the first yes; -> what waits for the monthly bill
+    def __init__(s, platform): s.p, s.rules, s.sales, s.first = platform, {}, {}, {}      # merchant -> {rule id: rule}; -> {sale id: sale}; -> the day of the first yes
 
     # ---- the seller's side
     def _may(s, m, by): return s.p.shared.role(m, by) in R.TOOL["may"]
@@ -165,22 +165,9 @@ class SaverTool:
     def _share(s, m, x, amount, day, now):
         if not amount: return
         pr = s.p.c.profile(m)
-        if x["cash"]: s.cash.setdefault(m, []).append({"day": day, "area": x["area"], "amount": amount})
+        if x["cash"]:                                                        # the seller's one monthly LynkOmni bill (services/seller_bill.py): what goes back later comes off the next one
+            x["n"] = x.get("n", 0) + 1; s.p.seller_bill.add(m, "saver", f"saver|{x['id']}|{x['n']}", amount, pr["currency"], int(datetime.fromisoformat(day + "T12:00:00+00:00").timestamp()), x["area"])
         s.p.control.saver_share(m, x["area"], amount, pr["currency"], pr["country"], not x["cash"], now)
-
-    def bill_line(s, m, period, most_off, take=False):
-        """What the month's bill asks for cash sales up to that month, or gives back: never more off than the bill holds; the rest waits.
-        `take` closes it, so the same sale is never billed twice."""
-        mine = s.cash.get(m, []); due = [e for e in mine if e["day"][:7] <= period]; total = sum(e["amount"] for e in due); line = max(total, -most_off)
-        if take and due:
-            rest = {**due[-1], "amount": total - line}; s.billed[(m, period)] = due + ([{**rest, "amount": -rest["amount"]}] if total != line else [])
-            s.cash[m] = [e for e in mine if e["day"][:7] > period] + ([rest] if total != line else [])
-        return line
-
-    def bill_paid(s, m, period, now=None):
-        """The payment partner confirmed that month's bill: only now is the share received; a repeat changes nothing."""
-        pr = s.p.c.profile(m)
-        for e in s.billed.pop((m, period), []): s.p.control.saver_received(m, e["area"], e["amount"], pr["currency"], pr["country"], now)
 
     def month(s, m, month):
         """The seller's month: what it gave, and LynkOmni's share taken by the partner and still to come on the bill."""

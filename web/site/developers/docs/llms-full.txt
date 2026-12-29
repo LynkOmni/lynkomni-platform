@@ -396,6 +396,7 @@ Read next: https://lynkomni.com/developers/docs/permissions.md https://lynkomni.
 | day_used_up | 429 | The calls of today are used up. They start again at midnight UTC. |
 | key_ended | 401 | The key has ended. Make a new one. |
 | key_stopped | 401 | The key was stopped. Make a new one. |
+| maintenance | 503 | We are working on it. Nothing you saved is lost. |
 | never_changes | 409 | This kind of record never changes once it is made. Make a new one that corrects it. |
 | never_here | 403 | This is never done through an API. The person does it themselves in LynkOmni. |
 | no_consent | 403 | The business has not allowed this. Ask it to say yes under Connected apps. |
@@ -497,6 +498,19 @@ Read next: https://lynkomni.com/developers/docs/notices.md
 ---
 
 # What changed
+
+## 2026-12-29
+
+| New |
+|---|
+| maintenance |
+| developer:plans.read:currency |
+| developer:plans.read:every |
+| developer:plans.read:id |
+| developer:plans.read:normal_minor |
+| developer:plans.read:pay_minor |
+| developer:plans.read:tier |
+| developer:plans.read |
 
 ## 2026-12-26
 
@@ -1977,6 +1991,7 @@ This API answers in practice today. Real businesses follow when the APIs open.
 |---|---|
 | developer:apps.read | Reads only |
 | developer:apps.write | Makes changes |
+| developer:plans.read | Reads only |
 | developer:usage.read | Reads only |
 
 ## What you can ask
@@ -1987,6 +2002,8 @@ This API answers in practice today. Real businesses follow when the APIs open.
 | GET /v1/developer/apps/{record} | developer:apps.read |
 | POST /v1/developer/apps | developer:apps.write |
 | PATCH /v1/developer/apps/{record} | developer:apps.write |
+| GET /v1/developer/plans | developer:plans.read |
+| GET /v1/developer/plans/{record} | developer:plans.read |
 
 ```
 curl "https://api.lynkomni.com/v1/developer/apps" \
@@ -2002,6 +2019,17 @@ curl "https://api.lynkomni.com/v1/developer/apps" \
 | on | yesno | No |
 | permissions | list | No |
 | made_at | time | No |
+
+## developer:plans.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| tier | text | No |
+| every | text | No |
+| normal_minor | money | No |
+| pay_minor | money | No |
+| currency | text | No |
 
 Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md
 
@@ -2508,7 +2536,7 @@ Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/de
 
 ---
 
-# LynkOps
+# Own apps
 
 This API answers in practice today. Real businesses follow when the APIs open.
 

@@ -1,5 +1,18 @@
 # What changed
 
+## 2026-12-29
+
+| New |
+|---|
+| maintenance |
+| developer:plans.read:currency |
+| developer:plans.read:every |
+| developer:plans.read:id |
+| developer:plans.read:normal_minor |
+| developer:plans.read:pay_minor |
+| developer:plans.read:tier |
+| developer:plans.read |
+
 ## 2026-12-26
 
 | New |

@@ -876,18 +876,15 @@ class Billing:
         if any(e["payload"]["period"] == period for e in s.c.store.of(account, "billing.invoiced")):
             return {"status": "already_invoiced", "period": period}
         b, pr = s.bill(account), s.c.profile(account)
-        if s.saver_tool:                                                     # LynkOmni's share of cash sales under the seller's own LynkSaver rule (SAVER everywhere, part 11)
-            share = s.saver_tool.bill_line(account, period, b["total_minor"], take=True)
-            if share: b["lines"].append({"family": "lynksaver", "tier": "", "side": "share", "amount_minor": share}); b["total_minor"] += share
         s.c.store.append(account, "server", "billing.invoiced", {"period": period, "total_minor": b["total_minor"], "currency": b["currency"]})
         if s.control:
             s.control.saver_own(account, "plans", b["saver"]["beyond_dearest_minor"], b["currency"], pr["country"])
-            for l in (x for x in b["lines"] if x["side"] != "share"):           # the share was earned at each sale and is never counted again
+            for l in b["lines"]:
                 s.control.record_revenue(account, f"storefront:plan" if l["side"] == "external" else f"subscription:{l['family']}", l["amount_minor"], b["currency"], pr["country"])
         # Each line names what it is for: "LynkStat Plus (Analytics)" (catalog/names.v1.json outside: bills); the words are
         # drawn in the reader's language from the plain-word key; the Storefront plan is already a plain word.
         for l in b["lines"]:
-            n = names.for_family(l["family"]) or (saver.REGISTER["name"] if l["side"] == "share" else None)
+            n = names.for_family(l["family"])
             l["name"], l["plain_key"] = n, (names.plain_key(n) if n else None)
         return {"status": "invoiced", "period": period, **b}
     def counts(s):
