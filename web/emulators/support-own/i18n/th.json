@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "th",
  "native": "ไทย",
- "source_sha256": "9ac637b5e498ac8bd887807fe17031154c37e0adc32563c8b902fc34e754fb41",
+ "source_sha256": "c833861373b7a05af56f015bbfea1cffc06dace561f723b90ebb534fae212481",
  "texts": {
   "gw_slug": "ที่อยู่เว็บ",
   "oha_from": "ซ่อนทิกเก็ตนี้จาก",
@@ -89,6 +89,7 @@
   "ohe_w_quiet": "ลูกค้าไม่ตอบ",
   "ohe_w_rated": "ลูกค้าให้ดาว",
   "ohe_w_written": "ลูกค้าเขียนมาอีก",
+  "ohf_asked": "ขอแล้ว",
   "ohf_breaks": "ช่วงพัก",
   "ohf_eg_break": "อาหารกลางวัน",
   "ohf_hide": "นำคำออก",

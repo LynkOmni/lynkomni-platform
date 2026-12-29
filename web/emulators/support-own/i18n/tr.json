@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "9ac637b5e498ac8bd887807fe17031154c37e0adc32563c8b902fc34e754fb41",
+ "source_sha256": "c833861373b7a05af56f015bbfea1cffc06dace561f723b90ebb534fae212481",
  "texts": {
   "gw_slug": "Web adresi",
   "oha_from": "Bu talebi şu kişilerden gizleyin",
@@ -89,6 +89,7 @@
   "ohe_w_quiet": "Müşteri yanıt vermez",
   "ohe_w_rated": "Müşteri yıldız verir",
   "ohe_w_written": "Müşteri yeniden yazar",
+  "ohf_asked": "İstendi",
   "ohf_breaks": "Molalar",
   "ohf_eg_break": "Öğle yemeği",
   "ohf_hide": "Sözcükleri çıkar",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fa",
  "native": "فارسی",
- "source_sha256": "9ac637b5e498ac8bd887807fe17031154c37e0adc32563c8b902fc34e754fb41",
+ "source_sha256": "c833861373b7a05af56f015bbfea1cffc06dace561f723b90ebb534fae212481",
  "texts": {
   "gw_slug": "نشانی وب",
   "oha_from": "پنهان کردن این تیکت از",
@@ -89,6 +89,7 @@
   "ohe_w_quiet": "مشتری پاسخ نمی‌دهد",
   "ohe_w_rated": "مشتری ستاره می‌دهد",
   "ohe_w_written": "مشتری دوباره می‌نویسد",
+  "ohf_asked": "درخواست شد",
   "ohf_breaks": "استراحت‌ها",
   "ohf_eg_break": "ناهار",
   "ohf_hide": "برداشتن واژه‌ها",

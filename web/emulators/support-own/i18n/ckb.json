@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ckb",
  "native": "کوردی",
- "source_sha256": "9ac637b5e498ac8bd887807fe17031154c37e0adc32563c8b902fc34e754fb41",
+ "source_sha256": "c833861373b7a05af56f015bbfea1cffc06dace561f723b90ebb534fae212481",
  "texts": {
   "gw_slug": "ناونیشانی وێب",
   "oha_from": "ئەم تیکێتە دوور بخەرەوە لە",
@@ -89,6 +89,7 @@
   "ohe_w_quiet": "کڕیار وەڵام ناداتەوە",
   "ohe_w_rated": "کڕیار ئەستێرە دەدات",
   "ohe_w_written": "کڕیار دووبارە دەنووسێت",
+  "ohf_asked": "داواکرا",
   "ohf_breaks": "پشووەکان",
   "ohf_eg_break": "نانی نیوەڕۆ",
   "ohf_hide": "وشەکان لابە",

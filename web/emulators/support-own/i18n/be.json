@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "be",
  "native": "Беларуская",
- "source_sha256": "9ac637b5e498ac8bd887807fe17031154c37e0adc32563c8b902fc34e754fb41",
+ "source_sha256": "c833861373b7a05af56f015bbfea1cffc06dace561f723b90ebb534fae212481",
  "texts": {
   "gw_slug": "Вэб-адрас",
   "oha_from": "Схаваць гэты зварот ад",
@@ -89,6 +89,7 @@
   "ohe_w_quiet": "Кліент не адказвае",
   "ohe_w_rated": "Кліент ставіць зоркі",
   "ohe_w_written": "Кліент піша зноў",
+  "ohf_asked": "Спытана",
   "ohf_breaks": "Перапынкі",
   "ohf_eg_break": "Абед",
   "ohf_hide": "Прыбраць словы",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "9ac637b5e498ac8bd887807fe17031154c37e0adc32563c8b902fc34e754fb41",
+ "source_sha256": "c833861373b7a05af56f015bbfea1cffc06dace561f723b90ebb534fae212481",
  "texts": {
   "gw_slug": "כתובת אינטרנט",
   "oha_from": "הסתירו את הפנייה הזאת מפני",
@@ -89,6 +89,7 @@
   "ohe_w_quiet": "הלקוח לא עונה",
   "ohe_w_rated": "הלקוח נותן כוכבים",
   "ohe_w_written": "הלקוח כותב שוב",
+  "ohf_asked": "התבקש",
   "ohf_breaks": "הפסקות",
   "ohf_eg_break": "ארוחת צהריים",
   "ohf_hide": "להסיר מילים",

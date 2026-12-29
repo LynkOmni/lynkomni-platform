@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hr",
  "native": "Hrvatski",
- "source_sha256": "9ac637b5e498ac8bd887807fe17031154c37e0adc32563c8b902fc34e754fb41",
+ "source_sha256": "c833861373b7a05af56f015bbfea1cffc06dace561f723b90ebb534fae212481",
  "texts": {
   "gw_slug": "Web adresa",
   "oha_from": "Sakrijte ovaj tiket od",
@@ -89,6 +89,7 @@
   "ohe_w_quiet": "Kupac ne odgovara",
   "ohe_w_rated": "Kupac daje zvjezdice",
   "ohe_w_written": "Kupac ponovno piše",
+  "ohf_asked": "Pitano",
   "ohf_breaks": "Pauze",
   "ohf_eg_break": "Ručak",
   "ohf_hide": "Ukloni riječi",

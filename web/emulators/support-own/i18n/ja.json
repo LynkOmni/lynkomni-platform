@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "9ac637b5e498ac8bd887807fe17031154c37e0adc32563c8b902fc34e754fb41",
+ "source_sha256": "c833861373b7a05af56f015bbfea1cffc06dace561f723b90ebb534fae212481",
  "texts": {
   "gw_slug": "ウェブアドレス",
   "oha_from": "このチケットを見せない相手",
@@ -89,6 +89,7 @@
   "ohe_w_quiet": "顧客から返事がないとき",
   "ohe_w_rated": "顧客が星を付けたとき",
   "ohe_w_written": "顧客が再び書いたとき",
+  "ohf_asked": "依頼済み",
   "ohf_breaks": "休憩",
   "ohf_eg_break": "昼食",
   "ohf_hide": "言葉を取り除く",

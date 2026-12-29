@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bg",
  "native": "Български",
- "source_sha256": "9ac637b5e498ac8bd887807fe17031154c37e0adc32563c8b902fc34e754fb41",
+ "source_sha256": "c833861373b7a05af56f015bbfea1cffc06dace561f723b90ebb534fae212481",
  "texts": {
   "gw_slug": "Уеб адрес",
   "oha_from": "Скрийте тази заявка от",
@@ -89,6 +89,7 @@
   "ohe_w_quiet": "Клиентът не отговаря",
   "ohe_w_rated": "Клиентът дава звезди",
   "ohe_w_written": "Клиентът пише отново",
+  "ohf_asked": "Попитано",
   "ohf_breaks": "Почивки",
   "ohf_eg_break": "Обяд",
   "ohf_hide": "Премахване на думи",

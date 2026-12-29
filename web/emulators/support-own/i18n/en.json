@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "9ac637b5e498ac8bd887807fe17031154c37e0adc32563c8b902fc34e754fb41",
+ "source_sha256": "c833861373b7a05af56f015bbfea1cffc06dace561f723b90ebb534fae212481",
  "texts": {
   "gw_slug": "Web address",
   "oha_from": "Keep this ticket from",
@@ -89,6 +89,7 @@
   "ohe_w_quiet": "The customer does not answer",
   "ohe_w_rated": "The customer gives stars",
   "ohe_w_written": "The customer writes again",
+  "ohf_asked": "Asked",
   "ohf_breaks": "Breaks",
   "ohf_eg_break": "Lunch",
   "ohf_hide": "Take words out",

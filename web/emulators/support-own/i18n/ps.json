@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "9ac637b5e498ac8bd887807fe17031154c37e0adc32563c8b902fc34e754fb41",
+ "source_sha256": "c833861373b7a05af56f015bbfea1cffc06dace561f723b90ebb534fae212481",
  "texts": {
   "gw_slug": "وېب پته",
   "oha_from": "دا ټکټ له دوی لرې وساتئ",
@@ -89,6 +89,7 @@
   "ohe_w_quiet": "پېرودونکی ځواب نه ورکوي",
   "ohe_w_rated": "پېرودونکی ستوري ورکوي",
   "ohe_w_written": "پېرودونکی بیا لیکي",
+  "ohf_asked": "وغوښتل شو",
   "ohf_breaks": "وقفې",
   "ohf_eg_break": "د غرمې ډوډۍ",
   "ohf_hide": "ټکي لرې کړئ",
