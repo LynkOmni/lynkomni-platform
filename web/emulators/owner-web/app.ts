@@ -3,7 +3,7 @@
  *  statements, the automation control panel and history at app.lynkomni.com/business/automations ("Why did this happen?" and an
  *  off switch for each), and data sharing with suppliers (one consent each, withdrawable). Selling is not here: the till needs a
  *  registered device, so "New sale" explains that instead of opening a till in the browser. */
-import type { StatusDemo } from "../../../ts/src/statussay.js";
+import { StatusDemo } from "../../../ts/src/statussay.js";
 import { sampleAdverts } from "../../../ts/src/adpagesview.js";
 import type { studioFile } from "../../../ts/src/adstudio.js";
 import type { AdPages, AdpHost, AdpLook } from "../../../ts/src/adpagesview.js";

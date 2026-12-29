@@ -26,7 +26,7 @@ export interface StDay { day: number; known: boolean; state: StState; minutes: n
 export interface StHistory { days: StDay[]; minutes: number; lost: number; shareBp: number | null }
 export interface StLine { service: string; state: StState; kind: StKind | null; works: readonly string[] }
 
-const ST_DAY = STATUS.history.day_minutes;
+const STL_DAY = STATUS.history.day_minutes;
 const stWhole = (n: number): boolean => Number.isInteger(n) && n >= 0;
 const stRank = (s: StState): number => STATUS.rank[s];
 export const stWorst = (a: StState, b: StState): StState => (stRank(b) > stRank(a) ? b : a);
@@ -125,16 +125,16 @@ export class LiveStatus {
   overall(country: string, at: number): StState { return STATUS_SERVICES.reduce<StState>((s, x) => stWorst(s, this.stateOf(x.id, country, at)), "normal"); }
   /** Confirmed incidents a reader in this country sees now: open ones, and those resolved in the last day. */
   open(country: string, at: number): StIncident[] {
-    return this.incidents.filter((i) => this.shown(i) && i.step !== "dismissed" && i.from <= at && (i.countries.length === 0 || country === "" || i.countries.includes(country)) && (i.to === null || at - i.to < ST_DAY))
+    return this.incidents.filter((i) => this.shown(i) && i.step !== "dismissed" && i.from <= at && (i.countries.length === 0 || country === "" || i.countries.includes(country)) && (i.to === null || at - i.to < STL_DAY))
       .sort((a, b) => b.from - a.from);
   }
   upcoming(country: string, at: number): StPlanned[] {
-    return this.planned.filter((p) => p.announced <= at && (p.countries.length === 0 || country === "" || p.countries.includes(country)) && (p.ended === null || at - p.ended < ST_DAY)).sort((a, b) => a.from - b.from);
+    return this.planned.filter((p) => p.announced <= at && (p.countries.length === 0 || country === "" || p.countries.includes(country)) && (p.ended === null || at - p.ended < STL_DAY)).sort((a, b) => a.from - b.from);
   }
 
   /** One day of one service in one country, counted up to a minute: its worst state and the minutes lost (in basis-point minutes). */
   day(service: string, country: string, day: number, upTo: number): StDay {
-    const a = Math.max(day * ST_DAY, this.since), b = Math.min((day + 1) * ST_DAY, upTo);
+    const a = Math.max(day * STL_DAY, this.since), b = Math.min((day + 1) * STL_DAY, upTo);
     if (b <= a) return { day, known: false, state: "normal", minutes: 0, lost: 0 };
     const cuts = new Set<number>([a, b]);
     const live: { state: StState; from: number; to: number }[] = [];
@@ -158,7 +158,7 @@ export class LiveStatus {
   }
   /** The last 90 days ending today, and the share of minutes kept, floor((minutes x 10000 - lost) / minutes), over the days with a record. */
   history(service: string, country: string, upTo: number): StHistory {
-    const today = Math.floor(upTo / ST_DAY), days: StDay[] = [];
+    const today = Math.floor(upTo / STL_DAY), days: StDay[] = [];
     for (let d = today - STATUS.history.days + 1; d <= today; d += 1) days.push(this.day(service, country, d, upTo));
     const minutes = days.reduce((s, d) => s + d.minutes, 0), lost = days.reduce((s, d) => s + d.lost, 0);
     return { days, minutes, lost, shareBp: minutes === 0 ? null : Math.floor((minutes * 10000 - lost) / minutes) };
@@ -222,7 +222,7 @@ export class LiveStatus {
   /** Resolved major incidents still without What happened, with the minute it is due. */
   reviewDue(at: number): { id: string; due: number; overdue: boolean }[] {
     return this.incidents.filter((i) => this.shown(i) && i.step === "resolved" && i.review === null && this.majorMinutes(i, at) >= STATUS.review.major_minutes)
-      .map((i) => { const due = (i.to ?? at) + STATUS.review.publish_within_days * ST_DAY; return { id: i.id, due, overdue: at > due }; });
+      .map((i) => { const due = (i.to ?? at) + STATUS.review.publish_within_days * STL_DAY; return { id: i.id, due, overdue: at > due }; });
   }
   /** What happened: all four parts, by a person with the right, only once the incident is resolved. */
   review(who: string, id: string, parts: { cause: string; effect: string; done: string; changes: string }, at: number): StRes {
