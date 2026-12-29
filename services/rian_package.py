@@ -9,9 +9,7 @@ from identity.offline import signature_ok
 _ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 with open(os.path.join(_ROOT, "catalog", "rian-package.v1.json"), encoding="utf-8") as _f:
     PACKAGE = json.load(_f)
-with open(os.path.join(_ROOT, "catalog", "rian-speech.v1.json"), encoding="utf-8") as _f:
-    _SPEECH = json.load(_f)
-MODELS = (*PACKAGE["models"], PHOTO["second"]["id"], ZAP["finder"]["id"], _SPEECH["model"]["id"], *(o["id"] for o in _SPEECH["others"]))
+MODELS = (*PACKAGE["models"], PHOTO["second"]["id"], ZAP["finder"]["id"])
 _HEX = re.compile(r"[0-9a-f]{64}")
 
 

@@ -1,8 +1,7 @@
-"""The speech models of a business's own computer: the owner chooses which are downloaded and takes them away with one tap (services/rian_package.py
-does the travelling and the checking). Only models with a language that passed its trial are offered (catalog/rian-speech.v1.json open)."""
-import os, shutil, tarfile, threading
+"""The optional parts of a business's own computer: the second reader of photographed bills and the finder of ready answers by meaning. The owner
+chooses which are downloaded and takes them away with one tap (services/rian_package.py does the travelling and the checking)."""
+import os, shutil, threading
 
-from core.rian_speech import SPEECH, reader
 from core.rian_photo import PHOTO
 from core.rian_zap import ZAP
 from services import rian_eye
@@ -12,31 +11,12 @@ EYE = PHOTO["second"]["id"]                                                   # 
 FINDER = ZAP["finder"]["id"]                                                  # so is the finder of ready answers by meaning
 
 
-def languages(model):
-    """The open languages a speech model hears."""
-    return [lang for lang in SPEECH["open"] if reader(lang)[0] == model]
-
-
 def ours(model):
-    return model in (EYE, FINDER) or bool(languages(model))
+    return model in (EYE, FINDER)
 
 
-def _open_folder(path, folder):
-    """A model with a word list of its own travels as one plain archive of a few named files; anything else in it is refused."""
-    shutil.rmtree(folder, ignore_errors=True)
-    with tarfile.open(path, "r:") as t:
-        files = t.getmembers()
-        if not files or any(not f.isfile() or f.name not in PACKAGE["folder_files"] for f in files) or "model.bin" not in {f.name for f in files}:
-            return False
-        os.makedirs(folder)
-        for f in files:
-            with t.extractfile(f) as src, open(os.path.join(folder, f.name), "wb") as out:
-                shutil.copyfileobj(src, out)
-    return True
-
-
-class Ears:
-    """lists: the signed lists of LynkOmni's speech models as they are now; works(model, path) hears a known recording on this very computer."""
+class Extras:
+    """lists: the signed lists of LynkOmni's optional parts as they are now; works(model, path) tries one on this very computer."""
     def __init__(self, folder, public, lists, works, free=lambda folder: shutil.disk_usage(folder).free):
         self.folder, self.public, self.lists, self.works, self.free = folder, public, lists, works, free
         self.shelves, self.busy, self.halt, self.lock = {}, None, False, threading.Lock()
@@ -48,8 +28,8 @@ class Ears:
         return self.shelves[model]
 
     def shelves_all(self):
-        """Every speech model's shelf, for the shop's other computers to copy from."""
-        return [self._shelf(m) for m in [SPEECH["model"]["id"], *(o["id"] for o in SPEECH["others"]), EYE, FINDER] if ours(m)]
+        """Every part's shelf, for the shop's other computers to copy from."""
+        return [self._shelf(m) for m in (EYE, FINDER)]
 
     def _offered(self):
         out = {}
@@ -62,18 +42,18 @@ class Ears:
         return os.path.join(self.folder, model, f"open-{m['step']}")
 
     def rows(self):
-        """One row for each speech model: {"model", "languages", "size", "left": bytes still to fetch, "state": "none", "coming", "ready" or "newer", "busy"}."""
+        """One row for each part: {"model", "size", "left": bytes still to fetch, "state": "none", "coming", "ready" or "newer", "busy"}."""
         out = []
         offered = self._offered()
         kept = [n for n in os.listdir(self.folder) if ours(n) and self._shelf(n).current()]
-        for model in sorted(set(offered) | set(kept), key=lambda x: (-len(languages(x)), x)):
+        for model in sorted(set(offered) | set(kept), reverse=True):
             shelf, m = self._shelf(model), offered.get(model)
             now, look = shelf.current(), shelf.offer(m) if m else {"ok": False}
             if not now and not m:
                 continue
             left = look["download"] if look["ok"] else 0
             state = ("newer" if look["ok"] else "ready") if now else "coming" if look["ok"] and left < m["size"] else "none"
-            out.append({"model": model, "languages": languages(model), "size": (m or now)["size"], "left": left, "state": state, "busy": self.busy == model})
+            out.append({"model": model, "size": (m or now)["size"], "left": left, "state": state, "busy": self.busy == model})
         return out
 
     def may(self, model):
@@ -86,7 +66,7 @@ class Ears:
         look = self._shelf(model).offer(m)
         if not look["ok"]:
             return {"ok": False, "why": look["why"]}
-        twice = m["size"] if model not in (SPEECH["model"]["id"], FINDER) else 0               # an archive is opened beside itself
+        twice = m["size"] if model != FINDER else 0                             # an archive is opened beside itself
         return {"ok": True, "why": None} if self.free(self.folder) >= look["download"] + twice + PACKAGE["room_left"] else {"ok": False, "why": "no_room"}
 
     def fetch(self, role, model, sources):
@@ -104,7 +84,7 @@ class Ears:
             if not got["ok"]:
                 return {"ok": False, "why": got["why"]}
             before, opened = shelf.current(), self._unpacked(model, m)
-            done = shelf.switch(m, lambda path: (rian_eye.unpack if model == EYE else _open_folder)(path, opened) and self.works(model, opened) if model == EYE or tarfile.is_tarfile(path) else self.works(model, path))
+            done = shelf.switch(m, lambda path: rian_eye.unpack(path, opened) and self.works(model, opened) if model == EYE else self.works(model, path))
             if not done["ok"]:
                 shutil.rmtree(opened, ignore_errors=True)
             elif before:
@@ -144,13 +124,3 @@ class Ears:
         """The meaning finder's (file, step) that is in use, or None, for services/rian_meaning.py."""
         now = self._shelf(FINDER).current()
         return (self._shelf(FINDER).file(now), now["step"]) if now else None
-
-    def files(self):
-        """{speech model: its file or folder}, for services/rian_speech.py hear."""
-        out = {}
-        for model in os.listdir(self.folder):
-            now = self._shelf(model).current() if languages(model) else None
-            if now:
-                opened = self._unpacked(model, now)
-                out[model] = opened if os.path.isdir(opened) else self._shelf(model).file(now)
-        return out

@@ -87,7 +87,7 @@ export function rhDaysBeside(chat: RhChat, i: number): { from: string; to: strin
 }
 function rhShow(chat: RhChat, whole: boolean, subject: string, records: readonly RhSource[], known: Readonly<Record<string, RiFrac>>): void {
   const t = rhLast(chat)!, stands = rhSources({ ...chat, turns: chat.turns.slice(0, -1) }, records); let text = "", state = "checked"; const sums: [string, string][] = [];
-  if (!t.days) { const asked = [...chat.turns].reverse().find((x) => x.who === "person")?.text ?? "", to = rhCalendar(asked, [...chat.files.flatMap((f) => f.passages), ...records.map((r) => r.text)], chat.day), near = new Set([asked, ...rhStanding(asked, [...chat.files.flatMap((f) => f.passages), ...records.map((r) => r.text)])].flatMap((x) => rtmDays(x, chat.day))); if (to.length) t.days = { from: chat.day, to, ...(near.has(to[0]![0]) ? {} : { far: true as const }) }; }   // kept with the answer, so "Check this" shows the same count later on
+  if (!t.days) { const asked = [...chat.turns].reverse().find((x) => x.who === "person")?.text ?? "", to = rhCalendar(asked, [...chat.files.flatMap((f) => f.passages), ...records.map((r) => r.text)], chat.day), near = new Set([asked, ...rhStanding(asked, [...chat.files.flatMap((f) => f.passages), ...records.map((r) => r.text)])].flatMap((x) => rtmDays(x, chat.day))); if (to.length) t.days = { from: chat.day, to, ...(near.has(to[0]![0]) || asked.toUpperCase() === asked.toLowerCase() ? {} : { far: true as const }) }; }   // kept with the answer, so "Check this" shows the same count later on
   if (t.days) stands.push({ name: "calendar", text: t.days.to.map(([, n]) => Math.abs(n)).join("; ") });
   const cut = rhCircling(t.raw), dec = rhDecimal(chat, stands);
   for (const s of rhSentences(cut === null ? t.raw : t.raw.slice(0, cut), whole && cut === null)[0]) { const c = rcCheck(s, [...stands, ...rhDated(s, t, chat.day)], subject, known, dec); if (c.state === "held" || rhRude(c.show!) || t.doubt && c.sums.length) { state = "held"; break; } text += c.show!; sums.push(...c.sums); if (c.state === "not_checked") state = "not_checked"; else { stands.push({ name: c.yours ? "you" : "answer", text: c.show! }); if (c.yours && state === "checked") state = "yours"; } }
@@ -174,6 +174,32 @@ export function rhOtherPaper(chat: RhChat, i: number, records: readonly RhSource
     const of = (l: { codes: string[] }): boolean => l.codes.some((c) => named.includes(c)), own = lines.filter(of), there = own.flatMap((l) => l.has), said = riNumbersIn(bare(s), dec).filter((v) => !has(mine, v) && !out.has(riShown(v).text)), paid = (bare(s).match(RH_MONEY) ?? []).flatMap((m) => riNumbersIn(m, dec)).filter((v) => has(said, v));
     if (said.some((v) => !has(there, v) && lines.some((l) => !of(l) && has(l.has, v))) || paid.length && !paid.some((v) => has(there, v))) return { value: named.sort()[0]!, name: own[0]!.name, line: Array.from(own[0]!.line).slice(0, RIAN_CHAT.where_chars).join("") };
   }
+  return null;
+}
+/** The names of a list that stand in a text: whole, or by a first word of at least four letters that no other name of the list begins with; what follows a name counts as its ending. */
+export function rhNamed(text: string, names: readonly string[]): Set<string> {
+  const plain = (x: string): string => x.normalize("NFC").toLowerCase().split(/\s+/u).filter((w) => w).join(" "), letter = (c: string | undefined): boolean => c !== undefined && /\p{L}/u.test(c), first = names.map((n) => plain(n).split(" ")[0]!), out = new Set<string>();
+  let t = Array.from(plain(text)); const find = (w: readonly string[], from: number): number => { for (let k = from; k + w.length <= t.length; k++) if (w.every((c, j) => t[k + j] === c)) return k; return -1; };
+  const ways = [...names.map((n) => [Array.from(plain(n)), n] as const), ...names.flatMap((n, k) => { const f = Array.from(first[k]!); return f.length >= 4 && first.filter((x) => x === first[k]).length === 1 ? [[f, n] as const] : []; })];
+  for (const [w, n] of ways.sort((a, b) => b[0].length - a[0].length || (a[0].join("") < b[0].join("") ? -1 : a[0].join("") > b[0].join("") ? 1 : 0))) {
+    const free = rzUnspaced(w[0]!);
+    for (let at = find(w, 0); at >= 0; at = find(w, at + 1)) if (free || !(at > 0 && letter(t[at - 1])) && (w.length >= 4 || !letter(t[at + w.length]))) { out.add(n); t = [...t.slice(0, at), ...w.map(() => "\n"), ...t.slice(at + w.length)]; }
+  }
+  return out;
+}
+/** An answer that puts a paper or an amount with someone it does not belong to, above all a message to one customer about another's invoice: the record's own line, or null. */
+export function rhOtherPerson(chat: RhChat, i: number, records: readonly RhSource[] = []): RhWhere | null {
+  const dec = rhDecimal(chat, [...chat.files.map((f) => ({ name: f.name, text: f.passages.join("\n") })), ...records]), t = chat.turns[i] as RhAnswer, bare = (x: string): string => x.replace(RH_CODE, " "), has = (vs: readonly RiFrac[], v: RiFrac): boolean => vs.some((x) => riSame(x, v));
+  const rows = records.flatMap((r) => r.text.split("\n").flatMap((x) => { const p = x.split(" \u00b7 "); return p.length > 2 && rhCodesIn(p[0]!).length && p[1]!.trim() ? [{ name: r.name, line: x.trim(), codes: rhCodesIn(p[0]!), who: p[1]!.trim() }] : []; }));
+  const names = [...new Set(rows.map((x) => x.who))].sort(), whole = rhNamed(t.text, names), show = (x: { name: string; line: string }, value: string): RhWhere => ({ value, name: x.name, line: Array.from(x.line).slice(0, RIAN_CHAT.where_chars).join("") }); if (!whole.size) return null;
+  for (const s of rhSentences(t.text, true)[0]) {
+    const here = rhNamed(s, names), whom = here.size === 1 ? here : whole;
+    for (const c of [...new Set(rhCodesIn(s))].sort()) { const own = rows.filter((x) => x.codes.includes(c)); if (own.length && !own.some((x) => whom.has(x.who))) return show(own[0]!, c); }
+  }
+  if (whole.size > 1) return null;
+  const asked = [...chat.turns.slice(0, i)].reverse().find((x) => x.who === "person")?.text ?? "", out = new Set((t.sums ?? []).map(([, v]) => v)), others = new Set(rows.filter((x) => !whole.has(x.who)).map((x) => x.line));
+  const fine = [...riNumbersIn(asked, dec), ...records.flatMap((r) => r.text.split("\n")).filter((x) => !others.has(x.trim())).flatMap((x) => riNumbersIn(bare(x), dec))];
+  for (const m of bare(t.text).match(RH_MONEY) ?? []) for (const v of riNumbersIn(m, dec)) { const own = rows.filter((x) => has(riNumbersIn(bare(x.line), dec), v)); if (own.length && !has(fine, v) && !out.has(riShown(v).text)) return show(own[0]!, riShown(v).text); }
   return null;
 }
 /** A checked answer whose one figure stands in a line that shares no telling word with the question or the answer, as when sugar is given the price of rice: that line, or null. */

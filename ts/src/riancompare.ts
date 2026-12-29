@@ -1,7 +1,7 @@
 /** LynkRian: compare two documents, the port of core/rian_compare.py (cases: contract/vectors/rian-compare.v1.json, python3
  *  tools/rian_compare_vectors.py). Every difference is found exactly, with no model and on the person's own device; only spacing is not
  *  compared. No DOM. */
-import { riNumbersIn, riOwnDecimal } from "./rian.js";
+import { riNumbersIn, riOwnDecimal, riUnsure } from "./rian.js";
 
 const RQ_ENDS = ".!?\u061f\u0964\u06d4\u1362", RQ_UNSPACED_ENDS = "\u3002\uff01\uff1f", RQ_SPACES = " \t\r\u00a0\u202f\u3000", RQ_MARKS = ".,;:!?()[]\"\u201c\u201d\u00ab\u00bb\u060c\u061b\u061f\u06d4\u0964\u1361\u1362\u1363";
 const RQ_UNSPACED: readonly [number, number][] = [[0x0e00, 0x0eff], [0x1000, 0x109f], [0x1780, 0x17ff], [0x3001, 0x30ff], [0x3400, 0x9fff], [0xff01, 0xff5e]], RQ_UNITS_MAX = 20000, RQ_WORK_MAX = 4_000_000;
@@ -53,7 +53,7 @@ function rqParts(was: string, now: string): { parts: RqPart[]; kept: number; all
 /** Every difference between two texts: changed (was, now, parts), removed (was), added (now) or moved (was). a and b count sentences from 0. */
 export function rqCompare(first: string, second: string): RqResult {
   const a = rqUnits(first), b = rqUnits(second); if (Math.max(a.length, b.length) > RQ_UNITS_MAX) return { ok: false, why: "too_long" }; const same = rqSame(a, b); if (!same) return { ok: false, why: "too_long" };
-  const da = riOwnDecimal([first]), db = riOwnDecimal([second]), figures = (t: string, d: string): string => riNumbersIn(t, d).map((v) => `${v.n}/${v.d}`).sort().join(), inA = new Set(same.map((p) => p[0])), inB = new Set(same.map((p) => p[1]));
+  const da = riOwnDecimal([first]), db = riOwnDecimal([second]), figures = (t: string, d: string): string => riNumbersIn(t, d).map((v) => `${v.n}/${v.d}`).sort().concat(riUnsure(t, d).sort()).join(), inA = new Set(same.map((p) => p[0])), inB = new Set(same.map((p) => p[1]));
   const left = new Set(a.map((_, i) => i).filter((i) => !inA.has(i))), moved = new Map<number, number>(), spare = new Map<string, number[]>(); for (const i of left) spare.set(a[i]!, [...(spare.get(a[i]!) ?? []), i]);
   b.forEach((u, j) => { if (!inB.has(j) && spare.get(u)?.length) moved.set(j, spare.get(u)!.shift()!); }); for (const i of moved.values()) left.delete(i);
   const rows: RqRow[] = [], added = (n: number): void => void rows.push({ kind: "added", b: n, now: b[n]!, figure: !!figures(b[n]!, db) }); let i = 0, j = 0;

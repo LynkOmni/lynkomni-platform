@@ -151,7 +151,7 @@ def _show(chat, whole, subject, records, known):
         if days:
             asked = next((x["text"] for x in reversed(chat["turns"]) if x["who"] == "person"), "")
             near = [d for x in [asked] + standing(asked, [p for f in chat["files"] for p in f["passages"]] + [r["text"] for r in records]) for d in rian_contract.days_in(x, chat["day"])]
-            t["days"] = {"from": chat["day"], "to": [list(x) for x in days], **({} if days[0][0] in near else {"far": True})}   # kept with the answer, so "Check this" shows the same count later on
+            t["days"] = {"from": chat["day"], "to": [list(x) for x in days], **({} if days[0][0] in near or asked.upper() == asked.lower() else {"far": True})}   # in a script without capitals nobody can tell a name   # kept with the answer, so "Check this" shows the same count later on
     if "days" in t:
         stands.append({"name": "calendar", "text": "; ".join(str(abs(n)) for _, n in t["days"]["to"])})
     cut = circling(t["raw"])
@@ -324,6 +324,53 @@ def other_paper(chat, i, records=()):
         strange = [v for v in said if v not in there and any(v in x[3] for x in lines if not x[2] & named)]
         if strange or paid and not any(v in there for v in paid):
             return {"value": sorted(named)[0], "name": own[0][0], "line": own[0][1][:CHAT["where_chars"]]}
+    return None
+
+
+def _named(text, names):
+    """The names of a list that stand in a text: written whole, or by a first word of at least four letters that no other name of the list begins with.
+    The longest is looked for first, and what follows a name counts as its ending (Fabrikamnak)."""
+    plain = lambda x: " ".join(unicodedata.normalize("NFC", x).lower().split())  # noqa: E731
+    t, out, first = plain(text), set(), [plain(n).split(" ")[0] for n in names]
+    ways = [(plain(n), n) for n in names] + [(f, n) for f, n in zip(first, names) if len(f) >= 4 and first.count(f) == 1]
+    for w, n in sorted(ways, key=lambda x: (-len(x[0]), x[0])):
+        free, at = any(x <= ord(w[0]) <= y for x, y in rian_zap._UNSPACED), t.find(w)
+        while at >= 0:
+            end = at + len(w)
+            if free or not (at and t[at - 1].isalpha()) and (len(w) >= 4 or not t[end:end + 1].isalpha()):
+                out.add(n)
+                t = t[:at] + "\n" * len(w) + t[end:]
+            at = t.find(w, at + 1)
+    return out
+
+
+def other_person(chat, i, records=()):
+    """An answer that puts a paper or an amount with someone it does not belong to, above all a message to one customer about another's invoice:
+    {"value", "name", "line"} the record's own line, or None. Whose a paper is comes only from a line LynkOmni wrote itself ("Invoice INV-201 · Contoso · ...")."""
+    dec, t = _decimal(chat, [{"name": f["name"], "text": "\n".join(f["passages"])} for f in chat["files"]] + list(records)), chat["turns"][i]
+    rows = [(r["name"], x.strip(), set(_CODE.findall(p[0])), p[1].strip()) for r in records for x in r["text"].split("\n") for p in [x.split(" \u00b7 ")] if len(p) > 2 and _CODE.search(p[0]) and p[1].strip()]
+    names = sorted({x[3] for x in rows})
+    shown = lambda x, v: {"value": v, "name": x[0], "line": x[1][:CHAT["where_chars"]]}  # noqa: E731
+    whole = _named(t["text"], names)
+    if not whole:
+        return None
+    for s in sentences(t["text"], True)[0]:
+        here = _named(s, names)
+        whom = here if len(here) == 1 else whole
+        for c in sorted(set(_CODE.findall(s))):
+            own = [x for x in rows if c in x[2]]
+            if own and not any(x[3] in whom for x in own):
+                return shown(own[0], c)
+    if len(whole) > 1:
+        return None
+    lines = [x for r in records for x in r["text"].split("\n")]
+    asked = next((x["text"] for x in reversed(chat["turns"][:i]) if x["who"] == "person"), "")
+    fine = {*rian.numbers_in(asked, dec), *(v for x in lines if not any(x.strip() == y[1] and y[3] not in whole for y in rows) for v in rian.numbers_in(_CODE.sub(" ", x), dec))}
+    for m in _MONEY.findall(_CODE.sub(" ", t["text"])):
+        for v in rian.numbers_in(m, dec):
+            own = [x for x in rows if v in rian.numbers_in(_CODE.sub(" ", x[1]), dec)]
+            if own and v not in fine and rian.shown(v)[0] not in {y for _, y in t.get("sums", [])}:
+                return shown(own[0], rian.shown(v)[0])
     return None
 
 

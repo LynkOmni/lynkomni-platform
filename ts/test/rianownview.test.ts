@@ -19,14 +19,13 @@ test("another computer only within the plan, and hours only as real times", () =
   v.input("from", "20:30"); v.act("hours"); assert.deepEqual(p.state().hours, ["20:30", "07:00"]); v.input("from", ""); v.input("to", ""); v.act("hours"); assert.equal(p.state().hours, null);
   v.act("on"); assert.ok(!/rn:own:add/.test(v.html(""))); assert.equal(p.state().on, false);
 });
-test("speech is downloaded only on a tap, with its languages by name and its size, and goes only after a second tap", () => {
-  const { v, p } = make(3), at = () => p.state().speech![0]!; assert.match(v.html(""), /English · Filipino · French[^<]*Vietnamese<\/strong><span>574 MB/); assert.equal(at().state, "none");
-  v.act(`get:${at().model}`); assert.equal(at().state, "ready"); assert.ok(!v.html("").includes(`rn:own:get:${at().model}`)); v.act(`sure:${at().model}`); assert.equal(at().state, "ready"); assert.ok(v.html("").includes(W["rn_own_deaf"]!)); v.act(`unload:${at().model}`); assert.equal(at().state, "none");
-  const eye = p.state().speech![1]!; assert.deepEqual([eye.languages.length, eye.state], [0, "none"]); assert.ok(v.html("").includes(W["rn_own_eye"]!)); assert.match(v.html(""), /<li><span>1[.,]8 GB<\/span>/);
-  const near = p.state().speech![2]!; assert.deepEqual([near.languages.length, near.state], [0, "none"]); assert.ok(v.html("").includes(W["rn_own_near"]!)); assert.match(v.html(""), /137 MB/); v.act(`get:${near.model}`); v.act(`sure:${near.model}`); assert.ok(v.html("").includes(W["rn_own_near_no"]!) && !v.html("").includes(W["rn_own_blind"]!));
-  v.act(`get:${eye.model}`); assert.equal(at().state, "none"); v.act(`sure:${eye.model}`); assert.ok(v.html("").includes(W["rn_own_blind"]!)); v.act(`unload:${eye.model}`); assert.equal(p.state().speech![1]!.state, "none");
-  const e = { model: "m", languages: ["fr"], size: 2_400_000_000, left: 600_000_000, state: "coming" as const, busy: true }, asked: string[] = [], place = { ...p, state: () => ({ ...p.state(), speech: [e, { ...e, model: "n", busy: false }] }), ear: (m: string, w: string) => { asked.push(`${w} ${m}`); return w !== "get"; } };
-  const o = new RnOwnView({ t: (k) => W[k]!, icon: () => "", place: place as never, people: () => [], lang: () => "de" }); assert.match(o.html(""), /Französisch<\/strong><span>600 MB<\/span><div class="rn-row"><progress max="100" value="75"/);
+test("an optional part is downloaded only on a tap, with its size shown, and goes only after a second tap", () => {
+  const { v, p } = make(3), eye = p.state().extras![0]!, near = p.state().extras![1]!, is = (m: string): string => p.state().extras!.find((x) => x.model === m)!.state;
+  assert.equal(eye.state, "none"); assert.ok(v.html("").includes(W["rn_own_eye"]!) && v.html("").includes(W["rn_own_near"]!)); assert.match(v.html(""), /<li><span>1[.,]8 GB<\/span>/); assert.match(v.html(""), /137 MB/);
+  v.act(`get:${near.model}`); assert.equal(is(near.model), "ready"); assert.ok(!v.html("").includes(`rn:own:get:${near.model}`)); v.act(`sure:${near.model}`); assert.equal(is(near.model), "ready"); assert.ok(v.html("").includes(W["rn_own_near_no"]!) && !v.html("").includes(W["rn_own_blind"]!)); v.act(`unload:${near.model}`); assert.equal(is(near.model), "none");
+  v.act(`get:${eye.model}`); v.act(`sure:${eye.model}`); assert.ok(v.html("").includes(W["rn_own_blind"]!)); v.act(`unload:${eye.model}`); assert.equal(is(eye.model), "none");
+  const e = { model: "m", size: 2_400_000_000, left: 600_000_000, state: "coming" as const, busy: true }, asked: string[] = [], place = { ...p, state: () => ({ ...p.state(), extras: [e, { ...e, model: "n", busy: false }] }), extra: (m: string, w: string) => { asked.push(`${w} ${m}`); return w !== "get"; } };
+  const o = new RnOwnView({ t: (k) => W[k]!, icon: () => "", place: place as never, people: () => [], lang: () => "de" }); assert.match(o.html(""), /<span>600 MB<\/span><div class="rn-row"><progress max="100" value="75"/);
   o.act("halt:m"); o.act("get:n"); assert.deepEqual(asked, ["stop m", "get n"]); assert.equal(o.html("").split(W["rn_own_room"]!).length, 2);                                 // said once, at its own row
 });
 test("on a real shop computer the page shows only what the program said, also when it answers later or not at all", async () => {
@@ -38,8 +37,8 @@ test("on a real shop computer the page shows only what the program said, also wh
 });
 
 test("a computer too weak for a chat model still lets devices in and offers the small parts that fit, nothing else", () => {
-  const sample = new RnOwnSample(() => 3, "Till", ["c1"]), full = sample.state(), weak = (speech: RnOwnState["speech"]): string => new RnOwnView({ t: (k) => W[k] ?? k, icon: () => "", people: () => [{ id: "c1", name: "Ama" }], place: { ...({} as RnOwnPlace), state: () => ({ ...full, weak: true, speech }) } as RnOwnPlace }).html("");
-  const some = weak(full.speech!.slice(2)); for (const w of ["rn_own_weak", "rn_own_on", "rn_own_devices", "rn_own_near"]) assert.ok(some.includes(W[w]!), w); for (const w of ["rn_own_help", "rn_own_hours", "rn_own_ear", "rn_own_eye"]) assert.ok(!some.includes(W[w]!), w);
+  const sample = new RnOwnSample(() => 3, "Till", ["c1"]), full = sample.state(), weak = (extras: RnOwnState["extras"]): string => new RnOwnView({ t: (k) => W[k] ?? k, icon: () => "", people: () => [{ id: "c1", name: "Ama" }], place: { ...({} as RnOwnPlace), state: () => ({ ...full, weak: true, extras }) } as RnOwnPlace }).html("");
+  const some = weak(full.extras!.slice(1)); for (const w of ["rn_own_weak", "rn_own_on", "rn_own_devices", "rn_own_near"]) assert.ok(some.includes(W[w]!), w); for (const w of ["rn_own_help", "rn_own_hours", "rn_own_eye"]) assert.ok(!some.includes(W[w]!), w);
   assert.ok(!weak([]).includes(W["rn_own_on"]!)); assert.ok(weak([]).includes(W["rn_own_weak"]!));
 });
 test("the app on the shop's computer reads the records for the phones' questions, and goes on when one fails", async () => {
