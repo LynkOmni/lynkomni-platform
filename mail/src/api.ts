@@ -1,6 +1,7 @@
 /** The one door between a mail screen and the engine. Every question a screen may ask is a line in CALLS, with the function of the plan it belongs to and who may ask it.
  * Each app has its own copy of this program, its own storage, logins and keys, and knows from birth which app it is: the sold app answers only what the plan marks for it,
  * and whatever isn't listed doesn't exist for it. Nothing here reaches from one app into the other. */
+import { buildMail } from "./build.js"; import { NO_PROOF } from "./parcel.js"; import type { Incoming, Reply } from "./post.js";
 import { linksIn, pressable } from "./links.js"; import { lookAtLink } from "./safelink.js";
 import type { SignRule } from "./signs.js"; import { wallOf, zoneOk } from "./when.js";
 import { MOST_WRITERS } from "./joint.js"; import type { Change as Piece } from "./together.js"; import { MOST_PEOPLE, type Head } from "./letter.js";
@@ -51,6 +52,7 @@ export interface ApiWorld {
   /** Lists of dangerous places that answer over the name service. */ linkLists?: string[];
   /** The services an email can become work in. */ work?(company: string): Promise<WorkHouse | null>;
   wake(company: string, mailbox: string): Promise<void>; tier(company: string): Promise<Tier>;
+  /** Lets an email in that was written on a page of ours, by the same way as every other. */ letIn(m: Incoming): Promise<Reply>;
   /** Puts a warning into one mailbox of the person, once, however often it is asked. */
   warn(company: string, mailbox: string, key: string, t: Told): Promise<void>;
   /** The way back in, sent to the address outside. */
@@ -595,7 +597,7 @@ export interface Asked { name: string; args: Args; /** The secret this device ho
 export interface Given { status: number; body: unknown; /** A new secret to hold, or "" to let go of it. */ token?: string; known?: string }
 /** Calls that open the door itself; nobody is signed in yet. */
 /** What a visitor with a file link may ask, without a login. */
-const VISIT = ["look.link", "lock.look", "lock.code", "lock.open", "trust.look", "trust.yes", "trust.code", "trust.ask", "trust.enter", "ask.open", "link.open", "link.begin", "stop.open", "stop.do", "stop.back"];
+const VISIT = ["look.link", "lock.look", "lock.code", "lock.open", "lock.answer", "trust.look", "trust.yes", "trust.code", "trust.ask", "trust.enter", "ask.open", "link.open", "link.begin", "stop.open", "stop.do", "stop.back"];
 const DOOR = ["in.password", "in.second", "in.question", "in.passkey", "in.first", "in.lost", "in.back"], SETUP = ["me", "me.ways", "me.out", "me.totp.start", "me.totp.finish", "me.key.start", "me.key.finish"];
 
 export class Api {
@@ -702,12 +704,17 @@ export class Api {
       }
       const s = await co.trustLook(id, code, now); return { from: { name: me.name, address: me.address }, to: s.to, name: s.name, days: s.days, state: s.state, opens: s.opens, now: s.now };
     });
+    if (name === "lock.answer") return this.visitor(id, async (_s, now, at) => {
+      const text = a.s("text", 20_000).replace(/\r\n?/g, "\n").trim(), files = (a.has("files") ? a.o<{ name: string; type: string; data: string }[]>("files", 2_800_000) : []).map((f) => { need(typeof f?.name === "string" && f.name.length <= 200 && typeof f.type === "string" && /^[\w.+-]*\/?[\w.+-]*$/.test(f.type) && typeof f.data === "string", "asked_wrong", "files"); try { return { name: f.name, type: f.type || "application/octet-stream", bytes: Uint8Array.from(atob(f.data), (c) => c.charCodeAt(0)) }; } catch { throw new MailError("asked_wrong", "files"); } }); need(text || files.length, "lock_answer_empty"); need(files.length <= 5, "lock_files_many", "5"); const key = a.s("key", 40); need(/^[0-9a-f]{16,40}$/.test(key), "asked_wrong", "key");
+      const x = await this.w.mailbox(at.company, at.box).lockAnswer(id, a.s("pass", 60), { key, as: a.so("as", 320) }, now); if (!x.proven) need(await this.w.registry().companyOf(x.from) !== at.company, "lock_answer_inside"); if (!x.fresh) return { sent: true, as: x.from }; const raw = await this.w.blob(x.key); need(raw, "link_over"); const m = readMail(raw!), who = [...m.to, ...m.cc].find((p) => plain(p.address) === x.from), back = (await this.w.company(at.company).mailbox(at.box)).address;
+      const reply = await this.w.letIn({ from: x.from, to: [back], at: now, proof: x.proven ? { ...NO_PROOF, spf: "pass", dkim: "pass", dmarc: "pass", seals: [domainOf(x.from)], locked: true } : { ...NO_PROOF, locked: true }, raw: buildMail({ from: { name: who?.name ?? "", address: x.from }, to: [x.to.address === back ? x.to : { name: x.to.name, address: back }], subject: /^re:/i.test(m.subject) ? m.subject : `Re: ${m.subject}`, text, date: now, mid: `lock.${key}.${id.slice(0, 12)}@${new URL(this.w.site).hostname}`, refs: m.mid ? [m.mid] : [], ...(files.length ? { files } : {}) }) }); need(reply.ok, "lock_answer_late"); return { sent: true, as: x.from };
+    });
     if (name.startsWith("lock.")) return this.visitor(id, async (_s, now, at) => {
       const box = this.w.mailbox(at.company, at.box), code = a.s("code", 60), o = await box.lockLook(id, code, now); if (name === "lock.look") return o; const to = a.so("to", 320);
       if (name === "lock.code") { if (await box.lockCode(id, code, to, now)) await this.w.wake(at.company, at.box); return { sent: true }; }
       const u = await box.lockOpen(id, code, { to, digits: a.so("digits", 40), password: a.so("password", 200) }, now), raw = await this.w.blob(u.key); need(raw, "link_over"); const m = readMail(raw!), way = (path: string): string => `${where.own ? "" : where.place ?? pathOf(this.w.site)}/api/locked?link=${id}&pass=${u.pass}&path=${encodeURIComponent(path)}`;
       const c = clean(m.html || `<div>${pressable(m.text, escapeText).replace(/\r?\n/g, "<br>")}</div>`, { pictures: "ask", inside: (cid) => { const f = m.files.find((x) => x.cid === cid); return f ? way(f.path) : null; } });
-      return { from: o.from, subject: m.subject, at: m.date ?? u.at, ends: u.ends, to: m.to, cc: m.cc, html: c.html, designed: false, files: m.files.filter((f) => !f.cid || !m.html.includes(f.cid)).map((f) => ({ name: f.name, size: f.bytes.length, type: f.type, link: way(f.path) })) };
+      return { from: o.from, pass: u.pass, me: u.address, subject: m.subject, at: m.date ?? u.at, ends: u.ends, to: m.to, cc: m.cc, html: c.html, designed: false, files: m.files.filter((f) => !f.cid || !m.html.includes(f.cid)).map((f) => ({ name: f.name, size: f.bytes.length, type: f.type, link: way(f.path) })) };
     });
     if (name === "ask.open") return this.visitor(id, async (_s, now, at) => { const x = await this.w.mailbox(at.company, at.box).askOpen(id, a.s("code", 60), now), m = await this.w.company(at.company).mailbox(at.box); return { ...x, now, from: { name: m.name, address: m.address } }; });
     if (name === "link.open") return this.visitor(id, async (s, now, at) => { const v = await s.visit(id, a.s("code", 60), a.so("password", 200), now), m = await this.w.company(at.company).mailbox(at.box); return { kind: v.link.kind, note: v.link.note, ends: v.link.ends, pass: v.pass, files: v.files, most: v.most, from: { name: m.name, address: m.address } }; });

@@ -224,6 +224,7 @@ export class Mailbox {
   async lockCode(id: string, code: string, to: string, now: number): Promise<boolean> { const go = await this.locks.wants(id, code, to, now); if (go) this.job("lock_code", `lock:${id}:${plain(to)}:${now}`, { lock: id, to: plain(to) }, now); return go; }
   lockDigits(id: string, to: string, now: number): ReturnType<Locks["digits"]> { return this.locks.digits(id, to, now); }
   lockOpen(id: string, code: string, by: { to?: string; digits?: string; password?: string }, now: number): ReturnType<Locks["open"]> { return this.locks.open(id, code, by, now); }
+  lockAnswer(id: string, pass: string, x: { key: string; as: string }, now: number): ReturnType<Locks["answers"]> { return this.locks.answers(id, pass, x, now); }
   lockPassed(id: string, pass: string, now: number): Promise<string> { return this.locks.passed(id, pass, now); }
   /** Ends it at once: the link opens nothing any more, and the email behind it is deleted. The writer's own copy stays. */
   lockEnd(family: string, now: number): boolean { const l = this.locks.of(family, now); if (!l || l.over) return false; const key = this.locks.end(l.id, true); if (key) this.job("files", `files:${key}:${now}`, { key }, now); return true; }

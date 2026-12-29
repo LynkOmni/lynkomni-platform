@@ -9,7 +9,7 @@ import { escapeText } from "./clean.js";
 
 const DAY = 86_400_000, HOUR = 3_600_000;
 /** The longest an email can stay behind its link; how long a code works; how many wrong tries it stands; how many codes one address gets in an hour and in a day. */
-export const LOCK_DAYS = 365, CODE_LIVES = 10 * 60_000, CODE_TRIES = 5, CODES_AN_HOUR = 5, CODES_A_DAY = 15;
+export const LOCK_DAYS = 365, CODE_LIVES = 10 * 60_000, CODE_TRIES = 5, CODES_AN_HOUR = 5, CODES_A_DAY = 15, ANSWERS_A_DAY = 20;
 export type LockHow = "code" | "password";
 /** What the writer chose, as it stands in the draft. `pass` is the password already made unreadable; the password itself is kept nowhere. */
 export interface LockWish { how: LockHow; days: number; hint?: string; pass?: string; /** The words of the notice, in the writer's language. */ say?: Partial<LockSay> }
@@ -46,7 +46,7 @@ export function codeMail(l: { digits: string; say: LockSay; from: Person }, to: 
 export class Locks {
   constructor(private s: Sql) {
     shape(s, "locks", [["CREATE TABLE locks (id TEXT PRIMARY KEY, letter TEXT NOT NULL UNIQUE, code TEXT NOT NULL, open TEXT NOT NULL, family TEXT NOT NULL DEFAULT '', notice TEXT NOT NULL DEFAULT '', how TEXT NOT NULL, pass TEXT NOT NULL, hint TEXT NOT NULL, say TEXT NOT NULL, sender TEXT NOT NULL, key TEXT NOT NULL DEFAULT '', at INTEGER NOT NULL, ends INTEGER NOT NULL, over INTEGER NOT NULL DEFAULT 0, wrong INTEGER NOT NULL DEFAULT 0, wait INTEGER NOT NULL DEFAULT 0, used INTEGER NOT NULL DEFAULT 0, last INTEGER)", "CREATE INDEX locks_family ON locks (family)", "CREATE INDEX locks_ends ON locks (ends) WHERE key != ''",
-      "CREATE TABLE lock_people (lock TEXT NOT NULL, address TEXT NOT NULL, digits TEXT NOT NULL DEFAULT '', until INTEGER NOT NULL DEFAULT 0, tries INTEGER NOT NULL DEFAULT 0, first INTEGER, last INTEGER, PRIMARY KEY (lock, address)) WITHOUT ROWID", "CREATE TABLE lock_codes (lock TEXT NOT NULL, address TEXT NOT NULL, at INTEGER NOT NULL)", "CREATE INDEX lock_codes_who ON lock_codes (lock, address, at)", "CREATE TABLE lock_passes (pass TEXT PRIMARY KEY, lock TEXT NOT NULL, address TEXT NOT NULL, ends INTEGER NOT NULL)"]]);
+      "CREATE TABLE lock_people (lock TEXT NOT NULL, address TEXT NOT NULL, digits TEXT NOT NULL DEFAULT '', until INTEGER NOT NULL DEFAULT 0, tries INTEGER NOT NULL DEFAULT 0, first INTEGER, last INTEGER, PRIMARY KEY (lock, address)) WITHOUT ROWID", "CREATE TABLE lock_codes (lock TEXT NOT NULL, address TEXT NOT NULL, at INTEGER NOT NULL)", "CREATE INDEX lock_codes_who ON lock_codes (lock, address, at)", "CREATE TABLE lock_passes (pass TEXT PRIMARY KEY, lock TEXT NOT NULL, address TEXT NOT NULL, ends INTEGER NOT NULL)"], ["CREATE TABLE lock_answers (lock TEXT NOT NULL, key TEXT NOT NULL, at INTEGER NOT NULL, PRIMARY KEY (lock, key)) WITHOUT ROWID"]]);
   }
   /** Makes the lock for an email that leaves. Asked again after a stop, it gives the same link, so nobody gets two; the readable code is forgotten once the email is on its way. */
   async make(letter: string, w: LockWish, sender: Person, people: string[], now: number): Promise<{ id: string; code: string; ends: number; key: string }> {
@@ -86,6 +86,12 @@ export class Locks {
   }
   /** For a picture or a file in it. A lock that ended ends its passes with it. */
   async passed(id: string, pass: string, now: number): Promise<string> { const r = one<{ key: string }>(this.s, "SELECT l.key FROM lock_passes p JOIN locks l ON l.id = p.lock WHERE p.pass = ? AND p.lock = ? AND p.ends > ? AND l.over = 0 AND l.ends > ? AND l.key != ''", await digest(pass), id, now, now); return r?.key ?? no("link_over"); }
+  /** Somebody who opened the email writes back from its page. Who opened it with a code is known by their address; who opened it with a password says which of the readers they are, and that is then no proof. The same answer sent twice counts once. */
+  async answers(id: string, pass: string, x: { key: string; as: string }, now: number): Promise<{ key: string; from: string; proven: boolean; to: Person; fresh: boolean }> {
+    const r = one<{ key: string; sender: string; address: string }>(this.s, "SELECT l.key, l.sender, p.address FROM lock_passes p JOIN locks l ON l.id = p.lock WHERE p.pass = ? AND p.lock = ? AND p.ends > ? AND l.over = 0 AND l.ends > ? AND l.key != ''", await digest(pass), id, now, now); if (!r) return no("link_over"); const all = this.s.all<{ address: string }>("SELECT address FROM lock_people WHERE lock = ? ORDER BY address", id).map((p) => p.address), as = plain(x.as), from = r.address || (all.length === 1 ? all[0]! : all.includes(as) ? as : no("lock_answer_who"));
+    const fresh = !one(this.s, "SELECT 1 FROM lock_answers WHERE lock = ? AND key = ?", id, x.key); if (fresh) { if (one<{ n: number }>(this.s, "SELECT count(*) n FROM lock_answers WHERE lock = ? AND at > ?", id, now - DAY)!.n >= ANSWERS_A_DAY) no("lock_answers_many", String(ANSWERS_A_DAY)); this.s.run("INSERT INTO lock_answers (lock, key, at) VALUES (?, ?, ?)", id, x.key, now); }
+    return { key: r.key, from, proven: !!r.address, to: JSON.parse(r.sender) as Person, fresh };
+  }
   /** What the writer sees under their own email. */
   of(family: string, now: number): (LockState & { id: string; notice: string }) | null {
     const r = one<Row>(this.s, "SELECT * FROM locks WHERE family = ?", family); if (!r) return null;
@@ -94,5 +100,5 @@ export class Locks {
   /** Ends it now. Gives back what has to be deleted. */
   end(id: string, called: boolean): string { const r = this.row(id); if (!r || r.over) return ""; this.s.tx(() => { this.s.run("UPDATE locks SET over = ?, key = '', pass = '', open = '' WHERE id = ?", called ? 2 : 1, id); this.s.run("DELETE FROM lock_passes WHERE lock = ?", id); this.s.run("DELETE FROM lock_codes WHERE lock = ?", id); this.s.run("UPDATE lock_people SET digits = '', until = 0 WHERE lock = ?", id); }); return r.key; }
   /** What the clock does: those whose time is over end, and a year later their traces go. */
-  tidy(now: number): string[] { const keys = this.s.all<{ id: string }>("SELECT id FROM locks WHERE over = 0 AND ends <= ? LIMIT 500", now).map((r) => this.end(r.id, false)).filter(Boolean); this.s.run("DELETE FROM lock_people WHERE lock IN (SELECT id FROM locks WHERE over > 0 AND ends < ?)", now - 365 * DAY); this.s.run("DELETE FROM locks WHERE over > 0 AND ends < ?", now - 365 * DAY); this.s.run("DELETE FROM lock_codes WHERE at < ?", now - DAY); return keys; }
+  tidy(now: number): string[] { const keys = this.s.all<{ id: string }>("SELECT id FROM locks WHERE over = 0 AND ends <= ? LIMIT 500", now).map((r) => this.end(r.id, false)).filter(Boolean); this.s.run("DELETE FROM lock_answers WHERE lock IN (SELECT id FROM locks WHERE over > 0 AND ends < ?)", now - 365 * DAY); this.s.run("DELETE FROM lock_people WHERE lock IN (SELECT id FROM locks WHERE over > 0 AND ends < ?)", now - 365 * DAY); this.s.run("DELETE FROM locks WHERE over > 0 AND ends < ?", now - 365 * DAY); this.s.run("DELETE FROM lock_codes WHERE at < ?", now - DAY); return keys; }
 }

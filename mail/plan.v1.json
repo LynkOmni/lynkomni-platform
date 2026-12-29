@@ -91,7 +91,7 @@
   {"id": "own_name_on_automatic_emails", "group": "Automatic emails and forwarding", "name": "Own name on automatic emails", "for": "both", "step": 3, "tiers": [false, false, true, true], "state": "to_build"},
   {"id": "clash_check", "group": "Automatic emails and forwarding", "name": "Clash check", "for": "both", "step": 2, "tiers": [false, false, true, true], "state": "engine"},
   {"id": "one_stop_list", "group": "Automatic emails and forwarding", "name": "One stop list", "for": "both", "step": 2, "tiers": [true, true, true, true], "state": "engine"},
-  {"id": "locked_email", "group": "Privacy", "name": "Locked email", "for": "both", "step": 2, "tiers": [false, true, true, true], "state": "part"},
+  {"id": "locked_email", "group": "Privacy", "name": "Locked email", "for": "both", "step": 2, "tiers": [false, true, true, true], "state": "engine"},
   {"id": "full_lock_between_two_people", "group": "Privacy", "name": "Full lock between two people", "for": "both", "step": 3, "tiers": [false, true, true, true], "state": "to_build"},
   {"id": "tracker_blocking", "group": "Privacy", "name": "Tracker blocking", "for": "both", "step": 1, "tiers": [true, true, true, true], "state": "engine"},
   {"id": "hidden_addresses", "group": "Privacy", "name": "Hidden addresses", "for": "both", "step": 2, "tiers": ["3", "30", "No limit", "No limit"], "state": "engine"},

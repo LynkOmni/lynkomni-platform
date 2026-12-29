@@ -6,7 +6,7 @@ import { NO_HOME, type Home } from "./domain.js";
 import { buildMail } from "./build.js";
 import { NO_PROOF, toParcel } from "./parcel.js";
 import type { ApiWorld, Tier } from "./api.js";
-import type { Far, Outgoing, World } from "./post.js";
+import { PostRoom, type Far, type Outgoing, type World } from "./post.js";
 import type { Fetcher, Poster } from "./outside.js";
 import type { Notice, SignIn, Told } from "./signin.js";
 import type { Shares } from "./share.js";
@@ -36,7 +36,7 @@ export interface Beside { app: string; site: string; signin(shard: string): Far<
 const never = async (n: string): Promise<never> => { throw new NotNow(n); };
 export function apiWorld(w: World, x: Beside): ApiWorld {
   const host = new URL(x.site).hostname;
-  return { site: homeOf(x.site), registry: () => w.registry(), blob: x.blob, fetcher: x.fetcher ?? (async () => { throw new Error("no_outside"); }), poster: x.poster ?? (async () => { throw new Error("no_outside"); }), dns: x.dns ?? { txt: never, a: never, aaaa: never, mx: never }, home: x.home ?? (async () => NO_HOME), signin: x.signin, shares: x.shares, tier: x.tier, wayBack: x.wayBack, ...(x.pushKey ? { pushKey: x.pushKey } : {}), ...(x.smart ? { smart: x.smart } : {}), ...(x.places ? { places: x.places } : {}), ...(x.linkLists?.length ? { linkLists: x.linkLists } : {}), ...(w.work ? { work: (c: string) => w.work!(c) } : {}), ...(w.alertsFrom?.length ? { alertsFrom: w.alertsFrom } : {}), company: (id) => w.company(id), mailbox: (c, id) => w.mailbox(c, id), ...(w.dial ? { dial: w.dial.bind(w) } : {}), keeper: (c, b) => w.keeper(c, b), wake: (c, id) => w.wake(c, id), now: x.now ?? Date.now, broke: x.broke ?? ((ref, e) => console.error("mail", ref, e)),
+  return { site: homeOf(x.site), registry: () => w.registry(), blob: x.blob, fetcher: x.fetcher ?? (async () => { throw new Error("no_outside"); }), poster: x.poster ?? (async () => { throw new Error("no_outside"); }), dns: x.dns ?? { txt: never, a: never, aaaa: never, mx: never }, home: x.home ?? (async () => NO_HOME), signin: x.signin, shares: x.shares, tier: x.tier, wayBack: x.wayBack, ...(x.pushKey ? { pushKey: x.pushKey } : {}), ...(x.smart ? { smart: x.smart } : {}), ...(x.places ? { places: x.places } : {}), ...(x.linkLists?.length ? { linkLists: x.linkLists } : {}), ...(w.work ? { work: (c: string) => w.work!(c) } : {}), ...(w.alertsFrom?.length ? { alertsFrom: w.alertsFrom } : {}), company: (id) => w.company(id), mailbox: (c, id) => w.mailbox(c, id), ...(w.dial ? { dial: w.dial.bind(w) } : {}), keeper: (c, b) => w.keeper(c, b), letIn: (m) => new PostRoom(w).receive(m), wake: (c, id) => w.wake(c, id), now: x.now ?? Date.now, broke: x.broke ?? ((ref, e) => console.error("mail", ref, e)),
     warn: async (company, mailbox, key, t) => {
       const box = await w.company(company).mailbox(mailbox), s = noticeWords(t), from = { name: x.app, address: `security@${host}` }, raw = buildMail({ from, to: [{ name: box.name, address: box.address }], subject: s.subject, text: s.text, html: `<p>${escapeText(s.text)}</p>`, date: t.at, mid: `warning.${key}@${host}`, more: [["Auto-Submitted", "auto-generated"]] });
       const { parcel } = await toParcel(raw, "", { ...NO_PROOF, spf: "pass", dkim: "pass", dmarc: "pass", seals: [host] }, t.at), k = w.keeper(company, box.branch), at = k.key(parcel.family); await k.hold(at, mailbox, t.at); await k.save(at, raw);
