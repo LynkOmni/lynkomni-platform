@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-kUtjRyTxIzK3pRcTNQb9UOjorZ4MnrbfYnkrP0dnVmk='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-Qxq47/9fIyMIOwXozvG6hUJTOGlDDxYeTU2kZteRJWs='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkBooking Front Desk</title>
 <meta name="description" content="Interactive emulator of the tablet or computer at the desk with LynkBooking: sign in with your own PIN, see who is still to come today and who is here, check a ticket, take cash, mark someone who did not come, and book a guest who walks in from what is really free, with or without internet.">
@@ -9762,6 +9762,7 @@ const BOOKINGS = { "roles": { "set_up": ["owner", "manager"], "desk": ["owner", 
 // ---- ts/src/booklive.js
 
 const R = BOOKINGS, BK_DAY_S = 86400;
+const bkAddsOk = (l) => l.length <= 30 && new Set(l.map((x) => x.kind)).size === l.length && !l.some((x) => Object.keys(x).length !== 5 || !x.kind.trim() || x.kind === "thanks" || !x.name.trim() || !bkWhole(x.price) || !["guest", "order", "night"].includes(x.per) || !bkWhole(x.most) || x.most < 1 || x.most > 99);
 const bkRefuse = (why) => ({ ok: false, why });
 const bkWhole = (n) => Number.isSafeInteger(n) && n >= 0;
 const bkShare = (amount, bp) => Math.floor((amount * bp + 5000) / 10000);
@@ -9892,12 +9893,14 @@ class LiveBooking {
             return bkRefuse("name");
         const s = { id: "", place: x.place, name: x.name.trim(), way: x.way, kind: x.kind, per: x.per ?? (x.way === "nights" ? "night" : x.way === "seats" || x.way === "tickets" || x.way === "class" ? "guest" : "booking"), price: x.price, currency: x.currency,
             minutes: x.minutes ?? 60, before: x.before ?? 0, after: x.after ?? 0, step: x.step ?? 15, needs: x.needs ?? [], joins: x.joins ?? [], rule: x.rule ?? "flexible", late_bp: x.late_bp ?? 0, no_show_bp: x.no_show_bp ?? 0, deposit_bp: x.deposit_bp ?? 0,
-            cash: x.cash ?? true, approve: x.approve ?? false, long_hold_s: x.long_hold_s ?? 0, per_person: x.per_person ?? null, groups: x.groups ?? {}, seasons: x.seasons ?? [], codes: x.codes ?? {}, enter: x.enter ?? 900, leave: x.leave ?? 660 };
+            cash: x.cash ?? true, approve: x.approve ?? false, long_hold_s: x.long_hold_s ?? 0, per_person: x.per_person ?? null, groups: x.groups ?? {}, seasons: x.seasons ?? [], codes: x.codes ?? {}, enter: x.enter ?? 900, leave: x.leave ?? 660, adds: x.adds ?? [] };
         if (![s.price, s.minutes, s.before, s.after, s.step].every(bkWhole) || s.step < 5 || s.minutes < 5)
             return bkRefuse("not_whole");
         const bps = [s.late_bp, s.no_show_bp, s.deposit_bp, ...Object.values(s.codes)];
         if (bps.some((b) => !bkWhole(b) || b > 10000) || [...Object.values(s.groups), ...s.seasons.map((y) => y.bp)].some((b) => !bkWhole(b) || b > 100000))
             return bkRefuse("share");
+        if (!bkAddsOk(s.adds))
+            return bkRefuse("adds");
         if (s.seasons.some((y) => !goodDate(y.from) || !goodDate(y.to) || y.to < y.from))
             return bkRefuse("season");
         if (s.long_hold_s > R.hold.ask_max_s || (s.per_person !== null && (s.per_person < 1 || s.per_person > R.fair.per_person_max)))
@@ -9922,6 +9925,10 @@ class LiveBooking {
             s.listed = { svc, needs: [...needs] };
         return { ok: true };
     }
+    setAdds(service, adds, by) { if (!this.may(by, "set_up"))
+        return bkRefuse("not_allowed"); const s = this.service(service); if (!s)
+        return bkRefuse("no_service"); if (!bkAddsOk(adds))
+        return bkRefuse("adds"); s.adds = adds; return { ok: true }; }
     addSession(x) {
         const s = this.service(x.service);
         if (!this.may(x.by, "set_up"))
@@ -10100,10 +10107,28 @@ class LiveBooking {
                     total += x.amount;
                 }
         }
-        if (!Number.isSafeInteger(total))
+        const more = this.addsOf(s, a);
+        if (typeof more === "string")
+            return more;
+        if (!Number.isSafeInteger(more.reduce((n, x) => n + x.amount, total)))
             return "not_whole";
         const until = R.cancel[s.rule].free_until_s;
-        return { lines, total, currency: s.currency, deposit: bkShare(total, s.deposit_bp), late_fee: s.rule === "fixed" ? total : bkShare(total, s.late_bp), no_show_fee: s.rule === "fixed" ? total : bkShare(total, s.no_show_bp), rule: s.rule, free_until: until === null ? null : w[0] - until, start: w[0] };
+        return this.withAdds({ lines, total, currency: s.currency, deposit: bkShare(total, s.deposit_bp), late_fee: s.rule === "fixed" ? total : bkShare(total, s.late_bp), no_show_fee: s.rule === "fixed" ? total : bkShare(total, s.no_show_bp), rule: s.rule, free_until: until === null ? null : w[0] - until, start: w[0] }, more);
+    }
+    addsOf(s, a) {
+        const out = [], l = a.adds ?? [];
+        for (const x of l) {
+            const k = s.adds?.find((y) => y.kind === x.kind);
+            if (!k || !bkWhole(x.n) || x.n < 1 || x.n > (k.per === "guest" ? Math.min(k.most * a.guests, 99) : k.most) || l.filter((y) => y.kind === x.kind).length > 1)
+                return "adds";
+            const each = k.price * (k.per === "night" ? Math.max(1, a.nights || 1) : 1);
+            out.push({ what: "add", n: x.n, each, amount: x.n * each, tag: k.kind });
+        }
+        return out;
+    }
+    withAdds(q, more) {
+        const n = more.reduce((m, x) => m + x.amount, 0), { adds: had = 0, ...rest } = q;
+        return { ...rest, lines: [...q.lines.filter((x) => x.what !== "add"), ...more], total: q.total - had + n, no_show_fee: q.no_show_fee - had + n, ...(more.length ? { adds: n } : {}) };
     }
     fit(s, a, customer, but = "", joined = false) {
         const w = this.when(s, a);
@@ -10212,7 +10237,7 @@ class LiveBooking {
             return bkRefuse("not_whole");
         const s = this.service(b.service);
         b.paid.push({ amount, ref, t: this.now() });
-        const over = this.paidIn(b) - b.quote.total;
+        let over = this.paidIn(b) - b.quote.total;
         if (b.state === "held" || b.state === "released") {
             if (!this.isHeld(b)) {
                 const f = b.back.length ? "place_gone" : this.fit(s, b.ask, b.customer, b.id); // once money went back, the booking is over
@@ -10243,11 +10268,27 @@ class LiveBooking {
             this.owe(b, this.paidIn(b) - this.givenBack(b) - b.fee);
             return { ok: true, id, owed_back: b.owed_back };
         }
+        if (b.tip && !b.tip.paid && over === b.tip.amount) {
+            b.tip.paid = true;
+            over = 0;
+            b.quote = { ...b.quote, lines: [...b.quote.lines, { what: "add", n: 1, each: amount, amount, tag: "thanks" }], total: b.quote.total + amount };
+        }
         if (over > 0)
             this.owe(b, over - this.givenBack(b));
         if (this.paidIn(b) >= b.quote.total)
             b.cash = false;
         return { ok: true, id };
+    }
+    tip(id, amount, who) {
+        const b = this.get(id);
+        if (!b || b.customer !== who)
+            return bkRefuse("not_allowed");
+        if (b.state !== "checked_in" || this.now() < b.from || this.now() > b.to + 14 * 86400 || b.tip?.paid || this.paidIn(b) < b.quote.total)
+            return bkRefuse("state");
+        if (!bkWhole(amount) || amount < 1)
+            return bkRefuse("not_whole");
+        b.tip = { amount, paid: false };
+        return { ok: true, id, ask: amount };
     }
     givenBack(b) { return b.back.reduce((n, p) => n + p.amount, 0); }
     refunded(id, amount, ref) {
@@ -10277,7 +10318,7 @@ class LiveBooking {
         this.freed();
         return { ok: true, id };
     }
-    feeNow(b) { return b.quote.free_until !== null && this.now() <= b.quote.free_until ? 0 : b.quote.late_fee; }
+    feeNow(b) { return (b.quote.free_until !== null && this.now() <= b.quote.free_until ? 0 : b.quote.late_fee) + (this.now() > b.from - 86400 ? b.quote.adds ?? 0 : 0); }
     cancel(id, by, who) {
         const b = this.get(id);
         if (!b)
@@ -10320,9 +10361,23 @@ class LiveBooking {
         const desk = this.may(who, "desk");
         if (!desk && who !== b.customer)
             return bkRefuse("not_allowed");
+        const ask = { ...b.ask, ...a }, s = this.service(b.service);
+        if (a.adds && Object.keys(a).length === 1) { // only more of what is added: the price of the booking itself stays as it was
+            const more = this.addsOf(s, ask);
+            if (typeof more === "string")
+                return bkRefuse(more);
+            if (b.from <= this.now() || (b.ask.adds ?? []).some((x) => (a.adds.find((y) => y.kind === x.kind)?.n ?? 0) < x.n))
+                return bkRefuse("too_late");
+            const was = b.quote.total;
+            b.ask = ask;
+            b.quote = this.withAdds(b.quote, more);
+            b.log.push({ t: this.now(), what: "changed", by: who });
+            this.owe(b, this.paidIn(b) - this.givenBack(b) - b.quote.total);
+            return { ok: true, id, more: b.quote.total - was };
+        }
         if (!desk && this.feeNow(b) > 0)
             return bkRefuse("too_late");
-        const ask = { ...b.ask, ...a }, s = this.service(b.service), q = this.quote(b.service, ask);
+        const q = this.quote(b.service, ask);
         if (typeof q === "string")
             return bkRefuse(q);
         const f = this.fit(s, ask, b.customer, b.id);

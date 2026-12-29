@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-1zc4gegfk6g4Ck1vvKfu7hAgqtbtFcGzU151mShwT7Y=' 'sha256-BDm+MLWwIgeg2uyF6nJBOjuBQivIMroUqtP70rXx9pM='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-//5GRdZRA4owuOkT4CHB7WBEoEpV2uqsPWkiFwfYYds=' 'sha256-Co17kJbUaQyj5XQ4qPttqYQOwYLes+3vrGrBrvz4huM='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkBooking for Customers</title>
 <meta name="description" content="Interactive emulator of LynkBooking as a customer sees it on their own phone (lynkomni.com/booking): one search for 16 services, only what is really free with the full price first, seats and times, paying or paying at the place, the ticket that opens without internet, My bookings and what is owed back, a late part, price alerts, a whole trip suggested by LynkAssist and the check of a message. Sample data, sandbox partners, test money only.">
@@ -12874,6 +12874,7 @@ const BOOKINGS = { "roles": { "set_up": ["owner", "manager"], "desk": ["owner", 
 // ---- ts/src/booklive.js
 
 const R = BOOKINGS, BK_DAY_S = 86400;
+const bkAddsOk = (l) => l.length <= 30 && new Set(l.map((x) => x.kind)).size === l.length && !l.some((x) => Object.keys(x).length !== 5 || !x.kind.trim() || x.kind === "thanks" || !x.name.trim() || !bkWhole(x.price) || !["guest", "order", "night"].includes(x.per) || !bkWhole(x.most) || x.most < 1 || x.most > 99);
 const bkRefuse = (why) => ({ ok: false, why });
 const bkWhole = (n) => Number.isSafeInteger(n) && n >= 0;
 const bkShare = (amount, bp) => Math.floor((amount * bp + 5000) / 10000);
@@ -13004,12 +13005,14 @@ class LiveBooking {
             return bkRefuse("name");
         const s = { id: "", place: x.place, name: x.name.trim(), way: x.way, kind: x.kind, per: x.per ?? (x.way === "nights" ? "night" : x.way === "seats" || x.way === "tickets" || x.way === "class" ? "guest" : "booking"), price: x.price, currency: x.currency,
             minutes: x.minutes ?? 60, before: x.before ?? 0, after: x.after ?? 0, step: x.step ?? 15, needs: x.needs ?? [], joins: x.joins ?? [], rule: x.rule ?? "flexible", late_bp: x.late_bp ?? 0, no_show_bp: x.no_show_bp ?? 0, deposit_bp: x.deposit_bp ?? 0,
-            cash: x.cash ?? true, approve: x.approve ?? false, long_hold_s: x.long_hold_s ?? 0, per_person: x.per_person ?? null, groups: x.groups ?? {}, seasons: x.seasons ?? [], codes: x.codes ?? {}, enter: x.enter ?? 900, leave: x.leave ?? 660 };
+            cash: x.cash ?? true, approve: x.approve ?? false, long_hold_s: x.long_hold_s ?? 0, per_person: x.per_person ?? null, groups: x.groups ?? {}, seasons: x.seasons ?? [], codes: x.codes ?? {}, enter: x.enter ?? 900, leave: x.leave ?? 660, adds: x.adds ?? [] };
         if (![s.price, s.minutes, s.before, s.after, s.step].every(bkWhole) || s.step < 5 || s.minutes < 5)
             return bkRefuse("not_whole");
         const bps = [s.late_bp, s.no_show_bp, s.deposit_bp, ...Object.values(s.codes)];
         if (bps.some((b) => !bkWhole(b) || b > 10000) || [...Object.values(s.groups), ...s.seasons.map((y) => y.bp)].some((b) => !bkWhole(b) || b > 100000))
             return bkRefuse("share");
+        if (!bkAddsOk(s.adds))
+            return bkRefuse("adds");
         if (s.seasons.some((y) => !goodDate(y.from) || !goodDate(y.to) || y.to < y.from))
             return bkRefuse("season");
         if (s.long_hold_s > R.hold.ask_max_s || (s.per_person !== null && (s.per_person < 1 || s.per_person > R.fair.per_person_max)))
@@ -13034,6 +13037,10 @@ class LiveBooking {
             s.listed = { svc, needs: [...needs] };
         return { ok: true };
     }
+    setAdds(service, adds, by) { if (!this.may(by, "set_up"))
+        return bkRefuse("not_allowed"); const s = this.service(service); if (!s)
+        return bkRefuse("no_service"); if (!bkAddsOk(adds))
+        return bkRefuse("adds"); s.adds = adds; return { ok: true }; }
     addSession(x) {
         const s = this.service(x.service);
         if (!this.may(x.by, "set_up"))
@@ -13212,10 +13219,28 @@ class LiveBooking {
                     total += x.amount;
                 }
         }
-        if (!Number.isSafeInteger(total))
+        const more = this.addsOf(s, a);
+        if (typeof more === "string")
+            return more;
+        if (!Number.isSafeInteger(more.reduce((n, x) => n + x.amount, total)))
             return "not_whole";
         const until = R.cancel[s.rule].free_until_s;
-        return { lines, total, currency: s.currency, deposit: bkShare(total, s.deposit_bp), late_fee: s.rule === "fixed" ? total : bkShare(total, s.late_bp), no_show_fee: s.rule === "fixed" ? total : bkShare(total, s.no_show_bp), rule: s.rule, free_until: until === null ? null : w[0] - until, start: w[0] };
+        return this.withAdds({ lines, total, currency: s.currency, deposit: bkShare(total, s.deposit_bp), late_fee: s.rule === "fixed" ? total : bkShare(total, s.late_bp), no_show_fee: s.rule === "fixed" ? total : bkShare(total, s.no_show_bp), rule: s.rule, free_until: until === null ? null : w[0] - until, start: w[0] }, more);
+    }
+    addsOf(s, a) {
+        const out = [], l = a.adds ?? [];
+        for (const x of l) {
+            const k = s.adds?.find((y) => y.kind === x.kind);
+            if (!k || !bkWhole(x.n) || x.n < 1 || x.n > (k.per === "guest" ? Math.min(k.most * a.guests, 99) : k.most) || l.filter((y) => y.kind === x.kind).length > 1)
+                return "adds";
+            const each = k.price * (k.per === "night" ? Math.max(1, a.nights || 1) : 1);
+            out.push({ what: "add", n: x.n, each, amount: x.n * each, tag: k.kind });
+        }
+        return out;
+    }
+    withAdds(q, more) {
+        const n = more.reduce((m, x) => m + x.amount, 0), { adds: had = 0, ...rest } = q;
+        return { ...rest, lines: [...q.lines.filter((x) => x.what !== "add"), ...more], total: q.total - had + n, no_show_fee: q.no_show_fee - had + n, ...(more.length ? { adds: n } : {}) };
     }
     fit(s, a, customer, but = "", joined = false) {
         const w = this.when(s, a);
@@ -13324,7 +13349,7 @@ class LiveBooking {
             return bkRefuse("not_whole");
         const s = this.service(b.service);
         b.paid.push({ amount, ref, t: this.now() });
-        const over = this.paidIn(b) - b.quote.total;
+        let over = this.paidIn(b) - b.quote.total;
         if (b.state === "held" || b.state === "released") {
             if (!this.isHeld(b)) {
                 const f = b.back.length ? "place_gone" : this.fit(s, b.ask, b.customer, b.id); // once money went back, the booking is over
@@ -13355,11 +13380,27 @@ class LiveBooking {
             this.owe(b, this.paidIn(b) - this.givenBack(b) - b.fee);
             return { ok: true, id, owed_back: b.owed_back };
         }
+        if (b.tip && !b.tip.paid && over === b.tip.amount) {
+            b.tip.paid = true;
+            over = 0;
+            b.quote = { ...b.quote, lines: [...b.quote.lines, { what: "add", n: 1, each: amount, amount, tag: "thanks" }], total: b.quote.total + amount };
+        }
         if (over > 0)
             this.owe(b, over - this.givenBack(b));
         if (this.paidIn(b) >= b.quote.total)
             b.cash = false;
         return { ok: true, id };
+    }
+    tip(id, amount, who) {
+        const b = this.get(id);
+        if (!b || b.customer !== who)
+            return bkRefuse("not_allowed");
+        if (b.state !== "checked_in" || this.now() < b.from || this.now() > b.to + 14 * 86400 || b.tip?.paid || this.paidIn(b) < b.quote.total)
+            return bkRefuse("state");
+        if (!bkWhole(amount) || amount < 1)
+            return bkRefuse("not_whole");
+        b.tip = { amount, paid: false };
+        return { ok: true, id, ask: amount };
     }
     givenBack(b) { return b.back.reduce((n, p) => n + p.amount, 0); }
     refunded(id, amount, ref) {
@@ -13389,7 +13430,7 @@ class LiveBooking {
         this.freed();
         return { ok: true, id };
     }
-    feeNow(b) { return b.quote.free_until !== null && this.now() <= b.quote.free_until ? 0 : b.quote.late_fee; }
+    feeNow(b) { return (b.quote.free_until !== null && this.now() <= b.quote.free_until ? 0 : b.quote.late_fee) + (this.now() > b.from - 86400 ? b.quote.adds ?? 0 : 0); }
     cancel(id, by, who) {
         const b = this.get(id);
         if (!b)
@@ -13432,9 +13473,23 @@ class LiveBooking {
         const desk = this.may(who, "desk");
         if (!desk && who !== b.customer)
             return bkRefuse("not_allowed");
+        const ask = { ...b.ask, ...a }, s = this.service(b.service);
+        if (a.adds && Object.keys(a).length === 1) { // only more of what is added: the price of the booking itself stays as it was
+            const more = this.addsOf(s, ask);
+            if (typeof more === "string")
+                return bkRefuse(more);
+            if (b.from <= this.now() || (b.ask.adds ?? []).some((x) => (a.adds.find((y) => y.kind === x.kind)?.n ?? 0) < x.n))
+                return bkRefuse("too_late");
+            const was = b.quote.total;
+            b.ask = ask;
+            b.quote = this.withAdds(b.quote, more);
+            b.log.push({ t: this.now(), what: "changed", by: who });
+            this.owe(b, this.paidIn(b) - this.givenBack(b) - b.quote.total);
+            return { ok: true, id, more: b.quote.total - was };
+        }
         if (!desk && this.feeNow(b) > 0)
             return bkRefuse("too_late");
-        const ask = { ...b.ask, ...a }, s = this.service(b.service), q = this.quote(b.service, ask);
+        const q = this.quote(b.service, ask);
         if (typeof q === "string")
             return bkRefuse(q);
         const f = this.fit(s, ask, b.customer, b.id);
@@ -15643,6 +15698,16 @@ class LiveBookingPlus {
         return { parts: all.map((b) => ({ booking: b.id, from: b.from, to: b.to, state: b.state })), trouble };
     }
     nightsOver(a, b) { return this.book.service(a.service).way === "nights" && b.from < a.to && this.book.service(b.service).way !== "nights"; }
+    /** The business's own words about its offers, by service (services/booking_orders.py). */ pages = new Map();
+    asks = [];
+    setPage(service, page, by) { if (!this.sets(by))
+        return bpNo("not_allowed"); if (!this.book.service(service))
+        return bpNo("no_service"); if ((page.about ?? "").length > 2_000 || (page.meet ?? "").length > 300 || (page.area ?? "").length > 80 || ["inside", "outside", "bring", "rules"].some((k) => (page[k] ?? []).length > 30 || (page[k] ?? []).some((x) => !x.trim() || x.length > 200)))
+        return bpNo("page"); this.pages.set(service, page); return { ok: true }; }
+    answerFirst(id, words, by) { if (!this.desk(by))
+        return bpNo("not_allowed"); const q = this.asks.find((x) => x.id === id); if (!q)
+        return bpNo("no_booking"); if (!words.trim())
+        return bpNo("answer"); q.a = words.trim(); return { ok: true }; }
     setForm(service, form, by) {
         if (!this.sets(by))
             return bpNo("not_allowed");
@@ -17276,7 +17341,7 @@ const cabJoin = (V, id) => { const r = V.C.rides.get(id); return V.joins(id, { w
 function cabBack(id, n) { const V = cabs(); window.setTimeout(() => { if (S.fail || !V)
     return; V.refunded(id); LOG.emit("BookingRefunded", { booking_id: id, amount: n, currency: cur() }, "server"); draw(); }, 6000); }
 const MORE_WORDS = ["co_unit_tickets", "hm_o_water", "bo_why_full", "bo_why_past", "bo_cancel_booking", "bo_s_confirmed", "bo_s_cancelled", "bo_cannot_book", "bo_guests_n", "bo_k_appointment", "bo_not_free", "bo_why_over", "bo_why_uses", "bo_passes", "cs_f_seats"];
-let MV = null, MORE = false, SHOWS_LIVE = null;
+let OFFERS_LIVE = null, MV = null, MORE = false, SHOWS_LIVE = null;
 const more = () => {
     if (MV || !lateReady())
         return MV;
@@ -17284,11 +17349,22 @@ const more = () => {
     SHOWS_LIVE = null;
     if (!LIVE)
         return (MV = late("mpOpen")(host));
+    OFFERS_LIVE = late("opOpen")({ me: WHO, now, online: host.online, fails: () => S.fail, code: () => ticketCode() + ticketCode().slice(0, 2), digest: (x) => shaHex(sha256(shaUtf8(x))), after: () => { if (!typing())
+            draw(); } }, { ...host, did: (r) => { moreMade(); if (r?.do === "pay") {
+            P.more = r.order;
+            P.due = r.amount;
+            P.step = "review";
+            P.at = 0;
+        }
+        else if (r?.do === "back")
+            moreBack(r.order, r.amount); if (!typing())
+            draw(); } }, late("offerSamples")({ unit: unit(1), zone: host.zone(), currency: cur(), now: now() }), [["tour", "table"], ["appointment", "class"], ["space"], ["ride"]], (b) => TICKET_CODES.get(b));
     const X = late("zqOpen")({ me: WHO, by: BY, unit: unit(1), now, online: host.online, fails: () => S.fail, zone: host.zone, currency: cur, code: () => ticketCode() + ticketCode().slice(0, 2), digest: (x) => shaHex(sha256(shaUtf8(x))), friend_ms: 6000, after: () => { if (!typing())
-            draw(); }, refused: (why) => { X.part.refused(why); draw(); }, heard: (op, ok) => LOG.emit("PracticeCloudAnswered", { step: op, ok }, "server") }, host, (order, n) => { P.more = order; P.due = n; P.step = "review"; P.at = 0; draw(); }, () => draw());
+            draw(); }, refused: (why) => { X.part.refused(why); draw(); }, heard: (op, ok) => LOG.emit("PracticeCloudAnswered", { step: op, ok }, "server") }, host, (order, n) => { P.more = order; P.due = n; P.step = "review"; P.at = 0; draw(); }, () => draw(), OFFERS_LIVE.parts);
     SHOWS_LIVE = X.Q;
     MV = X.hub;
     void X.Q.C.seek();
+    void OFFERS_LIVE.seek();
     return MV;
 };
 const SLEEP_WORDS = ["ho_k_spa", "hm_o_lift", "ho_k_laundry", "hm_o_heating", "pp_bar", "ho_eg_tax", "bu_f_bill", "bo_why_nights", "bo_why_past", "bo_why_pay_first", "bo_why_over", "of_out_pdf", "bo_total", "bo_ticket_code", "fd_type_again", "hm_longer", "hm_more_nights", "ho_leaving_day", "hm_stayed"];
@@ -17306,6 +17382,14 @@ function morePay() {
     P.id = newId();
     const ref = P.id;
     LOG.emit("CheckoutPaymentAsked", { payment_id: ref, amount: due, currency: cur() }, "server");
+    const own = LIVE ? OFFERS_LIVE?.of(id) : undefined; // the partner's answer goes to the cloud, and the page asks the cloud whether it is booked
+    if (own) {
+        window.setTimeout(() => { const ok = own.V.paid(id, ref); void own.P.answered(id).then(() => { moreMade(); LOG.emit("PaymentStatusChanged", { payment_id: ref, from_status: "pending_confirmation", to_status: ok ? "confirmed" : "failed", source: "provider_callback" }, "server"); if (P.id === ref && P.step === "waiting") {
+            P.step = payMove("waiting", ok ? "done" : "failed");
+            P.at = Date.now();
+        } draw(); }); }, 1200);
+        return;
+    }
     if (SHOWS_LIVE) {
         const L = SHOWS_LIVE;
         window.setTimeout(() => void L.paid(id, due, ref).then(() => { LOG.emit("PaymentStatusChanged", { payment_id: ref, from_status: "pending_confirmation", to_status: S.fail ? "failed" : "confirmed", source: "provider_callback" }, "server"); if (P.id === ref && P.step === "waiting") {
@@ -17334,7 +17418,10 @@ function morePay() {
     }, 1200);
 }
 function moreBack(id, n) { const V = more(); window.setTimeout(() => { if (S.fail || !V)
-    return; V.of(id)?.refunded(id); LOG.emit("BookingRefunded", { booking_id: id, amount: n, currency: cur() }, "server"); draw(); }, 6000); }
+    return; const own = LIVE ? OFFERS_LIVE?.of(id) : undefined; if (own) {
+    void own.V.back(id);
+    return;
+} V.of(id)?.refunded(id); LOG.emit("BookingRefunded", { booking_id: id, amount: n, currency: cur() }, "server"); draw(); }, 6000); }
 const WHO_WORDS = ["bo_why_name", "bo_why_time", "fd_type_again"];
 let WD = null; /** Details that wait for the booking the next step makes; `was` is what was open before it. */
 let WD_FOR = null, WD_GO = "";
@@ -17725,7 +17812,7 @@ function body() {
         }
         if (!ready())
             return noticeHtml(t, { level: "info", text: t("coming_soon"), fix: { label: t("notify_me"), act: "notify:pay" } });
-        return (P.step === "review" ? focusHeadHtml(pl, { chip: "", act: "pay:close", cancel: true }) : "") + payHtml(pl, { step: P.step, name: o.by.name, handle: o.by.handle, what: `${o.title}, ${C.date(o.at * 1000)}`, amount: C.money(P.due, cur()), ways: list, way: P.way || list[0]?.id || "", online: S.online, ...(P.at ? { when: C.clock(P.at) } : {}) });
+        return (P.step === "review" ? focusHeadHtml(pl, { chip: "", act: "pay:close", cancel: true }) : "") + payHtml(pl, { step: P.step, name: o.by.name, handle: o.by.handle.replace(/^@/, ""), what: `${o.title}, ${C.date(o.at * 1000)}`, amount: C.money(P.due, cur()), ways: list, way: P.way || list[0]?.id || "", online: S.online, ...(P.at ? { when: C.clock(P.at) } : {}) });
     }
     if (P.step && P.buy) {
         const x = P.buy, pl = { t, icon, lang: W.htmlLang() }, list = ways();
@@ -18167,7 +18254,7 @@ function act(a) {
     if (!LIVE && k === "bc" && v.startsWith("item:") && more()?.has("hotel")) {
         const [id = "", d = ""] = v.slice(5).split("~"), p = MV.part("hotel");
         if (p.house(id, d)) {
-            MV.act("order:");
+            MV.now = "hotel";
             MORE = true;
             draw();
             return;
@@ -19659,7 +19746,7 @@ main();
 watchNames(document.body, () => t);
 new DeviceKeyboard(() => (SITE_VIEW ? null : document.getElementById("screen")), (k) => t(k));
 
-globalThis.__lynkEarly = { keepLinksInPage, STORAGE, storageItemFor, keptValue, keepValue, stSchedule, flushKept, stUsed, clearMySettings, freeSpace, ST_ITEMS, ST_BUDGET, stMatches, stLocal, stMemory, stPending, stRefused, stTimer, stBytes, refusedKeys, loadingPhase, holdFor, skeletonHtml, updatingChip, listEnd, markBusy, clearBusy, wireBusy, PageWait, counterText, enhanceFields, phWhy, phDraft, phShowRecents, rememberSearch, phWireFields, draftSafe, clearDraft, planPreviewHtml, initialsOf, logoInitialsHtml, pictureHtml, phPicture, uploadHtml, SHAPES, TIMING, phEsc, phBar, BUSY_MAX_MS, WAIT_AREA, ARRIVES_MS, PAGE_RETRY, UPDATING_MS, FIRST_OPEN_WORD, PH_SENSITIVE, phReadList, phWrite, RECENT_MAX, phFormats, phNum, phRestored, phFieldsWired, phAnchor, KEYBOARDS, kbLayout, kbKindOf, parts, hangul, ethiopic, romaji, DeviceKeyboard, K, HL, HV, HT, VV, TT, SPLIT, syl, KANA, ascii, romajiDone, kbEsc, TYPING, USERNAME_RULE, RESERVED, skeleton, check, suggestions, handleFieldHtml, handleBoxHtml, LOOK, normalize, RESERVED_SKELETONS, display, trimDots, HANDLE_HINT, handleEsc, HANDLE_LABEL, iconFile, statusIconFile, brandFile, brandSrc, invoiceBrand, chooseAsset, surfaceVariant, poweredBy, markFor, brandMark, identityPictureSvg, BRAND_THEMES, STATUS_STATES, themeVariant, minWidth, INVOICE, NO_BADGE_SCREENS, PIC_SEQ, setIdentityPictures, identityMark, PAGE_PICS, plainDrawing, drawings, paymentOptions, KIND_ICON, PAYMENT_METHODS, GLOBAL_CARD_NETWORKS, ebxFix, fieldMsgHtml, noticeHtml, ourSideHtml, summaryHtml, wireNotices, ebxEsc, EBX_MARK, EMAIL_DOMAINS, CODES, DIGIT_ZEROS, asciiDigits, ownDigits, resendWait, codeFieldHtml, wireCodes, cfEsc, CF_DIGITS, cfClock, phDistance, emailCheck, emailMessage, emailFieldHtml, efSetMsg, efNeeds, wireEmails, efEsc, PH_EMAIL, phoneClean, phoneCodes, phoneReadPasted, phoneCheck, phoneGroups, phoneLengths, PH_RANGE, GENERIC_PHONE, phoneRules, phKind, phDigits, phoneAccept, phoneSample, phoneInternational, lfOrList, countryNamer, flagsShown, lfDetectFlags, lfLengthWords, phoneMessage, lfOption, deviceCountry, lfOptions, phoneFieldHtml, phoneDisplay, phoneValue, wireFields, lfEsc, LF_NAMES, FLAGS, flagOf, countryMark, lfRules, lfMark, dialCountries, LF_HERE, LF_OPTS, COLLATION, bottomBar, serviceMenu, tapsFromHome, menuKey, menuKeyOf, menuOrder, menuLetter, groupOf, templateOf, isFocus, headerFor, centreOf, quickCreate, pageTabs, MO_SCRIPT_OF_LANG, MO_RANGES, MO_ZEROS, MO_TABLES, moScript, moTable, moDigit, moGroup, MO_KEYS, MO_KEYS_MAX, moCompareKeys, menuCompare, NAV, moLabel, moSortBox, moHeadings, moLong, moMatches, moSetPins, moMoved, menuNoticeHtml, menuNoticeAct, moKeys, wireMenus, menuWhereIs, sortedOptions, MO, MO_PINS_KEY, MO_SEEN_KEY, moEsc, moViewer, setMenuViewer, clearMenuRecent, moRecent, moMissed, menuFindsMissed, moLangOf, moItems, moPlace, moWrapOf, moKeyOf, moPinStore, moPins, moSeen, moJump, moWired, loOwn, loEsc, loLabel, loShown, enhanceChoosers, loSync, list0, loClose, loChoose, loToggle, watchChoosers, LO_LONG, LO_HEADINGS, loSeq, loMark, watchFocus, FB_HEADS, fbWord, fbBox, anyDeviceHtml, hardwareNoneHtml, turnFixedHtml, NAMES_REG, NAMES_EN, findNames, unknownNames, plainOf, aboutOf, partOf, labelText, personMode, setPersonMode, deviceMode, setDeviceMode, namesMode, nameLabel, nameEntries, whatIs, explainNames, nmMark, watchNames, nmMarkEarly, nmUnwrapEarly, nmWireTips, namesChoice, namesAct, namePair, nowCalled, forFamily, similarOf, checkPlain, explainText, paperLines, keepBrackets, setKeepBrackets, timesOpened, nameOpened, familiar, nameAsked, takeNameAsks, compareHtml, compareGroupHtml, welcomed, setWelcomed, welcomeCard, welcomeAct, namesIndexHtml, renameNotices, renameAct, namesSheet, namesFocusOf, focusName, NM_REG, NM_BY_NAME, NM_BY_ID, NM_NOT_SHOWN, nmEsc, NM_ALT, NM_RE, nmPattern, NM_ANY_LYNK, entryOf, nameById, allNames, nmSaid, nmFill, NM_KEY, NM_DEVICE_KEY, nmMemory, nmDeviceMemory, nmRead, nmWrite, NM_SKIP, NM_RUNNING, NM_CONTROL, NM_SCREEN, nmRun, NM_AFTER_INPUT_MS, iconOf, spokenOf, speakable, NM_SEEN, NM_KEEP, NM_WELCOMED, NM_RENAMED, nmMem, nmGet, nmSet, nmJson, nmKeep, nmSeen, nmSeenNow, nmAsks, similarGroups, renamedNames, INSIDE_HOSTS, OUTSIDE_LINKS, punyDecode, classifyLink, outLinkHtml, outAddressHtml, noticeCardHtml, wireOutLinks, OL_INSIDE, OL_BRAND, OL_SCHEMES, OL_NO, shownHost, oEsc, OL_REL, currentYear, columns, paymentMarks, buildFooter, mainFooterHtml, PER_COLUMN, spanFor, T, footerText, say, FOOTER_KEYS, SAMPLE_PACK, LITE_NAME, GENERIC_METHODS, copyright, shortFooter, LANG, brand, txt, SOCIAL, SOCIAL_LINKS, newsArt, decorative, FOOTER_EMAIL_ID, shortFooterHtml, PosError, lineTotal, Cart, salePayload, deviceStatus, paymentPayload, change, quickCash, paymentState, formatMoney, receiptLines, uuid7, USER_STATES, isMoney, qtyText, homeBlocks, afterSale, adjust, counted, stockAlerts, daySummary, insight, pending, ROLES, canSeeProfit, canChangeSettings, stockState, lineCost, mode, maySync, workspaceTabs, webRule, secondCurrency, parseVoice, homeCards, splitCheck, receiptOptions, returnLine, stockFilter, moveStock, BUSINESS_TYPES, TABS, tabsFor, SETUP_STEPS, ENTITIES, workspaceWord, categoryAccount, isOfficeFamily, nextSetupStep, HANDHELD_TILES, FAST_CHECKOUT, RECEIPT_CHANNELS, BUSINESS_SECTIONS, TILL_ACTIONS, STEP_UP_IN_BROWSER, receiptChannels, within, fxEstimate, practiceLabel, mayShowConfirmed, PROOF_WARNING_KEY, NUMBER_WORDS, IDLE_LOCK_S, SYNC_ORDER, syncOrder, GETTING_IN, SETUP_CHECKLIST, FIRST_PRODUCT_WAYS, nextChecklistStep, TOP_BAR, PAY_WAYS, payWay, creditNeedsCustomer, VOID_REASONS, RETURN_REASONS, REMOVE_REASONS, COUNT_KINDS, STOCK_FILTERS, CHAT_FILTERS, THREAD_ACTIONS, HUB, SETTINGS, combinedLimits, limitCheck, matchStatement, AGENT_SERVICES, COLLECTION_KINDS, FINANCE_PRODUCTS, AGENT_STATES, FAIL_REASONS, LOW_FLOAT_RATIO, AGENT_TABS, SERVICE_FLOW, mayHandOverCash, mayStart, commission, lowFloat, floatForecastDays, cashDifference, mayAddPartner, restaurantLimits, deliveryEntitlement, pickQuotes, RESTAURANT_TABS, KITCHEN_WITHOUT_SCREEN, mayOpenTable, kitchenOutput, tipShareForLynkOmni, splitNeedsAtLeast, tableQrPath, kitchenQueue, mayCloseTable, DELIVERY_STATES, PROOFS, mayRequestPartnerDelivery, mayAddRider, nextDeliveryStep, DELIVERY_SHARE_BPS, lynkomniShareCents, mayOpenGroup, groupOutcome, chargedWhen, randomBelow, publicId, Words, Country, EventLog, applyRoot, fitRig, fitToWidth, panelHtml, panelChange, stateButtons, appMainFooter, pageWaiting, TEST_LANGS, PSEUDO, pseudo, esc, pick, plain, randomBytes, newId, reducedMotion, appShortFooter, SH, PIN_RULE, MESSAGE_SYSTEM, MESSAGES, ASSIST, ADDRESS_HOSTS, STOREFRONT_PREFIX, FAMILIES, PRODUCT_PAGES, KP_STATES, KP_HELP, LANGS, NEVER_INDEXED, PROTECTION, CARD_GROUP_NAMES, CARD_TIER_WORD, CARD_WORD, CARD_FORM, OFFLINE_LIMITS, DURESS_VIEW, CAN_MANAGE, QUEUE_EXPIRES_S, pinProblem, afterWrong, dots, pinPad, numberChoices, numberShown, numberMatch, fitPinPads, KEY_TONE, mwLuhn, checkWording, count, ranked, lineHtml, bell, whySheet, banner, feelFor, textParts, mailFrom, mailPart, textPart, messagesList, kindOf, MW_FILL, MW_SECRET, priorityOf, badge, RANK, AREA_ICON, NTF_PIC, faceFor, iconFor, FEEL, lockScreen, GSM, GSM_EXT, decide, answer, buildPack, helpArticles, queryTokens, lookup, askBox, confirmCard, receipt, ACTIONS, CLASS_ORDER, fillIn, title, fixThis, trailHome, parent, trail, upOne, siblings, breadcrumbBar, wireCrumbs, UP_KEY, isUpKey, needsManager, StaffLock, staffWhoRow, lockWhoButton, StaffGate, staffPicker, decideOffline, deviceBanners, raiseLocal, wireDeviceCrumbs, deviceCrumbs, knowledgeFor, LIMIT_KEY, mayManage, DURESS_SCREENS, offlineOf, NEVER_INSIDE, assistAllowedOn, crumbsWired, cardName, cardWord, cardFormFields, packDay, kcache, explainLines, explainFind, exLabel, explainRead, explainHtml, explainShow, EX_MANY, EX_MAX, exFamily, EX_ALL, EX_SKIP, exWords, lnChoices, lnLesson, lnAct, lnAsk, lnHtml, lnClear, lnShow, LN_PARTS, lnPoint, marked, luhnDigit, luhnOk, format, IDEAS, IDEA_SERVICES, idFingerprint, idWords, idRoute, LiveIdeas, IDR, idOk, idNo, ID_HOUR, ID_DAY, idStarWord, idQuietScreen, IdeasHost, ideasService, ideasLinksHtml, ideasSheetHtml, ideaRow, ideasSimilarHtml, ideasTyped, ideasListHtml, ideasBoardTyped, ideasBoardHtml, idEsc, ID_ERR_WORDS, idErrWord, ID_SAMPLES, idField, idSwitch, idErr, DeviceShell, screenArticles, statePic, designedState, panelShell, sampleAccount, APP_HOST, DEVICES, ifaceFromDevice, ifaceReported, chooseInterface, browserFacts, layoutFor, safeToSwitch, DeviceMode, current, moveFocus, keyMeaning, navPad, refocus, actOf, openList, padPress, wireDevice, deviceChoiceHtml, POINTING, lastOnScreen, FOCUSABLE, layoutAttributes, applyLayout, keep, restoreKept, turn, turnedShape, turnDevice, turnMessageKey, readerDigits, hintFor, hintAttr, hEsc, FORMAT_HINTS, SENSITIVE, qrDivisor, qrRemainder, qrUtf8, qrCodewords, QrGrid, qrFunctionPatterns, qrFormatBits, qrPlace, qrApplyMask, qrPenalty, qrMatrix, qrSvg, QR_BLOCKS, QR_ALIGN, QR_REMAINDER, QR_MAX_BYTES, qrCapacity, QR_EXP, QR_LOG, qrMul, QR_MASKS, code, index, nextCode, reserveBlock, pickNext, lineOrder, minutesLeft, seqBetween, putBack, runningLate, journeys, askPieces, askIntent, ALPHABET, CODE_LENGTH, SECTION_LENGTH, CAPACITY, CALLS_BEFORE_MISSED, PUT_BACK_MINUTES, PUT_BACK_AFTER, RUNNING_LATE_PLACES, PRIORITY_BALANCE, APPOINTMENT_GRACE_MINUTES, PLEASE_COME_AT, BLOCK_SIZE, BLOCKED, validCode, rude, validSection, ticketNumber, placeOf, waitMinutes, LONGEST_SERVICE_MINUTES, learned, usualMinutes, JOURNEY_MIN_GROUP, JOURNEY_OUTCOMES, jAvg, jCmp, ASK_INTENTS, askClean, askWords, ASK_LONG_WORD, askShared, tabsHtml, firstColumnHtml, serviceMenuHtml, quickCreateHtml, quickCreateButton, launcherGroupsHtml, orderedMenuHtml, ashEsc, SHELL_ICON, ashFit, ashWord, ashIcon, ashBadge, ashTab, ashPlace, PERSON, tokenOk, matchShape, readCode, NO, ADDRESS, personPlaceOf, payMove, payLeaveAsks, qrrAlign, qrrGray, qrrDark, qrrCross, qrrCorners, qrrSets, qrrMap, qrrSmall, qrrRepair, qrrUtf8, qrrText, qrDecode, qrrFourth, qrrTry, readQr, QRR_EC, QRR_BLOCKS, qrrRatio, QRR_MASKS, qrrFormats, qrrOnes, QRR_EXP, QRR_LOG, qrrMul, qrrInv, placeMenuHtml, readHtml, oneScanHtml, payHtml, watchCode, pnEsc, PLACE_START, personBarHtml, SCAN_ICON, focusHeadHtml, tokens, BRANDING, BRAND_LIGHT, parseColour, contrastX100, passes, toward, modePalette, nearLynkomni, palette, paletteVars, firstLetter, initials, pictureProblems, pictureProblem, cropBox, safeArea, themed, visible, SCALE, LUM, OFF, PAL, KINDS, tokenOf, hexOf, lightOf, luminance, mix, NO_SPACE, idiv, greyOf, shrink, localMeans, components, letters, lines, inCorner, finders, qrTriple, barcode, dhash, fingerprintDistance, frame, scanPicture, SC, fl, lex, setBrandPlaceholders, avatarHtml, coverHtml, sniffPicture, pictureRulesHtml, problemText, pictureProblemsHtml, markedPictureHtml, checkPicture, smallerSize, trimBox, brandStart, bdPreviewHtml, picCard, colourField, brandSettingsHtml, brandAct, brandInput, brandPicture, brandAsk, brandColourFrom, bdEsc, BD_ART, changeBtn, KIND_RULES, SCAN, FIXES, megabytes, fitBox, kept, keptSecond, brandCoverBox, brandSafeArea, HISTORY_RULES, HISTORY_PUBLIC_HOSTS, moveKind, isSecret, addressProblems, keyAction, cacheHeaders, unsavedField, leaveCheck, Trail, runScript, BrowserTrail, MemoryWindow, HashWindow, ScreenTrail, LeaveGuard, wirePrivatePage, deviceTrail, wireSystemBack, wireBrowserBar, TRAIL_DEVICES, sha256, K256, shaUtf8, shaHex, BOOKINGS, bkFormat, bkOffset, offsetAt, bkAt, LiveBooking, R, BK_DAY_S, bkRefuse, bkWhole, bkShare, FMT, OFFSETS, bkDate, bkMinute, bkDay, bkWeekday, goodDate, playSound, soundForAct, PRIVATE_ENTRY, canMove, shownState, editAllowed, ordered, chLuhn, hasWord, mask, liveSign, ownConnection, chatSoundFor, routeSupport, routeTeam, escalate, replyTime, cardAction, toolsOk, identityPicture, identityLabel, identityHeader, identityLine, ALWAYS_SEEN, chCased, chLetter, reEsc, offlineRule, CHAT, setChatPictures, chatPictureHtml, prepareSend, signHtml, chMeta, chStream, chUpload, chTools, chWho, chSide, chatLineHtml, agentHelpHtml, messageHtml, chatHeaderHtml, detailsHtml, warningHtml, composerHtml, threadHtml, inboxRowHtml, chatToEnd, chatAboutHtml, muteHtml, playChat, chatDigest, chEsc, CH_PICS, codeWords, BOOKFIND, LiveFind, bfOrder, bfSeats, bfRead, bfAmount, bfMessage, BF, bfNo, bfService, bfDigits, bfSafe, bfLuhn, bfWeekend, PERMISSIONS, ROLE_RIGHTS, AREA_NAME, pmDecide, pmPlaceSays, pmRoleChange, accessState, askDevice, openCamera, watchPlace, accessCardHtml, permissionsPageHtml, deviceAccessHtml, teamRolesHtml, AccessGate, ACCESS_KINDS, BASE_ROLES, pmRights, pEsc, hasApi, otherWayHtml, CHECKS_REG, checkKind, checkResult, checkOutcome, CK_KINDS, checkActsAlone, checkBilled, checksOf, LOCATION, locRoot, locSin, locAsin, locLonDiff, locDistanceMm, locMayStore, locMaySee, locRefuse, locJoin, locZoneProblems, inPolygon, locOffLineMm, locInZone, locZoneMoves, speedOf, locTrips, locIdling, locReportEvery, locBatterySays, locSilence, LOC_KIND, FULL, ONE, PI, A_MM, E2, R_MM, NEAR, locWhole, locHalfUp, rad, cosLat, locDistanceM, locKeepDays, placeOk, at, reachable, CHECKOUT, ckLinkDays, ckBasketTotal, ckEqualShares, ckOwnShares, ckState, ckMayAsk, ckReminderDue, ckFixAdvice, ckFixOpen, ckDownloadState, ckParseAmount, CKO_KINDS, CK_DAY, CK_HOUR, ckWhole, ckReceiptKind, ckShown, CK_ZEROS, bwLeave, LiveBookingPlus, bpEvents, BP_PLUS, BT_OPEN, bpNo, bpWhole, bkDaySafe, wkAnswer, WorkTrips, WorkPages, wkNo, wkWhole, formHtml, homeHtml, bcWords, resultsHtml, mapHtml, fromHtml, wayHtml, shopHtml, sellsHtml, priceHtml, timesHtml, seatsHtml, itemHtml, backHtml, cardHtml, ticketHtml, bcTicketMore, workHtml, keepHtml, asksHtml, passGift, saidHtml, rateHtml, extraDone, askShareHtml, shareHtml, bcPartPaid, mineHtml, lateHtml, alertsHtml, planHtml, bcMessageHtml, bcChatHtml, bcSend, bcChat, bcHtml, prepick, hold, movedTo, cloudStep, bcAct, bcInput, bcStart, bcAddress, today, day, moment, clock, btn, isNights, isThing, bcListing, bcMine, ahead, headHtml, facts, rowHtml, bcPick, bcCount, readBack, bcPlaced, bcNumbers, slot, metres, BC_TURN, sellsAt, stateChip, doorHtml, roomsHtml, passesOf, bcContact, SHARE_MOST, bcShareLink, bcDue, SENDING, BC_CLOUD, BOOKSITE, bsPath, bsAt, bsMoved, bsThumb, bsHeader, bsHero, bsCards, bsOthers, bsWhy, BS_PAGES, bsPages, bsPage, bsOf, BS_SVC, bsSvcWord, BS_TH, bsSheet, bsGo, BS_WHY, BS_ASK, lateReady, late, wantLate, whenLate, madeLater, world, issue, fieldCtx, fly, ridePay, rideBack, carPay, carBack, cabPay, cabMade, cabBack, moreTold, moreMade, morePay, moreBack, whoNeed, whoFirst, whoKeep, start, findMe, drawMap, town, far, liveDid, giveBack, wrote, others, buyPay, send, body, siteSvc, siteStart, thumb, housePic, siteCards, page, goSvc, draw, act, mine, sampleFlight, sampleRide, sampleStay, sampleCab, sampleCar, load, sampleWho, panel, main, SAMPLES, S, B, P, W, t, C, icon, chip, LOG, TIERS, WAIT, WHO, BY, cur, decimals, unit, SIGNS, ticketCode, AHEAD_S, now, STAY_WORDS, STAY, STAY_OF, HOMES_HERE, stays, FLIGHT_WORDS, ANSWERS, LESS, FV, FLYING, DEARER, LATER_S, FCTX, lands, flights, flyOpen, PLAN_WORDS, RIDE_WORDS, RIDES, RIDE_OF, RV, RIDING, LINES_LIVE, rides, CAR_WORDS, CV, RENTING, OUT_S, typing, CARS_LIVE, wheels, linesPart, inLines, inWheels, cars, CAB_WORDS, XV, GOING, GO_S, CABS_LIVE, cabs, cabJoin, MORE_WORDS, MV, MORE, SHOWS_LIVE, more, SLEEP_WORDS, MORE_SVCS, MORE_STATES, WHO_WORDS, WD, WD_FOR, WD_GO, who, homeLand, openBooking, underWho, WAY, HERE, SITE, mapHost, mapOpen, stayPins, needsMap, GATE, CORNER, AT, TICKET_CODES, KEYS, GIFT, giftTyped, extras, WORK, forWork, LIVE, LV, LV_OF, live, sampleRooms, liveView, view, stayOf, sampleView, look, amount, ready, ways, SITE_VIEW, address, stepAddress, site, nav, SITE_MENU, OTHER_SVC, THUMBS, siteLook, CARDS_KEPT, HOUSE_PICS, OFFER_PAGES, siteFoot, siteKey, inner, footKey, footed, still, TRAIL, BAR, shown, drawn };
+globalThis.__lynkEarly = { keepLinksInPage, STORAGE, storageItemFor, keptValue, keepValue, stSchedule, flushKept, stUsed, clearMySettings, freeSpace, ST_ITEMS, ST_BUDGET, stMatches, stLocal, stMemory, stPending, stRefused, stTimer, stBytes, refusedKeys, loadingPhase, holdFor, skeletonHtml, updatingChip, listEnd, markBusy, clearBusy, wireBusy, PageWait, counterText, enhanceFields, phWhy, phDraft, phShowRecents, rememberSearch, phWireFields, draftSafe, clearDraft, planPreviewHtml, initialsOf, logoInitialsHtml, pictureHtml, phPicture, uploadHtml, SHAPES, TIMING, phEsc, phBar, BUSY_MAX_MS, WAIT_AREA, ARRIVES_MS, PAGE_RETRY, UPDATING_MS, FIRST_OPEN_WORD, PH_SENSITIVE, phReadList, phWrite, RECENT_MAX, phFormats, phNum, phRestored, phFieldsWired, phAnchor, KEYBOARDS, kbLayout, kbKindOf, parts, hangul, ethiopic, romaji, DeviceKeyboard, K, HL, HV, HT, VV, TT, SPLIT, syl, KANA, ascii, romajiDone, kbEsc, TYPING, USERNAME_RULE, RESERVED, skeleton, check, suggestions, handleFieldHtml, handleBoxHtml, LOOK, normalize, RESERVED_SKELETONS, display, trimDots, HANDLE_HINT, handleEsc, HANDLE_LABEL, iconFile, statusIconFile, brandFile, brandSrc, invoiceBrand, chooseAsset, surfaceVariant, poweredBy, markFor, brandMark, identityPictureSvg, BRAND_THEMES, STATUS_STATES, themeVariant, minWidth, INVOICE, NO_BADGE_SCREENS, PIC_SEQ, setIdentityPictures, identityMark, PAGE_PICS, plainDrawing, drawings, paymentOptions, KIND_ICON, PAYMENT_METHODS, GLOBAL_CARD_NETWORKS, ebxFix, fieldMsgHtml, noticeHtml, ourSideHtml, summaryHtml, wireNotices, ebxEsc, EBX_MARK, EMAIL_DOMAINS, CODES, DIGIT_ZEROS, asciiDigits, ownDigits, resendWait, codeFieldHtml, wireCodes, cfEsc, CF_DIGITS, cfClock, phDistance, emailCheck, emailMessage, emailFieldHtml, efSetMsg, efNeeds, wireEmails, efEsc, PH_EMAIL, phoneClean, phoneCodes, phoneReadPasted, phoneCheck, phoneGroups, phoneLengths, PH_RANGE, GENERIC_PHONE, phoneRules, phKind, phDigits, phoneAccept, phoneSample, phoneInternational, lfOrList, countryNamer, flagsShown, lfDetectFlags, lfLengthWords, phoneMessage, lfOption, deviceCountry, lfOptions, phoneFieldHtml, phoneDisplay, phoneValue, wireFields, lfEsc, LF_NAMES, FLAGS, flagOf, countryMark, lfRules, lfMark, dialCountries, LF_HERE, LF_OPTS, COLLATION, bottomBar, serviceMenu, tapsFromHome, menuKey, menuKeyOf, menuOrder, menuLetter, groupOf, templateOf, isFocus, headerFor, centreOf, quickCreate, pageTabs, MO_SCRIPT_OF_LANG, MO_RANGES, MO_ZEROS, MO_TABLES, moScript, moTable, moDigit, moGroup, MO_KEYS, MO_KEYS_MAX, moCompareKeys, menuCompare, NAV, moLabel, moSortBox, moHeadings, moLong, moMatches, moSetPins, moMoved, menuNoticeHtml, menuNoticeAct, moKeys, wireMenus, menuWhereIs, sortedOptions, MO, MO_PINS_KEY, MO_SEEN_KEY, moEsc, moViewer, setMenuViewer, clearMenuRecent, moRecent, moMissed, menuFindsMissed, moLangOf, moItems, moPlace, moWrapOf, moKeyOf, moPinStore, moPins, moSeen, moJump, moWired, loOwn, loEsc, loLabel, loShown, enhanceChoosers, loSync, list0, loClose, loChoose, loToggle, watchChoosers, LO_LONG, LO_HEADINGS, loSeq, loMark, watchFocus, FB_HEADS, fbWord, fbBox, anyDeviceHtml, hardwareNoneHtml, turnFixedHtml, NAMES_REG, NAMES_EN, findNames, unknownNames, plainOf, aboutOf, partOf, labelText, personMode, setPersonMode, deviceMode, setDeviceMode, namesMode, nameLabel, nameEntries, whatIs, explainNames, nmMark, watchNames, nmMarkEarly, nmUnwrapEarly, nmWireTips, namesChoice, namesAct, namePair, nowCalled, forFamily, similarOf, checkPlain, explainText, paperLines, keepBrackets, setKeepBrackets, timesOpened, nameOpened, familiar, nameAsked, takeNameAsks, compareHtml, compareGroupHtml, welcomed, setWelcomed, welcomeCard, welcomeAct, namesIndexHtml, renameNotices, renameAct, namesSheet, namesFocusOf, focusName, NM_REG, NM_BY_NAME, NM_BY_ID, NM_NOT_SHOWN, nmEsc, NM_ALT, NM_RE, nmPattern, NM_ANY_LYNK, entryOf, nameById, allNames, nmSaid, nmFill, NM_KEY, NM_DEVICE_KEY, nmMemory, nmDeviceMemory, nmRead, nmWrite, NM_SKIP, NM_RUNNING, NM_CONTROL, NM_SCREEN, nmRun, NM_AFTER_INPUT_MS, iconOf, spokenOf, speakable, NM_SEEN, NM_KEEP, NM_WELCOMED, NM_RENAMED, nmMem, nmGet, nmSet, nmJson, nmKeep, nmSeen, nmSeenNow, nmAsks, similarGroups, renamedNames, INSIDE_HOSTS, OUTSIDE_LINKS, punyDecode, classifyLink, outLinkHtml, outAddressHtml, noticeCardHtml, wireOutLinks, OL_INSIDE, OL_BRAND, OL_SCHEMES, OL_NO, shownHost, oEsc, OL_REL, currentYear, columns, paymentMarks, buildFooter, mainFooterHtml, PER_COLUMN, spanFor, T, footerText, say, FOOTER_KEYS, SAMPLE_PACK, LITE_NAME, GENERIC_METHODS, copyright, shortFooter, LANG, brand, txt, SOCIAL, SOCIAL_LINKS, newsArt, decorative, FOOTER_EMAIL_ID, shortFooterHtml, PosError, lineTotal, Cart, salePayload, deviceStatus, paymentPayload, change, quickCash, paymentState, formatMoney, receiptLines, uuid7, USER_STATES, isMoney, qtyText, homeBlocks, afterSale, adjust, counted, stockAlerts, daySummary, insight, pending, ROLES, canSeeProfit, canChangeSettings, stockState, lineCost, mode, maySync, workspaceTabs, webRule, secondCurrency, parseVoice, homeCards, splitCheck, receiptOptions, returnLine, stockFilter, moveStock, BUSINESS_TYPES, TABS, tabsFor, SETUP_STEPS, ENTITIES, workspaceWord, categoryAccount, isOfficeFamily, nextSetupStep, HANDHELD_TILES, FAST_CHECKOUT, RECEIPT_CHANNELS, BUSINESS_SECTIONS, TILL_ACTIONS, STEP_UP_IN_BROWSER, receiptChannels, within, fxEstimate, practiceLabel, mayShowConfirmed, PROOF_WARNING_KEY, NUMBER_WORDS, IDLE_LOCK_S, SYNC_ORDER, syncOrder, GETTING_IN, SETUP_CHECKLIST, FIRST_PRODUCT_WAYS, nextChecklistStep, TOP_BAR, PAY_WAYS, payWay, creditNeedsCustomer, VOID_REASONS, RETURN_REASONS, REMOVE_REASONS, COUNT_KINDS, STOCK_FILTERS, CHAT_FILTERS, THREAD_ACTIONS, HUB, SETTINGS, combinedLimits, limitCheck, matchStatement, AGENT_SERVICES, COLLECTION_KINDS, FINANCE_PRODUCTS, AGENT_STATES, FAIL_REASONS, LOW_FLOAT_RATIO, AGENT_TABS, SERVICE_FLOW, mayHandOverCash, mayStart, commission, lowFloat, floatForecastDays, cashDifference, mayAddPartner, restaurantLimits, deliveryEntitlement, pickQuotes, RESTAURANT_TABS, KITCHEN_WITHOUT_SCREEN, mayOpenTable, kitchenOutput, tipShareForLynkOmni, splitNeedsAtLeast, tableQrPath, kitchenQueue, mayCloseTable, DELIVERY_STATES, PROOFS, mayRequestPartnerDelivery, mayAddRider, nextDeliveryStep, DELIVERY_SHARE_BPS, lynkomniShareCents, mayOpenGroup, groupOutcome, chargedWhen, randomBelow, publicId, Words, Country, EventLog, applyRoot, fitRig, fitToWidth, panelHtml, panelChange, stateButtons, appMainFooter, pageWaiting, TEST_LANGS, PSEUDO, pseudo, esc, pick, plain, randomBytes, newId, reducedMotion, appShortFooter, SH, PIN_RULE, MESSAGE_SYSTEM, MESSAGES, ASSIST, ADDRESS_HOSTS, STOREFRONT_PREFIX, FAMILIES, PRODUCT_PAGES, KP_STATES, KP_HELP, LANGS, NEVER_INDEXED, PROTECTION, CARD_GROUP_NAMES, CARD_TIER_WORD, CARD_WORD, CARD_FORM, OFFLINE_LIMITS, DURESS_VIEW, CAN_MANAGE, QUEUE_EXPIRES_S, pinProblem, afterWrong, dots, pinPad, numberChoices, numberShown, numberMatch, fitPinPads, KEY_TONE, mwLuhn, checkWording, count, ranked, lineHtml, bell, whySheet, banner, feelFor, textParts, mailFrom, mailPart, textPart, messagesList, kindOf, MW_FILL, MW_SECRET, priorityOf, badge, RANK, AREA_ICON, NTF_PIC, faceFor, iconFor, FEEL, lockScreen, GSM, GSM_EXT, decide, answer, buildPack, helpArticles, queryTokens, lookup, askBox, confirmCard, receipt, ACTIONS, CLASS_ORDER, fillIn, title, fixThis, trailHome, parent, trail, upOne, siblings, breadcrumbBar, wireCrumbs, UP_KEY, isUpKey, needsManager, StaffLock, staffWhoRow, lockWhoButton, StaffGate, staffPicker, decideOffline, deviceBanners, raiseLocal, wireDeviceCrumbs, deviceCrumbs, knowledgeFor, LIMIT_KEY, mayManage, DURESS_SCREENS, offlineOf, NEVER_INSIDE, assistAllowedOn, crumbsWired, cardName, cardWord, cardFormFields, packDay, kcache, explainLines, explainFind, exLabel, explainRead, explainHtml, explainShow, EX_MANY, EX_MAX, exFamily, EX_ALL, EX_SKIP, exWords, lnChoices, lnLesson, lnAct, lnAsk, lnHtml, lnClear, lnShow, LN_PARTS, lnPoint, marked, luhnDigit, luhnOk, format, IDEAS, IDEA_SERVICES, idFingerprint, idWords, idRoute, LiveIdeas, IDR, idOk, idNo, ID_HOUR, ID_DAY, idStarWord, idQuietScreen, IdeasHost, ideasService, ideasLinksHtml, ideasSheetHtml, ideaRow, ideasSimilarHtml, ideasTyped, ideasListHtml, ideasBoardTyped, ideasBoardHtml, idEsc, ID_ERR_WORDS, idErrWord, ID_SAMPLES, idField, idSwitch, idErr, DeviceShell, screenArticles, statePic, designedState, panelShell, sampleAccount, APP_HOST, DEVICES, ifaceFromDevice, ifaceReported, chooseInterface, browserFacts, layoutFor, safeToSwitch, DeviceMode, current, moveFocus, keyMeaning, navPad, refocus, actOf, openList, padPress, wireDevice, deviceChoiceHtml, POINTING, lastOnScreen, FOCUSABLE, layoutAttributes, applyLayout, keep, restoreKept, turn, turnedShape, turnDevice, turnMessageKey, readerDigits, hintFor, hintAttr, hEsc, FORMAT_HINTS, SENSITIVE, qrDivisor, qrRemainder, qrUtf8, qrCodewords, QrGrid, qrFunctionPatterns, qrFormatBits, qrPlace, qrApplyMask, qrPenalty, qrMatrix, qrSvg, QR_BLOCKS, QR_ALIGN, QR_REMAINDER, QR_MAX_BYTES, qrCapacity, QR_EXP, QR_LOG, qrMul, QR_MASKS, code, index, nextCode, reserveBlock, pickNext, lineOrder, minutesLeft, seqBetween, putBack, runningLate, journeys, askPieces, askIntent, ALPHABET, CODE_LENGTH, SECTION_LENGTH, CAPACITY, CALLS_BEFORE_MISSED, PUT_BACK_MINUTES, PUT_BACK_AFTER, RUNNING_LATE_PLACES, PRIORITY_BALANCE, APPOINTMENT_GRACE_MINUTES, PLEASE_COME_AT, BLOCK_SIZE, BLOCKED, validCode, rude, validSection, ticketNumber, placeOf, waitMinutes, LONGEST_SERVICE_MINUTES, learned, usualMinutes, JOURNEY_MIN_GROUP, JOURNEY_OUTCOMES, jAvg, jCmp, ASK_INTENTS, askClean, askWords, ASK_LONG_WORD, askShared, tabsHtml, firstColumnHtml, serviceMenuHtml, quickCreateHtml, quickCreateButton, launcherGroupsHtml, orderedMenuHtml, ashEsc, SHELL_ICON, ashFit, ashWord, ashIcon, ashBadge, ashTab, ashPlace, PERSON, tokenOk, matchShape, readCode, NO, ADDRESS, personPlaceOf, payMove, payLeaveAsks, qrrAlign, qrrGray, qrrDark, qrrCross, qrrCorners, qrrSets, qrrMap, qrrSmall, qrrRepair, qrrUtf8, qrrText, qrDecode, qrrFourth, qrrTry, readQr, QRR_EC, QRR_BLOCKS, qrrRatio, QRR_MASKS, qrrFormats, qrrOnes, QRR_EXP, QRR_LOG, qrrMul, qrrInv, placeMenuHtml, readHtml, oneScanHtml, payHtml, watchCode, pnEsc, PLACE_START, personBarHtml, SCAN_ICON, focusHeadHtml, tokens, BRANDING, BRAND_LIGHT, parseColour, contrastX100, passes, toward, modePalette, nearLynkomni, palette, paletteVars, firstLetter, initials, pictureProblems, pictureProblem, cropBox, safeArea, themed, visible, SCALE, LUM, OFF, PAL, KINDS, tokenOf, hexOf, lightOf, luminance, mix, NO_SPACE, idiv, greyOf, shrink, localMeans, components, letters, lines, inCorner, finders, qrTriple, barcode, dhash, fingerprintDistance, frame, scanPicture, SC, fl, lex, setBrandPlaceholders, avatarHtml, coverHtml, sniffPicture, pictureRulesHtml, problemText, pictureProblemsHtml, markedPictureHtml, checkPicture, smallerSize, trimBox, brandStart, bdPreviewHtml, picCard, colourField, brandSettingsHtml, brandAct, brandInput, brandPicture, brandAsk, brandColourFrom, bdEsc, BD_ART, changeBtn, KIND_RULES, SCAN, FIXES, megabytes, fitBox, kept, keptSecond, brandCoverBox, brandSafeArea, HISTORY_RULES, HISTORY_PUBLIC_HOSTS, moveKind, isSecret, addressProblems, keyAction, cacheHeaders, unsavedField, leaveCheck, Trail, runScript, BrowserTrail, MemoryWindow, HashWindow, ScreenTrail, LeaveGuard, wirePrivatePage, deviceTrail, wireSystemBack, wireBrowserBar, TRAIL_DEVICES, sha256, K256, shaUtf8, shaHex, BOOKINGS, bkFormat, bkOffset, offsetAt, bkAt, LiveBooking, R, BK_DAY_S, bkAddsOk, bkRefuse, bkWhole, bkShare, FMT, OFFSETS, bkDate, bkMinute, bkDay, bkWeekday, goodDate, playSound, soundForAct, PRIVATE_ENTRY, canMove, shownState, editAllowed, ordered, chLuhn, hasWord, mask, liveSign, ownConnection, chatSoundFor, routeSupport, routeTeam, escalate, replyTime, cardAction, toolsOk, identityPicture, identityLabel, identityHeader, identityLine, ALWAYS_SEEN, chCased, chLetter, reEsc, offlineRule, CHAT, setChatPictures, chatPictureHtml, prepareSend, signHtml, chMeta, chStream, chUpload, chTools, chWho, chSide, chatLineHtml, agentHelpHtml, messageHtml, chatHeaderHtml, detailsHtml, warningHtml, composerHtml, threadHtml, inboxRowHtml, chatToEnd, chatAboutHtml, muteHtml, playChat, chatDigest, chEsc, CH_PICS, codeWords, BOOKFIND, LiveFind, bfOrder, bfSeats, bfRead, bfAmount, bfMessage, BF, bfNo, bfService, bfDigits, bfSafe, bfLuhn, bfWeekend, PERMISSIONS, ROLE_RIGHTS, AREA_NAME, pmDecide, pmPlaceSays, pmRoleChange, accessState, askDevice, openCamera, watchPlace, accessCardHtml, permissionsPageHtml, deviceAccessHtml, teamRolesHtml, AccessGate, ACCESS_KINDS, BASE_ROLES, pmRights, pEsc, hasApi, otherWayHtml, CHECKS_REG, checkKind, checkResult, checkOutcome, CK_KINDS, checkActsAlone, checkBilled, checksOf, LOCATION, locRoot, locSin, locAsin, locLonDiff, locDistanceMm, locMayStore, locMaySee, locRefuse, locJoin, locZoneProblems, inPolygon, locOffLineMm, locInZone, locZoneMoves, speedOf, locTrips, locIdling, locReportEvery, locBatterySays, locSilence, LOC_KIND, FULL, ONE, PI, A_MM, E2, R_MM, NEAR, locWhole, locHalfUp, rad, cosLat, locDistanceM, locKeepDays, placeOk, at, reachable, CHECKOUT, ckLinkDays, ckBasketTotal, ckEqualShares, ckOwnShares, ckState, ckMayAsk, ckReminderDue, ckFixAdvice, ckFixOpen, ckDownloadState, ckParseAmount, CKO_KINDS, CK_DAY, CK_HOUR, ckWhole, ckReceiptKind, ckShown, CK_ZEROS, bwLeave, LiveBookingPlus, bpEvents, BP_PLUS, BT_OPEN, bpNo, bpWhole, bkDaySafe, wkAnswer, WorkTrips, WorkPages, wkNo, wkWhole, formHtml, homeHtml, bcWords, resultsHtml, mapHtml, fromHtml, wayHtml, shopHtml, sellsHtml, priceHtml, timesHtml, seatsHtml, itemHtml, backHtml, cardHtml, ticketHtml, bcTicketMore, workHtml, keepHtml, asksHtml, passGift, saidHtml, rateHtml, extraDone, askShareHtml, shareHtml, bcPartPaid, mineHtml, lateHtml, alertsHtml, planHtml, bcMessageHtml, bcChatHtml, bcSend, bcChat, bcHtml, prepick, hold, movedTo, cloudStep, bcAct, bcInput, bcStart, bcAddress, today, day, moment, clock, btn, isNights, isThing, bcListing, bcMine, ahead, headHtml, facts, rowHtml, bcPick, bcCount, readBack, bcPlaced, bcNumbers, slot, metres, BC_TURN, sellsAt, stateChip, doorHtml, roomsHtml, passesOf, bcContact, SHARE_MOST, bcShareLink, bcDue, SENDING, BC_CLOUD, BOOKSITE, bsPath, bsAt, bsMoved, bsThumb, bsHeader, bsHero, bsCards, bsOthers, bsWhy, BS_PAGES, bsPages, bsPage, bsOf, BS_SVC, bsSvcWord, BS_TH, bsSheet, bsGo, BS_WHY, BS_ASK, lateReady, late, wantLate, whenLate, madeLater, world, issue, fieldCtx, fly, ridePay, rideBack, carPay, carBack, cabPay, cabMade, cabBack, moreTold, moreMade, morePay, moreBack, whoNeed, whoFirst, whoKeep, start, findMe, drawMap, town, far, liveDid, giveBack, wrote, others, buyPay, send, body, siteSvc, siteStart, thumb, housePic, siteCards, page, goSvc, draw, act, mine, sampleFlight, sampleRide, sampleStay, sampleCab, sampleCar, load, sampleWho, panel, main, SAMPLES, S, B, P, W, t, C, icon, chip, LOG, TIERS, WAIT, WHO, BY, cur, decimals, unit, SIGNS, ticketCode, AHEAD_S, now, STAY_WORDS, STAY, STAY_OF, HOMES_HERE, stays, FLIGHT_WORDS, ANSWERS, LESS, FV, FLYING, DEARER, LATER_S, FCTX, lands, flights, flyOpen, PLAN_WORDS, RIDE_WORDS, RIDES, RIDE_OF, RV, RIDING, LINES_LIVE, rides, CAR_WORDS, CV, RENTING, OUT_S, typing, CARS_LIVE, wheels, linesPart, inLines, inWheels, cars, CAB_WORDS, XV, GOING, GO_S, CABS_LIVE, cabs, cabJoin, MORE_WORDS, OFFERS_LIVE, MV, MORE, SHOWS_LIVE, more, SLEEP_WORDS, MORE_SVCS, MORE_STATES, WHO_WORDS, WD, WD_FOR, WD_GO, who, homeLand, openBooking, underWho, WAY, HERE, SITE, mapHost, mapOpen, stayPins, needsMap, GATE, CORNER, AT, TICKET_CODES, KEYS, GIFT, giftTyped, extras, WORK, forWork, LIVE, LV, LV_OF, live, sampleRooms, liveView, view, stayOf, sampleView, look, amount, ready, ways, SITE_VIEW, address, stepAddress, site, nav, SITE_MENU, OTHER_SVC, THUMBS, siteLook, CARDS_KEPT, HOUSE_PICS, OFFER_PAGES, siteFoot, siteKey, inner, footKey, footed, still, TRAIL, BAR, shown, drawn };
 if (globalThis.__lynkLateRun) setTimeout(globalThis.__lynkLateRun, 0);
 })();
 document.documentElement.dataset.shown = "1"; window.__readyAt = performance.now();
@@ -19670,7 +19757,7 @@ const R = () => { document.documentElement.dataset.ready = "1"; }; if (document.
 globalThis.__lynkLateRun = () => { if (globalThis.__lynkLateDone) return; globalThis.__lynkLateDone = true;
 "use strict";
 (() => {
-const { keepLinksInPage, STORAGE, storageItemFor, keptValue, keepValue, stSchedule, flushKept, stUsed, clearMySettings, freeSpace, ST_ITEMS, ST_BUDGET, stMatches, stLocal, stMemory, stPending, stRefused, stTimer, stBytes, refusedKeys, loadingPhase, holdFor, skeletonHtml, updatingChip, listEnd, markBusy, clearBusy, wireBusy, PageWait, counterText, enhanceFields, phWhy, phDraft, phShowRecents, rememberSearch, phWireFields, draftSafe, clearDraft, planPreviewHtml, initialsOf, logoInitialsHtml, pictureHtml, phPicture, uploadHtml, SHAPES, TIMING, phEsc, phBar, BUSY_MAX_MS, WAIT_AREA, ARRIVES_MS, PAGE_RETRY, UPDATING_MS, FIRST_OPEN_WORD, PH_SENSITIVE, phReadList, phWrite, RECENT_MAX, phFormats, phNum, phRestored, phFieldsWired, phAnchor, KEYBOARDS, kbLayout, kbKindOf, parts, hangul, ethiopic, romaji, DeviceKeyboard, K, HL, HV, HT, VV, TT, SPLIT, syl, KANA, ascii, romajiDone, kbEsc, TYPING, USERNAME_RULE, RESERVED, skeleton, check, suggestions, handleFieldHtml, handleBoxHtml, LOOK, normalize, RESERVED_SKELETONS, display, trimDots, HANDLE_HINT, handleEsc, HANDLE_LABEL, iconFile, statusIconFile, brandFile, brandSrc, invoiceBrand, chooseAsset, surfaceVariant, poweredBy, markFor, brandMark, identityPictureSvg, BRAND_THEMES, STATUS_STATES, themeVariant, minWidth, INVOICE, NO_BADGE_SCREENS, PIC_SEQ, setIdentityPictures, identityMark, PAGE_PICS, plainDrawing, drawings, paymentOptions, KIND_ICON, PAYMENT_METHODS, GLOBAL_CARD_NETWORKS, ebxFix, fieldMsgHtml, noticeHtml, ourSideHtml, summaryHtml, wireNotices, ebxEsc, EBX_MARK, EMAIL_DOMAINS, CODES, DIGIT_ZEROS, asciiDigits, ownDigits, resendWait, codeFieldHtml, wireCodes, cfEsc, CF_DIGITS, cfClock, phDistance, emailCheck, emailMessage, emailFieldHtml, efSetMsg, efNeeds, wireEmails, efEsc, PH_EMAIL, phoneClean, phoneCodes, phoneReadPasted, phoneCheck, phoneGroups, phoneLengths, PH_RANGE, GENERIC_PHONE, phoneRules, phKind, phDigits, phoneAccept, phoneSample, phoneInternational, lfOrList, countryNamer, flagsShown, lfDetectFlags, lfLengthWords, phoneMessage, lfOption, deviceCountry, lfOptions, phoneFieldHtml, phoneDisplay, phoneValue, wireFields, lfEsc, LF_NAMES, FLAGS, flagOf, countryMark, lfRules, lfMark, dialCountries, LF_HERE, LF_OPTS, COLLATION, bottomBar, serviceMenu, tapsFromHome, menuKey, menuKeyOf, menuOrder, menuLetter, groupOf, templateOf, isFocus, headerFor, centreOf, quickCreate, pageTabs, MO_SCRIPT_OF_LANG, MO_RANGES, MO_ZEROS, MO_TABLES, moScript, moTable, moDigit, moGroup, MO_KEYS, MO_KEYS_MAX, moCompareKeys, menuCompare, NAV, moLabel, moSortBox, moHeadings, moLong, moMatches, moSetPins, moMoved, menuNoticeHtml, menuNoticeAct, moKeys, wireMenus, menuWhereIs, sortedOptions, MO, MO_PINS_KEY, MO_SEEN_KEY, moEsc, moViewer, setMenuViewer, clearMenuRecent, moRecent, moMissed, menuFindsMissed, moLangOf, moItems, moPlace, moWrapOf, moKeyOf, moPinStore, moPins, moSeen, moJump, moWired, loOwn, loEsc, loLabel, loShown, enhanceChoosers, loSync, list0, loClose, loChoose, loToggle, watchChoosers, LO_LONG, LO_HEADINGS, loSeq, loMark, watchFocus, FB_HEADS, fbWord, fbBox, anyDeviceHtml, hardwareNoneHtml, turnFixedHtml, NAMES_REG, NAMES_EN, findNames, unknownNames, plainOf, aboutOf, partOf, labelText, personMode, setPersonMode, deviceMode, setDeviceMode, namesMode, nameLabel, nameEntries, whatIs, explainNames, nmMark, watchNames, nmMarkEarly, nmUnwrapEarly, nmWireTips, namesChoice, namesAct, namePair, nowCalled, forFamily, similarOf, checkPlain, explainText, paperLines, keepBrackets, setKeepBrackets, timesOpened, nameOpened, familiar, nameAsked, takeNameAsks, compareHtml, compareGroupHtml, welcomed, setWelcomed, welcomeCard, welcomeAct, namesIndexHtml, renameNotices, renameAct, namesSheet, namesFocusOf, focusName, NM_REG, NM_BY_NAME, NM_BY_ID, NM_NOT_SHOWN, nmEsc, NM_ALT, NM_RE, nmPattern, NM_ANY_LYNK, entryOf, nameById, allNames, nmSaid, nmFill, NM_KEY, NM_DEVICE_KEY, nmMemory, nmDeviceMemory, nmRead, nmWrite, NM_SKIP, NM_RUNNING, NM_CONTROL, NM_SCREEN, nmRun, NM_AFTER_INPUT_MS, iconOf, spokenOf, speakable, NM_SEEN, NM_KEEP, NM_WELCOMED, NM_RENAMED, nmMem, nmGet, nmSet, nmJson, nmKeep, nmSeen, nmSeenNow, nmAsks, similarGroups, renamedNames, INSIDE_HOSTS, OUTSIDE_LINKS, punyDecode, classifyLink, outLinkHtml, outAddressHtml, noticeCardHtml, wireOutLinks, OL_INSIDE, OL_BRAND, OL_SCHEMES, OL_NO, shownHost, oEsc, OL_REL, currentYear, columns, paymentMarks, buildFooter, mainFooterHtml, PER_COLUMN, spanFor, T, footerText, say, FOOTER_KEYS, SAMPLE_PACK, LITE_NAME, GENERIC_METHODS, copyright, shortFooter, LANG, brand, txt, SOCIAL, SOCIAL_LINKS, newsArt, decorative, FOOTER_EMAIL_ID, shortFooterHtml, PosError, lineTotal, Cart, salePayload, deviceStatus, paymentPayload, change, quickCash, paymentState, formatMoney, receiptLines, uuid7, USER_STATES, isMoney, qtyText, homeBlocks, afterSale, adjust, counted, stockAlerts, daySummary, insight, pending, ROLES, canSeeProfit, canChangeSettings, stockState, lineCost, mode, maySync, workspaceTabs, webRule, secondCurrency, parseVoice, homeCards, splitCheck, receiptOptions, returnLine, stockFilter, moveStock, BUSINESS_TYPES, TABS, tabsFor, SETUP_STEPS, ENTITIES, workspaceWord, categoryAccount, isOfficeFamily, nextSetupStep, HANDHELD_TILES, FAST_CHECKOUT, RECEIPT_CHANNELS, BUSINESS_SECTIONS, TILL_ACTIONS, STEP_UP_IN_BROWSER, receiptChannels, within, fxEstimate, practiceLabel, mayShowConfirmed, PROOF_WARNING_KEY, NUMBER_WORDS, IDLE_LOCK_S, SYNC_ORDER, syncOrder, GETTING_IN, SETUP_CHECKLIST, FIRST_PRODUCT_WAYS, nextChecklistStep, TOP_BAR, PAY_WAYS, payWay, creditNeedsCustomer, VOID_REASONS, RETURN_REASONS, REMOVE_REASONS, COUNT_KINDS, STOCK_FILTERS, CHAT_FILTERS, THREAD_ACTIONS, HUB, SETTINGS, combinedLimits, limitCheck, matchStatement, AGENT_SERVICES, COLLECTION_KINDS, FINANCE_PRODUCTS, AGENT_STATES, FAIL_REASONS, LOW_FLOAT_RATIO, AGENT_TABS, SERVICE_FLOW, mayHandOverCash, mayStart, commission, lowFloat, floatForecastDays, cashDifference, mayAddPartner, restaurantLimits, deliveryEntitlement, pickQuotes, RESTAURANT_TABS, KITCHEN_WITHOUT_SCREEN, mayOpenTable, kitchenOutput, tipShareForLynkOmni, splitNeedsAtLeast, tableQrPath, kitchenQueue, mayCloseTable, DELIVERY_STATES, PROOFS, mayRequestPartnerDelivery, mayAddRider, nextDeliveryStep, DELIVERY_SHARE_BPS, lynkomniShareCents, mayOpenGroup, groupOutcome, chargedWhen, randomBelow, publicId, Words, Country, EventLog, applyRoot, fitRig, fitToWidth, panelHtml, panelChange, stateButtons, appMainFooter, pageWaiting, TEST_LANGS, PSEUDO, pseudo, esc, pick, plain, randomBytes, newId, reducedMotion, appShortFooter, SH, PIN_RULE, MESSAGE_SYSTEM, MESSAGES, ASSIST, ADDRESS_HOSTS, STOREFRONT_PREFIX, FAMILIES, PRODUCT_PAGES, KP_STATES, KP_HELP, LANGS, NEVER_INDEXED, PROTECTION, CARD_GROUP_NAMES, CARD_TIER_WORD, CARD_WORD, CARD_FORM, OFFLINE_LIMITS, DURESS_VIEW, CAN_MANAGE, QUEUE_EXPIRES_S, pinProblem, afterWrong, dots, pinPad, numberChoices, numberShown, numberMatch, fitPinPads, KEY_TONE, mwLuhn, checkWording, count, ranked, lineHtml, bell, whySheet, banner, feelFor, textParts, mailFrom, mailPart, textPart, messagesList, kindOf, MW_FILL, MW_SECRET, priorityOf, badge, RANK, AREA_ICON, NTF_PIC, faceFor, iconFor, FEEL, lockScreen, GSM, GSM_EXT, decide, answer, buildPack, helpArticles, queryTokens, lookup, askBox, confirmCard, receipt, ACTIONS, CLASS_ORDER, fillIn, title, fixThis, trailHome, parent, trail, upOne, siblings, breadcrumbBar, wireCrumbs, UP_KEY, isUpKey, needsManager, StaffLock, staffWhoRow, lockWhoButton, StaffGate, staffPicker, decideOffline, deviceBanners, raiseLocal, wireDeviceCrumbs, deviceCrumbs, knowledgeFor, LIMIT_KEY, mayManage, DURESS_SCREENS, offlineOf, NEVER_INSIDE, assistAllowedOn, crumbsWired, cardName, cardWord, cardFormFields, packDay, kcache, explainLines, explainFind, exLabel, explainRead, explainHtml, explainShow, EX_MANY, EX_MAX, exFamily, EX_ALL, EX_SKIP, exWords, lnChoices, lnLesson, lnAct, lnAsk, lnHtml, lnClear, lnShow, LN_PARTS, lnPoint, marked, luhnDigit, luhnOk, format, IDEAS, IDEA_SERVICES, idFingerprint, idWords, idRoute, LiveIdeas, IDR, idOk, idNo, ID_HOUR, ID_DAY, idStarWord, idQuietScreen, IdeasHost, ideasService, ideasLinksHtml, ideasSheetHtml, ideaRow, ideasSimilarHtml, ideasTyped, ideasListHtml, ideasBoardTyped, ideasBoardHtml, idEsc, ID_ERR_WORDS, idErrWord, ID_SAMPLES, idField, idSwitch, idErr, DeviceShell, screenArticles, statePic, designedState, panelShell, sampleAccount, APP_HOST, DEVICES, ifaceFromDevice, ifaceReported, chooseInterface, browserFacts, layoutFor, safeToSwitch, DeviceMode, current, moveFocus, keyMeaning, navPad, refocus, actOf, openList, padPress, wireDevice, deviceChoiceHtml, POINTING, lastOnScreen, FOCUSABLE, layoutAttributes, applyLayout, keep, restoreKept, turn, turnedShape, turnDevice, turnMessageKey, readerDigits, hintFor, hintAttr, hEsc, FORMAT_HINTS, SENSITIVE, qrDivisor, qrRemainder, qrUtf8, qrCodewords, QrGrid, qrFunctionPatterns, qrFormatBits, qrPlace, qrApplyMask, qrPenalty, qrMatrix, qrSvg, QR_BLOCKS, QR_ALIGN, QR_REMAINDER, QR_MAX_BYTES, qrCapacity, QR_EXP, QR_LOG, qrMul, QR_MASKS, code, index, nextCode, reserveBlock, pickNext, lineOrder, minutesLeft, seqBetween, putBack, runningLate, journeys, askPieces, askIntent, ALPHABET, CODE_LENGTH, SECTION_LENGTH, CAPACITY, CALLS_BEFORE_MISSED, PUT_BACK_MINUTES, PUT_BACK_AFTER, RUNNING_LATE_PLACES, PRIORITY_BALANCE, APPOINTMENT_GRACE_MINUTES, PLEASE_COME_AT, BLOCK_SIZE, BLOCKED, validCode, rude, validSection, ticketNumber, placeOf, waitMinutes, LONGEST_SERVICE_MINUTES, learned, usualMinutes, JOURNEY_MIN_GROUP, JOURNEY_OUTCOMES, jAvg, jCmp, ASK_INTENTS, askClean, askWords, ASK_LONG_WORD, askShared, tabsHtml, firstColumnHtml, serviceMenuHtml, quickCreateHtml, quickCreateButton, launcherGroupsHtml, orderedMenuHtml, ashEsc, SHELL_ICON, ashFit, ashWord, ashIcon, ashBadge, ashTab, ashPlace, PERSON, tokenOk, matchShape, readCode, NO, ADDRESS, personPlaceOf, payMove, payLeaveAsks, qrrAlign, qrrGray, qrrDark, qrrCross, qrrCorners, qrrSets, qrrMap, qrrSmall, qrrRepair, qrrUtf8, qrrText, qrDecode, qrrFourth, qrrTry, readQr, QRR_EC, QRR_BLOCKS, qrrRatio, QRR_MASKS, qrrFormats, qrrOnes, QRR_EXP, QRR_LOG, qrrMul, qrrInv, placeMenuHtml, readHtml, oneScanHtml, payHtml, watchCode, pnEsc, PLACE_START, personBarHtml, SCAN_ICON, focusHeadHtml, tokens, BRANDING, BRAND_LIGHT, parseColour, contrastX100, passes, toward, modePalette, nearLynkomni, palette, paletteVars, firstLetter, initials, pictureProblems, pictureProblem, cropBox, safeArea, themed, visible, SCALE, LUM, OFF, PAL, KINDS, tokenOf, hexOf, lightOf, luminance, mix, NO_SPACE, idiv, greyOf, shrink, localMeans, components, letters, lines, inCorner, finders, qrTriple, barcode, dhash, fingerprintDistance, frame, scanPicture, SC, fl, lex, setBrandPlaceholders, avatarHtml, coverHtml, sniffPicture, pictureRulesHtml, problemText, pictureProblemsHtml, markedPictureHtml, checkPicture, smallerSize, trimBox, brandStart, bdPreviewHtml, picCard, colourField, brandSettingsHtml, brandAct, brandInput, brandPicture, brandAsk, brandColourFrom, bdEsc, BD_ART, changeBtn, KIND_RULES, SCAN, FIXES, megabytes, fitBox, kept, keptSecond, brandCoverBox, brandSafeArea, HISTORY_RULES, HISTORY_PUBLIC_HOSTS, moveKind, isSecret, addressProblems, keyAction, cacheHeaders, unsavedField, leaveCheck, Trail, runScript, BrowserTrail, MemoryWindow, HashWindow, ScreenTrail, LeaveGuard, wirePrivatePage, deviceTrail, wireSystemBack, wireBrowserBar, TRAIL_DEVICES, sha256, K256, shaUtf8, shaHex, BOOKINGS, bkFormat, bkOffset, offsetAt, bkAt, LiveBooking, R, BK_DAY_S, bkRefuse, bkWhole, bkShare, FMT, OFFSETS, bkDate, bkMinute, bkDay, bkWeekday, goodDate, playSound, soundForAct, PRIVATE_ENTRY, canMove, shownState, editAllowed, ordered, chLuhn, hasWord, mask, liveSign, ownConnection, chatSoundFor, routeSupport, routeTeam, escalate, replyTime, cardAction, toolsOk, identityPicture, identityLabel, identityHeader, identityLine, ALWAYS_SEEN, chCased, chLetter, reEsc, offlineRule, CHAT, setChatPictures, chatPictureHtml, prepareSend, signHtml, chMeta, chStream, chUpload, chTools, chWho, chSide, chatLineHtml, agentHelpHtml, messageHtml, chatHeaderHtml, detailsHtml, warningHtml, composerHtml, threadHtml, inboxRowHtml, chatToEnd, chatAboutHtml, muteHtml, playChat, chatDigest, chEsc, CH_PICS, codeWords, BOOKFIND, LiveFind, bfOrder, bfSeats, bfRead, bfAmount, bfMessage, BF, bfNo, bfService, bfDigits, bfSafe, bfLuhn, bfWeekend, PERMISSIONS, ROLE_RIGHTS, AREA_NAME, pmDecide, pmPlaceSays, pmRoleChange, accessState, askDevice, openCamera, watchPlace, accessCardHtml, permissionsPageHtml, deviceAccessHtml, teamRolesHtml, AccessGate, ACCESS_KINDS, BASE_ROLES, pmRights, pEsc, hasApi, otherWayHtml, CHECKS_REG, checkKind, checkResult, checkOutcome, CK_KINDS, checkActsAlone, checkBilled, checksOf, LOCATION, locRoot, locSin, locAsin, locLonDiff, locDistanceMm, locMayStore, locMaySee, locRefuse, locJoin, locZoneProblems, inPolygon, locOffLineMm, locInZone, locZoneMoves, speedOf, locTrips, locIdling, locReportEvery, locBatterySays, locSilence, LOC_KIND, FULL, ONE, PI, A_MM, E2, R_MM, NEAR, locWhole, locHalfUp, rad, cosLat, locDistanceM, locKeepDays, placeOk, at, reachable, CHECKOUT, ckLinkDays, ckBasketTotal, ckEqualShares, ckOwnShares, ckState, ckMayAsk, ckReminderDue, ckFixAdvice, ckFixOpen, ckDownloadState, ckParseAmount, CKO_KINDS, CK_DAY, CK_HOUR, ckWhole, ckReceiptKind, ckShown, CK_ZEROS, bwLeave, LiveBookingPlus, bpEvents, BP_PLUS, BT_OPEN, bpNo, bpWhole, bkDaySafe, wkAnswer, WorkTrips, WorkPages, wkNo, wkWhole, formHtml, homeHtml, bcWords, resultsHtml, mapHtml, fromHtml, wayHtml, shopHtml, sellsHtml, priceHtml, timesHtml, seatsHtml, itemHtml, backHtml, cardHtml, ticketHtml, bcTicketMore, workHtml, keepHtml, asksHtml, passGift, saidHtml, rateHtml, extraDone, askShareHtml, shareHtml, bcPartPaid, mineHtml, lateHtml, alertsHtml, planHtml, bcMessageHtml, bcChatHtml, bcSend, bcChat, bcHtml, prepick, hold, movedTo, cloudStep, bcAct, bcInput, bcStart, bcAddress, today, day, moment, clock, btn, isNights, isThing, bcListing, bcMine, ahead, headHtml, facts, rowHtml, bcPick, bcCount, readBack, bcPlaced, bcNumbers, slot, metres, BC_TURN, sellsAt, stateChip, doorHtml, roomsHtml, passesOf, bcContact, SHARE_MOST, bcShareLink, bcDue, SENDING, BC_CLOUD, BOOKSITE, bsPath, bsAt, bsMoved, bsThumb, bsHeader, bsHero, bsCards, bsOthers, bsWhy, BS_PAGES, bsPages, bsPage, bsOf, BS_SVC, bsSvcWord, BS_TH, bsSheet, bsGo, BS_WHY, BS_ASK, lateReady, late, wantLate, whenLate, madeLater, world, issue, fieldCtx, fly, ridePay, rideBack, carPay, carBack, cabPay, cabMade, cabBack, moreTold, moreMade, morePay, moreBack, whoNeed, whoFirst, whoKeep, start, findMe, drawMap, town, far, liveDid, giveBack, wrote, others, buyPay, send, body, siteSvc, siteStart, thumb, housePic, siteCards, page, goSvc, draw, act, mine, sampleFlight, sampleRide, sampleStay, sampleCab, sampleCar, load, sampleWho, panel, main, SAMPLES, S, B, P, W, t, C, icon, chip, LOG, TIERS, WAIT, WHO, BY, cur, decimals, unit, SIGNS, ticketCode, AHEAD_S, now, STAY_WORDS, STAY, STAY_OF, HOMES_HERE, stays, FLIGHT_WORDS, ANSWERS, LESS, FV, FLYING, DEARER, LATER_S, FCTX, lands, flights, flyOpen, PLAN_WORDS, RIDE_WORDS, RIDES, RIDE_OF, RV, RIDING, LINES_LIVE, rides, CAR_WORDS, CV, RENTING, OUT_S, typing, CARS_LIVE, wheels, linesPart, inLines, inWheels, cars, CAB_WORDS, XV, GOING, GO_S, CABS_LIVE, cabs, cabJoin, MORE_WORDS, MV, MORE, SHOWS_LIVE, more, SLEEP_WORDS, MORE_SVCS, MORE_STATES, WHO_WORDS, WD, WD_FOR, WD_GO, who, homeLand, openBooking, underWho, WAY, HERE, SITE, mapHost, mapOpen, stayPins, needsMap, GATE, CORNER, AT, TICKET_CODES, KEYS, GIFT, giftTyped, extras, WORK, forWork, LIVE, LV, LV_OF, live, sampleRooms, liveView, view, stayOf, sampleView, look, amount, ready, ways, SITE_VIEW, address, stepAddress, site, nav, SITE_MENU, OTHER_SVC, THUMBS, siteLook, CARDS_KEPT, HOUSE_PICS, OFFER_PAGES, siteFoot, siteKey, inner, footKey, footed, still, TRAIL, BAR, shown, drawn } = globalThis.__lynkEarly;
+const { keepLinksInPage, STORAGE, storageItemFor, keptValue, keepValue, stSchedule, flushKept, stUsed, clearMySettings, freeSpace, ST_ITEMS, ST_BUDGET, stMatches, stLocal, stMemory, stPending, stRefused, stTimer, stBytes, refusedKeys, loadingPhase, holdFor, skeletonHtml, updatingChip, listEnd, markBusy, clearBusy, wireBusy, PageWait, counterText, enhanceFields, phWhy, phDraft, phShowRecents, rememberSearch, phWireFields, draftSafe, clearDraft, planPreviewHtml, initialsOf, logoInitialsHtml, pictureHtml, phPicture, uploadHtml, SHAPES, TIMING, phEsc, phBar, BUSY_MAX_MS, WAIT_AREA, ARRIVES_MS, PAGE_RETRY, UPDATING_MS, FIRST_OPEN_WORD, PH_SENSITIVE, phReadList, phWrite, RECENT_MAX, phFormats, phNum, phRestored, phFieldsWired, phAnchor, KEYBOARDS, kbLayout, kbKindOf, parts, hangul, ethiopic, romaji, DeviceKeyboard, K, HL, HV, HT, VV, TT, SPLIT, syl, KANA, ascii, romajiDone, kbEsc, TYPING, USERNAME_RULE, RESERVED, skeleton, check, suggestions, handleFieldHtml, handleBoxHtml, LOOK, normalize, RESERVED_SKELETONS, display, trimDots, HANDLE_HINT, handleEsc, HANDLE_LABEL, iconFile, statusIconFile, brandFile, brandSrc, invoiceBrand, chooseAsset, surfaceVariant, poweredBy, markFor, brandMark, identityPictureSvg, BRAND_THEMES, STATUS_STATES, themeVariant, minWidth, INVOICE, NO_BADGE_SCREENS, PIC_SEQ, setIdentityPictures, identityMark, PAGE_PICS, plainDrawing, drawings, paymentOptions, KIND_ICON, PAYMENT_METHODS, GLOBAL_CARD_NETWORKS, ebxFix, fieldMsgHtml, noticeHtml, ourSideHtml, summaryHtml, wireNotices, ebxEsc, EBX_MARK, EMAIL_DOMAINS, CODES, DIGIT_ZEROS, asciiDigits, ownDigits, resendWait, codeFieldHtml, wireCodes, cfEsc, CF_DIGITS, cfClock, phDistance, emailCheck, emailMessage, emailFieldHtml, efSetMsg, efNeeds, wireEmails, efEsc, PH_EMAIL, phoneClean, phoneCodes, phoneReadPasted, phoneCheck, phoneGroups, phoneLengths, PH_RANGE, GENERIC_PHONE, phoneRules, phKind, phDigits, phoneAccept, phoneSample, phoneInternational, lfOrList, countryNamer, flagsShown, lfDetectFlags, lfLengthWords, phoneMessage, lfOption, deviceCountry, lfOptions, phoneFieldHtml, phoneDisplay, phoneValue, wireFields, lfEsc, LF_NAMES, FLAGS, flagOf, countryMark, lfRules, lfMark, dialCountries, LF_HERE, LF_OPTS, COLLATION, bottomBar, serviceMenu, tapsFromHome, menuKey, menuKeyOf, menuOrder, menuLetter, groupOf, templateOf, isFocus, headerFor, centreOf, quickCreate, pageTabs, MO_SCRIPT_OF_LANG, MO_RANGES, MO_ZEROS, MO_TABLES, moScript, moTable, moDigit, moGroup, MO_KEYS, MO_KEYS_MAX, moCompareKeys, menuCompare, NAV, moLabel, moSortBox, moHeadings, moLong, moMatches, moSetPins, moMoved, menuNoticeHtml, menuNoticeAct, moKeys, wireMenus, menuWhereIs, sortedOptions, MO, MO_PINS_KEY, MO_SEEN_KEY, moEsc, moViewer, setMenuViewer, clearMenuRecent, moRecent, moMissed, menuFindsMissed, moLangOf, moItems, moPlace, moWrapOf, moKeyOf, moPinStore, moPins, moSeen, moJump, moWired, loOwn, loEsc, loLabel, loShown, enhanceChoosers, loSync, list0, loClose, loChoose, loToggle, watchChoosers, LO_LONG, LO_HEADINGS, loSeq, loMark, watchFocus, FB_HEADS, fbWord, fbBox, anyDeviceHtml, hardwareNoneHtml, turnFixedHtml, NAMES_REG, NAMES_EN, findNames, unknownNames, plainOf, aboutOf, partOf, labelText, personMode, setPersonMode, deviceMode, setDeviceMode, namesMode, nameLabel, nameEntries, whatIs, explainNames, nmMark, watchNames, nmMarkEarly, nmUnwrapEarly, nmWireTips, namesChoice, namesAct, namePair, nowCalled, forFamily, similarOf, checkPlain, explainText, paperLines, keepBrackets, setKeepBrackets, timesOpened, nameOpened, familiar, nameAsked, takeNameAsks, compareHtml, compareGroupHtml, welcomed, setWelcomed, welcomeCard, welcomeAct, namesIndexHtml, renameNotices, renameAct, namesSheet, namesFocusOf, focusName, NM_REG, NM_BY_NAME, NM_BY_ID, NM_NOT_SHOWN, nmEsc, NM_ALT, NM_RE, nmPattern, NM_ANY_LYNK, entryOf, nameById, allNames, nmSaid, nmFill, NM_KEY, NM_DEVICE_KEY, nmMemory, nmDeviceMemory, nmRead, nmWrite, NM_SKIP, NM_RUNNING, NM_CONTROL, NM_SCREEN, nmRun, NM_AFTER_INPUT_MS, iconOf, spokenOf, speakable, NM_SEEN, NM_KEEP, NM_WELCOMED, NM_RENAMED, nmMem, nmGet, nmSet, nmJson, nmKeep, nmSeen, nmSeenNow, nmAsks, similarGroups, renamedNames, INSIDE_HOSTS, OUTSIDE_LINKS, punyDecode, classifyLink, outLinkHtml, outAddressHtml, noticeCardHtml, wireOutLinks, OL_INSIDE, OL_BRAND, OL_SCHEMES, OL_NO, shownHost, oEsc, OL_REL, currentYear, columns, paymentMarks, buildFooter, mainFooterHtml, PER_COLUMN, spanFor, T, footerText, say, FOOTER_KEYS, SAMPLE_PACK, LITE_NAME, GENERIC_METHODS, copyright, shortFooter, LANG, brand, txt, SOCIAL, SOCIAL_LINKS, newsArt, decorative, FOOTER_EMAIL_ID, shortFooterHtml, PosError, lineTotal, Cart, salePayload, deviceStatus, paymentPayload, change, quickCash, paymentState, formatMoney, receiptLines, uuid7, USER_STATES, isMoney, qtyText, homeBlocks, afterSale, adjust, counted, stockAlerts, daySummary, insight, pending, ROLES, canSeeProfit, canChangeSettings, stockState, lineCost, mode, maySync, workspaceTabs, webRule, secondCurrency, parseVoice, homeCards, splitCheck, receiptOptions, returnLine, stockFilter, moveStock, BUSINESS_TYPES, TABS, tabsFor, SETUP_STEPS, ENTITIES, workspaceWord, categoryAccount, isOfficeFamily, nextSetupStep, HANDHELD_TILES, FAST_CHECKOUT, RECEIPT_CHANNELS, BUSINESS_SECTIONS, TILL_ACTIONS, STEP_UP_IN_BROWSER, receiptChannels, within, fxEstimate, practiceLabel, mayShowConfirmed, PROOF_WARNING_KEY, NUMBER_WORDS, IDLE_LOCK_S, SYNC_ORDER, syncOrder, GETTING_IN, SETUP_CHECKLIST, FIRST_PRODUCT_WAYS, nextChecklistStep, TOP_BAR, PAY_WAYS, payWay, creditNeedsCustomer, VOID_REASONS, RETURN_REASONS, REMOVE_REASONS, COUNT_KINDS, STOCK_FILTERS, CHAT_FILTERS, THREAD_ACTIONS, HUB, SETTINGS, combinedLimits, limitCheck, matchStatement, AGENT_SERVICES, COLLECTION_KINDS, FINANCE_PRODUCTS, AGENT_STATES, FAIL_REASONS, LOW_FLOAT_RATIO, AGENT_TABS, SERVICE_FLOW, mayHandOverCash, mayStart, commission, lowFloat, floatForecastDays, cashDifference, mayAddPartner, restaurantLimits, deliveryEntitlement, pickQuotes, RESTAURANT_TABS, KITCHEN_WITHOUT_SCREEN, mayOpenTable, kitchenOutput, tipShareForLynkOmni, splitNeedsAtLeast, tableQrPath, kitchenQueue, mayCloseTable, DELIVERY_STATES, PROOFS, mayRequestPartnerDelivery, mayAddRider, nextDeliveryStep, DELIVERY_SHARE_BPS, lynkomniShareCents, mayOpenGroup, groupOutcome, chargedWhen, randomBelow, publicId, Words, Country, EventLog, applyRoot, fitRig, fitToWidth, panelHtml, panelChange, stateButtons, appMainFooter, pageWaiting, TEST_LANGS, PSEUDO, pseudo, esc, pick, plain, randomBytes, newId, reducedMotion, appShortFooter, SH, PIN_RULE, MESSAGE_SYSTEM, MESSAGES, ASSIST, ADDRESS_HOSTS, STOREFRONT_PREFIX, FAMILIES, PRODUCT_PAGES, KP_STATES, KP_HELP, LANGS, NEVER_INDEXED, PROTECTION, CARD_GROUP_NAMES, CARD_TIER_WORD, CARD_WORD, CARD_FORM, OFFLINE_LIMITS, DURESS_VIEW, CAN_MANAGE, QUEUE_EXPIRES_S, pinProblem, afterWrong, dots, pinPad, numberChoices, numberShown, numberMatch, fitPinPads, KEY_TONE, mwLuhn, checkWording, count, ranked, lineHtml, bell, whySheet, banner, feelFor, textParts, mailFrom, mailPart, textPart, messagesList, kindOf, MW_FILL, MW_SECRET, priorityOf, badge, RANK, AREA_ICON, NTF_PIC, faceFor, iconFor, FEEL, lockScreen, GSM, GSM_EXT, decide, answer, buildPack, helpArticles, queryTokens, lookup, askBox, confirmCard, receipt, ACTIONS, CLASS_ORDER, fillIn, title, fixThis, trailHome, parent, trail, upOne, siblings, breadcrumbBar, wireCrumbs, UP_KEY, isUpKey, needsManager, StaffLock, staffWhoRow, lockWhoButton, StaffGate, staffPicker, decideOffline, deviceBanners, raiseLocal, wireDeviceCrumbs, deviceCrumbs, knowledgeFor, LIMIT_KEY, mayManage, DURESS_SCREENS, offlineOf, NEVER_INSIDE, assistAllowedOn, crumbsWired, cardName, cardWord, cardFormFields, packDay, kcache, explainLines, explainFind, exLabel, explainRead, explainHtml, explainShow, EX_MANY, EX_MAX, exFamily, EX_ALL, EX_SKIP, exWords, lnChoices, lnLesson, lnAct, lnAsk, lnHtml, lnClear, lnShow, LN_PARTS, lnPoint, marked, luhnDigit, luhnOk, format, IDEAS, IDEA_SERVICES, idFingerprint, idWords, idRoute, LiveIdeas, IDR, idOk, idNo, ID_HOUR, ID_DAY, idStarWord, idQuietScreen, IdeasHost, ideasService, ideasLinksHtml, ideasSheetHtml, ideaRow, ideasSimilarHtml, ideasTyped, ideasListHtml, ideasBoardTyped, ideasBoardHtml, idEsc, ID_ERR_WORDS, idErrWord, ID_SAMPLES, idField, idSwitch, idErr, DeviceShell, screenArticles, statePic, designedState, panelShell, sampleAccount, APP_HOST, DEVICES, ifaceFromDevice, ifaceReported, chooseInterface, browserFacts, layoutFor, safeToSwitch, DeviceMode, current, moveFocus, keyMeaning, navPad, refocus, actOf, openList, padPress, wireDevice, deviceChoiceHtml, POINTING, lastOnScreen, FOCUSABLE, layoutAttributes, applyLayout, keep, restoreKept, turn, turnedShape, turnDevice, turnMessageKey, readerDigits, hintFor, hintAttr, hEsc, FORMAT_HINTS, SENSITIVE, qrDivisor, qrRemainder, qrUtf8, qrCodewords, QrGrid, qrFunctionPatterns, qrFormatBits, qrPlace, qrApplyMask, qrPenalty, qrMatrix, qrSvg, QR_BLOCKS, QR_ALIGN, QR_REMAINDER, QR_MAX_BYTES, qrCapacity, QR_EXP, QR_LOG, qrMul, QR_MASKS, code, index, nextCode, reserveBlock, pickNext, lineOrder, minutesLeft, seqBetween, putBack, runningLate, journeys, askPieces, askIntent, ALPHABET, CODE_LENGTH, SECTION_LENGTH, CAPACITY, CALLS_BEFORE_MISSED, PUT_BACK_MINUTES, PUT_BACK_AFTER, RUNNING_LATE_PLACES, PRIORITY_BALANCE, APPOINTMENT_GRACE_MINUTES, PLEASE_COME_AT, BLOCK_SIZE, BLOCKED, validCode, rude, validSection, ticketNumber, placeOf, waitMinutes, LONGEST_SERVICE_MINUTES, learned, usualMinutes, JOURNEY_MIN_GROUP, JOURNEY_OUTCOMES, jAvg, jCmp, ASK_INTENTS, askClean, askWords, ASK_LONG_WORD, askShared, tabsHtml, firstColumnHtml, serviceMenuHtml, quickCreateHtml, quickCreateButton, launcherGroupsHtml, orderedMenuHtml, ashEsc, SHELL_ICON, ashFit, ashWord, ashIcon, ashBadge, ashTab, ashPlace, PERSON, tokenOk, matchShape, readCode, NO, ADDRESS, personPlaceOf, payMove, payLeaveAsks, qrrAlign, qrrGray, qrrDark, qrrCross, qrrCorners, qrrSets, qrrMap, qrrSmall, qrrRepair, qrrUtf8, qrrText, qrDecode, qrrFourth, qrrTry, readQr, QRR_EC, QRR_BLOCKS, qrrRatio, QRR_MASKS, qrrFormats, qrrOnes, QRR_EXP, QRR_LOG, qrrMul, qrrInv, placeMenuHtml, readHtml, oneScanHtml, payHtml, watchCode, pnEsc, PLACE_START, personBarHtml, SCAN_ICON, focusHeadHtml, tokens, BRANDING, BRAND_LIGHT, parseColour, contrastX100, passes, toward, modePalette, nearLynkomni, palette, paletteVars, firstLetter, initials, pictureProblems, pictureProblem, cropBox, safeArea, themed, visible, SCALE, LUM, OFF, PAL, KINDS, tokenOf, hexOf, lightOf, luminance, mix, NO_SPACE, idiv, greyOf, shrink, localMeans, components, letters, lines, inCorner, finders, qrTriple, barcode, dhash, fingerprintDistance, frame, scanPicture, SC, fl, lex, setBrandPlaceholders, avatarHtml, coverHtml, sniffPicture, pictureRulesHtml, problemText, pictureProblemsHtml, markedPictureHtml, checkPicture, smallerSize, trimBox, brandStart, bdPreviewHtml, picCard, colourField, brandSettingsHtml, brandAct, brandInput, brandPicture, brandAsk, brandColourFrom, bdEsc, BD_ART, changeBtn, KIND_RULES, SCAN, FIXES, megabytes, fitBox, kept, keptSecond, brandCoverBox, brandSafeArea, HISTORY_RULES, HISTORY_PUBLIC_HOSTS, moveKind, isSecret, addressProblems, keyAction, cacheHeaders, unsavedField, leaveCheck, Trail, runScript, BrowserTrail, MemoryWindow, HashWindow, ScreenTrail, LeaveGuard, wirePrivatePage, deviceTrail, wireSystemBack, wireBrowserBar, TRAIL_DEVICES, sha256, K256, shaUtf8, shaHex, BOOKINGS, bkFormat, bkOffset, offsetAt, bkAt, LiveBooking, R, BK_DAY_S, bkAddsOk, bkRefuse, bkWhole, bkShare, FMT, OFFSETS, bkDate, bkMinute, bkDay, bkWeekday, goodDate, playSound, soundForAct, PRIVATE_ENTRY, canMove, shownState, editAllowed, ordered, chLuhn, hasWord, mask, liveSign, ownConnection, chatSoundFor, routeSupport, routeTeam, escalate, replyTime, cardAction, toolsOk, identityPicture, identityLabel, identityHeader, identityLine, ALWAYS_SEEN, chCased, chLetter, reEsc, offlineRule, CHAT, setChatPictures, chatPictureHtml, prepareSend, signHtml, chMeta, chStream, chUpload, chTools, chWho, chSide, chatLineHtml, agentHelpHtml, messageHtml, chatHeaderHtml, detailsHtml, warningHtml, composerHtml, threadHtml, inboxRowHtml, chatToEnd, chatAboutHtml, muteHtml, playChat, chatDigest, chEsc, CH_PICS, codeWords, BOOKFIND, LiveFind, bfOrder, bfSeats, bfRead, bfAmount, bfMessage, BF, bfNo, bfService, bfDigits, bfSafe, bfLuhn, bfWeekend, PERMISSIONS, ROLE_RIGHTS, AREA_NAME, pmDecide, pmPlaceSays, pmRoleChange, accessState, askDevice, openCamera, watchPlace, accessCardHtml, permissionsPageHtml, deviceAccessHtml, teamRolesHtml, AccessGate, ACCESS_KINDS, BASE_ROLES, pmRights, pEsc, hasApi, otherWayHtml, CHECKS_REG, checkKind, checkResult, checkOutcome, CK_KINDS, checkActsAlone, checkBilled, checksOf, LOCATION, locRoot, locSin, locAsin, locLonDiff, locDistanceMm, locMayStore, locMaySee, locRefuse, locJoin, locZoneProblems, inPolygon, locOffLineMm, locInZone, locZoneMoves, speedOf, locTrips, locIdling, locReportEvery, locBatterySays, locSilence, LOC_KIND, FULL, ONE, PI, A_MM, E2, R_MM, NEAR, locWhole, locHalfUp, rad, cosLat, locDistanceM, locKeepDays, placeOk, at, reachable, CHECKOUT, ckLinkDays, ckBasketTotal, ckEqualShares, ckOwnShares, ckState, ckMayAsk, ckReminderDue, ckFixAdvice, ckFixOpen, ckDownloadState, ckParseAmount, CKO_KINDS, CK_DAY, CK_HOUR, ckWhole, ckReceiptKind, ckShown, CK_ZEROS, bwLeave, LiveBookingPlus, bpEvents, BP_PLUS, BT_OPEN, bpNo, bpWhole, bkDaySafe, wkAnswer, WorkTrips, WorkPages, wkNo, wkWhole, formHtml, homeHtml, bcWords, resultsHtml, mapHtml, fromHtml, wayHtml, shopHtml, sellsHtml, priceHtml, timesHtml, seatsHtml, itemHtml, backHtml, cardHtml, ticketHtml, bcTicketMore, workHtml, keepHtml, asksHtml, passGift, saidHtml, rateHtml, extraDone, askShareHtml, shareHtml, bcPartPaid, mineHtml, lateHtml, alertsHtml, planHtml, bcMessageHtml, bcChatHtml, bcSend, bcChat, bcHtml, prepick, hold, movedTo, cloudStep, bcAct, bcInput, bcStart, bcAddress, today, day, moment, clock, btn, isNights, isThing, bcListing, bcMine, ahead, headHtml, facts, rowHtml, bcPick, bcCount, readBack, bcPlaced, bcNumbers, slot, metres, BC_TURN, sellsAt, stateChip, doorHtml, roomsHtml, passesOf, bcContact, SHARE_MOST, bcShareLink, bcDue, SENDING, BC_CLOUD, BOOKSITE, bsPath, bsAt, bsMoved, bsThumb, bsHeader, bsHero, bsCards, bsOthers, bsWhy, BS_PAGES, bsPages, bsPage, bsOf, BS_SVC, bsSvcWord, BS_TH, bsSheet, bsGo, BS_WHY, BS_ASK, lateReady, late, wantLate, whenLate, madeLater, world, issue, fieldCtx, fly, ridePay, rideBack, carPay, carBack, cabPay, cabMade, cabBack, moreTold, moreMade, morePay, moreBack, whoNeed, whoFirst, whoKeep, start, findMe, drawMap, town, far, liveDid, giveBack, wrote, others, buyPay, send, body, siteSvc, siteStart, thumb, housePic, siteCards, page, goSvc, draw, act, mine, sampleFlight, sampleRide, sampleStay, sampleCab, sampleCar, load, sampleWho, panel, main, SAMPLES, S, B, P, W, t, C, icon, chip, LOG, TIERS, WAIT, WHO, BY, cur, decimals, unit, SIGNS, ticketCode, AHEAD_S, now, STAY_WORDS, STAY, STAY_OF, HOMES_HERE, stays, FLIGHT_WORDS, ANSWERS, LESS, FV, FLYING, DEARER, LATER_S, FCTX, lands, flights, flyOpen, PLAN_WORDS, RIDE_WORDS, RIDES, RIDE_OF, RV, RIDING, LINES_LIVE, rides, CAR_WORDS, CV, RENTING, OUT_S, typing, CARS_LIVE, wheels, linesPart, inLines, inWheels, cars, CAB_WORDS, XV, GOING, GO_S, CABS_LIVE, cabs, cabJoin, MORE_WORDS, OFFERS_LIVE, MV, MORE, SHOWS_LIVE, more, SLEEP_WORDS, MORE_SVCS, MORE_STATES, WHO_WORDS, WD, WD_FOR, WD_GO, who, homeLand, openBooking, underWho, WAY, HERE, SITE, mapHost, mapOpen, stayPins, needsMap, GATE, CORNER, AT, TICKET_CODES, KEYS, GIFT, giftTyped, extras, WORK, forWork, LIVE, LV, LV_OF, live, sampleRooms, liveView, view, stayOf, sampleView, look, amount, ready, ways, SITE_VIEW, address, stepAddress, site, nav, SITE_MENU, OTHER_SVC, THUMBS, siteLook, CARDS_KEPT, HOUSE_PICS, OFFER_PAGES, siteFoot, siteKey, inner, footKey, footed, still, TRAIL, BAR, shown, drawn } = globalThis.__lynkEarly;
 // ---- ts/src/bookcloud.js
 
 const bdKey = () => [...crypto.getRandomValues(new Uint8Array(12))].map((x) => x.toString(16).padStart(2, "0")).join("");
@@ -19678,6 +19765,13 @@ class BookCloud {
     call;
     h;
     book;
+    /** What each business wrote about an offer, by the offer's service. */ pages = new Map(); /** The person's orders of several bookings, by business. */
+    orders = new Map();
+    own_id(id) { return id.slice(id.indexOf(".") + 1); }
+    business(id) { return this.of(id); }
+    asked(service, a) { return this.bare(this.of(service), a); }
+    go(m, op, a) { return this.step(m, op, a); }
+    /** Only a question: nothing changes by it. */ tell(m, op, a) { return this.ask(m, op, a); }
     keeps = new Map();
     rooms = new Map();
     /** The rooms of a stay and the way to each, once the guest has checked in. */ roomsOf(booking) { return this.rooms.get(booking) ?? []; }
@@ -19762,6 +19856,7 @@ class BookCloud {
                     this.parts.delete(b.id); return { ...b, customer: this.h.me, digest: null, service: p(b.service), units: b.units.map(p), session: b.session ? p(b.session) : null, ask: { ...b.ask, ...(b.ask.session ? { session: p(b.ask.session) } : {}), ...(b.ask.prefer ? { prefer: p(b.ask.prefer) } : {}) } }; })],
         });
         this.kinds.set(m, L.more?.passes ?? []);
+        this.orders.set(m, mine["orders"] ?? []);
         for (const s of L.services) {
             const id = p(s.id), r = L.more?.rules[s.id], o = L.more?.last[s.id], f = L.more?.forms[s.id];
             if (r)
@@ -19787,6 +19882,9 @@ class BookCloud {
         for (let i = 0; i < all.length; i += 6)
             await Promise.all(all.slice(i, i + 6).map(async (m) => { if (await this.open(m))
                 there.add(m); }));
+        for (const x of rows)
+            if (x.page)
+                this.pages.set(`${x.business}.${x.service}`, { page: x.page, by: x.name });
         const twin = (x) => rows.some((y) => y !== x && y.business === x.business && y.svc === x.svc);
         return { more: !!r["more"], listings: rows.filter((x) => there.has(x.business)).map((x) => ({ id: x.listing.replace("/", "."), svc: x.svc, service: `${x.business}.${x.service}`, name: twin(x) ? `${x.name} · ${x.what}` : x.name, handle: x.handle, metres: null, stars: x.stars, source: "direct", checked: true, needs: x.needs, ...(x.at ? { at: x.at } : {}), ...(x.rough ? { rough: true } : {}) })) };
     }
@@ -36830,6 +36928,7 @@ function calKeep(name, text) { const u = URL.createObjectURL(new Blob([text], { 
 
 
 const spState = (svc) => ({ at: "list", id: "", why: "", did: "", open: "", svc, filt: false, cmp: [], map: false, extras: {}, cover: null, how: "now", code: "", noCode: false, off: null, gift: null, people: 2, links: {}, tx: {}, q: "", bad: false, said: { sort: "new", text: "" }, mine: false });
+const spAskOk = (q) => q.length >= 3 && !/@|www\.|https?:|(?:\d[\s().-]?){7,}/i.test(q);
 const SP_INSURER = "Safe Travel Cover", SP_COVER_BP = 600;
 class ShopPart extends MpPart {
     saved = new Set();
@@ -36852,7 +36951,8 @@ class ShopPart extends MpPart {
     radios(name, label, on, l) { return `<div class="fv-yes" role="radiogroup" aria-label="${this.e(label)}">${l.map(([v, w]) => `<label class="fv-opt"><input type="radio" name="sp${name}" data-in="mp:${name}" value="${this.e(v)}"${v === on ? " checked" : ""}> <span>${this.e(w)}</span></label>`).join("")}</div>`; }
     addBox(l, had, id = "x") { return l.length ? `<div class="bc-form"><div class="bc-grid">${l.map((x) => `<div class="sl-x">${x.most === 1 ? this.pick(`${id}.${x.kind}`, `${x.word} (${x.price})`, String(had[x.kind] ?? 0), [["0", this.t("bc_f_v_no")], ["1", `${this.t("bc_st_yes")} (${this.money(x.of(1))})`]]) : this.pick(`${id}.${x.kind}`, `${x.word} (${x.price})`, String(had[x.kind] ?? 0), Array.from({ length: x.most + 1 }, (_, n) => [String(n), n ? `${this.num(n)} (${this.money(x.of(n))})` : this.t("bc_f_v_no")]))}</div>`).join("")}</div></div>` : ""; }
     coverOf(total) { return this.S.cover ? { amount: Math.round((total * SP_COVER_BP) / 10_000), insurer: SP_INSURER } : null; }
-    coverBox(total) { return `${this.h2(this.t("bc_f_v_cancel"))}${this.sub(this.t("bc_st_cover_how", { most: this.money(total) }))}${this.radios("cover", this.t("bc_f_v_cancel"), this.S.cover === null ? null : this.S.cover ? "yes" : "no", [["yes", `${this.t("bc_f_v_yes")} (${this.money(Math.round((total * SP_COVER_BP) / 10_000))})`], ["no", this.t("bc_f_v_no")]])}`; }
+    /** What only a signed partner can give, or what only the samples have, is left out where the cloud decides. */ get real() { return false; }
+    coverBox(total) { return this.real ? "" : `${this.h2(this.t("bc_f_v_cancel"))}${this.sub(this.t("bc_st_cover_how", { most: this.money(total) }))}${this.radios("cover", this.t("bc_f_v_cancel"), this.S.cover === null ? null : this.S.cover ? "yes" : "no", [["yes", `${this.t("bc_f_v_yes")} (${this.money(Math.round((total * SP_COVER_BP) / 10_000))})`], ["no", this.t("bc_f_v_no")]])}`; }
     waysBox(there, due) { const l = ["now", ...(there ? ["there"] : []), ...(due ? ["later"] : [])]; if (!l.includes(this.S.how))
         this.S.how = "now"; return l.length > 1 ? `${this.h2(this.t("bc_st_when_pay"))}${this.radios("how", this.t("bc_st_when_pay"), this.S.how, l.map((p) => [p, p === "now" ? this.t("bc_st_p_now") : p === "there" ? this.t("bc_st_p_there") : this.t("bc_st_p_later", { time: this.when(due) })]))}${this.S.how === "later" ? this.sub(this.t("bc_st_later_how")) : ""}` : ""; }
     codeBox() { const S = this.S; return `<section class="bc-card"><label class="bc-f" for="mpcode"><span>${this.e(this.t("bc_f_code"))}</span><input id="mpcode" type="text" dir="ltr" autocomplete="off" autocapitalize="characters" data-recents="off" maxlength="20" placeholder="${this.e(this.t("bc_f_code_hint"))}" data-in="mp:code" value="${this.e(S.code)}"${S.noCode ? ' aria-invalid="true"' : ""}></label>${S.noCode ? this.info(this.t("bc_gift_no"), "warning", { how: this.t("fd_type_again"), field: "mpcode" }) : ""}${this.btn("code", this.t("bc_f_code_use"))}</section>`; }
@@ -36893,6 +36993,8 @@ class ShopPart extends MpPart {
         return `<section class="bc-ask">${this.h2(this.t("bc_share"))}<dl class="bc-sums">${o.parts.map((p, i) => `<div><dt>${this.e(i ? this.t("bc_person", { n: this.num(i + 1) }) : this.t("bc_you"))}</dt><dd>${this.e(this.money(p.amount))} ${p.ref ? this.k.icon("ui-check") : ""}</dd></div>`).join("")}</dl>${this.sub(this.t("bc_share_paid", { paid: this.num(paid), all: this.num(o.parts.length) }))}${mine && !mine.ref ? this.acts(this.btn("part", this.t("bc_pay_part", { amount: this.money(mine.amount) }), "primary")) : ""}<div class="bc-qr">${qrSvg(link, this.t("bc_share_link"), this.e)}</div><p>${this.e(this.t("bc_share_how"))}</p><p class="bc-link" dir="ltr">${this.e(link.slice(8))}</p></section>`;
     }
     loans(o) {
+        if (this.real)
+            return "";
         if (o.lender)
             return this.info(this.t("bc_f_parts_wait", { name: o.lender }));
         if (o.paid.length)
@@ -36922,7 +37024,8 @@ class ShopPart extends MpPart {
         return r?.ok && x && x.free && x.now < x.was ? `${this.info(this.t("bc_cheaper", { amount: this.money(x.was - x.now) }))}${this.acts(this.btn("lower", this.t("bc_cheaper_yes")))}` : "";
     }
     calBtn(o) { return o.state === "booked" && o.at > this.h.now() && this.when2(o) ? this.btn("cal", this.t("bc_sm_cal"), "secondary", false) : ""; }
-    cancelBox(o) { const c = this.O.cancelling(o.id); return c ? this.box(this.t("bc_cancel"), c.fee ? this.info(this.t("bc_cancel_fee", { fee: this.money(c.fee) }), "warning", this.O.paidIn(o) ? { how: this.t("bc_cancel_free", { amount: this.money(c.back) }) } : {}) : this.info(this.t("bc_cancel_nothing"), "info", c.back ? { how: this.t("bc_cancel_free", { amount: this.money(c.back) }) } : {}), this.btn(`cancel:${c.back}`, this.t("bo_cancel_booking"), "primary")) : ""; }
+    cancelBox(o) { const c = this.O.cancelling(o.id); return c ? this.cancelAsk(c.fee, c.back, this.O.paidIn(o) > 0) : ""; }
+    cancelAsk(fee, back, paid) { return this.box(this.t("bc_cancel"), fee ? this.info(this.t("bc_cancel_fee", { fee: this.money(fee) }), "warning", paid ? { how: this.t("bc_cancel_free", { amount: this.money(back) }) } : {}) : this.info(this.t("bc_cancel_nothing"), "info", back ? { how: this.t("bc_cancel_free", { amount: this.money(back) }) } : {}), this.btn(`cancel:${back}`, this.t("bo_cancel_booking"), "primary")); }
     thankBox(o) {
         if (o.state !== "booked" || o.at > this.h.now() || o.next || this.h.now() > o.at + 14 * 86_400 || o.extras.some((e) => e.kind === "thanks"))
             return "";
@@ -37070,7 +37173,7 @@ class ShopPart extends MpPart {
         }
         if (k === "askq") {
             const q = S.q.trim().replace(/\s+/g, " ");
-            S.bad = q.length < 3 || /@|www\.|https?:|(?:\d[\s().-]?){7,}/i.test(q);
+            S.bad = !spAskOk(q);
             if (!S.bad) {
                 for (const of of v.split(",").slice(0, 3))
                     this.questions.push({ id: `q${++this.fn}`, of, q, a: "" });
@@ -37397,10 +37500,17 @@ class LiveOffers {
         this.items.push(item);
         return item;
     }
+    put(x, sessions) { const i = this.items.findIndex((y) => y.id === x.id); if (i < 0)
+        this.items.push(x);
+    else
+        this.items[i] = x; for (const k of [...this.sess.keys()])
+        if (k.startsWith(`${x.id}|`))
+            this.sess.delete(k); for (const s of sessions)
+        this.sess.set(`${x.id}|${bkDate(s.from, x.zone)}|${bkMinute(s.from, x.zone)}`, s.id); }
     svcOf(x, a) { return this.way(x) === "session" ? x.service[""] : x.service[`${this.option(x, a).id}|${a.area}`] ?? x.service[`${this.option(x, a).id}|`]; }
     option(x, a) { return x.options.find((o) => o.id === a.option) ?? x.options[0]; }
-    session(x, day, minute) { const key = `${x.id}|${day}|${minute}`, had = this.sess.get(key); if (had)
-        return had; if ((x.on && !x.on.includes(day)) || (x.days && !x.days.includes(new Date(`${day}T00:00:00Z`).getUTCDay())))
+    session(x, day, minute) { const key = `${x.id}|${day}|${minute}`, had = this.sess.get(key); if (had || x.real)
+        return had ?? null; if ((x.on && !x.on.includes(day)) || (x.days && !x.days.includes(new Date(`${day}T00:00:00Z`).getUTCDay())))
         return null; const s = this.B.addSession({ service: x.service[""], from: bkAt(day, minute, x.zone), minutes: Math.max(...x.options.map((o) => o.minutes)), ...(x.row ? { seats: this.hall(x).map((q) => q.seat) } : { room: x.room ?? 10 }), by: this.by }); if (!s.ok)
         return null; this.sess.set(key, s.id); return s.id; }
     own(ref, f) { this.but = ref; try {
@@ -37435,7 +37545,7 @@ class LiveOffers {
             return null;
         if (w === "session") {
             const s = this.session(x, a.day, a.time);
-            return s ? { session: s, guests, groups: this.groups(x, a), ...(x.row ? { seats: this.seats(x, a) } : {}) } : null;
+            return s ? { session: s, guests, groups: this.groups(x, a), ...(x.row ? { seats: this.seats(x, a) } : x.real && this.B.session(s)?.seats ? { seats: this.B.left(s, this.but).seats.slice(0, guests) } : {}) } : null;
         }
         const prefer = a.who ? x.unitIds[a.who] : undefined;
         return { start: bkAt(a.day, a.time, x.zone), guests, ...(prefer ? { prefer } : {}), ...(w === "hours" ? { minutes: a.minutes } : {}) };
@@ -37610,6 +37720,190 @@ class LiveOffers {
         return ofNo("no_time"); const r = this.B.wait(this.svcOf(x, a), k, who); return r.ok ? { ok: true, id: r.id } : ofNo(r.why); }
 }
 
+// ---- ts/src/offercloud.js
+
+
+const OC_PIC = { tour: "walk", class: "yoga", table: "table", appointment: "hair", space: "meeting", ride: "car", event: "stage", cinema: "screen" };
+class OfferCloud {
+    C;
+    L;
+    h;
+    /** What waits for its payment, by order. */ waits = new Map();
+    looks = new Map();
+    asks = new Map();
+    keys = new Map();
+    saved = new Set();
+    constructor(C, L, h) {
+        this.C = C;
+        this.L = L;
+        this.h = h;
+    }
+    fill(rows) {
+        const B = this.L.B;
+        for (const r of rows) {
+            const g = this.C.pages.get(r.service), s = B.service(r.service), svc = r.svc;
+            if (!s || !(svc in OFFERS.ways))
+                continue;
+            const p = B.place(s.place), w = OFFERS.ways[svc], page = g?.page ?? { svc }, cat = page.cat ?? OFFERS.cats[svc][0], at = Array.isArray(r.at) ? r.at : undefined;
+            const units = B.units.filter((u) => s.needs.some((n) => n.includes(u.id))), sess = B.sessions.filter((x) => x.service === s.id && !x.stopped && x.from > B.now()), open = units.flatMap((u) => (u.hours ?? []).flat());
+            const item = { real: true, id: r.id, svc, name: s.name, by: g?.by ?? r.name, handle: r.handle, cat, pic: this.h.pic?.(svc, cat) ?? OC_PIC[svc], area: page.area ?? p.name, at: at ?? [0, 0], metres: this.h.metres(at), about: page.about ?? "", facts: page.facts ?? [], langs: page.langs ?? [], options: [{ id: "o", name: s.name, note: "", price: s.price, minutes: s.minutes }], extras: (s.adds ?? []).map((x) => ({ kind: x.kind, name: x.name, price: x.price, per: x.per === "guest" ? "guest" : "order", most: x.most })), inside: page.inside ?? [], outside: page.outside ?? [], bring: page.bring ?? [], meet: page.meet ?? "", rules: page.rules ?? [],
+                score: r.stars.n && r.stars.tenths !== null ? { n: r.stars.n, tenths: r.stars.tenths * 2, parts: {} } : null, said: this.C.said(s.id).map((x) => ({ t: x.t, score: x.stars * 2, good: x.words, bad: "", lang: "", reply: x.reply ?? "" })), asks: (this.asks.get(s.id) ?? []).filter((x) => x.a).map((x) => ({ q: x.q, a: x.a })), groups: s.groups, from_age: page.from_age ?? 0, there: s.cash, later: false, ...(w === "session" ? { on: [...new Set(sess.map((x) => bkDate(x.from, p.zone)))].sort(), times: [...new Set(sess.map((x) => bkMinute(x.from, p.zone)))].sort((a, b) => a - b) } : { units: units.map((u) => ({ name: u.name, fits: u.fits })), ...(open.length ? { open: [Math.min(...open.map((x) => x[0])), Math.max(...open.map((x) => x[1]))] } : {}), step: s.step }), free_h: s.rule === "fixed" || s.rule === "standard" ? s.rule : "flexible", zone: p.zone, currency: s.currency, place: s.place, service: w === "session" ? { "": s.id } : { "o|": s.id }, unitIds: Object.fromEntries(units.map((u) => [u.name, u.id])) };
+            this.L.put(item, sess);
+        }
+        this.mirror();
+    }
+    mirror() {
+        const O = this.L.O, had = new Map(O.orders.map((o) => [o.id, o])), B = this.L.B;
+        O.orders = [...this.C.orders].flatMap(([m, l]) => l.map((x) => ({ m, x }))).flatMap(({ m, x }) => {
+            const bs = x.refs.map((r) => B.get(r)).filter((b) => !!b), old = had.get(x.id);
+            if (bs.length !== x.refs.length) {
+                this.waits.delete(x.id);
+                return old ? [{ ...old, state: "ended", next: null }] : [];
+            }
+            const item = this.L.items.find((i) => Object.values(i.service).includes(bs[0].service));
+            return item ? [this.order(m, x, bs, item, old)] : [];
+        });
+    }
+    order(m, x, bs, item, old) {
+        const b = bs[0], base = [], extras = [];
+        let off = null;
+        for (const k of bs)
+            for (const l of k.quote.lines)
+                if (l.what === "add") {
+                    const e = extras.find((y) => y.kind === l.tag);
+                    if (e) {
+                        e.n += l.n;
+                        e.amount += l.amount;
+                    }
+                    else
+                        extras.push({ kind: l.tag, n: l.n, amount: l.amount });
+                }
+                else if (l.what === "code")
+                    off = { ref: l.tag, amount: (off?.amount ?? 0) - l.amount };
+                else {
+                    const tag = l.what === "guest" ? `g:${l.tag}` : l.tag, e = base.find((y) => y.tag === tag);
+                    if (e) {
+                        e.n += l.n;
+                        e.amount += l.amount;
+                    }
+                    else
+                        base.push({ what: l.what === "tax" ? "tax" : "base", tag, n: l.n, amount: l.amount });
+                }
+        const is = (...l) => bs.every((k) => l.includes(k.state)), state = is("held") ? "held" : is("confirmed", "checked_in", "asked", "no_show") ? "booked" : is("released") ? "ended" : "cancelled", start = Math.min(...bs.map((k) => k.from)), sum = (f) => bs.reduce((n, k) => n + f(k), 0), a = b.ask, day = bkDate(start, item.zone);
+        const guests = Object.values(a.groups ?? {}).reduce((n, k) => n + (k ?? 0), 0);
+        this.L.books.set(x.id, { item: item.id, option: "o", ask: { day, n: b.guests - guests, groups: { ...(a.groups ?? {}) }, time: bkMinute(start, item.zone), option: "o", who: item.units?.find((u) => item.unitIds[u.name] === a.prefer)?.name ?? "", area: "", minutes: a.minutes ?? Math.round((b.to - b.from) / 60), weeks: bs.length } });
+        return { id: x.id, svc: item.svc, shop: item.handle, refs: x.refs, payer: this.h.me, at: start, made: b.made, until: Math.min(...bs.map((k) => k.until ?? Number.MAX_SAFE_INTEGER)), base, extras, cover: null, off, how: bs.some((k) => k.cash) ? "there" : "now", due: null, state, codes: bs.flatMap((k) => { const c = this.h.code(k.id); return c && (k.state === "confirmed" || k.state === "checked_in") ? [{ name: bs.length > 1 ? bkDate(k.from, item.zone) : "", code: c }] : []; }), paid: bs.flatMap((k) => k.paid.map((p) => ({ amount: p.amount, ref: p.ref, how: "card", t: p.t }))), fee: sum((k) => k.fee), owed: sum((k) => k.owed_back), back: bs.flatMap((k) => k.back.map((p) => ({ ...p }))), parts: x.parts.map((p) => ({ who: p.who, amount: p.amount, ref: p.paid ? "paid" : "" })), lender: "", next: state === "booked" ? old?.next ?? null : null, asked: old?.asked ?? "", log: [{ t: b.made, what: "made" }] };
+    }
+    at(id) { for (const [m, l] of this.C.orders) {
+        const x = l.find((y) => y.id === id);
+        if (x)
+            return { m, x };
+    } return null; }
+    done(r) { this.mirror(); return r; }
+    async start(x, a, extras, code = "") {
+        const s = this.L.svcOf(x, a), m = this.C.business(s), list = [];
+        for (let i = 0; i < Math.max(1, a.weeks); i++) {
+            const k = this.L.to(x, { ...a, day: bkDay(a.day, i * 7) });
+            if (!k)
+                return null;
+            list.push({ service: this.C.own_id(s), ask: { ...this.C.asked(s, k), ...(code ? { code } : {}), ...(extras.length && !i ? { adds: extras.map((e) => ({ kind: e.kind, n: e.n })) } : {}) } });
+        }
+        const t = JSON.stringify([m, list]), key = this.keys.get(t) ?? this.h.key();
+        this.keys.set(t, key);
+        const r = this.done(await this.C.go(m, "order", { list, key, source: "lynkbooking" }));
+        if (!r)
+            return null;
+        this.keys.delete(t);
+        return r["order"];
+    }
+    async code(x, a, code) { const s = this.L.svcOf(x, a), k = this.L.to(x, a); if (!k)
+        return null; const r = await this.C.tell(this.C.business(s), "price", { service: this.C.own_id(s), ask: { ...this.C.asked(s, k), code } }); const q = r?.["quote"]; return q ? -q.lines.filter((l) => l.what === "code").reduce((n, l) => n + l.amount, 0) : null; }
+    link(id, r) { if (!r?.["pay"])
+        return null; const w = { order: id, amount: r["amount"], code: r["pay"], until: r["until"] }; this.waits.set(id, w); this.mirror(); return w; }
+    async pay(id, people = 1) { const o = this.at(id); return o ? this.link(id, await this.C.go(o.m, "order_pay", { order: id, n: people })) : null; }
+    async book(id, keep) { const o = this.at(id), r = o ? await this.C.go(o.m, "order_book", { order: id }) : null; for (const b of r?.["bookings"] ?? [])
+        if (b.code)
+            keep(b.id, b.code); this.mirror(); return !!r; }
+    async look(id, w) {
+        const o = this.at(id), b = this.L.books.get(id), x = b && this.L.item(b.item), was = this.L.O.get(id);
+        if (!o || !b || !x || !was)
+            return false;
+        let op = "add", a = { order: id }, say = "extras", at = was.at;
+        if ("adds" in w)
+            a["adds"] = w.adds.map((e) => ({ kind: e.kind, n: e.n }));
+        else {
+            const s = this.L.svcOf(x, w.time), l = o.x.refs.map((r, i) => this.L.own(r, () => this.L.to(x, { ...w.time, day: bkDay(w.time.day, i * 7) })));
+            if (l.some((k) => !k))
+                return false;
+            op = "seen_change";
+            say = "time";
+            a = { order: id, asks: l.map((k) => this.C.asked(s, k)) };
+            at = l[0].start ?? this.L.B.session(l[0].session).from;
+        }
+        const r = await this.C.tell(o.m, op, a);
+        if (!r)
+            return false;
+        const extras = "adds" in w ? w.adds.map((e) => ({ kind: e.kind, n: e.n, amount: 0 })) : was.extras;
+        this.looks.set(id, { op, a });
+        was.asked = "";
+        was.next = { tag: say, base: was.base, extras, at, was: r["was"], now: r["now"], ask: r["ask"], free: true, paying: false, apply: () => null };
+        return true;
+    }
+    async yes(id, now) { const o = this.at(id), l = this.looks.get(id), w = this.L.O.get(id); if (!o || !l || !w?.next)
+        return null; const r = await this.C.go(o.m, l.op, { ...l.a, now }); if (!r) {
+        w.next = null;
+        this.mirror();
+        return null;
+    } const p = this.link(id, r); if (p) {
+        const n = this.L.O.get(id).next;
+        if (n)
+            n.paying = true;
+        return p;
+    } this.looks.delete(id); w.next = null; this.mirror(); return "done"; }
+    async wait(service, a) { return this.C.wait(service, a); }
+    say(booking, words, key, lang) { return this.C.say(booking, words, key, lang); }
+    drop(id) { const o = this.L.O.get(id); if (o)
+        o.next = null; this.looks.delete(id); this.waits.delete(id); }
+    async cancel(id, back) { const o = this.at(id); return !!o && !!this.done(await this.C.go(o.m, "order_cancel", { order: id, back })); }
+    async cost(id) { const o = this.at(id), r = o ? await this.C.tell(o.m, "cost", { order: id }) : null; return r ? { fee: r["fee"], back: r["back"] } : null; }
+    async thanks(id, amount) { const o = this.at(id); return o ? this.link(id, await this.C.go(o.m, "tip", { booking: o.x.refs[0], amount })) : null; }
+    async paid(id) {
+        const o = this.at(id);
+        if (!o)
+            return undefined;
+        await this.C.open(o.m);
+        const n = this.L.O.get(id)?.next;
+        if (n?.paying)
+            this.drop(id);
+        this.mirror();
+        const w = this.L.O.get(id);
+        if (w?.state === "booked") {
+            this.waits.delete(id);
+            for (const r of o.x.refs)
+                if (!this.h.code(r) && this.L.B.get(r)?.state === "confirmed")
+                    await this.C.go(o.m, "ticket", { booking: r });
+            this.mirror();
+        }
+        return this.L.O.get(id);
+    }
+    offers() { return this.L.items; }
+    questions(service) { return this.asks.get(service) ?? []; }
+    async read(x) { const s = Object.values(x.service)[0], r = await this.C.tell(this.C.business(s), "answers_first", { service: this.C.own_id(s) }); if (r) {
+        this.asks.set(s, r["asks"]);
+        x.asks = this.questions(s).filter((q) => q.a).map((q) => ({ q: q.q, a: q.a }));
+    } }
+    async ask(x, words, lang) { const s = Object.values(x.service)[0], r = await this.C.tell(this.C.business(s), "ask_first", { service: this.C.own_id(s), words, key: this.h.key(), lang }); if (r)
+        await this.read(x); return !!r; }
+    async kept() { const r = await this.C.tell("", "saved", {}); if (r)
+        this.saved = new Set(r["saved"].map((x) => x.id)); }
+    async save(x, on) { const r = await this.C.tell("", "save", { kind: x.svc, id: x.id, on }); if (r) {
+        if (on)
+            this.saved.add(x.id);
+        else
+            this.saved.delete(x.id);
+    } }
+}
+
 // ---- ts/src/offersample.js
 
 const OZ_WHERE = { "Old Town": [-1.2830, 36.8205], "Lakeside": [-1.2975, 36.8320], "Garden Hill": [-1.2745, 36.8120], "Market Street": [-1.2905, 36.8195], "Station Quarter": [-1.2935, 36.8265], "Riverside": [-1.2725, 36.8280] }, OZ_MID = [-1_286_400, 36_820_000];
@@ -37712,10 +38006,156 @@ class OfferPart extends ShopPart {
         this.waits = [...this.waits, ...Object.values(old).flatMap((p) => p.waits)];
     }
     get O() { return this.L.O; }
+    oc = null;
+    spots = new Map();
+    get cloud() { return this.h.offers ? (this.oc ??= this.h.offers(this.L)) : null; }
+    get real() { return !!this.h.offers; }
+    cloudDo(k, v) {
+        const C = this.cloud, S = this.S, h = this.h, x = this.itemOf(), o = S.at === "order" ? this.O.get(S.id) : undefined;
+        if (!this.real || !["pay", "again", "share", "part", "yes", "drop", "cancel", "thanks", "see", "lower", "code", "askq", "save", "wait"].includes(k))
+            return false;
+        if (!C || !h.online())
+            return true;
+        const id = o?.id ?? "", tell = (r) => h.did?.(r), done = (word = "") => { if (word)
+            S.did = this.t(word); const w = this.O.get(id); if (w)
+            this.sync(w); tell(null); }, money = (p) => { if (p)
+            tell({ do: "pay", order: p.order, amount: p.amount });
+        else
+            done(); };
+        S.why = "";
+        S.did = "";
+        if (k === "save") {
+            const y = this.L.item(v);
+            if (y)
+                void C.save(y, !C.saved.has(v)).then(() => { this.saved.clear(); for (const i of C.saved)
+                    this.saved.add(i); done(); });
+            return true;
+        }
+        if (k === "askq") {
+            const q = S.q.trim().replace(/\s+/g, " ");
+            S.bad = !spAskOk(q);
+            if (S.bad)
+                return true;
+            const l = v.split(",").slice(0, 3).map((i) => this.L.item(i)).filter((y) => !!y);
+            void Promise.all(l.map((y) => C.ask(y, q, this.k.lang))).then((r) => { if (r.some(Boolean))
+                S.q = ""; this.questions = [...this.questions.filter((y) => !v.split(",").includes(y.of)), ...l.flatMap((y) => C.questions(Object.values(y.service)[0]).filter((z) => z.mine).map((z) => ({ id: z.id, of: y.id, q: z.q, a: z.a ?? "" })))]; done(); });
+            return true;
+        }
+        if (S.at === "one" && x) {
+            if (k === "code") {
+                const c = S.code.trim();
+                if (!c) {
+                    S.noCode = true;
+                    return true;
+                }
+                if (S.ask.time < 0) {
+                    S.why = "bc_of_pick_time";
+                    return true;
+                }
+                void C.code(x, S.ask, c).then((n) => { S.noCode = !n; S.off = n ? { ref: c, amount: n * Math.max(1, S.ask.weeks) } : null; done(); });
+                return true;
+            }
+            if (k === "wait") {
+                const a = this.L.to(x, S.ask);
+                if (a)
+                    void C.wait(this.L.svcOf(x, S.ask), a).then((ok) => { if (ok)
+                        S.waits = `${x.id}|${S.ask.day}|${S.ask.time}`; done(); });
+                return true;
+            }
+            if (k !== "pay")
+                return true;
+            const spot = S.spot.trim();
+            if (x.svc === "ride" && spot.length < 3) {
+                S.noSpot = true;
+                return true;
+            }
+            void C.start(x, S.ask, this.bought(), S.off?.ref ?? "").then(async (i) => { if (!i) {
+                done();
+                return;
+            } if (x.svc === "ride")
+                this.spots.set(i, spot); S.at = "order"; S.id = i; S.open = ""; const w = this.O.get(i); this.sync(w); if (S.how === "now" && this.O.total(w)) {
+                money(await C.pay(i));
+                return;
+            } if (await C.book(i, (b, c) => h.keep?.(b, c))) {
+                this.made.push(i);
+                await this.toldSpot(i);
+            } this.sync(this.O.get(i)); tell(null); });
+            return true;
+        }
+        if (!o)
+            return true;
+        if (k === "drop") {
+            C.drop(id);
+            S.open = "";
+            done();
+        }
+        else if (k === "again") {
+            const w = C.waits.get(id);
+            if (w)
+                money(w);
+            else
+                void C.pay(id).then(money);
+        }
+        else if (k === "part") {
+            const p = o.parts[0];
+            if (p && !p.ref)
+                tell({ do: "pay", order: id, amount: p.amount });
+        }
+        else if (k === "share")
+            void C.pay(id, S.people).then((p) => { if (p) {
+                S.links[id] = p.code;
+                S.open = "";
+            } done(); });
+        else if (k === "thanks")
+            void C.thanks(id, Number(v)).then(money);
+        else if (k === "lower")
+            void C.look(id, { time: { ...this.L.books.get(id).ask } }).then(() => done());
+        else if (k === "see" && v === "time" && ((b) => JSON.stringify([b.day, b.time, this.people(b), b.groups, b.who, b.minutes]) === JSON.stringify([S.to.day, S.to.time, this.people(S.to), S.to.groups, S.to.who, S.to.minutes]))(this.L.books.get(id).ask))
+            S.why = this.whyWord("same");
+        else if (k === "see")
+            void C.look(id, v === "time" ? { time: S.to } : { adds: this.wants(o) }).then((ok) => { if (ok)
+                S.open = ""; done(); });
+        else if (k === "yes")
+            void C.yes(id, Number(v)).then((p) => { if (p && p !== "done")
+                money(p);
+            else
+                done(p ? "bc_st_n_done" : ""); });
+        else if (k === "cancel")
+            void C.cancel(id, Number(v)).then((ok) => { S.open = ""; const w = this.O.get(id); if (ok && w?.owed) {
+                this.sync(w);
+                tell({ do: "back", order: id, amount: w.owed });
+            }
+            else
+                done(); });
+        return true;
+    }
+    wants(o) { const n = new Map(o.extras.map((e) => [e.kind, e.n])); for (const [kind, m] of Object.entries(this.S.tx))
+        if (m > (n.get(kind) ?? 0))
+            n.set(kind, m); return [...n].filter(([k]) => k !== "thanks").map(([kind, m]) => ({ kind, n: m })); }
+    async toldSpot(id) { const s = this.spots.get(id), r = this.O.get(id)?.refs[0]; if (s && r && (await this.cloud?.say(r, `${this.t("bc_of_spot")}: ${s}`, `spot-${id}`, this.k.lang)))
+        this.spots.delete(id); }
+    ready() { void this.cloud; }
+    refusedBy(why) { this.S.why = why === "offline" ? "bc_offline" : this.whyWord(why); }
+    async answered(id) { const was = this.O.get(id), next = was?.next?.paying ? "bc_st_n_done" : was?.state === "booked" ? "bc_of_thanked" : "", o = await this.cloud?.paid(id); if (!o)
+        return false; if (next)
+        this.S.did = this.t(next); if (o.state === "booked" && !next) {
+        this.made.push(id);
+        await this.toldSpot(id);
+    } this.sync(o); return o.state === "booked"; }
+    thankBox(o) { return this.real && this.L.B.get(o.refs[0])?.state !== "checked_in" ? "" : super.thankBox(o); }
+    cancelBox(o) {
+        if (!this.real)
+            return super.cancelBox(o);
+        const l = o.refs.map((r) => this.L.B.get(r)), fee = l.map((b) => (b.state === "asked" ? 0 : Math.min(this.L.B.feeNow(b), b.quote.total))), back = l.reduce((n, b, i) => n + Math.max(0, b.paid.reduce((m, p) => m + p.amount, 0) - b.back.reduce((m, p) => m + p.amount, 0) - fee[i]), 0);
+        return this.cancelAsk(fee.reduce((n, f) => n + f, 0), back, this.O.paidIn(o) > 0);
+    }
     get part() { return this.old[this.S.svc]; }
     none() { return { cat: "", facts: [], most: 0, score: 0, near: 0, part: "", lang: "", free: false, there: false, where: "", text: "" }; }
     fresh(svc) { const day = svc === "event" ? "" : bkDay(this.today(), svc === "table" || svc === "cinema" ? 1 : 3), ask = { day, n: svc === "appointment" || svc === "class" ? 1 : svc === "space" ? 8 : 2, groups: {}, time: -1, option: "", who: "", area: "", minutes: svc === "space" ? 120 : 60, weeks: 1 }; return { ...spState(svc), svc, n: ask.n, ask, f: this.none(), sort: "best", to: { ...ask }, waits: "", spot: "", noSpot: false, tp: "" }; }
-    shop() { const h = this.h, L = new LiveOffers(h.find?.().book ?? new LiveBooking([{ id: h.by, role: "owner" }], h.now, { code: () => h.code(), digest: (s) => `#${s}` }), h.by, `of${this.svcs[0]}`); this.cur = h.currency(); for (const x of offerSamples({ unit: h.unit(), zone: h.zone(), currency: h.currency(), now: h.now() }))
+    shop() { const h = this.h; if (h.offers) {
+        this.cur = h.currency();
+        return new LiveOffers(new LiveBooking([], h.now, { code: () => "", digest: (s) => s }), h.by, "oc");
+    } const L = new LiveOffers(h.find?.().book ?? new LiveBooking([{ id: h.by, role: "owner" }], h.now, { code: () => h.code(), digest: (s) => `#${s}` }), h.by, `of${this.svcs[0]}`); this.cur = h.currency(); for (const x of offerSamples({ unit: h.unit(), zone: h.zone(), currency: h.currency(), now: h.now() }))
         if (this.svcs.includes(x.svc)) {
             const y = L.add(x);
             for (const service of Object.values(y.service))
@@ -37935,6 +38375,8 @@ class OfferPart extends ShopPart {
             this.lent = true;
             return p.act(a);
         }
+        if (this.cloudDo(k, v))
+            return null;
         const done = this.spAct(a);
         if (done !== undefined)
             return done;
@@ -38124,6 +38566,242 @@ class OfferPart extends ShopPart {
         }
         return null;
     }
+}
+
+// ---- ts/src/offerpractice.js
+
+
+
+
+
+const OP_WAYS = { session: "tickets", table: "table", time: "time", hours: "thing" };
+class OfferPractice {
+    h;
+    C;
+    O;
+    E;
+    rows = [];
+    orders = new Map();
+    wants = new Map();
+    asks = [];
+    kept = new Map();
+    n = 0;
+    constructor(h, offers, L) {
+        this.h = h;
+        this.E = new LiveBooking([{ id: "owner", role: "owner" }], h.now, { code: () => h.code(), digest: h.digest });
+        for (const x of offers)
+            this.open(x);
+        this.C = new BookCloud(async (m, op, a) => { await new Promise((r) => setTimeout(r, h.wait ?? (op === "look" || op === "mine" ? 60 : 350))); if (!h.online())
+            throw new Error("offline"); return structuredClone(this.answer(m, op, a)); }, { me: h.me, after: h.after, refused: h.refused, code: h.keep }, L.B);
+        this.O = new OfferCloud(this.C, L, { me: h.me, code: h.codeOf, key: () => `k${++this.n}`, metres: (at) => offers.find((x) => at && x.at[0] === at[0] && x.at[1] === at[1])?.metres ?? 1000, pic: (svc, cat) => offers.find((x) => x.svc === svc && x.cat === cat)?.pic ?? `${svc}-${cat.replace("_", "-")}` });
+    }
+    async seek() { const r = await this.C.shelf(); if (r)
+        this.O.fill(r.listings); return !!r; }
+    open(x) {
+        if (x.row)
+            return;
+        const E = this.E, by = "owner", w = OFFERS.ways[x.svc], m = x.handle.replace(/^@/, "").replace(/\./g, "-"), place = E.addPlace(x.by, x.zone, by).id, open = x.open ?? [0, 1440], hours = Array.from({ length: 7 }, (_, d) => (!x.days || x.days.includes(d) ? [[...open]] : [])), units = (x.units ?? []).map((u) => ({ u, id: E.addUnit({ place, name: u.name, kind: x.svc === "table" ? "table" : x.svc === "appointment" ? "person" : x.svc === "ride" ? "vehicle" : "space", fits: u.fits, hours, by }).id }));
+        for (const o of x.options) {
+            const r = E.addService({ place, name: x.options.length > 1 ? `${x.name}: ${o.name}` : x.name, way: x.svc === "class" ? "class" : OP_WAYS[w], kind: w === "table" ? "table" : w === "time" ? "appointment" : w === "hours" ? "space" : x.svc === "class" || x.svc === "event" || x.svc === "cinema" ? x.svc : "tour", per: w === "session" || w === "table" ? "guest" : w === "hours" ? "hour" : "booking", price: o.price, currency: x.currency, minutes: o.minutes, step: x.step ?? 30, rule: x.free_h, late_bp: 5_000, no_show_bp: 10_000, groups: x.groups ?? {}, cash: x.there, long_hold_s: 7_200, codes: { WELCOME: 1_000 }, by, adds: x.extras.map((e) => ({ kind: e.kind, name: e.name, price: e.price, per: e.per, most: e.most })), ...(w === "session" ? {} : { needs: [units.filter((u) => w !== "table" || o.most === undefined || u.u.fits <= o.most).map((u) => u.id)] }) });
+            if (!r.ok)
+                throw new Error(`${x.id}: ${r.why}`);
+            if (w === "session") {
+                const t = E.now(), from = bkDate(t, x.zone);
+                for (let i = 0; i < 28; i++) {
+                    const d = bkDay(from, i);
+                    if ((x.on && !x.on.includes(d)) || (x.days && !x.days.includes(new Date(`${d}T00:00:00Z`).getUTCDay())))
+                        continue;
+                    for (const k of x.times ?? []) {
+                        const s = bkAt(d, k, x.zone);
+                        if (s > t)
+                            E.addSession({ service: r.id, from: s, minutes: o.minutes, room: x.room ?? 10, by });
+                    }
+                }
+            }
+            this.rows.push({ m, service: r.id, x, name: x.by, page: { svc: x.svc, cat: x.cat, about: x.about, meet: x.meet, area: x.area, facts: [...x.facts], langs: [...x.langs], inside: [...x.inside], outside: [...x.outside], bring: [...x.bring], rules: [...x.rules], from_age: x.from_age } });
+        }
+    }
+    own(o) { const r = this.orders.get(o); if (!r)
+        throw new Error("offline"); return r.refs.map((i) => this.E.get(i)); }
+    canMove(b, a) { if (a.adds && Object.keys(a).length === 1) {
+        const s = this.E.service(b.service), had = b.ask.adds ?? [];
+        if (b.from <= this.E.now() || had.some((x) => (a.adds.find((y) => y.kind === x.kind)?.n ?? 0) < x.n))
+            return "too_late";
+        const n = a.adds.reduce((k, x) => k + (s.adds.find((y) => y.kind === x.kind)?.price ?? NaN) * x.n, 0);
+        return Number.isSafeInteger(n) ? { ...b.quote, total: b.quote.total - (b.quote.adds ?? 0) + n } : "adds";
+    } return this.E.feeNow(b) ? "too_late" : this.E.canMove(b.id, a); }
+    open_(b) { return Math.max(0, b.quote.total - b.paid.reduce((n, p) => n + p.amount, 0) + b.back.reduce((n, p) => n + p.amount, 0)); }
+    want(w) { const pay = this.h.code(); for (const [k, v] of this.wants)
+        if (v.order === w.order && v.kind === w.kind)
+            this.wants.delete(k); this.wants.set(pay, w); return { ok: true, pay, amount: w.amount, until: this.E.now() + 900 }; }
+    answer(m, op, a) {
+        const E = this.E, me = this.h.me, t = E.now(), here = this.rows.filter((r) => r.m === m), svc = new Set(here.map((r) => r.service)), no = (why, x = {}) => ({ ok: false, why, ...x }), service = String(a["service"] ?? ""), live = (b) => ["confirmed", "checked_in", "asked"].includes(b.state) || (b.state === "held" && b.until > t);
+        E.tick();
+        switch (op) {
+            case "shelf": return { ok: true, more: false, rows: this.rows.map((r) => ({ listing: `${r.m}/${r.service}`, business: r.m, service: r.service, svc: r.x.svc, needs: [], name: r.name, handle: r.x.handle, what: E.service(r.service).name, stars: { n: r.x.score?.n ?? 0, tenths: r.x.score ? Math.round(r.x.score.tenths / 2) : null }, at: r.x.at, page: r.page })) };
+            case "look": {
+                const theirs = E.bookings.filter((b) => svc.has(b.service) && b.customer !== me && live(b)), used = new Set(E.services.filter((s) => svc.has(s.id)).flatMap((s) => s.needs.flat()));
+                return { ok: true, places: E.places.filter((p) => E.services.some((s) => svc.has(s.id) && s.place === p.id)), units: E.units.filter((u) => used.has(u.id)), services: E.services.filter((s) => svc.has(s.id)).map((s) => ({ ...s, codes: {} })), sessions: E.sessions.filter((x) => svc.has(x.service) && x.from > t).map((x) => { const on = theirs.filter((b) => b.session === x.id); return { ...x, taken: on.reduce((n, b) => n + b.guests, 0), gone: [] }; }), busy: theirs.flatMap((b) => b.units.map((unit) => ({ unit, from: b.from, to: b.to }))), more: { rules: {}, last: {}, forms: {}, passes: [], deposits: {} } };
+            }
+            case "mine": return { ok: true, asks: [], passes: [], bookings: E.bookings.filter((b) => svc.has(b.service) && b.customer === me && (b.state !== "released" || b.owed_back)).map(({ customer: _c, digest: _d, ...b }) => ({ ...b, shared: [] })), orders: [...this.orders].filter(([, o]) => o.m === m).map(([id, o]) => { const w = [...this.wants.values()].find((x) => x.order === id && x.kind === "order" && x.parts.length > 1); return { id, refs: o.refs, parts: w ? w.parts.map((amount, i) => ({ who: String(i + 1), amount, paid: i < w.in })) : [] }; }) };
+            case "price": {
+                const q = E.quote(service, a["ask"]);
+                return typeof q === "string" ? no(q) : { ok: true, quote: q };
+            }
+            case "order": {
+                const key = `${me}-${String(a["key"])}`;
+                if (!this.orders.has(key)) {
+                    const refs = [];
+                    for (const x of a["list"]) {
+                        const r = E.hold(x.service, x.ask, { customer: me, source: "lynkbooking" });
+                        if (!r.ok) {
+                            for (const i of refs)
+                                E.cancel(i, "customer", me);
+                            return no(r.why, { at: refs.length });
+                        }
+                        refs.push(r.id);
+                    }
+                    this.orders.set(key, { m, refs });
+                }
+                return { ok: true, order: key };
+            }
+            case "saved": return { ok: true, saved: [...this.kept].map(([id, kind]) => ({ id, kind })) };
+            case "save": {
+                if (a["on"] === false)
+                    this.kept.delete(String(a["id"]));
+                else
+                    this.kept.set(String(a["id"]), String(a["kind"]));
+                return { ok: true };
+            }
+            case "ask_first": {
+                const id = `q${++this.n}`;
+                this.asks.push({ id, m, service, q: String(a["words"]), a: null });
+                if (this.h.friend)
+                    setTimeout(() => void this.says("Yes. We are happy to help."), 5000);
+                return { ok: true, id };
+            }
+            case "answers_first": return { ok: true, asks: [...(this.rows.find((r) => r.service === service)?.x.asks ?? []).map((q, i) => ({ id: `s${i}`, ...q })), ...this.asks.filter((q) => q.service === service).map((q) => ({ id: q.id, q: q.q, a: q.a, mine: true }))] };
+            case "wait": {
+                const r = E.wait(service, a["ask"], me);
+                return r.ok ? { ok: true, id: r.id } : no(r.why);
+            }
+            case "said": return { ok: true, said: (this.rows.find((r) => r.service === service)?.x.said ?? []).map((s, i) => ({ key: `s${i}`, stars: Math.max(1, Math.round(s.score / 2)), words: s.good, reply: s.reply || null, t: s.t })) };
+            case "ticket": {
+                const b = E.get(String(a["booking"]));
+                if (!b || b.customer !== me || b.state !== "confirmed")
+                    return no("state");
+                const r = E.change(b.id, {}, "owner");
+                return { ok: true, id: b.id, code: r.code };
+            }
+            case "tip": {
+                const i = String(a["booking"]), r = E.tip(i, a["amount"], me), o = [...this.orders].find(([, x]) => x.refs[0] === i);
+                return r.ok && o ? this.want({ kind: "tip", m, order: o[0], amount: a["amount"], asks: [], parts: [], in: 0 }) : no(r.why ?? "none");
+            }
+        }
+        const id = String(a["order"] ?? ""), l = this.own(id);
+        switch (op) {
+            case "order_pay": {
+                const n = a["n"], open = l.reduce((k, b) => k + this.open_(b), 0), each = Math.floor(open / n);
+                if (!l.every(live))
+                    return no("hold_over");
+                if (!open)
+                    return no("nothing_due");
+                if (n > 1)
+                    for (const b of l)
+                        E.keep(b.id, me);
+                if (n > 1 && this.h.friend)
+                    setTimeout(() => { if (this.h.fails())
+                        return; this.others(id); this.h.friend(id); }, 6000);
+                return this.want({ kind: "order", m, order: id, amount: open, asks: [], parts: Array.from({ length: n }, (_, i) => (i ? each : open - each * (n - 1))), in: 0 });
+            }
+            case "order_book": {
+                if (l.some((b) => b.quote.total && !E.service(b.service).cash))
+                    return no("pay_first");
+                return { ok: true, bookings: l.map((b) => ({ id: b.id, code: E.book(b.id).code ?? null })) };
+            }
+            case "cost":
+            case "order_cancel": {
+                if (l.some((b) => !["held", "asked", "confirmed"].includes(b.state) || b.from <= t))
+                    return no("state");
+                const f = l.map((b) => (b.state === "confirmed" ? Math.min(E.feeNow(b), b.quote.total) : 0)), back = l.reduce((n, b, i) => n + Math.max(0, b.quote.total - this.open_(b) - f[i]), 0), fee = f.reduce((n, x) => n + x, 0);
+                if (op === "cost")
+                    return { ok: true, fee, back };
+                if (a["back"] !== back)
+                    return no("changed", { back, fee });
+                for (const b of l)
+                    E.cancel(b.id, "customer", me);
+                return { ok: true, fee, back };
+            }
+            case "seen_change":
+            case "add": {
+                const asks = op === "add" ? l.map((b, i) => ({ adds: i ? b.ask.adds ?? [] : a["adds"] })) : a["asks"], q = l.map((b, i) => this.canMove(b, asks[i])), bad = q.find((x) => typeof x === "string");
+                if (bad !== undefined)
+                    return no(bad);
+                const Q = q, was = l.reduce((n, b) => n + b.quote.total, 0), now = Q.reduce((n, x) => n + x.total, 0), ask = l.reduce((n, b, i) => n + (b.paid.length ? Math.max(0, Math.min(Q[i].total - b.quote.total, Q[i].total - (b.quote.total - this.open_(b)))) : 0), 0), told = { was, now, ask };
+                if (a["now"] === undefined)
+                    return { ok: true, ...told };
+                if (a["now"] !== now)
+                    return no("changed", told);
+                if (ask)
+                    return { ...this.want({ kind: op === "add" ? "add" : "move", m, order: id, amount: ask, asks, parts: [], in: 0 }), ...told };
+                for (const [i, b] of l.entries())
+                    E.change(b.id, asks[i], me);
+                return { ok: true, ...told, done: true };
+            }
+        }
+        return no("none");
+    }
+    paid(order, ref) { const w = [...this.wants].reverse().find(([, x]) => x.order === order); if (!w || this.h.fails())
+        return false; this.settle(w[0], ref); return true; }
+    others(order) { const w = [...this.wants].find(([, x]) => x.order === order && x.parts.length > 1); if (!w)
+        return; while (this.wants.has(w[0]))
+        this.settle(w[0], `other-${++this.n}`); }
+    came(order) { return this.own(order).some((b) => this.E.door(this.h.codeOf(b.id) ?? "", this.E.service(b.service).place, "owner").answer === "ok"); }
+    settle(pay, ref) {
+        const w = this.wants.get(pay), E = this.E, l = this.own(w.order);
+        w.in++;
+        if (w.kind === "order" && w.in < w.parts.length)
+            return;
+        this.wants.delete(pay);
+        if (w.kind === "order") {
+            for (const b of l) {
+                const n = this.open_(b);
+                if (n)
+                    E.paid(b.id, n, ref);
+            }
+            return;
+        }
+        if (w.kind === "tip") {
+            E.paid(l[0].id, w.amount, ref);
+            return;
+        }
+        for (const [i, b] of l.entries())
+            E.change(b.id, w.asks[i], this.h.me);
+        let left = w.amount;
+        for (const [i, b] of l.entries()) {
+            const n = i === l.length - 1 ? left : Math.min(left, this.open_(b));
+            if (n) {
+                E.paid(b.id, n, ref);
+                left -= n;
+            }
+        }
+    }
+    async back(order) { for (const b of this.own(order))
+        if (b.owed_back && !this.h.fails())
+            this.E.refunded(b.id, b.owed_back, `back-${b.id}-${b.back.length}`); await this.O.paid(order); this.h.after(); }
+    async says(words) { for (const q of this.asks)
+        q.a ??= words; for (const x of this.O.offers())
+        if (this.asks.some((q) => Object.values(x.service).some((i) => i.endsWith(`.${q.service}`))))
+            await this.O.read(x); this.h.after(); }
+}
+function opOpen(h, page, offers, sets, codeOf) {
+    const l = sets.map((svcs) => {
+        const x = {}, { ticket: _own, ...rest } = page;
+        x.P = new OfferPart({ ...rest, offers: (L) => (x.V = new OfferPractice({ ...h, keep: (b, c) => page.keep?.(b, c), codeOf, refused: (w) => { x.P.refusedBy(w); h.after(); }, friend: (o) => void x.P.answered(o).then(h.after) }, offers.filter((y) => svcs.includes(y.svc)), L)).O }, svcs);
+        x.P.waits = [];
+        return x;
+    });
+    return { parts: l.map((x) => x.P), of: (o) => l.find((x) => x.P.orders.has(o)), seek: async () => { await Promise.all(l.map(async (x) => { x.P.ready(); await x.V.seek(); })); h.after(); } };
 }
 
 // ---- ts/src/tripview.js
@@ -41723,6 +42401,7 @@ class DeskBooking extends LiveBooking {
     addUnit(x) { const { by, ...a } = x; return this.act("add_unit", by, a, () => super.addUnit(x)); }
     addService(x) { const { by, ...a } = x; return this.act("add_service", by, a, () => super.addService(x)); }
     addSession(x) { const { by, ...a } = x; return this.act("add_session", by, a, () => super.addSession(x)); }
+    setAdds(service, adds, by) { return this.act("adds", by, { service, adds }, () => super.setAdds(service, adds, by)); }
     offer(service, svc, needs, by) { return this.act("offer", by, svc === null ? { service, on: false } : { service, svc, needs }, () => super.offer(service, svc, needs, by)); }
     block(x) { const { by, ...a } = x; return this.act("block", by, a, () => super.block(x)); }
     hold(service, a, x) { const r = super.hold(service, a, x); if (r.ok)
@@ -41786,6 +42465,8 @@ class DeskPlus extends LiveBookingPlus {
             this.keepFree.set(k, n);
         this.rules = map(x.rules);
         this.last = map(x.last);
+        this.pages = map(x.pages ?? {});
+        this.asks = x.asks ?? [];
         this.forms = map(x.forms);
         this.gifts = x.gifts;
         this.reviews = x.reviews;
@@ -41809,6 +42490,8 @@ class DeskPlus extends LiveBookingPlus {
     setRules(service, rules, by) { return this.at.more("rules", by, { service, rules }, () => super.setRules(service, rules, by)); }
     setLast(service, within_s, bp, by) { return this.at.more("last", by, { service, within_s, bp }, () => super.setLast(service, within_s, bp, by)); }
     readCalendar(unit, site, text, by) { return this.at.more("calendar", by, { unit, site, text }, () => super.readCalendar(unit, site, text, by)); }
+    setPage(service, page, by) { return this.at.more("page", by, { service, page }, () => super.setPage(service, page, by)); }
+    answerFirst(id, words, by) { return this.at.more("answer_first", by, { id, words }, () => super.answerFirst(id, words, by)); }
     setForm(service, form, by) { return this.at.more("form", by, { service, form }, () => super.setForm(service, form, by)); }
     sellPass(x) { const { by, ...a } = x; return this.at.more("pass_sell", by, a, () => super.sellPass(x)); }
     setKind(x, by) { return this.at.more("pass_kind", by, { ...x }, () => super.setKind(x, by)); }
@@ -43677,9 +44360,9 @@ class PracticeShows {
         return; const n = this.owed(x.o); if (!n)
         return; this.back_out.set(id, (this.back_out.get(id) ?? 0) + n); await this.C.open(x.H.business); }
 }
-function zqOpen(h, page, paying, draw) { const Q = new PracticeShows(h), part = new HousePart({ ...page, live: { C: Q.C, paying: (o, n) => { part.coming(); paying(o, n); }, draw } }); return { Q, part, hub: new MoreHub([part], page) }; }
+function zqOpen(h, page, paying, draw, more = []) { const Q = new PracticeShows(h), part = new HousePart({ ...page, live: { C: Q.C, paying: (o, n) => { part.coming(); paying(o, n); }, draw } }); return { Q, part, hub: new MoreHub([part, ...more], page) }; }
 
-globalThis.__lynkLate = { bwOpen, pqOpen, cqOpen, kqOpen, yqOpen, zqOpen, fpOpen, hsOpen, lrOpen, cpOpen, tpOpen, mpOpen, wdOpenPart };
+globalThis.__lynkLate = { bwOpen, pqOpen, cqOpen, kqOpen, yqOpen, zqOpen, opOpen, offerSamples, fpOpen, hsOpen, lrOpen, cpOpen, tpOpen, mpOpen, wdOpenPart };
 dispatchEvent(new Event("lynk-late"));
 })();
 };
