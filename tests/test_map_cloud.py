@@ -146,6 +146,19 @@ class OnThePlatform(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, why): c.busy_tell("eve", *bad)
         with self.assertRaises(PermissionError): c.busy_tell("eve", "school", AT, "y", [1], start=1, end=2, business=m)
 
+    def test_own_colour_and_own_website_need_the_plan_and_only_named_sites_may_show_the_map(self):
+        c, m = self.c, self.m; roles = self.p.shared.roles; roles.put(f"{m}|ada", {"role": "owner"}); roles.put(f"{m}|ben", {"role": "cashier"})
+        with self.assertRaises(PermissionError): c.own_look(m, "ada", "#0a7d4b")                          # not on Free
+        self.assertIn("frame-ancestors 'none'", c.embed_headers(m)["Content-Security-Policy"]); self.assertIn("X-Frame-Options", c.embed_headers(m))
+        real = self.p.billing.entitlement; self.addCleanup(setattr, self.p.billing, "entitlement", real)
+        self.p.billing.entitlement = lambda a, f, service=None: {"map_pin_colour": True, "map_on_website": True}
+        with self.assertRaises(PermissionError): c.own_look(m, "ben", "#0A7D4B")
+        with self.assertRaises(ValueError): c.own_look(m, "ada", "green")
+        c.own_look(m, "ada", "#0a7d4b"); self.assertEqual(c.own_sites(m, "ada", ["https://www.Safi.co.ke/shop", "safi.co.ke", "www.safi.co.ke"]), {"ok": True, "sites": ["safi.co.ke", "www.safi.co.ke"]})
+        self.assertEqual(c.own_sites(m, "ada", ["safi.co.ke", "localhost", "10.0.0.1", "a b.com"]), {"ok": False, "bad": ["localhost", "10.0.0.1", "a b.com"]}); self.assertEqual(c.own(m), {"colour": "#0A7D4B", "sites": ["safi.co.ke", "www.safi.co.ke"]})
+        h = c.embed_headers(m); self.assertIn("frame-ancestors https://safi.co.ke https://www.safi.co.ke;", h["Content-Security-Policy"]); self.assertNotIn("X-Frame-Options", h); self.assertNotIn("Set-Cookie", h); self.assertIn("geolocation=()", h["Permissions-Policy"])
+        self.p.billing.entitlement = real; self.assertEqual(c.own(m), {"colour": None, "sites": []}); self.assertIn("'none'", c.embed_headers(m)["Content-Security-Policy"])
+
     def test_a_late_delivery_brings_what_the_business_promised_and_a_credit_only_after_it_came(self):
         for who, role in (("ada", "owner"), ("ben", "manager"), ("cy", "cashier")): self.p.shared.roles.put(f"{self.m}|{who}", {"role": role})
         c, m = self.c, self.m; cid = str(uuid.uuid4()); c.promise(m, "ada", 15, "message", now=T0); r = c.promise(m, "ada", 60, "credit", 500, "USD", 800, now=T0)

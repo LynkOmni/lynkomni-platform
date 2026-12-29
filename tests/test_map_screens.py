@@ -594,6 +594,36 @@ class WhenLocationIsOff(unittest.TestCase):
             b.close()
         self.assertEqual(errs, [])
 
+    def test_an_own_colour_and_the_map_on_a_website_of_ones_own(self):
+        """The Pro plan: the shop's pins and areas in its own colour, moved where it could not be seen, and the code for its website, only for the sites it names."""
+        errs = []
+        with sync_playwright() as p:
+            b = p.chromium.launch()
+            pg = b.new_page(viewport={"width": 1300, "height": 1050})
+            pg.on("pageerror", lambda e: errs.append(str(e)[:300]))
+            pg.goto("file://" + PAGE)
+            pg.wait_for_timeout(2000)
+            tap = lambda act: (pg.evaluate("a=>document.querySelector(`#screen [data-act^='map:${a}']`).click()", act), pg.wait_for_timeout(500))
+            pg.evaluate("()=>document.querySelector(`#stateButtons [data-state='shop']`).click()")
+            pg.wait_for_timeout(700)
+            pg.fill("#mp-w-colour", "green")
+            tap("w-ow-paint")
+            self.assertIn("This is not a colour code", pg.inner_text("#screen"))
+            pg.fill("#mp-w-colour", "#FFD400")
+            tap("w-ow-paint")
+            self.assertRegex(pg.inner_text(".ow-now"), r"#FFD400 · We made it a little darker or lighter")
+            self.assertEqual(pg.locator("#mp-ow-code").count(), 0, "no code before a site is named")
+            pg.fill("#mp-w-site", "localhost")
+            tap("w-ow-site")
+            self.assertIn("Type the address of a site, such as www.safi.co.ke", pg.inner_text("#screen"))
+            pg.fill("#mp-w-site", "https://www.Safi.co.ke/shop")
+            tap("w-ow-site")
+            code = pg.input_value("#mp-ow-code")
+            self.assertTrue(code.startswith('<iframe src="https://shop.lynkomni.com/safi.shop/map?view=embed"'), code)
+            self.assertNotIn("<script", code)
+            b.close()
+        self.assertEqual(errs, [])
+
     def test_busy_times_of_local_life_count_once_a_second_person_agrees(self):
         """MAP 45: school hours, prayer times, matches and paydays told by people who know the place; the extra time is never guessed."""
         errs = []

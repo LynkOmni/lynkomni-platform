@@ -3,6 +3,7 @@ ts/src/mapnet.ts, maplive.ts and mapnames.ts, read from the same register, and t
 import datetime
 import json
 import os
+import re
 
 from core import location as L
 
@@ -175,3 +176,17 @@ def busy_problem(kind, name, weekdays, date, month_day, start, end):
         except ValueError: return "days"
     elif not weekdays or not all(whole(d, 1, 7) for d in weekdays): return "days"
     return None if whole(start, 0, 1439) and whole(end, 1, 1440) and 0 < end - start <= B["most_min"] else "times"
+
+
+# ---- the organisation's map on its own website: the same rule as ts/src/mapown.ts
+def site_host(text):
+    """'https://www.Safi.co.ke/shop' -> 'www.safi.co.ke', or None when it is not a public site's name."""
+    t = (text or "").strip().lower()
+    m = re.fullmatch(r"(?:https?://)?([^/?#:@\\\s]+)(?:[/?#].*)?", t)
+    if not m: return None
+    try: h = m[1].rstrip(".").encode("idna").decode("ascii")
+    except UnicodeError: return None
+    labels = h.split(".")
+    if len(h) > 253 or len(labels) < 2 or not all(re.fullmatch(r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?", x) for x in labels): return None
+    if not re.search(r"[a-z]", labels[-1]) or labels[-1] in ("localhost", "local", "internal", "test", "example", "invalid", "onion"): return None
+    return h

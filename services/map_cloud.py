@@ -5,6 +5,7 @@ A private place (its name, its position and what to look for) is kept only in th
 and is gone when the share ends or is stopped. A link's code is in the answer once and kept as a digest. No signal and no automation's record carries
 a name, a position, a contact or anyone's words."""
 import json
+import re
 import secrets
 import time
 import uuid
@@ -45,6 +46,7 @@ class MapCloud:
         create table if not exists map_shape(area_id text primary key, owner text, kind text, ref text, minor integer, currency text, state text, version integer, made integer);
         create table if not exists map_told(n integer primary key autoincrement, change_id text unique);
         create table if not exists map_busy(busy_id text primary key, kind text, lat integer, lon integer, name text, weekdays text, date text, month_day integer, start integer, stop integer, by_digest text, sure integer);
+        create table if not exists map_own(owner text primary key, colour text, sites text);
         create table if not exists map_promise(rule text primary key, owner text, late_min integer, kind text, minor integer, currency text, most integer, by_digest text, start integer, stop integer);
         create table if not exists map_offer(owner text, "order" text, rule text, kind text, late_s integer, minor integer, currency text, t integer, taken text, primary key(owner, "order", rule));
         create table if not exists map_area(owner text, area_id text, saved integer, primary key(owner, area_id));""")
@@ -283,6 +285,39 @@ class MapCloud:
         """The agreed busy times of an area, for a device to work out what a way meets."""
         K = ("id", "kind", "at", "name", "weekdays", "date", "month_day", "from", "to")
         return [dict(zip(K, (r[0], r[1], [r[2], r[3]], r[4], json.loads(r[5]), *r[6:10]))) for r in s.db.execute("select * from map_busy where sure=1 and lat between ? and ? and lon between ? and ? order by name, start", (south, north, west, east))]
+
+    # ---- the organisation's own colour, and its map on its own website (Pro)
+    def _can(s, owner, feature):
+        return bool((s.p.billing.entitlement(owner, "lynkmap") or {}).get(feature))
+
+    def own_look(s, owner, by, colour):
+        """colour: '#0A7D4B', or None for LynkMap's own. How it is shown on each style is worked out where it is drawn."""
+        s._decides(owner, by)
+        if colour is not None:
+            if not s._can(owner, "map_pin_colour"): raise PermissionError("plan")
+            if not re.fullmatch(r"#[0-9A-Fa-f]{6}", colour): raise ValueError("colour")
+        s.db.execute("insert into map_own values(?,?,'[]') on conflict(owner) do update set colour=excluded.colour", (owner, colour and colour.upper())); s.db.commit()
+
+    def own_sites(s, owner, by, sites):
+        """The sites that may show this organisation's map; the names that are not a public site come back and nothing changes."""
+        s._decides(owner, by); hosts = [R.site_host(x) for x in sites]; bad = [x for x, h in zip(sites, hosts) if h is None]
+        if sites and not s._can(owner, "map_on_website"): raise PermissionError("plan")
+        if bad: return {"ok": False, "bad": bad}
+        hosts = sorted(set(hosts))
+        if len(hosts) > R.MAP["own"]["sites_most"]: raise ValueError("many")
+        s.db.execute("insert into map_own values(?,null,?) on conflict(owner) do update set sites=excluded.sites", (owner, json.dumps(hosts))); s.db.commit(); return {"ok": True, "sites": hosts}
+
+    def own(s, owner):
+        """What its customers' map follows now: a plan that ended takes both away, and nothing is deleted."""
+        r = s.db.execute("select colour, sites from map_own where owner=?", (owner,)).fetchone() or (None, "[]")
+        return {"colour": r[0] if s._can(owner, "map_pin_colour") else None, "sites": json.loads(r[1]) if s._can(owner, "map_on_website") else []}
+
+    def embed_headers(s, owner):
+        """The headers of the map inside another page: only the named sites may show it, and no cookie is ever set there."""
+        from core import pagesafety
+        sites = s.own(owner)["sites"]; who = " ".join(f"https://{h}" for h in sites) or "'none'"
+        out = {k: v.replace("frame-ancestors 'none'", f"frame-ancestors {who}") for k, v in pagesafety.HEADERS.items() if k.lower() != "x-frame-options" or not sites}
+        return {**out, "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=(), usb=()"}
 
     # ---- a promise with a remedy (MAP 55): the business's own rules, offered by themselves
     RULE = ("rule", "late_min", "kind", "minor", "currency", "most", "by_digest", "start", "stop")

@@ -3373,9 +3373,9 @@
     {
      "id": "screens",
      "leader": "Finished apps on phones, cars, watches and the web",
-     "lynkomni": "Not yet: the approved design on every device, in every language, on both sides",
-     "built": false,
-     "build_in": "7B"
+     "lynkomni": "The approved design on phone, tablet and computer, in every language, for a person, a team and its customers, also inside buildings and on the organisation's own website; car screens and watch wait for section 14",
+     "built": true,
+     "where": "ts/src/mapview.ts; ts/src/mapteam.ts; ts/src/insideview.ts; ts/src/mapown.ts"
     },
     {
      "id": "street_data",

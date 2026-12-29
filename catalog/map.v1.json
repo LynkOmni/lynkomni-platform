@@ -470,6 +470,17 @@
   "source": "United States Environmental Protection Agency: 8,887 g of CO2 from a gallon of gasoline and 10,180 g from a gallon of diesel, divided by 3.785411784 litres (read 26 December 2026)",
   "rule": "What leaves the exhaust for the fuel of the trip, worked out from the person's own fuel figure, always said as about. Making the fuel, or the power of an electric vehicle, is not counted, and nothing is called clean or green."
  },
+ "own": {
+  "$comment": "An organisation's own colour for its pins and areas, and its map on its own website (the Pro plan's map_pin_colour and map_on_website). ts/src/mapown.ts, core/map_rules.py, services/map_cloud.py. The colour is never for the map itself and never for a closed area; on each of the five styles it is moved towards black or white until it can be seen (3 to 1 against land, water and parks). The map in a page shows what shop.lynkomni.com/{username}/map shows and nothing more, only on the sites the organisation names, keeps nothing on the visitor's device and is told nothing about the page it stands in.",
+  "who": ["owner", "manager"],
+  "seen_x10": 30,
+  "step_pct": 5,
+  "against": ["land", "sea", "park"],
+  "sites_most": 10,
+  "height_px": 480,
+  "host": "https://shop.lynkomni.com",
+  "path": "/{username}/map?view=embed"
+ },
  "inside": {
   "$comment": "MAP 51 (with LynkStock, section 9): the inside of a building on LynkMap, from the same LynkLayout the organisation made. ts/src/mapinside.ts. Only a confirmed layout is shown, only an owner or a manager opens it, on the plans whose billing feature map_inside_buildings is on; parts the organisation hides (stores, offices, staff ways) are never drawn, named, found or walked through for others, and nobody's name is ever on it. Goods are told by where they stand, never how many there are. A phone's position is not known inside, so the way always starts at a door or at a place the person chooses. A way without stairs is asked for, never guessed; times are estimates.",
   "roles": ["owner", "manager"],
