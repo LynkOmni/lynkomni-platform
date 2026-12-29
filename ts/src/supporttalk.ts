@@ -1,6 +1,7 @@
 /** A support conversation as both sides see it (build section 6; CHAT IDENTITY, blueprint 119): the person's page and the team's desk
  *  read the same request through this one function, so names and lines never differ. A helper's messages carry their display name with
  *  LynkSupport (a lead says Supervisor), and each helper's arrival is a line, so nobody joins silently. Notes are never in it. */
+import { MANNERS, MN_LINE } from "./chatcover.js";
 import type { ChatMsg } from "./chatview.js";
 import type { LiveSupport, SuCase, SuDeskId } from "./supportlive.js";
 
@@ -11,11 +12,12 @@ export const supTeam = (t: (k: string) => string, d: SuDeskId): string => ST_PRO
 export interface StTalk { msgs: ChatMsg[]; /** Who is on now, or "" when nobody has it. */ live: string; lead: (who: string) => boolean }
 export function supportTalk(H: LiveSupport, c: SuCase, o: { /** Display name, never the legal name. */ name: (id: string) => string; now: number; /** The reader: their own messages stand on their side. */ me: string;
   /** A team's name in the reader's language, for "passed you to ... in ...". */ team?: (desk: SuDeskId) => string;
+  /** A time in the reader's own words, for "paused until". */ when?: (at: number) => string;
   /** How many of the last messages still wait on the device. */ queued?: number;
   /** At the desk: what stands in place of a covered message, and what is drawn under one. */ covered?: (n: number) => { text: string; noteHtml: string } | null;
   /** Escapes text for a name shown under a message of someone the person added. */ esc?: (s: string) => string }): StTalk {
   const msgs: ChatMsg[] = [], said = c.messages.filter((m) => m.from !== "note"), waits = o.queued ?? 0, lead = (who: string): boolean => !!H.helpers.find((h) => h.id === who)?.lead;
-  const line = (key: string, at: number, kind: string, values: Record<string, string>): void => { msgs.push({ id: `${c.id}-${key}`, author: "system", out: false, text: "", at, state: "accepted", line: { kind, values } }); };
+  const line = (key: string, at: number, kind: string, values: Record<string, string | number>): void => { msgs.push({ id: `${c.id}-${key}`, author: "system", out: false, text: "", at, state: "accepted", line: { kind, values } }); };
   /** Who is in the conversation: one helper at a time, and the leads who joined, who stay. */
   let helper = ""; const leads = new Set<string>();
   const here = (who: string): boolean => who === helper || leads.has(who);
@@ -26,6 +28,7 @@ export function supportTalk(H: LiveSupport, c: SuCase, o: { /** Display name, ne
       const l = c.lines[k]!;
       if (l.kind === "supervisor_joined") { join(l.who, l.at, `s${k}`, true); continue; }
       if (l.kind === "supervisor_left") { leads.delete(l.who); line(`l-${k}`, l.at, l.kind, { name: o.name(l.who), next: o.name(l.to) }); continue; }
+      if (l.kind === "remind") { line(`l-${k}`, l.at, MN_LINE[l.step!], { n: MANNERS.support.pause_minutes, time: o.when?.(l.until ?? 0) ?? "" }); continue; }
       if (l.kind === "solved" || l.kind === "reopened") { line(`l-${k}`, l.at, l.kind, {}); continue; }
       if (!here(l.who)) join(l.who, l.at, `b${k}`);
       line(`l-${k}`, l.at, l.kind, l.kind === "passed" ? { from: o.name(l.who), to: o.name(l.to), team: o.team?.(l.desk) ?? "" } : { name: o.name(l.who), next: o.name(l.to) }); helper = l.to; leads.clear();

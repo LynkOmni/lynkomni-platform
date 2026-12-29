@@ -291,6 +291,17 @@ class Inbox:
         c = s.convs.get(conv)
         if not c or (c["offered"] or {}).get("to") != agent: return no("not_offered")
         c["declined"].append(agent); s._give(c, None); s._mark(c, now, "declined", agent); s._active(agent, now); return {"ok": True}
+    def to_lead(s, conv, by, note, at):
+        """A lead who is here, speaks the language and has room takes the chat over; {"ok", "to"}."""
+        c = s.convs.get(conv)
+        if not c or c["state"] in ("solved", "closed"): return no("conversation")
+        if by not in s.agents or s.agents[by]["role"] == "observer": return no("role")
+        if not note.strip(): return no("note")
+        free = [a for a in s.agents.values() if a["role"] == "lead" and a["id"] not in (by, c["assignee"]) and a["status"] == "online" and not a["gone"] and s._speaks(a, c["lang"]) and s.spare(a["id"], c["channel"], at) > 0]
+        if not free: return no("lead")
+        lead = min(free, key=lambda a: (-s.spare(a["id"], c["channel"], at), a["id"]))["id"]; w = s.write(conv, by, "note", note, at)
+        if not w["ok"]: return w
+        s._give(c, lead); s._mark(c, at, "to_lead", by); return {"ok": True, "to": lead}
     def transfer(s, conv, group, by, note, at):
         c = s.convs.get(conv)
         if not c: return no("conversation")

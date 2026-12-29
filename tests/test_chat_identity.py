@@ -86,7 +86,8 @@ class ChatIdentity(unittest.TestCase):
         self.assertIn("var(--chat-line-rule)", CSS)
         icons = brand.manifest()["icons"]
         self.assertEqual({k: v["icon"] for k, v in C.ID_LINES.items()},
-                         {"joined": "ui-user-plus", "business_joined": "ui-user-plus", "supervisor_joined": "ui-user-plus", "passed": "ui-transfer", "waiting": "ui-clock", "shift_end": "ui-signout", "left": "ui-signout",
+                         {"remind": "ui-info", "last_reminder": "ui-info", "paused": "ui-clock", "polite": "ui-info", "lead_takes_over": "ui-transfer", "reminder_mistake": "ui-check", "team_ended": "ui-signout",
+                          "joined": "ui-user-plus", "business_joined": "ui-user-plus", "supervisor_joined": "ui-user-plus", "passed": "ui-transfer", "waiting": "ui-clock", "shift_end": "ui-signout", "left": "ui-signout",
                           "solved": "ui-check", "reopened": "ui-undo", "supervisor_left": "ui-signout"})
         for kind, ln in C.ID_LINES.items():
             self.assertIn(ln["icon"], icons, kind)

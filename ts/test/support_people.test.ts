@@ -45,3 +45,11 @@ test("a changed problem: its tickets wait until someone gave one good answer to 
   S.helpers[1]!.online = false; assert.equal(S.writeSample("lea", "printer", "The printer stopped after the update").ok, true); const p = S.sampleFresh("ana", "printer").id!; S.sendSample("ana", p, "Turn it off"); S.judge("lea", p, false); assert.equal(S.assign(T0).length, 0);
   const q = S.sampleFresh("ana", "printer").id!; assert.notEqual(q, p); S.sendSample("ana", q, "Update the driver, then print a test page"); assert.equal(S.judge("lea", q, true).won, true); assert.deepEqual(S.freshFor("ana"), []); assert.equal(S.assign(T0)[0]!.case, id);
 });
+
+test("a hurtful message: covered by itself, the person reminded, paused after the last one, and never on what cannot wait", () => {
+  const S = team(), id = ask(S), c = S.find(id)!; S.assign(T0); const steps = (): (string | undefined)[] => S.find(id)!.lines.filter((l) => l.kind === "remind").map((l) => l.step);
+  S.write(id, "Answer me, you idiot", T0 + 1); assert.equal(c.messages.at(-1)!.covered, true); S.write(id, "you idiot", T0 + 1); assert.deepEqual(steps(), ["remind"], "written before the reminder could be read");
+  S.write(id, "you idiot", T0 + 5); S.write(id, "you idiot", T0 + 9); assert.deepEqual(steps(), ["remind", "last", "pause"]); assert.equal(S.write(id, "hello", T0 + 10).why, "paused"); assert.equal(S.write(id, "I want to end my life", T0 + 10).ok, true); assert.equal(S.write(id, "hello", T0 + 24).ok, true, "15 minutes later");
+  assert.equal(S.saysMistake("ama").ok, true); assert.equal(S.mannersOf("ama")!.asked, true); const n = c.messages.findIndex((m) => m.covered); assert.equal(S.notHurtful("ana", id, n, T0 + 25).ok, true); assert.equal(c.messages[n]!.covered, undefined); assert.equal(steps().at(-1), "sorry");
+  const safe = ask(S, "complaint", "kofi"); S.assign(T0); for (const t of [1, 5, 9, 13]) S.write(safe, "you idiot", T0 + t); assert.equal(S.write(safe, "hello", T0 + 14).ok, true, "a complaint is never paused"); assert.ok(!S.find(safe)!.lines.some((l) => l.step === "pause"));
+});

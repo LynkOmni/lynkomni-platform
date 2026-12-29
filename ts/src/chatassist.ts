@@ -6,6 +6,7 @@
  *  log line holds a customer's words. Times are whole minutes since 1970 (UTC). */
 import { SERVICE } from "./service.generated.js";
 import { AGENTS } from "./agents.generated.js";
+import { CA_PAIRS, caPlain } from "./chatplain.js";
 import { IN_ASSISTANT } from "./inboxlive.js";
 import type { Conversation, LiveInbox } from "./inboxlive.js";
 import { bizAdd } from "./bizcal.js";
@@ -44,10 +45,6 @@ export const caArticles = (desk: LiveService, base: string): CaArticles => ({ cu
   return tr && tr.from === p.n ? { n: p.n, title: a.title, text: tr.text } : null;
 } });
 
-export const CA_PAIRS = /^(ja|zh|th|lo|km|my)/;   // written without spaces: compared by pairs of letters
-/** Digits of every script as 0 to 9, so "2" typed in Arabic, Bengali or Hindi digits is still 2. */
-const caDigits = (s: string): string => s.replace(/\p{Nd}/gu, (ch) => { const p = ch.codePointAt(0)!, low = p & 15; return String(/\p{Nd}/u.test(String.fromCodePoint(p - low)) ? low : low - 6); });
-const caPlain = (s: string): string => caDigits(s.normalize("NFKC")).toLowerCase().replace(/[^\p{L}\p{N}\p{M}]+/gu, " ").trim();
 export function caTokens(s: string, lang: string): Set<string> {
   const p = caPlain(s); if (!CA_PAIRS.test(lang)) return new Set(p.split(" ").filter(Boolean));
   const c = [...p.replace(/ /g, "")]; return new Set(c.length < 2 ? c : c.slice(1).map((x, i) => c[i]! + x));

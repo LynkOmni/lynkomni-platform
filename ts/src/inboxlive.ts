@@ -65,6 +65,8 @@ export class LiveInbox {
     c.assignee = assignee; c.offered = offered;
     for (const p of [assignee, offered?.to]) if (p) (this.held.get(p) ?? this.held.set(p, new Set()).get(p)!).add(c);
   }
+  /** Asked before a customer's message comes in, and told once it is (ts/src/chatcover.ts). */
+  guard: { may: (c: Conversation, text: string, at: number) => string; heard: (c: Conversation, m: InMessage) => void } | null = null;
   /** Card numbers always, and codes and passwords beside a word for them, are hidden before anything is kept. */
   private hide(c: Conversation, text: string): { text: string; found: string[] } {
     const w = IN_CODE_WORDS; return mask(CHAT, text, [...(w[c.lang] ?? w[inBase(c.lang)] ?? []), ...w["en"]!]);
@@ -107,6 +109,7 @@ export class LiveInbox {
     if (!text.trim()) return { ok: false, why: "empty" };
     const key = ref ? `${channel ?? c.channel}|${ref}` : "", had = key ? this.refs.get(key) : undefined;
     if (had) return { ok: true, id: had.id, conv: had.conv };
+    const wait = this.guard?.may(c, text, at); if (wait) return { ok: false, why: wait };
     if (c.state === "closed" || (c.state === "solved" && at - (c.solvedAt ?? at) > CC.reopen_days * 1440)) {
       const next = this.convs.find((x) => x.follows === conv && x.state !== "closed"), to = next?.id ?? this.open(channel ?? c.channel, c.customer, c.org, c.lang, c.subject, at, { priority: c.priority, tags: c.tags, group: c.group, calendar: c.calendar }).id!;
       this.conv(to)!.follows = conv; return { ...this.fromCustomer(to, text, at, channel, ref), why: "closed" };
@@ -118,6 +121,7 @@ export class LiveInbox {
     if (!c.assignee && !c.offered && c.state !== "new") c.waitingSince = Math.min(c.waitingSince, at);
     // a live conversation opened again never waits for someone who is not there
     if (again && c.assignee && isLive(c.channel) && this.agent(c.assignee) && this.agent(c.assignee)!.status !== "online") { this.give(c, null); c.waitingSince = at; c.history.push({ at, what: "returned", by: "customer" }); }
+    this.guard?.heard(c, m);
     return { ok: true, id, conv, ...(safe.found.length ? { masked: safe.found } : {}) };
   }
   /** Someone of the organisation opens the conversation or starts answering: the guard remembers it for collision_seconds. */
@@ -404,6 +408,16 @@ export class LiveInbox {
     const w = this.write(conv, by, "note", note, at); if (!w.ok) return w;
     c.group = group; c.handed = group; this.give(c, null); c.declined = this.agents.some((a) => a.id !== by && !a.gone && a.groups.includes(group)) ? [by] : []; c.waitingSince = at; c.history.push({ at, what: "transferred", by });
     return { ok: true };
+  }
+  /** A lead who is here, speaks the language and has room takes the chat over. */
+  toLead(conv: string, by: string, note: string, at: number): InRes & { to?: string } {
+    const c = this.conv(conv), me = this.agent(by); if (!c || c.state === "solved" || c.state === "closed") return { ok: false, why: "conversation" };
+    if (!me || me.role === "observer") return { ok: false, why: "role" };
+    if (!note.trim()) return { ok: false, why: "note" };
+    const room = (a: CcAgent): number => this.spare(a.id, c.channel, at), free = this.agents.filter((a) => a.role === "lead" && a.id !== by && a.id !== c.assignee && a.status === "online" && !a.gone && this.speaks(a, c.lang) && room(a) > 0);
+    const lead = free.sort((x, y) => room(y) - room(x) || (x.id < y.id ? -1 : 1))[0]; if (!lead) return { ok: false, why: "lead" };
+    const w = this.write(conv, by, "note", note, at); if (!w.ok) return w;
+    this.give(c, lead.id); c.history.push({ at, what: "to_lead", by }); return { ok: true, to: lead.id };
   }
   /** People who stayed idle for idle_minutes go away; then routing runs. */
   tick(now: number): { away: number; routed: number } {

@@ -21,6 +21,14 @@ class People(unittest.TestCase):
         with self.assertRaises(PermissionError): self.q.needs_for("lea", c)
         self.assertNotIn("more_time", self.log()); self.assertEqual(self.q.set_needs(self.ama, [], True), [])
 
+    def test_a_hurtful_message_is_covered_and_the_person_reminded_and_paused_but_never_on_what_cannot_wait(self):
+        c, T = self.conv(), 1799139600; h = lambda m, mins, conv=None: self.q.heard(conv or c, self.ama, m, "You idiot", T + mins * 60)
+        self.assertEqual([h("1", 0), h("2", 0), h("3", 4), h("4", 8)], ["remind", "", "last", "pause"]); self.assertEqual(self.q.covered(c), ["1", "2", "3", "4"])
+        self.assertEqual((self.q.waits(c, self.ama, "Hello", T + 600), self.q.waits(c, self.ama, "I want to end my life", T + 600), self.q.waits(c, self.ama, "Hello", T + 1500)), ("paused", "", ""))
+        self.assertTrue(self.q.not_hurtful("ana", c, self.ama, "4", T + 660)); self.assertEqual(self.q.waits(c, self.ama, "Hello", T + 660), ""); self.assertEqual(self.q.told(c)[-1][1], "sorry"); self.assertNotIn("idiot", self.log())
+        s = self.conv("complaint", self.kofi); self.assertEqual([self.q.heard(s, self.kofi, str(n), "You idiot", T + n * 300) for n in range(3)], ["polite", "polite", "lead"]); self.assertEqual(self.q.waits(s, self.kofi, "Hello", T + 700), "")
+        self.assertEqual(self.q.heard(c, self.ama, "9", "Thank you for your kind words", T), "")
+
     def test_someone_else_only_after_both_said_yes_and_never_on_a_personal_one(self):
         c = self.conv()
         for cat in R["with_you"]["never"]:

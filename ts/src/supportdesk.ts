@@ -68,7 +68,7 @@ function sudHistory(L: SudLook, c: SuCase): string {
 function sudCase(H: LiveSupport, A: SupportAutomations, L: SudLook, st: SudState): string {
   const c = st.open ? H.forHelper(st.me, st.open) : null; if (!c) return `<div class="sud-main"><p class="sud-none">${L.esc(L.t("sud_none"))}</p></div>`;
   const k = H.clocks(c.id, st.now)!, mine = c.helper === st.me && sudOpen(c), inIt = mine || (c.with.includes(st.me) && sudOpen(c)), s = mine ? A.suggest(st.me, c.id, st.now) : null, notes = c.messages.filter((m) => m.from === "note");
-  const { msgs } = supportTalk(H, c, { name: L.name, now: st.now, me: st.me, team: (d) => supTeam(L.t, d), esc: L.esc, covered: (n) => coveredText(L, st, c, n) });
+  const { msgs } = supportTalk(H, c, { name: L.name, now: st.now, me: st.me, team: (d) => supTeam(L.t, d), when: L.when, esc: L.esc, covered: (n) => coveredText(L, st, c, n) });
   const draft = sudDraft(s?.answer?.sentences ?? [], c.messages.map((m) => m.text));
   // LynkAssist's help stands in the conversation for the helper only (CHAT IDENTITY 119): labelled so, never sent by itself, never on the person's page
   if (draft) msgs.push({ id: `${c.id}-tip`, author: "assistant", out: false, text: draft, at: st.now, state: "accepted", agentOnly: true, noteHtml: `<span class="sud-acts">${sudBtn(L, "sud:use", "sud_use", "ghost")}</span>` });

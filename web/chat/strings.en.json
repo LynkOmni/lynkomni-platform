@@ -115,5 +115,17 @@
  "ch_line_solved": "Marked as solved",
  "ch_line_reopened": "This ticket was opened again",
  "ch_line_supervisor_left": "{name} left the chat. {next} is still with you.",
- "ch_line_business_joined": "{name} joined the chat"
+ "ch_line_business_joined": "{name} joined the chat",
+ "ch_line_remind": "Please write respectfully so we can help you. If hurtful messages go on, this chat is paused for {n} minutes.",
+ "ch_line_last_reminder": "This is the last reminder. The next hurtful message pauses this chat for {n} minutes.",
+ "ch_line_paused": "This chat is paused until {time} because hurtful messages went on. Your orders and payments are not affected.",
+ "ch_line_polite": "Please write respectfully so we can help you. If hurtful messages go on, a team lead takes over.",
+ "ch_line_lead_takes_over": "A team lead is taking over this chat because hurtful messages went on.",
+ "ch_line_reminder_mistake": "The reminder was a mistake. We are sorry. Please go on writing.",
+ "ch_line_team_ended": "The team ended this chat because hurtful messages went on. Your orders and payments are not affected.",
+ "ch_rude_ask": "These words may hurt the person who reads them. Do you want to change them?",
+ "ch_rude_send": "Send anyway",
+ "ch_rude_mistake": "This was a mistake",
+ "ch_rude_asked": "A person of the team will look at it.",
+ "ch_rude_not": "Not hurtful"
 }

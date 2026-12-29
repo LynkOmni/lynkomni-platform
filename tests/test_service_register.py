@@ -74,9 +74,9 @@ class ServiceRegister(unittest.TestCase):
         self.assertEqual(imports("inboxlive.ts", True), {"service.generated", "bizcal", "chat.generated", "chat"})   # and LynkChat's own masking of card numbers and codes
         # the shared parts a view may use beside its own engine: the error box and the editable table (v0.209.2, work-faster basics)
         self.assertEqual(imports("ccview.ts"), {"inboxlive", "chatread", "service.generated", "errorbox", "datagrid", "caview", "chatview", "chat.generated",
-                         "chatworld.generated", "chatassist", "chatown", "chatfind", "chatlater"})   # LynkChat's own rules, search and later desk; no other product
+                         "chatworld.generated", "chatassist", "chatown", "chatfind", "chatlater", "chatcover", "chatplain", "cover.generated"})   # LynkChat's own rules, search and later desk; no other product
         # the assistant that answers first (CHT-02) needs LynkChat's inbox, the registers and the shared fingerprint, and no other product
-        self.assertEqual(imports("chatassist.ts"), {"inboxlive", "service.generated", "agents.generated", "bizcal", "sha256"})
+        self.assertEqual(imports("chatassist.ts"), {"inboxlive", "service.generated", "agents.generated", "bizcal", "sha256", "chatplain"})
         self.assertEqual(imports("caview.ts"), {"chatassist", "service.generated", "datagrid", "chatview", "chat.generated"})
 
     def test_contact_centre_rules(self):

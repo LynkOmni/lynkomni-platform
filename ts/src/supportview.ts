@@ -2,6 +2,7 @@
  *  page: help offered first, ask for help with the promise shown before writing, the person's requests with one opened in place, and
  *  what support may see, with one tap to stop. The conversation itself is always the shared chat part (ts/src/chatview.ts). Text on a
  *  tinted box is the primary text colour. Words: the page's pack with the prefix sup_. Acts are sup:<what>:<id>; the chat's are ch:. */
+import { mnAskHtml, mnMineHtml } from "./chatcover.js";
 import { copyIconHtml } from "./copyfield.js";
 import { SUPPORT_RULES } from "./support.generated.js";
 import { suFastTopic, suPack, suPromise } from "./supportlive.js";
@@ -29,7 +30,7 @@ export interface SupLook { t: (k: string, v?: Record<string, string | number>) =
   when: (at: number) => string; /** Only the day. */ day?: (at: number) => string;
   /** A helper's first name. */
   first: (id: string) => string; dir?: "ltr" | "rtl" }
-export interface SupState { who: Pick<SuAsk, "account" | "side" | "asks" | "service" | "level" | "lang" | "country">; now: number; topic: SuTopic; text: string; open: string; draft: string; warn: string[]; details: string; online: boolean; queued: number;
+export interface SupState { who: Pick<SuAsk, "account" | "side" | "asks" | "service" | "level" | "lang" | "country">; now: number; topic: SuTopic; text: string; open: string; draft: string; warn: string[]; /** Asked once: these words may hurt. */ rude?: boolean; details: string; online: boolean; queued: number;
   offer: { kind: string; record: string } | null; why: boolean; missing: boolean; facts: Record<string, string | number | boolean>;
   /** How much it stops the person, an open ticket about the same thing, and the list's own search. */ stops: SrStops | ""; same: string; words: string; show: "all" | "open" | "solved"; /** The helper is writing at this moment. */ typing: boolean;
   /** Choosing a time instead of waiting. */ time: TcState; /** When a buyer asked the shop: "" not yet, else how many days ago (the last choice stands for that long or longer). */ shop: string;
@@ -127,13 +128,13 @@ const supReason = (c: SuCase): string => (c.fast ? "fast_lane" : c.written && c.
 /** The opened request: where it stands, what a helper asks to see, then the conversation from the shared chat part. */
 function supCase(H: LiveSupport, L: SupLook, st: SupState, c: SuCase): string {
   const seen = H.forPerson(st.who.account, c.id)!;
-  const { msgs, live, lead } = supportTalk(H, { ...c, messages: seen.messages }, { name: L.first, now: st.now, me: st.who.account, team: (d) => supTeam(L.t, d), queued: st.online ? 0 : st.queued, esc: L.esc });
+  const { msgs, live, lead } = supportTalk(H, { ...c, messages: seen.messages }, { name: L.first, now: st.now, me: st.who.account, team: (d) => supTeam(L.t, d), when: L.when, queued: st.online ? 0 : st.queued, esc: L.esc });
   const find = sfState(H, c, st.now, st.online, { name: L.first, team: (d) => supTeam(L.t, d), when: L.when });
   const identity = find ? { who: "support" as const, ...(live ? { name: L.first(live), supervisor: lead(live) } : {}), ...find } : live ? { who: "support" as const, name: L.first(live), supervisor: lead(live) } : H.later(c.id, st.now) ? { who: "support" as const } : seen.messages.some((m) => m.from === "assist") ? { who: "assistant" as const } : undefined;
   const asks = H.consents.filter((k) => k.case === c.id && k.account === st.who.account);
   const joined = st.typing && c.step === "assigned" && c.on !== null ? { sign: "typing", author: "support" } : undefined;
   return `<div class="sup-open">${supWhere(H, L, st, c)}${asks.filter((k) => k.state === "asked").map((k) => supConsent(L, st, k)).join("")}${asks.filter((k) => supOn(k, st.now)).map((k) => supActive(L, k)).join("")}
-    ${threadHtml(L.reg, L.chat, { id: c.id, kind: "support", title: c.text, side: c.side, msgs, online: st.online, queued: st.queued, ...(joined ? { sign: joined } : {}), assistFirst: c.step === "assistant", ...(supReason(c) ? { reason: supReason(c) } : {}), draft: st.draft, draftHint: L.t("sup_reply_hint"), warning: st.warn, ...(st.details ? { details: st.details } : {}), readerShowsSeen: true, act: "ch", ...(identity ? { identity } : {}) })}${c.audit.some((a) => a.what === "wrong_said") && sfOpen(c) ? `<div class="sup-where">${supP(L, L.t("sup_wrong_ok"))}</div>` : sfOpen(c) && c.asked !== null && !c.fast && c.account === st.who.account ? `<div class="sup-where"><div class="sup-btns">${supBtn(L, `sup:wrong:${c.id}`, "sup_wrong")}</div></div>` : ""}${supMates(H, L, st, c)}<div class="sup-where"><h3>${L.esc(L.t("sup_history"))}</h3>${outputsHtml(L.t, L.esc, `sup:file:${c.id}`, "ghost")}</div></div>`;
+    ${threadHtml(L.reg, L.chat, { id: c.id, kind: "support", title: c.text, side: c.side, msgs, online: st.online, queued: st.queued, ...(joined ? { sign: joined } : {}), assistFirst: c.step === "assistant", ...(supReason(c) ? { reason: supReason(c) } : {}), draft: st.draft, draftHint: L.t("sup_reply_hint"), warning: st.warn, ...(st.details ? { details: st.details } : {}), readerShowsSeen: true, act: "ch", ...(identity ? { identity } : {}), ...(st.rude ? { beforeCompose: mnAskHtml(L.t, "ch") } : {}) })}${H.mannersOf(st.who.account)?.hits.length ? `<div class="sup-where">${mnMineHtml(L.t, H.mannersOf(st.who.account), "ch", (a) => `<div class="sup-btns">${supBtn(L, a, "ch_rude_mistake")}</div>`)}</div>` : ""}${c.audit.some((a) => a.what === "wrong_said") && sfOpen(c) ? `<div class="sup-where">${supP(L, L.t("sup_wrong_ok"))}</div>` : sfOpen(c) && c.asked !== null && !c.fast && c.account === st.who.account ? `<div class="sup-where"><div class="sup-btns">${supBtn(L, `sup:wrong:${c.id}`, "sup_wrong")}</div></div>` : ""}${supMates(H, L, st, c)}<div class="sup-where"><h3>${L.esc(L.t("sup_history"))}</h3>${outputsHtml(L.t, L.esc, `sup:file:${c.id}`, "ghost")}</div></div>`;
 }
 /** The person's requests, newest first, one opened in place. */
 function supCases(H: LiveSupport, L: SupLook, st: SupState): string {

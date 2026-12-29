@@ -15,7 +15,15 @@ from services import billing  # noqa: E402
 
 SRC = os.path.join(ROOT, "catalog", "chat-world.v1.json")
 TS = os.path.join(ROOT, "ts", "src", "chatworld.generated.ts")
+COVER = os.path.join(ROOT, "ts", "src", "cover.generated.ts")
 OUT = os.path.join(ROOT, "contract", "vectors", "chat-world.v1.json")
+
+
+def cover_text(r):
+    with open(os.path.join(ROOT, "catalog", "agents.v1.json"), encoding="utf-8") as f: terms = json.load(f)["harmful"]["terms"]
+    c = {**r["team"]["cover"], "terms": terms}; c.pop("rule"); c["manners"] = {k: v for k, v in c["manners"].items() if k != "rule"}
+    return ("/** Written by tools/chat_world_register.py from catalog/chat-world.v1.json (team.cover) and catalog/agents.v1.json (harmful). Never edit by hand. */\n"
+            f"export const COVER = {json.dumps(c, ensure_ascii=False, separators=(',', ':'))} as const;\n")
 
 
 def problems(r):
@@ -48,6 +56,7 @@ def problems(r):
 
 def text(r):
     r = {k: v for k, v in r.items() if k not in ("improvements", "agreed", "states")}
+    r["team"] = {k: v for k, v in r["team"].items() if k != "cover"}                                     # in cover.generated.ts
     r["plans"] = {t: billing.CHAT_LIMITS[t] for t in ("free", "plus", "pro", "max")}
     with open(os.path.join(ROOT, "design", "fonts", "scripts.v1.json"), encoding="utf-8") as f:   # every language by its own name, from the one language register
         r["languages"] = {k: v["native"] for k, v in json.load(f)["languages"].items()}
@@ -277,6 +286,21 @@ def job_vectors():
         rows = [{"conv": f"c{r.randrange(9)}", "msg": f"m{n}", "at": 29_700_000 + r.randrange(600_000), "text": " ".join(r.sample(say, r.choice([1, 1, 2]))), "who": r.choice(["Jane Uwase", "Kivu Shop", "", "Riziki"]), "channel": r.choice(["chat", "email", "phone"]), "state": r.choice(["open", "solved"])} for n in range(r.randrange(0, 30))]
         ask = {"words": r.choice([[], ["rice"], ["ri"], ["r"], ["shoes"], ["jane", "rice"], ["42"], ["kg", "25"], ["friday", "deliv"], ["お米"], ["米"], ["nothing"]]), "month": r.choice([0, 0, 0, 7, 12]), "year": r.choice([0, 0, 0, 2026, 2027]), "channel": r.choice(["", "", "chat"]), "state": r.choice(["", "", "open"]), "lang": r.choice(["en", "en", "ja"])}
         out["find"].append({"rows": [list(x.values()) for x in rows], "ask": ask, "out": Q.find(rows, ask)})
+    from core import chat_cover as V
+    r = random.Random(29); words = [w for ws in V.RULE["words"].values() for w in ws] + ["kill you", "KILL  you!", "your kind", "worthless", "go back to your country", "sexy photo", "you will regret", "I want to end my life", "Idiotic", "skill you", "crook"]
+    out["cover"] = [{"text": t, "own": own, "out": V.cover(t, own)} for w in words for own in ([], ["Crook", "bad shop"]) for t in (w, f"Answer me, {w}! (42)", f"x{w}x", f"{w} kill myself")]
+    out["cover_own"] = [{"in": x, "out": V.own_words(x)} for x in ([], ["Crook ", "crook", ""], ["ab"], ["x" * 41], [f"word {n}" for n in range(41)], ["Bad  SHOP!"])]
+    r = random.Random(119); out["manners"] = []
+    for g in range(60):
+        st, at, log, w, pause, may = V.new(), 29_970_000, [], r.choice(V.MN["warnings"]), r.choice(V.MN["pause_minutes"]), r.random() < .75
+        for n in range(r.randrange(2, 14)):
+            at += r.choice([0, 0, 1, 5, 20, 90, 31 * 1440 if r.random() < .15 else 3]); k = r.random()
+            if k < .7: a = ["step", f"m{r.randrange(12)}", at + r.choice([0, 0, 0, -2]), w, pause, may]; got = V.step(st, *a[1:])
+            elif k < .85: a = ["may", at, r.choice(["Hello", "I want to end my life"])]; got = V.may_write(st, *a[1:])
+            elif k < .95: a = ["mistake", f"m{r.randrange(12)}"]; got = V.mistake(st, a[1])
+            else: a = ["end", not st["ended"]]; st["ended"] = a[1]; got = None
+            log.append([a, got, st["until"], len(st["hits"])])
+        out["manners"].append(log)
     from core import chat_lines as L
     r = random.Random(37); out["phone_lines"] = []
     cal = {"id": "shop", "offset": 120, "days": [1, 2, 3, 4, 5], "open": 480, "close": 1020, "holidays": ["2027-01-20"], "changes": [{"from": 30_010_000, "offset": 60}]}
@@ -310,7 +334,7 @@ def main(argv):
     if bad:
         print("\n".join(bad))
         return 1
-    for path, t in ((TS, text(r)), (OUT, vectors())):
+    for path, t in ((TS, text(r)), (COVER, cover_text(r)), (OUT, vectors())):
         if "--check" in argv:
             with open(path, encoding="utf-8") as f:
                 if f.read() != t:

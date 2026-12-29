@@ -3,6 +3,8 @@
  *  desk's hours, or when the person chooses not to wait, the conversation becomes a case with a promised time. Clocks count only the
  *  minutes the desk is open (ts/src/bizcal.ts, shared with LynkCRM and LynkChat). A helper sees a person's data only through a yes that
  *  ends by itself, and never changes a sign-in detail. Times are whole minutes since 1970 (UTC). A refusal's why is a short code. */
+import { MANNERS, cvKind, mnCry, mnMay, mnMistake, mnNew, mnStep } from "./chatcover.js";
+import type { MN_LINE, MnState } from "./chatcover.js";
 import { SUPPORT_RULES } from "./support.generated.js";
 import { bizAdd, bizMinutes } from "./bizcal.js";
 import type { BizCalendar } from "./bizcal.js";
@@ -32,7 +34,7 @@ export type SuPassReason = (typeof SR.desk_team.pass_reasons)[number];
 /** A conversation offered to a colleague or a team; whoever has it keeps it until this is accepted. */
 export interface SuPass { from: string; to: string | null; desk: SuDeskId; reason: SuPassReason; note: string; at: number; until: number; turn?: SuTurn }
 /** A line both sides see: someone passed the conversation on, a shift ended, a lead joined. */
-export interface SuLine { kind: "passed" | "shift_end" | "supervisor_joined" | "supervisor_left" | "solved" | "reopened"; who: string; to: string; desk: SuDeskId; at: number }
+export interface SuLine { kind: "passed" | "shift_end" | "supervisor_joined" | "supervisor_left" | "solved" | "reopened" | "remind"; who: string; to: string; desk: SuDeskId; at: number; /** remind: what the person was told about a hurtful message (ts/src/chatcover.ts MN_LINE), and until when the chat is paused. */ step?: keyof typeof MN_LINE; until?: number }
 export interface SuBoard { waiting: number; longest: number; atRisk: string[]; missed: string[]; noOwner: string[]; passing: string[]; helpers: { id: string; online: boolean; open: number; limit: number; hard: number; learner: boolean }[]; moves: { case: string; at: number; from: string; to: string; reason: string; note: string }[] }
 export interface SuAsk { account: string; topic: SuTopic; side: "internal" | "external"; asks: SuAsks; service: string; level: SuLevel; lang: string; country: string; text: string; at: number;
   /** A known issue of the register. */ issue?: string; /** How much it stops the person. */ stops?: SrStops; /** Helpers a complaint is about: it is closed to them. */ about?: string[];
@@ -168,7 +170,7 @@ export class LiveSupport {
     const id = `case${++this.n}`, fast = suFast(x.topic);
     const c: SuCase = { ...x, text: x.text.trim(), id, ref: this.ref(), on: null, desk: suDesk(x), fast, step: "assistant", helper: null, messages: [{ from: "person", who: x.account, text: x.text.trim(), at: x.at, origin: id }],
       tried: [], asked: null, answered: null, pauses: [], resolved: null, written: false, promise: null, into: null, after: null, incident: null, raised: false, pass: null, lines: [], with: [], found: null, kept: false, linked: [], voice: null, task: null, experts: [], words: [], money: null, reminded: 0, plan: [], mates: [], review: null, audit: [] };
-    this.cases.push(c); this.log(c, x.account, "opened", x.at);
+    this.cases.push(c); this.log(c, x.account, "opened", x.at); this.heard(c, 0, x.at);
     if (fast) this.person(id, x.at);
     return { ok: true, id };
   }
@@ -336,7 +338,8 @@ export class LiveSupport {
       if (r.ok) { const next = this.find(r.id!)!; next.after = c.id; if (next.step === "assistant") this.person(next.id, at); }
       return r;
     }
-    c.messages.push({ from: "person", who: mate ? by : c.account, text: text.trim(), at, origin: c.id });
+    const wait = this.pausedFor(c, text, at, mate ? by : c.account); if (wait) return { ok: false, why: wait };
+    c.messages.push({ from: "person", who: mate ? by : c.account, text: text.trim(), at, origin: c.id }); this.heard(c, c.messages.length - 1, at);
     if (c.step === "waiting_for_person") { this.resume(c, at); if (c.helper && this.helper(c.helper)?.online) c.step = "assigned"; else { c.step = "waiting"; c.written = true; } }
     else if (c.step === "resolved") {
       this.unwon(c.id); this.log(c, c.account, "reopened", at); c.pauses.push({ from: c.resolved!, to: at }); c.resolved = null; c.lines.push({ kind: "reopened", who: c.account, to: "", desk: c.desk, at });
@@ -613,7 +616,22 @@ export class LiveSupport {
   }
 
   /** Covers a message that hurts: it stays in the ticket and the lead sees that it happened. */
-  cover(who: string, id: string, n: number, at: number): SuRes { const c = this.find(id), m = c?.messages[n]; if (!c || !m || (c.helper !== who && !c.with.includes(who))) return { ok: false, why: "not_yours" }; if (m.from !== "person") return { ok: false, why: "step" }; if (!m.covered) { m.covered = true; this.log(c, who, "covered", at); } return { ok: true, id }; }
+  cover(who: string, id: string, n: number, at: number): SuRes { const c = this.find(id), m = c?.messages[n]; if (!c || !m || (c.helper !== who && !c.with.includes(who))) return { ok: false, why: "not_yours" }; if (m.from !== "person") return { ok: false, why: "step" }; if (!m.covered) { m.covered = true; this.log(c, who, "covered", at); if (!mnCry(m.text)) this.remind(c, n, at); } return { ok: true, id }; }
+  // ---- a hurtful message: covered by itself, the person reminded, and the chat paused for a short time when it goes on (LynkChat's rules) ------
+  private readonly manners = new Map<string, MnState>();
+  mannersOf(account: string): MnState | undefined { return this.manners.get(account); }
+  /** Never paused: safety, security, fraud, access, privacy and complaints, urgent requests, and a person who asked for extra help. */
+  private mayPause(c: SuCase): boolean { return !c.fast && !(MANNERS.support.never_paused as readonly string[]).includes(c.topic) && !this.needsOf(c.account).length; }
+  pausedFor(c: SuCase, text: string, at: number, who = c.account): "" | "paused" | "ended" { const s = this.manners.get(who); return s && this.mayPause(c) ? mnMay(s, at, text) : ""; }
+  private heard(c: SuCase, n: number, at: number): void { const m = c.messages[n]!; if (!cvKind(m.text)) return; m.covered = true; this.log(c, c.helper ?? "check", "covered", at); this.remind(c, n, at); }
+  private remind(c: SuCase, n: number, at: number): void {
+    const who = c.messages[n]!.who, s = this.manners.get(who) ?? this.manners.set(who, mnNew()).get(who)!, step = mnStep(s, `${c.id}|${n}`, at, { warnings: MANNERS.support.warnings, pause: MANNERS.support.pause_minutes, may: this.mayPause(c) }); if (!step) return;
+    c.lines.push({ kind: "remind", who: "", to: "", desk: c.desk, at, step, until: s.until }); if (step === "lead" && c.helper && !this.helper(c.helper)?.lead) this.toLead(c.helper, c.id, c.ref, at);
+  }
+  /** A helper or lead says it was not hurtful: open again for everyone, and a reminder that was sent is taken back with an apology. */
+  notHurtful(who: string, id: string, n: number, at: number): SuRes { const c = this.find(id), m = c?.messages[n]; if (!c || !m?.covered || !this.atDesk(who, c)) return { ok: false, why: "not_yours" }; delete m.covered; this.log(c, who, "uncovered", at); const s = this.manners.get(m.who); if (s && mnMistake(s, `${c.id}|${n}`)) c.lines.push({ kind: "remind", who: "", to: "", desk: c.desk, at, step: "sorry" }); return { ok: true, id }; }
+  /** The person says that it was a mistake: the team sees it on the ticket. */
+  saysMistake(account: string): SuRes { const s = this.manners.get(account); if (!s?.hits.length) return { ok: false, why: "step" }; s.asked = true; return { ok: true }; }
   /** Covered messages of the last day at this lead's desk: who may need them. */
   rough(lead: string, at: number): SuCase[] { const l = this.helper(lead); return !l?.lead ? [] : this.cases.filter((c) => c.desk === l.desk && !this.closedTo(lead, c) && c.audit.some((a) => a.what === "covered" && a.at > at - 1440)); }
   private readonly rested = new Map<string, number[]>();

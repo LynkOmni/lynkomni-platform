@@ -29,7 +29,7 @@ export function ticketNeedsHtml(H: LiveSupport, L: SudLook, c: SuCase): string {
 }
 /** What stands in place of a covered message: its cover, and a button that opens it on purpose. */
 export function coveredText(L: SudLook, st: SudState, c: SuCase, n: number): { text: string; noteHtml: string } | null {
-  const k = `${c.id}|${n}`; return st.care.shown.includes(k) ? null : { text: L.t("sud_covered"), noteHtml: `<span class="sud-acts">${eyeWordHtml("btn ghost", `stc:show:${k}`, L.t("sud_uncover"))}</span>` };
+  const k = `${c.id}|${n}`; return st.care.shown.includes(k) ? { text: c.messages[n]!.text, noteHtml: `<span class="sud-acts">${stcBtn(L, `stc:fine:${n}`, "ch_rude_not")}</span>` } : { text: L.t("sud_covered"), noteHtml: `<span class="sud-acts">${eyeWordHtml("btn ghost", `stc:show:${k}`, L.t("sud_uncover"))}</span>` };
 }
 /** Under the conversation: cover the person's last message. */
 export function coverHtml(L: SudLook, c: SuCase): string { const m = [...c.messages].reverse().find((x) => x.from === "person"); return m && !m.covered ? stcBtn(L, "stc:cover", "sud_cover") : ""; }
@@ -72,6 +72,7 @@ export function supportTeamAct(H: LiveSupport, st: SudState, t: SudLook["t"], ac
   if (what === "show") { C.shown.push(a); return true; }
   if (!st.online) { st.msg = { level: "error", text: t("offline"), how: t("fd_go_online") }; return true; }
   if (["trial", "use", "run"].includes(what) && !stcMe(H, st)?.lead) return true;
+  if (what === "fine") { H.notHurtful(st.me, st.open, Number(a), st.now); return true; }
   if (what === "cover") { const c = H.find(st.open); if (c) { const n = c.messages.map((m) => m.from).lastIndexOf("person"); H.cover(st.me, c.id, n, st.now); } }
   else if (what === "rest") H.rest(st.me, st.now); else if (what === "ready") H.ready(st.me);
   else if (what === "sample") { if (H.sample(st.me, stcSkill(C.issue), scBlank).why === "none") st.msg = { level: "info", text: t("sud_pr_none") }; }

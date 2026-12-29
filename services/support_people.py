@@ -4,7 +4,7 @@ is on a ticket only after both said yes, never on a personal, safety or security
 covered message stays in the ticket and the lead is told; a rest ends by itself. The audit holds who and what, never a need, a name that
 was invited, or anyone's words."""
 import calendar, json, re, time
-from core import support_route
+from core import chat_cover, support_route
 
 R = support_route.R
 FAST = set(support_route.REG["fast_topics"])
@@ -26,6 +26,8 @@ class SupportPeople:
         create table if not exists support_mates(conv text, who text, kind text, yes int, primary key(conv, who));
         create table if not exists support_practice(id integer primary key autoincrement, agent text, skill text, conv text, text text, answer text default '', state text default 'open');
         create table if not exists support_covered(conv text, message text, agent text, at real, primary key(conv, message));
+        create table if not exists support_manners(who text primary key, state text);
+        create table if not exists support_told(n integer primary key autoincrement, conv text, message text, step text, until int, at int);
         create table if not exists support_talks(conv text primary key, agent text, at integer);
         create table if not exists support_rests(agent text, at real, until real);
         create table if not exists support_issue(conv text primary key, issue text);
@@ -176,6 +178,29 @@ class SupportPeople:
         if s.s.get(conv)["owner"] != agent: raise PermissionError("only the responsible agent covers a message")
         if s.db.execute("insert or ignore into support_covered values(?,?,?,?)", (conv, message, agent, _now(now))).rowcount: s.s._log(conv, agent, "covered")
         s.db.commit()
+    # the person is reminded politely and the chat is paused for a short time when it goes on (LynkChat's rules, core/chat_cover.py)
+    def _manner(s, who): r = s.db.execute("select state from support_manners where who=?", (who,)).fetchone(); return json.loads(r[0]) if r else chat_cover.new()
+    def _may_pause(s, conv):
+        c = s.s.get(conv); return c["category"] not in FAST and c["category"] not in chat_cover.MN["support"]["never_paused"] and not s.db.execute("select 1 from support_needs where account=? and needs not in ('', '[]')", (c["account"] or c["customer"],)).fetchone()
+    def waits(s, conv, who, text, now=None):
+        """Before a person's message comes in: "" or paused. A cry for help and what cannot wait always come through."""
+        return chat_cover.may_write(s._manner(who), int(_now(now) // 60), text) if s._may_pause(conv) else ""
+    def heard(s, conv, who, message, text, now=None):
+        """A person's message came in: covered when it may hurt, and what they are told, or "". The words are kept nowhere here."""
+        if not chat_cover.cover(text): return ""
+        owner = s.s.get(conv)["owner"]; s.db.execute("insert or ignore into support_covered values(?,?,?,?)", (conv, message, owner or "", _now(now))); s.s._log(conv, owner or "system", "covered")
+        st, at, m = s._manner(who), int(_now(now) // 60), chat_cover.MN["support"]; step = chat_cover.step(st, message, at, m["warnings"], m["pause_minutes"], s._may_pause(conv))
+        if step: s.db.execute("insert or replace into support_manners values(?,?)", (who, json.dumps(st))); s.db.execute("insert into support_told(conv, message, step, until, at) values(?,?,?,?,?)", (conv, message, step, st["until"], at))
+        s.db.commit(); return step
+    def not_hurtful(s, agent, conv, who, message, now=None):
+        """A reminder that was wrong is taken back with an apology."""
+        if s.s.get(conv)["owner"] != agent: raise PermissionError("only the responsible agent")
+        s.db.execute("delete from support_covered where conv=? and message=?", (conv, message)); st = s._manner(who); back = chat_cover.mistake(st, message)
+        if back: s.db.execute("insert or replace into support_manners values(?,?)", (who, json.dumps(st))); s.db.execute("insert into support_told(conv, message, step, until, at) values(?,?,'sorry',0,?)", (conv, message, int(_now(now) // 60)))
+        s.s._log(conv, agent, "uncovered"); s.db.commit(); return back
+    def says_mistake(s, who):
+        st = s._manner(who); st["asked"] = bool(st["hits"]); s.db.execute("insert or replace into support_manners values(?,?)", (who, json.dumps(st))); s.db.commit(); return st["asked"]
+    def told(s, conv): return s.db.execute("select message, step, until, at from support_told where conv=? order by n", (conv,)).fetchall()
     def covered(s, conv): return [r[0] for r in s.db.execute("select message from support_covered where conv=? order by at", (conv,))]
     def rough(s, lead, now=None):
         l = s.s._agent(lead)

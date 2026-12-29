@@ -15,6 +15,7 @@ import { OfflineDesk } from "../src/chatreach.js";
 import { PhoneLines, lineOpen } from "../src/chatlines.js";
 import { laBackAt, laterByDay, laIsBack, laOutcome, laPlanWhy, laTaskWhy } from "../src/chatlater.js";
 import { findChats } from "../src/chatfind.js";
+import { cvKind, cvOwn, mnMay, mnMistake, mnNew, mnStep } from "../src/chatcover.js";
 import { chatStaff, chatFigures } from "../src/chatfigures.js";
 import type { BizCalendar } from "../src/bizcal.js";
 
@@ -100,4 +101,18 @@ test("the figures count, hide small groups and find the slow hours the same", ()
   for (const c of V["staff"] as unknown as Any[]) assert.deepEqual(chatStaff(c.at.map((at: number) => ({ person: "c", at, channel: "chat", lang: "en", waited: 1, promised: 60, answered: true })), c.day, c.an_hour), c.out);
   for (const c of V["find"] as unknown as Any[]) { const rows = c.rows.map(([conv, msg, at, text, who, channel, state]: Any) => ({ conv, msg, at, text, who, channel, state })); assert.deepEqual(findChats(rows, c.ask), c.out); }
   for (const c of V["figures"] as unknown as Any[]) { const rows = c.rows.map(([person, at, channel, lang, waited, promised, answered]: Any) => ({ person, at, channel, lang, waited, promised, answered })); assert.deepEqual(chatFigures(rows, c.since, c.to), c.out); }
+});
+
+test("hurtful messages are covered the same, and a cry for help never is", () => {
+  const all = V["cover"] as unknown as Any[]; assert.ok(all.length > 400 && all.some((c) => c.out === "threat") && all.some((c) => c.out === "abuse"));
+  for (const c of all) { assert.equal(cvKind(c.text, c.own), c.out, c.text); if (/kill myself|end my life/.test(c.text)) assert.equal(c.out, ""); }
+  for (const c of V["cover_own"] as unknown as Any[]) assert.deepEqual(cvOwn(c.in), c.out);
+});
+
+test("reminders, the pause and taking a wrong one back go the same", () => {
+  const kinds = new Set<string>();
+  for (const log of V["manners"] as unknown as Any[][]) { const st = mnNew(); for (const [a, want, until, hits] of log) {
+    const got = a[0] === "step" ? mnStep(st, a[1], a[2], { warnings: a[3], pause: a[4], may: a[5] }) : a[0] === "may" ? mnMay(st, a[1], a[2]) : a[0] === "mistake" ? mnMistake(st, a[1]) : ((st.ended = a[1]), null);
+    assert.deepEqual([got, st.until, st.hits.length], [want, until, hits], JSON.stringify(a)); if (a[0] === "step") kinds.add(got as string); } }
+  assert.deepEqual([...kinds].sort(), ["", "last", "lead", "pause", "polite", "remind"]);
 });

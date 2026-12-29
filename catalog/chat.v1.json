@@ -844,6 +844,13 @@
      "name"
     ]
    },
+   "remind": {"icon": "ui-info", "words": "ch_line_remind", "vars": ["n"]},
+   "last_reminder": {"icon": "ui-info", "words": "ch_line_last_reminder", "vars": ["n"]},
+   "paused": {"icon": "ui-clock", "words": "ch_line_paused", "vars": ["time"]},
+   "polite": {"icon": "ui-info", "words": "ch_line_polite", "vars": []},
+   "lead_takes_over": {"icon": "ui-transfer", "words": "ch_line_lead_takes_over", "vars": []},
+   "reminder_mistake": {"icon": "ui-check", "words": "ch_line_reminder_mistake", "vars": []},
+   "team_ended": {"icon": "ui-signout", "words": "ch_line_team_ended", "vars": []},
    "business_joined": {
     "icon": "ui-user-plus",
     "words": "ch_line_business_joined",

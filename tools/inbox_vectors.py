@@ -40,6 +40,7 @@ def story(seed, steps):
             if o: do(r.choice(["accept", "accept", "decline"]), o["id"], o["offered"]["to"], now)
         elif k < .82: do("set_state", c, r.choice(CC["conversation_states"]), p, now)
         elif k < .86: do("transfer", c, r.choice(["help", "sales", "none"]), p, r.choice(["Please help", " "]), now)
+        elif k < .87: do("to_lead", c, p, r.choice(["Please take it", "Please take it", " "]), now)
         elif k < .9: do("set_status", p, *r.choice([("away", now, "Lunch"), ("away", now, None), ("online", now, None), ("offline", now, None), ("online", now, "Lunch")]))
         elif k < .94: do("assist", c, "The shop opens at 8.", now, r.random() < .7)
         elif k < .96: do("to_people", c, now, r.random() < .5)

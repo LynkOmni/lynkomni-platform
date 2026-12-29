@@ -13,6 +13,7 @@ import secrets
 import time
 
 from core import chat_jobs as J
+from core import chat_cover as V
 from core import chat_figures as F
 from core import chat_find as Q
 from core import chat_later as T
@@ -77,6 +78,10 @@ class ChatWorld:
         create table if not exists cw_closed(business text primary key, at int);
         create table if not exists cw_helper(agent text, day int, n int, primary key(agent, day));
         create table if not exists cw_app_stop(business text, app text, why text, at int, primary key(business, app));
+        create table if not exists cw_cover(business text primary key, words text, auto int default 1, warnings int default 2, pause int default 15);
+        create table if not exists cw_manner(business text, who text, state text, conv text, primary key(business, who));
+        create table if not exists cw_told(n integer primary key autoincrement, business text, conv text, ref text, step text, minutes int, until int, at int);
+        create table if not exists cw_uncover(business text, person text, primary key(business, person));
         create table if not exists cw_pin(n integer primary key autoincrement, business text, conv text, ref text, by_whom text, at int, unique(business, ref));
         create table if not exists cw_later(id text primary key, business text, conv text, by_whom text, words text, due int, customer int, answers int, state text default 'waiting', why text);
         create table if not exists cw_aside(business text, conv text, by_whom text, until int, customer int, primary key(business, conv));
@@ -126,14 +131,16 @@ class ChatWorld:
         business, conv, link, lang = g; key = f"{guest}|{ref}"
         if s._one("select 1 from cw_msg where business=? and ref=?", business, key): return {"ok": True, "conv": conv, "again": True}
         if s._one("select count(*) from cw_write where guest=? and at>?", guest, at - 1)[0] >= W.REACH["guest_writes_per_minute"]: return {"ok": False, "why": "slow_down"}
+        wait = V.may_write(s._manner(business, guest), at, text)
+        if wait: return {"ok": False, "why": wait, "until": s._manner(business, guest)["until"]}
         new = conv is None; conv = conv or uuid7()
         with s.db:
             s.db.execute("delete from cw_write where guest=? and at<=?", (guest, at - 1))
             s.db.execute("insert into cw_write values(?,?)", (guest, at))
             s.db.execute("update cw_guest set conv=?, last=? where guest=?", (conv, at, guest))
-        s._keep(business, conv, key, guest, True, text, at)
+        s._keep(business, conv, key, guest, True, text, at); told = s._heard(business, conv, guest, key, text, at)
         if new: s.p.cloud.fact(business, "GuestChatOpened", {"conversation_id": conv, "link": link, "language": lang})
-        return {"ok": True, "conv": conv, **({"use": s.conversation(business, at)} if new else {})}
+        return {"ok": True, "conv": conv, **({"told": told} if told else {}), **({"use": s.conversation(business, at)} if new else {})}
 
     def leave_contact(s, guest, ref):
         """Only the vault's reference, never the address or the number."""
@@ -231,7 +238,7 @@ class ChatWorld:
         """A person asked for the chat to be deleted: the words go for good, the counts stay."""
         if not s._one("select 1 from cw_msg where business=? and conv=?", business, conv): return {"ok": False, "why": "conversation"}
         n = s.p.vault.delete_subject(conv)
-        with s.db: s.db.execute("delete from cw_held where business=? and conv=?", (business, conv)); [s.db.execute(f"delete from {x} where business=? and conv=?", (business, conv)) for x in ("cw_later", "cw_aside", "cw_task", "cw_pin")]; s.db.execute("update cw_guest set contact=null where conv=?", (conv,))
+        with s.db: s.db.execute("delete from cw_held where business=? and conv=?", (business, conv)); [s.db.execute(f"delete from {x} where business=? and conv=?", (business, conv)) for x in ("cw_later", "cw_aside", "cw_task", "cw_pin", "cw_manner", "cw_told")]; s.db.execute("update cw_guest set contact=null where conv=?", (conv,))
         return {"ok": True, "words": n}
 
     # ---- the phone lines (37) --------------------------------------------------------------------------------------------------------
@@ -403,6 +410,99 @@ class ChatWorld:
         if len(s.pins(business, conv, person)) >= W.RULES["team"]["pins_max"]: return {"ok": False, "why": "pins"}
         with s.db: s.db.execute("insert into cw_pin(business, conv, ref, by_whom, at) values(?,?,?,?,?)", (business, conv, ref, person, at))
         return {"ok": True}
+
+    # ---- hurtful messages, covered for the team ----------------------------------------------------------------------------------------
+    def cover_words(s, business, role, words=None):
+        """The business's own words to cover, beside LynkOmni's own list. Only an owner or a manager changes them."""
+        if role not in ("owner", "manager"): return {"ok": False, "why": "role"}
+        if words is not None:
+            r = V.own_words(words)
+            if r["why"]: return {"ok": False, "why": r["why"]}
+            with s.db: s.db.execute("insert into cw_cover(business, words) values(?,?) on conflict(business) do update set words=excluded.words", (business, json.dumps(r["words"], ensure_ascii=False)))
+        return {"ok": True, "words": s._cover_words(business)}
+
+    def _cover_words(s, business): r = s._one("select words from cw_cover where business=?", business); return json.loads(r[0]) if r and r[0] else []
+
+    # the customer is reminded politely, told what comes next, and paused for a short time when it goes on (core/chat_cover.py step)
+    def manners(s, business, role, auto=None, warnings=None, pause=None):
+        """Whether customers are reminded by itself, how many times before a pause, and how long a pause is."""
+        if role not in ("owner", "manager"): return {"ok": False, "why": "role"}
+        now = s._mn_rule(business); auto, warnings, pause = (now[0] if auto is None else bool(auto)), warnings or now[1], pause or now[2]
+        if warnings not in V.MN["warnings"] or pause not in V.MN["pause_minutes"]: return {"ok": False, "why": "choice"}
+        with s.db: s.db.execute("insert into cw_cover(business, auto, warnings, pause) values(?,?,?,?) on conflict(business) do update set auto=excluded.auto, warnings=excluded.warnings, pause=excluded.pause", (business, int(auto), warnings, pause))
+        return {"ok": True, "auto": auto, "warnings": warnings, "pause": pause}
+
+    def _mn_rule(s, business): r = s._one("select auto, warnings, pause from cw_cover where business=?", business); return (bool(r[0]), r[1], r[2]) if r else (True, V.MN["warnings"][0], V.MN["pause_minutes"][0])
+    def _manner(s, business, who): r = s._one("select state from cw_manner where business=? and who=?", business, who); return json.loads(r[0]) if r else V.new()
+    def _keep_manner(s, business, who, conv, st):
+        with s.db: s.db.execute("insert or replace into cw_manner values(?,?,?,?)", (business, who, json.dumps(st), conv))
+    def _tell(s, business, conv, ref, step, minutes, until, at):
+        with s.db: s.db.execute("insert into cw_told(business, conv, ref, step, minutes, until, at) values(?,?,?,?,?,?,?)", (business, conv, ref, step, minutes, until, at))
+        return {"step": step, "minutes": minutes, "until": until}
+
+    def _heard(s, business, conv, who, ref, text, at, by_hand=False):
+        auto, warnings, pause = s._mn_rule(business)
+        if V.cry(text) or not (by_hand or (auto and V.cover(text, s._cover_words(business)))): return None
+        st = s._manner(business, who); step = V.step(st, ref, at, warnings, pause)
+        if not step: return None
+        s._keep_manner(business, who, conv, st); return s._tell(business, conv, ref, step, pause, st["until"], at)
+
+    def told(s, business, conv):
+        """The reminders in this chat, for both sides: which message, which step, how long. The words are each reader's own (chat register, identity lines)."""
+        return [{"msg": r, "step": p, "minutes": m, "until": u, "at": a} for r, p, m, u, a in s.db.execute("select ref, step, minutes, until, at from cw_told where business=? and conv=? order by n", (business, conv))]
+
+    def _customer(s, business, conv, ref=None):
+        return s._one("select by_whom, ref, words from cw_msg where business=? and conv=? and customer=1 and (? is null or ref=?) order by n desc limit 1", business, conv, ref, ref)
+
+    def remind(s, business, conv, ref, person, at):
+        """By hand, for words the check did not know."""
+        m = s._customer(business, conv, ref)
+        if not s.is_staff(business, person) or not m: return {"ok": False, "why": "role" if m else "conversation"}
+        told = s._heard(business, conv, m[0], ref, s.p.vault.get(m[2]) or "", at, True); return {"ok": bool(told), **({"told": told} if told else {"why": "nothing_new"})}
+
+    def not_hurtful(s, business, conv, ref, person, at):
+        """A reminder that was wrong is taken back with an apology, and the chat is open again."""
+        m = s._customer(business, conv, ref)
+        if not s.is_staff(business, person) or not m: return {"ok": False, "why": "role" if m else "conversation"}
+        st = s._manner(business, m[0]); back = V.mistake(st, ref)
+        if back: s._keep_manner(business, m[0], conv, st); s._tell(business, conv, ref, "sorry", 0, 0, at)
+        return {"ok": True, "taken_back": back}
+
+    def says_mistake(s, guest):
+        """The customer's own button: a person of the team looks."""
+        g = s._one("select business, conv from cw_guest where guest=?", guest); st = s._manner(g[0], guest) if g else None
+        if not st or not (st["hits"] or st["ended"]): return {"ok": False, "why": "nothing"}
+        st["asked"] = True; s._keep_manner(g[0], guest, g[1], st); return {"ok": True}
+
+    def end_chats(s, business, role, conv, on, at):
+        """Only an owner or a manager ends the chats with a customer, or opens them again. Orders, payments and refunds are not touched."""
+        m = s._customer(business, conv)
+        if role not in ("owner", "manager") or not m: return {"ok": False, "why": "role" if m else "conversation"}
+        st = s._manner(business, m[0]); st["ended"], st["asked"] = bool(on), False
+        if on: s._tell(business, conv, m[1], "ended", 0, 0, at)
+        else: st["hits"], st["until"] = [], 0
+        s._keep_manner(business, m[0], conv, st); return {"ok": True}
+
+    def to_look_at(s, business, role, at):
+        """Chats a person should look at: the customer says it was a mistake, the chat is paused, or a person ended it."""
+        if role not in ("owner", "manager"): return []
+        out = []
+        for conv, t in s.db.execute("select conv, state from cw_manner where business=? order by conv", (business,)):
+            st = json.loads(t); why = "says" if st["asked"] else "ended" if st["ended"] else "paused" if at < st["until"] else ""
+            if why: out.append({"conv": conv, "why": why})
+        return out
+
+    def cover_for_me(s, business, person, on):
+        """Each person's own choice, on every device."""
+        if not s.is_staff(business, person): return {"ok": False, "why": "role"}
+        with s.db: s.db.execute("delete from cw_uncover where business=? and person=?" if on else "insert or ignore into cw_uncover values(?,?)", (business, person))
+        return {"ok": True}
+
+    def covered(s, business, person, conv):
+        """The customer's messages this person sees covered, with the kind. Worked out when asked; kept nowhere and told to nobody."""
+        if not s.is_staff(business, person) or s._one("select 1 from cw_uncover where business=? and person=?", business, person): return {}
+        own = s._cover_words(business)
+        return {r: k for r, k in ((r, V.cover(s.p.vault.get(w) or "", own)) for r, w in s.db.execute("select ref, words from cw_msg where business=? and conv=? and customer=1 order by n", (business, conv)).fetchall()) if k}
 
     def unpin(s, business, conv, ref, person):
         if not s.is_staff(business, person): return {"ok": False, "why": "role"}

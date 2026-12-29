@@ -2,6 +2,7 @@
  *  a person is one tap away; the promise is shown before anything is written; a request opens in place with its conversation; a helper
  *  sees something only after the person's own yes. Everything comes from the working engine (ts/src/supportlive.ts) and is drawn by the
  *  shared view (ts/src/supportview.ts); the page holds no rule of its own. The helper's side is played by sample helpers. */
+import { cvKind } from "../../../ts/src/chatcover.js";
 import { anyDeviceHtml } from "../../../ts/src/devicenote.js";
 import type { UserState } from "../../../ts/src/pos.js";
 import { layoutFor } from "../../../ts/src/interfaces.js";
@@ -87,10 +88,12 @@ function later(run: () => void): void { NEXT = { run, ticks: 5 }; }
 const goOn = (id: string): void => { const P = V.steps[id]; if (P?.state === "running" && P.step) { P.did(P.step.id, "sample"); if (P.state === "running") later(() => goOn(id)); } };
 function follow(id: string): void { const c = H.find(id); if (!c || !S.online) return; if (V.steps[id]?.state === "running") { later(() => goOn(id)); return; } if (V.steps[id] && c.step === "assistant") return; if (c.step === "assistant") later(() => assistAnswers(id)); else if (c.step === "waiting") later(() => helperJoins(id)); }
 
-function send(text: string, confirmed = false): void {
+function send(text: string, confirmed = false, sure = false): void {
   const r = prepareSend(CHAT, t, text); if (r.text === "" || V.open === "") return;
   if (r.found.length && !confirmed) { V.warn = r.found; draw(); return; }
-  const w = H.write(V.open, r.text, V.now, V.who.account); if (w.ok && w.id) V.open = w.id; if (!S.online) V.queued += 1; V.draft = ""; V.warn = []; draw();
+  if (!sure && cvKind(r.text)) { V.warn = []; V.rude = true; draw(); return; }                                     // asked once, on their own device, before anything is sent
+  V.rude = false; const w = H.write(V.open, r.text, V.now, V.who.account); if (!w.ok) { draw(); return; }          // paused: the words stay in the box
+  if (w.ok && w.id) V.open = w.id; if (!S.online) V.queued += 1; V.draft = ""; V.warn = []; draw();
 }
 function act(a: string): void {
   const [area = "", what = "", id = ""] = a.split(":");
@@ -98,7 +101,9 @@ function act(a: string): void {
     if (what === "person") { if (supportAct(H, V, `sup:person:${V.open}`)) { follow(V.open); draw(); } return; }
     if (what === "send") { send(V.draft); return; }
     if (what === "sendmasked") { send(V.draft, true); return; }
-    if (what === "edit") { V.warn = []; draw(); document.getElementById("chIn")?.focus(); return; }
+    if (what === "sendany") { send(V.draft, true, true); return; }
+    if (what === "mistake") { H.saysMistake(V.who.account); draw(); return; }
+    if (what === "edit") { V.warn = []; V.rude = false; draw(); document.getElementById("chIn")?.focus(); return; }
     if (what === "attach") { send(t("sup_x_photo")); return; }
     if (what === "details") { V.details = V.details === id ? "" : id; draw(); return; }
     if (what === "closedetails") { V.details = ""; draw(); return; }
