@@ -35,3 +35,4 @@
 .cv-grid[data-row="1"] { grid-template-columns: minmax(0, 1fr); } .cv-grid[data-row="2"] { grid-template-columns: repeat(auto-fill, minmax(max(120px, calc((100% - 10px) / 2)), 1fr)); } .cv-grid[data-row="3"] { grid-template-columns: repeat(auto-fill, minmax(max(120px, calc((100% - 21px) / 3)), 1fr)); } .cv-grid[data-row="4"] { grid-template-columns: repeat(auto-fill, minmax(max(120px, calc((100% - 31px) / 4)), 1fr)); }
 .cv-under { display: grid; gap: 8px; margin-block: 8px; } .cv-under p { margin: 0; }
 .row .acts.cv-order { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
+.card .cv-them p.sub.sub { color: var(--text-primary); }
