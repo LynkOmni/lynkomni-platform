@@ -8,7 +8,7 @@ import { htmlWords } from "./mime.js"; import { Joints, JOINT_STEP, type Taken }
 import { codeIn } from "./code.js";
 import { Contacts, type Hint } from "./contacts.js";
 import { Papers, type Paper, type Sender } from "./papers.js";
-import { Asks, type Standing, type Track } from "./ask.js"; import { Locks, type LockWish } from "./lock.js"; import { Polls, pollReady, type PollAsked, type PollSeen, type PollWish } from "./poll.js";
+import { Asks, type Standing, type Track } from "./ask.js"; import { Locks, type LockWish } from "./lock.js"; import { outsideOf, SealBook, type ProofSeen, type SentFacts } from "./sealed.js"; import { Polls, pollReady, type PollAsked, type PollSeen, type PollWish } from "./poll.js";
 import { dueAfter, NO_CLOCK, Rota, type Clock, type Kept, type Waiter } from "./rota.js"; import { Talk, type Given, type Side, type TaskState } from "./talk.js";
 import { comesFirst, tabOf, TABS, type Tab } from "./sort.js";
 import type { Card, Contact, Group, Loose } from "./book.js";
@@ -41,7 +41,7 @@ export interface Arrival {
   /** Addresses of people here who have the name the sender uses. */ namesakes?: string[]; /** An alert of another service that the company sends to this mailbox. */ turn?: Turn; /** It belongs to somebody under Attack mode. */ tight?: boolean; /** And the sender is a colleague. */ home?: boolean; /** A help mailbox: its help desk gives each email from a person a ticket number. */ desk?: boolean; /** The plan looks for promises in emails. */ vows?: boolean; /** A message of the company that has to be read: nothing keeps it out of the inbox. */ must?: string; /** It asks to look at an email before it leaves, or brings one back: the same. */ check?: string; answered: boolean; bill: boolean; mine: string[]; now: number;    // an automatic answer was given already; it is a bill; the addresses of this mailbox
 }
 export interface Delivered { fresh: boolean; place: Place; id: string; jobs: number }
-export type JobKind = "climb" | "answer" | "mark" | "alert" | "drop" | "post" | "files" | "ticket" | "learn" | "read" | "mass" | "invite" | "ring" | "day" | "small" | "must" | "must_mine" | "must_again" | "lock_code" | "stops" | "unopened" | "bring" | "unbring" | "trust" | "past" | "with" | "back" | "poll_over" | "poll_again" | "check_again" | "check_back" | "booked";
+export type JobKind = "seal" | "climb" | "answer" | "mark" | "alert" | "drop" | "post" | "files" | "ticket" | "learn" | "read" | "mass" | "invite" | "ring" | "day" | "small" | "must" | "must_mine" | "must_again" | "lock_code" | "stops" | "unopened" | "bring" | "unbring" | "trust" | "past" | "with" | "back" | "poll_over" | "poll_again" | "check_again" | "check_back" | "booked";
 /** Who changes the calendar, and what the invited read in their own words. */
 export interface CalHow { me: Person; mine: string[]; who: string; now: number; free?: string[]; limits?: SendLimits; /** Nobody is told. */ quiet?: boolean; note?: string; say?: Partial<Record<Method, { subject: string; text: string }>> }
 export interface Job { n: number; key: string; kind: JobKind; data: Record<string, unknown>; tries: number }
@@ -133,8 +133,8 @@ const ruled = (k: Keep): { sql: string; v: Value[] } => {
 };
 
 export class Mailbox {
-  private asks: Asks; private moves: Moves; private past: Past; private joint: Joints; private folk: Contacts; private papers: Papers; private talk: Talk; private pays: Pays; private many: Masses; private dates: Diary; private todo: Todo; private vow: Vows; private rota: Rota; private aids: Aids; private locks: Locks; private polls: Polls; private books: Books;
-  constructor(private s: Sql, readonly id: string) { shape(s, "mailbox", SHAPE); this.moves = new Moves(s); this.past = new Past(s); this.joint = new Joints(s); this.folk = new Contacts(s); this.papers = new Papers(s); this.talk = new Talk(s); this.pays = new Pays(s); this.many = new Masses(s); this.dates = new Diary(s); this.todo = new Todo(s); this.asks = new Asks(s); this.locks = new Locks(s); this.polls = new Polls(s); this.books = new Books(s); this.vow = new Vows(s); this.aids = new Aids(s); this.rota = new Rota(s, () => this.zone(), () => this.get("clock", null as Clock | null), (c) => this.set("clock", c)); }
+  private asks: Asks; private moves: Moves; private past: Past; private joint: Joints; private folk: Contacts; private papers: Papers; private talk: Talk; private pays: Pays; private many: Masses; private dates: Diary; private todo: Todo; private vow: Vows; private rota: Rota; private aids: Aids; private locks: Locks; private polls: Polls; private seals: SealBook; private books: Books;
+  constructor(private s: Sql, readonly id: string) { shape(s, "mailbox", SHAPE); this.moves = new Moves(s); this.past = new Past(s); this.joint = new Joints(s); this.folk = new Contacts(s); this.papers = new Papers(s); this.talk = new Talk(s); this.pays = new Pays(s); this.many = new Masses(s); this.dates = new Diary(s); this.todo = new Todo(s); this.asks = new Asks(s); this.locks = new Locks(s); this.polls = new Polls(s); this.seals = new SealBook(s); this.books = new Books(s); this.vow = new Vows(s); this.aids = new Aids(s); this.rota = new Rota(s, () => this.zone(), () => this.get("clock", null as Clock | null), (c) => this.set("clock", c)); }
 
   // ---- the address book -------------------------------------------------------------------------------------------------------------
   contacts(o: { q?: string; group?: string; next?: string; limit?: number } = {}): { rows: Contact[]; next: string; count: number } { return this.folk.list(o); }
@@ -263,6 +263,13 @@ export class Mailbox {
   pollMake(letter: string, w: PollWish, x: { sender: Person; subject: string; people: { address: string; name: string; inside: boolean }[] }, now: number): PollAsked { return this.s.tx(() => { const p = this.polls.make(letter, w, x, now); this.job("poll_over", `poll:${p.id}`, { poll: p.id }, p.ends); return p; }); }
   pollSent(letter: string, family: string): void { this.polls.sent(letter, family); }
   pollSee(id: string, addresses: string[], own: boolean, now: number): PollSeen | null { return this.polls.see(id, addresses, own, now); }
+  /** The sending of an email is written into the sealed record; at the end of the day the newest seal goes to the company's record of actions. */
+  sealSent(family: string, f: SentFacts, now: number): void { this.s.tx(() => { this.seals.sent(family, f, now); const day = Math.floor(now / DAY); this.job("seal", `seal:${day}`, {}, (day + 1) * DAY); }); }
+  sealCheck(known: { n: number; seal: string }[]): { n: number; seal: string; wrong: number } { const e = this.seals.end(); return { ...e, wrong: this.seals.whole(known, (known.at(-1)?.n ?? 0) + 1).wrong }; }
+  proofOf(family: string, known: { n: number; seal: string }[], now: number): { proof: ReturnType<SealBook["of"]>; link: { id: string; ends: number } | null } { return { proof: this.seals.of(family, known), link: this.seals.link(family, now) }; }
+  proofLink(family: string, now: number): { id: string; ends: number } { need(this.seals.has(family), "proof_none"); return this.seals.open(family, now); }
+  proofShut(family: string): void { this.seals.shut(family); }
+  proofBehind(link: string, known: { n: number; seal: string }[], now: number): ProofSeen { const f = this.seals.behind(link, now), p = f ? this.seals.of(f, known) : null; need(p, "link_unknown"); return outsideOf(p!); }
   pollBehind(link: string, now: number): ReturnType<Polls["behind"]> { return this.polls.behind(link, now); }
   pollFamily(id: string): string { return this.polls.familyOf(id); }
   pollLetter(id: string, address: string): ReturnType<Polls["letterTo"]> { return this.polls.letterTo(id, address); }
@@ -929,7 +936,7 @@ export class Mailbox {
   }
   private trip(family: string, t: Trip, now: number): boolean {
     const old = one<{ state: string }>(this.s, "SELECT state FROM trips WHERE family = ? AND address = ?", family, t.address); if (old && (old.state === "there" && t.state !== "refused" || old.state === "refused" || t.state === "going" && old.state !== "going")) return false;
-    this.s.run("INSERT INTO trips (family, address, hidden, state, code, words, at, line) VALUES (?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT (family, address) DO UPDATE SET state = excluded.state, code = excluded.code, words = excluded.words, at = excluded.at, line = coalesce(excluded.line, line)", family, t.address, t.hidden ? 1 : 0, t.state, t.code ?? 0, (t.words ?? "").slice(0, 500), now, t.locked === undefined ? null : t.locked ? 1 : 0); return old?.state !== t.state;
+    this.s.run("INSERT INTO trips (family, address, hidden, state, code, words, at, line) VALUES (?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT (family, address) DO UPDATE SET state = excluded.state, code = excluded.code, words = excluded.words, at = excluded.at, line = coalesce(excluded.line, line)", family, t.address, t.hidden ? 1 : 0, t.state, t.code ?? 0, (t.words ?? "").slice(0, 500), now, t.locked === undefined ? null : t.locked ? 1 : 0); const fresh = old?.state !== t.state; if (fresh && t.state !== "going") this.seals.step(family, { address: t.address, what: t.state, code: t.code ?? 0, words: (t.words ?? "").slice(0, 500), ...(t.locked === undefined ? {} : { line: t.locked }) }, now); return fresh;
   }
   /** The questions to ask before this draft goes. The words for "attached" come from the app, in the reader's languages. */
   ask(id: string, x: { ours: string[]; fileWords?: string[] }): Question[] {
@@ -970,6 +977,7 @@ export class Mailbox {
   /** A small answer from outside or from a colleague. Only from a proven sender, and only for an email that is here; anything else stays an ordinary email. */
   private took(x: Small, p: Parcel, now: number): boolean {
     if (p.proof.dmarc !== "pass") return false; const m = one<{ id: string; mine: number }>(this.s, "SELECT m.id, m.mine FROM mids x JOIN messages m ON m.thread = x.thread WHERE x.mid = ? AND json_extract(m.info, '$.mid') = ? LIMIT 1", x.mid, x.mid); if (!m) return false; const from = plain(p.from.address);
+    if (x.kind === "seen" && m.mine === 1) for (const r of this.s.all<{ address: string }>("SELECT address FROM trips WHERE family = ? AND address IN (?, ?) AND seen = 0", m.id, x.who, from)) this.seals.step(m.id, { address: r.address, what: "seen", code: 0, words: "" }, now);
     if (x.kind === "seen") return m.mine === 1 && (this.s.run("UPDATE trips SET seen = ? WHERE family = ? AND address IN (?, ?) AND seen = 0", now, m.id, x.who, from) > 0 || one(this.s, "SELECT 1 FROM trips WHERE family = ? AND address IN (?, ?)", m.id, x.who, from) !== undefined);
     this.nod(m.id, from, p.from.name, x.emoji, now); return true;
   }
@@ -1012,7 +1020,7 @@ export class Mailbox {
   }
   /** Whether an email was taken back by its sender, for whoever still holds an alert of it. */
   wasTaken(id: string): { name: string; at: number } | null { return one<{ name: string; at: number }>(this.s, "SELECT CASE WHEN name = '' THEN address ELSE name END name, at FROM taken WHERE id = ?", id) ?? null; }
-  cameBack(id: string, addresses: string[], now: number): void { for (const a of addresses) this.s.run("UPDATE trips SET back = ? WHERE family = ? AND address = ?", now, id, a); }
+  cameBack(id: string, addresses: string[], now: number): void { for (const a of addresses) if (this.s.run("UPDATE trips SET back = ? WHERE family = ? AND address = ?", now, id, a)) this.seals.step(id, { address: a, what: "back", code: 0, words: "" }, now); }
 
   /** The last emails between this mailbox and one address, both ways. Never a subject or a word of them: this is for the person who runs the mail. */
   follow(other: string, limit = 20): Way[] {

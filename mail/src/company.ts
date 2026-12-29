@@ -379,6 +379,7 @@ export class Company {
   note(d: Doneness, now: number): number { return this.deeds.note(d, now); }
   record(o: DeedAsk): { rows: Deed[]; next: number } { return this.deeds.list(o, this.nameOf); }
   recordWhole(): ReturnType<Deeds["whole"]> { return this.deeds.whole(); }
+  sealsOf(mailbox: string): { n: number; seal: string }[] { return this.deeds.sealsOf(mailbox); }
   setOnward(url: string, secret: string): void { this.deeds.setOnward(url, secret); }
   onward(): Onward { return this.deeds.onward(); }
   toHand(now: number): ReturnType<Deeds["toHand"]> { return this.deeds.toHand(now, this.nameOf); }

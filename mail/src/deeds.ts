@@ -40,6 +40,8 @@ export class Deeds {
     const rows = this.s.all<Line>(`SELECT * FROM deeds WHERE ${w.join(" AND ")} ORDER BY n DESC LIMIT ?`, ...v, most + 1), more = rows.length > most; if (more) rows.pop();
     return { rows: rows.map((r) => ({ n: r.n, at: r.at, who: r.who, name: r.who ? names(r.who) : "", what: r.what, about: JSON.parse(r.about) as Record<string, string>, device: r.device, seal: r.seal })), next: more ? rows.at(-1)!.n : 0 };
   }
+  /** The seals another record of this mailbox left here, by their number: whoever changes that one has to change this one too. */
+  sealsOf(mailbox: string): { n: number; seal: string }[] { return this.s.all<{ about: string }>("SELECT about FROM deeds WHERE what = 'proof.sealed' AND json_extract(about, '$.mailbox') = ? ORDER BY n", mailbox).map((r) => { const a = JSON.parse(r.about) as { number: string; code: string }; return { n: Number(a.number), seal: a.code }; }); }
   /** Goes through every line and its seal. `wrong` is the first line that doesn't fit, 0 when all of them do. */
   whole(): { count: number; first: number; last: number; wrong: number; seal: string } {
     const e = this.end(); let count = 0, first = 0, last = 0, seal: string | null = null, at = 0, wrong = 0;

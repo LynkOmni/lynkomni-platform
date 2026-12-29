@@ -21,7 +21,7 @@ import { judge, looksLikeBill } from "./guard.js";
 import { buildMail } from "./build.js";
 import { domainOf, plain, type Person } from "./address.js";
 import { REACTION, seenPart, whoGets } from "./small.js"; import { keyLine } from "./keyline.js"; import { hex, randomName, sha256Hex, utf8 } from "./bytes.js"; import { codeMail, lockMail } from "./lock.js"; import { tradeStops, type StopHouse } from "./stops.js";
-import { markHeads, markOn, markStays, type Marked, type Secrecy } from "./secrecy.js"; import { kindsOf, leakLook, type LeakSeen } from "./leaks.js"; import { CHECK_AGAIN, checkBackMail, checkMail } from "./check.js"; import { MUST_AGAIN } from "./must.js"; import { doingsOf, flowFor, type FlowDo } from "./house.js";
+import { printOf } from "./sealed.js"; import { markHeads, markOn, markStays, type Marked, type Secrecy } from "./secrecy.js"; import { kindsOf, leakLook, type LeakSeen } from "./leaks.js"; import { CHECK_AGAIN, checkBackMail, checkMail } from "./check.js"; import { MUST_AGAIN } from "./must.js"; import { doingsOf, flowFor, type FlowDo } from "./house.js";
 
 /** The same thing, somewhere else: on Cloudflare every mailbox and company is a small machine of its own, so each call is a message. */
 export type Far<T> = { [K in keyof T as T[K] extends (...a: never[]) => unknown ? K : never]: T[K] extends (...a: infer A) => infer R ? (...a: A) => Promise<Awaited<R>> : never };
@@ -176,6 +176,7 @@ export class PostRoom {
   private async one(c: string, me: MailboxInfo, j: Job, now: number): Promise<{ family: string; mailbox: string }[]> {
     const d = j.data, box = this.w.mailbox(c, me.id), co = this.w.company(c), k = this.w.keeper(c, me.branch), family = String(d["family"] ?? "");
     switch (j.kind) {
+      case "seal": { const e = await box.sealCheck(await co.sealsOf(me.id)); await co.note({ who: "", what: e.wrong ? "proof.wrong" : "proof.sealed", about: { mailbox: me.id, number: String(e.wrong || e.n), ...(e.wrong ? {} : { code: e.seal }) }, device: "" }, now); return []; }
       case "mark": await this.w.mailbox(c, String(d["to"])).takeMark(d["mark"] as Mark, me.id, now); await this.w.wake(c, String(d["to"])); return [];
       case "alert": await this.w.alert(c, me.id, family, d["vip"] === true, ...(Array.isArray(d["people"]) ? [{ people: d["people"] as string[], key: j.key, ...(d["fresh"] ? { fresh: true } : {}) }] as const : [])); return [];
       case "invite": { const m = await box.message(family), raw = m ? await k.read(m.raw) : null, f = raw ? inviteIn(raw, await box.calHome("", now)) : null; if (f) { await box.calTake(family, f, [me.address, ...await co.addressesOf(me.id)], now); await this.w.wake(c, me.id); } return []; }
@@ -304,6 +305,7 @@ export class PostRoom {
         if (asked) for (const p of asked.links) { if (stop) break; const mail = build(p.link); if ((await this.w.registry().companyOf(p.address)) === null) await this.w.send(c, { key: `post:${parcel.family}:${p.link.slice(0, 12)}`, mailbox: me.id, from, to: [p.address], raw: mail }); else if (here.includes(p.address)) { const r = await this.receive({ from, to: [p.address], raw: mail, proof, at: now }); if (!r.ok) throw new MailError(r.why, r.text); } }
         else if (far.length) await this.w.send(c, { key: `post:${parcel.family}`, mailbox: me.id, from, to: far, raw: go });
         if (!stop) for (const d of then) if (d.do === "copy" && !here.includes(d.to)) await this.receive({ from, to: [d.to], raw, proof, at: now });
+        if (!stop && (!this.w.has || await this.w.has(c, "proof_of_sending"))) { const m = readMail(raw); await box.sealSent(parcel.family, { mid: m.mid, from: { name: m.from[0]?.name ?? "", address: from }, subject: m.subject, to: w.to, cc: w.cc, hidden: addressesIn(w).filter((a) => !seen.has(a)).map((address) => ({ name: "", address })), print: await printOf(m), files: files.filter((f) => !f.cid).map((f) => ({ name: f.name, size: f.bytes.length })), ...(w.lock ? { apart: "lock" as const } : asked?.links.length ? { apart: "poll" as const } : {}) }, now); }
         await box.leftNow(l.id, parcel.family, [], now, l.who, notice); await box.news(parcel.family, trips, now); return [];
       }
       case "unopened": {                                                // nobody opened it in time: the next ones on the ladder are called
