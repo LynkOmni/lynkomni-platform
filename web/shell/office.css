@@ -326,3 +326,5 @@ td > :not(br) + .acl-acts { margin-block-start: 8px; }
 :where(ul.rows) { list-style: none; margin: 0; padding: 0; }
 :where(ul.rows > li) { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; justify-content: space-between; padding-block: 10px; border-bottom: 1px solid var(--border-subtle); }
 .bo-needs { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0 16px; }
+/* A photo a tenant added to their report. */
+.prp-shot { max-inline-size: 320px; margin-block: 8px; }

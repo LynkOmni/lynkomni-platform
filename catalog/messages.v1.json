@@ -2220,6 +2220,29 @@
    "note": "LynkProperty: rent is due soon; paying opens LynkCart and is never taken automatically"
   },
   {
+   "id": "rent_standing",
+   "area": "home",
+   "trigger": "RentStandingTold",
+   "audience": "tenant",
+   "basis": "transaction",
+   "priority": "normal",
+   "channels": [
+    "bell",
+    "push",
+    "email",
+    "text"
+   ],
+   "sender": "notifications@notify.lynkomni.com",
+   "group": "update",
+   "can_turn_off": true,
+   "lock_screen": "neutral",
+   "actions": [
+    "open"
+   ],
+   "build_section": "9B",
+   "note": "LynkProperty: rent will be paid by itself in a few days, or nothing is taken because it is above the most the tenant set"
+  },
+  {
    "id": "repair_update",
    "area": "home",
    "trigger": "RepairStateChanged",

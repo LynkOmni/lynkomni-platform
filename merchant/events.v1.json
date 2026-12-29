@@ -1379,6 +1379,31 @@
    ],
    "note": "LynkProperty: a tenant is reminded that rent is due soon (references only; never an amount, a name, a contact or an address). Paying is always the tenant's own step."
   },
+  "RentStandingTold": {
+   "written_by": "automation",
+   "payload": [
+    "lease",
+    "tenant",
+    "due",
+    "says",
+    "channel",
+    "lang",
+    "held_until",
+    "by_automation"
+   ],
+   "note": "LynkProperty: a tenant who pays by themself is told days before (says: soon), or that nothing is taken because it is above the most they set (says: held). References only; never an amount, a name or a contact."
+  },
+  "RentStandingAsked": {
+   "written_by": "automation",
+   "payload": [
+    "lease",
+    "tenant",
+    "due",
+    "key",
+    "by_automation"
+   ],
+   "note": "LynkProperty: the licensed provider was asked once for the rent of one due day under the tenant's own instruction. Only the provider's answer makes it paid."
+  },
   "HomeRepairTold": {
    "written_by": "automation",
    "payload": [

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "4f288e125dc635beaea393f4169535daded1eccddf944b5135e1985353d3b5ab",
+ "source_sha256": "3cc875f799f22f9fdd2270edde7ad2a0ef814c2aba020cd8e4dfc6d079602c78",
  "texts": {
   "acl_accounts_added": "{n} accounts added.",
   "acl_accounts_how": "Add as many accounts as you need: type each one in a row, add rows, or paste them from a spreadsheet.",
@@ -14569,6 +14569,19 @@
   "sch_free_off": "Stop free meals",
   "sch_free_on": "Make meals free",
   "sch_skill_end": "End this skill",
-  "sch_sp_told": "What the sponsor was told"
+  "sch_sp_told": "What the sponsor was told",
+  "prp_n_eg": "The water is off on Friday from 9 to 11. Please keep some ready.",
+  "prp_n_eg_now": "Water is coming into the entrance. Please use the back door.",
+  "prp_n_eg_title": "No water on Friday",
+  "prp_n_end": "End it",
+  "prp_n_read": "Homes that read it: {n} of {all}",
+  "prp_n_rule": "Somebody else reads a notice before it goes out. An urgent one goes at once. You see how many homes read it, never which.",
+  "prp_photo_n": "Photo {n}",
+  "prp_receipt": "Check a receipt",
+  "prp_receipt_none": "No receipt has this code.",
+  "prp_receipt_real": "It is real: {amount}, paid on {day}.",
+  "prp_times": "Times that suit the tenant",
+  "prp_times_first": "The tenant gave times. First choose who does the work.",
+  "prp_times_take": "Take this time"
  }
 }

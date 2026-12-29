@@ -18,38 +18,46 @@ import { watchNames } from "../../../ts/src/names.js";
 import { PROPERTY } from "../../../ts/src/property.generated.js";
 import { LiveProperty, letAdd, letMonths } from "../../../ts/src/propertylive.js";
 import type { LetLease, LetRes, LetTerms } from "../../../ts/src/propertylive.js";
-import { LiveUpkeep } from "../../../ts/src/propertycare.js";
+import { LiveTogether, LiveUpkeep } from "../../../ts/src/propertycare.js";
 import type { LcJob, LcKind } from "../../../ts/src/propertycare.js";
 import { check, handleFieldHtml } from "../../../ts/src/usernames.js";
 import { LiveSpace } from "../../../ts/src/propertyspace.js";
 import { LiveAhead } from "../../../ts/src/propertyahead.js";
 import { LiveNamePass, npOwnHtml } from "../../../ts/src/namepass.js";
 import { LiveDoors } from "../../../ts/src/propertydoors.js";
+import { LiveTenant } from "../../../ts/src/tenantlive.js";
+import { TP_FIELDS, TP_WHY, TenantPage } from "../../../ts/src/tenantpage.js";
 
 declare const DATA: Build;
-type View = "home" | "rent" | "repairs" | "own";
+type View = "home" | "rent" | "repairs" | "building" | "own";
 const S: PanelState & { view: View; ticks: number; me: string } = { online: true, fail: false, type: "shop", tier: "free", country: "", realUser: false, practice: false, dark: false, lang: "en", view: "home", ticks: 0, me: "Nadia" };
 const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
 const C = new Country(DATA, () => S.country, () => S.lang);
 const $ = <T extends HTMLElement>(sel: string): T => document.querySelector(sel) as T;
 const icon = (id: string): string => `<span class="ic" aria-hidden="true">${DATA.icons[id] ?? ""}</span>`;
 
-const STAFF = ([["mia", "manager"], ["leo", "letting"], ["bea", "accountant"], ["cal", "caretaker"]] as const).map(([id, role]) => ({ id: id as string, name: id as string, role }));
+const STAFF = ([["mia", "manager"], ["leo", "letting"], ["bea", "accountant"], ["cal", "caretaker"], ["olu", "owner"]] as const).map(([id, role]) => ({ id: id as string, name: id as string, role }));
 const nowS = (): number => Math.floor(Date.now() / 1000), TODAY = (): string => new Date(nowS() * 1000).toISOString().slice(0, 10);
-const F: Record<string, string> = {}; let HDAY = "", SURE = false, NOTE: { ok: boolean; text: string } | null = null, H: LiveProperty, CARE: LiveUpkeep, SPACE: LiveSpace, DOORS: LiveDoors, AHEAD: LiveAhead, NAMES: LiveNamePass;
+const F: Record<string, string> = {}; let HDAY = "", SURE = false, NOTE: { ok: boolean; text: string } | null = null, H: LiveProperty, CARE: LiveUpkeep, SPACE: LiveSpace, DOORS: LiveDoors, AHEAD: LiveAhead, NAMES: LiveNamePass, TEN: LiveTenant, GROUP: LiveTogether;
+let STARTED = false;
 function seed(k = ""): void {
   NOTE = null; SURE = false; for (const x of Object.keys(F)) delete F[x];
   S.me = k === "sign" ? "Rosa" : k === "deposit" ? "Karl" : k === "owner" ? "Ben" : k === "both" ? "Ann" : k === "none" ? "Zed" : "Nadia";
-  HDAY = TODAY(); H = new LiveProperty(STAFF.map((s) => ({ ...s })), () => HDAY); CARE = new LiveUpkeep(H, nowS); SPACE = new LiveSpace(H); AHEAD = new LiveAhead(H, nowS); NAMES = new LiveNamePass(() => HDAY, () => null); DOORS = new LiveDoors(H, CARE, AHEAD, (lock) => (k === "lockaway" && lock !== "S-1" ? null : "open"));
+  HDAY = TODAY(); H = new LiveProperty(STAFF.map((s) => ({ ...s })), () => HDAY); CARE = new LiveUpkeep(H, nowS); SPACE = new LiveSpace(H); AHEAD = new LiveAhead(H, nowS); NAMES = new LiveNamePass(() => HDAY, () => null); TEN = new LiveTenant(H, CARE, nowS); if (k !== undefined && STARTED) PAGE_T.reset(); STARTED = true; DOORS = new LiveDoors(H, CARE, AHEAD, (lock) => (k === "lockaway" && lock !== "S-1" ? null : "open"));
   const end = HDAY, first = `${end.slice(0, 7)}-01`, start = letMonths(first, -3), cur = C.pack().currency, unit = 10 ** (new Intl.NumberFormat("en", { style: "currency", currency: cur }).resolvedOptions().maximumFractionDigits ?? 0), add = (name: string, owner: string): string => H.addPlace("mia", { name, kind: "building", currency: cur, country: S.country || "XX", owners: [{ owner, bp: 6000 }, { owner: "Ben", bp: 4000 }], from: start, fee_bp: 800, keep: 0, cost_limit: 150 * unit }).id!;
   const place = add("River House", "Ann"), far = add("Hill House", "Eve"), u = (p: string, name: string): string => H.addUnit("mia", { place: p, name, kind: "home", area: 5200 }).id!, a1 = u(place, "A1"), a2 = u(place, "A2"), a3 = u(place, "A3"), b1 = u(far, "B1");
+  GROUP = new LiveTogether(H, place, nowS); const room = GROUP.addSpace("mia", t("prp_shared_area"), 4, 2).id!;
   const terms = (x: string, who: string, o: Partial<LetTerms> = {}): LetTerms => ({ unit: x, tenants: [who], kind: "home", from: start, to: null, rent: 900 * unit, every: "month", align: "calendar", due_in: 4, extras: [], steps: [], free: [], deposit: 900 * unit, notice_days: 30, rise: { kinds: ["percent"], told_days: 30, months_between: 3, cap_bp: 500 }, late: null, words: t("prp_nothing_kept_back_before"), ...o });
   const write = (d: LetTerms, sign = true): string => { const id = H.write("leo", d).id!; H.agree(id, "mia"); if (sign) for (const x of d.tenants) H.sign(id, x, H.hash(H.lease(id)!)); return id; };
-  HDAY = start; const mine = write(terms(a1, "Nadia")), gone = write(terms(a3, "Karl", { to: letAdd(first, -1) })), hers = write(terms(b1, "Ann", { rent: 700 * unit, deposit: 700 * unit })), all = [mine, gone, hers];
+  HDAY = start; const mine = write(terms(a1, "Nadia", k === "share" ? { tenants: ["Nadia", "Omar"] } : {})), gone = write(terms(a3, "Karl", { to: letAdd(first, -1) })), hers = write(terms(b1, "Ann", { rent: 700 * unit, deposit: 700 * unit })), all = [mine, gone, hers];
   for (const [i, l] of all.entries()) H.takeDeposit("bea", l, H.lease(l)!.deposit, "scheme", `S-102${i + 1}`);
   for (let m = 0; m <= 3; m++) { const f = letMonths(start, m); if (f > end) break; HDAY = f; H.billAll("bea"); for (const l of all) { const owed = H.bills.filter((x) => x.lease === l).reduce((n, x) => n + H.open(x), 0); if (owed > 0 && (m < 3 || k === "paid")) H.pay("bea", l, owed, "cash"); } }
   HDAY = end; write(terms(a2, "Rosa", { from: letAdd(end, 10), rent: 1100 * unit, deposit: 1100 * unit }), false);
   DOORS.add("mia", { place, name: t("prp_k_street"), lock: "S-1" }); DOORS.add("mia", { place, unit: a1, name: "A1", lock: "S-2" });
+  TEN.post("mia", { place, kind: "ordinary", title: t("prp_n_eg_title"), text: t("prp_n_eg"), until: letAdd(end, 6) }); TEN.okNotice(TEN.notices[0]!.id, "olu"); if (k === "building") TEN.post("cal", { place, kind: "urgent", title: t("prp_water_coming_in"), text: t("prp_n_eg_now"), until: letAdd(end, 1) });
+  { const at = (Math.floor(nowS() / 86_400) + 1) * 86_400 + 15 * 3600; if (k === "building") GROUP.book(room, a1, "Nadia", at + 86_400, at + 93_600); }
+  if (k === "auto") { TEN.askStanding("Nadia", mine, 1000 * unit); TEN.standingAnswer("Nadia", mine, true); TEN.runStanding(); }
+  if (k === "share") TEN.split("Omar", mine, [{ person: "Nadia", bp: 6000 }, { person: "Omar", bp: 4000 }]);
   if (k === "change") { H.addPage("leo", mine, { from: letMonths(first, 2), rent: 880 * unit, words: t("prp_c_eg") }); H.agreePage(mine, 0, "mia"); }
   if (k === "look") { NAMES.give("lease", mine, "Nadia"); CARE.look("cal", { unit: a1, kind: "move_in", items: [{ room: t("of_dept_kitchen"), item: t("prp_door_window"), found: "good", note: "", photos: [] }, { room: t("of_dept_kitchen"), item: t("prp_plumbing"), found: "worn", note: t("prp_tap_drips"), photos: [] }] }); }
   if (k === "owner") AHEAD.offer("Vera", { place, amount: 98_000 * unit, words: "", ends: letMonths(end, 1) });
@@ -81,16 +89,21 @@ const PH_HELD: Record<string, string> = { scheme: "prp_licensed_scheme", landlor
 /** Danger comes first on every page until the job is done. */
 const danger = (): string => { const j = CARE.tenantJobs(S.me).find((x) => x.haste === "urgent" && (x.state === "new" || x.state === "given")); return j ? alertNoteHtml(t, { word: "urgent", text: t("hom_danger", { what: t(PH_REPAIR[j.kind]) }), how: t("hom_danger_how") }) : ""; };
 
+/** The second at an hour of a day, on this country's clock. */
+const secondsAt = (day: string, hour: number): number => { const tz = C.pack().tz, want = Date.parse(`${day}T00:00:00Z`) + hour * 3_600_000, as = (ms: number): number => { const p = Object.fromEntries(new Intl.DateTimeFormat("en-GB", { timeZone: tz, hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" }).formatToParts(ms).map((x) => [x.type, x.value])); return Date.parse(`${p["year"]}-${p["month"]}-${p["day"]}T${p["hour"]}:${p["minute"]}:00Z`); }; return Math.round((want - (as(want) - want)) / 1000); };
+const places = (): number => new Intl.NumberFormat("en", { style: "currency", currency: C.pack().currency }).resolvedOptions().maximumFractionDigits ?? 0;
+const said = (r: LetRes, word = "acl_ok_kept"): boolean => { NOTE = { ok: r.ok, text: t(r.ok ? word : PH_WHY[r.why ?? ""] ?? TP_WHY[r.why ?? ""] ?? "prp_check_what_you_typed") }; return r.ok; };
+const PAGE_T: TenantPage = new TenantPage({ t, esc, f: F, H: () => H, care: () => CARE, T: () => TEN, g: () => GROUP, me: () => S.me, lease: () => lease(), online: () => S.online, money, date, when, clock: (s) => C.clock(s * 1000), share, seconds: secondsAt, decimals: places, doc: () => ({ lang: S.lang, dir: document.getElementById("screen")?.getAttribute("dir") === "rtl" ? "rtl" : "ltr" }), card, row, ul, btn, box, tag, said, redraw: () => draw() });
 function home(): string {
   const l = lease(); if (!l) return `<p class="note">${esc(t("hom_none"))}</p>`;
   const st = H.state(l), signed = !!l.signed[S.me], end = H.ends(l), rise = l.rises.find((r) => r.ok && r.told && r.from > H.today()), dep = H.deposits.find((d) => d.lease === l.id);
   const facts = ul([row(t("prp_rent_each_month"), "", tag(money(H.rentOn(l, H.today() < l.from ? l.from : H.today())))), row(t("so_f_promo_from"), "", tag(date(l.from))), ...(end ? [row(t("so_f_promo_to"), "", tag(date(end)))] : []), row(t("prp_rent_deposit"), "", tag(money(l.deposit))), row(t("ct_f_notice"), "", tag(String(l.notice_days))), ...l.extras.map((x) => row(x.name, "", tag(money(x.amount)))), ...(l.rise?.cap_bp ? [row(t("prp_highest_rise_in_year"), "", tag(share(l.rise.cap_bp)))] : []), ...(l.late ? [row(t("prp_late_fee"), "", tag(l.late.amount !== null ? money(l.late.amount) : share(l.late.bp ?? 0)))] : [])]) + `<p dir="auto">${esc(l.words)}</p>`;
   const leave = st !== "running" ? "" : l.notice ? card("leave", t("hom_leave"), `<p>${esc(t("hom_left", { day: date(l.notice.last) }))}</p>`) : card("leave", t("hom_leave"), `<p class="note">${esc(t("hom_leave_note", { n: l.notice_days }))}</p>${box("last", "so_f_promo_to", letAdd(H.today(), l.notice_days + 5), ' inputmode="numeric"')}${SURE ? `<p>${esc(t("hom_leave_sure"))} ${esc(/^\d{4}-\d\d-\d\d$/.test(F["last"] ?? "") ? date(F["last"]!) : "")}</p><div class="days">${btn("leaveyes", t("hom_leave_yes"), "primary", !S.online)}${btn("leaveno", t("acl_no"))}</div>` : btn("leave", t("hom_leave"), "secondary", !S.online)}${offline()}`);
   const kept = (dep?.less ?? []).map((x, i) => ({ x, i })).filter(({ x }) => x.ok);
-  return `${card("deal", where(l), `${facts}${signed ? "" : `<p class="note">${esc(t("hom_read"))}</p>${btn(`sign:${l.id}`, t("hom_sign"), "primary", !S.online)}${offline()}`}`)}
+  return `${signed ? PAGE_T.moving(l) : ""}${card("deal", where(l), `${facts}${signed ? "" : `<p class="note">${esc(t("hom_read"))}</p>${btn(`sign:${l.id}`, t("hom_sign"), "primary", !S.online)}${offline()}`}`)}
     ${card("legal", t("np_title"), npOwnHtml(t, NAMES, "lease", l.id, S.me, { day: date, online: S.online, back: !signed }))}${looks(l)}
     ${changes(l)}${rise ? card("rise", t("prp_rent_rises_2"), `<p>${esc(t("hom_rise", { amount: money(rise.rent), day: date(rise.from) }))}</p>`) : ""}
-    ${dep ? card("dep", t("prp_rent_deposit"), `${ul([row(t("prp_held_at"), dep.ref, tag(t(PH_HELD[dep.held]!))), ...dep.back.map((b) => row(t("prp_given_back"), date(b.day), tag(money(b.amount))))])}${kept.map(({ x, i }) => `<div class="mask"><p><strong>${esc(t("hom_kept"))}: ${esc(money(x.amount))}</strong></p><p dir="auto">${esc(x.was)} → ${esc(x.is)}</p>${x.says === "disagree" ? `<p class="note">${esc(t("hom_said_no"))}</p>` : x.says ? `<p class="note">${esc(t("gd_agree"))}</p>` : `<div class="days">${btn(`say:${i}:1`, t("gd_agree"))}${btn(`say:${i}:0`, t("hom_disagree"))}</div>`}</div>`).join("")}<p class="note">${esc(t("hom_deposit_safe"))}</p>`) : ""}${choices(l)}${doors(l)}${leave}`;
+    ${dep ? card("dep", t("prp_rent_deposit"), `${ul([row(t("prp_held_at"), dep.ref, tag(t(PH_HELD[dep.held]!))), ...dep.back.map((b) => row(t("prp_given_back"), date(b.day), tag(money(b.amount))))])}${kept.map(({ x, i }) => `<div class="mask"><p><strong>${esc(t("hom_kept"))}: ${esc(money(x.amount))}</strong></p><p dir="auto">${esc(x.was)} → ${esc(x.is)}</p>${x.says === "disagree" ? `<p class="note">${esc(t("hom_said_no"))}</p>` : x.says ? `<p class="note">${esc(t("gd_agree"))}</p>` : `<div class="days">${btn(`say:${i}:1`, t("gd_agree"))}${btn(`say:${i}:0`, t("hom_disagree"))}</div>`}</div>`).join("")}<p class="note">${esc(t("hom_deposit_safe"))}</p>`) : ""}${choices(l)}${doors(l)}${PAGE_T.papers()}${leave}`;
 }
 /** What was written when somebody looked round this home: the tenant signs it, with their own words beside it. */
 const PH_FOUND: Record<string, string> = { good: "prp_f_good", worn: "prp_f_worn", damaged: "prp_f_damaged", missing: "prp_f_gone" };
@@ -118,22 +131,22 @@ function doors(l: LetLease): string {
 /** The tenant's own rent. Paying is a link the provider answers; until then nothing counts as paid, and nothing is paid offline. */
 function rent(): string {
   const l = lease(); if (!l) return `<p class="note">${esc(t("hom_none"))}</p>`;
-  const v = H.tenantSees(S.me), open = v.bills.filter((b) => b.lease === l.id && H.open(b) > 0), owed = open.reduce((n, b) => n + H.open(b), 0), wait = v.pays.find((p) => p.lease === l.id && p.state === "sent"), credit = H.credit(l.id);
+  const v = H.tenantSees(S.me), open = v.bills.filter((b) => b.lease === l.id && H.open(b) > 0), owed = open.reduce((n, b) => n + H.open(b), 0), wait = v.pays.find((p) => p.lease === l.id && p.state === "sent"), credit = H.credit(l.id), part = TEN.part(S.me, l.id);
   const word: Record<string, string> = { sent: "iv_waiting_provider", confirmed: "hom_confirmed", failed: "bu_p_failed" };
-  return `${card("owe", t("sch_to_pay"), `<p class="big">${esc(money(owed))}</p>${wait ? `<p>${esc(t("hom_pay_wait"))}</p>` : owed > 0 ? `${btn(`pay:${owed}`, `${t("of_do_pay_all")} · ${money(owed)}`, "primary", !S.online)}${offline()}` : ""}${credit > 0 ? `<p>${esc(t("prp_paid_ahead"))}: ${esc(money(credit))}</p>` : ""}`)}
-    ${open.length ? card("due", t("cs_f_due"), ul(open.map((b) => row(`${date(b.from)} – ${date(b.to)}`, date(b.due), tag(money(H.open(b))))))) : ""}
+  return `${card("owe", t("sch_to_pay"), `<p class="big">${esc(money(part))}</p>${part !== owed ? `<p class="note">${esc(t("hom_all_open", { amount: money(owed) }))}</p>` : ""}${wait ? `<p>${esc(t("hom_pay_wait"))}</p>` : part > 0 ? `${btn(`tp:all:${part}`, `${t("of_do_pay_all")} · ${money(part)}`, "primary", !S.online)}${offline()}` : ""}${credit > 0 ? `<p>${esc(t("prp_paid_ahead"))}: ${esc(money(credit))}</p>` : ""}`)}
+    ${open.length ? card("due", t("cs_f_due"), ul(open.map((b) => row(`${date(b.from)} – ${date(b.to)}`, date(b.due), tag(money(H.open(b))))))) : ""}${wait ? "" : PAGE_T.part(l)}${PAGE_T.auto(l)}${PAGE_T.sharing(l)}
     ${card("paid", t("hom_payments"), ul([...v.pays].filter((p) => p.lease === l.id).reverse().map((p) => row(money(p.amount), date(p.day), tag(t(word[p.state]!))))))}`;
 }
 function job(j: LcJob): string {
   const v = j.visit && j.state === "given" ? j.visit : null;
   return card(j.id, j.what, `<p>${esc(t(PH_REPAIR[j.kind]))} · ${esc(t(PH_JOB[j.state]!))}</p>${v ? `<p>${esc(t("hom_visit", { when: when(v.from) }))}</p>${v.yes ? `<p class="note">${esc(t("prp_tenants_yes"))}: ${esc(v.yes)}</p>` : btn(`enter:${j.id}`, t("hom_visit_yes"), "primary")}` : ""}
-    ${j.done ? `<p dir="auto">${esc(j.done.note)}</p>` : ""}${j.state === "done" ? `<div class="days">${btn(`fixed:${j.id}`, t("hom_fixed"), "primary")}</div>${box("still", "hom_still", t("prp_tap_drips"))}${btn(`again:${j.id}`, t("hom_not_fixed"))}` : ""}`);
+    ${j.done ? `<p dir="auto">${esc(j.done.note)}</p>` : ""}${j.state === "done" ? `<div class="days">${btn(`fixed:${j.id}`, t("hom_fixed"), "primary")}</div>${box("still", "hom_still", t("prp_tap_drips"))}${btn(`again:${j.id}`, t("hom_not_fixed"))}` : ""}${PAGE_T.job(j)}`);
 }
 function repairs(): string {
   const l = mine().find((x) => H.state(x) === "running"); if (!l) return `<p class="note">${esc(t("hom_none"))}</p>`;
   const kinds = PROPERTY.upkeep.kinds.map((k) => `<option value="${k}"${(F["kind"] ?? "plumbing") === k ? " selected" : ""}>${esc(t(PH_REPAIR[k]))}</option>`).join("");
   return `<p class="note">${esc(t("hom_visit_rule"))}</p>${[...CARE.tenantJobs(S.me)].reverse().map(job).join("")}
-    ${card("new", t("prp_write_down_problem"), `<label class="mfield" for="kind"><span>${esc(t("acl_col_journal_kind"))}</span><select id="kind" data-order="fixed" data-why="safety">${kinds}</select></label>${box("what", "mk_f_wrong", t("prp_tap_drips"))}${btn("report", t("hom_send"), "primary")}`)}`;
+    ${card("new", t("prp_write_down_problem"), `<label class="mfield" for="kind"><span>${esc(t("acl_col_journal_kind"))}</span><select id="kind" data-order="fixed" data-why="safety">${kinds}</select></label>${box("what", "mk_f_wrong", t("prp_tap_drips"))}${PAGE_T.picker()}${btn("report", t("hom_send"), "primary")}`)}`;
 }
 /** An owner's own share of each place this month. Who lives there is never shown here. */
 function own(): string {
@@ -147,8 +160,8 @@ function own(): string {
       ${jobs.length ? card(`j${id}`, t("of_page_prp_repairs"), ul(jobs.map((j) => row(t(PH_REPAIR[j.kind]), "", tag(t(PH_JOB[j.state]!)))))) : ""}`;
   }).join("");
 }
-const HOME_TABS: readonly [View, string, string][] = [["home", "hom_title", "ui-home"], ["rent", "of_page_prp_rent", "ui-doc"], ["repairs", "of_page_prp_repairs", "ui-check"], ["own", "hom_own", "ui-user"]];
-const PATH: Record<View, string> = { home: "/home", rent: "/home/rent", repairs: "/home/repairs", own: "/home/property" };
+const HOME_TABS: readonly [View, string, string][] = [["home", "hom_title", "ui-home"], ["rent", "of_page_prp_rent", "ui-doc"], ["repairs", "of_page_prp_repairs", "ui-check"], ["building", "hom_building", "ui-bell"], ["own", "hom_own", "ui-user"]];
+const PATH: Record<View, string> = { home: "/home", rent: "/home/rent", repairs: "/home/repairs", building: "/home/building", own: "/home/property" };
 /** Only the pages this person has: an owner without a home of their own here sees only their property. */
 const tabs = (): typeof HOME_TABS => { const l = mine().length > 0, o = H.ownerSees(S.me).length > 0; return HOME_TABS.filter(([v]) => (v === "own" ? o : l || !o)); };
 
@@ -160,7 +173,7 @@ const turnNow = (): void => turnDevice(DEVICES, { rig: $("#rig"), body: document
 function draw(): void {
   const el = $("#screen"); if (!el) return; const keep = el.querySelector(".rbody")?.scrollTop ?? 0, has = tabs(); if (!has.some(([v]) => v === S.view)) S.view = has[0]![0];
   DEV.draw(el); el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); applyRoot(el, W);
-  const tab = has.find(([v]) => v === S.view)!, body = S.view === "rent" ? rent() : S.view === "repairs" ? repairs() : S.view === "own" ? own() : home();
+  const tab = has.find(([v]) => v === S.view)!, body = S.view === "rent" ? rent() : S.view === "repairs" ? repairs() : S.view === "building" ? PAGE_T.building() : S.view === "own" ? own() : home();
   el.innerHTML = `<header class="rtop"><strong>${esc(t("hom_title"))}</strong><span class="net${S.online ? "" : " off"}">${esc(t(S.online ? "online" : "offline"))}</span></header><div class="rbody" data-wait-area data-shape="list"><h2>${esc(t(tab[1]))}</h2>${danger()}${says()}${body}<p class="note">${esc(t("hom_sample"))}</p></div>
     ${has.length < 2 ? "" : `<nav class="mtabs" style="grid-template-columns:repeat(${has.length},1fr)" aria-label="${esc(t("hom_title"))}" data-order="fixed" data-why="most_used">${has.map(([v, k, i]) => `<button data-act="view:${v}" aria-current="${S.view === v ? "page" : "false"}">${icon(i)}<span>${esc(t(k))}</span></button>`).join("")}</nav>`}`;
   const b = el.querySelector<HTMLElement>(".rbody"); if (b) b.scrollTop = keep;
@@ -170,7 +183,7 @@ function draw(): void {
 const PH_WHY: Record<string, string> = { notice_days: "prp_agreement_asks_more_days", days: "prp_agreement_does_not_allow", changed: "prp_something_changed_since_look", lock_away: "prp_door_away", lock_refused: "prp_door_no", no_right: "prp_door_right", handle: "hom_guest_why", name: "hom_guest_why", limit: "hom_guest_many" };
 function act(a: string): void {
   const [k = "", v = "", w = ""] = a.split(":"), l = lease(); NOTE = null;
-  const said = (r: LetRes, word = "acl_ok_kept"): boolean => { NOTE = { ok: r.ok, text: t(r.ok ? word : PH_WHY[r.why ?? ""] ?? "prp_check_what_you_typed") }; return r.ok; };
+  if (k === "tp") { const rest = a.slice(3); if (v === "all" && l) { if (S.online) { const r = TEN.pay(S.me, l.id, Number(w)); if (!r.ok) said(r); S.ticks = 0; } } else { PAGE_T.act(rest); S.ticks = 0; } draw(); return; }
   if (k === "view") { S.view = v as View; SURE = false; const b = document.querySelector("#screen .rbody"); if (b) b.scrollTop = 0; }
   else if (k === "sign" && S.online && l) said(H.sign(v, S.me, H.hash(l)));
   else if (k === "say" && l) said(H.says(l.id, Number(v), S.me, w === "1"));
@@ -185,28 +198,27 @@ function act(a: string): void {
   else if (k === "door") { const r = DOORS.open(S.me, v); said(r, "prp_door_open"); if (r.why === "lock_away") NOTE = { ok: false, text: `${t("prp_door_away")} ${t("prp_door_how")}` }; }
   else if (k === "guest") { const who = check(F["guest"]), r = !who.ok ? { ok: false, why: "handle" } : DOORS.guest(S.me, v, who.username ?? "", (F["gfrom"] ?? "").trim(), (F["gto"] ?? "").trim()); if (r.why === "days") NOTE = { ok: false, text: t("hom_guest_note", { n: PROPERTY.doors.pass_days }) }; else if (said(r)) for (const x of ["guest", "gfrom", "gto"]) delete F[x]; }
   else if (k === "gback") said(DOORS.takeBack(S.me, v));
-  else if (k === "pay" && S.online && l) { H.pay(S.me, l.id, Number(v), "link"); S.ticks = 0; }
   else if (k === "enter") said(CARE.sayYes(v, S.me));
   else if (k === "fixed") said(CARE.fixed(v, S.me, true));
   else if (k === "again") { if (said(CARE.fixed(v, S.me, false, { note: F["still"] ?? "" }))) delete F["still"]; }
-  else if (k === "report" && l) { if (said(CARE.report(S.me, { place: H.placeOf(l).id, ...(F["kind"] === "shared_area" ? {} : { unit: l.unit }), kind: (F["kind"] ?? "plumbing") as LcKind, what: F["what"] ?? "" }), "hom_sent")) { delete F["what"]; const b = document.querySelector("#screen .rbody"); if (b) b.scrollTop = 0; } }
+  else if (k === "report" && l) { if (said(CARE.report(S.me, { place: H.placeOf(l).id, ...(F["kind"] === "shared_area" ? {} : { unit: l.unit }), kind: (F["kind"] ?? "plumbing") as LcKind, what: F["what"] ?? "", photos: [...PAGE_T.photos] }), "hom_sent")) { delete F["what"]; PAGE_T.photos = []; const b = document.querySelector("#screen .rbody"); if (b) b.scrollTop = 0; } }
   if (NOTE && ["door", "guest", "gback", "page", "choose"].includes(k)) { const b = document.querySelector("#screen .rbody"); if (b) b.scrollTop = 0; }      // the answer stands at the top of the page
   draw();
 }
-const STATES = ["home", "sign", "rise", "change", "choice", "look", "guest", "lockaway", "deposit", "rent", "paid", "repairs", "fixed", "danger", "owner", "both", "none"];
+const STATES = ["home", "sign", "rise", "change", "choice", "look", "guest", "lockaway", "deposit", "rent", "paid", "repairs", "fixed", "danger", "owner", "both", "share", "auto", "building", "none"];
 function panel(): void {
   $("#panel").innerHTML = panelHtml(["online", "firstopen", "country", "dark", "lang", "turn"], S, W, C) + DEV.control() + hardwareNoneHtml(t);
-  stateButtons($("#stateButtons"), STATES, (k) => { seed(k); S.view = k === "rent" || k === "paid" ? "rent" : k === "repairs" || k === "fixed" || k === "danger" ? "repairs" : k === "owner" || k === "both" ? "own" : "home"; draw(); });
+  stateButtons($("#stateButtons"), STATES, (k) => { seed(k); S.view = k === "building" ? "building" : k === "rent" || k === "paid" || k === "share" || k === "auto" ? "rent" : k === "repairs" || k === "fixed" || k === "danger" ? "repairs" : k === "owner" || k === "both" ? "own" : "home"; draw(); });
 }
 function main(): void {
   S.country = DATA.packOrder[0] ?? ""; seed(); panel(); draw();
   document.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("[data-act]"); if (!b || b.hasAttribute("disabled")) return; if (!DEV.act(b.dataset["act"] ?? "")) act(b.dataset["act"] ?? ""); });
   document.addEventListener("keydown", (e) => { DEV.key(e); });
-  document.addEventListener("input", (e) => { const i = e.target as HTMLInputElement; if (["last", "still", "what", "guest", "gfrom", "gto"].includes(i.id)) F[i.id] = plain(i.value).slice(0, 120); });
-  document.addEventListener("change", (e) => { const i = e.target as HTMLSelectElement; if (i.id === "kind") F["kind"] = i.value; });
+  document.addEventListener("input", (e) => { const i = e.target as HTMLInputElement; if (["last", "still", "what", "guest", "gfrom", "gto", ...TP_FIELDS].includes(i.id) || /^tpart\d$/.test(i.id)) F[i.id] = plain(i.value).slice(0, 120); });
+  document.addEventListener("change", (e) => { const i = e.target as HTMLSelectElement; if (i.id === "kind") F["kind"] = i.value; if (i.id === "tphoto") { const x = e.target as HTMLInputElement; if (x.files?.length) PAGE_T.files(x.files); x.value = ""; } });
   $("#panel").addEventListener("change", (e) => { const c = e.target as HTMLSelectElement & HTMLInputElement; if (DEV.change(c)) { panel(); draw(); return; } if (panelChange(c, S, DATA)) panel(); if (c.dataset["ctl"] === "lang" || c.dataset["ctl"] === "country") seed(); if (c.dataset["ctl"] === "turn") turnNow(); draw(); });
   // the sandbox provider answers a waiting payment after a moment, only while the phone is online
-  window.setInterval(() => { S.ticks += 1; const p = H.pays.find((x) => x.state === "sent"); if (p && S.online && S.ticks > 4) { H.answer(p.id, true); draw(); } }, 700);
+  window.setInterval(() => { S.ticks += 1; const p = H.pays.find((x) => x.state === "sent"); if (p && S.online && S.ticks > 4) { H.answer(p.id, true); draw(); } const o = lease() && TEN.order(S.me, lease()!.id); if (o?.state === "asked" && S.online && S.ticks > 4) { TEN.standingAnswer(o.person, o.lease, true); TEN.runStanding(); draw(); } }, 700);
   REFIT = fitRig($("#rig"), 400); turnNow();
   TRAIL = deviceTrail(HISTORY_RULES, { where: () => ({ id: S.view, path: PATH[S.view] }), state: S, keys: ["view", "me"], draw: () => { NOTE = null; draw(); }, scroll: () => document.querySelector<HTMLElement>("#screen .rbody"), device: "phone" });
 }

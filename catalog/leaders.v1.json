@@ -6310,6 +6310,34 @@
      "lynkomni": "Through a licensed insurer: the price shown first, cover only when the insurer confirms it, a claim never above the late rent",
      "built": true,
      "where": "ts/src/propertylinks.ts and ts/src/propertyjoin.ts"
+    },
+    {
+     "id": "tenant_pays",
+     "leader": "Paying a part, paying by itself, splitting the rent, receipts",
+     "lynkomni": "Any part of what is open; paying by itself only under the tenant's own instruction with a most, told three days ahead, one left out in a tap; people who share see only their own part; a receipt anybody can check for the day and the amount",
+     "built": true,
+     "where": "ts/src/tenantlive.ts (ts/test/tenantlive.test.ts), ts/src/tenantpage.ts and ts/src/propertytell.ts"
+    },
+    {
+     "id": "tenant_papers",
+     "leader": "A page of papers and a move-in checklist",
+     "lynkomni": "Every paper of the home in one place, printed or saved; the list for moving in and out is read from what really happened, never ticked by hand",
+     "built": true,
+     "where": "ts/src/tenantlive.ts (ts/test/tenantlive.test.ts), ts/src/tenantpage.ts and ts/src/propertytell.ts"
+    },
+    {
+     "id": "tenant_repairs",
+     "leader": "Photos and preferred times on a request",
+     "lynkomni": "Photos lose the place where they were taken; a time the office takes is a yes to that time only",
+     "built": true,
+     "where": "ts/src/tenantlive.ts (ts/test/tenantlive.test.ts), ts/src/tenantpage.ts and ts/src/propertytell.ts"
+    },
+    {
+     "id": "building_notices",
+     "leader": "Announcements and booking amenities",
+     "lynkomni": "A second person reads a notice first unless it is urgent; the office sees how many homes read it, never which; a shared space shows when it is taken, never by whom",
+     "built": true,
+     "where": "ts/src/tenantlive.ts (ts/test/tenantlive.test.ts), ts/src/tenantpage.ts and ts/src/propertytell.ts"
     }
    ],
    "tasks_target": 20,

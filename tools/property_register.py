@@ -22,6 +22,7 @@ SAYS = {
     "together": ("adding up exactly", "votes once", "Without the quorum nothing is decided", "never booked twice"),
     "ahead": ("always shown as a range", "never from what other landlords charge", "only signed agreements", "only when the tenant asks"),
     "doors": ("software alone never opens it", "never kept for later", "without the tenant's yes", "never sees when a tenant comes or goes"),
+    "tenant": ("told the days ahead", "Never more than the most", "each of them said yes", "sees only their own part", "only for money that was confirmed", "never ticked by hand", "never who", "loses the place where it was taken", "a yes to those times only"),
     "asking": ("never names a tenant", "never added together", "never screens, ranks, accepts or refuses", "never raises a rent"),
 }
 

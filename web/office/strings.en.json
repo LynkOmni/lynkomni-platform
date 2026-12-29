@@ -14562,5 +14562,18 @@
  "sch_ac_max": "The quiz and this piece of work have different points.",
  "sch_ac_class": "Live class",
  "sch_ac_live": "Mark who was there",
- "sch_ac_marked": "Marked present: {n}. Look at the others yourself."
+ "sch_ac_marked": "Marked present: {n}. Look at the others yourself.",
+ "prp_n_rule": "Somebody else reads a notice before it goes out. An urgent one goes at once. You see how many homes read it, never which.",
+ "prp_n_eg_title": "No water on Friday",
+ "prp_n_eg": "The water is off on Friday from 9 to 11. Please keep some ready.",
+ "prp_n_eg_now": "Water is coming into the entrance. Please use the back door.",
+ "prp_n_read": "Homes that read it: {n} of {all}",
+ "prp_n_end": "End it",
+ "prp_photo_n": "Photo {n}",
+ "prp_times": "Times that suit the tenant",
+ "prp_times_take": "Take this time",
+ "prp_times_first": "The tenant gave times. First choose who does the work.",
+ "prp_receipt": "Check a receipt",
+ "prp_receipt_real": "It is real: {amount}, paid on {day}.",
+ "prp_receipt_none": "No receipt has this code."
 }

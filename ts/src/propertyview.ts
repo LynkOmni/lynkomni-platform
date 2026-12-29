@@ -11,6 +11,7 @@ import { LiveAhead } from "./propertyahead.js";
 import { PropertyChange } from "./propertychange.js";
 import { PropertyKeys } from "./propertykeys.js";
 import { PropertyRest } from "./propertyrest.js";
+import { PropertyTell } from "./propertytell.js";
 import type { PdLock } from "./propertydoors.js";
 import { paAnswer, paMay, paToday } from "./propertyassist.js";
 import type { PaAsk, PaRow, PaWait } from "./propertyassist.js";
@@ -51,7 +52,7 @@ export const PQ_WHY: Record<string, string> = { lynkvote: "prp_vote_wait",
 
 export class PropertyView {
   who = "mia"; note: { ok: boolean; text: string; how?: string } | null = null; sampleOn = false; open = ""; f: Record<string, string> = {};
-  H: LiveProperty; K: LiveUpkeep; S: LiveSpace; A: LiveAhead; more: PropertyMore; wide: PropertyWide; join: PropertyJoin; keys: PropertyKeys; change = new PropertyChange(this); rest: PropertyRest; private n = 0;
+  H: LiveProperty; K: LiveUpkeep; S: LiveSpace; A: LiveAhead; more: PropertyMore; wide: PropertyWide; join: PropertyJoin; keys: PropertyKeys; change = new PropertyChange(this); rest: PropertyRest; tell = new PropertyTell(this); private n = 0;
   constructor(readonly c: PqCtx) { this.H = this.make(); this.K = new LiveUpkeep(this.H, () => this.now()); this.S = new LiveSpace(this.H); this.A = new LiveAhead(this.H, () => this.now()); this.more = new PropertyMore(this); this.wide = new PropertyWide(this); this.join = new PropertyJoin(this); this.keys = new PropertyKeys(this, c.lock); this.rest = new PropertyRest(this); }
   private make(): LiveProperty { return new LiveProperty([...PQ_STAFF], () => this.day); }
   /** The day the engines work on; the sample walks through a year with it. */
@@ -137,7 +138,7 @@ export class PropertyView {
     const rows = H.units.filter((u) => u.place === this.P.id).map((u) => { const l = H.holding(u.id, d, d).find((x) => x.unit === u.id && H.signedAll(x)), st = H.status(u.id, d); return [this.two(u.name, `${this.unitWord(u.kind)}${u.area ? ` · ${u.area / 100} m²` : ""}`), pqEsc(this.t(PQ_STATUS[st]!)), pqEsc(l ? l.tenants.join(", ") : "–"), pqEsc(l ? this.m(H.rentOn(l, d)) : "–"), st === "empty" ? this.btn(`off:${u.id}`, "prp_take_out_use", "link") : st === "off" ? this.btn(`on:${u.id}`, "prp_use_again", "link") : ""]; });
     const own = H.sharesOn(this.P, d);
     return `${this.top("prp_places")}${this.table(["prp_home_unit", "of_col_state", "prp_tenant", "bu_hint_prefix", "of_col_action"], rows, [3])}${this.section(this.t("prp_add_units"), `${this.grid().html(this.c.t, pqEsc, "of:prp:grid", this.ugWhy)}<div class="acl-acts">${this.btn("units", "acl_save", "primary")}</div>`)}
-      ${this.section(this.t("of_page_prp_owners"), `${this.table(["of_role_owner", "sc_col_share"], own.map((s) => [pqEsc(s.owner), pqEsc(this.c.share(s.bp))]), [1])}${this.form(this.field("nowners", "prp_owners_their_shares", "Ann 50, Ben 50") + this.field("nfrom", "acl_f_from", letMonths(`${d.slice(0, 7)}-01`, 1), "numeric"), this.btn("shares", "prp_change_shares"))}`)}${add}${this.join.mapBox()}`;
+      ${this.section(this.t("of_page_prp_owners"), `${this.table(["of_role_owner", "sc_col_share"], own.map((s) => [pqEsc(s.owner), pqEsc(this.c.share(s.bp))]), [1])}${this.form(this.field("nowners", "prp_owners_their_shares", "Ann 50, Ben 50") + this.field("nfrom", "acl_f_from", letMonths(`${d.slice(0, 7)}-01`, 1), "numeric"), this.btn("shares", "prp_change_shares"))}`)}${this.tell.noticeBox()}${add}${this.join.mapBox()}`;
   }
   /** "Ann 60, Ben 40" read as owners and basis points. */
   private readOwners(s: string): { owner: string; bp: number }[] { return s.split(/[,;،、，\n]/).map((x) => x.trim()).filter(Boolean).map((x) => { const m = /^(.*?)\s+(\d{1,3}(?:[.,]\d{1,2})?)\s*%?$/.exec(x); return m ? { owner: m[1]!.trim(), bp: Math.round(Number(m[2]!.replace(",", ".")) * 100) } : { owner: x, bp: 0 }; }); }
@@ -164,7 +165,7 @@ export class PropertyView {
       ${H.bills.some((b) => b.lease === l.id && b.kind === "late" && H.open(b) > 0) ? `<div class="acl-form">${this.field("gwhy", "prp_why_let_late_fee", this.t("prp_bank_was_closed"))}</div>` : ""}${H.pays.some((p) => p.lease === l.id && p.state === "sent") ? `<p class="note">${pqEsc(this.t("iv_waiting_provider"))}</p>` : ""}${H.planOk(l.id, d) ? `<p>${pqEsc(this.t("prp_plan_being_kept"))}</p>` : ""}
       <h3>${pqEsc(this.t("prp_take_rent"))}</h3>${this.form(this.field("yamount", "of_col_amount", "1000.00", "decimal") + this.select("yway", "pa_col_channel", [["cash", this.t("prp_cash_in_hand")], ["link", this.t("sch_by_link")]]), this.btn(`pay:${l.id}`, "acl_save", "primary"))}
       ${H.owed(l.id) > 0 && !H.planOk(l.id, d) ? `<h3>${pqEsc(this.t("prp_pay_old_rent_in"))}</h3>${this.form(this.field("nparts", "prp_number_of_parts", "3", "numeric") + this.field("nfirst", "so_f_promo_from", letMonths(d, 1), "numeric"), this.btn(`plan:${l.id}`, "acl_save"))}` : ""}${this.join.coverBox(l)}`);
-    return `${this.top("prp_rent")}${this.table(["prp_home_unit", "of_bucket_current", "of_case_late", "prp_paid_ahead", "of_col_action"], rows, [1, 2, 3])}<div class="acl-acts">${this.btn("bill", "prp_bill_what_has_begun", "primary")}${this.btn("latefees", "prp_add_late_fees")}</div>${one}${this.join.invBox()}`;
+    return `${this.top("prp_rent")}${this.table(["prp_home_unit", "of_bucket_current", "of_case_late", "prp_paid_ahead", "of_col_action"], rows, [1, 2, 3])}<div class="acl-acts">${this.btn("bill", "prp_bill_what_has_begun", "primary")}${this.btn("latefees", "prp_add_late_fees")}</div>${one}${this.tell.receiptBox()}${this.join.invBox()}`;
   }
   private depositsPage(): string {
     const H = this.H, on = this.leases().filter((l) => H.signedAll(l) && l.deposit > 0), l = on.find((x) => x.id === this.open), d = l && H.deposits.find((x) => x.lease === l.id), held: Record<string, string> = { scheme: "prp_licensed_scheme", landlord_account: "prp_landlords_own_separate_account", guarantee: "prp_guarantee" }, why: Record<string, string> = { damage: "sch_ik_property", cleaning: "prp_cleaning", missing: "acl_acq_missing", rent_owed: "prp_rent_owed", bills_owed: "prp_bills_owed" };
@@ -195,7 +196,7 @@ export class PropertyView {
     for (let m = 0; m <= 6; m++) { const f = letMonths(start, m); if (f > end) break; this.day = f; H.billAll("bea"); for (const l of [a, b, gone, shop]) { const o = H.bills.filter((x) => x.lease === l).reduce((n, x) => n + H.open(x), 0); if (o > 0 && !(l === b && m >= 5)) H.pay("bea", l, o, "cash"); } }
     this.day = end; H.pay("Tom", b, 400 * unit, "link"); H.prepareRise("leo", a, { from: letMonths(`${end.slice(0, 7)}-01`, 3), kind: "percent", bp: 300 }); H.keepBack("bea", gone, { reason: "damage", amount: 75 * unit, was: this.t("prp_door_whole"), is: this.t("prp_door_broken") });
     H.cost("bea", { place, kind: "insurance", what: this.t("prp_building_insurance"), amount: 480 * unit, day: end }); H.cost("bea", { place, kind: "upkeep", what: this.t("prp_garden"), amount: 60 * unit, day: end }); H.write("leo", terms({ unit: us[2]!, tenants: ["Rosa"], from: letAdd(end, 10) }));
-    this.more.sample({ place, us, a, b, shop, unit }); this.keys.sample(place, us); this.rest.sample(place, us); this.S.value("olu", place, end, 600_000 * unit, this.t("fa_hint_valuer"));
+    this.more.sample({ place, us, a, b, shop, unit }); this.keys.sample(place, us); this.rest.sample(place, us); this.tell.sample(place, us[0]!, "Nadia"); this.S.value("olu", place, end, 600_000 * unit, this.t("fa_hint_valuer"));
     const cur2 = cur === "EUR" ? "USD" : "EUR", two = H.addPlace("mia", { name: "Mill Lane 3", kind: "building", currency: cur2, country: this.c.country() || "XX", owners: [{ owner: "Ann", bp: 10000 }], from: end }).id!, m1 = H.addUnit("mia", { place: two, name: "1", kind: "home", area: 6400 }).id!; H.addUnit("mia", { place: two, name: "2", kind: "home", area: 5800 });
     const ml = H.write("leo", terms({ unit: m1, tenants: ["Lena"], from: end, to: letAdd(end, 60), rent: 80_000, deposit: 0, rise: null })).id!; H.agree(ml, "mia"); H.sign(ml, "Lena", H.hash(H.lease(ml)!)); this.join.reset();
     const L = this.join.L; L.setSpot("mia", place, { lat: -1_286_400, lon: 36_817_200 }); L.setSpot("mia", two, { lat: -1_262_300, lon: 36_803_900 }); L.setHood("mia", place, this.t("prp_hood_eg"));
@@ -205,7 +206,7 @@ export class PropertyView {
   act(a: string): boolean {
     if (!a.startsWith("of:prp:")) return false; const rest = a.slice(7), [k = "", v = "", x = ""] = rest.split(":"), H = this.H, f = this.f, w = this.who;
     this.day ||= this.c.today; const on = this.join.chart.act(a, w); if (on) { this.note = null; if (this.join.chart.chosen) { f["place"] = this.join.chart.chosen; this.open = ""; } return true; }
-    if (this.H.places.length) { if (this.wide.act(rest) || this.join.act(rest)) return true; if (this.rest.act(rest) || this.more.act(rest) || this.keys.act(rest) || this.change.act(rest)) return true; }
+    if (this.H.places.length) { if (this.tell.act(rest) || this.wide.act(rest) || this.join.act(rest)) return true; if (this.rest.act(rest) || this.more.act(rest) || this.keys.act(rest) || this.change.act(rest)) return true; }
     if (k === "ask") { this.note = null; this.asked = (f["ask"] ?? "") as PaAsk; return true; }
     if (k === "grid") { const n = this.grid().act(rest.slice(5)); if (n > 0) this.note = { ok: true, text: this.t("of_grid_added", { n }) }; return true; }
     this.note = null; const bp = (key: string): number => { const s = (f[key] ?? "").trim().replace(",", "."); return /^\d{1,3}(\.\d{1,2})?$/.test(s) ? Math.round(Number(s) * 100) : s ? NaN : 0; };

@@ -45,9 +45,26 @@ class PropertyInTheCloud(unittest.TestCase):
         b("l1", "2026-11-12"); self.p.flow.tick("daily", [self.m], now=NOON + 86400); self.assertEqual([x["lease"] for x in self.of("RentDue")], ["l1", "l2"])
         self.p.flow.tick("daily", [self.m], now=NOON + 2 * 86400); self.assertEqual(len(self.of("RentDue")), 2)
 
+    def test_rent_by_itself_is_told_three_days_before_and_asked_for_once(self):
+        got = []; self.s.provider = lambda ref, key: got.append((ref, key)); tick = lambda days: self.p.flow.tick("daily", [self.m], now=NOON + days * 86400)
+        self.s.order(self.m, "l1", "tom", "mandate-7", way="push"); self.s.bill(self.m, "l1", "tom", "2026-11-12", True)
+        tick(0); self.assertEqual([(x["says"], x["channel"]) for x in self.of("RentStandingTold")], [("soon", "push")]); self.assertEqual(self.of("RentDue"), [], "one message, not two")
+        tick(1); tick(2); self.assertEqual(got, []); tick(3); tick(4); self.assertEqual(got, [("mandate-7", f"rent:{self.m}:l1:tom:2026-11-12")]); self.assertEqual(len(self.of("RentStandingAsked")), 1)
+
+    def test_above_the_most_left_out_ended_or_paid_nothing_is_asked_for(self):
+        got = []; self.s.provider = lambda ref, key: got.append(key); tick = lambda days: self.p.flow.tick("daily", [self.m], now=NOON + days * 86400)
+        for l in ("over", "out", "ended", "paid"): self.s.order(self.m, l, "tom", "r"); self.s.bill(self.m, l, "tom", "2026-11-12", True)
+        self.s.day_says(self.m, "over", "tom", "2026-11-12", "over"); tick(0); self.assertEqual({x["lease"]: x["says"] for x in self.of("RentStandingTold")}, {"over": "held", "out": "soon", "ended": "soon", "paid": "soon"})
+        self.s.day_says(self.m, "out", "tom", "2026-11-12", "left_out"); self.s.order(self.m, "ended", "tom", "r", on=False); self.s.bill(self.m, "paid", "tom", "2026-11-12", False); tick(3); tick(4); self.assertEqual(got, [])
+
+    def test_an_instruction_given_late_still_has_its_days(self):
+        got = []; self.s.provider = lambda ref, key: got.append(key); tick = lambda days: self.p.flow.tick("daily", [self.m], now=NOON + days * 86400)
+        self.s.order(self.m, "l1", "tom", "r"); self.s.bill(self.m, "l1", "tom", "2026-11-09", True); tick(0); tick(2); self.assertEqual(got, []); tick(3); self.assertEqual(len(got), 1)
+        self.s.provider = None; self.s.bill(self.m, "l1", "tom", "2026-11-13", True); tick(4); tick(8); self.assertEqual(len(self.of("RentStandingAsked")), 1, "no provider: nothing is asked for")
+
     def test_no_event_carries_an_amount_a_word_or_an_address(self):
-        self.s.report(self.m, "j1", "p1", "plumbing", now=NOON); self.s.bill(self.m, "l1", "tom", "2026-11-10", True); self.p.flow.tick("daily", [self.m], now=NOON)
-        for t in ("HomeRepairTold", "RentDue", "home_repair.state"):
+        self.s.report(self.m, "j1", "p1", "plumbing", now=NOON); self.s.bill(self.m, "l1", "tom", "2026-11-10", True); self.s.order(self.m, "l2", "tom", "r"); self.s.bill(self.m, "l2", "tom", "2026-11-10", True); self.p.flow.tick("daily", [self.m], now=NOON)
+        for t in ("HomeRepairTold", "RentDue", "RentStandingTold", "home_repair.state"):
             for x in self.of(t): self.assertFalse(set(x) & {"amount", "name", "address", "words", "what", "phone", "email"}, json.dumps(x))
 
 

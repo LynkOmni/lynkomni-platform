@@ -3365,7 +3365,33 @@
    "default": "on",
    "standing_instruction": false,
    "consent": "transactional",
-   "implemented_by": "services/property.py rent_due"
+   "implemented_by": "services/property.py rent_due",
+   "never_doubles_with": [
+    "property-rent-standing"
+   ]
+  },
+  {
+   "id": "property-rent-standing",
+   "area": "Property",
+   "build_section": "9B",
+   "family": "lynkproperty",
+   "min_tier": "free",
+   "trigger": "schedule:daily",
+   "action": "Rent is asked for under the tenant's own instruction, held by the licensed provider with the most the tenant set; they are told days before and can leave one payment out",
+   "level": "auto",
+   "assist": null,
+   "touches": [
+    "money"
+   ],
+   "customer_message": true,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": true,
+   "consent": "transactional",
+   "implemented_by": "services/property.py rent_standing",
+   "never_doubles_with": [
+    "property-rent-due-reminder"
+   ]
   },
   {
    "id": "jobs-application-update",
