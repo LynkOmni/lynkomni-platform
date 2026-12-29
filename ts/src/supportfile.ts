@@ -16,7 +16,7 @@ export const sfiSeen = (f: SuFile): boolean => f.state === "safe" || f.state ===
 export function sfiLine(t: SfT, esc: (s: string) => string, m: SuMessage, me: string, lead: boolean): { text: string; noteHtml: string } {
   const f = m.file!, may = m.who === me || sfiSeen(f), decide = f.state === "held" && lead && m.who !== me, btn = (act: string, key: string): string => `<button type="button" class="btn ghost" data-act="sfi:${act}:${esc(f.id)}" aria-label="${esc(`${t(key)}: ${may || decide ? f.name : t("ohv_f_files")}`)}">${esc(t(key))}</button>`, says = SF_SAYS[f.state];
   const btns = `${(may && f.state !== "refused") || decide ? btn("open", "ohv_open") : ""}${decide ? `${btn("let", "ohv_f_let")}${btn("refuse", "ohv_refuse")}` : ""}`;
-  if (m.who === me && f.state === "checking") return { text: f.name, noteHtml: `${uploadHtml(f.name, 100, "sent", t)}<span class="ch-note">${esc(t("ohv_f_waits"))}</span>` };
+  if (m.who === me && f.state === "checking") return { text: t("ohv_f_waits"), noteHtml: uploadHtml(f.name, 100, "sent", t) };
   return { text: may || decide ? f.name : t(says ?? "ohv_f_waits"), noteHtml: `${(may || decide) && says ? `<span class="ch-note">${esc(t(says))}</span>` : ""}${btns ? `<span class="sup-btns sud-acts">${btns}</span>` : ""}` };
 }
 /** The box the paper button opens; it is never drawn as a field of its own. */
