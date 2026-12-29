@@ -89,6 +89,26 @@ class Google(unittest.TestCase):
         self.db("delete from qy_gday where day=?", (day(40),)); K.anew("m", S); r = K.label_visits("m", S, today); self.assertEqual((r["Loaves"]["now"], r["Loaves"]["before"]), (112, None), "a day that was not read: nothing is said, never less"); self.assertNotIn(day(40)[:7], [m for m, _ in r["Loaves"]["months"]])
         tag("bread kigali", "Loaves", False); self.assertEqual(K.label_visits("m", S, today)["Loaves"]["now"], 84, "always the words that carry the label now")
 
+    def test_how_far_pages_get_and_the_page_wanted_for_a_word(self):
+        """By hand: six pages read, /hid not allowed in search; /a shown and visited, /b shown only, /c, /d and / never (/d has most links). A stretch with a day that was not read says nothing about the last two steps."""
+        self.on(); K, today, first = self.q.keep, day(0), day(27); self.db("delete from qy_shown"); at = lambda p: f"https://{S}{p}"
+        for p, n in (("/", 1), ("/a", 9), ("/b", 2), ("/c", 3), ("/d", 7), ("/hid", 8)):
+            self.db("insert or replace into qy_web values('m',?,?,?,?,1,'','','','','')", (S, at(p), p, n))
+            if p != "/hid": self.db("insert or replace into qy_list values('m',?,?,'','','',1)", (at(p), S))
+        for i in range(1, 57): self.db("insert or ignore into qy_gday values('m',?,?)", (S, day(i)))
+        for p, w, n, c in (("/a", "rye", 600, 3), ("/b", "rye", 200, 0), ("/b", "bun", 900, 0)): self.db("insert into qy_shown values('m',?,?,?,?,?,?)", (S, at(p), w, day(5), n, c))
+        self.db("insert or ignore into qy_place values('m',?,'bread','phone',?,10,1,1)", (S, day(56)))
+        self.db("insert into qy_shown values('m',?,?,'rye',?,5,1)", (S, at("/c"), day(50))); self.db("update qy_google set last=?", (day(1),)); K.anew("m", S); see = lambda: self.q.check.web("m", S, first)["way"]
+        self.assertEqual(see(), {"all": 6, "open": 5, "shown": 2, "came": 1, "never": {"all": 3, "rows": [["/d", 7], ["/c", 3], ["/", 1]]}})
+        self.db("delete from qy_gday where day=?", (day(9),)); K.anew("m", S); x = see(); self.assertEqual((x["open"], x["shown"], x["came"], x["never"]), (5, None, None, None)); self.db("insert into qy_gday values('m',?,?)", (S, day(9)))
+        n = [900]
+        def aim(role="owner", **d): n[0] += 1; r = K.apply("m", "Ama", role, "phone", [{"seq": n[0], "at": T + n[0], "kind": "aim", "data": {"site": S, **d}}], T + n[0])[0]; return r["why"] or r["state"]
+        self.assertEqual(aim(word="rye", page="/b"), "not_found", "only a followed word")
+        for w in ("rye", "bun"): self.db("insert or ignore into qy_word values('m',?,?,?)", (S, w, T))
+        self.assertEqual([aim(word="rye", page="b"), aim(word="rye", page=5), aim("viewer", word="rye", page="/b"), aim(word="rye", page="/b"), aim(word="bun", page="/b")], ["not_complete", "not_complete", "not_allowed", "accepted", "accepted"])
+        self.assertEqual(self.q.desk.chances("m", S, today)["aim"], [{"word": "rye", "want": "/b", "path": "/a", "shows": 800}], "bun already leads where it should"); self.assertEqual(self.q.see.aims("m", S), {"bun": "/b", "rye": "/b"})
+        self.assertEqual(aim(word="rye", page=""), "accepted"); self.assertEqual(self.q.desk.chances("m", S, today)["aim"], []); K.apply("m", "Ama", "owner", "phone", [{"seq": 990, "at": T + 990, "kind": "unfollow", "data": {"site": S, "word": "bun"}}], T + 990); self.assertEqual(self.q.see.aims("m", S), {})
+
     def test_what_each_page_brings_and_which_really_win_or_lose(self):
         """By hand, 28 days each: / 84 now, 84 before; /rye 56 and 28: 28 x 28 = 784 > 4 x 84; /tea 9 and 5: 16 < 56, chance; /cakes 0 and 28; /new 4 and 0: fewer than 5; /old only shown."""
         self.on(); K = self.q.keep; today = day(0); self.db("delete from qy_shown")

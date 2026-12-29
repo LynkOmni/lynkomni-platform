@@ -287,6 +287,7 @@
       "shown": []
      }
     ],
+    "aims": {},
     "apart": [],
     "views": [
      {
@@ -1925,6 +1926,21 @@
        ]
       ]
      },
+     "way": {
+      "all": 3,
+      "open": 2,
+      "shown": 1,
+      "came": 1,
+      "never": {
+       "all": 1,
+       "rows": [
+        [
+         "/",
+         1
+        ]
+       ]
+      }
+     },
      "cookies": {
       "all": 0,
       "rows": []
@@ -2019,7 +2035,8 @@
      "seldom": [],
      "devices": [],
      "unsaid": [],
-     "swapped": []
+     "swapped": [],
+     "aim": []
     },
     "trail": {
      "days": [
@@ -2721,6 +2738,7 @@
       "shown": []
      }
     ],
+    "aims": {},
     "apart": [],
     "views": [],
     "bunches": [
@@ -3863,6 +3881,21 @@
        ]
       ]
      },
+     "way": {
+      "all": 3,
+      "open": 2,
+      "shown": 1,
+      "came": 1,
+      "never": {
+       "all": 1,
+       "rows": [
+        [
+         "/",
+         1
+        ]
+       ]
+      }
+     },
      "cookies": {
       "all": 0,
       "rows": []
@@ -3957,7 +3990,8 @@
      "seldom": [],
      "devices": [],
      "unsaid": [],
-     "swapped": []
+     "swapped": [],
+     "aim": []
     },
     "trail": {
      "days": [
@@ -4416,6 +4450,7 @@
      "deep": null
     },
     "rules": [],
+    "aims": {},
     "apart": [],
     "views": [],
     "bunches": [],
@@ -4475,7 +4510,8 @@
      "seldom": [],
      "devices": [],
      "unsaid": [],
-     "swapped": []
+     "swapped": [],
+     "aim": []
     },
     "trail": {
      "days": [],

@@ -3334,7 +3334,7 @@
   "words_most": 3000,
   "letters_most": 40000
  },
- "reports": {
+ "reports": {"ready": {"site": ["health", "made", "work", "web", "share", "speed"], "ranks": ["places", "steps", "labels", "seldom", "arrivals", "page_search"], "links": ["links", "said", "rivals", "named"], "answers": ["named", "tone", "facts"], "visitors": ["visits", "pages", "parts", "ways", "acts", "camps", "lands"]}, "aim_rule": "The page a business wants a followed word to lead to, chosen by a person. It is told when search showed another own page most in the last 28 days whose figures are read.",
   "parts": [
    "health",
    "visits",
