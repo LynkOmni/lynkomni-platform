@@ -3,6 +3,8 @@ __pycache__/
 ts/dist/
 mail/dist/
 mail/private/
+cruxmail/dist/
+cruxmail/private/
 cli/dist/
 ts/node_modules
 node_modules

@@ -13,6 +13,7 @@ with open(os.path.join(ROOT, "catalog", "addresses.v1.json"), encoding="utf-8") 
     _ADDR = json.load(_f)
 RULE = _ADDR["storefront"]
 PREFIX = RULE["prefix"]
+RETIRED = tuple(RULE["retired_prefixes"])                 # old side prefixes: only a redirect to PREFIX, never a page
 SIDES = ("internal", "external")
 PUBLIC_HOSTS = ("shop.lynkomni.com", "pay.lynkomni.com")
 LISTS = tuple(RULE["public"]["lists"])
@@ -23,16 +24,38 @@ def _match(pattern, path):
     return len(a) == len(b) and all(x == y or (x.startswith("{") and x.endswith("}")) for x, y in zip(a, b))
 
 
+def under(prefix, path):
+    """True for the prefix itself and everything below it, whole words only (/e and /e/pos, never /events)."""
+    return path == prefix or path.startswith(prefix + "/")
+
+
+def current_path(app_path):
+    """An app address under a retired side prefix as it is written now (/external/pos and /ext/pos are /e/pos); every other
+    address comes back unchanged. The words after the prefix never change here (core/addresses.py redirect moves those)."""
+    path, rest = cut(app_path)
+    for old in RETIRED:
+        if under(old, path):
+            return PREFIX + path[len(old):].rstrip("/") + rest
+    return app_path
+
+
+def cut(address):
+    """The path, and what follows it (the ? part and the # part)."""
+    at = min((i for i in (address.find("?"), address.find("#")) if i >= 0), default=len(address))
+    return address[:at], address[at:]
+
+
 def side_of(address):
-    """The side of an address: 'external' for /external... in the app and for the public Storefront pages (a seller's page,
-    an offer, Explore, buying an offer); 'internal' for everything else. Takes a path or host + path."""
+    """The side of an address: 'external' for /e... in the app and for the public Storefront pages (a seller's page,
+    an offer, Explore, buying an offer); 'internal' for everything else. Takes a path or host + path. An old address under a
+    retired prefix is still external, so a saved link never lands a person on the workspace side by mistake."""
     host, path = ("", address)
     if not address.startswith("/"):
         host, _, rest = address.partition("/")
         path = "/" + rest
-    path = path.split("?", 1)[0].split("#", 1)[0] or "/"
+    path = cut(path)[0] or "/"
     if host in ("", "app.lynkomni.com"):
-        return "external" if path == PREFIX or path.startswith(PREFIX + "/") else "internal"
+        return "external" if under(PREFIX, current_path(path)) else "internal"
     if host == "pay.lynkomni.com":
         return "external" if _match("/listings/{LOLST}", path) else "internal"
     if host == "shop.lynkomni.com":
@@ -48,7 +71,7 @@ def side_of(address):
 
 
 def storefront_path(workspace_path):
-    """The Storefront twin of a workspace app path (fixed format: /external + the path). Only mirrored paths have one."""
+    """The Storefront twin of a workspace app path (fixed format: /e + the path). Only mirrored paths have one."""
     if workspace_path not in RULE["mirrors"]:
         raise ValueError(f"{workspace_path} has no Storefront side (shared or workspace only)")
     return PREFIX + workspace_path

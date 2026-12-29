@@ -1,9 +1,9 @@
 """Looks at the mail screens in a real browser: phone, tablet and computer, light and dark. It keeps a picture of each, and fails when something is cut off,
 runs over the edge, or a button is too small to touch. Usage: python3 mail/app/shots.py [folder for the pictures] [chromium, webkit or firefox]. WebKit is what Safari is made from, Chromium what Chrome,
 Edge, Opera and Samsung Internet are made from. These are the engines on a computer that pretends the size: not a real phone."""
-import pathlib, sys, struct, zlib
+import os, pathlib, sys, struct, zlib
 from playwright.sync_api import sync_playwright
-ROOT = pathlib.Path(__file__).resolve().parents[2]; PAGES = {"": (ROOT / "mail/dist/page/index.html").as_uri(), "second colours ": (ROOT / "mail/dist/page/second.html").as_uri()}; PAGE = PAGES[""]; ENGINE = sys.argv[2] if len(sys.argv) > 2 else "chromium"; OUT = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "/tmp/mail-shots"); OUT.mkdir(parents=True, exist_ok=True)
+ROOT = pathlib.Path(__file__).resolve().parents[2]; PAGES = {"": (ROOT / "mail/dist/page/index.html").as_uri(), "second colours ": (ROOT / os.environ.get("MAIL_SECOND", "mail/dist/page/second.html")).as_uri()}; PAGE = PAGES[""]; ENGINE = sys.argv[2] if len(sys.argv) > 2 else "chromium"; OUT = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "/tmp/mail-shots"); OUT.mkdir(parents=True, exist_ok=True)
 SIZES = {"phone": (390, 844), "small-phone": (320, 640), "usual-phone": (360, 780), "phone-sideways": (844, 390), "fold": (673, 841), "tablet": (820, 1180), "tablet-sideways": (1180, 820), "computer": (1440, 900), "wide": (1920, 1080), "small-sideways": (640, 360)}
 if len(sys.argv) > 3: k, n = map(int, sys.argv[3].split("/")); SIZES = {x: SIZES[x] for x in list(SIZES)[k - 1::n]}         # GitHub looks at the sizes in parts side by side
 CHECK = r"""() => { const bad = [], W = innerWidth, H = innerHeight, seen = (e) => { if (e.closest('details:not([open])') && !e.closest('summary')) return false; const r = e.getBoundingClientRect(), s = getComputedStyle(e); return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.opacity !== '0' && r.right > 0 && r.left < W && r.bottom > 0 && r.top < H; }, says = (e) => `${e.className?.baseVal ?? e.className} ${(e.getAttribute('aria-label') || e.textContent || '').trim().slice(0, 40)}`;

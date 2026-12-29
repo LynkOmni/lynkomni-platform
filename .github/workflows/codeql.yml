@@ -7,6 +7,7 @@ on:
   push: {branches: [main]}
   pull_request:
   schedule: [{cron: "33 4 * * 2"}]   # weekly, so new CodeQL rules also check code that has not changed
+env: {GIT_HTTP_LOW_SPEED_LIMIT: 50000, GIT_HTTP_LOW_SPEED_TIME: 60}   # a stuck download of the code is dropped after a minute and tried again, instead of using up the whole job
 concurrency:
   group: codeql-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}

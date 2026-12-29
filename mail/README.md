@@ -1,6 +1,7 @@
 # The mail engine
 
 One engine makes two apps: the group's own private mail, and the same system for LynkOmni's customers.
+What belongs to the group's own app alone stands in `cruxmail/`, never here: the engine and the customers' app take nothing from that folder.
 The plan is EMAIL, locked by the owner on 27 December 2026. `plan.v1.json` holds its 164 functions and how far each one is.
 `RECORD.md` holds what was improved on the way and which of the 50 tests have passed.
 

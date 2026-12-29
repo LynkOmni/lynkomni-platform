@@ -16,7 +16,7 @@
   {
    "id": "security",
    "senders": [
-    "no-reply@notify.lynkomni.com"
+    "no-reply@mail.lynkomni.com"
    ],
    "optional": false,
    "may_pause": false
@@ -24,9 +24,9 @@
   {
    "id": "documents",
    "senders": [
-    "receipts@notify.lynkomni.com",
-    "invoices@notify.lynkomni.com",
-    "bookings@notify.lynkomni.com"
+    "receipts@mail.lynkomni.com",
+    "invoices@mail.lynkomni.com",
+    "bookings@mail.lynkomni.com"
    ],
    "optional": false,
    "may_pause": false
@@ -34,10 +34,10 @@
   {
    "id": "account",
    "senders": [
-    "notifications@notify.lynkomni.com",
-    "billing@notify.lynkomni.com",
-    "developers@notify.lynkomni.com",
-    "status@notify.lynkomni.com"
+    "notifications@mail.lynkomni.com",
+    "billing@mail.lynkomni.com",
+    "developers@mail.lynkomni.com",
+    "status@mail.lynkomni.com"
    ],
    "optional": false,
    "may_pause": false
@@ -63,7 +63,7 @@
    "reject"
   ],
   "domains": [
-   "notify.lynkomni.com",
+   "mail.lynkomni.com",
    "news.lynkomni.com"
   ]
  },
