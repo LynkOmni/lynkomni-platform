@@ -47,8 +47,11 @@ def day(seed, zone):
         elif k < .72: i = some("on_way"); act("closed_road", i, rnd.choice([1000, 9000]), 300) if rnd.random() < .2 else None; act("end", i, drv(i))
         elif k < .77: i = some("asked", "accepted", "on_way"); act("change", i, rnd.choice([{"to": at()}, {"stops": [at()]}, {"to": "Moon"}])); act("agree", i, V[i]["customer"] if i in V else "x", rnd.random() < .7)
         elif k < .82: i = some("done"); due = V[i]["price"]["total"] - V[i]["credit"] if i in V else 5; act("cash", i, due + rnd.choice([0, 100, -5]), rnd.choice([0, 0, 40]))
-        elif k < .85: i = rnd.choice(ds); act("worked", i); act("can", i, rnd.choice([0, 300])); act("looked", i, rnd.choice("dc"), rnd.random() < .8); act("back_on", i, "d"); act("move", i, at(), "c"); act("face", i, rnd.random() < .9, zone); act("back_on", i, "m")
-        elif k < .92:
+        elif k < .88:
+            i = some("done"); c = V[i]["customer"] if i in V else "x"; act("lose", i, rnd.choice(["medicine", "bag", "phone", "cat"]), rnd.choice([c, c, c, "x"])); act("bring", i, c) if rnd.random() < .3 else None; act("lost_seen", i, rnd.random() < .8, "c"); act("bring", i, rnd.choice([c, c, "x"])); act("lost_back", i, "c") if rnd.random() < .8 else None
+            act("say", i, rnd.choice(["came_late", "came_late", "rude", "longer_way", "sad"]), c); act("answered", i, rnd.choice([0, 100, 100, 10 ** 9, -1]), rnd.choice("dod"))
+        elif k < .90: i = rnd.choice(ds); act("worked", i); act("can", i, rnd.choice([0, 300])); act("looked", i, rnd.choice("dc"), rnd.random() < .8); act("back_on", i, "d"); act("move", i, at(), "c"); act("face", i, rnd.random() < .9, zone); act("back_on", i, "m")
+        elif k < .945:
             a, b = rnd.choice([("Air", at()), (at(), "Air")]); r = act("x_book", {"key": f"x{n}", "guest": f"g{n % 5}", "from": a, "to": b, "at": w["t"] + rnd.choice([H, 3 * H, 5 * H, 30 * H]), "price": rnd.choice([1500, 2001]), "people": rnd.choice([1, 2, 5, 9]), "bags": rnd.choice([0, 2, 7]), "needs": rnd.choice([[], [], ["ramp"], ["dog"]]), "flight": "LK 1", "step_price": 200, "paid": rnd.random() < .5, **({"car": rnd.choice(["X1", "X2"])} if rnd.random() < .2 else {})})
             if r["ok"]: trips.append(r["id"]); act("x_paid", r["id"]) if rnd.random() < .5 else None
         elif trips:

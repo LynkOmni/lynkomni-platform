@@ -5,14 +5,22 @@ every operator, on core/cabs.py and services/live_desk.py.
 - Places and ways are the operator's own table. Where a driver waits is one of those places; no position is ever sent here, and no customer sees where drivers are, only how long it takes.
 - Paid is only the licensed partner's answer, or cash a driver or a desk took. Money back stays owed until `refunded`. Change a driver could not give is the rider's, off their next ride.
 - Names of riders and drivers are kept in the vault. No event carries a name, a plate, a place or a code. A rider sees the driver's name and plate once that driver is on the way to them."""
+import secrets
+import time
+
 from contract.tools.validate_contract import uuid4
 from core.bookings import DAY, no
 from core.cabs import KINDS, R, RULES, SMALL, XF, Cabs, whole
+from core.secrethash import lookup_digest
 from services.bookings import CASH, _ts
+from services.improvements import Table
 from services.live_desk import KEPT, LiveDesk, People
 
 PAY_S, LIVE_RIDE, LIVE_TRIP = 600, ("asked", "accepted", "on_way"), ("planned", "waiting", "on_way")
 SENDS = {"end", "drop", "cancel", "looked", "back_on", "face", "move", "add_driver", "set_way"}                 # after these somebody may be free for whoever waits
+
+
+def new_link(): return secrets.token_urlsafe(24)
 
 
 class Rides(LiveDesk):
@@ -20,12 +28,14 @@ class Rides(LiveDesk):
 
     def __init__(s, platform):
         super().__init__(platform); act = lambda op: lambda e, by, a: getattr(e, op)(*a, by); role = lambda what, f: lambda e, by, a: f(e, by, a) if e.may(by, what) else no("not_allowed")
-        s.ops |= {"look": s._look, "offers": s._offers, "x_offer": s._x_offer, "mine": s._mine, "ask": s._ask_ride, "x_book": s._x_book, "pay": s._pay, "cancel": s._cancel, "change": s._change, "agree": s._agree, "quiet": s._quiet, "flight": s._flight, "desk": s._desk}
+        s.ops |= {"look": s._look, "offers": s._offers, "x_offer": s._x_offer, "mine": s._mine, "ask": s._ask_ride, "x_book": s._x_book, "pay": s._pay, "cancel": s._cancel, "change": s._change, "agree": s._agree, "quiet": s._quiet, "flight": s._flight, "desk": s._desk, "lose": s._lose, "bring": s._bring, "say": s._say, "follow": s._follow, "unfollow": s._unfollow}; s.links = Table(platform.c.store.db, "cb_follow")
         own = lambda e, i: s.rec(e, i).get("customer") or s.rec(e, i).get("guest")
         s.does = {**{op: act(op) for op in ("set_way", "set_rules", "back_on", "move", "x_go")}, "add_driver": s._a_driver, "add_xcar": lambda e, by, a: e.add_xcar({**{k: a[0][k] for k in ("id", "seats", "bags", "at", "has", "own") if k in a[0]}, "driver": s._keep(e.people.m, a[0]["driver"])}, by) if e.may(by, "set_up") else no("not_allowed"), "looked": lambda e, by, a: e.looked(a[0], by, a[1] is True), "face": role("desk", lambda e, by, a: e.face(a[0], a[1] is True, s.zone(e.people.m))),
                   "ask": s._a_ask, "match": role("desk", lambda e, by, a: {"ok": True, "sent": e.match()}), **{op: role("see", lambda e, by, a, op=op: getattr(e, op)(*a)) for op in ("drop", "at_door", "start", "end")}, "cash": role("see", s._a_cash), "cancel": role("desk", lambda e, by, a: s._off(e, a[0], own(e, a[0]), "business")),
                   "change": role("desk", lambda e, by, a: e.change(a[0], s._other(a[1]))), "agree": role("desk", lambda e, by, a: e.agree(a[0], own(e, a[0]), a[1] is True)), "x_book": s._a_x_book, "x_cash": role("desk", s._a_x_cash), "cash_back": role("desk", lambda e, by, a: s._back(e, a[0], a[1], CASH + str(a[2]))),
-                  "x_flight": role("desk", lambda e, by, a: e.x_flight(*a)), "x_agree": role("desk", lambda e, by, a: e.x_agree(a[0], own(e, a[0]), a[1] is True)), "x_cancel": role("desk", lambda e, by, a: s._off(e, a[0], own(e, a[0]), "business")), "snow": role("set_up", s._a_snow)}
+                  "x_flight": role("desk", lambda e, by, a: e.x_flight(*a)), "x_agree": role("desk", lambda e, by, a: e.x_agree(a[0], own(e, a[0]), a[1] is True)), "x_cancel": role("desk", lambda e, by, a: s._off(e, a[0], own(e, a[0]), "business")), "snow": role("set_up", s._a_snow), "lost_seen": role("see", s._a_lost_seen), "lost_back": role("see", s._a_lost_back), "answered": role("set_up", s._a_answered)}
+
+    def call(s, person, m, op, a=None, now=None): return s.followed((a or {}).get("code"), now) if op == "followed" else super().call(person, m, op, a, now)   # the link is the way in: a family needs no account
 
     # ---- the engine of one operator
     def _biz(s, m): return s.p.business.db.execute("select country, name from biz where lynkoid=?", (m,)).fetchone()
@@ -38,7 +48,7 @@ class Rides(LiveDesk):
     @staticmethod
     def acct(r): return r.setdefault("acct", {"paid": [], "back": [], "owed_back": 0, "fee": 0, "way": "online"})
     def _in(s, r): return sum(p["amount"] for p in s.acct(r)["paid"])
-    def _total(s, r): return r["price"]["total"] - r["credit"] if "ask" in r else r["price"]
+    def _total(s, r): return r["price"]["total"] - r["credit"] + r.get("extra", 0) - r.get("less", 0) if "ask" in r else r["price"]
     def due(s, r): return s._total(r) - s._in(r) + sum(b["amount"] for b in s.acct(r)["back"])
 
     def tell(s, m, e, r, told):
@@ -124,7 +134,7 @@ class Rides(LiveDesk):
         e.sweep(); return {"ok": True, "credit": e.s["credits"].get(who, 0), "rides": [s._card(e, r) for r in e.s["rides"].values() if r["customer"] == who and r["asked"] > s.t - KEPT and not (r["state"] == "cancelled" and not s._in(r) and not r["driver"])], "trips": [s._x_card(e, t) for t in e.s["trips"].values() if t["guest"] == who and t["at"] > s.t - KEPT and not (t["state"] == "off" and not s._in(t))]}
     def _money(s, r): a = s.acct(r); return {"id": r["told"]["id"], "way": a["way"], "paid": s._in(r) - sum(b["amount"] for b in a["back"]), "fee": a["fee"], "owed": a["owed_back"], "due": max(0, s.due(r))}
     def _card(s, e, r):
-        d = e.s["drivers"].get(r["driver"] or ""); return {**{k: r[k] for k in ("ask", "price", "asked", "arrives", "state", "started", "ended", "next", "credit", "hold")}, "steps": [{"t": x["t"], "what": x["what"]} for x in r["steps"]], "driver": d and {"name": s.p.vault.get(d["name"]) or "", "plate": d["plate"]}, "fee_now": e.cancel_fee(r["id"]), **s._money(r)}
+        d = e.s["drivers"].get(r["driver"] or ""); return {**{k: r[k] for k in ("ask", "price", "asked", "arrives", "state", "started", "ended", "next", "credit", "hold")}, **{k: r[k] for k in ("lost", "extra", "less", "said") if k in r}, "followed": sum(1 for _, x in s.links.items() if x["pub"] == r["told"]["id"]), "steps": [{"t": x["t"], "what": x["what"]} for x in r["steps"]], "driver": d and {"name": s.p.vault.get(d["name"]) or "", "plate": d["plate"]}, "fee_now": e.cancel_fee(r["id"]), **s._money(r)}
     def _x_card(s, e, t):
         c = e.s["xcars"].get(t["car"] or ""); return {**{k: t[k] for k in ("people", "bags", "needs", "from", "to", "flight", "at", "price", "code", "state", "free_min", "step_price", "asks", "until")}, "booked": t["paid"], "no": t["id"][1:], "car": c and {"id": c["id"], "driver": s.p.vault.get(c["driver"]) or "", "seats": c["seats"], "bags": c["bags"]}, "fee_now": e.x_fee(t["id"]), **s._money(t)}
 
@@ -170,6 +180,41 @@ class Rides(LiveDesk):
         if x["ok"]:
             for p in dict.fromkeys([*s.p.account.safe.trusted(who), m, *(k.split("|", 1)[1] for k, y in s.p.shared.roles.items() if k.startswith(m + "|") and y["role"] == "manager")]): s.p.notifier.notify("duress_alert", p, f"ride:{r['told']['id']}:{s.t // 300}", s.t, business=m, record=r["told"]["id"])
         return x
+    # ---- after the ride, and a family that follows it
+    def _lose(s, e, m, who, a): return e.lose(s._own(e, m, who, a)["id"], str(a["what"]), who)
+    def _bring(s, e, m, who, a): r = s._own(e, m, who, a); x = e.bring(r["id"], who); return {**x, "amount": max(0, s.due(r))} if x["ok"] else x
+    def _say(s, e, m, who, a): return e.say(s._own(e, m, who, a)["id"], str(a["what"]), who)
+    def _follow(s, e, m, who, a):
+        """A link for the family. Its code travels after the # of the address, is kept only as a digest and ends with the ride."""
+        r = s._own(e, m, who, a); pub = r["told"]["id"]
+        if "ask" not in r or r["state"] not in LIVE_RIDE: return no("state")
+        if sum(1 for _, x in s.links.items() if x["pub"] == pub) >= R["after"]["follow_links"]: return no("too_many")
+        code = new_link(); s.links.put(lookup_digest(code), {"pub": pub, "m": m, "id": r["id"]}); return {"ok": True, "follow": code}
+    def _unfollow(s, e, m, who, a):
+        pub = s._own(e, m, who, a)["told"]["id"]
+        for k in [k for k, x in s.links.items() if x["pub"] == pub]: s.links.pop(k)
+        return {"ok": True}
+    def followed(s, code, now=None):
+        """What the family sees: the way, the car and when the rider arrives. Never the price, the rider's name, a phone number or where the car is."""
+        x = s.links.get(lookup_digest(str(code)[:80])); s.t = int(time.time() if now is None else now)
+        if x is None: return no("none")
+        e = s.engine(x["m"]); r = e.ride(x["id"]); d = e.s["drivers"].get(r["driver"] or "")
+        if r["state"] == "cancelled" or (r["ended"] and s.t > r["ended"] + R["after"]["follow_ends_s"]): s.links.pop(lookup_digest(str(code)[:80])); return no("over")
+        go = r["started"] or r["arrives"]; return {"ok": True, "from": r["ask"]["from"], "to": r["ask"]["to"], "state": r["state"], "there": r["ended"] or (go + r["price"]["s"] if go else None), "driver": d and {"name": s.p.vault.get(d["name"]) or "", "plate": d["plate"]}, "business": s._biz(x["m"])[1], "now": s.t, "zone": s.zone(x["m"])}
+    def _told_lost(s, e, r): s.p.notifier.notify("booking_left_behind", r["customer"], f"lost:{r['told']['id']}:{len(r['steps'])}", s.t, business=e.people.m, record=r["told"]["id"]) if s._person(r["customer"]) else None
+    def _a_lost_seen(s, e, by, a):
+        x = e.lost_seen(a[0], a[1] is True, by)
+        if x["ok"]: s._told_lost(e, e.ride(a[0]))
+        return x
+    def _a_lost_back(s, e, by, a):
+        """Given back to the rider. What bringing it cost and was not paid online is paid to the driver in cash now."""
+        x = e.lost_back(a[0], by); r = e.ride(a[0])
+        if x["ok"] and (d := s.due(r)) > 0: s.acct(r)["paid"].append({"amount": d, "ref": f"{CASH}{a[0]}:{len(s.acct(r)['paid'])}"})
+        return x
+    def _a_answered(s, e, by, a):
+        x = e.answered(a[0], a[1], by); r = e.ride(a[0])
+        if x["ok"] and s._person(r["customer"]): s.p.notifier.notify("booking_answered", r["customer"], f"said:{r['told']['id']}:{len(r['steps'])}", s.t, business=e.people.m, record=r["told"]["id"])
+        return x
     def _flight(s, e, m, who, a):
         """The guest's flight lands at another time: the vehicle comes then, or it is said at once that none is free."""
         t = s._own(e, m, who, a)
@@ -200,7 +245,7 @@ class Rides(LiveDesk):
     def _a_cash(s, e, by, a):
         i, given, back = a; r = e.ride(i); x = e.cash(i, given, back)
         if x["ok"]:
-            d = s.due(r)
+            d = s.due(r) - (r["lost"]["pays"] if (r.get("lost") or {}).get("state") == "coming" else 0)
             if d > 0: s.acct(r)["paid"].append({"amount": d, "ref": f"{CASH}{i}"})
             if x["kept"]: s.p.booking_office.pass_money(e.people.m, sold=x["kept"], account="1000")
         return x

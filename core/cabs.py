@@ -10,7 +10,7 @@ from core.bookings import SAFE, date_of, no, share
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 R = json.load(open(os.path.join(ROOT, "catalog", "rides.v1.json"), encoding="utf-8"))
 XF, KINDS, SMALL = R["transfer"], ("drivers", "rides", "xcars", "trips"), ("ways", "credits", "drops", "help")
-INF = float("inf")
+INF, AFTER = float("inf"), R["after"]
 RULES = {"currency": "", "fares": [], "law_most_bp": None, "own_most_bp": 0, "detour_most_bp": 0, "free_cancel_s": 120, "cancel_fee": 0, "kind_bp": {}, "share_bp": 0, "airports": [], "xfer": None}
 
 
@@ -231,6 +231,43 @@ class Cabs:
         if given < due or kept < 0: return no("not_whole")
         if kept: s.s["credits"][r["customer"]] = s.s["credits"].get(r["customer"], 0) + kept
         s._step(r, "cash", r["driver"]); return {"ok": True, "kept": kept}
+    # ---- after the ride: something left in the car, and something that was not right
+    def _over(s, i, who): r = s.ride(i); return r if r and who == r["customer"] and r["state"] == "done" and s.now() - r["ended"] <= AFTER["days"] * 86400 else None
+    def lose(s, i, what, who):
+        """Something stayed in the car. Bringing it back costs the way back at this ride's own prices; medicine costs nothing."""
+        r = s._over(i, who)
+        if what not in R["left_behind"]: return no("none")
+        if not r or (r.get("lost") or {}).get("state") in ("asked", "found", "coming"): return no("state")
+        w, f = s.way(r["ask"]["to"], r["ask"]["from"]) or r["price"], r["price"]["fare"]; pays = 0 if what == "medicine" else max(f["least"], f["base"] + half(f["km"] * w["m"], 1000) + half(f["minute"] * w["s"], 60))
+        r["lost"] = {"what": what, "t": s.now(), "state": "asked", "pays": pays}; s._t("rides", i); return {"ok": True, "pays": pays}
+    def lost_seen(s, i, found, by):
+        r = s.ride(i)
+        if not r or (r.get("lost") or {}).get("state") != "asked": return no("state")
+        r["lost"]["state"] = "found" if found else "gone"; s._step(r, "lost_found" if found else "lost_gone", by); return {"ok": True}
+    def bring(s, i, who):
+        """The rider says yes to the price of bringing it back. Only then does anybody drive."""
+        r = s.ride(i)
+        if not r or who != r["customer"] or (r.get("lost") or {}).get("state") != "found": return no("state")
+        r["lost"]["state"] = "coming"; r["extra"] = r.get("extra", 0) + r["lost"]["pays"]; s._t("rides", i); return {"ok": True, "pays": r["lost"]["pays"]}
+    def lost_back(s, i, by):
+        r = s.ride(i)
+        if not r or (r.get("lost") or {}).get("state") != "coming": return no("state")
+        r["lost"]["state"] = "back"; s._step(r, "lost_back", by); return {"ok": True}
+    def say(s, i, what, who):
+        """What was not right. What the ride itself can answer is answered at once; the rest is for a person at the business."""
+        r = s._over(i, who)
+        if what not in AFTER["says"]: return no("none")
+        if not r or (r.get("said") or {}).get("state") == "open": return no("state")
+        here = next((x["t"] for x in r["steps"] if x["what"] == "at_door"), None); n = max(0, here - r["arrives"]) if what == "came_late" and here is not None and r["arrives"] is not None else None
+        if n is not None and n <= AFTER["late_over_s"]: return {"ok": True, "open": False, "late_min": half(n, 60)}
+        r["said"] = {"what": what, "t": s.now(), "state": "open", "less": 0, "late_min": None if n is None else half(n, 60)}; s._t("rides", i); return {"ok": True, "open": True, "late_min": r["said"]["late_min"]}
+    def answered(s, i, less, by):
+        """A manager's answer, with money back when it was the business's fault: never more than the ride cost."""
+        r = s.ride(i)
+        if not s.may(by, "set_up"): return no("not_allowed")
+        if not r or (r.get("said") or {}).get("state") != "open": return no("state")
+        if not whole(less) or less > r["price"]["total"] - r["credit"] - r.get("less", 0): return no("not_whole")
+        r["said"]["state"], r["said"]["less"], r["less"] = "answered", less, r.get("less", 0) + less; s._step(r, "answered", by); return {"ok": True}
     def use_credit(s, i): r = s.ride(i); have = s.s["credits"].get(r["customer"], 0); r["credit"] = min(have, r["price"]["total"]); s.s["credits"][r["customer"]] = have - r["credit"]; s._t("rides", i); return r["price"]["total"] - r["credit"]
 
     # ---- airport transfers: a vehicle, people and bags in it, and the flight it follows

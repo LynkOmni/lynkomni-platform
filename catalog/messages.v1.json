@@ -3019,6 +3019,46 @@
    "note": "Somebody asked for a trip for work that needs a yes: the owner and every manager but the person who asked (services/booking_work.py). Never the reason or the price"
   },
   {
+   "id": "booking_left_behind",
+   "area": "bookings",
+   "trigger": "a driver looked for something left in the car",
+   "audience": "customer",
+   "basis": "transaction",
+   "priority": "normal",
+   "channels": [
+    "bell",
+    "push",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "update",
+   "can_turn_off": true,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 8,
+   "note": "Told to the rider: found or not; what it is stays on the ride's own page"
+  },
+  {
+   "id": "booking_answered",
+   "area": "bookings",
+   "trigger": "a business answered what a customer said was not right",
+   "audience": "customer",
+   "basis": "transaction",
+   "priority": "normal",
+   "channels": [
+    "bell",
+    "push",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "update",
+   "can_turn_off": true,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 8,
+   "note": "Told to the customer; the answer is on the booking's own page"
+  },
+  {
    "id": "booking_work_yes",
    "area": "bookings",
    "trigger": "a trip for work was approved",

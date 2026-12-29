@@ -34,6 +34,8 @@ class DeskCabs extends LiveCabs {
   override start(id: string, d: string): CbRes { return this.told("start", [id, d], () => super.start(id, d)); }
   override end(id: string, d: string): ReturnType<LiveCabs["end"]> { return this.told("end", [id, d], () => super.end(id, d)); }
   override cash(id: string, given: number, back: number): ReturnType<LiveCabs["cash"]> { return this.told("cash", [id, given, back], () => super.cash(id, given, back)); }
+  override lostSeen(id: string, found: boolean, by: string): CbRes { return this.told("lost_seen", [id, found], () => super.lostSeen(id, found, by), by); }
+  override answered(id: string, less: number, by: string): CbRes { return this.told("answered", [id, less], () => super.answered(id, less, by), by); }
   override cancel(id: string, who: string): ReturnType<LiveCabs["cancel"]> { return this.told("cancel", [id], () => super.cancel(id, who)); }
 }
 class DeskTransfers extends LiveTransfers {
@@ -55,6 +57,8 @@ export class CabDesk extends ActDesk<never> {
   who(by: string): void { this.D.by = by; }
   /** A guest paid the desk or the driver for a transfer. */
   paidCash(id: string): CbRes { const x = this.money.get(id), t = this.T.trips.get(id), due = x?.due ?? t?.price ?? 0; if (!t || due <= 0) return cbNo("state"); return this.once.run(this.D, "x_cash", this.D.by, [id], () => { this.money.set(id, { id, way: "cash", paid: t.price, fee: 0, owed: 0, due: 0 }); return { ok: true }; }); }
+  /** What stayed in the car is with the rider again, and what bringing it cost was paid to the driver in cash when nothing was paid before. */
+  lostBack(id: string): CbRes { const x = this.money.get(id); return this.once.run(this.D, "lost_back", this.D.by, [id], () => { const r = this.C.lostBack(id, this.D.by); if (r.ok && x && x.due > 0) this.money.set(id, { ...x, paid: x.paid + x.due, due: 0 }); return r; }); }
   /** Cash that was too much is given back at the desk. */
   cashBack(id: string): CbRes { const x = this.money.get(id); if (!x || x.way !== "cash" || x.owed <= 0) return cbNo("state"); const key = this.D.next("b"); return this.once.run(this.D, "cash_back", this.D.by, [id, x.owed, key], () => { this.money.set(id, { ...x, paid: x.paid - x.owed, owed: 0 }); return { ok: true }; }); }
   protected take(x: Record<string, unknown>): void {
@@ -69,8 +73,10 @@ export interface CgShop { business: string; name: string; handle: string; local:
 export interface CgXAsk { way: "out" | "in"; airport: string; place: string; at: number; people: number; bags: number; needs: string[] }
 export type CgXOffer = { why: string } | { from: string; to: string; at: number; price: number; car: string; seats: number; bags: number; step: number; parts: { what: string; min: number }[] };
 interface CgLook { zone: string; places: string[]; ways: CgWays; rules: CbRules; kinds: Partial<Record<CbKind, number>>; credit: number }
-type CgRide = CgMoney & Pick<CbRide, "ask" | "price" | "asked" | "arrives" | "state" | "started" | "ended" | "next" | "credit" | "hold"> & { steps: { t: number; what: string }[]; driver: { name: string; plate: string } | null };
+type CgRide = CgMoney & Pick<CbRide, "ask" | "price" | "asked" | "arrives" | "state" | "started" | "ended" | "next" | "credit" | "hold" | "lost" | "extra" | "less" | "said" | "followed"> & { steps: { t: number; what: string }[]; driver: { name: string; plate: string } | null };
 type CgTrip = CgMoney & Omit<XfTrip, "id" | "guest" | "car" | "paid"> & { booked: boolean; no: string; car: { id: string; driver: string; seats: number; bags: number } | null };
+/** What a family sees of a ride. */
+export interface CgSeen { from: string; to: string; state: CbRide["state"]; there: number | null; driver: { name: string; plate: string } | null; business: string; zone: string }
 type CgCall = (business: string, op: string, a: Record<string, unknown>) => Promise<BdAnswer>;
 const CG_FRESH_S = 45;
 export class CabRide {
@@ -89,6 +95,8 @@ export class CabRide {
     for (const { way, paid, fee, owed, due, booked, car, ...t } of b["trips"] as CgTrip[]) { this.at.set(t.id, m); this.money.set(t.id, { id: t.id, way, paid, fee, owed, due, until: t.until }); if (car) T.cars.set(car.id, { ...car, at: "", free_at: 0, has: [], papers: { driver: [], car: [] } }); T.trips.set(t.id, { ...t, guest: me, car: car?.id ?? null, paid: booked }); }
     this.shops.set(m, { business: m, name: x.name ?? had?.name ?? "", handle: x.handle ?? had?.handle ?? "", local: x.local ?? had?.local ?? false, transfer: x.transfer ?? had?.transfer ?? false, zone: k.zone, credit: b["credit"] as number, C, T, M }); return true;
   }
+  /** What a family sees with its link; nobody has to be signed in for it. */
+  watched(code: string): BdAnswer | null { return this.know("", "followed", { code }) ?? null; }
   shop(order: string): string { return this.at.get(order) ?? ""; }
   async open(m: string): Promise<boolean> { const ok = await this.read({ business: m }); this.h.after(); return ok; }
   /** The cloud's answer to a question, asked once and again when it is old. Undefined while nobody has answered. */
@@ -104,5 +112,5 @@ export class CabRide {
   async ride(m: string, a: CbAsk, way: "online" | "cash"): Promise<{ order: string; amount: number } | null> { return this.once(m, "ask", { from: a.from, to: a.to, kind: a.kind ?? "taxi", people: a.people ?? 1, needs: a.needs ?? [], way }); }
   async transfer(m: string, a: CgXAsk, flight: string): Promise<{ order: string; amount: number } | null> { return this.once(m, "x_book", { ...a, flight }); }
   async pay(order: string): Promise<{ code: string | null; amount: number } | null> { const r = await this.step(this.shop(order), "pay", { order }); return r ? { code: (r["pay"] as string | undefined) ?? null, amount: Number(r["amount"] ?? 0) } : null; }
-  async act(order: string, op: "cancel" | "change" | "agree" | "quiet" | "flight", a: Record<string, unknown> = {}): Promise<BdAnswer | null> { return this.step(this.shop(order), op, { order, ...a }); }
+  async act(order: string, op: "cancel" | "change" | "agree" | "quiet" | "flight" | "lose" | "bring" | "say" | "follow" | "unfollow", a: Record<string, unknown> = {}): Promise<BdAnswer | null> { return this.step(this.shop(order), op, { order, ...a }); }
 }

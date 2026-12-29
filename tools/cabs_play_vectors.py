@@ -17,18 +17,18 @@ M, T = "0192f0c1-0000-4000-8000-000000000005", 1796720400                       
 
 def cloud(use):
     """The real services with one taxi business in them, and names that are the same each time."""
-    was_mode, was = os.environ.get("LYNK_MODE"), (Q.uuid4, S.uuid7); os.environ["LYNK_MODE"] = "sandbox"; n = {"i": 0}
+    was_mode, was = os.environ.get("LYNK_MODE"), (Q.uuid4, S.uuid7, Q.new_link); os.environ["LYNK_MODE"] = "sandbox"; n = {"i": 0}
     def new(kind):
         def f(): n["i"] += 1; return f"0192f0c1-0000-{kind}000-8000-{n['i']:012d}"
         return f
-    Q.uuid4, S.uuid7 = new(4), new(7)
+    Q.uuid4, S.uuid7, Q.new_link = new(4), new(7), new(9)
     try:
         p = Platform(); p.business.create(M, "Neighbour Taxi", "shop", "RW", "RWF", now=T); p.account.identity_confirmed = lambda who: who == M; p.bookings.code = lambda: "4711"
         for who, role in (("max", "manager"), ("dee", "staff")): p.shared.set_role(M, who, role, M)
         def ask(who, m, op, a, t): return getattr(p.rides, op)(a["order"], a["amount"], a["ref"], t) if op in ("paid", "refunded") else p.rides.call(who, m, op, a, t)
         return use(p, {"business": M, "t": T, "people": [{"id": M, "role": "owner"}, {"id": "max", "role": "manager"}, {"id": "dee", "role": "desk"}]}, lambda *q: json.loads(json.dumps(ask(*json.loads(json.dumps(q))))))
     finally:
-        Q.uuid4, S.uuid7 = was
+        Q.uuid4, S.uuid7, Q.new_link = was
         if was_mode is None: os.environ.pop("LYNK_MODE")
         else: os.environ["LYNK_MODE"] = was_mode
 
@@ -43,8 +43,11 @@ def build(p, setup, ask):
     return {"setup": setup, "steps": steps}
 
 
+def same(x): return {**x, "pay": 0}
+
+
 def check(p, setup, ask):
-    v = json.load(open(OUT, encoding="utf-8")); return v["setup"] == setup and all({**ask(*s["q"]), "pay": 0} == {**s["out"], "pay": 0} for s in v["steps"])                 # the code of a pay page is new each time
+    v = json.load(open(OUT, encoding="utf-8")); return v["setup"] == setup and all(same(ask(*s["q"])) == same(s["out"]) for s in v["steps"])                 # the code of a pay page is new each time
 
 
 if __name__ == "__main__":

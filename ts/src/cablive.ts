@@ -14,7 +14,7 @@ export interface CbRules { currency: string; fares: CbFare[]; /** Highest part o
 export interface CbDriver { id: string; name: string; plate: string; kind: CbKind; seats: number; helmets: number; needs: string[]; at: string; free_at: number; idle_since: number; papers: Map<string, "ok" | "no" | "seen">; seen_by: string | null; face: { day: string; same: boolean } | null; work: { from: number; to: number; app: string }[]; stopped: string }
 export interface CbAsk { from: string; to: string; stops?: string[]; kind?: CbKind; people?: number; needs?: string[]; /** Someone else rides. */ rider?: { who: string; tell: "voice" | "text" | "app"; door?: string }; lang?: string; area?: string; /** Others may ride along, up to this arrival. */ shared?: boolean }
 export interface CbPrice { total: number; m: number; s: number; surge_bp: number; fare: CbFare }
-export interface CbRide { id: string; key: string; customer: string; ask: CbAsk; price: CbPrice; asked: number; driver: string | null; arrives: number | null; state: (typeof CABS.states)[number]; started: number | null; ended: number | null; next: { ask: CbAsk; price: CbPrice; pays: number } | null; steps: { t: number; what: string; by: string }[]; credit: number; watch: string[]; source: "lynkbooking" | "own_link" | "rank"; /** Until when somebody has to pay first; no driver is sent before. */ hold: number | null }
+export interface CbRide { id: string; key: string; customer: string; ask: CbAsk; price: CbPrice; asked: number; driver: string | null; arrives: number | null; state: (typeof CABS.states)[number]; started: number | null; ended: number | null; next: { ask: CbAsk; price: CbPrice; pays: number } | null; steps: { t: number; what: string; by: string }[]; credit: number; watch: string[]; source: "lynkbooking" | "own_link" | "rank"; /** Until when somebody has to pay first; no driver is sent before. */ hold: number | null; /** Something left in the car. */ lost?: { what: string; t: number; state: "asked" | "found" | "gone" | "coming" | "back"; pays: number }; /** What bringing things back cost, and what the business gave back. */ extra?: number; less?: number; /** What the rider said was not right. */ said?: { what: string; t: number; state: "open" | "answered"; less: number; late_min: number | null }; /** How many links to follow it are out. */ followed?: number }
 
 export const cbNo = (why: string): CbRes => ({ ok: false, why });
 const cbSum = (l: readonly number[]): number => l.reduce((n, x) => n + x, 0);
@@ -103,6 +103,26 @@ metres(points: readonly { t: number; at: string }[], gap: (a: string, b: string)
   // ---- cash without change
   /** The note was too big. What was not given back is the rider's, and comes off the next ride. */
   cash(id: string, given: number, back: number): CbRes & { kept?: number } { const r = this.rides.get(id); if (!r || r.state !== "done" || r.steps.some((x) => x.what === "cash")) return cbNo("state"); const due = r.price.total - r.credit, kept = given - due - back; if (given < due || back < 0 || kept < 0) return cbNo("not_whole"); if (kept) this.credits.set(r.customer, (this.credits.get(r.customer) ?? 0) + kept); this.step(r, "cash", r.driver!); return { ok: true, kept }; }
+  // ---- after the ride: something left in the car, and something that was not right
+  private over(id: string, who: string): CbRide | null { const r = this.rides.get(id); return r && who === r.customer && r.state === "done" && this.now() - r.ended! <= CABS.after.days * 86400 ? r : null; }
+  /** What bringing it back costs and how long the way is. */
+  wayBack(r: CbRide, what: string): { pays: number; s: number } { const w = this.way(r.ask.to, r.ask.from) ?? r.price, f = r.price.fare; return { pays: what === "medicine" ? 0 : Math.max(f.least, f.base + Math.round((f.km * w.m) / 1000) + Math.round((f.minute * w.s) / 60)), s: w.s }; }
+  /** Something stayed in the car. Bringing it back costs the way back at this ride's own prices; medicine costs nothing. */
+  lose(id: string, what: string, who: string): CbRes & { pays?: number } {
+    const r = this.over(id, who); if (!(CABS.left_behind as readonly string[]).includes(what)) return cbNo("none"); if (!r || (r.lost && ["asked", "found", "coming"].includes(r.lost.state))) return cbNo("state");
+    const { pays } = this.wayBack(r, what); r.lost = { what, t: this.now(), state: "asked", pays }; return { ok: true, pays };
+  }
+  lostSeen(id: string, found: boolean, by: string): CbRes { const r = this.rides.get(id); if (r?.lost?.state !== "asked") return cbNo("state"); r.lost.state = found ? "found" : "gone"; this.step(r, found ? "lost_found" : "lost_gone", by); return { ok: true }; }
+  /** The rider says yes to the price of bringing it back. Only then does anybody drive. */
+  bring(id: string, who: string): CbRes & { pays?: number } { const r = this.rides.get(id); if (!r || who !== r.customer || r.lost?.state !== "found") return cbNo("state"); r.lost.state = "coming"; r.extra = (r.extra ?? 0) + r.lost.pays; return { ok: true, pays: r.lost.pays }; }
+  lostBack(id: string, by: string): CbRes { const r = this.rides.get(id); if (r?.lost?.state !== "coming") return cbNo("state"); r.lost.state = "back"; this.step(r, "lost_back", by); return { ok: true }; }
+  /** What was not right. What the ride itself can answer is answered at once; the rest is for a person at the business. */
+  say(id: string, what: string, who: string): CbRes & { open?: boolean; late_min?: number | null } {
+    const r = this.over(id, who); if (!(CABS.after.says as readonly string[]).includes(what)) return cbNo("none"); if (!r || r.said?.state === "open") return cbNo("state"); const here = r.steps.find((s) => s.what === "at_door")?.t, n = what === "came_late" && here !== undefined && r.arrives !== null ? Math.max(0, here - r.arrives) : null;
+    if (n !== null && n <= CABS.after.late_over_s) return { ok: true, open: false, late_min: Math.round(n / 60) }; r.said = { what, t: this.now(), state: "open", less: 0, late_min: n === null ? null : Math.round(n / 60) }; return { ok: true, open: true, late_min: r.said.late_min };
+  }
+  /** A manager's answer, with money back when it was the business's fault: never more than the ride cost. */
+  answered(id: string, less: number, by: string): CbRes { const r = this.rides.get(id); if (!this.may(by, "set_up")) return cbNo("not_allowed"); if (r?.said?.state !== "open") return cbNo("state"); if (!Number.isSafeInteger(less) || less < 0 || less > r.price.total - r.credit - (r.less ?? 0)) return cbNo("not_whole"); r.said.state = "answered"; r.said.less = less; r.less = (r.less ?? 0) + less; this.step(r, "answered", by); return { ok: true }; }
   useCredit(id: string): number { const r = this.rides.get(id)!, have = this.credits.get(r.customer) ?? 0, use = Math.min(have, r.price.total); r.credit = use; this.credits.set(r.customer, have - use); return r.price.total - use; }
 
   // ---- no network: basic phones and the keeper of a rank
