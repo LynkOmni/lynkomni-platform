@@ -12,7 +12,9 @@ export function watchFocus(root: Element): () => void {
   const headOf = (): HTMLElement | null => [...((doc.querySelector(box) ?? root).querySelectorAll<HTMLElement>(FB_HEADS))].find((h) => h.getClientRects().length > 0 && !h.classList.contains("sr") && fbWord(h) !== "") ?? null;
   const same = (el: HTMLElement): HTMLElement | null => {
     const at = doc.querySelector(box) ?? root, by = (a: string): HTMLElement | null => { const v = el.getAttribute(a); return v ? at.querySelector<HTMLElement>(`[${a}="${CSS.escape(v)}"]`) : null; };
-    const l = (el.id ? doc.getElementById(el.id) : null) ?? by("data-act") ?? by("data-in"); return l && l.getClientRects().length > 0 && !(l as HTMLButtonElement).disabled ? l : null;
+    // the choices of one question share a name: the place goes back to the choice itself
+    const one = (x: HTMLElement): HTMLElement | null => { const i = x as HTMLInputElement; return i.type === "radio" && i.name ? at.querySelector<HTMLElement>(`input[type="radio"][name="${CSS.escape(i.name)}"][value="${CSS.escape(i.value)}"]`) : null; };
+    const l = (el.id ? doc.getElementById(el.id) : null) ?? by("data-act") ?? one(el) ?? by("data-in"); return l && l.getClientRects().length > 0 && !(l as HTMLButtonElement).disabled ? l : null;
   };
   const back = (): void => {
     due = false; const now = doc.activeElement; if (!last || last.isConnected || !keys || (now && now !== doc.body)) return;
