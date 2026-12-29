@@ -89,6 +89,7 @@ class Notifier:
         self.on_state = None                      # the platform writes each message's state to the event store (tracking kind message_delivery)
         self.used_channels = {}                   # person -> {channel: last time they acted from it} (smart routing)
         self.rotas, self.stopped = {}, set()      # team -> rota; (person, business) that replied STOP
+        self.on_stop = lambda person, business, on: None      # services/mail_stops.py: the business's mail hears of it too
         self.inboxes = {}                         # (business, role) -> [nid of the inbox line]
 
     def _state(self, line, state, channel=None):
@@ -287,9 +288,11 @@ class Notifier:
     def stop(self, person, business):
         """STOP: that business's optional messages end until the person opts in again."""
         self.stopped.add((person, business))
+        self.on_stop(person, business, True)
 
     def opt_in_again(self, person, business):
         self.stopped.discard((person, business))
+        self.on_stop(person, business, False)
 
     def on_record(self, business, record):
         """Every message about a record with its state (the five states only), channels and correction link."""

@@ -159,6 +159,8 @@ class Platform(_Base):
         from services.message_desk import MessageDesk
         s.message_desk = MessageDesk(s, s.notifier)            # broadcast, replies, email-in, wording, test mode (CONNECT UPDATE 71.7)
         s.message_desk.on_shift = s.attendance.in_now          # who holds a role now (link attend-messages)
+        from services.mail_stops import MailStops
+        s.mail_stops = MailStops(s)                           # one stop list with the business's own mail (mail/src/stops.ts)
         from services.tracking import PlatformTracking
         s.tracking = PlatformTracking(s)                      # one tracking engine for every service (catalog/tracking.v1.json)
         from services.track_links import TrackLinks
