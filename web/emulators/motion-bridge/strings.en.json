@@ -89,5 +89,14 @@
  "brg_confirmed": "Confirmed. It can no longer change.",
  "brg_only_skipper": "Only the skipper confirms this report.",
  "brg_none": "Nothing yet",
- "brg_rule": "This is only a help. It does not replace your radio, charts or emergency beacon."
+ "brg_rule": "This is only a help. It does not replace your radio, charts or emergency beacon.",
+ "brg_board": "Readings from on board",
+ "brg_g_engine": "Engine heat",
+ "brg_g_oil": "Oil pressure",
+ "brg_g_battery": "Battery",
+ "brg_g_bilge": "Water in the bilge",
+ "brg_g_low": "Too low",
+ "brg_g_high": "Too high",
+ "brg_g_silent": "The sensor is silent",
+ "brg_g_rule": "The owner sets the safe range. A silent sensor is never shown as fine."
 }

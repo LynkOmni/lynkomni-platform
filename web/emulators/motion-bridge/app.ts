@@ -24,6 +24,9 @@ import { StaffGate, StaffLock } from "../../../ts/src/devicekit.js";
 import { VOYAGES } from "../../../ts/src/voyages.generated.js";
 import { LiveSea } from "../../../ts/src/sealive.js";
 import type { VoLogKind, VoLogLine, VoWarn } from "../../../ts/src/sealive.js";
+import { LiveMotion } from "../../../ts/src/motionlive.js";
+import { LiveFleetWork } from "../../../ts/src/fleetwork.js";
+import type { FwGauge } from "../../../ts/src/fleetwork.js";
 import type { LocKept, LocPlace } from "../../../ts/src/location.js";
 
 declare const DATA: Build & { brand: { body: string } };
@@ -53,6 +56,9 @@ const NAME: Record<string, string> = Object.fromEntries(STAFF.staff.map((p) => [
 let AGO = 0; const now = (): number => Math.floor(Date.now() / 1000), then = (): number => now() - AGO;
 const me = (): string => GATE.me()?.person ?? "";
 type Move = "sail" | "off" | "still" | "drag" | "blind";
+/** Readings from on board (ts/src/fleetwork.ts): each sensor speaks in its own whole units, and the owner sets its safe range. */
+const GAUGES = [["engine_heat", 60, 95, 78, 1, "°C"], ["oil", 200, 550, 380, 1, "kPa"], ["battery", 118, 148, 129, 10, "V"], ["bilge", null, 60, 15, 1, "mm"]] as const;
+let SHIP = new LiveMotion(PEOPLE, then), ABOARD = new LiveFleetWork(SHIP, (c) => c), HULL = "";
 let E = new LiveSea(PEOPLE, then), BOAT = "", TRIP = "", T0 = 0, MOVE: Move = "still", SINCE = 0, SEEN = new Set<string>(), RANG = "";
 /** The boat's own positions, one a minute: sailing east at about 5 metres a second, off its way, still, dragging or lost. */
 function kept(): LocKept[] {
@@ -86,6 +92,8 @@ function seed(k = ""): void {
     SINCE = k === "no_position" ? n0 - 400 : n0 - 180; MOVE = k === "dragged" ? "drag" : k === "no_position" ? "blind" : "still";
   }
   if (k === "overboard" || k === "overboard_end") { AGO = 240; press(); AGO = 0; }
+  SHIP = new LiveMotion(PEOPLE, then); ABOARD = new LiveFleetWork(SHIP, (c) => c); HULL = SHIP.addUnit({ name: "1", kind: "vessel", by: "o1" }).id!;
+  for (const [kind, low, high, value] of GAUGES) { ABOARD.setLimit({ unit: HULL, kind, low, high }, "o1"); ABOARD.gauge(HULL, kind, k === "readings" && kind === "bilge" ? 85 : value, k === "readings" && kind === "oil" ? n0 - 2 * H : n0 - 60); }
   if (k === "in_port") { MOVE = "still"; E.arrive(TRIP, t("brg_port"), n0, "sky"); }
 }
 const clock = (s: number): string => C.clock(s * 1000);
@@ -154,16 +162,22 @@ function leaving(): string {
   return `<section class="card" aria-labelledby="bT"><h3 id="bT">${esc(t("brg_before"))}</h3>${warns.length ? warns.map((x) => (hard.includes(x) ? alertNoteHtml(t, { word: "please_check", text: warnText(x) }) : noticeHtml(t, { level: "info", text: warnText(x) }))).join("") : `<p>${esc(t("brg_b_none"))}</p>`}
     ${hard.length && can ? `${F.msg ? noticeHtml(t, { level: "error", text: F.msg, field: "reason", how: t("brg_reason_hint") }) : ""}${field("reason", t("brg_reason"), F.reason, t("brg_reason_hint"))}` : ""}${can ? `<div class="acts"><button class="primary" data-act="leave">${esc(t("brg_leave"))}</button></div>` : `<p class="sub">${esc(t("fd_ask_manager"))}</p>`}</section>`;
 }
+const gaugeWord = (k: FwGauge): string => t(k === "engine_heat" ? "brg_g_engine" : k === "oil" ? "brg_g_oil" : k === "battery" ? "brg_g_battery" : "brg_g_bilge");
+/** What each sensor on board says now. One that went quiet is said to be silent, never fine. */
+function board(): string {
+  const rows = ABOARD.board(HULL).map((g) => { const [, , , , part, unit] = GAUGES.find((x) => x[0] === g.kind)!; return { ...g, text: g.value === null ? "" : `${num(g.value / part, part > 1 ? 1 : 0)} ${unit}` }; }), odd = rows.filter((g) => g.says !== "ok");
+  return `<section class="card" aria-labelledby="oT"><h3 id="oT">${esc(t("brg_board"))}</h3>${odd.map((g) => alertNoteHtml(t, { word: "please_check", text: `${gaugeWord(g.kind)}: ${g.says === "silent" ? t("brg_g_silent") : `${g.text}. ${t(g.says === "low" ? "brg_g_low" : "brg_g_high")}`}` })).join("")}${rows.filter((g) => g.says === "ok").map((g) => `<div class="row"><span>${esc(gaugeWord(g.kind))}</span><strong><bdi dir="ltr">${esc(g.text)}</bdi></strong></div>`).join("")}<p class="sub">${esc(t("brg_g_rule"))}</p></section>`;
+}
 function voyageView(): string {
   const v = E.voyage(TRIP)!, k = kept(), a = E.arrival(TRIP, k), off = v.state === "under_way" ? E.offLine(TRIP, k).at(-1) : undefined, can = me() !== "cal";
   const state = v.state === "planned" ? "brg_planned" : v.state === "under_way" ? "brg_under_way" : v.state === "in_port" ? "brg_in_port" : "brg_ended";
   const head = `<h2>${esc(tab("voyage"))}</h2><p>${esc(t("brg_boat", { n: 1 }))} · <strong>${esc(t(state))}</strong></p>`;
-  if (v.state === "planned") return `${head}${leaving()}<div class="pair">${weatherCard()}${people()}</div>`;
+  if (v.state === "planned") return `${head}${leaving()}<div class="pair">${weatherCard()}${people()}${board()}</div>`;
   if (v.state === "ended") return head;
   const sail = v.state === "under_way" ? `<section class="card" aria-labelledby="aT"><h3 id="aT">${esc(a ? t("brg_eta", { time: clock(a.at) }) : t("brg_under_way"))}</h3>${a?.late_s ? alertNoteHtml(t, { word: "overdue", text: t("brg_late", { n: num(Math.ceil(a.late_s / 60)) }) }) : ""}${a ? `<p>${esc(t("brg_left", { n: miles(a.left_m) }))}</p><p>${esc(t("brg_speed", { n: knots(a.speed_mms) }))}</p>${a.source === "usual_speed" ? `<p class="sub">${esc(t("brg_usual"))}</p>` : ""}` : ""}${off?.what === "left" ? alertNoteHtml(t, { word: "please_check", text: t("brg_off_line", { time: clock(off.t) }) }) : `<p>${esc(t("brg_on_line"))}</p>`}</section>` : "";
   const port = !can ? "" : v.state === "in_port" ? `<div class="acts"><button class="primary" data-act="leave">${esc(t("brg_leave"))}</button></div>`
     : `<section class="card" aria-label="${esc(t("brg_port"))}">${F.msg ? noticeHtml(t, { level: "error", text: F.msg, field: "port", how: t("fd_type_again") }) : ""}${field("port", t("brg_port"), F.port, t("brg_port_hint"))}<div class="acts"><button class="primary" data-act="arrive">${esc(t("brg_arrived"))}</button><button class="secondary" data-act="arrive:last">${esc(t("brg_end"))}</button></div></section>`;
-  return `${head}${v.state === "in_port" ? port : ""}<div class="pair">${sail}${weatherCard()}${v.state === "in_port" ? "" : port}${people()}</div>`;
+  return `${head}${v.state === "in_port" ? port : ""}<div class="pair">${sail}${weatherCard()}${v.state === "in_port" ? "" : port}${people()}${board()}</div>`;
 }
 /** What a logbook line says. The engine's own words for a warning or an outcome are shown in the reader's language; the weather that stood
  *  against leaving is named without a time, because the line belongs to its own day and not to today's forecast. */
@@ -268,7 +282,7 @@ function act(a: string): void {
   else if (k === "confirm") E.confirmNoon(v, me());
   draw();
 }
-const STATES = ["lock_screen", "duress", "before", "warnings", "no_reason", "weather_unknown", "under_way", "late", "off_route", "return", "in_port", "logbook", "write", "holding", "dragged", "no_position", "report", "overboard", "overboard_end"];
+const STATES = ["lock_screen", "duress", "before", "warnings", "no_reason", "weather_unknown", "under_way", "late", "off_route", "return", "in_port", "logbook", "write", "holding", "dragged", "no_position", "report", "overboard", "overboard_end", "readings"];
 function panel(): void {
   $("#panel").innerHTML = panelHtml(["online", "country", "dark", "lang", "turn"], S, W, C) + DEV.control();
   $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));

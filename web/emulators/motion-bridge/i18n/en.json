@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "c0e8f4b2a17ae9ba4935800f13a55f3ec7d9ddb14f9fcf0792eea14acaed2da0",
+ "source_sha256": "6d164c459c520b622ba210f435c8eb681c17d3c3b2510fbfd015ac91800c513c",
  "texts": {
   "brg_anchor": "Anchor watch",
   "brg_arrived": "Arrived in port",
@@ -96,6 +96,15 @@
   "brg_what_hint": "Engine checked, oil topped up",
   "brg_write": "Write in the logbook",
   "role_staff": "Staff",
-  "title": "LynkMotion Sea bridge"
+  "title": "LynkMotion Sea bridge",
+  "brg_board": "Readings from on board",
+  "brg_g_battery": "Battery",
+  "brg_g_bilge": "Water in the bilge",
+  "brg_g_engine": "Engine heat",
+  "brg_g_high": "Too high",
+  "brg_g_low": "Too low",
+  "brg_g_oil": "Oil pressure",
+  "brg_g_rule": "The owner sets the safe range. A silent sensor is never shown as fine.",
+  "brg_g_silent": "The sensor is silent"
  }
 }
