@@ -417,6 +417,40 @@ def change(now, before):
     return (1 if d >= 0 else -1) * half_up(100 * abs(d), before)
 
 
+# ---- help for a seller with each item --------------------------------------------------------------------------------------------
+COACH = MARKET["coach"]
+
+
+def coach(x):
+    """What could help one item sell, the most useful first. `x` holds the listing's own facts, its counted pictures, the visits (None
+    when too few to show), the orders and how many buyers reported each problem. It advises; it changes nothing."""
+    cat, text, seen, out = MARKET["categories"][x["category"]], len((x.get("text") or "").strip()), x.get("seen"), {}
+    if not x["in_stock"]:
+        out["out_of_stock"] = {}
+    what, n = max(sorted((x.get("problems") or {}).items()), key=lambda p: p[1], default=("", 0))
+    if n >= COACH["problem_from"]:
+        out["problem"] = {"what": what, "n": n}
+    if x["pictures"] < COACH["pictures_good"]:
+        out["few_pictures" if x["pictures"] else "no_picture"] = {}
+    if text < COACH["text_good"]:
+        out["short_text" if text else "no_text"] = {}
+    bought = per_hundred(x["orders"], seen) if seen is not None and seen >= COACH["seen_from"] else None
+    if bought is not None and bought < COACH["bought_low_tenths"]:
+        out["not_bought"] = {}
+    if cat["kind"] in ("food", "goods") and x["ways"] == ["pickup"]:
+        out["pickup_only"] = {}
+    if cat["kind"] == "food" and not x.get("unit"):
+        out["no_unit"] = {}
+    return [{"kind": k, **out[k]} for k in COACH["kinds"] if k in out][:COACH["most"]]
+
+
+def coach_words(looked, names):
+    """Words that buyers look for and that no name in the shop says, in the order given."""
+    have = [words(n) for n in names]
+    said = lambda w: any(all(any(h.startswith(p) for h in n) for p in words(w)) for n in have)
+    return [w for w in looked if words(w) and not said(w)][:COACH["words_most"]]
+
+
 # ---- LynkAssist helps a person shop --------------------------------------------------------------------------------------------
 HELPER = MARKET["helper"]
 _NUMBER = re.compile(r"(\d+(?:[.,\u066b\u066c\u00a0\u202f ]\d{3}(?!\d))*)(?:[.,\u066b](\d{1,2})(?!\d))?[ \u00a0]*")

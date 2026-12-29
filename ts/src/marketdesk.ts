@@ -5,7 +5,7 @@
 import { MARKET } from "./market.generated.js";
 import { alertNoteHtml } from "./alertcard.js";
 import { mkOrderLate, mkReviewProblem, mkShopNext } from "./market.js";
-import type { MkShopAct, MkStep } from "./market.js";
+import type { MkAdvice, MkShopAct, MkStep } from "./market.js";
 import { MrDesk } from "./marketrulesview.js";
 import type { MrOrder } from "./marketrulesview.js";
 import { codeFieldHtml } from "./codefield.js";
@@ -19,8 +19,8 @@ export interface MsProblem { id: string; order: string; kind: string; want: stri
 export interface MsReturn { id: string; order: string; item: string; step: string; shopPays: boolean }
 export interface MsReview { id: string; item: string; stars: number; text: string; answer: string | null; pictures: number }
 export interface MsOwed { id: string; order: string; amount: number; currency: string; byHand: boolean; state: "due" | "asked" }
-export interface MsItem { name: string; seen: number | null; seenChange: number | null; orders: number; ordersChange: number | null; perHundred: number | null; money: number; currency: string; reviews: number; stars: number | null; price: number; priceWas: number | null }
-export interface MsDesk { orders: MsOrder[]; problems: MsProblem[]; returns: MsReturn[]; reviews: MsReview[]; owed: MsOwed[]; items: MsItem[]; words: { word: string; visits: number }[]; /** The minutes the shop said last. */ readyIn?: number }
+export interface MsItem { name: string; seen: number | null; seenChange: number | null; orders: number; ordersChange: number | null; perHundred: number | null; money: number; currency: string; reviews: number; stars: number | null; price: number; priceWas: number | null; /** what could help it sell (core/market.py coach) */ coach?: readonly MkAdvice[] }
+export interface MsDesk { orders: MsOrder[]; problems: MsProblem[]; returns: MsReturn[]; reviews: MsReview[]; owed: MsOwed[]; items: MsItem[]; words: { word: string; visits: number }[]; /** words buyers look for that no name in the shop says */ addWords?: readonly string[]; /** The minutes the shop said last. */ readyIn?: number }
 /** What the shop asked for: the host sends it and puts the cloud's answer back. */
 export type MsAsk = { what: "order"; id: string; to: MkShopAct; reason?: string; code?: string; minutes?: number } | { what: "time"; id: string; minutes: number } | { what: "problem"; id: string; outcome: string; amount: number } | { what: "return"; id: string; to: string; reason?: string } | { what: "review"; id: string; text: string } | { what: "refund" | "back"; id: string } | { what: "weigh"; id: string; line: string; milli: number } | { what: "made"; id: string };
 export interface MsLook { t: (k: string, v?: Record<string, string | number>) => string; esc: (s: string) => string; icon: (id: string) => string; lang: string; dir: "ltr" | "rtl"; money: (minor: number, currency: string) => string; num: (n: number, digits?: number) => string; clock: (s: number) => string; parse: (text: string) => number | null; decimals: number; online: boolean; now: number }
@@ -31,6 +31,7 @@ const MS_TAB: Record<MsTab, string> = { orders: "mkd_orders", problems: "mkd_pro
 const MS_STEP: Record<MkStep, string> = { waiting_payment: "trk_waiting", placed: "trk_placed", accepted: "trk_accepted", ready: "trk_ready", on_the_way: "trk_on_the_way", received: "trk_received", payment_failed: "trk_failed", refused: "trk_declined", cancelled: "trk_cancelled", lapsed: "mkd_lapsed", failed: "trk_failed" };
 const MS_DO: Partial<Record<MkShopAct, string>> = { accepted: "mkd_accept", refused: "mkd_refuse", ready: "mkd_ready", on_the_way: "mkd_send", failed: "mkd_fail", hand_over: "mkd_hand", done_online: "mkd_done" };
 const MS_WAY: Record<string, string> = { pickup: "mk_w_pickup", delivery: "mk_w_delivery", at_business: "mk_w_at_business", at_customer: "mkd_at_buyer", online: "mk_w_online" };
+const MS_HELP: Record<string, string> = { out_of_stock: "mkd_c_out_of_stock", no_picture: "mkd_c_no_picture", no_text: "mkd_c_no_text", not_bought: "mkd_c_not_bought", pickup_only: "mkd_c_pickup_only", few_pictures: "mkd_c_few_pictures", short_text: "mkd_c_short_text", no_unit: "mkd_c_no_unit" };
 const MS_KIND: Record<string, string> = { not_arrived: "mk_k_not_arrived", damaged: "mk_k_damaged", wrong_item: "mk_k_wrong_item", not_as_described: "mk_k_not_as_described", missing_items: "mk_k_missing_items" };
 const MS_WHY: Record<string, string> = { out_of_stock: "mk_out", closed: "mkd_r_closed", too_far: "mkd_r_too_far", other: "mk_v_pic_other", not_found: "mkd_r_not_found", damaged: "mkd_r_damaged", shop_could_not: "mkd_r_shop_could_not", buyer_away: "mkd_r_buyer_away", used: "mkd_r_used", too_late: "mkd_r_too_late", not_ours: "mkd_r_not_ours", payment_failed: "trk_failed", not_arrived: "mk_k_not_arrived", no_id: "mkd_r_no_id" };
 const MS_RET: Record<string, string> = { asked: "mk_ret_asked", accepted: "mk_ret_accepted", back: "mk_ret_back", refused: "mk_ret_refused", cancelled: "trk_cancelled" };
@@ -122,11 +123,15 @@ export class MarketDesk {
     return [{ head: t("mkd_seen"), text: x.seen === null ? few : o.num(x.seen), note: moved(x.seenChange) }, { head: t("mkd_orders"), text: o.num(x.orders), note: moved(x.ordersChange) }, { head: t("mkd_per100"), text: per === null ? "–" : o.num(per / 10, 1) },
       { head: t("mkd_money"), text: o.money(x.money, x.currency), cell: { text: o.money(x.money, x.currency), minor: x.money, decimals: o.decimals } }, { head: t("mk_reviews"), text: x.stars === null ? o.num(x.reviews) : `${o.num(x.reviews)} · ${t("mk_out_of", { stars: o.num(x.stars / 10, 1) })}` }, ...(x.priceWas === null ? [] : [{ head: t("mk_price"), text: o.money(x.price, x.currency), note: t("mkd_price_was", { price: o.money(x.priceWas, x.currency) }) }])];
   }
+  /** What could help this item, in words; it changes nothing by itself. */
+  private help(o: MsLook, x: MsItem): string {
+    const { t, esc } = o; return x.coach?.length ? `<h3 class="ms-helph">${esc(t("mkd_coach"))}</h3><ul class="ms-help">${x.coach.map((c) => `<li>${esc(c.kind === "problem" ? t("mkd_c_problem", { n: o.num(c.n ?? 0), what: t(MS_KIND[c.what ?? ""] ?? "mkd_problems") }) : t(MS_HELP[c.kind] ?? "mkd_coach"))}</li>`).join("")}</ul>` : "";
+  }
   private figures(o: MsLook): string {
     const { t, esc } = o, few = o.num(MARKET.seller_figures.smallest);
     const words = this.d.words.length ? `<ul class="ms-lines" data-order="fixed" data-why="most_used">${this.d.words.map((w) => `<li class="kv"><span dir="auto">${esc(w.word)}</span><strong>${esc(t("mkd_visits", { n: o.num(w.visits) }))}</strong></li>`).join("")}</ul>` : "";
-    const items = this.d.items.map((x) => `<section class="card"><h2>${esc(x.name)}</h2><dl class="ms-fig">${this.rows(o, x).map((r) => `<div class="kv"><dt>${esc(r.head)}</dt><dd><strong>${esc(r.text)}</strong>${r.note ? `<span class="sub">${esc(r.note)}</span>` : ""}</dd></div>`).join("")}</dl></section>`).join("");
-    return `<p class="sub">${esc(t("mkd_fig_days", { n: o.num(MARKET.seller_figures.days) }))}</p><section class="card"><h2>${esc(t("mkd_looked"))}</h2>${words}<p>${esc(t("mkd_words_few", { n: few }))}</p></section>${items || this.empty(o, "sf_no_offers")}${items ? outputsHtml(t, esc, "ms:out", "ghost") : ""}`;
+    const items = this.d.items.map((x) => `<section class="card"><h2>${esc(x.name)}</h2><dl class="ms-fig">${this.rows(o, x).map((r) => `<div class="kv"><dt>${esc(r.head)}</dt><dd><strong>${esc(r.text)}</strong>${r.note ? `<span class="sub">${esc(r.note)}</span>` : ""}</dd></div>`).join("")}</dl>${this.help(o, x)}</section>`).join(""), add = (this.d.addWords ?? []).map((w) => `<p dir="auto">${esc(t("mkd_c_word", { word: w }))}</p>`).join("");
+    return `<p class="sub">${esc(t("mkd_fig_days", { n: o.num(MARKET.seller_figures.days) }))}</p><section class="card"><h2>${esc(t("mkd_looked"))}</h2>${words}<p>${esc(t("mkd_words_few", { n: few }))}</p>${add}</section>${items || this.empty(o, "sf_no_offers")}${items ? outputsHtml(t, esc, "ms:out", "ghost") : ""}`;
   }
   /** The figures as a file: the same rows as the page, never more. */
   private doc(o: MsLook): OutDoc {

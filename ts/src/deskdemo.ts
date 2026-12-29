@@ -1,8 +1,8 @@
 /** The Business app's place for LynkMarket orders on sample data: the desk (ts/src/marketdesk.ts) with a sandbox that answers as the
  *  cloud would, on the same rules (services/market.py). A page's later part: the first screen never waits for it. */
 import { MARKET } from "./market.generated.js";
-import { mkMayMove } from "./market.js";
-import type { MkStep } from "./market.js";
+import { mkCoach, mkMayMove } from "./market.js";
+import type { MkCoachFacts, MkStep } from "./market.js";
 import { parseAmount } from "./enterprise.js";
 import { MarketDesk } from "./marketdesk.js";
 import { MKR, mrWeighed } from "./marketrules.js";
@@ -25,14 +25,14 @@ export function ddSample(goods: readonly DdGoods[], currency: string, now: numbe
     o("o3", "LOORD-1937-5526-8813", "accepted", "delivery", false, 70 * min, [[5, 1], [6, 4]], { readyBy: now - 10 * min }), o("o4", "LOORD-6602-1849-3378", "on_the_way", "delivery", true, 2 * hour, [[2, 2]]),
     o("o5", "LOORD-3051-7794-2268", "failed", "delivery", false, 5 * hour, [[10, 2]], { why: "buyer_away", refund: "due" }), o("o7", "LOORD-5517-4302-8864", "accepted", "pickup", true, 40 * min, [[0, 2]], { readyBy: now + 20 * min, rules: { weigh: [{ id: "w1", name: g(0).name, asked: 2000 }] } }), o("o8", "LOORD-2093-6648-1171", "placed", "pickup", false, 5 * min, [[8, 1]], { rules: { pharmacy: true, pharmacist: false } }),
     o("o9", "LOORD-8840-1956-3300", "ready", "delivery", true, 65 * min, [[7, 1]], { rules: { hotBy: now - 60 } }), o("o10", "LOORD-6126-7703-4409", "ready", "pickup", true, 30 * min, [[9, 1]], { rules: { idCheck: true } }), o("o6", "LOORD-9483-0617-5522", "received", "pickup", true, 2 * day, [[1, 2]])];
-  const item = (i: number, seen: number | null, seenChange: number | null, n: number, ordersChange: number | null, reviews: number, stars: number | null, was: number | null = null): MsDesk["items"][number] =>
-    ({ name: g(i).name, seen, seenChange, orders: n, ordersChange, perHundred: seen === null ? null : Math.floor((2000 * n + seen) / (2 * seen)), money: n * g(i).price, currency, reviews, stars, price: g(i).price, priceWas: was });
+  const item = (i: number, seen: number | null, seenChange: number | null, n: number, ordersChange: number | null, reviews: number, stars: number | null, was: number | null = null, more: Partial<MkCoachFacts> = {}): MsDesk["items"][number] =>
+    ({ name: g(i).name, seen, seenChange, orders: n, ordersChange, perHundred: seen === null ? null : Math.floor((2000 * n + seen) / (2 * seen)), money: n * g(i).price, currency, reviews, stars, price: g(i).price, priceWas: was, coach: mkCoach({ category: "pantry", in_stock: true, text: said.repeat(4), pictures: 3, ways: ["pickup", "delivery"], unit: true, seen, orders: n, ...more }) });
   return { orders,
     problems: [{ id: "p1", order: "LOORD-8126-4470-9931", kind: "damaged", want: "refund", text: said, items: [g(5).name], most: g(5).price, currency, step: "open", answerBy: now - 3 * hour + ask }, { id: "p2", order: "LOORD-2749-6085-1138", kind: "missing_items", want: "replace", text: "", items: [g(6).name], most: 2 * g(6).price, currency, step: "offered", answerBy: null }],
     returns: [{ id: "r1", order: "LOORD-5530-2918-7745", item: g(10).name, step: "asked", shopPays: false }, { id: "r2", order: "LOORD-1174-8036-4498", item: g(11).name, step: "accepted", shopPays: true }],
     reviews: [{ id: "v1", item: g(0).name, stars: 5, text: "", answer: null, pictures: 1 }, { id: "v2", item: g(5).name, stars: 2, text: said, answer: null, pictures: 0 }],
-    owed: [], items: [item(0, 180, 20, 27, 8, 14, 46), item(3, 64, -20, 8, 0, 6, 42, g(3).price + Math.round(g(3).price / 10)), item(9, null, null, 1, null, 0, null)],
-    words: [{ word: g(0).name.toLowerCase(), visits: 41 }, { word: g(3).name.toLowerCase(), visits: 17 }] };
+    owed: [], items: [item(0, 180, 20, 27, 8, 14, 46, null, { pictures: 1 }), item(3, 64, -20, 8, 0, 6, 42, g(3).price + Math.round(g(3).price / 10), { problems: { damaged: 3 }, ways: ["pickup"] }), item(9, null, null, 1, null, 0, null, null, { in_stock: false, pictures: 0, text: "" })],
+    words: [{ word: g(0).name.toLowerCase(), visits: 41 }, { word: g(3).name.toLowerCase(), visits: 17 }], addWords: ["XL"] };
 }
 
 export class DeskDemo {

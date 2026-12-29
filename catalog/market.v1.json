@@ -163,6 +163,17 @@
   "grey_pct": 18, "dark": 60, "light": 190,
   "code_digits": [8, 12, 13, 14]
  },
+ "coach": {
+  "rule": "Help for a seller with each item, worked out from the shop's own listing, visits, orders and problems, never from another shop's. It only says what could help, at most three things for an item, the most useful first; it changes nothing by itself, never touches a price and never moves an item up in the finding. A problem is named only from three buyers up, and a word buyers look for only where the figures may show it.",
+  "most": 3,
+  "pictures_good": 3,
+  "text_good": 80,
+  "problem_from": 3,
+  "seen_from": 50,
+  "bought_low_tenths": 20,
+  "words_most": 3,
+  "kinds": ["out_of_stock", "problem", "no_picture", "no_text", "not_bought", "pickup_only", "few_pictures", "short_text", "no_unit"]
+ },
  "seller_figures": {
   "rule": "A shop sees what buyers looked for, saw and bought from its own shop, never another shop's and never who. Visits are counted once a day for each item; the mark that keeps one visit from counting twice is a digest and is deleted when its day ends. Fewer than five visits is shown as fewer than five, and a searched word shows only from five visits and never when it holds a number to call, an email or a web address. An ended order is not a sale. Nothing is compared when the earlier period is too small.",
   "days": 28,

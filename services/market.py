@@ -637,6 +637,10 @@ number under the product's barcode; `facts`: allergens, how long hot food may wa
             span = sum(v["n"] for (a, d, h), v in s.words.items() if a == m and h == k[2] and d > day - M.FIGURES["days"])
             if span >= M.FIGURES["smallest"]: r["word"] = w
 
+    def _photos(s, x):
+        """How many checked pictures of this item buyers can see."""
+        return sum(1 for _, r in s.p.images.pics.items() if r["kind"] == "product_photo" and r["owner"] == x["merchant"] and r["state"] == "confirmed" and not r.get("removed") and r.get("for_id") in (x["id"], x["product"]))
+
     def figures(s, m, now=None):
         """The last days against the days before: what was looked for, seen and bought in this shop. Too few is said as too few."""
         s._biz(m); day = int(_now(now) // M.DAY); n = M.FIGURES["days"]
@@ -652,13 +656,19 @@ number under the product's barcode; `facts`: allergens, how long hot food may wa
             seen = {k: sum(s.visits.get((m, d, i), 0) for d in days) for k, days in spans.items()}; a, b = sold.get((i, "now"), zero), sold.get((i, "before"), zero)
             stars = [r["stars"] for r in s.reviews.values() if r["listing"] == i and not r["removed"] and int(r["at"] // M.DAY) in spans["now"]]
             was = next((p for t_, p in x.get("prices", []) if int(t_ // M.DAY) in spans["now"]), None)
+            kinds = {}
+            for p in s.problems.values():
+                if p["merchant"] == m and i in p["picked"] and int(p["at"] // M.DAY) in spans["now"]: kinds.setdefault(p["kind"], set()).add(p["buyer"])
+            shows = None if M.fewer(seen["now"]) else seen["now"]
             rows.append({"listing": i, "name": x["name"], "seen": None if M.fewer(seen["now"]) else seen["now"], "seen_change": None if M.fewer(seen["now"]) else M.change(seen["now"], seen["before"]), "orders": a["orders"], "orders_change": M.change(a["orders"], b["orders"]), "qty_milli": a["qty_milli"], "money": a["money"], "currency": x["currency"],
-                         "per_hundred": M.per_hundred(a["orders"], seen["now"]), "reviews": len(stars), "stars": M.half_up(10 * sum(stars), len(stars)) if len(stars) >= M.FIGURES["smallest"] else None, "price": x["price"], "price_was": was if was != x["price"] else None})
+                         "per_hundred": M.per_hundred(a["orders"], seen["now"]), "reviews": len(stars), "stars": M.half_up(10 * sum(stars), len(stars)) if len(stars) >= M.FIGURES["smallest"] else None, "price": x["price"], "price_was": was if was != x["price"] else None,
+                         "coach": M.coach({"category": x["category"], "in_stock": x["in_stock"], "text": x["text"], "pictures": s._photos(x), "ways": M.ways_of(x), "unit": x["unit"], "seen": shows, "orders": a["orders"], "problems": {k: len(v) for k, v in kinds.items()}}) if x["live"] else []})
         words = {}
         for (a, d, h), r in s.words.items():
             if a == m and d in spans["now"]: w = words.setdefault(h, {"n": 0, "word": None}); w["n"] += r["n"]; w["word"] = r["word"] or w["word"]
         top = sorted(({"word": w["word"], "visits": w["n"]} for w in words.values() if w["word"] and w["n"] >= M.FIGURES["smallest"]), key=lambda w: (-w["visits"], w["word"]))
-        return {"days": n, "items": sorted(rows, key=lambda r: (-r["money"], -(r["seen"] or 0), r["name"])), "words": top[:M.FIGURES["most_words"]], "few_words": len(words) > len(top)}
+        return {"days": n, "items": sorted(rows, key=lambda r: (-r["money"], -(r["seen"] or 0), r["name"])), "words": top[:M.FIGURES["most_words"]], "few_words": len(words) > len(top),
+                "add_words": M.coach_words([w["word"] for w in top], [x["name"] for x in s.listings.values() if x["merchant"] == m and x["live"]])}
 
     # ---- regular orders, only under the buyer's own instruction
     def _regular_to(s, rid, state, t):

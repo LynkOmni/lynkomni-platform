@@ -50,8 +50,18 @@ class Figures(Care):
         look("Rice 5KG!", 4); f = self.k.figures(self.m, DAY0); self.assertEqual((f["words"], f["few_words"]), ([], True)); self.assertNotIn("rice", json.dumps(list(self.k.words.values())))
         look("rice 5kg", 1, 1); self.assertEqual(self.k.figures(self.m, DAY0 + D)["words"], [{"word": "rice 5kg", "visits": 5}])                                         # 4 + 1
         look("0788 123 456", 9); look("me@shop.example", 9); look("x" * 61, 9); self.assertEqual(len(self.k.figures(self.m, DAY0 + D)["words"]), 1)
-        other = "m2"; self.p.business.create(other, "Other", "shop", "XX", "USD", now=T0); self.assertEqual(self.k.figures(other, DAY0 + D), {"days": 28, "items": [], "words": [], "few_words": False})
+        other = "m2"; self.p.business.create(other, "Other", "shop", "XX", "USD", now=T0); self.assertEqual(self.k.figures(other, DAY0 + D), {"days": 28, "items": [], "words": [], "few_words": False, "add_words": []})
         self.assertEqual(self.k.figures(self.m, DAY0 + 29 * D)["words"], [])                                                                                             # 28 days later it is gone
+
+    def test_help_with_an_item_comes_from_its_own_facts_and_changes_nothing(self):
+        kinds = lambda day=0, listing=None: [c["kind"] for c in self.row(day, listing)["coach"]]
+        before = json.dumps(self.k.listings[self.rice], default=str); self.assertIn("no_picture", kinds()); self.assertLessEqual(len(kinds()), M.COACH["most"])
+        for b in ("b1", "b2", "b3"): self.k.report(b, self.bought(buyer=b), "damaged", [self.oil], "refund", "Leaks.", T0 + H)
+        self.assertEqual(self.row(0, self.oil)["coach"][0], {"kind": "problem", "what": "damaged", "n": 3}); self.assertNotIn("problem", kinds()); self.assertNotIn("problem", kinds(40, self.oil))   # 28 days later it is past
+        o = self.bought(buyer="b1"); self.k.report("b1", o, "wrong_item", [self.rice], "refund", "", T0 + H); self.assertNotIn("problem", kinds())                          # one buyer is not a pattern
+        [self.k.looked_for("basmati", [self.rice], f"w{i}", DAY0) for i in range(5)]; self.assertEqual(self.k.figures(self.m, DAY0)["add_words"], ["basmati"])
+        self.k.put(self.m, "Rice", "pantry", 30000, on_hand_milli=0, listing=self.rice, now=T0); self.assertEqual(kinds()[0], "out_of_stock"); self.k.take_down(self.m, self.rice); self.assertEqual(kinds(), [])
+        self.assertEqual(json.loads(before)["price"], 30000)
 
     def test_a_price_that_moved_and_the_stars_of_these_days(self):
         self.k.put(self.m, "Rice", "pantry", 33000, on_hand_milli=9000, listing=self.rice, now=T0 + D); r = self.row(1); self.assertEqual((r["price"], r["price_was"]), (33000, 30000)); self.assertIsNone(self.row(40)["price_was"])

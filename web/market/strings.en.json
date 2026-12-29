@@ -410,5 +410,16 @@
  "mkd_late": "This order is late",
  "mkd_new_time": "Give a new time",
  "mkd_new_note": "The buyer is told the new time.",
- "mkd_see_order": "See the order"
+ "mkd_see_order": "See the order",
+ "mkd_coach": "What could help",
+ "mkd_c_out_of_stock": "It is out of stock, so nobody can buy it now.",
+ "mkd_c_problem": "{what}: {n} buyers said so. Check the description and the packing.",
+ "mkd_c_no_picture": "Add a picture.",
+ "mkd_c_no_text": "Say what it is and who it is for.",
+ "mkd_c_not_bought": "Many look and few buy. Check the price and the delivery fee.",
+ "mkd_c_pickup_only": "Buyers can only collect it. Offering delivery may help.",
+ "mkd_c_few_pictures": "Add more pictures, from other sides.",
+ "mkd_c_short_text": "Say more: the size, what it is made of, what is in the box.",
+ "mkd_c_no_unit": "Give its weight or size, so buyers can compare the price.",
+ "mkd_c_word": "Buyers look for “{word}”, but no name in your shop says it."
 }

@@ -260,6 +260,23 @@ export function mkChange(now: number, before: number): number | null {
 }
 
 // ---- LynkAssist helps a person shop ---------------------------------------------------------------------------------------------
+/** Help for a seller with one item (catalog/market.v1.json coach): it advises and changes nothing. */
+export interface MkCoachFacts { category: string; in_stock: boolean; text?: string; pictures: number; ways: readonly string[]; unit?: unknown; seen: number | null; orders: number; problems?: Readonly<Record<string, number>> }
+export interface MkAdvice { kind: (typeof MARKET.coach.kinds)[number]; what?: string; n?: number }
+export function mkCoach(x: MkCoachFacts): MkAdvice[] {
+  const C = MARKET.coach, kind = CATS[x.category]!.kind, text = [...(x.text ?? "").trim()].length, out = new Map<string, Omit<MkAdvice, "kind">>();
+  if (!x.in_stock) out.set("out_of_stock", {});
+  const [what, n] = Object.entries(x.problems ?? {}).sort(([a], [b]) => (a < b ? -1 : 1)).reduce<[string, number]>((m, p) => (p[1] > m[1] ? p : m), ["", 0]); if (n >= C.problem_from) out.set("problem", { what, n });
+  if (x.pictures < C.pictures_good) out.set(x.pictures ? "few_pictures" : "no_picture", {}); if (text < C.text_good) out.set(text ? "short_text" : "no_text", {});
+  const bought = x.seen !== null && x.seen >= C.seen_from ? mkPerHundred(x.orders, x.seen) : null; if (bought !== null && bought < C.bought_low_tenths) out.set("not_bought", {});
+  if ((kind === "food" || kind === "goods") && x.ways.length === 1 && x.ways[0] === "pickup") out.set("pickup_only", {}); if (kind === "food" && !x.unit) out.set("no_unit", {});
+  return C.kinds.filter((k) => out.has(k)).map((k) => ({ kind: k, ...out.get(k)! })).slice(0, C.most);
+}
+/** Words that buyers look for and that no name in the shop says. */
+export function mkCoachWords(looked: readonly string[], names: readonly string[]): string[] {
+  const have = names.map(mkWords), said = (w: string): boolean => have.some((n) => mkWords(w).every((p) => n.some((h) => h.startsWith(p))));
+  return looked.filter((w) => mkWords(w).length && !said(w)).slice(0, MARKET.coach.words_most);
+}
 export interface MkRead { terms: string[]; price_to: number | null; way: string | null }
 const HELP = MARKET.helper, SIZES = new Set(HELP.sizes.map((x) => mkWords(x).join("")));
 /** Whether what follows a number is a size, and what is left of it: in a script without spaces a size may start a longer run. */

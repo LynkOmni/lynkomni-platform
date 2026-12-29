@@ -102,6 +102,10 @@ def vectors():
     out["shop_next"] = [{"step": a, "way": w, "out": M.shop_next(a, w)} for a in steps for w in M.MARKET["ways"]]
     out["per_hundred"] = [{"part": a, "whole": b, "out": M.per_hundred(a, b)} for a, b in ((0, 0), (1, 4), (1, 5), (3, 40), (7, 6), (6, 6), (1, 3000))]
     out["change"] = [{"now": a, "before": b, "out": M.change(a, b)} for a, b in ((9, 4), (9, 5), (0, 8), (3, 8), (13, 8), (8, 8), (200, 7))]
+    whole = {"category": "pantry", "in_stock": True, "text": "Long grain rice from Bugarama, cleaned and packed this week. Keeps for a year in a dry place.", "pictures": 3, "ways": ["pickup", "delivery"], "unit": {"qty_milli": 1000, "per": "kg"}, "seen": 400, "orders": 40, "problems": {}}
+    out["coach"] = [{"facts": {**whole, **c}, "out": M.coach({**whole, **c})} for c in ({}, {"in_stock": False, "pictures": 0, "text": " ", "unit": None}, {"pictures": 1, "text": "Rice", "unit": None, "ways": ["pickup"]}, {"seen": 49, "orders": 0}, {"seen": 50, "orders": 0}, {"seen": 400, "orders": 7}, {"seen": 400, "orders": 8},
+                     {"seen": None, "orders": 0}, {"problems": {"damaged": 3, "wrong_item": 3}}, {"problems": {"damaged": 2, "wrong_item": 4}}, {"problems": {"damaged": 2}}, {"category": "lessons", "ways": ["online"], "unit": None}, {"text": "米" * 80}, {"text": "🍚" * 79})]
+    out["coach_words"] = [{"looked": a, "names": b, "out": M.coach_words(a, b)} for a, b in ((["rice", "basmati rice", "oil", "sugar", "salt", "tea"], ["Rice 1 kg", "Sunflower oil"]), (["Crème"], ["creme brulee"]), (["рис"], ["Рис 1 кг"]), ([], ["Rice"]), (["!!"], []), (["rice"], []))]
     ways = {"delivery": "Delivery", "pickup": "Pickup", "at_business": "At the business"}
     asks = [("I would like rice for the week, up to 1,000", 2), ("rice 5 kg", 2), ("rices and headphones under 2 500", 2), ("Delivery of rice for 420.50", 2), ("rice 300", 2), ("chicken, rice and a guitar", 2), ("something nice", 2), ("", 2), ("rice 5000", 0),
             ("rice 10.5", 0), ("อยากกินไอศกรีมมะพร้าว 45", 2), ("борщ до ٤٥٠", 2), ("rice 1.500", 0), ("PANTRY", 2), ("rice 0", 2), ("headphones 25", 2)]

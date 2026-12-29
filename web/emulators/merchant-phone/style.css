@@ -331,6 +331,8 @@ button, input, select { font: inherit; color: inherit; }
 .ms-tabs { gap: 6px; }
 .ms-tabs .pk-chip { display: inline-flex; align-items: center; gap: 6px; overflow-wrap: anywhere; }
 .ms-n { display: inline-grid; place-items: center; min-inline-size: 22px; block-size: 22px; padding: 0 6px; border-radius: var(--radius-pill); background: var(--status-warning-bg); color: var(--status-warning-text); border: 1px solid var(--status-warning-border); font-size: 12px; font-weight: 700; flex: none; }
+.ms .ms-helph { margin: 12px 0 4px; font-size: 1rem; }
+.ms .ms-help { margin: 0; padding-inline-start: 20px; display: grid; gap: 4px; }
 .ms .out-row { display: flex; flex-wrap: wrap; gap: 8px; }
 .ms .out-row button { flex: 0 1 auto; inline-size: auto; padding-inline: 16px; }
 .ms .card h2, .ms .card p { margin: 0; overflow-wrap: anywhere; }

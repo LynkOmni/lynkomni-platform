@@ -9831,6 +9831,391 @@
    "out": 2757
   }
  ],
+ "coach": [
+  {
+   "facts": {
+    "category": "pantry",
+    "in_stock": true,
+    "text": "Long grain rice from Bugarama, cleaned and packed this week. Keeps for a year in a dry place.",
+    "pictures": 3,
+    "ways": [
+     "pickup",
+     "delivery"
+    ],
+    "unit": {
+     "qty_milli": 1000,
+     "per": "kg"
+    },
+    "seen": 400,
+    "orders": 40,
+    "problems": {}
+   },
+   "out": []
+  },
+  {
+   "facts": {
+    "category": "pantry",
+    "in_stock": false,
+    "text": " ",
+    "pictures": 0,
+    "ways": [
+     "pickup",
+     "delivery"
+    ],
+    "unit": null,
+    "seen": 400,
+    "orders": 40,
+    "problems": {}
+   },
+   "out": [
+    {
+     "kind": "out_of_stock"
+    },
+    {
+     "kind": "no_picture"
+    },
+    {
+     "kind": "no_text"
+    }
+   ]
+  },
+  {
+   "facts": {
+    "category": "pantry",
+    "in_stock": true,
+    "text": "Rice",
+    "pictures": 1,
+    "ways": [
+     "pickup"
+    ],
+    "unit": null,
+    "seen": 400,
+    "orders": 40,
+    "problems": {}
+   },
+   "out": [
+    {
+     "kind": "pickup_only"
+    },
+    {
+     "kind": "few_pictures"
+    },
+    {
+     "kind": "short_text"
+    }
+   ]
+  },
+  {
+   "facts": {
+    "category": "pantry",
+    "in_stock": true,
+    "text": "Long grain rice from Bugarama, cleaned and packed this week. Keeps for a year in a dry place.",
+    "pictures": 3,
+    "ways": [
+     "pickup",
+     "delivery"
+    ],
+    "unit": {
+     "qty_milli": 1000,
+     "per": "kg"
+    },
+    "seen": 49,
+    "orders": 0,
+    "problems": {}
+   },
+   "out": []
+  },
+  {
+   "facts": {
+    "category": "pantry",
+    "in_stock": true,
+    "text": "Long grain rice from Bugarama, cleaned and packed this week. Keeps for a year in a dry place.",
+    "pictures": 3,
+    "ways": [
+     "pickup",
+     "delivery"
+    ],
+    "unit": {
+     "qty_milli": 1000,
+     "per": "kg"
+    },
+    "seen": 50,
+    "orders": 0,
+    "problems": {}
+   },
+   "out": [
+    {
+     "kind": "not_bought"
+    }
+   ]
+  },
+  {
+   "facts": {
+    "category": "pantry",
+    "in_stock": true,
+    "text": "Long grain rice from Bugarama, cleaned and packed this week. Keeps for a year in a dry place.",
+    "pictures": 3,
+    "ways": [
+     "pickup",
+     "delivery"
+    ],
+    "unit": {
+     "qty_milli": 1000,
+     "per": "kg"
+    },
+    "seen": 400,
+    "orders": 7,
+    "problems": {}
+   },
+   "out": [
+    {
+     "kind": "not_bought"
+    }
+   ]
+  },
+  {
+   "facts": {
+    "category": "pantry",
+    "in_stock": true,
+    "text": "Long grain rice from Bugarama, cleaned and packed this week. Keeps for a year in a dry place.",
+    "pictures": 3,
+    "ways": [
+     "pickup",
+     "delivery"
+    ],
+    "unit": {
+     "qty_milli": 1000,
+     "per": "kg"
+    },
+    "seen": 400,
+    "orders": 8,
+    "problems": {}
+   },
+   "out": []
+  },
+  {
+   "facts": {
+    "category": "pantry",
+    "in_stock": true,
+    "text": "Long grain rice from Bugarama, cleaned and packed this week. Keeps for a year in a dry place.",
+    "pictures": 3,
+    "ways": [
+     "pickup",
+     "delivery"
+    ],
+    "unit": {
+     "qty_milli": 1000,
+     "per": "kg"
+    },
+    "seen": null,
+    "orders": 0,
+    "problems": {}
+   },
+   "out": []
+  },
+  {
+   "facts": {
+    "category": "pantry",
+    "in_stock": true,
+    "text": "Long grain rice from Bugarama, cleaned and packed this week. Keeps for a year in a dry place.",
+    "pictures": 3,
+    "ways": [
+     "pickup",
+     "delivery"
+    ],
+    "unit": {
+     "qty_milli": 1000,
+     "per": "kg"
+    },
+    "seen": 400,
+    "orders": 40,
+    "problems": {
+     "damaged": 3,
+     "wrong_item": 3
+    }
+   },
+   "out": [
+    {
+     "kind": "problem",
+     "what": "damaged",
+     "n": 3
+    }
+   ]
+  },
+  {
+   "facts": {
+    "category": "pantry",
+    "in_stock": true,
+    "text": "Long grain rice from Bugarama, cleaned and packed this week. Keeps for a year in a dry place.",
+    "pictures": 3,
+    "ways": [
+     "pickup",
+     "delivery"
+    ],
+    "unit": {
+     "qty_milli": 1000,
+     "per": "kg"
+    },
+    "seen": 400,
+    "orders": 40,
+    "problems": {
+     "damaged": 2,
+     "wrong_item": 4
+    }
+   },
+   "out": [
+    {
+     "kind": "problem",
+     "what": "wrong_item",
+     "n": 4
+    }
+   ]
+  },
+  {
+   "facts": {
+    "category": "pantry",
+    "in_stock": true,
+    "text": "Long grain rice from Bugarama, cleaned and packed this week. Keeps for a year in a dry place.",
+    "pictures": 3,
+    "ways": [
+     "pickup",
+     "delivery"
+    ],
+    "unit": {
+     "qty_milli": 1000,
+     "per": "kg"
+    },
+    "seen": 400,
+    "orders": 40,
+    "problems": {
+     "damaged": 2
+    }
+   },
+   "out": []
+  },
+  {
+   "facts": {
+    "category": "lessons",
+    "in_stock": true,
+    "text": "Long grain rice from Bugarama, cleaned and packed this week. Keeps for a year in a dry place.",
+    "pictures": 3,
+    "ways": [
+     "online"
+    ],
+    "unit": null,
+    "seen": 400,
+    "orders": 40,
+    "problems": {}
+   },
+   "out": []
+  },
+  {
+   "facts": {
+    "category": "pantry",
+    "in_stock": true,
+    "text": "米米米米米米米米米米米米米米米米米米米米米米米米米米米米米米米米米米米米米米米米米米米米米米米米米米米米米米米米米米米米米米米米米米米米米米米米米米米米米米米米",
+    "pictures": 3,
+    "ways": [
+     "pickup",
+     "delivery"
+    ],
+    "unit": {
+     "qty_milli": 1000,
+     "per": "kg"
+    },
+    "seen": 400,
+    "orders": 40,
+    "problems": {}
+   },
+   "out": []
+  },
+  {
+   "facts": {
+    "category": "pantry",
+    "in_stock": true,
+    "text": "🍚🍚🍚🍚🍚🍚🍚🍚🍚🍚🍚🍚🍚🍚🍚🍚🍚🍚🍚🍚🍚🍚🍚🍚🍚🍚🍚🍚🍚🍚🍚🍚🍚🍚🍚🍚🍚🍚🍚🍚🍚🍚🍚🍚🍚🍚🍚🍚🍚🍚🍚🍚🍚🍚🍚🍚🍚🍚🍚🍚🍚🍚🍚🍚🍚🍚🍚🍚🍚🍚🍚🍚🍚🍚🍚🍚🍚🍚🍚",
+    "pictures": 3,
+    "ways": [
+     "pickup",
+     "delivery"
+    ],
+    "unit": {
+     "qty_milli": 1000,
+     "per": "kg"
+    },
+    "seen": 400,
+    "orders": 40,
+    "problems": {}
+   },
+   "out": [
+    {
+     "kind": "short_text"
+    }
+   ]
+  }
+ ],
+ "coach_words": [
+  {
+   "looked": [
+    "rice",
+    "basmati rice",
+    "oil",
+    "sugar",
+    "salt",
+    "tea"
+   ],
+   "names": [
+    "Rice 1 kg",
+    "Sunflower oil"
+   ],
+   "out": [
+    "basmati rice",
+    "sugar",
+    "salt"
+   ]
+  },
+  {
+   "looked": [
+    "Crème"
+   ],
+   "names": [
+    "creme brulee"
+   ],
+   "out": []
+  },
+  {
+   "looked": [
+    "рис"
+   ],
+   "names": [
+    "Рис 1 кг"
+   ],
+   "out": []
+  },
+  {
+   "looked": [],
+   "names": [
+    "Rice"
+   ],
+   "out": []
+  },
+  {
+   "looked": [
+    "!!"
+   ],
+   "names": [],
+   "out": []
+  },
+  {
+   "looked": [
+    "rice"
+   ],
+   "names": [],
+   "out": [
+    "rice"
+   ]
+  }
+ ],
  "codes": [
   {
    "text": "4006381333931",
