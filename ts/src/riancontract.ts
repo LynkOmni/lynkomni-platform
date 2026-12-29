@@ -113,8 +113,12 @@ export function rtmResult(job: RtmJob): RtmRead {
     if (Array.isArray(one.value)) { fields.value = { value: one.value[0], sure: bp, quote: one.quote }; fields.currency = { value: one.value[1], sure: bp, quote: one.quote }; } else fields[term] = { value: one.value, sure: bp, quote: one.quote };
   }
   if (fields.start && fields.end && fields.end.value < fields.start.value) { if (fields.start.sure >= RTM.sure_bp && fields.end.sure < RTM.sure_bp) delete fields.end; else fields.start.sure = fields.end.sure = RTM.unsure_bp; }   // the first day is checked: a day before it is the day of signing; else one of the two is another day
-  const two = !fields.start && !fields.end ? job.passages.flatMap((p) => rtmSentences(p.text)).find((s) => rtmDays(s).length === 2) : undefined, cut = (s: string): string => Array.from(s).slice(0, RTM.quote_chars_max).join("");   // neither day was read: a sentence with two days in it probably names both
-  const near = Object.fromEntries(RTM_NEAR.flatMap(([t]) => { const x = fields[t as keyof typeof fields] ? undefined : job.passages.flatMap((p) => rtmNear(t, p.text))[0]; return x ? [[t, cut(x)]] : []; }).concat(two ? [["start", cut(two)], ["end", cut(two)]] : []));   // nobody read it, but a sentence speaks of it: the person sees it
+  const cut = (x: string): string => Array.from(x).slice(0, RTM.quote_chars_max).join("");
+  if (!fields.start && !fields.end) {   // neither day was read: a sentence with two days in it probably names both, and the person says so
+    const two = job.passages.flatMap((p) => rtmSentences(p.text)).find((x) => rtmDays(x).length === 2), [first, last] = two ? rtmDays(two).sort() : [];
+    if (two && first && last) { fields.start = { value: first, sure: RTM.unsure_bp, quote: cut(two) }; fields.end = { value: last, sure: RTM.unsure_bp, quote: cut(two) }; }
+  }
+  const near = Object.fromEntries(RTM_NEAR.flatMap(([t]) => { const x = fields[t as keyof typeof fields] ? undefined : job.passages.flatMap((p) => rtmNear(t, p.text))[0]; return x ? [[t, cut(x)]] : []; }));   // nobody read it, but a sentence speaks of it: the person sees it
   return { text: job.text, title: job.title, party: rtmMost(job.party), fields, ...(Object.keys(near).length ? { near } : {}) };
 }
 /** LynkFiles' reader on LynkRian: a document's words are read first (on the business's own computer or LynkOmni's server), then handed over once. */

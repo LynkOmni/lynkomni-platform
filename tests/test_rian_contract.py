@@ -61,7 +61,7 @@ class Contract(unittest.TestCase):
     def test_two_days_nobody_read_are_still_shown_to_the_person(self):
         text = "Contrato assinado em 2 de março de 2027.\nO contrato vale de 1 de abril de 2027 a 31 de março de 2028. As faturas são pagas em 30 dias."
         r = K.read(text, "t", "Contoso", lambda s, u: "{}"); both = "O contrato vale de 1 de abril de 2027 a 31 de março de 2028."
-        self.assertEqual({}, r["fields"]); self.assertEqual({"start": both, "end": both}, r["near"])
+        self.assertEqual({"start", "end"}, set(r["fields"])); self.assertTrue(all(f["quote"] == both and f["sure"] == K.RULES["unsure_bp"] for f in r["fields"].values())); self.assertLess(r["fields"]["start"]["value"], r["fields"]["end"]["value"]); self.assertNotIn("near", r)
         self.assertNotIn("near", K.read("Contrato assinado em 2 de março de 2027.", "t", "Contoso", lambda s, u: "{}"))   # one day alone may be the day of signing
 
     def test_a_last_day_before_the_checked_first_day_is_none(self):

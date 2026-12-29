@@ -224,11 +224,12 @@ def result(job):
             del fields["end"]                                                # the first day is checked: a day before it is the day of signing or of another contract
         else:
             fields["start"]["sure"] = fields["end"]["sure"] = RULES["unsure_bp"]   # one of the two is another day of the contract
+    if "start" not in fields and "end" not in fields:                         # neither day was read: a sentence with two days in it probably names both, and the person says so
+        two = next((s for p in job["passages"] for s in _sentences(p["text"]) if len(days_in(s)) == 2), "")
+        for term, day in zip(("start", "end"), sorted(days_in(two))):
+            fields[term] = {"value": day, "sure": RULES["unsure_bp"], "quote": two[:RULES["quote_chars_max"]]}
     out = {"text": job["text"], "title": job["title"], "party": max(dict.fromkeys(names), key=names.count) if names else "", "fields": fields}
     left = {t: s for t in _NEAR if t not in fields for s in [next((s for p in job["passages"] for s in near(t, p["text"])), "")] if s}
-    if "start" not in fields and "end" not in fields:                         # neither day was read: a sentence with two days in it probably names both
-        two = next((s for p in job["passages"] for s in _sentences(p["text"]) if len(days_in(s)) == 2), "")
-        left = {"start": two, "end": two, **left} if two else left
     return {**out, "near": {t: s[:RULES["quote_chars_max"]] for t, s in left.items()}} if left else out   # nobody read it, but a sentence speaks of it: the person sees it
 
 
