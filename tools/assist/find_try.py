@@ -25,7 +25,7 @@ def cases(lang):
 def others(lang):
     """Questions of a shop's chat that no ready answer covers, in this language or in English."""
     names = {"en": "English", "fr": "French", "es": "Spanish", "de": "German", "pt": "Portuguese", "sw": "Swahili", "ar": "Arabic", "hi": "Hindi"}
-    out = []
+    out = json.load(open(os.path.join(ROOT, "tools", "assist", "find_other.v1.json"), encoding="utf-8")).get(lang, [])
     for f in ("chat_tasks", "chat_traps"):
         for q in json.load(open(os.path.join(ROOT, "tools", "assist", f + ".v1.json"), encoding="utf-8"))["questions"]:
             if q.get("lang", "English") == names.get(lang):
@@ -84,6 +84,14 @@ def meaning(name, langs):
                 rows.append((top[0][1] if top else 0, (top[0][1] - top[1][1]) if len(top) > 1 else 1, bool(top) and top[0][0] == answer[asked[n][1]], any(a == answer[asked[n][1]] for a, _ in top)))
             else:
                 off.append(top[0][1] if top else 0)
+        # what is offered as a choice from each score on, and LynkOmni's own finder with the meaning finder filling its empty places
+        for line in (0.40, 0.45, 0.50, 0.55, 0.60, 0.65, 0.70, 0.75, 0.80, 0.85, 0.90):
+            print(f"  LINE {lang} {name} {line:.2f}: right among the choices {sum(r[3] and r[0] >= line for r in rows)} of {len(rows)}, not ours but offered {sum(x >= line for x in off)} of {len(off)}", flush=True)
+        both = 0
+        for n, (q, who) in enumerate(asked):
+            m = Z.match(Z.index([{**x, "qs": [w for w in x["qs"] if w != q]} for x in e], True), q)
+            both += any(answer[x] == answer[who] for x in m["ids"]) or not m["ids"] and rows[n][3]
+        print(f"  BOTH {lang} {name}: {both} of {len(rows)}", flush=True)
         # the lowest score from which at most 1 of 100 answers is wrong and nothing that is not ours is answered
         good = 0
         for line in sorted({r[0] for r in rows}, reverse=True):
