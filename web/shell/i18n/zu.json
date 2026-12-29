@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "aaa66adc7dbdf84df13b5c035ca85fabfd2089b48ac65631a911dcdc2045d145",
+ "source_sha256": "69472e74952e7e9639075767717958aaf736c0a7a0931b3caf7ef2e7e7a87dba",
  "texts": {
   "account_menu": "I-akhawunti",
   "action_add": "Engeza eyokuqala",
@@ -486,7 +486,7 @@
   "emp_why_unsent": "Amarekhodi amaningi asazothunyelwa.",
   "ex_fill": "Ungagcwalisa noma ukhethe",
   "ex_more": "nokunye okungu-{n}",
-  "ex_none": "Akukho okungacindezelwa kulesi sikrini.",
+  "ex_empty": "Akukho okungacindezelwa kulesi sikrini.",
   "ex_off": "Akutholakali manje: {why}",
   "ex_press": "Ungacindezela",
   "ex_tap": "Khetha umugqa ukuze ubone ukuthi ikuphi. Akukho okucindezelwayo.",

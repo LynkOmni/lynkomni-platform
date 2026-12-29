@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "aaa66adc7dbdf84df13b5c035ca85fabfd2089b48ac65631a911dcdc2045d145",
+ "source_sha256": "69472e74952e7e9639075767717958aaf736c0a7a0931b3caf7ef2e7e7a87dba",
  "texts": {
   "account_menu": "Fiók",
   "action_add": "Az első hozzáadása",
@@ -486,7 +486,7 @@
   "emp_why_unsent": "Sok rekordot kell még elküldeni.",
   "ex_fill": "Kitöltheti vagy kiválaszthatja",
   "ex_more": "és még {n}",
-  "ex_none": "Ezen a képernyőn nincs mit megnyomni.",
+  "ex_empty": "Ezen a képernyőn nincs mit megnyomni.",
   "ex_off": "Most nem érhető el: {why}",
   "ex_press": "Megnyomhatja",
   "ex_tap": "Válasszon egy sort, hogy lássa, hol van. Semmi nem lesz megnyomva.",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "aaa66adc7dbdf84df13b5c035ca85fabfd2089b48ac65631a911dcdc2045d145",
+ "source_sha256": "69472e74952e7e9639075767717958aaf736c0a7a0931b3caf7ef2e7e7a87dba",
  "texts": {
   "account_menu": "Akaun",
   "action_add": "Tambah yang pertama",
@@ -486,7 +486,7 @@
   "emp_why_unsent": "Banyak rekod belum dihantar.",
   "ex_fill": "Anda boleh mengisi atau memilih",
   "ex_more": "dan {n} lagi",
-  "ex_none": "Tiada apa untuk ditekan pada skrin ini.",
+  "ex_empty": "Tiada apa untuk ditekan pada skrin ini.",
   "ex_off": "Tidak tersedia sekarang: {why}",
   "ex_press": "Anda boleh menekan",
   "ex_tap": "Pilih satu baris untuk melihat tempatnya. Tiada apa ditekan.",

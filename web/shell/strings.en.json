@@ -1473,7 +1473,7 @@
  "ex_fill": "You can fill in or choose",
  "ex_more": "and {n} more",
  "ex_off": "Not available now: {why}",
- "ex_none": "There is nothing to press on this screen.",
+ "ex_empty": "There is nothing to press on this screen.",
  "ra_easy": "Simple reading",
  "sme_title": "Did LynkOmni send me this?",
  "sme_note": "Compare an email or text with what we really sent you.",

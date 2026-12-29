@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "aaa66adc7dbdf84df13b5c035ca85fabfd2089b48ac65631a911dcdc2045d145",
+ "source_sha256": "69472e74952e7e9639075767717958aaf736c0a7a0931b3caf7ef2e7e7a87dba",
  "texts": {
   "account_menu": "Account",
   "action_add": "Aggiungi il primo",
@@ -486,7 +486,7 @@
   "emp_why_unsent": "Restano da inviare molte registrazioni.",
   "ex_fill": "Può compilare o scegliere",
   "ex_more": "e altri {n}",
-  "ex_none": "In questa schermata non c'è nulla da premere.",
+  "ex_empty": "In questa schermata non c'è nulla da premere.",
   "ex_off": "Non disponibile ora: {why}",
   "ex_press": "Può premere",
   "ex_tap": "Scelga una riga per vedere dove si trova. Non viene premuto nulla.",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "aaa66adc7dbdf84df13b5c035ca85fabfd2089b48ac65631a911dcdc2045d145",
+ "source_sha256": "69472e74952e7e9639075767717958aaf736c0a7a0931b3caf7ef2e7e7a87dba",
  "texts": {
   "account_menu": "帳戶",
   "action_add": "新增第一個",
@@ -486,7 +486,7 @@
   "emp_why_unsent": "還有許多紀錄待傳送。",
   "ex_fill": "您可以填寫或選擇",
   "ex_more": "以及另外 {n} 項",
-  "ex_none": "此畫面上沒有可按的內容。",
+  "ex_empty": "此畫面上沒有可按的內容。",
   "ex_off": "現在無法使用：{why}",
   "ex_press": "您可以按",
   "ex_tap": "選擇一行即可查看它的位置。不會按下任何東西。",

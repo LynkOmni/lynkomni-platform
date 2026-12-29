@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "aaa66adc7dbdf84df13b5c035ca85fabfd2089b48ac65631a911dcdc2045d145",
+ "source_sha256": "69472e74952e7e9639075767717958aaf736c0a7a0931b3caf7ef2e7e7a87dba",
  "texts": {
   "account_menu": "Konto",
   "action_add": "Lägg till den första",
@@ -486,7 +486,7 @@
   "emp_why_unsent": "Många poster återstår att skicka.",
   "ex_fill": "Du kan fylla i eller välja",
   "ex_more": "och {n} till",
-  "ex_none": "Det finns inget att trycka på här.",
+  "ex_empty": "Det finns inget att trycka på här.",
   "ex_off": "Inte tillgängligt nu: {why}",
   "ex_press": "Du kan trycka på",
   "ex_tap": "Välj en rad för att se var det finns. Inget trycks.",

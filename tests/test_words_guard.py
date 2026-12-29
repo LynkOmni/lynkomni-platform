@@ -41,6 +41,15 @@ def word_names(emulator):
 
 
 class WordsGuard(unittest.TestCase):
+    def test_a_word_name_means_one_thing(self):
+        """Shared words travel together in one page: the same name with two texts shows a person the wrong one."""
+        import glob, json
+        seen = {}
+        for path in sorted(glob.glob(os.path.join(ROOT, "web", "*", "strings.en.json"))):
+            with open(path, encoding="utf-8") as f:
+                for key, text in json.load(f).items(): seen.setdefault(key, {}).setdefault(text, []).append(os.path.basename(os.path.dirname(path)))
+        self.assertEqual({k: v for k, v in seen.items() if len(v) > 1 and k != "offline"}, {})      # "offline": a till says that it still works, on purpose
+
     def test_every_word_a_page_uses_is_packed_into_it(self):
         missing = {}
         for emu in EMULATORS:

@@ -40,7 +40,7 @@ export class TrackHere {
   html(L: TrackLook & { scanner: boolean }): string {
     const { t, esc } = L, s = this.state, btn = (a: string, w: string, cls: string): string => `<button type="button" class="${cls}" data-act="${a}">${esc(w)}</button>`;
     if (s.on === "found") return `<div class="th">${trackerHtml(s.view, L)}<p class="sub"><bdi dir="ltr">${esc(s.what)}</bdi></p><p class="sub">${esc(t("kt_private"))}</p>${btn("th:again", t("kt_another"), "ghost")}</div>`;
-    const wrong = s.on === "none" ? noticeHtml(t, { level: "error", field: "th-n", text: t("kt_none"), how: t("kt_none_how") }) : s.on === "phone" ? noticeHtml(t, { level: "info", text: t("kt_phone"), how: t("kt_phone_how") }) : s.on === "offline" ? noticeHtml(t, { level: "warning", text: t("kt_offline"), how: t("kt_offline_how") }) : "";
+    const wrong = s.on === "none" ? noticeHtml(t, { level: "error", field: "th-n", text: t("kth_none"), how: t("kt_none_how") }) : s.on === "phone" ? noticeHtml(t, { level: "info", text: t("kt_phone"), how: t("kt_phone_how") }) : s.on === "offline" ? noticeHtml(t, { level: "warning", text: t("kt_offline"), how: t("kt_offline_how") }) : "";
     return `<div class="th"><p class="th-how">${L.icon("ui-qr")}<span>${esc(t(L.scanner ? "kt_how" : "kt_how_type"))}</span></p><label class="fld" for="th-n"><span>${esc(t("kt_box"))}</span><input id="th-n" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" dir="ltr" data-in="th:n" aria-label="${esc(t("kt_box"))}" placeholder="LOORD-0000-0000-0000" value="${esc(this.typed)}"></label>${wrong}${btn("th:go", t("kt_go"), "primary")}<p class="sub">${esc(t("kt_private"))}</p></div>`;
   }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "aaa66adc7dbdf84df13b5c035ca85fabfd2089b48ac65631a911dcdc2045d145",
+ "source_sha256": "69472e74952e7e9639075767717958aaf736c0a7a0931b3caf7ef2e7e7a87dba",
  "texts": {
   "account_menu": "계정",
   "action_add": "첫 항목 추가",
@@ -486,7 +486,7 @@
   "emp_why_unsent": "보낼 기록이 많이 남아 있습니다.",
   "ex_fill": "입력하거나 고를 수 있는 것",
   "ex_more": "외 {n}개",
-  "ex_none": "이 화면에는 누를 것이 없습니다.",
+  "ex_empty": "이 화면에는 누를 것이 없습니다.",
   "ex_off": "지금은 쓸 수 없음: {why}",
   "ex_press": "누를 수 있는 것",
   "ex_tap": "줄을 고르면 어디에 있는지 보여 줍니다. 아무것도 눌리지 않습니다.",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "aaa66adc7dbdf84df13b5c035ca85fabfd2089b48ac65631a911dcdc2045d145",
+ "source_sha256": "69472e74952e7e9639075767717958aaf736c0a7a0931b3caf7ef2e7e7a87dba",
  "texts": {
   "account_menu": "חשבון",
   "action_add": "הוסיפו את הראשון",
@@ -486,7 +486,7 @@
   "emp_why_unsent": "רשומות רבות עדיין לא נשלחו.",
   "ex_fill": "אפשר למלא או לבחור",
   "ex_more": "ועוד {n}",
-  "ex_none": "אין על מה ללחוץ במסך הזה.",
+  "ex_empty": "אין על מה ללחוץ במסך הזה.",
   "ex_off": "לא זמין עכשיו: {why}",
   "ex_press": "אפשר ללחוץ על",
   "ex_tap": "בחרו שורה כדי לראות איפה זה נמצא. שום דבר לא נלחץ.",

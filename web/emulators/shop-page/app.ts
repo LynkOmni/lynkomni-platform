@@ -358,7 +358,7 @@ function load(k: Sample): void {
     put("rice"); go({ at: "receive", shop: "corner" }); M.way = "delivery"; ordered(k === "run_cash", k === "ordered" ? "placed" : k === "run_accepted" || k === "run_failed" ? "accepted" : "on_the_way"); const o = CLOUD.all.get(P.order)!;
     if (k === "run_code") CLOUD.showCode(o); if (k === "run_failed") CLOUD.move(o, "failed", "shop", secs());
   }
-  if (k !== "compare_full") M.told = null;
+  if (k !== "compare_full" && k !== "together_sent") M.told = null;
 }
 function panel(): void {
   $("#panel").innerHTML = panelHtml(["online", "firstopen", "fail", "real", "country", "dark", "lang", "turn"], S, W, C) + anyDeviceHtml(t);

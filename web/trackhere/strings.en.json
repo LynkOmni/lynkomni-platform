@@ -1,11 +1,11 @@
 {
- "kt_title": "Track an order",
+ "kth_title": "Track an order",
  "kt_sub": "Order, delivery or ticket",
  "kt_how": "Hold the code up to the reader, or type the number under it.",
  "kt_how_type": "Type the number under the code.",
  "kt_box": "Number on your receipt or ticket",
  "kt_go": "Show it",
- "kt_none": "We cannot find this number.",
+ "kth_none": "We cannot find this number.",
  "kt_none_how": "Check it and type it again, or ask a member of staff.",
  "kt_phone": "This code opens on your own phone.",
  "kt_phone_how": "Scan it with your phone's camera.",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "aaa66adc7dbdf84df13b5c035ca85fabfd2089b48ac65631a911dcdc2045d145",
+ "source_sha256": "69472e74952e7e9639075767717958aaf736c0a7a0931b3caf7ef2e7e7a87dba",
  "texts": {
   "account_menu": "Konto",
   "action_add": "Den ersten Eintrag hinzufügen",
@@ -486,7 +486,7 @@
   "emp_why_unsent": "Viele Einträge müssen noch gesendet werden.",
   "ex_fill": "Sie können ausfüllen oder auswählen",
   "ex_more": "und {n} weitere",
-  "ex_none": "Auf diesem Bildschirm gibt es nichts zu drücken.",
+  "ex_empty": "Auf diesem Bildschirm gibt es nichts zu drücken.",
   "ex_off": "Jetzt nicht verfügbar: {why}",
   "ex_press": "Sie können drücken",
   "ex_tap": "Wählen Sie eine Zeile, um zu sehen, wo es ist. Es wird nichts gedrückt.",

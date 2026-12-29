@@ -362,7 +362,7 @@ test("The partner channel starts empty, then the sample shows partners, a confli
   const v = view();
   for (const p of PT_PAGES.filter((x) => x !== "crm_partners")) assert.ok(v.pt.draw(p).includes(EN["pt_no_programme"]!), `${p} starts empty`);
   v.act("of:pt:sample");
-  for (const p of PT_PAGES) { const h = v.pt.draw(p); assert.ok(h.includes(EN["pt_sample_on"]!), `${p} is labelled Sample`); assert.ok(!/MISSING:/.test(h), `${p}: ${h.match(/MISSING:\w+/)?.[0]}`); }
+  for (const p of PT_PAGES) { const h = v.pt.draw(p); assert.ok(h.includes(EN["prt_sample_on"]!), `${p} is labelled Sample`); assert.ok(!/MISSING:/.test(h), `${p}: ${h.match(/MISSING:\w+/)?.[0]}`); }
   const X = v.pt.X;
   assert.deepEqual(X.partners.map((p) => p.state), ["active", "active", "applied"]);
   assert.ok(X.regs.some((r) => r.state === "conflict"), "the reseller's registration meets our own deal");
@@ -375,7 +375,7 @@ test("The partner channel starts empty, then the sample shows partners, a confli
   assert.ok(!v.pt.draw("crm_registrations").includes(`data-act="of:pt:decide"`), "staff are not offered decisions");
   v.input("of:pt:who", "u-jean"); v.input("of:pt:f:out", "co_sell"); v.input("of:pt:f:rwhy", "Both teams worked it"); v.input("of:pt:f:share", "30");
   v.act("of:pt:decide");
-  assert.equal(v.pt.note?.text, EN["pt_ok_decided"]);
+  assert.equal(v.pt.note?.text, EN["prt_ok_decided"]);
   assert.equal(X.reg(conflict.id)!.share_bp, 3000);
   //    The portal shows one partner's own records only.
   //    (the "View as" chooser above it is the business's own control and lists every partner's people)

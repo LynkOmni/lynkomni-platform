@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "aaa66adc7dbdf84df13b5c035ca85fabfd2089b48ac65631a911dcdc2045d145",
+ "source_sha256": "69472e74952e7e9639075767717958aaf736c0a7a0931b3caf7ef2e7e7a87dba",
  "texts": {
   "account_menu": "Account",
   "action_add": "Voeg de eerste toe",
@@ -486,7 +486,7 @@
   "emp_why_unsent": "Er moeten nog veel gegevens worden verstuurd.",
   "ex_fill": "U kunt invullen of kiezen",
   "ex_more": "en nog {n}",
-  "ex_none": "Er is niets om op te drukken op dit scherm.",
+  "ex_empty": "Er is niets om op te drukken op dit scherm.",
   "ex_off": "Nu niet beschikbaar: {why}",
   "ex_press": "U kunt drukken op",
   "ex_tap": "Kies een regel om te zien waar het staat. Er wordt niets ingedrukt.",

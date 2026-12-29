@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "aaa66adc7dbdf84df13b5c035ca85fabfd2089b48ac65631a911dcdc2045d145",
+ "source_sha256": "69472e74952e7e9639075767717958aaf736c0a7a0931b3caf7ef2e7e7a87dba",
  "texts": {
   "account_menu": "Konto",
   "action_add": "Legg til den første",
@@ -486,7 +486,7 @@
   "emp_why_unsent": "Mange poster gjenstår å sende.",
   "ex_fill": "Du kan fylle ut eller velge",
   "ex_more": "og {n} til",
-  "ex_none": "Det er ingenting å trykke på her.",
+  "ex_empty": "Det er ingenting å trykke på her.",
   "ex_off": "Ikke tilgjengelig nå: {why}",
   "ex_press": "Du kan trykke på",
   "ex_tap": "Velg en linje for å se hvor det er. Ingenting blir trykket.",

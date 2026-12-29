@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "aaa66adc7dbdf84df13b5c035ca85fabfd2089b48ac65631a911dcdc2045d145",
+ "source_sha256": "69472e74952e7e9639075767717958aaf736c0a7a0931b3caf7ef2e7e7a87dba",
  "texts": {
   "account_menu": "アカウント",
   "action_add": "最初の 1 件を追加",
@@ -486,7 +486,7 @@
   "emp_why_unsent": "送信待ちの記録が多くあります。",
   "ex_fill": "入力または選択できるもの",
   "ex_more": "ほか{n}件",
-  "ex_none": "この画面には押せるものがありません。",
+  "ex_empty": "この画面には押せるものがありません。",
   "ex_off": "今は使えません:{why}",
   "ex_press": "押せるもの",
   "ex_tap": "行を選ぶと、どこにあるかがわかります。何も押されません。",

@@ -4,14 +4,14 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "a8043da7ec38a274b1b8e1acdf01bd75b52eccd013d34da276717707547813e0",
+ "source_sha256": "a5de4a1da5629dfd6d8f523247af267f9e7d4f5e4b57ceb32a12409a6be970e0",
  "texts": {
   "kt_another": "Maghanap ng ibang numero",
   "kt_box": "Numero sa inyong resibo o tiket",
   "kt_go": "Ipakita",
   "kt_how": "Itapat ang code sa reader, o i-type ang numero sa ilalim nito.",
   "kt_how_type": "I-type ang numero sa ilalim ng code.",
-  "kt_none": "Hindi namin makita ang numerong ito.",
+  "kth_none": "Hindi namin makita ang numerong ito.",
   "kt_none_how": "Suriin at i-type muli, o magtanong sa isang empleyado.",
   "kt_offline": "Kailangan ng internet ang paghahanap na ito.",
   "kt_offline_how": "Subukan muli mamaya-maya, o magtanong sa isang empleyado.",
@@ -19,6 +19,6 @@
   "kt_phone_how": "I-scan ito gamit ang camera ng inyong telepono.",
   "kt_private": "Mga hakbang lang ang makikita rito, hindi kailanman pangalan o address.",
   "kt_sub": "Order, delivery o tiket",
-  "kt_title": "Subaybayan ang order"
+  "kth_title": "Subaybayan ang order"
  }
 }

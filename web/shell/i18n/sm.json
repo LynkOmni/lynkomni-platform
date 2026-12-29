@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "aaa66adc7dbdf84df13b5c035ca85fabfd2089b48ac65631a911dcdc2045d145",
+ "source_sha256": "69472e74952e7e9639075767717958aaf736c0a7a0931b3caf7ef2e7e7a87dba",
  "texts": {
   "account_menu": "Teugatupe",
   "action_add": "Faaopoopo le muamua",
@@ -486,7 +486,7 @@
   "emp_why_unsent": "E tele faamaumauga o loo totoe e lafo.",
   "ex_fill": "E mafai ona e faatumu pe filifili",
   "ex_more": "ma le {n} isi",
-  "ex_none": "E leai se mea e oomi i lenei lau.",
+  "ex_empty": "E leai se mea e oomi i lenei lau.",
   "ex_off": "E le avanoa nei: {why}",
   "ex_press": "E mafai ona e oomi",
   "ex_tap": "Filifili se laina e vaai ai i le mea o i ai. E leai se mea e oomiina.",

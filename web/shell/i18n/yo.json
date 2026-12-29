@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "aaa66adc7dbdf84df13b5c035ca85fabfd2089b48ac65631a911dcdc2045d145",
+ "source_sha256": "69472e74952e7e9639075767717958aaf736c0a7a0931b3caf7ef2e7e7a87dba",
  "texts": {
   "account_menu": "Àkáǹtì",
   "action_add": "Ṣàfikún àkọ́kọ́",
@@ -486,7 +486,7 @@
   "emp_why_unsent": "Ọ̀pọ̀ àkọsílẹ̀ ṣì wà láti fi ránṣẹ́.",
   "ex_fill": "Ẹ lè kún tàbí yan",
   "ex_more": "àti {n} míràn",
-  "ex_none": "Kò sí ohun tí ẹ máa tẹ̀ lórí ojú ìwòye yìí.",
+  "ex_empty": "Kò sí ohun tí ẹ máa tẹ̀ lórí ojú ìwòye yìí.",
   "ex_off": "Kò sí báyìí: {why}",
   "ex_press": "Ẹ lè tẹ",
   "ex_tap": "Ẹ yan ìlà kan láti rí ibi tí ó wà. A kò ní tẹ ohunkóhun.",
