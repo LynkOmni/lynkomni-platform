@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "586dc9546ab88cb44b0c81d2cb75fbaf26bd59438115d113d846effdb1be3ad6",
+ "source_sha256": "0ccdd66693f3bc4e5388224795b28e7b87b4d3378224ccf157b6e95776a0f14f",
  "texts": {
   "qy_ac": "Ziyaretçiler ne yaptı",
   "qy_ac_away": "Başka bir siteye gitti",
@@ -165,6 +165,8 @@
   "qy_f_description": "Sayfa açıklaması",
   "qy_f_search": "Aramada görünür",
   "qy_f_title": "Sayfa başlığı",
+  "qy_fa": "Ziyaretleri giderek azalan sayfalar",
+  "qy_fa_sub": "Art arda dört kez, her 28 günde daha az ziyaret. Metnin hâlâ güncel olup olmadığına bakın.",
   "qy_fc": "İşletmenizle ilgili bilgiler",
   "qy_fc_name": "Bilgi",
   "qy_fc_name_h": "Çavdar ekmeğinin fiyatı",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "586dc9546ab88cb44b0c81d2cb75fbaf26bd59438115d113d846effdb1be3ad6",
+ "source_sha256": "0ccdd66693f3bc4e5388224795b28e7b87b4d3378224ccf157b6e95776a0f14f",
  "texts": {
   "qy_ac": "Yang dilakukan pengunjung",
   "qy_ac_away": "Pergi ke situs lain",
@@ -165,6 +165,8 @@
   "qy_f_description": "Deskripsi halaman",
   "qy_f_search": "Terlihat di pencarian",
   "qy_f_title": "Judul halaman",
+  "qy_fa": "Halaman yang perlahan kehilangan kunjungan",
+  "qy_fa_sub": "Kunjungan berkurang setiap kali, empat kali berturut-turut dalam 28 hari. Lihat apakah teksnya masih mutakhir.",
   "qy_fc": "Fakta tentang bisnis Anda",
   "qy_fc_name": "Fakta",
   "qy_fc_name_h": "Harga roti gandum hitam",

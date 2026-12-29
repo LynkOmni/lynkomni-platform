@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "586dc9546ab88cb44b0c81d2cb75fbaf26bd59438115d113d846effdb1be3ad6",
+ "source_sha256": "0ccdd66693f3bc4e5388224795b28e7b87b4d3378224ccf157b6e95776a0f14f",
  "texts": {
   "qy_ac": "Wat bezoekers deden",
   "qy_ac_away": "Gingen naar een andere website",
@@ -165,6 +165,8 @@
   "qy_f_description": "Paginabeschrijving",
   "qy_f_search": "Gevonden door zoeken",
   "qy_f_title": "Paginatitel",
+  "qy_fa": "Pagina’s die langzaam bezoeken verliezen",
+  "qy_fa_sub": "Elke keer minder bezoeken, vier keer achter elkaar 28 dagen. Kijk of de tekst nog actueel is.",
   "qy_fc": "Feiten over uw bedrijf",
   "qy_fc_name": "Feit",
   "qy_fc_name_h": "Prijs van roggebrood",

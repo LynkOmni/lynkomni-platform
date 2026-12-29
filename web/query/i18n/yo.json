@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "586dc9546ab88cb44b0c81d2cb75fbaf26bd59438115d113d846effdb1be3ad6",
+ "source_sha256": "0ccdd66693f3bc4e5388224795b28e7b87b4d3378224ccf157b6e95776a0f14f",
  "texts": {
   "qy_ac": "Ohun tí àwọn àlejò ṣe",
   "qy_ac_away": "Wọ́n lọ sí ojúlé mìíràn",
@@ -165,6 +165,8 @@
   "qy_f_description": "Àpèjúwe ojú ìwé",
   "qy_f_search": "Ó hàn nínú ìwádìí",
   "qy_f_title": "Àkọlé ojú ìwé",
+  "qy_fa": "Àwọn ojú ìwé tó ń pàdánù ìbẹ̀wò díẹ̀díẹ̀",
+  "qy_fa_sub": "Ìbẹ̀wò ń dínkù nígbà kọ̀ọ̀kan, ìgbà mẹ́rin léraléra fún ọjọ́ 28. Ẹ wo bóyá ọ̀rọ̀ inú rẹ̀ ṣì bá ìgbà mu.",
   "qy_fc": "Òtítọ́ nípa òwò yín",
   "qy_fc_name": "Òtítọ́",
   "qy_fc_name_h": "Iye búrẹ́dì ráì",

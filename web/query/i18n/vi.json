@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "586dc9546ab88cb44b0c81d2cb75fbaf26bd59438115d113d846effdb1be3ad6",
+ "source_sha256": "0ccdd66693f3bc4e5388224795b28e7b87b4d3378224ccf157b6e95776a0f14f",
  "texts": {
   "qy_ac": "Khách ghé thăm đã làm gì",
   "qy_ac_away": "Sang trang web khác",
@@ -165,6 +165,8 @@
   "qy_f_description": "Mô tả trang",
   "qy_f_search": "Thấy được trong tìm kiếm",
   "qy_f_title": "Tiêu đề trang",
+  "qy_fa": "Các trang mất dần lượt truy cập",
+  "qy_fa_sub": "Mỗi lần ít lượt truy cập hơn, bốn lần liên tiếp, mỗi lần 28 ngày. Hãy xem nội dung còn mới không.",
   "qy_fc": "Thông tin về doanh nghiệp của bạn",
   "qy_fc_name": "Thông tin",
   "qy_fc_name_h": "Giá bánh mì lúa mạch đen",

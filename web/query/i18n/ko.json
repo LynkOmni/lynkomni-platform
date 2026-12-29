@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "586dc9546ab88cb44b0c81d2cb75fbaf26bd59438115d113d846effdb1be3ad6",
+ "source_sha256": "0ccdd66693f3bc4e5388224795b28e7b87b4d3378224ccf157b6e95776a0f14f",
  "texts": {
   "qy_ac": "방문자가 한 일",
   "qy_ac_away": "다른 웹사이트로 이동함",
@@ -165,6 +165,8 @@
   "qy_f_description": "페이지 설명",
   "qy_f_search": "검색에 표시됨",
   "qy_f_title": "페이지 제목",
+  "qy_fa": "방문이 서서히 줄어드는 페이지",
+  "qy_fa_sub": "28일씩 네 번 연속으로 방문이 줄었습니다. 글이 아직 최신인지 살펴보세요.",
   "qy_fc": "내 사업체에 관한 사실",
   "qy_fc_name": "사실",
   "qy_fc_name_h": "호밀빵 가격",

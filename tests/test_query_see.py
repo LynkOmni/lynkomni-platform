@@ -58,6 +58,16 @@ class See(unittest.TestCase):
         self.assertEqual([self.go("bunch", name="one more", begins=["/"]), self.go("bunch", name="Rye", begins=["/easter"]), self.go("bunch_out", name="no"), self.go("bunch_out", name="Cakes")], ["plan_limit", "accepted", "not_found", "accepted"]); self.assertEqual(next(x for x in self.s.bunches("m", S, day(0)) if x["name"] == "Rye")["begins"], ["/easter"])
         self.assertEqual([g["word"] for g in self.q.keep.goals("m", T)], ["Rye"], "the goal goes with its group"); self.q.forget("m"); self.assertEqual(db.execute("select count(*) from qy_bunch").fetchone(), (0,))
 
+    def test_pages_that_slowly_lose_visits(self):
+        """Four stretches of 28 whole days, the oldest first; today never counts. Worked out by hand."""
+        db, day = self.q.db.execute, lambda n: Q.time.strftime("%Y-%m-%d", Q.time.gmtime(T - n * 86400)); F4 = lambda: self.s._fading("m", S, day(0))
+        put = lambda page, *v, back=0: [db("insert into qy_visit(owner, site, day, page, source, device, visits) values('m',?,?,?,'search','phone',?)", (S, day(back + 28 * (3 - i) + 5), page, n)) for i, n in enumerate(v) if n]
+        self.assertIsNone(F4()); put("/a", 40, 30, 20, 10); put("/b", 40, 30, 31, 10); put("/c", 19, 10, 5, 1); put("/d", 100, 90, 80, 71); put("/e", 100, 90, 80, 70); put("/gone", 90, 60, 30, 10); put("/g", 20, 5, 1, 0)
+        self.assertIsNone(F4(), "the first days were not counted"); db("insert into qy_visit(owner, site, day, page, source, device, visits) values('m',?,?,'/z','search','phone',1)", (S, day(112))); db("insert into qy_visit(owner, site, day, page, source, device, visits) values('m',?,?,'/a','search','phone',500)", (S, day(0)))
+        db("insert into qy_page(owner, site, address, answer) values('m',?,?,?)", (S, F + "gone", json.dumps({"status": 404}))); self.assertEqual(F4(), {"all": 3, "rows": [["/a", [40, 30, 20, 10]], ["/e", [100, 90, 80, 70]], ["/g", [20, 5, 1, 0]]]}, "b rose once, c is small, d fell by 29 of 100, gone is gone")
+        db("insert into qy_visit(owner, site, day, page, source, device, visits) values('m',?,?,'/z','search','phone',1)", (S, day(364 + 112))); put("/e", 50, 40, 30, 20, back=364); put("/a", 40, 30, 50, 20, back=364); self.assertEqual([r[0] for r in F4()["rows"]], ["/a", "/g"], "e falls every year at this time")
+        self.q.rest.unsure = lambda a, b: [a]; self.assertIsNone(F4()); del self.q.rest.unsure
+
     def test_notes_and_words_are_checked(self):
         self.assertEqual([self.go("mark", day=d, text=x) for d, x in (("2026-12-20", "New oven"), ("2099-01-01", "x"), ("2026-13-01", "x"), ("2026-12-20", " "), ("2026-12-20", "x" * 121))], ["accepted"] + ["not_complete"] * 4)
         self.assertEqual(self.s.marks("m", S), [{"day": "2026-12-20", "text": "New oven"}]); self.assertEqual([self.go("mark_out", day="2026-12-20", text=x) for x in ("no", "New oven")], ["not_found", "accepted"])

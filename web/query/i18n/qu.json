@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "586dc9546ab88cb44b0c81d2cb75fbaf26bd59438115d113d846effdb1be3ad6",
+ "source_sha256": "0ccdd66693f3bc4e5388224795b28e7b87b4d3378224ccf157b6e95776a0f14f",
  "texts": {
   "qy_ac": "Watukuqkuna ima rurasqanku",
   "qy_ac_away": "Huk web p'anqaman rirqanku",
@@ -165,6 +165,8 @@
   "qy_f_description": "P'anqap willakuynin",
   "qy_f_search": "Maskaypi rikukun",
   "qy_f_title": "P'anqap umallin",
+  "qy_fa": "Pisi pisimanta watukuykunata chinkachiq p'anqakuna",
+  "qy_fa_sub": "Sapa kutipi aswan pisi watukuykuna, tawa kuti qatiqlla 28 punchawmanta. Qhaway qillqasqa kunankamachus allin kachkan.",
   "qy_fc": "Qhatuyniykimanta chiqaqkuna",
   "qy_fc_name": "Chiqaq",
   "qy_fc_name_h": "Centeno t'antapa chanin",

@@ -95,6 +95,23 @@ class QuerySee:
         for n, v in (s.q.keep.known(owner, site, "bunches", f"{today} {hour}", count) if big else count()).items(): got[n].update(v)
         return list(got.values())
 
+    def fading(s, owner, site, today):
+        """Own pages that lose visits stretch after stretch (catalog "fading"), worked out once a day: {"all": n, "rows": [[path, [visits of each stretch, the oldest first]]]}. None: not every day was counted."""
+        return s.q.keep.known(owner, site, "fading", today, lambda: s._fading(owner, site, today))
+
+    def _fading(s, owner, site, today):
+        F, d = Q.REG["fading"], dt.date.fromisoformat(today); day = lambda n: (d - dt.timedelta(days=n)).isoformat(); n, k = F["days"], F["times"]      # whole days: up to yesterday
+        first = s.db.execute("select min(day) from qy_visit where owner=? and site=?", (owner, site)).fetchone()[0]
+        if first is None or first > day(n * k) or s.q.rest.unsure(day(n * k), day(1)): return None
+        def steps(back):
+            spans = [(day(back + n * (i + 1)), day(back + n * i + 1)) for i in reversed(range(k))]
+            return {r[0]: list(r[1:]) for r in s.db.execute("select page, " + ", ".join("sum(case when day between ? and ? then visits else 0 end)" for _ in spans) + " from qy_visit where owner=? and site=? and day between ? and ? group by page", (*[x for p in spans for x in p], owner, site, spans[0][0], spans[-1][1]))}
+        falls = lambda v: all(a > b for a, b in zip(v, v[1:]))
+        l = [(p, v) for p, v in steps(0).items() if v[0] >= F["least"] and falls(v) and (v[0] - v[-1]) * 100 >= F["fall_pct"] * v[0]]
+        if l and first <= day(F["year"] + n * k): old = steps(F["year"]); l = [(p, v) for p, v in l if not (p in old and falls(old[p]))]
+        shut = {urllib.parse.urlsplit(a).path or "/" for a, in s.db.execute("select address from qy_page where owner=? and site=? and json_extract(answer,'$.status')<>200", (owner, site))}
+        l = sorted((x for x in l if x[0] not in shut), key=lambda x: (x[1][-1] - x[1][0], x[0])); return {"all": len(l), "rows": [[p, v] for p, v in l[:F["shown"]]]}
+
     def _bunch_visits(s, owner, site, today, l):
         me, d = (owner, site), dt.date.fromisoformat(today); day = lambda n: (d - dt.timedelta(days=n)).isoformat(); got = {n: {"visits": 0, "before": 0, "search": 0, "month": 0} for n, _ in l}
         def add(path, **f):

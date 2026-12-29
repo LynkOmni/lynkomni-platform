@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "586dc9546ab88cb44b0c81d2cb75fbaf26bd59438115d113d846effdb1be3ad6",
+ "source_sha256": "0ccdd66693f3bc4e5388224795b28e7b87b4d3378224ccf157b6e95776a0f14f",
  "texts": {
   "qy_ac": "Che cosa hanno fatto i visitatori",
   "qy_ac_away": "Sono andati su un altro sito",
@@ -165,6 +165,8 @@
   "qy_f_description": "Descrizione della pagina",
   "qy_f_search": "Trovata dalla ricerca",
   "qy_f_title": "Titolo della pagina",
+  "qy_fa": "Pagine che perdono visite poco a poco",
+  "qy_fa_sub": "Meno visite ogni volta, per quattro periodi di 28 giorni di fila. Guardi se il testo è ancora aggiornato.",
   "qy_fc": "Dati sulla Sua attività",
   "qy_fc_name": "Dato",
   "qy_fc_name_h": "Prezzo del pane di segale",

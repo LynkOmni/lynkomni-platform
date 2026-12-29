@@ -519,3 +519,8 @@ test("words that belong together: by what they share, in any script, and one tap
   const kigali = Array.from({ length: 10 }, (_, i) => `x${i}yz kigali`); assert.deepEqual(T(...kigali), [], "a term in most words says nothing"); assert.deepEqual(T("хлеб ржаной", "хлеб белый", "свежий хлеб").map((x) => x[0]), ["хлеб"]); assert.equal(T("生日蛋糕", "婚礼蛋糕", "蛋糕价格")[0]?.[1].length, 3);
   const { v, w } = make(), q = w.live, site = w.site; q.follow("Ama", site, ["rye rolls", "rye cookies", "dark rye"]); v.page = "words"; const g = v.draw(); assert.ok(g.includes(W["qy_sw"]!) && g.includes('data-qy="tagall:rye"')); v.act("tagall:rye"); assert.ok(["rye rolls", "rye cookies", "dark rye"].every((x) => q.tags(site, x).includes("rye"))); assert.ok(!v.draw().includes('data-qy="tagall:rye"')); assert.ok(JSON.stringify(v.doc("en", "ltr")).includes(W["qy_sw"]!));
 });
+test("pages that slowly lose visits: on Visitors, opened in one tap, in a report and in the files", () => {
+  const { v, w } = make(), plain = (x: string): string => x.replace(/[\u2066\u2069]/g, ""); v.page = "visitors"; const h = plain(v.draw()); assert.ok(h.includes(W["qy_fa"]!) && h.includes("Visits in 28 days: 96, 71, 58, 33")); assert.ok(JSON.stringify(v.doc("en", "ltr")).includes("96, 71, 58, 33"));
+  v.f["rpadd"] = "fading"; v.act("partadd"); v.act("go:report"); assert.ok(JSON.stringify(v.doc("en", "ltr")).includes("96, 71, 58, 33")); v.page = "visitors"; v.act("onepage:/easter"); assert.deepEqual([v.page, v.f["tbin"]], ["tools", "/easter"]);
+  w.fading = null; v.page = "visitors"; assert.ok(!plain(v.draw()).includes("Visits in 28 days: ")); w.fading = { all: 0, rows: [] }; assert.ok(v.draw().includes(W["qy_ps_none"]!));
+});
