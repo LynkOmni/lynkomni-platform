@@ -1250,7 +1250,7 @@ ${this.factsPageCard()}${this.listingCard()}${this.reviewAsk()}${this.card(t("qy
   openLink(hash: string): boolean {
     const p = new URLSearchParams(hash.replace(/^#/, "")), list = p.get("list") ?? "", ids = Object.hasOwn(QUERY_REG.views.lists, list) ? (QUERY_REG.views.lists as Record<string, readonly string[]>)[list]! : null, page = ({ words: "words", places: "ranks", links: "links", faults: "site", pages: "site" } as Record<string, QyPageId>)[list];
     if (!ids || !page || p.get("site") !== this.w.site || !this.w.live.mySites(this.who).includes(this.w.site) || !this.pages().includes(page)) return false;
-    const set: Record<string, string> = {}; for (const [k, v] of p) if (ids.includes(k) && v.length <= QUERY_REG.views.value_letters) set[k] = v; if (!Object.keys(set).length) return false;
+    const set: Record<string, string> = {}; for (const [k, v] of p) if (ids.includes(k)) { if (v.length > QUERY_REG.views.value_letters) return false; set[k] = v; } if (!Object.keys(set).length) return false;
     this.page = page; this.openView({ list, name: "", set }); this.note = null; return true; }
   private openView(y: QyView): void {
     for (const id of (QUERY_REG.views.lists as Record<string, readonly string[]>)[y.list] ?? []) this.f[id] = y.set[id] ?? ""; const go: Record<string, () => void> = {

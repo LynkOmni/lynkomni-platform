@@ -10872,8 +10872,11 @@ ${this.factsPageCard()}${this.listingCard()}${this.reviewAsk()}${this.card(t("qy
             return false;
         const set = {};
         for (const [k, v] of p)
-            if (ids.includes(k) && v.length <= QUERY_REG.views.value_letters)
+            if (ids.includes(k)) {
+                if (v.length > QUERY_REG.views.value_letters)
+                    return false;
                 set[k] = v;
+            }
         if (!Object.keys(set).length)
             return false;
         this.page = page;

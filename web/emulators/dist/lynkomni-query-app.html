@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-Q98ACn3yNB3+Lc/PM7fedE5Np7WZSIQ/lXBfuhBMfNg='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-Gg8ZtrUT+VB48BLUL+9oDXHTDwj/FcyuR2qyVvigGS0='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkQuery</title>
 <meta name="description" content="Interactive emulator of LynkQuery on a person's own phone, tablet or computer: three things to do this week, website checks, words people search, rankings, links and rivals, AI answers, visitors and fixes waiting for a yes.">
@@ -18670,8 +18670,11 @@ ${this.factsPageCard()}${this.listingCard()}${this.reviewAsk()}${this.card(t("qy
             return false;
         const set = {};
         for (const [k, v] of p)
-            if (ids.includes(k) && v.length <= QUERY_REG.views.value_letters)
+            if (ids.includes(k)) {
+                if (v.length > QUERY_REG.views.value_letters)
+                    return false;
                 set[k] = v;
+            }
         if (!Object.keys(set).length)
             return false;
         this.page = page;
