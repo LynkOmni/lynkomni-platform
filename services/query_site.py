@@ -3,6 +3,7 @@ fixes, moved, listings and front_door): how fast pages feel to real visitors as 
 script, old addresses watched after a move, listings that disagree with the business's own facts, and a free check an agency puts on its website.
 
 A visitor is never kept: a speed is a step on a scale, a checked address goes with its answer. Only what a person approved and put live is shown."""
+import datetime as dt
 import json
 import re
 import os
@@ -82,6 +83,17 @@ class QuerySite:
                 v = within(k, kinds.get(k, {})); row[k] = None if v is None else {"within": v, "level": level(k, v)}
             if any(row[k] for k in SPEED["kinds"]): out.append(row)
         return sorted(out, key=lambda r: (r["page"] != "", -r["visits"], r["page"]))[:SPEED["pages"] + 1]
+
+    def pace(s, owner, site, day):
+        """The whole website's speed month by month, this month included and the newest first, and by kind of device in the last days. What came from too few visits is left out."""
+        d = dt.date.fromisoformat(day); n = d.year * 12 + d.month - SPEED["months"]; first = f"{n // 12:04d}-{n % 12 + 1:02d}-01"
+        def rows(col, a):
+            by = {}
+            for k, kind, step, m in s.db.execute(f"select {col}, kind, step, sum(n) from qy_speed where owner=? and site=? and day between ? and ? group by 1, kind, step", (owner, site, a, day)): by.setdefault(k, {}).setdefault(kind, {})[step] = m
+            for k, kinds in by.items():
+                got = [None if (v := within(x, kinds.get(x, {}))) is None else {"within": v, "level": level(x, v)} for x in SPEED["kinds"]]
+                if any(got): yield [k, max(sum(x.values()) for x in kinds.values()), *got]
+        return {"months": sorted(rows("substr(day,1,7)", first), reverse=True), "devices": sorted(rows("device", (d - dt.timedelta(days=SPEED["days"] - 1)).isoformat()), key=lambda r: (-r[1], r[0]))}
 
     # ---- changes from a device (through query_keep.apply)
     def _moved(s, owner, d, at, now):

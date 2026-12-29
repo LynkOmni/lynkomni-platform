@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "2c011b91c61bddcd7fbf02f59b9cac9706f77a4382cde4a8b76fdb5ee570627a",
+ "source_sha256": "f21106b0237dbc729942bcffbd31410e16bb76b1f2a1873e3829bee275371e9e",
  "texts": {
   "qy_ac": "आगंतुकों ने क्या किया",
   "qy_ac_away": "दूसरी वेबसाइट पर गए",
@@ -702,6 +702,7 @@
   "qy_sp_answered": "{a} सेकंड में टैप का जवाब देता है: {b}",
   "qy_sp_good": "अच्छा",
   "qy_sp_middle": "और तेज़ हो सकता है",
+  "qy_sp_months": "महीने के अनुसार",
   "qy_sp_moves": "खुलते समय हिस्से हिलते हैं",
   "qy_sp_n": "विज़िट: {n}",
   "qy_sp_none": "अभी डेटा नहीं है। एक पेज को कम से कम {n} विज़िट चाहिए।",

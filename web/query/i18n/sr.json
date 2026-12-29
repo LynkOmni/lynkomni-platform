@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr",
  "native": "Српски",
- "source_sha256": "2c011b91c61bddcd7fbf02f59b9cac9706f77a4382cde4a8b76fdb5ee570627a",
+ "source_sha256": "f21106b0237dbc729942bcffbd31410e16bb76b1f2a1873e3829bee275371e9e",
  "texts": {
   "qy_ac": "Шта су посетиоци урадили",
   "qy_ac_away": "Отишли на други сајт",
@@ -702,6 +702,7 @@
   "qy_sp_answered": "Одговори на додир за {a} с: {b}",
   "qy_sp_good": "добро",
   "qy_sp_middle": "може брже",
+  "qy_sp_months": "По месецима",
   "qy_sp_moves": "Делови се померају док се отвара",
   "qy_sp_n": "Посете: {n}",
   "qy_sp_none": "Још нема података. Страници треба бар {n} посета.",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "2c011b91c61bddcd7fbf02f59b9cac9706f77a4382cde4a8b76fdb5ee570627a",
+ "source_sha256": "f21106b0237dbc729942bcffbd31410e16bb76b1f2a1873e3829bee275371e9e",
  "texts": {
   "qy_ac": "Khách ghé thăm đã làm gì",
   "qy_ac_away": "Sang trang web khác",
@@ -702,6 +702,7 @@
   "qy_sp_answered": "Phản hồi cú chạm trong {a} giây: {b}",
   "qy_sp_good": "tốt",
   "qy_sp_middle": "có thể nhanh hơn",
+  "qy_sp_months": "Theo từng tháng",
   "qy_sp_moves": "Có phần bị xê dịch khi đang mở",
   "qy_sp_n": "Lượt truy cập: {n}",
   "qy_sp_none": "Chưa có dữ liệu. Một trang cần ít nhất {n} lượt truy cập.",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bs",
  "native": "Bosanski",
- "source_sha256": "2c011b91c61bddcd7fbf02f59b9cac9706f77a4382cde4a8b76fdb5ee570627a",
+ "source_sha256": "f21106b0237dbc729942bcffbd31410e16bb76b1f2a1873e3829bee275371e9e",
  "texts": {
   "qy_ac": "Šta su posjetioci uradili",
   "qy_ac_away": "Otišli na drugi sajt",
@@ -702,6 +702,7 @@
   "qy_sp_answered": "Odgovori na dodir za {a} s: {b}",
   "qy_sp_good": "dobro",
   "qy_sp_middle": "može brže",
+  "qy_sp_months": "Po mjesecima",
   "qy_sp_moves": "Dijelovi se pomjeraju dok se otvara",
   "qy_sp_n": "Posjete: {n}",
   "qy_sp_none": "Još nema podataka. Stranici treba bar {n} posjeta.",

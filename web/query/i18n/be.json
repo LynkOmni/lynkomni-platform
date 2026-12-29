@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "be",
  "native": "Беларуская",
- "source_sha256": "2c011b91c61bddcd7fbf02f59b9cac9706f77a4382cde4a8b76fdb5ee570627a",
+ "source_sha256": "f21106b0237dbc729942bcffbd31410e16bb76b1f2a1873e3829bee275371e9e",
  "texts": {
   "qy_ac": "Што рабілі наведвальнікі",
   "qy_ac_away": "Перайшлі на іншы сайт",
@@ -702,6 +702,7 @@
   "qy_sp_answered": "Адказвае на дотык за {a} с: {b}",
   "qy_sp_good": "добра",
   "qy_sp_middle": "можа быць хутчэй",
+  "qy_sp_months": "Па месяцах",
   "qy_sp_moves": "Часткі рухаюцца пры адкрыцці",
   "qy_sp_n": "Наведванняў: {n}",
   "qy_sp_none": "Даных пакуль няма. Старонцы трэба прынамсі {n} наведванняў.",

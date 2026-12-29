@@ -3314,7 +3314,8 @@
    "share",
    "acts",
    "camps",
-   "lands"
+   "lands",
+   "speed"
   ],
   "first": [
    "health",
@@ -3340,6 +3341,7 @@
  "speed": {
   "days": 28,
   "least": 20,
+  "months": 6,
   "share_pct": 75,
   "pages": 10,
   "kinds": {

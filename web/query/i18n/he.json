@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "2c011b91c61bddcd7fbf02f59b9cac9706f77a4382cde4a8b76fdb5ee570627a",
+ "source_sha256": "f21106b0237dbc729942bcffbd31410e16bb76b1f2a1873e3829bee275371e9e",
  "texts": {
   "qy_ac": "מה עשו המבקרים",
   "qy_ac_away": "עברו לאתר אחר",
@@ -702,6 +702,7 @@
   "qy_sp_answered": "מגיב למגע תוך {a} שניות: {b}",
   "qy_sp_good": "טוב",
   "qy_sp_middle": "יכול להיות מהיר יותר",
+  "qy_sp_months": "לפי חודשים",
   "qy_sp_moves": "חלקים זזים בזמן הפתיחה",
   "qy_sp_n": "ביקורים: {n}",
   "qy_sp_none": "אין עדיין נתונים. עמוד צריך לפחות {n} ביקורים.",

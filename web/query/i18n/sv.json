@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "2c011b91c61bddcd7fbf02f59b9cac9706f77a4382cde4a8b76fdb5ee570627a",
+ "source_sha256": "f21106b0237dbc729942bcffbd31410e16bb76b1f2a1873e3829bee275371e9e",
  "texts": {
   "qy_ac": "Vad besökarna gjorde",
   "qy_ac_away": "Gick till en annan webbplats",
@@ -702,6 +702,7 @@
   "qy_sp_answered": "Svarar på tryck inom {a} sekunder: {b}",
   "qy_sp_good": "bra",
   "qy_sp_middle": "kunde vara snabbare",
+  "qy_sp_months": "Månad för månad",
   "qy_sp_moves": "Delar flyttar sig när den öppnas",
   "qy_sp_n": "Besök: {n}",
   "qy_sp_none": "Inga data ännu. En sida behöver minst {n} besök.",

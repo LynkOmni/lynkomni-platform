@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "2c011b91c61bddcd7fbf02f59b9cac9706f77a4382cde4a8b76fdb5ee570627a",
+ "source_sha256": "f21106b0237dbc729942bcffbd31410e16bb76b1f2a1873e3829bee275371e9e",
  "texts": {
   "qy_ac": "Ohun tí àwọn àlejò ṣe",
   "qy_ac_away": "Wọ́n lọ sí ojúlé mìíràn",
@@ -702,6 +702,7 @@
   "qy_sp_answered": "Ó dáhùn ìfọwọ́kàn láàárín ìṣẹ́jú àáyá {a}: {b}",
   "qy_sp_good": "ó dára",
   "qy_sp_middle": "ó lè yára sí i",
+  "qy_sp_months": "Oṣù kọ̀ọ̀kan",
   "qy_sp_moves": "Àwọn apá ń sún bó ṣe ń ṣí",
   "qy_sp_n": "Ìbẹ̀wò: {n}",
   "qy_sp_none": "Kò tíì sí détà. Ojú ìwé nílò ó kéré tán ìbẹ̀wò {n}.",

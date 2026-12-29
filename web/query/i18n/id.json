@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "2c011b91c61bddcd7fbf02f59b9cac9706f77a4382cde4a8b76fdb5ee570627a",
+ "source_sha256": "f21106b0237dbc729942bcffbd31410e16bb76b1f2a1873e3829bee275371e9e",
  "texts": {
   "qy_ac": "Yang dilakukan pengunjung",
   "qy_ac_away": "Pergi ke situs lain",
@@ -702,6 +702,7 @@
   "qy_sp_answered": "Menjawab ketukan dalam {a} detik: {b}",
   "qy_sp_good": "baik",
   "qy_sp_middle": "bisa lebih cepat",
+  "qy_sp_months": "Per bulan",
   "qy_sp_moves": "Ada bagian yang bergeser saat dibuka",
   "qy_sp_n": "Kunjungan: {n}",
   "qy_sp_none": "Belum ada data. Satu halaman perlu sedikitnya {n} kunjungan.",

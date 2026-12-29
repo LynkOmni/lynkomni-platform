@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "2c011b91c61bddcd7fbf02f59b9cac9706f77a4382cde4a8b76fdb5ee570627a",
+ "source_sha256": "f21106b0237dbc729942bcffbd31410e16bb76b1f2a1873e3829bee275371e9e",
  "texts": {
   "qy_ac": "访客做了什么",
   "qy_ac_away": "去了其他网站",
@@ -702,6 +702,7 @@
   "qy_sp_answered": "{a} 秒内响应点按：{b}",
   "qy_sp_good": "良好",
   "qy_sp_middle": "还可以更快",
+  "qy_sp_months": "按月",
   "qy_sp_moves": "打开时部分内容会移动",
   "qy_sp_n": "访问：{n}",
   "qy_sp_none": "还没有数据。一个页面至少需要 {n} 次访问。",

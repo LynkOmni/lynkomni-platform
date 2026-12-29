@@ -392,7 +392,7 @@ class QueryKeep:
         shown = dict(q("select word, sum(shows) from qy_place where owner=? and site=? and substr(day,1,7)=? group by word", month)); words = sorted((w for x, w in s.followed(owner) if x == site), key=lambda w: (-(shown.get(w) or 0), w))[:10]
         return {"visits": n[0] if n[1] else None, "sources": q(f"select source, sum(visits) {of} group by source having sum(visits)>0 order by 2 desc, 1", month), "pages": q(f"select page, sum(visits) {of} group by page having sum(visits)>0 order by 2 desc, 1 limit 5", month),
                 "places": [[w, s._place(owner, site, w, end)] for w in words], "health": run[0] if run else None,
-                "end": {"web": s.q.check._web(owner, site, (first - dt.timedelta(days=28)).isoformat()), "chances": s.q.desk._chances(owner, site, first.isoformat()), "rules": s.q.check.rules(owner, site), "did": s.q.did_month(owner, site, month)}}          # as they stand when the report is prepared, on the first of the next month
+                "end": {"web": s.q.check._web(owner, site, (first - dt.timedelta(days=28)).isoformat()), "chances": s.q.desk._chances(owner, site, first.isoformat()), "rules": s.q.check.rules(owner, site), "did": s.q.did_month(owner, site, month), "pace": s.q.site.pace(owner, site, (first - dt.timedelta(days=1)).isoformat())}}          # as they stand when the report is prepared, on the first of the next month
 
     def client_reports(s, owner, now=None):
         """Last month's report of each client: its own websites only, totals only. Each is a draft for a person to send."""

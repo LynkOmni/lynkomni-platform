@@ -42,6 +42,14 @@ class Site(unittest.TestCase):
         send(one, "https://else.example"); self.assertEqual(self.q.db.execute("select sum(n) from qy_speed").fetchone()[0], 60)
         self.assertEqual([level("shown", 4001), level("answered", 201), within("shown", {1000: 14, 2500: 1, 5000: 5})], ["slow", "middle", 2500])
 
+    def test_speed_month_by_month_and_by_device(self):
+        """By hand: December 15 phones within 2.5 s and 5 within 5 s, so three of four within 2.5 s; November 20 within 1 s; October only 19; June is too long ago."""
+        put = lambda day, dev, step, n: self.q.db.execute("insert into qy_speed values('m',?,?,'/',?,'shown',?,?)", (S, day, dev, step, n)); day = "2026-12-25"
+        for x in (("2026-12-01", "phone", 2500, 15), ("2026-12-25", "phone", 5000, 5), ("2026-12-26", "phone", 60000, 99), ("2026-11-30", "computer", 1000, 20), ("2026-10-31", "phone", 1000, 19), ("2026-06-30", "phone", 1000, 50)): put(*x)
+        a, b = {"within": 2500, "level": "good"}, {"within": 1000, "level": "good"}
+        self.assertEqual(self.s.pace("m", S, day), {"months": [["2026-12", 20, a, None, None], ["2026-11", 20, b, None, None]], "devices": [["computer", 20, b, None, None], ["phone", 20, a, None, None]]})
+        self.assertEqual([r[0] for r in self.s.pace("m", S, "2026-11-30")["months"]], ["2026-11", "2026-06"])
+
     def test_the_script_shows_only_what_was_approved_and_put_live(self):
         x = dict(page=F + "rye", check="title"); draft = {**x, "before": "Rye", "after": "Fresh rye in Kigali"}
         self.assertEqual([self.go("fix", role="viewer", **draft), self.go("fix", who="Keza", role="staff", **draft), self.go("fix", **draft), self.go("fix", **{**draft, "check": "script"}), self.go("fix", **{**draft, "check": "description", "after": "x" * 601}), self.go("fix", **{**draft, "page": "https://else.example/"})], ["not_allowed", "accepted", "already_done", "not_complete", "not_complete", "not_yours"])

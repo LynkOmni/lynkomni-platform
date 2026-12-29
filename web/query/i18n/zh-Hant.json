@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "2c011b91c61bddcd7fbf02f59b9cac9706f77a4382cde4a8b76fdb5ee570627a",
+ "source_sha256": "f21106b0237dbc729942bcffbd31410e16bb76b1f2a1873e3829bee275371e9e",
  "texts": {
   "qy_ac": "訪客做了什麼",
   "qy_ac_away": "去了其他網站",
@@ -702,6 +702,7 @@
   "qy_sp_answered": "{a} 秒內回應點按：{b}",
   "qy_sp_good": "良好",
   "qy_sp_middle": "還可以更快",
+  "qy_sp_months": "按月",
   "qy_sp_moves": "開啟時部分內容會移動",
   "qy_sp_n": "造訪：{n}",
   "qy_sp_none": "還沒有資料。一個頁面至少需要 {n} 次造訪。",

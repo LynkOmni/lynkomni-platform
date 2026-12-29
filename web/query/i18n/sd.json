@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "2c011b91c61bddcd7fbf02f59b9cac9706f77a4382cde4a8b76fdb5ee570627a",
+ "source_sha256": "f21106b0237dbc729942bcffbd31410e16bb76b1f2a1873e3829bee275371e9e",
  "texts": {
   "qy_ac": "مهمانن ڇا ڪيو",
   "qy_ac_away": "ٻي ويب سائيٽ تي ويا",
@@ -702,6 +702,7 @@
   "qy_sp_answered": "{a} سيڪنڊن ۾ ٽيپ جو جواب ڏئي ٿو: {b}",
   "qy_sp_good": "سٺو",
   "qy_sp_middle": "وڌيڪ تيز ٿي سگهي ٿو",
+  "qy_sp_months": "مهيني موجب",
   "qy_sp_moves": "کلڻ وقت حصا چرن ٿا",
   "qy_sp_n": "دورا: {n}",
   "qy_sp_none": "اڃا ڊيٽا ناهي. صفحي کي گهٽ ۾ گهٽ {n} دورا گهرجن.",

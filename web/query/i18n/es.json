@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "2c011b91c61bddcd7fbf02f59b9cac9706f77a4382cde4a8b76fdb5ee570627a",
+ "source_sha256": "f21106b0237dbc729942bcffbd31410e16bb76b1f2a1873e3829bee275371e9e",
  "texts": {
   "qy_ac": "Qué hicieron los visitantes",
   "qy_ac_away": "Fueron a otro sitio web",
@@ -702,6 +702,7 @@
   "qy_sp_answered": "Responde al toque en {a} segundos: {b}",
   "qy_sp_good": "bien",
   "qy_sp_middle": "podría ser más rápida",
+  "qy_sp_months": "Por meses",
   "qy_sp_moves": "Se mueven partes al abrirse",
   "qy_sp_n": "Visitas: {n}",
   "qy_sp_none": "Aún no hay datos. Una página necesita al menos {n} visitas.",

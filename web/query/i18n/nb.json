@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "2c011b91c61bddcd7fbf02f59b9cac9706f77a4382cde4a8b76fdb5ee570627a",
+ "source_sha256": "f21106b0237dbc729942bcffbd31410e16bb76b1f2a1873e3829bee275371e9e",
  "texts": {
   "qy_ac": "Hva besøkende gjorde",
   "qy_ac_away": "Gikk til et annet nettsted",
@@ -702,6 +702,7 @@
   "qy_sp_answered": "Svarer på trykk innen {a} sekunder: {b}",
   "qy_sp_good": "bra",
   "qy_sp_middle": "kunne vært raskere",
+  "qy_sp_months": "Måned for måned",
   "qy_sp_moves": "Deler flytter seg mens den åpnes",
   "qy_sp_n": "Besøk: {n}",
   "qy_sp_none": "Ingen data ennå. En side trenger minst {n} besøk.",

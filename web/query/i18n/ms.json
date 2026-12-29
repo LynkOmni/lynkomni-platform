@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "2c011b91c61bddcd7fbf02f59b9cac9706f77a4382cde4a8b76fdb5ee570627a",
+ "source_sha256": "f21106b0237dbc729942bcffbd31410e16bb76b1f2a1873e3829bee275371e9e",
  "texts": {
   "qy_ac": "Apa yang dilakukan pelawat",
   "qy_ac_away": "Pergi ke laman web lain",
@@ -702,6 +702,7 @@
   "qy_sp_answered": "Menjawab ketikan dalam {a} saat: {b}",
   "qy_sp_good": "baik",
   "qy_sp_middle": "boleh lebih pantas",
+  "qy_sp_months": "Mengikut bulan",
   "qy_sp_moves": "Ada bahagian beralih semasa dibuka",
   "qy_sp_n": "Lawatan: {n}",
   "qy_sp_none": "Belum ada data. Satu halaman perlu sekurang-kurangnya {n} lawatan.",

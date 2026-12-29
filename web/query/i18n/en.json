@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "2c011b91c61bddcd7fbf02f59b9cac9706f77a4382cde4a8b76fdb5ee570627a",
+ "source_sha256": "f21106b0237dbc729942bcffbd31410e16bb76b1f2a1873e3829bee275371e9e",
  "texts": {
   "qy_ac": "What visitors did",
   "qy_ac_away": "Went to another website",
@@ -702,6 +702,7 @@
   "qy_sp_answered": "Answers a tap within {a} seconds: {b}",
   "qy_sp_good": "good",
   "qy_sp_middle": "could be faster",
+  "qy_sp_months": "Month by month",
   "qy_sp_moves": "Parts move while it opens",
   "qy_sp_n": "Visits: {n}",
   "qy_sp_none": "No data yet. A page needs at least {n} visits.",

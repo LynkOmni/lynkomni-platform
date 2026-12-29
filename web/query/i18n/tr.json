@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "2c011b91c61bddcd7fbf02f59b9cac9706f77a4382cde4a8b76fdb5ee570627a",
+ "source_sha256": "f21106b0237dbc729942bcffbd31410e16bb76b1f2a1873e3829bee275371e9e",
  "texts": {
   "qy_ac": "Ziyaretçiler ne yaptı",
   "qy_ac_away": "Başka bir siteye gitti",
@@ -702,6 +702,7 @@
   "qy_sp_answered": "Dokunuşa {a} saniyede yanıt veriyor: {b}",
   "qy_sp_good": "iyi",
   "qy_sp_middle": "daha hızlı olabilir",
+  "qy_sp_months": "Aylara göre",
   "qy_sp_moves": "Açılırken bölümler kayıyor",
   "qy_sp_n": "Ziyaretler: {n}",
   "qy_sp_none": "Henüz veri yok. Bir sayfa en az {n} ziyaret ister.",

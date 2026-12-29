@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "2c011b91c61bddcd7fbf02f59b9cac9706f77a4382cde4a8b76fdb5ee570627a",
+ "source_sha256": "f21106b0237dbc729942bcffbd31410e16bb76b1f2a1873e3829bee275371e9e",
  "texts": {
   "qy_ac": "Mea na fai e tagata asiasi",
   "qy_ac_away": "Na alu i se isi upega tafailagi",
@@ -702,6 +702,7 @@
   "qy_sp_answered": "E tali i le pāʻi i sekone e {a}: {b}",
   "qy_sp_good": "lelei",
   "qy_sp_middle": "e mafai ona vave atu",
+  "qy_sp_months": "Masina taʻitasi",
   "qy_sp_moves": "E gaoioi vaega a o tatala",
   "qy_sp_n": "Asiasiga: {n}",
   "qy_sp_none": "E leai ni faʻamaumauga i le taimi nei. E manaʻomia e le itulau ni asiasiga e {n} pe sili atu.",

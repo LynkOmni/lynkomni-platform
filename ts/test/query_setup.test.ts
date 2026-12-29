@@ -16,7 +16,8 @@ import type { QyPrint } from "../src/queryrivals.js";
 import { qyTopPages, qyWhatChanged } from "../src/querynews.js";
 import { qyLabelTrail, qyOverTime, qySiteList, qyWays, qyWebParts } from "../src/querysee.js";
 import { qyBandMove, qyCalendar, qyFactsPage, qyFree, qyLearn, qyLinkWords, qyThemes, qyTopicMap } from "../src/querymore.js";
-import { qyFrontCheck, qySpeedLevel, qyWithin } from "../src/querysite.js";
+import { qyFrontCheck, qySlower, qySpeedLevel, qyWithin } from "../src/querysite.js";
+import type { QyPaceRow } from "../src/querysite.js";
 import { qyDraftCheck, qyHard, qyWants } from "../src/queryhard.js";
 import { qyOldDay, qyReadHistory, qyTrails } from "../src/queryhist.js";
 import { qyFindTable, qyOpenFile, qyReadTable } from "../src/queryfile.js";
@@ -369,6 +370,12 @@ test("what a website check reads: left out addresses, most pages, how often; an 
   const { v, w } = make(), q = w.live; v.page = "site"; assert.ok(v.draw().includes(W["qy_cr"]!)); v.f["crleave"] = "/tag\n\n /print "; v.f["crmost"] = "1,500"; v.f["crevery"] = "month"; v.act("scope"); assert.deepEqual(q.scope(w.site), { leave: ["/tag", "/print"], most: 1500, every: "month" }); assert.deepEqual(q.changes.at(-1)!.kind, "scope");
   assert.match(v.draw(), /value="month" selected/); v.f["crleave"] = "tag"; v.act("scope"); assert.equal(v.note!.ok, false); assert.equal(v.f["crleave"], "tag", "a wrong entry stays typed"); v.f["crleave"] = ""; v.f["crmost"] = ""; v.act("scope"); assert.deepEqual(q.scope(w.site), { leave: [], most: null, every: "month" });
   assert.deepEqual(LiveQuery.load(q.dump("Ama", w.site), w.site, () => 1).scope(w.site).every, "month"); v.who = "Keza"; assert.ok(!v.draw().includes(W["qy_cr"]!)); assert.ok(!q.setScope("Keza", w.site, { leave: [], most: null, every: "week" }).ok);
+});
+test("speed month by month: a worse level is news, another step is not, and a missing month says nothing", () => {
+  const r = (m: string, shown: number | null, tap: number | null): QyPaceRow => [m, 40, shown === null ? null : { within: shown, level: qySpeedLevel("shown", shown) }, tap === null ? null : { within: tap, level: qySpeedLevel("answered", tap) }, null], s = (...months: QyPaceRow[]) => qySlower({ months, devices: [] }, "2026-01-20");
+  assert.deepEqual([s(r("2026-01", 3_000, 100), r("2025-12", 2_500, 100)), s(r("2026-01", 3_000, 800), r("2025-12", 2_500, 100)), s(r("2026-01", 2_500, 100), r("2025-12", 1_000, 100)), s(r("2026-01", 5_000, 100), r("2025-11", 1_000, 100)), s(r("2025-12", 5_000, 100), r("2025-11", 1_000, 100)), s(r("2026-01", 5_000, null), r("2025-12", null, 100)), s()], ["middle", "slow", null, null, null, null, null]);
+  const { v, w } = make(); v.page = "visitors"; const h = v.draw(); assert.ok(h.includes(W["qy_sp_months"]!) && h.includes("Shown within 3.5 seconds: could be faster")); assert.ok(!JSON.stringify(v.draw()).includes("qy_v_"));
+  w.pace.months[0]![2] = { within: 5_000, level: "slow" }; v.page = "home"; assert.ok(v.draw().includes(`${W["qy_sp"]}: ${W["qy_sp_slow"]}`));
 });
 test("shared links and what visitors did: the rows, a link made here, and a wrong name said beside its button", () => {
   const { v } = make(); v.page = "visitors"; const h = v.draw(); for (const x of [W["qy_ac_call"]!, "/order (38)", "christmas market", "In the same number of days before: 28"]) assert.ok(h.includes(x) || h.replace(/[\u2066\u2069]/g, "").includes(x), x);

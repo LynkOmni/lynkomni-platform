@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "2c011b91c61bddcd7fbf02f59b9cac9706f77a4382cde4a8b76fdb5ee570627a",
+ "source_sha256": "f21106b0237dbc729942bcffbd31410e16bb76b1f2a1873e3829bee275371e9e",
  "texts": {
   "qy_ac": "Wat bezoekers deden",
   "qy_ac_away": "Gingen naar een andere website",
@@ -702,6 +702,7 @@
   "qy_sp_answered": "Reageert op een tik binnen {a} seconden: {b}",
   "qy_sp_good": "goed",
   "qy_sp_middle": "kan sneller",
+  "qy_sp_months": "Per maand",
   "qy_sp_moves": "Delen verschuiven tijdens het openen",
   "qy_sp_n": "Bezoeken: {n}",
   "qy_sp_none": "Nog geen gegevens. Een pagina heeft minstens {n} bezoeken nodig.",

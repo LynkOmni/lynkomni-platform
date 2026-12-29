@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "2c011b91c61bddcd7fbf02f59b9cac9706f77a4382cde4a8b76fdb5ee570627a",
+ "source_sha256": "f21106b0237dbc729942bcffbd31410e16bb76b1f2a1873e3829bee275371e9e",
  "texts": {
   "qy_ac": "Abin da baƙi suka yi",
   "qy_ac_away": "Sun tafi wani gidan yanar gizo",
@@ -702,6 +702,7 @@
   "qy_sp_answered": "Yana amsa taɓawa cikin daƙiƙa {a}: {b}",
   "qy_sp_good": "mai kyau",
   "qy_sp_middle": "zai iya yin sauri",
+  "qy_sp_months": "Kowane wata",
   "qy_sp_moves": "Sassa suna motsi yayin buɗewa",
   "qy_sp_n": "Ziyara: {n}",
   "qy_sp_none": "Babu bayanai tukuna. Shafi yana buƙatar aƙalla ziyara {n}.",

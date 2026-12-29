@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "2c011b91c61bddcd7fbf02f59b9cac9706f77a4382cde4a8b76fdb5ee570627a",
+ "source_sha256": "f21106b0237dbc729942bcffbd31410e16bb76b1f2a1873e3829bee275371e9e",
  "texts": {
   "qy_ac": "দর্শকেরা কী করেছেন",
   "qy_ac_away": "অন্য ওয়েবসাইটে গেছেন",
@@ -702,6 +702,7 @@
   "qy_sp_answered": "{a} সেকেন্ডের মধ্যে ট্যাপে সাড়া দেয়: {b}",
   "qy_sp_good": "ভালো",
   "qy_sp_middle": "আরও দ্রুত হতে পারে",
+  "qy_sp_months": "মাস অনুযায়ী",
   "qy_sp_moves": "খোলার সময় কিছু অংশ নড়ে",
   "qy_sp_n": "ভিজিট: {n}",
   "qy_sp_none": "এখনও ডেটা নেই। একটি পাতার অন্তত {n}টি ভিজিট দরকার।",

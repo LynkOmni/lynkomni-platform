@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "2c011b91c61bddcd7fbf02f59b9cac9706f77a4382cde4a8b76fdb5ee570627a",
+ "source_sha256": "f21106b0237dbc729942bcffbd31410e16bb76b1f2a1873e3829bee275371e9e",
  "texts": {
   "qy_ac": "لیدونکو څه وکړل",
   "qy_ac_away": "بلې وېب پاڼې ته لاړل",
@@ -702,6 +702,7 @@
   "qy_sp_answered": "په {a} ثانیو کې لمس ته ځواب ورکوي: {b}",
   "qy_sp_good": "ښه",
   "qy_sp_middle": "چټکه کېدای شي",
+  "qy_sp_months": "د میاشتو له مخې",
   "qy_sp_moves": "د پرانیستلو پر مهال برخې خوځېږي",
   "qy_sp_n": "لیدنې: {n}",
   "qy_sp_none": "لا ډاټا نشته. یوه پاڼه لږ تر لږه {n} لیدنې غواړي.",

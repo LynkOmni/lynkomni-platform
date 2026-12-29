@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "2c011b91c61bddcd7fbf02f59b9cac9706f77a4382cde4a8b76fdb5ee570627a",
+ "source_sha256": "f21106b0237dbc729942bcffbd31410e16bb76b1f2a1873e3829bee275371e9e",
  "texts": {
   "qy_ac": "Ce au făcut vizitatorii",
   "qy_ac_away": "Au mers pe alt site",
@@ -702,6 +702,7 @@
   "qy_sp_answered": "Răspunde la atingere în {a} secunde: {b}",
   "qy_sp_good": "bine",
   "qy_sp_middle": "ar putea fi mai rapidă",
+  "qy_sp_months": "Pe luni",
   "qy_sp_moves": "Unele părți se mișcă cât se deschide",
   "qy_sp_n": "Vizite: {n}",
   "qy_sp_none": "Încă nu sunt date. O pagină are nevoie de cel puțin {n} de vizite.",

@@ -1813,6 +1813,44 @@
       "months": []
      }
     },
+    "pace": {
+     "months": [
+      [
+       "2026-12",
+       20,
+       {
+        "within": 5000,
+        "level": "slow"
+       },
+       {
+        "within": 100,
+        "level": "good"
+       },
+       {
+        "within": 10,
+        "level": "good"
+       }
+      ]
+     ],
+     "devices": [
+      [
+       "phone",
+       20,
+       {
+        "within": 5000,
+        "level": "slow"
+       },
+       {
+        "within": 100,
+        "level": "good"
+       },
+       {
+        "within": 10,
+        "level": "good"
+       }
+      ]
+     ]
+    },
     "did": {
      "lands": [],
      "tongues": [],
@@ -3322,6 +3360,44 @@
       "months": []
      }
     },
+    "pace": {
+     "months": [
+      [
+       "2026-12",
+       20,
+       {
+        "within": 5000,
+        "level": "slow"
+       },
+       {
+        "within": 100,
+        "level": "good"
+       },
+       {
+        "within": 10,
+        "level": "good"
+       }
+      ]
+     ],
+     "devices": [
+      [
+       "phone",
+       20,
+       {
+        "within": 5000,
+        "level": "slow"
+       },
+       {
+        "within": 100,
+        "level": "good"
+       },
+       {
+        "within": 10,
+        "level": "good"
+       }
+      ]
+     ]
+    },
     "did": {
      "lands": [],
      "tongues": [],
@@ -3557,6 +3633,10 @@
      "doubt": []
     },
     "label_visits": {},
+    "pace": {
+     "months": [],
+     "devices": []
+    },
     "did": {
      "lands": [],
      "tongues": [],

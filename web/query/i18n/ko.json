@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "2c011b91c61bddcd7fbf02f59b9cac9706f77a4382cde4a8b76fdb5ee570627a",
+ "source_sha256": "f21106b0237dbc729942bcffbd31410e16bb76b1f2a1873e3829bee275371e9e",
  "texts": {
   "qy_ac": "방문자가 한 일",
   "qy_ac_away": "다른 웹사이트로 이동함",
@@ -702,6 +702,7 @@
   "qy_sp_answered": "{a}초 안에 탭에 반응: {b}",
   "qy_sp_good": "좋음",
   "qy_sp_middle": "더 빨라질 수 있음",
+  "qy_sp_months": "월별",
   "qy_sp_moves": "열릴 때 일부가 움직임",
   "qy_sp_n": "방문: {n}",
   "qy_sp_none": "아직 데이터가 없습니다. 페이지마다 방문이 {n}회 이상 필요합니다.",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "2c011b91c61bddcd7fbf02f59b9cac9706f77a4382cde4a8b76fdb5ee570627a",
+ "source_sha256": "f21106b0237dbc729942bcffbd31410e16bb76b1f2a1873e3829bee275371e9e",
  "texts": {
   "qy_ac": "Ang ginawa ng mga bisita",
   "qy_ac_away": "Pumunta sa ibang website",
@@ -702,6 +702,7 @@
   "qy_sp_answered": "Sumasagot sa pindot sa loob ng {a} segundo: {b}",
   "qy_sp_good": "maayos",
   "qy_sp_middle": "puwede pang bumilis",
+  "qy_sp_months": "Kada buwan",
   "qy_sp_moves": "May bahaging gumagalaw habang bumubukas",
   "qy_sp_n": "Mga pagbisita: {n}",
   "qy_sp_none": "Wala pang data. Kailangan ng pahina ng kahit {n} pagbisita.",

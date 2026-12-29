@@ -9,6 +9,14 @@ export type QySpeedKind = keyof typeof QUERY_REG.speed.kinds;
 export type QySpeedLevel = "good" | "middle" | "slow";
 export interface QySpeedAt { within: number; level: QySpeedLevel }
 /** One page, or the whole website when the page is empty. Null: too few visits to say. */
+/** One month or one kind of device: its name, visits, and the three figures (services/query_site.py pace). */
+export type QyPaceRow = [name: string, visits: number, shown: QySpeedAt | null, answered: QySpeedAt | null, jumped: QySpeedAt | null];
+export interface QyPace { /** The newest first; this month is still going. */ months: QyPaceRow[]; devices: QyPaceRow[] }
+/** The month in which pages began to feel slower than the month before: a worse level, never only another step. Null: they did not, or one of the two is not known. */
+export function qySlower(p: QyPace, today: string): QySpeedLevel | null {
+  const L: readonly QySpeedLevel[] = ["good", "middle", "slow"], [a, b] = p.months; if (!a || !b || a[0] !== today.slice(0, 7) || new Date(Date.UTC(Number(today.slice(0, 4)), Number(today.slice(5, 7)) - 2, 1)).toISOString().slice(0, 7) !== b[0]) return null;
+  const worse = [2, 3].flatMap((i) => { const x = a[i] as QySpeedAt | null, y = b[i] as QySpeedAt | null; return x && y && L.indexOf(x.level) > L.indexOf(y.level) ? [x.level] : []; }); return worse.includes("slow") ? "slow" : worse[0] ?? null;
+}
 export type QySpeedRow = { page: string; visits: number } & Record<QySpeedKind, QySpeedAt | null>;
 export const QY_MOVE_STATES = ["right", "long_way", "for_now", "elsewhere", "still_there", "broken", "closed"] as const;
 export interface QyMoveRow { old: string; new: string; state: typeof QY_MOVE_STATES[number] | null; day: string | null; until: string }

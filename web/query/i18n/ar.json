@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ar",
  "native": "العربية",
- "source_sha256": "2c011b91c61bddcd7fbf02f59b9cac9706f77a4382cde4a8b76fdb5ee570627a",
+ "source_sha256": "f21106b0237dbc729942bcffbd31410e16bb76b1f2a1873e3829bee275371e9e",
  "texts": {
   "qy_ac": "ما فعله الزوار",
   "qy_ac_away": "ذهبوا إلى موقع آخر",
@@ -702,6 +702,7 @@
   "qy_sp_answered": "تستجيب للنقر خلال {a} ثانية: {b}",
   "qy_sp_good": "جيد",
   "qy_sp_middle": "يمكن أن يكون أسرع",
+  "qy_sp_months": "كل شهر على حدة",
   "qy_sp_moves": "تتحرك أجزاء منها أثناء الفتح",
   "qy_sp_n": "الزيارات: {n}",
   "qy_sp_none": "لا بيانات بعد. تحتاج الصفحة إلى {n} زيارة على الأقل.",
