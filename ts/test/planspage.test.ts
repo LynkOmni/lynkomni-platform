@@ -43,3 +43,11 @@ test("the bill by branch adds up, a second person's yes comes before the payment
   p.act("pl:code", L); assert.match(p.code!.text, /^([A-Z2-9]{4}-){3}[A-Z2-9]{4}$/); const eye = { ...L, may: false }; assert.doesNotMatch(p.page(eye), /sb_month/); p.input("pl:typed", "WRONG"); p.act("pl:check", eye); assert.match(p.page(eye), /sb_code_no/);
   p.input("pl:typed", p.code!.text); p.act("pl:check", eye); assert.match(p.page(eye), /sb_month/); assert.doesNotMatch(p.page(eye), /pl:stop|pl:yes/);
 });
+test("a change planned for a day costs at most what was shown, counts the changes planned before it and can be taken back", () => {
+  const p = new PlansPage(P, "2026-11-25", [["2026-11-25", "lynkqueue", "plus"]], () => true); p.act("pl:see:lynkinv:plus", L); p.act("pl:later", L); assert.match(p.page(L), /sb_later_day/);
+  p.input("pl:day", "2026-11-25"); p.act("pl:onday", L); assert.match(p.page(L), /sb_later_bad/); assert.equal(p.planned.length, 0);
+  p.input("pl:day", "2026-12-25"); assert.equal(p.onDay("2026-12-25"), 175); p.act("pl:onday", L);   // both start a month that day: 55.00 + a quarter of 7.00; 56.75 less 55.00
+  assert.deepEqual(p.planned.map((x) => [x.on, x.most]), [["2026-12-25", 175]]); assert.equal(p.clock.plans["lynkinv"], undefined); assert.match(p.page(L), /sb_later_list/);
+  p.act("pl:stop:lynkqueue", L); p.act("pl:later", L); p.input("pl:day", "2026-12-01"); p.act("pl:onday", L); assert.deepEqual(p.planned.map((x) => x.q.act), ["drop", "buy"]); assert.equal(p.clock.plans["lynkqueue"]!.on, true);
+  p.act("pl:undo:2", L); p.act("pl:undo:1", L); assert.equal(p.planned.length, 0);
+});

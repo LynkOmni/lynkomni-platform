@@ -344,5 +344,10 @@
  "mkd_pb_delete": "Delete my Storefront",
  "mkd_pb_delete_how": "Every address of your shop stops working for good, and nobody else can take its name. Your sales records stay.",
  "mkd_pb_delete_wait": "Buyers still wait for something: {n}. Finish that first.",
- "mkd_pb_deleted": "Your Storefront is deleted."
+ "mkd_pb_deleted": "Your Storefront is deleted.",
+ "mk_all": "All shops in one go",
+ "mk_all_save": "Bought together you save {amount} ({pct}).",
+ "mk_all_note": "Each shop gets its own order and its own payment, and sees only what you buy from it.",
+ "mk_all_go": "Order from all shops",
+ "mk_all_sent": "Your orders are with the shops."
 }

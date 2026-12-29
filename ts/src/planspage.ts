@@ -22,6 +22,8 @@ type PpAct = "buy" | "change" | "drop" | "keep" | "swap" | "pause" | "wake";
 /** How long a pause may last, in months from the end of what is paid; the owner may wake the plan any day before. */
 const PP_PAUSES = [1, 2, 3, 6] as const;
 interface PpAsk { act: PpAct; plan: string; tier: string; every: PcEvery; now: number; month: number; from: string; state: "seen" | "second" | "waiting" | "failed"; /** swap: the plan it replaces; pause: the day it is back. */ old?: string; back?: string }
+/** A change the owner planned for a day: the yes is for up to this amount; the cloud asks again when it would cost more (services/plans.py plan_for). */
+export interface PpPlanned { id: number; on: string; most: number; q: PpAsk }
 const PP_COLOURS = 8;
 
 /** A code nobody can guess, from the device's own random numbers; the cloud makes the real one and keeps only a one-way form of it. */
@@ -57,6 +59,14 @@ export class PlansPage {
   private plan(L: PpLook, f: string, tier: string, every: PcEvery = "month"): ObPlan { const [co, fam] = this.split(f), i = this.products.findIndex((p) => p.family === fam), p = this.products[i]!, h = this.clock.plans[f]; return { id: f, name: p.name, tier: Math.max(0, Math.min(2, p.tiers.indexOf(tier) - 1)) as 0 | 1 | 2, tierName: co ? `${L.tier(tier)} · ${co.name}` : L.tier(tier), price: this.month(f, tier, every), colour: i % PP_COLOURS, mark: L.mark(fam), ...(h && !h.on ? { ends: this.date(L, pcIso(h.end)) } : {}) }; }
   /** company|plan as its company and its plan; a plan of this company has no company in front. */
   private split(f: string): [PpCompany | null, string] { const [a, b] = f.split("|"); return b === undefined ? [null, f] : [this.companies.find((c) => c.id === a) ?? null, b]; }
+  readonly planned: PpPlanned[] = []; later = false; day = ""; dayBad = false; private made = 0;
+  private put(k: PlanClock, day: string, q: PpAsk): number { return q.act === "buy" ? k.buy(day, q.plan, q.tier, q.every).amount : q.act === "change" ? k.change(day, q.plan, q.tier).amount : q.act === "drop" ? (k.drop(day, q.plan), 0) : q.act === "swap" ? k.swap(day, q.old!, q.plan, q.tier).amount : q.act === "pause" ? (k.pause(day, q.plan, q.back!), 0) : q.act === "wake" ? k.wake(day, q.plan).amount : (k.keep(day, q.plan), 0); }
+  /** What the change on the screen would cost on another day, after the changes already planned before it; null when it cannot be done then. */
+  onDay(day: string): number | null {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(day) || day <= this.today || day > pcIso(pcMonthOn(pcDay(this.today), 12)) || !this.ask) return null;
+    try { const k = this.clock.copy(); for (const x of this.planned) if (x.on <= day) this.put(k, x.on, x.q); k.run(day); return Math.max(0, this.put(k, day, this.ask)); } catch { return null; }
+  }
+  private does(L: PpLook, q: PpAsk): string { const n = this.name(q.plan), w = `${n} ${L.tier(q.tier)}`; return q.act === "drop" ? L.t("sb_stop", { plan: n }) : q.act === "pause" ? L.t("sb_pause", { plan: n }) : q.act === "wake" ? L.t("sb_wake", { plan: n }) : q.act === "swap" ? `${this.name(q.old!)} → ${w}` : w; }
   /** What a change would cost, on a copy; nothing changes. */
   private see(act: PpAct, plan: string, tier = "", every: PcEvery = "month", x: { old?: string; back?: string } = {}): { now: number; month: number; from: string } {
     const k = this.clock.copy(); let now = 0, from = "";
@@ -105,6 +115,9 @@ export class PlansPage {
       return "draw";
     }
     if (k !== "pl") return null; const may = L.may && L.online;
+    if (what === "later") { this.later = !this.later; this.dayBad = false; return "draw"; }
+    if (what === "undo") { const i = this.planned.findIndex((x) => String(x.id) === id); if (i >= 0 && may) this.planned.splice(i, 1); return "draw"; }
+    if (what === "onday" && may && this.ask) { const most = this.onDay(this.day); this.dayBad = most === null; if (most !== null) { this.planned.push({ id: ++this.made, on: this.day, most, q: this.ask }); this.planned.sort((a, b) => (a.on < b.on ? -1 : a.on > b.on ? 1 : a.id - b.id)); this.ask = null; this.later = false; this.day = ""; this.open = this.swapping = this.pausing = ""; this.adding = false; } return "draw"; }
     if (what === "check") { this.found = this.code && this.typed.trim() === this.code.text ? "yes" : "no"; return "draw"; }
     if (what === "code" && may) { this.code = { text: ppCode(), until: pcIso(pcDay(this.today) + 30) }; return "draw"; }
     if (what === "co") { this.company = this.company === id ? "" : id; this.ask = null; this.done = false; return "draw"; }
@@ -134,7 +147,15 @@ export class PlansPage {
     return `<div class="pl-ask" data-item="ask">${q.act === "buy" ? `<div class="pl-seg" role="group" aria-label="${e(name)}">${(["month", "year"] as const).map((x) => `<button type="button" data-act="pl:see:${e(f)}:${e(q.tier)}:${x}" aria-pressed="${q.every === x}"${q.state === "waiting" ? " disabled" : ""}>${e(t(x === "month" ? "sb_monthly" : "sb_yearly"))}</button>`).join("")}</div>` : ""}
       ${says ? `<p>${e(says)}</p>` : `<dl class="pl-sum"><div><dt>${e(t("sb_today"))}</dt><dd><strong>${e(L.money(q.now))}</strong></dd></div><div><dt>${e(t("sb_then"))}</dt><dd>${e(L.money(q.month))} <s>${e(L.money(before.price))}</s></dd></div></dl><p class="pl-small">${e(t("sb_same"))}</p>`}
       <p role="status">${q.state === "waiting" ? e(t("sb_waiting")) : q.state === "second" ? e(t("sb_second_wait")) : ""}</p>${q.state === "failed" ? noticeHtml(t, { level: "error", text: t("sb_failed"), fix: { label: t("fd_try_again"), act: "pl:yes" } }) : ""}
-      <p class="pl-acts"><button type="button" class="${L.btn ?? "btn"}" data-act="pl:yes"${q.state === "waiting" ? " disabled" : ""} data-wait>${e(t(q.now > 0 ? "sb_yes" : "sb_confirm"))}</button><button type="button" class="${L.ghost ?? "btn ghost"}" data-act="pl:no"${q.state === "waiting" ? " disabled" : ""}>${e(t("sb_not_now"))}</button></p></div>`;
+      <p class="pl-acts"><button type="button" class="${L.btn ?? "btn"}" data-act="pl:yes"${q.state === "waiting" ? " disabled" : ""} data-wait>${e(t(q.now > 0 ? "sb_yes" : "sb_confirm"))}</button><button type="button" class="${L.ghost ?? "btn ghost"}" data-act="pl:no"${q.state === "waiting" ? " disabled" : ""}>${e(t("sb_not_now"))}</button><button type="button" class="${L.ghost ?? "btn ghost"}" data-act="pl:later" aria-expanded="${this.later}"${q.state === "waiting" || q.state === "second" ? " disabled" : ""}>${e(t("sb_later"))}</button></p>${this.later ? this.laterHtml(L) : ""}</div>`;
+  }
+  private laterHtml(L: PpLook): string {
+    const t = L.t, e = L.esc, most = this.onDay(this.day), lim = (n: number): string => (n ? pcIso(pcMonthOn(pcDay(this.today), n)) : pcIso(pcDay(this.today) + 1));
+    return `<label class="sx-field sx-in"><span>${e(t("sb_later_day"))}</span><input id="pl-day" type="date" data-in="pl:day" min="${lim(0)}" max="${lim(12)}" value="${e(this.day)}"></label>${this.dayBad ? noticeHtml(t, { level: "error", field: "pl-day", text: t("sb_later_bad"), how: t("sb_later_how") }) : ""}${!most ? "" : `<p>${e(t("sb_later_says", { price: L.money(most) }))}</p>`}<p class="pl-acts"><button type="button" class="${L.btn ?? "btn"}" data-act="pl:onday">${e(t("sb_later_go"))}</button></p>`;
+  }
+  private plannedHtml(L: PpLook, off: string): string {
+    if (!this.planned.length) return ""; const e = L.esc;
+    return `<h2>${e(L.t("sb_later_list"))}</h2><ul class="pl-list" data-order="fixed" data-why="time_size">${this.planned.map((x) => `<li class="pl-row" data-item="planned-${x.id}"><div class="pl-top pl-client"><span class="pl-name"><strong>${e(this.does(L, x.q))}</strong><small>${e(this.date(L, x.on))}</small></span><span class="pl-price">${x.most ? `<strong>${e(L.money(x.most))}</strong>` : ""}</span></div><p class="pl-acts"><button type="button" class="${L.ghost ?? "btn ghost"}" data-act="pl:undo:${x.id}"${off}>${e(L.t("sb_later_undo"))}</button></p></li>`).join("")}</ul>`;
   }
   private name(f: string): string { const [c, fam] = this.split(f), n = this.products.find((p) => p.family === fam)?.name ?? ""; return c ? `${n} (${c.name})` : n; }
   /** The tiers of a plan, each with what it would really add or take off a month. */
@@ -150,7 +171,7 @@ export class PlansPage {
   /** A choice or a typed code; true when the host should draw. data-in="pl:pays:<plan>", "pl:second" and "pl:typed". */
   input(k: string, v: string): boolean {
     const [p, what = "", id = ""] = k.split(":"); if (p !== "pl") return false; if (what === "typed") { this.typed = v; this.found = ""; return false; }
-    if (what === "pays") { this.pays[id] = (this.extra.branches ?? []).includes(v) ? v : ""; return true; } if (what === "second") { const n = Number(v); this.second = (PP_SECOND as readonly number[]).includes(n) ? n : null; return true; } return false;
+    if (what === "day") { const was = this.dayBad; this.day = v; this.dayBad = false; return was || this.onDay(v) !== null; }   /* typing a date keeps its place until the day is whole */ if (what === "pays") { this.pays[id] = (this.extra.branches ?? []).includes(v) ? v : ""; return true; } if (what === "second") { const n = Number(v); this.second = (PP_SECOND as readonly number[]).includes(n) ? n : null; return true; } return false;
   }
   /** The bill by branch: each plan is paid by one branch or by all equally, and the parts add up to the bill. */
   byBranch(): { branch: string; pay: number }[] {
@@ -187,7 +208,7 @@ export class PlansPage {
     return `<section class="ob-plans">${L.online ? "" : noticeHtml(t, { level: "info", text: t("sb_offline") })}${this.done ? noticeHtml(t, { level: "success", text: t("sb_done") }) : ""}
       <div class="pl-two"><div class="pl-side">${orbitLargeHtml(this.host(L), { said: this.said })}${this.bill(L, held, r)}</div>
       <div class="pl-main"><h2>${e(t("sb_held"))}</h2><ul class="pl-list" data-order="fixed" data-why="most_used">${held.map((x, i) => (x[0].includes("|") ? "" : row(x, i))).join("")}${asleep}</ul>${one}
-        ${this.group(L, off)}${this.office(L, off)}${this.ahead(L)}${this.past(L)}</div></div>
+        ${this.plannedHtml(L, off)}${this.group(L, off)}${this.office(L, off)}${this.ahead(L)}${this.past(L)}</div></div>
       <p class="pl-acts"><button type="button" class="${G}" data-act="pl:adding" aria-expanded="${this.adding}"${off}>${e(t("sb_add"))}</button></p>${add ? `<div class="pl-add">${this.swapping ? `<h2>${e(t("sb_swap", { plan: this.name(this.swapping) }))}</h2>` : ""}${add}</div>` : ""}</section>`;
   }
   /** Companies of the same proven owner: what counting together gives, before the yes, and the way out of it. */

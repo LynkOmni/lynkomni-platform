@@ -170,5 +170,13 @@
  "sx_joint_wait": "Waiting for its yes",
  "sx_joint_on": "Takes part",
  "sx_joint_leave": "End this offer",
- "sx_joint_plan": "Offers with other shops come with the Max plan."
+ "sx_joint_plan": "Offers with other shops come with the Max plan.",
+ "sb_later": "Do it on another day",
+ "sb_later_day": "The day it starts",
+ "sb_later_go": "Plan this change",
+ "sb_later_says": "On that day you pay {price} or less. If it would cost more, you are asked again.",
+ "sb_later_bad": "This change cannot start on that day.",
+ "sb_later_how": "Choose a day after today, within the next 12 months.",
+ "sb_later_list": "Planned changes",
+ "sb_later_undo": "Take it back"
 }
