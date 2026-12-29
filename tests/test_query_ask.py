@@ -38,6 +38,14 @@ class Ask(unittest.TestCase):
         self.on(most=7); self.assertEqual(self.a.step("m", T), 5); self.assertEqual(self.a.step("m", T + Q.DAY), 0); self.assertEqual(self.a.step("m", T + 7 * Q.DAY), 5, "a new month begins on 1 January")
         self.assertEqual(self.a.step("m", T + 14 * Q.DAY), 2); self.assertEqual(self.a.step("m", T + 15 * Q.DAY), 0); self.assertEqual(self.a.accounts("m", T + 15 * Q.DAY)[0]["used"], 7)
 
+    def test_week_by_week_first_sources_and_websites_behind_rivals(self):
+        """Three questions, two weeks. Week 1: named in one of three; week 2: in two of three. Sources, by hand: own website 1st, 4th and not at all."""
+        for q in "ABC": self.go("question", question=q, fact=None)
+        self.go("name", name="Ama's Bread", mine=True); self.go("name", name="Good Oven", mine=False); self.on(); h = lambda *l: [f"https://{x}.example/p" for x in l]; w = lambda text, *c: {"ok": True, "text": text, "cited": list(c)}
+        self.s.say = {"A": w("Ama's Bread.", f"https://{S}/", *h("news", "both")), "B": w("Good Oven.", *h("both", "guide")), "C": w("Good Oven.")}; self.a.step("m", T); self.assertEqual(self.a.result("m", S, T)["weeks"], [], "one week is no line")
+        t = T + 35 * Q.DAY; self.s.say = {"A": w("Ama's Bread.", *h("x", "y", "z"), f"https://{S}/a"), "B": w("Ama's Bread, Good Oven.", *h("news")), "C": w("Good Oven.", *h("fresh", "guide"))}; self.a.step("m", t); r = self.a.result("m", S, t); day = lambda x: Q.time.strftime("%Y-%m-%d", Q.time.gmtime(x))
+        self.assertEqual(r["weeks"], [[day(t - 41 * Q.DAY), 3, 1], [day(t - 6 * Q.DAY), 3, 2]]); self.assertEqual(r["lead"], {"first": 1, "of": 5}); self.assertEqual(r["gap"], [{"name": "guide.example", "n": 2, "rivals": ["Good Oven"], "fresh": False}, {"name": "fresh.example", "n": 1, "rivals": ["Good Oven"], "fresh": True}])
+
     def test_own_pages_the_answers_point_to(self):
         """Two answers point to /cakes, one of them twice; / is named once, without its slash; nothing after "?" is kept."""
         self.go("question", question="A", fact=None); self.go("question", question="B", fact=None); self.on(); w = lambda *l: {"ok": True, "text": "Yes.", "cited": list(l)}

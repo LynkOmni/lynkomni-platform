@@ -2296,6 +2296,12 @@
        }
       ],
       "rivals": [],
+      "weeks": [],
+      "lead": {
+       "first": 0,
+       "of": 2
+      },
+      "gap": [],
       "cited": [
        {
         "name": "city-news.example",
@@ -4170,6 +4176,12 @@
        }
       ],
       "rivals": [],
+      "weeks": [],
+      "lead": {
+       "first": 0,
+       "of": 2
+      },
+      "gap": [],
       "cited": [
        {
         "name": "city-news.example",
@@ -4456,6 +4468,9 @@
       "each": [],
       "by": [],
       "rivals": [],
+      "weeks": [],
+      "lead": null,
+      "gap": [],
       "cited": [],
       "own": [],
       "look": []

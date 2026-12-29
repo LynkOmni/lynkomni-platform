@@ -425,6 +425,10 @@ test("all files of the pages, heaviest first, by kind, and in the file to take a
   const { v } = make(); v.page = "site"; let h = v.draw().split(`${W["qy_af"]!}</h2>`)[1]!.split("</section>")[0]!; assert.ok(h.indexOf("bread-basket.jpg") < h.indexOf("shop.js") && h.indexOf("shop.js") < h.indexOf("old-oven.png"), "weight times pages"); assert.match(h, /old-style.css[\s\S]*Pages: 2/); assert.ok(h.includes(W["qc_style_broken_s"] ?? "qc_style_broken_s"));
   assert.ok(JSON.stringify(v.doc("en", "ltr")).includes("shop.js")); v.f["afkind"] = "js"; h = v.draw().split(`${W["qy_af"]!}</h2>`)[1]!.split("</section>")[0]!; assert.ok(h.includes("shop.js") && !h.includes("bread-basket.jpg"));
 });
+test("AI answers week by week, first sources, and websites behind answers that name rivals", () => {
+  const { v } = make(); v.act("go:answers"); const h = v.draw(), sec = (k: string) => v.doc("en", "ltr")!.sections.filter((x) => x.heading === W[k]!).flatMap((x) => x.lines ?? []); for (const k of ["qy_ai_wk", "qy_ai_gap"]) assert.ok(h.includes(`${W[k]!}</h2>`), k); assert.ok(h.includes("first three sources in 9 of 31 answers"));
+  assert.equal(sec("qy_ai_wk").length, 4); assert.ok(sec("qy_ai_wk")[3]!.includes("In 8 of 12 answers")); assert.ok(h.includes("inline-size:67%")); assert.ok(sec("qy_ai_gap")[1]!.includes(W["qy_nf_new"]!) && !sec("qy_ai_gap")[0]!.includes(W["qy_nf_new"]!)); assert.ok(sec("qy_ai_cited").some((x) => x.includes("9 of 31") && !x.startsWith(":")), sec("qy_ai_cited").join("|"));
+});
 test("own pages that assistants point to stand with their questions, the shut one said so", () => {
   const { v } = make(); v.act("go:answers"); const h = v.draw(), sec = v.doc("en", "ltr")!.sections.find((x) => x.heading === W["qy_ai_own"]!)!; assert.ok(h.includes(`${W["qy_ai_own"]!}</h2>`)); assert.equal(sec.lines!.length, 3); assert.ok(sec.lines![1]!.includes(W["qy_ai_shut"]!) && !sec.lines![0]!.includes(W["qy_ai_shut"]!));
 });
