@@ -210,6 +210,7 @@ class QuerySee:
         t, one = Q._now(now), lambda sql, *a: s.db.execute(sql, a).fetchone(); d = dt.date.fromisoformat(_today(t)); day = lambda n: (d - dt.timedelta(days=n)).isoformat()
         front, counted, shown = s.q._site(owner, site)["front"].rstrip("/"), one("select 1 from qy_visit where owner=? and site=? limit 1", owner, site), one("select 1 from qy_shown where owner=? and site=? limit 1", owner, site); out = []
         for x in l:
+            if x.startswith("group:") and (g := one("select begins from qy_bunch where owner=? and site=? and name=?", owner, site, x[6:])): out.append({"line": x, "kind": "group", "name": x[6:], "begins": json.loads(g[0]), "more": s._group(owner, site, front, json.loads(g[0]), day, counted, shown) if len(l) == 1 else None}); continue
             if " " not in x and ("/" in x or "." in x):
                 full = front + x if x.startswith("/") else x if "://" in x else "https://" + x
                 if s.q.host_of(full) != site: out.append({"line": x, "kind": "other"}); continue
@@ -233,6 +234,20 @@ class QuerySee:
         pages = many("select page, sum(case when day>=? then shows else 0 end) n, sum(case when day>=? then clicks else 0 end) c, sum(case when day<? then clicks else 0 end) b from qy_shown where owner=? and site=? and word=? and day between ? and ? group by page order by max(c, b) desc, n desc, page limit ?", *[day(27)] * 3, owner, site, w, day(55), day(0), Q.REG["table"]["words"])
         return {"months": [[m, half(a, n) if n else None, x or 0, y or 0] for m, a, n, x, y in reversed(months)], "pages": [{"path": urllib.parse.urlsplit(p).path or "/", "shows": a, "clicks": b, "before": c} for p, a, b, c in pages],
                 "devices": {k: half(a, n) for k, a, n in many("select device, sum(place_x10*shows), sum(shows) from qy_place where owner=? and site=? and word=? and day>=? and place_x10 is not null and shows>0 group by device order by device", owner, site, w, day(27))}}
+
+    def _group(s, owner, site, front, begins, day, counted, shown):
+        """Everything known about one own group of pages, when it is asked for alone; null where nothing was counted or read."""
+        T, me = Q.REG["table"], (owner, site); many = lambda sql, *a: s.db.execute(sql, a).fetchall()
+        def of(col, full): l = [(front if full else "") + b for b in begins]; return "(" + " or ".join(f"substr({col},1,?)=?" for _ in l) + ")", [v for b in l for v in (len(b), b)]
+        (vis, a), (url, b), (path, c), (adr, d) = of("page", False), of("page", True), of("path", False), of("address", True)
+        pages = many(f"select page, sum(case when day>=? then visits else 0 end) n, sum(case when day<? then visits else 0 end) o from qy_visit where owner=? and site=? and day between ? and ? and {vis} group by page having n+o>0 order by max(n, o) desc, page limit ?", day(27), day(27), *me, day(55), day(0), *a, T["group_pages"]) if counted else None
+        words = many(f"select word, sum(case when day>=? then shows else 0 end) n, sum(case when day>=? then clicks else 0 end) c, sum(case when day<? then clicks else 0 end) b from qy_shown where owner=? and site=? and day between ? and ? and {url} group by word order by max(c, b) desc, n desc, word limit ?", *[day(27)] * 3, *me, day(55), day(0), *b, T["words"]) if shown else None
+        whole = counted and many("select min(day) from qy_visit where owner=? and site=?", *me)[0][0] <= day(55)
+        return {"pages": None if pages is None else [[p, n, o if whole else None] for p, n, o in pages], "words": None if words is None else [list(r) for r in words],
+                "months": [list(r) for r in reversed(many(f"select substr(day,1,7) m, sum(visits) from qy_visit where owner=? and site=? and {vis} group by m order by m desc limit 12", *me, *a))],
+                "sources": [list(r) for r in many(f"select source, sum(visits) from qy_visit where owner=? and site=? and day between ? and ? and {vis} group by source having sum(visits)>0 order by 2 desc, 1", *me, day(27), day(0), *a)],
+                "found": [{**f, "count": n} for x, n in many(f"select about, count(*) from qy_found where owner=? and site=? and state='open' and {url} group by id order by min(place), id limit ?", *me, *b, T["words"]) if "id" in (f := json.loads(x))],
+                "changes": [dict(zip(("day", "path", "what", "was", "now"), r)) for r in many(f"select day, path, what, was, now from qy_own where owner=? and site=? and {path} order by id desc limit ?", *me, *c, T["changes"])]}
 
     def pair(s, owner, role, site, mine, other):
         """Two pages side by side: one of the business's own, and another own page, a rival's page it watches, or a page read for a page plan.

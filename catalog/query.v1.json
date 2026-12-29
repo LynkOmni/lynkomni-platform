@@ -3540,6 +3540,7 @@
  },
  "table": {
   "words": 10,
+  "group_pages": 20,
   "found": 50,
   "changes": 10,
   "lines": 1000,
