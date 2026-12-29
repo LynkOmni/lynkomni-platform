@@ -19,7 +19,7 @@ export type DevRole = "owner" | "developer" | "viewer";
 export interface DevKey { id: string; env: DevEnv; mark: string; hint: string; scopes: string[]; networks: string[]; at: number; ends: number; stopped: boolean; used: number | null; place: string | null; name: string; note: string; net: string | null }
 export interface DevSend { id: string; about: string; from: string; event: string; type: string; n: number; body: string; signed: string; state: "queued" | "sent" | "confirmed" | "failed"; tries: number; first: number; next: number | null; said: string; log: { at: number; said: string; ms?: number }[] }
 export interface DevHook { id: string; env: DevEnv; url: string; events: string[]; secret: string; old: { secret: string; ends: number } | null; on: "on" | "off" | "stopped"; n: number; failing: number | null; sends: DevSend[]; note: string }
-export interface DevApp { id: string; name: string; scopes: string[]; on: boolean; version: string; team: { person: string; role: DevRole }[]; keys: DevKey[]; hooks: DevHook[]; places: DevSpot[]; agents: DevAgent[]; jobs: DevJob[]; rules: DevRule[]; nets: DevNet[]; first: string | null; alerts: DevAlert[]; alarms: DevAlarm[]; wrote: DevOwn[]; past: DevPast[]; passing: DevPassing | null }
+export interface DevApp { id: string; name: string; scopes: string[]; on: boolean; version: string; team: { person: string; role: DevRole }[]; keys: DevKey[]; hooks: DevHook[]; places: DevSpot[]; agents: DevAgent[]; jobs: DevJob[]; rules: DevRule[]; nets: DevNet[]; first: string | null; alerts: DevAlert[]; alarms: DevAlarm[]; wrote: DevOwn[]; past: DevPast[]; blocked: string[]; passing: DevPassing | null }
 /** A named list of network addresses that several keys use. */
 export interface DevNet { id: string; name: string; networks: string[] }
 export type DevAlertKind = (typeof DEVELOPERS.health.kinds)[number];
@@ -68,7 +68,7 @@ export class LiveDev {
     const n = name.trim(), s = devScopes(scopes);
     if (!n || [...n].length > 50) return devNo("name");
     if (!s.ok) return devNo("scopes");
-    const app: DevApp = { id: `app${++this.made}`, name: n, scopes: s.scopes, on: true, version: DEVELOPERS.versions.current, team: [{ person: who, role: "owner" }], keys: [], hooks: [], places: [], agents: [], jobs: [], rules: [], nets: [], first: null, alerts: [], alarms: [], wrote: [], past: [], passing: null };
+    const app: DevApp = { id: `app${++this.made}`, name: n, scopes: s.scopes, on: true, version: DEVELOPERS.versions.current, team: [{ person: who, role: "owner" }], keys: [], hooks: [], places: [], agents: [], jobs: [], rules: [], nets: [], first: null, alerts: [], alarms: [], wrote: [], past: [], passing: null, blocked: [] };
     this.apps.push(app); return { ok: true, app };
   }
   askMore(id: string, who: string, scopes: readonly string[]): DevDone {
@@ -157,7 +157,7 @@ export class LiveDev {
   /** Looks for what needs the developer now, keeps when it began, and closes what is over. It tells; it never acts. */
   check(id: string): DevAlert[] {
     const a = this.app(id), t = this.now(), H = DEVELOPERS.health; if (!a) return []; const now: Pick<DevAlert, "kind" | "about" | "code" | "n">[] = [], day = this.log.filter((r) => r.app === id && r.at > t - H.hours * 3600), good = a.keys.filter((k) => this.works(k));
-    const bad = day.filter((r) => r.code && r.code !== "wrong_network"), top = this.groups(id, H.hours).find((g) => g.code !== "wrong_network"); if (top && day.length >= H.least && bad.length * 100 >= day.length * H.percent) now.push({ kind: "failing", about: "", code: top.code, n: bad.length });
+    const bad = day.filter((r) => r.code && r.code !== "wrong_network" && r.code !== "address_blocked"), top = this.groups(id, H.hours).find((g) => g.code !== "wrong_network" && g.code !== "address_blocked"); if (top && day.length >= H.least && bad.length * 100 >= day.length * H.percent) now.push({ kind: "failing", about: "", code: top.code, n: bad.length });
     for (const k of good) { const n = day.filter((r) => r.key === k.id && r.code === "wrong_network").length; if (n) now.push({ kind: "blocked", about: k.id, code: "wrong_network", n }); if (k.env === "live" && k.ends - t < H.ending_days * DEV_DAY) now.push({ kind: "ending", about: k.id, code: "", n: 0 }); }
     for (const h of a.hooks) if (h.on === "stopped" || (h.on === "on" && h.failing !== null)) now.push({ kind: "address", about: h.id, code: h.on === "stopped" ? "endpoint_stopped" : "", n: h.sends.filter((s) => s.state !== "confirmed").length });
     const limit = DEVELOPERS.plans[this.plan], used = this.days.get(devDay(t)) ?? 0; if (limit !== null && !this.cap && used * 100 >= limit * DEVELOPERS.alerts_percent[0]) now.push({ kind: "limit", about: "", code: "", n: used });
@@ -191,6 +191,7 @@ export class LiveDev {
     const mark = shaHex(sha256(shaUtf8(key))); app = this.apps.find((a) => (k = a.keys.find((x) => (door ? x.id === door : x.mark === mark))));
     if (!app || !k) return no("bad_key"); if (!door && app.agents.some((g) => g.id === k!.id)) return no("agent_only");
     if (k.stopped) return no("key_stopped"); if (k.ends <= t) return no("key_ended");
+    if (!door && app.blocked.some((n) => devInside(n, address))) return no("address_blocked");
     const nets = this.nets(app, k); if (!door && nets.length && !nets.some((n) => devInside(n, address))) return no("wrong_network");
     if (!app.on) return no("app_stopped");
     const most = DEVELOPERS.rates.per_second[k.env === "test" ? "test" : this.plan], sec = this.second.get(k.id), n = (sec?.at === t ? sec.n : 0) + 1;
@@ -348,7 +349,7 @@ export class LiveDev {
     if (d.v !== 1 || !Array.isArray(d.apps)) throw new Error("not a practice file"); const X = random ? new LiveDev(now, random) : new LiveDev(now);
     const was = (r: DevReq): DevReq => ({ ...r, key: r.key ?? null, address: r.address ?? "", version: r.version ?? "", got: r.got ?? null, ms: r.ms ?? null }); d.log = d.log.map(was);
     for (const a of d.apps) { for (const k of a.keys) { k.name ??= ""; k.note ??= ""; k.net ??= null; } for (const h of a.hooks) { h.note ??= ""; for (const s of h.sends) s.log ??= []; } }                    // kept by an earlier version
-    X.apps = d.apps.map((a) => ({ ...a, agents: a.agents ?? [], jobs: a.jobs ?? [], rules: a.rules ?? [], nets: a.nets ?? [], first: a.first ?? null, alerts: a.alerts ?? [], alarms: a.alarms ?? [], wrote: a.wrote ?? [], past: a.past ?? [], passing: a.passing ?? null })); X.log = d.log; X.days = new Map(d.days); X.cap = d.cap; X.plan = d.plan; X.currency = d.currency; X.server = d.server; X.made = d.made; X.repeats = new Map(d.repeats); X.allowed = new Map(d.allowed.map(([b, m]) => [b, new Map(m.map(([a, s]) => [a, new Set(s)]))])); return X;
+    X.apps = d.apps.map((a) => ({ ...a, agents: a.agents ?? [], jobs: a.jobs ?? [], rules: a.rules ?? [], nets: a.nets ?? [], first: a.first ?? null, alerts: a.alerts ?? [], alarms: a.alarms ?? [], wrote: a.wrote ?? [], past: a.past ?? [], passing: a.passing ?? null, blocked: a.blocked ?? [] })); X.log = d.log; X.days = new Map(d.days); X.cap = d.cap; X.plan = d.plan; X.currency = d.currency; X.server = d.server; X.made = d.made; X.repeats = new Map(d.repeats); X.allowed = new Map(d.allowed.map(([b, m]) => [b, new Map(m.map(([a, s]) => [a, new Set(s)]))])); return X;
   }
   /** One notice again, also one that arrived: the same number, so the app knows it has seen it. */
   resendOne(id: string, who: string, hid: string, sid: string): DevDone {

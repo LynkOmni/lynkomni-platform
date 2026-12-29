@@ -66,6 +66,7 @@ class DevMore:
             a = s.d._app(r[1])
             if r[5]: raise D.ApiError("key_stopped")
             if r[4] <= t: raise D.ApiError("key_ended")
+            if s.d.safe.is_blocked(a["app"], address): raise D.ApiError("address_blocked")
             if not D.network_ok(s.d.desk.places(r[0], json.loads(r[3])), address): raise D.ApiError("wrong_network")
             if a["state"] != "on": raise D.ApiError("app_stopped")
             s.d._speed(a, r[0], r[2], t); b = body if isinstance(body, dict) else {}

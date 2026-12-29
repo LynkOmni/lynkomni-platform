@@ -1,5 +1,6 @@
 /** LynkDev's desk (build section 11): keys that are named, narrowed and looked after, every request with its filters, its groups and its whole
  *  story, and a server address with each of its notices. Drawn inside ts/src/devview.ts, on the engine of ts/src/devlive.ts. */
+import { DevSafe, dvSteps } from "./devsafe.js";
 import { copyFieldHtml } from "./copyfield.js";
 import { DEVELOPERS } from "./developers.generated.js";
 import { devWrites } from "./devrules.js";
@@ -32,6 +33,7 @@ export function dkCode(lang: string, m: string, url: string, k: string, once: st
   return "";
 }
 
+const STEP: Record<string, string> = { key: "dp_key", network: "dp_networks", scope: "dp_permission", yes: "dp_step_yes", repeat: "", limit: "of_page_dev_usage", answer: "dp_answer" };
 export class DkDesk {
   /** Which key is being changed or replaced, which request and which notice is open. */
   edit = ""; rolling = ""; req = ""; send = ""; hook = ""; gone = ""; net = ""; secret = ""; about = ""; private wide = false;
@@ -60,7 +62,16 @@ export class DkDesk {
       return `<section class="of-form ddk-key"><h3>${this.keyName(k)}</h3><dl class="ddk-facts">${facts.map(([n, v]) => `<div><dt>${h.esc(h.t(n))}</dt><dd>${v}</dd></div>`).join("")}</dl><p class="ddk-may">${k.scopes.map((s) => h.scope(s)).join("")}</p>
         ${unused.length ? `<div class="ddk-unused"><p>${h.esc(h.t("dp_unused"))}</p><p class="ddk-may">${unused.map((s) => h.scope(s)).join("")}</p><div class="acl-acts">${h.btn(`keytrim:${k.id}`, "dp_trim")}</div></div>` : ""}<div class="acl-acts">${h.btn(`keyreqs:${k.id}`, "of_page_dev_requests")}${act}</div>${this.rolling === k.id ? this.roll() : ""}</section>`;
     }).join("");
-    return `${cards || `<p class="note">${h.esc(h.t("dp_no_keys"))}</p>`}${this.make(a)}${this.lists(a)}`;
+    return `${this.safe(a)}${cards || `<p class="note">${h.esc(h.t("dp_no_keys"))}</p>`}${this.make(a)}${this.lists(a)}${this.blocked(a)}`;
+  }
+  /** What is not safe yet about the live keys, each with the button that puts it right. */
+  private safe(a: DevApp): string {
+    const h = this.h; if (!a.keys.some((k) => k.env === "live" && h.X.works(k))) return ""; const l = new DevSafe(h.X).look(a.id);
+    return h.box("dp_safe", l.length ? this.list(["dp_key", "acl_f_reason", "of_col_action"], l.map((x) => ({ id: `${x.key}${x.risk}`, bad: true, top: this.keyName(a.keys.find((k) => k.id === x.key)!), under: h.esc(h.t(`dp_safe_${x.risk}`, { n: h.num(x.n) })), end: "", open: x.risk === "networks" ? h.btn(`keyedit:${x.key}`, "bu_change") : x.risk === "idle" ? h.btn(`stop:${x.key}`, "ag_stop") : `<div class="acl-acts">${h.btn(`keyreqs:${x.key}`, "of_page_dev_requests")}${h.btn(`keyroll:${x.key}`, "dp_roll")}</div>` }))) : `<p>${h.esc(h.t("dp_safe_ok"))}</p>`);
+  }
+  private blocked(a: DevApp): string {
+    const h = this.h; if (h.X.role(a, h.me) !== "owner") return "";
+    return h.box("dp_blocked_list", `<p>${h.esc(h.t("dp_block_rule"))}</p>${a.blocked.length ? this.list(["crl_f_address", "of_col_action"], a.blocked.map((n) => ({ id: n, bad: false, top: this.code(n), under: "", end: "", open: h.btn(`unblock:${n}`, "gl_delete_record") }))) : ""}<div class="acl-form">${h.field("dkBlock", "blockat", "crl_f_address", "203.0.113.7", ' dir="ltr"')}</div><div class="acl-acts">${h.btn("blockadd", "ex_add_line")}</div>`);
   }
   private netName(a: DevApp, id: string | null): string { const n = a.nets.find((x) => x.id === id); return n ? `<strong data-names="off">${this.h.esc(n.name)}</strong> ` : ""; }
   private netPick(a: DevApp, id: string, key: string): string { return a.nets.length ? this.h.pick(id, key, "dp_nets", [["", "–"], ...a.nets.map((n) => [n.id, n.name] as const)]) : ""; }
@@ -108,7 +119,7 @@ export class DkDesk {
   /** Everything about one request; its number is what support asks for. A key or a card number is never in what was kept. */
   private request(a: DevApp, r: DevReq): string {
     const h = this.h, k = a.keys.find((x) => x.id === r.key), facts: [string, string][] = [["dr_f_time", h.esc(h.when(r.at))], ["dp_answer", this.said(r)], ["dp_key", k ? this.keyName(k) : "–"], ["of_entity_business", h.esc(h.place(a, r.place ?? r.business))], ["crl_f_address", this.code(r.address || "–")], ["gl_col_version", this.code(r.version || a.version)]];
-    return `<div class="ddk-one">${copyFieldHtml(h.t, { name: h.t("dk_number"), value: r.id })}${copyFieldHtml(h.t, { name: h.t("gl_col_link"), value: this.link(r) })}<dl class="ddk-facts">${facts.map(([n, v]) => `<div><dt>${h.esc(h.t(n))}</dt><dd>${v}</dd></div>`).join("")}</dl>${r.sent === null || r.sent === undefined ? "" : `<h3>${h.esc(h.t("bd_deliveries"))}</h3>${this.json(r.sent)}`}${r.got === null || r.got === undefined ? "" : `<h3>${h.esc(h.t("dp_answer"))}</h3>${this.json(r.got)}`}${this.more.beside(a, r.record)}<div class="acl-acts">${h.btn(`rqtry:${r.scope}`, "of_page_dev_try", "primary")}${r.record && r.place ? h.btn(`rqrec:${r.place}:${r.record}`, "of_page_dev_record") : ""}${h.btn("rqclose", "gr_close")}</div></div>`;
+    return `<div class="ddk-one">${copyFieldHtml(h.t, { name: h.t("dk_number"), value: r.id })}${copyFieldHtml(h.t, { name: h.t("gl_col_link"), value: this.link(r) })}<dl class="ddk-facts">${facts.map(([n, v]) => `<div><dt>${h.esc(h.t(n))}</dt><dd>${v}</dd></div>`).join("")}</dl>${r.sent === null || r.sent === undefined ? "" : `<h3>${h.esc(h.t("bd_deliveries"))}</h3>${this.json(r.sent)}`}${r.got === null || r.got === undefined ? "" : `<h3>${h.esc(h.t("dp_answer"))}</h3>${this.json(r.got)}`}<h3>${h.esc(h.t("dp_steps"))}</h3><ol class="rows dp-list" data-order="fixed" data-why="steps">${dvSteps(r).map((s) => `<li><span>${h.esc(STEP[s.step] ? h.t(STEP[s.step]!) : "Idempotency-Key")}</span> <span class="of-why">${h.esc(h.t(s.state === "passed" ? "dp_fine" : s.state === "stopped" ? "bu_p_failed" : "dp_step_not"))}</span></li>`).join("")}</ol>${this.more.beside(a, r.record)}<div class="acl-acts">${r.address && r.key && h.X.role(a, h.me) === "owner" && !a.blocked.includes(r.address) ? h.btn(`block:${r.address}`, "dp_block") : ""}${h.btn(`rqtry:${r.scope}`, "of_page_dev_try", "primary")}${r.record && r.place ? h.btn(`rqrec:${r.place}:${r.record}`, "of_page_dev_record") : ""}${h.btn("rqclose", "gr_close")}</div></div>`;
   }
 
   // ---- server addresses and their notices
@@ -179,6 +190,9 @@ export class DkDesk {
   act(a: DevApp, k: string, v: string, more: readonly string[], say: (r: { ok: boolean; why?: string }, word: string) => boolean, prove: (what: string) => void): boolean | null {
     const h = this.h, X = h.X, me = h.me, chosen = (p: string): string[] => [...h.ticks].filter((x) => x.startsWith(`${p}|`)).map((x) => x.slice(p.length + 1)), clear = (p: string): void => { for (const x of [...h.ticks]) if (x.startsWith(`${p}|`)) h.ticks.delete(x); };
     switch (k) {
+      case "block": say(new DevSafe(h.X).block(a.id, h.me, [v]), "dp_saved"); return true;
+      case "blockadd": if (say(new DevSafe(h.X).block(a.id, h.me, (h.f["blockat"] ?? "").split(/[,\s]+/)), "dp_saved")) h.f["blockat"] = ""; return true;
+      case "unblock": say(new DevSafe(h.X).unblock(a.id, h.me, v), "gl_ok_deleted"); return true;
       case "keyedit": { const key = a.keys.find((x) => x.id === v); if (!key) return true; this.close(); this.edit = v; clear("ked"); for (const s of key.scopes) h.ticks.add(`ked|${s}`); h.f["ename"] = key.name; h.f["enote"] = key.note; h.f["enet"] = key.networks.join(", "); h.f["elist"] = key.net ?? ""; return true; }
       case "keyroll": this.close(); this.rolling = v; return true;
       case "keyback": this.edit = this.rolling = ""; return true;

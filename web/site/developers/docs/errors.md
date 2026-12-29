@@ -2,6 +2,7 @@
 
 | Error | Status | What to do |
 |---|---|---|
+| address_blocked | 403 | This address is blocked. The app's owner can take it off the list. |
 | agent_day | 429 | This agent used all its calls for today. |
 | agent_only | 403 | This key belongs to an AI agent. Use it only at the agents' door. |
 | agent_stopped | 403 | Agents are stopped. |

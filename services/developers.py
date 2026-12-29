@@ -73,6 +73,8 @@ class Developers:
         s.agents = AgentDoor(s)
         from services.dev_desk import DevDesk
         from services.dev_more import DevMore
+        from services.dev_safe import DevSafe
+        s.safe = DevSafe(s)                                   # blocked addresses, what is not safe yet, what is left today
         s.more = DevMore(s)                                   # own alarms, answer times, own events, earlier settings, an app handed over
         s.desk = DevDesk(s)                                   # names and notes of keys, requests found and grouped, one notice again
         from services.cloud_events import SandboxCloudEvents
@@ -346,6 +348,7 @@ class Developers:
         kid, a, env = r[0], s._app(r[1]), r[2]; seen.update(app=a["app"], key_id=kid, env=env, place=r[7]); slot = f"{env}|{r[7]}" if r[7] else env
         if r[6]: raise D.ApiError("key_stopped")
         if r[5] <= t: raise D.ApiError("key_ended")
+        if not door and s.safe.is_blocked(a["app"], address): raise D.ApiError("address_blocked")
         if not door and not D.network_ok(s.desk.places(kid, json.loads(r[4])), address): raise D.ApiError("wrong_network")
         if a["state"] != "on": raise D.ApiError("app_stopped")
         s._speed(a, kid, env, t)
@@ -375,7 +378,7 @@ class Developers:
             if scope not in s.routes: raise D.ApiError("coming_soon")             # said before anything is counted
             wait = s.p.switches.door(D.APIS[scope.split(":")[0]]["family"], s._land(business), method != "GET", STAYS.get(scope, ""), t)
             if wait is not None: raise D.ApiError("maintenance", wait)            # a service switched off for work: refused before anything is counted or done
-            s._use(a, t)
+            s._use(a, t); headers.update(s.safe.left(a, t))
         if rep: s.db.execute("insert or replace into dv_repeat values(?,?,?,?,?,?,?)", (a["app"], slot, rep, mark, "running", None, t))
         s.db.execute("update dv_keys set last_used=? where key_id=?", (t, kid)); s.db.commit()
         try:

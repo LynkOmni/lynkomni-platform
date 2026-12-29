@@ -194,5 +194,7 @@
  "dc_no_code": "The code does not work",
  "dc_help": "Still stuck? Ask LynkSupport.",
  "dc_g_own": "Your app's own events",
- "dc_c_own_rule": "Your app writes these itself, with its key. Never write a name or a contact."
+ "dc_c_own_rule": "Your app writes these itself, with its key. Never write a name or a contact.",
+ "dc_x_address_blocked": "This address is blocked. The app's owner can take it off the list.",
+ "dc_lim_2": "Each answer to a live key says how many requests are left today: RateLimit-Remaining."
 }

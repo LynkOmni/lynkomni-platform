@@ -249,6 +249,8 @@ Read next: https://lynkomni.com/developers/docs/events.md https://lynkomni.com/d
 
 When the status is 429, wait as many seconds as Retry-After says.
 
+Each answer to a live key says how many requests are left today: RateLimit-Remaining.
+
 You pay for calls above your plan only up to the limit you set.
 
 No limit is set, so calls above the plan are refused and cost nothing.
@@ -448,6 +450,7 @@ Read next: https://lynkomni.com/developers/docs/permissions.md https://lynkomni.
 
 | Error | Status | What to do |
 |---|---|---|
+| address_blocked | 403 | This address is blocked. The app's owner can take it off the list. |
 | agent_day | 429 | This agent used all its calls for today. |
 | agent_only | 403 | This key belongs to an AI agent. Use it only at the agents' door. |
 | agent_stopped | 403 | Agents are stopped. |
@@ -656,7 +659,7 @@ Nothing here asks you to change your code.
 
 | Product | What it is | New |
 |---|---|---|
-| LynkAPI | Error | maintenance |
+| LynkAPI | Error | address_blocked, maintenance |
 | LynkAPI | Ready-made kits | csharp 1.1.0, go 1.1.0, java 1.1.0, javascript 1.1.0, php 1.1.0, python 1.1.0, ruby 1.1.0 |
 | LynkAcademy | Field | academy:courses.read (6), academy:courses.write (3), academy:courses.write lessons (3), academy:learners.read (7), academy:results.read (10) |
 | LynkAcademy | Notice | CertificateIssued, CourseCompleted |

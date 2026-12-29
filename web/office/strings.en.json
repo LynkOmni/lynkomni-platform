@@ -14329,5 +14329,17 @@
  "dp_why_window": "Choose a start before the end, within the last 30 days.",
  "dp_why_alarm": "Type a whole number from 1 to 100000.",
  "dp_why_event": "Use small letters, numbers and full stops, like report.sent.",
- "dp_own_time": "Own start and end"
+ "dp_own_time": "Own start and end",
+ "dp_x_address_blocked": "This address is blocked. The app's owner can take it off the list.",
+ "dp_blocked_list": "Blocked addresses",
+ "dp_block": "Block this address",
+ "dp_block_rule": "No key of this app works from these addresses.",
+ "dp_steps": "What was checked, in order",
+ "dp_step_not": "Not reached",
+ "dp_step_yes": "The business's yes",
+ "dp_safe": "Safety check",
+ "dp_safe_networks": "Works from every address. Allow only those of your own servers.",
+ "dp_safe_idle": "Not used for {n} days. Stop it if nothing needs it.",
+ "dp_safe_many": "Used from {n} addresses in one day. Replace it if they are not all yours.",
+ "dp_safe_ok": "Every live key is in order."
 }

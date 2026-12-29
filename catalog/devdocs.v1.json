@@ -171,6 +171,7 @@
    "id": "limits",
    "lines": [
     {"kind": "line", "id": "dc_lim_1"},
+    {"kind": "line", "id": "dc_lim_2"},
     {"kind": "line", "id": "dc_c_rule_dev_usage"},
     {"kind": "line", "id": "dc_c_no_cap"}
    ],

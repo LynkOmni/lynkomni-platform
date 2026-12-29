@@ -110,6 +110,8 @@ Or the address of a queue, bus, stream or topic in your own cloud. LynkOmni neve
 
 When the status is 429, wait as many seconds as Retry-After says.
 
+Each answer to a live key says how many requests are left today: RateLimit-Remaining.
+
 You pay for calls above your plan only up to the limit you set.
 
 No limit is set, so calls above the plan are refused and cost nothing.
@@ -132,6 +134,7 @@ No API gives out card numbers, PINs, ID numbers or a customer's position. None m
 
 | Error | Status | What to do |
 |---|---|---|
+| address_blocked | 403 | This address is blocked. The app's owner can take it off the list. |
 | agent_day | 429 | This agent used all its calls for today. |
 | agent_only | 403 | This key belongs to an AI agent. Use it only at the agents' door. |
 | agent_stopped | 403 | Agents are stopped. |

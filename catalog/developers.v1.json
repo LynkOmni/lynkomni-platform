@@ -51,6 +51,7 @@
   "may_name_networks": true
  },
  "networks": {
+  "blocked": 50,
   "note": "Named lists of network addresses used by several keys: change the list once and every key follows. One of them may be the start for every new live key.",
   "per_app": 20,
   "addresses": 50
@@ -60,6 +61,7 @@
   "hours": 24,
   "least": 20,
   "percent": 20,
+  "safe": {"idle_days": 90, "addresses": 5},
   "ending_days": 14,
   "keep_days": 30,
   "kinds": ["address", "blocked", "ending", "failing", "limit", "own"]
@@ -370,6 +372,11 @@
    401,
    "This key was stopped.",
    "Make a new key on the app's Keys page."
+  ],
+  "address_blocked": [
+   403,
+   "This address is blocked for this app.",
+   "The app's owner can take it off the list of blocked addresses."
   ],
   "wrong_network": [
    403,

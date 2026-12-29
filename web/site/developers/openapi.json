@@ -35686,6 +35686,7 @@
        "code": {
         "type": "string",
         "enum": [
+         "address_blocked",
          "agent_day",
          "agent_only",
          "agent_stopped",

@@ -106,8 +106,8 @@ class DevDesk:
     def health(s, app, by, now=None):
         """Looks for what needs the developer now, keeps when it began and closes what is over. It tells; it never acts."""
         a, t, H, now_ = s.d._need(app, by, "read"), s.d.now(now), D.REG["health"], {}
-        total, bad = s.db.execute("select count(*), coalesce(sum(code is not null and code<>'wrong_network'),0) from dv_log where app=? and at>?", (app, t - H["hours"] * 3600)).fetchone()
-        top = next((g for g in s.groups(app, by, H["hours"], now) if g["code"] != "wrong_network"), None)
+        total, bad = s.db.execute("select count(*), coalesce(sum(code is not null and code not in ('wrong_network','address_blocked')),0) from dv_log where app=? and at>?", (app, t - H["hours"] * 3600)).fetchone()
+        top = next((g for g in s.groups(app, by, H["hours"], now) if g["code"] not in ("wrong_network", "address_blocked")), None)
         if top and total >= H["least"] and bad * 100 >= total * H["percent"]: now_["failing", ""] = (top["code"], bad)
         for k, env, ends in s.db.execute("select key_id,env,ends from dv_keys where app=? and stopped is null and ends>?", (app, t)).fetchall():
             n = s.db.execute("select count(*) from dv_log where key_id=? and at>? and code='wrong_network'", (k, t - H["hours"] * 3600)).fetchone()[0]
