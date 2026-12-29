@@ -137,7 +137,7 @@ export class AdPages {
   /** "redraw" when the page changes with the choice, "typed" when only the value was kept, "" when it is not ours. */
   input(k: string, v: string): "redraw" | "typed" | "" {
     const [a, w = ""] = k.split(":"); if (a !== "adp") return "";
-    if (w.startsWith("stu_")) return (this.tab === "out" && this.out ? this.out.studio : this.studio).input(w, v);
+    if (w.startsWith("stu_")) return (this.tab === "out" && this.out ? this.out.now().desk : this.studio).input(w, v);
     if (w.startsWith("o_") && this.out) return this.out.input(w, v);
     if (w === "pay") this.pay = v; else if (w === "b_day") this.budget.day = v; else if (w === "b_total") this.budget.total = v; else if (w === "new_words") this.words = v;
     else { const f = this.form; if (!f) return "typed";
@@ -154,7 +154,7 @@ export class AdPages {
   get out(): AdOut | null { return this.outside?.now() ?? null; }
   /** What was typed in the shared phone field (its id begins with adLdCall). */
   phoneTyped(id: string, country: string, digits: string): void { this.out?.phoneTyped(id, country, digits); }
-  get desk(): AdStudio { return this.tab === "out" && this.out ? this.out.studio : this.studio; }
+  get desk(): AdStudio { return this.tab === "out" && this.out ? this.out.now().desk : this.studio; }
   private shapeOf(stream: string): AdShape { return ((AD_SALES.media.streams as unknown as Record<string, { shapes: AdShape[] }>)[stream]?.shapes ?? [])[0] ?? "square"; }
   /** After typing the words: how many letters are left, without drawing the page again. */
   left(root: ParentNode, L: Pick<AdpLook, "t">): void {

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bg",
  "native": "Български",
- "source_sha256": "b0939710135e2dbac8a24d75b350d70e571f71386e8905b81c1d32be0d8c227d",
+ "source_sha256": "d44ac8e7f980618782f37b9155401aeb3969bd4f40fb15e1460c02da8443f593",
  "texts": {
   "em_if_not_you": "Ако не сте били вие, действайте сега.",
   "em_if_you": "Ако сте били вие, не е нужно да правите нищо.",
@@ -125,6 +125,7 @@
   "em_health_share_ending": "Достъп, който сте дали, изтича скоро",
   "em_health_survey": "Как мина посещението ви?",
   "em_plan_payment_failed": "Плащането за вашия план не беше успешно",
-  "em_plan_now_free": "Вашият план вече е Free"
+  "em_plan_now_free": "Вашият план вече е Free",
+  "em_ads_report_ready": "Резултатите от вашите реклами са готови"
  }
 }

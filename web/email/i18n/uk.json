@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "uk",
  "native": "Українська",
- "source_sha256": "b0939710135e2dbac8a24d75b350d70e571f71386e8905b81c1d32be0d8c227d",
+ "source_sha256": "d44ac8e7f980618782f37b9155401aeb3969bd4f40fb15e1460c02da8443f593",
  "texts": {
   "em_if_not_you": "Якщо це були не ви, дійте зараз.",
   "em_if_you": "Якщо це були ви, нічого робити не треба.",
@@ -125,6 +125,7 @@
   "em_health_share_ending": "Доступ, який ви надали, скоро закінчиться",
   "em_health_survey": "Як пройшов ваш візит?",
   "em_plan_payment_failed": "Оплата вашого тарифу не пройшла",
-  "em_plan_now_free": "Тепер у вас тариф Free"
+  "em_plan_now_free": "Тепер у вас тариф Free",
+  "em_ads_report_ready": "Результати вашої реклами готові"
  }
 }

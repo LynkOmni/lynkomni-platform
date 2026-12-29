@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "b0939710135e2dbac8a24d75b350d70e571f71386e8905b81c1d32be0d8c227d",
+ "source_sha256": "d44ac8e7f980618782f37b9155401aeb3969bd4f40fb15e1460c02da8443f593",
  "texts": {
   "em_if_not_you": "心当たりがない場合は、すぐに対応してください。",
   "em_if_you": "ご本人の場合、必要な操作はありません。",
@@ -125,6 +125,7 @@
   "em_health_share_ending": "あなたが許可したアクセスがもうすぐ終わります",
   "em_health_survey": "ご訪問はいかがでしたか？",
   "em_plan_payment_failed": "プランのお支払いが完了しませんでした",
-  "em_plan_now_free": "プランは Free になりました"
+  "em_plan_now_free": "プランは Free になりました",
+  "em_ads_report_ready": "広告の結果がまとまりました"
  }
 }

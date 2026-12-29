@@ -9,7 +9,7 @@ from core.ad_formats import R
 from core.ad_results import FEW, at
 
 T, G = R["learn"]["test"], R["learn"]["guess"]
-PARTS = ("words", "headline", "files", "link", "places", "hours", "who")
+PARTS = ("words", "headline", "files", "link", "places", "hours", "who", "bid")
 
 
 # ---- a test of two adverts

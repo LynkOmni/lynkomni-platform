@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ur",
  "native": "اردو",
- "source_sha256": "b0939710135e2dbac8a24d75b350d70e571f71386e8905b81c1d32be0d8c227d",
+ "source_sha256": "d44ac8e7f980618782f37b9155401aeb3969bd4f40fb15e1460c02da8443f593",
  "texts": {
   "em_if_not_you": "اگر یہ آپ نہیں تھے تو ابھی قدم اٹھائیں۔",
   "em_if_you": "اگر یہ آپ تھے تو کچھ کرنے کی ضرورت نہیں۔",
@@ -125,6 +125,7 @@
   "em_health_share_ending": "آپ کی دی ہوئی رسائی جلد ختم ہو رہی ہے",
   "em_health_survey": "آپ کی وزٹ کیسی رہی؟",
   "em_plan_payment_failed": "آپ کے پلان کی ادائیگی مکمل نہیں ہوئی",
-  "em_plan_now_free": "آپ کا پلان اب Free ہے"
+  "em_plan_now_free": "آپ کا پلان اب Free ہے",
+  "em_ads_report_ready": "آپ کے اشتہاروں کے نتائج تیار ہیں"
  }
 }

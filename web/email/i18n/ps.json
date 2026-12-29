@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "b0939710135e2dbac8a24d75b350d70e571f71386e8905b81c1d32be0d8c227d",
+ "source_sha256": "d44ac8e7f980618782f37b9155401aeb3969bd4f40fb15e1460c02da8443f593",
  "texts": {
   "em_if_not_you": "که دا تاسو نه وئ، اوس اقدام وکړئ.",
   "em_if_you": "که دا تاسو وئ، هېڅ کولو ته اړتیا نشته.",
@@ -125,6 +125,7 @@
   "em_health_share_ending": "هغه لاسرسی چې تاسو ورکړی ژر پای ته رسېږي",
   "em_health_survey": "ستاسو ليدنه څنګه وه؟",
   "em_plan_payment_failed": "ستاسو د پلان تادیه بشپړه نه شوه",
-  "em_plan_now_free": "ستاسو پلان اوس Free دی"
+  "em_plan_now_free": "ستاسو پلان اوس Free دی",
+  "em_ads_report_ready": "ستاسو د اعلانونو پایلې چمتو دي"
  }
 }

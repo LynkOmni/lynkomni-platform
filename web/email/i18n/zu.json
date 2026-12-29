@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "b0939710135e2dbac8a24d75b350d70e571f71386e8905b81c1d32be0d8c227d",
+ "source_sha256": "d44ac8e7f980618782f37b9155401aeb3969bd4f40fb15e1460c02da8443f593",
  "texts": {
   "em_if_not_you": "Uma kungewena, thatha isinyathelo manje.",
   "em_if_you": "Uma kunguwe, akukho okudingeka ukwenze.",
@@ -125,6 +125,7 @@
   "em_health_share_ending": "Ukufinyelela okunikezile kuzophela maduze",
   "em_health_survey": "Kwakunjani ukuvakasha kwakho?",
   "em_plan_payment_failed": "Inkokhelo yohlelo lwakho ayiphumelelanga",
-  "em_plan_now_free": "Uhlelo lwakho manje luyi-Free"
+  "em_plan_now_free": "Uhlelo lwakho manje luyi-Free",
+  "em_ads_report_ready": "Imiphumela yezikhangiso zakho isilungile"
  }
 }

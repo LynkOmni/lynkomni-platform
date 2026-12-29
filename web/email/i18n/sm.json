@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "b0939710135e2dbac8a24d75b350d70e571f71386e8905b81c1d32be0d8c227d",
+ "source_sha256": "d44ac8e7f980618782f37b9155401aeb3969bd4f40fb15e1460c02da8443f593",
  "texts": {
   "em_if_not_you": "Afai e le o oe, gaoioi nei loa.",
   "em_if_you": "Afai o oe, e leai se mea e te faia.",
@@ -125,6 +125,7 @@
   "em_health_share_ending": "O le a uma vave se avanoa na e tuʻuina atu",
   "em_health_survey": "Na faʻapefea lau asiasiga?",
   "em_plan_payment_failed": "E leʻi manuia le totogi o lau fuafuaga",
-  "em_plan_now_free": "O lau fuafuaga ua Free nei"
+  "em_plan_now_free": "O lau fuafuaga ua Free nei",
+  "em_ads_report_ready": "Ua saunia iʻuga o au faʻasalalauga"
  }
 }

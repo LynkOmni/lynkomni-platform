@@ -1,17 +1,23 @@
 /** What a platform says about one ad beyond spent and results, and the target of an ad that bids for profit (ADS piece 7): the TypeScript twin of
  *  core/ad_detail.py, checked against contract/vectors/ad-detail.v1.json. Whole US cents; nothing is worked out in a platform's place. */
+import { adAreas } from "./adareas.js";
+import { adLeadPrivate } from "./adlead.js";
 import { AD_CHOICES } from "./adchoices.generated.js";
 import { AD_MONEY, AD_PEOPLE } from "./adchoices.js";
 import type { AdMoneyOrder } from "./adinsight.js";
 import { adEach } from "./adresults.js";
 
-export type AdKind = "age" | "gender" | "device" | "hour";
+export type AdKind = "age" | "gender" | "device" | "hour" | "country" | "town" | "shown" | "search";
 export interface AdReportRow { kinds: readonly AdKind[]; video?: boolean; judge?: { least?: number }; click: readonly number[]; view: readonly number[]; any?: boolean; start: readonly [number, number] }
 /** What each platform gives, and for which days after a click or a view it can count a sale. */
-export const AD_REPORT = (AD_CHOICES as unknown as { report: { genders: readonly string[]; judged: readonly string[]; alike: readonly [number, number]; platforms: Readonly<Record<string, AdReportRow>> } }).report;
+export const AD_REPORT = (AD_CHOICES as unknown as { report: { genders: readonly string[]; judged: readonly string[]; alike: readonly [number, number]; letters: number; spots: readonly string[]; platforms: Readonly<Record<string, AdReportRow>> } }).report;
 export const adReportOf = (platform: string): AdReportRow | null => (Object.hasOwn(AD_REPORT.platforms, platform) ? AD_REPORT.platforms[platform]! : null);
 const ADD_FEW = 5;
-const addKnown = (kind: AdKind, k: string): boolean => (kind === "gender" ? AD_REPORT.genders.includes(k) : kind === "device" ? (AD_PEOPLE as unknown as { devices: readonly string[] }).devices.includes(k) : kind === "hour" ? /^(\d|1\d|2[0-3])$/.test(k) : /^\d{2}(-\d{2}|\+)$/.test(k));
+const addKnown = (kind: AdKind, k: string): boolean => {
+  if (kind === "country") return /^[A-Z]{2}$/.test(k); if (kind === "town" || kind === "search") return Boolean(k.trim()) && [...k].length <= AD_REPORT.letters && !(kind === "search" && adLeadPrivate(k));      // nobody's number or address is shown because somebody typed it in a search
+  if (kind === "shown") { const [area = "", spot] = k.split("/"); return adAreas().some((a) => a.id === area) && (!spot || AD_REPORT.spots.includes(spot)); }
+  return kind === "gender" ? AD_REPORT.genders.includes(k) : kind === "device" ? (AD_PEOPLE as unknown as { devices: readonly string[] }).devices.includes(k) : kind === "hour" ? /^(\d|1\d|2[0-3])$/.test(k) : /^\d{2}(-\d{2}|\+)$/.test(k);
+};
 /** [key, spent, results ("few" for 1 to 4 people, null when not said), cost of one, dear] */
 export type AdPartRow = [string, number, number | "few" | null, number | null, boolean];
 export interface AdParts { rows: AdPartRow[]; rest: [number, number | null] }

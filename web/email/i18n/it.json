@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "b0939710135e2dbac8a24d75b350d70e571f71386e8905b81c1d32be0d8c227d",
+ "source_sha256": "d44ac8e7f980618782f37b9155401aeb3969bd4f40fb15e1460c02da8443f593",
  "texts": {
   "em_if_not_you": "Se non è stato lei, agisca subito.",
   "em_if_you": "Se è stato lei, non deve fare nulla.",
@@ -125,6 +125,7 @@
   "em_health_share_ending": "Un accesso che ha dato termina presto",
   "em_health_survey": "Com'è andata la Sua visita?",
   "em_plan_payment_failed": "Il pagamento del suo piano non è riuscito",
-  "em_plan_now_free": "Il suo piano ora è Free"
+  "em_plan_now_free": "Il suo piano ora è Free",
+  "em_ads_report_ready": "I risultati dei Suoi annunci sono pronti"
  }
 }

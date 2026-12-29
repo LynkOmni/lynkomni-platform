@@ -6869,6 +6869,23 @@
    "implemented_by": "services/ad_automations.py AdAutomations"
   },
   {
+   "id": "ads-report-mail",
+   "area": "Ads",
+   "build_section": 12,
+   "family": "platform",
+   "min_tier": "free",
+   "trigger": "schedule:daily",
+   "action": "Email a link to the ads results to people of the team, every week or month, as the business chose",
+   "level": "inform",
+   "assist": null,
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "services/ad_automations.py AdAutomations"
+  },
+  {
    "id": "layout-clean-up",
    "area": "Bookings",
    "build_section": 8,

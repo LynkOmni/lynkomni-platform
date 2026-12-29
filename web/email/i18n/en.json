@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "b0939710135e2dbac8a24d75b350d70e571f71386e8905b81c1d32be0d8c227d",
+ "source_sha256": "d44ac8e7f980618782f37b9155401aeb3969bd4f40fb15e1460c02da8443f593",
  "texts": {
   "em_if_not_you": "If this was not you, act now.",
   "em_if_you": "If this was you, there is nothing to do.",
@@ -125,6 +125,7 @@
   "em_health_share_ending": "An access you gave ends soon",
   "em_health_survey": "How was your visit?",
   "em_plan_payment_failed": "The payment for your plan did not go through",
-  "em_plan_now_free": "Your plan is now Free"
+  "em_plan_now_free": "Your plan is now Free",
+  "em_ads_report_ready": "The results of your ads are ready"
  }
 }

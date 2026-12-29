@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "be",
  "native": "Беларуская",
- "source_sha256": "b0939710135e2dbac8a24d75b350d70e571f71386e8905b81c1d32be0d8c227d",
+ "source_sha256": "d44ac8e7f980618782f37b9155401aeb3969bd4f40fb15e1460c02da8443f593",
  "texts": {
   "em_if_not_you": "Калі гэта былі не вы, дзейнічайце зараз.",
   "em_if_you": "Калі гэта былі вы, нічога рабіць не трэба.",
@@ -125,6 +125,7 @@
   "em_health_share_ending": "Доступ, які вы далі, хутка скончыцца",
   "em_health_survey": "Як прайшоў ваш візіт?",
   "em_plan_payment_failed": "Аплата вашага тарыфу не прайшла",
-  "em_plan_now_free": "Цяпер у вас тарыф Free"
+  "em_plan_now_free": "Цяпер у вас тарыф Free",
+  "em_ads_report_ready": "Вынікі вашай рэкламы гатовыя"
  }
 }

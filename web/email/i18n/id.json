@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "b0939710135e2dbac8a24d75b350d70e571f71386e8905b81c1d32be0d8c227d",
+ "source_sha256": "d44ac8e7f980618782f37b9155401aeb3969bd4f40fb15e1460c02da8443f593",
  "texts": {
   "em_if_not_you": "Jika ini bukan Anda, segera bertindak.",
   "em_if_you": "Jika ini Anda, tidak ada yang perlu dilakukan.",
@@ -125,6 +125,7 @@
   "em_health_share_ending": "Akses yang Anda berikan segera berakhir",
   "em_health_survey": "Bagaimana kunjungan Anda?",
   "em_plan_payment_failed": "Pembayaran paket Anda tidak berhasil",
-  "em_plan_now_free": "Paket Anda sekarang Free"
+  "em_plan_now_free": "Paket Anda sekarang Free",
+  "em_ads_report_ready": "Hasil iklan Anda sudah siap"
  }
 }

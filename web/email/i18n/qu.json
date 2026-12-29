@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "b0939710135e2dbac8a24d75b350d70e571f71386e8905b81c1d32be0d8c227d",
+ "source_sha256": "d44ac8e7f980618782f37b9155401aeb3969bd4f40fb15e1460c02da8443f593",
  "texts": {
   "em_if_not_you": "Mana qamchu karqanki chayqa, kunan ruway.",
   "em_if_you": "Qam karqanki chayqa, manam imatapas ruwanaykichu.",
@@ -125,6 +125,7 @@
   "em_health_share_ending": "Qusqayki yaykuna utqaylla tukukunqa",
   "em_health_survey": "Imaynataq watukuyniyki karqa?",
   "em_plan_payment_failed": "Planniykipa pagon mana allinchu karqan",
-  "em_plan_now_free": "Planniyki kunan Free"
+  "em_plan_now_free": "Planniyki kunan Free",
+  "em_ads_report_ready": "Willayniykikunap lluqsiqninkuna listoña"
  }
 }

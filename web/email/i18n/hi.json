@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "b0939710135e2dbac8a24d75b350d70e571f71386e8905b81c1d32be0d8c227d",
+ "source_sha256": "d44ac8e7f980618782f37b9155401aeb3969bd4f40fb15e1460c02da8443f593",
  "texts": {
   "em_if_not_you": "अगर यह आप नहीं थे, तो अभी कदम उठाएँ।",
   "em_if_you": "अगर यह आप थे, तो कुछ करने की ज़रूरत नहीं।",
@@ -125,6 +125,7 @@
   "em_health_share_ending": "आपकी दी हुई पहुँच जल्द ख़त्म होगी",
   "em_health_survey": "आपकी विज़िट कैसी रही?",
   "em_plan_payment_failed": "आपके प्लान का भुगतान नहीं हो पाया",
-  "em_plan_now_free": "आपका प्लान अब Free है"
+  "em_plan_now_free": "आपका प्लान अब Free है",
+  "em_ads_report_ready": "आपके विज्ञापनों के परिणाम तैयार हैं"
  }
 }

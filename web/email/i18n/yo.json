@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "b0939710135e2dbac8a24d75b350d70e571f71386e8905b81c1d32be0d8c227d",
+ "source_sha256": "d44ac8e7f980618782f37b9155401aeb3969bd4f40fb15e1460c02da8443f593",
  "texts": {
   "em_if_not_you": "Bí kì í bá ṣe ẹ̀yin, gbé ìgbésẹ̀ nísinsìnyí.",
   "em_if_you": "Bí ó bá jẹ́ ẹ̀yin, kò sí ohun tí ẹ ní láti ṣe.",
@@ -125,6 +125,7 @@
   "em_health_share_ending": "Àyè tí ẹ fún ẹnìkan yóò parí láìpẹ́",
   "em_health_survey": "Báwo ni ìbẹ̀wò yín ṣe rí?",
   "em_plan_payment_failed": "Ìsanwó fún ètò yín kò yọrí",
-  "em_plan_now_free": "Ètò yín ti di Free báyìí"
+  "em_plan_now_free": "Ètò yín ti di Free báyìí",
+  "em_ads_report_ready": "Àbájáde àwọn ìpolówó yín ti ṣetán"
  }
 }

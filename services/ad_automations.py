@@ -338,6 +338,11 @@ class AdAutomations:
             out = [r for o in self.orgs(shop) for r in x.booked.follow(o, _day(now)) + x.booked.tell(o, _day(now))]
             return {"places": out, "why": "the last day to cancel a booked place comes near, or the event it was booked for has moved"} if out else None
 
+        def mailed(f, shop, pl, now):
+            out = [who for o in self.orgs(shop) for who in x.changes.mail_day(o, _day(now))]
+            for who in out: p.notifier.notify("ads_report_ready", who, f"adsreport|{_day(now)}|{who}", now)
+            return {"people": len(out), "undo": "ads-report-mail", "why": "you asked for the results of your ads by email; it holds a link and never a figure"} if out else None
+
         def report(f, shop, pl, now):
             out = [{"client": k, "campaigns": sum(c["org"] == k for c in x.camps.values())} for o in self.orgs(shop) for k in x._row(o)["clients"] if any(c["org"] == k for c in x.camps.values())]
             return {"drafts": out, "why": "each client's month as a report, ready to look at; nothing is sent before your yes"} if out else None
@@ -346,7 +351,7 @@ class AdAutomations:
                 "ads-price-differs": wrong_price, "ads-item-gone": gone, "ads-rights-end": rights, "ads-loss-limit": loss, "ads-freeze": frozen, "ads-budget-moves": moved, "ads-budget-nearly-used": nearly_used,
                 "ads-spending-unusual": unusual, "ads-odd-clicks": odd_clicks, "ads-platform-bills": bills, "ads-balance-nearly-used": balance_low, "ads-balance-back": balance_back, "ads-agency-bills": agency, "ads-lead-to-crm": lead, "ads-orders-matched": orders,
                 "ads-order-placed": orders, "ads-settings-compared": settings, "ads-figures-corrected": corrected, "ads-own-rules": own_rules, "ads-next-countries": waves, "ads-areas-changed": areas, "ads-shared-costs": shared, "ads-yes-withdrawn": no_more, "ads-just-bought": just_bought, "ads-lead-answered": answered, "ads-comments": held, "ads-test-finished": tested, "ads-forecast-checked": guessed, "ads-refused-fix": refused, "ads-connection-ends": ends_soon, "ads-platform-down": down,
-                "ads-morning-summary": morning, "ads-client-report": report, "ads-changes-together": together, "ads-profit-target": profit, "ads-platform-watch": looked, "ads-cancel-days": cancel_days}
+                "ads-morning-summary": morning, "ads-client-report": report, "ads-report-mail": mailed, "ads-changes-together": together, "ads-profit-target": profit, "ads-platform-watch": looked, "ads-cancel-days": cancel_days}
 
 
 def register(flow, platform):

@@ -1,0 +1,31 @@
+{
+ "version": 1,
+ "agreed": "Owner, 29 December 2026 (EVERY OPTION: every single option the leader has, with improvements)",
+ "rule": "Changing ads that run, one or many at once, and the figures a business wants to see. New words, photos or a new last day go to every platform in one go; each platform looks at them again and may hold the ad there until it has; on LynkOmni the old words go on showing until a person has looked. A change that a platform cannot take is said before anything is sent, and then nothing is sent anywhere. Many at once are always shown first, each with what it is and what it becomes, and those that cannot change say why. A bigger budget still goes through the business's own second person and steps. Ads that are over may be put away and taken out again; nothing is deleted. A figure is shown only where the platform says what it is made of; nothing is worked out in its place. The email report goes only to people of the business's own team who can read its ads, holds a link and never a figure, and is off until somebody switches it on. A preview goes out behind a link that ends by itself and holds the ad only. Working values.",
+ "sources": {
+  "meta_breakdown": "https://developers.facebook.com/docs/marketing-api/insights/breakdowns",
+  "google_terms": "https://support.google.com/google-ads/answer/7531771",
+  "tiktok_audience": "https://help.funnel.io/en/articles/3675555-tiktok-ads-dimensions-and-metrics",
+  "tiktok_terms": "https://ads.tiktok.com/resources/help/article/reporting-on-search-ads-campaigns"
+ },
+ "day": "2026-12-29",
+ "swap": {
+  "letters": 80
+ },
+ "many": {
+  "ways": ["set", "add", "less", "up", "down"],
+  "up_most": 500,
+  "down_most": 90
+ },
+ "figures": ["spent", "results", "each", "seen", "clicks", "rate", "thousand"],
+ "start": ["spent", "results", "each"],
+ "mail": {
+  "every": ["week", "month"],
+  "people": 10
+ },
+ "preview": {
+  "days": 7
+ },
+ "test": ["words", "who", "photo", "page", "places", "hours", "bid"],
+ "stretches": 4
+}

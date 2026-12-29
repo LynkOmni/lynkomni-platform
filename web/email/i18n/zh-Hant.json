@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "b0939710135e2dbac8a24d75b350d70e571f71386e8905b81c1d32be0d8c227d",
+ "source_sha256": "d44ac8e7f980618782f37b9155401aeb3969bd4f40fb15e1460c02da8443f593",
  "texts": {
   "em_if_not_you": "如果不是您本人，請立即處理。",
   "em_if_you": "如果是您本人，無需任何操作。",
@@ -125,6 +125,7 @@
   "em_health_share_ending": "您給予的一項存取權限即將結束",
   "em_health_survey": "您這次到訪感覺如何？",
   "em_plan_payment_failed": "您的方案付款未成功",
-  "em_plan_now_free": "您的方案現在是 Free"
+  "em_plan_now_free": "您的方案現在是 Free",
+  "em_ads_report_ready": "您的廣告結果已準備好"
  }
 }

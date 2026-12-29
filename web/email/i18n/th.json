@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "th",
  "native": "ไทย",
- "source_sha256": "b0939710135e2dbac8a24d75b350d70e571f71386e8905b81c1d32be0d8c227d",
+ "source_sha256": "d44ac8e7f980618782f37b9155401aeb3969bd4f40fb15e1460c02da8443f593",
  "texts": {
   "em_if_not_you": "หากไม่ใช่คุณ โปรดดำเนินการทันที",
   "em_if_you": "หากเป็นคุณ ไม่ต้องทำอะไร",
@@ -125,6 +125,7 @@
   "em_health_share_ending": "สิทธิ์เข้าถึงที่คุณให้ไว้ใกล้หมดอายุ",
   "em_health_survey": "การมาเยี่ยมของคุณเป็นอย่างไรบ้าง?",
   "em_plan_payment_failed": "การชำระเงินสำหรับแพ็กเกจของคุณไม่สำเร็จ",
-  "em_plan_now_free": "ตอนนี้แพ็กเกจของคุณคือ Free"
+  "em_plan_now_free": "ตอนนี้แพ็กเกจของคุณคือ Free",
+  "em_ads_report_ready": "ผลลัพธ์ของโฆษณาของคุณพร้อมแล้ว"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "b0939710135e2dbac8a24d75b350d70e571f71386e8905b81c1d32be0d8c227d",
+ "source_sha256": "d44ac8e7f980618782f37b9155401aeb3969bd4f40fb15e1460c02da8443f593",
  "texts": {
   "em_if_not_you": "Was u dit niet, doe dan nu iets.",
   "em_if_you": "Was u dit wel, dan hoeft u niets te doen.",
@@ -125,6 +125,7 @@
   "em_health_share_ending": "Een toegang die u gaf, eindigt binnenkort",
   "em_health_survey": "Hoe was uw bezoek?",
   "em_plan_payment_failed": "De betaling voor uw abonnement is niet gelukt",
-  "em_plan_now_free": "Uw abonnement is nu Free"
+  "em_plan_now_free": "Uw abonnement is nu Free",
+  "em_ads_report_ready": "De resultaten van uw advertenties zijn klaar"
  }
 }

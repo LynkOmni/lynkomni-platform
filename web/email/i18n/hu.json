@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "b0939710135e2dbac8a24d75b350d70e571f71386e8905b81c1d32be0d8c227d",
+ "source_sha256": "d44ac8e7f980618782f37b9155401aeb3969bd4f40fb15e1460c02da8443f593",
  "texts": {
   "em_if_not_you": "Ha nem Ön volt, lépjen most.",
   "em_if_you": "Ha Ön volt, nincs teendője.",
@@ -125,6 +125,7 @@
   "em_health_share_ending": "Egy Ön által adott hozzáférés hamarosan lejár",
   "em_health_survey": "Milyen volt a látogatása?",
   "em_plan_payment_failed": "A csomagja fizetése nem sikerült",
-  "em_plan_now_free": "A csomagja mostantól Free"
+  "em_plan_now_free": "A csomagja mostantól Free",
+  "em_ads_report_ready": "Elkészültek a hirdetései eredményei"
  }
 }

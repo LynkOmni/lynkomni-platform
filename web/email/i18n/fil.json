@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "b0939710135e2dbac8a24d75b350d70e571f71386e8905b81c1d32be0d8c227d",
+ "source_sha256": "d44ac8e7f980618782f37b9155401aeb3969bd4f40fb15e1460c02da8443f593",
  "texts": {
   "em_if_not_you": "Kung hindi ikaw ito, kumilos na ngayon.",
   "em_if_you": "Kung ikaw ito, wala kang kailangang gawin.",
@@ -125,6 +125,7 @@
   "em_health_share_ending": "Malapit nang matapos ang access na ibinigay mo",
   "em_health_survey": "Kumusta ang pagbisita mo?",
   "em_plan_payment_failed": "Hindi natuloy ang bayad para sa plan mo",
-  "em_plan_now_free": "Free na ngayon ang plan mo"
+  "em_plan_now_free": "Free na ngayon ang plan mo",
+  "em_ads_report_ready": "Handa na ang mga resulta ng iyong mga patalastas"
  }
 }

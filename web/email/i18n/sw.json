@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "b0939710135e2dbac8a24d75b350d70e571f71386e8905b81c1d32be0d8c227d",
+ "source_sha256": "d44ac8e7f980618782f37b9155401aeb3969bd4f40fb15e1460c02da8443f593",
  "texts": {
   "em_if_not_you": "Kama si wewe, chukua hatua sasa.",
   "em_if_you": "Kama ni wewe, huhitaji kufanya chochote.",
@@ -125,6 +125,7 @@
   "em_health_share_ending": "Ruhusa uliyotoa inakaribia kuisha",
   "em_health_survey": "Ziara yako ilikuwaje?",
   "em_plan_payment_failed": "Malipo ya mpango wako hayakufanikiwa",
-  "em_plan_now_free": "Mpango wako sasa ni Free"
+  "em_plan_now_free": "Mpango wako sasa ni Free",
+  "em_ads_report_ready": "Matokeo ya matangazo yako ni tayari"
  }
 }

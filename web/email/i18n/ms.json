@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "b0939710135e2dbac8a24d75b350d70e571f71386e8905b81c1d32be0d8c227d",
+ "source_sha256": "d44ac8e7f980618782f37b9155401aeb3969bd4f40fb15e1460c02da8443f593",
  "texts": {
   "em_if_not_you": "Jika ini bukan anda, bertindak sekarang.",
   "em_if_you": "Jika ini anda, tiada apa yang perlu dibuat.",
@@ -125,6 +125,7 @@
   "em_health_share_ending": "Akses yang anda beri akan tamat",
   "em_health_survey": "Bagaimana lawatan anda?",
   "em_plan_payment_failed": "Bayaran untuk pelan anda tidak berjaya",
-  "em_plan_now_free": "Pelan anda kini Free"
+  "em_plan_now_free": "Pelan anda kini Free",
+  "em_ads_report_ready": "Keputusan iklan anda sudah siap"
  }
 }

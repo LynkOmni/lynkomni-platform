@@ -7,7 +7,7 @@ import { adtAt } from "./adresults.js";
 import type { AdDays, AdRun } from "./adresults.js";
 
 export const AD_TEST = AD_FORMATS.learn.test, AD_GUESS = AD_FORMATS.learn.guess;
-export const AD_TEST_PARTS = ["words", "headline", "files", "link", "places", "hours", "who"] as const;
+export const AD_TEST_PARTS = ["words", "headline", "files", "link", "places", "hours", "who", "bid"] as const;
 export type AdPair = [number, number, number, number];
 export type AdVerdict = "running" | "few" | "same" | "a" | "b";
 export type AdKnown = Record<string, readonly [number, number, number, number]>;

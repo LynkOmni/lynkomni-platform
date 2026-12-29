@@ -3,23 +3,28 @@
  *  come from the same figures. Words adp_. */
 import { AD_FEW, adBestLeft, adCustomers, adLeft, adOfTenThousand, adPath, adWhy, adWhySays } from "./adinsight.js";
 import type { AdMoneyOrder, AdPathRow } from "./adinsight.js";
+import { adFigure, adFigures, adLookTable } from "./adchange.js";
+import type { AdFigure, AdLook, AdLookDays } from "./adchange.js";
+import { ahFig } from "./adchangeview.js";
 import { adResultTable, adResultTotal } from "./adresults.js";
 import type { AdResultRow, AdRun } from "./adresults.js";
 import { outputsHtml } from "./outputs.js";
 import type { DocCell, OutDoc } from "./outputs.js";
 
 export interface AdrLook { t: (k: string, v?: Record<string, string | number>) => string; esc: (s: string) => string; lang: string; locale: string; btn: { primary: string; secondary: string }; money: (cents: number) => string; day: (day: number) => string }
-export interface AdrData { runs: readonly AdRun[]; names: Readonly<Record<string, string>>; today: number; span: number; /** by platform: orders counted by LynkOmni's own books, and what the platform says */ orders: Readonly<Record<string, readonly [number, number]>>; platform: (k: string) => string; /** the shop's own orders with what each cost, by campaign, and what each campaign cost */ money: readonly AdMoneyOrder[]; spent: Readonly<Record<string, number>>; /** by platform: how often seen and pressed, null where it does not say */ path: Readonly<Record<string, AdPathRow>>; /** what came of the ads, the credit rule and all channels together (adfixview.ts) */ extra?: string }
+export interface AdrData { /** the figures the business chose, in its order, and how often every ad was seen and pressed */ figs?: readonly AdFigure[]; looks?: readonly { id: string; days: AdLookDays }[]; figsHtml?: string; runs: readonly AdRun[]; names: Readonly<Record<string, string>>; today: number; span: number; /** by platform: orders counted by LynkOmni's own books, and what the platform says */ orders: Readonly<Record<string, readonly [number, number]>>; platform: (k: string) => string; /** the shop's own orders with what each cost, by campaign, and what each campaign cost */ money: readonly AdMoneyOrder[]; spent: Readonly<Record<string, number>>; /** by platform: how often seen and pressed, null where it does not say */ path: Readonly<Record<string, AdPathRow>>; /** what came of the ads, the credit rule and all channels together (adfixview.ts) */ extra?: string }
 export const AD_SPANS = [7, 14, 30] as const;
 
 export function adResultsHtml(L: AdrLook, d: AdrData): { html: string; doc: OutDoc } {
   const { t, esc } = L, b = d.today, a = b - d.span + 1, num = (n: number): string => new Intl.NumberFormat(L.locale).format(n), cell = (cents: number | null): DocCell => (cents === null ? "–" : { text: L.money(cents), minor: cents, decimals: 2 });
   const now = adResultTotal(d.runs, a, b), was = adResultTotal(d.runs, 2 * a - b - 1, a - 1), text = (c: DocCell): string => (typeof c === "string" ? c : c.text);
-  const table = (first: string, rows: AdResultRow[], name: (k: string | number) => string): { head: string[]; rows: DocCell[][]; num: number[] } => ({
-    head: [t(first), t("adp_spent"), t("adp_o_results"), t("adp_r_each")],
-    rows: rows.map(([k, s, n, e]) => [name(k), cell(s), num(n), cell(e)]), num: [1, 2, 3] });
+  const figs = adFigures(d.figs ?? []), looks = d.looks ?? [], add = (v: AdLook[]): AdLook => v.reduce<AdLook>((x, y) => [0, 1].map((i) => (x[i] === null || y[i] === null ? null : x[i]! + y[i]!)) as AdLook, [0, 0]);
+  const share_ = (v: number): string => new Intl.NumberFormat(L.locale, { style: "percent", maximumFractionDigits: 2 }).format(v / 10_000), fig = (k: AdFigure, v: number | null): DocCell => (v === null ? "–" : k === "rate" ? share_(v) : k === "spent" || k === "each" || k === "thousand" ? cell(v) : num(v));
+  const table = (first: string, rows: AdResultRow[], name: (k: string | number) => string, look: (k: string | number) => AdLook): { head: string[]; rows: DocCell[][]; num: number[] } => ({
+    head: [t(first), ...figs.map((k) => ahFig(L, k))], rows: rows.map(([k, s, n]) => { const [seen_, clicks_] = look(k); return [name(k), ...figs.map((f) => fig(f, adFigure(f, s, n, seen_, clicks_)))]; }), num: figs.map((_, i) => i + 1) });
+  const byP = adLookTable(looks, "platform", a, b), byC = adLookTable(looks, "campaign", a, b), none: AdLook = [null, null];
   const days = adResultTable(d.runs, "day", a, b), top = Math.max(1, ...days.map((r) => r[1]));
-  const parts: [string, ReturnType<typeof table>][] = [["adp_r_by_platform", table("adp_where", adResultTable(d.runs, "platform", a, b), (k) => d.platform(String(k)))], ["adp_r_orders", { head: [t("adp_where"), t("adp_r_orders"), t("adp_r_says")], rows: Object.entries(d.orders).map(([k, [n, m]]) => [d.platform(k), num(n), num(m)]), num: [1, 2] }], ["adp_r_by_campaign", table("adp_name", adResultTable(d.runs, "campaign", a, b), (k) => d.names[k] ?? String(k))], ["adp_r_by_day", table("adp_r_day", days, (k) => L.day(Number(k)))]];
+  const parts: [string, ReturnType<typeof table>][] = [["adp_r_by_platform", table("adp_where", adResultTable(d.runs, "platform", a, b), (k) => d.platform(String(k)), (k) => byP[k] ?? none)], ["adp_r_orders", { head: [t("adp_where"), t("adp_r_orders"), t("adp_r_says")], rows: Object.entries(d.orders).map(([k, [n, m]]) => [d.platform(k), num(n), num(m)]), num: [1, 2] }], ["adp_r_by_campaign", table("adp_name", adResultTable(d.runs, "campaign", a, b), (k) => d.names[k] ?? String(k), (k) => byC[k] ?? none)], ["adp_r_by_day", table("adp_r_day", days, (k) => L.day(Number(k)), (k) => (looks.length ? add(Object.values(adLookTable(looks, "campaign", Number(k), Number(k)))) : none))]];
   const kept = adLeft(d.money, d.spent), sold = adBestLeft(kept).filter((k) => kept[k]![0] || kept[k]![2]), unknown = sold.reduce((s, k) => s + kept[k]![4], 0);
   if (sold.length) parts.splice(1, 0, ["adp_p_title", { head: [t("adp_name"), t("adp_sales"), t("adp_p_costs"), t("adp_p_title")], rows: sold.map((k) => [d.names[k] ?? k, cell(kept[k]![1]), cell(kept[k]![2]), cell(kept[k]![3])]), num: [1, 2, 3] }]);
   const who = adCustomers(d.money), some = d.money.some((o) => o.by && o.state === "confirmed" && (o.first ?? null) !== null);
@@ -38,6 +43,6 @@ export function adResultsHtml(L: AdrLook, d: AdrData): { html: string; doc: OutD
   const about = `${L.day(a)} – ${L.day(b)}`;
   const doc: OutDoc = { title: t("adp_o_results"), about: [about], lang: L.lang, dir: new Intl.Locale(L.lang === "sr-Latn" ? "sr" : L.lang).maximize().script?.match(/^(Arab|Hebr|Thaa|Syrc)$/) ? "rtl" : "ltr", file: `${t("adp_o_results")}-${about}`, sections: parts.map(([w, x]) => ({ heading: t(w), table: x })) };
   const html = `<div class="sv-chips" role="group" aria-label="${esc(t("adp_dates"))}">${AD_SPANS.map((n) => `<button type="button" class="${L.btn.secondary}" aria-pressed="${n === d.span}" data-act="adp:o_span:${n}">${esc(t("adp_r_last", { n: num(n) }))}</button>`).join("")}</div>
-    <ul class="sv-rows">${line("adp_r_last", now, { n: num(d.span) })}</ul>${how(a, b)}<ul class="sv-rows">${line("adp_r_before", was, { n: num(d.span) })}</ul>${how(2 * a - b - 1, a - 1)}${whyHtml}${pathHtml}${fewHtml}${parts.map(draw).join("")}${d.extra ?? ""}<p class="sv-note">${esc(t("adp_few", { n: 5 }))}</p><h3>${esc(t("adp_f_title"))}</h3><p class="sv-note">${esc(t("adp_f_spent"))}</p><p class="sv-note">${esc(t("adp_f_results"))}</p>${outputsHtml((k) => t(k), esc, "adp:o_out", L.btn.secondary)}`;
+    <ul class="sv-rows">${line("adp_r_last", now, { n: num(d.span) })}</ul>${how(a, b)}<ul class="sv-rows">${line("adp_r_before", was, { n: num(d.span) })}</ul>${how(2 * a - b - 1, a - 1)}${whyHtml}${pathHtml}${fewHtml}${d.figsHtml ?? ""}${parts.map(draw).join("")}${d.extra ?? ""}<p class="sv-note">${esc(t("adp_few", { n: 5 }))}</p><h3>${esc(t("adp_f_title"))}</h3><p class="sv-note">${esc(t("adp_f_spent"))}</p><p class="sv-note">${esc(t("adp_f_results"))}</p>${outputsHtml((k) => t(k), esc, "adp:o_out", L.btn.secondary)}`;
   return { html, doc };
 }

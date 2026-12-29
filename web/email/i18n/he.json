@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "b0939710135e2dbac8a24d75b350d70e571f71386e8905b81c1d32be0d8c227d",
+ "source_sha256": "d44ac8e7f980618782f37b9155401aeb3969bd4f40fb15e1460c02da8443f593",
  "texts": {
   "em_if_not_you": "אם זה לא היית אתה, יש לפעול עכשיו.",
   "em_if_you": "אם זה היית אתה, אין צורך לעשות דבר.",
@@ -125,6 +125,7 @@
   "em_health_share_ending": "גישה שנתת מסתיימת בקרוב",
   "em_health_survey": "איך היה הביקור שלך?",
   "em_plan_payment_failed": "התשלום על התוכנית שלך לא עבר",
-  "em_plan_now_free": "התוכנית שלך היא עכשיו Free"
+  "em_plan_now_free": "התוכנית שלך היא עכשיו Free",
+  "em_ads_report_ready": "התוצאות של המודעות שלך מוכנות"
  }
 }

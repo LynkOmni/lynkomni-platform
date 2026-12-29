@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr",
  "native": "Српски",
- "source_sha256": "b0939710135e2dbac8a24d75b350d70e571f71386e8905b81c1d32be0d8c227d",
+ "source_sha256": "d44ac8e7f980618782f37b9155401aeb3969bd4f40fb15e1460c02da8443f593",
  "texts": {
   "em_if_not_you": "Ако то нисте били ви, реагујте одмах.",
   "em_if_you": "Ако сте то били ви, не треба ништа да радите.",
@@ -125,6 +125,7 @@
   "em_health_share_ending": "Приступ који сте дали ускоро се завршава",
   "em_health_survey": "Каква је била ваша посета?",
   "em_plan_payment_failed": "Плаћање вашег пакета није прошло",
-  "em_plan_now_free": "Ваш пакет је сада Free"
+  "em_plan_now_free": "Ваш пакет је сада Free",
+  "em_ads_report_ready": "Резултати ваших огласа су спремни"
  }
 }

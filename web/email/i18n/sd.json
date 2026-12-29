@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "b0939710135e2dbac8a24d75b350d70e571f71386e8905b81c1d32be0d8c227d",
+ "source_sha256": "d44ac8e7f980618782f37b9155401aeb3969bd4f40fb15e1460c02da8443f593",
  "texts": {
   "em_if_not_you": "جيڪڏهن اهو توهان نه هئا ته هاڻي قدم کڻو.",
   "em_if_you": "جيڪڏهن اهو توهان هئا ته ڪجهه ڪرڻ جي ضرورت ناهي.",
@@ -125,6 +125,7 @@
   "em_health_share_ending": "توهان جي ڏنل رسائي جلد ختم ٿيندي",
   "em_health_survey": "توهان جي وزٽ ڪيئن رهي؟",
   "em_plan_payment_failed": "توهان جي پلان جي ادائيگي مڪمل نه ٿي",
-  "em_plan_now_free": "توهان جو پلان هاڻي Free آهي"
+  "em_plan_now_free": "توهان جو پلان هاڻي Free آهي",
+  "em_ads_report_ready": "توهان جي اشتهارن جا نتيجا تيار آهن"
  }
 }

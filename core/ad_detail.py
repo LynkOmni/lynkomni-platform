@@ -4,14 +4,20 @@ Whole US cents; nothing is worked out in a platform's place."""
 import re
 
 from core import ad_choices as CH
+from core.ad_areas import listed
 from core.ad_insight import COSTS
+from core.ad_lead import private
 from core.ad_results import FEW, each
 
 P, X = CH.REPORT["platforms"], CH.M["profit"]
+AREAS = {a["id"] for a in listed()}
 _AGE = re.compile(r"\d{2}(-\d{2}|\+)")
 
 
 def known(kind, key):
+    if kind == "country": return bool(re.fullmatch("[A-Z]{2}", key))
+    if kind == "shown": area, _, spot = key.partition("/"); return area in AREAS and (not spot or spot in CH.REPORT["spots"])
+    if kind in ("town", "search"): return bool(key.strip()) and len(key) <= CH.REPORT["letters"] and not (kind == "search" and private(key))      # nobody's number or address is shown because somebody typed it in a search
     return key in CH.REPORT["genders"] if kind == "gender" else key in CH.R["people"]["devices"] if kind == "device" else key in map(str, range(24)) if kind == "hour" else bool(_AGE.fullmatch(key))
 
 

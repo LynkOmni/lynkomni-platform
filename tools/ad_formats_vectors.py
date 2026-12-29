@@ -440,7 +440,7 @@ def where_cases():
 
 
 def detail_cases():
-    r, out = random.Random(222), {k: [] for k in ("parts", "video", "judged", "days", "counted", "margin", "aim", "moves")}; keys = {"age": ["18-24", "25-34", "65+", "x"], "gender": ["women", "men", "unknown", "y"], "device": ["phone", "tv", "z"], "hour": ["0", "9", "10", "23", "24"]}
+    r, out = random.Random(222), {k: [] for k in ("parts", "video", "judged", "days", "counted", "margin", "aim", "moves")}; keys = {"age": ["18-24", "25-34", "65+", "x"], "gender": ["women", "men", "unknown", "y"], "device": ["phone", "tv", "z"], "hour": ["0", "9", "10", "23", "24"], "country": ["RW", "DE", "rw", "XYZ"], "town": ["Huye", "Kofare", "", "x" * 101], "shown": ["meta:instagram", "meta:facebook/feed", "meta:facebook/moon", "moon", "tiktok"], "search": ["fresh bread", "call 0788 123 456", "a@b.example", "ዳቦ"]}
     for k, ks in keys.items():
         for _ in range(12): rows = {x: [r.randrange(9_000), r.choice([None, 0, 2, 5, 40, 80])] for x in r.sample(ks, r.randrange(1, len(ks) + 1))}; a = [k, rows, r.randrange(30_000), r.choice([0, 30, 150])]; out["parts"].append([a, D.parts(*a)])
     for _ in range(20): v = sorted((r.randrange(900) for _ in range(5)), reverse=r.random() < 0.8); out["video"].append([v, D.video(v)]); a = [r.choice(["meta", "google", "tiktok"]), {x: r.randrange(5) for x in r.sample(["fit", "pull", "page"], r.randrange(4))}, r.choice([None, 499, 500])]; out["judged"].append([a, D.judged(*a)])
@@ -542,6 +542,29 @@ def lead_cases():
     return out
 
 
+def change_cases():
+    from core import ad_change as G
+    r = random.Random(292); out = {k: [] for k in ("swap", "many", "wrong", "last", "busy", "figure", "figures", "looks", "mail")}
+    for a, b in (("bread", "cake"), ("Bread", ""), ("", "x"), ("a.b", "c"), ("Fresh ", "New  "), ("ዳቦ", "ኬክ")):
+        w = {"text": ["Fresh bread, fresh bread", "Fresh cake, fresh cake", "a.b  axb"], "headline": ["Bread", "ዳቦ today"]}; out["swap"].append([[w, a, b], G.swap_all(w, a, b)])
+    for way in ("set", "add", "less", "up", "down"):
+        for _ in range(12): rows = {f"c{n}": [n_ := r.randrange(100, 60_000), r.randrange(n_)] for n in range(3)}; n = r.choice([1, 10, 33, 90, 5_000, 20_000]) if way in ("set", "add", "less") else r.choice([1, 10, 33, 90]); out["many"].append([[rows, way, n], G.many(rows, way, n)])
+        for n in (0, 1, 90, 91, 500, 501, 2.5): out["wrong"].append([[way, n], G.amount_wrong(way, n)])
+    for _ in range(60): a = [r.randrange(95, 103), r.randrange(103, 108), r.choice([99, 100, 104, 105, 110, 460, 461, 470]), 100, r.random() < .3]; out["last"].append([a, G.last_wrong(*a)])
+    for x in (100, 104, 107, 120): b = [[101, 103, 2], [105, 109, 3]]; out["busy"].append([[b, x], G.busy_cut(b, x)])
+    for _ in range(60): k = r.choice(G.R["figures"]); a = [k, r.randrange(50_000), r.randrange(60), r.choice([None, 0, 3, r.randrange(90_000)]), r.choice([None, 0, r.randrange(900)])]; out["figure"].append([a, G.figure(*a)])
+    for v in ([], ["seen", "seen", "moon", "spent"], ["rate"]): out["figures"].append([v, G.figures(v)])
+    for _ in range(30):
+        runs = []
+        for n in range(3):
+            so = {k: [0, 0] for k in r.sample(["meta", "meta.2", "tiktok", "lynkomni"], 2)}; days = {}
+            for d in range(100, 106): so = {k: [None if k == "tiktok" and n == 1 else x + r.randrange(4 if k == "lynkomni" else 900) for x in v] for k, v in so.items()} if n != 1 or "tiktok" not in so or d == 100 else so; days[str(d)] = so
+            runs.append({"id": f"c{n}", "days": days})
+        a = [runs, r.choice(["platform", "campaign"]), r.randrange(98, 104), 105]; out["looks"].append([a, G.looks(*a)])
+    for a in (["week", ["a"], ["a", "b"]], ["day", [], ["a"]], ["month", ["z"] * 11, ["a"]]): out["mail"].append([a, G.mail_wrong(*a)])
+    return out
+
+
 def files():
     d = lambda x: json.dumps(x, ensure_ascii=False, separators=(",", ":")) + "\n"  # noqa: E731
     keep = {k: v for k, v in F.R.items() if k not in ("agreed", "rule", "offline", "alone", "never")}; keep["avoid"] = {k: v for k, v in keep["avoid"].items() if k != "rule"}
@@ -549,6 +572,7 @@ def files():
     return {"ts/src/adformats.generated.ts": "/** Made by tools/ad_formats_vectors.py from catalog/ad-formats.v1.json; never edit by hand. */\nexport const AD_FORMATS = " + d(keep)[:-1] + " as const;\n",
             "ts/src/admore.generated.ts": "/** Made by tools/ad_formats_vectors.py from catalog/ad-more.v1.json; never edit by hand. */\nexport const AD_MORE = " + d({k: v for k, v in json.load(open(os.path.join(ROOT, "catalog/ad-more.v1.json"), encoding="utf-8")).items() if k not in ("agreed", "rule")})[:-1] + " as const;\n", "contract/vectors/ad-more.v1.json": d(more_cases()),
             "ts/src/adrest.generated.ts": "/** Made by tools/ad_formats_vectors.py from catalog/ad-rest.v1.json; never edit by hand. */\nexport const AD_REST = " + d({**{k: v for k, v in json.load(open(os.path.join(ROOT, "catalog/ad-rest.v1.json"), encoding="utf-8")).items() if k in ("without", "rights", "languages", "keys")}, "look_hours": json.load(open(os.path.join(ROOT, "catalog/ad-sales.v1.json"), encoding="utf-8"))["look"]["hours"]})[:-1] + " as const;\n", "contract/vectors/ad-rest.v1.json": d(rest_cases()),
+            "contract/vectors/ad-change.v1.json": d(change_cases()), "ts/src/adchange.generated.ts": "/** Made by tools/ad_formats_vectors.py from catalog/ad-change.v1.json; never edit by hand. */\nexport const AD_CHANGE = " + d({k: v for k, v in json.load(open(os.path.join(ROOT, "catalog/ad-change.v1.json"), encoding="utf-8")).items() if k not in ("agreed", "rule", "sources", "day")})[:-1] + " as const;\n",
             "ts/src/adlead.generated.ts": "/** Made by tools/ad_formats_vectors.py from catalog/ad-lead.v1.json; never edit by hand. */\nexport const AD_LEAD = " + d({k: v for k, v in json.load(open(os.path.join(ROOT, "catalog/ad-lead.v1.json"), encoding="utf-8")).items() if k not in ("agreed", "rule", "sources", "day")})[:-1] + " as const;\n", "contract/vectors/ad-lead.v1.json": d(lead_cases()),
             "ts/src/adlayouts.generated.ts": "/** Made by tools/ad_formats_vectors.py from catalog/ad-layouts.v1.json; never edit by hand. */\nexport const AD_LAYOUTS = " + d({k: v for k, v in json.load(open(os.path.join(ROOT, "catalog/ad-layouts.v1.json"), encoding="utf-8")).items() if k not in ("agreed", "rule")})[:-1] + " as const;\n",
             "contract/vectors/ad-formats.v1.json": d(formats()), "ts/src/adchoices.generated.ts": "/** Made by tools/ad_formats_vectors.py from catalog/ad-choices.v1.json; never edit by hand. */\nexport const AD_CHOICES = " + d({k: CH.R[k] for k in ("stale", "base", "choices", "sources", "platforms", "people", "money", "learning", "fair", "report", "beside")})[:-1] + " as const;\n", "ts/src/adtowns.generated.ts": "/** Made by tools/ad_formats_vectors.py from LynkMap's own towns; never edit by hand. [country, latitude, longitude (thousandths of a degree), names] */\nexport const AD_TOWNS: string = " + json.dumps(json.dumps(towns(), ensure_ascii=False, separators=(",", ":")), ensure_ascii=False) + ";\n", "contract/vectors/ad-choices.v1.json": d(choice_cases()), "ts/src/adbetter.generated.ts": "/** Made by tools/ad_formats_vectors.py from catalog/ad-better.v1.json; never edit by hand. */\nexport const AD_BETTER = " + d({k: Z.R[k] for k in ("areas", "tired", "worked", "cancel", "look", "starts")})[:-1] + " as const;\n", "contract/vectors/ad-better.v1.json": d(better_cases()), "contract/vectors/ad-detail.v1.json": d(detail_cases()), "ts/src/adextras.generated.ts": "/** Made by tools/ad_formats_vectors.py from catalog/ad-extras.v1.json; never edit by hand. */\nexport const AD_EXTRAS = " + d({k: XT.R[k] for k in ("name", "extras")})[:-1] + " as const;\n", "contract/vectors/ad-shopsum.v1.json": d(shopsum_cases()), "contract/vectors/ad-facts.v1.json": d(fact_cases()), "contract/vectors/ad-extras.v1.json": d(extra_cases()), "contract/vectors/ad-where.v1.json": d(where_cases()), "contract/vectors/ad-knees.v1.json": d(knee_cases()), "contract/vectors/ad-ready.v1.json": d(ready_cases()), "contract/vectors/ad-cut.v1.json": d(cut_out()), "contract/vectors/ad-phone.v1.json": d(phone()), "contract/vectors/ad-letters.v1.json": d(letters()), "contract/vectors/ad-credit.v1.json": d(credits()), "contract/vectors/ad-mix.v1.json": d(mixes()), "contract/vectors/ad-areas.v1.json": d(areas()), "contract/vectors/ad-lent.v1.json": d(lent()), "contract/vectors/ad-campaign.v1.json": d(campaigns()), "contract/vectors/ad-results.v1.json": d(results()), "contract/vectors/ad-learn.v1.json": d(learn()), "contract/vectors/ad-plan.v1.json": d(plans()), "contract/vectors/ad-world.v1.json": d(world()), "contract/vectors/ad-share.v1.json": d(shared()), "contract/vectors/ad-lift.v1.json": d(lifts()), "contract/vectors/ad-inbox.v1.json": d(talks()), "contract/vectors/ad-control.v1.json": d(control()), "contract/vectors/ad-manage.v1.json": d(manage()), "contract/vectors/ad-insight.v1.json": d(insight()), "contract/vectors/ad-reach.v1.json": d({"runs": [reach(s) for s in range(14)], "truth": truths(), "abroad": [[c, x, Q.abroad(c, x)] for c in (1, 999, 1_000_000_01) for x in ([1, 1], [1451, 100], [92, 100], [7, 3])]})}

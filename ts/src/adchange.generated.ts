@@ -1,0 +1,2 @@
+/** Made by tools/ad_formats_vectors.py from catalog/ad-change.v1.json; never edit by hand. */
+export const AD_CHANGE = {"version":1,"swap":{"letters":80},"many":{"ways":["set","add","less","up","down"],"up_most":500,"down_most":90},"figures":["spent","results","each","seen","clicks","rate","thousand"],"start":["spent","results","each"],"mail":{"every":["week","month"],"people":10},"preview":{"days":7},"test":["words","who","photo","page","places","hours","bid"],"stretches":4} as const;

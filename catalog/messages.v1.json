@@ -2328,6 +2328,27 @@
    "note": "LynkJobs: somebody asks this person for a reference, or a reference was answered; never what anybody wrote"
   },
   {
+   "id": "ads_report_ready",
+   "area": "office",
+   "trigger": "schedule:daily",
+   "audience": "person",
+   "basis": "transaction",
+   "priority": "low",
+   "channels": [
+    "bell",
+    "email"
+   ],
+   "sender": "notifications@notify.lynkomni.com",
+   "group": "none",
+   "can_turn_off": true,
+   "lock_screen": "neutral",
+   "actions": [
+    "see_results"
+   ],
+   "build_section": 12,
+   "note": "LynkAds: every week or month a link to the results for people of the team whom the owner or a manager chose; never a figure, never sent when no ad ran"
+  },
+  {
    "id": "job_kept",
    "area": "jobs",
    "trigger": "KeptPersonAsked",
