@@ -19,16 +19,16 @@ export type WsScore = (typeof CARS.shop.scores)[number];
 export type WsSort = (typeof CARS.shop.sorts)[number];
 export interface WsCar { cls: number; kind: CrKind; size: WsSize; model: string; seats: number; doors: number; bags: number; gear: WsGear | null; fuel: WsFuel | null; air: boolean; range_km: number | null; pic: string }
 /** A price for the whole rental or for each day, with the most it can become. */
-export interface WsExtra { kind: WsExtraKind; price: number; per: "day" | "stay"; cap: number; most: number }
+export interface WsExtra { kind: WsExtraKind; /** The business's own word for a thing that is not on LynkBooking's list. */ name?: string; price: number; per: "day" | "stay"; cap: number; most: number }
 export interface WsSaid { t: number; score: number; good: string; bad: string; lang: string; reply: string }
 export interface WsShop {
-  id: string; name: string; C: LiveCars; W: CarCare; cars: WsCar[]; where: Map<string, { town: string; place: WsPlace; at: readonly [number, number]; metres: number }>; score: { n: number; tenths: number; parts: Readonly<Record<WsScore, number>> } | null; said: WsSaid[]; extras: readonly WsExtra[]; /** The price of a day for each cover; null: the company does not sell it. */ protect: Record<WsProtect, number | null>;
+  id: string; name: string; /** Its public name, when it has one. */ handle?: string; C: LiveCars; W: CarCare; cars: WsCar[]; where: Map<string, { town: string; place: WsPlace; /** Null, and below 0: not told. */ at: readonly [number, number] | null; metres: number }>; score: { n: number; tenths: number; parts: Readonly<Record<WsScore, number>> } | null; said: WsSaid[]; extras: readonly WsExtra[]; /** The price of a day for each cover; null: the company does not sell it. */ protect: Record<WsProtect, number | null>;
   /** The deposit that is left with the full cover. */ low_deposit: number; there: boolean; later: boolean; asks: readonly { q: string; a: string }[]; /** The key without a desk, for who checked in before. */ quick: boolean;
 }
 export interface WsAsk { kind: CrKind; where: string; back: string; day: string; hour: number; until: string; end: number; age: number; more: number }
 export interface WsFilter { sizes: readonly WsSize[]; gear: WsGear | ""; fuel: WsFuel | ""; seats: number; place: WsPlace | ""; shop: string; most: number; deposit: number; score: number; free: boolean; unlimited: boolean; there: boolean; air: boolean }
 export interface WsRow { shop: WsShop; car: WsCar; out: string; back: string; quote: CrQuote; day: number }
-export interface WsRide { shop: string; car: WsCar; rental: string; ask: WsAsk; protect: WsProtect; out: string; back: string; ready: string; stated: boolean; /** The flight the driver comes with: a late one keeps the car. */ flight: string }
+export interface WsRide { shop: string; car: WsCar; rental: string; ask: WsAsk; protect: WsProtect; out: string; back: string; ready: string; stated: boolean; /** The flight the driver comes with: a late one keeps the car. */ flight: string; /** Where it is brought to or fetched from. */ spot: string }
 const wsNo = (why: string): SoRes => ({ ok: false, why }), wsWhole = (n: number, least = 1): boolean => Number.isSafeInteger(n) && n >= least;
 
 export class LiveWheels {
@@ -75,10 +75,10 @@ export class LiveWheels {
   due(r: WsRow, a: WsAsk): number | null { const t = this.ask(r.shop, r.car, r.out, r.back, a).from - r.quote.rules.cancel_free_h * 3600 - CARS.shop.later_before_s; return r.shop.later && t > this.now() ? t : null; }
 
   // ---- an order
-  start(r: WsRow, a: WsAsk, payer: string, x: { how: SoHow; protect: WsProtect; extras?: readonly { kind: WsExtraKind; n: number }[]; cover?: SoOrder["cover"]; off?: SoOrder["off"]; flight?: string }): SoRes {
+  start(r: WsRow, a: WsAsk, payer: string, x: { how: SoHow; protect: WsProtect; extras?: readonly { kind: WsExtraKind; n: number }[]; cover?: SoOrder["cover"]; off?: SoOrder["off"]; flight?: string; spot?: string }): SoRes {
     const s = r.shop, p = this.price(r, { extras: x.extras ?? [], protect: x.protect, cover: x.cover ?? null, off: x.off ?? null }), due = x.how === "later" ? this.due(r, a) : null; if (!p) return wsNo("extras"); if (x.how === "there" && !s.there) return wsNo("pay_first"); if (x.how === "later" && !due) return wsNo("too_near"); if (a.more > (x.extras?.find((e) => e.kind === "more_driver")?.n ?? 0)) return wsNo("extras");
     const q = this.ask(s, r.car, r.out, r.back, a), h = s.C.book(q, { customer: payer, key: `w-${payer}-${this.now()}-${++this.n}` }); if (!h.ok) return wsNo(h.why!); const k = s.C.rentals.get(h.id!)!, o = this.O.start({ svc: "car", shop: s.id, refs: [k.id], payer, at: q.from, until: k.until, base: p.base, extras: p.extras, cover: x.cover ?? null, off: x.off ?? null, how: x.how, due }); if (!o.ok) { s.C.cancel(k.id, payer); return o; }
-    this.rides.set(o.id!, { shop: s.id, car: r.car, rental: k.id, ask: { ...a }, protect: x.protect, out: r.out, back: r.back, ready: "", stated: false, flight: x.flight ?? "" }); if (x.flight) k.keep = "flight"; return o;
+    this.rides.set(o.id!, { shop: s.id, car: r.car, rental: k.id, ask: { ...a }, protect: x.protect, out: r.out, back: r.back, ready: "", stated: false, flight: x.flight ?? "", spot: x.spot ?? "" }); if (x.flight) k.keep = "flight"; return o;
   }
   /** Everything is paid: so is the company's own bill of the rental itself. */
   settle(id: string): void { const o = this.O.get(id); if (!o || o.state !== "booked" || this.O.open(o)) return; const { s, r } = this.of(o), n = r ? r.quote.total - s.C.paidIn(r) : 0; if (r && n > 0) s.C.paid(r.id, n, `order-${id}-${r.paid.length}`); }
