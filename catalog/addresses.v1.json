@@ -1107,11 +1107,7 @@
     "shop.lynkomni.com/{username}/chat",
     "shop.lynkomni.com/{username}/booking"
    ]
-  },
-  "retired_prefixes": [
-   "/external",
-   "/ext"
-  ]
+  }
  },
  "outside_links": {
   "agreed": "owner, 8 December 2026 (EXTERNAL LINKS)",

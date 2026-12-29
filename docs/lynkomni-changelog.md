@@ -2,6 +2,11 @@
 
 What changed in each version, in plain words, newest first. Version numbers: `0.MINOR.PATCH` until the first pilot (a new feature raises MINOR, a fix raises PATCH). Each version has a Git tag `v<number>`.
 
+## v0.461.4 (2026-12-29)
+Only /e.
+- The old address starts /external and /ext are taken out completely. They open nothing and lead nowhere; every service on its own opens only under /e.
+- Tests refuse them in the address map, in the code and in every built page. The two words stay reserved, so nobody can take them as a username.
+
 ## v0.461.3 (2026-12-29)
 LynkOmni's own mail engine and the new sending address, joined with this train.
 - The mail engine with its screens stands in its own folder (mail/) with its own checks. It is not switched on: no mail server, domain or price is live before the owner says so.
