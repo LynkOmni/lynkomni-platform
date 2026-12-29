@@ -37,9 +37,10 @@ export function ddSample(goods: readonly DdGoods[], currency: string, now: numbe
 
 export class DeskDemo {
   readonly desk: MarketDesk; private tries: number = MARKET.orders.code.most_tries; private n = 0;
-  constructor(goods: readonly DdGoods[], currency: string, now: number, said: string, private readonly redraw: () => void) { this.desk = new MarketDesk(ddSample(goods, currency, now, said)); }
-  get waiting(): number { return MarketDesk.waiting(this.desk.d, Math.floor(Date.now() / 1000)); }
-  html(o: DdLook): string { return this.desk.html(ddLook(o)); }
+  constructor(goods: readonly DdGoods[], currency: string, private now: number, said: string, private readonly redraw: () => void) { this.desk = new MarketDesk(ddSample(goods, currency, now, said)); }
+  get waiting(): number { return MarketDesk.waiting(this.desk.d, this.now); }
+  /** What waits is counted by the page's own clock. */
+  html(o: DdLook): string { const l = ddLook(o); this.now = l.now; return this.desk.html(l); }
   input(field: string, value: string): void { this.desk.input(field, value); }
   act(act: string, look: DdLook): void { const o = ddLook(look), a = this.desk.act(act, o); if (a) this.answer(a, o); }
   /** Money owed back for part of an order: cash goes by hand, anything else through the payment partner. */
