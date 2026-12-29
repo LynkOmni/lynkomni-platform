@@ -5002,10 +5002,9 @@
     {
      "id": "intercepts",
      "leader": "Website and app intercepts, SMS distribution",
-     "lynkomni": "Not built here; LynkSurvey's own ways (kiosk, POS, basic phone, LynkChat) exist; programme invitations by message come with the message register",
-     "built": false,
-     "where": "LynkSurvey home section",
-     "build_in": "7"
+     "lynkomni": "A quiet card on the business's own website at the moment it chooses, in every language, that sends nothing and counts nobody; in the apps and by LynkChat or email the survey_invite message with its rest days. Text messages wait for the licensed text partner",
+     "built": true,
+     "where": "sdk/survey-invite (lynkomni.com/developers/survey), ts/src/surveydesk.ts preview website; tests/own_survey_invite.py"
     },
     {
      "id": "benchmarks",

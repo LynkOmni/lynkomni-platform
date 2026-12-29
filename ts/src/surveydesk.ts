@@ -143,7 +143,7 @@ export class SurveyDesk {
   wrote = false;
   marginPick: (typeof SV_MARGINS)[number] = 5;
   population = "";
-  preview: "smartphone" | "basic_phone" | "kiosk" | "pos" | "voice" = "smartphone";
+  preview: "smartphone" | "website" | "basic_phone" | "kiosk" | "pos" | "voice" = "smartphone";
   filterWay = "";
   compareBy: "group" | "place" | "way" = "group";
   refused = "";
@@ -398,7 +398,7 @@ export class SurveyDesk {
       case "after": this.draft.after = this.draft.after === v ? null : v; break;
       case "repeat": if (this.plan.repeating) this.draft.repeatDays = this.draft.repeatDays ? null : 30; break;
       case "margin": { const n = Number(v); if ((SV_MARGINS as readonly number[]).includes(n)) this.marginPick = n as (typeof SV_MARGINS)[number]; break; }
-      case "preview": if (["smartphone", "basic_phone", "kiosk", "pos", "voice"].includes(v)) this.preview = v as SurveyDesk["preview"]; break;
+      case "preview": if (["smartphone", "website", "basic_phone", "kiosk", "pos", "voice"].includes(v)) this.preview = v as SurveyDesk["preview"]; break;
       case "save": this.save(); break;
       case "approval": if (this.plan.approval) this.approvalOn = !this.approvalOn; break;
       case "submit": this.submit(v); break;
@@ -461,7 +461,7 @@ export class SurveyDesk {
 
 // ---- drawing ----------------------------------------------------------------------------------------------------------------
 /** What a survey screen needs beyond the shared look: the organisation's name, and "Powered by LynkOmni" where the plan asks for it. */
-export interface SvLook extends AtLook { place: string; powered: string; country?: string }   // country: the page's own country code, the example in the panel's country field
+export interface SvLook extends AtLook { place: string; powered: string; country?: string; /** the business's handle and the survey's public number, for its own website */ at?: string }   // country: the page's own country code, the example in the panel's country field
 const svOn = (on: boolean): string => `aria-pressed="${on}"`;
 const svOff = (off: boolean): string => (off ? "disabled" : "");
 const svTag = (text: string, kind = ""): string => `<span class="tag ${kind}">${esc(text)}</span>`;
@@ -525,7 +525,7 @@ export function svBuilderView(d: SurveyDesk, L: SvLook): string {
   const after = `<div class="ph-row">${(["lynkpos", "lynkqueue", "lynkchat", "lynkattend"] as const).map((s) => { const ok = p.automatic.includes("all") || p.automatic.includes(s);
     return `<button type="button" class="ghost small" data-act="sv:after:${s}" ${svOn(dr.after === s)} ${svOff(!ok)}>${esc(t(`ppl_sv_after_${s}`))}</button>`; }).join("")}</div><p class="sub">${esc(t("ppl_sv_after_help"))}</p>
     <button type="button" class="ph-toggle" data-act="sv:repeat" ${svOn(!!dr.repeatDays)} ${svOff(!p.repeating)}><span>${esc(t("ppl_sv_repeat"))}</span><strong>${esc(t(dr.repeatDays ? "ppl_on" : "ppl_off"))}</strong></button>`;
-  const prev = `<div class="ph-row">${(["smartphone", "basic_phone", "kiosk", "pos", "voice"] as const).map((w) => `<button type="button" class="ghost small" data-act="sv:preview:${w}" ${svOn(d.preview === w)}>${esc(w === "kiosk" ? "LynkKiosk" : w === "pos" ? "LynkPOS" : svWayName(w, t))}</button>`).join("")}</div>
+  const prev = `<div class="ph-row">${(["smartphone", "website", "basic_phone", "kiosk", "pos", "voice"] as const).map((w) => `<button type="button" class="ghost small" data-act="sv:preview:${w}" ${svOn(d.preview === w)}>${esc(w === "kiosk" ? "LynkKiosk" : w === "pos" ? "LynkPOS" : svWayName(w, t))}</button>`).join("")}</div>
     <div class="sv-preview" data-item="sv_preview">${svPreview(d, L)}</div>`;
   const saved = d.surveys.find((s) => s.id === dr.id);
   const actions = `<div class="ph-row"><button type="button" class="primary" data-act="sv:save" ${off}>${esc(t("ppl_sv_save"))}</button>${saved ? `
@@ -548,6 +548,10 @@ export function svBuilderView(d: SurveyDesk, L: SvLook): string {
 export function svPreview(d: SurveyDesk, L: SvLook): string {
   const t = L.t, first = d.draft.questions[0]; if (!first) return "";
   if (d.preview === "basic_phone" || d.preview === "voice") return `<pre class="bussd">1/${d.draft.questions.length}. ${esc(d.qText(first, t))}\n${esc(first.type === "score" ? t("ppl_sv_prev_score") : first.type === "yes_no" ? t("ppl_sv_prev_yes_no") : t("ppl_sv_prev_rate"))}</pre>${d.preview === "voice" ? `<p class="sub">${esc(t("ppl_sv_voice_note"))}</p>` : ""}`;
+  if (d.preview === "website") {   // the quiet card on the business's own website (sdk/survey-invite) and the lines to put there
+    const n = d.draft.questions.length, m = Math.max(1, Math.round(n / 4)), org = L.place, code = `<lynk-survey at="${L.at ?? "corner.shop/LOSRV-7K2M-9P4X-Q1A8"}" name="${org.replace(/["<>&]/g, "")}" questions="${n}" minutes="${m}" when="seconds:30"></lynk-survey>\n<script src="https://lynkomni.com/developers/survey/lynk-survey.en.js" defer><\/script>`;
+    return `<p><strong>${esc(t("ppl_sv_consent_line", { org, n, m }))}</strong></p><p class="sub">${esc(t("ppl_sv_why_asked"))}</p><pre class="bussd" dir="ltr" data-names="off">${esc(code)}</pre>`;
+  }
   return `<div class="sv-q-show">${svAsk(first, null, "p", t, (x) => d.qText(x, t))}</div>`;
 }
 /** One question on a screen, by its type: the rating dials, the 0 to 10 score, yes or no, choices or a written answer. */
