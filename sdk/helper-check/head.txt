@@ -1,0 +1,14 @@
+// A software helper's proof: for whom it acts, what it may do, its limits and its end. This tool works on your own computer and never goes online.
+//
+//   For the side that is asked by a helper:
+//   node helper-check.mjs nonce                                        a fresh number to give to the helper
+//   node helper-check.mjs check shown.txt keys.json --nonce N --to your.username --act order [--minor 40000 --currency XAF]
+//
+//   For the maker of a helper:
+//   node helper-check.mjs key helper.key.json                          makes the helper's key, once; the public half goes to its owner
+//   node helper-check.mjs show helper.key.json proof.txt --nonce N --to their.username --act order [--minor 40000 --currency XAF]
+//
+// keys.json is a list of LynkOmni's public keys. It needs Node.js 20 or newer and nothing else. It ends with 0 when the helper acts for its owner,
+// 1 when it does not, 3 when only LynkOmni can still say whether it was stopped, and 2 when something could not be done.
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
+

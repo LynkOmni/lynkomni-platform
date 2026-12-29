@@ -5521,8 +5521,8 @@
     {
      "id": "agents",
      "leader": "Know Your Agent: checks for software helpers",
-     "lynkomni": "Not yet: a helper's proof of who it acts for, its limits and its end",
-     "built": false,
+     "lynkomni": "A helper shows a proof signed by LynkOmni and tied to its own key: for whom it acts, what it may do, its limit and its end; anyone checks it, also with no internet and with a free one-file tool; the owner stops it in one tap and sees every use",
+     "built": true,
      "build_in": "11"
     },
     {

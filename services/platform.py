@@ -161,6 +161,8 @@ class Platform(_Base):
         s.check_yes = CheckYes(s)                             # LynkCheck's yes or no questions
         from services.check_automations import register as register_check_7
         s.check_watch = CheckWatch(s)                         # LynkCheck's re-checks, registry changes, updates told once and software helpers
+        from services.helper_proofs import HelperProofs
+        s.helper_proofs = HelperProofs(s)                     # LynkCheck: software helpers show for whom they act (build section 11)
         register_check_7(s.flow, s)                           # LynkCheck's automations (blueprint 117.11)
         s.checks = Checks(s)                                  # LynkCheck's one check engine in the cloud (CHECK UPDATE, blueprint 117; the catch-up of v0.275.0)
         s.panel = EmulatorPanel(s.cloud, s, s.notifier)                                 # the Emulator Panel (build section 3A)
@@ -222,6 +224,7 @@ class Platform(_Base):
         from services.seller_bill import SellerBill
         s.seller_bill = SellerBill(s)                          # a seller's one monthly LynkOmni bill, for every source (LL, SAVER)
         s.flow.on_tick.append(lambda kind, subjects, now: (s.seller_bill.tick(now), [])[1])
+        s.flow.on_tick.append(lambda kind, subjects, now: (s.helper_proofs.tick(now), [])[1])
         from services.layout_money import LayoutMoney
         s.layout_money = LayoutMoney(s)                        # what a sale that began from a layout brings LynkOmni (LL); a source, never a second amount
         from services.layout_books import LayoutBooks

@@ -1555,7 +1555,8 @@
     "ck_owners",
     "ck_links",
     "ck_figures",
-    "ck_trust"
+    "ck_trust",
+    "ck_helpers"
    ],
    "path": "/check"
   },
