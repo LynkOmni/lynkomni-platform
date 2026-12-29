@@ -118,3 +118,10 @@ test("tone, learning, looking back only when switched on, and an answer as a doc
   v.act("rn:new"); await v.send("the rent in Huye once more"); assert.doesNotMatch(seen[1]!.messages.at(-1)!.content, /what about the rent/); v.act("rn:tone:warm"); v.act("rn:lookback"); v.act("rn:new"); v.act("rn:study"); assert.match(v.html(), /step by step/);
   await v.send("tell me the rent in Huye"); assert.match(seen[2]!.system, /warmly.*wants to learn/); assert.match(seen[2]!.messages.at(-1)!.content, /\(what about the rent of the Huye shop\)/);
 });
+test("a photo with no reader here says so and offers a sample; a helper joins a running chat; one answer shorter or longer", async () => {
+  const { rxSample } = await import("../src/rianpicture.js"), seen: string[] = [], model: RnModel = async function* (p) { if (rxmIsLook(p)) { yield '{"kind":"none"}'; return; } seen.push(p.system); yield "Fine words."; };
+  const { v } = make("", { models: { flex: model, volt: model }, samplePhoto: rxSample, pickFile: (got) => got("Bill.jpg", { ok: false, why: "none" }) }); v.act("rn:file"); assert.match(v.html(), /None is connected here[^]*rn:phototry/); v.act("rn:phototry"); assert.match(v.html(), /rn-photo[^]*<mark>1047<\/mark>/);
+  v.input("rn:ph:1.1", "1047"); v.act("rn:photouse"); assert.match(v.html(), /Sample\.jpg/); assert.match(v.chat.files[0]!.passages.join(), /No 1047/);
+  v.act("rn:hp:"); v.input("rn:pjname", "Bills"); v.input("rn:pjhow", "Answer about bills"); v.act("rn:pjsave"); v.act("rn:new"); await v.send("tell me a story"); v.act("rn:ask:more"); v.act("rn:ask:mate"); v.act("rn:with:helper-1"); v.act("rn:len:full"); await new Promise((r) => setTimeout(r, 20));
+  assert.doesNotMatch(seen[0]!, /bills|in detail/); assert.match(seen[1]!, /in detail.*Answer about bills/); v.act("rn:with:helper-1"); assert.equal(v.chat.helper, undefined);
+});

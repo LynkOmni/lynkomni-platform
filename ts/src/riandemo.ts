@@ -14,6 +14,7 @@ import { rfRead } from "./riandocs.js";
 import { rqPassages, rqTell, rqWaits } from "./rianrecords.js";
 import type { RfResult } from "./riandocs.js";
 import type { RkRecords } from "./riantaskview.js";
+import { rxIs, rxRead, rxSample } from "./rianpicture.js";
 import { deliverOutput } from "./outputs.js";
 import { esc } from "./shell.js";
 import type { Icon, T } from "./shell.js";
@@ -73,7 +74,7 @@ export class RianDemo {
       get trade() { return c.trade?.() ?? "shop"; }, canRead: c.canRead ?? ["invoices", "stock", "sales", "costs", "customers", "message", "bookings", "rents", "school"], pack: c.ready().map((e) => ({ id: e.id, qs: [e.q, ...(e.also ?? [])], a: e.a, source: e.source })), business: () => c.answers?.() ?? [], own: [], stores: this.stores, meter: this.meter, rules: this.rules,
       now: () => ({ online: c.online(), off: [], flex: [lang], volt: [lang], own: {}, server: ["volt", "crux"], ceiling: { limit: null, used: 0 } }),
       models: { flex: this.say, volt: this.say, crux: async (p) => { await roWait(2 * RO_WAIT); return this.work(p.kind); } },
-      records: (q, before) => (c.currency ? rqPassages(q, this.records(), { t: c.t, money: (n, cur) => roPlain(n, cur, c.locale?.() ?? lang), count: (n) => host.number(String(n)), day: (d) => roDay(d, c.dayText(d)), today: c.day, canRead: host.canRead, role }, before) : []), save: (name, text) => { const a = document.createElement("a"), u = URL.createObjectURL(new Blob([text], { type: "text/plain" })); a.href = u; a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(u), 1000); }, output: (doc, kind) => deliverOutput(doc, kind), offer: () => ({}), onDraft: () => undefined, flags: () => [], copy: (text) => { void navigator.clipboard?.writeText(text).catch(() => undefined); }, pickFile: (got) => roFile(got),
+      records: (q, before) => (c.currency ? rqPassages(q, this.records(), { t: c.t, money: (n, cur) => roPlain(n, cur, c.locale?.() ?? lang), count: (n) => host.number(String(n)), day: (d) => roDay(d, c.dayText(d)), today: c.day, canRead: host.canRead, role }, before) : []), save: (name, text) => { const a = document.createElement("a"), u = URL.createObjectURL(new Blob([text], { type: "text/plain" })); a.href = u; a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(u), 1000); }, samplePhoto: rxSample, output: (doc, kind) => deliverOutput(doc, kind), offer: () => ({}), onDraft: () => undefined, flags: () => [], copy: (text) => { void navigator.clipboard?.writeText(text).catch(() => undefined); }, pickFile: (got) => roFile(got),
       person: () => c.run("support:chat"), help: () => c.run("support:chat"), cruxPlace: () => "lynkomni_server",
       ...(c.waits ? { waits: c.waits } : {}),
       ...(c.memory ? { memory: c.memory } : {}),
@@ -113,9 +114,11 @@ function roMinor(typed: string, cur: string): number | null {
 }
 /** A document from the person's own device, read here (ts/src/riandocs.ts); nothing leaves it. */
 let roView: RianView | null = null;
+/** A photo goes to the business's own computer; a page of samples has none, and says so. */
+const roRead = (b: Uint8Array): Promise<RfResult> => (rxIs(b) ? rxRead(b, null) : rfRead(b));
 /** A file dropped on the chat or pasted into it is read like a chosen one. */
 function roTake(files: FileList | undefined, at: EventTarget | null): boolean {
-  const f = files?.[0], v = roView; if (!f || !v || v.screen !== "chat" || !(at as Element | null)?.closest?.(".rn")) return false; void f.arrayBuffer().then(async (b) => v.take(f.name, await rfRead(new Uint8Array(b)))); return true;
+  const f = files?.[0], v = roView; if (!f || !v || v.screen !== "chat" || !(at as Element | null)?.closest?.(".rn")) return false; void f.arrayBuffer().then(async (b) => v.take(f.name, await roRead(new Uint8Array(b)))); return true;
 }
 if (typeof document !== "undefined") {
   document.addEventListener("dragover", (e) => { if (e.dataTransfer?.types.includes("Files") && (e.target as Element | null)?.closest?.(".rn")) e.preventDefault(); });
@@ -137,8 +140,8 @@ if (typeof document !== "undefined") {
   document.addEventListener("scroll", (e) => { const l = e.target as HTMLElement; if (l.id === "rn-log") l.parentElement?.toggleAttribute("data-up", l.scrollHeight - l.scrollTop - l.clientHeight > 160); }, { capture: true, passive: true });   // the way back to the newest answer shows only when it is out of sight
 }
 function roFile(got: (name: string, file: RfResult) => void): void {
-  const i = document.createElement("input"); i.type = "file"; i.accept = ".pdf,.docx,.xlsx,.txt,.md,.csv,text/plain,application/pdf";
-  i.onchange = () => { const f = i.files?.[0]; if (f) void f.arrayBuffer().then(async (b) => got(f.name, await rfRead(new Uint8Array(b)))); }; i.click();
+  const i = document.createElement("input"); i.type = "file"; i.accept = "image/jpeg,image/png,image/webp,.pdf,.docx,.xlsx,.txt,.md,.csv,text/plain,application/pdf";
+  i.onchange = () => { const f = i.files?.[0]; if (f) void f.arrayBuffer().then(async (b) => got(f.name, await roRead(new Uint8Array(b)))); }; i.click();
 }
 /** The sandbox explains nothing: it repeats both sides of each change as they stand. */
 export function roSides(asked: string): string {

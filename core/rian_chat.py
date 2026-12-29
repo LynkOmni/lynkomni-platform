@@ -546,9 +546,12 @@ def helper_save(helpers, who, helper_id, name, how, starts, shared):
 
 
 def helper_use(chat, helpers, who, helper_id):
-    """A new chat with a helper: one's own, or one shared with the team."""
+    """A chat with a helper, from now on: one's own, or one shared with the team; None goes on without."""
+    if who == chat["by"] and helper_id is None and not writing(chat):
+        chat.pop("helper", None)
+        return True
     h = helpers.get(helper_id)
-    if who != chat["by"] or chat["turns"] or not h or h["by"] != who and not h["shared"]:
+    if who != chat["by"] or writing(chat) or not h or h["by"] != who and not h["shared"]:
         return False
     chat["helper"] = helper_id
     return True

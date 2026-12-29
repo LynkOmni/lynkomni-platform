@@ -428,8 +428,8 @@ export function rhHelperSave(helpers: Record<string, RhHelper>, who: string, id:
   const lines = [...new Set(starts.split("\n").map((x) => x.replace(/\s+/g, " ").trim()).filter((x) => x))], H = RIAN_CHAT.helpers; if (lines.length > H.starts_max || lines.some((x) => rhLen(x) > H.start_chars)) return { ok: false, why: "too_long" };
   if (!Object.hasOwn(helpers, id) && Object.values(helpers).filter((x) => x.by === who).length >= H.max) return { ok: false, why: "too_many" }; const r = rhProjectSave(helpers, who, id, name, how); if (r.ok) Object.assign(helpers[id]!, { starts: lines, shared }); return r;
 }
-/** A new chat with a helper: one's own, or one shared with the team. */
-export function rhHelperUse(chat: RhChat, helpers: Readonly<Record<string, RhHelper>>, who: string, id: string): boolean { const h = Object.hasOwn(helpers, id) ? helpers[id]! : null; if (who !== chat.by || chat.turns.length || !h || h.by !== who && !h.shared) return false; chat.helper = id; return true; }
+/** A chat with a helper, from now on: one's own, or one shared with the team; null goes on without. */
+export function rhHelperUse(chat: RhChat, helpers: Readonly<Record<string, RhHelper>>, who: string, id: string | null): boolean { if (who === chat.by && id === null && !rhWriting(chat)) { delete chat.helper; return true; } const h = id !== null && Object.hasOwn(helpers, id) ? helpers[id]! : null; if (who !== chat.by || rhWriting(chat) || !h || h.by !== who && !h.shared) return false; chat.helper = id!; return true; }
 /** The helper goes with its files; its chats stay. Only who made it, or the owner for a shared one. */
 export function rhHelperDelete(helpers: Record<string, RhHelper>, chats: Readonly<Record<string, RhChat>>, who: string, role: string, id: string): boolean {
   const h = Object.hasOwn(helpers, id) ? helpers[id]! : null; if (!h || h.by !== who && !(role === "owner" && h.shared)) return false; delete helpers[id]; for (const c of Object.values(chats)) if (c.helper === id) delete c.helper; return true;

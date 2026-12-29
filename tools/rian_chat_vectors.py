@@ -87,7 +87,7 @@ def files():
     helpers, hchats, helping = {}, copy.deepcopy(chats), []
     hchats["n"] = C.new_chat("n", "joe", "2026-12-29")
     for do, args in (("save", ["ama", "h1", "Prices", "Answer about prices", "What is new?\n\n What is new? \nHow much?", True]), ("save", ["ama", "h2", "Mine", "", "", False]), ("save", ["joe", "h1", "Mine", "", "", False]), ("save", ["ama", "h3", "Five", "", "1\n2\n3\n4\n5", False]), ("save", ["ama", "h3", "", "", "", False]),
-                     ("use", ["a", "ama", "h1"]), ("use", ["n", "joe", "h2"]), ("use", ["n", "joe", "h1"]), ("delete", ["joe", "manager", "h1"]), ("delete", ["joe", "owner", "h2"]), ("delete", ["joe", "owner", "h1"]), ("delete", ["ama", "cashier", "h2"])):
+                     ("use", ["a", "ama", "h1"]), ("use", ["n", "joe", "h2"]), ("use", ["n", "joe", "h1"]), ("use", ["n", "ama", None]), ("use", ["n", "joe", None]), ("use", ["n", "joe", "h1"]), ("delete", ["joe", "manager", "h1"]), ("delete", ["joe", "owner", "h2"]), ("delete", ["joe", "owner", "h1"]), ("delete", ["ama", "cashier", "h2"])):
         got = C.helper_save(helpers, *args) if do == "save" else C.helper_use(hchats[args[0]], helpers, *args[1:]) if do == "use" else C.helper_delete(helpers, hchats, *args)
         helping.append([do, args, got, copy.deepcopy(helpers), copy.deepcopy(hchats["n"])])
     vstores, voting = {"chats": copy.deepcopy(kept_start)}, []
