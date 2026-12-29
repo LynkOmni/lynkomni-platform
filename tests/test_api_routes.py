@@ -16,7 +16,7 @@ class Base(unittest.TestCase):
         from types import SimpleNamespace; self.p.panel.cloud = SimpleNamespace(event=lambda *x, **k: None)                       # these businesses have short names; the panel's own tests check its events against the contract
         for m in (self.biz, "m2"):
             self.p.register(m, "RW")
-            for fam in ("lynkinv", "lynkacc", "lynkcrm", "lynkstat", "lynkfiles", "lynkhr", "lynkproject", "lynkpos", "lynkstock", "lynkqueue", "lynkattend", "lynksurvey", "lynkvote", "lynkops"): self.p.billing.set_plan(m, fam, "max")
+            for fam in ("lynkinv", "lynkacc", "lynkcrm", "lynkstat", "lynkfiles", "lynkhr", "lynkproject", "lynkpos", "lynkstock", "lynkqueue", "lynkattend", "lynksurvey", "lynkvote"): self.p.billing.set_plan(m, fam, "max")
         self.p.billing.set_plan("dev", "lynkdev", "enterprise"); self.scopes = sorted(self.d.routes); self.app = self.d.create_app("dev", "Everything", self.scopes, now=T); self.n = 0
         self.d.allow(self.biz, self.app, self.scopes, self.biz, now=T); self.key = self.d.new_key(self.app, "dev", "live", token="x", now=T)["key"]
     def own_app(self, plan=None, m=None):
@@ -182,13 +182,18 @@ class Shape(Base):
         t.p.business.db.execute("insert or ignore into biz(lynkoid,country,currency) values(?,'RW','RWF')", (t.biz,)); t.p.business.take_username(t.biz, "cornershop", now=1_800_000_000)
         t.ok("pos:orders.write", "POST", body={**F["samples"]["pos:orders.write"], "lines": [{"product": "p1", "quantity_thousandths": 1000, "unit_minor": 10}]})
         t.ok("stock:holds.write", "POST", body={"product": "p1", "quantity_thousandths": 1, "order": "w1"})
-        for scope in ("map:places.write", "map:areas.write", "check:codes.write", "trace:passes.write"): t.ok(scope, "POST", body=F["samples"][scope])
+        from tests.test_device_records import DR, row; [t.p.device_records.take(t.biz, "owner", "d1", x, 5, [row(x)]) for x in DR.REG["scopes"]]
+        from tests.test_academy_cloud import L, cert, course, rec; t.p.academy.take(t.biz, "owner", "d1", [course(), cert(), rec("enrol", 1, id="ac.e1", course="ac.c1", learner=L, started="2026-09-20", done=None, lessons_done=1, lessons_all=3), rec("result", 1, id="ac.t1", course="ac.c1", learner=L, lesson="Quiz", mark_bp=6666, passed=True, day="2026-10-01")])
+        for scope in ("map:places.write", "map:areas.write", "check:codes.write", "trace:passes.write", "academy:courses.write"): t.ok(scope, "POST", body=F["samples"][scope])
         t.p.contact.of(t.biz).add_agent("ama", "Ama"); t.ok("chat:conversations.write", "POST", body=F["samples"]["chat:conversations.write"]); t.ok("ops:records.write", "POST", body={**F["samples"]["ops:records.write"], "app": t.own_app()})
         t.p.billing.set_plan(t.biz, "lynksupport", "max"); t.p.shared.set_role(t.biz, "ama", "owner", "boss"); t.p.own_help.start(t.biz, "ama", "Ama", ["en"], "Help", "Shop", 0, 1_800_000_000); t.ok("support:tickets.write", "POST", body=F["samples"]["support:tickets.write"]); t.ok("support:articles.write", "POST", body=F["samples"]["support:articles.write"])
         t.p.map_cloud.know("st1", "street", now=1_800_000_000); t.p.map_cloud.say_name("st1", "en", "Old Road", "official", "council", now=1_800_000_000)
-        t.everything()
+        t.everything(); __import__("tests.test_api_more", fromlist=["x"]).fill(t)
         t.p.c.store.append(t.biz, "till", "PaymentRecorded", {"payment_id": "y1", "sale_id": "s1", "method": "cash", "amount": 10, "status": "cash_received", "currency": "RWF"})
+        today = __import__("datetime").datetime.now(__import__("datetime").timezone.utc).date(); t.p.plans.role = lambda account, person: "owner"; q = t.p.plans.quote(t.biz, "buy", "lynkqueue", "plus", day=today); t.p.plans.accept(t.biz, "boss", q["id"]); t.p.plans.provider_answer(t.biz, q["id"], True, today)
         t.p.shared.set_role(t.biz, "own", "owner", "x"); t.p.layouts.use(t.biz, "event", "e1", LAYOUTS[0], "own", now=1_800_000_000)
+        from services.deliverers import verify_in_sandbox; verify_in_sandbox(t.p.deliverers, "co", "company", now=1_799_999_000); t.p.delivery_jobs.link(t.biz, "co", "verifier"); shop, k = "01900000-0000-7000-8000-0000000000aa", t.p.market; t.p.business.create(shop, "Kitchen", "shop", "RW", "RWF", now=1_799_999_000); k.set_shop(shop, show_offers=True, pays_up_to=0); g = k.put(shop, "Rice", "pantry", 3000, on_hand_milli=9000, now=1_799_999_000)
+        k.shop_moves(shop, k.order("ann", shop, [{"listing": g, "qty_milli": 1000}], "delivery", "cash", 4000, "dj", choice="co", offers=[{"id": "co", "fee": 1000}], now=1_799_999_000)["order"], "accepted", now=1_799_999_000)
         for scope, want in F["gives"].items():
             l = t.ok(scope)["records"]; t.assertTrue(l, scope)
             for r in l:
@@ -199,7 +204,7 @@ class Shape(Base):
             scope, field = name.split(" ")[:2]
             if name.count(" ") == 1 and scope in F["gives"]:
                 for x in [x for r in t.ok(scope, tail="?with=messages" if field == "messages" else "")["records"] for x in r[field]]: t.assertTrue(set(x) >= set(want) and all(Shape.fits(None, q, x[k]) for k, q in want.items()), (name, x))
-        built = {s for s in t.scopes if D.is_write(s)}; t.assertEqual(built, set(F["takes"]))
+        built = {s for s in t.scopes if D.is_write(s)}; t.assertEqual(built, set(F["takes"]) | {k for k in F["changes"] if k not in F["takes"]})
     def test_small_answers_and_nothing_changed(self):
         self.sale("s1", "p1", 1000, 10); self.assertEqual(self.ok("pos:sales.read", tail="?only=total_minor")["records"], [{"id": "s1", "total_minor": 10}]); call = lambda have=None: self.d.call(self.key, "pos:sales.read", "m1", "GET", "/v1/pos/sales", now=T + 500, have=have)
         a = call(); self.assertEqual((call(a["headers"]["ETag"])["status"], call(a["headers"]["ETag"])["body"]), (304, {})); self.sale("s2", "p1", 1000, 10); self.assertEqual(call(a["headers"]["ETag"])["status"], 200)

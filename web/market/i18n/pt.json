@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "8938696b3be75e4d27279c7c6e41e690d80bb6cdd7d47620e5e0db255880b7fd",
+ "source_sha256": "9c59a549dc920e86f4a720f4ee126df958977f7d79f83ae528fdb58e1b054fb4",
  "texts": {
   "mk_accept": "Aceitar",
   "mk_add": "Adicionar à cesta",
@@ -362,6 +362,11 @@
   "mkd_up": "{n}% mais do que antes",
   "mkd_visits": "Visitas: {n}",
   "mkd_wants": "O comprador quer: {what}",
-  "mkd_words_few": "Uma palavra só aparece depois de {n} visitas."
+  "mkd_words_few": "Uma palavra só aparece depois de {n} visitas.",
+  "mk_all": "Todas as lojas de uma vez",
+  "mk_all_go": "Encomendar em todas as lojas",
+  "mk_all_note": "Cada loja recebe a sua própria encomenda e o seu próprio pagamento, e só vê o que lhe compra.",
+  "mk_all_save": "Ao comprar em conjunto, poupa {amount} ({pct}).",
+  "mk_all_sent": "As suas encomendas já estão nas lojas."
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "e8253e618dd52e5034a46ed82c0bc085b3714481ef02ec5f2a86b8aa398b0838",
+ "source_sha256": "bf4ad8f5f4f657ba7b8013c22707760e7a906ad8dd01f89cd6382f85dd1d3a87",
  "texts": {
   "ab_add": "जोड़ें",
   "ab_bay": "गेट",
@@ -26,6 +26,9 @@
   "ab_out": "प्रस्थान",
   "ab_plan": "समय-सारणी",
   "ab_ramp": "बिना सीढ़ी",
+  "ab_runs": "यह जगह कैसी चल रही है",
+  "ab_runs_few": "आँकड़े {n} आगमन के बाद दिखते हैं।",
+  "ab_runs_stay": "यहाँ औसत ठहराव",
   "ab_say": "{line}, {place}: गेट {bay} पर आ गई है।",
   "ab_stale": "समय बदल गए हो सकते हैं। यह स्क्रीन ताज़ा नहीं है।",
   "ab_time": "समय",

@@ -60,7 +60,7 @@ def vectors():
     line = [{"price": 90000, "qty_milli": 2000}, {"price": 333, "qty_milli": 1500}]
     c = M.delivery_choices(shops[2], 180500, 2500, None, OFFERS, 1000)["choices"][0]
     out["totals"] = [{"lines": ls, "way": w, "choice": ch, "out": M.totals(ls, w, ch)} for ls, w, ch in ((line, "pickup", None), (line, "delivery", c), (line, "delivery", None), (line, "pickup", c), (line, "online", None), ([], "pickup", None),
-                      ([{"price": 1, "qty_milli": 0}], "pickup", None), (line, "by_air", None))]
+                      ([{"price": 1, "qty_milli": 0}], "pickup", None), (line, "by_air", None), ([{**line[0], "off": 9000}, line[1]], "delivery", c), ([{**line[0], "off": 180001}], "pickup", None))]
     a = {"kind": "price_drop", "asked": NOW, "price": 90000, "currency": "KES", "told": None}
     b = {"kind": "back_in_stock", "asked": NOW, "price": 350000, "currency": "KES", "told": None}
     rows = [(a, by["LOLST-2"], NOW), (a, {**by["LOLST-2"], "price": 89999}, NOW), ({**a, "told": 80000}, {**by["LOLST-2"], "price": 85000}, NOW), ({**a, "told": 80000}, {**by["LOLST-2"], "price": 79999}, NOW),

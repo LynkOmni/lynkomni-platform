@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ug",
  "native": "ئۇيغۇرچە",
- "source_sha256": "51649b0e7ade820213026ec97b5f4e6c35e71ebd54d00624e451dd2935fa5b6a",
+ "source_sha256": "a2a3e0ea3c27aeda7dd1bfd16a8d96052cb94a409d7c8cdc10c99f70152f2dbc",
  "texts": {
   "nm_academy": "دەرسلەر ۋە تەربىيىلەش",
   "nm_acc": "بوغالتىرىيە",
@@ -58,7 +58,6 @@
   "nm_motion": "كۈندىلىك ئىز قوغلاش",
   "nm_mpay": "تۆلەملەر",
   "nm_now_called": "{old} ھازىر {name} بولدى.",
-  "nm_ops": "ئىشخانا بوغچىسى",
   "nm_part_of": "{name} نىڭ بىر قىسمى",
   "nm_pc": "كومپيۇتېر",
   "nm_pos": "سېتىش نۇقتىسى",
@@ -85,7 +84,6 @@
   "nm_stat": "ئانالىز",
   "nm_status": "مۇلازىمەت ھالىتى",
   "nm_stock": "ئامبار",
-  "nm_suite": "ھەممىسى بىردە",
   "nm_support": "ياردەم",
   "nm_survey": "راي سىناش",
   "nm_tab": "تاختا كومپيۇتېر",
@@ -93,6 +91,7 @@
   "nm_vcard": "مەۋھۇم كارتىلار",
   "nm_vote": "بېلەت تاشلاش",
   "nm_welcome_start": "بۇ يەردىن باشلاڭ",
-  "nm_welcome_title": "{name} غا خۇش كەلدىڭىز"
+  "nm_welcome_title": "{name} غا خۇش كەلدىڭىز",
+  "nm_saver": "بىرقانچە پىلانغا ئېتىبار"
  }
 }

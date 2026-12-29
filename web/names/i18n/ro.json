@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "51649b0e7ade820213026ec97b5f4e6c35e71ebd54d00624e451dd2935fa5b6a",
+ "source_sha256": "a2a3e0ea3c27aeda7dd1bfd16a8d96052cb94a409d7c8cdc10c99f70152f2dbc",
  "texts": {
   "nm_academy": "Cursuri și formare",
   "nm_acc": "Contabilitate",
@@ -58,7 +58,6 @@
   "nm_motion": "Urmărire zilnică",
   "nm_mpay": "Plăți",
   "nm_now_called": "{old} se numește acum {name}.",
-  "nm_ops": "Pachet de birou",
   "nm_part_of": "Parte din {name}",
   "nm_pc": "Computer",
   "nm_pos": "Punct de vânzare",
@@ -85,7 +84,6 @@
   "nm_stat": "Analiză",
   "nm_status": "Starea serviciilor",
   "nm_stock": "Inventar",
-  "nm_suite": "Totul într-unul",
   "nm_support": "Ajutor",
   "nm_survey": "Sondaje",
   "nm_tab": "Tabletă",
@@ -93,6 +91,7 @@
   "nm_vcard": "Carduri virtuale",
   "nm_vote": "Vot",
   "nm_welcome_start": "Începeți aici",
-  "nm_welcome_title": "Bun venit la {name}"
+  "nm_welcome_title": "Bun venit la {name}",
+  "nm_saver": "Reducere pentru mai multe planuri"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ug",
  "native": "ئۇيغۇرچە",
- "source_sha256": "45eee6b82311fffe101c98890bd2a6bdc6b12acb1df3b848d73cdac352b756c9",
+ "source_sha256": "cc7d4d06b83995f86b61931747a3e559baafd991cd3aaccd9ead83a318af2aab",
  "texts": {
   "bp_agree": "{n}. قوشۇلىمەن",
   "bp_alert": "بىخەتەرلىك ئاگاھلاندۇرۇشى كۈتۈۋاتىدۇ. ئوقۇش ئۈچۈن ئۇچۇرلارنى ئېچىڭ.",
@@ -118,6 +118,11 @@
   "ch_text": "قىسقا ئۇچۇر ئەۋەتىش",
   "ch_voice": "ئاۋازلىق تىزىملىككە تېلېفون قىلىش",
   "ch_working": "بىر ئاز ساقلاڭ، بىر تەرەپ قىلىنىۋاتىدۇ.",
-  "title": "كۇنۇپكىلىق تېلېفوندىكى LynkPOS"
+  "title": "كۇنۇپكىلىق تېلېفوندىكى LynkPOS",
+  "bp_pl_next": "كېيىنكى تۆلەم: {date}, {price}",
+  "bp_pl_on": "LynkSaver {n}: سىز {amount} ({pct}) تېجەيسىز",
+  "bp_pl_one": "LynkSaver 1: تېجەش ئۈچۈن يەنە بىرى",
+  "bp_pl_zero": "LynkSaver: ئەڭ كۆپ {pct} تېجەڭ",
+  "bp_plans": "{n}. پىلانلىرىڭىز"
  }
 }

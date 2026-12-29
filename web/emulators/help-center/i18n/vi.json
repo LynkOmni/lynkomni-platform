@@ -289,6 +289,12 @@
   "hp_thanks": "Cảm ơn bạn. Câu trả lời của bạn đã được tính một lần.",
   "hp_why": "Điều gì chưa ổn?",
   "hp_yes": "Có",
-  "title": "Trang trợ giúp"
+  "title": "Trang trợ giúp",
+  "hp_a_saver_b1": "Khoản tiết kiệm tăng theo từng gói, đến gói thứ năm. Trang gói cho thấy số tiền bạn thật sự tiết kiệm trước khi bạn đồng ý.",
+  "hp_a_saver_b2": "Mỗi gói thêm vào tốn ít nhất một phần tư giá của chính nó, nên bạn có thể tiết kiệm ít hơn tỷ lệ cao nhất.",
+  "hp_a_saver_b3": "Gói bạn dừng vẫn được tính đến hết thời gian đã trả. Sau đó các gói khác đắt hơn một chút. Khoản đã trả không bao giờ bị thu lại lần nữa.",
+  "hp_a_saver_b4": "Bạn có thể dừng, tạm dừng hoặc đổi gói bất cứ lúc nào ở trang gói.",
+  "hp_a_saver_s": "Bạn càng có nhiều gói trả phí thì mỗi gói càng rẻ. Việc này tự bắt đầu từ gói thứ hai.",
+  "hp_a_saver_t": "LynkSaver hoạt động như thế nào?"
  }
 }

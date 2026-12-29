@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "18f16c1cf6b3da9c6f4280286fcc18cc9c250b91f5940bf5c7cef6bf99f0d01e",
+ "source_sha256": "51af814b66214a8c636ec64a92fe7a899cac683cecff9e8a1987906a94ae869d",
  "texts": {
   "pf_accountant_access": "Avanoa mo le tagata tausi tusi",
   "pf_active_cards": "Kata o loʻo faʻaaogaina",
@@ -108,7 +108,6 @@
   "pf_consent_records": "Faʻamaumauga o maliega",
   "pf_consented_messages": "Feʻau i tagata faʻatau na malilie",
   "pf_consolidation": "Tuʻufaʻatasia",
-  "pf_contains": "Auaunaga ofisa taʻitasi mai le",
   "pf_contractors_volunteers": "Konekarate ma volenitia",
   "pf_control_room": "Potu pulea",
   "pf_control_room_wall": "Puipui o le potu pulea",

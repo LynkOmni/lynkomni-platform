@@ -298,6 +298,14 @@
     "@type": "Answer",
     "text": "May taong nakakita na lumabag ito sa patakaran. Sinasabi namin kung alin at bakit."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Paano gumagana ang LynkSaver?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Kapag mas marami ang bayad mong plan, mas mababa ang halaga ng bawat isa. Kusa itong nagsisimula sa ikalawang plan mo."
+   }
   }
  ]
 }

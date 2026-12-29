@@ -74,7 +74,7 @@ export class TillView {
     const cell = (word: string, x: string): string => `<div class="acl-card"><span>${tillEsc(this.t(word))}</span><strong>${x}</strong></div>`;
     return `${signs.length ? this.part("ln_please_check", `<ul class="rows">${signs.map((s) => `<li><span>${tillEsc(`${this.person(s.person)} · ${this.t(TL_SIGN[s.sign]!)}: ${this.t("tl_usual", { n: s.times, most: s.most })}`)}</span></li>`).join("")}</ul>`, "tl_signs_rule") : ""}
       <div class="acl-cards">${cell("of_fig_sales", String(d.sales))}${cell("of_total", this.m(d.total))}${cell("tl_given", this.m(d.off))}${cell("tl_came_back", this.m(d.back))}</div>
-      ${d.waiting ? `<p class="note">${tillEsc(this.t("tl_waiting", { n: d.waiting }))}</p>` : ""}
+      ${d.waiting ? `<p class="note">${tillEsc(this.t("tl_waiting_pay", { n: d.waiting }))}</p>` : ""}
       ${this.part("tl_by_way", ways.length ? this.table(["acl_f_way", "of_col_amount"], ways.map(([w, n]) => [tillEsc(this.t(TL_WAY[w]!)), this.m(n)]), [1]) : this.none())}
       ${this.part("tl_drawers", shifts.length ? this.table(["tl_till", "gl_col_person", "of_col_state", "wh_counted", "of_col_difference", "of_credit_reason"], shifts.map(({ t, h }) => [`<bdi>${tillEsc(t.till)}</bdi>`, tillEsc(this.person(h.by)), tillEsc(this.t(h.closed === undefined ? "acl_dispute_open" : "bu_o_closed")), h.counted === undefined ? "–" : this.m(h.counted), h.diff === undefined ? "–" : this.m(h.diff), tillEsc(h.reason || "–")]), [3, 4]) : this.none(), "tl_drawers_rule")}`;
   }

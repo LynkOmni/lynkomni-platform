@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ar",
  "native": "العربية",
- "source_sha256": "f08191e40ab1b231d47a98c15588654a9955501447391bcc45a98268abd359e3",
+ "source_sha256": "d19a4f146e1713e8ef758a861e1110c3cf8a526907ce1fef77930d29ac53d6f6",
  "texts": {
   "adp_alt": "ما الذي يظهر، لمن لا يستطيعون الرؤية",
   "adp_files": "صورة أو فيديو",
@@ -528,6 +528,26 @@
   "si_x_stop": "قال ثلاثة أشخاص إنه خدعهم",
   "si_x_why": "لتكون طلباتك جاهزة عند وصولك",
   "si_yes": "نعم، يمكن للجميع استخدامه",
-  "title": "مركز التحكم"
+  "title": "مركز التحكم",
+  "aq_s_office": "المكتب",
+  "cp_sv_apart": "لا يوجد سعر صرف للدولار: {list}",
+  "cp_sv_currency": "العملة",
+  "cp_sv_customers": "العملاء",
+  "cp_sv_day": "اليوم",
+  "cp_sv_given": "الخصم كل شهر",
+  "cp_sv_month": "الشهر",
+  "cp_sv_note": "مبيعاتنا محسوبة بالفعل ضمن الباقات، لذلك لا تُضاف مرة أخرى أبدًا.",
+  "cp_sv_own": "باقاتنا المباعة مع LynkSaver",
+  "cp_sv_pay": "يدفعون كل شهر",
+  "cp_sv_period": "الفترة",
+  "cp_sv_plans": "الباقات",
+  "cp_sv_received": "استُلم",
+  "cp_sv_share": "حصة LynkOmni",
+  "cp_sv_step": "عدد الخطط: {n}",
+  "cp_sv_step_one": "خطة 1",
+  "cp_sv_step_top": "عدد الخطط: {n} أو أكثر",
+  "cp_sv_steps": "العملاء حسب عدد الخطط",
+  "cp_sv_week": "الأسبوع",
+  "cp_sv_year": "سنة"
  }
 }

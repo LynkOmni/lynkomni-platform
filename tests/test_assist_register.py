@@ -99,7 +99,7 @@ class TestKnowledgePack(unittest.TestCase):
     def test_built_from_billing_signed_and_refused_when_altered(self):
         pack = kp.build("2026-11-10")
         stat = next(e for e in pack["entries"] if e["id"] == "price-lynkstat")
-        _full, name, tiers, prices, _w, _s = billing.FAMILIES["lynkstat"]
+        _full, name, tiers, prices, _w = billing.FAMILIES["lynkstat"]
         for p in prices:
             self.assertIn(f"${p}", stat["a"])
         key = DeviceKey()

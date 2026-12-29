@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "e8253e618dd52e5034a46ed82c0bc085b3714481ef02ec5f2a86b8aa398b0838",
+ "source_sha256": "bf4ad8f5f4f657ba7b8013c22707760e7a906ad8dd01f89cd6382f85dd1d3a87",
  "texts": {
   "ab_add": "Aggiungi",
   "ab_bay": "Banchina",
@@ -26,6 +26,9 @@
   "ab_out": "Partenze",
   "ab_plan": "Orario",
   "ab_ramp": "Senza gradini",
+  "ab_runs": "Come funziona questo luogo",
+  "ab_runs_few": "I dati si vedono da {n} arrivi in poi.",
+  "ab_runs_stay": "Sosta media qui",
   "ab_say": "{line}, {place}: è arrivato alla banchina {bay}.",
   "ab_stale": "Gli orari possono essere cambiati. Questo schermo non è aggiornato.",
   "ab_time": "Tempo",

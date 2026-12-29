@@ -282,5 +282,11 @@
  "hp_a_layout_costs_t": "What does a layout cost me?",
  "hp_a_layout_costs_s": "Making and saving is free. A seller pays LynkOmni, never the person who makes the layout.",
  "hp_a_layout_costs_b1": "When you order a hall, tables or a cake through your layout, you pay the seller's own price and see all of it first. LynkOmni takes its part from the seller.",
- "hp_a_layout_costs_b2": "A business pays a part only for a customer that LynkOmni brought. Its own customers cost it nothing."
+ "hp_a_layout_costs_b2": "A business pays a part only for a customer that LynkOmni brought. Its own customers cost it nothing.",
+ "hp_a_saver_t": "How does LynkSaver work?",
+ "hp_a_saver_s": "The more paid plans you have, the less each one costs. It starts by itself with your second plan.",
+ "hp_a_saver_b1": "The saving grows with each plan, up to the fifth. The Plans page shows what you really save before you say yes.",
+ "hp_a_saver_b2": "Every plan you add costs at least a quarter of its own price, so you may save less than the highest percentage.",
+ "hp_a_saver_b3": "A plan you stop counts until the end of what you have paid for. Then the other plans cost a little more. Nothing already paid is charged again.",
+ "hp_a_saver_b4": "You can stop, pause or swap a plan at any time on the Plans page."
 }

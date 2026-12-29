@@ -22,11 +22,11 @@ class Channels(unittest.TestCase):
             self.assertLessEqual(len(text), C.USSD_MAX, f"{scr}: {len(text)} characters")
 
     def test_an_idea_in_a_few_words(self):
-        """FEEDBACK UPDATE 115.2: line 5 of the menu, and "5 <words>" by text. Digits alone are not an idea; at most 160 characters go."""
-        st, _, _ = C.step(C.start(), "5", CTX); self.assertEqual(st["screen"], "suggest")
+        """FEEDBACK UPDATE 115.2: line 6 of the menu, and "6 <words>" by text. Digits alone are not an idea; at most 160 characters go."""
+        st, _, _ = C.step(C.start(), "6", CTX); self.assertEqual(st["screen"], "suggest")
         for x in ("12", "ab", "", "?"): self.assertEqual(C.step(st, x, CTX), (st, False, None))
         end, ends, action = C.step(st, "  Make   the text bigger ", CTX); self.assertEqual((end["screen"], ends, action), ("suggested", True, {"suggest": "Make the text bigger"})); self.assertEqual(C.step(st, "0", CTX)[0], C.start())
-        self.assertEqual(C.parse_sms("5 Bigger text"), {"command": "suggest", "text": "Bigger text"}); self.assertEqual(C.parse_sms("5"), {"command": "suggest"}); self.assertEqual(len(C.idea("a" * 500)), 160)
+        self.assertEqual(C.parse_sms("6 Bigger text"), {"command": "suggest", "text": "Bigger text"}); self.assertEqual(C.parse_sms("6"), {"command": "suggest"}); self.assertEqual(len(C.idea("a" * 500)), 160)
 
     def test_a_sale_needs_the_pin_and_a_wrong_pin_records_nothing(self):
         st = C.start()

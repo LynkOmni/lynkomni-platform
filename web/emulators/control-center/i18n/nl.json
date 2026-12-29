@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "f08191e40ab1b231d47a98c15588654a9955501447391bcc45a98268abd359e3",
+ "source_sha256": "d19a4f146e1713e8ef758a861e1110c3cf8a526907ce1fef77930d29ac53d6f6",
  "texts": {
   "adp_alt": "Wat erop staat, voor mensen die het niet kunnen zien",
   "adp_files": "Foto of video",
@@ -528,6 +528,26 @@
   "si_x_stop": "Drie mensen zeiden dat ze zijn misleid",
   "si_x_why": "Zodat uw bestellingen klaarstaan als u aankomt",
   "si_yes": "Ja, iedereen mag de app gebruiken",
-  "title": "Controlecentrum"
+  "title": "Controlecentrum",
+  "aq_s_office": "Kantoor",
+  "cp_sv_apart": "Geen dollarkoers: {list}",
+  "cp_sv_currency": "Valuta",
+  "cp_sv_customers": "Klanten",
+  "cp_sv_day": "Dag",
+  "cp_sv_given": "Korting per maand",
+  "cp_sv_month": "Maand",
+  "cp_sv_note": "Onze eigen verkopen zijn al meegeteld bij de abonnementen en worden nooit nog eens opgeteld.",
+  "cp_sv_own": "Onze eigen abonnementen verkocht met LynkSaver",
+  "cp_sv_pay": "Zij betalen per maand",
+  "cp_sv_period": "Periode",
+  "cp_sv_plans": "Abonnementen",
+  "cp_sv_received": "Ontvangen",
+  "cp_sv_share": "Deel van LynkOmni",
+  "cp_sv_step": "{n} abonnementen",
+  "cp_sv_step_one": "1 abonnement",
+  "cp_sv_step_top": "{n} abonnementen of meer",
+  "cp_sv_steps": "Klanten per aantal abonnementen",
+  "cp_sv_week": "Week",
+  "cp_sv_year": "Jaar"
  }
 }

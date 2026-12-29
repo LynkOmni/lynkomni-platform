@@ -1555,7 +1555,8 @@
     "ck_owners",
     "ck_links",
     "ck_figures",
-    "ck_trust"
+    "ck_trust",
+    "ck_helpers"
    ],
    "path": "/check"
   },
@@ -1572,7 +1573,7 @@
   },
   {
    "id": "own_apps",
-   "blueprint": "112 (build section 11, LynkOps and LynkSuite)",
+   "blueprint": "112 (build section 11)",
    "service_section": 11,
    "items": [
     "ow_use",
@@ -1580,6 +1581,16 @@
     "ow_people"
    ],
    "path": "/business/apps"
+  },
+  {
+   "id": "saver_tool",
+   "blueprint": "SAVER everywhere 4",
+   "items": [
+    "discounts",
+    "effect",
+    "try"
+   ],
+   "path": "/business/settings/saver"
   },
   {
    "id": "work_apps",

@@ -11,9 +11,15 @@ import { acSample, acaEsc, alList, alSay, alWhy, LearnView } from "./academylear
 import { LiveAcademy } from "./academylive.js";
 import type { AcCourse, AcDuty, AcLesson, AcRes } from "./academylive.js";
 import { LiveCourseShop } from "./academyshop.js";
+import { LiveRoom, LiveStations, rmCourses } from "./classroom.js";
+import { rmAct, rmDriveHtml, rmInput, rmNote, stTeachHtml } from "./classroomview.js";
+import type { RmLook } from "./classroomview.js";
 import { DataGrid } from "./datagrid.js";
 import type { GridCol } from "./datagrid.js";
 import { noticeHtml } from "./errorbox.js";
+import { asPackage, asQuestionsIn, asQuestionsOut, asStatements } from "./academystd.js";
+import { zip } from "./outputs.js";
+import { stUnzip } from "./statements.js";
 
 type Tf = (k: string, v?: Record<string, string | number>) => string;
 export interface AcCtx { t: Tf; icon: (id: string) => string; today: string; lang: () => string; online: () => boolean; money: (minor: number, currency: string) => string; currency: () => string; tier?: () => string }
@@ -27,6 +33,9 @@ export function acDraftQuestions(text: string): { text: string; right: string }[
 export class AcView {
   who = "marie"; course = ""; sampleOn = false; note: { ok: boolean; text: string } | null = null; private f: Record<string, string> = {}; private E: LiveAcademy | null = null; private shopE: LiveCourseShop | null = null; private L: LearnView | null = null;
   private lessons = new DataGrid("les", [], 0); private lessonWhy: (string | null)[] = []; private qs = new DataGrid("qs", [], 0); private qsWhy: (string | null)[] = []; private ppl = new DataGrid("ppl", [], 0); private pplWhy: (string | null)[] = []; private when: Record<string, string> = {};
+  /** The class on the organisation's big screen and its learning station (build section 13); in use the screens are the ones connected in the Emulator Panel. */
+  readonly room = new LiveRoom(Date.now); private roomNote = ""; private fresh: { id: string; code: string } | null = null;
+  readonly stations = new LiveStations({ teaches: (b) => this.X.may(b, "marks"), may: (b, p) => this.X.may(b, "marks") && !!this.X.people.get(p) && !this.X.people.get(p)!.left }, Date.now, (n) => { const x = new Uint32Array(1), top = 2 ** 32 - (2 ** 32 % n); do crypto.getRandomValues(x); while (x[0]! >= top); return x[0]! % n; }, crypto.randomUUID());
   constructor(private readonly c: AcCtx) {}
   private t = (k: string, v?: Record<string, string | number>): string => this.c.t(k, v);
   private say = (s: string | undefined): string => alSay(this.c.t, s);
@@ -38,7 +47,7 @@ export class AcView {
   get shop(): LiveCourseShop { return (this.shopE ??= new LiveCourseShop({ open: (p, c, d) => this.X.start(p, c, d), seen: (p, c) => { const e = this.X.enrol(p, c), x = e && this.X.progress(e); return x?.all ? Math.floor((x.done * 10000) / x.all) : 0; }, close: () => undefined }, "plus")); }
   get learn(): LearnView { if (this.L?.A !== this.X) this.L = new LearnView({ t: this.c.t, icon: this.c.icon, today: () => this.day, lang: this.c.lang, prefix: "of:ac:l:", online: this.c.online, now: () => Date.now() }, this.X, this.who); this.L.who = this.who; return this.L; }
   reset(): void { this.note = null; this.f = {}; this.L?.reset(); }
-  loadSample(): void { this.E = acSample(this.c.today); this.shopE = null; this.L = null; this.sampleOn = true; this.course = ""; const a = this.E.courses[2]!, s = this.shop, r = s.list("marie", { course: a.id, title: a.title, about: "ac_s_d1", currency: this.c.currency(), price: 1500, previews: 1, words: true, rights: true }); s.submit("marie", r.id!); s.review("staff", r.id!, []); for (const p of ["b1", "b2", "b3"]) { const o = s.buy(p, r.id!, 1500, this.c.today, { kind: "seats", places: 1 }); if (p !== "b3") s.answer(o.id!, true, p, this.c.today); } }
+  loadSample(): void { this.E = acSample(this.c.today); this.came = [{ id: "in-sample", title: "ac_s_c2t", lang: "x", lessons: [{ title: "ac_s_c2t", text: "ac_s_c2", minutes: 5 }] }]; this.shopE = null; this.L = null; this.sampleOn = true; this.course = ""; const a = this.E.courses[2]!, s = this.shop, r = s.list("marie", { course: a.id, title: a.title, about: "ac_s_d1", currency: this.c.currency(), price: 1500, previews: 1, words: true, rights: true }); s.submit("marie", r.id!); s.review("staff", r.id!, []); for (const p of ["b1", "b2", "b3"]) { const o = s.buy(p, r.id!, 1500, this.c.today, { kind: "seats", places: 1 }); if (p !== "b3") s.answer(o.id!, true, p, this.c.today); } }
 
   // ---- parts ------------------------------------------------------------------------------------------------------------------------
   private name(id: string | null | undefined): string { return this.X.people.get(id ?? "")?.name ?? ""; }
@@ -68,7 +77,36 @@ export class AcView {
       `<span class="acl-acts">${c.state === "draft" ? this.btn(`send:${c.id}`, "ac_send", "link") : c.state === "review" ? `${this.btn(`publish:${c.id}`, "ac_publish", "link")}${this.btn(`back:${c.id}`, "ac_send_back", "link")}` : this.btn(`revise:${c.id}`, "ac_revise", "link")}${this.btn(`archive:${c.id}`, "ac_archive", "link")}</span>`]);
     const review = X.courses.some((c) => c.state === "review") ? this.part("ac_decide", `<div class="acl-form">${this.field("acBack", "back", "acl_f_reason", "ac_eg_back")}${this.yesNo("acRetake", "retake", "ac_f_retake")}</div>`, "ac_decide_rule") : "";
     return `${this.top("ac_courses")}${rows.length ? this.table(["ac_col_course", "of_col_state", "ac_col_lessons", "ac_col_learners", "of_col_action"], rows, [2, 3]) : `<div class="of-empty"><p>${acaEsc(this.t("ac_empty"))}</p><div class="acl-acts">${this.btn("sample", "so_load_sample", "primary")}</div></div>`}${review}
-      ${this.part("ac_new", `<div class="acl-form">${this.field("acTitle", "title", "ac_f_title", "ac_eg_title")}${this.field("acMonths", "months", "ac_f_months", "12")}${this.yesNo("acOpen", "open", "ac_f_open")}</div><div class="acl-acts">${this.btn("new", "ac_new_do", "primary")}</div>`)}`;
+      ${this.part("ac_new", `<div class="acl-form">${this.field("acTitle", "title", "ac_f_title", "ac_eg_title")}${this.field("acMonths", "months", "ac_f_months", "12")}${this.yesNo("acOpen", "open", "ac_f_open")}</div><div class="acl-acts">${this.btn("new", "ac_new_do", "primary")}</div>`)}${this.cameHtml()}${this.stdHtml()}`;
+  }
+  /** The course as a package or its questions, results without names, and questions from a file (ts/src/academystd.ts); all of it happens on this device. */
+  /** Courses another tool sent (LynkAPI, services/academy.py): drafts that wait until somebody who builds courses makes them their own. */
+  came: { id: string; title: string; lang: string; lessons: { title: string; text: string; minutes: number }[] }[] = [];
+  private cameHtml(): string { return this.came.length ? this.part("ac_std_waits", this.table(["ac_col_course", "ac_col_lessons", "of_col_action"], this.came.map((x) => [`<strong>${acaEsc(this.say(x.title))}</strong>`, String(x.lessons.length), this.btn(`stdtake:${x.id}`, "ac_std_take", "link")]), [1])) : ""; }
+  private take(id: string): void {
+    const x = this.came.find((y) => y.id === id); if (!x) return; const r = this.X.build(this.who, { title: x.title, langs: ["x"], day: this.day }); if (!this.said(r, "ac_made")) return;
+    for (const l of x.lessons) this.X.addLesson(this.who, r.id!, { title: l.title, kind: "text", minutes: l.minutes, text: { x: l.text } }); this.came = this.came.filter((y) => y !== x); this.f["course"] = r.id!;
+  }
+  private stdLeft = ""; private stdMade: { name: string; type: string; bytes: Uint8Array | string } | null = null;
+  private stdHtml(): string {
+    const X = this.X; if (!X.courses.length) return ""; const drafts = X.courses.some((c) => c.state === "draft");
+    return this.part("ac_std", `<div class="acl-form">${this.select("acSc", "scourse", "ac_col_course", this.courseOpts())}</div><div class="acl-acts">${this.btn("std:pack", "ac_std_pack")}${this.btn("std:questions", "ac_std_qout")}${this.btn("std:results", "ac_std_res")}</div><p class="note">${acaEsc(this.t("ac_std_res_rule"))}</p>${drafts ? `<div class="acl-file"><label class="of-field" for="acStdFile"><span>${acaEsc(this.t("ac_std_in"))}</span><input id="acStdFile" type="file" data-file="of:ac:std" accept=".zip,.xml"></label></div>` : ""}${this.stdLeft ? `<p>${acaEsc(this.stdLeft)}</p>` : ""}`, "ac_std_rule");
+  }
+  private std(what: string): void {
+    const X = this.X, id = this.f["scourse"] ?? X.courses[0]?.id ?? "", say = (x: string): string => this.say(x), list = (x: readonly string[]): string => x.map(say).join(", "), l = this.c.lang(), root = typeof document === "undefined" ? "ltr" : document.getElementById("screen")?.dir; this.stdLeft = "";
+    const keep = (r: { ok: boolean; why?: string; files: [string, string][] }, name: string): void => { if (this.said(r.ok ? { ok: true } : { ok: false, why: r.why! }, "ac_std_done")) this.stdMade = { name, type: "application/zip", bytes: zip(r.files) }; };
+    if (what === "pack") { const r = asPackage(X, this.who, id, { next: this.t("ac_go_on"), back: this.t("pp_go_back"), send: this.t("ac_hand_in"), yes: this.t("ac_yes"), no: this.t("ac_no"), passed: this.t("ac_passed", { p: "{p}" }), again: this.t("ac_again"), dir: root === "rtl" ? "rtl" : "ltr", lang: l }, say); keep(r, "course.zip"); if (r.ok && r.left.length) this.stdLeft = this.t("ac_std_left", { list: list(r.left) }); }
+    else if (what === "questions") keep(asQuestionsOut(X, this.who, id, this.t("ac_yes"), this.t("ac_no"), say), "questions.zip");
+    else { const r = asStatements(X, this.who, "2000-01-01", this.day, say); if (this.said(r.ok ? { ok: true } : { ok: false, why: r.why! }, "ac_std_done")) this.stdMade = { name: "results.json", type: "application/json", bytes: JSON.stringify(r.list, null, 1) }; }
+    const m = this.stdMade; if (m && typeof document !== "undefined") { const u = URL.createObjectURL(new Blob([typeof m.bytes === "string" ? m.bytes : m.bytes.slice()], { type: m.type })), a = document.createElement("a"); a.href = u; a.download = m.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 1000); this.stdMade = null; }
+  }
+  /** A file of questions from another system. Each good one joins the draft course; the others are named and left out. */
+  async file(key: string, name: string, bytes: Uint8Array): Promise<boolean> {
+    if (key !== "of:ac:std") return false; this.stdLeft = ""; const X = this.X, chosen = X.course(this.f["scourse"] ?? ""), c = chosen?.state === "draft" ? chosen : X.courses.find((x) => x.state === "draft"), most = ACV.standards.most_file_mb * 1_000_000;
+    if (!c) { this.said({ ok: false, why: "state" }, ""); return true; }
+    let files: Record<string, string> = {}; try { if (bytes.length <= most) files = bytes[0] === 0x50 && bytes[1] === 0x4B ? await stUnzip(bytes, (n) => /\.xml$/i.test(n) && !/imsmanifest\.xml$/i.test(n), most * 2) : { [name]: new TextDecoder().decode(bytes) }; } catch { files = {}; }
+    const r = asQuestionsIn(files), left = r.left.map((x) => x.name); let n = 0; for (const q of r.good) { const x = X.addQuestion(this.who, c.id, q); if (x.ok) n += 1; else if (x.why === "role") { this.said(x, ""); return true; } else left.push(q.text.slice(0, 80)); }
+    if (n) { this.f["course"] = c.id; this.note = { ok: true, text: this.t("ac_std_came", { n }) }; } else this.said({ ok: false, why: "file" }, ""); if (left.length) this.stdLeft = this.t("ac_std_out", { list: left.slice(0, 20).join(", ") }); return true;
   }
   private cur(): AcCourse | undefined { const X = this.X; return X.course(this.f["course"] ?? "") ?? X.courses.find((c) => c.state === "draft") ?? X.courses[0]; }
   private lessonGrid(): DataGrid { const k = ["text", "video", "audio", "assignment", "live"] as const, cols: GridCol[] = [{ key: "title", label: "ac_f_title", kind: "text", hint: "ac_eg_lesson", long: true }, { key: "kind", label: "ac_f_kind", kind: "choice", options: k.map((x) => [x, this.t(`ac_k_${x}`)]) }, { key: "text", label: "ac_f_words", kind: "text", hint: "ac_eg_words", long: true }, { key: "minutes", label: "ac_f_minutes", kind: "amount", example: "5" }]; return (this.lessons = this.grid(this.lessons, "les", cols)); }
@@ -120,7 +158,14 @@ export class AcView {
   private livePage(): string {
     const X = this.X, rows = X.lives.map((l) => [acaEsc(this.say(X.course(l.course)!.title)), `<bdi>${acaEsc(this.name(l.teacher))}</bdi>`, acaEsc(this.at(l.start)), `${l.going.length} / ${l.seats}`, acaEsc(this.t(l.over ? "ac_live_over" : l.approved ? "ac_live_ok" : "ac_live_wait")), l.approved ? "—" : this.btn(`liveok:${l.id}`, "ac_approve", "link")]);
     return `${this.top("ac_live")}${rows.length ? this.table(["ac_col_course", "ac_role_teacher", "of_col_date", "ac_col_places", "of_col_state", "of_col_action"], rows) : this.none()}<p class="note">${acaEsc(this.t("ac_live_partner"))}</p>
-      ${this.part("ac_live_plan", `<div class="acl-form">${this.select("acLc", "lcourse", "ac_col_course", this.courseOpts(true))}${this.select("acLt", "lteacher", "ac_role_teacher", [...X.people.values()].filter((p) => ACV.roles[p.role].marks && !p.left).sort((a, b) => Number(b.role === "teacher") - Number(a.role === "teacher")).map((p) => [p.id, p.name]))}${this.field("acLd", "lday", "ac_f_when", "ac_eg_when")}${this.field("acLm", "lmin", "ac_f_minutes", "60")}${this.field("acLs", "lseats", "ac_col_places", "20")}</div><div class="acl-acts">${this.btn("live", "ac_live_plan", "primary")}</div>`)}`;
+      ${this.part("ac_live_plan", `<div class="acl-form">${this.select("acLc", "lcourse", "ac_col_course", this.courseOpts(true))}${this.select("acLt", "lteacher", "ac_role_teacher", [...X.people.values()].filter((p) => ACV.roles[p.role].marks && !p.left).sort((a, b) => Number(b.role === "teacher") - Number(a.role === "teacher")).map((p) => [p.id, p.name]))}${this.field("acLd", "lday", "ac_f_when", "ac_eg_when")}${this.field("acLm", "lmin", "ac_f_minutes", "60")}${this.field("acLs", "lseats", "ac_col_places", "20")}</div><div class="acl-acts">${this.btn("live", "ac_live_plan", "primary")}</div>`)}${this.roomPart()}`;
+  }
+  private get rm(): RmLook { const l = this.c.lang(), loc = /^[a-z]{2,3}(-|$)/.test(l) && !l.startsWith("xx") ? l : "en"; return { t: this.t, icon: this.c.icon, num: (n) => new Intl.NumberFormat(loc).format(n), pct: (n) => new Intl.NumberFormat(loc, { style: "percent" }).format(n / 100), say: (s) => this.say(s), btn: "primary", ghost: "secondary", pre: "of:ac:" }; }
+  /** Who a class at the station may hold: the learners of the organisation. */
+  private learners(): { id: string; name: string }[] { return [...this.X.people.values()].filter((p) => !p.left && p.role === "learner").map((p) => ({ id: p.id, name: p.name })); }
+  private roomPart(): string {
+    const teaches = this.X.may(this.who, "marks"), courses = rmCourses(this.X); if (!teaches || !(this.room.on("wall") || courses.some((c) => c.teachers.includes(this.who)))) return "";
+    return `<section class="of-form">${rmDriveHtml(this.room, this.who, "wall", courses, this.c.lang(), this.rm, this.roomNote)}</section><section class="of-form">${stTeachHtml(this.stations, "station", this.learners(), this.fresh, (ms) => this.at(ms), this.rm)}</section>`;
   }
   private at(ms: number): string { const l = this.c.lang(); return new Intl.DateTimeFormat(/^[a-z]{2,3}(-|$)/.test(l) && !l.startsWith("xx") ? l : "en", { dateStyle: "medium", timeStyle: "short", timeZone: "UTC" }).format(new Date(ms)); }
   private peoplePage(): string {
@@ -156,8 +201,10 @@ export class AcView {
     if (!a.startsWith("of:ac:")) return false; if (a.startsWith("of:ac:l:")) { this.note = null; return this.learn.act(a); }
     const [k = "", ...rest] = a.slice(6).split(":"), v = rest.join(":"), X = this.X, d = this.day; this.note = null; this.lessonWhy = []; this.qsWhy = []; this.pplWhy = [];
     if (k === "grid") { this.lessonGrid().act(v); this.qGrid().act(v); this.pGrid().act(v); return true; }
+    if (k === "rm") { this.roomNote = rmNote(this.t, rmAct(a.slice(6), this.room, this.who, "wall", rmCourses(X), this.c.lang(), (s) => this.say(s)) ?? ""); return true; }
+    if (k === "st") { if (v === "open") this.stations.open(this.who, "station", this.learners().map((p) => p.id), 60); else if (v === "close") this.stations.close(this.who, "station"); else if (v.startsWith("give:")) { const id = v.slice(5), r = this.stations.give(this.who, id); this.fresh = r.code ? { id, code: r.code } : null; } return true; }
     switch (k) {
-      case "sample": this.loadSample(); break;
+      case "sample": this.loadSample(); break; case "std": this.std(v); break; case "stdtake": this.take(v); break;
       case "new": { const m = (this.f["months"] ?? "").trim() ? this.whole("months") : null; if (!(this.f["title"] ?? "").trim()) { this.said({ ok: false, why: "empty" }, ""); break; } if (m !== null && !(m > 0)) { this.said({ ok: false, why: "due" }, ""); break; } const r = X.build(this.who, { title: this.f["title"]!.trim(), langs: ["x"], day: d, months: m, open: this.f["open"] === "yes" }); if (this.said(r, "ac_made")) { this.f["course"] = r.id!; delete this.f["title"]; delete this.f["months"]; } break; }
       case "send": this.said(X.send(this.who, v, d), "ac_sent"); break; case "publish": this.said(X.decide(this.who, v, true, d, { retake: this.f["retake"] === "yes" ? d : null }), "ac_published"); break; case "back": if (this.said(X.decide(this.who, v, false, d, { note: this.f["back"] ?? "" }), "ac_sent_back")) delete this.f["back"]; break;
       case "revise": if (this.said(X.revise(this.who, v, d), "ac_revised")) this.f["course"] = v; break; case "archive": this.said(X.archive(this.who, v, d), "ac_archived"); break;
@@ -194,6 +241,7 @@ export class AcView {
   }
   input(key: string, value: string): boolean {
     if (!key.startsWith("of:ac:")) return false; if (key.startsWith("of:ac:l:")) return this.learn.input(key, value); const k = key.slice(6);
+    if (k.startsWith("rm:")) { this.roomNote = rmNote(this.t, rmInput(k, value, this.room, this.who, "wall") ?? ""); return true; }
     if (k === "who") { if (this.X.people.has(value)) { this.who = value; this.note = null; this.L?.reset(); } } else if (k.startsWith("f:")) this.f[k.slice(2)] = value; else if (k.startsWith("grid:")) { const r = k.slice(5); void (this.lessonGrid().input(r, value) || this.qGrid().input(r, value) || this.pGrid().input(r, value)); }
     return true;
   }

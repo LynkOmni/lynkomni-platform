@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "be",
  "native": "Беларуская",
- "source_sha256": "18f16c1cf6b3da9c6f4280286fcc18cc9c250b91f5940bf5c7cef6bf99f0d01e",
+ "source_sha256": "51af814b66214a8c636ec64a92fe7a899cac683cecff9e8a1987906a94ae869d",
  "texts": {
   "pf_accountant_access": "Доступ для бухгалтара",
   "pf_active_cards": "Актыўныя карткі",
@@ -108,7 +108,6 @@
   "pf_consent_records": "Запісы згоды",
   "pf_consented_messages": "Паведамленні кліентам, якія далі згоду",
   "pf_consolidation": "Кансалідацыя",
-  "pf_contains": "Кожны офісны сэрвіс ад",
   "pf_contractors_volunteers": "Падрадчыкі і валанцёры",
   "pf_control_room": "Дыспетчарская",
   "pf_control_room_wall": "Сцяна дыспетчарскай",

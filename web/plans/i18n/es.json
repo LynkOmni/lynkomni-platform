@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "18f16c1cf6b3da9c6f4280286fcc18cc9c250b91f5940bf5c7cef6bf99f0d01e",
+ "source_sha256": "51af814b66214a8c636ec64a92fe7a899cac683cecff9e8a1987906a94ae869d",
  "texts": {
   "pf_accountant_access": "Acceso para el contador",
   "pf_active_cards": "Tarjetas activas",
@@ -108,7 +108,6 @@
   "pf_consent_records": "Registros de consentimiento",
   "pf_consented_messages": "Mensajes a clientes que aceptaron",
   "pf_consolidation": "Consolidación",
-  "pf_contains": "Cada servicio de oficina en el plan",
   "pf_contractors_volunteers": "Contratistas y voluntarios",
   "pf_control_room": "Sala de control",
   "pf_control_room_wall": "Pared de la sala de control",

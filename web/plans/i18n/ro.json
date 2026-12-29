@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "18f16c1cf6b3da9c6f4280286fcc18cc9c250b91f5940bf5c7cef6bf99f0d01e",
+ "source_sha256": "51af814b66214a8c636ec64a92fe7a899cac683cecff9e8a1987906a94ae869d",
  "texts": {
   "pf_accountant_access": "Acces pentru contabil",
   "pf_active_cards": "Carduri active",
@@ -108,7 +108,6 @@
   "pf_consent_records": "Evidența consimțămintelor",
   "pf_consented_messages": "Mesaje către clienții care au fost de acord",
   "pf_consolidation": "Consolidare",
-  "pf_contains": "Fiecare serviciu de birou de la",
   "pf_contractors_volunteers": "Colaboratori și voluntari",
   "pf_control_room": "Camera de control",
   "pf_control_room_wall": "Peretele camerei de control",

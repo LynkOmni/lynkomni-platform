@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "f08191e40ab1b231d47a98c15588654a9955501447391bcc45a98268abd359e3",
+ "source_sha256": "d19a4f146e1713e8ef758a861e1110c3cf8a526907ce1fef77930d29ac53d6f6",
  "texts": {
   "adp_alt": "Ne gösterdiği, göremeyenler için",
   "adp_files": "Fotoğraf veya video",
@@ -528,6 +528,26 @@
   "si_x_stop": "Üç kişi kandırıldığını söyledi",
   "si_x_why": "Geldiğinizde siparişleriniz hazır olsun diye",
   "si_yes": "Evet, herkes kullanabilir",
-  "title": "Kontrol merkezi"
+  "title": "Kontrol merkezi",
+  "aq_s_office": "Ofis",
+  "cp_sv_apart": "Dolar kuru yok: {list}",
+  "cp_sv_currency": "Para birimi",
+  "cp_sv_customers": "Müşteriler",
+  "cp_sv_day": "Gün",
+  "cp_sv_given": "Aylık indirim",
+  "cp_sv_month": "Ay",
+  "cp_sv_note": "Kendi satışlarımız planlarda zaten sayıldı, bu yüzden asla yeniden eklenmez.",
+  "cp_sv_own": "LynkSaver ile satılan kendi planlarımız",
+  "cp_sv_pay": "Aylık ödemeleri",
+  "cp_sv_period": "Dönem",
+  "cp_sv_plans": "Planlar",
+  "cp_sv_received": "Alındı",
+  "cp_sv_share": "LynkOmni payı",
+  "cp_sv_step": "{n} plan",
+  "cp_sv_step_one": "1 plan",
+  "cp_sv_step_top": "{n} veya daha fazla plan",
+  "cp_sv_steps": "Plan sayısına göre müşteriler",
+  "cp_sv_week": "Hafta",
+  "cp_sv_year": "Yıl"
  }
 }

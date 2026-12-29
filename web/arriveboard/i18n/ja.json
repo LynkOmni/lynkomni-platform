@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "e8253e618dd52e5034a46ed82c0bc085b3714481ef02ec5f2a86b8aa398b0838",
+ "source_sha256": "bf4ad8f5f4f657ba7b8013c22707760e7a906ad8dd01f89cd6382f85dd1d3a87",
  "texts": {
   "ab_add": "追加",
   "ab_bay": "のりば",
@@ -26,6 +26,9 @@
   "ab_out": "出発",
   "ab_plan": "時刻表どおり",
   "ab_ramp": "段差なし",
+  "ab_runs": "この場所の運行状況",
+  "ab_runs_few": "数値は到着{n}件から表示されます。",
+  "ab_runs_stay": "ここでの平均停車時間",
   "ab_say": "{line}、{place}：{bay}のりばに到着しました。",
   "ab_stale": "時刻が変わっている可能性があります。この画面は最新ではありません。",
   "ab_time": "時間",

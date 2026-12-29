@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "dece0da485ef7f2d94c283a8200b44f3b0cbbf971b9eb9e15282c6533acec685",
+ "source_sha256": "395e270ba76515cf475a8d465f9d169d985f0a67a13c5514a967b02b5e6bc634",
  "texts": {
   "account_menu": "Account",
   "action_add": "Aggiungi il primo",
@@ -488,7 +488,6 @@
   "emp_why_unsent": "Restano da inviare molte registrazioni.",
   "ex_fill": "Può compilare o scegliere",
   "ex_more": "e altri {n}",
-  "ex_none": "In questa schermata non c'è nulla da premere.",
   "ex_off": "Non disponibile ora: {why}",
   "ex_press": "Può premere",
   "ex_tap": "Scelga una riga per vedere dove si trova. Non viene premuto nulla.",
@@ -1596,6 +1595,7 @@
   "your_handle_business": "L'handle della sua attività",
   "your_handle_partner": "Il suo handle da partner",
   "your_handle_shop": "L'handle del suo negozio",
-  "your_handle_user": "Il suo nome utente"
+  "your_handle_user": "Il suo nome utente",
+  "ex_empty": "In questa schermata non c'è nulla da premere."
  }
 }

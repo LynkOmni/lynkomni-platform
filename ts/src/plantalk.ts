@@ -24,7 +24,7 @@ export class PlanTalk {
     const outside = !["asked", "agreed", "booked", "waiting"].includes(p.state) ? "" : this.out.has(p.id) ? say("info", t("pp_d_outok")) : acts(btn(`getout:${p.id}`, "pp_d_out"));
     if (p.pay !== "online" || !["booked", "done"].includes(p.state)) return outside;
     if (!x) {
-      if (p.state === "booked" && !this.came.has(p.id) && !this.passed()) return `${this.X ? "" : acts(btn(`getday2:${p.id}`, "pp_d_day"))}${outside}`; if (this.open !== p.id) return `${acts(btn(`getbad:${p.id}`, "pp_d_bad"))}${outside}`;
+      if (p.state === "booked" && !this.came.has(p.id) && !this.passed()) return `${this.X ? "" : acts(btn(`getday2:${p.id}`, "pp_day_come"))}${outside}`; if (this.open !== p.id) return `${acts(btn(`getbad:${p.id}`, "pp_d_bad"))}${outside}`;
       return `<div class="pp-talk"><p class="note">${e(t("pp_d_how"))}</p><div class="acl-form">${field("getwhy", "pp_d_why", this.why, t("pp_d_why_eg"), "")}${select("getpart", "pp_d_back", PT_SHARES.map((n): [string, string] => [String(n), money(this.whole(p, n))]), String(this.part))}</div>${acts(btn(`getclaim:${p.id}`, "pp_d_send", "primary") + btn("getbad:", "of_cancel"))}</div>`;
     }
     if (x.state === "settled") return x.gives ? "" : say("info", t("pp_d_set", { amount: money(0) })); const line = `<p class="note">${e(t("pp_d_asked", { amount: money(x.asks) }))}</p>`;

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "51649b0e7ade820213026ec97b5f4e6c35e71ebd54d00624e451dd2935fa5b6a",
+ "source_sha256": "a2a3e0ea3c27aeda7dd1bfd16a8d96052cb94a409d7c8cdc10c99f70152f2dbc",
  "texts": {
   "nm_academy": "पाठ्यक्रम और प्रशिक्षण",
   "nm_acc": "लेखा",
@@ -58,7 +58,6 @@
   "nm_motion": "रोज़ की ट्रैकिंग",
   "nm_mpay": "भुगतान",
   "nm_now_called": "{old} अब {name} है।",
-  "nm_ops": "ऑफ़िस पैक",
   "nm_part_of": "{name} का हिस्सा",
   "nm_pc": "कंप्यूटर",
   "nm_pos": "बिक्री काउंटर",
@@ -85,7 +84,6 @@
   "nm_stat": "विश्लेषण",
   "nm_status": "सेवा की स्थिति",
   "nm_stock": "स्टॉक",
-  "nm_suite": "सब एक में",
   "nm_support": "सहायता",
   "nm_survey": "सर्वेक्षण",
   "nm_tab": "टैबलेट",
@@ -93,6 +91,7 @@
   "nm_vcard": "वर्चुअल कार्ड",
   "nm_vote": "मतदान",
   "nm_welcome_start": "यहाँ से शुरू करें",
-  "nm_welcome_title": "{name} में आपका स्वागत है"
+  "nm_welcome_title": "{name} में आपका स्वागत है",
+  "nm_saver": "कई प्लान पर छूट"
  }
 }

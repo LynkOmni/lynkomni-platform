@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "45eee6b82311fffe101c98890bd2a6bdc6b12acb1df3b848d73cdac352b756c9",
+ "source_sha256": "cc7d4d06b83995f86b61931747a3e559baafd991cd3aaccd9ead83a318af2aab",
  "texts": {
   "bp_agree": "{n}. Ndemera",
   "bp_alert": "Hari imenyesha ry'umutekano. Fungura Ubutumwa urisome.",
@@ -118,6 +118,11 @@
   "ch_text": "Ohereza ubutumwa bugufi",
   "ch_voice": "Hamagara ibikubiyemo by'ijwi",
   "ch_working": "Akanya gato, turimo kubikora.",
-  "title": "LynkPOS kuri telefone ifite utubuto"
+  "title": "LynkPOS kuri telefone ifite utubuto",
+  "bp_pl_next": "Ubwishyu bukurikira ku wa {date}: {price}",
+  "bp_pl_on": "LynkSaver {n}: uzigama {amount} ({pct})",
+  "bp_pl_one": "LynkSaver 1: indi imwe kugira ngo uzigame",
+  "bp_pl_zero": "LynkSaver: zigama kugeza kuri {pct}",
+  "bp_plans": "{n}. Gahunda zawe"
  }
 }

@@ -12,7 +12,7 @@ ADDR = json.load(open(os.path.join(ROOT, "catalog", "addresses.v1.json"), encodi
 
 class Apis(unittest.TestCase):
     def test_every_billing_family_has_exactly_one_api(self):
-        fams = [a["family"] for a in R["apis"] if a["family"] not in ("platform", "storefront")]        # LynkMarket has no price of its own
+        fams = [a["family"] for a in R["apis"] if a["family"] not in ("platform", "storefront", "own_apps")]        # LynkMarket and own apps have no price of their own
         self.assertEqual(sorted(fams), sorted(billing.SERVICES))
 
     def test_ids_unique_sections_known_usage_priced_in_billing(self):
@@ -22,7 +22,7 @@ class Apis(unittest.TestCase):
             self.assertIn(a["build_section"], ORDER, a["id"])
             u = a["usage"]
             self.assertTrue(u in billing.API_PRICES or u in R["usage_kinds"], a["id"])
-            if a["family"] in ("lynkops", "lynksuite"): self.assertEqual(u, "as_members", a["id"])
+            if a["family"] == "own_apps": self.assertEqual(u, "as_members", a["id"])
             if a["family"] in ("lynkmpay", "lynkrecover", "lynkcheckout"): self.assertEqual(u, "existing_tier_fees", a["id"])   # money services add no fee
         for k in R["usage_kinds"]["tracking_and_maps"].split(", "):
             self.assertIn(k, billing.API_PRICES)

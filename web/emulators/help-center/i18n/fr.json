@@ -289,6 +289,12 @@
   "hp_thanks": "Merci. Votre réponse a été comptée une fois.",
   "hp_why": "Qu'est-ce qui n'allait pas ?",
   "hp_yes": "Oui",
-  "title": "Page d'aide"
+  "title": "Page d'aide",
+  "hp_a_saver_b1": "L’économie augmente avec chaque formule, jusqu’à la cinquième. La page des formules montre ce que vous économisez vraiment avant votre accord.",
+  "hp_a_saver_b2": "Chaque formule ajoutée coûte au moins un quart de son propre prix : vous pouvez donc économiser moins que le pourcentage le plus élevé.",
+  "hp_a_saver_b3": "Une formule arrêtée compte jusqu’à la fin de la période payée. Ensuite, les autres formules coûtent un peu plus. Ce qui est déjà payé n’est jamais facturé de nouveau.",
+  "hp_a_saver_b4": "Vous pouvez arrêter, mettre en pause ou échanger une formule à tout moment sur la page des formules.",
+  "hp_a_saver_s": "Plus vous avez de formules payantes, moins chacune coûte. La remise démarre toute seule avec votre deuxième formule.",
+  "hp_a_saver_t": "Comment fonctionne LynkSaver ?"
  }
 }

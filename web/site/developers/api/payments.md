@@ -26,6 +26,13 @@ curl "https://api.lynkomni.com/v1/payments/payments" \
   -H "Authorization: Bearer $LYNKOMNI_KEY"
 ```
 
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| after | GET /v1/payments/payments?after= |
+| only | GET /v1/payments/payments?only= |
+
 ## payments:payments.read
 
 | Field | Type | Optional |

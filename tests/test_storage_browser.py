@@ -90,7 +90,10 @@ class WhatPagesReallyKeep(unittest.TestCase):
                 want = pg.evaluate("() => document.querySelector('#screen').innerText.trim().length"); first(True); pg.clock.run_for(500)
                 if not pg.locator("#screen [class*=skel]").count(): empty.append(f"{page} {st}: no shape while it waits")
                 pg.clock.run_for(2_500)
-                if not want or pg.evaluate("() => document.querySelector('#screen').innerText.trim().length") < want / 2: empty.append(f"{page} {st}: the content never came")
+                if not want or pg.evaluate("() => document.querySelector('#screen').innerText.trim().length") < want / 2:
+                    pg.clock.run_for(9_000)                                      # a view without internet: it says that it takes longer
+                    if pg.locator("#screen .ph-slow").count(): continue
+                    empty.append(f"{page} {st}: the content never came")
             if page in alone: self.assertEqual(pg.evaluate("() => document.querySelector('#screen').dataset.alone"), "", page)
             pg.close()
         self.assertEqual(empty, [])

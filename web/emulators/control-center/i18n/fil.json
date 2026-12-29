@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "f08191e40ab1b231d47a98c15588654a9955501447391bcc45a98268abd359e3",
+ "source_sha256": "d19a4f146e1713e8ef758a861e1110c3cf8a526907ce1fef77930d29ac53d6f6",
  "texts": {
   "adp_alt": "Ano ang makikita, para sa hindi nakakakita",
   "adp_files": "Larawan o video",
@@ -528,6 +528,26 @@
   "si_x_stop": "Tatlong tao ang nagsabing nilinlang sila nito",
   "si_x_why": "Para handa na ang mga order mo pagdating mo",
   "si_yes": "Oo, puwedeng gamitin ng lahat",
-  "title": "Sentro ng kontrol"
+  "title": "Sentro ng kontrol",
+  "aq_s_office": "Opisina",
+  "cp_sv_apart": "Walang palitan sa dolyar: {list}",
+  "cp_sv_currency": "Pera",
+  "cp_sv_customers": "Mga customer",
+  "cp_sv_day": "Araw",
+  "cp_sv_given": "Diskuwento kada buwan",
+  "cp_sv_month": "Buwan",
+  "cp_sv_note": "Nabilang na sa mga plano ang sarili naming benta, kaya hindi na ito idinaragdag muli.",
+  "cp_sv_own": "Sarili naming plano na nabenta gamit ang LynkSaver",
+  "cp_sv_pay": "Bayad nila kada buwan",
+  "cp_sv_period": "Panahon",
+  "cp_sv_plans": "Mga plano",
+  "cp_sv_received": "Natanggap",
+  "cp_sv_share": "Bahagi ng LynkOmni",
+  "cp_sv_step": "{n} plan",
+  "cp_sv_step_one": "1 plan",
+  "cp_sv_step_top": "{n} plan o higit pa",
+  "cp_sv_steps": "Mga customer ayon sa bilang ng plan",
+  "cp_sv_week": "Linggo",
+  "cp_sv_year": "Taon"
  }
 }

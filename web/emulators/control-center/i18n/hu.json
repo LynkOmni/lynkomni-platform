@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "f08191e40ab1b231d47a98c15588654a9955501447391bcc45a98268abd359e3",
+ "source_sha256": "d19a4f146e1713e8ef758a861e1110c3cf8a526907ce1fef77930d29ac53d6f6",
  "texts": {
   "adp_alt": "Mit mutat, azoknak, akik nem látják",
   "adp_files": "Fotó vagy videó",
@@ -528,6 +528,26 @@
   "si_x_stop": "Hárman mondták, hogy becsapta őket",
   "si_x_why": "Hogy a rendelései készen várják",
   "si_yes": "Igen, mindenki használhatja",
-  "title": "Irányítóközpont"
+  "title": "Irányítóközpont",
+  "aq_s_office": "Iroda",
+  "cp_sv_apart": "Nincs dollárárfolyam: {list}",
+  "cp_sv_currency": "Pénznem",
+  "cp_sv_customers": "Ügyfelek",
+  "cp_sv_day": "Nap",
+  "cp_sv_given": "Kedvezmény havonta",
+  "cp_sv_month": "Hónap",
+  "cp_sv_note": "A saját eladásainkat a csomagoknál már beszámítottuk, ezért soha nem adjuk hozzá újra.",
+  "cp_sv_own": "Saját csomagjaink a LynkSaver kedvezményével",
+  "cp_sv_pay": "Havonta fizetnek",
+  "cp_sv_period": "Időszak",
+  "cp_sv_plans": "Csomagok",
+  "cp_sv_received": "Megérkezett",
+  "cp_sv_share": "A LynkOmni része",
+  "cp_sv_step": "{n} csomag",
+  "cp_sv_step_one": "1 csomag",
+  "cp_sv_step_top": "{n} vagy több csomag",
+  "cp_sv_steps": "Ügyfelek a csomagok száma szerint",
+  "cp_sv_week": "Hét",
+  "cp_sv_year": "Év"
  }
 }

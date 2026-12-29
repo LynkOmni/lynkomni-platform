@@ -13,3 +13,4 @@
 .tv[data-turn="sideways"] .ab-table td, .tv[data-turn="sideways"] .ab-table tbody th { padding-inline: 5px; font-size: 15px; } .tv[data-turn="sideways"] .ab-table .ab-state { min-inline-size: 0; } .tv[data-turn="sideways"] .ab-table .ab-time { min-inline-size: 58px; }
 .ab-table thead td { border: 0; padding: 0; } .ab-table .ab-time { white-space: nowrap; }
 .ab-table tr[data-trip="here"] .ab-line, .ab-table tr[data-trip="here"] .ab-place small { color: var(--text-primary); }
+.ab-runs { margin-block-start: 12px; } .ab-runs h3 { margin: 0 0 6px; font: 700 15px var(--font-heading); } .ab-runs dl { margin: 0; display: grid; gap: 4px; } .ab-runs dl div { display: flex; justify-content: space-between; gap: 12px; } .ab-runs dt { min-inline-size: 0; overflow-wrap: anywhere; } .ab-runs dd { margin: 0; font-weight: 600; }

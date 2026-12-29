@@ -1,0 +1,206 @@
+{
+ "am": {
+  "dir": "ltr",
+  "text": "በLynkOmni ያረጋግጡ"
+ },
+ "ar": {
+  "dir": "rtl",
+  "text": "التحقق عبر LynkOmni"
+ },
+ "be": {
+  "dir": "ltr",
+  "text": "Праверыць праз LynkOmni"
+ },
+ "bg": {
+  "dir": "ltr",
+  "text": "Проверка с LynkOmni"
+ },
+ "bn": {
+  "dir": "ltr",
+  "text": "LynkOmni দিয়ে যাচাই করুন"
+ },
+ "bs": {
+  "dir": "ltr",
+  "text": "Provjeri putem LynkOmni"
+ },
+ "ckb": {
+  "dir": "rtl",
+  "text": "بە LynkOmni بپشکنە"
+ },
+ "de": {
+  "dir": "ltr",
+  "text": "Mit LynkOmni prüfen"
+ },
+ "el": {
+  "dir": "ltr",
+  "text": "Έλεγχος με το LynkOmni"
+ },
+ "en": {
+  "dir": "ltr",
+  "text": "Check with LynkOmni"
+ },
+ "es": {
+  "dir": "ltr",
+  "text": "Comprobar con LynkOmni"
+ },
+ "fa": {
+  "dir": "rtl",
+  "text": "بررسی با LynkOmni"
+ },
+ "fil": {
+  "dir": "ltr",
+  "text": "Suriin gamit ang LynkOmni"
+ },
+ "fr": {
+  "dir": "ltr",
+  "text": "Vérifier avec LynkOmni"
+ },
+ "ha": {
+  "dir": "ltr",
+  "text": "Tabbatar da LynkOmni"
+ },
+ "he": {
+  "dir": "rtl",
+  "text": "בדיקה עם LynkOmni"
+ },
+ "hi": {
+  "dir": "ltr",
+  "text": "LynkOmni से जाँचें"
+ },
+ "hr": {
+  "dir": "ltr",
+  "text": "Provjeri putem LynkOmni"
+ },
+ "hu": {
+  "dir": "ltr",
+  "text": "Ellenőrzés a LynkOmni segítségével"
+ },
+ "id": {
+  "dir": "ltr",
+  "text": "Periksa dengan LynkOmni"
+ },
+ "it": {
+  "dir": "ltr",
+  "text": "Verifica con LynkOmni"
+ },
+ "ja": {
+  "dir": "ltr",
+  "text": "LynkOmniで確認"
+ },
+ "ko": {
+  "dir": "ltr",
+  "text": "LynkOmni로 확인하기"
+ },
+ "ms": {
+  "dir": "ltr",
+  "text": "Semak dengan LynkOmni"
+ },
+ "nb": {
+  "dir": "ltr",
+  "text": "Kontroller med LynkOmni"
+ },
+ "nl": {
+  "dir": "ltr",
+  "text": "Controleren met LynkOmni"
+ },
+ "pl": {
+  "dir": "ltr",
+  "text": "Sprawdź z LynkOmni"
+ },
+ "ps": {
+  "dir": "rtl",
+  "text": "د LynkOmni له لارې یې وګورئ"
+ },
+ "pt": {
+  "dir": "ltr",
+  "text": "Verificar com o LynkOmni"
+ },
+ "qu": {
+  "dir": "ltr",
+  "text": "LynkOmniwan qhaway"
+ },
+ "ro": {
+  "dir": "ltr",
+  "text": "Verificați cu LynkOmni"
+ },
+ "ru": {
+  "dir": "ltr",
+  "text": "Проверить через LynkOmni"
+ },
+ "rw": {
+  "dir": "ltr",
+  "text": "Genzura ukoresheje LynkOmni"
+ },
+ "sd": {
+  "dir": "rtl",
+  "text": "LynkOmni سان جاچيو"
+ },
+ "sm": {
+  "dir": "ltr",
+  "text": "Siaki i le LynkOmni"
+ },
+ "sr": {
+  "dir": "ltr",
+  "text": "Провери преко LynkOmni"
+ },
+ "sr-Latn": {
+  "dir": "ltr",
+  "text": "Proveri preko LynkOmni"
+ },
+ "sv": {
+  "dir": "ltr",
+  "text": "Kontrollera med LynkOmni"
+ },
+ "sw": {
+  "dir": "ltr",
+  "text": "Thibitisha kwa LynkOmni"
+ },
+ "ta": {
+  "dir": "ltr",
+  "text": "LynkOmni மூலம் சரிபாருங்கள்"
+ },
+ "th": {
+  "dir": "ltr",
+  "text": "ตรวจสอบด้วย LynkOmni"
+ },
+ "tr": {
+  "dir": "ltr",
+  "text": "LynkOmni ile doğrula"
+ },
+ "ug": {
+  "dir": "rtl",
+  "text": "LynkOmni بىلەن تەكشۈرۈڭ"
+ },
+ "uk": {
+  "dir": "ltr",
+  "text": "Перевірити через LynkOmni"
+ },
+ "ur": {
+  "dir": "rtl",
+  "text": "LynkOmni سے جانچیں"
+ },
+ "vi": {
+  "dir": "ltr",
+  "text": "Kiểm tra bằng LynkOmni"
+ },
+ "yi": {
+  "dir": "rtl",
+  "text": "קאָנטראָלירט מיט LynkOmni"
+ },
+ "yo": {
+  "dir": "ltr",
+  "text": "Ẹ yẹ̀ ẹ́ wò pẹ̀lú LynkOmni"
+ },
+ "zh-Hans": {
+  "dir": "ltr",
+  "text": "使用 LynkOmni 核验"
+ },
+ "zh-Hant": {
+  "dir": "ltr",
+  "text": "使用 LynkOmni 核驗"
+ },
+ "zu": {
+  "dir": "ltr",
+  "text": "Hlola nge-LynkOmni"
+ }
+}

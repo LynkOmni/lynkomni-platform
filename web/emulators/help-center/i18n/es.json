@@ -289,6 +289,12 @@
   "hp_thanks": "Gracias. Su respuesta se contó una vez.",
   "hp_why": "¿Qué estaba mal?",
   "hp_yes": "Sí",
-  "title": "Página de ayuda"
+  "title": "Página de ayuda",
+  "hp_a_saver_b1": "El ahorro crece con cada plan, hasta el quinto. La página de planes muestra lo que ahorra de verdad antes de que acepte.",
+  "hp_a_saver_b2": "Cada plan que añade cuesta al menos una cuarta parte de su precio, por lo que puede ahorrar menos que el porcentaje más alto.",
+  "hp_a_saver_b3": "Un plan que deja cuenta hasta el final de lo que ya pagó. Después, los demás planes cuestan un poco más. Lo ya pagado nunca se cobra otra vez.",
+  "hp_a_saver_b4": "Puede dejar, pausar o cambiar un plan en cualquier momento en la página de planes.",
+  "hp_a_saver_s": "Cuantos más planes de pago tenga, menos cuesta cada uno. Empieza solo con su segundo plan.",
+  "hp_a_saver_t": "¿Cómo funciona LynkSaver?"
  }
 }

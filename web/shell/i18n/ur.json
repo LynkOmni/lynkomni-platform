@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ur",
  "native": "اردو",
- "source_sha256": "dece0da485ef7f2d94c283a8200b44f3b0cbbf971b9eb9e15282c6533acec685",
+ "source_sha256": "395e270ba76515cf475a8d465f9d169d985f0a67a13c5514a967b02b5e6bc634",
  "texts": {
   "account_menu": "اکاؤنٹ",
   "action_add": "پہلا شامل کریں",
@@ -488,7 +488,6 @@
   "emp_why_unsent": "بہت سے ریکارڈ ابھی بھیجنے باقی ہیں۔",
   "ex_fill": "آپ بھر یا چن سکتے ہیں",
   "ex_more": "اور {n} مزید",
-  "ex_none": "اس اسکرین پر دبانے کے لیے کچھ نہیں ہے۔",
   "ex_off": "ابھی دستیاب نہیں: {why}",
   "ex_press": "آپ دبا سکتے ہیں",
   "ex_tap": "کہاں ہے یہ دیکھنے کے لیے ایک سطر چنیں۔ کچھ بھی نہیں دبایا جائے گا۔",
@@ -1596,6 +1595,7 @@
   "your_handle_business": "آپ کے کاروبار کا ہینڈل",
   "your_handle_partner": "آپ کا پارٹنر ہینڈل",
   "your_handle_shop": "آپ کی دکان کا ہینڈل",
-  "your_handle_user": "آپ کا صارف نام"
+  "your_handle_user": "آپ کا صارف نام",
+  "ex_empty": "اس اسکرین پر دبانے کے لیے کچھ نہیں ہے۔"
  }
 }

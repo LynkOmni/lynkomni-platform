@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "dece0da485ef7f2d94c283a8200b44f3b0cbbf971b9eb9e15282c6533acec685",
+ "source_sha256": "395e270ba76515cf475a8d465f9d169d985f0a67a13c5514a967b02b5e6bc634",
  "texts": {
   "account_menu": "Account",
   "action_add": "Add the first one",
@@ -488,7 +488,6 @@
   "emp_why_unsent": "Many records are still to be sent.",
   "ex_fill": "You can fill in or choose",
   "ex_more": "and {n} more",
-  "ex_none": "There is nothing to press on this screen.",
   "ex_off": "Not available now: {why}",
   "ex_press": "You can press",
   "ex_tap": "Choose a line to see where it is. Nothing is pressed.",
@@ -1596,6 +1595,7 @@
   "your_handle_business": "Your business handle",
   "your_handle_partner": "Your partner handle",
   "your_handle_shop": "Your shop handle",
-  "your_handle_user": "Your username"
+  "your_handle_user": "Your username",
+  "ex_empty": "There is nothing to press on this screen."
  }
 }

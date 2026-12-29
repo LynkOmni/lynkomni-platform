@@ -298,6 +298,14 @@
     "@type": "Answer",
     "text": "Wani mutum ya gano ya karya doka. Muna gaya maka wacce da dalili."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Yaya LynkSaver yake aiki?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yayin da kuke da ƙarin tsarukan da kuke biya, kowanne yana ƙara araha. Yana farawa da kansa da tsari na biyu."
+   }
   }
  ]
 }

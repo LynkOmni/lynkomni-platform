@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "dece0da485ef7f2d94c283a8200b44f3b0cbbf971b9eb9e15282c6533acec685",
+ "source_sha256": "395e270ba76515cf475a8d465f9d169d985f0a67a13c5514a967b02b5e6bc634",
  "texts": {
   "account_menu": "Konto",
   "action_add": "Den ersten Eintrag hinzufügen",
@@ -488,7 +488,6 @@
   "emp_why_unsent": "Viele Einträge müssen noch gesendet werden.",
   "ex_fill": "Sie können ausfüllen oder auswählen",
   "ex_more": "und {n} weitere",
-  "ex_none": "Auf diesem Bildschirm gibt es nichts zu drücken.",
   "ex_off": "Jetzt nicht verfügbar: {why}",
   "ex_press": "Sie können drücken",
   "ex_tap": "Wählen Sie eine Zeile, um zu sehen, wo es ist. Es wird nichts gedrückt.",
@@ -1596,6 +1595,7 @@
   "your_handle_business": "Das Handle Ihres Unternehmens",
   "your_handle_partner": "Ihr Partner-Handle",
   "your_handle_shop": "Das Handle Ihres Geschäfts",
-  "your_handle_user": "Ihr Benutzername"
+  "your_handle_user": "Ihr Benutzername",
+  "ex_empty": "Auf diesem Bildschirm gibt es nichts zu drücken."
  }
 }

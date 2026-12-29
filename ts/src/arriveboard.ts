@@ -66,6 +66,22 @@ export class LiveArrivals {
     const call = all.filter((r) => r.state === "here" && r.hereAt !== null).sort((a, b) => b.hereAt! - a.hereAt!)[0];
     return { rows: all.slice(page * size, (page + 1) * size), page, pages, fresh: this.fresh(now), call: call ? { row: call, key: `${call.id}:${call.hereAt}` } : null };
   }
+  /** How the place runs, from what was really seen: the share that came in on time and the average time at the berth or stop. Nothing below
+   *  figures_from arrivals, and never one ship, vehicle or company alone. */
+  runs(now: number): { n: number; onTimeBp: number; stay: number | null } | null {
+    const seen: { late: number; stay: number | null }[] = [];
+    for (const [id, x] of this.trips) {
+      if (x.way !== "in") continue; const today = x.daily ? this.wall(x.daily, 0) : x.planned; if (today === null) continue; const days = new Map<number, AbFact[]>();
+      for (const y of this.facts.get(id) ?? []) if (y.at <= now) { const k = x.daily ? Math.round((y.at - today) / (1440 * ABMIN)) : 0; days.set(k, [...(days.get(k) ?? []), y]); }
+      for (const [k, f] of days) {
+        let here: number | null = null, left: number | null = null; const planned = x.daily ? this.wall(x.daily, k) ?? today : today;
+        for (const y of f) if (y.what === "here") here ??= y.at; else if (y.what === "not_here") here = null; else if (y.what === "left") left ??= y.at; else if (y.what === "not_left") left = null;
+        if (here !== null) seen.push({ late: (here - planned) / ABMIN, stay: left !== null && left >= here ? (left - here) / ABMIN : null });
+      }
+    }
+    if (seen.length < AB.figures_from) return null; const stays = seen.flatMap((x) => x.stay ?? []);
+    return { n: seen.length, onTimeBp: Math.floor((seen.filter((x) => x.late < AB.late_from_minutes).length * 20000 + seen.length) / (2 * seen.length)), stay: stays.length < AB.figures_from ? null : Math.round(stays.reduce((a, b) => a + b, 0) / stays.length) };
+  }
   /** Staff say it will be later: one step more than what the board shows now. */
   later(id: string, now: number, fact: string): AbFact | null { const r = this.row(id, now); if (!r || !["on_time", "late", "timetable", "no_word"].includes(r.state)) return null; const time = r.time + AB.late_step_minutes * ABMIN; return time - r.planned > AB.late_max_minutes * ABMIN ? null : { id: fact, trip: id, what: "expected", at: now, by: "staff", time }; }
 }
@@ -100,8 +116,9 @@ export function abStaffHtml(b: LiveArrivals, now: number, L: AbLook, form?: AbFo
   const list = b.rows(now).map((r) => `<li><p><strong><bdi>${abE(r.line)}</bdi> <bdi>${abE(r.place)}</bdi></strong> <span>${abE(L.clock(r.time))}${r.bay ? ` · ${abE(t("ab_bay"))} <bdi>${abE(r.bay)}</bdi>` : ""} · ${abE(abState(r, L))}</span></p><div class="ab-say" data-order="fixed" data-why="steps">${r.state === "left" ? btn("not_left", r.id, t("ab_undo")) : r.state === "cancelled" ? btn("not_cancelled", r.id, t("ab_undo"))
     : r.state === "here" ? btn("left", r.id, t("ab_left")) + btn("not_here", r.id, t("ab_undo")) : btn("here", r.id, t("ab_here")) + btn("later", r.id, t("ab_more", { n: step })) + btn("cancelled", r.id, t("ab_off"))}</div></li>`).join("");
   const f = form, fld = (k: "line" | "place" | "bay" | "time", w: string, hint: string, type = "text"): string => `<label class="field" for="ab-${k}"><span>${abE(w)}</span><input id="ab-${k}" type="${type}" data-in="ab:${k}" value="${abE(f![k])}" placeholder="${abE(hint)}" autocomplete="off"${f!.bad === k ? ' aria-invalid="true"' : ""}></label>`;
+  const g = b.runs(now), pct = (bp: number): string => new Intl.NumberFormat(L.locale, { style: "percent", maximumFractionDigits: 0 }).format(bp / 10000), figs = `<section class="ab-runs"><h3>${abE(t("ab_runs"))}</h3>${g ? `<dl><div><dt>${abE(t("ab_runs_on"))}</dt><dd>${abE(pct(g.onTimeBp))}</dd></div>${g.stay === null ? "" : `<div><dt>${abE(t("ab_runs_stay"))}</dt><dd>${abE(abMinutes(g.stay, L.locale))}</dd></div>`}</dl>` : `<p class="sub">${abE(t("ab_runs_few", { n: new Intl.NumberFormat(L.locale).format(AB.figures_from) }))}</p>`}</section>`;
   return `${list ? `<ul class="ab-staff" data-order="fixed" data-why="time_size">${list}</ul>` : `<p class="sub">${abE(t("ab_none"))}</p>`}${f ? `<div class="ab-form"><div class="ab-say">${(["in", "out"] as const).map((w) => btn("way", w, t(w === "in" ? "ab_in" : "ab_out"), f.way === w)).join("")}</div>${fld("line", t("ab_line"), "12")}${fld("place", t(f.way === "in" ? "ab_from" : "ab_to"), L.sample ?? "")}${fld("time", t("ab_time"), "08:30", "time")}${fld("bay", t("ab_bay"), "3")}
-    <div class="ab-say">${btn("daily", "", t("ab_every"), f.daily)}</div><button type="button" class="primary" data-act="ab:add">${abE(t("ab_add"))}</button></div>` : ""}`;
+    <div class="ab-say">${btn("daily", "", t("ab_every"), f.daily)}</div><button type="button" class="primary" data-act="ab:add">${abE(t("ab_add"))}</button></div>` : ""}${figs}`;
 }
 /** What a press on the staff's side means. The host gives the ids and the moment of a wall time today. */
 export function abAct(a: string, b: LiveArrivals, now: number, id: () => string, form?: AbForm, at?: (hhmm: string) => number | null): AbFact | "form" | null {

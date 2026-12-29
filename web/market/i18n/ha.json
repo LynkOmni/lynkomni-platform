@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "8938696b3be75e4d27279c7c6e41e690d80bb6cdd7d47620e5e0db255880b7fd",
+ "source_sha256": "9c59a549dc920e86f4a720f4ee126df958977f7d79f83ae528fdb58e1b054fb4",
  "texts": {
   "mk_accept": "Karɓa",
   "mk_add": "Saka a kwando",
@@ -362,6 +362,11 @@
   "mkd_up": "{n}% fiye da baya",
   "mkd_visits": "Ziyara: {n}",
   "mkd_wants": "Mai saye yana son: {what}",
-  "mkd_words_few": "Kalma tana bayyana ne kawai bayan ziyara {n}."
+  "mkd_words_few": "Kalma tana bayyana ne kawai bayan ziyara {n}.",
+  "mk_all": "Dukkan shaguna a lokaci guda",
+  "mk_all_go": "Yi oda daga dukkan shaguna",
+  "mk_all_note": "Kowane shago yana samun odarsa da biyan kuɗinsa, kuma yana ganin abin da kuka saya a wurinsa kawai.",
+  "mk_all_save": "Idan aka saya tare, za ku adana {amount} ({pct}).",
+  "mk_all_sent": "Odarku sun isa shagunan."
  }
 }

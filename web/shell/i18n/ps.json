@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "dece0da485ef7f2d94c283a8200b44f3b0cbbf971b9eb9e15282c6533acec685",
+ "source_sha256": "395e270ba76515cf475a8d465f9d169d985f0a67a13c5514a967b02b5e6bc634",
  "texts": {
   "account_menu": "حساب",
   "action_add": "لومړی زیات کړئ",
@@ -488,7 +488,6 @@
   "emp_why_unsent": "ډېر ریکارډونه لا نه دي لېږل شوي.",
   "ex_fill": "تاسو ډکولی یا ټاکلی شئ",
   "ex_more": "او {n} نور",
-  "ex_none": "په دې پرده کې د کېکاږلو څه نشته.",
   "ex_off": "اوس نشته: {why}",
   "ex_press": "تاسو کېکاږلی شئ",
   "ex_tap": "یوه کرښه وټاکئ چې وګورئ چېرته ده. هېڅ شی نه کېکاږل کېږي.",
@@ -1596,6 +1595,7 @@
   "your_handle_business": "ستاسو د سوداګرۍ پېژند",
   "your_handle_partner": "ستاسو د شریک پېژند",
   "your_handle_shop": "ستاسو د هټۍ پېژند",
-  "your_handle_user": "ستاسو کارن نوم"
+  "your_handle_user": "ستاسو کارن نوم",
+  "ex_empty": "په دې پرده کې د کېکاږلو څه نشته."
  }
 }

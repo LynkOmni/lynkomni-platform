@@ -47,7 +47,7 @@ function current(root: HTMLElement): HTMLElement | null {
   if (a && root.contains(a)) return a;
   return lastOnScreen && root.contains(lastOnScreen) ? lastOnScreen : null;
 }
-const FOCUSABLE = "button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), [tabindex='0']";
+const FOCUSABLE = "button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex='0']";
 
 /** Moves focus to the nearest visible control in a direction (spatial navigation for arrows, remotes and pads). The first press
  *  with nothing focused lands on the first control. Returns true when focus moved. */
@@ -184,7 +184,7 @@ export function wireDevice(mode: DeviceMode, o: { t: (k: string) => string; icon
       if (mode.touch()) return false;
       if (!e.isTrusted) return false;                              // a key the screen sent itself (padPress inside an open list)
       if (e.defaultPrevented) return true;                         // the focused control used it already (an open drop-down list)
-      const at = e.target as HTMLElement | null; if (at?.closest?.(".panel, aside") && !o.screen()?.contains(at)) return false;     // the emulator's own panel keeps its keys; an ad on the screen (an aside too) is part of the screen
+      const at = e.target as HTMLElement | null; if (at?.closest?.(".panel, aside:not(.ad-slot)") && !o.screen()?.contains(at)) return false;     // the emulator's own panel keeps its keys; an ad on the screen (an aside too) is part of the screen
       const w = keyMeaning(e.key);
       if (!w) return false;
       e.preventDefault(); press(w); return true;

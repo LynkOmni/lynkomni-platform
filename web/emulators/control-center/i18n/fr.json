@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "f08191e40ab1b231d47a98c15588654a9955501447391bcc45a98268abd359e3",
+ "source_sha256": "d19a4f146e1713e8ef758a861e1110c3cf8a526907ce1fef77930d29ac53d6f6",
  "texts": {
   "adp_alt": "Ce qu'on y voit, pour les personnes qui ne peuvent pas voir",
   "adp_files": "Photo ou vidéo",
@@ -528,6 +528,26 @@
   "si_x_stop": "Trois personnes disent avoir été trompées",
   "si_x_why": "Pour que vos commandes soient prêtes à votre arrivée",
   "si_yes": "Oui, tout le monde peut l'utiliser",
-  "title": "Centre de contrôle"
+  "title": "Centre de contrôle",
+  "aq_s_office": "Bureau",
+  "cp_sv_apart": "Pas de taux en dollars : {list}",
+  "cp_sv_currency": "Devise",
+  "cp_sv_customers": "Clients",
+  "cp_sv_day": "Jour",
+  "cp_sv_given": "Remise chaque mois",
+  "cp_sv_month": "Mois",
+  "cp_sv_note": "Nos propres ventes sont déjà comptées dans les formules : elles ne sont jamais ajoutées une seconde fois.",
+  "cp_sv_own": "Nos formules vendues avec LynkSaver",
+  "cp_sv_pay": "Ils paient chaque mois",
+  "cp_sv_period": "Période",
+  "cp_sv_plans": "Formules",
+  "cp_sv_received": "Reçu",
+  "cp_sv_share": "Part de LynkOmni",
+  "cp_sv_step": "{n} formules",
+  "cp_sv_step_one": "1 formule",
+  "cp_sv_step_top": "{n} formules ou plus",
+  "cp_sv_steps": "Clients selon le nombre de formules",
+  "cp_sv_week": "Semaine",
+  "cp_sv_year": "Année"
  }
 }

@@ -989,22 +989,6 @@
    "status": "built"
   },
   {
-   "url": "https://lynkomni.com/ops",
-   "kind": "product",
-   "title_key": "seo_title_www-ops",
-   "description_key": "seo_desc_www-ops",
-   "breadcrumb": [
-    "/",
-    "/ops"
-   ],
-   "langs": "all",
-   "build_section": 5,
-   "status": "built",
-   "name": "LynkOps",
-   "plain_key": "nm_ops",
-   "old_names": []
-  },
-  {
    "url": "https://lynkomni.com/partners",
    "kind": "company",
    "title_key": "seo_title_www-partners",
@@ -1333,22 +1317,6 @@
    "status": "built",
    "name": "LynkStock",
    "plain_key": "nm_stock",
-   "old_names": []
-  },
-  {
-   "url": "https://lynkomni.com/suite",
-   "kind": "product",
-   "title_key": "seo_title_www-suite",
-   "description_key": "seo_desc_www-suite",
-   "breadcrumb": [
-    "/",
-    "/suite"
-   ],
-   "langs": "all",
-   "build_section": 5,
-   "status": "built",
-   "name": "LynkSuite",
-   "plain_key": "nm_suite",
    "old_names": []
   },
   {

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "45eee6b82311fffe101c98890bd2a6bdc6b12acb1df3b848d73cdac352b756c9",
+ "source_sha256": "cc7d4d06b83995f86b61931747a3e559baafd991cd3aaccd9ead83a318af2aab",
  "texts": {
   "bp_agree": "{n}. Ngiyavuma",
   "bp_alert": "Kunesexwayiso sokuphepha esilindile. Vula Imilayezo usifunde.",
@@ -118,6 +118,11 @@
   "ch_text": "Thumela umlayezo",
   "ch_voice": "Shayela imenyu yezwi",
   "ch_working": "Umzuzwana, kusasetshenzwa.",
-  "title": "I-LynkPOS efonini enezinkinobho"
+  "title": "I-LynkPOS efonini enezinkinobho",
+  "bp_pl_next": "Inkokhelo elandelayo ngo-{date}: {price}",
+  "bp_pl_on": "LynkSaver {n}: wonga u-{amount} ({pct})",
+  "bp_pl_one": "LynkSaver 1: okukodwa ukuze wonge",
+  "bp_pl_zero": "LynkSaver: onga kuze kufike ku-{pct}",
+  "bp_plans": "{n}. Izinhlelo zakho"
  }
 }

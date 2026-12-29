@@ -289,6 +289,12 @@
   "hp_thanks": "Grazie. La sua risposta è stata contata una volta.",
   "hp_why": "Che cosa non andava?",
   "hp_yes": "Sì",
-  "title": "Pagina di aiuto"
+  "title": "Pagina di aiuto",
+  "hp_a_saver_b1": "Il risparmio cresce con ogni piano, fino al quinto. La pagina dei piani mostra quanto risparmia davvero prima del Suo consenso.",
+  "hp_a_saver_b2": "Ogni piano aggiunto costa almeno un quarto del proprio prezzo, quindi può risparmiare meno della percentuale più alta.",
+  "hp_a_saver_b3": "Un piano interrotto conta fino alla fine del periodo pagato. Poi gli altri piani costano un po’ di più. Quanto già pagato non viene mai addebitato di nuovo.",
+  "hp_a_saver_b4": "Può interrompere, mettere in pausa o cambiare un piano in qualsiasi momento nella pagina dei piani.",
+  "hp_a_saver_s": "Più piani a pagamento ha, meno costa ciascuno. Parte da solo con il Suo secondo piano.",
+  "hp_a_saver_t": "Come funziona LynkSaver?"
  }
 }

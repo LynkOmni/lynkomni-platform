@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "dece0da485ef7f2d94c283a8200b44f3b0cbbf971b9eb9e15282c6533acec685",
+ "source_sha256": "395e270ba76515cf475a8d465f9d169d985f0a67a13c5514a967b02b5e6bc634",
  "texts": {
   "account_menu": "Asusu",
   "action_add": "Ƙara na farko",
@@ -488,7 +488,6 @@
   "emp_why_unsent": "Bayanai da yawa ba a aika su ba tukuna.",
   "ex_fill": "Za ka iya cikawa ko zaɓa",
   "ex_more": "da ƙarin {n}",
-  "ex_none": "Babu abin dannawa a wannan allon.",
   "ex_off": "Babu shi yanzu: {why}",
   "ex_press": "Za ka iya danna",
   "ex_tap": "Zaɓi layi don ganin inda yake. Ba a danna komai ba.",
@@ -1596,6 +1595,7 @@
   "your_handle_business": "Sunan kasuwancinka",
   "your_handle_partner": "Sunanka na abokin hulɗa",
   "your_handle_shop": "Sunan shagonka",
-  "your_handle_user": "Sunan mai amfani naka"
+  "your_handle_user": "Sunan mai amfani naka",
+  "ex_empty": "Babu abin dannawa a wannan allon."
  }
 }

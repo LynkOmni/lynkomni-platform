@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "e8253e618dd52e5034a46ed82c0bc085b3714481ef02ec5f2a86b8aa398b0838",
+ "source_sha256": "bf4ad8f5f4f657ba7b8013c22707760e7a906ad8dd01f89cd6382f85dd1d3a87",
  "texts": {
   "ab_add": "Thêm",
   "ab_bay": "Cửa",
@@ -26,6 +26,9 @@
   "ab_out": "Giờ đi",
   "ab_plan": "Theo lịch",
   "ab_ramp": "Không bậc thang",
+  "ab_runs": "Nơi này hoạt động ra sao",
+  "ab_runs_few": "Số liệu hiển thị từ {n} lượt đến trở lên.",
+  "ab_runs_stay": "Thời gian dừng trung bình",
   "ab_say": "{line}, {place}: đã đến cửa {bay}.",
   "ab_stale": "Giờ có thể đã thay đổi. Màn hình này chưa được cập nhật.",
   "ab_time": "Thời gian",

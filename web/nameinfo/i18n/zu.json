@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "59862f3089f38d09945e4de4707acf4da80878ed7a2cd3797bf397d0de78c132",
+ "source_sha256": "31084aa19f1230a57e975301d6e44a07eb3445d4c0317a9859037cedca117b7e",
  "texts": {
   "nma_academy": "Dala futhi uthathe izifundo, ezinezifundo ezincane nezitifiketi.",
   "nma_acc": "Gcina amabhuku akho, izindleko nemibiko kuhlelekile.",
@@ -47,7 +47,6 @@
   "nma_mesh": "Idlulisa ukuthengisa phakathi kwamadivayisi aseduze uma kungekho i-inthanethi.",
   "nma_motion": "Landelela ukulethwa, uhambo nezinto zakho nsuku zonke.",
   "nma_mpay": "Yamukela amakhadi, imali yeselula nezinye izinkokhelo ngabalingani abanelayisensi.",
-  "nma_ops": "Ukubalwa kwemali, ama-invoyisi, amakhasimende nokuhlaziya ohlelweni olulodwa.",
   "nma_pos": "Thengisa ekhawuntheni, efonini noma ku-inthanethi, ngisho kungekho i-inthanethi.",
   "nma_prima": "Faka imali kuqala, bese uyisebenzisa.",
   "nma_project": "Hlela umsebenzi, wabelane ngemisebenzi futhi ulandelele inqubekela phambili.",
@@ -65,13 +64,13 @@
   "nma_stat": "Bona ukuthengisa, inzuzo nokuthambekela endaweni eyodwa.",
   "nma_status": "Bona ukuthi yonke insizakalo isebenza kahle yini.",
   "nma_stock": "Yazi ukuthi unani, yini ethengiswayo nokuthi yini okufanele uyi-ode futhi.",
-  "nma_suite": "Zonke izinsizakalo eziyinhloko ohlelweni olulodwa ngentengo eyodwa.",
   "nma_support": "Thola usizo ku-LynkOmni, noma uqhube ideski losizo lwamakhasimende akho.",
   "nma_survey": "Buza imibuzo futhi uqoqe izimpendulo eziqotho, ku-inthanethi noma ngaphandle kwayo.",
   "nma_trace": "Landelela i-oda ngalinye, ukulethwa nesicelo isinyathelo ngesinyathelo.",
   "nma_vcard": "Amakhadi okusebenzisa imali, akhishwa ngumlingani onelayisensi.",
   "nma_vote": "Yenza ukuvota nokhetho oluphephile kunoma yiliphi iqembu.",
   "nmi_what_a": "{name} ({plain}): {about}",
-  "nmi_what_q": "Yini i-{name}?"
+  "nmi_what_q": "Yini i-{name}?",
+  "nma_saver": "Onga okwengeziwe ngohlelo ngalunye olwengezayo."
  }
 }

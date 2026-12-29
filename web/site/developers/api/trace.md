@@ -19,7 +19,6 @@ This API answers in practice today. Real businesses follow when the APIs open.
 | GET /v1/trace/shipments | trace:shipments.read |
 | GET /v1/trace/shipments/{record} | trace:shipments.read |
 | POST /v1/trace/shipments | trace:shipments.write |
-| PATCH /v1/trace/shipments/{record} | trace:shipments.write |
 | GET /v1/trace/proof | trace:proof.read |
 | GET /v1/trace/proof/{record} | trace:proof.read |
 | GET /v1/trace/passes | trace:passes.read |
@@ -33,12 +32,53 @@ curl "https://api.lynkomni.com/v1/trace/shipments" \
 ```
 
 ```
-curl -X POST "https://api.lynkomni.com/v1/trace/passes" \
+curl -X POST "https://api.lynkomni.com/v1/trace/shipments" \
   -H "Authorization: Bearer $LYNKOMNI_KEY" \
   -H "Content-Type: application/json" \
   -H "Idempotency-Key: $(openssl rand -hex 16)" \
-  -d '{"pieces":3,"weight_g":12500}'
+  -d '{"ref":"ORDER-1001","weights_g":[1200,800],"legs":[{"mode":"road","carrier":"Our own","leaves_from":"Shop","goes_to":"Clinic","leave":1830000000,"arrive":1830007200,"cost_minor":0,"currency":"KES"}]}'
 ```
+
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| after | GET /v1/trace/shipments?after= |
+| only | GET /v1/trace/shipments?only= |
+
+## trace:shipments.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| ref | text | No |
+| pieces | whole | No |
+| delivered | whole | No |
+| step | text | No |
+| arrive | time | Yes |
+| early | time | Yes |
+| late | time | Yes |
+| problems_open | list | No |
+| asked | text | Yes |
+| why | text | Yes |
+
+## trace:shipments.write
+
+| Field | Type | Optional |
+|---|---|---|
+| ref | text | No |
+| weights_g | list | No |
+| legs | list | No |
+| promised | whole | Yes |
+
+## trace:proof.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| hand_overs | list | No |
+| gaps | whole | No |
+| sealed | yesno | No |
 
 ## trace:passes.read
 
@@ -72,5 +112,6 @@ curl -X POST "https://api.lynkomni.com/v1/trace/passes" \
 | ShipmentCreated | shipment_id |
 | ShipmentHandedOver | handover_id |
 | ShipmentExceptionRaised | shipment_id |
+| ShipmentScanned | shipment_id |
 
 Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md https://lynkomni.com/developers/docs/notices.md

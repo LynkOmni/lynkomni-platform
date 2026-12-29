@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "59862f3089f38d09945e4de4707acf4da80878ed7a2cd3797bf397d0de78c132",
+ "source_sha256": "31084aa19f1230a57e975301d6e44a07eb3445d4c0317a9859037cedca117b7e",
  "texts": {
   "nma_academy": "Gumawa at kumuha ng kurso, may aralin at sertipiko.",
   "nma_acc": "Panatilihing maayos ang iyong libro, gastos at ulat.",
@@ -47,7 +47,6 @@
   "nma_mesh": "Ipinapasa ang benta sa mga kalapit na device kapag walang internet.",
   "nma_motion": "Sundan ang delivery, biyahe at sarili mong gamit bawat araw.",
   "nma_mpay": "Tumanggap ng card, mobile money at iba pang bayad sa mga lisensyadong partner.",
-  "nma_ops": "Accounting, invoice, customer at analytics sa iisang plano.",
   "nma_pos": "Magbenta sa counter, sa telepono o online, kahit walang internet.",
   "nma_prima": "Maglagay muna ng pera, saka gastusin.",
   "nma_project": "Planuhin ang trabaho, hatiin ang gawain at sundan ang progreso.",
@@ -65,13 +64,13 @@
   "nma_stat": "Tingnan ang iyong benta, kita at takbo sa iisang tingin.",
   "nma_status": "Tingnan kung normal na tumatakbo ang bawat serbisyo.",
   "nma_stock": "Alamin kung ano ang mayroon ka, ano ang mabenta at ano ang kailangang i-order.",
-  "nma_suite": "Lahat ng pangunahing serbisyo sa iisang plano at presyo.",
   "nma_support": "Humingi ng tulong sa LynkOmni, o magpatakbo ng help desk para sa sarili ninyong mga customer.",
   "nma_survey": "Magtanong at mangalap ng tapat na sagot, online man o offline.",
   "nma_trace": "Sundan ang bawat order, delivery at kahilingan nang paisa-isang hakbang.",
   "nma_vcard": "Mga card na panggastos, inilalabas ng lisensyadong partner.",
   "nma_vote": "Magpatakbo ng ligtas na botohan at halalan para sa anumang grupo.",
   "nmi_what_a": "{name} ({plain}): {about}",
-  "nmi_what_q": "Ano ang {name}?"
+  "nmi_what_q": "Ano ang {name}?",
+  "nma_saver": "Mas makatipid sa bawat planong idaragdag mo."
  }
 }

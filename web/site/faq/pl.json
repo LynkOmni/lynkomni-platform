@@ -298,6 +298,14 @@
     "@type": "Answer",
     "text": "Człowiek stwierdził, że łamie zasadę. Mówimy, którą i dlaczego."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Jak działa LynkSaver?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Im więcej masz płatnych planów, tym mniej kosztuje każdy z nich. Zaczyna się samo przy drugim planie."
+   }
   }
  ]
 }

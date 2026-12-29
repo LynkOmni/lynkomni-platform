@@ -43,9 +43,9 @@ function quarter() {
   const pt = new LivePartners(crm, deals); pt.rail = new SandboxPayoutRail();
 
   // 1. The programme: the business's own tiers. Staff never set them; the first tier starts at nothing; minimums rise.
-  assert.equal(pt.setProgramme({ currency: "USD", tiers: TIERS }, "cam").why, "pt_why_role");
-  assert.equal(pt.setProgramme({ currency: "USD", tiers: { ...TIERS, silver: { ...TIERS.silver, min_won: usd(600_000) } } }, "ana").why, "pt_why_tier_order");
-  assert.equal(pt.setProgramme({ currency: "USD", tiers: { ...TIERS, gold: { ...TIERS.gold, protection_days: 400 } } }, "ana").why, "pt_why_days");
+  assert.equal(pt.setProgramme({ currency: "USD", tiers: TIERS }, "cam").why, "prt_why_role");
+  assert.equal(pt.setProgramme({ currency: "USD", tiers: { ...TIERS, silver: { ...TIERS.silver, min_won: usd(600_000) } } }, "ana").why, "prt_why_tier_order");
+  assert.equal(pt.setProgramme({ currency: "USD", tiers: { ...TIERS, gold: { ...TIERS.gold, protection_days: 400 } } }, "ana").why, "prt_why_days");
   assert.ok(pt.setProgramme({ currency: "USD", tiers: TIERS }, "ana").ok);
 
   // 2. Onboarding (PRT-001). Contoso Partners applies from the portal (Grace becomes its admin once approved); Litware Services and
@@ -55,14 +55,14 @@ function quarter() {
   const litware = pt.apply({ name: "Litware Services (sample)", kind: "services", country: "US" }, "ana").id!;
   const fabrikam = pt.apply({ name: "Fabrikam Resellers (sample)", kind: "reseller", country: "DE" }, "ana").id!;
   const tailspin = pt.apply({ name: "Tailspin Referrals (sample)", kind: "referral", country: "FR" }, "portal:tom").id!;
-  assert.equal(pt.apply({ name: "Contoso Partners (Sample) Ltd", kind: "referral", country: "GB" }, "ana").why, "pt_why_twice", "the same company under another ending");
-  assert.equal(pt.decidePartner(contoso, true, "johnny").why, "pt_why_steps", "approved only when every step is recorded");
-  assert.equal(pt.recordStep(contoso, "agreement", "", "ana").why, "pt_why_ref");
+  assert.equal(pt.apply({ name: "Contoso Partners (Sample) Ltd", kind: "referral", country: "GB" }, "ana").why, "prt_why_twice", "the same company under another ending");
+  assert.equal(pt.decidePartner(contoso, true, "johnny").why, "prt_why_steps", "approved only when every step is recorded");
+  assert.equal(pt.recordStep(contoso, "agreement", "", "ana").why, "prt_why_ref");
   for (const id of [contoso, litware, fabrikam]) for (const s of ["agreement", "details_checked", "training"] as const) assert.ok(pt.recordStep(id, s, `${s} ${id}`, "ana").ok);
-  assert.equal(pt.decidePartner(litware, true, "ana").why, "pt_why_own", "Ana invited Litware, so she cannot approve it");
-  assert.equal(pt.decidePartner(litware, true, "cam").why, "pt_why_role");
+  assert.equal(pt.decidePartner(litware, true, "ana").why, "prt_why_own", "Ana invited Litware, so she cannot approve it");
+  assert.equal(pt.decidePartner(litware, true, "cam").why, "prt_why_role");
   for (const id of [contoso, litware, fabrikam]) assert.ok(pt.decidePartner(id, true, "johnny").ok);
-  assert.equal(pt.decidePartner(tailspin, false, "johnny").why, "pt_why_reason");
+  assert.equal(pt.decidePartner(tailspin, false, "johnny").why, "prt_why_reason");
   assert.ok(pt.decidePartner(tailspin, false, "johnny", "Outside the programme's countries").ok);
   assert.equal(pt.partner(tailspin)!.state, "declined");
   //    Approved partners join LynkCRM's accounts with the partner lifecycle; their customers stay apart.
@@ -72,29 +72,29 @@ function quarter() {
   assert.equal(pt.person(grace)!.state, "active"); assert.equal(pt.person(tom)!.state, "removed");
   const lee = pt.invite("ana", "lee", litware, "partner_admin").id!; assert.ok(pt.join(lee).ok);
   const vic = pt.invite(grace, "vic", contoso, "view_only").id!; assert.ok(pt.join(vic).ok, "Grace, Contoso's admin, invites Vic to view only");
-  assert.equal(pt.invite(grace, "max", litware, "partner_sales").why, "pt_why_not_yours", "never into another partner");
-  assert.equal(pt.setRole(grace, grace, "view_only").why, "pt_why_own_role", "nobody changes their own role");
+  assert.equal(pt.invite(grace, "max", litware, "partner_sales").why, "prt_why_not_yours", "never into another partner");
+  assert.equal(pt.setRole(grace, grace, "view_only").why, "prt_why_own_role", "nobody changes their own role");
 
   // 3. Deal registrations on 11 January.
   clock.day = "2027-01-11";
   //    R1: Contoso registers Northwind, typed with a company ending; it is matched to the LynkCRM account by name and country.
   const r1 = pt.register(contoso, { customer: { name: "Northwind (Sample) Ltd", country: "gb", industry: "Retail" }, product: "Cloud migration", amount: usd(300_000), currency: "USD", close: "2027-03-31" }, grace).id!;
   assert.equal(pt.reg(r1)!.account, acc["Northwind"]); assert.equal(pt.reg(r1)!.state, "submitted");
-  assert.equal(pt.register(contoso, { customer: { name: "Northwind (sample)", country: "GB", industry: "" }, product: "Again", amount: 1, currency: "USD", close: "2027-03-31" }, grace).why, "pt_why_twice");
-  assert.equal(pt.register(contoso, { customer: { name: "Proseware (sample)", country: "NZ", industry: "" }, product: "Licences", amount: usd(10_000), currency: "USD", close: "2027-03-31" }, vic).why, "pt_why_portal_role", "view only never registers");
-  assert.equal(pt.decide(r1, "partner", "cam").why, "pt_why_role", "staff never decide");
+  assert.equal(pt.register(contoso, { customer: { name: "Northwind (sample)", country: "GB", industry: "" }, product: "Again", amount: 1, currency: "USD", close: "2027-03-31" }, grace).why, "prt_why_twice");
+  assert.equal(pt.register(contoso, { customer: { name: "Proseware (sample)", country: "NZ", industry: "" }, product: "Licences", amount: usd(10_000), currency: "USD", close: "2027-03-31" }, vic).why, "prt_why_portal_role", "view only never registers");
+  assert.equal(pt.decide(r1, "partner", "cam").why, "prt_why_role", "staff never decide");
   //    Registered with the registered tier: protected 60 days from approval, 11 January + 60 days = 12 March 2027.
   assert.ok(pt.decide(r1, "partner", "ana").ok);
   assert.deepEqual([pt.reg(r1)!.state, pt.reg(r1)!.expires, pt.reg(r1)!.fee_bp], ["approved", "2027-03-12", 500]);
   //    Once, with a reason: 12 March + 30 days = 11 April. Never twice.
-  assert.equal(pt.extend(r1, "ana", "").why, "pt_why_reason");
+  assert.equal(pt.extend(r1, "ana", "").why, "prt_why_reason");
   assert.ok(pt.extend(r1, "ana", "The customer's board meets in April").ok); assert.equal(pt.reg(r1)!.expires, "2027-04-11");
-  assert.equal(pt.extend(r1, "ana", "Again").why, "pt_why_extended");
+  assert.equal(pt.extend(r1, "ana", "Again").why, "prt_why_extended");
   //    R2: Litware registers Adatum, where the business's own deal is open: a conflict, settled by Ana as co-selling, 40 % to Litware.
   const r2 = pt.register(litware, { customer: { name: "Adatum (sample)", country: "US", industry: "" }, product: "Data platform", amount: usd(200_000), currency: "USD", close: "2027-03-15" }, lee).id!;
   assert.deepEqual([pt.reg(r2)!.state, pt.reg(r2)!.conflicts], ["conflict", [{ kind: "deal", ref: String(adatumDirect) }]]);
-  assert.equal(pt.decide(r2, "co_sell", "ana", { share_bp: 4000 }).why, "pt_why_reason", "a conflict is settled with a reason");
-  assert.equal(pt.decide(r2, "co_sell", "ana", { reason: "Both teams worked the customer", share_bp: 10000 }).why, "pt_why_share");
+  assert.equal(pt.decide(r2, "co_sell", "ana", { share_bp: 4000 }).why, "prt_why_reason", "a conflict is settled with a reason");
+  assert.equal(pt.decide(r2, "co_sell", "ana", { reason: "Both teams worked the customer", share_bp: 10000 }).why, "prt_why_share");
   assert.ok(pt.decide(r2, "co_sell", "ana", { reason: "Both teams worked the customer", share_bp: 4000, deal: adatumDirect }).ok);
   assert.deepEqual([pt.reg(r2)!.state, pt.reg(r2)!.deal, pt.reg(r2)!.share_bp], ["converted", adatumDirect, 4000]);
   //    R3: Litware registers Woodgrove; approved, then opened as a LynkCRM deal for Rep B.
@@ -105,12 +105,12 @@ function quarter() {
   //    R4: Litware registers Northwind too: Contoso's protection is honoured, so it can only be rejected.
   const r4 = pt.register(litware, { customer: { name: "Northwind (sample) Limited", country: "GB", industry: "" }, product: "Analytics", amount: usd(50_000), currency: "USD", close: "2027-03-31" }, lee).id!;
   assert.deepEqual(pt.reg(r4)!.conflicts, [{ kind: "registration", ref: r1 }]);
-  assert.equal(pt.decide(r4, "partner", "ana", { reason: "Bigger project" }).why, "pt_why_protected");
-  assert.equal(pt.decide(r4, "co_sell", "ana", { reason: "Split it", share_bp: 5000 }).why, "pt_why_protected");
+  assert.equal(pt.decide(r4, "partner", "ana", { reason: "Bigger project" }).why, "prt_why_protected");
+  assert.equal(pt.decide(r4, "co_sell", "ana", { reason: "Split it", share_bp: 5000 }).why, "prt_why_protected");
   assert.ok(pt.decide(r4, "rejected", "ana", { reason: "existing_registration" }).ok);
   //    R5: Johnny registers a new customer for Litware in euros; he cannot decide his own registration; it is opened as a deal.
   const r5 = pt.register(litware, { customer: { name: "Contoso Pharma (sample)", country: "CH", industry: "Health" }, product: "Lab systems", amount: 7_000_000, currency: "EUR", close: "2027-02-28" }, "johnny").id!;
-  assert.equal(pt.decide(r5, "partner", "johnny").why, "pt_why_own");
+  assert.equal(pt.decide(r5, "partner", "johnny").why, "prt_why_own");
   assert.ok(pt.decide(r5, "partner", "ana").ok);
   const pharma = Number(pt.convert(r5, { pipeline: "P1", owner: "rep-b" }, "ana").id);
   //    R6: Cam registers Wingtip for Fabrikam (a reseller, so a discount and never a referral fee); R7: Contoso registers Proseware.
@@ -121,7 +121,7 @@ function quarter() {
   assert.ok(pt.decide(r7, "partner", "ana").ok);
   //    Suspended partners register nothing until they are brought back.
   assert.ok(pt.setPartnerState(fabrikam, "suspended", "johnny", "Overdue training renewal").ok);
-  assert.equal(pt.register(fabrikam, { customer: { name: "Litware (sample)", country: "US", industry: "" }, product: "x", amount: 1, currency: "USD", close: "2027-03-31" }, "cam").why, "pt_why_not_active");
+  assert.equal(pt.register(fabrikam, { customer: { name: "Litware (sample)", country: "US", industry: "" }, product: "x", amount: 1, currency: "USD", close: "2027-03-31" }, "cam").why, "prt_why_not_active");
   assert.ok(pt.setPartnerState(fabrikam, "active", "johnny", "Training renewed").ok);
 
   // 4. The channel conflict: on 1 February Rep B opens the business's own deal on Northwind, which Contoso protects until 11 April.
@@ -141,7 +141,7 @@ function quarter() {
   //    (100,000 <= 280,000.33 < 500,000). Contoso: its protected deal is not linked yet: 0, registered. Fabrikam: 90,000.00, registered.
   clock.day = "2027-03-01";
   assert.deepEqual(pt.tierReview().map((x) => [x.partner, x.won, x.proposed]), [[contoso, 0, "registered"], [litware, 28_000_033, "silver"], [fabrikam, usd(90_000), "registered"]]);
-  assert.equal(pt.setTier(fabrikam, "gold", "ana").why, "pt_why_reason", "a tier other than the proposal needs a reason");
+  assert.equal(pt.setTier(fabrikam, "gold", "ana").why, "prt_why_reason", "a tier other than the proposal needs a reason");
   assert.ok(pt.setTier(litware, "silver", "ana").ok);
   //    Fees earned keep the fee of the tier at approval: Litware's February deals stay at 5 %.
 
@@ -153,25 +153,25 @@ function quarter() {
   //    Fabrikam is a reseller: nothing to pay.
   clock.day = "2027-03-02";
   assert.equal(ptFee(8_000_033, 500, 10000), 400_002);
-  assert.equal(pt.prepareStatement(litware, "2027-03", "ana").why, "pt_why_month", "only a month that has ended");
-  assert.equal(pt.prepareStatement(litware, "2027-02", "cam").why, "pt_why_role");
+  assert.equal(pt.prepareStatement(litware, "2027-03", "ana").why, "prt_why_month", "only a month that has ended");
+  assert.equal(pt.prepareStatement(litware, "2027-02", "cam").why, "prt_why_role");
   const sL = pt.prepareStatement(litware, "2027-02", "ana"); assert.ok(sL.ok); assert.equal(sL.value, 800_002);
   const stL = pt.statement(sL.id!)!;
   assert.deepEqual(stL.lines.map((l) => [l.reg, l.amount, l.share_bp, l.fee, l.protected]), [[r2, usd(200_000), 4000, 400_000, false], [r3, 8_000_033, 10000, 400_002, false]]);
   assert.deepEqual(stL.apart, [{ reg: r5, deal: pharma, amount: 7_000_000, currency: "EUR" }]);
   const sC = pt.prepareStatement(contoso, "2027-02", "ana"); assert.ok(sC.ok); assert.equal(sC.value, 600_000);
   assert.deepEqual(pt.statement(sC.id!)!.lines.map((l) => [l.reg, l.deal, l.fee, l.protected]), [[r1, nwDirect, 600_000, true]]);
-  assert.equal(pt.prepareStatement(fabrikam, "2027-02", "ana").why, "pt_why_nothing");
-  assert.equal(pt.prepareStatement(litware, "2027-02", "johnny").why, "pt_why_nothing", "each registration's fee is earned once");
-  assert.equal(pt.approveStatement(sL.id!, "ana").why, "pt_why_own");
+  assert.equal(pt.prepareStatement(fabrikam, "2027-02", "ana").why, "prt_why_nothing");
+  assert.equal(pt.prepareStatement(litware, "2027-02", "johnny").why, "prt_why_nothing", "each registration's fee is earned once");
+  assert.equal(pt.approveStatement(sL.id!, "ana").why, "prt_why_own");
   for (const s of [sL.id!, sC.id!]) assert.ok(pt.approveStatement(s, "johnny").ok);
 
   // 8. Johnny settles the Northwind conflict for Contoso on 3 March; Rep B owns the deal and could not; nothing is paid twice.
   clock.day = "2027-03-03";
-  assert.equal(pt.settle(cc.id, "partner", "rep-b", "Mine").why, "pt_why_role");
+  assert.equal(pt.settle(cc.id, "partner", "rep-b", "Mine").why, "prt_why_role");
   assert.ok(pt.settle(cc.id, "partner", "johnny", "Contoso introduced the customer before our deal").ok);
   assert.deepEqual([pt.reg(r1)!.state, pt.reg(r1)!.deal], ["converted", nwDirect]);
-  assert.equal(pt.prepareStatement(contoso, "2027-02", "ana").why, "pt_why_nothing");
+  assert.equal(pt.prepareStatement(contoso, "2027-02", "ana").why, "prt_why_nothing");
   //    Now linked, Contoso's 120,000.00 counts for its tier: silver is proposed.
   assert.equal(pt.tierReview().find((x) => x.partner === contoso)!.proposed, "silver");
 
@@ -187,9 +187,9 @@ test("CRM-06 on LynkCRM alone: onboarding, registrations, conflicts, protection 
   // 10. Paid through the payment partner, counted only on its confirmation (LynkCRM alone: no books to wait for).
   const pay = pt.pay(ids.sL, "johnny"); assert.ok(pay.ok, pay.why);
   assert.equal(pt.statement(ids.sL)!.state, "sent");
-  assert.equal(pt.paidConfirmed("no-such-ref", "2027-03-20").why, "pt_why_state");
+  assert.equal(pt.paidConfirmed("no-such-ref", "2027-03-20").why, "prt_why_state");
   assert.ok(pt.paidConfirmed(pay.id!, "2027-03-20").ok); assert.equal(pt.statement(ids.sL)!.state, "paid");
-  assert.equal(pt.paidConfirmed(pay.id!, "2027-03-20").why, "pt_why_state", "a confirmation counts once");
+  assert.equal(pt.paidConfirmed(pay.id!, "2027-03-20").why, "prt_why_state", "a confirmation counts once");
 
   // 11. The portal (PRT-002, partner portal): Grace sees Contoso's records only.
   const g = pt.portal(ids.grace); assert.ok(g.ok);
@@ -217,10 +217,10 @@ test("CRM-06 on LynkCRM alone: onboarding, registrations, conflicts, protection 
 test("CRM-06 joined with LynkAcc: each statement posted once for a second person, paid only once the books have it, cleared on confirmation", () => {
   const { pt, ids } = quarter();
   const books = new LiveBooks([{ id: "johnny", role: "owner" }, { id: "ana", role: "manager" }, { id: "acc", role: "manager" }] as never);
-  assert.equal(pt.post(ids.sL, books, "cam").why, "pt_why_role");
+  assert.equal(pt.post(ids.sL, books, "cam").why, "prt_why_role");
   const j = pt.post(ids.sL, books, "ana"); assert.ok(j.ok, j.why); assert.equal(j.value, 800_002);
-  assert.equal(pt.post(ids.sL, books, "ana").why, "pt_why_state", "posted once");
-  assert.equal(pt.pay(ids.sL, "johnny", books).why, "pt_why_not_in_books", "paid only once the journal is approved in LynkAcc");
+  assert.equal(pt.post(ids.sL, books, "ana").why, "prt_why_state", "posted once");
+  assert.equal(pt.pay(ids.sL, "johnny", books).why, "prt_why_not_in_books", "paid only once the journal is approved in LynkAcc");
   assert.equal(books.approvePending(j.id!, "ana").why, "acl_why_own");
   assert.ok(books.approvePending(j.id!, "acc").ok);
   assert.ok(books.gl.posted(`prt:${ids.sL}`));

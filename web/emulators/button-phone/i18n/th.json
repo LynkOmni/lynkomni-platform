@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "th",
  "native": "ไทย",
- "source_sha256": "45eee6b82311fffe101c98890bd2a6bdc6b12acb1df3b848d73cdac352b756c9",
+ "source_sha256": "cc7d4d06b83995f86b61931747a3e559baafd991cd3aaccd9ead83a318af2aab",
  "texts": {
   "bp_agree": "{n}. ฉันยอมรับ",
   "bp_alert": "มีการแจ้งเตือนความปลอดภัยรออยู่ เปิดข้อความเพื่ออ่าน",
@@ -118,6 +118,11 @@
   "ch_text": "ส่ง SMS",
   "ch_voice": "โทรเข้าเมนูเสียง",
   "ch_working": "รอสักครู่ กำลังดำเนินการ",
-  "title": "LynkPOS บนโทรศัพท์แบบปุ่มกด"
+  "title": "LynkPOS บนโทรศัพท์แบบปุ่มกด",
+  "bp_pl_next": "ชำระครั้งต่อไป {date}: {price}",
+  "bp_pl_on": "LynkSaver {n}: คุณประหยัด {amount} ({pct})",
+  "bp_pl_one": "LynkSaver 1: เพิ่มอีกหนึ่งแผนเพื่อประหยัด",
+  "bp_pl_zero": "LynkSaver: ประหยัดได้ถึง {pct}",
+  "bp_plans": "{n}. แผนของคุณ"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "59862f3089f38d09945e4de4707acf4da80878ed7a2cd3797bf397d0de78c132",
+ "source_sha256": "31084aa19f1230a57e975301d6e44a07eb3445d4c0317a9859037cedca117b7e",
  "texts": {
   "nma_academy": "Cipta dan ikuti kursus, dengan pelajaran dan sijil.",
   "nma_acc": "Pastikan akaun, perbelanjaan dan laporan anda teratur.",
@@ -47,7 +47,6 @@
   "nma_mesh": "Menyalurkan jualan antara peranti berdekatan apabila tiada internet.",
   "nma_motion": "Ikuti penghantaran, perjalanan dan barang anda sendiri setiap hari.",
   "nma_mpay": "Terima kad, wang mudah alih dan bayaran lain melalui rakan kongsi berlesen.",
-  "nma_ops": "Perakaunan, invois, pelanggan dan analitik dalam satu pelan.",
   "nma_pos": "Jual di kaunter, melalui telefon atau dalam talian, walaupun tanpa internet.",
   "nma_prima": "Masukkan wang dahulu, kemudian belanjakan.",
   "nma_project": "Rancang kerja, kongsi tugas dan ikuti kemajuan.",
@@ -65,13 +64,13 @@
   "nma_stat": "Lihat jualan, keuntungan dan trend dalam satu paparan.",
   "nma_status": "Lihat sama ada setiap perkhidmatan berjalan seperti biasa.",
   "nma_stock": "Ketahui apa yang anda ada, apa yang laku dan apa yang perlu dipesan semula.",
-  "nma_suite": "Semua perkhidmatan teras dalam satu pelan pada satu harga.",
   "nma_support": "Dapatkan bantuan daripada LynkOmni, atau kendalikan meja bantuan untuk pelanggan anda sendiri.",
   "nma_survey": "Tanya soalan dan kumpul jawapan jujur, dalam atau luar talian.",
   "nma_trace": "Ikuti setiap pesanan, penghantaran dan permintaan langkah demi langkah.",
   "nma_vcard": "Kad untuk berbelanja, dikeluarkan oleh rakan kongsi berlesen.",
   "nma_vote": "Jalankan undian dan pilihan raya yang selamat untuk sebarang kumpulan.",
   "nmi_what_a": "{name} ({plain}): {about}",
-  "nmi_what_q": "Apakah {name}?"
+  "nmi_what_q": "Apakah {name}?",
+  "nma_saver": "Jimat lebih banyak dengan setiap pelan yang anda tambah."
  }
 }

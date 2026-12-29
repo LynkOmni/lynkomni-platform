@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "e8253e618dd52e5034a46ed82c0bc085b3714481ef02ec5f2a86b8aa398b0838",
+ "source_sha256": "bf4ad8f5f4f657ba7b8013c22707760e7a906ad8dd01f89cd6382f85dd1d3a87",
  "texts": {
   "ab_add": "新增",
   "ab_bay": "月台",
@@ -26,6 +26,9 @@
   "ab_out": "出發",
   "ab_plan": "按時刻表",
   "ab_ramp": "無台階",
+  "ab_runs": "此處運行情況",
+  "ab_runs_few": "到達滿 {n} 次後顯示數據。",
+  "ab_runs_stay": "在此平均停留時間",
   "ab_say": "{line}，{place}：已抵達{bay}月台。",
   "ab_stale": "時間可能已有變動。此螢幕不是最新的。",
   "ab_time": "時間",

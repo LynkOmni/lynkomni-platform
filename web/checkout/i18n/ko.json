@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "0f351118ad02742e8d7d76231350bcb2d535515be5a3805d20e1b573e93cf190",
+ "source_sha256": "1b338843d8a1d84b760d748cecd09fb551a5a7092f55e9b741a2f2ba81754a20",
  "texts": {
   "ck_a_add_money_or_other_way": "잔액을 채우거나 다른 결제 수단을 선택하세요.",
   "ck_a_ask_bank_or_other_way": "은행이나 결제 사업자에게 문의하거나 다른 결제 수단을 선택하세요.",
@@ -187,6 +187,9 @@
   "ckd_t_start": "시험 시작",
   "ckd_t_title": "두 가지 배치 시험",
   "ckd_t_win": "배치 {x}가 더 좋습니다.",
-  "ckd_uses": "사용 횟수: {n}"
+  "ckd_uses": "사용 횟수: {n}",
+  "ck_c_sv_code": "LynkSaver가 이 코드보다 더 많이 할인하므로 코드는 쓰이지 않습니다.",
+  "ck_c_sv_next": "다음 단계까지 더 넣을 물건: {n}. 최대 {pct} 할인됩니다.",
+  "ck_c_sv_on": "LynkSaver {n}: {amount} ({pct}) 절약 중"
  }
 }

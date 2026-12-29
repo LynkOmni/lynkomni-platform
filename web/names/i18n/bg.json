@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bg",
  "native": "Български",
- "source_sha256": "51649b0e7ade820213026ec97b5f4e6c35e71ebd54d00624e451dd2935fa5b6a",
+ "source_sha256": "a2a3e0ea3c27aeda7dd1bfd16a8d96052cb94a409d7c8cdc10c99f70152f2dbc",
  "texts": {
   "nm_academy": "Курсове и обучение",
   "nm_acc": "Счетоводство",
@@ -58,7 +58,6 @@
   "nm_motion": "Ежедневно проследяване",
   "nm_mpay": "Плащания",
   "nm_now_called": "{old} вече се казва {name}.",
-  "nm_ops": "Офис пакет",
   "nm_part_of": "Част от {name}",
   "nm_pc": "Компютър",
   "nm_pos": "Точка на продажба",
@@ -85,7 +84,6 @@
   "nm_stat": "Анализи",
   "nm_status": "Състояние на услугите",
   "nm_stock": "Складова наличност",
-  "nm_suite": "Всичко в едно",
   "nm_support": "Помощ",
   "nm_survey": "Анкети",
   "nm_tab": "Таблет",
@@ -93,6 +91,7 @@
   "nm_vcard": "Виртуални карти",
   "nm_vote": "Гласуване",
   "nm_welcome_start": "Започнете оттук",
-  "nm_welcome_title": "Добре дошли в {name}"
+  "nm_welcome_title": "Добре дошли в {name}",
+  "nm_saver": "Отстъпка за няколко плана"
  }
 }

@@ -92,6 +92,8 @@ export class LiveFamilies {
   private live(c: SfmCard): boolean { return !c.stopped && this.school.today() <= c.until && this.school.learner(c.learner)?.state === "enrolled"; }
   /** What the holder sees on the card. */
   card(who: string, learner: string): { name: string; cls: string; until: string } | null { const c = this.cards.find((x) => x.learner === learner && !x.stopped), l = this.school.learner(learner); return c && l && this.live(c) && (this.speaks(who, learner) || this.can(who, SFM.card.issue)) ? { name: l.name, cls: this.school.cls(l.cls ?? "")?.name ?? "", until: c.until } : null; }
+  /** Whose card this is, for a kiosk that a member of staff opened (ts/src/schoolkiosk.ts); null when it is not valid. */
+  whose(by: string, code: string): string | null { const c = this.cards.find((x) => x.digest === sfmCode(code)); return c && this.live(c) && this.can(by, SCHOOL.kiosk.library) ? c.learner : null; }
   /** What anybody with the code may learn. */
   check(code: string): { real: boolean; valid: boolean } { const c = this.cards.find((x) => x.digest === sfmCode(code)); return { real: !!c, valid: !!c && this.live(c) }; }
 

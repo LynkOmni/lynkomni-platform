@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "45eee6b82311fffe101c98890bd2a6bdc6b12acb1df3b848d73cdac352b756c9",
+ "source_sha256": "cc7d4d06b83995f86b61931747a3e559baafd991cd3aaccd9ead83a318af2aab",
  "texts": {
   "bp_agree": "{n}. Mo gbà",
   "bp_alert": "Ìkìlọ̀ ààbò ń dúró. Ẹ ṣí Àwọn ìfiránṣẹ́ láti kà á.",
@@ -118,6 +118,11 @@
   "ch_text": "Fi àtẹ̀jíṣẹ́ ránṣẹ́",
   "ch_voice": "Pe àkójọ ohùn",
   "ch_working": "Ẹ dúró díẹ̀, à ń ṣiṣẹ́ lé e lórí.",
-  "title": "LynkPOS lórí fóònù oníbọ́tìnnì"
+  "title": "LynkPOS lórí fóònù oníbọ́tìnnì",
+  "bp_pl_next": "Ìsanwó tó kàn ní {date}: {price}",
+  "bp_pl_on": "LynkSaver {n}: o ń fi {amount} ({pct}) pamọ́",
+  "bp_pl_one": "LynkSaver 1: ọ̀kan sí i láti fi owó pamọ́",
+  "bp_pl_zero": "LynkSaver: fi tó {pct} pamọ́",
+  "bp_plans": "{n}. Àwọn ètò yín"
  }
 }

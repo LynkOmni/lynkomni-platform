@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "18f16c1cf6b3da9c6f4280286fcc18cc9c250b91f5940bf5c7cef6bf99f0d01e",
+ "source_sha256": "51af814b66214a8c636ec64a92fe7a899cac683cecff9e8a1987906a94ae869d",
  "texts": {
   "pf_accountant_access": "Akses akauntan",
   "pf_active_cards": "Kad aktif",
@@ -108,7 +108,6 @@
   "pf_consent_records": "Rekod persetujuan",
   "pf_consented_messages": "Mesej kepada pelanggan yang bersetuju",
   "pf_consolidation": "Penyatuan",
-  "pf_contains": "Setiap perkhidmatan pejabat pada tahap",
   "pf_contractors_volunteers": "Kontraktor dan sukarelawan",
   "pf_control_room": "Bilik kawalan",
   "pf_control_room_wall": "Dinding bilik kawalan",

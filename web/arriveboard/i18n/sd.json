@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "e8253e618dd52e5034a46ed82c0bc085b3714481ef02ec5f2a86b8aa398b0838",
+ "source_sha256": "bf4ad8f5f4f657ba7b8013c22707760e7a906ad8dd01f89cd6382f85dd1d3a87",
  "texts": {
   "ab_add": "شامل ڪريو",
   "ab_bay": "گيٽ",
@@ -26,6 +26,9 @@
   "ab_out": "روانگي",
   "ab_plan": "وقت جو جدول",
   "ab_ramp": "بغير ڏاڪڻ",
+  "ab_runs": "هيءَ جڳهه ڪيئن هلي ٿي",
+  "ab_runs_few": "انگ {n} آمدن کان پوءِ ڏيکاربا.",
+  "ab_runs_stay": "هتي سراسري ترسڻ",
   "ab_say": "{line}، {place}: گيٽ {bay} تي پهچي ويو.",
   "ab_stale": "وقت بدليل ٿي سگهن ٿا. هيءَ اسڪرين تازي ناهي.",
   "ab_time": "وقت",

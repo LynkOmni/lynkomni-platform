@@ -6,6 +6,7 @@ from core import agent_door as G, devdocs as X
 
 DAY = 86400
 def _tool(name, title, what, prop, about): return {"name": name, "title": title, "description": what, "inputSchema": {"type": "object", "properties": {prop: {"type": "string", "description": about, "maxLength": X.L["question"]}}, "required": [prop], "additionalProperties": False}, "annotations": {"readOnlyHint": True, "destructiveHint": False, "idempotentHint": True, "openWorldHint": False}}
+REASONS = ("wrong", "missing", "hard", "code")
 TOOLS = {t["name"]: (t, None, None) for t in (_tool("docs_find", "Find in the documentation", "Search LynkOmni's developer documentation. Gives the pages that fit, best first, each with its address.", "words", "What to look for."), _tool("docs_read", "Read one page", "Read one page of the documentation as text. The names come from docs_find.", "page", "The page's name, for example start or api/pos."))}
 
 
@@ -13,7 +14,7 @@ class Docs:
     per_second = 25
     def __init__(s, core):
         s.db = core.store.db; s._sec = {}
-        s.db.executescript("create table if not exists dc_lost(words text, who text, at real, primary key(words, who)); create table if not exists dc_votes(page text, who text, yes integer, primary key(page, who));")
+        s.db.executescript("create table if not exists dc_lost(words text, who text, at real, primary key(words, who)); create table if not exists dc_votes(page text, who text, yes integer, primary key(page, who)); create table if not exists dc_why(page text, who text, reason text, primary key(page,who));")
     def door(s, msg, headers=None, address="", now=None):
         """One message of an AI tool. Anyone may read; only the speed is limited."""
         t = int(time.time() if now is None else now); at, n = s._sec.get(address, (t, 0)); s._sec = {k: v for k, v in s._sec.items() if v[0] == t}; n = n + 1 if at == t else 1; s._sec[address] = (t, n)
@@ -34,6 +35,14 @@ class Docs:
     def vote(s, page, who, yes):
         if page not in X.pages(): raise KeyError("no such page")
         s.db.execute("insert or replace into dc_votes values(?,?,?)", (page, who, int(bool(yes)))); s.db.commit()
+    def because(s, page, who, reason):
+        """Why a page did not help, from the short list; one reason a reader for each page."""
+        if page not in X.pages(): raise KeyError("no such page")
+        if reason not in REASONS: raise ValueError("choose a reason from the list")
+        s.db.execute("insert or replace into dc_why values(?,?,?)", (page, who, reason)); s.db.commit()
+    def why(s, person_is_staff):
+        if not person_is_staff: raise PermissionError("for LynkOmni's own writers")
+        return [dict(zip(("page", "reason", "people"), r)) for r in s.db.execute("select page,reason,count(*) n from dc_why group by page,reason having n>=? order by n desc, page", (X.L["staff_from"],)).fetchall()]
     def report(s, person_is_staff, now=None):
         """For the people who write the pages: only totals from five people up, of the last 90 days."""
         if not person_is_staff: raise PermissionError("for LynkOmni's own writers")

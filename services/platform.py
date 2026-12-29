@@ -5,6 +5,9 @@ from services.control import ControlCenter
 from services.catalog import ServiceCatalog
 from services.ads import Ads
 from services.vcard import VCard
+from services.plans import PlanDesk
+from services.saver_tool import SaverTool
+from services.saver_joint import JointOffers
 from services.billing import Billing
 from services.emulator_panel import EmulatorPanel
 from services.identity import StepUp
@@ -35,6 +38,7 @@ class Platform(_Base):
         s.ads = Ads(s.c, s.control)
         s.billing = Billing(s.c, s.control)
         s.ads.billing = s.billing
+        s.plans = PlanDesk(s.c, s.billing, lambda account, person: s.shared.role(account, person))   # what an entity holds, day by day (SAVER)
         s.identity = StepUp()
         s.services.identity = s.identity
         from services.ad_sales import AdSales
@@ -93,6 +97,8 @@ class Platform(_Base):
         s.flow = Flow(s.c)                                   # LynkFlow: every automation in catalog/automations.v1.json runs here
         s.account = Account(s, s.flow)                        # LynkOmni Account (build section 2)
         from services.vote_voter import VoterSide
+        from services.vote_paper import PaperVote
+        s.vote_paper = PaperVote(s)                           # paper ballots counted together with the online ones (build section 13)
         s.vote_voter = VoterSide(s)                           # the voter's side of LynkVote (VOTE UPDATE 68.14, build section 7)
         register_section_2(s.flow, s.account, s)
         from merchant.cloud import Cloud
@@ -155,6 +161,8 @@ class Platform(_Base):
         s.check_yes = CheckYes(s)                             # LynkCheck's yes or no questions
         from services.check_automations import register as register_check_7
         s.check_watch = CheckWatch(s)                         # LynkCheck's re-checks, registry changes, updates told once and software helpers
+        from services.helper_proofs import HelperProofs
+        s.helper_proofs = HelperProofs(s)                     # LynkCheck: software helpers show for whom they act (build section 11)
         register_check_7(s.flow, s)                           # LynkCheck's automations (blueprint 117.11)
         s.checks = Checks(s)                                  # LynkCheck's one check engine in the cloud (CHECK UPDATE, blueprint 117; the catch-up of v0.275.0)
         s.panel = EmulatorPanel(s.cloud, s, s.notifier)                                 # the Emulator Panel (build section 3A)
@@ -199,7 +207,11 @@ class Platform(_Base):
         s.outside_goods = OutsideGoods(s)                     # products and stock holds from other sales channels (build section 11)
         from services.outside_orders import OutsideOrders
         s.outside_orders = OutsideOrders(s)                   # orders from other sales channels, on LynkMarket's steps (build section 11)
-        s.own_apps = OwnApps(s)                               # own apps and spaces of LynkOps and LynkSuite (build section 11)
+        from services.device_records import DeviceRecords
+        s.device_records = DeviceRecords(s)                   # what a business's own devices send for its other tools (build section 11)
+        from services.academy import Academy
+        s.academy = Academy(s)                                 # LynkAcademy's records for other tools and the certificate check (build section 11)
+        s.own_apps = OwnApps(s)                               # own apps and spaces (build section 11)
         from services.track_automations import register as register_tracking_7
         register_tracking_7(s.flow, s)                        # the tracking automations of build section 7 (blueprint 72.4)
         from services.checkout import Checkout
@@ -216,6 +228,9 @@ class Platform(_Base):
         from services.seller_bill import SellerBill
         s.seller_bill = SellerBill(s)                          # a seller's one monthly LynkOmni bill, for every source (LL, SAVER)
         s.flow.on_tick.append(lambda kind, subjects, now: (s.seller_bill.tick(now), [])[1])
+        s.flow.on_tick.append(lambda kind, subjects, now: (s.helper_proofs.tick(now), [])[1])
+        s.flow.on_tick.append(lambda kind, subjects, now: (s.device_records.tick(now), [])[1])
+        s.flow.on_tick.append(lambda kind, subjects, now: (s.delivery_jobs.tick(now), [])[1])
         from services.layout_money import LayoutMoney
         s.layout_money = LayoutMoney(s)                        # what a sale that began from a layout brings LynkOmni (LL); a source, never a second amount
         from services.layout_books import LayoutBooks
@@ -262,11 +277,15 @@ class Platform(_Base):
         from services.cart import Cart
         from services.domains import Domains
         s.domains = Domains(lambda m: bool(s.billing.entitlement(m, "lynkcheckout").get("custom_domain")))      # a business's own web addresses (section 7)
+        s.saver_tool = s.billing.saver_tool = SaverTool(s)                           # LynkSaver for a business's own customers (SAVER everywhere)
+        s.saver_joint = JointOffers(s.saver_tool)                                     # offers several shops make together
         s.cart = Cart(s)                                      # LynkCart's basket before paying (section 7)
         from services.my_addresses import MyAddresses
         s.my_addresses = MyAddresses(s)                       # a person's saved addresses and delivery wishes (MAP 120.12, TRACKING 72.3; section 7)
         from services.market import Market
         s.market = Market(s)                                  # LynkMarket's orders, saved lists and buying again (blueprint 104; section 7)
+        from services.delivery_jobs import DeliveryJobs
+        s.delivery_jobs = DeliveryJobs(s)                     # a checked delivery company's own system takes and moves its deliveries (blueprint 104.6, section 11)
         s.account.take.join("orders", lambda person: [{"order_id": o["id"], "shop": s.market.shop_name(o["merchant"]), "total": o["total"], "paid": o["paid"], "currency": o["currency"], "step": o["step"]} for o in s.market.orders.values() if o["buyer"] == person] + s.person_side.wallet(person) + s.rewards.mine(person) + [s.wallet.mine(person)])      # the file a person takes away (LynkID)
         from services.ad_automations import register as register_ads_12
         register_ads_12(s.flow, s)                            # LynkAds' automations and its links with stock, the queue, orders and the books (build section 12)

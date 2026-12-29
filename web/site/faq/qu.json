@@ -298,6 +298,14 @@
     "@type": "Answer",
     "text": "Huk runa kamachiyta p’akisqanta tarirqan. Mayqin kasqanta, imarayku kasqantapas niykiku."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Imaynatam LynkSaver llamkan?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Aswan achka pagasqa planniyki kaptinqa, sapa huk aswan pisillam chanin. Iskay kaq planniykiwan kikinmanta qallarin."
+   }
   }
  ]
 }

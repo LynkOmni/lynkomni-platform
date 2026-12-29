@@ -74,8 +74,10 @@ export function docKit(lang: string, part: "kit" | "box", host = ""): string {
 /** The quote mark of an example, so the page's own check never reads an example as something it loads. */
 const DOC_QUOTE = '"';
 const DOC_ON_SITE: Record<string, string> = {
+  own: `curl -X POST "https://api.lynkomni.com${DEVELOPERS.more.own.path}" \\\n  -H "Authorization: Bearer $LYNKOMNI_KEY" \\\n  -H "Content-Type: application/json" \\\n  -d '{"name":"report.sent","about":"sample-1"}'`,
   window: `<a href=${DOC_QUOTE}https://pay.lynkomni.com/link#..." data-lynk>Pay</a>\n<script src=${DOC_QUOTE}https://lynkomni.com/developers/window/lynk-window.js" integrity="..." crossorigin="anonymous" defer></${"script"}>\n\nhttps://lynkomni.com/developers/window/README.md`,
   tracker: `<lynk-tracker src="/my-orders/1042/tracker"></lynk-tracker>\n<script src=${DOC_QUOTE}https://lynkomni.com/developers/tracker/lynk-tracker.en.js" integrity="..." crossorigin="anonymous" defer></${"script"}>\n\nhttps://lynkomni.com/developers/tracker/README.md`,
+  rates: `<lynk-rates src="/rates"></lynk-rates>\n<script src=${DOC_QUOTE}https://lynkomni.com/developers/rates/lynk-rates.en.js" integrity="..." crossorigin="anonymous" defer></${"script"}>\n\nhttps://lynkomni.com/developers/rates/README.md`,
 };
 const DOC_AGENT = `{\n  "mcpServers": {\n    "lynkomni": { "command": "lynkdev", "args": ["door"] },\n    "lynkomni-docs": { "url": "https://api.lynkomni.com/docs" }\n  }\n}`;
 /** The one step of Continue with LynkOmni an app does on its own server: the code is swapped for the signed answer. The library most apps use does the same. */
@@ -111,15 +113,60 @@ export function docChanges(day = (x: string): string => x): { day: string; facts
   const by = new Map<string, string[]>(); for (const [k, v] of Object.entries(DEVDOCS.since as Record<string, string>)) by.set(v, [...(by.get(v) ?? []), k]);
   return [...by.entries()].sort((a, b) => (a[0] < b[0] ? 1 : -1)).map(([d, f]) => ({ day: day(d), facts: f.sort() }));
 }
+/** What changed on a day, product by product: which permissions, fields, notices, errors and kits are new, and whether a developer must change anything. */
+export interface DocWhich { product?: string; kind?: string; must?: boolean }
+export const DOC_KINDS = ["permission", "field", "notice", "error", "kit"] as const;
+const DOC_KIND_WORD: Record<string, string> = { permission: "dc_col_permission", field: "dc_col_field", notice: "dc_col_notice", error: "dc_col_error", kit: "dc_g_kits" };
+export const docKindWord = (k: string): string => DOC_KIND_WORD[k]!;
+/** The product a fact belongs to; an error and a kit belong to every product. */
+export function docProduct(fact: string): string { const [k = "", a = ""] = fact.split(":"); return k === "notice" ? DEVELOPERS.events.find((e) => e.type === a)?.api ?? "" : k === "error" || k === "kit" ? "" : a; }
+export function docNew(w: DocWhich = {}): { day: string; rows: { product: string; kind: string; names: string[] }[] }[] {
+  return docChanges().map((c) => {
+    const by = new Map<string, Map<string, number>>(), has = new Set(c.facts);
+    for (const f of c.facts) { const [k = "", ...x] = f.split(":"), p = docProduct(f); if (k === "api" && c.facts.some((y) => y.startsWith(`permission:${x[0]}:`)) || (w.product && p !== w.product)) continue; const kind = k === "api" ? "permission" : k; if (w.kind && kind !== w.kind) continue; const name = k === "field" ? x.slice(0, -1).join(":") : x.join(":"); if (k === "field" && has.has(`permission:${name.split(" ")[0]}`)) continue; const m = by.get(`${p}|${kind}`) ?? new Map<string, number>(); m.set(name, (m.get(name) ?? 0) + 1); by.set(`${p}|${kind}`, m); }
+    return { day: c.day, rows: [...by].map(([k, m]) => ({ product: k.split("|")[0]!, kind: k.split("|")[1]!, names: [...m].sort((a, b) => (a[0] < b[0] ? -1 : 1)).map(([n, i]) => (k.endsWith("|field") ? `${n} (${i})` : n)) })).sort((a, b) => (a.product < b.product ? -1 : a.product > b.product ? 1 : DOC_KINDS.indexOf(a.kind as "kit") - DOC_KINDS.indexOf(b.kind as "kit"))) };
+  }).filter((c) => c.rows.length);
+}
+/** The change list as blocks: first what ends, which is all that ever asks a developer for a change, then what is new. */
+export function docNewBlocks(t: DocT, w: DocWhich = {}): DocBlock[] {
+  const B: DocBlock[] = [], name = (p: string): string => DEVELOPERS.apis.find((a) => a.id === p)?.name ?? "LynkAPI";
+  const ends = Object.entries(DEVDOCS.ended as Record<string, string>).filter(([f]) => (!w.product || docProduct(f) === w.product) && (!w.kind || f.startsWith(`${w.kind}:`)));
+  for (const [f, d] of ends) B.push({ kind: "line", text: t("dc_ends", { what: f.slice(f.indexOf(":") + 1), day: d }) }); if (!ends.length) B.push({ kind: "line", text: t("dc_must_none") }); if (w.must) return B;
+  for (const c of docNew(w)) B.push({ kind: "head", text: c.day }, { kind: "table", head: ["dc_product", "dc_kind", "dc_new"], rows: c.rows.map((r) => [name(r.product), t(docKindWord(r.kind)), r.names.join(", ")]) });
+  return B;
+}
+/** One request for each error a developer can bring about in a practice place, so an app can be tried against it. "none" sends no key, "bad" a wrong one;
+ *  `first` is sent before it with the same Idempotency-Key. */
+export interface DocCause { code: string; method: "GET" | "POST" | "PATCH"; path: string; key?: "none" | "bad"; body?: Record<string, unknown>; once?: string; first?: Record<string, unknown> }
+const DOC_SOAP = { name: "Sample soap", price_minor: 1500 };
+export const DOC_CAUSES: readonly DocCause[] = [
+  { code: "no_key", method: "GET", path: "/v1/pos/catalog", key: "none" }, { code: "bad_key", method: "GET", path: "/v1/pos/catalog", key: "bad" }, { code: "scope_missing", method: "GET", path: "/v1/hr/staff" }, { code: "not_found", method: "GET", path: "/v1/pos/catalog/none" },
+  { code: "repeat_key_needed", method: "POST", path: "/v1/pos/catalog", body: DOC_SOAP }, { code: "repeat_key_changed", method: "POST", path: "/v1/pos/catalog", once: "try-1", first: DOC_SOAP, body: { ...DOC_SOAP, price_minor: 1600 } }, { code: "wrong_fields", method: "POST", path: "/v1/pos/catalog", once: "try-2", body: { ...DOC_SOAP, price_minor: "15.00" } },
+  { code: "practice_only", method: "POST", path: "/v1/pos/catalog", once: "try-3", body: { ...DOC_SOAP, name: "4111 1111 1111 1111" } },
+];
+export function docCause(c: DocCause, host = HOST): string {
+  const one = (body?: Record<string, unknown>): string => `curl${c.method === "GET" ? "" : ` -X ${c.method}`} "${host}${c.path}"${c.key === "none" ? "" : ` \\\n  -H "Authorization: Bearer ${c.key === "bad" ? "lk_test_wrong" : "$LYNKOMNI_KEY"}"`}${c.once ? ` \\\n  -H "Idempotency-Key: ${c.once}"` : ""}${body ? ` \\\n  -H "Content-Type: application/json" \\\n  -d '${JSON.stringify(body)}'` : ""}`;
+  return [...(c.first ? [one(c.first)] : []), one(c.body)].join("\n");
+}
+/** What a page is about, in its own first words; a line that is only a code says nothing about it. */
+export const docAbout = (p: DocPage): string => p.blocks.find((b) => b.kind === "line" && !/^\d{3} [a-z_]+$/.test(b.text!))?.text ?? "";
+/** The page before and the page after, in the order the guides are meant to be read. */
+export function docBeside(id: string): { before: string | null; after: string | null } { const l = docIds(), i = l.indexOf(id); return { before: l[i - 1] ?? null, after: i < 0 ? null : l[i + 1] ?? null }; }
+/** Words typed after `lynkdev docs`: one page, one error, or a search; nothing gives the list of pages. */
+export function docTerminal(t: DocT, asked: readonly string[], lang = "curl"): { ok: boolean; text: string; json: unknown } {
+  const q = asked.join(" ").trim(), ids = docIds(); if (!q) return { ok: true, text: ids.map((id) => `${id.padEnd(22)}${docPage(id, t, lang).title}`).join("\n"), json: ids };
+  const id = ids.includes(q) ? q : ids.includes(`api/${q}`) ? `api/${q}` : ""; if (id) { const x = docText(docPage(id, t, lang), t); return { ok: true, text: x.trimEnd(), json: { page: id, text: x } }; }
+  const err = (DEVELOPERS.errors as Record<string, number>)[q]; if (err !== undefined) { const c = DOC_CAUSES.find((x) => x.code === q), fix = docError(q, t); return { ok: true, text: `${err} ${q}\n${fix}${c ? `\n\n${docCause(c)}` : ""}`, json: { code: q, status: err, fix } }; }
+  const l = docFind(docIndex(t, "en", lang), q).slice(0, 8); return { ok: l.length > 0, text: l.length ? l.map((h) => `${h.page.id.padEnd(22)}${h.page.title}${h.line ? `\n    ${h.line}` : ""}`).join("\n") : t("dc_none"), json: l.map((h) => ({ page: h.page.id, line: h.line })) };
+}
 export function docPage(id: string, t: DocT, lang = "curl"): DocPage {
   const B: DocBlock[] = [], v = docVars(), page = (title: string, group: DocPage["group"], see: string[]): DocPage => ({ id, path: docPath(id), title, group, blocks: B, see });
   const g = DEVDOCS.guides.find((x) => x.id === id);
-  if (g) { for (const l of g.lines) B.push(l.id === "devices" ? { kind: "table", head: ["dc_c_mk_kind", "dc_c_mk_standard", "dc_c_mk_ways"], rows: DEVDOCS.makers.map((k) => [...k]) } : l.kind === "json" ? { kind: "json", code: DOC_ON_SITE[l.id] ?? JSON.stringify(DEVDOCS.maker_sample, null, 2) } : l.kind === "table" ? { kind: "table", head: ["dc_c_code_language", "dc_col_needs", "dc_col_file"], rows: DEVDOCS.kits.map((k) => [...k]) } : l.kind === "code" ? { kind: "code", code: docCodeOf(l.id, lang) } : { kind: l.kind, text: t(l.id, v) }); return page(t(`dc_g_${id}`), "guides", [...g.see]); }
-  if (id === "errors") { B.push({ kind: "table", head: ["dc_col_error", "dc_col_status", "dc_col_fix"], rows: Object.entries(DEVELOPERS.errors).map(([c, s]) => [c, String(s), docError(c, t)]).sort((a, b) => (a[0]! < b[0]! ? -1 : 1)) }); return page(t("dc_errors"), "lists", ["repeat", "limits"]); }
+  if (g) { for (const l of g.lines) if (l.kind === "partners") { const P = DEVDOCS.partners as unknown as [string, string][]; if (P.length) for (const [c, what] of P) B.push({ kind: "line", text: c === "all" ? what : `${c}: ${what}` }); else B.push({ kind: "line", text: t("dc_pt_0") }); } else B.push(l.id === "devices" ? { kind: "table", head: ["dc_c_mk_kind", "dc_c_mk_standard", "dc_c_mk_ways"], rows: DEVDOCS.makers.map((k) => [...k]) } : l.kind === "json" ? { kind: "json", code: DOC_ON_SITE[l.id] ?? JSON.stringify(DEVDOCS.maker_sample, null, 2) } : l.kind === "table" ? { kind: "table", head: ["dc_c_code_language", "dc_col_needs", "dc_col_file"], rows: DEVDOCS.kits.map((k) => [...k]) } : l.kind === "code" ? { kind: "code", code: docCodeOf(l.id, lang) } : { kind: l.kind, text: t(l.id, v) }); return page(t(`dc_g_${id}`), "guides", [...g.see]); }
+  if (id === "errors") { B.push({ kind: "table", head: ["dc_col_error", "dc_col_status", "dc_col_fix"], rows: Object.entries(DEVELOPERS.errors).map(([c, s]) => [c, String(s), docError(c, t)]).sort((a, b) => (a[0]! < b[0]! ? -1 : 1)) }, { kind: "head", text: t("dc_cause") }); for (const c of DOC_CAUSES) B.push({ kind: "line", text: `${DEVELOPERS.errors[c.code as keyof typeof DEVELOPERS.errors]} ${c.code}` }, { kind: "json", code: docCause(c) }); return page(t("dc_errors"), "lists", ["repeat", "limits"]); }
   if (id === "events") { B.push({ kind: "line", text: t("dc_c_rule_dev_notices") }, { kind: "table", head: ["dc_col_notice", "dc_col_permission", "dc_col_record"], rows: DEVELOPERS.events.map((e) => [e.type, `${e.api}:${e.scope}`, e.record]).sort((a, b) => (a[0]! < b[0]! ? -1 : 1)) }); return page(t("dc_events"), "lists", ["notices"]); }
   if (id === "changes") {
-    for (const c of docChanges()) B.push({ kind: "head", text: c.day }, { kind: "table", head: ["dc_new"], rows: c.facts.map((f) => [f.slice(f.indexOf(":") + 1)]) });
-    for (const [f, d] of Object.entries(DEVDOCS.ended as Record<string, string>)) B.push({ kind: "line", text: t("dc_ends", { what: f.slice(f.indexOf(":") + 1), day: d }) });
+    B.push(...docNewBlocks(t));
     B.push({ kind: "head", text: DEVDOCS.first }, { kind: "line", text: t("dc_first") }, { kind: "line", text: t("dc_c_version_rule") }); return page(t("dc_changes"), "lists", ["versions"]);
   }
   const api = DEVELOPERS.apis.find((a) => `api/${a.id}` === id); if (!api) throw new Error(`no such page: ${id}`);
@@ -131,6 +178,7 @@ export function docPage(id: string, t: DocT, lang = "curl"): DocPage {
     if (r) B.push({ kind: "head", text: t("dc_answer") }, { kind: "json", code: JSON.stringify({ records: [devLike(shop, r, 1800000000) ?? devShown(r)], next: null }, null, 2) });
     const make = asks.find((a) => a.method === "POST" && devSample(`${api.id}:${a.scope}`)); if (make && asks.some((a) => a.method === "GET")) B.push({ kind: "code", code: docCode(lang, { method: "POST", path: make.path, body: devSample(`${api.id}:${make.scope}`)! }) });
   }
+  const narrow = api.scopes.flatMap((s) => ((DEVDOCS.narrow as Record<string, readonly string[]>)[`${api.id}:${s}`] ?? []).map((f) => [f, `GET /v1/${api.id}/${s.slice(0, s.lastIndexOf("."))}?${f}=`])); if (asks.some((a) => a.method === "GET")) B.push({ kind: "head", text: t("dc_narrow") }, { kind: "table", head: ["dc_col_field", "dc_col_request"], rows: [...narrow, ["after", `GET ${asks.find((a) => a.method === "GET")!.path}?after=`], ["only", `GET ${asks.find((a) => a.method === "GET")!.path}?only=`]] });
   for (const s of api.scopes.flatMap((x) => [x, `${x} lines`])) { const f = docFields(`${api.id}:${s}`); if (f) B.push({ kind: "head", text: `${api.id}:${s}` }, { kind: "table", head: ["dc_col_field", "dc_col_type", "dc_col_empty"], rows: f.map((x) => [x.name, x.type, t(x.empty ? "dc_yes" : "dc_no")]) }); }
   if (ev.length) B.push({ kind: "head", text: t("dc_events") }, { kind: "table", head: ["dc_col_notice", "dc_col_record"], rows: ev.map((e) => [e.type, e.record]) });
   return page(api.name, "reference", ["start", "errors", ...(ev.length ? ["notices"] : [])]);
@@ -200,11 +248,16 @@ export function docAnswer(X: DocIndex, q: string): { page: DocPage; line: string
   const top = score[0]; if (!top || top.fit * 100 < DEVDOCS.limits.least_match_percent * asked) return []; const out: { page: DocPage; line: string }[] = [];
   for (const s of score) { if (s.fit * 2 < top.fit * 1.4 || out.length >= DEVDOCS.limits.answer_lines) break; if (!out.some((o) => o.line === s.l.text)) out.push({ page: s.l.page, line: s.l.text }); } return out;
 }
+export const DOC_REASONS = ["wrong", "missing", "hard", "code"] as const;
 /** What readers could not find and whether a page helped, only as totals. */
 export class DocReaders {
   private lost = new Map<string, Set<string>>(); private votes = new Map<string, [Set<string>, Set<string>]>();
   missed(q: string, who: string): boolean { const w = docWords(q).filter((x) => /^\p{L}[\p{L}\p{M}]{1,24}$/u.test(x)); if (/@|\d{4}|lk_/.test(q) || !w.length || w.length > 12) return false; const k = [...new Set(w)].sort().join(" "); this.lost.set(k, (this.lost.get(k) ?? new Set()).add(who)); return true; }
   vote(page: string, yes: boolean, who: string): void { const v = this.votes.get(page) ?? [new Set(), new Set()]; v[0].delete(who); v[1].delete(who); v[yes ? 0 : 1].add(who); this.votes.set(page, v); }
+  private reasons = new Map<string, Map<string, Set<string>>>();
+  /** Why a page did not help, chosen from a short list; one reason a reader for each page. */
+  because(page: string, reason: string, who: string): boolean { if (!(DOC_REASONS as readonly string[]).includes(reason)) return false; const m = this.reasons.get(page) ?? new Map<string, Set<string>>(); for (const s of m.values()) s.delete(who); m.set(reason, (m.get(reason) ?? new Set()).add(who)); this.reasons.set(page, m); return true; }
+  why(): { page: string; reason: string; n: number }[] { return [...this.reasons].flatMap(([page, m]) => [...m].map(([reason, s]) => ({ page, reason, n: s.size }))).filter((x) => x.n >= DEVDOCS.limits.staff_from).sort((a, b) => b.n - a.n || (a.page < b.page ? -1 : 1)); }
   report(): { lost: { words: string; n: number }[]; pages: { page: string; yes: number; no: number }[] } { const m = DEVDOCS.limits.staff_from; return { lost: [...this.lost].map(([words, s]) => ({ words, n: s.size })).filter((x) => x.n >= m).sort((a, b) => b.n - a.n || (a.words < b.words ? -1 : 1)), pages: [...this.votes].map(([page, [y, n]]) => ({ page, yes: y.size, no: n.size })).filter((x) => x.yes + x.no >= m).sort((a, b) => b.no * (a.yes + a.no) - a.no * (b.yes + b.no)) }; }
 }
 export type { DevCode };

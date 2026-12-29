@@ -11,7 +11,7 @@ import { hintFor } from "./hints.js";
 import { deliverOutput, outputsHtml } from "./outputs.js";
 import type { DocCell, OutDoc, OutputKind } from "./outputs.js";
 
-export interface MsOrder { id: string; code: string; step: MkStep; way: string; cash: boolean; total: number; currency: string; at: number; answerBy: number | null; why: string | null; refund: "none" | "due" | "asked" | "returned"; lines: { name: string; qty: number; price: number }[] }
+export interface MsOrder { id: string; code: string; step: MkStep; way: string; cash: boolean; total: number; currency: string; at: number; answerBy: number | null; why: string | null; refund: "none" | "due" | "asked" | "returned"; lines: { name: string; qty: number; price: number; off?: number }[] }
 export interface MsProblem { id: string; order: string; kind: string; want: string; text: string; items: string[]; most: number; currency: string; step: "open" | "offered" | "with_support" | "settled"; answerBy: number | null }
 export interface MsReturn { id: string; order: string; item: string; step: string; shopPays: boolean }
 export interface MsReview { id: string; item: string; stars: number; text: string; answer: string | null; pictures: number }
@@ -69,7 +69,7 @@ export class MarketDesk {
   }
   private order(o: MsLook): string {
     const { t, esc } = o, x = this.d.orders.find((y) => y.id === this.open)!, next = mkShopNext(x.step, x.way), [good, bad] = next, reasons = bad === "refused" ? MARKET.orders.refuse_reasons : MARKET.orders.fail_reasons;
-    const rows = x.lines.map((l) => `<li class="kv"><span>${esc(`${l.name} × ${o.num(l.qty)}`)}</span><strong>${esc(o.money(l.price * l.qty, x.currency))}</strong></li>`).join("");
+    const rows = x.lines.map((l) => `<li class="kv"><span>${esc(`${l.name} × ${o.num(l.qty)}`)}</span><strong>${esc(o.money(l.price * l.qty - (l.off ?? 0), x.currency))}</strong></li>`).join("");
     const code = good === "hand_over" ? `<div class="card">${codeFieldHtml({ t, lang: o.lang }, { id: "msCode", label: t("mkd_code"), value: this.code, act: "ms:code" })}<p>${esc(t("mkd_code_note"))}</p>${this.tried && this.code.length < MARKET.orders.code.digits ? noticeHtml(t, { level: "error", text: t("mkd_code_short", { n: o.num(MARKET.orders.code.digits) }), field: "msCode", how: t("fd_type_again") }) : this.codeSaid(o)}</div>` : "";
     const does = !next.length ? "" : this.asking ? this.why(o, reasons, `do:${bad}`, MS_DO[bad!]!) : `${code}<div class="ms-acts">${this.btn(o, `do:${good}`, MS_DO[good!]!, true)}${this.btn(o, "ask", MS_DO[bad!]!)}</div>`;
     const refund = x.refund === "due" ? `<div class="card">${this.btn(o, `refund:${x.id}`, "mkd_give", true, { amount: o.money(x.total, x.currency) })}</div>` : x.refund === "asked" ? noticeHtml(t, { level: "info", text: t("mkd_give_sent", { amount: o.money(x.total, x.currency) }) }) : x.refund === "returned" ? noticeHtml(t, { level: "success", text: t("trk_refunded") }) : "";

@@ -204,7 +204,8 @@ class SandboxPictureSafety(PictureSafety):
 
 # ---- the service --------------------------------------------------------------------------------------------------------------------
 BUSINESS_KINDS = ("logo", "cover", "product_photo")
-QUIET = ("buyer", "advertiser", "place")                      # an advert's photos belong to the advert; a review's pictures: the market says so itself (services/market.py), never a brand event
+QUIET = ("buyer", "advertiser", "place", "developer")                      # an advert's photos belong to the advert; a review's pictures: the market says so itself (services/market.py), never a brand event
+def _tells(kind, for_id): return BR.KINDS[kind]["who"] not in QUIET and not (kind == "logo" and for_id)      # an app's own logo on LynkHub is no part of a business's look
 
 
 class Images:
@@ -284,7 +285,7 @@ class Images:
             s.review(pid, owner, "asked" if held_by_person else "held")
         if person:
             s._emit(owner, "ProfilePictureChanged", {"lynkid": s.p.account._lynkid(owner), "visibility": s.pics.get(pid)["visibility"]}, person=True)
-        elif BR.KINDS[kind]["who"] not in QUIET:
+        elif _tells(kind, for_id):
             s._emit(owner, "PictureAdded", {"picture_id": pid, "kind": kind, "sha256": sha, **({"for_id": for_id} if for_id else {}), "order_index": position})
             s._emit(owner, "PictureChecked", {"picture_id": pid, "result": "shown" if state == "confirmed" else "held"})
         return {"picture_id": pid, "state": state}
@@ -313,7 +314,7 @@ class Images:
         return r["state"]
 
     def _checked(s, picture_id, r, show):
-        if BR.KINDS[r["kind"]]["who"] == "business":
+        if BR.KINDS[r["kind"]]["who"] == "business" and _tells(r["kind"], r.get("for_id")):
             s._emit(r["owner"], "PictureChecked", {"picture_id": picture_id, "result": "shown" if show else "refused"})
 
     def decided(s, picture_id, fine):
@@ -348,7 +349,7 @@ class Images:
         if person:
             s._emit(owner, "ProfilePictureRemoved", {"lynkid": s.p.account._lynkid(owner)}, person=True)
         else:
-            if BR.KINDS[r["kind"]]["who"] not in QUIET:
+            if _tells(r["kind"], r.get("for_id")):
                 s._emit(owner, "PictureRemoved", {"picture_id": picture_id})
             s._renumber(owner, r["kind"], r.get("for_id"))
 

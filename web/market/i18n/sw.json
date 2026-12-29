@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "8938696b3be75e4d27279c7c6e41e690d80bb6cdd7d47620e5e0db255880b7fd",
+ "source_sha256": "9c59a549dc920e86f4a720f4ee126df958977f7d79f83ae528fdb58e1b054fb4",
  "texts": {
   "mk_accept": "Kubali",
   "mk_add": "Weka kwenye kikapu",
@@ -362,6 +362,11 @@
   "mkd_up": "{n}% zaidi ya awali",
   "mkd_visits": "Matembezi: {n}",
   "mkd_wants": "Mnunuzi angependa: {what}",
-  "mkd_words_few": "Neno huonekana baada ya matembezi {n} tu."
+  "mkd_words_few": "Neno huonekana baada ya matembezi {n} tu.",
+  "mk_all": "Maduka yote kwa mara moja",
+  "mk_all_go": "Agiza kwenye maduka yote",
+  "mk_all_note": "Kila duka hupata agizo lake na malipo yake, na huona tu unachonunua kwake.",
+  "mk_all_save": "Ukinunua kwa pamoja unaokoa {amount} ({pct}).",
+  "mk_all_sent": "Maagizo yako yamefika madukani."
  }
 }

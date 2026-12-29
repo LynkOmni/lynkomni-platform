@@ -289,6 +289,12 @@
   "hp_thanks": "Danke. Ihre Antwort wurde einmal gezählt.",
   "hp_why": "Was war nicht in Ordnung?",
   "hp_yes": "Ja",
-  "title": "Hilfeseite"
+  "title": "Hilfeseite",
+  "hp_a_saver_b1": "Die Ersparnis wächst mit jedem Tarif bis zum fünften. Die Tarifseite zeigt Ihre echte Ersparnis, bevor Sie zustimmen.",
+  "hp_a_saver_b2": "Jeder zusätzliche Tarif kostet mindestens ein Viertel seines eigenen Preises, deshalb können Sie weniger sparen als den höchsten Prozentsatz.",
+  "hp_a_saver_b3": "Ein gekündigter Tarif zählt bis zum Ende der bezahlten Zeit. Danach kosten die anderen Tarife etwas mehr. Bereits Bezahltes wird nie noch einmal berechnet.",
+  "hp_a_saver_b4": "Auf der Tarifseite können Sie einen Tarif jederzeit beenden, pausieren oder tauschen.",
+  "hp_a_saver_s": "Je mehr bezahlte Tarife Sie haben, desto weniger kostet jeder. Es beginnt von selbst mit Ihrem zweiten Tarif.",
+  "hp_a_saver_t": "Wie funktioniert LynkSaver?"
  }
 }

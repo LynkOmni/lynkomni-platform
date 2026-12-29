@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "f08191e40ab1b231d47a98c15588654a9955501447391bcc45a98268abd359e3",
+ "source_sha256": "d19a4f146e1713e8ef758a861e1110c3cf8a526907ce1fef77930d29ac53d6f6",
  "texts": {
   "adp_alt": "Okubonisayo, kwabangaboni",
   "adp_files": "Isithombe noma ividiyo",
@@ -528,6 +528,26 @@
   "si_x_stop": "Abantu abathathu bathi lubakhohlisile",
   "si_x_why": "Ukuze ama-oda akho alunge uma ufika",
   "si_yes": "Yebo, wonke umuntu angalusebenzisa",
-  "title": "Isikhungo sokulawula"
+  "title": "Isikhungo sokulawula",
+  "aq_s_office": "Ihhovisi",
+  "cp_sv_apart": "Asikho isilinganiso sedola: {list}",
+  "cp_sv_currency": "Imali",
+  "cp_sv_customers": "Amakhasimende",
+  "cp_sv_day": "Usuku",
+  "cp_sv_given": "Isephulelo ngenyanga",
+  "cp_sv_month": "Inyanga",
+  "cp_sv_note": "Ukuthengisa kwethu sekubaliwe kakade ezinhlelweni, ngakho akuphindwa kwengezwe.",
+  "cp_sv_own": "Izinhlelo zethu ezithengiswe nge-LynkSaver",
+  "cp_sv_pay": "Bakhokha njalo ngenyanga",
+  "cp_sv_period": "Isikhathi",
+  "cp_sv_plans": "Izinhlelo",
+  "cp_sv_received": "Litholiwe",
+  "cp_sv_share": "Ingxenye ye-LynkOmni",
+  "cp_sv_step": "Izinhlelo ezingu-{n}",
+  "cp_sv_step_one": "Uhlelo olu-1",
+  "cp_sv_step_top": "Izinhlelo ezingu-{n} noma ngaphezulu",
+  "cp_sv_steps": "Amakhasimende ngenani lezinhlelo",
+  "cp_sv_week": "Isonto",
+  "cp_sv_year": "Unyaka"
  }
 }

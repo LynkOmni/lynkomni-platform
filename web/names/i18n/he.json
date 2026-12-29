@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "51649b0e7ade820213026ec97b5f4e6c35e71ebd54d00624e451dd2935fa5b6a",
+ "source_sha256": "a2a3e0ea3c27aeda7dd1bfd16a8d96052cb94a409d7c8cdc10c99f70152f2dbc",
  "texts": {
   "nm_academy": "קורסים והדרכה",
   "nm_acc": "הנהלת חשבונות",
@@ -58,7 +58,6 @@
   "nm_motion": "מעקב יומיומי",
   "nm_mpay": "תשלומים",
   "nm_now_called": "{old} נקרא עכשיו {name}.",
-  "nm_ops": "חבילת משרד",
   "nm_part_of": "חלק מ־{name}",
   "nm_pc": "מחשב",
   "nm_pos": "נקודת מכירה",
@@ -85,7 +84,6 @@
   "nm_stat": "ניתוח נתונים",
   "nm_status": "מצב השירות",
   "nm_stock": "מלאי",
-  "nm_suite": "הכול באחד",
   "nm_support": "עזרה",
   "nm_survey": "סקרים",
   "nm_tab": "טאבלט",
@@ -93,6 +91,7 @@
   "nm_vcard": "כרטיסים וירטואליים",
   "nm_vote": "הצבעה",
   "nm_welcome_start": "מתחילים כאן",
-  "nm_welcome_title": "ברוכים הבאים ל־{name}"
+  "nm_welcome_title": "ברוכים הבאים ל־{name}",
+  "nm_saver": "הנחה על כמה תוכניות"
  }
 }

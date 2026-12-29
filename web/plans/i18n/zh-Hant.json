@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "18f16c1cf6b3da9c6f4280286fcc18cc9c250b91f5940bf5c7cef6bf99f0d01e",
+ "source_sha256": "51af814b66214a8c636ec64a92fe7a899cac683cecff9e8a1987906a94ae869d",
  "texts": {
   "pf_accountant_access": "會計存取權限",
   "pf_active_cards": "有效卡片",
@@ -108,7 +108,6 @@
   "pf_consent_records": "同意紀錄",
   "pf_consented_messages": "傳給已同意客戶的訊息",
   "pf_consolidation": "合併報表",
-  "pf_contains": "每項辦公服務的等級",
   "pf_contractors_volunteers": "承包人和志工",
   "pf_control_room": "控制室",
   "pf_control_room_wall": "控制室螢幕牆",

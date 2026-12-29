@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "8938696b3be75e4d27279c7c6e41e690d80bb6cdd7d47620e5e0db255880b7fd",
+ "source_sha256": "9c59a549dc920e86f4a720f4ee126df958977f7d79f83ae528fdb58e1b054fb4",
  "texts": {
   "mk_accept": "Terima",
   "mk_add": "Masukkan ke bakul",
@@ -362,6 +362,11 @@
   "mkd_up": "{n}% lebih daripada sebelumnya",
   "mkd_visits": "Lawatan: {n}",
   "mkd_wants": "Pembeli mahu: {what}",
-  "mkd_words_few": "Sesuatu perkataan muncul hanya selepas {n} lawatan."
+  "mkd_words_few": "Sesuatu perkataan muncul hanya selepas {n} lawatan.",
+  "mk_all": "Semua kedai sekali gus",
+  "mk_all_go": "Pesan daripada semua kedai",
+  "mk_all_note": "Setiap kedai menerima pesanan dan bayarannya sendiri, dan hanya melihat apa yang anda beli daripadanya.",
+  "mk_all_save": "Dengan membeli bersama, anda jimat {amount} ({pct}).",
+  "mk_all_sent": "Pesanan anda sudah diterima oleh kedai."
  }
 }

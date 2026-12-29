@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "59862f3089f38d09945e4de4707acf4da80878ed7a2cd3797bf397d0de78c132",
+ "source_sha256": "31084aa19f1230a57e975301d6e44a07eb3445d4c0317a9859037cedca117b7e",
  "texts": {
   "nma_academy": "Lag og ta kurs med leksjoner og kursbevis.",
   "nma_acc": "Hold regnskap, utgifter og rapporter i orden.",
@@ -47,7 +47,6 @@
   "nma_mesh": "Overfører salg mellom enheter i nærheten når det ikke er internett.",
   "nma_motion": "Følg leveringer, turer og dine egne ting i hverdagen.",
   "nma_mpay": "Ta imot kort, mobilpenger og andre betalinger gjennom lisensierte partnere.",
-  "nma_ops": "Regnskap, fakturering, kunder og analyse i én plan.",
   "nma_pos": "Selg i kassen, på telefonen eller på nett, også uten internett.",
   "nma_prima": "Fyll på penger først, og bruk dem så.",
   "nma_project": "Planlegg arbeid, del oppgaver og følg fremdriften.",
@@ -65,13 +64,13 @@
   "nma_stat": "Se salg, fortjeneste og trender i én visning.",
   "nma_status": "Se om hver tjeneste fungerer normalt.",
   "nma_stock": "Vit hva du har, hva som selger og hva du bør bestille.",
-  "nma_suite": "Hver kjernetjeneste i én plan til én pris.",
   "nma_support": "Få hjelp fra LynkOmni, eller driv en brukerstøtte for dine egne kunder.",
   "nma_survey": "Still spørsmål og samle ærlige svar, på eller uten nett.",
   "nma_trace": "Følg hver bestilling, levering og forespørsel trinn for trinn.",
   "nma_vcard": "Kort for kjøp, utstedt av en lisensiert partner.",
   "nma_vote": "Gjennomfør sikre avstemninger og valg for enhver gruppe.",
   "nmi_what_a": "{name} ({plain}): {about}",
-  "nmi_what_q": "Hva er {name}?"
+  "nmi_what_q": "Hva er {name}?",
+  "nma_saver": "Spar mer for hvert abonnement du legger til."
  }
 }

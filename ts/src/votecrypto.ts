@@ -21,7 +21,7 @@ export function hmacSha256(key: Uint8Array, msg: Uint8Array): Uint8Array {
   ip.set(msg, 64); op.set(sha256(ip), 64);
   return sha256(op);
 }
-const big = (b: Uint8Array): bigint => (b.length ? BigInt("0x" + hex(b)) : 0n);
+const vcBig = (b: Uint8Array): bigint => (b.length ? BigInt("0x" + hex(b)) : 0n);
 
 // ---- numbers ---------------------------------------------------------------------------------------------------------------
 export function modPow(b: bigint, e: bigint, m: bigint): bigint {
@@ -39,14 +39,14 @@ const md = (x: bigint, m: bigint): bigint => ((x % m) + m) % m;
 export type Rng = () => bigint;
 export function seededRng(seed: string): Rng {
   let n = 0;
-  return () => { n++; const d = new Uint8Array(64); d.set(hmacSha256(utf8(seed), utf8(`${n}:a`))); d.set(hmacSha256(utf8(seed), utf8(`${n}:b`)), 32); return big(d) % (Q - 1n) + 1n; };
+  return () => { n++; const d = new Uint8Array(64); d.set(hmacSha256(utf8(seed), utf8(`${n}:a`))); d.set(hmacSha256(utf8(seed), utf8(`${n}:b`)), 32); return vcBig(d) % (Q - 1n) + 1n; };
 }
 export function realRng(): Rng {
-  return () => { const d = new Uint8Array(64); globalThis.crypto.getRandomValues(d); return big(d) % (Q - 1n) + 1n; };
+  return () => { const d = new Uint8Array(64); globalThis.crypto.getRandomValues(d); return vcBig(d) % (Q - 1n) + 1n; };
 }
 type Item = bigint | number | string;
 const enc = (x: Item): string => (typeof x === "string" ? x : x.toString(16));
-export const challenge = (...items: Item[]): bigint => big(sha256(utf8(items.map(enc).join("|")))) % Q;
+export const challenge = (...items: Item[]): bigint => vcBig(sha256(utf8(items.map(enc).join("|")))) % Q;
 
 // ---- the trustees' key ------------------------------------------------------------------------------------------------------
 export interface PublicPart { index: number; commits: bigint[]; proof: { t: bigint; z: bigint } }

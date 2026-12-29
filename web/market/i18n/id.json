@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "8938696b3be75e4d27279c7c6e41e690d80bb6cdd7d47620e5e0db255880b7fd",
+ "source_sha256": "9c59a549dc920e86f4a720f4ee126df958977f7d79f83ae528fdb58e1b054fb4",
  "texts": {
   "mk_accept": "Terima",
   "mk_add": "Masukkan ke keranjang",
@@ -362,6 +362,11 @@
   "mkd_up": "{n}% lebih banyak dari sebelumnya",
   "mkd_visits": "Kunjungan: {n}",
   "mkd_wants": "Pembeli ingin: {what}",
-  "mkd_words_few": "Sebuah kata muncul hanya setelah {n} kunjungan."
+  "mkd_words_few": "Sebuah kata muncul hanya setelah {n} kunjungan.",
+  "mk_all": "Semua toko sekaligus",
+  "mk_all_go": "Pesan dari semua toko",
+  "mk_all_note": "Setiap toko menerima pesanan dan pembayarannya sendiri, dan hanya melihat yang Anda beli darinya.",
+  "mk_all_save": "Dengan membeli bersama, Anda hemat {amount} ({pct}).",
+  "mk_all_sent": "Pesanan Anda sudah diterima toko."
  }
 }

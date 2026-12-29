@@ -1471,7 +1471,6 @@
  "ex_fill": "You can fill in or choose",
  "ex_more": "and {n} more",
  "ex_off": "Not available now: {why}",
- "ex_none": "There is nothing to press on this screen.",
  "ra_easy": "Simple reading",
  "sme_title": "Did LynkOmni send me this?",
  "sme_note": "Compare an email or text with what we really sent you.",
@@ -1589,5 +1588,6 @@
  "emk_keep_wait": "This device is offline. The paper reaches the customer when it is back online.",
  "sn_title": "Names on shared screens",
  "sn_help": "Shared screens show only a first name or the name the person chose, never a whole name.",
- "sn_initials": "Initials only"
+ "sn_initials": "Initials only",
+ "ex_empty": "There is nothing to press on this screen."
 }

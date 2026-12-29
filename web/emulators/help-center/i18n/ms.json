@@ -289,6 +289,12 @@
   "hp_thanks": "Terima kasih. Jawapan anda dikira sekali.",
   "hp_why": "Apa yang tidak kena?",
   "hp_yes": "Ya",
-  "title": "Halaman bantuan"
+  "title": "Halaman bantuan",
+  "hp_a_saver_b1": "Penjimatan bertambah dengan setiap pelan sehingga yang kelima. Halaman pelan menunjukkan penjimatan sebenar sebelum anda bersetuju.",
+  "hp_a_saver_b2": "Setiap pelan yang ditambah berharga sekurang-kurangnya suku harganya sendiri, jadi anda mungkin berjimat kurang daripada peratusan tertinggi.",
+  "hp_a_saver_b3": "Pelan yang dihentikan dikira sehingga akhir tempoh yang dibayar. Selepas itu pelan lain mahal sedikit. Apa yang sudah dibayar tidak akan dicaj lagi.",
+  "hp_a_saver_b4": "Anda boleh menghentikan, menjeda atau menukar pelan setiap masa di halaman pelan.",
+  "hp_a_saver_s": "Semakin banyak pelan berbayar anda, semakin murah setiap satu. Ia bermula sendiri dengan pelan kedua anda.",
+  "hp_a_saver_t": "Bagaimanakah LynkSaver berfungsi?"
  }
 }

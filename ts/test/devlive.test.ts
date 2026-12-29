@@ -1,7 +1,7 @@
 const made = <X>(r: { ok: true } & X | { ok: false; why: string }): X => { assert.ok(r.ok); return r as { ok: true } & X; };
 import { DEVELOPERS } from "../src/developers.generated.js";
 import { LiveFiles, dbLines, dfPlan, dfRead, dfWrite } from "../src/devfile.js";
-import { LiveHub, hbFind, hbPeople, hbProblems, hbRisk, hbStars } from "../src/hublive.js"; import type { HbFound, HbPage } from "../src/hublive.js";
+import { LiveHub, hbFind, hbMoreProblems, hbPeople, hbProblems, hbRisk, hbStars } from "../src/hublive.js"; import type { HbFound, HbPage } from "../src/hublive.js";
 import { LiveRules, duBody, duPath, duProblem, duWait } from "../src/devauto.js";
 import { devDestination } from "../src/devrules.js";
 import { LiveDoor, doorArgsOk, doorHeaders, doorHide, doorPath, doorRpc, doorSigns, doorTools } from "../src/devdoor.js";
@@ -78,8 +78,8 @@ test("what is refused by name and what a practice shop answers are the same as t
   const F = V.fields; for (const c of F.wrong) assert.deepEqual(devWrong(...(c.args as [string, unknown, boolean])), c.expect, JSON.stringify(c.args));
   const p = devPlaceNew("Shop A"); devReset(p, "shop", "sample", T, "KES");
   for (const c of F.story) {
-    const no = devRefuses(p, c.scope, c.body, null); if (c.refused) { assert.deepEqual([no?.status, no?.why], c.refused, c.scope); continue; } assert.equal(no, null, c.scope);
-    const m = devMake(p, devKind(c.scope)!, devKept(c.scope, c.body), "k1", T + 60); assert.ok(m.ok); if (m.ok) assert.deepEqual(devReply(p, c.scope, m.record, T + 60), c.answer, c.scope);
+    const no = devRefuses(p, c.scope, c.body, c.id ?? null); if (c.refused) { assert.deepEqual([no?.status, no?.why], c.refused, c.scope); continue; } assert.equal(no, null, c.scope);
+    const was = c.id ? p.records.find((r) => r.id === c.id) : undefined, m = was ? devChange(p, was.id, devKind(c.scope)!, devKept(c.scope, c.body, was), "k1", T + 60) : devMake(p, devKind(c.scope)!, devKept(c.scope, c.body), "k1", T + 60); assert.ok(m.ok); if (m.ok) assert.deepEqual(devReply(p, c.scope, m.record, T + 60), c.answer, c.scope);
   }
   assert.deepEqual(p.records.map((r) => devLike(p, r, T + 40 * 86400)), F.looks);
 });
@@ -91,7 +91,7 @@ test("a key of a practice place works only there; the record page shows what hap
   X.call(k.key, "pos:catalog.write", "", "PATCH", { price_minor: 1300 }, "", undefined, "/v1/catalog/sample-1"); X.server = 503; assert.deepEqual(X.deliver(), { confirmed: 0, failed: 1 });
   X.server = 200; assert.ok(X.forwardPlace(a.id, "ana", p.place.id, 60).ok); assert.deepEqual(X.deliver(), { confirmed: 2, failed: 0 });
   const w = X.about(a, p.place.id, "sample-1")!; assert.deepEqual([w.record.history.map((x) => x.fields), w.requests.length, w.notices.map((n) => n.state)], [[["name", "price_minor"], ["price_minor"]], 2, ["confirmed", "confirmed"]]);
-  assert.equal(((X.call(k.key, "pos:catalog.read", "").body as { records: unknown[] }).records).length, 1); assert.equal(q.place.doc.records.length, 13);
+  assert.equal(((X.call(k.key, "pos:catalog.read", "").body as { records: unknown[] }).records).length, 1); assert.equal(q.place.doc.records.length, 16);
   assert.ok(X.deletePlace(a.id, "ana", p.place.id).ok); assert.equal(X.call(k.key, "pos:catalog.read", "").status, 401); now++;
 });
 test("the agents' door says the same as the reference (contract/vectors/developers.v1.json door)", () => {
@@ -144,6 +144,7 @@ test("in a practice place one automation starts another, and a circle is refused
 });
 test("LynkHub: the page's rules agree with the reference (contract/vectors/developers.v1.json hub)", () => {
   const H = V.hub; for (const c of H.pages) assert.deepEqual(hbProblems(c.page, H.scopes), c.expect, JSON.stringify(c.page).slice(0, 80));
+  for (const c of H.more) assert.deepEqual(hbMoreProblems(c.more, DEVELOPERS.hub.languages), c.expect, JSON.stringify(c.expect));
   for (const [s, r, n] of H.risk) assert.deepEqual([hbRisk(s), hbPeople(s)], [r, n]); for (const [g, want] of H.stars) assert.deepEqual(hbStars(g), want); for (const [a, want] of H.find) assert.deepEqual(hbFind(H.apps as HbFound[], a[0], a[1] ?? "", a[2] ?? "").map((x) => x.name), want, String(a));
 });
 test("LynkHub: nobody joins before the check, a trial ends by itself, and leaving asks for the data to go", () => {

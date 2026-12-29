@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "f08191e40ab1b231d47a98c15588654a9955501447391bcc45a98268abd359e3",
+ "source_sha256": "d19a4f146e1713e8ef758a861e1110c3cf8a526907ce1fef77930d29ac53d6f6",
  "texts": {
   "adp_alt": "Vad den visar, för den som inte kan se",
   "adp_files": "Foto eller video",
@@ -528,6 +528,26 @@
   "si_x_stop": "Tre personer sa att de blev lurade",
   "si_x_why": "Så att dina beställningar är klara när du kommer",
   "si_yes": "Ja, alla får använda den",
-  "title": "Kontrollcenter"
+  "title": "Kontrollcenter",
+  "aq_s_office": "Kontor",
+  "cp_sv_apart": "Ingen dollarkurs: {list}",
+  "cp_sv_currency": "Valuta",
+  "cp_sv_customers": "Kunder",
+  "cp_sv_day": "Dag",
+  "cp_sv_given": "Rabatt varje månad",
+  "cp_sv_month": "Månad",
+  "cp_sv_note": "Vår egen försäljning är redan räknad under abonnemangen, så den läggs aldrig till igen.",
+  "cp_sv_own": "Våra egna abonnemang sålda med LynkSaver",
+  "cp_sv_pay": "De betalar varje månad",
+  "cp_sv_period": "Period",
+  "cp_sv_plans": "Abonnemang",
+  "cp_sv_received": "Mottagen",
+  "cp_sv_share": "LynkOmnis del",
+  "cp_sv_step": "{n} abonnemang",
+  "cp_sv_step_one": "1 abonnemang",
+  "cp_sv_step_top": "{n} abonnemang eller fler",
+  "cp_sv_steps": "Kunder efter antal abonnemang",
+  "cp_sv_week": "Vecka",
+  "cp_sv_year": "År"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "dece0da485ef7f2d94c283a8200b44f3b0cbbf971b9eb9e15282c6533acec685",
+ "source_sha256": "395e270ba76515cf475a8d465f9d169d985f0a67a13c5514a967b02b5e6bc634",
  "texts": {
   "account_menu": "መለያ",
   "action_add": "የመጀመሪያውን ያክሉ",
@@ -488,7 +488,6 @@
   "emp_why_unsent": "ብዙ መዝገቦች ገና አልተላኩም።",
   "ex_fill": "መሙላት ወይም መምረጥ የሚችሉት",
   "ex_more": "እና ሌሎች {n}",
-  "ex_none": "በዚህ ማያ ገጽ ላይ የሚጫን ነገር የለም።",
   "ex_off": "አሁን አይገኝም፦ {why}",
   "ex_press": "መጫን የሚችሉት",
   "ex_tap": "የት እንዳለ ለማየት መስመር ይምረጡ። ምንም አይጫንም።",
@@ -1596,6 +1595,7 @@
   "your_handle_business": "የንግድዎ መለያ ስም",
   "your_handle_partner": "የአጋርነት መለያ ስምዎ",
   "your_handle_shop": "የሱቅዎ መለያ ስም",
-  "your_handle_user": "የእርስዎ የተጠቃሚ ስም"
+  "your_handle_user": "የእርስዎ የተጠቃሚ ስም",
+  "ex_empty": "በዚህ ማያ ገጽ ላይ የሚጫን ነገር የለም።"
  }
 }

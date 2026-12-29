@@ -38,6 +38,13 @@ curl -X POST "https://api.lynkomni.com/v1/map/places" \
   -d '{"kind":"shop","name":"Corner shop","latitude_udeg":-1286389,"longitude_udeg":36817223,"landmark":"Behind the blue church","public":true}'
 ```
 
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| after | GET /v1/map/maps?after= |
+| only | GET /v1/map/maps?only= |
+
 ## map:maps.read
 
 | Field | Type | Optional |

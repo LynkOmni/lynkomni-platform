@@ -84,7 +84,7 @@ const PT_SAME: Record<string, string> = {
   pt_n_days: "so_days",
   pt_none: "so_none",
   pt_nothing_held: "iv_none_waiting",
-  pt_ok_sent: "bu_ok_sent",
+  prt_ok_sent: "bu_ok_sent",
   pt_onboarding: "cs_onboarding",
   pt_out_rejected: "so_q_rejected",
   pt_pk_invoice: "of_doc_invoice",
@@ -111,8 +111,8 @@ const PT_SAME: Record<string, string> = {
   pt_st_ended: "fa_ls_ended",
   pt_their_funds: "of_page_crm_partner_funds",
   pt_view_as: "pa_as_buyer",
-  pt_why_role: "cs_why_role",
-  pt_why_state: "rv_why_state"
+  prt_why_role: "cs_why_role",
+  prt_why_state: "rv_why_state"
 };
 const prtEsc = (s: unknown): string => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const prtPct = (bp: number): string => `${(bp / 100).toFixed(bp % 100 ? 2 : 0)}%`;
@@ -155,7 +155,7 @@ export class PtView {
   private top(page: string): string {
     const n = this.note ? (this.note.ok ? noticeHtml(this.t, { level: "success", text: this.note.text }) : noticeHtml(this.t, { level: "error", text: this.note.text, how: this.t("wf_fix") })) : "";
     const who = `<label class="of-field acl-who" for="ptWho"><span>${prtEsc(this.t("acl_working_as"))}</span><select id="ptWho" data-in="of:pt:who">${ACC_PEOPLE.map((p) => `<option value="${p.id}"${p.id === this.who ? " selected" : ""}>${prtEsc(p.role === "owner" ? this.t(p.name) : `${this.t(p.name)} · ${this.t(`of_role_${p.role}`)}`)}</option>`).join("")}</select></label>`;
-    return `<h1>${prtEsc(this.title(page))}</h1>${this.sampleOn ? `<p class="of-sample">${this.c.icon("ui-info")}<span>${prtEsc(this.t("pt_sample_on"))}</span></p>` : ""}<div class="acl-form">${who}</div>${n}<p class="note">${prtEsc(this.t(`pt_rule_${page}`))}</p>`;
+    return `<h1>${prtEsc(this.title(page))}</h1>${this.sampleOn ? `<p class="of-sample">${this.c.icon("ui-info")}<span>${prtEsc(this.t("prt_sample_on"))}</span></p>` : ""}<div class="acl-form">${who}</div>${n}<p class="note">${prtEsc(this.t(`pt_rule_${page}`))}</p>`;
   }
   private btn(act: string, word: string, cls = "secondary", vars?: Record<string, string | number>): string { return `<button class="${cls}" data-act="of:pt:${prtEsc(act)}">${prtEsc(this.t(word, vars))}</button>`; }
   private field(id: string, key: string, label: string, hint: string, mode = "text"): string {
@@ -285,7 +285,7 @@ export class PtView {
       return [`<bdi>${prtEsc(s.id)}</bdi> · ${prtEsc(this.partnerName(s.partner))}`, `<bdi>${prtEsc(s.month)}</bdi>`, this.m(s.total), this.state(PT_FEE_CHIP[s.state], `pt_fs_${s.state}`), this.acts(a)];
     });
     const s = X.statement(this.stmt);
-    const lines = s ? this.section("pt_statement", `${this.table(["pt_col_registration", "pt_col_won", "pt_col_amount", "pt_col_fee", "pt_col_share", "pt_col_earned"], s.lines.map((l) => [`<bdi>${prtEsc(l.reg)}</bdi>${l.protected ? `<br><span class="note">${prtEsc(this.t("pt_protected_fee"))}</span>` : ""}`, `<bdi>${prtEsc(l.won)}</bdi>`, this.m(l.amount), prtEsc(prtPct(l.fee_bp)), prtEsc(prtPct(l.share_bp)), this.m(l.fee)]), [2, 3, 4, 5])}${
+    const lines = s ? this.section("prt_statement", `${this.table(["pt_col_registration", "pt_col_won", "pt_col_amount", "pt_col_fee", "pt_col_share", "pt_col_earned"], s.lines.map((l) => [`<bdi>${prtEsc(l.reg)}</bdi>${l.protected ? `<br><span class="note">${prtEsc(this.t("pt_protected_fee"))}</span>` : ""}`, `<bdi>${prtEsc(l.won)}</bdi>`, this.m(l.amount), prtEsc(prtPct(l.fee_bp)), prtEsc(prtPct(l.share_bp)), this.m(l.fee)]), [2, 3, 4, 5])}${
       s.apart.length ? `<h3>${prtEsc(this.t("pt_apart"))}</h3><p class="note">${prtEsc(this.t("pt_apart_rule"))}</p>${this.table(["pt_col_registration", "pt_col_amount"], s.apart.map((x) => [`<bdi>${prtEsc(x.reg)}</bdi>`, `${prtEsc(this.c.money(x.amount))} <bdi>${prtEsc(x.currency)}</bdi>`]), [1])}` : ""}<p class="note">${prtEsc(this.t("pt_prepared_by", { a: this.person(s.preparedBy), b: s.approvedBy ? this.person(s.approvedBy) : "—" }))}</p>`) : "";
     return `${this.top("crm_partner_fees")}${this.section("pt_earning", soon.length ? this.table(["pt_col_partner", "pt_col_registration", "pt_col_amount", "pt_col_fee", "pt_col_share", "pt_col_earned"], soon, [2, 3, 4, 5]) : this.none("pt_nothing_yet"), "pt_earning_rule")}${
       this.section("pt_statements", `${prep}${list.length ? this.table(["pt_col_statement", "pt_col_month", "pt_col_total", "pt_col_state", "of_col_action"], list, [2]) : this.none("pt_no_statements")}`, "pt_fees_rule")}${lines}`;
@@ -453,11 +453,11 @@ export class PtView {
     const tiers = {} as Record<PtTierName, PtBenefits>, probs: (string | null)[] = [];
     for (const r of rows as GridRow[]) {
       const tier = (r["tier"] ?? "") as PtTierName, b = { min_won: parseAmount((r["min_won"] ?? "").trim(), 2) ?? -1, protection_days: Number((r["days"] ?? "").trim()), fee_bp: parseAmount((r["fee"] ?? "").replace("%", "").trim(), 2) ?? -1, discount_bp: parseAmount((r["discount"] ?? "").replace("%", "").trim(), 2) ?? -1 };
-      probs.push(PT_TIERS.includes(tier) ? null : "pt_why_tier"); if (PT_TIERS.includes(tier)) tiers[tier] = b;
+      probs.push(PT_TIERS.includes(tier) ? null : "prt_why_tier"); if (PT_TIERS.includes(tier)) tiers[tier] = b;
     }
-    if (probs.some(Boolean)) { this.probs["ptg_tiers"] = probs; this.note = { ok: false, text: this.t("pt_why_tier") }; return; }
+    if (probs.some(Boolean)) { this.probs["ptg_tiers"] = probs; this.note = { ok: false, text: this.t("prt_why_tier") }; return; }
     const r = this.X.setProgramme({ currency: cur, tiers }, this.who);
-    if (this.said(r, "pt_ok_programme")) { g.rows = this.tierRows(); this.probs["ptg_tiers"] = []; }
+    if (this.said(r, "prt_ok_programme")) { g.rows = this.tierRows(); this.probs["ptg_tiers"] = []; }
   }
   private pipeline(): string {
     const D = this.c.deals(); if (D.pipeline("PT")) return "PT";
@@ -472,65 +472,65 @@ export class PtView {
     else if (k === "grid") { const n = this.grid().act(v); if (n > 0) this.note = { ok: true, text: this.t("of_grid_added", { n }) }; }
     else if (k === "programme") this.programme();
     else if (k === "open") this.open = this.open === v ? "" : v;
-    else if (k === "add") { const r = X.apply({ name: f["pname"] ?? "", kind: (f["pkind"] ?? PT_KINDS[0]) as PtKind, country: (f["pcountry"] ?? "").trim().toUpperCase() }, who); if (this.said(r, "pt_ok_added")) { this.open = r.id!; f["pname"] = ""; f["pcountry"] = ""; } }
-    else if (k === "step") { if (this.said(X.recordStep(this.open, (f["step"] ?? X.missingSteps(X.partner(this.open)!)[0] ?? PT_STEPS[0]) as PtStep, f["ref"] ?? "", who), "pt_ok_step")) { f["ref"] = ""; delete f["step"]; } }
-    else if (k === "approve") this.said(X.decidePartner(this.open, true, who), "pt_ok_approved");
-    else if (k === "decline") { if (this.said(X.decidePartner(this.open, false, who, f["decline"] ?? ""), "pt_ok_declined")) f["decline"] = ""; }
-    else if (k === "state") { const p = X.partner(this.open); const to = (f["to"] ?? (p?.state === "active" ? "suspended" : "active")) as PtState; if (this.said(X.setPartnerState(this.open, PT_STATES.includes(to) ? to : "suspended", who, f["why"] ?? ""), "pt_ok_state")) { f["why"] = ""; delete f["to"]; } }
-    else if (k === "invite") { if (this.said(X.invite(who, f["acct"] ?? "", this.open, (f["role"] ?? PT_ROLES[0]) as PtRole), "pt_ok_invited")) f["acct"] = ""; }
-    else if (k === "tier") { if (this.said(X.setTier(f["tp"] ?? this.partnerOpts()[0]?.[0] ?? "", (f["tt"] ?? PT_TIERS[0]) as PtTierName, who, f["tr"] ?? ""), "pt_ok_tier")) f["tr"] = ""; }
+    else if (k === "add") { const r = X.apply({ name: f["pname"] ?? "", kind: (f["pkind"] ?? PT_KINDS[0]) as PtKind, country: (f["pcountry"] ?? "").trim().toUpperCase() }, who); if (this.said(r, "prt_ok_added")) { this.open = r.id!; f["pname"] = ""; f["pcountry"] = ""; } }
+    else if (k === "step") { if (this.said(X.recordStep(this.open, (f["step"] ?? X.missingSteps(X.partner(this.open)!)[0] ?? PT_STEPS[0]) as PtStep, f["ref"] ?? "", who), "prt_ok_step")) { f["ref"] = ""; delete f["step"]; } }
+    else if (k === "approve") this.said(X.decidePartner(this.open, true, who), "prt_ok_approved");
+    else if (k === "decline") { if (this.said(X.decidePartner(this.open, false, who, f["decline"] ?? ""), "prt_ok_declined")) f["decline"] = ""; }
+    else if (k === "state") { const p = X.partner(this.open); const to = (f["to"] ?? (p?.state === "active" ? "suspended" : "active")) as PtState; if (this.said(X.setPartnerState(this.open, PT_STATES.includes(to) ? to : "suspended", who, f["why"] ?? ""), "prt_ok_state")) { f["why"] = ""; delete f["to"]; } }
+    else if (k === "invite") { if (this.said(X.invite(who, f["acct"] ?? "", this.open, (f["role"] ?? PT_ROLES[0]) as PtRole), "prt_ok_invited")) f["acct"] = ""; }
+    else if (k === "tier") { if (this.said(X.setTier(f["tp"] ?? this.partnerOpts()[0]?.[0] ?? "", (f["tt"] ?? PT_TIERS[0]) as PtTierName, who, f["tr"] ?? ""), "prt_ok_tier")) f["tr"] = ""; }
     else if (k === "register") {
       const r = X.register(f["rp"] ?? this.partnerOpts()[0]?.[0] ?? "", { customer: { name: f["rcust"] ?? "", country: f["rcountry"] ?? "", industry: f["rind"] ?? "" }, product: f["rprod"] ?? "", amount: this.amount("ramount"), currency: ((f["rcur"] ?? "").trim() || X.programme?.currency || "").toUpperCase(), close: (f["rclose"] ?? "").trim() }, who);
-      if (this.said(r, r.ok && X.reg(r.id!)?.state === "conflict" ? "pt_ok_conflict" : "pt_ok_registered")) { this.reg = r.id!; for (const x of ["rcust", "rcountry", "rind", "rprod", "ramount", "rclose"]) f[x] = ""; }
+      if (this.said(r, r.ok && X.reg(r.id!)?.state === "conflict" ? "prt_ok_conflict" : "prt_ok_registered")) { this.reg = r.id!; for (const x of ["rcust", "rcountry", "rind", "rprod", "ramount", "rclose"]) f[x] = ""; }
     }
     else if (k === "reg") this.reg = this.reg === v ? "" : v;
     else if (k === "decide") {
       const out = (f["out"] ?? "partner") as PtOutcome, code = f["rreason"] ?? "", note = (f["rwhy"] ?? "").trim();
       const reason = out === "rejected" || out === "direct" ? code : note || (code ? this.t(`pt_reason_${code}`) : "");
       const share = this.bp("share"), deal = f["rdeal"] ? Number(f["rdeal"]) : undefined;
-      if (this.said(X.decide(this.reg, out, who, { reason, ...(out === "co_sell" ? { share_bp: share } : {}), ...(deal !== undefined ? { deal } : {}) }), "pt_ok_decided")) { f["rwhy"] = ""; f["share"] = ""; }
+      if (this.said(X.decide(this.reg, out, who, { reason, ...(out === "co_sell" ? { share_bp: share } : {}), ...(deal !== undefined ? { deal } : {}) }), "prt_ok_decided")) { f["rwhy"] = ""; f["share"] = ""; }
     }
-    else if (k === "extend") { if (this.said(X.extend(this.reg, who, f["exwhy"] ?? ""), "pt_ok_extended")) f["exwhy"] = ""; }
-    else if (k === "convert") { const r = X.convert(this.reg, { pipeline: this.pipeline(), owner: who }, who); this.said(r, "pt_ok_converted"); }
-    else if (k === "sweep") { const r = X.sweep(); this.note = { ok: true, text: this.t("pt_ok_swept", { a: r.expired, b: r.found }) }; }
-    else if (k === "settle") { const out = (f["cout"] ?? "partner") as Exclude<PtOutcome, "rejected">; if (this.said(X.settle(f["cc"] ?? X.conflicts.find((c) => c.state === "open")?.id ?? "", out, who, f["cwhy"] ?? "", out === "co_sell" ? this.bp("cshare") : 0), "pt_ok_settled")) { f["cwhy"] = ""; f["cshare"] = ""; delete f["cc"]; } }
-    else if (k === "prepare") { const r = X.prepareStatement(f["fp"] ?? X.partners[0]?.id ?? "", this.month(), who); if (this.said(r, "pt_ok_prepared", { n: this.c.money(r.value ?? 0) })) this.stmt = r.id!; }
+    else if (k === "extend") { if (this.said(X.extend(this.reg, who, f["exwhy"] ?? ""), "prt_ok_extended")) f["exwhy"] = ""; }
+    else if (k === "convert") { const r = X.convert(this.reg, { pipeline: this.pipeline(), owner: who }, who); this.said(r, "prt_ok_converted"); }
+    else if (k === "sweep") { const r = X.sweep(); this.note = { ok: true, text: this.t("prt_ok_swept", { a: r.expired, b: r.found }) }; }
+    else if (k === "settle") { const out = (f["cout"] ?? "partner") as Exclude<PtOutcome, "rejected">; if (this.said(X.settle(f["cc"] ?? X.conflicts.find((c) => c.state === "open")?.id ?? "", out, who, f["cwhy"] ?? "", out === "co_sell" ? this.bp("cshare") : 0), "prt_ok_settled")) { f["cwhy"] = ""; f["cshare"] = ""; delete f["cc"]; } }
+    else if (k === "prepare") { const r = X.prepareStatement(f["fp"] ?? X.partners[0]?.id ?? "", this.month(), who); if (this.said(r, "prt_ok_prepared", { n: this.c.money(r.value ?? 0) })) this.stmt = r.id!; }
     else if (k === "stmt") this.stmt = this.stmt === v ? "" : v;
-    else if (k === "approve_s") this.said(X.approveStatement(v, who), "pt_ok_statement_approved");
-    else if (k === "post") { const b = this.books(); this.said(b ? X.post(v, b, who) : { ok: false, why: "pt_why_no_books" }, "pt_ok_posted"); }
-    else if (k === "pay") this.said(X.pay(v, who, this.books()), "pt_ok_sent");
-    else if (k === "confirm") this.said(X.paidConfirmed(v, this.c.today, this.books()), "pt_ok_paid");
+    else if (k === "approve_s") this.said(X.approveStatement(v, who), "prt_ok_statement_approved");
+    else if (k === "post") { const b = this.books(); this.said(b ? X.post(v, b, who) : { ok: false, why: "prt_why_no_books" }, "prt_ok_posted"); }
+    else if (k === "pay") this.said(X.pay(v, who, this.books()), "prt_ok_sent");
+    else if (k === "confirm") this.said(X.paidConfirmed(v, this.c.today, this.books()), "prt_ok_paid");
     else if (k === "offer") {
       const name = (f["lcust"] ?? "").trim(), country = (f["lcountry"] ?? "").trim().toUpperCase();
       const r = X.offerLead({ lead: `${name}|${country}`, customer: { name, country, industry: "" }, product: f["lprod"] ?? "", amount: this.amount("lamount"), currency: X.programme?.currency ?? "", close: (f["lclose"] ?? "").trim() }, f["lp"] ?? this.partnerOpts()[0]?.[0] ?? "", Number(f["ldays"] ?? "2"), who);
-      if (this.said(r, "pt_ok_offered")) for (const x of ["lcust", "lcountry", "lprod", "lamount", "lclose"]) f[x] = "";
+      if (this.said(r, "prt_ok_offered")) for (const x of ["lcust", "lcountry", "lprod", "lamount", "lclose"]) f[x] = "";
     }
-    else if (k === "laccept") this.said(X.answerLead(v, true, this.portalAs), "pt_ok_accepted");
-    else if (k === "ldecline") this.said(X.answerLead(v, false, this.portalAs, f["dr"] ?? PT_DECLINE_REASONS[0]!), "pt_ok_declined_lead");
-    else if (k === "fund") { if (this.said(X.setFund(f["fbp"] ?? this.partnerOpts()[0]?.[0] ?? "", this.quarter(), this.amount("fba"), who), "pt_ok_fund")) f["fba"] = ""; }
+    else if (k === "laccept") this.said(X.answerLead(v, true, this.portalAs), "prt_ok_accepted");
+    else if (k === "ldecline") this.said(X.answerLead(v, false, this.portalAs, f["dr"] ?? PT_DECLINE_REASONS[0]!), "prt_ok_declined_lead");
+    else if (k === "fund") { if (this.said(X.setFund(f["fbp"] ?? this.partnerOpts()[0]?.[0] ?? "", this.quarter(), this.amount("fba"), who), "prt_ok_fund")) f["fba"] = ""; }
     else if (k === "claim" || k === "pclaim") {
       const partner = k === "claim" ? f["cp"] ?? this.partnerOpts()[0]?.[0] ?? "" : X.person(this.portalAs)?.partner ?? "", by = k === "claim" ? who : this.portalAs;
       const day = (f["cday"] ?? "").trim(), q = /^\d{4}-\d{2}/.test(day) ? `${day.slice(0, 4)}-Q${Math.floor((Number(day.slice(5, 7)) - 1) / 3) + 1}` : this.quarter();
       const r = X.claim(partner, { quarter: q, activity: f["cact"] ?? "", day, amount: this.amount("camount"), proofs: (f["cref"] ?? "").trim() ? [{ kind: f["ckind"] ?? PT_PROOF_KINDS[0]!, ref: f["cref"] ?? "" }] : [] }, by);
-      if (this.said(r, "pt_ok_claimed")) for (const x of ["cact", "cday", "camount", "cref"]) f[x] = "";
+      if (this.said(r, "prt_ok_claimed")) for (const x of ["cact", "cday", "camount", "cref"]) f[x] = "";
     }
-    else if (k === "capprove") this.said(X.decideClaim(v, true, who), "pt_ok_claim_approved");
-    else if (k === "creject") { if (this.said(X.decideClaim(v, false, who, f["creason"] ?? ""), "pt_ok_claim_rejected")) f["creason"] = ""; }
-    else if (k === "cpost") { const b = this.books(); this.said(b ? X.postClaim(v, b, who) : { ok: false, why: "pt_why_no_books" }, "pt_ok_posted"); }
-    else if (k === "cpay") this.said(X.payClaim(v, who, this.books()), "pt_ok_sent");
-    else if (k === "cconfirm") this.said(X.claimPaid(v, this.c.today, this.books()), "pt_ok_paid");
+    else if (k === "capprove") this.said(X.decideClaim(v, true, who), "prt_ok_claim_approved");
+    else if (k === "creject") { if (this.said(X.decideClaim(v, false, who, f["creason"] ?? ""), "prt_ok_claim_rejected")) f["creason"] = ""; }
+    else if (k === "cpost") { const b = this.books(); this.said(b ? X.postClaim(v, b, who) : { ok: false, why: "prt_why_no_books" }, "prt_ok_posted"); }
+    else if (k === "cpay") this.said(X.payClaim(v, who, this.books()), "prt_ok_sent");
+    else if (k === "cconfirm") this.said(X.claimPaid(v, this.c.today, this.books()), "prt_ok_paid");
     else if (k === "bpost" || k === "ppost") {
       const r = X.writePost(k === "bpost" ? who : this.portalAs, { kind: (f["pkind2"] ?? PT_POST_KINDS[0]) as PtPostKind, text: f["ptext"] ?? "", audience: f["paud"] === "tier" ? "tier" : "all" });
-      if (this.said(r, k === "bpost" ? "pt_ok_post_shown" : "pt_ok_post_held")) f["ptext"] = "";
+      if (this.said(r, k === "bpost" ? "prt_ok_post_shown" : "prt_ok_post_held")) f["ptext"] = "";
     }
-    else if (k === "show") this.said(X.moderate(v, true, who), "pt_ok_post_shown");
-    else if (k === "remove") this.said(X.moderate(v, false, who, f["rr"] ?? PT_REMOVE_REASONS[0]!), "pt_ok_post_removed");
-    else if (k === "report") this.said(X.report(v, this.portalAs), "pt_ok_reported");
+    else if (k === "show") this.said(X.moderate(v, true, who), "prt_ok_post_shown");
+    else if (k === "remove") this.said(X.moderate(v, false, who, f["rr"] ?? PT_REMOVE_REASONS[0]!), "prt_ok_post_removed");
+    else if (k === "report") this.said(X.report(v, this.portalAs), "prt_ok_reported");
     else if (k === "pregister") {
       const p = X.person(this.portalAs || X.people.find((x) => x.state === "active")?.id || "");
-      if (!p) { this.note = { ok: false, text: this.t("pt_why_not_in") }; return true; }
+      if (!p) { this.note = { ok: false, text: this.t("prt_why_not_in") }; return true; }
       const r = X.register(p.partner, { customer: { name: f["pcust"] ?? "", country: f["pcco"] ?? "", industry: "" }, product: f["pprod"] ?? "", amount: this.amount("pamount"), currency: X.programme?.currency ?? "", close: (f["pclose"] ?? "").trim() }, p.id);
-      if (this.said(r, r.ok && X.reg(r.id!)?.state === "conflict" ? "pt_ok_conflict" : "pt_ok_registered")) for (const x of ["pcust", "pcco", "pprod", "pamount", "pclose"]) f[x] = "";
+      if (this.said(r, r.ok && X.reg(r.id!)?.state === "conflict" ? "prt_ok_conflict" : "prt_ok_registered")) for (const x of ["pcust", "pcco", "pprod", "pamount", "pclose"]) f[x] = "";
     }
     return true;
   }

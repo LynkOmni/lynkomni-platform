@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "e8253e618dd52e5034a46ed82c0bc085b3714481ef02ec5f2a86b8aa398b0838",
+ "source_sha256": "bf4ad8f5f4f657ba7b8013c22707760e7a906ad8dd01f89cd6382f85dd1d3a87",
  "texts": {
   "ab_add": "Engeza",
   "ab_bay": "Isango",
@@ -26,6 +26,9 @@
   "ab_out": "Okuhambayo",
   "ab_plan": "Uhlelo lwezikhathi",
   "ab_ramp": "Azikho izitebhisi",
+  "ab_runs": "Ukusebenza kwale ndawo",
+  "ab_runs_few": "Izibalo zivela kusukela ekufikeni okungu-{n}.",
+  "ab_runs_stay": "Isikhathi esijwayelekile sokuma lapha",
   "ab_say": "{line}, {place}: sekufikile esangweni {bay}.",
   "ab_stale": "Izikhathi kungenzeka zishintshile. Lesi sikrini asibuyekeziwe.",
   "ab_time": "Isikhathi",

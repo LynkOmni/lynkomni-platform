@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "18f16c1cf6b3da9c6f4280286fcc18cc9c250b91f5940bf5c7cef6bf99f0d01e",
+ "source_sha256": "51af814b66214a8c636ec64a92fe7a899cac683cecff9e8a1987906a94ae869d",
  "texts": {
   "pf_accountant_access": "Hozzáférés a könyvelőnek",
   "pf_active_cards": "Aktív kártyák",
@@ -108,7 +108,6 @@
   "pf_consent_records": "Hozzájárulási nyilvántartás",
   "pf_consented_messages": "Üzenetek a hozzájáruló ügyfeleknek",
   "pf_consolidation": "Konszolidáció",
-  "pf_contains": "Minden irodai szolgáltatás ennyitől:",
   "pf_contractors_volunteers": "Vállalkozók és önkéntesek",
   "pf_control_room": "Irányítóterem",
   "pf_control_room_wall": "Az irányítóterem fala",

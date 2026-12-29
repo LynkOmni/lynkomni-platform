@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "f08191e40ab1b231d47a98c15588654a9955501447391bcc45a98268abd359e3",
+ "source_sha256": "d19a4f146e1713e8ef758a861e1110c3cf8a526907ce1fef77930d29ac53d6f6",
  "texts": {
   "adp_alt": "Ảnh cho thấy gì, dành cho người không nhìn được",
   "adp_files": "Ảnh hoặc video",
@@ -528,6 +528,26 @@
   "si_x_stop": "Ba người nói họ đã bị lừa",
   "si_x_why": "Để đơn hàng sẵn sàng khi bạn đến",
   "si_yes": "Có, mọi người đều dùng được",
-  "title": "Trung tâm điều khiển"
+  "title": "Trung tâm điều khiển",
+  "aq_s_office": "Văn phòng",
+  "cp_sv_apart": "Không có tỷ giá đô la: {list}",
+  "cp_sv_currency": "Tiền tệ",
+  "cp_sv_customers": "Khách hàng",
+  "cp_sv_day": "Ngày",
+  "cp_sv_given": "Giảm giá mỗi tháng",
+  "cp_sv_month": "Tháng",
+  "cp_sv_note": "Doanh số của chính chúng tôi đã được tính trong các gói nên không bao giờ cộng thêm lần nữa.",
+  "cp_sv_own": "Gói của chúng tôi bán cùng LynkSaver",
+  "cp_sv_pay": "Họ trả mỗi tháng",
+  "cp_sv_period": "Kỳ",
+  "cp_sv_plans": "Gói",
+  "cp_sv_received": "Đã nhận",
+  "cp_sv_share": "Phần của LynkOmni",
+  "cp_sv_step": "{n} gói",
+  "cp_sv_step_one": "1 gói",
+  "cp_sv_step_top": "{n} gói trở lên",
+  "cp_sv_steps": "Khách hàng theo số gói",
+  "cp_sv_week": "Tuần",
+  "cp_sv_year": "Năm"
  }
 }

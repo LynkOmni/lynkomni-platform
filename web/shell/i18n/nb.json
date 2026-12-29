@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "dece0da485ef7f2d94c283a8200b44f3b0cbbf971b9eb9e15282c6533acec685",
+ "source_sha256": "395e270ba76515cf475a8d465f9d169d985f0a67a13c5514a967b02b5e6bc634",
  "texts": {
   "account_menu": "Konto",
   "action_add": "Legg til den første",
@@ -488,7 +488,6 @@
   "emp_why_unsent": "Mange poster gjenstår å sende.",
   "ex_fill": "Du kan fylle ut eller velge",
   "ex_more": "og {n} til",
-  "ex_none": "Det er ingenting å trykke på her.",
   "ex_off": "Ikke tilgjengelig nå: {why}",
   "ex_press": "Du kan trykke på",
   "ex_tap": "Velg en linje for å se hvor det er. Ingenting blir trykket.",
@@ -1596,6 +1595,7 @@
   "your_handle_business": "Bedriftens identifikator",
   "your_handle_partner": "Partnerens identifikator",
   "your_handle_shop": "Butikkens identifikator",
-  "your_handle_user": "Brukernavnet ditt"
+  "your_handle_user": "Brukernavnet ditt",
+  "ex_empty": "Det er ingenting å trykke på her."
  }
 }

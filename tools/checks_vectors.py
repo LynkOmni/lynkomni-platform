@@ -54,7 +54,7 @@ def build():
     keep["cases"] = {k: c[k] for k in ("steps", "templates", "states", "roles", "review", "levels", "signs", "fix", "quiet_days", "control", "pattern")}
     keep["figures_least"], keep["fee_currency"] = K.FIGURES_LEAST, billing.PRICE_CURRENCY
     tier, plans = {}, {}
-    for name, more in zip(("free", "plus", "pro", "max"), billing.FEATURES["lynkcheck"]): tier = {**tier, **more}; plans[name] = {"flows": tier["flows"], "levels": tier["risk_levels_compare_partners"], "links": tier["sealed_bids_fair_draws"]}
+    for name, more in zip(("free", "plus", "pro", "max"), billing.FEATURES["lynkcheck"]): tier = {**tier, **more}; plans[name] = {"flows": tier["flows"], "levels": tier["risk_levels_compare_partners"], "links": tier["sealed_bids_fair_draws"], "helpers": tier["helper_proofs"]}
     keep["plans"] = plans                                                                      # how many flows a plan has (ts/src/checkflows.ts)
     keep["helper"] = {k: C.REGISTER["helper"][k] for k in ("look", "needs", "needs_for")}        # what LynkAssist explains and drafts (ts/src/checkhelper.ts)
     keep["trust"] = {k: C.REGISTER["trust"][k] for k in ("may_show", "issuers")}               # the trust page and checked issuers (ts/src/trustlive.ts)

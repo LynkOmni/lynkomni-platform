@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "0f351118ad02742e8d7d76231350bcb2d535515be5a3805d20e1b573e93cf190",
+ "source_sha256": "1b338843d8a1d84b760d748cecd09fb551a5a7092f55e9b741a2f2ba81754a20",
  "texts": {
   "ck_a_add_money_or_other_way": "Faka imali noma ukhethe enye indlela yokukhokha.",
   "ck_a_ask_bank_or_other_way": "Buza ibhange lakho noma umhlinzeki wakho, noma ukhethe enye indlela yokukhokha.",
@@ -187,6 +187,9 @@
   "ckd_t_start": "Qala ukuhlola",
   "ckd_t_title": "Hlola izakhiwo ezimbili",
   "ckd_t_win": "Isakhiwo {x} senza kangcono.",
-  "ckd_uses": "Kusetshenziswe: {n}"
+  "ckd_uses": "Kusetshenziswe: {n}",
+  "ck_c_sv_code": "I-LynkSaver inciphisa kakhulu kunale khodi. Ngakho ikhodi ayisetshenziswa.",
+  "ck_c_sv_next": "Izinto okufanele zengezwe ukuze ufinyelele isinyathelo esilandelayo: {n}. Sinciphisa kufika ku-{pct}.",
+  "ck_c_sv_on": "LynkSaver {n}: wonga u-{amount} ({pct})"
  }
 }

@@ -57,6 +57,14 @@ curl -X POST "https://api.lynkomni.com/v1/invoicing/invoices" \
   -d '{"customer":"sample-4","lines":[{"quantity_thousandths":2000,"unit_minor":1250}]}'
 ```
 
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| state | GET /v1/invoicing/invoices?state= |
+| after | GET /v1/invoicing/invoices?after= |
+| only | GET /v1/invoicing/invoices?only= |
+
 ## invoicing:invoices.read
 
 | Field | Type | Optional |

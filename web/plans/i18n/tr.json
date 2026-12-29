@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "18f16c1cf6b3da9c6f4280286fcc18cc9c250b91f5940bf5c7cef6bf99f0d01e",
+ "source_sha256": "51af814b66214a8c636ec64a92fe7a899cac683cecff9e8a1987906a94ae869d",
  "texts": {
   "pf_accountant_access": "Muhasebeci erişimi",
   "pf_active_cards": "Etkin kartlar",
@@ -108,7 +108,6 @@
   "pf_consent_records": "İzin kayıtları",
   "pf_consented_messages": "İzin veren müşterilere mesajlar",
   "pf_consolidation": "Konsolidasyon",
-  "pf_contains": "Her ofis hizmeti şu seviyede",
   "pf_contractors_volunteers": "Yükleniciler ve gönüllüler",
   "pf_control_room": "Kontrol odası",
   "pf_control_room_wall": "Kontrol odası duvarı",

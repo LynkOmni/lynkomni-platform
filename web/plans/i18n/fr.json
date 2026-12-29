@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "18f16c1cf6b3da9c6f4280286fcc18cc9c250b91f5940bf5c7cef6bf99f0d01e",
+ "source_sha256": "51af814b66214a8c636ec64a92fe7a899cac683cecff9e8a1987906a94ae869d",
  "texts": {
   "pf_accountant_access": "Accès pour le comptable",
   "pf_active_cards": "Cartes actives",
@@ -108,7 +108,6 @@
   "pf_consent_records": "Registres de consentement",
   "pf_consented_messages": "Messages aux clients qui ont accepté",
   "pf_consolidation": "Consolidation",
-  "pf_contains": "Chaque service de bureau en formule",
   "pf_contractors_volunteers": "Prestataires et bénévoles",
   "pf_control_room": "Salle de contrôle",
   "pf_control_room_wall": "Mur de la salle de contrôle",

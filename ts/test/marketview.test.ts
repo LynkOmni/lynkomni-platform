@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { mkAct, mkAddress, mkAlertsDue, mkBasketCount, mkHtml, mkInput, mkReceive, mkStart } from "../src/marketview.js";
+import { mkAct, mkAddress, mkAlertsDue, mkBasketCount, mkHtml, mkInput, mkReceive, mkStart, mkTogether } from "../src/marketview.js";
 import type { McOrder } from "../src/marketcare.js";
 import type { MkLook, MkWorld } from "../src/marketview.js";
 import type { MkListing } from "../src/market.js";
@@ -114,4 +114,23 @@ test("a picture in a review shows once it is checked, and never again to the per
   s.past[0]!.said!["a"]!.pics![0]!.state = "confirmed"; assert.match(mkHtml(s, w, look), /mk:picture:a~x/); assert.doesNotMatch(mkHtml(s, w, look), /a~y/);
   mkAct(s, w, "picture:a~x"); assert.equal(mkAddress(s.place, w), "/corner.shop/pantry/a?step=picture"); assert.match(mkHtml(s, w, look), /mk:picwhy:copies_a_brand/);
   mkAct(s, w, "picwhy:other"); assert.deepEqual(s.place, { at: "item", id: "a" }); assert.match(mkHtml(s, w, look), /mk_v_pic_told/); assert.doesNotMatch(mkHtml(s, w, look), /mk:picture:/);
+});
+
+test("LynkSaver: the price is said before paying, the delivery stays whole, and the bigger discount counts", () => {
+  // Rice 300 and Oil 500 at 10% off: 270 + 450 = 720; own delivery at 1.5 km: 100 + 50 x 1.5 = 175; 895 in all
+  const saver: MkWorld["saver"] = (shop, lines) => (shop === "s1" && lines.length > 1 ? { count: 2, saved: 80, percent: 10, next: null, off: lines.map((l) => l.price / 10) } : null);
+  const w = world({ saver }), s = run(w, "add:a", "add:b", "receive:s1", "way:delivery"), r = mkReceive(s, w, "s1"), own = r.choices.find((c) => c.by !== "matched")!; s.choice = own.id;
+  const g = mkReceive(s, w, "s1").totals!; assert.equal(g.goods, 720); assert.equal(g.total, 720 + own.buyer_pays);
+  const h = mkHtml(s, w, look); assert.match(h, /ck_c_sv_on\(n=2,amount=KES 80,pct=10%\)/); assert.match(h, /KES 800/); assert.match(h, /KES -80/);
+  const reg = world({ saver, shops: world().shops.map((x) => ({ ...x, regular_off_bps: 1500 })) }), q = run(reg, "add:a", "add:b", "receive:s1", "way:pickup"); q.often = "week";
+  const z = mkReceive(q, reg, "s1"); assert.equal(z.on, false); assert.equal(z.totals!.total, 680); assert.doesNotMatch(mkHtml(q, reg, look), /ck_c_sv_on/);      // 15% for a regular order: 255 + 425, never both
+});
+test("all shops with one yes: each its own order, the joint offer only where the cloud says so", () => {
+  const joint = () => ({ count: 3, saved: 90, percent: 6, off: { s1: [60], s2: [30] } }), w = world({ joint }), s = run(w, "add:a", "add:a", "add:c", "basket"), h = mkHtml(s, w, look);
+  assert.match(h, /data-act="mk:together"/); assert.match(h, /mk_all_save/); mkAct(s, w, "together");
+  const q = mkTogether(s, w)!, plain = mkTogether(s, world())!; assert.equal(q.shops.length, 2); assert.equal(q.total, q.shops.reduce((n, x) => n + x.total, 0));
+  for (const x of q.shops) mkAct(s, w, `way:${x.id}~pickup`);
+  assert.equal(mkTogether(s, world())!.total - mkTogether(s, w)!.total, 90); assert.equal(plain.saver, null);
+  assert.equal(mkAct(s, w, "pay"), "pay"); assert.equal(mkAct(s, world({ online: false }), "pay"), null);
+  assert.equal(mkTogether(run(w, "add:a"), w), null); assert.equal(mkTogether(run(w, "add:a", "add:c", "add:d"), w), null);      // one shop, or things that cannot come the same way
 });

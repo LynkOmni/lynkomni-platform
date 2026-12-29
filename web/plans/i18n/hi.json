@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "18f16c1cf6b3da9c6f4280286fcc18cc9c250b91f5940bf5c7cef6bf99f0d01e",
+ "source_sha256": "51af814b66214a8c636ec64a92fe7a899cac683cecff9e8a1987906a94ae869d",
  "texts": {
   "pf_accountant_access": "अकाउंटेंट की पहुँच",
   "pf_active_cards": "सक्रिय कार्ड",
@@ -108,7 +108,6 @@
   "pf_consent_records": "सहमति रिकॉर्ड",
   "pf_consented_messages": "सहमत ग्राहकों को संदेश",
   "pf_consolidation": "समेकन",
-  "pf_contains": "हर ऑफ़िस सेवा का स्तर",
   "pf_contractors_volunteers": "ठेकेदार और स्वयंसेवक",
   "pf_control_room": "नियंत्रण कक्ष",
   "pf_control_room_wall": "नियंत्रण कक्ष की स्क्रीन दीवार",

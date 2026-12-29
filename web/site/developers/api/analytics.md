@@ -19,6 +19,13 @@ curl "https://api.lynkomni.com/v1/analytics/exports" \
   -H "Authorization: Bearer $LYNKOMNI_KEY"
 ```
 
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| after | GET /v1/analytics/exports?after= |
+| only | GET /v1/analytics/exports?only= |
+
 ## analytics:exports.read
 
 | Field | Type | Optional |

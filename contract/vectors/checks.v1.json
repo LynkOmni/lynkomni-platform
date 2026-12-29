@@ -30,7 +30,8 @@
    "thing.label",
    "child.pick_up",
    "thing.inspection",
-   "helper.permission"
+   "helper.permission",
+   "helper.proof"
   ],
   "lynkmarket": [
    "delivery.rider",
@@ -1975,6 +1976,132 @@
     "service": "lynkcheck"
    },
    "kind": "helper.permission",
+   "native": "over_limit"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": true,
+    "kind": "helper.proof",
+    "native": "acts_for",
+    "person_decides": false,
+    "record": "own",
+    "result": "passed",
+    "service": "lynkcheck"
+   },
+   "kind": "helper.proof",
+   "native": "acts_for"
+  },
+  {
+   "expect": {
+    "acts_alone": false,
+    "billed": true,
+    "kind": "helper.proof",
+    "native": "not_heard",
+    "person_decides": true,
+    "record": "own",
+    "result": "please_check",
+    "service": "lynkcheck"
+   },
+   "kind": "helper.proof",
+   "native": "not_heard"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": true,
+    "kind": "helper.proof",
+    "native": "unknown",
+    "person_decides": false,
+    "record": "own",
+    "result": "not_passed",
+    "service": "lynkcheck"
+   },
+   "kind": "helper.proof",
+   "native": "unknown"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": true,
+    "kind": "helper.proof",
+    "native": "not_the_holder",
+    "person_decides": false,
+    "record": "own",
+    "result": "not_passed",
+    "service": "lynkcheck"
+   },
+   "kind": "helper.proof",
+   "native": "not_the_holder"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": true,
+    "kind": "helper.proof",
+    "native": "too_old",
+    "person_decides": false,
+    "record": "own",
+    "result": "not_passed",
+    "service": "lynkcheck"
+   },
+   "kind": "helper.proof",
+   "native": "too_old"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": true,
+    "kind": "helper.proof",
+    "native": "ended",
+    "person_decides": false,
+    "record": "own",
+    "result": "not_passed",
+    "service": "lynkcheck"
+   },
+   "kind": "helper.proof",
+   "native": "ended"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": true,
+    "kind": "helper.proof",
+    "native": "stopped",
+    "person_decides": false,
+    "record": "own",
+    "result": "not_passed",
+    "service": "lynkcheck"
+   },
+   "kind": "helper.proof",
+   "native": "stopped"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": true,
+    "kind": "helper.proof",
+    "native": "not_allowed",
+    "person_decides": false,
+    "record": "own",
+    "result": "not_passed",
+    "service": "lynkcheck"
+   },
+   "kind": "helper.proof",
+   "native": "not_allowed"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": true,
+    "kind": "helper.proof",
+    "native": "over_limit",
+    "person_decides": false,
+    "record": "own",
+    "result": "not_passed",
+    "service": "lynkcheck"
+   },
+   "kind": "helper.proof",
    "native": "over_limit"
   },
   {

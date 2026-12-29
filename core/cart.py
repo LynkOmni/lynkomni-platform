@@ -33,21 +33,28 @@ def off(goods, promo):
     return min(goods, _half_up(goods * promo["off_bp"], 10000) if promo.get("off_bp") is not None else promo["off"])
 
 
-def summary(lines, included, promo=None, delivery=0, tip=0):
+def goods_of(line):
+    """What one line costs before any discount: rounded once, half up."""
+    return _half_up(whole(line["price"], 0) * whole(line["qty"]), 1000)
+
+
+def summary(lines, included, promo=None, delivery=0, tip=0, saver=None):
     """{lines, goods, discount, tax, included, delivery, tip, total}. lines: [{price, qty, tax_bp}], qty in thousandths. Each line rounds once,
     half up; the discount is shared over the lines so each line's tax is right. `included`: the prices already hold the tax, which is
-    then shown and never added."""
+    then shown and never added. `saver`: what LynkSaver takes off each line; the bigger of the two discounts counts, never both."""
     if not lines or len(lines) > CART["most_lines"]: raise ValueError("a basket has between 1 and %d lines" % CART["most_lines"])
-    goods = [_half_up(whole(l["price"], 0) * whole(l["qty"]), 1000) for l in lines]
+    goods = [goods_of(l) for l in lines]
     whole(delivery, 0); whole(tip, 0)          # a tip is the buyer's own choice: never suggested in advance, never taxed or discounted here
-    cut, out = spread(off(sum(goods), promo), goods), []
+    code = off(sum(goods), promo); by_saver = saver is not None and sum(saver) > code
+    if by_saver and (len(saver) != len(goods) or any(isinstance(d, bool) or not isinstance(d, int) or not 0 <= d <= g for d, g in zip(saver, goods))): raise ValueError("a discount is whole and never above its line")
+    cut, out = list(saver) if by_saver else spread(code, goods), []
     for l, g, d in zip(lines, goods, cut):
         bp = l.get("tax_bp", 0); net = g - d
         if isinstance(bp, bool) or not isinstance(bp, int) or not 0 <= bp <= 10000: raise ValueError("a tax rate is whole hundredths of a per cent")
         tax = net - _half_up(net * 10000, 10000 + bp) if included else _half_up(net * bp, 10000)
         out.append({"goods": g, "discount": d, "tax": tax, "total": net if included else net + tax})
     tax = sum(x["tax"] for x in out)
-    return {"lines": out, "goods": sum(goods), "discount": sum(cut), "tax": tax, "included": bool(included), "delivery": delivery, "tip": tip, "total": sum(x["total"] for x in out) + delivery + tip}
+    return {"lines": out, "goods": sum(goods), "discount": sum(cut), "by_saver": by_saver, "tax": tax, "included": bool(included), "delivery": delivery, "tip": tip, "total": sum(x["total"] for x in out) + delivery + tip}
 
 
 # ---- discount codes ---------------------------------------------------------------------------------------------------------------

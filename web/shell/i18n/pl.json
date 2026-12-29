@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "dece0da485ef7f2d94c283a8200b44f3b0cbbf971b9eb9e15282c6533acec685",
+ "source_sha256": "395e270ba76515cf475a8d465f9d169d985f0a67a13c5514a967b02b5e6bc634",
  "texts": {
   "account_menu": "Konto",
   "action_add": "Dodaj pierwszy",
@@ -488,7 +488,6 @@
   "emp_why_unsent": "Wiele wpisów czeka na wysłanie.",
   "ex_fill": "Możesz wypełnić lub wybrać",
   "ex_more": "i jeszcze {n}",
-  "ex_none": "Na tym ekranie nie ma nic do naciśnięcia.",
   "ex_off": "Teraz niedostępne: {why}",
   "ex_press": "Możesz nacisnąć",
   "ex_tap": "Wybierz wiersz, aby zobaczyć, gdzie to jest. Nic nie zostanie naciśnięte.",
@@ -1596,6 +1595,7 @@
   "your_handle_business": "Nazwa Twojej firmy",
   "your_handle_partner": "Twoja nazwa partnera",
   "your_handle_shop": "Nazwa Twojego sklepu",
-  "your_handle_user": "Twoja nazwa użytkownika"
+  "your_handle_user": "Twoja nazwa użytkownika",
+  "ex_empty": "Na tym ekranie nie ma nic do naciśnięcia."
  }
 }

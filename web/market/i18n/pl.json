@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "8938696b3be75e4d27279c7c6e41e690d80bb6cdd7d47620e5e0db255880b7fd",
+ "source_sha256": "9c59a549dc920e86f4a720f4ee126df958977f7d79f83ae528fdb58e1b054fb4",
  "texts": {
   "mk_accept": "Akceptuję",
   "mk_add": "Dodaj do koszyka",
@@ -362,6 +362,11 @@
   "mkd_up": "O {n}% więcej niż wcześniej",
   "mkd_visits": "Odwiedziny: {n}",
   "mkd_wants": "Kupujący chce: {what}",
-  "mkd_words_few": "Słowo pojawia się dopiero, gdy odwiedzin jest co najmniej {n}."
+  "mkd_words_few": "Słowo pojawia się dopiero, gdy odwiedzin jest co najmniej {n}.",
+  "mk_all": "Wszystkie sklepy naraz",
+  "mk_all_go": "Zamów we wszystkich sklepach",
+  "mk_all_note": "Każdy sklep dostaje własne zamówienie i własną płatność i widzi tylko to, co u niego kupujesz.",
+  "mk_all_save": "Kupując razem, oszczędzasz {amount} ({pct}).",
+  "mk_all_sent": "Twoje zamówienia są już w sklepach."
  }
 }

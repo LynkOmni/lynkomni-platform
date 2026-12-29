@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "51649b0e7ade820213026ec97b5f4e6c35e71ebd54d00624e451dd2935fa5b6a",
+ "source_sha256": "a2a3e0ea3c27aeda7dd1bfd16a8d96052cb94a409d7c8cdc10c99f70152f2dbc",
  "texts": {
   "nm_academy": "Darussa da horo",
   "nm_acc": "Lissafi",
@@ -58,7 +58,6 @@
   "nm_motion": "Bin diddigi na yau da kullum",
   "nm_mpay": "Biyan kuɗi",
   "nm_now_called": "{old} yanzu shi ne {name}.",
-  "nm_ops": "Fakitin ofis",
   "nm_part_of": "Wani ɓangare na {name}",
   "nm_pc": "Kwamfuta",
   "nm_pos": "Wurin sayarwa",
@@ -85,7 +84,6 @@
   "nm_stat": "Nazari",
   "nm_status": "Matsayin sabis",
   "nm_stock": "Kaya",
-  "nm_suite": "Duk a ɗaya",
   "nm_support": "Taimako",
   "nm_survey": "Binciken ra'ayi",
   "nm_tab": "Kwamfutar hannu",
@@ -93,6 +91,7 @@
   "nm_vcard": "Katunan intanet",
   "nm_vote": "Zaɓe",
   "nm_welcome_start": "Fara daga nan",
-  "nm_welcome_title": "Barka da zuwa {name}"
+  "nm_welcome_title": "Barka da zuwa {name}",
+  "nm_saver": "Rangwame don tsari fiye da ɗaya"
  }
 }

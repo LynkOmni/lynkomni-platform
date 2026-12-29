@@ -26,7 +26,8 @@
 .ck-card { padding: 14px; border-radius: var(--radius-card); background: var(--bg-surface); border: 1px solid var(--border-subtle); display: flex; flex-direction: column; gap: 12px; min-inline-size: 0; }
 .ck-head { display: flex; flex-direction: column; gap: 4px; }
 .ck-head h1 { margin: 0; font: 700 22px var(--font-heading); overflow-wrap: anywhere; }
-.ck-from, .ck-note { margin: 0; color: var(--text-secondary); font-size: 13px; overflow-wrap: anywhere; }
+.ck-from, .ck-saver { margin: 0; padding: 10px 12px; border-radius: var(--radius-control); background: var(--brand-subtle); color: var(--text-primary); overflow-wrap: anywhere; }
+.ck-note { margin: 0; color: var(--text-secondary); font-size: 13px; overflow-wrap: anywhere; }
 .ck-what { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
 .ck-note { display: flex; gap: 8px; align-items: flex-start; }
 .ck-note .ic { flex: none; margin-block-start: 2px; }

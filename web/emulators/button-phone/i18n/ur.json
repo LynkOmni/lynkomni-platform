@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ur",
  "native": "اردو",
- "source_sha256": "45eee6b82311fffe101c98890bd2a6bdc6b12acb1df3b848d73cdac352b756c9",
+ "source_sha256": "cc7d4d06b83995f86b61931747a3e559baafd991cd3aaccd9ead83a318af2aab",
  "texts": {
   "bp_agree": "{n}. میں متفق ہوں",
   "bp_alert": "حفاظتی الرٹ منتظر ہے۔ پڑھنے کے لیے پیغامات کھولیں۔",
@@ -118,6 +118,11 @@
   "ch_text": "ٹیکسٹ پیغام بھیجیں",
   "ch_voice": "آواز والے مینو پر کال کریں",
   "ch_working": "ایک لمحہ، اس پر کام ہو رہا ہے۔",
-  "title": "بٹن والے فون پر LynkPOS"
+  "title": "بٹن والے فون پر LynkPOS",
+  "bp_pl_next": "اگلی ادائیگی {date} کو: {price}",
+  "bp_pl_on": "LynkSaver {n}: آپ {amount} ({pct}) بچاتے ہیں",
+  "bp_pl_one": "LynkSaver 1: بچت کے لیے ایک اور",
+  "bp_pl_zero": "LynkSaver: {pct} تک بچت کریں",
+  "bp_plans": "{n}. آپ کے پلان"
  }
 }

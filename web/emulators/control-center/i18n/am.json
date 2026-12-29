@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "f08191e40ab1b231d47a98c15588654a9955501447391bcc45a98268abd359e3",
+ "source_sha256": "d19a4f146e1713e8ef758a861e1110c3cf8a526907ce1fef77930d29ac53d6f6",
  "texts": {
   "adp_alt": "ምን እንደሚያሳይ፣ ማየት ለማይችሉ ሰዎች",
   "adp_files": "ፎቶ ወይም ቪዲዮ",
@@ -528,6 +528,26 @@
   "si_x_stop": "ሦስት ሰዎች እንዳታለላቸው ተናግረዋል",
   "si_x_why": "ሲደርሱ ትዕዛዝዎ ዝግጁ እንዲሆን",
   "si_yes": "አዎ፣ ሁሉም ሊጠቀሙበት ይችላሉ",
-  "title": "የቁጥጥር ማዕከል"
+  "title": "የቁጥጥር ማዕከል",
+  "aq_s_office": "ቢሮ",
+  "cp_sv_apart": "የዶላር ምንዛሪ የለም፦ {list}",
+  "cp_sv_currency": "ገንዘብ",
+  "cp_sv_customers": "ደንበኞች",
+  "cp_sv_day": "ቀን",
+  "cp_sv_given": "በየወሩ የሚሰጥ ቅናሽ",
+  "cp_sv_month": "ወር",
+  "cp_sv_note": "የራሳችን ሽያጭ አስቀድሞ በዕቅዶች ሥር ተቆጥሯል፤ ስለዚህ ዳግመኛ አይደመርም።",
+  "cp_sv_own": "በLynkSaver የተሸጡ የራሳችን ዕቅዶች",
+  "cp_sv_pay": "በየወሩ የሚከፍሉት",
+  "cp_sv_period": "ወቅት",
+  "cp_sv_plans": "ዕቅዶች",
+  "cp_sv_received": "ደርሷል",
+  "cp_sv_share": "የLynkOmni ድርሻ",
+  "cp_sv_step": "{n} ዕቅዶች",
+  "cp_sv_step_one": "1 ዕቅድ",
+  "cp_sv_step_top": "{n} ዕቅዶች ወይም ከዚያ በላይ",
+  "cp_sv_steps": "ደንበኞች በዕቅዶች ብዛት",
+  "cp_sv_week": "ሳምንት",
+  "cp_sv_year": "ዓመት"
  }
 }

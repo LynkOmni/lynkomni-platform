@@ -26,4 +26,11 @@ curl "https://api.lynkomni.com/v1/cards/statements" \
   -H "Authorization: Bearer $LYNKOMNI_KEY"
 ```
 
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| after | GET /v1/cards/statements?after= |
+| only | GET /v1/cards/statements?only= |
+
 Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md

@@ -9,6 +9,7 @@ Scenarios, not forecasts: the adoption shares are assumptions to be replaced wit
 """
 from decimal import Decimal, ROUND_HALF_UP
 
+from core import saver
 from services import billing
 
 STAGES = ("stage1", "stage2", "stage3")
@@ -21,13 +22,20 @@ PAYMENT_SHARE = {"stage1": Decimal("0.10"), "stage2": Decimal("0.25"), "stage3":
 CONSUMERS = {"stage1": 15_000, "stage2": 500_000, "stage3": 10_000_000}
 
 # Adoption before the conversion factor, Plus / Pro / Max, in percent. Same in every stage.
-SUITE = (8, 3, Decimal("0.5"))                      # of all merchants
-PRODUCTS = {                                        # of all merchants (not already on LynkSuite)
+# LynkSaver (SAVER, owner 2026-12-26): LynkSuite and LynkOps are gone. The merchants the model had on them now hold single plans together,
+# at LynkSaver's price. How many, and which plans, are ASSUMPTIONS (no pilot data): a shop set of four and an office set of three, all on
+# the same tier. Merchants who hold their plans one by one below are still counted at the full price of each plan.
+SETS = {                                            # Plus / Pro / Max, percent of all merchants, and the plans they hold together
+    "saver_shop": ((8, 3, Decimal("0.5")), ("lynkpos", "lynkacc", "lynkstock", "lynkchat")),
+    "saver_office": ((3, 1, Decimal("0.2")), ("lynkacc", "lynkinv", "lynkcrm")),
+}
+OLD_SETS = {"lynksuite": (8, 3, Decimal("0.5")), "lynkops": (3, 1, Decimal("0.2"))}      # the two old bundles, only for the old totals
+PRODUCTS = {                                        # of all merchants (not already in a set)
     "lynkpos": (8, 3, Decimal("0.5")), "lynkacc": (5, 2, Decimal("0.3")), "lynkstock": (5, 2, Decimal("0.3")),
     "lynkstat": (4, Decimal("1.5"), Decimal("0.2")), "lynkrewards": (3, 1, Decimal("0.2")),
     "lynkgrow": (3, Decimal("1.5"), Decimal("0.3")), "lynkchat": (5, 2, Decimal("0.3")),
-    # New on 2026-11-07 (ASSUMPTIONS, no pilot data): LynkAcc keeps LynkLedger's share; LynkInv, LynkCRM and the LynkOps tier below.
-    "lynkinv": (4, Decimal("1.5"), Decimal("0.2")), "lynkcrm": (3, 1, Decimal("0.2")), "lynkops": (3, 1, Decimal("0.2")),
+    # New on 2026-11-07 (ASSUMPTIONS, no pilot data): LynkAcc keeps LynkLedger's share; LynkInv and LynkCRM below.
+    "lynkinv": (4, Decimal("1.5"), Decimal("0.2")), "lynkcrm": (3, 1, Decimal("0.2")),
 }
 ADDONS = {                                          # of merchants using payments; only for the old totals (see ENGINE_LINES)
     "lynkmpay": (8, 5, 2), "lynkrecover": (10, 5, 1), "lynkcheckout": (15, 6, 2),
@@ -42,9 +50,9 @@ CONNECT = (Decimal("1.0"), Decimal("0.3"), Decimal("0.08"))
 # LynkVCard subscribers at Stage 3 (Plus / Pro / Max), read back from the blueprint's card table at index 0.55
 VCARD_STAGE3 = (28_000, 14_000, 3_000)
 
-ORDER = ["lynksuite", "lynkpos", "lynkacc", "lynkinv", "lynkcrm", "lynkops", "lynkstock", "lynkstat", "lynkrewards", "lynkgrow", "lynkchat",
+ORDER = ["saver_shop", "saver_office", "lynkpos", "lynkacc", "lynkinv", "lynkcrm", "lynkstock", "lynkstat", "lynkrewards", "lynkgrow", "lynkchat",
          "lynkassist", "travel", "connect"]
-OLD_ORDER = ORDER[:11] + list(ENGINE_LINES) + ORDER[11:]     # the table as printed before 2026-11-29
+OLD_ORDER = list(OLD_SETS) + ORDER[2:11] + list(ENGINE_LINES) + ORDER[11:]     # the table as printed before 2026-11-29
 
 
 def _r(x):
@@ -56,14 +64,24 @@ def prices(overrides=None):
     p = {k: tuple(Decimal(str(x)) for x in v[3][1:]) for k, v in billing.FAMILIES.items()}
     p["travel"], p["connect"] = p["lynkbooking"], p["lynkessential"]
     p.update({k: tuple(Decimal(str(x)) for x in v) for k, v in (overrides or {}).items()})
+    for k, (_share, held) in SETS.items():
+        p[k] = tuple(_set_price([(f, p[f][t]) for f in held]) for t in range(3))
     return p
+
+
+def _set_price(held):
+    """What a set of plans costs a month with LynkSaver, in USD (core/saver.py, the price every customer pays)."""
+    got = saver.price([{"id": f, "price": int(p * 100)} for f, p in held], saver.REGISTER["own"]["plans"]["steps"], rules=billing.PLAN_DEALS)
+    return Decimal(got["pay"]) / 100
 
 
 def subscribers(stage):
     """Subscribers per family and tier, before the regional index. Fractions are kept (the blueprint does the same)."""
     m, conv, pay = Decimal(MERCHANTS[stage]), CONVERSION[stage], MERCHANTS[stage] * PAYMENT_SHARE[stage]
     pct = Decimal("0.01")
-    out = {"lynksuite": tuple(m * Decimal(s) * pct * conv for s in SUITE)}
+    out = {k: tuple(m * Decimal(s) * pct * conv for s in shares) for k, shares in OLD_SETS.items()}
+    for k, (shares, _held) in SETS.items():
+        out[k] = tuple(m * Decimal(s) * pct * conv for s in shares)
     for k, shares in PRODUCTS.items():
         out[k] = tuple(m * Decimal(s) * pct * conv for s in shares)
     for k, shares in ADDONS.items():
@@ -81,9 +99,9 @@ def line(family, stage, price_table):
 
 
 def messaging(stage):
-    """About $1 per Chat subscriber (LynkSuite and LynkChat together), not scaled by the index."""
+    """About $1 per Chat subscriber (LynkChat alone or in the shop set), not scaled by the index."""
     s = subscribers(stage)
-    return _r(sum(s["lynksuite"]) + sum(s["lynkchat"]))
+    return _r(sum(s["saver_shop"]) + sum(s["lynkchat"]))
 
 
 def table(price_table=None, order=None):
@@ -106,7 +124,7 @@ def vcard_subscriptions(price_table=None):
 # new totals are these plus the change in the subscription lines and in the LynkVCard subscription lines.
 OLD_PRICES = {
     "lynksuite": (12, 35, 89), "lynkpos": (3, 10, 25), "lynkacc": (2, 6, 15), "lynkstock": (2, 6, 15),
-    "lynkinv": (0, 0, 0), "lynkcrm": (0, 0, 0), "lynkops": (0, 0, 0),             # not in the original blueprint table: their whole line is new
+    "lynkinv": (0, 0, 0), "lynkcrm": (0, 0, 0), "lynkops": (0, 0, 0),             # LynkSuite and LynkOps only as they were; not in the original blueprint table: their whole line is new
     "lynkrewards": (2, 6, 15), "lynkstat": (2, 5, 12), "lynkgrow": (3, 9, 25), "lynkchat": (3, 8, 20),
     "lynkmpay": (4, 12, 30), "lynkrecover": (2, 5, 10), "lynkcheckout": (2, 5, 12), "lynkassist": (5, 12, 29),
     "lynkvcard": (3, 9, 25),
@@ -130,7 +148,7 @@ VCARD_OLD = {"stage1": OLD_GRAND["stage1"] - 4_146 - sum(g["stage1"] for g in OT
 def _exact_subscription_total(stage, price_table, order=None):
     s = subscribers(stage)
     total = sum(sum(n * p for n, p in zip(s[f], price_table[f])) for f in (order or ORDER)) * INDEX[stage]
-    return total + sum(s["lynksuite"]) + sum(s["lynkchat"])
+    return total + sum(s["saver_shop"]) + sum(s["lynkchat"])
 
 
 def subscription_change(stage):
@@ -236,18 +254,16 @@ ECO_ASSUMPTIONS = {
     "agent_services_per_day": 10, "agent_share_per_service": Decimal("0.02"),   # cash in and out, transfers, remittances,
                                                                                  # government, collections; airtime and bills are already in utilities
     "referral_rate": Decimal("0.005"), "referral_fee": 8,  # merchants a month referring one accepted partner product
-    "ops_paid_share": Decimal("0.042"), "ops_new_monthly": Decimal("0.03"), "ops_setup_take": Decimal("0.30"), "ops_setup_fee": 99,
     "hardware_rate": Decimal("0.002"), "hardware_margin": 15,
     "yearly_share": Decimal("0.30"),                       # payers on yearly billing at 10 months' price
     "partner_cost_share": Decimal("0.03"),                 # accountant share (2%) plus refer-and-earn credits (1%) of subscriptions
     # Second review (2026-11-08), ASSUMPTIONS:
     "exchange_users": Decimal("0.01"), "exchange_volume": 200, "exchange_share": Decimal("0.005"),   # currency exchange through a licensed partner
     "new_services_global": 4_710_000,                      # the 14 new services N1 to N14 at global scale (blueprint 44 H), scaled by merchants
-    "stat_new_monthly": Decimal("0.03"), "stat_setup_take": Decimal("0.30"), "stat_setup_fee": 99,   # LynkStat Setup (LynkOps Setup includes it)
+    "stat_new_monthly": Decimal("0.03"), "stat_setup_take": Decimal("0.30"), "stat_setup_fee": 99,   # LynkStat Setup
 }
-ECO_ROWS = ("current_model", "improvements", "agent_commissions", "partner_referrals", "ops_setup", "hardware", "exchange_currency", "new_services",
+ECO_ROWS = ("current_model", "improvements", "agent_commissions", "partner_referrals", "hardware", "exchange_currency", "new_services",
             "stat_setup", "yearly_billing", "partner_costs")
-V2_PRICES = {"lynkstat": (3, 7, 17), "lynkops": (12, 29, 79)}     # LynkDash and three-service LynkOps before price lock version 3
 
 
 def ecosystem(stage):
@@ -259,7 +275,6 @@ def ecosystem(stage):
         "improvements": Decimal(a["improvements_global"]) * m / MERCHANTS["stage3"],
         "agent_commissions": m * a["agent_share"][stage] * a["agent_services_per_day"] * 30 * a["agent_share_per_service"],
         "partner_referrals": m * a["referral_rate"] * a["referral_fee"],
-        "ops_setup": m * a["ops_paid_share"] * CONVERSION[stage] * a["ops_new_monthly"] * a["ops_setup_take"] * a["ops_setup_fee"],
         "hardware": m * a["hardware_rate"] * a["hardware_margin"],
         "exchange_currency": CONSUMERS[stage] * a["exchange_users"] * a["exchange_volume"] * a["exchange_share"],
         "new_services": Decimal(a["new_services_global"]) * m / MERCHANTS["stage3"],
@@ -271,11 +286,10 @@ def ecosystem(stage):
 
 
 def second_review_uplift(stage):
-    """Monthly revenue the second review added (2026-11-08): LynkStat and LynkOps at price lock version 3, LynkStat Setup and the new services."""
-    old, new = prices(V2_PRICES), prices()
-    lift = sum(line(f, stage, new) - line(f, stage, old) for f in V2_PRICES)
+    """Monthly revenue the second review added (2026-11-08): LynkStat at price lock version 3, LynkStat Setup and the new services
+    (its LynkOps part left with LynkOps)."""
     rows = ecosystem(stage)
-    return lift + rows["stat_setup"] + rows["new_services"]
+    return line("lynkstat", stage, prices()) - line("lynkstat", stage, prices({"lynkstat": (3, 7, 17)})) + rows["stat_setup"] + rows["new_services"]
 
 
 def ecosystem_totals():

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "51649b0e7ade820213026ec97b5f4e6c35e71ebd54d00624e451dd2935fa5b6a",
+ "source_sha256": "a2a3e0ea3c27aeda7dd1bfd16a8d96052cb94a409d7c8cdc10c99f70152f2dbc",
  "texts": {
   "nm_academy": "Kursus & pelatihan",
   "nm_acc": "Akuntansi",
@@ -58,7 +58,6 @@
   "nm_motion": "Pelacakan sehari-hari",
   "nm_mpay": "Pembayaran",
   "nm_now_called": "{old} sekarang bernama {name}.",
-  "nm_ops": "Paket kantor",
   "nm_part_of": "Bagian dari {name}",
   "nm_pc": "Komputer",
   "nm_pos": "Kasir",
@@ -85,7 +84,6 @@
   "nm_stat": "Analitik",
   "nm_status": "Status layanan",
   "nm_stock": "Stok",
-  "nm_suite": "Serba ada",
   "nm_support": "Bantuan",
   "nm_survey": "Survei",
   "nm_tab": "Tablet",
@@ -93,6 +91,7 @@
   "nm_vcard": "Kartu virtual",
   "nm_vote": "Pemungutan suara",
   "nm_welcome_start": "Mulai di sini",
-  "nm_welcome_title": "Selamat datang di {name}"
+  "nm_welcome_title": "Selamat datang di {name}",
+  "nm_saver": "Diskon untuk beberapa paket"
  }
 }

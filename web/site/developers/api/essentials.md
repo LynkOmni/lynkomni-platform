@@ -23,4 +23,26 @@ curl "https://api.lynkomni.com/v1/essentials/purchases" \
   -H "Authorization: Bearer $LYNKOMNI_KEY"
 ```
 
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| after | GET /v1/essentials/purchases?after= |
+| only | GET /v1/essentials/purchases?only= |
+
+## essentials:purchases.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| service | text | No |
+| country | text | No |
+| state | text | No |
+| amount_minor | money | No |
+| amount_currency | text | No |
+| total_minor | money | No |
+| currency | text | No |
+| made_at | time | No |
+| delivered_at | time | Yes |
+
 Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md

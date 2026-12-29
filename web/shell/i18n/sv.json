@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "dece0da485ef7f2d94c283a8200b44f3b0cbbf971b9eb9e15282c6533acec685",
+ "source_sha256": "395e270ba76515cf475a8d465f9d169d985f0a67a13c5514a967b02b5e6bc634",
  "texts": {
   "account_menu": "Konto",
   "action_add": "Lägg till den första",
@@ -488,7 +488,6 @@
   "emp_why_unsent": "Många poster återstår att skicka.",
   "ex_fill": "Du kan fylla i eller välja",
   "ex_more": "och {n} till",
-  "ex_none": "Det finns inget att trycka på här.",
   "ex_off": "Inte tillgängligt nu: {why}",
   "ex_press": "Du kan trycka på",
   "ex_tap": "Välj en rad för att se var det finns. Inget trycks.",
@@ -1596,6 +1595,7 @@
   "your_handle_business": "Ditt företags identifierare",
   "your_handle_partner": "Din partneridentifierare",
   "your_handle_shop": "Din butiks identifierare",
-  "your_handle_user": "Ditt användarnamn"
+  "your_handle_user": "Ditt användarnamn",
+  "ex_empty": "Det finns inget att trycka på här."
  }
 }

@@ -9,7 +9,7 @@ import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
 import { DeviceMode, wireDevice } from "../../../ts/src/devicemode.js";
 import { alertNoteHtml } from "../../../ts/src/alertcard.js";
 import { noticeHtml, wireNotices } from "../../../ts/src/errorbox.js";
-import { Country, Words, applyRoot, esc, fitRig, panelChange, panelHtml, plain, stateButtons, pageWaiting } from "../../../ts/src/emulator.js";
+import { Country, Words, applyRoot, esc, fitRig, panelChange, panelHtml, plain, randomBelow, stateButtons, pageWaiting } from "../../../ts/src/emulator.js";
 import { PageWait } from "../../../ts/src/placeholder.js";
 import type { Build, PanelState } from "../../../ts/src/emulator.js";
 import { DEVICES } from "../../../ts/src/interfaces.generated.js";
@@ -34,6 +34,9 @@ import type { SwdPlan } from "../../../ts/src/schoolwide.js";
 import { sheetAnswer, sheetHtml, sheetPlace, sheetPress } from "../../../ts/src/schoolsheet.js";
 import type { SheetTyped } from "../../../ts/src/schoolsheet.js";
 
+import { LiveSchoolKiosk } from "../../../ts/src/schoolkiosk.js";
+import { copyIconHtml } from "../../../ts/src/copyfield.js";
+
 declare const DATA: Build;
 type View = "today" | "card" | "plan" | "fees";
 const S: PanelState & { view: View; child: string; ticks: number } = { online: true, fail: false, type: "shop", tier: "free", country: "", realUser: false, practice: false, dark: false, lang: "en", view: "today", child: "", ticks: 0 };
@@ -44,7 +47,7 @@ const icon = (id: string): string => `<span class="ic" aria-hidden="true">${DATA
 
 const STAFF = ([["ama", "head"], ["omar", "office"], ["tia", "teacher"], ["ben", "teacher"], ["dan", "driver"], ["olu", "bursar"], ["olga", "owner"]] as const).map(([id, role]) => ({ id: id as string, name: id as string, role: role as ScRole }));
 const nowS = (): number => Math.floor(Date.now() / 1000), dayAt = (n: number): string => new Date((nowS() + n * 86_400) * 1000).toISOString().slice(0, 10);
-const REST = new Set<number>(); let ME = "Nadia", AGO = 0, NOTE: { ok: boolean; text: string } | null = null, FETCH = "", KIDS: string[] = [];
+const REST = new Set<number>(); let ME = "Nadia", AGO = 0, NOTE: { ok: boolean; text: string } | null = null, FETCH = "", KIDS: string[] = [], GATE: LiveSchoolKiosk, PASS: { person: string; code: string } | null = null;
 let E: LiveSchool, CARE: LiveSchoolCare, FEES: LiveFees, TIME: LiveTimetable, BANK: LiveBank, TEACH: LiveTeaching, KIN: LiveFamilies, LIFE: LiveSchoolLife, PATHS: LiveSchoolPaths, HELP: LiveSchoolBetter, WIDE: LiveSchoolWide, TERM = "";
 /** The mark the guardian asks about, and why. */
 let ASK = { work: "", why: "" };
@@ -76,7 +79,7 @@ function seed(k = ""): void {
   if (k === "home_days") TEACH.fromHome("ama", cls, dayAt(0), dayAt(4), t("sch_f_eg"));
   if (k === "learning_plan") { const g = TEACH.planFor("ama", { learner: zoe, goal: t("sch_p_goal_eg"), why: "", steps: [{ what: t("sch_p_what_eg"), who: "tia" }], review: dayAt(30) }).id!; TEACH.approvePlan("olga", g); }
   // what the school wrote, a question that needs a yes, the student card, points and the portfolio
-  let nth = 0; KIN = new LiveFamilies(E, () => `K7QM-2XWP-${++nth}`); const ask = (title: string, text: string, photo: boolean): string => KIN.ask("omar", { title, text, classes: [], due: dayAt(5), photo }).id!, trip = ask(t("sch_a_eg"), t("sch_a_text_eg"), false); ask(t("sch_a_photo"), t("sch_a_photo"), true); if (k !== "messages") { KIN.answer("Nadia", trip, zoe, true); }
+  let nth = 0; KIN = new LiveFamilies(E, () => `K7QM-2XWP-${++nth}`); GATE = new LiveSchoolKiosk(CARE, KIN, Date.now, randomBelow, "sample"); PASS = null; const ask = (title: string, text: string, photo: boolean): string => KIN.ask("omar", { title, text, classes: [], due: dayAt(5), photo }).id!, trip = ask(t("sch_a_eg"), t("sch_a_text_eg"), false); ask(t("sch_a_photo"), t("sch_a_photo"), true); if (k !== "messages") { KIN.answer("Nadia", trip, zoe, true); }
   const note = KIN.write("omar", { kind: "notice", title: t("sch_a_eg"), text: t("sch_a_text_eg"), classes: [] }).id!; KIN.approve("ama", note); if (k !== "messages") KIN.seen("Nadia", note); if (k === "urgent") KIN.write("ama", { kind: "urgent", title: t("sch_m_title_eg"), text: t("sch_f_eg"), classes: [] });
   KIN.issue("omar", zoe, dayAt(300)); KIN.praise("tia", zoe, 5, t("sch_g_eg")); KIN.add("tia", { learner: zoe, kind: "work", title: t("sch_o_eg") });
   // a small child's day, a leave pass that waits for the guardian, and money paid ahead
@@ -116,7 +119,7 @@ function today(): string {
   const word = m === "present" ? "sch_present" : m === "late" ? "sch_late" : m === "absent" ? "sch_absent" : m === "excused" ? "sch_excused" : "sch_unmarked", mates = CARE.collectors.filter((c) => c.learner === l);
   return `${letters()}${m === "absent" ? alertNoteHtml(t, { word: "please_check", text: t("fam_absent", { name: name(l) }), how: t("fam_absent_how") }) : ""}${card("reg", t("of_page_sch_register"), `<p>${esc(t(word))}</p>`)}
     ${rides ? card("bus", t("of_page_sch_bus"), `<p>${esc(off ? `${t("sch_off")} ${clock(off.t)}${off.to ? ` · ${t("sch_fetched_by")} ${off.to}` : ""}` : on ? `${t(x!.way === "home" ? "sch_way_home" : "sch_way_school")} · ${t("sch_on")} ${clock(on.t)}` : t("sch_not_on"))}</p><p class="note">${esc(t("fam_no_place"))}</p>`) : ""}
-    ${questions()}${sponsors()}${leader()}${passes()}${learning()}${daylog()}${awayForm()}${card("fetch", t("fam_fetch", { name: name(l) }), `${ul([...E.guardians.filter((g) => g.learner === l && g.limit === "none").map((g) => row(g.person, t("sch_guardian"))), ...mates.map((c) => row(c.person, "", c.by === ME ? `<button class="secondary" data-act="unname:${esc(c.person)}">${esc(t("fam_stop"))}</button>` : ""))])}
+    ${questions()}${sponsors()}${leader()}${passes()}${learning()}${daylog()}${awayForm()}${card("fetch", t("fam_fetch", { name: name(l) }), `${ul([...E.guardians.filter((g) => g.learner === l && g.limit === "none").map((g) => row(g.person, t("sch_guardian"))), ...mates.map((c) => row(c.person, "", c.by === ME ? `<button class="secondary" data-act="gatecode:${esc(c.person)}"${S.online ? "" : ` disabled data-why="${esc(t("fd_go_online"))}"`}>${esc(t("kg_make"))}</button> <button class="secondary" data-act="unname:${esc(c.person)}">${esc(t("fam_stop"))}</button>` : ""))])}${PASS ? `<p class="fam-code" role="status"><strong><bdi dir="ltr">${esc(`${PASS.code.slice(0, 4)} ${PASS.code.slice(4)}`)}</bdi></strong> ${copyIconHtml(t, { name: t("kg_code_today"), value: PASS.code })}</p><p class="note">${esc(t("kg_make_how", { person: PASS.person }))}</p>` : ""}
       <label class="mfield" for="fetch"><span>${esc(t("crl_f_name"))}</span><input id="fetch" value="${esc(FETCH)}" placeholder="${esc(t("of_grid_eg", { x: "Marta" }))}" autocomplete="off"></label><button class="secondary" data-act="name">${esc(t("acl_save"))}</button>`)}
     ${card("agree", t("fam_agree"), ul((["bus", "health"] as const).map((w) => row(t(w === "bus" ? "of_page_sch_bus" : "sch_notes"), "", CARE.agreedTo(l, w) ? `<button class="secondary" data-act="stop:${w}">${esc(t("fam_stop"))}</button>` : `<button class="secondary" data-act="agree:${w}">${esc(t("fam_yes"))}</button>`))))}`;
 }
@@ -255,10 +258,11 @@ function act(a: string): void {
   const said = (r: { ok: boolean; why?: string }): void => { NOTE = r.ok ? { ok: true, text: t("acl_ok_kept") } : { ok: false, text: t(r.why === "someone_on_board" ? "sch_why_on_board" : r.why === "name" ? "crl_why_name" : r.why === "kept_away" ? "sch_why_away" : "sch_why_not_allowed") }; };
   if (k === "view" || k === "qstart" || k === "qhand") { const b = document.querySelector("#screen .rbody"); if (b) b.scrollTop = 0; }   // the answer to a tap starts at the top
   if (k === "view") S.view = v as View;
-  else if (k === "child") S.child = v;
+  else if (k === "child") { S.child = v; PASS = null; }
   else if (k === "rest") { const n = Number(v); if (REST.has(n)) REST.delete(n); else REST.add(n); }
   else if (k === "name") { const r = CARE.name(ME, l, FETCH.trim()); said(r); if (r.ok) FETCH = ""; }
-  else if (k === "unname") said(CARE.unname(ME, l, v));
+  else if (k === "gatecode") { const r = S.online ? GATE.pass(ME, l, v) : { ok: false }; PASS = r.ok ? { person: v, code: (r as { code: string }).code } : null; if (!r.ok) said(r); else NOTE = null; }
+  else if (k === "unname") { said(CARE.unname(ME, l, v)); if (PASS?.person === v) PASS = null; }
   else if (k === "agree") said(CARE.agree(ME, l, v as "bus" | "health"));
   else if (k === "stop") said(CARE.stopAgree(ME, l, v as "bus" | "health"));
   else if (k === "spon" && S.online) said(HELP.agree(ME, v, a.endsWith(":yes")));

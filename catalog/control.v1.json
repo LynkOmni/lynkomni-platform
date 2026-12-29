@@ -13,6 +13,7 @@
   "layouts": ["owner"], "legal": ["owner", "legal_reviewer", "check_lead"],
   "looks": ["owner", "check_lead", "check_reviewer"],
   "names": ["owner", "feedback_lead", "feedback_staff"],
+  "saver": ["owner"],
   "senders": ["owner", "check_lead", "check_reviewer"],
   "switches": ["owner", "status_lead", "engineer_on_call"],
   "trust": ["owner", "check_lead", "legal_reviewer", "fairness_reviewer"]

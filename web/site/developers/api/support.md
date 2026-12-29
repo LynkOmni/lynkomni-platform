@@ -35,6 +35,13 @@ curl -X POST "https://api.lynkomni.com/v1/support/tickets" \
   -d '{"customer":"sample-4","text":"Where is my order?"}'
 ```
 
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| after | GET /v1/support/tickets?after= |
+| only | GET /v1/support/tickets?only= |
+
 ## support:tickets.read
 
 | Field | Type | Optional |

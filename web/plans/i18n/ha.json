@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "18f16c1cf6b3da9c6f4280286fcc18cc9c250b91f5940bf5c7cef6bf99f0d01e",
+ "source_sha256": "51af814b66214a8c636ec64a92fe7a899cac683cecff9e8a1987906a94ae869d",
  "texts": {
   "pf_accountant_access": "Damar shiga ga akanta",
   "pf_active_cards": "Katunan da ke aiki",
@@ -108,7 +108,6 @@
   "pf_consent_records": "Bayanan izini",
   "pf_consented_messages": "Saƙonni ga abokan cinikin da suka yarda",
   "pf_consolidation": "Haɗa bayanai",
-  "pf_contains": "Kowane sabis na ofis a matakin",
   "pf_contractors_volunteers": "'Yan kwangila da masu sa kai",
   "pf_control_room": "Ɗakin sarrafawa",
   "pf_control_room_wall": "Bangon allon ɗakin sarrafawa",

@@ -179,18 +179,18 @@ test("CRM-13 leads offered to partners, a partner's own CRM through the open API
   const lead = (id: string, name: string, country: string, amount: number) => ({ lead: id, customer: { name, country, industry: "Retail" }, product: "Data platform", amount, currency: "USD", close: "2027-03-20" });
 
   // 1. Offers: only an owner or manager offers, one partner at a time, with 1 to 7 days to answer.
-  assert.equal(pt.offerLead(lead("LEAD-1", "Northwind (sample)", "GB", usd(40_000)), contoso, 2, "cam").why, "pt_why_role");
-  assert.equal(pt.offerLead(lead("LEAD-1", "Northwind (sample)", "GB", usd(40_000)), contoso, 0, "ana").why, "pt_why_days");
-  assert.equal(pt.offerLead(lead("LEAD-1", "Northwind (sample)", "GB", usd(40_000)), contoso, 8, "ana").why, "pt_why_days");
+  assert.equal(pt.offerLead(lead("LEAD-1", "Northwind (sample)", "GB", usd(40_000)), contoso, 2, "cam").why, "prt_why_role");
+  assert.equal(pt.offerLead(lead("LEAD-1", "Northwind (sample)", "GB", usd(40_000)), contoso, 0, "ana").why, "prt_why_days");
+  assert.equal(pt.offerLead(lead("LEAD-1", "Northwind (sample)", "GB", usd(40_000)), contoso, 8, "ana").why, "prt_why_days");
   const o1 = pt.offerLead(lead("LEAD-1", "Northwind (sample)", "GB", usd(40_000)), contoso, 2, "ana").id!;   // 4 January, due 6 January
   assert.equal(pt.offers[0]!.due, "2027-01-06");
   const o2 = pt.offerLead(lead("LEAD-2", "Wingtip (sample)", "JP", usd(30_000)), litware, 3, "ana").id!;
-  assert.equal(pt.offerLead(lead("LEAD-2", "Wingtip (sample)", "JP", usd(30_000)), contoso, 2, "ana").why, "pt_why_offered", "one partner at a time");
+  assert.equal(pt.offerLead(lead("LEAD-2", "Wingtip (sample)", "JP", usd(30_000)), contoso, 2, "ana").why, "prt_why_offered", "one partner at a time");
   //    Lee declines at once with a reason from the list; Vic only views, so he cannot answer.
-  assert.equal(pt.answerLead(o2, false, lee, "busy").why, "pt_why_reason");
+  assert.equal(pt.answerLead(o2, false, lee, "busy").why, "prt_why_reason");
   assert.ok(pt.answerLead(o2, false, lee, "no_capacity").ok);
-  assert.equal(pt.answerLead(o1, true, vic).why, "pt_why_portal_role");
-  assert.equal(pt.answerLead(o1, true, lee).why, "pt_why_not_yours", "never another partner's offer");
+  assert.equal(pt.answerLead(o1, true, vic).why, "prt_why_portal_role");
+  assert.equal(pt.answerLead(o1, true, lee).why, "prt_why_not_yours", "never another partner's offer");
   //    Back with the business, LEAD-2 goes to Contoso (due 6 January) and is never answered.
   const o3 = pt.offerLead(lead("LEAD-2", "Wingtip (sample)", "JP", usd(30_000)), contoso, 2, "ana").id!;
   //    On 5 January Grace accepts LEAD-1: it becomes Contoso's approved registration, protected for the registered tier's 60 days
@@ -199,11 +199,11 @@ test("CRM-13 leads offered to partners, a partner's own CRM through the open API
   const r1 = pt.answerLead(o1, true, grace); assert.ok(r1.ok);
   const reg1 = pt.reg(r1.id!)!;
   assert.deepEqual([reg1.state, reg1.outcome, reg1.expires, reg1.decidedBy], ["approved", "partner", "2027-03-06", "ana"]);
-  assert.equal(pt.offerLead(lead("LEAD-1", "Northwind (sample)", "GB", usd(40_000)), litware, 2, "ana").why, "pt_why_offered");
-  assert.equal(pt.offerLead(lead("LEAD-9", "Northwind (sample)", "GB", usd(5_000)), litware, 2, "ana").why, "pt_why_protected", "Contoso protects Northwind");
+  assert.equal(pt.offerLead(lead("LEAD-1", "Northwind (sample)", "GB", usd(40_000)), litware, 2, "ana").why, "prt_why_offered");
+  assert.equal(pt.offerLead(lead("LEAD-9", "Northwind (sample)", "GB", usd(5_000)), litware, 2, "ana").why, "prt_why_protected", "Contoso protects Northwind");
   //    On 7 January the time for LEAD-2 has passed (due 6 January): it expired and came back; answering now is refused.
   clock.day = "2027-01-07";
-  assert.equal(pt.answerLead(o3, true, grace).why, "pt_why_expired");
+  assert.equal(pt.answerLead(o3, true, grace).why, "prt_why_expired");
   assert.equal(pt.offers.find((x) => x.id === o3)!.state, "expired");
   //    Times to answer: Contoso was offered 2, accepted 1 (after 1 day), 1 expired: average 1.0 day = 10 tenths. Litware declined
   //    on the day it was offered: 0 tenths.
@@ -213,12 +213,12 @@ test("CRM-13 leads offered to partners, a partner's own CRM through the open API
   // 2. Litware keeps its own CRM: registrations come through the open API with Litware's own reference.
   const msg = (over: Record<string, unknown> = {}) => ({ format: "partner-registration.v1", partner_ref: "LW-2027-001", customer: { name: "Adatum (sample)", country: "US", industry: "Retail" },
     product: "Analytics", amount: usd(75_000), currency: "USD", close: "2027-03-25", ...over });
-  assert.equal(pt.importRegistration(lee, msg({ format: "csv" })).why, "pt_why_format");
-  assert.equal(pt.importRegistration(lee, msg({ partner_ref: "LW 2027/001" })).why, "pt_why_ref");
-  assert.equal(pt.importRegistration(vic, msg()).why, "pt_why_portal_role");
+  assert.equal(pt.importRegistration(lee, msg({ format: "csv" })).why, "prt_why_format");
+  assert.equal(pt.importRegistration(lee, msg({ partner_ref: "LW 2027/001" })).why, "prt_why_ref");
+  assert.equal(pt.importRegistration(vic, msg()).why, "prt_why_portal_role");
   const i1 = pt.importRegistration(lee, msg()); assert.ok(i1.ok); assert.equal(i1.value, 1, "a new registration");
   const again = pt.importRegistration(lee, msg()); assert.equal(again.id, i1.id); assert.equal(again.value, 0, "the same reference and content: the same registration");
-  assert.equal(pt.importRegistration(lee, msg({ amount: usd(80_000) })).why, "pt_why_changed", "other content under the same reference");
+  assert.equal(pt.importRegistration(lee, msg({ amount: usd(80_000) })).why, "prt_why_changed", "other content under the same reference");
   assert.equal(pt.regs.filter((r) => r.partner === litware).length, 1);
   //    Lee reads back Litware's updates in order; never a customer's contact details, never Contoso's registrations.
   let up = pt.exportUpdates(lee); assert.ok(up.ok);
@@ -250,8 +250,8 @@ test("CRM-14 marketing funds claimed with proof and posted to LynkAcc once; a mo
   const { clock, pt, contoso, litware, grace, lee, vic } = channel("2027-01-04");
 
   // 1. Funds: an owner or manager budgets them per partner and quarter in the programme's currency.
-  assert.equal(pt.setFund(contoso, "2027-Q1", usd(20_000), "cam").why, "pt_why_role");
-  assert.equal(pt.setFund(contoso, "2027-1", usd(20_000), "ana").why, "pt_why_quarter");
+  assert.equal(pt.setFund(contoso, "2027-Q1", usd(20_000), "cam").why, "prt_why_role");
+  assert.equal(pt.setFund(contoso, "2027-1", usd(20_000), "ana").why, "prt_why_quarter");
   assert.ok(pt.setFund(contoso, "2027-Q1", usd(20_000), "ana").ok);
   assert.ok(pt.setFund(litware, "2027-Q1", usd(10_000), "ana").ok);
 
@@ -259,26 +259,26 @@ test("CRM-14 marketing funds claimed with proof and posted to LynkAcc once; a mo
   clock.day = "2027-02-15";
   const c = (o: Partial<{ quarter: string; activity: string; day: string; amount: number; proofs: { kind: string; ref: string }[] }>, by = grace, partner = contoso) =>
     pt.claim(partner, { quarter: "2027-Q1", activity: "Partner day in London", day: "2027-02-10", amount: usd(8_000), proofs: [{ kind: "invoice", ref: "FILE-101" }], ...o }, by);
-  assert.equal(c({ proofs: [] }).why, "pt_why_proof");
-  assert.equal(c({ proofs: [{ kind: "selfie", ref: "FILE-1" }] }).why, "pt_why_proof");
-  assert.equal(c({ day: "2027-04-10" }).why, "pt_why_date", "outside the fund's quarter and still to come");
-  assert.equal(c({}, vic).why, "pt_why_portal_role", "Vic only views");
-  assert.equal(c({}, lee).why, "pt_why_not_yours", "never another partner's fund");
+  assert.equal(c({ proofs: [] }).why, "prt_why_proof");
+  assert.equal(c({ proofs: [{ kind: "selfie", ref: "FILE-1" }] }).why, "prt_why_proof");
+  assert.equal(c({ day: "2027-04-10" }).why, "prt_why_date", "outside the fund's quarter and still to come");
+  assert.equal(c({}, vic).why, "prt_why_portal_role", "Vic only views");
+  assert.equal(c({}, lee).why, "prt_why_not_yours", "never another partner's fund");
   const k1 = c({}).id!;                                                                       // 8,000 of 20,000: 12,000 left
   assert.equal(pt.fundLeft(contoso, "2027-Q1"), usd(12_000));
-  assert.equal(c({ activity: "Webinar series", amount: usd(13_000), proofs: [{ kind: "report", ref: "FILE-102" }] }).why, "pt_why_over_fund", "13,000 is above the 12,000 left");
+  assert.equal(c({ activity: "Webinar series", amount: usd(13_000), proofs: [{ kind: "report", ref: "FILE-102" }] }).why, "prt_why_over_fund", "13,000 is above the 12,000 left");
   const k2 = c({ activity: "Webinar series", amount: usd(12_000), proofs: [{ kind: "report", ref: "FILE-102" }] }).id!; // 0 left
-  assert.equal(pt.setFund(contoso, "2027-Q1", usd(15_000), "ana").why, "pt_why_below_claimed", "20,000 is already claimed");
+  assert.equal(pt.setFund(contoso, "2027-Q1", usd(15_000), "ana").why, "prt_why_below_claimed", "20,000 is already claimed");
   //    The business may claim for a partner, but never approves its own claim.
   const k3 = pt.claim(litware, { quarter: "2027-Q1", activity: "Joint campaign", day: "2027-02-01", amount: usd(4_000), proofs: [{ kind: "invoice", ref: "FILE-201" }] }, "ana").id!;
-  assert.equal(pt.decideClaim(k3, true, "ana").why, "pt_why_own");
-  assert.equal(pt.decideClaim(k1, true, grace).why, "pt_why_role", "a partner's people never approve");
+  assert.equal(pt.decideClaim(k3, true, "ana").why, "prt_why_own");
+  assert.equal(pt.decideClaim(k1, true, grace).why, "prt_why_role", "a partner's people never approve");
   assert.ok(pt.decideClaim(k1, true, "ana").ok); assert.ok(pt.decideClaim(k3, true, "johnny").ok);
-  assert.equal(pt.decideClaim(k2, false, "johnny").why, "pt_why_reason");
+  assert.equal(pt.decideClaim(k2, false, "johnny").why, "prt_why_reason");
   assert.ok(pt.decideClaim(k2, false, "johnny", "No list of who attended").ok);
   assert.equal(pt.fundLeft(contoso, "2027-Q1"), usd(12_000), "a rejected claim gives its amount back: 20,000 - 8,000");
   //    90 days after the activity, a claim is too late: 10 February + 90 days = 11 May; on 20 May it is refused.
-  clock.day = "2027-05-20"; assert.equal(c({ activity: "Late one", amount: usd(1_000) }).why, "pt_why_too_late");
+  clock.day = "2027-05-20"; assert.equal(c({ activity: "Late one", amount: usd(1_000) }).why, "prt_why_too_late");
   clock.day = "2027-02-20";
 
   // 3. Paid standalone: through the payment partner, counting as paid only on its confirmation.
@@ -288,10 +288,10 @@ test("CRM-14 marketing funds claimed with proof and posted to LynkAcc once; a mo
 
   // 4. Joined with LynkAcc: one journal per claim (key mdf:<claim>), approved there by a second person, then paid.
   const books = new LiveBooks([{ id: "johnny", role: "owner" }, { id: "ana", role: "manager" }, { id: "acc", role: "manager" }] as never);
-  assert.equal(pt.payClaim(k1, "ana", books).why, "pt_why_not_in_books");
+  assert.equal(pt.payClaim(k1, "ana", books).why, "prt_why_not_in_books");
   const j = pt.postClaim(k1, books, "ana"); assert.ok(j.ok); assert.equal(j.value, usd(8_000));
-  assert.equal(pt.postClaim(k1, books, "ana").why, "pt_why_state", "posted once");
-  assert.equal(pt.payClaim(k1, "ana", books).why, "pt_why_not_in_books", "waiting for the second person in LynkAcc");
+  assert.equal(pt.postClaim(k1, books, "ana").why, "prt_why_state", "posted once");
+  assert.equal(pt.payClaim(k1, "ana", books).why, "prt_why_not_in_books", "waiting for the second person in LynkAcc");
   assert.equal(books.approvePending(j.id!, "ana").why, "acl_why_own");
   assert.ok(books.approvePending(j.id!, "acc").ok);
   assert.ok(books.gl.posted(`mdf:${k1}`));
@@ -304,10 +304,10 @@ test("CRM-14 marketing funds claimed with proof and posted to LynkAcc once; a mo
 
   // 5. The community: a partner's post is held until an owner or manager shows it; contact details are refused.
   assert.ok(ptHasContact("write to sam@contoso.example")); assert.ok(ptHasContact("call +44 20 7946 0958")); assert.ok(!ptHasContact("We ran 3 sessions for 120 people"));
-  assert.equal(pt.writePost(grace, { kind: "tip", text: "Email sam@contoso.example for the deck", audience: "all" }).why, "pt_why_contact");
-  assert.equal(pt.writePost(grace, { kind: "tip", text: "x".repeat(2001), audience: "all" }).why, "pt_why_text");
-  assert.equal(pt.writePost("cam", { kind: "news", text: "Hello", audience: "all" }).why, "pt_why_role");
-  assert.equal(pt.writePost(vic, { kind: "question", text: "Hello", audience: "all" }).why, "pt_why_portal_role");
+  assert.equal(pt.writePost(grace, { kind: "tip", text: "Email sam@contoso.example for the deck", audience: "all" }).why, "prt_why_contact");
+  assert.equal(pt.writePost(grace, { kind: "tip", text: "x".repeat(2001), audience: "all" }).why, "prt_why_text");
+  assert.equal(pt.writePost("cam", { kind: "news", text: "Hello", audience: "all" }).why, "prt_why_role");
+  assert.equal(pt.writePost(vic, { kind: "question", text: "Hello", audience: "all" }).why, "prt_why_portal_role");
   const tip = pt.writePost(grace, { kind: "tip", text: "How we ran our partner day: 3 sessions for 120 people", audience: "all" }).id!;
   const seen = (person: string): string[] => { const f = pt.feed(person); assert.ok(f.ok); return f.ok ? f.posts.map((x) => x.id) : []; };
   assert.deepEqual(seen(lee), [], "held: not shown to other partners yet");
@@ -318,11 +318,11 @@ test("CRM-14 marketing funds claimed with proof and posted to LynkAcc once; a mo
   const gold = pt.writePost(lee, { kind: "news", text: "Gold partners: the new services kit is out", audience: "tier" }).id!;
   assert.ok(pt.moderate(gold, true, "ana").ok);
   assert.deepEqual(seen(lee), [tip, gold]); assert.deepEqual(seen(grace), [tip]);
-  assert.equal(pt.report(gold, grace).why, "pt_why_state", "Grace cannot report what she cannot see");
+  assert.equal(pt.report(gold, grace).why, "prt_why_state", "Grace cannot report what she cannot see");
   //    A reply joins its post; a report puts a post back for a moderator; removal needs a reason from the list.
   assert.ok(pt.writePost(lee, { kind: "question", text: "Did you use the event kit?", audience: "all", parent: tip }).ok);
   assert.ok(pt.report(tip, lee).ok); assert.equal(pt.posts.find((x) => x.id === tip)!.state, "held");
-  assert.equal(pt.moderate(tip, false, "ana", "boring").why, "pt_why_reason");
+  assert.equal(pt.moderate(tip, false, "ana", "boring").why, "prt_why_reason");
   assert.ok(pt.moderate(tip, false, "ana", "off_topic").ok); assert.equal(pt.posts.find((x) => x.id === tip)!.state, "removed");
   assert.ok(!seen(grace).includes(tip));
   assert.ok(pt.log.some((x) => x.what === "post" && x.who === vic && !x.ok), "refusals are logged");

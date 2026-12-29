@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "f08191e40ab1b231d47a98c15588654a9955501447391bcc45a98268abd359e3",
+ "source_sha256": "d19a4f146e1713e8ef758a861e1110c3cf8a526907ce1fef77930d29ac53d6f6",
  "texts": {
   "adp_alt": "Was zu sehen ist, für Menschen, die nicht sehen können",
   "adp_files": "Foto oder Video",
@@ -528,6 +528,26 @@
   "si_x_stop": "Drei Personen sagten, sie seien getäuscht worden",
   "si_x_why": "Damit Ihre Bestellungen bei Ankunft bereit sind",
   "si_yes": "Ja, alle dürfen sie nutzen",
-  "title": "Kontrollzentrum"
+  "title": "Kontrollzentrum",
+  "aq_s_office": "Büro",
+  "cp_sv_apart": "Kein Dollarkurs: {list}",
+  "cp_sv_currency": "Währung",
+  "cp_sv_customers": "Kunden",
+  "cp_sv_day": "Tag",
+  "cp_sv_given": "Rabatt im Monat",
+  "cp_sv_month": "Monat",
+  "cp_sv_note": "Eigene Verkäufe sind schon bei den Tarifen gezählt und werden nie noch einmal addiert.",
+  "cp_sv_own": "Eigene Tarife, mit LynkSaver verkauft",
+  "cp_sv_pay": "Sie zahlen im Monat",
+  "cp_sv_period": "Zeitraum",
+  "cp_sv_plans": "Tarife",
+  "cp_sv_received": "Eingegangen",
+  "cp_sv_share": "Anteil von LynkOmni",
+  "cp_sv_step": "{n} Tarife",
+  "cp_sv_step_one": "1 Tarif",
+  "cp_sv_step_top": "{n} Tarife oder mehr",
+  "cp_sv_steps": "Kunden nach Zahl der Tarife",
+  "cp_sv_week": "Woche",
+  "cp_sv_year": "Jahr"
  }
 }

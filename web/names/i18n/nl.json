@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "51649b0e7ade820213026ec97b5f4e6c35e71ebd54d00624e451dd2935fa5b6a",
+ "source_sha256": "a2a3e0ea3c27aeda7dd1bfd16a8d96052cb94a409d7c8cdc10c99f70152f2dbc",
  "texts": {
   "nm_academy": "Cursussen & training",
   "nm_acc": "Boekhouding",
@@ -58,7 +58,6 @@
   "nm_motion": "Dagelijks volgen",
   "nm_mpay": "Betalingen",
   "nm_now_called": "{old} heet nu {name}.",
-  "nm_ops": "Kantoorbundel",
   "nm_part_of": "Onderdeel van {name}",
   "nm_pc": "Computer",
   "nm_pos": "Kassa",
@@ -85,7 +84,6 @@
   "nm_stat": "Analyses",
   "nm_status": "Dienststatus",
   "nm_stock": "Voorraad",
-  "nm_suite": "Alles-in-één",
   "nm_support": "Hulp",
   "nm_survey": "Enquêtes",
   "nm_tab": "Tablet",
@@ -93,6 +91,7 @@
   "nm_vcard": "Virtuele kaarten",
   "nm_vote": "Stemmen",
   "nm_welcome_start": "Begin hier",
-  "nm_welcome_title": "Welkom bij {name}"
+  "nm_welcome_title": "Welkom bij {name}",
+  "nm_saver": "Korting voor meer abonnementen"
  }
 }

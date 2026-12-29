@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "0f351118ad02742e8d7d76231350bcb2d535515be5a3805d20e1b573e93cf190",
+ "source_sha256": "1b338843d8a1d84b760d748cecd09fb551a5a7092f55e9b741a2f2ba81754a20",
  "texts": {
   "ck_a_add_money_or_other_way": "Doładuj środki albo wybierz inny sposób płatności.",
   "ck_a_ask_bank_or_other_way": "Zapytaj swój bank lub dostawcę albo wybierz inny sposób płatności.",
@@ -187,6 +187,9 @@
   "ckd_t_start": "Zacznij test",
   "ckd_t_title": "Przetestuj dwa układy",
   "ckd_t_win": "Układ {x} działa lepiej.",
-  "ckd_uses": "Użycia: {n}"
+  "ckd_uses": "Użycia: {n}",
+  "ck_c_sv_code": "LynkSaver obniża cenę bardziej niż ten kod. Dlatego kod nie jest używany.",
+  "ck_c_sv_next": "Rzeczy do dodania do następnego progu: {n}. Obniża cenę do {pct}.",
+  "ck_c_sv_on": "LynkSaver {n}: oszczędzasz {amount} ({pct})"
  }
 }

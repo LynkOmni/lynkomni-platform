@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "dece0da485ef7f2d94c283a8200b44f3b0cbbf971b9eb9e15282c6533acec685",
+ "source_sha256": "395e270ba76515cf475a8d465f9d169d985f0a67a13c5514a967b02b5e6bc634",
  "texts": {
   "account_menu": "Tài khoản",
   "action_add": "Thêm mục đầu tiên",
@@ -488,7 +488,6 @@
   "emp_why_unsent": "Còn nhiều bản ghi chưa gửi.",
   "ex_fill": "Bạn có thể điền hoặc chọn",
   "ex_more": "và {n} mục nữa",
-  "ex_none": "Không có gì để nhấn trên màn hình này.",
   "ex_off": "Hiện chưa dùng được: {why}",
   "ex_press": "Bạn có thể nhấn",
   "ex_tap": "Chọn một dòng để xem nó ở đâu. Không có gì được nhấn.",
@@ -1596,6 +1595,7 @@
   "your_handle_business": "Tên định danh doanh nghiệp của bạn",
   "your_handle_partner": "Tên định danh đối tác của bạn",
   "your_handle_shop": "Tên định danh cửa hàng của bạn",
-  "your_handle_user": "Tên người dùng của bạn"
+  "your_handle_user": "Tên người dùng của bạn",
+  "ex_empty": "Không có gì để nhấn trên màn hình này."
  }
 }

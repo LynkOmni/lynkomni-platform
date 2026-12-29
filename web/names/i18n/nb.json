@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "51649b0e7ade820213026ec97b5f4e6c35e71ebd54d00624e451dd2935fa5b6a",
+ "source_sha256": "a2a3e0ea3c27aeda7dd1bfd16a8d96052cb94a409d7c8cdc10c99f70152f2dbc",
  "texts": {
   "nm_academy": "Kurs og opplæring",
   "nm_acc": "Regnskap",
@@ -58,7 +58,6 @@
   "nm_motion": "Daglig sporing",
   "nm_mpay": "Betalinger",
   "nm_now_called": "{old} heter nå {name}.",
-  "nm_ops": "Kontorpakke",
   "nm_part_of": "Del av {name}",
   "nm_pc": "Datamaskin",
   "nm_pos": "Kassesystem",
@@ -85,7 +84,6 @@
   "nm_stat": "Analyse",
   "nm_status": "Tjenestestatus",
   "nm_stock": "Lager",
-  "nm_suite": "Alt i ett",
   "nm_support": "Hjelp",
   "nm_survey": "Undersøkelser",
   "nm_tab": "Nettbrett",
@@ -93,6 +91,7 @@
   "nm_vcard": "Virtuelle kort",
   "nm_vote": "Avstemning",
   "nm_welcome_start": "Start her",
-  "nm_welcome_title": "Velkommen til {name}"
+  "nm_welcome_title": "Velkommen til {name}",
+  "nm_saver": "Rabatt for flere abonnementer"
  }
 }

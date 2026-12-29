@@ -19,6 +19,7 @@ const { maintenanceHtml } = await import("../ts/dist/src/maintview.js"), { SWITC
 const scripts = JSON.parse(read("design", "fonts", "scripts.v1.json")).languages;
 const words = {}; for (const f of readdirSync(join(ROOT, "web", "switches", "i18n")).sort()) { const p = JSON.parse(read("web", "switches", "i18n", f)); words[p.lang] = p.texts; }
 const en = JSON.parse(read("web", "switches", "strings.en.json")); words.en ??= en;
+const place = JSON.parse(read("brand", "surfaces.v1.json")).surfaces.find((x) => x.id === "web-header"), mark = JSON.parse(read("brand", "vendor", "brand.json")).assets[place.choose[0].asset], logo = (v) => read("brand", "vendor", mark.variants[v].svg);
 const OF = "LynkOmni", used = new Set(["sw_ready", "sw_look", "sw_late", "sw_better", "sw_back"]);
 const drawn = maintenanceHtml({ what: "everything", position: "off", why: "\u0001why", late: false, back_at: 0 }, false, true, { t: (k) => `\u0001${k}`, esc: (s) => s, icon: () => "", logo: "\u0001logo", time: () => "\u0001time", name: () => OF });
 let body = drawn.replace(/<button[^>]*data-act="mt:tell"[^>]*>[^<]*<\/button>/, "").replace(/<button[^>]*data-act="mt:status"[^>]*>([^<]*)<\/button>/, '<a class="mt-see" href="https://status.lynkomni.com">$1</a>')

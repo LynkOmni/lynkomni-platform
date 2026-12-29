@@ -36,7 +36,7 @@ WELCOME = ("sign_in", "create", "help")
 HOME = ("messages", "help")
 HELP = ("states", "pin_help", "pin_reset", "link", "person", "articles")       # section 4C point 5: Reset my PIN by menu number
 STATES = ("queued", "sent", "accepted", "confirmed", "failed")
-MENUS = ("terms", "messages", "read", "help", "states", "state", "pin_help", "pin_reset", "articles", "article", "app")   # the menus with a Back line take 00 too
+MENUS = ("terms", "messages", "read", "help", "states", "state", "pin_help", "pin_reset", "articles", "article", "app", "plans")   # the menus with a Back line take 00 too
 MAX_LINES = 5                                   # messages listed on one page (a USSD screen holds about 182 characters)
 
 ARTICLES_SHOWN = 2                              # help article titles on one page; 9 shows more
@@ -51,7 +51,8 @@ def page(state, ctx):
     (this number came out under age and no ID check has cleared it), lines [(nid, title)] unread newest first,
     articles [(id, title, short answer)] the public help articles in the person's language,
     signins [(id, app, screen, the facts it needs in the person's language, [numbers])] apps on other screens that wait for a yes, newest first,
-    recovery (shown once after sign-up), case (a support case reference after a hand-over), security_unread (an unread security
+    recovery (shown once after sign-up), plans (only for the owner or billing manager of a business: count, saves, saved, pct, up_to
+    and next [day, amount], each already written for the person), case (a support case reference after a hand-over), security_unread (an unread security
     alert waits: LynkOmni never texts its own alerts, so it is shown first on the home page)."""
     s, note = state["screen"], ([(state["note"][0], state["note"][1])] if state.get("note") else [])
     back = [("ch_back", {"n": 0}), ("ch_main_menu", {"n": channels.MAIN_MENU})]   # NAVIGATION UPDATE 102.3: 0 Back, 00 Main menu
@@ -86,7 +87,12 @@ def page(state, ctx):
         return [("bp_created", {"username": state["username"]}), ("bp_recovery", {"code": ctx.get("recovery", "")}), ("bp_limits", {})]
     if s == "home":
         alert = [("bp_alert", {})] if ctx.get("security_unread") else []   # LynkOmni never texts: an unread security alert waits here
-        return alert + [("bp_home", {}), ("bp_messages", {"n": 1, "count": len(ctx["lines"])}), ("bp_help", {"n": 2})] + ([("bp_app_line", {"n": 3, "count": len(ctx["signins"])})] if ctx.get("signins") else []) + [("ch_end", {"n": 0})]
+        return alert + [("bp_home", {}), ("bp_messages", {"n": 1, "count": len(ctx["lines"])}), ("bp_help", {"n": 2})] + ([("bp_app_line", {"n": 3, "count": len(ctx["signins"])})] if ctx.get("signins") else []) + ([("bp_plans", {"n": 4})] if ctx.get("plans") else []) + [("ch_end", {"n": 0})]
+    if s == "plans":                                           # LynkSaver in one page (SAVER 10.6), for the owner and the billing manager
+        p = ctx["plans"]
+        if state.get("limited"): p = dict(p, count=0, next=None)   # the duress view shows no money
+        head = ("bp_pl_on", {"n": p["count"], "amount": p["saved"], "pct": p["pct"]}) if p["count"] > 1 and p["saves"] else ("bp_pl_one", {}) if p["count"] else ("bp_pl_zero", {"pct": p["up_to"]})
+        return [head] + ([("bp_pl_next", {"date": p["next"][0], "price": p["next"][1]})] if p["next"] else []) + back
     if s == "app":                                             # Continue with LynkOmni on another screen: who asks, what it gets, and the number that stands there
         _, app, screen, facts, numbers = state["app"]
         return [("bp_app_asks", {"app": app})] + ([("bp_msg_read", {"title": screen})] if screen else []) + ([("bp_app_gets", {"facts": facts})] if facts else []) + [("bp_app_number", {"numbers": " ".join(numbers)}), ("bp_app_no", {"n": 1})] + back
@@ -206,6 +212,7 @@ def step(state, text, ctx):
         if t == "0": return _to(s, "bye"), True, None
         if t == "1": return _to(s, "messages"), False, None
         if t == "2": s["back"] = "home"; return _to(s, "help"), False, None
+        if t == "4" and ctx.get("plans"): return _to(s, "plans"), False, None
         if t == "3" and ctx.get("signins") and not s.get("limited"): s["app"] = list(ctx["signins"][0]); return _to(s, "app"), False, None
         return s, False, None
     if scr == "app":
@@ -214,6 +221,8 @@ def step(state, text, ctx):
         if t == "1": return _to(s, "app_done"), True, {"app_answer": {"id": i, "yes": False}}
         if t in numbers: s["pick"] = numbers.index(t); return _to(s, "app_pin"), False, None
         return s, False, None
+    if scr == "plans":
+        return (_to(s, "home"), False, None) if t == "0" else (s, False, None)
     if scr == "app_pin":                                       # the PIN again: a phone left open signs nobody in
         r = ctx["pin_check"](t)
         if r == "locked": return _to(s, "locked"), True, None

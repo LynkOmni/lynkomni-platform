@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "51649b0e7ade820213026ec97b5f4e6c35e71ebd54d00624e451dd2935fa5b6a",
+ "source_sha256": "a2a3e0ea3c27aeda7dd1bfd16a8d96052cb94a409d7c8cdc10c99f70152f2dbc",
  "texts": {
   "nm_academy": "Kozi na mafunzo",
   "nm_acc": "Uhasibu",
@@ -58,7 +58,6 @@
   "nm_motion": "Ufuatiliaji wa kila siku",
   "nm_mpay": "Malipo",
   "nm_now_called": "{old} sasa ni {name}.",
-  "nm_ops": "Kifurushi cha ofisi",
   "nm_part_of": "Sehemu ya {name}",
   "nm_pc": "Kompyuta",
   "nm_pos": "Mauzo dukani",
@@ -85,7 +84,6 @@
   "nm_stat": "Takwimu",
   "nm_status": "Hali ya huduma",
   "nm_stock": "Stoo",
-  "nm_suite": "Yote kwa moja",
   "nm_support": "Msaada",
   "nm_survey": "Tafiti",
   "nm_tab": "Kompyuta kibao",
@@ -93,6 +91,7 @@
   "nm_vcard": "Kadi pepe",
   "nm_vote": "Upigaji kura",
   "nm_welcome_start": "Anza hapa",
-  "nm_welcome_title": "Karibu kwenye {name}"
+  "nm_welcome_title": "Karibu kwenye {name}",
+  "nm_saver": "Punguzo la mipango mingi"
  }
 }

@@ -298,6 +298,14 @@
     "@type": "Answer",
     "text": "Una persona comprobó que incumplía una regla. Le decimos cuál y por qué."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Cómo funciona LynkSaver?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Cuantos más planes de pago tenga, menos cuesta cada uno. Empieza solo con su segundo plan."
+   }
   }
  ]
 }

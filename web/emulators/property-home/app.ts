@@ -8,7 +8,7 @@ import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
 import { DeviceMode, wireDevice } from "../../../ts/src/devicemode.js";
 import { alertNoteHtml } from "../../../ts/src/alertcard.js";
 import { noticeHtml, wireNotices } from "../../../ts/src/errorbox.js";
-import { Country, Words, applyRoot, esc, fitRig, panelChange, panelHtml, plain, stateButtons, pageWaiting } from "../../../ts/src/emulator.js";
+import { Country, Words, applyRoot, esc, fitRig, panelChange, panelHtml, plain, randomBelow, stateButtons, pageWaiting } from "../../../ts/src/emulator.js";
 import { PageWait } from "../../../ts/src/placeholder.js";
 import type { Build, PanelState } from "../../../ts/src/emulator.js";
 import { DEVICES } from "../../../ts/src/interfaces.generated.js";
@@ -18,6 +18,7 @@ import { watchNames } from "../../../ts/src/names.js";
 import { PROPERTY } from "../../../ts/src/property.generated.js";
 import { LiveProperty, letAdd, letMonths } from "../../../ts/src/propertylive.js";
 import type { LetLease, LetRes, LetTerms } from "../../../ts/src/propertylive.js";
+import { LiveRentKiosk, rkDoorFor } from "../../../ts/src/rentkiosk.js";
 import { LiveUpkeep } from "../../../ts/src/propertycare.js";
 import type { LcJob, LcKind } from "../../../ts/src/propertycare.js";
 
@@ -33,7 +34,7 @@ const STAFF = ([["mia", "manager"], ["leo", "letting"], ["bea", "accountant"], [
 const nowS = (): number => Math.floor(Date.now() / 1000), TODAY = (): string => new Date(nowS() * 1000).toISOString().slice(0, 10);
 const F: Record<string, string> = {}; let HDAY = "", SURE = false, NOTE: { ok: boolean; text: string } | null = null, H: LiveProperty, CARE: LiveUpkeep;
 function seed(k = ""): void {
-  NOTE = null; SURE = false; for (const x of Object.keys(F)) delete F[x];
+  NOTE = null; SURE = false; RKIOSK = null; KCODE = ""; for (const x of Object.keys(F)) delete F[x];
   S.me = k === "sign" ? "Rosa" : k === "deposit" ? "Karl" : k === "owner" ? "Ben" : k === "both" ? "Ann" : k === "none" ? "Zed" : "Nadia";
   HDAY = TODAY(); H = new LiveProperty(STAFF.map((s) => ({ ...s })), () => HDAY); CARE = new LiveUpkeep(H, nowS);
   const end = HDAY, first = `${end.slice(0, 7)}-01`, start = letMonths(first, -3), cur = C.pack().currency, unit = 10 ** (new Intl.NumberFormat("en", { style: "currency", currency: cur }).resolvedOptions().maximumFractionDigits ?? 0), add = (name: string, owner: string): string => H.addPlace("mia", { name, kind: "building", currency: cur, country: S.country || "XX", owners: [{ owner, bp: 6000 }, { owner: "Ben", bp: 4000 }], from: start, fee_bp: 800, keep: 0, cost_limit: 150 * unit }).id!;
@@ -80,12 +81,15 @@ function home(): string {
     ${rise ? card("rise", t("prp_rent_rises_2"), `<p>${esc(t("hom_rise", { amount: money(rise.rent), day: date(rise.from) }))}</p>`) : ""}
     ${dep ? card("dep", t("prp_rent_deposit"), `${ul([row(t("prp_held_at"), dep.ref, tag(t(PH_HELD[dep.held]!))), ...dep.back.map((b) => row(t("prp_given_back"), date(b.day), tag(money(b.amount))))])}${kept.map(({ x, i }) => `<div class="mask"><p><strong>${esc(t("hom_kept"))}: ${esc(money(x.amount))}</strong></p><p dir="auto">${esc(x.was)} → ${esc(x.is)}</p>${x.says === "disagree" ? `<p class="note">${esc(t("hom_said_no"))}</p>` : x.says ? `<p class="note">${esc(t("gd_agree"))}</p>` : `<div class="days">${btn(`say:${i}:1`, t("gd_agree"))}${btn(`say:${i}:0`, t("hom_disagree"))}</div>`}</div>`).join("")}<p class="note">${esc(t("hom_deposit_safe"))}</p>`) : ""}${leave}`;
 }
+/** The code for the building's kiosk (ts/src/rentkiosk.ts): shown here once, only a scrambled print is kept. */
+let RKIOSK: LiveRentKiosk | null = null, KCODE = "";
 /** The tenant's own rent. Paying is a link the provider answers; until then nothing counts as paid, and nothing is paid offline. */
 function rent(): string {
   const l = lease(); if (!l) return `<p class="note">${esc(t("hom_none"))}</p>`;
   const v = H.tenantSees(S.me), open = v.bills.filter((b) => b.lease === l.id && H.open(b) > 0), owed = open.reduce((n, b) => n + H.open(b), 0), wait = v.pays.find((p) => p.lease === l.id && p.state === "sent"), credit = H.credit(l.id);
   const word: Record<string, string> = { sent: "iv_waiting_provider", confirmed: "hom_confirmed", failed: "bu_p_failed" };
   return `${card("owe", t("sch_to_pay"), `<p class="big">${esc(money(owed))}</p>${wait ? `<p>${esc(t("hom_pay_wait"))}</p>` : owed > 0 ? `${btn(`pay:${owed}`, `${t("of_do_pay_all")} · ${money(owed)}`, "primary", !S.online)}${offline()}` : ""}${credit > 0 ? `<p>${esc(t("prp_paid_ahead"))}: ${esc(money(credit))}</p>` : ""}`)}
+    ${H.owed(l.id) > 0 && !wait ? card("kiosk", t("kg_rent_code"), KCODE ? `<p class="big"><bdi dir="ltr">${esc(`${KCODE.slice(0, 4)} ${KCODE.slice(4)}`)}</bdi></p><p class="note">${esc(t("kg_rent_once"))}</p>` : `${btn("kcode", t("kg_make"), "secondary", !S.online)}${offline()}`) : ""}
     ${open.length ? card("due", t("cs_f_due"), ul(open.map((b) => row(`${date(b.from)} – ${date(b.to)}`, date(b.due), tag(money(H.open(b))))))) : ""}
     ${card("paid", t("hom_payments"), ul([...v.pays].filter((p) => p.lease === l.id).reverse().map((p) => row(money(p.amount), date(p.day), tag(t(word[p.state]!))))))}`;
 }
@@ -135,7 +139,8 @@ const PH_WHY: Record<string, string> = { notice_days: "prp_agreement_asks_more_d
 function act(a: string): void {
   const [k = "", v = "", w = ""] = a.split(":"), l = lease(); NOTE = null;
   const said = (r: LetRes, word = "acl_ok_kept"): boolean => { NOTE = { ok: r.ok, text: t(r.ok ? word : PH_WHY[r.why ?? ""] ?? "prp_check_what_you_typed") }; return r.ok; };
-  if (k === "view") { S.view = v as View; SURE = false; const b = document.querySelector("#screen .rbody"); if (b) b.scrollTop = 0; }
+  if (k === "kcode" && l && S.online) KCODE = (RKIOSK ??= new LiveRentKiosk(rkDoorFor(H), Date.now, randomBelow, String(randomBelow(2 ** 31)))).pass(S.me, l.id).code ?? "";
+  if (k === "view") { KCODE = ""; S.view = v as View; SURE = false; const b = document.querySelector("#screen .rbody"); if (b) b.scrollTop = 0; }
   else if (k === "sign" && S.online && l) said(H.sign(v, S.me, H.hash(l)));
   else if (k === "say" && l) said(H.says(l.id, Number(v), S.me, w === "1"));
   else if (k === "leave" && l) { const d = F["last"] ?? "", ok = /^\d{4}-\d\d-\d\d$/.test(d) && d >= letAdd(H.today(), l.notice_days); if (ok) SURE = true; else said({ ok: false, why: /^\d{4}-\d\d-\d\d$/.test(d) ? "notice_days" : "typed" }); }

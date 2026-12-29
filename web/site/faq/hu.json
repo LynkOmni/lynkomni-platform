@@ -298,6 +298,14 @@
     "@type": "Answer",
     "text": "Egy ember megállapította, hogy szabályt sért. Megmondjuk, melyiket és miért."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Hogyan működik a LynkSaver?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Minél több fizetős csomagja van, annál kevesebbe kerül mindegyik. A második csomaggal magától elindul."
+   }
   }
  ]
 }

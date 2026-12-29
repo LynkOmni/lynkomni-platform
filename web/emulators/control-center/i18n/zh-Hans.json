@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "f08191e40ab1b231d47a98c15588654a9955501447391bcc45a98268abd359e3",
+ "source_sha256": "d19a4f146e1713e8ef758a861e1110c3cf8a526907ce1fef77930d29ac53d6f6",
  "texts": {
   "adp_alt": "画面内容,给看不见的人",
   "adp_files": "照片或视频",
@@ -528,6 +528,26 @@
   "si_x_stop": "三个人说自己受骗了",
   "si_x_why": "让您到达时订单已准备好",
   "si_yes": "是,所有人都可以使用",
-  "title": "控制中心"
+  "title": "控制中心",
+  "aq_s_office": "办公室",
+  "cp_sv_apart": "没有美元汇率：{list}",
+  "cp_sv_currency": "币种",
+  "cp_sv_customers": "客户",
+  "cp_sv_day": "日期",
+  "cp_sv_given": "每月折扣",
+  "cp_sv_month": "月份",
+  "cp_sv_note": "自有销售已计入套餐，因此绝不会重复相加。",
+  "cp_sv_own": "通过 LynkSaver 售出的自有套餐",
+  "cp_sv_pay": "他们每月支付",
+  "cp_sv_period": "期间",
+  "cp_sv_plans": "套餐",
+  "cp_sv_received": "已收到",
+  "cp_sv_share": "LynkOmni 的份额",
+  "cp_sv_step": "{n} 个套餐",
+  "cp_sv_step_one": "1 个套餐",
+  "cp_sv_step_top": "{n} 个或更多套餐",
+  "cp_sv_steps": "按套餐数量划分的客户",
+  "cp_sv_week": "周",
+  "cp_sv_year": "年"
  }
 }

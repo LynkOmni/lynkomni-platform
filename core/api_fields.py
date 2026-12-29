@@ -2,6 +2,7 @@
 the same answer from a practice place as from a real business. Pure rules, the same as ts/src/devfields.ts (shared cases:
 contract/vectors/developers.v1.json fields). Whole numbers only. A field or value is refused by name, and every wrong one is named at once."""
 import base64, datetime as dt, hashlib, json, os, re
+from core import academy as AC, delivery_jobs as DJ
 from core import developers as D, files as FL, map_rules as MR, market as MK, studio as ST, tracking_pass as TP
 from core.books import ADDED_TAXES, round_div
 from core.money import FALLBACK_CURRENCY
@@ -82,6 +83,10 @@ def _ticket(place, r, now): return {"number": "", "state": "asked"}
 def _paper(place, r, now): return {"what": "document_request", "state": r["fields"].get("state") or "asked"}
 def _spot(place, r, now): return {"version": len(r["history"])}
 def _area(place, r, now): f = r["fields"]; return {"state": f.get("state") or "on", "version": len(r["history"]), "currency": f.get("currency")}
+def _points(place, r, now): f = r["fields"]; return {"points": max(0, (f.get("total_minor") or 0) // 100 - (f.get("returned_minor") or 0) // 100), "vouchers": 0}      # a practice programme gives 1 point for each 100
+HELPER_PRACTICE = {"acts_for": "passed", "not_heard": "please_check", **dict.fromkeys(("unknown", "not_the_holder", "too_old", "ended", "stopped", "not_allowed", "over_limit"), "not_passed")}
+PERSON_PRACTICE = {"practice-clear": "passed", "practice-unclear": "please_check", "practice-wrong": "not_passed"}      # the test people: the result is there at the next look
+def _checked(place, r, now): f = r["fields"]; return {"service": "lynkcheck", "kind": f.get("question") or f.get("flow") or "", "result": "waiting" if now <= r["at"] else PERSON_PRACTICE.get(f.get("person") or "", "waiting"), "reasons": []}
 def _seal(place, r, now): return {"issuer": "@practice", "state": r["fields"].get("state") or "valid"}
 def _pass(place, r, now): return {"goods": f"https://shop.lynkomni.com/track/practice-{r['id']}", "state": r["fields"].get("step") or "created", "check": "passed", "lines": len(r["history"]), "holder": "@practice"}
 def _talk(place, r, now):
@@ -112,7 +117,33 @@ def _order(place, r, now):
     f = r["fields"]; name = {x["id"]: x["fields"].get("name") or "" for x in place["records"] if x["kind"] == "pos.catalog"}; end = r["at"] + MK.ANSWER_S; st = f.get("state") or ("lapsed" if now >= end else "placed")
     lines = [{"product": l["product"], "name": name.get(l["product"], ""), "quantity_thousandths": l["quantity_thousandths"], "unit_minor": l["unit_minor"], "total_minor": round_div(l["quantity_thousandths"] * l["unit_minor"], 1000)} for l in f.get("lines") or []]
     return {"state": st, "answer_by": end if st == "placed" else None, "lines": lines, "total_minor": sum(l["total_minor"] for l in lines)}
-WORKS = {"devices.connections": lambda place, r, now: {"state": r["fields"].get("state") or "connected"}, "pos.orders": _order, "stock.holds": _hold, "queue.tickets": _ticket, "storefront.listings": _listing, "voting.votes": _vote, "documents.documents": _paper, "ops.apps": _own_app, "ops.records": _own_row, "chat.conversations": _talk, "trace.passes": _pass, "check.codes": _seal, "map.places": _spot, "map.areas": _area, "invoicing.invoices": _invoice, "documents.files": _file, "checkout.paylinks": _link, "pos.sales": _sale, "stock.stock": _stock, "hr.leave": _leave, "projects.tasks": _task, "projects.projects": _project, "pos.catalog": _product}
+def _course(place, r, now): f = r["fields"]; return {"state": "draft", "version": 0, "langs": [f["lang"]], "lessons": len(f["lessons"])}
+ASKS = tuple(D._read("device-records.v1.json")["asks"]["scopes"])
+def _asked(scope):
+    """A practice request: asked, and made at the next look."""
+    def works(place, r, now):
+        from core import device_records as DR
+        x = DR.asked_row(scope, r["id"], r["fields"], "asked" if now <= r["at"] else {"gate:passes.write": "open", "property:repairs.write": "received", "stock:transfers.write": "shipped", "crm:tasks.write": "open"}.get(scope, "waiting")); return x
+    return works
+def _delivery(place, r, now): f = r["fields"]; return {"state": f.get("state") or "offered", "ready": True}
+DJ_PRACTICE = {"rider": "practice-rider", "code": "000000"}      # the made-up rider who is checked, and the made-up buyer's code
+# LynkBooking: what a booking from outside is told when it cannot be made or ended
+BOOK_SAYS = {"no_service": "there is no such service", "full": "this time is full", "hours": "it is closed at that time", "past": "this time is over", "time": "choose one of the free times", "start": "choose one of the free times", "guests": "this service does not take so many people", "customer": "a booking needs the customer's name", "seats": "these seats cannot be chosen", "hold_over": "the place was kept for a while and has been let go", "too_late": "it is too late for this", "state": "this booking is past that", "season": "it is closed at that time", "limit": "this customer has booked as often as the business allows", "cannot_pay": "payment is not open for this business yet"}
+def draft_says(b): return "order up to more than the level that calls for an order, and neither is below nothing" if not 0 <= b["at_or_below_thousandths"] < b["up_to_thousandths"] else None
+def draft_lines(levels, b): return [{"product": k, "on_hand_thousandths": n, "order_thousandths": b["up_to_thousandths"] - n} for k, n in sorted(levels.items()) if n <= b["at_or_below_thousandths"]]
+# LynkExchange: a practice price is worked exactly like a real one, on the practice partner's own rates (services/exchange_partners.py)
+EXCHANGE_SAYS = {"coming_soon": "LynkExchange is coming to this country soon", "no_price": "there is no price for these currencies now"}
+EX_DAYS, EX_ENDS, EX_PART = D._read("exchange.v1.json")["ask"]["most_days"], 30, 50
+def request_says(b): return "a request is for a whole amount above nothing, in one currency, for 1 to 90 days" if b["amount_minor"] <= 0 or not 1 <= b["days"] <= EX_DAYS or not re.fullmatch("[A-Z]{3}", b["currency"]) else None
+def _price(f):
+    from core import exchange as X
+    from services.exchange_partners import PRACTICE
+    a, b = PRACTICE.get((f["from_currency"], f["to_currency"]), (0, 0)); n = f["amount_minor"]
+    if not a: return EXCHANGE_SAYS["no_price"]
+    if n <= 0: return "an amount and a rate are more than nothing, and a part is below 100%"
+    x = X.quote(n, a * 995, b * 1000, EX_PART); return {"to_amount_minor": x["to_amount"], "part_minor": x["part"], "above_mid_bp": X.above_mid_bps(n, x["to_amount"], a, b)} if x["to_amount"] else "nothing would arrive for this amount"
+def _request(place, r, now): f = r["fields"]; end = r["at"] + (f.get("days") or 1) * 86400; return {"state": f.get("state") or ("ended" if now >= end else "open"), "until": end}
+WORKS = {"stock.transfers": _asked("stock:transfers.write"), "crm.tasks": _asked("crm:tasks.write"), "exchange.requests": _request, "storefront.deliveries": _delivery, "gate.passes": _asked("gate:passes.write"), "trace.shipments": _asked("trace:shipments.write"), "property.repairs": _asked("property:repairs.write"), "academy.courses": _course, "devices.connections": lambda place, r, now: {"state": r["fields"].get("state") or "connected"}, "pos.orders": _order, "stock.holds": _hold, "queue.tickets": _ticket, "storefront.listings": _listing, "voting.votes": _vote, "documents.documents": _paper, "ops.apps": _own_app, "ops.records": _own_row, "chat.conversations": _talk, "trace.passes": _pass, "check.codes": _seal, "check.checks": _checked, "rewards.points": _points, "map.places": _spot, "map.areas": _area, "invoicing.invoices": _invoice, "documents.files": _file, "checkout.paylinks": _link, "pos.sales": _sale, "stock.stock": _stock, "hr.leave": _leave, "projects.tasks": _task, "projects.projects": _project, "pos.catalog": _product}
 EMPTY = {"text": "", "money": 0, "whole": 0, "yesno": False, "list": [], "object": {}}
 
 
@@ -212,6 +243,7 @@ def refused(place, scope, body, id_=None):
         try: ST.app_writes(own_apps(place), body, id_)
         except KeyError as e: return 404, e.args[0]
         except ValueError as e: return 422, e.args[0]
+    if scope == "rewards:points.write" and id_ is None and body["member"] != F["samples"]["rewards:points.write"]["member"]: return 404, "there is no such member"
     if scope == "devices:connections.write" and id_ is None and not r("devices.devices", body["device"]): return 404, "there is no such record"
     if scope == "chat:statuses.write": return (404, "there is no such record") if not r("hr.staff", body["person"]) else (422, CHAT["says"]["custom"]) if body.get("custom") is not None else None
     if scope == "chat:notices.write": return (404, "there is no such record") if not r("hr.staff", body["person"]) else None if body["about"].strip() else (422, CHAT["says"]["empty"])
@@ -221,6 +253,33 @@ def refused(place, scope, body, id_=None):
         if id_ is None: why = "empty" if not body["text"].strip() else None if scope != "chat:messages.write" else "placeholder" if re.search(r"\{[A-Za-z0-9_]+\}", body["text"]) else "closed" if state == "closed" else None
         else: why = "closed" if state == "closed" else "solve_first" if body.get("state") == "closed" and state != "solved" else "note" if body.get("group") and not (body.get("note") or "").strip() else "group" if body.get("group") else None
         if why: return 422, CHAT["says"][why]
+    if scope == "check:checks.write" and id_ is None:
+        if (not body.get("question")) == (not body.get("flow")): return 422, "either question or flow is needed"
+        if body.get("flow") and (not body.get("person") or not (body.get("purpose") or "").strip()): return 422, "a flow needs person and purpose"
+    if scope == "stock:reorders.draft":
+        why = draft_says(body)
+        if why: return 422, why
+    if scope == "bookings:bookings.write":
+        if id_: return (422, BOOK_SAYS["state"]) if r("bookings.bookings", id_)["fields"].get("state") == "cancelled" else None
+        if not r("bookings.availability", body["service"]): return 404, BOOK_SAYS["no_service"]
+        why = "guests" if body["guests"] != 1 else "customer" if not body["customer"].strip() else "time" if body["start"] <= 0 else None
+        if why: return 422, BOOK_SAYS[why]
+    if scope == "exchange:quotes.write":
+        x = _price(body)
+        if isinstance(x, str): return 422, x
+    if scope == "exchange:requests.write":
+        why = ("this request is over" if _request(place, r("exchange.requests", id_), place["records"][-1]["at"])["state"] != "open" else None) if id_ else request_says(body)
+        if why: return 422, why
+    if scope == "storefront:deliveries.write":
+        job = r("storefront.deliveries", id_); at = place["records"][-1]["at"]; why = DJ.problem(job["fields"].get("state") or "offered", body, at) or ("rider" if body.get("rider") not in (None, DJ_PRACTICE["rider"]) else "wrong" if body["to"] == "delivered" and body["code"] != DJ_PRACTICE["code"] else None)
+        if why: return 422, DJ.SAYS[why]
+    if scope in ASKS:
+        from core import device_records as DR
+        why = DR.ask_problem(scope, body)
+        if why: return 422, DR.REG["asks"]["says"][why]
+    if scope == "academy:courses.write":
+        why = "lang" if body["lang"] not in LANGUAGES else AC.course_problem(body["title"], body["lessons"])
+        if why: return 422, AC.SAYS[why]
     if scope == "check:codes.write" and id_ is None and (len(body["sha256"]) != 64 or set(body["sha256"]) - set("0123456789abcdef")): return 422, SEAL_SAYS["sha256"]
     if scope in ("map:places.write", "map:areas.write"):
         was = r(scope.split(":")[1].replace("places.write", "map.places").replace("areas.write", "map.areas"), id_) if id_ else None; f = {**(was["fields"] if was else {}), **{k: v for k, v in body.items() if v is not None}}
@@ -250,6 +309,7 @@ def kept(scope, body, was=None):
     """What a practice place keeps of a request: a file's mark, size and type, never the file; an own app's record with the fields it had; everything
     else as it was sent."""
     if scope == "ops:records.write" and was: return {"step": body["step"]} if body.get("step") is not None else {"fields": {**was["fields"].get("fields", {}), **body["fields"]}}
+    if scope == "storefront:deliveries.write": return {"state": body["to"], **{k: body[k] for k in ("rider", "arrives_at", "reason") if body.get(k) is not None}}      # the buyer's code is never kept
     if scope != "documents:files.write": return body
     raw = base64.b64decode(body["data"]); return {**{k: v for k, v in body.items() if k != "data"}, "type": FL.sniff(raw), "size": len(raw), "sha256": hashlib.sha256(raw).hexdigest()}
 
@@ -264,11 +324,21 @@ def answer(place, scope, r, now):
     if scope == "translation:texts.write": f = r["fields"]; return {"source": f.get("source") or "en", "to": f["to"], "texts": [{"text": f"[{f['to']}] {x}", "translated": True, "why": None} for x in f["texts"]], "characters": sum(map(len, f["texts"]))}
     if scope == "assistant:assist.ask": return {"question": r["fields"]["question"], "parts": [{"part": k, "count": 0, **({"total_minor": 0} if money else {}), "source": src} for k, src, money in ASKED_PARTS[r["fields"]["question"]]], "left_out": [], "label": "from the records"}
     if scope == "assistant:drafts.write": o = shown(place, next(x for x in place["records"] if x["id"] == r["fields"]["invoice"]), r["at"])["owed_minor"]; return {"invoice": r["fields"]["invoice"], "owed_minor": o, "instalments": in_parts(o, r["fields"].get("instalments") or 3), "state": "suggestion"}
+    if scope == "stock:reorders.draft": return {"id": r["id"], "state": "draft", "lines": draft_lines({x["fields"]["product"]: x["fields"].get("quantity_thousandths") or 0 for x in place["records"] if x["kind"] == "stock.stock" and x["fields"].get("product")}, r["fields"])}
+    if scope == "bookings:bookings.write":
+        f, one = r["fields"], len(r["history"]) == 1; v = shown(place, next(x for x in place["records"] if x["id"] == f["service"]), now)
+        return {"id": r["id"], "state": f.get("state") or "confirmed", "service": f["service"], "start": f["start"], "total_minor": v["price_minor"], "currency": v["currency"], "until": None, "code": f"PRACTICE-{r['id']}" if one else None, "url": None}
+    if scope == "exchange:quotes.write": return {"id": r["id"], **r["fields"], **_price(r["fields"]), "until": r["at"] + EX_ENDS}
+    if scope == "exchange:requests.write": return {**shown(place, r, now), "url": f"https://lynkomni.com/exchange#practice-{r['id']}" if len(r["history"]) == 1 else None}
     if scope == "survey:surveys.write": return {"survey": "practice", "code": f"PRACTICE-{r['id']}"}
+    if scope == "check:checks.write": f, q = r["fields"], r["fields"].get("question"); return {"id": r["id"], "kind": q or f.get("flow") or "", "result": "waiting", "code": f"PRACTICE-{r['id']}" if q else None, "url": f"https://account.lynkomni.com/checks#practice-{r['id']}", "until": r["at"] + 600 if q else None}
+    if scope == "check:helpers.ask": f = r["fields"]; w = f["shown"].removeprefix("practice-"); w = w if f["shown"].startswith("practice-") and w in HELPER_PRACTICE else "unknown"; good = w != "unknown"; return {"result": HELPER_PRACTICE[w], "why": w, "acts_for": "practice.shop" if good else None, "does": [f["act"]] if good else [], "most_minor": f.get("minor") if good else None, "currency": f.get("currency") if good else None, "until": r["at"] + 86400 if good else None}
+    if scope in ASKS: return {"id": r["id"], "state": "asked"}
     if scope == "check:codes.write": return {**shown(place, r, now), "code": f"PRACTICE-{r['id']}" if len(r["history"]) == 1 else None}
     if scope == "chat:messages.write":
         mine = [x for x in place["records"] if x["kind"] == "chat.messages" and x["fields"].get("conversation") == r["fields"]["conversation"] and x["fields"].get("kind") != "note"]; return {"id": r["id"], "conversation": r["fields"]["conversation"], "answered": int(bool(mine) and mine[0]["id"] == r["id"]), "hidden": []}
     if scope == "chat:notices.write": f = r["fields"]; return {"id": f["about"], "person": f["person"], "state": "told_before" if any(x["kind"] == "chat.notices" and x["id"] != r["id"] and all(x["fields"][k] == f[k] for k in ("person", "kind", "about")) for x in place["records"]) else "taken"}
+    if scope == "rewards:points.write": f = r["fields"]; return {"id": r["id"], "points": _points(place, r, now)["points"], "added": f["total_minor"] // 100 if len(r["history"]) == 1 else -((f.get("returned_minor") or 0) // 100), "voucher": f.get("voucher")}
     have = {**r["fields"], "id": r["id"], "state": "awaiting_approval"}
     if scope == "invoicing:credit_notes.write": have["owed_minor"] = shown(place, next(x for x in place["records"] if x["id"] == r["fields"]["invoice"]), r["at"])["owed_minor"]
     return {k: have[k] for k in want}

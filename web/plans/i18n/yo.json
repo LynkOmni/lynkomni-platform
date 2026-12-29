@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "18f16c1cf6b3da9c6f4280286fcc18cc9c250b91f5940bf5c7cef6bf99f0d01e",
+ "source_sha256": "51af814b66214a8c636ec64a92fe7a899cac683cecff9e8a1987906a94ae869d",
  "texts": {
   "pf_accountant_access": "Ìwọlé fún onímọ̀ ìṣirò",
   "pf_active_cards": "Káàdì tó ń ṣiṣẹ́",
@@ -108,7 +108,6 @@
   "pf_consent_records": "Àkọsílẹ̀ ìyọ̀ǹda",
   "pf_consented_messages": "Ìfiránṣẹ́ sí àwọn oníbàárà tó gbà",
   "pf_consolidation": "Ìkópọ̀ ìṣirò",
-  "pf_contains": "Iṣẹ́ ọ́fíìsì kọ̀ọ̀kan ní ìpele",
   "pf_contractors_volunteers": "Agbaṣẹ́ṣe àti olùyọ̀ǹda",
   "pf_control_room": "Yàrá ìdarí",
   "pf_control_room_wall": "Ògiri yàrá ìdarí",

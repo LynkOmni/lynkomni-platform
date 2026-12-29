@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "51649b0e7ade820213026ec97b5f4e6c35e71ebd54d00624e451dd2935fa5b6a",
+ "source_sha256": "a2a3e0ea3c27aeda7dd1bfd16a8d96052cb94a409d7c8cdc10c99f70152f2dbc",
  "texts": {
   "nm_academy": "Corsi e formazione",
   "nm_acc": "Contabilità",
@@ -58,7 +58,6 @@
   "nm_motion": "Tracciamento quotidiano",
   "nm_mpay": "Pagamenti",
   "nm_now_called": "{old} ora si chiama {name}.",
-  "nm_ops": "Pacchetto ufficio",
   "nm_part_of": "Parte di {name}",
   "nm_pc": "Computer",
   "nm_pos": "Punto vendita",
@@ -85,7 +84,6 @@
   "nm_stat": "Analisi",
   "nm_status": "Stato del servizio",
   "nm_stock": "Magazzino",
-  "nm_suite": "Tutto in uno",
   "nm_support": "Aiuto",
   "nm_survey": "Sondaggi",
   "nm_tab": "Tablet",
@@ -93,6 +91,7 @@
   "nm_vcard": "Carte virtuali",
   "nm_vote": "Votazioni",
   "nm_welcome_start": "Inizia da qui",
-  "nm_welcome_title": "Benvenuto in {name}"
+  "nm_welcome_title": "Benvenuto in {name}",
+  "nm_saver": "Sconto per più piani"
  }
 }

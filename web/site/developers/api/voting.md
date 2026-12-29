@@ -40,6 +40,13 @@ curl -X POST "https://api.lynkomni.com/v1/voting/votes" \
   -d '{"kind":"resolution","method":"yes_no","choices":["Yes","No"]}'
 ```
 
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| after | GET /v1/voting/votes?after= |
+| only | GET /v1/voting/votes?only= |
+
 ## voting:votes.read
 
 | Field | Type | Optional |

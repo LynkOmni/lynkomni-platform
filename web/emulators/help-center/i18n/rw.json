@@ -289,6 +289,12 @@
   "hp_thanks": "Murakoze. Igisubizo cyawe cyabazwe rimwe.",
   "hp_why": "Ni iki kitari kimeze neza?",
   "hp_yes": "Yego",
-  "title": "Urupapuro rw'ubufasha"
+  "title": "Urupapuro rw'ubufasha",
+  "hp_a_saver_b1": "Ibyo uzigama byiyongera kuri buri gahunda kugeza ku ya gatanu. Urupapuro rwa gahunda rwerekana ibyo uzigama koko mbere y’uko wemera.",
+  "hp_a_saver_b2": "Buri gahunda wongeyeho igura nibura kimwe cya kane cy’igiciro cyayo, bityo ushobora kuzigama munsi y’ijanisha ryo hejuru.",
+  "hp_a_saver_b3": "Gahunda uhagaritse ibarwa kugeza igihe wishyuye kirangiye. Nyuma izindi gahunda zihenda gato. Ibyamaze kwishyurwa ntibyongera kwishyuzwa na rimwe.",
+  "hp_a_saver_b4": "Ushobora guhagarika gahunda, kuyihagarika by’agateganyo cyangwa kuyihindura igihe cyose ku rupapuro rwa gahunda.",
+  "hp_a_saver_s": "Uko ugira gahunda nyinshi wishyura, ni ko buri imwe ihenduka. Itangira ubwayo kuri gahunda ya kabiri.",
+  "hp_a_saver_t": "LynkSaver ikora ite?"
  }
 }

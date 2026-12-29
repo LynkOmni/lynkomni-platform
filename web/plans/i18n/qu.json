@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "18f16c1cf6b3da9c6f4280286fcc18cc9c250b91f5940bf5c7cef6bf99f0d01e",
+ "source_sha256": "51af814b66214a8c636ec64a92fe7a899cac683cecff9e8a1987906a94ae869d",
  "texts": {
   "pf_accountant_access": "Yupaqpaq yaykuy",
   "pf_active_cards": "Llamk'aq tarjetakuna",
@@ -108,7 +108,6 @@
   "pf_consent_records": "Ari nisqakunapa qillqasqan",
   "pf_consented_messages": "Ari niq rantiqkunaman willakuykuna",
   "pf_consolidation": "Huñuy",
-  "pf_contains": "Sapa oficina yanapakuy kaymanta",
   "pf_contractors_volunteers": "Hawa llamk'aqkuna voluntariokunapas",
   "pf_control_room": "Kamachina cuarto",
   "pf_control_room_wall": "Kamachina cuartopa perqan",

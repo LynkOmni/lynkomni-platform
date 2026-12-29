@@ -31,6 +31,13 @@ curl -X POST "https://api.lynkomni.com/v1/checkout/paylinks" \
   -d '{"kind":"pay_link","amount_minor":2500}'
 ```
 
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| after | GET /v1/checkout/paylinks?after= |
+| only | GET /v1/checkout/paylinks?only= |
+
 ## checkout:paylinks.write
 
 | Field | Type | Optional |

@@ -289,6 +289,12 @@
   "hp_thanks": "Köszönjük. A válaszát egyszer számoltuk.",
   "hp_why": "Mi volt a gond?",
   "hp_yes": "Igen",
-  "title": "Súgóoldal"
+  "title": "Súgóoldal",
+  "hp_a_saver_b1": "A megtakarítás minden csomaggal nő, egészen az ötödikig. A csomagok oldala a jóváhagyás előtt megmutatja a valódi megtakarítást.",
+  "hp_a_saver_b2": "Minden hozzáadott csomag legalább a saját ára negyedébe kerül, ezért a legmagasabb százaléknál kevesebbet is megtakaríthat.",
+  "hp_a_saver_b3": "A leállított csomag a kifizetett időszak végéig számít. Utána a többi csomag kissé drágább. A már kifizetett összeget soha nem számítjuk fel újra.",
+  "hp_a_saver_b4": "A csomagok oldalán bármikor leállíthat, szüneteltethet vagy kicserélhet egy csomagot.",
+  "hp_a_saver_s": "Minél több fizetős csomagja van, annál kevesebbe kerül mindegyik. A második csomaggal magától elindul.",
+  "hp_a_saver_t": "Hogyan működik a LynkSaver?"
  }
 }

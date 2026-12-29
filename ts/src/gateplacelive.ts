@@ -4,6 +4,8 @@
 import { GATE_RULES } from "./gate.generated.js";
 import { LiveGate } from "./gatelive.js";
 import type { GtRes } from "./gatelive.js";
+import { sdAdded } from "./saverdoor.js";
+import type { SdAdded, SaverDoor } from "./saverdoor.js";
 
 export interface GhArea { id: string; site: string; name: string; permits: number; days: number; price: number }
 export interface GhPermit { id: string; area: string; who: string; plate: string; asked: number; state: (typeof GATE_RULES.permits.states)[number]; offered: number | null; until: number | null; account: string | null }
@@ -44,11 +46,21 @@ export class LiveGatePlace {
   /** The plate as typed is held only until the permit is made or the wait ends. */
   private plates = new Map<string, string>();
   place(id: string): number { const p = this.permits.find((x) => x.id === id)!; return this.permits.filter((x) => x.area === p.area && x.state === "waiting").findIndex((x) => x.id === id) + 1; }
+  /** The site's own LynkSaver rule on several permits of one person or firm, as a door (ts/src/saverdoor.ts, area lynkgate.permits). */
+  saver: SaverDoor | null = null;
+  /** What this permit costs now, counted with those the same person or firm holds at the site; the saving said beside it. */
+  permitPrice(id: string): { price: number; saver: SdAdded | null } {
+    const p = this.permits.find((x) => x.id === id)!, a = this.areas.find((x) => x.id === p.area)!, day = new Date((this.g.now() + this.g.offset) * 1000).toISOString().slice(0, 10);
+    const had = this.permits.filter((x) => x.id !== id && x.who === p.who && x.state === "held").flatMap((x) => { const o = this.areas.find((y) => y.id === x.area)!; return o.site === a.site ? [{ id: x.id, price: o.price }] : []; }), saver = sdAdded(this.saver, day, had, a.price, a.site);
+    return { price: saver?.price ?? a.price, saver };
+  }
   /** The offered permit is taken: paid as the area asks, and only then the gate lets the vehicle in. */
-  take(id: string, paid: number, by: string): GtRes {
+  take(id: string, paid: number, by: string, cash = false): GtRes {
     const p = this.permits.find((x) => x.id === id); if (!p) return ghNo("no_permit"); this.tick(); if (p.state !== "offered") return ghNo(p.state === "waiting" ? "not_yet" : "offer_over"); const a = this.areas.find((x) => x.id === p.area)!;
-    if (paid !== a.price) return ghNo("amount"); const until = this.g.now() + a.days * 86_400, r = this.g.addAccount({ name: p.who, kind: "allowed", site: a.site, plates: [this.plates.get(id)!], until }, by); if (!r.ok) return r;
-    p.state = "held"; p.until = until; p.account = r.id!; this.plates.delete(id); return { ok: true, id };
+    const cost = this.permitPrice(id); if (paid !== cost.price) return ghNo("amount"); const until = this.g.now() + a.days * 86_400, r = this.g.addAccount({ name: p.who, kind: "allowed", site: a.site, plates: [this.plates.get(id)!], until }, by); if (!r.ok) return r;
+    p.state = "held"; p.until = until; p.account = r.id!; this.plates.delete(id);
+    if (a.price) this.saver?.tell?.({ what: "paid", ref: id, rest: this.permits.filter((x) => x.id !== id && x.who === p.who && x.state === "held" && this.areas.find((y) => y.id === x.area)!.site === a.site).map((x) => x.id), things: [{ id, price: a.price }], pays: paid, saver: !!cost.saver, day: new Date((this.g.now() + this.g.offset) * 1000).toISOString().slice(0, 10), cash });
+    return { ok: true, id };
   }
   stop(id: string, by: string): GtRes { const p = this.permits.find((x) => x.id === id); if (!p || !["waiting", "offered", "held"].includes(p.state)) return ghNo("no_permit"); if (p.who !== by && !this.may(by, "manage")) return ghNo("not_allowed"); this.finish(p, "ended"); this.tick(); return { ok: true, id }; }
   private finish(p: GhPermit, s: "ended" | "passed_on"): void { p.state = s; this.plates.delete(p.id); const a = p.account && this.g.account(p.account); if (a) a.closed = true; }

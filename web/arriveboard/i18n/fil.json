@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "e8253e618dd52e5034a46ed82c0bc085b3714481ef02ec5f2a86b8aa398b0838",
+ "source_sha256": "bf4ad8f5f4f657ba7b8013c22707760e7a906ad8dd01f89cd6382f85dd1d3a87",
  "texts": {
   "ab_add": "Idagdag",
   "ab_bay": "Pintuan",
@@ -26,6 +26,9 @@
   "ab_out": "Mga aalis",
   "ab_plan": "Iskedyul",
   "ab_ramp": "Walang hagdan",
+  "ab_runs": "Takbo ng lugar na ito",
+  "ab_runs_few": "Lalabas ang mga bilang mula sa {n} pagdating.",
+  "ab_runs_stay": "Karaniwang tagal dito",
   "ab_say": "{line}, {place}: narito na sa pintuan {bay}.",
   "ab_stale": "Maaaring nagbago ang mga oras. Hindi napapanahon ang screen na ito.",
   "ab_time": "Oras",

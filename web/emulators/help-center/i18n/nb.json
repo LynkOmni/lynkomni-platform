@@ -289,6 +289,12 @@
   "hp_thanks": "Takk. Svaret ditt ble talt én gang.",
   "hp_why": "Hva var galt?",
   "hp_yes": "Ja",
-  "title": "Hjelpeside"
+  "title": "Hjelpeside",
+  "hp_a_saver_b1": "Besparelsen vokser med hvert abonnement til og med det femte. Siden for abonnementer viser hva du virkelig sparer før du sier ja.",
+  "hp_a_saver_b2": "Hvert abonnement du legger til, koster minst en fjerdedel av sin egen pris, så du kan spare mindre enn den høyeste prosenten.",
+  "hp_a_saver_b3": "Et abonnement du stopper, teller til slutten av det du har betalt for. Deretter koster de andre litt mer. Det som er betalt, belastes aldri på nytt.",
+  "hp_a_saver_b4": "Du kan stoppe, sette på pause eller bytte et abonnement når som helst på siden for abonnementer.",
+  "hp_a_saver_s": "Jo flere betalte abonnementer du har, desto mindre koster hvert av dem. Det starter av seg selv med det andre abonnementet.",
+  "hp_a_saver_t": "Hvordan virker LynkSaver?"
  }
 }

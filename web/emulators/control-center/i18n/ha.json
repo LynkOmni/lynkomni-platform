@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "f08191e40ab1b231d47a98c15588654a9955501447391bcc45a98268abd359e3",
+ "source_sha256": "d19a4f146e1713e8ef758a861e1110c3cf8a526907ce1fef77930d29ac53d6f6",
  "texts": {
   "adp_alt": "Abin da yake nunawa, ga waɗanda ba sa gani",
   "adp_files": "Hoto ko bidiyo",
@@ -528,6 +528,26 @@
   "si_x_stop": "Mutane uku sun ce ta yaudare su",
   "si_x_why": "Don odarka ta kasance a shirye idan ka iso",
   "si_yes": "I, kowa zai iya amfani da ita",
-  "title": "Cibiyar sarrafawa"
+  "title": "Cibiyar sarrafawa",
+  "aq_s_office": "Ofis",
+  "cp_sv_apart": "Babu farashin canjin dala: {list}",
+  "cp_sv_currency": "Kuɗi",
+  "cp_sv_customers": "Abokan ciniki",
+  "cp_sv_day": "Rana",
+  "cp_sv_given": "Rangwame a wata",
+  "cp_sv_month": "Wata",
+  "cp_sv_note": "An riga an ƙidaya tallace-tallacenmu a cikin tsarin biyan kuɗi, don haka ba a sake ƙara su.",
+  "cp_sv_own": "Tsarin biyan kuɗinmu da aka sayar da LynkSaver",
+  "cp_sv_pay": "Abin da suke biya a wata",
+  "cp_sv_period": "Lokaci",
+  "cp_sv_plans": "Tsarin biyan kuɗi",
+  "cp_sv_received": "An karɓa",
+  "cp_sv_share": "Kason LynkOmni",
+  "cp_sv_step": "Tsaruka: {n}",
+  "cp_sv_step_one": "Tsari 1",
+  "cp_sv_step_top": "Tsaruka: {n} ko fiye",
+  "cp_sv_steps": "Abokan ciniki bisa yawan tsaruka",
+  "cp_sv_week": "Mako",
+  "cp_sv_year": "Shekara"
  }
 }

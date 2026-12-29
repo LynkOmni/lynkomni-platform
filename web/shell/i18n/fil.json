@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "dece0da485ef7f2d94c283a8200b44f3b0cbbf971b9eb9e15282c6533acec685",
+ "source_sha256": "395e270ba76515cf475a8d465f9d169d985f0a67a13c5514a967b02b5e6bc634",
  "texts": {
   "account_menu": "Account",
   "action_add": "Idagdag ang una",
@@ -488,7 +488,6 @@
   "emp_why_unsent": "Marami pang record na ipapadala.",
   "ex_fill": "Maaari mong punan o piliin",
   "ex_more": "at {n} pa",
-  "ex_none": "Walang mapipindot sa screen na ito.",
   "ex_off": "Hindi available ngayon: {why}",
   "ex_press": "Maaari mong pindutin",
   "ex_tap": "Pumili ng linya para makita kung nasaan ito. Walang pipindutin.",
@@ -1596,6 +1595,7 @@
   "your_handle_business": "Ang handle ng negosyo mo",
   "your_handle_partner": "Ang partner handle mo",
   "your_handle_shop": "Ang handle ng tindahan mo",
-  "your_handle_user": "Ang username mo"
+  "your_handle_user": "Ang username mo",
+  "ex_empty": "Walang mapipindot sa screen na ito."
  }
 }
