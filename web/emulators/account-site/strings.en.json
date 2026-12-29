@@ -644,5 +644,10 @@
  "ad_no_code": "Nothing is left without your code.",
  "auth_line": "One app to run your business, money and daily life, with or without internet.",
  "page_essential": "Pay a provider",
- "page_bets": "My bets"
+ "page_bets": "My bets",
+ "pc_report_why": "What is wrong?",
+ "pc_r_spam": "Unwanted messages",
+ "pc_r_scam": "It looks like a scam",
+ "pc_r_abuse": "Rude or abusive",
+ "pc_r_other": "Something else"
 }

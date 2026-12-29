@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ar",
  "native": "العربية",
- "source_sha256": "2dc11a281dec1217da952c2237ba33ecc83ea221896e4259986f6139121a0104",
+ "source_sha256": "5b8c3891d332d3f0030253e8b867c7acc12b3d51f4ef2760a23163d30b366da6",
  "texts": {
   "active_sessions": "الجلسات النشطة",
   "ad_add": "إضافة عنوان",
@@ -651,6 +651,11 @@
   "ws_title": "أدر شؤونك",
   "yes": "نعم",
   "your_businesses": "أعمالك",
-  "your_lynkid": "LynkID الخاص بك"
+  "your_lynkid": "LynkID الخاص بك",
+  "pc_report_why": "ما المشكلة؟",
+  "pc_r_spam": "رسائل غير مرغوب فيها",
+  "pc_r_scam": "يبدو أنه احتيال",
+  "pc_r_abuse": "وقح أو مسيء",
+  "pc_r_other": "شيء آخر"
  }
 }

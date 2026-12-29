@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fa",
  "native": "فارسی",
- "source_sha256": "2dc11a281dec1217da952c2237ba33ecc83ea221896e4259986f6139121a0104",
+ "source_sha256": "5b8c3891d332d3f0030253e8b867c7acc12b3d51f4ef2760a23163d30b366da6",
  "texts": {
   "active_sessions": "نشست‌های فعال",
   "ad_add": "افزودن نشانی",
@@ -651,6 +651,11 @@
   "ws_title": "کارهایتان را اداره کنید",
   "yes": "بله",
   "your_businesses": "کسب‌وکارهای شما",
-  "your_lynkid": "LynkID شما"
+  "your_lynkid": "LynkID شما",
+  "pc_report_why": "مشکل چیست؟",
+  "pc_r_spam": "پیام‌های ناخواسته",
+  "pc_r_scam": "به کلاهبرداری می‌ماند",
+  "pc_r_abuse": "بی‌ادبانه یا توهین‌آمیز",
+  "pc_r_other": "چیز دیگر"
  }
 }

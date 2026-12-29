@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "2dc11a281dec1217da952c2237ba33ecc83ea221896e4259986f6139121a0104",
+ "source_sha256": "5b8c3891d332d3f0030253e8b867c7acc12b3d51f4ef2760a23163d30b366da6",
  "texts": {
   "active_sessions": "활성 세션",
   "ad_add": "주소 추가",
@@ -651,6 +651,11 @@
   "ws_title": "내 일을 관리하세요",
   "yes": "예",
   "your_businesses": "내 비즈니스",
-  "your_lynkid": "내 LynkID"
+  "your_lynkid": "내 LynkID",
+  "pc_report_why": "무엇이 문제인가요?",
+  "pc_r_spam": "원치 않는 메시지",
+  "pc_r_scam": "사기처럼 보임",
+  "pc_r_abuse": "무례하거나 모욕적임",
+  "pc_r_other": "기타"
  }
 }

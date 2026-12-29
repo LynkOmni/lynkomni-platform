@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "2dc11a281dec1217da952c2237ba33ecc83ea221896e4259986f6139121a0104",
+ "source_sha256": "5b8c3891d332d3f0030253e8b867c7acc12b3d51f4ef2760a23163d30b366da6",
  "texts": {
   "active_sessions": "Izikhathi ezisebenzayo",
   "ad_add": "Engeza ikheli",
@@ -651,6 +651,11 @@
   "ws_title": "Phatha izindaba zakho",
   "yes": "Yebo",
   "your_businesses": "Amabhizinisi akho",
-  "your_lynkid": "I-LynkID yakho"
+  "your_lynkid": "I-LynkID yakho",
+  "pc_report_why": "Yini inkinga?",
+  "pc_r_spam": "Imilayezo engafunwa",
+  "pc_r_scam": "Kubukeka njengomkhonyovu",
+  "pc_r_abuse": "Ukungahloniphi noma inhlamba",
+  "pc_r_other": "Okunye"
  }
 }

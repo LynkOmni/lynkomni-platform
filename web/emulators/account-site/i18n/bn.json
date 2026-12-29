@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "2dc11a281dec1217da952c2237ba33ecc83ea221896e4259986f6139121a0104",
+ "source_sha256": "5b8c3891d332d3f0030253e8b867c7acc12b3d51f4ef2760a23163d30b366da6",
  "texts": {
   "active_sessions": "সক্রিয় সেশন",
   "ad_add": "ঠিকানা যোগ করুন",
@@ -651,6 +651,11 @@
   "ws_title": "নিজের কাজ সামলান",
   "yes": "হ্যাঁ",
   "your_businesses": "আপনার ব্যবসা",
-  "your_lynkid": "আপনার LynkID"
+  "your_lynkid": "আপনার LynkID",
+  "pc_report_why": "সমস্যা কী?",
+  "pc_r_spam": "অবাঞ্ছিত মেসেজ",
+  "pc_r_scam": "প্রতারণা বলে মনে হচ্ছে",
+  "pc_r_abuse": "অভদ্র বা অপমানজনক",
+  "pc_r_other": "অন্য কিছু"
  }
 }

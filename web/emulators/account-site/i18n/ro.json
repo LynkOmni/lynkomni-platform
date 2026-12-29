@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "2dc11a281dec1217da952c2237ba33ecc83ea221896e4259986f6139121a0104",
+ "source_sha256": "5b8c3891d332d3f0030253e8b867c7acc12b3d51f4ef2760a23163d30b366da6",
  "texts": {
   "active_sessions": "Sesiuni active",
   "ad_add": "Adăugați o adresă",
@@ -651,6 +651,11 @@
   "ws_title": "Țineți-vă treburile în ordine",
   "yes": "Da",
   "your_businesses": "Afacerile dvs.",
-  "your_lynkid": "LynkID-ul dvs."
+  "your_lynkid": "LynkID-ul dvs.",
+  "pc_report_why": "Ce nu este în regulă?",
+  "pc_r_spam": "Mesaje nedorite",
+  "pc_r_scam": "Pare o înșelătorie",
+  "pc_r_abuse": "Nepoliticos sau jignitor",
+  "pc_r_other": "Altceva"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "2dc11a281dec1217da952c2237ba33ecc83ea221896e4259986f6139121a0104",
+ "source_sha256": "5b8c3891d332d3f0030253e8b867c7acc12b3d51f4ef2760a23163d30b366da6",
  "texts": {
   "active_sessions": "Mga aktibong session",
   "ad_add": "Magdagdag ng address",
@@ -651,6 +651,11 @@
   "ws_title": "Pamahalaan ang iyong gawain",
   "yes": "Oo",
   "your_businesses": "Iyong mga negosyo",
-  "your_lynkid": "Iyong LynkID"
+  "your_lynkid": "Iyong LynkID",
+  "pc_report_why": "Ano ang problema?",
+  "pc_r_spam": "Mga hindi gustong mensahe",
+  "pc_r_scam": "Mukhang scam",
+  "pc_r_abuse": "Bastos o mapang-abuso",
+  "pc_r_other": "Iba pa"
  }
 }

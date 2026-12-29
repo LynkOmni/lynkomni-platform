@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "2dc11a281dec1217da952c2237ba33ecc83ea221896e4259986f6139121a0104",
+ "source_sha256": "5b8c3891d332d3f0030253e8b867c7acc12b3d51f4ef2760a23163d30b366da6",
  "texts": {
   "active_sessions": "فعال ناستې",
   "ad_add": "پته ورزیاته کړئ",
@@ -651,6 +651,11 @@
   "ws_title": "خپلې چارې اداره کړئ",
   "yes": "هو",
   "your_businesses": "ستاسو سوداګرۍ",
-  "your_lynkid": "ستاسو LynkID"
+  "your_lynkid": "ستاسو LynkID",
+  "pc_report_why": "ستونزه څه ده؟",
+  "pc_r_spam": "ناغوښتل شوي پیغامونه",
+  "pc_r_scam": "درغلۍ ته ورته ښکاري",
+  "pc_r_abuse": "بې ادبه یا سپکاوی کوونکی",
+  "pc_r_other": "بل څه"
  }
 }

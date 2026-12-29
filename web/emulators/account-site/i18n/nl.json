@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "2dc11a281dec1217da952c2237ba33ecc83ea221896e4259986f6139121a0104",
+ "source_sha256": "5b8c3891d332d3f0030253e8b867c7acc12b3d51f4ef2760a23163d30b366da6",
  "texts": {
   "active_sessions": "Actieve sessies",
   "ad_add": "Een adres toevoegen",
@@ -651,6 +651,11 @@
   "ws_title": "Regel uw zaken",
   "yes": "Ja",
   "your_businesses": "Uw bedrijven",
-  "your_lynkid": "Uw LynkID"
+  "your_lynkid": "Uw LynkID",
+  "pc_report_why": "Wat is er mis?",
+  "pc_r_spam": "Ongewenste berichten",
+  "pc_r_scam": "Het lijkt op oplichting",
+  "pc_r_abuse": "Onbeleefd of beledigend",
+  "pc_r_other": "Iets anders"
  }
 }

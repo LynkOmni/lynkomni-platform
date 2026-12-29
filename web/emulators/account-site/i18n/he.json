@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "2dc11a281dec1217da952c2237ba33ecc83ea221896e4259986f6139121a0104",
+ "source_sha256": "5b8c3891d332d3f0030253e8b867c7acc12b3d51f4ef2760a23163d30b366da6",
  "texts": {
   "active_sessions": "הפעלות פעילות",
   "ad_add": "הוספת כתובת",
@@ -651,6 +651,11 @@
   "ws_title": "נהלו את העניינים שלכם",
   "yes": "כן",
   "your_businesses": "העסקים שלך",
-  "your_lynkid": "ה-LynkID שלך"
+  "your_lynkid": "ה-LynkID שלך",
+  "pc_report_why": "מה הבעיה?",
+  "pc_r_spam": "הודעות לא רצויות",
+  "pc_r_scam": "זה נראה כמו הונאה",
+  "pc_r_abuse": "גס או פוגעני",
+  "pc_r_other": "משהו אחר"
  }
 }

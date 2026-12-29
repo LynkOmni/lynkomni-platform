@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ta",
  "native": "தமிழ்",
- "source_sha256": "2dc11a281dec1217da952c2237ba33ecc83ea221896e4259986f6139121a0104",
+ "source_sha256": "5b8c3891d332d3f0030253e8b867c7acc12b3d51f4ef2760a23163d30b366da6",
  "texts": {
   "active_sessions": "செயலில் உள்ள அமர்வுகள்",
   "ad_add": "முகவரியைச் சேர்",
@@ -651,6 +651,11 @@
   "ws_title": "உங்கள் விவகாரங்கள்",
   "yes": "ஆம்",
   "your_businesses": "உங்கள் வணிகங்கள்",
-  "your_lynkid": "உங்கள் LynkID"
+  "your_lynkid": "உங்கள் LynkID",
+  "pc_report_why": "என்ன சிக்கல்?",
+  "pc_r_spam": "தேவையற்ற செய்திகள்",
+  "pc_r_scam": "இது மோசடி போலத் தெரிகிறது",
+  "pc_r_abuse": "மரியாதையற்ற அல்லது இழிவான",
+  "pc_r_other": "வேறு ஏதாவது"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "el",
  "native": "Ελληνικά",
- "source_sha256": "2dc11a281dec1217da952c2237ba33ecc83ea221896e4259986f6139121a0104",
+ "source_sha256": "5b8c3891d332d3f0030253e8b867c7acc12b3d51f4ef2760a23163d30b366da6",
  "texts": {
   "active_sessions": "Ενεργές συνεδρίες",
   "ad_add": "Προσθήκη διεύθυνσης",
@@ -651,6 +651,11 @@
   "ws_title": "Τακτοποιήστε τις υποθέσεις σας",
   "yes": "Ναι",
   "your_businesses": "Οι επιχειρήσεις σας",
-  "your_lynkid": "Το LynkID σας"
+  "your_lynkid": "Το LynkID σας",
+  "pc_report_why": "Τι δεν πάει καλά;",
+  "pc_r_spam": "Ανεπιθύμητα μηνύματα",
+  "pc_r_scam": "Μοιάζει με απάτη",
+  "pc_r_abuse": "Αγενές ή προσβλητικό",
+  "pc_r_other": "Κάτι άλλο"
  }
 }

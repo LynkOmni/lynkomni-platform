@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "2dc11a281dec1217da952c2237ba33ecc83ea221896e4259986f6139121a0104",
+ "source_sha256": "5b8c3891d332d3f0030253e8b867c7acc12b3d51f4ef2760a23163d30b366da6",
  "texts": {
   "active_sessions": "Phiên đang hoạt động",
   "ad_add": "Thêm địa chỉ",
@@ -651,6 +651,11 @@
   "ws_title": "Quản lý việc của bạn",
   "yes": "Có",
   "your_businesses": "Doanh nghiệp của bạn",
-  "your_lynkid": "LynkID của bạn"
+  "your_lynkid": "LynkID của bạn",
+  "pc_report_why": "Có vấn đề gì?",
+  "pc_r_spam": "Tin nhắn không mong muốn",
+  "pc_r_scam": "Có vẻ là lừa đảo",
+  "pc_r_abuse": "Thô lỗ hoặc xúc phạm",
+  "pc_r_other": "Việc khác"
  }
 }

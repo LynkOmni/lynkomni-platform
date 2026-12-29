@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "2dc11a281dec1217da952c2237ba33ecc83ea221896e4259986f6139121a0104",
+ "source_sha256": "5b8c3891d332d3f0030253e8b867c7acc12b3d51f4ef2760a23163d30b366da6",
  "texts": {
   "active_sessions": "有効なセッション",
   "ad_add": "住所を追加",
@@ -651,6 +651,11 @@
   "ws_title": "暮らしと仕事を管理",
   "yes": "はい",
   "your_businesses": "あなたのビジネス",
-  "your_lynkid": "あなたの LynkID"
+  "your_lynkid": "あなたの LynkID",
+  "pc_report_why": "何が問題ですか？",
+  "pc_r_spam": "迷惑なメッセージ",
+  "pc_r_scam": "詐欺のように見える",
+  "pc_r_abuse": "失礼または攻撃的",
+  "pc_r_other": "その他"
  }
 }

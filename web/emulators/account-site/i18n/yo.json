@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "2dc11a281dec1217da952c2237ba33ecc83ea221896e4259986f6139121a0104",
+ "source_sha256": "5b8c3891d332d3f0030253e8b867c7acc12b3d51f4ef2760a23163d30b366da6",
  "texts": {
   "active_sessions": "Àwọn ìgbà tó ń ṣiṣẹ́",
   "ad_add": "Fi àdírẹ́sì kún un",
@@ -651,6 +651,11 @@
   "ws_title": "Ẹ ṣàkóso ọ̀rọ̀ yín",
   "yes": "Bẹ́ẹ̀ ni",
   "your_businesses": "Iṣẹ́ òwò yín",
-  "your_lynkid": "LynkID yín"
+  "your_lynkid": "LynkID yín",
+  "pc_report_why": "Kí ni ìṣòro?",
+  "pc_r_spam": "Àwọn ìfiránṣẹ́ tí a kò fẹ́",
+  "pc_r_scam": "Ó jọ jìbìtì",
+  "pc_r_abuse": "Àìlọ́wọ̀ tàbí èébú",
+  "pc_r_other": "Nǹkan mìíràn"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "2dc11a281dec1217da952c2237ba33ecc83ea221896e4259986f6139121a0104",
+ "source_sha256": "5b8c3891d332d3f0030253e8b867c7acc12b3d51f4ef2760a23163d30b366da6",
  "texts": {
   "active_sessions": "活动会话",
   "ad_add": "添加地址",
@@ -651,6 +651,11 @@
   "ws_title": "打理你的事务",
   "yes": "有",
   "your_businesses": "您的企业",
-  "your_lynkid": "您的 LynkID"
+  "your_lynkid": "您的 LynkID",
+  "pc_report_why": "出了什么问题？",
+  "pc_r_spam": "骚扰消息",
+  "pc_r_scam": "看起来像诈骗",
+  "pc_r_abuse": "粗鲁或辱骂",
+  "pc_r_other": "其他问题"
  }
 }

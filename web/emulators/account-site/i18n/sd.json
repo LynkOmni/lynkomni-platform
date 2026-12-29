@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "2dc11a281dec1217da952c2237ba33ecc83ea221896e4259986f6139121a0104",
+ "source_sha256": "5b8c3891d332d3f0030253e8b867c7acc12b3d51f4ef2760a23163d30b366da6",
  "texts": {
   "active_sessions": "فعال سيشن",
   "ad_add": "پتو شامل ڪريو",
@@ -651,6 +651,11 @@
   "ws_title": "پنهنجا معاملا سنڀاليو",
   "yes": "ها",
   "your_businesses": "توهان جا ڪاروبار",
-  "your_lynkid": "توهان جي LynkID"
+  "your_lynkid": "توهان جي LynkID",
+  "pc_report_why": "مسئلو ڇا آهي؟",
+  "pc_r_spam": "اڻ گهربل پيغام",
+  "pc_r_scam": "هي ٺڳي لڳي ٿي",
+  "pc_r_abuse": "بدتميز يا بي عزتي وارو",
+  "pc_r_other": "ٻيو ڪجهه"
  }
 }

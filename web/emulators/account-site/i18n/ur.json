@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ur",
  "native": "اردو",
- "source_sha256": "2dc11a281dec1217da952c2237ba33ecc83ea221896e4259986f6139121a0104",
+ "source_sha256": "5b8c3891d332d3f0030253e8b867c7acc12b3d51f4ef2760a23163d30b366da6",
  "texts": {
   "active_sessions": "فعال سیشن",
   "ad_add": "پتا شامل کریں",
@@ -651,6 +651,11 @@
   "ws_title": "اپنے معاملات سنبھالیں",
   "yes": "ہاں",
   "your_businesses": "آپ کے کاروبار",
-  "your_lynkid": "آپ کی LynkID"
+  "your_lynkid": "آپ کی LynkID",
+  "pc_report_why": "مسئلہ کیا ہے؟",
+  "pc_r_spam": "ناپسندیدہ پیغامات",
+  "pc_r_scam": "یہ دھوکا لگتا ہے",
+  "pc_r_abuse": "بدتمیز یا توہین آمیز",
+  "pc_r_other": "کچھ اور"
  }
 }

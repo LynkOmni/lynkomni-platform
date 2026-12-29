@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr",
  "native": "Српски",
- "source_sha256": "2dc11a281dec1217da952c2237ba33ecc83ea221896e4259986f6139121a0104",
+ "source_sha256": "5b8c3891d332d3f0030253e8b867c7acc12b3d51f4ef2760a23163d30b366da6",
  "texts": {
   "active_sessions": "Активне сесије",
   "ad_add": "Додај адресу",
@@ -651,6 +651,11 @@
   "ws_title": "Водите своје послове",
   "yes": "Да",
   "your_businesses": "Ваше фирме",
-  "your_lynkid": "Ваш LynkID"
+  "your_lynkid": "Ваш LynkID",
+  "pc_report_why": "Шта није у реду?",
+  "pc_r_spam": "Нежељене поруке",
+  "pc_r_scam": "Изгледа као превара",
+  "pc_r_abuse": "Непристојно или увредљиво",
+  "pc_r_other": "Нешто друго"
  }
 }

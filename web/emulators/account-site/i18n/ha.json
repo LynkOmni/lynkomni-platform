@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "2dc11a281dec1217da952c2237ba33ecc83ea221896e4259986f6139121a0104",
+ "source_sha256": "5b8c3891d332d3f0030253e8b867c7acc12b3d51f4ef2760a23163d30b366da6",
  "texts": {
   "active_sessions": "Zaman da ke aiki",
   "ad_add": "Ƙara adireshi",
@@ -651,6 +651,11 @@
   "ws_title": "Gudanar da al'amuranka",
   "yes": "I",
   "your_businesses": "Kasuwancinku",
-  "your_lynkid": "LynkID ɗinku"
+  "your_lynkid": "LynkID ɗinku",
+  "pc_report_why": "Mene ne matsalar?",
+  "pc_r_spam": "Saƙonnin da ba a so",
+  "pc_r_scam": "Ya yi kama da damfara",
+  "pc_r_abuse": "Rashin ladabi ko zagi",
+  "pc_r_other": "Wani abu dabam"
  }
 }

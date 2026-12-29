@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "2dc11a281dec1217da952c2237ba33ecc83ea221896e4259986f6139121a0104",
+ "source_sha256": "5b8c3891d332d3f0030253e8b867c7acc12b3d51f4ef2760a23163d30b366da6",
  "texts": {
   "active_sessions": "Sessions actives",
   "ad_add": "Ajouter une adresse",
@@ -651,6 +651,11 @@
   "ws_title": "Gérez vos affaires",
   "yes": "Oui",
   "your_businesses": "Vos entreprises",
-  "your_lynkid": "Votre LynkID"
+  "your_lynkid": "Votre LynkID",
+  "pc_report_why": "Quel est le problème ?",
+  "pc_r_spam": "Messages indésirables",
+  "pc_r_scam": "Cela ressemble à une arnaque",
+  "pc_r_abuse": "Propos grossiers ou insultants",
+  "pc_r_other": "Autre chose"
  }
 }

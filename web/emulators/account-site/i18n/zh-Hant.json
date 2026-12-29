@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "2dc11a281dec1217da952c2237ba33ecc83ea221896e4259986f6139121a0104",
+ "source_sha256": "5b8c3891d332d3f0030253e8b867c7acc12b3d51f4ef2760a23163d30b366da6",
  "texts": {
   "active_sessions": "使用中的工作階段",
   "ad_add": "新增地址",
@@ -651,6 +651,11 @@
   "ws_title": "打理你的事務",
   "yes": "有",
   "your_businesses": "您的企業",
-  "your_lynkid": "您的 LynkID"
+  "your_lynkid": "您的 LynkID",
+  "pc_report_why": "出了什麼問題？",
+  "pc_r_spam": "騷擾訊息",
+  "pc_r_scam": "看起來像詐騙",
+  "pc_r_abuse": "粗魯或辱罵",
+  "pc_r_other": "其他問題"
  }
 }

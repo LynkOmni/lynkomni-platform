@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "2dc11a281dec1217da952c2237ba33ecc83ea221896e4259986f6139121a0104",
+ "source_sha256": "5b8c3891d332d3f0030253e8b867c7acc12b3d51f4ef2760a23163d30b366da6",
  "texts": {
   "active_sessions": "Llamk'aq yaykusqakuna",
   "ad_add": "Direccionta yapay",
@@ -651,6 +651,11 @@
   "ws_title": "Ruwanaykikunata kamachiy",
   "yes": "Ari",
   "your_businesses": "Negocioykikuna",
-  "your_lynkid": "LynkIDniyki"
+  "your_lynkid": "LynkIDniyki",
+  "pc_report_why": "¿Imataq mana allinchu?",
+  "pc_r_spam": "Mana munasqa willakuykuna",
+  "pc_r_scam": "Q'utuyman rikchakun",
+  "pc_r_abuse": "Mana allin simiyuq utaq k'amiq",
+  "pc_r_other": "Huk ima"
  }
 }
