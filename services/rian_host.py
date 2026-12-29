@@ -14,7 +14,7 @@ for the business's own phones, tablets and tills over its own Wi-Fi, also with n
 Needs a security review before real use (ledger: the attack testers also test this link)."""
 import base64, http.server, ipaddress, json, secrets, sqlite3, struct, threading, time, urllib.request, zlib
 
-from core import rian, rian_choice
+from core import rian, rian_chat, rian_choice
 from core.emulators import new_code
 from identity.offline import DeviceKey, signature_ok
 from services import rian_reader, rian_speech, sealing
@@ -62,6 +62,7 @@ class Host:
         self.db, self.business, self.plan, self.people, self.models, self.records, self.clock, self.line = db, business, plan, people, models, records, clock, line
         self.speech, self.shelves, self.minute, self.ears = speech, tuple(shelves), minute, ears
         self.beside, self.key, self.on, self.code, self.lock, self.room = 0, DeviceKey(), False, None, threading.RLock(), threading.BoundedSemaphore(AT_ONCE)
+        self.eye = None                                                       # the second reader of photos (services/rian_eye.py), where the shop has one
         self.crux_here = True                                                 # services/rian_shop.py: whether this computer itself can do hard questions
         if line is not None:
             line.lock = self.lock
@@ -233,9 +234,9 @@ class Host:
             read = self.records(me["role"], me["branch"], who, a["question"])
             p = dict(a["prompt"], messages=[dict(x) for x in a["prompt"]["messages"]])
             if read:
-                p["messages"][-1]["content"] = "Records:\n" + "\n".join(f"({r['name']}) {r['text']}" for r in read) + "\n\n" + p["messages"][-1]["content"]
+                p["messages"][-1]["content"] = "Records:\n" + "\n".join(f"({r['name']}) {r['text']}" for r in read) + "\n\n" + p["messages"][-1]["content"] + rian_chat.notes(a["question"], [r["text"] for r in read])
                 reply(last=False, records=read)                               # the device checks every figure against them
-            found = Sorter(self.models[a["model"]]).flags(a["question"], a.get("lang"))   # what the writer means, hints too; closed until its trial has passed
+            found = Sorter(self.models[a["model"]], a["model"]).flags(a["question"], a.get("lang"))   # what the writer means, hints too, in the languages this model has passed
             if found:
                 return reply(last=True, ok=False, why="help" if "self_harm" in found else "harmful")
             for piece in self.models[a["model"]].ask(p):
@@ -275,7 +276,7 @@ class Host:
             grey = d.decompress(base64.b64decode(a["grey"], validate=True), w * h + 1)   # never more than the picture says it holds
             if len(grey) != w * h or not d.eof:
                 return reply(last=True, ok=False, why="broken")
-            r = rian_reader.read_photo(w, h, list(grey), lang)
+            r = rian_reader.read_photo(w, h, list(grey), lang, self.eye)
             reply(last=True, **r)
         except (OSError, ValueError, zlib.error):
             reply(last=True, ok=False, why="machine")

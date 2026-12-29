@@ -10,7 +10,7 @@ const RIR = RIAN.crux, RN = /[0-9](?:[0-9.,\u0027’\u00a0\u202f ]*[0-9])?/g;
 export interface RiFrac { n: bigint; d: bigint }
 export interface RiPassage { n: number; doc: string; text: string }
 export interface RiTry { key: string; sum?: string; unit?: string; quote?: string; say?: string }
-export interface RiAsk { ask: string; kind: "number" | "words"; tries: RiTry[]; outcome: string | null; why?: string | null; sides?: (string[] | null)[]; rest?: string[]; first?: RiTry[]; choose?: string[]; again?: boolean; apart?: boolean; step?: string; stepped?: boolean; chosen?: string; back?: boolean[] }
+export interface RiAsk { ask: string; kind: "number" | "words"; tries: RiTry[]; outcome: string | null; why?: string | null; sides?: (string[] | null)[]; rest?: string[]; first?: RiTry[]; choose?: string[]; again?: boolean; apart?: boolean; step?: string; stepped?: boolean; spell?: string; spelled?: number; chosen?: string; back?: boolean[] }
 export interface RiFact { name: string; value: string; passage: number }
 export interface RiJob { ok: true; state: string; question: string; decimal: string; passages: RiPassage[]; left_out: number[]; place: string; kept: boolean; read_to: number; calls: number; ms: number; facts: RiFact[]; asks: RiAsk[] | null; settled?: boolean }
 export interface RiKept { print: string; facts: RiFact[] }
@@ -180,7 +180,7 @@ export function riAskModel(job: RiJob): RiPrompt | null {
     const apart = [...u].filter((x) => !v.has(x)).concat([...v].filter((x) => !u.has(x))).sort((x, y) => { const p = riParse(x), q = riParse(y), d = p.n * q.d - q.n * p.d; return d < 0n ? -1 : d > 0n ? 1 : x < y ? -1 : 1; }).filter((x) => x !== "1" && x !== "100").map((x) => { const f = job.facts.find((y) => y.value === x); return f ? `${x} (${f.name})` : x; });
     const p = say("choose", a.choose.length + (a.again ? 2 : 0), { ask: a.ask, passages: riShow(riNear(job, a)), facts: job.facts.map((f, i) => `F${i + 1} = ${f.value} (${f.name})`).join("\n"), a: one.sum!, b: other.sum!, differ: apart.join("; ") || "nothing: they put the same figures together in another way" }); return { ...p, user: p.user + riMonthsNote(job, a), careful: a.choose.length > 0 };
   }
-  if (a.kind === "number") { const p = say("sum", a.tries.length, { ask: a.ask, passages: riShow(riNear(job, a)), facts: job.facts.flatMap((f, i) => (riOtherPrice(job, a, f) ? [] : [`F${i + 1} = ${f.value} (${f.name}, passage ${f.passage})`])).join("\n") || "(none)" }); const known = riAgreedPrices(a); return { ...p, user: p.user + (!two ? "" : known.length ? T.counts.replace("{{prices}}", known.join(" and ")) : T.two_prices) + riMonthsNote(job, a) + (a.step ? T.step.replaceAll("{{step}}", () => a.step!) : "") }; }
+  if (a.kind === "number") { const p = say("sum", a.tries.length, { ask: a.ask, passages: riShow(riNear(job, a)), facts: job.facts.flatMap((f, i) => (riOtherPrice(job, a, f) ? [] : [`F${i + 1} = ${f.value} (${f.name}, passage ${f.passage})`])).join("\n") || "(none)" }); const known = riAgreedPrices(a); return { ...p, user: p.user + (!two ? "" : known.length ? T.counts.replace("{{prices}}", known.join(" and ")) : T.two_prices) + riMonthsNote(job, a) + (a.step ? T.step.replaceAll("{{step}}", () => a.step!) : "") + (a.spell ? T.spell.replaceAll("{{loose}}", () => a.spell!) : "") }; }
   return say("words", a.tries.length, { ask: a.ask, passages: riShow(riNear(job, a)) });
 }
 export const riPlain = (v: RiFrac): string => { let k = 0n; while ((v.n * 10n ** k) % v.d) k++; const n = riAbs(v.n * 10n ** k / v.d), p = 10n ** k; return (v.n < 0n ? "-" : "") + (k ? `${n / p}.${String(n % p).padStart(Number(k), "0")}` : String(n)); };
@@ -219,16 +219,27 @@ function riBarePercent(job: RiJob, s: string): boolean {
   const names = [...s.matchAll(/F([0-9]+)/g)].map((m) => job.facts[Number(m[1]) - 1]?.name.toLowerCase() ?? "");
   return s.includes("*") && !/(?<![A-Z0-9.])100(?![0-9.])/.test(s) && names.some((n) => RIR.percent_words.some((w) => n.includes(w)));
 }
+/** Whether the number standing at a to b is a percent: "10%", "10 percent", and "%10" or "asilimia 10" as some languages write it. */
+function riPercentHere(t: string, a: number, b: number): boolean {
+  const after = t.slice(b).replace(/^[ \u00a0\u202f]+/, ""); if (RIR.percent_words.some((w) => after.startsWith(w))) return true;
+  const before = t.slice(0, a).replace(/[ \u00a0\u202f]+$/, ""), word = RIR.percent_first.find((w) => before.endsWith(w));
+  return !!word && !/[0-9][ \u00a0\u202f]*$/.test(before.slice(0, before.length - word.length));   // in "10% 20 bags" the sign belongs to the 10
+}
+/** The percents standing in a text, each once and in their order. */
+export function riPercentsIn(text: string, decimal = ".", most = 100): RiFrac[] {
+  const t = riDigits(text).toLowerCase(), out: RiFrac[] = [];
+  for (const m of t.matchAll(RN)) { const v = riPercentHere(t, m.index, m.index + m[0].length) ? riNumber(m[0], decimal) ?? riNumber(m[0], decimal === "." ? "," : ".") : null; if (v && v.n <= BigInt(most) * v.d && !out.some((x) => riSame(x, v))) out.push(v); }   // "2,5 %" is never anything but two and a half
+  return out;
+}
 /** What a percent standing in a text may be written as in a sum: 5 percent as 0.05, 1.05 and 0.95. */
 function riPercents(text: string, decimal: string): RiFrac[] {
-  const t = riDigits(text).toLowerCase();
-  return [...t.matchAll(RN)].flatMap((m) => { const v = riNumber(m[0], decimal); if (!v || v.n > 100n * v.d) return []; const after = t.slice(m.index + m[0].length).replace(/^[ \u00a0\u202f]+/, ""), d = v.d * 100n; return RIR.percent_words.some((w) => after.startsWith(w)) ? [riFrac(v.n, d), riFrac(d + v.n, d), riFrac(d - v.n, d)] : []; }).concat(RI_PARTS.flatMap(([n, re]) => (n !== 3 && re.test(riMarks(text.toLowerCase())) ? (n === 2 ? [riFrac(50n)] : [riFrac(25n), riFrac(75n), riFrac(1n, 4n), riFrac(3n, 4n), riFrac(5n, 4n)]) : [])));   // "a quarter more" may be written as 1.25 or 25%
+  return riPercentsIn(text, decimal).flatMap((v) => { const d = v.d * 100n; return [riFrac(v.n, d), riFrac(d + v.n, d), riFrac(d - v.n, d)]; }).concat(RI_PARTS.flatMap(([n, re]) => (n !== 3 && re.test(riMarks(text.toLowerCase())) ? (n === 2 ? [riFrac(50n)] : [riFrac(25n), riFrac(75n), riFrac(1n, 4n), riFrac(3n, 4n), riFrac(5n, 4n)]) : [])));   // "a quarter more" may be written as 1.25 or 25%
 }
 /** 900 minus 15 percent written as 900 - 15/100: a share taken from a price as if it were money. Cents beside euros (5 + 50/100) stay. */
 function riPercentOffAPrice(job: RiJob, s: string): boolean {
   const share = (n: number): boolean => {
     const f = job.facts[n - 1]; if (!f) return false; const t = riDigits(job.passages.find((p) => p.n === f.passage)!.text).toLowerCase();
-    const ends = [...t.matchAll(RN)].filter((m) => { const v = riNumber(m[0].replace(/[.,'’]+$/, ""), job.decimal); return v && riPlain(v) === f.value; }).map((m) => { const after = t.slice(m.index + m[0].length).replace(/^[ \u00a0\u202f]+/, ""); return RIR.percent_words.some((w) => after.startsWith(w)); });
+    const ends = [...t.matchAll(RN)].filter((m) => { const v = riNumber(m[0].replace(/[.,'’]+$/, ""), job.decimal); return v && riPlain(v) === f.value; }).map((m) => riPercentHere(t, m.index, m.index + m[0].length));
     return ends.length > 0 && ends.every(Boolean);
   };
   return [...s.replace(/\s/g, "").matchAll(/(?<!\/)F([0-9]+)[-+]\(?F([0-9]+)\/100(?![0-9.]|\)*\*)/g)].some((m) => share(Number(m[2])) && !share(Number(m[1])));
@@ -321,9 +332,15 @@ function riSameButRounded(a: RiAsk): void {
     if (found.length === 1 && !a.tries.some((u) => whole.includes(u.key) && u.key !== found[0])) { const u = a.tries.find((x) => x.key === found[0])!; t.key = u.key; t.sum = u.sum; }
   }
 }
+const riWorker = (job: RiJob) => (x: string): RiFrac | null => riWorkOut(x, Object.fromEntries(job.facts.map((f, i) => [`F${i + 1}`, riParse(f.value)])), [job.question, ...riNear(job, job.asks!.find((x) => x.outcome === null)!).map((p) => p.text)].flatMap((t) => [...riNumbersIn(t, job.decimal), ...riPercents(t, job.decimal), ...riClockSpans(t).map((s) => s[3])]).concat(RIR.counts.map((n) => riFrac(BigInt(n)))));
+/** The numbers of a sum that stand nowhere, because the model worked them out in its head ("880", or "172.8 + 7.5"). Empty when it is no sum at all. */
+function riLoose(job: RiJob, r: Record<string, unknown>): string[] {
+  const s = typeof r.sum === "string" ? riTidy(r.sum) : "", work = riWorker(job); if (s.replace(/up|down|F[0-9]+|[0-9.\s+*/()-]/g, "") || work(s)) return [];
+  return [...new Set(s.match(/(?<![F0-9.])[0-9]+(?:\.[0-9]+)?(?![0-9.])/g) ?? [])].filter((n) => !work(n));
+}
 function riTrySum(job: RiJob, r: Record<string, unknown>): RiTry {
   let s = typeof r.sum === "string" ? riTidy(r.sum) : ""; if (!s) return { key: typeof r.missing === "string" && r.missing.trim() ? "missing" : "bad" };
-  const work = (x: string): RiFrac | null => riWorkOut(x, Object.fromEntries(job.facts.map((f, i) => [`F${i + 1}`, riParse(f.value)])), [job.question, ...riNear(job, job.asks!.find((x) => x.outcome === null)!).map((p) => p.text)].flatMap((t) => [...riNumbersIn(t, job.decimal), ...riPercents(t, job.decimal), ...riClockSpans(t).map((s) => s[3])]).concat(RIR.counts.map((n) => riFrac(BigInt(n))))); if (work(s)) s = riWithMinutes(job, s); const v = riBarePercent(job, s) || riPercentOffAPrice(job, s) ? null : work(s);
+  const work = riWorker(job); if (work(s)) s = riWithMinutes(job, s); const v = riBarePercent(job, s) || riPercentOffAPrice(job, s) ? null : work(s);
   return v && v.n >= 0n ? { key: `${v.n}/${v.d}`, sum: s, unit: riUnit(job, r) } : { key: "bad" };
 }
 function riTryWords(job: RiJob, r: Record<string, unknown>): RiTry {
@@ -459,6 +476,7 @@ function riRest(job: RiJob, a: RiAsk): [string, string][] {
 }
 /** Whether a reply that keeps the agreed sum says something about every number that sum leaves out. */
 function riWeighed(job: RiJob, a: RiAsk, r: Record<string, unknown>): boolean {
+  if (!Array.isArray(r.changes) || r.changes.length) return false;   // it names one that counts and still keeps the sum, or does not say
   const why = r.why, text = why ? riMarks(JSON.stringify(why).toLowerCase()) : "", said = new Set([...riNumbersIn(text, job.decimal).map(riPlain), ...(typeof r.sum === "string" ? riUsed(job, [{ key: "", sum: r.sum }]) : [])]);
   return riRest(job, a).every(([v]) => said.has(v) || text.includes(riMarks(v.toLowerCase())) || /^[0-9]/.test(v) && riSaidInWords(riParse(v), text));
 }
@@ -515,7 +533,7 @@ export function riTake(job: RiJob, reply: string, ms = 0): RiJob {
     else if (want.kind === "back") { const said = String(r.right ?? "").trim().toUpperCase(), read = /^[^A-Z]*([ABCD])(?![A-Z])/.exec(said), fits = !!read && riTurned(job, a)["ABCD".indexOf(read[1]!)] === riTop(a); a.back!.push(fits); if (read || a.back!.length > 1) { a.outcome = fits ? "answered" : "unsure"; a.why = fits ? null : "tries_differ"; } }
     else if (want.kind === "rest") { let key = riRoundedLike(riBestTries(a), riOneSum(job, r)); if (key === riBestTries(a)[0]!.key && !riWeighed(job, a, r)) key = "bad";   // "nothing is missing" without a word about each number says nothing
       a.rest!.push(key); if (key === riBestTries(a)[0]!.key) { a.outcome = "answered"; a.why = null; } else if (key !== "bad" || a.rest!.length > 1) { a.outcome = "unsure"; a.why = "left_out"; } }
-    else { const t = a.kind === "number" ? riTrySum(job, r) : riTryWords(job, r); if (t.sum !== undefined) { const used = riUsed(job, [t]); if (!riAgreedPrices(a).every((x) => used.has(x))) { t.key = "side"; t.unit = ""; } } const step = riOnlyAStep(a, t); delete a.step; if (step) { a.step = t.sum!; a.stepped = true; } else { a.tries.push(t); riSameButRounded(a); riSettle(a); } riLookAgain(job, a); if ((a.outcome as string | null) === "unsure" && a.why === "tries_differ" && !job.kept && riTwoSums(a)) { a.outcome = null; a.why = null; a.choose = []; } }
+    else { const t = a.kind === "number" ? riTrySum(job, r) : riTryWords(job, r); if (t.sum !== undefined) { const used = riUsed(job, [t]); if (!riAgreedPrices(a).every((x) => used.has(x))) { t.key = "side"; t.unit = ""; } } const step = riOnlyAStep(a, t), loose = a.kind === "number" && t.key === "bad" && (a.spelled ?? 0) < RIR.spell_max ? riLoose(job, r) : []; delete a.step; delete a.spell; if (loose.length) { a.spell = loose.join(" and "); a.spelled = (a.spelled ?? 0) + 1; } else if (step) { a.step = t.sum!; a.stepped = true; } else { a.tries.push(t); riSameButRounded(a); riSettle(a); } riLookAgain(job, a); if ((a.outcome as string | null) === "unsure" && a.why === "tries_differ" && !job.kept && riTwoSums(a)) { a.outcome = null; a.why = null; a.choose = []; } }
     riPutBack(job, a); riRuleFirst(job, a); riWordsBack(job, a); riTwice(job, a);
     if (job.kept && a.kind === "number" && (a.outcome === "unsure" || a.outcome === "not_in_documents")) { job.kept = false; job.state = "reading"; job.read_to = 0; a.outcome = null; a.why = null; a.tries = []; delete a.rest; }
   }

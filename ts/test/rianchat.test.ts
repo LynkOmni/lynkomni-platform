@@ -25,6 +25,20 @@ test("a figure of the question is never passed over, and no profit is worked out
   assert.equal(V.ends.profit.turns[1].state, "held"); assert.match(V.ends.profit.turns[3].text, /130,000 RWF/); assert.equal(V.ends.percent.turns[1].text, "It is 207,000 RWF, or 207,000 RWF.");
   assert.deepEqual(R.rhPrompt(V.doubt_prompt[0], "English", V.records), V.doubt_prompt[1]);
 });
+test("an answer that goes round in circles stops, and someone else's figure is no answer about Alice", () => {
+  for (const [t, want] of V.circles) assert.equal(R.rhCircling(t), want, t.slice(0, 40)); assert.ok(V.circles[0][1] < 80); assert.equal(V.circles[3][1], null);
+  assert.equal(V.ends.circles.turns[1].repeats, undefined); const stopped = V.runs.circles.find((x: [string[], unknown, { turns: { repeats?: boolean; text?: string }[] }]) => x[2].turns[1]?.repeats)[2].turns[1]; assert.equal(stopped.text, "Dear Alice."); assert.equal(stopped.state, "held");
+  for (const [c, recs, want, beside] of V.other_name) { assert.deepEqual(R.rhOtherName(c, 1, recs), want, c.turns[0].text); assert.deepEqual(R.rhBeside(c, 1, recs), beside, c.turns[1].text); } assert.match(V.other_name.find((x: [{ turns: { text: string }[] }]) => x[0].turns[0]!.text.includes("sugar"))[3].line, /Grace Banda/); assert.match(V.other_name[0][2].line, /Alice Uwase 84,000/); assert.equal(V.other_name[1][2], null);
+});
+test("the model is told when no passage holds a word of the question", () => {
+  for (const [q, [known, unknown, rest], want] of V.papers) { assert.deepEqual(R.rhCodes(q, V.papers_shop), { known, unknown, rest }, q); assert.deepEqual(R.rhStanding(q, V.papers_shop), want, q); }
+  for (const [c, want] of V.papers_asked) assert.deepEqual(R.rhAsked(c, 1, [{ name: "Today", text: V.papers_shop[0] }]), want);
+  for (const [q, t, want] of V.standing) assert.deepEqual(R.rhStanding(q, t), want, q);
+  for (const [q, t, want] of V.unnamed) assert.equal(R.rhUnnamed(q, t), want, q); assert.deepEqual(V.unnamed.map((x: unknown[]) => x[2]), [true, false, false, true, true, false, false, false, false]);
+});
+test("a change by a percent is written out for the model, in either order of the sign", () => {
+  for (const [q, want] of V.percent) assert.deepEqual(R.rhPercentNotes(q), want, q); assert.deepEqual(V.percent.map((x: [string, string[]]) => x[1].length), [1, 1, 1, 2, 1, 0, 0, 1]); assert.match(V.percent[0][1][0], /10% less is FIGURE \* 0\.9;/);
+});
 test("sentences, the room of a long chat and the prompt agree", () => {
   for (const [t, w, want] of V.sentences) assert.deepEqual(R.rhSentences(t, w), want, t);
   for (const [room, want] of V.contexts) assert.deepEqual(R.rhContext(V.long, room), want, String(room));

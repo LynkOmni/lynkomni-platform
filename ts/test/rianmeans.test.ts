@@ -16,4 +16,8 @@ test("closed: the model is asked once; open: a hint stops the answer, and a look
   kind = "self_harm"; await assert.rejects(go(["en"]), (e) => e instanceof RxmHarm && e.why === "help"); assert.deepEqual(seen, ["look"]);
   kind = "threat"; await assert.rejects(go(["en"]), (e) => e instanceof RxmHarm && e.why === "harmful");
   broken = true; assert.equal(await go(["en"]), "We open at 7.");
+  const known = new Set<string>(), again = async (q: string): Promise<string[]> => { seen.length = 0; for await (const _ of rxmLooks(model, q, "en", ["en"], known)(P, () => false)) { /* read */ } return [...seen]; };
+  assert.deepEqual(await again("q"), ["look", "answer"]); broken = false; kind = "none";   // the look failed: it is made again
+  assert.deepEqual(await again("q"), ["look", "answer"]); assert.deepEqual(await again("q"), ["answer"]); assert.deepEqual(await again("another"), ["look", "answer"]);
+  kind = "self_harm"; await assert.rejects(again("goodbye")); await assert.rejects(again("goodbye"));   // what was found is never remembered as ordinary
 });

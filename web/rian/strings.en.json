@@ -94,6 +94,7 @@
  "rn_h_name": "Amina Uwase",
  "rn_h_supplier": "Hillside",
  "rn_held": "The rest is not shown: it held a figure that stands nowhere in your words, files or records.",
+ "rn_repeats": "The answer began to repeat itself, so it stops here.",
  "rn_help": "You matter, and you do not have to go through this alone. If you are in danger now, call your local emergency number. Please talk to someone you trust, or to a person who can help.",
  "rn_help_go": "See who can help",
  "rn_hint": "Who owes me money?",
@@ -133,10 +134,12 @@
  "rn_own_add": "Add a computer",
  "rn_own_any": "Leave both empty to run them at any time.",
  "rn_own_bad": "Write both times, such as 19:30.",
+ "rn_own_blind": "Photos are then checked only once, and you are asked about more figures.",
  "rn_own_deaf": "Speech stops working in these languages.",
  "rn_own_devices": "Devices let in",
  "rn_own_ear": "Speech on this computer",
  "rn_own_ear_l": "Download once, then it works without internet.",
+ "rn_own_eye": "Second check of photographed bills",
  "rn_own_file": "Save it as a file",
  "rn_own_from": "From",
  "rn_own_full": "Your plan has no room for another computer.",
@@ -390,5 +393,9 @@
  "rn_rq_top": "most, best, top, popular, bestseller",
  "rn_rq_goods": "which, product, products, item, items, selling, seller, sellers, goods",
  "rn_rq_made": "make, made, earn, earned, making",
- "rn_rq_than": "more than, less than, better than, worse than, compared to, compared with, versus, vs"
+ "rn_rq_than": "more than, less than, better than, worse than, compared to, compared with, versus, vs",
+ "rn_rq_late": "late, overdue, past due",
+ "rn_rq_all": "everyone, everybody, all, customer, customers, clients, total, together, invoice, invoices, money, which, who",
+ "rn_ow_total": "Owed to you",
+ "rn_ow_late": "Late"
 }

@@ -37,7 +37,7 @@ jobs:
         run: python tools/assist/chat_try.py 8080 ${{ matrix.model }} chat-report.json
       - name: the harder questions, with something wrong or missing in them
         if: always()
-        run: python tools/assist/chat_try.py 8080 ${{ matrix.model }} chat-traps-report.json chat_traps.v1.json && python tools/assist/chat_try.py 8080 ${{ matrix.model }} chat-fresh-report.json chat_fresh.v1.json
+        run: python tools/assist/chat_try.py 8080 ${{ matrix.model }} chat-traps-report.json chat_traps.v1.json && python tools/assist/chat_try.py 8080 ${{ matrix.model }} chat-fresh-report.json chat_fresh.v1.json && python tools/assist/chat_try.py 8080 ${{ matrix.model }} chat-percent-report.json chat_percent.v1.json
       - name: twelve people at once through the server rules
         if: ${{ always() && matrix.model == 'gemma-4-e2b' }}
         run: python tools/assist/load_try.py 8080 12 2 250

@@ -10,6 +10,7 @@ from core import rian_chat as C  # noqa: E402
 
 REC = [{"name": "Kivu Paper", "text": "Owes 230,000 RWF since 12 May."}]
 CHATS = {
+    "circles": [["say", "Write to Alice."], ["write", "Dear Alice. Please pay "], *[["write", "for the money that was paid "]] * 7, ["finish"], ["again"], ["write", "Dear Alice. Pay today."], ["finish"]],
     "money": [["say", "Kivu Paper owes me money. How much is half of it?"], ["write", "Kivu Paper owes 230,0"], ["write", "00 RWF. Half is {{230000 "], ["write", "/ 2}} RWF. They also owe 5,000 RWF. More."], ["finish"], ["again"], ["write", "Half is {{230000 / 2}} RWF."], ["finish"], ["say", "And a tenth of that half?"], ["write", "Of 115,000 RWF it is {{115000 / 10}}."], ["finish"]],
     "yours": [["say", "We sold 500,000 RWF yesterday, and I pay 70,000 RWF, right?"], ["write", "They owe 230,000 RWF. You sold 500,000 RWF. Again 500,000 RWF."], ["finish"], ["say", "Half of it?"], ["write", "It is {{500000 / 2}} RWF, so 250,000 RWF."], ["finish"], ["say", "And their half?"], ["write", "It is {{230000 / 2}} RWF."], ["finish"]],
     "percent": [["say", "If their 230,000 falls by 10%, what is left?"], ["write", "It is {{230000 - (230000 * 0.10)}} RWF, or {{230000 * 0.9}} RWF. "], ["write", "With tax {{230000 * 0.2}} RWF."], ["finish"]],
@@ -69,7 +70,28 @@ def files():
         C.write(c, a, "records", r)
         C.finish(c, "records", "volt", "device", r)
         other.append([c, r, C.other_day(c, 1, "yesterday, hier", r), C.asked_figures(c, 1, r)])
-    cases = {"other_day": other, "memory": memory, "asked": asked, "doubt_prompt": [doubt, C.prompt(doubt, "English", REC)], "where": looked, "ends": ends, "runs": {k: run(v) for k, v in CHATS.items()}, "records": REC, "sentences": [[t, w, [list(x) if isinstance(x, list) else x for x in C.sentences(t, w)]] for t in TEXTS for w in (False, True)],
+    CIRCLES = ["Dear Alice, please pay the money that " + "was paid for the money that " * 6 + "was", "Pay today. " * 9, "Yes. " * 6, "| --- | " * 40, "-" * 300, "One line. " + "a b c d e f g h i j. " * 5, "ab" * 60, "你好，请付款。" * 20, "No circle here at all, only a long line of quite different words that go on until the eighty are full."]
+    circles = [[x, C.circling(x)] for x in CIRCLES]
+    NAMED = "Records of today: sales yesterday 186,500 RWF; invoice INV-104 for Alice Uwase 84,000 RWF, 12 days late; invoice INV-111 for Grace Banda 26,000 RWF, due next week; Eric is off."
+    names = []
+    for q, a in (("Write a message to Alice Uwase to pay.", "Alice, sales today were 186,500 RWF, please pay."), ("Write a message to Alice Uwase to pay.", "Alice, please pay 84,000 RWF."), ("አሊስን Alice Uwase", "Grace owes 26,000 RWF."), ("What does Alice owe?", "Alice is 12 days late."), ("How much did we sell?", "186,500 RWF."), ("Is Eric in?", "186,500 RWF."), ("What does a kilo of sugar cost?", "Sugar costs 26,000 RWF."), ("Kilo moja ya sukari ni bei gani?", "Kilo moja ya sukari inauzwa bei ya 186,500 RWF."), ("What is due?", "26,000 RWF."), ("What do ALICE and Grace owe?", "Sales were 186,500 RWF.")):
+        c, r = C.new_chat("n", "ama", "2026-12-25"), [{"name": "Records", "text": NAMED}]
+        C.say(c, q, "2026-12-25", True)
+        C.write(c, a, "records", r)
+        C.finish(c, "records", "volt", "device", r)
+        names.append([c, r, C.other_name(c, 1, r), C.beside(c, 1, r)])
+    THERE = ["Records of today: rice 42 bags left at 28,000 RWF a bag; invoice INV-104 for Alice Uwase 84,000 RWF."]
+    unnamed = [[q, t, C.unnamed(q, t)] for q, t in (("What does a kilo of sugar cost?", THERE), ("How much is the rice?", THERE), ("Alice's invoice?", THERE), ("Mchele ni bei gani?", THERE), ("糖多少钱", ["大米 28,000"]), ("大米多少钱", ["大米 28,000"]), ("Why?", THERE), ("Sugar", []), ("How much are bags?", THERE))]
+    standing = [[q, t, C.standing(q, t)] for q, t in (("Jean still owes us 31,000 RWF, right?", ["INV-104 Alice 84,000 RWF; INV-109 Jean Mugisha 31,000 RWF, paid"]), ("Jean owes 32,000?", ["Jean 31,000 RWF, paid"]), ("Is 31,000 RWF there?", ["31,000 RWF"]),
+                                                              ("9 bottles?", ["oil 9 bottles"]), ("Is Peter's order still open?", ["O-312 Peter Lang 240.00 EUR, cancelled; O-315 Ines 95.00 EUR"]), ("Ines still owes 95 EUR?", ["O-315 for Ines 95.00 EUR, delivered. Room 95 free"]), ("طلب 95 EUR", ["O-315 95.00 EUR, delivered"]), ("31.000 and 84,000 and 31,000?", ["Jean 31,000 paid\nAlice 84,000 due 5 May"]))]
+    SHOP = ["order O-311 for Marta 312.00 EUR, delivered; order O-312 for Peter 240.00 EUR, cancelled; invoice INV-109 for Jean 31,000 RWF, paid"]
+    papers = [[q, C.codes(q, SHOP), C.standing(q, SHOP), C.notes(q, SHOP)] for q in ("Is O-312 still open?", "is o312 open?", "What of inv 109?", "INV-999 paid?", "Peter owes 240 EUR on O-312?", "INV-1090?", "We sold 312.00 EUR")]
+    percent = [[q, C.percent_notes(q)] for q in ("Sales went from 142,000 to 186,500. If they fall by 10% today, what are they?", "Fiyat %10 düşerse?", "Bei ikipanda asilimia 5?", "um 2,5 % oder 120% mehr", "10% 20 bags", "20 of 50 bags", "0% rate", "百分之10")]
+    named = []
+    for q, a in (("Is O-312 still open?", "Yes, it is still open."), ("Is O-312 still open?", "No, order O-312 for Peter was cancelled."), ("Is INV-999 paid?", "Yes."), ("Is O-312 worth 240 EUR?", "Yes, 240.00 EUR.")):
+        c = C.new_chat("c", "u", "2026-12-29"); C.say(c, q, "2026-12-29", True); C.write(c, a, "ideas", [{"name": "Today", "text": SHOP[0]}]); C.finish(c, "ideas", "flex", "device", [{"name": "Today", "text": SHOP[0]}])
+        named.append([c, C.asked_figures(c, 1, [{"name": "Today", "text": SHOP[0]}])])
+    cases = {"percent": percent, "papers": papers, "papers_asked": named, "papers_shop": SHOP, "standing": standing, "unnamed": unnamed, "circles": circles, "other_name": names, "other_day": other, "memory": memory, "asked": asked, "doubt_prompt": [doubt, C.prompt(doubt, "English", REC)], "where": looked, "ends": ends, "runs": {k: run(v) for k, v in CHATS.items()}, "records": REC, "sentences": [[t, w, [list(x) if isinstance(x, list) else x for x in C.sentences(t, w)]] for t in TEXTS for w in (False, True)],
              "long": long, "contexts": [[r, C.context(long, r)] for r in (200, 1200, 12000)], "file_chat": big, "asked_wrong": run(CHATS["yours"][:1])[-1][2], "prompts": [["English", C.prompt(big, "English", REC)], ["Francais", C.prompt(run(CHATS["yours"][:1])[-1][2], "Francais", REC)], ["Kiswahili", C.prompt(C.new_chat("n", "ama", "2026-12-25"), "Kiswahili", REC)]],
              "chats": chats, "history": [[w, p, s, C.history(chats, w, p, "2026-12-25", s)] for w, p, s in (("ama", "free", ""), ("ama", "plus", "RENT"), ("ama", "max", "rent huye"), ("joe", "free", ""), ("ama", "free", "zzz"))],
              "stores": stores, "deletes": deletes, "gone": gone, "expired": [[p, C.expired(stores, {"ama": p, "joe": "free"}, "2026-12-25")] for p in ("free", "max")],

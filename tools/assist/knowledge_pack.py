@@ -126,7 +126,7 @@ def lookup(pack, query):
     """The answers for a question, found by LynkRian Zap (core/rian_zap.py): the one that surely fits, a few to choose from, or none
     rather than a wrong one."""
     by = {e["id"]: e for e in pack["entries"]}
-    found = Z.match(Z.index([{"id": e["id"], "qs": [e["q"]] + e.get("also", []), "a": e["a"], "source": e["source"]} for e in pack["entries"]]), query)
+    found = Z.match(Z.index([{"id": e["id"], "qs": [e["q"]] + e.get("also", []), "a": e["a"], "source": e["source"]} for e in pack["entries"]], True), query)
     return [by[i] for i in found["ids"]]
 
 

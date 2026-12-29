@@ -1,5 +1,6 @@
 """Which LynkRian model answers, what it counts and what may be shown."""
 import os, subprocess, sys, unittest
+from fractions import Fraction
 
 from core import rian_choice as C
 from tools.rian_choice_vectors import ASK, NOW, SOURCES
@@ -52,6 +53,18 @@ class Choice(unittest.TestCase):
         self.assertEqual(C.check("Kivu Paper owes 235,000 RWF.", SOURCES, "money")["show"], None)
         self.assertEqual(C.check("They owe 230,000 RWF: {{230000 / 2}} now.", SOURCES, "money")["show"], "They owe 230,000 RWF: 115,000 now.")
         self.assertEqual(C.check("Try {{2 +}}", SOURCES, "ideas")["state"], "held")
+
+    def test_a_right_sum_without_its_braces_is_found_and_a_wrong_one_is_not(self):
+        shop = [{"name": "you", "text": "What do 3 bottles cost?"}, {"name": "Today", "text": "Sales yesterday 186,500 RWF, the day before 142,000 RWF. Oil 12,500 RWF."}]
+        r = C.check("It is 44,500 RWF more.", shop, "records")
+        self.assertEqual(("checked", [["186500 - 142000", "44500"]]), (r["state"], r["sums"]))
+        self.assertTrue(C.check("They pay 37,500 RWF.", shop, "records")["yours"])                                      # the 3 is only the person's
+        for wrong in ("It is 45,500 RWF more.", "They pay 25,000 RWF.", "They pay 50,000 RWF."):
+            self.assertEqual("held", C.check(wrong, shop, "records")["state"], wrong)
+        self.assertEqual("held", C.check("It is 44,500 RWF more.", shop[1:], "records")["state"])                       # a summary of papers never works out by itself
+        many = [{"name": "you", "text": "How much?"}, {"name": "Today", "text": " ".join(str(n * 1000 + 137 * n % 911) for n in range(1, 24))}]
+        self.assertEqual("held", C.check("It is 7,777 RWF.", many, "records")["state"])
+        self.assertIsNone(C.found_sum(Fraction(3000), [Fraction(1000), Fraction(2000)], [Fraction(3)]))                 # two sums could give it, and too few digits
 
     def test_the_approved_limits(self):
         self.assertEqual([(p["volt_day"], p["crux_month"], p["pages"], p["own_computers"], p["history_days"]) for p in C.P.values()], [(3, 0, 5, 0, 30), (20, 0, 50, 1, 365), (100, 0, 200, 3, 1825), (250, 30, 500, None, None)])

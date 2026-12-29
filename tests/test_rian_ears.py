@@ -42,6 +42,11 @@ class RianEars(unittest.TestCase):
             self.assertEqual(b"a" * 1050, f.read())
         self.assertEqual("role", e.remove("cashier", MAIN)["why"]); self.assertTrue(e.remove("owner", MAIN)["ok"]); self.assertEqual(({}, "none"), (e.files(), e.rows()[0]["state"])); self.assertEqual("unknown", e.remove("owner", "../ears")["why"])
 
+    def test_the_second_reader_of_bills_travels_the_same_way(self):
+        self.add(self.archive(["model.gguf", "mmproj.gguf"]), E.EYE); e = self.ears(); self.assertEqual([(E.EYE, [])], [(r["model"], r["languages"]) for r in e.rows()]); self.assertIsNone(e.eye())
+        self.assertTrue(e.fetch("owner", E.EYE, [self.parts.get])["ok"]); path, step = e.eye(); self.assertTrue(os.path.isfile(path)); self.assertEqual({}, e.files())                        # it hears nothing
+        self.assertEqual({"model.gguf", "mmproj.gguf"}, set(os.listdir(os.path.join(self.box, "ears", E.EYE, f"open-{step}")))); self.assertTrue(e.remove("owner", E.EYE)["ok"]); self.assertIsNone(e.eye())
+
     def test_no_room_a_stop_and_going_on(self):
         self.add(bytes(range(256)) * 4); e = self.ears(); self.free = P.PACKAGE["room_left"] + 1000
         self.assertEqual("no_room", e.fetch("owner", MAIN, [self.parts.get])["why"]); self.free += 100

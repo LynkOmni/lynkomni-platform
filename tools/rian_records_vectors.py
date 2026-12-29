@@ -39,6 +39,10 @@ THAN = {"en": ["Did we sell more than last month?", "costs this week compared to
         "fr": ["Avons-nous vendu plus que le mois dernier ?"], "de": ["Haben wir mehr als letzte Woche verkauft?"], "es": ["¿Vendimos más que el mes pasado?"], "sw": ["Je, tuliuza zaidi ya wiki iliyopita?"], "zh-Hans": ["销售额比上个月多吗？"]}
 
 
+OWED = {"en": ["How much does everyone owe us together?", "Which invoices are late?", "What do customers owe us in total?", "late invoices", "overdue invoices", "How much do we owe in total?", "What does Contoso owe?", "late", "Which orders are late?", "What do all customers owe since May?"],
+        "fr": ["Combien tous les clients nous doivent-ils ?", "Quelles factures sont en retard ?"], "de": ["Welche Rechnungen sind überfällig?"], "es": ["¿Qué facturas están vencidas?"], "sw": ["Ni ankara zipi zimechelewa?"], "zh-Hans": ["哪些发票逾期？"], "ru": ["Какие счета просрочены?"], "ar": ["ما الفواتير المتأخرة؟"]}
+
+
 def words(lang):
     w = PV.words(lang)
     return {k: w[k] for k in w if k.startswith(("rn_rq_", "rn_rx_"))}
@@ -51,7 +55,7 @@ def files():
         w = words(lang)
         qs = [q for q, _ in asked] + [w[f"rn_rx_{k}"].replace("{name}", n) for k, (n, _) in OF.items()]
         cases.append({"lang": lang, "asked": [[q, R.find(q, w, RECORDS)] for q in qs]})
-    return {"contract/vectors/rian-records.v1.json": json.dumps({"gain": [[l, q, R.gain_asked(q, words(l), "2026-12-26")] for l, qs in GAIN.items() for q in qs], "than": [[l, q, R.than_asked(q, words(l), "2026-12-26")] for l, qs in THAN.items() for q in qs], "top": [[l, q, R.top_asked(q, words(l), "2026-12-26")] for l, qs in TOP.items() for q in qs], "sold": [[l, q, R.sold_asked(q, words(l), "2026-12-26", [[i, n] for k, i, n in RECORDS if k == "item"])] for l, qs in SOLD.items() for q in qs], "days": [[l, q, R.day_asked(q, words(l), "2026-12-26")] for l, qs in DAYS.items() for q in qs], "waits": WAITS, "asked_waits": [[q, R.find(q, words("en"), WAITS)] for q, _ in ASKED_WAITS], "records": RECORDS, "cases": cases}, ensure_ascii=False, separators=(",", ":")) + "\n"}
+    return {"contract/vectors/rian-records.v1.json": json.dumps({"owed": [[l, q, R.owed_asked(q, words(l))] for l, qs in OWED.items() for q in qs], "gain": [[l, q, R.gain_asked(q, words(l), "2026-12-26")] for l, qs in GAIN.items() for q in qs], "than": [[l, q, R.than_asked(q, words(l), "2026-12-26")] for l, qs in THAN.items() for q in qs], "top": [[l, q, R.top_asked(q, words(l), "2026-12-26")] for l, qs in TOP.items() for q in qs], "sold": [[l, q, R.sold_asked(q, words(l), "2026-12-26", [[i, n] for k, i, n in RECORDS if k == "item"])] for l, qs in SOLD.items() for q in qs], "days": [[l, q, R.day_asked(q, words(l), "2026-12-26")] for l, qs in DAYS.items() for q in qs], "waits": WAITS, "asked_waits": [[q, R.find(q, words("en"), WAITS)] for q, _ in ASKED_WAITS], "records": RECORDS, "cases": cases}, ensure_ascii=False, separators=(",", ":")) + "\n"}
 
 
 if __name__ == "__main__":

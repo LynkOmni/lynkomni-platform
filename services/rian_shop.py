@@ -10,6 +10,8 @@ from cryptography.hazmat.primitives.asymmetric.x25519 import X25519PrivateKey
 from identity.offline import DeviceKey
 from services import rian_host, sealing
 from services.rian_chat_runner import ChatModel
+from services.rian_ears import EYE
+from services.rian_eye import Eye
 from services.rian_line import Line
 from services.rian_package import Shelf
 from services.rian_program import Program
@@ -52,6 +54,7 @@ class ShopComputer:
         os.makedirs(folder, exist_ok=True)
         self.folder, self.clock, self.minute, self.facts, self.make, self.wifi = folder, clock, minute, facts, make, None
         self.shelves = {m: Shelf(os.path.join(folder, m), public) for m in (*CHAT, CAREFUL)}
+        self.eye = Eye(os.path.join(ears.folder, EYE), ears.eye, facts, make) if ears else None   # chosen and fetched where the speech is
         self.programs = {}
         db = rian_host.connect(os.path.join(folder, "shop.db"))
         self.line = Line(db)
@@ -59,6 +62,7 @@ class ShopComputer:
         sign, seal = (keys or FileKeys(folder)).load()
         h.key, h.priv = _Kept(sign), seal
         h.pub = X25519PrivateKey.from_private_bytes(seal).public_key().public_bytes(serialization.Encoding.Raw, serialization.PublicFormat.Raw)
+        h.eye = self.eye.read if self.eye else None
         self.line.accept("owner", ITSELF)
         kept = self._kept()
         if kept["on"]:
@@ -129,6 +133,8 @@ class ShopComputer:
             if m in CHAT:
                 p.watch()
         self._offer()
+        if self.eye:
+            self.eye.tick()
         return self._crux()
 
     def _crux(self):
@@ -150,4 +156,6 @@ class ShopComputer:
             self.wifi = None
         for p in self.programs.values():
             p.stop()
+        if self.eye:
+            self.eye.stop()
         self.host.models = {}

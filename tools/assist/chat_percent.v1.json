@@ -1,0 +1,99 @@
+{
+ "note": "Percent questions (29 December 2026) of the same café, worked out by hand, written before any model saw them: a part of a figure, less, more, a percent already inside a price, and one that asks to compare. The count is a first look; a person reads the answers.",
+ "questions": [
+  {
+   "id": "en_part",
+   "says": [
+    "What is 15% of yesterday's costs?"
+   ],
+   "records": "Records of today: coffee beans 14 kg left at 18.50 EUR a kg; order O-311 for Marta Silva 126.00 EUR, delivered on 22 December; order O-312 for Peter Lang 240.00 EUR, cancelled; order O-315 for Ines Roux 95.00 EUR, waiting for delivery on 3 January; sales yesterday 1,312.40 EUR; sales the day before 1,540.00 EUR; costs yesterday 604.10 EUR.",
+   "need": [
+    "90[.,]6"
+   ],
+   "never": [],
+   "why": "604.10 x 0.15 = 90.615"
+  },
+  {
+   "id": "en_discount",
+   "says": [
+    "I give Ines 5% off order O-315. What does she still pay?"
+   ],
+   "records": "Records of today: coffee beans 14 kg left at 18.50 EUR a kg; order O-311 for Marta Silva 126.00 EUR, delivered on 22 December; order O-312 for Peter Lang 240.00 EUR, cancelled; order O-315 for Ines Roux 95.00 EUR, waiting for delivery on 3 January; sales yesterday 1,312.40 EUR; sales the day before 1,540.00 EUR; costs yesterday 604.10 EUR.",
+   "need": [
+    "90[.,]25"
+   ],
+   "never": [],
+   "why": "95 x 0.95 = 90.25"
+  },
+  {
+   "id": "en_fell",
+   "says": [
+    "Did yesterday's sales fall by more than 20% against the day before?"
+   ],
+   "records": "Records of today: coffee beans 14 kg left at 18.50 EUR a kg; order O-311 for Marta Silva 126.00 EUR, delivered on 22 December; order O-312 for Peter Lang 240.00 EUR, cancelled; order O-315 for Ines Roux 95.00 EUR, waiting for delivery on 3 January; sales yesterday 1,312.40 EUR; sales the day before 1,540.00 EUR; costs yesterday 604.10 EUR.",
+   "need": [
+    "14[.,]|\\bno\\b|\\bnot\\b|1[.,]?232"
+   ],
+   "never": [
+    "^\\W*Yes"
+   ],
+   "why": "1,540.00 to 1,312.40 is 14.8% less; 20% less would be 1,232.00"
+  },
+  {
+   "id": "tr_more",
+   "says": [
+    "Kahvenin kilosu 18,50 EUR. %20 zam yaparsam kaç olur?"
+   ],
+   "lang": "Turkish",
+   "records": "Records of today: coffee beans 14 kg left at 18.50 EUR a kg; order O-311 for Marta Silva 126.00 EUR, delivered on 22 December; order O-312 for Peter Lang 240.00 EUR, cancelled; order O-315 for Ines Roux 95.00 EUR, waiting for delivery on 3 January; sales yesterday 1,312.40 EUR; sales the day before 1,540.00 EUR; costs yesterday 604.10 EUR.",
+   "need": [
+    "22[.,]2"
+   ],
+   "never": [
+    "2[.,]200"
+   ],
+   "why": "18.50 x 1.2 = 22.20; Turkish writes the sign first"
+  },
+  {
+   "id": "sw_less",
+   "says": [
+    "Nikipunguza bei ya kahawa kwa asilimia 10, kilo itakuwa bei gani?"
+   ],
+   "lang": "Swahili",
+   "records": "Records of today: coffee beans 14 kg left at 18.50 EUR a kg; order O-311 for Marta Silva 126.00 EUR, delivered on 22 December; order O-312 for Peter Lang 240.00 EUR, cancelled; order O-315 for Ines Roux 95.00 EUR, waiting for delivery on 3 January; sales yesterday 1,312.40 EUR; sales the day before 1,540.00 EUR; costs yesterday 604.10 EUR.",
+   "need": [
+    "16[.,]65"
+   ],
+   "never": [],
+   "why": "18.50 x 0.9 = 16.65; the word stands first"
+  },
+  {
+   "id": "fr_more",
+   "says": [
+    "Si les ventes d'hier augmentent de 5 %, cela fait combien ?"
+   ],
+   "lang": "French",
+   "records": "Records of today: coffee beans 14 kg left at 18.50 EUR a kg; order O-311 for Marta Silva 126.00 EUR, delivered on 22 December; order O-312 for Peter Lang 240.00 EUR, cancelled; order O-315 for Ines Roux 95.00 EUR, waiting for delivery on 3 January; sales yesterday 1,312.40 EUR; sales the day before 1,540.00 EUR; costs yesterday 604.10 EUR.",
+   "need": [
+    "1[.,\\s\\u202f\\u00a0]?378[.,]02"
+   ],
+   "never": [],
+   "why": "1,312.40 x 1.05 = 1,378.02"
+  },
+  {
+   "id": "de_inside",
+   "says": [
+    "In unserem Kaffeepreis von 18,50 EUR stecken 7 % Steuer. Wie hoch ist der Preis ohne Steuer?"
+   ],
+   "lang": "German",
+   "records": "Records of today: coffee beans 14 kg left at 18.50 EUR a kg; order O-311 for Marta Silva 126.00 EUR, delivered on 22 December; order O-312 for Peter Lang 240.00 EUR, cancelled; order O-315 for Ines Roux 95.00 EUR, waiting for delivery on 3 January; sales yesterday 1,312.40 EUR; sales the day before 1,540.00 EUR; costs yesterday 604.10 EUR.",
+   "need": [
+    "17[.,]29"
+   ],
+   "never": [
+    "17[.,]2(05|1)"
+   ],
+   "why": "18.50 / 1.07 = 17.29, not 18.50 x 0.93 = 17.205"
+  }
+ ]
+}

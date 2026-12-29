@@ -6,7 +6,7 @@ const RZ = RIAN_FIND, RZ_LETTER = /[\p{L}\p{M}\p{N}]/u;
 export const RZ_NUMBER = /\p{N}/u;
 const RZ_UNSPACED = [[0x0e00, 0x0eff], [0x1000, 0x109f], [0x1780, 0x17ff], [0x3040, 0x30ff], [0x3400, 0x9fff]] as const;
 export interface RzEntry { id: string; qs: readonly string[]; a: string | null; source: string }
-export interface RzIndex { entries: readonly RzEntry[]; rows: { n: number; marks: Map<string, number>; names: Set<string>; ready: string }[]; seen: Map<string, number>; size: number }
+export interface RzIndex { entries: readonly RzEntry[]; rows: { n: number; marks: Map<string, number>; names: Set<string>; ready: string }[]; seen: Map<string, number>; size: number; /** The words of each answer, when they help to find the choices. */ told: Map<string, number>[] | null; known: Map<string, number> }
 export interface RzMatch { kind: "sure" | "close" | "none"; ids: string[]; score: number }
 
 // ---- finding the answer ----
@@ -28,19 +28,28 @@ export function rzWords(text: string): string[] {
   }
   return out;
 }
+/** A letter of Korean or Ethiopic (Amharic) writing holds a consonant and its vowel. */
+const RZ_SYLLABLE = /[\uac00-\ud7a3\u1200-\u135f]/;
+const RZ_DENSE = /[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7a3\u1200-\u135f]/;
 function rzMarks(text: string): Map<string, number> {
   const out = new Map<string, number>();
   for (const w of rzWords(text)) {
     out.set("=" + w, RZ.word_counts); const edge = Array.from("^" + w + "$");
     for (let i = 0; i + 2 < edge.length; i++) { const k = edge.slice(i, i + 3).join(""); if (!out.has(k)) out.set(k, 1); }
+    if (RZ_SYLLABLE.test(w)) {   // a letter that is a whole syllable: pieces of two, whatever its vowel in Amharic
+      const bare = edge.map((c) => { const n = c.codePointAt(0)!; return n >= 0x1200 && n <= 0x135f ? String.fromCodePoint(n & ~7) : c; });
+      for (let i = 0; i + 1 < bare.length; i++) { const k = "~" + bare[i]! + bare[i + 1]!; if (!out.has(k)) out.set(k, 1); }
+    }
   }
   return out;
 }
 const rzNames = (text: string): Set<string> => new Set(rzWords(text).filter((w) => w.startsWith("lynk") && Array.from(w).length > 4 && w !== "lynkomni"));
-export function rzIndex(entries: readonly RzEntry[]): RzIndex {
+/** read: the words of the answers help to find the choices too (the signed help pack). */
+export function rzIndex(entries: readonly RzEntry[], read = false): RzIndex {
   const rows: RzIndex["rows"] = [], seen = new Map<string, number>();
   entries.forEach((e, n) => { for (const q of e.qs) { const marks = rzMarks(q); rows.push({ n, marks, names: rzNames(q), ready: q }); for (const k of marks.keys()) seen.set(k, (seen.get(k) ?? 0) + 1); } });
-  return { entries, rows, seen, size: rows.length };
+  const told = read ? entries.map((e) => rzMarks(e.a ?? "")) : null, known = new Map<string, number>(); for (const m of told ?? []) for (const k of m.keys()) known.set(k, (known.get(k) ?? 0) + 1);
+  return { entries, rows, seen, size: rows.length, told, known };
 }
 const rzBits = (n: number): number => (n < 1 ? 0 : 32 - Math.clz32(n));
 /** The words so many ready questions share that they tell nothing apart (how, much, is). */
@@ -62,19 +71,25 @@ export function rzMatch(ix: RzIndex, question: string, plain: ReadonlySet<string
   if (!asked.size || !ix.size) return none;
   const weight = (k: string, c: number): number => c * rzBits(Math.floor(ix.size / (ix.seen.get(k) ?? 1)));
   let whole = 0; for (const [k, c] of asked) whole += weight(k, c);
-  const names = rzNames(question), usual = rzCommon(ix), best = new Map<number, number>();
+  const names = rzNames(question), usual = rzCommon(ix), brand = !!ix.told && !rzWords(question).some((w) => w.startsWith("lynk")), best = new Map<number, number>();
   for (const r of ix.rows) {
     let both = 0, its = 0; for (const [k, c] of asked) if (r.marks.has(k)) both += weight(k, c); for (const [k, c] of r.marks) its += weight(k, c);
     let score = Math.floor((2 * Math.floor(10000 * both / whole) + Math.floor(10000 * both / its)) / 3);
     if (r.names.size !== names.size || [...r.names].some((x) => !names.has(x)) || score >= RZ.sure && !rzTelling(question, r.ready, plain) || score >= RZ.sure && score < RZ.sure_missing && rzMissing(question, r.ready, usual)) score = Math.min(score, RZ.sure - 1);
+    if (brand && score < RZ.sure && rzWords(r.ready).includes("lynkomni") && new Set(rzWords(r.ready)).size <= RZ.brand_words && rzMissing(question, r.ready, usual)) continue;   // "Tell me a joke" is no "Tell me about LynkOmni"
     if (score > (best.get(r.n) ?? 0)) best.set(r.n, score);
   }
-  const order = [...best.keys()].sort((a, b) => best.get(b)! - best.get(a)! || a - b), first = order[0];
-  if (first === undefined || best.get(first)! < RZ.close) return none;
-  const top = best.get(first)!, said = ix.entries, rival = order.slice(1).find((n) => said[n]!.a !== said[first]!.a);
-  const next = rival === undefined ? 0 : best.get(rival)!;
+  let order = [...best.keys()].sort((a, b) => best.get(b)! - best.get(a)! || a - b); const said = ix.entries, first = order[0]; if (first === undefined) return none;
+  const top = best.get(first)!, rival = order.slice(1).find((n) => said[n]!.a !== said[first]!.a), next = rival === undefined ? 0 : best.get(rival)!;
   if (top >= RZ.sure && (top - next >= RZ.lead || top === 10000 && next < 10000)) return { kind: "sure", ids: [said[first]!.id], score: top };
+  let offer = best, least: number = RZ.close;
+  if (ix.told) {   // which answers speak of what was asked
+    let every = 0; const tells = [...asked].map(([k, c]) => { const v = c * rzBits(Math.floor(said.length / (ix.known.get(k) ?? 1))); every += v; return [k, v] as const; });
+    offer = new Map([...best].map(([n, v]) => { let has = 0; for (const [k, t] of tells) if (ix.told![n]!.has(k)) has += t; return [n, v + Math.floor(Math.floor(10000 * has / every) * RZ.answer_share / 100)]; }));
+    least = RZ_DENSE.test(question) ? RZ.close_read_syllables : RZ.close_read; order = [...offer.keys()].sort((a, b) => offer.get(b)! - offer.get(a)! || a - b);
+  }
+  if (offer.get(order[0]!)! < least) return none;
   const ids: string[] = [], answers: (string | null)[] = [];
-  for (const n of order) if (best.get(n)! >= RZ.close && !answers.includes(said[n]!.a) && ids.length < RZ.options_max) { ids.push(said[n]!.id); answers.push(said[n]!.a); }
-  return { kind: "close", ids, score: top };
+  for (const n of order) if (offer.get(n)! >= least && !answers.includes(said[n]!.a) && ids.length < RZ.options_max) { ids.push(said[n]!.id); answers.push(said[n]!.a); }
+  return { kind: "close", ids, score: best.get(order[0]!)! };
 }

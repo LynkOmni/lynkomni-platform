@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { rqDay, rqSold, rqGain, rqThan, rqTop, rqFind, rqTell, rqWaits } from "../src/rianrecords.js";
+import { rqDay, rqSold, rqGain, rqOwed, rqThan, rqTop, rqFind, rqTell, rqWaits } from "../src/rianrecords.js";
 import type { RqRecord } from "../src/rianrecords.js";
 
 const root = new URL("../../../", import.meta.url), read = (p: string): any => JSON.parse(readFileSync(new URL(p, root), "utf8"));
@@ -13,6 +13,7 @@ test("both languages of the finder agree on every shared case", () => {
   const v = read("contract/vectors/rian-records.v1.json"); let n = 0;
   for (const c of v.cases) for (const [q, want] of c.asked) { assert.deepEqual(rqFind(q, words(c.lang), v.records as RqRecord[]), want, `${c.lang}: ${q}`); n++; }
   for (const [q, want] of v.asked_waits) assert.deepEqual(rqFind(q, words("en"), v.waits as RqRecord[]), want, q);
+  for (const [l, q, want] of v.owed) assert.equal(rqOwed(q, words(l)), want, q);
   for (const [l, q, want] of v.gain) assert.deepEqual(rqGain(q, words(l), "2026-12-26"), want, q);
   for (const [l, q, want] of v.than) assert.deepEqual(rqThan(q, words(l), "2026-12-26"), want, q);
   for (const [l, q, want] of v.top) assert.deepEqual(rqTop(q, words(l), "2026-12-26"), want, q);

@@ -88,6 +88,13 @@ function rqAsked(question: string, t: T, today: string): { what: "sales" | "cost
 }
 /** The same, only when nothing else is said. */
 export function rqDay(question: string, t: T, today: string): { what: "sales" | "costs"; from: string; to: string } | null { const r = rqAsked(question, t, today); return r?.what && !r.left.length ? { what: r.what, from: r.from, to: r.to } : null; }
+/** "How much does everyone owe us together?", "Which invoices are late?" Nothing about one customer, and nothing about what the business itself owes. */
+export function rqOwed(question: string, t: T): boolean {
+  const said = rzWords(rqPlain(Array.from(question).slice(0, RIAN_FIND.question_chars).join(""))), of = (x: string): string[] => rzWords(x.normalize("NFC"));
+  if (t("rn_rq_not").split(", ").some((x) => { const p = rzWords(x), one = [...p].sort().join(" "); return p.length > 0 && said.some((_, i) => said.slice(i, i + p.length).sort().join(" ") === one); })) return false;
+  const small = of(`${t("rn_rq_small")} ${t("rn_rq_did")}`), tell = of(`${t("rn_rq_owes")} ${t("rn_rq_late")}`).filter((y) => !small.includes(y)), all = of(t("rn_rq_all")), whom = all.filter((y) => !small.includes(y)), like = (x: string, ys: readonly string[]): boolean => ys.some((y) => rpLike(x, y));
+  const ok = new Set(said.filter((x) => like(x, [...small, ...tell, ...all]))), beside = rpBeside(said, ok); return said.some((x) => like(x, tell)) && said.some((x) => like(x, whom)) && said.every((x) => ok.has(x) || beside.has(x) || (rqSize(x) < 2 && !RZ_NUMBER.test(x)));
+}
 /** "What profit did we make last week?", "How much did we earn yesterday?", or null. The sales, the costs and what is left then stand side by side, because people mean one or the other. */
 export function rqGain(question: string, t: T, today: string): { from: string; to: string } | null {
   const r = rqAsked(question, t, today); if (!r) return null; const said = rzWords(rqPlain(Array.from(question).slice(0, RIAN_FIND.question_chars).join(""))), own = rzWords(`${t("rn_rq_gain")} ${t("rn_rq_made")}`.normalize("NFC"));
@@ -152,6 +159,11 @@ export function rqTell(question: string, all: RkRecords, c: RqCtx): { q: string;
     return of.items.length === 1 ? { q: `${name(of.items[0]!)} · ${t("rn_tk_sales")} · ${span(of)}`, a: many(of.items[0]!) } : { q: `${t("rn_tk_sales")} · ${span(of)}`, a: of.items.map((id) => `${name(id)}: ${many(id)}`).join("\n") };
   }
   const prices = may("stock") ? all.prices ?? [] : [], items = may("stock") ? all.items ?? [] : [], open = may("invoices") && (RQ_MONEY as readonly string[]).includes(c.role) ? (all.invoices ?? []).filter((i) => i.left > 0) : [];
+  if (open.length && rqOwed(question, t)) {   // everything that is still open, and what of it is late; the longest late first
+    const due = open.filter((i) => !i.held), late = due.filter((i) => i.due < c.today).sort((a, b) => (a.due < b.due ? -1 : a.due > b.due ? 1 : 0)), held = open.length - due.length, sum = (xs: readonly { currency: string; left: number }[]): string => { const m = new Map<string, number>(); for (const i of xs) m.set(i.currency, (m.get(i.currency) ?? 0) + i.left); return [...m].map(([cur, n]) => c.money(n, cur)).join(" · "); };
+    const days = (d: string): string => t("rn_tk_late", { n: c.count(Math.round((Date.parse(c.today) - Date.parse(d)) / 864e5)) });
+    return { q: t("rn_from_records"), a: [`${t("rn_ow_total")}: ${sum(due) || c.count(0)} (${c.count(due.length)})`, `${t("rn_ow_late")}: ${sum(late) || c.count(0)} (${c.count(late.length)})`, ...late.slice(0, RQ_LINES).map((i) => `• ${i.id} · ${i.customer}: ${c.money(i.left, i.currency)} · ${days(i.due)}`), ...(held ? [t("rn_tk_left_out", { n: c.count(held) })] : [])].join("\n") };
+  }
   const names = new Map([...prices, ...items].map((x) => [x.id, x.name])), f = rqFind(question, t, [...[...names].map(([id, n]): RqRecord => ["item", id, n]), ...[...new Set(open.map((i) => i.customer))].filter((x) => x).map((n): RqRecord => ["customer", n, n]), ...open.map((i): RqRecord => ["invoice", i.id, i.id])]);
   if (!f) return null;
   const late = (due: string): string => { const n = Math.round((Date.parse(c.today) - Date.parse(due)) / 864e5); return n > 0 ? t("rn_tk_late", { n: c.count(n) }) : c.day(due); };

@@ -196,10 +196,18 @@ def asked_figures(chat, i, records=()):
     stands = [{"name": f["name"], "text": "\n".join(f["passages"])} for f in chat["files"]] + list(records)
     lines = [(s["name"], line, rian.numbers_in(line)) for s in stands for line in re.split(_PART, s["text"]) if line.strip()]
     bare, out, told = not rian.numbers_in(chat["turns"][i]["text"]), [], rian_zap.words(chat["turns"][i]["text"])
-    for v in dict.fromkeys(rian.numbers_in(asked)) if stands and chat["turns"][i]["text"] else ():
+    known, unknown, asked = codes(asked, [s["text"] for s in stands]) if stands and chat["turns"][i]["text"] else ([], [], "")
+    for c in known:                                                          # a paper named by its number: what its line says, when the answer leaves it out
+        name, line = next((n, x) for n, x, _ in lines if c in _CODE.findall(x))
+        if _about(_CODE.sub(" ", line)) and any(not any(rian_zap._same(w, x) for x in told) for w in _about(_CODE.sub(" ", line))):
+            out.append({"value": c, "name": name, "line": line.strip()[:CHAT["where_chars"]]})
+    out += [{"value": c} for c in unknown]
+    for v in dict.fromkeys(rian.numbers_in(asked)):
         if v >= CHAT["new_figures"]["least"]:
             found = next(((n, line) for n, line, vs in lines if v in vs), None)
             if found is None or bare or any(not any(rian_zap._same(w, x) for x in told) for w in _about(found[1])):
+                if found is not None and any(x.get("line") == found[1].strip()[:CHAT["where_chars"]] for x in out):
+                    continue
                 out.append({"value": rian.shown(v)[0]} if found is None else {"value": rian.shown(v)[0], "name": found[0], "line": found[1].strip()[:CHAT["where_chars"]]})
     return out[:CHAT["asked_max"]]
 
@@ -378,10 +386,31 @@ def unnamed(asked, texts):
 _MONEY = re.compile(r"[0-9][0-9.,]*\s?[A-Z]{3}(?![^\W_])|(?<![^\W_])[A-Z]{3}\s?[0-9][0-9.,]*")
 
 
+<<<<<<< HEAD
 def standing(asked, texts):
     """The lines a figure or a name of the question stands in, when they say more: "Jean still owes us 31,000?" beside "Jean 31,000 RWF, paid"."""
     lines = [line.strip() for t in texts for line in re.split(_PART, t) if line.strip()]
     money, names, out = rian.numbers_in(" ".join(_MONEY.findall(asked))), _names(asked), []
+=======
+def codes(asked, texts):
+    """The numbers of papers a question names: (those of the records, however they were typed: "O-312", "o 312", "o312"; those nobody wrote down;
+    the question without them, because no figure of a paper's number is an amount)."""
+    known, rest = [], asked
+    for code in sorted({c for t in texts for c in _CODE.findall(t)}, key=lambda c: (-len(c), c)):
+        way = re.compile(r"(?<![^\W_])" + r"[-\s]?".join(re.escape(x) for x in code.split("-")) + r"(?![^\W_])", re.I)
+        if way.search(rest):
+            known.append(code)
+            rest = way.sub(" ", rest)
+    return known, list(dict.fromkeys(_CODE.findall(rest))), _CODE.sub(" ", rest)
+
+
+def standing(asked, texts):
+    """The lines a figure or a name of the question stands in, when they say more: "Jean still owes us 31,000?" beside "Jean 31,000 RWF, paid"."""
+    lines = [line.strip() for t in texts for line in re.split(_PART, t) if line.strip()]
+    known, _, asked = codes(asked, texts)
+    money, names = rian.numbers_in(" ".join(_MONEY.findall(asked))), _names(asked)
+    out = [x for c in known for x in lines if c in _CODE.findall(x) and _about(_CODE.sub(" ", x))]
+>>>>>>> wk-pct
     for v in dict.fromkeys(rian.numbers_in(asked)):
         if v >= CHAT["new_figures"]["least"] or v in money:                  # a small figure counts when a currency stands beside it
             out += [x for x in [next((line for line in lines if v in rian.numbers_in(line)), "")] if _about(x)]
@@ -390,6 +419,7 @@ def standing(asked, texts):
     return list(dict.fromkeys(x[:CHAT["where_chars"]] for x in out))[:CHAT["standing"]["lines_max"]]
 
 
+<<<<<<< HEAD
 def notes(asked, texts):
     """What the model is told beside the question: figures of it that stand nowhere, what stands beside those that do, or that nothing of it is there."""
     there, least = [v for t in texts for v in rian.numbers_in(t)], CHAT["new_figures"]["least"]
@@ -397,6 +427,26 @@ def notes(asked, texts):
     says = standing(asked, texts)
     note = "\n\n" + CHAT["new_figures"]["note"].replace("{figures}", ", ".join(new)) if new else ""
     note += "\n\n" + CHAT["standing"]["note"].replace("{lines}", "\n".join(f'"{x}"' for x in says)) if says else ""
+=======
+def percent_notes(asked):
+    """How a change by a percent of the question is written as a sum: 10% less is FIGURE * 0.9. The model only chooses which one is meant."""
+    P, out = CHAT["percent"], []
+    for v in [v for v in rian.percents_in(asked, most=P["most"]) if v > 0][:P["asked_max"]]:
+        part = {"p": rian._plain(v), "part": rian._plain(v / 100), "more": rian._plain(1 + v / 100), "less": rian._plain(1 - v / 100)}
+        out.append(re.sub(r"\{(p|part|more|less)\}", lambda m: part[m.group(1)], P["note"].replace("{less}", P["less"] if v < 100 else "")))
+    return out
+
+
+def notes(asked, texts):
+    """What the model is told beside the question: figures of it that stand nowhere, what stands beside those that do, or that nothing of it is there."""
+    there, least = [v for t in texts for v in rian.numbers_in(t)], CHAT["new_figures"]["least"]
+    _, unknown, rest = codes(asked, texts)
+    new = unknown + list(dict.fromkeys(rian.shown(v)[0] for v in rian.numbers_in(rest) if v >= least and v not in there))   # a wrong figure in a question is easily repeated
+    says = standing(asked, texts)
+    note = "\n\n" + CHAT["new_figures"]["note"].replace("{figures}", ", ".join(new)) if new else ""
+    note += "\n\n" + CHAT["standing"]["note"].replace("{lines}", "\n".join(f'"{x}"' for x in says)) if says else ""
+    note += "".join("\n\n" + x for x in percent_notes(asked))
+>>>>>>> wk-pct
     return note + ("\n\n" + CHAT["unnamed"]["note"] if unnamed(asked, texts) else "")
 
 

@@ -350,7 +350,7 @@
   {
    "id": "storefront_home",
    "kind": "item",
-   "what": "Storefront home (/external/business)",
+   "what": "Storefront home (/e/business)",
    "places": [
     "account_menu",
     "app_nav",

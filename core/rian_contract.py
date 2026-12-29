@@ -18,12 +18,23 @@ _UNIT = {u: re.compile("|".join(rian._start(w) + ("" if rian._UNSPACED.search(w)
 
 _NEAR = {t: re.compile("|".join(rian._start(rian._plain_marks(w.lower())) for w in ws)) for t, ws in RULES["seek"]["words"].items()}
 
+_PAYS = re.compile("|".join(rian._start(rian._plain_marks(w.lower())) for w in RULES["pays"]["words"]))
+
+
+def _sentences(text):
+    return [s.strip() for s in re.split(r"(?<=[.!?\u061f\u0964])\s+|(?<=[\u3002\uff01\uff1f])|\n", text) if s.strip()]
+
+
+def pays(sentence):
+    """Whether a sentence speaks of paying: "within 14 days" is then no notice."""
+    return bool(_PAYS.search(rian._plain_marks(sentence.lower())))
+
 
 def near(term, text):
     """The sentences of a text that hold a word people use for this term, in any finished language."""
     if term not in _NEAR:
         return []
-    return [s.strip() for s in re.split(r"(?<=[.!?\u061f\u0964])\s+|(?<=[\u3002\uff01\uff1f])|\n", text) if s.strip() and _NEAR[term].search(rian._plain_marks(s.lower()))]
+    return [s for s in _sentences(text) if _NEAR[term].search(rian._plain_marks(s.lower()))]
 
 
 def _day(y, m, d):
@@ -90,6 +101,8 @@ def value_of(term, quote, said, decimal):
         minor = v * 10 ** money.CURRENCIES[code]
         return (int(minor), code) if minor.denominator == 1 and minor < 2 ** 53 else None
     elif term == "renewal":
+        if said == "manual" and not near(term, quote) and (_with_unit(quote, "day", decimal) or _with_unit(quote, "month", decimal)):
+            return None                                                      # days or months with no word of renewal speak of notice, or of looking again
         return said if said in ("auto", "manual") else None
     else:
         return None
@@ -180,8 +193,9 @@ def take(job, reply):
                 job["party"].append(name)
         elif x["term"] in RULES["fields"]:
             v = value_of(x["term"], q, x.get("value"), job["decimal"])
-            if v is not None:
-                job["found"].append({"reading": job["reading"], "term": x["term"], "value": list(v) if isinstance(v, tuple) else v, "quote": q, "sentence": _sentence(p["text"], q)})
+            said = _sentence(p["text"], q)
+            if v is not None and not (x["term"] == "notice_days" and pays(said)):
+                job["found"].append({"reading": job["reading"], "term": x["term"], "value": list(v) if isinstance(v, tuple) else v, "quote": q, "sentence": said})
     job["at"] += RULES["part_passages"]
     if job["at"] >= len(job["passages"]):
         job["at"] = 0
@@ -215,11 +229,15 @@ def result(job):
         else:
             fields[term] = {"value": one["value"], "sure": bp, "quote": one["quote"]}
     names = job["party"]
-    if "start" in fields and "end" in fields and fields["end"]["value"] < fields["start"]["value"]:
-        if fields["start"]["sure"] >= RULES["sure_bp"] > fields["end"]["sure"]:
-            del fields["end"]                                                # the first day is checked: a day before it is the day of signing or of another contract
+    if "start" in fields and "end" in fields and fields["end"]["value"] <= fields["start"]["value"]:
+        if fields["end"]["value"] == fields["start"]["value"] or fields["start"]["sure"] >= RULES["sure_bp"] > fields["end"]["sure"]:
+            del fields["end"]                                                # one day read as both is the first; or the first day is checked: a day before it is the day of signing or of another contract
         else:
             fields["start"]["sure"] = fields["end"]["sure"] = RULES["unsure_bp"]   # one of the two is another day of the contract
+    if "start" not in fields and "end" not in fields:                         # neither day was read: a sentence with two days in it probably names both, and the person says so
+        two = next((s for p in job["passages"] for s in _sentences(p["text"]) if len(days_in(s)) == 2), "")
+        for term, day in zip(("start", "end"), sorted(days_in(two))):
+            fields[term] = {"value": day, "sure": RULES["unsure_bp"], "quote": two[:RULES["quote_chars_max"]]}
     out = {"text": job["text"], "title": job["title"], "party": max(dict.fromkeys(names), key=names.count) if names else "", "fields": fields}
     left = {t: s for t in _NEAR if t not in fields for s in [next((s for p in job["passages"] for s in near(t, p["text"])), "")] if s}
     return {**out, "near": {t: s[:RULES["quote_chars_max"]] for t, s in left.items()}} if left else out   # nobody read it, but a sentence speaks of it: the person sees it

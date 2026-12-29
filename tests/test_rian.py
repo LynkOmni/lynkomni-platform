@@ -1,5 +1,5 @@
 """LynkRian Crux (catalog/rian.v1.json, core/rian.py): what is kept, what is refused and who pays, each figure worked by hand."""
-import json, os, subprocess, sys, unittest
+import io, json, os, subprocess, sys, unittest
 
 from core import rian as R
 from services.rian_chat_runner import request  # noqa: E402
@@ -13,7 +13,7 @@ READ = '{"facts":[{"name":"sales","value":"4,850,000","passage":1},{"name":"cost
 
 def again(p, job):
     """The second look at the numbers a sum leaves out finds nothing new."""
-    return json.dumps({"why": p["user"].split("numbers of the passages: ")[1].split("\n")[0], "sum": p["user"].split("tried this sum: ")[1].split("\n")[0]}) if p["kind"] == "rest" else json.dumps({"right": R.agreed_letter(job)}) if p["kind"] == "back" else None
+    return json.dumps({"why": p["user"].split("numbers of the passages: ")[1].split("\n")[0], "changes": [], "sum": p["user"].split("tried this sum: ")[1].split("\n")[0]}) if p["kind"] == "rest" else json.dumps({"right": R.agreed_letter(job)}) if p["kind"] == "back" else None
 
 
 class Rian(unittest.TestCase):
@@ -35,10 +35,13 @@ class Rian(unittest.TestCase):
 
     def test_numbers_an_agreed_sum_leaves_out_are_looked_at_once_more(self):
         jobs = [j for j in json.load(open(os.path.join(ROOT, "contract", "vectors", "rian.v1.json"), encoding="utf-8"))["jobs"] if j["question"] == "What did the stall gain?"]
-        self.assertEqual([j["answer"]["asks"][0]["outcome"] for j in jobs], ["unsure", "answered", "answered", "unsure", "unsure", "unsure", "answered"])   # 44 x 4,000 - 50 x 2,600 = 46,000, not 61,600
+        self.assertEqual([j["answer"]["asks"][0]["outcome"] for j in jobs], ["unsure", "answered", "answered", "unsure", "unsure", "unsure", "answered", "unsure"])   # 44 x 4,000 - 50 x 2,600 = 46,000, not 61,600
         look = next(s["prompt"] for s in jobs[0]["steps"] if s["prompt"]["kind"] == "rest")
         left = look["user"].split("does not use these numbers of the passages: ")[1]
         self.assertTrue(look["careful"] and "50 (" in left and "6 (" in left and "4000 (" not in left)
+
+    def test_the_minutes_of_a_day_and_of_a_week_may_stand_in_a_sum(self):
+        self.assertEqual([R.work_out("3 * (10080 / 5)", {}, [3, 5]), R.work_out("1440 / 5", {}, [5]), R.work_out("10081 / 5", {}, [5])], [6048, 288, None])
 
     def test_files_are_current(self):
         self.assertEqual(subprocess.run([sys.executable, os.path.join(ROOT, "tools", "rian_vectors.py"), "--check"]).returncode, 0)
@@ -131,6 +134,16 @@ class Rian(unittest.TestCase):
         a = {"tries": [{"key": "1/1", "sum": "F2 * F1 - F3"}] * 2}
         self.assertFalse(R._only_a_step(a, {"key": "2/1", "sum": "F1 - F3"}))                                                 # the same letters, but no step of that sum
         self.assertTrue(R._only_a_step(a, {"key": "2/1", "sum": "F2*F1"})); self.assertFalse(R._only_a_step({"tries": a["tries"][:1]}, {"key": "2/1", "sum": "F2*F1"}))
+
+    def test_a_result_worked_out_in_the_head_is_asked_for_as_a_sum(self):
+        from tools import rian_vectors as V
+        whole, never = [V.job(*x) for x in V.HEAD]
+        told = [[("which stands nowhere in the passages" in s["prompt"]["user"]) for s in j["steps"] if s["prompt"]["kind"] == "sum"] for j in (whole, never)]
+        self.assertEqual([False, True, False, True, False, True], told[0][:6]); self.assertEqual("6048", whole["answer"]["asks"][0]["value"])
+        self.assertEqual(("unsure", R.D["spell_max"]), (never["answer"]["asks"][0]["outcome"], sum(told[1])))                 # its bare result never becomes an answer
+        for reply, loose in (("172.8 + 7.5", ["172.8", "7.5"]), ("F1 * 10080 / F2", []), ("about 6048", []), ("", [])):
+            j = R.start("How many litres?", V.WATER, "business_computer"); j.update(state="working", facts=[{"name": "a", "value": "3", "passage": 1}, {"name": "b", "value": "5", "passage": 1}], asks=[{"ask": "How many litres?", "kind": "number", "tries": [], "outcome": None, "why": None}])
+            self.assertEqual(loose, R._loose(j, {"sum": reply}), reply)
 
     def test_a_check_that_forgot_to_round_or_cannot_be_read_costs_no_answer(self):
         from tools import rian_vectors as V
@@ -235,6 +248,11 @@ class Rian(unittest.TestCase):
         m.open = Slow(); self.assertEqual(m({"kind": "sum", "try": 2, "careful": True, "system": "", "user": ""}), "")
 
     def test_the_runner_calls_only_this_computer(self):
+        for made, kind, careful, want in (({}, "sum", True, (False, None, None)), ({"brief": 400}, "sum", False, (True, 400, None)), ({"brief": 400}, "read", False, (False, None, None)), ({"effort": "low"}, "sum", True, (None, None, "low"))):
+            x, sent = LocalModel(8080, **made), []
+            x.open = type("O", (), {"open": lambda s, r, timeout: sent.append(json.loads(r.data)) or io.BytesIO(b'{"choices":[{"message":{"content":"{}","reasoning_content":"never read"}}]}')})()
+            self.assertEqual("{}", x({"kind": kind, "try": 2, "system": "", "user": "", "careful": careful})); ways = sent[0]["chat_template_kwargs"]
+            self.assertEqual(want, (ways.get("enable_thinking"), sent[0].get("reasoning_budget_tokens"), ways.get("reasoning_effort")))   # short thinking only where something is worked out
         self.assertTrue(request(LocalModel(8080), {}).full_url.startswith("http://127.0.0.1:8080/"))
         for bad in ("8080/@evil.example", 80, 70000):
             with self.assertRaises(ValueError): LocalModel(bad)
