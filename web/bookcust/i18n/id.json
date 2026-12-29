@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "d7daabe5e0db7d733935352ede2a8d020c17f7590c6eddb4941d85de5bd729b0",
+ "source_sha256": "abb79ef5b299c390c9aed0f9d726ba6b1ddcb87ce9dca4e9962f33f3ebec0a0f",
  "texts": {
   "bc_a_add": "Tambahkan sesuatu",
   "bc_a_alone": "Jika satu bagian dibatalkan, yang lain tetap ada.",
@@ -339,6 +339,7 @@
   "bc_l_bed_women": "Hanya dengan perempuan",
   "bc_l_car": "Kendaraan Anda",
   "bc_l_car_no": "Tidak ada tempat untuk kendaraan ini. Pilih perjalanan lain.",
+  "bc_l_car_off": "Tidak ada ruang untuk kendaraan Anda di kapal ini. Harganya dikembalikan kepada Anda. Kursi Anda tetap dipesan.",
   "bc_l_changed": "Peron berubah. Sebelumnya {was}.",
   "bc_l_closed": "{stop} ditutup. Mana yang cocok untuk Anda?",
   "bc_l_delay": "Perjalanan ini terlambat. Anda menerima kembali {amount}.",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "d7daabe5e0db7d733935352ede2a8d020c17f7590c6eddb4941d85de5bd729b0",
+ "source_sha256": "abb79ef5b299c390c9aed0f9d726ba6b1ddcb87ce9dca4e9962f33f3ebec0a0f",
  "texts": {
   "bc_a_add": "Magdagdag",
   "bc_a_alone": "Kung kanselahin mo ang isang bahagi, mananatili ang iba.",
@@ -339,6 +339,7 @@
   "bc_l_bed_women": "Mga babae lang ang kasama",
   "bc_l_car": "Ang iyong sasakyan",
   "bc_l_car_no": "Walang puwang para sa sasakyang ito. Pumili ng ibang biyahe.",
+  "bc_l_car_off": "Walang puwesto sa barkong ito para sa sasakyan mo. Ibabalik sa iyo ang bayad nito. Naka-book pa rin ang upuan mo.",
   "bc_l_changed": "Nagbago ang plataporma. Dati itong {was}.",
   "bc_l_closed": "Sarado ang {stop}. Ano ang gusto ninyo?",
   "bc_l_delay": "Naantala ang biyaheng ito. May {amount} na babalik sa iyo.",

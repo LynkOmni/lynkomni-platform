@@ -120,6 +120,32 @@ class Found(Base):
         self.t += 4 * H; self.assertEqual([x["leaves"][11:16] for x in f(start="Kigali", to="Huye")["places"]], ["16:00"], "the first one has left")
 
 
+class OnDeck(Base):
+    """A ferry with 10 m of deck for vehicles. A car costs 1,000 for each half metre: 4.8 m is ten half metres, 10,000."""
+    def setUp(self):
+        super().setUp(); self.act("max", "set_deck", [self.big, 1000, 20000]); self.act("max", "set_cars", [self.route, {"car": 1000}])
+    def with_car(self, who="cu1", cm=480, kind="car", trip=None, **x): return self.hold(who, trip=trip or self.t2, car={"kind": kind, "cm": cm}, **x)
+    def paid_car(self, who="cu1", **x): h = self.with_car(who, **x); self.assertTrue(h["ok"], h); self.s.paid(h["order"], h["total"], f"pc_{h['order'][-6:]}", self.t); return h["order"]
+
+    def test_a_car_is_paid_with_the_seat_and_the_deck_is_never_sold_twice(self):
+        h = self.with_car(); self.assertEqual(h["total"], 15000); self.assertEqual(self.with_car("cu2", cm=530)["why"], "deck", "4.8 and 5.3 are more than 10"); self.assertEqual(self.mine("cu2"), [], "and no seat is held without the car")
+        self.assertEqual(self.with_car("cu2", kind="truck", cm=900)["why"], "not_taken"); self.assertEqual(self.with_car("cu2", cm=100)["why"], "length"); self.assertTrue(self.with_car("cu2", cm=520)["ok"])
+        d = self.ok("cu3", "look")["decks"][self.t2]; self.assertEqual(sorted(x["cm"] for x in d), [480, 520]); self.assertNotIn("cu1", json.dumps(d)); self.t += 3600; self.s.tick(self.t); self.assertEqual(self.ok("cu3", "look")["decks"], {}, "nobody paid in time")
+
+    def test_cancelling_keeps_the_same_rule_for_the_car(self):
+        o = self.paid_car(); free = self.mine()[0]["free_until"]; self.assertLess(free, self.t); self.assertEqual(self.p.booking_auto.fee(self.m, o), 7500, "half of 5,000 and half of 10,000"); self.assertEqual(self.ok("cu1", "cancel", order=o)["owed_back"], 7500); self.assertTrue(self.with_car("cu2", cm=990)["ok"], "the deck is free again")
+
+    def test_a_smaller_ship_takes_who_booked_first_and_tells_the_other(self):
+        a = self.paid_car("cu1"); self.t += 60; b = self.paid_car("cu2"); self.act("max", "add_vehicle", [{"name": "Two", "owner": "Ada", "seats": [{"no": str(i + 1), "kind": "normal", "add": 0} for i in range(3)], "lift": False, "hold_kg": 99}]); other = list(self.e().s["vehicles"])[-1]; self.act("max", "set_deck", [other, 600, 9000]); self.sent.clear(); self.act("max", "swap", [self.t2, other, 0])
+        self.assertEqual(self.mine("cu1")[0]["told"], {}); x = self.mine("cu2")[0]; self.assertEqual(list(x["told"].values()), [{"kind": "car"}]); self.assertEqual((x["owed_back"], x["tickets"][0]["state"], x["tickets"][0]["car"]), (10000, "live", None)); self.assertIn(("booking_trip_changed", "cu2"), self.sent); self.assertNotIn(("booking_trip_changed", "cu1"), self.sent)
+
+    def test_who_pays_during_a_swap_keeps_a_place_or_the_hold_ends(self):
+        h = self.with_car("cu1", cm=990); k = self.hold("cu2", trip=self.t2); self.act("max", "swap", [self.t2, self.tiny, 0]); self.assertEqual(self.do("cu1", "pay", order=h["order"])["why"], "hold_over", "the other ship has no deck"); self.assertTrue(self.do("cu2", "pay", order=k["order"])["ok"]); self.assertEqual(self.hold("cu3", trip=self.t2)["why"], "full", "the last seat is still theirs")
+
+    def test_a_deck_is_never_made_smaller_than_what_is_sold(self):
+        self.paid_car(); self.assertEqual(self.raw("max", "set_deck", [self.big, 400, 20000])["why"], "lose"); self.assertEqual(self.raw("dee", "set_cars", [self.route, {"car": 1}])["why"], "not_allowed")
+
+
 class Passes(Base):
     """10 trips for the price of 8: Kigali to Huye is 5,000, so a pass is 40,000 and one trip on it is worth 4,000."""
     def setUp(self): super().setUp(); self.act("max", "set_pass", [self.route, 10, 8])

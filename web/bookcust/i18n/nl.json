@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "d7daabe5e0db7d733935352ede2a8d020c17f7590c6eddb4941d85de5bd729b0",
+ "source_sha256": "abb79ef5b299c390c9aed0f9d726ba6b1ddcb87ce9dca4e9962f33f3ebec0a0f",
  "texts": {
   "bc_a_add": "Iets toevoegen",
   "bc_a_alone": "Als u een deel annuleert, blijven de andere.",
@@ -339,6 +339,7 @@
   "bc_l_bed_women": "Alleen met vrouwen",
   "bc_l_car": "Uw voertuig",
   "bc_l_car_no": "Er is geen plek voor dit voertuig. Kies een andere reis.",
+  "bc_l_car_off": "Op dit schip is geen plaats voor uw voertuig. U krijgt de prijs ervan terug. Uw zitplaats blijft geboekt.",
   "bc_l_changed": "Het perron is gewijzigd. Het was {was}.",
   "bc_l_closed": "{stop} is gesloten. Wat past u?",
   "bc_l_delay": "Deze reis was te laat. U krijgt {amount} terug.",

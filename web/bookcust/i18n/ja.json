@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "d7daabe5e0db7d733935352ede2a8d020c17f7590c6eddb4941d85de5bd729b0",
+ "source_sha256": "abb79ef5b299c390c9aed0f9d726ba6b1ddcb87ce9dca4e9962f33f3ebec0a0f",
  "texts": {
   "bc_a_add": "ほかのものを追加",
   "bc_a_alone": "1つを取り消しても、ほかは残ります。",
@@ -339,6 +339,7 @@
   "bc_l_bed_women": "女性だけ",
   "bc_l_car": "あなたの車両",
   "bc_l_car_no": "この車両の空きがありません。別の便を選んでください。",
+  "bc_l_car_off": "この船にはお客様の車両を載せる場所がありません。車両の料金は返金されます。お席の予約はそのままです。",
   "bc_l_changed": "ホームが変わりました。前は{was}でした。",
   "bc_l_closed": "{stop} は閉まっています。どちらがよいですか。",
   "bc_l_delay": "この便は遅れました。{amount}が返金されます。",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "d7daabe5e0db7d733935352ede2a8d020c17f7590c6eddb4941d85de5bd729b0",
+ "source_sha256": "abb79ef5b299c390c9aed0f9d726ba6b1ddcb87ce9dca4e9962f33f3ebec0a0f",
  "texts": {
   "bc_a_add": "Fi nǹkan kún un",
   "bc_a_alone": "Tí o bá fagi lé apá kan, àwọn yòókù yóò wà.",
@@ -339,6 +339,7 @@
   "bc_l_bed_women": "Pẹ̀lú àwọn obìnrin nìkan",
   "bc_l_car": "Ọkọ̀ yín",
   "bc_l_car_no": "Kò sí àyè fún ọkọ̀ yìí. Yan ìrìnàjò mìíràn.",
+  "bc_l_car_off": "Kò sí àyè fún ọkọ̀ rẹ lórí ọkọ̀ ojú omi yìí. A ó dá owó rẹ̀ padà fún ọ. Ìjókòó rẹ ṣì wà fún ọ.",
   "bc_l_changed": "Pèpéle ti yí padà. Ó jẹ́ {was} tẹ́lẹ̀.",
   "bc_l_closed": "A ti {stop}. Kí ló bá yín mu?",
   "bc_l_delay": "Ìrìnàjò yìí pẹ́. O gba {amount} padà.",

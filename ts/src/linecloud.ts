@@ -6,13 +6,13 @@ import type { BdAnswer } from "./bookcloud.js";
 import { dkDigest } from "./deskcloud.js";
 import type { DkCall, DkHost } from "./deskcloud.js";
 import { LiveLine } from "./linelive.js";
-import type { LnBagKind, LnDoors, LnOrder, LnPerson, LnRes, LnTicket, LnTrip, LnWhole } from "./linelive.js";
+import type { LnBagKind, LnCarKind, LnDoors, LnOrder, LnPerson, LnRes, LnTicket, LnTrip, LnWhole } from "./linelive.js";
 import { LineOps } from "./lineops.js";
 import type { LnBag, LnCosts } from "./lineops.js";
 import { LiveRail } from "./raillive.js";
 import type { RlWhole } from "./raillive.js";
 
-export type LcTold = { kind: "left"; next: string | null; on_top: number } | { kind: "closed"; end: "from" | "to"; other: number | null } | { kind: "moved" };
+export type LcTold = { kind: "left"; next: string | null; on_top: number } | { kind: "closed"; end: "from" | "to"; other: number | null } | { kind: "moved" } | { kind: "car" };
 export interface LcAct { key: string; t: number; by: string; op: string; a: unknown; n?: number; made?: string[]; digests?: string[] }
 const LC_BLOCK = 1_000_000, LC_MOST = 200, lcKey = (): string => [...crypto.getRandomValues(new Uint8Array(12))].map((x) => x.toString(16).padStart(2, "0")).join("");
 type LcTell = (op: string, by: string, a: unknown, n: number, made: string[], digests: string[]) => void;
@@ -29,6 +29,10 @@ class DeskLine extends LiveLine {
   override addRoute(r: Parameters<LiveLine["addRoute"]>[0], by: string): LnRes { return this.once.run(this, "add_route", by, [r], () => super.addRoute(r, by)); }
   override setFares(route: string, from: number, upto: readonly number[], by: string): LnRes { return this.once.run(this, "set_fares", by, [route, from, upto], () => super.setFares(route, from, upto, by)); }
   override setPass(...a: Parameters<LiveLine["setPass"]>): LnRes { return this.once.run(this, "set_pass", a[3], a.slice(0, 3), () => super.setPass(...a)); }
+  override setDeck(...a: Parameters<LiveLine["setDeck"]>): ReturnType<LiveLine["setDeck"]> { return this.once.run(this, "set_deck", a[3], a.slice(0, 3), () => super.setDeck(...a)); }
+  override setCars(...a: Parameters<LiveLine["setCars"]>): LnRes { return this.once.run(this, "set_cars", a[2], a.slice(0, 2), () => super.setCars(...a)); }
+  override putCar(...a: Parameters<LiveLine["putCar"]>): ReturnType<LiveLine["putCar"]> { return this.once.run(this, "put_car", a[3], a.slice(0, 3), () => super.putCar(...a)); }
+  override measure(...a: Parameters<LiveLine["measure"]>): ReturnType<LiveLine["measure"]> { return this.once.run(this, "measure", a[2], a.slice(0, 2), () => super.measure(...a)); }
   override addVehicle(v: Parameters<LiveLine["addVehicle"]>[0], by: string): LnRes { return this.once.run(this, "add_vehicle", by, [v], () => super.addVehicle(v, by)); }
   override refit(...a: Parameters<LiveLine["refit"]>): ReturnType<LiveLine["refit"]> { return this.once.run(this, "refit", a[4], a.slice(0, 4), () => super.refit(...a)); }
   override addTrip(x: Parameters<LiveLine["addTrip"]>[0], by: string): LnRes { return this.once.run(this, "add_trip", by, [x], () => super.addTrip(x, by)); }
@@ -112,9 +116,9 @@ export class LineRide {
   async open(m: string): Promise<boolean> { const ok = await this.read(m); if (ok) this.join(); return ok; }
   /** All companies in one engine, each with its own name in front, so that a way with several companies is found too. */
   private join(): void {
-    const w = { routes: [], vehicles: [], trips: [], tickets: [], orders: [], taken: {}, resume: {} } as Required<Pick<LnWhole, "taken" | "resume">> & LnWhole, rail: RlWhole = { platforms: {}, claims: {}, helps: {} }; this.told.clear(); this.at.clear(); this.packs.clear(); this.O.bags = new Map();
+    const w = { routes: [], vehicles: [], trips: [], tickets: [], orders: [], taken: {}, resume: {}, decks: {} } as Required<Pick<LnWhole, "taken" | "resume" | "decks">> & LnWhole, rail: RlWhole = { platforms: {}, claims: {}, helps: {} }; this.told.clear(); this.at.clear(); this.packs.clear(); this.O.bags = new Map();
     for (const [m, x] of this.parts) {
-      const p = (i: string): string => `${m}.${i}`, k = x.look as unknown as LnWhole; w.routes.push(...k.routes.map((r) => ({ ...r, id: p(r.id) }))); w.vehicles.push(...k.vehicles.map((v) => ({ ...v, id: p(v.id), owner: "" }))); w.trips.push(...k.trips.map((t) => ({ ...t, id: p(t.id), route: p(t.route), vehicle: p(t.vehicle), driver: "" }))); for (const [t, s] of Object.entries(k.taken ?? {})) w.taken[p(t)] = s; for (const [i, y] of Object.entries((x.look["platforms"] ?? {}) as RlWhole["platforms"])) rail.platforms[p(i)] = y;
+      const p = (i: string): string => `${m}.${i}`, k = x.look as unknown as LnWhole; w.routes.push(...k.routes.map((r) => ({ ...r, id: p(r.id) }))); w.vehicles.push(...k.vehicles.map((v) => ({ ...v, id: p(v.id), owner: "" }))); w.trips.push(...k.trips.map((t) => ({ ...t, id: p(t.id), route: p(t.route), vehicle: p(t.vehicle), driver: "" }))); for (const [t, s] of Object.entries(k.taken ?? {})) w.taken[p(t)] = s; for (const [t, l] of Object.entries(k.decks ?? {})) w.decks[p(t)] = l; for (const [i, y] of Object.entries((x.look["platforms"] ?? {}) as RlWhole["platforms"])) rail.platforms[p(i)] = y;
       for (const y of x.passes) { const pass = y.paid ? p(y.id) : ""; this.at.set(y.id, m); this.packs.set(y.id, { id: y.id, svc: y.svc, company: y.company, from: y.from, to: y.to, trips: y.trips, price: y.price, paid: y.paid, pass, owed: y.owed, back: y.back, gone: y.gone, business: m, currency: y.currency }); if (pass) (w.passes ??= []).push({ id: pass, holder: this.h.me, trips: y.trips, left: y.left, price: y.price, uses: y.uses.map((u) => ({ trip: p(u.trip), who: this.h.me, t: u.start })), over: [] }); }
       for (const { bags, told, tickets, claims, helps, ...o } of x.mine) {
         if (tickets.some((t) => !w.trips.some((y) => y.id === p(t.trip)))) continue; this.at.set(o.id, m); w.orders.push({ ...o, key: o.id, customer: this.h.me, payer: this.h.me, tickets: tickets.map((t) => p(t.id)) }); w.tickets.push(...tickets.map((t) => ({ ...t, id: p(t.id), order: o.id, trip: p(t.trip), moved: t.moved ? p(t.moved) : null, who: t.who || this.h.me, digest: "·", seen_by: null })));
@@ -126,7 +130,7 @@ export class LineRide {
   private async step(m: string, op: string, a: Record<string, unknown>): Promise<BdAnswer | null> { if (this.busy) return null; this.busy = true; this.h.after(); const r = await this.ask(m, op, a); await this.open(m); this.busy = false; this.h.after(); return r; }
   private own(i: string): [string, string] { const n = i.indexOf("."); return [i.slice(0, n), i.slice(n + 1)]; }
   /** Held while the person pays. The same try sent again after a bad connection is one place, never two. */
-  async hold(trip: string, from: number, to: number, people: readonly LnPerson[], code = ""): Promise<{ order: string; total: number } | null> { const [m, t] = this.own(trip), k = JSON.stringify([trip, from, to, people, code]), key = this.keys.get(k) ?? (this.h.key ?? lcKey)(); this.keys.set(k, key); const r = await this.step(m, "hold", { trip: t, from, to, people: people.map(({ who: _w, ...p }) => p), key, code }); if (r) this.keys.delete(k); return r ? { order: r["order"] as string, total: r["total"] as number } : null; }
+  async hold(trip: string, from: number, to: number, people: readonly LnPerson[], code = "", car: { kind: LnCarKind; cm: number } | null = null): Promise<{ order: string; total: number } | null> { const [m, t] = this.own(trip), k = JSON.stringify([trip, from, to, people, code, car]), key = this.keys.get(k) ?? (this.h.key ?? lcKey)(); this.keys.set(k, key); const r = await this.step(m, "hold", { trip: t, from, to, people: people.map(({ who: _w, ...p }) => p), key, code, ...(car ? { car } : {}) }); if (r) this.keys.delete(k); return r ? { order: r["order"] as string, total: r["total"] as number } : null; }
   /** One key for one press, so that the same press sent again after a bad connection makes one pass or one trip. */
   private async once(k: string, m: string, op: string, a: Record<string, unknown>): Promise<BdAnswer | null> { const key = this.keys.get(k) ?? (this.h.key ?? lcKey)(); this.keys.set(k, key); const r = await this.step(m, op, { ...a, key }); if (r) this.keys.delete(k); return r; }
   /** A pass for many trips between two stops of a line; the cloud works out its price. It counts once it is paid. */

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "d7daabe5e0db7d733935352ede2a8d020c17f7590c6eddb4941d85de5bd729b0",
+ "source_sha256": "abb79ef5b299c390c9aed0f9d726ba6b1ddcb87ce9dca4e9962f33f3ebec0a0f",
  "texts": {
   "bc_a_add": "ሌላ ነገር ያክሉ",
   "bc_a_alone": "አንዱን ክፍል ከሰረዙ ሌሎቹ ይቀራሉ።",
@@ -339,6 +339,7 @@
   "bc_l_bed_women": "ከሴቶች ጋር ብቻ",
   "bc_l_car": "ተሽከርካሪዎ",
   "bc_l_car_no": "ለዚህ ተሽከርካሪ ቦታ የለም። ሌላ ጉዞ ይምረጡ።",
+  "bc_l_car_off": "በዚህ መርከብ ለተሽከርካሪዎ ቦታ የለም። ዋጋው ይመለስልዎታል። መቀመጫዎ እንደተያዘ ነው።",
   "bc_l_changed": "መድረኩ ተቀይሯል። ቀድሞ {was} ነበር።",
   "bc_l_closed": "{stop} ዝግ ነው። የትኛው ይስማማዎታል?",
   "bc_l_delay": "ይህ ጉዞ ዘግይቷል። {amount} ይመለስልዎታል።",

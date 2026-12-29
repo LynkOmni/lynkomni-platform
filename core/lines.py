@@ -269,7 +269,7 @@ class Lines:
         if not t or t["state"] != "live" or o["state"] != "confirmed": return no("state")
         if (not s.may(who, "desk")) if by == "operator" else who not in (o["customer"], t["who"]): return no("not_allowed")
         if by == "customer" and s.now() >= s.at(t["trip"], t["from"], True): return no("past")
-        free = by == "operator" or (o["free_until"] is not None and s.now() <= o["free_until"]); t["fee"] = 0 if free else share(t["price"], o["late_bp"]); s._rise(t); t["state"] = "cancelled"; s._stop(t)
+        free = by == "operator" or (o["free_until"] is not None and s.now() <= o["free_until"]); t["fee"] = 0 if free else share(t["price"], o["late_bp"]) + (share(t["car"]["price"], o["late_bp"]) if t.get("car") else 0); s._car_off(t); s._rise(t); t["state"] = "cancelled"; s._stop(t)
         if free and o.get("pass"): s.pass_back(o["pass"], t["trip"], t["who"])                       # the trip is on the pass again
         for b in [b for b in s.s["bags"].values() if b["ticket"] == ticket and not b["steps"]]: del s.s["bags"][b["id"]]; o["extra"] -= b["price"]; s._t("bags", b["id"])
         return {"ok": True, "fee": t["fee"], "owed_back": s.settle(o)}
@@ -296,7 +296,7 @@ class Lines:
         if (k := s.order(t["order"]).get("pass")):
             for u in s.s["passes"][k]["uses"]:
                 if u["trip"] == t["trip"] and u["who"] == t["who"]: u["trip"] = to["trip"]; s._t("passes", k)
-        s._add(n); s.order(t["order"])["tickets"].append(i); s._t("orders", t["order"]); return {"ok": True, "id": i, "code": s.new_code(n)}
+        s._add(n); s.order(t["order"])["tickets"].append(i); s._t("orders", t["order"]); off = s._no_room(n); return {"ok": True, "id": i, "code": s.new_code(n), **({"car_off": True} if off else {})}
     def on_top(s, ticket): t = s.ticket(ticket); return share(t.get("worth") or t["price"], s.route(s.trip(t["trip"]))["rules"]["moved_bp"])
 
     # ---- another vehicle
@@ -324,7 +324,23 @@ class Lines:
                 x["seat"], x["off"] = seat, True; s._t("tickets", x["id"])
                 if start > x["from"]: s.s["resume"][x["id"]] = start
             out += l
-        return {"ok": True, "kept": kept, "left": [{"ticket": x["id"], "next": next((n["trip"] for n in s.next(x, s.due_at(x), True, sum(1 for y in out if y["order"] == x["order"]))), None), "on_top": s.on_top(x["id"])} for x in out]}
+        cars = [x for x in every if x.get("car") and x["id"] in kept]; had = {x["id"]: x["car"] for x in cars}; off = []
+        for x in cars: x["car"] = None                                            # onto the other ship one by one: who booked first keeps the place
+        for x in sorted(cars, key=lambda x: (s.order(x["order"])["made"], _num(x["id"]))):
+            x["car"] = had[x["id"]]; s._t("tickets", x["id"])
+            if s._no_room(x): off.append(x["id"])
+        waits = {}
+        for x in s.by_trip.get(trip, []):
+            if x["to"] > start and s.order(x["order"])["state"] == "held": waits.setdefault(x["order"], []).append(x)
+        for i, l in waits.items():                                                # who is paying just now keeps a place too, or the hold ends and nothing is paid for a seat that is gone
+            fits = True
+            for x in l:
+                if not x["seat"]: continue
+                a = max(start, x["from"]); same = next((y for y in v["seats"] if y["no"] == x["seat"] and s.seat_no(t, y, x) is None and s.seat_free(trip, y["no"], a, x["to"])), None); seat = same or next(iter(s.free(trip, a, x["to"], x)), None)
+                if not seat: fits = False; break
+                x["seat"] = seat["no"]; s._sit(x); s._t("tickets", x["id"])
+            if not fits or any(x.get("car") and s.car_why(trip, x["from"], x["to"], x["car"]["kind"], x["car"]["cm"], x["id"]) for x in l): s.let_go(i)
+        return {"ok": True, **({"cars": off} if off else {}), "kept": kept, "left": [{"ticket": x["id"], "next": next((n["trip"] for n in s.next(x, s.due_at(x), True, sum(1 for y in out if y["order"] == x["order"]))), None), "on_top": s.on_top(x["id"])} for x in out]}
     def left_out(s, ticket, how, by):
         t = s.ticket(ticket)
         if not t or any(x is t for x in s._seated(t["trip"], t["seat"] or "")): return no("state")
@@ -359,7 +375,7 @@ class Lines:
             if not seat: s._sit(t); return no("full")
         t["seat"], t["from"], t["to"] = seat, a, z
         if now < was: t["price"] = t["price"] * now // was
-        s._sit(t); return {"ok": True, "id": ticket, "owed_back": s.settle(o)}
+        s._sit(t); off = s._no_room(t); return {"ok": True, "id": ticket, "owed_back": s.settle(o), **({"car_off": True} if off else {})}
     def cancel_trip(s, trip, by):
         t = s.trip(trip)
         if not s.may(by, "decide"): return no("not_allowed")
@@ -372,7 +388,7 @@ class Lines:
         for l in sorted(by_order.values(), key=lambda l: (0 if any(y["id"] in must for y in l) else 1, s.order(l[0]["order"])["made"])):
             n = next((x for x in s.next(l[0], s.due_at(l[0]), True, sum(1 for x in l if x["seat"])) if x["at"] <= until), None)
             if not n: waiting += [x["id"] for x in l]; continue
-            for x in l: r = s.move_to(x["id"], n, by); placed.append({"ticket": x["id"], "to": n["trip"], "code": r["code"]})
+            for x in l: r = s.move_to(x["id"], n, by); placed.append({"ticket": x["id"], "to": n["trip"], "code": r["code"], **({"car_off": True} if r.get("car_off") else {})})
         return {"ok": True, "placed": placed, "waiting": waiting}
 
     # ---- connections
@@ -424,6 +440,65 @@ class Lines:
         p = s.s["passes"].get(i); u = p and next((u for u in p["uses"] if u["trip"] == trip and u["who"] == who), None)
         if not u: return no("not_valid")
         p["uses"].remove(u); p["left"] += 1; s._t("passes", i); return {"ok": True, "left": p["left"]}
+
+    # ---- vehicles on the deck of a ferry: one belongs to a ticket and goes where the ticket goes
+    def set_deck(s, vehicle, cm, kg, by):
+        """How much deck and weight a ship has for vehicles; 0 for none. Never less than what is sold on a coming trip."""
+        v = s.s["vehicles"].get(vehicle)
+        if not s.may(by, "set_up"): return no("not_allowed")
+        if not v: return no("no_route")
+        if not whole(cm) or not whole(kg): return no("not_whole")
+        for t in s.s["trips"].values():
+            if t["vehicle"] == vehicle and t["state"] == "planned" and s.end(t) > s.now():
+                u = s.deck(t["id"], 0, len(s.route(t)["stops"]) - 1)
+                if u["cm"] > cm or u["kg"] > kg: return no("lose", who=t["id"])
+        v["deck"] = {"cm": cm, "kg": kg} if cm else None; s._t("vehicles", vehicle); return {"ok": True}
+    def set_cars(s, route, prices, by):
+        """What a vehicle costs on this line: a car and a truck for each half metre, a motorbike once. A kind without a price is not taken."""
+        r = s.s["routes"].get(route)
+        if not s.may(by, "set_up"): return no("not_allowed")
+        if not r: return no("no_route")
+        if set(prices) - set(L["boat"]["deck"]) or not all(whole(n, 1) for n in prices.values()): return no("not_whole")
+        r["rules"] = {**r["rules"], "cars": dict(prices) or None}; s._t("routes", route); return {"ok": True}
+    def _on_deck(s, t): return bool(t.get("car")) and s._live(t) and (not t["seat"] or any(x is t for x in s._seated(t["trip"], t["seat"])))
+    def deck(s, trip, a, z, but=None):
+        """The most deck and weight that vehicles take on any part of the way between two stops."""
+        l = [t for t in s.by_trip.get(trip, []) if t["id"] != but and s._on_deck(t) and s.order(t["order"])["state"] != "released"]; at_ = lambda k: max([0] + [sum(t["car"][k] for t in l if t["from"] <= i < t["to"]) for i in range(a, z)])
+        return {"cm": at_("cm"), "kg": at_("kg")}
+    def car_price(s, route, kind, cm):
+        n = ((s.s["routes"][route]["rules"].get("cars") or {}).get(kind)); return None if n is None else n if kind == "motorbike" else n * -(-cm // 50)
+    def car_why(s, trip, a, z, kind, cm, but=None):
+        """Why this vehicle cannot come, or None."""
+        k, x = L["boat"]["deck"].get(kind), s.trip(trip)
+        if k is None or s.car_price(x["route"], kind, 100) is None: return "not_taken"
+        if not whole(cm, 1): return "not_whole"
+        if not k["least_cm"] <= cm <= k["most_cm"]: return "length"
+        d, u = s.s["vehicles"][x["vehicle"]].get("deck") or {"cm": 0, "kg": 0}, s.deck(trip, a, z, but); return "deck" if u["cm"] + cm > d["cm"] or u["kg"] + k["kg"] > d["kg"] else None
+    def put_car(s, ticket, kind, cm, by):
+        t = s.ticket(ticket)
+        if not t or not s._live(t) or not t["seat"] or t.get("car") or s.order(t["order"])["state"] == "released": return no("state")
+        if not s.may(by, "crew") and by != t["who"]: return no("not_allowed")
+        why = s.car_why(t["trip"], t["from"], t["to"], kind, cm)
+        if why: return no(why)
+        o = s.order(t["order"]); price = s.car_price(s.trip(t["trip"])["route"], kind, cm); t["car"] = {"kind": kind, "cm": cm, "kg": L["boat"]["deck"][kind]["kg"], "price": price}; o["extra"] += price
+        if o["state"] == "held": o["total"] += price                              # paid together with the seats
+        s._t("tickets", ticket); s.settle(o); return {"ok": True, "price": price}
+    def measure(s, ticket, cm, by):
+        """The real length at the gate: the price of its own step, and only while there is room."""
+        t = s.ticket(ticket)
+        if not s.may(by, "crew"): return no("not_allowed")
+        if not t or not t.get("car") or not s._live(t): return no("state")
+        why = s.car_why(t["trip"], t["from"], t["to"], t["car"]["kind"], cm, ticket)
+        if why: return no(why)
+        o, c = s.order(t["order"]), t["car"]; price = s.car_price(s.trip(t["trip"])["route"], c["kind"], cm); more = price - c["price"]; o["extra"] += more; t["car"] = {**c, "cm": cm, "price": price}; s._t("tickets", ticket); s.settle(o); return {"ok": True, "price": price, "more": more}
+    def _car_off(s, t):
+        if t.get("car"): o = s.order(t["order"]); o["extra"] -= t["car"]["price"]; t["car"] = None; s._t("tickets", t["id"]); s.settle(o)
+    def _no_room(s, t):
+        """The ticket has another place now: a vehicle that does not fit there stays behind and its price is owed back."""
+        if not t.get("car"): return False
+        c = t["car"]; why = s.car_why(t["trip"], t["from"], t["to"], c["kind"], c["cm"], t["id"])
+        if why: s._car_off(t)
+        return bool(why)
 
     # ---- the day's costs (ts/src/lineops.ts)
     def set_costs(s, trip, c, by):

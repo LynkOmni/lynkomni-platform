@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "d7daabe5e0db7d733935352ede2a8d020c17f7590c6eddb4941d85de5bd729b0",
+ "source_sha256": "abb79ef5b299c390c9aed0f9d726ba6b1ddcb87ce9dca4e9962f33f3ebec0a0f",
  "texts": {
   "bc_a_add": "다른 것 추가",
   "bc_a_alone": "한 부분을 취소해도 나머지는 그대로입니다.",
@@ -339,6 +339,7 @@
   "bc_l_bed_women": "여성끼리만",
   "bc_l_car": "내 차량",
   "bc_l_car_no": "이 차량을 실을 자리가 없습니다. 다른 운행을 선택하세요.",
+  "bc_l_car_off": "이 배에는 고객님의 차량을 실을 자리가 없습니다. 차량 요금은 환불됩니다. 좌석 예약은 그대로입니다.",
   "bc_l_changed": "승강장이 바뀌었습니다. 이전은 {was}입니다.",
   "bc_l_closed": "{stop}은(는) 닫혀 있어요. 어떤 것이 좋으세요?",
   "bc_l_delay": "이 여행은 늦었습니다. {amount}을(를) 돌려받습니다.",

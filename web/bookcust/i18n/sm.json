@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "d7daabe5e0db7d733935352ede2a8d020c17f7590c6eddb4941d85de5bd729b0",
+ "source_sha256": "abb79ef5b299c390c9aed0f9d726ba6b1ddcb87ce9dca4e9962f33f3ebec0a0f",
  "texts": {
   "bc_a_add": "Faʻaopoopo se mea",
   "bc_a_alone": "Afai e te faʻaleaogā se vaega, e tumau isi.",
@@ -339,6 +339,7 @@
   "bc_l_bed_women": "Faʻatasi ma tamaʻitaʻi naʻo i latou",
   "bc_l_car": "Lau taʻavale",
   "bc_l_car_no": "E leai se avanoa mo lenei taʻavale. Filifili se isi malaga.",
+  "bc_l_car_off": "E leai se avanoa i lenei vaʻa mo lau taʻavale. E toe faʻafoʻi atu ia te ʻoe lona tau. O loʻo taofia pea lou nofoa.",
   "bc_l_changed": "Ua suia le tulaga. O le {was} muamua.",
   "bc_l_closed": "Ua tapunia {stop}. O le ā e fetaui mo oe?",
   "bc_l_delay": "Na tuai lenei malaga. E toe foʻi atu ia te oe le {amount}.",

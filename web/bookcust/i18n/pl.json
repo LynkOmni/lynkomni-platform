@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "d7daabe5e0db7d733935352ede2a8d020c17f7590c6eddb4941d85de5bd729b0",
+ "source_sha256": "abb79ef5b299c390c9aed0f9d726ba6b1ddcb87ce9dca4e9962f33f3ebec0a0f",
  "texts": {
   "bc_a_add": "Dodaj coś",
   "bc_a_alone": "Jeśli odwołasz jedną część, pozostałe zostają.",
@@ -339,6 +339,7 @@
   "bc_l_bed_women": "Tylko z kobietami",
   "bc_l_car": "Twój pojazd",
   "bc_l_car_no": "Nie ma miejsca dla tego pojazdu. Wybierz inny przejazd.",
+  "bc_l_car_off": "Na tym statku nie ma miejsca dla Twojego pojazdu. Jego cena zostanie Ci zwrócona. Twoje miejsce siedzące pozostaje zarezerwowane.",
   "bc_l_changed": "Peron się zmienił. Wcześniej był {was}.",
   "bc_l_closed": "Przystanek {stop} jest zamknięty. Co Ci odpowiada?",
   "bc_l_delay": "Ten przejazd był opóźniony. Otrzymasz zwrot {amount}.",

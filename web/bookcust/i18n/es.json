@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "d7daabe5e0db7d733935352ede2a8d020c17f7590c6eddb4941d85de5bd729b0",
+ "source_sha256": "abb79ef5b299c390c9aed0f9d726ba6b1ddcb87ce9dca4e9962f33f3ebec0a0f",
  "texts": {
   "bc_a_add": "Añadir algo",
   "bc_a_alone": "Si cancela una parte, las demás se quedan.",
@@ -339,6 +339,7 @@
   "bc_l_bed_women": "Solo con mujeres",
   "bc_l_car": "Su vehículo",
   "bc_l_car_no": "No hay sitio para este vehículo. Elija otro viaje.",
+  "bc_l_car_off": "En este barco no hay sitio para su vehículo. Se le devuelve su precio. Su asiento sigue reservado.",
   "bc_l_changed": "El andén ha cambiado. Era el {was}.",
   "bc_l_closed": "{stop} está cerrada. ¿Qué le conviene?",
   "bc_l_delay": "Este viaje llegó tarde. Recupera {amount}.",

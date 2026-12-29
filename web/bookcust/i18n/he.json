@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "d7daabe5e0db7d733935352ede2a8d020c17f7590c6eddb4941d85de5bd729b0",
+ "source_sha256": "abb79ef5b299c390c9aed0f9d726ba6b1ddcb87ce9dca4e9962f33f3ebec0a0f",
  "texts": {
   "bc_a_add": "להוסיף משהו",
   "bc_a_alone": "אם מבטלים חלק אחד, האחרים נשארים.",
@@ -339,6 +339,7 @@
   "bc_l_bed_women": "עם נשים בלבד",
   "bc_l_car": "הרכב שלך",
   "bc_l_car_no": "אין מקום לרכב הזה. יש לבחור נסיעה אחרת.",
+  "bc_l_car_off": "אין מקום לרכב שלך באונייה הזאת. המחיר שלו מוחזר אליך. המושב שלך נשאר שמור.",
   "bc_l_changed": "הרציף השתנה. הוא היה {was}.",
   "bc_l_closed": "{stop} סגורה. מה מתאים לך?",
   "bc_l_delay": "הנסיעה הזאת איחרה. מוחזר לך {amount}.",

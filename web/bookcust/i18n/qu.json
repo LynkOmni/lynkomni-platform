@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "d7daabe5e0db7d733935352ede2a8d020c17f7590c6eddb4941d85de5bd729b0",
+ "source_sha256": "abb79ef5b299c390c9aed0f9d726ba6b1ddcb87ce9dca4e9962f33f3ebec0a0f",
  "texts": {
   "bc_a_add": "Imatapas yapay",
   "bc_a_alone": "Huk rakita sayachiptiyki, hukkunaqa qhipakun.",
@@ -339,6 +339,7 @@
   "bc_l_bed_women": "Warmikunallawan",
   "bc_l_car": "Carroyki",
   "bc_l_car_no": "Manam kay carropaq kiti kanchu. Huk puriyta akllay.",
+  "bc_l_car_off": "Kay barcopi mana k’iti kanchu carroykipaq. Chaninqa kutichisunkim. Tiyanaykiqa waqaychasqallam.",
   "bc_l_changed": "Suyana kiti tikrakun. Ñawpaqqa {was} karqan.",
   "bc_l_closed": "{stop} wichqasqam. ¿Imataq allin qampaq?",
   "bc_l_delay": "Kay puriy qhipakurqan. {amount} kutichisunki.",

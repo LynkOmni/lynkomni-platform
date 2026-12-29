@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "d7daabe5e0db7d733935352ede2a8d020c17f7590c6eddb4941d85de5bd729b0",
+ "source_sha256": "abb79ef5b299c390c9aed0f9d726ba6b1ddcb87ce9dca4e9962f33f3ebec0a0f",
  "texts": {
   "bc_a_add": "Ƙara wani abu",
   "bc_a_alone": "Idan ka soke ɓangare ɗaya, sauran suna nan.",
@@ -339,6 +339,7 @@
   "bc_l_bed_women": "Tare da mata kawai",
   "bc_l_car": "Abin hawanka",
   "bc_l_car_no": "Babu wuri ga wannan abin hawa. Zaɓi wata tafiya.",
+  "bc_l_car_off": "Babu wuri a wannan jirgin don motarka. Za a mayar maka da kuɗinta. Kujerarka tana nan a ajiye.",
   "bc_l_changed": "Dandamali ya canja. Da shi ne {was}.",
   "bc_l_closed": "An rufe {stop}. Me ya fi dace maka?",
   "bc_l_delay": "Wannan tafiya ta makara. Za a mayar maka {amount}.",

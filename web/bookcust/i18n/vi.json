@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "d7daabe5e0db7d733935352ede2a8d020c17f7590c6eddb4941d85de5bd729b0",
+ "source_sha256": "abb79ef5b299c390c9aed0f9d726ba6b1ddcb87ce9dca4e9962f33f3ebec0a0f",
  "texts": {
   "bc_a_add": "Thêm dịch vụ",
   "bc_a_alone": "Nếu bạn hủy một phần, các phần khác vẫn giữ.",
@@ -339,6 +339,7 @@
   "bc_l_bed_women": "Chỉ với phụ nữ",
   "bc_l_car": "Xe của bạn",
   "bc_l_car_no": "Không còn chỗ cho xe này. Hãy chọn chuyến khác.",
+  "bc_l_car_off": "Tàu này không còn chỗ cho xe của bạn. Tiền xe được hoàn lại cho bạn. Ghế của bạn vẫn được giữ.",
   "bc_l_changed": "Sân ga đã đổi. Trước đó là {was}.",
   "bc_l_closed": "{stop} đã đóng. Bạn muốn chọn cách nào?",
   "bc_l_delay": "Chuyến này bị chậm. Bạn được hoàn {amount}.",

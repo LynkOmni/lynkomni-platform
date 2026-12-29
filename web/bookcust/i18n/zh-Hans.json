@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "d7daabe5e0db7d733935352ede2a8d020c17f7590c6eddb4941d85de5bd729b0",
+ "source_sha256": "abb79ef5b299c390c9aed0f9d726ba6b1ddcb87ce9dca4e9962f33f3ebec0a0f",
  "texts": {
   "bc_a_add": "添加其他",
   "bc_a_alone": "取消其中一项，其他的仍然保留。",
@@ -339,6 +339,7 @@
   "bc_l_bed_women": "只与女性同住",
   "bc_l_car": "您的车辆",
   "bc_l_car_no": "没有位置放这辆车。请选择其他行程。",
+  "bc_l_car_off": "这艘船没有空位给您的车辆。车费会退还给您。您的座位仍然保留。",
   "bc_l_changed": "站台已更改。原来是{was}。",
   "bc_l_closed": "{stop} 已关闭。您想怎么安排？",
   "bc_l_delay": "这趟行程晚点了。您会收到退款{amount}。",

@@ -26,12 +26,23 @@ def day(seed, zone, rules):
     r = [act("add_route", {"name": n, "company": c, "currency": "RWF", "stops": stops(l), "rules": rules, "fares": [{"from": 0, "upto": u}], "papers": {"RW": [], "*": ["passport"]} if n == "A" else None}, "o")["id"] for n, c, l, u in (("A", "Volta", names, [0, 1000, 2500, 6000]), ("B", "Other", names[1:], [0, 1600, 5200]))]
     act("add_route", {"name": "x", "company": "Volta", "currency": "RWF", "stops": stops(names[:1]), "rules": rules, "fares": [], "papers": None}, "o"); act("add_route", {"name": "x", "company": "Volta", "currency": "RWF", "stops": stops(names), "rules": rules, "fares": [{"from": 0, "upto": [0, 9, 8, 10]}], "papers": None}, "o")
     v = [act("add_vehicle", {"name": n, "owner": "Ada", "seats": [seat(i) for i in range(k) if lift or i], "lift": lift, "hold_kg": 90}, "m")["id"] for n, k, lift in (("Big", 9, True), ("Small", 6, True), ("NoLift", 8, False))]
+    act("set_deck", v[0], 2000, 40000, "m"); act("set_deck", v[1], 900, 9000, "m"); act("set_deck", v[2], 1500, 35000, "c"); act("set_deck", v[2], 700, 35000, "m"); [act("set_cars", y, {"car": 150}, "m") for y in r[2:]]; act("set_cars", r[0], {"car": 200, "truck": 350, "motorbike": 700}, "m"); act("set_cars", r[1], {"car": 150}, "m"); act("set_cars", r[1], {"bus": 150}, "m")
     trips = [x["id"] for x in (act("add_trip", {"route": rnd.choice(r), "vehicle": v[i % 3], "driver": rnd.choice(["Eric", "Jean"]), "date": "2026-12-08", "minute": 11 * 60 + i * 37}, "o") for i in range(18)) if x["ok"]]
     orders, tickets, bags, passes, keys, codes = [], [], [], [], 0, {}
     def seen(x):
         for k, c in (x.get("codes") or {}).items(): codes[k] = "#" + c; tickets.append(k)
         if x.get("code"): codes[x["id"]] = "#" + x["code"]; tickets.append(x["id"])
         return x
+    # two cars and a smaller ship: the second car stays behind; and a car whose owner goes on another trip that has no deck left
+    nx = act("add_trip", {"route": r[1], "vehicle": v[0], "driver": "Ada", "date": "2026-12-09", "minute": 600}, "o"); n2 = act("add_trip", {"route": r[1], "vehicle": v[1], "driver": "Ben", "date": "2026-12-09", "minute": 900}, "o")
+    if nx["ok"] and n2["ok"]:
+        got = []
+        for i, (tr, cm) in enumerate([(nx["id"], 480), (nx["id"], 500), (n2["id"], 600)]):
+            h = act("hold", tr, 0, 1, [{"who": f"z{i}", "age": 40, "nation": "RW"}], f"z{i}", f"z{i}", "front_desk", None, "")
+            if h["ok"]: k = e.order(h["id"])["tickets"][0]; act("put_car", k, "car", cm, "d"); seen(act("agree", h["id"], "d")); got.append(k)
+        act("measure", got[0], 610, "c"); act("measure", got[0], 480, "c"); act("refit", v[1], [seat(i) for i in range(6)], True, "Same", "m"); act("swap", nx["id"], v[2], "d", 0)
+        off = act("cancel_trip", nx["id"], "m")
+        if off["ok"]: act("rescue", off["people"], [], w["t"] + 40 * H, "d")
     for n in range(220):
         w["t"] += rnd.choice([5, 30, 60, 200]); k = rnd.random(); trip = rnd.choice(([x for x in trips if e.trip(x)["state"] == "planned" and e.end(e.trip(x)) > w["t"]] or trips)[:3]); last = len(e.route(e.trip(trip))["stops"]) - 1; tk = rnd.choice(tickets) if tickets else "tk0"
         if k < .38:
@@ -47,6 +58,7 @@ def day(seed, zone, rules):
             keys += 1; h = act("hold", trip, a, z, people, f"cu{rnd.randrange(40)}", f"k{keys if rnd.random() < .95 else 1}", rnd.choice(["lynkbooking", "front_desk"]), None, rnd.choice(["", "", "TEN"]))
             if h["ok"]:
                 orders.append(h["id"])
+                if rnd.random() < .8: kind = rnd.choice(["car", "car", "car", "truck", "motorbike"]); act("put_car", e.order(h["id"])["tickets"][0], kind, 100 if kind == "motorbike" else rnd.choice([430, 480, 700, 700, 50]), rnd.choice(["c", "c", "c", "c", "x"]))
                 if rnd.random() < .8: seen(act("paid", h["id"], rnd.choice([h["total"], h["total"], max(1, h["total"] - 100)]) or 1, f"r{n}"))
                 elif rnd.random() < .5: seen(act("agree", h["id"], rnd.choice(["d", "c"])))
         elif k < .46: c = e.ticket(tk); who = rnd.choice(["d", c["who"] if c else "x", "x"]); act("cancel", tk, "operator" if who == "d" else "customer", who)
@@ -68,6 +80,7 @@ def day(seed, zone, rules):
         elif k < .83 and bags: b = rnd.choice(bags); act("claim", b, rnd.choice([500, 90000]), "d"); act("claim_yes", b, rnd.choice(["d", "m"]))
         elif k < .86: x = act("sell_pass", f"cu{n}", 2, 3000, "d"); passes.append(x["id"])
         elif k < .91 and passes: act(rnd.choice(["use_pass", "use_pass", "use_pass", "pass_back"]), rnd.choice(passes), rnd.choice(trips), rnd.choice(["a", "b"]))
+        elif k < .911 and rnd.random() < .05: act("set_deck", rnd.choice(v), rnd.choice([0, 600, 3000]), 60000, "m")
         elif k < .915: act("platform", trip, rnd.randrange(last), rnd.choice(["1", "2", "3a"]), "c")
         elif k < .92: act("set_help", rnd.choice(names), "2026-12-08", rnd.choice([0, 1, 3]), rnd.random() < .8, "c"); act("help_for", tk)
         elif k < .925: act("delay", trip, rnd.choice([30, 60, 130]), "d")
@@ -76,11 +89,12 @@ def day(seed, zone, rules):
         elif k < .97 and len(tickets) > 1:
             pair = next(((x, y) for x in tickets for y in tickets if x != y and e._live(e.ticket(x)) and e.ticket(y)["state"] == "live" and 0 <= e.at(e.ticket(y)["trip"], e.ticket(y)["from"]) - e.at(e.ticket(x)["trip"], e.ticket(x)["to"]) and e.at(e.ticket(y)["trip"], e.ticket(y)["from"]) < w["t"] + 1500), (rnd.choice(tickets), tk))
             act("one_ticket", *pair); act("late", e.ticket(pair[0])["trip"], 9000, "c"); w["t"] += 1500; seen(act("missed", pair[1], "d"))
+        elif k < .975: act("measure", rnd.choice([t["id"] for t in e.s["tickets"].values() if t.get("car")] or [tk]), rnd.choice([440, 510, 990, 1200]), rnd.choice(["c", "c", "x"]))
         elif k < .98: act("reseat", tk, rnd.choice([None, "5", "4"]), "c")
         elif k < .99: act("set_fares", r[0], w["t"] + 60, [0, 1100, 2600, 6100], "m"); act("refit", rnd.choice(v), [seat(i) for i in range(rnd.choice([5, 9]))], True, "New seats", "m")
         else:
             keys += 1; act("join_sales", [{"key": f"off{keys}-{j}", "trip": trip, "from": 0, "to": last, "people": [{"who": f"q{j}", "age": 30, "seat": "6", "nation": "RW"}], "customer": f"q{j}", "t": w["t"] - 60 + j, "amount": 6000} for j in range(2)])
-    end = lambda: json.loads(json.dumps({"tickets": [[t["id"], t["trip"], t["from"], t["to"], t["seat"], t["price"], t["state"], t["moved"], t["fee"]] for t in e.s["tickets"].values()], "orders": [[o["id"], o["state"], o["total"], o["owed_back"], o["extra"]] for o in e.s["orders"].values()], "bags": [[b["id"], b["ticket"], b["price"], len(b["steps"])] for b in e.s["bags"].values()]}))
+    end = lambda: json.loads(json.dumps({"tickets": [[t["id"], t["trip"], t["from"], t["to"], t["seat"], t["price"], t["state"], t["moved"], t["fee"], (t.get("car") or {}).get("cm")] for t in e.s["tickets"].values()], "orders": [[o["id"], o["state"], o["total"], o["owed_back"], o["extra"]] for o in e.s["orders"].values()], "bags": [[b["id"], b["ticket"], b["price"], len(b["steps"])] for b in e.s["bags"].values()]}))
     was = end(); again = Lines(PEOPLE, lambda: w["t"], code, lambda c: "#" + c, json.loads(json.dumps(e.s))); assert {k: {x: [y["id"] for y in l] for x, l in v.items() if l} for k, v in again.on.items() if any(v.values())} == {k: {x: sorted((y["id"] for y in l), key=lambda i: int(i[2:])) for x, l in v.items() if l} for k, v in e.on.items() if any(v.values())}, "a restart seats everybody as they were"
     return {"zone": zone, "steps": steps, "end": was}
 

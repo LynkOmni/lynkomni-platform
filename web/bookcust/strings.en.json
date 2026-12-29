@@ -913,5 +913,6 @@
  "bc_work_reason": "Your company wants to know what the trip is for.",
  "bc_work_over": "Your company's rules do not allow this trip.",
  "bc_work_reason_how": "Write a few words in the box.",
- "bc_work_over_how": "Choose a lower price, or pay for it yourself."
+ "bc_work_over_how": "Choose a lower price, or pay for it yourself.",
+ "bc_l_car_off": "There is no room for your vehicle on this ship. Its price goes back to you. Your seat stays booked."
 }

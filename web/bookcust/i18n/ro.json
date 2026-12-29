@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "d7daabe5e0db7d733935352ede2a8d020c17f7590c6eddb4941d85de5bd729b0",
+ "source_sha256": "abb79ef5b299c390c9aed0f9d726ba6b1ddcb87ce9dca4e9962f33f3ebec0a0f",
  "texts": {
   "bc_a_add": "Adăugați ceva",
   "bc_a_alone": "Dacă anulați o parte, celelalte rămân.",
@@ -339,6 +339,7 @@
   "bc_l_bed_women": "Doar cu femei",
   "bc_l_car": "Vehiculul dvs.",
   "bc_l_car_no": "Nu este loc pentru acest vehicul. Alege altă călătorie.",
+  "bc_l_car_off": "Pe această navă nu este loc pentru vehiculul dumneavoastră. Prețul lui vi se returnează. Locul dumneavoastră rămâne rezervat.",
   "bc_l_changed": "Peronul s-a schimbat. Era {was}.",
   "bc_l_closed": "{stop} este închisă. Ce vă convine?",
   "bc_l_delay": "Această călătorie a întârziat. Primești înapoi {amount}.",

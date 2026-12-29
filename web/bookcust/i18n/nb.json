@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "d7daabe5e0db7d733935352ede2a8d020c17f7590c6eddb4941d85de5bd729b0",
+ "source_sha256": "abb79ef5b299c390c9aed0f9d726ba6b1ddcb87ce9dca4e9962f33f3ebec0a0f",
  "texts": {
   "bc_a_add": "Legg til noe",
   "bc_a_alone": "Hvis du avbestiller én del, blir de andre stående.",
@@ -339,6 +339,7 @@
   "bc_l_bed_women": "Bare med kvinner",
   "bc_l_car": "Kjøretøyet ditt",
   "bc_l_car_no": "Det er ikke plass til dette kjøretøyet. Velg en annen tur.",
+  "bc_l_car_off": "Det er ikke plass til kjøretøyet ditt på dette skipet. Du får prisen tilbake. Setet ditt er fortsatt bestilt.",
   "bc_l_changed": "Plattformen er endret. Den var {was}.",
   "bc_l_closed": "{stop} er stengt. Hva passer for deg?",
   "bc_l_delay": "Denne turen var forsinket. Du får {amount} tilbake.",

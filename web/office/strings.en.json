@@ -10443,7 +10443,7 @@
  "ln_storm_done": "Moved: {n}. Still without a place: {m}",
  "ln_why_jackets": "There are not enough life jackets.",
  "ln_why_mix": "These may not travel together, or there are too many people for dangerous goods.",
- "ln_why_deck": "This is too long or too heavy for this sailing.",
+ "ln_why_deck": "There is no room or weight left on the deck for this vehicle.",
  "ln_help": "Help getting on and off",
  "ln_platform_n": "Platform {n}",
  "ln_platform_was": "The platform changed. It was {was}.",
@@ -11824,5 +11824,12 @@
  "ln_pass_pays": "Trips paid for",
  "ln_pass_on": "{n} trips for the price of {m}",
  "ln_pass_rule": "People buy several trips at once for the price of fewer. With 0 trips this line has no pass. Passes already sold stay good.",
- "ln_pass_left": "Trips left: {n} of {m}"
+ "ln_pass_left": "Trips left: {n} of {m}",
+ "ln_cars": "Vehicles on the ferry",
+ "ln_cars_rule": "A car and a truck cost so much for each half metre, a motorbike one price. A vehicle is sold only while the deck has room and weight left.",
+ "ln_cars_none": "No price yet, so no vehicles are taken",
+ "ln_add_car": "Add a vehicle",
+ "ln_deck_used": "Deck used: {n} of {most} m. Weight: {k} of {w} t.",
+ "ln_why_lose": "Somebody on a coming trip would lose their place.",
+ "ln_car_behind": "No room on this ship for the vehicles of: {list}. Their price goes back."
 }
