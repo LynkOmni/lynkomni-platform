@@ -20,7 +20,7 @@ SAYS = {"empty": "write the text first", "plan": "opening tickets from an app co
 minute = lambda t: int(t // 60)
 # The steps that belong to the desk's people; each is one step of the engine, in the same order of arguments.
 STAFF = ("add_hours", "set_hours", "remove_hours", "add_team", "set_team", "remove_team", "set_times", "add_person", "set_person", "set_role", "remove_person", "add_kind", "set_kind", "remove_kind", "add_ready", "set_ready", "remove_ready",
-         "approve_ready", "add_article", "set_article", "approve_article", "put_back", "plan_article", "set_news", "file_article", "set_section", "remove_section", "set_label", "remove_label", "set_break", "remove_break", "take_break", "set_why", "remove_why", "set_mark", "remove_mark", "mark", "set_start", "remove_start", "step_done", "for_kinds", "set_basic", "set_known", "drop_known", "forget", "set_idle", "rule_back", "drop_form", "read_named", "hide", "label", "set_field", "remove_field", "fill", "set_most", "remove_article", "show_article", "add_rule", "set_rule", "remove_rule", "switch_rule", "set_report", "remove_report", "use_advice", "hush", "set_own_role", "remove_own_role", "set_sign_in", "remove_sign_in", "set_strict", "ask_data", "agree", "look", "try_start", "try_step", "try_stop", "go_live", "take_back", "take", "note", "wait_for", "solve", "pass_on", "ask", "answer_ask", "tie", "untie", "set_urgent", "change", "set_aside", "merge", "many", "set_macro", "answer_all", "set_time", "remove_time", "set_view", "remove_view", "ask_expert", "ask_yes", "say_yes", "drop_ask", "add_partner", "remove_partner", "away", "give_word", "split", "keep_from", "set_guide", "switch_guide", "remove_guide")
+         "approve_ready", "add_article", "set_article", "approve_article", "put_back", "plan_article", "set_news", "file_article", "set_section", "remove_section", "set_label", "remove_label", "set_break", "remove_break", "take_break", "set_why", "remove_why", "set_mark", "remove_mark", "mark", "set_start", "remove_start", "step_done", "for_kinds", "set_basic", "set_known", "drop_known", "forget", "set_sort", "remove_sort", "set_thing", "remove_thing", "about", "take_offer", "set_idle", "rule_back", "drop_form", "read_named", "hide", "label", "set_field", "remove_field", "fill", "set_most", "remove_article", "show_article", "add_rule", "set_rule", "remove_rule", "switch_rule", "set_report", "remove_report", "use_advice", "hush", "set_own_role", "remove_own_role", "set_sign_in", "remove_sign_in", "set_strict", "ask_data", "agree", "look", "try_start", "try_step", "try_stop", "go_live", "take_back", "take", "note", "wait_for", "solve", "pass_on", "ask", "answer_ask", "tie", "untie", "set_urgent", "change", "set_aside", "merge", "many", "set_macro", "answer_all", "set_time", "remove_time", "set_view", "remove_view", "ask_expert", "ask_yes", "say_yes", "drop_ask", "add_partner", "remove_partner", "away", "give_word", "split", "keep_from", "set_guide", "switch_guide", "remove_guide")
 MOVES = ("change", "many", "remove_person", "set_person", "set_role", "set_own_role", "pass_on", "remove_kind", "go_live", "take_back", "away", "keep_from", "set_guide", "switch_guide", "remove_guide")         # after these a waiting ticket may have somebody new
 
 
@@ -306,6 +306,25 @@ class OwnHelpDesks:
         d, at = s._desk(business), minute(time.time() if now is None else now); had = len(d.tickets); r = d.open(customer, name, how, text, lang, at, brand, kind, origin, country=country or s._country(customer))
         if r["ok"] and len(d.tickets) > had: s._assign(business, d, at, now); s._keep(business, "opened", s._number(d, r["id"]), now); s._tell(business, d.find(r["id"]), "received", now)
         return {**r, "promise": d.find(r["id"])["promise"] * 60} if r["ok"] else r
+    # ---- a question that belongs to another business: it goes there only after the customer's own yes
+    def _other(s, business, handle):
+        """The open desk of the business with this handle, never the same one; None when there is none."""
+        r = s.p.business.db.execute("select lynkoid from biz where username=?", (str(handle).strip().lstrip("@").lower(),)).fetchone(); return r[0] if r and r[0] != business and s.of(r[0]) else None
+    def offer(s, business, by, ticket, handle, now=None):
+        s._inside(business, by, now); d, to = s._desk(business), s._other(business, handle)
+        if not to: return no("not_found")
+        L = s.p.own_look.of(to); r = d.offer(by, ticket, to, L.now["main"]["look"]["name"] if L and "main" in L.now else str(handle).strip().lstrip("@"), minute(time.time() if now is None else now))
+        if r["ok"]: s._keep(business, "offered", s._number(d, ticket), now)
+        return r
+    def answer_offer(s, business, customer, ticket, ok, now=None):
+        """The customer's yes opens their question at the other desk, with the words they first asked and nothing else; a no leaves everything here."""
+        d, at = s._desk(business), minute(time.time() if now is None else now); t = d.find(ticket); to = (t.get("goes") or {}).get("to") if t and t["customer"] == customer else None
+        if ok and to and not s.of(to): return no("not_found")                              # that desk closed meanwhile: nothing is lost here
+        r = d.answer_offer(customer, ticket, ok is True, at); g = r.pop("goes", None)
+        if not r["ok"]: return r
+        s._keep(business, "offer_yes" if g else "offer_no", t["ref"], now)
+        if not g: return r
+        new = s.ask(g["to"], customer, t["name"], g["text"], g["lang"], "help_page", origin=f"from:{t['ref']}", now=now); return {**r, "business": g["to"], "ticket": new["id"], "promise": new["promise"]}
     def me_too(s, business, customer, name, lang, known, brand=None, now=None):
         """One press at the known problem on the help page: the customer's own ticket, tied to its main one."""
         d, at = s._desk(business), minute(time.time() if now is None else now); had = len(d.tickets); r = d.me_too(customer, name, lang, known, at, brand, s._country(customer))

@@ -136,7 +136,7 @@ class OwnHelpTest(unittest.TestCase):
         t = self.ask()["id"]; mine = lambda: [x for x in self.p.notifier.lines.values() if x["kind"] == "own_help_given"]; self.assertEqual([x["person"] for x in mine()], ["ama"]); self.k.tick("kivu", MON + 60); self.assertEqual(len(mine()), 1); self.assertNotIn("delivery", json.dumps(mine(), default=str).lower())
 
     def test_all_the_business_s_data_in_one_file(self):
-        self.ask(); x = self.k.take_data("kivu", "ama", MON); self.assertEqual(len(x["tickets"]), 1); self.assertEqual(sorted(x), sorted(["made", "hours", "teams", "people", "kinds", "ready", "articles", "rules", "guides", "tickets", "reports", "times", "views", "partners", "labels", "fields", "sections", "look", "breaks", "whys", "marks", "starts", "basics", "known", "old_tickets"])); json.dumps(x)
+        self.ask(); x = self.k.take_data("kivu", "ama", MON); self.assertEqual(len(x["tickets"]), 1); self.assertEqual(sorted(x), sorted(["made", "hours", "teams", "people", "kinds", "ready", "articles", "rules", "guides", "tickets", "reports", "times", "views", "partners", "labels", "fields", "sections", "look", "breaks", "whys", "marks", "starts", "basics", "known", "sorts", "things", "old_tickets"])); json.dumps(x)
 
     def test_a_small_form_inside_a_ticket_ready_forms_earlier_rules_and_going_off_shift_by_itself(self):
         """The form asks two things; the second only after 'Broken'. Its answers come as the customer's own message, and no event carries a word of it."""
@@ -166,6 +166,14 @@ class OwnHelpTest(unittest.TestCase):
         for x in ("203.0.113.7", "198.51.100.7"): self.assertNotIn(x, self.log() + json.dumps(self.k.of("kivu").state()))
         self.assertEqual(self.k._held("At Kivu Fresh, Kivu", ["Kivu", "Kivu Fresh"]), ("At {own_0}, {own_1}", ["Kivu Fresh", "Kivu"])); self.assertEqual(self.k._back("Chez {own_0}", ["Kivu Fresh"]), "Chez Kivu Fresh")
         self.do("ben", "forget", "jean", ok=False); self.do("ama", "forget", "jean"); self.assertNotIn("jean", json.dumps(self.k.of("kivu").state()).lower()); self.assertNotIn("jean", self.log().lower())
+
+    def test_a_question_goes_to_another_business_only_after_the_customers_yes_and_only_its_first_words(self):
+        self.p.billing.set_plan("kivu", "lynksupport", "max"); self.p.shared.set_role("goma", "zoe", "owner", "platform"); self.k.start("goma", "zoe", "Zoe", ["en"], "Repairs", "Shop", 0, MON); self.k._other = lambda business, handle: "goma" if handle == "goma" else None
+        t = self.ask(text="My pump is broken")["id"]; self.k.say("kivu", "ama", t, "It is a secret of the shop", 9, now=MON); self.do("ama", "note", t, "He is angry")
+        self.assertEqual(self.k.offer("kivu", "ama", t, "nobody", MON)["why"], "not_found"); self.assertTrue(self.k.offer("kivu", "ama", t, "goma", MON)["ok"]); self.assertEqual(self.k.of("goma").tickets, []); self.assertEqual(self.k.of("kivu").for_customer("jean", t)["goes"]["text"], "My pump is broken")
+        self.assertEqual(self.k.answer_offer("kivu", "kofi", t, True, MON)["why"], "not_found"); r = self.k.answer_offer("kivu", "jean", t, True, MON); there = self.k.of("goma").tickets; self.assertEqual((r["business"], len(there), there[0]["customer"], there[0]["text"]), ("goma", 1, "jean", "My pump is broken"))
+        for word in ("secret", "angry"): self.assertNotIn(word, json.dumps(there))
+        self.assertEqual(self.k.of("kivu").find(t)["step"], "solved"); self.assertNotIn("pump", self.log())
 
     def test_a_change_is_tried_on_past_tickets_goes_live_and_comes_back_and_nothing_of_it_reaches_a_customer_or_the_log(self):
         """Worked by hand: 9 past tickets. The 6 about refunds were passed from Help to Money, which solved them; the 3 others stayed with Help. Now 3 of 9

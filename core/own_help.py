@@ -94,6 +94,11 @@ def in_net(address, x):
     n = net_of(x); return bool(n) and a.version == n.version and a in n
 
 
+def fits(f, v):
+    """Is this an answer to that field? A real day, a whole number or one with a point, one of its choices, yes or no."""
+    k = f["kind"]; return k == "text" or (bool(re.fullmatch(r"-?[0-9]{1,15}(\.[0-9]{1,6})?", v)) if k == "number" else real_day(v) if k == "day" else v in f["choices"] if k == "choice" else v in ("yes", "no"))
+
+
 def answer_for(text, lang, country):
     """One customer's own words out of an answer to many: their language and country ("fr@CM"), then their language."""
     base = lang.split("-")[0]
@@ -113,7 +118,7 @@ BASICS = {"open_days": 14, "signed_in": False, "words": [], "nets": []}
 
 
 class OwnHelp:
-    LISTS = ("hours", "teams", "people", "kinds", "ready", "articles", "rules", "guides", "tickets", "log", "told", "reports", "hushed", "roles", "waits", "times", "views", "partners", "labels", "fields", "sections", "breaks", "whys", "marks", "starts", "known")
+    LISTS = ("hours", "teams", "people", "kinds", "ready", "articles", "rules", "guides", "tickets", "log", "told", "reports", "hushed", "roles", "waits", "times", "views", "partners", "labels", "fields", "sections", "breaks", "whys", "marks", "starts", "known", "sorts", "things")
 
     def __init__(s, tier, owner, first, clean=lambda x: x, new_ref=None):
         """clean hides card numbers and codes before a text is kept; new_ref gives a ticket's public number (LOCASE-)."""
@@ -1048,7 +1053,7 @@ class OwnHelp:
         if f: return no("field", by=f["name"])
         s._end(t, by, at); return yes(id_)
 
-    def _end(s, t, by, at): s._resume(t, at); t.pop("word", None); t.pop("aside", None); t["step"], t["solved"], t["keep"] = "solved", at, limit(s.tier, "history_months"); t["opens"] = s.basics["open_days"] * 1440; s.known[:] = [k for k in s.known if k["main"] != t["id"]]; t.pop("mark", None); t["steps"].append({"at": at, "by": by, "what": "solved"}); s._run(t, "solved", at)
+    def _end(s, t, by, at): s._resume(t, at); t.pop("word", None); t.pop("aside", None); t["step"], t["solved"], t["keep"] = "solved", at, limit(s.tier, "history_months"); t["opens"] = s.basics["open_days"] * 1440; s.known[:] = [k for k in s.known if k["main"] != t["id"]]; t.pop("mark", None); t.pop("goes", None); t["steps"].append({"at": at, "by": by, "what": "solved"}); s._run(t, "solved", at)
 
     def assistant_solved(s, customer, id_, answer, at):
         """Solved by the business's assistant, only when the customer says it is; anything else goes to a person."""
@@ -1733,7 +1738,7 @@ class OwnHelp:
         for a in t["asks"]: a["text"], a["answer"] = "", a["answer"] and "-"
         for x in t["steps"]: x["by"] = gone if x["by"] in who else x["by"]; x.pop("why", None)
         if t["review"]: t["review"]["text"] = ""
-        t.update(customer=gone, name="", text="", said=""); t.pop("fields", None); t.pop("form", None); t.pop("plan", None); return files
+        t.update(customer=gone, name="", text="", said=""); t.pop("fields", None); t.pop("form", None); t.pop("plan", None); t.pop("goes", None); return files
 
     def forget(s, by, customer, at):
         """At the customer's own request: everything that names them goes, the figures stay."""
@@ -1769,6 +1774,92 @@ class OwnHelp:
         if s.basics[what] == value: return yes("")
         s.basics[what] = value; s._did(by, "basics_changed", what, at); return yes("")
     def from_here(s, address): return not s.basics["nets"] or not has(s.tier, R["basics"]["nets_from"]) or any(in_net(address, x) for x in s.basics["nets"])
+
+    # ---- records of the business's own, such as a machine or a car
+    def set_sort(s, by, id_, x, at):
+        """x: name and fields, each {name, kind, choices}. A field that stays keeps its number, so what was filled in stays too."""
+        G = R["things"]
+        if not s.may(by, "set_up"): return no("rights")
+        old = s._in(s.sorts, id_) if id_ else None; name = " ".join(x["name"].split()); rows = []
+        if id_ and not old: return no("not_found")
+        if not name: return no("empty")
+        if any(y is not old and plain(y["name"]) == plain(name) for y in s.sorts): return no("same")
+        if len(x["fields"]) > G["fields_max"]: return no("limit", limit=G["fields_max"])
+        for f in x["fields"]:
+            n = " ".join(f["name"].split()); c = list(dict.fromkeys(y.strip() for y in f.get("choices") or () if y.strip())) if f["kind"] == "choice" else []
+            if f["kind"] not in G["kinds"]: return no("not_found")
+            if not n or (f["kind"] == "choice" and len(c) < 2): return no("empty")
+            if any(plain(y["name"]) == plain(n) for y in rows): return no("same")
+            was = next((y for y in (old or {"fields": []})["fields"] if plain(y["name"]) == plain(n) and y["kind"] == f["kind"]), None); rows.append({"id": was["id"] if was else s._id("d"), "name": n, "kind": f["kind"], "choices": c})
+        if not old: return no("limit", limit=G["sorts_max"]) if len(s.sorts) >= G["sorts_max"] else s._put(s.sorts, "r", {"name": name, "fields": rows}, by, "sort_added", at)
+        old.update(name=name, fields=rows); keep = {f["id"]: f for f in rows}
+        for y in s.things:
+            if y["sort"] == id_: y["said"] = {k: v for k, v in y["said"].items() if k in keep and (keep[k]["kind"] != "choice" or v in keep[k]["choices"])}
+        s._did(by, "sort_changed", id_, at); return yes(id_)
+    def remove_sort(s, by, id_, at):
+        if not s.may(by, "set_up"): return no("rights")
+        x = s._in(s.sorts, id_)
+        if not x: return no("not_found")
+        return no("in_use") if any(y["sort"] == id_ for y in s.things) else s._drop(s.sorts, x, by, "sort_removed", at)
+    def set_thing(s, by, id_, x, at):
+        """x: sort, name and said, by the field's number. Whoever answers tickets may keep them."""
+        G = R["things"]
+        if not s.may(by, "answer"): return no("rights")
+        old = s._in(s.things, id_) if id_ else None; sort = s._in(s.sorts, old["sort"] if old else x["sort"]); name = " ".join(x["name"].split()); said = {}
+        if (id_ and not old) or not sort: return no("not_found")
+        if not name: return no("empty")
+        if any(y is not old and y["sort"] == sort["id"] and plain(y["name"]) == plain(name) for y in s.things): return no("same")
+        for f in sort["fields"]:
+            v = str(x["said"].get(f["id"], "")).strip()
+            if not v: continue
+            if not fits(f, v): return no("date" if f["kind"] == "day" else "field", by=f["id"])
+            said[f["id"]] = s.clean(v[:G["text_max"]]) if f["kind"] == "text" else v
+        if not old: return no("limit", limit=G["max"]) if len(s.things) >= G["max"] else s._put(s.things, "e", {"sort": sort["id"], "name": s.clean(name), "said": said}, by, "thing_added", at)
+        old.update(name=s.clean(name), said=said); s._did(by, "thing_changed", id_, at); return yes(id_)
+    def remove_thing(s, by, id_, at):
+        """Tickets about it stay as they are, only without it."""
+        if not s.may(by, "set_up"): return no("rights")
+        x = s._in(s.things, id_)
+        if not x: return no("not_found")
+        for t in s.tickets:
+            if t.get("thing") == id_: del t["thing"]
+        return s._drop(s.things, x, by, "thing_removed", at)
+    def about(s, by, id_, thing, at):
+        """What a ticket is about; "" for nothing. For the team only."""
+        t, bad = s._hand(by, id_)
+        if bad: return bad
+        if thing and not s._in(s.things, thing): return no("not_found")
+        if t.get("thing", "") == thing: return yes(id_)
+        if thing: t["thing"] = thing
+        else: del t["thing"]
+        t["steps"].append({"at": at, "by": by, "what": "about", "to": thing}); return yes(id_)
+    def same_thing(s, by, id_):
+        """The other tickets about the same record that this person may see, the newest first."""
+        t = s.sees(by, id_)
+        return [x["id"] for x in reversed(s.tickets) if x["id"] != id_ and x.get("thing") == t["thing"] and s.sees(by, x["id"])] if t and t.get("thing") else []
+
+    # ---- a question that belongs to another business
+    def offer(s, by, id_, to, name, at):
+        """to: the other desk; name: how the customer knows that business. Nothing leaves before their yes."""
+        t, bad = s._hand(by, id_)
+        if bad: return bad
+        if not has(s.tier, R["hand_over"]["from"]): return no("plan")
+        if not to or not name.strip(): return no("empty")
+        if t.get("goes") or t["main"] or any(x["main"] == id_ for x in s.tickets): return no("step")
+        t["goes"] = {"to": to, "name": name.strip(), "by": by, "at": at}; t["steps"].append({"at": at, "by": by, "what": "offered"}); return yes(id_)
+    def take_offer(s, by, id_, at):
+        t, bad = s._hand(by, id_)
+        if bad: return bad
+        if not t.get("goes"): return no("step")
+        del t["goes"]; t["steps"].append({"at": at, "by": by, "what": "offer_back"}); return yes(id_)
+    def answer_offer(s, customer, id_, ok, at):
+        """A yes gives what the other desk opens with, and solves this ticket; a no leaves everything here."""
+        t = s.find(id_)
+        if not t or t["customer"] != customer or not t.get("goes") or not s._is_open(t): return no("not_found")
+        g = t.pop("goes"); t["steps"].append({"at": at, "by": customer, "what": "goes_yes" if ok else "goes_no"})
+        if not ok: return yes(id_)
+        if s._guided(t): t["guide"]["why"] = "solved"
+        s._end(t, customer, at); return yes(id_, goes={"to": g["to"], "text": t["text"], "lang": t["lang"]})
 
     # ---- a problem the business knows about
     def set_known(s, by, id_, x, at):
@@ -2066,7 +2157,7 @@ class OwnHelp:
             w = next((w for w in s.waits if w["what"] == "take_data" and w["by"] == by and w["yes"] and w["till"] >= at), None)
             if not w: return None
             s.waits.remove(w)
-        s._did(by, "data_taken", "", at); return copy.deepcopy({"made": at, **{k: getattr(s, k) for k in ("basics", "known", "hours", "teams", "people", "kinds", "ready", "articles", "rules", "guides", "tickets", "reports", "times", "views", "partners", "labels", "fields", "sections", "breaks", "whys", "marks", "starts")}})
+        s._did(by, "data_taken", "", at); return copy.deepcopy({"made": at, **{k: getattr(s, k) for k in ("basics", "known", "sorts", "things", "hours", "teams", "people", "kinds", "ready", "articles", "rules", "guides", "tickets", "reports", "times", "views", "partners", "labels", "fields", "sections", "breaks", "whys", "marks", "starts")}})
 
     def finding(s, id_, at):
         """How the search for a person stands for this ticket, for the ring round the business's logo (chat register, identity.finding). "": nothing is
@@ -2093,4 +2184,4 @@ class OwnHelp:
         t = s.find(id_)
         if not s._with_them(t, customer): return None
         h = s.person(t["helper"]) if t["helper"] else None
-        return {"ref": t["ref"], "step": t["step"], **({"with": x} if (x := [{"name": w["name"], "yes": w["yes"], **({"left": True} if w.get("left") else {}), **({"as": w["as"]} if customer in (t["customer"], w["who"]) else {})} for w in t.get("with", ()) if w["name"] or customer == t["customer"]]) else {}), **({"merged": s.find(t["merged"])["ref"]} if t.get("merged") else {}), "helper": h["name"] if h else "", "promise": t["promise"], **({"word": t["word"]["until"]} if t.get("word") else {}), **({"time": t["time"]["at"]} if t.get("time") and t["time"]["who"] and t["step"] == "waiting" else {}), **({"guide": {"step": s._guide_text(x, t["lang"]) if (x := s._guide_step(t)) else "", "ask": x["ask"] if x else True, "did": list(t["guide"]["did"]), "of": t["guide"]["of"], **{k: copy.copy(t["guide"][k]) for k in ("on", "noes") if k in t["guide"]}}} if s._guided(t) else {"handed": True} if t.get("guide") and t["step"] == "waiting" else {}), **({"form": {"name": t["form"]["name"], "asks": copy.deepcopy(t["form"]["asks"])}} if t["customer"] == customer and "form" in t and "done" not in t["form"] and s._is_open(t) else {}), "messages": copy.deepcopy([m for m in t["messages"] if m["from"] != "note" and ("file" not in m or m["from"] == "customer" or m["file"]["state"] in SEEN)])}
+        return {"ref": t["ref"], "step": t["step"], **({"with": x} if (x := [{"name": w["name"], "yes": w["yes"], **({"left": True} if w.get("left") else {}), **({"as": w["as"]} if customer in (t["customer"], w["who"]) else {})} for w in t.get("with", ()) if w["name"] or customer == t["customer"]]) else {}), **({"merged": s.find(t["merged"])["ref"]} if t.get("merged") else {}), "helper": h["name"] if h else "", "promise": t["promise"], **({"word": t["word"]["until"]} if t.get("word") else {}), **({"time": t["time"]["at"]} if t.get("time") and t["time"]["who"] and t["step"] == "waiting" else {}), **({"guide": {"step": s._guide_text(x, t["lang"]) if (x := s._guide_step(t)) else "", "ask": x["ask"] if x else True, "did": list(t["guide"]["did"]), "of": t["guide"]["of"], **{k: copy.copy(t["guide"][k]) for k in ("on", "noes") if k in t["guide"]}}} if s._guided(t) else {"handed": True} if t.get("guide") and t["step"] == "waiting" else {}), **({"form": {"name": t["form"]["name"], "asks": copy.deepcopy(t["form"]["asks"])}} if t["customer"] == customer and "form" in t and "done" not in t["form"] and s._is_open(t) else {}), **({"goes": {"name": t["goes"]["name"], "text": t["text"]}} if t["customer"] == customer and t.get("goes") and s._is_open(t) else {}), "messages": copy.deepcopy([m for m in t["messages"] if m["from"] != "note" and ("file" not in m or m["from"] == "customer" or m["file"]["state"] in SEEN)])}
