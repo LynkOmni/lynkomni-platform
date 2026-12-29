@@ -56,7 +56,12 @@
     "collection_partners",
     "financing_partner",
     "protection_partner",
-    "svc_pay_in_parts"
+    "svc_pay_in_parts",
+    "pay_at_pump",
+    "charge_roaming",
+    "plug_and_charge",
+    "fleet_cards",
+    "fuel_suppliers"
    ]
   },
   {

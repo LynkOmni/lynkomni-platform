@@ -11959,6 +11959,218 @@
     "which roads and how many minutes old the speeds are, country by country"
    ],
    "cost": "paid"
+  },
+  {
+   "id": "nayax",
+   "name": "Nayax",
+   "slots": [
+    "pay_at_pump"
+   ],
+   "covers": [
+    "US",
+    "CA",
+    "GB",
+    "IL",
+    "@EEA"
+   ],
+   "how": [
+    "sdk"
+   ],
+   "auth": "token_header",
+   "sandbox": "on_request",
+   "route": "sales",
+   "signup": "https://www.nayax.com/",
+   "docs": "https://devzone.nayax.com/docs/integrate-pos-device/marshall-pro/getting-started/forecourt-architecture",
+   "ask_for": [
+    "terminal for pumps and its test unit",
+    "integration keys",
+    "which countries its service covers today"
+   ],
+   "cost": "paid"
+  },
+  {
+   "id": "gireve",
+   "name": "Gireve",
+   "slots": [
+    "charge_roaming"
+   ],
+   "covers": [
+    "@EEA",
+    "GB",
+    "CH"
+   ],
+   "how": [
+    "open_standard",
+    "rest_api"
+   ],
+   "auth": "token_header",
+   "sandbox": "on_request",
+   "route": "sales",
+   "signup": "https://www.gireve.com/",
+   "docs": "https://www.gireve.com/wp-content/uploads/2026/04/Gireve_Tech_OCPI-V2.2.1_ImplementationGuide_V1.5-_en.pdf",
+   "ask_for": [
+    "agreement as a charge point operator",
+    "OCPI 2.2.1 address and token for its test platform",
+    "which countries its service covers today"
+   ],
+   "cost": "paid"
+  },
+  {
+   "id": "hubject",
+   "name": "Hubject",
+   "slots": [
+    "charge_roaming",
+    "plug_and_charge"
+   ],
+   "covers": [
+    "@EEA",
+    "GB",
+    "CH",
+    "US",
+    "CA"
+   ],
+   "how": [
+    "open_standard",
+    "rest_api"
+   ],
+   "auth": "mtls",
+   "sandbox": "self_serve",
+   "route": "sales",
+   "signup": "https://www.hubject.com/",
+   "docs": "https://www.hubject.com/openplugncharge",
+   "ask_for": [
+    "agreement as a charge point operator",
+    "access to its test environment and certificates",
+    "which countries its service covers today"
+   ],
+   "cost": "paid"
+  },
+  {
+   "id": "chargehub_passport",
+   "name": "ChargeHub Passport Hub",
+   "slots": [
+    "charge_roaming"
+   ],
+   "covers": [
+    "US",
+    "CA"
+   ],
+   "how": [
+    "open_standard",
+    "rest_api"
+   ],
+   "auth": "token_header",
+   "sandbox": "on_request",
+   "route": "sales",
+   "signup": "https://chargehub.com/en/ev-business-solutions/passport-ev-roaming-hub.html",
+   "docs": "https://chargehub.com/en/ev-business-solutions/passport-ev-roaming-hub.html",
+   "ask_for": [
+    "agreement as a charge point operator",
+    "OCPI address and token for its test platform"
+   ],
+   "cost": "paid"
+  },
+  {
+   "id": "wex",
+   "name": "WEX",
+   "slots": [
+    "fleet_cards"
+   ],
+   "covers": [
+    "US"
+   ],
+   "how": [
+    "rest_api"
+   ],
+   "auth": "bearer_from_login",
+   "sandbox": "on_request",
+   "route": "sales",
+   "signup": "https://www.wexinc.com/about/partner/",
+   "docs": "https://fleetapi.wexinc.com/fleet-management/fleet-management-api-beta",
+   "ask_for": [
+    "agreement as an accepting station",
+    "the interface for accepting cards at a station (its public one is for managing fleets)",
+    "test access"
+   ],
+   "cost": "paid"
+  },
+  {
+   "id": "dkv_mobility",
+   "name": "DKV Mobility",
+   "slots": [
+    "fleet_cards"
+   ],
+   "covers": [
+    "@EEA",
+    "GB",
+    "CH"
+   ],
+   "how": [
+    "rest_api"
+   ],
+   "auth": "mtls",
+   "sandbox": "on_request",
+   "route": "sales",
+   "signup": "https://www.dkv-mobility.com/en/become-acceptance-partner",
+   "docs": "https://www.dkv-mobility.com/en/become-acceptance-partner",
+   "ask_for": [
+    "agreement as an acceptance partner, partner number and station number",
+    "interface description and test access",
+    "which countries its service covers today"
+   ],
+   "cost": "paid"
+  },
+  {
+   "id": "uta_edenred",
+   "name": "UTA Edenred",
+   "slots": [
+    "fleet_cards"
+   ],
+   "covers": [
+    "@EEA",
+    "GB",
+    "CH"
+   ],
+   "how": [
+    "rest_api"
+   ],
+   "auth": "mtls",
+   "sandbox": "on_request",
+   "route": "sales",
+   "signup": "https://web.uta.com/en/acceptance-partners-contact",
+   "docs": "https://web.uta.com/en/acceptance-partners",
+   "ask_for": [
+    "agreement as an acceptance partner",
+    "interface description and test access",
+    "which countries its service covers today"
+   ],
+   "cost": "paid"
+  },
+  {
+   "id": "dtn",
+   "name": "DTN (fuel orders and electronic bills of lading)",
+   "slots": [
+    "fuel_suppliers"
+   ],
+   "covers": [
+    "US",
+    "CA"
+   ],
+   "how": [
+    "rest_api",
+    "webhooks",
+    "sftp_files"
+   ],
+   "auth": "bearer_secret",
+   "sandbox": "on_request",
+   "route": "sales",
+   "signup": "https://www.dtn.com/refined-fuels/buyer/",
+   "docs": "https://tabshelp.dtn.com/store-front-features-and-functionality/",
+   "ask_for": [
+    "buyer account with each supplier",
+    "order interface and delivery notes, with test access"
+   ],
+   "cost": "paid"
   }
  ],
  "authorities": {

@@ -4093,6 +4093,186 @@
     "Set status to contract_signed, then the country switches on by itself"
    ],
    "who_pays": "user"
+  },
+  {
+   "id": "pay_at_pump",
+   "name": "Card payment at the pump and at the wash (unattended terminals)",
+   "kind": "card_acquiring",
+   "used_by": [
+    "pay_at_pump"
+   ],
+   "countries": "all",
+   "status": "sandbox",
+   "interface": "services.station_partners:PumpPayment",
+   "sandbox": "services.station_partners:SandboxPumpPayment",
+   "needed_from_provider": [
+    "unattended card terminals for pumps, chargers and washes, approved in the country",
+    "hold an amount, take only what was filled and let the rest go",
+    "the station as the merchant: the money goes from the partner to the station",
+    "sandbox and live keys and signed answer notices"
+   ],
+   "placeholders": [
+    {
+     "file": "services/station_partners.py",
+     "token": "SandboxPumpPayment"
+    }
+   ],
+   "when_off": {
+    "visual": "state-coming-soon",
+    "message": "Coming to your country soon."
+   },
+   "notes": "LynkStation (blueprint 88): without it a station sells for cash, on account and with its own fleet cards, and a phone payment goes through the payment partner. No card number ever reaches LynkOmni.",
+   "integrate": [
+    "Sign the agreement through the Partner Hub and get sandbox credentials",
+    "Write the real adapter next to the sandbox one behind the same interface",
+    "Run the shared tests against both adapters",
+    "Set status to contract_signed after the lawyer's check of the country's station rules, then the country switches on by itself"
+   ],
+   "who_pays": "user"
+  },
+  {
+   "id": "charge_roaming",
+   "name": "Charging for drivers of other networks (roaming hub)",
+   "kind": "connector",
+   "used_by": [
+    "charge_roaming"
+   ],
+   "countries": "all",
+   "status": "sandbox",
+   "interface": "services.station_partners:ChargeRoaming",
+   "sandbox": "services.station_partners:SandboxChargeRoaming",
+   "needed_from_provider": [
+    "a contract as a charge point operator with the hub",
+    "the hub's OCPI 2.2.1 address, tokens and test partners",
+    "the networks it reaches in each country and its fees",
+    "payment of the finished charges to the station"
+   ],
+   "placeholders": [
+    {
+     "file": "services/station_partners.py",
+     "token": "SandboxChargeRoaming"
+    }
+   ],
+   "when_off": {
+    "visual": "state-coming-soon",
+    "message": "Coming to your country soon."
+   },
+   "notes": "LynkStation (blueprint 88.5): core/ocpi.py writes and reads the open standard OCPI. Without it drivers pay the station directly.",
+   "integrate": [
+    "Sign the agreement through the Partner Hub and get sandbox credentials",
+    "Write the real adapter next to the sandbox one behind the same interface",
+    "Run the shared tests against both adapters",
+    "Set status to contract_signed after the lawyer's check of the country's station rules, then the country switches on by itself"
+   ],
+   "who_pays": "user"
+  },
+  {
+   "id": "plug_and_charge",
+   "name": "Cars that pay by themselves when plugged in (ISO 15118)",
+   "kind": "connector",
+   "used_by": [
+    "plug_and_charge"
+   ],
+   "countries": "all",
+   "status": "sandbox",
+   "interface": "services.station_partners:PlugAndCharge",
+   "sandbox": "services.station_partners:SandboxPlugAndCharge",
+   "needed_from_provider": [
+    "a contract as a charge point operator",
+    "certificates for the station's chargers and the list of trusted roots",
+    "the answer whether a contract is good, and payment through its network",
+    "a test environment"
+   ],
+   "placeholders": [
+    {
+     "file": "services/station_partners.py",
+     "token": "SandboxPlugAndCharge"
+    }
+   ],
+   "when_off": {
+    "visual": "state-coming-soon",
+    "message": "Coming to your country soon."
+   },
+   "notes": "LynkStation (blueprint 88.5): the charger itself checks the car's certificates; LynkOmni keeps only the partner's reference.",
+   "integrate": [
+    "Sign the agreement through the Partner Hub and get sandbox credentials",
+    "Write the real adapter next to the sandbox one behind the same interface",
+    "Run the shared tests against both adapters",
+    "Set status to contract_signed after the lawyer's check of the country's station rules, then the country switches on by itself"
+   ],
+   "who_pays": "user"
+  },
+  {
+   "id": "fleet_cards",
+   "name": "Fuel cards of other companies accepted at the station",
+   "kind": "partner_gateway",
+   "used_by": [
+    "fleet_cards"
+   ],
+   "countries": "all",
+   "status": "sandbox",
+   "interface": "services.station_partners:FleetCards",
+   "sandbox": "services.station_partners:SandboxFleetCards",
+   "needed_from_provider": [
+    "a contract as an accepting station and its station number",
+    "the way to ask before a fill and to send what was filled",
+    "the limits a card may carry: grade, amount, odometer",
+    "payment terms and sandbox access"
+   ],
+   "placeholders": [
+    {
+     "file": "services/station_partners.py",
+     "token": "SandboxFleetCards"
+    }
+   ],
+   "when_off": {
+    "visual": "state-coming-soon",
+    "message": "Coming to your country soon."
+   },
+   "notes": "LynkStation (blueprint 88.12): a station's own fleet cards need no partner.",
+   "integrate": [
+    "Sign the agreement through the Partner Hub and get sandbox credentials",
+    "Write the real adapter next to the sandbox one behind the same interface",
+    "Run the shared tests against both adapters",
+    "Set status to contract_signed after the lawyer's check of the country's station rules, then the country switches on by itself"
+   ],
+   "who_pays": "user"
+  },
+  {
+   "id": "fuel_suppliers",
+   "name": "Orders to fuel suppliers, with the delivery note",
+   "kind": "connector",
+   "used_by": [
+    "fuel_suppliers"
+   ],
+   "countries": "all",
+   "status": "sandbox",
+   "interface": "services.station_partners:FuelSuppliers",
+   "sandbox": "services.station_partners:SandboxFuelSuppliers",
+   "needed_from_provider": [
+    "an account of the station with the supplier",
+    "orders by interface with a yes or a no",
+    "the delivery note by compartment with its temperature",
+    "the supplier's own prices, shown only to this station"
+   ],
+   "placeholders": [
+    {
+     "file": "services/station_partners.py",
+     "token": "SandboxFuelSuppliers"
+    }
+   ],
+   "when_off": {
+    "visual": "state-coming-soon",
+    "message": "Coming to your country soon."
+   },
+   "notes": "LynkStation (blueprint 88.9): without it the order and the note are typed by hand, and everything else works.",
+   "integrate": [
+    "Sign the agreement through the Partner Hub and get sandbox credentials",
+    "Write the real adapter next to the sandbox one behind the same interface",
+    "Run the shared tests against both adapters",
+    "Set status to contract_signed after the lawyer's check of the country's station rules, then the country switches on by itself"
+   ],
+   "who_pays": "user"
   }
  ],
  "later": [

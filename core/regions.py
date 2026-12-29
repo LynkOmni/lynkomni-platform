@@ -14,9 +14,12 @@ SERVICES = ["pos", "accountant", "invoicing", "crm", "inventory", "dashboard", "
             "betting", "phone_owner_match", "age_id_check", "outside_sign_in",
             "travel_flights", "travel_stays", "travel_cars", "travel_activities", "travel_rail", "travel_esim", "travel_cover",
             "travel_partner_pay", "supplier_screening", "payroll_engine", "bank_feeds", "weather_data", "drone_zones", "vehicle_register", "document_reading", "tax_filing", "mail_calendar", "official_warnings", "traffic_data",
-            "campaign_email", "campaign_text", "ads_outside", "check_identity", "check_registry", "check_bank_account", "data_copy", "cloud_events", "app_charges", "toll_network", "emission_register"]
+            "campaign_email", "campaign_text", "ads_outside", "check_identity", "check_registry", "check_bank_account", "data_copy", "cloud_events", "app_charges", "toll_network", "emission_register", "pay_at_pump", "charge_roaming", "plug_and_charge", "fleet_cards", "fuel_suppliers"]
 # LYNKADS (owner, 2026-12-25): "ads_outside" (adverts on Facebook, Google, TikTok and the other outside platforms, in the business's own
 # account there) is off until a platform is signed (services/ad_platforms.py); adverts inside LynkOmni keep their own flag "ads".
+# STATION UPDATE (blueprint 88, section 9): "pay_at_pump" (a card at the pump or the wash), "charge_roaming" (drivers of other charging
+# networks), "plug_and_charge" (a car that pays by itself), "fleet_cards" (other companies' fuel cards) and "fuel_suppliers" (orders and
+# delivery notes) are LynkStation's partner parts, off until signed in the country (services/station_partners.py); a station works without.
 # GATE UPDATE (blueprint 90, section 9): "toll_network" (one tag on other operators' toll roads) and "emission_register" (a vehicle's
 # official emission class) are LynkGate's partner parts, off until signed in the country (services/gate_partners.py); every gate and car
 # park works without them, and a zone keeps its own list of classes meanwhile.
