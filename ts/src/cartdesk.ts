@@ -1,5 +1,5 @@
 /** The seller's own side of LynkCart (section 7): payment links, discount codes, subscriptions, how the pay page does and the business's
- *  own web address, in the Storefront of the Business app (/external/business/pay-links). The rules are ts/src/cart.ts; the cloud
+ *  own web address, in the Storefront of the Business app (/e/business/pay-links). The rules are ts/src/cart.ts; the cloud
  *  (services/cart.py) alone makes a link, starts a subscription or finds a record: this part only asks, and draws what came back. It
  *  never shows who paid. Words: web/checkout (prefix ckd_). Acts cd:…; inputs cd:… */
 import { copyFieldHtml } from "./copyfield.js";

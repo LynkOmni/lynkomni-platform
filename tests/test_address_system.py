@@ -2,6 +2,7 @@
 catalog/addresses.v1.json follows the address rules, every old address has its one-step permanent redirect, retired hosts forward
 forever, every product has the same word on the website and in the app on both sides, and the 12 word fixes stay applied."""
 import os
+import re
 import sys
 import unittest
 from urllib.parse import urlsplit
@@ -20,7 +21,7 @@ class AddressSystem(unittest.TestCase):
                          ("/a/b/c/d/e", "5 levels deep"), ("/users/{email}", "private value email"), ("/reset/{token}", "private value token"), ("/pay/0781234567", "private value in the address"), ("/u/grace@example.com", "private value in the address"),
                          ("/news/2026-12-09", "date")):
             self.assertIn(why, A.path_problems(bad), bad)
-        self.assertEqual(A.path_problems("/external/accounting/tax/returns/{LOINV}"), [])
+        self.assertEqual(A.path_problems("/e/accounting/tax/returns/{LOINV}"), [])
         self.assertEqual(A.path_problems("/{username}/feed.xml"), [])
         self.assertEqual(A.path_problems("/business/settings/forward-by-email"), [], "a page about email is fine")
 
@@ -28,7 +29,7 @@ class AddressSystem(unittest.TestCase):
         cases = {("lynkomni.com", "/vcard"): "/cards", ("lynkomni.com", "/ai"): "/assistant", ("lynkomni.com", "/bet"): "/betting",
                  ("lynkomni.com", "/grow"): "/marketing", ("lynkomni.com", "/rewards"): "/loyalty",
                  ("app.lynkomni.com", "/sell"): "/pos", ("app.lynkomni.com", "/sell/payment"): "/pos/payment",
-                 ("app.lynkomni.com", "/external/sell/sales"): "/external/pos/sales", ("app.lynkomni.com", "/business/growth/promotions"): "/marketing/promotions",
+                 ("app.lynkomni.com", "/e/sell/sales"): "/e/pos/sales", ("app.lynkomni.com", "/business/growth/promotions"): "/marketing/promotions",
                  ("app.lynkomni.com", "/chats/{LOCNV}"): "/chat/{LOCNV}", ("app.lynkomni.com", "/job"): "/jobs",
                  ("job.lynkomni.com", "/anything"): "https://lynkomni.com/jobs", ("booking.lynkomni.com", "/"): "https://lynkomni.com/booking",
                  ("hub.lynkomni.com", "/"): "https://app.lynkomni.com/developers"}
@@ -37,6 +38,33 @@ class AddressSystem(unittest.TestCase):
         self.assertIsNone(A.redirect("app.lynkomni.com", "/pos"))
         self.assertIsNone(A.redirect("app.lynkomni.com", "/sellers"), "only whole words move")
         self.assertIsNone(A.redirect("lynkomni.com", "/pricing"))
+
+    def test_the_old_side_prefixes_open_nothing(self):
+        """Owner, 29 December 2026: /e is the only side prefix; /external and /ext do not work, not even as a redirect."""
+        for host in ("app.lynkomni.com", "lynkomni.com", "account.lynkomni.com", "shop.lynkomni.com"):
+            for old in ("/external", "/ext"):
+                for path in (old, old + "/", old + "/pos", old + "/pos?view=all", old + "/sell/sales", old + "/chat/{LOCNV}#last"):
+                    self.assertIsNone(A.redirect(host, path), (host, path))
+        for key, paths in A.ADDR.items():
+            if key.endswith(("_paths", "_redirects")):
+                self.assertEqual([p for p in paths if re.match(r"/ext(ernal)?(/|$)", p)], [], key)
+        for p in A.ADDR["app_paths"]: self.assertIsNone(A.redirect("app.lynkomni.com", p), p)                  # where an address lands never moves again
+
+    def test_no_page_or_link_uses_an_old_side_prefix(self):
+        """Every source file and every built page writes /e. The old prefixes stand only in the tests that
+        refuse them, the rule that forbids them and the dated history. The mail folder is a build of its own."""
+        may = {"tests/test_sides.py", "tests/test_address_system.py", "ts/test/sides.test.ts", "docs/lynkomni-changelog.md", "docs/lynkomni-decisions.md", "CLAUDE.md"}
+        old = re.compile(r"/ext(?:ernal)?(?=[/\"'`?#),;:\s]|$)")          # a whole first word: not a file's own folder, nor internal/external in a sentence
+        before = re.compile(r"(?:^|[^A-Za-z0-9_.*-]|\blynkomni\.com)$")       # what may stand in front of it: nothing, a quote or a space, or LynkOmni's own host
+        bad = []
+        for at, folders, names in os.walk(ROOT):
+            folders[:] = [d for d in folders if d not in (".git", "node_modules", "target", ".gradle", ".build", "__pycache__") and os.path.relpath(os.path.join(at, d), ROOT) not in ("ts/dist", "mail")]
+            for n in names:
+                rel = os.path.relpath(os.path.join(at, n), ROOT).replace(os.sep, "/")
+                if rel in may or not n.endswith((".json", ".py", ".ts", ".mjs", ".js", ".html", ".md", ".css", ".kt", ".swift", ".rs", ".sql", ".yml", ".xml", ".txt")): continue
+                with open(os.path.join(ROOT, rel), encoding="utf-8", errors="replace") as f: text = f.read()
+                if any(before.search(text[max(0, m.start() - 20):m.start()]) for m in old.finditer(text)): bad.append(rel)
+        self.assertEqual(sorted(bad), [], "write /e (catalog/addresses.v1.json storefront prefix)")
 
     def test_no_redirect_leaves_lynkomni(self):
         for h in A.ADDR["hosts"]:
