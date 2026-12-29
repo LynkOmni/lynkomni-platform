@@ -338,6 +338,10 @@ class AdAutomations:
             out = [r for o in self.orgs(shop) for r in x.booked.follow(o, _day(now)) + x.booked.tell(o, _day(now))]
             return {"places": out, "why": "the last day to cancel a booked place comes near, or the event it was booked for has moved"} if out else None
 
+        def ruled(f, shop, pl, now):
+            out = [i for o in self.orgs(shop) for i in x.brought.day(o)]
+            return {"campaigns": out, "undo": "ads-goods-rule", "why": "you wrote a rule for the products of this ad, and your products have changed"} if out else None
+
         def mailed(f, shop, pl, now):
             out = [who for o in self.orgs(shop) for who in x.changes.mail_day(o, _day(now))]
             for who in out: p.notifier.notify("ads_report_ready", who, f"adsreport|{_day(now)}|{who}", now)
@@ -351,7 +355,7 @@ class AdAutomations:
                 "ads-price-differs": wrong_price, "ads-item-gone": gone, "ads-rights-end": rights, "ads-loss-limit": loss, "ads-freeze": frozen, "ads-budget-moves": moved, "ads-budget-nearly-used": nearly_used,
                 "ads-spending-unusual": unusual, "ads-odd-clicks": odd_clicks, "ads-platform-bills": bills, "ads-balance-nearly-used": balance_low, "ads-balance-back": balance_back, "ads-agency-bills": agency, "ads-lead-to-crm": lead, "ads-orders-matched": orders,
                 "ads-order-placed": orders, "ads-settings-compared": settings, "ads-figures-corrected": corrected, "ads-own-rules": own_rules, "ads-next-countries": waves, "ads-areas-changed": areas, "ads-shared-costs": shared, "ads-yes-withdrawn": no_more, "ads-just-bought": just_bought, "ads-lead-answered": answered, "ads-comments": held, "ads-test-finished": tested, "ads-forecast-checked": guessed, "ads-refused-fix": refused, "ads-connection-ends": ends_soon, "ads-platform-down": down,
-                "ads-morning-summary": morning, "ads-client-report": report, "ads-report-mail": mailed, "ads-changes-together": together, "ads-profit-target": profit, "ads-platform-watch": looked, "ads-cancel-days": cancel_days}
+                "ads-morning-summary": morning, "ads-client-report": report, "ads-report-mail": mailed, "ads-goods-rule": ruled, "ads-changes-together": together, "ads-profit-target": profit, "ads-platform-watch": looked, "ads-cancel-days": cancel_days}
 
 
 def register(flow, platform):

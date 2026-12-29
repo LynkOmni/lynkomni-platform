@@ -565,6 +565,26 @@ def change_cases():
     return out
 
 
+def own_cases():
+    from core import ad_own as O
+    shop = [{"id": "a", "name": "Black Shoes 42", "cents": 4_900, "left": 3}, {"id": "b", "name": "Brown shoes", "cents": 6_500, "left": None}, {"id": "c", "name": "Caf\u00e9 cup", "cents": None, "left": 5}, {"id": "d", "name": "Shoes, red", "cents": 2_000, "left": 0}, {"id": "e", "name": "Laces", "cents": 0, "left": 9}]
+    out = {k: [] for k in ("pick", "rule", "goods", "sales", "stock", "made", "figure", "bill")}
+    for w in ("shoes", "", "black SHOES", "cafe", "hat"):
+        for a, b in ((None, None), (None, 5_000), (1, None), (4_900, 6_500), (5_000, 100)): r = {"word": w, "least": a, "most": b}; out["rule"].append([[r], O.rule_wrong(r)]); out["pick"].append([[shop, r, 2], O.pick(shop, r, 2)])
+    for g in ([], [["SKU", "Email", "Title", "Price", "Stock"], ["a", "x", "Bread", "2.50", "in stock"], ["b", "", "Cake", "\u0663.5", "\u0661\u0662"], ["a", "", "Bun", "1", ""], ["", "", "", "", ""], ["c", "", "", "1", ""], ["d", "", "Pie", "1.234", ""], ["e", "", "Pie", "1,200", "some"], ["f", "", "Tart", "1,200", "out of stock"]], [["1", "Bread", "2", "4"], ["2", "Cake"]], [["Title", "Price"], ["Bread", "1"]], [["x", "y", "1"]] * 5_001): out["goods"].append([[g], O.goods(g)])
+    codes = {"Bread flyer": "c1.print~1", "c1.meta": "c1.meta"}
+    for g in ([], [["Order", "Date", "Amount", "Code", "Customer phone"], ["1", "2026-12-01", "25.00", "bread FLYER ", "0788"], ["1", "2026-12-01", "25.00", "Bread flyer", ""], ["2", "01/12/2026", "", "c1.META", ""], ["3", "2026-02-30", "1", "c1.meta", ""], ["4", "2026-08-01", "1", "c1.meta", ""], ["5", "2027-01-01", "1", "c1.meta", ""], ["6", "2026-12-02", "x", "c1.meta", ""], ["7", "2026-12-02", "5", "other", ""], ["9", "2026-12-02", "5", "c1.meta", ""], ["", "2026-12-02", "5", "c1.meta", ""]], [["1", "2.12.2026", "5", "c1.meta"]], [["Order", "Date"], ["1", "2026-12-01"]]):
+        for first in (True, False): a = [g, codes, ["9"], 20_800, 2, first]; out["sales"].append([a, O.sales(*a)])
+    for t in ("", " In  stock", "out of stock", "7", "\u0667", "-1", "many", "1234567890"): out["stock"].append([[t], O.stock(t)])
+    for x in ({"spent": 8_450, "results": 13, "seen": 41_200, "clicks": 610}, {"spent": 0, "results": 0, "seen": None, "clicks": 7}):
+        for a in O.G["from"]:
+            for b in O.G["from"]:
+                for h in O.G["how"]: out["made"].append([[a, h, b, x], O.made(a, h, b, x)])
+    for f, o in (({"name": "Clicks for a result", "a": "clicks", "how": "per", "b": "results"}, []), ({"name": " ", "a": "clicks", "how": "per", "b": "results"}, []), ({"name": "X", "a": "clicks", "how": "less", "b": "spent"}, []), ({"name": "x", "a": "clicks", "how": "less", "b": "results"}, ["X"]), ({"name": "x", "a": "seen", "how": "share", "b": "seen"}, []), ({"name": "x", "a": "moon", "how": "share", "b": "seen"}, []), ({"name": "x", "a": "clicks", "how": "share", "b": "seen"}, list("abcde"))): out["figure"].append([[f, o], O.made_wrong(f, o)])
+    for v in (("Bakery", "1 Main Street", "RW", ""), ("", " ", "", "abc"), ("B" * 121, "x", "RW", "TIN 100 200"), ("B", "x", "KE", "1" * 41)): b = dict(zip(("name", "address", "country", "tax"), v)); out["bill"].append([[b, ["RW", "KE"]], O.bill_wrong(b, ["RW", "KE"])])
+    return out
+
+
 def files():
     d = lambda x: json.dumps(x, ensure_ascii=False, separators=(",", ":")) + "\n"  # noqa: E731
     keep = {k: v for k, v in F.R.items() if k not in ("agreed", "rule", "offline", "alone", "never")}; keep["avoid"] = {k: v for k, v in keep["avoid"].items() if k != "rule"}
@@ -572,6 +592,7 @@ def files():
     return {"ts/src/adformats.generated.ts": "/** Made by tools/ad_formats_vectors.py from catalog/ad-formats.v1.json; never edit by hand. */\nexport const AD_FORMATS = " + d(keep)[:-1] + " as const;\n",
             "ts/src/admore.generated.ts": "/** Made by tools/ad_formats_vectors.py from catalog/ad-more.v1.json; never edit by hand. */\nexport const AD_MORE = " + d({k: v for k, v in json.load(open(os.path.join(ROOT, "catalog/ad-more.v1.json"), encoding="utf-8")).items() if k not in ("agreed", "rule")})[:-1] + " as const;\n", "contract/vectors/ad-more.v1.json": d(more_cases()),
             "ts/src/adrest.generated.ts": "/** Made by tools/ad_formats_vectors.py from catalog/ad-rest.v1.json; never edit by hand. */\nexport const AD_REST = " + d({**{k: v for k, v in json.load(open(os.path.join(ROOT, "catalog/ad-rest.v1.json"), encoding="utf-8")).items() if k in ("without", "rights", "languages", "keys")}, "look_hours": json.load(open(os.path.join(ROOT, "catalog/ad-sales.v1.json"), encoding="utf-8"))["look"]["hours"]})[:-1] + " as const;\n", "contract/vectors/ad-rest.v1.json": d(rest_cases()),
+            "contract/vectors/ad-own.v1.json": d(own_cases()), "ts/src/adown.generated.ts": "/** Made by tools/ad_formats_vectors.py from catalog/ad-own.v1.json; never edit by hand. */\nexport const AD_BRING = " + d({k: v for k, v in json.load(open(os.path.join(ROOT, "catalog/ad-own.v1.json"), encoding="utf-8")).items() if k not in ("agreed", "rule", "day")})[:-1] + " as const;\n",
             "contract/vectors/ad-change.v1.json": d(change_cases()), "ts/src/adchange.generated.ts": "/** Made by tools/ad_formats_vectors.py from catalog/ad-change.v1.json; never edit by hand. */\nexport const AD_CHANGE = " + d({k: v for k, v in json.load(open(os.path.join(ROOT, "catalog/ad-change.v1.json"), encoding="utf-8")).items() if k not in ("agreed", "rule", "sources", "day")})[:-1] + " as const;\n",
             "ts/src/adlead.generated.ts": "/** Made by tools/ad_formats_vectors.py from catalog/ad-lead.v1.json; never edit by hand. */\nexport const AD_LEAD = " + d({k: v for k, v in json.load(open(os.path.join(ROOT, "catalog/ad-lead.v1.json"), encoding="utf-8")).items() if k not in ("agreed", "rule", "sources", "day")})[:-1] + " as const;\n", "contract/vectors/ad-lead.v1.json": d(lead_cases()),
             "ts/src/adlayouts.generated.ts": "/** Made by tools/ad_formats_vectors.py from catalog/ad-layouts.v1.json; never edit by hand. */\nexport const AD_LAYOUTS = " + d({k: v for k, v in json.load(open(os.path.join(ROOT, "catalog/ad-layouts.v1.json"), encoding="utf-8")).items() if k not in ("agreed", "rule")})[:-1] + " as const;\n",

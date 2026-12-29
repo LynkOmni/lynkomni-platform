@@ -1,0 +1,123 @@
+{
+ "version": 1,
+ "agreed": "Owner, 29 December 2026 (EVERY OPTION: every single option the leader has, with improvements)",
+ "rule": "What a business brings and sets itself (LynkAds, EVERY OPTION piece 3). Products of an ad may follow a rule: words in the name, a price and what is in stock; the list follows the shop by itself every day and never holds a sold-out product. A business without a shop on LynkOmni brings its products as a file, and sales made on paper or in another till too. Every file is read first and shown with what is wrong in each line; nothing joins before a person says so, a sale counts once however often its line comes, and a line without the code of an ad is left out and said. A file with sales never asks for a name, email address or phone number, and a column that holds one is dropped before anything is read. An amount in another currency counts only at a rate that is known. A figure of the business's own is made from two figures that the platforms say, never from one that a platform leaves out. The details for the invoices are kept in the vault, only an owner or a manager changes them, and an invoice that is out keeps those of its day. Working values.",
+ "day": "2026-12-29",
+ "pick": {
+  "letters": 60
+ },
+ "file": {
+  "rows": 5000,
+  "names": {
+   "goods": {
+    "id": [
+     "id",
+     "sku",
+     "number",
+     "code",
+     "product id",
+     "item"
+    ],
+    "name": [
+     "name",
+     "title",
+     "product",
+     "product name"
+    ],
+    "price": [
+     "price",
+     "amount",
+     "unit price"
+    ],
+    "left": [
+     "stock",
+     "quantity",
+     "in stock",
+     "left",
+     "availability"
+    ]
+   },
+   "sales": {
+    "id": [
+     "order",
+     "order id",
+     "id",
+     "receipt",
+     "number",
+     "transaction"
+    ],
+    "day": [
+     "day",
+     "date",
+     "order date"
+    ],
+    "value": [
+     "amount",
+     "value",
+     "total",
+     "price"
+    ],
+    "code": [
+     "code",
+     "ad",
+     "ad code",
+     "campaign"
+    ]
+   }
+  },
+  "need": {
+   "goods": [
+    "id",
+    "name",
+    "price"
+   ],
+   "sales": [
+    "id",
+    "day",
+    "code"
+   ]
+  },
+  "person": [
+   "email",
+   "phone",
+   "mobile",
+   "customer",
+   "first name",
+   "last name",
+   "address"
+  ],
+  "in": [
+   "in stock",
+   "in_stock",
+   "yes"
+  ],
+  "out": [
+   "out of stock",
+   "out_of_stock",
+   "no"
+  ]
+ },
+ "sales": {
+  "back": 90
+ },
+ "figure": {
+  "from": [
+   "spent",
+   "results",
+   "seen",
+   "clicks"
+  ],
+  "how": [
+   "per",
+   "share",
+   "less"
+  ],
+  "most": 5,
+  "letters": 40
+ },
+ "bill": {
+  "name": 120,
+  "address": 300,
+  "tax": 40
+ }
+}

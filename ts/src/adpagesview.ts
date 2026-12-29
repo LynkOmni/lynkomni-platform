@@ -1,6 +1,7 @@
 /** "Your adverts" (app.lynkomni.com/business/adverts; build section 12, blueprint 67.14, 79.10 and 93.6): where a business writes an
  *  advert, sets its budget, sends it to a person, follows it and sees its invoices. Drawn only here, in the browser and in the Business
  *  app, on the real rules of ts/src/adsales.ts. Words adp_ (web/advert). Acts and boxes are adp:<what>:<value>. */
+import { AdBillPage } from "./adownview.js";
 import { AdSalesDesk, adFloor, adProblems, adSpent, sponsorCents } from "./adsales.js";
 import type { AdCountry, AdHow, AdPlan, SoldAd } from "./adsales.js";
 import { AD_SALES } from "./adsales.generated.js";
@@ -47,6 +48,7 @@ export class AdPages {
   private kitted(L: AdpLook): string {
     this.studio.again = () => { this.h.later(() => undefined); }; this.studio.kit = { brand: () => this.h.brand?.() ?? { name: "", colour: "", logo: "" }, goods: () => this.h.products?.() ?? [], offers: () => ({}), day: L.day, say: () => ({ head: "", text: this.form?.words ?? "" }), link: () => "", lang: () => L.lang, rtl: adReadsRight }; return this.studio.html(L);
   }
+  readonly billP: AdBillPage = new AdBillPage({ countries: () => Object.keys(this.h.countries()), home: () => this.h.home(), name: () => this.h.brand?.().name ?? "", may: () => true, log: (a, b) => { this.h.log(a, b); } });
   constructor(public D: AdSalesDesk, public counts: Record<string, AdpCount>, private h: AdpHost) {}
 
   private get today(): number { return Math.floor(this.h.at() / 1440); }
@@ -100,7 +102,7 @@ export class AdPages {
     const { t, esc } = L, rows = this.mine(), docs = this.D.docs.filter((d) => d.org === this.h.org), held = this.D.held(this.h.org, this.h.at());
     return `${held ? noticeHtml(t, { level: "warning", text: t("adp_held") }) : ""}${this.h.sample ? `<p class="sv-note sv-sample">${esc(t("adp_sample"))}</p>` : ""}<p class="sv-note">${esc(t("adp_intro"))}</p><p class="sv-btns" data-item="write">${this.btn(L, "new", "adp_new", true)}</p>
       ${rows.length ? `<ul class="sv-rows" data-item="results">${rows.map((a) => `<li><span class="sv-main"><span class="sv-nm" dir="auto" data-names="off">${esc(a.name)}</span><span class="sv-sub">${esc(t(ADP_STATE[a.state]!))} · ${esc(L.money(this.cents(a)))} / ${esc(L.money(a.total))}</span></span><button type="button" class="${L.btn.secondary}" data-act="adp:open:${esc(a.id)}" aria-label="${esc(`${t("adp_open")}: ${a.name}`)}">${esc(t("adp_open"))}</button></li>`).join("")}</ul>` : `<p class="sv-note">${esc(t("adp_none"))}</p>`}${this.money(L)}
-      ${docs.length ? `<h2 data-item="invoices">${esc(t("adp_bills"))}</h2><p class="sv-note">${esc(t("adp_bill_rule"))}</p><ul class="sv-rows">${[...docs].reverse().map((d) => `<li><span class="sv-main"><span class="sv-nm">${esc(L.money(d.total))}</span><span class="sv-sub">${esc(d.kind === "credit" ? t("adp_b_credit") : d.paid !== null ? t("adp_b_paid") : this.h.at() >= d.due! ? t("adp_b_late") : t("adp_b_due", { when: L.day(Math.floor(d.due! / 1440)) }))}</span></span></li>`).join("")}</ul>` : ""}`;
+      ${docs.length ? `<h2 data-item="invoices">${esc(t("adp_bills"))}</h2><p class="sv-note">${esc(t("adp_bill_rule"))}</p><ul class="sv-rows">${[...docs].reverse().map((d) => `<li><span class="sv-main"><span class="sv-nm">${esc(L.money(d.total))}</span><span class="sv-sub">${esc(d.kind === "credit" ? t("adp_b_credit") : d.paid !== null ? t("adp_b_paid") : this.h.at() >= d.due! ? t("adp_b_late") : t("adp_b_due", { when: L.day(Math.floor(d.due! / 1440)) }))}</span></span></li>`).join("")}</ul>` : ""}${this.billP.html(L)}`;
   }
   private one(L: AdpLook, a: SoldAd): string {
     const { t, esc } = L, c = this.counts[a.id], live = a.state === "approved" || a.state === "paused", words = Object.values(a.words)[0] ?? "";
@@ -139,7 +141,7 @@ export class AdPages {
     const [a, w = ""] = k.split(":"); if (a !== "adp") return "";
     if (w.startsWith("stu_")) return (this.tab === "out" && this.out ? this.out.now().desk : this.studio).input(w, v);
     if (w.startsWith("o_") && this.out) return this.out.input(w, v);
-    if (w === "pay") this.pay = v; else if (w === "b_day") this.budget.day = v; else if (w === "b_total") this.budget.total = v; else if (w === "new_words") this.words = v;
+    if (this.billP.input(w, v)) return "typed"; if (w === "pay") this.pay = v; else if (w === "b_day") this.budget.day = v; else if (w === "b_total") this.budget.total = v; else if (w === "new_words") this.words = v;
     else { const f = this.form; if (!f) return "typed";
       if (w === "stream" && ADP_STREAMS[v]) { f.stream = v; f.how = ADP_STREAMS[v]!.how[0]!; f.price = adpText(this.low(f)); this.studio.place(v); return "redraw"; }
       if (w === "how" && ADP_STREAMS[f.stream]!.how.includes(v as AdHow)) { f.how = v as AdHow; f.price = adpText(this.low(f)); return "redraw"; }
@@ -165,7 +167,7 @@ export class AdPages {
     if (w === "tab") { this.tab = v === "out" ? "out" : "in"; return true; }
     if (this.out && this.tab === "out") return this.out.act(w, v, t, money);
     const a = this.D.ads.get(this.open), me = this.h.me, at = this.h.at(); this.msg = null; this.wrong = [];
-    if (w.startsWith("stu")) return this.studio.act(w, v);
+    if (w.startsWith("stu")) return this.studio.act(w, v); const bill = this.billP.act(w); if (bill) { if (bill === "kept") this.msg = { level: "success", text: t("adp_ok_kept") }; return true; }
     const ok = (word: string, type: string, id: string): true => { this.msg = { level: "success", text: t(word) }; this.edit = ""; this.h.log(type, { ad: id }); return true; };
     const no = (text: string, focus: string, label: string): true => { this.msg = { level: "error", text, fix: { label: t(label), focus } }; return true; };
     if (w === "new") { this.form = this.fresh(null, lang); this.studio = new AdStudio(this.form.stream, () => this.h.products?.() ?? []); return true; }

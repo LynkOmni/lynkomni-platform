@@ -331,7 +331,7 @@ class AdSales:
         d = self.desk.close_month(advertiser, month, {i: self.cents(i, at // A.DAY) for i in mine}, at)
         if d is None: self._free_up(advertiser); return None
         if advertiser not in self.terms and d["kind"] == "invoice": self.desk.paid(d["n"], at)       # it was paid before it showed
-        d["id"] = self.p.ids.assign("INV", f"adsale-{d['n']}")
+        d["id"] = self.p.ids.assign("INV", f"adsale-{d['n']}"); d["to"] = self.p.ad_outside.brought.on_bill(advertiser)
         self._log("adsale.document", n=d["n"], id=d["id"], kind=d["kind"], advertiser=advertiser, month=month, total=d["total"])
         for l in d["lines"]:                                                          # shares go to the owners of the places; a sponsor's and the service fee are LynkOmni's
             a = self.desk.ads[l["id"]]

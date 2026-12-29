@@ -5,6 +5,11 @@
 import { STU_SHAPE, adMarksCut, adPictureHtml, adPlacedAs } from "./admediaview.js";
 import type { AdGood } from "./admediaview.js";
 import { AD_SALES } from "./adsales.generated.js";
+import { AD_BRING } from "./adown.generated.js";
+import { adPick, adPickWrong } from "./adown.js";
+import type { AoRule } from "./adown.js";
+import { adDigits } from "./adwhere.js";
+import { parseAmount } from "./enterprise.js";
 import { adCut, adFormats, adMediaProblems, adShapeSize } from "./admedia.js";
 import type { AdCrop, AdFile, AdFormat, AdMedia, AdShape } from "./admedia.js";
 import { checkPicture, markedPictureHtml, pictureProblemsHtml, pictureRulesHtml, smallerSize, sniffPicture, trimBox } from "./brandview.js";
@@ -29,6 +34,14 @@ export class AdStudio {
   private L: StudioLook | null = null; private bad: { src: string; problems: PicProblem[]; to: string; keep: AdFile | null } | null = null; private vbad = "";
   /** Crop to fit, Make it smaller or Trim the edges, on the photo that was just refused. */
   redo: ((how: string) => void) | null = null;
+  /** The products of this ad by a rule instead of by hand, and what is typed in it (ts/src/adown.ts adPick); a file of the business's own. */
+  rule: AoRule | null = null; private ruleBox = { word: "", least: "", most: "" }; private ruleBad: string[] = []; own: ((what: string, bytes: Uint8Array) => Promise<void>) | null = null; decimals = 2;
+  private follow(): number { if (!this.rule) return 0; const [ids, n] = adPick(this.goods().map((g) => ({ id: g.id, name: g.name, cents: g.cents ?? null, left: g.left })), this.rule, ADST.products[1]); this.m.products = ids; return n; }
+  private ruleHtml(L: StudioLook): string {
+    const { t, esc } = L, num = (n: number): string => new Intl.NumberFormat(L.locale).format(n), box = (k: "word" | "least" | "most", word: string, hint: string): string => `<label class="sv-field" for="adpRule_${k}"><span>${esc(t(word))}</span><input class="text" id="adpRule_${k}" data-in="adp:stu_r_${k}"${k === "word" ? ` maxlength="${AD_BRING.pick.letters}"` : ' inputmode="decimal"'} placeholder="${esc(hint)}" value="${esc(this.ruleBox[k])}" autocomplete="off"></label>`;
+    const e = this.ruleBad[0]; if (this.rule) { const n = this.m.products.length; return `${noticeHtml(t, { level: n < ADST.products[0] ? "warning" : "info", text: t("adp_ow_fit", { n: num(this.follow()), a: num(ADST.products[1]) }), ...(n < ADST.products[0] ? { how: t("adp_e_products", { a: num(ADST.products[0]), b: num(ADST.products[1]) }) } : {}) })}<p class="sv-note">${esc(t("adp_ow_rule_on"))}</p><p class="sv-btns"><button type="button" class="${L.btn.secondary}" data-act="adp:stu_r_off">${esc(t("adp_ow_hand"))}</button></p>`; }
+    return `<details class="ad-how"${this.ruleBad.length ? " open" : ""}><summary>${esc(t("adp_ow_rule"))}</summary>${box("word", "adp_ow_word", t("adp_x_bread"))}<div class="ad-rule">${box("least", "adp_ow_least", "5.00")}${box("most", "adp_ow_most", "50.00")}</div>${e ? noticeHtml(t, { level: "error", field: `adpRule_${e === "least" || e === "most" ? e : e === "order" ? "most" : "word"}`, text: t(e === "order" ? "adp_ow_e_order" : e === "empty" ? "adp_ow_e_empty" : "adp_ow_e_read"), fix: { label: t("adp_edit"), focus: `adpRule_${e === "least" || e === "most" ? e : e === "order" ? "most" : "word"}` } }) : ""}<p class="sv-btns"><button type="button" class="${L.btn.secondary}" data-act="adp:stu_r_on">${esc(t("adp_ow_rule_do"))}</button></p></details>`;
+  }
   /** What ready layouts are made from; the page that shows this studio hands it in, and how it is drawn again. */
   kit: AlvKit | null = null; again: () => void = () => undefined;
   readonly lay = new AdLayoutPage({ photos: () => this.sources, give: (what, bytes, type, w, h, words) => { this.gave(what, bytes, type, w, h, words); } }, () => this.kit);
@@ -45,7 +58,7 @@ export class AdStudio {
   /** The place changed: only what it can show stays chosen; the files themselves stay. */
   place(stream: string): void { this.stream = stream; if (this.kind !== "words" && !adFormats(stream).includes(this.kind)) this.kind = "words"; const s = this.shapes(); if (!s.includes(this.shape)) this.shape = s[0] ?? "square"; }
   shapes(): AdShape[] { return this.kind === "cards" || this.kind === "collection" ? ["square"] : this.out ? ["square", "card", "tall", "wide"] : [...((ADST.streams as unknown as Record<string, { shapes: AdShape[] }>)[this.stream]?.shapes ?? [])]; }
-  take(m: AdMedia | null): void { if (m) { this.m = { ...m, files: m.files.map((f) => ({ ...f, crop: { ...f.crop } })), captions: [...m.captions], products: [...m.products] }; this.kind = m.format as StudioKind; } else { this.m = stuEmpty("photo"); this.kind = "words"; } this.at = 0; this.bad = null; this.vbad = ""; this.tried = false; this.place(this.stream); }
+  take(m: AdMedia | null): void { this.rule = null; if (m) { this.m = { ...m, files: m.files.map((f) => ({ ...f, crop: { ...f.crop } })), captions: [...m.captions], products: [...m.products] }; this.kind = m.format as StudioKind; } else { this.m = stuEmpty("photo"); this.kind = "words"; } this.at = 0; this.bad = null; this.vbad = ""; this.tried = false; this.place(this.stream); }
   media(): AdMedia | null { return this.kind === "words" ? null : { ...this.m, format: this.kind, captions: this.m.captions.map((x) => x.trim()).filter(Boolean) }; }
   problems(): [string, string][] { this.tried = true; return this.kind === "words" ? [] : this.m.files.length ? adMediaProblems(this.stream, this.media()) : [["files", "file"]]; }
 
@@ -97,10 +110,10 @@ export class AdStudio {
     const v = ADST.video, f = this.kind === "video" ? this.m.cover : this.m.files[this.at], n = this.m.files.length;
     const kinds = `<div class="sv-chips" role="group" aria-label="${esc(t("adp_files"))}">${(["words", ...can] as StudioKind[]).map((k) => `<button type="button" class="${L.btn.secondary}" data-act="adp:stu_kind:${k}" aria-pressed="${k === this.kind}">${esc(t(STU_KIND[k]))}</button>`).join("")}</div>`;
     let body = "";
-    if (this.kind === "photo" || this.kind === "cards" || this.kind === "collection") {
+    if (this.kind === "photo" || this.kind === "cards" || this.kind === "collection") { this.follow();
       const list = this.kind === "cards" && n ? `<div class="ad-thumbs" role="group" aria-label="${esc(t("adp_cards"))}">${this.m.files.map((c, i) => `<button type="button" class="${L.btn.secondary}" data-act="adp:stu_at:${i}" aria-pressed="${i === this.at}" aria-label="${i + 1}">${adPictureHtml(esc, { ...c, alt: "" }, "square")}</button>`).join("")}</div>` : "";
       const more = this.kind !== "cards" ? "adp_photo_add" : "adp_add_card";
-      const goods = this.kind === "collection" ? `<fieldset class="ad-pickgoods" id="adpGoods" tabindex="-1"><legend>${esc(t("adp_e_products", { a: ADST.products[0], b: ADST.products[1] }))}</legend>${this.goods().map((g) => { const on = this.m.products.includes(g.id), out = g.left !== null && g.left <= 0, id = `adpG_${g.id}`; return `<label class="ad-tick" for="${esc(id)}"><input type="checkbox" id="${esc(id)}" data-act="adp:stu_good:${esc(g.id)}"${on ? " checked" : ""}${out && !on ? ` disabled data-why="${esc(t("adp_sold_out"))}"` : ""}><span class="sv-main"><span class="sv-nm" dir="auto" data-names="off">${esc(g.name)}</span><span class="sv-sub">${esc(g.price)}${out ? ` · ${esc(t("adp_sold_out"))}` : ""}</span></span></label>`; }).join("")}</fieldset><p class="sv-note">${esc(t("adp_goods_rule"))}</p>` : "";
+      const goods = this.kind === "collection" ? `<fieldset class="ad-pickgoods" id="adpGoods" tabindex="-1"><legend>${esc(t("adp_e_products", { a: ADST.products[0], b: ADST.products[1] }))}</legend>${this.goods().filter((g) => !this.rule || this.m.products.includes(g.id)).map((g) => { const on = this.m.products.includes(g.id), out = g.left !== null && g.left <= 0, id = `adpG_${g.id}`; return `<label class="ad-tick" for="${esc(id)}"><input type="checkbox" id="${esc(id)}" data-act="adp:stu_good:${esc(g.id)}"${on ? " checked" : ""}${out && !on ? ` disabled data-why="${esc(t("adp_sold_out"))}"` : this.rule ? ` disabled data-why="${esc(t("adp_ow_rule_on"))}"` : ""}><span class="sv-main"><span class="sv-nm" dir="auto" data-names="off">${esc(g.name)}</span><span class="sv-sub">${esc(g.price)}${out ? ` · ${esc(t("adp_sold_out"))}` : ""}</span></span></label>`; }).join("")}</fieldset>${this.ruleHtml(L)}<p class="sv-note">${esc(t("adp_goods_rule"))}</p>` : "";
       body = `${goods}${list}${f ? `${this.cutter(L, f)}${uploadHtml(t("adp_photo"), 0, "queued", t)}${this.alt(L, f)}${this.made(L, f)}${this.kind === "cards" ? `<label class="sv-field" for="adpCard"><span>${esc(t("adp_card_words"))}</span><input class="text" id="adpCard" maxlength="${ADST.card_words_max}" data-in="adp:stu_card" placeholder="${esc(t("adp_x_bread"))}" value="${esc(f.words ?? "")}" autocomplete="off"></label>` : ""}` : pictureRulesHtml(t, "ad_photo")}
         <p class="sv-btns">${this.kind !== "cards" && f ? this.pick(L, "photo", "bd_change") : n < ADST.cards[1] ? this.pick(L, "photo", more) : ""}${f ? `<button type="button" class="${L.btn.secondary}" data-act="adp:stu_drop">${esc(t("bd_remove"))}</button>` : ""}</p>`;
     } else if (this.kind === "video") {
@@ -122,14 +135,18 @@ export class AdStudio {
     if (w === "stu_auto" && f) { delete f.crop[this.shape]; return true; }
     if (w === "stu_at") { this.mark = 0; this.at = Number(v); return true; }
     if (w === "stu_drop") { if (this.kind === "video") this.m = stuEmpty("video"); else { this.m.files.splice(this.at, 1); this.at = Math.max(0, Math.min(this.at, this.m.files.length - 1)); } return true; }
-    if (w === "stu_good") { const p = this.m.products; this.m.products = p.includes(v) ? p.filter((x) => x !== v) : p.length < ADST.products[1] ? [...p, v] : p; return true; }
+    if (w === "stu_r_off") { this.rule = null; return true; }
+    if (w === "stu_r_on") {
+      const n = (s: string): number | null => (s.trim() ? parseAmount(adDigits(s), this.decimals) ?? -1 : null), r = { word: this.ruleBox.word, least: n(this.ruleBox.least), most: n(this.ruleBox.most) }; this.ruleBad = adPickWrong(r); if (!this.ruleBad.length) this.rule = r; return true;
+    }
+    if (w === "stu_good") { if (this.rule) return true; const p = this.m.products; this.m.products = p.includes(v) ? p.filter((x) => x !== v) : p.length < ADST.products[1] ? [...p, v] : p; return true; }
     if (w === "stu_ai") { const a = this.kind === "video" ? this.m.files[0] : f; if (a) a.ai = !a.ai; return true; }
     if (w === "stu_quiet") { this.m.quiet = !this.m.quiet; return true; }
     if (w === "stu" && this.bad) { if (v === "ask" && this.bad.keep) { this.put({ ...this.bad.keep, asked: true }, this.bad.to); this.bad = null; } else this.redo?.(v); return true; }
     return false;
   }
   input(w: string, v: string): "redraw" | "typed" {
-    if (w.startsWith("stu_l_")) return this.lay.input(w, v);
+    if (w.startsWith("stu_l_")) return this.lay.input(w, v); if (w.startsWith("stu_r_")) { const k = w.slice(6); if (k === "word" || k === "least" || k === "most") this.ruleBox[k] = v; return "typed"; }
     const f = this.kind === "video" ? this.m.cover : this.m.files[this.at];
     if (w === "stu_caps") this.m.captions = v.split("\n"); else if (w === "stu_alt" && f) f.alt = v; else if (w === "stu_card" && f) f.words = v;
     else if (w === "stu_adpCutA" || w === "stu_adpCutZ") { const n = Math.round(Number(v.replace(",", ".")) * 1000); if (Number.isFinite(n)) this.m.cut[w.endsWith("A") ? 0 : 1] = n; }
@@ -172,6 +189,7 @@ export class AdStudio {
 /** Reads a chosen file on the page and gives it to the studio (the page shows pictures only from data addresses). */
 export function studioFile(el: HTMLInputElement, st: AdStudio, done: () => void): void {
   const f = el.files?.[0], what = (el.dataset["file"] ?? "").slice(4); el.value = ""; if (!f) return;
+  if (what.startsWith("own_")) { if (st.own) void f.arrayBuffer().then((b) => st.own!(what.slice(4), new Uint8Array(b))).then(done); return; }
   if (what === "video" && f.size > ADST.video.max_bytes) { st.tooBig(); done(); return; }
   void f.arrayBuffer().then((buf) => studioRead(st, what, new Uint8Array(buf), f.type, done));
 }
