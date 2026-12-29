@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-abelF3JpiOw9MzKu4dNtyUyA0LnmS6PB2A/d3nTAB7Q='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-sg73Bdi6hDllZk5W8tef5CU/6ILcunQx4fobx0Yu7UM='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkQuery</title>
 <meta name="description" content="Interactive emulator of LynkQuery on a person's own phone, tablet or computer: three things to do this week, website checks, words people search, rankings, links and rivals, AI answers, visitors and fixes waiting for a yes.">
@@ -14960,7 +14960,7 @@ ${this.note ? `<p class="qv-note ${this.note.ok ? "ok" : "bad"}" role="status">$
         }
     }
     arrangeCard() {
-        const t = this.c.t, l = this.homeOrder(), free = this.homeFree().map((c) => [c, this.homeName(c)]), say = (act, word, c) => this.btn(`${act}:${c}`, t(word), "soft", ` aria-label="${qvEsc(`${t(word)}: ${this.homeName(c)}`)}"`);
+        const t = this.c.t, l = this.homeOrder(), free = this.homeFree().map((c) => [c, this.homeName(c)]), say = (act, word, c) => this.btn(`${act}:${c}`, t(word), "soft", ` aria-label="${qvEsc(`${t(word)}: ${t("qy_p_home")} · ${this.homeName(c)}`)}"`);
         return this.card(t("qy_ho"), `<ol class="qv-list" data-order="fixed" data-why="steps">${l.map((c, i) => `<li class="qv-row qv-find"><span class="qv-main"><b>${qvEsc(this.homeName(c))}</b></span>${i ? say("homeup", "qy_rb_up", c) : ""}${l.length > 1 ? say("homeout", "qy_old_remove", c) : ""}</li>`).join("")}</ol>${free.length ? `${this.choose("hoadd", t("qy_ho_add"), free)}${this.btn("homeadd", t("qy_ho_add"))}` : ""}${this.w.live.home(this.who).length ? this.btn("homeback", t("qy_ho_back")) : ""}`, t("qy_ho_sub"));
     }
     homeAll() {

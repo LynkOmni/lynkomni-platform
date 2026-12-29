@@ -570,7 +570,7 @@ ${this.note ? `<p class="qv-note ${this.note.ok ? "ok" : "bad"}" role="status">$
       default: return this.card(t("qy_three"), `<ol class="qv-three">${this.three().map((x) => `<li><b>${qvEsc(x.what)}</b><span>${qvEsc(x.more)}</span>${this.btn(`go:${x.go}`, t("qy_open"), "main")}</li>`).join("")}</ol>`, t("qy_three_sub")); } }
   /** The person's own order; warnings and the first steps are no cards, so nobody can send them away. */
   private arrangeCard(): string {
-    const t = this.c.t, l = this.homeOrder(), free = this.homeFree().map((c) => [c, this.homeName(c)] as [string, string]), say = (act: string, word: string, c: string): string => this.btn(`${act}:${c}`, t(word), "soft", ` aria-label="${qvEsc(`${t(word)}: ${this.homeName(c)}`)}"`);
+    const t = this.c.t, l = this.homeOrder(), free = this.homeFree().map((c) => [c, this.homeName(c)] as [string, string]), say = (act: string, word: string, c: string): string => this.btn(`${act}:${c}`, t(word), "soft", ` aria-label="${qvEsc(`${t(word)}: ${t("qy_p_home")} · ${this.homeName(c)}`)}"`);
     return this.card(t("qy_ho"), `<ol class="qv-list" data-order="fixed" data-why="steps">${l.map((c, i) => `<li class="qv-row qv-find"><span class="qv-main"><b>${qvEsc(this.homeName(c))}</b></span>${i ? say("homeup", "qy_rb_up", c) : ""}${l.length > 1 ? say("homeout", "qy_old_remove", c) : ""}</li>`).join("")}</ol>${free.length ? `${this.choose("hoadd", t("qy_ho_add"), free)}${this.btn("homeadd", t("qy_ho_add"))}` : ""}${this.w.live.home(this.who).length ? this.btn("homeback", t("qy_ho_back")) : ""}`, t("qy_ho_sub")); }
   private homeAll(): string {
     const t = this.c.t, w = this.w, q = w.live;
