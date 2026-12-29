@@ -16,7 +16,7 @@ import { PHOTO_MOST, readPicture } from "./picture.js";
 import { judge, looksLikeBill } from "./guard.js";
 import { buildMail } from "./build.js";
 import { domainOf, plain, type Person } from "./address.js";
-import { REACTION, seenPart, whoGets } from "./small.js"; import { randomName, sha256Hex, utf8 } from "./bytes.js"; import { codeMail, lockMail } from "./lock.js";
+import { REACTION, seenPart, whoGets } from "./small.js"; import { randomName, sha256Hex, utf8 } from "./bytes.js"; import { codeMail, lockMail } from "./lock.js"; import { tradeStops, type StopHouse } from "./stops.js";
 import { MUST_AGAIN } from "./must.js"; import { doingsOf, flowFor, type FlowDo } from "./house.js";
 
 /** The same thing, somewhere else: on Cloudflare every mailbox and company is a small machine of its own, so each call is a message. */
@@ -30,6 +30,8 @@ export interface World {
   send(company: string, m: Outgoing): Promise<void>; alert(company: string, mailbox: string, family: string, vip: boolean, only?: { people?: string[]; key: string; /** An event of the calendar, not an email. */ event?: boolean; task?: boolean; /** An email the clock brings back to mind. */ mail?: boolean; /** The page for today. */ today?: boolean; /** An ordinary new email, told only to those who work now. */ fresh?: boolean }): Promise<void>;
   /** The help desk of this mailbox's business. Null when it has none, or its plan has no tickets; an error when it can't be reached just now, and then it is asked again. */
   desk?(company: string, mailbox: string): Promise<HelpDesk | null>;
+  /** The list of the business outside its mail, of everybody who stopped its offers. Null when there is none beside this mail. */
+  stops?(company: string): Promise<StopHouse | null>;
   /** Has this company's plan this function? Left out: it has every one. */ has?(company: string, fn: string): Promise<boolean>;
   /** The web address of this app, for the links in emails. */ site?: string; /** A locked line to an old mail service. Left out: nobody can bring their mail with a sign-in. */ dial?: Dial;
   /** How many days this company's plan keeps the record of actions; null: always. */ recordDays?(company: string): Promise<number | null>;
@@ -146,6 +148,7 @@ export class PostRoom {
         const raw = buildMail({ from: who, to: [to], subject: auto && a.subject || `Re: ${m.subject}`, text: [text, sig?.text].filter(Boolean).join("\n\n"), ...(page ? { html: page + (sig?.html ? `<br>${sig.html}` : "") } : {}), files: page ? sig?.files ?? [] : [], date: now, mid: `auto.${family}@${domainOf(as)}`, refs: [...m.info.refs, m.info.mid], more: [["Auto-Submitted", "auto-replied"], ["X-Auto-Response-Suppress", "All"], ["Precedence", "auto_reply"]] });
         await this.w.send(c, { key: `auto:${family}`, mailbox: me.id, from: "", to: [to.address], raw }); return [];
       }
+      case "stops": await this.sameStops(c); return [];
       case "lock_code": {                                               // the code for a locked email: made now, told once, and only to the reader's own address
         const to = String(d["to"]), l = await box.lockDigits(String(d["lock"]), to, now); if (!l) return []; const raw = codeMail(l, to, `code.${randomName(8)}@${domainOf(l.from.address)}`, now);
         if (await this.w.registry().companyOf(to) !== null) { const r = await this.receive({ from: l.from.address, to: [to], raw, proof: { ...NO_PROOF, spf: "pass", dkim: "pass", dmarc: "pass", seals: [domainOf(l.from.address)] }, at: now }); if (!r.ok) throw new MailError(r.why, r.text); return []; }
@@ -153,7 +156,7 @@ export class PostRoom {
       }
       case "day": {                                                     // once a day, each mailbox at its own minute of the night
         const n = await box.clearOld(await co.keepFor(me.id), now); if (n) await co.note({ who: "", what: "kept.over", about: { mailbox: me.id, count: String(n) }, device: "" }, now); if (n >= 3000) { await box.dayDone(now, true); return []; }
-        await co.told(me.id, await box.figures(now), now); if (await co.claim(`tidy:${Math.floor(now / 86_400_000)}`, me.id, now)) await co.tidy(now, (await this.w.recordDays?.(c)) ?? null); await box.dayDone(now); return [];
+        await co.told(me.id, await box.figures(now), now); if (await co.claim(`tidy:${Math.floor(now / 86_400_000)}`, me.id, now)) { await co.tidy(now, (await this.w.recordDays?.(c)) ?? null); await box.stopsGo(now); } await box.dayDone(now); return [];
       }
       case "learn": { const m = await box.message(family), raw = m ? await k.read(m.raw) : null; if (m && raw) { const mail = readMail(raw); await box.learn(family, m.subject, mail.text.trim() ? mail.text : htmlWords(mail.html), d["as"] === "bad" ? "bad" : "good", now); } return []; }
       case "read": {
@@ -162,6 +165,7 @@ export class PostRoom {
         await box.keepInside(family, out, now); return [];
       }
       case "mass": {
+        await this.sameStops(c);                                                     // whoever stopped in another service of the business gets nothing here either
         const id = String(d["id"]), next = await box.massNext(id), stopped = new Set(await co.stopped(next.map((g) => g.reader.address))), go = next.filter((g) => !stopped.has(g.reader.address)), links: { n: number; link: string }[] = [];
         for (const g of go) { await this.w.registry().putLink(g.link, `${c}/${me.id}`, now + 2 * 365 * 86_400_000, now); links.push({ n: g.n, link: `${this.w.site ?? ""}/api/stop?l=${g.link}` }); }
         await box.massGo(id, Number(d["step"]), { go: links, stopped: next.filter((g) => stopped.has(g.reader.address)).map((g) => g.n) }, { mine: [me.address, ...await co.addressesOf(me.id)], free: (await co.domains()).map((x) => x.name), now }); return [];
@@ -222,6 +226,8 @@ export class PostRoom {
       case "climb": return this.up(c, me.id, family, String(d["to"]), d["path"] as string[], String(d["wroteTo"] ?? ""), d["answered"] === true, now);
     }
   }
+  /** Makes the list of the business and ours the same. Without another list there is nothing to do; one that can't be reached is an error, and the job is tried again. */
+  private async sameStops(c: string): Promise<void> { const h = await this.w.stops?.(c); if (h) await tradeStops(h, this.w.company(c), c); }
   /** One step up the ladder: every mailbox there gets its copy, and an address outside is written to. */
   private async up(c: string, me: string, family: string, to: string, path: string[], wroteTo: string, answered: boolean, now: number): Promise<{ family: string; mailbox: string }[]> {
     const co = this.w.company(c), box = this.w.mailbox(c, me), m = await box.message(family); if (!m) return []; const k = this.w.keeper(c, (await co.mailbox(me)).branch);

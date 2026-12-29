@@ -266,7 +266,7 @@ export const CALLS: Record<string, Call> = {
   "many": { fn: "mail_merge", may: "read", run: (k) => k.box.masses() },
   "many.end": { fn: "mail_merge", may: "answer", run: (k, a) => k.box.massEnd(a.s("id", 60), k.now) },
   "run.stops": { fn: "one_stop_list", may: "run", run: (k) => k.co.stops() },
-  "run.stops.set": { fn: "one_stop_list", may: "run", run: (k, a) => a.b("on") ? k.co.stop(a.s("address", 320), "", k.now) : k.co.unstop(a.s("address", 320)) },
+  "run.stops.set": { fn: "one_stop_list", may: "run", run: async (k, a) => { const who = plain(a.s("address", 320)); need(who, "address_wrong"); if (a.b("on")) await k.co.stop(who, "", k.now); else await k.co.unstop(who, k.now); const at = (await k.co.ownBoxes(k.who.person))[0] ?? (await k.co.mailboxes())[0]?.id; if (at) { await k.w.mailbox(k.who.company, at).stopsGo(k.now); await k.w.wake(k.who.company, at); } } },
   "searches": { fn: "saved_searches", may: "read", run: (k) => k.box.searches() },
   "searches.save": { fn: "saved_searches", may: "answer", run: (k, a) => k.box.saveSearch(a.so("id", 60), a.s("name", 200), a.s("words"), k.now, k.most("saved_searches")) },
   "searches.drop": { fn: "saved_searches", may: "answer", run: (k, a) => k.box.dropSearch(a.s("id", 60)) },
@@ -577,7 +577,7 @@ export class Api {
   private visit(name: string, args: Args): Promise<Given> {
     const a = new Read(args); let id = ""; try { id = a.s("link", 40); } catch (e) { return Promise.resolve(this.refused(e)); }
     if (name.startsWith("stop.")) return this.visitor(id, async (_s, now, at) => {
-      const who = await this.w.mailbox(at.company, at.box).massBehind(id), co = this.w.company(at.company), m = await co.mailbox(at.box); need(who, "link_unknown"); if (name === "stop.do") await co.stop(who, at.box, now); if (name === "stop.back") await co.unstop(who);
+      const who = await this.w.mailbox(at.company, at.box).massBehind(id), co = this.w.company(at.company), m = await co.mailbox(at.box); need(who, "link_unknown"); if (name === "stop.do") await co.stop(who, at.box, now); if (name === "stop.back") await co.unstop(who, now); if (name !== "stop.open") { await this.w.mailbox(at.company, at.box).stopsGo(now); await this.w.wake(at.company, at.box); }
       return { from: { name: m.name, address: m.address }, to: who.replace(/^(.{1,2}).*(?=@)/, "$1•••"), stopped: (await co.stopped([who])).length > 0 };
     });
     if (name.startsWith("lock.")) return this.visitor(id, async (_s, now, at) => {

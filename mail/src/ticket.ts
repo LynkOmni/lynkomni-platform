@@ -20,11 +20,13 @@ export const withTicket = (subject: string, number: string): string => !number |
 /** Sends one question and gives back the answer, or fails. */
 export type Poster = (url: string, head: Record<string, string>, body: string) => Promise<{ status: number; text: string }>;
 const seal = async (key: string, words: string): Promise<string> => hex(new Uint8Array(await crypto.subtle.sign("HMAC", await crypto.subtle.importKey("raw", utf8(key) as Uint8Array<ArrayBuffer>, { name: "HMAC", hash: "SHA-256" }, false, ["sign"]), utf8(words) as Uint8Array<ArrayBuffer>)));
+/** What stands above a sealed question: its time, and the seal over both. */
+export const sealedHead = async (key: string, body: string, now: number): Promise<Record<string, string>> => { const at = String(Math.floor(now / 1000)); return { "x-mail-time": at, "x-mail-seal": await seal(key, `${at}.${body}`) }; };
 /** A help desk somewhere else, reached by one address. Each question is sealed with a key only the two know and carries its time, so nobody else can open a ticket and an old question can't be sent again. */
 export class DeskLine implements HelpDesk {
   constructor(private o: { url: string; key: string; post: Poster; now: () => number }) { if (!/^https:/.test(o.url) || !mayAsk(o.url) || o.key.length < 32) throw new Error("desk_wrong"); }
   async take(m: TicketMail): Promise<{ number: string }> {
-    const body = JSON.stringify(m), at = String(Math.floor(this.o.now() / 1000)); const r = await this.o.post(this.o.url, { "content-type": "application/json", "idempotency-key": m.key, "x-mail-time": at, "x-mail-seal": await seal(this.o.key, `${at}.${body}`) }, body).catch(() => null);
+    const body = JSON.stringify(m), r = await this.o.post(this.o.url, { "content-type": "application/json", "idempotency-key": m.key, ...await sealedHead(this.o.key, body, this.o.now()) }, body).catch(() => null);
     if (!r || r.status !== 200) throw new Error("desk_away"); let n: unknown; try { n = (JSON.parse(r.text) as { number?: unknown }).number; } catch { throw new Error("desk_away"); } if (typeof n !== "string") throw new Error("desk_away"); return { number: n };
   }
 }

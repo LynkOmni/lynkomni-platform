@@ -1,5 +1,6 @@
 /** One company on the system: its domains, mailboxes, addresses, people, and who forwards to whom. Every company has a database of its
  * own, so nothing here can answer a question about another one. The map from a domain to its company is `Registry`, kept apart. */
+import { Stops, STOP_STEP, type StopChange } from "./stops.js";
 import { pushOk, type PushTo, type Ringer } from "./push.js";
 import { marks, one, pieces, shape, type Sql } from "./store.js";
 import { checkDesign, type Design, type Details, type Signature } from "./signature.js";
@@ -47,7 +48,7 @@ const SHAPE = [[
 ], [
   "ALTER TABLE access ADD COLUMN until INTEGER", "ALTER TABLE access ADD COLUMN by_person TEXT NOT NULL DEFAULT ''", "CREATE INDEX access_until ON access (until) WHERE until IS NOT NULL",
   "CREATE TABLE hands (mailbox TEXT PRIMARY KEY, person TEXT NOT NULL, to_person TEXT NOT NULL, at INTEGER NOT NULL, until INTEGER, note TEXT NOT NULL, seen INTEGER NOT NULL DEFAULT 0)",
-], ["ALTER TABLE steps ADD COLUMN within INTEGER NOT NULL DEFAULT 0"], ["CREATE TABLE keys (name TEXT PRIMARY KEY, key TEXT NOT NULL, at INTEGER NOT NULL)"]];
+], ["ALTER TABLE steps ADD COLUMN within INTEGER NOT NULL DEFAULT 0"], ["CREATE TABLE keys (name TEXT PRIMARY KEY, key TEXT NOT NULL, at INTEGER NOT NULL)"], STOP_STEP];
 /** Somebody who helps in another person's mailbox, on that person's word. */
 export interface Helper { person: string; name: string; may: Right; until: number | null }
 /** A mailbox that went from one person to the next, for good or for some days. */
@@ -64,8 +65,8 @@ export interface Limits { mailboxes: number | null; domains: number | null; leve
 export const NO_LIMITS: Limits = { mailboxes: null, domains: null, levels: null, teams: null, catch_all: true, masters: null };
 
 export class Company {
-  private deeds: Deeds; private roles: Roles; private house: HouseRules; private must: Musts; private smart: Smarts;
-  constructor(private s: Sql, readonly id: string, public limits: Limits = NO_LIMITS) { shape(s, "company", SHAPE); this.deeds = new Deeds(s); this.roles = new Roles(s); this.house = new HouseRules(s); this.must = new Musts(s); this.smart = new Smarts(s); }
+  private deeds: Deeds; private roles: Roles; private house: HouseRules; private must: Musts; private smart: Smarts; private list: Stops;
+  constructor(private s: Sql, readonly id: string, public limits: Limits = NO_LIMITS) { shape(s, "company", SHAPE); this.deeds = new Deeds(s); this.roles = new Roles(s); this.list = new Stops(s); this.house = new HouseRules(s); this.must = new Musts(s); this.smart = new Smarts(s); }
   private count = (sql: string, ...p: string[]): number => one<{ n: number }>(this.s, sql, ...p)!.n;
 
   addDomain(name: string, branch = "main"): string {
@@ -155,10 +156,12 @@ export class Company {
   isHidden(address: string): boolean { return one(this.s, "SELECT 1 FROM hidden WHERE address = ?", plain(address)) !== undefined; }
   private isTaken(a: string): boolean { return one(this.s, "SELECT 1 FROM addresses WHERE address = ? UNION SELECT 1 FROM hidden WHERE address = ?", a, a) !== undefined; }
   /** People who asked not to get offers any more, from any mailbox of this company. Bills, answers and everything they asked for still reach them. */
-  stop(address: string, mailbox: string, now: number): void { const a = plain(address); if (a) this.s.run("INSERT OR IGNORE INTO stops (address, at, mailbox) VALUES (?, ?, ?)", a, now, mailbox); }
-  unstop(address: string): void { this.s.run("DELETE FROM stops WHERE address = ?", plain(address)); }
-  stopped(addresses: string[]): string[] { return [...pieces(addresses.map(plain))].flatMap((g) => this.s.all<{ address: string }>(`SELECT address FROM stops WHERE address IN (${marks(g.length)})`, ...g).map((r) => r.address)); }
-  stops(): { address: string; at: number }[] { return this.s.all<{ address: string; at: number }>("SELECT address, at FROM stops ORDER BY at DESC LIMIT 5000").map((r) => ({ ...r })); }
+  stop(address: string, mailbox: string, now: number): void { this.list.stop(address, mailbox, now); }
+  unstop(address: string, now: number): void { this.list.unstop(address, now); }
+  stopped(addresses: string[]): string[] { return this.list.which(addresses); }
+  stops(): ReturnType<Stops["all"]> { return this.list.all(); }
+  stopsOut(): ReturnType<Stops["out"]> { return this.list.out(); }
+  stopsTraded(sent: StopChange[], got: StopChange[], next: string): { more: boolean } { return this.list.traded(sent, got, next); }
 
   /** Where an email to this address goes: the mailboxes of ours, and outside addresses a team holds. `found` false means nobody has it. */
   route(address: string): { found: boolean; boxes: MailboxInfo[]; outside: string[]; via: "address" | "plus" | "team" | "catch_all" | "" } {

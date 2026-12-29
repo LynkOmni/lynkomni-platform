@@ -353,10 +353,11 @@ export const EN = {
   so_again: "You get them again.",
   sl_title: "Stop list",
   sl_say: "People who don't want your offers",
-  sl_how: "Nobody in your company can send one email to many to these people. Bills and answers still reach them. Most stop by themselves, with the link under every such email.",
+  sl_how: "Nobody in your company can send one email to many to these people. Bills and answers still reach them. Most stop by themselves, with the link under every such email. It is one list: whoever stops here is stopped in your company's other services too, and the other way round.",
   sl_add: "Add an address",
   sl_none: "Nobody has stopped yet.",
   sl_since: "since {x}",
+  sl_else: "said in another service of your company, since {x}",
   sl_added: "They get no offers any more.",
   sl_gone: "They can get offers again.",
   // the calendar

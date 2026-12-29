@@ -21,7 +21,7 @@ import { Outbox, type Answer, type Load } from "../../src/outbox.js";
 import { domainOf } from "../../src/address.js";
 import { PushKey, ring, type PushAsk } from "../../src/push.js";
 import type { Dial } from "../../src/old.js";
-import { DeskLine } from "../../src/ticket.js";
+import { DeskLine } from "../../src/ticket.js"; import { StopLine } from "../../src/stopline.js";
 
 // The few parts of Cloudflare the engine uses, written down here so it type-checks with no download.
 interface Cursor { toArray(): Record<string, Value>[] }
@@ -35,7 +35,7 @@ export interface Sender { send(m: unknown): Promise<{ messageId?: string }> }
 /** The page itself, put beside the worker when it is set up. */
 export interface Assets { fetch(r: Request): Promise<Response> }
 /** SITE is the address people type (a web name of its own, or a path on one it shares), ALSO further ways in on the same name with a space between them, APP the name they see, KIND which of the two apps this is. Without them there is no web side at all. */
-export interface Env { SITE?: string; ALSO?: string; /** The private key for alerts on closed devices (PushKey.fresh). A secret; without it nobody is asked. */ PUSH_KEY?: string; /** The help desk of each company, as text: {"company": {"url", "key"}}. A secret. */ DESKS?: string; /** Where a company's domain sends its mail, as text: {"mx": [{"host", "order"}], "spf", "keys": [{"selector", "record"}], "reports"}. */ HOME?: string; APP?: string; KIND?: "own" | "sold"; ASSETS?: Assets; SIGNIN?: Namespace; SHARES?: Namespace; OUTBOX?: Namespace; SENDER?: Sender; MAILBOX: Namespace; COMPANY: Namespace; REGISTRY: Namespace; MAIL: Bucket }
+export interface Env { SITE?: string; ALSO?: string; /** The private key for alerts on closed devices (PushKey.fresh). A secret; without it nobody is asked. */ PUSH_KEY?: string; /** The help desk of each company, as text: {"company": {"url", "key"}}. A secret. */ DESKS?: string; /** The list of everybody who stopped the offers of a business, kept outside its mail, as text like DESKS. A secret. */ STOPS?: string; /** Where a company's domain sends its mail, as text: {"mx": [{"host", "order"}], "spf", "keys": [{"selector", "record"}], "reports"}. */ HOME?: string; APP?: string; KIND?: "own" | "sold"; ASSETS?: Assets; SIGNIN?: Namespace; SHARES?: Namespace; OUTBOX?: Namespace; SENDER?: Sender; MAILBOX: Namespace; COMPANY: Namespace; REGISTRY: Namespace; MAIL: Bucket }
 export interface CloudMail { from: string; to: string; raw: ReadableStream<Uint8Array>; rawSize: number; setReject(why: string): void }
 
 export class CloudSql implements Sql {
@@ -91,10 +91,14 @@ function world(env: Env, me?: { name: string; box: Mailbox }): World {
     dial: cloudDial, site: env.SITE ? homeOf(env.SITE) : "", registry: () => far<Registry>(env.REGISTRY, "all"), company: (id) => far<Company>(env.COMPANY, id), keeper: (c, b) => new Keeper(blobs, c, b),
     mailbox: (c, id) => me?.name === `${c}/${id}` ? here(me.box) : far<Mailbox>(env.MAILBOX, `${c}/${id}`),
     send: async (c: string, m: Outgoing) => { const o = office(env); if (!o) throw new Error("sending_off"); await o.send(c, m, Date.now()); },              // while sending is not set up the job waits and nothing leaves
-    desk: async (c) => { const d = env.DESKS ? (JSON.parse(env.DESKS) as Record<string, { url: string; key: string } | undefined>)[c] : undefined; return d ? new DeskLine({ ...d, now: Date.now, post: async (url, headers, body) => { const r = await fetch(url, { method: "POST", headers, body, redirect: "manual", signal: AbortSignal.timeout(10_000) }); return { status: r.status, text: new TextDecoder().decode(await readUpTo(r.body as ReadableStream<Uint8Array> | null, 10_000)) }; } }) : null; },
+    desk: async (c) => { const d = sideOf(env.DESKS, c); return d ? new DeskLine({ ...d, now: Date.now, post: sidePost }) : null; },
+    stops: async (c) => { const d = sideOf(env.STOPS, c); return d ? new StopLine({ ...d, now: Date.now, post: sidePost }) : null; },
     alert: async (c, box, family, vip, only) => { const k = pushKey(env); if (k) await ring(far<Company>(env.COMPANY, c), await k, { mailbox: box, family, vip, now: Date.now(), ask: cloudPush, ...(only ? { only } : {}) }); }, wake: async (c, id) => { if (me?.name !== `${c}/${id}`) await (far<{ poke(): void }>(env.MAILBOX, `${c}/${id}`)).poke(); },
   };
 }
+/** Another service of the same business: where it is and the key only the two know. */
+const sideOf = (all: string | undefined, company: string): { url: string; key: string } | undefined => all ? (JSON.parse(all) as Record<string, { url: string; key: string } | undefined>)[company] : undefined;
+const sidePost = async (url: string, headers: Record<string, string>, body: string): Promise<{ status: number; text: string }> => { const r = await fetch(url, { method: "POST", headers, body, redirect: "manual", signal: AbortSignal.timeout(10_000) }); return { status: r.status, text: new TextDecoder().decode(await readUpTo(r.body as ReadableStream<Uint8Array> | null, 200_000)) }; };
 /** A refusal goes back by its own short name. Anything else that broke stays in our own log and is only called broken. */
 export function codeOf(e: unknown): string { const m = e instanceof Error ? /^([a-z][a-z_]{1,40})(: [^\n]{0,500})?$/.exec(e.message) : null; if (!m) console.error("mail", e); return m ? m[0] : "broken"; }
 /** One machine that holds one thing and answers for it. Only the thing's own functions can be asked for. */

@@ -6,14 +6,14 @@ import { Keeper, type Blobs, type Sql } from "../../src/store.js";
 import { Office, laneOf, type Carrier } from "../../src/office.js";
 import { Outbox } from "../../src/outbox.js";
 import type { Dial } from "../../src/old.js";
-import type { HelpDesk } from "../../src/ticket.js";
+import type { HelpDesk } from "../../src/ticket.js"; import type { StopHouse } from "../../src/stops.js";
 import type { Seal } from "../../src/dkim.js";
 
 /** Calls a thing that is here as if it were far away, so the engine is written once for both. */
 export function far<T extends object>(open: () => T): Far<T> {
   return new Proxy({}, { get: (_t, k) => async (...a: unknown[]) => { const o = open() as Record<string, (...x: unknown[]) => unknown>; return o[k as string]!(...a); } }) as Far<T>;
 }
-export interface HouseOptions { /** Calls an old mail service over a locked line. */ dial?: Dial; /** The web address people open, for the links in emails. */ site?: string; sql: (name: string) => Sql & { close?: () => void }; blobs: Blobs; send?: (company: string, m: Outgoing) => Promise<void>; alert?: World["alert"]; desk?: World["desk"]; limits?: (company: string) => Limits; open?: number; maxMail?: number; /** How long the record of actions of a company is kept, by its plan. */ recordDays?: (company: string) => Promise<number | null>; carrier?: Carrier; seals?: (company: string, domain: string) => Promise<Seal[]>; now?: () => number }
+export interface HouseOptions { /** Calls an old mail service over a locked line. */ dial?: Dial; /** The web address people open, for the links in emails. */ site?: string; sql: (name: string) => Sql & { close?: () => void }; blobs: Blobs; send?: (company: string, m: Outgoing) => Promise<void>; alert?: World["alert"]; desk?: World["desk"]; /** The list of everybody who stopped the offers of the business, outside its mail. */ stops?: World["stops"]; limits?: (company: string) => Limits; open?: number; maxMail?: number; /** How long the record of actions of a company is kept, by its plan. */ recordDays?: (company: string) => Promise<number | null>; carrier?: Carrier; seals?: (company: string, domain: string) => Promise<Seal[]>; now?: () => number }
 
 export class House implements World {
   private reg: Registry; private companies = new Map<string, Company>(); private boxes = new Map<string, { box: Mailbox; sql: Sql & { close?: () => void } }>();
@@ -39,6 +39,7 @@ export class House implements World {
   async send(company: string, m: Outgoing): Promise<void> { if (this.o.send) await this.o.send(company, m); else if (this.office) await this.office.send(company, m, (this.o.now ?? Date.now)()); else throw new Error("sending_off"); }
   async alert(company: string, mailbox: string, family: string, vip: boolean, only?: Parameters<World["alert"]>[4]): Promise<void> { await this.o.alert?.(company, mailbox, family, vip, only); }
   async recordDays(company: string): Promise<number | null> { return (await this.o.recordDays?.(company)) ?? null; }
+  async stops(company: string): Promise<StopHouse | null> { return (await this.o.stops?.(company)) ?? null; }
   async desk(company: string, mailbox: string): Promise<HelpDesk | null> { return (await this.o.desk?.(company, mailbox)) ?? null; }
   async wake(company: string, mailbox: string): Promise<void> { this.queue.add(`${company}/${mailbox}`); }
   /** Does the work that waits until none is left. Called after each email, by the clock, and once at the start for what a stop left behind. */

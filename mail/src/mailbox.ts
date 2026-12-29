@@ -38,7 +38,7 @@ export interface Arrival {
   /** Addresses of people here who have the name the sender uses. */ namesakes?: string[]; /** A help mailbox: its help desk gives each email from a person a ticket number. */ desk?: boolean; /** The plan looks for promises in emails. */ vows?: boolean; /** A message of the company that has to be read: nothing keeps it out of the inbox. */ must?: string; answered: boolean; bill: boolean; mine: string[]; now: number;    // an automatic answer was given already; it is a bill; the addresses of this mailbox
 }
 export interface Delivered { fresh: boolean; place: Place; id: string; jobs: number }
-export type JobKind = "climb" | "answer" | "mark" | "alert" | "drop" | "post" | "files" | "ticket" | "learn" | "read" | "mass" | "invite" | "ring" | "day" | "small" | "must" | "must_mine" | "must_again" | "lock_code" | "unopened" | "bring" | "unbring";
+export type JobKind = "climb" | "answer" | "mark" | "alert" | "drop" | "post" | "files" | "ticket" | "learn" | "read" | "mass" | "invite" | "ring" | "day" | "small" | "must" | "must_mine" | "must_again" | "lock_code" | "stops" | "unopened" | "bring" | "unbring";
 /** Who changes the calendar, and what the invited read in their own words. */
 export interface CalHow { me: Person; mine: string[]; who: string; now: number; free?: string[]; limits?: SendLimits; /** Nobody is told. */ quiet?: boolean; note?: string; say?: Partial<Record<Method, { subject: string; text: string }>> }
 export interface Job { n: number; key: string; kind: JobKind; data: Record<string, unknown>; tries: number }
@@ -557,6 +557,8 @@ export class Mailbox {
   massStart(id: string, x: { people: Reader[]; links: string[]; words: { stop: string; why: string }; who: string; mine: string[]; limits: Limited; now: number }): void {
     this.s.tx(() => { const l = this.letter(id); need(l && l.state === "draft", "letter_unknown", id); const e = l!.letter; need(!e.lock, "lock_many"); need(e.subject.trim(), "subject_missing"); need(e.text.trim() || e.html.trim(), "words_missing"); need(x.mine.includes(plain(e.from)), "from_not_yours", e.from); const empty = emptyFor(e, x.people); need(!empty.length, "places_empty", empty[0]?.place); this.many.start(id, { subject: e.subject, words: x.words, people: x.people, links: x.links }, x.who, x.limits, x.now); this.s.run("UPDATE letters SET state = 'many', changed = ? WHERE id = ?", x.now, id); this.job("mass", `mass:${id}:0`, { id, step: 0 }, x.now); });
   }
+  /** Somebody stopped or came back: the other services of the business hear of it now. */
+  stopsGo(now: number): void { this.job("stops", `stops:${now}:${randomName(6)}`, {}, now); }
   massNext(id: string): Going[] { return this.many.about(id)?.state === "going" ? this.many.waiting(id, AT_ONCE) : []; }
   /** Makes the letters for these people. What the day still allows goes now; the rest waits for tomorrow by itself. */
   massGo(id: string, step: number, l: { go: { n: number; link: string }[]; stopped: number[] }, o: { mine: string[]; free: string[]; now: number }): void {
