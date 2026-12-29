@@ -1,0 +1,50 @@
+name: lynkrian-near
+# Tries the meaning finder of ready help answers as a shop would run it: the small file of the model in llama.cpp, started by services/rian_meaning.py. Testing only: it never serves people.
+on:
+  workflow_dispatch:
+  push:
+    branches: [lynkomni-africa-try]
+    paths: [tools/assist/near_try.py, .github/workflows/lynkrian-near.yml]
+permissions: {contents: read}
+concurrency: {group: "lynkrian-near-${{ github.ref }}", cancel-in-progress: true}
+jobs:
+  near:
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: {python-version: "3.12"}
+      - name: the maker's own small file, its licence checked
+        run: |
+          pip install huggingface_hub cryptography
+          python - <<'P'
+          import json, shutil, sys, urllib.request
+          from huggingface_hub import HfApi, hf_hub_download
+          api = HfApi(); base = api.model_info("hotchpotch/bekko-embedding-v1-a25m")
+          if base.card_data.get("license") != "mit" or base.gated: sys.exit("refused: another licence")
+          print("version", base.sha)
+          for m in api.list_models(author="hotchpotch", search="bekko-embedding-v1-a25m"):
+              files = [s.rfilename for s in api.model_info(m.id).siblings if s.rfilename.lower().endswith(".gguf")]
+              print(m.id, files)
+              small = [f for f in files if "q8" in f.lower()]
+              if small:
+                  shutil.copy(hf_hub_download(m.id, small[0]), "/tmp/near.gguf"); sys.exit()
+          at = "https://registry.ollama.ai/v2/hotchpotch/bekko-embedding-v1-a25m/"   # the maker's own page there
+          with urllib.request.urlopen(at + "manifests/q8_0") as r: d = next(x for x in json.load(r)["layers"] if x["mediaType"].endswith("image.model"))
+          print(d)
+          urllib.request.urlretrieve(at + "blobs/" + d["digest"], "/tmp/near.gguf")
+          P
+          ls -l /tmp/near.gguf; sha256sum /tmp/near.gguf
+      - name: the open source program that runs it (llama.cpp, MIT)
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          mkdir -p /tmp/llama && cd /tmp/llama
+          for tag in $(gh api "repos/ggml-org/llama.cpp/releases?per_page=10" --jq '.[].tag_name'); do
+            gh release download "$tag" -R ggml-org/llama.cpp -p "*-bin-ubuntu-x64.tar.gz" && echo "$tag" && break || true
+          done
+          tar xzf *.tar.gz; BIN=$(find . -name llama-server -type f | head -1); chmod +x "$BIN"
+          D=$(realpath "$(dirname "$BIN")"); echo "$D" >> "$GITHUB_PATH"; echo "LD_LIBRARY_PATH=$D" >> "$GITHUB_ENV"
+      - name: find the ready answers
+        run: python tools/assist/near_try.py /tmp/near.gguf
