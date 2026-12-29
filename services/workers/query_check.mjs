@@ -814,7 +814,7 @@ function qyWhole(pages, s, front) {
     const by = new Map(pages.map((p) => [qyAddress(p.address), p])), inN = new Map(), group = (k) => { const m = new Map(); for (const p of pages)
         if (p.status < 400 && !p.hidden && k(p))
             m.set(k(p), (m.get(k(p)) ?? 0) + 1); return m; };
-    const T = group((p) => p.title), D = group((p) => p.desc), H = group((p) => p.h1), X = group((p) => (p.words.length ? p.words.join(" ").toLowerCase() : "")), listed = s.list ? new Set(s.list.map((x) => qyAddress(x.address) ?? x.address)) : null, r = qyRobots(s.robots_text);
+    const T = group((p) => p.title), D = group((p) => p.desc), H = group((p) => p.h1), X = group((p) => (p.words.length ? p.words.join(" ").toLowerCase() : "")), listed = s.list ? new Set(s.list.map((x) => qyAddress(x.address) ?? x.address)) : null, r = qyRobots(s.robots_text, "Googlebot");
     for (const p of pages)
         for (const l of p.own)
             if (l !== qyAddress(p.address))
@@ -889,7 +889,7 @@ function qyWhole(pages, s, front) {
     const f = { site_no_robots: qyYes(s.robots_status >= 400 && s.robots_status < 500), site_robots_5xx: qyYes(s.robots_status >= 500), site_all_blocked: qyYes(s.robots_status < 300 && !qyAllowed(qyRobots(s.robots_text, "Googlebot"), front)), site_no_sitemap: qyYes(s.list_status >= 400), site_sitemap_bad: qyYes(s.list_status < 400 && s.list === null), site_robots_no_sitemap: qyYes(s.robots_status < 300 && !r.lists.length), site_robots_delay: qyRobots(s.robots_text, "Googlebot").delay_s,
         site_no_contact: qyYes(!at(/contact/i)), site_no_privacy: qyYes(!at(/privacy/i)), site_no_about: qyYes(!at(/about/i)) };
     if (s.list)
-        Object.assign(f, { site_sitemap_big: s.list.length, site_sitemap_future: s.list.filter((x) => (x.changed ?? "").slice(0, 10) > today).length, site_sitemap_undated: qyYes(s.list.length > 0 && s.list.every((x) => !x.changed)) });
+        Object.assign(f, { site_sitemap_big: s.list_n ?? s.list.length, site_sitemap_future: s.list.filter((x) => (x.changed ?? "").slice(0, 10) > today).length, site_sitemap_undated: qyYes(s.list.length > 0 && s.list.every((x) => !x.changed)) });
     if (s.two_hosts !== undefined)
         f["site_two_hosts"] = qyYes(s.two_hosts);
     if (s.http_open !== undefined)
@@ -2223,7 +2223,7 @@ const { qyCheck, qyFacts, qyFirst, qyHealth, qyTwins, qyWhole, qyWeighed } = PAR
 const { qyFrontCheck } = PART["querysite.js"];
 const { qyChanges, qyOwnChanges } = PART["queryrivals.js"];
 const { qyNorm } = PART["querywords.js"];
-const { qyAddress, qyPageList, qyParts, qyRobots, qySite } = PART["queryweb.js"];
+const { qyAllowed, qyAddress, qyPageList, qyParts, qyRobots, qySite } = PART["queryweb.js"];
 const { qyAttack } = PART["querylinks.js"];
 const { QY_AUTO } = PART["queryauto.js"];
 const { qyProve } = PART["queryrank.js"];
@@ -2238,7 +2238,7 @@ const qnMark = (words) => { const s = words.join(" ").toLowerCase(); let a = 0xd
 } return [s.length, a, b, c, d].map((x) => (x >>> 0).toString(36)).join("-"); };
 /** One page, small enough to keep. A page that sends people on is judged by its address and its way only: what they then see is another page. */
 function qyKeep(r, robots_text = null) {
-    const moved = r.hops > 0, p = qyFacts(moved ? { ...r, html: "" } : r, robots_text === null ? null : qyRobots(robots_text));
+    const moved = r.hops > 0, p = qyFacts(moved ? { ...r, html: "" } : r, robots_text === null ? null : qyRobots(robots_text, "Googlebot"));
     if (moved) {
         const facts = {};
         for (const [k, v] of Object.entries(p.facts))
@@ -2271,9 +2271,11 @@ function qyFinish(pages, site, front, visits = {}) {
 /** The same in two parts, for websites of any size: what a page shows by itself is asked when it is read, and here only what is known once
  *  all pages are there. `base` holds the sums of the first part. Both parts together give what qyFinish gives. */
 function qyAcross(pages, site, front, base) {
-    const all = pages.map(({ filed, ...p }) => ({ ...p, facts: { ...filed }, data: [] })), whole = qyWhole(all, site, front), web = all.filter((p) => p.status >= 200 && p.status < 400 && !p.hops).map((p) => (p.facts["links_in"] === undefined ? [p.address, all.filter((x) => x !== p && x.own.includes(qyAddress(p.address))).length, 0] : [p.address, p.facts["links_in"], p.facts["depth"] ?? null])), findings = [];
+    const all = pages.map(({ filed, ...p }) => ({ ...p, facts: { ...filed }, data: [] })), read = qyWhole(all, site, front), whole = all.length ? read : { site_robots_5xx: read["site_robots_5xx"] ?? 0 }, web = all.filter((p) => p.status >= 200 && p.status < 400 && !p.hops).map((p) => (p.facts["links_in"] === undefined ? [p.address, all.filter((x) => x !== p && x.own.includes(qyAddress(p.address))).length, 0] : [p.address, p.facts["links_in"], p.facts["depth"] ?? null])), findings = [];
     let { asked, lost } = base;
-    for (const [f, a] of [...all.map((p) => [p.facts, p.address]), [whole, front]]) {
+    // pages the robots file closes were never read: that they are closed, and whether the page list names them, is all that is known
+    const rules = qyRobots(site.robots_text, "Googlebot"), listed = new Set((site.list ?? []).map((x) => qyAddress(x.address) ?? x.address)), shut = (site.closed ?? []).filter((a) => !qyAllowed(rules, a)).map((a) => [{ robots_blocked: 1, ...(site.list ? { sitemap_blocked: listed.has(a) ? 1 : 0 } : {}) }, a]);
+    for (const [f, a] of [...all.map((p) => [p.facts, p.address]), ...shut, [whole, front]]) {
         const r = qyCheck(f, a);
         asked += r.asked;
         lost += qyWeighed(r.findings);

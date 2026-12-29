@@ -7,7 +7,7 @@ import type { QyFacts, QyFinding, QyPage, QyRead, QySiteFacts } from "./queryche
 import { qyChanges, qyOwnChanges } from "./queryrivals.js";
 import { qyNorm } from "./querywords.js";
 import type { QyChange, QyPrint, QySeenPage } from "./queryrivals.js";
-import { qyAddress, qyPageList, qyParts, qyRobots, qySite } from "./queryweb.js";
+import { qyAllowed, qyAddress, qyPageList, qyParts, qyRobots, qySite } from "./queryweb.js";
 import { qyAttack } from "./querylinks.js";
 import { QY_AUTO } from "./queryauto.js";
 import { qyProve } from "./queryrank.js";
@@ -20,7 +20,7 @@ const qnMark = (words: string[]): string => { const s = words.join(" ").toLowerC
 
 /** One page, small enough to keep. A page that sends people on is judged by its address and its way only: what they then see is another page. */
 export function qyKeep(r: QyRead, robots_text: string | null = null): QyPage {
-  const moved = r.hops > 0, p = qyFacts(moved ? { ...r, html: "" } : r, robots_text === null ? null : qyRobots(robots_text));
+  const moved = r.hops > 0, p = qyFacts(moved ? { ...r, html: "" } : r, robots_text === null ? null : qyRobots(robots_text, "Googlebot"));
   if (moved) { const facts: QyFacts = {}; for (const [k, v] of Object.entries(p.facts)) if (QN_MOVED.test(k)) facts[k] = v; return { ...p, facts, title: "", desc: "", h1: "", words: [], mark: "", main: null, own: [], hl: [], data: [], hidden: false }; }
   return { ...p, words: p.words.length ? [qnMark(p.words)] : [] };
 }
@@ -38,8 +38,10 @@ export function qyFinish(pages: QyPage[], site: QySiteFacts, front: string, visi
 /** The same in two parts, for websites of any size: what a page shows by itself is asked when it is read, and here only what is known once
  *  all pages are there. `base` holds the sums of the first part. Both parts together give what qyFinish gives. */
 export function qyAcross(pages: (Omit<QyPage, "facts" | "data"> & { /** What the service found when it looked at the files and other websites this page leads to. */ filed?: QyFacts })[], site: QySiteFacts, front: string, base: { asked: number; lost: number }): { findings: QyFinding[]; health: number | null; asked: number; /** Each page that opens: how many own pages link to it, and how many taps it is from the start (null: no way there). */ web: [address: string, links: number, taps: number | null][]; /** Own pages that say nearly the same, together. */ twins: string[][] } {
-  const all: QyPage[] = pages.map(({ filed, ...p }) => ({ ...p, facts: { ...filed }, data: [] })), whole = qyWhole(all, site, front), web = all.filter((p) => p.status >= 200 && p.status < 400 && !p.hops).map((p): [string, number, number | null] => (p.facts["links_in"] === undefined ? [p.address, all.filter((x) => x !== p && x.own.includes(qyAddress(p.address)!)).length, 0] : [p.address, p.facts["links_in"], p.facts["depth"] ?? null])), findings: QyFinding[] = []; let { asked, lost } = base;
-  for (const [f, a] of [...all.map((p) => [p.facts, p.address] as const), [whole, front] as const]) { const r = qyCheck(f, a); asked += r.asked; lost += qyWeighed(r.findings); for (const x of r.findings) findings.push(x); }
+  const all: QyPage[] = pages.map(({ filed, ...p }) => ({ ...p, facts: { ...filed }, data: [] })), read = qyWhole(all, site, front), whole: QyFacts = all.length ? read : { site_robots_5xx: read["site_robots_5xx"] ?? 0 }, web = all.filter((p) => p.status >= 200 && p.status < 400 && !p.hops).map((p): [string, number, number | null] => (p.facts["links_in"] === undefined ? [p.address, all.filter((x) => x !== p && x.own.includes(qyAddress(p.address)!)).length, 0] : [p.address, p.facts["links_in"], p.facts["depth"] ?? null])), findings: QyFinding[] = []; let { asked, lost } = base;
+  // pages the robots file closes were never read: that they are closed, and whether the page list names them, is all that is known
+  const rules = qyRobots(site.robots_text, "Googlebot"), listed = new Set((site.list ?? []).map((x) => qyAddress(x.address) ?? x.address)), shut = (site.closed ?? []).filter((a) => !qyAllowed(rules, a)).map((a): readonly [QyFacts, string] => [{ robots_blocked: 1, ...(site.list ? { sitemap_blocked: listed.has(a) ? 1 : 0 } : {}) }, a]);
+  for (const [f, a] of [...all.map((p) => [p.facts, p.address] as const), ...shut, [whole, front] as const]) { const r = qyCheck(f, a); asked += r.asked; lost += qyWeighed(r.findings); for (const x of r.findings) findings.push(x); }
   return { web, twins: qyTwins(all), findings, asked, health: asked ? Math.max(0, Math.floor(((asked - Math.min(asked, lost)) * 100) / asked)) : null };
 }
 /** What a page plan keeps of a page: its language, headings and length. */

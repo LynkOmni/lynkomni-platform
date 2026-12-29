@@ -197,6 +197,7 @@ class QueryCheck:
             if k == "robots":
                 text = a["body"].decode("utf-8", "replace")[:Q.ROBOT["robots_max_bytes"]] if 200 <= st < 300 else ""
                 facts.update(robots_status=st, robots_text=text)
+                if s.q.wire and front.startswith("https:"): facts.update(s.q.wire(urllib.parse.urlsplit(front).hostname, t))
                 lists = [y for y in (s.reader({"do": "robots", "text": text}) or {"lists": []})["lists"] if s.q.host_of(y) == x["site"]][:LISTS] or [front + "sitemap.xml"]
                 s._probe(x["owner"], x["site"], t, list=lists[0]); facts["lists"] = lists[1:]
             elif k == "list":
@@ -207,7 +208,7 @@ class QueryCheck:
                 got = s.reader({"do": "list", "xml": body.decode("utf-8", "replace")}) if 200 <= st < 300 else None
                 facts.setdefault("list_status", st)
                 if got and got["ok"]:
-                    facts["list_status"] = st; facts["list_ok"] = True
+                    facts["list_status"] = st; facts["list_ok"] = True; facts["list_n"] = max(facts.get("list_n", 0), len(got["pages"]))
                     s.db.executemany("insert or replace into qy_listed values(?,?,?,?)", [(run, x["owner"], p["address"], p.get("changed")) for p in got["pages"][:r[1]]])
                     facts["lists"] = (facts.get("lists", []) + [y for y in got["lists"] if s.q.host_of(y) == x["site"]])[:LISTS - facts.get("lists_read", 0)]
                     s._add(x["owner"], x["site"], run, most, [p["address"] for p in got["pages"]], t)
@@ -386,11 +387,15 @@ class QueryCheck:
         s._filed(owner, site, pages)
         reach = [(owner, site, p["address"], x) for p in pages for x in p.pop("reach", None) or () if p["status"] == 200 and not p["hops"]]
         visits = dict(s.db.execute("select page, sum(visits) from qy_visit where owner=? and site=? and day>=? group by page", (owner, site, Q.time.strftime("%Y-%m-%d", Q.time.gmtime(t - 30 * Q.DAY)))))
-        whole = {k: facts[k] for k in ("two_hosts", "http_open", "unknown_status", "llms_status") if k in facts}
+        whole = {k: facts[k] for k in ("two_hosts", "http_open", "unknown_status", "llms_status", "cert_days", "old_tls", "list_n") if k in facts}
+        whole["closed"] = [a for a, in s.db.execute("select address from qy_page p where owner=? and site=? and json_extract(answer,'$.closed_by_robots') and exists(select 1 from qy_part q where q.run=? and q.address=p.address) order by address limit 1000", (owner, site, run))]
         listed = [{"address": a, "changed": c} for a, c in s.db.execute("select address, changed from qy_listed where run=?", (run,))] if facts.get("list_ok") else None
         base = dict(zip(("asked", "lost"), s.db.execute("select coalesce(sum(asked),0), coalesce(sum(lost),0) from qy_part_found where run=?", (run,)).fetchone()))
-        res = s.reader({"do": "finish", "pages": pages, "front": front, "base": base, "site": {**whole, "robots_status": facts.get("robots_status", 0), "robots_text": facts.get("robots_text", ""), "list_status": facts.get("list_status", 0), "list": listed, "now": t}}, **WHOLE) if pages else None
+        res = s.reader({"do": "finish", "pages": pages, "front": front, "base": base, "site": {**whole, "robots_status": facts.get("robots_status", 0), "robots_text": facts.get("robots_text", ""), "list_status": facts.get("list_status", 0), "list": listed, "now": t}}, **WHOLE) if pages or facts.get("robots_status", 0) >= 500 else None
         if not res:                                            # nothing could be read: the results before stay as they were
+            s._clear(owner, site); s.db.execute("update qy_run set ended=?, pages=0 where id=?", (t, run)); return
+        if not pages:                                          # only the robots file answered, and with a fault: that is said, everything else stays as it was
+            for f in res["findings"]: s.db.execute("insert into qy_found values(?,?,?,?,?,?,?,?,'open',0,?,null) on conflict do update set state='open', fixed_at=null, last_seen=excluded.last_seen", (owner, site, f["page"], f["id"], json.dumps(f), f["level"], t, t, -WEIGHT[f["level"]] * 1000))
             s._clear(owner, site); s.db.execute("update qy_run set ended=?, pages=0 where id=?", (t, run)); return
         read, n = {p["address"] for p in pages} | {front}, {"new": 0, "fixed": 0, "back": 0}
         old = {(p, i): st for p, i, st in s.db.execute("select page, id, state from qy_found where owner=? and site=?", (owner, site))}

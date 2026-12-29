@@ -18,6 +18,7 @@ import threading
 import time
 import unicodedata
 import urllib.parse
+import warnings
 import zlib
 
 from providers.ways import public_address
@@ -194,11 +195,32 @@ def look(url, visit=fetch):
     return a if 200 <= a["status"] < 300 or a["status"] in (404, 410) else visit(url, most=1)
 
 
+
+def door(host, now, resolve=socket.getaddrinfo, connect=socket.create_connection, port=443, trust=None):
+    """How safe a website's own door is: days until its certificate ends (0 when it ended) and whether it still lets in the old TLS 1.0 and 1.1. What could not be learned is left out."""
+    out = {}
+    def shake(c):
+        with connect((public_address(host, port, resolve), port), 10) as raw, c.wrap_socket(raw, server_hostname=host) as w: return w.getpeercert()
+    try: out["cert_days"] = max(0, int(ssl.cert_time_to_seconds(shake(ssl.create_default_context(cafile=trust))["notAfter"]) - now) // DAY)
+    except ssl.SSLCertVerificationError as e:
+        if e.verify_code == 10: out["cert_days"] = 0          # it has ended
+    except (OSError, ValueError, KeyError): pass
+    try:
+        c = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT); c.check_hostname, c.verify_mode = False, ssl.CERT_NONE; c.set_ciphers("ALL:@SECLEVEL=0")
+        with warnings.catch_warnings(): warnings.simplefilter("ignore"); c.minimum_version, c.maximum_version = ssl.TLSVersion.TLSv1, ssl.TLSVersion.TLSv1_1
+    except (ValueError, ssl.SSLError): return out             # this computer no longer speaks it, so it cannot ask
+    try: shake(c); out["old_tls"] = True
+    except ssl.SSLError as e:
+        if "NO_PROTOCOLS" not in str(e).upper().replace(" ", "_"): out["old_tls"] = False
+    except (OSError, ValueError): out.update({"old_tls": False} if "cert_days" in out else {})
+    return out
+
+
 class QueryCloud:
     """Websites, whose turn it is, and what waits. visit: how a page is fetched (tests hand in their own)."""
 
     def __init__(s, platform, visit=fetch):
-        s.p, s.db, s.visit, s.maybe = platform, platform.c.store.db, visit, {}; s.peek = look if visit is fetch else visit
+        s.p, s.db, s.visit, s.maybe = platform, platform.c.store.db, visit, {}; s.peek = look if visit is fetch else visit; s.wire = door if visit is fetch else None
         s.db.executescript("""
         create table if not exists qy_site(owner text, site text, front text, client text, proven integer, google_ref text, ill text, primary key(owner, site));
         create table if not exists qy_once(owner text, site text, kind text, about text, at integer, primary key(owner, site, kind, about));
@@ -393,7 +415,8 @@ class QueryCloud:
                 rob = s._robots(address, t)
                 if rob is None:
                     s.db.execute("insert or replace into qy_pace values(?,?,?)", (site, t + -(-pace // 1000), pace)); continue
-                if rob == "closed":
+                if rob == "closed" and why != "probe:robots":
+                    s.db.execute("delete from qy_wait where owner=? and site=? and tries>=? and (why='run' or why like 'probe:%' or why like 'file:%') and why<>'probe:robots'", (owner, site, ROBOT["tries"] - 1)); s.db.execute("update qy_wait set tries=tries+1 where owner=? and site=? and why<>'probe:robots'", (owner, site))      # a check does not wait for ever for a robots file that fails
                     s.db.execute("update qy_wait set due=? where owner=? and site=?", (t + 3600, owner, site)); continue
                 if why != "probe:robots" and not allowed(rob, address):
                     s.db.execute("delete from qy_wait where id=?", (i,))
@@ -401,7 +424,7 @@ class QueryCloud:
                     s.desk.closed(owner, address); s.site.closed(owner, address, why, t); s.looked(owner, site, address, b""); s.harm.closed(owner, why, site) if why.startswith("linked:") else None
                     if mine and not probe: s.db.execute("insert or replace into qy_page values(?,?,?,?,?)", (owner, site, address, t, json.dumps({"closed_by_robots": True})))
                     continue
-                least = max(ROBOT["pace_ms"], min(ROBOT["pace_max_ms"], rob["delay_s"] * 1000))
+                least = max(ROBOT["pace_ms"], min(ROBOT["pace_max_ms"], (0 if rob == "closed" else rob["delay_s"]) * 1000))
                 a = (s.peek if file else s.visit)(address)
             except PermissionError:
                 s.db.execute("delete from qy_wait where id=?", (i,))

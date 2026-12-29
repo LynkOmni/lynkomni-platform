@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-JqSo4VO97zeWYM/5ZK9zOyWz0TygPrufJmP7GZzJai0='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-IhtDbS8z0TpoZundwFkGtpX8cdzI6HqBuuqzO8UR0yY='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkQuery</title>
 <meta name="description" content="Interactive emulator of LynkQuery on a person's own phone, tablet or computer: three things to do this week, website checks, words people search, rankings, links and rivals, AI answers, visitors and fixes waiting for a yes.">
@@ -10337,7 +10337,7 @@ function qyWhole(pages, s, front) {
     const by = new Map(pages.map((p) => [qyAddress(p.address), p])), inN = new Map(), group = (k) => { const m = new Map(); for (const p of pages)
         if (p.status < 400 && !p.hidden && k(p))
             m.set(k(p), (m.get(k(p)) ?? 0) + 1); return m; };
-    const T = group((p) => p.title), D = group((p) => p.desc), H = group((p) => p.h1), X = group((p) => (p.words.length ? p.words.join(" ").toLowerCase() : "")), listed = s.list ? new Set(s.list.map((x) => qyAddress(x.address) ?? x.address)) : null, r = qyRobots(s.robots_text);
+    const T = group((p) => p.title), D = group((p) => p.desc), H = group((p) => p.h1), X = group((p) => (p.words.length ? p.words.join(" ").toLowerCase() : "")), listed = s.list ? new Set(s.list.map((x) => qyAddress(x.address) ?? x.address)) : null, r = qyRobots(s.robots_text, "Googlebot");
     for (const p of pages)
         for (const l of p.own)
             if (l !== qyAddress(p.address))
@@ -10411,7 +10411,7 @@ function qyWhole(pages, s, front) {
     const f = { site_no_robots: qyYes(s.robots_status >= 400 && s.robots_status < 500), site_robots_5xx: qyYes(s.robots_status >= 500), site_all_blocked: qyYes(s.robots_status < 300 && !qyAllowed(qyRobots(s.robots_text, "Googlebot"), front)), site_no_sitemap: qyYes(s.list_status >= 400), site_sitemap_bad: qyYes(s.list_status < 400 && s.list === null), site_robots_no_sitemap: qyYes(s.robots_status < 300 && !r.lists.length), site_robots_delay: qyRobots(s.robots_text, "Googlebot").delay_s,
         site_no_contact: qyYes(!at(/contact/i)), site_no_privacy: qyYes(!at(/privacy/i)), site_no_about: qyYes(!at(/about/i)) };
     if (s.list)
-        Object.assign(f, { site_sitemap_big: s.list.length, site_sitemap_future: s.list.filter((x) => (x.changed ?? "").slice(0, 10) > today).length, site_sitemap_undated: qyYes(s.list.length > 0 && s.list.every((x) => !x.changed)) });
+        Object.assign(f, { site_sitemap_big: s.list_n ?? s.list.length, site_sitemap_future: s.list.filter((x) => (x.changed ?? "").slice(0, 10) > today).length, site_sitemap_undated: qyYes(s.list.length > 0 && s.list.every((x) => !x.changed)) });
     if (s.two_hosts !== undefined)
         f["site_two_hosts"] = qyYes(s.two_hosts);
     if (s.http_open !== undefined)
