@@ -736,8 +736,7 @@
    "private": true,
    "shown_in": [
     "owner-web",
-    "merchant-phone",
-    "school-page"
+    "merchant-phone"
    ],
    "section": "9B",
    "session": "M4"
