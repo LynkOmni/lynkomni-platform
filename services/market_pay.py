@@ -109,7 +109,7 @@ class MarketPay:
         by_cards = sum(x["amount"] for x in o["stored"])
         for x in o["stored"]:
             if x["amount"]: s.p.c.store.append(m, "server", "VoucherRedeemed", {"redemption_id": uuid7(), "voucher_id": x["id"], "amount": x["amount"], "currency": o["currency"], "side": "external"})
-        money = cash if o["pay"] == "cash" else o["paid"]; mine = max(0, MP.shops_part(money, o["delivery"], bool(o["choice"] and o["choice"]["by"] == "matched")))
+        money = cash if o["pay"] == "cash" else o["paid"]; mine = max(0, MP.shops_part(money - o.get("import", 0), o["delivery"], bool(o["choice"] and o["choice"]["by"] == "matched")))
         matched = bool(o["choice"] and o["choice"]["by"] == "matched"); fee = MP.fee_for_shop(money, o["delivery"], (o["choice"] or {}).get("seller_pays", 0), matched and o["way"] == "delivery")
         if fee["cost"]: online = fee["taken"] if o["pay"] == "online" else 0; s.p.books._post_journal(m, "market_delivery", [l for l in (["6000", fee["cost"], 0], ["1010", 0, online], ["2000", 0, fee["cost"] - online]) if l[1] or l[2]], "lynkmarket")
         if o.get("books"): s._expense(o, money)

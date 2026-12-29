@@ -168,6 +168,17 @@
   "longest_part": 800,
   "versions": {"what": ["name", "picture"], "visits_least": 100, "sure": 384, "days_most": 28}
  },
+ "abroad": {
+  "note": "Selling to buyers in other countries (LynkMarket options, piece 12). The shop chooses the countries it also sends to, its fee by weight and the days it takes, and says what customs asks about each item. Before paying, the buyer sees one full amount in the shop's own currency: the items, the shop's fee, and the import duty, import tax and clearance of a licensed partner who guarantees them (ledger import_costs); nothing is ever asked at the door. Without a guaranteed answer nothing is sold abroad: it says Coming to your country soon. The import costs are the partner's, never the shop's income and never LynkOmni's. It is paid online only. Only goods that keep and may travel; no food, no alcohol, no medicine.",
+  "categories": ["fashion", "electronics", "home_and_garden", "beauty_and_care", "baby_and_kids", "sports_and_outdoors", "books_and_stationery", "tools_and_building", "vehicles_and_parts", "art_and_crafts", "household_supplies"],
+  "most_countries": 250,
+  "days_most": 90,
+  "grams_most": 30000,
+  "what_least": 3,
+  "what_most": 120,
+  "code_digits": [6, 10],
+  "quote_minutes": 30
+ },
  "around": {
   "note": "Looking around, choosing and lists made together (LynkMarket options, piece 8). A topic is a set of categories chosen by people at LynkOmni, never paid and never worked out from anybody; it shows only items on sale and in stock, no alcohol and no medicine, a turn for each category, and is left out while it holds fewer than so many items. Help me choose reads only prices, sizes and reviews of the items of one category: three price ranges with as many items in each as can be, and at most one item for each reason. A list's owner may let whoever has its link add to it: they take off only what they added, nobody's name is shown, and stopping ends it at once.",
   "topics": [

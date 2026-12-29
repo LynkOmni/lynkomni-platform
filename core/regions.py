@@ -13,7 +13,7 @@ SERVICES = ["pos", "accountant", "invoicing", "crm", "inventory", "dashboard", "
             "chat_channels", "chat_calls", "pay_in_parts", "listing_sync", "outside_warehouses", "shop_plugins", "transport_bills", "government_fees",
             "betting", "phone_owner_match", "age_id_check", "outside_sign_in",
             "travel_flights", "travel_stays", "travel_cars", "travel_activities", "travel_rail", "travel_esim", "travel_cover",
-            "travel_partner_pay", "supplier_screening", "payroll_engine", "bank_feeds", "weather_data", "drone_zones", "vehicle_register", "licence_register", "document_reading", "tax_filing", "mail_calendar", "official_warnings", "traffic_data",
+            "travel_partner_pay", "supplier_screening", "payroll_engine", "bank_feeds", "weather_data", "drone_zones", "market_abroad", "vehicle_register", "licence_register", "document_reading", "tax_filing", "mail_calendar", "official_warnings", "traffic_data",
             "campaign_email", "campaign_text", "ads_outside", "check_identity", "check_registry", "check_bank_account", "data_copy", "cloud_events", "app_charges", "toll_network", "emission_register"]
 # LYNKADS (owner, 2026-12-25): "ads_outside" (adverts on Facebook, Google, TikTok and the other outside platforms, in the business's own
 # account there) is off until a platform is signed (services/ad_platforms.py); adverts inside LynkOmni keep their own flag "ads".
@@ -45,6 +45,8 @@ SERVICES = ["pos", "accountant", "invoicing", "crm", "inventory", "dashboard", "
 # off until an official register or its licensed partner is signed in the country (services/vehicle_checks.py).
 # CONNECT UPDATE 71.9 (section 7, lane M3): "licence_register" (is a professional's licence valid here) is off until an official register
 # or its licensed partner is signed in the country (services/professionals.py).
+# LYNKMARKET (section 7, lane M3): "market_abroad" (selling to buyers in other countries) is off until a partner that guarantees the import
+# costs is signed in both countries (services/import_cost_partners.py); selling inside a country never needs it.
 # LOCATION UPDATE (section 7B, lane M4): "weather_data" (wind and wave forecasts for voyages and flights) and "drone_zones" (official
 # no-fly zones for drones) are partner parts of "movement", off until signed (services/movement_partners.py). Without them a
 # skipper or pilot types nothing in: the weather and the zones simply show as unknown.

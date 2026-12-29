@@ -28368,6 +28368,281 @@
    }
   ]
  },
+ "abroad": {
+  "rows": [
+   {
+    "rows": [],
+    "home": "KE",
+    "out": []
+   },
+   {
+    "rows": [
+     {
+      "to": "FR",
+      "fee": 1500,
+      "more": 500,
+      "days": [
+       6,
+       12
+      ]
+     },
+     {
+      "to": "DE",
+      "fee": 0,
+      "more": 0,
+      "days": [
+       1,
+       90
+      ]
+     }
+    ],
+    "home": "KE",
+    "out": [
+     null,
+     null
+    ]
+   },
+   {
+    "rows": [
+     {
+      "to": "KE",
+      "fee": 1500,
+      "more": 500,
+      "days": [
+       6,
+       12
+      ]
+     },
+     {
+      "to": "FR",
+      "fee": 1500,
+      "more": 500,
+      "days": [
+       6,
+       12
+      ]
+     },
+     {
+      "to": "FR",
+      "fee": 1500,
+      "more": 500,
+      "days": [
+       6,
+       12
+      ]
+     },
+     {
+      "to": "fr",
+      "fee": 1500,
+      "more": 500,
+      "days": [
+       6,
+       12
+      ]
+     },
+     {
+      "to": "US",
+      "fee": null,
+      "more": 500,
+      "days": [
+       6,
+       12
+      ]
+     },
+     {
+      "to": "IT",
+      "fee": 5,
+      "more": null,
+      "days": [
+       6,
+       12
+      ]
+     },
+     {
+      "to": "ES",
+      "fee": 1500,
+      "more": 500,
+      "days": [
+       0,
+       4
+      ]
+     },
+     {
+      "to": "PT",
+      "fee": 1500,
+      "more": 500,
+      "days": [
+       5,
+       4
+      ]
+     },
+     {
+      "to": "SE",
+      "fee": 1500,
+      "more": 500,
+      "days": [
+       5,
+       91
+      ]
+     }
+    ],
+    "home": "KE",
+    "out": [
+     "country",
+     null,
+     "country",
+     "country",
+     "fee",
+     "fee",
+     "days",
+     "days",
+     "days"
+    ]
+   }
+  ],
+  "facts": [
+   {
+    "category": "fashion",
+    "facts": {
+     "what": "Cotton shirt",
+     "origin": "KE",
+     "grams": 250,
+     "code": "6105.10"
+    },
+    "out": []
+   },
+   {
+    "category": "fashion",
+    "facts": {
+     "what": "Cotton shirt",
+     "origin": "KE",
+     "grams": 250,
+     "code": ""
+    },
+    "out": []
+   },
+   {
+    "category": "pantry",
+    "facts": {
+     "what": "Cotton shirt",
+     "origin": "KE",
+     "grams": 250,
+     "code": "6105.10"
+    },
+    "out": [
+     "kind"
+    ]
+   },
+   {
+    "category": "fashion",
+    "facts": {
+     "what": " a ",
+     "origin": "Kenya",
+     "grams": 0,
+     "code": "12 34"
+    },
+    "out": [
+     "what",
+     "origin",
+     "grams",
+     "code"
+    ]
+   },
+   {
+    "category": "fashion",
+    "facts": {
+     "what": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "origin": "KE",
+     "grams": 30001,
+     "code": "61051x"
+    },
+    "out": [
+     "what",
+     "grams",
+     "code"
+    ]
+   }
+  ],
+  "fee": [
+   {
+    "row": {
+     "fee": 1500,
+     "more": 500
+    },
+    "lines": [
+     {
+      "grams": 250,
+      "qty_milli": 1000
+     }
+    ],
+    "grams": 250,
+    "out": 1500
+   },
+   {
+    "row": {
+     "fee": 1500,
+     "more": 500
+    },
+    "lines": [
+     {
+      "grams": 250,
+      "qty_milli": 4000
+     }
+    ],
+    "grams": 1000,
+    "out": 1500
+   },
+   {
+    "row": {
+     "fee": 1500,
+     "more": 500
+    },
+    "lines": [
+     {
+      "grams": 250,
+      "qty_milli": 4001
+     }
+    ],
+    "grams": 1001,
+    "out": 2000
+   },
+   {
+    "row": {
+     "fee": 1500,
+     "more": 500
+    },
+    "lines": [
+     {
+      "grams": 1001,
+      "qty_milli": 2000
+     },
+     {
+      "grams": 1,
+      "qty_milli": 500
+     }
+    ],
+    "grams": 2003,
+    "out": 2500
+   }
+  ],
+  "totals": [
+   {
+    "goods": 10000,
+    "fee": 1500,
+    "costs": {
+     "duty": 500,
+     "tax": 1800,
+     "clearance": 100
+    },
+    "out": {
+     "goods": 10000,
+     "delivery": 1500,
+     "import": 2400,
+     "total": 13900
+    }
+   }
+  ]
+ },
  "page": {
   "missing": [
    {

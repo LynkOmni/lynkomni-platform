@@ -15,7 +15,7 @@ test("a place without a street name: a pin and what to look for", async () => {
   const M = make(); M.act("ad:add"); M.act("ad:save"); assert.match(M.html(), /ad_not_yet.*ad_err_where/s);
   M.act("ad:here"); await Promise.resolve(); await Promise.resolve(); assert.match(M.html(), /ad_pin_on/); M.act("ad:save"); assert.match(M.html(), /ad_err_look/);
   M.input("ad:look_for", "  blue  gate "); M.act("ad:wish:ring"); M.act("ad:wish:no_ring"); M.act("ad:save"); assert.match(M.html(), /ad_err_ring/); M.act("ad:wish:ring"); M.act("ad:save");
-  assert.deepEqual(M.list, [{ id: "n1", label: "home", text: "", look_for: "blue gate", floor: "", note: "", pin: PIN, wishes: ["no_ring"], door: "", open: null }]); assert.equal(adLine(M.list[0]!), "blue gate"); assert.match(M.html(), /pd_ok_time/);
+  assert.deepEqual(M.list, [{ id: "n1", label: "home", text: "", look_for: "blue gate", floor: "", note: "", pin: PIN, wishes: ["no_ring"], door: "", open: null, country: "" }]); assert.equal(adLine(M.list[0]!), "blue gate"); assert.match(M.html(), /pd_ok_time/);
 });
 test("a typed code, a refusal, changing, using first and deleting", async () => {
   const M = make([{ id: "a", label: "home", text: "12 Market Street" }, { id: "b", label: "work", text: "Main Road 4" }], { why: "blocked here" });

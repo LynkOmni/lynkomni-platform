@@ -203,6 +203,13 @@ def vectors():
     kl = {"damaged": "It came damaged", "wrong_item": "It is the wrong item", "missing_items": "Something is missing", "not_arrived": "It did not arrive"}
     hl = [{"listing": "a", "name": "Rice 5 kg"}, {"listing": "b", "name": "Headphones"}]
     out["help_report"] = {"lines": hl, "labels": kl, "cases": [{"text": s, "out": M.help_report(s, hl, list(kl), kl)} for s in ("The headphones came damaged", "The rice is missing", "I am not happy", "", "wrong and damaged", "The rice and the headphone are the wrong item")]}
+    from core import market_abroad as MA
+    ro = lambda to, fee=1500, more=500, d=(6, 12): {"to": to, "fee": fee, "more": more, "days": list(d)}; fa = lambda **k: {"what": "Cotton shirt", "origin": "KE", "grams": 250, "code": "6105.10", **k}
+    co = {"duty": 500, "tax": 1800, "clearance": 100}
+    out["abroad"] = {"rows": [{"rows": r, "home": "KE", "out": MA.rows_problems(r, "KE")} for r in ([], [ro("FR"), ro("DE", 0, 0, (1, 90))], [ro("KE"), ro("FR"), ro("FR"), ro("fr"), ro("US", None), ro("IT", 5, None), ro("ES", d=(0, 4)), ro("PT", d=(5, 4)), ro("SE", d=(5, 91))])],
+                     "facts": [{"category": c, "facts": f, "out": MA.facts_problems(c, f)} for c, f in (("fashion", fa()), ("fashion", fa(code="")), ("pantry", fa()), ("fashion", fa(what=" a ", origin="Kenya", grams=0, code="12 34")), ("fashion", fa(what="x" * 121, grams=30001, code="61051x")))],
+                     "fee": [{"row": r, "lines": l, "grams": MA.weight(l), "out": MA.fee(r, MA.weight(l))} for r in ({"fee": 1500, "more": 500},) for l in ([{"grams": 250, "qty_milli": 1000}], [{"grams": 250, "qty_milli": 4000}], [{"grams": 250, "qty_milli": 4001}], [{"grams": 1001, "qty_milli": 2000}, {"grams": 1, "qty_milli": 500}])],
+                     "totals": [{"goods": 10000, "fee": 1500, "costs": co, "out": MA.totals(10000, 1500, co)}]}
     from core import market_page as MG
     lab = {k: k.title() for k in MG.R["details"]}; det = {"made_of": " Cotton  and linen ", "care": "Wash at 30", "size": ""}; pr = lambda *a: {"head": a[0], "text": a[1], "picture": a[2]}
     out["page"] = {"missing": [{"category": c, "details": d, "out": MG.missing(c, d)} for c, d in (("fashion", det), ("pantry", {}), ("courses", {"use": "x"}), ("nothing", {}))],

@@ -80,7 +80,7 @@ def address_details(more):
     """The details as they are kept: single spaces, each wish once in the register's order, nothing unknown."""
     a, more = REG["follow"]["addresses"]["details"], more or {}
     return {**{k: " ".join(str(more.get(k) or "").split()) for k in a["longest"]}, "pin": list(more["pin"]) if more.get("pin") else None, "wishes": [w for w in a["wishes"] if w in (more.get("wishes") or [])],
-            "door": " ".join(str(more.get("door") or "").split()), "open": _open(more.get("open"))}
+            "door": " ".join(str(more.get("door") or "").split()), "open": _open(more.get("open")), "country": str(more.get("country") or "").strip().upper()}
 
 
 def _open(o):
@@ -112,13 +112,14 @@ def address_problems(label, text, more, held):
     if any(x in asked and y in asked for x, y in a["details"]["not_together"]): out.append("wishes")
     if d["door"] and (len(d["door"]) > a["details"]["door_longest"] or not re.fullmatch(r"[A-Za-z0-9*# ]+", d["door"])): out.append("door")
     if not open_ok(d["open"]): out.append("open")
+    if d["country"] and not re.fullmatch(r"[A-Z]{2}", d["country"]): out.append("country")
     if "secret" not in out and any(chat.mask(d[k])["found"] for k in a["details"]["longest"]): out.append("secret")
     return out
 
 
 def address_seen(who, step):
     """What an order's address shows: the buyer all of it, whoever brings it everything but its label and only while carrying it, the shop nothing."""
-    d = REG["follow"]["addresses"]["details"]; parts = ("text", *d["longest"], "pin", "wishes", "door", "open")
+    d = REG["follow"]["addresses"]["details"]; parts = ("text", *d["longest"], "pin", "wishes", "door", "open", "country")
     return (*parts, "label") if who == "buyer" else parts if who == "deliverer" and step == d["carried_at"] else ()
 
 

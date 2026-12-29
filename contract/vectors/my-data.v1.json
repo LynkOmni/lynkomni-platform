@@ -917,6 +917,26 @@
    "label": "work",
    "text": "x",
    "more": {
+    "country": "Kenya"
+   },
+   "held": 0,
+   "expect": [
+    "country"
+   ]
+  },
+  {
+   "label": "work",
+   "text": "x",
+   "more": {
+    "country": "KE"
+   },
+   "held": 0,
+   "expect": []
+  },
+  {
+   "label": "work",
+   "text": "x",
+   "more": {
     "door": "1234#",
     "open": {
      "days": [
@@ -1040,7 +1060,8 @@
     "pin": null,
     "wishes": [],
     "door": "",
-    "open": null
+    "open": null,
+    "country": ""
    }
   },
   {
@@ -1071,7 +1092,23 @@
      "reception"
     ],
     "door": "",
-    "open": null
+    "open": null,
+    "country": ""
+   }
+  },
+  {
+   "more": {
+    "country": " fr "
+   },
+   "expect": {
+    "look_for": "",
+    "floor": "",
+    "note": "",
+    "pin": null,
+    "wishes": [],
+    "door": "",
+    "open": null,
+    "country": "FR"
    }
   },
   {
@@ -1101,7 +1138,8 @@
      ],
      "from": 480,
      "to": 1080
-    }
+    },
+    "country": ""
    }
   }
  ],
@@ -1118,6 +1156,7 @@
     "wishes",
     "door",
     "open",
+    "country",
     "label"
    ]
   },
@@ -1133,6 +1172,7 @@
     "wishes",
     "door",
     "open",
+    "country",
     "label"
    ]
   },
@@ -1148,6 +1188,7 @@
     "wishes",
     "door",
     "open",
+    "country",
     "label"
    ]
   },
@@ -1167,7 +1208,8 @@
     "pin",
     "wishes",
     "door",
-    "open"
+    "open",
+    "country"
    ]
   },
   {

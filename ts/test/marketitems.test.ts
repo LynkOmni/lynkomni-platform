@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { mpgCompare, mpgDraft, mpgMissing, mpgProblems, mpgTurn, mpgVersionProblem } from "../src/marketpage.js";
+import { mabFacts, mabFee, mabRows, mabTotals, mabWeight } from "../src/marketabroad.js";
 import { mpoOrders } from "../src/marketpayouts.js";
 import { mkStanding } from "../src/market.js";
 import { mitChanged, mitChangeProblem, mitProblems, mitRows } from "../src/marketitems.js";
@@ -21,4 +22,9 @@ test("an item's page follows the same rules as the cloud", () => {
   for (const c of v.version) assert.equal(mpgVersionProblem(c.v, c.name, c.pictures), c.out);
   for (const c of v.turn) assert.equal(mpgTurn(c.started, c.now), c.out);
   for (const c of v.compare) assert.deepEqual(mpgCompare(c.a, c.b), c.out);
+});
+test("selling abroad follows the same rules as the cloud", () => {
+  const v = (JSON.parse(readFileSync(new URL("../../../contract/vectors/market.v1.json", import.meta.url), "utf8")) as any).abroad;
+  for (const c of v.rows) assert.deepEqual(mabRows(c.rows, c.home), c.out); for (const c of v.facts) assert.deepEqual(mabFacts(c.category, c.facts), c.out);
+  for (const c of v.fee) { assert.equal(mabWeight(c.lines), c.grams); assert.equal(mabFee(c.row, c.grams), c.out); } for (const c of v.totals) assert.deepEqual(mabTotals(c.goods, c.fee, c.costs), c.out);
 });

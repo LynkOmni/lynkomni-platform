@@ -3461,6 +3461,42 @@
    "who_pays": "user"
   },
   {
+   "id": "import_costs",
+   "name": "Import costs",
+   "kind": "customs",
+   "used_by": [
+    "market_abroad"
+   ],
+   "countries": "all",
+   "status": "sandbox",
+   "interface": "services.import_cost_partners:ImportCosts",
+   "sandbox": "services.import_cost_partners:SandboxImportCosts",
+   "needed_from_provider": [
+    "guaranteed import duty, import tax and clearance for one parcel, before the buyer pays",
+    "who pays customs and takes back what customs returns",
+    "which goods may not enter a country",
+    "agreement for the countries sent from and sent to"
+   ],
+   "placeholders": [
+    {
+     "file": "services/import_cost_partners.py",
+     "token": "SandboxImportCosts"
+    }
+   ],
+   "when_off": {
+    "visual": "state-coming-soon",
+    "message": "Coming to your country soon."
+   },
+   "notes": "LynkMarket options, piece 12: selling to buyers in other countries. The buyer pays the import costs with the order and the partner pays customs; they are never the shop's income and never LynkOmni's.",
+   "integrate": [
+    "Sign the agreement through the Partner Hub and get sandbox credentials",
+    "Write the real adapter next to the sandbox one behind the same interface",
+    "Run the shared tests against both adapters",
+    "Set status to contract_signed, then the country switches on by itself"
+   ],
+   "who_pays": "user"
+  },
+  {
    "id": "drone_zones",
    "name": "Official drone zones",
    "kind": "drone_zones",

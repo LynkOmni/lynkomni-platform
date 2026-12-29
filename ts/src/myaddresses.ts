@@ -15,7 +15,7 @@ const AD = MY_DATA.follow.addresses.details;
 export type AdPin = readonly [number, number];
 export type AdText = "look_for" | "floor" | "note";
 const AD_TEXTS = Object.keys(AD.longest) as AdText[];
-export interface AdDetails { look_for: string; floor: string; note: string; pin: AdPin | null; wishes: string[]; /** The code of a gate or door: whoever brings the order sees it only while they carry it. */ door: string; /** When somebody is there; null: at any time. */ open: AdOpen | null }
+export interface AdDetails { look_for: string; floor: string; note: string; pin: AdPin | null; wishes: string[]; /** The code of a gate or door: whoever brings the order sees it only while they carry it. */ door: string; /** Another country than the person's own, as its two letters. */ country: string; /** When somebody is there; null: at any time. */ open: AdOpen | null }
 export interface AdAddress extends TdAddress, Partial<AdDetails> {}
 
 const adOne = (s: unknown): string => String(s ?? "").split(/\s+/).filter(Boolean).join(" ");
@@ -23,7 +23,7 @@ export const adPinOk = (p: unknown): p is AdPin => Array.isArray(p) && p.length 
 /** The details as they are kept: single spaces, each wish once in the register's order, nothing unknown. */
 export function adDetails(m: Partial<Record<keyof AdDetails, unknown>>): AdDetails {
   const asked = (m.wishes ?? []) as readonly string[], o = m.open as AdOpen | null | undefined;
-  return { look_for: adOne(m.look_for), floor: adOne(m.floor), note: adOne(m.note), pin: (m.pin as AdPin | null | undefined) ?? null, wishes: AD.wishes.filter((w) => asked.includes(w)), door: adOne(m.door), open: o ? { days: [...new Set(o.days ?? [])].sort((a, b) => a - b), from: o.from, to: o.to } : null };
+  return { look_for: adOne(m.look_for), floor: adOne(m.floor), note: adOne(m.note), pin: (m.pin as AdPin | null | undefined) ?? null, wishes: AD.wishes.filter((w) => asked.includes(w)), door: adOne(m.door), open: o ? { days: [...new Set(o.days ?? [])].sort((a, b) => a - b), from: o.from, to: o.to } : null, country: adOne(m.country).toUpperCase() };
 }
 const adOpenOk = (o: AdOpen | null): boolean => o === null || (o.days.length > 0 && o.days.every((d) => Number.isInteger(d) && d >= 1 && d <= 7) && Number.isInteger(o.from) && Number.isInteger(o.to) && o.from >= 0 && o.from < o.to && o.to <= 1440);
 /** Everything to fix at once; [] when the address may be kept (core/my_data.py address_problems). */
@@ -36,16 +36,18 @@ export function maProblems(label: string, text: string, m: Partial<Record<keyof 
   if (AD.not_together.some(([a, b]) => asked.includes(a!) && asked.includes(b!))) out.push("wishes");
   if (d.door && (d.door.length > AD.door_longest || !/^[A-Za-z0-9*# ]+$/.test(d.door))) out.push("door");
   if (!adOpenOk(d.open)) out.push("open");
+  if (d.country && !/^[A-Z]{2}$/.test(d.country)) out.push("country");
   if (!out.includes("secret") && AD_TEXTS.some((k) => mask(CHAT, d[k]).found.length)) out.push("secret");
   return out;
 }
 /** What an order's address shows: the buyer all of it, whoever brings it everything but its label and only while carrying it, the shop nothing. */
-export const adSeen = (who: string, step: string): string[] => { const parts = ["text", ...AD_TEXTS, "pin", "wishes", "door", "open"]; return who === "buyer" ? [...parts, "label"] : who === "deliverer" && step === AD.carried_at ? parts : []; };
+export const adSeen = (who: string, step: string): string[] => { const parts = ["text", ...AD_TEXTS, "pin", "wishes", "door", "open", "country"]; return who === "buyer" ? [...parts, "label"] : who === "deliverer" && step === AD.carried_at ? parts : []; };
 /** One line that says where it is: the street, else what to look for. */
 export const adLine = (a: AdAddress): string => [a.text || a.look_for || a.note || "", a.floor ?? ""].filter(Boolean).join(", ");
 
 export interface AdLook {
   t: (k: string, v?: Record<string, string | number>) => string; icon: (id: string) => string; prefix: string; online: () => boolean; draw: () => void; lang: () => string;
+  /** Every country by name, the person's own first; without it the choice is not shown. */ countries?: () => readonly (readonly [string, string])[];
   /** Where the person is now, through the one gate; the reason in words when it cannot be said. */ here: () => Promise<{ pin: AdPin } | { why: string }>;
 }
 const adEsc = (s: unknown): string => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -77,11 +79,16 @@ export class MyAddresses {
     return `<label class="field ad-field" for="ad-door"><span>${adEsc(t("ad_f_door"))}</span><input id="ad-door" type="text" data-in="${adEsc(this.c.prefix)}door" data-sensitive autocomplete="off" autocapitalize="off" spellcheck="false" dir="ltr" maxlength="${AD.door_longest}" value="${adEsc(f.door)}"></label><p class="note">${adEsc(t("ad_door_how"))}</p>
       <label class="switch"><input type="checkbox" data-act="${adEsc(this.c.prefix)}hours"${o ? " checked" : ""}><span>${adEsc(t("ad_open"))}</span></label>${o ? `<fieldset class="ad-days" aria-label="${adEsc(t("ad_open"))}" data-order="fixed" data-why="time_size">${[1, 2, 3, 4, 5, 6, 7].map((n) => `<label class="switch"><input type="checkbox" data-act="${adEsc(this.c.prefix)}day:${n}"${o.days.includes(n) ? " checked" : ""}><span>${adEsc(day(n))}</span></label>`).join("")}</fieldset><div class="ad-hours">${at("from")}${at("to")}</div>` : ""}`;
   }
+  /** An address in another country, for the shops that also send there. */
+  private land(f: AdAddress & AdDetails): string {
+    const all = this.c.countries?.() ?? []; if (!all.length) return "";
+    return `<label class="field ad-field" for="ad-country"><span>${adEsc(this.c.t("fd_country"))}</span><select id="ad-country" data-in="${adEsc(this.c.prefix)}country" data-order="alpha">${all.map(([c, n], i) => `<option value="${i ? adEsc(c) : ""}"${i ? "" : ` data-place="first"`}${(i ? c : "") === f.country ? " selected" : ""}>${adEsc(n)}</option>`).join("")}</select></label>`;
+  }
   private form(f: AdAddress & AdDetails): string {
     const { t } = this.c;
     return `<section class="card rw-card ad-form"><h2>${adEsc(t(f.id ? "change" : "ad_add"))}</h2>${this.fixes()}
       <label class="field ad-field" for="ad-label"><span>${adEsc(t("pd_addr_label"))}</span><select id="ad-label" data-in="${adEsc(this.c.prefix)}label" data-order="fixed" data-why="most_used">${TD_LABELS.map((l) => `<option value="${l}"${l === f.label ? " selected" : ""}>${adEsc(t(`pd_l_${l}`))}</option>`).join("")}</select></label>
-      ${this.field("text", "pd_addr_text", f.text, "pd_eg_addr", MY_DATA.follow.addresses.most_letters, ' autocomplete="street-address"')}
+      ${this.field("text", "pd_addr_text", f.text, "pd_eg_addr", MY_DATA.follow.addresses.most_letters, ' autocomplete="street-address"')}${this.land(f)}
       <div class="ad-pin">${f.pin ? `<p class="ad-set" role="status">${this.c.icon("ui-check")}<span>${adEsc(t("ad_pin_on"))}</span>${this.btn("unpin", "remove")}</p>` : `${this.btn("here", "ad_here", "secondary", "ui-globe", "", this.finding ? ` disabled data-why="${adEsc(t("ph_loading"))}"` : "")}${this.why ? noticeHtml(t, { level: "info", text: this.why }) : ""}<label class="field ad-field" for="ad-code"><span>${adEsc(t("ad_code"))}</span><input id="ad-code" type="text" data-in="${adEsc(this.c.prefix)}code" data-draft autocomplete="off" autocapitalize="characters" value="${adEsc(this.code)}" placeholder="6GCMXX2C+22"></label>`}</div>
       ${this.field("look_for", "ad_f_look_for", f.look_for, "ad_eg_look", AD.longest.look_for)}${this.field("floor", "ad_f_floor", f.floor, "ad_eg_floor", AD.longest.floor)}${this.field("note", "ad_f_note", f.note, "ad_eg_note", AD.longest.note)}${this.more(f)}
       <fieldset class="ad-wishes" data-order="fixed" data-why="most_used"><legend>${adEsc(t("ad_wishes"))}</legend>${AD.wishes.map((w) => `<label class="switch"><input type="checkbox" data-act="${adEsc(`${this.c.prefix}wish:${w}`)}"${f.wishes.includes(w) ? " checked" : ""}><span>${adEsc(t(`ad_w_${w}`))}</span></label>`).join("")}</fieldset>
@@ -89,7 +96,7 @@ export class MyAddresses {
   }
   html(): string {
     const { t } = this.c, full = this.list.length >= MY_DATA.follow.addresses.most;
-    const one = (a: AdAddress, i: number): string => `<li class="ad-one"><div class="ad-what"><strong>${adEsc(t(`pd_l_${a.label}`))}</strong>${i ? "" : `<span class="ad-first">${this.c.icon("ui-check")}${adEsc(t("ad_first"))}</span>`}<span class="ad-line"><bdi>${adEsc(adLine(a))}</bdi></span>${a.text && a.look_for ? `<span class="note"><bdi>${adEsc(a.look_for)}</bdi></span>` : ""}${a.open ? `<span class="note">${adEsc(this.hours(a.open))}</span>` : ""}${a.door ? `<span class="note">${adEsc(t("ad_f_door"))}: ${this.c.icon("ui-check")}</span>` : ""}${a.wishes?.length ? `<span class="note">${a.wishes.map((w) => adEsc(t(`ad_w_${w}`))).join(" · ")}</span>` : ""}</div>
+    const one = (a: AdAddress, i: number): string => `<li class="ad-one"><div class="ad-what"><strong>${adEsc(t(`pd_l_${a.label}`))}</strong>${i ? "" : `<span class="ad-first">${this.c.icon("ui-check")}${adEsc(t("ad_first"))}</span>`}<span class="ad-line"><bdi>${adEsc(adLine(a))}</bdi>${a.country ? `, ${adEsc(this.c.countries?.().find(([c]) => c === a.country)?.[1] ?? a.country)}` : ""}</span>${a.text && a.look_for ? `<span class="note"><bdi>${adEsc(a.look_for)}</bdi></span>` : ""}${a.open ? `<span class="note">${adEsc(this.hours(a.open))}</span>` : ""}${a.door ? `<span class="note">${adEsc(t("ad_f_door"))}: ${this.c.icon("ui-check")}</span>` : ""}${a.wishes?.length ? `<span class="note">${a.wishes.map((w) => adEsc(t(`ad_w_${w}`))).join(" · ")}</span>` : ""}</div>
       <div class="actions">${this.btn(`change:${a.id}`, "change", "secondary", "", adLine(a))}${i ? this.btn(`first:${a.id}`, "ad_use_first", "secondary", "", adLine(a)) : ""}${this.btn(`drop:${a.id}`, "pd_delete", "secondary", "", adLine(a))}</div></li>`;
     const list = this.list.length ? `<ul class="rw-list ad-list" role="list" data-order="fixed" data-why="most_used">${this.list.map(one).join("")}</ul>` : `<p>${adEsc(t("pd_err_empty"))}</p>`;
     return `<div class="rw ad">${this.saved ? noticeHtml(t, { level: "success", text: t("pd_ok_time"), cls: "gap" }) : ""}<p class="muted">${adEsc(t("ad_private"))}</p>${this.open ? this.form(this.open) : ""}
@@ -123,6 +130,7 @@ export class MyAddresses {
   input(name: string, value: string): boolean {
     const k = name.slice(this.c.prefix.length), f = this.open; if (!f) return false;
     if (k === "label" && TD_LABELS.includes(value)) { f.label = value; return true; }
+    if (k === "country") { f.country = value; return true; }
     if ((k === "o_from" || k === "o_to") && f.open) { f.open[k === "o_from" ? "from" : "to"] = adMinute(value); return false; }
     if (k === "door") f.door = value; else if (k === "code") this.code = value; else if (k === "text" || (AD_TEXTS as string[]).includes(k)) f[k as "text" | AdText] = value;
     return false;

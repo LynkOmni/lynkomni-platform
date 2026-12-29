@@ -11157,6 +11157,33 @@
    "cost": "paid"
   },
   {
+   "id": "zonos",
+   "name": "Zonos",
+   "slots": [
+    "import_costs"
+   ],
+   "covers": [
+    "@ALL"
+   ],
+   "how": [
+    "rest_api"
+   ],
+   "auth": "api_key_header",
+   "sandbox": "on_request",
+   "route": "apply",
+   "signup": "https://zonos.com/landed-cost",
+   "docs": "https://docs.zonos.com/landed-cost/api-examples/create-a-landed-cost",
+   "ask_for": [
+    "API key"
+   ],
+   "except_": [
+    "@SANCTIONED",
+    "RU",
+    "BY"
+   ],
+   "cost": "paid"
+  },
+  {
    "id": "altitude_angel",
    "name": "Altitude Angel",
    "slots": [
