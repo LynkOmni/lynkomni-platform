@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "9b3208f8d31072fcca25f1788d2d14318bcfa147bc6f5e5dc09ed4e0da7dab35",
+ "source_sha256": "6322085d89d82c11db6d6bb59b02c7325ceed36ca40a8a5ea49670f8d4be65f8",
  "texts": {
   "hub_act_add_keys": "Đã thêm khóa",
   "hub_act_add_provider": "Đã thêm nhà cung cấp",
@@ -194,6 +194,7 @@
   "hub_slot_delivery_partners": "Đối tác giao hàng",
   "hub_slot_dispute_provider": "Bằng chứng khiếu nại cho LynkProof",
   "hub_slot_document_reading": "Đọc tài liệu",
+  "hub_slot_door_locks": "Hệ thống khóa cửa",
   "hub_slot_drone_zones": "Vùng chính thức cho drone",
   "hub_slot_e_invoice_network": "Kết nối hóa đơn điện tử của nhà nước",
   "hub_slot_edge_cdn": "Mạng biên cho LynkEdge",

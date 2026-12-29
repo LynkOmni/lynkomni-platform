@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "9b3208f8d31072fcca25f1788d2d14318bcfa147bc6f5e5dc09ed4e0da7dab35",
+ "source_sha256": "6322085d89d82c11db6d6bb59b02c7325ceed36ca40a8a5ea49670f8d4be65f8",
  "texts": {
   "hub_act_add_keys": "Chiavi aggiunte",
   "hub_act_add_provider": "Fornitore aggiunto",
@@ -194,6 +194,7 @@
   "hub_slot_delivery_partners": "Partner di consegna",
   "hub_slot_dispute_provider": "Prove per le contestazioni di LynkProof",
   "hub_slot_document_reading": "Lettura dei documenti",
+  "hub_slot_door_locks": "Sistemi di serrature",
   "hub_slot_drone_zones": "Zone ufficiali per droni",
   "hub_slot_e_invoice_network": "Connettore per la fattura elettronica statale",
   "hub_slot_edge_cdn": "Rete periferica per LynkEdge",

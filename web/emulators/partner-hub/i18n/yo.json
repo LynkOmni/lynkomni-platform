@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "9b3208f8d31072fcca25f1788d2d14318bcfa147bc6f5e5dc09ed4e0da7dab35",
+ "source_sha256": "6322085d89d82c11db6d6bb59b02c7325ceed36ca40a8a5ea49670f8d4be65f8",
  "texts": {
   "hub_act_add_keys": "A ti fi kọ́kọ́rọ́ kún un",
   "hub_act_add_provider": "A ti fi olùpèsè kún un",
@@ -194,6 +194,7 @@
   "hub_slot_delivery_partners": "Àwọn alábàáṣiṣẹ́ ìfijíṣẹ́",
   "hub_slot_dispute_provider": "Ẹ̀rí àríyànjiyàn fún LynkProof",
   "hub_slot_document_reading": "Kíka ìwé",
+  "hub_slot_door_locks": "Àwọn ètò àgádágodo ilẹ̀kùn",
   "hub_slot_drone_zones": "Àwọn agbègbè drone tí ìjọba fọwọ́ sí",
   "hub_slot_e_invoice_network": "Asopọ̀ ìwé-owó orí ayélujára ti ìjọba",
   "hub_slot_edge_cdn": "Nẹ́tíwọ̀ọ̀kì etí fún LynkEdge",

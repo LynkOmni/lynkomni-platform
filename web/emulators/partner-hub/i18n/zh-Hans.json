@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "9b3208f8d31072fcca25f1788d2d14318bcfa147bc6f5e5dc09ed4e0da7dab35",
+ "source_sha256": "6322085d89d82c11db6d6bb59b02c7325ceed36ca40a8a5ea49670f8d4be65f8",
  "texts": {
   "hub_act_add_keys": "已添加密钥",
   "hub_act_add_provider": "已添加服务商",
@@ -194,6 +194,7 @@
   "hub_slot_delivery_partners": "配送合作方",
   "hub_slot_dispute_provider": "LynkProof 的争议证据",
   "hub_slot_document_reading": "文档读取",
+  "hub_slot_door_locks": "门锁系统",
   "hub_slot_drone_zones": "官方无人机区域",
   "hub_slot_e_invoice_network": "政府电子发票连接器",
   "hub_slot_edge_cdn": "LynkEdge 的边缘网络",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "9b3208f8d31072fcca25f1788d2d14318bcfa147bc6f5e5dc09ed4e0da7dab35",
+ "source_sha256": "6322085d89d82c11db6d6bb59b02c7325ceed36ca40a8a5ea49670f8d4be65f8",
  "texts": {
   "hub_act_add_keys": "চাবি যোগ হয়েছে",
   "hub_act_add_provider": "সরবরাহকারী যোগ হয়েছে",
@@ -194,6 +194,7 @@
   "hub_slot_delivery_partners": "ডেলিভারি অংশীদার",
   "hub_slot_dispute_provider": "LynkProof এর জন্য বিরোধের প্রমাণ",
   "hub_slot_document_reading": "নথি পড়া",
+  "hub_slot_door_locks": "দরজার তালা ব্যবস্থা",
   "hub_slot_drone_zones": "ড্রোনের সরকারি অঞ্চল",
   "hub_slot_e_invoice_network": "সরকারি ই-চালান সংযোগকারী",
   "hub_slot_edge_cdn": "LynkEdge এর জন্য এজ নেটওয়ার্ক",

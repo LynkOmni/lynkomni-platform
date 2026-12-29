@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "9b3208f8d31072fcca25f1788d2d14318bcfa147bc6f5e5dc09ed4e0da7dab35",
+ "source_sha256": "6322085d89d82c11db6d6bb59b02c7325ceed36ca40a8a5ea49670f8d4be65f8",
  "texts": {
   "hub_act_add_keys": "ቁልፎች ታክለዋል",
   "hub_act_add_provider": "አቅራቢ ተጨምሯል",
@@ -194,6 +194,7 @@
   "hub_slot_delivery_partners": "የማድረሻ አጋሮች",
   "hub_slot_dispute_provider": "ለLynkProof የክርክር ማስረጃ",
   "hub_slot_document_reading": "የሰነድ ንባብ",
+  "hub_slot_door_locks": "የበር ቁልፍ ሥርዓቶች",
   "hub_slot_drone_zones": "ይፋዊ የድሮን ዞኖች",
   "hub_slot_e_invoice_network": "የመንግስት ኤሌክትሮኒክ ደረሰኝ አገናኝ",
   "hub_slot_edge_cdn": "ለLynkEdge የጠርዝ አውታረ መረብ",

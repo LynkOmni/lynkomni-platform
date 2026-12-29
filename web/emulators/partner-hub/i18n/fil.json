@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "9b3208f8d31072fcca25f1788d2d14318bcfa147bc6f5e5dc09ed4e0da7dab35",
+ "source_sha256": "6322085d89d82c11db6d6bb59b02c7325ceed36ca40a8a5ea49670f8d4be65f8",
  "texts": {
   "hub_act_add_keys": "Naidagdag ang mga key",
   "hub_act_add_provider": "Naidagdag ang tagapagbigay",
@@ -194,6 +194,7 @@
   "hub_slot_delivery_partners": "Mga partner sa paghahatid",
   "hub_slot_dispute_provider": "Ebidensya sa reklamo para sa LynkProof",
   "hub_slot_document_reading": "Pagbasa ng dokumento",
+  "hub_slot_door_locks": "Mga sistema ng kandado ng pinto",
   "hub_slot_drone_zones": "Mga opisyal na sona para sa drone",
   "hub_slot_e_invoice_network": "Konektor ng e-invoice ng gobyerno",
   "hub_slot_edge_cdn": "Edge network para sa LynkEdge",

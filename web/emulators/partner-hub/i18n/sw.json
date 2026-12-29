@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "9b3208f8d31072fcca25f1788d2d14318bcfa147bc6f5e5dc09ed4e0da7dab35",
+ "source_sha256": "6322085d89d82c11db6d6bb59b02c7325ceed36ca40a8a5ea49670f8d4be65f8",
  "texts": {
   "hub_act_add_keys": "Funguo zimeongezwa",
   "hub_act_add_provider": "Mtoa huduma ameongezwa",
@@ -194,6 +194,7 @@
   "hub_slot_delivery_partners": "Washirika wa usafirishaji",
   "hub_slot_dispute_provider": "Ushahidi wa migogoro kwa LynkProof",
   "hub_slot_document_reading": "Usomaji wa hati",
+  "hub_slot_door_locks": "Mifumo ya kufuli za milango",
   "hub_slot_drone_zones": "Maeneo rasmi ya droni",
   "hub_slot_e_invoice_network": "Kiunganishi cha ankara pepe ya serikali",
   "hub_slot_edge_cdn": "Mtandao wa ukingoni kwa LynkEdge",

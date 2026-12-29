@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "9b3208f8d31072fcca25f1788d2d14318bcfa147bc6f5e5dc09ed4e0da7dab35",
+ "source_sha256": "6322085d89d82c11db6d6bb59b02c7325ceed36ca40a8a5ea49670f8d4be65f8",
  "texts": {
   "hub_act_add_keys": "کیلي ورزیاتې شوې",
   "hub_act_add_provider": "چمتو کوونکی ورزیات شو",
@@ -194,6 +194,7 @@
   "hub_slot_delivery_partners": "د رسولو شریکان",
   "hub_slot_dispute_provider": "د LynkProof لپاره د شخړو شواهد",
   "hub_slot_document_reading": "د اسنادو لوستل",
+  "hub_slot_door_locks": "د دروازې د قلف سیستمونه",
   "hub_slot_drone_zones": "د ډرون رسمي سیمې",
   "hub_slot_e_invoice_network": "د دولت برېښنايي بیل نښلوونکی",
   "hub_slot_edge_cdn": "د LynkEdge لپاره د څنډې شبکه",

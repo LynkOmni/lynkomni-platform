@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "9b3208f8d31072fcca25f1788d2d14318bcfa147bc6f5e5dc09ed4e0da7dab35",
+ "source_sha256": "6322085d89d82c11db6d6bb59b02c7325ceed36ca40a8a5ea49670f8d4be65f8",
  "texts": {
   "hub_act_add_keys": "Nycklar tillagda",
   "hub_act_add_provider": "Leverantör tillagd",
@@ -194,6 +194,7 @@
   "hub_slot_delivery_partners": "Leveranspartner",
   "hub_slot_dispute_provider": "Bevis vid tvist för LynkProof",
   "hub_slot_document_reading": "Dokumentläsning",
+  "hub_slot_door_locks": "Dörrlåssystem",
   "hub_slot_drone_zones": "Officiella drönarzoner",
   "hub_slot_e_invoice_network": "Anslutning till statliga e-fakturor",
   "hub_slot_edge_cdn": "Kantnätverk för LynkEdge",

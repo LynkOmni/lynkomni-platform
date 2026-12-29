@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yi",
  "native": "ייִדיש",
- "source_sha256": "9b3208f8d31072fcca25f1788d2d14318bcfa147bc6f5e5dc09ed4e0da7dab35",
+ "source_sha256": "6322085d89d82c11db6d6bb59b02c7325ceed36ca40a8a5ea49670f8d4be65f8",
  "texts": {
   "hub_act_add_keys": "שליסלען צוגעגעבן",
   "hub_act_add_provider": "צושטעלער צוגעגעבן",
@@ -194,6 +194,7 @@
   "hub_slot_delivery_partners": "צושטעל שותפים",
   "hub_slot_dispute_provider": "באַווײַזן פֿאַר סכסוכים פֿאַר LynkProof",
   "hub_slot_document_reading": "לייענען דאָקומענטן",
+  "hub_slot_door_locks": "טיר-שלאָס סיסטעמען",
   "hub_slot_drone_zones": "אָפיציעלע זאָנעס פֿאַר דראָנען",
   "hub_slot_e_invoice_network": "פֿאַרבינדער פֿאַר רעגירונג עלעקטראָנישע חשבונות",
   "hub_slot_edge_cdn": "ראַנד נעץ פֿאַר LynkEdge",

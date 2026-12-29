@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "9b3208f8d31072fcca25f1788d2d14318bcfa147bc6f5e5dc09ed4e0da7dab35",
+ "source_sha256": "6322085d89d82c11db6d6bb59b02c7325ceed36ca40a8a5ea49670f8d4be65f8",
  "texts": {
   "hub_act_add_keys": "Clés ajoutées",
   "hub_act_add_provider": "Prestataire ajouté",
@@ -194,6 +194,7 @@
   "hub_slot_delivery_partners": "Partenaires de livraison",
   "hub_slot_dispute_provider": "Preuves de litige pour LynkProof",
   "hub_slot_document_reading": "Lecture de documents",
+  "hub_slot_door_locks": "Systèmes de serrures de porte",
   "hub_slot_drone_zones": "Zones officielles pour drones",
   "hub_slot_e_invoice_network": "Connecteur de facture électronique de l'État",
   "hub_slot_edge_cdn": "Réseau en périphérie pour LynkEdge",
