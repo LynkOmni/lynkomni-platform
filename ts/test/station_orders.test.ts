@@ -38,3 +38,20 @@ test("after five wrong codes the order is held, and only its own customer may ca
   for (let i = 4; i >= 0; i--) assert.equal(o.deliver("A", "111111", "dan", { count: 1, empties: 1 }).left, i); assert.equal(o.deliver("A", CODE, "dan", { count: 1, empties: 1 }).why, "fu_why_code_locked"); assert.deepEqual(o.stops("V1").map((x) => x.id), ["A"]);
   assert.equal(o.again("A", "dan").why, "fu_why_role", "never the driver alone"); must(o.again("A", "max")); must(o.deliver("A", CODE, "dan", { count: 1, empties: 1 }));
 });
+
+test("food ahead: the kitchen sees it once it is paid, it can move until it is ready, and what cannot be made goes back", async () => {
+  const { FuFood } = await import("../src/stationfood.js"), { s } = world(), f = new FuFood(s, [{ id: "coffee", name: "Coffee", price: 250 }, { id: "bread", name: "Bread", price: 475 }]);
+  assert.equal(f.total({ coffee: 2, bread: 1 }), 975);                                    // 2 x 2.50 + 4.75
+  assert.equal(f.order("A", "c1", {}, "").why, "fu_why_amount"); assert.equal(f.order("A", "c1", { tea: 1 }, "").why, "fu_why_amount"); assert.equal(f.order("A", "c1", { coffee: 21 }, "").why, "fu_why_amount"); assert.equal(f.order("A", "c1", { coffee: 1 }, "P9").why, "fu_why_pump");
+  must(f.order("A", "c1", { coffee: 2, bread: 1 }, "P1")); assert.equal(f.order("A", "c1", { coffee: 1 }, "").why, "fu_why_twice"); assert.equal(f.kitchen().length, 0); assert.equal(f.ready("A", "cy").ok, false, "not paid");
+  f.answered("A", true); f.answered("A", false); assert.deepEqual(f.kitchen().map((m) => [m.id, m.total, m.state]), [["A", 975, "paid"]]);
+  assert.equal(f.move("A", "c2", "").ok, false); must(f.move("A", "c1", "")); must(f.ready("A", "cy")); assert.equal(f.move("A", "c1", "P1").ok, false); assert.equal(f.cannot("A", "cy").ok, false); must(f.hand("A", "cy")); assert.equal(f.get("A")!.state, "handed");
+  must(f.order("B", "c1", { bread: 1 }, "")); f.answered("B", false); assert.equal(f.get("B")!.state, "failed");
+  must(f.sell("bread", false, "cy")); assert.equal(f.order("C", "c1", { bread: 1 }, "").why, "fu_why_amount"); must(f.order("C", "c1", { coffee: 1 }, "")); f.answered("C", true); must(f.cannot("C", "cy")); assert.equal(f.get("C")!.state, "refund_due"); f.answered("C", false); assert.equal(f.get("C")!.state, "refund_due"); f.answered("C", true); f.answered("C", true); assert.equal(f.get("C")!.state, "refunded");
+  const again = new FuFood(s, f.menu); assert.deepEqual([again.list, [...again.off]], [f.list, ["bread"]], "read again from the record");
+});
+test("a charger is kept for one driver and given back early", async () => {
+  const { FuChargers } = await import("../src/stationcharge.js"), { s } = world(), c = new FuChargers(s, [{ id: "E1", most: 50_000 }], 50_000, { bands: [{ from_min: 0, to_min: 0, kwh: 40_000 }], minute: 0, start: 0, idle_minute: 0, idle_free_s: 0 }), t = s.clock();
+  const h = must(c.hold("E1", "c1", t, t + 1800, "")); assert.equal(c.hold("E1", "c2", t + 60, t + 600, "").why, "fu_why_busy"); assert.equal(c.start("E1", { meter: 0, most: 50_000, seen: true, who: "c2" }).why, "fu_why_reserved");
+  assert.equal(c.letGo(h.id!, "c2").ok, false); must(c.letGo(h.id!, "c1")); assert.equal(c.holds.length, 0); must(c.start("E1", { meter: 0, most: 50_000, seen: true, who: "c2" }));
+});

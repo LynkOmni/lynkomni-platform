@@ -20,6 +20,7 @@ import { EmKit, kitFor, wireKit } from "../../../ts/src/emkit.js";
 import { EMULATOR_REGISTER } from "../../../ts/src/emulators.generated.js";
 import { LiveOrderBoard, obNext, obStaffHtml } from "../../../ts/src/orderboard.js";
 import type { ObWhat } from "../../../ts/src/orderboard.js";
+import { fuPlace } from "../../../ts/src/stationplace.js";
 import { sha256, shaHex, shaUtf8 } from "../../../ts/src/sha256.js";
 import { watchNames } from "../../../ts/src/names.js";
 /** MASTER UPDATE section 3: the kitchen screen's own bell and banners (lines from the register, folded while offline). */
@@ -28,7 +29,7 @@ let LINES: Notice[] = [];
 declare const DATA: Build & { entitlements: Record<string, PosEntitlement> };
 const TIERS = ["free", "plus", "pro", "max"] as const;
 interface Line { lineNo: number; name: string; qty: number; mods: string; ready: boolean; guest: number; warn: string }
-interface Ticket { id: string; table: string; collect?: string; at: number; lines: Line[]; bumped: boolean }
+interface Ticket { id: string; table: string; collect?: string; /** At a fuel station (LynkStation): the pump it goes to. */ pump?: string; at: number; lines: Line[]; bumped: boolean }
 const S: PanelState & { tickets: Ticket[]; sel: number; station: number; ticks: number } = { online: true, fail: false, type: "restaurant", tier: "plus", country: "", realUser: false, practice: false, dark: false, lang: "en", tickets: [], sel: 0, station: 1, ticks: 0 };
 const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
 const C = new Country(DATA, () => S.country, () => S.lang);
@@ -55,15 +56,16 @@ const obSay = (order: string, what: ObWhat, number?: string): void => { BOARD.ta
 /** Under the dish: the guest it is for, the choice, and what that guest must not have. */
 const warned = (l: Line): string => (l.warn ? t("tb_warn", { x: t(l.warn === "milk" ? "tb_a_milk" : "tb_a_gluten") }) : "");
 const under = (l: Line): string => [l.guest ? t("tb_guest", { n: l.guest }) : "", l.mods ? t(l.mods) : "", warned(l)].filter(Boolean).join(" · ");
-const label = (tk: Ticket): string => tk.collect ?? t("table", { label: tk.table });
+const label = (tk: Ticket): string => tk.pump ? fuPlace(t, tk.pump) : tk.collect ?? t("table", { label: tk.table });
 const open = (): Ticket[] => S.tickets.filter((x) => !x.bumped);
 
-function incoming(table?: string, collect = false): void {
+function incoming(table?: string, collect = false, pump?: string): void {
   const n = 1 + Math.floor(Math.random() * 3), lines: Line[] = [];
   for (let i = 0; i < n; i++) { const d = DISHES[Math.floor(Math.random() * DISHES.length)] ?? DISHES[0]; lines.push({ lineNo: i + 1, name: d[0], qty: 1 + Math.floor(Math.random() * 2), mods: d[1], ready: false, guest: collect ? 0 : 1 + Math.floor(Math.random() * 3), warn: "" }); }
   const soup = lines.find((l) => l.name === "p_soup"); if (soup && !collect) soup.warn = "milk";   // sample: this guest told the waiter what they must not have
   const tk: Ticket = { id: newId(), table: table ?? String(1 + Math.floor(Math.random() * 12)), at: Date.now(), lines, bumped: false };
   if (collect) { const n = obNext("A", LAST_NO, BOARD.taken(Date.now())); LAST_NO = n.count; tk.collect = n.number; obSay(tk.id, "placed", n.number); }
+  if (pump) { tk.pump = pump; for (const l of tk.lines) { l.guest = 0; l.warn = ""; } }
   S.tickets.push(tk);
   LOG.emit("OrderSentToKitchen", { order_id: tk.id, table_id: newId(), lines: lines.map((l) => ({ line_no: l.lineNo, product_id: newId(), quantity_milli: l.qty * 1000, ...(under(l) ? { modifiers: under(l).slice(0, 300) } : {}) })) }, "device", "accepted");
   LOG.emit("KitchenTicketRouted", { order_id: tk.id, station: kitchenOutput(lim()), by_automation: "kitchen-routing" }, "server");
@@ -121,11 +123,12 @@ function drawScreen(): void { const el = $("#screen"); DEV.draw(el); el.classLis
 function panel(): void {
   $("#panel").innerHTML = panelHtml(["online", "plan", "country", "dark", "lang", "turn"], S, W, C, { tiers: TIERS }) + DEV.control();
   $("#panel").insertAdjacentHTML("afterbegin", `<p><button type="button" class="pill" data-act="incoming">+ ${esc(t("new_order_test"))}</button> <button type="button" class="pill" data-act="incoming:collect">+ ${esc(t("ob_new"))}: ${esc(t("ob_ready"))}</button></p>`);
-  stateButtons($("#stateButtons"), ["signed_in", "lock_screen", "duress", "queue", "empty", "printed", "late", "to_collect"], (k) => {
+  stateButtons($("#stateButtons"), ["signed_in", "lock_screen", "duress", "queue", "empty", "printed", "late", "to_collect", "to_pump"], (k) => {
     if (k === "lock_screen") { GATE.lockNow(); GATE.open = false; draw(); return; }
     if (k === "duress") { GATE.lockNow(); GATE.open = false; draw(); return; }   // type the sample duress PIN shown on the lock
     if (k === "signed_in") { GATE.goAfterPin(() => draw()); draw(); return; }   // the PIN is never skipped (owner, 2026-11-26)
     if (k === "to_collect") { if (S.tier === "free") S.tier = "plus"; for (let i = 0; i < 3; i++) incoming(undefined, true); for (const x of S.tickets.filter((y) => y.collect && !y.bumped).slice(0, 2)) ready(x); }
+    if (k === "to_pump") { if (S.tier === "free") S.tier = "plus"; if (!S.tickets.some((x) => x.pump && !x.bumped)) { incoming(undefined, false, "P2"); incoming(undefined, false, "P5"); } S.tickets.sort((a, b) => (a.pump ? 0 : 1) - (b.pump ? 0 : 1)); }
     if (k === "empty") S.tickets = []; if (k === "printed") S.tier = "free"; if (k === "queue" || k === "late") { S.tier = S.tier === "free" ? "plus" : S.tier; if (!open().length) { incoming("4"); incoming("7"); } if (k === "late" && open()[0]) open()[0]!.at = Date.now() - 12 * 60000; } panel(); draw(); });
   $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
 }

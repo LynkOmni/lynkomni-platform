@@ -43,7 +43,9 @@ export class FuChargers {
     }
   }
   private came(point: string, f: FuSaid, wh: number, car: number): void { const id = `ch-${point}-${f.charge}`, p = this.points.find((x) => x.id === point), most = Math.min(car, p?.most ?? car); this.s.write("charge.start", { id, point, meter: wh, most, least: Math.min(p?.least ?? STATION_RULES.charging.least_watts, most), plan: this.plan, own: f.charge, t: f.t }, "", `charge:${id}`); }
-  hold(point: string, who: string, from: number, until: number, by: string): FuRes { if (!this.points.some((p) => p.id === point) || until <= from) return fuNo("fu_why_charger"); if (by && !this.s.allowed(by, "sell")) return fuNo("fu_why_role"); if (this.holds.some((h) => h.point === point && h.from < until && h.until > from)) return fuNo("fu_why_busy"); const id = `hold-${this.holds.length + 1}`; this.s.write("charge.hold", { id, point, who, from, until }, by); return { ok: true, id }; }
+  hold(point: string, who: string, from: number, until: number, by: string): FuRes { if (!this.points.some((p) => p.id === point) || until <= from) return fuNo("fu_why_charger"); if (by && !this.s.allowed(by, "sell")) return fuNo("fu_why_role"); if (this.holds.some((h) => h.point === point && h.from < until && h.until > from)) return fuNo("fu_why_busy"); const id = `hold-${point}-${from}-${who}`; this.s.write("charge.hold", { id, point, who, from, until }, by); return { ok: true, id }; }
+  /** The one who asked gives a kept charger back early. */
+  letGo(id: string, who: string): FuRes { const h = this.holds.find((x) => x.id === id); if (!h || h.who !== who) return fuNo("fu_why_charger"); this.s.write("charge.let_go", { id }, "", `letgo:${id}`); return { ok: true }; }
   /** A car plugs in. Nothing starts before the driver saw the price. */
   start(point: string, o: { meter: number; most: number; least?: number; seen: boolean; who?: string; by?: string }): FuRes {
     const p = this.points.find((x) => x.id === point), t = this.s.clock(); if (!p || !fuWhole(o.meter, o.most) || !o.most) return fuNo("fu_why_charger"); if (this.halted) return fuNo("fu_why_stopped"); if (this.at(point)) return fuNo("fu_why_busy"); if (!o.seen) return fuNo("fu_why_price_first");
@@ -63,6 +65,7 @@ export class FuChargers {
     const d = e.d as { id: string; point: string; who: string; from: number; until: number; meter: number; most: number; least: number; plan: FuPlan; wh: number; limit: number; way: FuWay; amount: number; pay: string; own?: string; t?: number }, at = d.t ?? e.t, c = this.list.find((x) => x.id === d.id);
     switch (e.kind) {
       case "charge.hold": this.holds.push({ id: d.id, point: d.point, who: d.who, from: d.from, until: d.until }); break;
+      case "charge.let_go": this.holds = this.holds.filter((h) => h.id !== d.id); break;
       case "charge.start": this.list.push({ id: d.id, point: d.point, most: d.most, least: d.least, plan: d.plan, meter0: d.meter, readings: [[at, d.meter]], own: d.own, state: "waiting_power", watts: 0, left: null, bill: null, pays: [], by: e.by }); this.share(); break;
       case "charge.meter": c?.readings.push([at, d.wh]); break;
       case "charge.turn": this.share(); break;

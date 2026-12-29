@@ -44,7 +44,8 @@
    "manager",
    "cashier",
    "attendant",
-   "driver"
+   "driver",
+   "kitchen"
   ],
   "decide": [
    "owner",
@@ -65,6 +66,13 @@
    "owner",
    "manager",
    "driver"
+  ],
+  "cook": [
+   "owner",
+   "manager",
+   "cashier",
+   "attendant",
+   "kitchen"
   ]
  },
  "pumps": {
@@ -240,5 +248,19 @@
   "code_digits": 6,
   "code_tries": 5,
   "rule": "The customer sees the price and the delivery fee before ordering and never pays more for a litre than that price. Fuel is paid by what the van's meter shows, never above what was ordered. An order is delivered only when the customer gives their own hand-over code, and only its one-way mark is kept. Fuel that goes into a van leaves its tank when it is loaded."
+ },
+ "food": {
+  "states": [
+   "waiting",
+   "paid",
+   "ready",
+   "handed",
+   "failed",
+   "cancelled",
+   "refund_due",
+   "refunded"
+  ],
+  "most_of_one": 20,
+  "rule": "Food and drinks ordered ahead reach the kitchen only when the payment's provider has confirmed. A person may change where it goes until it is ready. What the kitchen cannot make is refund_due at once, and refunded only on the provider's answer."
  }
 }

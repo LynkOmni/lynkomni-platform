@@ -20,17 +20,19 @@ import { StaffGate, StaffLock } from "../../../ts/src/devicekit.js";
 import { FuNetwork, LiveStation } from "../../../ts/src/stationlive.js";
 import type { FuRes, FuSetup } from "../../../ts/src/stationlive.js";
 import { FuTanks } from "../../../ts/src/stationstock.js";
-import { fuFarPrice, fuReadPrice, fuTyped } from "../../../ts/src/station.js";
+import { fuAmount, fuFarPrice, fuReadPrice, fuTyped } from "../../../ts/src/station.js";
 import type { FuGrade } from "../../../ts/src/station.js";
 import { FuHeadOffice } from "../../../ts/src/stationbasket.js";
 import type { FuBranch } from "../../../ts/src/stationbasket.js";
-import { FV_GRADE, FV_WHY, fvPer, fvQty, fvState } from "../../../ts/src/stationview.js";
+import { FuOrders } from "../../../ts/src/stationorders.js";
+import type { FuOrder } from "../../../ts/src/stationorders.js";
+import { FV_ORDER, FV_GRADE, FV_WHY, fvPer, fvQty, fvState } from "../../../ts/src/stationview.js";
 import type { FvCtx } from "../../../ts/src/stationview.js";
 
 declare const DATA: Build & { brand: { body: string } };
-type View = "stations" | "prices" | "month";
+type View = "stations" | "prices" | "orders" | "month";
 const S: PanelState & { view: View; ticks: number } = { online: true, fail: false, type: "shop", tier: "max", country: "", realUser: false, practice: false, dark: false, lang: "en", view: "stations", ticks: 0 };
-const F = { grade: "petrol" as FuGrade, price: "", own: true, sure: 0, msg: "", how: "", done: "" };
+const F = { grade: "petrol" as FuGrade, price: "", own: true, sure: 0, msg: "", how: "", done: "", no: "" };
 const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
 const C = new Country(DATA, () => S.country, () => S.lang);
 const $ = <T extends HTMLElement>(sel: string): T => document.querySelector(sel) as T;
@@ -59,7 +61,7 @@ const money = (n: number): string => C.money(n), V: FvCtx = { t, icon, money, pr
 /** Sample prices in the money of the country chosen, not a real station's. */
 const unitMinor = (): number => (decimals() === 0 ? 1000 : 100 * 10 ** (decimals() - 2));
 const SITES = [["Horizon", "company"], ["Hill Road", "company"], ["Lakeside", "consignment"], ["Harbour", "dealer"], ["Airport", "company"]] as const;
-let NET = null as unknown as FuNetwork, BR: FuBranch[] = [], HO = null as unknown as FuHeadOffice, SENT: { id: string; to: string[] } | null = null, FROM = 0;
+let ORD = null as unknown as FuOrders, NET = null as unknown as FuNetwork, BR: FuBranch[] = [], HO = null as unknown as FuHeadOffice, SENT: { id: string; to: string[] } | null = null, FROM = 0;
 function clear(): void { Object.assign(F, { price: "", msg: "", how: "", sure: 0 }); }
 function seed(): void {
   const u = unitMinor(), L = 1000; NET = new FuNetwork(); BR = []; SENT = null; clear(); F.done = ""; F.own = true; F.grade = "petrol"; SHIFT = -2 * 3600; FROM = now() - ONE_DAY;
@@ -70,7 +72,9 @@ function seed(): void {
     if (n !== 4) for (const x of k.tanks) k.closeDay(x.id, { qty: k.book(x.id) - 3 * L, water: 0, tenths: 150 }, "m1");
     BR.push({ station: s, tanks: k, kind, dealer: kind === "dealer" ? "d1" : null, commission: 50 * u, cost: { petrol: 1500 * u, diesel: 1420 * u }, tax_bp: 1800 });
   });
-  SHIFT = 0; HO = new FuHeadOffice(BR, ["o1", "m1"]); NET.offline.add("Lakeside");
+  SHIFT = 0; ORD = new FuOrders(BR[0]!.station, { fuel: { diesel: { least: 100 * L, most: 2000 * L }, petrol: { least: 50 * L, most: 200 * L } }, gas: [{ id: "12", price: 17 * u, deposit: 40 * u }], fee: 15 * u, free_from: 1000 * u }); const day0 = Math.floor(now() / ONE_DAY);
+  ([["w1", { kind: "fuel", grade: "diesel", qty: 600 * L, day: day0 + 1 }], ["w2", { kind: "gas", gas: "12", count: 3, empties: 3, day: day0 + 1 }], ["w3", { kind: "fuel", grade: "diesel", qty: 1500 * L, day: day0 + 2 }], ["w4", { kind: "fuel", grade: "petrol", qty: 80 * L, day: day0 + 2 }]] as const).forEach(([id, w], n) => ORD.place(id, `h${n}`, `p${n}`, w, `40${n}81${n}`)); ORD.answer("w1", true, "m1"); F.no = "";
+  HO = new FuHeadOffice(BR, ["o1", "m1"]); NET.offline.add("Lakeside");
 }
 
 // ---- the shell parts on this device (41 B): search, help, account, connection chip, first-run card, the screen's address ----
@@ -80,12 +84,12 @@ const DSH = panelShell({
   native: () => (DATA.i18n[S.lang]?.native ?? S.lang), region: () => (C.pack().sample ? t("sample_country") : C.pack().name), currency: () => C.pack().currency,
   pending: () => LOG.pending().count, lastSync: () => LOG.events.find((e) => e.sync === "accepted")?.at ?? null,
   screen: () => ({ id: S.view, title: shellTitle(), path: PATH }),
-  entries: (): Entry[] => [{ id: "stations", kind: "action", title: t("fu_n_title"), act: "view:stations" }, ...(GATE.limited ? [] : [{ id: "prices", kind: "action", title: t("fu_prices"), act: "view:prices" } as Entry, { id: "month", kind: "action", title: t("fu_n_month"), act: "view:month" } as Entry])],
+  entries: (): Entry[] => [{ id: "stations", kind: "action", title: t("fu_n_title"), act: "view:stations" }, ...(GATE.limited ? [] : [{ id: "prices", kind: "action", title: t("fu_prices"), act: "view:prices" } as Entry, { id: "orders", kind: "action", title: t("fu_y_tab_order"), act: "view:orders" } as Entry, { id: "month", kind: "action", title: t("fu_n_month"), act: "view:month" } as Entry])],
   account: () => sampleAccount(t, GATE.role() || "cashier", ["cashier", "manager", "owner"], t("sample_shop"), S.dark ? "dark" : "light", DATA.i18n[S.lang]?.native ?? S.lang, C.pack().sample ? t("sample_country") : C.pack().name),
   run: (a) => { act(a); }, redraw: () => draw(),
 });
 
-const tabs = (): string => `<nav class="ntabs" aria-label="${esc(t("title"))}">${([["stations", "fu_n_title"], ["prices", "fu_prices"], ["month", "fu_n_month"]] as const).map(([k, w]) => `<button class="secondary" data-act="view:${k}"${S.view === k ? ' aria-current="page"' : ""}>${esc(t(w))}</button>`).join("")}</nav>`;
+const tabs = (): string => `<nav class="ntabs" aria-label="${esc(t("title"))}">${([["stations", "fu_n_title"], ["prices", "fu_prices"], ["orders", "fu_y_tab_order"], ["month", "fu_n_month"]] as const).map(([k, w]) => `<button class="secondary" data-act="view:${k}"${S.view === k ? ' aria-current="page"' : ""}>${esc(t(w))}</button>`).join("")}</nav>`;
 const says = (): string => `${F.done ? noticeHtml(t, { level: "success", text: F.done }) : ""}${F.msg ? noticeHtml(t, { level: "error", text: F.msg, how: F.how || t("fd_type_again") }) : ""}`;
 const kindWord = (b: FuBranch): string => t(b.kind === "dealer" ? "fu_n_dealer" : b.kind === "consignment" ? "fu_n_consign" : "fu_n_company"), waits = (b: FuBranch): boolean => !!SENT && SENT.to.includes(b.station.s.id) && NET.without(SENT.id).includes(b.station.s.id);
 function stationsView(): string {
@@ -101,6 +105,14 @@ function pricesView(): string {
 function monthView(): string {
   const m = HO.closed.get("now"), rows: [string, string][] = m ? [["fu_n_fuel", fvQty(V, m.sold, "litre")], ["fu_n_gross", money(m.gross)], ["fu_n_net", money(m.net)], ["fu_n_commission", money(m.commission)], ["fu_n_stock", money(m.stock)], ["fu_n_missing", money(m.rows.reduce((a, r) => a + r.lost, 0))]] : [];
   return `<h2>${esc(t("fu_n_month"))}</h2>${says()}${m ? `<section class="card"><dl class="fk-sum">${rows.map(([w, x]) => `<div><dt>${esc(t(w))}</dt><dd><bdi>${esc(x)}</bdi></dd></div>`).join("")}</dl></section><section class="card"><table class="ntable"><thead><tr><th scope="col">${esc(t("fu_y_tab_here"))}</th><th scope="col">${esc(t("fu_n_fuel"))}</th><th scope="col">${esc(t("fu_n_net"))}</th></tr></thead><tbody>${m.rows.map((r) => `<tr><th scope="row">${esc(r.station)}</th><td>${esc(fvQty(V, r.sold, "litre"))}</td><td><bdi>${esc(money(r.net))}</bdi></td></tr>`).join("")}</tbody></table></section>` : GATE.role() === "cashier" ? `<p>${esc(t("fd_ask_manager"))}</p>` : `<div class="acts"><button class="primary" data-act="close">${esc(t("fu_n_close"))}</button></div>`}`;
+}
+/** Fuel and gas that customers want brought to them: a yes or a no, day by day, with what each day holds. A no always says why. */
+const NO_WHY = ["fu_y_why_no", "fu_w_amount"] as const;
+function ordersView(): string {
+  const boss = GATE.role() !== "cashier", days = [...new Set(ORD.list.map((o) => o.day))].sort((a, b) => a - b), day = (d: number): string => new Intl.DateTimeFormat(C.locale(), { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" }).format(d * ONE_DAY * 1000), what = (o: FuOrder): string => (o.kind === "fuel" ? `${t(FV_GRADE[o.grade!]!)}, ${fvQty(V, o.qty, "litre")}` : `${t("fu_cyl", { kg: o.gas ?? "" })} × ${num(o.count, 0)}`);
+  const asks = (o: FuOrder): string => (o.state !== "placed" || !boss ? "" : F.no === o.id ? `<p>${esc(t("fu_r_why"))}</p><div class="acts" role="group" aria-label="${esc(t("fu_r_why"))}">${NO_WHY.map((w, i) => `<button class="secondary" data-act="why:${i}">${esc(t(w))}</button>`).join("")}</div><button class="link" data-act="no:">${icon("ui-arrow-left")}${esc(t("back"))}</button>` : `<div class="acts"><button class="primary" data-act="yes:${o.id}">${esc(t("fu_r_accept"))}</button><button class="secondary" data-act="no:${o.id}">${esc(t("fu_r_refuse"))}</button></div>`);
+  const load = (d: number): string => { const on = ORD.list.filter((o) => o.day === d && !["refused", "cancelled"].includes(o.state)), cyl = on.reduce((a, o) => a + o.count, 0); return [...FUELS.map((g) => { const q = on.filter((o) => o.grade === g).reduce((a, o) => a + o.qty, 0); return q ? `${t(FV_GRADE[g]!)}, ${fvQty(V, q, "litre")}` : ""; }), cyl ? t("fu_v_cylinders", { n: num(cyl, 0) }) : ""].filter(Boolean).join(" · "); };
+  return `<h2>${esc(t("fu_y_tab_order"))}</h2>${says()}${days.length ? days.map((d) => `<h3>${esc(day(d))}</h3>${load(d) ? `<p class="sub">${esc(t("fu_r_day", { list: load(d) }))}</p>` : ""}${ORD.list.filter((o) => o.day === d).map((o) => `<section class="card"><div class="row"><div><strong>${esc(what(o))}</strong><span class="sub">${esc(t("fu_v_order", { n: num(ORD.list.indexOf(o) + 1, 0) }))} · <bdi>${esc(money((o.kind === "fuel" ? fuAmount(o.qty, o.price) : o.price * o.count) + o.deposit + o.fee))}</bdi></span></div>${fvState(V, FV_ORDER[o.state]!)}</div>${o.why ? `<p class="sub">${esc(t(o.why))}</p>` : ""}${asks(o)}</section>`).join("")}`).join("") : `<p>${esc(t("fu_v_none"))}</p>`}`;
 }
 function toStations(): void { clear(); S.view = "stations"; }
 
@@ -132,12 +144,13 @@ function drawScreen(): void {
   $("#mark").innerHTML = DATA.brand.body;
   const ad = document.getElementById("address"); if (ad) ad.textContent = DSH.address();
 }
-function body(): string { if (GATE.limited) { S.view = "stations"; return `<h2>${esc(t("fu_n_title"))}</h2>`; } return `${tabs()}${S.view === "prices" ? pricesView() : S.view === "month" ? monthView() : stationsView()}`; }
+function body(): string { if (GATE.limited) { S.view = "stations"; return `<h2>${esc(t("fu_n_title"))}</h2>`; } return `${tabs()}${S.view === "prices" ? pricesView() : S.view === "orders" ? ordersView() : S.view === "month" ? monthView() : stationsView()}`; }
 const tell = (r: FuRes): boolean => { if (r.ok) return true; F.msg = t(FV_WHY[r.why ?? ""] ?? "fu_w_reading"); F.how = t("fd_ask_manager"); return false; };
 function act(a: string): void {
   if (GATE.act(a)) { if (!GATE.open) toStations(); return; }
   const [k = "", v = ""] = a.split(":"); if (k === "back") { back(); return; } if (GATE.limited) { draw(); return; } F.msg = ""; F.how = ""; F.done = "";
   if (k === "view") { clear(); S.view = v as View; } else if (k === "grade") { F.grade = v as FuGrade; F.price = ""; } else if (k === "own") F.own = v === "1";
+  else if (k === "yes") tell(ORD.answer(v, true, me())); else if (k === "no") F.no = v; else if (k === "why") { if (tell(ORD.answer(F.no, false, me(), NO_WHY[Number(v)]))) F.no = ""; }
   else if (k === "send") send(); else if (k === "close") { const r = HO.close("now", FROM, now(), me()); if (r.open) { F.msg = t("fu_n_not_yet", { names: r.open.join(", ") }); F.how = t("fu_n_not_how"); } else if (tell(r)) F.done = t("fu_n_closed"); }
   draw();
 }
@@ -150,9 +163,10 @@ function send(): void {
 function panel(): void {
   $("#panel").innerHTML = panelHtml(["online", "country", "dark", "lang", "turn"], S, W, C) + DEV.control();
   $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
-  stateButtons($("#stateButtons"), ["lock_screen", "duress", "stations", "prices", "wrong_price", "far_price", "price_sent", "price_waits", "back_online", "month", "tank_not_checked", "month_closed"], (k) => {
+  stateButtons($("#stateButtons"), ["lock_screen", "duress", "stations", "prices", "wrong_price", "far_price", "price_sent", "price_waits", "back_online", "orders", "order_accepted", "order_refuse", "order_refused", "month", "tank_not_checked", "month_closed"], (k) => {
     if (k === "lock_screen" || k === "duress") { GATE.lockNow(); toStations(); draw(); return; }   // for duress, type the sample duress PIN shown on the lock
     GATE.goAfterPin(() => { seed(); toStations(); if (["prices", "wrong_price", "far_price", "price_sent", "price_waits", "back_online"].includes(k)) act("view:prices"); if (k === "wrong_price") act("send"); if (k === "far_price") { F.price = fuTyped(189 * unitMinor(), decimals() + 3, C.locale()); act("send"); } if (["price_sent", "price_waits", "back_online"].includes(k)) { F.price = fuTyped(1899 * unitMinor(), decimals() + 3, C.locale()); act("send"); } if (k === "price_waits" || k === "back_online") { if (k === "back_online") NET.back("Lakeside"); act("view:stations"); }
+      if (k.startsWith("order")) act("view:orders"); if (k === "order_accepted") act("yes:w3"); if (k === "order_refuse" || k === "order_refused") act("no:w4"); if (k === "order_refused") act("why:0");
       if (["month", "tank_not_checked", "month_closed"].includes(k)) act("view:month"); if (k === "month_closed") { const b = BR[4]!; for (const x of b.tanks.tanks) b.tanks.closeDay(x.id, { qty: b.tanks.book(x.id), water: 0, tenths: 150 }, "m1"); } if (k === "tank_not_checked" || k === "month_closed") act("close");
       draw(); }); draw(); });   // never skips the PIN (owner, 2026-11-26)
 }
