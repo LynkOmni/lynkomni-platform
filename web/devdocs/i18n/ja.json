@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "650d3f742721c2fa04387cfa0eb62debd0008835b664f9476694eaa5bf52e536",
+ "source_sha256": "2d733654ca04b5e4b5725eed61f4eff6982372f16e53052cfcb0e85d8ed6f988",
  "texts": {
   "dc_all": "全ページを一つのファイルに (AI ツール用)",
   "dc_answer": "回答",
@@ -16,6 +16,7 @@
   "dc_c_agent_here": "自分のパソコンでは、AIツールがこのコマンドを自動で開始します。",
   "dc_c_batch_rule": "1行に1つのリクエスト。まずファイル全体を確認し、誤った行がある間は何も送りません。",
   "dc_c_changes": "変更する",
+  "dc_c_code": "コード",
   "dc_c_code_language": "コードの言語",
   "dc_c_copied": "コピーしました",
   "dc_c_copy": "コピー",
