@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "5b8c3891d332d3f0030253e8b867c7acc12b3d51f4ef2760a23163d30b366da6",
+ "source_sha256": "abd0636dd0b7936636734cddf18dfd7f7e0ef0182be27b742fa8c772856f2744",
  "texts": {
   "active_sessions": "فعال ناستې",
   "ad_add": "پته ورزیاته کړئ",
@@ -426,6 +426,7 @@
   "pd_k_searches": "ستاسو وروستۍ لټونې",
   "pd_k_sign_ins": "ستاسو ننوتل",
   "pd_k_votes": "ستاسو رایې او رسیدونه",
+  "pd_k_jobs": "زما غوښتنلیکونه",
   "pd_keep": "پرېږدئ یې",
   "pd_kept": "ستاسو په اړه څه ساتو",
   "pd_kept_intro": "هر څه چې غواړئ ړنګ کړئ. هغه چې باید پاتې شي، لامل وايي.",

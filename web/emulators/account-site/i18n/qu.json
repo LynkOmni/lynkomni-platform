@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "5b8c3891d332d3f0030253e8b867c7acc12b3d51f4ef2760a23163d30b366da6",
+ "source_sha256": "abd0636dd0b7936636734cddf18dfd7f7e0ef0182be27b742fa8c772856f2744",
  "texts": {
   "active_sessions": "Llamk'aq yaykusqakuna",
   "ad_add": "Direccionta yapay",
@@ -426,6 +426,7 @@
   "pd_k_searches": "Ñaqha maskasqaykikuna",
   "pd_k_sign_ins": "Yaykusqaykikuna",
   "pd_k_votes": "Votoykikuna rapiykikunapas",
+  "pd_k_jobs": "Mañakuyniykuna",
   "pd_keep": "Qhipachun",
   "pd_kept": "Qammanta waqaychasqayku",
   "pd_kept_intro": "Munasqaykita pichay. Qhipananqa imarayku nispa willan.",

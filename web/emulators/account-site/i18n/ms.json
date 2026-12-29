@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "5b8c3891d332d3f0030253e8b867c7acc12b3d51f4ef2760a23163d30b366da6",
+ "source_sha256": "abd0636dd0b7936636734cddf18dfd7f7e0ef0182be27b742fa8c772856f2744",
  "texts": {
   "active_sessions": "Sesi aktif",
   "ad_add": "Tambah alamat",
@@ -426,6 +426,7 @@
   "pd_k_searches": "Carian terkini anda",
   "pd_k_sign_ins": "Log masuk anda",
   "pd_k_votes": "Undian dan resit anda",
+  "pd_k_jobs": "Permohonan saya",
   "pd_keep": "Simpan sahaja",
   "pd_kept": "Apa yang kami simpan tentang anda",
   "pd_kept_intro": "Padam yang anda mahu. Yang mesti kekal memberitahu sebabnya.",

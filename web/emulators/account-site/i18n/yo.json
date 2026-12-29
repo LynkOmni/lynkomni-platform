@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "5b8c3891d332d3f0030253e8b867c7acc12b3d51f4ef2760a23163d30b366da6",
+ "source_sha256": "abd0636dd0b7936636734cddf18dfd7f7e0ef0182be27b742fa8c772856f2744",
  "texts": {
   "active_sessions": "Àwọn ìgbà tó ń ṣiṣẹ́",
   "ad_add": "Fi àdírẹ́sì kún un",
@@ -426,6 +426,7 @@
   "pd_k_searches": "Àwọn ìwákiri yín àìpẹ́",
   "pd_k_sign_ins": "Àwọn ìwọlé yín",
   "pd_k_votes": "Ìbò àti rìsíìtì yín",
+  "pd_k_jobs": "Àwọn ìbéèrè iṣẹ́ mi",
   "pd_keep": "Jẹ́ kí wọ́n wà",
   "pd_kept": "Ohun tí a ń tọ́jú nípa yín",
   "pd_kept_intro": "Ẹ pa ohun tí ẹ bá fẹ́ rẹ́. Ohun tó gbọ́dọ̀ dúró ń sọ ìdí.",

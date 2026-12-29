@@ -1067,6 +1067,7 @@
     "messages",
     "checks",
     "votes",
+    "jobs",
     "sign_ins",
     "orders",
     "addresses"

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "5b8c3891d332d3f0030253e8b867c7acc12b3d51f4ef2760a23163d30b366da6",
+ "source_sha256": "abd0636dd0b7936636734cddf18dfd7f7e0ef0182be27b742fa8c772856f2744",
  "texts": {
   "active_sessions": "Zaman da ke aiki",
   "ad_add": "Ƙara adireshi",
@@ -426,6 +426,7 @@
   "pd_k_searches": "Binciken ku na kwanan nan",
   "pd_k_sign_ins": "Shigarku",
   "pd_k_votes": "Ƙuri’unku da rasitai",
+  "pd_k_jobs": "Buƙatun aikina",
   "pd_keep": "Bar su",
   "pd_kept": "Abin da muke ajiyewa game da ku",
   "pd_kept_intro": "Goge abin da kuke so. Abin da dole ya zauna yana faɗin dalili.",

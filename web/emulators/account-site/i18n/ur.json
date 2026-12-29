@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ur",
  "native": "اردو",
- "source_sha256": "5b8c3891d332d3f0030253e8b867c7acc12b3d51f4ef2760a23163d30b366da6",
+ "source_sha256": "abd0636dd0b7936636734cddf18dfd7f7e0ef0182be27b742fa8c772856f2744",
  "texts": {
   "active_sessions": "فعال سیشن",
   "ad_add": "پتا شامل کریں",
@@ -426,6 +426,7 @@
   "pd_k_searches": "آپ کی حالیہ تلاشیں",
   "pd_k_sign_ins": "آپ کے سائن اِن",
   "pd_k_votes": "آپ کے ووٹ اور رسیدیں",
+  "pd_k_jobs": "میری درخواستیں",
   "pd_keep": "رہنے دیں",
   "pd_kept": "ہم آپ کے بارے میں کیا رکھتے ہیں",
   "pd_kept_intro": "جو چاہیں حذف کریں۔ جو رہنا ضروری ہے وہ وجہ بتاتا ہے۔",

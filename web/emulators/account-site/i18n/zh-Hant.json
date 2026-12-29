@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "5b8c3891d332d3f0030253e8b867c7acc12b3d51f4ef2760a23163d30b366da6",
+ "source_sha256": "abd0636dd0b7936636734cddf18dfd7f7e0ef0182be27b742fa8c772856f2744",
  "texts": {
   "active_sessions": "使用中的工作階段",
   "ad_add": "新增地址",
@@ -426,6 +426,7 @@
   "pd_k_searches": "您最近的搜尋",
   "pd_k_sign_ins": "您的登入記錄",
   "pd_k_votes": "您的投票和回執",
+  "pd_k_jobs": "我的申請",
   "pd_keep": "保留",
   "pd_kept": "我們保留的關於您的內容",
   "pd_kept_intro": "想刪就刪。必須保留的會說明原因。",

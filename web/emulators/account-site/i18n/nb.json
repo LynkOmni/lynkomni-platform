@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "5b8c3891d332d3f0030253e8b867c7acc12b3d51f4ef2760a23163d30b366da6",
+ "source_sha256": "abd0636dd0b7936636734cddf18dfd7f7e0ef0182be27b742fa8c772856f2744",
  "texts": {
   "active_sessions": "Aktive økter",
   "ad_add": "Legg til en adresse",
@@ -426,6 +426,7 @@
   "pd_k_searches": "Dine siste søk",
   "pd_k_sign_ins": "Dine innlogginger",
   "pd_k_votes": "Avstemningene og kvitteringene dine",
+  "pd_k_jobs": "Mine søknader",
   "pd_keep": "Behold dem",
   "pd_kept": "Hva vi tar vare på om deg",
   "pd_kept_intro": "Slett det du vil. Det som må bli, sier hvorfor.",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "5b8c3891d332d3f0030253e8b867c7acc12b3d51f4ef2760a23163d30b366da6",
+ "source_sha256": "abd0636dd0b7936636734cddf18dfd7f7e0ef0182be27b742fa8c772856f2744",
  "texts": {
   "active_sessions": "Sesiones activas",
   "ad_add": "Añadir una dirección",
@@ -426,6 +426,7 @@
   "pd_k_searches": "Sus búsquedas recientes",
   "pd_k_sign_ins": "Sus inicios de sesión",
   "pd_k_votes": "Sus votaciones y recibos",
+  "pd_k_jobs": "Mis solicitudes",
   "pd_keep": "Conservarlos",
   "pd_kept": "Lo que guardamos sobre usted",
   "pd_kept_intro": "Borre lo que quiera. Lo que debe quedarse dice por qué.",

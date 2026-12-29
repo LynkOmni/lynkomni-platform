@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ar",
  "native": "العربية",
- "source_sha256": "5b8c3891d332d3f0030253e8b867c7acc12b3d51f4ef2760a23163d30b366da6",
+ "source_sha256": "abd0636dd0b7936636734cddf18dfd7f7e0ef0182be27b742fa8c772856f2744",
  "texts": {
   "active_sessions": "الجلسات النشطة",
   "ad_add": "إضافة عنوان",
@@ -426,6 +426,7 @@
   "pd_k_searches": "عمليات بحثك الأخيرة",
   "pd_k_sign_ins": "عمليات دخولك",
   "pd_k_votes": "تصويتاتك وإيصالاتك",
+  "pd_k_jobs": "طلباتي",
   "pd_keep": "احتفظ بها",
   "pd_kept": "ما نحتفظ به عنك",
   "pd_kept_intro": "احذف ما تريد. وما يجب أن يبقى يوضح السبب.",

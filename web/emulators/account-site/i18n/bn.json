@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "5b8c3891d332d3f0030253e8b867c7acc12b3d51f4ef2760a23163d30b366da6",
+ "source_sha256": "abd0636dd0b7936636734cddf18dfd7f7e0ef0182be27b742fa8c772856f2744",
  "texts": {
   "active_sessions": "সক্রিয় সেশন",
   "ad_add": "ঠিকানা যোগ করুন",
@@ -426,6 +426,7 @@
   "pd_k_searches": "আপনার সাম্প্রতিক খোঁজ",
   "pd_k_sign_ins": "আপনার সাইন ইন",
   "pd_k_votes": "আপনার ভোট ও রসিদ",
+  "pd_k_jobs": "আমার আবেদন",
   "pd_keep": "রেখে দিন",
   "pd_kept": "আপনার সম্পর্কে আমরা যা রাখি",
   "pd_kept_intro": "যা চান মুছুন। যা থাকতেই হবে তার কারণ লেখা আছে।",

@@ -332,6 +332,10 @@ class Platform(_Base):
         register_shop_14(s.flow, s)                           # the shop's own automations: LynkPOS, LynkStock and LynkGrow (section 14)
         from services.exchange_cloud import register as register_exchange_10
         register_exchange_10(s.flow, s)                       # LynkExchange: alerts, held rates, standing instructions, asks, pauses and signs for the partner (EXCHANGE UPDATE 65, section 10)
+        from services.jobs import JobsCloud, register as register_jobs_8b
+        s.jobs = JobsCloud(s)                                 # LynkJobs: each business's jobs and applications, kept encrypted, and its two automations (section 8B)
+        register_jobs_8b(s.flow, s)
+        s.account.take.join("jobs", s.jobs.mine)
         from services.location_send import LocationSending
         s.sending = LocationSending(s)                        # how records reach it when there is no network (blueprint section 49)
         from services.school import register as register_school_9b

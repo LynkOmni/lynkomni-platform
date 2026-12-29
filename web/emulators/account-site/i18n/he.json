@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "5b8c3891d332d3f0030253e8b867c7acc12b3d51f4ef2760a23163d30b366da6",
+ "source_sha256": "abd0636dd0b7936636734cddf18dfd7f7e0ef0182be27b742fa8c772856f2744",
  "texts": {
   "active_sessions": "הפעלות פעילות",
   "ad_add": "הוספת כתובת",
@@ -426,6 +426,7 @@
   "pd_k_searches": "החיפושים האחרונים שלכם",
   "pd_k_sign_ins": "הכניסות שלכם",
   "pd_k_votes": "ההצבעות והקבלות שלך",
+  "pd_k_jobs": "המועמדויות שלי",
   "pd_keep": "להשאיר",
   "pd_kept": "מה אנחנו שומרים עליכם",
   "pd_kept_intro": "מחקו מה שתרצו. מה שחייב להישאר מסביר למה.",

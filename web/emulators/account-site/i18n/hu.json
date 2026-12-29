@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "5b8c3891d332d3f0030253e8b867c7acc12b3d51f4ef2760a23163d30b366da6",
+ "source_sha256": "abd0636dd0b7936636734cddf18dfd7f7e0ef0182be27b742fa8c772856f2744",
  "texts": {
   "active_sessions": "Aktív munkamenetek",
   "ad_add": "Cím hozzáadása",
@@ -426,6 +426,7 @@
   "pd_k_searches": "Legutóbbi keresései",
   "pd_k_sign_ins": "Bejelentkezései",
   "pd_k_votes": "Szavazásai és igazolásai",
+  "pd_k_jobs": "Jelentkezéseim",
   "pd_keep": "Megtartom",
   "pd_kept": "Amit Önről megőrzünk",
   "pd_kept_intro": "Törölje, amit szeretne. Ami marad, megmondja, miért.",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "5b8c3891d332d3f0030253e8b867c7acc12b3d51f4ef2760a23163d30b366da6",
+ "source_sha256": "abd0636dd0b7936636734cddf18dfd7f7e0ef0182be27b742fa8c772856f2744",
  "texts": {
   "active_sessions": "Taimi ulufale o loʻo faʻagaoioia",
   "ad_add": "Faʻaopoopo se tuatusi",
@@ -426,6 +426,7 @@
   "pd_k_searches": "Au suʻesuʻega talu ai nei",
   "pd_k_sign_ins": "Au sainiga i totonu",
   "pd_k_votes": "Au palota ma lisiti",
+  "pd_k_jobs": "Oʻu talosaga",
   "pd_keep": "Ia tumau",
   "pd_kept": "Mea matou te teuina e uiga ia te oe",
   "pd_kept_intro": "Tape le mea e te manaʻo ai. O le mea e tatau ona tumau e taʻu mai le mafuaʻaga.",

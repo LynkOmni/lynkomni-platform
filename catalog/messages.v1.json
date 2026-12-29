@@ -2243,6 +2243,28 @@
    "note": "LynkJobs: your application moved; a person decided"
   },
   {
+   "id": "application_new",
+   "area": "jobs",
+   "trigger": "application_sent",
+   "audience": "staff",
+   "basis": "transaction",
+   "priority": "normal",
+   "channels": [
+    "bell",
+    "push",
+    "email"
+   ],
+   "sender": "notifications@notify.lynkomni.com",
+   "group": "burst",
+   "can_turn_off": true,
+   "lock_screen": "neutral",
+   "actions": [
+    "see_application"
+   ],
+   "build_section": "8B",
+   "note": "LynkJobs: somebody applied for a job of the business; told to the hiring team, never who or what they wrote"
+  },
+  {
    "id": "job_alert",
    "area": "jobs",
    "trigger": "JobAlertMatched",

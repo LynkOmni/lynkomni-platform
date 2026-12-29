@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "5b8c3891d332d3f0030253e8b867c7acc12b3d51f4ef2760a23163d30b366da6",
+ "source_sha256": "abd0636dd0b7936636734cddf18dfd7f7e0ef0182be27b742fa8c772856f2744",
  "texts": {
   "active_sessions": "सक्रिय सत्र",
   "ad_add": "पता जोड़ें",
@@ -426,6 +426,7 @@
   "pd_k_searches": "आपकी हाल की खोजें",
   "pd_k_sign_ins": "आपके साइन इन",
   "pd_k_votes": "आपके वोट और रसीदें",
+  "pd_k_jobs": "मेरे आवेदन",
   "pd_keep": "रहने दें",
   "pd_kept": "हम आपके बारे में क्या रखते हैं",
   "pd_kept_intro": "जो चाहें मिटाएँ। जो रहना ज़रूरी है वह वजह बताता है।",

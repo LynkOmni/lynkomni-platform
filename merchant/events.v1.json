@@ -1615,6 +1615,15 @@
     "count"
    ],
    "note": "An unusual pattern at an agent point, for the licensed partner alone; never a customer, never an accusation."
+  },
+  "ApplicationStateChanged": {
+   "written_by": "cloud",
+   "payload": [
+    "application",
+    "job",
+    "step"
+   ],
+   "note": "LynkJobs: a named person decided a step of an application, or looked at it again. Only numbers and the step; never who applied, who decided or a word they wrote."
   }
  }
 }

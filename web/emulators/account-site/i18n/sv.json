@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "5b8c3891d332d3f0030253e8b867c7acc12b3d51f4ef2760a23163d30b366da6",
+ "source_sha256": "abd0636dd0b7936636734cddf18dfd7f7e0ef0182be27b742fa8c772856f2744",
  "texts": {
   "active_sessions": "Aktiva sessioner",
   "ad_add": "Lägg till en adress",
@@ -426,6 +426,7 @@
   "pd_k_searches": "Dina senaste sökningar",
   "pd_k_sign_ins": "Dina inloggningar",
   "pd_k_votes": "Dina omröstningar och kvitton",
+  "pd_k_jobs": "Mina ansökningar",
   "pd_keep": "Behåll dem",
   "pd_kept": "Vad vi sparar om dig",
   "pd_kept_intro": "Ta bort det du vill. Det som måste stanna säger varför.",

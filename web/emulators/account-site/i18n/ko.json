@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "5b8c3891d332d3f0030253e8b867c7acc12b3d51f4ef2760a23163d30b366da6",
+ "source_sha256": "abd0636dd0b7936636734cddf18dfd7f7e0ef0182be27b742fa8c772856f2744",
  "texts": {
   "active_sessions": "활성 세션",
   "ad_add": "주소 추가",
@@ -426,6 +426,7 @@
   "pd_k_searches": "최근 검색",
   "pd_k_sign_ins": "내 로그인 기록",
   "pd_k_votes": "내 투표와 접수증",
+  "pd_k_jobs": "내 지원",
   "pd_keep": "그대로 두기",
   "pd_kept": "우리가 보관하는 내 정보",
   "pd_kept_intro": "원하는 것을 삭제하세요. 남아야 하는 것은 이유를 알려 줍니다.",

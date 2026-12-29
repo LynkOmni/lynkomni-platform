@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr-Latn",
  "native": "Srpski (latinica)",
- "source_sha256": "5b8c3891d332d3f0030253e8b867c7acc12b3d51f4ef2760a23163d30b366da6",
+ "source_sha256": "abd0636dd0b7936636734cddf18dfd7f7e0ef0182be27b742fa8c772856f2744",
  "texts": {
   "active_sessions": "Aktivne sesije",
   "ad_add": "Dodaj adresu",
@@ -426,6 +426,7 @@
   "pd_k_searches": "Vaše nedavne pretrage",
   "pd_k_sign_ins": "Vaše prijave",
   "pd_k_votes": "Vaša glasanja i potvrde",
+  "pd_k_jobs": "Moje prijave",
   "pd_keep": "Zadrži",
   "pd_kept": "Šta čuvamo o vama",
   "pd_kept_intro": "Obrišite šta želite. Ono što mora da ostane kaže zašto.",

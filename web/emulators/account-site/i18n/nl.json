@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "5b8c3891d332d3f0030253e8b867c7acc12b3d51f4ef2760a23163d30b366da6",
+ "source_sha256": "abd0636dd0b7936636734cddf18dfd7f7e0ef0182be27b742fa8c772856f2744",
  "texts": {
   "active_sessions": "Actieve sessies",
   "ad_add": "Een adres toevoegen",
@@ -426,6 +426,7 @@
   "pd_k_searches": "Uw recente zoekopdrachten",
   "pd_k_sign_ins": "Uw aanmeldingen",
   "pd_k_votes": "Uw stemmingen en bewijzen",
+  "pd_k_jobs": "Mijn sollicitaties",
   "pd_keep": "Bewaren",
   "pd_kept": "Wat we over u bewaren",
   "pd_kept_intro": "Verwijder wat u wilt. Wat moet blijven, zegt waarom.",

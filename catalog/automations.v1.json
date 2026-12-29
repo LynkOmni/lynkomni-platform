@@ -3007,7 +3007,8 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "consent": "transactional"
+   "consent": "transactional",
+   "implemented_by": "services/jobs.py register"
   },
   {
    "id": "property-repair-report-to-owner",
@@ -3403,7 +3404,8 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "consent": "transactional"
+   "consent": "transactional",
+   "implemented_by": "services/jobs.py register"
   },
   {
    "id": "hr-payslip-ready",

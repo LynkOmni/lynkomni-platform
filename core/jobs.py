@@ -443,6 +443,14 @@ class Jobs:
         if len(l) < G["jobs_from"] or len({j["org"] for j in l}) < G["businesses_from"]: return None
         mid = sorted((j["pay"]["min"] + j["pay"]["max"] + 1) // 2 for j in l); return {"low": mid[0], "middle": middle(mid), "high": mid[-1], "jobs": len(l)}
 
+    # ---- in the open (JOBS "public"; the same as ts/src/jobsopen.ts): every field is named one by one, never copied whole
+    def page(s, i):
+        j = s.job(i); o = j and s.org(j["org"]); t = s.today()
+        if not j or not j["opened"] or j["state"] == "removed" or (j["staffFirst"] is not None and t <= j["staffFirst"]): return {"state": "none"}
+        if j["state"] != "open" or j["last"] < t: return {"state": "paused" if j["state"] == "paused" and j["last"] >= t else "ended", "title": j["title"], "org": o["name"]}
+        same = ("title", "words", "client", "kind", "where", "country", "town", "pay", "must", "nice", "langs", "hours", "start", "last", "opened", "places", "blind", "permit", "access", "abroad")
+        return {"state": "open", "job": copy.deepcopy({**{k: j[k] for k in same}, "org": o["name"], "checked": o["checked"], "asks": [q["text"] for q in j["asks"]], "answerDays": o["answerDays"], "rate": s.answer_rate(j["org"])})}
+
     # ---- keeping
     def save(s): return copy.deepcopy({k: getattr(s, k) for k in s.KEPT})
     def load(s, x):

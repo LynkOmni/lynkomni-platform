@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "5b8c3891d332d3f0030253e8b867c7acc12b3d51f4ef2760a23163d30b366da6",
+ "source_sha256": "abd0636dd0b7936636734cddf18dfd7f7e0ef0182be27b742fa8c772856f2744",
  "texts": {
   "active_sessions": "Mga aktibong session",
   "ad_add": "Magdagdag ng address",
@@ -426,6 +426,7 @@
   "pd_k_searches": "Mga huling hinanap mo",
   "pd_k_sign_ins": "Mga pag-sign in mo",
   "pd_k_votes": "Mga boto at resibo mo",
+  "pd_k_jobs": "Mga aplikasyon ko",
   "pd_keep": "Panatilihin",
   "pd_kept": "Ang itinatago namin tungkol sa iyo",
   "pd_kept_intro": "Burahin ang gusto mo. Nakasulat kung bakit may dapat manatili.",
