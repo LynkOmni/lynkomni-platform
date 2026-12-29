@@ -93,7 +93,7 @@ def files():
                  ("1月3日まであと何日ですか", "あと5日です。"), ("Je, siku ngapi hadi oda ya Ines?", "Siku 5."), ("What does Ines owe?", "95.00 EUR."), ("How many days are left of 29 December?", "None, it is today.")):
         c = C.new_chat("c", "u", "2026-12-29"); C.say(c, q, "2026-12-29", True); asks = C.prompt(c, "English", CAFE); C.write(c, a, "records", CAFE); C.finish(c, "records", "volt", "device", CAFE)
         counted.append([q, a, asks, c, C.where(c, 1, CAFE)])
-    dates = [[q, rian_contract.days_in(q, "2026-12-29")] for q in ("3 January", "January 3", "on March 20 bags", "le 3 janvier", "3. Januar", "1月3日", "2026年12月31日", "2027년 1월 3일", "1월 3일", "tarehe 3 Januari", "3 يناير", "1 July and 28 June", "May 5?", "you may 5 times", "30 February", "03/04/2027")]
+    dates = [[q, rian_contract.days_in(q, "2026-12-29")] for q in ("3 January", "January 3", "on March 20 bags", "le 3 janvier", "3. Januar", "1月3日", "2026年12月31日", "2027년 1월 3일", "1월 3일", "tarehe 3 Januari", "3 يناير", "1 July and 28 June", "2026 Ukuboza 28", "۲۰۲۶ دسمبر ۲۸", "28 בדצמבר", "28-دېكابىر", "٢٨ی ئابی ٢٠٢٦", "sold 20 in 2026 May 5 bags", "May 5?", "you may 5 times", "30 February", "03/04/2027")]
     named = []
     for q, a in (("Is O-312 still open?", "Yes, it is still open."), ("Is O-312 still open?", "No, order O-312 for Peter was cancelled."), ("Is INV-999 paid?", "Yes."), ("Is O-312 worth 240 EUR?", "Yes, 240.00 EUR.")):
         c = C.new_chat("c", "u", "2026-12-29"); C.say(c, q, "2026-12-29", True); C.write(c, a, "ideas", [{"name": "Today", "text": SHOP[0]}]); C.finish(c, "ideas", "flex", "device", [{"name": "Today", "text": SHOP[0]}])
