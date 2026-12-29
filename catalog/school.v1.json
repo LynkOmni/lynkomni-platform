@@ -988,6 +988,13 @@
    "rule": "What a child sees for themself: today's lessons, homework, their own marks and points. No fees, no letters between grown-ups, and no comparing with others. It opens on a guardian's phone; a grown learner opens their own."
   }
  },
+ "room": {
+  "write": ["owner", "head", "office", "teacher"],
+  "seats": {"rows": [1, 12], "columns": [1, 12], "apart_most": 20, "rule": "The class teacher and the teachers of the class place learners by touch or by keys. A learner can be kept near the front, or two apart, and nobody has to write why. LynkOmni may suggest a plan; it is a suggestion until a teacher keeps it. It never uses marks, behaviour or anything about a person."},
+  "several": {"most": 200, "what": ["move", "help"], "rule": "One action for several learners shows first who it reaches and who it does not, and why. It is done only for the learners shown, and only once."},
+  "help": {"learners": [1, 40], "days_most": 366, "group_floor": 5, "rule": "Extra help for a small group has an aim, a teacher and a last day. Whether it worked is read from two pieces of work a teacher names, before and after; a learner without both marks is shown as not known. Learners are listed by name, never by result, and an average is shown only from five learners up."},
+  "advice": {"rule": "For each course the student sees what it adds to what they still need, or what stops them now. A teacher of the student may write one word of advice for a course. The choice stays the student's."}
+ },
  "public": {
   "write": [
    "owner",
