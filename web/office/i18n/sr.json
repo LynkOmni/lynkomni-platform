@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr",
  "native": "Српски",
- "source_sha256": "9f63f74181d717d141de7069979b2da7973f1ce40a6fbbb0baa4cb3eeaddc82d",
+ "source_sha256": "a8c824bfd2c3e469faaea1dbb2282cda23654176618aefb59d4cd02745cfec5c",
  "texts": {
   "acl_accounts_added": "Додато конта: {n}.",
   "acl_accounts_how": "Додајте колико год конта вам треба: унесите свако у ред, додајте редове или их налепите из табеле.",
