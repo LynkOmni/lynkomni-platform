@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-kQun9P8ERKzJY2Ynm7PUve1od7AhUn0yDxc5WQoto/4='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-dwIF5wRJECbSUfs/3pX+1uuBeNeCnsd/CdUFo2wvkcw='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkPOS on LynkTab</title>
 <meta name="description" content="Interactive emulator of the LynkPOS counter till: a tablet on a stand with a customer-facing display, printer, scanner, cash drawer and card tap area. Real sale rules, sandbox partners.">
@@ -17310,7 +17310,7 @@ class TillPics {
     tile(sku, customer = false) { const p = this.kept[sku]; return p && (p.checked || !customer) ? `<span class="tp-pic" aria-hidden="true">${pictureHtml(p.src, "", "1 / 1")}</span>` : ""; }
     html(sku, name) {
         const p = this.kept[sku], L = this.sku === sku ? this.last : null;
-        return `<section class="tp-picbox" aria-label="${twEsc(name)}">${p ? `<span class="tp-pic tp-big">${pictureHtml(p.src, name, "1 / 1")}</span>${p.checked ? "" : `<p class="tp-note" role="status">${twEsc(this.t("bd_me_wait"))}</p>`}` : ""}${L?.problems.length ? `${markedPictureHtml(this.t, L.src, L.problems)}${pictureProblemsHtml(this.t, L.problems, "tp:pic", "tpPic")}` : ""}
+        return `<section class="tp-picbox" aria-label="${twEsc(name)}">${p ? `<span class="tp-pic tp-big">${pictureHtml(p.src, name, "1 / 1")}</span>${p.checked ? "" : `${uploadHtml(name, this.h.online() ? 100 : 0, this.h.online() ? "sent" : "queued", (k) => this.t(k))}<p class="tp-note" role="status">${twEsc(this.t("bd_me_wait"))}</p>`}` : ""}${L?.problems.length ? `${markedPictureHtml(this.t, L.src, L.problems)}${pictureProblemsHtml(this.t, L.problems, "tp:pic", "tpPic")}` : ""}
       <div class="tp-row"><input class="tp-file" id="tpPic" type="file" accept="image/png,image/jpeg,image/webp" data-tpfile="${twEsc(sku)}"><label class="tp-chip" for="tpPic">${twEsc(this.t(p ? "bd_change" : "bd_add"))}</label>${p ? this.btn(`pic:drop:${sku}`, this.t("bd_remove")) : ""}</div>${p ? "" : pictureRulesHtml(this.t, "product_photo")}</section>`;
     }
     prints() { return Object.entries(this.print).filter(([k]) => k !== this.sku).map(([, v]) => v); }

@@ -2,7 +2,7 @@
  *  and LynkOmni's own scan before anything is sent (ts/src/picturefile.ts), and shown to customers only after the cloud checked it again
  *  (services/images.py). Nothing here waits for a picture: an item without one looks as it always did. Words: web/shell (prefix bd_). */
 import { markedPictureHtml, pictureProblemsHtml, pictureRulesHtml } from "./brandview.js";
-import { pictureHtml } from "./placeholder.js";
+import { pictureHtml, uploadHtml } from "./placeholder.js";
 import { pfFix, pfRead } from "./picturefile.js";
 import type { PfRead } from "./picturefile.js";
 
@@ -23,7 +23,7 @@ export class TillPics {
   tile(sku: string, customer = false): string { const p = this.kept[sku]; return p && (p.checked || !customer) ? `<span class="tp-pic" aria-hidden="true">${pictureHtml(p.src, "", "1 / 1")}</span>` : ""; }
   html(sku: string, name: string): string {
     const p = this.kept[sku], L = this.sku === sku ? this.last : null;
-    return `<section class="tp-picbox" aria-label="${twEsc(name)}">${p ? `<span class="tp-pic tp-big">${pictureHtml(p.src, name, "1 / 1")}</span>${p.checked ? "" : `<p class="tp-note" role="status">${twEsc(this.t("bd_me_wait"))}</p>`}` : ""}${L?.problems.length ? `${markedPictureHtml(this.t, L.src, L.problems)}${pictureProblemsHtml(this.t, L.problems, "tp:pic", "tpPic")}` : ""}
+    return `<section class="tp-picbox" aria-label="${twEsc(name)}">${p ? `<span class="tp-pic tp-big">${pictureHtml(p.src, name, "1 / 1")}</span>${p.checked ? "" : `${uploadHtml(name, this.h.online() ? 100 : 0, this.h.online() ? "sent" : "queued", (k) => this.t(k))}<p class="tp-note" role="status">${twEsc(this.t("bd_me_wait"))}</p>`}` : ""}${L?.problems.length ? `${markedPictureHtml(this.t, L.src, L.problems)}${pictureProblemsHtml(this.t, L.problems, "tp:pic", "tpPic")}` : ""}
       <div class="tp-row"><input class="tp-file" id="tpPic" type="file" accept="image/png,image/jpeg,image/webp" data-tpfile="${twEsc(sku)}"><label class="tp-chip" for="tpPic">${twEsc(this.t(p ? "bd_change" : "bd_add"))}</label>${p ? this.btn(`pic:drop:${sku}`, this.t("bd_remove")) : ""}</div>${p ? "" : pictureRulesHtml(this.t, "product_photo")}</section>`;
   }
   /** Prints of the other pictures, so the same picture is not put on two items by mistake. */
