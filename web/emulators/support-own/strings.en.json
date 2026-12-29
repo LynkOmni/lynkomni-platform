@@ -690,5 +690,13 @@
  "qy_add_code": "The code to paste",
  "pt_pkind_news": "News",
  "wf_col_checklist": "Checklist",
- "cc_col_status": "Status"
+ "cc_col_status": "Status",
+ "ohn_used": "Used: {n}",
+ "ohn_starts": "Ready forms for tickets",
+ "ohn_start": "Start from a ready form",
+ "ohn_idle": "Off shift by itself",
+ "ohn_idle_rule": "When nobody touches the desk for this long, the helper goes off shift. Nothing of it is kept.",
+ "ohn_send": "Send a form",
+ "ohn_form_rule": "The customer fills it in on this ticket.",
+ "ohn_wait": "Waiting for the customer's answers"
 }

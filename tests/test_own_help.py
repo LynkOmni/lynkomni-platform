@@ -136,7 +136,22 @@ class OwnHelpTest(unittest.TestCase):
         t = self.ask()["id"]; mine = lambda: [x for x in self.p.notifier.lines.values() if x["kind"] == "own_help_given"]; self.assertEqual([x["person"] for x in mine()], ["ama"]); self.k.tick("kivu", MON + 60); self.assertEqual(len(mine()), 1); self.assertNotIn("delivery", json.dumps(mine(), default=str).lower())
 
     def test_all_the_business_s_data_in_one_file(self):
-        self.ask(); x = self.k.take_data("kivu", "ama", MON); self.assertEqual(len(x["tickets"]), 1); self.assertEqual(sorted(x), sorted(["made", "hours", "teams", "people", "kinds", "ready", "articles", "rules", "guides", "tickets", "reports", "times", "views", "partners", "labels", "fields", "sections", "look", "breaks", "whys", "marks", "old_tickets"])); json.dumps(x)
+        self.ask(); x = self.k.take_data("kivu", "ama", MON); self.assertEqual(len(x["tickets"]), 1); self.assertEqual(sorted(x), sorted(["made", "hours", "teams", "people", "kinds", "ready", "articles", "rules", "guides", "tickets", "reports", "times", "views", "partners", "labels", "fields", "sections", "look", "breaks", "whys", "marks", "starts", "old_tickets"])); json.dumps(x)
+
+    def test_a_small_form_inside_a_ticket_ready_forms_earlier_rules_and_going_off_shift_by_itself(self):
+        """The form asks two things; the second only after 'Broken'. Its answers come as the customer's own message, and no event carries a word of it."""
+        self.p.billing.set_plan("kivu", "lynksupport", "pro");
+        t = self.ask()["id"]; T = lambda: next(x for x in self.k.of("kivu").tickets if x["id"] == t)
+        form = {"name": "Your order", "asks": [{"id": "a", "ask": "What happened?", "kind": "choice", "choices": ["Late", "Broken"], "must": True}, {"id": "b", "ask": "Which item?", "kind": "text", "choices": [], "must": True, "after": {"id": "a", "is": "Broken"}}]}
+        self.assertEqual(self.k.send_form("kivu", "ama", t, form, len(T()["messages"]), MON)["ok"], True); self.assertEqual(self.k.send_form("kivu", "ama", t, form, len(T()["messages"]), MON)["why"], "step")
+        yes = {"yes": "Yes", "no": "No"}; self.assertEqual(self.k.answer_form("kivu", "grace", t, {"a": "Late"}, yes, MON)["why"], "not_found")
+        self.assertEqual(self.k.answer_form("kivu", "jean", t, {"a": "Broken"}, yes, MON), {"ok": False, "why": "empty", "by": "b"}); self.assertTrue(self.k.answer_form("kivu", "jean", t, {"a": "Late", "b": "hidden"}, yes, MON)["ok"])
+        self.assertEqual(T()["messages"][-1]["text"], "What happened?: Late"); self.assertEqual(self.k.answer_form("kivu", "jean", t, {"a": "Late"}, yes, MON)["why"], "step")
+        for word in ("What happened", "Your order", "Broken"): self.assertNotIn(word, self.log())
+        s = self.do("ama", "set_start", "", {"name": "Lost parcel", "text": "My parcel is lost", "kind": "", "urgent": True})["id"]; self.do("ama", "remove_start", s)
+        r = self.do("ama", "add_rule", {"when": "opened", "words": ["late"], "then": "urgent", "value": ""})["id"]; self.do("ama", "set_rule", r, {"when": "opened", "words": ["lost"], "then": "urgent", "value": ""}); self.do("ama", "rule_back", r, 0)
+        rule = next(x for x in self.k.of("kivu").rules if x["id"] == r); self.assertEqual((rule["words"], len(rule["was"])), (["late"], 2))
+        self.assertFalse(self.k.gone_quiet("kivu", "ama", MON)["ok"]); self.do("ama", "set_idle", 15); self.do("ama", "set_idle", 7, ok=False); self.assertTrue(self.k.gone_quiet("kivu", "ama", MON)["ok"]); self.assertFalse(self.k.of("kivu").person("ama")["online"])
 
     def test_a_change_is_tried_on_past_tickets_goes_live_and_comes_back_and_nothing_of_it_reaches_a_customer_or_the_log(self):
         """Worked by hand: 9 past tickets. The 6 about refunds were passed from Help to Money, which solved them; the 3 others stayed with Help. Now 3 of 9

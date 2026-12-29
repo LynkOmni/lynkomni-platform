@@ -123,6 +123,11 @@ export function olWelcome(look: SpLook, m: OlMore, lang: string, now: OlNow): st
 export const olWord = (m: OlMore, k: OlMoment, lang: string): string => olSay(m.words[k], lang);
 /** The questions to ask now, given what was answered: one that depends on another answer waits for it. */
 export const olAsk = (m: OlMore, said: Readonly<Record<string, string>>): OlQuestion[] => m.questions.filter((q) => { if (q.form && said["_form"] !== q.form) return false; if (!q.after) return true; const b = m.questions.find((x) => x.id === q.after!.id); return !!b && olAsk({ ...m, questions: m.questions.slice(0, m.questions.indexOf(q)) }, said).includes(b) && said[b.id] === q.after.is; });
+/** The questions of the page as small forms a helper can send in a ticket, in one language: each form with the questions every form asks, or all of them under one name. */
+export function olForms(m: OlMore, lang: string, all: string): { id: string; name: string; asks: { id: string; ask: string; kind: OlKind; choices: string[]; must: boolean; after?: { id: string; is: string } }[] }[] {
+  const rows = (id: string): ReturnType<typeof olForms>[number]["asks"] => m.questions.filter((q) => !q.form || q.form === id).map((q) => ({ id: q.id, ask: olSay(q.ask, lang), kind: q.kind, choices: [...q.choices], must: q.must, ...(q.after ? { after: { ...q.after } } : {}) })).filter((q) => q.ask);
+  return (m.forms?.length ? m.forms.map((f) => ({ id: f.id, name: olSay(f.name, lang) || all, asks: rows(f.id) })) : [{ id: "_all", name: all, asks: rows("") }]).filter((f) => f.asks.length);
+}
 /** What is still missing or wrong in the answers; an answer to a question that is no longer asked is never kept. */
 export function olAnswers(m: OlMore, said: Readonly<Record<string, string>>): { bad: string[]; kept: Record<string, string> } {
   const bad: string[] = [], kept: Record<string, string> = {}; if (m.forms?.length && !m.forms.some((f) => f.id === said["_form"])) bad.push("_form");

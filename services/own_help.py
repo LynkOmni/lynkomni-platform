@@ -20,7 +20,7 @@ SAYS = {"empty": "write the text first", "plan": "opening tickets from an app co
 minute = lambda t: int(t // 60)
 # The steps that belong to the desk's people; each is one step of the engine, in the same order of arguments.
 STAFF = ("add_hours", "set_hours", "remove_hours", "add_team", "set_team", "remove_team", "set_times", "add_person", "set_person", "set_role", "remove_person", "add_kind", "set_kind", "remove_kind", "add_ready", "set_ready", "remove_ready",
-         "approve_ready", "add_article", "set_article", "approve_article", "put_back", "plan_article", "set_news", "file_article", "set_section", "remove_section", "set_label", "remove_label", "set_break", "remove_break", "take_break", "set_why", "remove_why", "set_mark", "remove_mark", "mark", "read_named", "hide", "label", "set_field", "remove_field", "fill", "set_most", "remove_article", "show_article", "add_rule", "set_rule", "remove_rule", "switch_rule", "set_report", "remove_report", "use_advice", "hush", "set_own_role", "remove_own_role", "set_sign_in", "remove_sign_in", "set_strict", "ask_data", "agree", "look", "try_start", "try_step", "try_stop", "go_live", "take_back", "take", "note", "wait_for", "solve", "pass_on", "ask", "answer_ask", "tie", "untie", "set_urgent", "change", "set_aside", "merge", "many", "set_macro", "answer_all", "set_time", "remove_time", "set_view", "remove_view", "ask_expert", "ask_yes", "say_yes", "drop_ask", "add_partner", "remove_partner", "away", "give_word", "split", "keep_from", "set_guide", "switch_guide", "remove_guide")
+         "approve_ready", "add_article", "set_article", "approve_article", "put_back", "plan_article", "set_news", "file_article", "set_section", "remove_section", "set_label", "remove_label", "set_break", "remove_break", "take_break", "set_why", "remove_why", "set_mark", "remove_mark", "mark", "set_start", "remove_start", "set_idle", "rule_back", "drop_form", "read_named", "hide", "label", "set_field", "remove_field", "fill", "set_most", "remove_article", "show_article", "add_rule", "set_rule", "remove_rule", "switch_rule", "set_report", "remove_report", "use_advice", "hush", "set_own_role", "remove_own_role", "set_sign_in", "remove_sign_in", "set_strict", "ask_data", "agree", "look", "try_start", "try_step", "try_stop", "go_live", "take_back", "take", "note", "wait_for", "solve", "pass_on", "ask", "answer_ask", "tie", "untie", "set_urgent", "change", "set_aside", "merge", "many", "set_macro", "answer_all", "set_time", "remove_time", "set_view", "remove_view", "ask_expert", "ask_yes", "say_yes", "drop_ask", "add_partner", "remove_partner", "away", "give_word", "split", "keep_from", "set_guide", "switch_guide", "remove_guide")
 MOVES = ("change", "many", "remove_person", "set_person", "set_role", "set_own_role", "pass_on", "remove_kind", "go_live", "take_back", "away", "keep_from", "set_guide", "switch_guide", "remove_guide")         # after these a waiting ticket may have somebody new
 
 
@@ -156,7 +156,7 @@ class OwnHelpDesks:
         bad = way(s.tier(business), way_, s.signed)
         if bad: return no(bad)
         if addr: who = s.mail.keep(business, addr)
-        r = d.open_for(by, {"customer": who, "name": x.get("name") or "", "way": way_, "text": x.get("text") or "", "lang": x.get("lang") or d.person(by)["langs"][0], "brand": x.get("brand"), "kind": x.get("kind")}, minute(now))
+        r = d.open_for(by, {"customer": who, "name": x.get("name") or "", "way": way_, "text": x.get("text") or "", "lang": x.get("lang") or d.person(by)["langs"][0], "brand": x.get("brand"), "kind": x.get("kind"), "start": x.get("start")}, minute(now))
         if r["ok"]:
             t = d.find(r["id"])
             if addr or who.startswith("mail-"): s.mail._mark(t, True)
@@ -305,6 +305,20 @@ class OwnHelpDesks:
     def write(s, business, customer, ticket, text, origin=None, now=None):
         d, at = s._desk(business), minute(time.time() if now is None else now); had = origin in d.seen; r = d.write(customer, ticket, text, at, origin)
         if r["ok"] and not had: s._assign(business, d, at, now); s._keep(business, "customer_wrote", s._number(d, r["id"]), now)
+        return r
+    # ---- a small form inside a ticket
+    def send_form(s, business, by, ticket, form, read, now=None):
+        s._inside(business, by, now); d = s._desk(business); r = d.send_form(by, ticket, form, minute(time.time() if now is None else now), read)
+        if r["ok"]: s._keep(business, "answered", s._number(d, ticket), now); s._tell(business, d.find(ticket), "answered", now)
+        return r
+    def answer_form(s, business, customer, ticket, said, words, now=None):
+        d, at = s._desk(business), minute(time.time() if now is None else now); r = d.answer_form(customer, ticket, said, words, at)
+        if r["ok"]: s._assign(business, d, at, now); s._keep(business, "customer_wrote", s._number(d, r["id"]), now)
+        return r
+    def gone_quiet(s, business, person, now=None):
+        """The person's own device saw no touch for the business's time."""
+        s._inside(business, person, now); d, at = s._desk(business), minute(time.time() if now is None else now); r = d.gone_quiet(person, at)
+        if r["ok"]: s._assign(business, d, at, now); s._keep(business, "off_shift", "", now)
         return r
     # ---- a time the customer chooses instead of waiting (SUPPORT 14.5)
     def _busy(s, business, now):

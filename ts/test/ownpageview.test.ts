@@ -3,7 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { CHAT } from "../src/chat.generated.js";
 import { OwnHelpDesk, ohStrict } from "../src/ownhelp.js";
-import { OwnLooks, newOlMore } from "../src/ownlook.js";
+import { OwnLooks, newOlMore, olForms } from "../src/ownlook.js";
 import { newOwpState, owpMayHtml, ownPageAct, ownPageHtml, ownPageInput, ownPageSay } from "../src/ownpageview.js";
 import type { OwpLook, OwpState } from "../src/ownpageview.js";
 import type { ChatRegister } from "../src/chat.js";
@@ -81,4 +81,10 @@ test("two languages on one ticket: each reads in their own with the original one
   assert.ok(D.say("ama", T.id, "On vient le 14", AT, 1, undefined, "fr").ok); assert.equal(T.messages.at(-1)!.lang, "fr"); assert.ok(D.say("ama", T.id, "See you", AT, 2, undefined, "en-GB").ok); assert.equal(T.messages.at(-1)!.lang, undefined); ownPageAct(L, st, `owp:open:${T.id}`);
   let h = page(st); assert.ok(h.includes("We come on the 14th")); assert.ok(h.includes("translated_from French")); assert.equal(h.includes("On vient"), false); ownPageAct(L, st, `owp:turn:${T.id}-1`); h = page(st); assert.ok(h.includes("On vient le 14")); assert.ok(h.includes("cw_translation"));
   assert.ok(D.say("ama", T.id, "Appelez 555", AT, 3, undefined, "fr").ok); h = page(st); assert.ok(h.includes("Appelez 555")); assert.ok(h.includes("could_not_translate"));
+});
+test("a form the helper sent: the customer fills it in on the ticket, what is missing is said at its box, and the answers are the customer's own message", () => {
+  const st = start(), press = (a: string): boolean => ownPageAct(L, st, a); ownPageInput(st, "owp:q:q1", "Other"); ownPageInput(st, "owp:text", "Late"); press("owp:send"); const T = st.D.find(st.open)!, more = st.looks.now.get("main")!.more, f = olForms(more, "en", "Question")[0]!;
+  assert.deepEqual([f.name, f.asks.length, olForms(newOlMore(), "en", "Question").length], ["Question", 2, 0]); assert.equal(page(st).includes("owp:fill"), false); assert.ok(st.D.sendForm("ama", T.id, f, AT + 1, 9).ok);
+  assert.ok(page(st).includes("owp_aq1")); assert.equal(page(st).includes("owp_aq2"), false); press("owp:fill"); assert.equal(st.badFill, "q1"); assert.ok(page(st).includes("sud_pick"));
+  assert.equal(ownPageInput(st, "owp:a:q1", "Order"), "chosen"); assert.ok(page(st).includes("owp_aq2")); ownPageInput(st, "owp:a:q2", "2101"); press("owp:fill"); assert.equal(T.messages.at(-1)!.text, "What is it?: Order\nOrder number?: 2101"); assert.equal(T.messages.at(-1)!.from, "customer"); assert.equal(page(st).includes("owp:fill"), false); assert.deepEqual(st.fill, {});
 });
