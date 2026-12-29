@@ -105,7 +105,10 @@ export class LivePayments {
     const p = this.pays.get(id)!; if (![...MP_LEADS, "cashier"].includes(role)) return { why: "role" }; if (!(MPAY.refunds.reasons as readonly string[]).includes(reason)) return { why: "reason" }; if (!["confirmed", "held"].includes(p.state) || !mpWhole(amount) || !amount || amount > mpLeft(p)) return { why: "above_left" };
     const wait = this.limits.second !== null && amount >= this.limits.second, j = this.id("B"); this.backs.set(j, { id: j, payment: id, amount, currency: p.currency, reason, by, state: wait ? "waiting" : "asked", late: false, at: now, provider: p.provider }); p.waitingBack += amount; if (p.way === "cash" && !wait) this.backAnswer(j, true); return { id: j };
   }
-  approveBack(j: string, by: string, role: string): string | null { const b = this.backs.get(j)!; if (!MP_LEADS.includes(role)) return "role"; if (b.state !== "waiting") return "not_waiting"; if (by === b.by) return "same_person"; b.approved = by; b.state = "asked"; if (this.pays.get(b.payment)!.way === "cash") this.backAnswer(j, true); return null; }
+  /** Why this person may not approve it now; asked before the step-up card is shown, so nobody proves who they are for nothing. */
+  backNo(j: string, by: string, role: string): string | null { const b = this.backs.get(j)!; return !MP_LEADS.includes(role) ? "role" : b.state !== "waiting" ? "not_waiting" : by === b.by ? "same_person" : null; }
+  /** Called only after the shared step-up card (large_payment) passed. */
+  approveBack(j: string, by: string, role: string): string | null { const no = this.backNo(j, by, role), b = this.backs.get(j)!; if (no) return no; b.approved = by; b.state = "asked"; if (this.pays.get(b.payment)!.way === "cash") this.backAnswer(j, true); return null; }
   backAnswer(j: string, ok: boolean): MpBack["state"] { const b = this.backs.get(j)!; if (b.state !== "asked") return b.state; const p = this.pays.get(b.payment)!; b.state = ok ? "confirmed" : "failed"; if (!b.late) { p.waitingBack -= b.amount; if (ok) p.givenBack += b.amount; } return b.state; }
 
   dispute(id: string, outside: string, amount: number, reason: string, due: number, now: number): string {
@@ -123,7 +126,9 @@ export class LivePayments {
   payoutCheck(paid: number, ls: readonly MpLine[]): { expected: number; paid: number; difference: number } { const expected = mpExpected(ls); return { expected, paid, difference: paid - expected }; }
 
   prepareList(by: string, ls: readonly MpTo[], currency: string): string { const id = this.id("L"); this.lists.set(id, { id, by, currency, problems: mpListProblems(ls, currency), state: "draft", lines: ls.map((x, i) => ({ n: i + 1, to: x.to ?? "", name: x.name ?? "", amount: x.amount ?? 0, state: "ready", turn: 0 })) }); return id; }
-  approveList(id: string, by: string, role: string): string | null { const x = this.lists.get(id)!; if (!MP_LEADS.includes(role)) return "role"; if (x.problems.length) return "problems"; if (x.state !== "draft") return "sent"; if (by === x.by) return "same_person"; x.state = "sent"; x.approved = by; this.send(x); return null; }
+  listNo(id: string, by: string, role: string): string | null { const x = this.lists.get(id)!; return !MP_LEADS.includes(role) ? "role" : x.problems.length ? "problems" : x.state !== "draft" ? "sent" : by === x.by ? "same_person" : null; }
+  /** Called only after the shared step-up card (large_payment) passed. */
+  approveList(id: string, by: string, role: string): string | null { const no = this.listNo(id, by, role), x = this.lists.get(id)!; if (no) return no; x.state = "sent"; x.approved = by; this.send(x); return null; }
   private send(x: MpList): number { let n = 0; for (const l of x.lines) if (l.state === "ready") { l.state = "asked"; n += 1; } return n; }
   lineAnswer(id: string, n: number, ok: boolean): string { const l = this.lists.get(id)!.lines[n - 1]!; if (l.state === "asked") l.state = ok ? "confirmed" : "failed"; return l.state; }
   sendFailedAgain(id: string, role: string): number | null { const x = this.lists.get(id)!; if (!MP_LEADS.includes(role)) return null; for (const l of x.lines) if (l.state === "failed") { l.state = "ready"; l.turn += 1; } return this.send(x); }

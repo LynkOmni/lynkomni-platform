@@ -296,15 +296,6 @@ td > :not(br) + .acl-acts { margin-block-start: 8px; }
 .xd-wall { max-inline-size: 560px; padding: 14px 16px; border: 1px solid var(--border-strong); border-radius: var(--radius-card); background: var(--bg-surface); } .xd-wall .sub { color: var(--text-secondary); font-size: 13px; margin: 0; }
 .of-table:not(.of-stack) td:last-child:not(.dg-act):has(> button) { min-inline-size: 164px; }   /* a button beside a name never breaks inside a word */
 
-/* How people find you (ts/src/foundview.ts): groups as bars, the days as columns. */
-.hf-total { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 0; } .hf-total strong { font: 700 34px/1.1 var(--font-heading); font-variant-numeric: tabular-nums; }
-.hf-cols { columns: 300px 2; column-gap: 12px; } .hf-cols > section { break-inside: avoid; margin-block-end: 12px; }
-.hf-list, .hf-tips { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
-.hf-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; align-items: baseline; } .hf-k { overflow-wrap: anywhere; } .hf-list .of-bar { grid-column: 1 / -1; block-size: 8px; }
-.hf-tips li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 10px; overflow-wrap: anywhere; } .hf-tips svg { inline-size: 18px; block-size: 18px; margin-block-start: 2px; color: var(--brand-ink); }
-.hf-days { display: flex; align-items: flex-end; gap: 2px; block-size: 120px; border-block-end: 1px solid var(--border-strong); } .hf-day { flex: 1 1 0; min-inline-size: 0; block-size: 100%; display: flex; align-items: flex-end; }
-.hf-day i { inline-size: 100%; background: var(--brand-primary); border-start-start-radius: 2px; border-start-end-radius: 2px; } .hf-day i[data-few] { background: transparent; border: 1px dashed var(--border-strong); }
-.hf-ends { display: flex; justify-content: space-between; margin: 0; color: var(--text-secondary); font-size: 13px; }
 .sy-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-block: 12px; } .sy-cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; } .sy-wd { text-align: center; font-size: 12px; color: var(--text-secondary); overflow: hidden; } .sy-day { display: grid; justify-items: center; align-content: center; gap: 2px; min-block-size: 52px; border: 1px solid var(--border-subtle); border-radius: var(--radius-small); font-size: 12px; font-variant-numeric: tabular-nums; } .sy-day strong { font-size: 14px; } .sy-past { opacity: 0.6; border-style: dashed; } .sy-some { background: var(--brand-subtle); } .sy-none { background: var(--bg-subtle); border-style: dashed; }
 
 /* a supplier's questions (ts/src/fairpage.ts): every row takes the whole width, so its boxes line up */
@@ -325,10 +316,6 @@ td > :not(br) + .acl-acts { margin-block-start: 8px; }
 .sch-slip .qr-bg { fill: var(--device-paper); }
 .sch-day { white-space: nowrap; }
 .sch-card { display: grid; gap: 6px; max-inline-size: 320px; padding: 16px; margin-block: 8px; border: 1px solid var(--brand-ink); border-radius: var(--radius-card); background: var(--brand-subtle); color: var(--text-primary); overflow-wrap: anywhere; }
-/* LynkMPay: the pieces of proof of a dispute, one per line with its own step beside it */
-.mq-proof { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 4px; }
-.mq-proof li { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-block-size: 44px; border-block-end: 1px solid var(--border-subtle); }
-.mq-proof li > span:first-child { display: flex; align-items: center; gap: 8px; min-inline-size: 0; overflow-wrap: anywhere; } .mq-proof .note { margin: 0; }
 .mk-ok, .mk-no { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; } .mk-ok .ic, .mk-no .ic { flex: none; inline-size: 20px; block-size: 20px; } .mk-ok { color: var(--status-success-text); } .mk-no { color: var(--status-danger-text); }
 .mk-checks li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; }
 /* Where a card works (ts/src/cardview.ts). */

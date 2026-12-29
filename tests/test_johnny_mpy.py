@@ -2,6 +2,7 @@
 its own. Johnny works at Microsoft; shops, customers, providers and figures are invented samples in cents. Every expected figure is worked by
 hand beside it (TST-001)."""
 import json, os, unittest, uuid
+from unittest import mock
 from datetime import datetime, timezone
 
 from core import mpay as M
@@ -14,7 +15,7 @@ class Mpy(unittest.TestCase):
     def setUp(self):
         os.environ["LYNK_MODE"] = "sandbox"; self.addCleanup(lambda: os.environ.pop("LYNK_MODE", None))
         from services.platform import Platform
-        self.p = Platform(); self.x = self.p.mpay; self.m = self.shop()
+        self.p = Platform(); up = mock.patch.object(self.p.account.ways, "step_up_valid", lambda tok, act, now=None, person=None: (tok, act, person) == ("ok", "large_payment", "olga")); up.start(); self.addCleanup(up.stop); self.x = self.p.mpay; self.m = self.shop()
         self.x.connect(self.m, "owner", "alpha", ["card"], ["USD", "EUR"], {"bp": 290, "fixed": 30}, hold_days=7, over_bp=1500, can_raise=True, most_charges=3, dispute_fee=1500)
         self.x.connect(self.m, "owner", "beta", ["card", "momo"], ["USD"], {"bp": 250, "fixed": 25}, dispute_fee=1000)
     def shop(self): m = str(uuid.uuid4()); self.p.business.create(m, "Contoso Cloud", "shop", "XX", "USD", now=T0); return m
@@ -22,6 +23,13 @@ class Mpy(unittest.TestCase):
     def yes(self, i, t=T0, ref=None): return self.x.answer(i, "confirmed", now=t, outside_ref=ref or f"out-{i}")
     def paid(self, ref="s-1", amount=10_000, t=T0, **k): i = self.pay(ref, amount, t=t, **k); self.yes(i, t); return i
     def st(self, i): return self.x.pays[i]["state"]
+
+    def test_money_that_leaves_waits_for_the_step_up_card(self):
+        """A list to pay and a refund that needs a second person go to the provider only after that person proved again who they are; nothing moves before (107.6)."""
+        i = self.x.prepare_list(self.m, "ben", [{"to": "111222333", "amount": 500}], "USD"); self.assertEqual(self.x.lists[i]["problems"], [])
+        for token in (None, "old"):
+            with self.assertRaisesRegex(PermissionError, "step_up"): self.x.approve_list(i, "olga", "owner", stepup_token=token)
+        self.assertEqual((self.x.lists[i]["state"], self.x.lists[i]["lines"][0]["state"]), ("draft", "ready")); self.assertEqual(len(self.x.approve_list(i, "olga", "owner", stepup_token="ok")), 1)
 
     def test_mpy_01_the_cheapest_of_two_equal_providers(self):
         """100.00 by card. alpha costs 2.90 + 0.30 = 3.20, beta 2.50 + 0.25 = 2.75: beta is asked first. EUR is taken by alpha alone. 0.99 at 290 bp is 2.871 cents, 3 rounded, + 30 = 33."""
@@ -89,13 +97,13 @@ class Mpy(unittest.TestCase):
         self.x.set_limits(self.m, "owner", second_person_from=20_000); i = self.paid(amount=40_000); j = self.x.give_back(i, 20_000, "not_delivered", "ben", "manager", now=T0); self.assertEqual(self.x.backs[j]["state"], "waiting"); self.assertEqual(M.give_back_left(self.x.pays[i]), 20_000)
         for who, role in (("ben", "manager"), ("eve", "cashier")):
             with self.assertRaises(PermissionError): self.x.approve_back(j, who, role)
-        self.x.approve_back(j, "olga", "owner"); self.assertEqual(self.x.back_answer(j, True), "confirmed"); k = self.x.give_back(i, 19_999, "wrong_amount", "ben", "cashier"); self.assertEqual((self.x.backs[k]["state"], M.give_back_left(self.x.pays[i])), ("asked", 1))
+        self.x.approve_back(j, "olga", "owner", stepup_token="ok"); self.assertEqual(self.x.back_answer(j, True), "confirmed"); k = self.x.give_back(i, 19_999, "wrong_amount", "ben", "cashier"); self.assertEqual((self.x.backs[k]["state"], M.give_back_left(self.x.pays[i])), ("asked", 1))
 
     def test_mpy_12_disputed_while_a_refund_waits(self):
         """She asked for her 400.00 back and also told her bank. The refund still waiting stops, so she is never paid twice. The dispute is lost: 400.00 went back once."""
         self.x.set_limits(self.m, "owner", second_person_from=20_000); i = self.paid(amount=40_000); j = self.x.give_back(i, 40_000, "not_delivered", "ben", "manager"); d = self.x.dispute(i, "cb-9", 40_000, "not_received", T0 + 10 * DAY, now=T0 + DAY); self.assertEqual(self.x.dispute(i, "cb-9", 40_000, "not_received", T0), d)
         self.assertEqual(self.x.backs[j]["state"], "failed")
-        with self.assertRaises(ValueError): self.x.approve_back(j, "olga", "owner")
+        with self.assertRaises(ValueError): self.x.approve_back(j, "olga", "owner", stepup_token="ok")
         with self.assertRaises(ValueError): self.x.give_back(i, 1, "damaged", "ben", "cashier")
         self.assertEqual(self.x.dispute_answer(d, False), "lost"); p = self.x.pays[i]; self.assertEqual((p["given_back"], p["disputed"], M.give_back_left(p)), (40_000, 0, 0)); self.assertEqual(self.x.dispute_answer(d, True), "lost")
 
@@ -140,16 +148,16 @@ class Mpy(unittest.TestCase):
     def test_mpy_18_wages_for_four_hundred_people(self):
         """400 lines of 250.00 = 100,000.00. Line 7 has no number, line 9 is the same person and amount as line 8. Mended, then approved by someone who did not prepare it. 398 go through (99,500.00), line 3 fails, line 5 has no answer yet: only line 3 is sent again, with a new key. A late no for a paid line changes nothing."""
         lines = [{"to": f"v{n}", "amount": 25_000} for n in range(1, 401)]; lines[6]["to"] = ""; lines[8]["to"] = "v8"; i = self.x.prepare_list(self.m, "ben", lines, "USD"); self.assertEqual(self.x.lists[i]["problems"], [(7, "to"), (9, "same_as_line", 8)])
-        with self.assertRaises(ValueError): self.x.approve_list(i, "olga", "owner")
+        with self.assertRaises(ValueError): self.x.approve_list(i, "olga", "owner", stepup_token="ok")
         lines[6]["to"] = "v7"; lines[8]["to"] = "v9"; i = self.x.prepare_list(self.m, "ben", lines, "USD")
         for who, role in (("ben", "manager"), ("eve", "cashier")):
             with self.assertRaises(PermissionError): self.x.approve_list(i, who, role)
-        out = self.x.approve_list(i, "olga", "owner"); self.assertEqual((len(out), sum(y["amount"] for y in out), len({y["key"] for y in out})), (400, 10_000_000, 400))
+        out = self.x.approve_list(i, "olga", "owner", stepup_token="ok"); self.assertEqual((len(out), sum(y["amount"] for y in out), len({y["key"] for y in out})), (400, 10_000_000, 400))
         for n in range(1, 401):
             if n != 5: self.x.line_answer(i, n, n != 3)
         self.assertEqual({k: v for k, v in self.x.list_sums(i).items() if v}, {"asked": 25_000, "confirmed": 9_950_000, "failed": 25_000}); self.assertEqual(self.x.line_answer(i, 8, False), "confirmed")
         again = self.x.send_failed_again(i, "owner"); self.assertEqual([y["line"] for y in again], [3]); self.assertNotIn(again[0]["key"], {y["key"] for y in out})
-        with self.assertRaises(ValueError): self.x.approve_list(i, "olga", "owner")
+        with self.assertRaises(ValueError): self.x.approve_list(i, "olga", "owner", stepup_token="ok")
 
     def test_mpy_19_an_extra_charge_only_where_the_law_says_yes(self):
         """200.00 by card with alpha costs 5.80 + 0.30 = 6.10. No confirmed rule: nothing. Cap 200 bp: 4.00. No cap: 6.10, never more. Not allowed: nothing. Cash: nothing."""

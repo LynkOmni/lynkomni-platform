@@ -1806,7 +1806,7 @@ function officeHub(id: string, svc: OfficeService): string {
   const cur = ofCurrent(svc);
   const menu = `<div class="pk-chips of-pages" role="group" aria-label="${esc(t("it_" + id))}">${ofPages(svc).map((p) => `<button class="pk-chip" data-act="page:${esc(p.id)}" aria-pressed="${p.id === cur}">${esc(t(`of_page_${p.id}`))}</button>`).join("")}</div>`;
   if (!lateReady()) { whenLate(() => draw()); return `${menu}<div class="of-phone">${skeletonHtml("list", t("loading"))}</div>`; }   // the later part is still arriving
-  if (svc === "lynkexchange" && OV.xd.pending && WY.step?.action === "exchange_money") return `<div class="xd-step">${stepUpHtml(wyLook(), wySync())}</div>`;   // paying abroad asks for the shared card first
+  if (OV.stepAsk && WY.step?.action === OV.stepAsk) return `<div class="xd-step">${stepUpHtml(wyLook(), wySync())}</div>`;   // money that leaves (paying abroad, many people, a large refund) asks for the shared card first
   return `${menu}<div class="of-phone">${OV.draw(svc, cur)}</div>`;
 }
 // ---- LynkHR, LynkProj and LynkFiles in the Business app (build section 4B step 4): the same pages as the browser, drawn by ts/src/workview.ts ----
@@ -2129,8 +2129,8 @@ function wyAct(a: string): void {
   if (r.go === "sfdelete" && lateReady()) pbDesk().deleted();   // the step-up card passed for storefront_delete
   if (r.go === "workapps") { const me = S.staff.find((x) => x.role === "owner"), x = WA.proved(t, me?.name ?? "", new Intl.DateTimeFormat(locale(), { dateStyle: "medium" }).format(Date.now())); if (x) emit(x.event, { app: x.app, by: me?.id ?? "" }, "server"); }
   if (!WY.step) WA.wait = null;
-  if (r.go === "exchange" && online() && lateReady()) { WY.step = null; OV.xd.passed(); }   // LynkExchange for the business: what waited for the card goes on
-  if (!WY.step && lateReady()) OV.xd.pending = null;
+  if (r.go === "exchange" && online() && lateReady()) { WY.step = null; OV.stepPassed(); }   // money that leaves (LynkExchange, LynkMPay): what waited for the card goes on
+  if (!WY.step && lateReady()) OV.stepDrop();
   if (r.go === "pmrole") pmRoleDone();   // the step-up card passed for staff_role_change
   // account events are written by the cloud only (identity/events.v1.json), so the log shows them as the cloud's
   if (r.event === "SessionStarted" || r.event === "AccountCreated") { emit(r.event, { site: "merchant" }, "server"); S.screen = "choose"; }
@@ -2391,7 +2391,7 @@ function act(a: string): void {
   if (k === "page" && S.view === "hub" && OF_HUB[S.hub]) { OFP = v; if (lateReady()) OV.reset(); draw(); hubPageInView(); return; }   // an office page inside its hub
   if (k === "rn" && lateReady() && OV.act(a)) { draw(); return; }
   if (k === "mesh" && MESH_NEAR?.act(a.slice(5), t)) { draw(); return; }
-  if (k === "of" && lateReady() && OV.act(a)) { if (OV.xd.pending) stepUpOpen(WY, "exchange_money", "go:exchange"); if (a.startsWith("of:go:")) { OFP = a.slice(6); OV.reset(); } const j = OV.takeJump(); if (j) OFP = j; draw(); return; }
+  if (k === "of" && lateReady() && OV.act(a)) { if (OV.stepAsk) stepUpOpen(WY, OV.stepAsk, "go:exchange"); if (a.startsWith("of:go:")) { OFP = a.slice(6); OV.reset(); } const j = OV.takeJump(); if (j) OFP = j; draw(); return; }
   if (namesAct(a, "nmc", "device")) { draw(); return; }   // the owner's choice of how names show on this device
   if (welcomeAct(a, "nmw")) { draw(); return; }           // the first-time welcome card closed: never again on this device
   if (k === "wy") { wyAct(a); return; }

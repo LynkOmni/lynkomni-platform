@@ -123,11 +123,14 @@ class MPay:
         p["waiting_back"] += amount; s._say(p["m"], "refund", j, s.backs[j]["state"], t)
         if p["way"] == "cash" and not wait: s.back_answer(j, True, now=t)             # cash is handed back at the till
         return j
-    def approve_back(s, j, by, role, now=None):
+    def _stepped(s, by, token, now):
+        """Money that leaves is asked of the licensed partner only after the person proved again who they are (107.6; ways-in.v1.json step_up large_payment)."""
+        if not s.p.account.ways.step_up_valid(token, "large_payment", now=now, person=by): raise PermissionError("step_up")
+    def approve_back(s, j, by, role, now=None, stepup_token=None):
         b = s.backs[j]; s._lead(role)
         if b["state"] != "waiting": raise ValueError("not_waiting")
         if by == b["by"]: raise PermissionError("someone else approves")
-        b["approved"], b["state"] = by, "asked"; s._say(b["m"], "refund", j, "asked", _now(now))
+        s._stepped(by, stepup_token, now); b["approved"], b["state"] = by, "asked"; s._say(b["m"], "refund", j, "asked", _now(now))
         if s.pays[b["payment"]]["way"] == "cash": s.back_answer(j, True, now=now)
     def back_answer(s, j, ok, now=None):
         b = s.backs[j]
@@ -179,11 +182,11 @@ class MPay:
     def prepare_list(s, m, by, lines, currency):
         bad = M.list_problems(lines, currency); i = s._id()
         s.lists[i] = {"id": i, "m": m, "by": by, "currency": currency, "problems": bad, "state": "draft", "lines": [{"n": n, "to": x.get("to"), "amount": x.get("amount"), "state": "ready", "turn": 0} for n, x in enumerate(lines, 1)]}; return i
-    def approve_list(s, i, by, role, now=None):
+    def approve_list(s, i, by, role, now=None, stepup_token=None):
         x = s.lists[i]; s._lead(role)
         if x["problems"] or x["state"] != "draft": raise ValueError("problems" if x["problems"] else "sent")
         if by == x["by"]: raise PermissionError("someone else approves")
-        x["state"], x["approved"] = "sent", by; s._say(x["m"], "list", i, "sent", _now(now)); return s._send(x)
+        s._stepped(by, stepup_token, now); x["state"], x["approved"] = "sent", by; s._say(x["m"], "list", i, "sent", _now(now)); return s._send(x)
     def _send(s, x):
         out = []
         for l in x["lines"]:

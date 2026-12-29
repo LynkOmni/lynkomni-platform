@@ -203,7 +203,7 @@ function pmChange(k: string, value: string): void {
   draw();
 }
 /** A payment abroad waits for the shared Confirm it's you card (ts/src/xcdesk.ts). */
-const xdWaits = (): boolean => lateReady() && !!OV.xd.pending && WY.step?.action === "exchange_money";
+const stepWaits = (): boolean => lateReady() && OV.stepAsk !== null && WY.step?.action === OV.stepAsk;
 function wyAct(a: string): void {
   const r = waysAct(WY, a, randomBelow);   // codes come from the crypto source (code scanning rule)
   if (r.go === "pmrole" && OR.pending) { const p = OR.pending; OR.done(); LOG.emit(p.do === "build" ? "role.built" : "role.dropped", { role: p.do === "build" ? p.role.id : p.id, by: pmPeople()[0]!.id }, "server"); }
@@ -216,9 +216,9 @@ function wyAct(a: string): void {
       PM.done = t("pm_role_changed", { name: who.name, role: orWord(p.role) });
     }
   }
-  if (r.go === "exchange" && S.online && lateReady()) { WY.step = null; OV.xd.passed(); }   // LynkExchange for the business: what waited for the card goes on
+  if (r.go === "exchange" && S.online && lateReady()) { WY.step = null; OV.stepPassed(); }   // money that leaves (LynkExchange, LynkMPay): what waited for the card goes on
   if (r.go === "workapps") { const x = WA.proved(t, pmPeople()[0]!.name, C.date(Date.now())); if (x) LOG.emit(x.event, { app: x.app, by: pmPeople()[0]!.id }, "server"); }
-  if (!WY.step) { { { PM.pending = null; OR.pending = null; } if (lateReady()) OV.xd.pending = null; } WA.wait = null; }
+  if (!WY.step) { { { PM.pending = null; OR.pending = null; } if (lateReady()) OV.stepDrop(); } WA.wait = null; }
   draw();
 }
 function staff(): string {
@@ -370,7 +370,7 @@ const WV: WorkView = madeLater<WorkView>((): WorkView => new (late<typeof WorkVi
 const work = (): WorkService | null => (WORK_SERVICES as readonly string[]).includes(S.place) ? (S.place as WorkService) : null;
 const office = (): OfficeService | null => (OFFICE_SERVICES as readonly string[]).includes(S.place) ? (S.place as OfficeService) : null;
 function page(): string { const o = office(), w0 = work(); if ((o || w0) && !lateReady()) { whenLate(() => draw()); return `<div class="of-room">${skeletonHtml("list", t("loading"))}</div>`; }   // the later part is still arriving
-  if (o === "lynkexchange" && xdWaits()) { WY.now = Math.floor(Date.now() / 1000); WY.online = S.online; return `<div class="of-room"><div class="xd-step">${stepUpHtml(wyLook(), WY)}</div></div>`; }
+  if (stepWaits()) { WY.now = Math.floor(Date.now() / 1000); WY.online = S.online; return `<div class="of-room"><div class="xd-step">${stepUpHtml(wyLook(), WY)}</div></div>`; }
   if (o) return `<div class="of-room">${sgRoom(o, OV.draw(o, S.office || OV.pages(o)[0]!.id))}</div>`; const w = work(); if (w) return `<div class="of-room">${sgRoom(w, WV.draw(w, S.office || WV.pages(w)[0]!.id))}</div>`; return S.place ? placePage() : (SHARED_PAGES as readonly string[]).includes(S.page) ? sharedOwner(S.page as SharedPage) : S.page === "plans" ? plansOwner() : ({ today, sales, devices, staff, commissions, automations, sharing, tracking, suggestions: sgPage, adverts: advertsPage, work_apps: waPage, passes: psPage } as Record<string, () => string>)[S.page]!(); }
 
 // ---- the app shell on a computer: the two-level side bar (INTERFACE UPDATE 73.3, ts/src/appshell.ts) ---------------------------
@@ -451,7 +451,7 @@ function act(a: string): void {
   if (a === "launcher") { S.launcher = !S.launcher; draw(); return; }
   if (k === "office") { S.office = v; if (lateReady()) OV.reset(); draw(); return; }
   if (k !== "go" && k === "wk" && lateReady() && WV.act(a)) { sgAfter(a); draw(); return; }
-  if (k !== "go" && k === "of" && lateReady() && OV.act(a)) { if (OV.xd.pending) stepUpOpen(WY, "exchange_money", "go:exchange"); sgAfter(a); if (k === "of" && a.startsWith("of:go:")) { S.office = a.slice(6); OV.reset(); } const j = OV.takeJump(); if (j) S.office = j; draw(); return; }
+  if (k !== "go" && k === "of" && lateReady() && OV.act(a)) { if (OV.stepAsk) stepUpOpen(WY, OV.stepAsk, "go:exchange"); sgAfter(a); if (k === "of" && a.startsWith("of:go:")) { S.office = a.slice(6); OV.reset(); } const j = OV.takeJump(); if (j) S.office = j; draw(); return; }
   if (k === "place") { S.launcher = false; S.office = ""; if (lateReady()) OV.reset(); const page = (Object.keys(PATH) as Page[]).find((p) => appOf(v) === `app.lynkomni.com${PATH[p]}`); if (page) { S.place = ""; S.page = page; } else S.place = v; draw(); return; }
   if (k === "go" && v === "own_apps") { S.place = "lynkops"; S.office = ""; draw(); return; }   // the business's own apps and spaces
   if (k === "go") { S.place = ""; S.page = PAGES.includes(v as Page) ? (v as Page) : "today"; S.why = ""; S.notice = ""; }
@@ -519,10 +519,6 @@ function panel(): void {
       if (S.office === "tl_try") { for (const x of ["BREAD", "BREAD", "BREAD", "WINE"]) { f("sku", x); OV.act("of:tl:add"); } if (g === "tl_pay") { OV.act("of:tl:age:id_seen"); f("way", "card"); f("pay", "5"); OV.act("of:tl:pay"); } }
       if (g === "tl_rules") OV.act("of:tl:seen:MILK"); if (g === "tl_tables") { for (const [i, [n, m]] of [["Amina", "480"], ["Ben", "240"]].entries()) { OV.input(`of:tl:grid:ti:${i}:name`, n!); OV.input(`of:tl:grid:ti:${i}:minutes`, m!); } f("tip", "701"); OV.act("of:tl:tips"); } draw(); return;
     }
-    if (k.startsWith("bx:")) { S.place = "lynkbet"; S.office = k.slice(3); draw(); return; }   // LynkBet's office pages
-    if (k === "eb:es_many") { if (!OV.eb.sampleOn) OV.act("of:eb:sample"); S.place = "lynkessential"; S.office = "es_many"; draw(); return; }   // LynkEssential: a list waiting for approval
-    if (k.startsWith("mq:")) { if (!OV.mq.sampleOn) OV.act("of:mq:sample"); S.place = "lynkacc"; S.office = k.slice(3); if (k === "mq:mq_sending") { OV.input("of:mq:who", "jean"); OV.act("of:mq:prepare"); OV.input("of:mq:who", "marie"); } if (k === "mq:mq_payouts") OV.act("of:mq:compare"); if (k === "mq:mq_payments") OV.act(`of:mq:open:${[...OV.mq.live.pays.values()].find((p) => p.ref === "R-32")!.id}`); draw(); return; }   // LynkMPay: a small hotel with a shop
-    if (k === "rc:iv_failed") { if (!OV.rcv.sampleOn) OV.act("of:rc:sample"); S.place = "lynkinv"; S.office = "iv_failed"; draw(); return; }   // LynkRecover: nine customers, some brought back, some to call
     if (k.startsWith("rw:")) {   // LynkRewards' sample: the programme, a member at the till with a voucher, a full card and a refund, and the members
       if (!OV.rw.sampleOn) OV.act("of:rw:sample"); S.place = "lynkrewards"; S.office = k.slice(3); if (k === "rw:rw_till") { OV.input("of:rw:f:who", "amina"); OV.draw("lynkrewards", "rw_till"); } draw(); return;
     }

@@ -396,6 +396,10 @@ export class OfficeView {
     }
     return out;
   }
+  /** What waits for the shared step-up card before it goes to the licensed partner (107.6): the page shows the card and says what happened. */
+  get stepAsk(): "exchange_money" | "large_payment" | null { return this.xd.pending ? "exchange_money" : this.mq.pending ? "large_payment" : null; }
+  stepPassed(): void { (this.xd.pending ? this.xd : this.mq).passed(); }
+  stepDrop(): void { this.xd.pending = null; this.mq.pending = null; }
   takeJump(): string | null { const w = this.ow.jump; this.ow.jump = ""; if (w) return w; const g = this.glJump; this.glJump = null; const d = this.dp.jump; this.dp.jump = ""; return g ?? this.tl.takeJump() ?? this.kp.takeJump() ?? this.xd.takeJump() ?? (d || null) ?? this.acc.takeJump() ?? this.crm.takeJump() ?? this.pipe.takeJump() ?? this.dr.takeJump() ?? this.inv.takeJump() ?? this.sales.takeJump() ?? this.buy.takeJump() ?? this.sk.takeJump() ?? this.sn.takeJump() ?? this.cu.takeJump() ?? this.gv.takeJump() ?? this.vr.takeJump() ?? this.gp.takeJump() ?? this.mk.takeJump() ?? this.gc.takeJump() ?? this.bf.takeJump() ?? this.cd.takeJump() ?? this.ei.takeJump() ?? this.bn.takeJump() ?? this.wh.takeJump() ?? this.sc.takeJump() ?? this.exp.takeJump() ?? this.com.takeJump() ?? this.rev.takeJump() ?? this.cs.takeJump() ?? this.sd.takeJump() ?? this.fa.takeJump() ?? this.co.takeJump() ?? this.fc.takeJump() ?? this.pt.takeJump() ?? this.bd.takeJump() ?? this.cf.takeJump() ?? this.ts.takeJump(); }
 
   private t = (k: string, v?: Record<string, string | number>): string => this.c.t(k, v);

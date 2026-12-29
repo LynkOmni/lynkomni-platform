@@ -13,7 +13,9 @@ PV = [{"id": "alpha", "ways": ["card"], "currencies": ["USD"], "fee": {"bp": 290
 
 
 class _Quiet:
-    cloud = None
+    """Stands in for the platform: nothing is written, and the step-up card always passed."""
+    cloud = account = ways = None
+    def step_up_valid(s, *a, **k): return True
     def signal(s, *a, **k): pass
 
 
@@ -23,7 +25,7 @@ def _tried(fn):
 
 
 def story(seed, steps):
-    r = random.Random(seed); q = _Quiet(); q.cloud = q; e = MPay(q); e.set_limits("m", "owner", second_person_from=20_000, confirm_from=70_000); t, out, n = T0, [], 0
+    r = random.Random(seed); q = _Quiet(); q.cloud = q.account = q.ways = q; e = MPay(q); e.set_limits("m", "owner", second_person_from=20_000, confirm_from=70_000); t, out, n = T0, [], 0
     for p in PV: k = dict(p); e.connect("m", "owner", k.pop("id"), k.pop("ways"), k.pop("currencies"), k.pop("fee"), **k)
     P, B, D, L = (lambda: list(e.pays)), (lambda: list(e.backs)), (lambda: list(e.disputes)), (lambda: list(e.lists))
     pick = lambda ids: max(0, len(ids) - 1 - int(r.expovariate(.35)))
