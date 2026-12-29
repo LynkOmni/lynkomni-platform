@@ -210,6 +210,14 @@ def vectors():
     w3 = [{"id": "a", "at": 5, "qty_milli": 2000}, {"id": "b", "at": 3, "qty_milli": 3000}, {"id": "c", "at": 9, "qty_milli": 1000}, {"id": "d", "at": 3, "qty_milli": 1000}]
     out["ahead"] = {"not_yet": [{"day": d, "today": 100, "out": MA.not_yet(d, 100)} for d in (None, 99, 100, 101)], "day": [{"day": d, "today": 100, "moved": m, "out": MA.day_problem(d, 100, m)} for d, m in ((101, False), (100, False), (100, True), (99, True), (465, False), (466, False), (1.5, False))],
                     "price": [{"asked": a, "now": b, "out": MA.price(a, b)} for a, b in ((500, 700), (500, 300))], "serve": [{"waiting": w3, "free": f, "out": MA.serve(w3, f)} for f in (None, 0, 3000, 3999, 4000, 6500, 9000)]}
+    from core import market_around as MR
+    ag = [{"id": i, "category": c, "price": p, "currency": cu, "live": True, "in_stock": st, "listed": li, **k} for i, c, p, cu, st, li, k in (
+        ("a", "pantry", 300, "KES", True, 1, {"unit": {"qty_milli": 1000, "per": "kg"}, "stars_sum": 45, "reviews": 10}), ("b", "pantry", 1200, "KES", True, 2, {"unit": {"qty_milli": 5000, "per": "kg"}}), ("c", "pantry", 900, "KES", True, 3, {"stars_sum": 48, "reviews": 10}),
+        ("d", "pantry", 500, "KES", True, 4, {"unit": {"qty_milli": 1000, "per": "l"}, "ways": ["pickup"]}), ("e", "pantry", 100, "KES", False, 5, {}), ("f", "pantry", 100, "USD", True, 6, {}), ("g", "drinks", 200, "KES", True, 7, {}), ("h", "drinks", 200, "KES", True, 8, {}),
+        ("i", "fresh_food", 200, "KES", True, 9, {"group": "z"}), ("j", "fresh_food", 150, "KES", True, 10, {"group": "z"}), ("k", "pantry", 2500, "KES", True, 2, {}), ("l", "fashion", 100, "KES", True, 2, {}), ("m", "fashion", 100, "KES", True, 2, {}))]
+    out["around"] = {"goods": ag, "topics": [{"id": t["id"], "out": MR.topic(ag, t["id"])} for t in MR.R["topics"]], "guide": [{"category": c, "currency": cu, "band": b, "way": w, "out": MR.guide(ag, c, cu, b, w)} for c, cu, b, w in (
+        ("pantry", "KES", None, None), ("pantry", "KES", 0, None), ("pantry", "KES", 1, None), ("pantry", "KES", 2, None), ("pantry", "KES", 9, None), ("pantry", "KES", None, "pickup"), ("pantry", "KES", 0, "online"), ("pantry", "USD", None, None), ("fashion", "KES", None, None), ("drinks", "KES", None, None))],
+        "bands": [{"prices": p, "out": MR.bands([{"id": str(i), "price": x} for i, x in enumerate(p)])} for p in ([1, 2, 3], [1, 1, 1, 1], [1, 1, 1, 9], [1, 9, 9, 9], [1, 2, 3, 4], [5, 4, 3, 2, 1, 6, 7], list(range(100, 1000, 100)))]}
     from core import market_carry as MCA
     ten = [{"by": b, "line": l} for _ in range(5) for b, l in (("carrier", "here"), ("carrier", "gate"))]
     out["carry"] = [{"by": b, "line": l, "step": st, "said": h, "out": MCA.line_problem(b, l, st, h)} for b, l, st, h in (("carrier", "here", "on_the_way", []), ("buyer", "here", "on_the_way", []), ("shop", "here", "on_the_way", []), ("buyer", "coming", "ready", []), ("carrier", "here", "on_the_way", ten[:1]),

@@ -862,7 +862,7 @@ number under the product's barcode; `facts`: allergens, how long hot food may wa
         name = str(name).strip()
         if not name or len(name) > M.MARKET["lists"]["longest_name"]: raise ValueError("a list needs a short name")
         if sum(1 for l in s.lists.values() if l["buyer"] == buyer) >= M.MARKET["lists"]["most"]: raise ValueError("full")
-        lid = uuid7(); s.lists[lid] = {"buyer": buyer, "name": name, "items": [], "share": None}
+        lid = uuid7(); s.lists[lid] = {"buyer": buyer, "name": name, "items": [], "share": None, "adds": False, "more": {}, "got": set()}
         return lid
 
     def save(s, buyer, lid, listing, keep=True):
@@ -872,23 +872,50 @@ number under the product's barcode; `facts`: allergens, how long hot food may wa
             if listing not in l["items"]:
                 if len(l["items"]) >= M.MARKET["lists"]["most_items"]: raise ValueError("full")
                 l["items"].append(listing)
-        elif listing in l["items"]: l["items"].remove(listing)
+        elif listing in l["items"]: l["items"].remove(listing); l["more"].pop(listing, None); l["got"].discard(listing)
         return list(l["items"])
 
     def share_list(s, buyer, lid, on=True):
         """A link anyone with it can read (never change); its code is kept only as a digest, and switching it off ends it at once."""
         from core.secrethash import lookup_digest
         l = s._mine(buyer, lid)
-        if not on: l["share"] = None; return None
+        if not on: l["share"], l["adds"], l["more"], l["got"] = None, False, {}, set(); return None        # who added what goes with the link
         code = secrets.token_urlsafe(16); l["share"] = lookup_digest(code)
         return code
 
-    def shared_list(s, code):
+    def shared_list(s, code, person=None):
         """What a reader of the link sees: the list's name and its items still for sale. Never whose list it is."""
+        l = s._by_link(code)
+        return None if l is None else {"name": l["name"], "items": [i for i in l["items"] if M.shown(s.listings[i])], "adds": l["adds"], "got": sorted(l["got"]), "mine": [i for i, x in l["more"].items() if person is not None and x["by"] == person]}
+
+    def _by_link(s, code):
         from core.secrethash import lookup_digest
-        d = lookup_digest(code or "")
-        l = next((x for x in s.lists.values() if x["share"] == d), None)
-        return None if l is None else {"name": l["name"], "items": [i for i in l["items"] if M.shown(s.listings[i])]}
+        d = lookup_digest(code or ""); return next((x for x in s.lists.values() if x["share"] == d), None)
+
+    def open_list(s, buyer, lid, on=True):
+        """Lets whoever has the link add to the list; off again in one tap, and what was added stays with the owner."""
+        l = s._mine(buyer, lid)
+        if on and not l["share"]: raise ValueError("share it first")
+        l["adds"] = bool(on); return l["adds"]
+
+    def add_to_list(s, person, code, listing):
+        """{added} or {refused}: closed, unknown, twice, full."""
+        from core import market_around as MR
+        l = s._by_link(code); why = "closed" if l is None else MR.add_problem(l, person, listing in s.listings and M.shown(s.listings[listing]), listing)
+        if why: return {"refused": why}
+        l["items"].append(listing); l["more"][listing] = {"by": person}; return {"added": listing}
+
+    def take_off_list(s, person, code, listing):
+        """Only what this person added themself."""
+        l = s._by_link(code)
+        if l is None or not l["adds"] or l["more"].get(listing, {}).get("by") != person: return False
+        l["items"].remove(listing); del l["more"][listing]; l["got"].discard(listing); return True
+
+    def got_on_list(s, code, listing, on=True):
+        """Marked as got, so that nobody buys it twice; never by whom."""
+        l = s._by_link(code)
+        if l is None or not l["adds"] or listing not in l["items"]: return False
+        l["got"].add(listing) if on else l["got"].discard(listing); return True
 
     def alert(s, buyer, listing, kind, on=True, lang="en", now=None):
         """A price or back-in-stock message, only because the person asked for this item; off again in one tap."""

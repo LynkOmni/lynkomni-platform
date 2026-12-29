@@ -149,6 +149,23 @@
   "own_books": "A buyer who works at a business with LynkOmni may send the order to that business's expense claims, never ticked before they do: once received it is a claim there that somebody else approves, in that business's own currency only; money that goes back before the approval makes it smaller.",
   "company": {"shortest_name": 2, "longest_name": 120, "longest_number": 30}
  },
+ "around": {
+  "note": "Looking around, choosing and lists made together (LynkMarket options, piece 8). A topic is a set of categories chosen by people at LynkOmni, never paid and never worked out from anybody; it shows only items on sale and in stock, no alcohol and no medicine, a turn for each category, and is left out while it holds fewer than so many items. Help me choose reads only prices, sizes and reviews of the items of one category: three price ranges with as many items in each as can be, and at most one item for each reason. A list's owner may let whoever has its link add to it: they take off only what they added, nobody's name is shown, and stopping ends it at once.",
+  "topics": [
+   {"id": "family_meal", "categories": ["fresh_food", "pantry", "restaurants", "drinks"]},
+   {"id": "school", "categories": ["books_and_stationery", "lessons", "courses", "ebooks_and_guides"]},
+   {"id": "new_home", "categories": ["home_and_garden", "household_supplies", "tools_and_building", "home_services"]},
+   {"id": "for_a_child", "categories": ["baby_and_kids", "lessons"]},
+   {"id": "celebration", "categories": ["bakery_and_sweets", "events", "art_and_crafts"]},
+   {"id": "look_good", "categories": ["fashion", "beauty_and_care", "beauty_services"]},
+   {"id": "farm", "categories": ["farm_and_garden_supplies", "tools_and_building", "pets"]},
+   {"id": "out_and_about", "categories": ["sports_and_outdoors", "vehicles_and_parts", "electronics"]}
+  ],
+  "topic_least": 3,
+  "topic_most": 24,
+  "guide_least": 3,
+  "added_most": 50
+ },
  "carry": {
   "note": "The buyer and whoever brings the order reach each other without a number (LynkMarket options, piece 7). Each side taps a line of this list and the other reads it in their own language; nobody types, no number, name or place is shown, and nothing is recorded by voice. Lines are said only while the order is on its way, so many for each side, and they are deleted the moment the order ends. An event says only which side spoke. The hand-over code is never a line: it is given at the door.",
   "at": "on_the_way",

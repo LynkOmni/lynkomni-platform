@@ -28749,6 +28749,620 @@
    }
   ]
  },
+ "around": {
+  "goods": [
+   {
+    "id": "a",
+    "category": "pantry",
+    "price": 300,
+    "currency": "KES",
+    "live": true,
+    "in_stock": true,
+    "listed": 1,
+    "unit": {
+     "qty_milli": 1000,
+     "per": "kg"
+    },
+    "stars_sum": 45,
+    "reviews": 10
+   },
+   {
+    "id": "b",
+    "category": "pantry",
+    "price": 1200,
+    "currency": "KES",
+    "live": true,
+    "in_stock": true,
+    "listed": 2,
+    "unit": {
+     "qty_milli": 5000,
+     "per": "kg"
+    }
+   },
+   {
+    "id": "c",
+    "category": "pantry",
+    "price": 900,
+    "currency": "KES",
+    "live": true,
+    "in_stock": true,
+    "listed": 3,
+    "stars_sum": 48,
+    "reviews": 10
+   },
+   {
+    "id": "d",
+    "category": "pantry",
+    "price": 500,
+    "currency": "KES",
+    "live": true,
+    "in_stock": true,
+    "listed": 4,
+    "unit": {
+     "qty_milli": 1000,
+     "per": "l"
+    },
+    "ways": [
+     "pickup"
+    ]
+   },
+   {
+    "id": "e",
+    "category": "pantry",
+    "price": 100,
+    "currency": "KES",
+    "live": true,
+    "in_stock": false,
+    "listed": 5
+   },
+   {
+    "id": "f",
+    "category": "pantry",
+    "price": 100,
+    "currency": "USD",
+    "live": true,
+    "in_stock": true,
+    "listed": 6
+   },
+   {
+    "id": "g",
+    "category": "drinks",
+    "price": 200,
+    "currency": "KES",
+    "live": true,
+    "in_stock": true,
+    "listed": 7
+   },
+   {
+    "id": "h",
+    "category": "drinks",
+    "price": 200,
+    "currency": "KES",
+    "live": true,
+    "in_stock": true,
+    "listed": 8
+   },
+   {
+    "id": "i",
+    "category": "fresh_food",
+    "price": 200,
+    "currency": "KES",
+    "live": true,
+    "in_stock": true,
+    "listed": 9,
+    "group": "z"
+   },
+   {
+    "id": "j",
+    "category": "fresh_food",
+    "price": 150,
+    "currency": "KES",
+    "live": true,
+    "in_stock": true,
+    "listed": 10,
+    "group": "z"
+   },
+   {
+    "id": "k",
+    "category": "pantry",
+    "price": 2500,
+    "currency": "KES",
+    "live": true,
+    "in_stock": true,
+    "listed": 2
+   },
+   {
+    "id": "l",
+    "category": "fashion",
+    "price": 100,
+    "currency": "KES",
+    "live": true,
+    "in_stock": true,
+    "listed": 2
+   },
+   {
+    "id": "m",
+    "category": "fashion",
+    "price": 100,
+    "currency": "KES",
+    "live": true,
+    "in_stock": true,
+    "listed": 2
+   }
+  ],
+  "topics": [
+   {
+    "id": "family_meal",
+    "out": [
+     "j",
+     "c",
+     "h",
+     "a",
+     "g",
+     "f",
+     "d",
+     "b",
+     "k"
+    ]
+   },
+   {
+    "id": "school",
+    "out": []
+   },
+   {
+    "id": "new_home",
+    "out": []
+   },
+   {
+    "id": "for_a_child",
+    "out": []
+   },
+   {
+    "id": "celebration",
+    "out": []
+   },
+   {
+    "id": "look_good",
+    "out": []
+   },
+   {
+    "id": "farm",
+    "out": []
+   },
+   {
+    "id": "out_and_about",
+    "out": []
+   }
+  ],
+  "guide": [
+   {
+    "category": "pantry",
+    "currency": "KES",
+    "band": null,
+    "way": null,
+    "out": {
+     "bands": [
+      {
+       "from": 300,
+       "to": 500
+      },
+      {
+       "from": 501,
+       "to": 900
+      },
+      {
+       "from": 901,
+       "to": null
+      }
+     ],
+     "ways": [
+      "pickup",
+      "delivery"
+     ],
+     "n": 5,
+     "picks": [
+      {
+       "id": "a",
+       "why": [
+        "price"
+       ]
+      },
+      {
+       "id": "b",
+       "why": [
+        "unit"
+       ]
+      },
+      {
+       "id": "c",
+       "why": [
+        "stars"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "category": "pantry",
+    "currency": "KES",
+    "band": 0,
+    "way": null,
+    "out": {
+     "bands": [
+      {
+       "from": 300,
+       "to": 500
+      },
+      {
+       "from": 501,
+       "to": 900
+      },
+      {
+       "from": 901,
+       "to": null
+      }
+     ],
+     "ways": [
+      "pickup",
+      "delivery"
+     ],
+     "n": 2,
+     "picks": [
+      {
+       "id": "a",
+       "why": [
+        "price"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "category": "pantry",
+    "currency": "KES",
+    "band": 1,
+    "way": null,
+    "out": {
+     "bands": [
+      {
+       "from": 300,
+       "to": 500
+      },
+      {
+       "from": 501,
+       "to": 900
+      },
+      {
+       "from": 901,
+       "to": null
+      }
+     ],
+     "ways": [
+      "pickup",
+      "delivery"
+     ],
+     "n": 1,
+     "picks": [
+      {
+       "id": "c",
+       "why": []
+      }
+     ]
+    }
+   },
+   {
+    "category": "pantry",
+    "currency": "KES",
+    "band": 2,
+    "way": null,
+    "out": {
+     "bands": [
+      {
+       "from": 300,
+       "to": 500
+      },
+      {
+       "from": 501,
+       "to": 900
+      },
+      {
+       "from": 901,
+       "to": null
+      }
+     ],
+     "ways": [
+      "pickup",
+      "delivery"
+     ],
+     "n": 2,
+     "picks": [
+      {
+       "id": "b",
+       "why": [
+        "price"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "category": "pantry",
+    "currency": "KES",
+    "band": 9,
+    "way": null,
+    "out": {
+     "bands": [
+      {
+       "from": 300,
+       "to": 500
+      },
+      {
+       "from": 501,
+       "to": 900
+      },
+      {
+       "from": 901,
+       "to": null
+      }
+     ],
+     "ways": [
+      "pickup",
+      "delivery"
+     ],
+     "n": 5,
+     "picks": [
+      {
+       "id": "a",
+       "why": [
+        "price"
+       ]
+      },
+      {
+       "id": "b",
+       "why": [
+        "unit"
+       ]
+      },
+      {
+       "id": "c",
+       "why": [
+        "stars"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "category": "pantry",
+    "currency": "KES",
+    "band": null,
+    "way": "pickup",
+    "out": {
+     "bands": [
+      {
+       "from": 300,
+       "to": 500
+      },
+      {
+       "from": 501,
+       "to": 900
+      },
+      {
+       "from": 901,
+       "to": null
+      }
+     ],
+     "ways": [
+      "pickup",
+      "delivery"
+     ],
+     "n": 5,
+     "picks": [
+      {
+       "id": "a",
+       "why": [
+        "price"
+       ]
+      },
+      {
+       "id": "b",
+       "why": [
+        "unit"
+       ]
+      },
+      {
+       "id": "c",
+       "why": [
+        "stars"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "category": "pantry",
+    "currency": "KES",
+    "band": 0,
+    "way": "online",
+    "out": {
+     "bands": [
+      {
+       "from": 300,
+       "to": 500
+      },
+      {
+       "from": 501,
+       "to": 900
+      },
+      {
+       "from": 901,
+       "to": null
+      }
+     ],
+     "ways": [
+      "pickup",
+      "delivery"
+     ],
+     "n": 0,
+     "picks": []
+    }
+   },
+   {
+    "category": "pantry",
+    "currency": "USD",
+    "band": null,
+    "way": null,
+    "out": null
+   },
+   {
+    "category": "fashion",
+    "currency": "KES",
+    "band": null,
+    "way": null,
+    "out": null
+   },
+   {
+    "category": "drinks",
+    "currency": "KES",
+    "band": null,
+    "way": null,
+    "out": null
+   }
+  ],
+  "bands": [
+   {
+    "prices": [
+     1,
+     2,
+     3
+    ],
+    "out": [
+     {
+      "from": 1,
+      "to": 1
+     },
+     {
+      "from": 2,
+      "to": 2
+     },
+     {
+      "from": 3,
+      "to": null
+     }
+    ]
+   },
+   {
+    "prices": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "out": []
+   },
+   {
+    "prices": [
+     1,
+     1,
+     1,
+     9
+    ],
+    "out": [
+     {
+      "from": 1,
+      "to": 1
+     },
+     {
+      "from": 2,
+      "to": null
+     }
+    ]
+   },
+   {
+    "prices": [
+     1,
+     9,
+     9,
+     9
+    ],
+    "out": []
+   },
+   {
+    "prices": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "out": [
+     {
+      "from": 1,
+      "to": 2
+     },
+     {
+      "from": 3,
+      "to": 3
+     },
+     {
+      "from": 4,
+      "to": null
+     }
+    ]
+   },
+   {
+    "prices": [
+     5,
+     4,
+     3,
+     2,
+     1,
+     6,
+     7
+    ],
+    "out": [
+     {
+      "from": 1,
+      "to": 3
+     },
+     {
+      "from": 4,
+      "to": 5
+     },
+     {
+      "from": 6,
+      "to": null
+     }
+    ]
+   },
+   {
+    "prices": [
+     100,
+     200,
+     300,
+     400,
+     500,
+     600,
+     700,
+     800,
+     900
+    ],
+    "out": [
+     {
+      "from": 100,
+      "to": 300
+     },
+     {
+      "from": 301,
+      "to": 600
+     },
+     {
+      "from": 601,
+      "to": null
+     }
+    ]
+   }
+  ]
+ },
  "carry": [
   {
    "by": "carrier",

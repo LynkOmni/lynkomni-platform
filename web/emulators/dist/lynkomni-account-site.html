@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-bI1bb567GL/kVg40NNcILsBdR9cpJmyQ7I9tttn33gk=' 'sha256-LCJKWOVVO2bcpcOeN9XiYDR6ycM3M0Ml/72IsyuS9IY='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-bI1bb567GL/kVg40NNcILsBdR9cpJmyQ7I9tttn33gk=' 'sha256-W/rynwB8nXmfysKcQkxqb2dv+bJCUk11s4XWud35q4s='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Account</title>
 <meta name="description" content="Interactive emulator of LynkOmni Account (account.lynkomni.com) on a phone and in the browser: sign-up, sign-in, recovery, the Security Center and every account page, built on the shared shell.">
@@ -1855,7 +1855,7 @@ input::placeholder, textarea::placeholder { font-style: italic; }
 .rw-goal { flex: 1 1 100%; display: flex; align-items: center; gap: 10px; }
 .rw-goal progress { flex: 1 1 auto; min-inline-size: 0; block-size: 10px; accent-color: var(--brand-primary); }
 .rw-coded { display: inline-flex; align-items: center; gap: 4px; }
-.ad-days { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(130px, 100%), 1fr)); gap: 4px 16px; margin: 0 0 12px; padding: 0; border: 0; } .ad-hours { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(160px, 100%), 1fr)); gap: 0 16px; }
+.ad-days { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(96px, 100%), 1fr)); gap: 4px 16px; margin: 0 0 12px; padding: 0; border: 0; } .ad-hours { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(160px, 100%), 1fr)); gap: 0 16px; }
 
 /* Pay a provider (blueprint 85), drawn by ts/src/essentialview.ts */
 .es-back { margin-block-end: 8px; } .es-find { display: flex; flex-direction: column; gap: 4px; font-weight: 600; margin-block-end: 12px; max-inline-size: 36rem; }
@@ -28718,7 +28718,7 @@ class MyAddresses {
         const { t } = this.c, o = f.open, day = (n) => new Intl.DateTimeFormat(this.c.lang(), { weekday: "short", timeZone: "UTC" }).format(new Date((3 + n) * 86_400_000));
         const at = (k) => `<label class="field ad-field" for="ad-o-${k}"><span>${adEsc(t(`ad_${k}`))}</span><input id="ad-o-${k}" type="time" data-in="${adEsc(this.c.prefix)}o_${k}" value="${adEsc(adClock(o[k]))}" placeholder="09:00"></label>`;
         return `<label class="field ad-field" for="ad-door"><span>${adEsc(t("ad_f_door"))}</span><input id="ad-door" type="text" data-in="${adEsc(this.c.prefix)}door" data-sensitive autocomplete="off" autocapitalize="off" spellcheck="false" dir="ltr" maxlength="${AD.door_longest}" value="${adEsc(f.door)}"></label><p class="note">${adEsc(t("ad_door_how"))}</p>
-      <label class="switch"><input type="checkbox" data-act="${adEsc(this.c.prefix)}hours"${o ? " checked" : ""}><span>${adEsc(t("ad_open"))}</span></label>${o ? `<fieldset class="ad-days" data-order="fixed" data-why="time_size"><legend class="vh">${adEsc(t("ad_open"))}</legend>${[1, 2, 3, 4, 5, 6, 7].map((n) => `<label class="switch"><input type="checkbox" data-act="${adEsc(this.c.prefix)}day:${n}"${o.days.includes(n) ? " checked" : ""}><span>${adEsc(day(n))}</span></label>`).join("")}</fieldset><div class="ad-hours">${at("from")}${at("to")}</div>` : ""}`;
+      <label class="switch"><input type="checkbox" data-act="${adEsc(this.c.prefix)}hours"${o ? " checked" : ""}><span>${adEsc(t("ad_open"))}</span></label>${o ? `<fieldset class="ad-days" aria-label="${adEsc(t("ad_open"))}" data-order="fixed" data-why="time_size">${[1, 2, 3, 4, 5, 6, 7].map((n) => `<label class="switch"><input type="checkbox" data-act="${adEsc(this.c.prefix)}day:${n}"${o.days.includes(n) ? " checked" : ""}><span>${adEsc(day(n))}</span></label>`).join("")}</fieldset><div class="ad-hours">${at("from")}${at("to")}</div>` : ""}`;
     }
     form(f) {
         const { t } = this.c;
