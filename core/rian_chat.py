@@ -364,6 +364,17 @@ def context(chat, room=None):
     return [{"n": i, "who": t["who"], "text": t["text"]} for i, t in turns if i in took]
 
 
+def _telling(text):
+    """The words that name something: long enough, or written without spaces."""
+    return {w for w in _about(text) if len(w) >= CHAT["unnamed"]["letters_least"] or any(a <= ord(c) <= b for c in w for a, b in rian_zap._UNSPACED)}
+
+
+def unnamed(asked, texts):
+    """Whether no telling word of the question stands in any passage: sugar is asked for and only rice is there, or the languages differ."""
+    want, there = _telling(asked), {w for t in texts for w in _telling(t)}
+    return bool(want and there) and not any(rian_zap._same(w, x) for w in want for x in there)
+
+
 def prompt(chat, lang_name, records=(), room=None, trade=""):
     """What goes to the model: {"system", "messages": [{"role", "content"}]}. Files come as numbered passages nearest to the question. trade: the words
     of the business's trade (core/rian_trades.py tell)."""
@@ -381,6 +392,7 @@ def prompt(chat, lang_name, records=(), room=None, trade=""):
         there = [v for _, t in ps for v in rian.numbers_in(t)]
         new = list(dict.fromkeys(rian.shown(v)[0] for v in rian.numbers_in(asked) if v >= CHAT["new_figures"]["least"] and v not in there))   # a wrong figure in a question is easily repeated
         note = "\n\n" + CHAT["new_figures"]["note"].replace("{figures}", ", ".join(new)) if new else ""
+        note += "\n\n" + CHAT["unnamed"]["note"] if unnamed(asked, [t for _, t in ps]) else ""
         note += "\n\n" + CHAT["doubts"][chat["turns"][-1]["doubt"]] if chat["turns"][-1].get("doubt") else ""
         last["content"] = f"Passages:\n{held}\n\nQuestion:\n{last['content']}{note}"
     return {"system": system, "messages": messages}

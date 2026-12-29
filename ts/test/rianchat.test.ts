@@ -30,6 +30,9 @@ test("an answer that goes round in circles stops, and someone else's figure is n
   assert.equal(V.ends.circles.turns[1].repeats, undefined); const stopped = V.runs.circles.find((x: [string[], unknown, { turns: { repeats?: boolean; text?: string }[] }]) => x[2].turns[1]?.repeats)[2].turns[1]; assert.equal(stopped.text, "Dear Alice."); assert.equal(stopped.state, "held");
   for (const [c, recs, want, beside] of V.other_name) { assert.deepEqual(R.rhOtherName(c, 1, recs), want, c.turns[0].text); assert.deepEqual(R.rhBeside(c, 1, recs), beside, c.turns[1].text); } assert.match(V.other_name.find((x: [{ turns: { text: string }[] }]) => x[0].turns[0]!.text.includes("sugar"))[3].line, /Grace Banda/); assert.match(V.other_name[0][2].line, /Alice Uwase 84,000/); assert.equal(V.other_name[1][2], null);
 });
+test("the model is told when no passage holds a word of the question", () => {
+  for (const [q, t, want] of V.unnamed) assert.equal(R.rhUnnamed(q, t), want, q); assert.deepEqual(V.unnamed.map((x: unknown[]) => x[2]), [true, false, false, true, true, false, false, false, false]);
+});
 test("sentences, the room of a long chat and the prompt agree", () => {
   for (const [t, w, want] of V.sentences) assert.deepEqual(R.rhSentences(t, w), want, t);
   for (const [room, want] of V.contexts) assert.deepEqual(R.rhContext(V.long, room), want, String(room));

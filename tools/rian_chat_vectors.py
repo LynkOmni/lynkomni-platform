@@ -80,7 +80,9 @@ def files():
         C.write(c, a, "records", r)
         C.finish(c, "records", "volt", "device", r)
         names.append([c, r, C.other_name(c, 1, r), C.beside(c, 1, r)])
-    cases = {"circles": circles, "other_name": names, "other_day": other, "memory": memory, "asked": asked, "doubt_prompt": [doubt, C.prompt(doubt, "English", REC)], "where": looked, "ends": ends, "runs": {k: run(v) for k, v in CHATS.items()}, "records": REC, "sentences": [[t, w, [list(x) if isinstance(x, list) else x for x in C.sentences(t, w)]] for t in TEXTS for w in (False, True)],
+    THERE = ["Records of today: rice 42 bags left at 28,000 RWF a bag; invoice INV-104 for Alice Uwase 84,000 RWF."]
+    unnamed = [[q, t, C.unnamed(q, t)] for q, t in (("What does a kilo of sugar cost?", THERE), ("How much is the rice?", THERE), ("Alice's invoice?", THERE), ("Mchele ni bei gani?", THERE), ("糖多少钱", ["大米 28,000"]), ("大米多少钱", ["大米 28,000"]), ("Why?", THERE), ("Sugar", []), ("How much are bags?", THERE))]
+    cases = {"unnamed": unnamed, "circles": circles, "other_name": names, "other_day": other, "memory": memory, "asked": asked, "doubt_prompt": [doubt, C.prompt(doubt, "English", REC)], "where": looked, "ends": ends, "runs": {k: run(v) for k, v in CHATS.items()}, "records": REC, "sentences": [[t, w, [list(x) if isinstance(x, list) else x for x in C.sentences(t, w)]] for t in TEXTS for w in (False, True)],
              "long": long, "contexts": [[r, C.context(long, r)] for r in (200, 1200, 12000)], "file_chat": big, "asked_wrong": run(CHATS["yours"][:1])[-1][2], "prompts": [["English", C.prompt(big, "English", REC)], ["Francais", C.prompt(run(CHATS["yours"][:1])[-1][2], "Francais", REC)], ["Kiswahili", C.prompt(C.new_chat("n", "ama", "2026-12-25"), "Kiswahili", REC)]],
              "chats": chats, "history": [[w, p, s, C.history(chats, w, p, "2026-12-25", s)] for w, p, s in (("ama", "free", ""), ("ama", "plus", "RENT"), ("ama", "max", "rent huye"), ("joe", "free", ""), ("ama", "free", "zzz"))],
              "stores": stores, "deletes": deletes, "gone": gone, "expired": [[p, C.expired(stores, {"ama": p, "joe": "free"}, "2026-12-25")] for p in ("free", "max")],
