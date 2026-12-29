@@ -15,8 +15,8 @@ def sentences(lang, many):
     path = os.path.join(ROOT, "web", "rian", "strings.en.json") if lang == "en" else os.path.join(ROOT, "web", "rian", "i18n", lang + ".json")
     with open(path, encoding="utf-8") as f:
         words = json.load(f)
-    words = words.get("strings", words)
-    good = [v for k, v in sorted(words.items()) if isinstance(v, str) and 40 <= len(v) <= 220 and "{" not in v and "LynkRian" not in v and "|" not in v and v[-1] in ".。।؟?"]
+    words = words.get("texts", words)
+    good = [v for k, v in sorted(words.items()) if isinstance(v, str) and (20 if lang in ("ja", "zh-Hans", "ko") else 40) <= len(v) <= 220 and "{" not in v and "LynkRian" not in v and "|" not in v and (v[-1] in ".。।؟?" or lang == "th")]
     return good[::max(1, len(good) // many)][:many]
 
 
