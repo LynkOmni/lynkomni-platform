@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "a2c3a4c691c8ecf9c50dffd27bb99d0bdd02b9d9481319fc69a0c254ea872c3c",
+ "source_sha256": "722e6536dae025e351eae16b7ded0d07c364b0f6ced13e3e9fb2eea207aa229c",
  "texts": {
   "mk_accept": "ተቀበል",
   "mk_add": "ወደ ቅርጫት ጨምር",
@@ -408,6 +408,7 @@
   "mkd_none_reviews": "እስካሁን ግምገማ የለም።",
   "mkd_nothing": "ምንም አትመልስ",
   "mkd_o_add": "ዕቃ ያክሉ",
+  "mkd_o_e_code": "ይህ የባርኮድ ቁጥር ትክክል አይደለም። እንደገና ይጻፉት።",
   "mkd_o_e_number": "ከዝርዝርዎ መጠን ይጠቀሙና እያንዳንዱን ልኬት ይጻፉ።",
   "mkd_o_e_price": "ከዜሮ በላይ የሆነ ዋጋ ይጻፉ።",
   "mkd_o_e_stock": "ሙሉ ቁጥር ይጻፉ፣ የማይቆጥሩ ከሆነ ባዶ ይተዉት።",

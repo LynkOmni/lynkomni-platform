@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "a2c3a4c691c8ecf9c50dffd27bb99d0bdd02b9d9481319fc69a0c254ea872c3c",
+ "source_sha256": "722e6536dae025e351eae16b7ded0d07c364b0f6ced13e3e9fb2eea207aa229c",
  "texts": {
   "mk_accept": "Accetta",
   "mk_add": "Aggiungi al cestino",
@@ -408,6 +408,7 @@
   "mkd_none_reviews": "Ancora nessuna recensione.",
   "mkd_nothing": "Non restituire nulla",
   "mkd_o_add": "Aggiunga un articolo",
+  "mkd_o_e_code": "Questo numero di codice a barre non è corretto. Lo scriva di nuovo.",
   "mkd_o_e_number": "Usi una taglia del Suo elenco e scriva ogni misura.",
   "mkd_o_e_price": "Scriva un prezzo maggiore di zero.",
   "mkd_o_e_stock": "Scriva un numero intero, o lasci vuoto se non tiene il conto.",

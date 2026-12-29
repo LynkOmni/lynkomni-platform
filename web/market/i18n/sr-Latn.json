@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr-Latn",
  "native": "Srpski (latinica)",
- "source_sha256": "a2c3a4c691c8ecf9c50dffd27bb99d0bdd02b9d9481319fc69a0c254ea872c3c",
+ "source_sha256": "722e6536dae025e351eae16b7ded0d07c364b0f6ced13e3e9fb2eea207aa229c",
  "texts": {
   "mk_accept": "Prihvati",
   "mk_add": "Dodaj u korpu",
@@ -408,6 +408,7 @@
   "mkd_none_reviews": "Još nema recenzija.",
   "mkd_nothing": "Ne vraćaj ništa",
   "mkd_o_add": "Dodajte artikal",
+  "mkd_o_e_code": "Ovaj broj bar-koda nije ispravan. Upišite ga ponovo.",
   "mkd_o_e_number": "Koristite veličinu sa svoje liste i upišite svaku meru.",
   "mkd_o_e_price": "Upišite cenu veću od nule.",
   "mkd_o_e_stock": "Upišite ceo broj ili ostavite prazno ako ne brojite.",

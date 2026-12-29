@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "a2c3a4c691c8ecf9c50dffd27bb99d0bdd02b9d9481319fc69a0c254ea872c3c",
+ "source_sha256": "722e6536dae025e351eae16b7ded0d07c364b0f6ced13e3e9fb2eea207aa229c",
  "texts": {
   "mk_accept": "接受",
   "mk_add": "加入购物篮",
@@ -408,6 +408,7 @@
   "mkd_none_reviews": "还没有评价。",
   "mkd_nothing": "不退款",
   "mkd_o_add": "添加商品",
+  "mkd_o_e_code": "这个条形码号码不正确。请重新输入。",
   "mkd_o_e_number": "请使用列表中的尺码，并填写所有尺寸。",
   "mkd_o_e_price": "请输入大于零的价格。",
   "mkd_o_e_stock": "请输入整数；如果不计数，请留空。",

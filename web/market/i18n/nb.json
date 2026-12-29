@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "a2c3a4c691c8ecf9c50dffd27bb99d0bdd02b9d9481319fc69a0c254ea872c3c",
+ "source_sha256": "722e6536dae025e351eae16b7ded0d07c364b0f6ced13e3e9fb2eea207aa229c",
  "texts": {
   "mk_accept": "Godta",
   "mk_add": "Legg i kurven",
@@ -408,6 +408,7 @@
   "mkd_none_reviews": "Ingen anmeldelser ennå.",
   "mkd_nothing": "Ikke gi tilbake noe",
   "mkd_o_add": "Legg til en vare",
+  "mkd_o_e_code": "Dette strekkodenummeret er ikke riktig. Skriv det på nytt.",
   "mkd_o_e_number": "Bruk en størrelse fra listen din og skriv inn alle målene.",
   "mkd_o_e_price": "Skriv en pris over null.",
   "mkd_o_e_stock": "Skriv et helt tall, eller la det stå tomt hvis du ikke teller.",

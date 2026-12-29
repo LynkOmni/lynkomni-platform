@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "a2c3a4c691c8ecf9c50dffd27bb99d0bdd02b9d9481319fc69a0c254ea872c3c",
+ "source_sha256": "722e6536dae025e351eae16b7ded0d07c364b0f6ced13e3e9fb2eea207aa229c",
  "texts": {
   "mk_accept": "Accept",
   "mk_add": "Adăugați în coș",
@@ -408,6 +408,7 @@
   "mkd_none_reviews": "Încă nu există recenzii.",
   "mkd_nothing": "Nu da nimic înapoi",
   "mkd_o_add": "Adăugați un articol",
+  "mkd_o_e_code": "Acest număr de cod de bare nu este corect. Scrieți-l din nou.",
   "mkd_o_e_number": "Folosiți o mărime din lista dumneavoastră și scrieți fiecare măsură.",
   "mkd_o_e_price": "Scrieți un preț mai mare decât zero.",
   "mkd_o_e_stock": "Scrieți un număr întreg sau lăsați gol dacă nu țineți evidența.",

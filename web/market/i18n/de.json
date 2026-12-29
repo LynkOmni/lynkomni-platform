@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "a2c3a4c691c8ecf9c50dffd27bb99d0bdd02b9d9481319fc69a0c254ea872c3c",
+ "source_sha256": "722e6536dae025e351eae16b7ded0d07c364b0f6ced13e3e9fb2eea207aa229c",
  "texts": {
   "mk_accept": "Annehmen",
   "mk_add": "In den Warenkorb",
@@ -408,6 +408,7 @@
   "mkd_none_reviews": "Noch keine Bewertungen.",
   "mkd_nothing": "Nichts zurückgeben",
   "mkd_o_add": "Artikel hinzufügen",
+  "mkd_o_e_code": "Diese Barcode-Nummer stimmt nicht. Bitte neu eingeben.",
   "mkd_o_e_number": "Verwenden Sie eine Größe aus Ihrer Liste und tragen Sie jedes Maß ein.",
   "mkd_o_e_price": "Geben Sie einen Preis über null ein.",
   "mkd_o_e_stock": "Geben Sie eine ganze Zahl ein oder lassen Sie das Feld leer, wenn Sie nicht zählen.",

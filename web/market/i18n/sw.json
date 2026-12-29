@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "a2c3a4c691c8ecf9c50dffd27bb99d0bdd02b9d9481319fc69a0c254ea872c3c",
+ "source_sha256": "722e6536dae025e351eae16b7ded0d07c364b0f6ced13e3e9fb2eea207aa229c",
  "texts": {
   "mk_accept": "Kubali",
   "mk_add": "Weka kwenye kikapu",
@@ -408,6 +408,7 @@
   "mkd_none_reviews": "Bado hakuna maoni.",
   "mkd_nothing": "Usirudishe chochote",
   "mkd_o_add": "Ongeza bidhaa",
+  "mkd_o_e_code": "Nambari hii ya msimbopau si sahihi. Iandike tena.",
   "mkd_o_e_number": "Tumia ukubwa kutoka kwenye orodha yako na uandike kila kipimo.",
   "mkd_o_e_price": "Andika bei iliyo zaidi ya sifuri.",
   "mkd_o_e_stock": "Andika nambari kamili, au acha wazi ikiwa huhesabu.",

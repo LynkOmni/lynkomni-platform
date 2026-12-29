@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "a2c3a4c691c8ecf9c50dffd27bb99d0bdd02b9d9481319fc69a0c254ea872c3c",
+ "source_sha256": "722e6536dae025e351eae16b7ded0d07c364b0f6ced13e3e9fb2eea207aa229c",
  "texts": {
   "mk_accept": "수락",
   "mk_add": "바구니에 담기",
@@ -408,6 +408,7 @@
   "mkd_none_reviews": "아직 리뷰가 없습니다.",
   "mkd_nothing": "돌려주지 않기",
   "mkd_o_add": "상품 추가",
+  "mkd_o_e_code": "이 바코드 번호가 올바르지 않습니다. 다시 입력하세요.",
   "mkd_o_e_number": "목록에 있는 사이즈를 쓰고 모든 치수를 입력하세요.",
   "mkd_o_e_price": "0보다 큰 가격을 입력하세요.",
   "mkd_o_e_stock": "정수를 입력하거나, 세지 않는다면 비워 두세요.",

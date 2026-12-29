@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "a2c3a4c691c8ecf9c50dffd27bb99d0bdd02b9d9481319fc69a0c254ea872c3c",
+ "source_sha256": "722e6536dae025e351eae16b7ded0d07c364b0f6ced13e3e9fb2eea207aa229c",
  "texts": {
   "mk_accept": "Accepteren",
   "mk_add": "In winkelmand leggen",
@@ -408,6 +408,7 @@
   "mkd_none_reviews": "Nog geen beoordelingen.",
   "mkd_nothing": "Niets teruggeven",
   "mkd_o_add": "Artikel toevoegen",
+  "mkd_o_e_code": "Dit barcodenummer klopt niet. Typ het opnieuw.",
   "mkd_o_e_number": "Gebruik een maat uit uw lijst en typ elke afmeting.",
   "mkd_o_e_price": "Typ een prijs boven nul.",
   "mkd_o_e_stock": "Typ een heel getal, of laat het leeg als u niet telt.",

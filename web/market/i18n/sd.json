@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "a2c3a4c691c8ecf9c50dffd27bb99d0bdd02b9d9481319fc69a0c254ea872c3c",
+ "source_sha256": "722e6536dae025e351eae16b7ded0d07c364b0f6ced13e3e9fb2eea207aa229c",
  "texts": {
   "mk_accept": "قبول آهي",
   "mk_add": "ٽوڪري ۾ وجهو",
@@ -408,6 +408,7 @@
   "mkd_none_reviews": "اڃا ڪا راءِ ناهي.",
   "mkd_nothing": "ڪجهه به واپس نه ڪريو",
   "mkd_o_add": "شيءِ شامل ڪريو",
+  "mkd_o_e_code": "هي بارڪوڊ نمبر صحيح ناهي. ٻيهر لکو.",
   "mkd_o_e_number": "پنهنجي فهرست مان سائيز استعمال ڪريو ۽ هر ماپ لکو.",
   "mkd_o_e_price": "ٻڙي کان وڌيڪ قيمت لکو.",
   "mkd_o_e_stock": "پورو انگ لکو، يا جيڪڏهن ڳڻيو نٿا ته خالي ڇڏيو.",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "a2c3a4c691c8ecf9c50dffd27bb99d0bdd02b9d9481319fc69a0c254ea872c3c",
+ "source_sha256": "722e6536dae025e351eae16b7ded0d07c364b0f6ced13e3e9fb2eea207aa229c",
  "texts": {
   "mk_accept": "接受",
   "mk_add": "加入購物籃",
@@ -408,6 +408,7 @@
   "mkd_none_reviews": "還沒有評價。",
   "mkd_nothing": "不退款",
   "mkd_o_add": "新增商品",
+  "mkd_o_e_code": "這個條碼號碼不正確。請重新輸入。",
   "mkd_o_e_number": "請使用清單中的尺碼，並填寫所有尺寸。",
   "mkd_o_e_price": "請輸入大於零的價格。",
   "mkd_o_e_stock": "請輸入整數；如果不計數，請留空。",

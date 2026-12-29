@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ar",
  "native": "العربية",
- "source_sha256": "a2c3a4c691c8ecf9c50dffd27bb99d0bdd02b9d9481319fc69a0c254ea872c3c",
+ "source_sha256": "722e6536dae025e351eae16b7ded0d07c364b0f6ced13e3e9fb2eea207aa229c",
  "texts": {
   "mk_accept": "موافق",
   "mk_add": "أضف إلى السلة",
@@ -408,6 +408,7 @@
   "mkd_none_reviews": "لا توجد تقييمات بعد.",
   "mkd_nothing": "عدم إعادة شيء",
   "mkd_o_add": "إضافة صنف",
+  "mkd_o_e_code": "رقم الباركود هذا غير صحيح. اكتبه مرة أخرى.",
   "mkd_o_e_number": "استخدم مقاسًا من قائمتك واكتب كل القياسات.",
   "mkd_o_e_price": "اكتب سعرًا أكبر من الصفر.",
   "mkd_o_e_stock": "اكتب عددًا صحيحًا، أو اتركه فارغًا إذا كنت لا تعدّ.",

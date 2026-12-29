@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ug",
  "native": "ئۇيغۇرچە",
- "source_sha256": "a2c3a4c691c8ecf9c50dffd27bb99d0bdd02b9d9481319fc69a0c254ea872c3c",
+ "source_sha256": "722e6536dae025e351eae16b7ded0d07c364b0f6ced13e3e9fb2eea207aa229c",
  "texts": {
   "mk_accept": "قوبۇل قىلىش",
   "mk_add": "سېۋەتكە سېلىش",
@@ -408,6 +408,7 @@
   "mkd_none_reviews": "تېخى باھا يوق.",
   "mkd_nothing": "ھېچنېمە قايتۇرماسلىق",
   "mkd_o_add": "مال قوشۇڭ",
+  "mkd_o_e_code": "بۇ شىفىر نومۇرى توغرا ئەمەس. قايتا يېزىڭ.",
   "mkd_o_e_number": "تىزىملىكىڭىزدىكى ئۆلچەمنى ئىشلىتىپ، ھەر بىر ئۆلچەش نەتىجىسىنى يېزىڭ.",
   "mkd_o_e_price": "نۆلدىن چوڭ باھا يېزىڭ.",
   "mkd_o_e_stock": "پۈتۈن سان يېزىڭ، سانىمىسىڭىز بوش قالدۇرۇڭ.",

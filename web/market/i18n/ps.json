@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "a2c3a4c691c8ecf9c50dffd27bb99d0bdd02b9d9481319fc69a0c254ea872c3c",
+ "source_sha256": "722e6536dae025e351eae16b7ded0d07c364b0f6ced13e3e9fb2eea207aa229c",
  "texts": {
   "mk_accept": "منم یې",
   "mk_add": "ټوکرۍ ته یې واچوئ",
@@ -408,6 +408,7 @@
   "mkd_none_reviews": "تر اوسه نظر نشته.",
   "mkd_nothing": "هېڅ بېرته مه ورکوئ",
   "mkd_o_add": "توکی زیات کړئ",
+  "mkd_o_e_code": "د بارکوډ دا شمېره سمه نه ده. بیا یې ولیکئ.",
   "mkd_o_e_number": "له خپل لېست څخه اندازه وکاروئ او هره کچه ولیکئ.",
   "mkd_o_e_price": "له صفر څخه پورته بیه ولیکئ.",
   "mkd_o_e_stock": "بشپړ عدد ولیکئ، یا که نه یې شمېرئ خالي یې پرېږدئ.",

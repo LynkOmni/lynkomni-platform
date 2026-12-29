@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "a2c3a4c691c8ecf9c50dffd27bb99d0bdd02b9d9481319fc69a0c254ea872c3c",
+ "source_sha256": "722e6536dae025e351eae16b7ded0d07c364b0f6ced13e3e9fb2eea207aa229c",
  "texts": {
   "mk_accept": "Terima",
   "mk_add": "Masukkan ke bakul",
@@ -408,6 +408,7 @@
   "mkd_none_reviews": "Belum ada ulasan.",
   "mkd_nothing": "Tidak memulangkan wang",
   "mkd_o_add": "Tambah barang",
+  "mkd_o_e_code": "Nombor kod bar ini tidak betul. Taip semula.",
   "mkd_o_e_number": "Gunakan saiz daripada senarai anda dan taip setiap ukuran.",
   "mkd_o_e_price": "Taip harga melebihi sifar.",
   "mkd_o_e_stock": "Taip nombor bulat, atau biarkan kosong jika anda tidak mengira.",

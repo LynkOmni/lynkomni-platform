@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "a2c3a4c691c8ecf9c50dffd27bb99d0bdd02b9d9481319fc69a0c254ea872c3c",
+ "source_sha256": "722e6536dae025e351eae16b7ded0d07c364b0f6ced13e3e9fb2eea207aa229c",
  "texts": {
   "mk_accept": "Talia",
   "mk_add": "Tuʻu i le ato",
@@ -408,6 +408,7 @@
   "mkd_none_reviews": "Leai ni iloiloga i le taimi nei.",
   "mkd_nothing": "Aua le toe faʻafoʻi se mea",
   "mkd_o_add": "Faʻaopoopo se mea",
+  "mkd_o_e_code": "E lē saʻo lenei numera o le barcode. Toe tusi.",
   "mkd_o_e_number": "Faʻaaoga se lapoʻa mai i lau lisi ma tusi fua uma.",
   "mkd_o_e_price": "Tusi se tau e sili atu i le selo.",
   "mkd_o_e_stock": "Tusi se numera atoa, pe tuʻu avanoa pe afai e te lē faitauina.",

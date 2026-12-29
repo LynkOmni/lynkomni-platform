@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "a2c3a4c691c8ecf9c50dffd27bb99d0bdd02b9d9481319fc69a0c254ea872c3c",
+ "source_sha256": "722e6536dae025e351eae16b7ded0d07c364b0f6ced13e3e9fb2eea207aa229c",
  "texts": {
   "mk_accept": "承諾する",
   "mk_add": "かごに入れる",
@@ -408,6 +408,7 @@
   "mkd_none_reviews": "レビューはまだありません。",
   "mkd_nothing": "返金しない",
   "mkd_o_add": "商品を追加",
+  "mkd_o_e_code": "このバーコード番号は正しくありません。もう一度入力してください。",
   "mkd_o_e_number": "一覧にあるサイズを使い、すべての寸法を入力してください。",
   "mkd_o_e_price": "0より大きい価格を入力してください。",
   "mkd_o_e_stock": "整数を入力するか、数えない場合は空のままにしてください。",

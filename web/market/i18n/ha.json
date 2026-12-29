@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "a2c3a4c691c8ecf9c50dffd27bb99d0bdd02b9d9481319fc69a0c254ea872c3c",
+ "source_sha256": "722e6536dae025e351eae16b7ded0d07c364b0f6ced13e3e9fb2eea207aa229c",
  "texts": {
   "mk_accept": "Karɓa",
   "mk_add": "Saka a kwando",
@@ -408,6 +408,7 @@
   "mkd_none_reviews": "Babu ra'ayoyi tukuna.",
   "mkd_nothing": "Kada a mayar da komai",
   "mkd_o_add": "Ƙara kaya",
+  "mkd_o_e_code": "Wannan lambar barcode ba daidai ba ce. Sake rubuta ta.",
   "mkd_o_e_number": "Yi amfani da girma daga jerinku ku rubuta kowane awo.",
   "mkd_o_e_price": "Rubuta farashin da ya fi sifili.",
   "mkd_o_e_stock": "Rubuta cikakkiyar lamba, ko ku bar shi babu komai idan ba kwa ƙirgawa.",

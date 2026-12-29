@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "a2c3a4c691c8ecf9c50dffd27bb99d0bdd02b9d9481319fc69a0c254ea872c3c",
+ "source_sha256": "722e6536dae025e351eae16b7ded0d07c364b0f6ced13e3e9fb2eea207aa229c",
  "texts": {
   "mk_accept": "মেনে নিচ্ছি",
   "mk_add": "ঝুড়িতে রাখুন",
@@ -408,6 +408,7 @@
   "mkd_none_reviews": "এখনও কোনো রিভিউ নেই।",
   "mkd_nothing": "কিছুই ফেরত দেবেন না",
   "mkd_o_add": "পণ্য যোগ করুন",
+  "mkd_o_e_code": "এই বারকোড নম্বরটি ঠিক নয়। আবার লিখুন।",
   "mkd_o_e_number": "আপনার তালিকার একটি মাপ ব্যবহার করুন এবং প্রতিটি পরিমাপ লিখুন।",
   "mkd_o_e_price": "শূন্যের বেশি একটি দাম লিখুন।",
   "mkd_o_e_stock": "একটি পূর্ণ সংখ্যা লিখুন, অথবা না গুনলে খালি রাখুন।",

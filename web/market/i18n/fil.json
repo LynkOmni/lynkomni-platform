@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "a2c3a4c691c8ecf9c50dffd27bb99d0bdd02b9d9481319fc69a0c254ea872c3c",
+ "source_sha256": "722e6536dae025e351eae16b7ded0d07c364b0f6ced13e3e9fb2eea207aa229c",
  "texts": {
   "mk_accept": "Tanggapin",
   "mk_add": "Idagdag sa basket",
@@ -408,6 +408,7 @@
   "mkd_none_reviews": "Wala pang review.",
   "mkd_nothing": "Walang ibabalik",
   "mkd_o_add": "Magdagdag ng item",
+  "mkd_o_e_code": "Hindi tama ang numerong ito ng barcode. I-type ulit ito.",
   "mkd_o_e_number": "Gumamit ng sukat mula sa inyong listahan at i-type ang bawat sukat nito.",
   "mkd_o_e_price": "Mag-type ng presyong higit sa zero.",
   "mkd_o_e_stock": "Mag-type ng buong bilang, o iwanang blangko kung hindi kayo nagbibilang.",

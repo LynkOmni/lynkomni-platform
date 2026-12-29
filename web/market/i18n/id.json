@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "a2c3a4c691c8ecf9c50dffd27bb99d0bdd02b9d9481319fc69a0c254ea872c3c",
+ "source_sha256": "722e6536dae025e351eae16b7ded0d07c364b0f6ced13e3e9fb2eea207aa229c",
  "texts": {
   "mk_accept": "Terima",
   "mk_add": "Masukkan ke keranjang",
@@ -408,6 +408,7 @@
   "mkd_none_reviews": "Belum ada ulasan.",
   "mkd_nothing": "Tidak mengembalikan apa pun",
   "mkd_o_add": "Tambah barang",
+  "mkd_o_e_code": "Nomor kode batang ini tidak benar. Ketik lagi.",
   "mkd_o_e_number": "Gunakan ukuran dari daftar Anda dan ketik semua hasil ukurnya.",
   "mkd_o_e_price": "Ketik harga di atas nol.",
   "mkd_o_e_stock": "Ketik bilangan bulat, atau biarkan kosong jika Anda tidak menghitung.",

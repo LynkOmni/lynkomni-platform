@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "a2c3a4c691c8ecf9c50dffd27bb99d0bdd02b9d9481319fc69a0c254ea872c3c",
+ "source_sha256": "722e6536dae025e351eae16b7ded0d07c364b0f6ced13e3e9fb2eea207aa229c",
  "texts": {
   "mk_accept": "Elfogadom",
   "mk_add": "Kosárba teszem",
@@ -408,6 +408,7 @@
   "mkd_none_reviews": "Még nincs értékelés.",
   "mkd_nothing": "Semmit nem adok vissza",
   "mkd_o_add": "Termék hozzáadása",
+  "mkd_o_e_code": "Ez a vonalkódszám nem helyes. Írja be újra.",
   "mkd_o_e_number": "A listájában szereplő méretet használjon, és írjon be minden mértéket.",
   "mkd_o_e_price": "Írjon be nullánál nagyobb árat.",
   "mkd_o_e_stock": "Írjon be egész számot, vagy hagyja üresen, ha nem számolja.",

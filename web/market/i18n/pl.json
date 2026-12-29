@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "a2c3a4c691c8ecf9c50dffd27bb99d0bdd02b9d9481319fc69a0c254ea872c3c",
+ "source_sha256": "722e6536dae025e351eae16b7ded0d07c364b0f6ced13e3e9fb2eea207aa229c",
  "texts": {
   "mk_accept": "Akceptuję",
   "mk_add": "Dodaj do koszyka",
@@ -408,6 +408,7 @@
   "mkd_none_reviews": "Nie ma jeszcze opinii.",
   "mkd_nothing": "Nie zwracaj nic",
   "mkd_o_add": "Dodaj produkt",
+  "mkd_o_e_code": "Ten numer kodu kreskowego jest nieprawidłowy. Proszę wpisać go ponownie.",
   "mkd_o_e_number": "Proszę użyć rozmiaru z listy i wpisać każdy wymiar.",
   "mkd_o_e_price": "Proszę wpisać cenę większą od zera.",
   "mkd_o_e_stock": "Proszę wpisać liczbę całkowitą lub zostawić puste, jeśli stan nie jest liczony.",

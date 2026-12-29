@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "a2c3a4c691c8ecf9c50dffd27bb99d0bdd02b9d9481319fc69a0c254ea872c3c",
+ "source_sha256": "722e6536dae025e351eae16b7ded0d07c364b0f6ced13e3e9fb2eea207aa229c",
  "texts": {
   "mk_accept": "Chấp nhận",
   "mk_add": "Thêm vào giỏ",
@@ -408,6 +408,7 @@
   "mkd_none_reviews": "Chưa có đánh giá.",
   "mkd_nothing": "Không hoàn lại",
   "mkd_o_add": "Thêm món hàng",
+  "mkd_o_e_code": "Số mã vạch này không đúng. Hãy nhập lại.",
   "mkd_o_e_number": "Dùng một cỡ trong danh sách của bạn và nhập mọi số đo.",
   "mkd_o_e_price": "Nhập giá lớn hơn không.",
   "mkd_o_e_stock": "Nhập số nguyên, hoặc để trống nếu bạn không đếm.",

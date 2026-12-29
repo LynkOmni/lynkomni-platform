@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "a2c3a4c691c8ecf9c50dffd27bb99d0bdd02b9d9481319fc69a0c254ea872c3c",
+ "source_sha256": "722e6536dae025e351eae16b7ded0d07c364b0f6ced13e3e9fb2eea207aa229c",
  "texts": {
   "mk_accept": "Chaskiy",
   "mk_add": "Canastaman churay",
@@ -408,6 +408,7 @@
   "mkd_none_reviews": "Manaraqmi qhawariykuna kanchu.",
   "mkd_nothing": "Ama imatapas kutichiychu",
   "mkd_o_add": "Huk imata yapay",
+  "mkd_o_e_code": "Kay codigo de barras yupayqa mana allinchu. Watiqmanta qillqay.",
   "mkd_o_e_number": "Listaykimanta huk sayayta hap'iy, sapa tuputa qillqay.",
   "mkd_o_e_price": "Ch'usaqmanta aswan hatun chanita qillqay.",
   "mkd_o_e_stock": "Huk hunt'a yupayta qillqay, mana yupaptiykiqa ch'usaqta saqiy.",

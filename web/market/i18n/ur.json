@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ur",
  "native": "اردو",
- "source_sha256": "a2c3a4c691c8ecf9c50dffd27bb99d0bdd02b9d9481319fc69a0c254ea872c3c",
+ "source_sha256": "722e6536dae025e351eae16b7ded0d07c364b0f6ced13e3e9fb2eea207aa229c",
  "texts": {
   "mk_accept": "قبول ہے",
   "mk_add": "ٹوکری میں ڈالیں",
@@ -408,6 +408,7 @@
   "mkd_none_reviews": "ابھی کوئی رائے نہیں۔",
   "mkd_nothing": "کچھ واپس نہ کریں",
   "mkd_o_add": "چیز شامل کریں",
+  "mkd_o_e_code": "یہ بارکوڈ نمبر درست نہیں۔ اسے دوبارہ لکھیں۔",
   "mkd_o_e_number": "اپنی فہرست کا سائز استعمال کریں اور ہر ناپ لکھیں۔",
   "mkd_o_e_price": "صفر سے زیادہ قیمت لکھیں۔",
   "mkd_o_e_stock": "پورا عدد لکھیں، یا اگر آپ گنتی نہیں رکھتے تو خالی چھوڑ دیں۔",

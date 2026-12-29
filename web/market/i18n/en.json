@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "a2c3a4c691c8ecf9c50dffd27bb99d0bdd02b9d9481319fc69a0c254ea872c3c",
+ "source_sha256": "722e6536dae025e351eae16b7ded0d07c364b0f6ced13e3e9fb2eea207aa229c",
  "texts": {
   "mk_accept": "Accept",
   "mk_add": "Add to basket",
@@ -408,6 +408,7 @@
   "mkd_none_reviews": "No reviews yet.",
   "mkd_nothing": "Give nothing back",
   "mkd_o_add": "Add an item",
+  "mkd_o_e_code": "This barcode number is not right. Type it again.",
   "mkd_o_e_number": "Use a size from your list and type every measurement.",
   "mkd_o_e_price": "Type a price above zero.",
   "mkd_o_e_stock": "Type a whole number, or leave it empty if you do not count.",

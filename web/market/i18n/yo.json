@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "a2c3a4c691c8ecf9c50dffd27bb99d0bdd02b9d9481319fc69a0c254ea872c3c",
+ "source_sha256": "722e6536dae025e351eae16b7ded0d07c364b0f6ced13e3e9fb2eea207aa229c",
  "texts": {
   "mk_accept": "Gbà á",
   "mk_add": "Fi sínú apẹ̀rẹ̀",
@@ -408,6 +408,7 @@
   "mkd_none_reviews": "Kò tíì sí àgbéyẹ̀wò.",
   "mkd_nothing": "Má dá ohunkóhun padà",
   "mkd_o_add": "Fi ọjà kan kún un",
+  "mkd_o_e_code": "Nọ́ńbà bákóòdù yìí kò tọ̀nà. Ẹ tún un kọ.",
   "mkd_o_e_number": "Ẹ lo ìwọ̀n kan láti inú àtòjọ yín, kí ẹ sì kọ gbogbo ìwọ̀n rẹ̀.",
   "mkd_o_e_price": "Ẹ kọ iye tó ju òdo lọ.",
   "mkd_o_e_stock": "Ẹ kọ nọ́ńbà odindi, tàbí kí ẹ fi í sílẹ̀ lófìfo tí ẹ kò bá ń kà á.",

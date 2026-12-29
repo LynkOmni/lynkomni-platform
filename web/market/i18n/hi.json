@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "a2c3a4c691c8ecf9c50dffd27bb99d0bdd02b9d9481319fc69a0c254ea872c3c",
+ "source_sha256": "722e6536dae025e351eae16b7ded0d07c364b0f6ced13e3e9fb2eea207aa229c",
  "texts": {
   "mk_accept": "स्वीकार है",
   "mk_add": "टोकरी में डालें",
@@ -408,6 +408,7 @@
   "mkd_none_reviews": "अभी कोई समीक्षा नहीं।",
   "mkd_nothing": "कुछ न लौटाएँ",
   "mkd_o_add": "सामान जोड़ें",
+  "mkd_o_e_code": "यह बारकोड नंबर सही नहीं है। इसे फिर से लिखें।",
   "mkd_o_e_number": "अपनी सूची का साइज़ इस्तेमाल करें और हर नाप लिखें।",
   "mkd_o_e_price": "शून्य से ज़्यादा क़ीमत लिखें।",
   "mkd_o_e_stock": "पूरी संख्या लिखें, या गिनती नहीं रखते तो ख़ाली छोड़ें।",

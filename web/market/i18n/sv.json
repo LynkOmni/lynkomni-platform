@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "a2c3a4c691c8ecf9c50dffd27bb99d0bdd02b9d9481319fc69a0c254ea872c3c",
+ "source_sha256": "722e6536dae025e351eae16b7ded0d07c364b0f6ced13e3e9fb2eea207aa229c",
  "texts": {
   "mk_accept": "Godta",
   "mk_add": "Lägg i korgen",
@@ -408,6 +408,7 @@
   "mkd_none_reviews": "Inga omdömen ännu.",
   "mkd_nothing": "Ge inte tillbaka något",
   "mkd_o_add": "Lägg till en vara",
+  "mkd_o_e_code": "Det här streckkodsnumret stämmer inte. Skriv det igen.",
   "mkd_o_e_number": "Använd en storlek från din lista och skriv in alla mått.",
   "mkd_o_e_price": "Skriv ett pris över noll.",
   "mkd_o_e_stock": "Skriv ett heltal, eller lämna tomt om du inte räknar.",

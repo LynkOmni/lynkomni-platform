@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "th",
  "native": "ไทย",
- "source_sha256": "a2c3a4c691c8ecf9c50dffd27bb99d0bdd02b9d9481319fc69a0c254ea872c3c",
+ "source_sha256": "722e6536dae025e351eae16b7ded0d07c364b0f6ced13e3e9fb2eea207aa229c",
  "texts": {
   "mk_accept": "ยอมรับ",
   "mk_add": "ใส่ตะกร้า",
@@ -408,6 +408,7 @@
   "mkd_none_reviews": "ยังไม่มีรีวิว",
   "mkd_nothing": "ไม่คืนเงิน",
   "mkd_o_add": "เพิ่มสินค้า",
+  "mkd_o_e_code": "หมายเลขบาร์โค้ดนี้ไม่ถูกต้อง พิมพ์อีกครั้ง",
   "mkd_o_e_number": "ใช้ขนาดจากรายการของคุณ แล้วพิมพ์ค่าที่วัดให้ครบ",
   "mkd_o_e_price": "พิมพ์ราคาที่มากกว่าศูนย์",
   "mkd_o_e_stock": "พิมพ์จำนวนเต็ม หรือเว้นว่างไว้หากคุณไม่นับ",
