@@ -5,7 +5,7 @@ import { PublicDemo, PublicPage } from "../src/marketpublic.js";
 import type { PbData, PbLook } from "../src/marketpublic.js";
 
 const o: PbLook = { t: (k, v) => k + (v ? ` ${Object.values(v).join("/")}` : ""), esc: (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;"), num: String, online: true, handle: "handle", step: "" };
-const data = (more: Partial<PbData> = {}): PbData => ({ address: "https://shop.lynkomni.com/a", on: { search: false, feed: false, ai: false }, feed: null, live: 2, complete: 1, lacks: [{ name: "Tea <1 kg>", lacks: ["picture"] }], waiting: 0, domain: null, ownDomain: true, role: "owner", deleted: false, ...more });
+const data = (more: Partial<PbData> = {}): PbData => ({ address: "https://shop.lynkomni.com/a", on: { search: false, feed: false, ai: false }, feed: null, live: 2, complete: 1, lacks: [{ name: "Tea <1 kg>", lacks: ["picture"] }], waiting: 0, domain: null, ownDomain: true, role: "owner", deleted: false, links: [], ...more });
 
 test("staff see the page but change nothing", () => {
   const p = new PublicPage(data({ role: "cashier" })), h = p.html(o);

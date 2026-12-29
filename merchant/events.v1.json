@@ -1138,6 +1138,15 @@
    ],
    "note": "The owner or a manager switched one of the Storefront's public choices: search, the product feed or AI readers. Never who by name."
   },
+  "ShopLinksChanged": {
+   "written_by": "cloud",
+   "payload": [
+    "change",
+    "links",
+    "role"
+   ],
+   "note": "The owner or a manager added or removed one of the shop's own links on its links page: how many there are now. Never the address, the name or who."
+  },
   "StorefrontDeleted": {
    "written_by": "cloud",
    "payload": [

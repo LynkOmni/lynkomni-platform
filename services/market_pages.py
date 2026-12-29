@@ -6,6 +6,7 @@
 - A category page of LynkMarket joins search only from five live items.
 - The feed and the page data say only what the page shows: the name, the price, whether it can be had now, reviews that were written."""
 import json
+import secrets
 from xml.sax.saxutils import escape
 
 from core import market as M
@@ -23,7 +24,7 @@ AI_READERS = ("Amazonbot", "Applebot-Extended", "Bytespider", "CCBot", "ChatGPT-
 class MarketPages:
     def __init__(s, platform, media=None):
         s.p, s.k, s.media = platform, platform.market, media or (lambda picture_id: None)      # media: a checked picture's public address, once pictures have a host (later item picture_storage)
-        s.on, s.deleted = {}, {}
+        s.on, s.deleted, s.links = {}, {}, {}                      # links: shop -> [{id, name, url, days: {day: how often it was opened}}]
 
     # ---- the seller's choices
     def switch(s, m, role, name, on, now=None):
@@ -62,6 +63,38 @@ class MarketPages:
         s.k.close(m, now)
         s.deleted[m] = s._handle(m); s.p.cloud.signal(m, "StorefrontDeleted", {"role": role}, now=now)
 
+    # ---- the links page (catalog/market.v1.json links)
+    def add_link(s, m, role, name, address, now=None):
+        """The owner or a manager puts one of the shop's own links on its page: {"link": id} or {"why": full, name or address}."""
+        if role not in MAY: raise PermissionError("the owner or a manager decides this")
+        if m in s.deleted: raise ValueError("deleted")
+        held = s.links.setdefault(m, []); why = M.link_problem([x["name"] for x in held], name, address)
+        if why: return {"why": why}
+        x = {"id": secrets.token_hex(4), "name": str(name).strip(), "url": M.link_address(address), "days": {}}; held.append(x)
+        s.p.cloud.signal(m, "ShopLinksChanged", {"change": "added", "links": len(held), "role": role}, now=now); return {"link": x["id"]}
+
+    def drop_link(s, m, role, link, now=None):
+        if role not in MAY: raise PermissionError("the owner or a manager decides this")
+        held = s.links.get(m, []); left = [x for x in held if x["id"] != link]
+        if len(left) < len(held): s.links[m] = left; s.p.cloud.signal(m, "ShopLinksChanged", {"change": "removed", "links": len(left), "role": role}, now=now)
+
+    def links_page(s, handle):
+        """What anybody sees at /(username)/links, from A to Z; None when there is no such shop."""
+        m = s._merchant(handle)
+        if not m or m in s.deleted: return None
+        return {"name": s.k._biz(m)["name"], "handle": handle, "links": [{k: x[k] for k in ("id", "name", "url")} for x in sorted(s.links.get(m, []), key=lambda x: x["name"].casefold())]}
+
+    def link_opened(s, handle, link, now):
+        """One more opening of a link: a number for the day and nothing about who."""
+        for x in s.links.get(s._merchant(handle), []):
+            if x["id"] == link: d = now // 86400; x["days"][d] = x["days"].get(d, 0) + 1; x["days"] = {k: n for k, n in x["days"].items() if k > d - M.LINKS["days"]}
+
+    def link_figures(s, m, role, now):
+        """How often each link was opened lately; None while it is fewer than `least`."""
+        if role not in MAY: raise PermissionError("the owner or a manager sees this")
+        first = now // 86400 - M.LINKS["days"]; total = lambda x: sum(n for d, n in x["days"].items() if d > first)
+        return {x["id"]: n if (n := total(x)) >= M.LINKS["least"] else None for x in s.links.get(m, [])}
+
     # ---- addresses
     def _handle(s, m): return s.p.business.db.execute("select username from biz where lynkoid=?", (m,)).fetchone()[0]
     def _merchant(s, handle):
@@ -88,6 +121,7 @@ class MarketPages:
         own = s.p.domains.host(m, "shop")
         if own and host == HOST: return {"status": 301, "to": f"https://{own}/" + "/".join(parts[1:])}          # one main address, never two
         if len(parts) == 1: return {"status": 200, "shop": m}
+        if parts[1:] == ["links"]: return {"status": 200, "links": m}
         if parts[1:] == ["feed.xml"]: return {"status": 200, "feed": m} if s._on(m, "feed") else {"status": 404}
         got = s.k.at_address("/" + "/".join(parts))
         if not got: return {"status": 404}

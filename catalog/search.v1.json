@@ -2382,6 +2382,19 @@
    "status": "planned"
   },
   {
+   "url": "https://shop.lynkomni.com/{username}/links",
+   "kind": "site",
+   "title_key": "seo_title_shop-username-links",
+   "description_key": "seo_desc_shop-username-links",
+   "breadcrumb": [
+    "/{username}",
+    "/{username}/links"
+   ],
+   "langs": "all",
+   "build_section": 7,
+   "status": "planned"
+  },
+  {
    "url": "https://shop.lynkomni.com/{username}/chat",
    "kind": "site",
    "title_key": "seo_title_shop-username-chat",

@@ -11,6 +11,8 @@ import re
 import unicodedata
 from datetime import date
 
+from core.outlinks import classify
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 with open(os.path.join(ROOT, "catalog", "market.v1.json"), encoding="utf-8") as f:
     MARKET = json.load(f)
@@ -418,6 +420,24 @@ def change(now, before):
 
 
 # ---- help for a seller with each item --------------------------------------------------------------------------------------------
+LINKS = MARKET["links"]
+
+
+def link_address(text):
+    """An address as it is kept: without spaces round it, and with https:// when nothing stood before the site's name."""
+    x = str(text or "").strip(); return x if not x or "://" in x or x.startswith("//") or re.match(r"[a-zA-Z][a-zA-Z0-9+.-]*:(?!\d)", x) else "https://" + x
+
+
+def link_problem(held, name, address):
+    """Why a shop's own link cannot join its links page (catalog/market.v1.json links): full, name, address, or None. `held` are the names there."""
+    if len(held) >= LINKS["most"]: return "full"
+    name = str(name or "").strip()
+    if not 1 <= len(name) <= LINKS["name_longest"] or name.casefold() in {h.casefold() for h in held}: return "name"
+    x = link_address(address); c = classify(x)
+    ok = x[:8].lower() == "https://" and len(x) <= LINKS["address_longest"] and not re.search(r"\s", x) and c["ok"] and not c["look_alike"] and (c["host"] in LINKS["inside"] if c["inside"] else "." in c["host"])
+    return None if ok else "address"
+
+
 COACH = MARKET["coach"]
 
 

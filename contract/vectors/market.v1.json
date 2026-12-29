@@ -10154,6 +10154,223 @@
    ]
   }
  ],
+ "links": [
+  {
+   "held": [
+    "Our blog",
+    "Straße"
+   ],
+   "name": "Our videos",
+   "address": "https://videos.example/kitchen",
+   "out": null,
+   "kept": "https://videos.example/kitchen"
+  },
+  {
+   "held": [
+    "Our blog",
+    "Straße"
+   ],
+   "name": "Our videos",
+   "address": "  videos.example/kitchen ",
+   "out": null,
+   "kept": "https://videos.example/kitchen"
+  },
+  {
+   "held": [
+    "Our blog",
+    "Straße"
+   ],
+   "name": "our BLOG",
+   "address": "https://a.example",
+   "out": "name",
+   "kept": "https://a.example"
+  },
+  {
+   "held": [
+    "Our blog",
+    "Straße"
+   ],
+   "name": "STRASSE",
+   "address": "https://a.example",
+   "out": "name",
+   "kept": "https://a.example"
+  },
+  {
+   "held": [
+    "Our blog",
+    "Straße"
+   ],
+   "name": " ",
+   "address": "https://a.example",
+   "out": "name",
+   "kept": "https://a.example"
+  },
+  {
+   "held": [
+    "Our blog",
+    "Straße"
+   ],
+   "name": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "address": "https://a.example",
+   "out": "name",
+   "kept": "https://a.example"
+  },
+  {
+   "held": [
+    "Our blog",
+    "Straße"
+   ],
+   "name": "éééééééééééééééééééééééééééééééééééééééé",
+   "address": "https://a.example",
+   "out": null,
+   "kept": "https://a.example"
+  },
+  {
+   "held": [
+    "Our blog",
+    "Straße"
+   ],
+   "name": "Plain",
+   "address": "http://a.example",
+   "out": "address",
+   "kept": "http://a.example"
+  },
+  {
+   "held": [
+    "Our blog",
+    "Straße"
+   ],
+   "name": "Script",
+   "address": "javascript:alert(1)",
+   "out": "address",
+   "kept": "javascript:alert(1)"
+  },
+  {
+   "held": [
+    "Our blog",
+    "Straße"
+   ],
+   "name": "Mail",
+   "address": "mailto:a@a.example",
+   "out": "address",
+   "kept": "mailto:a@a.example"
+  },
+  {
+   "held": [
+    "Our blog",
+    "Straße"
+   ],
+   "name": "Alone",
+   "address": "localhost",
+   "out": "address",
+   "kept": "https://localhost"
+  },
+  {
+   "held": [
+    "Our blog",
+    "Straße"
+   ],
+   "name": "Port",
+   "address": "a.example:8443/x",
+   "out": null,
+   "kept": "https://a.example:8443/x"
+  },
+  {
+   "held": [
+    "Our blog",
+    "Straße"
+   ],
+   "name": "Gap",
+   "address": "https://a.example/a b",
+   "out": "address",
+   "kept": "https://a.example/a b"
+  },
+  {
+   "held": [
+    "Our blog",
+    "Straße"
+   ],
+   "name": "Twin",
+   "address": "https://lynkornni.com/pay",
+   "out": "address",
+   "kept": "https://lynkornni.com/pay"
+  },
+  {
+   "held": [
+    "Our blog",
+    "Straße"
+   ],
+   "name": "Twin",
+   "address": "https://user@a.example",
+   "out": "address",
+   "kept": "https://user@a.example"
+  },
+  {
+   "held": [
+    "Our blog",
+    "Straße"
+   ],
+   "name": "Pay",
+   "address": "https://pay.lynkomni.com/l/LOPAY-1",
+   "out": null,
+   "kept": "https://pay.lynkomni.com/l/LOPAY-1"
+  },
+  {
+   "held": [
+    "Our blog",
+    "Straße"
+   ],
+   "name": "Private",
+   "address": "https://account.lynkomni.com/orders",
+   "out": "address",
+   "kept": "https://account.lynkomni.com/orders"
+  },
+  {
+   "held": [
+    "Our blog",
+    "Straße"
+   ],
+   "name": "Long",
+   "address": "https://a.example/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "out": "address",
+   "kept": "https://a.example/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  {
+   "held": [
+    "Our blog",
+    "Straße"
+   ],
+   "name": "Empty",
+   "address": "",
+   "out": "address",
+   "kept": ""
+  },
+  {
+   "held": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9"
+   ],
+   "name": "One more",
+   "address": "https://a.example",
+   "out": "full",
+   "kept": "https://a.example"
+  },
+  {
+   "held": [],
+   "name": "رابط",
+   "address": "https://a.example",
+   "out": null,
+   "kept": "https://a.example"
+  }
+ ],
  "coach_words": [
   {
    "looked": [

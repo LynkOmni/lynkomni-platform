@@ -53,7 +53,7 @@ import { watchNames } from "../../../ts/src/names.js";
 import { DeviceKeyboard } from "../../../ts/src/keyboard.js";
 
 declare const DATA: Build & { deliveryShareBps: number; slugs: Record<string, Record<string, string>> };
-const SAMPLES = ["home", "check", "check_answer", "check_name", "check_bad", "check_empty", "check_issuer", "check_issuers", "check_no_issuer", "check_tell", "betting", "betting_answer", "search", "nothing_found", "category", "item", "out_of_stock", "shop", "compare", "compare_full", "adults", "adults_age", "adults_late", "adults_ok", "medicine", "medicine_many", "basket", "basket_empty", "basket_split", "receive", "receive_delivery", "receive_no_address", "too_far", "pay_review", "pay_waiting", "pay_done", "pay_failed", "ordered", "run_accepted", "run_way", "run_code", "run_cash", "run_failed", "saved", "saved_empty", "saved_two", "saved_shared", "list_opened", "again", "again_empty", "ask", "ask_found", "ask_each", "ask_over", "ask_lost", "ask_again", "ask_put", "ask_item", "ask_silent", "ask_report", "look", "look_code", "look_alike", "look_none", "look_bad", "order", "order_offer", "order_support", "order_cash_back", "report", "report_missing", "return_item", "review", "review_contact", "review_pictures", "review_refused", "picture", "repeat", "regular", "regular_waiting"] as const;
+const SAMPLES = ["home", "check", "check_answer", "check_name", "check_bad", "check_empty", "check_issuer", "check_issuers", "check_no_issuer", "check_tell", "betting", "betting_answer", "search", "nothing_found", "category", "item", "out_of_stock", "shop", "links", "compare", "compare_full", "adults", "adults_age", "adults_late", "adults_ok", "medicine", "medicine_many", "basket", "basket_empty", "basket_split", "receive", "receive_delivery", "receive_no_address", "too_far", "pay_review", "pay_waiting", "pay_done", "pay_failed", "ordered", "run_accepted", "run_way", "run_code", "run_cash", "run_failed", "saved", "saved_empty", "saved_two", "saved_shared", "list_opened", "again", "again_empty", "ask", "ask_found", "ask_each", "ask_over", "ask_lost", "ask_again", "ask_put", "ask_item", "ask_silent", "ask_report", "look", "look_code", "look_alike", "look_none", "look_bad", "order", "order_offer", "order_support", "order_cash_back", "report", "report_missing", "return_item", "review", "review_contact", "review_pictures", "review_refused", "picture", "repeat", "regular", "regular_waiting"] as const;
 type Sample = (typeof SAMPLES)[number];
 const S: PanelState & { ticks: number } = { online: true, fail: false, type: "shop", tier: "free", country: "", realUser: false, practice: false, dark: false, lang: "en", ticks: 0 };
 const M: MkState = mkStart();
@@ -110,7 +110,7 @@ function world(): MkWorld {
       L("wine", "corner", "mk_c_alcohol", "alcohol", 9, 8, { metres: 2400, open: true, rule: { no: P.late ? "not_now" : null, age: 18, delivery: true } }), L("syrup", "corner", "mk_c_pharmacy", "pharmacy", 4, 8, { metres: 2400, open: true, rule: { delivery: false } }),
     ],
     shops: [
-      shop("kitchen", "sample_shop", "mamas.kitchen", 900, { own: { rule: "fixed", fee: unit(1.5), free_from: unit(20), by: "own_rider", minutes: 35 }, show_offers: true }),
+      shop("kitchen", "sample_shop", "mamas.kitchen", 900, { own: { rule: "fixed", fee: unit(1.5), free_from: unit(20), by: "own_rider", minutes: 35 }, show_offers: true, links: [{ id: "l1", name: "Sample blog", url: "https://blog.example/kitchen" }, { id: "l2", name: "Sample videos", url: "https://videos.example/kitchen" }] }),
       shop("corner", "hint_shop", "corner.shop", 2400, { regular_off_bps: 500, own: { rule: "distance", base: unit(1), per_km: unit(0.5), most_metres: 10_000, by: "own_rider", minutes: 60 }, show_offers: true, pays_up_to: unit(1), site: "https://corner-shop.example/" }),
       shop("music", "sh_music_shop", "sound.house", 5200, { show_offers: true }),
     ],
@@ -228,7 +228,7 @@ let TRAIL: ScreenTrail<Copy> | null = null, BAR: (() => void) | null = null, sho
 /** A shop's own pages carry its colour; LynkMarket itself, a payment and another shop's page never do (106.9). */
 const COLOURS: Record<string, string> = { corner: "#15803D", music: "#B45309" };
 function ownLook(el: HTMLElement): void {
-  const p = M.place, id = P.step || P.check ? "" : p.at === "shop" ? p.id : p.at === "receive" ? p.shop : p.at === "item" ? world().listings.find((x) => x.id === p.id)?.shop ?? "" : "", body = el.querySelector<HTMLElement>(".pwait");
+  const p = M.place, id = P.step || P.check ? "" : p.at === "shop" || p.at === "links" ? p.id : p.at === "receive" ? p.shop : p.at === "item" ? world().listings.find((x) => x.id === p.id)?.shop ?? "" : "", body = el.querySelector<HTMLElement>(".pwait");
   if (body && id) body.style.cssText = ownLookVars(p.at === "item" ? "product_page" : "storefront", { name: "", colour: COLOURS[id] ?? null }, S.dark ? "dark" : "light");
 }
 function draw(): void {
@@ -292,6 +292,7 @@ function load(k: Sample): void {
   if (k === "category") go({ at: "category", id: "pantry" });
   if (k === "item" || k === "out_of_stock") go({ at: "item", id: ID[k === "item" ? "rice" : "soap"]! });
   if (k === "shop") go({ at: "shop", id: "kitchen" });
+  if (k === "links") go({ at: "links", id: "kitchen" });
   if (k.startsWith("betting")) { P.check = "betting"; BETS.typed = ""; BETS.got = null; BETS.bad = ""; if (k === "betting_answer") { BETS.typed = "SAMPLEWIN1"; BETS.doAct("bf:check"); } }
   if (k.startsWith("check")) { P.check = k === "check_issuers" || k === "check_no_issuer" ? "issuers" : { shop: k === "check_empty" ? "corner" : k === "check_issuer" ? "music" : "kitchen" }; if (k === "check_no_issuer") P.find = "zzzz"; if (k === "check_answer") CKS.act("try:real"); if (k === "check_name") CKS.act("try:name"); if (k === "check_bad") CKS.act("try:recalled"); if (k === "check_tell") P.tell = true; }
   if (k === "compare") { M.compare = [ID["rice"]!, ID["oil"]!, ID["headphones"]!]; go({ at: "compare" }); }

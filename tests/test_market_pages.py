@@ -70,6 +70,19 @@ class Pages(unittest.TestCase):
         self.assertEqual([e["payload"] for e in self.events() if e["type"] == "ShopPublicSet"], [{"choice": "feed", "on": True, "role": "manager"}])       # written once, and only what changed
         with self.assertRaises(PermissionError): self.g.view(self.m, "cashier")
 
+    def test_the_links_page_holds_the_shop_s_own_links_and_counts_without_anybody(self):
+        g, m = self.g, self.m
+        with self.assertRaises(PermissionError): g.add_link(m, "cashier", "Our blog", "blog.example")
+        b = g.add_link(m, "manager", " Our blog ", "blog.example/a", now=T0)["link"]; a = g.add_link(m, "owner", "Around town", "https://town.example", now=T0)["link"]
+        self.assertEqual([g.add_link(m, "owner", n, u, now=T0) for n, u in (("our blog", "https://x.example"), ("Bank", "https://lynkornni.com/pay"), ("Mine", "https://account.lynkomni.com/orders"))], [{"why": "name"}, {"why": "address"}, {"why": "address"}])
+        page = g.links_page("mamas.kitchen"); self.assertEqual([(x["name"], x["url"]) for x in page["links"]], [("Around town", "https://town.example"), ("Our blog", "https://blog.example/a")]); self.assertNotIn("days", str(page))
+        self.assertEqual(g.answer("/mamas.kitchen/links"), {"status": 200, "links": m}); self.assertIsNone(g.links_page("nobody"))
+        for i in range(5): g.link_opened("mamas.kitchen", b, T0 + i)
+        g.link_opened("mamas.kitchen", a, T0); g.link_opened("mamas.kitchen", "none", T0)
+        self.assertEqual(g.link_figures(m, "owner", T0), {b: 5, a: None}); self.assertEqual(g.link_figures(m, "owner", T0 + 30 * 86400), {b: None, a: None})
+        g.drop_link(m, "owner", a, now=T0); g.drop_link(m, "owner", a, now=T0)
+        said = [e["payload"] for e in self.events() if e["type"] == "ShopLinksChanged"]; self.assertEqual(said, [{"change": "added", "links": 1, "role": "manager"}, {"change": "added", "links": 2, "role": "owner"}, {"change": "removed", "links": 1, "role": "owner"}])
+
     def test_the_feed_says_what_the_page_says(self):
         self.g.switch(self.m, "manager", "feed", True); b = self.k.put(self.m, "Bread", "pantry", 5, on_hand_milli=0, now=T0); ns = {"g": "http://base.google.com/ns/1.0"}
         rows = {i.find("g:id", ns).text: i for i in ElementTree.fromstring(self.g.feed(self.m).split("\n", 1)[1]).iter("item")}

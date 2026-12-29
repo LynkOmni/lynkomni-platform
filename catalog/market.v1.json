@@ -174,6 +174,15 @@
   "words_most": 3,
   "kinds": ["out_of_stock", "problem", "no_picture", "no_text", "not_bought", "pickup_only", "few_pictures", "short_text", "no_unit"]
  },
+ "links": {
+  "rule": "A shop has one page with its links (shop.lynkomni.com/(username)/links), for its profiles elsewhere and its shop window: the shop itself, its chat, the way there, and up to most links of its own, from A to Z. Only the owner or a manager changes it. An own link is a full https address with a name; one that imitates LynkOmni or opens somebody's private page is refused, and every link that leaves LynkOmni goes through the leaving notice, on an ordinary shop page with no outside code. How often a link was opened is counted only as a total for the shop, never who, and shows from least up.",
+  "most": 10,
+  "name_longest": 40,
+  "address_longest": 300,
+  "inside": ["lynkomni.com", "pay.lynkomni.com", "shop.lynkomni.com"],
+  "days": 30,
+  "least": 5
+ },
  "seller_figures": {
   "rule": "A shop sees what buyers looked for, saw and bought from its own shop, never another shop's and never who. Visits are counted once a day for each item; the mark that keeps one visit from counting twice is a digest and is deleted when its day ends. Fewer than five visits is shown as fewer than five, and a searched word shows only from five visits and never when it holds a number to call, an email or a web address. An ended order is not a sale. Nothing is compared when the earlier period is too small.",
   "days": 28,

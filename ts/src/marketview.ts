@@ -15,15 +15,16 @@ import { noticeHtml } from "./errorbox.js";
 import { mrItemHtml, mrStop, mrStopHtml } from "./marketrulesview.js";
 import { personNameHtml, type ShownName } from "./personname.js";
 import { pictureHtml } from "./placeholder.js";
+import { slPageHtml, type SlLink } from "./shoplinks.js";
 
-export interface MkShopInfo extends MkShop { id: string; name: string; handle: string; metres: number | null; avatarHtml: string; /** The business's own website, if it gave one: always opened through the leaving notice. */ site?: string; returns?: MkReturnRule | null }
+export interface MkShopInfo extends MkShop { id: string; name: string; handle: string; metres: number | null; avatarHtml: string; /** The business's own website, if it gave one: always opened through the leaving notice. */ site?: string; /** Its own links on its links page (ts/src/shoplinks.ts). */ links?: readonly SlLink[]; returns?: MkReturnRule | null }
 export interface MkLook {
   t: (k: string, v?: Record<string, string | number>) => string; esc: (s: string) => string; icon: (id: string) => string; lang: string;
   money: (minor: number, currency: string) => string; num: (n: number, digits?: number) => string; btn: { primary: string; secondary: string }; searchHint: string; listHint: string; amountHint: string;
   /** Draws a link: inside LynkOmni plain, outside through the leaving notice (ts/src/outlink.ts outLinkHtml). */ link?: (href: string, label: string) => string;
   /** A moment in the reader's own words, seconds. */ clock?: (s: number) => string;
 }
-export type MkPlace = { at: "home" } | { at: "category"; id: string } | { at: "item"; id: string } | { at: "picture"; item: string; pic: string } | { at: "shop"; id: string } | { at: "compare" } | { at: "basket" } | { at: "saved"; list: string } | { at: "again" } | { at: "ask" } | { at: "look" } | { at: "order" | "report" | "return" | "review"; order: string } | { at: "list"; name: string; items: string[] } | { at: "receive"; shop: string };
+export type MkPlace = { at: "home" } | { at: "category"; id: string } | { at: "item"; id: string } | { at: "picture"; item: string; pic: string } | { at: "shop"; id: string } | { at: "links"; id: string } | { at: "compare" } | { at: "basket" } | { at: "saved"; list: string } | { at: "again" } | { at: "ask" } | { at: "look" } | { at: "order" | "report" | "return" | "review"; order: string } | { at: "list"; name: string; items: string[] } | { at: "receive"; shop: string };
 /** A saved list: the price on the day an item was saved, so a lower one can be shown. `share` is the address of the link, or "". */
 export interface MkList { id: string; name: string; items: { id: string; price: number; currency: string }[]; share: string }
 /** The person's own orders, newest first (ts/src/marketcare.ts). */
@@ -47,6 +48,7 @@ export function mkAddress(p: MkPlace, w: MkWorld): string {
   switch (p.at) {
     case "category": return `/explore/${slug(p.id)}`;
     case "shop": return `/${shop(p.id)}`;
+    case "links": return `/${shop(p.id)}/links`;
     case "item": { const x = w.listings.find((y) => y.id === p.id); return x ? `/${shop(x.shop)}/${slug(x.category)}/${mkItemPart(x)}` : "/"; }
     case "picture": { const x = mkAddress({ at: "item", id: p.item }, w); return x === "/" ? x : `${x}?step=picture`; }
     case "compare": return "/?step=compare";
@@ -70,6 +72,7 @@ export function mkPlaceName(p: MkPlace, s: MkState, w: MkWorld, t: MkLook["t"]):
     case "item": return item(p.id);
     case "picture": return item(p.item);
     case "shop": return shop(p.id);
+    case "links": return t("mkd_pl_title");
     case "receive": return shop(p.shop);
     case "compare": return t("mk_compare");
     case "basket": return t("mk_basket");
@@ -88,6 +91,7 @@ export function mkAbove(p: MkPlace, w: MkWorld): MkPlace[] {
   if (p.at === "home") return [];
   if (p.at === "item") { const x = w.listings.find((y) => y.id === p.id); return x ? [home, { at: "shop", id: x.shop }] : [home]; }
   if (p.at === "picture") { const i: MkPlace = { at: "item", id: p.item }; return [...mkAbove(i, w), i]; }
+  if (p.at === "links") return [home, { at: "shop", id: p.id }];
   return ["order", "report", "return", "review"].includes(p.at) ? [home, { at: "again" }] : [home];
 }
 const shopOf = (w: MkWorld, id: string): MkShopInfo | undefined => w.shops.find((s) => s.id === id);
@@ -268,6 +272,7 @@ function receiveHtml(s: MkState, w: MkWorld, o: MkLook, id: string): string {
 }
 export function mkHtml(s: MkState, w: MkWorld, o: MkLook): string {
   const p = s.place;
+  const lk = p.at === "links" ? shopOf(w, p.id) : undefined; if (lk) return slPageHtml({ ...lk, links: lk.links ?? [] }, `mk:shop:${lk.id}`, { t: o.t, esc: o.esc, icon: o.icon, link: o.link ?? ((h, l) => `<a href="${o.esc(h)}">${o.esc(l)}</a>`) });
   const body = p.at === "item" ? itemHtml(s, w, o, p.id) : p.at === "picture" ? pictureHtmlOf(s, w, o, p.item, p.pic) : p.at === "compare" ? mkCompareHtml(s, w, o) : p.at === "basket" ? basketHtml(s, w, o) : p.at === "saved" ? savedHtml(s, w, o, p.list) : p.at === "again" ? againHtml(s, w, o) : p.at === "look" ? mlHtml(s.look, s.lookBad, w.listings, (x) => cardHtml(x, s, w, o), o) : p.at === "ask" ? mhAskHtml(s.help, helpWorld(w), s.past, (x, more) => cardHtml(x, s, w, o, more), o) : p.at === "order" || p.at === "report" || p.at === "return" || p.at === "review" ? careHtml(s, w, o, p.at, p.order) : p.at === "list" ? sharedHtml(s, w, o, p.name, p.items) : p.at === "receive" ? receiveHtml(s, w, o, p.shop) : browseHtml(s, w, o);
   return `<div class="mk">${barHtml(s, o)}${told(s, o)}${body}</div>`;
 }

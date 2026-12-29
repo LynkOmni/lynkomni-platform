@@ -465,5 +465,17 @@
  "mkb_bought": "If you bought one to check: add the bill",
  "mkb_sure": "This is true to the best of my knowledge.",
  "mkb_after": "The shop can answer within {n} hours. Then people decide.",
- "mkb_paused": "Many of your reports were refused. You can report again from {date}."
+ "mkb_paused": "Many of your reports were refused. You can report again from {date}.",
+ "mk_l_chat": "Chat with the shop",
+ "mkd_pl_title": "Links page",
+ "mkd_pl_how": "One page with your shop, your chat and your other pages. Put its address in your profiles.",
+ "mkd_pl_name": "Name of the link",
+ "mkd_pl_name_x": "Our blog",
+ "mkd_pl_url": "Web address",
+ "mkd_pl_add": "Add this link",
+ "mkd_pl_bad": "This web address cannot be used.",
+ "mkd_pl_bad_how": "Type the full address of a public page.",
+ "mkd_pl_full": "The page holds {n} links at most. Remove one first.",
+ "mkd_pl_seen": "Opened in the last 30 days: {n}",
+ "mkd_pl_few": "Opened in the last 30 days: fewer than {n}"
 }
