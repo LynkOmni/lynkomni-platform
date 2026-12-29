@@ -70,7 +70,7 @@
 .askbox .cmd-input, .askbox input { min-inline-size: 0; }   /* the Ask box shrinks to narrow device panels (the scanner, a watch) instead of spilling */
 .askbox input { inline-size: 100%; }
 .asres { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-.asres li { padding: 10px; border-radius: var(--radius-control); background: var(--bg-subtle); } .asres p { margin: 4px 0 0; overflow-wrap: anywhere; }
+.asres li { padding: 10px; border-radius: var(--radius-control); background: var(--bg-subtle); } .asres p { margin: 4px 0 0; white-space: pre-line; overflow-wrap: anywhere; }
 .confirmcard, .asreceipt { display: grid; gap: 8px; padding: 12px; border-radius: var(--radius-control); border: 1px solid var(--border-subtle); background: var(--bg-surface); }
 .asreceipt { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; border-color: var(--status-success-border); background: var(--status-success-bg); color: var(--status-success-text); }
 .asreceipt .link { color: var(--status-success-text); text-decoration: underline; }   /* the links take the receipt's own readable colour in light and dark */

@@ -109,6 +109,46 @@
   },
   {
    "@type": "Question",
+   "name": "Hoe annuleer ik een boeking?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Open uw boeking en kies Annuleren. U ziet wat u terugkrijgt voordat u ja zegt."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Mijn bestelling is niet aangekomen. Wat kan ik doen?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Open de bestelling en laat het de winkel weten. Antwoordt die niet binnen 48 uur, dan beslist iemand van LynkSupport."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Houdt LynkOmni mijn geld vast als ik het wissel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Nee. Een partner met vergunning verplaatst het geld, en alleen het antwoord van die partner rondt een wissel af."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Werkt de kaart zonder internet?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ja. Download het gebied naar uw telefoon zolang u nog internet hebt."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Wie kan de schoolgegevens van mijn kind zien?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Het schoolpersoneel dat ze nodig heeft, en de ouders of voogden aan wie de school en de wet dat toestaan."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Hoe ontmoet ik een koper of verkoper veilig?",
    "acceptedAnswer": {
     "@type": "Answer",

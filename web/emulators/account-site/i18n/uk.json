@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "uk",
  "native": "Українська",
- "source_sha256": "ae15c7e98353b7b153fa61d0c15907614e42aaa30981c0010f94cf28c326360a",
+ "source_sha256": "ce806898f643bcf9dd63428d9eed1b2c46d822fc7101b962d050f12888bf754a",
  "texts": {
   "active_sessions": "Активні сеанси",
   "add_passkey": "Додати ключ доступу",
@@ -187,7 +187,7 @@
   "overview_security_todo": "Додайте другий пристрій",
   "overview_welcome": "Вітаємо, {name}",
   "page_answers": "Мої відповіді",
-  "page_assist": "Історія LynkAssist",
+  "page_assist": "Чат із LynkAssist",
   "page_attendance": "Мої дані (відвідуваність)",
   "page_billing": "Підписки й оплата",
   "page_businesses": "Бізнеси та організації",

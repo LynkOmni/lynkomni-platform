@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "bb5d06a572fbf3159f6981ed955a0b4e82e186f5a688e21eb657dba7ec65887b",
+ "source_sha256": "b5ccad17587c9df4fe5e204f876db5f481a2d00c27adc398aecf6c7e02b8d272",
  "texts": {
   "aq_acts": "Puwede itong kumilos matapos umoo ang tao.",
   "aq_all": "Lahat ng ginagawa ng LynkAssist",
@@ -375,6 +375,17 @@
   "si_x_stop": "Tatlong tao ang nagsabing nilinlang sila nito",
   "si_x_why": "Para handa na ang mga order mo pagdating mo",
   "si_yes": "Oo, puwedeng gamitin ng lahat",
-  "title": "Sentro ng kontrol"
+  "title": "Sentro ng kontrol",
+  "rd_done": "Na-save ang hangganan.",
+  "rd_model": "Modelong AI",
+  "rd_most": "Pinakamataas na gastos kada buwan ({currency})",
+  "rd_near": "Halos ubos na ang hangganan.",
+  "rd_none": "Walang nakatakdang hangganan. Sarado pa ang mga libreng chat sa server.",
+  "rd_owner": "Ang may-ari lang ang nagtatakda ng hangganan.",
+  "rd_reached": "Naabot na ang hangganan. Maghihintay sa susunod na buwan ang mga libreng chat sa server; tuloy ang mga bayad na plan.",
+  "rd_set": "Itakda ang hangganan",
+  "rd_title": "Server ng LynkRian ngayong buwan",
+  "rd_used": "{used} ang nagamit sa {limit}",
+  "rd_whole": "Isulat ang buong halaga."
  }
 }

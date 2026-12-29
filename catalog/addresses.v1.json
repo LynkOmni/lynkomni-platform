@@ -634,7 +634,9 @@
   "/health/cover/report",
   "/e/gate/desk",
   "/gate/kiosk",
-  "/school/staff"
+  "/school/staff",
+  "/assistant/chat",
+  "/e/assistant/chat"
  ],
  "redirects": {
   "/terms": "/legal/terms",
@@ -903,7 +905,8 @@
    "/map",
    "/business/settings/work-apps",
    "/business/settings/passes",
-   "/search-research"
+   "/search-research",
+   "/assistant/chat"
   ],
   "storefront_only": [
    "/e/academy/listings",

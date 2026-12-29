@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "f891affe0d8e43d533eed1a60ca430fbfaf9de332166603df8863ae66f592b5f",
+ "source_sha256": "9a177ccbf7c86dec33b361889ba292343edf82f9e6c33c858246e94c7eceaeb2",
  "texts": {
   "nm_academy": "ڪورس ۽ تربيت",
   "nm_acc": "حساب ڪتاب",
@@ -74,6 +74,7 @@
   "nm_recover": "ناڪام ادائگين جي واپسي",
   "nm_renamed": "{old} جو نئون نالو: {name}. ٻيو ڪجهه به نٿو بدلجي.",
   "nm_rewards": "وفاداري",
+  "nm_rian": "AI دماغ",
   "nm_safety": "حفاظت ۽ رپورٽ",
   "nm_say": "ائين چئو: {spoken}",
   "nm_school": "اسڪول جو انتظام",

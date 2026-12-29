@@ -1471,6 +1471,14 @@
    "side": "internal"
   },
   {
+   "address": "/assistant/chat",
+   "side": "internal"
+  },
+  {
+   "address": "/e/assistant/chat",
+   "side": "external"
+  },
+  {
    "address": "/",
    "side": "internal"
   },
@@ -3047,6 +3055,14 @@
   {
    "path": "/school/staff",
    "kind": "workspace_only"
+  },
+  {
+   "path": "/assistant/chat",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/e/assistant/chat",
+   "kind": "mirrored"
   }
  ],
  "twins": [
@@ -3501,6 +3517,10 @@
   {
    "workspace": "/search-research",
    "storefront": "/e/search-research"
+  },
+  {
+   "workspace": "/assistant/chat",
+   "storefront": "/e/assistant/chat"
   }
  ],
  "moved": [

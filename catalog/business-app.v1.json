@@ -497,6 +497,13 @@
    "path": "/assistant"
   },
   {
+   "id": "assistant_chat",
+   "path": "/assistant/chat",
+   "items": [
+    "assistant_chat"
+   ]
+  },
+  {
    "id": "cards",
    "blueprint": "41 E, 33",
    "items": [
@@ -866,6 +873,7 @@
    "blueprint": "75, 112 (enterprise step 7, AST-01)",
    "service_section": 7,
    "items": [
+    "ag_agents",
     "ag_suggest",
     "ag_outlook",
     "ag_runs",

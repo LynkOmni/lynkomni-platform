@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "ae15c7e98353b7b153fa61d0c15907614e42aaa30981c0010f94cf28c326360a",
+ "source_sha256": "ce806898f643bcf9dd63428d9eed1b2c46d822fc7101b962d050f12888bf754a",
  "texts": {
   "active_sessions": "有効なセッション",
   "add_passkey": "パスキーを追加",
@@ -187,7 +187,7 @@
   "overview_security_todo": "2 台目の端末を追加",
   "overview_welcome": "こんにちは、{name} さん",
   "page_answers": "自分の回答",
-  "page_assist": "LynkAssistの履歴",
+  "page_assist": "LynkAssist とチャット",
   "page_attendance": "自分の情報（勤怠）",
   "page_billing": "サブスクリプションと請求",
   "page_businesses": "ビジネスと組織",

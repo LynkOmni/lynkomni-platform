@@ -109,6 +109,46 @@
   },
   {
    "@type": "Question",
+   "name": "Come annullo una prenotazione?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Apra la prenotazione e scelga Annulla. Prima di dire sì vede che cosa le viene restituito."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Il mio ordine non è arrivato. Che cosa posso fare?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Apra l'ordine e avvisi il negozio. Se non risponde entro 48 ore, decide una persona di LynkSupport."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "LynkOmni trattiene i miei soldi quando li cambio?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Un partner autorizzato sposta il denaro, e solo la sua risposta completa un cambio."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "La mappa funziona senza internet?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Sì. Scarichi la zona sul telefono finché ha ancora internet."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Chi può vedere i dati scolastici di mio figlio?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Il personale della scuola che ne ha bisogno, e i genitori o tutori autorizzati dalla scuola e dalla legge."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Come incontro in sicurezza chi compra o vende?",
    "acceptedAnswer": {
     "@type": "Answer",

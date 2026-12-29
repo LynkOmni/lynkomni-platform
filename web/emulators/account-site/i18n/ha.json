@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "ae15c7e98353b7b153fa61d0c15907614e42aaa30981c0010f94cf28c326360a",
+ "source_sha256": "ce806898f643bcf9dd63428d9eed1b2c46d822fc7101b962d050f12888bf754a",
  "texts": {
   "active_sessions": "Zaman da ke aiki",
   "add_passkey": "Ƙara maɓallin shiga",
@@ -187,7 +187,7 @@
   "overview_security_todo": "Ƙara na'ura ta biyu",
   "overview_welcome": "Sannu {name}",
   "page_answers": "Amsoshina",
-  "page_assist": "Tarihin LynkAssist",
+  "page_assist": "Yi hira da LynkAssist",
   "page_attendance": "Bayanaina (halartar aiki)",
   "page_billing": "Rajista da biyan kuɗi",
   "page_businesses": "Kasuwanci da ƙungiyoyi",

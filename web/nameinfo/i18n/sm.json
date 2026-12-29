@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "ac086b2677fed909a2af5657b5bad189b10043ab89a49f418093d23a03732748",
+ "source_sha256": "a320ab307911ee9d06a9d34845d8c4433025bf25654103c92007059094936d93",
  "texts": {
   "nma_academy": "Fai ma auai i vasega ma lesona ma tusi faʻamaonia.",
   "nma_acc": "Ia lelei au tusi, tupe faʻaalu ma lipoti.",
@@ -55,6 +55,7 @@
   "nma_queue": "Tufa pepa ma valaau tagata i lea taimi ma lea taimi, e aunoa ma le motusia.",
   "nma_recover": "Mulimuli i totogi na le manuia ina ia mafai ona toe totogi tagata faʻatau.",
   "nma_rewards": "Taui tagata faʻatau faʻamaoni i togi, ofo ma kata meaalofa.",
+  "nma_rian": "Le AI i totonu o LynkAssist e taliina fesili tatala ma siaki numera.",
   "nma_safety": "Lipoti se faʻafitauli saogalemu ma maua vave se fesoasoani.",
   "nma_school": "Faʻatautaia se aʻoga: vasega, totogi, maka ma matua.",
   "nma_sdk": "Pusa koti ua sauni mo le fausiaina o polokalame.",

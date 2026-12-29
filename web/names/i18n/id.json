@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "f891affe0d8e43d533eed1a60ca430fbfaf9de332166603df8863ae66f592b5f",
+ "source_sha256": "9a177ccbf7c86dec33b361889ba292343edf82f9e6c33c858246e94c7eceaeb2",
  "texts": {
   "nm_academy": "Kursus & pelatihan",
   "nm_acc": "Akuntansi",
@@ -74,6 +74,7 @@
   "nm_recover": "Pemulihan pembayaran gagal",
   "nm_renamed": "{old} punya nama baru: {name}. Tidak ada hal lain yang berubah.",
   "nm_rewards": "Loyalitas",
+  "nm_rian": "Otak AI",
   "nm_safety": "Keamanan dan pelaporan",
   "nm_say": "Cara mengucapkan: {spoken}",
   "nm_school": "Manajemen sekolah",

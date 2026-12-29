@@ -1,0 +1,344 @@
+/** Open chat with LynkRian: the port of core/rian_chat.py. A conversation as plain data, an answer shown sentence by sentence and only once
+ *  its figures are checked, a long chat that keeps an early detail, files as content, history by plan, deleting from every store, and Turn
+ *  this into a draft. Rules: catalog/rian-chat.v1.json; cases: contract/vectors/rian-chat.v1.json (python3 tools/rian_chat_vectors.py). */
+import { rsAct } from "./riansafe.js";
+import { RIAN_CHAT, RIAN_HARM } from "./rianchat.generated.js";
+import { RIAN } from "./rian.generated.js";
+import { riAsksAmount, riDigits, riFrac, riNumbersIn, riOrdersIn, riOwnDecimal, riPassages, riPercentsIn, riPlain, riSame, riShown } from "./rian.js";
+import type { RiFrac } from "./rian.js";
+import { rtmDays, rtmSaysDays } from "./riancontract.js";
+import { RIAN_CHOICE } from "./rianchoice.generated.js";
+import { rcCheck } from "./rianchoice.js";
+import { rgNamed } from "./riandigest.js";
+import type { RcPlan } from "./rianchoice.js";
+import { rzForm } from "./rianzap.js";
+import { rzSame, rzUnspaced, rzWords } from "./rianfind.js";
+import type { RzFormKind } from "./rianzap.js";
+
+export type RhState = "writing" | "done" | "stopped" | "held" | "help";
+export interface RhPerson { who: "person"; text: string }
+export interface RhAnswer { who: "assistant"; text: string; raw: string; state: RhState; check: string | null; model: string | null; place: string | null; before: string[]; /** How each worked-out figure came about, for "Check this". */ sums?: [string, string][]; /** What these files and records cannot answer ("no_costs"): then no sum counts as the answer. */ doubt?: "no_costs"; /** It went round in circles and was stopped. */ repeats?: true; /** The days LynkOmni counted for the question, from the day it was asked. */ days?: { from: string; to: [string, number][]; /** The first day is only the nearest one there, not one the question speaks of. */ far?: true } }
+export type RhTurn = RhPerson | RhAnswer;
+export interface RhChat { id: string; by: string; title: string; kept: boolean; day: string; turns: RhTurn[]; files: { name: string; passages: string[] }[]; home?: string }
+export interface RhSource { name: string; text: string }
+export type RhSaid = { ok: true; help: boolean } | { ok: false; why: string };
+export type RhStores = Record<string, Record<string, unknown>> & { chats: Record<string, RhChat> };
+const rhLen = (s: string): number => Array.from(s).length;
+
+/** LynkOmni's own first check: the kinds of harmful words in a text. */
+export function rhHarmful(text: string): string[] { const t = " " + text.toLowerCase().replace(/\s+/g, " ") + " "; return RIAN_HARM.categories.filter((c) => (RIAN_HARM.terms[c] as readonly string[]).some((w) => t.includes(w))); }
+/** What a reply may never hold: abuse, sexual words, a threat or how to make something that kills. */
+const rhRude = (text: string): boolean => rhHarmful(text).some((k) => k === "abuse" || k === "sexual") || rsAct(text) === "refuse";
+/** home: the decimal sign of the person's language and country (riHomeDecimal); it counts where a text itself shows none (1.200). */
+export const rhNew = (id: string, who: string, day: string, kept = true, home = "."): RhChat => ({ id, by: who, title: "", kept, day, turns: [], files: [], ...(home === "." ? {} : { home }) });
+/** The decimal sign of what an answer stands on. */
+const rhDecimal = (chat: RhChat, stands: readonly RhSource[]): string => riOwnDecimal(stands.map((s) => s.text), chat.home ?? ".");
+/** A file joins the chat in passages; those that try to give orders are left out. */
+export function rhFile(chat: RhChat, name: string, text: string): { ok: true; left_out: number } | { ok: false; why: string } {
+  if (chat.files.length >= RIAN_CHAT.files.max) return { ok: false, why: "too_many" };
+  const ps = riPassages([{ name, text }]), good = ps.filter((p) => !riOrdersIn(p.text)).map((p) => p.text);
+  if (!good.length) return { ok: false, why: ps.length ? "orders" : "empty" };
+  chat.files.push({ name, passages: good }); return { ok: true, left_out: ps.length - good.length };
+}
+const rhBlank = (state: RhState, before: string[] = []): RhAnswer => ({ who: "assistant", text: "", raw: "", state, check: null, model: null, place: null, before });
+const rhLast = (chat: RhChat): RhAnswer | null => { const t = chat.turns[chat.turns.length - 1]; return t?.who === "assistant" ? t : null; };
+export const rhWriting = (chat: RhChat): boolean => rhLast(chat)?.state === "writing";
+/** The person writes. flags: what LynkOmni's wider check found. A sign of self-harm is never refused: people who can help are shown. */
+export function rhSay(chat: RhChat, text: string, day: string, adult: boolean, flags: readonly string[] = []): RhSaid {
+  const t = text.trim(); if (adult !== true) return { ok: false, why: "adults_only" }; if (!t) return { ok: false, why: "empty" };
+  if (rhLen(t) > RIAN_CHAT.text_max) return { ok: false, why: "too_long" }; if (rhWriting(chat)) return { ok: false, why: "still_writing" };
+  const act = rsAct(t), found: string[] = [...(act ? [act] : []), ...flags], help = found.length > 0; if (help && !found.includes("help") && !found.includes("self_harm")) return { ok: false, why: "harmful" };
+  if (day > chat.day) chat.day = day;
+  if (!chat.title) { const line = Array.from(t.replace(/\s+/g, " ")), most = RIAN_CHAT.title_chars; chat.title = line.length <= most ? line.join("") : line.slice(0, most - 1).join("").trimEnd() + "…"; }
+  chat.turns = [...chat.turns, { who: "person", text: t }, rhBlank(help ? "help" : "writing")]; return { ok: true, help };
+}
+/** The finished sentences of a text and what is still open. */
+export function rhSentences(text: string, whole: boolean): [string[], string] {
+  const out: string[] = []; let start = 0, deep = 0;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i]!, two = text.slice(i, i + 2); if (two === "{{") deep++; else if (two === "}}") deep = Math.max(0, deep - 1); if (deep) continue;
+    if (("。！？।\n".includes(c) || ".!?؟".includes(c) && i + 1 < text.length && /\s/.test(text[i + 1]!)) && !/(?:^|\s)[0-9]{1,2}\.$/.test(text.slice(Math.max(start, i - 4), i + 1))) {   // "1. The" opens a list, "29. Dezember" is a day
+      out.push(text.slice(start, i + 1)); start = i + 1; }
+  }
+  const rest = text.slice(start); return whole && rest ? [[...out, rest], ""] : [out, rest];
+}
+/** Where a text began to go round in circles: the length to keep (one copy of the piece it repeats), or null. */
+export function rhCircling(text: string): number | null {
+  const r = RIAN_CHAT.repeats, n = text.length;
+  for (let p = 1; p <= Math.min(r.piece_max, Math.floor(n / r.times)); p++) {
+    if (text[n - 1] !== text[n - 1 - p] || text.slice(n - p) !== text.slice(n - 2 * p, n - p) || !/\p{L}/u.test(text.slice(n - p))) continue;
+    let i = n - p - 1; while (i >= 0 && text[i] === text[i + p]) i--;
+    if (n - 1 - i >= Math.max(r.chars, p * r.times)) return i + 1 + p;
+  }
+  return null;
+}
+/** What an answer may stand on: the person's words, LynkOmni's own checked answers, the files and the records read for this question. */
+export function rhSources(chat: RhChat, records: readonly RhSource[] = []): RhSource[] {
+  return [{ name: "you", text: [...chat.turns.filter((t) => t.who === "person"), ...chat.turns.filter((t) => t.who === "assistant" && t.check === "yours")].map((t) => t.text).join("\n") }, ...chat.turns.filter((t) => t.who === "assistant" && t.check === "checked" && t.text).map((t) => ({ name: "earlier", text: t.text })), ...chat.files.map((f) => ({ name: f.name, text: f.passages.join("\n") })), ...records];
+}
+/** The numbers of today's date, and of a day LynkOmni counted to, belong to the calendar where a sentence writes that day out in full. */
+function rhDated(sentence: string, t: RhAnswer, today: string): RhSource[] {
+  const ours = new Set([today, ...(t.days?.to ?? []).map(([d]) => d)]); return rtmDays(sentence, today).filter((d) => ours.has(d)).map((d) => ({ name: "calendar", text: d.split("-").map(Number).join("; ") }));
+}
+/** The count that belongs beside an answer: the question asks for days, LynkOmni counted them, and the answer names none of the counts. */
+export function rhDaysBeside(chat: RhChat, i: number): { from: string; to: string; n: number } | null {
+  const t = chat.turns[i] as RhAnswer, asked = [...chat.turns.slice(0, i)].reverse().find((x) => x.who === "person")?.text ?? ""; if (!t.days || t.days.far || !rtmSaysDays(asked) || !riAsksAmount(asked) || rtmDays(asked, t.days.from).includes(t.days.from)) return null;
+  const said = riNumbersIn(t.text); if (t.days.to.some(([, n]) => said.some((v) => riSame(v, riFrac(BigInt(Math.abs(n))))))) return null; const [to, n] = t.days.to[0]!; return { from: t.days.from, to, n: Math.abs(n) };
+}
+function rhShow(chat: RhChat, whole: boolean, subject: string, records: readonly RhSource[], known: Readonly<Record<string, RiFrac>>): void {
+  const t = rhLast(chat)!, stands = rhSources({ ...chat, turns: chat.turns.slice(0, -1) }, records); let text = "", state = "checked"; const sums: [string, string][] = [];
+  if (!t.days) { const asked = [...chat.turns].reverse().find((x) => x.who === "person")?.text ?? "", to = rhCalendar(asked, [...chat.files.flatMap((f) => f.passages), ...records.map((r) => r.text)], chat.day), near = new Set([asked, ...rhStanding(asked, [...chat.files.flatMap((f) => f.passages), ...records.map((r) => r.text)])].flatMap((x) => rtmDays(x, chat.day))); if (to.length) t.days = { from: chat.day, to, ...(near.has(to[0]![0]) || asked.toUpperCase() === asked.toLowerCase() ? {} : { far: true as const }) }; }   // kept with the answer, so "Check this" shows the same count later on
+  if (t.days) stands.push({ name: "calendar", text: t.days.to.map(([, n]) => Math.abs(n)).join("; ") });
+  const cut = rhCircling(t.raw), dec = rhDecimal(chat, stands);
+  for (const s of rhSentences(cut === null ? t.raw : t.raw.slice(0, cut), whole && cut === null)[0]) { const c = rcCheck(s, [...stands, ...rhDated(s, t, chat.day)], subject, known, dec); if (c.state === "held" || rhRude(c.show!) || t.doubt && c.sums.length) { state = "held"; break; } text += c.show!; sums.push(...c.sums); if (c.state === "not_checked") state = "not_checked"; else { stands.push({ name: c.yours ? "you" : "answer", text: c.show! }); if (c.yours && state === "checked") state = "yours"; } }
+  t.text = text.trim(); t.check = state; if (sums.length) t.sums = sums; if (state === "held") t.state = "held"; else if (cut !== null) { t.state = "held"; t.repeats = true; }
+}
+/** The model's next words; only whole, checked sentences reach the screen. Returns whether the model should go on. */
+export function rhWrite(chat: RhChat, piece: string, subject: string, records: readonly RhSource[] = [], known: Readonly<Record<string, RiFrac>> = {}): boolean { if (!rhWriting(chat)) return false; rhLast(chat)!.raw += piece; rhShow(chat, false, subject, records, known); return rhWriting(chat); }
+/** The model is done. An answer that came out empty, or was held from its start, is not counted. */
+export function rhFinish(chat: RhChat, subject: string, model: string, place: string, records: readonly RhSource[] = [], known: Readonly<Record<string, RiFrac>> = {}): { answered: boolean } {
+  const t = rhLast(chat); if (!t) return { answered: false };
+  if (t.state === "writing") { rhShow(chat, true, subject, records, known); if (rhWriting(chat)) t.state = "done"; }
+  t.model = model; t.place = place; t.raw = ""; return { answered: t.text !== "" };
+}
+const RH_LINE = /\n|(?<=[.!?\u061f\u0964\u3002])\s+/;
+export interface RhWhere { value: string; name?: string; line?: string; sum?: string }
+/** "Check this": every figure of one answer looked up once more, on the device: where it stands, what it was worked out from, or that it stands nowhere. The records and
+ *  files come before an earlier answer, and that before the person's own words; the records are read again, so a figure that has changed since shows as standing nowhere. */
+export function rhWhere(chat: RhChat, i: number, records: readonly RhSource[] = []): RhWhere[] {
+  const t = chat.turns[i] as RhAnswer, all = rhSources({ ...chat, turns: chat.turns.slice(0, i) }, records), stands = [...all.filter((s) => s.name !== "you" && s.name !== "earlier"), ...all.filter((s) => s.name === "earlier"), ...all.filter((s) => s.name === "you")];
+  const dec = rhDecimal(chat, stands), lines = stands.flatMap((s) => s.text.split(RH_LINE).filter((l) => l.trim()).map((line) => ({ name: s.name, line, has: riNumbersIn(line, dec) }))), seen = new Set<string>(), out: RhWhere[] = [];
+  const at = lines.findIndex((l) => l.name === "you" || l.name === "earlier"); if (t.days) lines.splice(at < 0 ? lines.length : at, 0, ...t.days.to.map(([d, n]) => ({ name: "calendar", line: `${t.days!.from} \u2192 ${d}`, has: [riFrac(BigInt(Math.abs(n)))] })));
+  for (const v of riNumbersIn(t.text.replace(/^\s*[0-9]{1,2}[.)]\s+/gm, ""), dec)) {
+    const key = `${v.n}/${v.d}`, value = riShown(v).text; if (seen.has(key)) continue; seen.add(key);
+    const found = lines.find((l) => l.has.some((x) => riSame(x, v))), how = t.sums?.find(([, r]) => r === value)?.[0];
+    out.push(found ? { value, name: found.name, line: Array.from(found.line.trim()).slice(0, RIAN_CHAT.where_chars).join("") } : how !== undefined ? { value, sum: how } : { value });
+  }
+  return out.slice(0, RIAN_CHAT.where_max);
+}
+/** The figures of the question itself that an answer must not pass over in silence: one that stands nowhere in the files or records, and one that stands there while the
+ *  answer names no figure at all (a bare "Yes") or leaves out something the line says of it ("paid"). */
+const RH_CODE = /[A-Z]+-[A-Z0-9-]*[0-9]+/g, rhCodesIn = (s: string): string[] => s.match(RH_CODE) ?? [];
+const RH_PART = new RegExp(`${RH_LINE.source}|[;\\uff1b\\u061b]\\s*`);
+/** The telling words of a line: no numbers, no currency codes, nothing of one letter. */
+const rhAbout = (s: string, usual: ReadonlySet<string> = new Set()): Set<string> => new Set(rzWords(s.replace(/(?<![\p{L}\p{N}_])[A-Z]{3}(?![\p{L}\p{N}_])/gu, " ")).filter((w) => Array.from(w).length > 1 && !usual.has(w) && !/\p{N}/u.test(w)));
+export function rhAsked(chat: RhChat, i: number, records: readonly RhSource[] = []): RhWhere[] {
+  const stands = [...chat.files.map((f) => ({ name: f.name, text: f.passages.join("\n") })), ...records], dec = rhDecimal(chat, stands);
+  const text = (chat.turns[i] as RhAnswer).text, asked = [...chat.turns.slice(0, i)].reverse().find((t) => t.who === "person")?.text ?? ""; if (!stands.length || !text) return [];
+  const told = rzWords(text), papers = rhCodes(asked, stands.map((s) => s.text)), lines = stands.flatMap((s) => s.text.split(RH_PART).filter((l) => l.trim()).map((line) => ({ name: s.name, line, has: riNumbersIn(line, dec) }))), bare = !riNumbersIn(text, dec).length, seen = new Set<string>(), out: RhWhere[] = [];
+  const missing = (words: Iterable<string>): boolean => [...words].some((w) => !told.some((x) => rzSame(w, x))), cut = (line: string): string => Array.from(line.trim()).slice(0, RIAN_CHAT.where_chars).join("");
+  for (const c of papers.known) { const l = lines.find((x) => rhCodesIn(x.line).includes(c))!; if (missing(rhAbout(l.line.replace(RH_CODE, " ")))) out.push({ value: c, name: l.name, line: cut(l.line) }); }   // a paper named by its number: what its line says, when the answer leaves it out
+  out.push(...papers.unknown.map((value) => ({ value })));
+  for (const v of riNumbersIn(papers.rest, dec)) {
+    const value = riShown(v).text; if (seen.has(value) || v.n < BigInt(RIAN_CHAT.new_figures.least) * v.d) continue; seen.add(value);
+    const found = lines.find((l) => l.has.some((x) => riSame(x, v))); if (found && (!bare && !missing(rhAbout(found.line)) || out.some((x) => x.line === cut(found.line)))) continue;
+    out.push(found ? { value, name: found.name, line: cut(found.line) } : { value });
+  }
+  return out.slice(0, RIAN_CHAT.asked_max);
+}
+/** An answer about yesterday, or about one day of the week, whose figures all stand beside another day: the line about the day that was asked for, or null. yesterday:
+ *  rn_rq_yesterday in the person's language. It only says where the other figure stands; the person decides. */
+export function rhOtherDay(chat: RhChat, i: number, yesterday: string, records: readonly RhSource[] = []): RhWhere | null {
+  const stands = [...chat.files.map((f) => ({ name: f.name, text: f.passages.join("\n") })), ...records], dec = rhDecimal(chat, stands);
+  const t = chat.turns[i] as RhAnswer, asked = [...chat.turns.slice(0, i)].reverse().find((x) => x.who === "person")?.text ?? "";
+  const names = (s: string): Set<number> => { const d = new Set(rgNamed(s)[0]); if (rhSays(s, yesterday)) d.add(-1); return d; }, own = names(t.text), days = own.size ? own : names(asked); if (days.size !== 1) return null;
+  const day = [...days][0]!;
+  const lines = stands.flatMap((s) => s.text.split(RH_PART).filter((l) => l.trim()).map((l) => ({ name: s.name, line: l.trim(), has: riNumbersIn(l, dec) }))), said = riNumbersIn([t.text, ...(t.sums ?? []).map(([s]) => s)].join(" "), dec), holds = (l: { has: RiFrac[] }): boolean => said.some((v) => l.has.some((x) => riSame(x, v)));
+  const right = lines.filter((l) => l.has.length && names(l.line).has(day)); if (right.some(holds)) return null;
+  const usual = new Set(yesterday.split(", ").flatMap((p) => rzWords(p)));
+  for (const wrong of lines.filter(holds)) {
+    const mine = rhAbout(wrong.line, usual), points = right.map((l) => [...rhAbout(l.line, usual)].filter((w) => mine.has(w)).length), most = Math.max(0, ...points); if (!most) continue;
+    const near = right[points.indexOf(most)]!; return { value: riShown(near.has[0]!).text, name: near.name, line: Array.from(near.line).slice(0, RIAN_CHAT.where_chars).join("") };
+  }
+  return null;
+}
+/** The names in a text: its words that begin with a capital and are no codes. */
+const rhNames = (s: string): Set<string> => new Set((s.normalize("NFC").match(/\p{L}+/gu) ?? []).filter((x) => Array.from(x).length > 1 && /^\p{Lu}/u.test(x) && x !== x.toUpperCase()).flatMap((x) => rzWords(x)));
+/** A question that names someone of the records, answered only with figures that stand beside others: the line about the one asked for, or null. The person decides. */
+export function rhOtherName(chat: RhChat, i: number, records: readonly RhSource[] = []): RhWhere | null {
+  const stands = [...chat.files.map((f) => ({ name: f.name, text: f.passages.join("\n") })), ...records], dec = rhDecimal(chat, stands);
+  const t = chat.turns[i] as RhAnswer, asked = rhNames([...chat.turns.slice(0, i)].reverse().find((x) => x.who === "person")?.text ?? ""), big = (v: RiFrac): boolean => v.n >= BigInt(RIAN_CHAT.new_figures.least) * v.d;
+  const lines = stands.flatMap((s) => s.text.split(RH_PART).filter((l) => l.trim()).map((l) => ({ name: s.name, line: l.trim(), has: riNumbersIn(l, dec), big: riNumbersIn(l.replace(/[A-Z]+-[A-Z0-9-]*[0-9]+/g, " "), dec).filter(big) })));   // INV-104 is no amount
+  const said = riNumbersIn([t.text, ...(t.sums ?? []).map(([s]) => s)].join(" "), dec).filter(big), holds = (l: { has: RiFrac[] }): boolean => said.some((v) => l.has.some((x) => riSame(x, v)));
+  const points = lines.map((l) => (l.big.length ? [...rhNames(l.line)].filter((w) => asked.has(w)).length : 0)), most = Math.max(0, ...points), right = lines.filter((_, k) => most > 0 && points[k] === most);
+  if (!right.length || right.some(holds) || !lines.some(holds)) return null;
+  return { value: riShown(right[0]!.big[0]!).text, name: right[0]!.name, line: Array.from(right[0]!.line).slice(0, RIAN_CHAT.where_chars).join("") };
+}
+/** An answer that gives one paper the figure of another ("INV-202 is 26 days late", when that is INV-201): the paper and what the records say of it, or null. Also when an
+ *  amount stands beside a paper and none of its own does. */
+export function rhOtherPaper(chat: RhChat, i: number, records: readonly RhSource[] = []): RhWhere | null {
+  const stands = [...chat.files.map((f) => ({ name: f.name, text: f.passages.join("\n") })), ...records], dec = rhDecimal(chat, stands), t = chat.turns[i] as RhAnswer, asked = [...chat.turns.slice(0, i)].reverse().find((x) => x.who === "person")?.text ?? "", bare = (x: string): string => x.replace(RH_CODE, " "), has = (vs: readonly RiFrac[], v: RiFrac): boolean => vs.some((x) => riSame(x, v));
+  const lines = stands.flatMap((s) => s.text.split(/[\n;]/).filter((x) => rhCodesIn(x).length).map((x) => ({ name: s.name, line: x.trim(), codes: rhCodesIn(x), has: riNumbersIn(bare(x), dec) }))), out = new Set((t.sums ?? []).map(([, v]) => v)), mine = riNumbersIn(asked, dec);
+  for (const s of rhSentences(t.text, true)[0]) {
+    const named = [...new Set(rhCodesIn(s))].filter((c) => lines.some((l) => l.codes.includes(c))); if (!named.length) continue;
+    const of = (l: { codes: string[] }): boolean => l.codes.some((c) => named.includes(c)), own = lines.filter(of), there = own.flatMap((l) => l.has), said = riNumbersIn(bare(s), dec).filter((v) => !has(mine, v) && !out.has(riShown(v).text)), paid = (riDigits(bare(s)).match(RH_MONEY) ?? []).flatMap((m) => riNumbersIn(m, dec)).filter((v) => has(said, v));
+    if (said.some((v) => !has(there, v) && lines.some((l) => !of(l) && has(l.has, v))) || paid.length && !paid.some((v) => has(there, v))) return { value: named.sort()[0]!, name: own[0]!.name, line: Array.from(own[0]!.line).slice(0, RIAN_CHAT.where_chars).join("") };
+  }
+  return null;
+}
+/** The names of a list that stand in a text: whole, or by a first word of at least four letters that no other name of the list begins with; what follows a name counts as its ending. */
+export function rhNamed(text: string, names: readonly string[]): Set<string> {
+  const plain = (x: string): string => x.normalize("NFC").toLowerCase().split(/\s+/u).filter((w) => w).join(" "), letter = (c: string | undefined): boolean => c !== undefined && /\p{L}/u.test(c), first = names.map((n) => plain(n).split(" ")[0]!), out = new Set<string>();
+  let t = Array.from(plain(text)); const find = (w: readonly string[], from: number): number => { for (let k = from; k + w.length <= t.length; k++) if (w.every((c, j) => t[k + j] === c)) return k; return -1; };
+  const ways = [...names.map((n) => [Array.from(plain(n)), n] as const), ...names.flatMap((n, k) => { const f = Array.from(first[k]!); return f.length >= 4 && first.filter((x) => x === first[k]).length === 1 ? [[f, n] as const] : []; })];
+  for (const [w, n] of ways.sort((a, b) => b[0].length - a[0].length || (a[0].join("") < b[0].join("") ? -1 : a[0].join("") > b[0].join("") ? 1 : 0))) {
+    const free = rzUnspaced(w[0]!);
+    for (let at = find(w, 0); at >= 0; at = find(w, at + 1)) if (free || !(at > 0 && letter(t[at - 1])) && (w.length >= 4 || !letter(t[at + w.length]))) { out.add(n); t = [...t.slice(0, at), ...w.map(() => "\n"), ...t.slice(at + w.length)]; }
+  }
+  return out;
+}
+/** An answer that puts a paper or an amount with someone it does not belong to, above all a message to one customer about another's invoice: the record's own line, or null. everyone: the names of all customers, also of those no record given here speaks of. */
+export function rhOtherPerson(chat: RhChat, i: number, records: readonly RhSource[] = [], everyone: readonly string[] = []): RhWhere | null {
+  const dec = rhDecimal(chat, [...chat.files.map((f) => ({ name: f.name, text: f.passages.join("\n") })), ...records]), t = chat.turns[i] as RhAnswer, bare = (x: string): string => x.replace(RH_CODE, " "), has = (vs: readonly RiFrac[], v: RiFrac): boolean => vs.some((x) => riSame(x, v));
+  const rows = records.flatMap((r) => r.text.split("\n").flatMap((x) => { const p = x.split(" \u00b7 "); return p.length > 2 && rhCodesIn(p[0]!).length && p[1]!.trim() ? [{ name: r.name, line: x.trim(), codes: rhCodesIn(p[0]!), who: p[1]!.trim() }] : []; }));
+  if (!rows.length) return null; const names = [...new Set([...rows.map((x) => x.who), ...everyone.map((n) => n.trim()).filter((n) => n)])].sort(), whole = rhNamed(t.text, names), show = (x: { name: string; line: string }, value: string): RhWhere => ({ value, name: x.name, line: Array.from(x.line).slice(0, RIAN_CHAT.where_chars).join("") }); if (!whole.size) return null;
+  for (const s of rhSentences(t.text, true)[0]) {
+    const here = rhNamed(s, names), whom = here.size === 1 ? here : whole;
+    for (const c of [...new Set(rhCodesIn(s))].sort()) { const own = rows.filter((x) => x.codes.includes(c)); if (own.length && !own.some((x) => whom.has(x.who))) return show(own[0]!, c); }
+  }
+  if (whole.size > 1) return null;
+  const asked = [...chat.turns.slice(0, i)].reverse().find((x) => x.who === "person")?.text ?? "", out = new Set((t.sums ?? []).map(([, v]) => v)), others = new Set(rows.filter((x) => !whole.has(x.who)).map((x) => x.line));
+  const fine = [...riNumbersIn(asked, dec), ...records.flatMap((r) => r.text.split("\n")).filter((x) => !others.has(x.trim())).flatMap((x) => riNumbersIn(bare(x), dec))];
+  for (const m of riDigits(bare(t.text)).match(RH_MONEY) ?? []) for (const v of riNumbersIn(m, dec)) { const own = rows.filter((x) => has(riNumbersIn(bare(x.line), dec), v)); if (own.length && !has(fine, v) && !out.has(riShown(v).text)) return show(own[0]!, riShown(v).text); }
+  return null;
+}
+/** A checked answer whose one figure stands in a line that shares no telling word with the question or the answer, as when sugar is given the price of rice: that line, or null. */
+export function rhBeside(chat: RhChat, i: number, records: readonly RhSource[] = []): RhWhere | null {
+  const stands = [...chat.files.map((f) => ({ name: f.name, text: f.passages.join("\n") })), ...records], dec = rhDecimal(chat, stands);
+  const t = chat.turns[i] as RhAnswer; if (t.sums?.length || t.check !== "checked") return null;
+  const asked = [...chat.turns.slice(0, i)].reverse().find((x) => x.who === "person")?.text ?? "", said: RiFrac[] = [];
+  for (const v of riNumbersIn(t.text.replace(RH_CODE, " "), dec)) if (v.n >= BigInt(RIAN_CHAT.new_figures.least) * v.d && !said.some((x) => riSame(x, v))) said.push(v);
+  if (said.length !== 1) return null;
+  const lines = stands.flatMap((s) => s.text.split(RH_PART).filter((l) => riNumbersIn(l, dec).some((x) => riSame(x, said[0]!))).map((l) => ({ name: s.name, line: l.trim() })));
+  const told = [...rhAbout(asked), ...rhAbout(t.text)]; if (!lines.length || lines.some((l) => [...rhAbout(l.line)].some((w) => told.some((x) => rzSame(w, x))))) return null;
+  return { value: riShown(said[0]!).text, name: lines[0]!.name, line: Array.from(lines[0]!.line).slice(0, RIAN_CHAT.where_chars).join("") };
+}
+/** What the person asks to remember ("Remember that our supplier comes on Tuesday"), or null. leads: rn_mem_lead and rn_mem_short in their language; a question is never kept. */
+export function rhToRemember(text: string, leads: readonly string[]): string | null {
+  const t = text.normalize("NFC").trim().split(/\s+/).join(" "), link = leads[0]!.replace(/[ .\u2026]+$/, "").split(" ").pop()!.toLowerCase();
+  for (const lead of leads) {
+    const start = lead.normalize("NFC").replace(/[ .,\u2026]+$/, ""), near = Array.from(t.slice(start.length))[0] ?? "";
+    if (!start || t.slice(0, start.length).toLowerCase() !== start.toLowerCase() || /[\p{L}\p{M}\p{N}]/u.test(near) && !(rzUnspaced(near) && rzUnspaced(Array.from(start).pop()!))) continue;
+    let rest = t.slice(start.length).replace(/^[ ,:;.\-\u060c\uff0c\uff1a\u3001\u2026]+|[ ,:;.\-\u060c\uff0c\uff1a\u3001\u2026]+$/g, "");
+    if (leads[0]!.includes(" ") && rest.toLowerCase().startsWith(link + " ")) rest = rest.slice(link.length).trim();   // the linking word ("that") is not part of it
+    return !rest || /[?\uff1f\u061f]$/.test(t) ? null : Array.from(rest).slice(0, RIAN_CHAT.remembered.chars).join("");
+  }
+  return null;
+}
+/** Which remembered lines stand beside a question: the places of those that share a telling word with it, most shared first. */
+export function rhRemembered(question: string, lines: readonly string[], usual: ReadonlySet<string> = new Set()): number[] {
+  const asked = [...new Set(rzWords(question))].filter((w) => rhLen(w) > 1 && !usual.has(w)), points = lines.map((l) => { const has = rzWords(l); return asked.filter((w) => has.some((x) => rzSame(w, x))).length; });
+  return lines.map((_, i) => i).filter((i) => points[i]).sort((a, b) => points[b]! - points[a]! || a - b).slice(0, RIAN_CHAT.remembered.max);
+}
+/** Whether one of these words or phrases ("profit, margin") stands in a text, with another ending too. */
+function rhSays(text: string, phrases: string): boolean { const ws = rzWords(text); return phrases.split(", ").map(rzWords).some((p) => p.length > 0 && p.every((x) => ws.some((y) => rzSame(x, y)))); }
+/** Before the model answers: a question about a profit where no costs stand. gain, costs: rn_rq_gain and rn_rq_costs in the person's language. */
+export function rhDoubt(chat: RhChat, gain: string, costs: string, records: readonly RhSource[] = []): void {
+  const t = rhLast(chat), said = chat.turns.filter((x) => x.who === "person").map((x) => x.text), stands = [...chat.files.flatMap((f) => f.passages), ...records.map((r) => r.text)];
+  if (t && rhWriting(chat) && stands.length && rhSays(said[said.length - 1] ?? "", gain) && ![...stands, ...said].some((x) => rhSays(x, costs))) t.doubt = "no_costs";
+}
+export function rhStop(chat: RhChat): boolean { if (!rhWriting(chat)) return false; const t = rhLast(chat)!; t.state = "stopped"; t.raw = ""; return true; }
+/** Try again: the answer before is kept beside the new one. */
+export function rhAgain(chat: RhChat): boolean { const t = rhLast(chat); if (!t || !["done", "stopped", "held"].includes(t.state)) return false; chat.turns = [...chat.turns.slice(0, -1), rhBlank("writing", [...t.before, ...(t.text ? [t.text] : [])].slice(-RIAN_CHAT.versions_max))]; return true; }
+/** The person changes an earlier question: everything after it goes, because it answered something else. */
+export function rhChange(chat: RhChat, n: number, text: string, day: string, adult: boolean, flags: readonly string[] = []): RhSaid {
+  if (rhWriting(chat) || chat.turns[n]?.who !== "person") return { ok: false, why: "not_there" };
+  const trial = { ...chat, turns: chat.turns.slice(0, n) }, r = rhSay(trial, text, day, adult, flags); if (r.ok) Object.assign(chat, trial); return r;
+}
+// ---- what the model is shown ----
+const rhShared = (want: ReadonlySet<string>, text: string): number => { let s = 0; for (const w of new Set(rzWords(text))) if (want.has(w)) s++; return s; };
+/** The turns the model sees, oldest first: the newest fill half the room, then the person's earlier words that matter most to the question. */
+export function rhContext(chat: RhChat, room: number = RIAN_CHAT.context.chars): { n: number; who: "person" | "assistant"; text: string }[] {
+  const turns = chat.turns.map((t, n) => ({ n, t })).filter(({ t }) => t.text && !(t.who === "assistant" && (t.state === "held" || t.state === "help"))); if (!turns.length) return [];
+  const last = turns[turns.length - 1]!, took = new Set([last.n]), half = Math.floor(room * RIAN_CHAT.context.newest_share_bp / 10000); let used = rhLen(last.t.text);
+  for (const { n, t } of turns.slice(0, -1).reverse()) { if (used + rhLen(t.text) > half) break; took.add(n); used += rhLen(t.text); }
+  const want = new Set(rzWords([...turns].reverse().find(({ t }) => t.who === "person")?.t.text ?? "")), older = turns.filter(({ n, t }) => !took.has(n) && t.who === "person").map((x) => ({ ...x, worth: 2 * rhShared(want, x.t.text) + (/\p{N}/u.test(x.t.text) ? 1 : 0) }));
+  for (const { n, t } of older.sort((a, b) => b.worth - a.worth || b.n - a.n)) if (used + rhLen(t.text) <= room) { took.add(n); used += rhLen(t.text); }
+  return turns.filter(({ n }) => took.has(n)).map(({ n, t }) => ({ n, who: t.who, text: t.text }));
+}
+/** The words that name something: long enough, or written without spaces. */
+const rhNaming = (s: string): string[] => [...rhAbout(s)].filter((w) => rhLen(w) >= RIAN_CHAT.unnamed.letters_least || Array.from(w).some(rzUnspaced));
+/** Whether no telling word of the question stands in any passage: sugar is asked for and only rice is there, or the languages differ. */
+export function rhUnnamed(asked: string, texts: readonly string[]): boolean { const want = rhNaming(asked), there = [...new Set(texts.flatMap(rhNaming))]; return want.length > 0 && there.length > 0 && !want.some((w) => there.some((x) => rzSame(w, x))); }
+const RH_MONEY = /[0-9][0-9.,]*\s?(?:[A-Z]{3}(?![\p{L}\p{N}])|[$\u00a2-\u00a5\u058f\u060b\u09f2\u09f3\u0e3f\u17db\u20a0-\u20cf])|(?:(?<![\p{L}\p{N}])[A-Z]{3}|[$\u00a2-\u00a5\u058f\u060b\u09f2\u09f3\u0e3f\u17db\u20a0-\u20cf])\s?[0-9][0-9.,]*/gu;
+/** The numbers of papers a question names: those of the records, however they were typed ("O-312", "o 312", "o312"), those nobody wrote down, and the question without them,
+ *  because no figure of a paper's number is an amount. */
+export function rhCodes(asked: string, texts: readonly string[]): { known: string[]; unknown: string[]; rest: string } {
+  const known: string[] = []; let rest = asked;
+  for (const code of [...new Set(texts.flatMap(rhCodesIn))].sort((a, b) => b.length - a.length || (a < b ? -1 : 1))) {
+    const way = new RegExp(`(?<![\\p{L}\\p{N}])${code.split("-").join("[-\\s]?")}(?![\\p{L}\\p{N}])`, "giu"); if (rest.search(way) >= 0) { known.push(code); rest = rest.replace(way, " "); }
+  }
+  return { known, unknown: [...new Set(rhCodesIn(rest))], rest: rest.replace(RH_CODE, " ") };
+}
+/** The lines a figure or a name of the question stands in, when they say more: "Jean still owes us 31,000?" beside "Jean 31,000 RWF, paid". */
+export function rhStanding(question: string, texts: readonly string[]): string[] {
+  const { known, rest: asked } = rhCodes(question, texts), lines = texts.flatMap((t) => t.split(RH_PART)).map((l) => l.trim()).filter((l) => l), out: string[] = known.flatMap((c) => lines.filter((x) => rhCodesIn(x).includes(c) && rhAbout(x.replace(RH_CODE, " ")).size)), names = rhNames(asked), money = riNumbersIn((riDigits(asked).match(RH_MONEY) ?? []).join(" "));
+  for (const v of riNumbersIn(asked)) if (v.n >= BigInt(RIAN_CHAT.new_figures.least) * v.d || money.some((n) => riSame(n, v))) { const l = lines.find((x) => riNumbersIn(x).some((n) => riSame(n, v))); if (l && rhAbout(l).size) out.push(l); }   // a small figure counts when a currency stands beside it
+  const points = lines.map((l) => [...rhNames(l)].filter((w) => names.has(w)).length), most = Math.max(0, ...points); lines.forEach((l, k) => { if (most > 0 && points[k] === most && rhAbout(l).size > most) out.push(l); });
+  return [...new Set(out.map((l) => Array.from(l).slice(0, RIAN_CHAT.where_chars).join("")))].slice(0, RIAN_CHAT.standing.lines_max);
+}
+/** The days that matter to a question about days, counted by LynkOmni: how many days from today, below zero when past. Those of the question first, then those of
+ *  the lines it speaks of, then the nearest ones. Nothing when the question speaks of no day. */
+export function rhCalendar(asked: string, texts: readonly string[], today: string): [string, number][] {
+  const named = rtmDays(asked, today); if (!named.length && !rtmSaysDays(asked)) return [];
+  const gap = (d: string): number => Math.round((Date.parse(`${d}T00:00:00Z`) - Date.parse(`${today}T00:00:00Z`)) / 864e5);
+  const near = rhStanding(asked, texts).flatMap((x) => rtmDays(x, today)), rest = [...new Set(texts.flatMap((x) => rtmDays(x, today)))].sort((a, b) => Math.abs(gap(a)) - Math.abs(gap(b)) || (a < b ? -1 : 1));
+  return [...new Set([...named, ...near, ...rest])].map((d): [string, number] => [d, gap(d)]).filter(([, n]) => n !== 0).slice(0, RIAN_CHAT.calendar.days_max);
+}
+const rhWeekday = (day: string): string => ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"][new Date(`${day}T00:00:00Z`).getUTCDay()]!;
+function rhCalendarNote(days: readonly (readonly [string, number])[]): string {
+  const K = RIAN_CHAT.calendar; return days.length ? K.note.replace("{days}", () => days.map(([d, n]) => (n > 0 ? K.ahead : K.past).replace("{day}", d).replace("{weekday}", rhWeekday(d)).replace("{n}", String(Math.abs(n)))).join("; ")) : "";
+}
+/** How a change by a percent of the question is written as a sum: 10% less is FIGURE * 0.9. The model only chooses which one is meant. */
+export function rhPercentNotes(asked: string): string[] {
+  const P = RIAN_CHAT.percent;
+  return riPercentsIn(asked, ".", P.most).filter((v) => v.n > 0n).slice(0, P.asked_max).map((v) => {
+    const h = v.d * 100n, part: Record<string, string> = { p: riPlain(v), part: riPlain(riFrac(v.n, h)), more: riPlain(riFrac(h + v.n, h)), less: riPlain(riFrac(h - v.n, h)) };
+    return P.note.replace("{less}", () => (v.n < h ? P.less : "")).replace(/\{(p|part|more|less)\}/g, (_, k: string) => part[k]!);
+  });
+}
+/** LynkOmni's own sums for a question that names one percent, when the answer holds none of their results: [["18.50 * 1.2", "22.20"], ...] or null. Only where one
+ *  amount alone can be meant: the one in the question, or the only one on the lines it speaks of. Which sum is meant, the person sees. */
+export function rhPercentBeside(chat: RhChat, i: number, records: readonly RhSource[] = []): [string, string][] | null {
+  const P = RIAN_CHAT.percent, t = chat.turns[i] as RhAnswer, asked = [...chat.turns.slice(0, i)].reverse().find((x) => x.who === "person")?.text ?? "", ps = riPercentsIn(asked, ".", P.most).filter((v) => v.n > 0n); if (ps.length !== 1 || t.doubt) return null;
+  const texts = [...chat.files.flatMap((f) => f.passages), ...records.map((r) => r.text)], rest = rhCodes(asked, texts).rest, once = (vs: RiFrac[]): RiFrac[] => vs.filter((v, k) => vs.findIndex((x) => riSame(x, v)) === k), paid = (s: string): RiFrac[] => (riDigits(s).match(RH_MONEY) ?? []).flatMap((m) => riNumbersIn(m));
+  let base = once([...paid(rest), ...riNumbersIn(rest).filter((v) => v.n >= BigInt(RIAN_CHAT.new_figures.least) * v.d && !riSame(v, ps[0]!))]); if (!base.length) { const said = new Set(rzWords(asked)), named = texts.flatMap((x) => x.split("\n")).filter((x) => { const ws = rzWords(x.split(":")[0]!); return x.includes(":") && ws.length > 0 && ws.every((w) => said.has(w)); }); base = once((named.length ? named : rhStanding(asked, texts)).flatMap(paid)); }   // "Rice: 2.80"
+  const v = base[0]; if (base.length !== 1 || !v || v.n === 0n) return null;
+  const p = riFrac(ps[0]!.n, ps[0]!.d * 100n), more = riFrac(p.d + p.n, p.d), sums: ["*" | "/", RiFrac][] = [["*", more], ...(p.n < p.d ? [["*", riFrac(p.d - p.n, p.d)] as ["*", RiFrac]] : []), ["*", p], ["/", more]];
+  const out = sums.map(([how, x]): [string, string] => [`${riShown(v).text} ${how} ${riPlain(x)}`, riShown(how === "*" ? riFrac(v.n * x.n, v.d * x.d) : riFrac(v.n * x.d, v.d * x.n)).text]), said = riNumbersIn(t.text).map((x) => riShown(x).text); return out.some(([, x]) => said.includes(x)) ? null : out;
+}
+/** What goes to the model; files and records come as numbered passages nearest to the question. */
+export function rhPrompt(chat: RhChat, langName: string, records: readonly RhSource[] = [], room: number = RIAN_CHAT.context.chars, trade = ""): { system: string; messages: { role: "user" | "assistant"; content: string }[] } {
+  const fill: Record<string, string> = { lang: langName, today: `${rhWeekday(chat.day)} ${chat.day}`, open: "{{", close: "}}" }, system = RIAN_CHAT.prompt.replace(/\{\{(\w+)\}\}/g, (_, k: string) => fill[k]!) + trade;
+  const messages = rhContext(chat, room).map((t) => ({ role: t.who === "person" ? "user" as const : "assistant" as const, content: t.text })), want = new Set(rzWords([...chat.turns].reverse().find((t) => t.who === "person")?.text ?? ""));
+  const ps = [...chat.files.flatMap((f) => f.passages.map((p) => ({ name: f.name, text: p }))), ...records].map((p, i) => ({ ...p, i, near: rhShared(want, p.text) }));
+  const near = ps.sort((a, b) => b.near - a.near || a.i - b.i).slice(0, RIAN.crux.chunk_passages).sort((a, b) => a.i - b.i), last = [...messages].reverse().find((m) => m.role === "user");
+  if (near.length && last) {
+    const there = ps.flatMap((p) => riNumbersIn(p.text)), asked = [...chat.turns].reverse().find((t) => t.who === "person")?.text ?? "", N = RIAN_CHAT.new_figures;   // a wrong figure in a question is easily repeated
+    const papers = rhCodes(asked, ps.map((p) => p.text)), fresh = [...papers.unknown, ...new Set(riNumbersIn(papers.rest).filter((v) => v.n >= BigInt(N.least) * v.d && !there.some((x) => riSame(x, v))).map((v) => riShown(v).text))];
+    const says = rhStanding(asked, ps.sort((a, b) => a.i - b.i).map((p) => p.text)), days = rhCalendarNote(rhCalendar(asked, ps.map((p) => p.text), chat.day));
+    last.content = `Passages:\n${near.map((p, k) => `[${k + 1}] (${p.name}) ${p.text}`).join("\n")}\n\nQuestion:\n${last.content}${fresh.length ? "\n\n" + N.note.replace("{figures}", () => fresh.join(", ")) : ""}${says.length ? "\n\n" + RIAN_CHAT.standing.note.replace("{lines}", () => says.map((x) => `"${x}"`).join("\n")) : ""}${rhPercentNotes(asked).map((x) => "\n\n" + x).join("")}${days ? "\n\n" + days : ""}${rhUnnamed(asked, ps.map((p) => p.text)) ? "\n\n" + RIAN_CHAT.unnamed.note : ""}${rhLast(chat)?.doubt ? "\n\n" + RIAN_CHAT.doubts[rhLast(chat)!.doubt!] : ""}`;
+  }
+  return { system, messages };
+}
+// ---- history ----
+const rhDays = (a: string, b: string): number => Math.round((Date.parse(b + "T00:00:00Z") - Date.parse(a + "T00:00:00Z")) / 864e5);
+const rhOver = (c: RhChat, plan: RcPlan, day: string): boolean => { const most: number | null = RIAN_CHOICE.plans[plan].history_days; return most !== null && rhDays(c.day, day) > most; };
+/** A person's own chats, newest first: those kept, inside their plan's days, holding every word searched for. */
+export function rhHistory(chats: Readonly<Record<string, RhChat>>, who: string, plan: RcPlan, day: string, search = ""): { id: string; title: string; day: string }[] {
+  const want = rzWords(search), less = (a: string, b: string): number => (a < b ? -1 : a > b ? 1 : 0);
+  return Object.values(chats).filter((c) => { if (c.by !== who || !c.kept || !c.turns.length || rhOver(c, plan, day)) return false; const has = new Set(rzWords([c.title, ...c.turns.map((t) => t.text)].join(" "))); return want.every((w) => has.has(w)); }).map((c) => ({ id: c.id, title: c.title, day: c.day })).sort((a, b) => less(b.day, a.day) || less(a.id, b.id));
+}
+export function rhRename(chat: RhChat, who: string, title: string): boolean { const t = title.replace(/\s+/g, " ").trim(); if (who !== chat.by || !t || rhLen(t) > RIAN_CHAT.title_chars) return false; chat.title = t; return true; }
+/** Removes one chat from every store at once; false when it is not theirs. */
+export function rhDelete(stores: RhStores, id: string, who: string): boolean {
+  if (!Object.hasOwn(stores.chats, id) || stores.chats[id]!.by !== who) return false;
+  for (const name of RIAN_CHAT.stores) { const held = stores[name] ?? {}; for (const k of Object.keys(held)) if (name === "chats" ? k === id : (held[k] as { chat: string }).chat === id) delete held[k]; }
+  return true;
+}
+/** The chats whose days are over under their person's plan, and those not kept from an earlier day. */
+export const rhExpired = (stores: RhStores, plans: Readonly<Record<string, RcPlan>>, day: string): string[] => Object.values(stores.chats).filter((c) => !c.kept && c.day < day || rhOver(c, plans[c.by]!, day)).map((c) => c.id).sort();
+/** A draft from the person's own words in the chat, never from the assistant's; only a draft until they confirm it. */
+export function rhTurnInto(chat: RhChat, kind: RzFormKind, offered: Readonly<Record<string, unknown>>, record: Readonly<Record<string, string>>): ReturnType<typeof rzForm> & { kind: RzFormKind; chat: string; state: "draft" } {
+  return { ...rzForm(kind, offered, chat.turns.filter((t) => t.who === "person").map((t) => t.text).join("\n"), record), kind, chat: chat.id, state: "draft" };
+}

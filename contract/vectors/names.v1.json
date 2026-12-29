@@ -634,6 +634,15 @@
    ]
   },
   {
+   "name": "LynkRian",
+   "brand_first": "LynkRian (AI brain)",
+   "plain_first": "AI brain (LynkRian)",
+   "part_of": "LynkAssist",
+   "icon": "product-assist",
+   "spoken": "Link Rian",
+   "similar": []
+  },
+  {
    "name": "LynkSupport",
    "brand_first": "LynkSupport (Help)",
    "plain_first": "Help (LynkSupport)",

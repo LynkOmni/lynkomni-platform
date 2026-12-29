@@ -365,6 +365,9 @@
   "assistant": {
    "template": "settings"
   },
+  "assistant_chat": {
+   "template": "focus"
+  },
   "pay": {
    "template": "focus",
    "protected": "payment"

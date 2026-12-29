@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ug",
  "native": "ئۇيغۇرچە",
- "source_sha256": "ae15c7e98353b7b153fa61d0c15907614e42aaa30981c0010f94cf28c326360a",
+ "source_sha256": "ce806898f643bcf9dd63428d9eed1b2c46d822fc7101b962d050f12888bf754a",
  "texts": {
   "active_sessions": "ئاكتىپ سۆھبەتلەر",
   "add_passkey": "ئۆتۈش ئاچقۇچى قوشۇش",
@@ -187,7 +187,7 @@
   "overview_security_todo": "ئىككىنچى ئۈسكۈنە قوشۇڭ",
   "overview_welcome": "ياخشىمۇسىز {name}",
   "page_answers": "جاۋابلىرىم",
-  "page_assist": "LynkAssist تارىخى",
+  "page_assist": "LynkAssist بىلەن پاراڭلىشىش",
   "page_attendance": "ئۇچۇرلىرىم (قاتنىشىش)",
   "page_billing": "مۇشتەرى بولۇش ۋە ھەق ئېلىش",
   "page_businesses": "كارخانىلار ۋە تەشكىلاتلار",

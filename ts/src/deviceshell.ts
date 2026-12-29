@@ -10,7 +10,7 @@ import type { ExLine } from "./explain.js";
 import * as SH from "./shell.js";
 import { bell, count, badge, whySheet } from "./notify.js";
 import type { Line } from "./notify.js";
-import { askBox, lookup } from "./assist.js";
+import { askBox, kpMore, lookup } from "./assist.js";
 import type { Entry as KEntry } from "./assist.js";
 import { deviceCrumbs } from "./devicekit.js";
 import { nameEntries } from "./names.js";
@@ -38,6 +38,8 @@ export interface DsHost {
   knowledge?(): KEntry[];
   /** The day that pack was made, in the reader's language: said beside every answer given on the device. */
   packMade?(): string;
+  /** What the page can answer besides the saved help: a question about a plan (ts/src/rianplans.ts), once its later part has run. */
+  more?(query: string): KEntry[];
   /** A word for a breadcrumb step's address. */
   crumbLabel?(path: string): string;
   /** FEEDBACK UPDATE: the service a suggestion or rating from this screen is about, with its name; null where none is offered (a
@@ -139,7 +141,7 @@ export class DeviceShell {
   /** LynkAssist's Ask box (layer 1 offline): answers from the saved help in the device's language, with its date. */
   askPart(): string {
     const k = this.h.knowledge ? this.h.knowledge() : [];
-    return askBox({ query: this.ask, results: this.ask ? lookup(k, this.ask) : [], online: this.h.sync().link !== "offline", builtOn: this.h.packMade?.() ?? "", suggest: k.slice(0, 3).map((e) => e.q) }, this.h.t, this.h.icon);
+    return askBox({ query: this.ask, results: this.ask ? kpMore(this.h.more?.(this.ask) ?? [], lookup(k, this.ask)) : [], online: this.h.sync().link !== "offline", builtOn: this.h.packMade?.() ?? "", suggest: k.slice(0, 3).map((e) => e.q) }, this.h.t, this.h.icon);
   }
   /** The breadcrumb trail of the screen in view (from the address map), compact on small screens. */
   crumbs(compact: boolean): string {
@@ -260,7 +262,7 @@ export function panelShell(o: {
   st: PanelLike; t: SH.T; icon: SH.Icon; clock: (ms: number) => string;
   native(): string; region(): string; currency(): string; pending(): number; lastSync(): number | null;
   screen(): DsScreen; entries(): SH.Entry[]; account?: () => SH.Account | null; run(a: string): void; redraw(): void; firstRun?: boolean;
-  lines?: () => Line[]; knowledge?: () => KEntry[]; packMade?: () => string; crumbLabel?: (path: string) => string;
+  lines?: () => Line[]; knowledge?: () => KEntry[]; packMade?: () => string; more?: (query: string) => KEntry[]; crumbLabel?: (path: string) => string;
 }): DeviceShell {
   const ctl = (name: string): HTMLInputElement | null => document.querySelector<HTMLInputElement>(`[data-ctl="${name}"]`);
   return new DeviceShell({
@@ -278,7 +280,7 @@ export function panelShell(o: {
       o.run(a);
     },
     redraw: o.redraw,
-    ...(o.lines ? { lines: o.lines } : {}), ...(o.knowledge ? { knowledge: o.knowledge } : {}), ...(o.packMade ? { packMade: o.packMade } : {}), ...(o.crumbLabel ? { crumbLabel: o.crumbLabel } : {}),
+    ...(o.lines ? { lines: o.lines } : {}), ...(o.knowledge ? { knowledge: o.knowledge } : {}), ...(o.packMade ? { packMade: o.packMade } : {}), ...(o.more ? { more: o.more } : {}), ...(o.crumbLabel ? { crumbLabel: o.crumbLabel } : {}),
   }, { firstRun: o.firstRun ?? true });
 }
 /** A sample signed-in person for a device (staff on a shop device): never a real person, a masked public id from core/ids.py. */

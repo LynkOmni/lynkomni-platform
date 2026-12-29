@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "f891affe0d8e43d533eed1a60ca430fbfaf9de332166603df8863ae66f592b5f",
+ "source_sha256": "9a177ccbf7c86dec33b361889ba292343edf82f9e6c33c858246e94c7eceaeb2",
  "texts": {
   "nm_academy": "Kurse & Schulungen",
   "nm_acc": "Buchhaltung",
@@ -74,6 +74,7 @@
   "nm_recover": "Fehlgeschlagene Zahlungen retten",
   "nm_renamed": "{old} hat einen neuen Namen: {name}. Sonst ändert sich nichts.",
   "nm_rewards": "Treue",
+  "nm_rian": "KI-Gehirn",
   "nm_safety": "Sicherheit und Meldungen",
   "nm_say": "Gesprochen: {spoken}",
   "nm_school": "Schulverwaltung",

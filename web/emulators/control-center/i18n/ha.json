@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "bb5d06a572fbf3159f6981ed955a0b4e82e186f5a688e21eb657dba7ec65887b",
+ "source_sha256": "b5ccad17587c9df4fe5e204f876db5f481a2d00c27adc398aecf6c7e02b8d272",
  "texts": {
   "aq_acts": "Yana iya yin aiki bayan mutum ya ce eh.",
   "aq_all": "Duk abin da LynkAssist ke yi",
@@ -375,6 +375,17 @@
   "si_x_stop": "Mutane uku sun ce ta yaudare su",
   "si_x_why": "Don odarka ta kasance a shirye idan ka iso",
   "si_yes": "I, kowa zai iya amfani da ita",
-  "title": "Cibiyar sarrafawa"
+  "title": "Cibiyar sarrafawa",
+  "rd_done": "An adana iyakar.",
+  "rd_model": "Samfurin AI",
+  "rd_most": "Mafi yawan kuɗi a wata ({currency})",
+  "rd_near": "Kusan an gama iyakar.",
+  "rd_none": "Ba a sa iyaka ba. Tattaunawar kyauta a kan sabar tana nan a rufe.",
+  "rd_owner": "Mai shi kaɗai ke sa iyaka.",
+  "rd_reached": "An kai iyaka. Tattaunawar kyauta a kan sabar tana jiran wata mai zuwa; tsare-tsaren da ake biya suna ci gaba.",
+  "rd_set": "Sa iyakar",
+  "rd_title": "Sabar LynkRian a wannan watan",
+  "rd_used": "An yi amfani da {used} cikin {limit}",
+  "rd_whole": "Rubuta cikakken adadi."
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "bb5d06a572fbf3159f6981ed955a0b4e82e186f5a688e21eb657dba7ec65887b",
+ "source_sha256": "b5ccad17587c9df4fe5e204f876db5f481a2d00c27adc398aecf6c7e02b8d272",
  "texts": {
   "aq_acts": "본인이 예라고 한 뒤에 실행할 수 있습니다.",
   "aq_all": "LynkAssist가 하는 모든 일",
@@ -375,6 +375,17 @@
   "si_x_stop": "세 사람이 속았다고 말함",
   "si_x_why": "도착했을 때 주문이 준비되도록",
   "si_yes": "예, 모두 사용할 수 있음",
-  "title": "관리 센터"
+  "title": "관리 센터",
+  "rd_done": "한도를 저장했습니다.",
+  "rd_model": "AI 모델",
+  "rd_most": "월 최대 비용({currency})",
+  "rd_near": "한도를 거의 다 썼습니다.",
+  "rd_none": "한도가 정해지지 않았습니다. 서버의 무료 채팅은 닫혀 있습니다.",
+  "rd_owner": "한도는 소유자만 정합니다.",
+  "rd_reached": "한도에 도달했습니다. 서버의 무료 채팅은 다음 달까지 기다리고 유료 요금제는 계속됩니다.",
+  "rd_set": "한도 정하기",
+  "rd_title": "이번 달 LynkRian 서버",
+  "rd_used": "{limit} 중 {used} 사용",
+  "rd_whole": "정수 금액을 입력하세요."
  }
 }

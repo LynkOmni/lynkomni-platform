@@ -2,9 +2,8 @@
  * from ts/src/shell.ts and every rule from ts/src/account.ts; this file holds the sample person, the screens and the event log.
  * Words come from web/shell/strings.en.json (the shell) and strings.en.json (this site) and their language packs. */
 import { late, lateReady, madeLater, whenLate } from "../../../ts/src/later.js";
-import { skeletonHtml } from "../../../ts/src/placeholder.js";
 import { anyDeviceHtml } from "../../../ts/src/devicenote.js";
-import { PAGE_RETRY, PageWait } from "../../../ts/src/placeholder.js";
+import { PAGE_RETRY, PageWait, skeletonHtml } from "../../../ts/src/placeholder.js";
 import { hintFor } from "../../../ts/src/hints.js";
 import { STATE_PICTURE, Undo, accountMenu, viewSheet, IFACE_NAME, commandBar, connectionChip, esc, filterRegions, globeSheet, regionName, header, helpPanel, launcher, maskId, search, state, comingSoon, syncSheet, translator, undoToast, usernameField } from "../../../ts/src/shell.js";
 import type { AddressMap, Entry, Icon, Link, Pic, StateKind, SyncInfo, T, UsernameStatus, Viewport } from "../../../ts/src/shell.js";
@@ -32,7 +31,7 @@ import { Tracking } from "../../../ts/src/tracking.js";
 import type { View as TrackView } from "../../../ts/src/tracking.js";
 import { REGISTER } from "../../../ts/src/tracking.generated.js";
 import { trackerHtml } from "../../../ts/src/trackview.js";
-import { homeItem, homeNeed, trackHome, trackHomeHtml } from "../../../ts/src/trackhome.js";
+import { homeItem, homeNeed, homeSays, trackHome, trackHomeHtml } from "../../../ts/src/trackhome.js";
 import type { HomeItem } from "../../../ts/src/trackhome.js";
 import { browserFacts, chooseInterface, layoutFor } from "../../../ts/src/interfaces.js";
 import { applyLayout } from "../../../ts/src/turn.js";
@@ -43,7 +42,7 @@ import { bell, messagesList, whySheet } from "../../../ts/src/notify.js";
 import { newSme, sentMeHtml, smeAct } from "../../../ts/src/sentme.js";
 import type { Line, Sent } from "../../../ts/src/notify.js";
 import { MESSAGES } from "../../../ts/src/parts.generated.js";
-import { askBox, buildPack, confirmCard, decide, lookup, receipt } from "../../../ts/src/assist.js";
+import { askBox, buildPack, confirmCard, decide, kpMore, lookup, receipt } from "../../../ts/src/assist.js";
 import { idcn } from "../../../ts/src/attendance.js";
 import { ticketCard } from "../../../ts/src/peopleparts.js";
 import { breadcrumbBar, siblings, trail, wireCrumbs } from "../../../ts/src/breadcrumbs.js";
@@ -73,7 +72,10 @@ import { paymentOptions } from "../../../ts/src/payments.js";
 import { DeviceKeyboard } from "../../../ts/src/keyboard.js";
 import { LeaveGuard, ScreenTrail, wireBrowserBar } from "../../../ts/src/history.js";
 import { CHAT } from "../../../ts/src/chat.generated.js";
-import { chatDigest, chatToEnd, prepareSend, setChatPictures, threadHtml } from "../../../ts/src/chatview.js";
+import type { RianDemo } from "../../../ts/src/riandemo.js";
+import type { rpEntry } from "../../../ts/src/rianplans.js";
+import { mask } from "../../../ts/src/chat.js";
+import { chatDigest, chatPictureHtml, chatToEnd, codeWords, prepareSend, setChatPictures, threadHtml } from "../../../ts/src/chatview.js";
 import type { ChatLook, ChatMsg } from "../../../ts/src/chatview.js";
 import { pcControlsHtml, pcDesk, pcFirstContact, pcHeadHtml, pcInboxHtml, pcLookAlike, pcMay } from "../../../ts/src/personchats.js";
 import type { PcLook } from "../../../ts/src/personchats.js";
@@ -319,6 +321,12 @@ const TRACKED: Record<string, { kind: string; record: string; from?: string }> =
   t4: { kind: "repair", record: REPAIR, from: "shop_name" }, t5: { kind: "queue_ticket", record: TICKET, from: "client_pharmacy" }, t6: { kind: "data_request", record: DATA_REQ },
 };
 const trackTitle = (ref: string): string => { const x = TRACKED[ref]; if (!x) return ""; return x.kind === "order" && x.from ? t("order_from", { shop: t(x.from) }) : `${t(`trk_k_${x.kind}`)}${x.from ? ` · ${t(x.from)}` : ""}`; };
+/** What this person waits for, for LynkAssist's chat ("Where is my order?"): the same words as on the Track page. */
+const trackWaits = (): { title: string; says: string; ended: boolean; more: boolean }[] => Object.entries(TRACKED).flatMap(([ref, x]) => {
+  const now = T_NOW(), v = TRK.view(x.kind, x.record, "customer", now), i = homeItem(TRK, x.kind, x.record, ref, now); return v && i ? [{ title: trackTitle(ref), says: homeSays(v, i.late, trackLook()), ended: i.ended, more: ["order", "market_order", "delivery", "shipment"].includes(x.kind) }] : [];
+});
+/** The Ask box answers from what this person waits for first, then from the price list, then from the saved answers. */
+const askFirst = (q: string): ReturnType<typeof rpEntry> => { if (!lateReady()) return []; const own = RO.asked(q); return own ? [{ id: "records", topic: "status_word", ...own, source: "records" }] : late<typeof rpEntry>("rpEntry")(q, knowledge(), t, S.lang); };
 const pageAt = (path: string): Page | null => PAGES.find((p) => pagePath(p) === path) ?? null;
 function trackPage(now: number): string {
   const items = Object.entries(TRACKED).map(([ref, x]) => homeItem(TRK, x.kind, x.record, ref, now)).filter((x): x is HomeItem => x !== null);
@@ -391,6 +399,12 @@ function notificationSettings(): string {
     <div class="card"><h2>${esc(t("nset_remind"))}</h2>${reminders}<div class="actions"><button class="secondary" data-act="nset:remind">${icon("ui-plus")}<span>${esc(t("nset_remind_add"))}</span></button></div></div>
   </div>`;
 }
+/** LynkAssist's chat (ts/src/rianview.ts) for a person, from the page's later part; its models are a sample here, its ready answers are the real ones. */
+const RO: RianDemo = madeLater<RianDemo>((): RianDemo => new (late<typeof RianDemo>("RianDemo"))({ t, icon, picture: (place) => chatPictureHtml(CHAT, "assistant", place), day: new Date(T_NOW() * 1000).toISOString().slice(0, 10),
+  number: (n) => new Intl.NumberFormat(locale()).format(n), dayText: (d) => new Intl.DateTimeFormat(locale(), { dateStyle: "medium", timeZone: "UTC" }).format(new Date(d)), lang: () => S.lang, langName: () => PACKS[S.lang]?.native ?? S.lang,
+  country: () => S.country, online: () => S.link !== "offline", redraw: () => roDraw(), run: (a) => act(a), ready: () => knowledge(), role: () => "person", waits: () => trackWaits(), memory: { lines: () => (MDP.memoryOn ? MD_MEM.map((m) => (m.own ? m.what : t(m.what))) : []), keep: (text) => mdKeep(text), forget: (x) => { MD_MEM = MD_MEM.filter((m) => (m.own ? m.what : t(m.what)) !== x); }, on: () => MDP.memoryOn, turn: (on) => { MDP.memoryOn = on; } }, plan: "free", trade: () => "person", canRead: ["message"] }));
+function roDraw(): void { const f = document.activeElement as HTMLTextAreaElement | null, id = f?.id ?? "", at = f && "selectionStart" in f ? f.selectionStart : null; draw(); if (!id.startsWith("rn-")) return; const n = document.getElementById(id) as HTMLTextAreaElement | null; n?.focus({ preventScroll: true }); if (n && at !== null) n.setSelectionRange(at, at); }
+const roHtml = (): string => { if (lateReady()) return RO.html(); whenLate(() => { if (S.screen === "assist") draw(); }); return skeletonHtml("list", t("loading")); };
 const ASSIST_DEMO: Record<string, string> = { change_language: "ah_demo_lang", lock_everything: "lock_title" };
 function assistPage(): string {
   const now = Date.now();
@@ -399,7 +413,7 @@ function assistPage(): string {
   const last = S.history[0];
   const rec = last && last.ran && !pend ? receipt({ what: t(ASSIST_DEMO[last.action] ?? last.action), undoable: last.action === "change_language" && !last.undone, secondsLeft: Math.max(0, 30 - Math.round((now - last.at) / 1000)) }, t, icon) : "";
   const list = S.history.length ? rows(S.history.map((h) => kv(esc(t(ASSIST_DEMO[h.action] ?? h.action)), esc(whenOf(h.at / 1000)), h.undone ? off(t("undone")) : h.ran ? ok(t("done")) : off(t(h.why))))) : `<p class="muted">${esc(t("ah_empty"))}</p>`;
-  return `${pageTitle("assist")}<div class="cards"><div class="card wide">${card}${rec}</div><div class="card wide"><h2>${esc(t("ah_title"))}</h2>${list}<p class="suggested">${esc(t("suggested_by_assist"))}</p></div></div>`;
+  return `${pageTitle("assist")}${roHtml()}<div class="cards"><div class="card wide">${card}${rec}</div><div class="card wide"><h2>${esc(t("ah_title"))}</h2>${list}<p class="suggested">${esc(t("suggested_by_assist"))}</p></div></div>`;
 }
 function cardsByGroup(): string {
   if (S.realUser) return `<div class="card">${comingSoon("LynkVCard", t, statePic("coming_soon"), S.notified.has("LynkVCard"))}</div>`;
@@ -482,12 +496,17 @@ const MCD: MyCards = madeLater((): MyCards => new (late<typeof MyCards>("MyCards
   late<typeof kdSample>("kdSample")(lvDay(), mrDec() ? 10 ** mrDec() : 100, (n) => late<typeof rwAddDays>("rwAddDays")(lvDay(), -n)), (name, last4) => { const [g = "", tier = ""] = name.split(":"); return t("card_line", { name: cardPlanName(g, tier), last4 }); }));
 const MRP: MyPapers = madeLater((): MyPapers => new (late<typeof MyPapers>("MyPapers"))({ t, icon: (id) => icon(id), today: lvDay, lang: () => (isTest() ? "en" : S.lang), prefix: "mrp:", online: () => S.link !== "offline" }, late<typeof rwPapers>("rwPapers")(lvDay())));
 // LynkID: what LynkOmni keeps about this person and the privacy checkup (ts/src/mydata.ts); in use the cloud sends it (identity/my_data.py kept and checkup)
-let MD_MEM = [{ id: "1", what: "pd_eg_shop", at: T_NOW() - 30 * DAY }, { id: "2", what: "pd_eg_short", at: T_NOW() - 90 * DAY }];
+let MD_MEM: { id: string; what: string; at: number; own?: boolean }[] = [{ id: "1", what: "pd_eg_shop", at: T_NOW() - 30 * DAY }, { id: "2", what: "pd_eg_short", at: T_NOW() - 90 * DAY }];
+/** "Remember that…" in LynkAssist's chat: kept on the page What LynkOmni keeps, never a card number or a code. */
+function mdKeep(text: string): "rn_mem_done" | "rn_mem_off" | "rn_mem_secret" | "rn_mem_no" {
+  const what = text.trim(); if (!MDP.memoryOn) return "rn_mem_off"; if (!what || MD_MEM.length >= 200) return "rn_mem_no"; if (mask(CHAT, what, codeWords(t)).found.length) return "rn_mem_secret";
+  if (!MD_MEM.some((m) => m.own && m.what === what)) MD_MEM = [{ id: `own${T_NOW()}-${MD_MEM.length}`, what, at: T_NOW(), own: true }, ...MD_MEM]; return "rn_mem_done";
+}
 const mdSafe = (m: { id: string }): boolean => { const l = S.lines.find((x) => m.id.startsWith(`${x.nid}-`)); return !!l && !l.read && ["security", "safety"].includes(MESSAGES.kinds[l.kind]?.area ?? ""); };   // a safety message not read yet stays
 const mdDrop = <T,>(list: T[], keep: (x: T) => boolean): boolean => { const n = list.length, left = list.filter(keep); list.splice(0, n, ...left); return left.length < n; };
 const MDP = new MyDataPage({
   assist: { lines: () => S.history.map((h) => ({ id: String(h.at), what: t(ASSIST_DEMO[h.action] ?? h.action), at: h.at / 1000 })), drop: (id) => mdDrop(S.history, (h) => String(h.at) !== id) },
-  memory: { lines: () => MD_MEM.map((m) => ({ ...m, what: t(m.what) })), drop: (id) => { const n = MD_MEM.length; MD_MEM = MD_MEM.filter((m) => m.id !== id); return MD_MEM.length < n; } },
+  memory: { lines: () => MD_MEM.map((m) => ({ id: m.id, at: m.at, what: m.own ? m.what : t(m.what) })), drop: (id) => { const n = MD_MEM.length; MD_MEM = MD_MEM.filter((m) => m.id !== id); return MD_MEM.length < n; } },
   messages: { lines: () => [...S.sent].sort((a, b) => b.at - a.at).map((m) => ({ id: m.id.replace(/:/g, "."), what: t(m.title), at: m.at / 1000, stays: mdSafe(m) })), drop: (id) => mdDrop(S.sent, (m) => m.id.replace(/:/g, ".") !== id || mdSafe(m)) },
   searches: { clear: () => clearKept("recent_searches") }, checks: { count: () => MCK.list.length }, votes: { count: () => MV.list.length }, sign_ins: { count: () => S.sessions.length }, orders: {},
 }, (step, page) => {
@@ -920,7 +939,7 @@ function overlay(): string {
       return wrap("", commandBar(S.query, search([...index, { id: "names-az", kind: "help", title: t("nm_az_title"), act: "open:names-az" }, ...nameEntries(t)], S.query), t, icon, true, index.filter((e) => e.kind === "action").slice(0, 3).map((e) => e.title)));
     }
     case "help": return wrap("end", helpPanel(t(`page_${signedIn() ? (S.screen as Page) : "security"}`), [...(S.screen === "storefront" || S.screen === "support" ? [{ id: "3", title: t("help_storefront"), href: "/faq/storefront/start" }] : []), ...(S.screen === "security" || S.screen === "messages" || S.screen === "assist" || S.screen === "notifications" ? [{ id: "4", title: t("lock_title"), href: "/faq/account/lock-everything" }, { id: "5", title: t("page_messages"), href: "/faq/account/messages" }, { id: "6", title: t("page_assist"), href: "/faq/assist/history" }] : []), { id: "1", title: t("help_article_1"), href: "/faq/account/recovery" }, { id: "2", title: t("help_article_2"), href: "/faq/account/passkeys" }, { id: "names", title: t("nm_az_title"), href: "/names" }], t, icon,
-      askBox({ query: S.ask, results: S.ask ? lookup(knowledge(), S.ask) : [], suggest: knowledge().slice(0, 3).map((e) => e.q), online: S.link !== "offline", builtOn: dateOf(T_NOW()) }, t, icon)));
+      askBox({ query: S.ask, results: S.ask ? kpMore(askFirst(S.ask), lookup(knowledge(), S.ask)) : [], suggest: knowledge().slice(0, 3).map((e) => e.q), online: S.link !== "offline", builtOn: dateOf(T_NOW()) }, t, icon)));
     case "bell": {
       const present = AREAS.filter((a) => S.lines.some((l) => MESSAGES.kinds[l.kind]?.area === a)).map((a) => ({ id: a, label: t(`ntf_area_${a}`) }));
       return wrap("end", bell(shownLines(), { filter: S.bellFilter, lastOpened: S.lastOpened, areas: present }, t, icon, (ms) => clock(ms)));
@@ -1010,6 +1029,7 @@ function act(a: string): void {
   if (namesAct(plain(a), "nmc", "person")) { draw(); return; }   // the person's own choice of how names show, on every device
   if (renameAct(plain(a), "nmr")) { draw(); return; }             // a one-time "has a new name" notice, closed
   const nf = namesFocusOf(plain(a));                              // Names A to Z and "Which one do I need?" from search and help
+  if (a.startsWith("rn:")) { if (lateReady() && RO.act(a)) draw(); return; }   // LynkAssist's chat
   if (nf !== null) { S.namesFocus = nf; S.overlay = "names"; draw(); focusName(document, nf); return; }
   SME.from = WY_FIELDS["smeFrom"] ?? "";
   if (smeAct(SME, plain(a))) { if (a === "sme:again") delete WY_FIELDS["smeFrom"]; draw(); return; }
@@ -1339,6 +1359,7 @@ function init(): void {
     if (el.id === "cmdIn") { S.query = plain(el.value); const list = $("#cmdList"); const index = overlay(); const m = /<ul id="cmdList"[^>]*>([\s\S]*?)<\/ul>/.exec(index); if (list && m) list.innerHTML = m[1]!; }
     if (el.dataset["in"]?.startsWith("wy:")) { waysInput(WY, el.dataset["in"], el.value, el.checked); if (el.type === "checkbox") draw(); else waysTyped(document, WY, el.dataset["in"], t); return; }
     if (el.dataset["in"] === "el:code") { EL.typed = el.value; return; }
+    if (el.dataset["in"]?.startsWith("rn:")) { if (lateReady() && RO.input(el.dataset["in"], el.value)) roDraw(); return; }
     if (el.dataset["in"] === "chat") { S.pcDraft = el.value; return; }
     if (el.dataset["in"]?.startsWith("pt:f:")) { S.ptF[el.dataset["in"].slice(5)] = el.value; return; }
     if (el.dataset["file"]?.startsWith("su:")) { S.suNote = "su_ok_sample"; draw(); return; }
@@ -1362,6 +1383,7 @@ function init(): void {
   $("#display").addEventListener("change", (e) => { const el = e.target as HTMLInputElement; if (el.dataset["in"] === "oi:service") { MIDEAS.input("oi:service", el.value); draw(); } else if (el.dataset["in"] === "el:as") { EL.as = el.value; draw(); return; } if (/^(toggle|mc|md|td|kd|mn|op|oi):/.test(el.dataset["act"] ?? "") || el.dataset["act"]?.startsWith("ps:") || el.dataset["act"]?.startsWith("el:pick:") || el.dataset["act"] === "el:hide") act(el.dataset["act"]!); else if (LV.redraws(el.dataset["in"] ?? "")) { LV.input(el.dataset["in"]!, el.value); draw(); } else if (el.dataset["in"]?.startsWith("md:time:")) { MDP.keepFor(el.dataset["in"].slice(8), el.value, S.link !== "offline"); draw(); } else if (el.dataset["in"] === "td:label") TKD.label = el.value; else if (el.dataset["file"] === "td:back" && el.files?.[0]) void el.files[0].arrayBuffer().then((b) => takeBack(new Uint8Array(b))); });   // a tick acts once, on change
   document.addEventListener("keydown", (e) => {
     if (e.key === "/" && !(e.target as HTMLElement).matches("input,select,textarea")) { e.preventDefault(); act("shell:search"); }
+    if (e.key === "Enter" && !e.shiftKey && !e.isComposing && (e.target as HTMLElement).id === "rn-text") { e.preventDefault(); act("rn:send"); return; }
     if (e.key === "Enter" && (e.target as HTMLElement).dataset?.["in"] === "chat") { e.preventDefault(); S.pcDraft = (e.target as HTMLInputElement).value; pcSend(); return; }
     if (e.key === "Escape" && S.overlay) { S.overlay = null; draw(); return; }
     const group = (document.activeElement as HTMLElement | null)?.closest<HTMLElement>(".ash-bottom, .ash-rail, .pn-menu, .lgrid, .choices");

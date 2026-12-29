@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "f891affe0d8e43d533eed1a60ca430fbfaf9de332166603df8863ae66f592b5f",
+ "source_sha256": "9a177ccbf7c86dec33b361889ba292343edf82f9e6c33c858246e94c7eceaeb2",
  "texts": {
   "nm_academy": "Izifundo nokuqeqeshwa",
   "nm_acc": "Ukubalwa kwezimali",
@@ -74,6 +74,7 @@
   "nm_recover": "Ukubuyisa izinkokhelo ezehlulekile",
   "nm_renamed": "{old} inegama elisha: {name}. Akukho okunye okushintshayo.",
   "nm_rewards": "Ukwethembeka",
+  "nm_rian": "Ubuchopho be-AI",
   "nm_safety": "Ukuphepha nokubika",
   "nm_say": "Iphinyiswa kanje: {spoken}",
   "nm_school": "Ukuphathwa kwesikole",

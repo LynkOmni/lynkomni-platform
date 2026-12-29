@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "th",
  "native": "ไทย",
- "source_sha256": "f891affe0d8e43d533eed1a60ca430fbfaf9de332166603df8863ae66f592b5f",
+ "source_sha256": "9a177ccbf7c86dec33b361889ba292343edf82f9e6c33c858246e94c7eceaeb2",
  "texts": {
   "nm_academy": "หลักสูตรและการฝึกอบรม",
   "nm_acc": "บัญชี",
@@ -74,6 +74,7 @@
   "nm_recover": "กู้คืนการชำระที่ล้มเหลว",
   "nm_renamed": "{old} มีชื่อใหม่ว่า {name} ส่วนอื่นไม่เปลี่ยน",
   "nm_rewards": "สะสมแต้ม",
+  "nm_rian": "สมอง AI",
   "nm_safety": "ความปลอดภัยและการแจ้ง",
   "nm_say": "อ่านว่า: {spoken}",
   "nm_school": "การจัดการโรงเรียน",

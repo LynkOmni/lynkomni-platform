@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "bb5d06a572fbf3159f6981ed955a0b4e82e186f5a688e21eb657dba7ec65887b",
+ "source_sha256": "b5ccad17587c9df4fe5e204f876db5f481a2d00c27adc398aecf6c7e02b8d272",
  "texts": {
   "aq_acts": "Inaweza kutenda baada ya mtu kusema ndiyo.",
   "aq_all": "Kila kitu LynkAssist inachofanya",
@@ -375,6 +375,17 @@
   "si_x_stop": "Watu watatu walisema iliwadanganya",
   "si_x_why": "Ili oda zako ziwe tayari unapofika",
   "si_yes": "Ndiyo, kila mtu anaweza kuitumia",
-  "title": "Kituo cha udhibiti"
+  "title": "Kituo cha udhibiti",
+  "rd_done": "Kikomo kimehifadhiwa.",
+  "rd_model": "Modeli ya AI",
+  "rd_most": "Gharama ya juu kwa mwezi ({currency})",
+  "rd_near": "Karibu kikomo chote kimetumika.",
+  "rd_none": "Hakuna kikomo kilichowekwa. Gumzo za bure kwenye seva zinabaki zimefungwa.",
+  "rd_owner": "Mmiliki pekee ndiye anayeweka kikomo.",
+  "rd_reached": "Kikomo kimefikiwa. Gumzo za bure kwenye seva zinasubiri mwezi ujao; mipango ya kulipia inaendelea.",
+  "rd_set": "Weka kikomo",
+  "rd_title": "Seva ya LynkRian mwezi huu",
+  "rd_used": "{used} zimetumika kati ya {limit}",
+  "rd_whole": "Andika kiasi kamili."
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "bb5d06a572fbf3159f6981ed955a0b4e82e186f5a688e21eb657dba7ec65887b",
+ "source_sha256": "b5ccad17587c9df4fe5e204f876db5f481a2d00c27adc398aecf6c7e02b8d272",
  "texts": {
   "aq_acts": "Gishobora gukora umuntu amaze kuvuga yego.",
   "aq_all": "Ibyo LynkAssist ikora byose",
@@ -375,6 +375,17 @@
   "si_x_stop": "Abantu batatu bavuze ko yababeshye",
   "si_x_why": "Kugira ngo ibyo watumije bibe byiteguye uhageze",
   "si_yes": "Yego, bose bashobora kuyikoresha",
-  "title": "Ikigo cy’igenzura"
+  "title": "Ikigo cy’igenzura",
+  "rd_done": "Umupaka wabitswe.",
+  "rd_model": "Moderi ya AI",
+  "rd_most": "Ikiguzi kinini ku kwezi ({currency})",
+  "rd_near": "Umupaka hafi ya wose warakoreshejwe.",
+  "rd_none": "Nta mupaka washyizweho. Ibiganiro by'ubuntu kuri seriveri biguma bifunze.",
+  "rd_owner": "Nyir'ubwite wenyine ni we ushyiraho umupaka.",
+  "rd_reached": "Umupaka wagezweho. Ibiganiro by'ubuntu kuri seriveri bitegereza ukwezi gutaha; gahunda zishyurwa zirakomeza.",
+  "rd_set": "Shyiraho umupaka",
+  "rd_title": "Seriveri ya LynkRian muri uku kwezi",
+  "rd_used": "Hakoreshejwe {used} kuri {limit}",
+  "rd_whole": "Andika amafaranga yuzuye."
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "ae15c7e98353b7b153fa61d0c15907614e42aaa30981c0010f94cf28c326360a",
+ "source_sha256": "ce806898f643bcf9dd63428d9eed1b2c46d822fc7101b962d050f12888bf754a",
  "texts": {
   "active_sessions": "فعال ناستې",
   "add_passkey": "پاس کیلي ور زیاته کړئ",
@@ -187,7 +187,7 @@
   "overview_security_todo": "دویمه وسیله ور زیاته کړئ",
   "overview_welcome": "سلام {name}",
   "page_answers": "زما ځوابونه",
-  "page_assist": "د LynkAssist تاریخچه",
+  "page_assist": "له LynkAssist سره چټ",
   "page_attendance": "زما معلومات (حاضري)",
   "page_billing": "ګډونونه او بلونه",
   "page_businesses": "سوداګرۍ او سازمانونه",

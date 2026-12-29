@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "9b1554c19f1217abd74cbcb5e889f7e118cc673fc81d104b843e4a345bda6198",
+ "source_sha256": "4c5c88b55f32444f4a8981fca0559bacbd4536612ac917adece08ebed6e27486",
  "texts": {
   "account": "帳戶",
   "active": "使用中",
@@ -233,6 +233,7 @@
   "it_approvals": "核准",
   "it_ask": "提出問題",
   "it_assistant": "助理",
+  "it_assistant_chat": "與 LynkAssist 聊天",
   "it_attendance": "出勤",
   "it_audit_export": "稽核匯出",
   "it_automations": "自動化",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "ae15c7e98353b7b153fa61d0c15907614e42aaa30981c0010f94cf28c326360a",
+ "source_sha256": "ce806898f643bcf9dd63428d9eed1b2c46d822fc7101b962d050f12888bf754a",
  "texts": {
   "active_sessions": "Àwọn ìgbà tó ń ṣiṣẹ́",
   "add_passkey": "Ṣàfikún kọ́kọ́rọ́ ìwọlé",
@@ -187,7 +187,7 @@
   "overview_security_todo": "Ṣàfikún ẹ̀rọ kejì",
   "overview_welcome": "Ẹ n lẹ́ {name}",
   "page_answers": "Àwọn ìdáhùn mi",
-  "page_assist": "Ìtàn LynkAssist",
+  "page_assist": "Bá LynkAssist jíròrò",
   "page_attendance": "Àwọn àlàyé mi (wíwá síbi iṣẹ́)",
   "page_billing": "Ìforúkọsílẹ̀ àti ìsanwó",
   "page_businesses": "Iṣẹ́ òwò àti àjọ",

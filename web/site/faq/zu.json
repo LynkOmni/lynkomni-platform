@@ -109,6 +109,46 @@
   },
   {
    "@type": "Question",
+   "name": "Ngikhansela kanjani ukubhukha?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Vula ukubhukha kwakho bese ukhetha Khansela. Ubona ozokubuyiselwa ngaphambi kokuthi yebo."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "I-oda yami ayikafiki. Ngingenzani?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Vula i-oda utshele isitolo. Uma singaphenduli emahoreni angu-48, umuntu we-LynkSupport uyanquma."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Ingabe i-LynkOmni iyayigcina imali yami uma ngiyishintsha?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Cha. Uzakwethu onelayisensi uhambisa imali, futhi yimpendulo yakhe kuphela eqeda ukushintsha."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Ingabe ibalazwe liyasebenza ngaphandle kwe-inthanethi?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yebo. Landa indawo efonini yakho usenayo i-inthanethi."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Ubani ongabona amarekhodi esikole engane yami?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Abasebenzi besikole abawadingayo, nabazali noma abanakekeli abavunyelwe yisikole nomthetho."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Ngihlangana kanjani nomthengi noma umthengisi ngokuphepha?",
    "acceptedAnswer": {
     "@type": "Answer",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "ac086b2677fed909a2af5657b5bad189b10043ab89a49f418093d23a03732748",
+ "source_sha256": "a320ab307911ee9d06a9d34845d8c4433025bf25654103c92007059094936d93",
  "texts": {
   "nma_academy": "Unda na soma kozi, zenye masomo na vyeti.",
   "nma_acc": "Weka hesabu, matumizi na ripoti zako katika mpangilio.",
@@ -55,6 +55,7 @@
   "nma_queue": "Toa namba za foleni na uite watu kwa zamu, bila msongamano.",
   "nma_recover": "Fuatilia malipo yaliyoshindwa ili wateja walipe tena.",
   "nma_rewards": "Wazawadie wateja waaminifu kwa pointi, ofa na kadi za zawadi.",
+  "nma_rian": "AI iliyo ndani ya LynkAssist inayojibu maswali ya wazi na kukagua takwimu.",
   "nma_safety": "Ripoti tatizo la usalama na upate msaada haraka.",
   "nma_school": "Endesha shule: madarasa, ada, alama na wazazi.",
   "nma_sdk": "Vifurushi vya msimbo tayari kwa kutengeneza programu.",

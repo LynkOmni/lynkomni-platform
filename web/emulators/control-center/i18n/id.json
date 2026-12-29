@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "bb5d06a572fbf3159f6981ed955a0b4e82e186f5a688e21eb657dba7ec65887b",
+ "source_sha256": "b5ccad17587c9df4fe5e204f876db5f481a2d00c27adc398aecf6c7e02b8d272",
  "texts": {
   "aq_acts": "Boleh bertindak setelah orangnya bilang ya.",
   "aq_all": "Semua yang dilakukan LynkAssist",
@@ -375,6 +375,17 @@
   "si_x_stop": "Tiga orang berkata aplikasi ini menipu mereka",
   "si_x_why": "Agar pesanan Anda siap saat Anda tiba",
   "si_yes": "Ya, semua orang boleh memakainya",
-  "title": "Pusat kendali"
+  "title": "Pusat kendali",
+  "rd_done": "Batas disimpan.",
+  "rd_model": "Model AI",
+  "rd_most": "Biaya tertinggi per bulan ({currency})",
+  "rd_near": "Hampir seluruh batas terpakai.",
+  "rd_none": "Belum ada batas. Obrolan gratis di server tetap ditutup.",
+  "rd_owner": "Hanya pemilik yang menetapkan batas.",
+  "rd_reached": "Batas tercapai. Obrolan gratis di server menunggu bulan depan; paket berbayar tetap jalan.",
+  "rd_set": "Tetapkan batas",
+  "rd_title": "Server LynkRian bulan ini",
+  "rd_used": "{used} terpakai dari {limit}",
+  "rd_whole": "Tulis jumlah utuh."
  }
 }

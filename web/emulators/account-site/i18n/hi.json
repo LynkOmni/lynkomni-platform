@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "ae15c7e98353b7b153fa61d0c15907614e42aaa30981c0010f94cf28c326360a",
+ "source_sha256": "ce806898f643bcf9dd63428d9eed1b2c46d822fc7101b962d050f12888bf754a",
  "texts": {
   "active_sessions": "सक्रिय सत्र",
   "add_passkey": "पासकी जोड़ें",
@@ -187,7 +187,7 @@
   "overview_security_todo": "दूसरा डिवाइस जोड़ें",
   "overview_welcome": "नमस्ते {name}",
   "page_answers": "मेरे जवाब",
-  "page_assist": "LynkAssist का इतिहास",
+  "page_assist": "LynkAssist से चैट",
   "page_attendance": "मेरी जानकारी (उपस्थिति)",
   "page_billing": "सदस्यताएँ और बिलिंग",
   "page_businesses": "व्यवसाय और संगठन",

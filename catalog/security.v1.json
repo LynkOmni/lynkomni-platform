@@ -1688,6 +1688,41 @@
    "test": "tests/test_passwords.py::test_a_change_needs_a_step_up_and_the_step_up_counts_for_one_action",
    "build_section": 5,
    "status": "built"
+  },
+  {
+   "id": "rian-own-computer-link",
+   "asset": "records",
+   "threat": "Someone on the shop's Wi-Fi reads, repeats or changes what a device asks the business's own AI computer, or pretends to be that computer",
+   "enforced_in": [
+    "services/rian_host.py",
+    "services/sealing.py"
+   ],
+   "test": "tests/test_rian_host.py::test_nothing_readable_on_the_wifi",
+   "build_section": 14,
+   "status": "built"
+  },
+  {
+   "id": "rian-own-computer-role",
+   "asset": "records",
+   "threat": "A till asks the business's AI computer for something its person may not see",
+   "enforced_in": [
+    "services/rian_host.py"
+   ],
+   "test": "tests/test_rian_host.py::test_a_role_never_sees_more_than_it_may",
+   "build_section": 14,
+   "status": "built"
+  },
+  {
+   "id": "rian-figures-checked",
+   "asset": "records",
+   "threat": "An AI model shows a figure that stands in no record or document",
+   "enforced_in": [
+    "core/rian_choice.py",
+    "core/rian_chat.py"
+   ],
+   "test": "tests/test_rian_chat.py::test_a_wrong_figure_never_reaches_the_screen",
+   "build_section": 14,
+   "status": "built"
   }
  ]
 }

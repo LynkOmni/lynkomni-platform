@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "f891affe0d8e43d533eed1a60ca430fbfaf9de332166603df8863ae66f592b5f",
+ "source_sha256": "9a177ccbf7c86dec33b361889ba292343edf82f9e6c33c858246e94c7eceaeb2",
  "texts": {
   "nm_academy": "קורסים והדרכה",
   "nm_acc": "הנהלת חשבונות",
@@ -74,6 +74,7 @@
   "nm_recover": "שחזור תשלומים שנכשלו",
   "nm_renamed": "ל־{old} יש שם חדש: {name}. שום דבר אחר לא משתנה.",
   "nm_rewards": "נאמנות",
+  "nm_rian": "מוח AI",
   "nm_safety": "בטיחות ודיווח",
   "nm_say": "הגייה: {spoken}",
   "nm_school": "ניהול בית ספר",

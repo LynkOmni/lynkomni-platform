@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "f891affe0d8e43d533eed1a60ca430fbfaf9de332166603df8863ae66f592b5f",
+ "source_sha256": "9a177ccbf7c86dec33b361889ba292343edf82f9e6c33c858246e94c7eceaeb2",
  "texts": {
   "nm_academy": "Kurser och utbildning",
   "nm_acc": "Bokföring",
@@ -74,6 +74,7 @@
   "nm_recover": "Återvinning av misslyckade betalningar",
   "nm_renamed": "{old} har ett nytt namn: {name}. Inget annat ändras.",
   "nm_rewards": "Lojalitet",
+  "nm_rian": "AI-hjärna",
   "nm_safety": "Säkerhet och anmälan",
   "nm_say": "Säg det: {spoken}",
   "nm_school": "Skoladministration",

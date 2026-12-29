@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "ae15c7e98353b7b153fa61d0c15907614e42aaa30981c0010f94cf28c326360a",
+ "source_sha256": "ce806898f643bcf9dd63428d9eed1b2c46d822fc7101b962d050f12888bf754a",
  "texts": {
   "active_sessions": "使用中的工作階段",
   "add_passkey": "新增密碼金鑰",
@@ -187,7 +187,7 @@
   "overview_security_todo": "新增第二台裝置",
   "overview_welcome": "您好，{name}",
   "page_answers": "我的回答",
-  "page_assist": "LynkAssist 紀錄",
+  "page_assist": "與 LynkAssist 聊天",
   "page_attendance": "我的資料（考勤）",
   "page_billing": "訂閱與帳單",
   "page_businesses": "企業與組織",

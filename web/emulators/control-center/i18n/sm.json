@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "bb5d06a572fbf3159f6981ed955a0b4e82e186f5a688e21eb657dba7ec65887b",
+ "source_sha256": "b5ccad17587c9df4fe5e204f876db5f481a2d00c27adc398aecf6c7e02b8d272",
  "texts": {
   "aq_acts": "E mafai ona galue pe a uma ona fai mai le tagata ioe.",
   "aq_all": "Mea uma e fai e LynkAssist",
@@ -375,6 +375,17 @@
   "si_x_stop": "Fai mai tagata e toʻatolu na faʻaseseina i latou",
   "si_x_why": "Ina ia sauni au oka pe a e taunuʻu",
   "si_yes": "Ioe, e mafai ona faʻaaogā e tagata uma",
-  "title": "Nofoaga autu o le pulea"
+  "title": "Nofoaga autu o le pulea",
+  "rd_done": "Ua sefe le tapulaa.",
+  "rd_model": "Faʻataʻitaʻiga AI",
+  "rd_most": "Tau maualuga i le masina ({currency})",
+  "rd_near": "Toetoe uma le tapulaa ua faaaoga.",
+  "rd_none": "E leai se tapulaa ua seti. O loʻo tapunia pea talanoaga e lē totogia i le server.",
+  "rd_owner": "Na o lē e ona e setiina le tapulaa.",
+  "rd_reached": "Ua oʻo i le tapulaa. O talanoaga e lē totogia i le server e faatali i le isi masina; o fuafuaga totogi e faaauau pea.",
+  "rd_set": "Seti le tapulaa",
+  "rd_title": "Le server a LynkRian i lenei masina",
+  "rd_used": "Ua faaaoga {used} mai le {limit}",
+  "rd_whole": "Tusi se aofaʻi atoa."
  }
 }

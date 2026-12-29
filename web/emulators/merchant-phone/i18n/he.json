@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "9b1554c19f1217abd74cbcb5e889f7e118cc673fc81d104b843e4a345bda6198",
+ "source_sha256": "4c5c88b55f32444f4a8981fca0559bacbd4536612ac917adece08ebed6e27486",
  "texts": {
   "account": "חשבון",
   "active": "פעיל",
@@ -233,6 +233,7 @@
   "it_approvals": "אישורים",
   "it_ask": "שאלו שאלה",
   "it_assistant": "עוזר",
+  "it_assistant_chat": "צ'אט עם LynkAssist",
   "it_attendance": "נוכחות",
   "it_audit_export": "ייצוא לביקורת",
   "it_automations": "אוטומציות",

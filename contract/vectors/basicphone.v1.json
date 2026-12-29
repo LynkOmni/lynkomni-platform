@@ -92,6 +92,31 @@
     "Open a question here and choose Still stuck. What you asked and what you read go with you."
    ],
    [
+    "booking_cancel",
+    "How do I cancel a booking?",
+    "Open your booking and choose Cancel. You see what you get back before you say yes."
+   ],
+   [
+    "order_missing",
+    "My order has not arrived. What can I do?",
+    "Open the order and tell the shop. If it does not answer in 48 hours, a person at LynkSupport decides."
+   ],
+   [
+    "exchange_money",
+    "Does LynkOmni hold my money when I exchange it?",
+    "No. A licensed partner moves the money, and only the partner's own answer completes an exchange."
+   ],
+   [
+    "map_offline",
+    "Does the map work without internet?",
+    "Yes. Download the area to your phone while you still have internet."
+   ],
+   [
+    "child_records",
+    "Who can see my child's school records?",
+    "The school staff who need them, and the parents or guardians whom the school and the law allow."
+   ],
+   [
     "meet_buyer",
     "How do I meet a buyer or seller safely?",
     "Meet in a busy public place in daylight, and check the item before you pay."
@@ -3487,7 +3512,7 @@
       "bp_msg_line",
       {
        "n": 2,
-       "title": "How do I meet a buyer or seller safely?"
+       "title": "How do I cancel a booking?"
       }
      ],
      [
@@ -3520,14 +3545,14 @@
       "bp_msg_line",
       {
        "n": 1,
-       "title": "How do I spot a fake job?"
+       "title": "My order has not arrived. What can I do?"
       }
      ],
      [
       "bp_msg_line",
       {
        "n": 2,
-       "title": "How do I rent a home safely?"
+       "title": "Does LynkOmni hold my money when I exchange it?"
       }
      ],
      [
@@ -3560,14 +3585,14 @@
       "bp_msg_line",
       {
        "n": 1,
-       "title": "How do I spot a fake job?"
+       "title": "My order has not arrived. What can I do?"
       }
      ],
      [
       "bp_msg_line",
       {
        "n": 2,
-       "title": "How do I rent a home safely?"
+       "title": "Does LynkOmni hold my money when I exchange it?"
       }
      ],
      [
@@ -3599,7 +3624,7 @@
      [
       "bp_msg_read",
       {
-       "title": "A real employer never asks you to pay to get a job."
+       "title": "Open the order and tell the shop. If it does not answer in 48 hours, a person at LynkSupport decides."
       }
      ],
      [

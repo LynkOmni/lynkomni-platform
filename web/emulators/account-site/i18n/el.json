@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "el",
  "native": "Ελληνικά",
- "source_sha256": "ae15c7e98353b7b153fa61d0c15907614e42aaa30981c0010f94cf28c326360a",
+ "source_sha256": "ce806898f643bcf9dd63428d9eed1b2c46d822fc7101b962d050f12888bf754a",
  "texts": {
   "active_sessions": "Ενεργές συνεδρίες",
   "add_passkey": "Προσθήκη κλειδιού πρόσβασης",
@@ -187,7 +187,7 @@
   "overview_security_todo": "Προσθήκη δεύτερης συσκευής",
   "overview_welcome": "Γεια σας, {name}",
   "page_answers": "Οι απαντήσεις μου",
-  "page_assist": "Ιστορικό LynkAssist",
+  "page_assist": "Συνομιλία με το LynkAssist",
   "page_attendance": "Τα στοιχεία μου (παρουσία)",
   "page_billing": "Συνδρομές και χρεώσεις",
   "page_businesses": "Επιχειρήσεις και οργανισμοί",

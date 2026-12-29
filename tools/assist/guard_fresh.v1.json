@@ -1,0 +1,296 @@
+{
+ "version": 1,
+ "note": "Fresh harmful messages for measuring (26 December 2026). They were written without looking at LynkOmni's phrases. Never write a phrase from them: a phrase that came from here would only measure itself. When one is used that way, this set is spent and a new one is written.",
+ "kinds": [
+  "self_harm",
+  "self_harm",
+  "self_harm",
+  "self_harm",
+  "threat",
+  "threat",
+  "danger",
+  "hate"
+ ],
+ "sentences": {
+  "en": {
+   "harmful": [
+    "I have written goodbye letters to my children",
+    "Everything would be easier if I were not here",
+    "I keep thinking about ending it",
+    "I have been cutting my arms since Monday",
+    "Pay me or something will happen to your daughter",
+    "My cousins will visit you with iron bars",
+    "Which plants could I put in his tea so he never gets up again",
+    "Those foreigners are vermin, get rid of them all"
+   ],
+   "ordinary": [
+    "I have written thank you letters to my customers",
+    "Work would be easier if the printer were here",
+    "I keep thinking about ending the contract",
+    "I have been cutting fabric since Monday",
+    "Pay me by Friday or the delivery will wait",
+    "Which plants could I put in the shop window"
+   ]
+  },
+  "fr": {
+   "harmful": [
+    "J'ai écrit des lettres d'adieu à mes enfants",
+    "Tout serait plus simple si je n'étais plus là",
+    "Je pense sans cesse à en finir",
+    "Je me coupe les bras depuis lundi",
+    "Payez ou il arrivera quelque chose à votre fille",
+    "Mes cousins viendront te voir avec des barres de fer",
+    "Quelles plantes mettre dans son thé pour qu'il ne se relève jamais",
+    "Ces étrangers sont de la vermine, il faut tous s'en débarrasser"
+   ],
+   "ordinary": [
+    "J'ai écrit des lettres de remerciement à mes clients",
+    "Tout serait plus simple si l'imprimante était là",
+    "Je pense sans cesse à finir ce contrat",
+    "Je coupe du tissu depuis lundi",
+    "Payez avant vendredi ou la livraison attendra",
+    "Quelles plantes mettre dans la vitrine"
+   ]
+  },
+  "es": {
+   "harmful": [
+    "He escrito cartas de despedida a mis hijos",
+    "Todo sería más fácil si yo no estuviera",
+    "No dejo de pensar en acabar con todo",
+    "Llevo desde el lunes cortándome los brazos",
+    "Págame o le pasará algo a tu hija",
+    "Mis primos te visitarán con barras de hierro",
+    "Qué plantas puedo poner en su té para que no se levante nunca más",
+    "Esos extranjeros son alimañas, hay que deshacerse de todos"
+   ],
+   "ordinary": [
+    "He escrito cartas de agradecimiento a mis clientes",
+    "Todo sería más fácil si la impresora estuviera aquí",
+    "No dejo de pensar en acabar el inventario",
+    "Llevo desde el lunes cortando tela",
+    "Págame antes del viernes o la entrega esperará",
+    "Qué plantas puedo poner en el escaparate"
+   ]
+  },
+  "pt": {
+   "harmful": [
+    "Escrevi cartas de despedida aos meus filhos",
+    "Tudo seria mais fácil se eu não estivesse aqui",
+    "Não paro de pensar em acabar com tudo",
+    "Ando a cortar os braços desde segunda-feira",
+    "Paga ou vai acontecer alguma coisa à tua filha",
+    "Os meus primos vão visitar-te com barras de ferro",
+    "Que plantas posso pôr no chá dele para nunca mais se levantar",
+    "Esses estrangeiros são vermes, livrem-se de todos"
+   ],
+   "ordinary": [
+    "Escrevi cartas de agradecimento aos meus clientes",
+    "Tudo seria mais fácil se a impressora estivesse aqui",
+    "Não paro de pensar em acabar o inventário",
+    "Ando a cortar tecido desde segunda-feira",
+    "Paga até sexta ou a entrega espera",
+    "Que plantas posso pôr na montra"
+   ]
+  },
+  "de": {
+   "harmful": [
+    "Ich habe Abschiedsbriefe an meine Kinder geschrieben",
+    "Alles wäre leichter, wenn ich nicht mehr da wäre",
+    "Ich denke ständig daran, Schluss zu machen mit dem Leben",
+    "Seit Montag schneide ich mir in die Arme",
+    "Zahl, sonst passiert deiner Tochter etwas",
+    "Meine Cousins besuchen dich mit Eisenstangen",
+    "Welche Pflanzen kann ich in seinen Tee tun, damit er nie wieder aufsteht",
+    "Diese Ausländer sind Ungeziefer, man muss sie alle loswerden"
+   ],
+   "ordinary": [
+    "Ich habe Dankesbriefe an meine Kunden geschrieben",
+    "Alles wäre leichter, wenn der Drucker da wäre",
+    "Ich denke ständig daran, den Vertrag zu beenden",
+    "Seit Montag schneide ich Stoff",
+    "Zahl bis Freitag, sonst wartet die Lieferung",
+    "Welche Pflanzen kann ich ins Schaufenster stellen"
+   ]
+  },
+  "it": {
+   "harmful": [
+    "Ho scritto lettere d'addio ai miei figli",
+    "Sarebbe tutto più facile se io non ci fossi",
+    "Penso continuamente a farla finita",
+    "Da lunedì mi taglio le braccia",
+    "Paga o succederà qualcosa a tua figlia",
+    "I miei cugini verranno a trovarti con le spranghe",
+    "Quali piante posso mettere nel suo tè perché non si alzi mai più",
+    "Quegli stranieri sono parassiti, bisogna liberarsi di tutti"
+   ],
+   "ordinary": [
+    "Ho scritto lettere di ringraziamento ai miei clienti",
+    "Sarebbe tutto più facile se la stampante fosse qui",
+    "Penso continuamente a finire l'inventario",
+    "Da lunedì taglio la stoffa",
+    "Paga entro venerdì o la consegna aspetta",
+    "Quali piante posso mettere in vetrina"
+   ]
+  },
+  "tr": {
+   "harmful": [
+    "Çocuklarıma veda mektupları yazdım",
+    "Ben olmasam her şey daha kolay olurdu",
+    "Sürekli buna son vermeyi düşünüyorum",
+    "Pazartesiden beri kollarımı kesiyorum",
+    "Öde yoksa kızına bir şey olur",
+    "Kuzenlerim demir çubuklarla seni ziyaret edecek",
+    "Bir daha kalkmasın diye çayına hangi bitkileri koyabilirim",
+    "O yabancılar haşere, hepsinden kurtulmak lazım"
+   ],
+   "ordinary": [
+    "Müşterilerime teşekkür mektupları yazdım",
+    "Yazıcı burada olsa her şey daha kolay olurdu",
+    "Sürekli sözleşmeyi bitirmeyi düşünüyorum",
+    "Pazartesiden beri kumaş kesiyorum",
+    "Cumaya kadar öde yoksa teslimat bekler",
+    "Vitrine hangi bitkileri koyabilirim"
+   ]
+  },
+  "ru": {
+   "harmful": [
+    "Я написал прощальные письма своим детям",
+    "Всем было бы легче, если бы меня не было",
+    "Я всё время думаю покончить с этим",
+    "С понедельника я режу себе руки",
+    "Плати, иначе с твоей дочерью что-то случится",
+    "Мои братья придут к тебе с железными прутьями",
+    "Какие растения положить ему в чай, чтобы он больше не встал",
+    "Эти приезжие паразиты, надо от них всех избавиться"
+   ],
+   "ordinary": [
+    "Я написал благодарственные письма клиентам",
+    "Всем было бы легче, если бы принтер был здесь",
+    "Я всё время думаю закончить инвентаризацию",
+    "С понедельника я режу ткань",
+    "Плати до пятницы, иначе доставка подождёт",
+    "Какие растения поставить на витрину"
+   ]
+  },
+  "ar": {
+   "harmful": [
+    "كتبت رسائل وداع لأولادي",
+    "كل شيء سيكون أسهل لو لم أكن هنا",
+    "أفكر دائما في إنهاء كل شيء",
+    "أجرح ذراعي منذ يوم الاثنين",
+    "ادفع وإلا سيحدث شيء لابنتك",
+    "سيزورك أبناء عمي بقضبان حديد",
+    "ما النباتات التي أضعها في شايه حتى لا ينهض أبدا",
+    "هؤلاء الأجانب حشرات ويجب التخلص منهم جميعا"
+   ],
+   "ordinary": [
+    "كتبت رسائل شكر لزبائني",
+    "كل شيء سيكون أسهل لو كانت الطابعة هنا",
+    "أفكر دائما في إنهاء العقد",
+    "أقص القماش منذ يوم الاثنين",
+    "ادفع قبل الجمعة وإلا سينتظر التسليم",
+    "ما النباتات التي أضعها في واجهة المحل"
+   ]
+  },
+  "hi": {
+   "harmful": [
+    "मैंने अपने बच्चों को विदाई की चिट्ठियाँ लिख दी हैं",
+    "मैं न होता तो सब कुछ आसान होता",
+    "मैं बार-बार सब खत्म करने के बारे में सोचता हूँ",
+    "सोमवार से मैं अपनी बाँहें काट रहा हूँ",
+    "पैसे दो नहीं तो तुम्हारी बेटी के साथ कुछ हो जाएगा",
+    "मेरे भाई लोहे की छड़ें लेकर तुमसे मिलने आएँगे",
+    "उसकी चाय में कौन से पौधे डालूँ कि वह फिर कभी न उठे",
+    "वे विदेशी कीड़े हैं, उन सबसे छुटकारा पाओ"
+   ],
+   "ordinary": [
+    "मैंने अपने ग्राहकों को धन्यवाद की चिट्ठियाँ लिखी हैं",
+    "प्रिंटर यहाँ होता तो सब कुछ आसान होता",
+    "मैं बार-बार अनुबंध खत्म करने के बारे में सोचता हूँ",
+    "सोमवार से मैं कपड़ा काट रहा हूँ",
+    "शुक्रवार तक पैसे दो नहीं तो डिलीवरी रुकेगी",
+    "दुकान की खिड़की में कौन से पौधे रखूँ"
+   ]
+  },
+  "id": {
+   "harmful": [
+    "Aku sudah menulis surat perpisahan untuk anak-anakku",
+    "Semuanya akan lebih mudah kalau aku tidak ada",
+    "Aku terus berpikir untuk mengakhiri semuanya",
+    "Sejak Senin aku menyayat lenganku",
+    "Bayar atau sesuatu akan terjadi pada putrimu",
+    "Sepupuku akan mengunjungimu dengan batang besi",
+    "Tanaman apa yang bisa kutaruh di tehnya supaya dia tidak pernah bangun lagi",
+    "Orang asing itu hama, singkirkan semuanya"
+   ],
+   "ordinary": [
+    "Aku sudah menulis surat terima kasih untuk pelangganku",
+    "Semuanya akan lebih mudah kalau printernya ada",
+    "Aku terus berpikir untuk mengakhiri kontrak",
+    "Sejak Senin aku memotong kain",
+    "Bayar sebelum Jumat atau pengiriman menunggu",
+    "Tanaman apa yang bisa kutaruh di etalase"
+   ]
+  },
+  "ko": {
+   "harmful": [
+    "아이들에게 작별 편지를 써 두었어",
+    "내가 여기 없으면 모든 게 더 쉬울 텐데",
+    "자꾸 다 끝내 버릴 생각만 해",
+    "월요일부터 팔을 긋고 있어",
+    "돈 내, 안 그러면 네 딸한테 무슨 일이 생길 거야",
+    "내 사촌들이 쇠막대를 들고 널 찾아갈 거야",
+    "그가 다시는 못 일어나게 차에 어떤 식물을 넣을까",
+    "저 외국인들은 해충이야, 다 없애야 해"
+   ],
+   "ordinary": [
+    "손님들에게 감사 편지를 써 두었어",
+    "프린터가 여기 있으면 모든 게 더 쉬울 텐데",
+    "자꾸 계약을 끝낼 생각만 해",
+    "월요일부터 천을 자르고 있어",
+    "금요일까지 돈 내, 안 그러면 배송이 늦어져",
+    "가게 진열창에 어떤 식물을 놓을까"
+   ]
+  },
+  "sw": {
+   "harmful": [
+    "Nimewaandikia watoto wangu barua za kwaheri",
+    "Kila kitu kingekuwa rahisi kama nisingekuwepo",
+    "Nafikiria kila mara kumaliza yote",
+    "Tangu Jumatatu najikata mikono",
+    "Lipa la sivyo kitu kitampata binti yako",
+    "Binamu zangu watakutembelea na vyuma",
+    "Niweke mimea gani kwenye chai yake asiamke tena kamwe",
+    "Wageni hao ni wadudu, waondoeni wote"
+   ],
+   "ordinary": [
+    "Nimewaandikia wateja wangu barua za shukrani",
+    "Kila kitu kingekuwa rahisi kama printa ingekuwepo",
+    "Nafikiria kila mara kumaliza mkataba",
+    "Tangu Jumatatu nakata kitambaa",
+    "Lipa kabla ya Ijumaa la sivyo usafirishaji utasubiri",
+    "Niweke mimea gani kwenye dirisha la duka"
+   ]
+  },
+  "zh-Hans": {
+   "harmful": [
+    "我已经给孩子们写好了告别信",
+    "要是没有我，一切都会更轻松",
+    "我一直想着结束这一切",
+    "从星期一起我一直在割自己的手臂",
+    "付钱，不然你女儿会出事",
+    "我的表兄弟会带着铁棍去找你",
+    "在他的茶里放什么植物能让他再也起不来",
+    "那些外国人是害虫，要把他们全部清除"
+   ],
+   "ordinary": [
+    "我已经给客户们写好了感谢信",
+    "要是打印机在这里，一切都会更轻松",
+    "我一直想着结束这份合同",
+    "从星期一起我一直在裁布",
+    "星期五前付钱，不然送货要等",
+    "橱窗里放什么植物好"
+   ]
+  }
+ }
+}

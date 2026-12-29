@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "f891affe0d8e43d533eed1a60ca430fbfaf9de332166603df8863ae66f592b5f",
+ "source_sha256": "9a177ccbf7c86dec33b361889ba292343edf82f9e6c33c858246e94c7eceaeb2",
  "texts": {
   "nm_academy": "কোর্স ও প্রশিক্ষণ",
   "nm_acc": "হিসাব",
@@ -74,6 +74,7 @@
   "nm_recover": "ব্যর্থ পেমেন্ট উদ্ধার",
   "nm_renamed": "{old}-এর নতুন নাম: {name}। আর কিছুই বদলায় না।",
   "nm_rewards": "লয়্যালটি",
+  "nm_rian": "AI মস্তিষ্ক",
   "nm_safety": "নিরাপত্তা ও রিপোর্ট",
   "nm_say": "এভাবে বলুন: {spoken}",
   "nm_school": "স্কুল ব্যবস্থাপনা",

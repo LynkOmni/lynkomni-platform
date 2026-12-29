@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "ae15c7e98353b7b153fa61d0c15907614e42aaa30981c0010f94cf28c326360a",
+ "source_sha256": "ce806898f643bcf9dd63428d9eed1b2c46d822fc7101b962d050f12888bf754a",
  "texts": {
   "active_sessions": "Izikhathi ezisebenzayo",
   "add_passkey": "Engeza ukhiye wokungena",
@@ -187,7 +187,7 @@
   "overview_security_todo": "Engeza idivayisi yesibili",
   "overview_welcome": "Sawubona {name}",
   "page_answers": "Izimpendulo zami",
-  "page_assist": "Umlando we-LynkAssist",
+  "page_assist": "Xoxa ne-LynkAssist",
   "page_attendance": "Imininingwane yami (ukuba khona)",
   "page_billing": "Okubhaliselwe nokukhokha",
   "page_businesses": "Amabhizinisi nezinhlangano",

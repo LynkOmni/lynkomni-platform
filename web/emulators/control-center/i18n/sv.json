@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "bb5d06a572fbf3159f6981ed955a0b4e82e186f5a688e21eb657dba7ec65887b",
+ "source_sha256": "b5ccad17587c9df4fe5e204f876db5f481a2d00c27adc398aecf6c7e02b8d272",
  "texts": {
   "aq_acts": "Får agera när personen har sagt ja.",
   "aq_all": "Allt som LynkAssist gör",
@@ -375,6 +375,17 @@
   "si_x_stop": "Tre personer sa att de blev lurade",
   "si_x_why": "Så att dina beställningar är klara när du kommer",
   "si_yes": "Ja, alla får använda den",
-  "title": "Kontrollcenter"
+  "title": "Kontrollcenter",
+  "rd_done": "Gränsen är sparad.",
+  "rd_model": "AI-modell",
+  "rd_most": "Högsta kostnad per månad ({currency})",
+  "rd_near": "Nästan hela gränsen är använd.",
+  "rd_none": "Ingen gräns är satt. Gratischattar på servern förblir stängda.",
+  "rd_owner": "Bara ägaren sätter gränsen.",
+  "rd_reached": "Gränsen är nådd. Gratischattar på servern väntar till nästa månad; betalda abonnemang fortsätter.",
+  "rd_set": "Sätt gränsen",
+  "rd_title": "LynkRians server den här månaden",
+  "rd_used": "{used} av {limit} använt",
+  "rd_whole": "Skriv ett helt belopp."
  }
 }

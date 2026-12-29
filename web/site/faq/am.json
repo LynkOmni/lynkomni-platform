@@ -109,6 +109,46 @@
   },
   {
    "@type": "Question",
+   "name": "ቦታ ማስያዝን እንዴት እሰርዛለሁ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "ቦታ ማስያዝዎን ይክፈቱና ሰርዝን ይምረጡ። አዎ ከማለትዎ በፊት የሚመለስልዎትን ያያሉ።"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "ትዕዛዜ አልደረሰም። ምን ማድረግ እችላለሁ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "ትዕዛዙን ይክፈቱና ለሱቁ ይንገሩ። በ48 ሰዓት ውስጥ ካልመለሰ በLynkSupport ያለ ሰው ይወስናል።"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "ገንዘብ ስመነዝር LynkOmni ገንዘቤን ይይዛል?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "አይ። ፈቃድ ያለው አጋር ገንዘቡን ያንቀሳቅሳል፣ ምንዛሪውን የሚያጠናቅቀውም የአጋሩ መልስ ብቻ ነው።"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "ካርታው ያለ ኢንተርኔት ይሰራል?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "አዎ። ኢንተርኔት እያለዎት አካባቢውን ወደ ስልክዎ ያውርዱ።"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "የልጄን የትምህርት ቤት መዝገብ ማን ማየት ይችላል?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "የሚያስፈልጋቸው የትምህርት ቤት ሰራተኞች እና ትምህርት ቤቱና ሕጉ የሚፈቅዱላቸው ወላጆች ወይም አሳዳጊዎች።"
+   }
+  },
+  {
+   "@type": "Question",
    "name": "ገዢ ወይም ሻጭን በደህና እንዴት ላግኝ?",
    "acceptedAnswer": {
     "@type": "Answer",

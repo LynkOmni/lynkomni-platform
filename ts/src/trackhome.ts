@@ -67,6 +67,12 @@ export interface HomeLook extends TrackLook {
 }
 const TH_TITLE: Record<HomeGroup, string> = { needs_you: "th_needs_you", in_progress: "trk_in_progress", earlier: "th_earlier" };
 
+/** What the Track page says about one item, as plain words: its step, what comes next and when. */
+export function homeSays(v: View, late: boolean, o: { t: HomeLook["t"]; time: HomeLook["time"] }): string {
+  const cur = v.steps.find((s) => s.current) ?? v.steps.filter((s) => s.done).pop(), next = v.ended ? undefined : v.steps.find((s) => !s.done);
+  const live = [v, ...(v.children as (View | null)[])].find((x) => !!x && !x.ended && !!x.eta), eta = live?.eta ? o.t(live.late ? "trk_late" : "trk_eta", { time: o.time(live.eta) }) : "";
+  return [late && !eta ? o.t("trk_late_short") : "", cur ? o.t(cur.label) : "", next ? o.t("th_next", { step: o.t(next.label) }) : "", eta].filter(Boolean).join(" · ");
+}
 function rowHtml(r: HomeRow, o: HomeLook, open: string | null): string {
   const v = o.view(r.ref);
   if (!v) return "";

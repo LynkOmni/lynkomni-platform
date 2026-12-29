@@ -2,7 +2,7 @@
  *  drafts to check, one draft with what was read beside what will be confirmed, confirming and refusing. Drawn only here from
  *  ts/src/billsinlive.ts. Words live in web/office (prefix bi_). The host binds data-act, data-in and data-file (of:bn:...). */
 import { LiveBillsIn, SandboxDocReader, SandboxEInvoiceInbox, BILLS_IN } from "./billsinlive.js";
-import type { BiDraft, BiEDoc, BiField } from "./billsinlive.js";
+import type { BiDraft, BiEDoc, BiField, BiFields } from "./billsinlive.js";
 import type { LiveAP } from "./aplive.js";
 import type { LiveSuppliers } from "./suplive.js";
 import type { LiveBooks } from "./acclive.js";
@@ -11,9 +11,15 @@ import { noticeHtml } from "./errorbox.js";
 import { parseAmount } from "./enterprise.js";
 import { glDecimals } from "./glcore.js";
 import { uploadHtml } from "./placeholder.js";
+import { INV_DECIMALS } from "./invlive.js";
+import { rfRead } from "./riandocs.js";
+import { rpBill, rpRows } from "./rianphoto.js";
+import type { RpPiece } from "./rianphoto.js";
+import { sniffType } from "./drivers.js";
 
 export interface BnCtx { t: (k: string, v?: Record<string, string | number>) => string; icon: (id: string) => string; today: string; books: () => LiveBooks; ap: () => LiveAP; sups: () => LiveSuppliers;
-  /** Loads LynkAcc's own buying sample (suppliers, an order, a receipt) when there are no suppliers yet. */ sampleBuying: () => void; /** Invoices suppliers sent from their own account in LynkStock (ts/src/supacclive.ts); they need no network. */ supplierBills?: () => BiEDoc[]; /** The e-invoice network is signed in the business's country. */ netOn?: () => boolean; /** The document reader is. */ readerOn?: () => boolean }
+  /** Loads LynkAcc's own buying sample (suppliers, an order, a receipt) when there are no suppliers yet. */ sampleBuying: () => void; /** Invoices suppliers sent from their own account in LynkStock (ts/src/supacclive.ts); they need no network. */ supplierBills?: () => BiEDoc[]; /** The e-invoice network is signed in the business's country. */ netOn?: () => boolean; /** The document reader is. */ readerOn?: () => boolean;
+  /** The shop's own computer or LynkOmni's server reads a picture (services/rian_reader.py); null while neither is there. */ photo?: () => ((bytes: Uint8Array) => Promise<RpPiece[][] | null>) | null }
 export const BN_PAGES = ["ap_bills_in"] as const;
 const bnEsc = (s: unknown): string => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const BN_LABEL: Record<BiField, string> = { supplier: "acl_f_supplier", number: "bi_f_number", date: "acl_f_date", currency: "gl_f_currency", net: "bi_f_net", tax_bp: "acl_f_tax", total: "bi_f_total" };
@@ -23,12 +29,12 @@ const bnPng = (text: string): Uint8Array => new Uint8Array([0x89, 0x50, 0x4e, 0x
 
 export class BnView {
   who = "u-amina"; note: { ok: boolean; text: string } | null = null; sampleOn = false; open = ""; f: Record<string, string> = {}; jump: string | null = null;
-  private reader = new SandboxDocReader(); private inbox = new SandboxEInvoiceInbox(); private E: LiveBillsIn | null = null; private of: LiveAP | null = null; private shots = 0; /** The file each photographed draft came from, by draft id. */ private names = new Map<string, string>();
+  private reader = new SandboxDocReader(); private inbox = new SandboxEInvoiceInbox(); private E: LiveBillsIn | null = null; private of: LiveAP | null = null; private shots = 0; /** This file was read here, or by the shop's own computer. */ private ready = false; /** The file each photographed draft came from, by draft id. */ private names = new Map<string, string>();
   constructor(private c: BnCtx) {}
   takeJump(): string | null { const j = this.jump; this.jump = null; return j; }
   get X(): LiveBillsIn {
     const ap = this.c.ap();
-    if (!this.E || this.of !== ap) { this.of = ap; this.E = new LiveBillsIn(ACC_PEOPLE, ap, this.c.sups(), this.reader, { receive: () => [...this.inbox.receive(), ...(this.c.supplierBills?.() ?? [])] }, () => this.c.today, () => this.sampleOn || !!this.c.readerOn?.()); }
+    if (!this.E || this.of !== ap) { this.of = ap; this.E = new LiveBillsIn(ACC_PEOPLE, ap, this.c.sups(), this.reader, { receive: () => [...this.inbox.receive(), ...(this.c.supplierBills?.() ?? [])] }, () => this.c.today, () => this.sampleOn || this.ready || !!this.c.readerOn?.()); }
     return this.E;
   }
   private t = (k: string, v?: Record<string, string | number>): string => this.c.t(k, v);
@@ -111,10 +117,17 @@ export class BnView {
     this.reader.put(bytes, { supplier: "Fabrikam Services", number: `FS-${219 + n}`, date: this.c.today, currency: ccy, net: 250_000, tax_bp: 1000, total: 275_000 }, { supplier: 9900, number: 9500, date: 9700, currency: 9900, net: 9800, tax_bp: 9600, total: 7000 });
     const r = this.X.photo(bytes, this.who); if (r.ok) this.names.set(r.id!, `sample-bill-${n}.png`);
   }
+  /** A PDF that holds real text is read on this very device, offline and without any AI; a picture only where a reader is. Both only suggest. */
+  private async readHere(bytes: Uint8Array): Promise<boolean> {
+    if (!BILLS_IN.photo_types.includes(sniffType(bytes)) || bytes.length > BILLS_IN.photo_max_bytes) return false;
+    const file = sniffType(bytes) === "pdf" ? await rfRead(bytes) : null, rows = file?.ok ? rpRows(file.text) : await this.c.photo?.()?.(bytes); if (!rows?.length) return false;
+    const got = rpBill(rows, INV_DECIMALS); this.reader.put(bytes, got.fields as BiFields, got.sure); return Object.keys(got.fields).length > 0;
+  }
   /** A photo or PDF chosen by the person. */
-  fileIn(key: string, bytes: Uint8Array, name = ""): boolean {
+  async fileIn(key: string, bytes: Uint8Array, name = ""): Promise<boolean> {
     if (key !== "of:bn:photo") return false;
-    const r = this.X.photo(bytes, this.who); this.note = r.ok ? { ok: true, text: this.t("bi_ok_photo") } : { ok: false, text: this.t(r.why ?? "bi_why_type") };
+    this.ready = await this.readHere(bytes).catch(() => false);
+    const r = this.X.photo(bytes, this.who); this.ready = false; this.note = r.ok ? { ok: true, text: this.t("bi_ok_photo") } : { ok: false, text: this.t(r.why ?? "bi_why_type") };
     if (r.ok) { this.open = r.id!; this.f = {}; if (name) this.names.set(r.id!, name.slice(0, 80)); }
     return true;
   }

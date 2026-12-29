@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "f891affe0d8e43d533eed1a60ca430fbfaf9de332166603df8863ae66f592b5f",
+ "source_sha256": "9a177ccbf7c86dec33b361889ba292343edf82f9e6c33c858246e94c7eceaeb2",
  "texts": {
   "nm_academy": "ኮርሶች እና ስልጠና",
   "nm_acc": "ሂሳብ አያያዝ",
@@ -74,6 +74,7 @@
   "nm_recover": "ያልተሳኩ ክፍያዎችን መመለስ",
   "nm_renamed": "{old} አዲስ ስም አለው፦ {name}። ሌላ ምንም አይለወጥም።",
   "nm_rewards": "ታማኝነት",
+  "nm_rian": "የAI አእምሮ",
   "nm_safety": "ደህንነትና ሪፖርት",
   "nm_say": "እንዲህ ይበሉት፦ {spoken}",
   "nm_school": "የትምህርት ቤት አስተዳደር",

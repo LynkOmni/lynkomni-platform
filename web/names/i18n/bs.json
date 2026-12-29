@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bs",
  "native": "Bosanski",
- "source_sha256": "f891affe0d8e43d533eed1a60ca430fbfaf9de332166603df8863ae66f592b5f",
+ "source_sha256": "9a177ccbf7c86dec33b361889ba292343edf82f9e6c33c858246e94c7eceaeb2",
  "texts": {
   "nm_academy": "Kursevi i obuka",
   "nm_acc": "Računovodstvo",
@@ -74,6 +74,7 @@
   "nm_recover": "Naplata neuspjelih plaćanja",
   "nm_renamed": "{old} ima novo ime: {name}. Ništa se drugo ne mijenja.",
   "nm_rewards": "Vjernost",
+  "nm_rian": "AI mozak",
   "nm_safety": "Sigurnost i prijave",
   "nm_say": "Izgovor: {spoken}",
   "nm_school": "Upravljanje školom",

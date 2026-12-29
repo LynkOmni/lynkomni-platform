@@ -40,7 +40,7 @@ export interface RdSource {
 export interface RdContract { title: string; party: string; text: string; terms: Partial<Record<RdField, string | number>> }
 /** What the document reading partner gives back (provider ledger document_reading): the text, and fields each with how sure it is in
  *  basis points and the words of the document it was read from. */
-export interface RdRead { text: string; title: string; party: string; fields: Partial<Record<RdField, { value: string | number; sure: number; quote: string }>> }
+export interface RdRead { text: string; title: string; party: string; fields: Partial<Record<RdField, { value: string | number; sure: number; quote: string }>>; /** Sentences that speak of a term nobody could read. */ near?: Partial<Record<RdField, string>> }
 export interface RdReader { readContract(bytes: Uint8Array): RdRead | null }
 /** SANDBOX: gives back only what the labelled sample or a test put in for that exact file. */
 export class RdSandboxReader implements RdReader { private a = new Map<string, RdRead>(); put(b: Uint8Array, r: RdRead): void { this.a.set(b.join(), structuredClone(r)); } readContract(b: Uint8Array): RdRead | null { const r = this.a.get(b.join()); return r ? structuredClone(r) : null; } }
@@ -49,7 +49,7 @@ export interface RdChoice { value: string; label: string; score: number; why: st
 export interface RdSuggestion {
   id: string; label: "suggestion"; kind: RdKind; area: string; subject: string; title: string; /** What it is based on: counts and words, never a made-up reason. */ basis: { used: number; of: number };
   choices: RdChoice[]; /** The one it proposes; empty when two fit equally well and the person chooses. */ best: string; state: RdState; by: string; why: string; print: string;
-  contract?: RdContract; quotes?: Partial<Record<RdField, string>>; unsure?: RdField[]; signs?: string[]; unusual?: { value: number; low: number; high: number; unit: RdUnit; at: string };
+  contract?: RdContract; quotes?: Partial<Record<RdField, string>>; near?: Partial<Record<RdField, string>>; unsure?: RdField[]; signs?: string[]; unusual?: { value: number; low: number; high: number; unit: RdUnit; at: string };
 }
 export interface RdForecast { area: string; label: string; ok: boolean; why: string; method: "recent" | "season"; past: number; rows: { month: string; point: number; low: number; high: number; errors: number }[] }
 
@@ -174,7 +174,7 @@ export class LiveReading {
       terms[f] = v.value; quotes[f] = v.quote.trim(); if (v.sure < RD.contract.sure_from_bp) unsure.push(f);
     }
     const used = Object.keys(terms).length; if (!used) return { ok: false, why: "rd_why_unreadable" };
-    const ok = this.add({ kind: "contract", area: "files", subject: got.title, title: got.title, basis: { used, of: RD.contract.fields.length }, choices: [{ value: "keep", label: got.party, score: 0, why: [] }], best: "keep", contract: { title: got.title, party: got.party, text: got.text, terms }, quotes, unsure, signs }, JSON.stringify([got.title, terms]));
+    const ok = this.add({ kind: "contract", area: "files", subject: got.title, title: got.title, basis: { used, of: RD.contract.fields.length }, choices: [{ value: "keep", label: got.party, score: 0, why: [] }], best: "keep", contract: { title: got.title, party: got.party, text: got.text, terms }, quotes, near: Object.fromEntries(Object.entries(got.near ?? {}).filter(([f, q]) => terms[f as RdField] === undefined && q && body.includes(rdNorm(q)))), unsure, signs }, JSON.stringify([got.title, terms]));
     return { ok: true, value: ok ? 1 : 0, id: this.suggestions.at(-1)?.id ?? "" };
   }
   private lookForecast(area: string): number {

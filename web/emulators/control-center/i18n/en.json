@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "bb5d06a572fbf3159f6981ed955a0b4e82e186f5a688e21eb657dba7ec65887b",
+ "source_sha256": "b5ccad17587c9df4fe5e204f876db5f481a2d00c27adc398aecf6c7e02b8d272",
  "texts": {
   "aq_acts": "It may act, after the person says yes.",
   "aq_all": "Everything LynkAssist does",
@@ -375,6 +375,17 @@
   "si_x_stop": "Three people said it tricked them",
   "si_x_why": "So your orders are ready when you arrive",
   "si_yes": "Yes, everyone may use it",
-  "title": "Control Center"
+  "title": "Control Center",
+  "rd_done": "The limit is saved.",
+  "rd_model": "AI model",
+  "rd_most": "Most it may cost in a month ({currency})",
+  "rd_near": "Almost all of the limit is used.",
+  "rd_none": "No limit is set. Free chats on the server stay closed.",
+  "rd_owner": "Only the owner sets the limit.",
+  "rd_reached": "The limit is reached. Free chats on the server wait for next month; paid plans go on.",
+  "rd_set": "Set the limit",
+  "rd_title": "LynkRian's server this month",
+  "rd_used": "{used} used of {limit}",
+  "rd_whole": "Write a whole amount."
  }
 }

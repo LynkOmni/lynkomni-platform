@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "f891affe0d8e43d533eed1a60ca430fbfaf9de332166603df8863ae66f592b5f",
+ "source_sha256": "9a177ccbf7c86dec33b361889ba292343edf82f9e6c33c858246e94c7eceaeb2",
  "texts": {
   "nm_academy": "Cours et formation",
   "nm_acc": "Comptabilité",
@@ -74,6 +74,7 @@
   "nm_recover": "Relance des paiements échoués",
   "nm_renamed": "{old} change de nom : {name}. Rien d'autre ne change.",
   "nm_rewards": "Fidélité",
+  "nm_rian": "Cerveau IA",
   "nm_safety": "Sécurité et signalement",
   "nm_say": "Se prononce : {spoken}",
   "nm_school": "Gestion scolaire",

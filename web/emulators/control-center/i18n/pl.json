@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "bb5d06a572fbf3159f6981ed955a0b4e82e186f5a688e21eb657dba7ec65887b",
+ "source_sha256": "b5ccad17587c9df4fe5e204f876db5f481a2d00c27adc398aecf6c7e02b8d272",
  "texts": {
   "aq_acts": "Może działać, gdy osoba powie tak.",
   "aq_all": "Wszystko, co robi LynkAssist",
@@ -375,6 +375,17 @@
   "si_x_stop": "Trzy osoby mówią, że je oszukano",
   "si_x_why": "Aby zamówienia czekały gotowe, gdy przyjdziesz",
   "si_yes": "Tak, wszyscy mogą jej używać",
-  "title": "Centrum sterowania"
+  "title": "Centrum sterowania",
+  "rd_done": "Limit jest zapisany.",
+  "rd_model": "Model AI",
+  "rd_most": "Najwyższy koszt w miesiącu ({currency})",
+  "rd_near": "Zużyto prawie cały limit.",
+  "rd_none": "Nie ustawiono limitu. Darmowe czaty na serwerze pozostają zamknięte.",
+  "rd_owner": "Tylko właściciel ustawia limit.",
+  "rd_reached": "Limit został osiągnięty. Darmowe czaty na serwerze czekają do następnego miesiąca; płatne plany działają dalej.",
+  "rd_set": "Ustaw limit",
+  "rd_title": "Serwer LynkRian w tym miesiącu",
+  "rd_used": "Zużyto {used} z {limit}",
+  "rd_whole": "Wpisz pełną kwotę."
  }
 }

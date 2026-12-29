@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "bb5d06a572fbf3159f6981ed955a0b4e82e186f5a688e21eb657dba7ec65887b",
+ "source_sha256": "b5ccad17587c9df4fe5e204f876db5f481a2d00c27adc398aecf6c7e02b8d272",
  "texts": {
   "aq_acts": "Ó lè ṣiṣẹ́ lẹ́yìn tí ẹni náà bá sọ bẹ́ẹ̀ ni.",
   "aq_all": "Gbogbo ohun tí LynkAssist ń ṣe",
@@ -375,6 +375,17 @@
   "si_x_stop": "Ènìyàn mẹ́ta sọ pé ó tan àwọn jẹ",
   "si_x_why": "Kí àwọn ọjà tí o béèrè lè wà ní sẹpẹ́ nígbà tí o bá dé",
   "si_yes": "Bẹ́ẹ̀ni, gbogbo ènìyàn lè lò ó",
-  "title": "Ibùdó ìṣàkóso"
+  "title": "Ibùdó ìṣàkóso",
+  "rd_done": "A ti fi ààlà náà pamọ́.",
+  "rd_model": "Àwòṣe AI",
+  "rd_most": "Iye owó tó ga jù lóṣù ({currency})",
+  "rd_near": "Ó kù díẹ̀ kí ààlà náà tán.",
+  "rd_none": "A kò tíì fi ààlà sí i. Ìjíròrò ọ̀fẹ́ lórí sáfà ṣì wà ní pípadé.",
+  "rd_owner": "Onílé nìkan ló ń fi ààlà sí i.",
+  "rd_reached": "A ti dé ààlà. Ìjíròrò ọ̀fẹ́ lórí sáfà ń dúró de oṣù tó ń bọ̀; àwọn ètò tí a sanwó fún ń bá a lọ.",
+  "rd_set": "Fi ààlà sí i",
+  "rd_title": "Sáfà LynkRian ní oṣù yìí",
+  "rd_used": "A ti lo {used} nínú {limit}",
+  "rd_whole": "Kọ iye owó tó pé."
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "bb5d06a572fbf3159f6981ed955a0b4e82e186f5a688e21eb657dba7ec65887b",
+ "source_sha256": "b5ccad17587c9df4fe5e204f876db5f481a2d00c27adc398aecf6c7e02b8d272",
  "texts": {
   "aq_acts": "Ingenza ngemva kokuba umuntu ethi yebo.",
   "aq_all": "Konke okwenziwa yi-LynkAssist",
@@ -375,6 +375,17 @@
   "si_x_stop": "Abantu abathathu bathi lubakhohlisile",
   "si_x_why": "Ukuze ama-oda akho alunge uma ufika",
   "si_yes": "Yebo, wonke umuntu angalusebenzisa",
-  "title": "Isikhungo sokulawula"
+  "title": "Isikhungo sokulawula",
+  "rd_done": "Umkhawulo ulondoloziwe.",
+  "rd_model": "Imodeli ye-AI",
+  "rd_most": "Izindleko eziphakeme ngenyanga ({currency})",
+  "rd_near": "Cishe wonke umkhawulo usetshenzisiwe.",
+  "rd_none": "Awukho umkhawulo obekiwe. Izingxoxo zamahhala kuseva zihlala zivaliwe.",
+  "rd_owner": "Umnikazi kuphela obeka umkhawulo.",
+  "rd_reached": "Umkhawulo ufinyelelwe. Izingxoxo zamahhala kuseva zilinda inyanga ezayo; izinhlelo ezikhokhelwayo ziyaqhubeka.",
+  "rd_set": "Beka umkhawulo",
+  "rd_title": "Iseva ye-LynkRian kule nyanga",
+  "rd_used": "Kusetshenziswe u-{used} ku-{limit}",
+  "rd_whole": "Bhala inani eliphelele."
  }
 }

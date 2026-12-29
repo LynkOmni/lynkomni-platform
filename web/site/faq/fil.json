@@ -109,6 +109,46 @@
   },
   {
    "@type": "Question",
+   "name": "Paano ko kakanselahin ang booking?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Buksan ang iyong booking at piliin ang Kanselahin. Makikita mo kung ano ang maibabalik sa iyo bago ka pumayag."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Hindi pa dumarating ang order ko. Ano ang magagawa ko?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Buksan ang order at sabihin sa tindahan. Kung hindi ito sumagot sa loob ng 48 oras, isang tao sa LynkSupport ang magpapasya."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Hinahawakan ba ng LynkOmni ang pera ko kapag nagpapalit ako?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Hindi. Isang lisensiyadong kasosyo ang naglilipat ng pera, at ang sagot lang nito ang kumukumpleto sa palitan."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Gumagana ba ang mapa nang walang internet?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Oo. I-download ang lugar sa iyong telepono habang may internet ka pa."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Sino ang makakakita ng rekord ng anak ko sa paaralan?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ang mga tauhan ng paaralan na nangangailangan nito, at ang mga magulang o tagapag-alaga na pinapayagan ng paaralan at ng batas."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Paano ako makikipagkita nang ligtas sa bumibili o nagbebenta?",
    "acceptedAnswer": {
     "@type": "Answer",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "bb5d06a572fbf3159f6981ed955a0b4e82e186f5a688e21eb657dba7ec65887b",
+ "source_sha256": "b5ccad17587c9df4fe5e204f876db5f481a2d00c27adc398aecf6c7e02b8d272",
  "texts": {
   "aq_acts": "Poate acționa după ce persoana spune da.",
   "aq_all": "Tot ce face LynkAssist",
@@ -375,6 +375,17 @@
   "si_x_stop": "Trei persoane spun că au fost înșelate",
   "si_x_why": "Ca să ai comenzile gata când ajungi",
   "si_yes": "Da, o poate folosi oricine",
-  "title": "Centru de control"
+  "title": "Centru de control",
+  "rd_done": "Limita este salvată.",
+  "rd_model": "Model de IA",
+  "rd_most": "Costul maxim pe lună ({currency})",
+  "rd_near": "Aproape toată limita este folosită.",
+  "rd_none": "Nu este stabilită nicio limită. Discuțiile gratuite pe server rămân închise.",
+  "rd_owner": "Doar proprietarul stabilește limita.",
+  "rd_reached": "Limita este atinsă. Discuțiile gratuite pe server așteaptă luna viitoare; planurile plătite continuă.",
+  "rd_set": "Stabiliți limita",
+  "rd_title": "Serverul LynkRian luna aceasta",
+  "rd_used": "{used} folosiți din {limit}",
+  "rd_whole": "Scrieți o sumă întreagă."
  }
 }
