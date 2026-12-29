@@ -68,9 +68,9 @@ export class SaView {
     const who = `<label class="of-field acl-who" for="saWho"><span>${saEsc(this.t("acl_working_as"))}</span><select id="saWho" data-in="of:sa:who">${SA_STAFF.map((p) => `<option value="${p.id}"${p.id === this.who ? " selected" : ""}>${saEsc(this.t(p.name))}</option>`).join("")}</select></label>`;
     return `<h1>${saEsc(this.title(page))}</h1>${this.sampleOn ? `<p class="of-sample">${this.c.icon("ui-info")}<span>${saEsc(this.t("sa_sample_on"))}</span></p>` : ""}${page === "st_portal" ? who : ""}${n}<p class="note">${saEsc(this.t(rule))}</p>`;   // the note stays under the title, whichever part of the page made it
   }
-  private btn(act: string, word: string, cls = "secondary"): string { return `<button class="${cls}" data-act="of:sa:${saEsc(act)}">${saEsc(this.t(word))}</button>`; }
+  private btn(act: string, word: string, cls = "secondary"): string { return `<button class="${cls}"${act === "invite" || act === "find:send" ? " data-send" : ""} data-act="of:sa:${saEsc(act)}">${saEsc(this.t(word))}</button>`; }
   private field(id: string, key: string, label: string, eg: string, mode = "text"): string {
-    return `<label class="of-field" for="${id}"><span>${saEsc(this.t(label))}</span><input id="${id}" data-in="of:sa:f:${key}" inputmode="${mode}" autocomplete="off" value="${saEsc(this.f[key] ?? "")}" placeholder="${saEsc(this.t("su_eg", { x: eg }))}"></label>`;
+    return `<label class="of-field" for="${id}"><span>${saEsc(this.t(label))}</span><input id="${id}"${/^(acct|fwhat|fqty|fday)$/.test(key) ? " data-must" : ""} data-in="of:sa:f:${key}" inputmode="${mode}" autocomplete="off" value="${saEsc(this.f[key] ?? "")}" placeholder="${saEsc(this.t("su_eg", { x: eg }))}"></label>`;
   }
   private select(id: string, key: string, label: string, opts: readonly [string, string][]): string {
     const v = this.f[key] ?? opts[0]?.[0] ?? "";
@@ -103,7 +103,7 @@ export class SaView {
       p.state === "removed" ? "" : `<span class="acl-acts">${p.state === "invited" ? this.btn(`join:${p.id}`, "sa_join_sample") : ""}${this.btn(`remove:${p.id}`, "sa_remove")}</span>`]);
     const regs = S.regs.filter((r) => r.state !== "rejected").map((r) => [r.id, r.name] as [string, string]);
     const roles = (Object.keys(SOURCING.portal.roles) as SuRole[]).map((r) => [r, this.t(`su_role_${r}`)] as [string, string]);
-    const invite = `<div class="acl-form">${this.field("saAcct", "acct", "su_f_account", "carl@contoso.example")}${this.select("saReg", "reg", "sa_f_supplier", regs)}${this.select("saRole", "role", "su_f_role", roles)}</div><div class="acl-acts">${this.btn("invite", "su_invite", "primary")}</div>`;
+    const invite = `<div data-form><div class="acl-form">${this.field("saAcct", "acct", "su_f_account", "carl@contoso.example")}${this.select("saReg", "reg", "sa_f_supplier", regs)}${this.select("saRole", "role", "su_f_role", roles)}</div><div class="acl-acts">${this.btn("invite", "su_invite", "primary")}</div></div>`;
     const waiting = X.waiting().map((s) => [saEsc(s.day), saEsc(this.rname(s.reg)), `<bdi>${saEsc(suSentWhat(this.t, s))}${s.cert ? saEsc(` · ${this.t("su_expires_on", { day: s.cert.expires })}`) : ""}</bdi>${s.detail ? `<br><span class="note"><bdi>${saEsc(s.detail.from || this.t("su_no_bank"))}</bdi>${s.detail.field === "bank" ? `<br>${saEsc(this.t("sa_call_first"))}` : ""}</span>` : ""}`, `<span dir="ltr">${saEsc(s.ref)}</span>`,
       `<span class="acl-acts">${this.btn(`accept:${s.id}`, "sa_accept", "primary")}${this.btn(`turndown:${s.id}`, "sa_turn_down")}</span>`]);
     const why = waiting.length ? `<div class="acl-form">${this.field("saWhy", "why", "sa_f_why", this.t("sa_hint_why"))}</div>` : "";
@@ -129,7 +129,7 @@ export class SaView {
     const D = this.D, t = this.t, f = this.f, found = D.find(f["fw"] ?? "", f["fc"] ?? "");
     const search = `<div class="acl-form">${this.field("saFw", "fw", "cw_f_need", t("su_find_items_eg"))}${this.field("saFc", "fc", "bu_f_country", "GB")}</div><div class="acl-acts">${this.btn("find:go", "sk_find_go", "primary")}</div>`;
     const cards = found.map((p) => `<div class="of-form"><h3>${saEsc(p.name)}</h3><p>${saEsc(p.about)}</p><p class="note">${saEsc(p.items.join(", "))} · <bdi>${saEsc(p.countries.join(", "))}</bdi></p>${f["fr"] === p.reg
-      ? `<div class="acl-form">${this.field("saFwhat", "fwhat", "cw_f_need", t("su_find_items_eg"))}${this.field("saFqty", "fqty", "su_col_qty", "500")}${this.field("saFday", "fday", "sk_f_needed", fromDayNumber(dayNumber(this.c.today) + 21), "numeric")}</div><div class="acl-acts">${this.btn("find:send", "su_send", "primary")}</div>`
+      ? `<div data-form><div class="acl-form">${this.field("saFwhat", "fwhat", "cw_f_need", t("su_find_items_eg"))}${this.field("saFqty", "fqty", "su_col_qty", "500")}${this.field("saFday", "fday", "sk_f_needed", fromDayNumber(dayNumber(this.c.today) + 21), "numeric")}</div><div class="acl-acts">${this.btn("find:send", "su_send", "primary")}</div></div>`
       : `<div class="acl-acts">${this.btn(`find:ask:${p.reg}`, "sa_ask_price")}${this.btn(`find:report:${p.reg}`, "mk_report")}</div>`}</div>`).join("");
     const asked = D.asked(this.me).map((a) => [saEsc(a.day), saEsc(this.rname(a.reg)), saEsc(`${a.what} · ${a.qty}`), `<bdi>${saEsc(a.needed)}</bdi>`, `<strong>${saEsc(fiStateWord(t, a.state, a.answer))}</strong>`]);
     return `${this.top("st_find", "sa_rule_st_find")}<section class="of-form">${search}</section>${cards || `<p class="note">${saEsc(t("of_no_match"))}</p>`}

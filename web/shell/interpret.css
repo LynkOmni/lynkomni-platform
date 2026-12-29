@@ -16,3 +16,6 @@
 .ip button[aria-pressed="true"]{border-color:var(--brand-ink)}
 .ip-f input{box-sizing:border-box;padding:8px 12px;border:1px solid var(--border-strong);border-radius:var(--radius-control);background:var(--bg-surface);color:var(--text-primary);font:inherit}
 .ip .ip-row button{inline-size:auto;flex:0 1 auto;min-inline-size:min(100%,8em);max-inline-size:100%}
+.ip,.ip>*,.ip-row>*{min-inline-size:0;max-inline-size:100%}
+.ip p,.ip strong,.ip button{overflow-wrap:anywhere}
+.ip .ip-row button{min-inline-size:min(100%,8em)}

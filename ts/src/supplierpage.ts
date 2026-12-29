@@ -24,13 +24,16 @@ export function suSentWhat(t: Tf, s: SuSubmission): string {
 /** May a portal role do this right (the register's roles)? For drawing buttons; the engine checks again. */
 export function suMay(role: SuRole, right: string): boolean { return ((SOURCING.portal.roles as Record<string, readonly string[]>)[role] ?? []).includes(right); }
 
+/** The boxes that must be filled in before anything is sent (READY TO SEND). An account is an IBAN or an account number, so the engine says that one. */
+const SU_MUST = new Set(["dholder", "dref", "dval", "ref", "cnum", "cexp", "cref", "acct"]);
+
 export function suSupplierHtml(v: SuView | null, L: SuLook, f: Record<string, string> = {}): string {
   const t = L.t, p = L.prefix;
   if (!v) return `<div class="of-empty"><p>${suEsc(t("su_no_buyers"))}</p><p class="note">${suEsc(t("su_no_buyers_how"))}</p></div>`;
   const m = (n: number): string => suEsc(L.money(n, v.currency));
-  const btn = (act: string, word: string, cls = "secondary"): string => `<button class="${cls}" data-act="${suEsc(p + act)}">${suEsc(t(word))}</button>`;
+  const btn = (act: string, word: string, cls = "secondary"): string => `<button class="${cls}"${/^(detail|evidence|cert|invite)$/.test(act) ? " data-send" : ""} data-act="${suEsc(p + act)}">${suEsc(t(word))}</button>`;
   const field = (id: string, key: string, label: string, eg: string, mode = "text"): string =>
-    `<label class="of-field" for="${id}"><span>${suEsc(t(label))}</span><input id="${id}" data-in="${suEsc(p)}f:${suEsc(key)}" inputmode="${mode}" autocomplete="off" value="${suEsc(f[key] ?? "")}" placeholder="${suEsc(t("su_eg", { x: eg }))}"></label>`;
+    `<label class="of-field" for="${id}"><span>${suEsc(t(label))}</span><input id="${id}"${SU_MUST.has(key) ? " data-must" : ""} data-in="${suEsc(p)}f:${suEsc(key)}" inputmode="${mode}" autocomplete="off" value="${suEsc(f[key] ?? "")}" placeholder="${suEsc(t("su_eg", { x: eg }))}"></label>`;
   const select = (id: string, key: string, label: string, opts: readonly [string, string][]): string =>
     `<label class="of-field" for="${id}"><span>${suEsc(t(label))}</span><select id="${id}" data-in="${suEsc(p)}f:${suEsc(key)}">${opts.map(([a, b]) => `<option value="${suEsc(a)}"${(f[key] ?? opts[0]?.[0]) === a ? " selected" : ""}>${suEsc(b)}</option>`).join("")}</select></label>`;
   const table = (head: string[], rows: string[][], num: number[] = []): string => {
@@ -49,20 +52,20 @@ export function suSupplierHtml(v: SuView | null, L: SuLook, f: Record<string, st
     return [suEsc(t(`su_chk_${k}`)), `<strong>${suEsc(state)}</strong>`];
   });
   const sendable = (SOURCING.registration.checks as readonly string[]).filter((k) => k !== "screening").map((k) => [k, t(`su_chk_${k}`)] as [string, string]);
-  const evForm = docs ? `<details${f["check"] || f["ref"] ? " open" : ""}><summary>${suEsc(t("su_send_evidence"))}</summary><div class="acl-form">${select("suCheck", "check", "su_f_check", sendable)}${field("suRef", "ref", "su_f_ref", "LODOC-1001-0001-1004")}</div><div class="acl-acts">${btn("evidence", "su_send", "primary")}</div></details>` : "";
+  const evForm = docs ? `<details${f["check"] || f["ref"] ? " open" : ""}><summary>${suEsc(t("su_send_evidence"))}</summary><div data-form><div class="acl-form">${select("suCheck", "check", "su_f_check", sendable)}${field("suRef", "ref", "su_f_ref", "LODOC-1001-0001-1004")}</div><div class="acl-acts">${btn("evidence", "su_send", "primary")}</div></div></details>` : "";
   const head = `<div class="gl-tiles"><div class="gl-tile"><span class="note">${suEsc(t("su_standing"))}</span><strong>${suEsc(t(`su_st_${v.standing}`))}</strong></div>${v.validUntil ? `<div class="gl-tile"><span class="note">${suEsc(t("su_valid_until"))}</span><strong>${suEsc(v.validUntil)}</strong></div>` : ""}</div>`;
 
   // Certificates.
   const certRows = v.certs.map((c) => [suEsc(t(`su_cert_${c.kind}`)), `<span dir="ltr">${suEsc(c.number)}</span>`, suEsc(c.expires), `<strong>${suEsc(t(`su_cs_${c.state}`))}</strong>`]);
   const kinds = (SOURCING.certificates.kinds as readonly string[]).map((k) => [k, t(`su_cert_${k}`)] as [string, string]);
-  const certForm = docs ? `<details${f["ckind"] || f["cnum"] || f["cexp"] || f["cref"] ? " open" : ""}><summary>${suEsc(t("su_send_cert"))}</summary><div class="acl-form">${select("suCKind", "ckind", "su_f_cert_kind", kinds)}${field("suCNum", "cnum", "su_f_cert_number", "ISO-9001-2041")}${field("suCExp", "cexp", "su_f_cert_expires", "2027-12-31", "numeric")}${field("suCRef", "cref", "su_f_ref", "LODOC-1001-0001-2002")}</div><p class="note">${suEsc(t("su_renew_how"))}</p><div class="acl-acts">${btn("cert", "su_send", "primary")}</div></details>` : "";
+  const certForm = docs ? `<details${f["ckind"] || f["cnum"] || f["cexp"] || f["cref"] ? " open" : ""}><summary>${suEsc(t("su_send_cert"))}</summary><div data-form><div class="acl-form">${select("suCKind", "ckind", "su_f_cert_kind", kinds)}${field("suCNum", "cnum", "su_f_cert_number", "ISO-9001-2041")}${field("suCExp", "cexp", "su_f_cert_expires", "2027-12-31", "numeric")}${field("suCRef", "cref", "su_f_ref", "LODOC-1001-0001-2002")}</div><p class="note">${suEsc(t("su_renew_how"))}</p><div class="acl-acts">${btn("cert", "su_send", "primary")}</div></div></details>` : "";
 
   // The company's own details: shown shortened, changed only by its supplier admin after the step-up card, and used only once the business accepts.
   const fields = SOURCING.portal.details as readonly ("bank" | "legal_name" | "tax_id")[], df = (f["dfield"] || "bank") as (typeof fields)[number], sent = v.submissions.some((s) => s.state === "waiting" && s.detail?.field === df);
   const detRows = fields.map((k) => [suEsc(t(`su_det_${k}`)), `<bdi>${suEsc(v.details?.[k] || t("su_no_bank"))}</bdi>`]);
   const detNew = df === "bank" ? `${field("suDHold", "dholder", "su_f_holder", "Lakeside Packaging Ltd")}${field("suDIban", "diban", "su_f_iban", "GB33 BUKB 2020 1555 5555 55")}${field("suDAcc", "dacc", "su_f_account_no", "31926819")}${field("suDCode", "dcode", "su_f_bank_code", "601613")}${field("suDRef", "dref", "su_f_ref", "LODOC-2001-0001-2000")}`
     : field("suDVal", "dval", `su_det_${df}`, df === "tax_id" ? "GB1000071" : "Lakeside Packaging Ltd");
-  const detForm = suMay(L.role, "register") ? `<div class="acl-form">${select("suDField", "dfield", "su_f_field", fields.map((k) => [k, t(`su_det_${k}`)]))}${sent ? "" : detNew}</div>${sent ? `<p class="note">${suEsc(t("su_check_waiting"))}</p>` : `<div class="acl-acts">${btn("detail", "su_send", "primary")}</div>`}` : "";
+  const detForm = suMay(L.role, "register") ? `<div data-form><div class="acl-form">${select("suDField", "dfield", "su_f_field", fields.map((k) => [k, t(`su_det_${k}`)]))}${sent ? "" : detNew}</div>${sent ? `<p class="note">${suEsc(t("su_check_waiting"))}</p>` : `<div class="acl-acts">${btn("detail", "su_send", "primary")}</div>`}</div>` : "";
 
   // Sent for checking.
   const subRows = v.submissions.map((s) => [suEsc(s.day), `<bdi>${suEsc(suSentWhat(t, s))}</bdi>`, `<strong>${suEsc(t(`su_ss_${s.state}`))}</strong>${s.answer ? `<br><span class="note">${suEsc(s.answer)}</span>` : ""}`]);
@@ -93,7 +96,7 @@ export function suSupplierHtml(v: SuView | null, L: SuLook, f: Record<string, st
   // People.
   const roles = (Object.keys(SOURCING.portal.roles) as SuRole[]).map((r) => [r, t(`su_role_${r}`)] as [string, string]);
   const ppl = v.people.map((x) => [suEsc(x.account), suEsc(t(`su_role_${x.role}`)), suEsc(t(`su_ps_${x.state}`))]);
-  const invite = canPeople ? `<div class="acl-form">${field("suAcct", "acct", "su_f_account", "oskar@fabrikam.example")}${select("suRole", "role", "su_f_role", roles)}</div><div class="acl-acts">${btn("invite", "su_invite")}</div>` : "";
+  const invite = canPeople ? `<div data-form><div class="acl-form">${field("suAcct", "acct", "su_f_account", "oskar@fabrikam.example")}${select("suRole", "role", "su_f_role", roles)}</div><div class="acl-acts">${btn("invite", "su_invite")}</div></div>` : "";
 
   return `<div class="of-col"><h2>${suEsc(v.name)}</h2>${head}
     ${section("su_registration", table(["su_col_check", "su_col_state"], checkRows) + evForm, "su_registration_rule")}
