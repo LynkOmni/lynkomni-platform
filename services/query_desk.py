@@ -303,7 +303,7 @@ class QueryDesk:
 
     def _chances(s, owner, site, today):
         from services.query_ask import names_in
-        R, end, out = Q.REG["chances"], s.q.google.until(owner, site, today), {"clash": [], "seldom": [], "devices": [], "unsaid": []}
+        R, end, out = Q.REG["chances"], s.q.google.until(owner, site, today), {"clash": [], "seldom": [], "devices": [], "unsaid": [], "swapped": []}
         if end is None: return out
         back = lambda n: (dt.date.fromisoformat(end) - dt.timedelta(days=n)).isoformat(); span = (owner, site, back(R["days"]), back(1)); own = [n["name"] for n in s.q.asks.names(owner, site) if n["mine"]]; path = lambda a: urllib.parse.urlsplit(a).path or "/"
         most = {}                                            # one pass over the figures: {word: [(page, shows, clicks)]}, only for words shown often enough
@@ -335,6 +335,14 @@ class QueryDesk:
             if shows * 10_000 < n * R["part_bp"] or names_in(w, own) or not x or len(x[2]) >= Q.REG["search_box"]["text_max"]: continue          # a text that was cut says nothing about what is missing
             gone = unsaid(w, " ".join(x))
             if gone: out["unsaid"].append({"word": w, "path": path(a), "shows": shows, "missing": gone})
+        S = s.q.keep._spans(owner, site, today)
+        if "now" in S and "before" in S:                       # another own page is shown for most of a word's searches than in the stretch before; only when every day of both was read
+            def tops(a, b):
+                for w, l in itertools.groupby(s.db.execute("select word, page, sum(shows) n from qy_shown where owner=? and site=? and day between ? and ? group by word, page order by word, n desc, page", (owner, site, a, b)), key=lambda r: r[0]):
+                    l = [r[1:] for r in l]; n = sum(r[1] for r in l)
+                    if n >= R["shows_least"] and l[0][1] * 2 > n: yield w, (l[0][0], n)
+            now = dict(tops(*S["now"]))
+            out["swapped"] = sorted(({"word": w, "now": path(now[w][0]), "before": path(a), "shows": now[w][1]} for w, (a, _) in tops(*S["before"]) if w in now and now[w][0] != a and not names_in(w, own)), key=lambda r: (-r["shows"], r["word"]))[:R["shown"]]
         for r in out["seldom"]: r["path"] = path(most[r["word"]][0][0][0]) if r["word"] in most else None
         return out
 

@@ -21,13 +21,14 @@ SEE, LISTS = Q.REG["see"], Q.REG["logs"]["lists"]
 
 
 class QuerySee:
-    TABLES = ("qy_bunch", "qy_apart", "qy_mark", "qy_writing", "qy_tone", "qy_way", "qy_tell", "qy_told_page", "qy_tell_wait", "qy_ad_result")
+    TABLES = ("qy_view", "qy_bunch", "qy_apart", "qy_mark", "qy_writing", "qy_tone", "qy_way", "qy_tell", "qy_told_page", "qy_tell_wait", "qy_ad_result")
 
     def __init__(s, cloud, engines=None):
         s.q, s.db, s.engines = cloud, cloud.db, engines
         s.db.executescript("""
         create table if not exists qy_mark(owner text, site text, day text, text text, primary key(owner, site, day, text));
         create table if not exists qy_bunch(owner text, site text, name text, begins text, primary key(owner, site, name));
+        create table if not exists qy_view(owner text, site text, list text, name text, chosen text, primary key(owner, site, list, name)) without rowid;
         create table if not exists qy_apart(owner text, site text, term text, primary key(owner, site, term));
         create table if not exists qy_writing(owner text, site text, word text, month text, page text, who text, done text, note text not null default '', primary key(owner, site, word));
         create table if not exists qy_tone(owner text, site text, word text, good integer, primary key(owner, site, word));
@@ -73,6 +74,20 @@ class QuerySee:
         if not name or len(name) > Q.REG["hard"]["tag_letters"] or not l or len(l) > G["begins_most"] or any(not b.startswith("/") or len(b) > G["letters"] or " " in b for b in l): raise Refused("not_complete")
         if s.db.execute("select count(*) from qy_bunch where owner=? and site=? and name<>?", (owner, site, name)).fetchone()[0] >= G["most"]: raise Refused("plan_limit")
         s.db.execute("insert or replace into qy_bunch values(?,?,?,?)", (owner, site, name, json.dumps(l))); s.q.keep.anew(owner, site); return site
+
+    def _view(s, owner, d, at, now):
+        """The filters of one list under a name (catalog "views"): only what a person chose, never what the list showed."""
+        R, site = Q.REG["views"], s.q.keep._own(owner, d["site"]); name = " ".join(d["name"].split()); ids, v = R["lists"].get(d["list"]), d["set"]
+        if not ids or not name or len(name) > R["name_letters"] or not isinstance(v, dict) or not v or any(k not in ids or not isinstance(x, str) or not x.strip() or len(x) > R["value_letters"] for k, x in v.items()): raise Refused("not_complete")
+        if s.db.execute("select count(*) from qy_view where owner=? and site=? and not (list=? and name=?)", (owner, site, d["list"], name)).fetchone()[0] >= R["most"]: raise Refused("plan_limit")
+        s.db.execute("insert or replace into qy_view values(?,?,?,?,?)", (owner, site, d["list"], name, json.dumps(v))); return site
+
+    def _view_out(s, owner, d, at, now):
+        site = s.q.keep._own(owner, d["site"])
+        if not s.db.execute("delete from qy_view where owner=? and site=? and list=? and name=?", (owner, site, d["list"], d["name"])).rowcount: raise Refused("not_found")
+        return site
+
+    def views(s, owner, site): return [{"list": a, "name": b, "set": json.loads(c)} for a, b, c in s.db.execute("select list, name, chosen from qy_view where owner=? and site=? order by name, list", (owner, site))]
 
     def _apart(s, owner, d, at, now):
         """A group of words hidden from the list, or brought back; the words themselves stay as they are."""

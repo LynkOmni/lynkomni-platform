@@ -285,6 +285,15 @@
      }
     ],
     "apart": [],
+    "views": [
+     {
+      "list": "words",
+      "name": "Cakes",
+      "set": {
+       "fifind": "cake"
+      }
+     }
+    ],
     "bunches": [
      {
       "name": "Bread",
@@ -818,6 +827,12 @@
       "at": 1798156800,
       "who": "Ama",
       "what": "bunch",
+      "about": "ama-cafe.example"
+     },
+     {
+      "at": 1798156800,
+      "who": "Ama",
+      "what": "view",
       "about": "ama-cafe.example"
      },
      {
@@ -1937,7 +1952,8 @@
      "clash": [],
      "seldom": [],
      "devices": [],
-     "unsaid": []
+     "unsaid": [],
+     "swapped": []
     },
     "trail": {
      "days": [
@@ -2630,6 +2646,7 @@
      }
     ],
     "apart": [],
+    "views": [],
     "bunches": [
      {
       "name": "Bread",
@@ -3836,7 +3853,8 @@
      "clash": [],
      "seldom": [],
      "devices": [],
-     "unsaid": []
+     "unsaid": [],
+     "swapped": []
     },
     "trail": {
      "days": [
@@ -4288,6 +4306,7 @@
     },
     "rules": [],
     "apart": [],
+    "views": [],
     "bunches": [],
     "asides": [],
     "tones": [],
@@ -4341,7 +4360,8 @@
      "clash": [],
      "seldom": [],
      "devices": [],
-     "unsaid": []
+     "unsaid": [],
+     "swapped": []
     },
     "trail": {
      "days": [],

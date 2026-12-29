@@ -3534,7 +3534,7 @@
   "skip": ["near", "nearby", "me", "the", "and", "for", "with", "proche", "près", "moi", "pour", "avec", "les", "des", "cerca", "para", "con", "los", "las", "perto", "com", "vicino", "per", "nähe", "mit", "für", "und", "der", "die", "das", "karibu", "kwa"],
   "less_than_bp": 5000,
   "shown": 10,
-  "rule": "Two ways to more visits without a new page, from the business's own search figures alone. Pages that compete: search shows two or more own pages for one word, each at least a fifth of the times. Seldom clicked: a word on the first page that is shown often and clicked less than half as often as the middle of the business's own other words at about the same place; with fewer than five such words nothing is said. Phone and computer: words whose place differs by three or more between the two, each shown at least 20 times. The business's own names are left out, because several pages are right there. Not said: a word whose best shown own page does not hold one of its parts in its title, headings or text; words that only ask, or mean near me, do not count, and a page whose kept text was cut is left out."
+  "rule": "Two ways to more visits without a new page, from the business's own search figures alone. Pages that compete: search shows two or more own pages for one word, each at least a fifth of the times. Seldom clicked: a word on the first page that is shown often and clicked less than half as often as the middle of the business's own other words at about the same place; with fewer than five such words nothing is said. Phone and computer: words whose place differs by three or more between the two, each shown at least 20 times. The business's own names are left out, because several pages are right there. Another page: each word shown often enough in both stretches of 28 days, when one own page held more than half of its showings in each and it is not the same page. Not said: a word whose best shown own page does not hold one of its parts in its title, headings or text; words that only ask, or mean near me, do not count, and a page whose kept text was cut is left out."
  },
  "shared_links": {"name_max": 60, "tongue_pct": 10, "acts": ["call", "write", "file", "away", "form"]},
  "page_search": {"least": 5, "shown": 10, "rule": "What each own page brings from search in the last 28 days whose figures are read, beside the 28 before, and only when every day of both was read. A page wins or loses when its visits changed by at least five and by more than chance usually explains: the change times itself is more than four times both numbers together."},
@@ -3727,6 +3727,10 @@
   "near": 7,
   "rule": "Everything that happened, by day, the newest first: notes, changes on the own pages, checks, fixes put live and a search engine's own updates, beside the visits of as many whole days before and after. Only what is known already; never called a proof. Where a day was not counted, or the days after are not over, nothing is compared."
  },
+ "views": {"most": 40, "name_letters": 40, "value_letters": 120, "lists": {
+  "words": ["fifind", "filow", "fihigh", "ficlow", "fichigh", "fihas", "finot", "filevel", "fiwant", "fisize", "ficomp", "finame", "fitag", "filand", "fiorder"],
+  "places": ["plorder", "pltag", "plstep", "plway"], "links": ["lnstate", "lntime", "lnfind", "lnorder", "lnway", "lnform", "one"], "faults": ["fgtheme", "fglevel", "fgfind"], "pages": ["aporder", "apstate", "apfind", "fix"]},
+  "rule": "The filters of one list kept under a name, for everybody of the team. Only what a person chose or typed there is kept, never what the list showed, so it always opens on the newest figures. A client's person does not see them."},
  "page_groups": {
   "most": 20,
   "letters": 200,

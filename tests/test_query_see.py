@@ -23,6 +23,12 @@ class See(unittest.TestCase):
     def go(self, kind, role="owner", **d):
         self.n += 1; r = self.q.keep.apply("m", "Ama", role, "phone", [{"seq": self.n, "at": T, "kind": kind, "data": {"site": S, **d}}], T)[0]; return r["why"] or r["state"]
 
+    def test_filters_kept_under_a_name(self):
+        good = dict(list="words", name=" Cakes ", set={"fifind": "cake", "filow": "500"})
+        for bad in (dict(good, list="secret"), dict(good, set={}), dict(good, set={"plstep": "1"}), dict(good, set={"fifind": "x" * 121}), dict(good, set={"fifind": 5}), dict(good, name=" "), dict(good, name="x" * 41), dict(good, set="x")): self.assertEqual(self.go("view", **bad), "not_complete")
+        self.assertEqual(self.go("view", role="viewer", **good), "not_allowed"); self.assertEqual(self.go("view", **good), "accepted"); self.assertEqual(self.go("view", **{**good, "set": {"fifind": "tart"}}), "accepted")
+        self.assertEqual(self.s.views("m", S), [{"list": "words", "name": "Cakes", "set": {"fifind": "tart"}}]); self.assertEqual(self.go("view_out", list="places", name="Cakes"), "not_found"); self.assertEqual(self.go("view_out", list="words", name="Cakes"), "accepted"); self.assertEqual(self.s.views("m", S), [])
+
     def test_ways_are_totals_of_single_steps(self):
         self.q.db.execute("update qy_site set proven=1"); key = self.q.switch_on("m", S, "owner", T); origin = "https://bakery.example"
         def send(b): self.q.count(key, origin, "Mozilla/5.0", json.dumps(b).encode(), T)
