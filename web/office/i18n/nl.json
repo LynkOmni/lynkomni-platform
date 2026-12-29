@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "a23de885da5d4c11c36dd57835aa45c6feaa2c75e2c0bb880362bdf68bdf6926",
+ "source_sha256": "d731804830028a16c43f6c73ba4244f8464e0a18cd7f5bd543468f9924336122",
  "texts": {
   "acl_accounts_added": "{n} rekeningen toegevoegd.",
   "acl_accounts_how": "Voeg zoveel rekeningen toe als u nodig hebt: typ er één per rij, voeg rijen toe of plak ze uit een spreadsheet.",
@@ -10952,6 +10952,7 @@
   "sa_accept": "Accepteren",
   "sa_allowed": "Toegestaan",
   "sa_as_supplier": "Bekijken als",
+  "sa_call_first": "Bel de leverancier op een nummer dat u al hebt voordat u nieuwe bankgegevens aanvaardt.",
   "sa_col_action": "Actie",
   "sa_col_did": "Wat",
   "sa_col_ref": "Referentie",

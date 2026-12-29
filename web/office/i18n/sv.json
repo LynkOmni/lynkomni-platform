@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "a23de885da5d4c11c36dd57835aa45c6feaa2c75e2c0bb880362bdf68bdf6926",
+ "source_sha256": "d731804830028a16c43f6c73ba4244f8464e0a18cd7f5bd543468f9924336122",
  "texts": {
   "acl_accounts_added": "{n} konton tillagda.",
   "acl_accounts_how": "Lägg till så många konton du behöver: skriv vart och ett på en rad, lägg till rader eller klistra in dem från ett kalkylark.",
@@ -10952,6 +10952,7 @@
   "sa_accept": "Godta",
   "sa_allowed": "Tillåtet",
   "sa_as_supplier": "Se som",
+  "sa_call_first": "Ring leverantören på ett nummer du redan har innan du godtar nya bankuppgifter.",
   "sa_col_action": "Åtgärd",
   "sa_col_did": "Vad",
   "sa_col_ref": "Referens",

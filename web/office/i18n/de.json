@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "a23de885da5d4c11c36dd57835aa45c6feaa2c75e2c0bb880362bdf68bdf6926",
+ "source_sha256": "d731804830028a16c43f6c73ba4244f8464e0a18cd7f5bd543468f9924336122",
  "texts": {
   "acl_accounts_added": "{n} Konten hinzugefügt.",
   "acl_accounts_how": "Fügen Sie so viele Konten hinzu, wie Sie brauchen: eines pro Zeile eingeben, Zeilen hinzufügen oder aus einer Tabelle einfügen.",
@@ -10952,6 +10952,7 @@
   "sa_accept": "Annehmen",
   "sa_allowed": "Erlaubt",
   "sa_as_supplier": "Ansehen als",
+  "sa_call_first": "Rufen Sie den Lieferanten unter einer Nummer an, die Sie schon haben, bevor Sie neue Bankdaten annehmen.",
   "sa_col_action": "Maßnahme",
   "sa_col_did": "Was",
   "sa_col_ref": "Referenz",

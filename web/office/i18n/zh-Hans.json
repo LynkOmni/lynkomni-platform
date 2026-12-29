@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "a23de885da5d4c11c36dd57835aa45c6feaa2c75e2c0bb880362bdf68bdf6926",
+ "source_sha256": "d731804830028a16c43f6c73ba4244f8464e0a18cd7f5bd543468f9924336122",
  "texts": {
   "acl_accounts_added": "已添加 {n} 个账户。",
   "acl_accounts_how": "按需添加任意数量的账户：每行输入一个、添加行，或从电子表格粘贴。",
@@ -10952,6 +10952,7 @@
   "sa_accept": "接受",
   "sa_allowed": "允许",
   "sa_as_supplier": "查看身份",
+  "sa_call_first": "接受新的银行资料之前，请用您原本就有的号码致电供应商。",
   "sa_col_action": "行动",
   "sa_col_did": "内容",
   "sa_col_ref": "编号",

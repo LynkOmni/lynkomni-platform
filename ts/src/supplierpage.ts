@@ -5,7 +5,7 @@
  *  from a SuView (frozen copies the portal engine ts/src/supportal.ts reads for this supplier alone), in the person's own account
  *  (account.lynkomni.com/buyers) and in LynkStock's preview "As your supplier sees it". It holds no records and works nothing out.
  *  Words live in web/portal (prefix su_); acts are `${prefix}...`. */
-import type { SuRole, SuView } from "./supportal.js";
+import type { SuRole, SuSubmission, SuView } from "./supportal.js";
 import { SOURCING } from "./sourcing.generated.js";
 
 type Tf = (k: string, v?: Record<string, string | number>) => string;
@@ -15,6 +15,11 @@ const suEsc = (s: unknown): string => String(s ?? "").replace(/&/g, "&amp;").rep
 const suQty = (q: number): string => { const w = Math.trunc(q / 1000), f = q % 1000; return f ? `${w}.${String(f).padStart(3, "0").replace(/0+$/, "")}` : String(w); };
 /** Basis points as a percent. */
 const suPct = (bp: number): string => `${Math.trunc(bp / 100)}${bp % 100 ? `.${String(bp % 100).padStart(2, "0").replace(/0+$/, "")}` : ""}%`;
+
+/** A sent item in words: a check, a certificate or a change of the supplier's own details (always shortened). */
+export function suSentWhat(t: Tf, s: SuSubmission): string {
+  return s.detail ? `${t(`su_det_${s.detail.field}`)}: ${s.detail.to}` : s.kind === "evidence" ? t(`su_chk_${s.check}`) : `${t(`su_cert_${s.cert!.kind}`)} ${s.cert!.number}`;
+}
 
 /** May a portal role do this right (the register's roles)? For drawing buttons; the engine checks again. */
 export function suMay(role: SuRole, right: string): boolean { return ((SOURCING.portal.roles as Record<string, readonly string[]>)[role] ?? []).includes(right); }
@@ -52,8 +57,15 @@ export function suSupplierHtml(v: SuView | null, L: SuLook, f: Record<string, st
   const kinds = (SOURCING.certificates.kinds as readonly string[]).map((k) => [k, t(`su_cert_${k}`)] as [string, string]);
   const certForm = docs ? `<details${f["ckind"] || f["cnum"] || f["cexp"] || f["cref"] ? " open" : ""}><summary>${suEsc(t("su_send_cert"))}</summary><div class="acl-form">${select("suCKind", "ckind", "su_f_cert_kind", kinds)}${field("suCNum", "cnum", "su_f_cert_number", "ISO-9001-2041")}${field("suCExp", "cexp", "su_f_cert_expires", "2027-12-31", "numeric")}${field("suCRef", "cref", "su_f_ref", "LODOC-1001-0001-2002")}</div><p class="note">${suEsc(t("su_renew_how"))}</p><div class="acl-acts">${btn("cert", "su_send", "primary")}</div></details>` : "";
 
+  // The company's own details: shown shortened, changed only by its supplier admin after the step-up card, and used only once the business accepts.
+  const fields = SOURCING.portal.details as readonly ("bank" | "legal_name" | "tax_id")[], df = (f["dfield"] || "bank") as (typeof fields)[number], sent = v.submissions.some((s) => s.state === "waiting" && s.detail?.field === df);
+  const detRows = fields.map((k) => [suEsc(t(`su_det_${k}`)), `<bdi>${suEsc(v.details?.[k] || t("su_no_bank"))}</bdi>`]);
+  const detNew = df === "bank" ? `${field("suDHold", "dholder", "su_f_holder", "Lakeside Packaging Ltd")}${field("suDIban", "diban", "su_f_iban", "GB33 BUKB 2020 1555 5555 55")}${field("suDAcc", "dacc", "su_f_account_no", "31926819")}${field("suDCode", "dcode", "su_f_bank_code", "601613")}${field("suDRef", "dref", "su_f_ref", "LODOC-2001-0001-2000")}`
+    : field("suDVal", "dval", `su_det_${df}`, df === "tax_id" ? "GB1000071" : "Lakeside Packaging Ltd");
+  const detForm = suMay(L.role, "register") ? `<div class="acl-form">${select("suDField", "dfield", "su_f_field", fields.map((k) => [k, t(`su_det_${k}`)]))}${sent ? "" : detNew}</div>${sent ? `<p class="note">${suEsc(t("su_check_waiting"))}</p>` : `<div class="acl-acts">${btn("detail", "su_send", "primary")}</div>`}` : "";
+
   // Sent for checking.
-  const subRows = v.submissions.map((s) => [suEsc(s.day), suEsc(s.kind === "evidence" ? t(`su_chk_${s.check}`) : `${t(`su_cert_${s.cert!.kind}`)} ${s.cert!.number}`), `<strong>${suEsc(t(`su_ss_${s.state}`))}</strong>${s.answer ? `<br><span class="note">${suEsc(s.answer)}</span>` : ""}`]);
+  const subRows = v.submissions.map((s) => [suEsc(s.day), `<bdi>${suEsc(suSentWhat(t, s))}</bdi>`, `<strong>${suEsc(t(`su_ss_${s.state}`))}</strong>${s.answer ? `<br><span class="note">${suEsc(s.answer)}</span>` : ""}`]);
 
   // Invitations with sealed bids.
   const inv = v.invitations.map((e) => {
@@ -85,6 +97,7 @@ export function suSupplierHtml(v: SuView | null, L: SuLook, f: Record<string, st
 
   return `<div class="of-col"><h2>${suEsc(v.name)}</h2>${head}
     ${section("su_registration", table(["su_col_check", "su_col_state"], checkRows) + evForm, "su_registration_rule")}
+    ${v.details ? section("su_det_title", table(["su_col_what", "su_col_state"], detRows) + detForm, "su_det_rule") : ""}
     ${section("su_certificates", (certRows.length ? table(["su_col_kind", "su_col_number", "su_col_expires", "su_col_state"], certRows) : none) + certForm, "su_certificates_rule")}
     ${v.submissions.length ? section("su_sent", table(["su_col_day", "su_col_what", "su_col_state"], subRows)) : ""}
     ${section("su_invitations", inv || none, "su_invitations_rule")}

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "a23de885da5d4c11c36dd57835aa45c6feaa2c75e2c0bb880362bdf68bdf6926",
+ "source_sha256": "d731804830028a16c43f6c73ba4244f8464e0a18cd7f5bd543468f9924336122",
  "texts": {
   "acl_accounts_added": "{n} hesap eklendi.",
   "acl_accounts_how": "İhtiyacınız kadar hesap ekleyin: her birini bir satıra yazın, satır ekleyin veya bir elektronik tablodan yapıştırın.",
@@ -10952,6 +10952,7 @@
   "sa_accept": "Kabul et",
   "sa_allowed": "İzin verildi",
   "sa_as_supplier": "Şöyle görüntüle",
+  "sa_call_first": "Yeni banka bilgilerini kabul etmeden önce tedarikçiyi zaten sizde olan bir numaradan arayın.",
   "sa_col_action": "Eylem",
   "sa_col_did": "Ne",
   "sa_col_ref": "Referans",

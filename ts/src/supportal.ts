@@ -7,7 +7,8 @@
  *  sees nothing of any other supplier: every page is a frozen copy read for that supplier alone. Every view and action is logged,
  *  refusals included. Days are YYYY-MM-DD; money is whole minor units, quantities whole thousandths. */
 import { SOURCING } from "./sourcing.generated.js";
-import type { BidLine, CertKind, Criterion, LiveSourcing, RegCheck, Standing } from "./sourcelive.js";
+import type { BidLine, CertKind, Criterion, LiveSourcing, RegCheck, SrcDetail, Standing } from "./sourcelive.js";
+import { bankKey } from "./suplive.js";
 import type { SupBank } from "./suplive.js";
 
 export type SuRole = keyof typeof SOURCING.portal.roles;
@@ -16,7 +17,9 @@ export interface SuRes { ok: boolean; why?: string; id?: string }
 export interface SuPerson { id: string; account: string; reg: string; role: SuRole; state: "invited" | "active" | "removed"; invitedBy: string; invited: string; joined: string | null }
 export interface SuCert { kind: CertKind; number: string; expires: string }
 export interface SuSubmission {
-  id: string; reg: string; person: string; kind: "evidence" | "certificate"; check: RegCheck | null; cert: SuCert | null; ref: string; day: string;
+  id: string; reg: string; person: string; kind: "evidence" | "certificate" | "detail"; check: RegCheck | null; cert: SuCert | null; ref: string; day: string;
+  /** A change of the supplier's own details, always shortened: never a whole account number. */
+  detail?: { field: SrcDetail; from: string; to: string };
   state: "waiting" | "accepted" | "turned_down"; by: string | null; answer: string;
 }
 export interface SuConfirm { release: string; reg: string; person: string; day: string; shipBy: string; late: boolean }
@@ -33,16 +36,22 @@ export interface SuView {
   releases: readonly { id: string; agreement: string; day: string; due: string; value: number; lines: readonly { sku: string; qty: number; price: number }[]; received: readonly { day: string; good: number; bad: number }[]; confirmed: { day: string; shipBy: string; late: boolean } | null }[];
   scorecard: { on_time: number; quality: number; response: number; overall: number; deliveries: number } | null;
   people: readonly { id: string; account: string; role: SuRole; state: string }[];
+  /** The supplier's own details as the business has them; the account only by its holder and last four signs. */
+  details?: Readonly<Record<SrcDetail, string>>;
 }
 
 const suDayOk = (d: string): boolean => /^\d{4}-\d{2}-\d{2}$/.test(d) && !Number.isNaN(Date.parse(`${d}T00:00:00Z`)) && new Date(`${d}T00:00:00Z`).toISOString().slice(0, 10) === d;
 const suGap = (a: string, b: string): number => Math.round((Date.parse(`${b}T00:00:00Z`) - Date.parse(`${a}T00:00:00Z`)) / 86400000);
+
+const suShown = (field: SrcDetail, v: string | SupBank | null): string => { if (field !== "bank") return String(v ?? ""); const k = bankKey(v as SupBank | null); return k ? `${(v as SupBank).holder} · …${k.slice(-4)}` : ""; };
 
 export class LiveSupplierPortal {
   people: SuPerson[] = []; submissions: SuSubmission[] = []; confirms: SuConfirm[] = []; log: SuLog[] = [];
   /** Each supplier's own copy of the bid it last sent through the portal: shown only to that supplier's people, never to the business
    *  before opening. A bid sent another way shows its receipt only (its prices stay sealed in the engine). */
   private copies = new Map<string, { prices: number[]; note: string }>();
+  /** What was typed in a waiting change; forgotten once it is decided. */
+  private asked = new Map<string, { value: string | SupBank; change: string | null }>();
   private n = 0;
   /** LynkStock's sourcing engine, handed in: registrations, events, sealed bids, agreements and release orders live there. */
   constructor(readonly src: LiveSourcing) {}
@@ -139,6 +148,7 @@ export class LiveSupplierPortal {
       reg: r.id, name: r.name, currency: r.currency, standing: S.standing(r, day), validUntil: r.validUntil, missing: Object.freeze(S.missing(r)), checks: Object.freeze(checks),
       certs: Object.freeze(r.certs.map((c) => Object.freeze({ ...c, state: certState(c) }))), submissions: Object.freeze(this.submissions.filter((x) => x.reg === r.id).map((x) => Object.freeze({ ...x }))),
       invitations: Object.freeze(invitations), agreements: Object.freeze(agreements), releases: Object.freeze(releases), scorecard: S.scorecard(r.id),
+      details: Object.freeze({ bank: suShown("bank", r.bank), legal_name: r.legal_name, tax_id: r.tax_id }),
       people: Object.freeze(this.people.filter((p) => p.reg === r.id && p.state !== "removed").map((p) => Object.freeze({ id: p.id, account: p.account, role: p.role, state: p.state }))),
     });
   }
@@ -162,7 +172,19 @@ export class LiveSupplierPortal {
     if (!ref.trim()) return { ok: false, why: "su_why_evidence" };
     return this.queue({ reg, person, kind: "certificate", check: null, cert: { kind: cert.kind, number: cert.number.trim(), expires: cert.expires }, ref: ref.trim() });
   }
-  private queue(o: { reg: string; person: string; kind: "evidence" | "certificate"; check: RegCheck | null; cert: SuCert | null; ref: string }): SuRes {
+  /** The supplier admin asks to change its own bank details, legal name or tax number, after the step-up card. It waits for the business. */
+  sendDetail(person: string, reg: string, field: SrcDetail, value: string | SupBank, ref: string, stepped: boolean): SuRes {
+    const may = this.may(person, reg, "register", "detail", field); if (!may.ok) return may;
+    if (!(SOURCING.portal.details as readonly string[]).includes(field)) return { ok: false, why: "su_why_fill" };
+    if (this.submissions.some((x) => x.reg === reg && x.state === "waiting" && x.detail?.field === field)) return { ok: false, why: "su_why_state" };
+    const bad = this.src.detailProblem(field, value); if (bad) return { ok: false, why: bad };
+    if ((SOURCING.portal.detail_needs_letter as readonly string[]).includes(field) && !ref.trim()) return { ok: false, why: "su_why_evidence" };
+    if (!stepped) return { ok: false, why: "step_up" };
+    const r = this.src.askDetail(reg, field, value, `portal:${person}`); if (!r.ok) return { ok: false, why: r.why ?? "su_why_state" };
+    const q = this.queue({ reg, person, kind: "detail", check: null, cert: null, ref: ref.trim(), detail: { field, from: suShown(field, this.src.reg(reg)![field]), to: suShown(field, value) } });
+    this.asked.set(q.id!, { value, change: r.id ?? null }); return q;
+  }
+  private queue(o: { detail?: SuSubmission["detail"]; reg: string; person: string; kind: "evidence" | "certificate" | "detail"; check: RegCheck | null; cert: SuCert | null; ref: string }): SuRes {
     const id = this.id("SUB");
     this.submissions.push({ id, ...o, day: this.today(), state: "waiting", by: null, answer: "" });
     return { ok: true, id };
@@ -175,11 +197,12 @@ export class LiveSupplierPortal {
     if (!this.staff(by)) { this.note(by, s.reg, "decide", id, false); return { ok: false, why: "su_why_staff" }; }
     if (!yes) {
       if (!reason.trim()) return { ok: false, why: "su_why_reason" };
+      if (s.detail) { const a = this.asked.get(id)!, d = this.src.decideDetail(s.reg, a.change, s.detail.field, a.value, false, by, reason); if (!d.ok) return { ok: false, why: d.why ?? "su_why_state" }; this.asked.delete(id); }
       s.state = "turned_down"; s.by = by; s.answer = reason.trim(); this.note(by, s.reg, "turn_down", id, true); return { ok: true, id };
     }
-    const r = s.kind === "evidence" ? this.src.tick(s.reg, s.check!, s.ref, by) : this.src.addCertificate(s.reg, s.cert!);
+    const r = s.detail ? this.src.decideDetail(s.reg, this.asked.get(id)!.change, s.detail.field, this.asked.get(id)!.value, true, by) : s.kind === "evidence" ? this.src.tick(s.reg, s.check!, s.ref, by) : this.src.addCertificate(s.reg, s.cert!);
     if (!r.ok) return { ok: false, why: r.why ?? "su_why_state" };
-    s.state = "accepted"; s.by = by; this.note(by, s.reg, "accept", id, true);
+    this.asked.delete(id); s.state = "accepted"; s.by = by; this.note(by, s.reg, "accept", id, true);
     return { ok: true, id };
   }
 

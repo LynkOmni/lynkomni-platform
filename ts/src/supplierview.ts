@@ -11,8 +11,8 @@ import type { SuRole, SuView } from "./supportal.js";
 import { LiveSupplierAccount, acAddMinutes } from "./supacclive.js";
 import type { AcSupplierView } from "./supacclive.js";
 import { SkSupplierPart } from "./supacctpart.js";
-import type { CertKind, LiveSourcing, RegCheck } from "./sourcelive.js";
-import { suSupplierHtml } from "./supplierpage.js";
+import type { CertKind, LiveSourcing, RegCheck, SrcDetail } from "./sourcelive.js";
+import { suSentWhat, suSupplierHtml } from "./supplierpage.js";
 import { frSupplierAct, frSupplierHtml } from "./fairpage.js";
 import type { FrView } from "./fairview.js";
 import { SOURCING } from "./sourcing.generated.js";
@@ -37,6 +37,9 @@ export class SaView {
   /** Minutes the labelled sample moved its own clock on, so a sample auction can be tried from start to end. */
   shift = 0;
   private part = new SkSupplierPart();
+  /** A change of a supplier's own details waits for the shared step-up card (payout_change): the host shows it and calls passed(). */
+  pending: (() => void) | null = null;
+  passed(): void { const go = this.pending; this.pending = null; go?.(); }
   constructor(private c: SaCtx) {}
   private t = (k: string, v?: Record<string, string | number>): string => this.c.t(k, v);
   /** The portal over LynkStock's sourcing engine as it is now (a new portal only when the engine itself was replaced). */
@@ -94,11 +97,11 @@ export class SaView {
     const regs = S.regs.filter((r) => r.state !== "rejected").map((r) => [r.id, r.name] as [string, string]);
     const roles = (Object.keys(SOURCING.portal.roles) as SuRole[]).map((r) => [r, this.t(`su_role_${r}`)] as [string, string]);
     const invite = `<div class="acl-form">${this.field("saAcct", "acct", "su_f_account", "carl@contoso.example")}${this.select("saReg", "reg", "sa_f_supplier", regs)}${this.select("saRole", "role", "su_f_role", roles)}</div><div class="acl-acts">${this.btn("invite", "su_invite", "primary")}</div>`;
-    const waiting = X.waiting().map((s) => [saEsc(s.day), saEsc(this.rname(s.reg)), saEsc(s.kind === "evidence" ? this.t(`su_chk_${s.check}`) : `${this.t(`su_cert_${s.cert!.kind}`)} ${s.cert!.number} · ${this.t("su_expires_on", { day: s.cert!.expires })}`), `<span dir="ltr">${saEsc(s.ref)}</span>`,
+    const waiting = X.waiting().map((s) => [saEsc(s.day), saEsc(this.rname(s.reg)), `<bdi>${saEsc(suSentWhat(this.t, s))}${s.cert ? saEsc(` · ${this.t("su_expires_on", { day: s.cert.expires })}`) : ""}</bdi>${s.detail ? `<br><span class="note"><bdi>${saEsc(s.detail.from || this.t("su_no_bank"))}</bdi>${s.detail.field === "bank" ? `<br>${saEsc(this.t("sa_call_first"))}` : ""}</span>` : ""}`, `<span dir="ltr">${saEsc(s.ref)}</span>`,
       `<span class="acl-acts">${this.btn(`accept:${s.id}`, "sa_accept", "primary")}${this.btn(`turndown:${s.id}`, "sa_turn_down")}</span>`]);
     const why = waiting.length ? `<div class="acl-form">${this.field("saWhy", "why", "sa_f_why", this.t("sa_hint_why"))}</div>` : "";
     const conf = X.confirmations().map((c) => [`<span dir="ltr">${saEsc(c.release)}</span>`, saEsc(this.rname(c.reg)), saEsc(c.shipBy), saEsc(S.releases.find((r) => r.id === c.release)?.due ?? ""), `<strong>${saEsc(this.t(c.late ? "su_late" : "sa_on_time"))}</strong>`]);
-    const log = [...X.log].reverse().slice(0, 20).map((l) => [saEsc(l.day), saEsc(this.whoName(l.person)), saEsc(l.reg ? this.rname(l.reg) : ""), saEsc(this.t(`sa_did_${l.what}`)), `<span dir="ltr">${saEsc(this.acct(l.ref))}</span>`, `<strong>${saEsc(this.t(l.ok ? "sa_allowed" : "sa_refused"))}</strong>`]);
+    const log = [...X.log].reverse().slice(0, 20).map((l) => [saEsc(l.day), saEsc(this.whoName(l.person)), saEsc(l.reg ? this.rname(l.reg) : ""), saEsc(this.t(l.what === "detail" ? "su_det_title" : `sa_did_${l.what}`)), `<span dir="ltr">${saEsc(this.acct(l.ref))}</span>`, `<strong>${saEsc(this.t(l.ok ? "sa_allowed" : "sa_refused"))}</strong>`]);
     return `${this.top("st_portal", "sa_rule_st_portal")}
       ${this.section("sa_people", (people.length ? this.table(["su_col_account", "sa_col_supplier", "su_col_role", "su_col_state", "sa_col_action"], people) : this.none()) + invite, "sa_people_rule")}
       ${this.section("sa_waiting", (waiting.length ? this.table(["su_col_day", "sa_col_supplier", "su_col_what", "sa_col_ref", "sa_col_action"], waiting) : this.none()) + why, "sa_waiting_rule")}
@@ -161,7 +164,12 @@ export class SaView {
     if (!me) return false;
     if (k === "evidence") { if (this.say(X.sendEvidence(me.id, me.reg, (b["check"] || "tax_registration") as RegCheck, b["ref"] ?? ""), "su_ok_sent")) b["ref"] = ""; }
     else if (k === "cert") { if (this.say(X.sendCertificate(me.id, me.reg, { kind: (b["ckind"] || "quality") as CertKind, number: b["cnum"] ?? "", expires: (b["cexp"] ?? "").trim() }, b["cref"] ?? ""), "su_ok_sent")) { b["cnum"] = ""; b["cexp"] = ""; b["cref"] = ""; } }
-    else if (k === "bid") {
+    else if (k === "detail") {
+      const fd = (b["dfield"] || "bank") as SrcDetail, s = (x: string): string => (b[x] ?? "").trim();
+      const val = fd === "bank" ? { holder: s("dholder"), ...(s("diban") ? { iban: s("diban") } : { account: s("dacc"), ...(s("dcode") ? { bankCode: s("dcode") } : {}) }) } : s("dval");
+      const go = (stepped: boolean): void => { const r = X.sendDetail(me.id, me.reg, fd, val, s("dref"), stepped); if (r.why === "step_up") { this.pending = () => go(true); return; } if (this.say(r, "su_ok_sent")) for (const x of ["dholder", "diban", "dacc", "dcode", "dref", "dval"]) delete b[x]; };
+      go(false);
+    } else if (k === "bid") {
       const e = this.c.src().event(v), prices = (e?.lines ?? []).map((_, i) => saMinor(b[`bid:${v}:${i}`] ?? ""));
       if (prices.some((x) => Number.isNaN(x))) this.say({ ok: false, why: "sr_why_bid_lines" }, "su_ok_bid");
       else this.say(X.bid(me.id, me.reg, v, prices, b[`bidnote:${v}`] ?? ""), "su_ok_bid");
@@ -181,7 +189,7 @@ export class SaView {
     if (k === "supplier") { this.supplier = value; this.note = null; return true; }
     if (k.startsWith("s:fr:f:") && this.c.fair) { this.c.fair().sf[k.slice(7)] = value; return k.startsWith("s:fr:f:a:"); }
     if (k.startsWith("s:sk:")) return this.part.input(k.slice(5), value);
-    if (k.startsWith("s:f:")) { this.sf[k.slice(4)] = value; return ["s:f:check", "s:f:ckind", "s:f:role"].includes(k); }
+    if (k.startsWith("s:f:")) { this.sf[k.slice(4)] = value; return ["s:f:check", "s:f:dfield", "s:f:ckind", "s:f:role"].includes(k); }
     if (k.startsWith("f:")) { this.f[k.slice(2)] = value; return k === "f:reg" || k === "f:role"; }
     return false;
   }

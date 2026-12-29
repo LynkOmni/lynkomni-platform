@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "a23de885da5d4c11c36dd57835aa45c6feaa2c75e2c0bb880362bdf68bdf6926",
+ "source_sha256": "d731804830028a16c43f6c73ba4244f8464e0a18cd7f5bd543468f9924336122",
  "texts": {
   "acl_accounts_added": "已新增 {n} 個帳戶。",
   "acl_accounts_how": "依需要新增任意數量的帳戶：每列輸入一個、新增列，或從試算表貼上。",
@@ -10952,6 +10952,7 @@
   "sa_accept": "接受",
   "sa_allowed": "允許",
   "sa_as_supplier": "檢視身分",
+  "sa_call_first": "接受新的銀行資料之前，請用您原本就有的號碼致電供應商。",
   "sa_col_action": "行動",
   "sa_col_did": "內容",
   "sa_col_ref": "編號",

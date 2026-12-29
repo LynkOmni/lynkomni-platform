@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "a23de885da5d4c11c36dd57835aa45c6feaa2c75e2c0bb880362bdf68bdf6926",
+ "source_sha256": "d731804830028a16c43f6c73ba4244f8464e0a18cd7f5bd543468f9924336122",
  "texts": {
   "acl_accounts_added": "A ti ṣàfikún àkáǹtì {n}.",
   "acl_accounts_how": "Ẹ ṣàfikún iye àkáǹtì tí ẹ nílò: ẹ tẹ ọ̀kan sí ìlà kọ̀ọ̀kan, ṣàfikún ìlà, tàbí lẹ̀ wọ́n láti inú àtẹ ìwé ìṣirò.",
@@ -10952,6 +10952,7 @@
   "sa_accept": "Gbà",
   "sa_allowed": "A gbà láàyè",
   "sa_as_supplier": "Wò bí",
+  "sa_call_first": "Kí ẹ tó gba àlàyé báńkì tuntun, ẹ pe olùpèsè lórí nọ́mbà tí ẹ ti ní tẹ́lẹ̀.",
   "sa_col_action": "Ìgbésẹ̀",
   "sa_col_did": "Kí ni",
   "sa_col_ref": "Ìtọ́kasí",

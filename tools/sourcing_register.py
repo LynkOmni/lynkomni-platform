@@ -40,8 +40,8 @@ def problems(r):
         out.append("only a supplier admin registers the company and manages its people")
     if not set(po.get("staff_roles", [])) <= {"owner", "manager"} or not po.get("staff_roles"):
         out.append("only an owner or a manager accepts what a supplier sends")
-    if po.get("submissions") != ["evidence", "certificate"]:
-        out.append("a supplier sends evidence and certificates, nothing else")
+    if po.get("submissions") != ["evidence", "certificate", "detail"] or po.get("details") != ["bank", "legal_name", "tax_id"] or po.get("detail_needs_letter") != ["bank"]:
+        out.append("a supplier sends evidence, certificates and changes of its own details (new bank details with the bank letter), nothing else")
     if not 1 <= po.get("invite_days", 0) <= 30:
         out.append("a supplier invitation lasts 1 to 30 days")
     for words in ("nothing of any other supplier", "never another supplier's name or price", "refusals included", "Screening is never sent by the supplier"):

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "a23de885da5d4c11c36dd57835aa45c6feaa2c75e2c0bb880362bdf68bdf6926",
+ "source_sha256": "d731804830028a16c43f6c73ba4244f8464e0a18cd7f5bd543468f9924336122",
  "texts": {
   "acl_accounts_added": "{n} akun ditambahkan.",
   "acl_accounts_how": "Tambahkan akun sebanyak yang Anda perlukan: ketik satu per baris, tambah baris, atau tempel dari spreadsheet.",
@@ -10952,6 +10952,7 @@
   "sa_accept": "Terima",
   "sa_allowed": "Diizinkan",
   "sa_as_supplier": "Lihat sebagai",
+  "sa_call_first": "Sebelum menerima data bank baru, telepon pemasok di nomor yang sudah Anda miliki.",
   "sa_col_action": "Tindakan",
   "sa_col_did": "Apa",
   "sa_col_ref": "Referensi",

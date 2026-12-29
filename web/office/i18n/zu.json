@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "a23de885da5d4c11c36dd57835aa45c6feaa2c75e2c0bb880362bdf68bdf6926",
+ "source_sha256": "d731804830028a16c43f6c73ba4244f8464e0a18cd7f5bd543468f9924336122",
  "texts": {
   "acl_accounts_added": "Kungezwe ama-akhawunti angu-{n}.",
   "acl_accounts_how": "Engeza ama-akhawunti amaningi ngendlela odinga ngayo: thayipha eyodwa emgqeni ngamunye, engeza imigqa, noma uwanamathisele kusuka kusipredishithi.",
@@ -10952,6 +10952,7 @@
   "sa_accept": "Yamukela",
   "sa_allowed": "Kuvunyelwe",
   "sa_as_supplier": "Buka njenga",
+  "sa_call_first": "Ngaphambi kokwamukela imininingwane emisha yebhange, shayela umphakeli ngenombolo osuvele unayo.",
   "sa_col_action": "Isinyathelo",
   "sa_col_did": "Yini",
   "sa_col_ref": "Ireferensi",

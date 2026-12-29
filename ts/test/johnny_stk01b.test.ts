@@ -162,3 +162,22 @@ test("STK-01B joined: a self-registered supplier joins LynkAcc's supplier list w
   assert.equal(s.reg(fab)!.supplierId, sup.id); assert.equal(s.reg(fab)!.validUntil, "2027-12-01");
   assert.equal(s.sups!.find("Contoso")!.approvedBy, "johnny"); assert.ok(s.reg(con)!.supplierId);
 });
+
+test("STK-01B details: a supplier changes its own bank details through the portal; nothing changes until the business says yes", () => {
+  const x = setup(true), { s, P, lena, fab } = x; approveBoth(x);
+  const old = s.reg(fab)!.bank, view = () => P.view(lena, fab) as SuView, sup = () => s.sups!.find("Fabrikam")!;
+  const next = { iban: "DE89 3704 0044 0532 0130 00", holder: "Fabrikam Ltd" };   // the published example IBAN; its last four signs are 3000
+  // Refusals in order: a wrong IBAN, no letter from the bank, no step-up.
+  assert.ok(P.sendDetail(lena, fab, "bank", { ...next, iban: "DE88 3704 0044 0532 0130 00" }, "LODOC-B1", true).why);
+  assert.equal(P.sendDetail(lena, fab, "bank", next, " ", true).why, "su_why_evidence");
+  assert.equal(P.sendDetail(lena, fab, "bank", next, "LODOC-B1", false).why, "step_up"); assert.equal(s.sups!.waiting().length, 0);
+  const id = P.sendDetail(lena, fab, "bank", next, "LODOC-B1", true).id!; assert.ok(id);
+  assert.equal(P.sendDetail(lena, fab, "bank", next, "LODOC-B1", true).why, "su_why_state", "one waiting change per detail");
+  assert.deepEqual([s.reg(fab)!.bank, sup().bank], [old, old]); assert.equal(s.sups!.waiting().length, 1, "LynkAcc holds the supplier too");
+  const shown = JSON.stringify([view(), P.log]); assert.ok(shown.includes("Fabrikam Ltd · …3000")); assert.ok(!/0532|05320130/.test(shown), "never a whole account number");
+  assert.equal(P.decide("ana", id, true).ok, false, "staff cannot accept"); assert.ok(P.decide("johnny", id, true).ok);
+  assert.deepEqual([s.reg(fab)!.bank, sup().bank], [next, next]); assert.equal(s.sups!.waiting().length, 0);
+  // Turned down with a reason: the old name stays in both places.
+  const nm = P.sendDetail(lena, fab, "legal_name", "Fabrikam Holdings Ltd", "", true).id!, was = sup().legal_name;
+  assert.ok(P.decide("johnny", nm, false, "No proof").ok); assert.deepEqual([s.reg(fab)!.legal_name, sup().legal_name], [was, was]); assert.equal(s.sups!.waiting().length, 0);
+});

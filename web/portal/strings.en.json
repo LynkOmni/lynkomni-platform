@@ -499,5 +499,19 @@
  "fr_why_question": "Choose an answer.",
  "fr_why_open": "Answer every question first.",
  "su_st_held": "On hold",
- "fr_save": "Save"
+ "fr_save": "Save",
+ "su_det_title": "Your company's details",
+ "su_det_bank": "Bank details",
+ "su_det_legal_name": "Legal name",
+ "su_det_tax_id": "Tax number",
+ "su_det_rule": "A change to bank details, terms, tax number or legal name waits until a second person approves it.",
+ "su_f_field": "What to change",
+ "su_f_holder": "Account holder",
+ "su_f_iban": "IBAN",
+ "su_f_account_no": "Account number",
+ "su_f_bank_code": "Bank code",
+ "su_no_bank": "No bank details",
+ "sp_why_account": "Type the bank account number.",
+ "sp_why_holder": "Type the account holder's name.",
+ "sp_why_tax_id": "Type the tax number with letters and digits only."
 }

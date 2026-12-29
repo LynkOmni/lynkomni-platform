@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "a23de885da5d4c11c36dd57835aa45c6feaa2c75e2c0bb880362bdf68bdf6926",
+ "source_sha256": "d731804830028a16c43f6c73ba4244f8464e0a18cd7f5bd543468f9924336122",
  "texts": {
   "acl_accounts_added": "{n} számla hozzáadva.",
   "acl_accounts_how": "Adjon hozzá annyi számlát, amennyi kell: mindegyiket írja külön sorba, adjon hozzá sorokat, vagy illessze be őket táblázatkezelőből.",
@@ -10952,6 +10952,7 @@
   "sa_accept": "Elfogadás",
   "sa_allowed": "Engedélyezve",
   "sa_as_supplier": "Megtekintés mint",
+  "sa_call_first": "Mielőtt új bankadatokat fogad el, hívja fel a beszállítót egy olyan számon, amely már megvan Önnek.",
   "sa_col_action": "Intézkedés",
   "sa_col_did": "Mi",
   "sa_col_ref": "Hivatkozás",

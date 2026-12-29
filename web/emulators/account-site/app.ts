@@ -1160,7 +1160,7 @@ const pick = <V extends string>(allowed: readonly V[], value: string, fallback: 
 /** Which crucial action (catalog/ways-in.v1.json step_up.actions) a step on this page is. */
 const stepAction = (then: string): string => then.startsWith("lock:start") ? "sign_out_everywhere" : then.startsWith("lock:") ? "unlock_everything" : then.startsWith("adv:") ? "advanced_protection_change"
   : then.startsWith("contact:") ? "contact_change" : then.startsWith("assistc:") ? "assist_sensitive_action" : then.startsWith("passkey:") ? "remove_passkey" : then === "close" ? "close_account"
-  : then.startsWith("recovery:") ? "new_recovery_code" : then.startsWith("merge:") ? "account_merge" : then.startsWith("kd:") ? "card_rules_loosen" : "close_account";
+  : then === "su:detail" ? "payout_change" : then.startsWith("recovery:") ? "new_recovery_code" : then.startsWith("merge:") ? "account_merge" : then.startsWith("kd:") ? "card_rules_loosen" : "close_account";
 const stepUp = (then: string): void => { S.stepup = { ok: false, then }; stepUpOpen(WY, stepAction(then), "go:stepok", "sheet"); S.overlay = "stepup"; draw(); };
 function act(a: string): void {
   if (SOUND_HOST.act(plain(a))) return;                          // Choose your sounds
@@ -1187,6 +1187,7 @@ function act(a: string): void {
       draw(); return;
     }
     case "su": {   // the supplier portal sample: every action is a request the business answers; it shows here once accepted
+      if (v === "detail" && !fresh(a)) return;   // the business's own details change only after the step-up card (payout_change)
       if (v.startsWith("sk:skc:")) S.suAcct.grid.act(v.slice(3)); else S.suNote = "su_ok_sample";   // the catalogue table itself works here
       draw(); return;
     }
@@ -1389,7 +1390,7 @@ function act(a: string): void {
     case "consent": { const i = Number(v.replace(/^withdraw:/, "")); const c = S.consents[i]; if (c) { c.withdrawn = now; secEvent("ConsentWithdrawn"); } draw(); return; }
     case "stepup": {
       if (v === "ok") { const then = S.stepup?.then ?? ""; S.stepup = { ok: true, then }; S.overlay = null;
-        if (/^(lock|adv|contact|merge|assistc|td):/.test(then)) { act(then); return; } if (then.startsWith("passkey:")) act(then); else if (then === "close") { S.closing = closesAt(now); record("AccountCloseRequested", "server", { closes_at: S.closing }); } else if (then === "recovery:newcode") { S.recoveryCode = "2B8N-4KQ7-M1XZ-9RCD"; record("RecoveryCodeRotated", "server", {}); } S.stepup = null; draw(); return; }
+        if (/^(lock|adv|contact|su|merge|assistc|td):/.test(then)) { act(then); return; } if (then.startsWith("passkey:")) act(then); else if (then === "close") { S.closing = closesAt(now); record("AccountCloseRequested", "server", { closes_at: S.closing }); } else if (then === "recovery:newcode") { S.recoveryCode = "2B8N-4KQ7-M1XZ-9RCD"; record("RecoveryCodeRotated", "server", {}); } S.stepup = null; draw(); return; }
       stepUp(v); return;
     }
     case "ws": if (v === "person" || v === "company" || v === "organisation") { S.workspaces.push({ entity: v }); record("BusinessCreated", "server", { entity: v, kind: v === "person" ? "household" : v === "company" ? "business" : "nonprofit", type: v === "company" ? "shop" : "no_till" }); } draw(); return;
@@ -1551,7 +1552,7 @@ function init(): void {
     if (el.dataset["in"] === "mc:yncode") { MCK.yes.typed = el.value; return; }
     if (el.dataset["in"] === "mc:words") { MCK.words = el.value; return; }
     if (el.dataset["in"]?.startsWith("su:fr:f:")) { S.suF[el.dataset["in"].slice(8)] = el.value; if (el.dataset["in"].startsWith("su:fr:f:a:")) draw(); return; }
-    if (el.dataset["in"]?.startsWith("su:f:")) { S.suF[el.dataset["in"].slice(5)] = el.value; return; }
+    if (el.dataset["in"]?.startsWith("su:f:")) { S.suF[el.dataset["in"].slice(5)] = el.value; if (el.dataset["in"] === "su:f:dfield") draw(); return; }
     if (el.dataset["in"]?.startsWith("es:")) { if (esView().input(el.dataset["in"], el.value)) { const at = (el as HTMLInputElement).selectionStart; draw(); const n = document.getElementById(el.id) as HTMLInputElement | null; n?.focus(); if (typeof at === "number") n?.setSelectionRange(at, at); } return; }
     if (el.dataset["in"]?.startsWith("bf:")) { bfView().input(el.dataset["in"], el.value, el.checked); return; }
     if (el.dataset["in"] === "pn:code") { S.scan.text = el.value; return; }

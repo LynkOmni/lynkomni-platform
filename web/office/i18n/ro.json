@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "a23de885da5d4c11c36dd57835aa45c6feaa2c75e2c0bb880362bdf68bdf6926",
+ "source_sha256": "d731804830028a16c43f6c73ba4244f8464e0a18cd7f5bd543468f9924336122",
  "texts": {
   "acl_accounts_added": "{n} conturi adăugate.",
   "acl_accounts_how": "Adăugați câte conturi aveți nevoie: scrieți fiecare pe un rând, adăugați rânduri sau lipiți-le dintr-o foaie de calcul.",
@@ -10952,6 +10952,7 @@
   "sa_accept": "Acceptați",
   "sa_allowed": "Permis",
   "sa_as_supplier": "Vedeți ca",
+  "sa_call_first": "Înainte de a accepta date bancare noi, sunați furnizorul la un număr pe care îl aveți deja.",
   "sa_col_action": "Acțiune",
   "sa_col_did": "Ce",
   "sa_col_ref": "Referință",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "a23de885da5d4c11c36dd57835aa45c6feaa2c75e2c0bb880362bdf68bdf6926",
+ "source_sha256": "d731804830028a16c43f6c73ba4244f8464e0a18cd7f5bd543468f9924336122",
  "texts": {
   "acl_accounts_added": "An ƙara asusu {n}.",
   "acl_accounts_how": "Ƙara asusu gwargwadon yadda kake buƙata: rubuta ɗaya a kowane layi, ƙara layuka, ko liƙa su daga maƙunsar bayanai.",
@@ -10952,6 +10952,7 @@
   "sa_accept": "Karɓa",
   "sa_allowed": "An yarda",
   "sa_as_supplier": "Duba a matsayin",
+  "sa_call_first": "Kafin ku karɓi sababbin bayanan banki, ku kira mai kaya a lambar da kuke da ita tun da farko.",
   "sa_col_action": "Aiki",
   "sa_col_did": "Me",
   "sa_col_ref": "Lamba",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "a23de885da5d4c11c36dd57835aa45c6feaa2c75e2c0bb880362bdf68bdf6926",
+ "source_sha256": "d731804830028a16c43f6c73ba4244f8464e0a18cd7f5bd543468f9924336122",
  "texts": {
   "acl_accounts_added": "Đã thêm {n} tài khoản.",
   "acl_accounts_how": "Thêm bao nhiêu tài khoản tùy cần: nhập mỗi tài khoản một dòng, thêm dòng, hoặc dán từ bảng tính.",
@@ -10952,6 +10952,7 @@
   "sa_accept": "Chấp nhận",
   "sa_allowed": "Được phép",
   "sa_as_supplier": "Xem với tư cách",
+  "sa_call_first": "Trước khi chấp nhận thông tin ngân hàng mới, hãy gọi cho nhà cung cấp theo số bạn đã có từ trước.",
   "sa_col_action": "Hành động",
   "sa_col_did": "Việc gì",
   "sa_col_ref": "Mã tham chiếu",

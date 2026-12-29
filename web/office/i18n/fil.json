@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "a23de885da5d4c11c36dd57835aa45c6feaa2c75e2c0bb880362bdf68bdf6926",
+ "source_sha256": "d731804830028a16c43f6c73ba4244f8464e0a18cd7f5bd543468f9924336122",
  "texts": {
   "acl_accounts_added": "{n} account ang naidagdag.",
   "acl_accounts_how": "Magdagdag ng kahit ilang account na kailangan mo: i-type ang isa bawat hilera, magdagdag ng hilera, o i-paste mula sa spreadsheet.",
@@ -10952,6 +10952,7 @@
   "sa_accept": "Tanggapin",
   "sa_allowed": "Pinayagan",
   "sa_as_supplier": "Tingnan bilang",
+  "sa_call_first": "Tawagan ang supplier sa numerong dati mo nang hawak bago tanggapin ang bagong detalye sa bangko.",
   "sa_col_action": "Aksyon",
   "sa_col_did": "Ano",
   "sa_col_ref": "Reference",

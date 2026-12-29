@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "a23de885da5d4c11c36dd57835aa45c6feaa2c75e2c0bb880362bdf68bdf6926",
+ "source_sha256": "d731804830028a16c43f6c73ba4244f8464e0a18cd7f5bd543468f9924336122",
  "texts": {
   "acl_accounts_added": "{n} کاتا شامل ٿيا.",
   "acl_accounts_how": "جيترا کاتا گهرجن شامل ڪريو: هر هڪ کي هڪ قطار ۾ لکو، قطارون شامل ڪريو، يا اسپريڊشيٽ مان پيسٽ ڪريو.",
@@ -10952,6 +10952,7 @@
   "sa_accept": "قبول ڪريو",
   "sa_allowed": "اجازت ڏني وئي",
   "sa_as_supplier": "ائين ڏسو",
+  "sa_call_first": "نوان بئنڪ تفصيل قبول ڪرڻ کان اڳ، سپلائر کي ان نمبر تي فون ڪريو جيڪو توهان وٽ اڳ ۾ ئي آهي.",
   "sa_col_action": "عمل",
   "sa_col_did": "ڇا",
   "sa_col_ref": "حوالو",

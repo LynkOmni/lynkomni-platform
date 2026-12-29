@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "a23de885da5d4c11c36dd57835aa45c6feaa2c75e2c0bb880362bdf68bdf6926",
+ "source_sha256": "d731804830028a16c43f6c73ba4244f8464e0a18cd7f5bd543468f9924336122",
  "texts": {
   "acl_accounts_added": "{n} contas adicionadas.",
   "acl_accounts_how": "Adicione as contas de que precisar: escreva uma por linha, acrescente linhas ou cole-as de uma folha de cálculo.",
@@ -10952,6 +10952,7 @@
   "sa_accept": "Aceitar",
   "sa_allowed": "Permitido",
   "sa_as_supplier": "Ver como",
+  "sa_call_first": "Antes de aceitar novos dados bancários, ligue ao fornecedor para um número que já tenha.",
   "sa_col_action": "Ação",
   "sa_col_did": "O quê",
   "sa_col_ref": "Referência",

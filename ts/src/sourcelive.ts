@@ -13,6 +13,8 @@ import type { SupBank, LiveSuppliers } from "./suplive.js";
 
 export interface SrcRes { ok: boolean; why?: string; id?: string; value?: number }
 export interface SrcPerson { id: string; role: string }
+/** What a supplier may ask to change about itself. */
+export type SrcDetail = "bank" | "legal_name" | "tax_id";
 export type RegCheck = (typeof SOURCING.registration.checks)[number];
 export type CertKind = (typeof SOURCING.certificates.kinds)[number];
 export type EventKind = (typeof SOURCING.events.kinds)[number];
@@ -158,6 +160,23 @@ export class LiveSourcing {
     }
     r.state = "approved"; r.approvedBy = who; r.validUntil = srcAddMonths(this.today(), SOURCING.registration.revalidate_months);
     return { ok: true, id: r.supplierId ?? r.id };
+  }
+  /** Why these details cannot be used, or null. */
+  detailProblem(field: SrcDetail, value: string | SupBank): string | null { return field === "bank" ? bankProblem(value as SupBank) ?? ((value as SupBank).iban || (value as SupBank).account ? null : "sp_why_account") : field === "tax_id" ? taxIdProblem(String(value)) : String(value).trim() ? null : "sp_why_name"; }
+  /** A supplier's own ask to change a detail. Where LynkAcc keeps the supplier, the change waits there too, so nothing is paid meanwhile. */
+  askDetail(id: string, field: SrcDetail, value: string | SupBank, by: string): SrcRes {
+    const r = this.reg(id); if (!r || r.state === "rejected") return { ok: false, why: "acl_why_state" };
+    const bad = this.detailProblem(field, value); if (bad) return { ok: false, why: bad };
+    return this.sups && r.supplierId ? this.sups.change(r.supplierId, field, value, by) : { ok: true };
+  }
+  /** The business's answer on it: the same person decides in both places, and the old details stay until yes. */
+  decideDetail(id: string, change: string | null, field: SrcDetail, value: string | SupBank, yes: boolean, who: string, reason = ""): SrcRes {
+    const r = this.reg(id); if (!r) return { ok: false, why: "acl_why_state" };
+    const known = change ? this.sups?.changes.find((c) => c.id === change) : undefined;   // already answered in LynkAcc: only the same answer fits
+    if (known && known.state !== "waiting" && (known.state === "approved") !== yes) return { ok: false, why: "acl_why_state" };
+    if (change && known?.state === "waiting" && this.sups) { const d = this.sups.decide(change, yes, who, reason); if (!d.ok) return d; }
+    if (yes) { if (field === "bank") r.bank = value as SupBank; else if (field === "tax_id") r.tax_id = String(value).trim(); else r.legal_name = String(value).trim(); }
+    return { ok: true, id: r.id };
   }
   /** Revalidates an approved supplier: an owner or manager, with every required check in place and no expired certificate. */
   revalidate(id: string, who: string): SrcRes {

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bs",
  "native": "Bosanski",
- "source_sha256": "a23de885da5d4c11c36dd57835aa45c6feaa2c75e2c0bb880362bdf68bdf6926",
+ "source_sha256": "d731804830028a16c43f6c73ba4244f8464e0a18cd7f5bd543468f9924336122",
  "texts": {
   "acl_accounts_added": "Dodano konta: {n}.",
   "acl_accounts_how": "Dodajte koliko god konta trebate: upišite svaki u red, dodajte redove ili ih zalijepite iz tabele.",
@@ -10952,6 +10952,7 @@
   "sa_accept": "Prihvati",
   "sa_allowed": "Dopušteno",
   "sa_as_supplier": "Prikaži kao",
+  "sa_call_first": "Prije nego što prihvatite nove bankovne podatke, nazovite dobavljača na broj koji već imate.",
   "sa_col_action": "Akcija",
   "sa_col_did": "Šta",
   "sa_col_ref": "Oznaka",

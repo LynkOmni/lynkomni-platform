@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "a23de885da5d4c11c36dd57835aa45c6feaa2c75e2c0bb880362bdf68bdf6926",
+ "source_sha256": "d731804830028a16c43f6c73ba4244f8464e0a18cd7f5bd543468f9924336122",
  "texts": {
   "acl_accounts_added": "{n} accounts added.",
   "acl_accounts_how": "Add as many accounts as you need: type each one in a row, add rows, or paste them from a spreadsheet.",
@@ -10952,6 +10952,7 @@
   "sa_accept": "Accept",
   "sa_allowed": "Allowed",
   "sa_as_supplier": "See it as",
+  "sa_call_first": "Call the supplier on a number you already have before you accept new bank details.",
   "sa_col_action": "Action",
   "sa_col_did": "What",
   "sa_col_ref": "Reference",

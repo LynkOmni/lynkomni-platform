@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "a23de885da5d4c11c36dd57835aa45c6feaa2c75e2c0bb880362bdf68bdf6926",
+ "source_sha256": "d731804830028a16c43f6c73ba4244f8464e0a18cd7f5bd543468f9924336122",
  "texts": {
   "acl_accounts_added": "נוספו {n} חשבונות.",
   "acl_accounts_how": "הוסיפו כמה חשבונות שצריך: הקלידו אחד בכל שורה, הוסיפו שורות או הדביקו אותם מגיליון אלקטרוני.",
@@ -10952,6 +10952,7 @@
   "sa_accept": "קבלה",
   "sa_allowed": "הותר",
   "sa_as_supplier": "הצג בתור",
+  "sa_call_first": "לפני שמאשרים פרטי בנק חדשים, יש להתקשר לספק במספר שכבר נמצא אצלך.",
   "sa_col_action": "פעולה",
   "sa_col_did": "מה",
   "sa_col_ref": "מספר",

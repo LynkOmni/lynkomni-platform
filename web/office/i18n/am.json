@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "a23de885da5d4c11c36dd57835aa45c6feaa2c75e2c0bb880362bdf68bdf6926",
+ "source_sha256": "d731804830028a16c43f6c73ba4244f8464e0a18cd7f5bd543468f9924336122",
  "texts": {
   "acl_accounts_added": "{n} ሂሳቦች ታክለዋል።",
   "acl_accounts_how": "የሚፈልጉትን ያህል ሂሳቦች ያክሉ፦ በእያንዳንዱ ረድፍ አንድ ይጻፉ፣ ረድፎችን ያክሉ ወይም ከተመን ሉህ ይለጥፏቸው።",
@@ -10952,6 +10952,7 @@
   "sa_accept": "ተቀበል",
   "sa_allowed": "ተፈቅዷል",
   "sa_as_supplier": "እንደዚህ ይመልከቱ",
+  "sa_call_first": "አዲስ የባንክ ዝርዝር ከመቀበልዎ በፊት አስቀድመው ባለዎት ቁጥር ለአቅራቢው ይደውሉ።",
   "sa_col_action": "እርምጃ",
   "sa_col_did": "ምን",
   "sa_col_ref": "ማጣቀሻ",

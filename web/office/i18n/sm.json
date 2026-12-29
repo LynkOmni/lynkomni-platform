@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "a23de885da5d4c11c36dd57835aa45c6feaa2c75e2c0bb880362bdf68bdf6926",
+ "source_sha256": "d731804830028a16c43f6c73ba4244f8464e0a18cd7f5bd543468f9924336122",
  "texts": {
   "acl_accounts_added": "Ua faaopoopo teugatupe e {n}.",
   "acl_accounts_how": "Faaopoopo teugatupe e tele e te manaʻomia: tusi taitasi i se laina, faaopoopo laina, pe faapipii mai se laupepa fuainumera.",
@@ -10952,6 +10952,7 @@
   "sa_accept": "Talia",
   "sa_allowed": "Faʻatagaina",
   "sa_as_supplier": "Vaʻai e pei o",
+  "sa_call_first": "Aʻo leʻi taliaina ni faʻamatalaga fou o le faletupe, vili i le tagata sapalai i se numera ua uma ona e maua.",
   "sa_col_action": "Gaioiga",
   "sa_col_did": "O le ā",
   "sa_col_ref": "Faʻasinoga",

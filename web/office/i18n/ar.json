@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ar",
  "native": "العربية",
- "source_sha256": "a23de885da5d4c11c36dd57835aa45c6feaa2c75e2c0bb880362bdf68bdf6926",
+ "source_sha256": "d731804830028a16c43f6c73ba4244f8464e0a18cd7f5bd543468f9924336122",
  "texts": {
   "acl_accounts_added": "أُضيف {n} من الحسابات.",
   "acl_accounts_how": "أضف ما تحتاجه من حسابات: اكتب كل حساب في صف، أو أضف صفوفًا، أو الصقها من جدول بيانات.",
@@ -10952,6 +10952,7 @@
   "sa_accept": "اقبل",
   "sa_allowed": "مسموح",
   "sa_as_supplier": "اعرض بصفة",
+  "sa_call_first": "اتصل بالمورّد على رقم لديك من قبل، ثم اقبل البيانات البنكية الجديدة.",
   "sa_col_action": "الإجراء",
   "sa_col_did": "ماذا",
   "sa_col_ref": "المرجع",

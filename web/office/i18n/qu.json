@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "a23de885da5d4c11c36dd57835aa45c6feaa2c75e2c0bb880362bdf68bdf6926",
+ "source_sha256": "d731804830028a16c43f6c73ba4244f8464e0a18cd7f5bd543468f9924336122",
  "texts": {
   "acl_accounts_added": "{n} cuentakuna yapasqa.",
   "acl_accounts_how": "Munasqayki hayk'a cuentakunatapas yapay: sapakamata huk siqipi qillqay, siqikunata yapay, utaq yupana tablamanta k'askachiy.",
@@ -10952,6 +10952,7 @@
   "sa_accept": "Chaskiy",
   "sa_allowed": "Saqisqa",
   "sa_as_supplier": "Kayhina qhaway",
+  "sa_call_first": "Manaraq musuq banco willayta chaskispa, quqman waqyay ñawpaqmanta yupayniykipi.",
   "sa_col_action": "Ruray",
   "sa_col_did": "Ima",
   "sa_col_ref": "Referencia",

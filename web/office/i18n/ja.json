@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "a23de885da5d4c11c36dd57835aa45c6feaa2c75e2c0bb880362bdf68bdf6926",
+ "source_sha256": "d731804830028a16c43f6c73ba4244f8464e0a18cd7f5bd543468f9924336122",
  "texts": {
   "acl_accounts_added": "{n} 件の勘定科目を追加しました。",
   "acl_accounts_how": "必要なだけ勘定科目を追加できます。1行に1つ入力するか、行を追加するか、表計算ソフトから貼り付けてください。",
@@ -10952,6 +10952,7 @@
   "sa_accept": "受け入れる",
   "sa_allowed": "許可",
   "sa_as_supplier": "表示する人",
+  "sa_call_first": "新しい銀行口座情報を承認する前に、以前から知っている番号で仕入先に電話してください。",
   "sa_col_action": "アクション",
   "sa_col_did": "内容",
   "sa_col_ref": "番号",
