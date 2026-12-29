@@ -3452,6 +3452,16 @@
   "letters": 200,
   "rule": "An owner or a manager may set a finding aside, for one page or for the whole website, with the reason. It no longer counts in the health, in what is new or back, or in what LynkAssist drafts, and stands in a list of its own until somebody counts it again. What the check finds does not change: a page that hides itself from search is still told as hidden."
  },
+ "chances": {
+  "days": 28,
+  "shows_least": 100,
+  "part_bp": 2000,
+  "steps_x10": [15, 25, 35, 55, 105],
+  "others_least": 5,
+  "less_than_bp": 5000,
+  "shown": 10,
+  "rule": "Two ways to more visits without a new page, from the business's own search figures alone. Pages that compete: search shows two or more own pages for one word, each at least a fifth of the times. Seldom clicked: a word on the first page that is shown often and clicked less than half as often as the middle of the business's own other words at about the same place; with fewer than five such words nothing is said. The business's own names are left out, because several pages are right there."
+ },
  "rules": {
   "ways": ["say", "not_say", "code", "not_code"],
   "most": 20,

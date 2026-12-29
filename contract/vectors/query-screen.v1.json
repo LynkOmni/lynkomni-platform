@@ -1771,6 +1771,10 @@
      "far_n": 0,
      "alone_n": 0
     },
+    "chances": {
+     "clash": [],
+     "seldom": []
+    },
     "label_visits": {
      "Breakfast": {
       "now": 0,
@@ -3238,6 +3242,10 @@
      "far_n": 0,
      "alone_n": 0
     },
+    "chances": {
+     "clash": [],
+     "seldom": []
+    },
     "label_visits": {
      "Breakfast": {
       "now": 0,
@@ -3458,6 +3466,10 @@
     "own_changes": [],
     "engine_days": [],
     "web": null,
+    "chances": {
+     "clash": [],
+     "seldom": []
+    },
     "label_visits": {},
     "open": null,
     "link_facts": [],

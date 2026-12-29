@@ -344,3 +344,7 @@ test("a business's own checks: added, refused, taken away, told with their figur
   const R = (how: string, words: string, part = ""): { id: number; part: string; how: string; words: string } => ({ id: 1, part, how, words }), ask = (html: string, r: ReturnType<typeof R>, drawn?: string): string => { const x = qyRules(html, drawn, "/a", [r]); return `${x.asked.length}${x.broken.length}`; };
   assert.equal(ask("<p>FREE <b>delivery</b></p>", R("say", "free delivery")), "10"); assert.equal(ask("<p>x</p><script>free</script>", R("say", "free")), "11"); assert.equal(ask("<p>x</p><script>free</script>", R("not_code", "FREE")), "11"); assert.equal(ask("<p>x</p>", R("say", "x", "/b")), "00"); assert.equal(ask("<p></p>", R("say", "late"), "<p>late</p>"), "10");
 });
+test("competing pages and words seldom clicked stand on Rankings with their figures, and in the file to take away", () => {
+  const { v, w } = make(); v.page = "ranks"; const h = v.draw(), out = JSON.stringify(v.doc("en", "ltr")); for (const x of ["gluten free bread", W["qy_ka"]!, W["qy_kb"]!]) { assert.ok(h.includes(x), x); assert.ok(out.includes(x), x); } assert.match(h, /Place 4.2. Shown: 900. Clicks out of 100: 1.1. Usual for you: 4.8./); assert.match(h.replace(/[\u2066\u2069]/g, ""), /\/order: shown 780, clicked 21/);
+  w.chances = { clash: [], seldom: [] }; assert.ok(!JSON.stringify(v.doc("en", "ltr")).includes(W["qy_kb"]!));
+});

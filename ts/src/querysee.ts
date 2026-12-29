@@ -32,6 +32,8 @@ export function qyLabelTrail(label: string, words: readonly string[], h: QyHist 
 /** One line of many looked at together (services/query_see.py table). `other` is an address of another website, `no` is no word. */
 export type QyTableRow = { line: string; kind: "other" | "no" } | { line: string; kind: "page"; path: string; /** null: not read yet. */ status: number | null; hops: number; hidden: boolean; title: string; visits: number | null; before: number | null; fix: number | null; shows: number | null; clicks: number | null }
   | { line: string; kind: "word"; word: string; figs: QyFigure[]; now: number | null; before: number | null; shows: number | null; clicks: number | null };
+/** Two ways to more visits without a new page (services/query_desk.py chances): own pages that compete for one word, and words shown often but seldom clicked. */
+export interface QyChances { clash: { word: string; shows: number; pages: { path: string; shows: number; clicks: number }[] }[]; seldom: { word: string; path: string | null; place_x10: number; shows: number; rate_bp: number; usual_bp: number; missed: number }[] }
 /** How the own pages hang together (services/query_check.py web): pages by taps from the start (null: no way there), and a few of each kind. */
 export interface QyWebRow { path: string; links: number; taps: number | null; visits: number }
 /** How one page can look when somebody shares it; `same`: how many own pages show this same picture. */

@@ -1,7 +1,10 @@
 """LynkQuery's desk in the cloud (owner, 25 December 2026; rules: catalog/query.v1.json, screens: ts/src/querydesk.ts and querycontent.ts):
 the facts of a business, what a person noted of AI assistants' answers, the pages the law asks for, the pages read for a page plan, and the
 figures of old pages. A plan reads only the pages a person listed, by their robots files, and keeps their headings and length, never their text."""
+import bisect
 import calendar
+import datetime as dt
+import itertools
 import json
 import re
 import time
@@ -245,6 +248,36 @@ class QueryDesk:
 
     def changed(s, owner, site, rows):
         s.db.executemany("insert or replace into qy_changed values(?,?,?,?)", [(owner, site, a, d[:10]) for a, d in rows if d and _day(d[:10])])
+
+    def chances(s, owner, site, today):
+        """Own pages that compete for one word, and words shown often but seldom clicked: worked out once a day (catalog "chances")."""
+        return s.q.keep.known(owner, site, "chances", today, lambda: s._chances(owner, site, today))
+
+    def _chances(s, owner, site, today):
+        from services.query_ask import names_in
+        R, end, out = Q.REG["chances"], s.q.google.until(owner, site, today), {"clash": [], "seldom": []}
+        if end is None: return out
+        back = lambda n: (dt.date.fromisoformat(end) - dt.timedelta(days=n)).isoformat(); span = (owner, site, back(R["days"]), back(1)); own = [n["name"] for n in s.q.asks.names(owner, site) if n["mine"]]; path = lambda a: urllib.parse.urlsplit(a).path or "/"
+        most = {}                                            # one pass over the figures: {word: [(page, shows, clicks)]}, only for words shown often enough
+        for w, l in itertools.groupby(s.db.execute("select word, page, sum(shows), sum(clicks) from qy_shown where owner=? and site=? and day between ? and ? group by word, page order by word, 3 desc, page", span), key=lambda r: r[0]):
+            l = [r[1:] for r in l]
+            if sum(r[1] for r in l) >= R["shows_least"]: most[w] = l[:10], sum(r[1] for r in l)
+        for w, (l, n) in sorted(most.items(), key=lambda x: (-x[1][1], x[0])):
+            p = [x for x in l if x[1] * 10_000 >= n * R["part_bp"]]
+            if len(p) > 1 and not names_in(w, own): out["clash"].append({"word": w, "shows": n, "pages": [{"path": path(a), "shows": b, "clicks": c} for a, b, c in p]})
+            if len(out["clash"]) == R["shown"]: break
+        step = lambda x: next((i for i, m in enumerate(R["steps_x10"]) if x < m), None); near = {}
+        for w, n, c, x in s.db.execute("select word, sum(shows), sum(clicks), cast(round(sum(1.0*place_x10*shows)/sum(shows)) as integer) from qy_place where owner=? and site=? and day between ? and ? and clicks is not null and shows>0 group by word having sum(shows)>=?", (*span, R["shows_least"])).fetchall():
+            if step(x) is not None and not names_in(w, own): near.setdefault(step(x), []).append((w, n, c * 10_000 // n, x))
+        for l in near.values():
+            all_of, m = sorted(r for _, _, r, _ in l), len(l) - 1
+            if m < R["others_least"]: continue
+            for w, n, rate, x in l:
+                k = bisect.bisect_left(all_of, rate); at = lambda i: all_of[i if i < k else i + 1]; mid = (at((m - 1) // 2) + at(m // 2)) // 2          # the middle of the others, without this word
+                if rate * 10_000 < mid * R["less_than_bp"]: out["seldom"].append({"word": w, "place_x10": x, "shows": n, "rate_bp": rate, "usual_bp": mid, "missed": n * (mid - rate) // 10_000})
+        out["seldom"] = sorted(out["seldom"], key=lambda r: (-r["missed"], r["word"]))[:R["shown"]]
+        for r in out["seldom"]: r["path"] = path(most[r["word"]][0][0][0]) if r["word"] in most else None
+        return out
 
     def end_google(s, owner, site): s.db.execute("delete from qy_shown where owner=? and site=?", (owner, site))
 
