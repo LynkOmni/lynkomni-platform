@@ -8244,7 +8244,7 @@
     {
      "id": "setting_pages",
      "leader": "Every setting named by Zendesk, Freshdesk and Salesforce: ready forms, forms inside a ticket, helper plans, known problems, contracts with a number of tickets, networks and more",
-     "lynkomni": "The open rows of pieces E and F in claude/lynkomni-options-lynksupport.md; built: ready forms for tickets, a form inside a ticket, fields after an answer, use counts, earlier versions of a rule, off shift by itself",
+     "lynkomni": "Two rows wait for others (claude/lynkomni-options-lynksupport.md, pieces E and F); built: ready forms for tickets, a form inside a ticket, fields after an answer, use counts, earlier versions of a rule, off shift by itself, own records, a question for another business after the customer's yes, steps for the helper, known problems, contracts by number, own words, own networks, deleting one customer",
      "built": false,
      "build_in": "6"
     }

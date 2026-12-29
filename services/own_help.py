@@ -20,7 +20,7 @@ SAYS = {"empty": "write the text first", "plan": "opening tickets from an app co
 minute = lambda t: int(t // 60)
 # The steps that belong to the desk's people; each is one step of the engine, in the same order of arguments.
 STAFF = ("add_hours", "set_hours", "remove_hours", "add_team", "set_team", "remove_team", "set_times", "add_person", "set_person", "set_role", "remove_person", "add_kind", "set_kind", "remove_kind", "add_ready", "set_ready", "remove_ready",
-         "approve_ready", "add_article", "set_article", "approve_article", "put_back", "plan_article", "set_news", "file_article", "set_section", "remove_section", "set_label", "remove_label", "set_break", "remove_break", "take_break", "set_why", "remove_why", "set_mark", "remove_mark", "mark", "set_start", "remove_start", "step_done", "for_kinds", "set_basic", "set_known", "drop_known", "forget", "set_sort", "remove_sort", "set_thing", "remove_thing", "about", "take_offer", "set_idle", "rule_back", "drop_form", "read_named", "hide", "label", "set_field", "remove_field", "fill", "set_most", "remove_article", "show_article", "add_rule", "set_rule", "remove_rule", "switch_rule", "set_report", "remove_report", "use_advice", "hush", "set_own_role", "remove_own_role", "set_sign_in", "remove_sign_in", "set_strict", "ask_data", "agree", "look", "try_start", "try_step", "try_stop", "go_live", "take_back", "take", "note", "wait_for", "solve", "pass_on", "ask", "answer_ask", "tie", "untie", "set_urgent", "change", "set_aside", "merge", "many", "set_macro", "answer_all", "set_time", "remove_time", "set_view", "remove_view", "ask_expert", "ask_yes", "say_yes", "drop_ask", "add_partner", "remove_partner", "away", "give_word", "split", "keep_from", "set_guide", "switch_guide", "remove_guide")
+         "approve_ready", "add_article", "set_article", "approve_article", "put_back", "plan_article", "set_news", "file_article", "set_section", "remove_section", "set_label", "remove_label", "set_break", "remove_break", "take_break", "set_why", "remove_why", "set_mark", "remove_mark", "mark", "set_start", "remove_start", "step_done", "for_kinds", "set_basic", "set_known", "drop_known", "forget", "set_sort", "remove_sort", "set_thing", "remove_thing", "about", "take_offer", "set_readers", "set_check", "still_right", "flag", "set_block", "remove_block", "drop_article_file", "set_idle", "rule_back", "drop_form", "read_named", "hide", "label", "set_field", "remove_field", "fill", "set_most", "remove_article", "show_article", "add_rule", "set_rule", "remove_rule", "switch_rule", "set_report", "remove_report", "use_advice", "hush", "set_own_role", "remove_own_role", "set_sign_in", "remove_sign_in", "set_strict", "ask_data", "agree", "look", "try_start", "try_step", "try_stop", "go_live", "take_back", "take", "note", "wait_for", "solve", "pass_on", "ask", "answer_ask", "tie", "untie", "set_urgent", "change", "set_aside", "merge", "many", "set_macro", "answer_all", "set_time", "remove_time", "set_view", "remove_view", "ask_expert", "ask_yes", "say_yes", "drop_ask", "add_partner", "remove_partner", "away", "give_word", "split", "keep_from", "set_guide", "switch_guide", "remove_guide")
 MOVES = ("change", "many", "remove_person", "set_person", "set_role", "set_own_role", "pass_on", "remove_kind", "go_live", "take_back", "away", "keep_from", "set_guide", "switch_guide", "remove_guide")         # after these a waiting ticket may have somebody new
 
 
@@ -280,7 +280,14 @@ class OwnHelpDesks:
         """(business, ticket) of a ticket's public number, or None."""
         r = s.db.execute("select business from own_help_refs where ref=?", (ref,)).fetchone()
         return (r[0], next(t for t in s.of(r[0]).tickets if t["ref"] == ref)) if r else None
-    def reads(s, business, person, ref): d = s.of(business); return s.let_in(business, person) and not d.needs_why(person, s.of_ticket(ref)[1]["id"], minute(time.time())) and d.sees(person, s.of_ticket(ref)[1]["id"]) is not None
+    def of_article(s, conv):
+        """(business, article) of the place an article's files are kept under, or None."""
+        p = conv.split(":") if isinstance(conv, str) else []; d = s.of(p[1]) if len(p) == 3 and p[0] == "help-article" else None; a = d._in(d.articles, p[2]) if d else None; return (p[1], a) if a else None
+    def may_read_file(s, conv, person): b, a = s.of_article(conv); return s.of(b).may_read(a, "customer" if person else "")
+    def reads(s, business, person, ref):
+        d = s.of(business)
+        if s.of_article(ref): return s.let_in(business, person) and d.may(person, "answer")
+        return s.let_in(business, person) and not d.needs_why(person, s.of_ticket(ref)[1]["id"], minute(time.time())) and d.sees(person, s.of_ticket(ref)[1]["id"]) is not None
     def leads(s, business, person): return s.of(business).may(person, "review")
     def send_file(s, business, who, ticket, file, name, size, sha256, now=None):
         """The customer or the ticket's helper sends a file: it joins the ticket at once and is seen by the other side after its check."""
@@ -292,6 +299,10 @@ class OwnHelpDesks:
         s._keep(business, "file_sent", t["ref"], now); return {**r, **s.p.attachments.start(t["ref"], {"id": who, "side": "person" if d._with_them(t, who) else "staff"}, file, name, size, sha256)}
     def file_checked(s, ref, file, state, now=None):
         """Said only by the check, or by a lead's decision on a held file. A question to the sender leaves it waiting."""
+        a = s.of_article(ref)
+        if a:
+            if s.of(a[0]).article_file_checked(a[1]["id"], file, state)["ok"]: s._keep(a[0], f"article_file_{state}", "", now)
+            return
         t = s.of_ticket(ref)
         if not t or state not in ("safe", "warned", "held", "refused"): return
         if s.of(t[0]).checked(t[1]["id"], file, state, minute(time.time() if now is None else now))["ok"]:
@@ -476,7 +487,7 @@ class OwnHelpDesks:
     def in_theirs(s, t, m, business=""):
         """A helper's answer in the customer's language, for a way that holds one text only: email and the button phone. The original where no translation passed."""
         row = {**m, "source": m.get("lang", t["lang"])}; s._put([row], t["lang"], s._desk(business).basics["words"] if business else ()); return row["text"]
-    def search(s, business, text, lang): return [{"id": a["id"], "title": a["title"], "text": a["text"]} for a in s._desk(business).search(text, lang)]
+    def search(s, business, text, lang, customer=None): d = s._desk(business); return [{"id": a["id"], "title": a["title"], "text": a["text"]} for a in d.search(text, lang, "customer" if customer else "")]
 
     # ---- the business's own apps (LynkSupport API): by a ticket's public number, never with a name, a note or a contact
     def shown(s, business, t, words=False):
@@ -520,12 +531,17 @@ class OwnHelpDesks:
         s._inside(business, by, now); d = s._desk(business); a = d._in(d.articles, article); pic = next((x["id"] for x in (a or {}).get("pics", []) if x["n"] == n), None); r = d.drop_picture(by, article, n, minute(time.time() if now is None else now))
         if r["ok"]: s.p.images.remove(business, pic); s._keep(business, "article_picture", "", now)
         return r
-    def page_article(s, business, article, lang):
+    def add_article_file(s, business, by, article, file, name, size, sha256, now=None):
+        """A file that goes with an article: a guide or a film. Readers see it after its check."""
+        s._inside(business, by, now); d = s._desk(business); r = d.add_article_file(by, article, file, str(name), size, minute(time.time() if now is None else now))
+        if not r["ok"]: return r
+        s._keep(business, "article_file", "", now); return {**r, **s.p.attachments.start(f"help-article:{business}:{article}", {"id": by, "side": "staff"}, file, name, size, sha256)}
+    def page_article(s, business, article, lang, customer=None):
         """One shown article as its own page has it, in the reader's language or its first one, with only the pictures that passed their check; None for any other."""
         d = s.of(business); a = d._in(d.articles, article) if d else None
-        if not a or not a["live"]: return None
-        own = lambda r: r.get(lang) or r.get(lang.split("-")[0]) or next(iter(r.values()), ""); text = own(a["text"]); shown = s.p.images.shown(business, "article_photo", article); sec = d._in(d.sections, a.get("section"))
-        return {"id": a["id"], "title": own(a["title"]), "text": text, "about": about(text), "section": own(sec["name"]) if sec else "", "pictures": [{"n": x["n"], "picture": x["id"], "shows": own(x["shows"])} for x in a.get("pics", []) if x["id"] in shown], "langs": sorted(a["title"])}
+        if not a or not d.may_read(a, "customer" if customer else ""): return None
+        own = lambda r: r.get(lang) or r.get(lang.split("-")[0]) or next(iter(r.values()), ""); text = d.whole(own(a["text"]), lang); shown = s.p.images.shown(business, "article_photo", article); sec = d._in(d.sections, a.get("section"))
+        return {"id": a["id"], "title": own(a["title"]), "text": text, "about": about(text), "section": own(sec["name"]) if sec else "", "pictures": [{"n": x["n"], "picture": x["id"], "shows": own(x["shows"])} for x in a.get("pics", []) if x["id"] in shown], "files": [{"id": f["id"], "name": f["name"], "size": f["size"]} for f in a.get("files", []) if f["state"] in ("safe", "warned")], "langs": sorted(a["title"])}
     def app_articles(s, business): d = s.of(business); return [{"id": a["id"], "title": a["title"], "text": a["text"], "live": a["live"], "helped": a["yes"], "did_not_help": a["no"]} for a in d.articles] if d else []
     def app_article(s, business, id_=None, title=None, text=None, live=None, now=None):
         """An article added or changed by the business's own app, under the same limits as one written by hand."""

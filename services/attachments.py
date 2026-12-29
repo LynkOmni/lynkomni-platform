@@ -53,6 +53,8 @@ class Attachments:
         if c: return {"owner": c["merchant"], "place": "storefront" if c["side"] == "external" else "business", "person": c["customer"]}
         t = s.p.own_help.of_ticket(conv) if hasattr(s.p, "own_help") else None
         if t: return {"owner": t[0], "place": "business", "person": t[1]["customer"], "along": [w["who"] for w in t[1].get("with", ()) if w["yes"]], "desk": t[0]}       # along: whoever the customer let in on their ticket
+        a = s.p.own_help.of_article(conv) if hasattr(s.p, "own_help") else None
+        if a: return {"owner": a[0], "place": "business", "person": None, "desk": a[0], "article": True}                                                      # a file with a help article
         try: v = s.p.support.get(conv)
         except TypeError: raise KeyError("no such conversation") from None
         return {"owner": SUPPORT, "place": "support", "person": v["customer"], "helper": v["owner"], "category": v["category"]}
@@ -65,7 +67,8 @@ class Attachments:
 
     def _in(s, conv, who):
         c = s._conv(conv)
-        if who["side"] == "person": ok = who["id"] == c["person"] or who["id"] in c.get("along", ())
+        if c.get("article") and who["side"] == "person": ok = s.p.own_help.may_read_file(conv, who["id"])
+        elif who["side"] == "person": ok = who["id"] == c["person"] or who["id"] in c.get("along", ())
         elif c.get("desk"): ok = s.p.own_help.reads(c["desk"], who["id"], conv)     # the desk itself says whose ticket it is
         elif c["owner"] == SUPPORT: ok = c["helper"] == who["id"]
         else: ok = who.get("business") == c["owner"] and (who.get("role") in A.REG["review"]["business"] or who["id"] in (s.staff.get(conv) or {"on": []})["on"])

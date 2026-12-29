@@ -136,7 +136,7 @@ class OwnHelpTest(unittest.TestCase):
         t = self.ask()["id"]; mine = lambda: [x for x in self.p.notifier.lines.values() if x["kind"] == "own_help_given"]; self.assertEqual([x["person"] for x in mine()], ["ama"]); self.k.tick("kivu", MON + 60); self.assertEqual(len(mine()), 1); self.assertNotIn("delivery", json.dumps(mine(), default=str).lower())
 
     def test_all_the_business_s_data_in_one_file(self):
-        self.ask(); x = self.k.take_data("kivu", "ama", MON); self.assertEqual(len(x["tickets"]), 1); self.assertEqual(sorted(x), sorted(["made", "hours", "teams", "people", "kinds", "ready", "articles", "rules", "guides", "tickets", "reports", "times", "views", "partners", "labels", "fields", "sections", "look", "breaks", "whys", "marks", "starts", "basics", "known", "sorts", "things", "old_tickets"])); json.dumps(x)
+        self.ask(); x = self.k.take_data("kivu", "ama", MON); self.assertEqual(len(x["tickets"]), 1); self.assertEqual(sorted(x), sorted(["made", "hours", "teams", "people", "kinds", "ready", "articles", "rules", "guides", "tickets", "reports", "times", "views", "partners", "labels", "fields", "sections", "look", "breaks", "whys", "marks", "starts", "basics", "known", "sorts", "things", "blocks", "old_tickets"])); json.dumps(x)
 
     def test_a_small_form_inside_a_ticket_ready_forms_earlier_rules_and_going_off_shift_by_itself(self):
         """The form asks two things; the second only after 'Broken'. Its answers come as the customer's own message, and no event carries a word of it."""
@@ -174,6 +174,14 @@ class OwnHelpTest(unittest.TestCase):
         self.assertEqual(self.k.answer_offer("kivu", "kofi", t, True, MON)["why"], "not_found"); r = self.k.answer_offer("kivu", "jean", t, True, MON); there = self.k.of("goma").tickets; self.assertEqual((r["business"], len(there), there[0]["customer"], there[0]["text"]), ("goma", 1, "jean", "My pump is broken"))
         for word in ("secret", "angry"): self.assertNotIn(word, json.dumps(there))
         self.assertEqual(self.k.of("kivu").find(t)["step"], "solved"); self.assertNotIn("pump", self.log())
+
+    def test_an_article_for_helpers_only_its_pieces_of_text_and_a_file_that_waits_for_its_check(self):
+        import hashlib
+        self.p.billing.set_plan("kivu", "lynksupport", "pro"); a = self.do("ama", "add_article", {"title": {"en": "Refunds"}, "text": {"en": "Call us. {{Hours}}"}, "live": True})["id"]; self.do("ama", "set_block", "", "Hours", {"en": "Open 8 to 17", "fr": "Ouvert de 8 à 17"})
+        self.assertEqual(self.k.page_article("kivu", a, "fr")["text"], "Call us. Ouvert de 8 à 17"); data = b"%PDF-1.4 guide"; at = f"help-article:kivu:{a}"
+        r = self.k.add_article_file("kivu", "ama", a, "file-guide-1", "guide.pdf", len(data), hashlib.sha256(data).hexdigest(), MON); self.assertTrue(r["ok"]); self.assertEqual(self.k.page_article("kivu", a, "en")["files"], []); self.k.file_checked(at, "file-guide-1", "safe", MON); self.assertEqual([f["name"] for f in self.k.page_article("kivu", a, "en")["files"]], ["guide.pdf"])
+        self.do("ama", "set_readers", a, "signed"); self.assertIsNone(self.k.page_article("kivu", a, "en")); self.assertTrue(self.k.page_article("kivu", a, "en", "jean")); self.assertEqual((self.k.may_read_file(at, None), self.k.may_read_file(at, "jean")), (False, True)); self.do("ama", "set_readers", a, "team"); self.assertIsNone(self.k.page_article("kivu", a, "en", "jean"))
+        self.assertEqual(self.k.search("kivu", "refunds", "en", "jean"), []); self.do("ama", "flag", a, "The price is old"); self.assertEqual(self.k.of("kivu").to_check(MON), [a]); self.do("ama", "drop_article_file", a, "file-guide-1"); self.assertNotIn("price", self.log())
 
     def test_a_change_is_tried_on_past_tickets_goes_live_and_comes_back_and_nothing_of_it_reaches_a_customer_or_the_log(self):
         """Worked by hand: 9 past tickets. The 6 about refunds were passed from Help to Money, which solved them; the 3 others stayed with Help. Now 3 of 9

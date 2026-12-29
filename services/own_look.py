@@ -192,7 +192,7 @@ class OwnLooks:
         h, L = s._handle(business), s.of(business); return f"https://{HOST}/{h}/help" + ("" if brand == "main" else f"/{brand}") if h and L and brand in L.now else None
     def article_address(s, business, article):
         """The address of one shown article, the same for every brand, so search engines find one page and not five."""
-        h, d = s._handle(business), s.desks.of(business); return f"https://{HOST}/{h}/help/articles/{article}" if h and d and any(a["id"] == article and a["live"] for a in d.articles) else None
+        h, d = s._handle(business), s.desks.of(business); return f"https://{HOST}/{h}/help/articles/{article}" if h and d and any(a["id"] == article and d.may_read(a, "") for a in d.articles) else None
     def _article_at(s, parts, bare):
         r = s.p.business.db.execute("select lynkoid from biz where username=?", (parts[0].lower().lstrip("@"),)).fetchone(); main = s.article_address(r[0], parts[3].lower()) if r else None
         return {"status": 404} if not main else {"status": 200, "business": r[0], "brand": "main", "article": parts[3]} if main == f"https://{HOST}{bare}" else {"status": 301, "to": main}

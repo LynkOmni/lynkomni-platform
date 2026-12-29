@@ -118,7 +118,7 @@ BASICS = {"open_days": 14, "signed_in": False, "words": [], "nets": []}
 
 
 class OwnHelp:
-    LISTS = ("hours", "teams", "people", "kinds", "ready", "articles", "rules", "guides", "tickets", "log", "told", "reports", "hushed", "roles", "waits", "times", "views", "partners", "labels", "fields", "sections", "breaks", "whys", "marks", "starts", "known", "sorts", "things")
+    LISTS = ("hours", "teams", "people", "kinds", "ready", "articles", "rules", "guides", "tickets", "log", "told", "reports", "hushed", "roles", "waits", "times", "views", "partners", "labels", "fields", "sections", "breaks", "whys", "marks", "starts", "known", "sorts", "things", "blocks")
 
     def __init__(s, tier, owner, first, clean=lambda x: x, new_ref=None):
         """clean hides card numbers and codes before a text is kept; new_ref gives a ticket's public number (LOCASE-)."""
@@ -495,7 +495,7 @@ class OwnHelp:
         now = a.get("next") or a; new = {"title": {**now["title"], **x["title"]}, "text": {**now["text"], **x["text"]}}
         if has(s.tier, "answer_approval") and a["live"]: a["next"] = {**new, "by": by}                        # customers read the old words until somebody else says yes
         else:
-            s._keep_old(a, at); a.update(new, by=by)
+            s._keep_old(a, at); a.update(new, by=by); s._fresh(a, at)
             if has(s.tier, "answer_approval"): a["wait"] = True
         s._did(by, "article_changed", id_, at); return yes(id_)
     def _keep_old(s, a, at): a["was"] = [{"title": dict(a["title"]), "text": dict(a["text"]), "by": a["by"], "at": a.get("at", 0)}, *a.get("was", [])][:R["articles"]["old_max"]]; a["at"] = at
@@ -504,7 +504,7 @@ class OwnHelp:
         a = s._in(s.articles, id_)
         if not a or not (a.get("wait") or a.get("next")): return no("not_found")
         if not s.may(by, "review") or (a.get("next") or a)["by"] == by: return no("rights")
-        if a.get("next"): new = a.pop("next"); s._keep_old(a, at); a.update(new)
+        if a.get("next"): new = a.pop("next"); s._keep_old(a, at); a.update(new); s._fresh(a, at)
         a.pop("wait", None); s._did(by, "article_approved", id_, at); return yes(id_)
     def put_back(s, by, id_, n, at):
         """An older text again, as a change like any other: the one it replaces is kept too."""
@@ -513,6 +513,84 @@ class OwnHelp:
         if not s.may(by, "set_up"): return no("rights")
         if not isinstance(n, int) or isinstance(n, bool) or not 0 <= n < len(a.get("was", [])): return no("not_found")
         old = a["was"][n]; a.pop("next", None); return s.set_article(by, id_, {"title": dict(old["title"]), "text": dict(old["text"])}, at)
+    # ---- who reads an article, whether it is still right, and pieces of text used in many
+    @staticmethod
+    def may_read(a, who): return a["live"] and (a.get("for", "") == "" or (a["for"] == "signed" and who != "") or who == "team")
+    @staticmethod
+    def _fresh(a, at):
+        a.pop("flags", None)
+        if "check" in a: a["right"] = at
+    def _art(s, by, id_, right="set_up"):
+        a = s._in(s.articles, id_); return (None, no("not_found")) if not a else (None, no("rights")) if not s.may(by, right) else (a, None)
+    def set_readers(s, by, id_, who, at):
+        a, bad = s._art(by, id_)
+        if bad: return bad
+        if who not in R["library"]["for"]: return no("not_found")
+        a.pop("for", None)
+        if who: a["for"] = who
+        s._did(by, "article_changed", id_, at); return yes(id_)
+    def set_check(s, by, id_, months, at):
+        a, bad = s._art(by, id_)
+        if bad: return bad
+        if isinstance(months, bool) or months not in R["library"]["check_months"]: return no("time")
+        for k in ("check", "right"): a.pop(k, None)
+        if months: a["check"], a["right"] = months, at
+        return yes(id_)
+    def still_right(s, by, id_, at):
+        a, bad = s._art(by, id_)
+        if bad: return bad
+        s._fresh(a, at); s._did(by, "article_right", id_, at); return yes(id_)
+    def to_check(s, at):
+        """Shown articles whose months have passed, or that a helper says are wrong; the longest waiting first."""
+        due = lambda a: a["right"] + a["check"] * R["library"]["month_days"] * 1440 if "check" in a else None
+        x = [(min(y for y in (a["flags"][0]["at"] if a.get("flags") else None, due(a)) if y is not None), i, a["id"]) for i, a in enumerate(s.articles) if a["live"] and (a.get("flags") or ("check" in a and at >= due(a)))]
+        return [i for _, _, i in sorted(x)]
+    def flag(s, by, id_, text, at):
+        L = R["library"]; a, bad = s._art(by, id_, "answer")
+        if bad: return bad
+        if not text.strip(): return no("empty")
+        have = a.get("flags", [])
+        if len(have) >= L["flags_max"]: return no("limit", limit=L["flags_max"])
+        a["flags"] = [*have, {"by": by, "text": s.clean(text.strip()[:L["flag_max"]]), "at": at}]; return yes(id_)
+    def set_block(s, by, id_, name, text, at):
+        """A piece of text used in many articles as {{name}}. Another name changes it in every article."""
+        old = s._in(s.blocks, id_) if id_ else None; was = old["name"] if old else ""; n = re.sub(r"[{}]", "", " ".join(name.split()))
+        if s.may(by, "set_up") and (not text or not every_word(text)): return no("empty")
+        r = s._named(s.blocks, "b", by, id_, n, R["library"]["blocks_max"], "block", at, {"text": {**(old["text"] if old else {}), **{k: v.strip() for k, v in text.items()}}})
+        if r["ok"] and old and was != old["name"]:
+            for a in s.articles:
+                for y in (a, a.get("next"), *a.get("was", ())):
+                    if y: y["text"] = {k: v.replace("{{" + was + "}}", "{{" + old["name"] + "}}") for k, v in y["text"].items()}
+        return r
+    def remove_block(s, by, id_, at):
+        if not s.may(by, "set_up"): return no("rights")
+        x = s._in(s.blocks, id_)
+        if not x: return no("not_found")
+        sign = "{{" + x["name"] + "}}"
+        return no("in_use") if any(sign in v for a in s.articles for y in (a, a.get("next")) if y for v in y["text"].values()) else s._drop(s.blocks, x, by, "block_removed", at)
+    def whole(s, text, lang):
+        """An article's words with its pieces in their place, in the reader's language or the first one a piece has. A piece that is gone leaves nothing."""
+        def piece(m):
+            b = next((x for x in s.blocks if x["name"] == m[1]), None); return "" if not b else b["text"].get(lang) or b["text"].get(lang.split("-")[0]) or next(iter(b["text"].values()))
+        return re.sub(r"\{\{([^{}]+)\}\}", piece, text)
+    def add_article_file(s, by, id_, file, name, size, at):
+        a, bad = s._art(by, id_); most = R["library"]["files_max"]
+        if bad: return bad
+        if not name.strip(): return no("empty")
+        if len(a.get("files", [])) >= most: return no("limit", limit=most)
+        a["files"] = [*a.get("files", []), {"id": file, "name": name.strip(), "size": size, "state": "checking"}]; return yes(id_)
+    def article_file_checked(s, id_, file, state):
+        """Written by the cloud alone, after the check."""
+        a = s._in(s.articles, id_); f = s._in(a.get("files", []), file) if a else None
+        if not f or f["state"] != "checking" or state not in ("safe", "warned", "held", "refused"): return no("not_found")
+        f["state"] = state; return yes(id_)
+    def drop_article_file(s, by, id_, file, at):
+        a, bad = s._art(by, id_)
+        if bad: return bad
+        if not s._in(a.get("files", []), file): return no("not_found")
+        a["files"] = [f for f in a["files"] if f["id"] != file]
+        if not a["files"]: del a["files"]
+        return yes(id_, files=[file])
     def plan_article(s, by, id_, day, at):
         """The day it shows by itself; 0 takes the plan away."""
         a = s._in(s.articles, id_)
@@ -530,8 +608,8 @@ class OwnHelp:
         if on: a.setdefault("news", at)
         else: a.pop("news", None)
         return yes(id_)
-    def news_now(s, at):
-        x = [(a["news"], i, a["id"]) for i, a in enumerate(s.articles) if a["live"] and "news" in a and at < a["news"] + R["articles"]["news_days"] * 1440]
+    def news_now(s, at, who=""):
+        x = [(a["news"], i, a["id"]) for i, a in enumerate(s.articles) if s.may_read(a, who) and "news" in a and at < a["news"] + R["articles"]["news_days"] * 1440]
         return [i for _, _, i in sorted(x, reverse=True)[:R["articles"]["news_max"]]]
     def file_article(s, by, id_, section, at):
         """Which section of the help page it stands in; "" for none."""
@@ -587,7 +665,7 @@ class OwnHelp:
         A = R["articles"]; rows = {}
         for t in s.tickets:
             if not at - A["missing_days"] * 1440 < t["asked"] <= at or t["customer"].startswith("kept:") or t.get("merged"): continue
-            r = rows.setdefault(s._first(t), {"of": 0, "none": 0}); r["of"] += 1; r["none"] += not s.search(t["text"], t["lang"].split("-")[0])
+            r = rows.setdefault(s._first(t), {"of": 0, "none": 0}); r["of"] += 1; r["none"] += not s.search(t["text"], t["lang"].split("-")[0], "customer")
         return [{"kind": k, **v} for k, v in sorted(rows.items(), key=lambda x: (-x[1]["none"], x[0])) if v["none"] >= A["missing_from"]]
 
     def remove_article(s, by, id_, at): return s._remove(s.articles, by, id_, "article_removed", at)
@@ -609,10 +687,10 @@ class OwnHelp:
         a = s._in(s.articles, id_)
         if a and a["live"]: a["yes" if good else "no"] += 1
 
-    def search(s, text, lang):
-        """Articles on the business's help page that speak of the same thing, best first; only shown ones, at most three."""
+    def search(s, text, lang, who=""):
+        """Articles on the business's help page that speak of the same thing, best first; only shown ones this reader may read, at most three. who: "", "customer" or "team"."""
         ws = list(dict.fromkeys(w for w in plain(text).split() if len(w) > 2)); own = lambda r: r.get(lang, next(iter(r.values()), ""))
-        hit = [(spoken(own(a["title"]), ws) * 3 + spoken(own(a["text"]), ws), a) for a in s.articles if a["live"]]
+        hit = [(spoken(own(a["title"]), ws) * 3 + spoken(own(a["text"]), ws), a) for a in s.articles if s.may_read(a, who)]
         return [a for n, a in sorted((x for x in hit if x[0] > 0), key=lambda x: (-x[0], -x[1]["yes"], x[1]["id"]))][:3]
 
     def _rule_only(s, x): return {k: v for k, v in (x.get("only") or {}).items() if k in R["rules"]["only"] and v not in ("", 0, None)}
@@ -1433,8 +1511,8 @@ class OwnHelp:
     def article_for(s, id_, ticket):
         """A help article as words for this customer's answer."""
         a, t = s._in(s.articles, id_), s.find(ticket)
-        if not a or not t or not a["live"]: return None
-        own = lambda r: r.get(t["lang"]) or r.get(t["lang"].split("-")[0]) or next(iter(r.values()), ""); return f"{own(a['title'])}\n{own(a['text'])}"
+        if not a or not t or not s.may_read(a, "customer"): return None
+        own = lambda r: r.get(t["lang"]) or r.get(t["lang"].split("-")[0]) or next(iter(r.values()), ""); return f"{own(a['title'])}\n{s.whole(own(a['text']), t['lang'])}"
 
     def tie(s, by, main, ids, at):
         """One problem behind many tickets: they are tied to the main one by a person, and one answer reaches each customer once."""
@@ -2157,7 +2235,7 @@ class OwnHelp:
             w = next((w for w in s.waits if w["what"] == "take_data" and w["by"] == by and w["yes"] and w["till"] >= at), None)
             if not w: return None
             s.waits.remove(w)
-        s._did(by, "data_taken", "", at); return copy.deepcopy({"made": at, **{k: getattr(s, k) for k in ("basics", "known", "sorts", "things", "hours", "teams", "people", "kinds", "ready", "articles", "rules", "guides", "tickets", "reports", "times", "views", "partners", "labels", "fields", "sections", "breaks", "whys", "marks", "starts")}})
+        s._did(by, "data_taken", "", at); return copy.deepcopy({"made": at, **{k: getattr(s, k) for k in ("basics", "known", "sorts", "things", "blocks", "hours", "teams", "people", "kinds", "ready", "articles", "rules", "guides", "tickets", "reports", "times", "views", "partners", "labels", "fields", "sections", "breaks", "whys", "marks", "starts")}})
 
     def finding(s, id_, at):
         """How the search for a person stands for this ticket, for the ring round the business's logo (chat register, identity.finding). "": nothing is
