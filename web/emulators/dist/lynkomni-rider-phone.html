@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-Uut/EFCQOyi9egMZHKrPHqulTFw1Yb5QF8gIDJcH8X4='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-hf4mnzurpF5Lkg8JiIeFGsBjQBsaX1+MNnLlm9ugSEU='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Rider App on LynkMobile</title>
 <meta name="description" content="Interactive emulator of the staff phone an own rider uses (N8): the deliveries assigned to them, pickup at the shop, the customer's code or a photo of the parcel at the door, all offline with the code and sent when a link exists.">
@@ -5367,7 +5367,7 @@ function messagesList(items, t, icon, when) {
 }
 
 // ---- ts/src/rianfind.generated.js
-const RIAN_FIND = { "sure": 6200, "sure_missing": 8500, "close": 3600, "close_with_ai": 5300, "lead": 700, "options_max": 3, "word_counts": 3, "common_rows": 4, "same_word_min": 4, "same_word_ending": 2, "question_chars": 400 };
+const RIAN_FIND = { "sure": 6200, "sure_missing": 8500, "close": 3600, "close_read": 4500, "answer_share": 50, "close_with_ai": 5300, "lead": 700, "options_max": 3, "word_counts": 3, "common_rows": 4, "same_word_min": 4, "same_word_ending": 2, "question_chars": 400 };
 
 // ---- ts/src/rianfind.js
 
@@ -5413,7 +5413,7 @@ function rzMarks(text) {
     return out;
 }
 const rzNames = (text) => new Set(rzWords(text).filter((w) => w.startsWith("lynk") && Array.from(w).length > 4 && w !== "lynkomni"));
-function rzIndex(entries) {
+function rzIndex(entries, read = false) {
     const rows = [], seen = new Map();
     entries.forEach((e, n) => { for (const q of e.qs) {
         const marks = rzMarks(q);
@@ -5421,7 +5421,11 @@ function rzIndex(entries) {
         for (const k of marks.keys())
             seen.set(k, (seen.get(k) ?? 0) + 1);
     } });
-    return { entries, rows, seen, size: rows.length };
+    const told = read ? entries.map((e) => rzMarks(e.a ?? "")) : null, known = new Map();
+    for (const m of told ?? [])
+        for (const k of m.keys())
+            known.set(k, (known.get(k) ?? 0) + 1);
+    return { entries, rows, seen, size: rows.length, told, known };
 }
 const rzBits = (n) => (n < 1 ? 0 : 32 - Math.clz32(n));
 const rzCommon = (ix) => new Set([...ix.seen].filter(([k, n]) => k[0] === "=" && n >= RZ.common_rows && !k.startsWith("=lynk") && !RZ_NUMBER.test(k)).map(([k]) => k.slice(1)));
@@ -5458,20 +5462,32 @@ function rzMatch(ix, question, plain = null) {
         if (score > (best.get(r.n) ?? 0))
             best.set(r.n, score);
     }
-    const order = [...best.keys()].sort((a, b) => best.get(b) - best.get(a) || a - b), first = order[0];
-    if (first === undefined || best.get(first) < RZ.close)
+    let order = [...best.keys()].sort((a, b) => best.get(b) - best.get(a) || a - b);
+    const said = ix.entries, first = order[0];
+    if (first === undefined)
         return none;
-    const top = best.get(first), said = ix.entries, rival = order.slice(1).find((n) => said[n].a !== said[first].a);
-    const next = rival === undefined ? 0 : best.get(rival);
+    const top = best.get(first), rival = order.slice(1).find((n) => said[n].a !== said[first].a), next = rival === undefined ? 0 : best.get(rival);
     if (top >= RZ.sure && (top - next >= RZ.lead || top === 10000 && next < 10000))
         return { kind: "sure", ids: [said[first].id], score: top };
+    let offer = best, least = RZ.close;
+    if (ix.told) { // which answers speak of what was asked
+        let every = 0;
+        const tells = [...asked].map(([k, c]) => { const v = c * rzBits(Math.floor(said.length / (ix.known.get(k) ?? 1))); every += v; return [k, v]; });
+        offer = new Map([...best].map(([n, v]) => { let has = 0; for (const [k, t] of tells)
+            if (ix.told[n].has(k))
+                has += t; return [n, v + Math.floor(Math.floor(10000 * has / every) * RZ.answer_share / 100)]; }));
+        least = RZ.close_read;
+        order = [...offer.keys()].sort((a, b) => offer.get(b) - offer.get(a) || a - b);
+    }
+    if (offer.get(order[0]) < least)
+        return none;
     const ids = [], answers = [];
     for (const n of order)
-        if (best.get(n) >= RZ.close && !answers.includes(said[n].a) && ids.length < RZ.options_max) {
+        if (offer.get(n) >= least && !answers.includes(said[n].a) && ids.length < RZ.options_max) {
             ids.push(said[n].id);
             answers.push(said[n].a);
         }
-    return { kind: "close", ids, score: top };
+    return { kind: "close", ids, score: best.get(order[0]) };
 }
 
 // ---- ts/src/assist.js
@@ -5564,7 +5580,7 @@ function helpArticles(w) {
 let kpMade = null;
 function lookup(pack, query) {
     if (kpMade?.pack !== pack)
-        kpMade = { pack, index: rzIndex(pack.map((e) => ({ id: e.id, qs: [e.q, ...(e.also ?? [])], a: e.a, source: e.source }))) };
+        kpMade = { pack, index: rzIndex(pack.map((e) => ({ id: e.id, qs: [e.q, ...(e.also ?? [])], a: e.a, source: e.source })), true) };
     return rzMatch(kpMade.index, query).ids.map((id) => pack.find((e) => e.id === id));
 }
 const fixThis = (problem, t, icon) => `<button type="button" class="secondary fixthis" data-act="assist:fix:${esc(problem)}">${icon("product-assist")}<span>${esc(t("as_fix_this"))}</span></button>`;
