@@ -16,6 +16,9 @@ export const freshKey = (): string => base64(once(32));
 const lock = async (k: CryptoKey, bytes: Uint8Array, at: string): Promise<B> => { const iv = once(12), c = new Uint8Array(await crypto.subtle.encrypt({ name: GCM, iv, additionalData: utf8(at) as B }, k, bytes as B)), out = new Uint8Array(16 + c.length); out.set(MARK); out.set(iv, 4); out.set(c, 16); return out; };
 const isLocked = (b: Uint8Array): boolean => b.length >= 32 && MARK.every((x, i) => b[i] === x);
 const open = async (k: CryptoKey, b: Uint8Array, at: string): Promise<B> => { try { return new Uint8Array(await crypto.subtle.decrypt({ name: GCM, iv: b.slice(4, 16), additionalData: utf8(at) as B }, k, b.slice(16))); } catch { throw new Error("vault_broken"); } };
+/** One short secret, locked with the master key for one place alone. A text locked with an older master key still opens. */
+export const lockText = async (ring: Ring, secret: string, at: string): Promise<string> => `${ring.now}:${base64(await lock(ring.keys.get(ring.now)!, utf8(secret), at))}`;
+export async function openText(ring: Ring, kept: string, at: string): Promise<string> { const i = kept.indexOf(":"), k = ring.keys.get(kept.slice(0, i)); if (!k) throw new Error("vault_key_unknown"); return text(await open(k, unbase64(utf8(kept.slice(i + 1))), at)); }
 /** Whose key locks this: that of the company it lies under, else that of the system itself. */
 const houseOf = (key: string): string => /^co\/[^/]+(?=\/)/.exec(key)?.[0] ?? "all";
 

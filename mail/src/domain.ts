@@ -3,10 +3,10 @@
 import { NotNow, type Dns } from "./dns.js";
 
 /** Where a domain's mail arrives and how it is sealed. Given by the server that runs; an empty part is not asked for. */
-export interface Home { mx: { host: string; order: number }[]; spf: string; keys: { selector: string; record: string }[]; reports: string }
+export interface Home { mx: { host: string; order: number }[]; spf: string; keys: { selector: string; record: string; /** A name of ours that holds the key. The domain only points there, so we can change the key without asking the owner again. */ at?: string }[]; reports: string }
 export type What = "own" | "mx" | "spf" | "dkim" | "dmarc";
 /** `right`: nothing to do. `missing`: put it in. `other`: something else stands there, `value` says what it should be. `several`: there may be only one. `unknown`: no answer just now. */
-export interface Line { what: What; type: "TXT" | "MX"; name: string; value: string; order?: number; state: "right" | "missing" | "other" | "several" | "unknown"; seen: string[] }
+export interface Line { what: What; type: "TXT" | "MX" | "CNAME"; name: string; value: string; order?: number; state: "right" | "missing" | "other" | "several" | "unknown"; seen: string[] }
 export const NO_HOME: Home = { mx: [], spf: "", keys: [], reports: "" };
 const low = (s: string): string => s.trim().toLowerCase().replace(/\.$/, ""), tight = (s: string): string => s.replace(/\s+/g, "");
 export const proofLine = (proof: string): string => `mail-check=${proof}`;
@@ -24,7 +24,10 @@ export async function lookAt(dns: Dns, domain: string, proof: string, home: Home
     const parts = [...new Set(t.flatMap((x) => x.trim().split(/\s+/).slice(1)))], end = parts.filter((x) => /^[-~?+]?all$/i.test(x)), rest = parts.filter((x) => !end.includes(x)), has = rest.some((x) => low(x) === low(home.spf)); if (t.length === 1 && has) return { state: "right", seen: t };
     return { state: t.length > 1 ? "several" : "other", seen: t, value: ["v=spf1", ...rest, ...(has ? [] : [home.spf]), end.at(-1) && !/^\+?all$/i.test(end.at(-1)!) ? end.at(-1)! : "~all"].join(" ") };      // what they already allow stays allowed
   }));
-  for (const k of home.keys) out.push(line({ what: "dkim", type: "TXT", name: `${k.selector}._domainkey.${domain}`, value: k.record }, async () => { const t = await dns.txt(`${k.selector}._domainkey.${domain}`); return { state: t.some((x) => tight(x) === tight(k.record)) ? "right" : t.length ? "other" : "missing", seen: t }; }));
+  for (const k of home.keys) if (k.at) out.push(line({ what: "dkim", type: "CNAME", name: `${k.selector}._domainkey.${domain}`, value: low(k.at) }, async () => {
+    const n = `${k.selector}._domainkey.${domain}`, to = await dns.cname?.(n) ?? [], own = to.length ? [] : await dns.txt(n);      // a name that points on has nothing else beside it
+    return { state: to.some((x) => low(x) === low(k.at!)) || own.some((x) => tight(x) === tight(k.record)) ? "right" : to.length || own.length ? "other" : "missing", seen: to.length ? to.map(low) : own };
+  })); else out.push(line({ what: "dkim", type: "TXT", name: `${k.selector}._domainkey.${domain}`, value: k.record }, async () => { const t = await dns.txt(`${k.selector}._domainkey.${domain}`); return { state: t.some((x) => tight(x) === tight(k.record)) ? "right" : t.length ? "other" : "missing", seen: t }; }));
   out.push(dmarcLine(dns, domain, home));
   return Promise.all(out);
 }

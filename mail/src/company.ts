@@ -1,6 +1,6 @@
 /** One company on the system: its domains, mailboxes, addresses, people, and who forwards to whom. Every company has a database of its
  * own, so nothing here can answer a question about another one. The map from a domain to its company is `Registry`, kept apart. */
-import { Rooms, type Room, type RoomName, type RoomUse } from "./meet.js"; import type { Taken } from "./suits.js";
+import { below } from "./bytes.js"; import { Rooms, type Room, type RoomName, type RoomUse } from "./meet.js"; import type { Taken } from "./suits.js";
 import { BYE_STEP, ByeBook, type ByeState } from "./closing.js"; import { Checks, type Check, type CheckAsk, type Checker } from "./check.js";
 import { LINK_STEP, LinkBook, houseOf, type PlaceMark, type PlaceRow, type PlaceSaid } from "./links.js"; import { LOOK_STEP, OwnLook, type HostState, type Mode, type OwnHost } from "./ownlook.js"; import { Doors, type Door, type Scoped } from "./doors.js"; import { Linked, type MoneyFor, type Off, type StaffRow } from "./linked.js"; import type { Picture } from "./picture.js";
 import { keyFor, Keys, type KeyHow, type KeyKind, type KnownKey, type OwnKey, type ReadKey } from "./keys.js"; import type { LeakDay, LeakRules } from "./leaks.js"; import type { MarkRules } from "./secrecy.js"; import { SafeBook, type SafeRule } from "./safebook.js"; import { TargetBook, type Target } from "./target.js"; import { AlikeBook, namesLike, type AlikeHow, type AlikeSays, type AlikeSeen, type AlikeState } from "./alike.js"; import { DrillBook, type Did, type Drill, type DrillAsk, type DrillPerson, type Practice, type Sums, type Trick } from "./drill.js"; import { FenceBook, fencesOf, outside, type FenceDevice, type Fences, type FenceWhy, type Hours, type Stand } from "./fences.js"; import { aboutWhom, Twos, type TwoAsk, type TwoRow, type TwoRules } from "./two.js"; import { Doctor, DOCTOR_STEP, type Health, type WentRow } from "./doctor.js"; import { Trusts, type TrustMail } from "./trust.js"; import { Shield, SHIELD_STEP, type NameReport, type ShieldSum } from "./shield.js"; import { NAMED_STEP, Named, type Auto, type AutoSet } from "./named.js"; import { FILED_STEP, Files, type Filed } from "./filed.js"; import { MARK_STEP, Marks, type Mark, type Paper } from "./mark.js"; import type { Shown } from "./drawing.js"; import { Works, WORK_STEP } from "./works.js"; import type { WorkMade } from "./work.js";
@@ -58,8 +58,6 @@ const SHAPE = [[
 export interface Helper { person: string; name: string; may: Right; until: number | null }
 /** A mailbox that went from one person to the next, for good or for some days. */
 export interface Hand { from: string; to: string; at: number; until: number | null; note: string }
-/** A whole number below n, each as likely as the others. */
-const below = (n: number): number => { const top = 2 ** 32 - 2 ** 32 % n; for (;;) { const x = crypto.getRandomValues(new Uint32Array(1))[0]!; if (x < top) return x % n; } };
 /** Words for addresses that say nothing about anybody. */
 const QUIET = "amber brave calm clear cool dawn early easy fair fresh gentle golden green happy jolly kind light lucky mellow merry misty noble open plain proud quick quiet rapid royal silver simple smooth soft steady still sunny swift tidy warm wise".split(" "), THINGS = "apple arrow bay bell bird boat book breeze bridge brook canyon cedar cloud coral creek delta drum field forest garden harbor hill island lake lantern leaf maple meadow moon ocean palm pebble pine reef river sail shore stone tree wave".split(" ");
 /** An address that belongs to one mailbox but not to a name: given to one shop or one page, and stopped at any time. */
@@ -721,6 +719,8 @@ export class Registry {
   markAt(id: string): { company: string; domain: string } | null { return one<{ company: string; domain: string }>(this.s, "SELECT company, domain FROM marks WHERE id = ?", id) ?? null; }
   dropMark(id: string): void { this.s.run("DELETE FROM marks WHERE id = ?", id); }
   linkAt(id: string): string | null { return one<{ place: string }>(this.s, "SELECT place FROM links WHERE id = ?", id)?.place ?? null; }
+  /** May an email of this company carry our seal in this domain's name? Only its own domains, and the ending that belongs to everybody. */
+  ours(domain: string, company: string): boolean { let d = ""; try { d = asciiDomain(domain); } catch { return false; } return !!one(this.s, "SELECT 1 FROM domains WHERE name = ? AND (company = ? OR shared = 1)", d, company); }
   share(domain: string): void { this.s.run("INSERT INTO domains (name, shared) VALUES (?, 1)", asciiDomain(domain)); }
   /** Is this the ending that belongs to everybody? Nobody can ask for it as their own. */
   shared(domain: string): boolean { let d = ""; try { d = asciiDomain(domain.trim()); } catch { return false; } return !!one(this.s, "SELECT 1 FROM domains WHERE name = ? AND shared = 1", d); }

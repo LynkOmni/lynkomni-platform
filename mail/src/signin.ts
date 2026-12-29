@@ -6,7 +6,7 @@ import { plain } from "./address.js";
 import { randomName, sha256Hex, utf8 } from "./bytes.js";
 import { keepPassword, passwordFits } from "./argon2.js";
 import { fits, newKey, type Fresh, type KeptKey, type Proof } from "./passkey.js";
-import { base32, totp } from "./totp.js"; export { totp } from "./totp.js"; import { same } from "./share.js"; import type { Away } from "./sso.js";
+import { digest as sumOf, hexOf, solved } from "./puzzle.js"; import { base32, totp } from "./totp.js"; export { totp } from "./totp.js"; import { same } from "./share.js"; import type { Away } from "./sso.js";
 
 const MIN = 60_000, HOUR = 60 * MIN, DAY = 24 * HOUR;
 export const IDLE = 30 * DAY, LONGEST = 180 * DAY, TICKET = 10 * MIN, STEP_UP = 5 * MIN, RECOVERY_WAIT = 24 * HOUR, COMPANY_WAIT = 72 * HOUR, CAREFUL = 24 * HOUR, /** For people under Attack mode. */ TIGHT_IDLE = 3 * DAY, TIGHT_LONGEST = 14 * DAY, TIGHT_WAIT = 7 * DAY;
@@ -32,11 +32,12 @@ const SHAPE = [[
   "CREATE TABLE recoveries (id TEXT PRIMARY KEY, login TEXT NOT NULL, way TEXT NOT NULL, code TEXT NOT NULL, opens INTEGER NOT NULL, ends INTEGER NOT NULL, state TEXT NOT NULL)", "CREATE INDEX recoveries_login ON recoveries (login, state)",
   "CREATE TABLE acts (n INTEGER PRIMARY KEY AUTOINCREMENT, login TEXT NOT NULL, what TEXT NOT NULL, device TEXT NOT NULL, at INTEGER NOT NULL, tell INTEGER NOT NULL)", "CREATE INDEX acts_login ON acts (login, n)", "CREATE INDEX acts_tell ON acts (n) WHERE tell = 1",
 ], ["CREATE TABLE emptied (token TEXT PRIMARY KEY, at INTEGER NOT NULL) WITHOUT ROWID"], ["ALTER TABLE sessions ADD COLUMN place TEXT NOT NULL DEFAULT ''"], ["ALTER TABLE keys ADD COLUMN rp TEXT NOT NULL DEFAULT ''"], ["ALTER TABLE logins ADD COLUMN tight INTEGER NOT NULL DEFAULT 0"], ["ALTER TABLE sessions ADD COLUMN by_company INTEGER NOT NULL DEFAULT 0"],
-  ["ALTER TABLE tickets ADD COLUMN device TEXT NOT NULL DEFAULT ''", "ALTER TABLE acts ADD COLUMN quiet INTEGER NOT NULL DEFAULT 0", "ALTER TABLE sessions ADD COLUMN country TEXT NOT NULL DEFAULT ''", "ALTER TABLE sessions ADD COLUMN seen_as TEXT NOT NULL DEFAULT ''", "CREATE TABLE clocked (at INTEGER NOT NULL)"]];
+  ["ALTER TABLE tickets ADD COLUMN device TEXT NOT NULL DEFAULT ''", "ALTER TABLE acts ADD COLUMN quiet INTEGER NOT NULL DEFAULT 0", "ALTER TABLE sessions ADD COLUMN country TEXT NOT NULL DEFAULT ''", "ALTER TABLE sessions ADD COLUMN seen_as TEXT NOT NULL DEFAULT ''", "CREATE TABLE clocked (at INTEGER NOT NULL)"], ["CREATE TABLE own (k TEXT PRIMARY KEY, v TEXT NOT NULL) WITHOUT ROWID"]];
 const ABC = "23456789ABCDEFGHJKMNPQRSTVWXYZ";
 /** A code people can read out: no letters that look alike, chosen evenly. */
 function readable(n: number): string { let o = ""; while (o.length < n) for (const x of crypto.getRandomValues(new Uint8Array(n * 2))) if (x < ABC.length * 8 && o.length < n) o += ABC[x % ABC.length]; return o; }
 const digest = (s: string): Promise<string> => sha256Hex(utf8(s));
+/** So many wrong passwords from devices we don't know, in one minute and one part of the sign-in, are still ordinary people who mistype. */ const CROWD = 6;
 let nobody = "";                                                     // a password nobody has, so an unknown name takes as long as a known one
 
 export class SignIn {
@@ -68,20 +69,32 @@ export class SignIn {
   private async use(kind: string, code: string, now: number): Promise<{ login: string; data: string }> { const t = await this.peek(kind, code, now); need(t && this.s.run("DELETE FROM tickets WHERE id = ?", t.id), "code_over"); return t!; }
 
   // ---- waiting after wrong tries
-  private keysOf(name: string, net: string, known: boolean): string[] { return [`net:${net}`, `at:${name}:${net}`, ...(known ? [] : [`all:${name}`])]; }   // somebody else's guesses never make a known device wait
+  /** Only their own wrong tries make a person wait: those of a device we know, or those for this name from this network. Whatever others guess, from here or from a million places, never does. */
+  private keysOf(name: string, net: string, known: string): string[] { return [known ? `dev:${name}:${known}` : `at:${name}:${net}`]; }
+  /** Guesses from everywhere are counted for each name, for each network and in all. Past a few, a device we don't know works out a small sum first, and a password is not even looked at before: so a flood of stolen passwords neither gets in nor holds anybody up. */
+  private crowd = { at: 0, n: 0 };
+  private counted(k: string, now: number): number { const r = one<{ n: number; at: number }>(this.s, "SELECT n, at FROM tries WHERE key = ?", k); return r && r.at > now - DAY ? r.n : 0; }
+  private guessed(name: string, net: string, now: number): void { const m = Math.floor(now / MIN); if (this.crowd.at !== m) this.crowd = { at: m, n: 0 }; this.crowd.n++; this.s.tx(() => { for (const k of [`net:${net}`, `all:${name}`]) this.s.run("INSERT INTO tries (key, n, until, at) VALUES (?, ?, 0, ?) ON CONFLICT (key) DO UPDATE SET n = excluded.n, until = 0, at = excluded.at", k, this.counted(k, now) + 1, now); }); }
+  private bits(name: string, net: string, now: number): number { const a = this.counted(`all:${name}`, now) / 10, b = this.counted(`net:${net}`, now) / 20, c = this.crowd.at === Math.floor(now / MIN) ? this.crowd.n / CROWD : 0, x = Math.max(a, b, c); return x < 1 ? 0 : 15 + Math.min(5, Math.floor(Math.log2(x) / 2)); }
+  private salt = ""; private seed(name: string, net: string, bits: number, slot: number): string { if (!this.salt) { this.s.run("INSERT OR IGNORE INTO own (k, v) VALUES ('puzzle', ?)", randomName(24)); this.salt = one<{ v: string }>(this.s, "SELECT v FROM own WHERE k = 'puzzle'")!.v; } return `${bits}-${hexOf(sumOf(`${this.salt}|${hexOf(sumOf(encodeURIComponent(name)))}|${net}|${slot}|${bits}`)).slice(0, 32)}`; }
+  /** Nothing is kept about a sum that was given out: the seed says for whom, where and when it was made, and nobody else can make one. */
+  private mayGuess(name: string, net: string, password: string, work: string, now: number): void {
+    const need_ = this.bits(name, net, now); if (!need_) return; const slot = Math.floor(now / (10 * MIN)), i = work.indexOf("."), given = work.slice(0, i), had = Number(/^\d+(?=-)/.exec(given)?.[0] ?? 0);
+    if (i > 0 && had >= Math.max(15, need_ - 1) && had <= 20 && [slot, slot - 1].some((x) => same(given, this.seed(name, net, had, x))) && solved(given, password, work.slice(i + 1), had)) return; throw new MailError("puzzle", `${need_}.${this.seed(name, net, need_, slot)}`);
+  }
   private mayTry(keys: string[], now: number): void { const w = Math.max(0, ...keys.map((k) => one<{ until: number }>(this.s, "SELECT until FROM tries WHERE key = ?", k)?.until ?? 0)); need(w <= now, "please_wait", String(w)); }
-  private wrong(keys: string[], now: number): void { this.s.tx(() => { for (const k of keys) { const r = one<{ n: number; at: number }>(this.s, "SELECT n, at FROM tries WHERE key = ?", k), n = r && r.at > now - DAY ? r.n + 1 : 1, scale = k.startsWith("net:") ? 4 : 1, wait = n >= 10 * scale ? HOUR : n >= 5 * scale ? 5 * MIN : 0; this.s.run("INSERT INTO tries (key, n, until, at) VALUES (?, ?, ?, ?) ON CONFLICT (key) DO UPDATE SET n = excluded.n, until = excluded.until, at = excluded.at", k, n, wait ? now + wait : 0, now); } }); }
-  private right(keys: string[]): void { for (const k of keys) if (!k.startsWith("net:")) this.s.run("DELETE FROM tries WHERE key = ?", k); }
+  private wrong(keys: string[], now: number): void { this.s.tx(() => { for (const k of keys) { const r = one<{ n: number; at: number }>(this.s, "SELECT n, at FROM tries WHERE key = ?", k), n = r && r.at > now - DAY ? r.n + 1 : 1, scale = k.startsWith("key:") ? 4 : 1, wait = n >= 10 * scale ? HOUR : n >= 5 * scale ? 5 * MIN : 0; this.s.run("INSERT INTO tries (key, n, until, at) VALUES (?, ?, ?, ?) ON CONFLICT (key) DO UPDATE SET n = excluded.n, until = excluded.until, at = excluded.at", k, n, wait ? now + wait : 0, now); } }); }
+  private right(keys: string[]): void { for (const k of keys) if (!k.startsWith("key:")) this.s.run("DELETE FROM tries WHERE key = ?", k); }
   private async isKnown(login: string, w: Where): Promise<boolean> { return !!w.known && !!one(this.s, "SELECT 1 FROM devices WHERE login = ? AND code = ?", login, await digest(w.known)); }
 
   // ---- in
   /** The first opening of a login: the code from the invitation and a password. Mail stays closed until a second step is set up. */
   async first(code: string, password: string, w: Where, now: number): Promise<Open> { const t = await this.peek("invite", code, now); need(t, "code_over"); const l = this.row(t!.login); this.checkPassword(password, l); const kept = keepPassword(password); await this.use("invite", code, now); this.s.run("UPDATE logins SET pass = ? WHERE id = ?", kept, t!.login); return this.start(t!.login, w, now, true); }
   /** Step one. What comes back never says whether the name or the password was wrong. */
-  async password(name: string, password: string, w: Where, now: number): Promise<{ next: "second"; ticket: string; ways: ("passkey" | "totp" | "backup")[] } | { next: "in"; open: Open }> {
-    const n = plain(name), l = one(this.s, "SELECT * FROM logins WHERE name = ?", n), net = await digest(`net:${w.net}`), known = !!l && await this.isKnown(l["id"] as string, w), keys = this.keysOf(n, net, known); this.mayTry(keys, now);
-    nobody ||= keepPassword(randomName()); const ok = passwordFits(password, l && l["pass"] ? l["pass"] as string : nobody) && !!l && l["state"] === "on" && !!l["pass"]; if (!ok) { this.wrong(keys, now); throw new MailError("name_or_password_wrong"); }
-    const id = l!["id"] as string; this.right(keys); if (!this.hasSecond(id)) return { next: "in", open: await this.start(id, w, now, true) }; const half = async (): Promise<string> => { const code = await this.ticket("second", id, "", now, TICKET); if (!known) { this.stopped(this.s.all("SELECT id, login, device, ends FROM tickets WHERE login = ? AND device != '' AND ends < ?", id, now + TICKET - MIN)); this.s.run("UPDATE tickets SET device = ? WHERE id = ?", `${net} ${w.device.slice(0, 80)}`, await digest(`second:${code}`)); } return code; };
+  async password(name: string, password: string, w: Where, now: number, work = ""): Promise<{ next: "second"; ticket: string; ways: ("passkey" | "totp" | "backup")[] } | { next: "in"; open: Open }> {
+    const n = plain(name), l = one(this.s, "SELECT * FROM logins WHERE name = ?", n), net = await digest(`net:${w.net}`), known = !!l && await this.isKnown(l["id"] as string, w), keys = this.keysOf(n, net, known ? await digest(w.known) : ""); this.mayTry(keys, now); if (!known) this.mayGuess(n, net, password, work, now);
+    nobody ||= keepPassword(randomName()); const ok = passwordFits(password, l && l["pass"] ? l["pass"] as string : nobody) && !!l && l["state"] === "on" && !!l["pass"]; if (!ok) { this.wrong(keys, now); if (!known) this.guessed(n, net, now); throw new MailError("name_or_password_wrong"); }
+    const id = l!["id"] as string; this.right([...keys, `all:${n}`]); if (!this.hasSecond(id)) return { next: "in", open: await this.start(id, w, now, true) }; const half = async (): Promise<string> => { const code = await this.ticket("second", id, "", now, TICKET); if (!known) { this.stopped(this.s.all("SELECT id, login, device, ends FROM tickets WHERE login = ? AND device != '' AND ends < ?", id, now + TICKET - MIN)); this.s.run("UPDATE tickets SET device = ? WHERE id = ?", `${net} ${w.device.slice(0, 80)}`, await digest(`second:${code}`)); } return code; };
     const x = this.ways(id), host = w.own?.host ?? ""; if (x.strict) { need(x.keys.some((k) => k.rp === host), "key_elsewhere", x.keys[0]?.rp || new URL(this.o.site).host); return { next: "second", ticket: await half(), ways: ["passkey"] }; } return { next: "second", ticket: await half(), ways: [...(x.keys.some((k) => k.rp === (w.own?.host ?? "")) ? ["passkey" as const] : []), ...(x.totp ? ["totp" as const] : []), ...(x.backups ? ["backup" as const] : [])] };
   }
   /** Somebody had the right password on a device we don't know and came no further. Each time stands in the record; the person hears of it once an hour. */
@@ -106,7 +119,7 @@ export class SignIn {
     const k = one<KeptKey & { login: string; rp: string }>(this.s, "SELECT id, login, alg, key, count, rp FROM keys WHERE id = ?", p.id); if (!k || (login && k.login !== login)) return null; try { const c = (JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(p.clientData.replace(/-/g, "+").replace(/_/g, "/")), (x) => x.charCodeAt(0)))) as { challenge: string }).challenge, code = atob(c.replace(/-/g, "+").replace(/_/g, "/")), t = spent ? { login: spent === c ? "" : "nobody" } : await this.use("key_get", code, now); if (t.login && t.login !== k.login) return null; const r = await fits(p, k, c, this.at(k.rp)); if (r.copied) { this.did(k.login, "key_copied", k.id, now); return null; } this.s.run("UPDATE keys SET count = ?, used = ? WHERE id = ?", r.count, now, k.id); return { login: k.login, sure: r.sure }; } catch { return null; }
   }
   /** One touch: a passkey that also checked the person is both steps at once. */
-  async passkey(p: Proof, w: Where, now: number, spent = ""): Promise<Open> { const net = [`net:${await digest(`net:${w.net}`)}`]; this.mayTry(net, now); const r = await this.byKey(p, now, "", spent); if (!r?.sure || this.row(r.login)["state"] !== "on") { this.wrong(net, now); throw new MailError("key_wrong"); } return this.start(r.login, w, now, false); }
+  async passkey(p: Proof, w: Where, now: number, spent = ""): Promise<Open> { const net = [`key:${await digest(`net:${w.net}`)}`]; this.mayTry(net, now); const r = await this.byKey(p, now, "", spent); if (!r?.sure || this.row(r.login)["state"] !== "on") { this.wrong(net, now); throw new MailError("key_wrong"); } return this.start(r.login, w, now, false); }
 
   // ---- with the company's own account
   /** Keeps what was asked while somebody is at their company's page. It counts once, for ten minutes. */

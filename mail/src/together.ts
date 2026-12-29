@@ -1,5 +1,6 @@
 /** Several people write one email at once. The words are one row of pieces (a tag, or one letter), and a change says how many to keep, to leave out and what to put in.
  * The mailbox puts the changes into one order; whoever was a moment later has their change moved over the ones before it, so both stay, on every screen the same. The server and the app use this one file. */
+import { without } from "./bytes.js";
 export type Change = (number | string)[];
 export interface Writer { person: string; name: string; address: string; /** Asked by the one whose email it is, and not one of the mailbox itself. */ asked: boolean; /** Writing or reading right now. */ here: boolean; /** Where their cursor stands, -1 when it is somewhere else. */ pos: number }
 export const TAGS = new Set(["a", "b", "strong", "i", "em", "u", "s", "strike", "sub", "sup", "p", "div", "span", "br", "ul", "ol", "li", "h1", "h2", "h3", "h4", "blockquote", "pre", "code", "hr", "img", "font", "table", "thead", "tbody", "tr", "td", "th"]);
@@ -10,8 +11,10 @@ export function tame(tag: string): string {
   const m = /^<(\/?)([a-z][a-z0-9]*)((?:[^"']|"[^"]*"|'[^']*')*?)\s*\/?>$/i.exec(tag); if (!m) return ""; const name = m[2]!.toLowerCase(); if (!TAGS.has(name)) return ""; if (m[1]) return EMPTY.has(name) ? "" : `</${name}>`;
   let out = ""; for (const a of m[3]!.matchAll(/([a-z][a-z0-9-]*)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+))/gi)) { const k = a[1]!.toLowerCase(), v = (a[2] ?? a[3] ?? a[4] ?? "").replace(/"/g, "&quot;"), ok = ATTRS[k]; if (ok && v.length <= 2000 && ok.test(v)) out += ` ${k}="${v}"`; } return `<${name}${out}>`;
 }
+/** Without what a page says to a machine. Taken out again and again until nothing changes, so two halves never make a whole; what doesn't come to rest is not words. */
+function plainOf(html: string): string { let s = without(html, "<!--", "-->"); for (let i = 0; i < 40; i++) { const was = s; s = without(s.replace(/<(script|style|title|textarea|template|noscript|iframe|svg|math)\b[^]*?<\/\1\s*>/gi, ""), "<!--", "-->"); if (s === was) return s; } return ""; }
 /** The row of pieces of one email, with nothing in it that may not stand there. */
-export function rowOf(html: string): string[] { const out: string[] = []; for (const p of html.replace(/<!--[^]*?-->/g, "").replace(/<(script|style|title|textarea|template|noscript|iframe|svg|math)\b[^]*?<\/\1\s*>/gi, "").match(PIECE) ?? []) if (p.length > 1 && p[0] === "<") { const t = tame(p); if (t) out.push(t); } else out.push(p === "<" ? "&lt;" : p === ">" ? "&gt;" : p === "&" ? "&amp;" : p); return out; }
+export function rowOf(html: string): string[] { const out: string[] = []; for (const p of plainOf(html).match(PIECE) ?? []) if (p.length > 1 && p[0] === "<") { const t = tame(p); if (t) out.push(t); } else out.push(p === "<" ? "&lt;" : p === ">" ? "&gt;" : p === "&" ? "&amp;" : p); return out; }
 const keep = (c: Change, n: number): void => { if (n <= 0) return; const l = c[c.length - 1]; if (typeof l === "number" && l > 0) c[c.length - 1] = l + n; else c.push(n); }, drop = (c: Change, n: number): void => { if (n <= 0) return; const l = c[c.length - 1]; if (typeof l === "number" && l < 0) c[c.length - 1] = l - n; else c.push(-n); }, put = (c: Change, s: string): void => { if (!s) return; const l = c[c.length - 1]; if (typeof l === "string") c[c.length - 1] = l + s; else if (typeof l === "number" && l < 0) { const k = c[c.length - 2]; if (typeof k === "string") c[c.length - 2] = k + s; else c.splice(c.length - 1, 0, s); } else c.push(s); };
 const cut = (s: string): string[] => s.match(PIECE) ?? [];
 /** Nothing is changed by it. */
