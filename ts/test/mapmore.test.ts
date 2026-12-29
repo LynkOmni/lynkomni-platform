@@ -69,3 +69,8 @@ test("measuring, road news from a phone nearby, and a hidden home", () => {
   M.act("hear", "", ""); assert.match(M.html(), /mp_d_got/); assert.equal(L.news().length, 1); M.act("hear", "", ""); assert.equal(L.news().length, 1);
   L.add({ kind: "home", name: "Home", at: [5, 5], landmark: "Blue gate", by: "me" }); const id = L.places[0]!.id; M.act("hide", id, ""); assert.equal(L.shown().length, 0); assert.equal(L.search("home", null).length, 0); M.act("hide", id, ""); assert.equal(L.shown().length, 1);
 });
+test("a list says what is open at the day and hour asked, open ones first, past midnight too", () => {
+  const { h, L } = host({}), M = new MapMore(h); const a = L.add({ kind: "home", name: "Late bar", at: [1, 1], by: "me", hours: [{ day: 1, open: 1200, close: 1560 }] } as never), b = L.add({ kind: "home", name: "Shop", at: [2, 2], by: "me", hours: [{ day: 1, open: 480, close: 1080 }] } as never), c = L.add({ kind: "home", name: "Hill", at: [3, 3], by: "me" }); h.typed["list"] = "Trip"; M.act("list", "", ""); for (const x of [a, b, c]) M.act("in", "0", x.id!);
+  M.act("lopen", "0", ""); assert.equal(M.choose("x-lhour", "10"), true); const order = (): string => [...M.html().slice(M.html().indexOf("mpThen0")).matchAll(/<b>([^<]+)<\/b><small>(\w+)/g)].slice(0, 3).map((x) => `${x[1]} ${x[2]}`).join(", ");
+  assert.equal(order(), "Shop mp_lo_open, Hill mp_h_unknown, Late bar mp_lo_closed"); M.choose("x-lhour", "1"); M.choose("x-lday", "2"); assert.equal(order(), "Late bar mp_lo_open, Hill mp_h_unknown, Shop mp_lo_closed"); assert.equal(M.choose("other", "1"), false);
+});

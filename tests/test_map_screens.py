@@ -1354,6 +1354,30 @@ class EveryOptionOnTheScreen(unittest.TestCase):
         self.assertTrue(self.pg.evaluate("()=>document.querySelector('#screen .mp-puck path').getAttribute('d').startsWith('M18 8')"))
         self.shot("sign")
 
+    def test_signs_at_the_turns_a_breakdown_and_what_is_open_then(self):
+        self.state("route")
+        self.assertRegex(self.text(), r"Turn right: Haile Selassie Avenue, by Nuru")
+        self.state("guide", 1200)
+        self.act("map:broke", 500)
+        self.assertRegex(self.text("#mpBroke"), r"Stop where you are safe[\s\S]*Repair · Sample")
+        self.shot("broke")
+        self.act("map:tell-object", 500)
+        self.act(self.pg.evaluate("()=>document.querySelector('#screen [data-act^=\"map:broke-go:\"]').dataset.act"), 900)
+        self.assertFalse(self.pg.evaluate("()=>!!document.querySelector('#mpBroke')"))
+        self.assertIn("Repair · Sample", self.text())
+        self.state("sharedlist")
+        self.act("map:op-keep", 500)
+        self.act("map:op-close", 500)
+        self.open_part("#mpLists")
+        i = self.pg.evaluate("()=>[...document.querySelectorAll('#screen [data-act^=\"map:x-lopen:\"]')].pop().dataset.act")
+        self.act(i, 400)
+        n = i.split(":")[-1]
+        self.assertRegex(self.text(f"#mpThen{n}"), r"Westlands[\s\S]*(Open then|Closed then|Hours unknown)")
+        self.pg.evaluate("()=>{const e=document.querySelector('#mp-x-lhour');e.value='3';e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}))}")
+        self.pg.wait_for_timeout(400)
+        self.assertEqual(self.pg.evaluate("()=>document.querySelector('#mp-x-lhour').value"), "3")
+        self.shot("then")
+
     def test_the_price_of_a_litre_on_the_way(self):
         self.state("route")
         self.open_part("#mpAlong")

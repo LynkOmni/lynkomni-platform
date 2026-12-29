@@ -260,7 +260,7 @@ export class MpNet {
     return out;
   }
 }
-export interface MpStep { do: "start" | "go_on" | "left" | "right" | "slight_left" | "slight_right" | "sharp_left" | "sharp_right" | "turn_round" | "cross" | "steps" | "lift" | "ferry" | "roundabout" | "arrive"; toward: "n" | "ne" | "e" | "se" | "s" | "sw" | "w" | "nw" | null; name: string | null; at: string | null; m: number; node: number; leg: number; cross: boolean; light: boolean; exit?: number }
+export interface MpStep { /** What a person sees at the turn (mapmarks.ts). */ by?: string; do: "start" | "go_on" | "left" | "right" | "slight_left" | "slight_right" | "sharp_left" | "sharp_right" | "turn_round" | "cross" | "steps" | "lift" | "ferry" | "roundabout" | "arrive"; toward: "n" | "ne" | "e" | "se" | "s" | "sw" | "w" | "nw" | null; name: string | null; at: string | null; m: number; node: number; leg: number; cross: boolean; light: boolean; exit?: number }
 
 // ---- live guidance
 export interface MpFix { t: number; at: LocPlace; acc_m: number; speed_mms?: number; satellites?: number; moving?: boolean; network?: LocPlace | null }

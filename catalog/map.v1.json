@@ -491,6 +491,11 @@
   "source": "United States Environmental Protection Agency: 8,887 g of CO2 from a gallon of gasoline and 10,180 g from a gallon of diesel, divided by 3.785411784 litres (read 26 December 2026)",
   "rule": "What leaves the exhaust for the fuel of the trip, worked out from the person's own fuel figure, always said as about. Making the fuel, or the power of an electric vehicle, is not counted, and nothing is called clean or green."
  },
+ "turn_mark": {
+  "near_m": 45,
+  "same_m": 300,
+  "rule": "A turn is said with what a person sees there: the nearest place with a sign within a short walk of the turn. Never one whose name also stands somewhere else close by, never a private place, and nobody can pay to be named."
+ },
  "fuel_price": {
   "people": 3,
   "keep_s": 604800,

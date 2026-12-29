@@ -3630,6 +3630,13 @@
      "lynkomni": "The middle price of at least three people of the last seven days, with how many and how old; beside it how much longer the station makes the trip; one press takes the price into the cost of the trip",
      "built": true,
      "where": "ts/src/mapfuel.ts; core/map_rules.py fuel_price; services/map_cloud.py fuel_tell"
+    },
+    {
+     "id": "signs_and_breakdown",
+     "leader": "Turns said by what stands there, help at a breakdown, and which places of a list are open at a chosen time",
+     "lynkomni": "A sign is named only when no other of the same name stands close by, and nobody can pay for it; at a breakdown the others are warned without a name and the nearest repair is one press away; a list is ordered by what is open at any day and hour, on the device",
+     "built": true,
+     "where": "ts/src/mapmarks.ts; ts/src/mapview.ts brokeHtml; ts/src/mapmore.ts openThen"
     }
    ],
    "tasks_target": 20,
