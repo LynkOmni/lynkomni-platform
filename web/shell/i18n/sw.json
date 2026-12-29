@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "395e270ba76515cf475a8d465f9d169d985f0a67a13c5514a967b02b5e6bc634",
+ "source_sha256": "186840ef158e1f0b3f3e8fa4f7ff3ba4fa558e99b2648405a9b760a1c7ccd412",
  "texts": {
   "account_menu": "Akaunti",
   "action_add": "Ongeza ya kwanza",
@@ -99,6 +99,7 @@
   "bd_rule_best": "Ukubwa bora: pikseli {w} × {h}",
   "bd_rule_clean": "Bila maandishi, alama maji, fremu wala msimbo. Iwe wazi, si yenye ukungu.",
   "bd_rule_clean_logo": "Jina la nembo yako linakubalika. Bila maandishi mengine, alama maji wala msimbo. Iwe wazi, si yenye ukungu.",
+  "bd_rule_clean_screen": "Programu kama ilivyo kweli. Hakuna msimbo wa kuchanganua. Wazi, si yenye ukungu.",
   "bd_rule_file": "Ukubwa wa faili: hadi MB {n}",
   "bd_rule_logo_shape": "Umbo: mraba, au upana hadi mara nne ya urefu",
   "bd_rule_max": "Kubwa zaidi: pikseli {w} × {h}",
@@ -486,6 +487,7 @@
   "emp_why_printer": "Printa haina karatasi au imebaki kidogo.",
   "emp_why_reapproval": "Kinahitaji kuidhinishwa tena.",
   "emp_why_unsent": "Rekodi nyingi bado hazijatumwa.",
+  "ex_empty": "Hakuna cha kubonyeza kwenye skrini hii.",
   "ex_fill": "Unaweza kujaza au kuchagua",
   "ex_more": "na {n} zaidi",
   "ex_off": "Haipatikani sasa: {why}",
@@ -1595,7 +1597,6 @@
   "your_handle_business": "Utambulisho wa biashara yako",
   "your_handle_partner": "Utambulisho wako wa mshirika",
   "your_handle_shop": "Utambulisho wa duka lako",
-  "your_handle_user": "Jina lako la mtumiaji",
-  "ex_empty": "Hakuna cha kubonyeza kwenye skrini hii."
+  "your_handle_user": "Jina lako la mtumiaji"
  }
 }

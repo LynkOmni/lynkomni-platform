@@ -33,7 +33,7 @@ import { hintFor } from "./hints.js";
 
 const DP_HUB = DEVELOPERS.hub;
 type Td = (k: string, v?: Record<string, string | number>) => string;
-export interface DpCtx { t: Td; icon: (id: string) => string; today: string; money: (cents: number, currency: string) => string; currency: () => string }
+export interface DpCtx { t: Td; icon: (id: string) => string; today: string; money: (cents: number, currency: string) => string; currency: () => string; redraw?: () => void; lang?: () => string }
 export const DEV_PAGES = ["dev_apps", "dev_keys", "dev_requests", "dev_try", "dev_places", "dev_record", "dev_agents", "dev_rules", "dev_devices", "dev_file", "dev_signin", "dev_notices", "dev_usage", "dev_docs", "hub_show", "hub_find", "hub_mine", "dev_connected"] as const;
 const dpEsc = (s: unknown): string => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const DP_ME = "ana.codes", DP_SHOPS: readonly { id: string; name: string }[] = [{ id: "corner-shop", name: "Corner Shop" }, { id: "blue-hill-cafe", name: "Blue Hill Café" }];   // sample names, never translated

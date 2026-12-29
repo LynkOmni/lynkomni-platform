@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "395e270ba76515cf475a8d465f9d169d985f0a67a13c5514a967b02b5e6bc634",
+ "source_sha256": "186840ef158e1f0b3f3e8fa4f7ff3ba4fa558e99b2648405a9b760a1c7ccd412",
  "texts": {
   "account_menu": "Konto",
   "action_add": "Den ersten Eintrag hinzufügen",
@@ -99,6 +99,7 @@
   "bd_rule_best": "Beste Größe: {w} × {h} Pixel",
   "bd_rule_clean": "Keine Schrift, kein Wasserzeichen, kein Rahmen und kein Code. Scharf, nicht unscharf.",
   "bd_rule_clean_logo": "Der eigene Name Ihres Logos ist in Ordnung. Keine andere Schrift, kein Wasserzeichen und kein Code. Scharf, nicht unscharf.",
+  "bd_rule_clean_screen": "Die App, wie sie wirklich aussieht. Kein Code zum Scannen. Scharf, nicht unscharf.",
   "bd_rule_file": "Dateigröße: bis {n} MB",
   "bd_rule_logo_shape": "Form: quadratisch oder bis zu viermal so breit wie hoch",
   "bd_rule_max": "Größte: {w} × {h} Pixel",
@@ -486,6 +487,7 @@
   "emp_why_printer": "Dem Drucker fehlt Papier oder es wird knapp.",
   "emp_why_reapproval": "Es muss erneut freigegeben werden.",
   "emp_why_unsent": "Viele Einträge müssen noch gesendet werden.",
+  "ex_empty": "Auf diesem Bildschirm gibt es nichts zu drücken.",
   "ex_fill": "Sie können ausfüllen oder auswählen",
   "ex_more": "und {n} weitere",
   "ex_off": "Jetzt nicht verfügbar: {why}",
@@ -1595,7 +1597,6 @@
   "your_handle_business": "Das Handle Ihres Unternehmens",
   "your_handle_partner": "Ihr Partner-Handle",
   "your_handle_shop": "Das Handle Ihres Geschäfts",
-  "your_handle_user": "Ihr Benutzername",
-  "ex_empty": "Auf diesem Bildschirm gibt es nichts zu drücken."
+  "your_handle_user": "Ihr Benutzername"
  }
 }

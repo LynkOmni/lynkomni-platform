@@ -14302,5 +14302,14 @@
  "hb_apps_in": "Businesses in the app",
  "hb_second_look": "Ask for another look",
  "hb_was_closed": "LynkOmni closed this app",
- "hb_q_private": "Only you and the developer see it."
+ "hb_q_private": "Only you and the developer see it.",
+ "hb_f_terms": "Address of the terms page",
+ "hb_f_video": "Address of a short film",
+ "hb_pic_says": "What the picture shows",
+ "hb_screens": "Pictures of the app",
+ "hb_own_lang": "The app's words in another language",
+ "hb_app_langs": "Languages of the app",
+ "hb_which_plan": "Choose a plan",
+ "hb_logo": "Logo of the app",
+ "hb_f_demo": "Address of a demo with sample data"
 }

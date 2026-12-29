@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "395e270ba76515cf475a8d465f9d169d985f0a67a13c5514a967b02b5e6bc634",
+ "source_sha256": "186840ef158e1f0b3f3e8fa4f7ff3ba4fa558e99b2648405a9b760a1c7ccd412",
  "texts": {
   "account_menu": "Teugatupe",
   "action_add": "Faaopoopo le muamua",
@@ -99,6 +99,7 @@
   "bd_rule_best": "Lapoa sili ona lelei: {w} × {h} pixel",
   "bd_rule_clean": "Leai ni tusitusiga, faailoga vai, faavaa po o code. Manino, e le pupula.",
   "bd_rule_clean_logo": "E lelei le igoa o lou logo. Leai ni isi tusitusiga, faailoga vai po o code. Manino, e le pupula.",
+  "bd_rule_clean_screen": "Le polokalame i lona foliga moni. E leai se code e siaki. Manino, ae lē nenefu.",
   "bd_rule_file": "Lapoa o le faila: e oo atu i le {n} MB",
   "bd_rule_logo_shape": "Foliga: faatafafa tutusa, pe oo atu i le faafa le lautele nai lo le maualuga",
   "bd_rule_max": "Sili ona tele: {w} × {h} pixel",
@@ -486,6 +487,7 @@
   "emp_why_printer": "Ua uma pe toe itiiti pepa o le masini lolomi.",
   "emp_why_reapproval": "E manaomia ona toe faamaonia.",
   "emp_why_unsent": "E tele faamaumauga o loo totoe e lafo.",
+  "ex_empty": "E leai se mea e oomi i lenei lau.",
   "ex_fill": "E mafai ona e faatumu pe filifili",
   "ex_more": "ma le {n} isi",
   "ex_off": "E le avanoa nei: {why}",
@@ -1595,7 +1597,6 @@
   "your_handle_business": "Le faailoa o lau pisinisi",
   "your_handle_partner": "Lou faailoa paaga",
   "your_handle_shop": "Le faailoa o lau faleoloa",
-  "your_handle_user": "Lou igoa faʻaaoga",
-  "ex_empty": "E leai se mea e oomi i lenei lau."
+  "your_handle_user": "Lou igoa faʻaaoga"
  }
 }

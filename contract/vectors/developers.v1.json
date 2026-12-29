@@ -14590,6 +14590,258 @@
   ]
  },
  "hub": {
+  "more": [
+   {
+    "more": {
+     "logo": "",
+     "shots": [],
+     "langs": [
+      "fr",
+      "sw"
+     ],
+     "texts": {
+      "fr": {
+       "short": "Les ventes du jour en une image.",
+       "long": "Elle lit les ventes du jour et les dessine, pour que le patron voie tout de suite les heures pleines."
+      }
+     },
+     "plans": [
+      {
+       "name": "Team",
+       "cents": 5000,
+       "period": "year"
+      }
+     ],
+     "terms": "",
+     "video": ""
+    },
+    "expect": []
+   },
+   {
+    "more": {
+     "logo": "",
+     "shots": [],
+     "langs": [
+      "xx"
+     ],
+     "texts": {
+      "fr": {
+       "short": "Court",
+       "long": "Garantie"
+      },
+      "xx": {
+       "short": "Les ventes du jour en une image.",
+       "long": "Elle lit les ventes du jour et les dessine, pour que le patron voie tout de suite les heures pleines."
+      }
+     },
+     "plans": [
+      {
+       "name": "Team",
+       "cents": 5000,
+       "period": "year"
+      }
+     ],
+     "terms": "",
+     "video": ""
+    },
+    "expect": [
+     [
+      "langs",
+      "choose"
+     ],
+     [
+      "texts.fr",
+      "length:short"
+     ],
+     [
+      "texts.fr",
+      "length:long"
+     ],
+     [
+      "texts.xx",
+      "choose"
+     ]
+    ]
+   },
+   {
+    "more": {
+     "logo": "",
+     "shots": [],
+     "langs": [
+      "fr",
+      "sw"
+     ],
+     "texts": {
+      "fr": {
+       "short": "Les ventes du jour en une image.",
+       "long": "Elle lit les ventes du jour et les dessine, pour que le patron voie tout de suite les heures pleines."
+      }
+     },
+     "plans": [
+      {
+       "name": "A",
+       "cents": 1,
+       "period": "month"
+      },
+      {
+       "name": " a ",
+       "cents": 0,
+       "period": "month"
+      },
+      {
+       "name": "",
+       "cents": 5,
+       "period": "month"
+      },
+      {
+       "name": "Best app",
+       "cents": 5,
+       "period": "day"
+      }
+     ],
+     "terms": "",
+     "video": ""
+    },
+    "expect": [
+     [
+      "plans",
+      "too_many"
+     ],
+     [
+      "plans",
+      "price"
+     ],
+     [
+      "plans",
+      "length:plan"
+     ],
+     [
+      "plans",
+      "price"
+     ],
+     [
+      "plans",
+      "never_say:best app"
+     ],
+     [
+      "plans",
+      "taken"
+     ]
+    ]
+   },
+   {
+    "more": {
+     "logo": "",
+     "shots": [
+      {
+       "src": "x",
+       "alt": "Hi"
+      },
+      {
+       "src": "x",
+       "alt": "Hi"
+      },
+      {
+       "src": "x",
+       "alt": "Hi"
+      },
+      {
+       "src": "x",
+       "alt": "Hi"
+      },
+      {
+       "src": "x",
+       "alt": "Hi"
+      },
+      {
+       "src": "x",
+       "alt": "Hi"
+      },
+      {
+       "src": "x",
+       "alt": "Hi"
+      }
+     ],
+     "langs": [
+      "fr",
+      "sw"
+     ],
+     "texts": {
+      "fr": {
+       "short": "Les ventes du jour en une image.",
+       "long": "Elle lit les ventes du jour et les dessine, pour que le patron voie tout de suite les heures pleines."
+      }
+     },
+     "plans": [
+      {
+       "name": "Team",
+       "cents": 5000,
+       "period": "year"
+      }
+     ],
+     "terms": "http://a.example.com",
+     "video": "https://localhost/x",
+     "demo": "ftp://x"
+    },
+    "expect": [
+     [
+      "shots",
+      "too_many"
+     ],
+     [
+      "shots",
+      "length:alt"
+     ],
+     [
+      "terms",
+      "address"
+     ],
+     [
+      "video",
+      "address"
+     ],
+     [
+      "demo",
+      "address"
+     ]
+    ]
+   },
+   {
+    "more": {
+     "logo": "",
+     "shots": [],
+     "langs": [
+      "fr",
+      "sw"
+     ],
+     "texts": {
+      "fr": {
+       "short": "Écrivez à a@b.co maintenant",
+       "long": "Elle lit les ventes du jour et les dessine, pour que le patron voie tout de suite les heures pleines. Guaranteed!"
+      }
+     },
+     "plans": [
+      {
+       "name": "Team",
+       "cents": 5000,
+       "period": "year"
+      }
+     ],
+     "terms": "",
+     "video": ""
+    },
+    "expect": [
+     [
+      "texts.fr",
+      "reach_outside"
+     ],
+     [
+      "texts.fr",
+      "never_say:guaranteed"
+     ]
+    ]
+   }
+  ],
   "pages": [
    {
     "page": {

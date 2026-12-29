@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "395e270ba76515cf475a8d465f9d169d985f0a67a13c5514a967b02b5e6bc634",
+ "source_sha256": "186840ef158e1f0b3f3e8fa4f7ff3ba4fa558e99b2648405a9b760a1c7ccd412",
  "texts": {
   "account_menu": "Compte",
   "action_add": "Ajouter le premier",
@@ -99,6 +99,7 @@
   "bd_rule_best": "Meilleure taille : {w} × {h} pixels",
   "bd_rule_clean": "Pas de texte, de filigrane, de cadre ni de code. Nette, pas floue.",
   "bd_rule_clean_logo": "Le nom de votre logo est accepté. Pas d'autre texte, de filigrane ni de code. Net, pas flou.",
+  "bd_rule_clean_screen": "L'application telle qu'elle est. Aucun code à scanner. Nette, pas floue.",
   "bd_rule_file": "Taille du fichier : jusqu'à {n} Mo",
   "bd_rule_logo_shape": "Forme : carrée, ou jusqu'à quatre fois plus large que haute",
   "bd_rule_max": "Plus grande : {w} × {h} pixels",
@@ -486,6 +487,7 @@
   "emp_why_printer": "L'imprimante n'a plus de papier ou presque plus.",
   "emp_why_reapproval": "Il doit être approuvé à nouveau.",
   "emp_why_unsent": "Beaucoup d'enregistrements restent à envoyer.",
+  "ex_empty": "Il n’y a rien à activer sur cet écran.",
   "ex_fill": "Vous pouvez remplir ou choisir",
   "ex_more": "et {n} de plus",
   "ex_off": "Indisponible pour le moment : {why}",
@@ -1595,7 +1597,6 @@
   "your_handle_business": "L'identifiant de votre entreprise",
   "your_handle_partner": "Votre identifiant de partenaire",
   "your_handle_shop": "L'identifiant de votre boutique",
-  "your_handle_user": "Votre nom d'utilisateur",
-  "ex_empty": "Il n’y a rien à activer sur cet écran."
+  "your_handle_user": "Votre nom d'utilisateur"
  }
 }

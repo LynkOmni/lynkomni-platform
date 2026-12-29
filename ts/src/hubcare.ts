@@ -66,8 +66,13 @@ export class HubCare {
   // ---- how the page does: totals only
   count(what: "list" | "open", app: string): void { const k = `${what}|${app}|${this.day()}`; this.seen.set(k, (this.seen.get(k) ?? 0) + 1); }
   searched(text: string, found: readonly HbShown[]): void { for (const w of new Set((text.toLowerCase().match(/[\p{L}\p{N}_]+/gu) ?? []).filter((x) => [...x].length > 1))) for (const x of found) { const k = `${x.app}|${w}`; this.words.set(k, (this.words.get(k) ?? 0) + 1); } }
-  figures(app: string): { list: number; open: number; words: { word: string; n: number }[]; reasons: { reason: string; n: number }[]; month: number; year: number } {
-    const days = new Set(Array.from({ length: HC.figures_days }, (_, i) => this.day(i))), sum = (w: string): number => [...this.seen].reduce((n, [k, v]) => { const [a, b, c] = k.split("|"); return a === w && b === app && days.has(c!) ? n + v : n; }, 0), by = new Map<string, number>(); for (const x of this.why) if (x.app === app) by.set(x.reason, (by.get(x.reason) ?? 0) + 1);
+  /** How often the page was listed and opened, in up to 30 equal parts of the days chosen, the oldest first. */
+  days(app: string, days: number): { from: string; list: number; open: number }[] {
+    const parts = Math.min(30, days), size = days / parts, at = (w: string, back: number): number => this.seen.get(`${w}|${app}|${this.day(back)}`) ?? 0;
+    return Array.from({ length: parts }, (_, i) => { const last = Math.round((parts - 1 - i) * size), first = Math.round((parts - i) * size) - 1, out = { from: this.day(first), list: 0, open: 0 }; for (let b = last; b <= first; b++) { out.list += at("list", b); out.open += at("open", b); } return out; });
+  }
+  figures(app: string, over: number = HC.figures_days): { list: number; open: number; words: { word: string; n: number }[]; reasons: { reason: string; n: number }[]; month: number; year: number } {
+    const days = new Set(Array.from({ length: over }, (_, i) => this.day(i))), sum = (w: string): number => [...this.seen].reduce((n, [k, v]) => { const [a, b, c] = k.split("|"); return a === w && b === app && days.has(c!) ? n + v : n; }, 0), by = new Map<string, number>(); for (const x of this.why) if (x.app === app) by.set(x.reason, (by.get(x.reason) ?? 0) + 1);
     const pay = (p: string): number => this.H.joined.reduce((n, j) => (j.app === app && j.left === null && j.ends === null && j.price?.period === p ? n + j.price.cents : n), 0);
     return { list: sum("list"), open: sum("open"), words: [...this.words].filter(([k, n]) => k.startsWith(`${app}|`) && n >= HC.words_from).map(([k, n]) => ({ word: k.slice(app.length + 1), n })).sort((a, b) => b.n - a.n || (a.word < b.word ? -1 : 1)).slice(0, 10), reasons: [...by].filter(([, n]) => n >= HC.reasons_from).map(([reason, n]) => ({ reason, n })).sort((a, b) => b.n - a.n), month: pay("month"), year: pay("year") };
   }

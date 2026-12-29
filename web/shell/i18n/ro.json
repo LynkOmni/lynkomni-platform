@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "395e270ba76515cf475a8d465f9d169d985f0a67a13c5514a967b02b5e6bc634",
+ "source_sha256": "186840ef158e1f0b3f3e8fa4f7ff3ba4fa558e99b2648405a9b760a1c7ccd412",
  "texts": {
   "account_menu": "Cont",
   "action_add": "Adăugați primul",
@@ -99,6 +99,7 @@
   "bd_rule_best": "Dimensiunea ideală: {w} × {h} pixeli",
   "bd_rule_clean": "Fără scris, filigran, ramă sau cod. Clară, nu neclară.",
   "bd_rule_clean_logo": "Numele propriu al logoului este în regulă. Fără alt scris, filigran sau cod. Clară, nu neclară.",
+  "bd_rule_clean_screen": "Aplicația așa cum este. Fără cod de scanat. Clară, nu neclară.",
   "bd_rule_file": "Dimensiunea fișierului: până la {n} MB",
   "bd_rule_logo_shape": "Formă: pătrată sau de până la patru ori mai lată decât înaltă",
   "bd_rule_max": "Cea mai mare: {w} × {h} pixeli",
@@ -486,6 +487,7 @@
   "emp_why_printer": "Imprimanta nu mai are hârtie sau are puțină.",
   "emp_why_reapproval": "Trebuie aprobat din nou.",
   "emp_why_unsent": "Multe înregistrări mai trebuie trimise.",
+  "ex_empty": "Nu este nimic de apăsat pe acest ecran.",
   "ex_fill": "Puteți completa sau alegeți",
   "ex_more": "și încă {n}",
   "ex_off": "Indisponibil acum: {why}",
@@ -1595,7 +1597,6 @@
   "your_handle_business": "Identificatorul firmei",
   "your_handle_partner": "Identificatorul partenerului",
   "your_handle_shop": "Identificatorul magazinului",
-  "your_handle_user": "Numele dvs. de utilizator",
-  "ex_empty": "Nu este nimic de apăsat pe acest ecran."
+  "your_handle_user": "Numele dvs. de utilizator"
  }
 }

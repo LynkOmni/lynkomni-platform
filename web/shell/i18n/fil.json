@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "395e270ba76515cf475a8d465f9d169d985f0a67a13c5514a967b02b5e6bc634",
+ "source_sha256": "186840ef158e1f0b3f3e8fa4f7ff3ba4fa558e99b2648405a9b760a1c7ccd412",
  "texts": {
   "account_menu": "Account",
   "action_add": "Idagdag ang una",
@@ -99,6 +99,7 @@
   "bd_rule_best": "Pinakamagandang laki: {w} × {h} pixel",
   "bd_rule_clean": "Walang sulat, watermark, frame o code. Malinaw, hindi malabo.",
   "bd_rule_clean_logo": "Puwede ang sariling pangalan ng logo mo. Walang ibang sulat, watermark o code. Malinaw, hindi malabo.",
+  "bd_rule_clean_screen": "Ang app ayon sa tunay nitong itsura. Walang code na ii-scan. Malinaw, hindi malabo.",
   "bd_rule_file": "Laki ng file: hanggang {n} MB",
   "bd_rule_logo_shape": "Hugis: parisukat, o hanggang apat na beses na mas malapad kaysa taas",
   "bd_rule_max": "Pinakamalaki: {w} × {h} pixel",
@@ -486,6 +487,7 @@
   "emp_why_printer": "Ubos na o paubos na ang papel ng printer.",
   "emp_why_reapproval": "Kailangan itong aprubahan ulit.",
   "emp_why_unsent": "Marami pang record na ipapadala.",
+  "ex_empty": "Walang mapipindot sa screen na ito.",
   "ex_fill": "Maaari mong punan o piliin",
   "ex_more": "at {n} pa",
   "ex_off": "Hindi available ngayon: {why}",
@@ -1595,7 +1597,6 @@
   "your_handle_business": "Ang handle ng negosyo mo",
   "your_handle_partner": "Ang partner handle mo",
   "your_handle_shop": "Ang handle ng tindahan mo",
-  "your_handle_user": "Ang username mo",
-  "ex_empty": "Walang mapipindot sa screen na ito."
+  "your_handle_user": "Ang username mo"
  }
 }

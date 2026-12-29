@@ -1,7 +1,7 @@
 const made = <X>(r: { ok: true } & X | { ok: false; why: string }): X => { assert.ok(r.ok); return r as { ok: true } & X; };
 import { DEVELOPERS } from "../src/developers.generated.js";
 import { LiveFiles, dbLines, dfPlan, dfRead, dfWrite } from "../src/devfile.js";
-import { LiveHub, hbFind, hbPeople, hbProblems, hbRisk, hbStars } from "../src/hublive.js"; import type { HbFound, HbPage } from "../src/hublive.js";
+import { LiveHub, hbFind, hbMoreProblems, hbPeople, hbProblems, hbRisk, hbStars } from "../src/hublive.js"; import type { HbFound, HbPage } from "../src/hublive.js";
 import { LiveRules, duBody, duPath, duProblem, duWait } from "../src/devauto.js";
 import { devDestination } from "../src/devrules.js";
 import { LiveDoor, doorArgsOk, doorHeaders, doorHide, doorPath, doorRpc, doorSigns, doorTools } from "../src/devdoor.js";
@@ -144,6 +144,7 @@ test("in a practice place one automation starts another, and a circle is refused
 });
 test("LynkHub: the page's rules agree with the reference (contract/vectors/developers.v1.json hub)", () => {
   const H = V.hub; for (const c of H.pages) assert.deepEqual(hbProblems(c.page, H.scopes), c.expect, JSON.stringify(c.page).slice(0, 80));
+  for (const c of H.more) assert.deepEqual(hbMoreProblems(c.more, DEVELOPERS.hub.languages), c.expect, JSON.stringify(c.expect));
   for (const [s, r, n] of H.risk) assert.deepEqual([hbRisk(s), hbPeople(s)], [r, n]); for (const [g, want] of H.stars) assert.deepEqual(hbStars(g), want); for (const [a, want] of H.find) assert.deepEqual(hbFind(H.apps as HbFound[], a[0], a[1] ?? "", a[2] ?? "").map((x) => x.name), want, String(a));
 });
 test("LynkHub: nobody joins before the check, a trial ends by itself, and leaving asks for the data to go", () => {

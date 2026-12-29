@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "395e270ba76515cf475a8d465f9d169d985f0a67a13c5514a967b02b5e6bc634",
+ "source_sha256": "186840ef158e1f0b3f3e8fa4f7ff3ba4fa558e99b2648405a9b760a1c7ccd412",
  "texts": {
   "account_menu": "Account",
   "action_add": "Aggiungi il primo",
@@ -99,6 +99,7 @@
   "bd_rule_best": "Dimensione migliore: {w} × {h} pixel",
   "bd_rule_clean": "Niente scritte, filigrane, cornici o codici. Nitida, non sfocata.",
   "bd_rule_clean_logo": "Il nome del suo logo va bene. Nessun'altra scritta, filigrana o codice. Nitido, non sfocato.",
+  "bd_rule_clean_screen": "L'app com'è davvero. Nessun codice da scansionare. Nitida, non sfocata.",
   "bd_rule_file": "Dimensione del file: fino a {n} MB",
   "bd_rule_logo_shape": "Forma: quadrata, o fino a quattro volte più larga che alta",
   "bd_rule_max": "Più grande: {w} × {h} pixel",
@@ -486,6 +487,7 @@
   "emp_why_printer": "La stampante è senza carta o quasi.",
   "emp_why_reapproval": "Deve essere approvato di nuovo.",
   "emp_why_unsent": "Restano da inviare molte registrazioni.",
+  "ex_empty": "In questa schermata non c'è nulla da premere.",
   "ex_fill": "Può compilare o scegliere",
   "ex_more": "e altri {n}",
   "ex_off": "Non disponibile ora: {why}",
@@ -1595,7 +1597,6 @@
   "your_handle_business": "L'handle della sua attività",
   "your_handle_partner": "Il suo handle da partner",
   "your_handle_shop": "L'handle del suo negozio",
-  "your_handle_user": "Il suo nome utente",
-  "ex_empty": "In questa schermata non c'è nulla da premere."
+  "your_handle_user": "Il suo nome utente"
  }
 }

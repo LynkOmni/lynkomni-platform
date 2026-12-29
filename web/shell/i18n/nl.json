@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "395e270ba76515cf475a8d465f9d169d985f0a67a13c5514a967b02b5e6bc634",
+ "source_sha256": "186840ef158e1f0b3f3e8fa4f7ff3ba4fa558e99b2648405a9b760a1c7ccd412",
  "texts": {
   "account_menu": "Account",
   "action_add": "Voeg de eerste toe",
@@ -99,6 +99,7 @@
   "bd_rule_best": "Beste formaat: {w} × {h} pixels",
   "bd_rule_clean": "Geen tekst, watermerk, rand of code. Scherp, niet wazig.",
   "bd_rule_clean_logo": "De eigen naam van uw logo mag. Geen andere tekst, watermerk of code. Scherp, niet wazig.",
+  "bd_rule_clean_screen": "De app zoals die echt is. Geen code om te scannen. Scherp, niet wazig.",
   "bd_rule_file": "Bestandsgrootte: tot {n} MB",
   "bd_rule_logo_shape": "Vorm: vierkant, of tot vier keer zo breed als hoog",
   "bd_rule_max": "Grootste: {w} × {h} pixels",
@@ -486,6 +487,7 @@
   "emp_why_printer": "De printer heeft geen of weinig papier.",
   "emp_why_reapproval": "Het moet opnieuw worden goedgekeurd.",
   "emp_why_unsent": "Er moeten nog veel gegevens worden verstuurd.",
+  "ex_empty": "Er is niets om op te drukken op dit scherm.",
   "ex_fill": "U kunt invullen of kiezen",
   "ex_more": "en nog {n}",
   "ex_off": "Nu niet beschikbaar: {why}",
@@ -1595,7 +1597,6 @@
   "your_handle_business": "De handle van uw bedrijf",
   "your_handle_partner": "Uw partnerhandle",
   "your_handle_shop": "De handle van uw winkel",
-  "your_handle_user": "Uw gebruikersnaam",
-  "ex_empty": "Er is niets om op te drukken op dit scherm."
+  "your_handle_user": "Uw gebruikersnaam"
  }
 }

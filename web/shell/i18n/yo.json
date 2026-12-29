@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "395e270ba76515cf475a8d465f9d169d985f0a67a13c5514a967b02b5e6bc634",
+ "source_sha256": "186840ef158e1f0b3f3e8fa4f7ff3ba4fa558e99b2648405a9b760a1c7ccd412",
  "texts": {
   "account_menu": "Àkáǹtì",
   "action_add": "Ṣàfikún àkọ́kọ́",
@@ -99,6 +99,7 @@
   "bd_rule_best": "Ìwọ̀n tó dára jù: píksẹ́lì {w} × {h}",
   "bd_rule_clean": "Kò sí ìkọ̀wé, àmì omi, férémù tàbí kóòdù. Kó mọ́ kedere, kó má ṣe bàìbàì.",
   "bd_rule_clean_logo": "Orúkọ àmì yín fúnra rẹ̀ dára. Kò sí ìkọ̀wé mìíràn, àmì omi tàbí kóòdù. Kó mọ́ kedere, kó má ṣe bàìbàì.",
+  "bd_rule_clean_screen": "Áàpù náà bí ó ṣe rí gan-an. Kò sí kóòdù láti yẹ̀ wò. Ó mọ́ kedere, kò ṣú.",
   "bd_rule_file": "Ìwọ̀n fáìlì: títí dé MB {n}",
   "bd_rule_logo_shape": "Ìrísí: onígun mẹ́rin dọ́gba, tàbí fífẹ̀ títí dé ìlọ́po mẹ́rin gíga",
   "bd_rule_max": "Èyí tó tóbi jù: píksẹ́lì {w} × {h}",
@@ -486,6 +487,7 @@
   "emp_why_printer": "Ẹ̀rọ ìtẹ̀wé kò ní bébà tàbí ó kù díẹ̀.",
   "emp_why_reapproval": "Ó nílò ìfọwọ́sí lẹ́ẹ̀kan sí i.",
   "emp_why_unsent": "Ọ̀pọ̀ àkọsílẹ̀ ṣì wà láti fi ránṣẹ́.",
+  "ex_empty": "Kò sí ohun tí ẹ máa tẹ̀ lórí ojú ìwòye yìí.",
   "ex_fill": "Ẹ lè kún tàbí yan",
   "ex_more": "àti {n} míràn",
   "ex_off": "Kò sí báyìí: {why}",
@@ -1595,7 +1597,6 @@
   "your_handle_business": "Orúkọ ìdánimọ̀ iṣẹ́ yín",
   "your_handle_partner": "Orúkọ ìdánimọ̀ alábàáṣiṣẹ́pọ̀ yín",
   "your_handle_shop": "Orúkọ ìdánimọ̀ ṣọ́ọ̀bù yín",
-  "your_handle_user": "Orúkọ olùmúlò yín",
-  "ex_empty": "Kò sí ohun tí ẹ máa tẹ̀ lórí ojú ìwòye yìí."
+  "your_handle_user": "Orúkọ olùmúlò yín"
  }
 }

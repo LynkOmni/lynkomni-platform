@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "395e270ba76515cf475a8d465f9d169d985f0a67a13c5514a967b02b5e6bc634",
+ "source_sha256": "186840ef158e1f0b3f3e8fa4f7ff3ba4fa558e99b2648405a9b760a1c7ccd412",
  "texts": {
   "account_menu": "Asusu",
   "action_add": "Ƙara na farko",
@@ -99,6 +99,7 @@
   "bd_rule_best": "Girma mafi kyau: pikisal {w} × {h}",
   "bd_rule_clean": "Babu rubutu, alamar ruwa, firam ko lamba. Ya fito sarai, bai dushe ba.",
   "bd_rule_clean_logo": "Sunan tambarinka ya yi. Babu wani rubutu, alamar ruwa ko lamba. Ya fito sarai, bai dushe ba.",
+  "bd_rule_clean_screen": "Manhajar kamar yadda take da gaske. Babu lambar da za a duba. Mai haske, ba duhu ba.",
   "bd_rule_file": "Girman fayil: har zuwa MB {n}",
   "bd_rule_logo_shape": "Siffa: murabba'i, ko faɗi har sau huɗu na tsayi",
   "bd_rule_max": "Mafi girma: pikisal {w} × {h}",
@@ -486,6 +487,7 @@
   "emp_why_printer": "Firintar ba ta da takarda ko ta yi kaɗan.",
   "emp_why_reapproval": "Tana buƙatar sake amincewa.",
   "emp_why_unsent": "Bayanai da yawa ba a aika su ba tukuna.",
+  "ex_empty": "Babu abin dannawa a wannan allon.",
   "ex_fill": "Za ka iya cikawa ko zaɓa",
   "ex_more": "da ƙarin {n}",
   "ex_off": "Babu shi yanzu: {why}",
@@ -1595,7 +1597,6 @@
   "your_handle_business": "Sunan kasuwancinka",
   "your_handle_partner": "Sunanka na abokin hulɗa",
   "your_handle_shop": "Sunan shagonka",
-  "your_handle_user": "Sunan mai amfani naka",
-  "ex_empty": "Babu abin dannawa a wannan allon."
+  "your_handle_user": "Sunan mai amfani naka"
  }
 }

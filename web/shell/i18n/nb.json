@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "395e270ba76515cf475a8d465f9d169d985f0a67a13c5514a967b02b5e6bc634",
+ "source_sha256": "186840ef158e1f0b3f3e8fa4f7ff3ba4fa558e99b2648405a9b760a1c7ccd412",
  "texts": {
   "account_menu": "Konto",
   "action_add": "Legg til den første",
@@ -99,6 +99,7 @@
   "bd_rule_best": "Beste størrelse: {w} × {h} piksler",
   "bd_rule_clean": "Ingen tekst, vannmerke, ramme eller kode. Skarpt, ikke uskarpt.",
   "bd_rule_clean_logo": "Logoens eget navn går fint. Ingen annen tekst, vannmerke eller kode. Skarpt, ikke uskarpt.",
+  "bd_rule_clean_screen": "Appen slik den virkelig ser ut. Ingen kode å skanne. Skarpt, ikke uskarpt.",
   "bd_rule_file": "Filstørrelse: opptil {n} MB",
   "bd_rule_logo_shape": "Form: kvadratisk, eller opptil fire ganger bredere enn høy",
   "bd_rule_max": "Største: {w} × {h} piksler",
@@ -486,6 +487,7 @@
   "emp_why_printer": "Skriveren er tom for papir eller har lite igjen.",
   "emp_why_reapproval": "Den må godkjennes igjen.",
   "emp_why_unsent": "Mange poster gjenstår å sende.",
+  "ex_empty": "Det er ingenting å trykke på her.",
   "ex_fill": "Du kan fylle ut eller velge",
   "ex_more": "og {n} til",
   "ex_off": "Ikke tilgjengelig nå: {why}",
@@ -1595,7 +1597,6 @@
   "your_handle_business": "Bedriftens identifikator",
   "your_handle_partner": "Partnerens identifikator",
   "your_handle_shop": "Butikkens identifikator",
-  "your_handle_user": "Brukernavnet ditt",
-  "ex_empty": "Det er ingenting å trykke på her."
+  "your_handle_user": "Brukernavnet ditt"
  }
 }

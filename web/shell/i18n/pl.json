@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "395e270ba76515cf475a8d465f9d169d985f0a67a13c5514a967b02b5e6bc634",
+ "source_sha256": "186840ef158e1f0b3f3e8fa4f7ff3ba4fa558e99b2648405a9b760a1c7ccd412",
  "texts": {
   "account_menu": "Konto",
   "action_add": "Dodaj pierwszy",
@@ -99,6 +99,7 @@
   "bd_rule_best": "Najlepszy rozmiar: {w} × {h} pikseli",
   "bd_rule_clean": "Bez napisów, znaku wodnego, ramki i kodu. Ostre, nie rozmazane.",
   "bd_rule_clean_logo": "Własna nazwa logo jest w porządku. Bez innych napisów, znaku wodnego i kodu. Ostre, nie rozmazane.",
+  "bd_rule_clean_screen": "Aplikacja taka, jaka jest naprawdę. Bez kodu do skanowania. Ostro, nie rozmazane.",
   "bd_rule_file": "Rozmiar pliku: do {n} MB",
   "bd_rule_logo_shape": "Kształt: kwadrat albo do czterech razy szerszy niż wyższy",
   "bd_rule_max": "Największy: {w} × {h} pikseli",
@@ -486,6 +487,7 @@
   "emp_why_printer": "W drukarce brakuje papieru lub jest go mało.",
   "emp_why_reapproval": "Wymaga ponownego zatwierdzenia.",
   "emp_why_unsent": "Wiele wpisów czeka na wysłanie.",
+  "ex_empty": "Na tym ekranie nie ma nic do naciśnięcia.",
   "ex_fill": "Możesz wypełnić lub wybrać",
   "ex_more": "i jeszcze {n}",
   "ex_off": "Teraz niedostępne: {why}",
@@ -1595,7 +1597,6 @@
   "your_handle_business": "Nazwa Twojej firmy",
   "your_handle_partner": "Twoja nazwa partnera",
   "your_handle_shop": "Nazwa Twojego sklepu",
-  "your_handle_user": "Twoja nazwa użytkownika",
-  "ex_empty": "Na tym ekranie nie ma nic do naciśnięcia."
+  "your_handle_user": "Twoja nazwa użytkownika"
  }
 }

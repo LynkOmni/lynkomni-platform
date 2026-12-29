@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "395e270ba76515cf475a8d465f9d169d985f0a67a13c5514a967b02b5e6bc634",
+ "source_sha256": "186840ef158e1f0b3f3e8fa4f7ff3ba4fa558e99b2648405a9b760a1c7ccd412",
  "texts": {
   "account_menu": "账户",
   "action_add": "添加第一个",
@@ -99,6 +99,7 @@
   "bd_rule_best": "最佳尺寸：{w} × {h} 像素",
   "bd_rule_clean": "不要文字、水印、边框或条码。要清晰，不要模糊。",
   "bd_rule_clean_logo": "标志本身的名称可以保留。不要其他文字、水印或条码。要清晰，不要模糊。",
+  "bd_rule_clean_screen": "应用的真实界面。不含可扫描的码。清晰，不模糊。",
   "bd_rule_file": "文件大小：最多 {n} MB",
   "bd_rule_logo_shape": "形状：正方形，或宽最多是高的四倍",
   "bd_rule_max": "最大：{w} × {h} 像素",
@@ -486,6 +487,7 @@
   "emp_why_printer": "打印机缺纸或纸张不足。",
   "emp_why_reapproval": "需要重新批准。",
   "emp_why_unsent": "还有许多记录待发送。",
+  "ex_empty": "此屏幕上没有可按的内容。",
   "ex_fill": "您可以填写或选择",
   "ex_more": "以及另外 {n} 项",
   "ex_off": "现在不可用：{why}",
@@ -1595,7 +1597,6 @@
   "your_handle_business": "你的企业账号名",
   "your_handle_partner": "你的合作伙伴账号名",
   "your_handle_shop": "你的店铺账号名",
-  "your_handle_user": "你的用户名",
-  "ex_empty": "此屏幕上没有可按的内容。"
+  "your_handle_user": "你的用户名"
  }
 }

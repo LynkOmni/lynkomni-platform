@@ -81,6 +81,11 @@ class HubCare:
         s.db.execute("delete from hb_helped where app=? and writer=?", (app, business)); s.db.commit()
 
     # ---- the developer
+    def picture(s, app, by, kind, data, ask=False):
+        """The app's logo or a picture of one of its screens: every picture rule, then the scan, before anyone sees it. Its number goes into the page."""
+        s.h.dev._need(app, by, "team")
+        if kind not in ("logo", "app_screen"): raise ValueError("the logo, or a picture of a screen")
+        return s.h.p.images.add(app, kind, data, for_id=app, ask_for_check=ask)
     def answer(s, ask, by, words, now=None):
         r = s.db.execute("select app,business from hb_asks where ask=?", (ask,)).fetchone()
         if not r: raise KeyError("no such question")
@@ -105,8 +110,10 @@ class HubCare:
             s.db.execute("insert into hb_listed values(?,?,1) on conflict(app,day) do update set n=n+1", (p["app"], d))
             for w in found: s.db.execute("insert into hb_words values(?,?,?,1) on conflict(app,word,day) do update set n=n+1", (p["app"], w[:40], d))
         s.db.commit()
-    def figures(s, app, by, now=None):
-        s.h.dev._need(app, by, "read"); since = _day(s.h.dev.now(now) - (C["figures_days"] - 1) * DAY); n = lambda t: s.db.execute(f"select coalesce(sum(n),0) from {t} where app=? and day>=?", (app, since)).fetchone()[0]
-        return {"list": n("hb_listed"), "open": n("hb_seen"), "words": [{"word": w, "n": k} for w, k in s.db.execute("select word,sum(n) k from hb_words where app=? and day>=? group by word having k>=? order by k desc, word limit 10", (app, since, C["words_from"]))],
+    def figures(s, app, by, now=None, days=None):
+        """Totals over the days asked for; each day by itself too, so the developer sees what a change did. Words cover 30 days at most."""
+        if days not in (None, *C["periods"]): raise ValueError("choose one of the listed times")
+        s.h.dev._need(app, by, "read"); since = _day(s.h.dev.now(now) - ((days or C["figures_days"]) - 1) * DAY); n = lambda t: s.db.execute(f"select coalesce(sum(n),0) from {t} where app=? and day>=?", (app, since)).fetchone()[0]
+        return {"days": {t: dict(s.db.execute(f"select day,n from {q} where app=? and day>=? order by day", (app, since)).fetchall()) for t, q in (("list", "hb_listed"), ("open", "hb_seen"))}, "list": n("hb_listed"), "open": n("hb_seen"), "words": [{"word": w, "n": k} for w, k in s.db.execute("select word,sum(n) k from hb_words where app=? and day>=? group by word having k>=? order by k desc, word limit 10", (app, since, C["words_from"]))],
                 "reasons": [{"reason": r, "n": k} for r, k in s.db.execute("select reason,count(*) k from hb_because where app=? group by reason having k>=? order by k desc, reason", (app, C["reasons_from"]))]}
     def tidy(s, t): s.db.execute("delete from hb_words where day<?", (_day(t - (C["figures_days"] - 1) * DAY),)); s.db.execute("delete from hb_asks where at<?", (t - C["questions"]["keep_days"] * DAY,)); s.db.commit()

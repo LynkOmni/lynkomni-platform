@@ -52,7 +52,7 @@ class Hub:
     # ---- the app's page and its check
     def write(s, app, by, page, now=None):
         """The page as a draft. What everyone sees does not change until the draft goes through its check."""
-        a = s.dev._need(app, by, "team"); page = {k: page.get(k) for k in ("name", "short", "long", "notes", "kind", "group", "seen_by", "privacy", "help", "permissions", "price", "leave_hook")}
+        a = s.dev._need(app, by, "team"); page = {k: page.get(k) for k in ("name", "short", "long", "notes", "kind", "group", "seen_by", "privacy", "help", "permissions", "price", "leave_hook")} | ({"more": U.more_of(page["more"])} if page.get("more") else {})
         if a["own"]: raise ValueError("a business's own app needs no page: it is already joined")
         if s.db.execute("select 1 from hb_apps where app=?", (app,)).fetchone(): s._set(app, draft=json.dumps(page, ensure_ascii=False))
         else: s.db.execute("insert into hb_apps values(?,?,?,?,?,?,?,?,?)", (app, "draft", None, json.dumps(page, ensure_ascii=False), None, None, 0, by, None)); s.db.commit()
@@ -73,13 +73,17 @@ class Hub:
     def problems(s, app, by, now=None):
         """Everything that stands in the way, at once: the page itself and how the app did in practice."""
         a = s.dev._need(app, by, "read"); r, t = s._row(app), _now(now); page = r["draft"] or r["live"]; since = t - H["automatic"]["test_days"] * DAY
-        bad = U.listing_problems(page, a["scopes"]); same = s.db.execute("select l.live from hb_apps l where l.app!=? and l.live is not null", (app,)).fetchall()
+        bad = U.listing_problems(page, a["scopes"]) + (U.more_problems(page["more"]) + s._pictures(app, page["more"]) if page.get("more") else []); same = s.db.execute("select l.live from hb_apps l where l.app!=? and l.live is not null", (app,)).fetchall()
         if any(json.loads(x[0])["name"].strip().casefold() == str(page.get("name") or "").strip().casefold() for x in same): bad.append(["name", "taken"])
         if not s._leave_hook(app, page): bad.append(["leave_hook", "address"])
         good, wrong = s.db.execute("select coalesce(sum(status<400),0), coalesce(sum(status>=400),0) from dv_log where app=? and env='test' and at>?", (app, since)).fetchone()
         used = {x for (x,) in s.db.execute("select distinct scope from dv_log where app=? and status<400 and at>?", (app, since)).fetchall()} | {D.full(D.EVENTS[e]["api"], D.EVENTS[e]["scope"]) for (e,) in s.db.execute("select distinct n.type from dv_sends n join dv_hooks h on h.hook=n.hook where h.app=? and n.state='confirmed'", (app,)).fetchall()}
         x = s.db.execute("select answered from hb_tests where app=?", (app,)).fetchone()
         return bad + U.automatic({"good": good, "bad": wrong, "asked": a["scopes"], "used": used, "leave_answered": bool(x and x[0])})
+    def _pictures(s, app, m):
+        """Each picture is one this app sent in and the scan let through (services/images.py), named by its number."""
+        ok = {kind: {i["id"] if isinstance(i, dict) else i for i in s.p.images.shown(app, kind, app)} for kind in ("logo", "app_screen")}
+        return ([["logo", "choose"]] if m["logo"] and m["logo"] not in ok["logo"] else []) + ([["shots", "choose"]] if any(x["src"] not in ok["app_screen"] for x in m["shots"]) else [])
     def _known(s, person): return s.db.execute("select 1 from acct_idchecks where person=? and state='confirmed'", (person,)).fetchone() is not None
     def send(s, app, by, now=None):
         """Asks for the check. The owner is a known person or company (the licensed partner's identity check), and nothing is left to mend."""
@@ -129,10 +133,10 @@ class Hub:
         r = s._row(app); a = s.dev._app(app); return bool(r["live"]) and set(a["scopes"]) == set(r["live"]["permissions"]) and U.looked_at(r["live"], s.dev.rules.of(app, "on")) == r["mark"]
 
     # ---- finding
-    def _page(s, app, now=None):
+    def _page(s, app, now=None, lang=None):
         r, t = s._row(app), _now(now); x = r["live"]; sc = sorted(x["permissions"]); given = [n for (n,) in s.db.execute("select stars from hb_reviews where app=? and hidden is null", (app,)).fetchall()]
         return {"app": app, **{k: x[k] for k in ("name", "short", "long", "kind", "group", "privacy", "help", "price")}, "about": " ".join(sc).replace(":", " ").replace(".", " "), "permissions": [{"scope": p, **x["permissions"][p], "changes": D.is_write(p), "about_people": U.personal(p)} for p in sc],
-                "risk": U.risk(sc), "looked_at": r["looked_at"], "look_covers": H["people"]["questions"], "version": r["version"], "stars": U.stars(given), "quality": not s.missing(app, t),
+                **({k: v for k, v in x["more"].items() if k != "texts"} | {"written_in": sorted(x["more"]["texts"])} | (x["more"]["texts"].get(lang) or {}) if x.get("more") else {}), "risk": U.risk(sc), "looked_at": r["looked_at"], "look_covers": H["people"]["questions"], "version": r["version"], "stars": U.stars(given), "quality": not s.missing(app, t),
                 "automations": [{"rule": z["rule"], "name": z["name"], "when": z["when"], "do": z["do"], "how": z["how"]} for z in s.dev.rules.of(app, "on") if (s.dev.rules._key(z["key_id"]) or (0, ""))[1] == "live"],
                 "notes": [{"version": v, "notes": n, "at": at} for v, n, at in s.db.execute("select version,notes,at from hb_versions where app=? order by version desc", (app,)).fetchall()]}
     def find(s, words="", group=None, kind=None, business=None, now=None):
@@ -140,10 +144,10 @@ class Hub:
         mine = {x for (x,) in s.db.execute("select app from hb_invited where business=?", (business,)).fetchall()} if business else set()
         apps = [app for app, live in s.db.execute("select app,live from hb_apps where state='listed' and live is not null").fetchall() if json.loads(live)["seen_by"] == "everyone" or app in mine]
         return U.find([s._page(a, now) for a in apps], words, group, kind)
-    def page(s, app, business=None, now=None):
+    def page(s, app, business=None, now=None, lang=None):
         r, t = s._row(app), _now(now)
         if r["state"] not in ("listed", "paused") or not r["live"] or (r["live"]["seen_by"] == "invited" and not s._invited(app, business)): raise KeyError("there is no such app")
-        s.db.execute("insert into hb_seen values(?,?,1) on conflict(app,day) do update set n=n+1", (app, time.strftime("%Y-%m-%d", time.gmtime(t)))); s.db.commit(); return s._page(app, t)
+        s.db.execute("insert into hb_seen values(?,?,1) on conflict(app,day) do update set n=n+1", (app, time.strftime("%Y-%m-%d", time.gmtime(t)))); s.db.commit(); return s._page(app, t, lang)
     def _invited(s, app, business): return s.db.execute("select 1 from hb_invited where app=? and business=?", (app, business)).fetchone() is not None
     def invite(s, app, by, business): s.dev._need(app, by, "team"); s.db.execute("insert or ignore into hb_invited values(?,?)", (app, business)); s.db.commit()
 
@@ -176,6 +180,8 @@ class Hub:
         old = s.db.execute("select trial_ends,left from hb_joined where app=? and business=?", (app, business)).fetchone()
         if trial and old: raise ValueError("this business has tried or joined it before")
         o = s.db.execute("select price from hb_offers where app=? and business=? and state='accepted' and ends>?", (app, business, t)).fetchone(); agreed = json.loads(o[0]) if o else page["price"]
+        plans = [] if o else [{"cents": q["cents"], "period": q["period"]} for q in (page.get("more") or {}).get("plans", [])]
+        if not trial and price in plans: agreed = price                          # one of the further plans, chosen as it is shown
         if not trial and agreed and price != agreed: raise ValueError("the price has to be agreed as it is shown")
         s.db.execute("insert or replace into hb_joined values(?,?,?,?,?,0,null,?)", (app, business, by, t, t + H["trial"]["days"] * DAY if trial else None, json.dumps(agreed) if agreed and not trial else None)); s.db.commit()
         if old: s.dev.take_back(business, app, None, now)                         # joined again: only what is said yes to now

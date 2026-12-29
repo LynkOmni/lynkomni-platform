@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "395e270ba76515cf475a8d465f9d169d985f0a67a13c5514a967b02b5e6bc634",
+ "source_sha256": "186840ef158e1f0b3f3e8fa4f7ff3ba4fa558e99b2648405a9b760a1c7ccd412",
  "texts": {
   "account_menu": "Konti",
   "action_add": "Ongeraho icya mbere",
@@ -99,6 +99,7 @@
   "bd_rule_best": "Ingano nziza: pigiseli {w} × {h}",
   "bd_rule_clean": "Nta nyandiko, ikimenyetso cy'amazi, ikadiri cyangwa kode. Igaragara neza, idahuzagurika.",
   "bd_rule_clean_logo": "Izina ry'ikirango cyawe ryemewe. Nta yindi nyandiko, ikimenyetso cy'amazi cyangwa kode. Kigaragara neza, kidahuzagurika.",
+  "bd_rule_clean_screen": "Porogaramu uko iri koko. Nta kode yo gusikana. Bigaragara neza, bitijimye.",
   "bd_rule_file": "Ingano ya dosiye: kugeza kuri MB {n}",
   "bd_rule_logo_shape": "Ishusho: kare, cyangwa ubugari bukubye uburebure kugeza kane",
   "bd_rule_max": "Nini cyane: pigiseli {w} × {h}",
@@ -486,6 +487,7 @@
   "emp_why_printer": "Printa nta mpapuro ifite cyangwa ni nke.",
   "emp_why_reapproval": "Gikeneye kwemezwa bundi bushya.",
   "emp_why_unsent": "Inyandiko nyinshi ntiziroherezwa.",
+  "ex_empty": "Nta cyo gukanda kuri iyi ecran.",
   "ex_fill": "Ushobora kuzuza cyangwa guhitamo",
   "ex_more": "n’ibindi {n}",
   "ex_off": "Ntibiboneka ubu: {why}",
@@ -1595,7 +1597,6 @@
   "your_handle_business": "Irangamuntu y'ubucuruzi bwawe",
   "your_handle_partner": "Irangamuntu yawe y'umufatanyabikorwa",
   "your_handle_shop": "Irangamuntu y'iduka ryawe",
-  "your_handle_user": "Izina ukoresha",
-  "ex_empty": "Nta cyo gukanda kuri iyi ecran."
+  "your_handle_user": "Izina ukoresha"
  }
 }

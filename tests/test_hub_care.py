@@ -41,7 +41,8 @@ class Care(unittest.TestCase):
     def test_figures_are_totals_and_forgotten(self):
         self.list_(); p = self.h.find(); go = lambda n, w, t: [self.c.listed(p, w, now=t) for _ in range(n)]; go(4, "busy hours", T); f = lambda t: self.c.figures(self.app, "dev", now=t); self.assertEqual((f(T)["list"], f(T)["words"]), (4, [])); go(1, "Busy", T + DAY); self.assertEqual(f(T + DAY)["words"], [{"word": "busy", "n": 5}])
         for i in range(5): self.c.because(self.app, "price"); i < 4 and self.c.because(self.app, "other")
-        self.assertEqual(f(T)["reasons"], [{"reason": "price", "n": 5}]); self.assertEqual(f(T + 30 * DAY)["list"], 1, "30 days hold today and the 29 before"); self.c.tidy(T + 31 * DAY); self.assertEqual(self.h.db.execute("select count(*) from hb_words").fetchone()[0], 0)
+        self.assertEqual(f(T)["reasons"], [{"reason": "price", "n": 5}]); self.assertEqual(f(T + 30 * DAY)["list"], 1, "30 days hold today and the 29 before"); self.assertEqual(sorted(self.c.figures(self.app, "dev", now=T + 30 * DAY, days=90)["days"]["list"].values()), [1, 4]); self.c.tidy(T + 31 * DAY); self.assertEqual(self.h.db.execute("select count(*) from hb_words").fetchone()[0], 0)
+        with self.assertRaises(ValueError): self.c.figures(self.app, "dev", days=8)
         with self.assertRaises(ValueError): self.c.because(self.app, "their name")
         with self.assertRaises(PermissionError): self.c.figures(self.app, "eve")
 
@@ -51,6 +52,19 @@ class Care(unittest.TestCase):
         self.c.rest(self.app, "dev", False, now=T); self.h.join("cafe", self.app, "owner-cafe", [SALES], now=T + 1); self.assertEqual([x["business"] for x in self.c.inside(self.app, "dev")], ["shop", "cafe"]); self.h.close(self.app, "staff1", "misleads", "Its words.", now=T)
         with self.assertRaises(PermissionError): self.c.rest(self.app, "dev", False, now=T)
         self.h.invite(self.app, "dev", "bar"); self.c.uninvite(self.app, "dev", "bar"); self.assertFalse(self.h._invited(self.app, "bar"))
+
+    def test_a_page_with_pictures_languages_and_plans(self):
+        from services.images import PictureRefused
+        from tools import picture_samples as S
+        shot = S.png_bytes(S.with_text(S.scene(800, 500), "SALES BY HOUR", (100, 200), 40)); one = self.c.picture(self.app, "dev", "app_screen", shot); self.assertEqual(one["state"], "confirmed", "the writing of a screen belongs to it")
+        with self.assertRaises(PictureRefused): self.c.picture(self.app, "dev", "app_screen", S.png_bytes(S.scene(200, 200)))
+        with self.assertRaises(PermissionError): self.c.picture(self.app, "eve", "app_screen", shot)
+        self.assertEqual([e for e in self.p.c.store.since(self.app, 0) if e["type"].startswith("Picture")] if hasattr(self.p.c.store, "since") else [], [])
+        fr = {"short": "Les ventes du jour en une image.", "long": "Elle lit les ventes du jour et les dessine, pour que le patron voie tout de suite les heures pleines."}; more = {"logo": "", "shots": [{"src": one["picture_id"], "alt": "Sales by the hour"}], "langs": ["en", "fr"], "texts": {"fr": fr}, "plans": [{"name": "Team", "cents": 5000, "period": "year"}], "terms": "", "video": "", "tracker": "x"}
+        self.assertEqual(self.h.write(self.app, "dev", {**self.page, "more": {**more, "shots": [{"src": "someone-else", "alt": "Not mine"}]}}, T), [["shots", "choose"]]); self.assertEqual(self.h.write(self.app, "dev", {**self.page, "more": more}, T), []); self.list_()
+        self.assertEqual((self.h.page(self.app, lang="fr")["short"], self.h.page(self.app, lang="de")["short"]), (fr["short"], self.page["short"])); self.assertEqual(self.h.page(self.app)["written_in"], ["fr"]); self.assertNotIn("tracker", self.h.page(self.app))
+        self.assertEqual(self.h.join("shop", self.app, "owner-shop", [SALES], price={"cents": 5000, "period": "year"}, now=T)["price"], {"cents": 5000, "period": "year"}); self.assertIsNone(self.h.join("cafe", self.app, "owner-cafe", [SALES], now=T)["price"], "the first price is free")
+        self.h.write(self.app, "dev", {**self.page, "more": {**more, "plans": [{"name": "Team", "cents": 9000, "period": "year"}]}}, T); self.assertIsInstance(self.h.send(self.app, "dev", T), int); self.assertTrue(self.h._row(self.app)["draft"], "a new price is looked at again")
 
 
 if __name__ == "__main__": unittest.main()

@@ -8,7 +8,11 @@ import type { DevApp, DevHook, LiveDev } from "./devlive.js";
 const HB = DEVELOPERS.hub, HB_DAY = 86400;
 export interface HbAsk { why: string; needed: boolean }
 export interface HbPrice { cents: number; period: string }
-export interface HbPage { name: string; short: string; long: string; notes: string; kind: string; group: string; seen_by: string; privacy: string; help: string; permissions: Record<string, HbAsk>; price: HbPrice | null; leave_hook: string }
+export interface HbPage { name: string; short: string; long: string; notes: string; kind: string; group: string; seen_by: string; privacy: string; help: string; permissions: Record<string, HbAsk>; price: HbPrice | null; leave_hook: string; more?: HbMore }
+export interface HbPlan extends HbPrice { name: string }
+/** What a page may hold besides: pictures, the languages the app speaks, its words in other languages, more plans, two more addresses. */
+export interface HbMore { logo: string; shots: { src: string; alt: string }[]; langs: string[]; texts: Record<string, { short: string; long: string }>; plans: HbPlan[]; terms: string; video: string; demo?: string }
+export const hbMore = (): HbMore => ({ logo: "", shots: [], langs: [], texts: {}, plans: [], terms: "", video: "" });
 export type HbState = "draft" | "sent" | "checking" | "returned" | "listed" | "paused" | "removed";
 export interface HbRow { app: string; state: HbState; live: HbPage | null; draft: HbPage | null; mark: string; looked: number; version: number; sent: number | null; yes: number; note: string; test: { id: string; answered: boolean } | null; invited: string[]; rest?: boolean; appeal?: string; news: { n: number; notes: string; at: number }[] }
 export interface HbJoined { app: string; business: string; at: number; ends: number | null; left: number | null; price: HbPrice | null }
@@ -32,6 +36,16 @@ export function hbProblems(x: Partial<HbPage>, scopes: readonly string[]): [stri
   const asks = x.permissions ?? {}; for (const s of [...new Set([...scopes, ...Object.keys(asks)])].sort()) { const a = asks[s]; if (!scopes.includes(s)) bad.push([`permissions.${s}`, "not_asked"]); else if (!a || !hbLen(a.why, "why") || typeof a.needed !== "boolean") bad.push([`permissions.${s}`, "why"]); }
   if (Object.keys(asks).length && !Object.values(asks).some((a) => a.needed === true)) bad.push(["permissions", "none_needed"]); if (x.price && !hbPriceOk(x.price)) bad.push(["price", "price"]); return bad;
 }
+/** Every problem of what a page holds besides; the languages are the interface languages of LynkOmni. */
+export function hbMoreProblems(m: HbMore, langs: readonly string[]): [string, string][] {
+  const M = HB.more, bad: [string, string][] = [], n = (s: string): number => [...s.trim()].length, words = (at: string, v: string): void => { for (const w of HB.never) if (hbHas(v, w)) bad.push([at, `never_say:${w}`]); if (HB_REACH.test(v)) bad.push([at, "reach_outside"]); };
+  if (m.langs.some((l) => !langs.includes(l)) || m.langs.length > M.languages) bad.push(["langs", "choose"]);
+  for (const [l, x] of Object.entries(m.texts).sort(([a], [b]) => (a < b ? -1 : 1))) { if (!langs.includes(l)) bad.push([`texts.${l}`, "choose"]); for (const k of ["short", "long"] as const) { if (!hbLen(x[k], k)) bad.push([`texts.${l}`, `length:${k}`]); words(`texts.${l}`, x[k]); } }
+  if (m.plans.length > M.plans) bad.push(["plans", "too_many"]); m.plans.forEach((p) => { if (n(p.name) < M.plan_name[0]! || n(p.name) > M.plan_name[1]!) bad.push(["plans", "length:plan"]); else if (!hbPriceOk({ cents: p.cents, period: p.period })) bad.push(["plans", "price"]); words("plans", p.name); }); if (new Set(m.plans.map((p) => p.name.trim().toLowerCase())).size < m.plans.length) bad.push(["plans", "taken"]);
+  if (m.shots.length > M.pictures) bad.push(["shots", "too_many"]); if (m.shots.some((x) => n(x.alt) < M.alt[0]! || n(x.alt) > M.alt[1]!)) bad.push(["shots", "length:alt"]); for (const k of ["terms", "video", "demo"] as const) if (m[k] && devEndpointProblem(m[k]!)) bad.push([k, "address"]); return bad;
+}
+/** The short and the long text in the reader's language when the developer wrote it, else the first ones. */
+export const hbWords = (p: HbPage, lang: string): { short: string; long: string } => p.more?.texts[lang] ?? { short: p.short, long: p.long };
 export const hbPersonal = (s: string): boolean => (HB.personal_apis as readonly string[]).includes(s.split(":")[0]!);
 export const hbRisk = (scopes: readonly string[]): HbRisk => (scopes.some(devWrites) ? "high" : scopes.some(hbPersonal) ? "middle" : "low");
 export const hbPeople = (scopes: readonly string[]): number => (hbRisk(scopes) === "low" ? HB.people.reads : HB.people.changes_or_personal);
@@ -52,7 +66,7 @@ export class LiveHub {
   inside(app: string, business: string): HbJoined | undefined { return this.joined.find((j) => j.app === app && j.business === business && j.left === null); }
   private mine(app: string, who: string): DevApp | null { const a = this.X.app(app); return a && devMay(this.X.role(a, who) ?? "", "team") ? a : null; }
   private hook(a: DevApp, p: HbPage | null): DevHook | undefined { return a.hooks.find((h) => h.id === p?.leave_hook && h.on === "on"); }
-  private mark(p: HbPage, a: DevApp): string { return JSON.stringify([p.kind, p.leave_hook, p.price, Object.entries(p.permissions).map(([s, v]) => [s, v.needed]).sort(), a.rules.filter((r) => r.on).map((r) => JSON.stringify([r.when, r.do, r.how, r.fields])).sort()]); }
+  private mark(p: HbPage, a: DevApp): string { return JSON.stringify([p.kind, p.leave_hook, p.price, ...(p.more?.plans.length ? [p.more.plans.map((x) => [x.cents, x.period])] : []), Object.entries(p.permissions).map(([s, v]) => [s, v.needed]).sort(), a.rules.filter((r) => r.on).map((r) => JSON.stringify([r.when, r.do, r.how, r.fields])).sort()]); }
 
   /** A way to reach somebody outside, in a text meant for everyone. */
   reaches(text: string): boolean { return HB_REACH.test(text); }
@@ -63,9 +77,11 @@ export class LiveHub {
   }
   /** The leave notice with a made-up business: the practice server answers it like a real one. */
   testLeave(app: string, who: string): HbDone { const a = this.mine(app, who), r = this.row(app); if (!a || !r) return hbNo("owner"); if (!this.hook(a, r.draft ?? r.live)) return hbNo("mend"); r.test = { id: `lv${this.X.next()}`, answered: this.X.server === 200 }; return r.test.answered ? { ok: true } : hbNo("gone"); }
+  /** The interface languages, handed in by the page. */
+  langs: readonly string[] = [];
   problems(app: string): [string, string][] {
     const a = this.X.app(app), r = this.row(app), p = r?.draft ?? r?.live; if (!a || !r || !p) return []; const A = HB.automatic, from = this.X.now() - A.test_days * HB_DAY;
-    const bad = hbProblems(p, a.scopes), l = this.X.log.filter((q) => q.app === app && q.at > from), t = l.filter((q) => q.env === "test"), good = t.filter((q) => q.status < 400).length, wrong = t.length - good;
+    const bad = [...hbProblems(p, a.scopes), ...(p.more ? hbMoreProblems(p.more, this.langs) : [])], l = this.X.log.filter((q) => q.app === app && q.at > from), t = l.filter((q) => q.env === "test"), good = t.filter((q) => q.status < 400).length, wrong = t.length - good;
     if (this.rows.some((o) => o.app !== app && o.live && o.live.name.trim().toLowerCase() === p.name.trim().toLowerCase())) bad.push(["name", "taken"]); if (!this.hook(a, p)) bad.push(["leave_hook", "address"]);
     const used = new Set([...l.filter((q) => q.status < 400).map((q) => q.scope), ...a.hooks.flatMap((h) => h.sends.filter((s) => s.state === "confirmed").map((s) => `${DEV_EVENTS[s.type]!.api}:${DEV_EVENTS[s.type]!.scope}`))]);
     if (good < A.good_calls) bad.push(["practice", "too_few"]); if (wrong * 100 > A.most_bad_percent * t.length) bad.push(["practice", "too_many_bad"]);
@@ -89,11 +105,11 @@ export class LiveHub {
   // ---- the business
   show(app: string): HbShown | null { const r = this.row(app), p = r?.live; return r && p ? { app, page: p, name: p.name, short: p.short, long: p.long, kind: p.kind, group: p.group, about: Object.keys(p.permissions).join(" ").replace(/[:.]/g, " "), quality: this.missing(app).length === 0, risk: hbRisk(Object.keys(p.permissions)), looked: r.looked, stars: hbStars(this.reviews.filter((v) => v.app === app).map((v) => v.stars)), news: r.news } : null; }
   find(business: string, words = "", group = "", kind = ""): HbShown[] { return hbFind(this.rows.filter((r) => r.state === "listed" && r.live && (r.live.seen_by === "everyone" || r.invited.includes(business))).map((r) => this.show(r.app)!), words, group, kind); }
-  join(business: string, app: string, scopes: readonly string[], trial = false): HbDone<{ ends: number | null }> {
+  join(business: string, app: string, scopes: readonly string[], trial = false, plan = ""): HbDone<{ ends: number | null }> {
     const r = this.row(app), p = r?.live; if (!r || !p || r.state !== "listed" || (p.seen_by === "invited" && !r.invited.includes(business))) return hbNo("closed"); if (!this.current(app)) return hbNo("changed");
     if (trial && scopes.some(devWrites)) return hbNo("trial_reads"); if (scopes.some((s) => !(s in p.permissions)) || !scopes.length || Object.entries(p.permissions).some(([s, v]) => v.needed && !(trial && devWrites(s)) && !scopes.includes(s))) return hbNo("needed");
     const old = this.joined.find((j) => j.app === app && j.business === business); if (trial && old) return hbNo("tried"); const t = this.X.now(), ends = trial ? t + HB.trial.days * HB_DAY : null;
-    if (old) { this.stop(business, app); this.joined = this.joined.filter((j) => j !== old); } this.joined.push({ app, business, at: t, ends, left: null, price: trial ? null : this.priceFor(app, business) }); for (const s of scopes) this.X.allow(business, app, s, true); return { ok: true, ends };
+    if (old) { this.stop(business, app); this.joined = this.joined.filter((j) => j !== old); } this.joined.push({ app, business, at: t, ends, left: null, price: trial ? null : (plan && p.more?.plans.find((x) => x.name === plan)) || this.priceFor(app, business) }); for (const s of scopes) this.X.allow(business, app, s, true); return { ok: true, ends };
   }
   /** One yes for several businesses of a person: all of them or none. */
   joinAll(businesses: readonly string[], app: string, scopes: readonly string[]): HbDone { const l = businesses.filter((b) => !this.inside(app, b)); for (const b of l) { const r = this.join(b, app, scopes); if (!r.ok) { for (const x of l) if (x !== b && this.inside(app, x)) { this.stop(x, app); this.joined = this.joined.filter((j) => j.app !== app || j.business !== x); } return r; } } return { ok: true }; }
