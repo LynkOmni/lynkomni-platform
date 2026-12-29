@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "c49701103cec48fd6e46d93d28a635dcd2f79190921e91b18fbbe3257b1e9078",
+ "source_sha256": "e86aebd3d86b761138ef2fad8ba31a16ce7d91d8a758b3d06f710173b1828718",
  "texts": {
   "ma_again": "Toe tusi le vailaʻau",
   "ma_answer": "Lau tali",
@@ -92,6 +92,8 @@
   "rx_recalls": "Vailaʻau ua toe aumai",
   "rx_received": "Ua maua",
   "rx_right": "Afīfī saʻo",
+  "rx_s_again": "Toe lafo",
+  "rx_s_money": "Toe faʻafoʻi le tupe",
   "rx_s_ordered": "Ua lafo",
   "rx_s_promised": "Folafolaina mo {day}",
   "rx_s_refused": "Ua teena",

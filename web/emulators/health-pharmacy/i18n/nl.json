@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "c49701103cec48fd6e46d93d28a635dcd2f79190921e91b18fbbe3257b1e9078",
+ "source_sha256": "e86aebd3d86b761138ef2fad8ba31a16ce7d91d8a758b3d06f710173b1828718",
  "texts": {
   "ma_again": "Opnieuw voorschrijven",
   "ma_answer": "Je antwoord",
@@ -92,6 +92,8 @@
   "rx_recalls": "Terugroepacties",
   "rx_received": "Ontvangen",
   "rx_right": "Juiste verpakking",
+  "rx_s_again": "Stuur het opnieuw",
+  "rx_s_money": "Geef het geld terug",
   "rx_s_ordered": "Verstuurd",
   "rx_s_promised": "Beloofd voor {day}",
   "rx_s_refused": "Geweigerd",

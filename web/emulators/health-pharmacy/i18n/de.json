@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "c49701103cec48fd6e46d93d28a635dcd2f79190921e91b18fbbe3257b1e9078",
+ "source_sha256": "e86aebd3d86b761138ef2fad8ba31a16ce7d91d8a758b3d06f710173b1828718",
  "texts": {
   "ma_again": "Erneut verschreiben",
   "ma_answer": "Ihre Antwort",
@@ -92,6 +92,8 @@
   "rx_recalls": "Rückrufe",
   "rx_received": "Eingegangen",
   "rx_right": "Richtige Packung",
+  "rx_s_again": "Noch einmal senden",
+  "rx_s_money": "Geld zurückgeben",
   "rx_s_ordered": "Gesendet",
   "rx_s_promised": "Versprochen für {day}",
   "rx_s_refused": "Abgelehnt",

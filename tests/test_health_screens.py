@@ -886,6 +886,52 @@ class HealthScreens(unittest.TestCase):
             self.assertEqual(pg.locator(f'#screen [data-act="{one}"]').count(), 1, emu)                  # taken away: the claim or order is open again
         self.assertEqual(self.errors, [])
 
+    def test_the_clinic_and_the_pharmacy_say_what_waits_and_what_was_not_accepted(self):
+        with open(os.path.join(ROOT, "web", "todo", "strings.en.json"), encoding="utf-8") as f:
+            todo = json.load(f)
+        for emu, who in (("health-clinic", "rosa"), ("health-pharmacy", "paul")):
+            pg = self.page(emu)
+            has = lambda x: pg.wait_for_function("(x) => document.querySelector('#screen').innerText.includes(x)", arg=x, timeout=12000)
+            gone = lambda x: pg.wait_for_function("(x) => !document.querySelector('#screen').innerText.includes(x)", arg=x, timeout=12000)
+            self.sign(pg, who)
+            pg.click('#stateButtons [data-state="waits_to_go"]')
+            has(todo["td_po_waits"])
+            pg.locator('#panel [data-ctl="online"]').first.check()
+            gone(todo["td_po_waits"])
+            pg.click('#stateButtons [data-state="not_accepted"]')
+            has(todo["td_po_refused"])
+            self.assertEqual(pg.locator('#screen [data-act^="po:drop|"]').count(), 1, emu)               # the other step went on
+            self.tap(pg, pg.locator('#screen [data-act^="po:drop|"]').first.get_attribute("data-act"))
+            gone(todo["td_po_title"])
+        self.assertEqual(self.errors, [])
+
+    def test_only_who_writes_bills_sends_a_claim(self):
+        w, pg = words("health-clinic"), self.page("health-clinic")
+        self.sign(pg, "nia")
+        pg.click('#stateButtons [data-state="cover_no"]')
+        self.assertIn(w["hc_cv_insurer"], pg.inner_text("#screen"))
+        self.assertEqual(pg.locator('#screen [data-act="cv_appeal"]').count(), 0)
+        self.sign(pg, "rosa")
+        pg.click('#stateButtons [data-state="cover_no"]')
+        pg.fill("#f_cv_why", "The day was right"); self.tap(pg, "cv_appeal")
+        self.assertIn(w["hc_cv_again"], pg.inner_text("#screen"))
+        self.assertEqual(self.errors, [])
+
+    def test_too_few_arrived_and_the_rest_is_ordered_again_once(self):
+        w, pg = words("health-pharmacy"), self.page("health-pharmacy")
+        self.sign(pg, "paul")
+        pg.click('#stateButtons [data-state="delivery"]')
+        pg.wait_for_selector('#screen input[id^="f_c_"]', timeout=8000)
+        boxes = pg.locator('#screen input[id^="f_c_"]')
+        boxes.nth(0).fill("58"); boxes.nth(1).fill("10"); self.tap(pg, "arrived")                       # 60 were sent, so 2 are missing
+        self.assertIn(w["rx_s_short"], pg.inner_text("#screen"))
+        pg.wait_for_selector('#screen [data-act^="orderagain:"]', timeout=20000)
+        self.tap(pg, pg.locator('#screen [data-act^="orderagain:"]').first.get_attribute("data-act"))
+        self.assertEqual(pg.locator('#screen [data-act^="orderagain:"]').count(), 0)
+        self.assertIn("O-RX-1-R", pg.inner_text("#screen"))
+        self.assertIn("Ibuprofen · 2", pg.inner_text("#screen"))
+        self.assertEqual(self.errors, [])
+
     def test_the_insurers_duress_pin_shows_nobody(self):
         pg = self.page("health-cover")
         self.sign(pg, "kofi", "8642")

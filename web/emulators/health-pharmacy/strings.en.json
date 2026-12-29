@@ -123,5 +123,7 @@
  "rx_unpack_how": "Count every batch. What is missing or broken is told to the supplier.",
  "rx_n_sent": "Sent: {n}",
  "rx_from_supplier": "The supplier calls this batch back.",
- "rx_soon": "Coming to your country soon."
+ "rx_soon": "Coming to your country soon.",
+ "rx_s_again": "Send it again",
+ "rx_s_money": "Give the money back"
 }

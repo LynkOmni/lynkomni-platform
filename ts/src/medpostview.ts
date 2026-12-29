@@ -30,8 +30,9 @@ export class MedPostView {
   private late = false;
   /** Beside a claim or an order in a list. */
   tag(kind: MedLetter["kind"], id: string): string { const x = this.P().waits(kind, id); return !x ? "" : x.fail ? alertTagHtml(this.h.t, "please_check", this.h.t("td_po_refused")) : `<span class="tag">${this.h.esc(this.h.t("td_po_waits"))}</span>`; }
-  html(): string {
-    const { t, esc, me, who, leads, label } = this.h; if (this.h.hidden()) return ""; const l = this.P().steps(), first = new Map<string, string | null>(); for (const x of l) if (x.fail) first.set(x.key, x.fail); if (!l.length) return "";
+  /** `only`: just the steps that belong on this page. */
+  html(only: (x: MedStep) => boolean = () => true): string {
+    const { t, esc, me, who, leads, label } = this.h; if (this.h.hidden()) return ""; const l = this.P().steps().filter(only); if (!l.length) return "";
     return `<section class="card" aria-labelledby="c_post"><h3 id="c_post">${esc(t("td_po_title"))}</h3><ul data-order="fixed" data-why="steps">${l.map((x) => {
       const w = x.fail ? PO_WHY(x.fail) : "", may = x.by === me() || leads(), k = esc(x.key);
       return `<li class="row"><div><strong>${esc(label(x))}</strong><span class="sub">${esc(who(x.by))}</span>${x.fail ? alertNoteHtml(t, { word: "please_check", text: t("td_po_refused"), ...(w ? { how: t(w) } : {}) }) : `<span class="tag">${esc(t("td_po_waits"))}</span>`}</div>${x.fail && may ? `<div class="acts po-acts"><button class="primary" data-act="po:again|${k}">${esc(t("action_retry"))}</button><button class="secondary" data-act="po:drop|${k}">${esc(t("td_po_remove"))}</button></div>` : ""}</li>`; }).join("")}</ul></section>`;
@@ -51,22 +52,23 @@ export class MedSandPost {
   readonly no = new Map<string, string>();
   constructor(private readonly online: () => boolean, private readonly now: () => number) {}
   private step(l: MedLetter, state: string, by: string | null, d: Record<string, unknown>, at = this.now()): void { l.state = state; l.n = ++this.n; l.history.push({ state, at, by, d: structuredClone(d) }); }
-  private net(id = ""): void { if (!this.online()) throw new Error("offline"); const w = this.no.get(id); if (w) throw new Error(w); }
+  private net(on: () => boolean, id = ""): void { if (!on()) throw new Error("offline"); const w = this.no.get(id); if (w) throw new Error(w); }
   put(kind: MedLetter["kind"], id: string, from: string, to: string, body: Record<string, unknown>, steps: readonly [string, number, string | null, Record<string, unknown>][]): void { const l: MedLetter = { n: 0, kind, id, from, to, state: "", body: structuredClone(body), history: [] }; this.letters.push(l); for (const [state, day, by, d] of steps) this.step(l, state, by, d, noon(day)); }
   /** What a device already has when it starts, so its first screen never waits. */
   kept(me: string, roles: readonly string[]): MedPostKept { return { letters: structuredClone(this.letters.filter((l) => l.from === me || l.to === me)), out: [], at: Object.fromEntries(roles.map((r) => [r, this.n])) }; }
   /** The payment partner's answer to one run, played by the demo. */
   partner(ok: boolean): boolean { const r = this.runs.find((x) => x.state === "released"); if (!r) return false; r.state = ok ? "paid" : "failed"; if (ok) for (const l of this.letters) if (l.kind === "claim" && r.claims.includes(l.id)) this.step(l, "paid", null, {}); return true; }
-  door(me: string): MedPostDoor {
+  /** `on`: the other side of a demo has its own internet. */
+  door(me: string, on: () => boolean = this.online): MedPostDoor {
     const find = (kind: string, id: string, other: string): MedLetter => { const l = this.letters.find((x) => x.kind === kind && x.id === id && ((x.from === me && x.to === other) || (x.to === me && x.from === other))); if (!l) throw new Error("unknown"); return l; };
     return {
-      inbox: async (_by, after) => { this.net(); const l = this.letters.filter((x) => (x.from === me || x.to === me) && x.n > after); return { letters: structuredClone(l), at: Math.max(after, ...l.map((x) => x.n)) }; },
-      send: async (_by, kind, to, body) => { const id = String(body.id); this.net(id); const old = this.letters.some((x) => x.kind === kind && x.id === id && x.from === me), first = kind === "claim" ? "sent" : kind === "approval" ? "asked" : "ordered"; if (!old) { const l: MedLetter = { n: 0, kind, id, from: me, to, state: "", body: structuredClone(body), history: [] }; this.letters.push(l); this.step(l, first, null, {}); } return { state: first, again: old }; },
-      answer: async (by, kind, id, other, to, d = {}) => { this.net(id); const l = find(kind, id, other); if (l.state === to) return { state: to, again: true }; this.step(l, to, by, d); return { state: to, again: false }; },
-      recall: async (by, batch, item, why) => { this.net(batch); const to = [...new Set(this.letters.filter((l) => l.kind === "supply" && l.to === me && l.history.some((h) => ((h.d["batches"] ?? []) as MedSupplySent[]).some((b) => b.batch === batch))).map((l) => l.from))].filter((p) => !this.letters.some((l) => l.kind === "recall" && l.id === batch && l.to === p)); for (const p of to) { const l: MedLetter = { n: 0, kind: "recall", id: batch, from: me, to: p, state: "", body: { id: batch, batch, item, why }, history: [] }; this.letters.push(l); this.step(l, "called", by, {}); } return to; },
-      payPrepare: async (by, place) => { this.net(); const busy = new Set(this.runs.filter((r) => r.state !== "failed").flatMap((r) => r.claims)), l = this.letters.filter((x) => x.kind === "claim" && x.to === me && x.from === place && (x.state === "approved" || x.state === "part_approved") && !busy.has(x.id)); if (!l.length) throw new Error("nothing"); const r = { ref: `PAY-${this.runs.length + 1}`, claims: l.map((x) => x.id), cents: l.reduce((a, x) => a + Number(x.history.filter((h) => typeof h.d["pays"] === "number").at(-1)!.d["pays"]), 0) }; this.runs.push({ ...r, place, by, released: null, state: "prepared" }); return r; },
-      payRelease: async (by, ref) => { this.net(); const r = this.runs.find((x) => x.ref === ref); if (!r || r.state !== "prepared") throw new Error("unknown"); if (r.by === by) throw new Error("another_person"); r.released = by; r.state = "released"; },
-      payRuns: async () => { this.net(); return structuredClone(this.runs); },
+      inbox: async (_by, after) => { this.net(on); const l = this.letters.filter((x) => (x.from === me || x.to === me) && x.n > after); return { letters: structuredClone(l), at: Math.max(after, ...l.map((x) => x.n)) }; },
+      send: async (_by, kind, to, body) => { const id = String(body.id); this.net(on, id); const old = this.letters.some((x) => x.kind === kind && x.id === id && x.from === me), first = kind === "claim" ? "sent" : kind === "approval" ? "asked" : "ordered"; if (!old) { const l: MedLetter = { n: 0, kind, id, from: me, to, state: "", body: structuredClone(body), history: [] }; this.letters.push(l); this.step(l, first, null, {}); } return { state: first, again: old }; },
+      answer: async (by, kind, id, other, to, d = {}) => { this.net(on, id); const l = find(kind, id, other); if (l.state === to) return { state: to, again: true }; this.step(l, to, by, d); return { state: to, again: false }; },
+      recall: async (by, batch, item, why) => { this.net(on, batch); const to = [...new Set(this.letters.filter((l) => l.kind === "supply" && l.to === me && l.history.some((h) => ((h.d["batches"] ?? []) as MedSupplySent[]).some((b) => b.batch === batch))).map((l) => l.from))].filter((p) => !this.letters.some((l) => l.kind === "recall" && l.id === batch && l.to === p)); for (const p of to) { const l: MedLetter = { n: 0, kind: "recall", id: batch, from: me, to: p, state: "", body: { id: batch, batch, item, why }, history: [] }; this.letters.push(l); this.step(l, "called", by, {}); } return to; },
+      payPrepare: async (by, place) => { this.net(on); const busy = new Set(this.runs.filter((r) => r.state !== "failed").flatMap((r) => r.claims)), l = this.letters.filter((x) => x.kind === "claim" && x.to === me && x.from === place && (x.state === "approved" || x.state === "part_approved") && !busy.has(x.id)); if (!l.length) throw new Error("nothing"); const r = { ref: `PAY-${this.runs.length + 1}`, claims: l.map((x) => x.id), cents: l.reduce((a, x) => a + Number(x.history.filter((h) => typeof h.d["pays"] === "number").at(-1)!.d["pays"]), 0) }; this.runs.push({ ...r, place, by, released: null, state: "prepared" }); return r; },
+      payRelease: async (by, ref) => { this.net(on); const r = this.runs.find((x) => x.ref === ref); if (!r || r.state !== "prepared") throw new Error("unknown"); if (r.by === by) throw new Error("another_person"); r.released = by; r.state = "released"; },
+      payRuns: async () => { this.net(on); return structuredClone(this.runs); },
     };
   }
   /** The sample desk of a demo, written as the letters that would have led to it. */

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-J3OPmafst2Fics6Q1YGRNs2G6ppvKb2i5mUEH3D2Oh8='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-4XRo/pf3MVH40wXDTX3yGGRJFd5Y8xiFI215gNi4RAY='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Clinic on LynkTab</title>
 <meta name="description" content="Interactive emulator of a clinic's tablet: reception, nurse, doctor, pharmacist and laboratory, each with their own PIN and their own part.">
@@ -1446,6 +1446,7 @@ input::placeholder, textarea::placeholder { font-style: italic; }
 .tscreen .card { border: 1px solid var(--border-subtle); border-radius: var(--radius-card); background: var(--bg-surface); padding: 12px; display: flex; flex-direction: column; gap: 8px; }
 .tscreen .row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding-block: 6px; border-block-end: 1px solid var(--border-subtle); } .tscreen .row:last-child { border-block-end: 0; }
 .tscreen .row > div { display: flex; flex-direction: column; gap: 2px; min-inline-size: 0; flex: 1 1 180px; }
+.tscreen .row > .acts.po-acts { flex-flow: row wrap; gap: 8px; flex: 1 1 100%; }
 .tscreen .field { display: grid; gap: 4px; } .tscreen .field span { font-weight: 600; font-size: 14px; }
 .tscreen .field input, .tscreen .field select { min-block-size: 48px; padding: 8px 10px; border-radius: var(--radius-control); border: 1px solid var(--border-strong); background: var(--bg-base); color: var(--text-primary); font: inherit; }
 .tscreen .tag { display: inline-block; padding: 1px 8px; border-radius: var(--radius-pill); border: 1px solid var(--border-subtle); font-size: 12px; color: var(--text-primary); background: var(--bg-base); align-self: flex-start; }
@@ -12132,14 +12133,15 @@ class LivePharmacy {
     level(by, item, min, up_to) { if (!this.M.can(by, "stock"))
         return phNo("role"); if (![min, up_to].every((n) => Number.isSafeInteger(n) && n >= 0) || up_to <= min)
         return phNo("whole_number"); this.M.put(by, "", "level", { item, min, up_to }); return { ok: true }; }
-    coming(item) { const here = new Set(this.M.kinds("order_here").map((o) => String(o.d.ref))); return this.M.kinds("stock_order").filter((o) => !here.has(String(o.d.ref))).flatMap((o) => o.d.lines).filter((l) => l.item === item).reduce((n, l) => n + l.qty, 0); }
+    agreed = null;
+    coming(item) { const here = new Set(this.M.kinds("order_here").map((o) => String(o.d.ref))); return this.M.kinds("stock_order").filter((o) => !here.has(String(o.d.ref))).flatMap((o) => this.agreed?.(String(o.d.ref)) ?? o.d.lines).filter((l) => l.item === item).reduce((n, l) => n + l.qty, 0); }
     low() { const L = new Map(this.M.kinds("level").map((o) => [String(o.d.item), o.d])); return [...L].map(([item, l]) => { const usable = this.usable(item), coming = this.coming(item); return { item, usable, min: l.min, coming, order: usable + coming < l.min ? l.up_to - usable - coming : 0 }; }).filter((x) => x.usable < x.min).sort((a, b) => (a.item < b.item ? -1 : 1)); }
-    order(by, lines) {
+    order(by, lines, again) {
         if (!this.M.can(by, "stock"))
             return phNo("role");
         if (!lines.length || lines.some((l) => !Number.isSafeInteger(l.qty) || l.qty < 1))
             return phNo("whole_number");
-        const ref = `O-${this.M.kinds("stock_order").length + 1}`, l = lines.map((x) => ({ item: x.item, qty: x.qty }));
+        const pre = `O-${this.M.log.dev.toUpperCase()}-`, ref = again ?? `${pre}${this.M.kinds("stock_order").filter((o) => String(o.d.ref).startsWith(pre) && !String(o.d.ref).endsWith("-R")).length + 1}`, l = lines.map((x) => ({ item: x.item, qty: x.qty }));
         const sent = (this.M.allows("supplier_link") && this.supplier?.({ ref, lines: l })) || false; // without the country's yes the list is for the place itself
         this.M.put(by, "", "stock_order", { ref, lines: l });
         return { ok: true, ref, sent };
@@ -13629,6 +13631,472 @@ class MedTodoView {
     }
 }
 
+// ---- ts/src/medpost.js
+const mpNo = (why) => ({ ok: false, why });
+const MP_NO = new Set(["role", "unknown", "reason", "state", "not_theirs", "changed", "private", "amount", "lines", "not_right", "licence", "not_connected", "another_person", "nothing", "soon", "too_big", "needs_a_yes", "not_shared", "decides_alone"]);
+const mpDay = (seconds) => Math.floor(seconds / 86_400);
+const mpLast = (l) => l.history[l.history.length - 1];
+const mpKey = (kind, id, other) => `${kind}|${id}|${other}`;
+class LiveMedPost {
+    me;
+    door;
+    role;
+    online;
+    m = new Map();
+    out;
+    at;
+    busy = null;
+    constructor(me, door, role, online, kept = { letters: [], out: [], at: {} }) {
+        this.me = me;
+        this.door = door;
+        this.role = role;
+        this.online = online;
+        for (const l of kept.letters)
+            this.m.set(this.key(l), l);
+        this.out = kept.out.map((x) => ({ ...x }));
+        this.at = { ...kept.at };
+    }
+    keep() { return structuredClone({ letters: [...this.m.values()], out: this.out, at: this.at }); }
+    key(l) { return mpKey(l.kind, l.id, l.from === this.me ? l.to : l.from); }
+    letters(kind) { return [...this.m.values()].filter((l) => !kind || l.kind === kind); }
+    letter(kind, id, other) { return other !== undefined ? this.m.get(mpKey(kind, id, other)) : this.letters(kind).find((l) => l.id === id); }
+    waits(kind, id) { return this.out.find((x) => x.key.startsWith(`${kind}|${id}|`)); }
+    steps() { return this.out; }
+    put(by, go) {
+        const key = go.do === "send" ? mpKey(go.kind, String(go.body["id"]), go.to) : go.do === "answer" ? mpKey(go.kind, go.id, go.other) : mpKey("recall", go.batch, "*"), same = JSON.stringify(go);
+        if (this.out.some((x) => x.key === key && !x.fail && JSON.stringify(x.go) === same))
+            return "queued";
+        this.out = this.out.filter((x) => x.key !== key || !x.fail);
+        this.out.push({ key, by, go: structuredClone(go), fail: null });
+        return "queued";
+    }
+    again(key) { for (const x of this.out)
+        if (x.key === key)
+            x.fail = null; }
+    drop(key) { this.out = this.out.filter((x) => x.key !== key); }
+    round(by) { return (this.busy ??= this.go(by).finally(() => { this.busy = null; })); }
+    async go(by) {
+        if (!this.online())
+            return false;
+        let moved = false;
+        const stop = new Set(this.out.filter((x) => x.fail).map((x) => x.key));
+        for (const x of [...this.out]) {
+            if (stop.has(x.key))
+                continue;
+            try {
+                await (x.go.do === "send" ? this.door.send(x.by, x.go.kind, x.go.to, x.go.body) : x.go.do === "answer" ? this.door.answer(x.by, x.go.kind, x.go.id, x.go.other, x.go.to, x.go.d) : this.door.recall(x.by, x.go.batch, x.go.item, x.go.why));
+                this.out = this.out.filter((y) => y !== x);
+                moved = true;
+            }
+            catch (e) {
+                const w = e instanceof Error ? e.message : "";
+                if (w === "ours") {
+                    stop.add(x.key);
+                    continue;
+                }
+                if (!MP_NO.has(w))
+                    return moved;
+                x.fail = w;
+                stop.add(x.key);
+                moved = true;
+            }
+        }
+        const r = this.role(by);
+        if (!r)
+            return moved;
+        try {
+            const got = await this.door.inbox(by, this.at[r] ?? 0);
+            for (const l of got.letters) {
+                const k = this.key(l), old = this.m.get(k);
+                if (!old || old.n < l.n) {
+                    this.m.set(k, l);
+                    moved = true;
+                }
+            }
+            this.at[r] = got.at;
+        }
+        catch { /* the next round reads it */ }
+        return moved;
+    }
+}
+class MedPlacePost {
+    P;
+    constructor(P) {
+        this.P = P;
+    }
+    claim(by, insurer, c) { return this.P.put(by, { do: "send", kind: "claim", to: insurer, body: { id: c.id, member: c.member, code: c.code, day: c.day, cents: c.cents } }); }
+    approval(by, insurer, q) { return { state: this.P.put(by, { do: "send", kind: "approval", to: insurer, body: { id: q.id, member: q.member, code: q.code, cents: q.cents, emergency: q.emergency } }), treat_now: q.emergency || this.P.letter("approval", q.id, insurer)?.state === "yes" }; }
+    step(by, kind, id, from, to, d) { const l = this.P.letter(kind, id); if (!l || this.P.waits(kind, id))
+        return mpNo("unknown"); if (l.state !== from)
+        return mpNo("state"); this.P.put(by, { do: "answer", kind, id, other: l.from === this.P.me ? l.to : l.from, to, d }); return { ok: true }; }
+    mend(by, id, why) { return why.trim() ? this.step(by, "claim", id, "asked", "sent", { why: why.trim() }) : mpNo("reason"); }
+    appeal(by, id, why) { return why.trim() ? this.step(by, "claim", id, "refused", "appealed", { why: why.trim() }) : mpNo("reason"); }
+    order(by, supplier, id, lines) { return this.P.put(by, { do: "send", kind: "supply", to: supplier, body: { id, lines: lines.map((l) => ({ item: l.item, qty: l.qty })) } }); }
+    sent(id) { const h = this.P.letter("supply", id)?.history.find((x) => x.state === "sent"); return (h?.d["batches"] ?? []).map((x) => ({ ...x })); }
+    arrive(by, id, count) {
+        const s = this.sent(id);
+        if (!s.length)
+            return mpNo("unknown");
+        const whole = (n) => Number.isSafeInteger(n) && n >= 0;
+        if (s.some((x) => { const c = count[x.batch]; return !c || !whole(c.counted) || !whole(c.damaged ?? 0) || (c.damaged ?? 0) > c.counted; }))
+            return mpNo("count_all");
+        const counts = Object.fromEntries(s.map((x) => { const c = count[x.batch]; return [x.batch, { counted: c.counted, damaged: c.damaged ?? 0, too_warm: !!c.too_warm }]; })), odd = s.some((x) => { const c = counts[x.batch]; return c.counted !== x.qty || c.damaged > 0 || c.too_warm; });
+        return this.step(by, "supply", id, "sent", odd ? "short" : "delivered", { counts });
+    }
+    toOrderAgain(id) {
+        const l = this.P.letter("supply", id);
+        if (!l || l.state !== "settled")
+            return null;
+        const again = Object.values((mpLast(l).d["answers"] ?? {})).filter((a) => a.what === "send_again"), next = `${id}-R`;
+        if (!again.length || this.P.letter("supply", next, l.to) || this.P.waits("supply", next))
+            return null;
+        const m = new Map();
+        for (const a of again)
+            m.set(a.item, (m.get(a.item) ?? 0) + a.qty);
+        return { id: next, lines: [...m].map(([item, qty]) => ({ item, qty })) };
+    }
+    recalls() { return this.P.letters("recall").filter((l) => l.state === "called" && !this.P.waits("recall", l.id)).map((l) => ({ supplier: l.from, batch: String(l.body["batch"]), item: String(l.body["item"]), why: String(l.body["why"]) })); }
+    kept(by, batch, qty) { return Number.isSafeInteger(qty) && qty >= 0 ? this.step(by, "recall", batch, "called", "kept", { qty }) : mpNo("whole_number"); }
+}
+class MedCoverPost {
+    D;
+    P;
+    door;
+    constructor(D, P, door) {
+        this.D = D;
+        this.P = P;
+        this.door = door;
+    }
+    claims() { return this.P.letters("claim").filter((l) => l.to === this.P.me); }
+    apply(l) {
+        const b = l.body, last = mpLast(l), said = l.history.filter((h) => ["approved", "part_approved", "refused", "asked"].includes(h.state)).at(-1), open = l.state === "appealed", pays = l.state === "refused" || open ? 0 : Number(l.history.filter((h) => typeof h.d["pays"] === "number").at(-1)?.d["pays"] ?? 0);
+        const c = { id: l.id, insurer: l.to, member: String(b["member"]), place: l.from, code: String(b["code"]), day: Number(b["day"]), cents: Number(b["cents"]), state: (open ? "refused" : l.state), pays, by: l.state === "sent" ? null : said?.by ?? null, why: l.state === "sent" ? null : typeof said?.d["why"] === "string" ? said.d["why"] : null, missing: [], times: l.history.filter((h) => h.state === "sent").length };
+        this.D.L.adopt(c, l.history.filter((h) => h.state !== "appealed").map((h) => ({ state: h.state, by: h.by ?? (h.state === "paid" ? "partner" : l.from), day: mpDay(h.at) })));
+        if (open)
+            this.D.appeals.set(l.id, { claim: l.id, why: String(last.d["why"] ?? ""), day: mpDay(last.at), open: true });
+        else
+            this.D.appeals.delete(l.id);
+    }
+    sync() {
+        for (const l of this.claims())
+            this.apply(l);
+        for (const l of this.P.letters("approval"))
+            if (l.to === this.P.me) {
+                const b = l.body, h = mpLast(l);
+                this.D.approvals.set(l.id, { id: l.id, insurer: l.to, member: String(b["member"]), place: l.from, code: String(b["code"]), cents: Number(b["cents"]), emergency: b["emergency"] === true, day: mpDay(l.history[0].at), answer: l.state === "asked" ? null : { by: h.by ?? "", ok: l.state === "yes", why: typeof h.d["why"] === "string" ? h.d["why"] : null, day: mpDay(h.at) } });
+            }
+    }
+    tried(id, f) { const l = this.P.letter("claim", id); if (!l || this.P.waits("claim", id))
+        return { r: mpNo("unknown"), c: null }; const n = this.D.log.length, r = f(), c = r.ok ? structuredClone(this.D.L.claims.get(id)) : null; this.D.log.length = n; this.apply(l); return { r, c }; }
+    promised(c) { let n = 0; for (const x of this.P.steps())
+        if (x.go.do === "answer" && x.go.kind === "claim" && typeof x.go.d["pays"] === "number") {
+            const o = this.D.L.claims.get(x.go.id);
+            if (o && o.id !== c.id && o.member === c.member)
+                n += x.go.d["pays"];
+        } return n; }
+    post(by, id, to, f) {
+        const { r, c } = this.tried(id, f);
+        if (!r.ok || !c)
+            return r;
+        const yes = to === "approved" || to === "part_approved", left = this.D.L.check(c.insurer, c.member, c.code).left_cents;
+        if (yes && left !== null && c.pays + this.promised(c) > left)
+            return mpNo("over_the_limit");
+        this.P.put(by, { do: "answer", kind: "claim", id, other: c.place, to, d: { ...(yes ? { pays: c.pays } : {}), ...(c.why ? { why: c.why } : {}) } });
+        return { ok: true };
+    }
+    decide(by, id, to, o = {}) { return this.post(by, id, to, () => this.D.decide(by, id, to, o)); }
+    settleAppeal(by, id, to, why) { return this.post(by, id, to, () => this.D.settleAppeal(by, id, to, why)); }
+    runRule() {
+        const rule = this.D.rules.get(this.P.me), yes = [];
+        if (rule)
+            for (const x of this.D.todo(this.P.me))
+                if (!this.P.waits("claim", x.claim.id) && !x.flags.length && rule.codes.includes(x.claim.code) && x.claim.cents <= rule.upto && !this.D.L.check(this.P.me, x.claim.member, x.claim.code).needs_yes && this.decide(rule.by, x.claim.id, "approved").ok)
+                    yes.push(x.claim.id);
+        return { yes, left: this.D.todo(this.P.me).filter((x) => !this.P.waits("claim", x.claim.id)).length };
+    }
+    answerApproval(by, id, ok, why = "") { const a = this.D.approvals.get(id); if (!a || a.answer || this.P.waits("approval", id))
+        return mpNo("unknown"); if (!this.D.can(by, a.insurer, "approval"))
+        return mpNo("role"); if (!ok && !why.trim())
+        return mpNo("reason"); this.P.put(by, { do: "answer", kind: "approval", id, other: a.place, to: ok ? "yes" : "no", d: why.trim() ? { why: why.trim() } : {} }); return { ok: true }; }
+    async now(f) { try {
+        return { ok: true, v: await f() };
+    }
+    catch (e) {
+        const w = e instanceof Error ? e.message : "";
+        return mpNo(MP_NO.has(w) ? w : "offline");
+    } }
+    async pays(by) { const r = await this.now(() => this.door.payRuns(by)); if (!r.ok)
+        return r; this.D.runs.clear(); for (const x of r.v)
+        this.D.runs.set(x.ref, { id: x.ref, insurer: this.P.me, place: x.place, claims: x.claims, cents: x.cents, by: x.by, released: x.released, state: x.state }); return { ok: true }; }
+    async prepare(by, place) { if (!this.D.can(by, this.P.me, "pay"))
+        return mpNo("role"); const r = await this.now(() => this.door.payPrepare(by, place)); return r.ok ? this.pays(by) : r; }
+    async release(by, ref) { const x = this.D.runs.get(ref); if (!x || x.state !== "prepared")
+        return mpNo("unknown"); if (!this.D.can(by, this.P.me, "release"))
+        return mpNo("role"); if (x.by === by)
+        return mpNo("another_person"); const r = await this.now(() => this.door.payRelease(by, ref)); return r.ok ? this.pays(by) : r; }
+}
+class MedSupplyPost {
+    D;
+    P;
+    odd = new Map();
+    constructor(D, P) {
+        this.D = D;
+        this.P = P;
+    }
+    mine() { return this.P.letters("supply").filter((l) => l.to === this.P.me); }
+    sync() {
+        for (const l of this.mine()) {
+            if (!this.D.work.has(l.id)) {
+                const r = this.D.order({ id: l.id, place: l.from, lines: l.body["lines"] });
+                if (!r.ok) {
+                    this.odd.set(l.id, r.why);
+                    continue;
+                }
+                this.odd.delete(l.id);
+                this.D.log.length -= 1;
+                this.D.work.get(l.id).day = mpDay(l.history[0].at);
+            }
+            this.apply(l);
+        }
+        for (const l of this.P.letters("recall"))
+            if (l.from === this.P.me) {
+                const batch = String(l.body["batch"]), n = this.D.notices.find((x) => x.batch === batch && x.place === l.to), h = mpLast(l), sent = this.mine().filter((o) => o.from === l.to).flatMap((o) => o.history.find((x) => x.state === "sent")?.d["batches"] ?? []).filter((x) => x.batch === batch).reduce((a, x) => a + x.qty, 0);
+                const now = { batch, item: String(l.body["item"]), place: l.to, sent, why: String(l.body["why"]), day: mpDay(l.history[0].at), kept: l.state === "kept" ? Number(h.d["qty"]) : null, answered: l.state === "kept" ? mpDay(h.at) : null };
+                if (n)
+                    Object.assign(n, now);
+                else
+                    this.D.notices.push(now);
+            }
+    }
+    apply(l) {
+        const x = this.D.L.orders.get(l.id), w = this.D.work.get(l.id);
+        for (const h of l.history) {
+            const why = typeof h.d["why"] === "string" ? h.d["why"] : null;
+            if (h.state === "accepted" && x.state === "ordered") {
+                x.state = "accepted";
+                w.agreed = h.d["lines"].map((y) => ({ ...y }));
+                w.promised = Number(h.d["promised"]);
+                w.why = why;
+                w.by = h.by;
+            }
+            if (h.state === "refused" && x.state === "ordered") {
+                x.state = "refused";
+                w.why = why;
+                w.by = h.by;
+            }
+            if (h.state === "sent" && x.state === "accepted") {
+                w.packed = h.d["batches"].map((y) => ({ ...y }));
+                w.packed_by ??= h.by;
+                w.parcel = String(h.d["parcel"] ?? "");
+                w.sent_day = mpDay(h.at);
+                this.D.L.dispatch(this.P.me, l.id, w.packed);
+            }
+            if ((h.state === "delivered" || h.state === "short") && x.state === "sent") {
+                this.D.arrive(l.from, l.id, h.d["counts"]);
+                w.arrived_day = mpDay(h.at);
+            }
+            if (h.state === "settled")
+                for (const [id, a] of Object.entries(h.d["answers"])) {
+                    const p = this.D.problems.get(id);
+                    if (p && !p.answer)
+                        p.answer = { by: h.by ?? "", what: a.what, why: a.why, day: mpDay(h.at), order: null };
+                }
+        }
+    }
+    post(id, by, to, f, d) {
+        const l = this.P.letter("supply", id), x = this.D.L.orders.get(id), w = this.D.work.get(id);
+        if (!l || !x || !w || this.P.waits("supply", id))
+            return mpNo("unknown");
+        const x0 = structuredClone(x), w0 = structuredClone(w), n = this.D.log.length, r = f(), out = r.ok ? d() : {};
+        Object.assign(x, x0);
+        Object.assign(w, w0);
+        this.D.log.length = n;
+        if (r.ok)
+            this.P.put(by, { do: "answer", kind: "supply", id, other: l.from, to, d: out });
+        return r.ok ? { ok: true } : r;
+    }
+    accept(by, id, promised, o = {}) {
+        const x = this.D.L.orders.get(id);
+        if (!x)
+            return mpNo("unknown");
+        const lines = o.lines ?? x.lines; // what other answers that still wait have promised is not free any more
+        const waits = (item) => this.P.steps().reduce((n, s) => n + (s.go.do === "answer" && s.go.kind === "supply" && s.go.to === "accepted" && s.go.id !== id ? (s.go.d["lines"].find((y) => y.item === item)?.qty ?? 0) : 0), 0);
+        if (this.D.can(by, "accept") && lines.some((l) => l.qty > this.D.free(l.item, x.place, id) - waits(l.item)))
+            return mpNo("not_enough");
+        const w = this.D.work.get(id);
+        return this.post(id, by, "accepted", () => this.D.accept(by, id, promised, o), () => ({ lines: w.agreed.map((l) => ({ ...l })), promised, ...(w.why ? { why: w.why } : {}) }));
+    }
+    refuse(by, id, why) { return this.post(id, by, "refused", () => this.D.refuse(by, id, why), () => ({ why: why.trim() })); }
+    send(by, id, o = {}) { const w = this.D.work.get(id); return this.post(id, by, "sent", () => this.D.send(by, id, o), () => ({ parcel: w.parcel, batches: w.packed.map((p) => ({ ...p })) })); }
+    chosen(problem) { const p = this.D.problems.get(problem); if (!p)
+        return null; const x = this.P.waits("supply", p.order), a = x?.go.do === "answer" && x.go.to === "settled" ? x.go.d["answers"] : this.said.get(p.order); return a?.[problem]?.what ?? null; }
+    said = new Map();
+    answer(by, problem, what, o = {}) {
+        const p = this.D.problems.get(problem);
+        if (!p || p.answer || this.P.waits("supply", p.order))
+            return mpNo("unknown");
+        if (!this.D.can(by, "answer"))
+            return mpNo("role");
+        if (what === "no" && !o.why?.trim())
+            return mpNo("reason");
+        if (what === "send_again" && p.kind === "too_many")
+            return mpNo("nothing_missing");
+        const all = this.said.get(p.order) ?? this.said.set(p.order, {}).get(p.order);
+        all[problem] = { what, why: o.why?.trim() || null, item: p.item, qty: p.qty };
+        const left = this.D.problemsOf(p.order).filter((x) => !x.answer && !all[x.id]).length;
+        if (!left) {
+            const x = this.D.L.orders.get(p.order);
+            this.P.put(by, { do: "answer", kind: "supply", id: p.order, other: x.place, to: "settled", d: { answers: all } });
+            this.said.delete(p.order);
+        }
+        return { ok: true, left };
+    }
+    recall(by, batch, why) { const b = this.D.shelf.get(batch), r = this.D.recall(by, batch, why); if (!r.ok)
+        return r; this.P.put(by, { do: "recall", batch, item: b.item, why: why.trim() }); return { ok: true }; }
+}
+
+// ---- ts/src/medpostview.js
+
+
+const PO_WHY = (why) => (why === "role" ? "td_po_role" : why === "state" || why === "changed" ? "td_po_changed" : why === "licence" ? "td_po_licence" : "");
+class MedPostView {
+    h;
+    P;
+    asked = 0;
+    constructor(h, P) {
+        this.h = h;
+        this.P = P;
+    }
+    async kick() { const h = this.h, me = h.me(); if (!h.open() || h.hidden() || !me)
+        return; await this.P().round(me); await h.sync(); if (h.me() === me)
+        h.draw(); }
+    tick(now) {
+        const h = this.h, me = h.me();
+        if (!h.open() || h.hidden() || !me || !h.online() || now - this.asked < 5_000)
+            return;
+        this.asked = now;
+        const P = this.P();
+        void P.round(me).then(async (moved) => { if (!moved)
+            return; await h.sync(); const el = h.screen(); if (h.me() === me && el && !medMinuteDraw(el, h.draw))
+            this.late = true; });
+        if (this.late) {
+            const el = h.screen();
+            if (el && medMinuteDraw(el, h.draw))
+                this.late = false;
+        }
+    }
+    late = false;
+    tag(kind, id) { const x = this.P().waits(kind, id); return !x ? "" : x.fail ? alertTagHtml(this.h.t, "please_check", this.h.t("td_po_refused")) : `<span class="tag">${this.h.esc(this.h.t("td_po_waits"))}</span>`; }
+    html(only = () => true) {
+        const { t, esc, me, who, leads, label } = this.h;
+        if (this.h.hidden())
+            return "";
+        const l = this.P().steps().filter(only);
+        if (!l.length)
+            return "";
+        return `<section class="card" aria-labelledby="c_post"><h3 id="c_post">${esc(t("td_po_title"))}</h3><ul data-order="fixed" data-why="steps">${l.map((x) => {
+            const w = x.fail ? PO_WHY(x.fail) : "", may = x.by === me() || leads(), k = esc(x.key);
+            return `<li class="row"><div><strong>${esc(label(x))}</strong><span class="sub">${esc(who(x.by))}</span>${x.fail ? alertNoteHtml(t, { word: "please_check", text: t("td_po_refused"), ...(w ? { how: t(w) } : {}) }) : `<span class="tag">${esc(t("td_po_waits"))}</span>`}</div>${x.fail && may ? `<div class="acts po-acts"><button class="primary" data-act="po:again|${k}">${esc(t("action_retry"))}</button><button class="secondary" data-act="po:drop|${k}">${esc(t("td_po_remove"))}</button></div>` : ""}</li>`;
+        }).join("")}</ul></section>`;
+    }
+    act(a) {
+        if (!a.startsWith("po:"))
+            return false;
+        const i = a.indexOf("|"), what = a.slice(3, i), key = a.slice(i + 1), P = this.P(), x = P.steps().find((y) => y.key === key && y.fail);
+        if (!x || (x.by !== this.h.me() && !this.h.leads()))
+            return true;
+        if (what === "again") {
+            P.again(key);
+            void this.kick();
+        }
+        else if (what === "drop")
+            P.drop(key);
+        this.h.draw();
+        return true;
+    }
+}
+const SDAY = 86_400, noon = (day) => day * SDAY + SDAY / 2;
+class MedSandPost {
+    online;
+    now;
+    letters = [];
+    runs = [];
+    n = 0;
+    no = new Map();
+    constructor(online, now) {
+        this.online = online;
+        this.now = now;
+    }
+    step(l, state, by, d, at = this.now()) { l.state = state; l.n = ++this.n; l.history.push({ state, at, by, d: structuredClone(d) }); }
+    net(on, id = "") { if (!on())
+        throw new Error("offline"); const w = this.no.get(id); if (w)
+        throw new Error(w); }
+    put(kind, id, from, to, body, steps) { const l = { n: 0, kind, id, from, to, state: "", body: structuredClone(body), history: [] }; this.letters.push(l); for (const [state, day, by, d] of steps)
+        this.step(l, state, by, d, noon(day)); }
+    kept(me, roles) { return { letters: structuredClone(this.letters.filter((l) => l.from === me || l.to === me)), out: [], at: Object.fromEntries(roles.map((r) => [r, this.n])) }; }
+    partner(ok) { const r = this.runs.find((x) => x.state === "released"); if (!r)
+        return false; r.state = ok ? "paid" : "failed"; if (ok)
+        for (const l of this.letters)
+            if (l.kind === "claim" && r.claims.includes(l.id))
+                this.step(l, "paid", null, {}); return true; }
+    door(me, on = this.online) {
+        const find = (kind, id, other) => { const l = this.letters.find((x) => x.kind === kind && x.id === id && ((x.from === me && x.to === other) || (x.to === me && x.from === other))); if (!l)
+            throw new Error("unknown"); return l; };
+        return {
+            inbox: async (_by, after) => { this.net(on); const l = this.letters.filter((x) => (x.from === me || x.to === me) && x.n > after); return { letters: structuredClone(l), at: Math.max(after, ...l.map((x) => x.n)) }; },
+            send: async (_by, kind, to, body) => { const id = String(body.id); this.net(on, id); const old = this.letters.some((x) => x.kind === kind && x.id === id && x.from === me), first = kind === "claim" ? "sent" : kind === "approval" ? "asked" : "ordered"; if (!old) {
+                const l = { n: 0, kind, id, from: me, to, state: "", body: structuredClone(body), history: [] };
+                this.letters.push(l);
+                this.step(l, first, null, {});
+            } return { state: first, again: old }; },
+            answer: async (by, kind, id, other, to, d = {}) => { this.net(on, id); const l = find(kind, id, other); if (l.state === to)
+                return { state: to, again: true }; this.step(l, to, by, d); return { state: to, again: false }; },
+            recall: async (by, batch, item, why) => { this.net(on, batch); const to = [...new Set(this.letters.filter((l) => l.kind === "supply" && l.to === me && l.history.some((h) => (h.d["batches"] ?? []).some((b) => b.batch === batch))).map((l) => l.from))].filter((p) => !this.letters.some((l) => l.kind === "recall" && l.id === batch && l.to === p)); for (const p of to) {
+                const l = { n: 0, kind: "recall", id: batch, from: me, to: p, state: "", body: { id: batch, batch, item, why }, history: [] };
+                this.letters.push(l);
+                this.step(l, "called", by, {});
+            } return to; },
+            payPrepare: async (by, place) => { this.net(on); const busy = new Set(this.runs.filter((r) => r.state !== "failed").flatMap((r) => r.claims)), l = this.letters.filter((x) => x.kind === "claim" && x.to === me && x.from === place && (x.state === "approved" || x.state === "part_approved") && !busy.has(x.id)); if (!l.length)
+                throw new Error("nothing"); const r = { ref: `PAY-${this.runs.length + 1}`, claims: l.map((x) => x.id), cents: l.reduce((a, x) => a + Number(x.history.filter((h) => typeof h.d["pays"] === "number").at(-1).d["pays"]), 0) }; this.runs.push({ ...r, place, by, released: null, state: "prepared" }); return r; },
+            payRelease: async (by, ref) => { this.net(on); const r = this.runs.find((x) => x.ref === ref); if (!r || r.state !== "prepared")
+                throw new Error("unknown"); if (r.by === by)
+                throw new Error("another_person"); r.released = by; r.state = "released"; },
+            payRuns: async () => { this.net(on); return structuredClone(this.runs); },
+        };
+    }
+    fromCover(D, me) {
+        for (const c of D.claimsOf(me)) {
+            const days = D.L.days(c.id), a = D.appeals.get(c.id), steps = days.map((h, i) => [h.state, h.day, h.state === "sent" || h.state === "paid" ? null : h.by, i === days.length - 1 || h.state === "approved" ? { ...(c.pays ? { pays: c.pays } : {}), ...(c.why ? { why: c.why } : {}) } : {}]);
+            if (a?.open)
+                steps.push(["appealed", a.day, null, { why: a.why }]);
+            this.put("claim", c.id, c.place, me, { id: c.id, member: c.member, code: c.code, day: c.day, cents: c.cents }, steps);
+        }
+        for (const q of D.approvals.values())
+            this.put("approval", q.id, q.place, me, { id: q.id, member: q.member, code: q.code, cents: q.cents, emergency: q.emergency }, [["asked", q.day, null, {}], ...(q.answer ? [[q.answer.ok ? "yes" : "no", q.answer.day, q.answer.by, q.answer.why ? { why: q.answer.why } : {}]] : [])]);
+        for (const r of D.runs.values())
+            this.runs.push({ ref: r.id, place: r.place, claims: [...r.claims], cents: r.cents, by: r.by, released: r.released, state: r.state });
+    }
+    fromSupply(D, counts) {
+        for (const o of D.L.orders.values()) {
+            const w = D.work.get(o.id);
+            if (!w)
+                continue;
+            const why = w.why ? { why: w.why } : {}, steps = [["ordered", w.day, null, {}]];
+            if (o.state === "refused")
+                steps.push(["refused", w.day, w.by, why]);
+            else if (o.state !== "ordered")
+                steps.push(["accepted", w.day, w.by, { lines: w.agreed, promised: w.promised, ...why }]);
+            if (o.sent.length)
+                steps.push(["sent", w.sent_day ?? w.day, w.packed_by, { parcel: w.parcel, batches: o.sent }]);
+            if (w.arrived_day !== null)
+                steps.push([D.problemsOf(o.id).length ? "short" : "delivered", w.arrived_day, null, { counts: counts.get(o.id) ?? {} }]);
+            this.put("supply", o.id, o.place, D.supplier, { id: o.id, lines: o.lines }, steps);
+        }
+        for (const n of D.notices)
+            this.put("recall", n.batch, D.supplier, n.place, { id: n.batch, batch: n.batch, item: n.item, why: n.why }, [["called", n.day, null, {}], ...(n.answered === null ? [] : [["kept", n.answered, null, { qty: n.kept }]])]);
+    }
+}
+
 // ---- ts/src/medlinks.js
 
 
@@ -13990,6 +14458,8 @@ class MedJoinView {
 
 
 
+
+
 const S = { online: true, fail: false, type: "shop", tier: "plus", country: "", realUser: false, practice: false, dark: false, lang: "en", view: "waiting", p: "", f: {}, sure: false, msg: null, ticks: 0 };
 const W = new Words(DATA.i18n, () => S.lang);
 const t = W.t;
@@ -14011,7 +14481,7 @@ const CLINIC_DAY = 1440, now = () => Math.floor(Date.now() / 60_000);
 const ITEMS = ["Amoxicillin", "Ibuprofen", "Paracetamol", "Warfarin"], TESTS = MED_SAMPLE_TESTS.map((x) => x.id);
 const LIST = () => ({ day: now() - 3 * CLINIC_DAY, of: { Amoxicillin: ["penicillin"], Ibuprofen: ["anti-inflammatory"], Paracetamol: ["paracetamol"], Warfarin: ["thinner"] }, clash: [["thinner", "anti-inflammatory"]] });
 const ROOMS = ["1", "2", "3"];
-let M, P, KIOSK, BOARD, DESK, COV, NAMES = {}, sent = 0, TRACK = {};
+let M, P, KIOSK, BOARD, DESK, COV, LETTERS, POST, BILLS, INSURER, NAMES = {}, sent = 0, TRACK = {};
 function seed() {
     let at = now() - 60;
     const c = () => at;
@@ -14079,6 +14549,14 @@ function seed() {
     cover(lina, "M-1043");
     DESK.L.send({ id: "K-1", insurer: "sample", member: "M-1042", place: "north", code: "C1", day: d0 - 6, cents: VISIT });
     DESK.decide("Ines", "K-1", "refused", { why: t("hc_cv_why") });
+    DESK.rule("Ines", "sample", ["C1"], 10 * VISIT);
+    LETTERS = new MedSandPost(() => S.online, () => Math.floor(Date.now() / 1000));
+    LETTERS.fromCover(DESK, "sample");
+    const always = () => true, desk = LETTERS.door("sample", always);
+    POST = new LiveMedPost("north", LETTERS.door("north"), (by) => M.roleOf(by) ?? "", () => S.online, LETTERS.kept("north", TEAM.map((x) => x.role)));
+    BILLS = new MedPlacePost(POST);
+    INSURER = new MedCoverPost(DESK, new LiveMedPost("sample", desk, () => "senior", always, LETTERS.kept("sample", ["senior"])), desk);
+    INSURER.sync();
     at = 0;
     sent = M.log.size;
     LISTEN = new LiveListening(M, now);
@@ -14088,6 +14566,15 @@ function seed() {
     cloudSeed(omar, alma);
     taskSeed(omar, alma, lina);
 }
+async function insurerSays() { const I = INSURER; await I.P.round("Ines"); I.sync(); const n = I.runRule().yes.length, q = DESK.waitingApprovals("sample").filter((x) => !I.P.waits("approval", x.id)); for (const x of q)
+    I.answerApproval("Ines", x.id, true); if (n || q.length) {
+    await I.P.round("Ines");
+    I.sync();
+} }
+const memberOf = (x) => x.go.do === "send" ? String(x.go.body["member"] ?? "") : x.go.do === "answer" ? String(POST.letter(x.go.kind, x.go.id)?.body["member"] ?? "") : "";
+const PO = new MedPostView({ t, esc, me: () => me(), open: () => GATE.open, hidden: () => hidden(), online: () => S.online, screen: () => $("#screen"), draw: () => draw(), who: (id) => who(id), leads: () => M.can(me(), "bill"),
+    label: (x) => { const b = x.go.do === "send" ? x.go.body : x.go.do === "answer" ? POST.letter(x.go.kind, x.go.id)?.body ?? {} : {}; return `${C.money(Number(b["cents"] ?? 0))} · ${x.go.do !== "recall" && x.go.kind === "approval" ? t("hc_cv_scan") : t("hc_cover")}`; },
+    sync: () => undefined }, () => POST);
 const CARD_SAMPLE = "K7P2M9QRT4WXH3VA";
 let CLOUD, SYNC, CDESK;
 function cloudSeed(omar, alma) {
@@ -14340,13 +14827,15 @@ function coverCard(p) {
     const l = coverOf(p);
     if (!l)
         return card("cover", t("hc_cover"), `<div class="inline">${field("member", t("hc_cv_number"), "M-1041", { max: 20 })}${btn("cv_link", t("hc_add"))}</div>`);
-    const { answer: a, fresh } = COV.check(l.insurer, l.member, "C1"), price = COV.price(l.insurer, l.member, "C1", VISIT), scan = `Q-${l.member}`, q = DESK.approvals.get(scan), claims = DESK.claimsOf(l.insurer).filter((c) => c.member === l.member);
-    const bill = M.of(p, "bill").find((b) => { const id = claimId(b.id); return !DESK.L.claims.has(id) && !COV.waiting(`c:${id}`); }), queued = M.of(p, "bill").filter((b) => COV.waiting(`c:${claimId(b.id)}`)).length, on = a && (a.state === "covered" || a.state === "grace");
-    return card("cover", t("hc_cover"), `<p><strong>${esc(`${t("hc_cv_insurer")} · ${l.member}`)}</strong> ${a ? `<span class="tag">${esc(coverWord(a.state))}</span>` : ""}</p>${a ? (fresh ? "" : `<p class="sub">${esc(t("hc_cv_old", { day: cvDay(a.day) }))}</p>`) : `<p class="sub">${esc(t("hc_cv_waits"))}</p>`}
+    const { answer: a, fresh } = COV.check(l.insurer, l.member, "C1"), price = COV.price(l.insurer, l.member, "C1", VISIT), scan = `Q-${l.member}`, q = POST.letter("approval", scan, l.insurer), claims = POST.letters("claim").filter((c) => c.to === l.insurer && c.body["member"] === l.member), pays = M.can(me(), "bill");
+    const bill = M.of(p, "bill").some((b) => { const id = claimId(b.id); return !POST.letter("claim", id) && !POST.waits("claim", id); }), on = a && (a.state === "covered" || a.state === "grace"), free = (state) => claims.find((c) => c.state === state && !POST.waits("claim", c.id));
+    const row = (c) => { const h = c.history.at(-1), said = [...c.history].reverse().find((x) => typeof x.d["pays"] === "number"), why = h.by && typeof h.d["why"] === "string" ? `${h.by}: ${h.d["why"]}` : ""; return line(`${C.money(Number(c.body["cents"]))} · ${cvDay(Number(c.body["day"]))}`, why || (said ? C.money(Number(said.d["pays"])) : ""), `<span class="tag">${esc(c.state === "appealed" ? t("hc_cv_again") : claimWord(c.state))}</span>`); };
+    return `${card("cover", t("hc_cover"), `<p><strong>${esc(`${t("hc_cv_insurer")} · ${l.member}`)}</strong> ${a ? `<span class="tag">${esc(coverWord(a.state))}</span>` : ""}</p>${a ? (fresh ? "" : `<p class="sub">${esc(t("hc_cv_old", { day: cvDay(a.day) }))}</p>`) : `<p class="sub">${esc(t("hc_cv_waits"))}</p>`}
     ${price && on ? `<p>${esc(t("hc_cv_about", { a: C.money(price.insurer), b: C.money(price.person) }))}</p><p class="sub">${esc(t("hc_cv_decides"))}</p>` : ""}
-    ${list(claims.map((c) => line(`${C.money(c.cents)} · ${cvDay(c.day)}`, c.why ? `${c.by}: ${c.why}` : c.pays ? C.money(c.pays) : "", `<span class="tag">${esc(DESK.appeals.get(c.id)?.open ? t("hc_cv_again") : claimWord(c.state))}</span>`)), "").replace('<p class="sub"></p>', "")}
-    ${claims.some((c) => c.state === "refused" && !DESK.appeals.has(c.id)) ? `<div class="inline">${field("cv_why", t("hc_cv_right"), t("hc_cv_right_hint"), { max: 200 })}${btn("cv_appeal", t("hc_cv_look"))}</div>` : ""}
-    ${queued ? `<p class="sub">${esc(t("hc_cv_waits"))}</p>` : ""}<div class="acts">${on && bill ? btn("cv_claim", t("hc_cv_send"), true) : ""}${q ? `<span class="tag">${esc(`${t("hc_cv_scan")} · ${q.answer ? t(q.answer.ok ? "hc_cv_yes" : "hc_cv_no") : t("hc_cv_sent")}`)}</span>` : COV.waiting(`a:${scan}`) ? `<span class="tag">${esc(t("hc_cv_waits"))}</span>` : on ? btn("cv_scan", `${t("hc_cv_scan")} · ${t("hc_cv_ask_scan")}`) : ""}</div><p class="sub">${esc(t("hc_cv_urgent"))}</p>`);
+    ${claims.length ? list(claims.map(row), "") : ""}
+    ${pays && free("asked") ? `<div class="inline">${field("cv_answer", t("hc_cv_asked"), t("hc_cv_right_hint"), { max: 200 })}${btn("cv_mend", t("hc_cv_send"))}</div>` : ""}
+    ${pays && free("refused") ? `<div class="inline">${field("cv_why", t("hc_cv_right"), t("hc_cv_right_hint"), { max: 200 })}${btn("cv_appeal", t("hc_cv_look"))}</div>` : ""}
+    <div class="acts">${pays && on && bill ? btn("cv_claim", t("hc_cv_send"), true) : ""}${q ? `<span class="tag">${esc(`${t("hc_cv_scan")} · ${t(q.state === "yes" ? "hc_cv_yes" : q.state === "no" ? "hc_cv_no" : "hc_cv_sent")}`)}</span>` : POST.waits("approval", scan) ? "" : on ? btn("cv_scan", `${t("hc_cv_scan")} · ${t("hc_cv_ask_scan")}`) : ""}</div><p class="sub">${esc(t("hc_cv_urgent"))}</p>`)}${PO.html((x) => memberOf(x) === l.member)}`;
 }
 const claimId = (bill) => `K-${bill.replace(":", "-").toUpperCase()}`;
 const twoWord = (p, born) => [NAMES[p] ?? name(p), born].filter(Boolean).join(" · ");
@@ -14497,6 +14986,8 @@ function act(a) {
         draw();
         return;
     }
+    if (PO.act(a))
+        return;
     if (TODO.act(a))
         return;
     if (a.startsWith("hl:")) {
@@ -14641,22 +15132,22 @@ function act(a) {
         const l = coverOf(p);
         if (l)
             for (const b of M.of(p, "bill"))
-                if (!DESK.L.claims.has(claimId(b.id)))
-                    COV.claim({ id: claimId(b.id), ...l, code: "C1", day: Math.floor(b.at / 1440), cents: Number(b.d.cents) });
+                if (!POST.letter("claim", claimId(b.id)) && !POST.waits("claim", claimId(b.id)))
+                    BILLS.claim(u, l.insurer, { id: claimId(b.id), member: l.member, code: "C1", day: Math.floor(b.at / 1440), cents: Number(b.d.cents) });
         done();
     }
     else if (k === "cv_scan") {
         const l = coverOf(p);
         if (l)
-            COV.approval({ id: `Q-${l.member}`, ...l, code: "S1", cents: 8 * VISIT, emergency: false });
+            BILLS.approval(u, l.insurer, { id: `Q-${l.member}`, member: l.member, code: "S1", cents: 8 * VISIT, emergency: false });
         done();
     }
-    else if (k === "cv_appeal") {
-        const l = coverOf(p), c = DESK.claimsOf("sample").find((x) => x.member === l?.member && x.state === "refused" && !DESK.appeals.has(x.id));
-        if (!f("cv_why"))
-            need("cv_why");
-        else if (c && DESK.askAppeal(c.id, f("cv_why")).ok)
-            done("cv_why");
+    else if (k === "cv_appeal" || k === "cv_mend") {
+        const l = coverOf(p), w = k === "cv_mend", box = w ? "cv_answer" : "cv_why", c = POST.letters("claim").find((x) => x.body["member"] === l?.member && x.state === (w ? "asked" : "refused") && !POST.waits("claim", x.id));
+        if (!f(box))
+            need(box);
+        else if (c && (w ? BILLS.mend(u, c.id, f(box)) : BILLS.appeal(u, c.id, f(box))).ok)
+            done(box);
     }
     else if (k === "again") {
         const n = M.patients().includes(v) ? KIOSK.atDesk(u, v, { lang: S.lang }) : null;
@@ -14901,11 +15392,12 @@ function act(a) {
     refresh();
     tell();
     draw();
+    void PO.kick();
 }
 function panel() {
     $("#panel").innerHTML = panelHtml(["online", "firstopen", "country", "dark", "lang", "turn"], S, W, C) + DEV.control() + hardwareNoneHtml(t);
     $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
-    stateButtons($("#stateButtons"), ["lock_screen", "duress", "waiting", "calling", "look_for", "visit", "heard", "cover", "cover_no", "allergy_warning", "critical", "medicines", "tests", "open", "calls", "feels_ill", "elsewhere", "own_code", "life", "set_aside", "same_person", "parting", "parted", "for_you", "links", "devices", "new_device"], (k) => {
+    stateButtons($("#stateButtons"), ["lock_screen", "duress", "waiting", "calling", "look_for", "visit", "heard", "cover", "cover_no", "waits_to_go", "not_accepted", "allergy_warning", "critical", "medicines", "tests", "open", "calls", "feels_ill", "elsewhere", "own_code", "life", "set_aside", "same_person", "parting", "parted", "for_you", "links", "devices", "new_device"], (k) => {
         MEDJOIN.on = false;
         if (k === "new_device") {
             GATE.lockNow();
@@ -14925,6 +15417,8 @@ function panel() {
             return;
         }
         GATE.goAfterPin(() => {
+            S.online = k !== "waits_to_go";
+            panel();
             seed();
             S.msg = null;
             S.f = {};
@@ -15007,6 +15501,17 @@ function panel() {
                     BOARD.next("ama", "1");
                 }
             }
+            if (k === "waits_to_go" || k === "not_accepted") {
+                S.view = "patient";
+                S.p = alma;
+                const id = claimId("tab:1");
+                if (k === "not_accepted")
+                    LETTERS.no.set(id, "changed");
+                BILLS.claim("rosa", "sample", { id, member: "M-1041", code: "C1", day: coverDay(), cents: VISIT });
+                BILLS.approval("rosa", "sample", { id: "Q-M-1041", member: "M-1041", code: "S1", cents: 8 * VISIT, emergency: false });
+                look();
+                void PO.kick();
+            }
             if (k === "cover" || k === "cover_no") {
                 S.view = "patient";
                 S.p = k === "cover" ? alma : omar;
@@ -15064,8 +15569,8 @@ function main() {
     } if (panelChange(e.target, S, DATA))
         panel(); if (c.dataset["ctl"] === "turn")
         turnNow(); draw(); });
-    window.setInterval(() => { S.ticks += 1; LOG.tick(S.online, false, S.ticks, () => undefined); TODO.tick(Date.now()); MEDLINKS.tick(Date.now(), tabs().includes("links")); MEDDEVS.tick(Date.now(), tabs().includes("devices")); if (COV.flush() && GATE.open && S.view === "patient" && !(document.activeElement instanceof HTMLInputElement))
-        draw(); const el = document.getElementById("log"); if (el && S.ticks % 3 === 0)
+    window.setInterval(() => { S.ticks += 1; LOG.tick(S.online, false, S.ticks, () => undefined); TODO.tick(Date.now()); MEDLINKS.tick(Date.now(), tabs().includes("links")); MEDDEVS.tick(Date.now(), tabs().includes("devices")); if (S.ticks % 15 === 0)
+        void insurerSays(); PO.tick(Date.now()); const el = document.getElementById("log"); if (el && S.ticks % 3 === 0)
         el.innerHTML = LOG.html(esc, chip, t("no_events")); if (GATE.tick()) {
         CDESK.clear();
         draw();

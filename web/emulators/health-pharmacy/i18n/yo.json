@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "c49701103cec48fd6e46d93d28a635dcd2f79190921e91b18fbbe3257b1e9078",
+ "source_sha256": "e86aebd3d86b761138ef2fad8ba31a16ce7d91d8a758b3d06f710173b1828718",
  "texts": {
   "ma_again": "Tún kọ oògùn náà",
   "ma_answer": "Ìdáhùn rẹ",
@@ -92,6 +92,8 @@
   "rx_recalls": "Àwọn oògùn tí a dá padà",
   "rx_received": "A ti gbà á",
   "rx_right": "Páálí tó tọ́",
+  "rx_s_again": "Tún fi ránṣẹ́",
+  "rx_s_money": "Dá owó padà",
   "rx_s_ordered": "Tí a ti fi ránṣẹ́",
   "rx_s_promised": "A ṣèlérí fún {day}",
   "rx_s_refused": "A kọ̀ ọ́",

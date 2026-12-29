@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "c49701103cec48fd6e46d93d28a635dcd2f79190921e91b18fbbe3257b1e9078",
+ "source_sha256": "e86aebd3d86b761138ef2fad8ba31a16ce7d91d8a758b3d06f710173b1828718",
  "texts": {
   "ma_again": "Prescribe again",
   "ma_answer": "Your answer",
@@ -92,6 +92,8 @@
   "rx_recalls": "Recalls",
   "rx_received": "Received",
   "rx_right": "Right pack",
+  "rx_s_again": "Send it again",
+  "rx_s_money": "Give the money back",
   "rx_s_ordered": "Sent",
   "rx_s_promised": "Promised for {day}",
   "rx_s_refused": "Refused",

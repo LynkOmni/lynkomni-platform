@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "c49701103cec48fd6e46d93d28a635dcd2f79190921e91b18fbbe3257b1e9078",
+ "source_sha256": "e86aebd3d86b761138ef2fad8ba31a16ce7d91d8a758b3d06f710173b1828718",
  "texts": {
   "ma_again": "फिर से दवा लिखें",
   "ma_answer": "आपका जवाब",
@@ -92,6 +92,8 @@
   "rx_recalls": "वापस मँगाई गई दवाएँ",
   "rx_received": "प्राप्त",
   "rx_right": "सही पैक",
+  "rx_s_again": "फिर से भेजें",
+  "rx_s_money": "पैसे लौटाएँ",
   "rx_s_ordered": "भेजे गए",
   "rx_s_promised": "वादा: {day}",
   "rx_s_refused": "मना कर दी गई",

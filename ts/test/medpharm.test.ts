@@ -89,8 +89,15 @@ test("what ends soon, what has ended, and a delivery that does not fit its batch
 test("running low: what is coming is counted, so nothing is ordered twice, and the supplier sees no patient", () => {
   const { M, P, orders } = place(); ok(M.receive("pia", "para", "A", 30, T0 + 90 * D)); ok(P.level("pia", "para", 50, 200)); assert.equal(why(P.level("pia", "para", 50, 50)), "whole_number");
   assert.deepEqual(P.low(), [{ item: "para", usable: 30, min: 50, coming: 0, order: 170 }]); // 200 - 30
-  const o = ok(P.order("pia", [{ item: "para", qty: 170 }])); assert.equal(P.low()[0]!.order, 0); assert.deepEqual(orders, [{ ref: "O-1", lines: [{ item: "para", qty: 170 }] }]);
+  const o = ok(P.order("pia", [{ item: "para", qty: 170 }])); assert.equal(P.low()[0]!.order, 0); assert.deepEqual(orders, [{ ref: "O-A-1", lines: [{ item: "para", qty: 170 }] }]);
   ok(M.receive("pia", "para", "B", 170, T0 + 300 * D)); ok(P.here("pia", o.ref)); ok(P.here("pia", o.ref)); assert.equal(P.coming("para"), 0); assert.deepEqual(P.low(), []);
+});
+
+test("a refused order is never waited for, and two tablets never give the same number", () => {
+  const { M, P } = place(); ok(M.receive("pia", "para", "A", 30, T0 + 90 * D)); ok(P.level("pia", "para", 50, 200)); const o = ok(P.order("pia", [{ item: "para", qty: 170 }])); assert.equal(P.coming("para"), 170);
+  P.agreed = () => [{ item: "para", qty: 100 }]; assert.deepEqual([P.coming("para"), P.low()[0]!.order], [100, 0]);          // 30 + 100 is over 50
+  P.agreed = () => []; assert.deepEqual([P.coming("para"), P.low()[0]!.order], [0, 170]);                                    // refused: 200 - 30 is asked again
+  assert.equal(ok(P.order("pia", [{ item: "para", qty: 1 }], `${o.ref}-R`)).ref, "O-A-1-R"); assert.equal(ok(P.order("pia", [{ item: "para", qty: 1 }])).ref, "O-A-2");
 });
 
 test("about to run out: drafted by the pharmacy, decided by a doctor, checked again as new", () => {
