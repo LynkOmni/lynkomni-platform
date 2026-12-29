@@ -14,12 +14,15 @@ type Card = (x: MkListing, more?: string) => string;
 
 export function mavTopicsHtml(all: readonly MkListing[], pic: (x: MkListing) => string, o: MkLook): string {
   const { t, esc } = o, rows = marTopics.map((id) => ({ id, items: marTopic(all, id) })).filter((x) => x.items.length); if (!rows.length) return "";
-  return `<section class="mk-topics" aria-labelledby="mkTopics"><h2 id="mkTopics">${esc(t("mko_t_title"))}</h2><ul data-order="fixed" data-why="most_used">${rows.map((r) => `<li><button type="button" class="mk-topic" data-act="mk:topic:${r.id}"><span class="mk-topicpics" aria-hidden="true">${r.items.map((i) => all.find((x) => x.id === i)!).sort((a, b) => Number(!!b.pic) - Number(!!a.pic)).slice(0, 3).map(pic).join("")}</span><strong>${esc(t(`mko_t_${r.id}`))}</strong></button></li>`).join("")}</ul></section>`;
+  return `<section class="mk-topics" aria-labelledby="mkTopics"><h2 id="mkTopics">${esc(t("mko_t_title"))}</h2><ul data-order="fixed" data-why="most_used">${rows.map((r) => `<li><button type="button" class="mk-topic" data-act="mk:topic:${r.id}"><span class="mk-topicpics" aria-hidden="true">${r.items.map((i) => all.find((x) => x.id === i)!).sort((a, b) => Number(!!b.pic) - Number(!!a.pic)).slice(0, 3).map(pic).join("")}</span><strong>${esc(t(mavTopicWord(r.id)))}</strong></button></li>`).join("")}</ul></section>`;
 }
 export function mavTopicHtml(id: string, all: readonly MkListing[], card: Card, o: MkLook): string {
   const { t, esc } = o, items = marTopic(all, id);
-  return `<h1>${esc(t(`mko_t_${id}`))}</h1>${items.length ? `<ul class="mk-list" data-order="fixed" data-why="most_used">${items.map((i) => card(all.find((x) => x.id === i)!)).join("")}</ul><p class="mk-note">${esc(t("mko_t_how"))}</p>` : `<div class="mk-empty">${o.icon("ui-search")}<p><strong>${esc(t("mk_none"))}</strong></p><button type="button" class="${o.btn.primary}" data-act="mk:home">${esc(t("mk_browse"))}</button></div>`}`;
+  return `<h1>${esc(t(mavTopicWord(id)))}</h1>${items.length ? `<ul class="mk-list" data-order="fixed" data-why="most_used">${items.map((i) => card(all.find((x) => x.id === i)!)).join("")}</ul><p class="mk-note">${esc(t("mko_t_how"))}</p>` : `<div class="mk-empty">${o.icon("ui-search")}<p><strong>${esc(t("mk_none"))}</strong></p><button type="button" class="${o.btn.primary}" data-act="mk:home">${esc(t("mk_browse"))}</button></div>`}`;
 }
+/** Each topic of the register in words; all of them, so a new one is named here first. */
+const TOPIC: Record<string, string> = { family_meal: "mko_t_family_meal", school: "mko_t_school", new_home: "mko_t_new_home", for_a_child: "mko_t_for_a_child", celebration: "mko_t_celebration", look_good: "mko_t_look_good", farm: "mko_t_farm", out_and_about: "mko_t_out_and_about" };
+export const mavTopicWord = (id: string): string => TOPIC[id] ?? "mko_t_title";
 const WHY: Record<string, string> = { price: "mk_s_price_low", unit: "mk_best_value", stars: "mk_s_rating" };
 /** In a category: how much, how it should reach them, then at most three items with the reason beside each. */
 export function mavGuideHtml(category: string, currency: string, all: readonly MkListing[], s: MavState, card: Card, o: MkLook): string {

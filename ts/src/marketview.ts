@@ -2,7 +2,7 @@
  *  compare, the baskets (one for each shop) and how an order is received, with the full amount before paying. Every rule is
  *  ts/src/market.ts; the payment itself is the shared pay focus frame (ts/src/personframe.ts). Words: web/market (prefix mk_). */
 import { MARKET } from "./market.generated.js";
-import { mavGuideHtml, mavListHtml, mavStart, mavTap, mavTopicHtml, mavTopicsHtml, type MavList, type MavState } from "./marketaroundview.js";
+import { mavGuideHtml, mavListHtml, mavStart, mavTap, mavTopicHtml, mavTopicsHtml, mavTopicWord, type MavList, type MavState } from "./marketaroundview.js";
 import { mcaHtml } from "./marketcarryview.js";
 import { mcaProblem } from "./marketcarry.js";
 import type { AdOpen } from "./openhours.js";
@@ -103,7 +103,7 @@ export function mkPlaceName(p: MkPlace, s: MkState, w: MkWorld, t: MkLook["t"]):
     case "links": return t("mkd_pl_title");
     case "receive": return shop(p.shop);
     case "offers": return t("mko_offers");
-    case "topic": return t(`mko_t_${p.id}`);
+    case "topic": return t(mavTopicWord(p.id));
     case "compare": return t("mk_compare");
     case "basket": return t("mk_basket");
     case "saved": return s.lists.find((l) => l.id === p.list)?.name || t("mk_saved");
