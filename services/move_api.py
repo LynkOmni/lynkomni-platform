@@ -10,12 +10,49 @@ import time
 import uuid
 
 from contract.tools.validate_contract import uuid7
-from core import developers as D
+from core import api_fields as F, developers as D
 from services.api_routes import _ask, _epoch, _fit, _show
+from services.improvements import Table
 
 LAND, SEA, AIR = ("vehicle", "rail", "equipment", "animal", "thing"), ("vessel",), ("aircraft", "drone")
 STEPS = ("picked_up", "at_hub", "on_the_way", "out_for_delivery", "at_pickup_point")
 SEEN_S = 86400                                             # a place older than a day is not where it is
+
+
+class Held:
+    """What a service's own device or page keeps and the cloud does not, held here only so that an allowed app can read it. The service
+    hands in the whole list each time (ts/src/apihold.ts); an older one never replaces a newer one. A row holds exactly the published
+    fields of its permission, so a name, a learner, a tenant or a teacher cannot come in."""
+    SCOPES = ("school:timetable.read", "school:marks.read", "property:properties.read", "property:units.read", "guard:rules.read")
+    MOST, LONGEST, WIDEST = 20_000, 80, 2**53 - 1
+
+    def __init__(s, platform):
+        s.p, s.rows = platform, Table(platform.c.store.db, "api_held")
+
+    def put(s, m, scope, at, rows):
+        if scope not in s.SCOPES or type(at) is not int or not isinstance(rows, list) or len(rows) > s.MOST:
+            raise ValueError("a list this service may hand in, with its time")
+        want = F.F["gives"][scope]
+        for r in rows:
+            if not isinstance(r, dict) or set(r) != set(want):
+                raise ValueError("a row has exactly the published fields")
+            for k, kind in want.items():
+                v = r[k]
+                if v is None and kind.endswith("?"):
+                    continue
+                if not F.IS[kind.rstrip("?")](v) or (isinstance(v, str) and len(v) > s.LONGEST) or (type(v) is int and not -s.WIDEST <= v <= s.WIDEST):
+                    raise ValueError(f"{k} is not as published")
+        if len({r["id"] for r in rows}) != len(rows):
+            raise ValueError("each record once")
+        k, had = f"{m}|{scope}", s.rows.get(f"{m}|{scope}")
+        if had is not None and had["at"] >= at:
+            return False
+        s.rows.put(k, {"at": at, "rows": rows})
+        return True
+
+    def get(s, m, scope):
+        x = s.rows.get(f"{m}|{scope}")
+        return list(x["rows"]) if x else []
 
 
 def register(p):
@@ -260,3 +297,10 @@ def register(p):
         """Each agreement once for each day its rent is due. Only whether something is still open: LynkProperty's own books hold the figures."""
         return [{"id": D.fingerprint("GET", k, None)[:16], "lease": r["lease"], "due_day": r["due"], "open": r["open"]} for k, r in p.property.rents.items() if r["m"] == m]
     reads("property:leases.read", rents)
+
+    # ---- what the services hand in themselves
+    held = p.api_held = Held(p)
+    for scope in Held.SCOPES:
+        if scope != "guard:rules.read":
+            reads(scope, lambda m, scope=scope: held.get(m, scope))
+    reads("guard:rules.read", lambda m: [r for r in held.get(m, "guard:rules.read") if r["id"] in {u for u, _, _ in units(m, LAND + SEA + AIR)}])

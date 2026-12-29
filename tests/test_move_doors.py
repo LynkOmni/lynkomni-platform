@@ -31,7 +31,16 @@ def fill(t):
     for mark in ("present", "present", "late", "absent"):
         a("RegisterMarked", {"class": "4A", "learner": U(), "mark": mark})
     p.property.report(m, "job1", "flat-3", "gas", now=T); p.property.bill(m, "lease1", "tenant1", "2027-02-01", True)
+    for scope, row in HELD.items():
+        p.api_held.put(m, scope, T, [{**row, "id": x["vehicle"]} if scope.startswith("guard") else row])
     return x
+
+
+HELD = {"school:timetable.read": {"id": "4A.0.2", "group": "4A", "subject": "Maths", "room": "R1", "weekday": 0, "period": 2},
+        "school:marks.read": {"id": "w1", "group": "4A", "subject": "Maths", "term": "t1", "most_points": 20, "marked": 4, "waiting": 27, "average_bp": None},
+        "property:properties.read": {"id": "p1", "kind": "homes", "country": "RW", "currency": "RWF", "units": 6, "free": 1},
+        "property:units.read": {"id": "u1", "place": "p1", "kind": "flat", "area": 54, "status": "let", "free_from": None},
+        "guard:rules.read": {"id": "", "moved_m": 100, "from_minute": 360, "until_minute": 1320, "has_area": False}}
 
 
 class Doors(Base):
@@ -140,6 +149,23 @@ class Doors(Base):
                 self.assertEqual(set(r), set(want), s)
                 for k, kind in want.items():
                     self.assertTrue(Shape.fits(None, kind, r[k]), (s, k, r[k]))
+
+    def test_what_a_service_hands_in_is_whole_newer_and_without_a_name(self):
+        h, row = self.p.api_held, HELD["property:units.read"]
+        self.assertFalse(h.put(self.biz, "property:units.read", T - 1, []))                              # an older list, late from a device without internet
+        self.assertEqual(self.one("property:units.read"), row)
+        for bad in ({**row, "tenant": "Ana"}, {k: v for k, v in row.items() if k != "area"}, {**row, "area": 5.5}, {**row, "status": "x" * 81}):
+            with self.assertRaises(ValueError):
+                h.put(self.biz, "property:units.read", T + 1, [bad])
+        with self.assertRaises(ValueError):
+            h.put(self.biz, "property:units.read", T + 1, [row, row])
+        with self.assertRaises(ValueError):
+            h.put(self.biz, "crm:contacts.read", T + 1, [])
+        self.assertTrue(h.put(self.biz, "property:units.read", T + 1, []))
+        self.assertEqual(self.ok("property:units.read")["records"], [])
+        self.assertEqual(self.one("guard:rules.read")["moved_m"], 100)
+        self.p.location.remove_unit(self.biz, "owner", self.x["vehicle"], now=T)
+        self.assertEqual(self.ok("guard:rules.read")["records"], [])                                     # the rules of a unit go with it
 
     def test_another_business_sees_nothing(self):
         for s in self.scopes:

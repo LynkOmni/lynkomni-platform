@@ -453,6 +453,47 @@ type SurveyAnswersAnswers struct {
 	Choice   *string `json:"choice,omitempty"`
 	Written  bool    `json:"written"`
 }
+type SchoolTimetable struct {
+	Id      string `json:"id"`
+	Group   string `json:"group"`
+	Subject string `json:"subject"`
+	Room    string `json:"room"`
+	Weekday int64  `json:"weekday"`
+	Period  int64  `json:"period"`
+}
+type SchoolMarks struct {
+	Id         string `json:"id"`
+	Group      string `json:"group"`
+	Subject    string `json:"subject"`
+	Term       string `json:"term"`
+	MostPoints int64  `json:"most_points"`
+	Marked     int64  `json:"marked"`
+	Waiting    int64  `json:"waiting"`
+	AverageBp  *int64 `json:"average_bp,omitempty"`
+}
+type PropertyProperties struct {
+	Id       string `json:"id"`
+	Kind     string `json:"kind"`
+	Country  string `json:"country"`
+	Currency string `json:"currency"`
+	Units    int64  `json:"units"`
+	Free     int64  `json:"free"`
+}
+type PropertyUnits struct {
+	Id       string  `json:"id"`
+	Place    string  `json:"place"`
+	Kind     string  `json:"kind"`
+	Area     int64   `json:"area"`
+	Status   string  `json:"status"`
+	FreeFrom *string `json:"free_from,omitempty"`
+}
+type GuardRules struct {
+	Id          string `json:"id"`
+	MovedM      int64  `json:"moved_m"`
+	FromMinute  *int64 `json:"from_minute,omitempty"`
+	UntilMinute *int64 `json:"until_minute,omitempty"`
+	HasArea     bool   `json:"has_area"`
+}
 type TraceShipments struct {
 	Id          string  `json:"id"`
 	Order       *string `json:"order,omitempty"`

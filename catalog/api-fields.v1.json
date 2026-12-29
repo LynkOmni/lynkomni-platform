@@ -3,6 +3,11 @@
  "agreed": "owner, 23 December 2026 (leaders assigned) and 16 December 2026 (beat the leader, blueprint 112); built by lane M1 in section 11",
  "rule": "What each built permission gives and takes, so the documentation, the API description and the software kits say exactly what the service does. A test compares every real answer with this list: a field that is not here fails, and so does one that is missing. Types: text, whole (a whole number), money (whole, in the smallest unit), yesno, time (seconds, UTC), day (YYYY-MM-DD), list, object. A question mark means it can be empty. Nothing here is ever a name of a person, a contact, a PIN, pay, health or anyone's position; the places and corners of LynkMap are the business's own shop, gate or area, put there by it.",
  "gives": {
+  "school:timetable.read": {"id": "text", "group": "text", "subject": "text", "room": "text", "weekday": "whole", "period": "whole"},
+  "school:marks.read": {"id": "text", "group": "text", "subject": "text", "term": "text", "most_points": "whole", "marked": "whole", "waiting": "whole", "average_bp": "whole?"},
+  "property:properties.read": {"id": "text", "kind": "text", "country": "text", "currency": "text", "units": "whole", "free": "whole"},
+  "property:units.read": {"id": "text", "place": "text", "kind": "text", "area": "whole", "status": "text", "free_from": "text?"},
+  "guard:rules.read": {"id": "text", "moved_m": "whole", "from_minute": "whole?", "until_minute": "whole?", "has_area": "yesno"},
   "trace:shipments.read": {"id": "text", "order": "text?", "pieces": "whole", "scanned": "whole", "step": "text", "made_at": "time", "changed_at": "time", "promised_at": "time?", "early": "time?", "late": "time?", "is_late": "yesno", "delivered_at": "time?", "problems": "whole"},
   "trace:proof.read": {"id": "text", "delivered": "yesno", "hand_overs": "list"},
   "motion-land:units.read": {"id": "text", "kind": "text", "added_at": "time", "on_trip": "yesno", "lent_out": "yesno", "service_due": "yesno"},
