@@ -111,11 +111,23 @@ class OwnHelpMail:
         r = s.k.write(business, at[1]["customer"], at[1]["id"], words, origin=f"mail:{event}" if event else None) if words else {"ok": False}
         if r["ok"]: t = s._mark(s.k.of(business).find(r["id"]), True); s.k._keep(business, "email_in", t["ref"]); s.post(business, time.time())
         return True
-    def _send(s, business, t, kind, lines, now):
+    def _door_open(s): return (s.door or getattr(s.p.notifier.sender, "door", None)) is not None
+    def _out(s, t, m):
+        """The helper's files that passed their check and did not go yet, as many as one email carries: (their numbers, [(name, bytes)])."""
+        ids, files, left = [], [], R["out_mb"] * 1048576
+        for x in t["messages"]:
+            f = x.get("file")
+            if not f or x["from"] != "helper" or f["state"] not in ("safe", "warned") or f["id"] in m.get("files", ()) or len(files) >= R["files"]: continue
+            try: got = s.p.attachments.open(f["id"], {"id": t["customer"], "side": "person"}, download=True)
+            except (KeyError, PermissionError): ids.append(f["id"]); continue                                                     # taken back or no longer shared: it never goes
+            if len(got["data"]) > left: break
+            left -= len(got["data"]); ids.append(f["id"]); files.append((got["name"], got["data"]))
+        return ids, files
+    def _send(s, business, t, kind, lines, now, files=()):
         ref = s.db.execute("select ref from own_help_mail where customer=?", (t["customer"],)).fetchone(); door = s.door or getattr(s.p.notifier.sender, "door", None)
         if not ref or door is None: return False
         s.k.about[(t["customer"], kind)] = (business, t["id"]); more = s.k.letter(t["customer"], kind, t["lang"]); more.pop("link", None)        # their page needs an account; they answer this email instead
-        them = {"to": s.p.vault.get(ref[0]), **more, "lines": [*more.get("lines", []), *lines]}; desk = EmailDesk(door, lambda _: them, today=lambda: dt.datetime.fromtimestamp(now, dt.timezone.utc).date(), stopped=s.stopped)
+        them = {"to": s.p.vault.get(ref[0]), **more, "lines": [*more.get("lines", []), *lines], "files": files}; desk = EmailDesk(door, lambda _: them, today=lambda: dt.datetime.fromtimestamp(now, dt.timezone.utc).date(), stopped=s.stopped)
         return desk.send(t["customer"], kind, t["lang"]) == "sent"
     def post(s, business, now=None):
         """Everything the customers of email tickets have not been told yet, in order. What does not go stays for the next minute."""
@@ -124,9 +136,11 @@ class OwnHelpMail:
             m = t.get("mail")
             if not m or not t["customer"].startswith("mail-"): continue
             new = [(i, x["text"]) for i, x in enumerate(t["messages"]) if i >= m["upto"] and x["from"] in ("helper", "assistant") and "file" not in x and x["text"]]; was = dict(m)
-            if new:
+            ids, files = s._out(t, m) if s._door_open() else ([], [])
+            if ids and not files: m["files"] = [*m.get("files", []), *ids]
+            if new or files:
                 said = [" ".join(y.split()) for _, x in new for y in x.split("\n") if y.strip()]; said = [*said[:LINES - 1], " ".join(said[LINES - 1:])] if len(said) > LINES else said
-                if s._send(business, t, "own_help_answered", said, now): m.update(got=True, upto=new[-1][0] + 1)
+                if s._send(business, t, "own_help_answered", said, now, files): m.update(got=True, upto=new[-1][0] + 1 if new else m["upto"], files=[*m.get("files", []), *ids])
             elif not m["got"] and (not m["sure"] or s._send(business, t, "own_help_received", [], now)): m["got"] = True
             if t["step"] == "solved" and m["solved"] != t["solved"] and not [1 for i, _ in new if i >= m["upto"]] and s._send(business, t, "own_help_solved", [], now): m["solved"] = t["solved"]
             if m != was: sent += 1; s.k._keep(business, "email_out", t["ref"], now)

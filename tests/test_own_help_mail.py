@@ -67,7 +67,10 @@ class Desk(unittest.TestCase):
 
     def test_files_and_a_new_start_of_the_cloud(self):
         r = self.mail("See the paper", files=[("paper.pdf", PDF), ("bad.exe", b"MZ\x90\x00" + b"0" * 60)]); self.assertEqual(len(r["files"]), 2); self.assertIn(r["files"][0], ("safe", "warned")); self.assertEqual(r["files"][1], "refused")
-        t = self.tickets()[0]; self.assertEqual([m["file"]["name"] for m in t["messages"] if "file" in m][0], "paper.pdf"); self.assertEqual(self.k.send_file("kivu", "ama", t["id"], "f9", "x.pdf", 15, "0" * 64, now=MON)["why"], "email")
+        t = self.tickets()[0]; self.assertEqual([m["file"]["name"] for m in t["messages"] if "file" in m][0], "paper.pdf"); self.assertEqual(self.k.send_file("kivu", "ama", t["id"], "f9", "x.pdf", 11 * 1048576, "0" * 64, now=MON)["why"], "too_big")
+        import hashlib; n = len(self.out()); self.assertTrue(self.k.send_file("kivu", "ama", t["id"], "f8", "plan.pdf", len(PDF), hashlib.sha256(PDF).hexdigest(), now=MON)["ok"]); self.assertEqual(len(self.out()), n, "nothing goes before the check")
+        self.door.down = True; self.p.attachments.put_all("f8", {"id": "ama", "side": "staff"}, PDF); self.assertEqual(len(self.out()), n); self.door.down = False; self.M.post("kivu", MON + 60); self.M.post("kivu", MON + 120); self.assertEqual(len(self.out()), n + 1)
+        self.assertEqual([(x.get_filename(), x.get_content()) for x in self.out()[-1].iter_attachments()], [("plan.pdf", PDF)])
         self.k.desks.clear(); self.k.say("kivu", "ama", t["id"], "Seen", 9, now=MON + 60); self.assertIn("Seen", self.text(self.out()[-1]))
 
     def test_forgotten_means_the_address_too(self):

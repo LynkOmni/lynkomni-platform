@@ -238,7 +238,7 @@ class OwnHelpDesks:
         """The customer or the ticket's helper sends a file: it joins the ticket at once and is seen by the other side after its check."""
         d, at = s._desk(business), minute(time.time() if now is None else now); t = d.find(ticket)
         if not t: return no("not_found")
-        if t.get("mail") and who != t["customer"]: return no("email")                                             # an email carries words; a file of the business would never arrive
+        if t.get("mail") and who != t["customer"] and size > R["mail"]["out_mb"] * 1048576: return no("too_big")                                           # larger than an email carries
         r = d.attach(who, ticket, {"id": file, "name": str(name), "size": size}, at)
         if not r["ok"]: return r
         s._keep(business, "file_sent", t["ref"], now); return {**r, **s.p.attachments.start(t["ref"], {"id": who, "side": "person" if t["customer"] == who else "staff"}, file, name, size, sha256)}

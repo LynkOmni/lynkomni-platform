@@ -23,7 +23,7 @@ HERE = "_support"
 class SupportMail(OwnHelpMail):
     def __init__(s, p):
         s.p, s.db, s.door, s.stopped, s.about, s.desk = p, p.c.store.db, None, None, {}, LynkOmniDesk(p)
-        s.db.execute("create table if not exists support_mail(conv text primary key, addr text, sure int, got int, upto int, solved int)")
+        s.db.execute("create table if not exists support_mail(conv text primary key, addr text, sure int, got int, upto int, solved int)"); s.db.execute("create table if not exists support_mail_files(aid text primary key, conv text)")
 
     # ---- arriving: the shared arrive() asks these
     def address(s, business=HERE, brand="main"): return next(a for a, t in BOXES.items() if t == "general")
@@ -75,10 +75,26 @@ class SupportMail(OwnHelpMail):
         if s.db.execute("select 1 from support_mail where conv=?", (conv,)).fetchone(): return s.post(conv, now)
         n = sum(w["who"] == "person" for w in s.desk.words(conv)); s.about[(c["customer"], "support_answered")] = c["case_id"]
         return s.p.notifier.notify("support_answered", c["customer"], f"support_answered:{c['case_id']}:{n}", now, record=c["case_id"], lang=c["language"])
-    def _send(s, c, addr, kind, lines, now):
+    def file_checked(s, conv, aid, state):
+        """The helper's own file goes to someone who wrote by email once its check is done; one an email cannot carry is said in the ticket's log."""
+        if state not in ("safe", "warned") or not s.db.execute("select 1 from support_mail where conv=? and addr!=''", (conv,)).fetchone(): return
+        f = s.p.attachments.files.get(aid); c = s.p.support.get(conv)
+        if f["by"] in (c["customer"],) or str(f["by"]).startswith("email:"): return
+        if f["size"] > R["out_mb"] * 1048576: s.p.support._log(conv, "system", "file_too_big_for_email", {"file": aid}); return
+        s.db.execute("insert or ignore into support_mail_files values(?,?)", (aid, conv)); s.db.commit(); s.post(conv)
+    def _files_out(s, c):
+        """(their numbers, [(name, bytes)]) of the files that wait for this ticket, as many as one email carries."""
+        ids, files, left = [], [], R["out_mb"] * 1048576
+        for (aid,) in s.db.execute("select aid from support_mail_files where conv=? order by rowid limit ?", (c["conv"], R["files"])).fetchall():
+            try: got = s.p.attachments.open(aid, {"id": c["customer"], "side": "person"}, download=True)
+            except (KeyError, PermissionError): ids.append(aid); continue
+            if len(got["data"]) > left: break
+            left -= len(got["data"]); ids.append(aid); files.append((got["name"], got["data"]))
+        return ids, files
+    def _send(s, c, addr, kind, lines, now, files=()):
         door = s.door or getattr(s.p.notifier.sender, "door", None)
         if door is None: return False
-        them = {"to": s.p.vault.get(addr), "record": c["case_id"], "reply_to": s._back(c), "lines": lines}
+        them = {"to": s.p.vault.get(addr), "record": c["case_id"], "reply_to": s._back(c), "lines": lines, "files": files}
         return EmailDesk(door, lambda _: them, today=lambda: dt.datetime.fromtimestamp(now, dt.timezone.utc).date(), stopped=s.stopped).send(c["customer"], kind, c["language"]) == "sent"
     def post(s, conv=None, now=None):
         """Everything people who wrote by email have not been told yet, in order; what does not go stays for the next minute."""
@@ -86,9 +102,10 @@ class SupportMail(OwnHelpMail):
         for cv, addr, sure, got, upto, solved in s.db.execute("select conv,addr,sure,got,upto,solved from support_mail where addr!=''" + (" and conv=?" if conv else ""), (conv,) if conv else ()).fetchall():
             c, was = s.p.support.get(cv), (got, upto, solved)
             new = [(n, s.p.vault.get(r)) for n, r in s.db.execute("select n,ref from support_phone where conv=? and who!='person' and n>? order by n", (cv, upto))]
-            if new:
+            ids, files = s._files_out(c)
+            if new or files:
                 said = [" ".join(y.split()) for _, x in new for y in x.split("\n") if y.strip()]; said = [*said[:LINES - 1], " ".join(said[LINES - 1:])] if len(said) > LINES else said
-                if s._send(c, addr, "support_answered", said, now): got, upto = 1, new[-1][0]
+                if s._send(c, addr, "support_answered", said, now, files): got, upto = 1, new[-1][0] if new else upto; s.db.executemany("delete from support_mail_files where aid=?", [(i,) for i in ids])
             elif not got and (not sure or s._send(c, addr, "support_request_received", [E.words(c["language"])["em_support_sign_in"]], now)): got = 1
             if c["state"] == "resolved" and not solved and not [1 for n, _ in new if n > upto] and s._send(c, addr, "support_solved", [], now): solved = 1
             if (got, upto, solved) != was: sent += 1; s.db.execute("update support_mail set got=?,upto=?,solved=? where conv=?", (got, upto, solved, cv)); s.db.commit()

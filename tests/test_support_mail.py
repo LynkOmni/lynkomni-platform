@@ -63,6 +63,10 @@ class SupportByEmail(unittest.TestCase):
         self.assertNotIn("jean@example.com", json.dumps([tuple(x) for t in ("convs", "cases", "support_mail", "support_phone", "support_phone_of") for x in self.p.c.store.db.execute(f"select * from {t}")]))
         self.assertNotIn("print a receipt", json.dumps([e["payload"] for e in self.p.c.store.of("_support", "support.audit")])); self.assertEqual(self.m.forget("Jean@Example.com"), 1); self.assertEqual(self.m.desk.words(cv), []); self.assertEqual(self.S.get(cv)["customer"], "forgotten")
 
+    def test_a_helpers_file_goes_after_its_check(self):
+        import hashlib; pdf = b"%PDF-1.7 sample"; r = self.mail(); cv = self.conv(r["ticket"]); A = self.p.attachments; ann = {"id": "ann", "side": "staff"}; A.start(cv, ann, "g1", "steps.pdf", len(pdf), hashlib.sha256(pdf).hexdigest()); self.assertEqual(len(self.out()), 1)
+        A.put_all("g1", ann, pdf); self.m.post(now=MON + 60); self.assertEqual(len(self.out()), 2); self.assertEqual([x.get_filename() for x in self.out()[1].iter_attachments()], ["steps.pdf"])
+
     def test_a_business_is_reached_through_the_same_door(self):
         self.p.shared.set_role("kivu", "ama", "owner", "platform"); self.p.business.db.execute("insert into biz(lynkoid, username) values('kivu','kivu.fresh')"); self.p.own_help.start("kivu", "ama", "Ama", ["en"], "Help", "Shop", 0, MON)
         self.assertEqual(self.mail(to="Kivu <Kivu.Fresh+help@in.lynkomni.com>")["state"], "opened"); self.assertEqual(len(self.p.own_help.of("kivu").tickets), 1)

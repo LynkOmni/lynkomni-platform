@@ -6,6 +6,7 @@ no web loads. It holds the person's secret word, says why the person got it, and
 proof() says whether a domain may send; watch() says when a stream must pause. Nothing here sends: services/emails.py does."""
 import html
 import json
+import mimetypes
 import os
 import re
 from email.message import EmailMessage
@@ -120,10 +121,11 @@ def _own_style(look):
     return f"@media (prefers-color-scheme:dark){{.own{{background:{c['dark']['fill']}!important}}.own-t{{color:{c['dark']['on']}!important}}}}" if c else ""
 
 
-def compose(kind, lang, year, to=None, lines=(), record=None, path=None, word=None, business=None, reply_to=None, stop_url=None, link=None, look=None):
+def compose(kind, lang, year, to=None, lines=(), record=None, path=None, word=None, business=None, reply_to=None, stop_url=None, link=None, look=None, files=()):
     """One complete email of a kind. lines are short facts already in the reader's language (a device, a place, a time); path opens
     the signed-in account; link is the private LynkOmni link of someone who may have no account (a signer, a voter); word is the person's own secret word; stop_url is the one-tap stop of an optional email.
-    look dresses the email as the business's own (SUPPORT, services/own_look.py letter): its name, logo, readable colours, head and foot; what LynkOmni always says stays."""
+    look dresses the email as the business's own (SUPPORT, services/own_look.py letter): its name, logo, readable colours, head and foot; what LynkOmni always says stays.
+    files: [(name, bytes)] that passed the check, for someone who can open nothing on LynkOmni because they wrote by email."""
     k, T = KINDS[kind], REG["template"]
     if "email" not in k["channels"]:
         raise ValueError(f"{kind} does not go by email")
@@ -221,6 +223,9 @@ def compose(kind, lang, year, to=None, lines=(), record=None, path=None, word=No
         for t in ("light", "dark"):
             with open(brand.raster(f"email/{brand.choose_asset(place)}-{t}.png"), "rb") as f:
                 page.add_related(f.read(), "image", "png", cid=f"<{cid}-{t}>", filename=f"{cid}-{t}.png", disposition="inline")
+    for name, data in files:
+        kind_ = (mimetypes.guess_type(name)[0] or "application/octet-stream").split("/", 1)
+        m.add_attachment(data, kind_[0], kind_[1], filename=name)
     m["Content-Language"] = lang
     return m
 

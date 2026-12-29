@@ -99,6 +99,7 @@ class Attachments:
     def _state(s, aid, f):
         s._emit(f["owner"], "attachment.state", {"attachment_id": aid, "conversation_id": f["conv"], "state": f["state"], "why": f["why"]})
         if hasattr(s.p, "own_help"): s.p.own_help.file_checked(f["conv"], aid, f["state"])
+        if hasattr(s.p, "support_mail"): s.p.support_mail.file_checked(f["conv"], aid, f["state"])
 
     def set_policy(s, m, who, **own):
         """A business's own rules for risky files: only ever stricter than LynkOmni's."""
