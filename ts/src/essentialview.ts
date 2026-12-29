@@ -7,6 +7,7 @@ import type { EsEvery, EsHealth, EsOffer, EsServiceId, EsSign } from "./essentia
 import type { EsPurchase, EsQuote, EsRefusal, LiveEssential } from "./essentiallive.js";
 import { ckParseAmount } from "./checkout.js";
 import { ReadAloud, readAloudNote } from "./readaloud.js";
+import { mayShow, slotHtml, whyHtml } from "./ads.js";
 import { noticeHtml } from "./errorbox.js";
 
 export interface EsLook {
@@ -19,6 +20,7 @@ export interface EsLook {
   /** A page whose style names differ: this part's class names and the page's own. */ classes?: Record<string, string>;
   /** Saves or prints the receipt of a delivered purchase. */ receipt?: (b: EsPurchase, rows: readonly (readonly [string, string])[]) => void;
   /** Another country can be chosen: the countries by name, and the person's own currency. */ abroad?: { countries: () => readonly (readonly [string, string])[]; mine: () => string };
+  /** The one offer card on LynkEssential Free (ADS 79.10): whether ads are on in this country, and whether this person's plan has none. Only on the first page. */ ads?: () => { country_on: boolean; ad_free: boolean; lite: boolean };
   /** The step-up card (password, passkey or 2FA) before money leaves for another person. */ stepUp: (then: () => void) => void; draw: () => void;
 }
 /** A new step starts at its top, inside whatever scrolls it (a page, a phone or a device's screen). */
@@ -96,8 +98,16 @@ export class EssentialView {
     }).join("");
     return `<div class="es-top">${this.landHtml()}<label class="field es-find" for="esFind"><span>${esEsc(this.t("es_find"))}</span><input id="esFind" type="search" autocomplete="off" data-in="${esEsc(this.c.prefix)}find" data-recents value="${esEsc(this.find)}" placeholder="${esEsc(this.t("es_find_hint"))}"></label></div>
       <div class="rw-cards">${f ? "" : `${asks ? this.card(this.t("es_home_asks"), this.list(asks, "time_size")) : ""}${waits ? this.card(this.t("es_waits"), this.list(waits, "time_size")) : ""}${due ? this.card(this.t("es_bills"), this.list(due, "time_size")) : ""}${saved ? this.card(this.t("es_saved"), this.list(saved, "alpha")) : ""}${reg ? this.card(this.t("es_regular"), this.list(reg, "time_size")) : ""}${habit ? this.card(this.t("es_suggest"), this.list(habit, "time_size")) : ""}`}${groups || `<section class="card rw-card"><p>${esEsc(this.t("es_none"))}</p>${this.act("clearfind", "es_show_all")}</section>`}${f ? "" : this.homeCard()}</div>
-      <div class="actions">${this.act("mine", "es_mine", { icon: "ui-receipt" })}</div>`;
+      <div class="actions">${this.act("mine", "es_mine", { icon: "ui-receipt" })}</div>${f ? "" : this.adHtml()}`;
   }
+  private adWhy = false; private adSaid = false;
+  /** A labelled card under everything the person came for; never while searching, buying or paying, and nothing in its place when there is none. */
+  private adHtml(): string {
+    const a = this.c.ads?.(); if (!a || !mayShow("essential_offer", { screen: "essential_home", audience: "customer", ...a })) return ""; const L = { t: (k: string): string => this.t(k), esc: esEsc, icon: this.c.icon };
+    return slotHtml("essential_offer", { id: "sample-ad", text: this.t("ad_sample_text"), sample: true }, L) + (this.adWhy ? whyHtml(L) : "") + (this.adSaid ? `<p class="ad-why" role="status">${esEsc(this.t("ad_reported"))}</p>` : "");
+  }
+  /** The card's two buttons ("ad:why:…", "ad:report:…"); the report goes to services/ads.py report_ad. */
+  adAct(a: string): boolean { if (a.startsWith("ad:why:")) this.adWhy = !this.adWhy; else if (a.startsWith("ad:report:")) this.adSaid = true; else return false; return true; }
   private lowHtml(s: { id: string; provider: string }): string {
     const cur = this.k.providers.find((p) => p.id === s.provider)!.currency, eg = (n: number): string => new Intl.NumberFormat(this.c.lang(), { minimumFractionDigits: this.c.decimals(cur) }).format(n), num = ' inputmode="decimal" dir="ltr"', on = this.k.watches.find((w) => w.saved.id === s.id);
     return `<div class="es-more kd-full">${this.box("esLow", "es_low_line", this.field, "field", eg(5), num)}<label class="es-agree"><input type="checkbox" data-act="${esEsc(this.c.prefix)}lowbuys"${this.lowBuys ? " checked" : ""}><span>${esEsc(this.t("es_low_buys"))}</span></label>${this.lowBuys ? this.box("esLowAmount", "es_low_amount", this.amount, "amount", eg(20), num) + this.box("esLowMost", "es_low_most", this.lowMost, "lowmost", eg(80), num) : ""}<p class="note">${esEsc(this.t("es_low_rule"))}</p><span class="es-two">${this.act("dolow", "es_save", { cls: "primary" })}${on ? this.act(`unlow:${on.id}`, "es_stop") : ""}</span></div>`;
