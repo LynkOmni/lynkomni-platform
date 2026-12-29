@@ -5,6 +5,7 @@ import { MARKET } from "./market.generated.js";
 import { mkMayRepeat, mkMayReturn, mkMayReview, mkRegularDay, mkMostBack, mkLineValue, mkProblemKinds, mkReviewProblem, mkMayMove } from "./market.js";
 import type { MkEvery, MkReturnRule, MkStep } from "./market.js";
 import { noticeHtml } from "./errorbox.js";
+import type { MwKept } from "./marketwishview.js";
 import type { MkListing } from "./market.js";
 import { cwhFitAskHtml, cwhSwapHtml, cwhSwaps } from "./marketchoiceview.js";
 import { eyeValueHtml } from "./eye.js";
@@ -24,6 +25,7 @@ export interface McOrder {
   order: string; shop: string; when: string; lines: McLine[]; step: MkStep; since: number; delivery: number; back: number; given?: Record<string, number>; cash: boolean; rule: MkReturnRule | null;
   problem: McProblem | null; rets: Record<string, string>; /** What was asked for instead of the money: the new one's name. */ swaps?: Record<string, string>; revs: Record<string, number>; owed: { amount: number; done: boolean } | null;
   said?: Record<string, McSaid>;
+  /** What was added: a time, a gift, a note, the receiver's own link. */ wish?: MwKept; code?: string;
   offers?: readonly string[];                           // the shop's offers it had: one that counts once is not given again
   run?: MoOrder;                                      // where it stands between paying and receiving (ts/src/marketorders.ts)
 }
@@ -58,10 +60,11 @@ function mcRunHtml(p: McOrder, o: McLook): string {
   const back = r.refund === "none" ? "" : noticeHtml(t, { level: r.refund === "returned" ? "success" : "info", text: t(r.refund === "returned" ? "mk_owed_done" : "mk_owed", { amount: o.money(r.paid, cur) }), ...(r.refund === "returned" ? {} : { how: t("mk_owed_how") }) });
   const hand = r.way === "online" || !["ready", "on_the_way"].includes(r.step) ? "" : `<section class="mk-box mk-hand">${r.code ? `<div class="mk-code">${eyeValueHtml({ id: `mk-${r.id}`, value: r.code, words: { show: t("mk_o_code"), hide: t("fd_eye_hide") } })}</div><p>${esc(t("mk_o_give"))}</p>` : ""}<button type="button" class="${r.code ? o.btn.secondary : o.btn.primary}" data-act="mk:code"${off}>${esc(t(r.code ? "mk_o_new" : "mk_o_code"))}</button></section>`;
   const stop = mkMayMove(r.step, "cancelled", "buyer") ? "" : `<details class="mk-tools"><summary>${esc(t("tl_cancel"))}</summary><button type="button" class="${o.btn.secondary}" data-act="mk:cancel"${off}>${esc(t("mk_o_sure"))}</button></details>`;
+  const change = r.step === "placed" ? `<button type="button" class="${o.btn.secondary}" data-act="mk:change:${esc(p.order)}"${off}>${o.icon("ui-edit")}<span>${esc(t("mko_w_change"))}</span></button>` : "";
   const by = r.step === "accepted" && r.readyBy !== null && o.clock ? `<p class="mk-sub">${esc(t("mk_ready_by", { time: o.clock(r.readyBy) }))}</p>` : "";
-  return back + by + hand + stop;
+  return back + by + hand + change + stop;
 }
-export function mcOrderHtml(p: McOrder, shop: string, now: number, o: McLook, tracker = ""): string {
+export function mcOrderHtml(p: McOrder, shop: string, now: number, o: McLook, tracker = "", kept = "", other = ""): string {
   const { t, esc } = o, b = p.problem, cur = p.lines[0]?.currency ?? "";
   const items = p.lines.map((l) => { const bits = [p.rets[l.id] ? t(RET_WORD[p.rets[l.id]!] ?? "mk_ret_asked") : "", p.swaps?.[l.id] ? t("mko_for", { what: p.swaps[l.id]! }) : "", p.revs[l.id] ? t("mk_your_stars", { stars: o.num(p.revs[l.id]!) }) : ""].filter(Boolean); return `<li${bits.length ? "" : ` class="mk-plain"`}><span class="mk-lname">${esc(mcName(l, o))}</span>${bits.length ? `<span class="mk-sub">${esc(bits.join(" · "))}</span>` : ""}<span class="mk-line">${esc(o.money(mkLineValue({ listing: l.id, price: l.price, qty_milli: l.qty * 1000, off: l.off ?? 0 }), l.currency))}</span></li>`; }).join("");
   const problem = !b ? "" : b.step === "open" ? noticeHtml(t, { level: "info", text: t("mk_p_open", { n: o.num(MARKET.problems.answer_hours) }), how: t("mk_p_fair") })
@@ -72,7 +75,7 @@ export function mcOrderHtml(p: McOrder, shop: string, now: number, o: McLook, tr
   const can = [mkProblemKinds(p.step, p.since, now).length && (!b || b.step === "settled") ? ["report", "mk_tell_problem", "ui-warning"] : null,
     p.step === "received" && p.lines.some((l) => !p.rets[l.id] && mkMayReturn(p.rule, l.category, p.since, now) === null) ? ["return", "mk_return", "ui-undo"] : null,
     mkMayReview(p.step, p.since, now) && p.lines.some((l) => !p.revs[l.id]) ? ["review", "mk_review", "ui-edit"] : null].filter((x): x is [string, string, string] => !!x);
-  return `<h1>${esc(t("mk_from_shop", { shop }))}</h1><p class="mk-sub">${esc(p.when)} · <span dir="ltr">${esc(p.order)}</span></p>${tracker}${mcRunHtml(p, o)}${problem}${owed}${Object.values(p.said ?? {}).some((x) => x.pics?.some((y) => y.state === "held")) ? noticeHtml(t, { level: "info", text: t("bd_asked") }) : ""}<section class="mk-box"><ul class="mk-lines" data-order="fixed" data-why="time_size">${items}</ul></section>
+  return `<h1>${esc(t("mk_from_shop", { shop }))}</h1><p class="mk-sub">${esc(p.when)} · <span dir="ltr">${esc(p.order)}</span></p>${tracker}${mcRunHtml(p, o)}${other}${problem}${owed}${Object.values(p.said ?? {}).some((x) => x.pics?.some((y) => y.state === "held")) ? noticeHtml(t, { level: "info", text: t("bd_asked") }) : ""}<section class="mk-box"><ul class="mk-lines" data-order="fixed" data-why="time_size">${items}</ul>${kept}</section>
     ${can.length ? `<div class="mk-help" data-order="fixed" data-why="most_used">${can.map(([a, w, i]) => `<button type="button" class="${o.btn.secondary}" data-act="mk:${a}:${esc(p.order)}">${o.icon(i)}<span>${esc(t(w))}</span></button>`).join("")}</div>` : ""}<p class="mk-note">${esc(mcRule(p, o))}</p>`;
 }
 const mcRule = (p: McOrder, o: McLook): string => mcRuleText(p.rule, o);

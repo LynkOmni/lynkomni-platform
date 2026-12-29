@@ -1426,7 +1426,7 @@ function nearBox(): string {
 let MD: { key: string; desk: DeskDemo } | null = null;
 function mdDesk(): DeskDemo {
   const key = S.country;
-  if (MD?.key !== key) MD = { key, desk: new (late<typeof DeskDemo>("DeskDemo"))(CATALOG.map((p) => ({ name: p.name, price: p.price })), pack().currency, nowS(), t("mk_tell_hint"), { shirt: t("mko_x_shirt"), blue: t("mko_x_blue"), white: t("mko_x_white"), ask: t("mk_h_q_hint") }, () => draw()) };
+  if (MD?.key !== key) MD = { key, desk: new (late<typeof DeskDemo>("DeskDemo"))(CATALOG.map((p) => ({ name: p.name, price: p.price })), pack().currency, nowS(), t("mk_tell_hint"), { shirt: t("mko_x_shirt"), blue: t("mko_x_blue"), white: t("mko_x_white"), ask: t("mk_h_q_hint"), gift: t("mko_w_words_eg"), note: t("mko_w_note_eg") }, () => draw()) };
   return MD.desk;
 }
 /** Orders from other sales channels (ts/src/outsideview.ts): handed over as an ordinary sale on this device. */
