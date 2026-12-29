@@ -4267,12 +4267,12 @@
   },
   {
    "id": "email_sending_setup",
-   "name": "Sending subdomains notify.lynkomni.com and news.lynkomni.com with their nine sending addresses, SPF, DKIM, DMARC, MTA-STS and TLS reports",
+   "name": "Sending subdomains mail.lynkomni.com and news.lynkomni.com with their nine sending addresses, SPF, DKIM, DMARC, MTA-STS and TLS reports",
    "blocks": [],
    "status": "pending",
    "why_not_now": "Needs the email-sending provider (provider ledger item for SMS, email and push delivery), chosen in build section 13 (outside screens). BIMI (the logo in inboxes) also waits for the registered trademark.",
    "placeholders": [],
-   "done_when": "The nine sending addresses send through the chosen provider with SPF, DKIM and DMARC passing, DMARC at reject after two clean weeks, MTA-STS on, and no-reply@notify.lynkomni.com answering anyone who writes with the automatic help message."
+   "done_when": "The nine sending addresses send through the chosen provider with SPF, DKIM and DMARC passing, DMARC at reject after two clean weeks, MTA-STS on, and no-reply@mail.lynkomni.com answering anyone who writes with the automatic help message."
   },
   {
    "id": "email_safeguards_build",
@@ -5370,7 +5370,7 @@
   },
   {
    "id": "sending-subdomains",
-   "what": "When the app goes online, set up the sending subdomains notify.lynkomni.com, news.lynkomni.com and in.lynkomni.com with the email-sending service (Claude writes the records; you add them in Squarespace DNS), so the 9 sending addresses and the 4 automatic patterns work.",
+   "what": "When the app goes online, set up the sending subdomains mail.lynkomni.com, news.lynkomni.com and in.lynkomni.com with the email-sending service (Claude writes the records; you add them in Squarespace DNS), so the 9 sending addresses and the 4 automatic patterns work.",
    "why": "LynkOmni's system emails come from these subdomains, kept apart from the main mailboxes.",
    "when": "when the app goes online",
    "status": "open"

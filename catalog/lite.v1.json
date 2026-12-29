@@ -99,5 +99,13 @@
    "safety",
    "chosen_messages"
   ]
+ },
+ "day": {
+  "rule": "Use less data today: on roaming or another expensive line LynkOmni offers its light way for that day only, with nothing to install. The person starts it; it ends by itself on Wi-Fi or at midnight where they are. Offered once a day at most, and never when light mode is on already.",
+  "states": [
+   "none",
+   "offer",
+   "on"
+  ]
  }
 }

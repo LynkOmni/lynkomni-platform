@@ -43,7 +43,7 @@ class Notices(unittest.TestCase):
             self.b.send_document("receipt", "LORCP-7731-0042-9911", "text", "+237600000000", True, "c1")
         r = self.b.send_document("receipt", "LORCP-7731-0042-9911", "text", "pii_7", True, "c1", now=T0)
         self.assertEqual(r["channels"], ["text"])
-        self.assertEqual(self.n.messages("pii_7")[0]["sender"], "receipts@notify.lynkomni.com")
+        self.assertEqual(self.n.messages("pii_7")[0]["sender"], "receipts@mail.lynkomni.com")
         self.b.send_document("document", "LODOC-9001-0044-2814", "email", "pii_7", True, "c1", now=T0)
         self.assertEqual([t for t, _ in self.ev], ["DocumentSent", "DocumentSent"])
 

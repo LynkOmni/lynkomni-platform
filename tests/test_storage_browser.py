@@ -1,6 +1,7 @@
 """The browser check of COOKIE UPDATE (blueprint 99, build table 99.6): every page is opened and used a little, then everything it
 really keeps on the device (browser storage, cookies, offline databases, caches) is compared with catalog/storage.v1.json. Anything
 kept that is not listed fails. The website's Cookies page clears the visitor's own choices and keeps drafts. CI layout job."""
+from tests.waits import until
 import glob, json, os, pathlib, unittest
 
 from core import storage as ST
@@ -129,7 +130,7 @@ class WhatPagesReallyKeep(unittest.TestCase):
 
         def opened():
             pg.goto("file://" + os.path.join(DIST, "lynkomni-owner-web.html"))
-            pg.wait_for_function("() => document.documentElement.dataset.ready || document.querySelector('[data-state=cht_offline]')")
+            until(pg, "() => document.documentElement.dataset.ready || document.querySelector('[data-state=cht_offline]')")
             pg.wait_for_timeout(2000)
             pg.click('[data-state="cht_reach"]')
             pg.fill("#cw_name", "Window")
@@ -140,13 +141,13 @@ class WhatPagesReallyKeep(unittest.TestCase):
         opened()
         pg.fill("#cw_otext", "Kingfisher parcel at noon")
         pg.click('[data-act^="of:cw:offwrite:"]')
-        pg.wait_for_function("() => Object.keys(localStorage).some((k) => k.startsWith('lynk.draft.chat.'))")
+        until(pg, "() => Object.keys(localStorage).some((k) => k.startsWith('lynk.draft.chat.'))")
         self.assertNotIn("Kingfisher", pg.evaluate("() => JSON.stringify({ ...localStorage })"))
         self.assertEqual({k: v for k, v in pg.evaluate(READ).items() if any(not ST.item_for(k, x) for x in v)}, {})
         opened()
-        pg.wait_for_function("() => document.querySelector('#cwDesk')?.textContent.includes('Kingfisher parcel at noon')")
+        until(pg, "() => document.querySelector('#cwDesk')?.textContent.includes('Kingfisher parcel at noon')")
         pg.click('[data-act="of:cw:offback"]')
-        pg.wait_for_function("() => !Object.keys(localStorage).some((k) => k.startsWith('lynk.draft.chat.'))")
+        until(pg, "() => !Object.keys(localStorage).some((k) => k.startsWith('lynk.draft.chat.'))")
         opened()
         self.assertNotIn("Kingfisher", pg.inner_text("#cwDesk"))
         ctx.close()

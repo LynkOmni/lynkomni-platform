@@ -101,6 +101,22 @@
   },
   {
    "@type": "Question",
+   "name": "Állítsa be ezt az eszközt",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Néhány rövid lépés, aztán egy próba, amely csörög. Bármikor abbahagyhatja."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Adja oda ezt az eszközt valaki másnak",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Az értesítései, hangjai, beállításai, piszkozatai és a bejelentkezése lekerül erről az eszközről. A fiókja marad, ahogy van."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Válassza ki a hangjait",
    "acceptedAnswer": {
     "@type": "Answer",

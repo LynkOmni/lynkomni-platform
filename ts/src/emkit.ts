@@ -14,6 +14,8 @@ import { SoundHost, soundChoiceHtml } from "./soundview.js";
 import { outsideChoiceHtml, outsideClock, outsideHtml, outsideNotes } from "./noticedevice.js";
 import type { OutsideMode } from "./noticedevice.js";
 import { NOTICE_PERSON } from "./notice.generated.js";
+import { Beside, pagesLink } from "./noticebeside.js";
+import { besideWith } from "./soundplay.js";
 import type { Access } from "./permissions.js";
 import type { Volume } from "./soundprefs.js";
 import { esc } from "./shell.js";
@@ -78,6 +80,13 @@ export class EmKit extends PageWait {
   ownSounds: SoundHost | null = null;
   soundHost(redraw: () => void): SoundHost {
     return (this.ownSounds ??= new SoundHost({ redraw, may: () => this.mayChangeAccess(), mic: async () => { if (this.access["microphone"]) return openMicrophone(); this.sheet = "access"; redraw(); return null; } }));
+  }
+  /** Phones side by side ring once (NOTICE point 148): only a staff device where somebody has signed in; the others always ring. */
+  private near: Beside | null = null; private nearAsked = false;
+  beside(): Beside | null {
+    if (!this.role?.()) return null;
+    if (!this.nearAsked) { this.nearAsked = true; const l = pagesLink(); if (l) { const b = (this.near = new Beside(l, () => this.role?.() ?? "")); besideWith((k) => (this.role?.() ? b.rings(k) : "ring")); b.hello(); setInterval(() => { if (this.role?.()) b.hello(); }, 30_000); document.addEventListener("pointerdown", () => b.touched(), true); document.addEventListener("keydown", () => b.touched(), true); } }
+    return this.near;
   }
   setAccess(kind: string, on: boolean): boolean {
     const k = ACCESS_KINDS.find((x) => x === kind);
@@ -198,7 +207,7 @@ export class EmKit extends PageWait {
   }
   /** Shown above a connected emulator: practice mode, and the one-time "Add to home screen" step after Accept. */
   banner(L: KitLook): string {
-    const t = L.t; let out = "";
+    const t = L.t; let out = ""; this.beside();   // the phones beside this one hear it from the first screen after the PIN
     if (this.practice) out += `<p class="emk-practice" role="status">${L.icon("ui-info")} <strong>${esc(t("emk_practice"))}</strong> ${esc(t("emk_practice_body"))}</p>`;
     if (this.link === "connected" && this.request?.state === "accepted" && !this.homeAdded)
       out += `<div class="emk-home"><p>${esc(t("emk_home_body", { name: t(`emk_em_${this.o.emulator.replace(".", "_")}`) }))}</p><button type="button" class="emk-btn" data-act="emk:home">${esc(t("emk_home"))}</button></div>`;
@@ -219,7 +228,7 @@ export class EmKit extends PageWait {
           `<button type="button" class="emk-btn" data-act="emk:volume:${v}" aria-pressed="${s.volume === v}" ${may ? "" : "disabled"}>${esc(t(`emk_vol_${v}`))}</button>`).join("")}</div>
         <p class="emk-note">${esc(t(may ? "emk_tones_note" : this.o.customerFacing ? "emk_tones_manager_kiosk" : "emk_tones_manager"))}</p>
         ${this.vibrates ? "" : `<p class="emk-note">${esc(t("emk_no_vibration"))}</p>`}${this.silent || this.quietHours ? `<p class="emk-note">${esc(t("emk_quiet"))}</p>` : ""}
-        <p class="emk-note">${esc(t(s.pin_tones === "same" ? "emk_pin_same" : "emk_pin_per_key"))}</p>`;
+        <p class="emk-note">${esc(t(s.pin_tones === "same" ? "emk_pin_same" : "emk_pin_per_key"))}</p>${this.beside() ? `<h3>${esc(t("nx_d_beside"))}</h3><p class="emk-note">${esc(t("nx_d_beside_note"))}</p><p class="emk-note" role="status">${esc(t("nx_d_beside_near", { n: new Intl.NumberFormat(wordsLang(L.lang)).format(this.near?.near() ?? 0) }))}</p>` : ""}`;
     } else if (this.sheet === "sounds" && this.mayChangeAccess() && this.ownSounds) {
       body = soundChoiceHtml(this.ownSounds, t, L.icon, L.lang ?? "en");
     } else if (this.sheet === "access") {

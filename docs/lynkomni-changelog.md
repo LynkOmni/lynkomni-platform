@@ -2,6 +2,18 @@
 
 What changed in each version, in plain words, newest first. Version numbers: `0.MINOR.PATCH` until the first pilot (a new feature raises MINOR, a fix raises PATCH). Each version has a Git tag `v<number>`.
 
+## v0.480.0 (2026-12-29)
+NOTICE part 2: eight more improvements (142 to 149).
+- **Set up this device** (142): one page with short steps for notifications, sounds, installing and privacy, ended by a test that rings. It is on This device in the account, opened from Notifications and after installing; Help says where it is. It never pops up.
+- **The browser switched notifications off** (143): said once, in one line, with a button to switch them on again. Until then the bell and email tell the person.
+- **A line without the page's own program** (144): where the browser can show a message alone (Safari), the letter also carries "LynkOmni has news for you." in the device's language. The words themselves are never in that part.
+- **Use less data today** (145): offered on mobile data away from home, ends by itself on Wi-Fi or at midnight.
+- **A browser that will soon be too old** (146): told half a year before, at most once in 30 days, with the ways that go on working.
+- **Give this device to someone else** (147): what is not sent goes out first; then notifications, sounds, choices, drafts and the sign-in leave.
+- **Phones side by side ring once** (148): the phone used last rings, the others for the same work light up. Danger and security ring on all.
+- **Copy from the top bar** (149): a tracking code, pick-up code or LynkOmni link in a notification has COPY's icon, so it is taken without opening the app. Never a sign-in code, money, health, a stranger's link or anything on a locked screen. The stock scanner shows it.
+- Two help articles, all languages, 8 tasks passed (NTF-61 to NTF-68).
+
 ## v0.479.0 (2026-12-29)
 No voice recording anywhere in LynkOmni.
 - The rule is written down, and a test refuses any new voice message, voice note, voicemail or call recording. What was built before the rule is on a list that can only get shorter; the sessions of LynkChat, LynkSupport, LynkRian and NOTICE take their own parts out.
@@ -29,6 +41,12 @@ Service switches and the maintenance page.
 One copy icon instead of Copy buttons.
 - Copy is an icon inside the field at its end, like the eye, everywhere in LynkOmni. It says Copied when it is done, and where a browser does not allow copying it says how to do it by hand.
 - What may not be copied has no icon: PINs, passwords and card details.
+## v0.475.3 (2026-12-29)
+Typing is never cut off by something that arrives.
+- When a message or an update came in while a person was typing, the page drew itself again and the box lost its cursor: the next letters went nowhere. The box now keeps its cursor and its place, on every page.
+- A press is never lost when a line of help appears above and moves the page: the button that was pressed gets it.
+- LynkKiosk opens faster: its helper prepares only the language on the screen, when it is opened.
+- LynkOmni's automatic emails all go from mail.lynkomni.com again; notify.lynkomni.com is gone (owner, 27 December 2026).
 
 ## v0.475.2 (2026-12-29)
 Faults GitHub's checks found, mended at their cause.
