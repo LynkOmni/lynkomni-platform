@@ -37,8 +37,8 @@
     "two_passes",
     "voice"
    ],
-   "date": "2026-12-26",
-   "fingerprint": "2ad46c44e825e4d897efed535ff32e28eeb453d409fd53e4ff75a1dfcb55a02a",
+   "date": "2026-12-29",
+   "fingerprint": "2eaac59d8a8676d2bbed55637491c020bd3a03564fd2032c0f2686f2da132804",
    "retranslated": 2,
    "texts": 652
   },
@@ -275,10 +275,10 @@
     "two_passes",
     "voice"
    ],
-   "date": "2026-12-26",
-   "fingerprint": "dd49559a7021473ab665dc86b217996d08425661cd4bd8652867ea3a7deeb6d7",
+   "date": "2026-12-29",
+   "fingerprint": "0122e739fbeabd4d47c413c98b365af2041a2ba3f924894af655e2e35483b227",
    "retranslated": 1,
-   "texts": 284
+   "texts": 304
   },
   "ideas": {
    "checks": [
@@ -401,10 +401,10 @@
     "two_passes",
     "voice"
    ],
-   "date": "2026-12-26",
-   "fingerprint": "da4e868022a4a0fb886c14e7d9955d1d430ab6bebdee4df4272202012669a7b8",
+   "date": "2026-12-29",
+   "fingerprint": "76b52fa87316d20ef51ccc1eb9cabee67b8210ed88f6fae38f7ec06333b3e41d",
    "retranslated": 6,
-   "texts": 805
+   "texts": 810
   },
   "mesh-relay": {
    "checks": [
@@ -443,10 +443,10 @@
     "two_passes",
     "voice"
    ],
-   "date": "2026-12-26",
-   "fingerprint": "25ca5d24e6d4c87fea89c35641487377266b882d09b4d802cbe7e7eef0444197",
+   "date": "2026-12-29",
+   "fingerprint": "2f5e0b2274d5a60c051441828513be8ec3bac72b15f470a5046382873f2e34f8",
    "retranslated": 6,
-   "texts": 66
+   "texts": 67
   },
   "names": {
    "checks": [
@@ -457,10 +457,10 @@
     "two_passes",
     "voice"
    ],
-   "date": "2026-12-25",
-   "fingerprint": "16307da7f69098fc57504bfaa4aa5777c3a0d4454725e71eb96677509b04254a",
+   "date": "2026-12-29",
+   "fingerprint": "f99673da6de34d11850d5408766d258fd744db7c67ab5c141775d301ea50c7d5",
    "retranslated": 0,
-   "texts": 87
+   "texts": 88
   },
   "navigation": {
    "checks": [
@@ -476,6 +476,20 @@
    "retranslated": 0,
    "texts": 73
   },
+  "notice": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-29",
+   "fingerprint": "2dc3a341daa1112c6e1588b5bdd0b45f70c6068fed7eedda57fda656ae4120eb",
+   "retranslated": 30,
+   "texts": 166
+  },
   "office": {
    "checks": [
     "counts",
@@ -485,10 +499,10 @@
     "two_passes",
     "voice"
    ],
-   "date": "2026-12-26",
-   "fingerprint": "bd0a7bf8793b1db5a0175e5e2aaacd57a3c7521318c18e7bf5a7ccd9dcc4f7f7",
+   "date": "2026-12-29",
+   "fingerprint": "46e31f50cd90110947d7cd608ba4dbeba8aeace5108a1d3142ffccdf457b1efb",
    "retranslated": 1,
-   "texts": 10919
+   "texts": 14223
   },
   "outlink": {
    "checks": [
@@ -640,7 +654,7 @@
     "voice"
    ],
    "date": "2026-12-29",
-   "fingerprint": "c7ffcb106b17f753df49f47d23884cfd5dc32ed902c04ffb19180adb96838a10",
+   "fingerprint": "2eb5993d443ee16566222667f426fae61f1d87ca0c70e3606ee0c2841426a98f",
    "retranslated": 24,
    "texts": 470
   },
@@ -881,20 +895,6 @@
    "fingerprint": "c44a0321e94c8baece82e3424bf5dd1034f6f0f8474a444d764f34452393f946",
    "retranslated": 1484,
    "texts": 1484
-  },
-  "notice": {
-   "checks": [
-    "counts",
-    "crucial",
-    "glossary",
-    "meaning",
-    "two_passes",
-    "voice"
-   ],
-   "date": "2026-12-29",
-   "fingerprint": "2dc3a341daa1112c6e1588b5bdd0b45f70c6068fed7eedda57fda656ae4120eb",
-   "retranslated": 30,
-   "texts": 166
   }
  },
  "voice": "vous (polite form)"
