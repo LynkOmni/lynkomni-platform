@@ -3,7 +3,7 @@
 import { QUERY_REG } from "./query.generated.js";
 import { qyAnswers } from "./queryrank.js";
 
-export interface QyFact { name: string; value: string; /** The own page that shows it. */ source: string | null }
+export interface QyFact { name: string; value: string; /** The own page that shows it. */ source: string | null; /** Old answers that own pages still show. */ was?: { value: string; pages: string[]; n: number }[] }
 export type QyNoted = { kind: "answer"; assistant: string; question: string; day: string; named: boolean; fact: string | null; said: string | null } | { kind: "corrected"; assistant: string; fact: string; day: string };
 export type QyWrongState = "draft" | "sent" | "still_wrong" | "right_now";
 export interface QyWrongRow { assistant: string; fact: string; question: string; said: string; right: string; state: QyWrongState; again: string | null }

@@ -31,6 +31,16 @@ class Desk(unittest.TestCase):
     def go(self, kind, data, role="owner", at=None):
         self.n += 1; r = self.q.keep.apply("m", "Ama", role, "phone", [{"seq": self.n, "at": at or self.t, "kind": kind, "data": {"site": SITE, **data}}], self.t)[0]; return r["why"] or r["state"]
 
+    def test_old_answers_that_own_pages_still_show(self):
+        """Found at once in the kept texts of the pages, then with each check; gone when the page or the fact is right again."""
+        put = lambda path, text: self.q.db.execute("insert or replace into qy_list values('m',?,?,'Bread','',?,0)", (AT + path, SITE, text)); put("/rye", "Rye bread: 3,500 a loaf"); put("/menu", "rye 3 500, bun 900"); put("/x", "13,500 and 3,5001")
+        fact = lambda v, at=T: self.go("fact", {"name": "Price", "value": v, "source": None}, at=at); was = lambda: self.d.facts("m", SITE)[0].get("was")
+        self.assertEqual(fact("3500"), "accepted"); self.assertIsNone(was()); self.assertEqual(fact("3,800", T + 1), "accepted"); self.assertEqual(was(), [{"value": "3500", "pages": ["/menu", "/rye"], "n": 2}])
+        self.d.scan("m", SITE, AT + "/rye", "Rye bread: 3,800"); self.assertEqual(was(), [{"value": "3500", "pages": ["/menu"], "n": 1}]); self.assertEqual(fact("3 500", T + 2), "accepted"); self.assertIsNone(was(), "the old answer is the right one again")
+        for i, v in enumerate(("1", "2", "4", "5")): fact(v, T + 3 + i)
+        self.assertEqual(self.q.db.execute("select group_concat(value) from (select value from qy_fact_old order by value)").fetchone(), ("1,2,4",)); fact("5 on Sundays", T + 9); self.assertEqual(self.q.db.execute("select count(*) from qy_fact_old where value='5'").fetchone(), (0,), "the new answer holds the old one")
+        self.assertEqual(self.go("fact_out", {"name": "Price"}, at=T + 10), "accepted"); self.assertEqual(self.q.db.execute("select count(*) from qy_fact_old").fetchone(), (0,))
+
     def note(self, said, day="2026-12-20"): return self.go("answer", {"assistant": "Helper", "question": "How much?", "day": day, "named": True, "fact": "Price", "said": said})
 
     def run_all(self):

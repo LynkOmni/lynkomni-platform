@@ -534,3 +534,7 @@ test("questions people ask: by the question words of the website's own languages
   const { v, w } = make(), q = w.live, site = w.site; for (let i = 0; i < 6; i++) q.searched(site, "how to store sourdough", false); q.follow("Ama", site, ["what is rye flour"]); v.page = "words"; const h = v.draw(); assert.ok(h.includes('data-qy="take:how to store sourdough"') && h.includes('data-qy="planask:what is rye flour"')); assert.ok(h.includes(`${W["qy_nothing_found"]!}: 6`)); assert.ok(!h.includes('planask:rye bread'));
   v.act("planask:what is rye flour"); assert.ok(q.writing(site).some((x) => x.word === "what is rye flour")); assert.ok(!v.draw().includes('data-qy="planask:what is rye flour"')); assert.ok(JSON.stringify(v.doc("en", "ltr")).includes("how to store sourdough")); v.who = "Lina"; assert.ok(!v.draw().includes("take:how to store"));
 });
+test("an old answer that own pages still show: beside the fact, in the news and in the files", () => {
+  const { v, w } = make(), plain = (x: string): string => x.replace(/[\u2066\u2069]/g, ""), say = "The old answer 08:00 – 18:00 still stands on: /order, /easter"; v.page = "answers"; assert.ok(plain(v.draw()).includes(say)); assert.ok(plain(JSON.stringify(v.doc("en", "ltr"))).includes(say));
+  v.page = "home"; assert.ok(plain(v.draw()).includes(`Opening hours: ${say}`)); w.live.setFact("Ama", w.site, "Opening hours", "06:00 – 19:00", ""); assert.ok(!plain(v.draw()).includes(say), "the cloud answers anew");
+});

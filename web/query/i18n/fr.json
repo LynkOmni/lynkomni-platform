@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "b522a31c1d3385d3e53600b8263e2f60cc586aa6dcf0bcb14a92c25cb0815cc1",
+ "source_sha256": "aeed87f88f646ef0ce4480964a9386944314e03b90ecb160b54d89b13c7c9910",
  "texts": {
   "qy_ac": "Ce que les visiteurs ont fait",
   "qy_ac_away": "Sont allés sur un autre site",
@@ -173,6 +173,7 @@
   "qy_fc_src": "Votre page qui l’indique",
   "qy_fc_sub": "Les réponses des assistants IA y sont comparées. Les plans de page les utilisent aussi.",
   "qy_fc_val": "La bonne réponse",
+  "qy_fc_was": "L’ancienne réponse {a} figure encore sur : {p}",
   "qy_fd": "Une vérification gratuite pour vos visiteurs",
   "qy_fd_ask": "Demandez-nous de corriger",
   "qy_fd_bad": "Ce n’est pas l’adresse d’un site public.",

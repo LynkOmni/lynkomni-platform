@@ -47,7 +47,7 @@ def _said(x):
 
 
 class QueryDesk:
-    TABLES = ("qy_fact", "qy_noted", "qy_law", "qy_where", "qy_outline", "qy_meaning", "qy_shown", "qy_changed", "qy_linklist", "qy_link")
+    TABLES = ("qy_fact", "qy_fact_old", "qy_noted", "qy_law", "qy_where", "qy_outline", "qy_meaning", "qy_shown", "qy_changed", "qy_linklist", "qy_link")
 
     def __init__(s, cloud):
         s.q, s.db = cloud, cloud.db
@@ -55,6 +55,7 @@ class QueryDesk:
         create table if not exists qy_fact(owner text, site text, name text, value text, source text, at integer, primary key(owner, site, name));
         create table if not exists qy_noted(id integer primary key, owner text, site text, kind text, assistant text, question text, day text, named integer, fact text, said text, told integer default 0);
         create table if not exists qy_law(owner text, site text, page text, primary key(owner, site, page));
+        create table if not exists qy_fact_old(owner text, site text, name text, value text, at integer, primary key(owner, site, name, value));
         create table if not exists qy_where(owner text, site text, page text, said text, primary key(owner, site, page, said));
         create table if not exists qy_outline(owner text, site text, word text, place integer, address text, asked integer, state text, lang text, heads text, words integer, kinds text, country text default '', primary key(owner, site, word, country, address));
         create table if not exists qy_meaning(owner text, site text, word text, lines text, primary key(owner, site, word));
@@ -71,8 +72,19 @@ class QueryDesk:
         if src is not None and s.q.host_of(src) != site: raise Refused("not_yours")
         if s.db.execute("select count(*) from qy_fact where owner=? and site=? and name<>?", (owner, site, name)).fetchone()[0] >= R["facts_max"]: raise Refused("plan_limit")
         s._newest("select at from qy_fact where owner=? and site=? and name=?", (owner, site, name), at)
-        s.db.execute("insert or replace into qy_fact values(?,?,?,?,?,?)", (owner, site, name, value, src, at))
+        was = s.db.execute("select value from qy_fact where owner=? and site=? and name=?", (owner, site, name)).fetchone()
+        s.db.execute("insert or replace into qy_fact values(?,?,?,?,?,?)", (owner, site, name, value, src, at)); s._replaced(owner, site, name, was and was[0], value, at)
         return site
+
+    def _replaced(s, owner, site, name, was, value, at):
+        """A changed fact leaves its old answer behind, so the own pages that still show it can be named: at once from the texts kept for the search box, then with each website check. The newest three; never one that the new answer holds itself."""
+        key = (owner, site, name)
+        for old, in s.db.execute("select value from qy_fact_old where owner=? and site=? and name=?", key).fetchall():
+            if carries(old, value): s.db.execute("delete from qy_fact_old where owner=? and site=? and name=? and value=?", (*key, old))
+        if was is None or carries(was, value): return
+        s.db.execute("insert or replace into qy_fact_old values(?,?,?,?,?)", (*key, was, at)); s.db.execute("delete from qy_fact_old where owner=? and site=? and name=? and value not in (select value from qy_fact_old where owner=? and site=? and name=? order by at desc, rowid desc limit ?)", (*key, *key, R["old_facts"]))
+        for a, *t in s.db.execute("select address, title, heads, words from qy_list where owner=? and site=?", (owner, site)).fetchall():
+            if carries(was, " ".join(t)): s.db.execute("insert or ignore into qy_where values(?,?,?,?)", (owner, site, a, plain(was)))
 
     def _newest(s, sql, key, at):
         r = s.db.execute(sql, key).fetchone()
@@ -82,7 +94,7 @@ class QueryDesk:
         site = s.q.keep._own(owner, d["site"]); key = (owner, site, d["name"])
         s._newest("select at from qy_fact where owner=? and site=? and name=?", key, at)
         if not s.db.execute("delete from qy_fact where owner=? and site=? and name=?", key).rowcount: raise Refused("not_found")
-        return site
+        s.db.execute("delete from qy_fact_old where owner=? and site=? and name=?", key); return site
 
     def _answer(s, owner, d, at, now):
         site, fact = s.q.keep._own(owner, d["site"]), d["fact"]
@@ -137,7 +149,13 @@ class QueryDesk:
         return out
 
     # ---- answers of AI assistants
-    def facts(s, owner, site): return [dict(zip(("name", "value", "source"), r)) for r in s.db.execute("select name, value, source from qy_fact where owner=? and site=? order by name", (owner, site))]
+    def facts(s, owner, site):
+        """Each fact; was: old answers that still stand on own pages, with a few of the pages."""
+        old = {}
+        for n, v in s.db.execute("select name, value from qy_fact_old where owner=? and site=? order by at desc, rowid desc", (owner, site)).fetchall():
+            l = [urllib.parse.urlsplit(p).path or "/" for p, in s.db.execute("select page from qy_where where owner=? and site=? and said=? order by page", (owner, site, plain(v)))]
+            if l: old.setdefault(n, []).append({"value": v, "pages": l[:R["old_pages"]], "n": len(l)})
+        return [{"name": n, "value": v, "source": a, **({"was": old[n]} if n in old else {})} for n, v, a in s.db.execute("select name, value, source from qy_fact where owner=? and site=? order by name", (owner, site)).fetchall()]
 
     def noted(s, owner, site):
         """In the order they were noted, in the shape the screens use."""
@@ -162,8 +180,8 @@ class QueryDesk:
     def scan(s, owner, site, page, text):
         """While the website is checked: does this page carry a value an assistant got wrong? Only the page's address is kept."""
         s.db.execute("delete from qy_where where owner=? and site=? and page=?", (owner, site, page))
-        for r in s.wrong(owner, site):
-            if r["state"] != "right_now" and carries(r["said"], text): s.db.execute("insert or ignore into qy_where values(?,?,?,?)", (owner, site, page, plain(r["said"])))
+        for said in [r["said"] for r in s.wrong(owner, site) if r["state"] != "right_now"] + [v for v, in s.db.execute("select value from qy_fact_old where owner=? and site=?", (owner, site)).fetchall()]:
+            if carries(said, text): s.db.execute("insert or ignore into qy_where values(?,?,?,?)", (owner, site, page, plain(said)))
 
     def ask_again(s, owner, now=None):
         """Corrected answers whose two weeks are over, each told once."""

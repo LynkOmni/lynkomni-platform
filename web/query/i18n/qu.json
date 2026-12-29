@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "b522a31c1d3385d3e53600b8263e2f60cc586aa6dcf0bcb14a92c25cb0815cc1",
+ "source_sha256": "aeed87f88f646ef0ce4480964a9386944314e03b90ecb160b54d89b13c7c9910",
  "texts": {
   "qy_ac": "Watukuqkuna ima rurasqanku",
   "qy_ac_away": "Huk web p'anqaman rirqanku",
@@ -173,6 +173,7 @@
   "qy_fc_src": "Kayta rikuchiq p'anqayki",
   "qy_fc_sub": "AI yanapaqkunapa kutichisqankuta kaykunawan tupachinku. P'anqa yuyaychanakunapas kaykunata llamk'achinku.",
   "qy_fc_val": "Chiqaq kutichiy",
+  "qy_fc_was": "Ñawpa kutichiy {a} kaypiraqmi kachkan: {p}",
   "qy_fd": "Watukuqniykikunapaq mana chaniyuq qhaway",
   "qy_fd_ask": "Allichanaykupaq mañakuwayku",
   "qy_fd_bad": "Chayqa mana llaqtapa web direccionninchu.",
