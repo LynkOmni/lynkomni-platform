@@ -13,7 +13,7 @@ export interface MjBusy { id: string; kind: MjKind; at: LocPlace; name: string; 
 /** The clock of a place at a moment: its day, the weekday and the minute. */
 export interface MjClock { date: string; weekday: number; min: number }
 export type MjWhy = "name" | "kind" | "days" | "times" | "twice" | "own" | "not_there";
-const mjNo = (why: MjWhy): { ok: false; why: MjWhy } => ({ ok: false, why });
+const mjbNo = (why: MjWhy): { ok: false; why: MjWhy } => ({ ok: false, why });
 const mjMiddle = (x: readonly number[]): number => { const s = [...x].sort((a, b) => a - b), n = s.length; return n % 2 ? s[(n - 1) / 2]! : Math.round((s[n / 2 - 1]! + s[n / 2]!) / 2); };
 
 export class LiveBusy {
@@ -21,14 +21,14 @@ export class LiveBusy {
   /** owns: this person speaks for the business of this place. */
   tell(x: { kind: MjKind; at: LocPlace; name: string; weekdays?: readonly number[]; date?: string; month_day?: number; from?: number; to?: number; by: string; owns?: boolean }): { ok: true; id: string; sure: boolean } | { ok: false; why: MjWhy } {
     const name = x.name.trim(), pay = x.kind === "payday", match = x.kind === "match", from = pay ? 0 : x.from ?? -1, to = pay ? 1440 : x.to ?? -1, weekdays = pay || match ? [] : [...new Set(x.weekdays ?? [])].sort((a, b) => a - b), date = match ? x.date ?? "" : "", month_day = pay ? x.month_day ?? 0 : 0;
-    if (!(MJ_R.kinds as readonly string[]).includes(x.kind)) return mjNo("kind"); if (!name || name.length > MJ_R.name_max || !x.by) return mjNo("name");
-    if (pay ? !Number.isInteger(month_day) || month_day < MJ_R.month_days[0]! || month_day > MJ_R.month_days[1]! : match ? !/^\d{4}-\d\d-\d\d$/.test(date) || Number.isNaN(Date.parse(date)) : !weekdays.length || weekdays.some((d) => !Number.isInteger(d) || d < 1 || d > 7)) return mjNo("days");
-    if (!pay && (!Number.isInteger(from) || !Number.isInteger(to) || from < 0 || to > 1440 || to <= from || to - from > MJ_R.most_min)) return mjNo("times");
-    if (this.list.some((b) => b.kind === x.kind && locDistanceM(b.at, x.at) < 60 && b.date === date && b.month_day === month_day && b.from < to && from < b.to && (!weekdays.length || b.weekdays.some((d) => weekdays.includes(d))))) return mjNo("twice");
+    if (!(MJ_R.kinds as readonly string[]).includes(x.kind)) return mjbNo("kind"); if (!name || name.length > MJ_R.name_max || !x.by) return mjbNo("name");
+    if (pay ? !Number.isInteger(month_day) || month_day < MJ_R.month_days[0]! || month_day > MJ_R.month_days[1]! : match ? !/^\d{4}-\d\d-\d\d$/.test(date) || Number.isNaN(Date.parse(date)) : !weekdays.length || weekdays.some((d) => !Number.isInteger(d) || d < 1 || d > 7)) return mjbNo("days");
+    if (!pay && (!Number.isInteger(from) || !Number.isInteger(to) || from < 0 || to > 1440 || to <= from || to - from > MJ_R.most_min)) return mjbNo("times");
+    if (this.list.some((b) => b.kind === x.kind && locDistanceM(b.at, x.at) < 60 && b.date === date && b.month_day === month_day && b.from < to && from < b.to && (!weekdays.length || b.weekdays.some((d) => weekdays.includes(d))))) return mjbNo("twice");
     const id = `b${++this.n}`; this.list.push({ id, kind: x.kind, at: x.at, name, weekdays, date, month_day, from, to, by: x.by, sure: x.owns ? x.by : null }); return { ok: true, id, sure: !!x.owns };
   }
   /** Never by the person who told it. */
-  confirm(id: string, by: string): { ok: true } | { ok: false; why: MjWhy } { const b = this.list.find((x) => x.id === id); if (!b || !by) return mjNo("not_there"); if (b.by === by && b.sure === null) return mjNo("own"); b.sure ??= by; return { ok: true }; }
+  confirm(id: string, by: string): { ok: true } | { ok: false; why: MjWhy } { const b = this.list.find((x) => x.id === id); if (!b || !by) return mjbNo("not_there"); if (b.by === by && b.sure === null) return mjbNo("own"); b.sure ??= by; return { ok: true }; }
   drop(id: string): boolean { const i = this.list.findIndex((b) => b.id === id); if (i < 0) return false; this.list.splice(i, 1); return true; }
   /** Whether a busy time runs at a moment of the place's own clock. */
   static on(b: MjBusy, c: MjClock): boolean {
