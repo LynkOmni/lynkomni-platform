@@ -8205,6 +8205,41 @@
      "lynkomni": "Sample conversations in every language, before every change of LynkAssist's support answers",
      "built": true,
      "where": "ts/src/supportcare.ts (LynkAssist's practice); ts/src/supportteam.ts"
+    },
+    {
+     "id": "by_hand",
+     "leader": "Merge, put aside, act on several tickets, change a ticket, macros, a ticket for somebody and the log of changes (Zendesk, Intercom)",
+     "lynkomni": "All on screen, each by its own rule, with the same engine on the device and in the cloud",
+     "built": true,
+     "where": "core/own_help.py by_hand; ts/src/ownhandview.ts; ts/src/supportaside.ts"
+    },
+    {
+     "id": "own_tickets",
+     "leader": "A customer finds, solves, rates in words and prints their own tickets, and sees articles while writing (Zendesk)",
+     "lynkomni": "On the business's help page in every language",
+     "built": true,
+     "where": "ts/src/ownpageview.ts"
+    },
+    {
+     "id": "articles_fields_live",
+     "leader": "Articles in sections with pictures and pages of their own, labels, own fields and live figures (Zendesk, Intercom)",
+     "lynkomni": "The 16 rows of piece B in claude/lynkomni-options-lynksupport.md",
+     "built": false,
+     "build_in": "6"
+    },
+    {
+     "id": "faster_helpers",
+     "leader": "Copies to others, company tickets, keyboard ways and quicker work for helpers (Zendesk, Intercom)",
+     "lynkomni": "The 14 rows of piece C",
+     "built": false,
+     "build_in": "6"
+    },
+    {
+     "id": "own_site",
+     "leader": "The chat button and the help inside the business's own website and app, community, news and approvals (Zendesk, Intercom)",
+     "lynkomni": "The 6 rows of piece D",
+     "built": false,
+     "build_in": "6"
     }
    ],
    "tasks_target": 48,

@@ -29,6 +29,13 @@ class SupportByEmail(unittest.TestCase):
         back("Not solved"); self.assertEqual(self.S.get(c["conv"])["state"], "in_progress"); self.S.resolve(c["conv"], "ann", True); self.S.close(c["conv"], "ann"); back("Again"); self.assertNotEqual(self.conv(r["ticket"]), None)
         self.assertEqual(self.p.c.store.db.execute("select count(*) from convs").fetchone()[0], 2, "after it is closed a new ticket opens"); self.assertEqual(self.S.get(c["conv"])["state"], "closed")
 
+    def test_a_question_written_down_for_somebody(self):
+        with self.assertRaises(PermissionError): self.m.open_for("jean", "eva@example.com", "The lamp")
+        self.assertEqual([self.m.open_for("ann", "not one", "x")["state"], self.m.open_for("ann", "eva@example.com", " ")["state"]], ["nobody", "empty"])
+        r = self.m.open_for("ann", "Eva@Example.com", "How do I print?", "fr", MON); c = self.m._case(r["ticket"]); self.assertEqual((c["category"], c["authenticated"], c["language"], c["owner"]), ("general", 0, "fr", "ann")); self.assertEqual([m["To"] for m in self.out()], ["eva@example.com"])
+        self.assertEqual(self.m.open_for("ann", "eva@example.com", "How do I print?", "fr", MON)["state"], "opened"); self.m.desk.answer("ann", c["conv"], "Press Print.", MON + 60); self.assertIn("Press Print.", self.text(self.out()[-1]))
+        self.assertNotIn("eva@", json.dumps([e["payload"] for e in self.p.c.store.since("_support", 0)]))
+
     def test_each_address_has_its_desk_and_the_same_first_words_for_everybody(self):
         got = {to: self.m._case(self.mail(to=f"{to}@lynkomni.com", frm=to, **{"from": f"{to}@example.com"})["ticket"])["category"] for to in ("support", "billing", "privacy", "security", "accessibility")}
         self.assertEqual(got, {"support": "general", "billing": "billing", "privacy": "privacy", "security": "security", "accessibility": "general"})

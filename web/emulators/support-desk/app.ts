@@ -36,11 +36,13 @@ import type { AdkLook } from "../../../ts/src/addeskview.js";
 
 declare const DATA: Build;
 import { sfiJudge, sfiSave } from "../../../ts/src/supportfile.js";
+import { newSasState, supportAsideAct, supportAsideHtml } from "../../../ts/src/supportaside.js";
+import { wireEmails } from "../../../ts/src/emailfield.js";
 import { SUPPORT_RULES } from "../../../ts/src/support.generated.js";
 /** The files themselves stay on this device in the sample; a real one goes to the cloud's store. */
 const FILES = new Map<string, Blob>();
 const TYPED = (): boolean => ["INPUT", "TEXTAREA"].includes(document.activeElement?.tagName ?? "") && (document.activeElement as HTMLInputElement).type !== "file" && (document.activeElement as HTMLInputElement).value !== "";
-const STAGES = ["signed_in", "lock_screen", "duress", "morning", "at_risk", "overdue", "waiting_for_person", "same_person", "opened_again", "came_by_email", "a_file", "evening", "wrong_answers", "adverts", "offered", "end_of_shift", "ticket_board", "linked_tickets", "team_board", "covered", "resting", "practice", "practice_to_read", "change_tried", "new_problem", "new_problem_lead", "in_danger"] as const;
+const STAGES = ["signed_in", "lock_screen", "duress", "morning", "at_risk", "overdue", "waiting_for_person", "same_person", "opened_again", "came_by_email", "written_down", "emails_set_aside", "a_file", "evening", "wrong_answers", "adverts", "offered", "end_of_shift", "ticket_board", "linked_tickets", "team_board", "covered", "resting", "practice", "practice_to_read", "change_tried", "new_problem", "new_problem_lead", "in_danger"] as const;
 type Stage = (typeof STAGES)[number];
 const S: PanelState & { stage: Stage } = { online: true, fail: false, type: "shop", tier: "max", country: "", realUser: false, practice: false, dark: false, lang: "en", stage: "morning" };
 const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
@@ -67,6 +69,8 @@ const V = newSudState("ana", DAY + 600);
 /** Answers people said are wrong, and the version of each source readers have now (from LynkFAQ in real use). */
 let WR = new LiveWrongs([]), WD = newWrDesk("ana");
 let NEWEST: Record<string, number> = {};
+let SAS = newSasState();
+const lead = (): boolean => H.helpers.some((h) => h.id === V.me && h.lead);
 /** Reported adverts and advertisers' own adverts (samples; services/ads.py in real use). */
 let AD = new AdDesk(), AV = newAdkView("ana");
 const AD_TEXT: Readonly<Record<string, string>> = { money: "adk_x_money", bread: "adk_x_bread", beds: "adk_x_beds" }, ADVERTISER: Readonly<Record<string, string>> = { quick: "QuickGain", mama: "Mama's Kitchen", dora: "Dora Beds" };
@@ -101,6 +105,8 @@ function stage(k: Stage): void {
     WR.report("kofi", said("printer", "sud_x_printer"), "old", t("sud_x_printer"), m(8)); WR.report("grace", said("printer", "sud_x_printer"), "hard", "", m(8, 20));
     WR.report("juma", said("drawer", "sud_x_drawer"), "unsafe", t("sud_x_drawer"), m(9));
   }
+  SAS = newSasState([{ id: 2, from: "news@example.com", subject: t("ohm_w_list"), text: t("sud_x_fix"), why: "list", at: m(9, 40) }, { id: 1, from: "jean@example.com", subject: t("sud_x_printer"), text: t("sud_x_same"), why: "too_many", at: m(8, 10) }]);
+  if (k === "emails_set_aside") { SAS.shows = true; H.helpers.find((h) => h.id === "lea")!.online = true; } if (k === "written_down") SAS.ask = { email: { text: "", valid: false }, text: "", tried: false };
   AD = new AdDesk(); AV = newAdkView(V.me);
   if (k === "adverts") {
     AD.add("money", "quick", "sam"); AD.add("bread", "mama", V.me); AD.add("beds", "dora", "sam");
@@ -165,6 +171,7 @@ function act(a: string): void {
   if (area === "sfi") { const b = FILES.get(id), c = H.find(V.open), m = c?.messages.find((x) => x.file?.id === id); if (what === "open") { if (b && m) sfiSave(m.file!.name, b); } else if (c) { H.fileChecked(c.id, id, what === "let" ? "warned" : "refused", V.now, V.me); draw(); } return; }
   if (area === "aw") { WD.me = V.me; if (wrongDeskAct(WR, WD, t, S.online, (s) => NEWEST[s] ?? 0, V.now, a)) draw(); return; }
   if (area === "adk") { AV.me = V.me; if (adDeskAct(AD, AV, t, S.online, V.now, a)) draw(); return; }
+  if (area === "sas") { const n = H.cases.length; if (supportAsideAct(H, SAS, { t, esc, when: wlook().when }, V.me, S.online, S.lang, V.now, a)) { if (H.cases.length > n) LOG.emit("CustomerAsked", { conversation: H.cases.at(-1)!.id }, "server"); draw(); } return; }
   if (area !== "sud") return;
   AV.msg = null;
   WD.msg = null;
@@ -177,7 +184,7 @@ function screen(): string {
   if (!GATE.open) return `${head}<main class="hub-main">${GATE.view("dk-gate dk-scroll")}</main>`;
   if (GATE.limited) return `${head}<main class="hub-main" id="main" tabindex="-1">${GATE.whoRow()}<div data-wait-area data-shape="list">${supportDeskHtml(QUIET, A, look(), newSudState("ana", V.now))}</div></main>`;
   signedIn(); V.online = S.online;
-  return `${head}<main class="hub-main" id="main" tabindex="-1">${GATE.whoRow()}<div data-wait-area data-shape="list">${wrongDeskHtml(WR, wlook(), { ...WD, me: V.me })}${adDeskHtml(AD, alook(), { ...AV, me: V.me }, V.now)}${adkMineHtml(AD, alook(), H.find(V.open)?.asks === "advertiser" ? H.find(V.open)!.account : "")}${supportDeskHtml(H, A, look(), V)}</div></main>`;
+  return `${head}<main class="hub-main" id="main" tabindex="-1">${GATE.whoRow()}<div data-wait-area data-shape="list">${wrongDeskHtml(WR, wlook(), { ...WD, me: V.me })}${adDeskHtml(AD, alook(), { ...AV, me: V.me }, V.now)}${adkMineHtml(AD, alook(), H.find(V.open)?.asks === "advertiser" ? H.find(V.open)!.account : "")}${V.board || V.board2.on ? "" : supportAsideHtml({ t, esc, when: wlook().when }, SAS, lead())}${supportDeskHtml(H, A, look(), V)}</div></main>`;
 }
 function draw(): void {
   const el = $("#screen"); DM.apply(el); el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); applyRoot(el, W);
@@ -186,7 +193,7 @@ function draw(): void {
   const m = el.querySelector<HTMLElement>(".hub-main"); if (m) m.scrollTop = keep;
   for (const w of el.querySelectorAll(".ch-who")) w.setAttribute("data-names", "off");      // the chat part already says what LynkAssist is
   const ad = document.getElementById("address"); if (ad) ad.textContent = `https://staff.lynkomni.com${place()}`;
-  wireNotices(el); chatToEnd(el); pageWaiting(WAIT, { online: S.online, firstOpen: S.firstOpen }, el, t, draw);
+  wireNotices(el); wireEmails(el, { t, onEmail: (_id, v) => { if (SAS.ask) SAS.ask.email = v; } }); chatToEnd(el); pageWaiting(WAIT, { online: S.online, firstOpen: S.firstOpen }, el, t, draw);
   TRAIL?.seen(); BAR?.();
 }
 function panel(): void {
@@ -195,7 +202,7 @@ function panel(): void {
   stateButtons($("#stateButtons"), STAGES, (k) => {
     if (k === "lock_screen" || k === "duress") { GATE.lockNow(); GATE.open = false; draw(); return; }
     // the board is the team lead's own and a safety request is the safety desk's: the lock asks for Lea's or Sam's PIN there, and for Ana's again after it
-    const LEADS = ["team_board", "practice_to_read", "change_tried", "new_problem_lead"], own = (x: string): string => (LEADS.includes(x) ? "lea" : x === "in_danger" ? "sam" : ""), who = own(k), swap = who ? GATE.me()?.person !== who : own(S.stage) !== "" && k !== "signed_in"; if (swap) GATE.lockNow();
+    const LEADS = ["emails_set_aside", "team_board", "practice_to_read", "change_tried", "new_problem_lead"], own = (x: string): string => (LEADS.includes(x) ? "lea" : x === "in_danger" ? "sam" : ""), who = own(k), swap = who ? GATE.me()?.person !== who : own(S.stage) !== "" && k !== "signed_in"; if (swap) GATE.lockNow();
     if (k !== "signed_in") stage(k as Stage);
     if (swap) { GATE.open = false; GATE.who = who || "ana"; }
     GATE.goAfterPin(() => draw()); draw();                                            // the PIN is never skipped
@@ -221,7 +228,7 @@ function main(): void {
   S.country = DATA.packOrder[0] ?? ""; stage("morning"); panel(); draw(); startTrail();
   document.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("[data-act]"); if (b && !b.hasAttribute("disabled")) act(b.dataset["act"] ?? ""); });
   // typing is kept where the box is drawn from, and the page is never drawn again while a box is being typed in
-  document.addEventListener("input", (e) => { const i = e.target as HTMLInputElement, k = i.dataset?.["in"]; if (k === "chat") V.draft = i.value; else if (k && k.startsWith("stc:") && i.tagName === "TEXTAREA") supportTeamInput(V, k, i.value); else if (k && i.tagName === "INPUT" && ticketBoardInput(V, k, i.value)) return; else if (k && i.tagName === "INPUT" && supportLeadInput(H, V, k, i.value)) return; else if (k === "sud:note") V.note = i.value; else if (k === "sud:why") V.why = i.value; else if (k && adDeskInput(AV, k, i.value)) return; else if (k?.startsWith("aw:why:")) WD.whys[k.slice(7)] = i.value; });
+  document.addEventListener("input", (e) => { const i = e.target as HTMLInputElement, k = i.dataset?.["in"]; if (k === "chat") V.draft = i.value; else if (k === "sas:text") { if (SAS.ask) SAS.ask.text = i.value; } else if (k && k.startsWith("stc:") && i.tagName === "TEXTAREA") supportTeamInput(V, k, i.value); else if (k && i.tagName === "INPUT" && ticketBoardInput(V, k, i.value)) return; else if (k && i.tagName === "INPUT" && supportLeadInput(H, V, k, i.value)) return; else if (k === "sud:note") V.note = i.value; else if (k === "sud:why") V.why = i.value; else if (k && adDeskInput(AV, k, i.value)) return; else if (k?.startsWith("aw:why:")) WD.whys[k.slice(7)] = i.value; });
   document.addEventListener("keydown", (e) => { const i = e.target as HTMLInputElement; if (e.key === "Enter" && i.dataset?.["in"] === "chat") { e.preventDefault(); V.draft = i.value; send(V.draft); return; } GATE.key(e); });
   document.addEventListener("change", (e) => { const i = e.target as HTMLSelectElement, k = i.dataset?.["in"]; if (k === "sfi:file") { const f = (e.target as HTMLInputElement).files?.[0]; if (f) void sendFile(f); return; } if (k && i.tagName === "SELECT" && supportTeamInput(V, k, i.value) === "chosen") { draw(); return; } if (k && i.tagName === "SELECT" && ticketBoardInput(V, k, i.value) === "chosen") { draw(); return; } if (k && i.tagName === "SELECT" && supportLeadInput(H, V, k, i.value) === "chosen") { draw(); return; } if (k) adDeskInput(AV, k, i.value); });
   $("#panel").addEventListener("change", (e) => { const el = e.target as HTMLInputElement; if (el.dataset["ctl"] === "version") { DM.version = el.value === "touch" ? "touch" : "non_touch"; panel(); draw(); return; } const lang = S.lang; if (panelChange(el as unknown as HTMLSelectElement, S, DATA)) panel(); if (S.lang !== lang) stage(S.stage); draw(); });

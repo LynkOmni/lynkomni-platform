@@ -86,3 +86,4 @@
 .stc-rest { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-block-end: 12px; } .stc-rest p { margin: 0; flex: 1 1 200px; text-align: start; color: var(--text-primary); }
 .stc-list { margin: 0; padding-inline-start: 20px; color: var(--text-primary); } .stc-list li { overflow-wrap: anywhere; }
 .field textarea { min-block-size: 84px; padding: 10px 12px; border: 1px solid var(--border-strong); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); font: 14px/1.4 var(--font-body); resize: vertical; }
+.sas { margin-block-end: 12px; } .sas p { margin: 0; } .sas-bar { margin-block-end: 12px; } .sas-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }

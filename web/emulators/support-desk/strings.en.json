@@ -308,5 +308,21 @@
  "ohv_open": "Open",
  "ohv_f_let": "Let it through",
  "ohv_refuse": "Refuse",
- "olv_p_rating": "Rating"
+ "olv_p_rating": "Rating",
+ "ohm_aside": "Set aside",
+ "ohm_aside_rule": "Nobody got an answer to these. They are deleted after {days} days.",
+ "ohm_none": "Nothing was set aside.",
+ "ohm_make": "Make a ticket",
+ "ohm_w_auto": "Automatic email",
+ "ohm_w_list": "Newsletter",
+ "ohm_w_empty": "Empty",
+ "ohm_w_many": "Too many in one hour",
+ "ohr_w_email": "Email",
+ "ohb_for": "Write down a question for someone",
+ "ohb_for_rule": "For someone who asked you in person. They get the answer by email.",
+ "ohv_text": "Text",
+ "sow_save": "Save",
+ "sow_saved": "Saved.",
+ "sup_text_missing": "Write what happened first.",
+ "sup_text_hint": "The receipt printer stopped after the update"
 }

@@ -64,6 +64,17 @@ class SupportMail(OwnHelpMail):
         if not a or a[0] != "support_lead": raise PermissionError("only a lead of LynkOmni's support sees these")
         return [{"id": i, "why": w, "at": at, **{k: v for k, v in json.loads(s.p.vault.get(r)).items() if k in ("from", "name", "subject", "text")}} for i, r, w, at in s.db.execute("select id,ref,why,at from own_help_aside where business=? order by id desc", (HERE,))]
 
+    def open_for(s, by, email, text, lang="en", now=None):
+        """A helper writes a question down for somebody who asked in person; the answer goes to their email address. General help only."""
+        if not s.p.support._agent(by): raise PermissionError("only LynkOmni's own support writes a question down")
+        addr = I.address(email); now = time.time() if now is None else now
+        if not addr: return {"state": "nobody"}
+        if not str(text or "").strip(): return {"state": "empty"}
+        key = f"for:{by}:{hashlib.sha256(f'{addr}|{text}|{int(now)}'.encode()).hexdigest()}"; had = s.db.execute("select conv from support_phone where key=?", (key,)).fetchone()
+        if had: return {"state": "opened", "ticket": s.p.support.get(had[0])["case_id"]}                                  # pressed twice: the same ticket
+        conv = s._open(s._who(HERE, addr), "general", s._lang(None, {"headers": {"Content-Language": lang}}), str(text).strip()[:R["letters"]], addr, True, key, now)
+        s.p.support._log(conv, by, "written_down", {}); s.post(now=now); return {"state": "opened", "ticket": s.p.support.get(conv)["case_id"]}
+
     # ---- going back
     def letter(s, person, kind, lang):
         """What the email that tells an account holder adds: the ticket's number and its reply address, so that an answer by email joins it. Never a word of it."""
