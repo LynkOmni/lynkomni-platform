@@ -177,8 +177,9 @@
      "id": "each_day",
      "leader": "Variations, eat in or take away, a sale without tax, exchanges, the drawer without a sale, finding past sales, named held baskets, sold out and changing an item at the till",
      "lynkomni": "Each with its reason kept where money is touched",
-     "built": false,
-     "build_in": "14"
+     "built": true,
+     "build_in": "14",
+     "where": "ts/src/tillday.ts through ts/src/tillpart.ts on the counter till, the terminal and the phone; rules in ts/src/tilllive.ts; ts/test/tillcart.test.ts"
     },
     {
      "id": "regulars_and_restaurants",

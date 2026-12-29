@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-wIIhptveVbrYERoY/sL51OcujrcTU9wYH7IXBR9H0Kc=' 'sha256-8qzZ/ZlhPlO3q/Ev5qs14NhtsR/m2bMBS2YFasyoj7M='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-2GELXdGptgJiuB20i1/d18mvHTQTNEaiVmQHeR81JZk=' 'sha256-8qzZ/ZlhPlO3q/Ev5qs14NhtsR/m2bMBS2YFasyoj7M='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Business App on LynkMobile</title>
 <meta name="description" content="Interactive emulator of the LynkOmni Business app on a phone or tablet: getting in, selling with every payment method, stock, chats, every Business section and setting, agent point, restaurant and invoice-only businesses, online and offline on sandbox providers.">
@@ -19737,7 +19737,8 @@ class TillDay {
         return n - gone;
     }
     when(s) { return this.u.clock((s.day ?? s.at) * 1000); }
-    goods(s) { return s.lines.map((l) => `${this.u.name(l.sku)} × ${l.qty / 1000}`).join(", "); }
+    line(s, l, qty = l.qty) { const c = this.cart.picks(s, l.id); return `${this.u.name(l.sku)}${c.length ? ` (${c.join(", ")})` : ""} × ${qty / 1000}`; }
+    goods(s) { return s.lines.map((l) => this.line(s, l)).join(", "); }
     found() {
         const q = tsPlain(this.u.digits(this.f["find"] ?? "")), d = q.replace(/\D/g, "");
         return this.cart.till.sales.filter((s) => s.state === "done" && !s.practice && (!q || tsPlain(`${s.receipt} ${this.when(s)} ${this.u.money(s.total.total)} ${this.goods(s)}`).includes(q) || (!!d && d === q && String(s.total.total).includes(d)))).slice(-20).reverse();
@@ -19760,13 +19761,13 @@ class TillDay {
             const x = this.sale ? T.sale(this.sale) : null;
             if (!x)
                 return this.finder("swapof");
-            return `<p class="tp-label">${tyEsc(this.t("tp_reason"))}</p>${this.u.chips("dwhy", TY_WHYS.map((w) => [w, this.t(`tp_r_${w}`)]), this.why)}<ul class="tp-list">${x.lines.map((l) => { const n = l.qty - (x.back[l.id] ?? 0); return `<li><span>${tyEsc(this.u.name(l.sku))} × ${n / 1000}</span>${n > 0 ? this.u.btn(`swapit:${l.id}`, this.t("tp_swap"), "ghost", this.why ? "" : "tp_why_reason", this.u.name(l.sku)) : ""}</li>`; }).join("")}</ul>`;
+            return `<p class="tp-label">${tyEsc(this.t("tp_reason"))}</p>${this.u.chips("dwhy", TY_WHYS.map((w) => [w, this.t(`tp_r_${w}`)]), this.why)}<ul class="tp-list">${x.lines.map((l) => { const n = l.qty - (x.back[l.id] ?? 0); return `<li><span>${tyEsc(this.line(x, l, n))}</span>${n > 0 ? this.u.btn(`swapit:${l.id}`, this.t("tp_swap"), "ghost", this.why ? "" : "tp_why_reason", this.u.name(l.sku)) : ""}</li>`; }).join("")}</ul>`;
         }
         if (view === "sales") {
             const x = this.sale ? T.sale(this.sale) : null;
             if (!x)
                 return this.finder("saleof");
-            return `<p><strong>${tyEsc(this.u.money(x.total.total))}</strong> · ${tyEsc(this.when(x))} · ${tyEsc(x.receipt)}</p>${x.buyer ? `<p>${tyEsc(x.buyer.name)}</p>` : ""}<ul class="tp-list">${x.lines.map((l) => `<li><span>${tyEsc(this.u.name(l.sku))} × ${l.qty / 1000}</span><span>${tyEsc(this.u.money(x.total.lines.find((y) => y.id === l.id)?.net ?? 0))}</span></li>`).join("")}</ul><div class="tp-row">${this.h.again ? `${this.u.btn(`again:${x.id}:print`, this.t("tp_again"), "primary")}${this.u.btn(`again:${x.id}:send`, this.t("tp_send"))}` : ""}${this.u.btn(`sale:${x.id}:back`, this.t("tp_give_back"))}</div>`;
+            return `<p><strong>${tyEsc(this.u.money(x.total.total))}</strong> · ${tyEsc(this.when(x))} · ${tyEsc(x.receipt)}</p>${x.buyer ? `<p>${tyEsc(x.buyer.name)}</p>` : ""}<ul class="tp-list">${x.lines.map((l) => `<li><span>${tyEsc(this.line(x, l))}</span><span>${tyEsc(this.u.money(x.total.lines.find((y) => y.id === l.id)?.net ?? 0))}</span></li>`).join("")}</ul><div class="tp-row">${this.h.again ? `${this.u.btn(`again:${x.id}:print`, this.t("tp_again"), "primary")}${this.u.btn(`again:${x.id}:send`, this.t("tp_send"))}` : ""}${this.u.btn(`sale:${x.id}:back`, this.t("tp_give_back"))}</div>`;
         }
         if (view === "holdname")
             return `${this.field("name", "tp_name", this.t("tp_hold_eg"))}<div class="tp-row">${this.u.btn("holdit", this.t("tp_hold"), "primary")}</div>`;

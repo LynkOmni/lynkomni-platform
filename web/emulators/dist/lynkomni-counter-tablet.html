@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-giq1x192s73/QWB8BAfxyjxt0368mePc/k3dY1LHV84='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-cjfVjl2EPEBIa1KXebEXDSminrvoojMJLGBBE/E6Y8I='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkPOS on LynkTab</title>
 <meta name="description" content="Interactive emulator of the LynkPOS counter till: a tablet on a stand with a customer-facing display, printer, scanner, cash drawer and card tap area. Real sale rules, sandbox partners.">
@@ -1812,7 +1812,7 @@ input::placeholder, textarea::placeholder { font-style: italic; }
 .or-acts { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; } .or-acts > button { inline-size: auto; margin: 0; } .or > button { justify-self: start; inline-size: auto; margin: 0; } .or-form input[type="text"] { inline-size: 100%; box-sizing: border-box; min-block-size: 48px; padding: 10px 12px; border: 1px solid var(--border-strong); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); font: 400 16px/1.4 var(--font-body); } .or-form input[aria-invalid="true"] { border-color: var(--status-danger-border); }
 
 /* LynkPOS counter tablet: an original LynkOmni counter till. Every colour is a design token. Shared page, panel and log styles come from web/device/device.css. */
-.counter { display: grid; grid-template-columns: 780px 150px; gap: 18px; align-items: end; }
+.counter { display: grid; grid-template-columns: 780px 236px; gap: 18px; align-items: end; }
 
 
 /* ---- tablet on a stand ---- */
@@ -1834,22 +1834,22 @@ input::placeholder, textarea::placeholder { font-style: italic; }
 /* ---- the kit beside the till: customer display, printer, card reader, scanner ---- */
 .side-kit { display: flex; flex-direction: column; gap: 14px; }
 .cdisplay { padding: 8px; border-radius: var(--radius-control); background: linear-gradient(160deg, var(--device-shell-edge), var(--device-shell)); }
-.cscreen { width: 134px; height: 150px; border-radius: 6px; overflow: hidden; background: var(--bg-base); color: var(--text-primary); font-size: 10px; padding: 8px; display: flex; flex-direction: column; }
+.cscreen { width: 220px; height: 190px; border-radius: 6px; overflow: hidden; background: var(--bg-base); color: var(--text-primary); font-size: 12px; padding: 10px; display: flex; flex-direction: column; }
 .cscreen.dark { color-scheme: dark; }
 .cwelcome { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; height: 100%; gap: 2px; min-width: 0; overflow-wrap: anywhere; }
-.cwelcome h2 { margin: 0; font-size: 13px; }
+.cwelcome h2 { margin: 0; font-size: 16px; }
 .cwelcome p { margin: 0; color: var(--text-secondary); }
-.cmark { width: 110px; display: block; }   /* 118 px of room on the 134 px customer screen: the logo fits (from 96 px) */
+.cmark { width: 150px; display: block; }   /* 200 px of room on the customer screen: the logo fits (from 96 px) */
 .cmark svg { width: 100%; height: auto; display: block; }
 .cbasket { display: flex; flex-direction: column; height: 100%; }
 .cbasket ul { list-style: none; margin: 0; padding: 0; flex: 1; overflow: hidden; }
 .cbasket li { display: flex; justify-content: space-between; gap: 4px; padding: 1px 0; overflow-wrap: anywhere; }
-.ctot { display: flex; justify-content: space-between; border-top: 1px solid var(--border-subtle); padding-top: 4px; font-size: 11px; }
-.cbasket small { color: var(--text-secondary); font-size: 9px; }
+.ctot { display: flex; justify-content: space-between; border-top: 1px solid var(--border-subtle); padding-top: 4px; font-size: 14px; }
+.cbasket small { color: var(--text-secondary); font-size: 10px; }
 .cpay { margin: 4px 0 0; display: flex; align-items: center; gap: 4px; font-weight: 600; }
 .cpay .ic { width: 14px; height: 14px; }
 .pb { margin-top: auto; text-align: center; }
-.printer-box { position: relative; padding: 8px; border-radius: var(--radius-control); background: linear-gradient(180deg, var(--device-shell-edge), var(--device-shell)); min-height: 56px; }
+.printer-box { position: relative; padding: 8px 0; border-radius: var(--radius-control); background: linear-gradient(180deg, var(--device-shell-edge), var(--device-shell)); min-height: 56px; }
 .pslot { width: 118px; height: 8px; margin: 6px auto; border-radius: 4px; background: var(--device-glass); }
 .pstat { display: block; text-align: center; font: 600 9px var(--font-body);  color: var(--on-device-key); min-height: 12px; }
 .paperwrap { position: absolute; right: 0; bottom: 100%; width: 236px; z-index: 3; display: flex; flex-direction: column; align-items: center; transition: transform .45s ease, opacity .45s ease; }
@@ -1916,7 +1916,7 @@ input::placeholder, textarea::placeholder { font-style: italic; }
 .link { background: transparent; border: 0; color: var(--brand-ink); font: 600 12px var(--font-body); cursor: pointer; min-height: 32px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
 .link .ic { width: 16px; height: 16px; flex: none; display: inline-flex; }   /* an icon in a text button keeps text size (the voice button's microphone filled the basket; owner, 19 November 2026) */
 .paybox { padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; height: 100%; overflow: auto; }
-.paybox.center { align-items: center; text-align: center; justify-content: center; }
+.paybox.center { align-items: center; text-align: center; justify-content: safe center; }
 .paybox h2 { margin: 0; font-size: 20px; font-feature-settings: var(--font-feature-tabular); }
 .paybox .big { margin: 0; font: 700 22px var(--font-heading); font-feature-settings: var(--font-feature-tabular); }
 .paybox .note, .note { margin: 0; color: var(--text-secondary); font-size: 11px; overflow-wrap: anywhere; }
@@ -1935,7 +1935,7 @@ input::placeholder, textarea::placeholder { font-style: italic; }
 .row button.primary { border: 0; background: var(--brand-primary); color: var(--on-brand); }
 .row .ic { width: 16px; height: 16px; }
 .bigcheck { width: 56px; height: 56px; padding: 12px; border-radius: 50%; background: var(--status-success-bg); color: var(--status-success-text); display: inline-flex; }
-.bigcheck svg { width: 100%; height: 100%; }
+.bigcheck .ic, .bigcheck svg { width: 100%; height: 100%; }
 .tables, .kitchen, .home, .stocklist, .biz { padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; height: 100%; overflow: auto; }
 .thead { display: flex; align-items: center; gap: 10px; }
 .thead h2 { margin: 0; font-size: 15px; flex: 1; }
@@ -1997,11 +1997,11 @@ label input { font: inherit; padding: 4px 8px; border-radius: var(--radius-contr
 .bact .mic .ic, .tp-tools .mic .ic { width: 20px; height: 20px; display: inline-flex; }
 .bact .primary { flex: 1; min-width: 0; margin: 0; padding-inline: 6px; overflow-wrap: anywhere; }
 /* Tiles scroll beside a basket that always shows its total and Charge. */
-.body:has(> .sell) { display: flex; flex-direction: column; overflow: hidden; }
-.body > .sell { flex: 1; min-height: 0; height: auto; }
+.body:has(> .sell), .body:has(> .paybox) { display: flex; flex-direction: column; overflow: hidden; }
+.body > .sell, .body > .paybox { flex: 1; min-height: 0; height: auto; }
 
 /* TURN UPDATE 76.8: the counter tablet turned upright keeps every screen; only the shape changes */
-.counter[data-turn="upright"] { grid-template-columns: 508px 150px; }
+.counter[data-turn="upright"] { grid-template-columns: 508px 236px; }
 .counter[data-turn="upright"] .tablet { width: 508px; }
 .counter[data-turn="upright"] .screen { width: 480px; height: 752px; }
 .cbasket li span:last-child { white-space: nowrap; }
@@ -2020,7 +2020,7 @@ label input { font: inherit; padding: 4px 8px; border-radius: var(--radius-contr
   <p>Interactive emulator of the agreed counter till (build section 3): a tablet on a stand with a customer-facing display, receipt printer, barcode scanner, cash drawer and card tap area. Real LynkPOS rules from ts/src, sandbox partners, test money only. Not reviewed by a designer yet.</p>
 </header>
 <main class="stage">
-  <section class="rig" id="rig" aria-label="Counter tablet" data-width="960">
+  <section class="rig" id="rig" aria-label="Counter tablet" data-width="1046">
     <div class="fit">
       <div class="counter">
         <div class="till">
@@ -15396,7 +15396,8 @@ class TillDay {
         return n - gone;
     }
     when(s) { return this.u.clock((s.day ?? s.at) * 1000); }
-    goods(s) { return s.lines.map((l) => `${this.u.name(l.sku)} × ${l.qty / 1000}`).join(", "); }
+    line(s, l, qty = l.qty) { const c = this.cart.picks(s, l.id); return `${this.u.name(l.sku)}${c.length ? ` (${c.join(", ")})` : ""} × ${qty / 1000}`; }
+    goods(s) { return s.lines.map((l) => this.line(s, l)).join(", "); }
     found() {
         const q = tsPlain(this.u.digits(this.f["find"] ?? "")), d = q.replace(/\D/g, "");
         return this.cart.till.sales.filter((s) => s.state === "done" && !s.practice && (!q || tsPlain(`${s.receipt} ${this.when(s)} ${this.u.money(s.total.total)} ${this.goods(s)}`).includes(q) || (!!d && d === q && String(s.total.total).includes(d)))).slice(-20).reverse();
@@ -15419,13 +15420,13 @@ class TillDay {
             const x = this.sale ? T.sale(this.sale) : null;
             if (!x)
                 return this.finder("swapof");
-            return `<p class="tp-label">${tyEsc(this.t("tp_reason"))}</p>${this.u.chips("dwhy", TY_WHYS.map((w) => [w, this.t(`tp_r_${w}`)]), this.why)}<ul class="tp-list">${x.lines.map((l) => { const n = l.qty - (x.back[l.id] ?? 0); return `<li><span>${tyEsc(this.u.name(l.sku))} × ${n / 1000}</span>${n > 0 ? this.u.btn(`swapit:${l.id}`, this.t("tp_swap"), "ghost", this.why ? "" : "tp_why_reason", this.u.name(l.sku)) : ""}</li>`; }).join("")}</ul>`;
+            return `<p class="tp-label">${tyEsc(this.t("tp_reason"))}</p>${this.u.chips("dwhy", TY_WHYS.map((w) => [w, this.t(`tp_r_${w}`)]), this.why)}<ul class="tp-list">${x.lines.map((l) => { const n = l.qty - (x.back[l.id] ?? 0); return `<li><span>${tyEsc(this.line(x, l, n))}</span>${n > 0 ? this.u.btn(`swapit:${l.id}`, this.t("tp_swap"), "ghost", this.why ? "" : "tp_why_reason", this.u.name(l.sku)) : ""}</li>`; }).join("")}</ul>`;
         }
         if (view === "sales") {
             const x = this.sale ? T.sale(this.sale) : null;
             if (!x)
                 return this.finder("saleof");
-            return `<p><strong>${tyEsc(this.u.money(x.total.total))}</strong> · ${tyEsc(this.when(x))} · ${tyEsc(x.receipt)}</p>${x.buyer ? `<p>${tyEsc(x.buyer.name)}</p>` : ""}<ul class="tp-list">${x.lines.map((l) => `<li><span>${tyEsc(this.u.name(l.sku))} × ${l.qty / 1000}</span><span>${tyEsc(this.u.money(x.total.lines.find((y) => y.id === l.id)?.net ?? 0))}</span></li>`).join("")}</ul><div class="tp-row">${this.h.again ? `${this.u.btn(`again:${x.id}:print`, this.t("tp_again"), "primary")}${this.u.btn(`again:${x.id}:send`, this.t("tp_send"))}` : ""}${this.u.btn(`sale:${x.id}:back`, this.t("tp_give_back"))}</div>`;
+            return `<p><strong>${tyEsc(this.u.money(x.total.total))}</strong> · ${tyEsc(this.when(x))} · ${tyEsc(x.receipt)}</p>${x.buyer ? `<p>${tyEsc(x.buyer.name)}</p>` : ""}<ul class="tp-list">${x.lines.map((l) => `<li><span>${tyEsc(this.line(x, l))}</span><span>${tyEsc(this.u.money(x.total.lines.find((y) => y.id === l.id)?.net ?? 0))}</span></li>`).join("")}</ul><div class="tp-row">${this.h.again ? `${this.u.btn(`again:${x.id}:print`, this.t("tp_again"), "primary")}${this.u.btn(`again:${x.id}:send`, this.t("tp_send"))}` : ""}${this.u.btn(`sale:${x.id}:back`, this.t("tp_give_back"))}</div>`;
         }
         if (view === "holdname")
             return `${this.field("name", "tp_name", this.t("tp_hold_eg"))}<div class="tp-row">${this.u.btn("holdit", this.t("tp_hold"), "primary")}</div>`;
@@ -18110,11 +18111,11 @@ function unlockedPage() {
 function customerDisplay() {
     const cur = C.pack().currency;
     if (S.cdisplay === "welcome" || !S.unlocked || (S.cdisplay === "basket" && !S.cart.lines().length))
-        return `<div class="cwelcome">${brandMark(DATA.brand.places, "customer-welcome", S.dark, "cmark", 118)}<h2>${esc(t("welcome"))}</h2><p>${esc(t("sample_shop"))}</p></div>`;
+        return `<div class="cwelcome">${brandMark(DATA.brand.places, "customer-welcome", S.dark, "cmark", 200)}<h2>${esc(t("welcome"))}</h2><p>${esc(t("sample_shop"))}</p></div>`;
     if (S.cdisplay === "thanks")
         return `<div class="cwelcome"><h2>${esc(t("thank_you_visit"))}</h2><p>${esc(money(S.current?.sale.total ?? 0))}</p></div>`;
     const second = secondCurrency(total(), cur, cur === "USD" ? "EUR" : "USD", fxEstimate(DATA.fx, DATA.fxDecimals));
-    return `<div class="cbasket"><ul>${S.cart.lines().map((l) => `<li><span>${esc(t(l.product.name))} × ${qtyText(l.qtyMilli)}</span><span>${esc(money(l.product.price * l.qtyMilli / 1000))}</span></li>`).join("")}${CART.offers().map(([n, x]) => `<li><span>${esc(n.startsWith("tp_") ? t(n) : n)}</span><span>${esc(money(-x))}</span></li>`).join("")}</ul><div class="ctot"><span>${esc(t("your_total"))}</span><strong>${esc(money(total()))}</strong></div>${second ? `<small>${esc(t("second_currency", { amount: C.money(second.amount, second.currency), currency: cur }))}</small>` : ""}${S.cdisplay === "pay" && S.method !== "cash" ? `<p class="cpay">${icon("ui-qr")} ${esc(t("pay_by_qr"))}</p>` : ""}${S.tier === "free" && S.cdisplay !== "pay" ? `<small class="pb">${esc(t("powered_by"))} LynkOmni</small>` : ""}</div>`; // never on the payment step (powered_by rule)
+    return `<div class="cbasket"><ul>${S.cart.lines().map((l) => `<li><span>${esc(t(l.product.name))}${l.chosen?.length ? ` (${esc(l.chosen.join(", "))})` : ""} × ${qtyText(l.qtyMilli)}</span><span>${esc(money(l.product.price * l.qtyMilli / 1000))}</span></li>`).join("")}${CART.offers().map(([n, x]) => `<li><span>${esc(n.startsWith("tp_") ? t(n) : n)}</span><span>${esc(money(-x))}</span></li>`).join("")}</ul><div class="ctot"><span>${esc(t("your_total"))}</span><strong>${esc(money(total()))}</strong></div>${second ? `<small>${esc(t("second_currency", { amount: C.money(second.amount, second.currency), currency: cur }))}</small>` : ""}${S.cdisplay === "pay" && S.method !== "cash" ? `<p class="cpay">${icon("ui-qr")} ${esc(t("pay_by_qr"))}</p>` : ""}${S.tier === "free" && S.cdisplay !== "pay" ? `<small class="pb">${esc(t("powered_by"))} LynkOmni</small>` : ""}</div>`; // never on the payment step (powered_by rule)
 }
 const DM = new DeviceMode(DEVICES, "wall-tablet");
 const KIT = new EmKit(EMULATOR_REGISTER, kitFor(EMULATOR_REGISTER, "pos.counter_tablet", "Counter tablet", { short_side: 800, touch: true, camera: true, speaker: true, device_print: true }, "android"), (type, payload, origin) => { LOG.emit(type, payload, origin); });
@@ -18528,7 +18529,7 @@ function main() {
     $("#cDark").addEventListener("change", (e) => { S.dark = e.target.checked; draw(); });
     $("#cAds").addEventListener("change", (e) => { AD.on = e.target.checked; AD.why = false; AD.reported = false; draw(); });
     $("#cAdHost").addEventListener("change", (e) => { AD.host = e.target.checked; draw(); });
-    $("#cSize").addEventListener("change", (e) => { TURN = e.target.value === "upright" ? "upright" : "sideways"; draw(); fitToWidth($("#rig"), TURN === "upright" ? 690 : 960); });
+    $("#cSize").addEventListener("change", (e) => { TURN = e.target.value === "upright" ? "upright" : "sideways"; draw(); fitToWidth($("#rig"), TURN === "upright" ? 774 : 1046); });
     $("#cType").addEventListener("change", (e) => { S.type = pick(BUSINESS_TYPES, e.target.value, "shop"); S.tab = S.type === "restaurant" ? "tables" : "home"; S.view = "main"; draw(); });
     $("#cPlan").addEventListener("change", (e) => { S.tier = pick(TIERS, e.target.value, "plus"); draw(); });
     $("#cCountry").addEventListener("change", (e) => { S.country = pick(DATA.packOrder, e.target.value, S.country); draw(); });
@@ -18611,7 +18612,7 @@ function main() {
         draw();
     });
     window.setInterval(tick, 400);
-    fitToWidth($("#rig"), 960);
+    fitToWidth($("#rig"), 1046);
 }
 main();
 watchNames(document.body, () => t);

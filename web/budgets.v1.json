@@ -15,13 +15,13 @@
  "emulators": {
   "pos-terminal": {
    "first_tap": "[data-act=\"d1\"]",
-   "file_kb": 3765,
-   "file_kb_reason": "Raised from 3705 to 3765 KB on 29 December 2026 (lane M5, every option the leader has): any amount, finding an item, how many, notes, the customer, first tiles and own tips, with their words in every language; a real app downloads one language at a time. First-screen and tap limits did not rise. Raised from 3610 to 3705 KB on 29 December 2026 (lane M5): joined with merge train 16: this page carries this lane's parts (selling, coins, cameras and maps) and the other sessions' together, with their words in every language. First-screen and tap limits did not rise."
+   "file_kb": 3815,
+   "file_kb_reason": "Raised from 3705 to 3815 KB on 29 December 2026 (lane M5, every option the leader has): any amount, finding an item, how many, notes, the customer, first tiles and own tips; sizes, how goods go out, no tax, swaps, past sales, sold out, new customers and items; with their words in every language; a real app downloads one language at a time. First-screen and tap limits did not rise. Raised from 3610 to 3705 KB on 29 December 2026 (lane M5): joined with merge train 16: this page carries this lane's parts (selling, coins, cameras and maps) and the other sessions' together, with their words in every language. First-screen and tap limits did not rise."
   },
   "merchant-phone": {
    "first_tap": "[data-act=\"wy:si:via:email\"]",
-   "file_kb": 30060,
-   "file_kb_reason": "Raised from 29975 to 30060 KB on 29 December 2026 (lane M5, every option the leader has): any amount, finding an item, how many, notes, the customer, first tiles and own tips, with their words in every language; a real app downloads one language at a time. First-screen and tap limits did not rise. Raised from 29660 to 29975 KB on 29 December 2026 (lane M5): joined with merge train 16: this page carries this lane's parts (selling, coins, cameras and maps) and the other sessions' together, with their words in every language. First-screen and tap limits did not rise.",
+   "file_kb": 30100,
+   "file_kb_reason": "Raised from 29975 to 30100 KB on 29 December 2026 (lane M5, every option the leader has): any amount, finding an item, how many, notes, the customer, first tiles and own tips; sizes, how goods go out, no tax, swaps, past sales, sold out, new customers and items; with their words in every language; a real app downloads one language at a time. First-screen and tap limits did not rise. Raised from 29660 to 29975 KB on 29 December 2026 (lane M5): joined with merge train 16: this page carries this lane's parts (selling, coins, cameras and maps) and the other sessions' together, with their words in every language. First-screen and tap limits did not rise.",
    "first_screen_ms": 1950,
    "first_screen_ms_reason": "Raised to 1800 on 19 November 2026 for build section 3B (v0.46.0): the Business app demo file carries LynkAttend, LynkQueue and LynkSurvey with all their words in 38 languages (about 2.6 MB), and reading that file on a four-times-slower CPU now takes about 1570 to 1710 ms here (the version before took 1410 to 1500 ms) before the first screen; the survey engine is made only when a survey screen opens. A real app downloads one language at a time, so the real first screen stays under the default. Raised to 1950 on 2 December 2026 (v0.157.0): the Business app demo now also carries LynkAcc's receivables, fixed asset register and group consolidation with the statement and file readers they use and about 290 more words in all 38 languages (the file grew by about 470 KB); CI measured 1869 to 1920 ms on the four-times-slower CPU. A real app downloads one language at a time and opens LynkAcc as its own module (LITE UPDATE), so the real first screen stays under the default."
   },
@@ -38,8 +38,8 @@
   "counter-tablet": {
    "first_tap": "[data-act=\"d1\"]",
    "root": "#screen",
-   "file_kb": 3275,
-   "file_kb_reason": "Raised from 3210 to 3275 KB on 29 December 2026 (lane M5, every option the leader has): any amount, finding an item, how many, notes, the customer, first tiles and own tips, with their words in every language; a real app downloads one language at a time. First-screen and tap limits did not rise. Raised from 3080 to 3210 KB on 29 December 2026 (lane M5): joined with merge train 16: this page carries this lane's parts (selling, coins, cameras and maps) and the other sessions' together, with their words in every language. First-screen and tap limits did not rise."
+   "file_kb": 3360,
+   "file_kb_reason": "Raised from 3210 to 3360 KB on 29 December 2026 (lane M5, every option the leader has): any amount, finding an item, how many, notes, the customer, first tiles and own tips; sizes, how goods go out, no tax, swaps, past sales, sold out, new customers and items; with their words in every language; a real app downloads one language at a time. First-screen and tap limits did not rise. Raised from 3080 to 3210 KB on 29 December 2026 (lane M5): joined with merge train 16: this page carries this lane's parts (selling, coins, cameras and maps) and the other sessions' together, with their words in every language. First-screen and tap limits did not rise."
   },
   "kitchen-screen": {
    "first_tap": "[data-act^=\"line:\"]",
