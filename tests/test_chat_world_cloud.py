@@ -265,5 +265,17 @@ class Cloud(unittest.TestCase):
         self.assertEqual(self.c.use(SHOP, T)["limit"], CHAT_LIMITS["free"]["conversations"])
 
 
+class KnownProblem(unittest.TestCase):
+    def test_answered_once_by_the_message_then_a_person_and_told_when_it_is_fixed(self):
+        from services.platform import Platform
+        w = Platform().chat_world; [w.staff("shop", x, True, 0) for x in ("ama", "lea")]; link = w.add_link("shop", "window", "Window")["id"]; g = lambda n, lang="en": w.scan("shop", link, f"phone-{n}", lang, 100)["guest"]
+        T = {"en": {"ask": ["delivery late"], "say": "We are working on it.", "done": "Back to normal."}}; self.assertEqual(w.known_save("shop", "stranger", "Late", T)["why"], "role"); i = w.known_save("shop", "ama", "Late", T)["id"]
+        a, b, c, d = g(1), g(2), g(3), g(4, "fr"); self.assertNotIn("known", w.guest_write(a, "1", "delivery late", 100))
+        self.assertEqual(w.known_on("shop", "ama", "lead", i, 4, 101, ("ama", "lea"))["why"], "own"); self.assertEqual(w.known_on("shop", "lea", "cashier", i, 4, 101)["why"], "role"); self.assertTrue(w.known_on("shop", "lea", "lead", i, 4, 101, ("ama", "lea"))["ok"])
+        r = w.guest_write(a, "2", "My delivery is still late", 102); self.assertEqual(r["known"], "We are working on it."); self.assertNotIn("known", w.guest_write(a, "3", "delivery late!", 103), "once")
+        x = w.guest_write(b, "1", "delivery late", 102)["conv"]; w.answer("shop", x, "ans", "ama", "I look at it", 104, anyway=True); self.assertNotIn("known", w.guest_write(c, "1", "You idiot, delivery late", 102)); self.assertNotIn("known", w.guest_write(d, "1", "delivery late", 102))
+        self.assertEqual(w.known("shop", "ama")[0]["told"], 2); self.assertEqual(w.known_fixed("shop", "lea", "lead", i, 110), {"ok": True, "told": 1, "left": [x]}); self.assertEqual(w.known_fixed("shop", "lea", "lead", i, 111)["why"], "state")
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -14319,5 +14319,17 @@
  "cc_mn_f_n": "Reminders before a pause",
  "cc_mn_f_min": "Minutes a chat is paused",
  "cc_mn_try": "Try it as the customer",
- "cc_mn_rule": "After the last reminder the chat is paused by itself. Only a team lead can end the chats with a customer."
+ "cc_mn_rule": "After the last reminder the chat is paused by itself. Only a team lead can end the chats with a customer.",
+ "cc_kp_title": "Known problems",
+ "cc_kp_rule": "When many customers write about the same problem, your message answers them first. Each customer gets it once, and a person stays one message away.",
+ "cc_kp_f_say": "Message to customers",
+ "cc_kp_f_done": "Message when it is fixed",
+ "cc_kp_say_eg": "Deliveries are late today. We are working on it.",
+ "cc_kp_done_eg": "Deliveries are back to normal. Thank you for waiting.",
+ "cc_kp_f_hours": "Hours it stays on",
+ "cc_kp_on": "On until {time}. Customers told: {n}",
+ "cc_kp_off": "Off. Customers told: {n}",
+ "cc_kp_fix": "It is fixed",
+ "cc_kp_fixed": "Fixed. Customers told: {n}",
+ "cc_kp_rush": "More customers than usual write “{word}”. Customers in the last hour: {n}"
 }

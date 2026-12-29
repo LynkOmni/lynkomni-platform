@@ -16,12 +16,13 @@ from core import chat_jobs as J
 from core import chat_cover as V
 from core import chat_figures as F
 from core import chat_find as Q
+from core import chat_known as K
 from core import chat_later as T
 from core import chat_lines as L
 from core import chat_world as W
 from core import emails as E
 from core.chat import mask
-from core.inbox import WORDS
+from core.inbox import ASSISTANT, WORDS
 from core.secrethash import lookup_digest
 from identity.arrive_safe import uuid7
 from services.billing import CHAT_LIMITS
@@ -79,6 +80,8 @@ class ChatWorld:
         create table if not exists cw_helper(agent text, day int, n int, primary key(agent, day));
         create table if not exists cw_app_stop(business text, app text, why text, at int, primary key(business, app));
         create table if not exists cw_cover(business text primary key, words text, auto int default 1, warnings int default 2, pause int default 15);
+        create table if not exists cw_known(business text, id integer primary key autoincrement, title text, texts text, by_whom text, until int default 0, fixed int default 0);
+        create table if not exists cw_known_told(known int, conv text, who text, lang text, primary key(known, who));
         create table if not exists cw_manner(business text, who text, state text, conv text, primary key(business, who));
         create table if not exists cw_told(n integer primary key autoincrement, business text, conv text, ref text, step text, minutes int, until int, at int);
         create table if not exists cw_uncover(business text, person text, primary key(business, person));
@@ -138,9 +141,9 @@ class ChatWorld:
             s.db.execute("delete from cw_write where guest=? and at<=?", (guest, at - 1))
             s.db.execute("insert into cw_write values(?,?)", (guest, at))
             s.db.execute("update cw_guest set conv=?, last=? where guest=?", (conv, at, guest))
-        s._keep(business, conv, key, guest, True, text, at); told = s._heard(business, conv, guest, key, text, at)
+        s._keep(business, conv, key, guest, True, text, at); told = s._heard(business, conv, guest, key, text, at); known = "" if told else s._known_answer(business, conv, guest, text, lang, at)
         if new: s.p.cloud.fact(business, "GuestChatOpened", {"conversation_id": conv, "link": link, "language": lang})
-        return {"ok": True, "conv": conv, **({"told": told} if told else {}), **({"use": s.conversation(business, at)} if new else {})}
+        return {"ok": True, "conv": conv, **({"told": told} if told else {}), **({"known": known} if known else {}), **({"use": s.conversation(business, at)} if new else {})}
 
     def leave_contact(s, guest, ref):
         """Only the vault's reference, never the address or the number."""
@@ -238,7 +241,7 @@ class ChatWorld:
         """A person asked for the chat to be deleted: the words go for good, the counts stay."""
         if not s._one("select 1 from cw_msg where business=? and conv=?", business, conv): return {"ok": False, "why": "conversation"}
         n = s.p.vault.delete_subject(conv)
-        with s.db: s.db.execute("delete from cw_held where business=? and conv=?", (business, conv)); [s.db.execute(f"delete from {x} where business=? and conv=?", (business, conv)) for x in ("cw_later", "cw_aside", "cw_task", "cw_pin", "cw_manner", "cw_told")]; s.db.execute("update cw_guest set contact=null where conv=?", (conv,))
+        with s.db: s.db.execute("delete from cw_held where business=? and conv=?", (business, conv)); [s.db.execute(f"delete from {x} where business=? and conv=?", (business, conv)) for x in ("cw_later", "cw_aside", "cw_task", "cw_pin", "cw_manner", "cw_told")]; s.db.execute("delete from cw_known_told where conv=?", (conv,)); s.db.execute("update cw_guest set contact=null where conv=?", (conv,))
         return {"ok": True, "words": n}
 
     # ---- the phone lines (37) --------------------------------------------------------------------------------------------------------
@@ -299,7 +302,7 @@ class ChatWorld:
     def _came(s, business, frm, to, promised, offset, open_minutes=lambda a, b: b - a):
         rows = []
         for conv, at, who in s.db.execute("select conv, min(at), by_whom from cw_msg where business=? and customer=1 group by conv having min(at)>=? and min(at)<?", (business, frm, to)).fetchall():
-            got = s._one("select min(at) from cw_msg where business=? and conv=? and customer=0 and at>=?", business, conv, at)[0]
+            got = s._one("select min(at) from cw_msg where business=? and conv=? and customer=0 and by_whom<>? and at>=?", business, conv, ASSISTANT, at)[0]
             lang = s._one("select lang from cw_guest where business=? and conv=?", business, conv)
             rows.append({"person": who, "at": at + offset, "channel": "chat", "lang": (lang and lang[0]) or "", "waited": open_minutes(at, got if got is not None else max(at, to)), "promised": promised, "answered": got is not None})
         desk = s._one("select id from cw_job where kind='phone' and business=?", business)
@@ -410,6 +413,59 @@ class ChatWorld:
         if len(s.pins(business, conv, person)) >= W.RULES["team"]["pins_max"]: return {"ok": False, "why": "pins"}
         with s.db: s.db.execute("insert into cw_pin(business, conv, ref, by_whom, at) values(?,?,?,?,?)", (business, conv, ref, person, at))
         return {"ok": True}
+
+    # ---- one answer for a problem many customers write about (core/chat_known.py) --------------------------------------------------------
+    def known_save(s, business, person, title, texts):
+        """texts: {language: {"ask": [...], "say", "done"}}. Off until a lead who did not write it switches it on."""
+        if not s.is_staff(business, person): return {"ok": False, "why": "role"}
+        why = K.problem(title, texts)
+        if why: return {"ok": False, "why": why}
+        with s.db: return {"ok": True, "id": s.db.execute("insert into cw_known(business, title, texts, by_whom) values(?,?,?,?)", (business, title.strip(), json.dumps(texts, ensure_ascii=False), person)).lastrowid}
+
+    def _known(s, business, i): return s._one("select title, texts, by_whom, until, fixed from cw_known where business=? and id=?", business, i)
+
+    def known_on(s, business, person, role, i, hours, at, leads=()):
+        """leads: everyone here who may switch it on. It ends by itself after its hours."""
+        x = s._known(business, i); why = "state" if not x or x[4] or hours not in K.RULE["hours"] else K.may_start(role, person, x[2], leads) if s.is_staff(business, person) else "role"
+        if why: return {"ok": False, "why": why}
+        with s.db: s.db.execute("update cw_known set until=? where id=?", (at + hours * 60, i))
+        return {"ok": True, "until": at + hours * 60}
+
+    def known_off(s, business, role, i):
+        if K.may_start(role, "", "x", ()): return {"ok": False, "why": "role"}
+        with s.db: return {"ok": s.db.execute("update cw_known set until=0 where business=? and id=? and until>0", (business, i)).rowcount == 1}
+
+    def _known_answer(s, business, conv, who, text, lang, at):
+        """Once for each customer, never where a person has the chat, nor on hurtful words or a cry for help. The words that were sent, or ""."""
+        if V.cry(text) or V.cover(text, s._cover_words(business)) or s._one("select 1 from cw_msg where business=? and conv=? and customer=0 and by_whom<>?", business, conv, ASSISTANT): return ""
+        on = [{"id": i, "texts": json.loads(t), "until": u} for i, t, u in s.db.execute("select id, texts, until from cw_known where business=? and fixed=0 and until>? order by id", (business, at))]; i = K.fits(on, text, lang, at)
+        if not i or s._one("select 1 from cw_known_told where known=? and who=?", i, who): return ""
+        texts = next(n["texts"] for n in on if n["id"] == i); k = K.language(texts, lang); ref = f"known|{i}|{who}"
+        s._keep(business, conv, ref, ASSISTANT, False, texts[k]["say"], at)
+        with s.db: s.db.execute("insert into cw_known_told values(?,?,?,?)", (i, conv, who, k)); s.db.execute("update cw_msg set answered=? where business=? and conv=? and customer=1 and answered is null", (ref, business, conv))
+        return texts[k]["say"]
+
+    def known_fixed(s, business, person, role, i, at):
+        """Everybody who got the message is told once; where a person has the chat now, that person tells them ("left")."""
+        x = s._known(business, i)
+        if K.may_start(role, "", "x", ()) or not s.is_staff(business, person): return {"ok": False, "why": "role"}
+        if not x or x[4]: return {"ok": False, "why": "state"}
+        told, left, texts = 0, [], json.loads(x[1])
+        with s.db: s.db.execute("update cw_known set fixed=1, until=0 where id=?", (i,))
+        for conv, who, k in s.db.execute("select conv, who, lang from cw_known_told where known=? order by rowid", (i,)).fetchall():
+            if s._one("select 1 from cw_msg where business=? and conv=? and customer=0 and by_whom<>?", business, conv, ASSISTANT): left.append(conv); continue
+            if s._one("select 1 from cw_msg where business=? and conv=?", business, conv): s._keep(business, conv, f"fixed|{i}|{who}", ASSISTANT, False, texts[k]["done"], at); told += 1
+        return {"ok": True, "told": told, "left": left}
+
+    def known(s, business, person):
+        if not s.is_staff(business, person): return []
+        return [{"id": i, "title": t, "texts": json.loads(x), "by": b, "until": u, "fixed": bool(f), "told": s._one("select count(*) from cw_known_told where known=?", i)[0]} for i, t, x, b, u, f in s.db.execute("select id, title, texts, by_whom, until, fixed from cw_known where business=? order by id desc", (business,)).fetchall()]
+
+    def rush(s, business, person, at):
+        """Words many more customers use in the last hour than in the week before. Only pointed out; read when asked and kept nowhere."""
+        if not s.is_staff(business, person): return []
+        langs = dict(s.db.execute("select conv, lang from cw_guest where business=? and conv is not null", (business,)).fetchall())
+        return K.rush([{"person": w, "at": a, "text": s.p.vault.get(t) or "", "lang": langs.get(c) or ""} for c, w, t, a in s.db.execute("select conv, by_whom, words, at from cw_msg where business=? and customer=1 and at>? and at<=?", (business, at - 7 * W.DAY, at)).fetchall()], at)
 
     # ---- hurtful messages, covered for the team ----------------------------------------------------------------------------------------
     def cover_words(s, business, role, words=None):

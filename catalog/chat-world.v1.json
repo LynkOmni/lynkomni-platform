@@ -600,6 +600,17 @@
    ],
    "rule": "Chats and calls together: how many, how long customers waited for a first answer in the open hours, and the times when most of them waited longer than promised. A person's answer counts, the assistant's does not. Nobody of the team is named or ranked. A group of fewer than five customers is hidden, and the next smallest with it when hiding one alone would give it away."
   },
+  "known": {
+   "customers_min": 5,
+   "minutes": 60,
+   "times_usual": 3,
+   "history_min": 50,
+   "rush_max": 3,
+   "hours": [4, 1, 2, 8, 24],
+   "text_max": 400,
+   "asks_max": 10,
+   "rule": "When many customers write about the same problem, one message the business wrote answers them first, in their own language, and says it comes from an assistant. A lead who did not write it switches it on, for a set number of hours; it never runs on by itself. Each customer gets it once; who writes again, asks for a person, writes hurtful words or may be in danger always goes to a person, and it is never sent where a person already has the chat. When the problem is fixed each of those customers is told once. The board only points out a word that many more customers use than usual; it answers nobody by itself, and needs a week with enough messages before it says anything."
+  },
   "cover": {
    "kinds": ["threat", "hate", "sexual", "abuse"],
    "not_covered": "self_harm",

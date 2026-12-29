@@ -15,6 +15,7 @@ import { OfflineDesk } from "../src/chatreach.js";
 import { PhoneLines, lineOpen } from "../src/chatlines.js";
 import { laBackAt, laterByDay, laIsBack, laOutcome, laPlanWhy, laTaskWhy } from "../src/chatlater.js";
 import { findChats } from "../src/chatfind.js";
+import { kpFits, kpProblem, kpRush } from "../src/chatknown.js";
 import { cvKind, cvOwn, mnMay, mnMistake, mnNew, mnStep } from "../src/chatcover.js";
 import { chatStaff, chatFigures } from "../src/chatfigures.js";
 import type { BizCalendar } from "../src/bizcal.js";
@@ -115,4 +116,11 @@ test("reminders, the pause and taking a wrong one back go the same", () => {
     const got = a[0] === "step" ? mnStep(st, a[1], a[2], { warnings: a[3], pause: a[4], may: a[5] }) : a[0] === "may" ? mnMay(st, a[1], a[2]) : a[0] === "mistake" ? mnMistake(st, a[1]) : ((st.ended = a[1]), null);
     assert.deepEqual([got, st.until, st.hits.length], [want, until, hits], JSON.stringify(a)); if (a[0] === "step") kinds.add(got as string); } }
   assert.deepEqual([...kinds].sort(), ["", "last", "lead", "pause", "polite", "remind"]);
+});
+
+test("a shared problem is found, answered and refused the same", () => {
+  const fits = V["known_fits"] as unknown as Any[], rush = V["known_rush"] as unknown as Any[]; assert.ok(fits.some((c) => c.out) && fits.some((c) => !c.out) && rush.some((c) => c.out.length) && rush.some((c) => !c.out.length));
+  for (const c of fits) assert.equal(kpFits(c.in[0], c.in[1], c.in[2], c.in[3]), c.out);
+  for (const c of rush) assert.deepEqual(kpRush(c.rows.map(([person, at, text, lang]: Any) => ({ person, at, text, lang })), c.at), c.out);
+  for (const c of V["known_problem"] as unknown as Any[]) assert.equal(kpProblem(c.in[0], c.in[1]), c.out, JSON.stringify(c.in));
 });

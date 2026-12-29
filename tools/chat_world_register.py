@@ -301,6 +301,19 @@ def job_vectors():
             else: a = ["end", not st["ended"]]; st["ended"] = a[1]; got = None
             log.append([a, got, st["until"], len(st["hits"])])
         out["manners"].append(log)
+    from core import chat_known as K
+    r = random.Random(74); out["known_fits"], out["known_rush"], out["known_problem"] = [], [], []; say = ["where is my delivery", "delivery is late", "card does not work", "thank you", "my order", "お届けが遅い", "配送はまだですか", "livraison en retard"]
+    for g in range(120):
+        ns = [{"id": f"n{i}", "until": 1000 + r.choice([0, 60]), "texts": {l: {"ask": r.sample(say, 2), "say": "x", "done": "y"} for l in r.sample(["en", "fr", "ja"], 2)}} for i in range(2)]
+        a = [ns, r.choice(say) + r.choice(["", " please", "?"]), r.choice(["en", "en-GB", "fr", "ja", "rw"]), 1000]; out["known_fits"].append({"in": a, "out": K.fits(*a)})
+    for g in range(40):
+        at, few = 30_000_000, r.random() < .2
+        rows = [{"person": f"p{r.randrange(60)}", "at": at - r.randrange(60, 10080), "text": r.choice(say[2:]), "lang": "en"} for _ in range(r.randrange(20, 49) if few else r.randrange(50, 120))]
+        rows += [{"person": f"p{r.randrange(40)}", "at": at - r.randrange(0, 60), "text": r.choice(say[:3] if g % 3 else say), "lang": r.choice(["en", "ja"])} for _ in range(r.randrange(0, 25))]
+        out["known_rush"].append({"rows": [list(x.values()) for x in rows], "at": at, "out": K.rush(rows, at)})
+    for t, x in (("Late", {}), (" ", {"en": {"ask": ["late"], "say": "a", "done": "b"}}), ("Late", {"en": {"ask": ["!"], "say": "a", "done": "b"}}), ("Late", {"en": {"ask": ["late"], "say": "Hello {name}", "done": "b"}}),
+                 ("Late", {"en": {"ask": ["late"], "say": "a" * 401, "done": "b"}}), ("Late", {"en": {"ask": ["late"], "say": "You idiot", "done": "b"}}), ("Late", {"en": {"ask": ["late"], "say": "We work on it.", "done": "Fixed."}})):
+        out["known_problem"].append({"in": [t, x], "out": K.problem(t, x)})
     from core import chat_lines as L
     r = random.Random(37); out["phone_lines"] = []
     cal = {"id": "shop", "offset": 120, "days": [1, 2, 3, 4, 5], "open": 480, "close": 1020, "holidays": ["2027-01-20"], "changes": [{"from": 30_010_000, "offset": 60}]}
