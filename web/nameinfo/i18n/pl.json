@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "873ff7481ff8370bbff0fd23486553df4c72060281b403b441b518a4d3d3528b",
+ "source_sha256": "31084aa19f1230a57e975301d6e44a07eb3445d4c0317a9859037cedca117b7e",
  "texts": {
   "nma_academy": "Twórz kursy i ucz się z lekcjami i certyfikatami.",
   "nma_acc": "Utrzymuj porządek w księgach, wydatkach i raportach.",
@@ -40,6 +40,7 @@
   "nma_id": "Twoja tożsamość w LynkOmni, ta sama na każdym urządzeniu.",
   "nma_inv": "Twórz i wysyłaj faktury oraz sprawdzaj, kiedy zostały opłacone.",
   "nma_jobs": "Publikuj oferty, znajdź pracę i zatrudniaj ludzi.",
+  "nma_layout": "Ułóż miejsca, stoły, łóżka, stragany i parking tak, jak chcesz.",
   "nma_letter": "Nowości o produktach, porady i wiadomości LynkOmni e-mailem, tylko na Twoją prośbę.",
   "nma_map": "Znajduj miejsca, sprawdzaj trasy i rysuj strefy dostaw, także bez internetu.",
   "nma_market": "Znajdź i kupuj w każdym Storefront: sklepy, sprzedawcy i dostawcy w jednym miejscu.",
@@ -54,8 +55,8 @@
   "nma_queue": "Wydawaj numerki i wzywaj ludzi po kolei, bez tłoku.",
   "nma_recover": "Ponawiaj nieudane płatności, aby klienci mogli zapłacić ponownie.",
   "nma_rewards": "Nagradzaj wiernych klientów punktami, ofertami i kartami podarunkowymi.",
+  "nma_rian": "AI wewnątrz LynkAssist, które odpowiada na otwarte pytania i sprawdza liczby.",
   "nma_safety": "Zgłoś problem z bezpieczeństwem i szybko uzyskaj pomoc.",
-  "nma_saver": "Oszczędzaj więcej z każdym dodanym planem.",
   "nma_school": "Prowadź szkołę: klasy, opłaty, oceny i rodzice.",
   "nma_sdk": "Gotowe zestawy kodu do tworzenia aplikacji.",
   "nma_sentry": "Otrzymuj alerty o kradzieży, ingerencji i zdarzeniach.",
@@ -69,6 +70,7 @@
   "nma_vcard": "Karty do płacenia, wydawane przez licencjonowanego partnera.",
   "nma_vote": "Przeprowadzaj bezpieczne głosowania i wybory dla każdej grupy.",
   "nmi_what_a": "{name} ({plain}): {about}",
-  "nmi_what_q": "Czym jest {name}?"
+  "nmi_what_q": "Czym jest {name}?",
+  "nma_saver": "Oszczędzaj więcej z każdym dodanym planem."
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "16c0979db4c53673cc1b305171cbeea220a4afb4e6614df5aceb3f4409a60f2f",
+ "source_sha256": "a2a3e0ea3c27aeda7dd1bfd16a8d96052cb94a409d7c8cdc10c99f70152f2dbc",
  "texts": {
   "nm_academy": "Kurslar ve eğitim",
   "nm_acc": "Muhasebe",
@@ -49,6 +49,7 @@
   "nm_inv": "Faturalama",
   "nm_jobs": "İş ilanları ve işe alım",
   "nm_kiosk": "Self servis kiosk",
+  "nm_layout": "Koltuk ve masa yerleşimi",
   "nm_letter": "Bülten",
   "nm_map": "Haritalar ve yol tarifi",
   "nm_market": "Pazar yeri",
@@ -73,8 +74,8 @@
   "nm_recover": "Başarısız ödemeleri kurtarma",
   "nm_renamed": "{old} yeni bir ad aldı: {name}. Başka hiçbir şey değişmez.",
   "nm_rewards": "Sadakat",
+  "nm_rian": "Yapay zekâ beyni",
   "nm_safety": "Güvenlik ve bildirim",
-  "nm_saver": "Birden çok plan indirimi",
   "nm_say": "Okunuşu: {spoken}",
   "nm_school": "Okul yönetimi",
   "nm_sdk": "Yazılım kitleri",
@@ -90,6 +91,7 @@
   "nm_vcard": "Sanal kartlar",
   "nm_vote": "Oylama",
   "nm_welcome_start": "Buradan başlayın",
-  "nm_welcome_title": "{name} uygulamasına hoş geldiniz"
+  "nm_welcome_title": "{name} uygulamasına hoş geldiniz",
+  "nm_saver": "Birden çok plan indirimi"
  }
 }

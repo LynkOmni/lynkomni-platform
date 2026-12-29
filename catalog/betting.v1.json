@@ -146,6 +146,16 @@
   "bet_builder",
   "pool"
  ],
+ "lines": {
+  "most": 10000,
+  "note": "How many lines a slip holds, and so what it costs: a single has one line for each pick, a multiple or a bet builder one, a system every combination of the chosen sizes, each way twice as many (to win and to be placed), a pool the picks of each game multiplied. The stake is always the amount for one line times the lines, shown before the yes."
+ },
+ "booking_code": {
+  "days": 7,
+  "note": "A code prepared at home or on the shop's own phone holds picks only: no stake is taken, nothing is a bet, and the operator's odds of the moment apply when it is opened at the counter."
+ },
+ "kiosk_reminder_minutes": 30,
+ "practice": "Practice mode uses sample games, writes no event and never touches cash, reports or the operator.",
  "cancel": {
   "needs": [
    "online",

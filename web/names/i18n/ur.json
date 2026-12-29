@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ur",
  "native": "اردو",
- "source_sha256": "16c0979db4c53673cc1b305171cbeea220a4afb4e6614df5aceb3f4409a60f2f",
+ "source_sha256": "a2a3e0ea3c27aeda7dd1bfd16a8d96052cb94a409d7c8cdc10c99f70152f2dbc",
  "texts": {
   "nm_academy": "کورسز اور تربیت",
   "nm_acc": "اکاؤنٹنگ",
@@ -49,6 +49,7 @@
   "nm_inv": "بلنگ",
   "nm_jobs": "ملازمتیں اور بھرتی",
   "nm_kiosk": "سیلف سروس کیوسک",
+  "nm_layout": "نشستوں اور میزوں کا نقشہ",
   "nm_letter": "نیوز لیٹر",
   "nm_map": "نقشے اور راستے",
   "nm_market": "مارکیٹ پلیس",
@@ -73,8 +74,8 @@
   "nm_recover": "ناکام ادائیگیوں کی بازیابی",
   "nm_renamed": "{old} کا نیا نام: {name}۔ باقی کچھ نہیں بدلتا۔",
   "nm_rewards": "وفاداری",
+  "nm_rian": "AI دماغ",
   "nm_safety": "حفاظت اور رپورٹ",
-  "nm_saver": "کئی پلانز پر رعایت",
   "nm_say": "یوں بولیں: {spoken}",
   "nm_school": "اسکول کا انتظام",
   "nm_sdk": "سافٹ ویئر کٹس",
@@ -90,6 +91,7 @@
   "nm_vcard": "ورچوئل کارڈ",
   "nm_vote": "ووٹنگ",
   "nm_welcome_start": "یہاں سے شروع کریں",
-  "nm_welcome_title": "{name} میں خوش آمدید"
+  "nm_welcome_title": "{name} میں خوش آمدید",
+  "nm_saver": "کئی پلانز پر رعایت"
  }
 }

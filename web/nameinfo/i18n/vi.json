@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "873ff7481ff8370bbff0fd23486553df4c72060281b403b441b518a4d3d3528b",
+ "source_sha256": "31084aa19f1230a57e975301d6e44a07eb3445d4c0317a9859037cedca117b7e",
  "texts": {
   "nma_academy": "Tạo và học khóa học, với bài học và chứng chỉ.",
   "nma_acc": "Giữ sổ sách, chi phí và báo cáo luôn ngăn nắp.",
@@ -40,6 +40,7 @@
   "nma_id": "Danh tính của bạn trong LynkOmni, giống nhau trên mọi thiết bị.",
   "nma_inv": "Tạo và gửi hóa đơn, xem khi nào được thanh toán.",
   "nma_jobs": "Đăng tin tuyển dụng, tìm việc và thuê người.",
+  "nma_layout": "Sắp xếp ghế, bàn, giường, quầy và bãi đỗ xe theo ý bạn.",
   "nma_letter": "Cập nhật sản phẩm, mẹo và tin tức LynkOmni qua email, chỉ khi bạn yêu cầu.",
   "nma_map": "Tìm địa điểm, xem đường đi và vẽ khu vực giao hàng, cả khi không có internet.",
   "nma_market": "Tìm và mua từ mọi Storefront: cửa hàng, người bán và nhà cung cấp ở cùng một nơi.",
@@ -54,8 +55,8 @@
   "nma_queue": "Phát số thứ tự và gọi lần lượt từng người, không chen lấn.",
   "nma_recover": "Theo dõi các khoản thanh toán thất bại để khách có thể trả lại.",
   "nma_rewards": "Thưởng khách quen bằng điểm, ưu đãi và thẻ quà tặng.",
+  "nma_rian": "AI bên trong LynkAssist trả lời câu hỏi mở và kiểm tra các con số.",
   "nma_safety": "Báo cáo sự cố an toàn và nhận trợ giúp nhanh.",
-  "nma_saver": "Càng thêm gói, càng tiết kiệm.",
   "nma_school": "Điều hành nhà trường: các lớp, học phí, điểm số và phụ huynh.",
   "nma_sdk": "Bộ mã dựng sẵn để tạo ứng dụng.",
   "nma_sentry": "Nhận cảnh báo về trộm cắp, can thiệp và sự cố.",
@@ -69,6 +70,7 @@
   "nma_vcard": "Thẻ để chi tiêu, do đối tác được cấp phép phát hành.",
   "nma_vote": "Tổ chức bỏ phiếu và bầu cử an toàn cho mọi nhóm.",
   "nmi_what_a": "{name} ({plain}): {about}",
-  "nmi_what_q": "{name} là gì?"
+  "nmi_what_q": "{name} là gì?",
+  "nma_saver": "Càng thêm gói, càng tiết kiệm."
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "ff556803738b7c1ffdf5ba2f8ab72afb0a8b1a2b76b88b2e0f95cd963939cfff",
+ "source_sha256": "4ea0214dfb3c9e4657a933556b559d74f9e36bb811fc3836732dcda1bc28292a",
  "texts": {
   "k_answer": "خپل نظر ورکړئ",
   "k_answer_sub": "سروې",
@@ -13,6 +13,7 @@
   "k_camera": "کامره کار کوي",
   "k_choose": "هغه څه غوره کړئ چې ورته اړتیا لرئ.",
   "k_home": "له سره پیل کړئ",
+  "k_pay": "چمتو کوونکي ته ورکړه",
   "k_place": "نمونه‌یي ځای",
   "k_reader": "د ګوتې نښې لوستونکی نښتی دی",
   "k_ticket": "ټکټ واخلئ",

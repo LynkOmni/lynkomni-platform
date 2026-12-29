@@ -1,0 +1,885 @@
+{
+ "version": 1,
+ "agreed": "Owner, 24 December 2026 (MED, blueprint section 121); built 25 December 2026.",
+ "rule": "One safe record for the clinic, its pharmacy, laboratory, ward and home visits, and letters between organisations. The cloud adds what devices send to a log that is only ever added to, encrypted under a key of each person's own; it refuses nothing silently: what does not fit is kept aside for a person. It never decides about care. An insurer or a supplier gets letters with listed fields only, never the record. No event carries a name, an illness, a medicine or a result.",
+ "entry": {
+  "fields": [
+   "id",
+   "at",
+   "by",
+   "p",
+   "kind",
+   "d"
+  ],
+  "most_bytes": 16384,
+  "most_in_a_batch": 500,
+  "most_in_an_answer": 500,
+  "clock_ahead_minutes": 10
+ },
+ "device_kinds": {
+  "staff": "everything of its own place, so that it works with no internet",
+  "kiosk": "nothing: it writes arrivals and never learns who is known",
+  "screen": "nothing: it shows numbers the place's staff device gives it"
+ },
+ "kinds": {
+  "patient": {
+   "act": [
+    "register"
+   ],
+   "part": "identity"
+  },
+  "joined": {
+   "act": [
+    "join"
+   ],
+   "part": "identity"
+  },
+  "allergy": {
+   "act": [
+    "allergy"
+   ],
+   "part": "allergies"
+  },
+  "field": {
+   "act": [
+    "field"
+   ],
+   "part": "identity",
+   "also": [
+    "settle",
+    "home"
+   ]
+  },
+  "arrived": {
+   "act": [
+    "register",
+    "arrivals"
+   ],
+   "part": "visit"
+  },
+  "visit_code": {
+   "act": [
+    "register",
+    "arrivals"
+   ],
+   "part": "visit"
+  },
+  "check_in": {
+   "act": [
+    "arrivals",
+    "register"
+   ],
+   "part": "visit"
+  },
+  "check_in_answered": {
+   "act": [
+    "arrivals"
+   ],
+   "part": "visit"
+  },
+  "call": {
+   "act": [
+    "call",
+    "arrivals"
+   ],
+   "part": "visit"
+  },
+  "room": {
+   "act": [
+    "call"
+   ],
+   "part": "visit"
+  },
+  "signs": {
+   "act": [
+    "signs"
+   ],
+   "part": "visit"
+  },
+  "note": {
+   "act": [
+    "note"
+   ],
+   "part": "notes"
+  },
+  "seen": {
+   "act": [
+    "note"
+   ],
+   "part": "notes"
+  },
+  "order": {
+   "act": [
+    "order"
+   ],
+   "part": "tests"
+  },
+  "result": {
+   "act": [
+    "result"
+   ],
+   "part": "tests"
+  },
+  "confirmed": {
+   "act": [
+    "confirm"
+   ],
+   "part": "tests"
+  },
+  "answered": {
+   "act": [
+    "confirm"
+   ],
+   "part": "tests"
+  },
+  "sample": {
+   "act": [
+    "sample"
+   ],
+   "part": "tests"
+  },
+  "sample_here": {
+   "act": [
+    "result"
+   ],
+   "part": "tests"
+  },
+  "sample_refused": {
+   "act": [
+    "result"
+   ],
+   "part": "tests"
+  },
+  "sample_away": {
+   "act": [
+    "result"
+   ],
+   "part": "tests"
+  },
+  "lab_control": {
+   "act": [
+    "result"
+   ],
+   "part": "tests"
+  },
+  "lab_value": {
+   "act": [
+    "result"
+   ],
+   "part": "tests",
+   "or": "machine"
+  },
+  "lab_stray_done": {
+   "act": [
+    "result"
+   ],
+   "part": "tests"
+  },
+  "lab_fixed": {
+   "act": [
+    "result"
+   ],
+   "part": "tests"
+  },
+  "lab_stray": {
+   "by": "machine",
+   "part": "tests"
+  },
+  "referral": {
+   "act": [
+    "refer"
+   ],
+   "part": "notes"
+  },
+  "referral_closed": {
+   "act": [
+    "refer"
+   ],
+   "part": "notes"
+  },
+  "rx": {
+   "act": [
+    "prescribe",
+    "answer"
+   ],
+   "part": "medicines"
+  },
+  "again_answer": {
+   "act": [
+    "prescribe",
+    "answer"
+   ],
+   "part": "medicines"
+  },
+  "ward_plan": {
+   "act": [
+    "prescribe",
+    "answer"
+   ],
+   "part": "medicines"
+  },
+  "ward_may_leave": {
+   "act": [
+    "prescribe",
+    "answer"
+   ],
+   "part": "medicines"
+  },
+  "rx_answer": {
+   "act": [
+    "answer"
+   ],
+   "part": "medicines"
+  },
+  "rx_asked": {
+   "act": [
+    "question"
+   ],
+   "part": "medicines"
+  },
+  "again": {
+   "act": [
+    "question"
+   ],
+   "part": "medicines"
+  },
+  "dispensed": {
+   "act": [
+    "dispense"
+   ],
+   "part": "medicines"
+  },
+  "unpacked": {
+   "act": [
+    "dispense"
+   ],
+   "part": "medicines"
+  },
+  "to_door": {
+   "act": [
+    "dispense"
+   ],
+   "part": "medicines"
+  },
+  "told": {
+   "act": [
+    "dispense"
+   ],
+   "part": "medicines"
+  },
+  "handed": {
+   "act": [
+    "dispense"
+   ],
+   "part": "medicines",
+   "or": "cloud"
+  },
+  "batch": {
+   "act": [
+    "stock"
+   ],
+   "part": "stock"
+  },
+  "counted": {
+   "act": [
+    "stock"
+   ],
+   "part": "stock"
+  },
+  "written_off": {
+   "act": [
+    "stock"
+   ],
+   "part": "stock"
+  },
+  "level": {
+   "act": [
+    "stock"
+   ],
+   "part": "stock"
+  },
+  "stock_order": {
+   "act": [
+    "stock"
+   ],
+   "part": "stock"
+  },
+  "order_here": {
+   "act": [
+    "stock"
+   ],
+   "part": "stock"
+  },
+  "let_go": {
+   "act": [
+    "stock"
+   ],
+   "part": "stock",
+   "roles": [
+    "clinical_lead"
+   ]
+  },
+  "hold": {
+   "act": [
+    "stock",
+    "home"
+   ],
+   "part": "stock"
+  },
+  "vaccine": {
+   "act": [
+    "vaccine"
+   ],
+   "part": "vaccines"
+  },
+  "admitted": {
+   "act": [
+    "bed"
+   ],
+   "part": "visit"
+  },
+  "moved": {
+   "act": [
+    "bed"
+   ],
+   "part": "visit"
+  },
+  "discharged": {
+   "act": [
+    "bed"
+   ],
+   "part": "visit"
+  },
+  "bed_closed": {
+   "act": [
+    "bed"
+   ],
+   "part": "visit"
+  },
+  "bed_open": {
+   "act": [
+    "bed"
+   ],
+   "part": "visit"
+  },
+  "ward_left_anyway": {
+   "act": [
+    "bed"
+   ],
+   "part": "visit"
+  },
+  "bed_clean": {
+   "act": [
+    "clean"
+   ],
+   "part": "visit"
+  },
+  "dose": {
+   "act": [
+    "give"
+   ],
+   "part": "medicines"
+  },
+  "ward_flag": {
+   "act": [
+    "ward"
+   ],
+   "part": "notes"
+  },
+  "ward_watch": {
+   "act": [
+    "ward"
+   ],
+   "part": "notes"
+  },
+  "ward_care": {
+   "act": [
+    "ward"
+   ],
+   "part": "notes"
+  },
+  "ward_care_done": {
+   "act": [
+    "ward"
+   ],
+   "part": "notes"
+  },
+  "ward_care_end": {
+   "act": [
+    "ward"
+   ],
+   "part": "notes"
+  },
+  "ward_food": {
+   "act": [
+    "ward"
+   ],
+   "part": "notes"
+  },
+  "ward_fluid": {
+   "act": [
+    "ward"
+   ],
+   "part": "notes"
+  },
+  "ward_offer": {
+   "act": [
+    "ward"
+   ],
+   "part": "notes"
+  },
+  "ward_taken": {
+   "act": [
+    "ward"
+   ],
+   "part": "notes"
+  },
+  "ward_leave_step": {
+   "act": [
+    "ward"
+   ],
+   "part": "notes"
+  },
+  "ward_looked": {
+   "act": [
+    "ward"
+   ],
+   "part": "notes"
+  },
+  "ward_answered": {
+   "act": [
+    "ward"
+   ],
+   "part": "notes"
+  },
+  "home": {
+   "act": [
+    "home"
+   ],
+   "part": "visit"
+  },
+  "home_worker": {
+   "act": [
+    "home",
+    "assign"
+   ],
+   "part": "visit"
+  },
+  "home_end": {
+   "act": [
+    "home",
+    "assign"
+   ],
+   "part": "visit"
+  },
+  "lives": {
+   "act": [
+    "home",
+    "assign"
+   ],
+   "part": "visit"
+  },
+  "home_check": {
+   "act": [
+    "home",
+    "assign"
+   ],
+   "part": "visit"
+  },
+  "home_away": {
+   "act": [
+    "home",
+    "assign"
+   ],
+   "part": "visit"
+  },
+  "home_said_no": {
+   "act": [
+    "home",
+    "assign"
+   ],
+   "part": "visit"
+  },
+  "home_sent": {
+   "act": [
+    "home",
+    "refer"
+   ],
+   "part": "visit"
+  },
+  "bill": {
+   "act": [
+    "bill"
+   ],
+   "part": "money"
+  },
+  "cash": {
+   "act": [
+    "bill"
+   ],
+   "part": "money"
+  },
+  "cover_link": {
+   "act": [
+    "cover"
+   ],
+   "part": "money"
+  },
+  "look": {
+   "by": "any_staff",
+   "part": "looks"
+  },
+  "share": {
+   "by": "person",
+   "part": "looks"
+  },
+  "unshare": {
+   "by": "person",
+   "part": "looks"
+  },
+  "call_plan": {
+   "act": [
+    "prescribe",
+    "question"
+   ],
+   "part": "medicines"
+  },
+  "call_stop": {
+   "act": [
+    "prescribe",
+    "question"
+   ],
+   "part": "medicines",
+   "or": "person"
+  },
+  "plan_heard": {
+   "by": "machine",
+   "part": "medicines"
+  },
+  "dose_said": {
+   "by": "machine",
+   "part": "medicines"
+  },
+  "call_back": {
+   "by": "machine",
+   "part": "medicines"
+  },
+  "call_back_answered": {
+   "act": [
+    "prescribe",
+    "question",
+    "signs"
+   ],
+   "part": "medicines"
+  },
+  "maybe_same": {
+   "by": "machine",
+   "part": "identity"
+  },
+  "not_same": {
+   "act": [
+    "join"
+   ],
+   "part": "identity"
+  },
+  "parted": {
+   "act": [
+    "settle"
+   ],
+   "part": "identity"
+  },
+  "parted_seen": {
+   "act": [
+    "confirm"
+   ],
+   "part": "identity"
+  }
+ },
+ "kiosk_writes": [
+  "patient",
+  "arrived",
+  "check_in"
+ ],
+ "set_aside": [
+  "shape",
+  "too_big",
+  "not_whole",
+  "kind",
+  "device",
+  "person_unknown",
+  "role",
+  "changed",
+  "not_the_person"
+ ],
+ "other_place": {
+  "never": [
+   "looks",
+   "money",
+   "stock"
+  ],
+  "locked_topics_need_their_own_yes": true,
+  "most_days": 365,
+  "kinds_never": [
+   "maybe_same",
+   "not_same",
+   "joined",
+   "parted",
+   "parted_seen"
+  ]
+ },
+ "person": {
+  "never": [
+   "stock"
+  ],
+  "kinds_never": [
+   "call",
+   "room",
+   "ward_offer",
+   "ward_taken",
+   "answered",
+   "ward_answered",
+   "ward_looked",
+   "check_in_answered",
+   "maybe_same",
+   "not_same",
+   "joined",
+   "parted",
+   "parted_seen"
+  ],
+  "dangerous_result_waits_for_a_person": true,
+  "code_minutes": 30
+ },
+ "emergency": {
+  "parts": [
+   "allergies",
+   "medicines"
+  ],
+  "fields": [
+   "blood_group",
+   "conditions",
+   "contact"
+  ],
+  "hours": 24
+ },
+ "keeping": {
+  "note": "How long a health record is kept is the country's law; until its lawyer confirms the years nothing is deleted.",
+  "erase_needs_two": true
+ },
+ "organisations": {
+  "insurer": {
+   "licence": true
+  },
+  "supplier": {
+   "licence": true
+  },
+  "approve_people": 2
+ },
+ "letters": {
+  "claim": {
+   "from": "place",
+   "to": "insurer",
+   "fields": [
+    "id",
+    "member",
+    "code",
+    "day",
+    "cents"
+   ],
+   "start": "sent",
+   "moves": {
+    "sent": [
+     "asked",
+     "approved",
+     "part_approved",
+     "refused"
+    ],
+    "asked": [
+     "sent"
+    ],
+    "refused": [
+     "appealed"
+    ],
+    "appealed": [
+     "approved",
+     "part_approved",
+     "refused"
+    ],
+    "approved": [
+     "paid"
+    ],
+    "part_approved": [
+     "paid"
+    ],
+    "paid": []
+   },
+   "who": {
+    "asked": "to",
+    "approved": "to",
+    "part_approved": "to",
+    "refused": "to",
+    "sent": "from",
+    "appealed": "from",
+    "paid": "partner"
+   },
+   "answer_fields": [
+    "pays",
+    "why",
+    "by"
+   ],
+   "needs_why": [
+    "asked",
+    "refused",
+    "part_approved",
+    "appealed"
+   ],
+   "needs_person": [
+    "asked",
+    "refused",
+    "part_approved"
+   ],
+   "other_person_after": {
+    "appealed": "refused"
+   }
+  },
+  "approval": {
+   "from": "place",
+   "to": "insurer",
+   "fields": [
+    "id",
+    "member",
+    "code",
+    "cents",
+    "emergency"
+   ],
+   "start": "asked",
+   "moves": {
+    "asked": [
+     "yes",
+     "no"
+    ],
+    "yes": [],
+    "no": []
+   },
+   "who": {
+    "yes": "to",
+    "no": "to"
+   },
+   "answer_fields": [
+    "why",
+    "by"
+   ],
+   "needs_why": [
+    "no"
+   ],
+   "needs_person": [
+    "yes",
+    "no"
+   ]
+  },
+  "supply": {
+   "from": "place",
+   "to": "supplier",
+   "fields": [
+    "id",
+    "lines"
+   ],
+   "start": "ordered",
+   "moves": {
+    "ordered": [
+     "accepted",
+     "refused"
+    ],
+    "accepted": [
+     "sent"
+    ],
+    "sent": [
+     "delivered",
+     "short"
+    ],
+    "short": [
+     "settled"
+    ],
+    "refused": [],
+    "delivered": [],
+    "settled": []
+   },
+   "who": {
+    "accepted": "to",
+    "refused": "to",
+    "sent": "to",
+    "delivered": "from",
+    "short": "from",
+    "settled": "to"
+   },
+   "answer_fields": [
+    "lines",
+    "promised",
+    "why",
+    "by",
+    "parcel",
+    "batches",
+    "counts",
+    "answers"
+   ],
+   "needs_why": [
+    "refused"
+   ],
+   "needs_person": [
+    "accepted",
+    "refused"
+   ]
+  },
+  "recall": {
+   "from": "supplier",
+   "to": "place",
+   "fields": [
+    "id",
+    "batch",
+    "item",
+    "why"
+   ],
+   "start": "called",
+   "moves": {
+    "called": [
+     "kept"
+    ],
+    "kept": []
+   },
+   "who": {
+    "kept": "to"
+   },
+   "answer_fields": [
+    "qty",
+    "by"
+   ],
+   "needs_why": [],
+   "needs_person": [
+    "kept"
+   ]
+  }
+ },
+ "never_in_a_letter": [
+  "name",
+  "patient",
+  "p",
+  "ref",
+  "diagnosis",
+  "condition",
+  "result",
+  "illness",
+  "allergy",
+  "note",
+  "phone",
+  "address",
+  "born",
+  "prescriber"
+ ],
+ "kiosk_own_people": [
+  "field"
+ ],
+ "names": {
+  "rule": "A name never enters the record's log. It is kept beside it, encrypted under the person's own key, and only the place's own staff devices get it. A kiosk hands a name in and always hears the same answer. A likely match is only shown to the desk, and a person says whether it is the same person.",
+  "most": 5,
+  "longest": 120
+ }
+}

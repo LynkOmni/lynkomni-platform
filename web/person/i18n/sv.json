@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "29b844142c28fe11e993038303c45bc79e18bc49665faf4f59ba8248ba74c719",
+ "source_sha256": "ac51f642d6a863a2d893e105e2e9781ddfe202ead2cf6184c44fe6c00c0572b4",
  "texts": {
   "pn_address": "Adress under koden",
   "pn_camera_on": "Letar efter en kod.",
@@ -15,6 +15,7 @@
   "pn_k_connect_emulator": "Anslut enheten till ett företag",
   "pn_k_gift": "Öppna ett presentkort",
   "pn_k_join_queue": "Ställ dig i kö",
+  "pn_k_keep_paper": "Spara ett kvitto eller en biljett",
   "pn_k_open": "Öppna en LynkOmni-sida",
   "pn_k_open_ballot": "Öppna en valsedel",
   "pn_k_pay": "Betala",

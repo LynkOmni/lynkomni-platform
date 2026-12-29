@@ -258,11 +258,21 @@ class MoveIn:
             for r in rows:
                 s.p.exchange_office.add_payee(m, by, str(get(r, "name")).strip(), str(get(r, "bank_details")).strip(), entity_kind=entity_kind)
             return {"applied": len(rows), "report": rep}
+        if kind == "betting_shops":
+            items = [{"ref": str(get(r, "ref")).strip(), "name": str(get(r, "name")).strip(), "country": str(get(r, "country")).strip().upper(),
+                      **{k: E.parse_amount(get(r, k), dec) if str(get(r, k)).strip() else None for k in ("owner_amount", "opening_cash")}} for r in rows]
+            Table(s.p.c.store.db, "movein_betting_shops").put(m, {"items": items})   # each shop opens in LynkBet only once its operator approves it
+            return {"applied": len(items), "report": rep}
         if kind == "bookings":
             items = [{"ref": str(get(r, "ref")).strip(), "customer_ref": str(get(r, "customer_ref")).strip() or None, "service": str(get(r, "service")).strip() or None,
                       "starts_on": E.parse_date(get(r, "starts_on"), date_format), "total": E.parse_amount(get(r, "total"), dec) if str(get(r, "total")).strip() else None} for r in rows]
             Table(s.p.c.store.db, "movein_bookings").put(m, {"items": items})       # kept as moved-in bookings for LynkBooking's business side (section 8)
             return {"applied": len(items), "report": rep}
+        if kind in ("on_call", "notice_rules"):                       # from another notification or on-call tool (NOTICE, point 139)
+            whole = lambda v, d: int(str(v).strip()) if str(v).strip() else d
+            items = [{"ref": str(get(r, "ref")).strip(), "team": str(get(r, "team")).strip(), "staff": str(get(r, "staff_ref")).strip(), "from": E.parse_date(get(r, "starts_on"), date_format), "to": E.parse_date(get(r, "ends_on"), date_format), "step": whole(get(r, "step"), 1)} for r in rows] if kind == "on_call" else \
+                    [{"ref": str(get(r, "ref")).strip(), "kind": str(get(r, "kind")).strip(), "team": str(get(r, "team")).strip(), "after_s": 60 * whole(get(r, "after_minutes"), 0)} for r in rows]
+            return {"applied": len(items), "report": rep, **s.p.notice_care.move_in(m, kind, items, by)}
         return {"applied": 0, "report": rep}
 
     def catalog_pack(s, m):

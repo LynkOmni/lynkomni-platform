@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "16c0979db4c53673cc1b305171cbeea220a4afb4e6614df5aceb3f4409a60f2f",
+ "source_sha256": "a2a3e0ea3c27aeda7dd1bfd16a8d96052cb94a409d7c8cdc10c99f70152f2dbc",
  "texts": {
   "nm_academy": "کورسونه او روزنه",
   "nm_acc": "محاسبه",
@@ -49,6 +49,7 @@
   "nm_inv": "بلونه",
   "nm_jobs": "دندې او ګمارنه",
   "nm_kiosk": "د ځان خدمت کیوسک",
+  "nm_layout": "د څوکیو او مېزونو جوړښت",
   "nm_letter": "خبرپاڼه",
   "nm_map": "نقشې او لارښوونې",
   "nm_market": "بازار",
@@ -73,8 +74,8 @@
   "nm_recover": "د ناکامو تادیو راګرځول",
   "nm_renamed": "{old} نوی نوم لري: {name}. بل هېڅ نه بدلېږي.",
   "nm_rewards": "وفاداري",
+  "nm_rian": "د AI مغز",
   "nm_safety": "خوندیتوب او راپور",
-  "nm_saver": "پر څو پلانونو تخفیف",
   "nm_say": "داسې یې ووایاست: {spoken}",
   "nm_school": "د ښوونځي مدیریت",
   "nm_sdk": "سافټویر کټونه",
@@ -90,6 +91,7 @@
   "nm_vcard": "مجازي کارتونه",
   "nm_vote": "رایه ورکول",
   "nm_welcome_start": "له دې ځایه پیل کړئ",
-  "nm_welcome_title": "{name} ته ښه راغلاست"
+  "nm_welcome_title": "{name} ته ښه راغلاست",
+  "nm_saver": "پر څو پلانونو تخفیف"
  }
 }

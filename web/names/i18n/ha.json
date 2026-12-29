@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "16c0979db4c53673cc1b305171cbeea220a4afb4e6614df5aceb3f4409a60f2f",
+ "source_sha256": "a2a3e0ea3c27aeda7dd1bfd16a8d96052cb94a409d7c8cdc10c99f70152f2dbc",
  "texts": {
   "nm_academy": "Darussa da horo",
   "nm_acc": "Lissafi",
@@ -49,6 +49,7 @@
   "nm_inv": "Takardun kuɗi",
   "nm_jobs": "Ayyuka da ɗaukar ma'aikata",
   "nm_kiosk": "Kiosk na hidimar kai",
+  "nm_layout": "Tsarin kujeru da teburori",
   "nm_letter": "Wasiƙar labarai",
   "nm_map": "Taswira da kwatance",
   "nm_market": "Kasuwa",
@@ -73,8 +74,8 @@
   "nm_recover": "Dawo da biyan da ya kasa",
   "nm_renamed": "{old} ya sami sabon suna: {name}. Babu wani abu da zai canza.",
   "nm_rewards": "Aminci",
+  "nm_rian": "Ƙwaƙwalwar AI",
   "nm_safety": "Tsaro da bayar da rahoto",
-  "nm_saver": "Rangwame don tsari fiye da ɗaya",
   "nm_say": "Ana fadarsa haka: {spoken}",
   "nm_school": "Gudanar da makaranta",
   "nm_sdk": "Kayan aikin manhaja",
@@ -90,6 +91,7 @@
   "nm_vcard": "Katunan intanet",
   "nm_vote": "Zaɓe",
   "nm_welcome_start": "Fara daga nan",
-  "nm_welcome_title": "Barka da zuwa {name}"
+  "nm_welcome_title": "Barka da zuwa {name}",
+  "nm_saver": "Rangwame don tsari fiye da ɗaya"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "29b844142c28fe11e993038303c45bc79e18bc49665faf4f59ba8248ba74c719",
+ "source_sha256": "ac51f642d6a863a2d893e105e2e9781ddfe202ead2cf6184c44fe6c00c0572b4",
  "texts": {
   "pn_address": "Địa chỉ bên dưới mã",
   "pn_camera_on": "Đang tìm mã.",
@@ -15,6 +15,7 @@
   "pn_k_connect_emulator": "Kết nối thiết bị này với một doanh nghiệp",
   "pn_k_gift": "Mở thẻ quà tặng",
   "pn_k_join_queue": "Vào hàng chờ",
+  "pn_k_keep_paper": "Giữ hóa đơn hoặc vé",
   "pn_k_open": "Mở một trang LynkOmni",
   "pn_k_open_ballot": "Mở lá phiếu",
   "pn_k_pay": "Thanh toán",

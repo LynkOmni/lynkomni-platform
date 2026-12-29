@@ -11,7 +11,9 @@
  * a tablet and a computer (labelled Sample); every product page plays a short walkthrough and then lets the visitor try it; movement
  * is rich but calm and stops under reduced motion and in Lite mode (ts/src/sitemotion.ts). Pages are plain strings (no DOM).
  */
+import { copyFieldHtml } from "./copyfield.js";
 import { slotHtml, whyHtml } from "./ads.js";
+import { MESSAGES } from "./parts.generated.js";
 import { featureKeys, featureLabel, featureRowHtml, firstTier, planCompareHtml, resolveTiers, valueHtml, whatYouGetHtml, type TierFeatures } from "./plans.js";
 import { esc } from "./shell.js";
 import { salesAnswer, type SaSales } from "./salesask.js";
@@ -88,7 +90,7 @@ export interface SiteReal { text: string; asked: string | null; what: string; wh
 export interface SiteDevice { size: "small" | "phone" | "tablet" | "large"; touch: boolean; keys: boolean; camera: boolean; sound: boolean }
 /** What a page needs from its host: words, language, theme, country, the logo, the emblem and icons, and what the visitor has done. */
 /** The Country and language sheet (LITE UPDATE 96): the choosers ready as options, light mode, and what the Lite web app can do now. */
-export interface SiteSettings { open: boolean; langs: string; countries: string; choice: LiteChoice; state: LiteState; install: boolean; installed: boolean; ready: boolean; missing: string }
+export interface SiteSettings { open: boolean; langs: string; countries: string; choice: LiteChoice; state: LiteState; install: boolean; card?: string; installed: boolean; ready: boolean; missing: string }
 export interface SiteLook {
   /** The website's chat (CHAT IDENTITY 119, ts/src/sitechat.ts): its button in the header and, while it is open, the conversation. */
   chat?: { button: string; panel: string };
@@ -799,7 +801,7 @@ function toolPageHtml(d: SiteData, L: SiteLook, x: { id: ToolId; path: string; f
     if (x.id === "buy" && a && !offer) bad.set("offer", t("ws_tl_offer_how"));
     if ([...words].length > BUTTON_WORDS_MAX) bad.set("words", t("ws_tl_words_how", { max: num(BUTTON_WORDS_MAX, L.locale) }));
     if (a && !bad.size) {
-      const href = h ? `${shop}/${h.username}/chat` : offer!, part = (id: string, head: string, text: string, how = ""): string => `<h2 class="ws-wkh">${esc(t(head))}</h2>${how ? `<p>${esc(t(how))}</p>` : ""}<pre class="ws-code" dir="ltr" translate="no" tabindex="0" id="wsCopy_${id}">${esc(text)}</pre><p class="ws-ctas"><button type="button" class="ws-ghost" data-act="site:copy:${id}">${esc(t(st.copied === id ? "copied" : "ws_tl_copy"))}</button></p>`;
+      const href = h ? `${shop}/${h.username}/chat` : offer!, part = (id: string, head: string, text: string, how = ""): string => `<h2 class="ws-wkh">${esc(t(head))}</h2>${how ? `<p>${esc(t(how))}</p>` : ""}${copyFieldHtml(t, { name: t(head), value: text, long: true, id: `wsCopy_${id}`, cls: "ws-code" })}`;
       out = `<div role="status"><h2 class="ws-wkh">${esc(t("ws_tl_preview"))}</h2><p><span class="ws-ownbtn">${esc(words)}</span></p></div>${part("code", "ws_tl_code", buttonCode(href, words), "ws_tl_code_how")}<p>${esc(t("ws_tl_code_safe"))}</p>${part("address", "ws_tl_share", href)}`;
     }
     fields = [...(x.id === "buy" ? [["offer", `${shop}/amani/products/${format("LST", "123456789015")}`] as [string, string]] : []), ["words", t(x.id === "chat" ? "ws_tl_chat_say" : "ws_tl_buy_say")]];
@@ -965,7 +967,7 @@ function trustHero(L: SiteLook, trail: [string, string][], title: string, lead: 
 }
 export function trustHtml(d: SiteData, L: SiteLook): string {
   const t = L.t;
-  const rows: [string, string][] = [[t("ws_tr_sec"), "/trust/security"], [t("ws_ct_vuln"), "/trust/disclosure"], [t("ws_ck_nav"), "/legal/cookies"], [nameById("safety") ?? "", "/safety"]];
+  const rows: [string, string][] = [[t("ws_tr_sec"), "/trust/security"], [t("nx_r_title"), "/trust/security#notifications"], [t("ws_ct_vuln"), "/trust/disclosure"], [t("ws_ck_nav"), "/legal/cookies"], [nameById("safety") ?? "", "/safety"]];
   const cards = menuOrder(rows.map(([label, path]) => ({ id: path, label, path })), L.lang).map((r) => `<li class="ws-panel ws-contact" data-label="${esc(r.label)}"><h2>${link(r.path, esc(r.label))}</h2></li>`).join("");
   return trustHero(L, [["/trust", t("ws_tr_nav")]], t("ws_tr_nav"), t("ws_profile_trust"))
     + reveal(`<ul class="ws-dlcards ws-trlist" data-order="alpha" data-find="off" data-menu="web:trust">${cards}</ul>${neverAsk(L)}`);
@@ -974,7 +976,12 @@ export function trustSecurityHtml(d: SiteData, L: SiteLook): string {
   const t = L.t;
   const items = [1, 2, 3, 4, 5, 6, 7].map((i) => `<li class="ws-panel">${esc(t(`ws_tr_s${i}`))}</li>`).join("");
   return trustHero(L, [["/trust", t("ws_tr_nav")], ["/trust/security", t("ws_tr_sec")]], t("ws_tr_how"), t("ws_profile_trust"))
-    + reveal(`<ul class="ws-dlcards ws-trlist" data-order="fixed" data-why="safety">${items}</ul><p class="ws-solopen">${esc(t("ws_tr_honest"))}</p><p>${link("/trust/disclosure", esc(t("ws_ct_vuln")), "ws-textlink")}</p>${neverAsk(L)}`);
+    + reveal(`<ul class="ws-dlcards ws-trlist" data-order="fixed" data-why="safety">${items}</ul><p class="ws-solopen">${esc(t("ws_tr_honest"))}</p><p>${link("/trust/disclosure", esc(t("ws_ct_vuln")), "ws-textlink")}</p>${neverAsk(L)}`) + noticeRulesHtml(L);
+}
+/** NOTICE's rules, open to everyone (owner 2026-12-25, point 141): how LynkOmni treats notifications, each one held by a test, and where to report one that pushed. */
+export function noticeRulesHtml(L: SiteLook): string {
+  const t = L.t, items = [t("nx_r_1"), t("nx_r_2"), t("nx_r_3"), t("nx_r_4", { n: MESSAGES.daily_cap }), t("nx_r_5"), t("nx_r_6"), t("nx_r_7"), t("nx_r_8"), t("nx_r_9"), t("nx_r_10")];
+  return reveal(`<section id="notifications" class="ws-part" aria-labelledby="wsNoticeRules"><h2 id="wsNoticeRules" class="ws-wkh">${esc(t("nx_r_title"))}</h2><ul class="ws-dlcards ws-trlist" data-order="fixed" data-why="safety">${items.map((x) => `<li class="ws-panel">${esc(x)}</li>`).join("")}</ul><p>${link("/feedback", esc(t("nx_r_report")), "ws-textlink")}</p></section>`);
 }
 export function trustDisclosureHtml(d: SiteData, L: SiteLook): string {
   const t = L.t;
@@ -995,7 +1002,7 @@ export function downloadHtml(d: SiteData, L: SiteLook): string {
     card("gplay", "Google Play", t("ws_dl_store_text"), soon)].join("");
   return `<section class="ws-hero ws-show"><div class="ws-glow" aria-hidden="true"></div><div class="ws-wrap ws-herogrid"><div class="ws-herotext">${crumbs(L, [["/", t("ws_home")], ["/download", t("ws_dl_nav")]])}${eyebrow(L.emblem, t("ws_dl_nav"))}<h1 class="ws-display">${esc(t("ws_dl_title"))}</h1>
     <p class="ws-lead">${esc(t("ws_profile_devices"))}</p></div><div class="ws-devices ws-rise">${deviceHtml(L, "phone", sampleScreen(L, "phone"))}</div></div></section>
-    ${reveal(`<ul class="ws-dlcards ws-solhub" data-order="fixed" data-why="most_used">${cards}</ul>`)}${L.set ? reveal(`<div class="ws-panel ws-vt">${lightModeHtml(L)}</div>`) : ""}`;
+    ${reveal(`${L.set?.card ? `<div class="ws-panel ws-install">${L.set.card}</div>` : ""}<ul class="ws-dlcards ws-solhub" data-order="fixed" data-why="most_used">${cards}</ul>`)}${L.set ? reveal(`<div class="ws-panel ws-vt">${lightModeHtml(L)}</div>`) : ""}`;
 }
 /** The start page: one free account for every service; what sign-up asks for (said plainly, never the age needed), the two ways
  *  in, and what comes next. Create account and Sign in open the account site (the app), like Open LynkOmni. */

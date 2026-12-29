@@ -80,3 +80,11 @@ test("countries part and streets join: the old one points to what it became", ()
 test("a name nobody checked for long says so, and is checked again", () => {
   const { N, at } = world(); at(8); assert.deepEqual(N.stale(), ["NR", "CD"], "countries every week"); N.confirm(["NR"], "daily check"); assert.deepEqual([N.name("NR")!.stale, N.name("CD")!.stale], [false, true]); at(91); assert.ok(N.stale().includes("huye") && !N.stale().includes("s1")); at(181); assert.ok(N.name("s1")!.stale);
 });
+
+test("a person may say that a place was cut in two, joined another or is gone; someone else decides", () => {
+  const { N } = world(); assert.equal(why(N.tell({ id: "NR", how: "removed", by: "ama" })), "source", "a country never changes on one person's word");
+  assert.equal(why(N.tell({ id: "s1", how: "split", now: "North Street", by: "ama" })), "not_there", "two names at least"); assert.equal(why(N.tell({ id: "s1", how: "split", now: "North Street, https://x.y", by: "ama" })), "not_there");
+  const n = ok(N.tell({ id: "s1", how: "split", now: " North Street ، South  Street ", by: "ama" })).n; assert.deepEqual(N.tells[0]!.now, ["North Street", "South Street"]); assert.equal(why(N.tell({ id: "s1", how: "split", now: "A1, B1", by: "ama" })), "asked_twice"); assert.equal(N.name("s1")!.gone, null, "nothing changed yet");
+  assert.equal(why(N.settle(n, "ama", { now: ["s2", "s3"], day: "2026-01-09" })), "own_change"); assert.equal(why(N.settle(n, "kofi", { refuse: "bored" })), "reason"); ok(N.settle(n, "kofi", { now: ["s2", "s3"], day: "2026-01-09" }));
+  assert.equal(why(N.settle(n, "kofi", { refuse: "not_true" })), "not_now"); assert.deepEqual(N.before("s2").map((b) => [b.id, b.how, b.day]), [["s1", "split", "2026-01-09"]]); assert.deepEqual(N.before("s1"), []);
+});

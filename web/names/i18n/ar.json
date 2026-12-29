@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ar",
  "native": "العربية",
- "source_sha256": "16c0979db4c53673cc1b305171cbeea220a4afb4e6614df5aceb3f4409a60f2f",
+ "source_sha256": "a2a3e0ea3c27aeda7dd1bfd16a8d96052cb94a409d7c8cdc10c99f70152f2dbc",
  "texts": {
   "nm_academy": "الدورات والتدريب",
   "nm_acc": "المحاسبة",
@@ -49,6 +49,7 @@
   "nm_inv": "الفوترة",
   "nm_jobs": "الوظائف والتوظيف",
   "nm_kiosk": "كشك خدمة ذاتية",
+  "nm_layout": "مخططات المقاعد والطاولات",
   "nm_letter": "النشرة الإخبارية",
   "nm_map": "الخرائط والاتجاهات",
   "nm_market": "السوق",
@@ -73,8 +74,8 @@
   "nm_recover": "استرداد المدفوعات الفاشلة",
   "nm_renamed": "لـ {old} اسم جديد: {name}. لا يتغير أي شيء آخر.",
   "nm_rewards": "الولاء",
+  "nm_rian": "عقل الذكاء الاصطناعي",
   "nm_safety": "السلامة والإبلاغ",
-  "nm_saver": "خصم على عدة خطط",
   "nm_say": "انطقه هكذا: {spoken}",
   "nm_school": "إدارة المدارس",
   "nm_sdk": "حزم برمجية",
@@ -90,6 +91,7 @@
   "nm_vcard": "بطاقات افتراضية",
   "nm_vote": "التصويت",
   "nm_welcome_start": "ابدأ من هنا",
-  "nm_welcome_title": "مرحبًا بك في {name}"
+  "nm_welcome_title": "مرحبًا بك في {name}",
+  "nm_saver": "خصم على عدة خطط"
  }
 }

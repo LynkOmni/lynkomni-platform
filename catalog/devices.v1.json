@@ -564,7 +564,6 @@
    "bet-counter": "LynkPOS",
    "lynk-kiosk": "LynkKiosk",
    "lynk-dscreen": "LynkDScreen",
-   "order-board": "LynkDScreen",
    "lynk-cdisplay": "LynkCDisplay",
    "queue-page": "LynkMobile",
    "survey-page": "LynkMobile",
@@ -593,7 +592,14 @@
    "gate-pass": "LynkMobile",
    "exchange-phone": "LynkMobile",
    "school-family": "LynkMobile",
-   "booking-page": "LynkMobile"
+   "booking-page": "LynkMobile",
+   "health-supply": "LynkTab",
+   "property-home": "LynkMobile",
+   "order-board": "LynkDScreen",
+   "help-page": "LynkMobile",
+   "property-homes": "LynkMobile",
+   "query-app": "LynkMobile",
+   "school-page": "LynkMobile"
   }
  },
  "shapes": {

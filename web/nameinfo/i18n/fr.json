@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "873ff7481ff8370bbff0fd23486553df4c72060281b403b441b518a4d3d3528b",
+ "source_sha256": "31084aa19f1230a57e975301d6e44a07eb3445d4c0317a9859037cedca117b7e",
  "texts": {
   "nma_academy": "Créez et suivez des cours, avec leçons et certificats.",
   "nma_acc": "Tenez vos comptes, dépenses et rapports en ordre.",
@@ -40,6 +40,7 @@
   "nma_id": "Votre identité dans LynkOmni, la même sur chaque appareil.",
   "nma_inv": "Créez et envoyez des factures et voyez quand elles sont payées.",
   "nma_jobs": "Publiez des offres, trouvez du travail et recrutez.",
+  "nma_layout": "Disposez sièges, tables, lits, stands et parking à votre façon.",
   "nma_letter": "Nouveautés produits, conseils et actualités de LynkOmni par e-mail, seulement si vous le demandez.",
   "nma_map": "Trouvez des lieux, obtenez un itinéraire et dessinez des zones de livraison, même sans internet.",
   "nma_market": "Trouvez et achetez auprès de chaque vitrine : boutiques, vendeurs et fournisseurs au même endroit.",
@@ -54,8 +55,8 @@
   "nma_queue": "Distribuez des tickets et appelez chacun à son tour, sans foule.",
   "nma_recover": "Relancez les paiements échoués pour que les clients puissent payer à nouveau.",
   "nma_rewards": "Récompensez les clients fidèles avec des points, des offres et des cartes cadeaux.",
+  "nma_rian": "L'IA intégrée à LynkAssist qui répond aux questions ouvertes et vérifie les chiffres.",
   "nma_safety": "Signalez un problème de sécurité et obtenez vite de l'aide.",
-  "nma_saver": "Économisez plus à chaque formule ajoutée.",
   "nma_school": "Gérez une école : classes, frais, notes et parents.",
   "nma_sdk": "Des kits de code prêts à l'emploi pour créer des applications.",
   "nma_sentry": "Recevez des alertes en cas de vol, de manipulation ou d'incident.",
@@ -69,6 +70,7 @@
   "nma_vcard": "Des cartes pour dépenser, émises par un partenaire agréé.",
   "nma_vote": "Organisez des votes et des élections sûrs pour tout groupe.",
   "nmi_what_a": "{name} ({plain}) : {about}",
-  "nmi_what_q": "Qu'est-ce que {name} ?"
+  "nmi_what_q": "Qu'est-ce que {name} ?",
+  "nma_saver": "Économisez plus à chaque formule ajoutée."
  }
 }

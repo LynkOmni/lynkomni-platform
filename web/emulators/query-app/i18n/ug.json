@@ -1,0 +1,32 @@
+{
+ "dir": "rtl",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "ug",
+ "native": "ئۇيغۇرچە",
+ "source_sha256": "9de209c9baf46f4298beb29bf7b48befdd4b80bc387c951571005517a5847a7c",
+ "texts": {
+  "of_out_csv": "CSV ھۆججىتى",
+  "of_out_docx": "Word ھۆججىتى",
+  "of_out_label": "مۇنداق ئېلىش",
+  "of_out_pdf": "PDF ھۆججىتى",
+  "of_out_print": "بېسىش",
+  "of_out_xlsx": "Excel خىزمەت دەپتىرى",
+  "of_send_email_note": "ئېلخەتتە ھۆججەتكە بارىدىغان ۋە بىر مەزگىلدىن كېيىن ئاخىرلىشىدىغان بىخەتەر ئۇلانما بار؛ ھۆججەت LynkFiles تا ساقلىنىدۇ.",
+  "of_send_file": "ھۆججەت",
+  "of_send_how": "قانداق ئەۋەتىش",
+  "of_send_line_chat": "{file} {to} بىلەن پاراڭدا",
+  "of_send_line_email": "{file} → {to}",
+  "of_send_now": "ھازىر ئەۋەتىش",
+  "of_send_open": "ئەۋەتىش",
+  "of_send_queued": "ئەۋەتىشكە تەييار. توردا بولۇشىڭىز بىلەن ماڭىدۇ.",
+  "of_send_sent": "ئەۋەتىلدى. LynkOmni مۇلازىمېتىرلىرى قوبۇل قىلغاندا قوبۇل قىلىندى دەپ كۆرۈنىدۇ.",
+  "of_send_to": "تاپشۇرۇۋالغۇچى",
+  "of_send_way_chat": "بىر خېرىدار بىلەن پاراڭدا",
+  "of_send_way_email": "ئېلخەت ئارقىلىق",
+  "of_send_why_chat": "خېرىدارنى تاللاڭ.",
+  "of_send_why_email": "ئېلخەت ئادرېسىنى تولۇق يېزىڭ، مەسىلەن name@example.com.",
+  "of_send_why_file": "ھۆججەت تۈرىنى تاللاڭ.",
+  "title": "ئاچقۇچلۇق سۆز ۋە ئىزدەش تەرتىپى تەتقىقاتى"
+ }
+}

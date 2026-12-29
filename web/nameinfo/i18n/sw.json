@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "873ff7481ff8370bbff0fd23486553df4c72060281b403b441b518a4d3d3528b",
+ "source_sha256": "31084aa19f1230a57e975301d6e44a07eb3445d4c0317a9859037cedca117b7e",
  "texts": {
   "nma_academy": "Unda na soma kozi, zenye masomo na vyeti.",
   "nma_acc": "Weka hesabu, matumizi na ripoti zako katika mpangilio.",
@@ -40,6 +40,7 @@
   "nma_id": "Utambulisho wako ndani ya LynkOmni, uleule kwenye kila kifaa.",
   "nma_inv": "Unda na tuma ankara na uone zinapolipwa.",
   "nma_jobs": "Tangaza kazi, tafuta kazi na ajiri watu.",
+  "nma_layout": "Panga viti, meza, vitanda, vibanda na maegesho utakavyo.",
   "nma_letter": "Habari mpya za bidhaa, vidokezo na habari za LynkOmni kwa barua pepe, ukiomba tu.",
   "nma_map": "Tafuta mahali, pata maelekezo na chora maeneo ya usafirishaji, hata bila intaneti.",
   "nma_market": "Tafuta na ununue kutoka kila Storefront: maduka, wauzaji na wasambazaji mahali pamoja.",
@@ -54,8 +55,8 @@
   "nma_queue": "Toa namba za foleni na uite watu kwa zamu, bila msongamano.",
   "nma_recover": "Fuatilia malipo yaliyoshindwa ili wateja walipe tena.",
   "nma_rewards": "Wazawadie wateja waaminifu kwa pointi, ofa na kadi za zawadi.",
+  "nma_rian": "AI iliyo ndani ya LynkAssist inayojibu maswali ya wazi na kukagua takwimu.",
   "nma_safety": "Ripoti tatizo la usalama na upate msaada haraka.",
-  "nma_saver": "Okoa zaidi kwa kila mpango unaoongeza.",
   "nma_school": "Endesha shule: madarasa, ada, alama na wazazi.",
   "nma_sdk": "Vifurushi vya msimbo tayari kwa kutengeneza programu.",
   "nma_sentry": "Pata arifa za wizi, uchezewaji na matukio.",
@@ -69,6 +70,7 @@
   "nma_vcard": "Kadi za matumizi, zinazotolewa na mshirika mwenye leseni.",
   "nma_vote": "Endesha kura na chaguzi salama kwa kundi lolote.",
   "nmi_what_a": "{name} ({plain}): {about}",
-  "nmi_what_q": "{name} ni nini?"
+  "nmi_what_q": "{name} ni nini?",
+  "nma_saver": "Okoa zaidi kwa kila mpango unaoongeza."
  }
 }

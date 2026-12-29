@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ug",
  "native": "ئۇيغۇرچە",
- "source_sha256": "ff556803738b7c1ffdf5ba2f8ab72afb0a8b1a2b76b88b2e0f95cd963939cfff",
+ "source_sha256": "4ea0214dfb3c9e4657a933556b559d74f9e36bb811fc3836732dcda1bc28292a",
  "texts": {
   "k_answer": "پىكرىڭىزنى بېرىڭ",
   "k_answer_sub": "تەكشۈرۈش",
@@ -13,6 +13,7 @@
   "k_camera": "كامېرا ئىشلەۋاتىدۇ",
   "k_choose": "كېرەكلىكىنى تاللاڭ.",
   "k_home": "قايتا باشلاش",
+  "k_pay": "تەمىنلىگۈچىگە تۆلەش",
   "k_place": "ئۈلگە ئورۇن",
   "k_reader": "بارماق ئىزى ئوقۇغۇچ ئۇلاندى",
   "k_ticket": "بېلەت ئېلىش",

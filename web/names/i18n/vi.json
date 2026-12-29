@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "16c0979db4c53673cc1b305171cbeea220a4afb4e6614df5aceb3f4409a60f2f",
+ "source_sha256": "a2a3e0ea3c27aeda7dd1bfd16a8d96052cb94a409d7c8cdc10c99f70152f2dbc",
  "texts": {
   "nm_academy": "Khóa học & đào tạo",
   "nm_acc": "Kế toán",
@@ -49,6 +49,7 @@
   "nm_inv": "Hóa đơn",
   "nm_jobs": "Việc làm & tuyển dụng",
   "nm_kiosk": "Ki-ốt tự phục vụ",
+  "nm_layout": "Sơ đồ ghế và bàn",
   "nm_letter": "Bản tin",
   "nm_map": "Bản đồ & chỉ đường",
   "nm_market": "Chợ trực tuyến",
@@ -73,8 +74,8 @@
   "nm_recover": "Cứu thanh toán thất bại",
   "nm_renamed": "{old} có tên mới: {name}. Mọi thứ khác giữ nguyên.",
   "nm_rewards": "Khách hàng thân thiết",
+  "nm_rian": "Bộ não AI",
   "nm_safety": "An toàn và báo cáo",
-  "nm_saver": "Giảm giá khi dùng nhiều gói",
   "nm_say": "Cách đọc: {spoken}",
   "nm_school": "Quản lý trường học",
   "nm_sdk": "Bộ công cụ phần mềm",
@@ -90,6 +91,7 @@
   "nm_vcard": "Thẻ ảo",
   "nm_vote": "Bỏ phiếu",
   "nm_welcome_start": "Bắt đầu tại đây",
-  "nm_welcome_title": "Chào mừng bạn đến với {name}"
+  "nm_welcome_title": "Chào mừng bạn đến với {name}",
+  "nm_saver": "Giảm giá khi dùng nhiều gói"
  }
 }

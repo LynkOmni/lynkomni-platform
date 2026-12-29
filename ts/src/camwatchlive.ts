@@ -1,15 +1,17 @@
 /** LynkCCTV beyond one camera (CCTV UPDATE, master blueprint section 89; catalog/cctv.v1.json): plates on a list, finding a moment,
  *  following something from camera to camera, moving a camera, a wall of screens, till sales on the video, and sharing with a
  *  monitoring company or a neighbour. It stands on LiveCameras and LiveCameraAlarms. What it finds is Please check, for a person. */
+import { clAlike, clOk } from "./camlooks.js";
+import { ckEmpty, ckFits, ckRead, type CkQuery } from "./camask.js";
 import { CCTV_RULES } from "./cctv.generated.js";
 import { cvInside } from "./cctv.js";
 import type { CvPoint } from "./cctv.js";
-import { cmNo, cmOk } from "./camlive.js";
+import { cmNo, type CmTool, cmOk } from "./camlive.js";
 import type { CmRes } from "./camlive.js";
 import type { CaSeen, LiveCameraAlarms } from "./camalarmlive.js";
 import { gtPlateCode, gtPlateNear } from "./gate.js";
 
-export interface CwSeen { id: string; camera: string; from: number; to: number; kind: CaSeen; colour: string | null; at: CvPoint; plate: string | null; end: CvPoint }
+export interface CwSeen { id: string; camera: string; from: number; to: number; kind: CaSeen; colour: string | null; at: CvPoint; plate: string | null; end: CvPoint; sub?: string | null; look?: number[] | null }
 export interface CwPlate { id: string; code: string; note: string; from: number; until: number; by: string }
 export interface CwMatch { id: string; camera: string; t: number; list: string; sure: boolean; state: "check" | "yes" | "no"; by: string | null }
 export interface CwWall { id: string; site: string; name: string; cameras: string[]; alarm: { id: string; camera: string; until: number } | null }
@@ -30,10 +32,13 @@ export class LiveCameraWatch {
   faces: { on: boolean; what_for: string; by: string } = { on: false, what_for: "", by: "" };
   constructor(public a: LiveCameraAlarms, private key: string) {}
 
+  /** Told of every new sighting (alerts in the owner's own words). */
+  heard: ((s: CwSeen) => void)[] = [];
+
   // ---- what was seen, so a moment can be found
   add(x: Omit<CwSeen, "id" | "plate" | "end"> & { id: string; plate?: string; end?: CvPoint; sure?: number }): CmRes {
     const c = this.a.c, cam = c.camera(x.camera); if (!cam) return cmNo("no_camera"); if (this.seen.some((s) => s.id === x.id)) return { ok: true, id: x.id }; if (![x.from, x.to].every(cmOk) || x.to < x.from || x.to > c.now()) return cmNo("times"); if (c.hidden(x.camera, x.at)) return cmNo("masked");
-    const reads = c.has("plates") && !!x.plate, plate = reads ? gtPlateCode(this.key, x.plate!) : null; this.seen.push({ id: x.id, camera: x.camera, from: x.from, to: x.to, kind: x.kind, colour: x.colour, at: x.at, end: x.end ?? x.at, plate }); if (reads) this.compare(x.camera, x.plate!, plate, x.from, x.sure ?? 100); return { ok: true, id: x.id };
+    const reads = c.has("plates") && !!x.plate, plate = reads ? gtPlateCode(this.key, x.plate!) : null; this.seen.push({ id: x.id, camera: x.camera, from: x.from, to: x.to, kind: x.kind, colour: x.colour, at: x.at, end: x.end ?? x.at, plate, sub: x.sub ?? null, look: clOk(x.look) ? [...x.look] : null }); for (const f of this.heard) f(this.seen.at(-1)!); if (reads) this.compare(x.camera, x.plate!, plate, x.from, x.sure ?? 100); return { ok: true, id: x.id };
   }
   /** "A red car at the gate yesterday afternoon", after the words were turned into what they mean. Only cameras this person may see
    *  recorded, newest first; a search is written down as a look. */
@@ -41,12 +46,24 @@ export class LiveCameraWatch {
     const c = this.a.c; if (!c.has("search")) return null; const code = q.plate ? gtPlateCode(this.key, q.plate) : null, may = c.cameras.filter((x) => (!q.cameras || q.cameras.includes(x.id)) && c.can(by, x.id, "recorded")).map((x) => x.id); c.note("looked", by, `find:${may.length}`);
     return this.seen.filter((s) => may.includes(s.camera) && s.from < q.until && q.from <= s.to && (!q.kind || s.kind === q.kind) && (!q.colour || s.colour === q.colour) && (!q.plate || s.plate === code) && (!q.inside || cvInside(q.inside, s.at))).sort((x, y) => y.from - x.from || (x.id < y.id ? -1 : 1));
   }
+  /** The same search in the person's own words (ts/src/camask.ts): what was understood comes back with what was found, newest first. Only
+   *  cameras this person may see recorded; one search is one look in the log. Nothing understood finds nothing, never everything. */
+  ask(text: string, lang: string, by: string, days = 30): { q: CkQuery; found: CwSeen[] } | null {
+    const c = this.a.c, now = c.now(), q = ckRead(text, lang), all = ckEmpty(q) ? [] : this.find({ from: now - days * 86_400, until: now + 1 }, by); return all && { q, found: all.filter((s) => ckFits(q, s, now, c.offset)) };
+  }
   /** Where it may have gone next: the same kind and colour on a camera next to it, within the time it takes to get there. Only
    *  possibilities for a person to look at, never a claim that it is the same one. */
   next(id: string, by: string): { id: string; same_plate: boolean }[] {
     const s = this.seen.find((x) => x.id === id), c = this.a.c; if (!s || !c.can(by, s.camera, "recorded")) return []; c.note("looked", by, `follow:${s.camera}`);
-    return this.seen.flatMap((x) => { const l = this.near.find((n) => (n.a === s.camera && n.b === x.camera) || (n.b === s.camera && n.a === x.camera)), gap = x.from - s.to; if (!l || x.kind !== s.kind || gap < l.least_s || gap > l.most_s || !c.can(by, x.camera, "recorded")) return []; if (s.plate && x.plate) return s.plate === x.plate ? [{ id: x.id, same_plate: true, gap }] : []; return s.colour && x.colour && s.colour !== x.colour ? [] : [{ id: x.id, same_plate: false, gap }]; })
+    return this.seen.flatMap((x) => { const l = this.near.find((n) => (n.a === s.camera && n.b === x.camera) || (n.b === s.camera && n.a === x.camera)), gap = x.from - s.to; if (!l || x.kind !== s.kind || gap < l.least_s || gap > l.most_s || !c.can(by, x.camera, "recorded")) return []; if (s.plate && x.plate) return s.plate === x.plate ? [{ id: x.id, same_plate: true, gap }] : []; const same = clAlike(s.look, x.look); if (same !== null && same < CCTV_RULES.alike.other_bp) return []; return s.colour && x.colour && s.colour !== x.colour ? [] : [{ id: x.id, same_plate: false, gap }]; })
       .sort((x, y) => Number(y.same_plate) - Number(x.same_plate) || x.gap - y.gap).slice(0, CCTV_RULES.follow.most).map(({ id, same_plate }) => ({ id, same_plate }));
+  }
+
+  /** What looks the same as something already found, or as the look of a picture somebody brought (services/camera_eyes.py of_picture): the
+   *  nearest first, only on cameras this person may see recorded. "Looks the same", never "is the same". */
+  alike(of: string | { kind: CaSeen; look: readonly number[] }, by: string, days = 30): { id: string; same_bp: number }[] | null {
+    const c = this.a.c, now = c.now(), s = typeof of === "string" ? this.seen.find((x) => x.id === of) : null, look = typeof of === "string" ? s?.look : of.look, kind = typeof of === "string" ? s?.kind : of.kind; if (!c.has("search") || !clOk(look) || !kind || (s && !c.can(by, s.camera, "recorded"))) return null;
+    const all = this.find({ kind, from: now - days * 86_400, until: now + 1 }, by) ?? []; return all.filter((x) => x.id !== s?.id && !(s?.sub && x.sub && s.sub !== x.sub)).map((x) => ({ id: x.id, same_bp: clAlike(look, x.look) ?? 0, from: x.from })).filter((x) => x.same_bp >= CCTV_RULES.alike.same_bp).sort((x, y) => y.same_bp - x.same_bp || y.from - x.from || (x.id < y.id ? -1 : 1)).slice(0, CCTV_RULES.alike.most).map(({ id, same_bp }) => ({ id, same_bp }));
   }
 
   // ---- plates somebody asked to look out for
@@ -65,6 +82,24 @@ export class LiveCameraWatch {
   move(camera: string, by: string, forAlarm = false): CmRes & { who?: string } {
     const c = this.a.c, cam = c.camera(camera), t = c.now(); if (!cam?.ptz) return cmNo("cannot_move"); if (!c.has("ptz")) return cmNo("higher_plan"); const rank = by === "tour" ? "tour" as const : !c.may(by, "operate") || !c.can(by, camera, "live") ? null : forAlarm && this.a.list(cam.site).some((x) => x.camera === camera) ? "alarm" as const : c.may(by, "manage") ? "manager" as const : "operator" as const; if (!rank) return cmNo("not_allowed");
     const m = this.moving[camera], O = CCTV_RULES.ptz.order; if (m && m.who !== by && t - m.t < CCTV_RULES.ptz.hold_s && O.indexOf(rank) >= O.indexOf(m.rank)) return { ok: false, why: "in_use", who: m.who }; this.moving[camera] = { who: by, rank, t }; return { ok: true };
+  }
+
+  // ---- speaking through a camera, its siren and its lights
+  private using: { camera: string; tool: CmTool; who: string; until: number }[] = [];
+  /** Who uses it now, and until when; null when nobody does or its time is over. */
+  used(camera: string, tool: CmTool): { who: string; until: number } | null { const u = this.using.find((x) => x.camera === camera && x.tool === tool); return u && u.until > this.a.c.now() ? { who: u.who, until: u.until } : null; }
+  /** Nothing on a site with an open silent alarm makes a sound or a light. A siren in an open shop is a manager's or the owner's. One
+   *  person speaks at a time. Each stops by itself. */
+  use(camera: string, tool: CmTool, by: string): CmRes & { who?: string } {
+    const c = this.a.c, cam = c.camera(camera); if (!cam || !cam.tools.includes(tool)) return cmNo("cannot"); if (!c.may(by, "operate") || !c.can(by, camera, "live")) return cmNo("not_allowed"); if (cam.at.state === "offline") return cmNo("offline");
+    if (this.a.alarms.some((x) => x.site === cam.site && x.quiet && !x.done)) return cmNo("silent"); if (tool === "siren" && c.mode(cam.site) === "open" && !c.may(by, "manage")) return cmNo("needs_manager");
+    const u = this.used(camera, tool); if (tool === "talk" && u && u.who !== by) return { ok: false, why: "in_use", who: u.who };
+    this.using = [...this.using.filter((x) => !(x.camera === camera && x.tool === tool)), { camera, tool, who: by, until: c.now() + CCTV_RULES.tools.stops_s[tool] }]; c.note("tool_on", by, `${camera}:${tool}`); return { ok: true };
+  }
+  /** Anybody who may use it stops it; only the speaker or a manager stops somebody speaking. */
+  off(camera: string, tool: CmTool, by: string): CmRes {
+    const c = this.a.c, u = this.used(camera, tool); if (!u) return { ok: true }; if (!c.may(by, "operate") || !c.can(by, camera, "live") || (tool === "talk" && u.who !== by && !c.may(by, "manage"))) return cmNo("not_allowed");
+    this.using = this.using.filter((x) => !(x.camera === camera && x.tool === tool)); c.note("tool_off", by, `${camera}:${tool}`); return { ok: true };
   }
 
   // ---- a wall of screens

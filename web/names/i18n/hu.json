@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "16c0979db4c53673cc1b305171cbeea220a4afb4e6614df5aceb3f4409a60f2f",
+ "source_sha256": "a2a3e0ea3c27aeda7dd1bfd16a8d96052cb94a409d7c8cdc10c99f70152f2dbc",
  "texts": {
   "nm_academy": "Tanfolyamok és képzés",
   "nm_acc": "Könyvelés",
@@ -49,6 +49,7 @@
   "nm_inv": "Számlázás",
   "nm_jobs": "Állások és toborzás",
   "nm_kiosk": "Önkiszolgáló kioszk",
+  "nm_layout": "Ülések és asztalok elrendezése",
   "nm_letter": "Hírlevél",
   "nm_map": "Térképek és útvonalak",
   "nm_market": "Piactér",
@@ -73,8 +74,8 @@
   "nm_recover": "Sikertelen fizetések behajtása",
   "nm_renamed": "{old} új nevet kapott: {name}. Más nem változik.",
   "nm_rewards": "Hűségprogram",
+  "nm_rian": "AI-agy",
   "nm_safety": "Biztonság és bejelentés",
-  "nm_saver": "Kedvezmény több csomagra",
   "nm_say": "Mondja így: {spoken}",
   "nm_school": "Iskolaigazgatás",
   "nm_sdk": "Szoftvercsomagok",
@@ -90,6 +91,7 @@
   "nm_vcard": "Virtuális kártyák",
   "nm_vote": "Szavazás",
   "nm_welcome_start": "Kezdje itt",
-  "nm_welcome_title": "Üdvözöl a(z) {name}"
+  "nm_welcome_title": "Üdvözöl a(z) {name}",
+  "nm_saver": "Kedvezmény több csomagra"
  }
 }

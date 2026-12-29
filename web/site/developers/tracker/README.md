@@ -21,7 +21,7 @@ Your customer follows an order, a delivery, a repair or a return on your website
 3. Add the file once, before `</body>`, in the language of your page:
 
    ```html
-   <script src="https://lynkomni.com/developers/tracker/lynk-tracker.en.js" integrity="sha384-F4n6dvgHu3KEwHQP0/Rv2bq2Ap1Te8MkZd6hrsSAchCZJ/9qZn5VbW+fGyFmzBAC" crossorigin="anonymous" defer></script>
+   <script src="https://lynkomni.com/developers/tracker/lynk-tracker.en.js" integrity="sha384-Onnqk1ywC59DZ6W5uQ4O18NqBeE0u5Mw6WufFJ1xXfd2CQhQycdpH949H/9qbgOo" crossorigin="anonymous" defer></script>
    ```
 
    For another language, change `en` in the address and take its fingerprint from `integrity.json` beside the file. All languages: `am`, `ar`, `be`, `bg`, `bn`, `bs`, `ckb`, `de`, `el`, `en`, `es`, `fa`, `fil`, `fr`, `ha`, `he`, `hi`, `hr`, `hu`, `id`, `it`, `ja`, `ko`, `ms`, `nb`, `nl`, `pl`, `ps`, `pt`, `qu`, `ro`, `ru`, `rw`, `sd`, `sm`, `sr`, `sr-Latn`, `sv`, `sw`, `ta`, `th`, `tr`, `ug`, `uk`, `ur`, `vi`, `yi`, `yo`, `zh-Hans`, `zh-Hant`, `zu`.

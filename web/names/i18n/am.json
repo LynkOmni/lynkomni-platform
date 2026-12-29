@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "16c0979db4c53673cc1b305171cbeea220a4afb4e6614df5aceb3f4409a60f2f",
+ "source_sha256": "a2a3e0ea3c27aeda7dd1bfd16a8d96052cb94a409d7c8cdc10c99f70152f2dbc",
  "texts": {
   "nm_academy": "ኮርሶች እና ስልጠና",
   "nm_acc": "ሂሳብ አያያዝ",
@@ -49,6 +49,7 @@
   "nm_inv": "ደረሰኞች",
   "nm_jobs": "ሥራዎች እና ቅጥር",
   "nm_kiosk": "የራስ አገልግሎት ኪዮስክ",
+  "nm_layout": "የመቀመጫና የጠረጴዛ አቀማመጥ",
   "nm_letter": "ጋዜጣ",
   "nm_map": "ካርታዎች እና አቅጣጫዎች",
   "nm_market": "የገበያ ቦታ",
@@ -73,8 +74,8 @@
   "nm_recover": "ያልተሳኩ ክፍያዎችን መመለስ",
   "nm_renamed": "{old} አዲስ ስም አለው፦ {name}። ሌላ ምንም አይለወጥም።",
   "nm_rewards": "ታማኝነት",
+  "nm_rian": "የAI አእምሮ",
   "nm_safety": "ደህንነትና ሪፖርት",
-  "nm_saver": "ለብዙ ዕቅዶች ቅናሽ",
   "nm_say": "እንዲህ ይበሉት፦ {spoken}",
   "nm_school": "የትምህርት ቤት አስተዳደር",
   "nm_sdk": "የሶፍትዌር መሣሪያዎች",
@@ -90,6 +91,7 @@
   "nm_vcard": "ምናባዊ ካርዶች",
   "nm_vote": "ድምጽ መስጠት",
   "nm_welcome_start": "ከዚህ ይጀምሩ",
-  "nm_welcome_title": "እንኳን ወደ {name} በደህና መጡ"
+  "nm_welcome_title": "እንኳን ወደ {name} በደህና መጡ",
+  "nm_saver": "ለብዙ ዕቅዶች ቅናሽ"
  }
 }

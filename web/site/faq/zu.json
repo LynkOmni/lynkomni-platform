@@ -93,6 +93,22 @@
   },
   {
    "@type": "Question",
+   "name": "Ingabe izaziso zifika kule divayisi?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Akukho okufikile? Bheka izaziso, imodi yokugxila nokonga ibhethri kuzilungiselelo zedivayisi."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Khetha imisindo yakho",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "I-LynkOmni isebenzisa imisindo yale divayisi. Khetha umsindo weqembu ngalinye uwushintshe ngendlela othanda ngayo. Imisindo yakho ihlala kule divayisi."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Ngazi kanjani uma insizakalo inenkinga?",
    "acceptedAnswer": {
     "@type": "Answer",
@@ -137,6 +153,22 @@
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "Nquma ngaphambi kokuqala ukuthi yimalini nesikhathi esingakanani ongakwazi ukulahlekelwa yikho, ume uma ufika lapho."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Ngilwenza kanjani uhlelo lwezihlalo namatafula?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Khetha ukuthi olwani, thatha uhlelo oselulungile bese ushintsha okufunayo."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Uhlelo lungibiza malini?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ukwenza nokulondoloza kumahhala. Umthengisi ukhokhela i-LynkOmni, hhayi umuntu owenza uhlelo."
    }
   },
   {

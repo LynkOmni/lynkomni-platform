@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "873ff7481ff8370bbff0fd23486553df4c72060281b403b441b518a4d3d3528b",
+ "source_sha256": "31084aa19f1230a57e975301d6e44a07eb3445d4c0317a9859037cedca117b7e",
  "texts": {
   "nma_academy": "Gumawa at kumuha ng kurso, may aralin at sertipiko.",
   "nma_acc": "Panatilihing maayos ang iyong libro, gastos at ulat.",
@@ -40,6 +40,7 @@
   "nma_id": "Ang iyong pagkakakilanlan sa LynkOmni, pareho sa bawat device.",
   "nma_inv": "Gumawa at magpadala ng invoice at alamin kung kailan nabayaran.",
   "nma_jobs": "Mag-post ng trabaho, maghanap ng trabaho at kumuha ng tao.",
+  "nma_layout": "Ayusin ang mga upuan, mesa, kama, puwesto ng tinda at paradahan sa gusto mong paraan.",
   "nma_letter": "Mga update sa produkto, tip at balita ng LynkOmni sa email, kapag hiniling mo lang.",
   "nma_map": "Maghanap ng lugar, kumuha ng direksyon at gumuhit ng mga lugar ng paghahatid, kahit walang internet.",
   "nma_market": "Maghanap at bumili mula sa bawat Storefront: mga tindahan, nagbebenta at supplier sa iisang lugar.",
@@ -54,8 +55,8 @@
   "nma_queue": "Mamigay ng numero at tawagin ang bawat isa sa kanyang turno, nang walang siksikan.",
   "nma_recover": "Sundan ang mga pumalyang bayad para makabayad muli ang mga customer.",
   "nma_rewards": "Gantimpalaan ang tapat na customer ng puntos, alok at gift card.",
+  "nma_rian": "Ang AI sa loob ng LynkAssist na sumasagot sa mga bukas na tanong at sumusuri ng mga numero.",
   "nma_safety": "Mag-ulat ng problema sa kaligtasan at makakuha agad ng tulong.",
-  "nma_saver": "Mas makatipid sa bawat planong idaragdag mo.",
   "nma_school": "Magpatakbo ng paaralan: klase, bayarin, marka at magulang.",
   "nma_sdk": "Handang code kit para gumawa ng app.",
   "nma_sentry": "Makatanggap ng alerto sa pagnanakaw, pakikialam at insidente.",
@@ -69,6 +70,7 @@
   "nma_vcard": "Mga card na panggastos, inilalabas ng lisensyadong partner.",
   "nma_vote": "Magpatakbo ng ligtas na botohan at halalan para sa anumang grupo.",
   "nmi_what_a": "{name} ({plain}): {about}",
-  "nmi_what_q": "Ano ang {name}?"
+  "nmi_what_q": "Ano ang {name}?",
+  "nma_saver": "Mas makatipid sa bawat planong idaragdag mo."
  }
 }

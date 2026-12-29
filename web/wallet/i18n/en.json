@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "a07bf8a3bb82232e144bad899c6519c74d7625dea02f4f8b31e1879d3fa9bab3",
+ "source_sha256": "2cacc215aa9249087f2b3329daad087a1893f827febed56005834b2b60048e79",
  "texts": {
   "wl_add": "Add",
   "wl_again": "Shop again",
@@ -70,6 +70,7 @@
   "wl_s_milk": "Milk",
   "wl_s_words": "Enjoy a coffee!",
   "wl_sample_gift": "Sample gift",
+  "wl_say_from": "Say it is from me",
   "wl_scan": "Scan an item",
   "wl_self": "Scan and pay yourself",
   "wl_self_why": "Scan items as you shop, pay on your phone and skip the till.",

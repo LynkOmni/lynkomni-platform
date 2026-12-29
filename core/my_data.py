@@ -73,5 +73,36 @@ def address_problem(label, text, held):
     return "secret" if chat.mask(str(text))["found"] else None
 
 
+def pin_ok(p): return isinstance(p, (list, tuple)) and len(p) == 2 and all(isinstance(x, int) and not isinstance(x, bool) for x in p) and abs(p[0]) <= 90_000_000 and abs(p[1]) <= 180_000_000
+
+
+def address_details(more):
+    """The details as they are kept: single spaces, each wish once in the register's order, nothing unknown."""
+    a, more = REG["follow"]["addresses"]["details"], more or {}
+    return {**{k: " ".join(str(more.get(k) or "").split()) for k in a["longest"]}, "pin": list(more["pin"]) if more.get("pin") else None, "wishes": [w for w in a["wishes"] if w in (more.get("wishes") or [])]}
+
+
+def address_problems(label, text, more, held):
+    """Everything to fix at once, [] when the address may be kept: a street or a pin; a pin alone needs something a stranger can find."""
+    from core import chat
+    a, d, out = REG["follow"]["addresses"], address_details(more), []
+    one = address_problem(label, str(text).strip() or "-", held)
+    if one: out.append(one)
+    if d["pin"] is not None and not pin_ok(d["pin"]): out.append("pin")
+    if not str(text).strip() and d["pin"] is None: out.append("where")
+    elif not str(text).strip() and not (d["look_for"] or d["note"]): out.append("look_for")
+    out += [f"long_{k}" for k, n in a["details"]["longest"].items() if len(d[k]) > n]
+    asked = (more or {}).get("wishes") or []
+    if any(x in asked and y in asked for x, y in a["details"]["not_together"]): out.append("wishes")
+    if "secret" not in out and any(chat.mask(d[k])["found"] for k in a["details"]["longest"]): out.append("secret")
+    return out
+
+
+def address_seen(who, step):
+    """What an order's address shows: the buyer all of it, whoever brings it everything but its label and only while carrying it, the shop nothing."""
+    d = REG["follow"]["addresses"]["details"]; parts = ("text", *d["longest"], "pin", "wishes")
+    return (*parts, "label") if who == "buyer" else parts if who == "deliverer" and step == d["carried_at"] else ()
+
+
 def parts_problem(parts):
     return "parts" if not parts or set(parts) - set(REG["download"]["parts"]) or len(set(parts)) != len(parts) else None

@@ -12,6 +12,7 @@ from core import saver_own
 from core.secrethash import lookup_digest
 from services.billing import API_BUSINESS_DISCOUNT_BPS, API_OWN_ACCOUNT, API_PRICES
 from services.control import COMPANY
+from services.switches import STAYS
 
 DAY = 86400
 UNITS = {"translated_characters": (API_PRICES["translation_per_million_chars_cents"], 1_000_000), "assistant_questions": (API_PRICES["lynkassist_requests_per_1000_cents"], 1000)}      # sold by the amount: cents for how many
@@ -48,6 +49,7 @@ class Developers:
         s.p, s.c, s.db, s.web, s.routes = p, p.c, p.c.store.db, web or PracticeWeb(), {}
         from services.practice_places import PracticePlaces
         s.places = PracticePlaces(s)
+        s.via = None
         from services.agent_door import AgentDoor
         s.db.executescript("""
         create table if not exists dv_units(owner text, business text, month text, kind text, n integer, included integer, primary key(owner, business, month, kind));
@@ -316,6 +318,9 @@ class Developers:
         if len(parts) > 4: scope = ""
         r = s.call(key, scope, business, method, path, body, h.get("idempotency-key"), address, h.get("lynkomni-version"), now, None, h.get("if-none-match"))
         return r["status"], {"Content-Type": "application/json", "Cache-Control": "private, no-store", **r["headers"]}, b"" if r["status"] == 304 else json.dumps(r["body"], ensure_ascii=False).encode()
+    def _land(s, m):
+        """The business's own country, from its registration or from when it was set up; empty when neither says."""
+        made = s.c.store.of(m, "BusinessCreated"); return s.c.profile(m).get("country") or (made[-1]["payload"].get("country") if made else None) or ""
     def _answer(s, key, scope, business, method, path, body, repeat_key, address, version, t, seen, door=None):
         if not key and not door: raise D.ApiError("no_key")
         q = "select key_id,app,env,scopes,networks,ends,stopped,place from dv_keys where "
@@ -352,13 +357,18 @@ class Developers:
                 st, out = json.loads(old[2]); return st, out, {**headers, "Idempotent-Replayed": "true"}      # the same answer again: nothing is done or counted twice
         if env == "live":
             if scope not in s.routes: raise D.ApiError("coming_soon")             # said before anything is counted
+            wait = s.p.switches.door(D.APIS[scope.split(":")[0]]["family"], s._land(business), method != "GET", STAYS.get(scope, ""), t)
+            if wait is not None: raise D.ApiError("maintenance", wait)            # a service switched off for work: refused before anything is counted or done
             s._use(a, t)
         if rep: s.db.execute("insert or replace into dv_repeat values(?,?,?,?,?,?,?)", (a["app"], slot, rep, mark, "running", None, t))
         s.db.execute("update dv_keys set last_used=? where key_id=?", (t, kid)); s.db.commit()
         try:
             if r[7]: st, out = 200, s.places.answer(r[7], a, scope, method, path, body, kid, t, seen)
             elif env == "test": st, out = 200, {"test": True, "api": scope.split(":")[0], "path": path}
-            else: s._payer = (a["own"] or a["owner"], t); st, out = 200, s.routes[scope](business, method, path, body)
+            else:
+                s._payer, s.via = (a["own"] or a["owner"], t), door                # via: the AI agent that asks, so a service can say who wrote
+                try: st, out = 200, s.routes[scope](business, method, path, body)
+                finally: s.via = None
         except D.ApiError:
             if rep: s.db.execute("delete from dv_repeat where app=? and env=? and k=?", (a["app"], slot, rep))
             raise

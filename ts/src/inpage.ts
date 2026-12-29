@@ -13,13 +13,15 @@ export function keepLinksInPage(doc: Document): void {
  *  The button that stands there now, with the same act, gets it, once. A finger needs no help: its tap is placed when it lifts. */
 export function keepPresses(doc: Document): void {
   let el: Element | null = null, owed: HTMLElement | null = null;
-  const act = (n: Element | null): Element | null => n?.closest?.("[data-act]") ?? null;
+  // a button of the page, or a box to tick: its label counts too (a slow machine on GitHub lost such a press, 26 December 2026)
+  const act = (n: Element | null): Element | null => n?.closest?.("[data-act]") ?? n?.closest?.("label:has(input[type=checkbox],input[type=radio]),input[type=checkbox],input[type=radio]") ?? null;
+  const same = (n: Element): string => { const b = n.matches("label") ? n.querySelector("input")! : n, d = (b as HTMLElement).dataset; return [n.tagName, d["act"] ?? "", d["in"] ?? "", d["field"] ?? "", b.id, d["act"] === undefined && b.tagName === "INPUT" ? `${(b as HTMLInputElement).name}=${(b as HTMLInputElement).value}` : ""].join("|"); };
   doc.addEventListener("pointerdown", (e) => { el = e.isPrimary && e.button === 0 && e.pointerType !== "touch" ? act(e.target as Element | null) : null; owed = null; }, true);
   doc.addEventListener("pointercancel", () => { el = null; }, true);
   doc.addEventListener("pointerup", (e) => {
     const was = el; el = null; if (!was || was.isConnected) return;
     const now = act(doc.elementFromPoint(e.clientX, e.clientY)) as HTMLElement | null;
-    if (!now || now.tagName !== was.tagName || now.dataset["act"] !== (was as HTMLElement).dataset["act"]) return;   // something else stands there now: nothing is pressed for the person
+    if (!now || same(now) !== same(was)) return;   // something else stands there now: nothing is pressed for the person
     owed = now; setTimeout(() => { const b = owed; owed = null; if (b?.isConnected) b.click(); });
   }, true);
   doc.addEventListener("click", (e) => {                                  // the browser's own click for this press: the right button got it, or it fell on whatever lies behind

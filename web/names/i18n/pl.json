@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "16c0979db4c53673cc1b305171cbeea220a4afb4e6614df5aceb3f4409a60f2f",
+ "source_sha256": "a2a3e0ea3c27aeda7dd1bfd16a8d96052cb94a409d7c8cdc10c99f70152f2dbc",
  "texts": {
   "nm_academy": "Kursy i szkolenia",
   "nm_acc": "Księgowość",
@@ -49,6 +49,7 @@
   "nm_inv": "Fakturowanie",
   "nm_jobs": "Praca i rekrutacja",
   "nm_kiosk": "Kiosk samoobsługowy",
+  "nm_layout": "Układy miejsc i stołów",
   "nm_letter": "Biuletyn",
   "nm_map": "Mapy i trasy",
   "nm_market": "Targowisko",
@@ -73,8 +74,8 @@
   "nm_recover": "Odzyskiwanie nieudanych płatności",
   "nm_renamed": "{old} ma nową nazwę: {name}. Nic więcej się nie zmienia.",
   "nm_rewards": "Lojalność",
+  "nm_rian": "Mózg AI",
   "nm_safety": "Bezpieczeństwo i zgłoszenia",
-  "nm_saver": "Rabat za kilka planów",
   "nm_say": "Wymowa: {spoken}",
   "nm_school": "Zarządzanie szkołą",
   "nm_sdk": "Zestawy programistyczne",
@@ -90,6 +91,7 @@
   "nm_vcard": "Karty wirtualne",
   "nm_vote": "Głosowanie",
   "nm_welcome_start": "Zacznij tutaj",
-  "nm_welcome_title": "Witamy w {name}"
+  "nm_welcome_title": "Witamy w {name}",
+  "nm_saver": "Rabat za kilka planów"
  }
 }

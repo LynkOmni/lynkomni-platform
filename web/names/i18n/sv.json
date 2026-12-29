@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "16c0979db4c53673cc1b305171cbeea220a4afb4e6614df5aceb3f4409a60f2f",
+ "source_sha256": "a2a3e0ea3c27aeda7dd1bfd16a8d96052cb94a409d7c8cdc10c99f70152f2dbc",
  "texts": {
   "nm_academy": "Kurser och utbildning",
   "nm_acc": "Bokföring",
@@ -49,6 +49,7 @@
   "nm_inv": "Fakturering",
   "nm_jobs": "Jobb och rekrytering",
   "nm_kiosk": "Självbetjäningskiosk",
+  "nm_layout": "Layouter för platser och bord",
   "nm_letter": "Nyhetsbrev",
   "nm_map": "Kartor och vägbeskrivning",
   "nm_market": "Marknadsplats",
@@ -73,8 +74,8 @@
   "nm_recover": "Återvinning av misslyckade betalningar",
   "nm_renamed": "{old} har ett nytt namn: {name}. Inget annat ändras.",
   "nm_rewards": "Lojalitet",
+  "nm_rian": "AI-hjärna",
   "nm_safety": "Säkerhet och anmälan",
-  "nm_saver": "Rabatt för flera abonnemang",
   "nm_say": "Säg det: {spoken}",
   "nm_school": "Skoladministration",
   "nm_sdk": "Programpaket",
@@ -90,6 +91,7 @@
   "nm_vcard": "Virtuella kort",
   "nm_vote": "Omröstning",
   "nm_welcome_start": "Börja här",
-  "nm_welcome_title": "Välkommen till {name}"
+  "nm_welcome_title": "Välkommen till {name}",
+  "nm_saver": "Rabatt för flera abonnemang"
  }
 }

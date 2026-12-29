@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "873ff7481ff8370bbff0fd23486553df4c72060281b403b441b518a4d3d3528b",
+ "source_sha256": "31084aa19f1230a57e975301d6e44a07eb3445d4c0317a9859037cedca117b7e",
  "texts": {
   "nma_academy": "Dersler ve sertifikalarla kurs oluşturun ve alın.",
   "nma_acc": "Defterlerinizi, giderlerinizi ve raporlarınızı düzenli tutun.",
@@ -40,6 +40,7 @@
   "nma_id": "LynkOmni içindeki kimliğiniz, her cihazda aynı.",
   "nma_inv": "Fatura oluşturup gönderin ve ne zaman ödendiğini görün.",
   "nma_jobs": "İş ilanı verin, iş bulun ve eleman alın.",
+  "nma_layout": "Koltukları, masaları, yatakları, tezgâhları ve otoparkı istediğiniz gibi yerleştirin.",
   "nma_letter": "Ürün güncellemeleri, ipuçları ve LynkOmni haberleri e-postayla, yalnızca siz isterseniz.",
   "nma_map": "Yer bulun, yol tarifi alın ve teslimat bölgeleri çizin, internetsiz de çalışır.",
   "nma_market": "Her Storefront'tan bulun ve satın alın: mağazalar, satıcılar ve tedarikçiler tek yerde.",
@@ -54,8 +55,8 @@
   "nma_queue": "Sıra numarası verin ve insanları kalabalık olmadan sırayla çağırın.",
   "nma_recover": "Başarısız ödemeleri takip edin, müşteriler yeniden ödeyebilsin.",
   "nma_rewards": "Sadık müşterileri puan, teklif ve hediye kartlarıyla ödüllendirin.",
+  "nma_rian": "LynkAssist içinde açık soruları yanıtlayan ve rakamları kontrol eden yapay zekâ.",
   "nma_safety": "Bir güvenlik sorunu bildirin ve hızlıca yardım alın.",
-  "nma_saver": "Eklediğiniz her planla daha çok tasarruf edin.",
   "nma_school": "Bir okul yönetin: sınıflar, ücretler, notlar ve veliler.",
   "nma_sdk": "Uygulama geliştirmek için hazır kod setleri.",
   "nma_sentry": "Hırsızlık, kurcalama ve olaylar için uyarı alın.",
@@ -69,6 +70,7 @@
   "nma_vcard": "Harcama kartları, lisanslı bir iş ortağı tarafından verilir.",
   "nma_vote": "Her grup için güvenli oylama ve seçimler yapın.",
   "nmi_what_a": "{name} ({plain}): {about}",
-  "nmi_what_q": "{name} nedir?"
+  "nmi_what_q": "{name} nedir?",
+  "nma_saver": "Eklediğiniz her planla daha çok tasarruf edin."
  }
 }

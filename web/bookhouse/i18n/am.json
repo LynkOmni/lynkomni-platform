@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "a6a2b38e8bdeb0251dad275d89f414adccaf152c3ad6ecc581f9c9de09a22bbd",
+ "source_sha256": "b5fd09bc7a9a1623ff4fa7e45c07cf40905eadaa7be8d42dc0f092ee2c6ad5a8",
  "texts": {
   "bh_alone": "ኢንተርኔት የለም። ይህ ስልክ የሚያውቀው ራሱ ያጣራቸውን ትኬቶች ብቻ ነው።",
   "bh_already": "ይህ ትኬት ቀድሞ ተመዝግቧል።",
@@ -40,6 +40,15 @@
   "bh_room": "ክፍልዎ፦ {name}",
   "bh_scan": "ትኬት ይቃኙ",
   "bh_started": "ተጀምሯል",
+  "bh_tr_alone": "ኢንተርኔት የለም። ይህ ስልክ የዚህን ጉዞ ዝርዝር ይዟል።",
+  "bh_tr_at": "ያለነው በ",
+  "bh_tr_off": "እዚህ የሚወርዱ፦ {n}",
+  "bh_tr_on": "ተሳፍሯል፦ {n}",
+  "bh_tr_open": "የጉዞ ቲኬቶች",
+  "bh_tr_other": "ይህ ቲኬት ለሌላ ጉዞ ነው።",
+  "bh_tr_seat": "መቀመጫ {seat}፣ እስከ {stop}",
+  "bh_tr_stop": "ይህ ቲኬት ለዚህ የመንገዱ ክፍል አይደለም።",
+  "bh_tr_wait": "እዚህ ገና የሚሳፈሩ፦ {n}",
   "bh_wait": "ብዙ የተሳሳቱ ኮዶች። {n} ሰከንድ ይጠብቁ።",
   "bh_wait_how": "ከዚያ ኮዱን አይተው እንደገና ይሞክሩ።"
  }

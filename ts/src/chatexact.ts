@@ -37,7 +37,8 @@ function exDay(cal: string, y: number, m: number, d: number): string | null {
 }
 /** Every date and number of a text, with its unit, in reading order; sure is false when one of them could mean two things. */
 export function exactIn(text: string, lang: string): { values: ExactValue[]; sure: boolean } {
-  let s = exDigits(text.normalize("NFKC")).toLowerCase(); const values: ExactValue[] = []; let sure = true;
+  let s = exDigits(text.replace(/(\p{Nd})[\u00a0\u202f](?=\p{Nd}{3}(?!\p{Nd}))/gu, "$1").normalize("NFKC")).toLowerCase();   // 1 250,50 with the joining space languages like French use is one number
+  const values: ExactValue[] = []; let sure = true;
   const date = (v: string | null): string => { if (v) values.push({ kind: "date", value: v, unit: "" }); else sure = false; return " "; };
   s = s.replace(/\b(\d{4})-(\d{2})-(\d{2})\b/g, (_m, y: string, m: string, d: string) => date(exDay("gregory", Number(y), Number(m), Number(d))));
   for (const mo of exMonths(lang)) {

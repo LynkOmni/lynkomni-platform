@@ -47,7 +47,7 @@
   "ac_cards": "Kort att minnas",
   "ac_cards_due": "Kort att repetera i dag: {n}",
   "ac_cards_rule": "Kort du kan kommer tillbaka senare. De andra kommer tillbaka i morgon.",
-  "ac_cert_code": "Kontrollera kod",
+  "ac_cert_code": "Kontrollkod",
   "ac_cert_expired": "Utgånget",
   "ac_cert_expiring": "Går snart ut",
   "ac_cert_rule": "Alla kan kontrollera ett intyg med dess kod. Det visar aldrig dina resultat.",

@@ -7,7 +7,9 @@ import { deviceTrail, type ScreenTrail } from "../../../ts/src/history.js";
 import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
 import { DeviceMode, wireDevice } from "../../../ts/src/devicemode.js";
 import type { UserState } from "../../../ts/src/pos.js";
+import { alertNoteHtml } from "../../../ts/src/alertcard.js";
 import { noticeHtml, wireNotices } from "../../../ts/src/errorbox.js";
+import { gvAnswerHtml } from "../../../ts/src/gateanswer.js";
 import { Country, EventLog, Words, applyRoot, esc, fitRig, panelChange, panelHtml, plain, stateButtons } from "../../../ts/src/emulator.js";
 import type { Build, PanelState } from "../../../ts/src/emulator.js";
 import { designedState, panelShell, sampleAccount } from "../../../ts/src/deviceshell.js";
@@ -21,7 +23,7 @@ import { StaffGate, StaffLock } from "../../../ts/src/devicekit.js";
 import { LiveGate } from "../../../ts/src/gatelive.js";
 import type { GtAnswer, GtRes } from "../../../ts/src/gatelive.js";
 import { plainDigits, readUnits } from "../../../ts/src/freetools.js";
-import { gvAnswerHtml, gvNotes, gvPassedHtml, gvTyped } from "../../../ts/src/gateview.js";
+import { gvNotes, gvPassedHtml, gvTyped } from "../../../ts/src/gateview.js";
 
 declare const DATA: Build & { brand: { body: string } };
 type View = "lanes" | "lane" | "drawer";
@@ -93,13 +95,13 @@ function lanesView(): string {
   const list = GATE.limited ? [] : P.lanes, left = GATE.limited ? null : P.spacesLeft(SITE), rows = GATE.limited ? [] : [...P.passed].reverse().slice(0, 8);
   const who = (id: string | null): string => (id?.startsWith("gt") ? t("ga_ticket_is", { n: id.slice(2) }) : "");
   return `<h2>${esc(t("ga_lanes"))}</h2>${F.done ? noticeHtml(t, { level: "success", text: F.done }) : ""}
-    <div class="cols">${list.length ? list.map((l) => `<section class="col" aria-labelledby="l_${l.id}"><h3 id="l_${l.id}">${esc(laneName(l.id))}</h3>${l.urgent ? noticeHtml(t, { level: "warning", text: t("ga_urgent_on", { time: clock(l.urgent.t) }) }) : `<p class="sub">${esc(l.dir === "in" && left === 0 ? t("ga_w_full") : l.dir === "in" ? t("ga_spaces", { n: left ?? 0 }) : t("ga_ready"))}</p>`}<button class="primary" data-act="lane:${l.id}">${esc(t("ga_check"))}</button></section>`).join("") : `<p class="sub">${esc(t("ga_none"))}</p>`}</div>
+    <div class="cols">${list.length ? list.map((l) => `<section class="col" aria-labelledby="l_${l.id}"><h3 id="l_${l.id}">${esc(laneName(l.id))}</h3>${l.urgent ? alertNoteHtml(t, { word: "urgent", text: t("ga_urgent_on", { time: clock(l.urgent.t) }) }) : `<p class="sub">${esc(l.dir === "in" && left === 0 ? t("ga_w_full") : l.dir === "in" ? t("ga_spaces", { n: left ?? 0 }) : t("ga_ready"))}</p>`}<button class="primary" data-act="lane:${l.id}">${esc(t("ga_check"))}</button></section>`).join("") : `<p class="sub">${esc(t("ga_none"))}</p>`}</div>
     <div class="acts"><button class="secondary" data-act="view:drawer">${esc(drawer() ? t("ga_end") : t("ga_start"))}</button>${urgentHtml()}</div>
     <section class="card" aria-labelledby="c_l"><h3 id="c_l">${esc(t("ga_today"))}</h3>${rows.length ? rows.map((p) => gvPassedHtml(p, t, clock, money, who(p.who), p.by ? NAME[p.by] ?? "" : "", KEPT.has(p.id) ? chip("queued") : "")).join("") : `<p class="sub">${esc(t("ga_none"))}</p>`}</section><p class="sub">${esc(t("ga_rule"))}</p>`;
 }
 function laneView(): string {
   const l = P.lane(S.lane)!, head = `${backLink()}<h2>${esc(laneName(l.id))}</h2>`;
-  if (l.urgent) return `${head}${noticeHtml(t, { level: "warning", text: t("ga_urgent_on", { time: clock(l.urgent.t) }) })}${GATE.role() === "guard" ? `<p>${esc(t("fd_ask_manager"))}</p>` : `<div class="acts"><button class="primary" data-act="calm">${esc(t("ga_urgent_end"))}</button></div>`}`;
+  if (l.urgent) return `${head}${alertNoteHtml(t, { word: "urgent", text: t("ga_urgent_on", { time: clock(l.urgent.t) }) })}${GATE.role() === "guard" ? `<p>${esc(t("fd_ask_manager"))}</p>` : `<div class="acts"><button class="primary" data-act="calm">${esc(t("ga_urgent_end"))}</button></div>`}`;
   const kinds = `<div class="acts" role="group" aria-label="${esc(t("ga_kind"))}">${CLASSES.map(([id, k]) => `<button class="secondary" data-act="cls:${id}" aria-pressed="${F.cls === id}">${esc(t(k))}</button>`).join("")}</div>`;
   const ask = `<section class="card" aria-labelledby="c_v"><h3 id="c_v">${esc(t("ga_here"))}</h3><div class="two"><label class="field" for="gPlate"><span>${esc(t("ga_plate"))}</span><input id="gPlate" data-field="plate" value="${esc(F.plate)}" placeholder="${PLATES[0]}" autocomplete="off" dir="ltr"></label>${l.dir === "out" ? `<label class="field" for="gTicket"><span>${esc(t("ppl_qu_check_label"))}</span><input id="gTicket" data-field="ticket" value="${esc(F.ticket)}" placeholder="${esc(TICKET.slice(2))}" inputmode="numeric" autocomplete="off"></label>` : ""}</div>${kinds}
     ${AT ? "" : `<div class="acts"><button class="primary" data-act="check">${esc(t("ga_check"))}</button>${l.dir === "out" ? `<button class="secondary" data-act="lost">${esc(t("ga_lost"))}</button>` : ""}</div>`}</section>`;

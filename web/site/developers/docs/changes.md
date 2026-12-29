@@ -1,16 +1,19 @@
 # What changed
 
-## 2026-12-29
+## 2026-12-26
 
 | New |
 |---|
-| developer:plans.read:currency |
-| developer:plans.read:every |
-| developer:plans.read:id |
-| developer:plans.read:normal_minor |
-| developer:plans.read:pay_minor |
-| developer:plans.read:tier |
-| developer:plans.read |
+| bookings:layouts.read:id |
+| bookings:layouts.read:layout |
+| bookings:layouts.read:name |
+| bookings:layouts.read:places |
+| bookings:layouts.read:service |
+| bookings:layouts.read:set_by |
+| bookings:layouts.read:version |
+| bookings:layouts.read |
+| essentials:tracking.events |
+| essentials:tracking.read |
 
 ## 2026-12-25
 
@@ -41,6 +44,9 @@
 | attendance:visitors.read:id |
 | attendance:visitors.read:in_at |
 | attendance:visitors.read:place |
+| chat:notices.write:about |
+| chat:notices.write:kind |
+| chat:notices.write:person |
 | check:checks.read:id |
 | check:checks.read:kind |
 | check:checks.read:reasons |
@@ -238,6 +244,40 @@
 | storefront:reviews.read:listing |
 | storefront:reviews.read:stars |
 | storefront:reviews.read:text |
+| support:articles.read:did_not_help |
+| support:articles.read:helped |
+| support:articles.read:id |
+| support:articles.read:live |
+| support:articles.read:text |
+| support:articles.read:title |
+| support:articles.write:live |
+| support:articles.write:text |
+| support:articles.write:title |
+| support:tickets.read messages:at |
+| support:tickets.read messages:by |
+| support:tickets.read messages:text |
+| support:tickets.read:answered_at |
+| support:tickets.read:asked_at |
+| support:tickets.read:channel |
+| support:tickets.read:customer |
+| support:tickets.read:id |
+| support:tickets.read:in_time |
+| support:tickets.read:kind |
+| support:tickets.read:lang |
+| support:tickets.read:messages |
+| support:tickets.read:passed |
+| support:tickets.read:promised_at |
+| support:tickets.read:solved_at |
+| support:tickets.read:stars |
+| support:tickets.read:state |
+| support:tickets.read:team |
+| support:tickets.read:urgent |
+| support:tickets.read:with_person |
+| support:tickets.write:customer |
+| support:tickets.write:kind |
+| support:tickets.write:lang |
+| support:tickets.write:ref |
+| support:tickets.write:text |
 | survey:answers.read answers:choice |
 | survey:answers.read answers:number |
 | survey:answers.read answers:question |
@@ -265,13 +305,20 @@
 | OutsideOrderMoved |
 | OutsideOrderPlaced |
 | OwnRecordChanged |
+| cards:tracking.events |
+| cards:tracking.read |
+| chat:notices.write |
 | devices:connections.read |
 | devices:connections.write |
 | devices:devices.read |
+| gate:tracking.events |
+| gate:tracking.read |
 | ops:apps.read |
 | ops:records.read |
 | ops:records.write |
 | pos:orders.read |
+| property:tracking.events |
+| property:tracking.read |
 | stock:holds.read |
 | support:articles.read |
 | support:articles.write |

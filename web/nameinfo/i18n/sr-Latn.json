@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr-Latn",
  "native": "Srpski (latinica)",
- "source_sha256": "873ff7481ff8370bbff0fd23486553df4c72060281b403b441b518a4d3d3528b",
+ "source_sha256": "31084aa19f1230a57e975301d6e44a07eb3445d4c0317a9859037cedca117b7e",
  "texts": {
   "nma_academy": "Napravite i pohađajte kurseve sa lekcijama i sertifikatima.",
   "nma_acc": "Držite knjige, troškove i izveštaje u redu.",
@@ -40,6 +40,7 @@
   "nma_id": "Vaš sopstveni identitet u LynkOmni, isti na svakom uređaju.",
   "nma_inv": "Napravite i pošaljite fakture i vidite kada su plaćene.",
   "nma_jobs": "Objavljujte poslove, nađite posao i zapošljavajte ljude.",
+  "nma_layout": "Rasporedite sedišta, stolove, krevete, tezge i parking kako želite.",
   "nma_letter": "Novosti o proizvodima, saveti i vesti iz LynkOmni imejlom, samo kada zatražite.",
   "nma_map": "Pronađite mesta, dobijte uputstva za put i nacrtajte zone dostave, i bez interneta.",
   "nma_market": "Pronađite i kupujte iz svakog izloga: prodavnice, prodavci i dobavljači na jednom mestu.",
@@ -54,8 +55,8 @@
   "nma_queue": "Delite listiće i prozivajte ljude redom, bez gužve.",
   "nma_recover": "Pratite neuspela plaćanja da bi kupci mogli ponovo da plate.",
   "nma_rewards": "Nagradite verne kupce bodovima, ponudama i poklon karticama.",
+  "nma_rian": "AI unutar LynkAssist koji odgovara na otvorena pitanja i proverava cifre.",
   "nma_safety": "Prijavite bezbednosni problem i brzo dobijte pomoć.",
-  "nma_saver": "Uštedite više sa svakim dodatim planom.",
   "nma_school": "Vodite školu: odeljenja, naknade, ocene i roditelje.",
   "nma_sdk": "Gotovi kompleti koda za izradu aplikacija.",
   "nma_sentry": "Primajte upozorenja o krađi, neovlašćenom diranju i incidentima.",
@@ -69,6 +70,7 @@
   "nma_vcard": "Kartice za potrošnju koje izdaje licencirani partner.",
   "nma_vote": "Sprovodite bezbedna glasanja i izbore za bilo koju grupu.",
   "nmi_what_a": "{name} ({plain}): {about}",
-  "nmi_what_q": "Šta je {name}?"
+  "nmi_what_q": "Šta je {name}?",
+  "nma_saver": "Uštedite više sa svakim dodatim planom."
  }
 }

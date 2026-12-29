@@ -46,15 +46,15 @@ const HW = new HwSim(["ticket_printer", "scanner"]), RA = new ReadAloud(() => dr
 // ---- the real engine, with sample people already waiting
 const now = (): number => Math.floor(Date.now() / 60_000), num = (n: number): string => new Intl.NumberFormat(C.locale()).format(n);
 const midnight = (at: number): number => { const d = new Date(at * 60_000); d.setHours(0, 0, 0, 0); return Math.floor(d.getTime() / 60_000); };
-let M: LiveMed, KI: LiveCheckIn, KNOWN: { p: string; name: string; born: string }[] = [], sent = 0, TRACK: Record<string, string> = {};
+let M: LiveMed, KI: LiveCheckIn, sent = 0, TRACK: Record<string, string> = {};
 function seed(): void {
-  let at = Math.max(midnight(now()), now() - 30); TRACK = {}; KNOWN = [];
+  let at = Math.max(midnight(now()), now() - 30); TRACK = {};
   M = new LiveMed("ci", [{ id: "kiosk", role: "kiosk" }, { id: "rosa", role: "reception" }], () => (at || now())); KI = new LiveCheckIn(M, "kiosk", { section: "CLN", after: "A2K9P2", minutes: 12, rooms: () => 2, midnight });
-  const add = (name: string, born: string): string => { const r = M.register("rosa", { ref: `vault-${name}` }); if (!r.ok) return ""; KNOWN.push({ p: r.p, name, born }); return r.p; };
-  const alma = add("Alma", "1996-03-14"); add("Jean", "1961"); KI.giveCode("rosa", alma, Math.min(now() + 20, midnight(now()) + 1439), "K7P2M9"); for (let i = 0; i < 3; i++) { KI.withoutName({ lang: "en" }); at = Math.min(at + 5, now()); }
+  const alma = ((r) => (r.ok ? r.p : ""))(M.register("rosa", { ref: "vault-Alma" })); KI.giveCode("rosa", alma, Math.min(now() + 20, midnight(now()) + 1439), "K7P2M9"); for (let i = 0; i < 3; i++) { KI.withoutName({ lang: "en" }); at = Math.min(at + 5, now()); }
   at = 0; sent = M.log.size;
 }
-const match = (name: string, born: string): string[] => KNOWN.filter((k) => k.name.toLowerCase() === name.trim().toLowerCase() && k.born === born).map((k) => k.p);
+/** This screen has nobody's record. It hands the name to the cloud (ts/src/medcloud.ts LiveMedNames), which asks the desk, never this screen. */
+const match = (): string[] => [];
 /** What leaves the device: a kind, a time and a tracking number, never who with what (ts/src/medreach.ts medEvent). */
 function tell(): void {
   const all = [...M.log.all()].sort((a, b) => Number(a.id.split(":")[1]) - Number(b.id.split(":")[1]));

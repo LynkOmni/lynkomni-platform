@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "16c0979db4c53673cc1b305171cbeea220a4afb4e6614df5aceb3f4409a60f2f",
+ "source_sha256": "a2a3e0ea3c27aeda7dd1bfd16a8d96052cb94a409d7c8cdc10c99f70152f2dbc",
  "texts": {
   "nm_academy": "Cursussen & training",
   "nm_acc": "Boekhouding",
@@ -49,6 +49,7 @@
   "nm_inv": "Facturatie",
   "nm_jobs": "Vacatures & werving",
   "nm_kiosk": "Selfservicekiosk",
+  "nm_layout": "Plattegronden met stoelen en tafels",
   "nm_letter": "Nieuwsbrief",
   "nm_map": "Kaarten en routes",
   "nm_market": "Marktplaats",
@@ -73,8 +74,8 @@
   "nm_recover": "Mislukte betalingen terughalen",
   "nm_renamed": "{old} heeft een nieuwe naam: {name}. Verder verandert er niets.",
   "nm_rewards": "Loyaliteit",
+  "nm_rian": "AI-brein",
   "nm_safety": "Veiligheid en melden",
-  "nm_saver": "Korting voor meer abonnementen",
   "nm_say": "Uitspraak: {spoken}",
   "nm_school": "Schoolbeheer",
   "nm_sdk": "Softwarekits",
@@ -90,6 +91,7 @@
   "nm_vcard": "Virtuele kaarten",
   "nm_vote": "Stemmen",
   "nm_welcome_start": "Begin hier",
-  "nm_welcome_title": "Welkom bij {name}"
+  "nm_welcome_title": "Welkom bij {name}",
+  "nm_saver": "Korting voor meer abonnementen"
  }
 }

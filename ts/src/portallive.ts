@@ -22,7 +22,7 @@ export type PtRight = (typeof PORTAL.roles)[PtRole][number];
 export type PtReason = (typeof PORTAL.dispute_reasons)[number];
 export interface PtRes { ok: boolean; why?: string; id?: string }
 export interface PtPerson { id: string; account: string; customers: string[]; role: PtRole; state: "invited" | "active" | "removed"; invitedBy: string; invited: string; joined: string | null }
-export interface PtRequest { id: string; kind: "dispute" | "plan"; customer: string; inv: string; person: string; reason: string; note: string; count: number; day: string; state: "open" | "settled" | "turned_down" | "approved"; by: string | null; answer: string }
+export interface PtRequest { id: string; kind: "dispute" | "plan"; customer: string; inv: string; person: string; reason: string; note: string; count: number; day: string; state: "open" | "settled" | "turned_down" | "approved"; by: string | null; /** The one line it is about; none means the whole invoice. */ line?: string; answer: string }
 export interface PtLog { day: string; person: string; customer: string; what: string; ref: string; ok: boolean }
 /** A request to join a company, from a person with a work email on one of the company's domains (only the domain is kept). */
 export interface PtJoin { id: string; account: string; customer: string; domain: string; day: string; state: "asked" | "joined" | "turned_down" | "ended"; by: string | null }
@@ -45,7 +45,7 @@ export interface PtCardLine { line: number; text: string; qty: number; unit_pric
 /** One company's page as a portal person sees it: frozen copies read from LynkInv (and its order engine), never the records. */
 export interface PtView {
   customer: string; name: string; currency: string; open: number; overdue: number; credit: number; ageing: Record<string, number>;
-  invoices: readonly { no: string; kind: "invoice" | "credit_note"; issued: string; due: string; total: number; open: number; state: string; disputed: boolean; promise: string | null; of: string | null }[];
+  invoices: readonly { no: string; kind: "invoice" | "credit_note"; issued: string; due: string; total: number; open: number; state: string; disputed: boolean; promise: string | null; of: string | null; lines: readonly { text: string; total: number }[] }[];
   payments: readonly { id: string; day: string; amount: number; way: string; state: string; covers: readonly string[] }[];
   quotes: readonly { no: string; version: number; day: string; validUntil: string; state: string; lines: number; net: number }[];
   orders: readonly { no: string; day: string; state: string; quote: string | null }[];
@@ -55,6 +55,11 @@ export interface PtView {
   notices: readonly Readonly<PtNotice>[]; signIn: boolean; surcharge_bp: number;
 }
 
+/** An invoice's lines as its buyer sees them: each line's share of the total with tax, together exactly the invoice's own total. */
+function ptLines(i: IvInvoice): { text: string; total: number }[] {
+  const w = i.lines.map((l) => BigInt(l.qty) * BigInt(l.unit) * BigInt(10_000 + l.tax_bp)), all = w.reduce((s, x) => s + x, 0n); let left = i.total;
+  return i.lines.map((l, k) => { const n = k === i.lines.length - 1 || all === 0n ? left : Number((BigInt(i.total) * w[k]! * 2n + all) / (all * 2n)); left -= n; return Object.freeze({ text: l.text, total: n }); });
+}
 export class LivePortal {
   people: PtPerson[] = []; requests: PtRequest[] = []; log: PtLog[] = [];
   joins: PtJoin[] = []; autopays: PtAutopay[] = []; notices: PtNotice[] = []; links: PtLink[] = []; remittances: PtRemittance[] = [];
@@ -127,7 +132,7 @@ export class LivePortal {
     const c = this.inv.customer(customer)!, I = this.inv, day = this.today();
     const mine = I.invoices.filter((i) => i.customer === customer && i.no);
     const openOf = (i: IvInvoice): number => (i.kind === "invoice" && IV_OPEN.includes(i.state) ? I.open(i) : 0);
-    const invoices = mine.map((i) => Object.freeze({ no: i.no!, kind: i.kind, issued: i.issued ?? "", due: i.due ?? "", total: i.total, open: openOf(i), state: i.state, disputed: i.disputed, promise: i.promise, of: i.of }));
+    const invoices = mine.map((i) => Object.freeze({ no: i.no!, kind: i.kind, issued: i.issued ?? "", due: i.due ?? "", total: i.total, open: openOf(i), state: i.state, disputed: i.disputed, promise: i.promise, of: i.of, lines: Object.freeze(ptLines(i)) }));
     const payments = I.receipts.filter((r) => r.customer === customer).map((r) => Object.freeze({ id: r.id, day: r.date, amount: r.amount, way: r.way, state: r.state, covers: Object.freeze(r.state === "confirmed" ? r.alloc.map((a) => a.inv) : [...r.named]) }));
     const name = c.party ?? c.name, S = this.sales;
     const quotes = S ? S.quotes.filter((q) => q.customer === name && (PORTAL.quote_states_shown as readonly string[]).includes(q.state)).map((q: Quote) => Object.freeze({ no: q.no, version: q.version, day: q.day, validUntil: q.validUntil, state: q.state as string, lines: q.lines.length, net: S.quoteNet(q) })) : [];
@@ -188,16 +193,17 @@ export class LivePortal {
   /** What is already sent to the provider for an invoice and not yet answered (so nobody pays it twice meanwhile). */
   waiting(no: string): number { return this.inv.receipts.filter((r) => r.state === "sent" && r.named.includes(no)).reduce((s, r) => s + (r.named.length === 1 ? r.amount : this.inv.open(this.inv.inv(no)!)), 0); }
   /** Disputes an invoice with a reason: reminders stop (LynkInv, and LynkAcc when linked); only the business settles it. */
-  dispute(person: string, no: string, reason: PtReason, note: string): PtRes {
+  dispute(person: string, no: string, reason: PtReason, note: string, line: number | null = null): PtRes {
     const i = this.inv.inv(no);
     if (!i || !i.no) { this.note(person, "", "dispute", no, false); return { ok: false, why: "pt_why_not_yours" }; }
     const may = this.may(person, i.customer, "dispute", "dispute", no); if (!may.ok) return may;
     if (!(PORTAL.dispute_reasons as readonly string[]).includes(reason)) return { ok: false, why: "pt_why_reason" };
     if (reason === "other" && !note.trim()) return { ok: false, why: "pt_why_note" };
+    if (line !== null && !i.lines[line]) return { ok: false, why: "pt_why_not_yours" };
     if (this.requests.some((r) => r.inv === no && r.kind === "dispute" && r.state === "open")) return { ok: false, why: "pt_why_twice" };
     const d = this.inv.dispute(no, true, reason, `portal:${person}`); if (!d.ok) return { ok: false, why: d.why ?? "pt_why_state" };
     const id = this.id("PR");
-    this.requests.push({ id, kind: "dispute", customer: i.customer, inv: no, person, reason, note: note.trim(), count: 0, day: this.today(), state: "open", by: null, answer: "" });
+    this.requests.push({ id, kind: "dispute", customer: i.customer, inv: no, person, reason, note: note.trim(), count: 0, day: this.today(), state: "open", by: null, answer: "", ...(line !== null ? { line: i.lines[line]!.text } : {}) });
     return { ok: true, id };
   }
   /** The business settles a dispute: a credit note for the amount it accepts, or turned down with a reason. Never the buyer. */

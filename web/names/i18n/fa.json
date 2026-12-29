@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fa",
  "native": "فارسی",
- "source_sha256": "16c0979db4c53673cc1b305171cbeea220a4afb4e6614df5aceb3f4409a60f2f",
+ "source_sha256": "a2a3e0ea3c27aeda7dd1bfd16a8d96052cb94a409d7c8cdc10c99f70152f2dbc",
  "texts": {
   "nm_academy": "دوره‌ها و آموزش",
   "nm_acc": "حسابداری",
@@ -49,6 +49,7 @@
   "nm_inv": "صدور صورتحساب",
   "nm_jobs": "مشاغل و استخدام",
   "nm_kiosk": "کیوسک سلف‌سرویس",
+  "nm_layout": "چیدمان صندلی و میز",
   "nm_letter": "خبرنامه",
   "nm_map": "نقشه و مسیریابی",
   "nm_market": "بازارچه",
@@ -73,8 +74,8 @@
   "nm_recover": "بازیابی پرداخت ناموفق",
   "nm_renamed": "{old} نام تازه‌ای دارد: {name}. چیز دیگری تغییر نمی‌کند.",
   "nm_rewards": "وفاداری",
+  "nm_rian": "مغز AI",
   "nm_safety": "ایمنی و گزارش",
-  "nm_saver": "تخفیف برای چند طرح",
   "nm_say": "این‌طور گفته می‌شود: {spoken}",
   "nm_school": "مدیریت مدرسه",
   "nm_sdk": "کیت‌های نرم‌افزار",
@@ -90,6 +91,7 @@
   "nm_vcard": "کارت مجازی",
   "nm_vote": "رأی‌گیری",
   "nm_welcome_start": "از اینجا شروع کنید",
-  "nm_welcome_title": "به {name} خوش آمدید"
+  "nm_welcome_title": "به {name} خوش آمدید",
+  "nm_saver": "تخفیف برای چند طرح"
  }
 }

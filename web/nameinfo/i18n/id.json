@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "873ff7481ff8370bbff0fd23486553df4c72060281b403b441b518a4d3d3528b",
+ "source_sha256": "31084aa19f1230a57e975301d6e44a07eb3445d4c0317a9859037cedca117b7e",
  "texts": {
   "nma_academy": "Buat dan ikuti kursus, dengan pelajaran dan sertifikat.",
   "nma_acc": "Jaga pembukuan, pengeluaran dan laporan Anda tetap rapi.",
@@ -40,6 +40,7 @@
   "nma_id": "Identitas Anda di LynkOmni, sama di setiap perangkat.",
   "nma_inv": "Buat dan kirim faktur serta lihat kapan dibayar.",
   "nma_jobs": "Pasang lowongan, cari kerja dan rekrut orang.",
+  "nma_layout": "Tata kursi, meja, tempat tidur, lapak, dan parkir sesuai keinginan Anda.",
   "nma_letter": "Kabar produk, tips, dan berita LynkOmni lewat email, hanya jika Anda minta.",
   "nma_map": "Temukan tempat, dapatkan petunjuk arah, dan gambar area pengantaran, juga tanpa internet.",
   "nma_market": "Temukan dan beli dari setiap Storefront: toko, penjual, dan pemasok di satu tempat.",
@@ -54,8 +55,8 @@
   "nma_queue": "Bagikan nomor antrean dan panggil orang bergiliran, tanpa kerumunan.",
   "nma_recover": "Tindak lanjuti pembayaran gagal agar pelanggan bisa membayar lagi.",
   "nma_rewards": "Beri hadiah pelanggan setia dengan poin, penawaran dan kartu hadiah.",
+  "nma_rian": "AI di dalam LynkAssist yang menjawab pertanyaan terbuka dan memeriksa angka.",
   "nma_safety": "Laporkan masalah keselamatan dan dapatkan bantuan dengan cepat.",
-  "nma_saver": "Makin hemat dengan setiap paket yang Anda tambahkan.",
   "nma_school": "Kelola sekolah: kelas, biaya, nilai dan orang tua.",
   "nma_sdk": "Paket kode siap pakai untuk membuat aplikasi.",
   "nma_sentry": "Dapatkan peringatan pencurian, gangguan dan insiden.",
@@ -69,6 +70,7 @@
   "nma_vcard": "Kartu untuk belanja, diterbitkan oleh mitra berizin.",
   "nma_vote": "Selenggarakan pemungutan suara dan pemilihan yang aman untuk kelompok mana pun.",
   "nmi_what_a": "{name} ({plain}): {about}",
-  "nmi_what_q": "Apa itu {name}?"
+  "nmi_what_q": "Apa itu {name}?",
+  "nma_saver": "Makin hemat dengan setiap paket yang Anda tambahkan."
  }
 }

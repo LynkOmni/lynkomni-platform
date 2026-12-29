@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ta",
  "native": "தமிழ்",
- "source_sha256": "29876337dc7b676df8fbeaba20fb183e2f0f3aaff701f5bb8143015c91df21f5",
+ "source_sha256": "b6f1629945526b5853b8a90ed69fdbd80933c3972b097fba2933eb9296f2fd2c",
  "texts": {
   "ch_answered": "பதிலளிக்கப்பட்டது",
   "ch_assist_first": "முதலில் LynkAssist பதிலளிக்கும். ஒரு நபர் ஒரே தொடுதலில் கிடைப்பார்.",
@@ -59,6 +59,7 @@
   "ch_id_supervisor": "{name} · LynkSupport · மேற்பார்வையாளர்",
   "ch_id_support": "{name} · LynkSupport",
   "ch_id_verified": "சரிபார்க்கப்பட்டது",
+  "ch_line_business_joined": "{name} உரையாடலில் சேர்ந்தார்",
   "ch_line_joined": "LynkSupport குழுவிலிருந்து {name} உரையாடலில் இணைந்தார்",
   "ch_line_left": "{name} உரையாடலை விட்டு வெளியேறினார். LynkAssist திரும்பியுள்ளது.",
   "ch_line_passed": "{from} உங்களை {team} குழுவின் {to} இடம் மாற்றினார். {to} இடம் முழு உரையாடலும் உள்ளது, எனவே நீங்கள் எதையும் மீண்டும் சொல்ல வேண்டியதில்லை.",

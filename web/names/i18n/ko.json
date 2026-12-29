@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "16c0979db4c53673cc1b305171cbeea220a4afb4e6614df5aceb3f4409a60f2f",
+ "source_sha256": "a2a3e0ea3c27aeda7dd1bfd16a8d96052cb94a409d7c8cdc10c99f70152f2dbc",
  "texts": {
   "nm_academy": "강좌 및 교육",
   "nm_acc": "회계",
@@ -49,6 +49,7 @@
   "nm_inv": "청구",
   "nm_jobs": "채용 및 구인",
   "nm_kiosk": "셀프서비스 키오스크",
+  "nm_layout": "좌석과 테이블 배치도",
   "nm_letter": "뉴스레터",
   "nm_map": "지도와 길 안내",
   "nm_market": "마켓플레이스",
@@ -73,8 +74,8 @@
   "nm_recover": "실패한 결제 회수",
   "nm_renamed": "{old}의 새 이름은 {name}입니다. 다른 것은 바뀌지 않습니다.",
   "nm_rewards": "적립",
+  "nm_rian": "AI 두뇌",
   "nm_safety": "안전 및 신고",
-  "nm_saver": "여러 요금제 할인",
   "nm_say": "읽는 법: {spoken}",
   "nm_school": "학교 관리",
   "nm_sdk": "소프트웨어 키트",
@@ -90,6 +91,7 @@
   "nm_vcard": "가상 카드",
   "nm_vote": "투표",
   "nm_welcome_start": "여기서 시작",
-  "nm_welcome_title": "{name}에 오신 것을 환영합니다"
+  "nm_welcome_title": "{name}에 오신 것을 환영합니다",
+  "nm_saver": "여러 요금제 할인"
  }
 }

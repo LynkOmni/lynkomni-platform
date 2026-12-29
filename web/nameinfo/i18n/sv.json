@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "873ff7481ff8370bbff0fd23486553df4c72060281b403b441b518a4d3d3528b",
+ "source_sha256": "31084aa19f1230a57e975301d6e44a07eb3445d4c0317a9859037cedca117b7e",
  "texts": {
   "nma_academy": "Skapa och gå kurser med lektioner och intyg.",
   "nma_acc": "Håll ordning på bokföring, utgifter och rapporter.",
@@ -40,6 +40,7 @@
   "nma_id": "Din egen identitet i LynkOmni, densamma på varje enhet.",
   "nma_inv": "Skapa och skicka fakturor och se när de betalas.",
   "nma_jobs": "Lägg ut jobb, hitta arbete och anställ personer.",
+  "nma_layout": "Placera platser, bord, sängar, stånd och parkering som du vill.",
   "nma_letter": "Produktnyheter, tips och nyheter från LynkOmni via e-post, bara när du ber om det.",
   "nma_map": "Hitta platser, få vägbeskrivningar och rita leveransområden, även utan internet.",
   "nma_market": "Hitta och köp från varje skyltfönster: butiker, säljare och leverantörer på ett ställe.",
@@ -54,8 +55,8 @@
   "nma_queue": "Dela ut kölappar och kalla in personer i tur och ordning, utan trängsel.",
   "nma_recover": "Följ upp misslyckade betalningar så att kunder kan betala igen.",
   "nma_rewards": "Belöna trogna kunder med poäng, erbjudanden och presentkort.",
+  "nma_rian": "AI:n i LynkAssist som svarar på öppna frågor och kontrollerar siffror.",
   "nma_safety": "Anmäl ett säkerhetsproblem och få hjälp snabbt.",
-  "nma_saver": "Spara mer för varje abonnemang du lägger till.",
   "nma_school": "Driv en skola: klasser, avgifter, betyg och föräldrar.",
   "nma_sdk": "Färdiga kodpaket för att bygga appar.",
   "nma_sentry": "Få larm om stöld, manipulering och incidenter.",
@@ -69,6 +70,7 @@
   "nma_vcard": "Kort för utgifter, utfärdade av en licensierad partner.",
   "nma_vote": "Genomför säkra omröstningar och val för vilken grupp som helst.",
   "nmi_what_a": "{name} ({plain}): {about}",
-  "nmi_what_q": "Vad är {name}?"
+  "nmi_what_q": "Vad är {name}?",
+  "nma_saver": "Spara mer för varje abonnemang du lägger till."
  }
 }

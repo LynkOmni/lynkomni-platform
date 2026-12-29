@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "16c0979db4c53673cc1b305171cbeea220a4afb4e6614df5aceb3f4409a60f2f",
+ "source_sha256": "a2a3e0ea3c27aeda7dd1bfd16a8d96052cb94a409d7c8cdc10c99f70152f2dbc",
  "texts": {
   "nm_academy": "Courses & training",
   "nm_acc": "Accounting",
@@ -49,6 +49,7 @@
   "nm_inv": "Invoicing",
   "nm_jobs": "Jobs & hiring",
   "nm_kiosk": "Self-service kiosk",
+  "nm_layout": "Seat & table layouts",
   "nm_letter": "Newsletter",
   "nm_map": "Maps & directions",
   "nm_market": "Marketplace",
@@ -73,8 +74,8 @@
   "nm_recover": "Failed-payment recovery",
   "nm_renamed": "{old} has a new name: {name}. Nothing else changes.",
   "nm_rewards": "Loyalty",
+  "nm_rian": "AI brain",
   "nm_safety": "Safety & reporting",
-  "nm_saver": "Discount for several plans",
   "nm_say": "Say it: {spoken}",
   "nm_school": "School management",
   "nm_sdk": "Software kits",
@@ -90,6 +91,7 @@
   "nm_vcard": "Virtual cards",
   "nm_vote": "Voting",
   "nm_welcome_start": "Start here",
-  "nm_welcome_title": "Welcome to {name}"
+  "nm_welcome_title": "Welcome to {name}",
+  "nm_saver": "Discount for several plans"
  }
 }

@@ -13,8 +13,13 @@ SERVICES = ["pos", "accountant", "invoicing", "crm", "inventory", "dashboard", "
             "chat_channels", "chat_calls", "pay_in_parts", "listing_sync", "outside_warehouses", "shop_plugins", "transport_bills", "government_fees",
             "betting", "phone_owner_match", "age_id_check", "outside_sign_in",
             "travel_flights", "travel_stays", "travel_cars", "travel_activities", "travel_rail", "travel_esim", "travel_cover",
-            "travel_partner_pay", "supplier_screening", "payroll_engine", "bank_feeds", "weather_data", "drone_zones", "vehicle_register", "document_reading", "tax_filing", "mail_calendar", "official_warnings",
-            "campaign_email", "campaign_text", "check_identity", "check_registry", "check_bank_account", "data_copy", "cloud_events", "app_charges"]
+            "travel_partner_pay", "supplier_screening", "payroll_engine", "bank_feeds", "weather_data", "drone_zones", "vehicle_register", "document_reading", "tax_filing", "mail_calendar", "official_warnings", "traffic_data",
+            "campaign_email", "campaign_text", "ads_outside", "check_identity", "check_registry", "check_bank_account", "data_copy", "cloud_events", "app_charges", "toll_network", "emission_register"]
+# LYNKADS (owner, 2026-12-25): "ads_outside" (adverts on Facebook, Google, TikTok and the other outside platforms, in the business's own
+# account there) is off until a platform is signed (services/ad_platforms.py); adverts inside LynkOmni keep their own flag "ads".
+# GATE UPDATE (blueprint 90, section 9): "toll_network" (one tag on other operators' toll roads) and "emission_register" (a vehicle's
+# official emission class) are LynkGate's partner parts, off until signed in the country (services/gate_partners.py); every gate and car
+# park works without them, and a zone keeps its own list of classes meanwhile.
 # CAMPAIGNS (enterprise step 11, 2026-12-23): "campaign_email" and "campaign_text" (the partners that send a business's own marketing
 # messages; the business pays) are off until one is signed in the country (services/campaign_partners.py); in-app messages work everywhere.
 # LYNKID (section 7, 2026-12-24): "data_copy" (a copy of the person's own data sent to their own cloud storage; nobody pays, the storages' own
@@ -34,6 +39,8 @@ SERVICES = ["pos", "accountant", "invoicing", "crm", "inventory", "dashboard", "
 # LOCATION UPDATE (section 7B, lane M4): "official_warnings" (flood, storm, fire and other warnings from the national services that
 # publish them in the open Common Alerting Protocol, read by core/hazards.py) is a partner part of "movement" too, off until its
 # connection is agreed; without it LynkSentry says that nothing has come in, never that there is no danger.
+# MAP (section 7B): "traffic_data" (live speeds by road for LynkMap from a traffic partner) is off until one is signed in the country; the
+# map shows the speeds learned from LynkOmni's own vehicles meanwhile, and says so where nobody passed.
 # CHECK UPDATE (blueprint 117, section 7B, lane M4): "vehicle_register" (is a vehicle in the business's name and not reported stolen) is
 # off until an official register or its licensed partner is signed in the country (services/vehicle_checks.py).
 # LOCATION UPDATE (section 7B, lane M4): "weather_data" (wind and wave forecasts for voyages and flights) and "drone_zones" (official

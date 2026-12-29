@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "a6a2b38e8bdeb0251dad275d89f414adccaf152c3ad6ecc581f9c9de09a22bbd",
+ "source_sha256": "b5fd09bc7a9a1623ff4fa7e45c07cf40905eadaa7be8d42dc0f092ee2c6ad5a8",
  "texts": {
   "bh_alone": "Walang internet. Ang mga tiket lang na ito mismo ang tumingin ang alam ng teleponong ito.",
   "bh_already": "Naka-check in na ang tiket na ito.",
@@ -40,6 +40,15 @@
   "bh_room": "Ang kuwarto mo: {name}",
   "bh_scan": "I-scan ang tiket",
   "bh_started": "Nagsimula na",
+  "bh_tr_alone": "Walang internet. Nasa teleponong ito ang listahan ng biyahe.",
+  "bh_tr_at": "Nasa",
+  "bh_tr_off": "Bumababa rito: {n}",
+  "bh_tr_on": "Nakasakay: {n}",
+  "bh_tr_open": "Mga tiket sa biyahe",
+  "bh_tr_other": "Para sa ibang biyahe ang tiket na ito.",
+  "bh_tr_seat": "Upuan {seat}, hanggang {stop}",
+  "bh_tr_stop": "Hindi para sa bahaging ito ng biyahe ang tiket na ito.",
+  "bh_tr_wait": "Sasakay pa rito: {n}",
   "bh_wait": "Masyadong maraming maling code. Maghintay ng {n} segundo.",
   "bh_wait_how": "Pagkatapos, suriin ang code at subukan ulit."
  }

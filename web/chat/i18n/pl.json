@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "29876337dc7b676df8fbeaba20fb183e2f0f3aaff701f5bb8143015c91df21f5",
+ "source_sha256": "b6f1629945526b5853b8a90ed69fdbd80933c3972b097fba2933eb9296f2fd2c",
  "texts": {
   "ch_answered": "Odpowiedziano",
   "ch_assist_first": "LynkAssist odpowiada pierwszy. Człowiek jest o jedno dotknięcie.",
@@ -59,6 +59,7 @@
   "ch_id_supervisor": "{name} · LynkSupport · Kierownik zmiany",
   "ch_id_support": "{name} · LynkSupport",
   "ch_id_verified": "Zweryfikowano",
+  "ch_line_business_joined": "{name} dołącza do czatu",
   "ch_line_joined": "{name} z LynkSupport dołącza do czatu",
   "ch_line_left": "{name} opuszcza czat. LynkAssist wraca.",
   "ch_line_passed": "{from} przekazuje cię do {to} w zespole {team}. {to} ma całą rozmowę, więc nie musisz niczego powtarzać.",

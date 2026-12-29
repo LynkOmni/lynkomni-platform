@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "th",
  "native": "ไทย",
- "source_sha256": "16c0979db4c53673cc1b305171cbeea220a4afb4e6614df5aceb3f4409a60f2f",
+ "source_sha256": "a2a3e0ea3c27aeda7dd1bfd16a8d96052cb94a409d7c8cdc10c99f70152f2dbc",
  "texts": {
   "nm_academy": "หลักสูตรและการฝึกอบรม",
   "nm_acc": "บัญชี",
@@ -49,6 +49,7 @@
   "nm_inv": "ใบแจ้งหนี้",
   "nm_jobs": "งานและการจ้างงาน",
   "nm_kiosk": "คีออสก์บริการตนเอง",
+  "nm_layout": "ผังที่นั่งและโต๊ะ",
   "nm_letter": "จดหมายข่าว",
   "nm_map": "แผนที่และเส้นทาง",
   "nm_market": "ตลาดออนไลน์",
@@ -73,8 +74,8 @@
   "nm_recover": "กู้คืนการชำระที่ล้มเหลว",
   "nm_renamed": "{old} มีชื่อใหม่ว่า {name} ส่วนอื่นไม่เปลี่ยน",
   "nm_rewards": "สะสมแต้ม",
+  "nm_rian": "สมอง AI",
   "nm_safety": "ความปลอดภัยและการแจ้ง",
-  "nm_saver": "ส่วนลดเมื่อใช้หลายแผน",
   "nm_say": "อ่านว่า: {spoken}",
   "nm_school": "การจัดการโรงเรียน",
   "nm_sdk": "ชุดซอฟต์แวร์",
@@ -90,6 +91,7 @@
   "nm_vcard": "บัตรเสมือน",
   "nm_vote": "การลงคะแนน",
   "nm_welcome_start": "เริ่มที่นี่",
-  "nm_welcome_title": "ยินดีต้อนรับสู่ {name}"
+  "nm_welcome_title": "ยินดีต้อนรับสู่ {name}",
+  "nm_saver": "ส่วนลดเมื่อใช้หลายแผน"
  }
 }

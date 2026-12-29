@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "873ff7481ff8370bbff0fd23486553df4c72060281b403b441b518a4d3d3528b",
+ "source_sha256": "31084aa19f1230a57e975301d6e44a07eb3445d4c0317a9859037cedca117b7e",
  "texts": {
   "nma_academy": "Dala futhi uthathe izifundo, ezinezifundo ezincane nezitifiketi.",
   "nma_acc": "Gcina amabhuku akho, izindleko nemibiko kuhlelekile.",
@@ -40,6 +40,7 @@
   "nma_id": "Ubuwena bakho ku-LynkOmni, obufanayo kuyo yonke idivayisi.",
   "nma_inv": "Dala uthumele ama-invoyisi ubone ukuthi akhokhelwa nini.",
   "nma_jobs": "Faka imisebenzi, thola umsebenzi futhi uqashe abantu.",
+  "nma_layout": "Hlela izihlalo, amatafula, imibhede, izitebhu nokupaka ngendlela oyifunayo.",
   "nma_letter": "Izibuyekezo zemikhiqizo, amathiphu nezindaba ze-LynkOmni nge-imeyili, kuphela uma ucela.",
   "nma_map": "Thola izindawo, uthole indlela futhi udwebe izindawo zokulethwa, nangaphandle kwe-inthanethi.",
   "nma_market": "Thola futhi uthenge kuzo zonke ii-Storefront: izitolo, abathengisi nabahlinzeki endaweni eyodwa.",
@@ -54,8 +55,8 @@
   "nma_queue": "Nikeza izinombolo zokulinda futhi ubize abantu ngokulandelana, ngaphandle kwesixuku.",
   "nma_recover": "Landelela izinkokhelo ezehlulekile ukuze amakhasimende aphinde akhokhe.",
   "nma_rewards": "Klomelisa amakhasimende athembekile ngamaphuzu, iminikelo namakhadi esipho.",
+  "nma_rian": "I-AI engaphakathi kwe-LynkAssist ephendula imibuzo evulekile futhi ihlole izinombolo.",
   "nma_safety": "Bika inkinga yokuphepha futhi uthole usizo ngokushesha.",
-  "nma_saver": "Onga okwengeziwe ngohlelo ngalunye olwengezayo.",
   "nma_school": "Phatha isikole: amakilasi, izimali zesikole, amamaki nabazali.",
   "nma_sdk": "Amaphakethe ekhodi alungele ukwakha izinhlelo zokusebenza.",
   "nma_sentry": "Thola izexwayiso mayelana nokwebiwa, ukuphazamiseka nezehlakalo.",
@@ -69,6 +70,7 @@
   "nma_vcard": "Amakhadi okusebenzisa imali, akhishwa ngumlingani onelayisensi.",
   "nma_vote": "Yenza ukuvota nokhetho oluphephile kunoma yiliphi iqembu.",
   "nmi_what_a": "{name} ({plain}): {about}",
-  "nmi_what_q": "Yini i-{name}?"
+  "nmi_what_q": "Yini i-{name}?",
+  "nma_saver": "Onga okwengeziwe ngohlelo ngalunye olwengezayo."
  }
 }

@@ -63,7 +63,7 @@ class Names(unittest.TestCase):
             self.assertEqual(len(set(out)), 4, out)
 
     def test_every_shared_people_screen_uses_the_one_rule(self):
-        for f, n in (("ts/src/attenddesk.ts", "screenName(m, d.names)"), ("ts/src/attenddesk.ts", "screenNames(l, d.names)"), ("ts/src/visitlive.ts", "screenName(people.find"), ("web/emulators/lynk-kiosk/app.ts", "screenName(PH.att.people[1]")):
+        for f, n in (("ts/src/attenddesk.ts", "screenName(m, d.names)"), ("ts/src/attenddesk.ts", "screenNames(l, d.names)"), ("ts/src/visitorlive.ts", "screenName(people.find"), ("web/emulators/lynk-kiosk/app.ts", "screenName(PH.att.people[1]")):
             self.assertIn(n, read(f), f)
 
 

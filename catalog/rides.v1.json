@@ -1,0 +1,24 @@
+{
+ "version": 1,
+ "agreed": "2026-12-25",
+ "blueprint": "64.12.12",
+ "rule": "Local rides in LynkBooking: taxis, motorbike taxis, shared rides, wheelchair taxis, minibuses on a line, school and hospital rides, and airport transfers. The price is shown before the yes and only a shown rule or a new yes can change it. A waiting time is the true one. A driver sees the area and the price before accepting, the address only after. A position is used for the ride and never kept, and a pattern is only a reason for a person to look.",
+ "roles": {"set_up": ["owner", "manager"], "desk": ["owner", "manager", "desk"], "see": ["owner", "manager", "desk", "staff"]},
+ "kinds": {
+  "taxi": {"helmet": false, "seats_most": 7},
+  "moto": {"helmet": true, "seats_most": 1},
+  "wheelchair": {"helmet": false, "seats_most": 7},
+  "minibus": {"helmet": false, "seats_most": 30}
+ },
+ "states": ["asked", "accepted", "on_way", "done", "cancelled"],
+ "late_s": 300,
+ "gps": {"fastest_mps": 45, "missing_s": 60},
+ "cancel_pattern": {"times": 3, "days": 30, "share_bp": 6000},
+ "hours": {"most_min": 600, "ask_from_min": 540, "rest_min": 480},
+ "sos_tells": ["safety_desk", "own_contacts"],
+ "left_behind": ["medicine", "papers", "phone", "bag", "other"],
+ "papers": ["licence", "vehicle", "cover"],
+ "peak_charge_percent": 80,
+ "transfer": {"free_wait_min": 60, "wait_step_min": 15, "margin_min": 30, "bag_drop_min": 20, "traffic_bp": 2500, "old_data_min": 15, "meet_min": 5, "hold_min": 10, "cancel_free_h": 24, "late_fee_bp": 5000, "border_papers": {"driver": ["passport", "licence_abroad"], "car": ["registration", "cover_abroad"], "guest": ["passport"]}, "medical": ["vehicle", "person", "paper"]},
+ "say": "Nobody is refused because of where they live, which language they speak or which phone they have."
+}

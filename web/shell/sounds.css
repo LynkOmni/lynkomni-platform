@@ -1,0 +1,38 @@
+/* Choose your sounds (NOTICE, owner 2026-12-25): the list of groups and the editor drawn by ts/src/soundview.ts, on every device. */
+.sy { display: grid; gap: 12px; container-type: inline-size; color: var(--text-primary); }
+.sy h2, .sy p { margin: 0; }
+.sy-note { color: var(--text-secondary); overflow-wrap: anywhere; }
+.sy-list { list-style: none; margin: 0; padding: 0; display: grid; }
+.sy-item { display: grid; gap: 12px; padding-block: 8px; border-block-end: 1px solid var(--border-subtle); }
+.sy-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2px 16px; }
+.sy-name { font-weight: 600; overflow-wrap: anywhere; }
+.sy-now { grid-row: 2; color: var(--text-secondary); overflow-wrap: anywhere; }
+.sy-head .sy-btn { grid-row: 1 / span 2; grid-column: 2; }
+.sy-edit { display: grid; gap: 12px; padding: 12px; border-radius: var(--radius-card); background: var(--bg-subtle); }
+.sy-edit .sy-note { color: var(--text-primary); }
+.sy-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.sy-end { justify-content: flex-end; }
+.sy-lead { flex-basis: 100%; font-weight: 600; }
+.sy-btn, .sy-chip { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-block-size: 44px; min-inline-size: 44px; padding: 4px 16px; border: 1px solid var(--border-strong); background: var(--bg-surface); color: var(--text-primary); font: inherit; font-weight: 600; cursor: pointer; overflow-wrap: anywhere; text-align: center; }
+.sy-btn { border-radius: var(--radius-control); }
+.sy-chip { border-radius: var(--radius-pill); }
+.sy-chip.on { border-color: var(--brand-ink); background: var(--brand-subtle); color: var(--brand-ink); }
+.sy-btn.primary { border-color: var(--brand-primary); background: var(--brand-primary); color: var(--on-brand); }
+.sy-btn:disabled { opacity: .55; cursor: default; }
+.sy-btn svg { inline-size: 1.2em; block-size: 1.2em; flex: none; }
+.sy-file { position: relative; overflow: hidden; }
+.sy-file input { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; opacity: 0; cursor: pointer; font-size: 0; }
+.sy-file:focus-within, .sy-btn:focus-visible, .sy-chip:focus-visible { outline: 2px solid var(--focus-ring, var(--brand-ink)); outline-offset: 2px; }
+.sy-wave { inline-size: 100%; block-size: 96px; direction: ltr; fill: var(--brand-ink); background: var(--bg-surface); border-radius: var(--radius-small); }
+.sy-wave .off { fill: var(--border-strong); }
+[dir="rtl"] .sy-wave { transform: scaleX(-1); }
+.sy-slide { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; align-items: center; }
+.sy-slide input { grid-column: 1 / -1; inline-size: 100%; min-block-size: 44px; margin: 0; accent-color: var(--brand-primary); }
+.sy-slide output { font-variant-numeric: tabular-nums; grid-row: 1; grid-column: 2; }
+.sy-edit > .sy-btn { justify-self: start; }
+.sy-more { display: grid; gap: 8px 24px; }
+@container (min-width: 640px) { .sy-more { grid-template-columns: 1fr 1fr; } }
+.sy-tick { display: flex; align-items: center; gap: 12px; min-block-size: 44px; overflow-wrap: anywhere; }
+.sy-tick input { inline-size: 22px; block-size: 22px; flex: none; margin: 0; accent-color: var(--brand-primary); }
+.sy-game { display: grid; gap: 8px; }
+.sy-game p { margin: 0; }

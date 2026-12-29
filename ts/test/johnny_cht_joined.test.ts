@@ -5,9 +5,10 @@ import assert from "node:assert/strict";
 import { LiveStock } from "../src/stocklive.js";
 import { LiveInvoices } from "../src/invlive.js";
 import { LiveCRM } from "../src/crmlive.js";
-import { RefundMirror, SharedBaskets } from "../src/chatdeal.js";
+import { Agreements, RefundMirror, SharedBaskets, ShopRequests } from "../src/chatdeal.js";
 import { MyData, Senders } from "../src/chattrust.js";
-import { cdCrmPlace, cdRefund, cdStock, cdYes } from "../src/chatdoors.js";
+import { LiveShared } from "../src/chatgroup.js";
+import { cdAgreed, cdCrmPlace, cdOffer, cdRefund, cdShared, cdStock, cdYes } from "../src/chatdoors.js";
 
 const DAY = "2026-12-14", D = Date.parse(`${DAY}T09:00:00Z`) / 60_000, PEOPLE = [{ id: "johnny", role: "manager" }, { id: "owner", role: "owner" }];
 
@@ -40,4 +41,51 @@ test("CHT-32 joined: LynkCRM's yes and no decide who gets the offer", () => {
 test("CHT-37 joined: a person is deleted in LynkCRM too, by LynkCRM's own rule", () => {
   const { crm, ids } = crmWith(3), M = new MyData(); let open = true; M.places.push(cdCrmPlace(crm, "shop", "johnny", (id) => (open && id === ids[1] ? "open_order" : null))); assert.equal(M.know(ids[0]!).length, 1); assert.deepEqual(M.forget(ids[0]!), { removed: 1, kept: [], left: 0 }); assert.equal(M.know(ids[0]!).length, 0); assert.ok(!JSON.stringify([crm.contacts, crm.log]).includes("p0@example.com"));
   assert.equal(M.forget(ids[1]!).kept[0]!.why, "open_order"); assert.ok(JSON.stringify(crm.contacts).includes("p1@example.com")); open = false; assert.equal(M.later(), 1); assert.ok(!JSON.stringify([crm.contacts, crm.log]).includes("p1@example.com")); assert.ok(JSON.stringify(crm.contacts).includes("p2@example.com"));
+});
+
+const usd = (): { L: LiveInvoices; add: (n: string, c?: string) => string } => { const L = new LiveInvoices(PEOPLE as never, () => DAY); return { L, add: (n, c = "USD") => L.addCustomer({ name: n, currency: c }).id! }; };
+test("CHT-25 joined: LynkInv bills only the prices agreed before midnight, each once and to the cent", () => {
+  const { L, add } = usd(), A = new Agreements(), bill = cdAgreed(L, A), zones = ["Pacific/Auckland", "Asia/Tokyo", "Asia/Kolkata", "Asia/Kathmandu", "Asia/Dubai", "Africa/Nairobi", "Africa/Kigali", "Europe/Paris", "Africa/Accra", "America/Sao_Paulo", "America/New_York"]; let billed = 0, refused = 0;
+  for (let i = 0; i < 90; i++) {
+    const c = add(`Buyer ${i}`), id = A.propose("wholesale", c, { what: `Lot ${i} (sample)`, price: 10_000 + i, currency: "USD", quantity: 10, date: null, notes: "" }, { day: "2026-12-31", zone: zones[i % 11]! }, D).id!, end = A.all.get(id)!.ends;
+    assert.equal(bill(id, c, "johnny", D + 1).why, "not_agreed"); A.sayYes(id, c, 1, i < 60 ? end - 1 : end); const r = bill(id, c, "johnny", end + 5_000); if (r.ok) { billed++; assert.equal(bill(id, c, "johnny", end + 9_000).id, r.id); } else { assert.equal(r.why, "not_agreed"); refused++; }
+  }
+  // 60 agreed: 60 x 10,000 + (0 + 1 + ... + 59 = 1,770) = 601,770
+  assert.deepEqual([billed, refused, L.invoices.length], [60, 30, 60]); assert.equal(L.invoices.reduce((s, i) => s + i.total, 0), 601_770); assert.ok(L.invoices.every((i) => i.state === "issued" && i.no && i.currency === "USD")); assert.equal(new Set(L.invoices.map((i) => i.no)).size, 60);
+});
+
+test("CHT-26 joined: each shop offers only what its own LynkStock shelf holds, and the choice takes it there", () => {
+  const items = Array.from({ length: 48 }, (_, i) => ({ sku: `i${i}`, quantity: 10 })), shop = (have: (i: number) => number, price: (i: number) => number) => { const st = new LiveStock(); st.people = PEOPLE as never; st.addWarehouse("W", "Shop"); for (const [i, x] of items.entries()) { st.addItem(x.sku, x.sku); if (have(i)) assert.ok(st.receive({ sku: x.sku, wh: "W", qty: have(i) * 1000, unitCost: 50, ref: `G${i}`, day: DAY }).ok); } return cdStock(st, "W", (s) => price(Number(s.slice(1))), () => DAY); };
+  // full has 12 of each; part has 20 of the first 30 only; thin has 4 of each
+  const S = { full: shop(() => 12, (i) => 100 + i), part: shop((i) => (i < 30 ? 20 : 0), () => 90), thin: shop(() => 4, () => 80) }, Q = new ShopRequests(), id = Q.ask("builder", items, Object.keys(S), "EUR", D).id!; for (const [n, st] of Object.entries(S)) assert.ok(Q.offer(id, n, cdOffer(st, items), D + 1).ok);
+  // full: 10 x (100 + ... + 147 = 5,928) = 59,280; part: 30 x 10 x 90 = 27,000; thin: 48 x 4 x 80 = 15,360, six short on every item
+  const c = Q.compare(id, "builder")!; assert.deepEqual(c.offers.map((o) => [o.shop, o.total, o.missing.length]), [["full", 59_280, 0], ["part", 27_000, 18], ["thin", 15_360, 48]]); assert.deepEqual(c.offers[2]!.missing[0], { sku: "i0", quantity: 6 });
+  assert.ok(!JSON.stringify(Q.shopView(id, "thin", D + 2)).match(/builder|full|part/)); assert.ok(Q.choose(id, "builder", "full").ok); const lines = [...Q.all.get(id)!.offers.get("full")!.lines].map(([sku, l]) => ({ sku, quantity: l.quantity })); assert.ok(S.full.take(id, lines)); assert.ok(S.full.take(id, lines), "asked twice, taken once"); assert.equal(S.full.free("i0"), 2); assert.equal(S.part.free("i0"), 20); assert.equal(cdOffer(S.full, items)[0]!.quantity, 2);
+});
+
+test("CHT-40 joined: twenty people, one LynkInv invoice, and a part counts only when the provider says yes", () => {
+  const { L, add } = usd(), S = new LiveShared("pro"), J = cdShared(L, S), c = add("Table of twenty"), id = S.open({ about: "order", record: "order-1", by: "p0", name: "Ana", currency: "USD" }, D).id!, code = S.invite(id, "p0", D).code!; for (let i = 1; i < 20; i++) S.join(code, { id: `p${i}`, name: `P${i}` }, true, D);
+  for (let i = 0; i < 20; i++) S.order(id, `p${i}`, i % 2 ? "rice" : "stew", 1, i % 2 ? 850 : 1_200); S.order(id, "p1", "rice", 0, 850); S.order(id, "p1", "stew", 1, 1_200); S.order(id, "p2", "stew", 2, 1_200); S.order(id, "p3", "rice", 0, 850); assert.equal(J.bill(id, c, "johnny").why, "not_agreed"); assert.ok(S.agree(id, "p0", 1_010).ok);
+  // rice 8 x 850 = 6,800; stew 12 x 1,200 = 14,400; delivery 1,010: 22,210
+  const no = J.bill(id, c, "johnny").id!, inv = (): (typeof L.invoices)[number] => L.invoices.find((i) => i.no === no)!; assert.equal(inv().total, 22_210); assert.equal(J.bill(id, c, "johnny").id, no); assert.equal(L.invoices.length, 1);
+  for (let i = 0; i < 18; i++) { const r = J.pay(id, `p${i}`, "card" as never, "johnny"); assert.ok(r.ok, r.why); assert.equal(J.pay(id, `p${i}`, "card" as never, "johnny").why, "waiting"); assert.ok(S.stillOwed(id).some((x) => x.person === `p${i}`), "not paid before the provider says so"); if (i === 4) { assert.ok(J.answer(r.id!, false, "johnny").ok); assert.ok(S.stillOwed(id).some((x) => x.person === "p4")); const again = J.pay(id, "p4", "card" as never, "johnny"); assert.ok(J.answer(again.id!, true, "johnny").ok); } else assert.ok(J.answer(r.id!, true, "johnny").ok); assert.equal(J.answer(r.id!, true, "johnny").why, "missing"); }
+  // the two late ones: p18 owes 1,250 and p19 owes 900
+  assert.equal(L.owed(c, "USD"), 2_150); assert.equal(S.stillOwed(id).reduce((s, x) => s + x.owes, 0), 2_150); assert.equal(S.end(id, "p0", D + 60).why, "money"); assert.ok(J.pay(id, "p18", "cash" as never, "johnny").ok); assert.ok(J.answer(J.pay(id, "p19", "card" as never, "johnny").id!, true, "johnny").ok);
+  assert.deepEqual([L.owed(c, "USD"), inv().state, inv().paid, L.creditOf(c, "USD")], [0, "paid", 22_210, 0]); assert.ok(S.end(id, "p0", D + 90).ok);
+});
+
+test("CHT-46 joined: the card, LynkInv's invoice, its payment and the money back tell one story", () => {
+  const { L, add } = usd(), A = new Agreements(), M = new RefundMirror(), bill = cdAgreed(L, A), R = cdRefund(L, M), ana = add("Ana"), t = (price: number) => ({ what: "Sofa (sample)", price, currency: "USD", quantity: 1, date: "2026-12-18", notes: "" }), id = A.propose("shop", ana, t(80_000), { day: "2026-12-16", zone: "Europe/Paris" }, D).id!; A.counter(id, ana, t(72_000), D + 10); assert.ok(A.sayYes(id, "shop", 2, D + 20).ok);
+  const made = bill(id, ana, "johnny", D + 30).id, inv = L.invoices.find((i) => i.id === made)!; assert.equal(inv.total, 72_000, "the shop's first price of 80,000 is never billed"); assert.ok(L.dispute(inv.no!, true, "price", "johnny").ok); assert.ok(inv.disputed); assert.equal(A.history(id, ana)!.at(-1)!.terms.price, inv.total); assert.ok(L.dispute(inv.no!, false, "", "johnny").ok);
+  assert.ok(L.confirmReceipt(L.receive({ customer: ana, currency: "USD", amount: 72_000, way: "card" as never, ref: "sofa", invoices: [inv.no!] }, "johnny").id!, true, "johnny").ok); assert.equal(inv.state, "paid"); assert.equal(R.ask(ana, "USD", 7_200, "card" as never, D + 100).ok, false, "nothing to give back before the shop agrees");
+  assert.ok(L.receive({ customer: ana, currency: "USD", amount: 7_200, way: "cash" as never, ref: "goodwill" }, "johnny").ok); const back = R.ask(ana, "USD", 7_200, "card" as never, D + 101).id!; assert.equal(M.maySayReturned(back, 7_200), false); assert.ok(R.confirm(back, true, "johnny", D + 200).ok); assert.ok(M.maySayReturned(back, 7_200)); assert.equal(L.creditOf(ana, "USD"), 0);
+});
+
+test("CHT-31 joined: a bought list loaded into LynkCRM first still reaches nobody, and a person decides", () => {
+  const crm = new LiveCRM(PEOPLE as never, () => DAY), yes = Array.from({ length: 40 }, (_, i) => crm.addContact({ name: `Friend ${i} Sample`, email: `f${i}@example.com`, tz: "Africa/Kigali" }, "johnny").id!); for (const id of yes) assert.ok(crm.consent(id, "chat", true, "johnny").ok);
+  const list = Array.from({ length: 50_000 }, (_, i) => ({ name: `Bought ${i} Sample`, email: `b${i}@example.com`, tz: "Africa/Kigali" })); assert.equal(crm.importContacts(list, "johnny", false).good, 50_000); const all = crm.liveContacts().map((c) => c.id); assert.equal(all.length, 50_040);
+  // three accounts of one owner, all reading the same LynkCRM: 40 people said yes, 50,000 did not
+  const S = new Senders(); for (const id of ["a", "b", "c"]) { S.add(id, ["owner1"], D); assert.equal(cdYes(crm, S, id, (z) => z, D), 40); } S.add("neighbour", ["owner7"], D);
+  const friends = new Set(yes); assert.ok(all.every((x) => friends.has(x) || S.mayStart("a", x, D).why === "no_yes")); assert.deepEqual(S.bringList("a", all), { may: [], refused: 50_000, held: true }); for (const id of ["a", "b", "c"]) assert.deepEqual(S.offer(id, "x", "max", D).send, []); assert.equal(S.all.get("neighbour")!.state, "ok");
+  assert.ok(S.decide("a", "noor", false).ok, "a person lets it go again"); const sent = S.offer("b", "y", "max", D).send.map((x) => x.person).sort(); assert.deepEqual(sent, [...yes].sort()); assert.equal(crm.consent(all.at(-1)!, "chat", false, "johnny").ok, true);
 });

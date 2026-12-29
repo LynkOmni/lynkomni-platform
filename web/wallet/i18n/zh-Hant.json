@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "a07bf8a3bb82232e144bad899c6519c74d7625dea02f4f8b31e1879d3fa9bab3",
+ "source_sha256": "2cacc215aa9249087f2b3329daad087a1893f827febed56005834b2b60048e79",
  "texts": {
   "wl_add": "新增",
   "wl_again": "再次購物",
@@ -70,6 +70,7 @@
   "wl_s_milk": "牛奶",
   "wl_s_words": "請享用一杯咖啡！",
   "wl_sample_gift": "範例禮物",
+  "wl_say_from": "註明是我送的",
   "wl_scan": "掃描商品",
   "wl_self": "自助掃描付款",
   "wl_self_why": "邊購物邊掃描商品，用手機付款，無需經過收銀台。",

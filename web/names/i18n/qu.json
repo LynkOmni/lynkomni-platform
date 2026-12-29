@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "16c0979db4c53673cc1b305171cbeea220a4afb4e6614df5aceb3f4409a60f2f",
+ "source_sha256": "a2a3e0ea3c27aeda7dd1bfd16a8d96052cb94a409d7c8cdc10c99f70152f2dbc",
  "texts": {
   "nm_academy": "Yachachiykuna yachaypas",
   "nm_acc": "Contabilidad",
@@ -49,6 +49,7 @@
   "nm_inv": "Facturay",
   "nm_jobs": "Llamk'aykuna llamk'achiypas",
   "nm_kiosk": "Kikin yanapakuna kiosco",
+  "nm_layout": "Tiyana, mesa ima plano",
   "nm_letter": "Willakuy qillqa",
   "nm_map": "Mapakuna, ñankunapas",
   "nm_market": "Qhatu",
@@ -73,8 +74,8 @@
   "nm_recover": "Mana allin qullqi qaykunata kutichiy",
   "nm_renamed": "{old} musuq sutiyuq: {name}. Manam hukqa tikrakunchu.",
   "nm_rewards": "Hunt'aq kay",
+  "nm_rian": "AI ñutqu",
   "nm_safety": "Amachay willakuypas",
-  "nm_saver": "Achka plankunapaq pisiyachiy",
   "nm_say": "Kayhina niy: {spoken}",
   "nm_school": "Yachay wasita kamachiy",
   "nm_sdk": "Software huñukuna",
@@ -90,6 +91,7 @@
   "nm_vcard": "Virtual tarjetakuna",
   "nm_vote": "Akllanakuy",
   "nm_welcome_start": "Kaymanta qallariy",
-  "nm_welcome_title": "{name} nisqaman allinlla chayamuy"
+  "nm_welcome_title": "{name} nisqaman allinlla chayamuy",
+  "nm_saver": "Achka plankunapaq pisiyachiy"
  }
 }

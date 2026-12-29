@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "16c0979db4c53673cc1b305171cbeea220a4afb4e6614df5aceb3f4409a60f2f",
+ "source_sha256": "a2a3e0ea3c27aeda7dd1bfd16a8d96052cb94a409d7c8cdc10c99f70152f2dbc",
  "texts": {
   "nm_academy": "पाठ्यक्रम और प्रशिक्षण",
   "nm_acc": "लेखा",
@@ -49,6 +49,7 @@
   "nm_inv": "बिलिंग",
   "nm_jobs": "नौकरियाँ और भर्ती",
   "nm_kiosk": "सेल्फ़ सर्विस कियोस्क",
+  "nm_layout": "सीटों और मेज़ों का नक्शा",
   "nm_letter": "न्यूज़लेटर",
   "nm_map": "नक्शे और दिशा-निर्देश",
   "nm_market": "मार्केटप्लेस",
@@ -73,8 +74,8 @@
   "nm_recover": "असफल भुगतान वापसी",
   "nm_renamed": "{old} का नया नाम: {name}। बाकी कुछ नहीं बदलता।",
   "nm_rewards": "लॉयल्टी",
+  "nm_rian": "AI दिमाग",
   "nm_safety": "सुरक्षा और शिकायत",
-  "nm_saver": "कई प्लान पर छूट",
   "nm_say": "ऐसे बोलें: {spoken}",
   "nm_school": "स्कूल प्रबंधन",
   "nm_sdk": "सॉफ़्टवेयर किट",
@@ -90,6 +91,7 @@
   "nm_vcard": "वर्चुअल कार्ड",
   "nm_vote": "मतदान",
   "nm_welcome_start": "यहाँ से शुरू करें",
-  "nm_welcome_title": "{name} में आपका स्वागत है"
+  "nm_welcome_title": "{name} में आपका स्वागत है",
+  "nm_saver": "कई प्लान पर छूट"
  }
 }

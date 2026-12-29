@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fa",
  "native": "فارسی",
- "source_sha256": "29b844142c28fe11e993038303c45bc79e18bc49665faf4f59ba8248ba74c719",
+ "source_sha256": "ac51f642d6a863a2d893e105e2e9781ddfe202ead2cf6184c44fe6c00c0572b4",
  "texts": {
   "pn_address": "نشانی زیر کد",
   "pn_camera_on": "در حال جستجوی کد.",
@@ -15,6 +15,7 @@
   "pn_k_connect_emulator": "اتصال این دستگاه به یک کسب‌وکار",
   "pn_k_gift": "باز کردن کارت هدیه",
   "pn_k_join_queue": "پیوستن به صف",
+  "pn_k_keep_paper": "نگه داشتن رسید یا بلیت",
   "pn_k_open": "باز کردن یک صفحه LynkOmni",
   "pn_k_open_ballot": "باز کردن برگه رأی",
   "pn_k_pay": "پرداخت",

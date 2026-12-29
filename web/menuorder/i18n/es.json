@@ -27,7 +27,7 @@
   "mo_pins_clear": "Quitar todos los fijados",
   "mo_pins_done": "Terminar de fijar",
   "mo_pins_edit": "Fijar elementos",
-  "mo_pins_full": "Puede fijar hasta {n} elementos. Quita uno primero.",
+  "mo_pins_full": "Puede fijar hasta {n} elementos. Quite uno primero.",
   "mo_recent": "Recientes",
   "mo_unpin": "Dejar de fijar",
   "mo_where_is": "¿Dónde está {thing}?",

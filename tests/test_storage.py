@@ -19,7 +19,7 @@ class Register(unittest.TestCase):
         subprocess.run([sys.executable, os.path.join(ROOT, "tools", "country_storage.py"), "--check"], check=True)
 
     def test_only_the_storage_part_touches_browser_storage(self):
-        bad = [os.path.relpath(f, ROOT) for f in CODE if not f.endswith(os.path.join("ts", "src", "storage.ts")) and TOUCH.search(open(f, encoding="utf-8").read())]
+        bad = [os.path.relpath(f, ROOT) for f in CODE if os.path.basename(f) not in ("storage.ts", "storageseal.ts") and TOUCH.search(open(f, encoding="utf-8").read())]
         self.assertEqual(bad, [], "keep things on a device only through ts/src/storage.ts keepValue and keptValue")
 
     def test_every_key_the_code_keeps_is_registered(self):

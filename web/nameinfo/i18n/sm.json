@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "873ff7481ff8370bbff0fd23486553df4c72060281b403b441b518a4d3d3528b",
+ "source_sha256": "31084aa19f1230a57e975301d6e44a07eb3445d4c0317a9859037cedca117b7e",
  "texts": {
   "nma_academy": "Fai ma auai i vasega ma lesona ma tusi faʻamaonia.",
   "nma_acc": "Ia lelei au tusi, tupe faʻaalu ma lipoti.",
@@ -40,6 +40,7 @@
   "nma_id": "O lou lava faʻasinomaga i LynkOmni, e tutusa i masini uma.",
   "nma_inv": "Fai ma lafo pili ma vaʻai pe a totogi.",
   "nma_jobs": "Lafo galuega, suʻe se galuega ma faʻafaigaluega tagata.",
+  "nma_layout": "Faatulaga nofoa, laulau, moega, fale faʻatau ma paka i lau faiga.",
   "nma_letter": "Tala fou o oloa, fautuaga ma tala fou a LynkOmni i le imeli, na o le taimi e te talosaga ai.",
   "nma_map": "Saʻili nofoaga, maua auala ma tusi vaega e momoli i ai oloa, e tusa pe leai se initaneti.",
   "nma_market": "Suʻe ma faʻatau mai faleoloa faʻaali uma: faleoloa, faioloa ma tagata tuʻuina oloa i le nofoaga e tasi.",
@@ -54,8 +55,8 @@
   "nma_queue": "Tufa pepa ma valaau tagata i lea taimi ma lea taimi, e aunoa ma le motusia.",
   "nma_recover": "Mulimuli i totogi na le manuia ina ia mafai ona toe totogi tagata faʻatau.",
   "nma_rewards": "Taui tagata faʻatau faʻamaoni i togi, ofo ma kata meaalofa.",
+  "nma_rian": "Le AI i totonu o LynkAssist e taliina fesili tatala ma siaki numera.",
   "nma_safety": "Lipoti se faʻafitauli saogalemu ma maua vave se fesoasoani.",
-  "nma_saver": "Faʻasaosao atili i fuafuaga taʻitasi e te faʻaopoopoina.",
   "nma_school": "Faʻatautaia se aʻoga: vasega, totogi, maka ma matua.",
   "nma_sdk": "Pusa koti ua sauni mo le fausiaina o polokalame.",
   "nma_sentry": "Maua lapataʻiga e uiga i gaoi, faʻaleagaina ma mea na tutupu.",
@@ -69,6 +70,7 @@
   "nma_vcard": "Kata mo le faʻaaluina o tupe, tuʻuina mai e se paaga e iai le laisene.",
   "nma_vote": "Faʻatautaia palota saogalemu mo soʻo se vaega.",
   "nmi_what_a": "{name} ({plain}): {about}",
-  "nmi_what_q": "O le a le {name}?"
+  "nmi_what_q": "O le a le {name}?",
+  "nma_saver": "Faʻasaosao atili i fuafuaga taʻitasi e te faʻaopoopoina."
  }
 }

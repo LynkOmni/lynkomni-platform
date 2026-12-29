@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "16c0979db4c53673cc1b305171cbeea220a4afb4e6614df5aceb3f4409a60f2f",
+ "source_sha256": "a2a3e0ea3c27aeda7dd1bfd16a8d96052cb94a409d7c8cdc10c99f70152f2dbc",
  "texts": {
   "nm_academy": "Kurs og opplæring",
   "nm_acc": "Regnskap",
@@ -49,6 +49,7 @@
   "nm_inv": "Fakturering",
   "nm_jobs": "Jobber og ansettelse",
   "nm_kiosk": "Selvbetjeningskiosk",
+  "nm_layout": "Oppsett av seter og bord",
   "nm_letter": "Nyhetsbrev",
   "nm_map": "Kart og veibeskrivelse",
   "nm_market": "Markedsplass",
@@ -73,8 +74,8 @@
   "nm_recover": "Gjenoppretting av mislykkede betalinger",
   "nm_renamed": "{old} har fått nytt navn: {name}. Ingenting annet endres.",
   "nm_rewards": "Lojalitet",
+  "nm_rian": "KI-hjerne",
   "nm_safety": "Sikkerhet og rapportering",
-  "nm_saver": "Rabatt for flere abonnementer",
   "nm_say": "Si det: {spoken}",
   "nm_school": "Skoleadministrasjon",
   "nm_sdk": "Programvarepakker",
@@ -90,6 +91,7 @@
   "nm_vcard": "Virtuelle kort",
   "nm_vote": "Avstemning",
   "nm_welcome_start": "Start her",
-  "nm_welcome_title": "Velkommen til {name}"
+  "nm_welcome_title": "Velkommen til {name}",
+  "nm_saver": "Rabatt for flere abonnementer"
  }
 }

@@ -1,0 +1,71 @@
+/** The basket of a selling device on the one till engine (ts/src/tilllive.ts): the same Cart the devices already use, so receipts and
+ *  SaleRecorded carry the shop's offers, codes and hand discounts by themselves. Held baskets, age checks, stopped items, paying in
+ *  several ways and giving back follow the same rules as Johnny's POS-01 to POS-20. */
+import { Cart } from "./pos.js";
+import type { CartLine, PaymentMethod, PaymentPayload, Product } from "./pos.js";
+import { LiveTill } from "./tilllive.js";
+import type { TlRole, TlSale, TlShop } from "./tilllive.js";
+import type { TpChoice, TpItem, TpOffer, TpTotal } from "./tillprice.js";
+
+export interface TcItem extends Product { age?: number; allergens?: readonly string[]; choices?: readonly TpChoice[]; station?: string; course?: number; no_offers?: boolean }
+const TC_ROLES: readonly string[] = ["cashier", "manager", "owner"];
+export const tcItem = (p: TcItem): TpItem => ({ sku: p.id, name: p.name, group: p.category, ...(p.barcode ? { barcode: p.barcode } : {}), ...(p.age ? { age: p.age } : {}), ...(p.allergens ? { allergens: p.allergens } : {}), ...(p.choices ? { choices: p.choices } : {}), ...(p.station ? { station: p.station } : {}), ...(p.course ? { course: p.course } : {}), ...(p.no_offers ? { no_offers: true } : {}) });
+/** The shop as this device knows it: its own list, its offers and its people. A role that never sells counts as a cashier here. */
+export function tcShop(o: { items: readonly TcItem[]; offers: readonly TpOffer[]; people: readonly { person: string; role: string }[]; currency: string; offset_min?: number }): TlShop {
+  return { id: "S1", currency: o.currency, cash_step: 1, taxes: { included: true, bp: {} }, offset_min: o.offset_min ?? 0, offers: [...o.offers], people: o.people.map((p) => ({ id: p.person, role: (TC_ROLES.includes(p.role) ? p.role : "cashier") as TlRole })),
+    items: o.items.map(tcItem), prices: o.items.map((p) => ({ sku: p.id, price: p.price, from: 0 })) };
+}
+export class TillCart extends Cart {
+  /** The basket being sold ("" when none), and why the last thing was refused. */
+  id = ""; why = ""; private pays: Record<string, string> = {};
+  constructor(readonly till: LiveTill, private readonly products: () => readonly TcItem[], private readonly who: () => string) { super(); }
+  sale(): TlSale | null { return this.id ? this.till.sale(this.id) : null; }
+  private start(): string {
+    if (this.sale()?.state === "open") return this.id; const by = this.who(); if (!this.till.shift() && !this.till.practice) this.till.start(by, 0);
+    const r = this.till.open(by); this.why = r.why ?? ""; return (this.id = r.id ?? "");
+  }
+  override add(product: Product, qtyMilli = 1000): void { const id = this.start(); if (!id) return; const r = this.till.add(id, product.id, qtyMilli); this.why = r.why ?? ""; if (!r.ok && !this.sale()?.lines.length) { this.till.drop(id, this.who(), "-"); this.id = ""; } }
+  override setQty(productId: string, qtyMilli: number): void {
+    const s = this.sale(), had = s?.lines.filter((l) => l.sku === productId) ?? []; let gap = Math.max(0, qtyMilli) - had.reduce((n, l) => n + l.qty, 0); this.why = ""; if (!s) return;
+    if (gap > 0) { const r = this.till.add(s.id, productId, gap); this.why = r.why ?? ""; return; }
+    for (const l of [...had].reverse()) { const n = Math.min(l.qty, -gap); if (n > 0) { const r = this.till.less(s.id, l.id, n, this.who()); if (!r.ok) { this.why = r.why!; return; } gap += n; } }
+  }
+  override remove(productId: string): void { this.setQty(productId, 0); }
+  /** A new sale. A basket nobody paid is taken off and stays in the log. */
+  override clear(): void { const s = this.sale(); if (s && s.state === "open") for (const l of [...s.lines]) this.till.less(s.id, l.id, l.qty, this.who()); this.id = ""; this.why = ""; }
+  /** The basket went on elsewhere (to the kitchen, to another table): it leaves the till, and nobody took anything off. */
+  leave(): void { const s = this.sale(); if (s && s.state === "open" && !s.pays.some((p) => p.state !== "failed")) s.lines = []; this.id = ""; this.why = ""; }
+  /** A table's dishes become the basket of its bill, each with its choices; false (and why) when one cannot be sold. */
+  fill(dishes: readonly { sku: string; qty: number; choices?: Record<string, readonly string[]>; price?: number }[]): boolean {
+    this.leave(); const id = this.start(); if (!id) return false;
+    for (const d of dishes) { const r = this.till.add(id, d.sku, d.qty * 1000, { ...(d.choices ? { choices: d.choices } : {}), ...(d.price === undefined ? {} : { price: d.price }) }); if (!r.ok) { this.leave(); this.why = r.why!; return false; } } return true;
+  }
+  /** Goes on with a sale that is partly paid already. */
+  resume(id: string): boolean { const s = this.till.sale(id); if (!s || (s.state !== "open" && s.state !== "paying")) return false; this.id = id; this.why = ""; return true; }
+  worked(): TpTotal | null { const s = this.sale(); return s?.lines.length ? this.till.total(s.id) : null; }
+  override lines(): readonly CartLine[] {
+    const s = this.sale(), t = this.worked(); if (!s || !t) return (this.items = []);
+    return (this.items = s.lines.flatMap((l, i) => { const p = this.products().find((x) => x.id === l.sku); return p ? [{ product: p.price === l.unit + l.extra ? p : { ...p, price: l.unit + l.extra }, qtyMilli: l.qty, discount: t.lines[i]!.off + t.lines[i]!.hand }] : []; }));
+  }
+  override count(): number { this.lines(); return super.count(); }
+  override total(): number { this.lines(); return super.total(); }
+  /** What the shop's offers gave, by the name of each offer. */
+  offers(): [string, number][] { return Object.entries(this.worked()?.offers ?? {}).filter(([, n]) => n > 0); }
+  /** The age a buyer must be and nobody has checked yet; 0 when nothing waits. */
+  age(): number { const s = this.sale(); return s?.state === "open" ? this.till.ageNeeded(s.id) : 0; }
+  /** Goods in the basket that were stopped at every till meanwhile. */
+  stopped(): string[] { return [...new Set((this.sale()?.lines ?? []).filter((l) => this.till.stopped[l.sku]).map((l) => l.sku))]; }
+  hold(): boolean { const s = this.sale(), r = this.till.hold(s?.id ?? ""); this.why = r.why ?? ""; if (r.ok) this.id = ""; return r.ok; }
+  takeBack(id: string): boolean { if (this.sale()?.lines.length && !this.hold()) return false; const r = this.till.takeBack(id, this.who()); this.why = r.why ?? ""; if (r.ok) this.id = id; return r.ok; }
+  /** What is still to pay: what waits for its provider is already taken, what failed is not. */
+  due(): number { const s = this.sale(); return s?.lines.length ? this.till.due(s.id) : 0; }
+  /** The device recorded a payment (the contract's own payload): cash counts at once, everything else waits for the provider's answer. */
+  took(p: Pick<PaymentPayload, "payment_id" | "method" | "amount">, given?: number): boolean {
+    const s = this.sale(); if (!s) return false; const way: Record<PaymentMethod, string> = { cash: "cash", mobile_money: "mobile_money", bank_transfer: "bank_transfer", card: "card", credit: "wallet", other: "wallet" };
+    const r = this.till.pay(s.id, way[p.method], p.amount, given === undefined ? {} : { given }); this.why = r.why ?? ""; if (r.ok) this.pays[p.payment_id] = `${s.id}/${r.id}`; return r.ok;
+  }
+  /** A whole sale was voided: nothing of it can come back a second time. */
+  voided(id: string): void { const s = this.till.sale(id); if (s) for (const l of s.lines) s.back[l.id] = l.qty; }
+  /** Only the provider's answer confirms or fails it. */
+  answered(paymentId: string, ok: boolean): void { const [s = "", p = ""] = (this.pays[paymentId] ?? "").split("/"); if (p) this.till.answer(s, p, ok ? "confirmed" : "failed"); }
+}

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "873ff7481ff8370bbff0fd23486553df4c72060281b403b441b518a4d3d3528b",
+ "source_sha256": "31084aa19f1230a57e975301d6e44a07eb3445d4c0317a9859037cedca117b7e",
  "texts": {
   "nma_academy": "Create and take courses, with lessons and certificates.",
   "nma_acc": "Keep your books, expenses and reports in order.",
@@ -40,6 +40,7 @@
   "nma_id": "Your own identity in LynkOmni, the same on every device.",
   "nma_inv": "Create and send invoices and see when they are paid.",
   "nma_jobs": "Post jobs, find work and hire people.",
+  "nma_layout": "Lay out seats, tables, beds, stalls and parking your way.",
   "nma_letter": "Product updates, tips and LynkOmni news by email, only when you ask.",
   "nma_map": "Find places, get directions and draw delivery areas, also without internet.",
   "nma_market": "Find and buy from every Storefront: shops, sellers and suppliers in one place.",
@@ -54,8 +55,8 @@
   "nma_queue": "Give out tickets and call people in turn, without crowds.",
   "nma_recover": "Follow up failed payments so customers can pay again.",
   "nma_rewards": "Reward loyal customers with points, offers and gift cards.",
+  "nma_rian": "The AI inside LynkAssist that answers open questions and checks figures.",
   "nma_safety": "Report a safety problem and get help quickly.",
-  "nma_saver": "Save more with every plan you add.",
   "nma_school": "Run a school: classes, fees, marks and parents.",
   "nma_sdk": "Ready-made code kits for building apps.",
   "nma_sentry": "Get alerts about theft, tampering and incidents.",
@@ -69,6 +70,7 @@
   "nma_vcard": "Cards for spending, issued by a licensed partner.",
   "nma_vote": "Run secure votes and elections for any group.",
   "nmi_what_a": "{name} ({plain}): {about}",
-  "nmi_what_q": "What is {name}?"
+  "nmi_what_q": "What is {name}?",
+  "nma_saver": "Save more with every plan you add."
  }
 }

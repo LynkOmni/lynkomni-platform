@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "873ff7481ff8370bbff0fd23486553df4c72060281b403b441b518a4d3d3528b",
+ "source_sha256": "31084aa19f1230a57e975301d6e44a07eb3445d4c0317a9859037cedca117b7e",
  "texts": {
   "nma_academy": "Hozzon létre és végezzen el tanfolyamokat leckékkel és tanúsítványokkal.",
   "nma_acc": "Tartsa rendben a könyvelést, a kiadásokat és a jelentéseket.",
@@ -40,6 +40,7 @@
   "nma_id": "A saját azonossága a LynkOmniban, minden eszközön ugyanaz.",
   "nma_inv": "Készítsen és küldjön számlákat, és lássa, mikor fizetik ki őket.",
   "nma_jobs": "Hirdessen állást, találjon munkát, és vegyen fel embereket.",
+  "nma_layout": "Rendezze el az üléseket, asztalokat, ágyakat, standokat és parkolókat, ahogyan szeretné.",
   "nma_letter": "Termékhírek, tippek és LynkOmni hírek e-mailben, csak ha kéri.",
   "nma_map": "Találjon helyeket, kérjen útvonalat, és rajzoljon kiszállítási területeket, internet nélkül is.",
   "nma_market": "Találjon és vásároljon minden kirakatból: üzletek, eladók és beszállítók egy helyen.",
@@ -54,8 +55,8 @@
   "nma_queue": "Adjon sorszámot, és szólítsa sorban az embereket tolongás nélkül.",
   "nma_recover": "Kövesse a sikertelen fizetéseket, hogy az ügyfelek újra fizethessenek.",
   "nma_rewards": "Jutalmazza a hűséges ügyfeleket pontokkal, ajánlatokkal és ajándékkártyákkal.",
+  "nma_rian": "A LynkAssist belsejében működő AI, amely nyílt kérdésekre válaszol, és ellenőrzi a számokat.",
   "nma_safety": "Jelentsen egy biztonsági problémát, és kapjon gyorsan segítséget.",
-  "nma_saver": "Minden hozzáadott csomaggal többet takarít meg.",
   "nma_school": "Iskola vezetése: osztályok, díjak, jegyek és szülők.",
   "nma_sdk": "Kész kódcsomagok alkalmazások készítéséhez.",
   "nma_sentry": "Kapjon riasztást lopásról, manipulálásról és eseményekről.",
@@ -69,6 +70,7 @@
   "nma_vcard": "Költésre szolgáló kártyák, amelyeket egy engedélyes partner bocsát ki.",
   "nma_vote": "Biztonságos szavazások és választások bármilyen csoportnak.",
   "nmi_what_a": "{name} ({plain}): {about}",
-  "nmi_what_q": "Mi az a {name}?"
+  "nmi_what_q": "Mi az a {name}?",
+  "nma_saver": "Minden hozzáadott csomaggal többet takarít meg."
  }
 }

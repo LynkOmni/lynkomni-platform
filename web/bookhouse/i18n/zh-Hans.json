@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "a6a2b38e8bdeb0251dad275d89f414adccaf152c3ad6ecc581f9c9de09a22bbd",
+ "source_sha256": "b5fd09bc7a9a1623ff4fa7e45c07cf40905eadaa7be8d42dc0f092ee2c6ad5a8",
  "texts": {
   "bh_alone": "没有网络。本手机只知道它自己检查过的票。",
   "bh_already": "此票已经办理过。",
@@ -40,6 +40,15 @@
   "bh_room": "您的房间：{name}",
   "bh_scan": "扫描票",
   "bh_started": "已经开始",
+  "bh_tr_alone": "没有网络。这部手机里有本班次的名单。",
+  "bh_tr_at": "我们现在在",
+  "bh_tr_off": "在这里下车：{n}",
+  "bh_tr_on": "在车上：{n}",
+  "bh_tr_open": "班次车票",
+  "bh_tr_other": "这张票是另一个班次的。",
+  "bh_tr_seat": "座位 {seat}，到 {stop}",
+  "bh_tr_stop": "这张票不适用于这段路。",
+  "bh_tr_wait": "还要在这里上车：{n}",
   "bh_wait": "错误代码太多。请等待 {n} 秒。",
   "bh_wait_how": "然后核对代码再试一次。"
  }

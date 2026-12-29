@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "16c0979db4c53673cc1b305171cbeea220a4afb4e6614df5aceb3f4409a60f2f",
+ "source_sha256": "a2a3e0ea3c27aeda7dd1bfd16a8d96052cb94a409d7c8cdc10c99f70152f2dbc",
  "texts": {
   "nm_academy": "Cursuri și formare",
   "nm_acc": "Contabilitate",
@@ -49,6 +49,7 @@
   "nm_inv": "Facturare",
   "nm_jobs": "Locuri de muncă și angajare",
   "nm_kiosk": "Chioșc de autoservire",
+  "nm_layout": "Așezarea scaunelor și meselor",
   "nm_letter": "Buletin informativ",
   "nm_map": "Hărți și indicații",
   "nm_market": "Piață online",
@@ -73,9 +74,9 @@
   "nm_recover": "Recuperarea plăților eșuate",
   "nm_renamed": "{old} are un nume nou: {name}. Nimic altceva nu se schimbă.",
   "nm_rewards": "Fidelizare",
+  "nm_rian": "Creier AI",
   "nm_safety": "Siguranță și raportare",
-  "nm_saver": "Reducere pentru mai multe planuri",
-  "nm_say": "Spune-l: {spoken}",
+  "nm_say": "Spuneți-l: {spoken}",
   "nm_school": "Administrarea școlii",
   "nm_sdk": "Kituri software",
   "nm_sentry": "Alerte de furt și incidente",
@@ -90,6 +91,7 @@
   "nm_vcard": "Carduri virtuale",
   "nm_vote": "Vot",
   "nm_welcome_start": "Începeți aici",
-  "nm_welcome_title": "Bun venit la {name}"
+  "nm_welcome_title": "Bun venit la {name}",
+  "nm_saver": "Reducere pentru mai multe planuri"
  }
 }

@@ -4,11 +4,11 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "ff556803738b7c1ffdf5ba2f8ab72afb0a8b1a2b76b88b2e0f95cd963939cfff",
+ "source_sha256": "4ea0214dfb3c9e4657a933556b559d74f9e36bb811fc3836732dcda1bc28292a",
  "texts": {
   "k_answer": "Ẹ sọ èrò yín",
   "k_answer_sub": "Ìwádìí",
-  "k_attend": "Forúkọ sílẹ̀ pé ẹ dé tàbí ẹ ń lọ",
+  "k_attend": "Ẹ forúkọ sílẹ̀ pé ẹ dé tàbí ẹ ń lọ",
   "k_attend_sub": "Wíwá síbi iṣẹ́",
   "k_camera": "Kámẹ́rà ń ṣiṣẹ́",
   "k_choose": "Ẹ yan ohun tí ẹ nílò.",
@@ -18,6 +18,7 @@
   "k_ticket": "Gba tíkẹ́ẹ̀tì",
   "k_ticket_sub": "Ìlà",
   "k_welcome": "Ẹ káàbọ̀",
-  "title": "LynkKiosk"
+  "title": "LynkKiosk",
+  "k_pay": "San owó fún olùpèsè"
  }
 }

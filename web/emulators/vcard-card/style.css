@@ -23,7 +23,6 @@ button[disabled] { opacity: .5; cursor: not-allowed; }
 .ic svg { width: 100%; height: 100%; display: block; }
 .chip .ic { width: 12px; height: 12px; }
 .issuer { border: 2px dashed var(--border-strong); border-radius: var(--radius-control); padding: 10px; display: flex; flex-direction: column; gap: 6px; background: var(--bg-subtle); }
-.masked { font: 700 18px var(--font-mono); letter-spacing: .1em; }
 .soon { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
 @media (prefers-reduced-motion: reduce) { .card3d { transition: none; } }
 /* MASTER UPDATE section 3: the twelve sample cards and Get a card */
@@ -35,3 +34,4 @@ button[disabled] { opacity: .5; cursor: not-allowed; }
 .fieldrow { display: grid; gap: 4px; margin: 6px 0; }
 .fieldrow select { min-height: 44px; border-radius: var(--radius-control); border: 1px solid var(--border-input); background: var(--bg-surface); color: var(--text-primary); font: inherit; padding: 0 8px; max-width: 100%; }
 .fields { margin: 6px 0; padding-inline-start: 18px; }
+.secretrow { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 12px; }

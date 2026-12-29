@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "873ff7481ff8370bbff0fd23486553df4c72060281b403b441b518a4d3d3528b",
+ "source_sha256": "31084aa19f1230a57e975301d6e44a07eb3445d4c0317a9859037cedca117b7e",
  "texts": {
   "nma_academy": "Ẹ ṣẹ̀dá kí ẹ sì kọ́ ẹ̀kọ́, pẹ̀lú àwọn ìdánilẹ́kọ̀ọ́ àti ìwé ẹ̀rí.",
   "nma_acc": "Ẹ jẹ́ kí ìwé owó, ìnáwó àti ìjábọ̀ yín wà létòlétò.",
@@ -40,6 +40,7 @@
   "nma_id": "Ìdánimọ̀ yín nínú LynkOmni, bákan náà lórí gbogbo ẹ̀rọ.",
   "nma_inv": "Ẹ ṣẹ̀dá kí ẹ sì fi ìwé ìdíyelé ránṣẹ́, kí ẹ rí ìgbà tí wọ́n bá san án.",
   "nma_jobs": "Ẹ gbé iṣẹ́ jáde, wá iṣẹ́ kí ẹ sì gba àwọn ènìyàn síṣẹ́.",
+  "nma_layout": "To àwọn àga, tábìlì, ibùsùn, ìsọ̀ àti ibùdó ọkọ̀ bí o ṣe fẹ́.",
   "nma_letter": "Ìròyìn tuntun nípa ọjà, ìmọ̀ràn àti ìròyìn LynkOmni nípasẹ̀ ímeèlì, nígbà tí ẹ bá béèrè nìkan.",
   "nma_map": "Ẹ wá ibi, gba ìtọ́sọ́nà kí ẹ sì ya agbègbè ìfijíṣẹ́, kódà láìsí íńtánẹ́ẹ̀tì.",
   "nma_market": "Ẹ wá kí ẹ sì rà láti gbogbo Storefront: àwọn ṣọ́ọ̀bù, olùtajà àti olùpèsè ní ibì kan.",
@@ -54,8 +55,8 @@
   "nma_queue": "Ẹ fún àwọn ènìyàn ní nọ́mbà, kí ẹ sì pè wọ́n lọ́kọ̀ọ̀kan, láìsí èrò púpọ̀.",
   "nma_recover": "Ẹ tẹ̀lé àwọn ìsanwó tó kùnà kí àwọn oníbàárà lè sanwó lẹ́ẹ̀kan sí i.",
   "nma_rewards": "San ẹ̀san fún àwọn oníbàárà olóòótọ́ pẹ̀lú àmì, ìpèsè àti káàdì ẹ̀bùn.",
+  "nma_rian": "AI inú LynkAssist tó ń dáhùn ìbéèrè ṣíṣí, tó sì ń ṣàyẹ̀wò iye.",
   "nma_safety": "Ẹ jábọ̀ ìṣòro ààbò kí ẹ sì gba ìrànlọ́wọ́ kíákíá.",
-  "nma_saver": "Fi púpọ̀ sí i pamọ́ pẹ̀lú ètò kọ̀ọ̀kan tí o bá fi kún un.",
   "nma_school": "Ẹ ṣàkóso ilé ìwé: kíláàsì, owó ilé ìwé, máàkì àti àwọn òbí.",
   "nma_sdk": "Àwọn ohun èlò kóòdù tó ti ṣetán fún kíkọ́ áàpù.",
   "nma_sentry": "Ẹ gba ìkìlọ̀ nípa olè, ìdàrúdàpọ̀ àti ìṣẹ̀lẹ̀.",
@@ -63,12 +64,13 @@
   "nma_stat": "Ẹ wo títà, èrè àti ìtẹ̀sí yín ní ojú kan.",
   "nma_status": "Ẹ wò bóyá gbogbo iṣẹ́ ń ṣiṣẹ́ déédéé.",
   "nma_stock": "Ẹ mọ ohun tí ẹ ní, ohun tó ń tà àti ohun tí ẹ máa tún pè.",
-  "nma_support": "Gba ìrànlọ́wọ́ láti ọ̀dọ̀ LynkOmni, tàbí ṣe àkóso tábìlì ìrànlọ́wọ́ fún àwọn oníbàárà rẹ.",
+  "nma_support": "Ẹ gba ìrànlọ́wọ́ láti ọ̀dọ̀ LynkOmni, tàbí ṣe àkóso tábìlì ìrànlọ́wọ́ fún àwọn oníbàárà yín.",
   "nma_survey": "Ẹ béèrè ìbéèrè kí ẹ sì gba ìdáhùn òtítọ́, lórí ayélujára tàbí láìsí rẹ̀.",
   "nma_trace": "Ẹ tẹ̀lé gbogbo ìgbésẹ̀ àṣẹ, ìfijíṣẹ́ àti ìbéèrè kọ̀ọ̀kan.",
   "nma_vcard": "Káàdì fún ìnáwó, tí alábàáṣiṣẹ́pọ̀ tó ní ìwé àṣẹ ń pèsè.",
   "nma_vote": "Ẹ ṣe ìdìbò àti ìbò tó ní ààbò fún ẹgbẹ́ èyíkéyìí.",
   "nmi_what_a": "{name} ({plain}): {about}",
-  "nmi_what_q": "Kí ni {name}?"
+  "nmi_what_q": "Kí ni {name}?",
+  "nma_saver": "Fi púpọ̀ sí i pamọ́ pẹ̀lú ètò kọ̀ọ̀kan tí o bá fi kún un."
  }
 }

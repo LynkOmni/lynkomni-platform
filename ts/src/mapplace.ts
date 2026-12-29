@@ -1,6 +1,9 @@
 /** The areas of the map on a device (MAP): the world's countries, towns and main roads and one city's streets, opened when first needed.
  *  It answers which country a point is in, which clocks are right there and what the nearest town is; it guesses nothing. Where two clocks
  *  are possible near a line between them, both are given. A real app gets its areas from LynkOmni's map store; this page carries a sample. */
+import { MAP_REG } from "./map.generated.js";
+import { mtfSample } from "./maptraffic.js";
+import type { LiveTraffic } from "./maptraffic.js";
 import { MpScene } from "./mapdraw.js";
 import type { MpAreaIn, MpLabelIn, MpLineIn, MpRoadClass } from "./mapdraw.js";
 import { mpOffsetMin } from "./mapgeo.js";
@@ -58,6 +61,9 @@ export class MapLand {
     });
     const la = at.map((p) => p[0]), lo = at.map((p) => p[1]); return { net: new MpNet(nodes, roads, this.made), far, part: new Map(at.map((_, i) => [i, top(i)])), lines, box: [Math.min(...la), Math.min(...lo), Math.max(...la), Math.max(...lo)] };
   }
+  /** Sample traffic, made new before it is too old to be used. */
+  traffic(t: number): LiveTraffic { const k = this.jam; if (k && t >= k.t && t - k.t < MAP_REG.traffic.sample_again_s) return k.live; this.jam = { t, live: mtfSample(this.city().net, t) }; return this.jam.live; }
+  private jam: { t: number; live: LiveTraffic } | null = null;
   city(): MlRoads { return (this.keep.city ??= this.build(this.src.streets, false)); }
   wide(): MlRoads { return (this.keep.wide ??= this.build(this.src.roads, true)); }
   inCity(p: LocPlace): boolean { const b = this.city().box; return p[0] >= b[0] && p[0] <= b[2] && p[1] >= b[1] && p[1] <= b[3]; }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "a0aaee7042164868b810552908191c9c87155a9c6618ecfc78da1819285654c7",
+ "source_sha256": "650d3f742721c2fa04387cfa0eb62debd0008835b664f9476694eaa5bf52e536",
  "texts": {
   "dc_all": "Itulau uma i se faila e tasi, mo meafaigaluega AI",
   "dc_answer": "Tali",
@@ -149,6 +149,7 @@
   "dc_x_day_used_up": "Ua uma valaʻau o le aso. E toe amata i le vaeluaga o le po UTC.",
   "dc_x_key_ended": "Ua uma le ki. Fai se mea fou.",
   "dc_x_key_stopped": "Na taofi le ki. Fai se mea fou.",
+  "dc_x_maintenance": "O loo matou galulue ai. E leai se mea na e sefeina e leiloa.",
   "dc_x_never_changes": "E lē toe suia lenei ituaiga faʻamaumauga pe a uma ona faia. Tusi se mea fou e faʻasaʻo ai.",
   "dc_x_never_here": "E lē faia lava lenei mea i se API. E faia e le tagata lava ia i LynkOmni.",
   "dc_x_no_consent": "E leʻi faʻatagaina e le pisinisi lenei mea. Fai i ai e ioe i Polokalama ua fesootai.",

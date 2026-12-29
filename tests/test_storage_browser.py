@@ -4,6 +4,7 @@ kept that is not listed fails. The website's Cookies page clears the visitor's o
 import glob, json, os, pathlib, unittest
 
 from core import storage as ST
+from tests.query_listen import Listen  # noqa: F401  LynkQuery by keys and by listening, in the job that has a browser
 
 try:
     from playwright.sync_api import sync_playwright
@@ -84,6 +85,7 @@ class WhatPagesReallyKeep(unittest.TestCase):
             for st in pg.evaluate("() => [...document.querySelectorAll('#stateButtons [data-state]')].map((b) => b.dataset.state)"):
                 first(False); pg.evaluate("(s) => document.querySelector(`#stateButtons [data-state=\"${s}\"]`).click()", st); pg.clock.run_for(50)
                 if not pg.locator("#screen [data-wait-area]").count(): continue
+                if pg.evaluate("() => document.querySelector('[data-ctl=\"online\"]')?.checked === false"): continue   # this state is shown without internet: a first opening waits and says so
                 want = pg.evaluate("() => document.querySelector('#screen').innerText.trim().length"); first(True); pg.clock.run_for(500)
                 if not pg.locator("#screen [class*=skel]").count(): empty.append(f"{page} {st}: no shape while it waits")
                 pg.clock.run_for(2_500)
@@ -121,6 +123,35 @@ class WhatPagesReallyKeep(unittest.TestCase):
         self.assertIsNone(pg.evaluate("() => localStorage.getItem('lynkomni.sounds.v1')"))
         self.assertEqual(pg.evaluate("() => localStorage.getItem('lynk.draft.note')"), "half")
         self.assertTrue(pg.query_selector("#choices [role=status]"))
+        ctx.close()
+
+    def test_answers_written_offline_survive_a_restart_sealed(self):
+        """LynkChat, cht_offline: an answer waits through a restart of the page; the store never holds its words; sent, it is gone."""
+        ctx = self.browser.new_context(viewport={"width": 1440, "height": 900})
+        pg = ctx.new_page()
+
+        def opened():
+            pg.goto("file://" + os.path.join(DIST, "lynkomni-owner-web.html"))
+            pg.wait_for_function("() => document.documentElement.dataset.ready || document.querySelector('[data-state=cht_offline]')")
+            pg.wait_for_timeout(2000)
+            pg.click('[data-state="cht_reach"]')
+            pg.fill("#cw_name", "Window")
+            pg.click('[data-act="of:cw:addlink"]')
+            pg.click('[data-act^="of:cw:guest:"]')
+            pg.click('[data-state="cht_offline"]')
+            pg.wait_for_selector("#cw_otext")
+        opened()
+        pg.fill("#cw_otext", "Kingfisher parcel at noon")
+        pg.click('[data-act^="of:cw:offwrite:"]')
+        pg.wait_for_function("() => Object.keys(localStorage).some((k) => k.startsWith('lynk.draft.chat.'))")
+        self.assertNotIn("Kingfisher", pg.evaluate("() => JSON.stringify({ ...localStorage })"))
+        self.assertEqual({k: v for k, v in pg.evaluate(READ).items() if any(not ST.item_for(k, x) for x in v)}, {})
+        opened()
+        pg.wait_for_function("() => document.querySelector('#cwDesk')?.textContent.includes('Kingfisher parcel at noon')")
+        pg.click('[data-act="of:cw:offback"]')
+        pg.wait_for_function("() => !Object.keys(localStorage).some((k) => k.startsWith('lynk.draft.chat.'))")
+        opened()
+        self.assertNotIn("Kingfisher", pg.inner_text("#cwDesk"))
         ctx.close()
 
 

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "16c0979db4c53673cc1b305171cbeea220a4afb4e6614df5aceb3f4409a60f2f",
+ "source_sha256": "a2a3e0ea3c27aeda7dd1bfd16a8d96052cb94a409d7c8cdc10c99f70152f2dbc",
  "texts": {
   "nm_academy": "Àwọn ẹ̀kọ́ àti ìdánilẹ́kọ̀ọ́",
   "nm_acc": "Ìṣirò owó",
@@ -49,6 +49,7 @@
   "nm_inv": "Ìwé owó",
   "nm_jobs": "Iṣẹ́ àti ìgbaniṣiṣẹ́",
   "nm_kiosk": "Kíósìkì ìṣiṣẹ́ ara-ẹni",
+  "nm_layout": "Ètò àga àti tábìlì",
   "nm_letter": "Ìwé ìròyìn",
   "nm_map": "Àwòrán ilẹ̀ àti ọ̀nà",
   "nm_market": "Ọjà orí ayélujára",
@@ -73,8 +74,8 @@
   "nm_recover": "Ìmúpadà ìsanwó tó kùnà",
   "nm_renamed": "{old} ní orúkọ tuntun: {name}. Kò sí ohun mìíràn tó yí padà.",
   "nm_rewards": "Ìdúróṣinṣin",
+  "nm_rian": "Ọpọlọ AI",
   "nm_safety": "Ààbò àti ìròyìn",
-  "nm_saver": "Ẹ̀dínwó fún ètò púpọ̀",
   "nm_say": "Bí a ṣe ń pè é: {spoken}",
   "nm_school": "Ìṣàkóso ilé-ìwé",
   "nm_sdk": "Irinṣẹ́ ètò",
@@ -90,6 +91,7 @@
   "nm_vcard": "Káàdì orí ayélujára",
   "nm_vote": "Ìdìbò",
   "nm_welcome_start": "Bẹ̀rẹ̀ níbí",
-  "nm_welcome_title": "Ẹ káàbọ̀ sí {name}"
+  "nm_welcome_title": "Ẹ káàbọ̀ sí {name}",
+  "nm_saver": "Ẹ̀dínwó fún ètò púpọ̀"
  }
 }

@@ -16,13 +16,12 @@ import { EmKit, kitFor, wireKit } from "../../../ts/src/emkit.js";
 import { EMULATOR_REGISTER } from "../../../ts/src/emulators.generated.js";
 import { watchNames } from "../../../ts/src/names.js";
 import { LiveGate } from "../../../ts/src/gatelive.js";
+import { VisitEnd } from "../../../ts/src/visitend.js";
 import { brandMark } from "../../../ts/src/brand.js";
 import { noticeHtml, wireNotices } from "../../../ts/src/errorbox.js";
 import { plainDigits } from "../../../ts/src/freetools.js";
 import { gvNotes } from "../../../ts/src/gateview.js";
 import { LiveFreeFlow } from "../../../ts/src/gateflowlive.js";
-import { VisitEnd } from "../../../ts/src/visitend.js";
-import type { VeLook } from "../../../ts/src/visitend.js";
 import { ReadAloud, readAloudHtml, readAloudNote } from "../../../ts/src/readaloud.js";
 
 declare const DATA: Build;
@@ -112,11 +111,6 @@ const screen = (): string => {
   if (S.step === "amount" && !V.acc) S.step = "home";
   return S.step === "amount" ? amount() : S.step === "find" ? findHtml() : S.step === "due" ? bill() : S.step === "cash" ? cash() : S.step === "card" ? card() : S.step === "done" ? done() : home();
 };
-/** One visit at a time (ts/src/visitend.ts): asks "Are you still there?" and ends a forgotten visit; notes already put in come back out first. A payment on its way holds the visit. */
-let WOKE = 0;
-const VE = new VisitEnd({ now: Date.now, place: () => (S.step === "done" ? "finished" : S.step === "home" && !V.speak && !V.help ? "start" : "visit"), busy: () => S.step === "card", draw: () => draw(), end: () => { if (V.put) giveBack(); clear(); S.step = "home"; draw(); } });
-const veLook = (): VeLook => ({ t, num: (n) => new Intl.NumberFormat(C.locale()).format(n), icon: (id) => icon(id), logo: brandMark(DATA.brand.places, "customer-welcome", S.dark, "kmark"), touch: DM.touch(), still: reducedMotion(),
-  cards: [["product-gate", "ga_k_pay", "ga_k_pay_sub"], ["ui-route", "ga_k_road", "ga_k_road_sub"], ["ui-pay-wallet", "ga_k_top", "ga_k_top_sub"]].map(([i, a, b]) => ({ icon: i!, title: t(a!), text: t(b!) })) });
 /** Touch or buttons only (DEVICE 48.17.14): a kiosk with physical buttons works with arrows, OK and Back alone. */
 const DM = new DeviceMode(DEVICES, "self-order-kiosk");
 const DEV = wireDevice(DM, { t, icon: (id) => icon(id), screen: () => document.getElementById("screen"), pad: () => document.getElementById("pad"), back: () => { act("back"); }, redraw: () => draw(), rtl: () => document.getElementById("screen")?.dir === "rtl" });
@@ -125,6 +119,10 @@ const KIT = new EmKit(EMULATOR_REGISTER, kitFor(EMULATOR_REGISTER, "gate.kiosk",
 const KW = wireKit(KIT, { t, icon: (id, cls) => icon(id, cls), online: () => S.online, redraw: () => draw() });
 let REFIT: (() => void) | undefined;
 const turnNow = (): void => turnDevice(DEVICES, { rig: $("#rig"), body: document.querySelector(".kiosk"), screens: [$("#screen")], turn: S.turn, width: 420, sidewaysWidth: 680, shape: { width: 1080, height: 1920, device: "self-order-kiosk" } }, REFIT);
+/** One visit at a time (ts/src/visitend.ts): asks "Are you still there?" and ends a forgotten visit. Notes already put in come back first. */
+let WOKE = 0;
+const VE = new VisitEnd({ now: Date.now, place: () => (S.step === "done" ? "finished" : S.step === "home" && !V.speak && !V.help ? "start" : "visit"), busy: () => S.step === "card", draw: () => draw(), end: () => { if (V.put) giveBack(); act("end"); } });
+const visitHtml = (): string => VE.html({ t, num: (n) => new Intl.NumberFormat(C.locale()).format(n), icon: (id) => icon(id), logo: brandMark(DATA.brand.places, "customer-welcome", S.dark, "kmark"), touch: DM.touch(), still: reducedMotion(), cards: [] });
 /** Back and Forward (NAVIGATION UPDATE 102): one visit; the start and the end of a visit clear the trail, a payment on its way holds it. */
 let TRAIL: ScreenTrail<Partial<typeof S>> | null = null;
 function startTrail(): void {
@@ -132,7 +130,7 @@ function startTrail(): void {
 }
 function draw(): void { drawScreen(); turnNow(); KW.after($("#screen")); wireNotices($("#screen")); if (S.step === "home" || S.step === "done") TRAIL?.clear("visit_end"); else TRAIL?.seen(); }
 function drawScreen(): void {
-  const el = $("#screen"); DEV.draw(el); el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); applyRoot(el, W); const asks = VE.html(veLook()), body = asks || screen(); el.innerHTML = `<div class="kbody">${body}</div><div class="kfoot">${asks ? "" : help()}</div>`; if (VE.state === "ask") el.querySelector<HTMLElement>('[data-act="ve:go"]')?.focus({ preventScroll: true });
+  const el = $("#screen"); DEV.draw(el); el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); applyRoot(el, W); const v = visitHtml(), body = v || screen(); el.innerHTML = `<div class="kbody">${body}</div><div class="kfoot">${help()}</div>`; if (v && VE.state === "ask") el.querySelector<HTMLElement>('[data-act="ve:go"]')?.focus({ preventScroll: true });
   $("#reader").setAttribute("aria-label", t("method_card"));
   const h = $("#hint"); applyRoot(h, W); h.innerHTML = S.step === "cash" ? `<span>${esc(t("ga_k_notes"))}</span><span class="notes">${gvNotes(due() - V.put).map((n) => `<button type="button" data-act="note:${n}">${esc(money(n))}</button>`).join("")}</span>` : "";
   const paper = $("#paper"); paper.hidden = S.step !== "done"; applyRoot(paper, W);
@@ -141,7 +139,9 @@ function drawScreen(): void {
 const fault = (msg: string, how: string): void => { V.msg = t(msg); V.how = t(how); };
 function paid(amount: number, change = 0): void { V.paid = amount; V.change = change; V.at = now(); V.card = ""; S.step = "done"; }
 function act(a: string): void {
-  const [k = "", v = ""] = a.split(":"); if (VE.act(a)) return; if (k !== "help" && k !== "ra") { V.msg = ""; V.how = ""; }
+  if (Date.now() - WOKE < 400) return;                       // the touch that woke the screen presses nothing under it
+  if (VE.act(a)) return;
+  const [k = "", v = ""] = a.split(":"); if (k !== "help" && k !== "ra") { V.msg = ""; V.how = ""; }
   if (k === "help") V.help = true;
   else if (k === "ra") { R.press("screen", [...document.querySelectorAll<HTMLElement>("#screen h2,#screen h3,#screen p,#screen .kchoice,#screen .primary")].map((e) => [...e.querySelectorAll("strong"), e].slice(0, 1).map((x) => x.textContent ?? "").join("")).join(". "), V.speak || S.lang); return; }
   else if (k === "own") V.speak = "";
@@ -182,8 +182,9 @@ function provider(): boolean {
 function panel(): void {
   $("#panel").innerHTML = panelHtml(["online", "fail", "country", "dark", "lang", "turn"], S, W, C) + DEV.control();
   $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
-  stateButtons($("#stateButtons"), ["start", "still-there", "welcome-screen", "find", "not_found", "to_pay", "nothing_due", "road_find", "no_charge", "road_to_pay", "top_up", "amount", "added", "own_language", "cash", "some_cash", "notes_back", "change", "card", "card_failed", "help_called", "help_waiting"], (k) => {
-    seed(); clear(); S.step = "home"; S.fail = false; S.online = true; TRAIL?.clear("visit_end"); VE.state = "live"; if (k === "still-there" || k === "welcome-screen") { if (k === "still-there") act("go:park"); VE.show(k === "still-there" ? "ask" : "welcome"); draw(); return; }
+  stateButtons($("#stateButtons"), ["start", "find", "not_found", "to_pay", "nothing_due", "road_find", "no_charge", "road_to_pay", "top_up", "amount", "added", "own_language", "cash", "some_cash", "notes_back", "change", "card", "card_failed", "help_called", "help_waiting", "still-there", "welcome-screen"], (k) => {
+    VE.state = "live"; WOKE = 0; seed(); clear(); S.step = "home"; S.fail = false; S.online = true; TRAIL?.clear("visit_end");
+    if (k === "still-there" || k === "welcome-screen") { if (k === "still-there") act("go:park"); VE.show(k === "still-there" ? "ask" : "welcome"); draw(); return; }
     if (k === "find" || k === "not_found") act("go:park"); if (k === "not_found") { V.plate = "LK 000"; act("find"); }
     if (["to_pay", "cash", "some_cash", "notes_back", "change", "card", "card_failed"].includes(k)) { act("go:park"); act("scan"); }
     if (k === "nothing_due") { act("go:park"); V.ticket = FRESH.slice(2); act("find"); }
@@ -192,13 +193,12 @@ function panel(): void {
     if (k === "own_language") V.speak = S.lang === "fr" ? "en" : "fr";
     if (["cash", "some_cash", "notes_back", "change"].includes(k)) act("pay:cash"); if (k === "some_cash" || k === "notes_back") act("note:500"); if (k === "notes_back") act("back"); if (k === "change") act("note:1000");
     if (k === "card") act("pay:contactless"); if (k === "card_failed") { fault("ga_k_failed", "ga_k_failed_how"); }
-    if (k === "help_called" || k === "help_waiting") act("help"); if (k === "help_waiting") S.online = false; draw();
+    if (k === "help_called" || k === "help_waiting") act("help"); if (k === "help_waiting") { S.online = false; panel(); } draw();
   });
 }
 function main(): void {
   S.country = DATA.packOrder[0] ?? ""; seed(); panel(); draw();
   for (const k of ["pointerdown", "keydown"] as const) document.addEventListener(k, (e) => { if (!e.isTrusted || (e.target as HTMLElement).closest?.("#panel, #stateButtons")) return; if (VE.touch()) { WOKE = Date.now(); if (k === "keydown") { e.preventDefault(); e.stopImmediatePropagation(); } } }, true);
-  document.addEventListener("click", (e) => { if (e.isTrusted && Date.now() - WOKE < 700 && (e.target as HTMLElement).closest("#screen")) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);   // the first touch only wakes the screen
   document.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("[data-act]"); if (b && DEV.act(b.dataset["act"] ?? "")) return; if (b && !b.hasAttribute("disabled")) act(b.dataset["act"] ?? ""); });
   $("#screen").addEventListener("change", (e) => { const el = e.target as HTMLSelectElement; if (el.matches("[data-lang-pick]")) { V.speak = el.value; draw(); } });
   $("#screen").addEventListener("input", (e) => { const el = e.target as HTMLInputElement, f = el.dataset["field"]; if (f === "plate" || f === "ticket") V[f] = plain(el.value).slice(0, 40); });
@@ -210,7 +210,7 @@ function main(): void {
   document.addEventListener("keydown", (e) => { if (DEV.key(e)) return; if (e.key === "Enter" && (e.target as HTMLElement).closest("#kPlate,#kTicket")) act("find"); });
   window.setInterval(() => {
     S.ticks += 1; LOG.tick(S.online, false, S.ticks, () => undefined); if (provider()) draw();
-    VE.tick();
+    VE.tick();   // the person walked away: nothing of theirs stays on the screen
   }, 400);
   REFIT = fitRig($("#rig"), 420); turnNow();
 }

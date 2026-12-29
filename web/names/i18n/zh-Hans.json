@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "16c0979db4c53673cc1b305171cbeea220a4afb4e6614df5aceb3f4409a60f2f",
+ "source_sha256": "a2a3e0ea3c27aeda7dd1bfd16a8d96052cb94a409d7c8cdc10c99f70152f2dbc",
  "texts": {
   "nm_academy": "课程与培训",
   "nm_acc": "记账",
@@ -49,6 +49,7 @@
   "nm_inv": "开票",
   "nm_jobs": "招聘与求职",
   "nm_kiosk": "自助服务终端",
+  "nm_layout": "座位与桌子布局图",
   "nm_letter": "新闻通讯",
   "nm_map": "地图和路线",
   "nm_market": "在线市场",
@@ -73,8 +74,8 @@
   "nm_recover": "挽回失败付款",
   "nm_renamed": "{old} 有了新名称：{name}。其他一切不变。",
   "nm_rewards": "会员积分",
+  "nm_rian": "AI 大脑",
   "nm_safety": "安全与举报",
-  "nm_saver": "多套餐折扣",
   "nm_say": "读法：{spoken}",
   "nm_school": "学校管理",
   "nm_sdk": "软件工具包",
@@ -90,6 +91,7 @@
   "nm_vcard": "虚拟卡",
   "nm_vote": "投票",
   "nm_welcome_start": "从这里开始",
-  "nm_welcome_title": "欢迎使用 {name}"
+  "nm_welcome_title": "欢迎使用 {name}",
+  "nm_saver": "多套餐折扣"
  }
 }

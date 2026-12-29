@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "29876337dc7b676df8fbeaba20fb183e2f0f3aaff701f5bb8143015c91df21f5",
+ "source_sha256": "b6f1629945526b5853b8a90ed69fdbd80933c3972b097fba2933eb9296f2fd2c",
  "texts": {
   "ch_answered": "Besvart",
   "ch_assist_first": "LynkAssist svarer først. Et menneske er ett trykk unna.",
@@ -59,6 +59,7 @@
   "ch_id_supervisor": "{name} · LynkSupport · Teamleder",
   "ch_id_support": "{name} · LynkSupport",
   "ch_id_verified": "Verifisert",
+  "ch_line_business_joined": "{name} ble med i chatten",
   "ch_line_joined": "{name} fra LynkSupport ble med i chatten",
   "ch_line_left": "{name} forlot chatten. LynkAssist er tilbake.",
   "ch_line_passed": "{from} sendte deg videre til {to} i {team}. {to} har hele samtalen, så du trenger ikke å gjenta noe.",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fa",
  "native": "فارسی",
- "source_sha256": "a07bf8a3bb82232e144bad899c6519c74d7625dea02f4f8b31e1879d3fa9bab3",
+ "source_sha256": "2cacc215aa9249087f2b3329daad087a1893f827febed56005834b2b60048e79",
  "texts": {
   "wl_add": "افزودن",
   "wl_again": "خرید دوباره",
@@ -70,6 +70,7 @@
   "wl_s_milk": "شیر",
   "wl_s_words": "نوش جان، یک قهوه!",
   "wl_sample_gift": "هدیهٔ نمونه",
+  "wl_say_from": "بگو که از طرف من است",
   "wl_scan": "اسکن یک کالا",
   "wl_self": "خودتان اسکن و پرداخت کنید",
   "wl_self_why": "هنگام خرید کالاها را اسکن کنید، با تلفن بپردازید و از صندوق بگذرید.",

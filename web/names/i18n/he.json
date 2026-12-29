@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "16c0979db4c53673cc1b305171cbeea220a4afb4e6614df5aceb3f4409a60f2f",
+ "source_sha256": "a2a3e0ea3c27aeda7dd1bfd16a8d96052cb94a409d7c8cdc10c99f70152f2dbc",
  "texts": {
   "nm_academy": "קורסים והדרכה",
   "nm_acc": "הנהלת חשבונות",
@@ -49,6 +49,7 @@
   "nm_inv": "חשבוניות",
   "nm_jobs": "משרות וגיוס",
   "nm_kiosk": "עמדת שירות עצמי",
+  "nm_layout": "פריסת מושבים ושולחנות",
   "nm_letter": "ניוזלטר",
   "nm_map": "מפות והוראות הגעה",
   "nm_market": "שוק מקוון",
@@ -73,8 +74,8 @@
   "nm_recover": "שחזור תשלומים שנכשלו",
   "nm_renamed": "ל־{old} יש שם חדש: {name}. שום דבר אחר לא משתנה.",
   "nm_rewards": "נאמנות",
+  "nm_rian": "מוח AI",
   "nm_safety": "בטיחות ודיווח",
-  "nm_saver": "הנחה על כמה תוכניות",
   "nm_say": "הגייה: {spoken}",
   "nm_school": "ניהול בית ספר",
   "nm_sdk": "ערכות תוכנה",
@@ -90,6 +91,7 @@
   "nm_vcard": "כרטיסים וירטואליים",
   "nm_vote": "הצבעה",
   "nm_welcome_start": "מתחילים כאן",
-  "nm_welcome_title": "ברוכים הבאים ל־{name}"
+  "nm_welcome_title": "ברוכים הבאים ל־{name}",
+  "nm_saver": "הנחה על כמה תוכניות"
  }
 }

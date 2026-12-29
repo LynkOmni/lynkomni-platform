@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "16c0979db4c53673cc1b305171cbeea220a4afb4e6614df5aceb3f4409a60f2f",
+ "source_sha256": "a2a3e0ea3c27aeda7dd1bfd16a8d96052cb94a409d7c8cdc10c99f70152f2dbc",
  "texts": {
   "nm_academy": "Mga kurso at pagsasanay",
   "nm_acc": "Accounting",
@@ -49,6 +49,7 @@
   "nm_inv": "Pag-invoice",
   "nm_jobs": "Mga trabaho at pag-hire",
   "nm_kiosk": "Self-service kiosk",
+  "nm_layout": "Ayos ng upuan at mesa",
   "nm_letter": "Newsletter",
   "nm_map": "Mga mapa at direksyon",
   "nm_market": "Pamilihan",
@@ -73,8 +74,8 @@
   "nm_recover": "Pagbawi ng bigong bayad",
   "nm_renamed": "May bagong pangalan ang {old}: {name}. Walang ibang nagbabago.",
   "nm_rewards": "Loyalty",
+  "nm_rian": "Utak ng AI",
   "nm_safety": "Kaligtasan at pag-uulat",
-  "nm_saver": "Diskuwento sa maraming plano",
   "nm_say": "Bigkasin: {spoken}",
   "nm_school": "Pamamahala ng paaralan",
   "nm_sdk": "Mga software kit",
@@ -90,6 +91,7 @@
   "nm_vcard": "Virtual na card",
   "nm_vote": "Pagboto",
   "nm_welcome_start": "Magsimula rito",
-  "nm_welcome_title": "Maligayang pagdating sa {name}"
+  "nm_welcome_title": "Maligayang pagdating sa {name}",
+  "nm_saver": "Diskuwento sa maraming plano"
  }
 }

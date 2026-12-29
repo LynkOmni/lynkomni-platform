@@ -137,7 +137,8 @@
     "svc_chat_channels",
     "ads_network",
     "campaign_email",
-    "campaign_text"
+    "campaign_text",
+    "ad_platforms"
    ]
   },
   {
@@ -176,7 +177,8 @@
   {
    "id": "lynkmap",
    "slots": [
-    "geo_lookup"
+    "geo_lookup",
+    "traffic_data"
    ]
   },
   {
@@ -213,7 +215,9 @@
   {
    "id": "lynkgate",
    "slots": [
-    "svc_transport_billers"
+    "svc_transport_billers",
+    "toll_network",
+    "emission_register"
    ]
   },
   {

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "29876337dc7b676df8fbeaba20fb183e2f0f3aaff701f5bb8143015c91df21f5",
+ "source_sha256": "b6f1629945526b5853b8a90ed69fdbd80933c3972b097fba2933eb9296f2fd2c",
  "texts": {
   "ch_answered": "回答済み",
   "ch_assist_first": "まず LynkAssist が答えます。担当者にはワンタップでつながります。",
@@ -59,6 +59,7 @@
   "ch_id_supervisor": "{name} · LynkSupport · スーパーバイザー",
   "ch_id_support": "{name} · LynkSupport",
   "ch_id_verified": "認証済み",
+  "ch_line_business_joined": "{name}さんがチャットに参加しました",
   "ch_line_joined": "LynkSupportの{name}がチャットに参加しました",
   "ch_line_left": "{name}がチャットを退出しました。LynkAssistが戻りました。",
   "ch_line_passed": "{from}が{team}の{to}に引き継ぎました。{to}は会話の全体を把握しているので、同じ説明をくり返す必要はありません。",

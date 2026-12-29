@@ -47,7 +47,7 @@
   "ac_cards": "Hatırlama kartları",
   "ac_cards_due": "Bugün tekrar edilecek kartlar: {n}",
   "ac_cards_rule": "Bildiğiniz kartlar sonra geri gelir. Diğerleri yarın geri gelir.",
-  "ac_cert_code": "Kodu kontrol et",
+  "ac_cert_code": "Kontrol kodu",
   "ac_cert_expired": "Süresi doldu",
   "ac_cert_expiring": "Yakında bitiyor",
   "ac_cert_rule": "Herkes bir sertifikayı koduyla kontrol edebilir. Notlarınız asla görünmez.",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ckb",
  "native": "کوردی",
- "source_sha256": "16c0979db4c53673cc1b305171cbeea220a4afb4e6614df5aceb3f4409a60f2f",
+ "source_sha256": "a2a3e0ea3c27aeda7dd1bfd16a8d96052cb94a409d7c8cdc10c99f70152f2dbc",
  "texts": {
   "nm_academy": "خول و ڕاهێنان",
   "nm_acc": "ژمێریاری",
@@ -49,6 +49,7 @@
   "nm_inv": "پسوولەکردن",
   "nm_jobs": "کار و دامەزراندن",
   "nm_kiosk": "کیۆسکی خۆخزمەتگوزاری",
+  "nm_layout": "نەخشەی کورسی و مێز",
   "nm_letter": "هەواڵنامە",
   "nm_map": "نەخشە و ڕێنیشاندان",
   "nm_market": "بازاڕ",
@@ -73,8 +74,8 @@
   "nm_recover": "گەڕاندنەوەی پارەدانی شکستخواردوو",
   "nm_renamed": "{old} ناوێکی نوێی هەیە: {name}. هیچی تر ناگۆڕێت.",
   "nm_rewards": "دڵسۆزی",
+  "nm_rian": "مێشکی AI",
   "nm_safety": "سەلامەتی و ڕاپۆرت",
-  "nm_saver": "داشکاندن بۆ چەند پلانێک",
   "nm_say": "بەم شێوەیە بیڵێ: {spoken}",
   "nm_school": "بەڕێوەبردنی قوتابخانە",
   "nm_sdk": "کیتی نەرمەکاڵا",
@@ -90,6 +91,7 @@
   "nm_vcard": "کارتی مەجازی",
   "nm_vote": "دەنگدان",
   "nm_welcome_start": "لێرەوە دەست پێبکە",
-  "nm_welcome_title": "بەخێربێیت بۆ {name}"
+  "nm_welcome_title": "بەخێربێیت بۆ {name}",
+  "nm_saver": "داشکاندن بۆ چەند پلانێک"
  }
 }

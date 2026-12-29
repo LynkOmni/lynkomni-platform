@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "16c0979db4c53673cc1b305171cbeea220a4afb4e6614df5aceb3f4409a60f2f",
+ "source_sha256": "a2a3e0ea3c27aeda7dd1bfd16a8d96052cb94a409d7c8cdc10c99f70152f2dbc",
  "texts": {
   "nm_academy": "Kozi na mafunzo",
   "nm_acc": "Uhasibu",
@@ -49,6 +49,7 @@
   "nm_inv": "Ankara",
   "nm_jobs": "Ajira na kuajiri",
   "nm_kiosk": "Kioski cha kujihudumia",
+  "nm_layout": "Mpangilio wa viti na meza",
   "nm_letter": "Jarida la habari",
   "nm_map": "Ramani na maelekezo",
   "nm_market": "Soko la mtandaoni",
@@ -73,8 +74,8 @@
   "nm_recover": "Kurejesha malipo yaliyoshindwa",
   "nm_renamed": "{old} ina jina jipya: {name}. Hakuna kingine kinachobadilika.",
   "nm_rewards": "Uaminifu",
+  "nm_rian": "Ubongo wa AI",
   "nm_safety": "Usalama na kuripoti",
-  "nm_saver": "Punguzo la mipango mingi",
   "nm_say": "Hutamkwa hivi: {spoken}",
   "nm_school": "Usimamizi wa shule",
   "nm_sdk": "Vifaa vya programu",
@@ -90,6 +91,7 @@
   "nm_vcard": "Kadi pepe",
   "nm_vote": "Upigaji kura",
   "nm_welcome_start": "Anza hapa",
-  "nm_welcome_title": "Karibu kwenye {name}"
+  "nm_welcome_title": "Karibu kwenye {name}",
+  "nm_saver": "Punguzo la mipango mingi"
  }
 }

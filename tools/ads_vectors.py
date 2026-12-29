@@ -31,6 +31,8 @@ def build():
                        {"country_on": True, "audience": "child", "hosting": True}):
                 a = {"place": place, "screen": screen, **kw}
                 cases.append({"a": a, "expect": _try(A.may_show, **a)})
+    for left, at in ((1, 100), (0, 99), (5, 101), (5, 100)):                       # a screen without internet and what it was lent until minute 100
+        a = {"place": "pos_idle", "screen": None, "country_on": True, "held": {"left": left, "until": 100}, "at": at}; cases.append({"a": a, "expect": _try(A.may_show, **a)})
     seen = [(50, 1000), (49, 5000), (100, 999), (None, None), (75, 1200)]
     return {"version": 1, "description": "Device-side ad rules (ADS UPDATE 79). services/ads.py is the reference.",
             "may_show": cases, "counts": [{"a": list(v), "expect": A.counts(*v)} for v in seen]}

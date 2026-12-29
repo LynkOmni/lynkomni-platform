@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "873ff7481ff8370bbff0fd23486553df4c72060281b403b441b518a4d3d3528b",
+ "source_sha256": "31084aa19f1230a57e975301d6e44a07eb3445d4c0317a9859037cedca117b7e",
  "texts": {
   "nma_academy": "Lag og ta kurs med leksjoner og kursbevis.",
   "nma_acc": "Hold regnskap, utgifter og rapporter i orden.",
@@ -40,6 +40,7 @@
   "nma_id": "Din egen identitet i LynkOmni, den samme på hver enhet.",
   "nma_inv": "Lag og send fakturaer og se når de blir betalt.",
   "nma_jobs": "Legg ut jobber, finn arbeid og ansett folk.",
+  "nma_layout": "Sett opp seter, bord, senger, boder og parkering slik du vil.",
   "nma_letter": "Produktnyheter, tips og nyheter fra LynkOmni på e-post, bare når du ber om det.",
   "nma_map": "Finn steder, få veibeskrivelse og tegn leveringsområder, også uten internett.",
   "nma_market": "Finn og kjøp fra hvert utstillingsvindu: butikker, selgere og leverandører på ett sted.",
@@ -54,8 +55,8 @@
   "nma_queue": "Del ut kølapper og rop opp folk etter tur, uten trengsel.",
   "nma_recover": "Følg opp mislykkede betalinger så kundene kan betale igjen.",
   "nma_rewards": "Belønn lojale kunder med poeng, tilbud og gavekort.",
+  "nma_rian": "KI-en i LynkAssist som svarer på åpne spørsmål og kontrollerer tall.",
   "nma_safety": "Meld fra om et sikkerhetsproblem og få hjelp raskt.",
-  "nma_saver": "Spar mer for hvert abonnement du legger til.",
   "nma_school": "Driv en skole: klasser, avgifter, karakterer og foreldre.",
   "nma_sdk": "Ferdige kodepakker for å lage apper.",
   "nma_sentry": "Få varsler om tyveri, manipulering og hendelser.",
@@ -69,6 +70,7 @@
   "nma_vcard": "Kort for kjøp, utstedt av en lisensiert partner.",
   "nma_vote": "Gjennomfør sikre avstemninger og valg for enhver gruppe.",
   "nmi_what_a": "{name} ({plain}): {about}",
-  "nmi_what_q": "Hva er {name}?"
+  "nmi_what_q": "Hva er {name}?",
+  "nma_saver": "Spar mer for hvert abonnement du legger til."
  }
 }

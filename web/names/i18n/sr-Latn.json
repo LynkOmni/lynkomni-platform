@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr-Latn",
  "native": "Srpski (latinica)",
- "source_sha256": "16c0979db4c53673cc1b305171cbeea220a4afb4e6614df5aceb3f4409a60f2f",
+ "source_sha256": "a2a3e0ea3c27aeda7dd1bfd16a8d96052cb94a409d7c8cdc10c99f70152f2dbc",
  "texts": {
   "nm_academy": "Kursevi i obuka",
   "nm_acc": "Računovodstvo",
@@ -49,6 +49,7 @@
   "nm_inv": "Fakturisanje",
   "nm_jobs": "Poslovi i zapošljavanje",
   "nm_kiosk": "Kiosk za samouslugu",
+  "nm_layout": "Raspored sedišta i stolova",
   "nm_letter": "Bilten",
   "nm_map": "Mape i putanje",
   "nm_market": "Pijaca",
@@ -73,8 +74,8 @@
   "nm_recover": "Naplata neuspelih plaćanja",
   "nm_renamed": "{old} ima novo ime: {name}. Ništa drugo se ne menja.",
   "nm_rewards": "Lojalnost",
+  "nm_rian": "AI mozak",
   "nm_safety": "Bezbednost i prijave",
-  "nm_saver": "Popust za više planova",
   "nm_say": "Izgovor: {spoken}",
   "nm_school": "Upravljanje školom",
   "nm_sdk": "Programski paketi",
@@ -90,6 +91,7 @@
   "nm_vcard": "Virtuelne kartice",
   "nm_vote": "Glasanje",
   "nm_welcome_start": "Počnite ovde",
-  "nm_welcome_title": "Dobro došli u {name}"
+  "nm_welcome_title": "Dobro došli u {name}",
+  "nm_saver": "Popust za više planova"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "16c0979db4c53673cc1b305171cbeea220a4afb4e6614df5aceb3f4409a60f2f",
+ "source_sha256": "a2a3e0ea3c27aeda7dd1bfd16a8d96052cb94a409d7c8cdc10c99f70152f2dbc",
  "texts": {
   "nm_academy": "コースと研修",
   "nm_acc": "会計",
@@ -49,6 +49,7 @@
   "nm_inv": "請求",
   "nm_jobs": "求人と採用",
   "nm_kiosk": "セルフサービス端末",
+  "nm_layout": "座席とテーブルの配置図",
   "nm_letter": "ニュースレター",
   "nm_map": "地図と道案内",
   "nm_market": "マーケットプレイス",
@@ -73,8 +74,8 @@
   "nm_recover": "失敗した支払いの回収",
   "nm_renamed": "{old} の新しい名前は {name} です。ほかは何も変わりません。",
   "nm_rewards": "ポイント",
+  "nm_rian": "AI の頭脳",
   "nm_safety": "安全と通報",
-  "nm_saver": "複数プランの割引",
   "nm_say": "読み方：{spoken}",
   "nm_school": "学校運営",
   "nm_sdk": "ソフトウェアキット",
@@ -90,6 +91,7 @@
   "nm_vcard": "バーチャルカード",
   "nm_vote": "投票",
   "nm_welcome_start": "ここから始める",
-  "nm_welcome_title": "{name} へようこそ"
+  "nm_welcome_title": "{name} へようこそ",
+  "nm_saver": "複数プランの割引"
  }
 }

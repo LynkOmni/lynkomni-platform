@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "a07bf8a3bb82232e144bad899c6519c74d7625dea02f4f8b31e1879d3fa9bab3",
+ "source_sha256": "2cacc215aa9249087f2b3329daad087a1893f827febed56005834b2b60048e79",
  "texts": {
   "wl_add": "ያክሉ",
   "wl_again": "እንደገና ይግዙ",
@@ -70,6 +70,7 @@
   "wl_s_milk": "ወተት",
   "wl_s_words": "ቡና ይደሰቱ!",
   "wl_sample_gift": "የናሙና ስጦታ",
+  "wl_say_from": "ከእኔ መሆኑን ተናገር",
   "wl_scan": "ዕቃ ይቃኙ",
   "wl_self": "ራስዎ ይቃኙ እና ይክፈሉ",
   "wl_self_why": "እየገዙ ዕቃዎችን ይቃኙ፣ በስልክዎ ይክፈሉ እና መክፈያውን ይዝለሉ።",

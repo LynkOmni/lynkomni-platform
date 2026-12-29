@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "29876337dc7b676df8fbeaba20fb183e2f0f3aaff701f5bb8143015c91df21f5",
+ "source_sha256": "b6f1629945526b5853b8a90ed69fdbd80933c3972b097fba2933eb9296f2fd2c",
  "texts": {
   "ch_answered": "Ua tali",
   "ch_assist_first": "E tali muamua LynkAssist. E tasi le paʻi e oʻo atu ai i se tagata.",
@@ -59,6 +59,7 @@
   "ch_id_supervisor": "{name} · LynkSupport · Supavaisa",
   "ch_id_support": "{name} · LynkSupport",
   "ch_id_verified": "Ua faʻamaonia",
+  "ch_line_business_joined": "Ua auai {name} i le talanoaga",
   "ch_line_joined": "Ua auai {name} mai le LynkSupport i le talanoaga",
   "ch_line_left": "Ua tuʻua e {name} le talanoaga. Ua toe foʻi mai le LynkAssist.",
   "ch_line_passed": "Ua tuʻuina atu oe e {from} iā {to} i le {team}. O loʻo iā {to} le talanoaga atoa, o lea e te lē toe taʻua ai se mea.",

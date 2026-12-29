@@ -1,0 +1,1859 @@
+{
+ "$comment": "Made by tools/seat_orders_vectors.py from core/seat_orders.py; ts/test/seatorder.test.ts holds ts/src/seatorder.ts against it.",
+ "cases": [
+  {
+   "out": [
+    {
+     "bring": [],
+     "menu": {
+      "leaflet": {
+       "left": 5,
+       "price": 0
+      },
+      "popcorn": {
+       "left": 2,
+       "price": 300
+      },
+      "water": {
+       "left": 9,
+       "price": 100
+      }
+     },
+     "orders": [
+      {
+       "at": 1000000,
+       "id": "a",
+       "items": [
+        [
+         "popcorn",
+         2,
+         300
+        ],
+        [
+         "water",
+         1,
+         100
+        ]
+       ],
+       "owed": 0,
+       "pay": "online",
+       "place": "A1",
+       "state": "waiting",
+       "ticket": "t1",
+       "total": 700
+      }
+     ],
+     "why": ""
+    },
+    {
+     "bring": [],
+     "menu": {
+      "leaflet": {
+       "left": 5,
+       "price": 0
+      },
+      "popcorn": {
+       "left": 2,
+       "price": 300
+      },
+      "water": {
+       "left": 9,
+       "price": 100
+      }
+     },
+     "orders": [
+      {
+       "at": 1000000,
+       "id": "a",
+       "items": [
+        [
+         "popcorn",
+         2,
+         300
+        ],
+        [
+         "water",
+         1,
+         100
+        ]
+       ],
+       "owed": 0,
+       "pay": "online",
+       "place": "A1",
+       "state": "waiting",
+       "ticket": "t1",
+       "total": 700
+      }
+     ],
+     "why": "state"
+    },
+    {
+     "bring": [],
+     "menu": {
+      "leaflet": {
+       "left": 5,
+       "price": 0
+      },
+      "popcorn": {
+       "left": 2,
+       "price": 300
+      },
+      "water": {
+       "left": 9,
+       "price": 100
+      }
+     },
+     "orders": [
+      {
+       "at": 1000000,
+       "id": "a",
+       "items": [
+        [
+         "popcorn",
+         2,
+         300
+        ],
+        [
+         "water",
+         1,
+         100
+        ]
+       ],
+       "owed": 0,
+       "pay": "online",
+       "place": "A1",
+       "state": "waiting",
+       "ticket": "t1",
+       "total": 700
+      }
+     ],
+     "why": "number"
+    },
+    {
+     "bring": [
+      {
+       "at": 1000000,
+       "cash": 0,
+       "id": "a",
+       "items": [
+        [
+         "popcorn",
+         2
+        ],
+        [
+         "water",
+         1
+        ]
+       ],
+       "place": "A1",
+       "state": "paid"
+      }
+     ],
+     "menu": {
+      "leaflet": {
+       "left": 5,
+       "price": 0
+      },
+      "popcorn": {
+       "left": 2,
+       "price": 300
+      },
+      "water": {
+       "left": 9,
+       "price": 100
+      }
+     },
+     "orders": [
+      {
+       "at": 1000000,
+       "id": "a",
+       "items": [
+        [
+         "popcorn",
+         2,
+         300
+        ],
+        [
+         "water",
+         1,
+         100
+        ]
+       ],
+       "owed": 0,
+       "pay": "online",
+       "place": "A1",
+       "state": "paid",
+       "ticket": "t1",
+       "total": 700
+      }
+     ],
+     "why": ""
+    },
+    {
+     "bring": [
+      {
+       "at": 1000000,
+       "cash": 0,
+       "id": "a",
+       "items": [
+        [
+         "popcorn",
+         2
+        ],
+        [
+         "water",
+         1
+        ]
+       ],
+       "place": "A1",
+       "state": "paid"
+      }
+     ],
+     "menu": {
+      "leaflet": {
+       "left": 5,
+       "price": 0
+      },
+      "popcorn": {
+       "left": 2,
+       "price": 300
+      },
+      "water": {
+       "left": 9,
+       "price": 100
+      }
+     },
+     "orders": [
+      {
+       "at": 1000000,
+       "id": "a",
+       "items": [
+        [
+         "popcorn",
+         2,
+         300
+        ],
+        [
+         "water",
+         1,
+         100
+        ]
+       ],
+       "owed": 0,
+       "pay": "online",
+       "place": "A1",
+       "state": "paid",
+       "ticket": "t1",
+       "total": 700
+      }
+     ],
+     "why": ""
+    },
+    {
+     "bring": [
+      {
+       "at": 1000000,
+       "cash": 0,
+       "id": "a",
+       "items": [
+        [
+         "popcorn",
+         2
+        ],
+        [
+         "water",
+         1
+        ]
+       ],
+       "place": "A1",
+       "state": "making"
+      }
+     ],
+     "menu": {
+      "leaflet": {
+       "left": 5,
+       "price": 0
+      },
+      "popcorn": {
+       "left": 2,
+       "price": 300
+      },
+      "water": {
+       "left": 9,
+       "price": 100
+      }
+     },
+     "orders": [
+      {
+       "at": 1000000,
+       "id": "a",
+       "items": [
+        [
+         "popcorn",
+         2,
+         300
+        ],
+        [
+         "water",
+         1,
+         100
+        ]
+       ],
+       "owed": 0,
+       "pay": "online",
+       "place": "A1",
+       "state": "making",
+       "ticket": "t1",
+       "total": 700
+      }
+     ],
+     "why": ""
+    },
+    {
+     "bring": [],
+     "menu": {
+      "leaflet": {
+       "left": 5,
+       "price": 0
+      },
+      "popcorn": {
+       "left": 2,
+       "price": 300
+      },
+      "water": {
+       "left": 9,
+       "price": 100
+      }
+     },
+     "orders": [
+      {
+       "at": 1000000,
+       "id": "a",
+       "items": [
+        [
+         "popcorn",
+         2,
+         300
+        ],
+        [
+         "water",
+         1,
+         100
+        ]
+       ],
+       "owed": 0,
+       "pay": "online",
+       "place": "A1",
+       "state": "given",
+       "ticket": "t1",
+       "total": 700
+      }
+     ],
+     "why": ""
+    },
+    {
+     "bring": [],
+     "menu": {
+      "leaflet": {
+       "left": 5,
+       "price": 0
+      },
+      "popcorn": {
+       "left": 2,
+       "price": 300
+      },
+      "water": {
+       "left": 9,
+       "price": 100
+      }
+     },
+     "orders": [
+      {
+       "at": 1000000,
+       "id": "a",
+       "items": [
+        [
+         "popcorn",
+         2,
+         300
+        ],
+        [
+         "water",
+         1,
+         100
+        ]
+       ],
+       "owed": 0,
+       "pay": "online",
+       "place": "A1",
+       "state": "given",
+       "ticket": "t1",
+       "total": 700
+      }
+     ],
+     "why": "state"
+    }
+   ],
+   "steps": [
+    [
+     "order",
+     "a",
+     "t1",
+     "A1",
+     {
+      "popcorn": 2,
+      "water": 1
+     },
+     "online",
+     1000000
+    ],
+    [
+     "step",
+     "a",
+     "making"
+    ],
+    [
+     "paid",
+     "a",
+     699
+    ],
+    [
+     "paid",
+     "a",
+     700
+    ],
+    [
+     "paid",
+     "a",
+     700
+    ],
+    [
+     "step",
+     "a",
+     "making"
+    ],
+    [
+     "step",
+     "a",
+     "given"
+    ],
+    [
+     "step",
+     "a",
+     "back"
+    ]
+   ]
+  },
+  {
+   "out": [
+    {
+     "bring": [
+      {
+       "at": 1000005,
+       "cash": 900,
+       "id": "a",
+       "items": [
+        [
+         "popcorn",
+         3
+        ]
+       ],
+       "place": "A1",
+       "state": "paid"
+      }
+     ],
+     "menu": {
+      "leaflet": {
+       "left": 5,
+       "price": 0
+      },
+      "popcorn": {
+       "left": 1,
+       "price": 300
+      },
+      "water": {
+       "left": 10,
+       "price": 100
+      }
+     },
+     "orders": [
+      {
+       "at": 1000005,
+       "id": "a",
+       "items": [
+        [
+         "popcorn",
+         3,
+         300
+        ]
+       ],
+       "owed": 0,
+       "pay": "cash",
+       "place": "A1",
+       "state": "paid",
+       "ticket": "t1",
+       "total": 900
+      }
+     ],
+     "why": ""
+    },
+    {
+     "bring": [
+      {
+       "at": 1000005,
+       "cash": 900,
+       "id": "a",
+       "items": [
+        [
+         "popcorn",
+         3
+        ]
+       ],
+       "place": "A1",
+       "state": "paid"
+      }
+     ],
+     "menu": {
+      "leaflet": {
+       "left": 5,
+       "price": 0
+      },
+      "popcorn": {
+       "left": 1,
+       "price": 300
+      },
+      "water": {
+       "left": 10,
+       "price": 100
+      }
+     },
+     "orders": [
+      {
+       "at": 1000005,
+       "id": "a",
+       "items": [
+        [
+         "popcorn",
+         3,
+         300
+        ]
+       ],
+       "owed": 0,
+       "pay": "cash",
+       "place": "A1",
+       "state": "paid",
+       "ticket": "t1",
+       "total": 900
+      }
+     ],
+     "why": "few"
+    },
+    {
+     "bring": [
+      {
+       "at": 1000001,
+       "cash": 300,
+       "id": "b",
+       "items": [
+        [
+         "popcorn",
+         1
+        ]
+       ],
+       "place": "A2",
+       "state": "paid"
+      },
+      {
+       "at": 1000005,
+       "cash": 900,
+       "id": "a",
+       "items": [
+        [
+         "popcorn",
+         3
+        ]
+       ],
+       "place": "A1",
+       "state": "paid"
+      }
+     ],
+     "menu": {
+      "leaflet": {
+       "left": 5,
+       "price": 0
+      },
+      "popcorn": {
+       "left": 0,
+       "price": 300
+      },
+      "water": {
+       "left": 10,
+       "price": 100
+      }
+     },
+     "orders": [
+      {
+       "at": 1000005,
+       "id": "a",
+       "items": [
+        [
+         "popcorn",
+         3,
+         300
+        ]
+       ],
+       "owed": 0,
+       "pay": "cash",
+       "place": "A1",
+       "state": "paid",
+       "ticket": "t1",
+       "total": 900
+      },
+      {
+       "at": 1000001,
+       "id": "b",
+       "items": [
+        [
+         "popcorn",
+         1,
+         300
+        ]
+       ],
+       "owed": 0,
+       "pay": "cash",
+       "place": "A2",
+       "state": "paid",
+       "ticket": "t2",
+       "total": 300
+      }
+     ],
+     "why": ""
+    },
+    {
+     "bring": [
+      {
+       "at": 1000001,
+       "cash": 300,
+       "id": "b",
+       "items": [
+        [
+         "popcorn",
+         1
+        ]
+       ],
+       "place": "A2",
+       "state": "paid"
+      },
+      {
+       "at": 1000005,
+       "cash": 900,
+       "id": "a",
+       "items": [
+        [
+         "popcorn",
+         3
+        ]
+       ],
+       "place": "C7",
+       "state": "paid"
+      }
+     ],
+     "menu": {
+      "leaflet": {
+       "left": 5,
+       "price": 0
+      },
+      "popcorn": {
+       "left": 0,
+       "price": 300
+      },
+      "water": {
+       "left": 10,
+       "price": 100
+      }
+     },
+     "orders": [
+      {
+       "at": 1000005,
+       "id": "a",
+       "items": [
+        [
+         "popcorn",
+         3,
+         300
+        ]
+       ],
+       "owed": 0,
+       "pay": "cash",
+       "place": "C7",
+       "state": "paid",
+       "ticket": "t1",
+       "total": 900
+      },
+      {
+       "at": 1000001,
+       "id": "b",
+       "items": [
+        [
+         "popcorn",
+         1,
+         300
+        ]
+       ],
+       "owed": 0,
+       "pay": "cash",
+       "place": "A2",
+       "state": "paid",
+       "ticket": "t2",
+       "total": 300
+      }
+     ],
+     "why": ""
+    },
+    {
+     "bring": [
+      {
+       "at": 1000001,
+       "cash": 300,
+       "id": "b",
+       "items": [
+        [
+         "popcorn",
+         1
+        ]
+       ],
+       "place": "A2",
+       "state": "paid"
+      }
+     ],
+     "menu": {
+      "leaflet": {
+       "left": 5,
+       "price": 0
+      },
+      "popcorn": {
+       "left": 3,
+       "price": 300
+      },
+      "water": {
+       "left": 10,
+       "price": 100
+      }
+     },
+     "orders": [
+      {
+       "at": 1000005,
+       "id": "a",
+       "items": [
+        [
+         "popcorn",
+         3,
+         300
+        ]
+       ],
+       "owed": 0,
+       "pay": "cash",
+       "place": "C7",
+       "state": "back",
+       "ticket": "t1",
+       "total": 900
+      },
+      {
+       "at": 1000001,
+       "id": "b",
+       "items": [
+        [
+         "popcorn",
+         1,
+         300
+        ]
+       ],
+       "owed": 0,
+       "pay": "cash",
+       "place": "A2",
+       "state": "paid",
+       "ticket": "t2",
+       "total": 300
+      }
+     ],
+     "why": ""
+    },
+    {
+     "bring": [],
+     "menu": {
+      "leaflet": {
+       "left": 5,
+       "price": 0
+      },
+      "popcorn": {
+       "left": 3,
+       "price": 300
+      },
+      "water": {
+       "left": 10,
+       "price": 100
+      }
+     },
+     "orders": [
+      {
+       "at": 1000005,
+       "id": "a",
+       "items": [
+        [
+         "popcorn",
+         3,
+         300
+        ]
+       ],
+       "owed": 0,
+       "pay": "cash",
+       "place": "C7",
+       "state": "back",
+       "ticket": "t1",
+       "total": 900
+      },
+      {
+       "at": 1000001,
+       "id": "b",
+       "items": [
+        [
+         "popcorn",
+         1,
+         300
+        ]
+       ],
+       "owed": 0,
+       "pay": "cash",
+       "place": "A2",
+       "state": "given",
+       "ticket": "t2",
+       "total": 300
+      }
+     ],
+     "why": ""
+    },
+    {
+     "bring": [],
+     "menu": {
+      "leaflet": {
+       "left": 5,
+       "price": 0
+      },
+      "popcorn": {
+       "left": 3,
+       "price": 300
+      },
+      "water": {
+       "left": 10,
+       "price": 100
+      }
+     },
+     "orders": [
+      {
+       "at": 1000005,
+       "id": "a",
+       "items": [
+        [
+         "popcorn",
+         3,
+         300
+        ]
+       ],
+       "owed": 0,
+       "pay": "cash",
+       "place": "C7",
+       "state": "back",
+       "ticket": "t1",
+       "total": 900
+      },
+      {
+       "at": 1000001,
+       "id": "b",
+       "items": [
+        [
+         "popcorn",
+         1,
+         300
+        ]
+       ],
+       "owed": 0,
+       "pay": "cash",
+       "place": "A2",
+       "state": "given",
+       "ticket": "t2",
+       "total": 300
+      }
+     ],
+     "why": ""
+    },
+    {
+     "bring": [
+      {
+       "at": 1000009,
+       "cash": 900,
+       "id": "c",
+       "items": [
+        [
+         "popcorn",
+         3
+        ]
+       ],
+       "place": "C8",
+       "state": "paid"
+      }
+     ],
+     "menu": {
+      "leaflet": {
+       "left": 5,
+       "price": 0
+      },
+      "popcorn": {
+       "left": 0,
+       "price": 300
+      },
+      "water": {
+       "left": 10,
+       "price": 100
+      }
+     },
+     "orders": [
+      {
+       "at": 1000005,
+       "id": "a",
+       "items": [
+        [
+         "popcorn",
+         3,
+         300
+        ]
+       ],
+       "owed": 0,
+       "pay": "cash",
+       "place": "C7",
+       "state": "back",
+       "ticket": "t1",
+       "total": 900
+      },
+      {
+       "at": 1000001,
+       "id": "b",
+       "items": [
+        [
+         "popcorn",
+         1,
+         300
+        ]
+       ],
+       "owed": 0,
+       "pay": "cash",
+       "place": "A2",
+       "state": "given",
+       "ticket": "t2",
+       "total": 300
+      },
+      {
+       "at": 1000009,
+       "id": "c",
+       "items": [
+        [
+         "popcorn",
+         3,
+         300
+        ]
+       ],
+       "owed": 0,
+       "pay": "cash",
+       "place": "C8",
+       "state": "paid",
+       "ticket": "t2",
+       "total": 900
+      }
+     ],
+     "why": ""
+    }
+   ],
+   "steps": [
+    [
+     "order",
+     "a",
+     "t1",
+     "A1",
+     {
+      "popcorn": 3
+     },
+     "cash",
+     1000005
+    ],
+    [
+     "order",
+     "b",
+     "t2",
+     "A2",
+     {
+      "popcorn": 2
+     },
+     "cash",
+     1000001
+    ],
+    [
+     "order",
+     "b",
+     "t2",
+     "A2",
+     {
+      "popcorn": 1
+     },
+     "cash",
+     1000001
+    ],
+    [
+     "moved",
+     "t1",
+     "C7"
+    ],
+    [
+     "step",
+     "a",
+     "back"
+    ],
+    [
+     "step",
+     "b",
+     "given"
+    ],
+    [
+     "moved",
+     "t2",
+     "C8"
+    ],
+    [
+     "order",
+     "c",
+     "t2",
+     "C8",
+     {
+      "popcorn": 3
+     },
+     "cash",
+     1000009
+    ]
+   ]
+  },
+  {
+   "out": [
+    {
+     "bring": [],
+     "menu": {
+      "leaflet": {
+       "left": 5,
+       "price": 0
+      },
+      "popcorn": {
+       "left": 4,
+       "price": 300
+      },
+      "water": {
+       "left": 8,
+       "price": 100
+      }
+     },
+     "orders": [
+      {
+       "at": 1000000,
+       "id": "a",
+       "items": [
+        [
+         "water",
+         2,
+         100
+        ]
+       ],
+       "owed": 0,
+       "pay": "online",
+       "place": "A1",
+       "state": "waiting",
+       "ticket": "t1",
+       "total": 200
+      }
+     ],
+     "why": ""
+    },
+    {
+     "bring": [],
+     "menu": {
+      "leaflet": {
+       "left": 5,
+       "price": 0
+      },
+      "popcorn": {
+       "left": 4,
+       "price": 300
+      },
+      "water": {
+       "left": 7,
+       "price": 100
+      }
+     },
+     "orders": [
+      {
+       "at": 1000000,
+       "id": "a",
+       "items": [
+        [
+         "water",
+         2,
+         100
+        ]
+       ],
+       "owed": 0,
+       "pay": "online",
+       "place": "A1",
+       "state": "waiting",
+       "ticket": "t1",
+       "total": 200
+      },
+      {
+       "at": 1000001,
+       "id": "b",
+       "items": [
+        [
+         "water",
+         1,
+         100
+        ]
+       ],
+       "owed": 0,
+       "pay": "online",
+       "place": "A1",
+       "state": "waiting",
+       "ticket": "t1",
+       "total": 100
+      }
+     ],
+     "why": ""
+    },
+    {
+     "bring": [
+      {
+       "at": 1000001,
+       "cash": 0,
+       "id": "b",
+       "items": [
+        [
+         "water",
+         1
+        ]
+       ],
+       "place": "A1",
+       "state": "paid"
+      }
+     ],
+     "menu": {
+      "leaflet": {
+       "left": 5,
+       "price": 0
+      },
+      "popcorn": {
+       "left": 4,
+       "price": 300
+      },
+      "water": {
+       "left": 7,
+       "price": 100
+      }
+     },
+     "orders": [
+      {
+       "at": 1000000,
+       "id": "a",
+       "items": [
+        [
+         "water",
+         2,
+         100
+        ]
+       ],
+       "owed": 0,
+       "pay": "online",
+       "place": "A1",
+       "state": "waiting",
+       "ticket": "t1",
+       "total": 200
+      },
+      {
+       "at": 1000001,
+       "id": "b",
+       "items": [
+        [
+         "water",
+         1,
+         100
+        ]
+       ],
+       "owed": 0,
+       "pay": "online",
+       "place": "A1",
+       "state": "paid",
+       "ticket": "t1",
+       "total": 100
+      }
+     ],
+     "why": ""
+    },
+    {
+     "bring": [
+      {
+       "at": 1000001,
+       "cash": 0,
+       "id": "b",
+       "items": [
+        [
+         "water",
+         1
+        ]
+       ],
+       "place": "A1",
+       "state": "paid"
+      },
+      {
+       "at": 1000002,
+       "cash": 0,
+       "id": "c",
+       "items": [
+        [
+         "leaflet",
+         1
+        ]
+       ],
+       "place": "A1",
+       "state": "paid"
+      }
+     ],
+     "menu": {
+      "leaflet": {
+       "left": 4,
+       "price": 0
+      },
+      "popcorn": {
+       "left": 4,
+       "price": 300
+      },
+      "water": {
+       "left": 7,
+       "price": 100
+      }
+     },
+     "orders": [
+      {
+       "at": 1000000,
+       "id": "a",
+       "items": [
+        [
+         "water",
+         2,
+         100
+        ]
+       ],
+       "owed": 0,
+       "pay": "online",
+       "place": "A1",
+       "state": "waiting",
+       "ticket": "t1",
+       "total": 200
+      },
+      {
+       "at": 1000001,
+       "id": "b",
+       "items": [
+        [
+         "water",
+         1,
+         100
+        ]
+       ],
+       "owed": 0,
+       "pay": "online",
+       "place": "A1",
+       "state": "paid",
+       "ticket": "t1",
+       "total": 100
+      },
+      {
+       "at": 1000002,
+       "id": "c",
+       "items": [
+        [
+         "leaflet",
+         1,
+         0
+        ]
+       ],
+       "owed": 0,
+       "pay": "online",
+       "place": "A1",
+       "state": "paid",
+       "ticket": "t1",
+       "total": 0
+      }
+     ],
+     "why": ""
+    },
+    {
+     "bring": [],
+     "menu": {
+      "leaflet": {
+       "left": 5,
+       "price": 0
+      },
+      "popcorn": {
+       "left": 4,
+       "price": 300
+      },
+      "water": {
+       "left": 10,
+       "price": 100
+      }
+     },
+     "orders": [
+      {
+       "at": 1000000,
+       "id": "a",
+       "items": [
+        [
+         "water",
+         2,
+         100
+        ]
+       ],
+       "owed": 0,
+       "pay": "online",
+       "place": "A1",
+       "state": "ended",
+       "ticket": "t1",
+       "total": 200
+      },
+      {
+       "at": 1000001,
+       "id": "b",
+       "items": [
+        [
+         "water",
+         1,
+         100
+        ]
+       ],
+       "owed": 100,
+       "pay": "online",
+       "place": "A1",
+       "state": "back",
+       "ticket": "t1",
+       "total": 100
+      },
+      {
+       "at": 1000002,
+       "id": "c",
+       "items": [
+        [
+         "leaflet",
+         1,
+         0
+        ]
+       ],
+       "owed": 0,
+       "pay": "online",
+       "place": "A1",
+       "state": "back",
+       "ticket": "t1",
+       "total": 0
+      }
+     ],
+     "why": ""
+    },
+    {
+     "bring": [],
+     "menu": {
+      "leaflet": {
+       "left": 5,
+       "price": 0
+      },
+      "popcorn": {
+       "left": 4,
+       "price": 300
+      },
+      "water": {
+       "left": 10,
+       "price": 100
+      }
+     },
+     "orders": [
+      {
+       "at": 1000000,
+       "id": "a",
+       "items": [
+        [
+         "water",
+         2,
+         100
+        ]
+       ],
+       "owed": 200,
+       "pay": "online",
+       "place": "A1",
+       "state": "ended",
+       "ticket": "t1",
+       "total": 200
+      },
+      {
+       "at": 1000001,
+       "id": "b",
+       "items": [
+        [
+         "water",
+         1,
+         100
+        ]
+       ],
+       "owed": 100,
+       "pay": "online",
+       "place": "A1",
+       "state": "back",
+       "ticket": "t1",
+       "total": 100
+      },
+      {
+       "at": 1000002,
+       "id": "c",
+       "items": [
+        [
+         "leaflet",
+         1,
+         0
+        ]
+       ],
+       "owed": 0,
+       "pay": "online",
+       "place": "A1",
+       "state": "back",
+       "ticket": "t1",
+       "total": 0
+      }
+     ],
+     "why": ""
+    },
+    {
+     "bring": [],
+     "menu": {
+      "leaflet": {
+       "left": 5,
+       "price": 0
+      },
+      "popcorn": {
+       "left": 4,
+       "price": 300
+      },
+      "water": {
+       "left": 10,
+       "price": 100
+      }
+     },
+     "orders": [
+      {
+       "at": 1000000,
+       "id": "a",
+       "items": [
+        [
+         "water",
+         2,
+         100
+        ]
+       ],
+       "owed": 200,
+       "pay": "online",
+       "place": "A1",
+       "state": "ended",
+       "ticket": "t1",
+       "total": 200
+      },
+      {
+       "at": 1000001,
+       "id": "b",
+       "items": [
+        [
+         "water",
+         1,
+         100
+        ]
+       ],
+       "owed": 100,
+       "pay": "online",
+       "place": "A1",
+       "state": "back",
+       "ticket": "t1",
+       "total": 100
+      },
+      {
+       "at": 1000002,
+       "id": "c",
+       "items": [
+        [
+         "leaflet",
+         1,
+         0
+        ]
+       ],
+       "owed": 0,
+       "pay": "online",
+       "place": "A1",
+       "state": "back",
+       "ticket": "t1",
+       "total": 0
+      }
+     ],
+     "why": ""
+    }
+   ],
+   "steps": [
+    [
+     "order",
+     "a",
+     "t1",
+     "A1",
+     {
+      "water": 2
+     },
+     "online",
+     1000000
+    ],
+    [
+     "order",
+     "b",
+     "t1",
+     "A1",
+     {
+      "water": 1
+     },
+     "online",
+     1000001
+    ],
+    [
+     "paid",
+     "b",
+     100
+    ],
+    [
+     "order",
+     "c",
+     "t1",
+     "A1",
+     {
+      "leaflet": 1
+     },
+     "online",
+     1000002
+    ],
+    [
+     "close"
+    ],
+    [
+     "paid",
+     "a",
+     200
+    ],
+    [
+     "close"
+    ]
+   ]
+  },
+  {
+   "out": [
+    {
+     "bring": [],
+     "menu": {
+      "leaflet": {
+       "left": 5,
+       "price": 0
+      },
+      "popcorn": {
+       "left": 4,
+       "price": 300
+      },
+      "water": {
+       "left": 10,
+       "price": 100
+      }
+     },
+     "orders": [],
+     "why": "number"
+    },
+    {
+     "bring": [],
+     "menu": {
+      "leaflet": {
+       "left": 5,
+       "price": 0
+      },
+      "popcorn": {
+       "left": 4,
+       "price": 300
+      },
+      "water": {
+       "left": 10,
+       "price": 100
+      }
+     },
+     "orders": [],
+     "why": "number"
+    },
+    {
+     "bring": [],
+     "menu": {
+      "leaflet": {
+       "left": 5,
+       "price": 0
+      },
+      "popcorn": {
+       "left": 4,
+       "price": 300
+      },
+      "water": {
+       "left": 10,
+       "price": 100
+      }
+     },
+     "orders": [],
+     "why": "number"
+    },
+    {
+     "bring": [],
+     "menu": {
+      "leaflet": {
+       "left": 5,
+       "price": 0
+      },
+      "popcorn": {
+       "left": 4,
+       "price": 300
+      },
+      "water": {
+       "left": 10,
+       "price": 100
+      }
+     },
+     "orders": [],
+     "why": "few"
+    },
+    {
+     "bring": [],
+     "menu": {
+      "leaflet": {
+       "left": 5,
+       "price": 0
+      },
+      "popcorn": {
+       "left": 4,
+       "price": 300
+      },
+      "water": {
+       "left": 10,
+       "price": 100
+      }
+     },
+     "orders": [],
+     "why": "none"
+    },
+    {
+     "bring": [],
+     "menu": {
+      "leaflet": {
+       "left": 5,
+       "price": 0
+      },
+      "popcorn": {
+       "left": 4,
+       "price": 300
+      },
+      "water": {
+       "left": 10,
+       "price": 100
+      }
+     },
+     "orders": [],
+     "why": "none"
+    },
+    {
+     "bring": [],
+     "menu": {
+      "leaflet": {
+       "left": 5,
+       "price": 0
+      },
+      "popcorn": {
+       "left": 4,
+       "price": 300
+      },
+      "water": {
+       "left": 10,
+       "price": 100
+      }
+     },
+     "orders": [],
+     "why": "late"
+    },
+    {
+     "bring": [
+      {
+       "at": 1006299,
+       "cash": 100,
+       "id": "a",
+       "items": [
+        [
+         "water",
+         1
+        ]
+       ],
+       "place": "A1",
+       "state": "paid"
+      }
+     ],
+     "menu": {
+      "leaflet": {
+       "left": 5,
+       "price": 0
+      },
+      "popcorn": {
+       "left": 4,
+       "price": 300
+      },
+      "water": {
+       "left": 9,
+       "price": 100
+      }
+     },
+     "orders": [
+      {
+       "at": 1006299,
+       "id": "a",
+       "items": [
+        [
+         "water",
+         1,
+         100
+        ]
+       ],
+       "owed": 0,
+       "pay": "cash",
+       "place": "A1",
+       "state": "paid",
+       "ticket": "t1",
+       "total": 100
+      }
+     ],
+     "why": ""
+    }
+   ],
+   "steps": [
+    [
+     "order",
+     "a",
+     "t1",
+     "A1",
+     {},
+     "cash",
+     1000000
+    ],
+    [
+     "order",
+     "a",
+     "t1",
+     "A1",
+     {
+      "water": 0
+     },
+     "cash",
+     1000000
+    ],
+    [
+     "order",
+     "a",
+     "t1",
+     "A1",
+     {
+      "water": 21
+     },
+     "cash",
+     1000000
+    ],
+    [
+     "order",
+     "a",
+     "t1",
+     "A1",
+     {
+      "tea": 1
+     },
+     "cash",
+     1000000
+    ],
+    [
+     "order",
+     "a",
+     "t1",
+     "",
+     {
+      "water": 1
+     },
+     "cash",
+     1000000
+    ],
+    [
+     "order",
+     "a",
+     "t1",
+     "A1",
+     {
+      "water": 1
+     },
+     "card",
+     1000000
+    ],
+    [
+     "order",
+     "a",
+     "t1",
+     "A1",
+     {
+      "water": 1
+     },
+     "cash",
+     1006300
+    ],
+    [
+     "order",
+     "a",
+     "t1",
+     "A1",
+     {
+      "water": 1
+     },
+     "cash",
+     1006299
+    ]
+   ]
+  }
+ ],
+ "end": 1007200,
+ "menu": {
+  "leaflet": {
+   "left": 5,
+   "price": 0
+  },
+  "popcorn": {
+   "left": 4,
+   "price": 300
+  },
+  "water": {
+   "left": 10,
+   "price": 100
+  }
+ }
+}

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "16c0979db4c53673cc1b305171cbeea220a4afb4e6614df5aceb3f4409a60f2f",
+ "source_sha256": "a2a3e0ea3c27aeda7dd1bfd16a8d96052cb94a409d7c8cdc10c99f70152f2dbc",
  "texts": {
   "nm_academy": "ڪورس ۽ تربيت",
   "nm_acc": "حساب ڪتاب",
@@ -49,6 +49,7 @@
   "nm_inv": "بلنگ",
   "nm_jobs": "نوڪريون ۽ ڀرتي",
   "nm_kiosk": "پاڻ خدمت ڪيوسڪ",
+  "nm_layout": "سيٽن ۽ ميزن جو نقشو",
   "nm_letter": "خبرنامو",
   "nm_map": "نقشا ۽ رستا",
   "nm_market": "بازار",
@@ -73,8 +74,8 @@
   "nm_recover": "ناڪام ادائگين جي واپسي",
   "nm_renamed": "{old} جو نئون نالو: {name}. ٻيو ڪجهه به نٿو بدلجي.",
   "nm_rewards": "وفاداري",
+  "nm_rian": "AI دماغ",
   "nm_safety": "حفاظت ۽ رپورٽ",
-  "nm_saver": "ڪيترن پلانن تي رعايت",
   "nm_say": "ائين چئو: {spoken}",
   "nm_school": "اسڪول جو انتظام",
   "nm_sdk": "سافٽ ويئر ڪٽون",
@@ -90,6 +91,7 @@
   "nm_vcard": "ورچوئل ڪارڊ",
   "nm_vote": "ووٽنگ",
   "nm_welcome_start": "هتان شروع ڪريو",
-  "nm_welcome_title": "{name} ۾ ڀليڪار"
+  "nm_welcome_title": "{name} ۾ ڀليڪار",
+  "nm_saver": "ڪيترن پلانن تي رعايت"
  }
 }

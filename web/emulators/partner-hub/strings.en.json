@@ -234,6 +234,7 @@
  "hub_way_person": "By a person",
  "hub_slot_vehicle_register": "Vehicle registers",
  "hub_slot_official_warnings": "Official warnings",
+ "hub_slot_traffic_data": "Live traffic",
  "hub_slot_cloud_events": "Notices to cloud services",
  "hub_err_date": "Choose a day that is still to come.",
  "hub_err_doc": "File the paper in LynkFiles first, then add its number.",
@@ -300,5 +301,8 @@
  "hub_slot_data_copy": "Own cloud storage",
  "hub_slot_check_identity": "Identity checks",
  "hub_slot_check_registry": "Business registry checks",
- "hub_slot_check_bank_account": "Bank account ownership checks"
+ "hub_slot_check_bank_account": "Bank account ownership checks",
+ "hub_slot_toll_network": "Toll networks",
+ "hub_slot_emission_register": "Vehicle emission registers",
+ "hub_slot_ad_platforms": "Advertising platforms"
 }

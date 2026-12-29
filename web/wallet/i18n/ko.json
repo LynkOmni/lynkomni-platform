@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "a07bf8a3bb82232e144bad899c6519c74d7625dea02f4f8b31e1879d3fa9bab3",
+ "source_sha256": "2cacc215aa9249087f2b3329daad087a1893f827febed56005834b2b60048e79",
  "texts": {
   "wl_add": "추가",
   "wl_again": "다시 쇼핑하기",
@@ -70,6 +70,7 @@
   "wl_s_milk": "우유",
   "wl_s_words": "커피 맛있게 드세요!",
   "wl_sample_gift": "예시 선물",
+  "wl_say_from": "내가 보냈다고 알리기",
   "wl_scan": "상품 스캔",
   "wl_self": "직접 스캔하고 결제하기",
   "wl_self_why": "쇼핑하면서 상품을 스캔하고 휴대전화로 결제해 계산대를 건너뛰세요.",

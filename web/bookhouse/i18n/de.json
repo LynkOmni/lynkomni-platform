@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "a6a2b38e8bdeb0251dad275d89f414adccaf152c3ad6ecc581f9c9de09a22bbd",
+ "source_sha256": "b5fd09bc7a9a1623ff4fa7e45c07cf40905eadaa7be8d42dc0f092ee2c6ad5a8",
  "texts": {
   "bh_alone": "Kein Internet. Dieses Telefon kennt nur die Tickets, die es selbst geprüft hat.",
   "bh_already": "Dieses Ticket ist schon eingecheckt.",
@@ -40,6 +40,15 @@
   "bh_room": "Ihr Zimmer: {name}",
   "bh_scan": "Ticket scannen",
   "bh_started": "Es hat begonnen",
+  "bh_tr_alone": "Kein Internet. Dieses Telefon hat die Liste dieser Fahrt.",
+  "bh_tr_at": "Wir sind an",
+  "bh_tr_off": "Hier steigen aus: {n}",
+  "bh_tr_on": "An Bord: {n}",
+  "bh_tr_open": "Tickets einer Fahrt",
+  "bh_tr_other": "Dieses Ticket gilt für eine andere Fahrt.",
+  "bh_tr_seat": "Platz {seat}, bis {stop}",
+  "bh_tr_stop": "Dieses Ticket gilt nicht für diesen Teil der Strecke.",
+  "bh_tr_wait": "Hier steigen noch ein: {n}",
   "bh_wait": "Zu viele falsche Codes. Warten Sie {n} Sekunden.",
   "bh_wait_how": "Prüfen Sie dann den Code und versuchen Sie es noch einmal."
  }

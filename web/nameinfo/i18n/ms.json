@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "873ff7481ff8370bbff0fd23486553df4c72060281b403b441b518a4d3d3528b",
+ "source_sha256": "31084aa19f1230a57e975301d6e44a07eb3445d4c0317a9859037cedca117b7e",
  "texts": {
   "nma_academy": "Cipta dan ikuti kursus, dengan pelajaran dan sijil.",
   "nma_acc": "Pastikan akaun, perbelanjaan dan laporan anda teratur.",
@@ -40,6 +40,7 @@
   "nma_id": "Identiti anda dalam LynkOmni, sama pada setiap peranti.",
   "nma_inv": "Cipta dan hantar invois serta lihat bila ia dibayar.",
   "nma_jobs": "Siarkan jawatan kosong, cari kerja dan ambil pekerja.",
+  "nma_layout": "Susun tempat duduk, meja, katil, gerai dan tempat letak kereta mengikut cara anda.",
   "nma_letter": "Kemas kini produk, petua dan berita LynkOmni melalui e-mel, hanya jika anda minta.",
   "nma_map": "Cari tempat, dapatkan arah dan lukis kawasan penghantaran, walaupun tanpa internet.",
   "nma_market": "Cari dan beli daripada setiap Storefront: kedai, penjual dan pembekal di satu tempat.",
@@ -54,8 +55,8 @@
   "nma_queue": "Beri nombor giliran dan panggil orang mengikut giliran, tanpa kesesakan.",
   "nma_recover": "Susuli bayaran yang gagal supaya pelanggan boleh membayar semula.",
   "nma_rewards": "Ganjari pelanggan setia dengan mata ganjaran, tawaran dan kad hadiah.",
+  "nma_rian": "AI di dalam LynkAssist yang menjawab soalan terbuka dan menyemak angka.",
   "nma_safety": "Laporkan masalah keselamatan dan dapatkan bantuan dengan cepat.",
-  "nma_saver": "Jimat lebih banyak dengan setiap pelan yang anda tambah.",
   "nma_school": "Urus sekolah: kelas, yuran, markah dan ibu bapa.",
   "nma_sdk": "Kit kod sedia guna untuk membina aplikasi.",
   "nma_sentry": "Terima amaran tentang kecurian, gangguan dan insiden.",
@@ -69,6 +70,7 @@
   "nma_vcard": "Kad untuk berbelanja, dikeluarkan oleh rakan kongsi berlesen.",
   "nma_vote": "Jalankan undian dan pilihan raya yang selamat untuk sebarang kumpulan.",
   "nmi_what_a": "{name} ({plain}): {about}",
-  "nmi_what_q": "Apakah {name}?"
+  "nmi_what_q": "Apakah {name}?",
+  "nma_saver": "Jimat lebih banyak dengan setiap pelan yang anda tambah."
  }
 }

@@ -1,0 +1,32 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "ms",
+ "native": "Bahasa Melayu",
+ "source_sha256": "9de209c9baf46f4298beb29bf7b48befdd4b80bc387c951571005517a5847a7c",
+ "texts": {
+  "of_out_csv": "Fail CSV",
+  "of_out_docx": "Dokumen Word",
+  "of_out_label": "Dapatkan sebagai",
+  "of_out_pdf": "PDF",
+  "of_out_print": "Cetak",
+  "of_out_xlsx": "Buku kerja Excel",
+  "of_send_email_note": "E-mel membawa pautan selamat ke fail yang tamat selepas tempoh tertentu; fail disimpan dalam LynkFiles.",
+  "of_send_file": "Fail",
+  "of_send_how": "Cara menghantar",
+  "of_send_line_chat": "{file} dalam sembang dengan {to}",
+  "of_send_line_email": "{file} kepada {to}",
+  "of_send_now": "Hantar sekarang",
+  "of_send_open": "Hantar",
+  "of_send_queued": "Sedia untuk dihantar. Ia pergi sebaik anda dalam talian.",
+  "of_send_sent": "Dihantar. Ia ditunjukkan sebagai diterima apabila pelayan LynkOmni mengambilnya.",
+  "of_send_to": "Hantar kepada",
+  "of_send_way_chat": "Dalam sembang dengan pelanggan",
+  "of_send_way_email": "Melalui e-mel",
+  "of_send_why_chat": "Pilih pelanggan.",
+  "of_send_why_email": "Taip alamat e-mel penuh, seperti name@example.com.",
+  "of_send_why_file": "Pilih jenis fail.",
+  "title": "Penyelidikan kata kunci dan kedudukan carian"
+ }
+}

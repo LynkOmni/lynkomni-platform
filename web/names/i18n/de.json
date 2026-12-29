@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "16c0979db4c53673cc1b305171cbeea220a4afb4e6614df5aceb3f4409a60f2f",
+ "source_sha256": "a2a3e0ea3c27aeda7dd1bfd16a8d96052cb94a409d7c8cdc10c99f70152f2dbc",
  "texts": {
   "nm_academy": "Kurse & Schulungen",
   "nm_acc": "Buchhaltung",
@@ -49,6 +49,7 @@
   "nm_inv": "Rechnungen",
   "nm_jobs": "Stellen & Recruiting",
   "nm_kiosk": "Selbstbedienungskiosk",
+  "nm_layout": "Sitz- und Tischpläne",
   "nm_letter": "Newsletter",
   "nm_map": "Karten & Wegbeschreibung",
   "nm_market": "Marktplatz",
@@ -73,8 +74,8 @@
   "nm_recover": "Fehlgeschlagene Zahlungen retten",
   "nm_renamed": "{old} hat einen neuen Namen: {name}. Sonst ändert sich nichts.",
   "nm_rewards": "Treue",
+  "nm_rian": "KI-Gehirn",
   "nm_safety": "Sicherheit und Meldungen",
-  "nm_saver": "Rabatt für mehrere Tarife",
   "nm_say": "Gesprochen: {spoken}",
   "nm_school": "Schulverwaltung",
   "nm_sdk": "Software-Kits",
@@ -90,6 +91,7 @@
   "nm_vcard": "Virtuelle Karten",
   "nm_vote": "Abstimmungen",
   "nm_welcome_start": "Hier beginnen",
-  "nm_welcome_title": "Willkommen bei {name}"
+  "nm_welcome_title": "Willkommen bei {name}",
+  "nm_saver": "Rabatt für mehrere Tarife"
  }
 }

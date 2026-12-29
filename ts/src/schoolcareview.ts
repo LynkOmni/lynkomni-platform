@@ -11,6 +11,11 @@ import { randomBelow } from "./emulator.js";
 import { alertNoteHtml } from "./alertcard.js";
 import { noticeHtml } from "./errorbox.js";
 import { shAdd, shEsc } from "./schoolview.js";
+import { PlaceBook } from "./placebook.js";
+import { PlaceMap } from "./placemap.js";
+import type { PlMark, PlShow } from "./placemap.js";
+import { tmPlace } from "./terrmap.js";
+import { tkAt, tkLast, tkReplay, tkWays } from "./trackmap.js";
 import type { SchoolView } from "./schoolview.js";
 
 export const SQ_PAGES = ["sch_health", "sch_gate", "sch_bus", "sch_meals", "sch_records", "sch_returns"] as const;
@@ -79,7 +84,22 @@ export class SchoolCareView {
   }
 
   // ---- the bus ----
+  /** The sample bus: a position a minute from the first stop to the school, or the other way round. */
+  private sampleWay(trip: string, there: boolean): void {
+    const a = [-1_270_000, 36_800_000] as const, b = [-1_286_400, 36_817_200] as const, now = this.v.E.now(), at = (i: number): number => there ? Math.min(1, i / 10) : 1 - i / 12;
+    this.C.busHeard(trip, Array.from({ length: there ? 13 : 7 }, (_, i, n = there ? 13 : 7) => ({ device: "bus", seq: i, t: now - (n - 1 - i) * 60, lat: Math.round(a[0] + (b[0] - a[0]) * at(i)), lon: Math.round(a[1] + (b[1] - a[1]) * at(i)), acc_m: 8, state: "ok" as const })));
+  }
   private route() { const f = this.v.f; if (!this.C.routes.some((r) => r.id === f["route"])) f["route"] = this.C.routes[0]?.id ?? ""; return this.C.routes.find((r) => r.id === f["route"]); }
+  private own_book = new PlaceBook(); private get book(): PlaceBook { return this.v.c.places ?? this.own_book; }
+  readonly chart = new PlaceMap((k, x) => this.t(k, x), "of:sch", "schMap", () => this.book, () => this.onMap());
+  /** The stops, the school's grounds and the bus itself while its trip runs; never a learner, and never for a guardian. */
+  private onMap(): PlShow | null {
+    const C = this.C, v = this.v, r = this.route(); if (!r || !(v.E.can(v.who, SCHOOL.care.bus.run) || v.E.can(v.who, SCHOOL.care.bus.plan))) return null; const x = C.trips.find((y) => y.route === r.id && !y.ended), way = x ? C.busWay(x.id, v.who) : [], last = tkLast(way), g = C.ground, n = (i: number): number => r.riders.filter((y) => y.stop === i).length;
+    const marks: PlMark[] = [...(last ? [{ key: "bus", at: tkAt(last), layer: "bus", place: "", text: r.name, name: `${r.name}, ${this.t("of_page_sch_bus")}` }] : []), ...r.stops.map((s, i): PlMark => ({ key: `s${i}`, layer: "stops", place: s, text: s, name: `${s}, ${this.t("sch_riders")}: ${n(i)}` }))];
+    return { title: "schm_title", rule: "schm_rule", marks, ways: tkWays(way), lines: r.stops.slice(1).map((s, i) => ({ from: r.stops[i]!, to: s, gap: true })), zones: g ? [{ zone: { shape: "circle", lat: g.at[0], lon: g.at[1], radius_m: g.radius_m }, layer: "ground" }] : [], replay: tkReplay(way), look: g ? [g.at] : [],
+      layers: [{ id: "bus", name: this.t("of_page_sch_bus") }, { id: "stops", name: this.t("schm_stops") }, { id: "ground", name: this.t("schm_ground") }],
+      card: (k) => (k === "bus" ? `<p><strong>${shEsc(r.name)}</strong>${last ? ` · ${shEsc(this.clock(last.t))}` : ""}${x && C.atSchool(x.id, v.who) ? `<br>${shEsc(this.t("schm_here"))}` : ""}</p>` : `<p><strong dir="auto">${shEsc(r.stops[Number(k.slice(1))] ?? "")}</strong><br><span class="note">${shEsc(`${this.t("sch_riders")}: ${n(Number(k.slice(1)))}`)}</span></p>`) };
+  }
   private busPage(): string {
     const v = this.v, C = this.C, r = this.route(), x = C.trips.find((t) => t.route === r?.id && !t.ended), home = x?.way === "home";
     const rows = !x || !r ? [] : [...r.riders].sort((a, b) => a.stop - b.stop).map((y) => { const on = x.on[y.learner], off = x.off[y.learner], who = `to_${y.learner}`, may = [...v.E.guardians.filter((g) => g.learner === y.learner).map((g) => g.person), ...C.collectors.filter((c) => c.learner === y.learner).map((c) => c.person)].filter((p) => C.mayCollect(y.learner, p));
@@ -88,6 +108,7 @@ export class SchoolCareView {
     const trip = !r ? "" : x ? `${this.note(`${this.t(home ? "sch_way_home" : "sch_way_school")} · ${this.clock(x.started)} · ${this.t("sch_on_board", { n: C.onBoard(x.id).length })}`)}${v.table(["sch_learner", "sch_bus_stop", "of_col_state", "of_col_action"], rows)}<div class="acl-acts">${v.btn("bus:end", "sch_bus_empty", "primary")}</div>`
       : `<div class="acl-acts">${v.btn("bus:go:to_school", "sch_start_school", "primary")}${v.btn("bus:go:home", "sch_start_home", "primary")}</div>`;
     return `${v.top("sch_bus")}${C.routes.length > 1 ? `<div class="acl-form">${v.select("sqBR", "route", "sch_route", C.routes.map((y) => [y.id, y.name]))}</div>` : ""}${r ? v.section(r.name, `${trip}${this.told ? this.note(this.t("sch_told", { n: this.told })) : ""}`) : this.none()}
+      ${this.chart.html()}${v.section(this.t("schm_ground"), `<div class="acl-form">${v.field("sqGA", "gat", "schm_middle", "-1.2864, 36.8172")}${v.field("sqGR", "gfar", "schm_far", "150")}</div><div class="acl-acts">${v.btn("bus:ground", "acl_save")}</div>`)}
       ${r ? v.section(this.t("sch_riders"), `${r.riders.length && !x ? `<ul class="rows">${r.riders.map((y) => `<li><span dir="auto">${shEsc(`${v.name(y.learner)} · ${r.stops[y.stop]}`)}</span><span>${y.alone ? shEsc(this.t("sch_alone")) : ""}</span></li>`).join("")}</ul>` : ""}<div class="acl-form">${this.learner("sqBL", "blearner")}${v.select("sqBS", "bstop", "sch_bus_stop", r.stops.map((s, i) => [String(i), s]))}${v.select("sqBA", "balone", "sch_alone", this.yn())}</div><div class="acl-acts">${v.btn("bus:rider", "acl_save")}${v.btn("care:agree:bus", "sch_agreed_bus")}</div>`) : ""}
       ${v.section(this.t("sch_add_route"), `<div class="acl-form">${v.field("sqBN", "rtname", "crl_f_name", this.t("sch_route_eg"))}${v.field("sqBT", "rtstops", "sch_stops_field", this.t("sch_stops_eg"))}</div><div class="acl-acts">${v.btn("bus:route", "acl_save")}</div>`)}`;
   }
@@ -150,7 +171,8 @@ export class SchoolCareView {
       else if (a === "name") { const [l = "", g = ""] = (f["npair"] ?? "").split("|"); ok(C.name(g, l, (f["nperson"] ?? "").trim()), "nperson"); }
       else if (a === "home") { const p = (f["gperson"] ?? "").trim(), r = C.goHome(v.who, f["glearner"] ?? "", p); if (r.ok || r.why === "may_not_collect") { this.gate = { ok: r.ok, text: this.t(r.ok ? "sch_gate_yes" : "sch_gate_no", { name: v.name(f["glearner"] ?? "") }) }; if (r.ok) clear("gperson"); } else v.said(r); }
     } else if (k === "bus") {
-      if (a === "go") v.said(C.startTrip(v.who, f["route"] ?? "", b === "home" ? "home" : "to_school")); else if (a === "on") v.said(C.getOn(trip, v.who, b)); else if (a === "off") v.said(C.getOff(trip, v.who, b, f[`to_${b}`] ?? "")); else if (a === "end") v.said(C.endTrip(trip, v.who, true), "sch_trip_done");
+      if (a === "go") { const s = C.startTrip(v.who, f["route"] ?? "", b === "home" ? "home" : "to_school"); v.said(s); if (s.ok && v.sampleOn) this.sampleWay(s.id!, b !== "home"); }
+      else if (a === "ground") { const m = /^\d{1,4}$/.test((f["gfar"] ?? "").trim()) ? Number(f["gfar"]) : NaN; ok(C.setGround(v.who, tmPlace(f["gat"] ?? ""), m), "gat", "gfar"); } else if (a === "on") v.said(C.getOn(trip, v.who, b)); else if (a === "off") v.said(C.getOff(trip, v.who, b, f[`to_${b}`] ?? "")); else if (a === "end") v.said(C.endTrip(trip, v.who, true), "sch_trip_done");
       else if (a === "rider") v.said(C.addRider(v.who, f["route"] ?? "", f["blearner"] ?? "", Number(f["bstop"] ?? "0"), f["balone"] === "y")); else if (a === "route") { const r = C.addRoute(v.who, f["rtname"] ?? "", sqParts(f["rtstops"])); if (r.ok) f["route"] = r.id!; ok(r, "rtname", "rtstops"); }
     } else if (k === "meal") v.said(C.serve(v.who, b, f["sitting"] || "lunch", sqParts(f["foods"])), "sch_served");
     else if (k === "loan") { if (a === "give") ok(C.lend(v.who, f["litem"] ?? "", f["llearner"] ?? "", (f["ldue"] ?? "").trim()), "litem", "ldue"); else v.said(C.giveBack(v.who, b, a === "lost")); }
@@ -180,8 +202,8 @@ export class SchoolCareView {
     C.agree("Rosa", s.lea, "health"); C.addNote("nia", { learner: s.lea, kind: "allergy", what: t("sch_note_what_eg"), act: t("sch_note_do_eg"), foods: [t("sch_foods_eg")] });
     C.report("tia", { kind: "accident", about: [s.zoe], facts: t("sch_facts_eg") }); C.report("ben", { kind: "bullying", about: [s.kai], facts: t("sch_facts_bully") }); C.say(t("sch_line_eg"));
     for (const x of ["ama", "omar", "tia", "ben"]) C.staffIn(x, true); C.visitIn("omar", "Lin", "ama"); C.name("Nadia", s.zoe, "Marta");
-    const r = C.addRoute("omar", t("sch_route_eg"), sqParts(t("sch_stops_eg"))).id!; for (const [l, g] of [[s.zoe, "Nadia"], [s.lea, "Rosa"], [s.max, "Ivan"]] as const) C.agree(g, l, "bus"); C.addRider("omar", r, s.zoe, 0); C.addRider("omar", r, s.lea, 1, true); C.addRider("omar", r, s.max, 1);
-    const x = C.startTrip("dan", r, "home").id!; C.getOn(x, "dan", s.zoe); C.getOn(x, "dan", s.lea); this.told = 0; v.f["foods"] = t("sch_menu_eg"); C.serve("omar", s.zoe, "lunch", []);
+    const r = C.addRoute("omar", t("sch_route_eg"), sqParts(t("sch_stops_eg"))).id!; C.setGround("omar", [-1_286_400, 36_817_200], 150); sqParts(t("sch_stops_eg")).forEach((x, i) => { if (!this.book.get(x)) this.book.set(x, i ? [-1_278_500, 36_808_900] : [-1_270_000, 36_800_000], "omar"); }); for (const [l, g] of [[s.zoe, "Nadia"], [s.lea, "Rosa"], [s.max, "Ivan"]] as const) C.agree(g, l, "bus"); C.addRider("omar", r, s.zoe, 0); C.addRider("omar", r, s.lea, 1, true); C.addRider("omar", r, s.max, 1);
+    const x = C.startTrip("dan", r, "home").id!; this.sampleWay(x, false); C.getOn(x, "dan", s.zoe); C.getOn(x, "dan", s.lea); this.told = 0; v.f["foods"] = t("sch_menu_eg"); C.serve("omar", s.zoe, "lunch", []);
     C.lend("tia", t("sch_item_eg"), s.max, shAdd(d, 14)); C.lend("tia", t("sch_item_2"), s.zoe, d); C.loans.at(-1)!.due = shAdd(d, -3);
     const y0 = `${Number(d.slice(0, 4)) - 1}/${d.slice(2, 4)}`; Y.years.push({ learner: s.zoe, year: y0, cls: "3A", subjects: [{ subject: s.M, bp: 7800 }, { subject: s.R, bp: 8350 }], here_bp: 9640, outcome: "up", reason: "", by: "ama", from: t("of_entity_school") });
     Y.look(s.term, "", "cleo"); Y.look(s.term, "", "ama"); Y.makeReturn("omar", t("sch_return_eg"), s.term);

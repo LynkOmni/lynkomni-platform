@@ -7,6 +7,8 @@ This API answers in practice today. Real businesses follow when the APIs open.
 | cards:cards.freeze_request | Makes changes |
 | cards:limits.write | Makes changes |
 | cards:statements.read | Reads only |
+| cards:tracking.read | Reads only |
+| cards:tracking.events | Reads only |
 
 ## What you can ask
 

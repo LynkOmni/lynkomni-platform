@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "16c0979db4c53673cc1b305171cbeea220a4afb4e6614df5aceb3f4409a60f2f",
+ "source_sha256": "a2a3e0ea3c27aeda7dd1bfd16a8d96052cb94a409d7c8cdc10c99f70152f2dbc",
  "texts": {
   "nm_academy": "Corsi e formazione",
   "nm_acc": "Contabilità",
@@ -49,6 +49,7 @@
   "nm_inv": "Fatturazione",
   "nm_jobs": "Lavoro e assunzioni",
   "nm_kiosk": "Chiosco self-service",
+  "nm_layout": "Piante di posti e tavoli",
   "nm_letter": "Newsletter",
   "nm_map": "Mappe e indicazioni",
   "nm_market": "Marketplace",
@@ -73,8 +74,8 @@
   "nm_recover": "Recupero pagamenti falliti",
   "nm_renamed": "{old} ha un nuovo nome: {name}. Non cambia nient'altro.",
   "nm_rewards": "Fedeltà",
+  "nm_rian": "Cervello IA",
   "nm_safety": "Sicurezza e segnalazioni",
-  "nm_saver": "Sconto per più piani",
   "nm_say": "Si pronuncia: {spoken}",
   "nm_school": "Gestione scolastica",
   "nm_sdk": "Kit software",
@@ -90,6 +91,7 @@
   "nm_vcard": "Carte virtuali",
   "nm_vote": "Votazioni",
   "nm_welcome_start": "Inizia da qui",
-  "nm_welcome_title": "Benvenuto in {name}"
+  "nm_welcome_title": "Benvenuto in {name}",
+  "nm_saver": "Sconto per più piani"
  }
 }
