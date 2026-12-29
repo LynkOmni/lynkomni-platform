@@ -9,7 +9,7 @@ import { skeletonHtml } from "../../ts/src/placeholder.js";
 import { EN, type Word } from "./words.js";
 
 export function go(bare: Bag, id = "app"): void {
-  const own = worn(); let bag = wear(bare, own);   setBase(location.pathname); const net = guarded(webAsk(), (o, back, out) => bar(o, back, out)), t = (w: Word): string => bag.words?.[w] ?? EN[w]; let door: NetDoor | null = null, app: MailApp | null = null, kept: Kept | null = null, clock: unknown = null; const off = (): boolean => !navigator.onLine;
+  const own = worn(); let bag = wear(bare, own);   setBase(location.pathname); const net = guarded(webAsk(), (o, back, out) => bar(o, back, out)), t = (w: Word): string => bag.words?.[w] ?? EN[w]; let door: NetDoor | null = null, app: MailApp | null = null, kept: Kept | null = null, clock: unknown = null, at: Gate | null = null; const off = (): boolean => !navigator.onLine;
   /** Every question goes past what this device keeps. */
   const keys = new FullKeys(browserDrawer(`full${under("")}`), (n, a) => (kept ? kept.ask : net)(n, a)), ask: Ask = (n, a) => keys.ask(n, a);
   /** Attachments come ahead only where they cost nothing: on WiFi or a cable, or on a computer that can't say. */
@@ -18,7 +18,7 @@ export function go(bare: Bag, id = "app"): void {
   /** The app itself opens without internet only on a device that keeps mail. */
   const shell = async (): Promise<void> => { try { if (kept?.state().days) await navigator.serviceWorker.register(under("/sw.js"), { scope: under("") || "/" }); const w = (await navigator.serviceWorker.getRegistration(under("") || "/"))?.active ?? (kept?.state().days ? (await navigator.serviceWorker.ready).active : null); w?.postMessage({ mail: kept?.state().days ? "keep" : "forget" }); } catch { /* a browser without it keeps the mail, not the page */ } };
   const fresh = (): HTMLElement => { const at = document.createElement("div"); at.id = id; document.getElementById(id)!.replaceWith(at); return at; };
-  const gate = (link = ""): void => { clearInterval(clock as number); door?.stop(); door = null; app = null; new Gate(fresh(), { ...bag, ask }, ask, () => void inside(), undefined, typeof link === "string" ? link : ""); };
+  const gate = (link = ""): void => { clearInterval(clock as number); door?.stop(); door = null; app = null; at = new Gate(fresh(), { ...bag, ask }, ask, () => void inside(), undefined, typeof link === "string" ? link : ""); };
   /** The company's limits closed the mail: a page over everything says why. What stands below keeps what was being written. */
   const bar = (o: Shut, back: () => void, out: () => void): void => { const below = document.getElementById(id)!, on = document.activeElement as HTMLElement | null, at = document.createElement("div"), end = (then: () => void) => (): void => { at.parentElement!.remove(); const now = document.getElementById(id)!; now.inert = false; if (on?.isConnected) on.focus({ preventScroll: true }); then(); }, over = document.createElement("div"); over.className = "barover"; over.append(at); below.inert = true; document.body.append(over); new Barred(at, { ...bag, live: true }, net, o, end(back), end(out)); at.querySelector<HTMLElement>("h1")?.focus(); };
   const wrong = (a: Answer): void => { if (a.error === "signed_out" || a.error === "second_step_first") gate(); else app?.trouble(a); };
@@ -30,6 +30,7 @@ export function go(bare: Bag, id = "app"): void {
   /** A stranger who opens a link sees whose it is; at a company's own address the page knows it already. */
   const link = /^#(?:trust|locked|poll|proof|ask|stop|file|book|booked)=([0-9a-f]{32})/.exec(location.hash)?.[1]; if (link && !own) { const wait = fresh(); wait.innerHTML = `<div class="opening">${skeletonHtml("list", t("loading"), 3)}</div>`; void net("look.link", { link }).catch(() => ({ v: null }) as Answer).then((a) => { bag = wear(bare, a.error ? null : a.v as Worn | null); open(); }); } else open();
   function open(): void {
+  const q = new URLSearchParams(location.search), state = q.get("state"); if (state) { const w = { state, code: q.get("code") ?? "", error: q.get("error") ?? "" }; history.replaceState(null, "", location.pathname + location.hash); gate(); at!.arrive(w); return; }
   const trust = /^#trust=([0-9a-f]{32}\.[0-9a-f]{48})$/.exec(location.hash); if (trust) { new Trusting(fresh(), { ...bag, live: true }, ask, trust[1]!, (to) => { location.hash = to ? to.slice(to.indexOf("#") + 1) : ""; location.reload(); }); return; }
   const proof = /^#proof=([0-9a-f]{32})$/.exec(location.hash); if (proof) { new Proven(fresh(), { ...bag, live: true }, ask, proof[1]!); return; }
   const poll = /^#poll=([0-9a-f]{32}(?:\.\d{1,2})?)$/.exec(location.hash); if (poll) { new Polled(fresh(), { ...bag, live: true }, ask, poll[1]!); return; }

@@ -7,13 +7,13 @@ const BIG: Record<string, Record<string, true | ((a: Record<string, unknown>) =>
   open: { "run.access.give": true, "run.person.reopen": true, "run.admin": true, "run.roles.save": true, "run.roles.give": true },
   ways: { "run.step.add": true, "run.catch_all": true, "run.flows.save": true, "run.record.onward.set": true },
   mails: { "run.pull": true, "run.keeping.save": true, "run.cases.people": true, "run.cases.end": true },
-  guard: { "run.leaks.set": true, "run.secrecy.set": true, "run.lines.set": true, "run.full.set": true, "run.fences.set": true, "run.safe.set": true, "run.target.set": true } };
+  guard: { "run.leaks.set": true, "run.secrecy.set": true, "run.lines.set": true, "run.full.set": true, "run.fences.set": true, "run.safe.set": true, "run.target.set": true, "run.sso.save": true, "run.sso.list.key": true, "run.sso.list.most": true } };
 export type TwoKind = "away" | "open" | "ways" | "mails" | "guard"; export const TWO_KINDS = Object.keys(BIG) as TwoKind[];
 /** Changing these very rules always needs two, once they are on. */ export const TWO_SELF = "run.two.set";
 export const twoKind = (call: string, args: Record<string, unknown>): TwoKind | "self" | "" => { if (call === TWO_SELF) return "self"; for (const k of TWO_KINDS) { const w = BIG[k]![call]; if (w === true || w && w(args)) return k; } return ""; };
 /** Whom a big action is about: they never allow it themselves. */
 export const aboutWhom = (r: { args: Record<string, unknown> }): string[] => [r.args["person"], r.args["to"]].filter((x): x is string => typeof x === "string");
-/** Calls whose answer is only for whoever asked: a way in, or a secret. */ export const TWO_GIVES = ["run.person.reopen", "run.record.onward.set"];
+/** Calls whose answer is only for whoever asked: a way in, or a secret. */ export const TWO_GIVES = ["run.person.reopen", "run.sso.list.key", "run.record.onward.set"];
 export interface TwoRules { on: boolean; kinds: TwoKind[]; /** Who may allow; nobody: every owner and admin. */ who: string[] }
 export const TWO_START: TwoRules = { on: false, kinds: [...TWO_KINDS], who: [] };
 export type TwoState = "open" | "yes" | "no" | "back" | "over" | "wrong";
@@ -31,13 +31,15 @@ export class Twos {
   private as = (r: Row): TwoRow => ({ ...JSON.parse(r["data"] as string) as TwoAsk, state: r["state"] as TwoState, at: r["at"] as number, ends: r["ends"] as number, done: r["done"] as number, who: r["who"] as string, words: r["words"] as string, gives: r["answer"] !== "" });
   get(id: string): TwoRow | null { const r = one<Row>(this.s, "SELECT * FROM twos WHERE id = ?", id); return r ? this.as(r) : null; }
   /** What nobody answered in seven days is over, and an answer that nobody fetched in a day is gone. */
-  tidy(now: number): void { this.s.run("UPDATE twos SET state = 'over', done = ends WHERE state = 'open' AND ends <= ?", now); this.s.run("UPDATE twos SET answer = '' WHERE answer != '' AND done < ?", now - DAY); this.s.run("DELETE FROM twos WHERE state != 'open' AND done < ?", now - KEPT); }
+  tidy(now: number): void { this.s.run("UPDATE twos SET state = 'over', done = ends WHERE state = 'open' AND ends <= ?", now); this.hush(); this.s.run("UPDATE twos SET answer = '' WHERE answer != '' AND done < ?", now - DAY); this.s.run("DELETE FROM twos WHERE state != 'open' AND done < ?", now - KEPT); }
   /** The same thing asked twice by the same person is one question. */
   ask(x: TwoAsk, now: number): { row: TwoRow; fresh: boolean } {
     return this.s.tx(() => { this.tidy(now); const same = this.s.all<Row>("SELECT * FROM twos WHERE state = 'open'").map(this.as); const had = same.find((r) => r.call === x.call && r.by.person === x.by.person && JSON.stringify(r.args) === JSON.stringify(x.args)); if (had) return { row: had, fresh: false }; need(same.length < MOST, "two_many"); this.s.run("INSERT INTO twos (id, state, at, ends, data) VALUES (?, 'open', ?, ?, ?)", x.id, now, now + WAIT, JSON.stringify(x)); return { row: this.get(x.id)!, fresh: true }; });
   }
   /** Taken by one person, once: a second yes at the same moment finds it gone. */
-  decide(id: string, state: "yes" | "no" | "back", who: string, words: string, now: number): TwoRow { return this.s.tx(() => { this.tidy(now); const r = this.get(id); need(r, "two_unknown"); need(r!.state === "open", "two_over"); const said = words.replace(/[\x00-\x08\x0b-\x1f\x7f]+/g, " ").trim().slice(0, 1000); need(state !== "no" || said, "two_words"); this.s.run("UPDATE twos SET state = ?, who = ?, words = ?, done = ? WHERE id = ?", state, who, said, now, id); return this.get(id)!; }); }
+  decide(id: string, state: "yes" | "no" | "back", who: string, words: string, now: number): TwoRow { return this.s.tx(() => { this.tidy(now); const r = this.get(id); need(r, "two_unknown"); need(r!.state === "open", "two_over"); const said = words.replace(/[\x00-\x08\x0b-\x1f\x7f]+/g, " ").trim().slice(0, 1000); need(state !== "no" || said, "two_words"); this.s.run("UPDATE twos SET state = ?, who = ?, words = ?, done = ? WHERE id = ?", state, who, said, now, id); const r2 = this.get(id)!; this.hush(); return r2; }); }
+  /** A secret that came along with a question is kept only until somebody decides. */
+  private hush(): void { this.s.run("UPDATE twos SET data = json_remove(data, '$.args.secret') WHERE state != 'open' AND json_extract(data, '$.args.secret') IS NOT NULL"); }
   /** It was allowed, but it could not be done: why. */
   failed(id: string, why: string): void { this.s.run("UPDATE twos SET state = 'wrong', words = ? WHERE id = ?", why.slice(0, 300), id); }
   answer(id: string, v: string): void { this.s.run("UPDATE twos SET answer = ? WHERE id = ?", v, id); }
