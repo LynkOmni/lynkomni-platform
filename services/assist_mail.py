@@ -5,12 +5,9 @@ Only the person themselves says yes, in the settings of their mail, and it ends 
 email, tells nobody else, and never sends: what it writes waits among the drafts, labelled, until the person sends it."""
 import hashlib, uuid
 
-from services import assist_connect as AC
-from services.assist_connect import ConnectAssist
+from services.assist_connect import ConnectAssist, KINDS, PART_AREA
 
 SUBJECT_MOST, TEXT_MOST = 300, 20_000
-AC.PART_AREA["mail"] = "assist"
-AC.KINDS["mail"] = ("mail",)
 
 
 class MailDoors:
@@ -77,6 +74,8 @@ class MailDoors:
 
 
 class MailAssist(ConnectAssist):
+    kinds, areas = {**KINDS, "mail": ("mail",)}, {**PART_AREA, "mail": "assist"}
+
     def _parts(self, names, since, role):
         out, hidden = super()._parts([n for n in names if n != "mail"], since, role)
         if "mail" in names or "drafts" in names:                                     # the morning brief says it too
