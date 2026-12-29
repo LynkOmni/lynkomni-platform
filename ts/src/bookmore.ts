@@ -2,7 +2,7 @@
  *  Each service (ts/src/bookshow.ts and those after it) adds its own steps on its own rules. Words bc_ (web/bookcust), ln_ and bo_ (web/office). */
 import type { BcLook } from "./bookcust.js";
 import type { LiveFind } from "./bookfind.js";
-import { bkAt, bkDate, bkDay } from "./booklive.js";
+import { bkFormat, bkAt, bkDate, bkDay } from "./booklive.js";
 import { noticeHtml } from "./errorbox.js";
 import { menuOrder } from "./navigation.js";
 import { qrSvg } from "./qr.js";
@@ -20,8 +20,8 @@ export abstract class MpPart<S extends { at: string; id: string; why: string; di
   protected e = (s: string): string => this.k.esc(s);
   protected money(n: number): string { return this.k.money(n, this.h.currency()); }
   protected num(n: number): string { return this.k.num(n); }
-  protected clock(s: number): string { return new Intl.DateTimeFormat(this.k.locale, { hour: "2-digit", minute: "2-digit", timeZone: this.h.zone() }).format(s * 1000); }
-  protected date(d: string): string { return new Intl.DateTimeFormat(this.k.locale, { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" }).format(new Date(`${d}T00:00:00Z`)); }
+  protected clock(s: number): string { return bkFormat(this.k.locale, { hour: "2-digit", minute: "2-digit", timeZone: this.h.zone() }).format(s * 1000); }
+  protected date(d: string): string { return bkFormat(this.k.locale, { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" }).format(new Date(`${d}T00:00:00Z`)); }
   protected when(s: number): string { return `${this.date(bkDate(s, this.h.zone()))}, ${this.clock(s)}`; }
   protected today(): string { return bkDate(this.h.now(), this.h.zone()); }
   protected on(days: number, minute: number): number { return bkAt(bkDay(this.today(), days), minute, this.h.zone()); }

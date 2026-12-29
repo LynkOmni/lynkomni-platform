@@ -514,9 +514,11 @@ const siteFoot = (): string => `<div class="bk-foot">${appMainFooter(W, C, DATA,
 /** What stays while a person works in a service: a step redraws only the service's own part, so the picture keeps moving and nothing jumps. */
 const siteKey = (): string => { const p = bsOf(siteSvc()); return [p?.id ?? "", p ? siteSvc() : "", siteStart(), S.lang, S.dark, S.country, SITE_MENU, S.realUser, lateReady()].join(); };
 const inner = (): string => `<div class="pwait" id="bkBody" data-wait-area data-shape="cards">${body()}</div>`;
-function page(): string {
+/** The foot of the page stays as it is while its language, country and theme do: only what is above it is drawn. */
+const footKey = (): string => [S.lang, S.country, S.dark, S.realUser].join(); let footed = "";
+function page(foot = true): string {
   const L = siteLook(), svc = siteSvc(), p = bsOf(svc), open = p && siteStart();
-  return `<div class="urlbar">${nav[0]} aria-label="${esc(t("key_back"))}">${icon("ui-arrow-left")}</button>${nav[1]} aria-label="${esc(t("key_forward"))}">${icon("ui-arrow-left")}</button>${icon("ui-lock")}<span class="u">${esc(`${site()}${address()}`)}</span></div><div class="pbody"><div class="bk">${bsHeader(L, p?.id ?? "", SITE_VIEW)}<main>${open ? `${bsHero(L, p, svc, inner())}${siteCards(p)}` : `<div class="bk-main">${inner()}</div>`}${open || !p ? `${bsOthers(L, open ? p.id : "")}` : ""}${open ? bsWhy(L) : ""}</main>${siteFoot()}</div></div>`;
+  return `<div class="urlbar">${nav[0]} aria-label="${esc(t("key_back"))}">${icon("ui-arrow-left")}</button>${nav[1]} aria-label="${esc(t("key_forward"))}">${icon("ui-arrow-left")}</button>${icon("ui-lock")}<span class="u">${esc(`${site()}${address()}`)}</span></div><div class="pbody"><div class="bk">${bsHeader(L, p?.id ?? "", SITE_VIEW)}<main>${open ? `${bsHero(L, p, svc, inner())}${siteCards(p)}` : `<div class="bk-main">${inner()}</div>`}${open || !p ? `${bsOthers(L, open ? p.id : "")}` : ""}${open ? bsWhy(L) : ""}</main>${foot ? siteFoot() : '<div class="bk-foot"></div>'}</div></div>`;
 }
 /** Opens a service on its own page and leaves whatever was open. */
 function goSvc(svc: string): void {
@@ -528,7 +530,7 @@ let TRAIL: ScreenTrail<Copy> | null = null, BAR: (() => void) | null = null, sho
 function draw(): void {
   whoKeep();
   const el = $("#screen"), was = el.querySelector(".pbody")?.scrollTop ?? 0; el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); applyRoot(el, W);
-  F.tick(); F.book.tick(); far(); const key = siteKey(), part = document.getElementById("bkBody"); if (part && key === drawn) { part.innerHTML = body(); const u = el.querySelector(".urlbar .u"); if (u) u.textContent = `${site()}${address()}`; } else el.innerHTML = page(); drawn = key;
+  F.tick(); F.book.tick(); far(); const key = siteKey(), part = document.getElementById("bkBody"); if (part && key === drawn) { part.innerHTML = body(); const u = el.querySelector(".urlbar .u"); if (u) u.textContent = `${site()}${address()}`; } else { const old = footed === footKey() ? el.querySelector(".bk-foot") : null; el.innerHTML = page(!old); if (old) el.querySelector(".bk-foot")!.replaceWith(old); footed = footKey(); } drawn = key;
   const turned = S.turn ?? "upright"; document.querySelector(".phone")?.setAttribute("data-turn", turned);   // TURN UPDATE 76.8
   applyLayout(el, layoutFor(DEVICES, SITE_VIEW ? { interface: innerWidth < 700 ? "phone.touch" : "computer.pointer", width: innerWidth, height: innerHeight } : turnedShape(turned, { interface: "phone.touch", width: 390, height: 844 })));
   const a = address() + JSON.stringify(B.place) + (FV?.S.offer ?? "") + (FV?.S.order ?? "") + (RV ? RV.S.trip + RV.S.order : "") + (CV ? CV.S.at + CV.S.rental : "") + (XV ? XV.S.svc + XV.S.at + XV.S.id : "") + (WD?.at ? `who${WD.at.act}${WD.at.id}` : ""), out = document.getElementById("address"); if (out) out.textContent = `${site()}${address()}`;

@@ -5,7 +5,7 @@
 import { BOOKFIND } from "./bookfind.generated.js";
 import type { BdKeep, BdRoom, BdSaid, BookCloud } from "./bookcloud.js";
 import { BOOKINGS } from "./bookings.generated.js";
-import { bkDate, bkDay } from "./booklive.js";
+import { bkFormat, bkDate, bkDay } from "./booklive.js";
 import type { Bk, BkAsk, BkQuote, BkRes } from "./booklive.js";
 import { prepareSend, threadHtml } from "./chatview.js";
 import type { ChatLook, ChatMsg } from "./chatview.js";
@@ -51,9 +51,9 @@ export const bcAddress = (S: BcState): string => {
 
 // ---- small parts
 const today = (w: BcWorld): string => { const s = w.F.book.services[0]; return s ? bkDate(w.F.book.now(), w.F.book.zone(s)) : new Date(w.F.book.now() * 1000).toISOString().slice(0, 10); };
-const day = (L: BcLook, d: string): string => new Intl.DateTimeFormat(L.locale, { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" }).format(new Date(`${d}T00:00:00Z`));
-const moment = (L: BcLook, w: BcWorld, t: number, service: string): string => new Intl.DateTimeFormat(L.locale, { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: w.F.book.zone(w.F.book.service(service)!) }).format(t * 1000);
-const clock = (L: BcLook, w: BcWorld, t: number, service: string): string => new Intl.DateTimeFormat(L.locale, { hour: "2-digit", minute: "2-digit", timeZone: w.F.book.zone(w.F.book.service(service)!) }).format(t * 1000);
+const day = (L: BcLook, d: string): string => bkFormat(L.locale, { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" }).format(new Date(`${d}T00:00:00Z`));
+const moment = (L: BcLook, w: BcWorld, t: number, service: string): string => bkFormat(L.locale, { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: w.F.book.zone(w.F.book.service(service)!) }).format(t * 1000);
+const clock = (L: BcLook, w: BcWorld, t: number, service: string): string => bkFormat(L.locale, { hour: "2-digit", minute: "2-digit", timeZone: w.F.book.zone(w.F.book.service(service)!) }).format(t * 1000);
 const btn = (L: BcLook, act: string, word: string, kind: "primary" | "secondary" = "secondary", more = ""): string => `<button type="button" class="${kind}" data-act="bc:${L.esc(act)}"${more}>${L.esc(word)}</button>`;
 const isNights = (l: BfListing): boolean => bfService(l.svc)!.way === "nights";
 const isThing = (l: BfListing): boolean => ["time", "table", "thing"].includes(bfService(l.svc)!.way);
@@ -268,7 +268,7 @@ function passGift(S: BcState, w: BcWorld, L: BcLook, b: Bk): string {
 export const bcContact = (s: string): boolean => /[^\s@]+@[^\s@]+\.[^\s@]+|https?:\/\/|www\.|(?:\p{Nd}[\s().-]*){7,}/u.test(s);
 function saidHtml(w: BcWorld, L: BcLook, l: BfListing): string {
   const { t, esc } = L, list = w.cloud ? w.cloud.C.said(l.service) : w.extra?.said?.(l.service) ?? []; if (!list.length) return "";
-  return `<section><h2 class="bc-g">${esc(t("bc_said"))}</h2>${list.map((x) => `<div class="bc-card"><p><strong>${esc(t("bo_stars_n", { n: L.num(x.stars) }))}</strong> <span class="bc-sub">${esc(new Intl.DateTimeFormat(L.locale, { month: "long", year: "numeric" }).format(x.t * 1000))}</span></p><p>${esc(x.words)}</p>${x.reply ? `<p class="bc-sub">${esc(t("bc_said_reply", { name: l.name, text: x.reply }))}</p>` : ""}<div class="bc-acts">${btn(L, `saidbad:${l.id}~${x.key}`, t("bc_said_bad"))}</div></div>`).join("")}</section>`;
+  return `<section><h2 class="bc-g">${esc(t("bc_said"))}</h2>${list.map((x) => `<div class="bc-card"><p><strong>${esc(t("bo_stars_n", { n: L.num(x.stars) }))}</strong> <span class="bc-sub">${esc(bkFormat(L.locale, { month: "long", year: "numeric" }).format(x.t * 1000))}</span></p><p>${esc(x.words)}</p>${x.reply ? `<p class="bc-sub">${esc(t("bc_said_reply", { name: l.name, text: x.reply }))}</p>` : ""}<div class="bc-acts">${btn(L, `saidbad:${l.id}~${x.key}`, t("bc_said_bad"))}</div></div>`).join("")}</section>`;
 }
 function rateHtml(S: BcState, w: BcWorld, L: BcLook, b: Bk): string {
   const { t, esc } = L, R = BOOKINGS.plus.review; if ((!w.cloud && !w.extra) || (w.cloud ? w.cloud.C.reviewed(b.id) : w.extra!.reviewed(b.id)) || w.F.book.now() > b.to + R.days * 86400) return "";

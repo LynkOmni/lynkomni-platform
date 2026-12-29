@@ -5,7 +5,7 @@
 import type { BcLook } from "./bookcust.js";
 import { deliverOutput } from "./outputs.js";
 import { qrSvg } from "./qr.js";
-import { bkAt, bkDate, bkDay, bkShare } from "./booklive.js";
+import { bkFormat, bkAt, bkDate, bkDay, bkShare } from "./booklive.js";
 import { CabCare } from "./cabcare.js";
 import type { CabRide, CgShop, CgXAsk, CgSeen } from "./cabcloud.js";
 import { LiveCabs } from "./cablive.js";
@@ -55,8 +55,8 @@ export class CabPart {
   private text(id: string, label: string, value: string, hint: string, dir = ""): string { const e = this.k.esc; return `<label class="bc-f" for="tp${id}"><span>${e(label)}</span><input id="tp${id}" type="text" maxlength="${dir ? 10 : 60}" autocomplete="off" data-in="tp:${id}"${dir} value="${e(value)}" placeholder="${e(hint)}"></label>`; }
   private tick(id: string, on: boolean, word: string): string { const e = this.k.esc; return `<label><input type="checkbox" data-in="tp:${id}"${on ? " checked" : ""}><span>${e(this.t(word))}</span></label>`; }
   private money(n: number): string { return this.k.money(n, this.h.live ? this.C.rules.currency : this.h.currency()); }
-  private clock(s: number, zone = this.zone()): string { return new Intl.DateTimeFormat(this.k.locale, { hour: "2-digit", minute: "2-digit", timeZone: zone }).format(s * 1000); }
-  private date(d: string): string { return new Intl.DateTimeFormat(this.k.locale, { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" }).format(new Date(`${d}T00:00:00Z`)); }
+  private clock(s: number, zone = this.zone()): string { return bkFormat(this.k.locale, { hour: "2-digit", minute: "2-digit", timeZone: zone }).format(s * 1000); }
+  private date(d: string): string { return bkFormat(this.k.locale, { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" }).format(new Date(`${d}T00:00:00Z`)); }
   private when(s: number): string { return `${this.date(bkDate(s, this.zone()))}, ${this.clock(s)}`; }
   /** Just after midnight nobody has to guess which night is meant. */
   private night(s: number): string { const n = xfNight(s, this.zone()).night; return n ? `<p class="bc-sub">${this.k.esc(this.t("bc_x_night", { a: this.date(n[0]), b: this.date(n[1]) }))}</p>` : ""; }

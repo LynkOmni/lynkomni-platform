@@ -47,8 +47,14 @@ export const bkShare = (amount: number, bp: number): number => Math.floor((amoun
 
 // ---- a place's own clock
 const FMT = new Map<string, Intl.DateTimeFormat>();
-/** The offset of a zone from UTC in seconds at a moment. */
+/** A date formatter is dear to make and used for hundreds of days on one page: each is made once. */
+export function bkFormat(locale: string, o: Intl.DateTimeFormatOptions): Intl.DateTimeFormat { const k = `${locale}|${JSON.stringify(o)}`; let f = FMT.get(k); if (!f) FMT.set(k, f = new Intl.DateTimeFormat(locale, o)); return f; }
+const OFFSETS = new Map<string, number>();
+/** The offset of a zone from UTC in seconds at a moment. Clocks change on a quarter of an hour, so one answer holds for all of it. */
 export function bkOffset(t: number, zone: string): number {
+  const q = `${zone}|${Math.floor(t / 900)}`, had = OFFSETS.get(q); if (had !== undefined) return had; const v = offsetAt(Math.floor(t / 900) * 900, zone); if (OFFSETS.size > 20_000) OFFSETS.clear(); OFFSETS.set(q, v); return v;
+}
+function offsetAt(t: number, zone: string): number {
   let f = FMT.get(zone);
   if (!f) FMT.set(zone, f = new Intl.DateTimeFormat("en-US-u-nu-latn", { timeZone: zone, hourCycle: "h23", year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric", second: "numeric" }));
   const p = Object.fromEntries(f.formatToParts(new Date(t * 1000)).map((x) => [x.type, Number(x.value)])) as Record<string, number>;
