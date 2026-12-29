@@ -14,12 +14,12 @@ T, S, F = 1798156800, "bakery.example", "https://bakery.example/"
 
 class Again(unittest.TestCase):
     def setUp(self):
-        self.title, self.status = "", 200; self.q = Q.QueryCloud(platform("pro"), self.web); self.q.peek = self.web; self.q.add_site("m", F); self.t = T; c = self.q.check; c.start("m", "owner", S, T)
+        self.title, self.status, self.more = "", 200, ""; self.q = Q.QueryCloud(platform("pro"), self.web); self.q.peek = self.web; self.q.add_site("m", F); self.t = T; c = self.q.check; c.start("m", "owner", S, T)
         while c.running("m", S): self.t += 2; c.step(self.t)
         self.t += 60
 
     def web(self, url, *a, **k):
-        ok = url in (F, F + "rye"); b = f'<html lang="en"><head><title>{self.title}</title></head><body><h1>Rye bread</h1><p>{"We bake rye bread every day in Kigali. " * 20}</p><a href="/rye">Rye</a><a href="/lost">Lost</a></body></html>'
+        ok = url in (F, F + "rye"); b = f'<html lang="en"><head><title>{self.title}</title></head><body><h1>Rye bread</h1><p>{"We bake rye bread every day in Kigali. " * 20}</p><a href="/rye">Rye</a><a href="/lost">Lost</a>{self.more}</body></html>'
         return {"address": url, "status": self.status if ok else 404, "headers": {"content-type": "text/html"}, "body": b.encode() if ok else b"", "ms": 5, "hops": [], "loop": False}
 
     def of(self, i): return self.q.db.execute("select state, times_back from qy_found where page=? and id=?", (F + "rye", i)).fetchone()
@@ -28,6 +28,11 @@ class Again(unittest.TestCase):
         self.assertEqual(self.of("title_empty")[0], "open"); self.assertEqual(self.of("link_broken")[0], "open"); self.title = "Rye bread from our bakery in Kigali"; r = self.q.check.again("m", "owner", S, "/rye", self.t)
         self.assertGreaterEqual(r["gone"], 1); self.assertEqual(self.of("title_empty")[0], "fixed"); self.assertEqual(self.of("link_broken")[0], "open", "it needs the whole website"); self.assertEqual(r["left"], self.q.db.execute("select count(*) from qy_found where page=? and state='open'", (F + "rye",)).fetchone()[0])
         self.title = ""; self.q.check.again("m", "owner", S, "/rye", self.t + 60); self.assertEqual(self.of("title_empty"), ("open", 1))
+
+    def test_a_link_nobody_expected_is_told_at_the_next_check(self):
+        c = self.q.check; self.more = '<a href="https://cheap-pills.example/x">y</a><script type="application/ld+json">{"@type": "Product", "name": "Rye"}</script>'; self.t += 8 * Q.DAY; c.start("m", "owner", S, self.t)
+        while c.running("m", S): self.t += 2; c.step(self.t)
+        got = {(p, w): n for p, w, n in self.q.db.execute("select path, what, now from qy_own")}; self.assertEqual(got[("/rye", "links_new")], "cheap-pills.example"); self.assertEqual(got[("/rye", "data_changed")], "Product")
 
     def test_what_is_refused(self):
         with self.assertRaises(PermissionError): self.q.check.again("m", "viewer", S, "/rye", self.t)

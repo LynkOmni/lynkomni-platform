@@ -41,8 +41,8 @@ export function qyChanges(old: QySeenPage | null, now: QySeenPage): QyChange[] {
   if (now.words * 100 < old.words * 60) out.push("text_cut"); if (now.linking * 100 < old.linking * 70) out.push("links_lost"); return out;
 }
 /** What is kept of a page of the business's own website from one check to the next, and what a person would want to know that changed. */
-export interface QyPrint { status: number; hops: number; hidden: boolean; title: string; desc: string; h1: string; words: number; out: number; main: string | null; drawn: boolean; to: string; /** Words in a sentence, times ten, and whether a film stands on it (queryweb.ts qyEase). */ per?: number | null; video?: boolean }
-export type QyOwnWhat = "gone" | "back" | "moved" | "hidden" | "shown" | "main_address_changed" | "title_changed" | "desc_changed" | "heading_changed" | "text_cut" | "links_cut" | "new";
+export interface QyPrint { status: number; hops: number; hidden: boolean; title: string; desc: string; h1: string; words: number; out: number; main: string | null; drawn: boolean; to: string; /** Words in a sentence, times ten, and whether a film stands on it (queryweb.ts qyEase). */ per?: number | null; video?: boolean; /** Other websites it links to, and the kinds of page data on it. A print from before they were kept has none. */ away?: string[]; kinds?: string[] }
+export type QyOwnWhat = "gone" | "back" | "moved" | "hidden" | "shown" | "main_address_changed" | "title_changed" | "desc_changed" | "heading_changed" | "text_cut" | "links_cut" | "links_new" | "data_changed" | "new";
 /** `print` null keeps the one before: a server that fails for a moment is no change. A page read once with its scripts and once without
  *  is not compared, because the difference would be ours and not the website's. */
 export function qyOwnChanges(old: QyPrint | null, now: QyPrint): { print: QyPrint | null; changes: { what: QyOwnWhat; was: string; now: string }[] } {
@@ -57,6 +57,8 @@ export function qyOwnChanges(old: QyPrint | null, now: QyPrint): { print: QyPrin
   if (now.hidden !== old.hidden) l.push(one(now.hidden ? "hidden" : "shown")); if (now.main !== old.main) l.push(one("main_address_changed", old.main ?? "", now.main ?? ""));
   if (now.title !== old.title) l.push(one("title_changed", old.title, now.title)); if (now.desc !== old.desc) l.push(one("desc_changed", old.desc, now.desc)); if (now.h1 !== old.h1) l.push(one("heading_changed", old.h1, now.h1));
   if (old.words >= rule.words_from && now.words * 100 < old.words * rule.words_left_pct) l.push(one("text_cut")); if (old.out >= rule.links_from && now.out * 100 < old.out * rule.links_left_pct) l.push(one("links_cut"));
+  if (old.away && now.away) { const more = now.away.filter((x) => !old.away!.includes(x)); if (more.length) l.push(one("links_new", "", more.slice(0, 5).join(", ") + (more.length > 5 ? " …" : ""))); }
+  if (old.kinds && now.kinds && old.kinds.join() !== now.kinds.join()) l.push(one("data_changed", old.kinds.join(", "), now.kinds.join(", ")));
   return { print: now, changes: l };
 }
 const QY_STRONG: QyChange[] = ["gone", "hidden", "moved", "main_address_changed", "text_cut", "links_lost", "title_changed"];

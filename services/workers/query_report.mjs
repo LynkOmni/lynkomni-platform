@@ -2102,6 +2102,13 @@ function qyOwnChanges(old, now) {
         l.push(one("text_cut"));
     if (old.out >= rule.links_from && now.out * 100 < old.out * rule.links_left_pct)
         l.push(one("links_cut"));
+    if (old.away && now.away) {
+        const more = now.away.filter((x) => !old.away.includes(x));
+        if (more.length)
+            l.push(one("links_new", "", more.slice(0, 5).join(", ") + (more.length > 5 ? " …" : "")));
+    }
+    if (old.kinds && now.kinds && old.kinds.join() !== now.kinds.join())
+        l.push(one("data_changed", old.kinds.join(", "), now.kinds.join(", ")));
     return { print: now, changes: l };
 }
 const QY_STRONG = ["gone", "hidden", "moved", "main_address_changed", "text_cut", "links_lost", "title_changed"];
@@ -2811,6 +2818,9 @@ function qyFacts(r, robots = null) {
         if (a && /^https?:/.test(a) && a.length <= 500 && !linked.has(a) && linked.size < 60)
             linked.set(a, [a, named(t).replace(/\s+/g, " ").trim().slice(0, 60), t.zone ?? ""]);
     }
+    const away = [...new Set(as.map((t) => full(t.attrs["href"].trim())).filter((a) => !!a && qySite(a) !== qySite(r.address)).map((a) => qySite(a)))].sort();
+    if (away.length <= 200)
+        page.away = away;
     page.uses = { links: [...linked.values()], html: p.bytes, out: each(as.map((t) => t.attrs["href"].trim()).filter((h) => { const a = full(h); return !!a && qySite(a) !== qySite(r.address); }), 40), pic: each(im.map(src), 40), js: each(js.map((t) => t.attrs["src"]), 20), css: each(css.map((t) => t.attrs["href"]), 10) };
     // safety
     const forms = all("form"), unsafeAct = (t) => { const a = full(t.attrs["action"] ?? ""); return !!a && a.startsWith("http:"); };
@@ -5943,7 +5953,7 @@ function qsWorld(now) {
     const ownRows = [
         { day: rday(2), what: "desc_changed", n: 1, pages: [{ address: `${QS_SITE}/order`, was: "Order bread", now: "Order bread in Kigali before 18:00 and collect it warm" }], visits: null },
         { day: rday(9), what: "hidden", n: 1, pages: [{ address: `${QS_SITE}/cakes`, was: "", now: "" }], visits: { days: 8, before: 118, after: 21 } },
-        { day: rday(16), what: "title_changed", n: 14, pages: [{ address: `${QS_SITE}/rye`, was: "Rye bread", now: "Rye bread every morning in Kigali" }, { address: `${QS_SITE}/`, was: "Home", now: "Fresh bread in Kigali" }], visits: { days: 15, before: 412, after: 463 } }
+        { day: rday(9), what: "links_new", n: 1, pages: [{ address: `${QS_SITE}/order`, was: "", now: "cheap-pills.example" }], visits: null }, { day: rday(16), what: "title_changed", n: 14, pages: [{ address: `${QS_SITE}/rye`, was: "Rye bread", now: "Rye bread every morning in Kigali" }, { address: `${QS_SITE}/`, was: "Home", now: "Fresh bread in Kigali" }], visits: { days: 15, before: 412, after: 463 } }
     ];
     const drop = [{ page: "/cakes", before: side(4_000, 420, 62), after: side(300, 60, 190), status: 200, hidden: true, changed: [{ what: "hidden", day: rday(9) }] }, { page: "/rye", before: side(3_000, 400, 12), after: side(2_100, 280, 12), status: 200, hidden: false }, { page: "/order", before: side(900, 80, 45), after: side(900, 74, 46), status: 200, hidden: false }];
     const things = [{ id: "cakes", kind: "fix", worth: 540_000, minutes: 2, what: "qy_thing_cakes" }, { id: "rye", kind: "write", worth: 180_000, minutes: 10, what: "qy_thing_rye" }, { id: "links", kind: "link", worth: 90_000, minutes: 15, what: "qy_thing_links" }, { id: "advert", kind: "advert", worth: 60_000, minutes: 20, what: "qy_thing_advert" }];
@@ -10637,11 +10647,11 @@ ${this.factsPageCard()}${this.listingCard()}${this.reviewAsk()}${this.card(t("qy
         return this.w.own_changes.map((r) => ({ name: `${t(`qy_rc_${r.what}`)}${r.n > 1 ? ` · ${t("qy_oc_n", { n: r.n })}` : r.pages[0] ? `: ${path(r.pages[0].address)}` : ""}`, day: this.c.day(r.day), about: [
                 ...r.pages.flatMap((p) => { const from = r.what === "main_address_changed" ? path(p.was) : short(p.was), to = r.what === "main_address_changed" || r.what === "moved" ? path(p.now) : short(p.now), say = p.was || p.now ? qvApart(`${from || "–"} → ${to || "–"}`) : ""; return r.n > 1 ? [`${path(p.address)}${say ? `: ${say}` : ""}`] : say ? [say] : []; }),
                 ...(r.visits ? [t("qy_oc_v", { n: r.visits.days, a: r.visits.before, b: r.visits.after })] : [])
-            ] }));
+            ], guard: r.what === "links_new" }));
     }
     ownCard() {
         const l = this.ownLines();
-        return this.card(this.c.t("qy_oc"), l.length ? this.long("qy_oc", l.map((x) => `<li class="qv-row"><span class="qv-main"><b>${qvEsc(x.name)}</b>${[x.day, ...x.about].map((y) => `<span>${qvEsc(y)}</span>`).join("")}</span></li>`)) : "", this.c.t("qy_oc_sub"));
+        return this.card(this.c.t("qy_oc"), l.length ? this.long("qy_oc", l.map((x) => `<li class="qv-row"><span class="qv-main"><b>${qvEsc(x.name)}</b>${[x.day, ...x.about, ...(x.guard ? [this.c.t("qy_rc_links_new_why")] : [])].map((y) => `<span>${qvEsc(y)}</span>`).join("")}</span></li>`)) : "", this.c.t("qy_oc_sub"));
     }
     webBars() { const t = this.c.t, l = this.figNow().web?.taps ?? [], top = Math.max(1, ...l.map((x) => x[1])), last = QUERY_REG.web.taps_most; return l.map(([d, n]) => ({ name: d === null ? t("qy_wb_no") : t("qy_wb_taps", { n: `${this.c.num(d)}${d === last ? "+" : ""}` }), bp: Math.round((n * 10_000) / top), text: this.c.num(n) })); }
     webParts() {

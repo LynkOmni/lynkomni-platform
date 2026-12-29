@@ -722,6 +722,9 @@ function qyFacts(r, robots = null) {
         if (a && /^https?:/.test(a) && a.length <= 500 && !linked.has(a) && linked.size < 60)
             linked.set(a, [a, named(t).replace(/\s+/g, " ").trim().slice(0, 60), t.zone ?? ""]);
     }
+    const away = [...new Set(as.map((t) => full(t.attrs["href"].trim())).filter((a) => !!a && qySite(a) !== qySite(r.address)).map((a) => qySite(a)))].sort();
+    if (away.length <= 200)
+        page.away = away;
     page.uses = { links: [...linked.values()], html: p.bytes, out: each(as.map((t) => t.attrs["href"].trim()).filter((h) => { const a = full(h); return !!a && qySite(a) !== qySite(r.address); }), 40), pic: each(im.map(src), 40), js: each(js.map((t) => t.attrs["src"]), 20), css: each(css.map((t) => t.attrs["href"]), 10) };
     // safety
     const forms = all("form"), unsafeAct = (t) => { const a = full(t.attrs["action"] ?? ""); return !!a && a.startsWith("http:"); };
@@ -1660,6 +1663,13 @@ function qyOwnChanges(old, now) {
         l.push(one("text_cut"));
     if (old.out >= rule.links_from && now.out * 100 < old.out * rule.links_left_pct)
         l.push(one("links_cut"));
+    if (old.away && now.away) {
+        const more = now.away.filter((x) => !old.away.includes(x));
+        if (more.length)
+            l.push(one("links_new", "", more.slice(0, 5).join(", ") + (more.length > 5 ? " …" : "")));
+    }
+    if (old.kinds && now.kinds && old.kinds.join() !== now.kinds.join())
+        l.push(one("data_changed", old.kinds.join(", "), now.kinds.join(", ")));
     return { print: now, changes: l };
 }
 const QY_STRONG = ["gone", "hidden", "moved", "main_address_changed", "text_cut", "links_lost", "title_changed"];
@@ -2401,8 +2411,8 @@ function qyJob(j) {
                 return p;
             const seen = j.list && r.status === 200 && !r.hops && !p.hidden ? { list: { heads: qyOutline(r.rendered ?? r.html).headings.join(" · ").slice(0, 1_000), text: qyParts(r.rendered ?? r.html).words.join(" ").slice(0, j.list) } } : {};
             const c = qyCheck(p.facts, p.address, p.data, j.limits);
-            const kept = qyOwnChanges(j.was ?? null, { status: p.status, hops: p.hops, hidden: p.hidden, title: p.title.slice(0, 300), desc: p.desc.slice(0, 600), h1: p.h1.slice(0, 300), words: Number(p.facts["words"] ?? 0), out: p.own.length, main: p.main, drawn: r.rendered !== undefined, to: j.to ?? "", ...(r.html ? qyEase(qyParts(r.rendered ?? r.html)) : {}) });
-            return { ...p, kept, inside: qyInsidePage(r, j.names), found: { findings: c.findings, asked: c.asked, lost: qyWeighed(c.findings) }, ...seen, ...later, ...(j.asked ? { asked: QUERY_REG.checks.filter((x) => p.facts[x.fact] !== undefined).map((x) => x.id) } : {}), ...(j.rules?.length && r.status === 200 && !r.hops ? { rules: qyRules(r.html, r.rendered, new URL(r.address).pathname, j.rules) } : {}) };
+            const kept = qyOwnChanges(j.was ?? null, { status: p.status, hops: p.hops, hidden: p.hidden, title: p.title.slice(0, 300), desc: p.desc.slice(0, 600), h1: p.h1.slice(0, 300), words: Number(p.facts["words"] ?? 0), out: p.own.length, main: p.main, drawn: r.rendered !== undefined, to: j.to ?? "", ...(p.away ? { away: p.away } : {}), kinds: [...new Set(p.data.map((x) => x.type))].sort(), ...(r.html ? qyEase(qyParts(r.rendered ?? r.html)) : {}) });
+            return { ...p, away: undefined, kept, inside: qyInsidePage(r, j.names), found: { findings: c.findings, asked: c.asked, lost: qyWeighed(c.findings) }, ...seen, ...later, ...(j.asked ? { asked: QUERY_REG.checks.filter((x) => p.facts[x.fact] !== undefined).map((x) => x.id) } : {}), ...(j.rules?.length && r.status === 200 && !r.hops ? { rules: qyRules(r.html, r.rendered, new URL(r.address).pathname, j.rules) } : {}) };
         }
         catch {
             return null;
