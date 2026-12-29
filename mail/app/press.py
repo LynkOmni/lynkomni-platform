@@ -35,7 +35,11 @@ with sync_playwright() as pw:
                     path.append(s); p.wait_for_timeout(40)
                 if ok and n not in names(): p.wait_for_timeout(500)
                 if not ok or n not in names(): pressed.add(n); continue
-            pressed.add(n); r = press(n); at = " > ".join(path[-4:])
+            pressed.add(n); at = " > ".join(path[-4:])
+            try: r = press(n)
+            except Exception as e:                                                    # the whole page is gone: say at which button, and go on with a new one
+                if "crash" not in str(e).lower(): raise
+                bad[f"the page crashed: {n}"] = at; c = None; fresh(); path = []; continue
             if r.get("gone"):  # a page drawn again between looking and pressing: look once more, and a button that then really has left is met again later, at most three times
                 p.wait_for_timeout(400); r = press(n)
                 if r.get("gone"):
