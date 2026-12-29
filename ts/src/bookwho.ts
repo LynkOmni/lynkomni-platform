@@ -12,7 +12,7 @@ export interface WdPerson { given: string; family: string; y: string; m: string;
 /** What this booking needs: how many people, the children last, over a border or not, and until which day a document must be good. */
 export interface WdNeed { svc: WdSvc; n: number; kids: number; border: boolean; /** A vehicle that needs a licence, or that comes along on a boat. */ vehicle: boolean; first: string; until: string }
 export interface WdSet { people: WdPerson[]; /** The other names of a group, one on each line. */ names: string; names_later: boolean; /** The country of the phone number. */ land: string; tel: string; tel_ok: boolean; mail: string; mail_ok: boolean; plate: string; arrive: string; occasion: string; what: string; note: string }
-export interface WdHost { look: () => BcLook; today: () => string; online: () => boolean; countries: () => { v: string; w: string }[]; phone: (id: string, label: string, digits: string, tried: boolean) => string; email: (id: string, label: string, text: string, tried: boolean) => string; /** A phone number to show back, with its country. */ tel: (digits: string, land: string) => string; /** What the person's own account holds, filled in only when they ask for it. */ account: () => { given: string; family: string; born: string; tel: string; mail: string } | null }
+export interface WdHost { look: () => BcLook; today: () => string; online: () => boolean; countries: () => { v: string; w: string }[]; phone: (id: string, label: string, digits: string, tried: boolean) => string; email: (id: string, label: string, text: string, tried: boolean) => string; /** A phone number to show back, with its country. */ tel: (digits: string, land: string) => string; /** What the person's own account holds, filled in only when they ask for it. */ account: () => { given: string; family: string; born: string; land: string; tel: string; mail: string } | null }
 interface WdRow { lead: string; each?: boolean; always?: readonly string[]; border?: readonly string[]; vehicle?: readonly string[]; ask: readonly string[] }
 export type WdWhy = "name" | "born" | "age" | "nat" | "no" | "from" | "until" | "old";
 
@@ -71,7 +71,7 @@ export class WhoPart {
     const { esc, num } = this.k, none = { v: "", w: "–" }, size = 'data-order="fixed" data-why="time_size"', months = Array.from({ length: 12 }, (_, i) => ({ v: String(i + 1), w: new Intl.DateTimeFormat(this.k.locale, { month: "long", timeZone: "UTC" }).format(new Date(Date.UTC(2024, i, 15))) })), key = id.split("."), a = key.pop()!, f = key.join(".") + ".";
     return `<p class="fv-lab" id="wdl${esc(id)}">${esc(label)}</p><div class="fv-born" role="group" aria-labelledby="wdl${esc(id)}">${this.pick(`${f}${a}d`, "", v[0], [none, ...Array.from({ length: 31 }, (_, i) => ({ v: String(i + 1), w: num(i + 1) }))], size, bad)}${this.pick(`${f}${a}m`, "", v[1], [none, ...months], size, bad)}${this.pick(`${f}${a}y`, "", v[2], [none, ...years.map((y) => ({ v: String(y), w: String(y) }))], size, bad)}</div>`;
   }
-  private lead(need: WdNeed): string { const l = wdRow(need.svc).lead; return this.t(l === "you" ? "bc_who_name" : `bc_who_l_${l}`); }
+  private lead(need: WdNeed): string { const l = wdRow(need.svc).lead; return this.t(({ you: "bc_who_name", traveller: "bc_f_who", driver: "bc_who_l_driver", guest: "bc_who_l_guest", other: "bc_who_l_other" } as Record<string, string>)[l]!); }
   private title(need: WdNeed): string { return wdRow(need.svc).each && need.n > 1 ? this.t("bc_f_who") : this.t("bc_who_l_you"); }
 
   // ---- the page
@@ -103,7 +103,7 @@ export class WhoPart {
     const i = a.indexOf(":"), k = i < 0 ? a : a.slice(0, i), v = i < 0 ? "" : a.slice(i + 1), at = this.at;
     if (k === "edit") { const x = this.kept.get(v); if (x) { this.S = structuredClone(x.set); this.at = { act: "", id: v, need: x.need, tried: false }; this.fill(); } return null; } if (!at) return null;
     if (k === "back") { this.at = null; return { do: "back", id: at.id }; }
-    if (k === "mine") { const o = this.h.account(), p = this.S.people[0]; if (o && p) { const [y = "", m = "", d = ""] = o.born.split("-"); Object.assign(p, { given: o.given, family: o.family, y, m: String(Number(m) || ""), d: String(Number(d) || "") }); if (!this.S.mail) { this.S.mail = o.mail; this.S.mail_ok = true; } if (!this.S.tel) { this.S.tel = o.tel; this.S.tel_ok = true; } } return null; }
+    if (k === "mine") { const o = this.h.account(), p = this.S.people[0]; if (o && p) { const [y = "", m = "", d = ""] = o.born.split("-"); Object.assign(p, { given: o.given, family: o.family, y, m: String(Number(m) || ""), d: String(Number(d) || "") }); if (!this.S.mail) { this.S.mail = o.mail; this.S.mail_ok = true; } if (!this.S.tel) { this.S.land = o.land; this.S.tel = o.tel; this.S.tel_ok = true; } } return null; }
     if (k !== "go" || !this.h.online()) return null; at.tried = true; if (!wdReady(this.S, at.need, this.h.today())) return null;
     if (at.id) { this.keep(at.id, { need: at.need, set: this.S }); this.at = null; return { do: "saved", id: at.id }; }
     this.at = null; return { do: "go", act: at.act };

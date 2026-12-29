@@ -3,7 +3,7 @@
  *  shared pay focus frame (ts/src/personframe.ts payHtml) and counts only on the provider's answer, which the cloud writes; the sandbox
  *  provider here answers after a moment. A ticket's code is on this device only and never in an event. */
 import { emailFieldHtml, wireEmails } from "../../../ts/src/emailfield.js";
-import { countryNamer, phoneDisplay, phoneFieldHtml, wireFields } from "../../../ts/src/fields.js";
+import { countryNamer, deviceCountry, dialCountries, phoneDisplay, phoneFieldHtml, wireFields } from "../../../ts/src/fields.js";
 import type { FieldCtx } from "../../../ts/src/fields.js";
 import { anyDeviceHtml } from "../../../ts/src/devicenote.js";
 import { sha256, shaHex, shaUtf8 } from "../../../ts/src/sha256.js";
@@ -243,7 +243,9 @@ function moreBack(id: string, n: number): void { const V = more(); window.setTim
 export const WHO_WORDS = ["bo_why_name", "bo_why_time", "fd_type_again"] as const;
 let WD: WhoPart | null = null; /** Details that wait for the booking the next step makes; `was` is what was open before it. */ let WD_FOR: { x: { need: WdNeed; set: WhoPart["S"] }; was: string } | null = null, WD_GO = "";
 const who = (): WhoPart | null => (WD ??= lateReady() ? late<typeof wdOpenPart>("wdOpenPart")({ look, today: () => bkDate(now(), C.pack().tz), online: () => S.online, countries: lands, phone: (id, label, digits, tried) => phoneFieldHtml(fieldCtx(), { id, label, country: WD?.S.land || S.country, digits, submitted: tried }), email: (id, label, text, tried) => emailFieldHtml({ t }, { id, label, text, submitted: tried }),
-  tel: (d, land) => phoneDisplay(fieldCtx(), land || S.country, d), account: () => ({ given: "Maria", family: "Silva", born: "1991-04-18", tel: (DATA.packs as unknown as FieldCtx["packs"])[S.country]?.ph?.mobile.sample ?? "", mail: "maria.silva@example.com" }) }) : null);
+  tel: (d, land) => phoneDisplay(fieldCtx(), land || S.country, d), account: () => ({ given: "Maria", family: "Silva", born: "1991-04-18", land: homeLand(), tel: fieldCtx().packs[homeLand()]?.ph?.mobile.sample ?? "", mail: "maria.silva@example.com" }) }) : null);
+/** The country of the person's own phone number. */
+const homeLand = (): string => (dialCountries(fieldCtx()).includes(S.country) ? S.country : deviceCountry(fieldCtx()));
 /** The booking that is open or being paid now. */
 const openBooking = (): string => (P.step ? P.ride || P.car || P.cab || P.more || P.booking : RIDING && RV ? (RV.S.at === "way" ? RV.S.way : RV.S.at === "order" ? RV.S.order : "") : GOING && XV ? (XV.S.at === "trip" ? XV.S.id : "") : RENTING && CV ? (CV.S.at === "rental" ? CV.S.rental : "") : MORE && MV ? (MV.part().S.at === "order" ? MV.part().S.id : "") : B.place.at === "ticket" ? B.place.id : "");
 /** What a step needs to know before it books; null: it books nothing, or everything is known. */
