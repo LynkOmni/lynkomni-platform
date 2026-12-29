@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { rqAway, rqBills, rqCash, rqDay, rqDue, rqSold, rqGain, rqOwed, rqThan, rqTop, rqFind, rqTell, rqWaits } from "../src/rianrecords.js";
+import { rqAway, rqBills, rqBooked, rqCash, rqDay, rqDue, rqSold, rqGain, rqOwed, rqThan, rqTop, rqFind, rqTell, rqWaits } from "../src/rianrecords.js";
 import type { RqRecord } from "../src/rianrecords.js";
 
 const root = new URL("../../../", import.meta.url), read = (p: string): any => JSON.parse(readFileSync(new URL(p, root), "utf8"));
@@ -14,6 +14,7 @@ test("both languages of the finder agree on every shared case", () => {
   for (const c of v.cases) for (const [q, want] of c.asked) { assert.deepEqual(rqFind(q, words(c.lang), v.records as RqRecord[]), want, `${c.lang}: ${q}`); n++; }
   for (const [q, want] of v.asked_waits) assert.deepEqual(rqFind(q, words("en"), v.waits as RqRecord[]), want, q);
   for (const [l, q, want] of v.owed) assert.equal(rqOwed(q, words(l)), want, q);
+  for (const [l, q, want] of v.booked) assert.deepEqual(rqBooked(q, words(l), "2026-12-26"), want, q);
   for (const [l, q, want] of v.away) assert.deepEqual(rqAway(q, words(l), "2026-12-26"), want, q);
   for (const [l, q, want] of v.cash) assert.equal(rqCash(q, words(l), "2026-12-26"), want, q);
   for (const [l, q, want] of v.bills) assert.deepEqual(rqBills(q, words(l), "2026-12-26", v.suppliers), want, q);
@@ -76,4 +77,9 @@ test("who is on leave comes from LynkHR for whom the asker may see, and never sa
   const own = { ...all, away: (from: string, to: string) => [{ name: "Ana", from: "2026-12-24", to: "2026-12-31" }, { name: "Lee", from: null, to: null }].filter((x) => !x.from || x.from <= to && x.to! >= from) };
   assert.deepEqual(rqTell("Who is on leave today?", own, ctx), { q: "On leave · 2026-12-26", a: "• Ana: 2026-12-24 – 2026-12-31\n• Lee" });
   assert.equal(rqTell("Who is on leave today?", { ...all, away: () => [] }, ctx)!.a, "Nobody"); assert.equal(rqTell("Who is on leave today?", all, ctx), null); assert.equal(rqTell("Who is on sick leave?", own, ctx), null);
+});
+test("what is booked comes from LynkBooking, and never for whom", () => {
+  const row = (day: string, start: number, what: string) => ({ id: what, day, start, end: start + 45, with: what, state: "confirmed" as const }), rows = [row("2026-12-26", 545, "Haircut · Chair 1"), row("2026-12-27", 600, "Yoga (12)")], own = { ...all, booked: (from: string, to: string) => rows.filter((x) => x.day >= from && x.day <= to) }, on = { ...ctx, canRead: [...ctx.canRead, "bookings"] };
+  assert.deepEqual(rqTell("What bookings do we have today?", own, on), { q: "From your records · 2026-12-26", a: "Booking: 1\n• 09:05 – 09:50 · Haircut · Chair 1" });
+  assert.equal(rqTell("bookings this week", own, on)!.a, "Booking: 2\n• 2026-12-26 · 09:05 – 09:50 · Haircut · Chair 1\n• 2026-12-27 · 10:00 – 10:45 · Yoga (12)"); assert.equal(rqTell("What bookings do we have today?", own, ctx), null);
 });

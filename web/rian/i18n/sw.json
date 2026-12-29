@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "d12e501e24f021e1e73b319e9d6ca42c2cc2c269ffcd3d3521b0aebaa90a90c0",
+ "source_sha256": "83d5834a6fbcc96b0d032b32eedf3517fc37cd1a2afacc1f8f0a44060c049db7",
  "texts": {
   "rn_add_file": "Ongeza faili",
   "rn_agreed": "Majaribio {n} tofauti yanakubaliana, moja likiwa la makini.",
@@ -227,6 +227,7 @@
   "rn_rq_all": "wote, kila, mtu, mteja, wateja, jumla, pamoja, ankara, pesa, zipi, nani, tunadai",
   "rn_rq_away": "likizo, likizoni, hayupo",
   "rn_rq_bills": "msambazaji, wasambazaji, bili",
+  "rn_rq_booked": "uhifadhi, miadi",
   "rn_rq_cash": "pesa, taslimu, benki, akaunti, salio",
   "rn_rq_costs": "gharama, matumizi, manunuzi, ilinunuliwa",
   "rn_rq_did": "siku, yetu, zetu, ilikuwa, zilikuwa, iliyopita, jumla",

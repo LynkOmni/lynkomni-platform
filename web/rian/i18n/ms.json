@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "d12e501e24f021e1e73b319e9d6ca42c2cc2c269ffcd3d3521b0aebaa90a90c0",
+ "source_sha256": "83d5834a6fbcc96b0d032b32eedf3517fc37cd1a2afacc1f8f0a44060c049db7",
  "texts": {
   "rn_add_file": "Tambah fail",
   "rn_agreed": "{n} percubaan berasingan bersetuju, satu daripadanya percubaan teliti.",
@@ -227,6 +227,7 @@
   "rn_rq_all": "semua, pelanggan, jumlah, bersama, invois, wang, mana, siapa",
   "rn_rq_away": "cuti, bercuti",
   "rn_rq_bills": "pembekal, bil",
+  "rn_rq_booked": "tempahan, janji temu",
   "rn_rq_cash": "tunai, wang, bank, akaun, baki",
   "rn_rq_costs": "kos, perbelanjaan, belian, dibeli",
   "rn_rq_did": "hari, lalu, ialah, jumlah, pada, telah",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "d12e501e24f021e1e73b319e9d6ca42c2cc2c269ffcd3d3521b0aebaa90a90c0",
+ "source_sha256": "83d5834a6fbcc96b0d032b32eedf3517fc37cd1a2afacc1f8f0a44060c049db7",
  "texts": {
   "rn_add_file": "Dosya ekle",
   "rn_agreed": "{n} ayrı deneme aynı sonucu verdi, biri titiz bir denemeydi.",
@@ -227,6 +227,7 @@
   "rn_rq_all": "herkes, herkesin, tüm, müşteri, müşteriler, toplam, birlikte, fatura, faturalar, para, hangi, kim, bize",
   "rn_rq_away": "izinde, izinli, izin, tatilde",
   "rn_rq_bills": "tedarikçi, tedarikçiler",
+  "rn_rq_booked": "rezervasyon, rezervasyonlar, randevu, randevular",
   "rn_rq_cash": "nakit, para, paramız, banka, hesabı, hesapları, bakiye",
   "rn_rq_costs": "maliyet, gider, alış, masraf",
   "rn_rq_did": "günü, geçen, oldu, yaptık, bizim, toplam",

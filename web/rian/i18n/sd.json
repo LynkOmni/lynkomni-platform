@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "d12e501e24f021e1e73b319e9d6ca42c2cc2c269ffcd3d3521b0aebaa90a90c0",
+ "source_sha256": "83d5834a6fbcc96b0d032b32eedf3517fc37cd1a2afacc1f8f0a44060c049db7",
  "texts": {
   "rn_add_file": "فائل شامل ڪريو",
   "rn_agreed": "{n} الڳ ڪوششون متفق ٿيون، جن مان هڪ محتاط هئي.",
@@ -227,6 +227,7 @@
   "rn_rq_all": "سڀ, سڀني, گراهڪ, گراهڪن, ڪل, گڏجي, انوائس, بل, پئسا, ڪهڙا, ڪير, اسان",
   "rn_rq_away": "موڪل",
   "rn_rq_bills": "سپلائر",
+  "rn_rq_booked": "بڪنگ, بڪنگون",
   "rn_rq_cash": "نقد, پئسا, بئنڪ, کاتو, کاتا, باقي",
   "rn_rq_costs": "لاڳت, خرچ, خريداري",
   "rn_rq_did": "اسان, هو, هئي, ڏينهن, گذريل, ڪل",

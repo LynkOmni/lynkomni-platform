@@ -366,7 +366,7 @@ export class OfficeView {
     }
     const W = this.c.workforce?.(), who = W?.users.find((u) => u.id === this.c.chat?.me || (this.c.chat?.role?.() ?? "owner") === "owner" && u.role === "owner")?.id ?? (this.c.chat?.me && W?.staff.some((x) => x.id === this.c.chat!.me) ? this.c.chat.me : null);
     if (W && who && W.awayFor(who, today, today)) out.away = (from, to) => W.awayFor(who, from, to) ?? [];   // LynkHR's own limits: the people this person may see, never why
-    const booked = this.bo.forTomorrow(); if (booked) out.bookings = booked;
+    const booked = this.bo.forTomorrow(); if (booked) { out.bookings = booked; out.booked = (from, to) => this.bo.forDays(from, to) ?? []; }
     return out;
   }
   private kept: string[] = []; private keeping = true;

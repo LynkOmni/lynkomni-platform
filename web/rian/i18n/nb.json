@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "d12e501e24f021e1e73b319e9d6ca42c2cc2c269ffcd3d3521b0aebaa90a90c0",
+ "source_sha256": "83d5834a6fbcc96b0d032b32eedf3517fc37cd1a2afacc1f8f0a44060c049db7",
  "texts": {
   "rn_add_file": "Legg til en fil",
   "rn_agreed": "{n} separate forsøk ga samme svar, ett av dem grundig.",
@@ -227,6 +227,7 @@
   "rn_rq_all": "alle, kunde, kunder, kundene, totalt, samlet, faktura, fakturaer, penger, hvilke, hvem, oss, er",
   "rn_rq_away": "fri, permisjon, ferie, borte",
   "rn_rq_bills": "leverandør, leverandører, regninger",
+  "rn_rq_booked": "bestilt, bestillinger, timer, avtaler",
   "rn_rq_cash": "kontanter, penger, bank, saldo",
   "rn_rq_costs": "kostnad, kostnader, utgifter, innkjøp, kjøpt",
   "rn_rq_did": "var, våre, forrige, dag, ble, sist",

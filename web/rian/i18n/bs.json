@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bs",
  "native": "Bosanski",
- "source_sha256": "d12e501e24f021e1e73b319e9d6ca42c2cc2c269ffcd3d3521b0aebaa90a90c0",
+ "source_sha256": "83d5834a6fbcc96b0d032b32eedf3517fc37cd1a2afacc1f8f0a44060c049db7",
  "texts": {
   "rn_add_file": "Dodaj datoteku",
   "rn_agreed": "Broj odvojenih pokušaja koji se slažu: {n}, jedan od njih je temeljit.",
@@ -227,6 +227,7 @@
   "rn_rq_all": "svi, kupac, kupci, ukupno, zajedno, račun, računi, fakture, novac, koji, koje, ko, nam, su",
   "rn_rq_away": "odsustvu, odmoru, odsutan",
   "rn_rq_bills": "dobavljač, dobavljači",
+  "rn_rq_booked": "rezervacija, rezervacije, termini",
   "rn_rq_cash": "gotovina, novac, banka, stanje",
   "rn_rq_costs": "trošak, troškovi, nabavna, kupljeno, nabavka",
   "rn_rq_did": "smo, bilo, bila, naša, prošli, dan, ukupno",

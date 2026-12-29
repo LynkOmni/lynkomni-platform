@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "d12e501e24f021e1e73b319e9d6ca42c2cc2c269ffcd3d3521b0aebaa90a90c0",
+ "source_sha256": "83d5834a6fbcc96b0d032b32eedf3517fc37cd1a2afacc1f8f0a44060c049db7",
  "texts": {
   "rn_add_file": "Thêm tệp",
   "rn_agreed": "{n} lần thử riêng cho cùng kết quả, trong đó có một lần thử kỹ.",
@@ -227,6 +227,7 @@
   "rn_rq_all": "tất cả, mọi người, khách hàng, tổng, cộng, hóa đơn, tiền, nào, ai, chúng ta",
   "rn_rq_away": "nghỉ phép, vắng mặt",
   "rn_rq_bills": "nhà cung cấp",
+  "rn_rq_booked": "đặt chỗ, lịch hẹn",
   "rn_rq_cash": "tiền, ngân hàng, tài khoản, số dư",
   "rn_rq_costs": "chi phí, giá vốn, giá nhập, tiền mua",
   "rn_rq_did": "đã, được, ngày, vừa, rồi, tổng",

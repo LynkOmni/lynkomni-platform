@@ -111,6 +111,12 @@ export function rqAway(question: string, t: T, today: string): { from: string; t
   if (r?.what || !said.some((x) => like(x, away)) || !(said.some((x) => like(x, team)) || t("rn_rq_team").split(", ").some((x) => rzUnspaced(x[0]!) && text.includes(x))) || !(r ? r.left : said).every((x) => ok.has(x) || beside.has(x) || (rqSize(x) < 2 && !RZ_NUMBER.test(x)))) return null;
   return r ? rqAhead(r, today) : { from: today, to: today };
 }
+/** "What bookings do we have today?", "appointments on Friday", "bookings this week", or null. A time must stand in it, and nothing else may: never for whom. */
+export function rqBooked(question: string, t: T, today: string): { from: string; to: string } | null {
+  const r = rqAsked(question, t, today); if (!r || r.what) return null; const said = rzWords(rqPlain(Array.from(question).slice(0, RIAN_FIND.question_chars).join(""))), of = (...ks: string[]): string[] => ks.flatMap((k) => rzWords(t(`rn_rq_${k}`).normalize("NFC"))), like = (x: string, ys: readonly string[]): boolean => ys.some((y) => rpLike(x, y));
+  const small = of("small", "did"), booked = of("booked").filter((y) => !small.includes(y)), ok = new Set(said.filter((x) => like(x, [...small, ...booked, ...of("all")]))), beside = rpBeside(said, ok), money = of("cash", "owes", "late").filter((y) => !small.includes(y) && !like(y, booked));
+  return said.some((x) => like(x, booked)) && !said.some((x) => like(x, money)) && r.left.every((x) => ok.has(x) || beside.has(x)) ? rqAhead(r, today) : null;
+}
 /** "How much money do we have?", "What is in the bank today?", "bank balance". Only the present: what stood there at another time goes to the chat, and any word that says something else. */
 export function rqCash(question: string, t: T, today: string): boolean {
   const said = rzWords(rqPlain(Array.from(question).slice(0, RIAN_FIND.question_chars).join(""))), of = (...ks: string[]): string[] => ks.flatMap((k) => rzWords(t(`rn_rq_${k}`).normalize("NFC"))), like = (x: string, ys: readonly string[]): boolean => ys.some((y) => rpLike(x, y));
@@ -214,6 +220,11 @@ export function rqTell(question: string, all: RkRecords, c: RqCtx): { q: string;
   const off = all.away ? rqAway(question, t, c.today) : null;
   if (off) {   // only whom this person may see, and never why
     const rows = all.away!(off.from, off.to); return { q: `${t("rn_ow_away")} · ${span(off)}`, a: rows.length ? rows.slice(0, 20).map((x) => `• ${x.name}${x.from && x.to ? `: ${span({ from: x.from, to: x.to })}` : ""}`).join("\n") + (rows.length > 20 ? `\n… ${c.count(rows.length)}` : "") : t("rn_ow_nobody") };
+  }
+  const booked = all.booked && may("bookings") ? rqBooked(question, t, c.today) : null;
+  if (booked) {   // what is booked and which place, never for whom
+    const rows = all.booked!(booked.from, booked.to), at = (m: number): string => `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`, one = booked.from === booked.to, max = 10;
+    return { q: `${t("rn_from_records")} · ${span(booked)}`, a: [`${t("rn_w_booking")}: ${c.count(rows.length)}`, ...rows.slice(0, max).map((x) => `• ${one ? "" : `${c.day(x.day)} · `}${at(x.start)} – ${at(x.end)} · ${x.with}`), ...(rows.length > max ? ["…"] : [])].join("\n") };
   }
   if (all.cash?.length && may("invoices") && (RQ_MONEY as readonly string[]).includes(c.role) && rqCash(question, t, c.today)) {   // by the business's own books; two currencies are never added together
     const m = new Map<string, number>(); for (const x of all.cash) m.set(x.currency, (m.get(x.currency) ?? 0) + x.amount);

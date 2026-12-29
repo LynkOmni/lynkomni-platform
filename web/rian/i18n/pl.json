@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "d12e501e24f021e1e73b319e9d6ca42c2cc2c269ffcd3d3521b0aebaa90a90c0",
+ "source_sha256": "83d5834a6fbcc96b0d032b32eedf3517fc37cd1a2afacc1f8f0a44060c049db7",
  "texts": {
   "rn_add_file": "Dodaj plik",
   "rn_agreed": "Liczba zgodnych osobnych prób: {n}, w tym jedna dokładna.",
@@ -227,6 +227,7 @@
   "rn_rq_all": "wszyscy, klient, klienci, łącznie, razem, suma, faktura, faktury, pieniądze, które, kto, nam, są",
   "rn_rq_away": "urlopie, urlop, nieobecny",
   "rn_rq_bills": "dostawca, dostawcy",
+  "rn_rq_booked": "rezerwacja, rezerwacje, wizyty",
   "rn_rq_cash": "gotówka, pieniądze, bank, saldo",
   "rn_rq_costs": "koszt, koszty, wydatki, zakup, kupiono",
   "rn_rq_did": "był, była, były, nasza, zeszły, dzień, łącznie, wynosił",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "d12e501e24f021e1e73b319e9d6ca42c2cc2c269ffcd3d3521b0aebaa90a90c0",
+ "source_sha256": "83d5834a6fbcc96b0d032b32eedf3517fc37cd1a2afacc1f8f0a44060c049db7",
  "texts": {
   "rn_add_file": "ፋይል ጨምር",
   "rn_agreed": "{n} የተለያዩ ሙከራዎች ተስማምተዋል፣ ከእነሱ አንዱ በጥንቃቄ የተደረገ ነው።",
@@ -227,6 +227,7 @@
   "rn_rq_all": "ሁሉም, ደንበኛ, ደንበኞች, ጠቅላላ, በአጠቃላይ, ደረሰኝ, ደረሰኞች, ገንዘብ, የትኞቹ, ማን, አለባቸው",
   "rn_rq_away": "ፈቃድ, በፈቃድ, እረፍት",
   "rn_rq_bills": "አቅራቢ, አቅራቢዎች",
+  "rn_rq_booked": "ቦታ ማስያዝ, ቀጠሮ, ቀጠሮዎች",
   "rn_rq_cash": "ጥሬ ገንዘብ, ባንክ, ሂሳብ, ሂሳቦች, ቀሪ",
   "rn_rq_costs": "ወጪ, ወጪዎች, ግዢ, የተገዛ",
   "rn_rq_did": "ነበር, ያለፈው, ቀን, ጠቅላላ, ምን",

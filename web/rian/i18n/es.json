@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "d12e501e24f021e1e73b319e9d6ca42c2cc2c269ffcd3d3521b0aebaa90a90c0",
+ "source_sha256": "83d5834a6fbcc96b0d032b32eedf3517fc37cd1a2afacc1f8f0a44060c049db7",
  "texts": {
   "rn_add_file": "Añadir un archivo",
   "rn_agreed": "{n} intentos separados coinciden, uno de ellos cuidadoso.",
@@ -227,6 +227,7 @@
   "rn_rq_all": "todos, todas, cliente, clientes, total, juntos, factura, facturas, dinero, qué, cuáles, quién, nos, están, son",
   "rn_rq_away": "permiso, vacaciones, ausente",
   "rn_rq_bills": "proveedor, proveedores",
+  "rn_rq_booked": "reserva, reservas, cita, citas",
   "rn_rq_cash": "efectivo, dinero, banco, cuenta bancaria, cuentas bancarias, saldo",
   "rn_rq_costs": "costo, coste, costos, comprado, gastos, compra",
   "rn_rq_did": "hicimos, nuestras, nuestros, pasado, fue, fueron, día, por, se, ha",

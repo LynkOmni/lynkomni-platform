@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "d12e501e24f021e1e73b319e9d6ca42c2cc2c269ffcd3d3521b0aebaa90a90c0",
+ "source_sha256": "83d5834a6fbcc96b0d032b32eedf3517fc37cd1a2afacc1f8f0a44060c049db7",
  "texts": {
   "rn_add_file": "Add a file",
   "rn_agreed": "{n} separate tries agreed, one of them a careful one.",
@@ -227,6 +227,7 @@
   "rn_rq_all": "everyone, everybody, all, customer, customers, clients, total, together, invoice, invoices, money, which, who",
   "rn_rq_away": "leave, away, off, absent, holiday, vacation",
   "rn_rq_bills": "supplier, suppliers, vendor, vendors, bill, bills",
+  "rn_rq_booked": "booking, bookings, booked, appointment, appointments, reservations",
   "rn_rq_cash": "cash, money, bank, account, accounts, balance, balances",
   "rn_rq_costs": "cost, costs, bought, expenses, purchase",
   "rn_rq_did": "did, on, was, were, our, last",

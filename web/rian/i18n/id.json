@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "d12e501e24f021e1e73b319e9d6ca42c2cc2c269ffcd3d3521b0aebaa90a90c0",
+ "source_sha256": "83d5834a6fbcc96b0d032b32eedf3517fc37cd1a2afacc1f8f0a44060c049db7",
  "texts": {
   "rn_add_file": "Tambah berkas",
   "rn_agreed": "{n} percobaan terpisah sepakat, salah satunya percobaan teliti.",
@@ -227,6 +227,7 @@
   "rn_rq_all": "semua, pelanggan, total, bersama, faktur, tagihan, uang, mana, siapa",
   "rn_rq_away": "cuti, libur, absen",
   "rn_rq_bills": "pemasok",
+  "rn_rq_booked": "pemesanan, reservasi, janji temu",
   "rn_rq_cash": "tunai, uang, bank, rekening, saldo",
   "rn_rq_costs": "biaya, modal, pengeluaran, pembelian, dibeli",
   "rn_rq_did": "hari, lalu, adalah, total, pada, jumlah",

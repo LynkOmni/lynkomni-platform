@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "d12e501e24f021e1e73b319e9d6ca42c2cc2c269ffcd3d3521b0aebaa90a90c0",
+ "source_sha256": "83d5834a6fbcc96b0d032b32eedf3517fc37cd1a2afacc1f8f0a44060c049db7",
  "texts": {
   "rn_add_file": "Datei hinzufügen",
   "rn_agreed": "{n} getrennte Versuche stimmen überein, einer davon ein gründlicher.",
@@ -227,6 +227,7 @@
   "rn_rq_all": "alle, Kunde, Kunden, insgesamt, gesamt, zusammen, Rechnung, Rechnungen, Geld, welche, wer, uns, sind",
   "rn_rq_away": "urlaub, abwesend, beurlaubt",
   "rn_rq_bills": "lieferant, lieferanten",
+  "rn_rq_booked": "buchung, buchungen, termin, termine, reservierungen",
   "rn_rq_cash": "bargeld, geld, konto, bank, saldo",
   "rn_rq_costs": "Kosten, gekauft, Ausgaben, Einkauf",
   "rn_rq_did": "am, war, waren, unser, unsere, letzten, wurde, wurden, an, welchen, welche",

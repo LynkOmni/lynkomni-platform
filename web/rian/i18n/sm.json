@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "d12e501e24f021e1e73b319e9d6ca42c2cc2c269ffcd3d3521b0aebaa90a90c0",
+ "source_sha256": "83d5834a6fbcc96b0d032b32eedf3517fc37cd1a2afacc1f8f0a44060c049db7",
  "texts": {
   "rn_add_file": "Faʻaopoopo se faila",
   "rn_agreed": "Ua tutusa taumafaiga eseese e {n}, o se tasi o ia taumafaiga na matuā faaeteete.",
@@ -227,6 +227,7 @@
   "rn_rq_all": "tagata uma, faʻatau, aofaʻi, faʻatasi, pili, tupe, fea, ai, matou",
   "rn_rq_away": "malologa",
   "rn_rq_bills": "sapalai",
+  "rn_rq_booked": "faʻapolopolo",
   "rn_rq_cash": "tupe, faletupe, teugatupe, paleni",
   "rn_rq_costs": "tau o le faʻatau, tupe alu, faʻatauina",
   "rn_rq_did": "na, aso, sa, uma, ananafi",

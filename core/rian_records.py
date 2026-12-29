@@ -260,6 +260,22 @@ def away_asked(question, w, today):
     return _ahead(r, today) if r else {"from": today, "to": today}
 
 
+def booked_asked(question, w, today):
+    """"What bookings do we have today?", "appointments on Friday", "bookings this week": {"from", "to"}, or None. A time must stand in it, and nothing else may: never for whom."""
+    r = _asked(question, w, today)
+    if not r or r["what"]:
+        return None
+    said = _plain(question)[1]
+    of = lambda *ks: Z.words(" ".join(unicodedata.normalize("NFC", w[f"rn_rq_{k}"]) for k in ks))  # noqa: E731
+    like = lambda x, ys: any(P._like(x, y) for y in ys)  # noqa: E731
+    small = of("small", "did")
+    booked = [y for y in of("booked") if y not in small]
+    ok = {x for x in said if like(x, small + booked + of("all"))}
+    beside = P._beside(said, ok)
+    money = [y for y in of("cash", "owes", "late") if y not in small and not like(y, booked)]
+    return _ahead(r, today) if any(like(x, booked) for x in said) and not any(like(x, money) for x in said) and all(x in ok or x in beside for x in r["left"]) else None
+
+
 def cash_asked(question, w, today):
     """"How much money do we have?", "What is in the bank today?", "bank balance": True, or False. Only the present: what stood there at another time goes to the chat, and any
     word that says something else ("sales", "customers", "we owe")."""

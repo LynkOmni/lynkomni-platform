@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "d12e501e24f021e1e73b319e9d6ca42c2cc2c269ffcd3d3521b0aebaa90a90c0",
+ "source_sha256": "83d5834a6fbcc96b0d032b32eedf3517fc37cd1a2afacc1f8f0a44060c049db7",
  "texts": {
   "rn_add_file": "Adaugă un fișier",
   "rn_agreed": "{n} încercări separate au dat același rezultat, una dintre ele atentă.",
@@ -227,6 +227,7 @@
   "rn_rq_all": "toți, toate, client, clienți, clienții, total, împreună, factură, facturi, facturile, bani, care, cine, ne, sunt",
   "rn_rq_away": "concediu, absent, liber",
   "rn_rq_bills": "furnizor, furnizori",
+  "rn_rq_booked": "rezervare, rezervări, programări",
   "rn_rq_cash": "numerar, bani, bancă, cont bancar, conturi bancare, sold",
   "rn_rq_costs": "cost, costuri, cheltuieli, cumpărat, achiziție",
   "rn_rq_did": "am, fost, noastre, trecut, zi, total, au",
