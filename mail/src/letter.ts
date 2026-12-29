@@ -7,7 +7,7 @@ export interface LetterFile { key: string; name: string; type: string; size: num
 export interface Letter {
   from: string; name: string; to: Person[]; cc: Person[]; bcc: Person[]; replyTo: Person[]; subject: string; text: string; html: string; files: LetterFile[];
   answers: string; refs: string[];                       // the email this one answers, and the names of the whole conversation
-  /** A signature of this mailbox, "" for none, or nothing for the usual one. */ signature?: string; /** The older email under the answer. */ quote?: { text: string; html: string }; /** Words only, no styling. */ plain?: boolean;
+  /** A signature of this mailbox, "" for none, or nothing for the usual one. */ signature?: string; /** The older email under the answer. */ quote?: { text: string; html: string }; /** Words only, no styling. */ plain?: boolean; /** Fully locked in the writer's browser: the only file is the locked email itself, and nothing else of it is known here. */ full?: "pgp" | "smime" | null;
   every?: "day" | "week" | "month";                      // sent again and again until it is called back
   /** One of many: the link that stops it, and the words around it in the writer's language. */ stop?: { link: string; why: string; stop: string }; /** How long after it left it comes back when nobody answered. */ remind?: number; /** Asks the other side to say when it is read; they decide. */ receipt?: boolean;
   /** What the calendars of the people it goes to have to know. Only the engine writes this. */ calendar?: { method: string; text: string };

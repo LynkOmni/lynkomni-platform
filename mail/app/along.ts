@@ -42,7 +42,7 @@ export class AlongMany {
     document.addEventListener("selectionchange", () => { for (const o of this.all.values()) if (this.others(o)) this.soon(o, 700); }); document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") for (const o of this.all.values()) this.soon(o, 0); }); addEventListener("resize", () => this.carets());
   }
   on(id: string): boolean { return this.all.has(id); }
-  button(d: Draft): string { return this.h.ask && this.h.can() && !d.crowd && !d.lock && !d.with ? `<button class="ib" data-act="al_open" aria-haspopup="dialog" aria-label="${this.h.t("al_open")}" title="${this.h.t("al_open")}">${this.h.i("user-plus")}</button>` : ""; }
+  button(d: Draft): string { return this.h.ask && this.h.can() && !d.crowd && !d.lock && !d.full && !d.with ? `<button class="ib" data-act="al_open" aria-haspopup="dialog" aria-label="${this.h.t("al_open")}" title="${this.h.t("al_open")}">${this.h.i("user-plus")}</button>` : ""; }
   private others(o: One): boolean { return o.people.some((p) => p.here && p.person !== o.me); }
   strip(d: Draft): string { const o = this.all.get(d.id); return o ? `<div class="along" data-along="${esc(d.id)}">${this.inner(o)}</div>` : ""; }
   private inner(o: One): string {
@@ -69,7 +69,7 @@ export class AlongMany {
 
   // ---- coming in
   /** A draft of ours that is opened again: when others write in it, it goes on together. */
-  async look(d: Draft, sid: string): Promise<void> { if (!this.h.ask || !this.h.can() || !sid || d.crowd || d.lock || d.with || this.all.has(d.id)) return; await this.join(d, `${this.h.box(d.box)}.${sid}`, true); }
+  async look(d: Draft, sid: string): Promise<void> { if (!this.h.ask || !this.h.can() || !sid || d.crowd || d.lock || d.full || d.with || this.all.has(d.id)) return; await this.join(d, `${this.h.box(d.box)}.${sid}`, true); }
   private async join(d: Draft, at: string, quiet = false): Promise<void> {
     const a = await this.h.ask!("with.open", { at }); if (a.error) { if (!quiet) this.h.trouble(a); return; } const o = a.v as Opened, w = this.h.win(d.id); if (!w || o.over) return; const tail = o.doc.slice(cutLinks(o.doc).html.length);
     const one: One = { id: d.id, at, ours: o.ours, name: o.name, address: o.address, me: o.me, side: new Side(o.rev, rowOf(o.doc), turnName), people: o.people, head: { subject: o.letter.subject, to: o.letter.to, cc: o.letter.cc, bcc: o.letter.bcc }, pics: new Map(), tail, late: 0, busy: null, stop: false, off: false, typed: Date.now(), cut: new Map() }; this.all.set(d.id, one); this.h.windows(); this.soon(one, 0);

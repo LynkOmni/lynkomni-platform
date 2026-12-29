@@ -1,0 +1,41 @@
+/** The keys of the full lock, as far as the mail service may know them: everybody's public side, and the person's own key only as a box that opens with a code the service never sees. Reading and locking happen in the person's browser (pgp.ts and cms.ts). */
+import { addressesOf, endsAt, readCert, sealWith } from "./pgp.js"; import { readPapers, paperSeals } from "./cms.js";
+import { base64, unbase64, utf8 } from "./bytes.js"; import { domainOf, plain } from "./address.js"; import { shape, one, type Sql } from "./store.js"; import { mustBe as need } from "./deeds.js"; import { MailError } from "./wrong.js"; import { mayAsk, type Fetcher } from "./outside.js";
+export type KeyKind = "pgp" | "smime"; export type KeyHow = "here" | "web" | "mail" | "hand";
+export interface KnownKey { kind: KeyKind; key: string; fp: string; how: KeyHow; at: number; /** When it ends; 0 is never. */ ends: number; name: string; /** Somebody here compared the number with its owner. */ sure: boolean; /** The number it had before, when it changed. */ was: string; /** A new key came although this one was compared: it waits until somebody looks. */ next: { key: string; fp: string; at: number } | null }
+export interface OwnKey { /** The secret side, locked with the person's recovery code in their browser. */ box: string; pub: string; papers: string[]; at: number; fp: string }
+export interface ReadKey { key: string; fp: string; ends: number; name: string }
+const STEP = ["CREATE TABLE full_own (person TEXT PRIMARY KEY, box TEXT NOT NULL, pub TEXT NOT NULL, papers TEXT NOT NULL, fp TEXT NOT NULL, at INTEGER NOT NULL)", "CREATE TABLE full_known (address TEXT NOT NULL, kind TEXT NOT NULL, data TEXT NOT NULL, PRIMARY KEY (address, kind)) WITHOUT ROWID", "CREATE TABLE full_looked (address TEXT PRIMARY KEY, at INTEGER NOT NULL) WITHOUT ROWID", "CREATE TABLE full_rule (one INTEGER PRIMARY KEY CHECK (one = 1), allowed INTEGER NOT NULL)"];
+const DAY = 86_400_000, MOST = 40_000;
+/** Reads a key somebody gives, and only takes it when it is right, still good and made for this address. */
+export async function keyFor(kind: KeyKind, text: string, address: string, now: number): Promise<ReadKey> { try { return await keyIn(kind, text, address, now); } catch (e) { if (!(e instanceof MailError)) throw new MailError("key_unreadable"); throw /^(pgp|cms)_(cut|broken|none)$/.test(e.code) ? new MailError("key_unreadable") : e.code === "pgp_not_public" ? new MailError("key_private") : e; } }
+async function keyIn(kind: KeyKind, text: string, address: string, now: number): Promise<ReadKey> {
+  const a = plain(address); need(text.length <= 200_000, "key_large"); if (kind === "smime") { const l = (await readPapers(/-----BEGIN/.test(text) ? text : unbase64(utf8(text)))).filter((p) => p.addresses.includes(a)); need(l.length, "key_not_theirs", a); const p = l.find((x) => paperSeals(x, now)); need(p, "pgp_key_over", a); return { key: base64(p!.der), fp: p!.fp, ends: p!.until, name: p!.maker }; }
+  const c = await readCert(/-----BEGIN/.test(text) ? text : unbase64(utf8(text)), now); need(addressesOf(c).includes(a), "key_not_theirs", a); need(sealWith(c, now), "pgp_key_over", a); const key = base64(c.raw); need(key.length <= MOST * 2, "key_large"); return { key, fp: c.fp, ends: endsAt(c), name: c.names[0] ?? "" };
+}
+const Z = "ybndrfg8ejkmcpqxot1uwisza345h769"; const zbase = (b: Uint8Array): string => { let out = "", bits = 0, n = 0; for (const x of b) { bits = (bits << 8) | x; n += 8; while (n >= 5) { n -= 5; out += Z[(bits >> n) & 31]; } bits &= (1 << n) - 1; } if (n) out += Z[(bits << (5 - n)) & 31]; return out; };
+/** Where a domain keeps the keys of its people for everybody to find (the web key directory). */
+export async function webPlaces(address: string): Promise<string[]> { const a = plain(address), d = domainOf(a), local = a.slice(0, a.lastIndexOf("@")), h = zbase(new Uint8Array(await crypto.subtle.digest("SHA-1", utf8(local) as Uint8Array<ArrayBuffer>))), q = `?l=${encodeURIComponent(local)}`; return [`https://openpgpkey.${d}/.well-known/openpgpkey/${d}/hu/${h}${q}`, `https://${d}/.well-known/openpgpkey/hu/${h}${q}`]; }
+export async function askWeb(address: string, get: Fetcher, now: number): Promise<ReadKey | null> { for (const u of await webPlaces(address)) { if (!mayAsk(u)) continue; try { const r = await get(u, MOST * 4); if (r.status !== 200 || !r.bytes.length || r.bytes.length > MOST * 4) continue; return await keyFor("pgp", base64(r.bytes), address, now); } catch { /* the other place, or none */ } } return null; }
+export class Keys {
+  constructor(private s: Sql) { shape(s, "keys", [STEP]); }
+  own(person: string): OwnKey | null { const r = one<{ box: string; pub: string; papers: string; fp: string; at: number }>(this.s, "SELECT box, pub, papers, fp, at FROM full_own WHERE person = ?", person); return r ? { ...r, papers: JSON.parse(r.papers) as string[] } : null; }
+  setOwn(person: string, x: Omit<OwnKey, "at">, now: number): void { need(x.box.length > 40 && x.box.length <= 200_000 && x.papers.length <= 10 && JSON.stringify(x.papers).length <= 200_000 && x.pub.length <= MOST * 2, "key_large"); this.s.run("INSERT INTO full_own (person, box, pub, papers, fp, at) VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT (person) DO UPDATE SET box = excluded.box, pub = excluded.pub, papers = excluded.papers, fp = excluded.fp, at = excluded.at", person, x.box, x.pub, JSON.stringify(x.papers), x.fp, now); }
+  dropOwn(person: string): boolean { return this.s.run("DELETE FROM full_own WHERE person = ?", person) > 0; }
+  allowed(): boolean { return one<{ allowed: number }>(this.s, "SELECT allowed FROM full_rule")?.allowed !== 0; }
+  allow(on: boolean): void { this.s.run("INSERT INTO full_rule (one, allowed) VALUES (1, ?) ON CONFLICT (one) DO UPDATE SET allowed = excluded.allowed", on ? 1 : 0); }
+  private get(a: string, kind: KeyKind): KnownKey | null { const r = one<{ data: string }>(this.s, "SELECT data FROM full_known WHERE address = ? AND kind = ?", plain(a), kind); return r ? JSON.parse(r.data) as KnownKey : null; }
+  private put(a: string, k: KnownKey): void { this.s.run("INSERT INTO full_known (address, kind, data) VALUES (?, ?, ?) ON CONFLICT (address, kind) DO UPDATE SET data = excluded.data", plain(a), k.kind, JSON.stringify(k)); }
+  known(a: string): KnownKey[] { return (["pgp", "smime"] as const).map((k) => this.get(a, k)).filter((k): k is KnownKey => k !== null); }
+  /** A key that was compared is never exchanged by itself. One that wasn't may be, and the writer is told. A key a person gave by hand stays when another only arrives. */
+  learn(a: string, kind: KeyKind, x: ReadKey, how: KeyHow, now: number): void {
+    const was = this.get(a, kind); if (was && was.fp === x.fp) { if (was.key !== x.key || was.ends !== x.ends) this.put(a, { ...was, key: x.key, ends: x.ends, name: x.name }); return; }
+    if (was && how !== "hand" && (was.sure || was.how === "hand") && !(was.ends && was.ends < now)) { if (was.next?.fp !== x.fp) this.put(a, { ...was, next: { key: x.key, fp: x.fp, at: now } }); return; } this.put(a, { kind, ...x, how, at: now, sure: false, was: was?.fp ?? "", next: null });
+  }
+  sure(a: string, kind: KeyKind, fp: string, on: boolean): void { const k = this.get(a, kind); need(k && k.fp === fp, "key_other"); this.put(a, { ...k!, sure: on, was: on ? "" : k!.was }); }
+  /** The new key instead of the one that was compared. It has to be compared again. */
+  async next(a: string, kind: KeyKind, now: number): Promise<void> { const k = this.get(a, kind); need(k?.next, "key_other"); const x = await keyFor(kind, k!.next!.key, a, now); this.put(a, { kind, ...x, how: k!.how, at: now, sure: false, was: k!.fp, next: null }); }
+  drop(a: string, kind: KeyKind): void { this.s.run("DELETE FROM full_known WHERE address = ? AND kind = ?", plain(a), kind); this.s.run("DELETE FROM full_looked WHERE address = ?", plain(a)); }
+  /** Whether it is time to look on the web again. Asking says that we looked. */
+  look(a: string, now: number): boolean { const r = one<{ at: number }>(this.s, "SELECT at FROM full_looked WHERE address = ?", plain(a)); if (r && r.at > now - DAY) return false; this.s.run("INSERT INTO full_looked (address, at) VALUES (?, ?) ON CONFLICT (address) DO UPDATE SET at = excluded.at", plain(a), now); return true; }
+}

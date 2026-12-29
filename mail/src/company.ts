@@ -3,7 +3,7 @@
 import { Rooms, type Room, type RoomName, type RoomUse } from "./meet.js"; import type { Taken } from "./suits.js";
 import { Checks, type Check, type CheckAsk, type Checker } from "./check.js";
 import { LINK_STEP, LinkBook, houseOf, type PlaceMark, type PlaceRow, type PlaceSaid } from "./links.js"; import { LOOK_STEP, OwnLook, type HostState, type Mode, type OwnHost } from "./ownlook.js"; import type { Picture } from "./picture.js";
-import type { LeakDay, LeakRules } from "./leaks.js"; import { Doctor, DOCTOR_STEP, type Health, type WentRow } from "./doctor.js"; import { Trusts, type TrustMail } from "./trust.js"; import { Shield, SHIELD_STEP, type NameReport, type ShieldSum } from "./shield.js"; import { NAMED_STEP, Named, type Auto, type AutoSet } from "./named.js"; import { FILED_STEP, Files, type Filed } from "./filed.js"; import { MARK_STEP, Marks, type Mark, type Paper } from "./mark.js"; import type { Shown } from "./drawing.js"; import { Works, WORK_STEP } from "./works.js"; import type { WorkMade } from "./work.js";
+import { keyFor, Keys, type KeyHow, type KeyKind, type KnownKey, type OwnKey, type ReadKey } from "./keys.js"; import type { LeakDay, LeakRules } from "./leaks.js"; import { Doctor, DOCTOR_STEP, type Health, type WentRow } from "./doctor.js"; import { Trusts, type TrustMail } from "./trust.js"; import { Shield, SHIELD_STEP, type NameReport, type ShieldSum } from "./shield.js"; import { NAMED_STEP, Named, type Auto, type AutoSet } from "./named.js"; import { FILED_STEP, Files, type Filed } from "./filed.js"; import { MARK_STEP, Marks, type Mark, type Paper } from "./mark.js"; import type { Shown } from "./drawing.js"; import { Works, WORK_STEP } from "./works.js"; import type { WorkMade } from "./work.js";
 import type { Turn } from "./turn.js"; import { Cases, type Case, type CaseAsk, type Hunt, type Span } from "./cases.js";
 import { Stops, STOP_STEP, type StopChange } from "./stops.js";
 import { pushOk, type PushTo, type Ringer } from "./push.js";
@@ -70,8 +70,8 @@ export interface Limits { mailboxes: number | null; domains: number | null; leve
 export const NO_LIMITS: Limits = { mailboxes: null, domains: null, levels: null, teams: null, catch_all: true, masters: null };
 
 export class Company {
-  private deeds: Deeds; private roles: Roles; private house: HouseRules; private cases: Cases; private checks: Checks; private places: Rooms; private must: Musts; private smart: Smarts; private list: Stops; private made: Works; private signs: SignRules; private names: Shield; private marks: Marks; private filed: Files; private auto: Named; private doctor: Doctor; private trusts: Trusts; private own: OwnLook; private webs: LinkBook;
-  constructor(private s: Sql, readonly id: string, public limits: Limits = NO_LIMITS) { shape(s, "company", SHAPE); this.deeds = new Deeds(s); this.marks = new Marks(s); this.filed = new Files(s); this.auto = new Named(s); this.cases = new Cases(s); this.checks = new Checks(s); this.places = new Rooms(s); this.roles = new Roles(s); this.list = new Stops(s); this.signs = new SignRules(s); this.names = new Shield(s); this.doctor = new Doctor(s); this.trusts = new Trusts(s); this.own = new OwnLook(s); this.webs = new LinkBook(s); this.made = new Works(s); this.house = new HouseRules(s); this.must = new Musts(s); this.smart = new Smarts(s); }
+  private keys: Keys; private deeds: Deeds; private roles: Roles; private house: HouseRules; private cases: Cases; private checks: Checks; private places: Rooms; private must: Musts; private smart: Smarts; private list: Stops; private made: Works; private signs: SignRules; private names: Shield; private marks: Marks; private filed: Files; private auto: Named; private doctor: Doctor; private trusts: Trusts; private own: OwnLook; private webs: LinkBook;
+  constructor(private s: Sql, readonly id: string, public limits: Limits = NO_LIMITS) { shape(s, "company", SHAPE); this.deeds = new Deeds(s); this.keys = new Keys(s); this.marks = new Marks(s); this.filed = new Files(s); this.auto = new Named(s); this.cases = new Cases(s); this.checks = new Checks(s); this.places = new Rooms(s); this.roles = new Roles(s); this.list = new Stops(s); this.signs = new SignRules(s); this.names = new Shield(s); this.doctor = new Doctor(s); this.trusts = new Trusts(s); this.own = new OwnLook(s); this.webs = new LinkBook(s); this.made = new Works(s); this.house = new HouseRules(s); this.must = new Musts(s); this.smart = new Smarts(s); }
   private count = (sql: string, ...p: string[]): number => one<{ n: number }>(this.s, sql, ...p)!.n;
 
   addDomain(name: string, branch = "main"): string {
@@ -312,11 +312,27 @@ export class Company {
     for (const [k, v] of Object.entries(d)) { need(/^\w{1,40}$/.test(k) && v.length <= 1000, "detail_wrong", k); need(!locked.has(k) || v === (this.known(person)[k] ?? ""), "detail_locked", k); old[k] = v; } this.s.run("INSERT INTO details (person, data) VALUES (?, ?) ON CONFLICT (person) DO UPDATE SET data = excluded.data", person, JSON.stringify(old)); for (const k of ["role", "phone"] as const) if (d[k] !== undefined) this.s.run(`UPDATE people SET ${k} = ? WHERE id = ?`, d[k], person);
   }
   /** The mailbox that is a person's own: the first one made for one person that they look after. */
-  private ownBox(person: string): MailboxInfo | undefined { const l = this.mailboxesOf(person).filter((b) => b.kind === "person" && this.may(person, b.id, "manage")); return l.find((b) => b.address === this.loginOf(person)) ?? l[0]; }
+  ownBox(person: string): MailboxInfo | undefined { const l = this.mailboxesOf(person).filter((b) => b.kind === "person" && this.may(person, b.id, "manage")); return l.find((b) => b.address === this.loginOf(person)) ?? l[0]; }
   private known(person: string): Details { const p = this.person(person), b = p && this.ownBox(person); return p ? { name: p.name, role: p.role, phone: p.phone, photo: this.photo("person", person) ?? (b ? this.photo("mailbox", b.id) : null) ?? "", ...this.details(person) } : {}; }
   setPhoto(kind: "person" | "mailbox", id: string, picture: string | null): void { need(kind === "person" ? this.person(id) : this.mailbox(id), "person_unknown", id); if (picture === null) this.s.run("DELETE FROM photos WHERE owner = ?", `${kind}:${id}`); else this.s.run("INSERT INTO photos (owner, picture) VALUES (?, ?) ON CONFLICT (owner) DO UPDATE SET picture = excluded.picture", `${kind}:${id}`, picture); }
   photo(kind: "person" | "mailbox", id: string): string | null { return one<{ picture: string }>(this.s, "SELECT picture FROM photos WHERE owner = ?", `${kind}:${id}`)?.picture ?? null; }
   /** Another design for a domain, a group, a country or a language; the first rule that fits counts. */
+  // ---- the full lock: public keys, and one's own as a box nobody here can open
+  keyOwn(person: string): OwnKey | null { return this.keys.own(person); }
+  keySetOwn(person: string, x: Omit<OwnKey, "at">, now: number): void { this.keys.setOwn(person, x, now); }
+  keyDropOwn(person: string): boolean { return this.keys.dropOwn(person); }
+  keyAllowed(): boolean { return this.keys.allowed(); }
+  keyAllow(on: boolean): void { this.keys.allow(on); }
+  /** What everybody may have of whoever reads at this address. */
+  keyAt(address: string): { pub: string; papers: string[] } | null { const b = this.route(address).boxes; if (b.length !== 1 || b[0]!.kind !== "person" || !this.keys.allowed()) return null; const o = this.keys.own(this.holder(b[0]!.id)); return o && { pub: o.pub, papers: o.papers.slice(0, 1) }; }
+  keyKnown(addresses: string[]): Record<string, KnownKey[]> { return Object.fromEntries(addresses.map((a) => [a, this.keys.known(a)])); }
+  keyLearn(address: string, kind: KeyKind, x: ReadKey, how: KeyHow, now: number): void { this.keys.learn(address, kind, x, how, now); }
+  /** A key that came with an email of a proven sender. What isn't right is passed over in silence. */
+  async keySeen(address: string, x: { pgp?: string; smime?: string }, now: number): Promise<void> { for (const kind of ["pgp", "smime"] as const) if (x[kind]) { try { this.keys.learn(address, kind, await keyFor(kind, x[kind], address, now), "mail", now); } catch { /* not a key we can use */ } } }
+  keyLook(address: string, now: number): boolean { return this.keys.look(address, now); }
+  keySure(address: string, kind: KeyKind, fp: string, on: boolean): void { this.keys.sure(address, kind, fp, on); }
+  keyNext(address: string, kind: KeyKind, now: number): Promise<void> { return this.keys.next(address, kind, now); }
+  keyDrop(address: string, kind: KeyKind): void { this.keys.drop(address, kind); }
   // ---- a trusted person for a mailbox
   trustOf(mailbox: string): ReturnType<Trusts["of"]> { return this.trusts.of(mailbox); }
   trustSet(mailbox: string, owner: string, x: { address: string; name: string; days: number }, now: number): ReturnType<Trusts["set"]> { need(!this.addressesOf(mailbox).includes(plain(x.address)), "not_yourself"); return this.trusts.set(mailbox, owner, x, now); }

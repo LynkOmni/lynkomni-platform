@@ -1,5 +1,5 @@
 /** Made-up answers for the rules of the house: a record, roles, flow rules, keeping rules and figures, kept only in the open page. */
-import type { Answer } from "./door.js"; import type { PlaceRow } from "../src/links.js";
+import { FULL_ON } from "./sample-full.js"; import type { Answer } from "./door.js"; import type { PlaceRow } from "../src/links.js";
 import type { Deed, Flow, Keep, Report, Role, Run } from "./laws.js";
 const DAY = 86_400_000;
 export const SAMPLE_ROLES = (): Role[] => ([["doors", ["doors"]], ["people", ["people", "doors", "boxes"]], ["ways", ["ways", "safety"]], ["look", ["look"]], ["safety", ["safety", "doors", "reports", "record"]], ["reports", ["reports", "record"]]] as [string, string[]][]).map(([id, areas]) => ({ id: `ready-${id}`, name: "", areas, ready: true }));
@@ -33,7 +33,7 @@ export function sampleLaw(r: Run): (name: string, a: Record<string, unknown>) =>
       case "run.must.file": return v({ name: "Who has read it.csv", text: "Name,Arrived (UTC),Read (UTC)", count: readers(id, true).length + readers(id, false).length });
       case "run.turns": return v(["orders", "bookings", "money", "support", "staff", "papers", "places"].map((kind) => ({ kind, mailbox: turns[kind] ?? "" }))); case "run.turns.set": turns[String(a["kind"])] = String(a["mailbox"] ?? ""); return v();
       case "mail.lines": return v(Object.fromEntries((a["to"] as string[]).map((x) => [x, x.endsWith("@group.example") ? "house" : x.includes("press.example") ? "open" : /harbourfoods/.test(x) ? "locked" : "unknown"])));
-      case "run.lines": return v({ rule: lines, open: [{ domain: "old-press.example", at: now - 3 * 86_400_000 }, { domain: "harbour-office.example", at: now - 12 * 86_400_000 }], can: true, vault: true }); case "run.lines.set": lines = { must: String(a["must"]), to: (a["to"] as string[] | undefined) ?? [] }; return v();
+      case "run.lines": return v({ rule: lines, open: [{ domain: "old-press.example", at: now - 3 * 86_400_000 }, { domain: "harbour-office.example", at: now - 12 * 86_400_000 }], can: true, vault: true, full: FULL_ON.on }); case "run.lines.set": lines = { must: String(a["must"]), to: (a["to"] as string[] | undefined) ?? [] }; return v();
       case "run.auto": case "run.auto.set": { const kind = String(a["kind"] ?? ""), at = String(a["mailbox"] ?? ""), all = r.boxes.filter((b) => b.state === "on"); if (call === "run.auto.set") { if (at) sends.set(kind, { at, name: String(a["name"] || all.find((b) => b.id === at)?.name || "") }); else sends.delete(kind); }
         return v({ kinds: ["receipts", "orders", "invoices", "bookings", "notices"].map((k) => ({ kind: k, mailbox: sends.get(k)?.at ?? "", name: sends.get(k)?.name ?? "", week: k === "receipts" && sends.has(k) ? 48 : 0 })), boxes: all.map((b) => ({ id: b.id, name: b.name, address: b.address })), waiting: false }); }
       case "run.auto.try": return v({ to: r.people.find((p) => p.id === r.me)?.login ?? "" });

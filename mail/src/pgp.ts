@@ -17,7 +17,7 @@ const CURVES: Curve[] = [{ oid: "2a8648ce3d030107", name: "P-256", size: 32 }, {
 export function armor(kind: "MESSAGE" | "PUBLIC KEY BLOCK" | "PRIVATE KEY BLOCK" | "SIGNATURE", b: Uint8Array): string { return `-----BEGIN PGP ${kind}-----\n\n${base64(b, true).replace(/\r/g, "").trimEnd()}\n=${base64(be(crc24(b), 3))}\n-----END PGP ${kind}-----\n`; }
 function crc24(b: Uint8Array): number { let c = 0xb704ce; for (const x of b) { c ^= x << 16; for (let i = 0; i < 8; i++) { c <<= 1; if (c & 0x1000000) c ^= 0x1864cfb; } } return c & 0xffffff; }
 export function unarmor(x: Uint8Array | string): Uint8Array {
-  if (typeof x !== "string" && x.length && x[0]! & 0x80) return x; const t = typeof x === "string" ? x : latin(x), m = /-----BEGIN PGP [A-Z ]+-----[ \t]*\r?\n((?:[A-Za-z][A-Za-z-]*:[^\n]*\n)*)[ \t]*\r?\n?([\s\S]*?)-----END PGP/.exec(t); if (!m) return fail("pgp_none"); return unbase64(utf8(m[2]!.replace(/^=[A-Za-z0-9+/]{4}\s*$/m, "")));
+  if (typeof x !== "string" && x.length && x[0]! & 0x80) return x; const t = typeof x === "string" ? x : latin(x), m = /-----BEGIN PGP [A-Z ]+-----[ \t]*\r?\n((?:[A-Za-z][A-Za-z-]*:[^\n]*\n)*)[ \t]*\r?\n?([\s\S]*?)-----END PGP/.exec(t); if (!m) { const b = /^[A-Za-z0-9+/=\s]{20,}$/.test(t) ? unbase64(utf8(t)) : null; return b && b[0]! & 0x80 ? b : fail("pgp_none"); } return unbase64(utf8(m[2]!.replace(/^=[A-Za-z0-9+/]{4}\s*$/m, "")));
 }
 // ---- packets
 export interface Packet { tag: number; body: Uint8Array }
@@ -142,18 +142,18 @@ const wrap = async (kek: CryptoKey, b: Uint8Array): Promise<B> => new Uint8Array
 const newKek = async (ours: Uint8Array, theirs: Uint8Array, shared: Uint8Array): Promise<CryptoKey> => { const k = await web().importKey("raw", join([ours, theirs, shared]) as B, "HKDF", false, ["deriveBits"]); return web().importKey("raw", await web().deriveBits({ name: "HKDF", hash: "SHA-256", salt: u8(), info: utf8("OpenPGP X25519") as B }, k, 128), "AES-KW", false, ["wrapKey", "unwrapKey"]); };
 const sum = (b: Uint8Array): B => be(b.reduce((a, x) => a + x, 0) % 65536, 2);
 async function pairOn(c: Curve): Promise<{ pub: B; bits: (theirs: Uint8Array) => Promise<B> }> { const alg = c.name === "X25519" ? "X25519" : { name: "ECDH", namedCurve: c.name }, p = await web().generateKey(alg as EcKeyGenParams, true, ["deriveBits"]) as CryptoKeyPair; return { pub: await point(p.publicKey), bits: async (t) => new Uint8Array(await web().deriveBits({ name: c.name === "X25519" ? "X25519" : "ECDH", public: await web().importKey("raw", t as B, alg as EcKeyImportParams, false, []) }, p.privateKey, c.size * 8)) }; }
-async function lockKey(k: PubKey, cipher: number, session: B): Promise<B> {
-  const head = join([u8(3), fromHex(k.id), u8(k.algo)]);
+async function lockKey(k: PubKey, cipher: number, session: B, hide = false): Promise<B> {
+  const head = join([u8(3), hide ? new Uint8Array(8) : fromHex(k.id), u8(k.algo)]);
   if (k.algo <= 2) { const n = k.part[0]!.length, m = join([u8(cipher), session, sum(session)]), fill = rnd(n - 3 - m.length); for (let i = 0; i < fill.length; i++) while (!fill[i]) fill[i] = rnd(1)[0]!; return packet(1, join([head, mpi(unbig(power(big(join([u8(0, 2), fill, u8(0), m])), big(k.part[1]!), big(k.part[0]!)), n))])); }
   const e = await pairOn(k.curve!), theirs = k.algo === 18 && k.curve!.name === "X25519" ? k.part[0]!.slice(1) : k.part[0]!, shared = await e.bits(theirs); if (k.algo === 25) { const w = await wrap(await newKek(e.pub, theirs, shared), session); return packet(1, join([head, e.pub, u8(w.length + 1, cipher), w])); }
   const m = join([u8(cipher), session, sum(session)]), room = 40 - m.length, w = await wrap(await agreed(k, shared), join([m, new Uint8Array(room).fill(room)])); return packet(1, join([head, mpi(k.curve!.name === "X25519" ? join([u8(0x40), e.pub]) : e.pub), u8(w.length), w]));
 }
 const literal = (b: Uint8Array): B => packet(11, join([utf8("b"), u8(0), be(0, 4), b]));
-/** Locks the bytes for these people, signed by the writer. Everybody named can open it, nobody else. */
-export async function lockFor(data: Uint8Array, to: Cert[], by: Own | null, now: number): Promise<B> {
-  const keys = to.map((c) => sealWith(c, now) ?? fail("pgp_key_over", addressesOf(c)[0] ?? "")), cipher = to.every((c) => c.main.can.includes(9)) ? 9 : 7, session = rnd(KEY[cipher]!); let inner: Uint8Array = literal(data);
+/** Locks the bytes for these people, signed by the writer. Everybody named can open it, nobody else. That somebody hidden is among them can be counted, but not who. */
+export async function lockFor(data: Uint8Array, to: Cert[], by: Own | null, now: number, hidden: Cert[] = []): Promise<B> {
+  const all = [...to, ...hidden], keys = all.map((c) => sealWith(c, now) ?? fail("pgp_key_over", addressesOf(c)[0] ?? "")), cipher = all.every((c) => c.main.can.includes(9)) ? 9 : 7, session = rnd(KEY[cipher]!); let inner: Uint8Array = literal(data);
   if (by) { const c = await readCert(un64(by.cert), now), s = signer(c, by, now); inner = join([packet(4, join([u8(3, 0, 8, s.algo), fromHex(s.id), u8(1)])), inner, packet(2, await sigOver(s, part(by, s), 0, data, now, []))]); }
-  const front = rnd(16), clear = join([front, front.subarray(14), inner, u8(0xd3, 0x14)]), body = cfb(session, join([clear, await sha("SHA-1", clear)]), false); return join([...await Promise.all(keys.map((k) => lockKey(k.key, cipher, session))), packet(18, join([u8(1), body]))]) as B;
+  const front = rnd(16), clear = join([front, front.subarray(14), inner, u8(0xd3, 0x14)]), body = cfb(session, join([clear, await sha("SHA-1", clear)]), false); return join([...await Promise.all(keys.map((k, i) => lockKey(k.key, cipher, session, i >= to.length))), packet(18, join([u8(1), body]))]) as B;
 }
 const signer = (c: Cert, o: Own, now: number): PubKey => ([...c.subs.filter((s) => s.signs && alive(s, now)), ...(c.main.signs ? [c.main] : [])].map((s) => s.key).find((k) => o.parts.some((p) => p.fp === k.fp) && k.algo !== 17)) ?? fail("pgp_no_secret");
 

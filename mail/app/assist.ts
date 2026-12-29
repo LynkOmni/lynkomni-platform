@@ -46,7 +46,7 @@ export class Assist {
   private shorts = new Map<string, Short | "busy">();
   private key(c: Conv): string { return `${c.id} ${c.msgs.at(-1)?.id ?? ""}`; }
   above(c: Conv): string {
-    this.follow(c); if (!this.on || NEVER.has(c.place) || c.msgs.some((m) => m.warn === "false_link" || m.money?.state === "changed" || m.money?.state === "bad")) return ""; const t = this.h.t, s = this.shorts.get(this.key(c)); if (!s) return c.msgs.length > 2 || plainOf(c.msgs.at(-1)?.html ?? "").length > 1800 ? `<p class="aidline"><button class="btn" data-act="ht_short">${this.h.i("short")}${t("ht_short")}</button></p>` : "";
+    this.follow(c); if (!this.on || NEVER.has(c.place) || c.msgs.some((m) => m.full) || c.msgs.some((m) => m.warn === "false_link" || m.money?.state === "changed" || m.money?.state === "bad")) return ""; const t = this.h.t, s = this.shorts.get(this.key(c)); if (!s) return c.msgs.length > 2 || plainOf(c.msgs.at(-1)?.html ?? "").length > 1800 ? `<p class="aidline"><button class="btn" data-act="ht_short">${this.h.i("short")}${t("ht_short")}</button></p>` : "";
     if (s === "busy") return `<section class="aid" aria-busy="true" aria-label="${t("ht_short")}">${skeletonHtml("text", t("ht_reading"), 3)}</section>`;
     return `<section class="aid" aria-label="${t("ht_short")}"><header><h2>${this.h.i("short")}${t("ht_short")}</h2><button class="ib" data-act="ht_shut" aria-label="${t("close")}">${this.h.i("close")}</button></header><ul>${s.points.map((p) => `<li dir="auto">${esc(p)}</li>`).join("")}</ul>${this.check(s.check)}<p class="hint">${t("ht_machine")}${s.cut ? ` ${t("ht_cut")}` : ""}${this.sample()}</p></section>`;
   }
@@ -61,7 +61,7 @@ export class Assist {
   private lang(m: Msg): string { let l = this.spoken.get(m.id); if (l === undefined) { const t = plainOf(m.html); l = t.length < 40 ? "" : languageOf(t, ""); this.spoken.set(m.id, l); } return l; }
   /** The line over an email that is written in another language than the reader's, and the words in their place once they are there. */
   over(m: Msg, c: Conv | null): { line: string; html: string } | null {
-    if (!this.on || !c || c.place === "drafts" || c.place === "scheduled" || c.place === "door") return null; const t = this.h.t, x = this.words.get(m.id), own = this.ui(), l = this.lang(m), v = esc(m.id);
+    if (!this.on || !c || c.place === "drafts" || c.place === "scheduled" || c.place === "door" || m.full) return null; const t = this.h.t, x = this.words.get(m.id), own = this.ui(), l = this.lang(m), v = esc(m.id);
     if (x && x.w === "busy") return { line: `<div class="aid" aria-busy="true">${skeletonHtml("text", t("ht_reading"), 3)}</div>`, html: "" };
     if (x && typeof x.w === "object") { const from = x.w.from || l; return { line: `<div class="aidline said"><span>${this.h.i("tongues")}${t(from ? "ht_from" : "ht_from_some", { x: esc(this.name(from)), y: esc(this.name(x.to)) })}</span><button class="linkish" data-act="ht_flip" data-v="${v}">${t(x.shown ? "ht_original" : "ht_again")}</button>${this.talks && !c.tongue && from ? `<button class="linkish" data-act="ht_talk" data-v="${esc(c.id)}">${t("tw_always")}</button>` : ""}</div>${x.shown ? this.check(x.w.check) : ""}`, html: x.shown ? `<div lang="${x.to}" dir="auto">${x.w.subject && x.w.subject !== c.subject ? `<p><b>${esc(x.w.subject)}</b></p>` : ""}${paragraphs(x.w.text)}</div>` : "" }; }
     if (!l || l === own.split("-")[0] || this.h.reads().includes(l)) return null;
@@ -88,11 +88,11 @@ export class Assist {
   }
   private async setTalk(id: string, to: string): Promise<void> { const a = await this.h.door.tongue!(id, to); if (a.error) { this.h.trouble(a); return; } this.h.pop(null); this.h.reading(); this.h.toast(to ? this.h.t("tw_is_on", { x: esc(this.name(to)) }) : this.h.t("tw_is_off")); }
   /** Over the buttons of an answer in such a talk. */
-  strip(d: Draft): string { const c = d.reply ? this.h.door.one(d.reply) : null, to = this.tongue(c), m = c && this.them(c); return !to || d.crowd ? "" : `<div class="locks">${this.h.i("tongues")}<span>${this.h.t("tw_strip", { x: esc(m?.from.name.split(" ")[0] || this.h.t("tw_them")), y: esc(this.name(to)) })}</span><button class="btn" data-act="ht_talk" data-v="${esc(c!.id)}">${this.h.t("lx_change_short")}</button></div>`; }
+  strip(d: Draft): string { const c = d.reply ? this.h.door.one(d.reply) : null, to = this.tongue(c), m = c && this.them(c); return !to || d.crowd || d.full ? "" : `<div class="locks">${this.h.i("tongues")}<span>${this.h.t("tw_strip", { x: esc(m?.from.name.split(" ")[0] || this.h.t("tw_them")), y: esc(this.name(to)) })}</span><button class="btn" data-act="ht_talk" data-v="${esc(c!.id)}">${this.h.t("lx_change_short")}</button></div>`; }
   private s: { d: Draft; to: string; own: string; got: { text: string; note: string; check: string[] } | null; error: string; go: () => void } | null = null;
   /** Whether this answer first has to be put into the reader's language; then it shows what goes out, and `go` comes when the person said yes. */
   speaks(d: Draft, go: () => void): boolean {
-    const to = d.reply && !d.crowd && !d.spoken ? this.tongue(this.h.door.one(d.reply)) : ""; if (!to) return false; const own = plainOf(halves(d.html)[0]).trim(); if (!own || languageOf(own, "") === to.split("-")[0]) return false; this.s = { d, to, own, got: null, error: "", go }; void this.speak(); return true;
+    const to = d.reply && !d.crowd && !d.spoken && !d.full ? this.tongue(this.h.door.one(d.reply)) : ""; if (!to) return false; const own = plainOf(halves(d.html)[0]).trim(); if (!own || languageOf(own, "") === to.split("-")[0]) return false; this.s = { d, to, own, got: null, error: "", go }; void this.speak(); return true;
   }
   private async speak(): Promise<void> { const s = this.s!; s.got = null; s.error = ""; this.speakSheet(); const a = await this.h.ask!("smart.speak", { box: this.h.real(s.d.box), to: s.to, text: s.own }); if (this.s !== s || !this.h.root().querySelector(".pop .spoken")) return; if (a.error) s.error = this.said(a); else s.got = a.v as NonNullable<typeof s.got>; void this.look(true); this.speakSheet(); }
   private speakSheet(): void {

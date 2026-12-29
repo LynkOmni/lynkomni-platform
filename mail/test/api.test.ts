@@ -22,7 +22,7 @@ import { apart, cutLinks, NetDoor, plainOf } from "../app/net.js";
 import type { Answer, Msg, News } from "../app/door.js";
 
 test("The sold app holds only what the plan marks for it, and refuses to be made with anything else", () => {
-  const w = home().w; assert.equal(Object.keys(FUNCTIONS).length, 164); assert.deepEqual(Object.entries(FUNCTIONS).filter(([, f]) => f.for === "sold").map(([k]) => k), ["company_look", "open_health_page"]); for (const [n, c] of Object.entries(CALLS)) assert.equal(FUNCTIONS[c.fn]?.for, "both", `${n} is marked for both`);
+  const w = home().w; assert.equal(Object.keys(FUNCTIONS).length, 164); assert.deepEqual(Object.entries(FUNCTIONS).filter(([, f]) => f.for === "sold").map(([k]) => k), ["company_look", "outlook_and_apple_mail", "open_health_page"], "the group's own mail opens only in its own app: no door for other mail programs"); for (const [n, c] of Object.entries(CALLS)) assert.equal(FUNCTIONS[c.fn]?.for, "both", `${n} is marked for both`);
   const secret = { "group.thing": { fn: "a_thing_of_the_group", may: "me" as const, run: async () => 1 } }; assert.throws(() => new Api(w, "sold", secret), /no place in this app/); assert.ok(new Api(w, "own", secret).names().includes("group.thing")); assert.ok(!new Api(w, "sold").names().includes("group.thing"));
   const page = { "company.look": { fn: "company_look", may: "me" as const, run: async () => 1 } }; assert.throws(() => new Api(w, "own", page), /no place in this app/); assert.ok(new Api(w, "sold", page)); assert.throws(() => new Api(w, "own", { me: CALLS["me"]! }), /there already/);
 });

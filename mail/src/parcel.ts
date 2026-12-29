@@ -2,12 +2,13 @@
  * stays whole in the store, and `raw` says where (filled in by the post room). */
 import { TURN, turnOf, type Turn } from "./turn.js";
 import { backIn, type CameBack } from "./doctor.js"; import { POLL } from "./poll.js"; import { asksSeen, calledIn, smallIn, type Small } from "./small.js"; import { cardsIn, type CardKind } from "./card.js";
-import { latin, sha256Hex, utf8, join } from "./bytes.js";
+import { base64, latin, sha256Hex, utf8, join } from "./bytes.js";
 import { headerOf, headersOf, htmlWords, readMail, type Mail, type Problem } from "./mime.js";
 import { domainOf, type Person } from "./address.js";
 import { Packed } from "./see.js";
 import { signsOf, type Sign } from "./spam.js";
 
+import { keyInHead } from "./keyline.js";
 export type Verdict = "pass" | "fail" | "softfail" | "none" | "error";
 /** What the receiving server found out about the sender (Cloudflare tells it, and our own server works it out itself). `seals` are the
  * domains whose seal on the email is whole. */
@@ -18,7 +19,7 @@ export type Machine = "" | "bounce" | "auto" | "list" | "bulk";
 export interface FileNote { name: string; type: string; size: number; inline: boolean; cid: string; path: string; risk: Risk }
 export interface Parcel {
   family: string; raw: string; size: number; mid: string; refs: string[]; date: number; at: number;
-  /** An alert of another service of the business, and what it is about. */ turn?: Turn; /** An order, a bill or a parcel stands in it, from a proven sender. */ buys?: boolean; /** A reaction, or the word that it was read. */ small?: Small; /** An email of ours came back after another service had taken it. */ back?: CameBack; /** A question of a colleague stands in it: the mailbox that asks, and its name there. */ poll?: string; /** Who asks to be told when it is read. */ asks?: string; /** The people called in by name. */ calls?: string[]; from: Person; replyTo: Person[]; to: Person[]; cc: Person[]; people: number;
+  /** An alert of another service of the business, and what it is about. */ turn?: Turn; /** An order, a bill or a parcel stands in it, from a proven sender. */ buys?: boolean; /** A reaction, or the word that it was read. */ small?: Small; /** An email of ours came back after another service had taken it. */ back?: CameBack; /** A question of a colleague stands in it: the mailbox that asks, and its name there. */ poll?: string; /** Who asks to be told when it is read. */ asks?: string; /** Fully locked: only the reader's own browser opens it. */ full?: "pgp" | "smime"; /** The writer's key, as their program hands it over: OpenPGP, or certificates. */ key?: string; paper?: string; /** The people called in by name. */ calls?: string[]; from: Person; replyTo: Person[]; to: Person[]; cc: Person[]; people: number;
   subject: string; preview: string; words: string; files: FileNote[];
   machine: Machine; list: string; unsubscribe: string; quiet: boolean; proof: Proof; problems: Problem[]; bounce: string; /** What looks wrong in how it is made. */ signs: Sign[]; /** People talk to each other on this list: whoever is on it may write to it. */ forum: boolean;
 }
@@ -26,6 +27,9 @@ export const MAX_WORDS = 200_000, MAX_HOPS = 50;
 /** Every email we forward to an outside address carries the names of the mailboxes it already passed. */
 export const PASSED = "X-Mail-Passed";
 
+/** Whether this email opens only in its reader's browser, and by which of the two standards. */
+export function fullIn(m: Mail): "pgp" | "smime" | "" { const t = headerOf(m.headers, "content-type").toLowerCase(); return /^multipart\/encrypted/.test(t.trim()) || /^\s*-----BEGIN PGP MESSAGE-----/.test(m.text) ? "pgp" : /^\s*application\/(x-)?pkcs7-mime/.test(t) ? "smime" : ""; }
+const paperIn = (m: Mail): { paper?: string } => { const f = m.files.find((x) => /^application\/(x-)?pkcs7-signature$/i.test(x.type) || /^smime\.p7s$/i.test(x.name)); return f && f.bytes.length <= 60_000 ? { paper: base64(f.bytes) } : {}; };
 export function machineOf(m: Mail, returnPath: string): Machine {
   const h = m.headers, auto = headerOf(h, "auto-submitted").toLowerCase(), prec = headerOf(h, "precedence").toLowerCase(), who = (m.from[0]?.address ?? "").toLowerCase();
   if (returnPath === "" || returnPath === "<>" || /^multipart\/report/i.test(headerOf(h, "content-type"))) return "bounce";
@@ -54,7 +58,7 @@ export async function toParcel(raw: Uint8Array, returnPath: string, proof: Proof
     family, raw: "", size: raw.length, mid: mail.mid || family + "@none", refs: mail.refs, date, at, from, replyTo: mail.replyTo, to: mail.to, cc: mail.cc, people: mail.people,
     subject: mail.subject, preview: previewOf(body), words: body.slice(0, MAX_WORDS), files: mail.files.map(({ bytes, ...f }) => ({ ...f, risk: riskOf(f, bytes) })),
     machine: machineOf(mail, returnPath), list, unsubscribe: headerOf(h, "list-unsubscribe").slice(0, 2000), quiet: /oneclick/i.test(headerOf(h, "list-unsubscribe-post").replace(/[-\s]/g, "")),
-    proof, problems: mail.problems, bounce: returnPath.replace(/^<|>$/g, "").slice(0, 320), forum: !!headerOf(h, "list-id") && /mailto:/i.test(headerOf(h, "list-post")), ...(proof.dmarc === "pass" && cardsIn(mail.html).some((c) => BOUGHT.includes(c.kind)) ? { buys: true } : {}), ...(turnOf(headerOf(h, TURN)) ? { turn: turnOf(headerOf(h, TURN)) as Turn } : {}), ...(small ? { small } : {}), ...(proof.locked && proof.dmarc === "pass" && /^[\w-]{1,80}\.[0-9a-f]{32}$/.test(headerOf(h, POLL)) ? { poll: headerOf(h, POLL) } : {}), ...(back && machineOf(mail, returnPath) === "bounce" && proof.dmarc !== "fail" ? { back } : {}), ...(asksSeen(mail, from) ? { asks: asksSeen(mail, from) } : {}), ...(calls.length ? { calls } : {}), signs: signsOf({ html: mail.html, words: body, subject: mail.subject, from, replyTo: mail.replyTo }) } };
+    proof, problems: mail.problems, bounce: returnPath.replace(/^<|>$/g, "").slice(0, 320), forum: !!headerOf(h, "list-id") && /mailto:/i.test(headerOf(h, "list-post")), ...(proof.dmarc === "pass" && cardsIn(mail.html).some((c) => BOUGHT.includes(c.kind)) ? { buys: true } : {}), ...(turnOf(headerOf(h, TURN)) ? { turn: turnOf(headerOf(h, TURN)) as Turn } : {}), ...(small ? { small } : {}), ...(proof.locked && proof.dmarc === "pass" && /^[\w-]{1,80}\.[0-9a-f]{32}$/.test(headerOf(h, POLL)) ? { poll: headerOf(h, POLL) } : {}), ...(back && machineOf(mail, returnPath) === "bounce" && proof.dmarc !== "fail" ? { back } : {}), ...(asksSeen(mail, from) ? { asks: asksSeen(mail, from) } : {}), ...(calls.length ? { calls } : {}), ...(fullIn(mail) ? { full: fullIn(mail) as "pgp" | "smime" } : {}), ...(keyInHead(headerOf(h, "autocrypt"), from.address) ? { key: keyInHead(headerOf(h, "autocrypt"), from.address) } : {}), ...paperIn(mail), signs: signsOf({ html: mail.html, words: body, subject: mail.subject, from, replyTo: mail.replyTo }) } };
 }
 /** The first words of an email for the list: what the person wrote, without the quoted older email under it. */
 export function previewOf(text: string): string {

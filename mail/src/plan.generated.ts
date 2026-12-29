@@ -123,7 +123,7 @@ export const FUNCTIONS: Readonly<Record<string, Fn>> = {
   where_data_stays: { for: "both", tiers: [false, false, false, true] },
   take_your_data: { for: "both", tiers: [true, true, true, true] },
   move_from_another_service: { for: "both", tiers: [true, true, true, true] },
-  outlook_and_apple_mail: { for: "both", tiers: [false, true, true, true] },
+  outlook_and_apple_mail: { for: "sold", tiers: [false, true, true, true] },
   lynkomni_links: { for: "both", tiers: [false, true, true, true] },
   open_door_for_programs: { for: "both", tiers: [false, false, true, true] },
   phone_tablet_computer: { for: "both", tiers: [true, true, true, true] },
