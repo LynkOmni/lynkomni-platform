@@ -54,7 +54,6 @@
  ],
  "bodies": [
   "text",
-  "voice",
   "photo",
   "file",
   "video",
@@ -75,7 +74,7 @@
    "queued": "Waiting on your device (no internet yet)",
    "sent": "Left your device",
    "accepted": "Reached the other side",
-   "confirmed": "Seen by the other side (played, for a voice message)",
+   "confirmed": "Seen by the other side",
    "failed": "Not sent; tap to try again"
   },
   "next": {
@@ -110,7 +109,7 @@
   "window_minutes": 15,
   "first_version_kept": true,
   "mark": "edited",
-  "who": "the author only; never a card, a voice message or a system notice"
+  "who": "the author only; never a card or a system notice"
  },
  "reliability": {
   "rule": "Never lost, never doubled, always in order: every message has the device's own id (uuid7) and a sequence number per conversation and device; the cloud keeps the first copy of an id and drops repeats; the screen shows a message at once as queued.",
@@ -133,17 +132,6 @@
     ],
     "motion": "dots",
     "words": "ch_sign_typing",
-    "person_can_turn_off": true
-   },
-   "recording": {
-    "from": [
-     "customer",
-     "business",
-     "support"
-    ],
-    "motion": "wave",
-    "words": "ch_sign_recording",
-    "counter": "seconds",
     "person_can_turn_off": true
    },
    "sending_photo": {
@@ -345,21 +333,6 @@
    "assist_answer": {
     "tone": "chat_assist",
     "vibrate": "chat_assist"
-   },
-   "record_start": {
-    "tone": "chat_record_start",
-    "vibrate": "chat_record_start",
-    "own_action": true
-   },
-   "record_stop": {
-    "tone": "chat_record_stop",
-    "vibrate": "chat_record_stop",
-    "own_action": true
-   },
-   "record_cancel": {
-    "tone": "chat_record_cancel",
-    "vibrate": "chat_record_cancel",
-    "own_action": true
    },
    "failed": {
     "tone": "chat_failed",

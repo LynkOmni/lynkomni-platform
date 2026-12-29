@@ -106,7 +106,6 @@
 .out-row button { min-height: 44px; padding: 8px 14px; border-radius: var(--radius-control); border: 1px solid var(--border-input); background: var(--bg-surface); color: var(--text-primary); font: 600 14px var(--font-body); cursor: pointer; }
 .out-row button:focus-visible { outline: 3px solid var(--focus-ring); }
 /* a voice message comes with the recorder every chat will share; until then no button promises it */
-.ohv-talk [data-act="ch:record"] { display: none; }
 .ohv-file { position: absolute; inline-size: 1px; block-size: 1px; opacity: 0; pointer-events: none; }
 /* the rest of Your look (ts/src/ownlookview.ts): the choices, and the page a customer will see, in light or in dark */
 .olv-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(88px, 1fr)); gap: 8px; }

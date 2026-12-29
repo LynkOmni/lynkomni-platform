@@ -28,11 +28,11 @@ class Register(unittest.TestCase):
 
 class Menu(unittest.TestCase):
     def test_a_customer_never_sees_the_businesss_tools(self):
-        self.assertEqual(ids(A.menu("business", "person", built=BUILT, has=("camera", "microphone"))), ["camera", "photos", "files", "voice", "from_lynkfiles"])
+        self.assertEqual(ids(A.menu("business", "person", built=BUILT, has=("camera", "microphone"))), ["camera", "photos", "files", "from_lynkfiles"])
 
     def test_the_owners_old_button_row_is_in_the_menu(self):
         got = ids(A.menu("business", "staff", built=BUILT, has=("camera", "microphone")))
-        for x in ("product", "quote", "pay_link", "receipt", "saved_reply", "photos", "voice"): self.assertIn(x, got)
+        for x in ("product", "quote", "pay_link", "receipt", "saved_reply", "photos"): self.assertIn(x, got)
         self.assertNotIn("booking", got)                       # its service is not built yet
 
     def test_support_tools_show_only_in_support(self):

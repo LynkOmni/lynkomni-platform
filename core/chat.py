@@ -119,7 +119,7 @@ def mask(text, code_words=()):
 # ---- live signs ------------------------------------------------------------------------------------------------------------
 def live_sign(sign, author, online_both=True, reduced_motion=False, team_view=False, sender_allows=True):
     """What a live sign shows, or None. Signs need both sides online, always carry words, become still words when motion is
-    off, and a person can stop sending their own typing, recording and sending signs. 'Ama is replying' is seen by the team
+    off, and a person can stop sending their own typing and sending signs. 'Ama is replying' is seen by the team
     only."""
     s = SIGNS.get(sign)
     if not s or author not in s["from"] or not online_both:

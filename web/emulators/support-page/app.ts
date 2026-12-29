@@ -100,7 +100,6 @@ function act(a: string): void {
     if (what === "sendmasked") { send(V.draft, true); return; }
     if (what === "edit") { V.warn = []; draw(); document.getElementById("chIn")?.focus(); return; }
     if (what === "attach") { send(t("sup_x_photo")); return; }
-    if (what === "record") { send(t("sup_x_voice")); return; }
     if (what === "details") { V.details = V.details === id ? "" : id; draw(); return; }
     if (what === "closedetails") { V.details = ""; draw(); return; }
     return;

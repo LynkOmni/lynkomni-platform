@@ -60,7 +60,7 @@ def build():
     moves = [{"from": a, "to": b, "writer": w, "expect": C.can_move(a, b, w)} for a in C.STATES for b in C.STATES for w in ("device", "cloud")]
     shown = [{"state": s, "reader": r, "seen": v, "expect": C.shown_state(s, r, v)} for s in C.STATES for r in C.CHAT["authors"] for v in (True, False)]
     edits = [{"body": b, "author": a, "me": me, "min": m, "expect": C.edit_allowed(b, a, me, m)}
-             for b in ("text", "voice", "card") for a in ("customer", "system") for me in ("customer", "business") for m in (-1, 0, 15, 16)]
+             for b in ("text", "photo", "card") for a in ("customer", "system") for me in ("customer", "business") for m in (-1, 0, 15, 16)]
     msgs = [{"id": "c", "written_at": 5, "device_seq": 2}, {"id": "a", "written_at": 5, "device_seq": 1}, {"id": "b", "written_at": 3, "device_seq": 9},
             {"id": "a", "written_at": 1, "device_seq": 0}, {"id": "d", "written_at": 5, "device_seq": 1}]
     route = [{"conv": c, "open_now": o, "expect": C.route_support(c, HELPERS, o)} for c in CONVS for o in (True, False)]

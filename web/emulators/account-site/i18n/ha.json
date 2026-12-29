@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "6ba81ae542f0f3f12cefde78bd7d2f72ce7abf145ad007e971e74f8cc3196dc5",
+ "source_sha256": "f20b0df4e0ec66e8bcbeaf3eae5a023dbac3f7ddd7fa855bd74f133f730fcf5d",
  "texts": {
   "active_sessions": "Zaman da ke aiki",
   "ad_add": "Ƙara adireshi",
@@ -363,7 +363,6 @@
   "pc_blocked_note": "Saƙonnin hirarsa ba za su ƙara isa gare ka ba. Saƙonni game da odar da ka riga ka yi za su ci gaba da zuwa.",
   "pc_card_photo": "Hoto",
   "pc_card_product": "Kaya",
-  "pc_card_voice_note": "Saƙon murya",
   "pc_card_vote_invitation": "Gayyatar zaɓe",
   "pc_chats": "Hira",
   "pc_controls": "Zaɓinka",

@@ -679,7 +679,7 @@ const pcText = (x: string): string => (/^(ch|pc)_[a-z_]+$/.test(x) ? t(x) : x);
 const pcOnline = (): boolean => S.link !== "offline";
 const pcChip = (s: UserState): string => `<span class="chip st-${s}">${icon(`status-${s}`)}<span>${esc(t(`st_${s}`))}</span></span>`;
 const pcLook = (): PcLook => ({ words: (x) => chatWords(x, t("ol_new_tab")), t, icon: (id, cls) => icon(id, cls), chip: pcChip, clock: (at) => whenOf(at / 1000), esc, btn: { primary: "primary", secondary: "secondary" }, online: pcOnline(),
-  card: (kind, label) => kind === "vote_invitation" && MV.list.some((x) => x.id === label) ? `<span class="pc-card">${icon("product-vote")}${voteCardHtml(mvIn(MV.list.find((x) => x.id === label)!), mvLook())}</span>` : `<span class="pc-card">${icon(kind === "photo" ? "ui-doc" : "ui-mic")}<span>${esc(t(`pc_card_${kind}`))}</span></span>`,
+  card: (kind, label) => kind === "vote_invitation" && MV.list.some((x) => x.id === label) ? `<span class="pc-card">${icon("product-vote")}${voteCardHtml(mvIn(MV.list.find((x) => x.id === label)!), mvLook())}</span>` : `<span class="pc-card">${icon("ui-doc")}<span>${esc(t(`pc_card_${kind}`))}</span></span>`,
   reducedMotion: S.mode === "lite" || matchMedia("(prefers-reduced-motion: reduce)").matches });
 const pcOpen = (): PcThread | undefined => PC.threads.find((x) => x.id === S.pcThread);
 /** Online, a queued message leaves the device (sent); the cloud alone then says it reached the other side (accepted). */
@@ -714,7 +714,6 @@ function pcAct(rest: string): void {
     case "closedetails": S.pcDetails = ""; draw(); return;
     case "retry": if (m) { m.state = "queued"; pcDeliver(m); draw(); } return;
     case "attach": pcSend({ kind: "photo", label: "" }); return;
-    case "record": pcSend({ kind: "voice_note", label: "" }); return;
     case "mute": PC.muted[th.id] = id; draw(); return;
     case "unmute": PC.muted[th.id] = null; draw(); return;
     case "stop": if (change && pcMay("stop", !!th.support)) { if (!PC.stopped.delete(th.business)) PC.stopped.add(th.business); record("ConsentChanged", "server", { business: th.business, optional: !PC.stopped.has(th.business) }); } draw(); return;

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "6ba81ae542f0f3f12cefde78bd7d2f72ce7abf145ad007e971e74f8cc3196dc5",
+ "source_sha256": "f20b0df4e0ec66e8bcbeaf3eae5a023dbac3f7ddd7fa855bd74f133f730fcf5d",
  "texts": {
   "active_sessions": "Actieve sessies",
   "ad_add": "Een adres toevoegen",
@@ -363,7 +363,6 @@
   "pc_blocked_note": "De chatberichten van dit bedrijf bereiken u niet meer. Berichten over bestellingen die u al hebt geplaatst, blijven binnenkomen.",
   "pc_card_photo": "Foto",
   "pc_card_product": "Product",
-  "pc_card_voice_note": "Spraakbericht",
   "pc_card_vote_invitation": "Uitnodiging om te stemmen",
   "pc_chats": "Chats",
   "pc_controls": "Uw keuzes",
