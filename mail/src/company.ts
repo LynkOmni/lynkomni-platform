@@ -3,7 +3,7 @@
 import { Rooms, type Room, type RoomName, type RoomUse } from "./meet.js"; import type { Taken } from "./suits.js";
 import { Checks, type Check, type CheckAsk, type Checker } from "./check.js";
 import { LINK_STEP, LinkBook, houseOf, type PlaceMark, type PlaceRow, type PlaceSaid } from "./links.js"; import { LOOK_STEP, OwnLook, type HostState, type Mode, type OwnHost } from "./ownlook.js"; import type { Picture } from "./picture.js";
-import { keyFor, Keys, type KeyHow, type KeyKind, type KnownKey, type OwnKey, type ReadKey } from "./keys.js"; import type { LeakDay, LeakRules } from "./leaks.js"; import type { MarkRules } from "./secrecy.js"; import { Doctor, DOCTOR_STEP, type Health, type WentRow } from "./doctor.js"; import { Trusts, type TrustMail } from "./trust.js"; import { Shield, SHIELD_STEP, type NameReport, type ShieldSum } from "./shield.js"; import { NAMED_STEP, Named, type Auto, type AutoSet } from "./named.js"; import { FILED_STEP, Files, type Filed } from "./filed.js"; import { MARK_STEP, Marks, type Mark, type Paper } from "./mark.js"; import type { Shown } from "./drawing.js"; import { Works, WORK_STEP } from "./works.js"; import type { WorkMade } from "./work.js";
+import { keyFor, Keys, type KeyHow, type KeyKind, type KnownKey, type OwnKey, type ReadKey } from "./keys.js"; import type { LeakDay, LeakRules } from "./leaks.js"; import type { MarkRules } from "./secrecy.js"; import { Twos, type TwoAsk, type TwoRow, type TwoRules } from "./two.js"; import { Doctor, DOCTOR_STEP, type Health, type WentRow } from "./doctor.js"; import { Trusts, type TrustMail } from "./trust.js"; import { Shield, SHIELD_STEP, type NameReport, type ShieldSum } from "./shield.js"; import { NAMED_STEP, Named, type Auto, type AutoSet } from "./named.js"; import { FILED_STEP, Files, type Filed } from "./filed.js"; import { MARK_STEP, Marks, type Mark, type Paper } from "./mark.js"; import type { Shown } from "./drawing.js"; import { Works, WORK_STEP } from "./works.js"; import type { WorkMade } from "./work.js";
 import type { Turn } from "./turn.js"; import { Cases, type Case, type CaseAsk, type Hunt, type Span } from "./cases.js";
 import { Stops, STOP_STEP, type StopChange } from "./stops.js";
 import { pushOk, type PushTo, type Ringer } from "./push.js";
@@ -70,8 +70,8 @@ export interface Limits { mailboxes: number | null; domains: number | null; leve
 export const NO_LIMITS: Limits = { mailboxes: null, domains: null, levels: null, teams: null, catch_all: true, masters: null };
 
 export class Company {
-  private keys: Keys; private deeds: Deeds; private roles: Roles; private house: HouseRules; private cases: Cases; private checks: Checks; private places: Rooms; private must: Musts; private smart: Smarts; private list: Stops; private made: Works; private signs: SignRules; private names: Shield; private marks: Marks; private filed: Files; private auto: Named; private doctor: Doctor; private trusts: Trusts; private own: OwnLook; private webs: LinkBook;
-  constructor(private s: Sql, readonly id: string, public limits: Limits = NO_LIMITS) { shape(s, "company", SHAPE); this.deeds = new Deeds(s); this.keys = new Keys(s); this.marks = new Marks(s); this.filed = new Files(s); this.auto = new Named(s); this.cases = new Cases(s); this.checks = new Checks(s); this.places = new Rooms(s); this.roles = new Roles(s); this.list = new Stops(s); this.signs = new SignRules(s); this.names = new Shield(s); this.doctor = new Doctor(s); this.trusts = new Trusts(s); this.own = new OwnLook(s); this.webs = new LinkBook(s); this.made = new Works(s); this.house = new HouseRules(s); this.must = new Musts(s); this.smart = new Smarts(s); }
+  private keys: Keys; private deeds: Deeds; private roles: Roles; private house: HouseRules; private cases: Cases; private checks: Checks; private twos: Twos; private places: Rooms; private must: Musts; private smart: Smarts; private list: Stops; private made: Works; private signs: SignRules; private names: Shield; private marks: Marks; private filed: Files; private auto: Named; private doctor: Doctor; private trusts: Trusts; private own: OwnLook; private webs: LinkBook;
+  constructor(private s: Sql, readonly id: string, public limits: Limits = NO_LIMITS) { shape(s, "company", SHAPE); this.deeds = new Deeds(s); this.keys = new Keys(s); this.marks = new Marks(s); this.filed = new Files(s); this.auto = new Named(s); this.cases = new Cases(s); this.checks = new Checks(s); this.twos = new Twos(s); this.places = new Rooms(s); this.roles = new Roles(s); this.list = new Stops(s); this.signs = new SignRules(s); this.names = new Shield(s); this.doctor = new Doctor(s); this.trusts = new Trusts(s); this.own = new OwnLook(s); this.webs = new LinkBook(s); this.made = new Works(s); this.house = new HouseRules(s); this.must = new Musts(s); this.smart = new Smarts(s); }
   private count = (sql: string, ...p: string[]): number => one<{ n: number }>(this.s, sql, ...p)!.n;
 
   addDomain(name: string, branch = "main"): string {
@@ -477,6 +477,23 @@ export class Company {
   checkSay(id: string, person: string, yes: boolean, words: string, now: number): Check { return this.checks.say(id, person, yes, words, this.admin(person) === "owner", now); }
   /** Who decided, as the other side sees them. */ checker(person: string): { name: string; address: string } | null { const p = this.person(person); return p ? { name: p.name, address: this.ownBox(person)?.address ?? this.loginOf(person) } : null; }
   checkGone(id: string, now: number): void { this.checks.gone(id, now); }
+  // ---- two people for big actions
+  twoRules(): TwoRules { return this.twos.rules(); }
+  /** Whoever is named must run a part of the mail, and somebody besides the one who switches it on must be there. */
+  twoSet(x: TwoRules, person: string): TwoRules { return this.s.tx(() => { const r = this.twos.set(x); for (const p of r.who) need(this.duty(p).kind, "two_who", p); need(!r.on || this.twoWho(person, []).length, "two_alone"); return r; }); }
+  twoWants(call: string, args: Record<string, unknown>): boolean { return this.twos.wants(call, args); }
+  /** Who may allow what this person asks: never the person, nor anybody it is about. */
+  twoWho(by: string, about: string[]): { person: string; mailbox: string }[] { const r = this.twos.rules().who.filter((p) => this.duty(p).kind), l = r.length ? r : this.admins().map((a) => a.person); return this.lookers(l, by).filter((p) => !about.includes(p)).map((person) => ({ person, mailbox: this.ownBox(person)!.id })); }
+  twoBox(person: string): string { return this.ownBox(person)?.id ?? ""; }
+  /** What it is about, in names people know. */
+  twoAbout(a: Record<string, unknown>): string { const s = (k: string): string => typeof a[k] === "string" ? a[k] as string : "", box = (id: string): string => one<{ address: string }>(this.s, "SELECT address FROM mailboxes WHERE id = ?", id)?.address ?? id, name = (id: string): string => this.person(id)?.name || id, team = (id: string): string => one<{ address: string }>(this.s, "SELECT address FROM teams WHERE id = ?", id)?.address ?? id; return [s("person") ? name(s("person")) : "", s("mailbox") ? box(s("mailbox")) : "", s("from") ? `${box(s("from"))} → ${s("to")}` : "", s("domain"), s("name"), !s("person") && !s("mailbox") && !s("from") && !s("name") && s("id") ? team(s("id")) : ""].filter(Boolean).join(", ").slice(0, 200); }
+  twoAsk(x: TwoAsk, now: number): { row: TwoRow; fresh: boolean } { return this.twos.ask(x, now); }
+  twoGet(id: string): TwoRow | null { return this.twos.get(id); }
+  twoDecide(id: string, state: "yes" | "no" | "back", who: string, words: string, now: number): TwoRow { return this.twos.decide(id, state, who, words, now); }
+  twoFailed(id: string, why: string): void { this.twos.failed(id, why); }
+  twoAnswer(id: string, v: string): void { this.twos.answer(id, v); }
+  twoFetch(id: string, person: string): string { return this.twos.fetch(id, person); }
+  twoList(now: number): TwoRow[] { return this.twos.list(now); }
   // ---- the rooms people meet in
   /** The mailbox behind one of our addresses, or null: for a team, or for somebody outside. */
   boxAt(address: string): MailboxInfo | null { const r = one<{ mailbox: string | null }>(this.s, "SELECT mailbox FROM addresses WHERE address = ?", withoutPlus(plain(address)).address); return r?.mailbox ? this.mailbox(r.mailbox) : null; }
