@@ -2,7 +2,7 @@
 import { esc } from "./app.js";
 import type { Conv, Msg } from "./door.js";
 import type { Question } from "../src/letter.js";
-import type { Word } from "./words.js";
+import type { Word } from "./words.js"; import { foundHtml } from "./found.js";
 type T = (w: Word, x?: Record<string, string | number>) => string; type I = (name: string) => string;
 const DAY = 86_400_000;
 
@@ -25,11 +25,12 @@ export const waitsPick = (now: number, t: T): string => `<label class="choice"><
 export const waitsMenu = (c: Conv, t: T, i: I): string => `<div class="menu" role="menu" aria-label="${t("wt_title")}" data-order="fixed" data-why="time_size"><h2>${t("wt_title")}</h2>${WAITS.map(([d, w, n]) => `<button role="menuitem" data-act="nudge_on" data-v="${d}">${i("clock")}<span>${t(w, { n })}</span></button>`).join("")}${c.waits ? `<button role="menuitem" data-act="nudge_off">${i("close")}<span>${t("wt_stop")}</span></button>` : ""}</div>`;
 
 /** What is asked before an email leaves. A first email to somebody is only said while it can still be taken back; people outside are asked about only when the email starts, not in every answer. */
-export function asksOf(l: Question[], t: T, answers: boolean): { asks: string[]; say: string } {
-  const b = (x = ""): string => `<bdi dir="ltr">${esc(x)}</bdi>`, asks: string[] = []; let say = "";
+export function asksOf(l: Question[], t: T, answers: boolean): { asks: string[]; say: string; /** Set when something in it may not simply leave: whether the writer may go on, somebody looks first, or it stays here. */ leak: "" | "ask" | "check" | "stop" } {
+  const b = (x = ""): string => `<bdi dir="ltr">${esc(x)}</bdi>`, asks: string[] = []; let say = "", leak: "" | "ask" | "check" | "stop" = "";
   for (const q of l) switch (q.ask) {
+    case "leak": leak = q.how || "ask"; asks.unshift(`<b>${t(`rz_g_${leak}` as Word)}</b> ${t(`rz_g_${leak}_say` as Word)}${foundHtml(q.found ?? [], t)}`); break;
     case "money": asks.push(t("qs_money", { x: b(q.near) })); break; case "fake_answer": asks.push(t("qs_fake_answer")); break; case "look_alike": asks.push(t("qs_look_alike", { a: b(q.address), b: b(q.near) })); break; case "other_for_name": asks.push(t("qs_other_for_name", { a: b(q.address), b: b(q.near) })); break;
     case "outside": if (!answers) asks.push(q.count === 1 ? t("qs_outside", { a: b(q.address) }) : t("qs_outside_n", { n: q.count ?? 0 })); break; case "reply_all": asks.push(t("qs_reply_all", { n: q.count ?? 0 })); break; case "open_line": asks.push(q.count === 1 ? t("qs_open_line", { a: b(q.address) }) : t("qs_open_line_n", { n: q.count ?? 0, a: b(q.address) })); break; case "empty": asks.push(t("qs_empty")); break; case "subject_empty": asks.push(t("qs_subject")); break; case "file_forgotten": asks.push(t("qs_file")); break; case "first_time": say ||= t("qs_new", { x: b(q.address) });
   }
-  return { asks, say };
+  return { asks, say, leak };
 }
