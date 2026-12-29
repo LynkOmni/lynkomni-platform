@@ -53,7 +53,7 @@ class Base(unittest.TestCase):
 class Answers(Base):
     def test_every_answer_is_a_list_a_record_or_a_report_and_empty_at_first(self):
         for s in self.scopes:
-            if D.is_write(s) or s in ("usernames:usernames.check", "accounting:reports.read", "analytics:reports.read", "usernames:shops.read", "developer:usage.read"): continue
+            if D.is_write(s) or s in ("usernames:usernames.check", "accounting:reports.read", "analytics:reports.read", "usernames:shops.read", "developer:usage.read") or D.own_only(s): continue
             self.assertEqual(self.ok(s), {"records": [], "next": None}, s)
     def test_the_till_and_the_stock(self):
         a = lambda t, x, ts="2026-12-24T09:00:00Z": self.p.c.store.append("m1", "till", t, x, ts=ts)
@@ -164,7 +164,7 @@ class Full(Base):
         self.assertEqual(self.ok("attendance:hours.read", tail="?from=2027-01-01&to=2027-01-14")["records"][0]["minutes"], 0)
         for q in ("?from=x", "?from=2027-02-01&to=2027-01-01", "?from=2025-01-01&to=2027-01-01"): self.assertEqual(self.ask("attendance:hours.read", tail=q)[0], 422, q)
         d = self.ok("documents:documents.read")["records"][0]; self.assertEqual((d["what"], d["state"]), ("document_request", "asked")); self.assertEqual(self.ask("documents:documents.write", "PATCH", f"/{d['id']}", {"state": "checked"})[0], 422); self.assertEqual(self.ok("documents:documents.write", "PATCH", f"/{d['id']}", {"state": "closed"})["state"], "closed"); self.assertEqual(self.ask("documents:documents.write", "PATCH", f"/{d['id']}", {"state": "closed"})[0], 422)
-        a = self.ok("survey:answers.read")["records"]; self.assertEqual([x["answers"][0]["number"] for x in a], [5, 4, 5, 3, 5]); self.assertTrue(a[0]["answers"][1]["written"]); seen = json.dumps([self.ok(s) for s in self.scopes if s.endswith(".read") and s not in ("usernames:shops.read",)]); self.assertEqual([x in seen for x in NAMES + ("IBAN", '"b1"')], [False] * 5)
+        a = self.ok("survey:answers.read")["records"]; self.assertEqual([x["answers"][0]["number"] for x in a], [5, 4, 5, 3, 5]); self.assertTrue(a[0]["answers"][1]["written"]); seen = json.dumps([self.ok(s) for s in self.scopes if s.endswith(".read") and s not in ("usernames:shops.read",) and not D.own_only(s)]); self.assertEqual([x in seen for x in NAMES + ("IBAN", '"b1"')], [False] * 5)
 
 
 class Shape(Base):
@@ -186,10 +186,11 @@ class Shape(Base):
         t.p.contact.of(t.biz).add_agent("ama", "Ama"); t.ok("chat:conversations.write", "POST", body=F["samples"]["chat:conversations.write"]); t.ok("ops:records.write", "POST", body={**F["samples"]["ops:records.write"], "app": t.own_app()})
         t.p.billing.set_plan(t.biz, "lynksupport", "max"); t.p.shared.set_role(t.biz, "ama", "owner", "boss"); t.p.own_help.start(t.biz, "ama", "Ama", ["en"], "Help", "Shop", 0, 1_800_000_000); t.ok("support:tickets.write", "POST", body=F["samples"]["support:tickets.write"]); t.ok("support:articles.write", "POST", body=F["samples"]["support:articles.write"])
         t.p.map_cloud.know("st1", "street", now=1_800_000_000); t.p.map_cloud.say_name("st1", "en", "Old Road", "official", "council", now=1_800_000_000)
-        t.everything()
+        t.everything(); from tests.test_move_doors import fill; fill(t)
         t.p.c.store.append(t.biz, "till", "PaymentRecorded", {"payment_id": "y1", "sale_id": "s1", "method": "cash", "amount": 10, "status": "cash_received", "currency": "RWF"})
         t.p.shared.set_role(t.biz, "own", "owner", "x"); t.p.layouts.use(t.biz, "event", "e1", LAYOUTS[0], "own", now=1_800_000_000)
         for scope, want in F["gives"].items():
+            if D.own_only(scope): continue                              # only the account's own app: tests/test_move_doors.py checks these fields
             l = t.ok(scope)["records"]; t.assertTrue(l, scope)
             for r in l:
                 t.assertEqual(set(r), set(want), scope)
@@ -197,7 +198,7 @@ class Shape(Base):
         for scope in F["takes"]: s, b = t.ask(scope, "POST", body={"made_up": 1}); t.assertEqual((s, "made_up" in b["error"]["message"]), (422, True), scope)
         for name, want in F["inside"].items():                          # what is inside a list is as published too
             scope, field = name.split(" ")[:2]
-            if name.count(" ") == 1 and scope in F["gives"]:
+            if name.count(" ") == 1 and scope in F["gives"] and not D.own_only(scope):
                 for x in [x for r in t.ok(scope, tail="?with=messages" if field == "messages" else "")["records"] for x in r[field]]: t.assertTrue(set(x) >= set(want) and all(Shape.fits(None, q, x[k]) for k, q in want.items()), (name, x))
         built = {s for s in t.scopes if D.is_write(s)}; t.assertEqual(built, set(F["takes"]))
     def test_small_answers_and_nothing_changed(self):

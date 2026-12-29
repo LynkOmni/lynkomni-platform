@@ -3,6 +3,25 @@
  "agreed": "owner, 23 December 2026 (leaders assigned) and 16 December 2026 (beat the leader, blueprint 112); built by lane M1 in section 11",
  "rule": "What each built permission gives and takes, so the documentation, the API description and the software kits say exactly what the service does. A test compares every real answer with this list: a field that is not here fails, and so does one that is missing. Types: text, whole (a whole number), money (whole, in the smallest unit), yesno, time (seconds, UTC), day (YYYY-MM-DD), list, object. A question mark means it can be empty. Nothing here is ever a name of a person, a contact, a PIN, pay, health or anyone's position; the places and corners of LynkMap are the business's own shop, gate or area, put there by it.",
  "gives": {
+  "trace:shipments.read": {"id": "text", "order": "text?", "pieces": "whole", "scanned": "whole", "step": "text", "made_at": "time", "changed_at": "time", "promised_at": "time?", "early": "time?", "late": "time?", "is_late": "yesno", "delivered_at": "time?", "problems": "whole"},
+  "trace:proof.read": {"id": "text", "delivered": "yesno", "hand_overs": "list"},
+  "motion-land:units.read": {"id": "text", "kind": "text", "added_at": "time", "on_trip": "yesno", "lent_out": "yesno", "service_due": "yesno"},
+  "motion-sea:units.read": {"id": "text", "kind": "text", "added_at": "time", "on_trip": "yesno", "lent_out": "yesno", "service_due": "yesno"},
+  "motion-air:units.read": {"id": "text", "kind": "text", "added_at": "time", "on_trip": "yesno", "lent_out": "yesno", "service_due": "yesno"},
+  "motion-land:trips.read": {"id": "text", "unit": "text", "started_at": "time?", "ended_at": "time?", "distance_m": "whole?", "duration_s": "whole?"},
+  "motion-land:places.read": {"id": "text", "latitude_udeg": "whole?", "longitude_udeg": "whole?", "accuracy_m": "whole?", "at": "time?"},
+  "motion-sea:places.read": {"id": "text", "latitude_udeg": "whole?", "longitude_udeg": "whole?", "accuracy_m": "whole?", "at": "time?"},
+  "motion-air:places.read": {"id": "text", "latitude_udeg": "whole?", "longitude_udeg": "whole?", "accuracy_m": "whole?", "at": "time?"},
+  "motion-sea:voyages.read": {"id": "text", "unit": "text", "state": "text", "deadline": "time", "left_at": "time", "ended_at": "time?", "is_late": "yesno"},
+  "motion-air:flights.read": {"id": "text", "unit": "text", "kind": "text", "state": "text", "deadline": "time", "is_late": "yesno", "filed_at": "time"},
+  "guard:assets.read": {"id": "text", "kind": "text", "lent_out": "yesno", "stolen": "yesno", "stolen_since": "time?"},
+  "sentry:alerts.read": {"id": "text", "alert": "text", "level": "text", "at": "time", "cleared_at": "time?"},
+  "sentry:incidents.read": {"id": "text", "kind": "text", "alert": "text?", "opened_at": "time", "closed_at": "time?", "outcome": "text?"},
+  "school:classes.read": {"id": "text", "name": "text", "learners": "whole", "changed_at": "time"},
+  "school:attendance.read": {"id": "text", "group": "text", "day": "day", "present": "whole", "late": "whole", "absent": "whole", "excused": "whole", "everyone": "text?"},
+  "school:fees.read": {"id": "text", "amount_minor": "money", "currency": "text", "made_at": "time"},
+  "property:repairs.read": {"id": "text", "place": "text", "kind": "text", "haste": "text", "state": "text", "made_at": "time"},
+  "property:leases.read": {"id": "text", "lease": "text", "due_day": "day", "open": "yesno"},
   "bookings:layouts.read": {"id": "text", "service": "text", "name": "text", "set_by": "text?", "version": "whole", "places": "whole", "layout": "object"},
   "pos:sales.read": {"id": "text", "made_at": "time", "currency": "text", "total_minor": "money", "tax_minor": "money", "discount_minor": "money", "returned_minor": "money", "voided": "yesno", "lines": "list"},
   "pos:catalog.read": {"id": "text", "name": "text", "unit": "text", "price_minor": "money", "currency": "text", "barcode": "text?", "sku": "text?", "tracks_stock": "yesno", "archived": "yesno", "waiting": "yesno", "changed_at": "time"},
@@ -58,6 +77,8 @@
   "developer:apps.read": {"id": "text", "name": "text", "on": "yesno", "permissions": "list", "made_at": "time"}
  },
  "takes": {
+  "trace:shipments.write": {"carrier": "text", "pieces": "whole", "order": "text?", "promised_at": "whole?"},
+  "property:repairs.write": {"place": "text", "kind": "text", "haste": "text?"},
   "invoicing:invoices.write": {"customer": "text", "lines": "list", "due_days": "whole?", "taxes": "list?"},
   "invoicing:credit_notes.write": {"invoice": "text", "amount_minor": "money", "reason": "text"},
   "crm:contacts.write": {"kind": "text", "name": "text?", "email": "text?", "phone": "text?", "tags": "list?", "fields": "object?"},
@@ -126,6 +147,9 @@
   "chat:notices.write": {"id": "text", "person": "text", "state": "text"}
  },
  "choices": {
+  "trace:shipments.write carrier": ["own_rider", "partner_carrier", "agency"],
+  "property:repairs.write kind": "property.v1.json upkeep kinds",
+  "property:repairs.write haste": ["urgent", "soon", "normal"],
   "devices:connections.write screen": "emulators.v1.json emulators",
   "devices:connections.write state": ["disconnected"],
   "crm:contacts.write kind": "crm.v1.json kinds",
@@ -164,6 +188,8 @@
   "voting:votes.write method": "vote.v1.json methods"
  },
  "samples": {
+  "trace:shipments.write": {"carrier": "own_rider", "pieces": 2},
+  "property:repairs.write": {"place": "sample-3", "kind": "plumbing", "haste": "normal"},
   "devices:connections.write": {"device": "sample-13", "screen": "pos.terminal"},
   "devices:connections.write change": {"state": "disconnected"},
   "invoicing:invoices.write": {"customer": "sample-4", "lines": [{"quantity_thousandths": 2000, "unit_minor": 1250}]},
@@ -217,6 +243,7 @@
   "voting:votes.write": {"kind": "resolution", "method": "yes_no", "choices": ["Yes", "No"]}
  },
  "inside": {
+  "trace:proof.read hand_overs": {"giver": "text", "taker": "text", "how": "text", "at": "time", "seal": "text"},
   "invoicing:invoices.write taxes": {"kind": "text", "rate_bp": "whole"},
   "pos:sales.read lines": {"product": "text", "quantity_thousandths": "whole", "unit_minor": "money", "total_minor": "money"},
   "invoicing:invoices.write lines": {"quantity_thousandths": "whole", "unit_minor": "money", "discount_minor": "money?"},

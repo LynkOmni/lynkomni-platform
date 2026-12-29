@@ -32,4 +32,44 @@ curl "https://api.lynkomni.com/v1/motion-air/units" \
   -H "Authorization: Bearer $LYNKOMNI_KEY"
 ```
 
-Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md
+## motion-air:units.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| kind | text | No |
+| added_at | time | No |
+| on_trip | yesno | No |
+| lent_out | yesno | No |
+| service_due | yesno | No |
+
+## motion-air:flights.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| unit | text | No |
+| kind | text | No |
+| state | text | No |
+| deadline | time | No |
+| is_late | yesno | No |
+| filed_at | time | No |
+
+## motion-air:places.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| latitude_udeg | whole | Yes |
+| longitude_udeg | whole | Yes |
+| accuracy_m | whole | Yes |
+| at | time | Yes |
+
+## What your server can hear about
+
+| Notice | Record |
+|---|---|
+| FlightPlanFiled | flight_id |
+| FlightOverdue | flight_id |
+
+Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md https://lynkomni.com/developers/docs/notices.md

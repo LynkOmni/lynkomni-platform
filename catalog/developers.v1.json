@@ -832,6 +832,78 @@
    "record": "shipment_id"
   },
   {
+   "type": "ShipmentScanned",
+   "api": "trace",
+   "scope": "shipments.read",
+   "record": "shipment_id"
+  },
+  {
+   "type": "TripStarted",
+   "api": "motion-land",
+   "scope": "trips.read",
+   "record": "trip_id"
+  },
+  {
+   "type": "TripEnded",
+   "api": "motion-land",
+   "scope": "trips.read",
+   "record": "trip_id"
+  },
+  {
+   "type": "VoyageStarted",
+   "api": "motion-sea",
+   "scope": "voyages.read",
+   "record": "voyage_id"
+  },
+  {
+   "type": "VoyageEnded",
+   "api": "motion-sea",
+   "scope": "voyages.read",
+   "record": "voyage_id"
+  },
+  {
+   "type": "FlightPlanFiled",
+   "api": "motion-air",
+   "scope": "flights.read",
+   "record": "flight_id"
+  },
+  {
+   "type": "FlightOverdue",
+   "api": "motion-air",
+   "scope": "flights.read",
+   "record": "flight_id"
+  },
+  {
+   "type": "TheftModeOn",
+   "api": "guard",
+   "scope": "assets.read",
+   "record": "subject_id"
+  },
+  {
+   "type": "ProtectionAlertRaised",
+   "api": "sentry",
+   "scope": "alerts.read",
+   "record": "alert_id"
+  },
+  {
+   "type": "ProtectionAlertCleared",
+   "api": "sentry",
+   "scope": "alerts.read",
+   "record": "alert_id"
+  },
+  {
+   "type": "SentryIncidentOpened",
+   "api": "sentry",
+   "scope": "incidents.read",
+   "record": "incident_id"
+  },
+  {
+   "type": "SentryIncidentClosed",
+   "api": "sentry",
+   "scope": "incidents.read",
+   "record": "incident_id"
+  },
+  {
    "type": "EmulatorConnected",
    "api": "devices",
    "scope": "connections.read",

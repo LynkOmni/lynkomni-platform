@@ -44,7 +44,7 @@ module LynkOmni
     "motion-sea" => { "units" => "lg", "voyages" => "lg", "places" => "lg", "maps" => "lg" }.freeze,
     "motion-air" => { "units" => "lg", "flights" => "lg", "places" => "lg", "maps" => "lg" }.freeze,
     "map" => { "maps" => "lg", "places" => "lgmc", "areas" => "lgmc" }.freeze,
-    "trace" => { "shipments" => "lgmc", "proof" => "lg", "passes" => "lgmc" }.freeze,
+    "trace" => { "shipments" => "lgm", "proof" => "lg", "passes" => "lgmc" }.freeze,
     "guard" => { "assets" => "lg", "rules" => "lg" }.freeze,
     "sentry" => { "alerts" => "lg", "incidents" => "lg" }.freeze,
     "cctv" => { "cameras" => "lg", "clips" => "lg", "alarms" => "lg" }.freeze,
@@ -66,7 +66,7 @@ module LynkOmni
     "projects" => { "projects" => "lgmc", "tasks" => "lgmc", "time" => "lg" }.freeze,
     "school" => { "classes" => "lg", "timetable" => "lg", "attendance" => "lg", "marks" => "lg", "fees" => "lg" }.freeze,
     "academy" => { "courses" => "lgmc", "learners" => "lg", "results" => "lg" }.freeze,
-    "property" => { "properties" => "lg", "units" => "lg", "leases" => "lg", "repairs" => "lgmc" }.freeze,
+    "property" => { "properties" => "lg", "units" => "lg", "leases" => "lg", "repairs" => "lgm" }.freeze,
     "jobs" => { "jobs" => "lgmc", "applications" => "lg", "offers" => "mc" }.freeze,
     "devices" => { "devices" => "lg", "connections" => "lgmc" }.freeze,
   }.freeze

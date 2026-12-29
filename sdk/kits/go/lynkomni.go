@@ -337,7 +337,7 @@ func apis(c *Client) Apis {
 		MotionSea:   MotionSeaAPI{Units: r("motion-sea", "units", "lg"), Voyages: r("motion-sea", "voyages", "lg"), Places: r("motion-sea", "places", "lg"), Maps: r("motion-sea", "maps", "lg")},
 		MotionAir:   MotionAirAPI{Units: r("motion-air", "units", "lg"), Flights: r("motion-air", "flights", "lg"), Places: r("motion-air", "places", "lg"), Maps: r("motion-air", "maps", "lg")},
 		Map:         MapAPI{Maps: r("map", "maps", "lg"), Places: r("map", "places", "lgmc"), Areas: r("map", "areas", "lgmc")},
-		Trace:       TraceAPI{Shipments: r("trace", "shipments", "lgmc"), Proof: r("trace", "proof", "lg"), Passes: r("trace", "passes", "lgmc")},
+		Trace:       TraceAPI{Shipments: r("trace", "shipments", "lgm"), Proof: r("trace", "proof", "lg"), Passes: r("trace", "passes", "lgmc")},
 		Guard:       GuardAPI{Assets: r("guard", "assets", "lg"), Rules: r("guard", "rules", "lg")},
 		Sentry:      SentryAPI{Alerts: r("sentry", "alerts", "lg"), Incidents: r("sentry", "incidents", "lg")},
 		Cctv:        CctvAPI{Cameras: r("cctv", "cameras", "lg"), Clips: r("cctv", "clips", "lg"), Alarms: r("cctv", "alarms", "lg")},
@@ -359,12 +359,19 @@ func apis(c *Client) Apis {
 		Projects:    ProjectsAPI{Projects: r("projects", "projects", "lgmc"), Tasks: r("projects", "tasks", "lgmc"), Time: r("projects", "time", "lg")},
 		School:      SchoolAPI{Classes: r("school", "classes", "lg"), Timetable: r("school", "timetable", "lg"), Attendance: r("school", "attendance", "lg"), Marks: r("school", "marks", "lg"), Fees: r("school", "fees", "lg")},
 		Academy:     AcademyAPI{Courses: r("academy", "courses", "lgmc"), Learners: r("academy", "learners", "lg"), Results: r("academy", "results", "lg")},
-		Property:    PropertyAPI{Properties: r("property", "properties", "lg"), Units: r("property", "units", "lg"), Leases: r("property", "leases", "lg"), Repairs: r("property", "repairs", "lgmc")},
+		Property:    PropertyAPI{Properties: r("property", "properties", "lg"), Units: r("property", "units", "lg"), Leases: r("property", "leases", "lg"), Repairs: r("property", "repairs", "lgm")},
 		Jobs:        JobsAPI{Jobs: r("jobs", "jobs", "lgmc"), Applications: r("jobs", "applications", "lg"), Offers: r("jobs", "offers", "mc")},
 		Devices:     DevicesAPI{Devices: r("devices", "devices", "lg"), Connections: r("devices", "connections", "lgmc")},
 	}
 }
 
+type TraceProofHandOvers struct {
+	Giver string `json:"giver"`
+	Taker string `json:"taker"`
+	How   string `json:"how"`
+	At    int64  `json:"at"`
+	Seal  string `json:"seal"`
+}
 type InvoicingInvoicesTaxesNew struct {
 	Kind   string `json:"kind"`
 	RateBp int64  `json:"rate_bp"`
@@ -445,6 +452,155 @@ type SurveyAnswersAnswers struct {
 	Number   *int64  `json:"number,omitempty"`
 	Choice   *string `json:"choice,omitempty"`
 	Written  bool    `json:"written"`
+}
+type TraceShipments struct {
+	Id          string  `json:"id"`
+	Order       *string `json:"order,omitempty"`
+	Pieces      int64   `json:"pieces"`
+	Scanned     int64   `json:"scanned"`
+	Step        string  `json:"step"`
+	MadeAt      int64   `json:"made_at"`
+	ChangedAt   int64   `json:"changed_at"`
+	PromisedAt  *int64  `json:"promised_at,omitempty"`
+	Early       *int64  `json:"early,omitempty"`
+	Late        *int64  `json:"late,omitempty"`
+	IsLate      bool    `json:"is_late"`
+	DeliveredAt *int64  `json:"delivered_at,omitempty"`
+	Problems    int64   `json:"problems"`
+}
+type TraceProof struct {
+	Id        string                `json:"id"`
+	Delivered bool                  `json:"delivered"`
+	HandOvers []TraceProofHandOvers `json:"hand_overs"`
+}
+type MotionLandUnits struct {
+	Id         string `json:"id"`
+	Kind       string `json:"kind"`
+	AddedAt    int64  `json:"added_at"`
+	OnTrip     bool   `json:"on_trip"`
+	LentOut    bool   `json:"lent_out"`
+	ServiceDue bool   `json:"service_due"`
+}
+type MotionSeaUnits struct {
+	Id         string `json:"id"`
+	Kind       string `json:"kind"`
+	AddedAt    int64  `json:"added_at"`
+	OnTrip     bool   `json:"on_trip"`
+	LentOut    bool   `json:"lent_out"`
+	ServiceDue bool   `json:"service_due"`
+}
+type MotionAirUnits struct {
+	Id         string `json:"id"`
+	Kind       string `json:"kind"`
+	AddedAt    int64  `json:"added_at"`
+	OnTrip     bool   `json:"on_trip"`
+	LentOut    bool   `json:"lent_out"`
+	ServiceDue bool   `json:"service_due"`
+}
+type MotionLandTrips struct {
+	Id        string `json:"id"`
+	Unit      string `json:"unit"`
+	StartedAt *int64 `json:"started_at,omitempty"`
+	EndedAt   *int64 `json:"ended_at,omitempty"`
+	DistanceM *int64 `json:"distance_m,omitempty"`
+	DurationS *int64 `json:"duration_s,omitempty"`
+}
+type MotionLandPlaces struct {
+	Id            string `json:"id"`
+	LatitudeUdeg  *int64 `json:"latitude_udeg,omitempty"`
+	LongitudeUdeg *int64 `json:"longitude_udeg,omitempty"`
+	AccuracyM     *int64 `json:"accuracy_m,omitempty"`
+	At            *int64 `json:"at,omitempty"`
+}
+type MotionSeaPlaces struct {
+	Id            string `json:"id"`
+	LatitudeUdeg  *int64 `json:"latitude_udeg,omitempty"`
+	LongitudeUdeg *int64 `json:"longitude_udeg,omitempty"`
+	AccuracyM     *int64 `json:"accuracy_m,omitempty"`
+	At            *int64 `json:"at,omitempty"`
+}
+type MotionAirPlaces struct {
+	Id            string `json:"id"`
+	LatitudeUdeg  *int64 `json:"latitude_udeg,omitempty"`
+	LongitudeUdeg *int64 `json:"longitude_udeg,omitempty"`
+	AccuracyM     *int64 `json:"accuracy_m,omitempty"`
+	At            *int64 `json:"at,omitempty"`
+}
+type MotionSeaVoyages struct {
+	Id       string `json:"id"`
+	Unit     string `json:"unit"`
+	State    string `json:"state"`
+	Deadline int64  `json:"deadline"`
+	LeftAt   int64  `json:"left_at"`
+	EndedAt  *int64 `json:"ended_at,omitempty"`
+	IsLate   bool   `json:"is_late"`
+}
+type MotionAirFlights struct {
+	Id       string `json:"id"`
+	Unit     string `json:"unit"`
+	Kind     string `json:"kind"`
+	State    string `json:"state"`
+	Deadline int64  `json:"deadline"`
+	IsLate   bool   `json:"is_late"`
+	FiledAt  int64  `json:"filed_at"`
+}
+type GuardAssets struct {
+	Id          string `json:"id"`
+	Kind        string `json:"kind"`
+	LentOut     bool   `json:"lent_out"`
+	Stolen      bool   `json:"stolen"`
+	StolenSince *int64 `json:"stolen_since,omitempty"`
+}
+type SentryAlerts struct {
+	Id        string `json:"id"`
+	Alert     string `json:"alert"`
+	Level     string `json:"level"`
+	At        int64  `json:"at"`
+	ClearedAt *int64 `json:"cleared_at,omitempty"`
+}
+type SentryIncidents struct {
+	Id       string  `json:"id"`
+	Kind     string  `json:"kind"`
+	Alert    *string `json:"alert,omitempty"`
+	OpenedAt int64   `json:"opened_at"`
+	ClosedAt *int64  `json:"closed_at,omitempty"`
+	Outcome  *string `json:"outcome,omitempty"`
+}
+type SchoolClasses struct {
+	Id        string `json:"id"`
+	Name      string `json:"name"`
+	Learners  int64  `json:"learners"`
+	ChangedAt int64  `json:"changed_at"`
+}
+type SchoolAttendance struct {
+	Id       string  `json:"id"`
+	Group    string  `json:"group"`
+	Day      string  `json:"day"`
+	Present  int64   `json:"present"`
+	Late     int64   `json:"late"`
+	Absent   int64   `json:"absent"`
+	Excused  int64   `json:"excused"`
+	Everyone *string `json:"everyone,omitempty"`
+}
+type SchoolFees struct {
+	Id          string `json:"id"`
+	AmountMinor int64  `json:"amount_minor"`
+	Currency    string `json:"currency"`
+	MadeAt      int64  `json:"made_at"`
+}
+type PropertyRepairs struct {
+	Id     string `json:"id"`
+	Place  string `json:"place"`
+	Kind   string `json:"kind"`
+	Haste  string `json:"haste"`
+	State  string `json:"state"`
+	MadeAt int64  `json:"made_at"`
+}
+type PropertyLeases struct {
+	Id     string `json:"id"`
+	Lease  string `json:"lease"`
+	DueDay string `json:"due_day"`
+	Open   bool   `json:"open"`
 }
 type BookingsLayouts struct {
 	Id      string         `json:"id"`
@@ -904,6 +1060,17 @@ type DeveloperApps struct {
 	On          bool   `json:"on"`
 	Permissions []any  `json:"permissions"`
 	MadeAt      int64  `json:"made_at"`
+}
+type TraceShipmentsNew struct {
+	Carrier    string  `json:"carrier"`
+	Pieces     int64   `json:"pieces"`
+	Order      *string `json:"order,omitempty"`
+	PromisedAt *int64  `json:"promised_at,omitempty"`
+}
+type PropertyRepairsNew struct {
+	Place string  `json:"place"`
+	Kind  string  `json:"kind"`
+	Haste *string `json:"haste,omitempty"`
 }
 type InvoicingInvoicesNew struct {
 	Customer string                      `json:"customer"`

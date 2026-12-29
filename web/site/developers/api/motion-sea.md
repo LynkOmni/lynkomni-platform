@@ -32,4 +32,44 @@ curl "https://api.lynkomni.com/v1/motion-sea/units" \
   -H "Authorization: Bearer $LYNKOMNI_KEY"
 ```
 
-Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md
+## motion-sea:units.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| kind | text | No |
+| added_at | time | No |
+| on_trip | yesno | No |
+| lent_out | yesno | No |
+| service_due | yesno | No |
+
+## motion-sea:voyages.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| unit | text | No |
+| state | text | No |
+| deadline | time | No |
+| left_at | time | No |
+| ended_at | time | Yes |
+| is_late | yesno | No |
+
+## motion-sea:places.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| latitude_udeg | whole | Yes |
+| longitude_udeg | whole | Yes |
+| accuracy_m | whole | Yes |
+| at | time | Yes |
+
+## What your server can hear about
+
+| Notice | Record |
+|---|---|
+| VoyageStarted | voyage_id |
+| VoyageEnded | voyage_id |
+
+Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md https://lynkomni.com/developers/docs/notices.md

@@ -45,6 +45,7 @@ class PracticeWeb:
 
 class Developers:
     def __init__(s, p, web=None):
+        s.quiet = []                                                             # services say here what is never a notice (services/move_api.py)
         s.p, s.c, s.db, s.web, s.routes = p, p.c, p.c.store.db, web or PracticeWeb(), {}
         from services.practice_places import PracticePlaces
         s.places = PracticePlaces(s)
@@ -336,6 +337,7 @@ class Developers:
         headers = {"LynkOmni-Version": ver, **({"Sunset": vs["ends_on"]} if vs["ends_on"] else {})}
         if scope not in json.loads(r[3]): raise D.ApiError("scope_missing")
         if env == "live":
+            if not a["own"] and D.own_only(scope): raise D.ApiError("no_consent")             # a place of a unit, or a school's records: only the account's own app, whatever was allowed
             if a["own"]:
                 if business != a["own"]: raise D.ApiError("no_consent")
                 s._own_plan(a, scope)
@@ -484,7 +486,7 @@ class Developers:
         last, may = r[0], {}; ruled = [x for (x,) in s.db.execute("select distinct r.app from dv_rule_yes y join dv_rules r on r.rule=y.rule where y.business=? and r.state='on'", (business,)).fetchall()]
         for e in s.c.store.since(business, r[0]):
             last = e["seq"]; k = D.EVENTS.get(e["type"])
-            if not k: continue
+            if not k or any(q(business, e) for q in s.quiet): continue            # a service may hold an event back: a call for help, a worker's own phone
             for app in ruled:
                 if app not in may: may[app] = s.allowed(business, app) if s._app(app)["state"] == "on" else set()
                 if D.full(k["api"], k["scope"]) in may[app]: s.rules.heard(app, business, e, t, True)

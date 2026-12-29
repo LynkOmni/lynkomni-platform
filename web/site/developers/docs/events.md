@@ -21,6 +21,8 @@ LynkOmni tells your server when a record is new or has changed. A notice carries
 | EmulatorConnected | devices:connections.read | device_id |
 | EmulatorDisconnected | devices:connections.read | device_id |
 | ExpenseClaimApproved | accounting:books.read | claim_id |
+| FlightOverdue | motion-air:flights.read | flight_id |
+| FlightPlanFiled | motion-air:flights.read | flight_id |
 | InvoiceDisputed | invoicing:invoices.read | invoice_id |
 | InvoiceIssued | invoicing:invoices.read | invoice_id |
 | InvoiceWrittenOff | invoicing:invoices.read | invoice_id |
@@ -37,15 +39,20 @@ LynkOmni tells your server when a record is new or has changed. A notice carries
 | ProductArchived | pos:catalog.read | product_id |
 | ProductCreated | pos:catalog.read | product_id |
 | ProductUpdated | pos:catalog.read | product_id |
+| ProtectionAlertCleared | sentry:alerts.read | alert_id |
+| ProtectionAlertRaised | sentry:alerts.read | alert_id |
 | QuoteAccepted | invoicing:invoices.read | quote_id |
 | ReturnRecorded | pos:sales.read | return_id |
 | SaleRecorded | pos:sales.read | sale_id |
 | SaleVoided | pos:sales.read | sale_id |
+| SentryIncidentClosed | sentry:incidents.read | incident_id |
+| SentryIncidentOpened | sentry:incidents.read | incident_id |
 | ShiftClosed | pos:shifts.read | shift_id |
 | ShiftOpened | pos:shifts.read | shift_id |
 | ShipmentCreated | trace:shipments.read | shipment_id |
 | ShipmentExceptionRaised | trace:shipments.read | shipment_id |
 | ShipmentHandedOver | trace:shipments.read | handover_id |
+| ShipmentScanned | trace:shipments.read | shipment_id |
 | SignatureCompleted | documents:documents.read | document_id |
 | SignatureDeclined | documents:documents.read | request_id |
 | StockAdjusted | stock:stock.read | adjustment_id |
@@ -56,12 +63,17 @@ LynkOmni tells your server when a record is new or has changed. A notice carries
 | TallyPublished | voting:results.read | vote_id |
 | TaskCreated | projects:tasks.read | task_id |
 | TaskStateChanged | projects:tasks.read | task_id |
+| TheftModeOn | guard:assets.read | subject_id |
 | TicketCalled | queue:tickets.read | ticket_id |
 | TicketIssued | queue:tickets.read | ticket_id |
 | TicketLeft | queue:tickets.read | ticket_id |
 | TicketServed | queue:tickets.read | ticket_id |
+| TripEnded | motion-land:trips.read | trip_id |
+| TripStarted | motion-land:trips.read | trip_id |
 | VoteClosed | voting:votes.read | vote_id |
 | VoteOpened | voting:votes.read | vote_id |
 | VoteResultCertified | voting:results.read | vote_id |
+| VoyageEnded | motion-sea:voyages.read | voyage_id |
+| VoyageStarted | motion-sea:voyages.read | voyage_id |
 
 Read next: https://lynkomni.com/developers/docs/notices.md

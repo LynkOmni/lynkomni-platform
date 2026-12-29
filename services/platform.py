@@ -366,6 +366,8 @@ class Platform(_Base):
         register_dev_11(s.flow, s); register_docs(s.flow, s)
         from services.api_routes import register as register_apis
         register_apis(s)                                      # LynkAPI: what each permission really answers, from the service that owns the records (section 11)
+        from services.move_api import register as register_move_apis
+        register_move_apis(s)                                 # LynkAPI for LynkTrace, LynkMotion, LynkGuard, LynkSentry, LynkSchool and LynkProperty
     def mesh_for(s, ccbox, **kw):
         """A mesh relay whose state is saved in this platform's database."""
         from services.improvements import MeshRelay

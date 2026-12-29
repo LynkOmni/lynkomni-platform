@@ -31,4 +31,35 @@ curl "https://api.lynkomni.com/v1/school/classes" \
   -H "Authorization: Bearer $LYNKOMNI_KEY"
 ```
 
+## school:classes.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| name | text | No |
+| learners | whole | No |
+| changed_at | time | No |
+
+## school:attendance.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| group | text | No |
+| day | day | No |
+| present | whole | No |
+| late | whole | No |
+| absent | whole | No |
+| excused | whole | No |
+| everyone | text | Yes |
+
+## school:fees.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| amount_minor | money | No |
+| currency | text | No |
+| made_at | time | No |
+
 Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md

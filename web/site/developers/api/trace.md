@@ -19,7 +19,6 @@ This API answers in practice today. Real businesses follow when the APIs open.
 | GET /v1/trace/shipments | trace:shipments.read |
 | GET /v1/trace/shipments/{record} | trace:shipments.read |
 | POST /v1/trace/shipments | trace:shipments.write |
-| PATCH /v1/trace/shipments/{record} | trace:shipments.write |
 | GET /v1/trace/proof | trace:proof.read |
 | GET /v1/trace/proof/{record} | trace:proof.read |
 | GET /v1/trace/passes | trace:passes.read |
@@ -33,12 +32,47 @@ curl "https://api.lynkomni.com/v1/trace/shipments" \
 ```
 
 ```
-curl -X POST "https://api.lynkomni.com/v1/trace/passes" \
+curl -X POST "https://api.lynkomni.com/v1/trace/shipments" \
   -H "Authorization: Bearer $LYNKOMNI_KEY" \
   -H "Content-Type: application/json" \
   -H "Idempotency-Key: $(openssl rand -hex 16)" \
-  -d '{"pieces":3,"weight_g":12500}'
+  -d '{"carrier":"own_rider","pieces":2}'
 ```
+
+## trace:shipments.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| order | text | Yes |
+| pieces | whole | No |
+| scanned | whole | No |
+| step | text | No |
+| made_at | time | No |
+| changed_at | time | No |
+| promised_at | time | Yes |
+| early | time | Yes |
+| late | time | Yes |
+| is_late | yesno | No |
+| delivered_at | time | Yes |
+| problems | whole | No |
+
+## trace:shipments.write
+
+| Field | Type | Optional |
+|---|---|---|
+| carrier | text | No |
+| pieces | whole | No |
+| order | text | Yes |
+| promised_at | whole | Yes |
+
+## trace:proof.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| delivered | yesno | No |
+| hand_overs | list | No |
 
 ## trace:passes.read
 
@@ -72,5 +106,6 @@ curl -X POST "https://api.lynkomni.com/v1/trace/passes" \
 | ShipmentCreated | shipment_id |
 | ShipmentHandedOver | handover_id |
 | ShipmentExceptionRaised | shipment_id |
+| ShipmentScanned | shipment_id |
 
 Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md https://lynkomni.com/developers/docs/notices.md

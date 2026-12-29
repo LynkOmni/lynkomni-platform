@@ -51,7 +51,7 @@ class PropertyCloud:
         if k in s.jobs:
             return []
         haste = "urgent" if kind in UPKEEP["urgent"] else haste              # danger is urgent, whatever the device said
-        s.jobs.put(k, {"m": m, "place": place, "state": None})
+        s.jobs.put(k, {"m": m, "place": place, "state": None, "kind": kind, "haste": haste, "made": now})
         s.move(m, job, "received")
         return s.p.flow.user_action(m, "repair_reported", {"job": job, "place": place, "kind": kind, "haste": haste, "photos": int(photos)}, now=now)
 

@@ -442,6 +442,9 @@
     "trip",
     "unit_service",
     "unit_document"
+   ],
+   "own_only": [
+    "places.read"
    ]
   },
   {
@@ -532,6 +535,9 @@
    },
    "tracks": [
     "voyage"
+   ],
+   "own_only": [
+    "places.read"
    ]
   },
   {
@@ -626,6 +632,9 @@
    },
    "tracks": [
     "flight"
+   ],
+   "own_only": [
+    "places.read"
    ]
   },
   {
@@ -1245,7 +1254,14 @@
     "fees.read",
     "webhooks"
    ],
-   "own_account": true
+   "own_account": true,
+   "own_only": [
+    "classes.read",
+    "timetable.read",
+    "attendance.read",
+    "marks.read",
+    "fees.read"
+   ]
   },
   {
    "id": "academy",

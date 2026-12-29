@@ -53,6 +53,12 @@ def network_ok(allowed, address):
     return any(a in ipaddress.ip_network(n, strict=False) for n in allowed)
 
 
+def own_only(scope):
+    """A permission that only the account's own app may use (catalog/apis.v1.json own_only): no yes opens it for anybody else."""
+    api, what = scope.split(":")
+    return what in APIS[api].get("own_only", ())
+
+
 def fingerprint(method, path, body):
     """The same request gives the same mark whatever order its fields came in."""
     return hashlib.sha256(json.dumps([method, path, body], sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()).hexdigest()

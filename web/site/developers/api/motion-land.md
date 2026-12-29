@@ -35,4 +35,43 @@ curl "https://api.lynkomni.com/v1/motion-land/units" \
   -H "Authorization: Bearer $LYNKOMNI_KEY"
 ```
 
-Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md
+## motion-land:units.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| kind | text | No |
+| added_at | time | No |
+| on_trip | yesno | No |
+| lent_out | yesno | No |
+| service_due | yesno | No |
+
+## motion-land:trips.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| unit | text | No |
+| started_at | time | Yes |
+| ended_at | time | Yes |
+| distance_m | whole | Yes |
+| duration_s | whole | Yes |
+
+## motion-land:places.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| latitude_udeg | whole | Yes |
+| longitude_udeg | whole | Yes |
+| accuracy_m | whole | Yes |
+| at | time | Yes |
+
+## What your server can hear about
+
+| Notice | Record |
+|---|---|
+| TripStarted | trip_id |
+| TripEnded | trip_id |
+
+Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md https://lynkomni.com/developers/docs/notices.md

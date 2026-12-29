@@ -3540,9 +3540,9 @@
     {
      "id": "open_platform",
      "leader": "Open APIs, a marketplace and 430 or more integrations",
-     "lynkomni": "The open API and apps for LynkMotion",
-     "built": false,
-     "build_in": "11"
+     "lynkomni": "The open API for units, trips and places, notices of every trip, and apps through LynkHub",
+     "built": true,
+     "where": "services/move_api.py (tests/test_move_doors.py), through services/developers.py"
     },
     {
      "id": "native_background",
@@ -3667,9 +3667,9 @@
     {
      "id": "data_api",
      "leader": "Data services and API",
-     "lynkomni": "LynkMotion Sea's API",
-     "built": false,
-     "build_in": "11"
+     "lynkomni": "LynkMotion Sea's API for vessels, voyages and places, with notices",
+     "built": true,
+     "where": "services/move_api.py (tests/test_move_doors.py), through services/developers.py"
     }
    ],
    "tasks_target": 20,
@@ -3783,9 +3783,9 @@
     {
      "id": "streaming_api",
      "leader": "A streaming data feed and an API",
-     "lynkomni": "LynkMotion Air's API and webhooks",
-     "built": false,
-     "build_in": "11"
+     "lynkomni": "LynkMotion Air's API for aircraft, flight plans and places, with a notice for a filed plan and a late flight",
+     "built": true,
+     "where": "services/move_api.py (tests/test_move_doors.py), through services/developers.py"
     }
    ],
    "tasks_target": 20,
@@ -3922,9 +3922,9 @@
     {
      "id": "api_first",
      "leader": "An API-first design",
-     "lynkomni": "LynkTrace's API",
-     "built": false,
-     "build_in": "11"
+     "lynkomni": "LynkTrace's API makes and follows shipments, shows proof of delivery and sends a notice for each step",
+     "built": true,
+     "where": "services/move_api.py (tests/test_move_doors.py), through services/developers.py"
     }
    ],
    "tasks_target": 20,
@@ -4168,9 +4168,9 @@
     {
      "id": "connectors",
      "leader": "A library of over 250 connectors",
-     "lynkomni": "LynkSentry's API and webhooks",
-     "built": false,
-     "build_in": "11"
+     "lynkomni": "LynkSentry's API and notices for alerts and incidents; a call for help is in none of them",
+     "built": true,
+     "where": "services/move_api.py (tests/test_move_doors.py), through services/developers.py"
     }
    ],
    "tasks_target": 20,
