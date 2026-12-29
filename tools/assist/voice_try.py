@@ -3,7 +3,7 @@
 (Whisper) writes down what it hears, and both are compared. A listener that hears a word wrong counts against the voice, so the figure is a
 careful one. Only the maker's own ready voice is used; no person's voice is copied. Testing only.
   python3 tools/assist/voice_try.py ZONOS_GGML_FOLDER WHISPER_MODEL SENTENCES LANG[,LANG...]"""
-import array, json, os, subprocess, sys, tempfile, time, wave
+import array, json, os, subprocess, sys, tempfile, time, urllib.error, urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, ROOT)
@@ -29,28 +29,53 @@ def at_16000(path):
     return x
 
 
+CODES = {"en": "en_us", "fr": "fr_fr", "pt": "pt_br", "zh-Hans": "cmn", "fil": "tl", "nb": "no"}                # the maker's own codes where they differ
+VOICES = {"fr": "gaspard", "hi": "ananya", "de": "liesel", "es": "ximena", "it": "ginevra", "pt": "leonor", "ko": "seoyeon", "zh-Hans": "meilin"}   # the maker's ready voices; the others read with the English one
+
+
 def main(folder, listener, many, langs):
-    cli, model, voice = os.path.join(folder, "build", "zonos3-cli"), os.path.join(folder, "gguf", "backbone-ptq.gguf"), os.path.join(folder, "voice-emb.npy")
-    ready = os.path.join(folder, "..", "..", "assets", "default_voices", "AmericanFemale.mp3")
+    at = "http://127.0.0.1:1919"
+    server = subprocess.Popen([os.path.join(folder, "build", "zonos3-server"), os.path.join(folder, "gguf", "backbone-ptq.gguf"), "--tts-default-voices-dir", os.path.join(folder, "..", "..", "assets", "default_voices"), "--port", "1919"])
+
+    def get(path, body=None):
+        with urllib.request.urlopen(urllib.request.Request(at + path, json.dumps(body).encode() if body else None, {"Content-Type": "application/json"}), timeout=900) as r:
+            return r.read()
+    for _ in range(120):
+        try:
+            voices = json.loads(get("/v2/speakers"))
+            break
+        except OSError:
+            time.sleep(2)
+            if server.poll() is not None:
+                sys.exit("the voice program stopped")
+    voices = voices if isinstance(voices, list) else next(v for v in voices.values() if isinstance(v, list))
+    print(json.dumps(voices)[:3000], flush=True)
+
+    def voice(lang):
+        for want in (VOICES.get(lang), "americanfemale"):
+            for v in voices:
+                if want and want in json.dumps(v).replace(" ", "").replace("_", "").lower():
+                    return v.get("id") or v.get("speaker_embedding_id"), want
+        sys.exit("no ready voice found")
     with tempfile.TemporaryDirectory() as box:
-        first = subprocess.run([cli, model, "--tts", "Good morning. How can I help you today?", os.path.join(box, "a.wav"), "--clone", ready, "--save-speaker-embedding", voice, "--seed", "1"], capture_output=True, timeout=900)
-        print(first.stderr.decode("utf-8", "replace")[-1500:], flush=True)
-        if first.returncode:
-            sys.exit("the voice could not be made ready")
         for lang in langs.split(","):
-            pairs, took, long = [], 0.0, 0.0
+            pairs, took, long, (who, name) = [], 0.0, 0.0, voice(lang)
             for s in sentences(lang, many):
                 path, t = os.path.join(box, "b.wav"), time.time()
-                r = subprocess.run([cli, model, "--tts", s, path, "--speaker-embedding", voice, "--seed", "1"], capture_output=True, timeout=900)
-                took += time.time() - t
-                if r.returncode:
-                    print("   not spoken:", s[:80], r.stderr.decode("utf-8", "replace")[-300:], flush=True)
+                try:
+                    said = get("/v2/generate", {"text": s, "language": CODES.get(lang, lang), "speaker_embedding_id": who, "stream": False, "format": "wav", "seed": 1})
+                except urllib.error.HTTPError as e:
+                    print("   not spoken:", s[:80], e.read()[:300], flush=True)
                     pairs.append((s, ""))
                     continue
+                took += time.time() - t
+                with open(path, "wb") as f:
+                    f.write(said)
                 x = at_16000(path)
                 long += len(x) / S.SPEECH["rate"]
                 pairs.append((s, hear(x, lang, {S.reader(lang)[0]: listener}, trial=True).get("text", "")))
                 os.remove(path)
+            print("   voice:", name, flush=True)
             r = S.score([(S.one_script(a, lang), S.one_script(b, lang)) for a, b in pairs])
             print(f"VOICE {lang}: {r['errors_bp'] / 100:.1f}% of the words not heard as written, {r['clips']} sentences, {took:.0f} s of work for {long:.0f} s of speech", flush=True)
             for a, b in sorted(pairs, key=lambda p: -S.wrong(*p)[0])[:2]:
@@ -61,3 +86,4 @@ if __name__ == "__main__":
     if len(sys.argv) != 5:
         sys.exit(__doc__)
     main(sys.argv[1], sys.argv[2], int(sys.argv[3]), sys.argv[4])
+    os._exit(0)                                                              # the voice program ends with the machine
