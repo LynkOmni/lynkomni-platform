@@ -1,6 +1,7 @@
 /** The post room: takes an email in, finds everyone it is for, keeps it, and then does the jobs the mailboxes wrote down. It holds
  * nothing itself. An email is accepted only after it is safely kept; when anything goes wrong before that, the sender is asked to try
  * again, and trying again never makes a second copy. */
+import type { WorkHouse } from "./work.js";
 import { turned } from "./turn.js";
 import { linkTo } from "./place.js";
 import type { Dial } from "./old.js"; import { bringRound } from "./move.js"; import { MailError, type Company, type MailboxInfo, type Registry } from "./company.js";
@@ -33,6 +34,8 @@ export interface World {
   desk?(company: string, mailbox: string): Promise<HelpDesk | null>;
   /** The list of the business outside its mail, of everybody who stopped its offers. Null when there is none beside this mail. */
   stops?(company: string): Promise<StopHouse | null>;
+  /** The services an email can become work in. Null when there is none beside this mail. */
+  work?(company: string): Promise<WorkHouse | null>;
   /** The domains of the business's other services, whose alerts may be sent on by their kind. None: every alert arrives where it was written to. */
   alertsFrom?: string[];
   /** Has this company's plan this function? Left out: it has every one. */ has?(company: string, fn: string): Promise<boolean>;

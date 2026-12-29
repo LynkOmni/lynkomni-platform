@@ -1,6 +1,8 @@
 /** The one door between a mail screen and the engine. Every question a screen may ask is a line in CALLS, with the function of the plan it belongs to and who may ask it.
  * Each app has its own copy of this program, its own storage, logins and keys, and knows from birth which app it is: the sold app answers only what the plan marks for it,
  * and whatever isn't listed doesn't exist for it. Nothing here reaches from one app into the other. */
+import { wallOf, zoneOk } from "./when.js";
+import { checked, readWork, WORKS, type Work, type WorkDraft, type WorkHouse, type WorkMade } from "./work.js";
 import { TURN_KINDS } from "./turn.js";
 import { BRING_MOST, unpacked } from "./bring.js"; import { bringOne, lookOld } from "./move.js"; import type { Dial } from "./old.js"; import { askToStop, mayAsk, pictureFrom, type Fetcher, type Poster } from "./outside.js";
 import { hidePays } from "./money.js";
@@ -42,6 +44,7 @@ export interface ApiWorld {
   dns: Dns; home(domain: string): Promise<Home>;
   signin(shard: string): Far<SignIn>; company(id: string): Far<Company>; mailbox(company: string, id: string): Far<Mailbox>; shares(company: string, id: string): Far<Shares>; keeper(company: string, branch: string): Keeper;
   /** The domains of the business's other services, whose alerts can be sent on by their kind. */ alertsFrom?: string[];
+  /** The services an email can become work in. */ work?(company: string): Promise<WorkHouse | null>;
   wake(company: string, mailbox: string): Promise<void>; tier(company: string): Promise<Tier>;
   /** Puts a warning into one mailbox of the person, once, however often it is asked. */
   warn(company: string, mailbox: string, key: string, t: Told): Promise<void>;
@@ -97,6 +100,7 @@ const seen = ({ raw: _raw, ...m }: MessageRow): Omit<MessageRow, "raw"> => m;
 const message = async (k: Kit, id: string): Promise<MessageRow> => { const m = await k.box.message(id); if (!m) { const by = await k.box.wasTaken(id); need(!by, "mail_taken", by?.name ?? ""); } need(m, "message_unknown", id); return m!; }, rawOf = async (k: Kit, m: MessageRow): Promise<Uint8Array> => { const r = await k.keep.read(m.raw); need(r, "message_unknown", m.id); return r!; };
 const mine = async (k: Kit): Promise<string[]> => [k.info.address, ...await k.co.addressesOf(k.info.id)], ours = async (k: Kit): Promise<string[]> => (await k.co.domains()).map((d) => d.name);
 const limits = (k: Kit): SendLimits => ({ day: k.most("emails_a_day"), month: k.most("emails_a_month") });
+const workMade = async (k: Kit, id: string): Promise<(WorkMade & { who: string })[]> => Promise.all((await k.co.workOf(id)).map(async (w) => ({ ...w, who: (await k.co.person(w.who))?.name ?? "" })));
 const lockSeen = (l: Awaited<ReturnType<Far<Mailbox>["lockOf"]>>): object | null => l && { how: l.how, hint: l.hint, at: l.at, ends: l.ends, over: l.over, called: l.called, used: l.used, last: l.last, people: l.people };
 /** A draft as a screen may see it: that a password is set, never what became of it. */
 const toShow = (l: LetterRow): object => { const { lock, ...x } = l.letter; return { ...l, letter: { ...x, ...(lock ? { lock: lockShown(lock) } : {}) } }; };
@@ -168,6 +172,15 @@ export const CALLS: Record<string, Call> = {
   "mail.unreact": { fn: "reactions_and_mentions", may: "answer", run: async (k, a) => ({ back: await k.box.unreact(a.s("id"), a.s("emoji", 40), k.info.address, k.now) }) },
   /** The reader says whether the sender may know. */
   "mail.seen": { fn: "read_receipt", may: "answer", run: async (k, a) => { const done = await k.box.saySeen(a.s("id"), a.b("yes"), k.info.address, k.now); if (done) await k.w.wake(k.who.company, k.info.id); return { done }; } },
+  "mail.work": { fn: "email_becomes_work", may: "read", run: async (k, a) => {
+    const m = await message(k, a.s("id")), h = await k.w.work?.(k.who.company) ?? null, made = await workMade(k, m.id), on = h ? await h.kinds(k.who.company).catch(() => { throw new MailError("work_away"); }) : { kinds: [] as Work[], currency: "" }; if (!a.has("kind")) return { kinds: on.kinds, made };
+    const kind = a.one("kind", WORKS), zone = a.so("zone", 60) || "UTC"; need(on.kinds.includes(kind), "work_unknown"); need(zoneOk(zone), "zone_unknown", zone); const mail = readMail(await rawOf(k, m)), text = mail.text.trim() ? mail.text : htmlWords(mail.html); return { kinds: on.kinds, made, currency: on.currency, ...readWork(kind, { subject: m.subject, text, from: m.info.replyTo[0] ?? m.from }, wallOf(m.at, zone), on.currency) };
+  } },
+  "mail.work.make": { fn: "email_becomes_work", may: "answer", run: async (k, a) => {
+    const m = await message(k, a.s("id")), d = checked(a.o<Partial<WorkDraft>>("draft", 20_000)), was = (await workMade(k, m.id)).find((x) => x.kind === d.kind); if (was) return { ...was, had: true }; need(m.place !== "spam" && m.place !== "held", "work_from_spam");
+    const h = await k.w.work?.(k.who.company) ?? null; need(h, "work_unknown"); const got = await h!.make({ key: `${k.who.company}/${m.id}/${d.kind}`, company: k.who.company, mailbox: k.info.address, by: { name: (await k.co.person(k.who.person))?.name ?? "", address: k.info.address }, at: k.now, draft: d }).catch(() => { throw new MailError("work_away"); });
+    const kept = await k.co.workKeep(m.id, { kind: d.kind, ...got, at: k.now, who: k.who.person }); return { ...kept, who: (await k.co.person(kept.who))?.name ?? "", had: false };
+  } },
   "mail.lock.end": { fn: "locked_email", may: "answer", run: async (k, a) => { const id = a.s("id"), m = await message(k, id); need(m.mine, "message_unknown", id); await k.box.lockEnd(id, k.now); await k.w.wake(k.who.company, k.info.id); return k.box.lockOf(id, k.now).then(lockSeen); } },
   "mail.recall": { fn: "recall", may: "answer", run: async (k, a) => takeBack(k.w, k.who.company, k.info.id, a.s("id"), k.now) },
   "mail.act": { fn: "archive_trash_and_undo", may: "read", run: async (k, a) => { const what = a.one("action", ACTIONS), fn = FN_OF[what]; if (fn) allowed(fn, k.tier); if (what !== "read" && what !== "unread") need(await k.co.may(k.who.person, k.info.id, "answer"), "not_yours"); return k.box.act(pick(a, k), what, { now: k.now, who: k.who.person, ...(a.has("until") ? { until: a.n("until") } : {}), ...(a.has("label") ? { label: a.n("label") } : {}), mine: await mine(k) }); } },
@@ -486,7 +499,7 @@ const colleagues = async (k: Kit): Promise<{ name: string; address: string }[]> 
 const gb = (n: number | null): number | null => n === null ? null : n * 1024 ** 3, big = (k: Kit): Far<Shares> => k.w.shares(k.who.company, k.info.id), fileLink = (k: Kit, id: string, path: string): string => `${k.where.place ?? ""}/api/file?box=${encodeURIComponent(k.info.id)}&id=${encodeURIComponent(id)}&path=${encodeURIComponent(path)}`;
 async function picture(k: Kit, a: Read): Promise<string | null> { if (!a.has("picture")) return null; const b = Uint8Array.from(atob(a.s("picture", 7_000_000)), (c) => c.charCodeAt(0)); return k.keep.savePicture(readPicture(b, PHOTO_MOST).bytes); }
 /** What goes into the record of actions: everything that changes how the company's mail is run, and what a person does to their own sign-in, or to who and what else gets their mail. */
-const WATCHED = ["me.device.out", "me.out.everywhere", "me.password", "me.codes", "me.way.remove", "me.back", "me.back.stop", "me.totp.finish", "me.key.finish", "rules.add", "rules.change", "rules.drop", "cal.share", "files.door", "files.link", "copy", "many.start", "help.give", "help.take", "move.go", "move.undo"];
+const WATCHED = ["mail.work.make", "me.device.out", "me.out.everywhere", "me.password", "me.codes", "me.way.remove", "me.back", "me.back.stop", "me.totp.finish", "me.key.finish", "rules.add", "rules.change", "rules.drop", "cal.share", "files.door", "files.link", "copy", "many.start", "help.give", "help.take", "move.go", "move.undo"];
 export const noted = (name: string): boolean => name.startsWith("run.") ? RUNS[name]?.look !== true : WATCHED.includes(name);
 /** The name of what an action made, when it says so itself. */
 const madeOf = (v: unknown): Record<string, string> => { const id = v && typeof v === "object" && !Array.isArray(v) ? (v as { id?: unknown }).id : undefined; return typeof id === "string" ? { id: id.slice(0, 100) } : {}; };

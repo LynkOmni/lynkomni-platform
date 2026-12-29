@@ -1,5 +1,5 @@
 import { test } from "node:test"; import assert from "node:assert/strict";
-import { Stops, STOP_STEP, STOP_ROUND, tradeStops, type StopChange, type StopHouse } from "../src/stops.js"; import { StopLine } from "../src/stopline.js"; import { sealed, sealedHead } from "../src/ticket.js"; import { shape } from "../src/store.js"; import { FileSql } from "../hosts/node/store.js";
+import { Stops, STOP_STEP, STOP_ROUND, tradeStops, type StopChange, type StopHouse } from "../src/stops.js"; import { StopLine } from "../src/side.js"; import { sealed, sealedHead } from "../src/ticket.js"; import { shape } from "../src/store.js"; import { FileSql } from "../hosts/node/store.js";
 import { mail, PASS, T0, who } from "./help.js"; import { company, home, says, v } from "./home.js";
 const DAY = 86_400_000, list = (): Stops => { const s = new FileSql(":memory:"); shape(s, "company", [["CREATE TABLE stops (address TEXT PRIMARY KEY, at INTEGER NOT NULL, mailbox TEXT NOT NULL)", "INSERT INTO stops VALUES ('old@far.example', 5, 'ama')"], STOP_STEP]); return new Stops(s); };
 /** The list of the business outside its mail, as another service would keep it. */
