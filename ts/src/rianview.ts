@@ -15,7 +15,7 @@ import { RIAN_MEANS } from "./rianmeans.generated.js"; import { RxmHarm, rxmLook
 import { rpText, rpToCheck } from "./rianphoto.js";
 import type { RpPiece } from "./rianphoto.js";
 import { RIAN_PHOTO } from "./rianphoto.generated.js";
-import type { RzAnswer, RzFormKind, RzOwn, RzTask } from "./rianzap.js";
+import type { RzAnswer, RzFormKind, RzNear, RzOwn, RzTask } from "./rianzap.js";
 import { ReadAloud, easyAct, easyHtml, easyReading, readAloudNote } from "./readaloud.js";
 import type { RaVoice } from "./readaloud.js";
 import { RJ_SECONDS, rjLookAt, rjMayHear } from "./rianspeech.js";
@@ -60,6 +60,8 @@ export interface RnHost {
   ruleKnown?: () => boolean;
   /** The owner's page for this very computer (ts/src/rianownview.ts), on pages that run on a business's own computer. */
   shop?: { title: string; html: (counted: string) => string; act: (a: string) => void; input: (name: string, value: string) => void; leave: () => void; used: () => number };
+  /** The meaning finder on the business's own computer (services/rian_meaning.py), where it has one: which ready questions are near in meaning. */
+  near?: (question: string, lang: string) => Promise<RzNear>;
   /** The quick starts people saved here, their own and those shared with the team. */
   saved?: RzTask[];
 }
@@ -126,6 +128,11 @@ export class RianView {
     const model = pick.model === "flex" || pick.model === "volt" ? h.models[pick.model] : undefined;
     if ((pick.do === "stop" || pick.do === "answer" && !model) && this.mem(q).length) {                                  // no model answers now: what the person asked to remember still does
       b.zap = { ...zap, kind: "sure", from: "remembered", id: "remembered", q: h.t("rn_mem_title"), a: this.mem(q).join("\n"), source: "remembered", options: [] }; const t = this.last(); t.text = b.zap.a!; t.state = "done"; t.model = "zap"; t.place = "device"; t.check = "checked"; h.change(); return;
+    }
+    if ((pick.do !== "answer" || !model) && h.near && !skipZap && zap.kind === "none") {                                   // no model answers now: the choices nearest in meaning, before saying there is nothing
+      const t = this.last(), near = await h.near(q, h.lang).catch(() => []); if (this.last() !== t || t.state === "done" || t.state === "stopped") return;
+      const found = rzAsk(q, rzIndex(rzOwnEntries(h.own)), rzIndex(h.business()), this.pack, { ai: true, online: n.online, tasks: true }, near);
+      if (found.kind === "close") { b.zap = found; b.next = found.next; t.state = "done"; t.model = "zap"; t.place = "business_computer"; t.check = "checked"; h.change(); return; }
     }
     if (pick.do !== "answer" || !model) { const t = this.last(); t.state = "done"; t.check = "checked"; b.back = pick.do === "ask_back"; b.why = pick.do === "stop" ? pick.why : pick.do === "answer" ? "busy" : null; h.change(); return; }
     this.halt = false; const records = this.recordsOf(q), chat = this.chat, turn = this.last(), mine = (): boolean => !this.halt && chat.turns[chat.turns.length - 1] === turn; h.change();

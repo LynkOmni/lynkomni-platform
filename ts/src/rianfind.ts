@@ -43,7 +43,7 @@ function rzMarks(text: string): Map<string, number> {
   }
   return out;
 }
-const rzNames = (text: string): Set<string> => new Set(rzWords(text).filter((w) => w.startsWith("lynk") && Array.from(w).length > 4 && w !== "lynkomni"));
+export const rzNames = (text: string): Set<string> => new Set(rzWords(text).filter((w) => w.startsWith("lynk") && Array.from(w).length > 4 && w !== "lynkomni"));
 /** read: the words of the answers help to find the choices too (the signed help pack). */
 export function rzIndex(entries: readonly RzEntry[], read = false): RzIndex {
   const rows: RzIndex["rows"] = [], seen = new Map<string, number>();

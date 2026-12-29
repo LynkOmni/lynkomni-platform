@@ -18,6 +18,7 @@
   "common_rows": 4,
   "same_word_min": 4,
   "same_word_ending": 2,
+  "meaning": 5000,
   "question_chars": 400
  },
  "order": ["own", "business", "pack"],

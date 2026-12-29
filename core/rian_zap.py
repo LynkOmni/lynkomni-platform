@@ -155,7 +155,27 @@ def match(ix, question, plain=None):
     return {"kind": "close", "ids": ids, "score": best[order[0]]}
 
 
-def ask(question, own, business, pack, now):
+def meant(ix, question, near):
+    """The ready questions nearest in meaning, for a question Zap itself found nothing for. near: [(id, which way of asking, how near in hundredths
+    of a percent)] from the small free model on the shop's own computer (services/rian_meaning.py). Only ever a choice to pick from, never an answer."""
+    names, best = _names(question), {}
+    entries = {e["id"]: (n, e) for n, e in enumerate(ix["entries"])}
+    for who, way, score in near:
+        if who not in entries or type(score) is not int or type(way) is not int or not 0 <= way < len(entries[who][1]["qs"]):
+            continue
+        n, e = entries[who]
+        if score >= Z["meaning"] and _names(e["qs"][way]) == names:          # another product's name is never the same question
+            best[n] = max(best.get(n, 0), score)
+    ids, answers = [], []
+    for n in sorted(best, key=lambda n: (-best[n], n)):
+        e = ix["entries"][n]
+        if e["a"] not in answers and len(ids) < Z["options_max"]:
+            ids.append(e["id"])
+            answers.append(e["a"])
+    return ids
+
+
+def ask(question, own, business, pack, now, near=()):
     """The whole of Zap for one question. own, business and pack are index()ed lists; now: {"ai", "online", "tasks"} say what works at this
     moment. {"kind", "from", "q", "a", "source", "options", "next"}: q is the ready question it answered, always shown above the answer; next is
     never empty."""
@@ -167,7 +187,9 @@ def ask(question, own, business, pack, now):
             return {"kind": "sure" if e["a"] is not None else "sign_in", "from": where, "id": e["id"], "q": e["qs"][0], "a": e["a"], "source": e["source"], "options": [], "next": steps(False, now)}
         if m["kind"] == "close" and m["score"] >= Z["close_with_ai" if now.get("ai") else "close"] and (found is None or m["score"] > found[2]["score"]):
             found = (where, ix, m)
-    options = [] if found is None else [{"id": e["id"], "q": e["qs"][0], "from": found[0]} for i in found[2]["ids"] for e in found[1]["entries"] if e["id"] == i]
+    if found is None:                                                        # the meaning finder only fills the place Zap leaves empty
+        found = ("pack", pack, {"ids": meant(pack, question, near)})
+    options = [{"id": e["id"], "q": e["qs"][0], "from": found[0]} for i in found[2]["ids"] for e in found[1]["entries"] if e["id"] == i]
     return {"kind": "close" if options else "none", "from": None, "id": None, "q": None, "a": None, "source": None, "options": options, "next": steps(bool(options), now)}
 
 

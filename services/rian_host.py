@@ -71,6 +71,7 @@ class Host:
         self.speech, self.shelves, self.minute, self.ears = speech, tuple(shelves), minute, ears
         self.beside, self.key, self.on, self.code, self.lock, self.room = 0, DeviceKey(), False, None, threading.RLock(), threading.BoundedSemaphore(AT_ONCE)
         self.eye = None                                                       # the second reader of photos (services/rian_eye.py), where the shop has one
+        self.meaning = None                                                   # the meaning finder of the ready answers (services/rian_meaning.py), where the shop has one
         self.crux_here = True                                                 # services/rian_shop.py: whether this computer itself can do hard questions
         if line is not None:
             line.lock = self.lock
@@ -234,6 +235,8 @@ class Host:
             return reply(last=True, ok=part is not None, **({"part_64": base64.b64encode(part).decode()} if part is not None else {"why": "not_here"}))
         if do == "voice":
             return self._voice(a, reply)
+        if do == "find":
+            return self._find(a, reply)
         if do != "chat" or a.get("model") not in self.models:
             return reply(last=True, ok=False, why="unknown")
         if not self.room.acquire(blocking=False):
@@ -251,6 +254,20 @@ class Host:
                 reply(last=False, piece=piece)
             reply(last=True, ok=True)
         except (OSError, ValueError):
+            reply(last=True, ok=False, why="machine")
+        finally:
+            self.room.release()
+
+    def _find(self, a, reply):
+        """Which ready questions are near in meaning. Without the finder the device simply goes on with Zap's own answer."""
+        if self.meaning is None:
+            return reply(last=True, ok=False, why="no_reader")
+        if not self.room.acquire(blocking=False):
+            return reply(last=True, ok=False, why="busy")
+        try:
+            near = self.meaning.near(a.get("question"), a.get("lang"))
+            reply(last=True, ok=True, near=near)
+        except Exception:                                                     # a finder that stops never stops the computer
             reply(last=True, ok=False, why="machine")
         finally:
             self.room.release()
@@ -345,6 +362,14 @@ class Device:
         if len(samples) > VOICE_S * rian_speech.SPEECH["rate"]:
             return {"ok": False, "why": "too_long"}
         return self.call(person, "voice", sound=base64.b64encode(zlib.compress(struct.pack(f"<{len(samples)}h", *samples), 9)).decode(), lang=lang)
+
+    def find(self, person, question, lang):
+        """The near ready questions for rian_zap.ask(near=...); empty when the computer has no finder or does not answer."""
+        try:
+            r = self.call(person, "find", question=question, lang=lang)
+        except (OSError, ValueError):                                         # Zap goes on without it
+            return []
+        return r["near"] if r["ok"] else []
 
     def chat(self, person, model, question, lang=None):
         """A model for services/rian_chat_runner.answer; what it was allowed to read is in .read."""
