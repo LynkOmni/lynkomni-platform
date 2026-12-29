@@ -726,13 +726,28 @@
   "riders_from": 5,
   "rule": "Ways by public transport come only from the timetable file of the transport company, with its name, and only until its last day; a city without one says so. A way without steps uses only stops the company calls step-free. How full a line is shows only from five different riders in the last half hour. Real tickets are bought in LynkBooking."
  },
+ "trip_days": {
+  "most": 7,
+  "from_min": 540,
+  "to_min": 1140,
+  "stay_min": [30, 60, 90, 120],
+  "rule": "A plan of days uses the opening hours that are known, says why a place is left out, keeps nothing and starts nothing by itself."
+ },
  "card": {
   "has": [
    "step_free",
    "parking",
    "card",
    "cash",
-   "toilet"
+   "toilet",
+   "delivery",
+   "takeaway",
+   "vegetarian",
+   "halal",
+   "wifi",
+   "baby_changing",
+   "outside_seats",
+   "pets"
   ],
   "report_review": [
    "contact_details",

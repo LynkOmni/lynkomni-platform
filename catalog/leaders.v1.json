@@ -3488,6 +3488,20 @@
      "lynkomni": "By the place's own clock and its closed days, also when it shuts within half an hour of arriving; parking within 800 metres only where a business says it has it, never a promise of free room",
      "built": true,
      "where": "ts/src/mapshops.ts mbThere, mbPark"
+    },
+    {
+     "id": "trip_days",
+     "leader": "A plan of places over several days, sent or printed",
+     "lynkomni": "From the person's own list, on the device and without internet, with the opening hours that are known; every place left out says why; nothing of it is kept",
+     "built": true,
+     "where": "ts/src/mapdays.ts"
+    },
+    {
+     "id": "why_this_way",
+     "leader": "What a slower way gives, a sign of one's own on the way, speaking more often, and more things a place has",
+     "lynkomni": "Beside each slower way: how much longer, and the kilometres or fuel it saves; five signs; how far it goes on is said between two turns; thirteen things a place can have, each a filter",
+     "built": true,
+     "where": "ts/src/mapview.ts trade, sign, moreSaid; ts/src/mapcard.ts"
     }
    ],
    "tasks_target": 20,

@@ -18,7 +18,7 @@ export type McdHas = (typeof MCD.has)[number];
 export type McdOpen = "chat" | "order" | "book" | "taxi" | "flights";
 /** The service that owns what a button opens; its name is never translated. */
 const MCD_OWNER: Readonly<Record<McdOpen, string>> = { chat: "LynkChat", order: "LynkMarket", book: "LynkBooking", taxi: "LynkBooking", flights: "LynkBooking" };
-export const MCD_HAS: Readonly<Record<McdHas, string>> = { step_free: "mp_ca_step", parking: "mp_ca_parking", card: "mp_ca_card", cash: "mp_ca_cash", toilet: "mp_ca_toilet" };
+export const MCD_HAS: Readonly<Record<McdHas, string>> = { step_free: "mp_ca_step", parking: "mp_ca_parking", card: "mp_ca_card", cash: "mp_ca_cash", toilet: "mp_ca_toilet", delivery: "mp_ca_delivery", takeaway: "mp_ca_away", vegetarian: "mp_ca_veg", halal: "mp_ca_halal", wifi: "mp_ca_wifi", baby_changing: "mp_ca_baby", outside_seats: "mp_ca_outside", pets: "mp_ca_pets" };
 const MCD_STATE: Readonly<Record<string, string>> = { sent: "mp_ca_sent", checking: "mp_ca_wait", accepted: "mp_ca_yes", refused: "mp_ca_no", undone: "mp_ca_no" };
 /** What a person can say about a place, with what the register calls it. */
 const MCD_WRONG = [["hours", "mp_ca_w_hours"], ["place_moved", "mp_ca_w_moved"], ["place_gone", "mp_ca_w_gone"], ["entrance", "mp_ca_w_door"], ["place_missing", "mp_ca_w_place"], ["road_missing", "mp_ca_w_road"]] as const;

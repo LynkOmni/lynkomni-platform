@@ -1315,6 +1315,41 @@ class EveryOptionOnTheScreen(unittest.TestCase):
         self.assertRegex(self.text("#mpReviews"), r"nobody is told who reported it[\s\S]*No review has this word|nobody is told who reported it")
         self.assertNotIn("the queue is long", self.text("#mpReviews"))
 
+    def test_a_list_planned_over_days_and_my_sign_on_the_way(self):
+        ids = []
+        for name, at in (("One", "-1.2850, 36.8200"), ("Two", "-1.2700, 36.8110"), ("Three", "-1.2900, 36.8300")):
+            self.pg.fill("#mp-q", at)
+            self.pg.wait_for_timeout(500)
+            self.act("map:hit:0", 900)
+            self.open_part("#mpDoor")
+            self.pg.fill("#mp-name", name)
+            self.pg.fill("#mp-mark", "Blue gate")
+            self.act("map:save")
+            ids.append(self.pg.evaluate("()=>document.querySelector('#screen [data-act^=\"map:role-home:\"]').dataset.act.split(':')[2]"))
+        self.act("map:tab:explore", 700)
+        self.open_part("#mpLists")
+        self.pg.fill("#mp-list", "Trip")
+        self.act("map:x-list")
+        for i in ids:
+            self.act("map:tab:explore", 500)
+            self.act(f"map:mine:{i}", 600)
+            self.act(f"map:x-in:0:{i}")
+        self.act("map:tab:explore", 700)
+        self.open_part("#mpLists")
+        self.open_part("#mpDays0")
+        self.act("map:x-days:0", 700)
+        got = self.text("#mpDays0")
+        self.assertRegex(got, r"Day 1: [\s\S]*09:00[\s\S]*Day 2: ")
+        self.shot("days")
+        self.act("map:x-dayway:0", 1500)
+        self.assertTrue(self.pg.evaluate("()=>!!document.querySelector('#screen [data-act=\"map:nav\"]')"), self.text()[:400])
+        self.act("map:nav", 900)
+        self.open_part("#mpSign")
+        self.act("map:sign:car", 400)
+        self.assertEqual(self.pg.evaluate("()=>document.querySelector('#screen [data-act=\"map:sign:car\"]').getAttribute('aria-pressed')"), "true")
+        self.assertTrue(self.pg.evaluate("()=>document.querySelector('#screen .mp-puck path').getAttribute('d').startsWith('M18 8')"))
+        self.shot("sign")
+
     def test_a_business_writes_its_own_card(self):
         self.state("shop")
         pid = self.pg.evaluate("()=>document.querySelector('#screen [data-act^=\"map:w-bc-edit:\"]').dataset.act")
