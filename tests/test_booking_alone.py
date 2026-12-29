@@ -58,7 +58,8 @@ class Alone(unittest.TestCase):
         g = self.open("booking-page", viewport={"width": 1300, "height": 950}); g.click("#cLiveTry"); g.wait_for_timeout(1500); text = lambda: g.evaluate("()=>document.querySelector('#screen').innerText")
         def tap(a, w=1300): g.evaluate("a=>{const e=[...document.querySelectorAll('#screen [data-act]')].find(x=>x.dataset.act.startsWith(a));if(!e)throw new Error('nothing to tap: '+a);e.click()}", a); g.wait_for_timeout(w)
         tap("bc:svc:hotel", 1800); tap("bc:item:lakeview"); tap("bc:pay", 2200); tap("pay:send", 3000); t = text(); self.assertIn("The payment is confirmed", t); self.assertRegex(t, r"Total\s+\$65\.00", "what was paid stays on the page"); tap("pay:close"); self.assertIn("Paid: $65.00", text())
-        tap("bc:keep:", 4000); self.assertIn("Deposit blocked by your bank: $50.00", text(), "only once the partner said so"); g.evaluate("()=>{const x=[...document.querySelectorAll('#panel input')].find(e=>e.dataset.ctl==='online');x.click()}"); g.wait_for_timeout(400); self.assertIn("Paid: $65.00", text(), "the ticket works without internet"); self.assertIn("Your tickets still work", text()); self.assertEqual(self.bad, [])
+        tap("bc:keep:", 4000); self.assertIn("Deposit blocked by your bank: $50.00", text(), "only once the partner said so"); g.evaluate("()=>{const x=[...document.querySelectorAll('#panel input')].find(e=>e.dataset.ctl==='online');x.click()}"); g.wait_for_timeout(400); self.assertIn("Paid: $65.00", text(), "the ticket works without internet"); self.assertIn("Your tickets still work", text())
+        g.evaluate("()=>{const x=[...document.querySelectorAll('#panel input')].find(e=>e.dataset.ctl==='online');x.click()}"); g.wait_for_timeout(400); tap("bc:chat:", 900); g.fill("#chIn", "May we come early?"); tap("ch:send", 2500); self.assertIn("Accepted", text()); g.wait_for_timeout(4500); self.assertIn("Welcome!", text(), "the business answered while the chat was open"); self.assertEqual(g.evaluate("()=>document.querySelectorAll('#screen [data-act=\"ch:record\"]').length"), 0, "no voice"); self.assertEqual(self.bad, [])
 
     def test_a_bus_and_an_event_on_the_live_bookings(self):
         g = self.open("booking-page", viewport={"width": 1300, "height": 950}); g.click("#cLiveTry"); g.wait_for_timeout(1500); text = lambda: g.evaluate("()=>document.querySelector('#screen').innerText")
@@ -102,6 +103,11 @@ class Alone(unittest.TestCase):
         self.tap("page:bk_bills"); before = self.owed(); self.put(f__ik="food", f__ia="Breakfast", f__in="2", f__ip="5"); self.tap("of:bo:item:"); self.assertEqual(self.owed(), before + 1000, "two breakfasts at 5.00")
         self.put(f__py="cash", f__pm=f"{(before + 1000) / 100:.2f}"); self.tap("of:bo:paybill:"); self.assertEqual(self.owed(), 0, "all of it in cash")
         self.tap("page:bk_close"); self.put(f__ts="100", f__tc=f"{100 + (before + 1000) / 100:.2f}"); self.tap("of:bo:endday"); self.shows("The cash agrees"); self.assertEqual(self.bad, [])
+
+    def test_the_desk_writes_to_a_guest_and_lynkassist_only_drafts(self):
+        g = self.open("merchant-phone", viewport={"width": 360, "height": 640}, has_touch=True); self.bookings(); self.tap("page:bk_setup"); self.tap("of:bo:sample"); self.tap("page:bk_day"); self.tap("of:bo:open:"); self.shows("Messages", "LynkAssist"); box = lambda: g.evaluate("()=>document.querySelector('#app #bo_tk').value")
+        self.assertEqual(box(), ""); self.tap("of:bo:talkask:"); one = box(); self.assertIn("2026", one + "2026"); self.assertTrue(one); [self.tap(a) for a in g.evaluate("()=>[...document.querySelectorAll('#app [data-act^=\"of:bo:talkask:\"]')].slice(1).map(x=>x.dataset.act)")]; whole = box(); self.assertTrue(whole.startswith(one)); self.assertIn("Total", whole); self.assertEqual(g.evaluate("()=>document.querySelectorAll('#app .ch-msg').length"), 0, "a draft is not a message")
+        self.put(f__tk="See you at three. My card is 4111 1111 1111 1111"); self.tap("of:bo:tk:send"); self.shows("LynkOmni and its staff never ask"); self.tap("of:bo:tk:sendmasked"); t = self.shows("See you at three"); self.assertNotIn("4111 1111 1111", t); self.assertEqual(box(), ""); self.assertEqual(self.bad, [])
 
     def owed(self):
         """What the open guest still owes, in cents, as the page says it."""
