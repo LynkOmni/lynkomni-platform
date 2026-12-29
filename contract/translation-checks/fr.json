@@ -154,6 +154,20 @@
    "retranslated": 0,
    "texts": 5
   },
+  "bookcust": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-29",
+   "fingerprint": "63af32095ccac52711695f08116bde3e7c51fc63f28e57c0ed68810821314906",
+   "retranslated": 893,
+   "texts": 893
+  },
   "bookhouse": {
    "checks": [
     "counts",
