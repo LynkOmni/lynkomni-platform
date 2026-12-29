@@ -99,7 +99,7 @@ class Record:
         if p: p.update(stop=d["stop"], off=d["off"], held=True); s._begin(p)
     def _prepaid(s, e, d, p):
         if not p: return
-        p["need"] = {"pay": d["pay"], "money": d["money"], "way": d["way"], "grade": d["grade"]}
+        p["need"] = {"pay": d["pay"], "money": d["money"], "way": d["way"], "grade": d["grade"], "driver": not e["by"]}          # driver: paid at the pump itself, by nobody of the station
         if d["way"] in OFFLINE: p.update(held=True, stop=S.stop_at(d["money"], p["price"][d["grade"]])); s._begin(p)
     def _confirmed(s, e, d, p):
         q = next((x for x in s.now.values() if x["need"] and x["need"]["pay"] == d["pay"] and not x["held"]), None)
@@ -119,7 +119,7 @@ class Record:
         if p and p["nozzle"]: s._close(e, d["pump"], d["meter"])
     def _close(s, e, pump, meter):
         p = s.now[pump]; z = s.nz[p["nozzle"]]; g, need = z["grade"], p["need"]; qty = S.meter_moved(p["from"], meter, s.set["digits"]); full = p["price"].get(g, 0); s.meters[z["id"]] = meter
-        base = {"id": f"{pump}:{e['key']}", "pump": pump, "nozzle": z["id"], "to": meter, "t": e["t"], "kind": "sale", "pays": [], "back": None}
+        base = {"id": f"{pump}:{e['key']}", "pump": pump, "nozzle": z["id"], "to": meter, "t": e["t"], "kind": "sale", "pays": [], "back": None, "driver": bool(need and need["driver"])}
         if not qty:
             s._free(p)
             if need: s.fills.append({**base, "grade": need["grade"], "qty": 0, "price": s.live.get(need["grade"], 0), "amount": 0, "prepaid": need["money"], "back": {"amount": need["money"], "way": need["way"], "state": "due", "pay": need["pay"]}})
