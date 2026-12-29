@@ -524,8 +524,8 @@ function page(foot = true): string {
 let still = false;
 function goSvc(svc: string): void {
   if (P.step === "waiting") return; P.step = null; P.flight = P.ride = P.car = P.cab = P.more = P.booking = ""; P.buy = null; FLYING = RIDING = GOING = MORE = RENTING = false; if (WD) WD.at = null; WD_FOR = null; WD_GO = ""; SITE_MENU = false; B.place = { at: "home" };
-  still = true;   // one step, one drawing: what the parts ask to draw meanwhile waits for the one below
-  if (svc === "flight") { FLYING = true; if (FV) FV.act("search"); } else if (svc === "mine") act("bc:go:mine"); else if (svc === "search") act("bc:go:home"); else if (svc === "stall") act("bc:go:stall"); else if (svc === "layout" && more()) { more()!.start("layout"); MORE = true; } else { act(`bc:svc:${svc}`); B.again = true; if (!B.ask.date) B.ask.date = bkDay(bkDate(now(), C.pack().tz), 1); } still = false; draw(); const b = document.querySelector("#screen .pbody"); if (b) b.scrollTop = 0;
+  const top = document.querySelector("#screen .pbody"); still = true;   // one step, one drawing: what the parts ask to draw meanwhile waits for the one below
+  try { if (svc === "flight") { FLYING = true; if (FV) FV.act("search"); } else if (svc === "mine") act("bc:go:mine"); else if (svc === "search") act("bc:go:home"); else if (svc === "stall") act("bc:go:stall"); else if (svc === "layout" && more()) { more()!.start("layout"); MORE = true; } else { act(`bc:svc:${svc}`); B.again = true; if (!B.ask.date) B.ask.date = bkDay(bkDate(now(), C.pack().tz), 1); } } finally { still = false; } draw(); const b = document.querySelector("#screen .pbody"); if (b && b === top) b.scrollTop = 0;   // a page drawn anew begins at its top by itself
 }
 type Copy = { B: BcState; P: typeof P; fly: FlightView["S"] | null; ride: RidePart["S"] | null; car: CarPart["S"] | null; cab: CabPart["S"] | null; more: { now: string; S: object } | null; who: WhoPart["at"] };
 let TRAIL: ScreenTrail<Copy> | null = null, BAR: (() => void) | null = null, shown = "", drawn = "";
