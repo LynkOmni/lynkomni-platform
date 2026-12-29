@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-7upjyC9/BuDFwkZjbAyNllkB5aMQ8sFTY/bMxT99+jU='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-kQun9P8ERKzJY2Ynm7PUve1od7AhUn0yDxc5WQoto/4='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkPOS on LynkTab</title>
 <meta name="description" content="Interactive emulator of the LynkPOS counter till: a tablet on a stand with a customer-facing display, printer, scanner, cash drawer and card tap area. Real sale rules, sandbox partners.">
@@ -615,7 +615,7 @@ button.tp-ln { display: block; margin-block-end: 6px; inline-size: 100%; grid-co
 .tb-wide { container-type: inline-size; }
 @container (max-width: 420px) { .tb-plan .pp-part:has(.pp-obj) { display: none; } }
 /* Pictures of the goods (ts/src/tillpics.ts): on a tile above the name, small beside a line, larger on the item's own step. */
-.tp-pic { inline-size: 100%; block-size: 56px; object-fit: cover; border-radius: var(--radius-small); display: block; }
+.tp-pic { inline-size: 100%; block-size: 56px; overflow: hidden; border-radius: var(--radius-small); display: block; } .tp-pic > .ph-pic { inline-size: 100%; block-size: 100%; aspect-ratio: auto !important; }
 .tp-withpic { display: flex; align-items: center; gap: 12px; min-inline-size: 0; } .tp-withpic > .tp-pic, .cbasket .tp-pic { inline-size: 44px; block-size: 44px; flex: none; }
 .cbasket li:has(.tp-pic) { align-items: center; } .cbasket li > .cwithpic { display: flex; align-items: center; gap: 8px; min-inline-size: 0; }
 .tb-pic { max-inline-size: 260px; margin-block: 8px; } .tb-pic .tp-pic { block-size: 160px; }
@@ -17288,6 +17288,7 @@ function pfCrop(kind, last, zoom, x, y, done) {
 // ---- ts/src/tillpics.js
 
 
+
 const twEsc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 class TillPics {
     t;
@@ -17306,10 +17307,10 @@ class TillPics {
         this.may = may;
     }
     open(sku) { this.sku = sku; this.last = null; }
-    tile(sku, customer = false) { const p = this.kept[sku]; return p && (p.checked || !customer) ? `<img class="tp-pic" src="${twEsc(p.src)}" alt="" width="48" height="48">` : ""; }
+    tile(sku, customer = false) { const p = this.kept[sku]; return p && (p.checked || !customer) ? `<span class="tp-pic" aria-hidden="true">${pictureHtml(p.src, "", "1 / 1")}</span>` : ""; }
     html(sku, name) {
         const p = this.kept[sku], L = this.sku === sku ? this.last : null;
-        return `<section class="tp-picbox" aria-label="${twEsc(name)}">${p ? `<img class="tp-pic tp-big" src="${twEsc(p.src)}" alt="${twEsc(name)}">${p.checked ? "" : `<p class="tp-note" role="status">${twEsc(this.t("bd_me_wait"))}</p>`}` : ""}${L?.problems.length ? `${markedPictureHtml(this.t, L.src, L.problems)}${pictureProblemsHtml(this.t, L.problems, "tp:pic", "tpPic")}` : ""}
+        return `<section class="tp-picbox" aria-label="${twEsc(name)}">${p ? `<span class="tp-pic tp-big">${pictureHtml(p.src, name, "1 / 1")}</span>${p.checked ? "" : `<p class="tp-note" role="status">${twEsc(this.t("bd_me_wait"))}</p>`}` : ""}${L?.problems.length ? `${markedPictureHtml(this.t, L.src, L.problems)}${pictureProblemsHtml(this.t, L.problems, "tp:pic", "tpPic")}` : ""}
       <div class="tp-row"><input class="tp-file" id="tpPic" type="file" accept="image/png,image/jpeg,image/webp" data-tpfile="${twEsc(sku)}"><label class="tp-chip" for="tpPic">${twEsc(this.t(p ? "bd_change" : "bd_add"))}</label>${p ? this.btn(`pic:drop:${sku}`, this.t("bd_remove")) : ""}</div>${p ? "" : pictureRulesHtml(this.t, "product_photo")}</section>`;
     }
     prints() { return Object.entries(this.print).filter(([k]) => k !== this.sku).map(([, v]) => v); }

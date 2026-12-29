@@ -80,7 +80,7 @@ button.tp-ln { display: block; margin-block-end: 6px; inline-size: 100%; grid-co
 .tb-wide { container-type: inline-size; }
 @container (max-width: 420px) { .tb-plan .pp-part:has(.pp-obj) { display: none; } }
 /* Pictures of the goods (ts/src/tillpics.ts): on a tile above the name, small beside a line, larger on the item's own step. */
-.tp-pic { inline-size: 100%; block-size: 56px; object-fit: cover; border-radius: var(--radius-small); display: block; }
+.tp-pic { inline-size: 100%; block-size: 56px; overflow: hidden; border-radius: var(--radius-small); display: block; } .tp-pic > .ph-pic { inline-size: 100%; block-size: 100%; aspect-ratio: auto !important; }
 .tp-withpic { display: flex; align-items: center; gap: 12px; min-inline-size: 0; } .tp-withpic > .tp-pic, .cbasket .tp-pic { inline-size: 44px; block-size: 44px; flex: none; }
 .cbasket li:has(.tp-pic) { align-items: center; } .cbasket li > .cwithpic { display: flex; align-items: center; gap: 8px; min-inline-size: 0; }
 .tb-pic { max-inline-size: 260px; margin-block: 8px; } .tb-pic .tp-pic { block-size: 160px; }

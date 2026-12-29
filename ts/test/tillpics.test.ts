@@ -11,7 +11,7 @@ const make = (boss = true): { P: TillPics; out: string[]; came: (sku: string, r:
 const later = (): Promise<void> => new Promise((r) => { setTimeout(r, 20); });
 
 test("a picture shows to staff at once and to customers only after the cloud checked it", () => {
-  const { P, came } = make(); assert.equal(P.tile("a"), ""); came("a", {}); assert.ok(P.tile("a").includes("<img")); assert.equal(P.tile("a", true), ""); P.answer("a", true); assert.ok(P.tile("a", true).includes("<img")); assert.ok(P.html("a", "Bread").includes("bd_change"));
+  const { P, came } = make(); assert.equal(P.tile("a"), ""); came("a", {}); assert.ok(P.tile("a").includes("tp-pic")); assert.equal(P.tile("a", true), ""); P.answer("a", true); assert.ok(P.tile("a", true).includes("tp-pic")); assert.ok(P.html("a", "Bread").includes("bd_change"));
 });
 test("a refused picture is not kept and says every reason with its fix; a second look keeps it hidden", () => {
   const { P, came } = make(); came("a", { problems: [{ reason: "too_small", have: [1, 1], need: [600, 600] }] }); assert.equal(P.tile("a"), ""); assert.ok(P.html("a", "Bread").includes("bd_why_too_small"));
