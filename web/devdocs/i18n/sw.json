@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "a330b514477fc5216e0482b1247897b6fd07128ea4123b77b056427955dead1c",
+ "source_sha256": "897e2129bf39d3eb163087d502ce1ae86591dbaf9f896cd493d550232c4d4080",
  "texts": {
   "dc_all": "Kurasa zote katika faili moja, kwa zana za AI",
   "dc_answer": "Jibu",
@@ -106,6 +106,9 @@
   "dc_kit_2": "Kifurushi hujaribu tena muunganisho ukikatika, na hakifanyi badiliko lilelile mara mbili.",
   "dc_kit_3": "Bila intaneti, weka badiliko kwenye kisanduku cha kutoka. Hutumwa baadaye, kwa mpangilio na mara moja tu.",
   "dc_kit_4": "Tumia kifurushi kwenye seva au mashine ya mauzo, kamwe si kwenye ukurasa au programu iliyo mikononi mwa wateja. Ufunguo ni siri.",
+  "dc_kit_5": "Anza na mradi mdogo ambao tayari unafanya kazi. Folda yake ina kifurushi, programu na ufunguo wako wa mazoezi.",
+  "dc_kit_6": "Fungua folda hiyo katika kihariri chako cha msimbo. Duka la mazoezi na programu yako huanza pamoja kutoka hapo.",
+  "dc_kit_7": "Unaweza kuweka seva mbadala, kikomo kingine cha muda kwa ombi moja, na kitendakazi kinachoarifiwa kila jaribio.",
   "dc_lim_1": "Hali ikiwa 429, subiri sekunde ambazo Retry-After inasema.",
   "dc_lis_1": "Orodha huonyesha rekodi {page} kwa wakati mmoja. Kupata zinazofuata, tuma namba ya rekodi ya mwisho kama after.",
   "dc_md": "Ukurasa huu kama maandishi ya kawaida",

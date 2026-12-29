@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "a330b514477fc5216e0482b1247897b6fd07128ea4123b77b056427955dead1c",
+ "source_sha256": "897e2129bf39d3eb163087d502ce1ae86591dbaf9f896cd493d550232c4d4080",
  "texts": {
   "dc_all": "Todas as páginas num ficheiro, para ferramentas de IA",
   "dc_answer": "Resposta",
@@ -106,6 +106,9 @@
   "dc_kit_2": "O kit tenta de novo quando a ligação falha e nunca faz a mesma alteração duas vezes.",
   "dc_kit_3": "Sem internet, ponha uma alteração na caixa de saída. É enviada mais tarde, por ordem e uma só vez.",
   "dc_kit_4": "Use um kit num servidor ou numa caixa, nunca numa página ou aplicação que os clientes tenham na mão. A chave é um segredo.",
+  "dc_kit_5": "Comece com um pequeno projeto que já funciona. A pasta tem o kit, o programa e a sua chave de treino.",
+  "dc_kit_6": "Abra essa pasta no seu editor de código. A loja de treino e o seu programa arrancam juntos a partir daí.",
+  "dc_kit_7": "Pode definir um proxy, outro limite de tempo para uma só chamada e uma função que é informada de cada tentativa.",
   "dc_lim_1": "Quando o estado é 429, espere tantos segundos como diz Retry-After.",
   "dc_lis_1": "Uma lista mostra {page} registos de cada vez. Para ver os seguintes, envie o número do último registo como after.",
   "dc_md": "Esta página em texto simples",

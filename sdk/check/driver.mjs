@@ -7,6 +7,7 @@ const DO = {
   box: (c) => { const b = kit.outbox(c.file); return { waiting: b.waiting, refused: b.refused }; }, trusted: (c) => trusted(c.secret, c.header, c.body, c.now), notice: (c) => notice(c.secret, c.header, c.body, c.now), show: () => `${JSON.stringify(kit)} ${String(kit)} ${(E.X, JSON.stringify(Object.entries(kit).map(([k]) => k)))}`,
   sign: (c) => sign(c.secret, c.body, c.now), raw: (c) => kit.request(c.method, c.path, { query: c.query, fields: c.fields }),
   watched: async (c) => { const l = []; await kit.with({ business: c.business, tries: c.tries, watch: (t) => { l.push([t.method, t.path, t.status, t.try, t.requestId !== "", t.ms >= 0]); throw new Error("a watcher that breaks"); } })[c.api].sales.list().catch(() => null); return l; },
+  own: async (c) => { let n = 0; const k = kit.with({ app: c.app, fetch: (u, o) => { n++; return fetch(u, o); } }), p = await k.pos.sales.list(); return [n, p.records.length]; },
   proxied: async (c) => (await kit.with({ proxy: c.proxy })[c.api].sales.list()).records.length, many: async (c) => (await Promise.all(Array.from({ length: c.n }, () => rec(c).list(c.query)))).length,
 };
 for await (const line of createInterface({ input: process.stdin })) {

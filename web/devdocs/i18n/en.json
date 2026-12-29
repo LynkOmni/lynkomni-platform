@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "a330b514477fc5216e0482b1247897b6fd07128ea4123b77b056427955dead1c",
+ "source_sha256": "897e2129bf39d3eb163087d502ce1ae86591dbaf9f896cd493d550232c4d4080",
  "texts": {
   "dc_all": "All pages in one file, for AI tools",
   "dc_answer": "Answer",
@@ -106,6 +106,9 @@
   "dc_kit_2": "The kit tries again when the connection breaks, and never makes the same change twice.",
   "dc_kit_3": "Without internet, put a change in the outbox. It is sent later, in order and only once.",
   "dc_kit_4": "Use a kit on a server or a till, never in a page or app your customers have in their hands. The key is a secret.",
+  "dc_kit_5": "Start from a small project that already works. Its folder holds the kit, the program and your practice key.",
+  "dc_kit_6": "Open that folder in your code editor. The practice shop and your program start together from there.",
+  "dc_kit_7": "You can set a proxy, another time limit for one call, and a function that is told of every try.",
   "dc_lim_1": "When the status is 429, wait as many seconds as Retry-After says.",
   "dc_lis_1": "A list shows {page} records at a time. To get the next ones, send the last record's number as after.",
   "dc_md": "This page as plain text",

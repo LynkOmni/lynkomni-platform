@@ -139,8 +139,10 @@ public final class LynkOmni {
   }
   /** What the kit needs, all optional: the key comes from LYNKOMNI_KEY when it is not given. */
   public static final class Options {
-    String key = System.getenv("LYNKOMNI_KEY"), base = "https://api.lynkomni.com", business = "", version = API_VERSION; int tries = TRIES; long timeoutMs = TIMEOUT_S * 1000L, firstWaitMs = FIRST_WAIT_MS; java.net.URI proxy; Consumer<Tried> watch;
-    private Options copy() { var c = new Options(); c.key = key; c.base = base; c.business = business; c.version = version; c.tries = tries; c.timeoutMs = timeoutMs; c.firstWaitMs = firstWaitMs; c.proxy = proxy; c.watch = watch; return c; }
+    String key = System.getenv("LYNKOMNI_KEY"), base = "https://api.lynkomni.com", business = "", version = API_VERSION; int tries = TRIES; long timeoutMs = TIMEOUT_S * 1000L, firstWaitMs = FIRST_WAIT_MS; java.net.URI proxy; Consumer<Tried> watch; String app = ""; HttpClient http;
+    private Options copy() { var c = new Options(); c.key = key; c.base = base; c.business = business; c.version = version; c.tries = tries; c.timeoutMs = timeoutMs; c.firstWaitMs = firstWaitMs; c.proxy = proxy; c.watch = watch; c.app = app; c.http = http; return c; }
+    /** The name and version of your app, such as MyShop/1.2: LynkOmni sees it beside your requests. */ public Options app(String v) { app = v; return this; }
+    /** Your own http client, for your own certificates or tests. It must not follow redirects: a key is never carried to another address. */ public Options http(HttpClient v) { if (v != null && v.followRedirects() != HttpClient.Redirect.NEVER) throw new IllegalArgumentException("Redirect.NEVER"); http = v; return this; }
     /** The address of a proxy, such as http://proxy.example.com:3128. Java itself sends a proxy's name and word for https only when it is started with -Djdk.http.auth.tunneling.disabledSchemes= */ public Options proxy(String v) { proxy = v == null || v.isEmpty() ? null : java.net.URI.create(v); return this; }
     /** Told of every try; it never sees the key, and it never breaks a request. */ public Options watch(Consumer<Tried> v) { watch = v; return this; }
     public Options key(String v) { key = v; return this; } public Options base(String v) { base = v.replaceAll("/+$", ""); return this; } public Options business(String v) { business = v; return this; } public Options version(String v) { version = v; return this; }
@@ -155,7 +157,7 @@ public final class LynkOmni {
   public LynkOmni() { this(new Options()); }
   public LynkOmni(Options o) {
     if (o.key == null || o.key.isEmpty()) throw Problem.own("no_key"); this.o = o;
-    var h = HttpClient.newBuilder().version(HttpClient.Version.HTTP_1_1).connectTimeout(Duration.ofMillis(o.timeoutMs)).followRedirects(HttpClient.Redirect.NEVER); if (o.proxy != null) h.proxy(java.net.ProxySelector.of(new java.net.InetSocketAddress(o.proxy.getHost(), o.proxy.getPort() < 0 ? 80 : o.proxy.getPort()))); http = h.build();
+    var h = HttpClient.newBuilder().version(HttpClient.Version.HTTP_1_1).connectTimeout(Duration.ofMillis(o.timeoutMs)).followRedirects(HttpClient.Redirect.NEVER); if (o.proxy != null) h.proxy(java.net.ProxySelector.of(new java.net.InetSocketAddress(o.proxy.getHost(), o.proxy.getPort() < 0 ? 80 : o.proxy.getPort()))); http = o.http != null ? o.http : h.build();
   }
   /** The same kit with something else for one call or one business: kit.with((x) -> x.timeoutMs(5000)).pos.sales.list(). The first one stays as it was. */
   public LynkOmni with(java.util.function.UnaryOperator<Options> other) { return new LynkOmni(other.apply(o.copy())); }
@@ -193,7 +195,7 @@ public final class LynkOmni {
   @SuppressWarnings("unchecked") public Map<String, Object> request(String method, String path, Map<String, ?> query, Map<String, ?> fields, String repeatKey) {
     var q = new TreeMap<String, Object>(); if (!o.business.isEmpty()) q.put("business", o.business); q.putAll(query == null ? Map.of() : query); q.values().removeIf(Objects::isNull);
     var at = new StringJoiner("&"); q.forEach((k, v) -> at.add(enc(k) + "=" + enc(String.valueOf(v)))); var url = o.base + path + (q.isEmpty() ? "" : "?" + at); var get = method.equals("GET"); var old = get ? kept.get(url) : null;
-    var b = HttpRequest.newBuilder(URI.create(url)).timeout(Duration.ofMillis(o.timeoutMs)).header("Authorization", "Bearer " + o.key).header("LynkOmni-Version", o.version).header("User-Agent", "lynkomni-java/" + KIT_VERSION); if (o.proxy != null && o.proxy.getUserInfo() != null) b.header("Proxy-Authorization", "Basic " + Base64.getEncoder().encodeToString(o.proxy.getUserInfo().getBytes(StandardCharsets.UTF_8)));
+    var b = HttpRequest.newBuilder(URI.create(url)).timeout(Duration.ofMillis(o.timeoutMs)).header("Authorization", "Bearer " + o.key).header("LynkOmni-Version", o.version).header("User-Agent", "lynkomni-java/" + KIT_VERSION + (o.app.isEmpty() ? "" : " " + o.app.replaceAll("[^ -~]", ""))); if (o.proxy != null && o.proxy.getUserInfo() != null) b.header("Proxy-Authorization", "Basic " + Base64.getEncoder().encodeToString(o.proxy.getUserInfo().getBytes(StandardCharsets.UTF_8)));
     if (fields != null) b.header("Content-Type", "application/json"); if (!get) b.header("Idempotency-Key", repeatKey == null ? UUID.randomUUID().toString() : repeatKey); if (old != null) b.header("If-None-Match", old[0]);
     var req = b.method(method, fields == null ? HttpRequest.BodyPublishers.noBody() : HttpRequest.BodyPublishers.ofString(write(fields))).build();
     for (int n = 1; ; n++) {

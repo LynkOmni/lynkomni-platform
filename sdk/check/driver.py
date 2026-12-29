@@ -10,6 +10,10 @@ def watched(c):
     try: getattr(kit.with_(business=c["business"], tries=c["tries"], watch=watch), c["api"]).sales.list()
     except L.LynkOmniError: pass
     return out
+def own(c):
+    import urllib.request as U; n = []; o = U.build_opener(U.ProxyHandler({}))
+    def go(req, timeout): n.append(1); return o.open(req, timeout=timeout)
+    r = len(kit.with_(app=c["app"], opener=go).pos.sales.list()["records"]); return [len(n), r]
 async def aio(c):
     beats, done = 0, asyncio.create_task(_eight())
     while not done.done(): beats += 1; await asyncio.sleep(0.001)
@@ -20,7 +24,7 @@ async def _eight(): return sum(len(p["records"]) for p in await asyncio.gather(*
 DO = {"list": lambda c: rec(c).list(**q(c)), "get": lambda c: rec(c).get(c["id"], **q(c)), "read": lambda c: rec(c).read(**q(c)), "make": lambda c: rec(c).make(c["fields"], c.get("repeat")), "change": lambda c: rec(c).change(c["id"], c["fields"], c.get("repeat")),
       "each": lambda c: [r["id"] for r in rec(c).each(**q(c))], "float": lambda c: rec(c).make({"price_minor": 1.5}), "big": lambda c: rec(c).make({"lines": [{"n": 2**53}]}), "put": lambda c: kit.outbox(c["file"]).put(c["method"], c["path"], c["fields"]), "send": lambda c: kit.outbox(c["file"]).send(),
       "box": lambda c: {"waiting": kit.outbox(c["file"]).waiting, "refused": kit.outbox(c["file"]).refused}, "trusted": lambda c: L.trusted(c["secret"], c["header"], c["body"], c["now"]), "notice": lambda c: L.notice(c["secret"], c["header"], c["body"], c["now"]), "show": lambda c: repr(kit) + str(kit),
-      "sign": lambda c: L.sign(c["secret"], c["body"], c["now"]), "raw": lambda c: kit.request(c["method"], c["path"], c.get("query"), c.get("fields")), "proxied": lambda c: len(getattr(kit.with_(proxy=c["proxy"]), c["api"]).sales.list()["records"]), "watched": watched, "aio": lambda c: asyncio.run(aio(c)),
+      "sign": lambda c: L.sign(c["secret"], c["body"], c["now"]), "raw": lambda c: kit.request(c["method"], c["path"], c.get("query"), c.get("fields")), "proxied": lambda c: len(getattr(kit.with_(proxy=c["proxy"]), c["api"]).sales.list()["records"]), "watched": watched, "own": own, "aio": lambda c: asyncio.run(aio(c)),
       "many": lambda c: len(list(ThreadPoolExecutor(c["n"]).map(lambda _: rec(c).list(**q(c)), range(c["n"]))))}
 for line in sys.stdin:
     c = json.loads(line)

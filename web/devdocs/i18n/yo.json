@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "a330b514477fc5216e0482b1247897b6fd07128ea4123b77b056427955dead1c",
+ "source_sha256": "897e2129bf39d3eb163087d502ce1ae86591dbaf9f896cd493d550232c4d4080",
  "texts": {
   "dc_all": "Gbogbo ojú ìwé nínú fáìlì kan, fún àwọn irinṣẹ́ AI",
   "dc_answer": "Ìdáhùn",
@@ -106,6 +106,9 @@
   "dc_kit_2": "Àkópọ̀ náà máa ń gbìyànjú lẹ́ẹ̀kansí nígbà tí ìsopọ̀ bá já, kì í sì í ṣe àyípadà kan náà lẹ́ẹ̀mejì.",
   "dc_kit_3": "Láìsí íńtánẹ́ẹ̀tì, fi àyípadà sínú àpótí ìfiránṣẹ́. A ó fi ránṣẹ́ lẹ́yìn náà, ní tẹ̀léǹtẹ̀lé àti lẹ́ẹ̀kan ṣoṣo.",
   "dc_kit_4": "Ẹ lo àkópọ̀ lórí sáfà tàbí ibi ìsanwó, má ṣe lò ó láéláé lórí ojú ìwé tàbí áàpù tó wà lọ́wọ́ àwọn oníbàárà. Àṣírí ni kọ́kọ́rọ́ náà.",
+  "dc_kit_5": "Bẹ̀rẹ̀ láti inú iṣẹ́ kékeré kan tó ti ń ṣiṣẹ́. Àkópọ̀, ètò náà àti kọ́kọ́rọ́ ìdánrawò yín wà nínú àpò fáìlì rẹ̀.",
+  "dc_kit_6": "Ẹ ṣí àpò fáìlì yẹn nínú olóòtú kóòdù yín. Ilé ìtajà ìdánrawò àti ètò yín yóò bẹ̀rẹ̀ papọ̀ láti ibẹ̀.",
+  "dc_kit_7": "Ẹ lè ṣètò aṣojú nẹ́tíwọ́ọ̀kì, òpin àkókò mìíràn fún ìpè kan, àti iṣẹ́ kóòdù tí a ń sọ gbogbo ìgbìyànjú fún.",
   "dc_lim_1": "Nígbà tí ipò bá jẹ́ 429, dúró fún ìṣẹ́jú-àáyá tí Retry-After sọ.",
   "dc_lis_1": "Àtòkọ ń fi àkọsílẹ̀ {page} hàn lẹ́ẹ̀kan. Láti rí èyí tó tẹ̀ lé e, fi nọ́ńbà àkọsílẹ̀ ìkẹyìn ránṣẹ́ bí after.",
   "dc_md": "Ojú ìwé yìí bí ọ̀rọ̀ lásán",

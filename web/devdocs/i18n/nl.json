@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "a330b514477fc5216e0482b1247897b6fd07128ea4123b77b056427955dead1c",
+ "source_sha256": "897e2129bf39d3eb163087d502ce1ae86591dbaf9f896cd493d550232c4d4080",
  "texts": {
   "dc_all": "Alle pagina’s in één bestand, voor AI-tools",
   "dc_answer": "Antwoord",
@@ -106,6 +106,9 @@
   "dc_kit_2": "De kit probeert het opnieuw als de verbinding wegvalt en doet dezelfde wijziging nooit twee keer.",
   "dc_kit_3": "Zonder internet zet u een wijziging in de uitbak. Die wordt later verzonden, op volgorde en één keer.",
   "dc_kit_4": "Gebruik een kit op een server of een kassa, nooit in een pagina of app die klanten in handen hebben. De sleutel is geheim.",
+  "dc_kit_5": "Begin met een klein project dat al werkt. In de map zitten de kit, het programma en uw oefensleutel.",
+  "dc_kit_6": "Open die map in uw code-editor. De oefenwinkel en uw programma starten daar samen.",
+  "dc_kit_7": "U kunt een proxy instellen, een andere tijdslimiet voor één aanroep en een functie die van elke poging hoort.",
   "dc_lim_1": "Is de status 429, wacht dan zoveel seconden als Retry-After zegt.",
   "dc_lis_1": "Een lijst toont {page} records tegelijk. Stuur voor de volgende het nummer van het laatste record mee als after.",
   "dc_md": "Deze pagina als platte tekst",

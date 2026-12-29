@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "a330b514477fc5216e0482b1247897b6fd07128ea4123b77b056427955dead1c",
+ "source_sha256": "897e2129bf39d3eb163087d502ce1ae86591dbaf9f896cd493d550232c4d4080",
  "texts": {
   "dc_all": "Llapan p’anqakuna huk archivollapi, AI llamk’anakunapaq",
   "dc_answer": "Kutichiy",
@@ -106,6 +106,9 @@
   "dc_kit_2": "Kitqa conexion pitikuptin yapamanta ruwan, manataqmi kikin tikrayta iskay kutita ruwanchu.",
   "dc_kit_3": "Mana internet kaptin, tikrayta apachina cajaman churay. Qhipaman apachikun, ordenninpi huk kutillata.",
   "dc_kit_4": "Kitta servidorpi utaq cajapi llamkachiy, ama hayk'aqpas clientekunap makinpi kaq p'anqapichu utaq apppichu. Llaveqa pakasqam.",
+  "dc_kit_5": "Ña llamkachkaq huchuy proyectowan qallariy. Carpetanpim kachkan kit, programa, yachana llaveykipas.",
+  "dc_kit_6": "Chay carpetata codigo editorniykipi kichay. Chaymantam yachana tienda programaykiwan kuska qallarinku.",
+  "dc_kit_7": "Proxyta churayta atinki, huk waqyayllapaq huk pacha tupuyta, sapa ruwapayaymanta willasqa funciontapas.",
   "dc_lim_1": "Estado 429 kaptin, Retry-After nisqan segundokunata suyay.",
   "dc_lis_1": "Lista sapa kutinpi {page} qillqata rikuchin. Qatiqninta chaskinaykipaq, qhipa qillqapa yupayninta after nisqahina apachiy.",
   "dc_md": "Kay p’anqa sapaq qillqa hina",

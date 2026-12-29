@@ -66,6 +66,8 @@ class More(unittest.TestCase):
             self.assertEqual([x[:4] for x in seen], [["GET", "/v1/pos/sales", 503, 1], ["GET", "/v1/pos/sales", 503, 2], ["GET", "/v1/pos/sales", 200, 3]]); self.assertEqual([x[4:] for x in seen], [[False, True], [False, True], [True, True]])
             self.assertTrue(all("business=m2" in x["path"] for x in self.c.seen)); self.assertEqual(len(k.ok("list", api="pos", rec="sales")["records"]), 7)                                  # the first kit still belongs to m1
             self.c.breaks[:] = ["before"] * 9; self.assertEqual([x[2:4] for x in k.ok("watched", api="pos", business="m2", tries=2)], [[0, 1], [0, 2]])                                        # no connection: status 0, and no more than 2 tries
+    def test_your_own_way_of_sending_and_the_name_of_your_app(self):
+        for lang, k in self.each(): self.assertEqual(k.ok("own", app="MyShop/1.2\r\nX-Bad: 1é"), [1, 7]); self.assertEqual(self.c.seen[0]["user-agent"], f"lynkomni-{lang}/1.1.0 MyShop/1.2X-Bad: 1"); self.assertNotIn("x-bad", self.c.seen[0]); self.assertEqual(k.ok("list", api="pos", rec="shifts")["records"], []); self.assertEqual(self.c.seen[1]["user-agent"], f"lynkomni-{lang}/1.1.0")      # one request, 7 sales; what is not plain text is left out
     def test_the_tries_of_one_call(self):
         for _, k in self.each(): self.c.breaks[:] = [(503, {}, b"{}")] * 9; self.assertEqual(len(k.ok("watched", api="pos", business="m2", tries=1)), 1); self.assertEqual(len(self.c.seen), 1)
     def test_through_a_proxy(self):

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "a330b514477fc5216e0482b1247897b6fd07128ea4123b77b056427955dead1c",
+ "source_sha256": "897e2129bf39d3eb163087d502ce1ae86591dbaf9f896cd493d550232c4d4080",
  "texts": {
   "dc_all": "Tutte le pagine in un file, per gli strumenti di IA",
   "dc_answer": "Risposta",
@@ -106,6 +106,9 @@
   "dc_kit_2": "Il kit riprova quando la connessione cade e non fa mai due volte la stessa modifica.",
   "dc_kit_3": "Senza internet, metti una modifica nella posta in uscita. Viene inviata più tardi, in ordine e una sola volta.",
   "dc_kit_4": "Usi un kit su un server o una cassa, mai in una pagina o app che i clienti hanno in mano. La chiave è un segreto.",
+  "dc_kit_5": "Parta da un piccolo progetto che funziona già. La sua cartella contiene il kit, il programma e la Sua chiave di prova.",
+  "dc_kit_6": "Apra quella cartella nel Suo editor di codice. Il negozio di prova e il Suo programma partono insieme da lì.",
+  "dc_kit_7": "Può impostare un proxy, un altro limite di tempo per una sola chiamata e una funzione informata di ogni tentativo.",
   "dc_lim_1": "Quando lo stato è 429, aspetta tanti secondi quanti ne indica Retry-After.",
   "dc_lis_1": "Un elenco mostra {page} schede alla volta. Per avere le successive, invia il numero dell’ultima scheda come after.",
   "dc_md": "Questa pagina come testo semplice",

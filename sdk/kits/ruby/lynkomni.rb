@@ -111,10 +111,10 @@ module LynkOmni
   class Client
     LOST = [SystemCallError, SocketError, IOError, Timeout::Error, OpenSSL::SSL::SSLError, Net::ProtocolError, Net::HTTPBadResponse].freeze
     attr_reader :base, :business, :version
-    def initialize(key: ENV["LYNKOMNI_KEY"], base: "https://api.lynkomni.com", business: "", version: API_VERSION, tries: TRIES, timeout_s: TIMEOUT_S, first_wait_ms: FIRST_WAIT_MS, proxy: "", watch: nil)
+    def initialize(key: ENV["LYNKOMNI_KEY"], base: "https://api.lynkomni.com", business: "", version: API_VERSION, tries: TRIES, timeout_s: TIMEOUT_S, first_wait_ms: FIRST_WAIT_MS, proxy: "", watch: nil, app: "", send: nil)
       raise LynkOmni.own("no_key") if key.to_s.empty?
       @key, @base, @business, @version, @tries, @timeout_s, @first_wait_ms, @kept = key, base.sub(%r{/+\z}, ""), business, version, tries, timeout_s, first_wait_ms, {}
-      @proxy, @watch = proxy.to_s, watch; w = URI(@proxy) unless @proxy.empty?; @way = w ? [w.host, w.port, w.user && URI.decode_www_form_component(w.user), w.password && URI.decode_www_form_component(w.password)] : [:ENV]
+      @proxy, @watch, @app, @send = proxy.to_s, watch, app.to_s, send; w = URI(@proxy) unless @proxy.empty?; @way = w ? [w.host, w.port, w.user && URI.decode_www_form_component(w.user), w.password && URI.decode_www_form_component(w.password)] : [:ENV]
       APIS.each do |api, records|
         a = Object.new; records.each { |n, ways| r = Records.new(self, api, n, ways); a.define_singleton_method(n.tr(".", "_")) { r } }
         define_singleton_method(api.tr("-", "_")) { a }
@@ -122,12 +122,12 @@ module LynkOmni
     end
     def inspect = "#<LynkOmni::Client base=#{@base.inspect} business=#{@business.inspect}>"
     # The same kit with something else for one call or one business: kit.with(timeout_s: 5).pos.sales.list. The first one stays as it was.
-    def with(**other) = Client.new(**{ key: @key, base: @base, business: @business, version: @version, tries: @tries, timeout_s: @timeout_s, first_wait_ms: @first_wait_ms, proxy: @proxy, watch: @watch }, **other)
+    def with(**other) = Client.new(**{ key: @key, base: @base, business: @business, version: @version, tries: @tries, timeout_s: @timeout_s, first_wait_ms: @first_wait_ms, proxy: @proxy, watch: @watch, app: @app, send: @send }, **other)
     # One request, tried again when that is safe: a change always carries one repeat key, so it is never done twice.
     def request(method, path, query = {}, fields = nil, repeat_key = nil)
       LynkOmni.whole(fields) unless fields.nil?
       q = URI.encode_www_form((@business.empty? ? {} : { business: @business }).merge(query).compact); uri = URI("#{@base}#{path}#{q.empty? ? "" : "?#{q}"}"); kept = method == "GET" ? @kept[uri.to_s] : nil
-      headers = { "Authorization" => "Bearer #{@key}", "LynkOmni-Version" => @version, "User-Agent" => "lynkomni-ruby/#{KIT_VERSION}" }
+      headers = { "Authorization" => "Bearer #{@key}", "LynkOmni-Version" => @version, "User-Agent" => "lynkomni-ruby/#{KIT_VERSION}#{@app.empty? ? "" : " " + @app.gsub(/[^ -~]/, "")}" }
       headers["Content-Type"] = "application/json" unless fields.nil?
       headers["Idempotency-Key"] = repeat_key || SecureRandom.uuid unless method == "GET"
       headers["If-None-Match"] = kept[0] if kept
@@ -135,7 +135,7 @@ module LynkOmni
       loop do
         n += 1; told = nil; status = 0; id = ""; began = Process.clock_gettime(Process::CLOCK_MONOTONIC)
         begin
-          r = Net::HTTP.start(uri.host, uri.port, *@way, use_ssl: uri.scheme == "https", open_timeout: @timeout_s, read_timeout: @timeout_s, max_retries: 0) { |h| h.send_request(method, uri.request_uri, fields.nil? ? nil : JSON.generate(fields), headers) }
+          r = @send ? @send.call(method, uri, headers, fields.nil? ? nil : JSON.generate(fields)) : Net::HTTP.start(uri.host, uri.port, *@way, use_ssl: uri.scheme == "https", open_timeout: @timeout_s, read_timeout: @timeout_s, max_retries: 0) { |h| h.send_request(method, uri.request_uri, fields.nil? ? nil : JSON.generate(fields), headers) }
           id = r["Request-Id"].to_s; status, text, told = r.code.to_i, r.body.to_s.dup.force_encoding("UTF-8"), r["Retry-After"]
           return JSON.parse(kept[1]) if status == 304 && kept
           out = begin

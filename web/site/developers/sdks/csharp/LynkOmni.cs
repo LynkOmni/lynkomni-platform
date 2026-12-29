@@ -166,7 +166,9 @@ public sealed record LynkOmniOptions {
   public TimeSpan Timeout { get; init; } = TimeSpan.FromSeconds(Kit.TimeoutS); public TimeSpan FirstWait { get; init; } = TimeSpan.FromMilliseconds(Kit.FirstWaitMs);
   /// The address of a proxy, such as http://proxy.example.com:3128.
   public string Proxy { get; init; } = ""; /// Told of every try; it never sees the key, and it never breaks a request.
-  public Action<Tried>? Watch { get; init; }
+  public Action<Tried>? Watch { get; init; } /// The name and version of your app, such as MyShop/1.2: LynkOmni sees it beside your requests.
+  public string App { get; init; } = ""; /// Your own http client, for your own certificates or tests.
+  public HttpClient? Http { get; init; }
   public override string ToString() => $"LynkOmniOptions({Base})";
 }
 
@@ -195,9 +197,9 @@ public sealed partial class LynkOmniClient {
     for (var n = 1; ; n++) {
       LynkOmniException problem; int? told = null; var got = 0; var id = ""; var began = System.Diagnostics.Stopwatch.GetTimestamp();
       try {
-        using var req = new HttpRequestMessage(new HttpMethod(method), url); var h = req.Headers; h.TryAddWithoutValidation("Authorization", $"Bearer {key}"); h.TryAddWithoutValidation("LynkOmni-Version", o.Version); h.TryAddWithoutValidation("User-Agent", $"lynkomni-csharp/{Kit.KitVersion}");
+        using var req = new HttpRequestMessage(new HttpMethod(method), url); var h = req.Headers; h.TryAddWithoutValidation("Authorization", $"Bearer {key}"); h.TryAddWithoutValidation("LynkOmni-Version", o.Version); h.TryAddWithoutValidation("User-Agent", $"lynkomni-csharp/{Kit.KitVersion}{(o.App == "" ? "" : " " + string.Concat(o.App.Where((c) => c is >= ' ' and <= '~')))}");
         if (body is not null) { req.Content = new ByteArrayContent(Encoding.UTF8.GetBytes(body)); req.Content.Headers.TryAddWithoutValidation("Content-Type", "application/json"); } if (method != "GET") h.Add("Idempotency-Key", repeat); if (has) h.TryAddWithoutValidation("If-None-Match", old.Mark);
-        using var late = CancellationTokenSource.CreateLinkedTokenSource(stop); late.CancelAfter(o.Timeout); using var r = await Line(o.Proxy).SendAsync(req, late.Token); var text = await r.Content.ReadAsStringAsync(late.Token); var status = (int)r.StatusCode;
+        using var late = CancellationTokenSource.CreateLinkedTokenSource(stop); late.CancelAfter(o.Timeout); using var r = await (o.Http ?? Line(o.Proxy)).SendAsync(req, late.Token); var text = await r.Content.ReadAsStringAsync(late.Token); var status = (int)r.StatusCode;
         string First(string name) => r.Headers.TryGetValues(name, out var v) ? v.First() : ""; got = status; id = First("Request-Id"); if (First("Retry-After") is { Length: > 0 and < 10 } w && w.All(char.IsAsciiDigit)) told = int.Parse(w);
         if (status == 304 && has) return JsonNode.Parse(old.Text!)!.AsObject();
         var v = Read(text) as JsonObject; if (status < 300 && v is not null) { if (method == "GET" && First("ETag") is { Length: > 0 } mark) lock (kept) { if (!kept.ContainsKey(url)) order.Enqueue(url); kept[url] = (mark, text); if (order.Count > Kit.Kept) kept.Remove(order.Dequeue()); } return v; }

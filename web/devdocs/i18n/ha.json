@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "a330b514477fc5216e0482b1247897b6fd07128ea4123b77b056427955dead1c",
+ "source_sha256": "897e2129bf39d3eb163087d502ce1ae86591dbaf9f896cd493d550232c4d4080",
  "texts": {
   "dc_all": "Duk shafuka a fayil ɗaya, don kayan aikin AI",
   "dc_answer": "Amsa",
@@ -106,6 +106,9 @@
   "dc_kit_2": "Kunshin yana sake gwadawa idan haɗi ya yanke, kuma ba ya taɓa yin canji ɗaya sau biyu.",
   "dc_kit_3": "Idan babu intanet, saka canji a akwatin fita. Ana aika shi daga baya, bi da bi kuma sau ɗaya kawai.",
   "dc_kit_4": "Yi amfani da kunshi a sabar ko akwatin kuɗi, kada a taɓa amfani da shi a shafi ko manhajar da ke hannun abokan ciniki. Maɓallin sirri ne.",
+  "dc_kit_5": "Fara da ƙaramin aiki da ya riga ya yi daidai. A cikin babban fayil ɗinsa akwai kunshin, shirin da maɓallin koyonku.",
+  "dc_kit_6": "Buɗe wannan babban fayil a editan lambar ku. Shagon koyo da shirinku suna farawa tare daga can.",
+  "dc_kit_7": "Kuna iya saita wakili na hanyar sadarwa, wani iyakar lokaci don kira ɗaya, da aikin da ake sanar da shi kowane yunƙuri.",
   "dc_lim_1": "Idan matsayin 429 ne, jira daƙiƙu yadda Retry-After ya ce.",
   "dc_lis_1": "Jeri yana nuna rikodi {page} a lokaci guda. Don samun na gaba, aika lambar rikodin ƙarshe a matsayin after.",
   "dc_md": "Wannan shafi a rubutu mai sauƙi",

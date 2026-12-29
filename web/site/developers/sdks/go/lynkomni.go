@@ -1936,8 +1936,10 @@ type Options struct {
 	Key, Base, Business, Version string
 	Tries                        int
 	Timeout, FirstWait           time.Duration
-	Proxy                        string      // the address of a proxy, such as http://proxy.example.com:3128
-	Watch                        func(Tried) // told of every try; it never sees the key
+	Proxy                        string       // the address of a proxy, such as http://proxy.example.com:3128
+	Watch                        func(Tried)  // told of every try; it never sees the key
+	App                          string       // the name and version of your app, such as MyShop/1.2: LynkOmni sees it beside your requests
+	HTTP                         *http.Client // your own client, for your own certificates or tests; it never follows a redirect
 }
 
 // Tried is one try of a request: status 0 means there was no connection.
@@ -1993,7 +1995,9 @@ func New(o Options) (*Client, error) {
 	c := &Client{key: key, opt: o, kept: map[string]kept{}, http: &http.Client{Timeout: o.Timeout, CheckRedirect: func(*http.Request, []*http.Request) error {
 		return errors.New("a key is never carried to another address")
 	}}}
-	if o.Proxy != "" {
+	if o.HTTP != nil {
+		c.http.Transport = o.HTTP.Transport
+	} else if o.Proxy != "" {
 		p, err := url.Parse(o.Proxy)
 		if err != nil {
 			return nil, err
@@ -2094,7 +2098,16 @@ func (c *Client) once(ctx context.Context, method, path, at string, body []byte,
 	h := req.Header
 	h.Set("Authorization", "Bearer "+c.key)
 	h.Set("LynkOmni-Version", c.opt.Version)
-	h.Set("User-Agent", "lynkomni-go/"+KitVersion)
+	agent := "lynkomni-go/" + KitVersion
+	if c.opt.App != "" {
+		agent += " " + strings.Map(func(r rune) rune {
+			if r < ' ' || r > '~' {
+				return -1
+			}
+			return r
+		}, c.opt.App)
+	}
+	h.Set("User-Agent", agent)
 	if body != nil {
 		h.Set("Content-Type", "application/json")
 	}

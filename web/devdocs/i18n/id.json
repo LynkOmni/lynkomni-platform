@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "a330b514477fc5216e0482b1247897b6fd07128ea4123b77b056427955dead1c",
+ "source_sha256": "897e2129bf39d3eb163087d502ce1ae86591dbaf9f896cd493d550232c4d4080",
  "texts": {
   "dc_all": "Semua halaman dalam satu berkas, untuk alat AI",
   "dc_answer": "Jawaban",
@@ -106,6 +106,9 @@
   "dc_kit_2": "Kit mencoba lagi saat koneksi terputus dan tidak pernah membuat perubahan yang sama dua kali.",
   "dc_kit_3": "Tanpa internet, taruh perubahan di kotak keluar. Perubahan dikirim nanti, berurutan, dan hanya sekali.",
   "dc_kit_4": "Gunakan kit di server atau kasir, jangan pernah di halaman atau aplikasi yang dipegang pelanggan. Kunci itu rahasia.",
+  "dc_kit_5": "Mulailah dari proyek kecil yang sudah berjalan. Foldernya berisi kit, program, dan kunci latihan Anda.",
+  "dc_kit_6": "Buka folder itu di editor kode Anda. Toko latihan dan program Anda dimulai bersama dari sana.",
+  "dc_kit_7": "Anda dapat mengatur proksi, batas waktu lain untuk satu panggilan, dan fungsi yang diberi tahu setiap percobaan.",
   "dc_lim_1": "Jika statusnya 429, tunggu selama jumlah detik di Retry-After.",
   "dc_lis_1": "Satu daftar menampilkan {page} catatan sekaligus. Untuk yang berikutnya, kirim nomor catatan terakhir sebagai after.",
   "dc_md": "Halaman ini sebagai teks biasa",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "a330b514477fc5216e0482b1247897b6fd07128ea4123b77b056427955dead1c",
+ "source_sha256": "897e2129bf39d3eb163087d502ce1ae86591dbaf9f896cd493d550232c4d4080",
  "texts": {
   "dc_all": "Semua halaman dalam satu fail, untuk alat AI",
   "dc_answer": "Jawapan",
@@ -106,6 +106,9 @@
   "dc_kit_2": "Kit mencuba lagi apabila sambungan terputus dan tidak sekali-kali membuat perubahan yang sama dua kali.",
   "dc_kit_3": "Tanpa internet, letakkan perubahan dalam peti keluar. Ia dihantar kemudian, mengikut turutan dan sekali sahaja.",
   "dc_kit_4": "Gunakan kit pada pelayan atau kaunter, jangan sekali-kali dalam halaman atau aplikasi di tangan pelanggan. Kunci itu rahsia.",
+  "dc_kit_5": "Mulakan dengan projek kecil yang sudah berfungsi. Foldernya mengandungi kit, program dan kunci latihan anda.",
+  "dc_kit_6": "Buka folder itu dalam editor kod anda. Kedai latihan dan program anda bermula bersama dari situ.",
+  "dc_kit_7": "Anda boleh menetapkan proksi, had masa lain untuk satu panggilan, dan fungsi yang diberitahu tentang setiap percubaan.",
   "dc_lim_1": "Apabila statusnya 429, tunggu selama bilangan saat dalam Retry-After.",
   "dc_lis_1": "Satu senarai menunjukkan {page} rekod pada satu masa. Untuk yang seterusnya, hantar nombor rekod terakhir sebagai after.",
   "dc_md": "Halaman ini sebagai teks biasa",

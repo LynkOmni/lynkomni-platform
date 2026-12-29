@@ -7,6 +7,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"net/http"
 	"net/url"
 	"os"
 	"reflect"
@@ -25,8 +26,12 @@ type cmd struct {
 	Fields                                                            map[string]any
 	Now                                                               int64
 	N, Tries                                                          int
-	Business, Proxy                                                   string
+	Business, Proxy, App                                              string
 }
+
+type counted func(*http.Request) (*http.Response, error)
+
+func (f counted) RoundTrip(r *http.Request) (*http.Response, error) { return f(r) }
 
 func camel(s string) string {
 	out := ""
@@ -127,6 +132,14 @@ func main() {
 				p, err = k.Pos.Sales.List(ctx, nil)
 				ok = len(p.Records)
 			}
+		case "own":
+			n := 0
+			k, _ := kit.With(func(o *lynkomni.Options) {
+				o.App, o.HTTP = c.App, &http.Client{Transport: counted(func(r *http.Request) (*http.Response, error) { n++; return http.DefaultTransport.RoundTrip(r) })}
+			})
+			var p lynkomni.Page
+			p, err = k.Pos.Sales.List(ctx, nil)
+			ok = []any{n, len(p.Records)}
 		case "watched":
 			l := []any{}
 			k, _ := kit.With(func(o *lynkomni.Options) {

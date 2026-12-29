@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "a330b514477fc5216e0482b1247897b6fd07128ea4123b77b056427955dead1c",
+ "source_sha256": "897e2129bf39d3eb163087d502ce1ae86591dbaf9f896cd493d550232c4d4080",
  "texts": {
   "dc_all": "Toutes les pages en un fichier, pour les outils d’IA",
   "dc_answer": "Réponse",
@@ -106,6 +106,9 @@
   "dc_kit_2": "Le kit réessaie quand la connexion est coupée, et ne fait jamais deux fois le même changement.",
   "dc_kit_3": "Sans internet, mettez un changement dans la boîte d’envoi. Il est envoyé plus tard, dans l’ordre et une seule fois.",
   "dc_kit_4": "Utilisez un kit sur un serveur ou une caisse, jamais dans une page ou une application que vos clients ont en main. La clé est un secret.",
+  "dc_kit_5": "Partez d’un petit projet qui fonctionne déjà. Son dossier contient le kit, le programme et votre clé d’essai.",
+  "dc_kit_6": "Ouvrez ce dossier dans votre éditeur de code. La boutique d’essai et votre programme démarrent ensemble à partir de là.",
+  "dc_kit_7": "Vous pouvez définir un proxy, une autre limite de temps pour un seul appel et une fonction informée de chaque tentative.",
   "dc_lim_1": "Quand le statut est 429, attendez autant de secondes que l’indique Retry-After.",
   "dc_lis_1": "Une liste montre {page} fiches à la fois. Pour avoir les suivantes, envoyez le numéro de la dernière fiche comme after.",
   "dc_md": "Cette page en texte simple",

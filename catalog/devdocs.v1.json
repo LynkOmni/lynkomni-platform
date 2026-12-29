@@ -117,9 +117,14 @@
     {"kind": "table", "id": "kits"},
     {"kind": "line", "id": "dc_kit_4"},
     {"kind": "code", "id": "kit"},
+    {"kind": "line", "id": "dc_kit_5"},
+    {"kind": "code", "id": "sample"},
+    {"kind": "line", "id": "dc_kit_6"},
     {"kind": "line", "id": "dc_kit_2"},
     {"kind": "line", "id": "dc_kit_3"},
-    {"kind": "code", "id": "box"}
+    {"kind": "code", "id": "box"},
+    {"kind": "line", "id": "dc_kit_7"},
+    {"kind": "code", "id": "set"}
    ],
    "see": [
     "keys",

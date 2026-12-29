@@ -111,21 +111,21 @@ class Records {
 
 export class LynkOmni {
   #key; #kept = new Map();
-  constructor({ key = process.env.LYNKOMNI_KEY, base = "https://api.lynkomni.com", business = "", version = API_VERSION, tries = TRIES, timeoutMs = TIMEOUT_S * 1000, firstWaitMs = FIRST_WAIT_MS, proxy = "", watch = null } = {}) {
-    if (!key) throw own("no_key"); this.#key = key; Object.assign(this, { base: base.replace(/\/+$/, ""), business, version, tries, timeoutMs, firstWaitMs, proxy, watch });
+  constructor({ key = process.env.LYNKOMNI_KEY, base = "https://api.lynkomni.com", business = "", version = API_VERSION, tries = TRIES, timeoutMs = TIMEOUT_S * 1000, firstWaitMs = FIRST_WAIT_MS, proxy = "", watch = null, app = "", fetch = null } = {}) {
+    if (!key) throw own("no_key"); this.#key = key; Object.assign(this, { base: base.replace(/\/+$/, ""), business, version, tries, timeoutMs, firstWaitMs, proxy, watch, app, fetch });
     for (const [api, records] of Object.entries(APIS)) this[api.replaceAll("-", "_")] = Object.fromEntries(Object.entries(records).map(([n, ways]) => [n.replaceAll(".", "_"), new Records(this, api, n, ways)]));
   }
   /** The same kit with something else for one call or one business: kit.with({ timeoutMs: 5000 }).pos.sales.list(). The first one stays as it was. */
-  with(other) { const { base, business, version, tries, timeoutMs, firstWaitMs, proxy, watch } = this; return new LynkOmni({ key: this.#key, base, business, version, tries, timeoutMs, firstWaitMs, proxy, watch, ...other }); }
+  with(other) { const { base, business, version, tries, timeoutMs, firstWaitMs, proxy, watch, app, fetch } = this; return new LynkOmni({ key: this.#key, base, business, version, tries, timeoutMs, firstWaitMs, proxy, watch, app, fetch, ...other }); }
   /** One request, tried again when that is safe: a change always carries one repeat key, so it is never done twice. */
   async request(method, path, { query = {}, fields, repeatKey } = {}) {
     if (fields !== undefined) whole(fields); if (/[\r\n]/.test(repeatKey ?? "")) throw own("not_this_way");
     const q = new URLSearchParams(Object.entries({ ...(this.business ? { business: this.business } : {}), ...query }).filter(([, v]) => v !== undefined && v !== null).map(([k, v]) => [k, String(v)])).toString(), url = `${this.base}${path}${q ? `?${q}` : ""}`, kept = method === "GET" ? this.#kept.get(url) : undefined;
-    const headers = { Authorization: `Bearer ${this.#key}`, "LynkOmni-Version": this.version, "User-Agent": `lynkomni-javascript/${KIT_VERSION}`, ...(fields === undefined ? {} : { "Content-Type": "application/json" }), ...(method === "GET" ? {} : { "Idempotency-Key": repeatKey ?? randomUUID() }), ...(kept ? { "If-None-Match": kept.mark } : {}) };
+    const headers = { Authorization: `Bearer ${this.#key}`, "LynkOmni-Version": this.version, "User-Agent": `lynkomni-javascript/${KIT_VERSION}${this.app ? ` ${this.app.replace(/[^ -~]/g, "")}` : ""}`, ...(fields === undefined ? {} : { "Content-Type": "application/json" }), ...(method === "GET" ? {} : { "Idempotency-Key": repeatKey ?? randomUUID() }), ...(kept ? { "If-None-Match": kept.mark } : {}) };
     for (let n = 1; ; n++) {
       let problem, told = null, status = 0, id = ""; const began = performance.now();
       try {
-        const ask = { method, headers, body: fields === undefined ? undefined : JSON.stringify(fields), signal: AbortSignal.timeout(this.timeoutMs), redirect: "error" }, r = await (this.proxy ? through(this.proxy, url, ask) : fetch(url, ask)), text = await r.text(); status = r.status; id = r.headers.get("request-id") ?? ""; told = r.headers.get("retry-after");
+        const ask = { method, headers, body: fields === undefined ? undefined : JSON.stringify(fields), signal: AbortSignal.timeout(this.timeoutMs), redirect: "error" }, r = await (this.fetch ? this.fetch(url, ask) : this.proxy ? through(this.proxy, url, ask) : fetch(url, ask)), text = await r.text(); status = r.status; id = r.headers.get("request-id") ?? ""; told = r.headers.get("retry-after");
         if (r.status === 304 && kept) return JSON.parse(kept.text);
         let out = null; try { out = JSON.parse(text); } catch { /* said below */ }
         if (r.status < 300 && out !== null) { const mark = r.headers.get("etag"); if (method === "GET" && mark) { this.#kept.delete(url); this.#kept.set(url, { mark, text }); if (this.#kept.size > KEPT) this.#kept.delete(this.#kept.keys().next().value); } return out; }

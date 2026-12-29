@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bs",
  "native": "Bosanski",
- "source_sha256": "a330b514477fc5216e0482b1247897b6fd07128ea4123b77b056427955dead1c",
+ "source_sha256": "897e2129bf39d3eb163087d502ce1ae86591dbaf9f896cd493d550232c4d4080",
  "texts": {
   "dc_all": "Sve stranice u jednoj datoteci, za AI alate",
   "dc_answer": "Odgovor",
@@ -106,6 +106,9 @@
   "dc_kit_2": "Paket pokušava ponovo kad se veza prekine i nikad ne radi istu promjenu dvaput.",
   "dc_kit_3": "Bez interneta stavite promjenu u izlazno sanduče. Šalje se kasnije, po redu i samo jednom.",
   "dc_kit_4": "Paket koristite na serveru ili kasi, nikad na stranici ili u aplikaciji koju drže kupci. Ključ je tajna.",
+  "dc_kit_5": "Počnite od malog projekta koji već radi. U njegovoj mapi su paket koda, program i vaš ključ za vježbu.",
+  "dc_kit_6": "Otvorite tu mapu u svom uređivaču koda. Prodavnica za vježbu i vaš program odatle se pokreću zajedno.",
+  "dc_kit_7": "Možete postaviti proxy, drugo vremensko ograničenje za jedan poziv i funkciju kojoj se javlja svaki pokušaj.",
   "dc_lim_1": "Kad je status 429, sačekajte onoliko sekundi koliko kaže Retry-After.",
   "dc_lis_1": "Lista prikazuje {page} zapisa odjednom. Za sljedeće pošaljite broj posljednjeg zapisa kao after.",
   "dc_md": "Ova stranica kao običan tekst",

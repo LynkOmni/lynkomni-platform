@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "a330b514477fc5216e0482b1247897b6fd07128ea4123b77b056427955dead1c",
+ "source_sha256": "897e2129bf39d3eb163087d502ce1ae86591dbaf9f896cd493d550232c4d4080",
  "texts": {
   "dc_all": "Itulau uma i se faila e tasi, mo meafaigaluega AI",
   "dc_answer": "Tali",
@@ -106,6 +106,9 @@
   "dc_kit_2": "E toe taumafai le pusa pe a motu le fesoʻotaʻiga, ma e lē faia lava faʻalua le suiga lava lea e tasi.",
   "dc_kit_3": "A leai se initaneti, tuʻu le suiga i le pusa e lafo atu. E lafo mulimuli ane, i le faʻasologa ma e tasi lava le taimi.",
   "dc_kit_4": "Faʻaaoga le pusa i se server po o se fale teu tupe, ae aua lava i se itulau po o se app o i lima o tagata faʻatau. O le ki o se mea lilo.",
+  "dc_kit_5": "Amata i se poloketi laʻititi ua uma ona galue. O lona faila o loʻo i ai le pusa, le polokalama ma lau ki faʻataʻitaʻi.",
+  "dc_kit_6": "Tatala lena faila i lau faʻatonu code. E amata faʻatasi mai iina le faleʻoloa faʻataʻitaʻi ma lau polokalama.",
+  "dc_kit_7": "E mafai ona e seti se sui o fesoʻotaʻiga, se isi taimi faʻatapulaʻa mo le valaʻau e tasi, ma se galuega e logoina i taumafaiga taʻitasi.",
   "dc_lim_1": "A o le tulaga o le 429, faʻatali mo sekone e taʻu mai e le Retry-After.",
   "dc_lis_1": "E faʻaalia e se lisi ni faʻamaumauga e {page} i le taimi e tasi. Mo isi e sosoʻo ai, lafo le numera o le faʻamaumauga mulimuli o le after.",
   "dc_md": "O lenei itulau o se tusitusiga faigofie",

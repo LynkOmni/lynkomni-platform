@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "a330b514477fc5216e0482b1247897b6fd07128ea4123b77b056427955dead1c",
+ "source_sha256": "897e2129bf39d3eb163087d502ce1ae86591dbaf9f896cd493d550232c4d4080",
  "texts": {
   "dc_all": "Alle Seiten in einer Datei, für KI-Werkzeuge",
   "dc_answer": "Antwort",
@@ -106,6 +106,9 @@
   "dc_kit_2": "Das Kit versucht es erneut, wenn die Verbindung abbricht, und macht dieselbe Änderung nie zweimal.",
   "dc_kit_3": "Ohne Internet legen Sie eine Änderung in den Postausgang. Sie wird später gesendet, der Reihe nach und nur einmal.",
   "dc_kit_4": "Nutzen Sie ein Kit auf einem Server oder einer Kasse, nie in einer Seite oder App, die Ihre Kunden in der Hand haben. Der Schlüssel ist geheim.",
+  "dc_kit_5": "Beginnen Sie mit einem kleinen Projekt, das schon läuft. In seinem Ordner liegen das Kit, das Programm und Ihr Übungsschlüssel.",
+  "dc_kit_6": "Öffnen Sie diesen Ordner in Ihrem Code-Editor. Der Übungsladen und Ihr Programm starten von dort gemeinsam.",
+  "dc_kit_7": "Sie können einen Proxy, ein anderes Zeitlimit für einen einzelnen Aufruf und eine Funktion festlegen, die von jedem Versuch erfährt.",
   "dc_lim_1": "Ist der Status 429, warten Sie so viele Sekunden, wie Retry-After angibt.",
   "dc_lis_1": "Eine Liste zeigt {page} Einträge auf einmal. Für die nächsten senden Sie die Nummer des letzten Eintrags als after.",
   "dc_md": "Diese Seite als einfacher Text",

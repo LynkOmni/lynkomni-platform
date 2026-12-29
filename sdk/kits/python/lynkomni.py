@@ -128,12 +128,12 @@ class _Aio:
 
 
 class LynkOmni:
-    def __init__(self, key=None, base="https://api.lynkomni.com", business="", version=API_VERSION, tries=TRIES, timeout_s=TIMEOUT_S, first_wait_ms=FIRST_WAIT_MS, proxy="", watch=None):
+    def __init__(self, key=None, base="https://api.lynkomni.com", business="", version=API_VERSION, tries=TRIES, timeout_s=TIMEOUT_S, first_wait_ms=FIRST_WAIT_MS, proxy="", watch=None, app="", opener=None):
         self._key = key or os.environ.get("LYNKOMNI_KEY")
         if not self._key: raise _own("no_key")
         self.base, self.business, self.version, self.tries, self.timeout_s, self.first_wait_ms, self._kept = base.rstrip("/"), business, version, tries, timeout_s, first_wait_ms, OrderedDict()
-        self.proxy, self.watch = proxy, watch
-        self._open = urllib.request.build_opener(_NoRedirect, *([urllib.request.ProxyHandler({})] if proxy else [])).open
+        self.proxy, self.watch, self.app, self.opener = proxy, watch, app, opener
+        self._open = opener or urllib.request.build_opener(_NoRedirect, *([urllib.request.ProxyHandler({})] if proxy else [])).open
         for api, records in APIS.items():
             a = _Api(); setattr(self, api.replace("-", "_"), a)
             for n, ways in records.items(): setattr(a, n.replace(".", "_"), Records(self, api, n, ways))
@@ -141,7 +141,7 @@ class LynkOmni:
 
     def with_(self, **other):
         """The same kit with something else for one call or one business: kit.with_(timeout_s=5).pos.sales.list(). The first one stays as it was."""
-        return LynkOmni(**{"key": self._key, **{k: getattr(self, k) for k in ("base", "business", "version", "tries", "timeout_s", "first_wait_ms", "proxy", "watch")}, **other})
+        return LynkOmni(**{"key": self._key, **{k: getattr(self, k) for k in ("base", "business", "version", "tries", "timeout_s", "first_wait_ms", "proxy", "watch", "app", "opener")}, **other})
     @property
     def aio(self):
         """The same kit for asyncio: await kit.aio.pos.sales.list(), and async for sale in kit.aio.pos.sales.each()."""
@@ -152,7 +152,7 @@ class LynkOmni:
         if fields is not None: _whole(fields)
         q = urllib.parse.urlencode({k: v for k, v in {**({"business": self.business} if self.business else {}), **(query or {})}.items() if v is not None}); url = self.base + path + (f"?{q}" if q else "")
         kept = self._kept.get(url) if method == "GET" else None
-        headers = {"Authorization": f"Bearer {self._key}", "LynkOmni-Version": self.version, "User-Agent": f"lynkomni-python/{KIT_VERSION}"}
+        headers = {"Authorization": f"Bearer {self._key}", "LynkOmni-Version": self.version, "User-Agent": f"lynkomni-python/{KIT_VERSION}" + (" " + "".join(c for c in self.app if " " <= c <= "~") if self.app else "")}
         if fields is not None: headers["Content-Type"] = "application/json"
         if method != "GET": headers["Idempotency-Key"] = repeat_key or str(uuid.uuid4())
         if kept: headers["If-None-Match"] = kept[0]

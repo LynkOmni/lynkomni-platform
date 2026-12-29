@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "a330b514477fc5216e0482b1247897b6fd07128ea4123b77b056427955dead1c",
+ "source_sha256": "897e2129bf39d3eb163087d502ce1ae86591dbaf9f896cd493d550232c4d4080",
  "texts": {
   "dc_all": "Mọi trang trong một tệp, cho công cụ AI",
   "dc_answer": "Câu trả lời",
@@ -106,6 +106,9 @@
   "dc_kit_2": "Bộ mã thử lại khi mất kết nối và không bao giờ thực hiện một thay đổi hai lần.",
   "dc_kit_3": "Khi không có internet, hãy đặt thay đổi vào hộp thư đi. Nó được gửi sau, theo thứ tự và chỉ một lần.",
   "dc_kit_4": "Dùng bộ mã trên máy chủ hoặc quầy bán hàng, không bao giờ trong trang hay ứng dụng mà khách hàng cầm trên tay. Khóa là bí mật.",
+  "dc_kit_5": "Hãy bắt đầu từ một dự án nhỏ đã chạy được. Thư mục của nó có bộ mã, chương trình và khóa luyện tập của bạn.",
+  "dc_kit_6": "Mở thư mục đó trong trình soạn mã của bạn. Cửa hàng luyện tập và chương trình của bạn cùng khởi động từ đó.",
+  "dc_kit_7": "Bạn có thể đặt proxy, giới hạn thời gian khác cho riêng một lần gọi và một hàm được báo về mỗi lần thử.",
   "dc_lim_1": "Khi trạng thái là 429, hãy chờ đúng số giây mà Retry-After ghi.",
   "dc_lis_1": "Danh sách hiện {page} bản ghi mỗi lần. Để lấy tiếp, hãy gửi số của bản ghi cuối làm after.",
   "dc_md": "Trang này dạng văn bản thuần",

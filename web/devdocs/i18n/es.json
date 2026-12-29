@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "a330b514477fc5216e0482b1247897b6fd07128ea4123b77b056427955dead1c",
+ "source_sha256": "897e2129bf39d3eb163087d502ce1ae86591dbaf9f896cd493d550232c4d4080",
  "texts": {
   "dc_all": "Todas las páginas en un archivo, para herramientas de IA",
   "dc_answer": "Respuesta",
@@ -106,6 +106,9 @@
   "dc_kit_2": "El kit lo intenta de nuevo cuando se corta la conexión y nunca hace dos veces el mismo cambio.",
   "dc_kit_3": "Sin internet, ponga un cambio en la bandeja de salida. Se envía más tarde, en orden y una sola vez.",
   "dc_kit_4": "Use un kit en un servidor o una caja, nunca en una página o aplicación que tengan sus clientes. La clave es un secreto.",
+  "dc_kit_5": "Empiece con un proyecto pequeño que ya funciona. Su carpeta contiene el kit, el programa y su clave de práctica.",
+  "dc_kit_6": "Abra esa carpeta en su editor de código. La tienda de práctica y su programa se inician juntos desde ahí.",
+  "dc_kit_7": "Puede fijar un proxy, otro límite de tiempo para una sola llamada y una función que se entera de cada intento.",
   "dc_lim_1": "Cuando el estado es 429, espera tantos segundos como diga Retry-After.",
   "dc_lis_1": "Una lista muestra {page} registros a la vez. Para ver los siguientes, envía el número del último registro como after.",
   "dc_md": "Esta página en texto simple",
