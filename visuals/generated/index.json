@@ -3128,6 +3128,328 @@
      "bytes": 2003
     }
    ]
+  },
+  "hero-flights": {
+   "kind": "hero",
+   "alt": "An airliner above a city, clouds and mountains, with a dotted route between two places",
+   "purpose": "The moving picture behind LynkBooking's flights page (owner, 29 December 2026)",
+   "used_in": [
+    "booking-hero"
+   ],
+   "status": "draft",
+   "files": [
+    {
+     "theme": "light",
+     "file": "heroes/hero-flights.light.svg",
+     "sha256": "2e5ebabbf8632761e5a4cd397fccb234bdba86d038a3ecb7c75606787148bf83",
+     "bytes": 29611
+    },
+    {
+     "theme": "dark",
+     "file": "heroes/hero-flights.dark.svg",
+     "sha256": "401b07ee809e2746031bf5122ac2d3e296f720298ff4f9bf7689a90e12b43c54",
+     "bytes": 32662
+    }
+   ]
+  },
+  "hero-stays": {
+   "kind": "hero",
+   "alt": "A hotel, a small house and a pool beside the sea, with palm trees and a sailing boat",
+   "purpose": "The moving picture behind LynkBooking's stays page (owner, 29 December 2026)",
+   "used_in": [
+    "booking-hero"
+   ],
+   "status": "draft",
+   "files": [
+    {
+     "theme": "light",
+     "file": "heroes/hero-stays.light.svg",
+     "sha256": "2a845915b73b4ceef193b933a473b3ae372a37510dca0e4e000f9942053f021f",
+     "bytes": 14524
+    },
+    {
+     "theme": "dark",
+     "file": "heroes/hero-stays.dark.svg",
+     "sha256": "c51db42cc442261005db67260f53c15ca02de3e9152d9fc195fe9d27d1dc7068",
+     "bytes": 17573
+    }
+   ]
+  },
+  "hero-cars": {
+   "kind": "hero",
+   "alt": "A car and a taxi on a road past trees, street lamps and mountains",
+   "purpose": "The moving picture behind LynkBooking's cars page (owner, 29 December 2026)",
+   "used_in": [
+    "booking-hero"
+   ],
+   "status": "draft",
+   "files": [
+    {
+     "theme": "light",
+     "file": "heroes/hero-cars.light.svg",
+     "sha256": "9aa2c9f0398fcd752b750dd5e0f5bb388d1e14d4cb3829d4832a7c03d8e97f03",
+     "bytes": 17690
+    },
+    {
+     "theme": "dark",
+     "file": "heroes/hero-cars.dark.svg",
+     "sha256": "30415e1726c820eb8910e001d627b81fff3c5717b11f5f91c6c92fe7da6bcb68",
+     "bytes": 20747
+    }
+   ]
+  },
+  "hero-tickets": {
+   "kind": "hero",
+   "alt": "A train on a long bridge above a ferry on the water and a bus on the road",
+   "purpose": "The moving picture behind LynkBooking's tickets page (owner, 29 December 2026)",
+   "used_in": [
+    "booking-hero"
+   ],
+   "status": "draft",
+   "files": [
+    {
+     "theme": "light",
+     "file": "heroes/hero-tickets.light.svg",
+     "sha256": "4037b44addb8174fe114e3c92cbb08370450cb7069c8702f69068c92ebbbc3f9",
+     "bytes": 12362
+    },
+    {
+     "theme": "dark",
+     "file": "heroes/hero-tickets.dark.svg",
+     "sha256": "15373614ea02c81bd15549ebe02089b8d519cf7060e0c25481784f1f5a3683f8",
+     "bytes": 15411
+    }
+   ]
+  },
+  "hero-events": {
+   "kind": "hero",
+   "alt": "A stage with lights, a large screen, loudspeakers, instruments and balloons",
+   "purpose": "The moving picture behind LynkBooking's events page (owner, 29 December 2026)",
+   "used_in": [
+    "booking-hero"
+   ],
+   "status": "draft",
+   "files": [
+    {
+     "theme": "light",
+     "file": "heroes/hero-events.light.svg",
+     "sha256": "15079437242aefb5587dd16b10cbc8b246d99ffceee298e3aaf108fe94df23fe",
+     "bytes": 22461
+    },
+    {
+     "theme": "dark",
+     "file": "heroes/hero-events.dark.svg",
+     "sha256": "9be4d0ba166697451007cd46156928d14ccf5abc556020b96e5509c690c64b81",
+     "bytes": 25512
+    }
+   ]
+  },
+  "hero-tours": {
+   "kind": "hero",
+   "alt": "Hot-air balloons above mountains, a lake with a sailing boat, and a tent beside a fire",
+   "purpose": "The moving picture behind LynkBooking's tours page (owner, 29 December 2026)",
+   "used_in": [
+    "booking-hero"
+   ],
+   "status": "draft",
+   "files": [
+    {
+     "theme": "light",
+     "file": "heroes/hero-tours.light.svg",
+     "sha256": "5fd8e447d06a52173a0ea853656ba6a4fcae0b87381a3a6f52c56a311a99754c",
+     "bytes": 7683
+    },
+    {
+     "theme": "dark",
+     "file": "heroes/hero-tours.dark.svg",
+     "sha256": "f92d158d36981b45d7088a100b5203aba12835bc0c62ab631e6420da91793bb1",
+     "bytes": 10732
+    }
+   ]
+  },
+  "hero-restaurants": {
+   "kind": "hero",
+   "alt": "A set table under hanging lamps in front of a window onto the city",
+   "purpose": "The moving picture behind LynkBooking's restaurants page (owner, 29 December 2026)",
+   "used_in": [
+    "booking-hero"
+   ],
+   "status": "draft",
+   "files": [
+    {
+     "theme": "light",
+     "file": "heroes/hero-restaurants.light.svg",
+     "sha256": "b9f83f85b8406dfdf9cb9c68ea4f552925d32661157a3a6f4d8cfa4f7e0e2671",
+     "bytes": 26360
+    },
+    {
+     "theme": "dark",
+     "file": "heroes/hero-restaurants.dark.svg",
+     "sha256": "0b1896b05e2119957c96c7878e4f6a236ab7f3a5bafc9276cf472f8801ee9802",
+     "bytes": 29411
+    }
+   ]
+  },
+  "hero-appointments": {
+   "kind": "hero",
+   "alt": "A calendar with ticked days beside a clock, a salon chair and an exercise mat",
+   "purpose": "The moving picture behind LynkBooking's appointments page (owner, 29 December 2026)",
+   "used_in": [
+    "booking-hero"
+   ],
+   "status": "draft",
+   "files": [
+    {
+     "theme": "light",
+     "file": "heroes/hero-appointments.light.svg",
+     "sha256": "498aa4370a287e360892f6c970dadae8d1334a0dec788033f2786781f8f08ab8",
+     "bytes": 9721
+    },
+    {
+     "theme": "dark",
+     "file": "heroes/hero-appointments.dark.svg",
+     "sha256": "4700d5d31d2c4ead66596a88db3bb703ef080a03b3f3eaf9c05ffa46d74f9508",
+     "bytes": 12771
+    }
+   ]
+  },
+  "place-city": {
+   "kind": "place",
+   "alt": "A city beside a river with a bridge",
+   "purpose": "A kind of place on LynkBooking's cards until a business's own photo is there",
+   "used_in": [
+    "booking-card"
+   ],
+   "status": "draft",
+   "files": [
+    {
+     "theme": "light",
+     "file": "heroes/place-city.light.svg",
+     "sha256": "fdef5cfed13936df619a55afff383077cfeaf7bcfc6268cf33467d8412353d14",
+     "bytes": 11571
+    },
+    {
+     "theme": "dark",
+     "file": "heroes/place-city.dark.svg",
+     "sha256": "1fcfcc6ca01dea53b997031392cc20267159e083c1eaeabd5fabd584c4e1d434",
+     "bytes": 12941
+    }
+   ]
+  },
+  "place-beach": {
+   "kind": "place",
+   "alt": "A beach with palm trees, a parasol and a sailing boat",
+   "purpose": "A kind of place on LynkBooking's cards until a business's own photo is there",
+   "used_in": [
+    "booking-card"
+   ],
+   "status": "draft",
+   "files": [
+    {
+     "theme": "light",
+     "file": "heroes/place-beach.light.svg",
+     "sha256": "a691debf3f34d496ae36d135786f0b47ab4a67b51341dd2ef4f6fe76b8fd8a19",
+     "bytes": 4189
+    },
+    {
+     "theme": "dark",
+     "file": "heroes/place-beach.dark.svg",
+     "sha256": "b4347e51ad74900d60982c91b6a2309990eb9e0112e39f5517442b56957cb3b2",
+     "bytes": 5559
+    }
+   ]
+  },
+  "place-mountains": {
+   "kind": "place",
+   "alt": "Snowy mountains with a tent and a hot-air balloon",
+   "purpose": "A kind of place on LynkBooking's cards until a business's own photo is there",
+   "used_in": [
+    "booking-card"
+   ],
+   "status": "draft",
+   "files": [
+    {
+     "theme": "light",
+     "file": "heroes/place-mountains.light.svg",
+     "sha256": "c4c9eb09081d3128f26b2c50d9460cd3c3575b19786664c4373aa2cedeb3e615",
+     "bytes": 2564
+    },
+    {
+     "theme": "dark",
+     "file": "heroes/place-mountains.dark.svg",
+     "sha256": "dc11ae3187853e6fc202e6d8f5f157009959927cb4e1d630a83c431717c4d0fd",
+     "bytes": 3934
+    }
+   ]
+  },
+  "place-savannah": {
+   "kind": "place",
+   "alt": "Grassland with acacia trees and two giraffes at sunset",
+   "purpose": "A kind of place on LynkBooking's cards until a business's own photo is there",
+   "used_in": [
+    "booking-card"
+   ],
+   "status": "draft",
+   "files": [
+    {
+     "theme": "light",
+     "file": "heroes/place-savannah.light.svg",
+     "sha256": "5cab4a4e50261bf17579a76a35950435666ede8574b60f2cb714fcfc9c92cb5f",
+     "bytes": 3384
+    },
+    {
+     "theme": "dark",
+     "file": "heroes/place-savannah.dark.svg",
+     "sha256": "05471cb4368e30ecd6f6c864ee1b3fdaf4c63fe22c99daaa56c2cb56f3447247",
+     "bytes": 4754
+    }
+   ]
+  },
+  "place-oldtown": {
+   "kind": "place",
+   "alt": "An old town with coloured houses and a clock tower",
+   "purpose": "A kind of place on LynkBooking's cards until a business's own photo is there",
+   "used_in": [
+    "booking-card"
+   ],
+   "status": "draft",
+   "files": [
+    {
+     "theme": "light",
+     "file": "heroes/place-oldtown.light.svg",
+     "sha256": "d75783d38d88506fa6ee5acb12e3d91dbf90384ac8299d8f24d12b587175f650",
+     "bytes": 4051
+    },
+    {
+     "theme": "dark",
+     "file": "heroes/place-oldtown.dark.svg",
+     "sha256": "7e62b5970c558d73d372fe463efde1816da341cc17fe2b4ea53193b3d54a9624",
+     "bytes": 5421
+    }
+   ]
+  },
+  "place-lake": {
+   "kind": "place",
+   "alt": "A wooden house on a lake below the hills",
+   "purpose": "A kind of place on LynkBooking's cards until a business's own photo is there",
+   "used_in": [
+    "booking-card"
+   ],
+   "status": "draft",
+   "files": [
+    {
+     "theme": "light",
+     "file": "heroes/place-lake.light.svg",
+     "sha256": "fabd5b967e0ea0875be595aeb8dd4824c887c0c785ca462d2a5d89b21df507e6",
+     "bytes": 3524
+    },
+    {
+     "theme": "dark",
+     "file": "heroes/place-lake.dark.svg",
+     "sha256": "eda4622583d83d8e7c966d40a6359c1cd1a74c7850fae22fb1960d96b713a21a",
+     "bytes": 4894
+    }
+   ]
   }
  }
 }

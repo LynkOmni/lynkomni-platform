@@ -7,7 +7,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, ROOT)
 
-KINDS = ("illustration", "chart", "diagram", "card", "share", "store", "icon-set")
+KINDS = ("illustration", "hero", "place", "chart", "diagram", "card", "share", "store", "icon-set")
 TEXT_OK = ("chart", "diagram")                       # only these may contain words; the words are real data
 ID_OK = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 BAD_ALT = re.compile(r"placeholder|todo|lorem|tbd|image of|picture of|untitled", re.I)
@@ -56,8 +56,8 @@ def need_checks(doc):
         seen_alt[a] = nid
         if not n.get("purpose") or not n.get("used_in"): out.append(f"{nid}: say what it is for (purpose and used_in)")
         if not n.get("budget_kb"): out.append(f"{nid}: needs a size budget")
-        if n.get("kind") == "illustration":
-            from visuals import scenes
+        if n.get("kind") in ("illustration", "hero", "place"):
+            from visuals import scenes, heroes  # noqa: F401
             if n.get("scene") not in scenes.SCENES: out.append(f"{nid}: scene {n.get('scene')!r} does not exist")
     return out
 

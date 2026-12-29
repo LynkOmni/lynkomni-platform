@@ -12,7 +12,7 @@ import { FIRST_OPEN_WORD, PAGE_RETRY, PageWait } from "./placeholder.js";
 export interface CountryPack { code: string; name: string; currency: string; tz: string; locale: string; ui: string; sample: boolean; card_networks: string[]; wallets: string[]; providers: string[]; em?: string[];
   ready: Record<string, { ok: boolean; message: string }>; services: { service: string; id?: string; name: string; icon: string; href?: string; state: "available" | "coming_soon" }[] }
 export interface LanguagePack { native: string; dir: "ltr" | "rtl"; texts: Record<string, string> }
-export interface Build { icons: Record<string, string>; statePictures: Record<string, Record<string, { svg: string; alt: string }>>; brand: { body: string; receipt: string; places: BrandPlaces; favicon?: { light: string; dark: string }; identity?: IdentityPictures }; pictures: { offLight: string; offDark: string; offAlt: string; newsLight?: string; newsDark?: string };
+export interface Build { /** LynkBooking's own website: its wide pictures and cards (web/emulators/build_data.py). */ bookArt?: Record<string, Record<string, string>>; icons: Record<string, string>; statePictures: Record<string, Record<string, { svg: string; alt: string }>>; brand: { body: string; receipt: string; places: BrandPlaces; favicon?: { light: string; dark: string }; identity?: IdentityPictures }; pictures: { offLight: string; offDark: string; offAlt: string; newsLight?: string; newsDark?: string };
   states: Record<string, { label: string; meaning: string }>; packs: Record<string, CountryPack>; packOrder: string[]; i18n: Record<string, LanguagePack>;
   entitlements?: Record<string, Record<string, unknown>> }
 

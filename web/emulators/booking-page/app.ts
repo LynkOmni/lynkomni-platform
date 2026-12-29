@@ -11,7 +11,7 @@ import type { UserState } from "../../../ts/src/pos.js";
 import { layoutFor } from "../../../ts/src/interfaces.js";
 import { applyLayout, turnedShape } from "../../../ts/src/turn.js";
 import { DEVICES } from "../../../ts/src/interfaces.generated.js";
-import { Country, EventLog, Words, appShortFooter, applyRoot, esc, fitToWidth, newId, pageWaiting, panelChange, panelHtml, randomBelow, stateButtons } from "../../../ts/src/emulator.js";
+import { Country, EventLog, Words, appMainFooter, applyRoot, esc, fitToWidth, newId, pageWaiting, panelChange, panelHtml, randomBelow, stateButtons } from "../../../ts/src/emulator.js";
 import type { Build, PanelState } from "../../../ts/src/emulator.js";
 import { brandMark, markFor } from "../../../ts/src/brand.js";
 import { LiveBooking, bkAt, bkDate, bkDay, bkMinute } from "../../../ts/src/booklive.js";
@@ -49,6 +49,10 @@ import type { CbRide } from "../../../ts/src/cablive.js";
 import type { mpOpen } from "../../../ts/src/bookhub.js";
 import type { MoreHub, MpOrder } from "../../../ts/src/bookmore.js";
 import type { CarPart, cpOpen } from "../../../ts/src/bookcar.js";
+import { bsCards, bsHeader, bsHero, bsMoved, bsOf, bsOthers, bsPage, bsWhy } from "../../../ts/src/booksite.js";
+import type { BsCard, BsLook, BsPage } from "../../../ts/src/booksite.js";
+import { FOOTER_EMAIL_ID } from "../../../ts/src/footer.js";
+import { outLinkHtml, wireOutLinks } from "../../../ts/src/outlink.js";
 import type { WdNeed, WhoPart, wdOpenPart } from "../../../ts/src/bookwho.js";
 import type { LrSvc, RidePart, lrOpen } from "../../../ts/src/bookride.js";
 import type { FlightView } from "../../../ts/src/flightview.js";
@@ -363,8 +367,11 @@ const look = (): BcLook => ({ t, esc, icon: (id) => icon(id), lang: W.htmlLang()
 const amount = (s: string): number | null => bfAmount(bfDigits(s).replace(/٫/g, ".").replace(/٬/g, ","), decimals());
 const ready = (): boolean => !S.realUser || (C.pack().ready["paylinks"]?.ok ?? false);
 const ways = () => paymentOptions(C.pack(), C.pack().sample).filter((m) => m.id !== "cash").map((m) => ({ id: m.id, label: m.label, icon: m.icon }));
-const address = (): string => (WD?.at ? "/booking?step=details" : P.step ? "/booking?step=pay" : RIDING && RV ? RV.address() : GOING && XV ? XV.address() : MORE && MV ? MV.address() : RENTING && CV ? CV.address() : FLYING && FV ? FV.address() : FLYING ? "/booking/flight" : bcAddress(B));
-const site = (): string => (B.place.at === "shop" && !P.step ? "shop.lynkomni.com" : "lynkomni.com");
+/** Full screen, with no phone around it: the website itself (web/emulators/dist/full/lynkomni-booking-page.html). */
+const SITE_VIEW = document.documentElement.dataset["view"] === "site";
+const address = (): string => bsMoved(stepAddress());
+const stepAddress = (): string => (WD?.at ? "/booking?step=details" : P.step ? "/booking?step=pay" : RIDING && RV ? RV.address() : GOING && XV ? XV.address() : MORE && MV ? MV.address() : RENTING && CV ? CV.address() : FLYING && FV ? FV.address() : FLYING ? "/booking/flight" : bcAddress(B));
+const site = (): string => (B.place.at === "shop" && !P.step ? "shop.lynkomni.com" : "booking.lynkomni.com");
 
 /** Money that waits to go back: only the provider's own answer, a little later here, says that it did. */
 function giveBack(id: string): void {
@@ -458,18 +465,49 @@ function body(): string {
   return bcHtml(B, view(), look());
 }
 const nav = (["back", "forward"] as const).map((k) => `<button type="button" class="navb ${k === "back" ? "bk" : "fwd"}" id="${k === "back" ? "hBack" : "hFwd"}" data-hist="${k}"`);
+// ---- LynkBooking's own website (ts/src/booksite.ts): flights at booking.lynkomni.com, and a full page for each other main service
+let SITE_MENU = false;
+const OTHER_SVC: Record<string, string> = { today: "event", mix: "", trial: "space", invite: "layout" };
+/** The service that is open; empty: the one search for everything and the person's own bookings. */
+function siteSvc(): string {
+  if (P.flight || FLYING) return "flight"; if (RIDING) return RV?.S.svc ?? "bus"; if (GOING) return XV?.S.svc ?? "local"; if (RENTING) return "car"; if (MORE && MV) return OTHER_SVC[MV.now] ?? MV.now;
+  const p = B.place, w = view(), l = p.at === "item" ? w.F.listing(p.id) : p.at === "ticket" ? ((b) => (b ? w.F.listings.find((x) => x.service === b.service) : undefined))(w.F.book.get(p.id)) : undefined; return l?.svc ?? (p.at === "results" || p.at === "map" ? B.ask.svc : "");
+}
+/** True on the first screen of a service, where the page opens on its picture. */
+function siteStart(): boolean { return !P.step && !WD?.at && (FLYING ? (FV?.S.at ?? "search") === "search" : RIDING ? (RV?.S.at ?? "search") === "search" : GOING ? XV?.S.at === "search" : RENTING ? CV?.S.at === "search" : MORE ? MV?.part().S.at === "list" && !["mix", "today", "trial", "invite"].includes(MV.now) : B.place.at === "results" && !!bsOf(B.ask.svc)); }
+/** A picture on a card stands still: it is shown as an image, never as a moving drawing. */
+const THUMB = new Map<string, string>(); function thumb(id: string): string { const k = `${id}${S.dark}`; let x = THUMB.get(k); if (!x) { x = `<img alt="" loading="lazy" decoding="async" src="data:image/svg+xml,${encodeURIComponent(DATA.bookArt![S.dark ? "dark" : "light"]![id] ?? "")}">`; THUMB.set(k, x); } return x; }
+const siteLook = (): BsLook => ({ t, esc, icon: (id) => icon(id), logo: `<span class="bk-mark">${brandMark(DATA.brand.places, "web-header", S.dark, "bk-lg", 128)}</span>`, hero: (id) => (DATA.bookArt![S.dark ? "dark" : "light"]![`hero-${id}`] ?? "").replace("<svg ", '<svg preserveAspectRatio="xMidYMax slice" '), thumb, dark: S.dark, menu: SITE_MENU,
+  langs: `<select id="bkLang" data-in="bk:lang" data-order="alpha">${W.options("", "").replace(/<option value="xx(-rtl)?">[^<]*<\/option>/g, "").replace(`value="${esc(S.lang)}"`, `value="${esc(S.lang)}" selected`)}</select>` });
+/** Cards under a search: where to fly, and houses with their whole price for one night. They change only with the language, the country and the day. */
+let IDEAS: { key: string; html: string } | null = null;
+function ideas(p: BsPage): string {
+  const key = [p.id, S.lang, S.country, S.dark, lateReady()].join(); if (IDEAS?.key === key) return IDEAS.html; const L = siteLook(); let title = "", l: BsCard[] = [];
+  if (p.id === "flights") { const V = flights(); title = t("bs_places"); l = (V?.ideas(C.pack().code) ?? []).map((x) => ({ name: x.city, sub: t("bs_one_way"), price: t("bs_from", { amount: x.price }), pic: x.pic, act: `fv:idea:${x.code}~${C.pack().code}` })); }
+  if (p.id === "stays") { const pics = ["place-lake", "place-mountains", "place-city", "place-beach", "place-oldtown", "place-savannah"], day = bkDay(bkDate(now(), C.pack().tz), 7); title = t("bs_houses"); l = F.listings.filter((x) => x.svc === "hotel" || x.svc === "accommodation").map((x, i) => ({ name: x.name, sub: t(`bc_s_${x.svc}`), price: t("bs_from", { amount: C.money(F.book.service(x.service)!.price, cur()) }), pic: pics[i % pics.length]!, act: `bc:item:${x.id}~${day}` })); }
+  const html = bsCards(L, title, l); if (l.length || !["flights", "stays"].includes(p.id)) IDEAS = { key, html }; return html;
+}
+const siteFoot = (): string => `<div class="bk-foot">${appMainFooter(W, C, DATA, (href, label) => outLinkHtml({ href, label, newTab: t("ol_new_tab") }), (label) => emailFieldHtml({ t }, { id: FOOTER_EMAIL_ID, label, text: "" }))}</div>`;
+/** What stays while a person works in a service: a step redraws only the service's own part, so the picture keeps moving and nothing jumps. */
+const siteKey = (): string => { const p = bsOf(siteSvc()); return [p?.id ?? "", p ? siteSvc() : "", siteStart(), S.lang, S.dark, S.country, SITE_MENU, S.realUser, lateReady()].join(); };
+const inner = (): string => `<div class="pwait" id="bkBody" data-wait-area data-shape="cards">${body()}</div>`;
 function page(): string {
-  return `<div class="urlbar">${nav[0]} aria-label="${esc(t("key_back"))}">${icon("ui-arrow-left")}</button>${nav[1]} aria-label="${esc(t("key_forward"))}">${icon("ui-arrow-left")}</button>${icon("ui-lock")}<span class="u">${esc(`${site()}${address()}`)}</span></div><div class="pbody"><div>${brandMark(DATA.brand.places, "web-header", S.dark, "plogo", 96)}</div>
-    <div class="pwait" data-wait-area data-shape="cards">${body()}</div>${appShortFooter(C)}</div>`;
+  const L = siteLook(), svc = siteSvc(), p = bsOf(svc), open = p && siteStart();
+  return `<div class="urlbar">${nav[0]} aria-label="${esc(t("key_back"))}">${icon("ui-arrow-left")}</button>${nav[1]} aria-label="${esc(t("key_forward"))}">${icon("ui-arrow-left")}</button>${icon("ui-lock")}<span class="u">${esc(`${site()}${address()}`)}</span></div><div class="pbody"><div class="bk">${bsHeader(L, p?.id ?? "", SITE_VIEW)}<main>${open ? `${bsHero(L, p, svc, inner())}${ideas(p)}` : `<div class="bk-main">${inner()}</div>`}${open || !p ? `${bsOthers(L, open ? p.id : "")}` : ""}${open ? bsWhy(L) : ""}</main>${siteFoot()}</div></div>`;
+}
+/** Opens a service on its own page and leaves whatever was open. */
+function goSvc(svc: string): void {
+  if (P.step === "waiting") return; P.step = null; P.flight = P.ride = P.car = P.cab = P.more = P.booking = ""; P.buy = null; FLYING = RIDING = GOING = MORE = RENTING = false; if (WD) WD.at = null; WD_FOR = null; WD_GO = ""; SITE_MENU = false; B.place = { at: "home" };
+  if (svc === "flight") { FLYING = true; if (FV) FV.act("search"); } else if (svc === "mine") act("bc:go:mine"); else if (svc === "stall") act("bc:go:stall"); else if (svc === "layout" && more()) { more()!.start("layout"); MORE = true; } else act(`bc:svc:${svc}`); draw(); const b = document.querySelector("#screen .pbody"); if (b) b.scrollTop = 0;
 }
 type Copy = { B: BcState; P: typeof P; fly: FlightView["S"] | null; ride: RidePart["S"] | null; car: CarPart["S"] | null; cab: CabPart["S"] | null; more: { now: string; S: object } | null; who: WhoPart["at"] };
-let TRAIL: ScreenTrail<Copy> | null = null, BAR: (() => void) | null = null, shown = "";
+let TRAIL: ScreenTrail<Copy> | null = null, BAR: (() => void) | null = null, shown = "", drawn = "";
 function draw(): void {
   whoKeep();
   const el = $("#screen"), was = el.querySelector(".pbody")?.scrollTop ?? 0; el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); applyRoot(el, W);
-  F.tick(); F.book.tick(); far(); el.innerHTML = page();
+  F.tick(); F.book.tick(); far(); const key = siteKey(), part = document.getElementById("bkBody"); if (part && key === drawn) { part.innerHTML = body(); const u = el.querySelector(".urlbar .u"); if (u) u.textContent = `${site()}${address()}`; } else el.innerHTML = page(); drawn = key;
   const turned = S.turn ?? "upright"; document.querySelector(".phone")?.setAttribute("data-turn", turned);   // TURN UPDATE 76.8
-  applyLayout(el, layoutFor(DEVICES, turnedShape(turned, { interface: "phone.touch", width: 390, height: 844 })));
+  applyLayout(el, layoutFor(DEVICES, SITE_VIEW ? { interface: innerWidth < 700 ? "phone.touch" : "computer.pointer", width: innerWidth, height: innerHeight } : turnedShape(turned, { interface: "phone.touch", width: 390, height: 844 })));
   const a = address() + JSON.stringify(B.place) + (FV?.S.offer ?? "") + (FV?.S.order ?? "") + (RV ? RV.S.trip + RV.S.order : "") + (CV ? CV.S.at + CV.S.rental : "") + (XV ? XV.S.svc + XV.S.at + XV.S.id : "") + (WD?.at ? `who${WD.at.act}${WD.at.id}` : ""), out = document.getElementById("address"); if (out) out.textContent = `${site()}${address()}`;
   if (a === shown) { const b = el.querySelector(".pbody"); if (b) b.scrollTop = was; }   // the same place keeps its scroll
   shown = a; wireNotices(el); wireEmails(el, { t, onEmail: (id, x) => { if (WD && id === "wdmail") { WD.S.mail = x.text; WD.S.mail_ok = x.valid; } else if (FV && id === "fvcmail") { FV.S.cmail = x.text; FV.S.cmail_ok = x.valid; } else if (FV) { FV.S.mail = x.text; FV.S.mail_ok = x.valid; } } }); wireFields(el, fieldCtx()); if (B.place.at === "chat") chatToEnd(el);
@@ -479,6 +517,7 @@ function draw(): void {
 function act(a: string): void {
   const [k = "", ...rest] = a.split(":"), v = rest.join(":");
   if (k === "notify") P.notified = true;
+  if (k === "bk") { const x = rest.slice(1).join(":"); if (rest[0] === "page") goSvc(bsPage(x)?.opens ?? "flight"); else if (rest[0] === "svc") goSvc(x); else if (rest[0] === "mine") goSvc("mine"); else { if (rest[0] === "theme") { S.dark = !S.dark; panel(); } if (rest[0] === "menu") SITE_MENU = !SITE_MENU; draw(); } return; }
   if (k === "wd") { const V = who(), r = V?.act(v); if (V && r?.do === "go") { WD_FOR = { x: { need: whoNeed(r.act)!, set: structuredClone(V.S) }, was: openBooking() }; WD_GO = r.act; act(r.act); whoKeep(); if (!LIVE) WD_FOR = null; draw(); return; } draw(); if (V?.at?.tried) document.querySelector("#screen [data-bad]")?.scrollIntoView({ block: "center" }); return; }
   if (a !== WD_GO) { whoKeep(); WD_FOR = null; }
   if (whoFirst(a)) { draw(); return; }
@@ -675,7 +714,7 @@ function panel(): void {
 function main(): void {
   setChatPictures(DATA.brand.identity);
   setBrandPlaceholders({ person: DATA.icons["ui-user"] ?? "", business: markFor(DATA.brand.places, "placeholder-picture", false).svg, cover: markFor(DATA.brand.places, "placeholder-cover", false).svg, edit: DATA.icons["ui-edit"] ?? "" });
-  S.country = DATA.packOrder[0] ?? ""; load("home_next"); panel(); draw();
+  S.country = DATA.packOrder[0] ?? ""; load("home_next"); if (SITE_VIEW) { try { S.dark = matchMedia("(prefers-color-scheme: dark)").matches; } catch { /* the light theme */ } addEventListener("resize", () => { if (!typing()) draw(); }); } FLYING = true; B.place = { at: "home" }; panel(); draw();
   TRAIL = new ScreenTrail<Copy>(HISTORY_RULES, {
     address: () => `${address()}${RIDING && !P.step && RV && RV.S.at !== "search" ? `&of=${RV.S.at === "order" ? RV.S.order : RV.S.trip}` : ""}${RENTING && !P.step && CV && CV.S.at !== "search" ? `&of=${CV.S.at === "rental" ? CV.S.rental : CV.S.cls}` : ""}${GOING && !P.step && XV && XV.S.at !== "search" ? `&of=${XV.S.at === "trip" ? XV.S.id : XV.S.kind}` : ""}${MORE && !P.step && MV && MV.part().S.at !== "list" ? `&of=${MV.part().S.id}` : ""}${"id" in B.place && !RIDING && !GOING && !MORE && !RENTING && !FLYING && !P.step ? `${address().includes("?") ? "&" : "?"}of=${B.place.id}` : ""}`, snapshot: () => structuredClone({ B, P, who: WD?.at ?? null, fly: FLYING && FV ? { ...FV.S, who: [], tried: false } : null, ride: RIDING && RV ? RV.S : null, car: RENTING && CV ? CV.S : null, cab: GOING && XV ? XV.S : null, more: MORE && MV ? { now: MV.now, S: MV.part().S } : null }), restore: (c) => { const { chats, notified, shares } = B; B = { ...c.B, chats, notified, shares, told: null }; Object.assign(P, c.P); if (WD) WD.at = c.who ? { ...c.who, tried: false } : null; FLYING = !!c.fly; const V = c.fly ? flights() : null; if (c.fly && V) V.S = { ...structuredClone(c.fly), who: V.S.who }; RIDING = !!c.ride; const T = c.ride ? rides() : null; if (c.ride && T) T.S = structuredClone(c.ride); RENTING = !!c.car; const Q = c.car ? cars() : null; if (c.car && Q) Q.S = { ...structuredClone(c.car), open: "" }; GOING = !!c.cab; const G = c.cab ? cabs() : null; if (c.cab && G) G.S = { ...structuredClone(c.cab), open: "", did: "" }; MORE = !!c.more; const N = c.more ? more() : null; if (c.more && N) { N.now = c.more.now; Object.assign(N.part().S, structuredClone(c.more.S), { open: "", did: "" }); } draw(); },   // Back changes the place, never a booking
     view: () => ({ scroll: document.querySelector("#screen .pbody")?.scrollTop ?? 0 }), putView: (v) => { const b = document.querySelector("#screen .pbody"); if (b) b.scrollTop = typeof v["scroll"] === "number" ? v["scroll"] : 0; },
@@ -693,6 +732,7 @@ function main(): void {
     else if (f.startsWith("mp:")) { more()?.input(f.slice(3), el.value, el.checked); draw(); }
     else if (f.startsWith("tp:")) { cabs()?.input(f.slice(3), el.value, el.checked); draw(); }
     else if (f.startsWith("cp:")) { cars()?.input(f.slice(3), el.value, el.checked); draw(); }
+    else if (f === "bk:lang") { S.lang = el.value; panel(); draw(); }
     else if (f.startsWith("wd:")) { if (WD?.input(f.slice(3), el.value, el.checked, el.type === "checkbox")) draw(); }
     else if (f.startsWith("lr:")) { rides()?.input(f.slice(3), el.value); draw(); }
     else if (f.startsWith("fv:") && el.tagName === "SELECT") { if (FV?.input(f.slice(3), el.value)) draw(); }
@@ -710,4 +750,4 @@ main();
 /** Every Lynk name on this page carries its plain word (catalog/names.v1.json, ts/src/names.ts). */
 watchNames(document.body, () => t);
 /** The device's own on-screen keyboard (owner, 2026-11-27): typing opens the keyboard drawn inside the device screen, never the tester's own. */
-new DeviceKeyboard(() => document.getElementById("screen"), (k) => t(k));
+new DeviceKeyboard(() => (SITE_VIEW ? null : document.getElementById("screen")), (k) => t(k));

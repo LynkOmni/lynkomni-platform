@@ -1957,6 +1957,230 @@
     "website-guides"
    ],
    "budget_kb": 12
+  },
+  {
+   "id": "hero-flights",
+   "kind": "hero",
+   "scene": "hero-flight",
+   "accent": "brand",
+   "themes": [
+    "light",
+    "dark"
+   ],
+   "alt": "An airliner above a city, clouds and mountains, with a dotted route between two places",
+   "purpose": "The moving picture behind LynkBooking's flights page (owner, 29 December 2026)",
+   "used_in": [
+    "booking-hero"
+   ],
+   "budget_kb": 36
+  },
+  {
+   "id": "hero-stays",
+   "kind": "hero",
+   "scene": "hero-stays",
+   "accent": "brand",
+   "themes": [
+    "light",
+    "dark"
+   ],
+   "alt": "A hotel, a small house and a pool beside the sea, with palm trees and a sailing boat",
+   "purpose": "The moving picture behind LynkBooking's stays page (owner, 29 December 2026)",
+   "used_in": [
+    "booking-hero"
+   ],
+   "budget_kb": 36
+  },
+  {
+   "id": "hero-cars",
+   "kind": "hero",
+   "scene": "hero-cars",
+   "accent": "brand",
+   "themes": [
+    "light",
+    "dark"
+   ],
+   "alt": "A car and a taxi on a road past trees, street lamps and mountains",
+   "purpose": "The moving picture behind LynkBooking's cars page (owner, 29 December 2026)",
+   "used_in": [
+    "booking-hero"
+   ],
+   "budget_kb": 36
+  },
+  {
+   "id": "hero-tickets",
+   "kind": "hero",
+   "scene": "hero-tickets",
+   "accent": "brand",
+   "themes": [
+    "light",
+    "dark"
+   ],
+   "alt": "A train on a long bridge above a ferry on the water and a bus on the road",
+   "purpose": "The moving picture behind LynkBooking's tickets page (owner, 29 December 2026)",
+   "used_in": [
+    "booking-hero"
+   ],
+   "budget_kb": 36
+  },
+  {
+   "id": "hero-events",
+   "kind": "hero",
+   "scene": "hero-events",
+   "accent": "brand",
+   "themes": [
+    "light",
+    "dark"
+   ],
+   "alt": "A stage with lights, a large screen, loudspeakers, instruments and balloons",
+   "purpose": "The moving picture behind LynkBooking's events page (owner, 29 December 2026)",
+   "used_in": [
+    "booking-hero"
+   ],
+   "budget_kb": 36
+  },
+  {
+   "id": "hero-tours",
+   "kind": "hero",
+   "scene": "hero-tours",
+   "accent": "brand",
+   "themes": [
+    "light",
+    "dark"
+   ],
+   "alt": "Hot-air balloons above mountains, a lake with a sailing boat, and a tent beside a fire",
+   "purpose": "The moving picture behind LynkBooking's tours page (owner, 29 December 2026)",
+   "used_in": [
+    "booking-hero"
+   ],
+   "budget_kb": 36
+  },
+  {
+   "id": "hero-restaurants",
+   "kind": "hero",
+   "scene": "hero-tables",
+   "accent": "brand",
+   "themes": [
+    "light",
+    "dark"
+   ],
+   "alt": "A set table under hanging lamps in front of a window onto the city",
+   "purpose": "The moving picture behind LynkBooking's restaurants page (owner, 29 December 2026)",
+   "used_in": [
+    "booking-hero"
+   ],
+   "budget_kb": 36
+  },
+  {
+   "id": "hero-appointments",
+   "kind": "hero",
+   "scene": "hero-visits",
+   "accent": "brand",
+   "themes": [
+    "light",
+    "dark"
+   ],
+   "alt": "A calendar with ticked days beside a clock, a salon chair and an exercise mat",
+   "purpose": "The moving picture behind LynkBooking's appointments page (owner, 29 December 2026)",
+   "used_in": [
+    "booking-hero"
+   ],
+   "budget_kb": 36
+  },
+  {
+   "id": "place-city",
+   "kind": "place",
+   "scene": "place-city",
+   "accent": "brand",
+   "themes": [
+    "light",
+    "dark"
+   ],
+   "alt": "A city beside a river with a bridge",
+   "purpose": "A kind of place on LynkBooking's cards until a business's own photo is there",
+   "used_in": [
+    "booking-card"
+   ],
+   "budget_kb": 20
+  },
+  {
+   "id": "place-beach",
+   "kind": "place",
+   "scene": "place-beach",
+   "accent": "brand",
+   "themes": [
+    "light",
+    "dark"
+   ],
+   "alt": "A beach with palm trees, a parasol and a sailing boat",
+   "purpose": "A kind of place on LynkBooking's cards until a business's own photo is there",
+   "used_in": [
+    "booking-card"
+   ],
+   "budget_kb": 20
+  },
+  {
+   "id": "place-mountains",
+   "kind": "place",
+   "scene": "place-mountains",
+   "accent": "brand",
+   "themes": [
+    "light",
+    "dark"
+   ],
+   "alt": "Snowy mountains with a tent and a hot-air balloon",
+   "purpose": "A kind of place on LynkBooking's cards until a business's own photo is there",
+   "used_in": [
+    "booking-card"
+   ],
+   "budget_kb": 20
+  },
+  {
+   "id": "place-savannah",
+   "kind": "place",
+   "scene": "place-savannah",
+   "accent": "brand",
+   "themes": [
+    "light",
+    "dark"
+   ],
+   "alt": "Grassland with acacia trees and two giraffes at sunset",
+   "purpose": "A kind of place on LynkBooking's cards until a business's own photo is there",
+   "used_in": [
+    "booking-card"
+   ],
+   "budget_kb": 20
+  },
+  {
+   "id": "place-oldtown",
+   "kind": "place",
+   "scene": "place-oldtown",
+   "accent": "brand",
+   "themes": [
+    "light",
+    "dark"
+   ],
+   "alt": "An old town with coloured houses and a clock tower",
+   "purpose": "A kind of place on LynkBooking's cards until a business's own photo is there",
+   "used_in": [
+    "booking-card"
+   ],
+   "budget_kb": 20
+  },
+  {
+   "id": "place-lake",
+   "kind": "place",
+   "scene": "place-lake",
+   "accent": "brand",
+   "themes": [
+    "light",
+    "dark"
+   ],
+   "alt": "A wooden house on a lake below the hills",
+   "purpose": "A kind of place on LynkBooking's cards until a business's own photo is there",
+   "used_in": [
+    "booking-card"
+   ],
+   "budget_kb": 20
   }
  ]
 }

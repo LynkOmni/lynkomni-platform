@@ -421,6 +421,12 @@ def cards():
     return {"cards": out, "nearLimit": {"svg": svg(near.path), "alt": near.alt}, "samples": samples}
 
 
+def book_art():
+    """The pictures of LynkBooking's own website: one wide one for each main page and one for each kind of place."""
+    with open(os.path.join(ROOT, "visuals", "needs.v1.json"), encoding="utf-8") as f:
+        return [n["id"] for n in json.load(f)["needs"] if n["kind"] in ("hero", "place")]
+
+
 def icons_used(emulator):
     """Only the icons an emulator can show go into its file (size budget): every id written in its sources and in the shared
     TypeScript it bundles, plus the five status icons and the product marks, which screens pick by name at run time."""
@@ -752,6 +758,8 @@ def main(emulator):
         **(site() if emulator in ("website", "blog-desk") else {}),
         # LynkBlog's picture (visuals spot-blog) in both themes, on the pages that draw the blog
         **({"blogArt": {th: svg(visuals.get("spot-blog", th).path) for th in ("light", "dark")}} if imports_part(emulator, "blogview.ts") else {}),
+        # LynkBooking's own website: its wide moving pictures and the cards' pictures, in both themes (visuals hero-… and place-…)
+        **({"bookArt": {th: {k: svg(visuals.get(k, th).path) for k in book_art()} for th in ("light", "dark")}} if imports_part(emulator, "booksite.ts") else {}),
         **(partner_hub() if emulator == "partner-hub" else {}),
         **(map_page() if emulator == "map-app" else {}),
         **({"deliveryShareBps": billing.SERVICE_FEES["delivery_share_bps"], "slugs": item_slugs()} if emulator == "shop-page" else {}),

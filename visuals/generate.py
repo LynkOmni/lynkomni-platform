@@ -11,12 +11,13 @@ import hashlib, json, os, re, struct, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, ROOT)
-from visuals import kit, scenes, figures, cards  # noqa: E402
+from visuals import kit, scenes, heroes, figures, cards  # noqa: E402,F401
 
 NEEDS = os.path.join(HERE, "needs.v1.json")
 OUT = os.path.join(HERE, "generated")
 TS_OUT = os.path.join(ROOT, "ts", "src", "visuals.generated.ts")
-FOLDER = {"illustration": "illustrations", "chart": "charts", "diagram": "diagrams", "card": "cards"}
+FOLDER = {"illustration": "illustrations", "chart": "charts", "diagram": "diagrams", "card": "cards", "hero": "heroes", "place": "heroes"}
+WIDE = {"hero": (1600, 720), "place": (640, 420)}
 FIGURES = {"pricing_ladder": figures.pricing_ladder, "revenue_path": figures.revenue_path, "sync_states": figures.sync_states, "vcard_tiers": cards.tier_ladder}
 
 
@@ -58,6 +59,11 @@ def svg_jobs(doc):
                 svg = kit.frame(nid, need["alt"], scenes.SCENES[need["scene"]](p))
                 rel = f"{FOLDER[kind]}/{nid}.{th}.svg"
                 text_files[rel] = svg
+                files.append({"theme": th, "file": rel})
+        elif kind in WIDE:
+            for th in need["themes"]:
+                rel = f"{FOLDER[kind]}/{nid}.{th}.svg"
+                text_files[rel] = kit.frame(nid, need["alt"], scenes.SCENES[need["scene"]](kit.Palette(th, need["accent"])), *WIDE[kind])
                 files.append({"theme": th, "file": rel})
         elif kind in ("chart", "diagram"):
             for th in need["themes"]:
