@@ -1,0 +1,11 @@
+{
+ "dir": "rtl",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "ur",
+ "native": "اردو",
+ "source_sha256": "c12386e0bc80d1e096e09e0b94b352ee5facdbc755a98219c35131ea704ae3d4",
+ "texts": {
+  "title": "LynkStation کاؤنٹر"
+ }
+}

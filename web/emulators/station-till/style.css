@@ -45,8 +45,8 @@
 .tscreen .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
 .tscreen .urgent { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 2px solid var(--status-danger-border); font-weight: 700; }
 .tscreen .acts > .card { flex: 1 1 100%; }
-.tab { inline-size: 760px; }
 .tscreen .stopall { display: flex; align-items: center; justify-content: center; gap: 8px; inline-size: 100%; min-block-size: 52px; padding: 8px 16px; border: 2px solid var(--status-danger-text); border-radius: var(--radius-control); background: var(--status-danger-bg); color: var(--text-primary); font: 700 16px var(--font-body); cursor: pointer; }
 .tscreen .foot { padding: 8px 14px 12px; border-block-start: 1px solid var(--border-subtle); background: var(--bg-base); }
 .tscreen .lines li { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-block: 6px; border-block-end: 1px solid var(--border-subtle); } .tscreen .lines li > span { min-inline-size: 0; }
 .tscreen .lines .acts { flex: none; align-items: center; margin: 0; }
+.tscreen .row .acts { gap: 8px; margin: 0; }

@@ -156,7 +156,7 @@ const KW = wireKit(KIT, { t, icon: (id) => icon(id), online: () => S.online, red
 const DM = new DeviceMode(DEVICES, "tablet");
 const DEV = wireDevice(DM, { t, icon, screen: () => document.getElementById("screen"), pad: () => document.getElementById("pad"), back: () => back(), redraw: () => draw(), rtl: () => document.getElementById("screen")?.getAttribute("dir") === "rtl" });
 let REFIT: () => void = () => undefined;
-const turnNow = (): void => turnDevice(DEVICES, { rig: $("#rig"), body: document.querySelector(".tab"), screens: [$("#screen")], turn: S.turn, width: 820, sidewaysWidth: 540, shape: { width: 1280, height: 800, device: "tablet" } }, REFIT);
+const turnNow = (): void => turnDevice(DEVICES, { rig: $("#rig"), body: document.querySelector(".tab"), screens: [$("#screen")], turn: S.turn, width: 760, sidewaysWidth: 540, shape: { width: 1280, height: 800, device: "tablet" } }, REFIT);
 function draw(): void { drawScreen(); KW.after($("#screen")); wireNotices($("#screen")); if (!GATE.open) TRAIL?.clear("staff_lock"); else TRAIL?.seen(); }
 /** Back and Forward (NAVIGATION UPDATE 102): the pumps, one pump or charger, the basket and the prices; Lock clears them. */
 let TRAIL: ScreenTrail<Partial<typeof S>> | null = null;
@@ -247,7 +247,7 @@ function main(): void {
   $("#panel").addEventListener("change", (e) => { const c = e.target as HTMLSelectElement & HTMLInputElement; if (DEV.change(c)) { panel(); draw(); return; }
     const was = S.country; if (panelChange(e.target as HTMLSelectElement, S, DATA)) panel(); if (S.country !== was) { seed(); toYard(); } if (c.dataset["ctl"] === "turn") turnNow(); draw(); });
   window.setInterval(() => { S.ticks += 1; LOG.tick(S.online, false, S.ticks, () => undefined); P.tick(); const moved = drivers(), typing = document.activeElement instanceof HTMLInputElement && !!document.activeElement.closest("#screen"); if (cards() || GATE.tick() || (moved && !typing && GATE.open && S.view !== "basket" && S.view !== "prices")) draw(); }, 400);
-  REFIT = fitRig($("#rig"), 820); turnNow();
+  REFIT = fitRig($("#rig"), 760); turnNow();
 }
 main(); startTrail();
 /** Every Lynk name on this page carries its plain word (catalog/names.v1.json, ts/src/names.ts). */

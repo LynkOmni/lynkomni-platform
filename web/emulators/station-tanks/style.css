@@ -45,4 +45,3 @@
 .tscreen .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
 .tscreen .urgent { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 2px solid var(--status-danger-border); font-weight: 700; }
 .tscreen .acts > .card { flex: 1 1 100%; }
-.tab { inline-size: 760px; }

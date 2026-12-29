@@ -1,0 +1,11 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "nl",
+ "native": "Nederlands",
+ "source_sha256": "3f55299d37204cb6bfb8da43adfb078cfe66cf5831c49a68fe5bc5136d53c076",
+ "texts": {
+  "title": "LynkStation-tanks"
+ }
+}
