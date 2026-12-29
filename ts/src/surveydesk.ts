@@ -549,7 +549,7 @@ export function svPreview(d: SurveyDesk, L: SvLook): string {
   const t = L.t, first = d.draft.questions[0]; if (!first) return "";
   if (d.preview === "basic_phone" || d.preview === "voice") return `<pre class="bussd">1/${d.draft.questions.length}. ${esc(d.qText(first, t))}\n${esc(first.type === "score" ? t("ppl_sv_prev_score") : first.type === "yes_no" ? t("ppl_sv_prev_yes_no") : t("ppl_sv_prev_rate"))}</pre>${d.preview === "voice" ? `<p class="sub">${esc(t("ppl_sv_voice_note"))}</p>` : ""}`;
   if (d.preview === "website") {   // the quiet card on the business's own website (sdk/survey-invite) and the lines to put there
-    const n = d.draft.questions.length, m = Math.max(1, Math.round(n / 4)), org = L.place, code = `<lynk-survey at="${L.at ?? "corner.shop/LOSRV-7K2M-9P4X-Q1A8"}" name="${org.replace(/["<>&]/g, "")}" questions="${n}" minutes="${m}" when="seconds:30"></lynk-survey>\n<script src="https://lynkomni.com/developers/survey/lynk-survey.en.js" defer><\/script>`;
+    const n = d.draft.questions.length, m = Math.max(1, Math.round(n / 4)), org = L.place, code = `<lynk-survey at="${L.at ?? "corner.shop/LOSRV-7K2M-9P4X-Q1A8"}" name="${org.replace(/["<>&]/g, "")}" questions="${n}" minutes="${m}" when="seconds:30"></lynk-survey>\n<script src=${'"'}https://lynkomni.com/developers/survey/lynk-survey.en.js" defer><\/script>`;
     return `<p><strong>${esc(t("ppl_sv_consent_line", { org, n, m }))}</strong></p><p class="sub">${esc(t("ppl_sv_why_asked"))}</p><pre class="bussd" dir="ltr" data-names="off">${esc(code)}</pre>`;
   }
   return `<div class="sv-q-show">${svAsk(first, null, "p", t, (x) => d.qText(x, t))}</div>`;
