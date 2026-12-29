@@ -53,6 +53,9 @@ class TypingStays(unittest.TestCase):
                     if el.get_attribute("type") == "date":   # a date box has no value until its month, day and year are all typed
                         for _ in range(3): pg.keyboard.press("ArrowLeft")
                         pg.keyboard.type("12122026", delay=20)
+                    elif el.get_attribute("type") == "time":   # the same for a time box: its hour, its minutes and AM or PM
+                        for _ in range(3): pg.keyboard.press("ArrowLeft")
+                        pg.keyboard.type("1212PM", delay=20)
                     else:
                         pg.keyboard.press("End"); pg.keyboard.type("12", delay=20)
                     pg.wait_for_timeout(60)

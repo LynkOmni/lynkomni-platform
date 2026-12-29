@@ -38,14 +38,14 @@ export function jdPerson(L: JdLook, E: JdEngines, st: JdState, a: JbApp): string
 
 interface JdBox { type?: string; must?: boolean; area?: boolean; num?: boolean; value?: string }
 function jdBox(L: JdLook, st: JdState, name: string, key: string, hint: string, o: JdBox = {}): string {
-  const id = `jd-${name.replace(/:/g, "-")}`, v = st.f[name] ?? o.value ?? "", more = `${o.must ? " data-must" : ""} data-in="jd:${name}" placeholder="${L.esc(hint)}"`;
+  const id = `jd-${name.replace(/[^\w-]/g, "-")}`, v = st.f[name] ?? o.value ?? "", more = `${o.must ? " data-must" : ""} data-in="jd:${name}" placeholder="${L.esc(hint)}"`;
   return `<label class="jo-field" for="${id}"><span>${L.esc(L.t(key))}</span>${o.area ? `<textarea id="${id}" rows="4" data-draft="jobsdesk:${name}"${more}>${L.esc(v)}</textarea>` : `<input id="${id}"${o.type ? ` type="${o.type}"` : ""}${o.num ? ' inputmode="decimal"' : ""}${more} value="${L.esc(v)}" autocomplete="off">`}</label>`;
 }
 function jdPick(L: JdLook, st: JdState, name: string, key: string, options: readonly (readonly [string, string])[], o: { must?: boolean; none?: string; sort?: boolean; n?: number } = {}): string {
-  const id = `jd-${name.replace(/:/g, "-")}`, v = st.f[name] ?? "", l = o.sort === false ? options.map(([k, w]) => ({ id: k, label: w })) : menuOrder(options.map(([k, w]) => ({ id: k, label: w })), L.lang);
+  const id = `jd-${name.replace(/[^\w-]/g, "-")}`, v = st.f[name] ?? "", l = o.sort === false ? options.map(([k, w]) => ({ id: k, label: w })) : menuOrder(options.map(([k, w]) => ({ id: k, label: w })), L.lang);
   return `<label class="jo-field" for="${id}"><span>${L.esc(L.t(key, o.n === undefined ? {} : { n: L.num(o.n) }))}</span><select id="${id}"${o.must ? " data-must" : ""}${o.sort === false ? ' data-order="fixed" data-why="steps"' : ""} data-in="jd:${name}">${o.none !== undefined ? `<option value="">${L.esc(o.none)}</option>` : ""}${l.map((x) => `<option value="${L.esc(x.id)}"${x.id === v ? " selected" : ""}>${L.esc(x.label)}</option>`).join("")}</select></label>`;
 }
-const jdTick = (L: JdLook, st: JdState, name: string, key: string, must = false, say = ""): string => `<label class="jo-tick"><input type="checkbox" id="jd-${name.replace(/:/g, "-")}"${must ? " data-must" : ""}${say ? ` data-must-say="${L.esc(say)}"` : ""} data-in="jd:${name}"${st.f[name] ? " checked" : ""}><span>${L.esc(L.t(key))}</span></label>`;
+const jdTick = (L: JdLook, st: JdState, name: string, key: string, must = false, say = ""): string => `<label class="jo-tick"><input type="checkbox" id="jd-${name.replace(/[^\w-]/g, "-")}"${must ? " data-must" : ""}${say ? ` data-must-say="${L.esc(say)}"` : ""} data-in="jd:${name}"${st.f[name] ? " checked" : ""}><span>${L.esc(L.t(key))}</span></label>`;
 const jdSend = (L: JdLook, act: string, key: string, name = ""): string => juBtn(L, act, key, "jo-main", name, " data-send");
 const jdForm = (inner: string): string => `<section class="jo-card" data-form>${inner}</section>`;
 const jdDl = (L: JdLook, rows: [string, string][]): string => `<dl class="jd-dl">${rows.map(([k, v]) => `<div><dt>${L.esc(k)}</dt><dd>${v}</dd></div>`).join("")}</dl>`;

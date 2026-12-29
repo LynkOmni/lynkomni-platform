@@ -6541,8 +6541,7 @@
      "id": "fraud_signals",
      "leader": "Finds fake and mass applications",
      "lynkomni": "Signs shown to the hiring team as Please check, never an accusation and never a refusal",
-     "built": false,
-     "build_in": "8B"
+     "built": true, "where": "ts/src/jobslive.ts signs"
     },
     {
      "id": "other_sites",
