@@ -210,6 +210,8 @@ def vectors():
     w3 = [{"id": "a", "at": 5, "qty_milli": 2000}, {"id": "b", "at": 3, "qty_milli": 3000}, {"id": "c", "at": 9, "qty_milli": 1000}, {"id": "d", "at": 3, "qty_milli": 1000}]
     out["ahead"] = {"not_yet": [{"day": d, "today": 100, "out": MA.not_yet(d, 100)} for d in (None, 99, 100, 101)], "day": [{"day": d, "today": 100, "moved": m, "out": MA.day_problem(d, 100, m)} for d, m in ((101, False), (100, False), (100, True), (99, True), (465, False), (466, False), (1.5, False))],
                     "price": [{"asked": a, "now": b, "out": MA.price(a, b)} for a, b in ((500, 700), (500, 300))], "serve": [{"waiting": w3, "free": f, "out": MA.serve(w3, f)} for f in (None, 0, 3000, 3999, 4000, 6500, 9000)]}
+    so = [{"step": st, "late": l, "problem": p} for st, l, p in (("received", True, False), ("received", False, True), ("received", False, False), ("received", False, False), ("received", True, True), ("refused", False, False), ("lapsed", False, False), ("placed", False, False))]
+    out["standing"] = [{"orders": x, "out": M.standing(x)} for x in ([], so[:4], so[:5], so)]
     from core import market_items as MIT
     good = {"name": "Tea", "category": "pantry", "price": 500}
     its = [good, {}, {**good, "name": "x" * 121}, {**good, "price": 0}, {**good, "price": 1.5}, {**good, "on_hand_milli": -1}, {**good, "on_hand_milli": 0, "unit": {"qty_milli": 500, "per": "kg"}}, {**good, "unit": {"qty_milli": 0, "per": "kg"}}, {**good, "unit": {"qty_milli": 5, "per": "oz"}}, {**good, "ways": ["pickup"]}, {**good, "ways": []}, {**good, "ways": ["online"]}, {**good, "code": "123"}, {**good, "code": "5901234123457"}, {**good, "text": "y" * 2001}, {**good, "category": "moon", "price": None}]

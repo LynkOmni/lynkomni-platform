@@ -764,5 +764,20 @@
  "mkd_i_e_here": "This kind needs a licence, or is not open in your country yet.",
  "mkd_i_e_by": "Type a number above zero. A percentage is at most {n}.",
  "mkd_i_found": "Already in your stock: {name}",
- "mkd_i_use": "Use its name and price"
+ "mkd_i_use": "Use its name and price",
+ "mkd_s_slip": "Packing slip",
+ "mkd_s_slip_note": "It shows the order's code and what to pack, never who ordered or where it goes.",
+ "mkd_s_gift": "This is a gift. No prices are printed.",
+ "mkd_s_qty": "Number",
+ "mkd_s_left": "Left from one sale",
+ "mkd_s_left_note": "After LynkOmni's share. The payment partner takes its own fee too.",
+ "mkd_s_doing": "How the shop is doing",
+ "mkd_s_late": "Ready later than promised",
+ "mkd_s_refused": "Refused or not answered",
+ "mkd_s_prob": "With a problem",
+ "mkd_s_of": "{n} of {m} orders",
+ "mkd_s_few": "Too few orders to say yet.",
+ "mkd_s_late_how": "Give yourself more time when you accept an order.",
+ "mkd_s_refused_how": "Keep the numbers in stock right, and set the days you are away.",
+ "mkd_s_prob_how": "Compare the item with its page before it leaves."
 }

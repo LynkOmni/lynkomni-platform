@@ -261,6 +261,7 @@
  "seller_figures": {
   "rule": "A shop sees what buyers looked for, saw and bought from its own shop, never another shop's and never who. Visits are counted once a day for each item; the mark that keeps one visit from counting twice is a digest and is deleted when its day ends. Fewer than five visits is shown as fewer than five, and a searched word shows only from five visits and never when it holds a number to call, an email or a web address. An ended order is not a sale. Nothing is compared when the earlier period is too small.",
   "days": 28,
+  "standing": "How the shop is doing (LynkMarket options, piece 11): of the orders of these days, how many were ready later than promised, refused or not answered, and had a problem, each with what helps. Only the shop sees it; it never moves an item in the finding, and too few orders say nothing.",
   "smallest": 5,
   "most_words": 10,
   "longest_word": 60,

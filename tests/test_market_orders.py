@@ -181,7 +181,7 @@ class Orders(unittest.TestCase):
 
     def test_a_shared_list_shows_the_items_and_never_whose_it_is(self):
         l = self.k.new_list("b1", "Party"); self.k.save("b1", l, self.rice); self.k.save("b1", l, self.oil); self.k.save("b1", l, self.oil); code = self.k.share_list("b1", l)
-        self.k.take_down(self.m, self.oil); self.assertEqual(self.k.shared_list(code), {"name": "Party", "items": [self.rice]}); self.assertNotIn(code, json.dumps(self.k.lists))
+        self.k.take_down(self.m, self.oil); self.assertEqual(self.k.shared_list(code), {"name": "Party", "items": [self.rice], "adds": False, "got": [], "mine": []}); self.assertNotIn(code, json.dumps(self.k.lists, default=sorted))
         with self.assertRaises(ValueError): self.k.save("b2", l, self.rice)
         self.k.share_list("b1", l, on=False); self.assertIsNone(self.k.shared_list(code)); self.assertIsNone(self.k.shared_list(None))
 

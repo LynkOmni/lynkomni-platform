@@ -260,6 +260,13 @@ export function mkShopNext(step: MkStep, way: string): MkShopAct[] {
   }
 }
 export const mkFewer = (n: number): boolean => n > 0 && n < MARKET.seller_figures.smallest;
+export interface MkStanding { kind: "late" | "refused" | "problem"; n: number | null; of: number | null }
+/** One shop's orders of the days shown: ready later than promised, refused or not answered, with a problem; null while they are too few. */
+export function mkStanding(orders: readonly { step: string; late: boolean; problem: boolean }[]): MkStanding[] {
+  const taken = orders.filter((o) => ["ready", "on_the_way", "received", "failed"].includes(o.step)), got = orders.filter((o) => o.step === "received");
+  const row = (kind: MkStanding["kind"], of: typeof orders, f: (o: (typeof orders)[number]) => boolean): MkStanding => (of.length >= MARKET.seller_figures.smallest ? { kind, n: of.filter(f).length, of: of.length } : { kind, n: null, of: null });
+  return [row("late", taken, (o) => o.late), row("refused", orders, (o) => o.step === "refused" || o.step === "lapsed"), row("problem", got, (o) => o.problem)];
+}
 export const mkPerHundred = (part: number, all: number): number | null => (all >= MARKET.seller_figures.smallest && part <= all ? mkHalfUp(1000n * BigInt(part), BigInt(all)) : null);
 export function mkChange(now: number, before: number): number | null {
   if (before < MARKET.seller_figures.smallest) return null;

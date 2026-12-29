@@ -1444,7 +1444,7 @@ function otSell(o: OtOrder, total: number): void {
 }
 const otLineOf = (l: OtOrder["lines"][number]): number => lineTotal(l.qtyMilli, l.price, 0);
 const mdDecimals = (): number => new Intl.NumberFormat("en", { style: "currency", currency: pack().currency }).resolvedOptions().maximumFractionDigits ?? 2;
-const mdLook = (): DdLook => ({ t, esc, icon: (id) => icon(id, "ic fwd"), lang: locale(), dir: $("#display").dir === "rtl" ? "rtl" : "ltr", money: (n, c) => formatMoney(n, c, locale()), online: online(), now: nowS(), decimals: mdDecimals(),
+const mdLook = (): DdLook => ({ ...(DATA.storefront ? { shareBps: DATA.storefront.share_bps.free ?? 0 } : {}), t, esc, icon: (id) => icon(id, "ic fwd"), lang: locale(), dir: $("#display").dir === "rtl" ? "rtl" : "ltr", money: (n, c) => formatMoney(n, c, locale()), online: online(), now: nowS(), decimals: mdDecimals(),
   num: (n, d = 0) => new Intl.NumberFormat(locale(), { minimumFractionDigits: d, maximumFractionDigits: d }).format(n), clock: (s) => new Intl.DateTimeFormat(locale(), { timeZone: pack().tz, day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }).format(s * 1000),
   country: S.country, get countries() { const name = countryNamer(locale(), DATA.packs as unknown as FieldCtx["packs"], t("sample_country")); return DATA.packOrder.map((code) => ({ code, name: name(code) })); } });
 /** LynkAssist's chat (ts/src/rianview.ts) with the whole screen to itself, from the page's later part; its models are a sample here. */

@@ -470,6 +470,13 @@ def coach(x):
     return [{"kind": k, **out[k]} for k in COACH["kinds"] if k in out][:COACH["most"]]
 
 
+def standing(orders):
+    """[{kind, n, of}] for one shop's orders of the days shown, n and of None while they are too few. orders: [{step, late, problem}]."""
+    taken = [o for o in orders if o["step"] in ("ready", "on_the_way", "received", "failed")]; got = [o for o in orders if o["step"] == "received"]
+    rows = (("late", taken, lambda o: o["late"]), ("refused", orders, lambda o: o["step"] in ("refused", "lapsed")), ("problem", got, lambda o: o["problem"]))
+    return [{"kind": k, "n": sum(bool(f(o)) for o in of), "of": len(of)} if len(of) >= FIGURES["smallest"] else {"kind": k, "n": None, "of": None} for k, of, f in rows]
+
+
 def coach_words(looked, names):
     """Words that buyers look for and that no name in the shop says, in the order given."""
     have = [words(n) for n in names]

@@ -15,7 +15,7 @@ export interface MidItem { id: string; name: string; text: string; category: str
 export interface MidDesk { currency: string; items: MidItem[]; stock: readonly { code: string; name: string; price: number }[] }
 export interface MidRow { id: string; was: Partial<MidItem>; now: Partial<MidItem> }
 export type MidAsk = { what: "items"; rows: (MitItem & { listing?: string })[]; one: boolean } | { what: "items_change"; ids: string[]; change: MitChange } | { what: "items_undo" };
-export interface MidLook { t: (k: string, v?: Record<string, string | number>) => string; esc: (s: string) => string; num: (n: number, digits?: number) => string; lang: string; money: (minor: number, currency: string) => string; parse: (text: string) => number | null; decimals: number; online: boolean }
+export interface MidLook { t: (k: string, v?: Record<string, string | number>) => string; esc: (s: string) => string; num: (n: number, digits?: number) => string; lang: string; money: (minor: number, currency: string) => string; parse: (text: string) => number | null; decimals: number; online: boolean; /** LynkOmni's share of a sale on the shop's plan, in basis points (services/billing.py). */ shareBps?: number }
 
 const MID = MARKET.items, MID_WAY: Record<string, string> = { pickup: "mk_w_pickup", delivery: "mk_w_delivery", at_business: "mk_w_at_business", at_customer: "mkd_at_buyer", online: "mk_w_online" };
 const MID_WHY: Record<string, string> = { name: "mkd_i_e_name", name_long: "mkd_i_e_name", category: "mkd_i_e_kind", price: "mkd_o_e_price", stock: "mkd_o_e_stock", unit: "mkd_i_e_unit", ways: "mkd_i_e_ways", code: "mkd_o_e_code", text_long: "mkd_i_e_text", double: "mkd_i_e_double", not_here: "mkd_i_e_here" };
@@ -66,6 +66,11 @@ export class ItemsDesk {
       <section class="card" data-form><label class="ms-field" for="midFind"><span>${esc(t("mkd_i_find"))}</span><input class="text" id="midFind" type="search" autocomplete="off" data-in="ms:i:find" data-recents="items" placeholder="${esc(t("p_rice"))}" value="${esc(this.query)}"></label><label class="ms-field" for="midOnly"><span>${esc(t("mk_filters"))}</span><select class="text" id="midOnly" data-in="ms:i:only" data-order="fixed" data-why="most_used">${opt("", "ntf_all")}${opt("on", "mkd_i_on")}${opt("off", "mkd_i_off")}${opt("out", "mk_out")}</select></label><div class="ms-acts">${btn("look", "mk_search")}</div></section>
       ${rows ? `<div class="ms-acts">${btn("all", "mkd_i_all")}${n ? `${btn("change", "mkd_i_change", true)}<span class="mid-n" role="status">${esc(t("mkd_i_chosen", { n: o.num(n) }))}</span>` : ""}</div><ul class="list card" data-order="alpha" data-label=".nm">${rows}</ul>` : `<div class="card ms-empty"><p><strong>${esc(t("mk_none"))}</strong></p></div>`}`;
   }
+  /** What stays with the shop from one sale at this price, said while the price is being set. */
+  private left(o: MidLook): string {
+    const n = o.parse(this.f.price); if (!n || n < 1 || o.shareBps === undefined) return ""; const left = n - Number((BigInt(n) * BigInt(o.shareBps) + 5000n) / 10000n);
+    return `<p class="mid-left" role="status"><strong>${o.esc(`${o.t("mkd_s_left")}: ${o.money(left, this.d.currency)}`)}</strong><span class="sub">${o.esc(o.t("mkd_s_left_note"))}</span></p>`;
+  }
   /** No way ticked at all is a problem of its own; the rules read an empty list as every way. */
   private wrong(x: MitItem): string[] { const p = mitProblems(x); return x.ways && !x.ways.length && !p.includes("ways") ? [...p, "ways"] : p; }
   private one(o: MidLook, off: string, btn: (a: string, w: string, m?: boolean, x?: string) => string): string {
@@ -74,7 +79,7 @@ export class ItemsDesk {
     return `<section class="card" data-form><h2${f.listing ? ` data-names="off"` : ""}>${esc(f.listing ? this.d.items.find((x) => x.id === f.listing)?.name ?? f.name : t("mkd_o_add"))}</h2>${box("midCode", "code", "barcode", f.code, "4006381333931", ' inputmode="numeric" dir="ltr"')}${hit ? `<p role="status">${esc(t("mkd_i_found", { name: hit.name }))}</p><div class="ms-acts">${btn("fill", "mkd_i_use")}</div>` : ""}
       ${box("midName", "name", "mkd_o_name", f.name, t("p_rice"), ` data-must maxlength="${MID.longest_name}"`)}
       <label class="ms-field" for="midKind"><span>${esc(t("mkd_i_kind"))}</span><select class="text" id="midKind" data-in="ms:i:category" data-must data-order="alpha"><option value="" data-place="first">–</option>${this.kinds(o).map(([v, w]) => `<option value="${v}"${v === f.category ? " selected" : ""}>${esc(w)}</option>`).join("")}</select></label>${bad.includes("category") ? noticeHtml(t, { level: "error", text: this.why("category", o), field: "midKind", how: t("mkd_choose") }) : ""}
-      ${box("midPrice", "price", "mk_price", f.price, o.num(25), ' data-must inputmode="decimal" dir="ltr"')}
+      ${box("midPrice", "price", "mk_price", f.price, o.num(25), ' data-must inputmode="decimal" dir="ltr"')}${this.left(o)}
       <div class="mid-two">${box("midAmount", "amount", "mkd_i_amount", f.amount, o.num(1), ' inputmode="decimal" dir="ltr"')}<label class="ms-field" for="midPer"><span>${esc(t("mkd_i_unit"))}</span><select class="text" id="midPer" data-in="ms:i:per" data-order="fixed" data-why="most_used">${MARKET.compare.units.map((u) => `<option value="${u}"${u === f.per ? " selected" : ""}>${esc(this.unitWord(u, o))}</option>`).join("")}</select></label></div>
       ${box("midStock", "stock", "mkd_i_stock", f.stock, "10", ' inputmode="numeric" dir="ltr"')}
       <label class="ms-field" for="midWords"><span>${esc(t("mkd_i_words"))}</span><textarea class="text" id="midWords" rows="4" dir="auto" maxlength="${MID.longest_text}" data-draft data-in="ms:i:text" placeholder="${esc(t("mk_tell_hint"))}">${esc(f.text)}</textarea></label>

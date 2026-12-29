@@ -762,7 +762,9 @@ number under the product's barcode; `facts`: allergens, how long hot food may wa
         for (a, d, h), r in s.words.items():
             if a == m and d in spans["now"]: w = words.setdefault(h, {"n": 0, "word": None}); w["n"] += r["n"]; w["word"] = r["word"] or w["word"]
         top = sorted(({"word": w["word"], "visits": w["n"]} for w in words.values() if w["word"] and w["n"] >= M.FIGURES["smallest"]), key=lambda w: (-w["visits"], w["word"]))
-        return {"days": n, "items": sorted(rows, key=lambda r: (-r["money"], -(r["seen"] or 0), r["name"])), "words": top[:M.FIGURES["most_words"]], "few_words": len(words) > len(top),
+        mine = [o for o in s.orders.values() if o["merchant"] == m and o["placed_at"] and int(o["placed_at"] // M.DAY) in spans["now"]]; trouble = {p["order"] for p in s.problems.values() if p["merchant"] == m}
+        doing = M.standing([{"step": o["step"], "late": o.get("late_told") is not None or bool(o.get("ready_at") and o.get("ready_by") and o["ready_at"] > o["ready_by"]), "problem": o["id"] in trouble} for o in mine])
+        return {"days": n, "standing": doing, "items": sorted(rows, key=lambda r: (-r["money"], -(r["seen"] or 0), r["name"])), "words": top[:M.FIGURES["most_words"]], "few_words": len(words) > len(top),
                 "add_words": M.coach_words([w["word"] for w in top], [x["name"] for x in s.listings.values() if x["merchant"] == m and x["live"]])}
 
     # ---- regular orders, only under the buyer's own instruction

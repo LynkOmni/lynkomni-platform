@@ -28749,6 +28749,176 @@
    }
   ]
  },
+ "standing": [
+  {
+   "orders": [],
+   "out": [
+    {
+     "kind": "late",
+     "n": null,
+     "of": null
+    },
+    {
+     "kind": "refused",
+     "n": null,
+     "of": null
+    },
+    {
+     "kind": "problem",
+     "n": null,
+     "of": null
+    }
+   ]
+  },
+  {
+   "orders": [
+    {
+     "step": "received",
+     "late": true,
+     "problem": false
+    },
+    {
+     "step": "received",
+     "late": false,
+     "problem": true
+    },
+    {
+     "step": "received",
+     "late": false,
+     "problem": false
+    },
+    {
+     "step": "received",
+     "late": false,
+     "problem": false
+    }
+   ],
+   "out": [
+    {
+     "kind": "late",
+     "n": null,
+     "of": null
+    },
+    {
+     "kind": "refused",
+     "n": null,
+     "of": null
+    },
+    {
+     "kind": "problem",
+     "n": null,
+     "of": null
+    }
+   ]
+  },
+  {
+   "orders": [
+    {
+     "step": "received",
+     "late": true,
+     "problem": false
+    },
+    {
+     "step": "received",
+     "late": false,
+     "problem": true
+    },
+    {
+     "step": "received",
+     "late": false,
+     "problem": false
+    },
+    {
+     "step": "received",
+     "late": false,
+     "problem": false
+    },
+    {
+     "step": "received",
+     "late": true,
+     "problem": true
+    }
+   ],
+   "out": [
+    {
+     "kind": "late",
+     "n": 2,
+     "of": 5
+    },
+    {
+     "kind": "refused",
+     "n": 0,
+     "of": 5
+    },
+    {
+     "kind": "problem",
+     "n": 2,
+     "of": 5
+    }
+   ]
+  },
+  {
+   "orders": [
+    {
+     "step": "received",
+     "late": true,
+     "problem": false
+    },
+    {
+     "step": "received",
+     "late": false,
+     "problem": true
+    },
+    {
+     "step": "received",
+     "late": false,
+     "problem": false
+    },
+    {
+     "step": "received",
+     "late": false,
+     "problem": false
+    },
+    {
+     "step": "received",
+     "late": true,
+     "problem": true
+    },
+    {
+     "step": "refused",
+     "late": false,
+     "problem": false
+    },
+    {
+     "step": "lapsed",
+     "late": false,
+     "problem": false
+    },
+    {
+     "step": "placed",
+     "late": false,
+     "problem": false
+    }
+   ],
+   "out": [
+    {
+     "kind": "late",
+     "n": 2,
+     "of": 5
+    },
+    {
+     "kind": "refused",
+     "n": 2,
+     "of": 8
+    },
+    {
+     "kind": "problem",
+     "n": 2,
+     "of": 5
+    }
+   ]
+  }
+ ],
  "items": {
   "one": [
    {
