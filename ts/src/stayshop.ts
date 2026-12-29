@@ -15,12 +15,12 @@ export type StWant = (typeof SY.wants)[number]; export type StPart = (typeof SY.
 export interface StRoom { id: string; name: string; beds: readonly { kind: StBed; n: number }[]; m2: number; fits: number; /** Beds or cots that can be put in for children. */ young: number; view: (typeof SY.views)[number] | ""; has: readonly StRoomHas[]; units: string[] }
 /** One way a room is sold: its own price and rules on the engine, on the same units as the others. */
 export interface StRate { id: string; room: string; service: string; board: StBoard; /** What the meals cost for one grown-up and one night. */ meal: number; cancel: StCancel; there: boolean; later: boolean }
-export interface StExtra { kind: StExtraKind; price: number; per: (typeof SY.extras.per)[number]; most: number }
-export interface StSaid { as: StAs; t: number; score: number; good: string; bad: string; lang: string; reply: string }
+export interface StExtra { kind: StExtraKind; /** The house's own name for it. */ name?: string; price: number; per: (typeof SY.extras.per)[number]; most: number }
+export interface StSaid { /** With whom, when the guest said it. */ as: StAs | ""; t: number; score: number; good: string; bad: string; lang: string; reply: string }
 export interface StHouse {
-  id: string; place: string; name: string; kind: StKind; stars: number; city: string; area: string; at: readonly [number, number]; middle_m: number; about: string; has: readonly StHas[]; checked: boolean;
+  id: string; place: string; name: string; handle?: string; kind: StKind; stars: number; city: string; area: string; at: readonly [number, number]; middle_m: number; about: string; has: readonly StHas[]; checked: boolean;
   rules: { enter: number; leave: number; children: boolean; pets: boolean; smoking: boolean; parties: boolean; quiet: readonly [number, number] | null; deposit: number; cards: boolean };
-  score: { n: number; tenths: number; parts: Readonly<Record<StPart, number>> } | null; said: readonly StSaid[]; near: readonly { name: string; m: number }[]; rooms: StRoom[]; rates: StRate[]; extras: readonly StExtra[]; asks: readonly { q: string; a: string }[]; pics: readonly string[]; /** What the house takes off for a guest who slept there before, in hundredths of a percent. */ regular_bp?: number;
+  score: { n: number; tenths: number; parts: Readonly<Partial<Record<StPart, number>>> } | null; said: readonly StSaid[]; near: readonly { name: string; m: number }[]; rooms: StRoom[]; rates: StRate[]; extras: readonly StExtra[]; asks: readonly { q: string; a: string }[]; pics: readonly string[]; /** What the house takes off for a guest who slept there before, in hundredths of a percent. */ regular_bp?: number;
 }
 export interface StAsk { date: string; nights: number; rooms: number; adults: number; /** Ages of the children. */ young: readonly number[]; pets: boolean }
 export interface StGroup { guests: number; young: number[] }
@@ -69,6 +69,10 @@ export class LiveStays {
       if (!s.ok) throw new Error(s.why); const rate: StRate = { id: `${x.id}-${i + 1}`, room: r.room, service: s.id!, board: r.board, meal: r.meal, cancel: r.cancel, there: r.there, later: r.cancel === "free" }, e = { h, r: rate, room }; h.rates.push(rate); this.rateAt.set(rate.id, e); this.rateAt.set(`s:${s.id!}`, e); });
     this.houses.push(h); return h;
   }
+
+  /** A house as its own cloud keeps it: its rooms and prices are services of the engine already. */
+  put(h: StHouse): void { this.houses = [...this.houses.filter((x) => x.id !== h.id), h]; for (const r of h.rates) { const e = { h, r, room: h.rooms.find((q) => q.id === r.room)! }; this.rateAt.set(r.id, e); this.rateAt.set(`s:${r.service}`, e); } }
+  rateOf(service: string): StRate | undefined { return this.byService(service)?.r; }
 
   // ---- the price
   private to(a: Pick<StAsk, "date" | "nights">, g: StGroup): BkAsk { return { date: a.date, nights: a.nights, guests: g.guests + g.young.length, young: g.young }; }
@@ -126,7 +130,7 @@ export class LiveStays {
   bookings(o: StOrder): Bk[] { return o.rooms.map((r) => this.B.get(r.booking)!); }
   lines(o: Pick<StOrder, "extras" | "cover" | "off">, quotes: readonly BkQuote[]): StLine[] {
     const by = new Map<string, StLine>(), put = (what: StLine["what"], tag: string, n: number, amount: number): void => { const x = by.get(`${what}|${tag}`); if (x) { x.n += n; x.amount += amount; } else by.set(`${what}|${tag}`, { what, tag, n, amount }); };
-    for (const q of quotes) for (const l of q.lines) if (l.what === "tax") put(l.tag.startsWith("meal:") ? "meal" : "tax", l.tag.replace("meal:", ""), l.n, l.amount); else put("rooms", "", l.what === "night" ? 1 : 0, l.amount); for (const e of o.extras) put("extra", e.kind, e.n, e.amount); if (o.cover) put("cover", o.cover.insurer, 1, o.cover.amount); if (o.off) put("code", o.off.ref === "regular" ? "regular" : "", 1, -o.off.amount); return [...by.values()];
+    for (const q of quotes) for (const l of q.lines) if (l.what === "add") continue; else if (l.what === "code") put("code", "", 1, l.amount); else if (l.what === "tax") put(l.tag.startsWith("meal:") ? "meal" : "tax", l.tag.replace("meal:", ""), l.n, l.amount); else put("rooms", "", l.what === "night" ? 1 : 0, l.amount); for (const e of o.extras) put("extra", e.kind, e.n, e.amount); if (o.cover) put("cover", o.cover.insurer, 1, o.cover.amount); if (o.off) put("code", o.off.ref === "regular" ? "regular" : "", 1, -o.off.amount); return [...by.values()];
   }
   total(o: StOrder): number { return sum(this.lines(o, this.bookings(o).filter((b) => !["cancelled", "released"].includes(b.state)).map((b) => b.quote)).map((l) => l.amount)); }
   paidIn(o: StOrder): number { return sum(o.paid.map((p) => p.amount)); }
@@ -226,15 +230,18 @@ export class LiveStays {
   }
   /** The days a guest may still leave on, before the last one; today too when the house did not put right what was wrong. */
   lastDays(id: string, none = false): string[] { const o = this.get(id); if (!this.here(o)) return []; const h = this.house(o.house)!, z = this.B.place(h.place)!.zone, { from, to } = this.days(o), out: string[] = []; for (let d = none ? from : bkDay(from, 1); d < to; d = bkDay(d, 1)) if (bkAt(d, h.rules.leave, z) > this.B.now() || (none && d === bkDate(this.B.now(), z))) out.push(d); return out; }
-  private cut(b: Bk, rate: string, date: string, none: boolean): BkQuote {
+  /** The price of a stay that ends on this day; `none`: the house keeps nothing of the rest. */
+  cut(b: Bk, rate: string, date: string, none: boolean): BkQuote {
     const keep = none ? 0 : SY.leave_early.keeps[this.rate(rate)!.r.cancel], night = b.quote.lines.filter((l) => l.what === "night"), rest = night.filter((l) => l.tag >= date), kept = rest.slice(0, keep < 0 ? rest.length : keep), slept = night.filter((l) => l.tag < date), q = this.B.quote(b.service, { ...b.ask, nights: slept.length });
-    const tax = b.quote.lines.filter((l) => l.what === "tax").flatMap((l) => { const w = typeof q === "string" ? undefined : q.lines.find((x) => x.what === "tax" && x.tag === l.tag); return w ? [{ ...w, amount: Math.min(w.amount, l.amount) }] : []; }), lines = [...slept, ...kept, ...tax]; return { ...b.quote, lines, total: sum(lines.map((l) => l.amount)) };
+    const part = [...slept, ...kept].reduce((n, l) => n + l.amount, 0), all = night.reduce((n, l) => n + l.amount, 0), less = b.quote.lines.filter((l) => !["night", "tax"].includes(l.what)).map((l) => (l.amount < 0 ? { ...l, amount: -Math.floor((-l.amount * part * 2 + all) / (2 * all)) } : l));      // what was taken off counts for the nights that are paid
+    const tax = b.quote.lines.filter((l) => l.what === "tax").flatMap((l) => { const w = typeof q === "string" ? undefined : q.lines.find((x) => x.what === "tax" && x.tag === l.tag); return w ? [{ ...w, amount: Math.min(w.amount, l.amount) }] : []; }), lines = [...slept, ...kept, ...tax, ...less]; return { ...b.quote, lines, total: sum(lines.map((l) => l.amount)) };
   }
   /** Leaving before the last night, to the smallest unit of money: what the nights slept cost, what the house keeps and what goes back. */
   leaving(id: string, date: string, none = false): { slept: number; keeps: number; back: number } | null {
     const o = this.get(id); if (!this.here(o) || !this.lastDays(id, none).includes(date)) return null; const l = this.bookings(o), full = l.map((b, i) => this.cut(b, o.rooms[i]!.rate, date, none)), bare = l.map((b, i) => this.cut(b, o.rooms[i]!.rate, date, true)), at = (q: BkQuote[]): number => sum(q.map((x) => x.total)), rest = this.total(o) - at(l.map((b) => b.quote)), now = at(full) + rest;
     return { slept: at(bare), keeps: at(full) - at(bare), back: Math.max(0, this.paidIn(o) - sum(o.back.map((b) => b.amount)) - o.owed - now) };
   }
+  endOf(b: Bk, date: string): number { const s = this.B.service(b.service)!, z = this.B.place(s.place)!.zone; return Math.max(b.from + 60, this.B.now(), bkAt(date, s.leave, z)); }
   leave(id: string, date: string, back: number, none = false): StRes {
     const o = this.get(id), x = this.leaving(id, date, none); if (!o || !x) return stNo("not_now"); if (x.back !== back) return stNo("changed"); const h = this.house(o.house)!, z = this.B.place(h.place)!.zone, l = this.bookings(o).map((b, i) => ({ b, q: this.cut(b, o.rooms[i]!.rate, date, none) }));
     for (const { b, q } of l) this.B.endsAt(b.id, Math.max(b.from + 60, this.B.now(), bkAt(date, h.rules.leave, z)), q, this.by); o.ask = { ...o.ask, nights: Math.round((Date.parse(date) - Date.parse(o.ask.date)) / 86_400_000) }; this.say(o, "leaves_early"); this.level(o); return { ok: true, id };

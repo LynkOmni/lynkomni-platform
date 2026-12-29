@@ -9,12 +9,30 @@ import type { LiveOffers, OfAsk, OfItem, OfSvc } from "./offershop.js";
 import type { SoLine, SoOrder } from "./shoporder.js";
 
 export interface OcPay { order: string; amount: number; /** The code of LynkCart's page. */ code: string; until: number }
-interface OcQuestion { id: string; q: string; a: string | null; mine?: boolean }
+export interface OcQuestion { id: string; q: string; a: string | null; mine?: boolean }
 const OC_PIC: Record<OfSvc, string> = { tour: "walk", class: "yoga", table: "table", appointment: "hair", space: "meeting", ride: "car", event: "stage", cinema: "screen" };
-export class OfferCloud {
-  /** What waits for its payment, by order. */ readonly waits = new Map<string, OcPay>(); private looks = new Map<string, { op: string; a: Record<string, unknown> }>(); private asks = new Map<string, OcQuestion[]>(); private keys = new Map<string, string>(); saved = new Set<string>();
+/** What every full page asks of the cloud about an order (services/booking_orders.py): paying it alone or in parts, booking it, what cancelling costs, cancelling, and a message. */
+export abstract class OrderCloud {
+  /** What waits for its payment, by order. */ readonly waits = new Map<string, OcPay>(); protected looks = new Map<string, { op: string; a: Record<string, unknown>; seen?: number }>(); saved = new Set<string>();
+  constructor(protected C: BookCloud) {}
+  abstract mirror(): void;
+  protected at(id: string): { m: string; x: BdOrder } | null { for (const [m, l] of this.C.orders) { const x = l.find((y) => y.id === id); if (x) return { m, x }; } return null; }
+  protected link(id: string, r: BdAnswer | null): OcPay | null { if (!r?.["pay"]) return null; const w = { order: id, amount: r["amount"] as number, code: r["pay"] as string, until: r["until"] as number }; this.waits.set(id, w); this.mirror(); return w; }
+  /** What is open, alone or in parts, on LynkCart's own page. */
+  async pay(id: string, people = 1): Promise<OcPay | null> { const o = this.at(id); return o ? this.link(id, await this.C.go(o.m, "order_pay", { order: id, n: people })) : null; }
+  /** Paid there: booked at once. */
+  async book(id: string, keep: (booking: string, code: string) => void): Promise<boolean> { const o = this.at(id), r = o ? await this.C.go(o.m, "order_book", { order: id }) : null; for (const b of (r?.["bookings"] as { id: string; code: string | null }[] | undefined) ?? []) if (b.code) keep(b.id, b.code); this.mirror(); return !!r; }
+  /** What comes back was seen first; another amount changes nothing and is said. */
+  async cancel(id: string, back: number): Promise<boolean> { const o = this.at(id); return !!o && !!(await this.C.go(o.m, "order_cancel", { order: id, back }).then((r) => { this.mirror(); return r; })); }
+  async cost(id: string): Promise<{ fee: number; back: number } | null> { const o = this.at(id), r = o ? await this.C.tell(o.m, "cost", { order: id }) : null; return r ? { fee: r["fee"] as number, back: r["back"] as number } : null; }
+  say(booking: string, words: string, key: string, lang: string): Promise<boolean> { return this.C.say(booking, words, key, lang); }
+  async kept(): Promise<void> { const r = await this.C.tell("", "saved", {}); if (r) this.saved = new Set((r["saved"] as { id: string }[]).map((x) => x.id)); }
+  protected async keep(kind: string, id: string, on: boolean): Promise<void> { const r = await this.C.tell("", "save", { kind, id, on }); if (r) { if (on) this.saved.add(id); else this.saved.delete(id); } }
+}
+export class OfferCloud extends OrderCloud {
+  private asks = new Map<string, OcQuestion[]>(); private keys = new Map<string, string>();
   /** `pic`: the drawn picture of an offer until the business has its own photo. */
-  constructor(private C: BookCloud, private L: LiveOffers, private h: { me: string; code: (booking: string) => string | undefined; key: () => string; metres: (at: readonly [number, number] | undefined) => number; pic?: (svc: OfSvc, cat: string) => string }) {}
+  constructor(C: BookCloud, private L: LiveOffers, private h: { me: string; code: (booking: string) => string | undefined; key: () => string; metres: (at: readonly [number, number] | undefined) => number; pic?: (svc: OfSvc, cat: string) => string }) { super(C); }
 
   // ---- what businesses offer
   /** Reads what the cloud's copy holds: every offer with its page, and the person's own orders. */
@@ -42,7 +60,6 @@ export class OfferCloud {
   }
 
   // ---- an order
-  private at(id: string): { m: string; x: BdOrder } | null { for (const [m, l] of this.C.orders) { const x = l.find((y) => y.id === id); if (x) return { m, x }; } return null; }
   private done(r: BdAnswer | null): BdAnswer | null { this.mirror(); return r; }
   /** Held together or not at all. The same try sent again after a bad connection is one order. */
   async start(x: OfItem, a: OfAsk, extras: readonly { kind: string; n: number }[], code = ""): Promise<string | null> {
@@ -51,11 +68,6 @@ export class OfferCloud {
   }
   /** What a code takes off, as the business's own cloud says; null: it is not one. */
   async code(x: OfItem, a: OfAsk, code: string): Promise<number | null> { const s = this.L.svcOf(x, a), k = this.L.to(x, a); if (!k) return null; const r = await this.C.tell(this.C.business(s), "price", { service: this.C.own_id(s), ask: { ...this.C.asked(s, k), code } }); const q = r?.["quote"] as Bk["quote"] | undefined; return q ? -q.lines.filter((l) => l.what === "code").reduce((n, l) => n + l.amount, 0) : null; }
-  private link(id: string, r: BdAnswer | null): OcPay | null { if (!r?.["pay"]) return null; const w = { order: id, amount: r["amount"] as number, code: r["pay"] as string, until: r["until"] as number }; this.waits.set(id, w); this.mirror(); return w; }
-  /** What is open, alone or in parts, on LynkCart's own page. */
-  async pay(id: string, people = 1): Promise<OcPay | null> { const o = this.at(id); return o ? this.link(id, await this.C.go(o.m, "order_pay", { order: id, n: people })) : null; }
-  /** Paid there: booked at once. */
-  async book(id: string, keep: (booking: string, code: string) => void): Promise<boolean> { const o = this.at(id), r = o ? await this.C.go(o.m, "order_book", { order: id }) : null; for (const b of (r?.["bookings"] as { id: string; code: string | null }[] | undefined) ?? []) if (b.code) keep(b.id, b.code); this.mirror(); return !!r; }
   /** Another time or number, or something more: the cloud says what it costs, and nothing changes yet. */
   async look(id: string, w: { time: OfAsk } | { adds: readonly { kind: string; n: number }[] }): Promise<boolean> {
     const o = this.at(id), b = this.L.books.get(id), x = b && this.L.item(b.item), was = this.L.O.get(id); if (!o || !b || !x || !was) return false; let op = "add", a: Record<string, unknown> = { order: id }, say: string = "extras", at = was.at;
@@ -65,11 +77,7 @@ export class OfferCloud {
   /** Yes to exactly the price that was seen: done at once, or when it is paid. */
   async yes(id: string, now: number): Promise<OcPay | "done" | null> { const o = this.at(id), l = this.looks.get(id), w = this.L.O.get(id); if (!o || !l || !w?.next) return null; const r = await this.C.go(o.m, l.op, { ...l.a, now }); if (!r) { w.next = null; this.mirror(); return null; } const p = this.link(id, r); if (p) { const n = this.L.O.get(id)!.next; if (n) n.paying = true; return p; } this.looks.delete(id); w.next = null; this.mirror(); return "done"; }
   async wait(service: string, a: BkAsk): Promise<boolean> { return this.C.wait(service, a); }
-  say(booking: string, words: string, key: string, lang: string): Promise<boolean> { return this.C.say(booking, words, key, lang); }
   drop(id: string): void { const o = this.L.O.get(id); if (o) o.next = null; this.looks.delete(id); this.waits.delete(id); }
-  /** What comes back was seen first; another amount changes nothing and is said. */
-  async cancel(id: string, back: number): Promise<boolean> { const o = this.at(id); return !!o && !!this.done(await this.C.go(o.m, "order_cancel", { order: id, back })); }
-  async cost(id: string): Promise<{ fee: number; back: number } | null> { const o = this.at(id), r = o ? await this.C.tell(o.m, "cost", { order: id }) : null; return r ? { fee: r["fee"] as number, back: r["back"] as number } : null; }
   async thanks(id: string, amount: number): Promise<OcPay | null> { const o = this.at(id); return o ? this.link(id, await this.C.go(o.m, "tip", { booking: o.x.refs[0]!, amount })) : null; }
   /** After the partner's page: the cloud says what is booked, and each ticket gets its code for this phone. */
   async paid(id: string): Promise<SoOrder | undefined> {
@@ -81,6 +89,5 @@ export class OfferCloud {
   questions(service: string): OcQuestion[] { return this.asks.get(service) ?? []; }
   async read(x: OfItem): Promise<void> { const s = Object.values(x.service)[0]!, r = await this.C.tell(this.C.business(s), "answers_first", { service: this.C.own_id(s) }); if (r) { this.asks.set(s, r["asks"] as OcQuestion[]); x.asks = this.questions(s).filter((q) => q.a).map((q) => ({ q: q.q, a: q.a! })); } }
   async ask(x: OfItem, words: string, lang: string): Promise<boolean> { const s = Object.values(x.service)[0]!, r = await this.C.tell(this.C.business(s), "ask_first", { service: this.C.own_id(s), words, key: this.h.key(), lang }); if (r) await this.read(x); return !!r; }
-  async kept(): Promise<void> { const r = await this.C.tell("", "saved", {}); if (r) this.saved = new Set((r["saved"] as { id: string }[]).map((x) => x.id)); }
-  async save(x: OfItem, on: boolean): Promise<void> { const r = await this.C.tell("", "save", { kind: x.svc, id: x.id, on }); if (r) { if (on) this.saved.add(x.id); else this.saved.delete(x.id); } }
+  save(x: OfItem, on: boolean): Promise<void> { return this.keep(x.svc, x.id, on); }
 }

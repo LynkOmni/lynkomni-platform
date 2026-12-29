@@ -48,22 +48,23 @@ class BookingHouses:
 
     # ---- going home before the last night
     @staticmethod
-    def _cut(e, b, date):
+    def _cut(e, b, date, bare=False):
         """The price of a stay that ends on this day: the nights slept, what the house keeps of the rest, and the taxes of the nights slept only."""
-        q, keep = b["quote"], KEEPS[b["quote"]["rule"]]; night = [l for l in q["lines"] if l["what"] == "night"]; slept, rest = [l for l in night if l["tag"] < date], [l for l in night if l["tag"] >= date]
+        q, keep = b["quote"], 0 if bare else KEEPS[b["quote"]["rule"]]; night = [l for l in q["lines"] if l["what"] == "night"]; slept, rest = [l for l in night if l["tag"] < date], [l for l in night if l["tag"] >= date]
         now = e.quote(b["service"], {**b["ask"], "nights": len(slept)}) if slept else None; new = {l["tag"]: l for l in now["lines"] if l["what"] == "tax"} if isinstance(now, dict) else {}
-        tax = [{**new[l["tag"]], "amount": min(new[l["tag"]]["amount"], l["amount"])} for l in q["lines"] if l["what"] == "tax" and l["tag"] in new]; kept = rest if keep < 0 else rest[:keep]; other = [l for l in q["lines"] if l["what"] not in ("night", "tax")]
-        lines = [*slept, *kept, *tax, *other]; return {**q, "lines": lines, "total": sum(l["amount"] for l in lines)}, sum(l["amount"] for l in [*slept, *tax]), sum(l["amount"] for l in kept)
+        tax = [{**new[l["tag"]], "amount": min(new[l["tag"]]["amount"], l["amount"])} for l in q["lines"] if l["what"] == "tax" and l["tag"] in new]; kept = rest if keep < 0 else rest[:keep]; part, whole = sum(l["amount"] for l in [*slept, *kept]), sum(l["amount"] for l in night)
+        other = [{**l, "amount": -((-l["amount"] * part * 2 + whole) // (2 * whole))} if l["amount"] < 0 else l for l in q["lines"] if l["what"] not in ("night", "tax")]      # what was taken off counts for the nights that are paid
+        lines = [*slept, *kept, *tax, *other]; return {**q, "lines": lines, "total": sum(l["amount"] for l in lines)}
 
     def _leave(s, e, m, who, a):
         """What the nights slept cost, what the house keeps and what comes back, told first; `back`: the amount that was seen. The rest of the room is free at once."""
         l, date, z = s.b.orders._mine(e, m, who, a), str(a["date"]), e.zone(e.service(e.get(s.b.orders._mine(e, m, who, a)[0]["id"])["service"]))
         if any(b["state"] != "checked_in" or b["to"] <= s.b.t or e.service(b["service"])["way"] != "nights" for b in l): return B.no("state")
         if not B.good_date(date) or any(not B.date_of(b["from"], z) < date < B.date_of(b["to"], z) or B.at(date, B.minute_of(b["to"], z), z) <= s.b.t for b in l): return B.no("nights")
-        got = [s._cut(e, b, date) for b in l]; back = sum(max(0, e.paid_in(b) - e.given_back(b) - b["owed_back"] - q["total"]) for b, (q, _, _) in zip(l, got)); tell = {"slept": sum(x[1] for x in got), "keeps": sum(x[2] for x in got), "back": back}
+        got = [s._cut(e, b, date) for b in l]; back = sum(max(0, e.paid_in(b) - e.given_back(b) - b["owed_back"] - q["total"]) for b, q in zip(l, got)); slept = sum(s._cut(e, b, date, True)["total"] for b in l); tell = {"slept": slept, "keeps": sum(q["total"] for q in got) - slept, "back": back}
         if a.get("back") is None: return {"ok": True, **tell}
         if a["back"] != back: return B.no("changed", **tell)
-        for b, (q, _, _) in zip(l, got): e.ends_at(b["id"], B.at(date, B.minute_of(b["to"], z), z), q, m)          # by the house's own rule, as shown at booking
+        for b, q in zip(l, got): e.ends_at(b["id"], B.at(date, B.minute_of(b["to"], z), z), q, m)          # by the house's own rule, as shown at booking
         return {"ok": True, **tell, "done": True}
 
     def why_not(s, e, place, x):

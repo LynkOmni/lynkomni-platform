@@ -14,12 +14,14 @@ export type BdAnswer = { ok: boolean; why?: string } & Record<string, unknown>;
 /** One call to the cloud; the person comes from the signed-in session, never from the page. It throws when there is no connection. */
 export type BdCall = (business: string, op: string, a: Record<string, unknown>) => Promise<BdAnswer>;
 export interface BdHost { me: string; /** Something changed: draw again. */ after: () => void; /** Why the cloud did not do it: a short reason, or "offline". */ refused: (why: string) => void; /** The code of a ticket, given once: kept on the person's own device. */ code: (booking: string, code: string) => void; key?: () => string }
-interface BdLook { more?: { rules: Record<string, BpRules>; last: Record<string, { within_s: number; bp: number }>; forms: Record<string, { q: string; must: boolean }[]>; passes?: BpKind[]; deposits?: Record<string, number>; taxes?: Record<string, HtTax[]>; long?: Record<string, { week_bp: number; month_bp: number }>; nights?: { week_nights: number; month_nights: number } }; places: BkPlace[]; units: BkUnit[]; services: BkService[]; sessions: (BkSession & { taken: number; gone: string[] })[]; busy: { unit: string; from: number; to: number }[] }
+interface BdLook { more?: { rules: Record<string, BpRules>; last: Record<string, { within_s: number; bp: number }>; forms: Record<string, { q: string; must: boolean }[]>; passes?: BpKind[]; deposits?: Record<string, number>; taxes?: Record<string, HtTax[]>; houses?: Record<string, BdHouse>; long?: Record<string, { week_bp: number; month_bp: number }>; nights?: { week_nights: number; month_nights: number } }; places: BkPlace[]; units: BkUnit[]; services: BkService[]; sessions: (BkSession & { taken: number; gone: string[] })[]; busy: { unit: string; from: number; to: number }[] }
 const bdKey = (): string => [...crypto.getRandomValues(new Uint8Array(12))].map((x) => x.toString(16).padStart(2, "0")).join("");
 
 /** What a business wrote about its offer (services/booking_orders.py). */
 export interface BdPage { svc: string; cat?: string; about?: string; meet?: string; area?: string; facts?: string[]; langs?: string[]; inside?: string[]; outside?: string[]; bring?: string[]; rules?: string[]; from_age?: number }
-export interface BdOrder { id: string; refs: string[]; parts: BdPart[] }
+export interface BdOrder { id: string; refs: string[]; /** Rooms given up, whose money still belongs to it. */ gone?: string[]; parts: BdPart[] }
+/** What a place to sleep is (services/booking_houses.py); its prices, units and taxes are its services' own. */
+export interface BdHouse { kind: string; stars: number; city: string; area: string; about: string; has: string[]; rules: { children: boolean; pets: boolean; smoking: boolean; parties: boolean; quiet: [number, number] | null; cards: boolean }; near: { name: string; m: number }[]; rooms: { id: string; name: string; beds: { kind: string; n: number }[]; m2: number; fits: number; young: number; view: string; has: string[] }[]; rates: { room: string; service: string; board: string; meal: number }[] }
 interface BdOffer { page?: BdPage; listing: string; business: string; service: string; svc: BfSvc; needs: BfNeed[]; name: string; handle: string; what: string; stars: BfListing["stars"]; at?: [number, number]; rough?: boolean }
 /** Words a guest gave to everybody, never by whom. */
 export interface BdSaid { key: string; stars: number; words: string; reply: string | null; t: number }
@@ -33,7 +35,7 @@ export interface BdTalk { list: { key: string; from: "guest" | "desk"; t: number
 /** A room of a stay after checking in. `key`: what the phone can do at its door; "" when the house has no lock for phones. */
 export interface BdRoom { name: string; way: string; id?: string; key?: "" | "soon" | "stopped" | "ready" | "asked" | "open" | "no" }
 export class BookCloud {
-  /** What each business wrote about an offer, by the offer's service. */ readonly pages = new Map<string, { page: BdPage; by: string }>(); /** The person's orders of several bookings, by business. */ readonly orders = new Map<string, BdOrder[]>();
+  /** The houses and rooms to sleep in, by place. */ readonly houses = new Map<string, BdHouse>(); /** What each business wrote about an offer, by the offer's service. */ readonly pages = new Map<string, { page: BdPage; by: string }>(); /** The person's orders of several bookings, by business. */ readonly orders = new Map<string, BdOrder[]>();
   /** A step of the full pages (ts/src/offercloud.ts): `own` takes the business off an id of this page. */
   own_id(id: string): string { return id.slice(id.indexOf(".") + 1); }
   business(id: string): string { return this.of(id); }
@@ -80,6 +82,7 @@ export class BookCloud {
       services: L.services.map((s) => ({ ...s, id: p(s.id), place: p(s.place), needs: s.needs.map((n) => n.map(p)), joins: s.joins.map((n) => n.map(p)) })), busy: L.busy.map((b): BkBusy => ({ ...b, unit: p(b.unit), why: "", outside: null })),
       bookings: [...others, ...own.map(({ shared, reviewed, ...b }) => { this.at.set(b.id, m); if (reviewed) this.rated.add(b.id); if (shared?.length) this.parts.set(b.id, shared); else this.parts.delete(b.id); return { ...b, customer: this.h.me, digest: null, service: p(b.service), units: b.units.map(p), session: b.session ? p(b.session) : null, ask: { ...b.ask, ...(b.ask.session ? { session: p(b.ask.session) } : {}), ...(b.ask.prefer ? { prefer: p(b.ask.prefer) } : {}) } }; })],
     });
+    for (const x of L.places) { const h = L.more?.houses?.[x.id]; if (h) this.houses.set(p(x.id), h); else this.houses.delete(p(x.id)); }
     for (const x of L.places) this.taxes.set(p(x.id), L.more?.taxes?.[x.id] ?? []); for (const s of L.services) { const l = L.more?.long?.[s.id]; if (l) this.long.set(p(s.id), l); else this.long.delete(p(s.id)); } if (L.more?.nights) this.nights = L.more.nights;
     this.kinds.set(m, L.more?.passes ?? []); this.orders.set(m, (mine["orders"] as BdOrder[] | undefined) ?? []);
     for (const s of L.services) { const id = p(s.id), r = L.more?.rules[s.id], o = L.more?.last[s.id], f = L.more?.forms[s.id]; if (r) this.plus.rules.set(id, r); else this.plus.rules.delete(id); if (o) this.plus.last.set(id, o); else this.plus.last.delete(id); if (f) this.plus.forms.set(id, f); else this.plus.forms.delete(id); }

@@ -46,8 +46,10 @@ class BookingOrders:
         return [b for b in l if b["state"] not in ("released", "cancelled")] or l
 
     def orders_of(s, m, who):
-        """The person's own orders here: which bookings belong together, and who paid a part."""
-        e = s.b.engine(m); return [{"id": k.split("|", 1)[1], "refs": [b["told"]["id"] for b in s._still([e.get(s.b._own(e, m, {"booking": x})) for x in r["refs"]])], "parts": s.b._parts(m, f"order:{k.split('|', 1)[1]}")} for k, r in s.o.items() if k.startswith(m + "|") and r["who"] == who and "refs" in r]
+        """The person's own orders here: which bookings belong together, and who paid a part.
+        `gone`: rooms that were given up, whose money is still part of the order."""
+        e = s.b.engine(m); on = lambda r: [b["told"]["id"] for b in s._still([e.get(s.b._own(e, m, {"booking": x})) for x in r["refs"]])]
+        return [{"id": k.split("|", 1)[1], "refs": (l := on(r)), "gone": [x for x in r["refs"] if x not in l], "parts": s.b._parts(m, f"order:{k.split('|', 1)[1]}")} for k, r in s.o.items() if k.startswith(m + "|") and r["who"] == who and "refs" in r]
 
     def _of(s, m, who, i):
         r = s.o.get(f"{m}|{i}")
