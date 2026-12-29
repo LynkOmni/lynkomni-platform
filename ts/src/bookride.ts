@@ -175,7 +175,7 @@ export class RidePart {
     if (k === "bagok") { const x = this.live(o.id)[0]; if (!x) return null; const r = this.O.addBag(x.id, S.bag, S.kg, this.h.by); if (!r.ok) S.why = LR_WHY[r.why ?? ""] ?? "bo_why_full"; else S.adding = false; return null; }
     if (k === "yes" || k === "no") {
       let done = false; for (const x of this.live(o.id)) {   // one answer for everyone of the booking
-        const d = this.told.get(x.id); if (!d || d.kind === "moved") continue; const r = d.kind === "left" ? L.leftOut(x.id, k === "yes" ? "next" : "back", this.h.by) : L.otherStop(x.id, k === "yes" ? d.other : null, this.h.by); if (!r.ok) continue;
+        const d = this.told.get(x.id); if (!d || d.kind === "moved") continue; const r = k !== "yes" || (d.kind !== "left" && d.other === null) ? (d.kind === "left" ? this.O.leftOut(x.id, this.h.by) : this.O.cancel(x.id, "operator", this.h.by)) : d.kind === "left" ? L.leftOut(x.id, "next", this.h.by) : L.otherStop(x.id, d.other, this.h.by); if (!r.ok) continue;
         done = true; this.told.delete(x.id); const code = (r as { code?: string }).code; if (code && r.id) this.h.codes.set(r.id, code);
       } if (!done) { S.why = "bo_why_full"; return null; } this.carry(o.id); return { do: "back", order: o.id };
     }

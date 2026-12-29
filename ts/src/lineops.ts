@@ -21,6 +21,8 @@ export class LineOps {
   cancel(ticket: string, by: "customer" | "operator", who: string): LnRes & { fee?: number; owed_back?: number } {
     this.follow(); const r = this.L.cancel(ticket, by, who); if (!r.ok) return r; const o = this.L.orders.get(this.L.tickets.get(ticket)!.order)!; for (const b of [...this.bags.values()]) if (b.ticket === ticket && !b.steps.length) { this.bags.delete(b.id); o.extra -= b.price; } return { ...r, owed_back: this.L.settle(o) };
   }
+  /** Someone left out of a smaller bus wants the money back: also for luggage that was never handed in. */
+  leftOut(ticket: string, by: string): LnRes & { fee?: number; owed_back?: number; on_top?: number } { const L = this.L, t = L.tickets.get(ticket); if (!t || L.onSeat(t.trip, t.seat ?? "").includes(t)) return lno("state"); const on_top = L.onTop(ticket); if (t.state === "boarded") t.state = "live"; return { ...this.cancel(ticket, "operator", by), on_top }; }
   /** The luggage of someone who was given another trip goes with them. */
   follow(): void { for (const b of this.bags.values()) for (let t = this.L.tickets.get(b.ticket)!; t.moved; t = this.L.tickets.get(t.moved)!) b.ticket = t.moved; }
   /** The heaviest load on any part of the way between two stops. */
