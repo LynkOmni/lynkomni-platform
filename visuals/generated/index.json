@@ -3141,14 +3141,14 @@
     {
      "theme": "light",
      "file": "heroes/hero-flights.light.svg",
-     "sha256": "2e5ebabbf8632761e5a4cd397fccb234bdba86d038a3ecb7c75606787148bf83",
-     "bytes": 29611
+     "sha256": "ceec32c0801a0301d3fab991e7ccb98863e730a3e2e42c9c762d8359301d9bee",
+     "bytes": 29599
     },
     {
      "theme": "dark",
      "file": "heroes/hero-flights.dark.svg",
-     "sha256": "401b07ee809e2746031bf5122ac2d3e296f720298ff4f9bf7689a90e12b43c54",
-     "bytes": 32662
+     "sha256": "677915096ca007db765662c1ce3e2c63c1a838ba9e1cb2004cd257fb5378208c",
+     "bytes": 32650
     }
    ]
   },

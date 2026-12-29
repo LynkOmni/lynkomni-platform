@@ -43,7 +43,7 @@ const fvPass = (p: FvPerson): TvPass => ({ no: tvPassNo(p.pass), from: p.pfrom, 
 export const fvStart = (): FvState => ({ trip: "one", parts: [], nearby: false, special: "", airline: "", lands: "", longest: 0, via: "", filt: false, month: "", fix: null, use: [], code: "", gnames: {}, dest: "", share: 2, group: 10, home: false, mail: "", mail_ok: false, cmail: "", cmail_ok: false, ctel: "", ctel_ok: false, pi: -1, papers: null, no: "", at: "search", cabin: "economy", direct: false, part: "", bagin: false, seats: {}, n: {}, meals: [], yes: {}, leg: "0.0", later: "", from: "", to: "", out: "", back: "", adults: 1, children: 0, babies: 0, bags: 0, sort: "best", again: false, offer: "", who: [], tried: false, order: "", cancelling: false, told: "", care: "", tick: [], asked: null, swap: "", told0: "extras" });
 
 /** The kind of place each sample city shows on a card, until there are the airlines' and cities' own photos. */
-const FV_PLACE: Record<string, string> = { CDG: "place-oldtown", DXB: "place-city", NBO: "place-savannah", GRU: "place-beach", KGL: "place-mountains", LHR: "place-lake", JFK: "place-city", ACC: "place-beach" };
+const FV_PLACE: Record<string, string> = { CDG: "place-oldtown", DXB: "place-city", NBO: "place-savannah", GRU: "place-beach", KGL: "place-mountains", LHR: "place-lake", JFK: "place-city", ACC: "place-beach", JNB: "place-savannah" };
 export class FlightView {
   S: FvState = fvStart(); readonly F: LiveFlights;
   constructor(private h: FvHost) { this.F = new LiveFlights({ ...h.doors, reprice: (id, off) => h.doors.reprice(id, off) }); }
