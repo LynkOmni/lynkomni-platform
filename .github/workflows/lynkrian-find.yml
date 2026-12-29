@@ -1,0 +1,24 @@
+name: lynkrian-find
+# Compares LynkOmni's own finder of ready help answers with small free models that compare meanings, on GitHub's free machine for public repositories. Testing only: it never serves people.
+on:
+  workflow_dispatch:
+  push:
+    branches: [lynkomni-africa-try]
+    paths: [tools/assist/find_try.py, .github/workflows/lynkrian-find.yml]
+permissions: {contents: read}
+concurrency: {group: "lynkrian-find-${{ github.ref }}", cancel-in-progress: true}
+jobs:
+  find:
+    if: ${{ !github.event.repository.private }}
+    strategy: {fail-fast: false, matrix: {model: [zap, bekko, bekko25, granite, e5, gemma2]}}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: {python-version: "3.12"}
+      - name: the free program that runs them
+        if: matrix.model != 'zap'
+        run: pip install torch --index-url https://download.pytorch.org/whl/cpu && pip install sentence-transformers huggingface_hub einops
+      - name: find the ready answer
+        run: python tools/assist/find_try.py ${{ matrix.model }}
