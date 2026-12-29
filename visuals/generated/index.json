@@ -150,43 +150,6 @@
     }
    ]
   },
-  "product-ops": {
-   "kind": "illustration",
-   "alt": "Three tiles for books, invoices and customers held together in one frame above a coin",
-   "purpose": "Feature header and plan page for LynkOps, the plan that bundles LynkAcc, LynkInv and LynkCRM",
-   "used_in": [
-    "empty-state",
-    "feature-header",
-    "onboarding"
-   ],
-   "status": "draft",
-   "files": [
-    {
-     "theme": "light",
-     "file": "illustrations/product-ops.light.svg",
-     "sha256": "8d758972ebcb97f2dc7311ae1e7874d58bc0e6b8c04ad9d533ee9800e99d3b55",
-     "bytes": 1765
-    },
-    {
-     "theme": "dark",
-     "file": "illustrations/product-ops.dark.svg",
-     "sha256": "96f7a05eb791515f99a266ceef04e95f188d3e3ba9775725035ffbfe22d58202",
-     "bytes": 1765
-    },
-    {
-     "theme": "contrast-light",
-     "file": "illustrations/product-ops.contrast-light.svg",
-     "sha256": "2fe3f867c2f6a8d95048faa95b9b916d60daf3911a9bb80e7299e5d5388bbe0e",
-     "bytes": 1765
-    },
-    {
-     "theme": "contrast-dark",
-     "file": "illustrations/product-ops.contrast-dark.svg",
-     "sha256": "46c0d11a07f6425ac7bcaad068b93aa59584a512325bd414a58dacc0a5b2587d",
-     "bytes": 1765
-    }
-   ]
-  },
   "product-stock": {
    "kind": "illustration",
    "alt": "Three stacked shipping boxes with a down arrow showing new stock arriving",
@@ -964,43 +927,6 @@
     }
    ]
   },
-  "product-suite": {
-   "kind": "illustration",
-   "alt": "A hub linked to nine tiles, for the nine services in LynkSuite",
-   "purpose": "Empty state, feature header and onboarding for LynkSuite",
-   "used_in": [
-    "empty-state",
-    "feature-header",
-    "onboarding"
-   ],
-   "status": "draft",
-   "files": [
-    {
-     "theme": "light",
-     "file": "illustrations/product-suite.light.svg",
-     "sha256": "78177458954f8dc6c9d315eabf8622c92e3df608a2e1fcfa713a25be0fb3c202",
-     "bytes": 2213
-    },
-    {
-     "theme": "dark",
-     "file": "illustrations/product-suite.dark.svg",
-     "sha256": "85d695163eedec9b9a8304b11b2d47bf18baf02ec269cb13897ccb69d18c1631",
-     "bytes": 2213
-    },
-    {
-     "theme": "contrast-light",
-     "file": "illustrations/product-suite.contrast-light.svg",
-     "sha256": "7c63dd3bea4683cbed59060d741ab7c3488b0ce862aa1c5b54683c6ebe644ed0",
-     "bytes": 2213
-    },
-    {
-     "theme": "contrast-dark",
-     "file": "illustrations/product-suite.contrast-dark.svg",
-     "sha256": "8ac7792395a0c932c03ecba288a5c0770f02ad0d57fdff81961623200633a8e6",
-     "bytes": 2213
-    }
-   ]
-  },
   "state-offline": {
    "kind": "illustration",
    "alt": "A cloud crossed out beside a phone that shows a saved tick",
@@ -1504,26 +1430,26 @@
     {
      "theme": "light",
      "file": "charts/chart-pricing-ladder.light.svg",
-     "sha256": "bdfc00e34aa04517e261c2dbef99c5c8378616ab80a2cfdb4a6068dbc9f4883a",
-     "bytes": 45755
+     "sha256": "fa7b9ce992793940d7a8b9c34481a385db7c6c234f1550d08a682ff92e45abfe",
+     "bytes": 44605
     },
     {
      "theme": "dark",
      "file": "charts/chart-pricing-ladder.dark.svg",
-     "sha256": "1a311e8e0d5ce32543ace793440b9266f72588f5280923994b4b2410f2cd6191",
-     "bytes": 45755
+     "sha256": "c03d4992b433d85c0a077d30809d35278210678406d53969376fa7762d45ece6",
+     "bytes": 44605
     },
     {
      "theme": "contrast-light",
      "file": "charts/chart-pricing-ladder.contrast-light.svg",
-     "sha256": "3872a0dacdf7fa8b4fe918b0eb0ba8957a39631ab5db7353ef421b787bc642b7",
-     "bytes": 45755
+     "sha256": "48209764bcd1805b24bf4bc752e4c17ce425bb9deb0a994c8cf9e0bdec916746",
+     "bytes": 44605
     },
     {
      "theme": "contrast-dark",
      "file": "charts/chart-pricing-ladder.contrast-dark.svg",
-     "sha256": "c52b630749b2ebdf4ef00e3b010b35d36e4be0d33e7b6dd6fb724a7ac7dc672a",
-     "bytes": 45755
+     "sha256": "121516681ca2579a458e2f210cc0a2c86d9db3c3574298ff3c8833c414556abc",
+     "bytes": 44605
     }
    ]
   },
@@ -1539,26 +1465,26 @@
     {
      "theme": "light",
      "file": "charts/chart-revenue-path.light.svg",
-     "sha256": "d5bffd468d4d67a68dee82509adc651c513c62c45abe5272ece8de92f99ae094",
-     "bytes": 11297
+     "sha256": "67fe39b4e64736d2d64d03ceeef181f1c5652ada5e055da3fd6c4c4f32193f4f",
+     "bytes": 11285
     },
     {
      "theme": "dark",
      "file": "charts/chart-revenue-path.dark.svg",
-     "sha256": "b913ef55d6f9fa1c50bc661bd624e6ec9207e38b045b22900eac1d773ae72611",
-     "bytes": 11297
+     "sha256": "a113b7932e33af774af13c0d4e1d932ef022017e23aeaa704c6c99b7da944dc6",
+     "bytes": 11285
     },
     {
      "theme": "contrast-light",
      "file": "charts/chart-revenue-path.contrast-light.svg",
-     "sha256": "07f74f99aa3a5f1227a01f4349c7998d0bd1403a852b638d156e686c07b46784",
-     "bytes": 11297
+     "sha256": "035f25a99bc2dce437f9c36c23f724e0d80ff85ba58f7f206b405e45adea941e",
+     "bytes": 11285
     },
     {
      "theme": "contrast-dark",
      "file": "charts/chart-revenue-path.contrast-dark.svg",
-     "sha256": "7a28b632a9a6effa8b1d5cb5dd484ac119db499693f40b11e8b6f58cff2815ce",
-     "bytes": 11297
+     "sha256": "7be84e348c9b4e5525f85d1a0fd4df1f4a13baffded53c5f80fd9413d8ad288a",
+     "bytes": 11285
     }
    ]
   },

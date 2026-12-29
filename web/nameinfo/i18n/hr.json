@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hr",
  "native": "Hrvatski",
- "source_sha256": "59862f3089f38d09945e4de4707acf4da80878ed7a2cd3797bf397d0de78c132",
+ "source_sha256": "31084aa19f1230a57e975301d6e44a07eb3445d4c0317a9859037cedca117b7e",
  "texts": {
   "nma_academy": "Izradite i pohađajte tečajeve s lekcijama i potvrdama.",
   "nma_acc": "Držite knjige, troškove i izvješća u redu.",
@@ -47,7 +47,6 @@
   "nma_mesh": "Prenosi prodaju između obližnjih uređaja kad nema interneta.",
   "nma_motion": "Pratite dostave, putovanja i svoje stvari iz dana u dan.",
   "nma_mpay": "Primajte kartice, mobilni novac i druga plaćanja preko licenciranih partnera.",
-  "nma_ops": "Računovodstvo, fakturiranje, kupci i analitika u jednom planu.",
   "nma_pos": "Prodajte na blagajni, na telefonu ili na internetu, čak i bez interneta.",
   "nma_prima": "Najprije uplatite novac, zatim ga trošite.",
   "nma_project": "Planirajte rad, dijelite zadatke i pratite napredak.",
@@ -65,13 +64,13 @@
   "nma_stat": "Pogledajte prodaju, dobit i trendove u jednom prikazu.",
   "nma_status": "Provjerite radi li svaka usluga normalno.",
   "nma_stock": "Znajte što imate, što se prodaje i što treba naručiti.",
-  "nma_suite": "Svaka osnovna usluga u jednom planu po jednoj cijeni.",
   "nma_support": "Zatražite pomoć od LynkOmni ili vodite službu pomoći za svoje kupce.",
   "nma_survey": "Postavljajte pitanja i prikupljajte iskrene odgovore, na mreži ili izvan nje.",
   "nma_trace": "Pratite svaku narudžbu, dostavu i zahtjev korak po korak.",
   "nma_vcard": "Kartice za potrošnju koje izdaje licencirani partner.",
   "nma_vote": "Provodite sigurna glasanja i izbore za bilo koju skupinu.",
   "nmi_what_a": "{name} ({plain}): {about}",
-  "nmi_what_q": "Što je {name}?"
+  "nmi_what_q": "Što je {name}?",
+  "nma_saver": "Uštedite više sa svakim dodanim planom."
  }
 }

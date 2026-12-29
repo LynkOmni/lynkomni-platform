@@ -4,7 +4,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import { createServer } from "node:http";
 import { join } from "node:path";
-import { DOC_ASKS, DOC_LANGS, DocReaders, docAll, docAnswer, docCheck, docCode, docKit, docSignin, docFind, docIds, docIndex, docOpenApi, docPage, docPath, docAt, docRequests, docText } from "../src/docslive.js";
+import { DOC_ASKS, DOC_CAUSES, DOC_LANGS, DocReaders, docBeside, docCause, docNew, docNewBlocks, docTerminal, docAll, docAnswer, docCheck, docCode, docKit, docSignin, docFind, docIds, docIndex, docOpenApi, docPage, docPath, docAt, docRequests, docText } from "../src/docslive.js";
 import { DIR, EN, ROOT, RUN, have, practice, run, runKit, t, words } from "./docs_help.js";
 import { devSign, devVerify } from "../src/devrules.js";
 
@@ -50,3 +50,23 @@ test("every language finds and answers in its own words", () => {
   for (const l of ["fr", "ar", "ja", "zh-Hans", "th", "ta", "sw", "ko"]) { const W = { ...EN, ...(JSON.parse(readFileSync(join(ROOT, `web/devdocs/i18n/${l}.json`), "utf8")) as { texts: Record<string, string> }).texts }, X = docIndex(words(W), l); assert.ok(docFind(X, W["dc_ask_eg"]!).slice(0, 3).some((x) => x.page.id === "notices"), `${l} find`); assert.ok(docAnswer(X, W["dc_ask_eg"]!).some((x) => x.page.id === "notices"), `${l} answer`); }
 });
 test("the files for AI tools are the ones these pages make", () => { const r = spawnSync("node", [join(ROOT, "tools/devdocs_files.mjs"), "--check"], { encoding: "utf8" }); assert.equal(r.status, 0, r.stdout); });
+test("each request on the errors page brings about exactly the error it stands beside", async () => {
+  const P = await practice();
+  for (const c of DOC_CAUSES) {
+    const one = async (body?: Record<string, unknown>): Promise<string> => { const r = await fetch(P.url + c.path, { method: c.method, headers: { ...(c.key === "none" ? {} : { Authorization: `Bearer ${c.key === "bad" ? "lk_test_wrong" : P.key}` }), ...(c.once ? { "Idempotency-Key": c.once } : {}) }, ...(body ? { body: JSON.stringify(body) } : {}) }), b = (await r.json()) as { error?: { code: string } }; return b.error?.code ?? String(r.status); };
+    if (c.first) assert.equal(await one(c.first), "200", c.code); assert.equal(await one(c.body), c.code); assert.ok(docCause(c).split("\n").filter((l) => l.startsWith("curl")).length === (c.first ? 2 : 1));
+  }
+  if (have("curl")) { const out = await run("curl", docCause(DOC_CAUSES.find((c) => c.code === "repeat_key_changed")!, P.url).replaceAll("try-1", "try-9"), { LYNKOMNI_KEY: P.key }); assert.match(out, /repeat_key_changed/, "the text on the page runs as it stands"); } P.close();
+});
+test("what changed is said product by product, and says when nothing must be changed", () => {
+  const all = docNew(), names = all.flatMap((c) => c.rows.flatMap((r) => r.names)); assert.ok(names.length); for (const c of all) for (const r of c.rows) assert.ok(["permission", "field", "notice", "error", "kit"].includes(r.kind), r.kind);
+  const pos = docNew({ product: "exchange" }); assert.ok(pos.length && pos.every((c) => c.rows.every((r) => r.product === "exchange"))); assert.ok(docNew({ kind: "notice" }).every((c) => c.rows.every((r) => r.kind === "notice"))); assert.deepEqual(docNewBlocks(t, { must: true }).map((b) => b.text), [EN["dc_must_none"]], "nothing ends, so nothing must change");
+  const facts = docNew({ kind: "field" }).flatMap((c) => c.rows.flatMap((r) => r.names)).find((n) => n.startsWith("exchange:rates.read ")); assert.equal(facts, "exchange:rates.read (6)");
+});
+test("the documentation in the terminal: a page, an error with its cause, a search, and the list", () => {
+  assert.match(docTerminal(t, []).text, /^start +Your first request/); assert.equal(docTerminal(t, ["repeat"]).text, docText(docPage("repeat", t), t).trimEnd()); assert.match(docTerminal(t, ["pos"]).text, /^# LynkPOS/); const e = docTerminal(t, ["no_key"]); assert.ok(e.ok && e.text.startsWith("401 no_key\n") && e.text.includes("curl")); assert.match(docTerminal(t, ["Idempotency-Key"]).text, /repeat/); assert.equal(docTerminal(t, ["zebra umbrella"]).ok, false);
+});
+test("every page leads to the one before and after, and why a page did not help shows only from five people", () => {
+  const l = docIds(); assert.deepEqual(docBeside(l[0]!), { before: null, after: l[1] }); assert.equal(docBeside(l.at(-1)!).after, null); for (const x of l.slice(1)) assert.equal(docBeside(docBeside(x).before!).after, x);
+  const R = new DocReaders(); for (let i = 0; i < 5; i++) assert.ok(R.because("start", "hard", `p${i}`)); R.because("start", "code", "p9"); assert.equal(R.because("start", "my own words", "p1"), false); assert.deepEqual(R.why(), [{ page: "start", reason: "hard", n: 5 }]); R.because("start", "code", "p0"); assert.deepEqual(R.why(), [], "one reason a reader");
+});

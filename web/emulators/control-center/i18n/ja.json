@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "f08191e40ab1b231d47a98c15588654a9955501447391bcc45a98268abd359e3",
+ "source_sha256": "d19a4f146e1713e8ef758a861e1110c3cf8a526907ce1fef77930d29ac53d6f6",
  "texts": {
   "adp_alt": "写っているもの(見えない方のため)",
   "adp_files": "写真または動画",
@@ -528,6 +528,26 @@
   "si_x_stop": "3人がだまされたと言っています",
   "si_x_why": "到着時に注文が用意されているように",
   "si_yes": "はい、全員が利用できます",
-  "title": "コントロールセンター"
+  "title": "コントロールセンター",
+  "aq_s_office": "事務所",
+  "cp_sv_apart": "ドルの換算レートなし：{list}",
+  "cp_sv_currency": "通貨",
+  "cp_sv_customers": "顧客",
+  "cp_sv_day": "日付",
+  "cp_sv_given": "毎月の割引",
+  "cp_sv_month": "月",
+  "cp_sv_note": "自社の売上はすでにプランに含まれているため、二重に加算されることはありません。",
+  "cp_sv_own": "LynkSaverで販売した自社プラン",
+  "cp_sv_pay": "毎月の支払い",
+  "cp_sv_period": "期間",
+  "cp_sv_plans": "プラン",
+  "cp_sv_received": "受領",
+  "cp_sv_share": "LynkOmni の取り分",
+  "cp_sv_step": "{n}プラン",
+  "cp_sv_step_one": "1プラン",
+  "cp_sv_step_top": "{n}プラン以上",
+  "cp_sv_steps": "プラン数ごとの顧客",
+  "cp_sv_week": "週",
+  "cp_sv_year": "年"
  }
 }

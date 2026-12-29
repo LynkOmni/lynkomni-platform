@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ckb",
  "native": "کوردی",
- "source_sha256": "51649b0e7ade820213026ec97b5f4e6c35e71ebd54d00624e451dd2935fa5b6a",
+ "source_sha256": "a2a3e0ea3c27aeda7dd1bfd16a8d96052cb94a409d7c8cdc10c99f70152f2dbc",
  "texts": {
   "nm_academy": "خول و ڕاهێنان",
   "nm_acc": "ژمێریاری",
@@ -58,7 +58,6 @@
   "nm_motion": "شوێنکەوتنی ڕۆژانە",
   "nm_mpay": "پارەدانەکان",
   "nm_now_called": "{old} ئێستا {name}ە.",
-  "nm_ops": "پاکێجی نووسینگە",
   "nm_part_of": "بەشێک لە {name}",
   "nm_pc": "کۆمپیوتەر",
   "nm_pos": "خاڵی فرۆشتن",
@@ -85,7 +84,6 @@
   "nm_stat": "شیکاری",
   "nm_status": "باری خزمەتگوزاری",
   "nm_stock": "کۆگا",
-  "nm_suite": "هەمووی لە یەکدا",
   "nm_support": "یارمەتی",
   "nm_survey": "ڕاپرسییەکان",
   "nm_tab": "تابلێت",
@@ -93,6 +91,7 @@
   "nm_vcard": "کارتی مەجازی",
   "nm_vote": "دەنگدان",
   "nm_welcome_start": "لێرەوە دەست پێبکە",
-  "nm_welcome_title": "بەخێربێیت بۆ {name}"
+  "nm_welcome_title": "بەخێربێیت بۆ {name}",
+  "nm_saver": "داشکاندن بۆ چەند پلانێک"
  }
 }

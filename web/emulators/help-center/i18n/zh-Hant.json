@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "17196114b0b98d213ac76e657ff4469d9c781c6a01ddda6a5b03179c8e2ca00b",
+ "source_sha256": "45d9031fe4735fe6832f9729dc599021536252b7cfcc22f09ef4f9aeb64ff616",
  "texts": {
   "ah_a": "自行處理：只限無害的小事。",
   "ah_b": "在您按下「{confirm}」之後：對您工作內容的變更。",
@@ -84,6 +84,9 @@
   "hp_a_free_space_s": "在應用程式中開啟「儲存空間」，移除您不使用的服務。",
   "hp_a_free_space_t": "如何釋放手機空間？",
   "hp_a_free_space_w": "手機滿了 / 儲存空間滿了 / 應用程式太大了",
+  "hp_a_give_device_b1": "您可以在自己的帳戶中找到。",
+  "hp_a_give_device_s": "您的通知、聲音、選擇、草稿和登入會離開這部裝置。您的帳戶保持不變。",
+  "hp_a_give_device_t": "把這部裝置交給別人",
   "hp_a_human_review_b1": "您會看到規則、事實和理由。LynkAssist 絕不會對人作出決定。",
   "hp_a_human_review_s": "可以。由沒有參與該決定的人回覆您。",
   "hp_a_human_review_t": "可以由真人重新檢視關於我的決定嗎？",
@@ -159,6 +162,9 @@
   "hp_a_safer_betting_s": "開始前先決定您能承受損失多少錢和時間，達到後就停下。",
   "hp_a_safer_betting_t": "如何控制投注？",
   "hp_a_safer_betting_w": "我投注太多了 / 停止投注 / 限制我的投注",
+  "hp_a_set_device_b1": "您可以在自己的帳戶中找到。",
+  "hp_a_set_device_s": "幾個簡短的步驟，然後做一次會響鈴的測試。您可以隨時停止。",
+  "hp_a_set_device_t": "設定這部裝置",
   "hp_a_sounds_choose_b1": "LynkOmni 關閉時，瀏覽器會播放裝置的標準聲音。LynkOmni 開啟時，會播放您自己的聲音。",
   "hp_a_sounds_choose_s": "LynkOmni 使用這部裝置本身的聲音。為每個群組選擇聲音，並依您的喜好修改。您的聲音只保存在這部裝置上。",
   "hp_a_sounds_choose_t": "選擇您的聲音",
@@ -283,6 +289,12 @@
   "hp_thanks": "謝謝。您的回答已計入一次。",
   "hp_why": "哪裡不對？",
   "hp_yes": "有",
-  "title": "說明頁面"
+  "title": "說明頁面",
+  "hp_a_saver_b1": "直到第五個方案，每增加一個，節省就更多。方案頁面會在您同意之前顯示真正節省的金額。",
+  "hp_a_saver_b2": "每個新增方案至少要付其自身價格的四分之一，因此您節省的可能低於最高百分比。",
+  "hp_a_saver_b3": "您停用的方案會計算到已付期限結束。之後其他方案會稍貴一些。已付的費用絕不會再次收取。",
+  "hp_a_saver_b4": "您可以隨時在方案頁面停用、暫停或更換方案。",
+  "hp_a_saver_s": "您的付費方案越多，每個的費用就越低。從第二個方案起自動開始。",
+  "hp_a_saver_t": "LynkSaver 如何運作？"
  }
 }

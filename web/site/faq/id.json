@@ -101,6 +101,22 @@
   },
   {
    "@type": "Question",
+   "name": "Siapkan perangkat ini",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Beberapa langkah singkat, lalu uji coba yang berbunyi. Anda dapat berhenti kapan saja."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Berikan perangkat ini kepada orang lain",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Notifikasi, suara, pilihan, draf, dan sesi masuk Anda meninggalkan perangkat ini. Akun Anda tetap seperti adanya."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Pilih suara Anda",
    "acceptedAnswer": {
     "@type": "Answer",
@@ -281,6 +297,14 @@
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "Seseorang menemukan iklan itu melanggar aturan. Kami memberi tahu Anda aturan mana dan alasannya."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Bagaimana cara kerja LynkSaver?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Makin banyak paket berbayar Anda, makin murah setiap paketnya. Ini mulai sendiri dengan paket kedua Anda."
    }
   }
  ]

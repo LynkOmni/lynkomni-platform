@@ -101,6 +101,22 @@
   },
   {
    "@type": "Question",
+   "name": "Ställ in den här enheten",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Några korta steg och sedan ett test som ringer. Du kan sluta när som helst."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Ge den här enheten till någon annan",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Dina aviseringar, ljud, val, utkast och din inloggning lämnar den här enheten. Ditt konto är kvar som det är."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Välj dina ljud",
    "acceptedAnswer": {
     "@type": "Answer",
@@ -281,6 +297,14 @@
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "En person fann att den bröt mot en regel. Vi berättar vilken och varför."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Hur fungerar LynkSaver?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ju fler betalda abonnemang du har, desto mindre kostar vart och ett. Det börjar av sig självt med ditt andra abonnemang."
    }
   }
  ]

@@ -101,6 +101,22 @@
   },
   {
    "@type": "Question",
+   "name": "Bu cihazı kurun",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Birkaç kısa adım, sonra çalan bir deneme. İstediğiniz an durabilirsiniz."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Bu cihazı başka birine verin",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Bildirimleriniz, sesleriniz, seçimleriniz, taslaklarınız ve oturumunuz bu cihazdan çıkar. Hesabınız olduğu gibi kalır."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Seslerinizi seçin",
    "acceptedAnswer": {
     "@type": "Answer",
@@ -281,6 +297,14 @@
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "Bir kişi, reklamın bir kuralı çiğnediğini gördü. Hangisi olduğunu ve nedenini size söyleriz."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "LynkSaver nasıl çalışır?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ücretli planlarınız arttıkça her biri daha az tutar. İkinci planınızla kendiliğinden başlar."
    }
   }
  ]

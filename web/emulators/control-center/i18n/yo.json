@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "f08191e40ab1b231d47a98c15588654a9955501447391bcc45a98268abd359e3",
+ "source_sha256": "d19a4f146e1713e8ef758a861e1110c3cf8a526907ce1fef77930d29ac53d6f6",
  "texts": {
   "adp_alt": "Ohun tí ó fi hàn, fún àwọn tí kò lè ríran",
   "adp_files": "Fọ́tò tàbí fídíò",
@@ -528,6 +528,26 @@
   "si_x_stop": "Ènìyàn mẹ́ta sọ pé ó tan àwọn jẹ",
   "si_x_why": "Kí àwọn ọjà tí ẹ béèrè lè wà ní sẹpẹ́ nígbà tí ẹ bá dé",
   "si_yes": "Bẹ́ẹ̀ni, gbogbo ènìyàn lè lò ó",
-  "title": "Ibùdó ìṣàkóso"
+  "title": "Ibùdó ìṣàkóso",
+  "aq_s_office": "Ọ́fíìsì",
+  "cp_sv_apart": "Kò sí oṣùwọ̀n dọ́là: {list}",
+  "cp_sv_currency": "Owó",
+  "cp_sv_customers": "Àwọn oníbàárà",
+  "cp_sv_day": "Ọjọ́",
+  "cp_sv_given": "Ẹ̀dínwó lóṣù",
+  "cp_sv_month": "Oṣù",
+  "cp_sv_note": "A ti ka títà tiwa mọ́ àwọn ètò ìsanwó tẹ́lẹ̀, nítorí náà a kì í tún fi kún un.",
+  "cp_sv_own": "Àwọn ètò ìsanwó tiwa tí a tà pẹ̀lú LynkSaver",
+  "cp_sv_pay": "Ohun tí wọ́n ń san lóṣù",
+  "cp_sv_period": "Àkókò",
+  "cp_sv_plans": "Ètò ìsanwó",
+  "cp_sv_received": "A gbà á",
+  "cp_sv_share": "Ìpín LynkOmni",
+  "cp_sv_step": "Ètò {n}",
+  "cp_sv_step_one": "Ètò 1",
+  "cp_sv_step_top": "Ètò {n} tàbí jù bẹ́ẹ̀ lọ",
+  "cp_sv_steps": "Àwọn oníbàárà gẹ́gẹ́ bí iye ètò",
+  "cp_sv_week": "Ọ̀sẹ̀",
+  "cp_sv_year": "Ọdún"
  }
 }

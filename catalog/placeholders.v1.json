@@ -153,7 +153,7 @@
  },
  "fields": {
   "built": "v0.95.0: counters on fields with a limit (never on sensitive ones), the reason beside a disabled field (data-why, shown once per card), recent searches and suggestions in an empty search box (data-recents, data-suggest), drafts kept on the device (data-draft; long digit runs masked first) and offered back after a crash, a timeout or going offline; all added by ts/src/placeholder.ts enhanceFields after every draw.",
-  "no_upload": {
+  "no_upload": {"ts/src/academyview.ts": "a question file from another system is read on the device and never uploaded; only the questions a person keeps join the draft", 
    "ts/src/marketlook.ts": "The picture a person searches with is read on their own device and never sent, so there is no upload to show (catalog/market.v1.json picture).",
    "ts/src/takedata.ts": "The person's own earlier file is opened on their device and only its settings are used, so there is no upload to show (catalog/my-data.v1.json download).",
    "ts/src/planmine.ts": "A layout kept as a file is read on the person's own device and never sent, so there is no upload to show (LynkLayout).",

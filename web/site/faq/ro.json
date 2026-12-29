@@ -101,6 +101,22 @@
   },
   {
    "@type": "Question",
+   "name": "Configurați acest dispozitiv",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Câțiva pași scurți, apoi un test care sună. Puteți opri oricând."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Dați acest dispozitiv altcuiva",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Notificările, sunetele, alegerile, ciornele și conectarea pleacă de pe acest dispozitiv. Contul rămâne așa cum este."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Alegeți sunetele dumneavoastră",
    "acceptedAnswer": {
     "@type": "Answer",
@@ -281,6 +297,14 @@
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "O persoană a constatat că încalcă o regulă. Vă spunem care și de ce."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Cum funcționează LynkSaver?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Cu cât aveți mai multe planuri plătite, cu atât fiecare costă mai puțin. Pornește singur cu al doilea plan."
    }
   }
  ]

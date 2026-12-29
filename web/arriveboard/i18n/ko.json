@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "e8253e618dd52e5034a46ed82c0bc085b3714481ef02ec5f2a86b8aa398b0838",
+ "source_sha256": "bf4ad8f5f4f657ba7b8013c22707760e7a906ad8dd01f89cd6382f85dd1d3a87",
  "texts": {
   "ab_add": "추가",
   "ab_bay": "승강장",
@@ -26,6 +26,9 @@
   "ab_out": "출발",
   "ab_plan": "시간표",
   "ab_ramp": "계단 없음",
+  "ab_runs": "이곳의 운영 현황",
+  "ab_runs_few": "도착이 {n}건 이상일 때 수치가 표시됩니다.",
+  "ab_runs_stay": "이곳 평균 정차 시간",
   "ab_say": "{line}, {place}: {bay} 승강장에 도착했습니다.",
   "ab_stale": "시간이 바뀌었을 수 있습니다. 이 화면은 최신이 아닙니다.",
   "ab_time": "시간",

@@ -25,6 +25,8 @@ export class NoticeHost extends InstallHost {
     if (ok) { this.c.arrived = Math.floor(now / 1000); this.keep(); }
     this.tested = ok ? "sent" : "no"; this.o.redraw();
   }
+  /** LynkOmni's own card first, the browser's question only after Continue. */
+  async allow(): Promise<void> { if (this.o.mayAsk && !(await this.o.mayAsk())) return; await askOutside(); this.o.redraw(); }
   act(a: string, t: T, address = "/notifications"): boolean {
     if (!a.startsWith("nc:")) return false;
     const [, what = "", v = ""] = a.split(":");
@@ -35,7 +37,7 @@ export class NoticeHost extends InstallHost {
     else if (what === "quietadd") { const from = ncMin(this.draftQuiet.from), to = ncMin(this.draftQuiet.to); if (from !== null && to !== null && from !== to && this.c.quiet.length < NOTICE_PERSON.quiet_most) { this.c.quiet = [...this.c.quiet, { why: this.draftQuiet.why, days: [0, 1, 2, 3, 4, 5, 6], from, to }]; this.quietOpen = false; this.keep(); } }
     else if (what === "quietdel") { this.c.quiet = this.c.quiet.filter((_, i) => String(i) !== v); this.keep(); }
     else if (what === "test") { void this.test(t, address); return true; }
-    else if (what === "allow") { void (async () => { if (this.o.mayAsk && !(await this.o.mayAsk())) return; await askOutside(); this.o.redraw(); })(); return true; }
+    else if (what === "allow") { void this.allow(); return true; }
     else if (what === "steps") this.steps = !this.steps;
     else return this.actInstall(what);
     this.o.redraw(); return true;

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hr",
  "native": "Hrvatski",
- "source_sha256": "dece0da485ef7f2d94c283a8200b44f3b0cbbf971b9eb9e15282c6533acec685",
+ "source_sha256": "395e270ba76515cf475a8d465f9d169d985f0a67a13c5514a967b02b5e6bc634",
  "texts": {
   "account_menu": "Račun",
   "action_add": "Dodaj prvi",
@@ -488,7 +488,6 @@
   "emp_why_unsent": "Još je mnogo zapisa za slanje.",
   "ex_fill": "Možete ispuniti ili odabrati",
   "ex_more": "i još {n}",
-  "ex_none": "Na ovom zaslonu nema ničega za pritisnuti.",
   "ex_off": "Trenutačno nije dostupno: {why}",
   "ex_press": "Možete pritisnuti",
   "ex_tap": "Odaberite redak da vidite gdje se nalazi. Ništa se ne pritišće.",
@@ -1596,6 +1595,7 @@
   "your_handle_business": "Identifikator vaše tvrtke",
   "your_handle_partner": "Vaš partnerski identifikator",
   "your_handle_shop": "Identifikator vaše trgovine",
-  "your_handle_user": "Vaše korisničko ime"
+  "your_handle_user": "Vaše korisničko ime",
+  "ex_empty": "Na ovom zaslonu nema ničega za pritisnuti."
  }
 }

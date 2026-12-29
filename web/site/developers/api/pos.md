@@ -66,6 +66,16 @@ curl -X POST "https://api.lynkomni.com/v1/pos/catalog" \
   -d '{"name":"Sample rice 1 kg","price_minor":1800,"unit":"pack"}'
 ```
 
+## Make a list shorter
+
+| Field | Request |
+|---|---|
+| state | GET /v1/pos/orders?state= |
+| from | GET /v1/pos/sales?from= |
+| to | GET /v1/pos/sales?to= |
+| after | GET /v1/pos/catalog?after= |
+| only | GET /v1/pos/catalog?only= |
+
 ## pos:catalog.read
 
 | Field | Type | Optional |

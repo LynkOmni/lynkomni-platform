@@ -37,6 +37,8 @@
   {"id": "names", "kind": "names", "audience": "everyone", "body": 1, "topic": "about", "service": ""},
   {"id": "report", "kind": "safety", "audience": "everyone", "body": 1, "topic": "safety", "service": "safety"},
   {"id": "notify_none", "kind": "how_to", "audience": "everyone", "body": 1, "topic": "account", "service": ""},
+  {"id": "set_device", "kind": "how_to", "audience": "everyone", "body": 1, "topic": "account", "service": ""},
+  {"id": "give_device", "kind": "how_to", "audience": "everyone", "body": 1, "topic": "account", "service": ""},
   {"id": "sounds_choose", "kind": "how_to", "audience": "everyone", "body": 1, "topic": "account", "service": ""},
   {"id": "status_where", "kind": "how_to", "audience": "everyone", "body": 1, "topic": "support", "service": "status"},
   {"id": "reach_person", "kind": "how_to", "audience": "everyone", "body": 1, "topic": "support", "service": "support"},
@@ -60,6 +62,7 @@
   {"id": "bet_paid", "kind": "money", "audience": "everyone", "body": 1, "topic": "money", "service": "bet"},
   {"id": "identity_stolen", "kind": "safety", "audience": "everyone", "body": 1, "topic": "safety", "service": "safety"},
   {"id": "ad_report", "kind": "how_to", "audience": "everyone", "body": 1, "topic": "about", "service": ""},
-  {"id": "ad_stopped", "kind": "how_to", "audience": "everyone", "body": 1, "topic": "about", "service": ""}
+  {"id": "ad_stopped", "kind": "how_to", "audience": "everyone", "body": 1, "topic": "about", "service": ""},
+  {"id": "saver", "kind": "money", "audience": "everyone", "body": 4, "topic": "money", "service": ""}
  ]
 }

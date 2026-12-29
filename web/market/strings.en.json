@@ -355,5 +355,10 @@
  "mk_away": "{distance} from the shop",
  "mk_to_home": "My home",
  "mk_to_work": "Work",
- "mk_to_other": "Other"
+ "mk_to_other": "Other",
+ "mk_all": "All shops in one go",
+ "mk_all_save": "Bought together you save {amount} ({pct}).",
+ "mk_all_note": "Each shop gets its own order and its own payment, and sees only what you buy from it.",
+ "mk_all_go": "Order from all shops",
+ "mk_all_sent": "Your orders are with the shops."
 }

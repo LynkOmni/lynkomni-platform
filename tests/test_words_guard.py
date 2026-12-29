@@ -45,6 +45,15 @@ with open(os.path.join(B.ROOT, "web", "betting", "strings.en.json"), encoding="u
 
 
 class WordsGuard(unittest.TestCase):
+    def test_a_word_name_means_one_thing(self):
+        """Shared words travel together in one page: the same name with two texts shows a person the wrong one."""
+        import glob, json
+        seen = {}
+        for path in sorted(glob.glob(os.path.join(ROOT, "web", "*", "strings.en.json"))):
+            with open(path, encoding="utf-8") as f:
+                for key, text in json.load(f).items(): seen.setdefault(key, {}).setdefault(text, []).append(os.path.basename(os.path.dirname(path)))
+        self.assertEqual({k: v for k, v in seen.items() if len(v) > 1 and k != "offline"}, {})      # "offline": a till says that it still works, on purpose
+
     def test_every_reason_the_exchange_phone_gives_has_its_words(self):
         """A reason is written as a pair of word names in a table, so it is checked by itself (owner's rule: no raw word name)."""
         with open(os.path.join(ROOT, "ts", "src", "xcphone.ts"), encoding="utf-8") as f:

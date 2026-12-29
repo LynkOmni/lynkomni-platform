@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "18f16c1cf6b3da9c6f4280286fcc18cc9c250b91f5940bf5c7cef6bf99f0d01e",
+ "source_sha256": "51af814b66214a8c636ec64a92fe7a899cac683cecff9e8a1987906a94ae869d",
  "texts": {
   "pf_accountant_access": "د محاسب لاسرسی",
   "pf_active_cards": "فعال کارتونه",
@@ -108,7 +108,6 @@
   "pf_consent_records": "د رضایت ریکارډونه",
   "pf_consented_messages": "موافق پېرودونکو ته پیغامونه",
   "pf_consolidation": "یوځای کول",
-  "pf_contains": "هر دفتري خدمت په کچه",
   "pf_contractors_volunteers": "قراردادیان او رضاکاران",
   "pf_control_room": "د کنټرول خونه",
   "pf_control_room_wall": "د کنټرول خونې د پردو دېوال",

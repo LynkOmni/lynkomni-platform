@@ -101,6 +101,22 @@
   },
   {
    "@type": "Question",
+   "name": "Andaa kifaa hiki",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Hatua chache fupi, kisha jaribio linalolia. Unaweza kusimama wakati wowote."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Mpe mtu mwingine kifaa hiki",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Arifa zako, sauti, chaguo, rasimu na kuingia kwako vinaondoka kwenye kifaa hiki. Akaunti yako inabaki kama ilivyo."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Chagua sauti zako",
    "acceptedAnswer": {
     "@type": "Answer",
@@ -281,6 +297,14 @@
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "Mtu aligundua kwamba lilivunja kanuni. Tunakuambia ni ipi na kwa nini."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "LynkSaver inafanyaje kazi?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Kadiri ulivyo na mipango mingi ya kulipia, ndivyo kila mmoja unavyogharimu kidogo. Huanza yenyewe na mpango wako wa pili."
    }
   }
  ]

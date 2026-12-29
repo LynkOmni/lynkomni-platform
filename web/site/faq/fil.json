@@ -101,6 +101,22 @@
   },
   {
    "@type": "Question",
+   "name": "I-set up ang device na ito",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ilang maiikling hakbang, tapos isang pagsubok na tutunog. Puwede kayong tumigil anumang oras."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Ibigay ang device na ito sa iba",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Aalis sa device na ito ang inyong mga notipikasyon, tunog, pinili, draft at pag-sign in. Mananatili ang inyong account."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Piliin ang mga tunog mo",
    "acceptedAnswer": {
     "@type": "Answer",
@@ -281,6 +297,14 @@
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "May taong nakakita na lumabag ito sa patakaran. Sinasabi namin kung alin at bakit."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Paano gumagana ang LynkSaver?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Kapag mas marami ang bayad mong plan, mas mababa ang halaga ng bawat isa. Kusa itong nagsisimula sa ikalawang plan mo."
    }
   }
  ]

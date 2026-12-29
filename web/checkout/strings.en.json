@@ -180,5 +180,8 @@
  "ck_ch_done_parts": "You pay in parts. The first one is due today.",
  "ck_ch_done_day": "Done. We try again on {day}.",
  "ck_ch_done_pause": "Paused until {day}.",
- "ck_ch_done_stop": "Stopped. This payment is not tried again."
+ "ck_ch_done_stop": "Stopped. This payment is not tried again.",
+ "ck_c_sv_on": "LynkSaver {n}: you save {amount} ({pct})",
+ "ck_c_sv_next": "Things to add for the next step: {n}. It takes up to {pct} off.",
+ "ck_c_sv_code": "LynkSaver takes off more than this code. So the code is not used."
 }

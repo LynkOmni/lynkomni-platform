@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "f08191e40ab1b231d47a98c15588654a9955501447391bcc45a98268abd359e3",
+ "source_sha256": "d19a4f146e1713e8ef758a861e1110c3cf8a526907ce1fef77930d29ac53d6f6",
  "texts": {
   "adp_alt": "무엇이 보이는지, 볼 수 없는 분을 위해",
   "adp_files": "사진 또는 동영상",
@@ -528,6 +528,26 @@
   "si_x_stop": "세 사람이 속았다고 말함",
   "si_x_why": "도착했을 때 주문이 준비되도록",
   "si_yes": "예, 모두 사용할 수 있음",
-  "title": "관리 센터"
+  "title": "관리 센터",
+  "aq_s_office": "사무실",
+  "cp_sv_apart": "달러 환율 없음: {list}",
+  "cp_sv_currency": "통화",
+  "cp_sv_customers": "고객",
+  "cp_sv_day": "날짜",
+  "cp_sv_given": "매월 할인",
+  "cp_sv_month": "월",
+  "cp_sv_note": "자사 판매는 이미 요금제에 집계되어 있으므로 다시 더하지 않습니다.",
+  "cp_sv_own": "LynkSaver로 판매된 자사 요금제",
+  "cp_sv_pay": "매월 내는 금액",
+  "cp_sv_period": "기간",
+  "cp_sv_plans": "요금제",
+  "cp_sv_received": "받음",
+  "cp_sv_share": "LynkOmni 몫",
+  "cp_sv_step": "요금제 {n}개",
+  "cp_sv_step_one": "요금제 1개",
+  "cp_sv_step_top": "요금제 {n}개 이상",
+  "cp_sv_steps": "요금제 수별 고객",
+  "cp_sv_week": "주",
+  "cp_sv_year": "년"
  }
 }

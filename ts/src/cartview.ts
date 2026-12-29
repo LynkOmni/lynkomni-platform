@@ -2,6 +2,7 @@
  *  summary, items beside the order (never ticked), a discount code, gift cards, the buyer's own currency from a dated rate. The seller's
  *  colours and name may dress this page; the pay step after it stays LynkOmni's. Words: web/checkout (prefix ck_c_). Acts ck:c:…; inputs
  *  data-in="ck:c:…". */
+import { saverLineHtml } from "./saverline.js";
 import type { CaSummary } from "./cart.js";
 import type { CkLook } from "./checkoutview.js";
 import { palette, paletteVars } from "./branding.js";
@@ -12,6 +13,8 @@ export interface CaView {
   shop: string; sum: CaSummary; rest: number; items: readonly CaItem[]; offers: readonly { ref: string; name: string; amount: number }[]; cards: readonly { id: string; last: string; amount: number }[];
   code: { typed: string; on: string | null; refused: string | null }; card: { typed: string; refused: boolean };
   own: { currency: string; amount: string; source: string; time: string; on: boolean } | null; online: boolean; colour: string | null; dark: boolean; hint: string; layout?: "a" | "b";
+  /** What LynkSaver does with this basket, as the cloud worked it out; next: how many more different items reach the next step. */
+  saver?: { count: number; saved: number; percent: number; next: { more: number; up_to_bps: number } | null } | null; lang?: string;
   ways?: readonly { id: "pickup" | "delivery"; fee: number }[]; way?: string; tip?: { typed: string; bad: boolean; hint: string };
 }
 const caRow = (o: CkLook, label: string, value: string, cls = ""): string => `<div${cls ? ` class="${cls}"` : ""}><dt>${o.esc(label)}</dt><dd>${o.esc(value)}</dd></div>`;
@@ -29,9 +32,10 @@ export function caBasketHtml(v: CaView, o: CkLook): string {
   const ways = v.ways?.length ? `<fieldset class="ck-ways" data-order="fixed" data-why="most_used"><legend>${esc(t("ck_c_way"))}</legend>${v.ways.map((w) => `<label class="ck-check"><input type="radio" name="ckWay" data-act="toggle:ck:way:${w.id}"${w.id === v.way ? " checked" : ""}><span>${esc(t(w.id === "pickup" ? "ck_c_pickup" : "ck_c_delivery"))}${w.fee ? `: <strong>${esc(m(w.fee))}</strong>` : ""}</span></label>`).join("")}</fieldset>` : "";
   const tip = !v.tip ? "" : s.tip ? `<div class="ck-used"><span>${esc(t("tip"))}</span><span class="ck-line">${esc(m(s.tip))}</span><button type="button" class="ck-text" data-act="ck:c:notip">${esc(t("ck_c_remove"))}</button></div>`
     : box("ckTip", "tip", "tip", v.tip.typed, "ck:c:tip", v.tip.bad ? noticeHtml(t, { level: "error", text: t("ck_e_bad_amount"), how: t("ck_e_bad_how"), field: "ckTip" }) : "", v.tip.hint, ' inputmode="decimal"').replace(t("ck_c_use"), t("ck_c_add_b"));
+  const saver = saverLineHtml({ t, esc, lang: v.lang, money: m }, v.shop, v.saver, s.by_saver, !!v.code.on);
   const sums = `<dl class="ck-sums">${caRow(o, t("ck_c_goods"), m(s.goods))}${s.discount ? caRow(o, t("ck_c_discount"), m(-s.discount)) : ""}${s.delivery ? caRow(o, t("ck_c_delivery"), m(s.delivery)) : ""}${s.tip ? caRow(o, t("tip"), m(s.tip)) : ""}${s.tax && !s.included ? caRow(o, t("ck_c_tax"), m(s.tax)) : ""}${caRow(o, t("ck_total"), m(s.total), "ck-total")}${s.tax && s.included ? caRow(o, t("ck_c_tax_in"), m(s.tax)) : ""}${v.cards.length ? `${caRow(o, t("ck_c_card"), m(v.rest - s.total))}${caRow(o, t("ck_due"), m(v.rest), "ck-due")}` : ""}</dl>`;
   const own = v.own && v.rest > 0 ? `<div class="ck-ownrate"><label class="ck-check"><input type="checkbox" data-act="toggle:ck:own"${v.own.on ? " checked" : ""}><span>${esc(t("ck_c_pay_in", { currency: v.own.currency }))}: <strong>${esc(v.own.amount)}</strong></span></label><p class="ck-note">${esc(t("ck_c_rate", { source: v.own.source, time: v.own.time }))}</p></div>` : "";
-  return `<section class="ck-card${caDress(v.colour, v.dark)}"><header class="ck-head"><p class="ck-from" data-names="off">${esc(t("ck_from", { shop: v.shop }))}</p><h1>${esc(t("ck_k_basket"))}</h1></header>${v.layout === "b" ? `${sums}${own}${items}${offers}${ways}${code}${card}${tip}` : `${items}${offers}${ways}${code}${card}${tip}${sums}${own}`}
+  return `<section class="ck-card${caDress(v.colour, v.dark)}"><header class="ck-head"><p class="ck-from" data-names="off">${esc(t("ck_from", { shop: v.shop }))}</p><h1>${esc(t("ck_k_basket"))}</h1></header>${v.layout === "b" ? `${saver}${sums}${own}${items}${offers}${ways}${code}${card}${tip}` : `${items}${offers}${ways}${code}${card}${tip}${saver}${sums}${own}`}
     ${v.online ? "" : noticeHtml(t, { level: "info", text: t("fd_go_online") })}<div class="ck-acts"><button type="button" class="${o.btn.primary}" data-act="ck:continue"${lock(v.online)}>${esc(t("ck_continue"))}</button></div><p class="ck-note ck-safe">${o.icon("ui-lock")}<span>${esc(t("ck_safe"))}</span></p></section>`;
 }
 export interface CaPlanView { shop: string; what: string; amount: number; most: number; every: "week" | "two_weeks" | "month"; trial: number; first: string; agreed: boolean; tried: boolean; state: "offer" | "waiting" | "on" | "stopped"; online: boolean; colour: string | null; dark: boolean; soonHtml: string }

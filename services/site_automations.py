@@ -84,7 +84,7 @@ def register(flow, platform=None):
         r = plan_finder.find(payload.get("needs") or {}, bool(payload.get("yearly")))
         if not r["ok"]: return {"found": False, "problems": len(r["problems"]), "why": "what was ticked is not a plan LynkOmni sells; nothing is recommended"}
         return {"found": True, "picks": r["picks"], "total_cents": r["total_cents"], "saves_cents": r["saves_cents"], "currency": r["currency"], "period": r["period"],
-                "labelled": "suggestion", "why": "the cheapest plans that cover what was ticked, from the locked prices; bundles compared"}
+                "labelled": "suggestion", "why": "the plans that were ticked, from the locked prices, with LynkSaver's real saving"}
 
     def sales_questions_run(f, visitor, payload, now):
         q = payload.get("question") or ""

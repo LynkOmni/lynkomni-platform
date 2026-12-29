@@ -1,5 +1,6 @@
 """The published website (LynkReach 97.6, ADDRESS SYSTEM 110.9; tools/publish_site.py): pages that read without scripts, real
 addresses in every language, real dates, and links that lead somewhere. Drawn in a browser, so it runs in the CI layout job."""
+from tests.waits import until
 import hashlib, functools, http.server, json, os, re, shutil, sys, tempfile, threading, unittest
 
 try:
@@ -55,7 +56,7 @@ class ThePublishedWebsite(unittest.TestCase):
         with open(os.path.join(self.site, name), encoding="utf-8") as f: return f.read()
 
     def test_the_developers_files_are_online_exactly_as_checked(self):
-        for name, sums in (("sdks", "developers/sdks/sha256.txt"), ("vote-check", "developers/vote-check/sha256.txt"), ("window", "developers/window/sha256.txt"), ("tracker", "developers/tracker/sha256.txt"), ("signin-button", "developers/signin-button/sha256.txt"), ("tracking-pass", "developers/tracking-pass/sha256.txt")):
+        for name, sums in (("sdks", "developers/sdks/sha256.txt"), ("vote-check", "developers/vote-check/sha256.txt"), ("window", "developers/window/sha256.txt"), ("tracker", "developers/tracker/sha256.txt"), ("rates", "developers/rates/sha256.txt"), ("signin-button", "developers/signin-button/sha256.txt"), ("check-button", "developers/check-button/sha256.txt"), ("helper-proof", "developers/helper-proof/sha256.txt"), ("tracking-pass", "developers/tracking-pass/sha256.txt")):
             for line in self.read(sums).split("\n"):
                 if not line.strip(): continue
                 sha, f = line.split(None, 1)
@@ -96,9 +97,9 @@ class ThePublishedWebsite(unittest.TestCase):
         pg.on("pageerror", lambda e: wrong.append(str(e))); pg.on("console", lambda m: wrong.append(m.text) if m.type == "error" else None)
         where = lambda: pg.evaluate("() => location.pathname")
         pg.goto(self.at + "/ar/pricing"); pg.wait_for_selector('#screen[data-columns][lang="ar"]')
-        pg.click('.ws-nav a[data-go="/solutions"]'); pg.wait_for_function("location.pathname === '/ar/solutions'")
+        pg.click('.ws-nav a[data-go="/solutions"]'); until(pg, "location.pathname === '/ar/solutions'")
         self.assertEqual(pg.get_attribute('.ws-nav a[data-go="/pricing"]', "href"), "/ar/pricing")
-        pg.go_back(); pg.wait_for_function("location.pathname === '/ar/pricing'"); self.assertTrue(pg.query_selector('#screen[lang="ar"]'))
+        pg.go_back(); until(pg, "location.pathname === '/ar/pricing'"); self.assertTrue(pg.query_selector('#screen[lang="ar"]'))
         pg.click(".ws-globe"); pg.evaluate("() => { const s = document.getElementById('wsSetLang'); s.value = 'en'; s.dispatchEvent(new Event('change', { bubbles: true })); }")
         pg.wait_for_selector('#screen[lang="en"]'); self.assertEqual(where(), "/pricing"); self.assertEqual(wrong, []); ctx.close()
 

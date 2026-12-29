@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fa",
  "native": "فارسی",
- "source_sha256": "f08191e40ab1b231d47a98c15588654a9955501447391bcc45a98268abd359e3",
+ "source_sha256": "d19a4f146e1713e8ef758a861e1110c3cf8a526907ce1fef77930d29ac53d6f6",
  "texts": {
   "adp_alt": "چه چیزی را نشان می‌دهد، برای کسانی که نمی‌بینند",
   "adp_files": "عکس یا ویدیو",
@@ -528,6 +528,26 @@
   "si_x_stop": "سه نفر گفتند فریبشان داده است",
   "si_x_why": "تا سفارش‌هایتان هنگام رسیدن آماده باشد",
   "si_yes": "بله، همه می‌توانند استفاده کنند",
-  "title": "مرکز کنترل"
+  "title": "مرکز کنترل",
+  "aq_s_office": "دفتر",
+  "cp_sv_apart": "نرخ دلار موجود نیست: {list}",
+  "cp_sv_currency": "واحد پول",
+  "cp_sv_customers": "مشتریان",
+  "cp_sv_day": "روز",
+  "cp_sv_given": "تخفیف ماهانه",
+  "cp_sv_month": "ماه",
+  "cp_sv_note": "فروش خودمان پیش‌تر در طرح‌ها شمرده شده است، پس هرگز دوباره جمع نمی‌شود.",
+  "cp_sv_own": "طرح‌های خودمان که با LynkSaver فروخته شده‌اند",
+  "cp_sv_pay": "پرداخت ماهانه آن‌ها",
+  "cp_sv_period": "دوره",
+  "cp_sv_plans": "طرح‌ها",
+  "cp_sv_received": "رسید",
+  "cp_sv_share": "سهم LynkOmni",
+  "cp_sv_step": "{n} طرح",
+  "cp_sv_step_one": "1 طرح",
+  "cp_sv_step_top": "{n} طرح یا بیشتر",
+  "cp_sv_steps": "مشتریان بر اساس تعداد طرح",
+  "cp_sv_week": "هفته",
+  "cp_sv_year": "سال"
  }
 }

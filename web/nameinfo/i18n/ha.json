@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "59862f3089f38d09945e4de4707acf4da80878ed7a2cd3797bf397d0de78c132",
+ "source_sha256": "31084aa19f1230a57e975301d6e44a07eb3445d4c0317a9859037cedca117b7e",
  "texts": {
   "nma_academy": "Ƙirƙira ka ɗauki kwasa-kwasai, da darussa da takardun shaida.",
   "nma_acc": "Ka riƙe littattafanka, kuɗaɗen da ka kashe da rahotanni cikin tsari.",
@@ -47,7 +47,6 @@
   "nma_mesh": "Yana isar da ciniki tsakanin na'urori na kusa idan babu intanet.",
   "nma_motion": "Bibiyi isarwa, tafiyoyi da kayanka kowace rana.",
   "nma_mpay": "Karɓi kati, kuɗin waya da sauran biya ta hannun abokan hulɗa masu lasisi.",
-  "nma_ops": "Lissafi, takardun kuɗi, abokan ciniki da nazari a shiri ɗaya.",
   "nma_pos": "Sayar a kanta, a waya ko a intanet, ko babu intanet.",
   "nma_prima": "Saka kuɗi da farko, sannan ka kashe.",
   "nma_project": "Tsara aiki, raba ayyuka kuma ka bibiyi ci gaba.",
@@ -65,13 +64,13 @@
   "nma_stat": "Duba cinikinka, riba da yanayi a wuri ɗaya.",
   "nma_status": "Duba ko kowane sabis yana aiki daidai.",
   "nma_stock": "San abin da kake da shi, abin da ke sayuwa da abin da za a sake oda.",
-  "nma_suite": "Duk muhimman ayyuka a shiri ɗaya da farashi ɗaya.",
   "nma_support": "Sami taimako daga LynkOmni, ko ku gudanar da teburin taimako don abokan cinikinku.",
   "nma_survey": "Yi tambayoyi kuma ka tattara amsoshi na gaskiya, a intanet ko ba tare da shi ba.",
   "nma_trace": "Bibiyi kowane oda, isarwa da buƙata a kowane mataki.",
   "nma_vcard": "Katuna na kashe kuɗi, wanda abokin hulɗa mai lasisi ke bayarwa.",
   "nma_vote": "Gudanar da zaɓe masu tsaro ga kowace ƙungiya.",
   "nmi_what_a": "{name} ({plain}): {about}",
-  "nmi_what_q": "Menene {name}?"
+  "nmi_what_q": "Menene {name}?",
+  "nma_saver": "Ajiye ƙari da kowane tsari da ka ƙara."
  }
 }

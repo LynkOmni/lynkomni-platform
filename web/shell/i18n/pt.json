@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "dece0da485ef7f2d94c283a8200b44f3b0cbbf971b9eb9e15282c6533acec685",
+ "source_sha256": "395e270ba76515cf475a8d465f9d169d985f0a67a13c5514a967b02b5e6bc634",
  "texts": {
   "account_menu": "Conta",
   "action_add": "Adicionar o primeiro",
@@ -488,7 +488,6 @@
   "emp_why_unsent": "Ainda há muitos registos por enviar.",
   "ex_fill": "Pode preencher ou escolher",
   "ex_more": "e mais {n}",
-  "ex_none": "Não há nada para premir neste ecrã.",
   "ex_off": "Indisponível agora: {why}",
   "ex_press": "Pode premir",
   "ex_tap": "Escolha uma linha para ver onde está. Nada é premido.",
@@ -1596,6 +1595,7 @@
   "your_handle_business": "O identificador da sua empresa",
   "your_handle_partner": "O seu identificador de parceiro",
   "your_handle_shop": "O identificador da sua loja",
-  "your_handle_user": "O seu nome de utilizador"
+  "your_handle_user": "O seu nome de utilizador",
+  "ex_empty": "Não há nada para premir neste ecrã."
  }
 }

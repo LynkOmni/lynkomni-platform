@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "f08191e40ab1b231d47a98c15588654a9955501447391bcc45a98268abd359e3",
+ "source_sha256": "d19a4f146e1713e8ef758a861e1110c3cf8a526907ce1fef77930d29ac53d6f6",
  "texts": {
   "adp_alt": "What it shows, for people who cannot see it",
   "adp_files": "Photo or video",
@@ -528,6 +528,26 @@
   "si_x_stop": "Three people said it tricked them",
   "si_x_why": "So your orders are ready when you arrive",
   "si_yes": "Yes, everyone may use it",
-  "title": "Control Center"
+  "title": "Control Center",
+  "aq_s_office": "Office",
+  "cp_sv_apart": "No dollar rate: {list}",
+  "cp_sv_currency": "Currency",
+  "cp_sv_customers": "Customers",
+  "cp_sv_day": "Day",
+  "cp_sv_given": "Discount each month",
+  "cp_sv_month": "Month",
+  "cp_sv_note": "Own sales are already counted under plans, so they are never added again.",
+  "cp_sv_own": "Own plans sold with LynkSaver",
+  "cp_sv_pay": "They pay each month",
+  "cp_sv_period": "Period",
+  "cp_sv_plans": "Plans",
+  "cp_sv_received": "Received",
+  "cp_sv_share": "LynkOmni's share",
+  "cp_sv_step": "{n} plans",
+  "cp_sv_step_one": "1 plan",
+  "cp_sv_step_top": "{n} plans or more",
+  "cp_sv_steps": "Customers by number of plans",
+  "cp_sv_week": "Week",
+  "cp_sv_year": "Year"
  }
 }

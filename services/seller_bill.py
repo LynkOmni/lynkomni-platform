@@ -63,8 +63,9 @@ class SellerBill:
         if s.b.get(i) is None: raise Refused("none")
         was = s.b.get(i)["paid"]; b = s._do(i, SB.paid, answer, amount)
         if b["paid"] != was:
-            s.p.layout_books.paid(i, answer, amount)
+            s.p.layout_books.paid(i, answer, amount); home = s.p.c.profile(b["seller"])["country"]
             for x in b["lines"]:
+                if x["source"] == "saver" and x["state"] == "ok": s.p.control.saver_received(b["seller"], x["what"], x["amount"], b["cur"], home, now)          # LynkSaver's share is received only now
                 if x["source"] == "layout" and x["state"] == "ok" and not x["ref"].endswith("|back") and x["ref"] in s.p.layout_money.t: s.p.layout_money.paid_out(f"{answer}|{x['ref']}", [[x["ref"], x["amount"]]], now)
         return b
 

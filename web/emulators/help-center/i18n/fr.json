@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "17196114b0b98d213ac76e657ff4469d9c781c6a01ddda6a5b03179c8e2ca00b",
+ "source_sha256": "45d9031fe4735fe6832f9729dc599021536252b7cfcc22f09ef4f9aeb64ff616",
  "texts": {
   "ah_a": "De lui-même : seulement de petites choses sans danger.",
   "ah_b": "Après votre appui sur {confirm} : des changements dans votre travail.",
@@ -84,6 +84,9 @@
   "hp_a_free_space_s": "Ouvrez Stockage dans l’application et retirez les services que vous n’utilisez pas.",
   "hp_a_free_space_t": "Comment libérer de l’espace sur mon téléphone ?",
   "hp_a_free_space_w": "mon téléphone est plein / stockage plein / l'application est trop lourde",
+  "hp_a_give_device_b1": "Vous le trouvez dans votre compte.",
+  "hp_a_give_device_s": "Vos notifications, vos sons, vos choix, vos brouillons et votre connexion quittent cet appareil. Votre compte reste tel quel.",
+  "hp_a_give_device_t": "Donner cet appareil à quelqu'un d'autre",
   "hp_a_human_review_b1": "Vous voyez la règle, les faits et la raison. LynkAssist ne décide jamais au sujet d’une personne.",
   "hp_a_human_review_s": "Oui. Quelqu’un qui n’a pas pris part à la décision vous répond.",
   "hp_a_human_review_t": "Une personne peut-elle revoir une décision me concernant ?",
@@ -159,6 +162,9 @@
   "hp_a_safer_betting_s": "Décidez avant de commencer combien d’argent et de temps vous pouvez vous permettre de perdre, et arrêtez-vous à cette limite.",
   "hp_a_safer_betting_t": "Comment garder le contrôle de mes paris ?",
   "hp_a_safer_betting_w": "je parie trop / arrêter de parier / limiter mes paris",
+  "hp_a_set_device_b1": "Vous le trouvez dans votre compte.",
+  "hp_a_set_device_s": "Quelques étapes courtes, puis un essai qui sonne. Vous pouvez arrêter à tout moment.",
+  "hp_a_set_device_t": "Configurer cet appareil",
   "hp_a_sounds_choose_b1": "Quand LynkOmni est fermé, le navigateur joue le son standard de l'appareil. Votre propre son est joué tant que LynkOmni est ouvert.",
   "hp_a_sounds_choose_s": "LynkOmni utilise les propres sons de cet appareil. Choisissez le son que vous voulez pour chaque groupe et modifiez-le à votre goût. Vos sons restent sur cet appareil.",
   "hp_a_sounds_choose_t": "Choisir vos sons",
@@ -283,6 +289,12 @@
   "hp_thanks": "Merci. Votre réponse a été comptée une fois.",
   "hp_why": "Qu'est-ce qui n'allait pas ?",
   "hp_yes": "Oui",
-  "title": "Page d'aide"
+  "title": "Page d'aide",
+  "hp_a_saver_b1": "L’économie augmente avec chaque formule, jusqu’à la cinquième. La page des formules montre ce que vous économisez vraiment avant votre accord.",
+  "hp_a_saver_b2": "Chaque formule ajoutée coûte au moins un quart de son propre prix : vous pouvez donc économiser moins que le pourcentage le plus élevé.",
+  "hp_a_saver_b3": "Une formule arrêtée compte jusqu’à la fin de la période payée. Ensuite, les autres formules coûtent un peu plus. Ce qui est déjà payé n’est jamais facturé de nouveau.",
+  "hp_a_saver_b4": "Vous pouvez arrêter, mettre en pause ou échanger une formule à tout moment sur la page des formules.",
+  "hp_a_saver_s": "Plus vous avez de formules payantes, moins chacune coûte. La remise démarre toute seule avec votre deuxième formule.",
+  "hp_a_saver_t": "Comment fonctionne LynkSaver ?"
  }
 }
