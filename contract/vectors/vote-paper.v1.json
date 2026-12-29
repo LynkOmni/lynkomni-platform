@@ -1,0 +1,530 @@
+{
+ "reads": [
+  {
+   "a": [
+    "choose",
+    3,
+    [
+     1
+    ],
+    99
+   ],
+   "blank": false,
+   "expect": {
+    "state": "counts",
+    "values": [
+     0,
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "a": [
+    "choose",
+    3,
+    [
+     1
+    ],
+    95
+   ],
+   "blank": false,
+   "expect": {
+    "state": "counts",
+    "values": [
+     0,
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "a": [
+    "choose",
+    3,
+    [
+     1
+    ],
+    94
+   ],
+   "blank": false,
+   "expect": {
+    "state": "person",
+    "values": null
+   }
+  },
+  {
+   "a": [
+    "choose",
+    3,
+    [],
+    99
+   ],
+   "blank": true,
+   "expect": {
+    "state": "blank",
+    "values": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "a": [
+    "choose",
+    3,
+    [],
+    99
+   ],
+   "blank": false,
+   "expect": {
+    "state": "person",
+    "values": null
+   }
+  },
+  {
+   "a": [
+    "choose",
+    3,
+    [
+     0,
+     1
+    ],
+    99
+   ],
+   "blank": true,
+   "expect": {
+    "state": "person",
+    "values": null
+   }
+  },
+  {
+   "a": [
+    "approve",
+    3,
+    [
+     0,
+     2
+    ],
+    97
+   ],
+   "blank": false,
+   "expect": {
+    "state": "counts",
+    "values": [
+     1,
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "a": [
+    "rank",
+    3,
+    [
+     2,
+     0
+    ],
+    95
+   ],
+   "blank": false,
+   "expect": {
+    "state": "counts",
+    "values": [
+     2,
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "a": [
+    "rank",
+    3,
+    [
+     1,
+     1
+    ],
+    99
+   ],
+   "blank": false,
+   "expect": {
+    "state": "person",
+    "values": null
+   }
+  },
+  {
+   "a": [
+    "points",
+    3,
+    {
+     "0": 2
+    },
+    99
+   ],
+   "blank": false,
+   "expect": {
+    "state": "person",
+    "values": null
+   }
+  },
+  {
+   "a": [
+    "points",
+    3,
+    {
+     "0": 2,
+     "1": 1
+    },
+    99
+   ],
+   "blank": false,
+   "expect": {
+    "state": "counts",
+    "values": [
+     2,
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "a": [
+    "scores",
+    3,
+    {
+     "0": 5,
+     "2": 3
+    },
+    99
+   ],
+   "blank": false,
+   "expect": {
+    "state": "counts",
+    "values": [
+     5,
+     0,
+     3
+    ]
+   }
+  },
+  {
+   "a": [
+    "scores",
+    3,
+    {
+     "0": 6
+    },
+    99
+   ],
+   "blank": false,
+   "expect": {
+    "state": "person",
+    "values": null
+   }
+  },
+  {
+   "a": [
+    "choose",
+    3,
+    [
+     1
+    ],
+    101
+   ],
+   "blank": false,
+   "expect": {
+    "state": "person",
+    "values": null
+   }
+  }
+ ],
+ "settles": [
+  {
+   "says": [],
+   "expect": {
+    "done": false,
+    "need": "second",
+    "values": null,
+    "aside": null
+   }
+  },
+  {
+   "says": [
+    {
+     "who": "a",
+     "values": [
+      1,
+      0
+     ],
+     "aside": null
+    }
+   ],
+   "expect": {
+    "done": false,
+    "need": "second",
+    "values": null,
+    "aside": null
+   }
+  },
+  {
+   "says": [
+    {
+     "who": "a",
+     "values": [
+      1,
+      0
+     ],
+     "aside": null
+    },
+    {
+     "who": "b",
+     "values": [
+      1,
+      0
+     ],
+     "aside": null
+    }
+   ],
+   "expect": {
+    "done": true,
+    "need": null,
+    "values": [
+     1,
+     0
+    ],
+    "aside": null
+   }
+  },
+  {
+   "says": [
+    {
+     "who": "a",
+     "values": [
+      1,
+      0
+     ],
+     "aside": null
+    },
+    {
+     "who": "a",
+     "values": [
+      1,
+      0
+     ],
+     "aside": null
+    }
+   ],
+   "expect": {
+    "done": false,
+    "need": "someone_else",
+    "values": null,
+    "aside": null
+   }
+  },
+  {
+   "says": [
+    {
+     "who": "a",
+     "values": [
+      1,
+      0
+     ],
+     "aside": null
+    },
+    {
+     "who": "b",
+     "values": null,
+     "aside": "unclear"
+    }
+   ],
+   "expect": {
+    "done": false,
+    "need": "third",
+    "values": null,
+    "aside": null
+   }
+  },
+  {
+   "says": [
+    {
+     "who": "a",
+     "values": [
+      1,
+      0
+     ],
+     "aside": null
+    },
+    {
+     "who": "b",
+     "values": null,
+     "aside": "unclear"
+    },
+    {
+     "who": "c",
+     "values": null,
+     "aside": "unclear"
+    }
+   ],
+   "expect": {
+    "done": true,
+    "need": null,
+    "values": null,
+    "aside": "unclear"
+   }
+  },
+  {
+   "says": [
+    {
+     "who": "a",
+     "values": [
+      1,
+      0
+     ],
+     "aside": null
+    },
+    {
+     "who": "b",
+     "values": null,
+     "aside": "torn"
+    },
+    {
+     "who": "c",
+     "values": [
+      0,
+      1
+     ],
+     "aside": null
+    }
+   ],
+   "expect": {
+    "done": true,
+    "need": null,
+    "values": null,
+    "aside": "unclear"
+   }
+  }
+ ],
+ "figures": [
+  {
+   "a": [
+    4,
+    0,
+    3,
+    1
+   ],
+   "expect": {
+    "given": 4,
+    "back": 0,
+    "counted": 3,
+    "aside": 1,
+    "missing": 0
+   }
+  },
+  {
+   "a": [
+    10,
+    1,
+    7,
+    1
+   ],
+   "expect": {
+    "given": 10,
+    "back": 1,
+    "counted": 7,
+    "aside": 1,
+    "missing": 1
+   }
+  },
+  {
+   "a": [
+    2,
+    0,
+    2,
+    1
+   ],
+   "expect": {
+    "given": 2,
+    "back": 0,
+    "counted": 2,
+    "aside": 1,
+    "missing": -1
+   }
+  }
+ ],
+ "draws": [
+  {
+   "seed": "47182931",
+   "papers": 3,
+   "expect": [
+    "N|1",
+    "N|2",
+    "N|3"
+   ]
+  },
+  {
+   "seed": "47182931",
+   "papers": 40,
+   "expect": [
+    "N|16",
+    "N|36",
+    "N|37",
+    "N|38",
+    "N|5"
+   ]
+  },
+  {
+   "seed": "47182932",
+   "papers": 40,
+   "expect": [
+    "N|16",
+    "N|2",
+    "N|22",
+    "N|5",
+    "N|6"
+   ]
+  },
+  {
+   "seed": "1",
+   "papers": 600,
+   "expect": [
+    "N|135",
+    "N|242",
+    "N|292",
+    "N|347",
+    "N|358",
+    "N|376",
+    "N|400",
+    "N|426",
+    "N|470",
+    "N|530",
+    "N|532",
+    "N|88"
+   ]
+  }
+ ],
+ "numbers": [
+  [
+   "4 71-82.93 1",
+   "47182931"
+  ],
+  [
+   "1234567",
+   null
+  ],
+  [
+   "12345678x",
+   null
+  ],
+  [
+   "",
+   null
+  ],
+  [
+   "00000000",
+   "00000000"
+  ]
+ ]
+}

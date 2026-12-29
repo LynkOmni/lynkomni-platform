@@ -5349,8 +5349,8 @@
     {
      "id": "paper_and_online",
      "leader": "Joins with paper voting for a mixed election",
-     "lynkomni": "Not yet: paper ballots scanned and counted with the online ones, each voter counted once",
-     "built": false,
+     "lynkomni": "Paper ballots are scanned on the place's own table, locked like an online ballot and counted in the same sum; each voter is crossed off one roll; two people decide what the scanner is not sure of; papers drawn with a number thrown in public are read by hand before the result is official",
+     "built": true,
      "build_in": "13"
     },
     {

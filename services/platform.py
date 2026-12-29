@@ -97,6 +97,8 @@ class Platform(_Base):
         s.flow = Flow(s.c)                                   # LynkFlow: every automation in catalog/automations.v1.json runs here
         s.account = Account(s, s.flow)                        # LynkOmni Account (build section 2)
         from services.vote_voter import VoterSide
+        from services.vote_paper import PaperVote
+        s.vote_paper = PaperVote(s)                           # paper ballots counted together with the online ones (build section 13)
         s.vote_voter = VoterSide(s)                           # the voter's side of LynkVote (VOTE UPDATE 68.14, build section 7)
         register_section_2(s.flow, s.account, s)
         from merchant.cloud import Cloud
