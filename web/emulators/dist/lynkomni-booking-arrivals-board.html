@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-BUt98SUNFG4mNokKK8tN1ZDWOeB2Gfq6+yL/0NTLcE4='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-+5I0wXjydWE3M7PbfLTzmzQqE8iLdjh2w9cyp2klwU4='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkBooking Arrivals Board</title>
 <meta name="description" content="Interactive emulator of the wall screen of LynkBooking: what starts today, the next first, and whether to come in now, wait, or that it is full or cancelled. Never a name, and with no internet it says from when its list is.">
@@ -11477,7 +11477,17 @@ const bkRefuse = (why) => ({ ok: false, why });
 const bkWhole = (n) => Number.isSafeInteger(n) && n >= 0;
 const bkShare = (amount, bp) => Math.floor((amount * bp + 5000) / 10000);
 const FMT = new Map();
+const DAYS = new Map();
 function bkOffset(t, zone) {
+    const day = Math.floor(t / BK_DAY_S), at = (d) => { const k = `${zone}|${d}`; let o = DAYS.get(k); if (o === undefined) {
+        if (DAYS.size > 4000)
+            DAYS.clear();
+        DAYS.set(k, o = offsetAt(d * BK_DAY_S, zone));
+    } return o; };
+    const a = at(day);
+    return a === at(day + 1) ? a : offsetAt(t, zone);
+}
+function offsetAt(t, zone) {
     let f = FMT.get(zone);
     if (!f)
         FMT.set(zone, f = new Intl.DateTimeFormat("en-US-u-nu-latn", { timeZone: zone, hourCycle: "h23", year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric", second: "numeric" }));

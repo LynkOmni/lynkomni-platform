@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-m/ia7E6aNEiRjTiipQvrJ6AW3C1xMgT6LYb54xrawJY='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-h1pB6FD85K80zt8LS0M/AxaHVICMRVhRcnCZrt/VAYw='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkBooking Front Desk</title>
 <meta name="description" content="Interactive emulator of the tablet or computer at the desk with LynkBooking: sign in with your own PIN, see who is still to come today and who is here, check a ticket, take cash, mark someone who did not come, and book a guest who walks in from what is really free, with or without internet.">
@@ -11523,7 +11523,17 @@ const bkRefuse = (why) => ({ ok: false, why });
 const bkWhole = (n) => Number.isSafeInteger(n) && n >= 0;
 const bkShare = (amount, bp) => Math.floor((amount * bp + 5000) / 10000);
 const FMT = new Map();
+const DAYS = new Map();
 function bkOffset(t, zone) {
+    const day = Math.floor(t / BK_DAY_S), at = (d) => { const k = `${zone}|${d}`; let o = DAYS.get(k); if (o === undefined) {
+        if (DAYS.size > 4000)
+            DAYS.clear();
+        DAYS.set(k, o = offsetAt(d * BK_DAY_S, zone));
+    } return o; };
+    const a = at(day);
+    return a === at(day + 1) ? a : offsetAt(t, zone);
+}
+function offsetAt(t, zone) {
     let f = FMT.get(zone);
     if (!f)
         FMT.set(zone, f = new Intl.DateTimeFormat("en-US-u-nu-latn", { timeZone: zone, hourCycle: "h23", year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric", second: "numeric" }));

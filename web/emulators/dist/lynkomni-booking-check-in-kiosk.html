@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-XH5+3TNwF6jsC8Rwmtz4U2IfqvOHz3Wv5bUvO+hEWRI='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-zRPWQjYhPq76hrNoq7nR0Jl/mt/KvXaxflT9XoWC8fM='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkBooking Check-in Kiosk</title>
 <meta name="description" content="Interactive emulator of the kiosk where a guest checks in with LynkBooking: scan a ticket or type its code and see the room or what is still to pay. It shows no names, ends each visit by itself and works by touch or by buttons only, with or without internet.">
@@ -11629,7 +11629,17 @@ const bkRefuse = (why) => ({ ok: false, why });
 const bkWhole = (n) => Number.isSafeInteger(n) && n >= 0;
 const bkShare = (amount, bp) => Math.floor((amount * bp + 5000) / 10000);
 const FMT = new Map();
+const DAYS = new Map();
 function bkOffset(t, zone) {
+    const day = Math.floor(t / BK_DAY_S), at = (d) => { const k = `${zone}|${d}`; let o = DAYS.get(k); if (o === undefined) {
+        if (DAYS.size > 4000)
+            DAYS.clear();
+        DAYS.set(k, o = offsetAt(d * BK_DAY_S, zone));
+    } return o; };
+    const a = at(day);
+    return a === at(day + 1) ? a : offsetAt(t, zone);
+}
+function offsetAt(t, zone) {
     let f = FMT.get(zone);
     if (!f)
         FMT.set(zone, f = new Intl.DateTimeFormat("en-US-u-nu-latn", { timeZone: zone, hourCycle: "h23", year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric", second: "numeric" }));
