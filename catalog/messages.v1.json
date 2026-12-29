@@ -1131,7 +1131,7 @@
     "bell",
     "push"
    ],
-   "sender": "notifications@mail.lynkomni.com",
+   "sender": "notifications@notify.lynkomni.com",
    "group": "none",
    "can_turn_off": false,
    "lock_screen": "neutral",
