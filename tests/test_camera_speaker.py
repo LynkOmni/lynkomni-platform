@@ -1,46 +1,32 @@
-"""LynkCCTV speaks through a camera of the open standard (improvement 34), on the simulator."""
-import io
+"""LynkCCTV uses a camera's speaker of the open standard (improvement 34), on the simulator."""
 import struct
 import threading
 import unittest
-import wave
 
 from core import onvif as O
 from services import camera_connect as C
-from services import camera_voice as V
+from services import camera_speaker as V
 from tests.camera_sim import Sim
 
 NET = ("127.0.0.0/8",)
 
 
-def wav(samples, rate=16_000, channels=1, bits=2):
-    b = io.BytesIO()
-    with wave.open(b, "wb") as w:
-        w.setnchannels(channels)
-        w.setsampwidth(bits)
-        w.setframerate(rate)
-        w.writeframes(struct.pack(f"<{len(samples)}h", *samples) if bits == 2 else bytes(samples))
-    return b.getvalue()
-
-
-class Voice(unittest.TestCase):
+class Speaker(unittest.TestCase):
     def test_the_telephones_own_numbers(self):
         # ITU-T G.711: silence is FF, the loudest 80, minus the loudest 00; 1000 + 132 = 1132 = 100 0110 1100 in binary: step 3, then 0001: ~(0x31) = CE
         self.assertEqual([V.mu_law(x) for x in (0, 32_767, -32_768, 1000, -1000)], [0xFF, 0x80, 0x00, 0xCE, 0x4E])
 
-    def test_a_recording_becomes_telephone_sound(self):
-        self.assertEqual(V.telephone(wav([1000] * 1600)), b"\xce" * 800)                                   # a tenth of a second
-        self.assertEqual(V.telephone(wav([900, 1100] * 800)), b"\xce" * 800)                               # two steps become their mean
-        self.assertEqual(V.telephone(wav([900, 1100] * 4800, 48_000, 2)), b"\xce" * 800)                   # two channels become one
-        for bad in (b"", b"RIFF", wav([], 16_000), wav([1] * 100, bits=1), wav([0] * 16_000 * 61)):
-            with self.assertRaises(V.BadSound):
-                V.telephone(bad)
+    def test_the_warning_is_three_short_tones_and_no_voice(self):
+        w = V.warning()
+        self.assertEqual(len(w), 3 * 2_000 + 2 * 1_200)                                                    # three quarters of a second and two pauses: 1.05 seconds
+        self.assertEqual([w[2_000:3_200], w[5_200:6_400]], [b"\xff" * 1_200] * 2)
+        self.assertEqual(w[0], 0xFF); self.assertEqual([w[i:i + 2_000] for i in (3_200, 6_400)], [w[:2_000]] * 2)
 
     def test_the_cameras_speaker_says_it(self):
         sim = Sim(speaker=True)
         self.addCleanup(sim.close)
         url = C.Camera(sim.address, "admin", "right one", NET).about()["wall"]["stream"]
-        sound = V.telephone(wav([1000] * 1600 + [-1000] * 1520))                                            # 100 ms and 95 ms: ten steps of 20 ms, the last one filled up
+        sound = b"\xce" * 800 + b"\x4e" * 760                                            # 100 ms and 95 ms: ten steps of 20 ms, the last one filled up
         r = V.speak(sim.address, "admin", "right one", url, sound, NET)
         self.assertEqual(r, {"ok": True, "ms": 195})
         self.assertEqual(len(sim.heard), 10)

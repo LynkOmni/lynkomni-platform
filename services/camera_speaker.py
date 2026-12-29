@@ -1,11 +1,10 @@
-"""Speaking through a camera (LynkCCTV, CCTV UPDATE, master blueprint section 89; improvement 34): the owner's own recorded words, or a person's
-voice from the desk, go to the camera's speaker the way the open ONVIF standard says (RTSP back channel, G.711 at 8,000 a second). LynkCCTV has no
-made-up voice: the warning is what the owner said and listened to. Runs on the site's recorder only."""
-import io
+"""The speaker of a camera (LynkCCTV, CCTV UPDATE, master blueprint section 89; improvement 34): a calm warning tone, or a person who speaks live
+from the desk, goes to the camera the way the open ONVIF standard says (RTSP back channel, G.711 at 8,000 a second). Nothing in LynkOmni
+records a person's voice (owner, 29 December 2026): what is spoken live is passed on and kept nowhere. Runs on the site's recorder only."""
+import math
 import struct
 import threading
 import time
-import wave
 
 from core import onvif as O
 from core.cctv import REG as CCTV
@@ -13,10 +12,6 @@ from services.camera_connect import Camera, Stream
 
 MOST_S = CCTV["tools"]["stops_s"]["talk"]
 STEP = 160                                               # 20 milliseconds
-
-
-class BadSound(Exception):
-    pass
 
 
 def mu_law(v):
@@ -27,28 +22,15 @@ def mu_law(v):
     return ~(sign | e << 4 | v >> e + 3 & 15) & 0xFF
 
 
-def telephone(wav):
-    """A recording (WAV, 16 bits, one or two channels) as telephone sound. Anything else, or longer than a person may talk, is refused."""
-    try:
-        with wave.open(io.BytesIO(wav), "rb") as w:
-            ch, bits, rate, n = w.getnchannels(), w.getsampwidth(), w.getframerate(), w.getnframes()
-            if bits != 2 or ch not in (1, 2) or not 8_000 <= rate <= 96_000:
-                raise BadSound("not a recording LynkCCTV made")
-            if n > MOST_S * rate:
-                raise BadSound("too long")
-            d = w.readframes(n)
-    except (wave.Error, EOFError, struct.error):
-        raise BadSound("not a recording") from None
-    s = struct.unpack(f"<{len(d) // 2}h", d[:len(d) // 2 * 2])
-    if ch == 2:
-        s = [(a + b) // 2 for a, b in zip(s[::2], s[1::2])]
+def warning():
+    """The calm warning: three short tones of 880 a second, each a quarter of a second with a soft beginning and end, as telephone sound."""
     out = bytearray()
-    for i in range(len(s) * 8_000 // rate):              # each step is the mean of what it stands for, so high tones do not turn into noise
-        a = i * rate // 8_000
-        part = s[a:max(a + 1, (i + 1) * rate // 8_000)]
-        out.append(mu_law(sum(part) // len(part)))
-    if not out:
-        raise BadSound("nothing in it")
+    for n in range(3):
+        for i in range(2_000):
+            soft = min(i, 1_999 - i, 160) / 160
+            out.append(mu_law(round(12_000 * soft * math.sin(2 * math.pi * 880 * i / 8_000))))
+        if n < 2:
+            out += b"\xff" * 1_200                      # 150 milliseconds of silence
     return bytes(out)
 
 

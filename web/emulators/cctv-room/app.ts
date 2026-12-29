@@ -54,7 +54,7 @@ const me = (): string => GATE.me()?.person ?? "";
 let W0 = camSample(t("cv_plate_hint"), t("cv_v_wear_eg")), { cams: CAMS, alarms: A, watch: Q, answers: N, cam: CAM } = W0;
 const PATH = "/cctv/control", num = (n: number): string => new Intl.NumberFormat(C.locale()).format(n), clock = (s: number): string => C.clock(s * 1000);
 /** Everything a person sees and does here is the shared desk (ts/src/camdesk.ts); this page is its device. */
-/** This device's microphone, for the owner's own words of the spoken warning (ts/src/permissions.ts). */
+/** This device's microphone, only to speak live through a camera (ts/src/permissions.ts); nothing is recorded. */
 const MIC = new AccessGate({ root: () => document.querySelector<HTMLElement>("#screen"), t: () => t, device: "shared", where: "android", screen: () => null, icon: (id) => icon(id), deviceOn: () => KIT.access, state: async () => "ask" });
 const D = camDesk({ map: true, qr: (x, l) => qrSvg(x, l, esc), lang: () => S.lang, t, esc, icon: (id) => icon(id), clock, date: (ms) => C.date(ms), num, now, me, role: () => GATE.role() || "", names: NAME, staff: () => STAFF.staff.map((p) => ({ id: p.person, name: p.name })), S, redraw: () => draw(), microphone: async () => (await MIC.need("microphone")) === "use" }, W0), F = D.F;
 /** The business's own sites on LynkMap; its marks are put together again after every move. */

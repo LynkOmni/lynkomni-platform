@@ -74,7 +74,8 @@ export class LiveCameras {
   /** extra: cameras paid for beyond the plan. A toilet or a changing room is refused, whoever asks. */
   addCamera(x: { site: string; name: string; place: CmCamera["place"] | "toilet" | "changing_room"; kbps: number; share_bp?: number; ptz?: boolean; sound?: boolean; recorder?: string; tools?: CmTool[] }, by: string, extra = 0): CmRes {
     if (!this.may(by, "set_up")) return cmNo("not_allowed"); if (x.place === "toilet" || x.place === "changing_room") return cmNo("never_here"); if (!this.site(x.site)) return cmNo("no_site"); if (!x.name.trim()) return cmNo("name_missing");
-    if (!cmOk(x.kbps) || !cmOk(x.share_bp ?? 10_000) || (x.share_bp ?? 0) > 10_000) return cmNo("not_whole"); if (this.cameras.length >= this.limit("cameras")! + extra) return cmNo("higher_plan"); if (x.sound && this.law.sound !== true) return cmNo("sound_not_allowed");
+    if (!cmOk(x.kbps) || !cmOk(x.share_bp ?? 10_000) || (x.share_bp ?? 0) > 10_000) return cmNo("not_whole"); if (this.cameras.length >= this.limit("cameras")! + extra) return cmNo("higher_plan"); if (x.sound) return cmNo("sound_not_allowed");   // nothing in LynkOmni records a voice (owner, 29 December 2026), whatever a country allows
+   
     const r = x.recorder ? this.recorders.find((q) => q.id === x.recorder) : undefined; if (x.recorder && (!r || r.site !== x.site)) return cmNo("no_recorder"); if (r && this.on(r.id) >= r.room) return cmNo("recorder_full");
     const id = this.id("cc"); this.cameras.push({ id, site: x.site, name: x.name.trim(), place: x.place, kbps: x.kbps, share_bp: x.share_bp ?? 10_000, ptz: x.ptz ?? false, sound: x.sound ?? false, recorder: x.recorder ?? null, home: x.recorder ?? null, at: { state: "ok", t: this.now() }, weak_password: false, old_software: false, masks: [], off: false, tools: [...(x.tools ?? [])], blur: false, signer: null, trusts: null }); this.note("camera_added", by, id); return { ok: true, id };
   }
