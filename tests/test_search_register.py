@@ -19,8 +19,8 @@ class TestBreadcrumbs(unittest.TestCase):
                 self.assertIn(step, bc.HOSTS[host], f"{host}{path}: the trail names {step}, which is not a page")
 
     def test_storefront_trails_start_at_storefront_and_records_end_the_trail(self):
-        t = bc.trail("app.lynkomni.com", "/external/academy")
-        self.assertEqual(t[0], "/external")
+        t = bc.trail("app.lynkomni.com", "/e/academy")
+        self.assertEqual(t[0], "/e")
         self.assertNotIn("/", t)
         self.assertEqual(bc.trail("account.lynkomni.com", "/orders/{LOORD}"), ["/", "/orders", "/orders/{LOORD}"])
         self.assertEqual(bc.trail("app.lynkomni.com", "/business/automations/history"),

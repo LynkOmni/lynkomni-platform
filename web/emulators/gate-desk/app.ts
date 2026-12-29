@@ -61,7 +61,7 @@ let P = new LiveGate(PEOPLE, "sample", now), PL = new LiveGatePlace(P), DESK = n
 const decimals = (): number => { try { return new Intl.NumberFormat("en", { style: "currency", currency: C.pack().currency }).resolvedOptions().maximumFractionDigits ?? 2; } catch { return 2; } };
 const money = (n: number): string => C.money(n), clock = (s: number): string => C.clock(s * 1000), date = (s: number): string => C.date(s * 1000);
 const drawer = (): string => P.drawers.find((d) => d.who === me() && d.closed === null)?.id ?? "";
-const PATH = "/external/gate/desk";
+const PATH = "/e/gate/desk";
 /** The operator's toll roads paid by drivers' phones: here only a stretch its driver asked about is ever seen. */
 const ROADS = [{ id: "r2", name: "River Bridge", metres: 2_400 }];
 let RC: LiveRoadCharge;
