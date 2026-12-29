@@ -240,5 +240,21 @@
  "hl_none_ours": "None of these are medicines",
  "hl_no_name": "No name yet",
  "hl_appointment": "Appointment: {date}",
- "hl_done": "Matched"
+ "hl_done": "Matched",
+ "hd_tab": "Devices",
+ "hd_add": "Add a device",
+ "hd_type": "On the new device, open LynkOmni and type this code:",
+ "hd_note": "A code works once and ends after 10 minutes.",
+ "hd_this": "This device",
+ "hd_used": "Last used",
+ "hd_lost": "Lost or stolen",
+ "hd_remove": "Remove",
+ "hd_none": "No devices added yet.",
+ "hd_register": "Register this device",
+ "hd_code": "Type the code",
+ "hd_unknown": "This code is not known.",
+ "hd_staff": "Staff",
+ "hd_kiosk": "Check In",
+ "hd_name": "Name",
+ "hd_sure": "This device gets nothing more at once. What it wrote stays."
 }

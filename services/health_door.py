@@ -21,7 +21,7 @@ PATH = "/health/door/"
 CODE_S, LONGEST, A_MINUTE = 600, 2_000_000, 240
 GUESSES, GUESS_S = 5, 600                                     # wrong emergency codes from one device before it has to wait
 LETTERS = "23456789ABCDEFGHJKMNPQRSTVWXYZ"
-WORDS = {"role", "not_shared", "device", "answer", "unknown", "reason", "name", "note", "wait"}
+WORDS = {"role", "not_shared", "device", "answer", "unknown", "reason", "name", "note", "wait", "device_itself"}
 
 
 def address(what, body):
@@ -34,8 +34,8 @@ class HealthDoor:
         s.p, s.db, s.sessions = platform, platform.c.store.db, Sessions()
         s._seen, s._calls, s._wrong = {}, {}, {}
         s.db.executescript("""
-        create table if not exists hd_codes(code text primary key, place text, kind text, by text, ends integer);
-        create table if not exists hd_keys(device text primary key, place text, key text unique, seen integer);
+        create table if not exists hd_codes(code text primary key, place text, kind text, by text, name text, ends integer);
+        create table if not exists hd_keys(device text primary key, place text, key text unique, name text, seen integer);
         create table if not exists hd_count(device text, day text, what text, outcome text, n integer, primary key(device, day, what, outcome));""")
         h, a, l = (lambda: platform.health), (lambda: platform.health_auto), (lambda: platform.health_links)
         staff, both = ("staff",), ("staff", "kiosk")
@@ -52,6 +52,9 @@ class HealthDoor:
             "emergency": (staff, {"by": str, "code": str, "why": str}, s._emergency),
             "tasks": (staff, {"by": str}, lambda d, t, x: a().tasks(d["place"], x["by"], t)),
             "finish": (staff, {"by": str, "task": str, "note": str}, lambda d, t, x: a().finish(d["place"], x["by"], x["task"], x["note"], t)),
+            "devices": (staff, {"by": str}, lambda d, t, x: s.devices(d["place"], x["by"], now=t)),
+            "device_invite": (staff, {"by": str, "kind": str, "name": str}, lambda d, t, x: s.invite(d["place"], x["by"], x["kind"], x["name"], now=t)),
+            "device_end": (staff, {"by": str, "device": str}, lambda d, t, x: s.end(d, x["by"], x["device"], t)),
             "links": (staff, {"by": str}, lambda d, t, x: l().overview(d["place"], x["by"], now=t)),
             "link_switch": (staff, {"by": str, "link": str, "on": bool}, lambda d, t, x: l().switch(d["place"], x["by"], x["link"], x["on"], now=t)),
             "link_pair": (staff, {"by": str, "kind": str, "theirs": str, "ours": str}, lambda d, t, x: l().pair(d["place"], x["by"], x["kind"], x["theirs"], x["ours"], now=t)),
@@ -63,15 +66,18 @@ class HealthDoor:
         return int(s.p.health.now() if now is None else now)
 
     # ---- a device joins
-    def invite(s, place, by, kind, now=None):
-        t = s._t(now)
+    def invite(s, place, by, kind, name="", now=None):
+        """name says where the device stands, such as "Room 2"; it is for the place's own list only."""
+        t, name = s._t(now), " ".join(name.split())
+        if len(name) > 40:
+            raise ValueError("name")
         if kind not in ("staff", "kiosk"):
             raise ValueError("unknown kind of device")
         if s.p.health.role_at(place, by, t) not in ("owner", "clinical_lead"):
             raise PermissionError("role")
         code = "".join(secrets.choice(LETTERS) for _ in range(10))
         s.db.execute("delete from hd_codes where ends<=?", (t,))
-        s.db.execute("insert into hd_codes values(?,?,?,?,?)", (lookup_digest(code), place, kind, by, t + CODE_S))
+        s.db.execute("insert into hd_codes values(?,?,?,?,?,?)", (lookup_digest(code), place, kind, by, name, t + CODE_S))
         s.db.commit()
         return code
 
@@ -79,13 +85,13 @@ class HealthDoor:
         if set(x) != {"code", "key", "sig"} or not all(isinstance(v, str) for v in x.values()) or not signature_ok(x["key"], {"what": "join", "code": x["code"]}, x["sig"]):
             raise PermissionError("not_this_device")          # the device shows that it holds the private half
         c = lookup_digest(x["code"].replace(" ", "").replace("-", "").upper())
-        r = s.db.execute("select place, kind, by from hd_codes where code=? and ends>?", (c, t)).fetchone()
+        r = s.db.execute("select place, kind, by, name from hd_codes where code=? and ends>?", (c, t)).fetchone()
         if not r:
             raise KeyError("unknown")
         s.db.execute("delete from hd_codes where code=?", (c,))
         device = f"hd-{uuid.uuid4().hex}"
         code = s.p.health.add_device(r[0], device, r[1], r[2], now=t)      # refused when who made the code has left meanwhile
-        s.db.execute("insert into hd_keys values(?,?,?,?)", (device, r[0], x["key"], t))
+        s.db.execute("insert into hd_keys values(?,?,?,?,?)", (device, r[0], x["key"], r[3], t))
         s.db.commit()
         return {"device": device, "code": code, "kind": r[1]}
 
@@ -103,6 +109,7 @@ class HealthDoor:
             raise PermissionError("proof_replayed")
         s._seen[x["nonce"]] = t + 2 * PROOF_WINDOW_S
         s._connected(x["device"], t)
+        s.db.execute("update hd_keys set seen=? where device=?", (t, x["device"]))
         return {"token": s.sessions.start(x["device"], r[0], now=t)}
 
     def _connected(s, device, t):
@@ -141,8 +148,8 @@ class HealthDoor:
                 raise PermissionError("device")
             if set(x) != set(c[1]) or any(type(x[k]) is not v for k, v in c[1].items()):
                 raise ValueError("not_right")
-            out = c[2](d, t, x)
             s.db.execute("update hd_keys set seen=? where device=?", (t, device))
+            out = c[2](d, t, x)
             status, answer = 200, {"ok": out}
         except PermissionError as e:
             w = str(e.args[0]) if e.args else ""
@@ -182,10 +189,18 @@ class HealthDoor:
             raise
 
     # ---- for the owner
+    def end(s, d, by, device, t):
+        """A lost, sold or broken device. The one in somebody's hands is never ended from itself, so nobody shuts themselves out by a slip."""
+        if device == d["id"]:
+            raise PermissionError("device_itself")
+        if device not in {x["device"] for x in s.devices(d["place"], by, now=t)}:
+            raise KeyError("unknown")
+        s.p.health.end_device(d["place"], device, by, now=t)
+
     def devices(s, place, by, now=None):
         t = s._t(now)
         if s.p.health.role_at(place, by, t) not in ("owner", "clinical_lead"):
             raise PermissionError("role")
-        return [{"device": r[0], "kind": r[1], "since": r[2], "seen": r[3]} for r in
-                s.db.execute("select d.device, d.kind, d.starts, k.seen from hc_devices d join hd_keys k on k.device=d.device where d.place=? and (d.ends is null or d.ends>?) order by d.starts, d.code", (place, t))]
+        return [{"device": r[0], "kind": r[1], "since": r[2], "seen": r[3], "name": r[4], "code": r[5]} for r in
+                s.db.execute("select d.device, d.kind, d.starts, k.seen, k.name, d.code from hc_devices d join hd_keys k on k.device=d.device where d.place=? and (d.ends is null or d.ends>?) order by d.starts, d.code", (place, t))]
 

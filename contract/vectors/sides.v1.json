@@ -1315,6 +1315,14 @@
    "side": "internal"
   },
   {
+   "address": "/health/devices",
+   "side": "internal"
+  },
+  {
+   "address": "/health/join",
+   "side": "internal"
+  },
+  {
    "address": "/health/ward",
    "side": "internal"
   },
@@ -2846,6 +2854,14 @@
   },
   {
    "path": "/health/connections",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/devices",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/join",
    "kind": "workspace_only"
   },
   {

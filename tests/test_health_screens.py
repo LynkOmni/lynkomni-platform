@@ -356,6 +356,50 @@ class HealthScreens(unittest.TestCase):
                 self.assertEqual(wide, [], f"{lang} {w}")
         self.assertEqual(self.errors, [])
 
+    def test_the_devices_of_the_place_and_a_new_one(self):
+        """The owner adds a device with a code and takes a lost one out; a new device shows only the page for that code (MED)."""
+        pg = self.page("health-clinic")
+        pg.click('#stateButtons [data-state="devices"]')
+        self.sign(pg, "olu")
+        text = lambda: pg.inner_text("#screen")
+        pg.wait_for_selector('#screen [data-act="hd:sure:t2"]')
+        self.assertIn("This device", text())
+        pg.fill('#screen [data-field="hd_name"]', "Room 3")
+        self.tap(pg, "hd:add")
+        code = re.sub(r"\s", "", pg.locator("#screen .hd-code").inner_text())
+        self.assertRegex(code, r"^[2-9A-HJ-NP-Z]{10}$")
+        self.tap(pg, "hd:back")
+        self.tap(pg, "hd:sure:t2")
+        self.assertIn("What it wrote stays.", text())
+        self.tap(pg, "hd:end:t2")
+        pg.locator('#screen [data-act="hd:sure:t2"]').wait_for(state="detached")
+        self.assertNotIn("Room 1", text())
+        langs = pg.eval_on_selector_all('#panel [data-ctl="lang"] option', "(l) => l.map((o) => o.value)")
+        wide = lambda: pg.evaluate("[...document.querySelectorAll('#screen .rbody *')].filter((e) => e.scrollWidth > e.clientWidth + 1 && e.clientWidth && getComputedStyle(e).display !== 'inline').map((e) => e.className || e.tagName)")
+        change = "(el, v) => { el.value = v; el.dispatchEvent(new Event('change', {bubbles: true})); }"
+        self.tap(pg, "hd:sure:k1")
+        for new in (False, True):
+            if new:
+                pg.eval_on_selector('#panel [data-ctl="lang"]', change, "en")
+                pg.click('#stateButtons [data-state="new_device"]')
+                self.assertEqual(pg.locator('#screen [data-act^="staff:pick:"]').count(), 0, "nobody signs in on a device that belongs to no place")
+            for lang in langs:
+                pg.eval_on_selector('#panel [data-ctl="lang"]', change, lang)
+                for w in (1280, 390):
+                    pg.set_viewport_size({"width": w, "height": 844})
+                    self.assertEqual(wide(), [], f"{lang} {w} {new}")
+        pg.eval_on_selector('#panel [data-ctl="lang"]', change, "en")
+        self.tap(pg, "hd:join")
+        self.assertIn("Fill this in first.", text())
+        pg.fill('#screen [data-field="hd_code"]', "AAAAA 22222")
+        self.tap(pg, "hd:join")
+        pg.locator("#screen", has_text="This code is not known.").wait_for()
+        self.tap(pg, "hd:sample")
+        pg.wait_for_function("() => document.querySelector('#screen [data-field=\"hd_code\"]').value.length === 10")
+        self.tap(pg, "hd:join")
+        pg.wait_for_selector('#screen [data-act^="staff:pick:"], #screen [data-act="staff:change"]')
+        self.assertEqual(self.errors, [])
+
     def test_people_to_call_and_the_alert_for_i_feel_ill(self):
         """MED-31: the alert stays until a person says what was done; the others wait in the list."""
         pg = self.page("health-clinic")

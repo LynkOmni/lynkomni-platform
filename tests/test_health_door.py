@@ -85,6 +85,25 @@ class Door(Case):
         self.assertEqual(self.hello(k[0], k[1], nonce="n2")[1]["why"], "device")
         self.assertEqual(self.d.devices(self.place, "own"), [])
 
+    def test_the_list_of_devices_is_for_those_who_lead(self):
+        k = self.open()
+        code = self.ask(k, "device_invite", by="cleo", kind="kiosk", name="  Front   door ")[1]["ok"]
+        key = DeviceKey()
+        new = self.d.handle("join", json.dumps({"code": code, "key": key.public, "sig": key.sign({"what": "join", "code": code})}))[1]["ok"]
+        self.now += 60
+        self.assertEqual(self.hello(key, new["device"], nonce="n9")[0], 200)
+        first, second = self.ask(k, "devices", by="own")[1]["ok"]
+        self.assertEqual((first["device"], first["seen"], first["name"]), (k[1], self.now, ""))
+        self.assertEqual((second["name"], second["kind"], second["code"]), ("Front door", "kiosk", new["code"]))
+        self.assertEqual(self.ask(k, "devices", by="nia")[1]["why"], "role")
+        self.assertEqual(self.ask(k, "device_invite", by="cleo", kind="staff", name="x" * 41)[1]["why"], "name")
+        self.assertEqual(self.ask(k, "device_end", by="cleo", device=k[1])[1]["why"], "device_itself")
+        self.assertEqual(self.ask(k, "device_end", by="nia", device=new["device"])[1]["why"], "role")
+        self.assertEqual(self.ask(k, "device_end", by="cleo", device="hd-other")[0], 404)
+        self.assertEqual(self.ask(k, "device_end", by="cleo", device=new["device"])[1], {"ok": None})
+        self.assertEqual(self.hello(key, new["device"], nonce="n10")[1]["why"], "device")
+        self.assertEqual(len(self.ask(k, "devices", by="own")[1]["ok"]), 1)
+
     def test_a_kiosk_brings_and_never_reads(self):
         k = self.open("kiosk")
         self.assertEqual(self.ask(k, "take", entries=[])[1], {"ok": {"got": [], "aside": [], "clock_ahead": False}})

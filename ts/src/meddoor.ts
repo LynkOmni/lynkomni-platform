@@ -4,6 +4,7 @@
  *  is opened again by itself, and a device whose clock is wrong takes the cloud's time for its signatures. */
 import type { MedOp } from "./medcare.js";
 import type { MedAside, MedCardFacts, MedDeskDoor, MedElsewhere, MedNamesDoor } from "./medcloud.js";
+import type { MedDevice, MedDevicesDoor } from "./meddevices.js";
 import type { MedLinkKind, MedLinksDoor, MedLinksPage } from "./medlinks.js";
 import type { MedTask, MedTodoDoor } from "./medtodo.js";
 
@@ -27,7 +28,7 @@ export async function medDoorJoin(wire: MedDoorWire, key: MedDoorKey, code: stri
   if (r.status !== 200) throw new Error(r.answer.why ?? "offline"); return r.answer.ok as { device: string; code: string; kind: string };
 }
 
-export class MedDoor implements MedDeskDoor, MedNamesDoor, MedTodoDoor, MedLinksDoor {
+export class MedDoor implements MedDeskDoor, MedNamesDoor, MedTodoDoor, MedLinksDoor, MedDevicesDoor {
   private token = "";
   private ahead = 0;
   private opening: Promise<void> | null = null;
@@ -68,6 +69,9 @@ export class MedDoor implements MedDeskDoor, MedNamesDoor, MedTodoDoor, MedLinks
   emergency(by: string, code: string, why: string) { return this.ask<MedCardFacts>("emergency", { by, code, why }); }
   tasks(by: string) { return this.ask<MedTask[]>("tasks", { by }); }
   async finish(by: string, task: string, note: string): Promise<void> { await this.ask("finish", { by, task, note }); }
+  devices(by: string) { return this.ask<MedDevice[]>("devices", { by }); }
+  deviceInvite(by: string, kind: "staff" | "kiosk", name: string) { return this.ask<string>("device_invite", { by, kind, name }); }
+  async deviceEnd(by: string, device: string): Promise<void> { await this.ask("device_end", { by, device }); }
   overview(by: string) { return this.ask<MedLinksPage>("links", { by }); }
   async pair(by: string, kind: MedLinkKind, theirs: string, ours: string): Promise<void> { await this.ask("link_pair", { by, kind, theirs, ours }); }
   async notOurs(by: string, kind: MedLinkKind, theirs: string): Promise<void> { await this.ask("link_not", { by, kind, theirs }); }
