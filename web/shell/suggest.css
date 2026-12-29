@@ -18,7 +18,8 @@
 .sg-lite { border-inline-start-width: 1px; }
 .sg-panel h2 { margin: 16px 0 8px; font-size: 1.05em; }
 .sg-list, .sg-switches { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
-.sg-list li { display: grid; grid-template-columns: minmax(8em, max-content) minmax(7em, max-content) 1fr; gap: 4px 16px; align-items: baseline; padding: 8px 0; border-block-end: 1px solid var(--border-subtle); }
+.sg-list li { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11em), 1fr)); gap: 4px 16px; align-items: baseline; padding: 8px 0; border-block-end: 1px solid var(--border-subtle); }
+.sg-name, .sg-state { overflow-wrap: anywhere; min-inline-size: 0; }
 .sg-name { font-weight: 600; }
 .sg-state { color: var(--text-secondary); }
 .sg-adv { color: var(--text-secondary); overflow-wrap: anywhere; }

@@ -65,6 +65,9 @@ class WordsGuard(unittest.TestCase):
             used = set(B.imported_literals(emu)) & word_names(emu)
             if emu in B.ONE_TRACKER: used -= {w for w in used if w.startswith(("trk_", "tl_", "tw_")) and w not in B.tracker_words(B.ONE_TRACKER[emu])}          # the tower's words: this page never draws it
             if emu == "account-site": used -= {w for w in used if B.account_leaves(w)}   # the business's Brand look page and the public ideas board: this page never draws them
+            if emu == "account-site":   # of LynkPOS only the offer card travels here; a data code spelled like one of its other words is no word on this page
+                with open(os.path.join(ROOT, "web", "pos", "strings.en.json"), encoding="utf-8") as f: pos = {w for w in json.load(f) if not w.startswith("ad_")}
+                used -= {w for w in pos if not any(os.path.isfile(p) and w in json.load(open(p, encoding="utf-8")) for p in (os.path.join(ROOT, d, "strings.en.json") for d in ["web/emulators/account-site", *B.shared_folders(emu)] if not d.endswith("pos")))}
             packs = B.language_packs(emu)
             if B.imports_part(emu, "essentialview.ts"): used -= {w for w in used if w.startswith("es_") and w not in B.essential_words(emu, ESSENTIAL)}      # Pay a provider: a counter and a kiosk never draw a person's own part, an account never the cash lines
             if B.imports_part(emu, "betself.ts"): used -= {w for w in used if w in BETTING and w not in B.betting_words(emu, BETTING)}      # LynkBet: a kiosk never draws a person's own tickets, the board never a slip
