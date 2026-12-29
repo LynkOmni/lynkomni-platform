@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "325f3611ab1511cb0cff8e75c77660e428276f31fa137c9c0a187f8f45d1a1d9",
+ "source_sha256": "75e3ee87933b6a52c1b93de40a05beae071411c6453fb93a2490de6dd0c5968c",
  "texts": {
   "account_menu": "Account",
   "action_add": "Aggiungi il primo",
@@ -313,6 +313,7 @@
   "emk_hw_cash_drawer": "Cassetto contanti",
   "emk_hw_feedback_buttons": "Pulsanti di valutazione",
   "emk_hw_fingerprint_reader": "Lettore di impronte",
+  "emk_hw_joystick": "Leva di comando",
   "emk_hw_kitchen_printer": "Stampante della cucina",
   "emk_hw_label_printer": "Stampante di etichette",
   "emk_hw_none": "Questo emulatore non usa hardware aggiuntivo.",

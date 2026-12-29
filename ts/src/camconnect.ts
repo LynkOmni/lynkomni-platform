@@ -29,6 +29,8 @@ export function ccAddress(text: string): string | null {
   const s = text.trim(), m = /^(?:(https?|rtsps?):\/\/)?(?:[^@/\s]*@)?([^/\s]+)(\/\S*)?$/i.exec(s); if (!m || !mvHome(m[2]!.replace(/:\d{1,5}$/, ""))) return null;
   const port = Number(/:(\d{1,5})$/.exec(m[2]!)?.[1] ?? 80); if (port < 1 || port > 65_535) return null; return `${m[1] ? `${m[1].toLowerCase()}://` : ""}${m[2]}${m[1] ? (m[3] ?? "") : ""}`;
 }
+/** The next time it is this hour at the place; `ahead` is how far its clock is from the world's, in seconds. */
+export function ccNextHour(hour: number, now: number, ahead: number): number { const day = Math.floor((now + ahead) / 86_400) * 86_400 + hour * 3_600 - ahead; return day > now ? day : day + 86_400; }
 export class LiveConnect {
   found: CcFound[] | null = null;
   chosen: CcFound | null = null;
@@ -55,6 +57,16 @@ export class LiveConnect {
     const x = this.soft; if (!x) return null; const c = code.toLowerCase().replace(/[^0-9a-f]/g, "");
     return (x.said = !x.file || c.length !== 64 || c !== x.file.print ? { ok: false, why: "wrong_file" } : x.file.bytes > CCTV_RULES.camera_care.most_bytes ? { ok: false, why: "too_big" } : this.door.newSoftware(x.camera, x.file, c));
   }
+  /** New software that waits for its hour: the file was already checked against its maker's code, and the camera goes on filming until then. */
+  later: { camera: string; at: number; file: CcFile; print: string; said: CcSoft | null }[] = [];
+  /** False when the file does not match its code, or the hour is not to come in the next seven days. */
+  plan(code: string, at: number, now: number): boolean {
+    const x = this.soft, c = code.toLowerCase().replace(/[^0-9a-f]/g, ""); if (!x) return false; if (!x.file || c.length !== 64 || c !== x.file.print) { x.said = { ok: false, why: "wrong_file" }; return false; } if (at <= now || at > now + 7 * 86_400) return false;
+    this.later = [...this.later.filter((q) => q.camera !== x.camera), { camera: x.camera, at, file: x.file, print: c, said: null }]; this.soft = null; return true;
+  }
+  drop(camera: string): void { this.later = this.later.filter((q) => q.camera !== camera); }
+  /** Puts on what is due, one camera after another, and gives back those that took it. What was not taken stays, with why, and is never tried again by itself. */
+  due(now: number): string[] { const q = this.later.find((x) => !x.said && x.at <= now); if (!q) return []; q.said = this.door.newSoftware(q.camera, q.file, q.print); if (!q.said.ok) return []; this.drop(q.camera); return [q.camera]; }
   clear(): void { this.soft = null; this.care = null; this.found = null; this.chosen = null; this.said = null; }
 }
 /** Sample cameras for the emulator and the tests: any password connects, unless the review panel asks for a trouble. */

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "325f3611ab1511cb0cff8e75c77660e428276f31fa137c9c0a187f8f45d1a1d9",
+ "source_sha256": "75e3ee87933b6a52c1b93de40a05beae071411c6453fb93a2490de6dd0c5968c",
  "texts": {
   "account_menu": "অ্যাকাউন্ট",
   "action_add": "প্রথমটি যোগ করুন",
@@ -313,6 +313,7 @@
   "emk_hw_cash_drawer": "নগদের ড্রয়ার",
   "emk_hw_feedback_buttons": "মতামতের বোতাম",
   "emk_hw_fingerprint_reader": "আঙুলের ছাপ রিডার",
+  "emk_hw_joystick": "জয়স্টিক",
   "emk_hw_kitchen_printer": "রান্নাঘরের প্রিন্টার",
   "emk_hw_label_printer": "লেবেল প্রিন্টার",
   "emk_hw_none": "এই এমুলেটর বাড়তি কোনো হার্ডওয়্যার ব্যবহার করে না।",

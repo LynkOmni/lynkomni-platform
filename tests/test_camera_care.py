@@ -48,6 +48,19 @@ class Care(unittest.TestCase):
         self.assertEqual(go(self.sim(after=""))["why"], "no_way")
         self.assertEqual(go(self.sim(back=False))["why"], "not_back")
 
+    def test_software_waits_for_its_hour(self):
+        tried = []
+        w = K.SoftwareLater(lambda *a: tried.append(a) or {"ok": a[0] != "bad", "why": "not_taken"})
+        self.assertFalse(w.plan("c1", 500, 100, b"other", PRINT))
+        self.assertFalse(w.plan("c1", 100, 100, FILE, PRINT))
+        self.assertTrue(w.plan("c1", 500, 100, FILE, PRINT) and w.plan("c2", 500, 100, FILE, PRINT))
+        self.assertIsNone(w.due(499, None))
+        sign_in = lambda c: ("bad" if c == "c2" else "good", "u", "p")
+        self.assertEqual(w.due(500, sign_in)[0], "c1")
+        self.assertEqual(w.due(501, sign_in)[1]["ok"], False)
+        self.assertIsNone(w.due(900, sign_in))             # refused once, never tried again by itself
+        self.assertEqual([x["camera"] for x in w.waiting], ["c2"])
+
     def test_every_answer_has_words(self):
         self.assertEqual(set(RULES["camera_care"]["fixes"]), {"not_private", "not_taken", "unsure", "wrong_file", "too_big", "no_way", "not_back", "same_as_before"})
 

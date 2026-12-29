@@ -82,3 +82,32 @@ def update_software(address, user, password, file, sha256, nets=(), now=time.tim
         if r["ok"]:                                      # signed in and showing a whole picture again
             return {"ok": True, "before": before, "after": r["software"]} if r["software"] != before else {"ok": False, "why": "same_as_before"}
     return {"ok": False, "why": "not_back"}
+
+
+class SoftwareLater:
+    """New software that waits for the hour the owner chose (the site's recorder keeps it). The file is checked against its fingerprint
+    when it is planned and again when it is put on; one camera at a time; what was not taken stays with why and is never tried again."""
+
+    def __init__(self, put=update_software):
+        self.put, self.waiting = put, []
+
+    def plan(self, camera, at, now, file, sha256):
+        if not file or len(file) > RULES["most_bytes"] or hashlib.sha256(file).hexdigest() != sha256.strip().lower():
+            return False
+        if not now < at <= now + 7 * 86400:
+            return False
+        self.waiting = [w for w in self.waiting if w["camera"] != camera] + [{"camera": camera, "at": at, "file": file, "sha256": sha256, "said": None}]
+        return True
+
+    def drop(self, camera):
+        self.waiting = [w for w in self.waiting if w["camera"] != camera]
+
+    def due(self, now, sign_in):
+        """sign_in(camera) gives (address, user, password). The camera and its answer, or None when nothing is due."""
+        w = next((x for x in self.waiting if x["said"] is None and x["at"] <= now), None)
+        if w is None:
+            return None
+        w["said"] = self.put(*sign_in(w["camera"]), w["file"], w["sha256"])
+        if w["said"]["ok"]:
+            self.drop(w["camera"])
+        return w["camera"], w["said"]

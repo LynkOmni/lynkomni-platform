@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "uk",
  "native": "Українська",
- "source_sha256": "325f3611ab1511cb0cff8e75c77660e428276f31fa137c9c0a187f8f45d1a1d9",
+ "source_sha256": "75e3ee87933b6a52c1b93de40a05beae071411c6453fb93a2490de6dd0c5968c",
  "texts": {
   "account_menu": "Акаунт",
   "action_add": "Додати перший",
@@ -313,6 +313,7 @@
   "emk_hw_cash_drawer": "Грошова шухляда",
   "emk_hw_feedback_buttons": "Кнопки відгуку",
   "emk_hw_fingerprint_reader": "Сканер відбитків пальців",
+  "emk_hw_joystick": "Джойстик",
   "emk_hw_kitchen_printer": "Кухонний принтер",
   "emk_hw_label_printer": "Принтер етикеток",
   "emk_hw_none": "Цьому емулятору не потрібне додаткове обладнання.",

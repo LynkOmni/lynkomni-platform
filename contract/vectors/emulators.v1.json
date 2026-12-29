@@ -7570,6 +7570,80 @@
    }
   },
   {
+   "kind": "joystick",
+   "os": "android",
+   "advice": {
+    "ways": [
+     "usb"
+    ],
+    "fallback": null
+   }
+  },
+  {
+   "kind": "joystick",
+   "os": "windows",
+   "advice": {
+    "ways": [
+     "usb"
+    ],
+    "fallback": null
+   }
+  },
+  {
+   "kind": "joystick",
+   "os": "mac",
+   "advice": {
+    "ways": [
+     "usb"
+    ],
+    "fallback": null
+   }
+  },
+  {
+   "kind": "joystick",
+   "os": "linux",
+   "advice": {
+    "ways": [
+     "usb"
+    ],
+    "fallback": null
+   }
+  },
+  {
+   "kind": "joystick",
+   "os": "chromeos",
+   "advice": {
+    "ways": [
+     "usb"
+    ],
+    "fallback": null
+   }
+  },
+  {
+   "kind": "joystick",
+   "os": "ios",
+   "advice": {
+    "ways": [],
+    "fallback": "through_another_device"
+   }
+  },
+  {
+   "kind": "joystick",
+   "os": "tv",
+   "advice": {
+    "ways": [],
+    "fallback": "through_another_device"
+   }
+  },
+  {
+   "kind": "joystick",
+   "os": "other",
+   "advice": {
+    "ways": [],
+    "fallback": "through_another_device"
+   }
+  },
+  {
    "kind": "speaker",
    "os": "android",
    "advice": {

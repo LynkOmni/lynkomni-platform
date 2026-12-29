@@ -6,7 +6,7 @@
  "may_allow_again": ["owner"],
  "places": ["front", "kitchen", "stock", "office", "entrance", "other"],
  "never_again": ["lost", "stolen"],
- "tests": {"receipt_printer": "print", "ticket_printer": "print", "kitchen_printer": "print", "label_printer": "print", "scanner": "scan", "cash_drawer": "open", "scale": "weigh", "card_reader": "tap", "fingerprint_reader": "touch", "pager": "buzz", "camera": "picture", "bump_bar": "press", "speaker": "sound", "feedback_buttons": "press", "number_board": "show"},
+ "tests": {"receipt_printer": "print", "ticket_printer": "print", "kitchen_printer": "print", "label_printer": "print", "scanner": "scan", "cash_drawer": "open", "scale": "weigh", "card_reader": "tap", "fingerprint_reader": "touch", "pager": "buzz", "camera": "picture", "bump_bar": "press", "joystick": "press", "speaker": "sound", "feedback_buttons": "press", "number_board": "show"},
  "profiles": {"rule": "What the first device of a model taught is kept as its profile (settings only, never a serial number), so the next one of that model needs no setup. A profile is used only when its signature matches its content. A device with no profile works in plain mode with the abilities below.", "abilities": ["cut", "codes", "colour", "width_mm", "scripts", "step_g"], "plain": {"width_mm": 58, "scripts": ["Latn"]}},
  "warnings": {
   "order": ["hot", "clock", "battery_low", "paper_low", "disk_full", "weak_signal", "quiet"],

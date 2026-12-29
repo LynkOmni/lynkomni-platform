@@ -23,7 +23,7 @@ import { camGridHtml, cvBad, type CvLook, type CvPicture } from "../../../ts/src
 import { shaHex } from "../../../ts/src/sha256.js";
 import { cdLast, cdMake } from "../../../ts/src/camcode.js";
 import { LiveMovingIn, type MvKind } from "../../../ts/src/cammove.js";
-import { CC_SOFT_WORDS, CC_WORDS, LiveConnect, SandboxCameraDoor } from "../../../ts/src/camconnect.js";
+import { CC_SOFT_WORDS, CC_WORDS, LiveConnect, ccNextHour, SandboxCameraDoor } from "../../../ts/src/camconnect.js";
 import { cvBytesADay, cvDaysOnDisk, cvKeepDays, cvKeeperHealth, type CvKeeper } from "../../../ts/src/cctv.js";
 import { CCTV_RULES } from "../../../ts/src/cctv.generated.js";
 import { LivePower, pwWarn, pwWords } from "../../../ts/src/power.js";
@@ -58,17 +58,17 @@ const DOOR = new SandboxCameraDoor(), LINK = new LiveConnect(DOOR), WELL: CvKeep
 let KEEPER = WELL;
 const moving = (): LiveMovingIn => new LiveMovingIn(CAMS, () => STAFF.staff.map((p) => ({ id: p.person, name: p.name })), (id) => camName(id), () => ({ name: t("cv_j_pname"), address: t("cv_v_col"), place: t("cv_r_where"), cameras: t("cv_cameras") }));
 let MOVE = moving();
-const F = { user: "", secret: "", name: "", place: "public" as Place, quality: "mid" as Quality, days: "30", msg: "", how: "", field: "", done: "", list: "cameras" as MvKind, paste: "", waiting: "", code: "", at: "", names: {} as Record<string, string> };
+const F = { user: "", secret: "", name: "", place: "public" as Place, quality: "mid" as Quality, days: "30", msg: "", how: "", field: "", done: "", list: "cameras" as MvKind, paste: "", waiting: "", code: "", soft_at: "", at: "", names: {} as Record<string, string> };
 function clear(): void { CLOUD.code = ""; CLOUD.last = ""; LINK.clear(); MOVE.report = null; F.paste = ""; F.waiting = ""; F.user = ""; F.secret = ""; F.name = ""; F.place = "public"; F.quality = "mid"; F.msg = ""; F.how = ""; F.field = ""; }
 /** One recorder at the shop and its spare. */
 function seed(): void {
-  W0 = camSample(""); CAMS = W0.cams; CAM = W0.cam; SITE = W0.site; MOVE = moving(); F.list = "cameras"; clear(); DOOR.why = null; DOOR.care = null; DOOR.soft = null; F.code = ""; F.at = ""; DOOR.empty = false; DOOR.clock = 0; KEEPER = WELL; F.done = ""; F.names = {}; F.days = String(CAMS.site(SITE)!.keep_days);
+  W0 = camSample(""); CAMS = W0.cams; CAM = W0.cam; SITE = W0.site; MOVE = moving(); F.list = "cameras"; clear(); DOOR.why = null; DOOR.care = null; DOOR.soft = null; LINK.later = []; F.soft_at = ""; F.code = ""; F.at = ""; DOOR.empty = false; DOOR.clock = 0; KEEPER = WELL; F.done = ""; F.names = {}; F.days = String(CAMS.site(SITE)!.keep_days);
   CAMS.addRecorder({ site: SITE, disk: 2_000_000_000_000, room: 8, spare: true }, "o1");
 }
 const mine = () => CAMS.recorders.filter((x) => x.site === SITE), cams = () => CAMS.cameras.filter((x) => x.site === SITE), camName = (id: string): string => F.names[id] ?? t(CAMS.camera(id)!.name);
 const boss = (): boolean => CAMS.may(me(), "set_up");
 const picture = (id: string): CvPicture => { const c = CAMS.camera(id)!; return { id, name: camName(id), scene: W0.scene[id] ?? "hall", state: MOVE.waiting[id] ? "offline" : c.at.state, since: c.at.t, at: now(), live: !c.off, masks: c.masks, seen: [] }; };
-const live = (): string => JSON.stringify([cams().map((c) => [c.at.state, c.off, c.recorder]), mine().map((x) => CAMS.quiet(x.id)), Math.floor(now() / 60), S.online]);
+const live = (): string => JSON.stringify([cams().map((c) => [c.at.state, c.off, c.recorder]), mine().map((x) => CAMS.quiet(x.id)), LINK.later.map((x) => [x.camera, !!x.said]), Math.floor(now() / 60), S.online]);
 const btn = (a: string, word: string, main = false): string => `<button class="${main ? "primary" : "secondary"}" data-act="${a}">${esc(t(word))}</button>`;
 const error = (field: string): string => (F.msg && F.field === field ? noticeHtml(t, { level: "error", text: F.msg, field, how: F.how }) : "");
 const facts = (...l: string[]): string => l.filter(Boolean).map((x) => `<bdi>${esc(x)}</bdi>`).join(" · ");
@@ -92,12 +92,15 @@ function passwordHtml(id: string): string {
   const bad = !said ? "" : said.why === "unsure" ? noticeHtml(t, { level: "error", text: t("cv_e_unsure"), how: t("cv_e_unsure_how") }) + word : said.why === "not_taken" ? noticeHtml(t, { level: "error", text: t("cv_e_not"), how: t("cv_e_not_how") }) : noticeHtml(t, { level: "error", text: t("cv_n_answer"), how: t("cv_n_none_how") });
   return CAMS.camera(id)!.weak_password ? `${bad || noticeHtml(t, { level: "warning", text: t("cv_e_weak") })}<div class="acts">${btn(`pass:${id}`, "cv_e_new", true)}</div>` : "";
 }
+/** How far the clock of this place is ahead of the world's, in seconds. */
+function zoneAhead(): number { const s = now(), p = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: C.pack().tz, hourCycle: "h23", year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric" }).formatToParts(new Date(s * 1000)).map((x) => [x.type, Number(x.value)])); return Math.round((Date.UTC(p["year"]!, p["month"]! - 1, p["day"], p["hour"], p["minute"]) / 1000 - (s - (s % 60))) / 60) * 60; }
 /** New software for one camera: the maker's own file and the code beside it, then the camera shows its picture again or the one thing to do is said. */
 function softwareHtml(id: string): string {
   const x = LINK.soft?.camera === id ? LINK.soft : null; if (x?.said?.ok) return noticeHtml(t, { level: "success", text: t("cv_f_ok", { version: x.said.after }) }); if (!boss()) return "";
+  const wait = LINK.later.find((q) => q.camera === id); if (wait && !x) return wait.said && !wait.said.ok ? `${noticeHtml(t, { level: "error", text: t(CC_SOFT_WORDS[wait.said.why][0]), how: t(CC_SOFT_WORDS[wait.said.why][1]) })}<div class="acts">${btn(`soft:${id}`, "cv_f_new", true)}${btn(`soft_drop:${id}`, "cv_sf_drop")}</div>` : `${noticeHtml(t, { level: "info", text: t("cv_sf_at", { time: `${C.date(wait.at * 1000)} · ${C.clock(wait.at * 1000)}` }) })}<div class="acts">${btn(`soft_drop:${id}`, "cv_sf_drop")}</div>`;
   if (!x) return CAMS.camera(id)!.old_software ? `${noticeHtml(t, { level: "warning", text: t("cv_e_old") })}<div class="acts">${btn(`soft:${id}`, "cv_f_new", true)}</div>` : "";
   const w = x.said && !x.said.ok ? CC_SOFT_WORDS[x.said.why] : null;
-  return `<div class="card" role="group" aria-labelledby="r_sw"><h3 id="r_sw">${esc(t("cv_f_new"))}</h3><p>${esc(t("cv_f_how"))}</p>${w ? noticeHtml(t, { level: "error", text: t(w[0]), how: t(w[1]), field: "rCode" }) : ""}<div class="cv-pick"><input id="rFile" type="file" data-file="soft"><label class="secondary" for="rFile">${esc(t("cv_f_file"))}</label></div>${x.file ? uploadHtml(x.file.name, 100, "queued", t) : ""}<label class="field" for="rCode"><span>${esc(t("cv_f_code"))}</span><input id="rCode" data-field="code" value="${esc(F.code)}" placeholder="${esc(t("cv_f_hint"))}" dir="ltr" autocomplete="off" spellcheck="false"></label><p class="sub">${esc(t("cv_f_quiet"))}</p><div class="acts">${btn("soft_go", "cv_f_go", true)}${btn("soft_no", "cancel")}</div></div>`;
+  return `<div class="card" role="group" aria-labelledby="r_sw"><h3 id="r_sw">${esc(t("cv_f_new"))}</h3><p>${esc(t("cv_f_how"))}</p>${w ? noticeHtml(t, { level: "error", text: t(w[0]), how: t(w[1]), field: "rCode" }) : ""}<div class="cv-pick"><input id="rFile" type="file" data-file="soft"><label class="secondary" for="rFile">${esc(t("cv_f_file"))}</label></div>${x.file ? uploadHtml(x.file.name, 100, "queued", t) : ""}<label class="field" for="rCode"><span>${esc(t("cv_f_code"))}</span><input id="rCode" data-field="code" value="${esc(F.code)}" placeholder="${esc(t("cv_f_hint"))}" dir="ltr" autocomplete="off" spellcheck="false"></label><label class="field" for="rSoftAt"><span>${esc(t("cv_when"))}</span><select id="rSoftAt" data-pick="soft_at" data-order="fixed" data-why="time_size"><option value="">${esc(t("cv_sf_now"))}</option>${Array.from({ length: 24 }, (_, i) => `<option value="${i}"${F.soft_at === String(i) ? " selected" : ""}>${esc(C.clock(ccNextHour(i, now(), zoneAhead()) * 1000))}</option>`).join("")}</select></label><p class="sub">${esc(t("cv_f_quiet"))}</p><div class="acts">${btn("soft_go", "cv_f_go", true)}${btn("soft_no", "cancel")}</div></div>`;
 }
 /** What the recorder needs from a person, the most pressing first; nothing when all is well. */
 const CARE = { disk_full: "cv_n_h_disk_full", disk_failing: "cv_n_h_disk_failing", too_hot: "cv_n_h_too_hot", too_busy: "cv_n_h_too_busy", pictures_late: "cv_n_h_late", pictures_lost: "cv_n_h_late", spare_quiet: "cv_n_h_spare", clock_off: "cv_n_h_clock", no_spare: "cv_n_h_none" } as const;
@@ -148,8 +151,8 @@ function work(k: string, v: string): void {
   if (k === "place") F.place = v as Place; else if (k === "quality") F.quality = v as Quality;
   else if (k === "off") { const c = CAMS.camera(v); if (c) CAMS.change([v], { off: !c.off }, me()); }
   else if (k === "pass" || k === "pass_yes") { if (boss() && LINK.password(v, k === "pass_yes").ok) CAMS.strong(v, me()); } else if (k === "pass_no") LINK.care = null;
-  else if (k === "soft") { if (boss()) { LINK.begin(v); F.code = ""; } } else if (k === "soft_no") LINK.soft = null;
-  else if (k === "soft_go") { const x = LINK.soft; if (x && boss() && LINK.software(F.code)?.ok) { CAMS.renewed(x.camera, me()); F.code = ""; } }
+  else if (k === "soft") { if (boss()) { LINK.begin(v); F.code = ""; } } else if (k === "soft_no") LINK.soft = null; else if (k === "soft_drop") { if (boss()) LINK.drop(v); }
+  else if (k === "soft_go") { const x = LINK.soft; if (x && boss() && F.soft_at) { if (LINK.plan(F.code, ccNextHour(Number(F.soft_at), now(), zoneAhead()), now())) { F.code = ""; F.soft_at = ""; } } else if (x && boss() && LINK.software(F.code)?.ok) { CAMS.renewed(x.camera, me()); F.code = ""; } }
   else if (k === "list") { F.list = v as MvKind; MOVE.report = null; }
   else if (k === "move_check") MOVE.read(F.paste, F.list, SITE, mine()[0]!.id);
   else if (k === "move_add") { const x = MOVE.join(SITE, mine()[0]!.id, me(), (id, name) => { F.names[id] = name; }); if (x.ok) { const people = F.list === "people"; clear(); if (!people) S.view = "recording"; F.done = t(people ? "saved" : "cv_v_added", { n: num(x.added ?? 0) }); } }
@@ -221,12 +224,12 @@ function act(a: string): void {
   if (k === "view") { clear(); F.done = ""; S.view = v; F.days = String(CAMS.site(SITE)!.keep_days); } else work(k, v); draw();
 }
 /** The sample recorders speak by themselves, as real ones do. */
-function alive(): boolean { if (S.ticks % 25 === 0) W0.power.still(); if (S.ticks % 25 === 0) { for (const r of CAMS.recorders) if (r.id !== QUIET) CAMS.beat(r.id); CAMS.watchRecorders(); } return live() !== SHOWN; }
+function alive(): boolean { for (const c of LINK.due(now())) CAMS.renewed(c, "o1"); if (S.ticks % 25 === 0) W0.power.still(); if (S.ticks % 25 === 0) { for (const r of CAMS.recorders) if (r.id !== QUIET) CAMS.beat(r.id); CAMS.watchRecorders(); } return live() !== SHOWN; }
 let QUIET = "";
 function panel(): void {
   $("#panel").innerHTML = panelHtml(["online", "country", "dark", "lang", "turn"], S, W, C) + DEV.control();
   $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
-  stateButtons($("#stateButtons"), ["lock_screen", "duress", ...REC_VIEWS, "one_stopped", "on_battery", "battery_low", "power_quiet", "battery_worn", "spare_working", "name_missing", "toilet", "high_quality", "added", "no_room", "found", "no_camera", "sign_in", "wrong_password", "no_picture", "connected", "clock_wrong", "address_wrong", "address_typed", "video_only", "needs_care", "days_wrong", "days_saved", "cloud_choose", "cloud_code", "cloud_wrong", "cloud_on", "weak_password", "password_line", "password_new", "password_refused", "password_unsure", "software_old", "software_file", "software_wrong", "software_refused", "software_quiet", "software_new", "list_checked", "list_wrong", "list_people", "list_added", "list_sign_in"], (k) => {
+  stateButtons($("#stateButtons"), ["lock_screen", "duress", ...REC_VIEWS, "one_stopped", "on_battery", "battery_low", "power_quiet", "battery_worn", "spare_working", "name_missing", "toilet", "high_quality", "added", "no_room", "found", "no_camera", "sign_in", "wrong_password", "no_picture", "connected", "clock_wrong", "address_wrong", "address_typed", "video_only", "needs_care", "days_wrong", "days_saved", "cloud_choose", "cloud_code", "cloud_wrong", "cloud_on", "weak_password", "password_line", "password_new", "password_refused", "password_unsure", "software_old", "software_file", "software_wrong", "software_refused", "software_quiet", "software_new", "software_later", "list_checked", "list_wrong", "list_people", "list_added", "list_sign_in"], (k) => {
     if (k === "lock_screen" || k === "duress") { GATE.lockNow(); clear(); draw(); return; }   // for duress, type the sample duress PIN shown on the lock
     GATE.goAfterPin(() => { seed(); CLOUD.on = false; CLOUD.region = "africa"; QUIET = ""; S.view = "recording"; const main_ = mine()[0]!;
       if ((REC_VIEWS as readonly string[]).includes(k)) act(`view:${k}`);
@@ -240,7 +243,7 @@ function panel(): void {
       if (k.startsWith("cloud_")) { act("view:keeping"); if (["cloud_code", "cloud_wrong", "cloud_on"].includes(k)) act("cloud_code"); if (k === "cloud_wrong") CLOUD.last = "00000"; if (k === "cloud_on") CLOUD.last = CLOUD.code.slice(-5); if (k === "cloud_wrong" || k === "cloud_on") act("cloud_on"); }
       if (k.startsWith("list_")) { act("view:add"); if (k === "list_people") { act("list:people"); F.paste = `Name;Cameras;Live;Recorded\nEric;All;Yes;Yes\nSam;All;Yes;No`; } else F.paste = k === "list_wrong" ? "Colour;Size\nRed;4" : `Name;Address;Place;Password\nCamera 31;192.168.1.31;Public;-\nCamera 32;192.168.1.32;Staff;-\nCamera 33;203.0.113.9;Public;-\nCamera 34;;Public;-\nCamera 35;192.168.1.35;Toilet;-`; act("move_check"); if (k === "list_added" || k === "list_sign_in") act("move_add"); if (k === "list_sign_in") act(`join:${Object.keys(MOVE.waiting)[0]!}`); }
       if (k === "weak_password" || k.startsWith("password_")) { CAMS.camera(CAM["door"]!)!.weak_password = true; DOOR.care = k === "password_refused" ? "not_taken" : k === "password_unsure" ? "unsure" : null; if (k !== "weak_password") act(`pass:${CAM["door"]!}`); if (k !== "weak_password" && k !== "password_line") act(`pass_yes:${CAM["door"]!}`); }
-      if (k.startsWith("software_")) { const id = CAM["door"]!; CAMS.camera(id)!.old_software = true; if (k !== "software_old") { act(`soft:${id}`); LINK.soft!.file = { name: "dome4-2.4.bin", bytes: 1000, print: "0f".repeat(32) }; F.code = k === "software_wrong" ? "0f0f" : k === "software_file" ? "" : "0f".repeat(32); DOOR.soft = k === "software_refused" ? "not_taken" : k === "software_quiet" ? "not_back" : null; if (k !== "software_file") act("soft_go"); } }
+      if (k.startsWith("software_")) { const id = CAM["door"]!; CAMS.camera(id)!.old_software = true; if (k !== "software_old") { act(`soft:${id}`); LINK.soft!.file = { name: "dome4-2.4.bin", bytes: 1000, print: "0f".repeat(32) }; F.code = k === "software_wrong" ? "0f0f" : k === "software_file" ? "" : "0f".repeat(32); DOOR.soft = k === "software_refused" ? "not_taken" : k === "software_quiet" ? "not_back" : null; F.soft_at = k === "software_later" ? "3" : ""; if (k !== "software_file") act("soft_go"); } }
       if (k === "days_wrong" || k === "days_saved") { act("view:keeping"); F.days = k === "days_wrong" ? "999" : "14"; act("keep"); }
       draw(); }); draw(); });   // never skips the PIN (owner, 2026-11-26)
 }
@@ -253,7 +256,7 @@ function main(): void {
 if (f === "code" || f === "at") F[f] = v; else if (f === "name" || f === "days" || f === "user") F[f] = v; else if (f === "paste") F.paste = el.value.slice(0, 200_000); else if (f === "last") CLOUD.last = v; else if (f === "secret") F.secret = el.value.slice(0, 128); });
   $("#screen").addEventListener("change", (e) => { const file = (e.target as HTMLInputElement).dataset["file"] === "soft" ? (e.target as HTMLInputElement).files?.[0] : undefined, x = LINK.soft; if (!file || !x) return;
     void (async () => { x.said = file.size > CCTV_RULES.camera_care.most_bytes ? { ok: false, why: "too_big" } : null; if (!x.said) x.file = { name: file.name, bytes: file.size, print: shaHex(new Uint8Array(await crypto.subtle.digest("SHA-256", await file.arrayBuffer()))) }; if (LINK.soft === x) draw(); })(); });
-  $("#screen").addEventListener("change", (e) => { const el = e.target as HTMLSelectElement; if (el.dataset["pick"] === "region" && el.value in REGION) { CLOUD.region = el.value as Region; draw(); } });
+  $("#screen").addEventListener("change", (e) => { const el = e.target as HTMLSelectElement; if (el.dataset["pick"] === "soft_at") F.soft_at = el.value; else if (el.dataset["pick"] === "region" && el.value in REGION) { CLOUD.region = el.value as Region; draw(); } });
   $("#panel").addEventListener("change", (e) => { const c = e.target as HTMLSelectElement & HTMLInputElement; if (DEV.change(c)) { panel(); draw(); return; }
     if (panelChange(e.target as HTMLSelectElement, S, DATA)) panel(); if (c.dataset["ctl"] === "turn") turnNow(); draw(); });
   window.setInterval(() => { S.ticks += 1; LOG.tick(S.online, false, S.ticks, () => undefined); const l = alive(); if (GATE.tick() || (l && GATE.open && !(document.activeElement instanceof HTMLInputElement && $("#screen").contains(document.activeElement)))) draw(); }, 400);

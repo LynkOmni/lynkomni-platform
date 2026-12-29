@@ -446,6 +446,33 @@
    "high": 6000
   }
  },
+ "links": {
+  "rule": "A link shows somebody outside one thing: a kept moment, a camera as it is now, or one alarm. It carries the viewer's name, ends by itself after the time the person chose, can be stopped at once, and every opening is written down. Only a manager or the owner who may take video out makes one, with a reason. People are blurred unless the manager says why not, covered parts stay covered, nothing earlier is shown on a live link, and the code is kept only as its fingerprint.",
+  "live_minutes": [15, 30, 60, 180, 720, 1440],
+  "hours": [1, 8, 24, 72, 168, 720]
+ },
+ "drawing": {
+  "rule": "The cameras of a place on a drawing of its building, to scale: rooms and doors, a photo of a plan underneath, or a layout made in LynkLayout. A wall stops what a camera sees and a door does not. New cameras are tried on the same drawing before anybody buys them. How far a camera sees follows EN IEC 62676-4: 25 pixels on a metre to see that somebody is there, 125 to know again a person one has met, 250 to tell who it is. It is worked out from the camera's angle and pixels, never promised.",
+  "least_m": 2,
+  "most_m": 300,
+  "across": 10,
+  "see_ppm": 25,
+  "know_ppm": 125,
+  "tell_ppm": 250,
+  "most_new": 200,
+  "photo_bytes": 10485760,
+  "kinds": {
+   "wide": { "angle": 100, "view": 100, "pixels": 2560, "kbps": 2000 },
+   "long": { "angle": 35, "view": 35, "pixels": 2560, "kbps": 2000 },
+   "moving": { "angle": 360, "view": 60, "pixels": 2560, "kbps": 4000 },
+   "round": { "angle": 360, "view": 360, "pixels": 3840, "kbps": 4000 }
+  }
+ },
+ "joystick": {
+  "rule": "A joystick on the desk moves the open camera like the buttons on the screen and under the same rules: who may move it, who moves it now, and what stays covered. Its numbered buttons open the cameras. Without one the buttons on the screen do the same.",
+  "dead_bp": 2500,
+  "again_ms": 400
+ },
  "old_phone": {
   "rule": "An old phone or tablet becomes a camera only after its owner says yes to its camera. While it films it says so on its own screen, for everybody in front of it. On slow internet only still pictures leave it and the full video waits on the phone. Too hot, it stops until it is cooler, and says so. Stopping needs a PIN.",
   "weak_kbps": 300,

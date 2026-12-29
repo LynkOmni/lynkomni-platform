@@ -2182,7 +2182,9 @@
      "internal"
     ]
    },
-   "hardware": [],
+   "hardware": [
+    "joystick"
+   ],
    "needs": {
     "min_short_side_px": 320,
     "outputs": []

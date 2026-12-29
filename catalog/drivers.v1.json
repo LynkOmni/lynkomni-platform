@@ -222,6 +222,18 @@
    "file_instead": null
   },
   {
+   "id": "joystick",
+   "connections": [
+    "usb",
+    "network"
+   ],
+   "virtual": "on_screen_keys",
+   "standards": [
+    "hid_joystick"
+   ],
+   "file_instead": null
+  },
+  {
    "id": "remote",
    "connections": [
     "bluetooth"
@@ -749,6 +761,12 @@
     "bluetooth"
    ]
   },
+  "joystick": {
+   "kind": "joystick",
+   "ways": [
+    "usb"
+   ]
+  },
   "speaker": {
    "kind": "speaker",
    "ways": [
@@ -945,7 +963,8 @@
    "alarm_panel",
    "backup_power",
    "intercom",
-   "led_sign"
+   "led_sign",
+   "joystick"
   ],
   "lynkgate": [
    "gate_controller",
@@ -1251,6 +1270,7 @@
   "epl": "EPL",
   "esc_pos": "ESC/POS",
   "fido2": "FIDO2",
+  "hid_joystick": "USB HID",
   "hid_keyboard": "USB HID",
   "iso_18000_6b": "ISO-18000-6B",
   "m_bus": "M-Bus",

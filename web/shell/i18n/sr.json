@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr",
  "native": "Српски",
- "source_sha256": "325f3611ab1511cb0cff8e75c77660e428276f31fa137c9c0a187f8f45d1a1d9",
+ "source_sha256": "75e3ee87933b6a52c1b93de40a05beae071411c6453fb93a2490de6dd0c5968c",
  "texts": {
   "account_menu": "Налог",
   "action_add": "Додај први",
@@ -313,6 +313,7 @@
   "emk_hw_cash_drawer": "Фиока за готовину",
   "emk_hw_feedback_buttons": "Дугмад за повратне информације",
   "emk_hw_fingerprint_reader": "Читач отиска прста",
+  "emk_hw_joystick": "Џојстик",
   "emk_hw_kitchen_printer": "Кухињски штампач",
   "emk_hw_label_printer": "Штампач налепница",
   "emk_hw_none": "Овај емулатор не користи додатни хардвер.",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "325f3611ab1511cb0cff8e75c77660e428276f31fa137c9c0a187f8f45d1a1d9",
+ "source_sha256": "75e3ee87933b6a52c1b93de40a05beae071411c6453fb93a2490de6dd0c5968c",
  "texts": {
   "account_menu": "Akaun",
   "action_add": "Tambah yang pertama",
@@ -313,6 +313,7 @@
   "emk_hw_cash_drawer": "Laci tunai",
   "emk_hw_feedback_buttons": "Butang maklum balas",
   "emk_hw_fingerprint_reader": "Pembaca cap jari",
+  "emk_hw_joystick": "Kayu bedik",
   "emk_hw_kitchen_printer": "Pencetak dapur",
   "emk_hw_label_printer": "Pencetak label",
   "emk_hw_none": "Emulator ini tidak menggunakan perkakasan tambahan.",

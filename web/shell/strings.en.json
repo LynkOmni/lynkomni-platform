@@ -1607,5 +1607,6 @@
  "pw_battery_unknown": "On battery. The unit does not say how long it lasts.",
  "pw_low": "Bring the power back now.",
  "pw_quiet": "No sign from the backup power. Look at the unit.",
- "pw_worn": "The backup battery is worn out. Put in a new one."
+ "pw_worn": "The backup battery is worn out. Put in a new one.",
+ "emk_hw_joystick": "Joystick"
 }

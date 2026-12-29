@@ -4272,6 +4272,14 @@
      "where": "ts/src/camfigures.ts and ts/src/camfigview.ts through ts/src/camdesk.ts in the control room and on the phone; ts/src/camalarmlive.ts; ts/test/camfigures.test.ts"
     },
     {
+     "id": "drawing_and_links",
+     "leader": "Cameras on a plan of the building, planning cameras before buying them, a link to a live camera or to one alarm for a chosen time, a joystick, new camera software at a chosen hour",
+     "lynkomni": "The plan is a LynkLayout layout or drawn by tapping, to scale: walls stop what a camera sees and doors do not, with how much of the rooms is seen; new cameras are tried on the same drawing with disk, line and a list for the fitter; a link carries the viewer's name and a reason, blurs people unless a manager chooses otherwise, ends by itself, counts its openings and is stopped with one button; a joystick keeps every rule of the buttons; software is checked against its maker's code before it waits for its hour and is never tried twice by itself",
+     "built": true,
+     "build_in": "14",
+     "where": "ts/src/camplan.ts, camdraw.ts, camlinks.ts, camlinkview.ts and camstick.ts through ts/src/camdesk.ts in the control room and on the phone; ts/src/camconnect.ts in the recorder; services/camera_care.py; ts/test/camplan.test.ts"
+    },
+    {
      "id": "failover",
      "leader": "Recording moves to a spare server when one fails",
      "lynkomni": "A silent recorder's cameras move to the spare after 30 seconds as far as it has room, and go home only after five steady minutes",

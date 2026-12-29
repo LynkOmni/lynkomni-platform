@@ -635,6 +635,7 @@
   "fiscal_device": null,
   "camera": "phone_camera",
   "keypad": "on_screen_keys",
+  "joystick": "on_screen_keys",
   "remote": "on_screen_keys",
   "mesh_relay": null,
   "vehicle_tracker": "phone_tracker",
@@ -681,6 +682,7 @@
   "pager": "pager_base",
   "camera": "camera",
   "bump_bar": "bump_bar",
+  "joystick": "joystick",
   "speaker": "speaker",
   "feedback_buttons": "feedback_buttons",
   "number_board": "number_board"
@@ -1367,6 +1369,62 @@
    "next": "stand_in"
   },
   {
+   "role": "joystick",
+   "kind": "joystick",
+   "state": "connected",
+   "warning": null,
+   "stand_in": null,
+   "next": null
+  },
+  {
+   "role": "joystick",
+   "kind": "joystick",
+   "state": "connected",
+   "warning": "battery_low",
+   "stand_in": null,
+   "next": null
+  },
+  {
+   "role": "joystick",
+   "kind": "joystick",
+   "state": "not_connected",
+   "warning": null,
+   "stand_in": "on_screen_keys",
+   "next": "stand_in"
+  },
+  {
+   "role": "joystick",
+   "kind": "joystick",
+   "state": "not_working",
+   "warning": "paper_out",
+   "stand_in": "on_screen_keys",
+   "next": "stand_in"
+  },
+  {
+   "role": "joystick",
+   "kind": "joystick",
+   "state": "needs_update",
+   "warning": null,
+   "stand_in": null,
+   "next": null
+  },
+  {
+   "role": "joystick",
+   "kind": "joystick",
+   "state": "overdue",
+   "warning": null,
+   "stand_in": "on_screen_keys",
+   "next": "stand_in"
+  },
+  {
+   "role": "joystick",
+   "kind": "joystick",
+   "state": "not_working",
+   "warning": null,
+   "stand_in": "on_screen_keys",
+   "next": "stand_in"
+  },
+  {
    "role": "speaker",
    "kind": "speaker",
    "state": "connected",
@@ -1628,6 +1686,13 @@
   "bump_bar": [
    "connected",
    "battery_low",
+   "unplugged",
+   "needs_update",
+   "overdue",
+   "broken"
+  ],
+  "joystick": [
+   "connected",
    "unplugged",
    "needs_update",
    "overdue",
@@ -2200,6 +2265,44 @@
   },
   {
    "role": "bump_bar",
+   "condition": "broken",
+   "steps": [
+    "power",
+    "cable",
+    "restart",
+    "pair"
+   ]
+  },
+  {
+   "role": "joystick",
+   "condition": "connected",
+   "steps": []
+  },
+  {
+   "role": "joystick",
+   "condition": "unplugged",
+   "steps": [
+    "power",
+    "cable",
+    "pair"
+   ]
+  },
+  {
+   "role": "joystick",
+   "condition": "needs_update",
+   "steps": [
+    "update"
+   ]
+  },
+  {
+   "role": "joystick",
+   "condition": "overdue",
+   "steps": [
+    "update"
+   ]
+  },
+  {
+   "role": "joystick",
    "condition": "broken",
    "steps": [
     "power",
@@ -3432,6 +3535,97 @@
    "step": {
     "role": "bump_bar",
     "kind": "bump_bar",
+    "step": null,
+    "came_in": null,
+    "needs": [],
+    "stand_in": null,
+    "rule": null
+   }
+  },
+  {
+   "role": "joystick",
+   "have": {},
+   "step": {
+    "role": "joystick",
+    "kind": "joystick",
+    "step": "stand_in",
+    "came_in": "stand_in",
+    "needs": [],
+    "stand_in": "on_screen_keys",
+    "rule": null
+   }
+  },
+  {
+   "role": "joystick",
+   "have": {
+    "hardware": true
+   },
+   "step": {
+    "role": "joystick",
+    "kind": "joystick",
+    "step": "hardware",
+    "came_in": "hardware",
+    "needs": [],
+    "stand_in": null,
+    "rule": null
+   }
+  },
+  {
+   "role": "joystick",
+   "have": {
+    "same_kind": true
+   },
+   "step": {
+    "role": "joystick",
+    "kind": "joystick",
+    "step": "same_kind",
+    "came_in": "hardware",
+    "needs": [],
+    "stand_in": null,
+    "rule": null
+   }
+  },
+  {
+   "role": "joystick",
+   "have": {
+    "nearby_device": true
+   },
+   "step": {
+    "role": "joystick",
+    "kind": "joystick",
+    "step": "nearby_device",
+    "came_in": "hardware",
+    "needs": [],
+    "stand_in": null,
+    "rule": null
+   }
+  },
+  {
+   "role": "joystick",
+   "have": {
+    "stand_in": false
+   },
+   "step": {
+    "role": "joystick",
+    "kind": "joystick",
+    "step": "by_hand",
+    "came_in": "by_hand",
+    "needs": [
+     "reason"
+    ],
+    "stand_in": null,
+    "rule": null
+   }
+  },
+  {
+   "role": "joystick",
+   "have": {
+    "stand_in": false,
+    "by_hand": false
+   },
+   "step": {
+    "role": "joystick",
+    "kind": "joystick",
     "step": null,
     "came_in": null,
     "needs": [],
