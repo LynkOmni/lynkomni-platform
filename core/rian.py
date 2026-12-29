@@ -81,9 +81,13 @@ def earns(pack):
 
 
 # ---- text and numbers ----
+_MARKS = {"\u066b": ".", "\u066c": ","}
+
+
 def digits(text):
-    """Digits of every script as 0 to 9."""
-    return "".join(str(unicodedata.digit(c)) if ord(c) > 127 and unicodedata.category(c) == "Nd" else c for c in text)
+    """Digits of every script as 0 to 9, and the Arabic marks of a number (٫ before the decimals, ٬ between the thousands) as . and ,; 90$25 (Cape Verde) is 90.25."""
+    t = "".join(str(unicodedata.digit(c)) if ord(c) > 127 and unicodedata.category(c) == "Nd" else _MARKS.get(c, c) for c in text)
+    return re.sub(r"(?<=[0-9])\$(?=[0-9]{2}(?![0-9]))", ".", t)
 
 
 def passages(docs):
@@ -113,9 +117,18 @@ def orders_in(text):
     return any(s in t for s in D["hidden_order_signs"])
 
 
+_UNITS = "|".join(map(re.escape, sorted(D["thousandths"]["units"], key=lambda x: (-len(x), x))))
+_MILLS = re.compile(rf"(?:(?<![^\W\d_])(?:{_UNITS})\.?\s?(?<![0-9.,])[0-9]{{1,3}}[.,][0-9]{{3}}|(?<![0-9.,])[0-9]{{1,3}}[.,][0-9]{{3}}\s?(?:{_UNITS})(?![^\W\d_]))(?![.,]?[0-9])")
+
+
+def in_mills(text):
+    """An amount like KWD 90.000 stands in the text: ninety with three decimals to most, ninety thousand to some."""
+    return _MILLS.search(digits(text)) is not None
+
+
 def own_decimal(texts, default="."):
     """The decimal sign a text uses itself: 1.250.000, 90.000 and 12,5 show a comma; 1,250,000 and 12.5 a full stop. The default when it shows neither or both."""
-    t = "\n".join(digits(x) for x in texts)
+    t = _MILLS.sub(" ", "\n".join(digits(x) for x in texts))
     comma = re.search(r"(?<![0-9.,])(?:[0-9]{1,3}(?:\.[0-9]{3}){2,}|[1-9][0-9]{0,2}\.000|[0-9]+(?:\.[0-9]{3})*,[0-9]{1,2})(?![.,]?[0-9])", t)
     stop = re.search(r"(?<![0-9.,])(?:[0-9]{1,3}(?:,[0-9]{3})+|[0-9]+(?:,[0-9]{3})*\.[0-9]{1,2})(?![.,]?[0-9])", t)
     return default if bool(comma) == bool(stop) else "," if comma else "."
@@ -124,7 +137,7 @@ def own_decimal(texts, default="."):
 def home_decimal(lang, country=""):
     """The decimal sign people write in this language and country: what counts when a text shows none itself."""
     h = D["home_decimal"]
-    return "," if lang in h["comma"] and country not in h["stop_in"].get(lang, ()) else "."
+    return "," if lang in h["comma"] and country not in h["stop_in"].get(lang, ()) or country in h["comma_in"].get(lang, ()) else "."
 
 
 def unclear(text, decimal="."):

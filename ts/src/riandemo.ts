@@ -71,7 +71,7 @@ export class RianDemo {
       get trade() { return c.trade?.() ?? "shop"; }, canRead: c.canRead ?? ["invoices", "stock", "sales", "costs", "customers", "message", "bookings", "rents", "school"], pack: c.ready().map((e) => ({ id: e.id, qs: [e.q, ...(e.also ?? [])], a: e.a, source: e.source })), business: () => c.answers?.() ?? [], own: [], stores: this.stores, meter: this.meter, rules: this.rules,
       now: () => ({ online: c.online(), off: [], flex: [lang], volt: [lang], own: {}, server: ["volt", "crux"], ceiling: { limit: null, used: 0 } }),
       models: { flex: this.say, volt: this.say, crux: async (p) => { await roWait(2 * RO_WAIT); return this.work(p.kind); } },
-      records: (q, before) => (c.currency ? rqPassages(q, this.records(), { t: c.t, money: (n, cur) => roMoney(n, cur, c.locale?.() ?? lang), count: (n) => host.number(String(n)), day: c.dayText, today: c.day, canRead: host.canRead, role }, before) : []), offer: () => ({}), onDraft: () => undefined, flags: () => [], copy: (text) => { void navigator.clipboard?.writeText(text).catch(() => undefined); }, pickFile: (got) => roFile(got),
+      records: (q, before) => (c.currency ? rqPassages(q, this.records(), { t: c.t, money: (n, cur) => roPlain(n, cur, c.locale?.() ?? lang), count: (n) => host.number(String(n)), day: c.dayText, today: c.day, canRead: host.canRead, role }, before) : []), offer: () => ({}), onDraft: () => undefined, flags: () => [], copy: (text) => { void navigator.clipboard?.writeText(text).catch(() => undefined); }, pickFile: (got) => roFile(got),
       person: () => c.run("support:chat"), help: () => c.run("support:chat"), cruxPlace: () => "lynkomni_server",
       ...(c.waits ? { waits: c.waits } : {}),
       ...(c.memory ? { memory: c.memory } : {}),
@@ -100,6 +100,8 @@ export class RianDemo {
 /** The decimals of a currency, from the device's own tables. */
 const roPlaces = (cur: string): number => new Intl.NumberFormat("en", { style: "currency", currency: cur }).resolvedOptions().maximumFractionDigits ?? 0;
 /** Whole minor units as money, exact. */
+/** Money as a model and its check read it: an amount of a currency with three decimals never ends like a thousand (KWD 90.00, never KWD 90.000). */
+function roPlain(n: number, cur: string, locale: string): string { const d = roPlaces(cur), s = String(Math.abs(n)).padStart(d + 1, "0"); return d < 3 || !s.endsWith("0") ? roMoney(n, cur, locale) : new Intl.NumberFormat(locale, { style: "currency", currency: cur, minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(`${n < 0 ? "-" : ""}${s.slice(0, -d)}.${s.slice(-d, -1)}` as unknown as number); }
 function roMoney(n: number, cur: string, locale: string): string { const d = roPlaces(cur), s = String(Math.abs(n)).padStart(d + 1, "0"); return new Intl.NumberFormat(locale, { style: "currency", currency: cur }).format(`${n < 0 ? "-" : ""}${d ? `${s.slice(0, -d)}.${s.slice(-d)}` : s}` as unknown as number); }
 /** A typed price in whole minor units, digits in any script; null for anything that is not one, never a rounded guess. */
 function roMinor(typed: string, cur: string): number | null {

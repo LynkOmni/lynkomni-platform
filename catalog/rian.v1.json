@@ -348,10 +348,12 @@
    10080
   ],
   "home_decimal": {
-   "comma": ["be", "bg", "bs", "de", "el", "es", "fr", "hr", "hu", "id", "it", "nb", "nl", "pl", "pt", "ro", "ru", "sr", "sr-Latn", "sv", "tr", "uk", "vi"],
+   "comma": ["be", "bg", "bs", "de", "el", "es", "fr", "hr", "hu", "id", "it", "nb", "nl", "pl", "pt", "ro", "ru", "rw", "sr", "sr-Latn", "sv", "tr", "uk", "vi"],
+   "comma_in": {"ar": ["DZ", "LY", "MA", "TN"], "en": ["AT", "BE", "CZ", "DE", "DK", "EE", "ES", "FI", "FR", "GE", "HU", "ID", "IT", "LT", "LV", "NL", "NO", "PL", "PT", "RO", "SE", "SI", "SK", "UA", "ZA"], "ms": ["BN", "ID"], "qu": ["BO"], "sw": ["CD"]},
    "stop_in": {"de": ["CH", "LI"], "es": ["BR", "BZ", "CU", "DO", "GT", "HN", "MX", "NI", "PA", "PE", "PR", "SV", "US"], "it": ["CH"]},
    "note": "The decimal sign of a person's language and country, used only when a text shows none itself (2.900 Flaschen). From the public Unicode number formats; Kinyarwanda and Pashto are left out because business papers there use the full stop."
   },
+  "thousandths": {"units": ["BHD", "IQD", "JOD", "KWD", "LYD", "OMR", "TND", "DT", "د.ك", "د.ب", "ر.ع", "د.أ", "د.ا", "د.ت", "د.ل", "د.ع"], "note": "Money of a thousand parts: KWD 90.000 is ninety dinars, where 90.000 RWF is ninety thousand francs. Such an amount never shows a text's decimal sign."},
   "places_shown": 2,
   "states": [
    "reading",

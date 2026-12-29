@@ -320,7 +320,7 @@ def other_paper(chat, i, records=()):
         own = [x for x in lines if x[2] & named]
         there = [v for x in own for v in x[3]]
         said = [v for v in rian.numbers_in(_CODE.sub(" ", s), dec) if v not in mine and rian.shown(v)[0] not in out]
-        paid = [v for m in _MONEY.findall(_CODE.sub(" ", s)) for v in rian.numbers_in(m, dec) if v in said]
+        paid = [v for m in _MONEY.findall(rian.digits(_CODE.sub(" ", s))) for v in rian.numbers_in(m, dec) if v in said]
         strange = [v for v in said if v not in there and any(v in x[3] for x in lines if not x[2] & named)]
         if strange or paid and not any(v in there for v in paid):
             return {"value": sorted(named)[0], "name": own[0][0], "line": own[0][1][:CHAT["where_chars"]]}
@@ -369,7 +369,7 @@ def other_person(chat, i, records=(), everyone=()):
     lines = [x for r in records for x in r["text"].split("\n")]
     asked = next((x["text"] for x in reversed(chat["turns"][:i]) if x["who"] == "person"), "")
     fine = {*rian.numbers_in(asked, dec), *(v for x in lines if not any(x.strip() == y[1] and y[3] not in whole for y in rows) for v in rian.numbers_in(_CODE.sub(" ", x), dec))}
-    for m in _MONEY.findall(_CODE.sub(" ", t["text"])):
+    for m in _MONEY.findall(rian.digits(_CODE.sub(" ", t["text"]))):
         for v in rian.numbers_in(m, dec):
             own = [x for x in rows if v in rian.numbers_in(_CODE.sub(" ", x[1]), dec)]
             if own and v not in fine and rian.shown(v)[0] not in {y for _, y in t.get("sums", [])}:
@@ -519,7 +519,7 @@ def standing(asked, texts):
     """The lines a figure or a name of the question stands in, when they say more: "Jean still owes us 31,000?" beside "Jean 31,000 RWF, paid"."""
     lines = [line.strip() for t in texts for line in re.split(_PART, t) if line.strip()]
     known, _, asked = codes(asked, texts)
-    money, names = rian.numbers_in(" ".join(_MONEY.findall(asked))), _names(asked)
+    money, names = rian.numbers_in(" ".join(_MONEY.findall(rian.digits(asked)))), _names(asked)
     out = [x for c in known for x in lines if c in _CODE.findall(x) and _about(_CODE.sub(" ", x))]
     for v in dict.fromkeys(rian.numbers_in(asked)):
         if v >= CHAT["new_figures"]["least"] or v in money:                  # a small figure counts when a currency stands beside it
@@ -570,11 +570,11 @@ def percent_beside(chat, i, records=()):
         return None
     texts = [p for f in chat["files"] for p in f["passages"]] + [r["text"] for r in records]
     rest = codes(asked, texts)[2]
-    base = list(dict.fromkeys([v for m in _MONEY.findall(rest) for v in rian.numbers_in(m)] + [v for v in rian.numbers_in(rest) if v >= CHAT["new_figures"]["least"] and v != ps[0]]))
+    base = list(dict.fromkeys([v for m in _MONEY.findall(rian.digits(rest)) for v in rian.numbers_in(m)] + [v for v in rian.numbers_in(rest) if v >= CHAT["new_figures"]["least"] and v != ps[0]]))
     if not base:
         said = set(rian_zap.words(asked))
         named = [x for t in texts for x in t.split("\n") if (ws := rian_zap.words(x.partition(":")[0])) and ":" in x and set(ws) <= said]   # "Rice: 2.80"
-        base = list(dict.fromkeys(v for line in named or standing(asked, texts) for m in _MONEY.findall(line) for v in rian.numbers_in(m)))
+        base = list(dict.fromkeys(v for line in named or standing(asked, texts) for m in _MONEY.findall(rian.digits(line)) for v in rian.numbers_in(m)))
     if len(base) != 1 or not base[0]:
         return None
     v, p = base[0], ps[0] / 100
