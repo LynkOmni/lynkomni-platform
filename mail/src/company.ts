@@ -1,6 +1,6 @@
 /** One company on the system: its domains, mailboxes, addresses, people, and who forwards to whom. Every company has a database of its
  * own, so nothing here can answer a question about another one. The map from a domain to its company is `Registry`, kept apart. */
-import { LOOK_STEP, OwnLook, type HostState, type Mode, type OwnHost } from "./ownlook.js"; import type { Picture } from "./picture.js";
+import { LINK_STEP, LinkBook, houseOf, type PlaceMark, type PlaceRow, type PlaceSaid } from "./links.js"; import { LOOK_STEP, OwnLook, type HostState, type Mode, type OwnHost } from "./ownlook.js"; import type { Picture } from "./picture.js";
 import { Trusts, type TrustMail } from "./trust.js"; import { Shield, SHIELD_STEP, type NameReport, type ShieldSum } from "./shield.js"; import { Works, WORK_STEP } from "./works.js"; import type { WorkMade } from "./work.js";
 import type { Turn } from "./turn.js";
 import { Stops, STOP_STEP, type StopChange } from "./stops.js";
@@ -51,7 +51,7 @@ const SHAPE = [[
 ], [
   "ALTER TABLE access ADD COLUMN until INTEGER", "ALTER TABLE access ADD COLUMN by_person TEXT NOT NULL DEFAULT ''", "CREATE INDEX access_until ON access (until) WHERE until IS NOT NULL",
   "CREATE TABLE hands (mailbox TEXT PRIMARY KEY, person TEXT NOT NULL, to_person TEXT NOT NULL, at INTEGER NOT NULL, until INTEGER, note TEXT NOT NULL, seen INTEGER NOT NULL DEFAULT 0)",
-], ["ALTER TABLE steps ADD COLUMN within INTEGER NOT NULL DEFAULT 0"], ["CREATE TABLE keys (name TEXT PRIMARY KEY, key TEXT NOT NULL, at INTEGER NOT NULL)"], STOP_STEP, WORK_STEP, SIGN_STEP, SHIELD_STEP, LOOK_STEP];
+], ["ALTER TABLE steps ADD COLUMN within INTEGER NOT NULL DEFAULT 0"], ["CREATE TABLE keys (name TEXT PRIMARY KEY, key TEXT NOT NULL, at INTEGER NOT NULL)"], STOP_STEP, WORK_STEP, SIGN_STEP, SHIELD_STEP, LOOK_STEP, LINK_STEP];
 /** Somebody who helps in another person's mailbox, on that person's word. */
 export interface Helper { person: string; name: string; may: Right; until: number | null }
 /** A mailbox that went from one person to the next, for good or for some days. */
@@ -68,8 +68,8 @@ export interface Limits { mailboxes: number | null; domains: number | null; leve
 export const NO_LIMITS: Limits = { mailboxes: null, domains: null, levels: null, teams: null, catch_all: true, masters: null };
 
 export class Company {
-  private deeds: Deeds; private roles: Roles; private house: HouseRules; private must: Musts; private smart: Smarts; private list: Stops; private made: Works; private signs: SignRules; private names: Shield; private trusts: Trusts; private own: OwnLook;
-  constructor(private s: Sql, readonly id: string, public limits: Limits = NO_LIMITS) { shape(s, "company", SHAPE); this.deeds = new Deeds(s); this.roles = new Roles(s); this.list = new Stops(s); this.signs = new SignRules(s); this.names = new Shield(s); this.trusts = new Trusts(s); this.own = new OwnLook(s); this.made = new Works(s); this.house = new HouseRules(s); this.must = new Musts(s); this.smart = new Smarts(s); }
+  private deeds: Deeds; private roles: Roles; private house: HouseRules; private must: Musts; private smart: Smarts; private list: Stops; private made: Works; private signs: SignRules; private names: Shield; private trusts: Trusts; private own: OwnLook; private webs: LinkBook;
+  constructor(private s: Sql, readonly id: string, public limits: Limits = NO_LIMITS) { shape(s, "company", SHAPE); this.deeds = new Deeds(s); this.roles = new Roles(s); this.list = new Stops(s); this.signs = new SignRules(s); this.names = new Shield(s); this.trusts = new Trusts(s); this.own = new OwnLook(s); this.webs = new LinkBook(s); this.made = new Works(s); this.house = new HouseRules(s); this.must = new Musts(s); this.smart = new Smarts(s); }
   private count = (sql: string, ...p: string[]): number => one<{ n: number }>(this.s, sql, ...p)!.n;
 
   addDomain(name: string, branch = "main"): string {
@@ -90,6 +90,12 @@ export class Company {
   logo(): ReturnType<OwnLook["logo"]> { return this.own.logo(); }
   named(): string { return this.own.name(); }
   setNamed(name: string): void { this.own.setName(name); }
+  /** An email that somebody reported, or that was pulled back, led to these places. Our own are never among them. */
+  tellPlaces(who: string, family: string, places: string[], now: number): void { const own = new Set(this.domains().map((d) => houseOf(d.name))); this.webs.tell(who, family, places.filter((p) => !own.has(p)), now); }
+  untellPlaces(who: string, family: string): void { this.webs.untell(who, family); }
+  placesSaid(places: string[], now: number): PlaceSaid[] { return this.webs.of(places, now); }
+  markPlace(place: string, mark: PlaceMark, by: string, now: number): string { return this.webs.mark(place, mark, by, this.domains().map((d) => d.name), now); }
+  placeList(now: number): PlaceRow[] { return this.webs.list(now); }
   webHost(): OwnHost | null { return this.own.host(); }
   askHost(host: string, now: number): string { return this.own.askHost(host, this.domains().filter((d) => d.state === "on").map((d) => d.name), now); }
   hostSays(host: string, state: HostState, now: number): void { this.own.hostSays(host, state, now); }

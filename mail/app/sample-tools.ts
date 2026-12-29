@@ -1,6 +1,6 @@
 /** Made-up labels, rules, ready answers and signatures, kept only in the open page, so the tools can be tried without a server. */
 import type { Stay } from "./stay.js";
-import type { Answer } from "./door.js";
+import type { Answer } from "./door.js"; import type { LinkSay } from "../src/safelink.js";
 import type { SampleDoor } from "./sample.js";
 import { checkDesign, makeSignature, type Design } from "../src/signature.js";
 /** The link in a made-up email of one's own. */
@@ -17,6 +17,7 @@ export function sampleTools(door?: SampleDoor): (name: string, a: Record<string,
   const track = { on: false, text: "" }, set = { door: true, codes: true, seen: "ask", photo: "", may: true, runs: true }, marks = [{ address: "nadia@harbourfoods.example", name: "Nadia Rahman", vip: true, blocked: false }, { address: "win@prizes.example", name: "", vip: false, blocked: true }], DAY = 86_400_000, files = [{ id: "f1", name: "Hall film, first cut.mp4", size: 1840 * 1024 * 1024, came: "out" }, { id: "f2", name: "Signed papers.pdf", size: 41_000_000, came: "in" }], links = [{ id: SENT_LINK, kind: "file", ends: Date.now() + 26 * DAY, locked: false, most: null, used: 3, last: null, over: false, files: ["f1"], note: "" }, { id: "l2", kind: "door", ends: Date.now() + 5 * DAY, locked: true, most: null, used: 1, last: null, over: false, files: [], note: "Please send me your signed papers here." }];
   return (name, a) => {
     switch (name) {
+      case "mail.link": { const u = new URL(String(a["url"])), bad = u.hostname === "marlow-bank-login.example", s: LinkSay = { url: u.href, host: u.hostname.replace(/^www\./, ""), level: bad ? "ask" : u.hostname === "prizes.example" ? "stop" : "open", why: bad ? [{ code: "false_words", x: "marlowbank.example" }, { code: "told", x: "2" }] : u.hostname === "prizes.example" ? [{ code: "stopped", x: "prizes.example" }] : [], behind: "" }; return v(s); }
       case "settings": return v(set); case "settings.set": Object.assign(set, a); return v(); case "photo": set.photo = a["picture"] ? `data:image/png;base64,${a["picture"]}` : ""; return v(); case "people.marked": return v(marks); case "people.vip": case "people.block": for (const m of marks) if (m.address === a["address"]) m[name === "people.vip" ? "vip" : "blocked"] = !!a["on"]; return v();
       case "track": return v(track); case "track.save": Object.assign(track, { on: a["on"], text: a["text"] }); return v(track);
       case "ask.open": { const n = Date.now(), H = 3_600_000; if (a["link"] === "over") return { error: "link_over" }; return v({ subject: "Do you deliver on Saturdays?", first: n - 5 * H, came: n - 3 * H, handled: a["link"] === "new" ? null : n - 2 * H, answered: a["link"] === "done" ? n - H : null, closed: false, ticket: "", now: n, from: { name: "Sales", address: "sales@group.example" } }); }

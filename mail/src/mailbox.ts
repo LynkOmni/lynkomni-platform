@@ -11,7 +11,7 @@ import { Asks, type Standing, type Track } from "./ask.js"; import { Locks, type
 import { dueAfter, NO_CLOCK, Rota, type Clock, type Kept, type Waiter } from "./rota.js"; import { Talk, type Given, type Side, type TaskState } from "./talk.js";
 import { comesFirst, tabOf, TABS, type Tab } from "./sort.js";
 import type { Card, Contact, Group, Loose } from "./book.js";
-import { like, marksOf, weigh, type Sign } from "./spam.js";
+import { FREE_MAIL, like, marksOf, weigh, type Sign } from "./spam.js";
 import { twin } from "./twin.js";
 import { momentOf, wallOf } from "./when.js";
 import { marks, one, pieces, shape, type Row, type Sql, type Value } from "./store.js";
@@ -656,14 +656,15 @@ export class Mailbox {
   undo(token: string, now: number): number {
     return this.s.tx(() => { this.past.now(now);
       const rows = this.s.all<{ at: number; data: string }>("SELECT at, data FROM undo WHERE token = ? ORDER BY part", token); need(rows.length && now - rows[0]!.at <= UNDO_MS, "undo_late");
-      const threads = new Set<number>(); let count = 0;
+      const threads = new Set<number>(); let count = 0; const back: { n: number }[] = [];
       for (const r of rows) {
         const d = JSON.parse(r.data) as { was?: Value[][]; tags?: number[]; label?: number; put?: boolean; threads?: number[]; muted?: number };
+        for (const w of d.was ?? []) if (w[1] !== "spam" && one<{ place: string }>(this.s, "SELECT place FROM messages WHERE n = ?", w[0]!)?.place === "spam") back.push({ n: w[0] as number });
         for (const w of d.was ?? []) if (this.s.run("UPDATE messages SET place = ?, read = ?, star = ?, pin = ?, wake = ?, gone_at = ? WHERE n = ?", ...w.slice(1), w[0]!)) { count++; threads.add(this.threadOf(w[0] as number)); }
         for (const n of d.tags ?? []) { if (!one(this.s, "SELECT 1 FROM messages WHERE n = ?", n)) continue; count++; threads.add(this.threadOf(n)); if (d.put) this.s.run("INSERT OR IGNORE INTO message_labels (label, message) VALUES (?, ?)", d.label!, n); else this.s.run("DELETE FROM message_labels WHERE label = ? AND message = ?", d.label!, n); }
         for (const t of d.threads ?? []) this.s.run("UPDATE threads SET muted = ? WHERE n = ?", d.muted!, t);
       }
-      this.s.run("DELETE FROM undo WHERE token = ?", token); this.settle(threads); return count;
+      this.s.run("DELETE FROM undo WHERE token = ?", token); this.lesson(back, "none", now); this.settle(threads); return count;
     });
   }
   /** An email a person let in from the holding area, the spam list or the door goes on as if it had just arrived. */
@@ -894,6 +895,7 @@ export class Mailbox {
   /** Counts emails that go outside against what this mailbox may send today and this month. */
   private room(out: number, now: number, lim: SendLimits): void { if (!out) return; const left = this.left(now, lim); need(left.day === null || left.day >= out, "day_full", String(left.day)); need(left.month === null || left.month >= out, "month_full", String(left.month)); this.s.run("INSERT INTO went (day, n) VALUES (?, ?) ON CONFLICT (day) DO UPDATE SET n = n + excluded.n", Math.floor(now / DAY), out); }
   /** What this mailbox does when somebody asks to be told that their email was read. */
+  isBlocked(address: string): boolean { return one<{ state: string }>(this.s, "SELECT state FROM known WHERE address = ?", plain(address))?.state === "blocked"; }
   seenWish(): "ask" | "never" | "always" { return this.get<"ask" | "never" | "always">("seen", "ask"); }
   setSeenWish(w: "ask" | "never" | "always"): void { this.set("seen", w); }
   /** The reader's own word on it, once for each email. Nothing leaves without a yes. */
@@ -949,10 +951,11 @@ export class Mailbox {
   private sayOf(subject: string, words: string): number { const n = this.taught(); if (n.bad < 5 || n.good < 5) return 0; return like([...pieces(marksOf(subject, words))].flatMap((g) => this.s.all<{ bad: number; good: number }>(`SELECT bad, good FROM lore WHERE word IN (${marks(g.length)})`, ...g)), n.bad, n.good); }
   private taught(): { bad: number; good: number } { const n = (k: string): number => one<{ n: number }>(this.s, "SELECT count(*) n FROM lessons WHERE kind = ?", k)!.n; return { bad: n("bad"), good: n("good") }; }
   /** One email counts once, as the last thing said about it; saying the other thing takes the first back. */
-  learn(family: string, subject: string, words: string, as: "bad" | "good", now: number): void {
+  learn(family: string, subject: string, words: string, as: "bad" | "good" | "none", now: number): void {
     this.s.tx(() => {
-      const had = one<{ kind: "bad" | "good" }>(this.s, "SELECT kind FROM lessons WHERE family = ?", family)?.kind; if (had === as) return; const l = marksOf(subject, words);
-      for (const w of l) { if (had) this.s.run(`UPDATE lore SET ${had} = max(0, ${had} - 1) WHERE word = ?`, w); this.s.run(`INSERT INTO lore (word, ${as}) VALUES (?, 1) ON CONFLICT (word) DO UPDATE SET ${as} = ${as} + 1`, w); }
+      const had = one<{ kind: "bad" | "good" }>(this.s, "SELECT kind FROM lessons WHERE family = ?", family)?.kind; if (had === as || (!had && as === "none")) return; const l = marksOf(subject, words);
+      for (const w of l) { if (had) this.s.run(`UPDATE lore SET ${had} = max(0, ${had} - 1) WHERE word = ?`, w); if (as !== "none") this.s.run(`INSERT INTO lore (word, ${as}) VALUES (?, 1) ON CONFLICT (word) DO UPDATE SET ${as} = ${as} + 1`, w); }
+      if (as === "none") { this.s.run("DELETE FROM lessons WHERE family = ?", family); return; }
       this.s.run("INSERT INTO lessons (family, kind, at) VALUES (?, ?, ?) ON CONFLICT (family) DO UPDATE SET kind = excluded.kind, at = excluded.at", family, as, now);
       if (one<{ n: number }>(this.s, "SELECT count(*) n FROM lore")!.n > 60_000) this.s.run("DELETE FROM lore WHERE bad + good <= 1");
     });
@@ -1055,8 +1058,12 @@ export class Mailbox {
   private ofSender(x: PullAsk): { sql: string; v: Value[] } { const a = x.from.startsWith("@") ? { sql: "substr(from_address, -length(?)) = ?", v: [x.from, x.from] } : { sql: "from_address = ?", v: [x.from] }; return { sql: `mine = 0 AND n >= ? AND ${a.sql}${x.subject ? " AND subject LIKE ? ESCAPE '!'" : ""}`, v: [x.since, ...a.v, ...(x.subject ? [`%${x.subject.replace(/[!%_]/g, "!$&")}%`] : [])] }; }
   /** How many emails of this sender lie here and how many were opened. Never what is in them. */
   pullLook(x: PullAsk): { count: number; opened: number; last: number } { const f = this.ofSender(x), r = one<{ c: number; o: number | null; l: number | null }>(this.s, `SELECT count(*) c, sum(read) o, max(at) l FROM messages WHERE ${f.sql} AND place NOT IN ('trash', 'spam')`, ...f.v)!; return { count: r.c, opened: r.o ?? 0, last: r.l ?? 0 }; }
-  pull(x: PullAsk, now: number): number { return this.s.tx(() => { this.past.now(now); const f = this.ofSender(x), l = this.s.all<{ n: number; thread: number }>(`SELECT n, thread FROM messages WHERE ${f.sql} AND place NOT IN ('trash', 'spam') LIMIT 5000`, ...f.v); for (const r of l) this.s.run("UPDATE messages SET place = 'spam', wake = NULL, gone_at = ?, info = json_set(info, '$.why', 'pulled') WHERE n = ?", now, r.n); this.settle(l.map((r) => r.thread)); return l.length; }); }
-  pullBack(x: PullAsk, now: number): number { return this.s.tx(() => { this.past.now(now); const f = this.ofSender(x), l = this.s.all<{ n: number; thread: number }>(`SELECT n, thread FROM messages WHERE ${f.sql} AND place = 'spam' AND json_extract(info, '$.why') = 'pulled' LIMIT 5000`, ...f.v); for (const r of l) this.s.run("UPDATE messages SET place = 'inbox', gone_at = NULL, info = json_set(info, '$.why', '') WHERE n = ?", r.n); this.settle(l.map((r) => r.thread)); return l.length; }); }
+  pull(x: PullAsk, now: number): number { return this.s.tx(() => { this.past.now(now); const f = this.ofSender(x), l = this.s.all<{ n: number; thread: number }>(`SELECT n, thread FROM messages WHERE ${f.sql} AND place NOT IN ('trash', 'spam') LIMIT 5000`, ...f.v); for (const r of l) this.s.run("UPDATE messages SET place = 'spam', wake = NULL, gone_at = ?, info = json_set(info, '$.why', 'pulled') WHERE n = ?", now, r.n); this.lesson(l, "bad", now); this.settle(l.map((r) => r.thread)); return l.length; }); }
+  pullBack(x: PullAsk, now: number): number { return this.s.tx(() => { this.past.now(now); const f = this.ofSender(x), l = this.s.all<{ n: number; thread: number }>(`SELECT n, thread FROM messages WHERE ${f.sql} AND place = 'spam' AND json_extract(info, '$.why') = 'pulled' LIMIT 5000`, ...f.v); for (const r of l) this.s.run("UPDATE messages SET place = 'inbox', gone_at = NULL, info = json_set(info, '$.why', '') WHERE n = ?", r.n); this.lesson(l, "good", now); this.settle(l.map((r) => r.thread)); return l.length; }); }
+  /** What was pulled back teaches like a report does. Many emails of one sender say the same, so twenty are enough. */
+  private lesson(l: { n: number }[], as: "bad" | "good" | "none", now: number): void { for (const r of l.slice(0, 20)) { const id = one<{ id: string }>(this.s, "SELECT id FROM messages WHERE n = ?", r.n)!.id; this.job("learn", `learn:${id}:${now}:${as}`, { family: id, as }, now); } }
+  /** The web names of the people this mailbox writes to, newest first; free mail services say nothing about a place. */
+  knownPlaces(): string[] { return [...new Set(this.s.all<{ address: string }>("SELECT address FROM known WHERE went > 0 ORDER BY last DESC LIMIT 2000").map((r) => domainOf(r.address)).filter((d) => d && !FREE_MAIL.has(d)))].slice(0, 500); }
   /** What is still open here, for whoever takes this mailbox over: who waits for an answer, what leaves later, which reminders run, and the tasks and dates ahead. */
   unfinished(now: number): Unfinished {
     const row = (r: Row): Unfinished["waiting"]["rows"][number] => ({ id: r["id"] as string, thread: r["thread"] as number, at: r["at"] as number, from: { name: r["from_name"] as string, address: r["from_address"] as string }, subject: r["subject"] as string });

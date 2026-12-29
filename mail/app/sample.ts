@@ -48,7 +48,7 @@ export function sampleMail(now: number): Conv[] {
     conv(now, FRENCH.subject, [{ f: who("Claire Martin", "claire@vinylesdunord.example"), ago: 2 * DAY + 5 * HOUR, html: FRENCH.html }], { labels: ["Orders"] }),
     conv(now, "New door codes from Monday", [{ f: P.kofi, ago: 1.5 * HOUR, html: ways("From Monday the code of the front door changes. You get your own by text.", "Ask me if anything is unclear.", "Kofi"), more: { must: { id: "m1", mine: true, read: null, over: false } } }]),
     conv(now, "Write with me: Our offer for the shelf labels", [{ f: P.kofi, ago: 31 * HOUR, html: ways("Kofi Boateng asks you to write the email “Our offer for the shelf labels” together.", "Open this link to write along. You both see every word as it is typed. The link works for you alone, until the email is sent.", "<a href=\"#with=kofi.offer\">Write along</a>") }]),
-    conv(now, "Hall for 120 people", [{ f: P.hall, ago: 5 * DAY, html: ways("We are holding the large hall for you until the 20th. Please tell us if you still want it.") }], { labels: ["Orders"] }),
+    conv(now, "Hall for 120 people", [{ f: P.hall, ago: 5 * DAY, html: ways("We are holding the large hall for you until the 20th. You can see it on <a href=\"https://www.riversidehall.example/large-hall\">our website</a>. Please tell us if you still want it.") }], { labels: ["Orders"] }),
     conv(now, "Invitation: Prices for the spring order", [{ f: P.nadia, ago: 9 * HOUR, to: [P.ama, P.kofi], html: ways("Hello both,", "Shall we go through the prices together before I order? One hour and a half should be enough.", "Nadia"), more: { invite: springMeeting() } }], { labels: ["Customers"] }),
     conv(now, "Your sign-in code", [{ f: who("Paper House", "no-reply@paperhouse.example"), ago: 35 * MIN, html: ways("Hello,", "Your sign-in code is 482 913. It works for 10 minutes.", "Paper House"), more: { auto: true, code: "482 913" } }], { unread: true }),
     conv(now, "Invoice 2041", [{ f: P.sara, ago: 40 * MIN, to: [P.team], html: ways("Hello,", "Invoice 2041 shows two deliveries, but we only had one in December. Can you check?", "Sara Lindqvist"), files: [file("Invoice 2041.pdf", 96 * KB, "doc")] }], { box: "sales", unread: true, way: ["sales@group.example", "Kofi, Ama"], holder: "" }),
@@ -153,7 +153,7 @@ export class SampleDoor implements Door {
   }
   private vips = new Set(["greta@olsenlaw.example"]); private tell: (n: News) => void = () => {};
   vip(email: string): boolean { return this.vips.has(email); }
-  blocked = new Set<string>(); block(_box: string, email: string, on: boolean): void { if (on) this.blocked.add(email); else this.blocked.delete(email); }
+  blocked = new Set<string>(); block(_box: string, email: string, on: boolean): void { if (on) this.blocked.add(email); else this.blocked.delete(email); for (const c of this.all) for (const m of c.msgs) if (m.from.email === email) { if (on) m.blocked = true; else delete m.blocked; } }
   setVip(email: string, on: boolean): void { if (on) this.vips.add(email); else this.vips.delete(email); this.changed(); }
   news(tell: (n: News) => void): void { this.tell = tell; }
   /** Made-up things that happen while the page is open, so the alerts can be seen: an ordinary email, one from an important person, and one that could not be delivered. */

@@ -1,6 +1,7 @@
 /** The post room: takes an email in, finds everyone it is for, keeps it, and then does the jobs the mailboxes wrote down. It holds
  * nothing itself. An email is accepted only after it is safely kept; when anything goes wrong before that, the sender is asked to try
  * again, and trying again never makes a second copy. */
+import { linksIn, placeOf, pressable } from "./links.js";
 import { siteOf } from "./ownlook.js";
 import { ownerWords, trustMail, type TrustMail } from "./trust.js"; import { withMail } from "./withmail.js"; import { reportsIn } from "./namereport.js"; import { languageOf } from "./language.js"; import { freshWords } from "./promise.js"; import type { WorkHouse } from "./work.js";
 import { turned } from "./turn.js";
@@ -200,7 +201,7 @@ export class PostRoom {
         const rules = await co.keepFor(me.id), n = await box.clearOld(rules, now); await box.pastTidy((await this.w.pastDays?.(c)) ?? 365, rules, now); if (n) await co.note({ who: "", what: "kept.over", about: { mailbox: me.id, count: String(n) }, device: "" }, now); if (n >= 3000) { await box.dayDone(now, true); return []; }
         await co.told(me.id, await box.figures(now), now); if (await co.claim(`tidy:${Math.floor(now / 86_400_000)}`, me.id, now)) { await co.tidy(now, (await this.w.recordDays?.(c)) ?? null); await box.stopsGo(now); } await box.dayDone(now); return [];
       }
-      case "learn": { const m = await box.message(family), raw = m ? await k.read(m.raw) : null; if (m && raw) { const mail = readMail(raw); await box.learn(family, m.subject, mail.text.trim() ? mail.text : htmlWords(mail.html), d["as"] === "bad" ? "bad" : "good", now); } return []; }
+      case "learn": { const m = await box.message(family), raw = m ? await k.read(m.raw) : null; if (m && raw) { const mail = readMail(raw); const bad = d["as"] === "bad"; await box.learn(family, m.subject, mail.text.trim() ? mail.text : htmlWords(mail.html), bad ? "bad" : d["as"] === "none" ? "none" : "good", now); if (bad) await co.tellPlaces(me.id, family, linksIn(mail.html ? clean(mail.html).html : pressable(mail.text, escapeText)).map(placeOf), now); else await co.untellPlaces(me.id, family); } return []; }
       case "read": {
         const m = await box.message(family), raw = m ? await k.read(m.raw) : null; if (!raw) return []; const out: { name: string; text: string }[] = [];
         for (const f of readMail(raw).files.filter((f) => READS.includes(f.name.split(".").pop()?.toLowerCase() ?? "")).slice(0, 10)) { let text = ""; try { text = (await seeInto(f.bytes, f.name, f.type)).blocks.map((b) => b.t === "table" ? b.rows.map((r) => r.join(" ")).join("\n") : b.s).join("\n"); } catch { /* a damaged file has no words */ } out.push({ name: f.name, text }); }

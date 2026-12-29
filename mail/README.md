@@ -29,3 +29,6 @@ tsc -p mail && node --test "mail/dist/mail/test/*.test.js"
 ## A client's own look
 Only in the app that is sold, from the Pro plan: `src/sold.ts` holds these calls, and the group's own app doesn't know them. A company adds a logo for a light and a dark screen, and one web address below a domain that already works here.
 On Cloudflare the address needs the setting `PLACES`, a JSON text with `target` (the name their record points to), `zone` and `key` (a key that may only change web addresses of that zone). Without it the page says that own addresses can't be set up yet. Cloudflare may charge for each address, so the owner says yes before it is switched on.
+
+## Lists of dangerous places
+`LINK_LISTS` names lists that answer over the name service, with commas between. Left out, nobody outside is asked and the rest of the check still works. Most of these lists want a contract from a company that asks a lot, so one is chosen with the owner before the app goes live.
