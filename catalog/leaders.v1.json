@@ -8967,7 +8967,7 @@
     {
      "id": "report_everywhere",
      "leader": "A flagging API a platform wires into its own screens",
-     "lynkomni": "Report on every listing, shop, ad, message, review, job and property ad and profile through one shared part, with the thing reported attached by its id, never retyped; a new kind joins the register first",
+     "lynkomni": "Report on every offer, shop, review, message and ad through one shared part, with the thing attached by its id, never retyped; job ads, property ads and people's profiles join when their pages are built",
      "built": false,
      "build_in": "6"
     },

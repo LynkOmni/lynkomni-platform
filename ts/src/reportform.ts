@@ -2,8 +2,8 @@
  *  reported is attached by its number and never typed again, danger shows the emergency numbers at once, and what is written offline is kept and sent
  *  when the internet is back, never shown as sent before. Words: web/reportform, prefix sfr_. Acts and boxes start with sfr:. Its rules: ts/src/safetylive.ts. */
 import { SAFETY_RULES } from "./safety.generated.js";
-import { saDue, saReasons, saUrgent } from "./safetylive.js";
-import type { LiveSafety, SaReason, SaTarget, SaThing } from "./safetylive.js";
+import { LiveSafety, saDue, saReasons, saUrgent } from "./safetylive.js";
+import type { SaReason, SaTarget, SaThing } from "./safetylive.js";
 import { sortedOptions } from "./menuorder.js";
 import { noticeHtml } from "./errorbox.js";
 import { alertNoteHtml } from "./alertcard.js";
@@ -69,4 +69,27 @@ export function reportAct(H: LiveSafety, st: RfState, act: string): boolean {
   if (!st.online) { st.waiting.push({ ...f }); f.sent = QUEUED; return true; }
   const r = sfSend(H, st, f);
   if (r.ok) f.sent = r.id!; else f.bad = r.why === "wait" || r.why === "own" ? r.why : r.why === "reason" ? "reason" : "ref"; return true;
+}
+/** The form on a page that shows something from someone else: one press opens it with the thing attached, and it keeps itself. sent hears each
+ *  report the moment it really goes, never one that still waits for the internet. */
+export class ReportHost {
+  readonly st: RfState = { account: "", now: 0, online: true, form: newSfForm(), waiting: [] };
+  private readonly H: LiveSafety; private open = false; private wired = false; private told = 0;
+  constructor(private readonly o: { look: () => SfLook; account: () => string; online: () => boolean; mint: () => string; redraw: () => void; sent: (r: { id: string; target: SaTarget; reason: SaReason }) => void }) { this.H = new LiveSafety([], o.mint, (code) => `LO${code}-`); }
+  start(target: SaTarget): void { if (this.open && this.st.form.attached?.ref === target.ref) { this.open = false; return; } this.open = true; this.st.form = newSfForm(target); }
+  close(): void { this.open = false; }
+  isOpen(ref: string): boolean { return this.open && this.st.form.attached?.ref === ref; }
+  private now(): void { this.st.now = Math.floor(Date.now() / 60_000); this.st.online = this.o.online(); this.st.account = this.o.account(); }
+  private tell(): void { for (; this.told < this.H.reports.length; this.told++) { const r = this.H.reports[this.told]!, c = this.H.find(r.case)!; this.o.sent({ id: r.id, target: c.target, reason: c.reason }); } }
+  /** What stands on the page now, or nothing. Draw it in the page's own place for it. */
+  html(titled = true): string { this.wire(); this.now(); if (reportOnline(this.H, this.st)) this.tell(); return this.open ? `<div class="sfr-host">${reportFormHtml(this.o.look(), this.st.form, { now: this.st.now, account: this.st.account, titled })}</div>` : ""; }
+  act(a: string): boolean {
+    if (!a.startsWith("sfr:")) return false; this.now(); const at = this.st.form.attached; if (!reportAct(this.H, this.st, a)) return true;
+    if (a === "sfr:again" && at) this.st.form = newSfForm(at); this.tell(); return true;
+  }
+  private wire(): void {
+    if (this.wired || typeof document === "undefined") return; this.wired = true;
+    const kept = (e: Event): void => { const i = e.target as HTMLInputElement, k = i.dataset?.["in"] ?? ""; if (this.open && k.startsWith("sfr:") && reportInput(this.st, k, i.value, i.checked)) this.o.redraw(); };
+    document.addEventListener("input", (e) => { if ((e.target as HTMLElement).matches?.("textarea")) kept(e); }); document.addEventListener("change", (e) => { if ((e.target as HTMLElement).matches?.("select, input[type=checkbox]")) kept(e); });
+  }
 }

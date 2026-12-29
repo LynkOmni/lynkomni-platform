@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { pcControlsHtml, pcDelivers, pcDesk, pcFirstContact, pcHeadHtml, pcInbox, pcInboxHtml, pcLookAlike, pcMay } from "../src/personchats.js";
 import type { PcBusiness, PcLook, PcRow } from "../src/personchats.js";
-import { PERSON_CHATS } from "../src/personchats.generated.js";
+
 import { CHAT } from "../src/chat.generated.js";
 
 const root = new URL("../../..", import.meta.url).pathname;
@@ -54,8 +54,7 @@ test("the person's choices: LynkSupport can only be muted, changes need the clou
   const shop = pcControlsHtml(CHAT, s, look());
   for (const a of ["pc:stop", "pc:block", "pc:report"]) assert.ok(shop.includes(`data-act="${a}"`), a);
   assert.doesNotMatch(shop, /pc:reason:/);
-  const why = pcControlsHtml(CHAT, { ...s, reportOpen: true }, look());
-  for (const r of Object.keys(PERSON_CHATS.report_reasons)) assert.ok(why.includes(`data-act="pc:reason:${r}"`), r);
+  assert.ok(pcControlsHtml(CHAT, { ...s, reportOpen: true }, { ...look(), report: () => "<form>" }).includes("<form>"));            // the one report form of LynkSafety, drawn by the page
   const done = pcControlsHtml(CHAT, { ...s, blocked: true, reported: true }, look());
   assert.match(done, /pc_reported/); assert.match(done, /pc_blocked_note/); assert.doesNotMatch(done, /data-act="pc:report"/);
   const off = pcControlsHtml(CHAT, s, look(false));

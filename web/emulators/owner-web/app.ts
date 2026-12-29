@@ -45,6 +45,7 @@ import type { pfInvoicerFor } from "../../../ts/src/portlive.js";
 import { late, lateReady, madeLater, whenLate } from "../../../ts/src/later.js";
 import { skeletonHtml } from "../../../ts/src/placeholder.js";
 import { watchNames, namePair } from "../../../ts/src/names.js";
+import { AdReport } from "../../../ts/src/adreport.js";
 import { mayShow, slotHtml, whyHtml } from "../../../ts/src/ads.js";
 import { NAME_INFO_KEYS } from "../../../ts/src/nameinfo.js";
 import { Tracking } from "../../../ts/src/tracking.js";
@@ -360,9 +361,12 @@ const DSH = panelShell({
 });
 // ---- the office services in the browser (section 4 step D5): LynkAcc, LynkInv, LynkCRM and LynkStat from ts/src/officeview.ts ---
 // ADS UPDATE 79 (section 4 row 79.10): one labelled card on LynkStat Free; off until the country's legal sign-off; a paid plan shows none
-const AD = { on: false, why: false, reported: false };
+const AD = { on: false, why: false };
+/** Report this ad: the one report form, with the ad attached (ts/src/adreport.ts). */
+let adReports = 0;
+const AD_REP = new AdReport({ look: () => ({ t, esc, lang: W.htmlLang(), when: (at) => new Intl.DateTimeFormat(W.htmlLang(), { weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }).format(at * 60_000), emergency: { country: C.pack().name, numbers: C.pack().em ?? [] } }), online: () => S.online, redraw: () => draw(), mint: () => `LORPT-SAMPLE-${++adReports}`, lang: () => S.lang, log: (type, payload) => LOG.emit(type, payload, "server") });
 const adSlot = (): string => !mayShow("dashboard_card", { screen: "dashboard", country_on: AD.on, ad_free: S.tier !== "free" }) ? ""
-  : slotHtml("dashboard_card", { id: "sample-ad", text: t("ad_sample_text"), sample: true }, { t, esc, icon }) + (AD.why ? whyHtml({ t, esc, icon }) : "") + (AD.reported ? `<p class="ad-why" role="status">${esc(t("ad_reported"))}</p>` : "");
+  : slotHtml("dashboard_card", { id: "sample-ad", text: t("ad_sample_text"), sample: true }, { t, esc, icon }) + (AD.why ? whyHtml({ t, esc, icon }) : "") + AD_REP.html();
 // the office views are made from the later part the first time they are used (ts/src/later.ts): the first screen never waits for them
 const OV: OfficeView = madeLater<OfficeView>((): OfficeView => new (late<typeof OfficeView>("OfficeView"))({ lang: () => S.lang, out: (href, label) => `<p>${outLinkHtml({ href, label, newTab: t("ol_new_tab") })}</p>`, projects: (page, title) => WV.port.door(page, title), portfolio: () => WV.port.P, workforce: () => WV.wf.E, payroll: () => WV.pay.P, openAct: (f) => (MINE_ON().includes(f) ? `place:${f}` : ""), t, money: (n) => C.money(n), icon, chip, nav: NAV, role: "owner", user: "u-owner", pictures: DATA.brand.identity, today: "2026-11-20", taxBp: () => DATA.taxBp[S.country] ?? 0, dark: () => S.dark, country: () => S.country, ad: adSlot, online: () => S.online,
   chat: { number: (n) => new Intl.NumberFormat(C.locale()).format(n), dayText: (d) => new Intl.DateTimeFormat(C.locale(), { dateStyle: "medium", timeZone: "UTC" }).format(new Date(d)), lang: () => S.lang, langName: () => DATA.i18n[S.lang]?.native ?? S.lang, country: () => S.country, online: () => S.online, redraw: () => rnDraw(), run: (a) => act(a), shop: () => ownShop(), mic: async () => (await PM_GATE.need("microphone")) === "use", ready: () => buildPack({ ...DATA.i18n["en"]?.texts, ...DATA.i18n[S.lang]?.texts }), currency: () => C.pack().currency, locale: () => C.locale() }, langs: W.all, say: W.at, redraw: () => draw(), gate: () => PM_GATE, tier: () => S.tier }));
@@ -442,7 +446,7 @@ function keepFocus(id: string): void { const el = document.getElementById(id) as
 function rnDraw(): void { const id = (document.activeElement as HTMLElement | null)?.id ?? ""; if (id.startsWith("rn-")) keepFocus(id); else draw(); }
 function act(a: string): void {
   if (a.startsWith("ad:why:")) { AD.why = !AD.why; draw(); return; }
-  if (a.startsWith("ad:report:")) { AD.reported = true; draw(); return; }
+  if (AD_REP.act(a, t("ad_sample_text"))) { draw(); return; }   // with what is wrong, to services/ads.py report_ad: reports only pause, a person decides
   const [k = "", v = ""] = a.split(":");
   if (a === "adp:support") { DSH.act("dsh:help"); return; }
   if (S.page === "adverts" && a.startsWith("adp:") && adp().act(a, t, usd, S.lang)) { draw(); return; }
@@ -579,7 +583,7 @@ function main(): void {
     if (el.tagName === "SELECT" && (el.dataset["in"] ?? "").startsWith("shv:")) { if (sharedInput(SHV, el.dataset["in"] ?? "", el.value)) draw(); return; } if (el.closest("#screen") && el.tagName === "SELECT" && (trkInput(el.dataset["in"] ?? "", el.value) || (lateReady() && (WV.input(el.dataset["in"] ?? "", el.value) || OV.input(el.dataset["in"] ?? "", el.value))))) draw(); });
   document.addEventListener("keydown", (ev) => { const el = ev.target as HTMLElement | null; if (S.page === "adverts" && adp().tab === "out" && adp().out?.key(ev.key, Boolean(el?.closest?.("input,select,textarea,[contenteditable],[role=dialog],[role=menu],[role=listbox]")), ev.ctrlKey || ev.metaKey || ev.altKey)) { ev.preventDefault(); draw(); document.getElementById("adoFind")?.focus(); return; } if (ev.key === "Enter" && !ev.shiftKey && !ev.isComposing && (ev.target as HTMLElement).id === "rn-text") { ev.preventDefault(); act("rn:send"); return; } DSH.key(ev); });
   (window as unknown as { __settle: () => void }).__settle = () => { DSH.settle(); draw(); };
-  $("#panel").addEventListener("change", (e) => { const el = e.target as HTMLInputElement; if (el.dataset["ctl"] === "version") { DM.version = el.value === "touch" ? "touch" : "non_touch"; panel(); draw(); return; } if (el.dataset["ctl"] === "ads") { AD.on = el.checked; AD.why = false; AD.reported = false; draw(); return; } if (panelChange(e.target as HTMLSelectElement, S, DATA, { tiers: TIERS })) panel(); draw(); });
+  $("#panel").addEventListener("change", (e) => { const el = e.target as HTMLInputElement; if (el.dataset["ctl"] === "version") { DM.version = el.value === "touch" ? "touch" : "non_touch"; panel(); draw(); return; } if (el.dataset["ctl"] === "ads") { AD.on = el.checked; AD.why = false; AD_REP.close(); draw(); return; } if (panelChange(e.target as HTMLSelectElement, S, DATA, { tiers: TIERS })) panel(); draw(); });
   fitToWidth($("#rig"), Number($("#rig").dataset["width"]) || 1180);
 }
 /** Back and Forward (NAVIGATION UPDATE 102): every page of the owner's view has its address, the shared history part watches

@@ -158,6 +158,9 @@ for (const e of EMULATORS) if (!e.modules.includes("ts/src/hints.js") && (HINTED
 // PLACEHOLDER UPDATE 83: every page waits well (ts/src/placeholder.ts PageWait: first open, skeletons, Updating, busy buttons).
 // The shared emulator helpers use it, so the part joins every page first (it imports nothing).
 for (const e of EMULATORS) { const k = e.modules.indexOf("ts/src/brandview.js"); if (k >= 0 && !e.modules.includes("ts/src/avatar.js")) e.modules.splice(k, 0, "ts/src/avatar.js"); }   // small pictures are drawn by their own part
+// Report on what someone else shows: a page that uses the one form (or an ad's Report) carries it and its rules
+for (const e of EMULATORS) { const s = readFileSync(join(ROOT, "web", "emulators", e.id, "app.ts"), "utf8"), ad = s.includes('/adreport.js"'); if (!ad && !s.includes('/reportform.js"')) continue;
+  const need = ["ts/src/safety.generated.js", "ts/src/safetylive.js", "ts/src/reportform.js", ...(ad ? ["ts/src/adreport.js"] : [])].filter((m) => !e.modules.includes(m)); e.modules.splice(e.modules.length - 1, 0, ...need); }
 // the words of the service line are made only by pages that show one in their review panel (ts/src/statussay.ts)
 for (const e of EMULATORS) if (!e.modules.includes("ts/src/statussay.js") && readFileSync(join(ROOT, "web", "emulators", e.id, "app.ts"), "utf8").includes("/statussay.js\"")) e.modules.splice(e.modules.length - 1, 0, ...["ts/src/status.generated.js", "ts/src/statuslive.js"].filter((m) => !e.modules.includes(m)), "ts/src/statussay.js");
 for (const e of EMULATORS) { e.modules = e.modules.filter((m) => m !== "ts/src/placeholder.js"); e.modules.unshift("ts/src/statusline.js", "ts/src/placeholder.js"); }

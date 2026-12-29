@@ -17,7 +17,7 @@ class Rules(unittest.TestCase):
         subprocess.run([sys.executable, os.path.join(ROOT, "tools", "person_chats_vectors.py"), "--check"], check=True)
         with open(os.path.join(ROOT, "web", "emulators", "account-site", "strings.en.json"), encoding="utf-8") as f:
             words = json.load(f)
-        for key in [f"pc_r_{r}" for r in P.RULES["report_reasons"]] + ["pc_verified", "pc_first", "pc_lookalike", "pc_stop", "pc_block", "pc_unblock", "pc_report", "pc_reported"]:
+        for key in ["pc_verified", "pc_first", "pc_lookalike", "pc_stop", "pc_block", "pc_unblock", "pc_report", "pc_reported"]:
             self.assertIn(key, words)
 
     def test_support_is_pinned_then_newest_first_and_blocked_is_apart(self):

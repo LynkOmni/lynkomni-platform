@@ -90,7 +90,8 @@ import type { RianDemo } from "../../../ts/src/riandemo.js";
 import { chatDigest, chatPictureHtml, chatToEnd, prepareSend, setChatPictures, threadHtml } from "../../../ts/src/chatview.js";
 import { chatWords } from "../../../ts/src/chatlinks.js";
 import type { ChatLook, ChatMsg } from "../../../ts/src/chatview.js";
-import { pcControlsHtml, pcDesk, pcFirstContact, pcHeadHtml, pcInboxHtml, pcLookAlike, pcMay } from "../../../ts/src/personchats.js";
+import { ReportHost } from "../../../ts/src/reportform.js";
+import { pcControlsHtml, pcFirstContact, pcHeadHtml, pcInboxHtml, pcLookAlike, pcMay } from "../../../ts/src/personchats.js";
 import type { PcLook } from "../../../ts/src/personchats.js";
 import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
 import { SavedShelf, spHomeHtml, spListHtml, spReadHtml } from "../../../ts/src/savedposts.js";
@@ -131,7 +132,7 @@ import { SP_SAMPLE } from "../../../ts/src/savedsample.generated.js";
 import type { BlSaved } from "../../../ts/src/bloglive.js";
 const HEADER_ROOM = { computer: 160, tablet: 160, phone: 160 } as const;   // px the shell header gives its brand place at each size; web-header shows the logo from 96 px (brand/surfaces.v1.json), so every size has room for it
 
-interface CountryPack { code: string; name: string; currency: string; tz: string; locale: string; sample: boolean; card_networks: string[]; wallets: string[]; providers: string[]; ready: Record<string, { ok: boolean; message: string }>; services: { service: string; id?: string; name: string; icon: string; plain: string; href?: string; state: "available" | "coming_soon" }[] }
+interface CountryPack { em?: readonly string[]; code: string; name: string; currency: string; tz: string; locale: string; sample: boolean; card_networks: string[]; wallets: string[]; providers: string[]; ready: Record<string, { ok: boolean; message: string }>; services: { service: string; id?: string; name: string; icon: string; plain: string; href?: string; state: "available" | "coming_soon" }[] }
 interface BuildData {
   icons: Record<string, string>;
   brand: { body: string; receipt: string; places: BrandPlaces; identity?: import("../../../ts/src/brand.js").IdentityPictures };
@@ -720,11 +721,13 @@ function pcAct(rest: string): void {
     case "unmute": PC.muted[th.id] = null; draw(); return;
     case "stop": if (change && pcMay("stop", !!th.support)) { if (!PC.stopped.delete(th.business)) PC.stopped.add(th.business); record("ConsentChanged", "server", { business: th.business, optional: !PC.stopped.has(th.business) }); } draw(); return;
     case "block": if (change && pcMay("block", !!th.support)) { const on = !PC.blocked.delete(th.business); if (on) PC.blocked.add(th.business); record(on ? "BusinessBlocked" : "BusinessUnblocked", "server", { business: th.business }); } draw(); return;
-    case "report": S.pcReport = !S.pcReport; draw(); return;
-    case "reason": { const desk = pcDesk(id); if (!change || !desk || !pcMay("report", !!th.support)) { draw(); return; }
-      PC.reported.add(th.business); PC.blocked.add(th.business); S.pcReport = false; record("BusinessReported", "server", { business: th.business, reason: id, desk }); draw(); return; }
+    case "report": S.pcReport = !S.pcReport; if (S.pcReport && change) PC_REPORT.start({ kind: "message", ref: th.id, label: th.name, owner: "", lang: S.lang }); else { S.pcReport = false; PC_REPORT.close(); } draw(); return;
   }
 }
+/** Report this conversation: the one report form of LynkSafety. The business is blocked with it and never learns of it. */
+let pcReports = 0;
+const PC_REPORT = new ReportHost({ look: () => ({ t, esc, lang: isTest() ? "en" : S.lang, emergency: { country: regionName(S.country, isTest() ? "en" : S.lang, pack().name), numbers: pack().em ?? [] }, when: (at) => new Intl.DateTimeFormat(isTest() ? "en" : S.lang, { weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }).format(at * 60_000) }), account: () => "me", online: () => pcOnline(), mint: () => `LORPT-SAMPLE-${++pcReports}`, redraw: () => draw(),
+  sent: (r) => { const th = PC.threads.find((x) => x.id === r.target.ref); if (!th) return; PC.reported.add(th.business); PC.blocked.add(th.business); record("BusinessReported", "server", { business: th.business, reason: r.reason, report: r.id }); } });
 /** The Chats part of Messages: the one inbox, or one conversation with who it is, the warnings and the person's choices. */
 function pcPage(): string {
   const look = pcLook(), th = pcOpen();
@@ -740,6 +743,7 @@ function pcPage(): string {
   const talk = blocked ? "" : threadHtml(CHAT, look, { id: th.id, kind: th.support ? "support" : "customer_business", title: th.name, side: "internal", msgs: th.msgs.map((m) => ({ ...m, text: pcText(m.text) })),
     online: pcOnline(), queued: th.msgs.filter((m) => m.out && m.state === "queued").length, reader: th.support ? "support" : "business", draft: S.pcDraft, draftHint: t("ch_hint_message"),
     warning: S.pcWarn, muted: PC.muted[th.id], details: S.pcDetails, act: "pc", ...(th.support ? { identity: { who: "assistant" as const } } : {}) });
+  look.report = () => PC_REPORT.html();
   const controls = pcControlsHtml(CHAT, { muted: PC.muted[th.id] ?? null, stopped: PC.stopped.has(th.business), blocked, reportOpen: S.pcReport, reported: PC.reported.has(th.business) }, look, !!th.support);
   return `<section class="card pc pc-thread" aria-label="${esc(th.name)}"><button type="button" class="linkbtn pc-back" data-act="pc:back">${icon("ui-chevron-right", "ic pc-bk")}<span>${esc(t("pc_all"))}</span></button>${head}${talk}</section><div class="card pc">${controls}</div>`;
 }
@@ -1281,6 +1285,7 @@ function act(a: string): void {
       draw(); return;
     }
     case "pc": pcAct(v); return;
+    case "sfr": PC_REPORT.act(`sfr:${v}`); draw(); return;
     case "go": S.screen = pick(SCREENS, v, S.screen); S.overlay = null; S.pcThread = ""; S.ppThread = ""; if (v === "recover") S.recover = { otherDevice: null, hasCode: null, started: null }; draw(); return;
     case "place": { const p = v.replace(/^page-/, ""); if (v.startsWith("page-")) S.screen = pick(SCREENS, p, S.screen); S.overlay = null; draw(); return; }
     case "lang": S.lang = pick(Object.keys(PACKS), v, S.lang); $<HTMLSelectElement>("#cLang").value = S.lang; S.overlay = null; draw(); return;

@@ -357,5 +357,6 @@
  "mk_to_work": "Work",
  "mk_to_other": "Other",
  "mk_flag": "Report this offer",
- "mk_flag_shop": "Report this shop"
+ "mk_flag_shop": "Report this shop",
+ "mk_flag_review": "Report this review"
 }

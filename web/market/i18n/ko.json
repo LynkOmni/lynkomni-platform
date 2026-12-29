@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "c54adabaaa8cce2a8a9b5b4169bfd51cc580273a77f4ec4f6b99834421ddf1cb",
+ "source_sha256": "3b81c7afd1277bef3b0ff13a7d1d1637c9a9cd094dd84e1dcf0547a10910468f",
  "texts": {
   "mk_g_food_and_drink": "음식과 음료",
   "mk_g_groceries": "식료품",
@@ -364,6 +364,7 @@
   "mk_to_work": "직장",
   "mk_to_other": "기타",
   "mk_flag": "이 상품 신고하기",
-  "mk_flag_shop": "이 가게 신고하기"
+  "mk_flag_shop": "이 가게 신고하기",
+  "mk_flag_review": "이 후기 신고하기"
  }
 }

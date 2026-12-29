@@ -56,7 +56,7 @@ import { watchNames } from "../../../ts/src/names.js";
 import { DeviceKeyboard } from "../../../ts/src/keyboard.js";
 
 declare const DATA: Build & { deliveryShareBps: number; slugs: Record<string, Record<string, string>> };
-const SAMPLES = ["home", "check", "check_answer", "check_name", "check_bad", "check_empty", "check_issuer", "check_issuers", "check_no_issuer", "check_tell", "betting", "betting_answer", "search", "nothing_found", "category", "item", "flag_offer", "flag_danger", "flag_sent", "flag_offline", "flag_shop", "out_of_stock", "shop", "compare", "compare_full", "basket", "basket_empty", "basket_split", "receive", "receive_delivery", "receive_no_address", "too_far", "pay_review", "pay_waiting", "pay_done", "pay_failed", "ordered", "run_accepted", "run_way", "run_code", "run_cash", "run_failed", "saved", "saved_empty", "saved_two", "saved_shared", "list_opened", "again", "again_empty", "ask", "ask_found", "ask_each", "ask_over", "ask_lost", "ask_again", "ask_put", "ask_item", "ask_silent", "ask_report", "look", "look_code", "look_alike", "look_none", "look_bad", "order", "order_offer", "order_support", "order_cash_back", "report", "report_missing", "return_item", "review", "review_contact", "review_pictures", "review_refused", "picture", "repeat", "regular", "regular_waiting"] as const;
+const SAMPLES = ["home", "check", "check_answer", "check_name", "check_bad", "check_empty", "check_issuer", "check_issuers", "check_no_issuer", "check_tell", "betting", "betting_answer", "search", "nothing_found", "category", "item", "flag_offer", "flag_danger", "flag_sent", "flag_offline", "flag_shop", "flag_review", "out_of_stock", "shop", "compare", "compare_full", "basket", "basket_empty", "basket_split", "receive", "receive_delivery", "receive_no_address", "too_far", "pay_review", "pay_waiting", "pay_done", "pay_failed", "ordered", "run_accepted", "run_way", "run_code", "run_cash", "run_failed", "saved", "saved_empty", "saved_two", "saved_shared", "list_opened", "again", "again_empty", "ask", "ask_found", "ask_each", "ask_over", "ask_lost", "ask_again", "ask_put", "ask_item", "ask_silent", "ask_report", "look", "look_code", "look_alike", "look_none", "look_bad", "order", "order_offer", "order_support", "order_cash_back", "report", "report_missing", "return_item", "review", "review_contact", "review_pictures", "review_refused", "picture", "repeat", "regular", "regular_waiting"] as const;
 type Sample = (typeof SAMPLES)[number];
 const S: PanelState & { ticks: number } = { online: true, fail: false, type: "shop", tier: "free", country: "", realUser: false, practice: false, dark: false, lang: "en", ticks: 0 };
 const M: MkState = mkStart();
@@ -99,11 +99,12 @@ function chosen(r: PfRead): void {
   if (!r.problems.length && f.pics.length < MARKET.reviews.pictures.most) f.pics = [...f.pics, { id: newId(), src: r.src, state: "queued", print: r.print, name: r.name }];
   draw();
 }
+const REVS = [publicId("REV"), publicId("REV")] as const;
 function world(): MkWorld {
   const now = Math.floor(Date.now() / 1000), at = (n: number): number => now - n * 86_400;
   const L = (k: string, shop: string, name: string, category: string, price: number, n: number, more: Partial<MkListing> = {}): MkListing => ({ id: ID[k]!, shop, name: t("pn_sample", { what: t(name) }), category, price: unit(price), currency: cur(), live: true, in_stock: true, listed: at(n), slug: DATA.slugs[S.lang]?.[name] ?? "", ...(ITEM_PICS[k] ? { pic: ITEM_PICS[k] } : {}), ...(ITEM_LOOKS[k] ? { looks: [ITEM_LOOKS[k]] } : {}), ...more });
   const shop = (id: string, word: string, handle: string, metres: number, more: Partial<MkShopInfo>): MkShopInfo => ({ id, name: t(word), handle, returns: RULES[id] ?? null, metres: P.far ? 90_000 : metres, avatarHtml: avatarHtml({ name: t(word), shape: "square", size: "m" }), ...more });
-  return { currency: cur(), tracker, decimals: decimals(), online: S.online, me: { name: "Grace K.", username: "grace.k" }, said: { [ID["rice"]!]: [{ stars: 5, text: t("hint_answer"), answer: null, pics: SAMPLE_PICS, by: { name: "Amina B.", username: "amina.b", checked: true } }, { stars: 3, text: t("hint_yousaid"), answer: t("hint_answer") }] }, shareBps: DATA.deliveryShareBps,
+  return { currency: cur(), tracker, decimals: decimals(), online: S.online, me: { name: "Grace K.", username: "grace.k" }, said: { [ID["rice"]!]: [{ id: REVS[0], stars: 5, text: t("hint_answer"), answer: null, pics: SAMPLE_PICS, by: { name: "Amina B.", username: "amina.b", checked: true } }, { id: REVS[1], stars: 3, text: t("hint_yousaid"), answer: t("hint_answer") }] }, shareBps: DATA.deliveryShareBps,
     listings: [
       L("chicken", "kitchen", "p_chicken", "restaurants", 8, 1, { stars_sum: 92, reviews: 20, metres: 900 }), L("juice", "kitchen", "p_juice", "drinks", 2, 5, { stars_sum: 13, reviews: 3, metres: 900 }),
       L("rice", "corner", "p_rice", "pantry", 3, 9, { text: t("mk_h_sample"), code: "4006381333931", unit: { qty_milli: 1000, per: "kg" }, stars_sum: 45, reviews: 10, metres: 2400 }), L("rice5", "kitchen", "p_rice_plate", "restaurants", 5, 3, { metres: 900 }),
@@ -211,8 +212,8 @@ const emergency = (): { country: string; numbers: readonly string[] } => { const
 const sflook = (): SfLook => ({ t, esc, lang: W.htmlLang(), emergency: emergency(), when: (at) => new Intl.DateTimeFormat(C.locale(), { weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }).format(at * 60_000) });
 function reportHtml(): string {
   const p = M.place; if (p.at !== "flag") return ""; RF.now = Math.floor(Date.now() / 60_000); RF.online = S.online;
-  const w = world(), x = w.listings.find((y) => y.id === p.id), shop = w.shops.find((y) => y.id === (x?.shop ?? p.id));
-  if (RF.form.attached?.ref !== p.id) RF.form = newSfForm({ kind: p.what, ref: p.id, label: x?.name ?? shop?.name ?? "", owner: shop?.handle ?? "", lang: S.lang });
+  const w = world(), x = w.listings.find((y) => y.id === (p.what === "review" ? p.item : p.id)), shop = w.shops.find((y) => y.id === (x?.shop ?? p.id));
+  if (RF.form.attached?.ref !== p.id) RF.form = newSfForm({ kind: p.what, ref: p.id, label: p.what === "review" ? `${t("mk_reviews")}: ${x?.name ?? ""}` : x?.name ?? shop?.name ?? "", owner: p.what === "review" ? "" : shop?.handle ?? "", lang: S.lang });
   if (reportOnline(SAFE, RF)) reported();
   return reportFormHtml(sflook(), RF.form, { ...RF, titled: true });
 }
@@ -309,7 +310,7 @@ function load(k: Sample): void {
   if (k === "shop") go({ at: "shop", id: "kitchen" });
   if (k.startsWith("betting")) { P.check = "betting"; BETS.typed = ""; BETS.got = null; BETS.bad = ""; if (k === "betting_answer") { BETS.typed = "SAMPLEWIN1"; BETS.doAct("bf:check"); } }
   if (k.startsWith("flag_")) {
-    go(k === "flag_shop" ? { at: "flag", what: "shop", id: "kitchen" } : { at: "flag", what: "offer", id: ID["headphones"]! }); RF.form = newSfForm(); RF.waiting = []; reportHtml();
+    go(k === "flag_review" ? { at: "flag", what: "review", id: REVS[1], item: ID["rice"]! } : k === "flag_shop" ? { at: "flag", what: "shop", id: "kitchen" } : { at: "flag", what: "offer", id: ID["headphones"]! }); RF.form = newSfForm(); RF.waiting = []; reportHtml();
     if (k === "flag_danger") RF.form.reason = "danger"; if (k === "flag_sent" || k === "flag_offline") { RF.form.reason = "counterfeit"; if (k === "flag_offline") RF.form.sent = "queued"; else act("sfr:send"); }
   }
   if (k.startsWith("check")) { P.check = k === "check_issuers" || k === "check_no_issuer" ? "issuers" : { shop: k === "check_empty" ? "corner" : k === "check_issuer" ? "music" : "kitchen" }; if (k === "check_no_issuer") P.find = "zzzz"; if (k === "check_answer") CKS.act("try:real"); if (k === "check_name") CKS.act("try:name"); if (k === "check_bad") CKS.act("try:recalled"); if (k === "check_tell") P.tell = true; }

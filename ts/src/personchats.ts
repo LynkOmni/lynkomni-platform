@@ -38,7 +38,7 @@ export function pcLookAlike(b: PcBusiness, verified: readonly PcBusiness[]): str
 }
 
 // ---- on screen -----------------------------------------------------------------------------------------------------------
-export interface PcLook extends ChatLook { esc: (s: string) => string; btn: { primary: string; secondary: string }; online: boolean }
+export interface PcLook extends ChatLook { esc: (s: string) => string; btn: { primary: string; secondary: string }; online: boolean; /** The one report form with this conversation attached (ts/src/reportform.ts), while it is open. */ report?: () => string }
 export interface PcShown extends InboxRow { business: string; verified?: boolean }
 /** The one inbox: LynkSupport pinned, every business newest first, the blocked ones apart with Unblock. */
 export function pcInboxHtml(reg: ChatRegister, rows: readonly PcShown[], blocked: readonly string[], o: PcLook, pinnedWord: string): string {
@@ -63,7 +63,7 @@ export function pcControlsHtml(reg: ChatRegister, s: PcState, o: PcLook, support
   const sw = (act: string, on: boolean, label: string): string => `<button type="button" class="pc-switch" role="switch" aria-checked="${on}" data-act="pc:${act}"${off}><span class="pc-sw" aria-hidden="true"></span><span>${e(label)}</span></button>`;
   const stop = pcMay("stop", support) ? `${sw("stop", s.stopped, o.t("pc_stop"))}<p class="pc-sub">${e(o.t("pc_stop_note"))}</p>` : "";
   const block = pcMay("block", support) ? `${sw("block", s.blocked, o.t("pc_block"))}${s.blocked ? `<p class="pc-sub">${e(o.t("pc_blocked_note"))}</p>` : ""}` : "";
-  const report = !pcMay("report", support) ? "" : s.reported ? noticeHtml(o.t, { level: "success", text: o.t("pc_reported") })
-    : `<button type="button" class="${o.btn.secondary}" data-act="pc:report" aria-expanded="${s.reportOpen}" aria-controls="pc-why">${e(o.t("pc_report"))}</button><div id="pc-why"${s.reportOpen ? "" : " hidden"}>${s.reportOpen ? `<p class="pc-sub" id="pc-why-h">${e(o.t("pc_report_why"))}</p><div class="pc-picks" role="group" aria-labelledby="pc-why-h" data-order="fixed" data-why="most_used">${Object.keys(PERSON_CHATS.report_reasons).map((r) => `<button type="button" class="${o.btn.secondary}" data-act="pc:reason:${r}" data-wait${off}>${e(o.t(`pc_r_${r}`))}</button>`).join("")}</div>` : ""}</div>`;
+  const report = !pcMay("report", support) ? "" : s.reported && !s.reportOpen ? noticeHtml(o.t, { level: "success", text: o.t("pc_reported") })
+    : `<button type="button" class="${o.btn.secondary}" data-act="pc:report" aria-expanded="${s.reportOpen}" aria-controls="pc-why">${e(o.t("pc_report"))}</button><div id="pc-why"${s.reportOpen ? "" : " hidden"}>${s.reportOpen ? o.report?.() ?? "" : ""}</div>`;
   return `<section class="pc-controls" aria-labelledby="pc-controls-h"><h3 id="pc-controls-h">${e(o.t("pc_controls"))}</h3>${muteHtml(reg, o, s.muted, "pc")}${stop}${block}${report}${o.online ? "" : `<p class="pc-note" role="status">${o.icon("ui-offline")}<span>${e(o.t("fd_go_online"))}</span></p>`}</section>`;
 }

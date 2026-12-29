@@ -14,6 +14,12 @@ with open(os.path.join(ROOT, "catalog", "chat.v1.json"), encoding="utf-8") as f:
 MUTE_S = {"hour": 3600, "day": 86400, "always": None}
 
 
+def _safety_desk(reason):
+    """The desk of a reason of the one report form, when it can be said about a message (catalog/safety.v1.json)."""
+    with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "catalog", "safety.v1.json"), encoding="utf-8") as f: r = json.load(f)["reasons"].get(reason)
+    return r["desk"] if r and "message" in r.get("only", ["message"]) and "message" not in r.get("not", []) else None
+
+
 class PersonChats:
     def __init__(s, platform):
         s.p, s.db = platform, platform.c.store.db
@@ -54,7 +60,7 @@ class PersonChats:
     def report(s, person, business, reason, now=None):
         """Sends the report to its desk and, by the register, blocks the business. Returns the report's public id."""
         s._support(business)
-        desk = P.desk(reason)
+        desk = P.desk(reason) or _safety_desk(reason)
         if not desk: raise ValueError("choose a reason from the list")
         lynkid = s.p.account._lynkid(person)
         rid = s.safety.report(lynkid, desk, {"about": business, "reason": reason, "from": "chat"})

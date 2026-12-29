@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "c54adabaaa8cce2a8a9b5b4169bfd51cc580273a77f4ec4f6b99834421ddf1cb",
+ "source_sha256": "3b81c7afd1277bef3b0ff13a7d1d1637c9a9cd094dd84e1dcf0547a10910468f",
  "texts": {
   "mk_g_food_and_drink": "食べ物と飲み物",
   "mk_g_groceries": "食料品",
@@ -364,6 +364,7 @@
   "mk_to_work": "職場",
   "mk_to_other": "その他",
   "mk_flag": "この商品を報告する",
-  "mk_flag_shop": "この店舗を報告する"
+  "mk_flag_shop": "この店舗を報告する",
+  "mk_flag_review": "このレビューを報告する"
  }
 }

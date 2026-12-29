@@ -48,6 +48,10 @@ def problems(r):
     k = r["desk"]
     if not all(set(v) <= set(r["desks"]) for v in k["staff"].values()) or set(k["staff"]["safety_lead"]) != set(r["desks"]) or k["report"]["approvals"] < 2 or not 0 < k["recognised"]["right_bp"] < 10_000:
         out.append("staff work at desks of the register, the lead at every one, and two people approve the yearly report")
+    with open(os.path.join(ROOT, "catalog", "ads.v1.json"), encoding="utf-8") as f:
+        known = set(json.load(f)["review"]["reasons"])
+    if set(r["ad_reasons"]) != set(r["reasons"]) or not set(r["ad_reasons"].values()) <= known:
+        out.append("every reason for a report has a reason the desk for reported ads knows")
     if r["appeal"]["days"] < 183:
         out.append("an appeal is possible for at least six months")
     if r["reporters"]["limit_after"] < 5 or r["totals"]["hide_below"] != 5:

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "c54adabaaa8cce2a8a9b5b4169bfd51cc580273a77f4ec4f6b99834421ddf1cb",
+ "source_sha256": "3b81c7afd1277bef3b0ff13a7d1d1637c9a9cd094dd84e1dcf0547a10910468f",
  "texts": {
   "mk_g_food_and_drink": "Jedzenie i napoje",
   "mk_g_groceries": "Artykuły spożywcze",
@@ -364,6 +364,7 @@
   "mk_to_work": "Praca",
   "mk_to_other": "Inny",
   "mk_flag": "Zgłoś tę ofertę",
-  "mk_flag_shop": "Zgłoś ten sklep"
+  "mk_flag_shop": "Zgłoś ten sklep",
+  "mk_flag_review": "Zgłoś tę opinię"
  }
 }

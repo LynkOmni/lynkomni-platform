@@ -43,6 +43,7 @@ import { ticketNumber } from "../../../ts/src/queue.js";
 import { EmKit, kitFor, wireKit } from "../../../ts/src/emkit.js";
 import { EMULATOR_REGISTER } from "../../../ts/src/emulators.generated.js";
 import { watchNames } from "../../../ts/src/names.js";
+import { AdReport } from "../../../ts/src/adreport.js";
 import { AdHold, mayShow, slotHtml, whyHtml } from "../../../ts/src/ads.js";
 import type { Ad, AdLook } from "../../../ts/src/ads.js";
 import { quJourneysHtml } from "../../../ts/src/queuejourneys.js";
@@ -59,7 +60,7 @@ interface BuildData {
   i18n: Record<string, { native: string; dir: "ltr" | "rtl"; texts: Record<string, string> }>;
   people: { attend: Record<AtTier, AtPlan>; queue: Record<AtTier, QuPlan>; survey: Record<AtTier, SvPlan> };
 }
-interface CountryPack {
+interface CountryPack { em?: readonly string[];
   code: string; name: string; currency: string; tz: string; locale: string; sample: boolean;
   ready: Record<string, { ok: boolean; message: string }>;
   services: { service: string; name: string; icon: string; state: "available" | "coming_soon" }[];
@@ -101,7 +102,10 @@ const STAFF = new StaffLock([
 ]);
 
 // ADS UPDATE 79 (section 4 row 79.10): the idle screen and after a sale on LynkPOS Free; the receipt line only once the shop hosts it
-const AD = { on: false, host: false, why: false, reported: false };
+const AD = { on: false, host: false, why: false };
+/** Report this ad: the one report form, with the ad attached (ts/src/adreport.ts). */
+let adReports = 0;
+const AD_REP = new AdReport({ look: () => ({ t, esc, lang: (isTest() ? "en" : S.lang), when: (at) => new Intl.DateTimeFormat((isTest() ? "en" : S.lang), { weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }).format(at * 60_000), emergency: { country: pack().name, numbers: pack().em ?? [] } }), online: () => S.online, redraw: () => draw(), mint: () => `LORPT-SAMPLE-${++adReports}`, lang: () => S.lang, log: (type, payload) => emit(type, payload, "server") });
 /** Without internet the till shows only what it was lent: a sample of 5 showings here, for 12 hours (ts/src/ads.ts AdHold). */
 let HOLD: AdHold | null = null;
 const adHeld = (): AdHold | null => { if (S.online) HOLD = null; else HOLD ??= new AdHold(5, Math.floor(Date.now() / 60_000) + 720); return HOLD; };
@@ -111,7 +115,7 @@ function adBlock(place: string, screen: string): string {
   const at = Math.floor(Date.now() / 60_000), held = adHeld(), where = `${place}:${screen}`;
   if (!mayShow(place, { screen, country_on: AD.on, hosting: AD.host, held: held?.for(where, at) ?? null, at })) return "";
   held?.show(where, at);
-  return slotHtml(place, SAMPLE_AD(), adLook()) + (AD.why ? whyHtml(adLook()) : "") + (AD.reported ? `<p class="ad-why" role="status">${esc(t("ad_reported"))}</p>` : "");
+  return slotHtml(place, SAMPLE_AD(), adLook()) + (AD.why ? whyHtml(adLook()) : "") + AD_REP.html();
 }
 const receiptAd = (): { label: string; text: string } | null =>
   mayShow("receipt_footer", { screen: "receipt", country_on: AD.on, hosting: AD.host }) ? { label: `${t("ad_sponsored")} · ${t("ad_sample")}`, text: SAMPLE_AD().text } : null;
@@ -709,7 +713,7 @@ function act(a: string): void {
   if (DSH.act(a)) return;
   if (a.startsWith("es:")) {  pvView().doAct(a); draw(); return; }
   if (a.startsWith("ad:why:")) { AD.why = !AD.why; draw(); return; }
-  if (a.startsWith("ad:report:")) { AD.reported = true; draw(); return; }   // the report goes to services/ads.py report_ad; three reports pause the ad
+  if (AD_REP.act(a, t("ad_sample_text"))) { draw(); return; }   // with what is wrong, to services/ads.py report_ad: reports only pause, a person decides
   if (a.startsWith("at:")) { PH.att.act(a, { online: S.online, partner: !S.realUser }); draw(); return; }
   if (a.startsWith("qu:")) { const prints = a === "qu:issue" || a.startsWith("qu:reprint:"); PH.q.act(a, quCtx()); if (prints) printTicket(); draw(); return; }
   if (a.startsWith("ph:")) { PH.act(a, phCtx()); draw(); return; }
@@ -821,7 +825,7 @@ function wire(): void {
   $("#cWipe").addEventListener("click", () => { S.wiped = true; S.screen = "lock"; S.sales = []; S.lines = []; emit("DeviceWiped", { device_id: DEVICE, unsent_lost: S.events.filter((e) => e.sync === "queued").length }, "server"); draw(); });
   bind("#cAltered", (el) => { if (el.checked) emit("DeviceIntegrityFailed", { device_id: DEVICE, failed: ["app_signature"] }, "server"); });
   bind("#cDark", (el) => { S.theme = el.checked ? "dark" : "light"; draw(); });
-  bind("#cAds", (el) => { AD.on = el.checked; AD.why = false; AD.reported = false; draw(); });
+  bind("#cAds", (el) => { AD.on = el.checked; AD.why = false; AD_REP.close(); draw(); });
   bind("#cAdHost", (el) => { AD.host = el.checked; draw(); });
   bind("#cReal", (el) => { S.realUser = el.checked; draw(); });
   const country = $<HTMLSelectElement>("#cCountry");

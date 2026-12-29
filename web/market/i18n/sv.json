@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "c54adabaaa8cce2a8a9b5b4169bfd51cc580273a77f4ec4f6b99834421ddf1cb",
+ "source_sha256": "3b81c7afd1277bef3b0ff13a7d1d1637c9a9cd094dd84e1dcf0547a10910468f",
  "texts": {
   "mk_g_food_and_drink": "Mat och dryck",
   "mk_g_groceries": "Livsmedel",
@@ -364,6 +364,7 @@
   "mk_to_work": "Arbete",
   "mk_to_other": "Annan",
   "mk_flag": "Anmäl det här erbjudandet",
-  "mk_flag_shop": "Anmäl den här butiken"
+  "mk_flag_shop": "Anmäl den här butiken",
+  "mk_flag_review": "Anmäl den här recensionen"
  }
 }

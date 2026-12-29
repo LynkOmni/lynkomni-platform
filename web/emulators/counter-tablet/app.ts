@@ -49,6 +49,7 @@ import { LiveTill } from "../../../ts/src/tilllive.js";
 import { TillCart, tcItem, tcShop } from "../../../ts/src/tillcart.js";
 import type { TcItem } from "../../../ts/src/tillcart.js";
 import { TillPart } from "../../../ts/src/tillpart.js";
+import { AdReport } from "../../../ts/src/adreport.js";
 import { AdHold, mayShow, slotHtml, whyHtml } from "../../../ts/src/ads.js";
 import { TablePart } from "../../../ts/src/tablepart.js";
 import type { Ad, AdLook } from "../../../ts/src/ads.js";
@@ -265,7 +266,10 @@ function waitingScreen(): string {
   return `<div class="paybox center"><p class="big">${esc(money(l?.amount ?? total()))}</p><p>${esc(t("waiting_partner"))}</p>${chip(st === "cash" || st === "credit" ? "sent" : st)}<p class="note">${esc(t("not_proof"))}</p>${S.method === "card" ? `<p class="note">${esc(t("card"))}: ${esc(t("scan"))}</p>` : ""}<button class="link" data-act="back">${esc(t("cancel"))}</button></div>`;
 }
 // ADS UPDATE 79 (section 4 row 79.10): the idle home screen and after a sale on LynkPOS Free; the receipt line once the shop hosts it
-const AD = { on: false, host: false, why: false, reported: false };
+const AD = { on: false, host: false, why: false };
+/** Report this ad: the one report form, with the ad attached (ts/src/adreport.ts). */
+let adReports = 0;
+const AD_REP = new AdReport({ look: () => ({ t, esc, lang: W.htmlLang(), when: (at) => new Intl.DateTimeFormat(W.htmlLang(), { weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }).format(at * 60_000), emergency: { country: C.pack().name, numbers: C.pack().em ?? [] } }), online: () => S.online, redraw: () => draw(), mint: () => `LORPT-SAMPLE-${++adReports}`, lang: () => S.lang, log: (type, payload) => LOG.emit(type, payload, "server") });
 /** Without internet the till shows only what it was lent: a sample of 5 showings here, for 12 hours (ts/src/ads.ts AdHold). */
 let HOLD: AdHold | null = null;
 const adHeld = (): AdHold | null => { if (S.online) HOLD = null; else HOLD ??= new AdHold(5, Math.floor(Date.now() / 60_000) + 720); return HOLD; };
@@ -275,7 +279,7 @@ function adBlock(place: string, screen: string): string {
   const at = Math.floor(Date.now() / 60_000), held = adHeld(), where = `${place}:${screen}`;
   if (!mayShow(place, { screen, country_on: AD.on, hosting: AD.host, held: held?.for(where, at) ?? null, at })) return "";
   held?.show(where, at);
-  return slotHtml(place, SAMPLE_AD(), adLook()) + (AD.why ? whyHtml(adLook()) : "") + (AD.reported ? `<p class="ad-why" role="status">${esc(t("ad_reported"))}</p>` : "");
+  return slotHtml(place, SAMPLE_AD(), adLook()) + (AD.why ? whyHtml(adLook()) : "") + AD_REP.html();
 }
 const receiptAd = (): { label: string; text: string } | null =>
   mayShow("receipt_footer", { screen: "receipt", country_on: AD.on, hosting: AD.host }) ? { label: `${t("ad_sponsored")} · ${t("ad_sample")}`, text: SAMPLE_AD().text } : null;
@@ -412,7 +416,7 @@ function act(a: string): void {
   if (S.unlocked && !LIMITED && CC.act(a, t)) { S.lastInput = Date.now(); draw(); return; }
   S.lastInput = Date.now();
   if (a.startsWith("ad:why:")) { AD.why = !AD.why; draw(); return; }
-  if (a.startsWith("ad:report:")) { AD.reported = true; draw(); return; }
+  if (AD_REP.act(a, t("ad_sample_text"))) { draw(); return; }   // with what is wrong, to services/ads.py report_ad: reports only pause, a person decides
   const [k = "", v = "", v2 = ""] = a.split(":");
   if (!S.unlocked) {
     if (k.startsWith("d") && k.length === 2) S.pin = (S.pin + k[1]).slice(0, STAFF.lengthOf(WHO));   // this person's PIN length, never a digit more
@@ -497,7 +501,7 @@ function main(): void {
   $("#cReal").addEventListener("change", (e) => { S.realUser = (e.target as HTMLInputElement).checked; draw(); });
   $("#cPractice").addEventListener("change", (e) => { S.practice = (e.target as HTMLInputElement).checked; TILL.practice = S.practice; draw(); });
   $("#cDark").addEventListener("change", (e) => { S.dark = (e.target as HTMLInputElement).checked; draw(); });
-  $("#cAds").addEventListener("change", (e) => { AD.on = (e.target as HTMLInputElement).checked; AD.why = false; AD.reported = false; draw(); });
+  $("#cAds").addEventListener("change", (e) => { AD.on = (e.target as HTMLInputElement).checked; AD.why = false; AD_REP.close(); draw(); });
   $("#cAdHost").addEventListener("change", (e) => { AD.host = (e.target as HTMLInputElement).checked; draw(); });
   $("#cSize").addEventListener("change", (e) => { TURN = (e.target as HTMLSelectElement).value === "upright" ? "upright" : "sideways"; draw(); fitToWidth($("#rig"), TURN === "upright" ? 560 : 740); });
   $("#cType").addEventListener("change", (e) => { S.type = pick(BUSINESS_TYPES, (e.target as HTMLSelectElement).value, "shop"); S.tab = S.type === "restaurant" ? "tables" : "home"; S.view = "main"; draw(); });
