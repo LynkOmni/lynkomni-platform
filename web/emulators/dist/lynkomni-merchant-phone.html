@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-uiqo2D0aRFNBQl1U0gVOLarRFexCsnq96jVLbgeZzxQ=' 'sha256-5WGsJY9vEbvTcAzo2uSiDfQF56NL13EjiPpkwF2dhII='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-uiqo2D0aRFNBQl1U0gVOLarRFexCsnq96jVLbgeZzxQ=' 'sha256-kd4+fR/DkQy/P7XzEcCoiapLMoIu4SkDCVJQB4G+azo='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Business App on LynkMobile</title>
 <meta name="description" content="Interactive emulator of the LynkOmni Business app on a phone or tablet: getting in, selling with every payment method, stock, chats, every Business section and setting, agent point, restaurant and invoice-only businesses, online and offline on sandbox providers.">
@@ -87908,6 +87908,9 @@ class DeskRecords {
     e;
     book;
     h;
+    /** The number of changes of the cloud this desk has. */ n = 0;
+    known = new Map();
+    wait = new Map(); /** This device's own block of numbers. */
     desk = 0;
     ready = false;
     constructor(app, e, book, h) {
@@ -87952,6 +87955,7 @@ class DeskRecords {
                     yield [c, drId(r, s.id), drOut(r)];
         }
     }
+    /** Rooms and services keep short names in the cloud too, so each is followed once only, before anything of the cloud with the same name comes in. */ moved = new Set();
     follow() {
         const l = new Map([...this.book.renamed].filter(([k]) => k.startsWith("bk") || !this.moved.has(k)));
         for (const k of l.keys())
@@ -88488,6 +88492,7 @@ class BookView {
     }
     get besideWaits() { return this.recs.reduce((n, r) => n + r.waits, this.c.desk?.line?.waits ?? 0); }
     get lineRail() { return this.c.desk?.line?.R ?? null; }
+    /** Sailings with their limits, kept with the other desks of a real business. */ boats;
     get lineTold() { return this.c.desk?.line?.told ?? null; }
     stamp(s) { const m = /^(\d{4}-\d\d-\d\d)[ T](\d{1,2}:\d\d)$/.exec((s ?? "").trim()), d = m && boDate(m[1]), h = m && boClock(m[2]); return d && h !== null ? bkAt(d, h, this.zone()) : NaN; }
     act(x) {

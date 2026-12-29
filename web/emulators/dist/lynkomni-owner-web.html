@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-48p3DmvVCYje3VJ9H1rGq/wFs19ThaikA+Y8I953UTI=' 'sha256-belgGaq8JQzTFLtK9gAfK9oyzguF9Lu+gEICvc7x8q0='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-48p3DmvVCYje3VJ9H1rGq/wFs19ThaikA+Y8I953UTI=' 'sha256-QMSOiYs2EHtBrlZNUULG0iAOhPN8QTdJOmoY+7cu3rM='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Owner View on LynkPC</title>
 <meta name="description" content="Interactive emulator of the owner's Business app in a browser on a laptop: today at a glance, sales, devices, staff and shifts, agent commissions, the automation control panel with its history at /business/automations, and data sharing. Selling and cash run only on a registered device, so the till is not here.">
@@ -77776,6 +77776,9 @@ class DeskRecords {
     e;
     book;
     h;
+    /** The number of changes of the cloud this desk has. */ n = 0;
+    known = new Map();
+    wait = new Map(); /** This device's own block of numbers. */
     desk = 0;
     ready = false;
     constructor(app, e, book, h) {
@@ -77820,6 +77823,7 @@ class DeskRecords {
                     yield [c, drId(r, s.id), drOut(r)];
         }
     }
+    /** Rooms and services keep short names in the cloud too, so each is followed once only, before anything of the cloud with the same name comes in. */ moved = new Set();
     follow() {
         const l = new Map([...this.book.renamed].filter(([k]) => k.startsWith("bk") || !this.moved.has(k)));
         for (const k of l.keys())
@@ -78356,6 +78360,7 @@ class BookView {
     }
     get besideWaits() { return this.recs.reduce((n, r) => n + r.waits, this.c.desk?.line?.waits ?? 0); }
     get lineRail() { return this.c.desk?.line?.R ?? null; }
+    /** Sailings with their limits, kept with the other desks of a real business. */ boats;
     get lineTold() { return this.c.desk?.line?.told ?? null; }
     stamp(s) { const m = /^(\d{4}-\d\d-\d\d)[ T](\d{1,2}:\d\d)$/.exec((s ?? "").trim()), d = m && boDate(m[1]), h = m && boClock(m[2]); return d && h !== null ? bkAt(d, h, this.zone()) : NaN; }
     act(x) {

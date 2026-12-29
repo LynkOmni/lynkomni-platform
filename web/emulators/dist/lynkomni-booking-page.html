@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-ph98ztH2CnIo5lLRdDEqrOFJwjGygAzVI6I2EJrIDhY=' 'sha256-8yY8MwIxWqac6eM176vC6olDD8cZko5GLFuIBdJf9aA='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-ph98ztH2CnIo5lLRdDEqrOFJwjGygAzVI6I2EJrIDhY=' 'sha256-HcjE3on0iUoZqVoH7XSlYzeJZEklZSzKpj+SjjDcJGY='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkBooking for Customers</title>
 <meta name="description" content="Interactive emulator of LynkBooking as a customer sees it on their own phone (lynkomni.com/booking): one search for 16 services, only what is really free with the full price first, seats and times, paying or paying at the place, the ticket that opens without internet, My bookings and what is owed back, a late part, price alerts, a whole trip suggested by LynkAssist and the check of a message. Sample data, sandbox partners, test money only.">
@@ -24788,6 +24788,21 @@ class RidePart {
     }
     get told() { return this.h.live?.C.told ?? this.mine; }
     kindOf(route) { return this.svc.get(route) ?? this.L.routes.get(route)?.svc ?? "bus"; }
+    /** The money of the line that is shown: each company has its own. */ cur = "";
+    get k() { return this.h.look(); }
+    t = (w, v) => this.k.t(w, v);
+    btn(act, word, kind = "secondary", net = true) { const e = this.k.esc, off = net && !this.h.online(); return `<button type="button" class="${kind}" data-act="lr:${e(act)}"${off ? ` disabled data-why="${e(this.t("bc_offline"))}"` : net ? " data-wait" : ""}>${e(word)}</button>`; }
+    head(word) { const e = this.k.esc; return `<div class="bc-head"><button type="button" class="bc-back" data-act="lr:back" aria-label="${e(this.t("back"))}">${this.k.icon("ui-arrow-left")}</button><h1>${e(word)}</h1></div>`; }
+    pick(id, label, value, list, order = 'data-order="fixed" data-why="time_size"') { const e = this.k.esc; return `<label class="bc-f" for="lr${id}"><span>${e(label)}</span><select id="lr${id}" data-in="lr:${id}" ${order}>${list.map(([v, w]) => `<option value="${e(v)}"${v === value ? " selected" : ""}>${e(w)}</option>`).join("")}</select></label>`; }
+    money(n) { return this.k.money(n, this.cur || this.h.currency()); }
+    clock(s, zone) { return new Intl.DateTimeFormat(this.k.locale, { hour: "2-digit", minute: "2-digit", timeZone: zone }).format(s * 1000); }
+    date(d) { return new Intl.DateTimeFormat(this.k.locale, { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" }).format(new Date(`${d}T00:00:00Z`)); }
+    when(s, zone) { return `${this.date(bkDate(s, zone))}, ${this.clock(s, zone)}`; }
+    ends(x) { const r = this.L.route(this.L.trips.get(x.trip)), a = r.stops[x.from], b = r.stops[x.to]; return { a: a.name, b: b.name, za: a.zone, zb: b.zone }; }
+    stops(svc) { return [...new Set([...this.L.routes.values()].filter((r) => this.kindOf(r.id) === svc).flatMap((r) => r.stops.map((s) => s.name)))]; }
+    counts(least) { return [...(least ? [] : [0]), ...LR_COUNTS].map((n) => [String(n), this.k.num(n)]); }
+    people() { const S = this.S, woman = S.kind === "woman" ? { woman: true } : {}, grown = Array.from({ length: S.adults }, (_, i) => ({ who: i ? `${this.h.me}-${i + 1}` : this.h.me, age: 30, ...woman, ...(S.kind === "chair" && !i ? { chair: true } : {}) })); return [...grown, ...Array.from({ length: S.kids }, (_, i) => ({ who: `${this.h.me}-c${i + 1}`, age: 8 }))]; }
+    open(t, a, b) { const all = [...new Map([...(this.S.kind === "woman" ? this.L.free(t.id, a, b, { woman: true }) : this.L.free(t.id, a, b)), ...(this.S.kind === "chair" ? this.L.free(t.id, a, b, { chair: true }) : [])].filter((s) => (this.S.kind === "first") === s.add > 0).map((s) => [s.no, s])).values()]; return { all, enough: all.length >= this.S.adults + this.S.kids && (this.S.kind !== "chair" || all.some((s) => s.kind === "wheelchair")) }; }
     found() {
         const S = this.S, out = [];
         for (const t of this.L.trips.values()) {
