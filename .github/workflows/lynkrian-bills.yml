@@ -33,8 +33,8 @@ jobs:
           LD_LIBRARY_PATH=$(dirname "$BIN") nohup "$BIN" -m "$MODEL_DIR/model.gguf" --mmproj "$MODEL_DIR/mmproj.gguf" --host 127.0.0.1 --port 8080 -c 8192 -np 1 -t 4 --jinja --cache-ram 0 > /tmp/llama.log 2>&1 &
           for i in $(seq 120); do curl -sf http://127.0.0.1:8080/health && break; sleep 2; done
           curl -sf http://127.0.0.1:8080/health || (tail -50 /tmp/llama.log; exit 1)
-      - name: ninety bills made from known figures
-        run: python tools/assist/bill_try.py 8080 90 bill-report.json
+      - name: a hundred and twenty bills made from known figures
+        run: python tools/assist/bill_try.py 8080 120 bill-report.json
       - if: always()
         run: tail -n 5 /tmp/llama.log || true; free -g
       - name: upload the report

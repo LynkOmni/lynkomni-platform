@@ -2,7 +2,7 @@
 """Tries a free vision model as a second reader of photographed bills beside LynkRian's own reader (Tesseract, read twice). Every bill is made here from
 known figures, in several fonts, tilted, blurred, shaded and noisy, so each figure can be counted. Testing only.
   python3 tools/assist/bill_try.py PORT COUNT REPORT.json     or     fetch REPO FOLDER"""
-import base64, collections, io, json, os, random, re, sys, time, urllib.request
+import base64, collections, io, json, math, os, random, re, sys, time, urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, ROOT)
@@ -23,7 +23,7 @@ def fonts():
 def bill(n, rnd):
     """(the picture, its language, its figures as they stand on it, how hard it is)."""
     from PIL import Image, ImageDraw, ImageFilter, ImageFont
-    lang, hard = ("en", "fr", "sw")[n % 3], ("clear", "phone", "poor")[n // 3 % 3]
+    lang, hard = ("en", "fr", "sw")[n % 3], ("clear", "phone", "poor", "crumpled")[n // 3 % 4]
     w, size = WORDS[lang], 30
     font = ImageFont.truetype(rnd.choice(fonts()), size)
     form = (lambda v: f"{v:,}") if lang != "fr" else (lambda v: f"{v:,}".replace(",", "."))
@@ -42,11 +42,18 @@ def bill(n, rnd):
     for i, row in enumerate(lines):
         for x, t in zip((50, 430, 590, 790), row):
             d.text((x, 175 + 62 * i), t, font=font, fill=25)
+    if hard == "crumpled":                                                   # the paper is not flat, and faded in places
+        a, b, c = rnd.uniform(5, 9), rnd.uniform(90, 170), rnd.uniform(0, 6)
+        mesh = [((x, 0, x + 20, im.height), (x, a * math.sin(x / b + c), x, im.height + a * math.sin(x / b + c), x + 20, im.height + a * math.sin((x + 20) / b + c), x + 20, a * math.sin((x + 20) / b + c))) for x in range(0, im.width, 20)]
+        im = im.transform(im.size, Image.MESH, mesh, Image.BICUBIC, fillcolor=246)
+        for _ in range(4):
+            x, y = rnd.randint(0, 700), rnd.randint(90, im.height - 60)
+            im.paste(im.crop((x, y, x + 260, y + 40)).point(lambda v: 150 + v * 96 // 246), (x, y))
     if hard != "clear":
         im = im.rotate(rnd.uniform(-2.5, 2.5), resample=Image.BICUBIC, fillcolor=246, expand=True)
         shade = Image.linear_gradient("L").resize(im.size).point(lambda v: 150 + v * 105 // 255)
         im = Image.composite(im, im.point(lambda v: v * 6 // 10), shade)
-        if hard == "poor":
+        if hard in ("poor", "crumpled"):
             im = im.resize((im.width * 55 // 100, im.height * 55 // 100), Image.BILINEAR)
         im = im.filter(ImageFilter.GaussianBlur(1.1 if hard == "phone" else 0.9))
         noise = Image.effect_noise(im.size, 26 if hard == "phone" else 34)
