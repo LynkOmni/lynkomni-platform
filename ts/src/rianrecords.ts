@@ -38,9 +38,10 @@ export function rqFind(question: string, t: T, records: readonly RqRecord[]): [R
   const text = rqPlain(Array.from(question).slice(0, RIAN_FIND.question_chars).join("")), said = rzWords(text);
   if (!said.length || t("rn_rq_not").split(", ").some((x) => { const p = rzWords(x), one = [...p].sort().join(" "); return p.length > 0 && said.some((_, i) => said.slice(i, i + p.length).sort().join(" ") === one); })) return null;
   const small = new Set(rzWords(t("rn_rq_small"))), tell = (x: string): string[] => rzWords(x).filter((a) => !small.has(a)), asks = { price: tell(t("rn_rq_price")), stock: tell(t("rn_rq_stock")), owes: tell(t("rn_rq_owes")), where: tell(t("rn_rq_where")) }, name = " ";
+  const late = tell(t("rn_rq_late").normalize("NFC")), bills = tell(t("rn_rq_all").normalize("NFC")); asks.owes.push(...late);   // "Is INV-1007 overdue?" is answered with what is open and the day it is due; "invoice" asks nothing by itself
   const known = [...new Set([...small, ...asks.price, ...asks.stock, ...asks.owes, ...asks.where, ...[t("rn_rx_price", { name }), t("rn_rx_stock", { name }), t("rn_rx_owes", { name })].flatMap(rzWords)])];
   const rest = (x: string): [string[], RqWhat[]] => {
-    const ws = rzWords(x), ok = new Set(ws.filter((a) => known.some((b) => rpLike(a, b)))), beside = rpBeside(ws, ok);
+    const ws = rzWords(x), here = ws.some((a) => !small.has(a) && late.some((b) => rpLike(a, b))) ? [...known, ...bills] : known, ok = new Set(ws.filter((a) => here.some((b) => rpLike(a, b)))), beside = rpBeside(ws, ok);
     return [ws.filter((a) => !ok.has(a) && !beside.has(a) && (rqSize(a) > 1 || RZ_NUMBER.test(a))), RQ_KINDS.filter((k) => ws.some((a) => !small.has(a) && asks[k].some((b) => rpLike(a, b))))];
   };
   const whole = records.flatMap((r) => { const n = rqPlain(r[2]), cut = n && rzWords(n).length ? rqCut(text, n) : null; return cut === null ? [] : [{ size: rqSize(n), r, cut }]; });
