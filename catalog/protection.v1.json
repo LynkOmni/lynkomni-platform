@@ -466,5 +466,19 @@
   ],
   "keep_days": 30,
   "rule": "People sent out to work say they are fine at set times, and when they are back. Who goes is asked and agrees first. Nobody carries ballots or cash alone, and someone alone is asked at least every hour. A missed time is first a reminder to the person, then an incident in LynkSentry, then an urgent one; it is never an accusation. Only the time and the way someone answered are kept, never where they are. A message that arrives late counts from the time it was sent. Saying \"I am fine\" never ends a call for help. Someone at the desk who spoke to a person writes how they know. Nobody is forgotten: a team ends only when everyone is back, or an owner or manager writes why. The names are deleted after 30 days. It is free on every plan."
+ },
+ "crash": {
+  "knock": 4000,
+  "falling": 300,
+  "fall_ms": 500,
+  "before_ms": 10000,
+  "driving_mms": 6945,
+  "settle_ms": 5000,
+  "stand_ms": 20000,
+  "still_mms": 1400,
+  "answer_ms": 60000,
+  "apart_ms": 120000,
+  "pause_max_min": 120,
+  "rule": "The phone asks \"Are you OK?\" when it felt a hard knock while driving faster than 25 km an hour and stands still soon after. It rings for a minute. Whoever says they are fine is left alone and nobody hears of it; whoever asks for help, or does not answer, becomes an urgent alarm in LynkSentry. Only the person switches it on, on their own phone. No place and no reading is kept or sent. With no internet the call waits on the phone and goes first when a link is back, and the screen says so. It never promises to feel every crash, and LynkOmni never calls a rescue service by itself. The lines are assumptions until they are tried on real phones and vehicles."
  }
 }

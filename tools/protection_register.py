@@ -78,6 +78,12 @@ def problems(r):
     for w in ("never an accusation", "never where they are", "never ends a call for help", "Nobody is forgotten", "free on every plan"):
         if w not in te["rule"]:
             out.append(f"the teams rule says: {w}")
+    c = r["crash"]
+    if not (0 < c["falling"] < 1000 < c["knock"] and 0 < c["still_mms"] < c["driving_mms"] and c["settle_ms"] < c["stand_ms"] <= c["apart_ms"] and 30_000 <= c["answer_ms"] <= 120_000 and c["pause_max_min"] <= 120):
+        out.append("a crash: a knock is stronger than the earth's pull, a fall weaker, and there is time to answer")
+    for w in ("nobody hears of it", "Only the person switches it on", "No place and no reading is kept", "never promises to feel every crash", "never calls a rescue service by itself", "assumptions until they are tried"):
+        if w not in c["rule"]:
+            out.append(f"the crash rule says: {w}")
     if r["evidence"]["give"] != ["owner"]:
         out.append("only the owner gives an evidence pack")
     return out

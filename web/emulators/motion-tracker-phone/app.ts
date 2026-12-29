@@ -26,6 +26,9 @@ import { locBatterySays, locJoin, locMayStore, locReportEvery } from "../../../t
 import type { LocFix } from "../../../ts/src/location.js";
 import { LiveSentry } from "../../../ts/src/sentrylive.js";
 import { LiveSos } from "../../../ts/src/sentryin.js";
+import { LiveKnock } from "../../../ts/src/crashsense.js";
+import type { KnAsk } from "../../../ts/src/crashsense.js";
+import { mlCrash } from "../../../ts/src/movelinks.js";
 import { LiveTeams } from "../../../ts/src/outteams.js";
 import { GUARDING } from "../../../ts/src/guarding.generated.js";
 
@@ -165,13 +168,46 @@ function home(): string {
   const batt = !on ? "" : S.said === "last_message" ? noticeHtml(t, { level: "warning", text: t("mtp_last") }) : S.said ? noticeHtml(t, { level: "warning", text: t("mtp_low") }) : "";
   return `<h2>${esc(t(on ? "mtp_on" : "mtp_off", { shop }))}</h2>${why === "off_shift" ? `<p>${esc(t("mtp_why_shift"))}</p>` : why === "device_off" ? noticeHtml(t, { level: "info", text: t("mtp_dev_off") }) : why === "phone_refused" ? noticeHtml(t, { level: "warning", text: t("mtp_refused") }) : why === "only_while_open" ? noticeHtml(t, { level: "info", text: t("mtp_open_only") }) : ""}${batt}${figures}
     <div class="mgrid"><button class="primary" data-act="${ON_SHIFT.has(me()) ? "end" : "start"}">${esc(t(ON_SHIFT.has(me()) ? "mtp_end" : "mtp_start"))}</button><button class="secondary" data-act="stop">${esc(t("mtp_stop"))}</button></div>
-    <p class="hint">${esc(t("mtp_agree_2", { shop }))}</p>${appShortFooter(C)}`;
+    <p class="hint">${esc(t("mtp_agree_2", { shop }))}</p>${knockSwitch()}${appShortFooter(C)}`;
 }
 
 /** The device side of the Emulator Panel (ts/src/emkit.ts, build section 3A). */
 const KIT = new EmKit(EMULATOR_REGISTER, kitFor(EMULATOR_REGISTER, "motion.tracker_phone", "Tracker phone", { short_side: 390, touch: true, camera: true, speaker: true }, "android"), (type, payload, origin) => { LOG.emit(type, payload, origin); });
 KIT.access.location = true;                // the sample: a manager switched location on for this phone (This device's access)
 KIT.role = () => GATE.role() || null;   // PERMISSIONS UPDATE: only the owner or a manager changes this device's access
+// ---- "Are you OK?" after a crash (LynkSentry; ts/src/crashsense.ts LiveKnock, catalog/protection.v1.json crash): the phone feels a hard
+// knock while its owner drives, asks for a minute, and calls for help when nobody answers. The question stands over the lock, because a
+// phone locks itself while somebody drives and nobody types a PIN after a crash. The sample readings below are made up.
+let KNOCK: LiveKnock, knockDesk = new LiveSentry(PEOPLE, now), knockWho = "", knockShown = false;
+const knockIncident = (a: KnAsk) => knockDesk.incidents.find((i) => i.alarms.some((x) => x.id === `crash:${a.id}`));
+function freshKnock(on: boolean): void {
+  knockDesk = new LiveSentry(PEOPLE, now); knockDesk.chain = ["m1", "o1"]; knockWho = me(); knockShown = false;
+  KNOCK = new LiveKnock({
+    raise: (a) => { if (!S.online || !mlCrash(knockDesk, { id: a.id, about: knockWho, t: Math.floor(a.t / 1000), answered_ok: false }).ok) return false; LOG.emit("ProtectionAlertRaised", { alert_id: newId(), subject_id: SOS_ID, alert: "crash", level: "urgent" }); return true; },
+    fine: (a) => { const i = knockIncident(a); return S.online && i !== undefined && knockDesk.heard(i.id, knockWho).ok; },
+  });
+  KNOCK.turn(on);
+}
+/** The sample crash: twenty seconds at 50 km an hour, one hard knock, six seconds standing still. `ago_s`: how long ago it asked. */
+function sampleKnock(ago_s: number): void {
+  const end = Date.now() - ago_s * 1000; let at = end - 26_200;
+  for (let i = 0; i < 131; i++) { at += 200; KNOCK.read({ t: at, pull: i === 100 ? 6_000 : 1_000, speed_mms: i <= 100 ? 13_900 : 0 }); }
+  knockShown = true; KNOCK.tick(Date.now());
+}
+function knockPart(): string {
+  const a = knockShown && KNOCK ? KNOCK.asks.at(-1) : undefined; if (!a) return "";
+  const card = (body: string): string => `<section class="mcard ask" aria-live="polite" aria-labelledby="knq"><h2 id="knq">${esc(t("mtp_cr_title"))}</h2>${body}</section>`, fine = `<button class="primary" data-act="knock:fine">${esc(t("mtp_te_fine"))}</button>`;
+  if (a.what === "asking") return card(`<p>${esc(t("mtp_cr_text", { n: Math.max(0, Math.ceil((a.until - Date.now()) / 1000)) }))}</p><div class="mgrid"><button class="danger" data-act="knock:help">${esc(t("mtp_sc_help"))}</button>${fine}</div>`);
+  if (a.what === "fine") return "";
+  if (!a.gone) return card(`${alertNoteHtml(t, { word: "sos", text: t("mtp_so_wait") })}<div class="mgrid">${fine}</div>`);
+  const i = knockIncident(a), told = new Set((i?.steps ?? []).filter((x) => x.what === "told").map((x) => x.text)).size;
+  return a.later_fine !== null ? card(noticeHtml(t, { level: "success", text: t("mtp_cr_said") })) : card(`<p>${esc(t(a.what === "help" ? "mtp_so_sent" : "mtp_cr_none", { n: told }))}</p><p>${esc(t("mtp_so_call"))}</p><div class="mgrid">${fine}</div>`);
+}
+/** The person's own switch; nobody switches it on for somebody else. */
+function knockSwitch(): string {
+  const on = KNOCK?.on && knockWho === me(), quiet = on && KNOCK.paused_until > Date.now();
+  return `<section class="mcard" aria-labelledby="kns"><h2 id="kns">${esc(t("mtp_cr_set"))}</h2><p>${esc(t("mtp_cr_rule"))}</p>${quiet ? `<p><strong>${esc(t("mtp_cr_paused", { time: C.clock(KNOCK.paused_until) }))}</strong></p>` : ""}<div class="mgrid"><button class="secondary" data-act="knock:${on ? "off" : "on"}">${esc(t(on ? "mtp_cr_off" : "mtp_cr_on"))}</button>${on && !quiet ? `<button class="secondary" data-act="knock:pause">${esc(t("mtp_cr_pause"))}</button>` : ""}</div></section>`;
+}
 const KW = wireKit(KIT, { t, icon: (id) => icon(id), online: () => S.online, redraw: () => draw() });
 /** A worker's phone has a touch screen or a keypad with no touch (catalog/devices.v1.json: the staff phone); the panel chooses. */
 const DM = new DeviceMode(DEVICES, "rider-phone");
@@ -192,12 +228,16 @@ function drawScreen(): void {
   applyLayout(el, layoutFor(DEVICES, turnedShape(turned, { interface: DM.touch() ? "phone.touch" : "phone.keypad", width: 390, height: 844 })));
   el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); applyRoot(el, W);
   const top = (bar: string): string => `<header class="rtop"><span class="rmark">${icon("product-motion")}</span><strong>${esc(t("title"))}</strong>${bar}</header>`;
-  if (!GATE.open) el.innerHTML = `${top("")}<div class="rbody">${GATE.view()}</div>${DSH.overlay()}`;
+  if (!GATE.open) el.innerHTML = `${top("")}<div class="rbody">${knockPart()}${GATE.view()}</div>${DSH.overlay()}`;
   else { el.classList.toggle("lowlit", DSH.pictures);
-    el.innerHTML = `${top(DSH.bar())}<div class="rbody" data-wait-area data-shape="list">${GATE.whoRow()}${sosPart()}${outPart()}${safeAsk()}${home()}</div>${DSH.overlay()}`; }
+    el.innerHTML = `${top(DSH.bar())}<div class="rbody" data-wait-area data-shape="list">${GATE.whoRow()}${knockPart()}${sosPart()}${outPart()}${safeAsk()}${home()}</div>${DSH.overlay()}`; }
   const ad = document.getElementById("address"); if (ad) ad.textContent = DSH.address();
 }
 function act(a: string): void {
+  if (a === "knock:fine" || a === "knock:help") {                       // answered over the lock too: seconds count
+    if (!KNOCK.answer(Date.now(), a === "knock:fine") && a === "knock:fine") KNOCK.fineAfterAll(Date.now());
+    draw(); return;
+  }
   if (GATE.act(a)) { if (sayingSafe) { saidSafe(); draw(); } return; }
   const who = me();
   if (a === "agree" && who) { AGREED.add(who); ON_SHIFT.delete(who); }        // agreeing shares nothing by itself: the shift starts it
@@ -212,23 +252,26 @@ function act(a: string): void {
   else if (a === "out:agree") { OUT.agree(outId, who); OUT.leave(outId, "m1"); }
   else if (a === "out:fine" || a === "out:back") sayOut(a === "out:fine" ? "fine" : "back");
   else if (a === "out:longer" && !GATE.limited) { if (OUT.longer(outId, who, 3600, t("mtp_te_longer")).ok) outSaid = now(); }
+  else if (a === "knock:on" || a === "knock:off") { if (a === "knock:on") freshKnock(true); else KNOCK.turn(false); }
+  else if (a === "knock:pause") KNOCK.pause(Date.now(), 60);
   else if (a === "back") { back(); return; }
   draw();
 }
 function panel(): void {
   $("#panel").innerHTML = panelHtml(DM.touch() ? ["online", "country", "dark", "lang", "turn"] : ["online", "country", "dark", "lang"], S, W, C) + DEV.control();
   $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
-  stateButtons($("#stateButtons"), ["lock_screen", "duress", "ask", "off_shift", "sharing", "still", "low_battery", "last_message", "device_off", "only_open", "phone_refused", "safe_ask", "safe_said", "safe_help", "safe_waiting", "team_asked", "team_out", "team_due", "team_late", "team_waiting", "sos_count", "sos_sent", "sos_has_it", "sos_waiting"], (k) => {
+  stateButtons($("#stateButtons"), ["lock_screen", "duress", "ask", "off_shift", "sharing", "still", "low_battery", "last_message", "device_off", "only_open", "phone_refused", "safe_ask", "safe_said", "safe_help", "safe_waiting", "team_asked", "team_out", "team_due", "team_late", "team_waiting", "sos_count", "sos_sent", "sos_has_it", "sos_waiting", "crash_asked", "crash_locked", "crash_called", "crash_waiting"], (k) => {
     if (k === "lock_screen" || k === "duress") { GATE.lockNow(); draw(); return; }   // for duress, type the sample duress PIN shown on the lock
     GATE.goAfterPin(() => { seed(); freshSos(); freshOut(k === "team_asked" ? 0 : k === "team_out" || k === "team_waiting" ? 900 : k === "team_due" ? 3700 : k === "team_late" ? 4400 : null); const who = me(); AGREED.delete(who); ON_SHIFT.delete(who); if (k !== "ask") AGREED.add(who); if (k !== "ask" && k !== "off_shift" && !k.startsWith("team_")) ON_SHIFT.add(who); S.moving = k !== "still"; KIT.access.location = k !== "device_off"; SCOPE = k === "only_open" ? "while_using" : k === "phone_refused" ? "none" : "always"; const was = S.battery = 80;
       S.battery = k === "low_battery" ? 15 : k === "last_message" ? 4 : 80; S.said = locBatterySays(was, S.battery) ?? "";
-      S.asked = k.startsWith("safe_"); S.safe = k === "safe_said" ? "safe" : k === "safe_help" || k === "safe_waiting" ? "need_help" : ""; S.went = k !== "safe_waiting"; const off = k === "safe_waiting" || k === "team_waiting" || k === "sos_waiting"; if (off || !S.online) { S.online = !off; panel(); }
+      S.asked = k.startsWith("safe_"); S.safe = k === "safe_said" ? "safe" : k === "safe_help" || k === "safe_waiting" ? "need_help" : ""; S.went = k !== "safe_waiting"; const off = k === "safe_waiting" || k === "team_waiting" || k === "sos_waiting" || k === "crash_waiting"; if (off || !S.online) { S.online = !off; panel(); }
+      freshKnock(k.startsWith("crash_")); if (k.startsWith("crash_")) { sampleKnock(k === "crash_called" || k === "crash_waiting" ? 61 : 0); if (k === "crash_locked") GATE.lockNow(); }
       if (k === "team_waiting") sayOut("fine");
       if (k.startsWith("sos_")) { S.sos = "count"; S.sosAt = now(); if (k !== "sos_count") sendSos(false); if (k === "sos_has_it") DESK.hasIt(DESK.incidents[0]!.id, "m1"); }
       draw(); }); draw(); });   // never skips the PIN (owner, 2026-11-26)
 }
 function main(): void {
-  S.country = DATA.packOrder[0] ?? ""; seed(); freshSos(); panel(); draw();
+  S.country = DATA.packOrder[0] ?? ""; seed(); freshSos(); freshKnock(false); panel(); draw();
   document.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("[data-act]"); if (!b || b.hasAttribute("disabled")) return; if (DEV.act(b.dataset["act"] ?? "")) return; if (b.classList.contains("dsh-scrim") && (e.target as HTMLElement).closest("[data-stop]")) return; if (!DSH.act(b.dataset["act"] ?? "")) act(b.dataset["act"] ?? ""); });
   document.addEventListener("keydown", (e) => { if (GATE.key(e)) { if (sayingSafe) { saidSafe(); draw(); } return; } if (DSH.key(e)) return; DEV.key(e); });
   (window as unknown as { __settle: () => void }).__settle = () => { DSH.settle(); draw(); };
@@ -237,6 +280,7 @@ function main(): void {
     if (panelChange(e.target as HTMLSelectElement, S, DATA)) panel(); draw(); if (c.dataset["ctl"] === "turn") (window as unknown as { __refit: () => void }).__refit(); });
   window.setInterval(() => { S.ticks += 1; LOG.tick(S.online, false, S.ticks, () => undefined); if (S.safe && !S.went && S.online && S.ticks % 5 === 0) { S.went = true; draw(); }
     if (S.sos === "count" && GATE.open) { if (now() - S.sosAt >= GUARDING.sos.countdown_s) sendSos(false); draw(); } else if ((S.sos === "waiting" || quietWaits) && S.online) { goSos(); draw(); } if (outWaits && S.online) { OUT.say(outId, "d1", outWaits.what, "app", outWaits.t); outWaits = null; draw(); }
+    if (knockShown && S.ticks % 2 === 0) { const a = KNOCK.asks.at(-1), was = `${a?.what}${a?.gone}`; KNOCK.tick(Date.now()); if (a && (a.what === "asking" || was !== `${a.what}${a.gone}`)) draw(); }
     if (S.ticks % 5 === 0 && outId && OUT.tick() > 0) draw(); if (GATE.tick()) draw(); }, 400);
   const base = Number($("#rig").dataset["width"]) || 400;
   (window as unknown as { __refit: () => void }).__refit = () => { const r = $("#rig"); document.documentElement.style.setProperty("--fit", String(Math.min(1, (r.clientWidth - 8) / (S.turn === "sideways" ? 800 : base)))); };

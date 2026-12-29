@@ -4131,9 +4131,9 @@
     {
      "id": "crash",
      "leader": "A personal safety device",
-     "lynkomni": "Are you OK? after a crash, then an SOS when nobody answers",
-     "built": false,
-     "build_in": "14"
+     "lynkomni": "Are you OK? after a hard knock while driving, over the lock and with no internet; I am fine tells nobody, silence for a minute becomes an urgent incident. The lines are assumptions until section 14 tries them on real phones",
+     "built": true,
+     "where": "ts/src/crashsense.ts, web/emulators/motion-tracker-phone (ts/test/crashsense.test.ts; SEN-21 and SEN-22)"
     },
     {
      "id": "mass_messages",
@@ -4192,7 +4192,9 @@
     "SEN-17",
     "SEN-18",
     "SEN-19",
-    "SEN-20"
+    "SEN-20",
+    "SEN-21",
+    "SEN-22"
    ],
    "status": "building",
    "compared": "2026-12-22"

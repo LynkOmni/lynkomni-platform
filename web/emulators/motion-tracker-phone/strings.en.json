@@ -56,5 +56,15 @@
  "mtp_te_said": "You said you are fine at {time}.",
  "mtp_te_wait": "No internet: your answer goes as soon as there is a link, with the time you pressed.",
  "mtp_te_done": "You are back. Everyone in charge can see it.",
- "mtp_te_eg": "Polling place 12"
+ "mtp_te_eg": "Polling place 12",
+ "mtp_cr_title": "Are you OK?",
+ "mtp_cr_text": "Your phone felt a hard knock. If you do not answer in {n} s, it calls for help.",
+ "mtp_cr_none": "You did not answer, so the people in charge were told. People told: {n}.",
+ "mtp_cr_said": "You said you are fine. The people in charge can see it.",
+ "mtp_cr_set": "Ask me after a crash",
+ "mtp_cr_rule": "Your phone asks if you are OK when it feels a hard knock while you drive. It may miss a crash.",
+ "mtp_cr_on": "Switch it on",
+ "mtp_cr_off": "Switch it off",
+ "mtp_cr_pause": "Pause it for one hour",
+ "mtp_cr_paused": "Paused until {time}"
 }

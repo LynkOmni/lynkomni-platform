@@ -6531,6 +6531,32 @@
    "report": "ts/test/johnny_sen_more.test.ts; project doc claude/lynkomni-location-tasks.md"
   },
   {
+   "id": "SEN-21",
+   "title": "Sixty drivers, a day of bumps, falls and hard brakes, and three crashes: only the crashes ask, and nobody is told about a person who is fine",
+   "does": "Sixty drivers, a day of bumps, falls and hard brakes, and three crashes: only the crashes ask, and nobody is told about a person who is fine",
+   "products": [
+    "lynksentry"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkSentry alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_knock.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "SEN-22",
+   "title": "A crash at night with no internet: the call waits on the phone, goes first when a link is back, and a person closes it",
+   "does": "A crash at night with no internet: the call waits on the phone, goes first when a link is back, and a person closes it",
+   "products": [
+    "lynksentry"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkSentry alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_knock.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
    "id": "MAP-01",
    "title": "Across a city with no internet, a wrong turn, and the map says how old it is",
    "does": "Across a city with no internet, a wrong turn, and the map says how old it is",
