@@ -11,7 +11,7 @@ import type { FuCylKind } from "./stationstock.js";
 import { sha256, shaHex, shaUtf8 } from "./sha256.js";
 
 export interface FuOffer { fuel: Partial<Record<FuGrade, { least: number; most: number }>>; gas: readonly FuCylKind[]; fee: number; /** No fee from this amount on; null: always. */ free_from: number | null }
-export interface FuOrder { id: string; who: string; place: string; kind: "fuel" | "gas"; grade: FuGrade | null; qty: number; price: number; gas: string | null; count: number; empties: number; deposit: number; fee: number; day: number; mark: string; tries: number; state: (typeof STATION_RULES.orders.states)[number]; van: string | null; ticket: [number, number] | null; given: number; amount: number; way: "cash" | "provider" | null; why: string }
+export interface FuOrder { id: string; who: string; place: string; kind: "fuel" | "gas"; grade: FuGrade | null; qty: number; price: number; gas: string | null; count: number; empties: number; deposit: number; /** The deposit of one cylinder on the day it was ordered. */ each: number; fee: number; day: number; mark: string; tries: number; state: (typeof STATION_RULES.orders.states)[number]; van: string | null; ticket: [number, number] | null; given: number; amount: number; way: "cash" | "provider" | null; why: string }
 export interface FuWant { kind: "fuel" | "gas"; grade?: FuGrade; qty?: number; gas?: string; count?: number; empties?: number; day: number }
 /** Made slowly on purpose (many rounds), because a code of six digits could otherwise be tried out from the record. */
 const FU_ROUNDS = 2_000;
@@ -31,7 +31,7 @@ export class FuOrders {
   /** `who` and `place` are references only. The code is made on the customer's own phone and never leaves it. */
   place(id: string, who: string, place: string, w: FuWant, code: string): FuRes {
     if (this.get(id)) return fuNo("fu_why_twice"); const q = this.quote(w), today = Math.floor(this.s.clock() / 86_400); if (!q) return fuNo("fu_why_amount"); if (!fuWhole(w.day) || w.day < today || w.day > today + STATION_RULES.orders.days_ahead_max) return fuNo("fu_why_day"); if (!new RegExp(`^[0-9]{${STATION_RULES.orders.code_digits}}$`).test(code)) return fuNo("fu_why_code");
-    this.s.write("order.placed", { id, who, place, ...w, price: q.price, fee: q.fee, deposit: q.deposit, mark: fuMark(id, code) }, "", `order:${id}`); return { ok: true, id };
+    this.s.write("order.placed", { id, who, place, ...w, price: q.price, fee: q.fee, deposit: q.deposit, ...(w.kind === "gas" ? { each: this.offer.gas.find((x) => x.id === w.gas)!.deposit } : {}), mark: fuMark(id, code) }, "", `order:${id}`); return { ok: true, id };
   }
   answer(id: string, yes: boolean, by: string, why = ""): FuRes { const o = this.get(id); if (o?.state !== "placed") return fuNo("fu_why_order"); if (!this.s.allowed(by, "sell")) return fuNo("fu_why_role"); if (!yes && !why.trim()) return fuNo("fu_why_reason"); this.s.write("order.answered", { id, yes, why }, by, `answer:${id}`); return { ok: true }; }
   /** The customer may stop an order until the van leaves. */
@@ -56,15 +56,15 @@ export class FuOrders {
   /** The customer asks to pay on their phone; only the provider's own answer pays. */
   answered(id: string, ok: boolean): void { const o = this.get(id); if (ok && o?.state === "delivered") this.s.write("order.paid", { id, way: "provider" }, "provider", `paid:${id}`); }
   private take(e: FuEntry): void {
-    const d = e.d as { id: string; who: string; place: string; kind: "fuel" | "gas"; grade?: FuGrade; qty?: number; gas?: string; count?: number; empties?: number; day: number; price: number; fee: number; deposit: number; mark: string; yes: boolean; why: string; van: string; nozzle: string; given: number; back: number; ticket: [number, number] | null; way: "cash" | "provider" };
-    if (e.kind === "order.placed") { this.list.push({ id: d.id, who: d.who, place: d.place, kind: d.kind, grade: d.grade ?? null, qty: d.qty ?? 0, price: d.price, gas: d.gas ?? null, count: d.count ?? 0, empties: d.empties ?? 0, deposit: d.deposit, fee: d.fee, day: d.day, mark: d.mark, tries: 0, state: "placed", van: null, ticket: null, given: 0, amount: 0, way: null, why: "" }); return; }
+    const d = e.d as { id: string; who: string; place: string; kind: "fuel" | "gas"; grade?: FuGrade; qty?: number; gas?: string; count?: number; empties?: number; day: number; price: number; fee: number; deposit: number; each?: number; mark: string; yes: boolean; why: string; van: string; nozzle: string; given: number; back: number; ticket: [number, number] | null; way: "cash" | "provider" };
+    if (e.kind === "order.placed") { this.list.push({ id: d.id, who: d.who, place: d.place, kind: d.kind, grade: d.grade ?? null, qty: d.qty ?? 0, price: d.price, gas: d.gas ?? null, count: d.count ?? 0, empties: d.empties ?? 0, deposit: d.deposit, each: d.each ?? 0, fee: d.fee, day: d.day, mark: d.mark, tries: 0, state: "placed", van: null, ticket: null, given: 0, amount: 0, way: null, why: "" }); return; }
     if (e.kind === "order.loaded") { const v = (this.vans[d.van] ??= {}); v[d.grade!] = (v[d.grade!] ?? 0) + d.qty!; this.s.manual.push({ t: e.t, nozzle: d.nozzle, qty: d.qty! }); this.s.meters[d.nozzle] = (this.s.meters[d.nozzle]! + d.qty!) % 10 ** this.s.s.digits; return; }
     const o = this.get(d.id); if (!o) return;
     if (e.kind === "order.answered") { o.state = d.yes ? "accepted" : "refused"; o.why = d.why; } else if (e.kind === "order.cancelled") o.state = "cancelled"; else if (e.kind === "order.left") { o.state = "on_the_way"; o.van = d.van; } else if (e.kind === "order.wrong_code") o.tries += 1; else if (e.kind === "order.again") o.tries = 0;
     else if (e.kind === "order.paid") { o.state = "paid"; o.way = d.way; }
     else if (e.kind === "order.delivered") {
       o.state = "delivered"; o.given = d.given; o.ticket = d.ticket; if (o.kind === "fuel") { o.amount = fuAmount(d.given, o.price) + o.fee; this.vans[o.van!]![o.grade!]! -= d.given; }
-      else { const each = this.offer.gas.find((k) => k.id === o.gas)?.deposit ?? 0; o.empties = d.back; o.deposit = each * (d.given - d.back); o.amount = o.price * d.given + o.deposit + o.fee; }
+      else { const each = o.each; o.empties = d.back; o.deposit = each * (d.given - d.back); o.amount = o.price * d.given + o.deposit + o.fee; }
     }
   }
 }

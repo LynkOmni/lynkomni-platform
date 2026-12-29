@@ -10,7 +10,7 @@ export interface FuProgramme { id: string; name: string; price: number; minutes:
 interface FwCode { mark: string; prog: string; until: number; used: string | null }
 interface FwMember { mark: string; prog: string; until: number; days: number[] }
 export interface FwBay { id: string; state: "free" | "drive_in" | "washing" | "broken"; prog: string; mark: string; since: number }
-export interface FwBuy { id: string; prog: string; price: number; bay: string; state: "waiting" | "paid" | "failed" | "refund_due" | "refunded" }
+export interface FwBuy { id: string; prog: string; price: number; bay: string; state: "waiting" | "paid" | "failed" | "refund_due" | "refunded"; begun: boolean }
 const FW_ROUNDS = 2_000;
 
 export class FuWash {
@@ -39,7 +39,10 @@ export class FuWash {
   }
   buy(id: string, bay: string, prog: string): FuRes { const f = this.free(bay), p = this.programme(prog); if (!f.ok) return f; if (!p) return fuNo("fu_why_amount"); if (this.buys.some((x) => x.id === id)) return fuNo("fu_why_twice"); if (this.buys.some((x) => x.bay === bay && x.state === "waiting")) return fuNo("fu_why_busy"); this.s.write("wash.buy", { id, bay, prog, price: p.price }, "", `washbuy:${id}`); return { ok: true, id }; }
   /** The provider's answer: to the payment, or to the money going back. */
-  answered(id: string, ok: boolean): void { const x = this.buys.find((y) => y.id === id); if (x?.state === "waiting") { this.s.write("wash.paid", { id, ok }, "provider", `washbuy:${id}/paid`); if (ok) { if (this.free(x.bay).ok) this.s.write("wash.begin", { bay: x.bay, mark: `buy:${id}`, prog: x.prog }, ""); else this.s.write("wash.owed", { id }, "", `washbuy:${id}/owed`); } } else if (x?.state === "refund_due" && ok) this.s.write("wash.back", { id }, "provider", `washbuy:${id}/back`); }
+  answered(id: string, ok: boolean): void { const x = this.buys.find((y) => y.id === id); if (x?.state === "waiting") { this.s.write("wash.paid", { id, ok }, "provider", `washbuy:${id}/paid`); this.follow(); } else if (x?.state === "refund_due" && ok) this.s.write("wash.back", { id }, "provider", `washbuy:${id}/back`); }
+  /** Paid at the wash: it opens now, or the money goes back when the bay was taken meanwhile. The device that keeps the bay asks this
+   *  after every answer that arrives; two devices never open it twice. */
+  follow(): void { for (const x of this.buys) if (x.state === "paid" && !x.begun) { if (this.free(x.bay).ok) this.s.write("wash.begin", { bay: x.bay, mark: `buy:${x.id}`, prog: x.prog }, "", `washbuy:${x.id}/begin`); else this.s.write("wash.owed", { id: x.id }, "", `washbuy:${x.id}/owed`); } }
   /** What the wash machine says: the car is in, the wash has ended, it broke down, it works again. */
   said(bay: string, what: "in" | "done" | "broke" | "works"): void { const b = this.bay(bay); if (!b) return; const from = { in: ["drive_in"], done: ["washing"], broke: ["free", "drive_in", "washing"], works: ["broken"] }[what]; if (from.includes(b.state)) this.s.write(`wash.${what}`, { bay }, ""); }
   left(bay: string): number { const b = this.bay(bay), p = b && this.programme(b.prog); return b?.state === "washing" && p ? Math.max(1, Math.ceil((b.since + p.minutes * 60 - this.s.clock()) / 60)) : 0; }
@@ -49,12 +52,12 @@ export class FuWash {
       case "wash.sold": this.codes.push({ mark: d.mark, prog: d.prog, until: d.until, used: null }); break;
       case "wash.member": this.members = [...this.members.filter((m) => m.mark !== d.mark), { mark: d.mark, prog: d.prog, until: d.until, days: this.members.find((m) => m.mark === d.mark)?.days ?? [] }]; break;
       case "wash.wrong": this.wrong[d.bay] = [...(this.wrong[d.bay] ?? []), e.t]; break;
-      case "wash.begin": { if (!b) break; Object.assign(b, { state: "drive_in", prog: d.prog, mark: d.mark, since: e.t }); this.wrong[d.bay] = []; const c = this.codes.find((y) => y.mark === d.mark); if (c) c.used = d.bay; if (d.day !== undefined) this.members.find((m) => m.mark === d.mark)?.days.push(d.day); break; }
+      case "wash.begin": { if (!b) break; Object.assign(b, { state: "drive_in", prog: d.prog, mark: d.mark, since: e.t }); this.wrong[d.bay] = []; const c = this.codes.find((y) => y.mark === d.mark); const own = this.buys.find((y) => `buy:${y.id}` === d.mark); if (own) own.begun = true; if (c) c.used = d.bay; if (d.day !== undefined) this.members.find((m) => m.mark === d.mark)?.days.push(d.day); break; }
       case "wash.in": if (b) { b.state = "washing"; b.since = e.t; } break;
       case "wash.done": if (b) Object.assign(b, { state: "free", prog: "", mark: "" }); break;
       case "wash.broke": if (b) { const c = this.codes.find((y) => y.mark === b.mark), m = this.members.find((y) => y.mark === b.mark), y = this.buys.find((z) => `buy:${z.id}` === b.mark); if (c && b.mark) c.used = null; if (m && b.mark) m.days.pop(); if (y?.state === "paid") y.state = "refund_due"; Object.assign(b, { state: "broken", prog: "", mark: "" }); } break;
       case "wash.works": if (b) b.state = "free"; break;
-      case "wash.buy": this.buys.push({ id: d.id, prog: d.prog, price: d.price, bay: d.bay, state: "waiting" }); break;
+      case "wash.buy": this.buys.push({ id: d.id, prog: d.prog, price: d.price, bay: d.bay, state: "waiting", begun: false }); break;
       case "wash.paid": if (x) x.state = d.ok ? "paid" : "failed"; break; case "wash.owed": if (x) x.state = "refund_due"; break; case "wash.back": if (x) x.state = "refunded"; break;
     }
   }

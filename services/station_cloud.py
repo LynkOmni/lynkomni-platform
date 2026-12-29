@@ -111,22 +111,28 @@ class StationCloud:
 
     # ---- the payment provider ----------------------------------------------------------------------------------------------------
     def provider_answer(s, station, pay, ok, now=None):
-        """The licensed provider's own answer for one payment, through its connector: the only way an electronic payment counts. The first
-        answer stands; the same one again changes nothing, and a different one is kept to be looked at by a person."""
+        """The licensed provider's own answer for one payment, through its connector: the only way an electronic payment counts, for a fill,
+        a charge, food, a wash or an order. The first answer stands; the same one again changes nothing, and a different one is kept to be
+        looked at by a person. An order brought to a customer may be tried again after a no, so only its yes is kept."""
         t = int(s.now() if now is None else now); k = f"{station}|{pay}"; had = s.pays.get(k)
         if had is not None:
             if had["ok"] != ok: had["other"] = True
             return had["ok"] == ok
-        r = s.record(station); known = any(p["need"] and p["need"]["pay"] == pay and p["need"]["way"] not in OFFLINE for p in r.now.values()) or (r.pay(pay)[1] or {"way": "cash"})["way"] not in OFFLINE
-        if not known: raise StationRefused("fu_why_fill")                            # not here yet: the connector asks again
-        s.pays.put(k, {"ok": ok, "t": t, "other": False}); return s._write(station, "confirmed", {"pay": pay, "ok": ok}, PROVIDER, f"provider:{pay}", t)
+        what = s.record(station).asked().get(pay)
+        if what is None: raise StationRefused("fu_why_fill")                         # not here yet: the connector asks again
+        if what == "order" and not ok: return False
+        kind, d, key = {"pay": ("confirmed", {"pay": pay, "ok": ok}, f"provider:{pay}"), "food": ("food.paid", {"id": pay, "ok": ok}, f"food:{pay}/paid"),
+                        "wash": ("wash.paid", {"id": pay, "ok": ok}, f"washbuy:{pay}/paid"), "order": ("order.paid", {"id": pay, "way": PROVIDER}, f"paid:{pay}")}[what]
+        s.pays.put(k, {"ok": ok, "t": t, "other": False}); return s._write(station, kind, d, PROVIDER, key, t)
 
     def refunds(s, station):
-        """What the provider must send back: only what was paid through it, and more than was filled for."""
-        return [{"fill": f["id"], "pay": f["back"]["pay"], "amount": f["back"]["amount"], "way": f["back"]["way"]} for f in s.record(station).fills if f["back"] and f["back"]["state"] == "due" and f["back"]["way"] not in OFFLINE]
-    def provider_returned(s, station, fill, now=None):
-        if not any(x["fill"] == fill for x in s.refunds(station)): raise StationRefused("fu_why_fill")
-        return s._write(station, "given_back", {"fill": fill}, PROVIDER, f"back:{fill}", int(s.now() if now is None else now))
+        """What the provider must send back: only what was paid through it."""
+        return [{"id": i, **x} for i, x in s.record(station).owed_back().items()]
+    def provider_returned(s, station, i, now=None):
+        x = s.record(station).owed_back().get(i)
+        if x is None: raise StationRefused("fu_why_fill")
+        kind, d, key = {"fill": ("given_back", {"fill": i}, f"back:{i}"), "food": ("food.refunded", {"id": i}, f"food:{i}/back"), "wash": ("wash.back", {"id": i}, f"washbuy:{i}/back")}[x["what"]]
+        return s._write(station, kind, d, PROVIDER, key, int(s.now() if now is None else now))
 
     # ---- one price for many stations ---------------------------------------------------------------------------------------------
     def price(s, m, pid, grade, price, at, by, stations=None, ref="", now=None):
@@ -157,7 +163,7 @@ class StationCloud:
         t = int(s.now() if now is None else now); out = []
         for i in s._look(m, by, "overview", s.stations(m)):
             x, r = s.sites[i], s.record(i)
-            out.append({"station": i, "currency": x["setup"]["currency"], "heard": x["heard"], "takings": r.takings(), "tanks": [{"id": k, "level": r.book(k), "size": v["size"], "low": r.low(k)} for k, v in r.tanks.items()], "needs": s.needs(i, t)})
+            out.append({"station": i, "currency": x["setup"]["currency"], "heard": x["heard"], "taken": r.taken(), "ways": r.takings(), "tanks": [{"id": k, "level": r.book(k), "size": v["size"], "low": r.low(k)} for k, v in r.tanks.items()], "needs": s.needs(i, t)})
         return out
 
     def needs(s, station, now):
@@ -165,7 +171,7 @@ class StationCloud:
         x, r, out = s.sites[station], s.record(station), []
         if x["heard"] is not None and now - x["heard"] >= RULES["silent_minutes"] * 60: out.append({"what": "silent", "of": station})
         out += [{"what": "low_tank", "of": k} for k in r.tanks if r.low(k)]
-        out += [{"what": "refund_due", "of": q["fill"]} for q in s.refunds(station)]
+        out += [{"what": "refund_due", "of": q["id"]} for q in s.refunds(station)]
         out += [{"what": "price_waits", "of": k} for k, p in r.prices.items() if p["state"] == "waiting"]
         out += [{"what": "answers_differ", "of": k.split("|", 1)[1]} for k, p in s.pays.items() if p["other"] and k.split("|", 1)[0] == station]
         out += [{"what": "set_aside", "of": f"{o['dev']}:{o['kind']}"} for _, o in s.odd.items() if o["station"] == station and now - o["t"] < RULES["flag_days"] * DAY]

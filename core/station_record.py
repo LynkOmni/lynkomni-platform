@@ -15,7 +15,7 @@ class Record:
         s.set = setup; s.live = dict(setup["prices"]); s.fills, s.manual, s.flags, s.prices, s.days, s.trucks, s.shifts = [], [], [], {}, [], {}, {}
         s.nz = {n["id"]: {**n, "pump": p["id"]} for p in setup["pumps"] for n in p["nozzles"]}
         s.meters = {i: n["meter"] for i, n in s.nz.items()}; s.seen, s.no_floor = set(), not setup.get("no_discount")
-        s.uses, s.wait = [], {}
+        s.bays = {}; s.uses, s.wait, s.charges, s.food, s.washes, s.orders = [], {}, {}, {}, {}, {}
         s.now = {p["id"]: s._fresh() for p in setup["pumps"]}
         s.tanks = {t["id"]: t for t in setup.get("tanks", [])}; s.got = {i: 0 for i in s.tanks}
         s.start = {i: {"sold": 0, "back": 0, "got": 0, "level": t["level"]} for i, t in s.tanks.items()}
@@ -42,12 +42,30 @@ class Record:
         return a["level"] + s.got[tank] - a["got"] - (sold - a["sold"]) + (back - a["back"])
     def low(s, tank): return s.book(tank) * 10_000 < s.tanks[tank]["size"] * S.REG["tanks"]["low_bp"]
 
+    def asked(s):
+        """Everything that waits for the provider's answer: {id: what it is for}."""
+        out = {p["need"]["pay"]: "pay" for p in s.now.values() if p["need"] and not p["held"] and p["need"]["way"] not in OFFLINE}
+        out.update({p["id"]: "pay" for x in [*s.fills, *s.charges.values()] for p in x["pays"] if p["state"] == "waiting"})
+        out.update({i: "food" for i, x in s.food.items() if x["state"] == "waiting"}); out.update({i: "wash" for i, x in s.washes.items() if x["state"] == "waiting"})
+        out.update({i: "order" for i, x in s.orders.items() if x["state"] == "delivered"}); return out
+    def owed_back(s):
+        """What the provider must send back: {id: {"what", "pay", "amount"}}."""
+        out = {f["id"]: {"what": "fill", "pay": f["back"]["pay"], "amount": f["back"]["amount"]} for f in s.fills if f["back"] and f["back"]["state"] == "due" and f["back"]["way"] not in OFFLINE}
+        out.update({i: {"what": "food", "pay": i, "amount": x["total"]} for i, x in s.food.items() if x["state"] == "refund_due"})
+        out.update({i: {"what": "wash", "pay": i, "amount": x["price"]} for i, x in s.washes.items() if x["state"] == "refund_due"}); return out
+    def taken(s):
+        """Money that is there, by what it was for."""
+        paid = lambda xs: sum(p["amount"] for x in xs for p in x["pays"] if p["state"] == "paid")
+        return {"fuel": paid(s.fills), "charging": paid(s.charges.values()), "food": sum(x["total"] for x in s.food.values() if x["state"] in ("paid", "ready", "handed")), "wash": sum(x["price"] for x in s.washes.values() if x["state"] == "paid"), "orders": sum(x["amount"] for x in s.orders.values() if x["state"] == "paid")}
+
     def truth(s):
         """What the record comes to, in the plain form both engines are compared in (ts/src/stationtruth.ts)."""
         b = lambda x: [x["back"]["amount"], x["back"]["way"], x["back"]["state"]] if x["back"] else None
         return {"fills": [{**{k: x[k] for k in ("id", "kind", "grade", "qty", "price", "amount")}, "due": s.due(x), "back": b(x), "pays": [[p["id"], p["way"], p["amount"], p["state"]] for p in x["pays"]]} for x in s.fills],
                 "meters": dict(s.meters), "takings": s.takings(), "live": dict(s.live), "prices": {i: x["state"] for i, x in s.prices.items()}, "pumps": {i: x["state"] for i, x in s.now.items()},
                 "flags": [[x["flag"], x["of"]] for x in s.flags], "book": {i: s.book(i) for i in s.tanks}, "low": [i for i in s.tanks if s.low(i)], "days": [[d["tank"], d["expected"], d["diff"], d["check"], d["leak"]] for d in s.days],
+                "charges": [[i, c["bill"]["total"] if c["bill"] else None, c["left"] is not None, [[p["id"], p["way"], p["amount"], p["state"]] for p in c["pays"]]] for i, c in s.charges.items()], "food": [[i, x["state"], x["total"]] for i, x in s.food.items()],
+                "washes": [[i, x["state"], x["price"]] for i, x in s.washes.items()], "orders": [[i, x["state"], x["amount"], x["way"]] for i, x in s.orders.items()],
                 "trucks": {i: [x["state"], x["short"], x["pay"]] for i, x in s.trucks.items()}, "uses": [[u["id"], u["card"], u["qty"], u["amount"]] for u in s.uses]}
 
     # ---- writing -----------------------------------------------------------------------------------------------------------------
@@ -89,7 +107,7 @@ class Record:
             if d["ok"]: q.update(held=True, stop=S.stop_at(q["need"]["money"], q["price"][q["need"]["grade"]])); s._begin(q)
             else: q["need"] = None
             return
-        _, pay = s.pay(d["pay"])
+        pay = s.pay(d["pay"])[1] or next((x for c in s.charges.values() for x in c["pays"] if x["id"] == d["pay"]), None)
         if pay and pay["state"] == "waiting": pay["state"] = "paid" if d["ok"] else "failed"
     def _nozzle_up(s, e, d, p):
         if not p: return
@@ -193,3 +211,48 @@ class Record:
             if c["after"] is None: continue
             t = s.tanks[c["tank"]]; r = S.delivery([c], t.get("factor"), t.get("base", False)); x["short"] += r["short"]; x["pay"] += r["pay"]
             if r["parts"][0]["check"]: s._mark(e["t"], "delivery_short", f"{d['truck']}:{i}")
+
+    # ---- charging ------------------------------------------------------------------------------------------------------------------
+    def _charge_start(s, e, d, p): s.charges[d["id"]] = {"readings": [[d.get("t", e["t"]), d["meter"]]], "plan": d["plan"], "bill": None, "left": None, "pays": []}
+    def _charge_meter(s, e, d, p):
+        if d["id"] in s.charges: s.charges[d["id"]]["readings"].append([d.get("t", e["t"]), d["wh"]])
+    def _charge_end(s, e, d, p):
+        s._charge_meter(e, d, p); c = s.charges.get(d["id"])
+        if c: c["bill"] = S.charge_bill(c["readings"], c["plan"], s.set["offset"])
+    def _charge_left(s, e, d, p):
+        c = s.charges.get(d["id"])
+        if c: c["left"] = d.get("t", e["t"]); c["bill"] = S.charge_bill(c["readings"], c["plan"], s.set["offset"], c["left"])
+    def _charge_paid(s, e, d, p):
+        if d["id"] in s.charges: s.charges[d["id"]]["pays"].append({"id": d["pay"], "way": d["way"], "amount": d["amount"], "state": "paid" if d["way"] in OFFLINE else "waiting"})
+
+    # ---- food, the wash and what is brought to a customer --------------------------------------------------------------------------
+    def _go(s, box, i, a, b):
+        if i in box and box[i]["state"] == a: box[i]["state"] = b
+    def _food_ordered(s, e, d, p): s.food.setdefault(d["id"], {"state": "waiting", "total": sum(x["qty"] * x["price"] for x in d["lines"])})
+    def _food_paid(s, e, d, p): s._go(s.food, d["id"], "waiting", "paid" if d["ok"] else "failed")
+    def _food_ready(s, e, d, p): s._go(s.food, d["id"], "paid", "ready")
+    def _food_cannot(s, e, d, p): s._go(s.food, d["id"], "paid", "refund_due")
+    def _food_handed(s, e, d, p): s._go(s.food, d["id"], "ready", "handed")
+    def _food_refunded(s, e, d, p): s._go(s.food, d["id"], "refund_due", "refunded")
+    def _wash_buy(s, e, d, p): s.washes[d["id"]] = {"state": "waiting", "price": d["price"]}
+    def _wash_set(s, i, to):
+        if i in s.washes: s.washes[i]["state"] = to
+    def _wash_paid(s, e, d, p): s._wash_set(d["id"], "paid" if d["ok"] else "failed")
+    def _wash_owed(s, e, d, p): s._wash_set(d["id"], "refund_due")
+    def _wash_back(s, e, d, p): s._wash_set(d["id"], "refunded")
+    def _wash_begin(s, e, d, p): s.bays[d["bay"]] = d["mark"]
+    def _wash_done(s, e, d, p): s.bays.pop(d["bay"], None)
+    def _wash_broke(s, e, d, p):
+        mark = s.bays.pop(d["bay"], None) or ""
+        if mark.startswith("buy:"): s._go(s.washes, mark[4:], "paid", "refund_due")
+    def _order_placed(s, e, d, p): s.orders[d["id"]] = {"state": "placed", "kind": d["kind"], "price": d["price"], "fee": d["fee"], "deposit": d["deposit"], "each": d.get("each"), "count": d.get("count") or 0, "empties": d.get("empties") or 0, "amount": 0, "way": None}
+    def _order_set(s, i, **o):
+        if i in s.orders: s.orders[i].update(o)
+    def _order_answered(s, e, d, p): s._order_set(d["id"], state="accepted" if d["yes"] else "refused")
+    def _order_cancelled(s, e, d, p): s._order_set(d["id"], state="cancelled")
+    def _order_left(s, e, d, p): s._order_set(d["id"], state="on_the_way")
+    def _order_paid(s, e, d, p): s._order_set(d["id"], state="paid", way=d["way"])
+    def _order_delivered(s, e, d, p):
+        o = s.orders.get(d["id"])
+        if not o: return
+        o["state"] = "delivered"; o["amount"] = o["fee"] + (S.amount(d["given"], o["price"]) if o["kind"] == "fuel" else o["price"] * d["given"] + o["each"] * (d["given"] - d["back"]))

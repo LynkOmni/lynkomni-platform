@@ -31,7 +31,7 @@ def setup(i="A", **o):
 class Dev:
     """A device writing its own numbered entries."""
     def __init__(s, name): s.name, s.n, s.out = name, 0, []
-    def w(s, kind, by="", key=None, t=T0, **d): s.n += 1; s.out.append({"key": key or f"{s.name}#{s.n}", "dev": s.name, "n": s.n, "t": t, "by": by, "kind": kind, "d": d}); return s
+    def w(s, what_, by="", key=None, t=T0, **d): s.n += 1; s.out.append({"key": key or f"{s.name}#{s.n}", "dev": s.name, "n": s.n, "t": t, "by": by, "kind": what_, "d": d}); return s
     def fill(s, pump, no, a, b, t=T0):
         s.w("authorised", pump=pump, stop=None, off=0, t=t); s.w("nozzle_up", key=f"{pump}/{no}/up", pump=pump, nozzle=f"{pump}-1", meter=a, t=t); s.w("nozzle_down", key=f"{pump}/{no}/down", pump=pump, meter=b, t=t); return f"{pump}:{pump}/{no}/down"
 
@@ -72,8 +72,23 @@ class Cloud(unittest.TestCase):
         d = Dev("till").w("prepaid", pump="P1", grade="petrol", money=3_000, way="wallet", pay="w1"); self.c.take("m", "A", "till", d.out); r = self.c.record("A")
         self.assertFalse(r.now["P1"]["held"]); self.c.provider_answer("A", "w1", True); self.assertTrue(r.now["P1"]["held"]); self.assertEqual(r.now["P1"]["stop"], 15_002)      # 30.00 at 2.00, and up to 2 ml more still rounds to 30.00
         d.w("nozzle_up", key="u", pump="P1", nozzle="P1-1", meter=0).w("nozzle_down", key="dn", pump="P1", meter=9_000); self.c.take("m", "A", "till", d.out)
-        self.assertEqual(self.c.refunds("A"), [{"fill": "P1:dn", "pay": "w1", "amount": 1_200, "way": "wallet"}])   # 9 litres are 18.00
+        self.assertEqual(self.c.refunds("A"), [{"id": "P1:dn", "what": "fill", "pay": "w1", "amount": 1_200}])   # 9 litres are 18.00
         self.assertTrue(self.c.provider_returned("A", "P1:dn")); self.assertEqual(self.c.refunds("A"), []); self.refused("fu_why_fill", self.c.provider_returned, "A", "P1:dn")
+
+    def test_food_a_wash_a_charge_and_an_order_are_paid_by_the_provider_alone(self):
+        plan = {"bands": [{"from_min": 0, "to_min": 1440, "kwh": 40_000}], "minute": 0, "start": 50, "idle_minute": 0, "idle_free_s": 0}
+        d = Dev("till").w("food.ordered", id="f1", who="c", to="", lines=[{"id": "tea", "name": "Tea", "qty": 2, "price": 150}]).w("wash.buy", id="w1", bay="B1", prog="p", price=800)
+        d.w("charge.start", id="c1", point="E1", meter=0, plan=plan).w("charge.end", id="c1", wh=10_000, t=T0 + 600).w("charge.paid", id="c1", way="card", amount=450, pay="c1-p1")        # 10 kWh at 0.40 and 0.50 to start
+        d.w("order.placed", id="o1", who="c", place="x", kind="gas", price=2_000, fee=300, deposit=1_000, each=1_000, count=2, empties=1).w("order.left", id="o1", van="v").w("order.delivered", id="o1", given=2, back=1)
+        d.w("food.paid", "provider", id="f1", ok=True).w("order.paid", "provider", id="o1", way="provider"); self.c.take("m", "A", "till", d.out); r = self.c.record("A")
+        self.assertEqual(r.asked(), {"c1-p1": "pay", "f1": "food", "w1": "wash", "o1": "order"}); self.assertEqual(sum(r.taken().values()), 0)
+        self.assertFalse(self.c.provider_answer("A", "o1", False))                                                # tried again
+        for i in ("o1", "f1", "w1", "c1-p1"): self.assertTrue(self.c.provider_answer("A", i, True))
+        self.assertEqual(r.taken(), {"fuel": 0, "charging": 450, "food": 300, "wash": 800, "orders": 5_300})       # two cylinders 40.00, one deposit 10.00, the trip 3.00
+        self.c.take("m", "A", "till", d.w("food.cannot", "cy", id="f1").w("wash.begin", bay="B1", mark="buy:w1", prog="p").w("wash.broke", bay="B1").out)
+        self.assertEqual([(x["id"], x["amount"]) for x in self.c.refunds("A")], [("f1", 300), ("w1", 800)])
+        for i in ("f1", "w1"): self.c.provider_returned("A", i)
+        self.assertEqual(self.c.refunds("A"), []); self.assertEqual(r.taken()["food"] + r.taken()["wash"], 0)
 
     def test_wrong_doors(self):
         d = Dev("till").w("stop"); far = Dev("other").w("stop")

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-VRo3PAs9GpmVwzkygYyIT2W+aF/qOXlo4DISDWXIkos='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-ck7TgdXcVpHjmC2d60Iob6y/V7foifqtI6eHeJWjZX8='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkStation on Your Phone</title>
 <meta name="description" content="Interactive emulator of LynkStation on a driver's own phone: see the prices and what is free, pay at the pump without leaving the car, start and stop a charge, order fuel or gas to your door, and give your hand-over code only when it is there. The buttons beside it play the station.">
@@ -9230,7 +9230,7 @@ class FuOrders {
             return fuNo("fu_why_day");
         if (!new RegExp(`^[0-9]{${STATION_RULES.orders.code_digits}}$`).test(code))
             return fuNo("fu_why_code");
-        this.s.write("order.placed", { id, who, place, ...w, price: q.price, fee: q.fee, deposit: q.deposit, mark: fuMark(id, code) }, "", `order:${id}`);
+        this.s.write("order.placed", { id, who, place, ...w, price: q.price, fee: q.fee, deposit: q.deposit, ...(w.kind === "gas" ? { each: this.offer.gas.find((x) => x.id === w.gas).deposit } : {}), mark: fuMark(id, code) }, "", `order:${id}`);
         return { ok: true, id };
     }
     answer(id, yes, by, why = "") { const o = this.get(id); if (o?.state !== "placed")
@@ -9280,7 +9280,7 @@ class FuOrders {
     take(e) {
         const d = e.d;
         if (e.kind === "order.placed") {
-            this.list.push({ id: d.id, who: d.who, place: d.place, kind: d.kind, grade: d.grade ?? null, qty: d.qty ?? 0, price: d.price, gas: d.gas ?? null, count: d.count ?? 0, empties: d.empties ?? 0, deposit: d.deposit, fee: d.fee, day: d.day, mark: d.mark, tries: 0, state: "placed", van: null, ticket: null, given: 0, amount: 0, way: null, why: "" });
+            this.list.push({ id: d.id, who: d.who, place: d.place, kind: d.kind, grade: d.grade ?? null, qty: d.qty ?? 0, price: d.price, gas: d.gas ?? null, count: d.count ?? 0, empties: d.empties ?? 0, deposit: d.deposit, each: d.each ?? 0, fee: d.fee, day: d.day, mark: d.mark, tries: 0, state: "placed", van: null, ticket: null, given: 0, amount: 0, way: null, why: "" });
             return;
         }
         if (e.kind === "order.loaded") {
@@ -9320,7 +9320,7 @@ class FuOrders {
                 this.vans[o.van][o.grade] -= d.given;
             }
             else {
-                const each = this.offer.gas.find((k) => k.id === o.gas)?.deposit ?? 0;
+                const each = o.each;
                 o.empties = d.back;
                 o.deposit = each * (d.given - d.back);
                 o.amount = o.price * d.given + o.deposit + o.fee;

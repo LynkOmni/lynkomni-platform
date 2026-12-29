@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-FBrqVYyoNlfQjXy4TlnmLWzmpp2QR2NhgxPCMpZuVsg='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-6qcBoAo2Pi7AdOooRZkDuWdkYPGLih0ArYdfwNR5Fjc='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkStation unit screens: pump, charger and wash</title>
 <meta name="description" content="Interactive emulator of a LynkStation screen on a unit that runs apps, at a fuel and charging station: pay at the pump by card, phone or fleet card, start and stop an electric charge, or start a car wash with a code. A pump or a charge starts only when the payment is confirmed, and only what is used is paid. The buttons under it play the car and the machine.">
@@ -12319,15 +12319,17 @@ class FuWash {
         return fuNo("fu_why_busy"); this.s.write("wash.buy", { id, bay, prog, price: p.price }, "", `washbuy:${id}`); return { ok: true, id }; }
     answered(id, ok) { const x = this.buys.find((y) => y.id === id); if (x?.state === "waiting") {
         this.s.write("wash.paid", { id, ok }, "provider", `washbuy:${id}/paid`);
-        if (ok) {
-            if (this.free(x.bay).ok)
-                this.s.write("wash.begin", { bay: x.bay, mark: `buy:${id}`, prog: x.prog }, "");
-            else
-                this.s.write("wash.owed", { id }, "", `washbuy:${id}/owed`);
-        }
+        this.follow();
     }
     else if (x?.state === "refund_due" && ok)
         this.s.write("wash.back", { id }, "provider", `washbuy:${id}/back`); }
+    follow() { for (const x of this.buys)
+        if (x.state === "paid" && !x.begun) {
+            if (this.free(x.bay).ok)
+                this.s.write("wash.begin", { bay: x.bay, mark: `buy:${x.id}`, prog: x.prog }, "", `washbuy:${x.id}/begin`);
+            else
+                this.s.write("wash.owed", { id: x.id }, "", `washbuy:${x.id}/owed`);
+        } }
     said(bay, what) { const b = this.bay(bay); if (!b)
         return; const from = { in: ["drive_in"], done: ["washing"], broke: ["free", "drive_in", "washing"], works: ["broken"] }[what]; if (from.includes(b.state))
         this.s.write(`wash.${what}`, { bay }, ""); }
@@ -12350,6 +12352,9 @@ class FuWash {
                 Object.assign(b, { state: "drive_in", prog: d.prog, mark: d.mark, since: e.t });
                 this.wrong[d.bay] = [];
                 const c = this.codes.find((y) => y.mark === d.mark);
+                const own = this.buys.find((y) => `buy:${y.id}` === d.mark);
+                if (own)
+                    own.begun = true;
                 if (c)
                     c.used = d.bay;
                 if (d.day !== undefined)
@@ -12383,7 +12388,7 @@ class FuWash {
                     b.state = "free";
                 break;
             case "wash.buy":
-                this.buys.push({ id: d.id, prog: d.prog, price: d.price, bay: d.bay, state: "waiting" });
+                this.buys.push({ id: d.id, prog: d.prog, price: d.price, bay: d.bay, state: "waiting", begun: false });
                 break;
             case "wash.paid":
                 if (x)
