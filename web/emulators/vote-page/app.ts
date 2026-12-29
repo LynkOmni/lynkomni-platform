@@ -37,7 +37,7 @@ const WAIT = new PageWait();
 const ORG = "Hillside Cooperative", HOUR = 3600_000, VOTE_ID = "sample-vote";
 const PEOPLE = ["Amina Keza", "Jean Habimana", "Rose Uwase"], STALLS = ["Mama's Kitchen", "Green Basket", "River Crafts"], CODES = ["7KQ2-M9XB", "D4RT-6WHP", "N8CY-3VJF"], NUMBERS = [4071, 2856, 9310], SHEET = "S-0412";
 /** What the voter has done on this page; it lives only while the page is open. */
-const V = { view: "door" as View, kind: "choose" as VvBallot, when: "open" as "soon" | "early" | "open" | "closed", voted: false, again: true, badCode: false, picked: [] as number[], given: {} as Record<number, number>, tried: false, large: false, seed: "", busy: false, receipt: "", queued: null as null | number[], copied: false, kept: false, number: "", second: "", pass: "" as "" | "asked",
+const V = { view: "door" as View, kind: "choose" as VvBallot, when: "open" as "soon" | "early" | "open" | "closed", voted: false, again: true, badCode: false, picked: [] as number[], given: {} as Record<number, number>, tried: false, large: false, seed: "", busy: false, receipt: "", queued: null as null | number[], kept: false, number: "", second: "", pass: "" as "" | "asked",
   test: null as null | { id: string; seed: string; ballot: LockedContest[] }, read: null as number[] | null, head: "start", list: [] as string[], used: [] as string[], checkTyped: "", found: null as null | boolean, checkTried: false, sheetTyped: "", sheetBad: false, ref: "", contact: "", lostSent: false, side: "for" as "for" | "against", reason: "", reasonBad: false, reasonSent: false, helped: [] as string[],
   prob: "long_wait", place: "", probSent: false, ready: true, signed: 1187, mine: false, name: false, stall: -1, free: true, pay: "" as "" | "sent" | "confirmed" | "failed", passTyped: "", notified: false };
 const FRESH = JSON.stringify(V);
@@ -77,7 +77,7 @@ function body(): string {
   if (v === "door") return vtDoorHtml({ title: voteTitle(), from: ORG, when: V.when, opens: V.when === "soon" ? now + 30 * HOUR : null, closes: now + 53 * HOUR, voted: V.voted, again: V.again, sheet: true, pressure: true, passing: true, pass: V.pass, badCode: V.badCode, second: V.second }, L);
   const back = `<button type="button" class="vt-link vt-back" data-act="vt:go:door">${esc(t("back"))}</button>`;
   const page = v === "ballot" ? vtBallotHtml(ballotView(), L) : v === "review" ? vtReviewHtml(ballotView(), L, V.busy) : v === "test" && V.test ? vtTestHtml(vtTestAddress(V.test.id, V.test.seed), L)
-    : v === "second" ? vtSecondHtml({ title: voteTitle(), ballot: V.kind, choices: choices(), read: V.read }, L) : v === "done" ? vtDoneHtml({ title: voteTitle(), receipt: V.receipt, queued: V.queued !== null, copied: V.copied, kept: V.kept, again: V.again, check: V.number, signedIn: true }, L)
+    : v === "second" ? vtSecondHtml({ title: voteTitle(), ballot: V.kind, choices: choices(), read: V.read }, L) : v === "done" ? vtDoneHtml({ title: voteTitle(), receipt: V.receipt, queued: V.queued !== null, kept: V.kept, again: V.again, check: V.number, signedIn: true }, L)
     : v === "sheet" ? vtSheetHtml({ title: voteTitle(), typed: V.sheetTyped, bad: V.sheetBad }, L) : v === "lost" ? vtLostHtml({ ref: V.ref, contact: V.contact, sent: V.lostSent }, L) : v === "check" ? vtCheckHtml({ typed: V.checkTyped, found: V.found, tried: V.checkTried }, L)
     : v === "talk" ? vtTalkHtml({ title: t("vp_motion"), sides: sides(), side: V.side, typed: V.reason, bad: V.reasonBad, sent: V.reasonSent, may: true }, L) : v === "problem" ? vtProblemHtml({ kind: V.prob, place: V.place, sent: V.probSent, hint: "Hall 2" }, L)
     : v === "results" ? vtResultsHtml({ title: t("vp_chair"), from: ORG, ready: V.ready, certified: true, rows: [{ name: PEOPLE[1]!, votes: 212, share_bp: 5096, won: true }, { name: PEOPLE[0]!, votes: 131, share_bp: 3149, won: false }, { name: PEOPLE[2]!, votes: 73, share_bp: 1755, won: false }], blank: 9, turnout_bp: 6296, not_counted: 4, groups: [{ name: "A", turnout_bp: 7100 }, { name: "B", turnout_bp: 5820 }], hidden: 2 }, L)
@@ -107,7 +107,7 @@ function draw(): void {
 /** The cloud's part, played here: the ballot joins the public list and its receipt comes back. */
 function arrive(ballot: LockedContest[], number = ""): void {
   if (V.used.includes(vvPrint(ballot))) return;
-  V.receipt = trackingCode(V.head, VOTE_ID, ballot); V.head = V.receipt; V.list.push(V.receipt); V.voted = true; V.number = number; V.queued = null; V.copied = V.kept = false; V.view = "done"; LOG.emit("BallotCast", { vote_id: VOTE_ID, way: "online_link" }, "server");
+  V.receipt = trackingCode(V.head, VOTE_ID, ballot); V.head = V.receipt; V.list.push(V.receipt); V.voted = true; V.number = number; V.queued = null; V.kept = false; V.view = "done"; LOG.emit("BallotCast", { vote_id: VOTE_ID, way: "online_link" }, "server");
 }
 function lock(then: (ballot: LockedContest[], seed: string) => void): void {
   const values = look().values; if (!values || V.busy) return; V.busy = true; draw();
@@ -131,7 +131,7 @@ function act(a: string): void {
   if (v === "cast") { if (S.online) { lock((b) => { arrive(b); }); return; } V.queued = [1]; lock((b) => { waiting = b; V.view = "done"; }); return; }
   if (v === "test") { lock((b, seed) => { V.used.push(vvPrint(b)); V.test = { id: newId().replace(/-/g, "").slice(0, 12), seed, ballot: b }; V.read = vvReadTest(seed, key(), [contest()], b)?.[0] ?? null; V.view = "test"; LOG.emit("BallotChallenged", { vote_id: VOTE_ID }, "server"); }); return; }
   if (v === "fresh") { V.test = null; V.read = null; V.view = "ballot"; }
-  if (v === "copy") { V.copied = true; void navigator.clipboard?.writeText(V.receipt).catch(() => undefined); } if (v === "keep") V.kept = true; if (v === "badge") { saveBadge(); return; }
+  if (v === "keep") V.kept = true; if (v === "badge") { saveBadge(); return; }
   if (v === "check") { V.checkTried = true; V.found = V.list.includes(V.checkTyped.replace(/\s/g, "").toLowerCase()); }
   if (v === "sheet") { const at = CODES.findIndex((c) => vvTidy(c) === vvTidy(V.sheetTyped)); V.sheetBad = at < 0; if (at >= 0) { V.kind = "choose"; V.picked = [at]; const n = vvOpenNumber(VOTE_ID, SHEET, CODES[at]!, vvSeal(VOTE_ID, SHEET, CODES[at]!, NUMBERS[at]!)); lock((b) => { arrive(b, n); }); return; } }
   if (v === "lost") { V.lostSent = true; V.ref = V.contact = ""; }

@@ -1,0 +1,4 @@
+/* READY TO SEND (owner 2026-12-29): what is required is said in words beside the label; the messages themselves are errorbox.ts. */
+.sf-req { display: inline-block; margin-inline-start: 4px; color: var(--text-secondary); font: 400 14px var(--font-body); }
+.sf-list, .sf-note { margin-block: 8px; }
+[data-sf-marked]:is(input, select, textarea) { border: 2px solid var(--status-danger-border); }

@@ -4,7 +4,11 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
+<<<<<<< HEAD
  "source_sha256": "33dd20c9263a7b8408f8a10cc2327f008ce14b0f588d07186ef914cbe419441b",
+=======
+ "source_sha256": "6811b4c4b990f333e5186816320a0870784f814ba0448c000ee8d1c034acd26d",
+>>>>>>> origin/t17b
  "texts": {
   "seo_desc_www-about": "LynkOmni 幫您用一個應用管理生意、資金和生活，無論線上還是離線。由 CruxOmni Group 打造。",
   "seo_desc_www-about-facts": "本頁的每個數字都來自我們自己的記錄。您可以引用本頁。",

@@ -4,7 +4,11 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
+<<<<<<< HEAD
  "source_sha256": "33dd20c9263a7b8408f8a10cc2327f008ce14b0f588d07186ef914cbe419441b",
+=======
+ "source_sha256": "6811b4c4b990f333e5186816320a0870784f814ba0448c000ee8d1c034acd26d",
+>>>>>>> origin/t17b
  "texts": {
   "seo_desc_www-about": "LynkOmni giúp bạn điều hành công việc kinh doanh, tiền bạc và cuộc sống, tất cả trong một ứng dụng, trực tuyến hay ngoại tuyến. Do CruxOmni Group phát triển.",
   "seo_desc_www-about-facts": "Mỗi con số trên trang này đều lấy từ hồ sơ của chính chúng tôi. Bạn có thể trích dẫn trang này.",

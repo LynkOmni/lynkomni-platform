@@ -11,6 +11,7 @@
  *  is offered, never required); sign-in offers the password among the person's ways and then 2FA when it is on; the password box
  *  has Show, the strength meter and every problem with its fix while typing, never an example value; crucial actions ask again
  *  with the step-up card (stepUpHtml): password, passkey and 2FA always shown, any one is enough. */
+import { copyFieldHtml, copyIconHtml } from "./copyfield.js";
 import { WAYS_IN } from "./waysin.generated.js";
 import { signUpNext, signUpSteps, outsideName, emailNeedsCode, providerName, OUTSIDE_IDS, ageCheck, ageBlocked, legalNameProblem, displayNameProblem, displayNameStart, displayNameTidy, signInWays, extraChecks, recoveryWays, backupCodesLeftNote, checkup, contactsProblem,
   antiPhishingProblem, sessionHours, restrictedAfterRecovery, ownerCheckMethod, ownerCheckOutcome, passwordCheck, passwordLength, passwordWait, stepUpOptions, twoFactorOffAllowed } from "./waysin.js";
@@ -321,9 +322,9 @@ function signUpHtmlBody(look: WaysLook, st: WaysState): string {
     case "passkey": body = `<p class="wy-note">${wyEsc(t("wy_passkey_note"))}</p><p class="wy-note">${wyEsc(t("wy_passkey_optional"))}</p>
       <div class="wy-btns">${wyBtn(look, "primary", "su:next:passkey", t("wy_add_passkey"))}${wyBtn(look, "secondary", "su:skip:passkey", t("wy_not_now"))}</div>`; break;
     case "recovery": body = `${noticeHtml(t, { level: "warning", text: t("wy_recovery_note") })}
-      <div class="wy-codes"><p class="wy-sub">${wyEsc(t("wy_recovery_code"))} <span class="wy-sample">${wyEsc(t("wy_sample"))}</span></p><p class="wy-code" dir="ltr">${wyEsc(st.su.recovery)}</p>
-      <p class="wy-sub">${wyEsc(t("wy_backup_codes"))}</p><ol class="wy-list" dir="ltr">${st.su.codes.map((c) => `<li>${wyEsc(c)}</li>`).join("")}</ol></div>
-      <div class="wy-btns">${wyBtn(look, "secondary", "su:keep:download", t("wy_download"))}${wyBtn(look, "secondary", "su:keep:print", t("wy_print"))}${wyBtn(look, "secondary", "su:keep:copy", t("wy_copy"))}</div>
+      <div class="wy-codes"><p class="wy-sub">${wyEsc(t("wy_recovery_code"))} <span class="wy-sample">${wyEsc(t("wy_sample"))}</span></p>${copyFieldHtml(t, { name: t("wy_recovery_code"), value: st.su.recovery })}
+      <div class="lo-copyhead"><p class="wy-sub">${wyEsc(t("wy_backup_codes"))}</p>${copyIconHtml(t, { name: t("wy_backup_codes"), value: st.su.codes.join("\n") })}</div><ol class="wy-list" dir="ltr">${st.su.codes.map((c) => `<li>${wyEsc(c)}</li>`).join("")}</ol></div>
+      <div class="wy-btns">${wyBtn(look, "secondary", "su:keep:download", t("wy_download"))}${wyBtn(look, "secondary", "su:keep:print", t("wy_print"))}</div>
       ${wyBtn(look, "primary", "su:next:recovery", t("wy_kept_them"))}`; break;
     default: body = `${noticeHtml(t, { level: "success", text: t("wy_signup_done") })}`;
   }

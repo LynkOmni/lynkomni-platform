@@ -3,6 +3,7 @@
  *  fields and industry packs, outside apps, and the timed restore. Drawn only here from ts/src/golivelive.ts, trustlive.ts,
  *  shapelive.ts and hooklive.ts. Words live in web/office (prefix gv_). The host binds data-act (of:gv:...), data-in (of:gv:...) and
  *  data-file (of:gv:file). The labelled sample runs on its own books and records and never touches the business's own. */
+import { copyFieldHtml } from "./copyfield.js";
 import { LiveGoLive, LiveRestore, GV_REG, gvAdd, gvGuess, gvMapped, gvSumCols } from "./golivelive.js";
 import type { GvArea, GvDoor, GvFile, GvPlan, GvTotals } from "./golivelive.js";
 import { gvBooksDoor, gvCrmDoor, gvStockDoor } from "./golivedoors.js";
@@ -121,7 +122,7 @@ export class GvView {
   private total(kind: string, x: GvTotals, dec: number): string { const c = gvSumCols(kind); return [String(x.count), ...c.filter((k) => k in x.sums).map((k) => ((GOLIVE.migration.whole as readonly string[]).includes(k) ? String(x.sums[k]) : this.money(x.sums[k]!, dec)))].join(" · "); }
   private top(page: string, rule: string): string {
     const n = this.note ? noticeHtml(this.t, this.note.ok ? { level: "success", text: this.note.text } : { level: "error", text: this.note.text, how: this.note.how ?? this.t("acl_fix_and_save") }) : "";
-    const one = this.once ? noticeHtml(this.t, { level: "info", text: this.t("gv_once_how") }) + `<p><code class="gv-once">${gvEsc(this.once.text)}</code></p>` : "";
+    const one = this.once ? noticeHtml(this.t, { level: "info", text: this.t("gv_once_how") }) + copyFieldHtml(this.t, { name: this.t("sv_copy"), value: this.once.text }) : "";
     return `<h1>${gvEsc(this.t(`of_page_${page}`))}</h1>${this.sampleOn ? `<p class="of-sample">${this.c.icon("ui-info")}<span>${gvEsc(this.t("gv_sample_on"))}</span></p>${this.acts([this.btn("own", "gv_back_own")])}` : ""}
       <label class="of-field acl-who" for="gvWho"><span>${gvEsc(this.t("acl_working_as"))}</span><select id="gvWho" data-in="of:gv:who">${GV_PEOPLE.map((p) => `<option value="${p.id}"${p.id === this.who ? " selected" : ""}>${gvEsc(p.name && p.role !== "owner" ? `${this.t(p.name)} · ${this.t(p.word)}` : this.t(p.word))}</option>`).join("")}</select></label>${n}${one}<p class="note">${gvEsc(this.t(rule))}</p>`;
   }

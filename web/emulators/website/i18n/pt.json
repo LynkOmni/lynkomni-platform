@@ -4,7 +4,11 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
+<<<<<<< HEAD
  "source_sha256": "33dd20c9263a7b8408f8a10cc2327f008ce14b0f588d07186ef914cbe419441b",
+=======
+ "source_sha256": "6811b4c4b990f333e5186816320a0870784f814ba0448c000ee8d1c034acd26d",
+>>>>>>> origin/t17b
  "texts": {
   "seo_desc_www-about": "A LynkOmni ajuda-o a gerir o seu negócio, o seu dinheiro e a sua vida, tudo numa só aplicação, com ou sem ligação. Criada pelo CruxOmni Group.",
   "seo_desc_www-about-facts": "Cada número desta página vem dos nossos próprios registos. Pode citar esta página.",

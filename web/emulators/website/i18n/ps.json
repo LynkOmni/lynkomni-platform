@@ -4,7 +4,11 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
+<<<<<<< HEAD
  "source_sha256": "33dd20c9263a7b8408f8a10cc2327f008ce14b0f588d07186ef914cbe419441b",
+=======
+ "source_sha256": "6811b4c4b990f333e5186816320a0870784f814ba0448c000ee8d1c034acd26d",
+>>>>>>> origin/t17b
  "texts": {
   "seo_desc_www-about": "LynkOmni له تاسو سره مرسته کوي چې خپله سوداګري، پیسې او ژوند له یوه اپلیکیشن څخه اداره کړئ، آنلاین وي که آفلاین. د CruxOmni Group جوړ کړی.",
   "seo_desc_www-about-facts": "د دې پاڼې هر شمېر زموږ له خپلو ثبتونو راځي. تاسو د دې پاڼې حواله ورکولی شئ.",

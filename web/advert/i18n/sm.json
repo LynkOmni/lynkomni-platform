@@ -462,7 +462,11 @@
   "adp_fam_sound": "Leo",
   "adp_fam_world": "Auala, lomiga ma le meli",
   "adp_fe_captions": "{name}: faʻaopoopo upu faʻamatala.",
+<<<<<<< HEAD
   "adp_fe_first": "E vaʻaia le ofo i uluaʻi sekone e {n}",
+=======
+  "adp_fe_first": "E vaʻaia le ofo i ulua'i sekone e {n}",
+>>>>>>> origin/t17b
   "adp_fe_long": "{name}: ia lalo ifo o le {n} sekone.",
   "adp_fe_shape": "{name}: o le vitio tu saʻo e faʻatumu ai le lau atoa.",
   "adp_fe_short": "{name}: ia le itiiti ifo i le {n} sekone.",

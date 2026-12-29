@@ -153,7 +153,11 @@
   "adp_bo_late": "Este prea târziu pentru anulare.",
   "adp_bo_off": "Evenimentul s-a mutat. Acum este de la {a} la {b}.",
   "adp_br_knee": "Peste {n} pe zi, mai mulți bani au adus până acum doar puțin în plus pe {name}.",
+<<<<<<< HEAD
   "adp_br_looks": "Vezi în fiecare loc",
+=======
+  "adp_br_looks": "Vedeți în fiecare loc",
+>>>>>>> origin/t17b
   "adp_br_off": "Oprește acolo",
   "adp_br_weak": "Costă de peste două ori mai mult decât cel mai bun loc al dumneavoastră.",
   "adp_bt_feels": "Ce sfătuiesc platformele pentru acest videoclip",
@@ -736,7 +740,11 @@
   "adp_rd_same": "Alt produs are același nume.",
   "adp_rd_site": "Un site de evitat",
   "adp_rd_site_x": "Scrieți doar numele, de exemplu example.com.",
+<<<<<<< HEAD
   "adp_rd_title": "Pregătește-te",
+=======
+  "adp_rd_title": "Pregătiți-vă",
+>>>>>>> origin/t17b
   "adp_rd_violence": "Violență",
   "adp_resume": "Afișeaz-o din nou",
   "adp_rp_make": "Creați un link",

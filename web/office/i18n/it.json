@@ -1578,7 +1578,11 @@
   "bo_shelf_needs": "Utile per i clienti",
   "bo_shelf_off": "Toglilo",
   "bo_shelf_put": "Mettilo su LynkBooking",
+<<<<<<< HEAD
   "bo_shelf_rule": "I clienti trovano qui quello che offri, per tipo. Puoi toglierlo quando vuoi; le prenotazioni già fatte restano.",
+=======
+  "bo_shelf_rule": "I clienti trovano qui quello che offre, per tipo. Può toglierlo quando vuole; le prenotazioni già fatte restano.",
+>>>>>>> origin/t17b
   "bo_show": "Mostra",
   "bo_stars": "Stelle",
   "bo_stars_n": "{n} stelle su 5",
@@ -10066,7 +10070,7 @@
   "pp_same_done": "Tutti i tavoli di «{section}» sono cambiati.",
   "pp_same_long": "Usa per tutti i tavoli di «{section}»",
   "pp_saved_n": "{name}: salvato.",
-  "pp_say": "Oppure dillo con parole tue, o incolla quello che ha scritto il cliente",
+  "pp_say": "Oppure lo dica con parole Sue, o incolli quello che ha scritto il cliente",
   "pp_say_eg": "Matrimonio per 200, tavoli da 8",
   "pp_say_help": "Scriva a che cosa serve e per quante persone, per esempio matrimonio per 200.",
   "pp_screen": "Schermo",
