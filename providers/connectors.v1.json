@@ -1226,6 +1226,301 @@
     }
    },
    "confirm": "status"
+  },
+  "google_mail_calendar": {
+   "base": {
+    "test": "https://www.googleapis.com",
+    "live": "https://www.googleapis.com"
+   },
+   "auth": {
+    "scheme": "user_consent",
+    "extra": [
+     "client_id",
+     "client_secret"
+    ],
+    "page": "https://accounts.google.com/o/oauth2/v2/auth",
+    "scopes": {
+     "calendar": "https://www.googleapis.com/auth/calendar.events.owned",
+     "email": "https://www.googleapis.com/auth/gmail.metadata"
+    },
+    "page_adds": {
+     "access_type": "offline",
+     "prompt": "consent"
+    }
+   },
+   "health": {
+    "method": "POST",
+    "base": "https://oauth2.googleapis.com",
+    "path": "/token",
+    "encode": "form",
+    "body": {
+     "client_id": "{client_id}",
+     "client_secret": "{client_secret}",
+     "grant_type": "authorization_code",
+     "code": "test",
+     "redirect_uri": "https://app.lynkomni.com/"
+    },
+    "says": "invalid_grant"
+   },
+   "webhook": {
+    "scheme": "status_lookup"
+   },
+   "ops": {
+    "token": {
+     "method": "POST",
+     "encode": "form",
+     "body": {
+      "client_id": "{client_id}",
+      "client_secret": "{client_secret}",
+      "grant_type": "authorization_code",
+      "code": "{code}",
+      "redirect_uri": "{back}",
+      "code_verifier": "{verifier}"
+     },
+     "ref": "token_type",
+     "answer": "@all",
+     "base": "https://oauth2.googleapis.com",
+     "path": "/token"
+    },
+    "renew": {
+     "method": "POST",
+     "encode": "form",
+     "body": {
+      "client_id": "{client_id}",
+      "client_secret": "{client_secret}",
+      "grant_type": "refresh_token",
+      "refresh_token": "{refresh_token}"
+     },
+     "ref": "token_type",
+     "answer": "@all",
+     "base": "https://oauth2.googleapis.com",
+     "path": "/token"
+    },
+    "end": {
+     "method": "POST",
+     "base": "https://oauth2.googleapis.com",
+     "path": "/revoke",
+     "encode": "form",
+     "body": {
+      "token": "{refresh_token}"
+     },
+     "ref": "@key"
+    },
+    "events": {
+     "method": "GET",
+     "path": "/calendar/v3/calendars/primary/events?timeMin={since}T00%3A00%3A00Z&timeMax={until}T00%3A00%3A00Z&singleEvents=true&showDeleted=true&orderBy=startTime&timeZone=UTC&maxResults=250&pageToken={page}&fields=nextPageToken,items(id,iCalUID,recurringEventId,originalStartTime,sequence,summary,start,end,organizer(email),attendees(email),visibility,status)",
+     "headers": {
+      "Authorization": "Bearer {access_token}"
+     },
+     "ref": "@key",
+     "answer": "@all"
+    },
+    "mails": {
+     "method": "GET",
+     "base": "https://gmail.googleapis.com",
+     "path": "/gmail/v1/users/me/messages?maxResults=100&pageToken={page}",
+     "headers": {
+      "Authorization": "Bearer {access_token}"
+     },
+     "ref": "@key",
+     "answer": "@all"
+    },
+    "mail": {
+     "method": "GET",
+     "base": "https://gmail.googleapis.com",
+     "path": "/gmail/v1/users/me/messages/{id}?format=metadata&metadataHeaders=Subject&metadataHeaders=From&metadataHeaders=To&metadataHeaders=Cc&metadataHeaders=Message-ID&fields=id,internalDate,labelIds,payload(headers)",
+     "headers": {
+      "Authorization": "Bearer {access_token}"
+     },
+     "ref": "id",
+     "answer": "@all"
+    },
+    "add": {
+     "method": "POST",
+     "path": "/calendar/v3/calendars/primary/events?sendUpdates=none",
+     "headers": {
+      "Authorization": "Bearer {access_token}"
+     },
+     "body": {
+      "id": "{event_id}",
+      "summary": "{title}",
+      "start": {
+       "dateTime": "{start}"
+      },
+      "end": {
+       "dateTime": "{end}"
+      }
+     },
+     "ref": "id"
+    },
+    "change": {
+     "method": "PATCH",
+     "path": "/calendar/v3/calendars/primary/events/{event_id}?sendUpdates=none",
+     "headers": {
+      "Authorization": "Bearer {access_token}"
+     },
+     "body": {
+      "summary": "{title}",
+      "start": {
+       "dateTime": "{start}"
+      },
+      "end": {
+       "dateTime": "{end}"
+      }
+     },
+     "ref": "id"
+    },
+    "drop": {
+     "method": "DELETE",
+     "path": "/calendar/v3/calendars/primary/events/{event_id}?sendUpdates=none",
+     "headers": {
+      "Authorization": "Bearer {access_token}"
+     },
+     "ref": "@key"
+    }
+   },
+   "confirm": "status"
+  },
+  "microsoft_mail_calendar": {
+   "base": {
+    "test": "https://graph.microsoft.com",
+    "live": "https://graph.microsoft.com"
+   },
+   "auth": {
+    "scheme": "user_consent",
+    "extra": [
+     "client_id",
+     "client_secret"
+    ],
+    "page": "https://login.microsoftonline.com/common/oauth2/v2.0/authorize",
+    "scopes": {
+     "calendar": "offline_access Calendars.ReadWrite",
+     "email": "offline_access Mail.ReadBasic"
+    },
+    "page_adds": {
+     "prompt": "select_account"
+    }
+   },
+   "health": {
+    "method": "POST",
+    "base": "https://login.microsoftonline.com",
+    "path": "/common/oauth2/v2.0/token",
+    "encode": "form",
+    "body": {
+     "client_id": "{client_id}",
+     "client_secret": "{client_secret}",
+     "grant_type": "authorization_code",
+     "code": "test",
+     "redirect_uri": "https://app.lynkomni.com/"
+    },
+    "says": "invalid_grant"
+   },
+   "webhook": {
+    "scheme": "status_lookup"
+   },
+   "ops": {
+    "token": {
+     "method": "POST",
+     "encode": "form",
+     "body": {
+      "client_id": "{client_id}",
+      "client_secret": "{client_secret}",
+      "grant_type": "authorization_code",
+      "code": "{code}",
+      "redirect_uri": "{back}",
+      "code_verifier": "{verifier}"
+     },
+     "ref": "token_type",
+     "answer": "@all",
+     "base": "https://login.microsoftonline.com",
+     "path": "/common/oauth2/v2.0/token"
+    },
+    "renew": {
+     "method": "POST",
+     "encode": "form",
+     "body": {
+      "client_id": "{client_id}",
+      "client_secret": "{client_secret}",
+      "grant_type": "refresh_token",
+      "refresh_token": "{refresh_token}"
+     },
+     "ref": "token_type",
+     "answer": "@all",
+     "base": "https://login.microsoftonline.com",
+     "path": "/common/oauth2/v2.0/token"
+    },
+    "events": {
+     "method": "GET",
+     "path": "/v1.0/me/calendarView?startDateTime={since}T00:00:00Z&endDateTime={until}T00:00:00Z&$select=id,iCalUId,lastModifiedDateTime,subject,start,end,organizer,attendees,sensitivity,isCancelled&$orderby=start/dateTime&$top=100&$skip={skip}",
+     "headers": {
+      "Authorization": "Bearer {access_token}",
+      "Prefer": "outlook.timezone=\"UTC\", IdType=\"ImmutableId\""
+     },
+     "ref": "@key",
+     "answer": "value"
+    },
+    "mails": {
+     "method": "GET",
+     "path": "/v1.0/me/messages?$select=internetMessageId,receivedDateTime,subject,from,toRecipients,ccRecipients,isDraft&$filter=receivedDateTime%20ge%20{since}T00:00:00Z&$orderby=receivedDateTime%20desc&$top=100&$skip={skip}",
+     "headers": {
+      "Authorization": "Bearer {access_token}",
+      "Prefer": "outlook.timezone=\"UTC\", IdType=\"ImmutableId\""
+     },
+     "ref": "@key",
+     "answer": "value"
+    },
+    "add": {
+     "method": "POST",
+     "path": "/v1.0/me/events",
+     "headers": {
+      "Authorization": "Bearer {access_token}",
+      "Prefer": "outlook.timezone=\"UTC\", IdType=\"ImmutableId\""
+     },
+     "body": {
+      "subject": "{title}",
+      "start": {
+       "dateTime": "{start}",
+       "timeZone": "UTC"
+      },
+      "end": {
+       "dateTime": "{end}",
+       "timeZone": "UTC"
+      },
+      "transactionId": "{key_uuid}"
+     },
+     "ref": "id"
+    },
+    "change": {
+     "method": "PATCH",
+     "path": "/v1.0/me/events/{event_id}",
+     "headers": {
+      "Authorization": "Bearer {access_token}",
+      "Prefer": "outlook.timezone=\"UTC\", IdType=\"ImmutableId\""
+     },
+     "body": {
+      "subject": "{title}",
+      "start": {
+       "dateTime": "{start}",
+       "timeZone": "UTC"
+      },
+      "end": {
+       "dateTime": "{end}",
+       "timeZone": "UTC"
+      }
+     },
+     "ref": "id"
+    },
+    "drop": {
+     "method": "DELETE",
+     "path": "/v1.0/me/events/{event_id}",
+     "headers": {
+      "Authorization": "Bearer {access_token}",
+      "Prefer": "outlook.timezone=\"UTC\", IdType=\"ImmutableId\""
+     },
+     "ref": "@key"
+    }
+   },
+   "confirm": "status"
   }
  }
 }

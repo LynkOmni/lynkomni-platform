@@ -93,6 +93,8 @@ test("CRM-03B: only the team is told, every task has an owner and a day, nothing
   assert.equal(R.pull("ana", "ana").pull!.updated, 1); assert.equal(R.pull("lee", "lee").pull!.updated, 0, "an older copy never takes it back");
   const m1 = R.items.filter((x) => x.uid === "m1"); assert.deepEqual([m1.length, m1[0]!.at, m1[0]!.via], [1, "2027-01-14T15:00Z", ["ana", "lee"]]);
   const lines = (): number => crm.timeline(contoso).filter((e) => e.kind === "deal_meeting").length; assert.equal(lines(), 1, "once on the customer's timeline");
+  //    The provider does not answer: nothing counts as read, and it is said.
+  const real = door.items.bind(door); door.items = () => null as never; const pulls = R.pulls.length; assert.equal(R.pull("ana", "ana").why, "mq_s_unknown"); assert.equal(R.pulls.length, pulls); door.items = real;
   door.sample["cal-ana"]![0] = M("m1", 2, "Rollout workshop", "2027-01-14T15:00Z", ["avery@contoso.example"], { cancelled: true });
   R.pull("ana", "ana"); assert.deepEqual([R.items.find((x) => x.uid === "m1")!.cancelled, lines()], [true, 1]);
 

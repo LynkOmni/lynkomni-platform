@@ -240,8 +240,8 @@ class Connector:
             h["Authorization"] = "Bearer " + self._token_for(a)
             h["Ocp-Apim-Subscription-Key"] = self._key(a["subscription_key"])
             h["X-Target-Environment"] = self._key("target_environment") if "target_environment" in self.refs else "sandbox"
-        elif s == "smile_signature":
-            pass  # signed in the body
+        elif s in ("smile_signature", "user_consent"):
+            pass  # signed in the body; or each call carries the key of the one person who gave their consent
         else:
             raise ValueError(f"unknown auth scheme {s}")
         h.update(a.get("headers", {}))
@@ -278,7 +278,7 @@ class Connector:
                 ctx["amount"] = major_whole(minor, cur)
             else:
                 raise ValueError(f"unknown amount form {enc}")
-        url = self.base() + render(spec["path"], ctx)
+        url = spec.get("base", self.base()) + render(spec["path"], ctx)          # a few providers sign in at another address of theirs
         h = self.headers()
         h.update(render(spec.get("headers", {}), ctx))
         if spec.get("idempotency_header") and "key" in ctx:
@@ -302,10 +302,10 @@ class Connector:
                 self._token_for(self.m["auth"])
                 return {"ok": True, "status": 200, "detail": "keys_accepted"}
             method, url, h, body, _ = self.request(spec, {k: v for k, v in self._extra().items()} | {"health_msisdn": "0"})
-            status, _, _ = self.transport(method, url, h, body)
+            status, _, raw = self.transport(method, url, h, body)
         except (KeyError, PermissionError) as e:
             return {"ok": False, "status": None, "detail": str(e).split(":")[-1].strip()}
-        ok = 200 <= status < 300 or (spec.get("optional") and status in (400, 404))
+        ok = 200 <= status < 300 or (spec.get("optional") and status in (400, 404)) or bool(spec.get("says") and spec["says"] in (raw or b"").decode("utf-8", "replace"))      # a made-up code refused as such: the keys themselves were known
         return {"ok": bool(ok), "status": status, "detail": "keys_accepted" if ok else ("keys_refused" if status in (401, 403) else "provider_error")}
 
     def run(self, op, **params):

@@ -181,6 +181,7 @@ def connector_problems():
         for op, spec in m["ops"].items():
             if spec.get("method") not in ("GET", "POST", "PUT", "PATCH", "DELETE") or not spec.get("path", "").startswith("/"):
                 out.append(f"connector {cid}: operation {op} needs a method and a path")
+            if not spec.get("base", "https://").startswith("https://"): out.append(f"connector {cid}: operation {op}: the address must be https")
         text = json.dumps(m)
         for bad in ("sk_live_", "sk_test_", "FLWSECK", "Bearer ey"):
             if bad in text: out.append(f"connector {cid}: looks like a key value is written in the register")

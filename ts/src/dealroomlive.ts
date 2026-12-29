@@ -25,7 +25,8 @@ export interface DrEvent { uid: string; title: string; at: string; minutes: numb
 export interface MailCalendar {
   ask(requestId: string, scope: DrScope): { ok: boolean; state?: string };
   end(consentRef: string): { ok: boolean };
-  items(consentRef: string, scope: DrScope, since: string): DrRaw[];
+  /** null when the provider did not answer in full: then nothing counts as read. */
+  items(consentRef: string, scope: DrScope, since: string): DrRaw[] | null;
   put(consentRef: string, e: DrEvent): { ok: boolean };
 }
 /** SANDBOX: accepts a request, never claims a consent, hands over only the sample items put in it and keeps what is put in a calendar. */
@@ -178,17 +179,18 @@ export class LiveDealRoom {
     const live = (["calendar", "email"] as const).map((s) => this.live(who, s)).filter((c): c is DrConn => !!c);
     if (by !== who && by !== "cloud") return { ok: false, why: "dr_why_own" };
     if (!live.length) { this.say("pull_refused", who, by); return { ok: false, why: "dr_why_connect" }; }
+    const came = live.map((c) => this.door.items(c.ref, c.scope, c.from)); if (came.every((x) => x === null)) { this.say("pull_refused", who, by); return { ok: false, why: "mq_s_unknown" }; }
     const p: DrPull = { id: this.id("DP"), who, at: this.now(), joined: 0, already: 0, updated: 0, waiting: 0, left: 0 };
-    for (const c of live) {
+    for (const [i, c] of live.entries()) {
       const kind = c.scope === "calendar" ? "meeting" as const : "email" as const;
-      for (const r of this.door.items(c.ref, c.scope, c.from)) {
+      for (const r of came[i] ?? []) {
         if (r.uid.startsWith("task:")) continue;                                             // a task LynkCRM put there itself
         const key = `${kind}:${r.uid}`, had = this.items.find((x) => x.kind === kind && x.uid === r.uid);
         if (!drTimeOk(r.at) || !r.uid || this.out.has(key) || this.out.has(`${who}|${key}`)) { p.left++; continue; }
         if (had) {
           const hd = this.D.byId(had.deal); if (!hd || !this.onTeam(hd, who)) { p.left++; continue; }          // no longer on that deal's team
           if (!had.via.includes(who)) had.via.push(who);
-          if (r.seq > had.seq) { had.seq = r.seq; had.subject = r.subject.trim(); had.at = r.at; had.minutes = r.minutes ?? 0; had.cancelled = !!r.cancelled; p.updated++; this.say("updated", had.id, who); } else p.already++;
+          if (r.seq > had.seq) { had.seq = r.seq; if (!r.private) had.subject = r.subject.trim(); had.at = r.at; had.minutes = r.minutes ?? 0; had.cancelled = !!r.cancelled; p.updated++; this.say("updated", had.id, who); } else p.already++;
           continue;
         }
         const f = this.fit(r.people, who);

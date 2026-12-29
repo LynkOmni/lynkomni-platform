@@ -11212,7 +11212,8 @@
    "except_": [
     "CN"
    ],
-   "cost": "free"
+   "cost": "free",
+   "connect": "google_mail_calendar"
   },
   {
    "id": "microsoft_graph_mail_calendar",
@@ -11235,7 +11236,8 @@
     "application (client) ID and secret, kept only in the secret store",
     "publisher verification for the delegated calendar and mail permissions"
    ],
-   "cost": "free"
+   "cost": "free",
+   "connect": "microsoft_mail_calendar"
   },
   {
    "id": "vincario",
