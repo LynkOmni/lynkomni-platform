@@ -1,0 +1,7 @@
+/** Keys and codes of authenticator apps. */
+const B32 = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
+export const base32 = (b: Uint8Array): string => { let bits = "", o = ""; for (const x of b) bits += x.toString(2).padStart(8, "0"); for (let i = 0; i + 5 <= bits.length; i += 5) o += B32[parseInt(bits.slice(i, i + 5), 2)]; return o; }, unbase32 = (s: string): Uint8Array => { let bits = ""; for (const c of s) bits += B32.indexOf(c).toString(2).padStart(5, "0"); return Uint8Array.from({ length: Math.floor(bits.length / 8) }, (_x, i) => parseInt(bits.slice(i * 8, i * 8 + 8), 2)); };
+/** The six digits an authenticator app shows for a step of 30 seconds (RFC 6238). */
+export async function totp(secret: string, step: number): Promise<string> { const m = new Uint8Array(8); new DataView(m.buffer).setBigUint64(0, BigInt(step)); const k = await crypto.subtle.importKey("raw", unbase32(secret) as Uint8Array<ArrayBuffer>, { name: "HMAC", hash: "SHA-1" }, false, ["sign"]), h = new Uint8Array(await crypto.subtle.sign("HMAC", k, m)), o = h[19]! & 15; return String((((h[o]! & 127) << 24) | (h[o + 1]! << 16) | (h[o + 2]! << 8) | h[o + 3]!) % 1_000_000).padStart(6, "0"); }
+/** Is this the code of the step now, the one before or the one after? Clocks are never quite the same. */
+export async function totpNow(secret: string, code: string, now: number): Promise<boolean> { const at = Math.floor(now / 30_000), typed = code.replace(/\s/g, ""); for (const d of [0, -1, 1]) if (await totp(secret, at + d) === typed) return true; return false; }

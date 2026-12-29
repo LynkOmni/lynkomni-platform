@@ -6,7 +6,7 @@ import { plain } from "./address.js";
 import { randomName, sha256Hex, utf8 } from "./bytes.js";
 import { keepPassword, passwordFits } from "./argon2.js";
 import { fits, newKey, type Fresh, type KeptKey, type Proof } from "./passkey.js";
-import { same } from "./share.js"; import type { Away } from "./sso.js";
+import { base32, totp } from "./totp.js"; export { totp } from "./totp.js"; import { same } from "./share.js"; import type { Away } from "./sso.js";
 
 const MIN = 60_000, HOUR = 60 * MIN, DAY = 24 * HOUR;
 export const IDLE = 30 * DAY, LONGEST = 180 * DAY, TICKET = 10 * MIN, STEP_UP = 5 * MIN, RECOVERY_WAIT = 24 * HOUR, COMPANY_WAIT = 72 * HOUR, CAREFUL = 24 * HOUR, /** For people under Attack mode. */ TIGHT_IDLE = 3 * DAY, TIGHT_LONGEST = 14 * DAY, TIGHT_WAIT = 7 * DAY;
@@ -32,10 +32,7 @@ const SHAPE = [[
   "CREATE TABLE recoveries (id TEXT PRIMARY KEY, login TEXT NOT NULL, way TEXT NOT NULL, code TEXT NOT NULL, opens INTEGER NOT NULL, ends INTEGER NOT NULL, state TEXT NOT NULL)", "CREATE INDEX recoveries_login ON recoveries (login, state)",
   "CREATE TABLE acts (n INTEGER PRIMARY KEY AUTOINCREMENT, login TEXT NOT NULL, what TEXT NOT NULL, device TEXT NOT NULL, at INTEGER NOT NULL, tell INTEGER NOT NULL)", "CREATE INDEX acts_login ON acts (login, n)", "CREATE INDEX acts_tell ON acts (n) WHERE tell = 1",
 ], ["CREATE TABLE emptied (token TEXT PRIMARY KEY, at INTEGER NOT NULL) WITHOUT ROWID"], ["ALTER TABLE sessions ADD COLUMN place TEXT NOT NULL DEFAULT ''"], ["ALTER TABLE keys ADD COLUMN rp TEXT NOT NULL DEFAULT ''"], ["ALTER TABLE logins ADD COLUMN tight INTEGER NOT NULL DEFAULT 0"], ["ALTER TABLE sessions ADD COLUMN by_company INTEGER NOT NULL DEFAULT 0"]];
-const B32 = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567", ABC = "23456789ABCDEFGHJKMNPQRSTVWXYZ";
-const base32 = (b: Uint8Array): string => { let bits = "", o = ""; for (const x of b) bits += x.toString(2).padStart(8, "0"); for (let i = 0; i + 5 <= bits.length; i += 5) o += B32[parseInt(bits.slice(i, i + 5), 2)]; return o; }, unbase32 = (s: string): Uint8Array => { let bits = ""; for (const c of s) bits += B32.indexOf(c).toString(2).padStart(5, "0"); return Uint8Array.from({ length: Math.floor(bits.length / 8) }, (_x, i) => parseInt(bits.slice(i * 8, i * 8 + 8), 2)); };
-/** The six digits an authenticator app shows for a step of 30 seconds (RFC 6238). */
-export async function totp(secret: string, step: number): Promise<string> { const m = new Uint8Array(8); new DataView(m.buffer).setBigUint64(0, BigInt(step)); const k = await crypto.subtle.importKey("raw", unbase32(secret) as Uint8Array<ArrayBuffer>, { name: "HMAC", hash: "SHA-1" }, false, ["sign"]), h = new Uint8Array(await crypto.subtle.sign("HMAC", k, m)), o = h[19]! & 15; return String((((h[o]! & 127) << 24) | (h[o + 1]! << 16) | (h[o + 2]! << 8) | h[o + 3]!) % 1_000_000).padStart(6, "0"); }
+const ABC = "23456789ABCDEFGHJKMNPQRSTVWXYZ";
 /** A code people can read out: no letters that look alike, chosen evenly. */
 function readable(n: number): string { let o = ""; while (o.length < n) for (const x of crypto.getRandomValues(new Uint8Array(n * 2))) if (x < ABC.length * 8 && o.length < n) o += ABC[x % ABC.length]; return o; }
 const digest = (s: string): Promise<string> => sha256Hex(utf8(s));
@@ -106,6 +103,10 @@ export class SignIn {
   /** Keeps what was asked while somebody is at their company's page. It counts once, for ten minutes. */
   away(x: Away, now: number): Promise<string> { return this.ticket("company", "", JSON.stringify(x), now, TICKET); }
   async home(code: string, now: number): Promise<Away> { return JSON.parse((await this.use("company", code, now)).data) as Away; }
+  /** Keeps a few words for somebody who is on the way in but has no login yet. Each look counts, so a ticket can't be used to try thousands of names. */
+  held(data: string, now: number): Promise<string> { return this.ticket("up", "", JSON.stringify({ data, looks: 0 }), now, 3 * TICKET); }
+  async look(code: string, now: number, most = 60): Promise<string> { const t = await this.peek("up", code, now); need(t, "code_over"); const h = JSON.parse(t!.data) as { data: string; looks: number }; need(h.looks < most, "tried_often"); this.s.run("UPDATE tickets SET data = ? WHERE id = ?", JSON.stringify({ ...h, looks: h.looks + 1 }), t!.id); return h.data; }
+  async spent(code: string, now: number): Promise<string> { return (JSON.parse((await this.use("up", code, now)).data) as { data: string }).data; }
   /** The company says who it is. Where its account asked for two steps, that is enough; otherwise our second step follows, and somebody under Attack mode always shows their passkey. */
   async byCompany(login: string, w: Where, now: number, strong: boolean): Promise<{ next: "second"; ticket: string; ways: ("passkey" | "totp" | "backup")[] } | { next: "in"; open: Open }> {
     need(this.row(login)["state"] === "on", "sso_nobody"); const x = this.ways(login), here = x.keys.some((k) => k.rp === (w.own?.host ?? "")); if (x.strict) { need(here, "key_elsewhere", x.keys[0]?.rp || new URL(this.o.site).host); return { next: "second", ticket: await this.ticket("second", login, "company", now, TICKET), ways: ["passkey"] }; } if (strong) return { next: "in", open: await this.start(login, w, now, false, true) }; if (!this.hasSecond(login)) return { next: "in", open: await this.start(login, w, now, true, true) };
