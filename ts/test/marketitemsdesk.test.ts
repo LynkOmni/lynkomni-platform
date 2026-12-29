@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { AbroadDesk } from "../src/marketabroaddesk.js";
 import { ItemsDesk, type MidItem, type MidLook } from "../src/marketitemsdesk.js";
 
 const L: MidLook = { t: (k, v) => (v ? `${k}(${Object.values(v).join()})` : k), esc: (s) => s, num: String, lang: "en", money: (n) => String(n), parse: (x) => (/^\d+(\.\d{1,2})?$/.test(x) ? Math.round(Number(x) * 100) : null), decimals: 2, online: true };
@@ -28,3 +29,9 @@ test("an item's own page: drafted words, problems beside their box, and two vers
   D.d.items[0]!.page!.test = { v: { what: "name", name: "Black tea" }, a: { seen: 400, orders: 20 }, b: { seen: 400, orders: 44 } }; assert.match(D.html(L), /mkp_two_better/); assert.deepEqual(D.act("p:keep:b", L), { what: "page_keep", id: "a", use: "b" });
 });
 test("what is left of one sale is said beside the price", () => { const D = desk(); D.act("open:new", L); D.input("price", "10"); assert.match(D.left({ ...L, shareBps: 800 }), /920/); assert.equal(D.left(L), ""); });
+test("other countries: a wrong row is said on its row, and an item is offered abroad only when its line is complete", () => {
+  const A = new AbroadDesk({ home: "KE", currency: "KES", ready: true, rows: [{ to: "FR", fee: 1500, more: 500, days: [6, 12] }], items: [{ id: "s", name: "Shirt", category: "fashion" }], facts: {} }), o = { ...L, countries: [{ code: "KE", name: "Kenya" }, { code: "FR", name: "France" }] };
+  assert.deepEqual(A.act("rows", o), { what: "abroad", rows: [{ to: "FR", fee: 1500, more: 500, days: [6, 12] }] }); A.html(o); A.input("mab:0:until", "3"); assert.equal(A.act("rows", o), null); assert.match(A.html(o), /mkd_a_e_days/);
+  assert.deepEqual(A.act("facts", o), { what: "abroad_facts", facts: {} }); A.input("maf:0:what", "Cotton shirt"); assert.equal(A.act("facts", o), null); assert.match(A.html(o), /mkd_a_e_grams/);
+  A.input("maf:0:grams", "250"); assert.deepEqual(A.act("facts", o), { what: "abroad_facts", facts: { s: { what: "Cotton shirt", origin: "KE", grams: 250, code: "" } } }); assert.equal(A.act("facts", { ...o, online: false }), null);
+});

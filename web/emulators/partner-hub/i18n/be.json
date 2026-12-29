@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "be",
  "native": "Беларуская",
- "source_sha256": "9d4ada0770f38d6c00be2471dd09e9c889b7359dc82366e179f9d595f43b193d",
+ "source_sha256": "84f0f2432d9d1972ddba9208be0340141588c8e4526822a50522e191a06a369b",
  "texts": {
   "hub_act_add_keys": "Ключы дададзены",
   "hub_act_add_provider": "Пастаўшчык дададзены",
@@ -214,6 +214,7 @@
   "hub_slot_fiscal_ura_efris": "Падатковыя чэкі: URA EFRIS",
   "hub_slot_fx_rates": "Курсы валют",
   "hub_slot_geo_lookup": "Пошук краін і месцаў",
+  "hub_slot_import_costs": "Выдаткі на ўвоз",
   "hub_slot_iot_sim": "Тарыфы даных для трэкераў",
   "hub_slot_licence_register": "Рэестры прафесійных ліцэнзій",
   "hub_slot_live_video": "Сесіі і заняткі наўпрост",

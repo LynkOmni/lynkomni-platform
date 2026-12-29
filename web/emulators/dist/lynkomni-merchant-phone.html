@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-oKzKZg17yKSeTx/aw6SfMFWnGx5kcAsZkzP5s3wvHFs=' 'sha256-7VYCu31PFo9OKU1eFjNfYkbsg++hph/AV47VUqcWEP8='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-oKzKZg17yKSeTx/aw6SfMFWnGx5kcAsZkzP5s3wvHFs=' 'sha256-wbwEgRNr4zV8qPTvEVC+hUG4uIjm6fNnCJEIqQU5L8M='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Business App on LynkMobile</title>
 <meta name="description" content="Interactive emulator of the LynkOmni Business app on a phone or tablet: getting in, selling with every payment method, stock, chats, every Business section and setting, agent point, restaurant and invoice-only businesses, online and offline on sandbox providers.">
@@ -3835,6 +3835,8 @@ button, input, select { font: inherit; color: inherit; }
 .ms .bd-acts { position: relative; } .ms-choose .ms-field { display: flex; flex-direction: column; align-items: stretch; gap: 6px; cursor: auto; }
 .mpd-pick { display: flex; flex-wrap: wrap; gap: 0 16px; }
 .mpd-lacks { font-weight: 600; }
+.ms button.secondary { flex: none; min-block-size: 44px; padding: 8px 14px; border: 1px solid var(--border-strong); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); font-weight: 700; cursor: pointer; }
+.ms button.secondary:disabled { color: var(--text-muted); background: var(--bg-subtle); cursor: not-allowed; }
 /* script cover */
 :is([lang|="ar"], [lang|="fa"], [lang|="ur"], [lang|="ps"], [lang|="ckb"], [lang|="sd"], [lang|="ug"], [lang|="hi"], [lang|="bn"], [lang|="ta"], [lang|="th"]) :is(h1, h2, h3, h4, h5, h6, .font-heading, .badge-label, .micro-chip, .dx h2, .ws-main .dx h2, .lf-code, .nbig, .ticket .tnum, .ph-code strong, .rtk, .qpaper .qp-num, .qs-num, .qcd-num, .yn-code, .wl-code, .ds-code, .wy-code, .label .bars) { letter-spacing: 0 !important; text-transform: none !important; }
 :is([lang|="zh-Hans"], [lang|="zh-Hant"], [lang|="ja"], [lang|="ko"]) :is(h1, h2, h3, h4, h5, h6, .font-heading, .badge-label, .micro-chip, .dx h2, .ws-main .dx h2, .lf-code, .nbig, .ticket .tnum, .ph-code strong, .rtk, .qpaper .qp-num, .qs-num, .qcd-num, .yn-code, .wl-code, .ds-code, .wy-code, .label .bars) { letter-spacing: 0 !important; text-spacing-trim: space-all; }
@@ -164367,7 +164369,7 @@ function mabTotals(goods, fee, c) { const i = c.duty + c.tax + c.clearance; retu
 
 
 
-const ABD_ROW = { country: "mkd_a_e_country", fee: "mkd_o_e_price", days: "mkd_a_e_days" }, ABD_FACT = { kind: "mkd_a_e_kind", what: "mkd_a_e_what", origin: "mkd_a_made", grams: "mkd_a_e_grams", code: "mkd_a_e_code" };
+const ABD_ROW = { country: "mkd_a_e_country", fee: "mkd_o_e_price", days: "mkd_a_e_days" }, ABD_FACT = { kind: "mkd_a_e_kind", what: "mkd_a_e_what", origin: "mkd_choose", grams: "mkd_a_e_grams", code: "mkd_a_e_code" };
 class AbroadDesk {
     d;
     to = null;
@@ -164379,7 +164381,7 @@ class AbroadDesk {
         this.d = d;
     }
     plain(n, dec) { return n === null ? "" : (n / 10 ** dec).toFixed(dec).replace(/(\.\d*?)0+$/, "$1").replace(/\.$/, ""); }
-    lands(o, home) { return [["", "–"], ...o.countries.filter((c) => home || c.code !== this.d.home).map((c) => [c.code, c.name]).sort((a, b) => a[1].localeCompare(b[1]))]; }
+    lands(o, home) { return [["", "–"], ...o.countries.filter((c) => /^[A-Z]{2}$/.test(c.code) && (home || c.code !== this.d.home)).map((c) => [c.code, c.name]).sort((a, b) => a[1].localeCompare(b[1]))]; }
     grids(o) {
         if (!this.to || !this.facts) {
             const a = [{ key: "to", label: "fd_country", kind: "choice", options: this.lands(o, false) }, { key: "fee", label: "mkd_a_fee", kind: "amount", eg: o.num(15) }, { key: "more", label: "mkd_a_more", kind: "amount", eg: o.num(5) }, { key: "from", label: "mkd_a_from", kind: "amount", eg: "6" }, { key: "until", label: "mkd_a_to", kind: "amount", eg: "12" }];
@@ -164388,7 +164390,7 @@ class AbroadDesk {
             this.facts = new DataGrid("maf", b, 0);
             if (this.d.rows.length)
                 this.to.rows = this.d.rows.map((r) => ({ to: r.to, fee: this.plain(r.fee, o.decimals), more: this.plain(r.more, o.decimals), from: String(r.days[0] ?? ""), until: String(r.days[1] ?? "") }));
-            this.facts.rows = this.d.items.map((x) => { const f = this.d.facts[x.id]; return { item: x.id, what: f?.what ?? "", origin: f?.origin ?? this.d.home, grams: f?.grams ? String(f.grams) : "", code: f?.code ?? "" }; });
+            this.facts.rows = this.d.items.map((x) => { const f = this.d.facts[x.id]; return { item: x.id, what: f?.what ?? "", origin: f?.origin ?? (/^[A-Z]{2}$/.test(this.d.home) ? this.d.home : ""), grams: f?.grams ? String(f.grams) : "", code: f?.code ?? "" }; });
         }
         return [this.to, this.facts];
     }
@@ -165993,7 +165995,7 @@ function ddSample(goods, currency, now, said, w, home = "") {
     const lines = [line("h1", 11, 1, "y1"), line("h2", 5, 4, "y1"), line("h3", 5, 1, "y2")], net = (y) => lines.filter((l) => l.payout === y).reduce((a, l) => a + l.amount - l.provider_fee - l.lynkomni_part, 0);
     const paid = { currency, past, all: mpoOrders([{ id: "y1", expected_on: dayOf(8), day: dayOf(8), amount: net("y1"), currency, state: "arrived" }, { id: "y2", expected_on: dayOf(-1), day: dayOf(-1), amount: net("y2") + g(2).price, currency, state: "expected" }], lines, [...Object.keys(past).map((k) => ({ ref: k, order: k, paid: lines.find((l) => l.ref === k).amount })), ...orders.filter((x) => !x.cash && x.refund === "none").map((x) => ({ ref: x.id, order: x.id, paid: x.total }))]) };
     const travel = [...shelf.filter((x) => abdMay(x.category)).map((x) => ({ id: x.id, name: x.name, category: x.category })), { id: shirt.id, name: w.shirt, category: "fashion" }];
-    const abroad = { home, currency, ready: true, rows: (["FR", "US", "JP"].filter((c) => c !== home).slice(0, 2)).map((to, i) => ({ to, fee: g(5).price * (2 + i), more: g(5).price, days: [6 + 2 * i, 12 + 2 * i] })), items: travel, facts: { [shirt.id]: { what: w.shirt, origin: home, grams: 250, code: "6105.10" } } };
+    const abroad = { home, currency, ready: true, rows: (["FR", "US", "JP"].filter((c) => c !== home).slice(0, 2)).map((to, i) => ({ to, fee: g(5).price * (2 + i), more: g(5).price, days: [6 + 2 * i, 12 + 2 * i] })), items: travel, facts: { [shirt.id]: { what: w.shirt, origin: /^[A-Z]{2}$/.test(home) ? home : "FR", grams: 250, code: "6105.10" } } };
     return { standing: doing, paid, abroad, goods: { currency, items: shelf, stock: [{ code: "4006381333931", name: spare.name, price: spare.price }] }, orders, times: { currency, wrap: Math.max(1, Math.round(g(0).price / 5)), away: null, times: { hours: Object.fromEntries([1, 2, 3, 4, 5].map((d) => [String(d), [[540, 1080]]])), slot: 60, ahead: 7, lead: 60 } }, questions: [{ id: "q1", item: w.shirt, text: w.ask, answer: null, others: 1 }, { id: "q2", item: g(0).name, text: w.ask, answer: said, others: 0 }], offers: { currency, items, offers, orders: sold }, choices: { currency, items: [shirt] },
         problems: [{ id: "p1", order: "LOORD-8126-4470-9931", kind: "damaged", want: "refund", text: said, items: [g(5).name], most: g(5).price, currency, step: "open", answerBy: now - 3 * hour + ask }, { id: "p2", order: "LOORD-2749-6085-1138", kind: "missing_items", want: "replace", text: "", items: [g(6).name], most: 2 * g(6).price, currency, step: "offered", answerBy: null }],
         returns: [{ id: "r1", order: "LOORD-5530-2918-7745", item: `${w.shirt} (M, ${w.blue})`, to: `${w.shirt} (L, ${w.blue})`, step: "asked", shopPays: false }, { id: "r2", order: "LOORD-1174-8036-4498", item: g(11).name, step: "accepted", shopPays: true }],

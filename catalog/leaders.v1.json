@@ -9075,6 +9075,27 @@
      "where": "core/market_items.py, services/market_items.py, ts/src/marketitemsdesk.ts"
     },
     {
+     "id": "seller_item_page",
+     "leader": "A richer item page, words written by a helper and two versions compared",
+     "lynkomni": "Details whose names every buyer reads in their own language, a longer page in parts with no fee, words LynkAssist drafts only from what the shop filled in, and two versions that take turns by the hour for everybody, with totals only and a better one named only when it is clear",
+     "built": true,
+     "where": "core/market_page.py, services/market_page.py, ts/src/marketpagedesk.ts"
+    },
+    {
+     "id": "seller_after_the_sale",
+     "leader": "Packing slips, account health, downloads, fee estimates and payouts by order",
+     "lynkomni": "A slip that never says who or where and has no price in a gift; late, refused and problem orders each with how to mend it; orders as print, PDF, Word, Excel or CSV; what is left of a sale while the price is typed; every payout leads to its orders and adds up exactly",
+     "built": true,
+     "where": "core/market_pay.py payout_orders, core/market.py standing, ts/src/marketpayouts.ts, ts/src/marketdesk.ts"
+    },
+    {
+     "id": "other_countries",
+     "leader": "Selling to buyers in other countries with import costs collected before",
+     "lynkomni": "One full amount before paying, with the import duty, tax and clearance a licensed partner guarantees, nothing at the door, and nothing sold before that partner is signed in both countries",
+     "built": true,
+     "where": "core/market_abroad.py, services/market_abroad.py, services/import_cost_partners.py, ts/src/marketabroaddesk.ts"
+    },
+    {
      "id": "buyers_and_sellers",
      "leader": "754 million buyers and years of sales data",
      "lynkomni": "Not yet: Waits for real buyers and sellers; never claimed before",
@@ -9106,7 +9127,11 @@
     "MRK-20",
     "MRK-21",
     "MRK-22",
-    "MRK-23"
+    "MRK-23",
+    "MRK-24",
+    "MRK-25",
+    "MRK-26",
+    "MRK-27"
    ],
    "status": "building",
    "compared": "2026-12-22"

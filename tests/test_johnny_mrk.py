@@ -1,4 +1,4 @@
-"""Johnny's MRK-01 to MRK-23 (section 7, beat the leader for LynkMarket): twenty-three difficult days in a marketplace, on LynkMarket's real
+"""Johnny's MRK-01 to MRK-27 (section 7, beat the leader for LynkMarket): twenty-seven difficult days in a marketplace, on LynkMarket's real
 engine, used on its own. Johnny works at Microsoft; the shops, buyers and figures are invented samples in US cents. Every expected figure
 is worked by hand beside it (TST-001)."""
 import json, os, unittest, uuid
@@ -240,6 +240,45 @@ class Mrk(unittest.TestCase):
         self.assertEqual(back[:8], [0, 12, 25, 37, 50, 62, 75, 87]); due = self.of(m, "MarketBackDue"); self.assertEqual((sum(e["amount"] for e in due), len(due)), (4176, 84)); self.assertEqual(96 * 1000 - 4176, 91824)
         for e in due: self.k.provider_answer(self.k.give_back(m, e["back_id"], T0), True, now=T0)
         self.assertEqual(sum(o["back"] for o in self.k.orders.values()), 4176); self.assertEqual(self.of(m, "MarketFoodWaiting"), [])
+
+    def test_mrk_24_five_hundred_rows_and_a_wrong_change_undone(self):
+        """500 rows: row i costs 100 + i cents. Every tenth has no name (50), and two more are doubles of row 1."""
+        m = self.shop(); rows = [{"name": "" if i % 10 == 0 else f"Pen {i}", "category": "books_and_stationery", "price": 100 + i, "on_hand_milli": 5000} for i in range(498)] + [{"name": "pen 1", "category": "books_and_stationery", "price": 1}] * 2
+        out = self.p.market_items.put_many(m, rows, now=T0); self.assertEqual((sum("listing" in x for x in out), sum(x.get("why") == ["name"] for x in out), sum(x.get("why") == ["double"] for x in out)), (448, 50, 2))      # 498 - 50 = 448
+        ids = [x["listing"] for x in out if "listing" in x]; before = sum(self.k.listings[i]["price"] for i in ids)
+        self.assertEqual(before, 448 * 100 + sum(i for i in range(498) if i % 10)); c = {"what": "percent", "by": -90}; seen = self.p.market_items.change(m, ids, c, now=T0); self.assertEqual(sum(self.k.listings[i]["price"] for i in ids), before)      # shown, nothing changed
+        d = self.p.market_items.change(m, ids, c, sure=True, now=T0); self.assertEqual(self.k.listings[ids[0]]["price"], 10)      # 101 less 90.9, half up 91: 10
+        self.assertEqual(self.p.market_items.undo(m, d["id"], now=T0 + 29 * MIN), len(seen["rows"])); self.assertEqual(sum(self.k.listings[i]["price"] for i in ids), before)
+
+    def test_mrk_25_a_name_is_never_better_by_chance(self):
+        """400 visits each. 20 against 24 orders could be chance; 20 against 44 is not: (20x400 - 44x400)^2 x 800 / (400 x 400 x 64 x 736) = 9.8, over 3.84."""
+        from core import market_page as MG
+        self.assertEqual(MG.compare({"seen": 400, "orders": 20}, {"seen": 400, "orders": 24}), {"enough": True, "better": None}); self.assertEqual(MG.compare({"seen": 400, "orders": 20}, {"seen": 400, "orders": 44})["better"], "b")
+        m = self.shop(); i = self.item(m, "Pen", 100, category="books_and_stationery"); g = self.p.market_page; g.start(m, i, {"what": "name", "name": "Blue pen"}, now=T0 // H * H)
+        shown = [g.seen(i, T0 // H * H + h * H)["name"] for h in range(48)]; self.assertEqual((shown.count("Pen"), shown.count("Blue pen")), (24, 24)); self.assertTrue(all(shown[h] != shown[h + 24] for h in range(24)))      # each clock hour once with each
+        self.assertEqual(self.no(g.stop, m, self.item(m, "Cap", 100, category="fashion"), "a"), "nothing to end")
+
+    def test_mrk_26_a_month_of_payouts_adds_up_to_the_cent(self):
+        """30 orders of 1,000 + i cents paid online; the partner takes 2% of each (whole cents down) and LynkOmni 5%. Three payouts of ten."""
+        m = self.shop(); om = self.p.office_money
+        for i in range(30):
+            v = self.buy(f"p{i}", m, [(self.item(m, f"Pen {i}", 1000 + i, category="books_and_stationery"), 1000)], 1000 + i); self.k.provider_answer(v["payment"], True, f"PSP-{i:03d}", now=T0)
+        line = lambda i: (1000 + i, (1000 + i) * 2 // 100, (1000 + i) * 5 // 100)
+        for n in range(2):
+            rows = [line(i) for i in range(10 * n, 10 * n + 10)]; om.provider_report(m, [{"provider_reference": f"PSP-{10 * n + j:03d}", "amount": a, "currency": "USD", "provider_fee": f, "lynkomni_part": p, "settled_on": "2027-01-15", "payout_id": f"PO-{n}"} for j, (a, f, p) in enumerate(rows)])
+            om.payout_scheduled(m, f"PO-{n}", f"2027-01-{16 + n}", sum(a - f - p for a, f, p in rows), "USD")
+        got = self.p.market_pay.payouts(m, "2027-01-17"); self.assertEqual([(len(p["rows"]), p["other"]) for p in got["payouts"]], [(10, 0), (10, 0)]); self.assertEqual(len(got["waiting"]), 10)
+        self.assertEqual(sum(p["amount"] for p in got["payouts"]), sum(1000 + i for i in range(20)) - 20 * 20 - 20 * 50)      # 20,190 less 400 and 1,000: 18,790
+        self.assertEqual(sum(p["amount"] for p in got["payouts"]), 18790)
+
+    def test_mrk_27_a_parcel_abroad_with_nothing_to_pay_at_the_door(self):
+        """3 caps of 2,000 and 700 g each: 6,000 goods; 2,100 g is three started kilograms, 900 + 2 x 400 = 1,700; duty 5% 300; tax 15% of 8,000 is 1,200; clearance 1% 60."""
+        m = self.shop(); cap = self.item(m, "Cap", 2000, 9000, category="fashion", ways=["delivery"]); a = self.p.market_abroad; self.assertEqual(a.quote(m, [{"listing": cap, "qty_milli": 3000}], "FR", now=T0), {"why": "not_there"})
+        a.set_countries(m, [{"to": "FR", "fee": 900, "more": 400, "days": [5, 9]}]); a.set_facts(m, cap, {"what": "Cotton cap", "origin": "KE", "grams": 700}); q = a.quote(m, [{"listing": cap, "qty_milli": 3000}], "FR", now=T0)
+        self.assertEqual((q["delivery"], q["duty"], q["tax"], q["clearance"], q["total"]), (1700, 300, 1200, 60, 9260))
+        self.assertEqual(self.buy("ana", m, [(cap, 3000)], 9260, "delivery", "cash", abroad=q["id"])["refused"], "cash_not_here"); o = self.done("ana", m, [(cap, 3000)], 9260, "delivery", abroad=q["id"])
+        sale = [e for e in self.of(m, "journal.posted") if e["kind"] == "market_sale"]; self.assertEqual(sum(d for e in sale for x, d, c in e["lines"] if x == "1010"), 7700)      # 9,260 less the partner's 1,560
+        self.assertEqual(a.partner.owes, {o: q["id"]})
 
 
 if __name__ == "__main__":

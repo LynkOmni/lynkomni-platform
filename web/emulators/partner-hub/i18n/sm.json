@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "9d4ada0770f38d6c00be2471dd09e9c889b7359dc82366e179f9d595f43b193d",
+ "source_sha256": "84f0f2432d9d1972ddba9208be0340141588c8e4526822a50522e191a06a369b",
  "texts": {
   "hub_act_add_keys": "Ua faʻaopoopo ki",
   "hub_act_add_provider": "Ua faʻaopoopo le kamupani",
@@ -214,6 +214,7 @@
   "hub_slot_fiscal_ura_efris": "Lisiti lafoga: URA EFRIS",
   "hub_slot_fx_rates": "Tau fesuiaʻiga tupe",
   "hub_slot_geo_lookup": "Suʻe atunuʻu ma nofoaga",
+  "hub_slot_import_costs": "Tau faʻaulufale mai",
   "hub_slot_iot_sim": "Fuafuaga faʻamatalaga mo masini mataʻitu",
   "hub_slot_licence_register": "Resitala o laisene faapolofesa",
   "hub_slot_live_video": "Vasega ma sauniga ola",

@@ -9,20 +9,20 @@ import { MAB, mabFacts, mabRows, type MabFacts, type MabRow } from "./marketabro
 export interface AbdDesk { home: string; currency: string; ready: boolean; rows: MabRow[]; items: { id: string; name: string; category: string }[]; facts: Record<string, MabFacts> }
 export type AbdAsk = { what: "abroad"; rows: MabRow[] } | { what: "abroad_facts"; facts: Record<string, MabFacts> };
 export interface AbdLook { t: (k: string, v?: Record<string, string | number>) => string; esc: (s: string) => string; num: (n: number, d?: number) => string; parse: (s: string) => number | null; decimals: number; online: boolean; countries: readonly { code: string; name: string }[] }
-const ABD_ROW = { country: "mkd_a_e_country", fee: "mkd_o_e_price", days: "mkd_a_e_days" } as const, ABD_FACT: Record<string, string> = { kind: "mkd_a_e_kind", what: "mkd_a_e_what", origin: "mkd_a_made", grams: "mkd_a_e_grams", code: "mkd_a_e_code" };
+const ABD_ROW = { country: "mkd_a_e_country", fee: "mkd_o_e_price", days: "mkd_a_e_days" } as const, ABD_FACT: Record<string, string> = { kind: "mkd_a_e_kind", what: "mkd_a_e_what", origin: "mkd_choose", grams: "mkd_a_e_grams", code: "mkd_a_e_code" };
 
 export class AbroadDesk {
   private to: DataGrid | null = null; private facts: DataGrid | null = null; private toBad: (string | null)[] = []; private factBad: (string | null)[] = []; private told = false;
   constructor(readonly d: AbdDesk) {}
   private plain(n: number | null, dec: number): string { return n === null ? "" : (n / 10 ** dec).toFixed(dec).replace(/(\.\d*?)0+$/, "$1").replace(/\.$/, ""); }
-  private lands(o: AbdLook, home: boolean): [string, string][] { return [["", "–"], ...o.countries.filter((c) => home || c.code !== this.d.home).map((c): [string, string] => [c.code, c.name]).sort((a, b) => a[1].localeCompare(b[1]))]; }
+  private lands(o: AbdLook, home: boolean): [string, string][] { return [["", "–"], ...o.countries.filter((c) => /^[A-Z]{2}$/.test(c.code) && (home || c.code !== this.d.home)).map((c): [string, string] => [c.code, c.name]).sort((a, b) => a[1].localeCompare(b[1]))]; }
   private grids(o: AbdLook): [DataGrid, DataGrid] {
     if (!this.to || !this.facts) {
       const a: GridCol[] = [{ key: "to", label: "fd_country", kind: "choice", options: this.lands(o, false) }, { key: "fee", label: "mkd_a_fee", kind: "amount", eg: o.num(15) }, { key: "more", label: "mkd_a_more", kind: "amount", eg: o.num(5) }, { key: "from", label: "mkd_a_from", kind: "amount", eg: "6" }, { key: "until", label: "mkd_a_to", kind: "amount", eg: "12" }];
       const b: GridCol[] = [{ key: "item", label: "mkd_o_name", kind: "choice", options: this.d.items.map((x) => [x.id, x.name]) }, { key: "what", label: "mkd_a_what", kind: "text", long: true }, { key: "origin", label: "mkd_a_made", kind: "choice", options: this.lands(o, true) }, { key: "grams", label: "mkd_a_grams", kind: "amount", eg: "600" }, { key: "code", label: "mkd_a_code", kind: "text", eg: "6105.10" }];
       this.to = new DataGrid("mab", a, this.d.rows.length ? 0 : 1); this.facts = new DataGrid("maf", b, 0);
       if (this.d.rows.length) this.to.rows = this.d.rows.map((r) => ({ to: r.to, fee: this.plain(r.fee, o.decimals), more: this.plain(r.more, o.decimals), from: String(r.days[0] ?? ""), until: String(r.days[1] ?? "") }));
-      this.facts.rows = this.d.items.map((x) => { const f = this.d.facts[x.id]; return { item: x.id, what: f?.what ?? "", origin: f?.origin ?? this.d.home, grams: f?.grams ? String(f.grams) : "", code: f?.code ?? "" }; });
+      this.facts.rows = this.d.items.map((x) => { const f = this.d.facts[x.id]; return { item: x.id, what: f?.what ?? "", origin: f?.origin ?? (/^[A-Z]{2}$/.test(this.d.home) ? this.d.home : ""), grams: f?.grams ? String(f.grams) : "", code: f?.code ?? "" }; });
     }
     return [this.to, this.facts];
   }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "9d4ada0770f38d6c00be2471dd09e9c889b7359dc82366e179f9d595f43b193d",
+ "source_sha256": "84f0f2432d9d1972ddba9208be0340141588c8e4526822a50522e191a06a369b",
  "texts": {
   "hub_act_add_keys": "চাবি যোগ হয়েছে",
   "hub_act_add_provider": "সরবরাহকারী যোগ হয়েছে",
@@ -214,6 +214,7 @@
   "hub_slot_fiscal_ura_efris": "কর রসিদ: URA EFRIS",
   "hub_slot_fx_rates": "বিনিময় হার",
   "hub_slot_geo_lookup": "দেশ ও স্থান খোঁজা",
+  "hub_slot_import_costs": "আমদানি খরচ",
   "hub_slot_iot_sim": "ট্র্যাকারের ডেটা প্ল্যান",
   "hub_slot_licence_register": "পেশাগত লাইসেন্সের নিবন্ধন",
   "hub_slot_live_video": "লাইভ সেশন ও ক্লাস",

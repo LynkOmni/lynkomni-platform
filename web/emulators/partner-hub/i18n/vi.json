@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "9d4ada0770f38d6c00be2471dd09e9c889b7359dc82366e179f9d595f43b193d",
+ "source_sha256": "84f0f2432d9d1972ddba9208be0340141588c8e4526822a50522e191a06a369b",
  "texts": {
   "hub_act_add_keys": "Đã thêm khóa",
   "hub_act_add_provider": "Đã thêm nhà cung cấp",
@@ -214,6 +214,7 @@
   "hub_slot_fiscal_ura_efris": "Hóa đơn thuế: URA EFRIS",
   "hub_slot_fx_rates": "Tỷ giá hối đoái",
   "hub_slot_geo_lookup": "Tra cứu quốc gia và địa điểm",
+  "hub_slot_import_costs": "Chi phí nhập khẩu",
   "hub_slot_iot_sim": "Gói dữ liệu cho thiết bị định vị",
   "hub_slot_licence_register": "Sổ đăng ký giấy phép hành nghề",
   "hub_slot_live_video": "Buổi học và phiên trực tiếp",
