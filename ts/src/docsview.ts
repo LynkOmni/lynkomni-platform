@@ -37,7 +37,7 @@ export class DocsView {
     if (b.kind === "line") return `<p class="dx-line">${dxEsc(b.text)}</p>`;
     if (b.kind === "step") return `<div class="dx-step"><span class="dx-n">${n}</span><span>${dxEsc(b.text)}</span></div>`;
     if (b.kind === "table") { const heads = b.head!.map((x) => h.t(x)); return `<div class="dx-wrap"><table class="dx-table"><thead><tr>${heads.map((x) => `<th scope="col">${dxEsc(x)}</th>`).join("")}</tr></thead><tbody>${b.rows!.map((r) => `<tr>${r.map((c, k) => `<td data-label="${dxEsc(heads[k])}">${c.startsWith("/developers/sdks/") ? c.split(" ").map((f) => `<a class="dx-file" href="${dxEsc(DOC_SITE + f)}" download data-names="off" dir="ltr">${dxEsc(f.slice(f.lastIndexOf("/") + 1))}</a>`).join(" ") : DX_CELLS.has(b.head![k]!) || /^(?:GET|POST|PATCH) \//.test(c) ? `<code dir="ltr" data-names="off">${dxEsc(c)}</code>` : dxEsc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`; }
-    return `${picker}${copyFieldHtml(h.t, { name: h.t("dc_c_code"), value: b.code ?? "", long: true, cls: "dx-code" })}`;
+    return `${picker}${copyFieldHtml(h.t, { name: h.t("dc_c_code"), value: b.code ?? "", long: true, code: true, cls: "dx-code" })}`;
   }
   /** The language a page shows its code in: there is no kit for curl, so the page on kits starts with JavaScript. */
   private on(id: string): string { return id === "kits" && this.code === "curl" ? "JavaScript" : this.code; }

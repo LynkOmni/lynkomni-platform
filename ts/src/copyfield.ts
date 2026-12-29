@@ -26,9 +26,9 @@ export function copyIconHtml(t: CfT, o: CopyWhat): string {
 }
 /** A value in its box with the icon at the end. shown is what the box says when that is shorter than what is taken (a link without its
  *  https); long puts the icon in the top corner of a longer text or a piece of code. */
-export function copyFieldHtml(t: CfT, o: CopyWhat & { shown?: string; long?: boolean; ltr?: boolean; id?: string; cls?: string }): string {
+export function copyFieldHtml(t: CfT, o: CopyWhat & { shown?: string; long?: boolean; ltr?: boolean; id?: string; cls?: string; /** Computer code, so it is marked as code. */ code?: boolean }): string {
   const text = cyfEsc(o.shown ?? o.value), at = `data-copy-of="${cfId(o.name, o.value)}" data-names="off" ${o.ltr === false ? 'dir="auto"' : 'dir="ltr"'}${o.id ? ` id="${cyfEsc(o.id)}"` : ""}`;
-  return `<div class="lo-copybox${o.long ? " long" : ""}">${o.long ? `<pre${o.cls ? ` class="${cyfEsc(o.cls)}"` : ""} tabindex="0" aria-label="${cyfEsc(o.name)}" ${at}>${text}</pre>` : `<output ${at}>${text}</output>`}${copyIconHtml(t, o)}</div>`;
+  return `<div class="lo-copybox${o.long ? " long" : ""}">${o.long ? `<pre${o.cls ? ` class="${cyfEsc(o.cls)}"` : ""} tabindex="0" aria-label="${cyfEsc(o.name)}" ${at}>${o.code ? `<code>${text}</code>` : text}</pre>` : `<output ${at}>${text}</output>`}${copyIconHtml(t, o)}</div>`;
 }
 /** Lines that belong together, such as the account details to pay to: an icon for each line and one for all, with the lines' names. */
 export function copyLinesHtml(t: CfT, name: string, lines: readonly CopyWhat[]): string {
