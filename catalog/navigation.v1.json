@@ -849,6 +849,7 @@
    "rule": "Every emulator is listed once: on_trail (it joins through ScreenTrail, deviceTrail or BrowserTrail and calls seen() after every draw), one_place (a page with no places to move between, with the reason), own_way (a device that goes back its own way, with how) or due (what is still to join, with the build section it joins in). tests/test_history.py checks it; a build section's row of table 102.10 is done only when nothing due names that section.",
    "on_trail": [
     "website",
+    "jobs-desk",
     "jobs-person",
     "browser-frame",
     "account-site",

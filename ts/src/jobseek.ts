@@ -109,6 +109,8 @@ export class LiveSeek {
     const t = this.H.today(), l = this.lines.find((x) => x.person === person && x.org === org && (x.kind === "job" || x.kind === "shift") && x.proof === "employer"); if (!l) return jsNo("not_worked"); if (!jbWhole(stars, 1) || stars > JOBS.reviews.most) return jsNo("marks"); if (jbContact(words) !== null) return jsNo("contact");
     const mine = new Set(this.lines.filter((x) => x.person === person && x.org === org).map((x) => x.id)); if (this.rated.some((r) => r.org === org && mine.has(r.line) && jbDays(r.day, t) < 365)) return jsNo("twice"); this.rated.push({ org, line: l.id, stars, day: t, words: words.trim(), answer: "" }); return { ok: true };
   }
+  /** The business answers what somebody wrote; the rating itself never changes and nobody learns who wrote it. Only while ratings show. */
+  reply(by: string, org: string, words: string, answer: string): JbRes { if (!this.H.may(by, org, JOBS.job.approve)) return jsNo("not_allowed"); const r = this.rating(org) && this.rated.find((x) => x.org === org && x.words === words && words); if (!r) return jsNo("gone"); if (!answer.trim()) return jsNo("words"); if (jbContact(answer) !== null) return jsNo("contact"); r.answer = answer.trim(); return { ok: true }; }
   /** Nothing below five. The average in hundredths, the words without who or when. */
   rating(org: string): { all: number; from: number; words: { words: string; answer: string }[] } | null { const l = this.rated.filter((r) => r.org === org), n = l.length; if (n < JOBS.reviews.from) return null; return { all: Math.floor((l.reduce((s, r) => s + r.stars, 0) * 200 + n) / (n * 2)), from: n, words: l.filter((r) => r.words).map((r) => ({ words: r.words, answer: r.answer })).sort((a, b) => (a.words < b.words ? -1 : 1)) }; }
 }

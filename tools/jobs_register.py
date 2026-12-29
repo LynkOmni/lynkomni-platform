@@ -23,6 +23,7 @@ SAYS = {
     "reviews": ("only by people who worked there", "never who wrote one", "No business can remove"),
     "agency": ("only with that person's yes for that job", "the person never pays anybody"),
     "abroad": ("licensed in both countries", "in the worker's own language", "keeps their own passport"),
+    "signs": ("Please check", "never from what they sent elsewhere", "never moves, hides, ranks or refuses anybody"),
     "figures": ("fewer than five people is hidden",),
 }
 

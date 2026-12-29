@@ -261,6 +261,12 @@
   ],
   "rule": "Work in another country is offered only by a recruiter licensed in both countries, as a person at LynkOmni checked. The contract, the costs and the worker's rights are shown in the worker's own language and read before they can apply. The worker keeps their own passport and papers."
  },
+ "signs": {
+  "kinds": ["same_words", "same_answers", "many_here"],
+  "same_least": 40,
+  "many_a_day": 5,
+  "rule": "A sign says Please check, never that somebody cheated. It is worked only from what people sent to this one business, never from what they sent elsewhere. It never moves, hides, ranks or refuses anybody, and a person can always be asked."
+ },
  "figures": {
   "group_from": 5,
   "rule": "Figures are totals. A group of fewer than five people is hidden, and the next smallest with it when only one is hidden."

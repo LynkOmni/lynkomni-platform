@@ -156,6 +156,13 @@ export class LiveJobs {
   misses(id: string): { skills: string[]; asks: string[] } {
     const a = this.app(id)!, j = this.job(a.job)!, has = new Set(a.gave.skills.map(jbKey)); return { skills: j.must.filter((s) => !has.has(jbKey(s))), asks: j.asks.filter((q) => q.must !== undefined && (q.kind === "number" ? Number(a.answers[q.id]) < Number(q.must) : a.answers[q.id] !== q.must)).map((q) => q.id) };
   }
+  /** Signs worth a look, never an accusation: the same long words as somebody else in this job, the same long answers, or many applications to this one business in a day. */
+  signs(id: string): (typeof JR.signs.kinds)[number][] {
+    const a = this.app(id)!, j = this.job(a.job)!, G = JR.signs, out: (typeof G.kinds)[number][] = [], others = this.apps.filter((x) => x.job === a.job && x.person !== a.person && !x.gone), long = (s: string): boolean => [...s].length >= G.same_least;
+    const typed = (x: JbApp): string => jbKey(j.asks.filter((q) => q.kind === "text").map((q) => x.answers[q.id] ?? "").join(" ")), words = jbKey(a.gave.note), mine = typed(a);
+    if (a.gone) return out; if (long(words) && others.some((x) => jbKey(x.gave.note) === words)) out.push("same_words"); if (long(mine) && others.some((x) => typed(x) === mine)) out.push("same_answers");
+    if (this.apps.filter((x) => x.person === a.person && x.day === a.day && this.job(x.job)?.org === j.org).length >= G.many_a_day) out.push("many_here"); return out;
+  }
   private finish(a: JbApp, by: string, end: JbEnd, reason: JbReason | null, words: string): void {
     const t = this.today(); a.end = end; a.reason = reason; a.words = words.trim(); a.answered ??= end === "withdrawn" ? null : t; a.log.push({ at: t, by, stage: end, ...(reason ? { reason } : {}), ...(words.trim() ? { words: words.trim() } : {}) });
     for (const m of this.meets) if (m.app === a.id && !m.off && (m.picked === null || m.times[m.picked]!.from > this.now())) m.off = true; for (const o of this.offers) if (o.app === a.id && (o.state === "made" || o.state === "approved")) o.state = "withdrawn";

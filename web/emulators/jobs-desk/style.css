@@ -1,0 +1,23 @@
+/* LynkJobs for a hiring team, on a phone, a tablet and a computer: original LynkOmni device bodies. Every colour is a design token. */
+.jbody { position: relative; margin-inline: auto; background: linear-gradient(160deg, var(--device-shell-edge), var(--device-shell) 30%, var(--device-glass)); box-shadow: 0 30px 60px -24px color-mix(in srgb, var(--device-glass) 60%, transparent); }
+.jbody.phone { width: 380px; height: 780px; border-radius: 52px /* hardware shape */; padding: 16px; }
+.jbody.tablet { width: 740px; height: 980px; border-radius: 30px /* hardware shape */; padding: 22px; }
+.jbody.computer { width: 1140px; height: 740px; border-radius: 20px /* hardware shape */; padding: 16px 16px 34px; }
+.jbody.phone[data-turn="sideways"] { width: 780px; height: 380px; }
+.jbody.tablet[data-turn="sideways"] { width: 1040px; height: 740px; }
+.notch { display: none; position: absolute; top: 24px; left: 50%; width: 90px; height: 22px; margin-left: -45px; border-radius: 11px /* hardware shape */; background: var(--device-glass); z-index: 2; }
+.homebar { display: none; position: absolute; bottom: 22px; left: 50%; width: 120px; height: 5px; margin-left: -60px; border-radius: 3px /* hardware shape */; background: var(--on-device-key); opacity: .5; }
+.jbody.phone[data-turn="upright"] :is(.notch, .homebar) { display: block; }
+.jscreen { position: relative; height: 100%; overflow: hidden; background: var(--bg-base); color: var(--text-primary); display: flex; flex-direction: column; font-family: var(--font-body); }
+.jbody.phone .jscreen { border-radius: 38px /* hardware shape */; } .jbody.tablet .jscreen { border-radius: 12px /* hardware shape */; } .jbody.computer .jscreen { border-radius: 8px /* hardware shape */; }
+.jscreen.dark { color-scheme: dark; }
+.jscroll { flex: 1; min-block-size: 0; overflow-y: auto; }
+.jbody.phone[data-turn="upright"] .jscreen { box-sizing: border-box; padding-block-start: 36px; } .jbody.phone[data-turn="upright"] .jscroll { padding-block-end: 24px; }
+.jbody.computer .jd { max-inline-size: 1080px; margin-inline: auto; }
+.ic { display: inline-block; width: 16px; height: 16px; vertical-align: middle; } .ic svg { width: 100%; height: 100%; display: block; }
+.jpage { display: flex; flex-direction: column; gap: 12px; padding: 14px 16px 40px; box-sizing: border-box; max-inline-size: 1080px; margin-inline: auto; }
+.jpage h1 { margin: 0; font: 700 22px var(--font-heading); overflow-wrap: anywhere; } .jpage p { margin: 0; overflow-wrap: anywhere; }
+.jhead { display: flex; align-items: center; justify-content: space-between; gap: 4px 12px; flex-wrap: wrap; } .jhead p { color: var(--text-secondary); font-size: 14px; }
+.tlogo { display: inline-flex; inline-size: 96px; } .tlogo svg { inline-size: 100%; block-size: auto; display: block; }
+.jpage > .jo-note { color: var(--text-secondary); font-size: 14px; }
+.chip { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: var(--radius-pill); font: 600 11px var(--font-body); }

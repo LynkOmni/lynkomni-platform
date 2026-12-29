@@ -7,15 +7,16 @@ import { JOBS } from "./jobs.generated.js";
 import type { JbApp, JbJob, JbKind, JbRes, LiveJobs } from "./jobslive.js";
 import type { JsProfile, LiveSeek } from "./jobseek.js";
 import type { JwShift, JwTake, JwWork, LiveWork } from "./jobwork.js";
+import { juBtn, juCard, juP, juPay, juPlace, juRow } from "./jobsui.js";
+import type { JuLook } from "./jobsui.js";
 import { noticeHtml } from "./errorbox.js";
 import { sendListHtml } from "./sendcheck.js";
 import { menuOrder } from "./navigation.js";
 
 export const JM_TABS = ["find", "apps", "work", "passport", "me"] as const;
 export type JmTab = (typeof JM_TABS)[number];
-export interface JmLook { t: (k: string, v?: Record<string, string | number>) => string; esc: (s: string) => string; lang: string; online: boolean;
-  money: (minor: number, currency: string) => string; date: (day: string) => string; when: (sec: number) => string; km: (metres: number) => string; num: (n: number) => string;
-  chip: (s: "queued" | "sent" | "confirmed") => string; country: (code: string) => string; language: (code: string) => string;
+export interface JmLook extends JuLook { km: (metres: number) => string;
+  chip: (s: "queued" | "sent" | "confirmed") => string;
   /** Seconds the place is ahead of UTC: hours worked are typed in the place's own time. */
   ahead: number;
   /** The country a new profile starts from; the person changes it. */
@@ -27,16 +28,10 @@ export interface JmState { person: string; tab: JmTab; open: string; q: string; 
 export const newJmState = (person: string, tab: JmTab = "find"): JmState => ({ person, tab, open: "", q: "", kind: "", remote: false, mine: false, answers: {}, read: false, missing: [], more: "", words: "", to: "", days: "14", pick: [], hours: { from: "", to: "" }, note: null, queue: [] });
 export interface JmEngines { H: LiveJobs; S: LiveSeek; W: LiveWork }
 
-const jmBtn = (L: JmLook, act: string, key: string, cls = "", name = ""): string => `<button type="button"${cls ? ` class="${cls}"` : ""} data-act="${L.esc(act)}"${name ? ` aria-label="${L.esc(`${L.t(key)}: ${name}`)}"` : ""}>${L.esc(L.t(key))}</button>`;
-const jmP = (L: JmLook, s: string, cls = "jo-note"): string => `<p class="${cls}">${L.esc(s)}</p>`;
-const jmRow = (cells: string[]): string => `<div class="jo-btns">${cells.filter(Boolean).join("")}</div>`;
-const jmCard = (inner: string): string => `<section class="jo-card">${inner}</section>`;
+const jmBtn = juBtn, jmP = juP, jmRow = juRow, jmCard = juCard, jmPay = juPay, jmPlace = juPlace;
 const jmEmpty = (L: JmLook, key: string, act = "", label = ""): string => jmCard(jmP(L, L.t(key), "") + (act ? jmRow([jmBtn(L, act, label, "jo-main")]) : ""));
 const jmBox = (L: JmLook, id: string, key: string, name: string, value: string, hint: string, area = false): string => `<label class="jo-field" for="${id}"><span>${L.esc(L.t(key))}</span>${area ? `<textarea id="${id}" rows="3" data-in="jo:${name}" data-draft="jobs:${name}" placeholder="${L.esc(hint)}">${L.esc(value)}</textarea>` : `<input id="${id}" data-in="jo:${name}" value="${L.esc(value)}" placeholder="${L.esc(hint)}" autocomplete="off">`}</label>`;
 
-/** The pay as people say it: from, to and for what time. */
-export function jmPay(L: JmLook, j: JbJob): string { const p = j.pay; if (p.per === "none") return L.t("jo_no_pay"); return L.t(`jo_per_${p.per}`, { pay: p.min === p.max ? L.money(p.min, p.currency) : `${L.money(p.min, p.currency)} – ${L.money(p.max, p.currency)}` }); }
-const jmPlace = (L: JmLook, j: JbJob): string => (j.where === "remote" ? `${L.t("jo_w_remote")} · ${L.country(j.country)}` : [j.town, L.country(j.country), ...(j.where === "hybrid" ? [L.t("jo_w_hybrid")] : [])].join(" · "));
 const jmOrg = (L: JmLook, E: JmEngines, j: JbJob): string => { const o = E.H.org(j.org)!; return `<bdi data-names="off">${L.esc(o.name)}</bdi>${o.checked ? ` · ${L.esc(L.t("jo_checked"))}` : ""}`; };
 
 function jmJobCard(L: JmLook, E: JmEngines, st: JmState, id: string, far: number | null, featured = false): string {

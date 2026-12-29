@@ -544,6 +544,7 @@ DEVICES = {
     "status-page": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),          # build section 6
     "booking-page": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),         # build section 8 (blueprint 64.4)
     "shop-page": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),            # build section 7 (blueprint 104)
+    "jobs-desk": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),            # build section 8B
     "jobs-person": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),          # build section 8B
     "help-center": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),          # build section 6
     "query-app": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),            # LynkQuery
