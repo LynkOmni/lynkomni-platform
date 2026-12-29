@@ -565,6 +565,7 @@
  "team": {
   "call_break_minutes": 30,
   "voicemail_seconds": 180,
+  "pins_max": 3,
   "figures": {
    "smallest": 5,
    "most_of_100": 90,

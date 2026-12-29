@@ -207,6 +207,13 @@ export class LiveInbox {
   forget(convs: readonly string[]): number { let n = 0; for (const id of convs) { const c = this.conv(id); if (!c || !c.customer) continue; for (const m of this.of(id)) { m.text = ""; if (m.fromCustomer) m.author = ""; } if (c.state !== "solved" && c.state !== "closed") c.state = "closed"; for (const m of this.of(id)) if (m.fromCustomer && !m.answeredBy) m.answeredBy = m.id; for (const h of c.history) if (h.by === c.customer) h.by = ""; c.customer = ""; c.subject = ""; n++; } return n; }
   /** What the organisation's people see: every message, notes marked. */
   staffView(conv: string): InMessage[] { return [...this.of(conv)]; }
+  /** Messages the team keeps at the top of a chat, a note included: seen by the team only, a few at most, by anyone who answers there. */
+  pins = new Map<string, { msg: string; by: string; at: number }[]>();
+  pin(conv: string, msg: string, by: string, at: number, most: number): InRes {
+    const list = this.pins.get(conv) ?? []; if (!this.of(conv).some((m) => m.id === msg)) return { ok: false, why: "conversation" }; const a = this.agents.find((x) => x.id === by); if (!a || a.gone || a.role === "observer") return { ok: false, why: "role" };
+    if (list.some((p) => p.msg === msg)) return { ok: true, again: true }; if (list.length >= most) return { ok: false, why: "pins" }; this.pins.set(conv, [...list, { msg, by, at }]); return { ok: true };
+  }
+  unpin(conv: string, msg: string): void { this.pins.set(conv, (this.pins.get(conv) ?? []).filter((p) => p.msg !== msg)); }
   /** What the customer sees on any channel or the portal: never a note. */
   customerView(conv: string): InMessage[] { return this.of(conv).filter((m) => m.kind === "public"); }
   /** The first public answer from the organisation, if any. */

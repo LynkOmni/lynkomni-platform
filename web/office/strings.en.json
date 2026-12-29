@@ -14267,5 +14267,9 @@
  "cw_fg_start": "Figures start once 5 customers wrote or called in this time.",
  "cw_fg_day": "By day",
  "cw_fg_hour": "By hour",
- "cw_fg_channel": "By channel"
+ "cw_fg_channel": "By channel",
+ "cc_pin": "Pin for the team",
+ "cc_unpin": "Unpin",
+ "cc_pinned": "Pinned for the team",
+ "cc_why_pins": "At most 3 messages are pinned. Take one away first."
 }
