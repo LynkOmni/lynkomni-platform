@@ -177,7 +177,16 @@ class QuerySee:
                 w = norm(x); g = one("select sum(shows), sum(clicks) from qy_place where owner=? and site=? and word=? and day>?", owner, site, w, day(28))
                 out.append({"line": x, "kind": "word", "word": w, "figs": s.q.keep.figures(owner, w), "now": s.q.keep._place(owner, site, w), "before": s.q.keep._place(owner, site, w, day(28)), "shows": g[0], "clicks": g[1]})
         if len(out) == 1 and out[0]["kind"] == "page" and out[0]["status"] is not None: out[0]["more"] = s._page(owner, site, at, path, day, shown)
+        if len(out) == 1 and out[0]["kind"] == "word": out[0]["more"] = s._word(owner, site, out[0]["word"], day)
         return out
+
+    def _word(s, owner, site, w, day):
+        """What the business's own figures say of one word, when it is asked for alone: [month, place, shown, clicked] of the last 12 months, the own pages found for it, and its place on each kind of device."""
+        many = lambda sql, *a: s.db.execute(sql, a).fetchall(); half = lambda a, n: (2 * a + n) // (2 * n) if n else None
+        months = many("select substr(day,1,7) m, sum(case when place_x10 is not null then place_x10*shows end), sum(case when place_x10 is not null then shows end), sum(shows), sum(clicks) from qy_place where owner=? and site=? and word=? group by m order by m desc limit 12", owner, site, w)
+        pages = many("select page, sum(case when day>=? then shows else 0 end) n, sum(case when day>=? then clicks else 0 end) c, sum(case when day<? then clicks else 0 end) b from qy_shown where owner=? and site=? and word=? and day between ? and ? group by page order by max(c, b) desc, n desc, page limit ?", *[day(27)] * 3, owner, site, w, day(55), day(0), Q.REG["table"]["words"])
+        return {"months": [[m, half(a, n) if n else None, x or 0, y or 0] for m, a, n, x, y in reversed(months)], "pages": [{"path": urllib.parse.urlsplit(p).path or "/", "shows": a, "clicks": b, "before": c} for p, a, b, c in pages],
+                "devices": {k: half(a, n) for k, a, n in many("select device, sum(place_x10*shows), sum(shows) from qy_place where owner=? and site=? and word=? and day>=? and place_x10 is not null and shows>0 group by device order by device", owner, site, w, day(27))}}
 
     def pair(s, owner, role, site, mine, other):
         """Two pages side by side: one of the business's own, and another own page, a rival's page it watches, or a page read for a page plan.

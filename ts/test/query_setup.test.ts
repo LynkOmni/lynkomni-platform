@@ -469,3 +469,8 @@ test("Home tells which pages win and lose, and one tap leads to everything about
   v.page = "ranks"; assert.ok(v.draw().includes('data-qy="onepage:/rye"')); v.f["tbin"] = ""; v.act("onepage:https://else.example/"); assert.equal(v.f["tbin"], ""); assert.equal(v.page, "ranks", "a page nobody listed is not opened");
   w.page_search = null; w.arrivals = null; v.page = "home"; assert.ok(!v.draw().includes("onepage:"));
 });
+test("everything about one word: from its place, its search numbers, months, pages, devices, plan and labels", () => {
+  const { v, w } = make(), plain = (x: string): string => x.replace(/[\u2066\u2069]/g, ""); v.page = "ranks"; assert.ok(v.draw().includes('data-qy="oneword:rye bread"')); v.act("oneword:rye bread"); assert.equal(v.page, "tools"); assert.equal(v.f["tbin"], "rye bread"); const h = plain(v.draw());
+  for (const x of [W["qy_searches"]!, W["qy_sp_months"]!, W["qy_ps_top"]!, W["qy_kd"]!, W["qy_wp"]!, "Place: 1.2 · shown 620, clicked 31", "How hard: 53 of 100"]) assert.ok(h.includes(x), x); assert.ok(JSON.stringify(v.doc("en", "ltr")).includes("shown 620, clicked 31"));
+  v.f["tbin"] = "never followed"; v.act("table"); assert.ok(!v.draw().includes(W["qy_kd"]!)); v.who = "Lina"; v.page = "ranks"; assert.ok(v.draw().includes("oneword:")); assert.ok(w.live.followed(w.site).length > 0);
+});

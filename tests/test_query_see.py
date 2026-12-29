@@ -83,6 +83,14 @@ class See(unittest.TestCase):
             with self.assertRaises(ValueError): pair(*bad)
         with self.assertRaises(PermissionError): pair("/rye", "/", "client")
 
+    def test_everything_about_one_word(self):
+        """24 December 2026. November: phone 5.0 of 10 and computer 2.0 of 30 = 2.75, half up 2.8; December: phone 3.1 (10), computer 4.0 (10) = 3.55, half up 3.6; one day without a place still counts what was shown."""
+        db = self.q.db.execute; put = lambda d, dev, x, n, c: db("insert into qy_place values('m',?,'plain loaf',?,?,?,?,?)", (S, dev, d, x, n, c)); T0 = T
+        for r in (("2026-11-25", "phone", 50, 10, 1), ("2026-11-25", "computer", 20, 30, 2), ("2026-12-20", "phone", 31, 10, 4), ("2026-12-20", "computer", 40, 10, 0), ("2026-12-21", "phone", None, 5, 0)): put(*r)
+        for p, d, n, c in (("/loaf", "2026-12-20", 15, 4), ("/loaf", "2026-11-10", 9, 2), ("/old", "2026-11-10", 30, 6), ("/far", "2026-09-01", 9, 9)): db("insert into qy_shown values('m',?,?,'plain loaf',?,?,?)", (S, f"https://{S}{p}", d, n, c))
+        r = self.q.see.table("m", "staff", S, ["Plain  Loaf"], T0)[0]; self.assertEqual(r["more"], {"months": [["2026-11", 28, 40, 3], ["2026-12", 36, 25, 4]], "pages": [{"path": "/old", "shows": 0, "clicks": 0, "before": 6}, {"path": "/loaf", "shows": 15, "clicks": 4, "before": 2}], "devices": {"computer": 40, "phone": 31}})
+        self.assertNotIn("more", self.q.see.table("m", "staff", S, ["plain loaf", "tea"], T0)[0]); self.assertEqual(self.q.see.table("m", "staff", S, ["never seen"], T0)[0]["more"], {"months": [], "pages": [], "devices": {}})
+
     def test_many_pages_and_words_side_by_side(self):
         """24 December 2026. /rye: 5 visits yesterday, 7 thirty days ago; a word brings 3 of 40 shows."""
         import datetime as dt
