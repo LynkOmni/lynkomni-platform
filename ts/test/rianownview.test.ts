@@ -42,3 +42,9 @@ test("a computer too weak for a chat model still lets devices in and offers the 
   const some = weak(full.speech!.slice(2)); for (const w of ["rn_own_weak", "rn_own_on", "rn_own_devices", "rn_own_near"]) assert.ok(some.includes(W[w]!), w); for (const w of ["rn_own_help", "rn_own_hours", "rn_own_ear", "rn_own_eye"]) assert.ok(!some.includes(W[w]!), w);
   assert.ok(!weak([]).includes(W["rn_own_on"]!)); assert.ok(weak([]).includes(W["rn_own_weak"]!));
 });
+test("the app on the shop's computer reads the records for the phones' questions, and goes on when one fails", async () => {
+  const said: { do: string; args: Record<string, unknown> }[] = [], asks: unknown[] = [{ id: 1, role: "cashier", branch: "", person: "c1", question: "Rice?" }, null, { id: 2, role: "owner", branch: "", person: "o1", question: "bad" }, "off"]; let rests = 0;
+  const d = new RnOwnDoor(async (b) => { said.push(b); if (b.do === "tell") return { ok: true }; const ask = asks.shift(); return ask === "off" ? null : { ok: true, ask }; }, "o1", () => undefined);
+  await d.serve((a) => { if (a.question === "bad") throw new Error("x"); return [{ name: a.role, text: a.question }]; }, () => !asks.length && rests > 0, async () => { rests++; });
+  assert.deepEqual(said.filter((x) => x.do === "tell").map((x) => x.args), [{ id: 1, rows: [{ name: "cashier", text: "Rice?" }] }, { id: 2, rows: [] }]); assert.equal(rests, 1);
+});

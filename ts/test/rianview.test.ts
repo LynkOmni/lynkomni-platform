@@ -55,6 +55,10 @@ test("the shop's own approved answers are given with no model: opening hours, in
   const { v, asked } = make("x", { business: () => A.approved("en") }); await v.send("When do you open?"); assert.match(v.html(), /We open from 9:00 to 17:00/); assert.match(v.html(), /Your business&#39;s own answer|Your business's own answer/); assert.equal(asked.length, 0);
 });
 
+test("a question that names no record goes on with the records of the one before it", async () => {
+  const asked: string[] = [], model: RnModel = async function* (p) { if (rxmIsLook(p)) { yield '{"kind":"none"}'; return; } asked.push(JSON.stringify(p.messages.at(-1))); yield "Done."; }, { v } = make("", { models: { flex: model, volt: model }, records: (q) => (/Contoso/.test(q) ? [{ name: "Owed to you", text: "Invoice INV-7 · Contoso · 120 EUR" }] : []) });
+  await v.send("Is Contoso a good customer in your view?"); await v.send("Write them a kind reminder"); assert.equal(asked.length, 2); assert.match(asked[1]!, /INV-7/); await v.send("Now tell me a joke"); assert.doesNotMatch(asked[2]!, /INV-7/);
+});
 test("the meaning finder offers its choices only where no model answers, and never stands in the way", async () => {
   const seen: string[] = [], near = async (q: string) => { seen.push(q); return [["p", 0, 6400]] as [string, number, number][]; }, pack = [{ id: "p", qs: ["How do I give money back?"], a: "Open the sale and choose Refund.", source: "help" }], q = "Reimburse someone please";
   const works = make("Fine.", { near, pack }); await works.v.send(q); assert.deepEqual([seen.length, works.asked.length], [0, 1]);

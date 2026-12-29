@@ -7,13 +7,14 @@ from core.rian_photo import PHOTO
 from core.rian_zap import ZAP
 from services import rian_ears, rian_host
 
-MOST = 20_000
+MOST = 100_000
 NEEDS = {rian_ears.EYE: PHOTO["second"]["memory_gb"], rian_ears.FINDER: ZAP["finder"]["memory_gb"]}   # what this computer is too small for is not offered
 
 
 class Door:
-    """sources() -> where parts of a speech model come from (services/rian_package.py fetch). origin: the address of the app's own page."""
-    def __init__(self, shop, address, origin, sources=lambda: [], port=0):
+    """asks: services/rian_asks.py Asks, whose read is the shop's records. sources() -> where parts of a speech model come from (services/rian_package.py fetch). origin: the address of the app's own page."""
+    def __init__(self, shop, address, origin, sources=lambda: [], port=0, asks=None):
+        self.asks = asks
         self.shop, self.address, self.origin, self.sources, self.key, self.last = shop, address, origin, sources, secrets.token_urlsafe(32), {}
         door = self
 
@@ -63,6 +64,10 @@ class Door:
         role = h.people.get(person, {}).get("role")
         if role != "owner":
             return {"ok": False, "why": "role"}
+        if do == "asked" and self.asks:                                       # the page waits here; how things stand is not said each time
+            return {"ok": True, "ask": self.asks.next()}
+        if do == "tell" and self.asks:
+            return self.asks.tell(a["id"], a["rows"])
         if do == "turn":
             r = s.switch(role, a["on"] is True, s.host.beside)
             if r["ok"] and h.on:

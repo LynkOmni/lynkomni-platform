@@ -5,6 +5,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 from core import rian_speech  # noqa: E402
 from identity.offline import DeviceKey  # noqa: E402
+import threading, time  # noqa: E402
+from services.rian_asks import Asks  # noqa: E402
 from services import rian_door as D, rian_ears as E, rian_host as H, rian_package as P, rian_shop as S  # noqa: E402
 from tests.test_rian_host import PEOPLE, records  # noqa: E402
 
@@ -32,6 +34,12 @@ class RianDoor(unittest.TestCase):
                 self.call("state", **bad)
             self.assertEqual(404, e.exception.code); e.exception.close()
         self.assertEqual({"ok": False, "why": "role"}, self.call("state", person="ama")); self.assertEqual("role", self.call("turn", person="nobody", on=True)["why"]); self.assertEqual("unknown", self.call("rm")["why"]); self.assertEqual("unknown", self.call("turn")["why"])
+
+    def test_the_app_gives_the_records_for_a_phones_question_through_the_door(self):
+        self.assertEqual("unknown", self.call("asked")["why"]); self.door.asks = asks = Asks(5); got = []; self.assertEqual("role", self.call("asked", person="ama")["why"])
+        page = threading.Thread(target=lambda: (lambda q: self.call("tell", id=q["id"], rows=[{"name": q["role"], "text": q["question"]}]))(self.call("asked")["ask"])); page.start()
+        while asks.app_at is None: time.sleep(0.01)
+        got = asks.read("cashier", "Huye", "ama", "How much rice?"); page.join(5); self.assertEqual([{"name": "cashier", "text": "How much rice?"}], got)
 
     def test_a_weak_computer_is_offered_only_the_small_parts_that_fit(self):
         self.shop.facts = lambda: {"memory_gb": 3, "free_disk_gb": 100}; s = self.call("state")["state"]; self.assertEqual((True, []), (s["weak"], s["speech"]))
