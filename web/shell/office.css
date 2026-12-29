@@ -254,4 +254,4 @@ button.fcm-c:focus-visible { outline: 3px solid var(--focus-ring); outline-offse
 :where(ul.rows > li) { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; justify-content: space-between; padding-block: 10px; border-bottom: 1px solid var(--border-subtle); }
 .bo-needs { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0 16px; }
 /* what customers read about an offer (ts/src/pageedit.ts): long boxes take the whole width, lists stand side by side */
-.pg-wide, .pg-wide textarea, .pg-lists textarea { inline-size: 100%; max-inline-size: none; } .pg-lists { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 8px 16px; margin-block-end: 12px; }
+.acl-form:has(> label > #pg_cat) { align-items: start; } .pg-wide, .pg-wide textarea, .pg-lists textarea { inline-size: 100%; max-inline-size: none; } .pg-lists { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 8px 16px; margin-block-end: 12px; }
