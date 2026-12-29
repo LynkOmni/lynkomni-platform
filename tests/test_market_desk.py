@@ -50,7 +50,7 @@ class Figures(Care):
         look("Rice 5KG!", 4); f = self.k.figures(self.m, DAY0); self.assertEqual((f["words"], f["few_words"]), ([], True)); self.assertNotIn("rice", json.dumps(list(self.k.words.values())))
         look("rice 5kg", 1, 1); self.assertEqual(self.k.figures(self.m, DAY0 + D)["words"], [{"word": "rice 5kg", "visits": 5}])                                         # 4 + 1
         look("0788 123 456", 9); look("me@shop.example", 9); look("x" * 61, 9); self.assertEqual(len(self.k.figures(self.m, DAY0 + D)["words"]), 1)
-        other = "m2"; self.p.business.create(other, "Other", "shop", "XX", "USD", now=T0); self.assertEqual(self.k.figures(other, DAY0 + D), {"days": 28, "items": [], "words": [], "few_words": False, "add_words": []})
+        other = "m2"; self.p.business.create(other, "Other", "shop", "XX", "USD", now=T0); self.assertEqual(self.k.figures(other, DAY0 + D), {"days": 28, "standing": [{"kind": k, "n": None, "of": None} for k in ("late", "refused", "problem")], "items": [], "words": [], "few_words": False, "add_words": []})
         self.assertEqual(self.k.figures(self.m, DAY0 + 29 * D)["words"], [])                                                                                             # 28 days later it is gone
 
     def test_help_with_an_item_comes_from_its_own_facts_and_changes_nothing(self):

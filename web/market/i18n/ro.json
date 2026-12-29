@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "3d7002aeea32fae5117468141f36922c5ee9ef4b511650ac7cb0fd664b865644",
+ "source_sha256": "9c7b05b5a11da00f85d8c6a74390e99318f4cda51b06147ae9f7a3127d59aa68",
  "texts": {
   "mk_accept": "Accept",
   "mk_add": "Adăugați în coș",
@@ -659,7 +659,6 @@
   "mko_a_how": "Acum nu plătiți nimic. Când sosește, magazinul vi-l păstrează {n} zile, la prețul de azi sau mai mic.",
   "mko_a_no": "Acest magazin nu trimite aceste articole în: {country}.",
   "mko_a_soon": "În curând în țara dvs.",
-  "mko_a_sum": "Costuri de import",
   "mko_a_tax": "Taxă pe import",
   "mko_a_title": "Comandate în avans",
   "mko_after": "Magazinul păstrează articolul nou pentru dumneavoastră. Îl primiți când cel vechi ajunge la magazin.",

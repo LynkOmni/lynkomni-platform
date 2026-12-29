@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "3d7002aeea32fae5117468141f36922c5ee9ef4b511650ac7cb0fd664b865644",
+ "source_sha256": "9c7b05b5a11da00f85d8c6a74390e99318f4cda51b06147ae9f7a3127d59aa68",
  "texts": {
   "mk_accept": "Aceitar",
   "mk_add": "Adicionar à cesta",
@@ -659,7 +659,6 @@
   "mko_a_how": "Agora não paga nada. Quando chegar, a loja guarda-o para si durante {n} dias, ao preço de hoje ou mais baixo.",
   "mko_a_no": "Esta loja não envia estes artigos para: {country}.",
   "mko_a_soon": "Em breve no seu país.",
-  "mko_a_sum": "Custos de importação",
   "mko_a_tax": "Imposto de importação",
   "mko_a_title": "Encomendado antes",
   "mko_after": "A loja guarda o novo para si. Recebe-o assim que a loja tiver o antigo.",
