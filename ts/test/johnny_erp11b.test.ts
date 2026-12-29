@@ -11,7 +11,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { LiveBooks } from "../src/acclive.js";
-import { LiveCash, cfPayrollFrom, cfHash } from "../src/cashlive.js";
+import { cfMoneyNow, LiveCash, cfPayrollFrom, cfHash } from "../src/cashlive.js";
 import { readStatement } from "../src/statements.js";
 import { statementRows } from "../src/accview.js";
 import { fileHash } from "../src/glbank.js";
@@ -84,6 +84,10 @@ test("ERP-11B (standalone): the cash position by account and currency, a 13-week
   // Only an owner, manager or accountant reads; every look is logged, refusals included.
   assert.equal(cash.view("lee"), false); assert.equal(cash.view("johnny"), true);
   assert.deepEqual(cash.log.map((l) => [l.who, l.ok]), [["lee", false], ["johnny", true]]);
+
+  // What LynkAssist reads: the same balances account by account, and what customers owe, which is the customers account to the cent.
+  assert.deepEqual(cfMoneyNow(cash.books, DAY).map((a) => [a.code, a.currency, a.amount]), cash.position(DAY).map((a) => [a.code, a.currency, a.balance]));
+  assert.ok(cash.books.openInvoices().length > 0); assert.equal(cash.books.openInvoices().reduce((s, x) => s + x.left, 0), cash.books.balance("1100"));
 
   // 1. The position: each account in its own currency, its last approved reconciliation, what the bank has that the books do not.
   const pos = cash.position(DAY);

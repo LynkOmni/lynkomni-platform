@@ -1,5 +1,5 @@
 """LynkRian Crux (catalog/rian.v1.json, core/rian.py): what is kept, what is refused and who pays, each figure worked by hand."""
-import json, os, subprocess, sys, unittest
+import io, json, os, subprocess, sys, unittest
 
 from core import rian as R
 from services.rian_chat_runner import request  # noqa: E402
@@ -42,6 +42,25 @@ class Rian(unittest.TestCase):
 
     def test_the_minutes_of_a_day_and_of_a_week_may_stand_in_a_sum(self):
         self.assertEqual([R.work_out("3 * (10080 / 5)", {}, [3, 5]), R.work_out("1440 / 5", {}, [5]), R.work_out("10081 / 5", {}, [5])], [6048, 288, None])
+
+    def test_the_days_between_two_dates_are_counted_for_a_sum(self):
+        docs = [{"name": "Rule", "text": "A loan paid back late costs 2,000 RWF for each day after the due day."}, {"name": "Loan", "text": "Paul owes 150,000 RWF. The due day is 12 June."}]
+        facts = '{"facts":[{"name":"fee","value":"2,000","passage":1},{"name":"loan","value":"150,000","passage":2}]}'
+        seen = []
+
+        def model(sum_):
+            def ask(p):
+                seen.append(p["user"])
+                return again(p, job) or {"plan": '{"asks":[{"ask":"total","kind":"number"}]}', "read": facts}.get(p["kind"]) or json.dumps({"sum": sum_})
+            return ask
+        for sum_, want, left in (("F2 + F1 * 6", "162000", False), ("F2 + F1 * 8", "166000", True), ("F2 + F1 * 17", None, False)):   # 150,000 + 6 x 2,000
+            seen.clear()
+            job = R.start("How much must Paul pay on 18 June?", docs, "business_computer")
+            R.run(job, model(sum_))
+            self.assertEqual(want, R.answer(job)["asks"][0].get("value"), sum_)        # 17 stands nowhere: refused
+            self.assertTrue(any("12 June to 18 June are 6 days, or 7 when" in x for x in seen))
+            self.assertEqual(left, any("does not use these numbers" in x and "12 (" in x for x in seen), sum_)   # only the 6 stands for the two dates; for an 8 the date is shown to the careful model
+        self.assertEqual((), tuple(R.day_gaps("Total?", ("From 27 February to 2 March.",))))      # differs in a leap year: never guessed
 
     def test_files_are_current(self):
         self.assertEqual(subprocess.run([sys.executable, os.path.join(ROOT, "tools", "rian_vectors.py"), "--check"]).returncode, 0)
@@ -134,6 +153,16 @@ class Rian(unittest.TestCase):
         a = {"tries": [{"key": "1/1", "sum": "F2 * F1 - F3"}] * 2}
         self.assertFalse(R._only_a_step(a, {"key": "2/1", "sum": "F1 - F3"}))                                                 # the same letters, but no step of that sum
         self.assertTrue(R._only_a_step(a, {"key": "2/1", "sum": "F2*F1"})); self.assertFalse(R._only_a_step({"tries": a["tries"][:1]}, {"key": "2/1", "sum": "F2*F1"}))
+
+    def test_a_result_worked_out_in_the_head_is_asked_for_as_a_sum(self):
+        from tools import rian_vectors as V
+        whole, never = [V.job(*x) for x in V.HEAD]
+        told = [[("which stands nowhere in the passages" in s["prompt"]["user"]) for s in j["steps"] if s["prompt"]["kind"] == "sum"] for j in (whole, never)]
+        self.assertEqual([False, True, False, True, False, True], told[0][:6]); self.assertEqual("6048", whole["answer"]["asks"][0]["value"])
+        self.assertEqual(("unsure", R.D["spell_max"]), (never["answer"]["asks"][0]["outcome"], sum(told[1])))                 # its bare result never becomes an answer
+        for reply, loose in (("172.8 + 7.5", ["172.8", "7.5"]), ("F1 * 10080 / F2", []), ("about 6048", []), ("", [])):
+            j = R.start("How many litres?", V.WATER, "business_computer"); j.update(state="working", facts=[{"name": "a", "value": "3", "passage": 1}, {"name": "b", "value": "5", "passage": 1}], asks=[{"ask": "How many litres?", "kind": "number", "tries": [], "outcome": None, "why": None}])
+            self.assertEqual(loose, R._loose(j, {"sum": reply}), reply)
 
     def test_a_check_that_forgot_to_round_or_cannot_be_read_costs_no_answer(self):
         from tools import rian_vectors as V
@@ -238,6 +267,11 @@ class Rian(unittest.TestCase):
         m.open = Slow(); self.assertEqual(m({"kind": "sum", "try": 2, "careful": True, "system": "", "user": ""}), "")
 
     def test_the_runner_calls_only_this_computer(self):
+        for made, kind, careful, want in (({}, "sum", True, (False, None, None)), ({"brief": 400}, "sum", False, (True, 400, None)), ({"brief": 400}, "read", False, (False, None, None)), ({"effort": "low"}, "sum", True, (None, None, "low"))):
+            x, sent = LocalModel(8080, **made), []
+            x.open = type("O", (), {"open": lambda s, r, timeout: sent.append(json.loads(r.data)) or io.BytesIO(b'{"choices":[{"message":{"content":"{}","reasoning_content":"never read"}}]}')})()
+            self.assertEqual("{}", x({"kind": kind, "try": 2, "system": "", "user": "", "careful": careful})); ways = sent[0]["chat_template_kwargs"]
+            self.assertEqual(want, (ways.get("enable_thinking"), sent[0].get("reasoning_budget_tokens"), ways.get("reasoning_effort")))   # short thinking only where something is worked out
         self.assertTrue(request(LocalModel(8080), {}).full_url.startswith("http://127.0.0.1:8080/"))
         for bad in ("8080/@evil.example", 80, 70000):
             with self.assertRaises(ValueError): LocalModel(bad)

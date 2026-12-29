@@ -1,5 +1,6 @@
 import { test } from "node:test"; import assert from "node:assert/strict"; import { readFileSync } from "node:fs"; import { fileURLToPath } from "node:url";
-import * as R from "../src/rianchat.js"; import type { RcPlan } from "../src/rianchoice.js";
+import * as R from "../src/rianchat.js";
+import { rtmDays } from "../src/riancontract.js"; import type { RcPlan } from "../src/rianchoice.js";
 const V = JSON.parse(readFileSync(fileURLToPath(new URL("../../../contract/vectors/rian-chat.v1.json", import.meta.url)), "utf8"));
 test("whole chats agree step by step", () => {
   for (const [name, steps] of Object.entries(V.runs as Record<string, [unknown[], unknown, unknown][]>)) {
@@ -31,8 +32,21 @@ test("an answer that goes round in circles stops, and someone else's figure is n
   for (const [c, recs, want, beside] of V.other_name) { assert.deepEqual(R.rhOtherName(c, 1, recs), want, c.turns[0].text); assert.deepEqual(R.rhBeside(c, 1, recs), beside, c.turns[1].text); } assert.match(V.other_name.find((x: [{ turns: { text: string }[] }]) => x[0].turns[0]!.text.includes("sugar"))[3].line, /Grace Banda/); assert.match(V.other_name[0][2].line, /Alice Uwase 84,000/); assert.equal(V.other_name[1][2], null);
 });
 test("the model is told when no passage holds a word of the question", () => {
+  for (const [q, [known, unknown, rest], want] of V.papers) { assert.deepEqual(R.rhCodes(q, V.papers_shop), { known, unknown, rest }, q); assert.deepEqual(R.rhStanding(q, V.papers_shop), want, q); }
+  for (const [c, want] of V.papers_asked) assert.deepEqual(R.rhAsked(c, 1, [{ name: "Today", text: V.papers_shop[0] }]), want);
   for (const [q, t, want] of V.standing) assert.deepEqual(R.rhStanding(q, t), want, q);
   for (const [q, t, want] of V.unnamed) assert.equal(R.rhUnnamed(q, t), want, q); assert.deepEqual(V.unnamed.map((x: unknown[]) => x[2]), [true, false, false, true, true, false, false, false, false]);
+});
+test("the days a question speaks of are counted by LynkOmni, and a wrong count is held back", () => {
+  for (const [q, want] of V.dates) assert.deepEqual(rtmDays(q, "2026-12-29"), want, q);
+  for (const [q, a, asks, want, where, beside] of V.counted) {
+    const c = R.rhNew("c", "u", "2026-12-29"); R.rhSay(c, q, "2026-12-29", true); assert.deepEqual(R.rhPrompt(c, "English", V.counted_shop), asks, q);
+    R.rhWrite(c, a, "records", V.counted_shop); R.rhFinish(c, "records", "volt", "device", V.counted_shop); assert.deepEqual(c, want, q); assert.deepEqual(R.rhWhere(c, 1, V.counted_shop), where, q); assert.deepEqual(R.rhDaysBeside(c, 1), beside, a);
+  }
+  assert.deepEqual(V.counted.map((x: [string, string, unknown, { turns: { state: string }[] }]) => x[3].turns[1]!.state), ["done", "held", "done", "done", "done", "done", "done", "done", "done", "done", "done", "held"]);
+});
+test("a change by a percent is written out for the model, in either order of the sign", () => {
+  for (const [q, want] of V.percent) assert.deepEqual(R.rhPercentNotes(q), want, q); assert.deepEqual(V.percent.map((x: [string, string[]]) => x[1].length), [1, 1, 1, 2, 1, 0, 0, 1]); assert.match(V.percent[0][1][0], /10% less is FIGURE \* 0\.9;/);
 });
 test("sentences, the room of a long chat and the prompt agree", () => {
   for (const [t, w, want] of V.sentences) assert.deepEqual(R.rhSentences(t, w), want, t);
@@ -45,4 +59,15 @@ test("history, deleting and drafts agree", () => {
   const s = structuredClone(V.stores); for (const [i, w, want] of V.deletes) assert.equal(R.rhDelete(s, i, w), want); assert.deepEqual(s, V.gone);
   for (const [k, o, r, want] of V.drafts) assert.deepEqual(R.rhTurnInto(V.chats.g, k, o, r), want);
   const c = structuredClone(V.chats.a); assert.equal(R.rhRename(c, "joe", "x"), false); assert.equal(R.rhRename(c, "ama", "  Rent   talk "), true); assert.equal(c.title, "Rent talk"); assert.deepEqual(R.rhSay(c, "hi", "2026-12-25", false), { ok: false, why: "adults_only" });
+});
+test("figures written with a comma are read, and a wrong one is held back in every way of writing", () => {
+  for (const [a, turn, where] of V.comma) { const c = R.rhNew("p", "x", "2026-12-29", true, ","); R.rhSay(c, "Wer schuldet uns was, und bei 10% weniger?", "2026-12-29", true); R.rhWrite(c, `${a} `, "records", V.comma_shop); R.rhFinish(c, "records", "volt", "device", V.comma_shop); assert.deepEqual(c.turns[1], turn, a); assert.deepEqual(R.rhWhere(c, 1, V.comma_shop), where, a); }
+  assert.deepEqual(V.comma.map((x: [string, { state: string }]) => x[1].state), ["done", "held", "done", "held", "done", "done", "done"]);
+});
+test("LynkOmni's own sums stand beside an answer about a percent that holds none of them", () => {
+  for (const [q, a, want] of V.percent_beside) { const c = R.rhNew("p", "x", "2026-12-29"); R.rhSay(c, q, "2026-12-29", true); R.rhWrite(c, `${a} `, "records", V.percent_shop); R.rhFinish(c, "records", "volt", "device", V.percent_shop); assert.deepEqual(R.rhPercentBeside(c, 1, V.percent_shop), want, q); }
+});
+test("one invoice with the figure of another is no checked answer", () => {
+  for (const [a, state, want] of V.other_paper) { const c = R.rhNew("p", "x", "2026-12-29"); R.rhSay(c, "Who is late?", "2026-12-29", true); R.rhWrite(c, `${a} `, "records", V.owed); R.rhFinish(c, "records", "volt", "device", V.owed); assert.equal((c.turns[1] as { state: string }).state, state, a); assert.deepEqual(R.rhOtherPaper(c, 1, V.owed), want, a); }
+  assert.deepEqual(V.other_paper.map((x: [string, string, { value: string } | null]) => x[2]?.value ?? null), [null, "INV-201", "INV-202", null, null, null, null, null, "INV-202"]);
 });

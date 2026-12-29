@@ -27,6 +27,12 @@ MONTHS = ["Combien de loyer paie Marc de février à juillet en tout ?", "From N
 MINUTES = ["The wedding lasts 7 hours and 20 minutes.", "5h20min", "7小时20分钟", "saa 7 na dakika 20", "amasaha 7 n'iminota 20", "7 heures 20 minutes", "۷ ساعت و ۲۰ دقیقه", "7 часов 20 минут", "7 時間 20 分", "first 7 hours; 7 hours and 20 minutes", "7 hours, 20 people", "7 hours 75 minutes", "17.5 hours 20 minutes", ""]
 
 
+GAPS = (("How much must Paul pay on 18 June?",("A loan paid back late costs 2,000 RWF for each day after the due day.","Paul owes 150,000 RWF. The due day is 12 June.")),
+ ("How much must the customer pay in all if they pay on 30 March?",("Invoice of 1 March: 800,000 RWF, due on 15 March.",)),
+ ("What does the car cost?",("Rent from 28 December 2026 to 3 January 2027, 40 EUR a day.",)),("What does the car cost?",("Rent from 27 February to 2 March.",)),("What does it cost?",("Von 3. März bis 12. März, 40 EUR.",)),
+ ("Total?",("3月1日から3月5日まで",)),("Cost?",("Open from 3 to 12 March.",)),("Cost?",("Séjour du 3 au 12 mars, 40 EUR.",)),("Cost?",("vom 3. bis 12. März 2027",)),("Cost?",("March 3-12, 2027",)),("Cost?",("del 3 al 12 de marzo",)),("Cost?",("Bought 5 on 12 March.",)),("Cost?",("room 2 - 12 March, 3 May 2027",)),("Cost?",("3–12 марта",)),("Cost?",("от 3 до 12 марта",)),("When does it end?",("It ends on 30 June 2027. Grace started on 1 February 2026.",)))
+
+
 def _case(question, docs, facts, sides, sums):
     """One question with the figures a model read, what it said changes hands, and its sums one after the other."""
     return (question, [{"name": f"P{i}", "text": t} for i, t in enumerate(docs)], "business_computer", None,
@@ -117,6 +123,9 @@ _sums = lambda *x: [json.dumps({"sum": v}) for v in x]  # noqa: E731
 STEP = [*[("How much did the seller gain on the tomatoes in all?", [{"name": "Note", "text": "The seller bought 30 crates of tomatoes at 8,000 RWF a crate. 4 crates rotted. She sold the rest at 11,500 RWF a crate."}], "business_computer", None,
            [_plan("How much did the seller gain on the tomatoes in all?", "number"), _read(("bought", "30", 1), ("cost", "8,000", 1), ("rotted", "4", 1), ("price", "11,500", 1))] + _sums("(F1 - F3) * F4 - F1 * F2", "(F1 - F3) * F4 - F1 * F2", *end))
           for end in (("(F1 - F3)", "((F1 - F3) * F4) - (F1 * F2)", "(F1 - F3) * F4 - F1 * F2"), ("(F1 - F3) * F4", "(F1 - F3) * F4", "(F1 - F3)", "F1 - F3"), ("F1 * F2", "F1 - F3 + 0", "F4 - F1"))]]   # a careful sum that is only one step of another: asked once more, and what comes then counts
+WATER = [{"name": "Report", "text": "A pipe loses 3 litres every 5 minutes. A litre costs 2 RWF."}]
+HEAD = [("How many litres are lost in a week?", WATER, "business_computer", None, [_plan("How many litres are lost in a week?", "number"), _read(("litres", "3", 1), ("minutes", "5", 1))] + _sums(*x))
+        for x in (("6048", "F1 * (7 * 24 * 60 / F2)", "864 * 7", "F1 / F2 * 60 * 24 * 7", "6048", "F1 * 10080 / F2", "F1 * 10080 / F2"), ("6048", "6048", "6048", "6048", "6048", "6048", "6048"))]   # a result from the head: the model writes it out once more, at most spell_max times
 GYM = [{"name": "Tarifas", "text": "La cuota es de 18 euros al mes. Los dos primeros meses cuestan la mitad. La inscripción cuesta 25 euros y se paga una sola vez."}]
 SALE = [{"name": "Contrato", "text": "O salário fixo é de 700 euros. A vendedora recebe 4% das vendas acima de 10.000 euros."}, {"name": "Vendas", "text": "Em junho vendeu 16.500 euros. Dois clientes devolveram mercadoria no valor de 1.500 euros, que não conta."}]
 PARTS = [*[("¿Cuánto paga la clienta por el primer año completo?", GYM, "business_computer", None,   # half said as a word: named to the model, and looked for in an agreed sum
@@ -213,9 +222,9 @@ def files():
     known = {k: R.Fraction(v) for k, v in KNOWN.items()}
     text = lambda v: None if v is None else f"{v.numerator}/{v.denominator}"  # noqa: E731
     cases = {"numbers": [[t, d, text(R.number(t, d))] for t, d in NUMBERS], "texts": [[t, d, [text(v) for v in R.numbers_in(t, d)]] for t in TEXTS for d in (".", ",")],
-             "clock": [[t, [[s, x, y, f"{h.numerator}/{h.denominator}"] for s, x, y, h in R.clock_spans(t)]] for t in CLOCK], "months": [[t, [list(x) for x in R.months_between(t)]] for t in MONTHS], "minutes": [[t, R._minutes_beside(t)] for t in MINUTES], "decimals": [[t, R.own_decimal(t)] for t in DECIMALS], "home": [[*x, R.home_decimal(*x), R.own_decimal(["2.900"], R.home_decimal(*x)), R.own_decimal(["2.900 and 3.75"], R.home_decimal(*x))] for x in HOMES],
+             "day_gaps": [[q, t, R.day_gaps(q, tuple(t))] for q, t in GAPS], "clock": [[t, [[s, x, y, f"{h.numerator}/{h.denominator}"] for s, x, y, h in R.clock_spans(t)]] for t in CLOCK], "months": [[t, [list(x) for x in R.months_between(t)]] for t in MONTHS], "minutes": [[t, R._minutes_beside(t)] for t in MINUTES], "decimals": [[t, R.own_decimal(t)] for t in DECIMALS], "home": [[*x, R.home_decimal(*x), R.own_decimal(["2.900"], R.home_decimal(*x)), R.own_decimal(["2.900 and 3.75"], R.home_decimal(*x))] for x in HOMES],
              "known": KNOWN, "sums": [[s, text(R.work_out(s, known, [R.Fraction(5)]))] for s in SUMS], "shown": [[s, *R.shown(R.Fraction(s))] for s in SHOWN],
-             "earns": [[p, R.earns(p)] for p in R.RIAN["selling"]["packs"] + [{"questions": 100, "cents": 1000}]], "jobs": [job(*x) for x in JOBS + SURER + FOUR + STEP + PARTS + NIGHT],
+             "earns": [[p, R.earns(p)] for p in R.RIAN["selling"]["packs"] + [{"questions": 100, "cents": 1000}]], "jobs": [job(*x) for x in JOBS + SURER + FOUR + STEP + HEAD + PARTS + NIGHT],
              "kept": kept_jobs(), "previews": [[q, place, pack, R.preview(q, DOCS, place, R.new_pack(pack) if pack else None)] for q, place, pack in (("Notice?", "lynkomni_server", "crux_30"), ("Notice?", "lynkomni_server", None), ("Notice?", "business_computer", None), ("", "business_computer", None), ("Notice?", "device", None))]}
     return {os.path.join("ts", "src", "rian.generated.ts"): "// GENERATED by tools/rian_vectors.py from catalog/rian.v1.json. Do not edit by hand.\nexport const RIAN = " + json.dumps(R.RIAN, ensure_ascii=False) + " as const;\n",
             os.path.join("contract", "vectors", "rian.v1.json"): json.dumps(cases, ensure_ascii=False, indent=1) + "\n"}

@@ -15,9 +15,9 @@ def free_port():
 
 class Program:
     """model: the model's file (services/rian_package.py Shelf.file). at_once: how many questions it answers side by side; each has room words. eye: the file with
-    which a model sees pictures, for one that reads them."""
-    def __init__(self, model, program=PROGRAM, room=8192, at_once=1, threads=None, clock=time.monotonic, eye=None):
-        self.model, self.program, self.room, self.at_once, self.clock, self.eye = model, program, room, at_once, clock, eye
+    which a model sees pictures, for one that reads them. near: the model writes nothing, it only compares meanings."""
+    def __init__(self, model, program=PROGRAM, room=8192, at_once=1, threads=None, clock=time.monotonic, eye=None, near=False):
+        self.model, self.program, self.room, self.at_once, self.clock, self.eye, self.near = model, program, room, at_once, clock, eye, near
         self.threads = threads or max(1, (os.cpu_count() or 2) - 1)           # one core stays free for the shop's own work
         self.port, self.key, self.process, self.crashed, self.lock = 0, "", None, [], threading.RLock()
         self.open = urllib.request.build_opener(urllib.request.ProxyHandler({}))
@@ -36,7 +36,7 @@ class Program:
             self.port, self.key = free_port(), secrets.token_urlsafe(32)
             env = {**os.environ, "LLAMA_API_KEY": self.key}                   # not among the words of the command, which others on this computer may read
             self.process = subprocess.Popen([exe, "-m", self.model, "--host", "127.0.0.1", "--port", str(self.port), "-c", str(self.room * self.at_once), "-np", str(self.at_once), "-t", str(self.threads),
-                                             "--jinja", "--cache-ram", "0", "--no-slots", "--no-webui", *(["--mmproj", self.eye] if self.eye else [])], env=env, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                                             "--jinja", "--cache-ram", "0", "--no-slots", "--no-webui", *(["--mmproj", self.eye] if self.eye else []), *(["--embedding", "--pooling", "mean", "-b", "2048", "-ub", "2048"] if self.near else [])], env=env, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
             until = time.monotonic() + wait
             while time.monotonic() < until and self.process.poll() is None:
                 if self._well():

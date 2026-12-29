@@ -11,8 +11,7 @@ import { riDigits } from "./rian.js";
 import { RIAN_DIGEST } from "./riandigest.generated.js";
 import { RIAN_EXPLAIN } from "./rianexplain.generated.js";
 import { rfRead } from "./riandocs.js";
-import { rqTell, rqWaits } from "./rianrecords.js";
-import { rjListen } from "./rianspeech.js";
+import { rqPassages, rqTell, rqWaits } from "./rianrecords.js";
 import type { RfResult } from "./riandocs.js";
 import type { RkRecords } from "./riantaskview.js";
 import { esc } from "./shell.js";
@@ -25,8 +24,6 @@ export interface RoCtx {
   ready: () => readonly { id: string; q: string; also?: string[]; a: string; source: string }[];
   /** The business's own currency and, where the page has them, its real records; the rest of the one-tap tasks then show sample records. */
   currency?: () => string; locale?: () => string; records?: () => RkRecords;
-  /** Asks for the microphone on the page's own shared card (ts/src/permissions.ts AccessGate). */
-  mic?: () => Promise<boolean>;
   /** The answers this business wrote and approved for its customers (LynkChat's assistant): opening hours, returns, delivery. */
   answers?: () => readonly RzEntry[];
   waits?: RnHost["waits"];
@@ -55,7 +52,9 @@ export class RianDemo {
   private records(): RkRecords {
     const c = this.c, t = c.t, cur = c.currency!(), one = 10 ** roPlaces(cur), at = (n: number): string => new Date(Date.parse(`${c.day}T00:00:00Z`) + n * 864e5).toISOString().slice(0, 10), who = t("rn_h_name"), firm = t("rn_h_supplier"), money = (n: number, amount: number): { day: string; amount: number; currency: string } => ({ day: at(n), amount: amount * one, currency: cur });
     return {
-      invoices: [{ id: "INV-1007", customer: firm, due: at(-26), left: 120 * one, currency: cur }, { id: "INV-1012", customer: firm, due: at(-5), left: 50 * one, currency: cur }, { id: "INV-1015", customer: who, due: at(-1), left: 70 * one, currency: cur }, { id: "INV-1016", customer: who, due: at(9), left: 90 * one, currency: cur }, { id: "INV-1003", customer: who, due: at(-40), left: 30 * one, currency: cur, held: "dispute" }],
+      invoices: [{ id: "INV-1007", customer: firm, due: at(-26), left: 120 * one, currency: cur }, { id: "INV-1012", customer: firm, due: at(-5), left: 50 * one, currency: cur }, { id: "INV-1015", customer: who, due: at(-1), left: 70 * one, currency: cur }, { id: "INV-1016", customer: who, due: at(9), left: 90 * one, currency: cur }, { id: "INV-1003", customer: who, due: at(-40), left: 30 * one, currency: cur, held: "dispute" }, { id: "INV-1009", customer: firm, due: at(-12), left: 0, currency: cur, paid: at(-14) }],
+      cash: [{ name: "1020", amount: 1480 * one, currency: cur }],
+      bills: [{ id: "B-204", supplier: firm, due: at(-3), left: 60 * one, currency: cur }, { id: "B-211", supplier: firm, due: at(4), left: 85 * one, currency: cur }],
       items: [{ id: "a", name: "A-1", on_hand: 9000 }, { id: "b", name: "B-2", on_hand: 5000, arriving: [{ day: at(1), quantity: 2000 }] }, { id: "c", name: "C-3", on_hand: 0 }],
       sold: [["a", 10, 12, 9, 8], ["b", 8, 7, 9, 6], ["c", 4]].flatMap(([item, ...q]) => q.map((n, w) => ({ item: item as string, day: at(-6 - 7 * w), quantity: 1000 * (n as number) }))),
       sales: [money(-1, 186), money(-2, 142), money(-4, 98), money(-6, 164), money(-8, 120), money(-10, 131), money(-13, 149)], costs: [money(-3, 210), money(-9, 190)],
@@ -72,9 +71,8 @@ export class RianDemo {
       get trade() { return c.trade?.() ?? "shop"; }, canRead: c.canRead ?? ["invoices", "stock", "sales", "costs", "customers", "message", "bookings", "rents", "school"], pack: c.ready().map((e) => ({ id: e.id, qs: [e.q, ...(e.also ?? [])], a: e.a, source: e.source })), business: () => c.answers?.() ?? [], own: [], stores: this.stores, meter: this.meter, rules: this.rules,
       now: () => ({ online: c.online(), off: [], flex: [lang], volt: [lang], own: {}, server: ["volt", "crux"], ceiling: { limit: null, used: 0 } }),
       models: { flex: this.say, volt: this.say, crux: async (p) => { await roWait(2 * RO_WAIT); return this.work(p.kind); } },
-      records: () => [], offer: () => ({}), onDraft: () => undefined, flags: () => [], copy: (text) => { void navigator.clipboard?.writeText(text).catch(() => undefined); }, pickFile: (got) => roFile(got),
+      records: (q, before) => (c.currency ? rqPassages(q, this.records(), { t: c.t, money: (n, cur) => roMoney(n, cur, c.locale?.() ?? lang), count: (n) => host.number(String(n)), day: c.dayText, today: c.day, canRead: host.canRead, role }, before) : []), offer: () => ({}), onDraft: () => undefined, flags: () => [], copy: (text) => { void navigator.clipboard?.writeText(text).catch(() => undefined); }, pickFile: (got) => roFile(got),
       person: () => c.run("support:chat"), help: () => c.run("support:chat"), cruxPlace: () => "lynkomni_server",
-      ...(c.mic ? { ear: { listen: async () => ((await c.mic!()) ? rjListen() : null), hear: async () => { await roWait(RO_WAIT); return { ok: true, text: c.t("rn_crux_hint") }; } } } : {}),   // the sandbox hears a sample question
       ...(c.waits ? { waits: c.waits } : {}),
       ...(c.memory ? { memory: c.memory } : {}),
       ...(c.shop ? { shop: c.shop() } : {}),

@@ -482,6 +482,12 @@ export class LiveInvoices {
       .map((i) => ({ no: i.no!, customer: i.customer, owner: this.customer(i.customer)!.owner, open: this.open(i), currency: i.currency, days: dayNumber(day) - dayNumber(this.dueFor(i)), disputed: i.disputed, promise: i.promise }))
       .sort((a, b) => b.days - a.days || b.open - a.open || a.no.localeCompare(b.no));
   }
+  /** Every invoice that is still open, due already or not, and every one paid in full with the day of its last confirmed payment ("" when the customer's own credit paid it). Credited and written-off ones are neither. */
+  openAndPaid(): { no: string; customer: string; due: string; open: number; currency: string; disputed: boolean; paid: string | null }[] {
+    const last = new Map<string, string>(); for (const r of this.receipts) if (r.state === "confirmed") for (const a of r.alloc) if ((last.get(a.inv) ?? "") < r.date) last.set(a.inv, r.date);
+    return this.invoices.filter((i) => i.kind === "invoice" && i.no && (OPEN.includes(i.state) && this.open(i) > 0 || i.state === "paid"))
+      .map((i) => ({ no: i.no!, customer: i.customer, due: this.dueFor(i), open: this.open(i), currency: i.currency, disputed: i.disputed, paid: i.state === "paid" ? last.get(i.no!) ?? "" : null }));
+  }
   /** What is still open for a customer in one currency (in that currency). */
   owed(customer: string, cur: string): number { return this.invoices.filter((i) => i.kind === "invoice" && i.customer === customer && i.currency === cur && OPEN.includes(i.state)).reduce((s, i) => s + this.open(i), 0); }
   /** The same in the base currency, at each invoice's own rate (what LynkAcc holds once linked). */

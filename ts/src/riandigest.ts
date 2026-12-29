@@ -3,7 +3,7 @@
 import { RIAN } from "./rian.generated.js";
 import { rhSentences } from "./rianchat.js";
 import { RIAN_DIGEST } from "./riandigest.generated.js";
-import { RI_MONTH, RI_MONTHS, riJson, riMarks, riNamed, riNumbersIn, riOrdersIn, riOwnDecimal, riPassages, riSame, riSpaces, riWordAt } from "./rian.js";
+import { RI_MONTH, RI_MONTHS, riJson, riMarks, riNamed, riNumbersIn, riOrdersIn, riOwnDecimal, riPassages, riSame, riSpaces, riStrange, riWordAt } from "./rian.js";
 
 export interface RgPassage { n: number; page: number; text: string }
 export interface RgPoint { point: string; page: number; quote: string; passage: number }
@@ -48,8 +48,8 @@ export function rgOtherLanguage(text: string, lang: string): boolean {
 function rgChecked(job: RgJob, part: readonly RgPassage[], x: Record<string, unknown>): RgPoint | null {
   if (typeof x.point !== "string" || typeof x.quote !== "string") return null; const point = riSpaces(x.point), q = riSpaces(x.quote).replace(/^[ .,;:\u2026"'\u201c\u201d\u2018\u2019]+|[ .,;:\u2026"'\u201c\u201d\u2018\u2019]+$/g, ""), long = (s: string): number => Array.from(s).length;
   const short = /[\u0e00-\u0eff\u3040-\u30ff\u3400-\u9fff]/.test(q) ? long(q) < 6 : q.split(" ").length < RGD.quote_words_min; if (!point || short || long(point) > RGD.point_chars || long(q) > RGD.quote_chars_max) return null;
-  const p = riNamed(part, x.passage, (p) => riMarks(riSpaces(p.text)).includes(riMarks(q))); if (!p) return null; const stands = riNumbersIn(p.text, job.decimal); if (riNumbersIn(point, job.decimal).some((v) => !stands.some((s) => riSame(s, v)))) return null;
-  const whole = riSpaces(p.text), at = riMarks(whole).indexOf(riMarks(q)), said = riNumbersIn(point, job.decimal), keeps = job.own && !rgOtherLanguage(point, job.code) && !rgStrangeDay(p.text, point) && riNumbersIn(q, job.decimal).every((v) => said.some((s) => riSame(s, v)));   // 12 months said as "two years" only misses a figure: then the document speaks for itself
+  const p = riNamed(part, x.passage, (p) => riMarks(riSpaces(p.text)).includes(riMarks(q))); if (!p) return null; const stands = riNumbersIn(p.text, job.decimal); if (riNumbersIn(point, job.decimal).some((v) => !stands.some((s) => riSame(s, v))) || riStrange(point, p.text, job.decimal)) return null;
+  const whole = riSpaces(p.text), at = riMarks(whole).indexOf(riMarks(q)), said = riNumbersIn(point, job.decimal), keeps = job.own && !rgOtherLanguage(point, job.code) && !rgStrangeDay(p.text, point) && !riStrange(q, point, job.decimal) && riNumbersIn(q, job.decimal).every((v) => said.some((s) => riSame(s, v)));   // 12 months said as "two years" only misses a figure: then the document speaks for itself
   return { point: keeps ? point : "", page: p.page, quote: whole.slice(at, at + q.length), passage: p.n };
 }
 export function rgStop(job: RgJob): RgJob { if (job.state === "reading") job.state = "stopped"; return job; }

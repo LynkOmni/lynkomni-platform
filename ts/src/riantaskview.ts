@@ -8,8 +8,10 @@ import type { Icon, T } from "./shell.js";
 
 /** What a business hands in; a task whose records are missing is not offered as a card. Names stand where the records have identifiers. */
 export interface RkRecords {
-  invoices?: readonly RtInvoice[]; items?: readonly (RtItem & { name: string })[]; sold?: readonly { item: string; day: string; quantity: number }[];
-  sales?: readonly RtAmount[]; costs?: readonly RtAmount[]; bookings?: readonly RtBooking[]; rents?: readonly RtRent[]; prices?: readonly { id: string; name: string; currency: string; price: number; cost: number | null }[];
+  /** Who is away between two days, only the people the asker may see in LynkHR, never with the reason; no days when nobody knows the end. */ away?: (from: string, to: string) => readonly { name: string; from: string | null; to: string | null }[];
+  /** What each bank account, the cash and the mobile money hold now, by the books. */ cash?: readonly { name: string; amount: number; currency: string }[];
+  invoices?: readonly RtInvoice[]; /** Bills of suppliers; held: not approved yet, or held back. */ bills?: readonly { id: string; supplier: string; due: string; left: number; currency: string; held?: boolean }[]; items?: readonly (RtItem & { name: string })[]; sold?: readonly { item: string; day: string; quantity: number }[];
+  sales?: readonly RtAmount[]; costs?: readonly RtAmount[]; bookings?: readonly RtBooking[]; /** The bookings from one day to another, in order. */ booked?: (from: string, to: string) => readonly RtBooking[]; rents?: readonly RtRent[]; prices?: readonly { id: string; name: string; currency: string; price: number; cost: number | null }[];
 }
 export interface RkHost { t: T; icon: Icon; day: () => string; dayText: (day: string) => string; number: (plain: string) => string; copy: (text: string) => void; tasks: { records: () => RkRecords; money: (minor: number, currency: string) => string; minor: (typed: string, currency: string) => number | null } }
 

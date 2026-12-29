@@ -4,14 +4,17 @@ passes the owner's role in services/rian_host.py."""
 import http.server, json, secrets, threading
 
 from core.rian_photo import PHOTO
-from services import rian_ears, rian_host
+from core.rian_zap import ZAP
+from services import rian_extras, rian_host
 
-MOST = 20_000
+MOST = 100_000
+NEEDS = {rian_extras.EYE: PHOTO["second"]["memory_gb"], rian_extras.FINDER: ZAP["finder"]["memory_gb"]}   # what this computer is too small for is not offered
 
 
 class Door:
-    """sources() -> where parts of a speech model come from (services/rian_package.py fetch). origin: the address of the app's own page."""
-    def __init__(self, shop, address, origin, sources=lambda: [], port=0):
+    """asks: services/rian_asks.py Asks, whose read is the shop's records. sources() -> where the pieces of an optional part come from (services/rian_package.py fetch). origin: the address of the app's own page."""
+    def __init__(self, shop, address, origin, sources=lambda: [], port=0, asks=None):
+        self.asks = asks
         self.shop, self.address, self.origin, self.sources, self.key, self.last = shop, address, origin, sources, secrets.token_urlsafe(32), {}
         door = self
 
@@ -61,6 +64,10 @@ class Door:
         role = h.people.get(person, {}).get("role")
         if role != "owner":
             return {"ok": False, "why": "role"}
+        if do == "asked" and self.asks:                                       # the page waits here; how things stand is not said each time
+            return {"ok": True, "ask": self.asks.next()}
+        if do == "tell" and self.asks:
+            return self.asks.tell(a["id"], a["rows"])
         if do == "turn":
             r = s.switch(role, a["on"] is True, s.host.beside)
             if r["ok"] and h.on:
@@ -76,29 +83,30 @@ class Door:
         elif do == "hours":
             s.line.set_hours(role, *(a["hours"] or (None, None)))
             r = {"ok": True}
-        elif do == "ear" and h.ears:
-            r = self._ear(role, a["model"], a["what"])
+        elif do == "extra" and h.extras:
+            r = self._extra(role, a["model"], a["what"])
         elif do == "state":
             r = {"ok": True}
         else:
             return {"ok": False, "why": "unknown"}
         return {**r, "state": self.state()}
 
-    def _ear(self, role, model, what):
-        ears = self.shop.host.ears
+    def _extra(self, role, model, what):
+        extras = self.shop.host.extras
         if what == "stop":
-            return ears.stop(role)
+            return extras.stop(role)
         if what == "remove":
-            return ears.remove(role, model)
+            return extras.remove(role, model)
         if what != "get":
             return {"ok": False, "why": "unknown"}
-        look = ears.may(model)
+        look = extras.may(model)
         if look["ok"]:                                                        # the download goes on behind the page
-            threading.Thread(target=lambda: self.last.update({model: ears.fetch(role, model, self.sources())["why"]}), daemon=True).start()
+            threading.Thread(target=lambda: self.last.update({model: extras.fetch(role, model, self.sources())["why"]}), daemon=True).start()
         return look
 
     def state(self):
         """What ts/src/rianownview.ts RnOwnState holds."""
         s, h = self.shop, self.shop.host
-        out = {"on": h.on, "weak": not set(rian_host.strong_enough(s.facts())["models"]) & {"flex", "volt"}, "used": (1 if h.on else 0) + h.beside + len(h.computers()), "devices": h.devices(), "computers": h.computers(), "hours": s.line.hours()}
-        return {**out, "speech": [r for r in h.ears.rows() if r["model"] != rian_ears.EYE or s.facts()["memory_gb"] >= PHOTO["second"]["memory_gb"]]} if h.ears else out
+        weak = not set(rian_host.strong_enough(s.facts())["models"]) & {"flex", "volt"}
+        out = {"on": h.on, "weak": weak, "used": (1 if h.on else 0) + h.beside + len(h.computers()), "devices": h.devices(), "computers": h.computers(), "hours": s.line.hours()}
+        return {**out, "extras": [r for r in h.extras.rows() if s.facts()["memory_gb"] >= NEEDS.get(r["model"], 0)]} if h.extras else out

@@ -176,13 +176,9 @@ def written(value, sources, decimal="."):
     return whole + (decimal + part if dot else "")
 
 
-_PERCENT = re.compile(r"([0-9][0-9.,]*)\s?[%\u066a\uff05]")
-
-
 def percents(text, decimal="."):
     """What a percent standing in a text is as a factor: 10% is 0.1, 1.1 and 0.9. Good only inside a sum."""
-    vs = [v for m in _PERCENT.finditer(rian.digits(text)) for v in rian.numbers_in(m.group(1), decimal)]
-    return [x for v in vs for x in (v / 100, 1 + v / 100, 1 - v / 100)]
+    return [x for v in rian.percents_in(text, decimal, 1000) for x in (v / 100, 1 + v / 100, 1 - v / 100)]
 
 
 def found_sum(value, amounts, asked):
@@ -210,7 +206,7 @@ def check(text, sources, subject, known=None, decimal="."):
     bad, worked, sums = [False], [], []
     mine = [v for n, vs in stands if n == "you" for v in vs]
     theirs = [v for n, vs in stands if n != "you" for v in vs]
-    look = any(s["name"] not in ("you", "earlier", "answer") for s in sources)
+    look = any(s["name"] not in ("you", "earlier", "answer", "calendar") for s in sources)
     yours = lambda vs: look and any(v in mine and v not in theirs and v not in worked for v in vs)  # noqa: E731
     given, end = [False], [None]
 
@@ -240,6 +236,10 @@ def check(text, sources, subject, known=None, decimal="."):
     show = re.sub(r"\s*=\s*\0", "", _SUM.sub(work, text))
     left = re.sub(r"(?m)^\s*[0-9]{1,2}[.)]\s+", "", left)                     # the numbers of a list are not figures
     figures = [{"value": rian.shown(v)[0], "from": [n for n, vs in stands if v in vs] + (["sum"] if v in worked else [])} for v in rian.numbers_in(left, decimal)]
+    # one that nobody can read for sure counts only when it stands there written the same way
+    odd = {m.group() for m in rian._NUM.finditer(rian.digits(left)) if rian.unclear(m.group(), decimal)}
+    written_so = [(s["name"], {m.group() for m in rian._NUM.finditer(rian.digits(s["text"]))}) for s in sources] if odd else []
+    figures += [{"value": x, "from": [n for n, ws in written_so if x in ws]} for x in sorted(odd)]
     if mine and not bad[0]:                                                  # a right sum without its braces is looked for before the answer is held back
         for v, f in zip(rian.numbers_in(left, decimal), figures):
             how = None if f["from"] else found_sum(v, allowed, mine)

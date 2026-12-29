@@ -37,7 +37,8 @@ class Zap(unittest.TestCase):
             self.assertNotEqual(Z.match(Z.index([{"id": e["id"], "qs": [e["q"]], "a": e["a"], "source": ""} for e in pack["entries"]], True), q)["kind"], "sure", (q, not_sure))
 
     def test_open_chat_is_not_held_up_by_a_weak_match(self):
-        self.assertEqual([Z.ask("tell me a story", Z.index([]), Z.index([]), EN, {"ai": x})["kind"] for x in (True, False)], ["none", "close"])
+        self.assertEqual([Z.ask("how do i grill fish safely", Z.index([]), Z.index([]), EN, {"ai": x})["kind"] for x in (True, False)], ["none", "close"])
+        self.assertEqual("none", Z.ask("tell me a story", Z.index([]), Z.index([]), EN, {"ai": False})["kind"])   # not even "Tell me about LynkOmni" is near
 
     def test_other_words_for_the_same_question(self):
         for q, want in {"how do i reach a real person": "help-reach_person", "i can't sign in": "help-cant_sign_in", "what is my password": "help-cant_sign_in", "talk to a human": "help-reach_person", "how to spot fake jobs": "help-fake_job", "how much does LynkPOS cost": "price-lynkpos", "how to free space on phone": "help-free_space", "is this email from lynkomni real": "help-fake_email"}.items():
@@ -100,6 +101,7 @@ class Zap(unittest.TestCase):
             if lang != "note":
                 ix = Z.index(V.pack(lang), True); kinds = [Z.match(ix, q)["kind"] for q in asked]
                 self.assertEqual((20, 0), (len(asked), kinds.count("sure")), lang); self.assertLessEqual(kinds.count("close"), 5, lang)
+        self.assertEqual("none", Z.match(Z.index(V.pack("en"), True), "Tell me a joke")["kind"]); self.assertEqual("sure", Z.match(Z.index(V.pack("en"), True), "Tell me about LynkOmni")["kind"])
 
 
 if __name__ == "__main__":

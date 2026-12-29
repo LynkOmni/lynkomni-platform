@@ -34,9 +34,16 @@ export class BookView {
   private B!: LiveBooking; private X!: LiveBookingPlus; private H!: LiveHotel; private hp!: HotelPages; private codes = new Map<string, string>(); private fresh = ""; private outText = "";
   constructor(private c: BoCtx) { this.day = c.today; this.now = Date.parse(`${c.today}T08:00:00Z`) / 1000; this.make(); }
   /** Tomorrow's bookings for LynkAssist's one-tap task: what is booked and which place, never for whom; a class or tour is one line with its number of people. Null while there is none at all. */
-  forTomorrow(): RtBooking[] | null {
+  forTomorrow(): RtBooking[] | null { return this.onDay(null); }
+  /** The same from one day to another (at most 31 days), in order; null while there is no booking at all. */
+  forDays(from: string, to: string): RtBooking[] | null {
+    const out: RtBooking[] = []; if (!this.B.bookings.length) return null;
+    for (let day = from, n = 0; day <= to && n < 31; day = bkDay(day, 1), n++) out.push(...this.onDay(day)!.sort((a, b) => a.start - b.start || a.end - b.end));
+    return out;
+  }
+  private onDay(which: string | null): RtBooking[] | null {
     const B = this.B, out: RtBooking[] = []; if (!B.bookings.length) return null;
-    for (const p of B.places) { const day = bkDay(bkDate(this.now, p.zone), 1), from = bkAt(day, 0, p.zone), shared = new Map<string, { row: RtBooking; name: string; guests: number }>();
+    for (const p of B.places) { const day = which ?? bkDay(bkDate(this.now, p.zone), 1), from = bkAt(day, 0, p.zone), shared = new Map<string, { row: RtBooking; name: string; guests: number }>();
       for (const d of B.day(p.id, day, this.who) ?? []) {
         if (d.from < from || d.state === "held" || d.state === "cancelled" || d.state === "no_show") continue;
         const b = B.get(d.booking)!, name = B.service(d.service)!.name, row: RtBooking = { id: d.booking, day, start: bkMinute(d.from, p.zone), end: Math.min(1440, bkMinute(d.from, p.zone) + Math.round((d.to - d.from) / 60)), with: [name, d.units.map((u) => B.units.find((x) => x.id === u)?.name ?? "").filter(Boolean).join(", ")].filter(Boolean).join(" \u00b7 "), state: d.state === "asked" ? "booked" : "confirmed", clash: d.clash }, s = b.session ? shared.get(b.session) : undefined;

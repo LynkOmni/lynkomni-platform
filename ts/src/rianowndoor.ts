@@ -11,7 +11,16 @@ export class RnOwnDoor implements RnOwnPlace {
   async refresh(): Promise<boolean> { const r = await this.say("state"); this.changed(); return r?.["ok"] === true; }
   private async say(what: string, args: Record<string, unknown> = {}): Promise<Record<string, unknown> | null> {
     const r = await this.post({ person: this.person, do: what, args }).catch(() => null), s = r?.["state"] as RnOwnState | undefined; if (s) this.last = s;
-    const busy = this.last.speech?.some((e) => e.busy) === true; if (busy && !this.timer) this.timer = setInterval(() => void this.refresh(), 2000); else if (!busy) this.stop(); return r;
+    const busy = this.last.extras?.some((e) => e.busy) === true; if (busy && !this.timer) this.timer = setInterval(() => void this.refresh(), 2000); else if (!busy) this.stop(); return r;
+  }
+  /** While the app is open it reads the records for the phones' questions: read() gets the role and the person who asks, and gives only what they may see (rqPassages). Ends with stopped(). */
+  async serve(read: (ask: { role: string; branch: string; person: string; question: string; before?: string }) => readonly { name: string; text: string }[], stopped: () => boolean, rest: (ms: number) => Promise<void> = (ms) => new Promise((r) => setTimeout(r, ms))): Promise<void> {
+    while (!stopped()) {
+      const r = await this.post({ person: this.person, do: "asked", args: {} }).catch(() => null); if (r?.["ok"] !== true) { if (!stopped()) await rest(5000); continue; }   // the program is not there now
+      const ask = r["ask"] as { id: number; role: string; branch: string; person: string; question: string; before?: string } | null; if (!ask) continue;
+      let rows: readonly { name: string; text: string }[] = []; try { rows = read(ask); } catch { /* the question goes on without records */ }
+      await this.post({ person: this.person, do: "tell", args: { id: ask.id, rows } }).catch(() => null);
+    }
   }
   stop(): void { if (this.timer) clearInterval(this.timer); this.timer = null; }
   async turn(on: boolean): Promise<boolean> { return (await this.say("turn", { on }))?.["ok"] === true; }
@@ -20,7 +29,7 @@ export class RnOwnDoor implements RnOwnPlace {
   computer(name: string): Promise<RnOwnTicket> { return this.ticket("computer", { name }); }
   remove(key: string): void { void this.say("remove", { key }).then(() => this.changed()); }
   hours(h: readonly [string, string] | null): void { void this.say("hours", { hours: h }).then(() => this.changed()); }
-  async ear(model: string, what: "get" | "stop" | "remove"): Promise<boolean> { const r = await this.say("ear", { model, what }); return r?.["why"] !== "no_room"; }
+  async extra(model: string, what: "get" | "stop" | "remove"): Promise<boolean> { const r = await this.say("extra", { model, what }); return r?.["why"] !== "no_room"; }
 }
 /** post() over the computer's own address; nothing else ever answers there. */
 export const rnOwnPost = (port: number, key: string, call: typeof fetch = fetch) => async (body: object): Promise<Record<string, unknown> | null> => {

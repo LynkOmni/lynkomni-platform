@@ -163,6 +163,9 @@ test("ERP-02: procure to pay, from request to a confirmed payment, and what is o
   const cash = ap.cashNeeds("2026-12-28");
   assert.deepEqual([cash.weeks[0], cash.held, cash.waiting, cash.later], [27_500, 275_000, 900_000, 0]);
   assert.deepEqual(ap.heldBills().map((h) => [h.bill.number, h.why]), [["INV-7790", "duplicate"]]);
+  // LynkAssist's own reading of the same bills: what is open is the suppliers account to the cent, and what waits or is held is only counted.
+  const read = books.openBills(), free = read.filter((x) => !x.held);
+  assert.deepEqual(free.map((x) => [x.supplier, x.left]), [["Contoso Hardware", 27_500]]); assert.equal(read.filter((x) => x.held).reduce((s, x) => s + x.left, 0), 1_175_000);   // 2,750.00 held and 9,000.00 waiting
   // supplier ageing on 31 January 2027: the 275.00 was due on 28 December, 34 days late: the 31 to 60 day group
   const aged = books.aged("suppliers", "2027-01-31").find((r) => r.party === "Contoso Hardware")!;
   assert.deepEqual([aged.total, aged.buckets[2]], [27_500, 27_500]);

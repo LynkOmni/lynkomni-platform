@@ -16,6 +16,7 @@ CASES = [
     (["美方每月支付租金 2,400,000 卢旺达法郎。"], [PT(("The rent is 2,400,000 a month.", 1, "每月支付租金 2,400,000"))]),
     ([f"Page {i} says that part {i} costs {i * 100} RWF each year. " * 14 for i in range(1, 9)], [PT(("Part 1 costs 100 RWF.", 1, "part 1 costs 100 RWF")), *["{}"] * 12, PT(("Part 8 costs 800 RWF.", 15, "part 8 costs 800 RWF"))]),
     (["The goods arrive every Monday in March and are counted at once."], [PT(("The goods arrive on Sunday.", 1, "The goods arrive every Monday"), ("They are counted in May.", 1, "in March and are counted at once"), ("They are counted on Monday.", 1, "are counted at once"))]),
+    (["The rent is 1,200.50 USD a month and the deposit is 90.000 USD for the whole time."], [PT(("The deposit is 80.000 USD.", 1, "the deposit is 90.000 USD"), ("The deposit is 90.000 USD.", 1, "the deposit is 90.000 USD for the whole"), ("There is a deposit.", 1, "the deposit is 90.000 USD for the"), ("The rent is 1.200,50 USD.", 1, "The rent is 1,200.50 USD a month"))]),
     ([" "], []), ([], []),
     (ITALIAN, [PT(("The colour of the sacks is not important for the buyer.", 1, "Il colore dei sacchi non è importante"), ("Le prix est payé dans les 30 jours.", 1, "Il prezzo si paga entro 30 giorni"))]),
 ]

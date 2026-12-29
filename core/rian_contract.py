@@ -18,9 +18,16 @@ _UNIT = {u: re.compile("|".join(rian._start(w) + ("" if rian._UNSPACED.search(w)
 
 _NEAR = {t: re.compile("|".join(rian._start(rian._plain_marks(w.lower())) for w in ws)) for t, ws in RULES["seek"]["words"].items()}
 
+_PAYS = re.compile("|".join(rian._start(rian._plain_marks(w.lower())) for w in RULES["pays"]["words"]))
+
 
 def _sentences(text):
     return [s.strip() for s in re.split(r"(?<=[.!?\u061f\u0964])\s+|(?<=[\u3002\uff01\uff1f])|\n", text) if s.strip()]
+
+
+def pays(sentence):
+    """Whether a sentence speaks of paying: "within 14 days" is then no notice."""
+    return bool(_PAYS.search(rian._plain_marks(sentence.lower())))
 
 
 def near(term, text):
@@ -30,36 +37,12 @@ def near(term, text):
     return [s for s in _sentences(text) if _NEAR[term].search(rian._plain_marks(s.lower()))]
 
 
-def _day(y, m, d):
-    try:
-        return datetime.date(y, m, d).isoformat()
-    except ValueError:
-        return None
+def says_days(text):
+    """Whether a text speaks of days ("how many days"), in any finished language."""
+    return bool(_UNIT["day"].search(rian.digits(text).lower()))
 
 
-def days_in(text):
-    """Every calendar day written in a text: 1 March 2027, March 1, 2027, 2027-03-01, 1.3.2027 or 2027年3月1日. 03/04/2027 can be two days, so it is none."""
-    t = rian.digits(text)
-    low = "".join(c.lower() if len(c.lower()) == 1 else c for c in t)
-    out = []
-    for m in re.finditer(r"(?<![0-9])([0-9]{4})\s*[-/.\u5e74\ub144]\s*([0-9]{1,2})\s*[-/.\u6708\uc6d4]\s*([0-9]{1,2})(?![0-9])", t):
-        out.append(_day(int(m[1]), int(m[2]), int(m[3])))
-    for m in re.finditer(r"(?<![0-9.,/-])([0-9]{1,2})\s*([-/.])\s*([0-9]{1,2})\s*\2\s*([0-9]{4})(?![0-9])", t):
-        a, b, y = int(m[1]), int(m[3]), int(m[4])
-        out.append(_day(y, b, a) if a > 12 or a == b or m[2] == "." else _day(y, a, b) if b > 12 else None)
-    for m in rian._MONTH.finditer(low):
-        if low[m.start()].isdigit():
-            continue                                                          # 3月 stands in the first form
-        month = rian._MONTHS[m.group()] + 1
-        before, after = re.search(r"(?<![0-9])([0-9]{1,2})(?:er|re|st|nd|rd|th|\u00ba|\u00aa)?[.\s,]*(?:\w{1,3}\s+)?$", low[max(0, m.start() - 12):m.start()]), low[m.end():m.end() + 24]
-        y = re.match(r"\w{0,6}[.,\s]*(?:\w{1,3}\s+)?([0-9]{4})(?![0-9])", after)
-        if before and y:
-            out.append(_day(int(y[1]), month, int(before[1])))
-            continue
-        x = re.match(r"\w{0,6}[.\s]*([0-9]{1,2})(?:st|nd|rd|th)?[.,\s]+([0-9]{4})(?![0-9])", after)
-        if x:
-            out.append(_day(int(x[2]), month, int(x[1])))
-    return list(dict.fromkeys(d for d in out if d))
+days_in = rian.days_in
 
 
 def _with_unit(text, unit, decimal):
@@ -186,8 +169,9 @@ def take(job, reply):
                 job["party"].append(name)
         elif x["term"] in RULES["fields"]:
             v = value_of(x["term"], q, x.get("value"), job["decimal"])
-            if v is not None:
-                job["found"].append({"reading": job["reading"], "term": x["term"], "value": list(v) if isinstance(v, tuple) else v, "quote": q, "sentence": _sentence(p["text"], q)})
+            said = _sentence(p["text"], q)
+            if v is not None and not (x["term"] == "notice_days" and pays(said)):
+                job["found"].append({"reading": job["reading"], "term": x["term"], "value": list(v) if isinstance(v, tuple) else v, "quote": q, "sentence": said})
     job["at"] += RULES["part_passages"]
     if job["at"] >= len(job["passages"]):
         job["at"] = 0
@@ -221,9 +205,9 @@ def result(job):
         else:
             fields[term] = {"value": one["value"], "sure": bp, "quote": one["quote"]}
     names = job["party"]
-    if "start" in fields and "end" in fields and fields["end"]["value"] < fields["start"]["value"]:
-        if fields["start"]["sure"] >= RULES["sure_bp"] > fields["end"]["sure"]:
-            del fields["end"]                                                # the first day is checked: a day before it is the day of signing or of another contract
+    if "start" in fields and "end" in fields and fields["end"]["value"] <= fields["start"]["value"]:
+        if fields["end"]["value"] == fields["start"]["value"] or fields["start"]["sure"] >= RULES["sure_bp"] > fields["end"]["sure"]:
+            del fields["end"]                                                # one day read as both is the first; or the first day is checked: a day before it is the day of signing or of another contract
         else:
             fields["start"]["sure"] = fields["end"]["sure"] = RULES["unsure_bp"]   # one of the two is another day of the contract
     if "start" not in fields and "end" not in fields:                         # neither day was read: a sentence with two days in it probably names both, and the person says so

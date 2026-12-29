@@ -7,7 +7,7 @@ float), and wants several separate tries to agree. What fails is dropped; what d
 give orders is left out and reported. A job is plain data, saved after every step, so it goes on after a stop.
 
 The Python reference; ts/src/rian.ts must agree on every case of contract/vectors/rian.v1.json (python3 tools/rian_vectors.py)."""
-import hashlib, json, os, re, time, unicodedata
+import datetime, functools, hashlib, json, os, re, time, unicodedata
 from fractions import Fraction
 
 _ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -127,11 +127,28 @@ def home_decimal(lang, country=""):
     return "," if lang in h["comma"] and country not in h["stop_in"].get(lang, ()) else "."
 
 
+def unclear(text, decimal="."):
+    """90.000 is 90 thousand to some and 90 to others: never guessed."""
+    return re.fullmatch(r"[-−]?\s*[1-9][0-9]{0,2}" + re.escape(decimal) + "000", digits(text).strip()) is not None
+
+
+def strange(text, stands, decimal="."):
+    """Whether a text holds a figure nobody can read for sure (90.000) that does not stand in the other text written the same way."""
+    there = {m.group() for m in _NUM.finditer(digits(stands))}
+    return any(unclear(m.group(), decimal) and m.group() not in there for m in _NUM.finditer(digits(text)))
+
+
 def number(text, decimal="."):
-    """A written number as an exact fraction, or None when it is not one clear number. decimal: the document's own decimal sign."""
+    """A written number as an exact fraction, or None when it is not one clear number. decimal: the document's own decimal sign; a number that can only
+    be read with the other one (300,00 or 1.250,00 in a text of full stops) is read so."""
+    if unclear(text, decimal):
+        return None
+    v = _number(text, decimal)
+    return v if v is not None else _number(text, "." if decimal == "," else ",")
+
+
+def _number(text, decimal):
     t = digits(text).strip()
-    if re.fullmatch(r"[-−]?\s*[1-9][0-9]{0,2}" + re.escape(decimal) + "000", t):
-        return None                                                          # 90.000 is 90 thousand to some and 90 to others: never guessed
     neg = t[:1] in "-−"
     t = t[1:].strip() if neg else t
     if not re.fullmatch(_NUM, t):
@@ -343,6 +360,11 @@ def _plain_marks(t):
 
 
 _AMOUNT = re.compile("|".join(_start(_plain_marks(w)) + ("" if _UNSPACED.search(w) else r"(?!\w)") for w in D["amount_words"]))   # "how many": a number is asked for
+
+
+def asks_amount(text):
+    """Whether a text asks "how many" or "how much", in any finished language."""
+    return bool(_AMOUNT.search(_plain_marks(text.lower())))
 _PARTS = {int(n): re.compile("|".join(_start(_plain_marks(w.lower())) + ("" if _UNSPACED.search(w) else r"(?!\w)") for w in ws)) for n, ws in D["part_words"].items()}
 
 
@@ -382,6 +404,8 @@ def ask_model(job):
         p["user"] += _months_note(job, a)
         if a.get("step"):
             p["user"] += RIAN["prompts"]["step"].replace("{{step}}", a["step"])
+        if a.get("spell"):
+            p["user"] += RIAN["prompts"]["spell"].replace("{{loose}}", a["spell"])
         return p
     return _say("words", len(a["tries"]), job, ask=a["ask"], passages=_show(_near(job, a)))
 
@@ -443,8 +467,12 @@ def take(job, reply, ms=0):
             if "sum" in t and not set(_agreed_prices(a)) <= _used(job, [t]):
                 t = {"key": "side", "sum": t["sum"], "unit": ""}              # not the price that counts here: said to be so and left out of the vote
             step = _only_a_step(a, t)
+            loose = _loose(job, r) if a["kind"] == "number" and t["key"] == "bad" and a.get("spelled", 0) < D["spell_max"] else []
             a.pop("step", None)
-            if step:
+            a.pop("spell", None)
+            if loose:
+                a.update(spell=" and ".join(loose), spelled=a.get("spelled", 0) + 1)   # a result from the head is no sum: that model writes it out once more
+            elif step:
                 a.update(step=t["sum"], stepped=True)                        # asked once more, with nothing counted for or against
             else:
                 a["tries"].append(t)
@@ -487,13 +515,26 @@ def _one_number(text, decimal):
     return v
 
 
+def _percent_here(t, a, b):
+    """Whether the number standing at a to b is a percent: "10%", "10 percent", and "%10" or "asilimia 10" as some languages write it."""
+    if t[b:].lstrip(" \u00a0\u202f").startswith(tuple(D["percent_words"])):
+        return True
+    before = t[:a].rstrip(" \u00a0\u202f")
+    word = next((w for w in D["percent_first"] if before.endswith(w)), "")
+    return bool(word) and not re.search(r"[0-9][ \u00a0\u202f]*$", before[:len(before) - len(word)])   # in "10% 20 bags" the sign belongs to the 10
+
+
+def percents_in(text, decimal=".", most=100):
+    """The percents standing in a text, each once and in their order."""
+    t = digits(text).lower()
+    other = "," if decimal == "." else "."                                   # "2,5 %" is never anything but two and a half
+    vs = [v if (v := number(m.group(), decimal)) is not None else number(m.group(), other) for m in _NUM.finditer(t) if _percent_here(t, *m.span())]
+    return list(dict.fromkeys(v for v in vs if v is not None and v <= most))
+
+
 def _percents(text, decimal):
     """What a percent standing in a text may be written as in a sum: 5 percent as 0.05, 1.05 and 0.95."""
-    t, out = digits(text).lower(), []
-    for m in _NUM.finditer(t):
-        v = number(m.group(), decimal)
-        if v is not None and v <= 100 and t[m.end():].lstrip(" \u00a0\u202f").startswith(tuple(D["percent_words"])):
-            out += [v / 100, 1 + v / 100, 1 - v / 100]
+    out = [x for v in percents_in(text, decimal) for x in (v / 100, 1 + v / 100, 1 - v / 100)]
     low = _plain_marks(text.lower())                                         # "a quarter more" may be written as 1.25 or 25%
     for n, vs in ((2, (50,)), (4, (25, 75, Fraction(1, 4), Fraction(3, 4), Fraction(5, 4)))):
         out += [Fraction(v) for v in vs] if _PARTS[n].search(low) else []
@@ -507,7 +548,7 @@ def _percent_off_a_price(job, s):
     def share(n):
         f = facts[n - 1]
         t = digits(next(p["text"] for p in job["passages"] if p["n"] == f["passage"])).lower()
-        ends = [t[m.end():].lstrip(" \u00a0\u202f").startswith(tuple(D["percent_words"])) for m in _NUM.finditer(t) if (v := number(m.group().rstrip(".,'\u2019"), job["decimal"])) is not None and _plain(v) == f["value"]]
+        ends = [_percent_here(t, *m.span()) for m in _NUM.finditer(t) if (v := number(m.group().rstrip(".,'\u2019"), job["decimal"])) is not None and _plain(v) == f["value"]]
         return bool(ends) and all(ends)
     return any(share(int(m[2])) and not share(int(m[1])) for m in re.finditer(r"(?<!/)F([0-9]+)[-+]\(?F([0-9]+)/100(?![0-9.]|\)*\*)", re.sub(r"\s", "", s)))
 
@@ -542,6 +583,94 @@ _CLOCK = r"([0-9]{1,2})(?:([:h])([0-9]{2}))?\s?(am|pm|a\.m\.|p\.m\.|uhr|h)?(?![\
 _SPAN = re.compile(r"(?<![0-9:.,\w])" + _CLOCK + r"([^0-9.;!?,\n]{1,12}?)(?<![\w])" + _CLOCK)
 
 
+def _day(y, m, d):
+    try:
+        return datetime.date(y, m, d).isoformat()
+    except ValueError:
+        return None
+
+
+def _nearest(month, day, today):
+    """A day written without its year is the one nearest to today."""
+    here = datetime.date.fromisoformat(today)
+    days = [d for d in (_day(here.year + k, month, day) for k in (1, 0, -1)) if d]
+    return min(days, key=lambda d: abs((datetime.date.fromisoformat(d) - here).days), default=None)
+
+
+def days_in(text, today=None):
+    """Every calendar day written in a text: 1 March 2027, March 1, 2027, 2027-03-01, 1.3.2027 or 2027年3月1日. 03/04/2027 can be two days, so it is none.
+    With today, also days without a year: 3 January is then the one nearest to today."""
+    t = digits(text)
+    low = "".join(c.lower() if len(c.lower()) == 1 else c for c in t)
+    out = []
+    for m in re.finditer(r"(?<![0-9])([0-9]{4})\s*[-/.\u5e74\ub144]\s*([0-9]{1,2})\s*[-/.\u6708\uc6d4]\s*([0-9]{1,2})(?![0-9])", t):
+        out.append(_day(int(m[1]), int(m[2]), int(m[3])))
+    for m in re.finditer(r"(?<![0-9.,/-])([0-9]{1,2})\s*([-/.])\s*([0-9]{1,2})\s*\2\s*([0-9]{4})(?![0-9])", t):
+        a, b, y = int(m[1]), int(m[3]), int(m[4])
+        out.append(_day(y, b, a) if a > 12 or a == b or m[2] == "." else _day(y, a, b) if b > 12 else None)
+    for m in _MONTH.finditer(low):
+        if low[m.start()].isdigit():
+            continue                                                          # 3月 stands in the first form
+        month = _MONTHS[m.group()] + 1
+        before, after = re.search(r"(?<![0-9])([0-9]{1,2})(?:er|re|st|nd|rd|th|\u00ba|\u00aa|\u06cc)?[.\s,-]*(?:[^\W\d_]{1,3}\s+)?$", low[max(0, m.start() - 12):m.start()]), low[m.end():m.end() + 24]
+        first, x = re.search(r"(?<![0-9])([0-9]{4})\s+$", low[max(0, m.start() - 12):m.start()]), re.match(r"\s+([0-9]{1,2})(?![0-9]|[.,][0-9])", after)
+        if first and x:                                                       # "2026 Ukuboza 28", as Kinyarwanda, Pashto and Sindhi write it
+            out.append(_day(int(first[1]), month, int(x[1])))
+            continue
+        y = re.match(r"\w{0,6}[.,\s]*(?:\w{1,3}\s+)?([0-9]{4})(?![0-9])", after)
+        if before and y:
+            out.append(_day(int(y[1]), month, int(before[1])))
+            continue
+        x = re.match(r"\w{0,6}[.\s]*([0-9]{1,2})(?:st|nd|rd|th)?[.,\s]+([0-9]{4})(?![0-9])", after)
+        if x:
+            out.append(_day(int(x[2]), month, int(x[1])))
+            continue
+        x = today and (before or re.match(r"\w{0,6}[.\s]*([0-9]{1,2})(?:st|nd|rd|th)?\s*(?=$|[.,;:!?)\u2013-]|(?:to|until|till|through)\b)", after))
+        if x:
+            out.append(_nearest(month, int(x[1]), today))
+    for m in re.finditer(r"(?<![0-9\u5e74\ub144])(?<![\u5e74\ub144]\s)([0-9]{1,2})\s*[\u6708\uc6d4]\s*([0-9]{1,2})\s*[\u65e5\uc77c]", t) if today else ():
+        out.append(_nearest(int(m[1]), int(m[2]), today))
+    return list(dict.fromkeys(d for d in out if d))
+
+
+_TO = r"(?:\s*[-\u2013\u2014]\s*|\s+(?:" + "|".join(sorted(map(re.escape, D["to_words"]), key=lambda w: (-len(w), w))) + r")\s+)"
+_SPREAD = [re.compile(r"(?<![0-9.,:/-])([0-9]{1,2})(\.|er|st|nd|rd|th)?(" + _TO + r")([0-9]{1,2})(?:\.|er|st|nd|rd|th)?\s+(?:[^\W\d_]{1,3}\s+)?(" + _MONTH.pattern + ")", re.I),
+           re.compile("(" + _MONTH.pattern + r")\s+([0-9]{1,2})(" + _TO + r")([0-9]{1,2})(?![0-9:.,]?[0-9])", re.I)]
+
+
+def _spread(text):
+    """"3 to 12 March" as "3 March to 12 March", and "March 3-12" as "March 3 - March 12": then both days can be read."""
+    t = digits(text)
+    t = _SPREAD[0].sub(lambda m: m.group()[:m.end(1) - m.start()] + " " + m[5] + m.group()[m.start(3) - m.start():] if int(m[1]) < int(m[4]) else m.group(), t)
+    return _SPREAD[1].sub(lambda m: m.group()[:m.start(4) - m.start()] + m[1] + " " + m[4] if int(m[2]) < int(m[4]) else m.group(), t)
+
+
+@functools.lru_cache(maxsize=64)
+def day_gaps(question, texts):
+    """[(earlier day, later day, days between them)] a sum may need: from a day of the question to the days of the passages, and between two days of
+    one sentence. A day is (year or None, month, day). Without any year the count must be the same in every year, or it is left out."""
+    question, texts = _spread(question), [_spread(t) for t in texts]
+    sentences = [x for t in (question, *texts) for x in re.split(r"[!?;\n\u3002\u061f\u0964\u1362]|(?<!\s[0-9])(?<!\s[0-9]{2})\.(?=\s+[^\W\d_a-z])", t)]
+    full = [d for t in (question, *texts) for d in days_in(t)]
+    counted = []
+    for anchor in full[:1] or ("2027-07-01", "2028-07-01"):
+        base = anchor if full else next(iter(d for t in (question, *texts) for d in days_in(t, anchor)), anchor)
+        asked = days_in(question, base)
+        pairs = [(a, b) for a in asked for t in texts for b in days_in(t, base)]
+        for x in sentences:
+            ds = days_in(x, base)
+            pairs += [(ds[0], ds[1])] if len(ds) == 2 else []
+        rows = []
+        for a, b in pairs:
+            one, two = sorted((a, b))
+            n = (datetime.date.fromisoformat(two) - datetime.date.fromisoformat(one)).days
+            say = lambda d: (int(d[:4]) if full else None, int(d[5:7]), int(d[8:]))  # noqa: E731
+            if n and (say(one), say(two), n) not in rows:
+                rows.append((say(one), say(two), n))
+        counted.append(rows)
+    return [r for r in counted[0] if all(r in x for x in counted)][:D["days_max"]]
+
+
 def clock_spans(text):
     """[(as it stands there, first, second, hours)] for two clock times named one after the other ("7 pm to 6 am", "19:00-06:00", "de 19 h à 6 h", "von 19 bis 6 Uhr"):
     how many hours lie between them, over midnight when the second is earlier. Only times that show they are times; one bare number beside a price is none."""
@@ -563,6 +692,10 @@ def clock_spans(text):
     return out
 
 
+def _day_gaps(job, a):
+    return day_gaps(job["question"], tuple(p["text"] for p in _near(job, a)))
+
+
 def _months_note(job, a):
     seen = {}
     for t in [job["question"]] + [p["text"] for p in _near(job, a)]:
@@ -581,6 +714,10 @@ def _months_note(job, a):
     for x, y, n in list(dict.fromkeys((x, y, _plain(h)) for t in [job["question"]] + [p["text"] for p in _near(job, a)] for _, x, y, h in clock_spans(t) if h.denominator in (1, 2, 4)))[:2]:
         v = {"from": x, "to": y, "n": n}
         out += re.sub(r"\{\{(\w+)\}\}", lambda g: v[g.group(1)], RIAN["prompts"]["hours"])  # noqa: B023
+    for one, two, n in _day_gaps(job, a):
+        name = lambda d: f"{d[2]} {D['months'][d[1] - 1]}" + (f" {d[0]}" if d[0] else "")  # noqa: E731
+        v = {"from": name(one), "to": name(two), "n": str(n), "both": str(n + 1)}
+        out += re.sub(r"\{\{(\w+)\}\}", lambda g: v[g.group(1)], RIAN["prompts"]["days"])  # noqa: B023
     for word, n, _ in _parts(job, a)[:2]:
         out += RIAN["prompts"]["parts"].replace("{{word}}", word).replace("{{how}}", "/ 2" if n == 2 else f"/ {n}, times how many of these parts are meant")
     return out
@@ -644,7 +781,7 @@ def _plain(v):
 def _standing(job):
     """The numbers a sum may write out: those of the question and of the passages shown with it, and how many months lie between two names."""
     a = next(a for a in job["asks"] if a["outcome"] is None)
-    return [Fraction(n) for n in D["counts"]] + [v for t in [job["question"]] + [p["text"] for p in _near(job, a)] for v in numbers_in(t, job["decimal"]) + _percents(t, job["decimal"]) + [s[3] for s in clock_spans(t)]]
+    return [Fraction(n) for n in D["counts"]] + [v for t in [job["question"]] + [p["text"] for p in _near(job, a)] for v in numbers_in(t, job["decimal"]) + _percents(t, job["decimal"]) + [s[3] for s in clock_spans(t)]] + [Fraction(x) for _, _, n in _day_gaps(job, a) for x in (n, n + 1)]
 
 
 def _unit(job, r):
@@ -706,6 +843,14 @@ def _with_minutes(job, s):
         minutes = _minutes_beside(next(p["text"] for p in job["passages"] if p["n"] == f["passage"])).get(f["value"]) if f else None
         return m.group() if minutes is None or str(minutes) in used else f"({m.group()} + {minutes}/60)"
     return re.sub(r"F([0-9]+)", put, s)
+
+
+def _loose(job, r):
+    """The numbers of a sum that stand nowhere, because the model worked them out in its head ("880", or "172.8 + 7.5"). Empty when it is no sum at all."""
+    s = _tidy(r["sum"]) if isinstance(r.get("sum"), str) else ""
+    if re.sub(r"up|down|F[0-9]+|[0-9.\s+*/()-]", "", s) or work_out(s, {f"F{i + 1}": Fraction(f["value"]) for i, f in enumerate(job["facts"])}, _standing(job)) is not None:
+        return []
+    return [n for n in dict.fromkeys(re.findall(r"(?<![F0-9.])[0-9]+(?:\.[0-9]+)?(?![0-9.])", s)) if work_out(n, {}, _standing(job)) is None]
 
 
 def _only_a_step(a, t):
@@ -999,13 +1144,14 @@ def _rest(job, a):
     if tries[0]["key"] == "missing":
         return []
     used = set.intersection(*(_used(job, [t]) for t in tries))
+    dated = {str(x) for one, two, n in _day_gaps(job, a) if used & {str(n), str(n + 1)} for d in (one, two) for x in (d[0], d[2]) if x}   # 12 to 18 June, used as 6 days
     out, seen = [], set()
     for p in _near(job, a):
         held = used & set(map(_plain, numbers_in(p["text"], job["decimal"])))
         for line in p["text"].split("\n"):
             clock = {_plain(v) for s, _, _, h in clock_spans(line) if _plain(h) in used for v in numbers_in(s, job["decimal"])}   # 7 pm to 6 am, used as 11 hours
             for v in map(_plain, numbers_in(line, job["decimal"])):
-                if v not in used and v not in clock and v not in seen and not _told_twice(v, held) and not _other_price(job, a, {"value": v, "passage": p["n"]}):
+                if v not in used and v not in clock and not (v in dated and days_in(line, "2027-07-01")) and v not in seen and not _told_twice(v, held) and not _other_price(job, a, {"value": v, "passage": p["n"]}):
                     seen.add(v)
                     out.append((v, line.strip()[:120]))
     out += [(word, line) for word, n, line in _parts(job, a) if not all(_takes_part(job, t["sum"], n) for t in tries)]

@@ -10,7 +10,7 @@ const RIR = RIAN.crux, RN = /[0-9](?:[0-9.,\u0027’\u00a0\u202f ]*[0-9])?/g;
 export interface RiFrac { n: bigint; d: bigint }
 export interface RiPassage { n: number; doc: string; text: string }
 export interface RiTry { key: string; sum?: string; unit?: string; quote?: string; say?: string }
-export interface RiAsk { ask: string; kind: "number" | "words"; tries: RiTry[]; outcome: string | null; why?: string | null; sides?: (string[] | null)[]; rest?: string[]; first?: RiTry[]; choose?: string[]; again?: boolean; apart?: boolean; step?: string; stepped?: boolean; chosen?: string; back?: boolean[] }
+export interface RiAsk { ask: string; kind: "number" | "words"; tries: RiTry[]; outcome: string | null; why?: string | null; sides?: (string[] | null)[]; rest?: string[]; first?: RiTry[]; choose?: string[]; again?: boolean; apart?: boolean; step?: string; stepped?: boolean; spell?: string; spelled?: number; chosen?: string; back?: boolean[] }
 export interface RiFact { name: string; value: string; passage: number }
 export interface RiJob { ok: true; state: string; question: string; decimal: string; passages: RiPassage[]; left_out: number[]; place: string; kept: boolean; read_to: number; calls: number; ms: number; facts: RiFact[]; asks: RiAsk[] | null; settled?: boolean }
 export interface RiKept { print: string; facts: RiFact[] }
@@ -72,8 +72,15 @@ export function riOwnDecimal(texts: readonly string[], base = "."): string {
   const t = texts.map(riDigits).join("\n"), comma = /(?<![0-9.,])(?:[0-9]{1,3}(?:\.[0-9]{3}){2,}|[1-9][0-9]{0,2}\.000|[0-9]+(?:\.[0-9]{3})*,[0-9]{1,2})(?![.,]?[0-9])/.test(t), stop = /(?<![0-9.,])(?:[0-9]{1,3}(?:,[0-9]{3})+|[0-9]+(?:,[0-9]{3})*\.[0-9]{1,2})(?![.,]?[0-9])/.test(t);
   return comma === stop ? base : comma ? "," : ".";
 }
-export function riNumber(text: string, decimal = "."): RiFrac | null {
-  if ((decimal === "," ? /^[-\u2212]?\s*[1-9][0-9]{0,2},000$/ : /^[-\u2212]?\s*[1-9][0-9]{0,2}\.000$/).test(riDigits(text).trim())) return null;   // 90 thousand to some and 90 to others: never guessed
+/** 90.000 is 90 thousand to some and 90 to others: never guessed. */
+export const riUnclear = (text: string, decimal = "."): boolean => (decimal === "," ? /^[-\u2212]?\s*[1-9][0-9]{0,2},000$/ : /^[-\u2212]?\s*[1-9][0-9]{0,2}\.000$/).test(riDigits(text).trim());
+/** Whether a text holds a figure nobody can read for sure (90.000) that does not stand in the other text written the same way. */
+export const riStrange = (text: string, stands: string, decimal = "."): boolean => { const there = riWrittenIn(stands); return riWrittenIn(text).some((x) => riUnclear(x, decimal) && !there.includes(x)); };
+/** A number that can only be read with the other decimal sign (300,00 or 1.250,00 in a text of full stops) is read so. */
+export const riNumber = (text: string, decimal = "."): RiFrac | null => (riUnclear(text, decimal) ? null : riRead(text, decimal) ?? riRead(text, decimal === "," ? "." : ","));
+/** Every written number of a text as it stands there. */
+export const riWrittenIn = (text: string): string[] => riDigits(text).match(RN) ?? [];
+function riRead(text: string, decimal: string): RiFrac | null {
   let t = riDigits(text).trim(); const neg = t[0] === "-" || t[0] === "−"; if (neg) t = t.slice(1).trim();
   if (!/^[0-9](?:[0-9.,'’\u00a0\u202f ]*[0-9])?$/.test(t)) return null;
   const at = t.indexOf(decimal), part = at < 0 ? "" : t.slice(at + 1); let whole = at < 0 ? t : t.slice(0, at);
@@ -180,7 +187,7 @@ export function riAskModel(job: RiJob): RiPrompt | null {
     const apart = [...u].filter((x) => !v.has(x)).concat([...v].filter((x) => !u.has(x))).sort((x, y) => { const p = riParse(x), q = riParse(y), d = p.n * q.d - q.n * p.d; return d < 0n ? -1 : d > 0n ? 1 : x < y ? -1 : 1; }).filter((x) => x !== "1" && x !== "100").map((x) => { const f = job.facts.find((y) => y.value === x); return f ? `${x} (${f.name})` : x; });
     const p = say("choose", a.choose.length + (a.again ? 2 : 0), { ask: a.ask, passages: riShow(riNear(job, a)), facts: job.facts.map((f, i) => `F${i + 1} = ${f.value} (${f.name})`).join("\n"), a: one.sum!, b: other.sum!, differ: apart.join("; ") || "nothing: they put the same figures together in another way" }); return { ...p, user: p.user + riMonthsNote(job, a), careful: a.choose.length > 0 };
   }
-  if (a.kind === "number") { const p = say("sum", a.tries.length, { ask: a.ask, passages: riShow(riNear(job, a)), facts: job.facts.flatMap((f, i) => (riOtherPrice(job, a, f) ? [] : [`F${i + 1} = ${f.value} (${f.name}, passage ${f.passage})`])).join("\n") || "(none)" }); const known = riAgreedPrices(a); return { ...p, user: p.user + (!two ? "" : known.length ? T.counts.replace("{{prices}}", known.join(" and ")) : T.two_prices) + riMonthsNote(job, a) + (a.step ? T.step.replaceAll("{{step}}", () => a.step!) : "") }; }
+  if (a.kind === "number") { const p = say("sum", a.tries.length, { ask: a.ask, passages: riShow(riNear(job, a)), facts: job.facts.flatMap((f, i) => (riOtherPrice(job, a, f) ? [] : [`F${i + 1} = ${f.value} (${f.name}, passage ${f.passage})`])).join("\n") || "(none)" }); const known = riAgreedPrices(a); return { ...p, user: p.user + (!two ? "" : known.length ? T.counts.replace("{{prices}}", known.join(" and ")) : T.two_prices) + riMonthsNote(job, a) + (a.step ? T.step.replaceAll("{{step}}", () => a.step!) : "") + (a.spell ? T.spell.replaceAll("{{loose}}", () => a.spell!) : "") }; }
   return say("words", a.tries.length, { ask: a.ask, passages: riShow(riNear(job, a)) });
 }
 export const riPlain = (v: RiFrac): string => { let k = 0n; while ((v.n * 10n ** k) % v.d) k++; const n = riAbs(v.n * 10n ** k / v.d), p = 10n ** k; return (v.n < 0n ? "-" : "") + (k ? `${n / p}.${String(n % p).padStart(Number(k), "0")}` : String(n)); };
@@ -219,16 +226,27 @@ function riBarePercent(job: RiJob, s: string): boolean {
   const names = [...s.matchAll(/F([0-9]+)/g)].map((m) => job.facts[Number(m[1]) - 1]?.name.toLowerCase() ?? "");
   return s.includes("*") && !/(?<![A-Z0-9.])100(?![0-9.])/.test(s) && names.some((n) => RIR.percent_words.some((w) => n.includes(w)));
 }
+/** Whether the number standing at a to b is a percent: "10%", "10 percent", and "%10" or "asilimia 10" as some languages write it. */
+function riPercentHere(t: string, a: number, b: number): boolean {
+  const after = t.slice(b).replace(/^[ \u00a0\u202f]+/, ""); if (RIR.percent_words.some((w) => after.startsWith(w))) return true;
+  const before = t.slice(0, a).replace(/[ \u00a0\u202f]+$/, ""), word = RIR.percent_first.find((w) => before.endsWith(w));
+  return !!word && !/[0-9][ \u00a0\u202f]*$/.test(before.slice(0, before.length - word.length));   // in "10% 20 bags" the sign belongs to the 10
+}
+/** The percents standing in a text, each once and in their order. */
+export function riPercentsIn(text: string, decimal = ".", most = 100): RiFrac[] {
+  const t = riDigits(text).toLowerCase(), out: RiFrac[] = [];
+  for (const m of t.matchAll(RN)) { const v = riPercentHere(t, m.index, m.index + m[0].length) ? riNumber(m[0], decimal) ?? riNumber(m[0], decimal === "." ? "," : ".") : null; if (v && v.n <= BigInt(most) * v.d && !out.some((x) => riSame(x, v))) out.push(v); }   // "2,5 %" is never anything but two and a half
+  return out;
+}
 /** What a percent standing in a text may be written as in a sum: 5 percent as 0.05, 1.05 and 0.95. */
 function riPercents(text: string, decimal: string): RiFrac[] {
-  const t = riDigits(text).toLowerCase();
-  return [...t.matchAll(RN)].flatMap((m) => { const v = riNumber(m[0], decimal); if (!v || v.n > 100n * v.d) return []; const after = t.slice(m.index + m[0].length).replace(/^[ \u00a0\u202f]+/, ""), d = v.d * 100n; return RIR.percent_words.some((w) => after.startsWith(w)) ? [riFrac(v.n, d), riFrac(d + v.n, d), riFrac(d - v.n, d)] : []; }).concat(RI_PARTS.flatMap(([n, re]) => (n !== 3 && re.test(riMarks(text.toLowerCase())) ? (n === 2 ? [riFrac(50n)] : [riFrac(25n), riFrac(75n), riFrac(1n, 4n), riFrac(3n, 4n), riFrac(5n, 4n)]) : [])));   // "a quarter more" may be written as 1.25 or 25%
+  return riPercentsIn(text, decimal).flatMap((v) => { const d = v.d * 100n; return [riFrac(v.n, d), riFrac(d + v.n, d), riFrac(d - v.n, d)]; }).concat(RI_PARTS.flatMap(([n, re]) => (n !== 3 && re.test(riMarks(text.toLowerCase())) ? (n === 2 ? [riFrac(50n)] : [riFrac(25n), riFrac(75n), riFrac(1n, 4n), riFrac(3n, 4n), riFrac(5n, 4n)]) : [])));   // "a quarter more" may be written as 1.25 or 25%
 }
 /** 900 minus 15 percent written as 900 - 15/100: a share taken from a price as if it were money. Cents beside euros (5 + 50/100) stay. */
 function riPercentOffAPrice(job: RiJob, s: string): boolean {
   const share = (n: number): boolean => {
     const f = job.facts[n - 1]; if (!f) return false; const t = riDigits(job.passages.find((p) => p.n === f.passage)!.text).toLowerCase();
-    const ends = [...t.matchAll(RN)].filter((m) => { const v = riNumber(m[0].replace(/[.,'’]+$/, ""), job.decimal); return v && riPlain(v) === f.value; }).map((m) => { const after = t.slice(m.index + m[0].length).replace(/^[ \u00a0\u202f]+/, ""); return RIR.percent_words.some((w) => after.startsWith(w)); });
+    const ends = [...t.matchAll(RN)].filter((m) => { const v = riNumber(m[0].replace(/[.,'’]+$/, ""), job.decimal); return v && riPlain(v) === f.value; }).map((m) => riPercentHere(t, m.index, m.index + m[0].length));
     return ends.length > 0 && ends.every(Boolean);
   };
   return [...s.replace(/\s/g, "").matchAll(/(?<!\/)F([0-9]+)[-+]\(?F([0-9]+)\/100(?![0-9.]|\)*\*)/g)].some((m) => share(Number(m[2])) && !share(Number(m[1])));
@@ -261,6 +279,55 @@ export function riMonthsBetween(text: string): [string, string, number[]][] {
   }
   return out;
 }
+const riDay = (y: string, m: number, d: string): string | null => { const s = `${y}-${String(m).padStart(2, "0")}-${d.padStart(2, "0")}`, t = Date.parse(`${s}T00:00:00Z`); return y !== "0000" && !Number.isNaN(t) && new Date(t).toISOString().slice(0, 10) === s ? s : null; };
+/** How many days lie between two days ("2026-12-29"). */
+export const riDaysBetween = (from: string, to: string): number => Math.round((Date.parse(`${to}T00:00:00Z`) - Date.parse(`${from}T00:00:00Z`)) / 864e5);
+/** A day written without its year is the one nearest to today. */
+function riNearestDay(month: number, day: string, today: string): string | null {
+  const y = Number(today.slice(0, 4)), days = [1, 0, -1].map((k) => riDay(String(y + k), month, day)).filter((d): d is string => !!d);
+  return days.sort((a, b) => Math.abs(riDaysBetween(today, a)) - Math.abs(riDaysBetween(today, b)))[0] ?? null;
+}
+/** Every calendar day written in a text. 03/04/2027 can be two days, so it is none. With today, also days without a year: the one nearest to today. */
+export function riDays(text: string, today?: string): string[] {
+  const t = riDigits(text), low = Array.from(t).map((c) => (c.toLowerCase().length === c.length ? c.toLowerCase() : c)).join(""), out: (string | null)[] = [];
+  for (const m of t.matchAll(/(?<![0-9])([0-9]{4})\s*[-/.\u5e74\ub144]\s*([0-9]{1,2})\s*[-/.\u6708\uc6d4]\s*([0-9]{1,2})(?![0-9])/g)) out.push(riDay(m[1]!, Number(m[2]), m[3]!));
+  for (const m of t.matchAll(/(?<![0-9.,/-])([0-9]{1,2})\s*([-/.])\s*([0-9]{1,2})\s*\2\s*([0-9]{4})(?![0-9])/g)) {
+    const a = Number(m[1]), b = Number(m[3]); out.push(a > 12 || a === b || m[2] === "." ? riDay(m[4]!, b, m[1]!) : b > 12 ? riDay(m[4]!, a, m[3]!) : null);
+  }
+  for (const m of low.matchAll(RI_MONTH)) {
+    if (/^[0-9]/.test(m[0])) continue;
+    const month = RI_MONTHS.get(m[0])! + 1, end = m.index + m[0].length, after = low.slice(end, end + 24);
+    const before = /(?<![0-9])([0-9]{1,2})(?:er|re|st|nd|rd|th|\u00ba|\u00aa|\u06cc)?[.\s,-]*(?:\p{L}{1,3}\s+)?$/u.exec(low.slice(Math.max(0, m.index - 12), m.index)), y = /^[\p{L}\p{N}_]{0,6}[.,\s]*(?:[\p{L}\p{N}_]{1,3}\s+)?([0-9]{4})(?![0-9])/u.exec(after);
+    const first = /(?<![0-9])([0-9]{4})\s+$/.exec(low.slice(Math.max(0, m.index - 12), m.index)), last = /^\s+([0-9]{1,2})(?![0-9]|[.,][0-9])/.exec(after); if (first && last) { out.push(riDay(first[1]!, month, last[1]!)); continue; }   // "2026 Ukuboza 28", as Kinyarwanda, Pashto and Sindhi write it
+    if (before && y) { out.push(riDay(y[1]!, month, before[1]!)); continue; }
+    const x = /^[\p{L}\p{N}_]{0,6}[.\s]*([0-9]{1,2})(?:st|nd|rd|th)?[.,\s]+([0-9]{4})(?![0-9])/u.exec(after); if (x) { out.push(riDay(x[2]!, month, x[1]!)); continue; }
+    const alone = today ? before ?? /^[\p{L}\p{N}_]{0,6}[.\s]*([0-9]{1,2})(?:st|nd|rd|th)?\s*(?=$|[.,;:!?)\u2013-]|(?:to|until|till|through)\b)/u.exec(after) : null; if (alone) out.push(riNearestDay(month, alone[1]!, today!));
+  }
+  if (today) for (const m of t.matchAll(/(?<![0-9\u5e74\ub144])(?<![\u5e74\ub144]\s)([0-9]{1,2})\s*[\u6708\uc6d4]\s*([0-9]{1,2})\s*[\u65e5\uc77c]/g)) out.push(riNearestDay(Number(m[1]), m[2]!, today));
+  return [...new Set(out.filter((d): d is string => !!d))];
+}
+const RI_ESC = (w: string): string => w.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&"), RI_TO = `(?:\\s*[-\u2013\u2014]\\s*|\\s+(?:${[...RIR.to_words].sort((a, b) => Array.from(b).length - Array.from(a).length || (a < b ? -1 : 1)).map(RI_ESC).join("|")})\\s+)`, RI_NTH = "\\.|er|st|nd|rd|th";
+const RI_SPREAD = [new RegExp(`(?<![0-9.,:/-])([0-9]{1,2})(${RI_NTH})?(${RI_TO})([0-9]{1,2})(?:${RI_NTH})?\\s+(?:\\p{L}{1,3}\\s+)?(${RI_MONTH.source})`, "giu"), new RegExp(`(${RI_MONTH.source})\\s+([0-9]{1,2})(${RI_TO})([0-9]{1,2})(?![0-9:.,]?[0-9])`, "giu")] as const;
+/** "3 to 12 March" as "3 March to 12 March", and "March 3-12" as "March 3 - March 12": then both days can be read. */
+function riSpread(text: string): string {
+  return riDigits(text).replace(RI_SPREAD[0], (all, a: string, nth: string | undefined, to: string, b: string, month: string) => (Number(a) < Number(b) ? `${a} ${month}${all.slice(a.length + (nth ?? "").length)}` : all))
+    .replace(RI_SPREAD[1], (all, month: string, a: string, to: string, b: string) => (Number(a) < Number(b) ? `${all.slice(0, all.length - b.length)}${month} ${b}` : all));
+}
+export type RiDayName = readonly [year: number | null, month: number, day: number];
+/** The earlier day, the later day and the days between them that a sum may need: from a day of the question to the days of the passages, and between two days of one
+ *  sentence. Without any year the count must be the same in every year, or it is left out. */
+export function riDayGaps(question: string, passages: readonly string[]): [RiDayName, RiDayName, number][] {
+  const texts = [question, ...passages].map(riSpread), full = texts.flatMap((t) => riDays(t)), sentences = texts.flatMap((t) => t.split(/[!?;\n\u3002\u061f\u0964\u1362]|(?<!\s[0-9])(?<!\s[0-9]{2})\.(?=\s+(?![0-9_a-z])[\p{L}\p{N}_])/u));
+  const counted = (full.length ? full.slice(0, 1) : ["2027-07-01", "2028-07-01"]).map((anchor) => {
+    const base = full.length ? anchor : texts.flatMap((t) => riDays(t, anchor))[0] ?? anchor, rows: [RiDayName, RiDayName, number][] = [];
+    const pairs = [...riDays(texts[0]!, base).flatMap((a) => texts.slice(1).flatMap((t) => riDays(t, base).map((b) => [a, b]))), ...sentences.map((x) => riDays(x, base)).filter((d) => d.length === 2)];
+    const say = (d: string): RiDayName => [full.length ? Number(d.slice(0, 4)) : null, Number(d.slice(5, 7)), Number(d.slice(8))];
+    for (const pair of pairs) { const [one, two] = [...pair].sort() as [string, string], n = riDaysBetween(one, two), row: [RiDayName, RiDayName, number] = [say(one), say(two), n]; if (n && !rows.some((r) => String(r) === String(row))) rows.push(row); }
+    return rows;
+  });
+  return counted[0]!.filter((r) => counted.every((x) => x.some((y) => String(y) === String(r)))).slice(0, RIR.days_max);
+}
+const riJobGaps = (job: RiJob, a: RiAsk): [RiDayName, RiDayName, number][] => riDayGaps(job.question, riNear(job, a).map((p) => p.text));
 const RI_CLOCK_TIME = "([0-9]{1,2})(?:([:h])([0-9]{2}))?\\s?(am|pm|a\\.m\\.|p\\.m\\.|uhr|h)?(?![\\p{L}\\p{N}_%])", RI_SPAN = new RegExp(`(?<![0-9:.,\\p{L}\\p{N}_])(${RI_CLOCK_TIME})([^0-9.;!?,\\n]{1,12}?)(?<![\\p{L}\\p{N}_])(${RI_CLOCK_TIME})`, "gu");
 /** Two clock times named one after the other: as they stand there, the first, the second and the hours between them, over midnight when the second is earlier. Only times that show they are times. */
 export function riClockSpans(text: string): [string, string, string, RiFrac][] {
@@ -280,10 +347,12 @@ function riMonthsNote(job: RiJob, a: RiAsk): string {
     const change = new Map<number, string>(); for (const p of riNear(job, a)) for (const [at, k, end] of riMonthsIn(p.text)) if (m.slice(1, -1).includes(k)) change.set(k, p.text.slice(at, end));
     const [one] = change, n = one ? m.indexOf(one[0]) : 0;                                                          // "from May it rises": how many months lie on each side of it
     return riFill(RIAN.prompts.months, { from: x, to: y, n: m.length, list: list(m) }) + (change.size === 1 ? riFill(RIAN.prompts.months_split, { from: x, change: one![1], before: n, after: m.length - n, first: list(m.slice(0, n)), then: list(m.slice(n)) }) : "");
-  }).join("") + [...new Map([job.question, ...riNear(job, a).map((p) => p.text)].flatMap(riClockSpans).filter((s) => [1n, 2n, 4n].includes(s[3].d)).map(([, x, y, h]) => [`${x}\n${y}\n${riPlain(h)}`, { from: x, to: y, n: riPlain(h) }])).values()].slice(0, 2).map((v) => riFill(RIAN.prompts.hours, v)).join("") + riParts(job, a).slice(0, 2).map(([w, n]) => RIAN.prompts.parts.replace("{{word}}", () => w).replace("{{how}}", n === 2 ? "/ 2" : `/ ${n}, times how many of these parts are meant`)).join("");
+  }).join("") + [...new Map([job.question, ...riNear(job, a).map((p) => p.text)].flatMap(riClockSpans).filter((s) => [1n, 2n, 4n].includes(s[3].d)).map(([, x, y, h]) => [`${x}\n${y}\n${riPlain(h)}`, { from: x, to: y, n: riPlain(h) }])).values()].slice(0, 2).map((v) => riFill(RIAN.prompts.hours, v)).join("") + riJobGaps(job, a).map(([x, y, n]) => { const name = (d: RiDayName): string => `${d[2]} ${RIR.months[d[1] - 1]}${d[0] ? ` ${d[0]}` : ""}`; return riFill(RIAN.prompts.days, { from: name(x), to: name(y), n, both: n + 1 }); }).join("") + riParts(job, a).slice(0, 2).map(([w, n]) => RIAN.prompts.parts.replace("{{word}}", () => w).replace("{{how}}", n === 2 ? "/ 2" : `/ ${n}, times how many of these parts are meant`)).join("");
 }
 /** "How many", "how much": a number is asked for, whatever the plan calls it. */
 const RI_AMOUNT = new RegExp(RIR.amount_words.map((w) => riWordAt(riMarks(w).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")) + (/[\u0e00-\u0eff\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/.test(w) ? "" : "(?![\\p{L}\\p{N}_])")).join("|"), "u");
+/** Whether a text asks "how many" or "how much", in any finished language. */
+export const riAsksAmount = (text: string): boolean => RI_AMOUNT.test(riMarks(text.toLowerCase()));
 const RI_PARTS = ([2, 3, 4] as const).map((n) => [n, new RegExp(RIR.part_words[String(n) as "2" | "3" | "4"].map((w) => riWordAt(riMarks(w.toLowerCase()).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")) + (/[\u0e00-\u0eff\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/.test(w) ? "" : "(?![\\p{L}\\p{N}_])")).join("|"), "u")] as const);
 /** Half, a third, a quarter said as words in the passages nearest to what is asked: the word as it stands there, 2, 3 or 4, and its line. */
 function riParts(job: RiJob, a: RiAsk): [string, number, string][] {
@@ -321,9 +390,15 @@ function riSameButRounded(a: RiAsk): void {
     if (found.length === 1 && !a.tries.some((u) => whole.includes(u.key) && u.key !== found[0])) { const u = a.tries.find((x) => x.key === found[0])!; t.key = u.key; t.sum = u.sum; }
   }
 }
+const riWorker = (job: RiJob) => (x: string): RiFrac | null => riWorkOut(x, Object.fromEntries(job.facts.map((f, i) => [`F${i + 1}`, riParse(f.value)])), [job.question, ...riNear(job, job.asks!.find((x) => x.outcome === null)!).map((p) => p.text)].flatMap((t) => [...riNumbersIn(t, job.decimal), ...riPercents(t, job.decimal), ...riClockSpans(t).map((s) => s[3])]).concat(RIR.counts.map((n) => riFrac(BigInt(n))), riJobGaps(job, job.asks!.find((x) => x.outcome === null)!).flatMap(([, , n]) => [riFrac(BigInt(n)), riFrac(BigInt(n + 1))])));
+/** The numbers of a sum that stand nowhere, because the model worked them out in its head ("880", or "172.8 + 7.5"). Empty when it is no sum at all. */
+function riLoose(job: RiJob, r: Record<string, unknown>): string[] {
+  const s = typeof r.sum === "string" ? riTidy(r.sum) : "", work = riWorker(job); if (s.replace(/up|down|F[0-9]+|[0-9.\s+*/()-]/g, "") || work(s)) return [];
+  return [...new Set(s.match(/(?<![F0-9.])[0-9]+(?:\.[0-9]+)?(?![0-9.])/g) ?? [])].filter((n) => !work(n));
+}
 function riTrySum(job: RiJob, r: Record<string, unknown>): RiTry {
   let s = typeof r.sum === "string" ? riTidy(r.sum) : ""; if (!s) return { key: typeof r.missing === "string" && r.missing.trim() ? "missing" : "bad" };
-  const work = (x: string): RiFrac | null => riWorkOut(x, Object.fromEntries(job.facts.map((f, i) => [`F${i + 1}`, riParse(f.value)])), [job.question, ...riNear(job, job.asks!.find((x) => x.outcome === null)!).map((p) => p.text)].flatMap((t) => [...riNumbersIn(t, job.decimal), ...riPercents(t, job.decimal), ...riClockSpans(t).map((s) => s[3])]).concat(RIR.counts.map((n) => riFrac(BigInt(n))))); if (work(s)) s = riWithMinutes(job, s); const v = riBarePercent(job, s) || riPercentOffAPrice(job, s) ? null : work(s);
+  const work = riWorker(job); if (work(s)) s = riWithMinutes(job, s); const v = riBarePercent(job, s) || riPercentOffAPrice(job, s) ? null : work(s);
   return v && v.n >= 0n ? { key: `${v.n}/${v.d}`, sum: s, unit: riUnit(job, r) } : { key: "bad" };
 }
 function riTryWords(job: RiJob, r: Record<string, unknown>): RiTry {
@@ -451,9 +526,10 @@ function riToldTwice(v: string, held: readonly string[]): boolean {
  *  used ones tell already. */
 function riRest(job: RiJob, a: RiAsk): [string, string][] {
   const tries = riBestTries(a); if (tries[0]!.key === "missing") return []; const sets = tries.map((t) => riUsed(job, [t])), out: [string, string][] = [], seen = new Set<string>();
+  const dated = riJobGaps(job, a).filter(([, , n]) => [n, n + 1].some((x) => sets.every((q) => q.has(String(x))))).flatMap(([x, y]) => [x, y].flatMap((d) => [d[0], d[2]])).filter((x) => x).map(String);   // 12 to 18 June, used as 6 days
   for (const p of riNear(job, a)) { const held = riNumbersIn(p.text, job.decimal).map(riPlain).filter((v) => sets.every((s) => s.has(v)));
     for (const line of p.text.split("\n")) { const clock = riClockSpans(line).filter((c) => sets.every((s) => s.has(riPlain(c[3])))).flatMap((c) => riNumbersIn(c[0], job.decimal).map(riPlain));   // 7 pm to 6 am, used as 11 hours
-      for (const v of riNumbersIn(line, job.decimal).map(riPlain)) if (!clock.includes(v) && !sets.every((s) => s.has(v)) && !seen.has(v) && !riToldTwice(v, held) && !riOtherPrice(job, a, { name: "", value: v, passage: p.n })) { seen.add(v); out.push([v, Array.from(line.trim()).slice(0, 120).join("")]); } } }
+      for (const v of riNumbersIn(line, job.decimal).map(riPlain)) if (!clock.includes(v) && !(dated.includes(v) && riDays(line, "2027-07-01").length) && !sets.every((s) => s.has(v)) && !seen.has(v) && !riToldTwice(v, held) && !riOtherPrice(job, a, { name: "", value: v, passage: p.n })) { seen.add(v); out.push([v, Array.from(line.trim()).slice(0, 120).join("")]); } } }
   for (const [w, n, line] of riParts(job, a)) if (!tries.every((t) => riTakesPart(job, t.sum!, n))) out.push([w, line]);
   return out.slice(0, RIR.rest_max);
 }
@@ -516,7 +592,7 @@ export function riTake(job: RiJob, reply: string, ms = 0): RiJob {
     else if (want.kind === "back") { const said = String(r.right ?? "").trim().toUpperCase(), read = /^[^A-Z]*([ABCD])(?![A-Z])/.exec(said), fits = !!read && riTurned(job, a)["ABCD".indexOf(read[1]!)] === riTop(a); a.back!.push(fits); if (read || a.back!.length > 1) { a.outcome = fits ? "answered" : "unsure"; a.why = fits ? null : "tries_differ"; } }
     else if (want.kind === "rest") { let key = riRoundedLike(riBestTries(a), riOneSum(job, r)); if (key === riBestTries(a)[0]!.key && !riWeighed(job, a, r)) key = "bad";   // "nothing is missing" without a word about each number says nothing
       a.rest!.push(key); if (key === riBestTries(a)[0]!.key) { a.outcome = "answered"; a.why = null; } else if (key !== "bad" || a.rest!.length > 1) { a.outcome = "unsure"; a.why = "left_out"; } }
-    else { const t = a.kind === "number" ? riTrySum(job, r) : riTryWords(job, r); if (t.sum !== undefined) { const used = riUsed(job, [t]); if (!riAgreedPrices(a).every((x) => used.has(x))) { t.key = "side"; t.unit = ""; } } const step = riOnlyAStep(a, t); delete a.step; if (step) { a.step = t.sum!; a.stepped = true; } else { a.tries.push(t); riSameButRounded(a); riSettle(a); } riLookAgain(job, a); if ((a.outcome as string | null) === "unsure" && a.why === "tries_differ" && !job.kept && riTwoSums(a)) { a.outcome = null; a.why = null; a.choose = []; } }
+    else { const t = a.kind === "number" ? riTrySum(job, r) : riTryWords(job, r); if (t.sum !== undefined) { const used = riUsed(job, [t]); if (!riAgreedPrices(a).every((x) => used.has(x))) { t.key = "side"; t.unit = ""; } } const step = riOnlyAStep(a, t), loose = a.kind === "number" && t.key === "bad" && (a.spelled ?? 0) < RIR.spell_max ? riLoose(job, r) : []; delete a.step; delete a.spell; if (loose.length) { a.spell = loose.join(" and "); a.spelled = (a.spelled ?? 0) + 1; } else if (step) { a.step = t.sum!; a.stepped = true; } else { a.tries.push(t); riSameButRounded(a); riSettle(a); } riLookAgain(job, a); if ((a.outcome as string | null) === "unsure" && a.why === "tries_differ" && !job.kept && riTwoSums(a)) { a.outcome = null; a.why = null; a.choose = []; } }
     riPutBack(job, a); riRuleFirst(job, a); riWordsBack(job, a); riTwice(job, a);
     if (job.kept && a.kind === "number" && (a.outcome === "unsure" || a.outcome === "not_in_documents")) { job.kept = false; job.state = "reading"; job.read_to = 0; a.outcome = null; a.why = null; a.tries = []; delete a.rest; }
   }

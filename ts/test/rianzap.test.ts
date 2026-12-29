@@ -13,6 +13,7 @@ test("own answers, the shop's records and the pack, in that order", () => {
   assert.deepEqual(s, V.own.steps); assert.deepEqual(book, V.own.book);
   const own = R.rzIndex(R.rzOwnEntries(book)), shop = R.rzIndex(V.shop);
   for (const [q, now, want] of V.asks) assert.deepEqual(R.rzAsk(q, own, shop, ix["en"]!, now), want, q);
+  for (const [q, near, ids, want] of V.meant) { assert.deepEqual(R.rzMeant(ix["en"]!, q, near), ids, q); assert.deepEqual(R.rzAsk(q, own, shop, ix["en"]!, { ai: true, online: true, tasks: true }, near), want, q); }
 });
 test("what is kept, forms and tasks", () => {
   for (const [q, want] of V.missed) assert.equal(R.rzMissed(ix["en"]!, q), want);

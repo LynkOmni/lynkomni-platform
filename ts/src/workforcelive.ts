@@ -240,6 +240,17 @@ export class LiveWorkforce {
     return this.above(viewer, person, day);
   }
   /** The people a viewer may see on a day: lists, counts and searches start here and never show anyone else. */
+  /** Who is away between two days, only the people this viewer may see and never why: whole days of approved leave with their dates, and a leave of absence without an end. null when
+   *  the viewer sees nobody but themself, because "Nobody" would then not be true. */
+  awayFor(viewer: string, from: string, to: string): { name: string; from: string | null; to: string | null }[] | null {
+    const seen = this.scope(viewer, from); if (!seen.some((p) => p.id !== viewer)) return null;
+    const last = Math.min(dayNumber(to), dayNumber(from) + 61), days = Array.from({ length: Math.max(0, last - dayNumber(from) + 1) }, (_, k) => fromDayNumber(dayNumber(from) + k)), out: { name: string; from: string | null; to: string | null }[] = [];
+    for (const p of seen) {
+      if (days.some((d) => this.placed(p.id, d)?.away)) { out.push({ name: p.name, from: null, to: null }); continue; }
+      for (const q of this.leave) if (q.person === p.id && q.state === "approved" && days.some((d) => q.from <= d && d <= q.to && this.awayOn(p.id, d))) out.push({ name: p.name, from: q.from, to: q.to });
+    }
+    return out.sort((a, b) => a.name.localeCompare(b.name) || ((a.from ?? "") < (b.from ?? "") ? -1 : 1));
+  }
   scope(viewer: string, day = this.today()): Placed[] { return [...this.placedOn(day).values()].filter((p) => this.inScope(viewer, p.id, day)); }
   /** Leave requests of the people a viewer may see. */
   leaveFor(viewer: string): LeaveReq[] { return this.leave.filter((q) => this.inScope(viewer, q.person, q.from)); }
