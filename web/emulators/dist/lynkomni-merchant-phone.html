@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-CeVbPansENJY/6FLIkShSbiYU3ZRt/MFOOTBRZHyHKs=' 'sha256-oAK+x1kSyX7iX/CBq7v+MwR7F8Ftp/qdLWEJSTU5IkA='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-CeVbPansENJY/6FLIkShSbiYU3ZRt/MFOOTBRZHyHKs=' 'sha256-16WL9byam3ZyfDBZhGiOfVT3KnCx3FW+VPmZ5KHVrTI='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Business App on LynkMobile</title>
 <meta name="description" content="Interactive emulator of the LynkOmni Business app on a phone or tablet: getting in, selling with every payment method, stock, chats, every Business section and setting, agent point, restaurant and invoice-only businesses, online and offline on sandbox providers.">
@@ -51856,10 +51856,15 @@ class LiveDealRoom {
             this.say("pull_refused", who, by);
             return { ok: false, why: "dr_why_connect" };
         }
+        const came = live.map((c) => this.door.items(c.ref, c.scope, c.from));
+        if (came.every((x) => x === null)) {
+            this.say("pull_refused", who, by);
+            return { ok: false, why: "mq_s_unknown" };
+        }
         const p = { id: this.id("DP"), who, at: this.now(), joined: 0, already: 0, updated: 0, waiting: 0, left: 0 };
-        for (const c of live) {
+        for (const [i, c] of live.entries()) {
             const kind = c.scope === "calendar" ? "meeting" : "email";
-            for (const r of this.door.items(c.ref, c.scope, c.from)) {
+            for (const r of came[i] ?? []) {
                 if (r.uid.startsWith("task:"))
                     continue; // a task LynkCRM put there itself
                 const key = `${kind}:${r.uid}`, had = this.items.find((x) => x.kind === kind && x.uid === r.uid);
@@ -51877,7 +51882,8 @@ class LiveDealRoom {
                         had.via.push(who);
                     if (r.seq > had.seq) {
                         had.seq = r.seq;
-                        had.subject = r.subject.trim();
+                        if (!r.private)
+                            had.subject = r.subject.trim();
                         had.at = r.at;
                         had.minutes = r.minutes ?? 0;
                         had.cancelled = !!r.cancelled;
@@ -52320,6 +52326,16 @@ class LiveBankFeeds {
         this.note("revoked_at_bank", id, "cloud");
         return { ok: true, id };
     }
+    held() {
+        const out = new Map();
+        for (const p of this.pulls) {
+            const inNow = new Set(Object.values(this.tied[p.acct] ?? {}));
+            for (const line of p.held)
+                if (!inNow.has(line.id))
+                    out.set(`${p.acct}/${line.id}`, { acct: p.acct, line });
+        }
+        return [...out.values()];
+    }
     pull(acct, by) {
         const c = this.consent(acct), day = this.today(), B = this.books;
         if (this.stateOf(c, day) !== "live") {
@@ -52329,12 +52345,18 @@ class LiveBankFeeds {
         const last = this.pulls.filter((p) => p.acct === acct).at(-1), since = fromDayNumber(Math.max(dayNumber(last?.day ?? c.from) - 7, dayNumber(day) - BF.pull_days_max));
         const tied = this.tied[acct] ??= {}, known = new Set(Object.values(tied)), was = B.bankCode, pull = { id: `BFP-${1000 + ++this.n}`, acct, consent: c.id, day, added: [], already: 0, held: [], by };
         const norm = (r) => r.toUpperCase().split(/\s+/).filter(Boolean).join(" ");
+        const lines = this.feed.lines(c.ref, since), money = B.bankCurrency(acct);
+        if (!lines) {
+            this.n--;
+            this.note("pull_refused", c.id, by);
+            return { ok: false, why: "bf_why_waiting" };
+        }
         B.useBank(acct);
         try {
-            for (const l of this.feed.lines(c.ref, since)) {
+            for (const l of lines) {
                 if (known.has(l.id))
                     continue; // this very line came in an earlier pull
-                if (!glDayOk(l.date) || !Number.isSafeInteger(l.amount) || !l.amount) {
+                if (!glDayOk(l.date) || !l.amount || !Number.isSafeInteger(l.amount) || (l.currency !== undefined && l.currency !== money)) {
                     pull.held.push(l);
                     continue;
                 }
@@ -52430,7 +52452,7 @@ class BfView {
             return [`${bfEsc(this.name(acct))} <bdi class="note">${bfEsc(acct)}</bdi>`, this.state(c), `<span class="acl-acts">${a.join("")}</span>`];
         });
         const pulls = X.pulls.slice().reverse().slice(0, 12).map((p) => [`<bdi>${bfEsc(p.day)}</bdi>`, bfEsc(this.name(p.acct)), bfEsc(this.t("bf_pulled", { added: p.added.length, already: p.already, held: p.held.length }))]);
-        const held = X.pulls.flatMap((p) => p.held.map((l) => [`<bdi>${bfEsc(l.date)}</bdi>`, bfEsc(this.name(p.acct)), bfEsc(l.ref), this.money(l.amount, p.acct)]));
+        const held = X.held().map(({ acct, line: l }) => [`<bdi>${bfEsc(l.date)}</bdi>`, bfEsc(this.name(acct)), bfEsc(l.ref || l.desc || ""), l.amount === null ? "–" : this.money(l.amount, acct)]);
         return `${top}${this.table(["gl_f_bank_account", "bf_col_consent", "of_col_action"], rows)}
       ${pulls.length ? `<h2>${bfEsc(this.t("bf_pulls"))}</h2>${this.table(["of_col_date", "gl_f_bank_account", "of_col_what"], pulls)}` : ""}
       ${held.length ? `<h2>${bfEsc(this.t("bf_held"))}</h2>${this.table(["of_col_date", "gl_f_bank_account", "acl_f_ref", "of_col_amount"], held, [3])}` : ""}
