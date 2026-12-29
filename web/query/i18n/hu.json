@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "26d625e6eb19231bedc989deb98f309d7d9d4cf5a4aa58fe6d31e68dc9b96b8b",
+ "source_sha256": "23802902023504f5efde02f56e5e92858a1c70fd259a5898ba1d692d6c03c64a",
  "texts": {
   "qy_ac": "Mit tettek a látogatók",
   "qy_ac_away": "Másik webhelyre mentek",
@@ -144,6 +144,8 @@
   "qy_ctr": "Kattintás 100 keresésből, ha tudja",
   "qy_d_f": "Adja hozzá: {part}",
   "qy_d_s": "Az oldaladatokból ({type}) hiányzik: {part}",
+  "qy_dd": "Mi történt, napról napra",
+  "qy_dd_sub": "Egy változás lehet a több vagy kevesebb látogatás oka, de nem bizonyíték.",
   "qy_devices": "Mit használnak",
   "qy_down": "Rosszabb, mint a múlt havi {a}",
   "qy_dr": "Piszkozatok Önnek",

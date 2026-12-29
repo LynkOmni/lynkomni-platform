@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "26d625e6eb19231bedc989deb98f309d7d9d4cf5a4aa58fe6d31e68dc9b96b8b",
+ "source_sha256": "23802902023504f5efde02f56e5e92858a1c70fd259a5898ba1d692d6c03c64a",
  "texts": {
   "qy_ac": "Yang dilakukan pengunjung",
   "qy_ac_away": "Pergi ke situs lain",
@@ -144,6 +144,8 @@
   "qy_ctr": "Klik dari 100 pencarian, jika Anda tahu",
   "qy_d_f": "Tambahkan {part}",
   "qy_d_s": "Data halaman untuk {type} belum berisi {part}",
+  "qy_dd": "Apa yang terjadi, hari demi hari",
+  "qy_dd_sub": "Perubahan bisa menjadi alasan kunjungan naik atau turun, tetapi bukan bukti.",
   "qy_devices": "Yang mereka pakai",
   "qy_down": "Lebih rendah dari {a} bulan lalu",
   "qy_dr": "Draf untuk Anda",

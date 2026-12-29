@@ -28,6 +28,7 @@ import { qyFault, qyNorm } from "../src/querywords.js";
 import { QY_PAGES, QueryView } from "../src/queryview.js";
 import { LiveQuery, qyGoalState } from "../src/querylive.js";
 import { qsWorld } from "../src/querysample.js";
+import { qyAround, qyByDay } from "../src/querysee.js";
 import { qySameRival } from "../src/queryrivals.js";
 
 const W = Object.assign({}, ...["query", "querychecks", "emulators/query-app"].map((n) => JSON.parse(readFileSync(new URL(`../../../web/${n}/strings.en.json`, import.meta.url), "utf8").replaceAll("{me}", "LynkQuery").replaceAll("{ads}", "LynkAds")))) as Record<string, string>;
@@ -502,4 +503,11 @@ test("everything about one own group of pages, from its card and from Home's new
   const { v, w } = make(), plain = (x: string): string => x.replace(/[\u2066\u2069]/g, ""); v.page = "site"; assert.ok(v.draw().includes('data-qy="onegroup:Cakes"')); const c = w.live.bunches(w.site)[1]!; v.act("onegroup:Cakes"); assert.equal(v.page, "tools"); const h = plain(v.draw());
   for (const x of ["<h3>Cakes</h3>", "Begins with /cakes, /easter", `Pages read: ${c.pages}. Visits: ${c.visits}. To fix: ${c.faults}. In the 28 days before: ${c.before}`, W["qy_tp"]!, W["qy_pg_words"]!, "birthday cake kigali", W["qy_sp_months"]!, `Visits in one month: ${c.month}`, W["qy_came"]!]) assert.ok(h.includes(x), x);
   assert.equal(v.f["tbin"], ""); assert.ok(JSON.stringify(v.doc("en", "ltr")).includes("birthday cake kigali")); v.page = "home"; assert.ok(v.draw().includes('data-qy="onegroup:Bread"')); v.act("onegroup:none"); assert.equal(v.page, "home"); assert.equal(w.live.bunches(w.site).length, 2);
+});
+test("what happened, day by day: gathered once a day, with visits only where every day was counted", () => {
+  const days = Array.from({ length: 20 }, (_, i): [string, number] => [`2026-12-${String(i + 1).padStart(2, "0")}`, i + 1]), T = { days, doubt: [] as string[] };
+  assert.deepEqual(qyAround(T, "2026-12-20", "2026-12-10", 3), { before: 7 + 8 + 9, after: 11 + 12 + 13 }); assert.equal(qyAround(T, "2026-12-20", "2026-12-17", 3), null, "the last day is not over"); assert.equal(qyAround(T, "2026-12-20", "2026-12-03", 3), null, "counting began later"); assert.equal(qyAround({ days, doubt: ["2026-12-12"] }, "2026-12-20", "2026-12-10", 3), null); assert.equal(qyAround({ days: [], doubt: [] }, "2026-12-20", "2026-12-10", 3), null);
+  assert.deepEqual(qyByDay([{ day: "2026-12-02", text: "a" }, { day: "2026-12-05", text: "b" }, { day: "2026-12-02", text: "a" }, { day: "2026-12-02", text: "c" }, { day: "2026-11-30", text: "x" }, { day: "2026-12-21", text: "y" }], "2026-12-01", "2026-12-20", 5), [{ day: "2026-12-05", texts: ["b"] }, { day: "2026-12-02", texts: ["a", "c"] }]);
+  const { v } = make(), plain = (x: string): string => x.replace(/[\u2066\u2069]/g, ""); v.page = "visitors"; const h = plain(v.draw()), c = h.slice(h.indexOf(W["qy_dd"]!)); for (const x of ["New rye recipe", "Page hidden from search: /cakes", "Website health: 79", "Google changes its search", "Days: 7. Visits before:"]) assert.ok(c.includes(x), x);
+  assert.ok(JSON.stringify(v.doc("en", "ltr")).includes(W["qy_dd"]!)); v.f["rpadd"] = "day_by_day"; v.act("partadd"); v.act("go:report"); assert.ok(plain(JSON.stringify(v.doc("en", "ltr"))).includes("New rye recipe"));
 });

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "26d625e6eb19231bedc989deb98f309d7d9d4cf5a4aa58fe6d31e68dc9b96b8b",
+ "source_sha256": "23802902023504f5efde02f56e5e92858a1c70fd259a5898ba1d692d6c03c64a",
  "texts": {
   "qy_ac": "방문자가 한 일",
   "qy_ac_away": "다른 웹사이트로 이동함",
@@ -144,6 +144,8 @@
   "qy_ctr": "검색 100회당 클릭 수(아는 경우)",
   "qy_d_f": "{part} 추가하기",
   "qy_d_s": "{type}의 페이지 데이터에 {part} 항목이 없습니다",
+  "qy_dd": "날짜별로 있었던 일",
+  "qy_dd_sub": "변경은 방문이 늘거나 준 이유일 수 있지만 증거는 아닙니다.",
   "qy_devices": "사용하는 기기",
   "qy_down": "지난달 {a}보다 낮음",
   "qy_dr": "확인할 초안",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "26d625e6eb19231bedc989deb98f309d7d9d4cf5a4aa58fe6d31e68dc9b96b8b",
+ "source_sha256": "23802902023504f5efde02f56e5e92858a1c70fd259a5898ba1d692d6c03c64a",
  "texts": {
   "qy_ac": "Mea na fai e tagata asiasi",
   "qy_ac_away": "Na alu i se isi upega tafailagi",
@@ -144,6 +144,8 @@
   "qy_ctr": "Kiliki mai suʻesuʻega e 100, pe afai e te iloa",
   "qy_d_f": "Faʻaopoopo le {part}",
   "qy_d_s": "E misi le {part} i faʻamaumauga o le itulau mo le {type}",
+  "qy_dd": "O mea na tutupu, i aso taʻitasi",
+  "qy_dd_sub": "O se suiga e mafai ona avea ma mafuaʻaga e faateleina pe faaitiitia ai asiasiga, ae e lē o se faamaoniga.",
   "qy_devices": "O le a le mea latou te faʻaaogāina",
   "qy_down": "E maualalo ifo i le {a} o le masina talu ai",
   "qy_dr": "Tusitusiga muamua mo oe",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "26d625e6eb19231bedc989deb98f309d7d9d4cf5a4aa58fe6d31e68dc9b96b8b",
+ "source_sha256": "23802902023504f5efde02f56e5e92858a1c70fd259a5898ba1d692d6c03c64a",
  "texts": {
   "qy_ac": "Vad besökarna gjorde",
   "qy_ac_away": "Gick till en annan webbplats",
@@ -144,6 +144,8 @@
   "qy_ctr": "Klick per 100 sökningar, om du vet",
   "qy_d_f": "Lägg till {part}",
   "qy_d_s": "Siddata för {type} saknar {part}",
+  "qy_dd": "Vad som hände, dag för dag",
+  "qy_dd_sub": "En ändring kan vara en orsak till fler eller färre besök, men är inget bevis.",
   "qy_devices": "Vad de använder",
   "qy_down": "Lägre än {a} förra månaden",
   "qy_dr": "Utkast till dig",

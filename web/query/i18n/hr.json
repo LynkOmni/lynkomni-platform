@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hr",
  "native": "Hrvatski",
- "source_sha256": "26d625e6eb19231bedc989deb98f309d7d9d4cf5a4aa58fe6d31e68dc9b96b8b",
+ "source_sha256": "23802902023504f5efde02f56e5e92858a1c70fd259a5898ba1d692d6c03c64a",
  "texts": {
   "qy_ac": "Što su posjetitelji učinili",
   "qy_ac_away": "Otišli na drugo web-mjesto",
@@ -144,6 +144,8 @@
   "qy_ctr": "Klikova na 100 pretraživanja, ako znate",
   "qy_d_f": "Dodajte {part}",
   "qy_d_s": "U podacima stranice za {type} nedostaje {part}",
+  "qy_dd": "Što se dogodilo, dan za danom",
+  "qy_dd_sub": "Promjena može biti razlog za više ili manje posjeta, ali nije dokaz.",
   "qy_devices": "Što koriste",
   "qy_down": "Niže nego {a} prošli mjesec",
   "qy_dr": "Nacrti za vas",

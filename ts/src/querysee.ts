@@ -91,6 +91,16 @@ export function qyOverTime(x: QyTrail, today: string, span: number, step: number
   const ok = sure(span - 1, 0), same = (back: number): number | null => (ok && sure(span - 1 + back, back) ? sum(span - 1 + back, back) : null);
   return { now: first === null ? null : sum(span - 1, 0), before: same(span), year: span === year ? null : same(year), bars: first === null ? [] : Array.from({ length: span / step }, (_, i) => span - (i + 1) * step).map((near) => ({ from: on(near + step - 1), to: on(near), n: sum(near + step - 1, near) })).filter((b) => b.to >= first) };
 }
+/** Visits of the n whole days before a day and of the n after it; null when a day of them was not counted or is not over. */
+export function qyAround(x: QyTrail, today: string, day: string, n: number): { before: number; after: number } | null {
+  const on = (k: number): string => new Date(Date.parse(`${day}T00:00:00Z`) + k * 86_400_000).toISOString().slice(0, 10), a = on(-n), b = on(n), first = x.days[0]?.[0]; if (first === undefined || first > a || b >= today || x.doubt.some((d) => d >= a && d <= b)) return null;
+  return x.days.reduce((s, [d, v]) => ({ before: s.before + (d >= a && d < day ? v : 0), after: s.after + (d > day && d <= b ? v : 0) }), { before: 0, after: 0 });
+}
+/** Things that happened, gathered by day, the newest day first; the same thing on one day stands once. */
+export function qyByDay(l: readonly { day: string; text: string }[], from: string, today: string, most: number): { day: string; texts: string[] }[] {
+  const m = new Map<string, Set<string>>(); for (const x of l) if (x.day >= from && x.day <= today && x.text) (m.get(x.day) ?? m.set(x.day, new Set()).get(x.day)!).add(x.text);
+  return [...m].sort((a, b) => (a[0] < b[0] ? 1 : -1)).slice(0, most).map(([day, t]) => ({ day, texts: [...t] }));
+}
 /** One row of all websites, from the cloud (services/query_see.py overview). Null: no data, never 0. */
 export interface QySiteRow { site: string; health: number | null; visits: number | null; before: number | null; up: number; down: number }
 

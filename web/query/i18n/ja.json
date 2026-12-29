@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "26d625e6eb19231bedc989deb98f309d7d9d4cf5a4aa58fe6d31e68dc9b96b8b",
+ "source_sha256": "23802902023504f5efde02f56e5e92858a1c70fd259a5898ba1d692d6c03c64a",
  "texts": {
   "qy_ac": "訪問者がしたこと",
   "qy_ac_away": "別のサイトへ移動した",
@@ -144,6 +144,8 @@
   "qy_ctr": "検索100回あたりのクリック数（わかる場合）",
   "qy_d_f": "{part} を加えてください",
   "qy_d_s": "{type} のページデータに {part} がありません",
+  "qy_dd": "日ごとの出来事",
+  "qy_dd_sub": "変更は訪問の増減の理由になりえますが、証明ではありません。",
   "qy_devices": "使っている端末",
   "qy_down": "先月の {a} より下",
   "qy_dr": "あなたへの下書き",

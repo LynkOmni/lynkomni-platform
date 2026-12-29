@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "26d625e6eb19231bedc989deb98f309d7d9d4cf5a4aa58fe6d31e68dc9b96b8b",
+ "source_sha256": "23802902023504f5efde02f56e5e92858a1c70fd259a5898ba1d692d6c03c64a",
  "texts": {
   "qy_ac": "访客做了什么",
   "qy_ac_away": "去了其他网站",
@@ -144,6 +144,8 @@
   "qy_ctr": "每 100 次搜索的点击数（如果您知道）",
   "qy_d_f": "添加 {part}",
   "qy_d_s": "{type} 的页面数据缺少 {part}",
+  "qy_dd": "每天发生了什么",
+  "qy_dd_sub": "变化可能是访问增加或减少的原因，但不是证明。",
   "qy_devices": "他们使用什么",
   "qy_down": "比上个月的 {a} 更低",
   "qy_dr": "给您的草稿",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "26d625e6eb19231bedc989deb98f309d7d9d4cf5a4aa58fe6d31e68dc9b96b8b",
+ "source_sha256": "23802902023504f5efde02f56e5e92858a1c70fd259a5898ba1d692d6c03c64a",
  "texts": {
   "qy_ac": "What visitors did",
   "qy_ac_away": "Went to another website",
@@ -144,6 +144,8 @@
   "qy_ctr": "Clicks out of 100 searches, if you know it",
   "qy_d_f": "Add {part}",
   "qy_d_s": "The page data for {type} has no {part}",
+  "qy_dd": "What happened, day by day",
+  "qy_dd_sub": "A change can be a reason for more or fewer visits, but it is not a proof.",
   "qy_devices": "What they use",
   "qy_down": "Lower than {a} last month",
   "qy_dr": "Drafts for you",

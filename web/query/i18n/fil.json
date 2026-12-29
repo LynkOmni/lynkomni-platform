@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "26d625e6eb19231bedc989deb98f309d7d9d4cf5a4aa58fe6d31e68dc9b96b8b",
+ "source_sha256": "23802902023504f5efde02f56e5e92858a1c70fd259a5898ba1d692d6c03c64a",
  "texts": {
   "qy_ac": "Ang ginawa ng mga bisita",
   "qy_ac_away": "Pumunta sa ibang website",
@@ -144,6 +144,8 @@
   "qy_ctr": "Mga click sa bawat 100 paghahanap, kung alam mo",
   "qy_d_f": "Idagdag ang {part}",
   "qy_d_s": "Kulang ng {part} ang page data para sa {type}",
+  "qy_dd": "Mga nangyari bawat araw",
+  "qy_dd_sub": "Maaaring dahilan ang pagbabago ng pagdami o pagbaba ng pagbisita, pero hindi ito patunay.",
   "qy_devices": "Ano ang gamit nila",
   "qy_down": "Mas mababa kaysa {a} noong nakaraang buwan",
   "qy_dr": "Mga draft para sa iyo",

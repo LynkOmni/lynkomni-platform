@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "26d625e6eb19231bedc989deb98f309d7d9d4cf5a4aa58fe6d31e68dc9b96b8b",
+ "source_sha256": "23802902023504f5efde02f56e5e92858a1c70fd259a5898ba1d692d6c03c64a",
  "texts": {
   "qy_ac": "訪客做了什麼",
   "qy_ac_away": "去了其他網站",
@@ -144,6 +144,8 @@
   "qy_ctr": "每 100 次搜尋的點擊數（如果您知道）",
   "qy_d_f": "新增 {part}",
   "qy_d_s": "{type} 的頁面資料缺少 {part}",
+  "qy_dd": "每天發生了什麼",
+  "qy_dd_sub": "變化可能是造訪增加或減少的原因，但不是證明。",
   "qy_devices": "他們使用什麼",
   "qy_down": "比上個月的 {a} 更低",
   "qy_dr": "給您的草稿",

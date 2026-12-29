@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "26d625e6eb19231bedc989deb98f309d7d9d4cf5a4aa58fe6d31e68dc9b96b8b",
+ "source_sha256": "23802902023504f5efde02f56e5e92858a1c70fd259a5898ba1d692d6c03c64a",
  "texts": {
   "qy_ac": "Qué hicieron los visitantes",
   "qy_ac_away": "Fueron a otro sitio web",
@@ -144,6 +144,8 @@
   "qy_ctr": "Clics de cada 100 búsquedas, si lo sabe",
   "qy_d_f": "Añada {part}",
   "qy_d_s": "A los datos de página de {type} les falta {part}",
+  "qy_dd": "Qué pasó, día a día",
+  "qy_dd_sub": "Un cambio puede ser un motivo de más o menos visitas, pero no es una prueba.",
   "qy_devices": "Qué usan",
   "qy_down": "Más bajo que {a} el mes pasado",
   "qy_dr": "Borradores para usted",

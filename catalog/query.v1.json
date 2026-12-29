@@ -3324,7 +3324,8 @@
    "said",
    "arrivals",
    "page_search",
-   "page_groups"
+   "page_groups",
+   "day_by_day"
   ],
   "first": [
    "health",
@@ -3521,6 +3522,12 @@
   "shown": 5,
   "rule": "A business's own checks: what every page, or every page whose address begins in a given way, must say or must never say, in what visitors read or in the page's code. Plain words, no formulas. Judged on every page a website check reads; they never change the health, which stays comparable."
  },
+ "day_by_day": {
+  "days": 90,
+  "shown": 30,
+  "near": 7,
+  "rule": "Everything that happened, by day, the newest first: notes, changes on the own pages, checks, fixes put live and a search engine's own updates, beside the visits of as many whole days before and after. Only what is known already; never called a proof. Where a day was not counted, or the days after are not over, nothing is compared."
+ },
  "page_groups": {
   "most": 20,
   "letters": 200,
@@ -3529,7 +3536,7 @@
  },
  "home": {
   "usual": ["sites", "three", "health", "goals", "fell", "news", "ask", "notes", "report"],
-  "more": {"own": "site", "web": "site", "share": "site", "rules": "site", "chances": "ranks", "parts": "site", "labels": "ranks", "near": "ranks", "top": "visitors", "ways": "visitors", "acts": "visitors", "camps": "visitors", "lands": "visitors", "writing": "words", "steps": "ranks", "arrivals": "ranks", "page_search": "ranks", "page_groups": "site"},
+  "more": {"own": "site", "web": "site", "share": "site", "rules": "site", "chances": "ranks", "parts": "site", "labels": "ranks", "near": "ranks", "top": "visitors", "ways": "visitors", "acts": "visitors", "camps": "visitors", "lands": "visitors", "writing": "words", "steps": "ranks", "arrivals": "ranks", "page_search": "ranks", "page_groups": "site", "day_by_day": "visitors"},
   "rule": "Each person may choose which cards stand on Home and in which order, for themselves alone. Warnings and the first steps always stay on top. A card of a page somebody may not open is never offered to them."
  },
  "web": {
