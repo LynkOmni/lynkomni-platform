@@ -23,6 +23,8 @@ const WORDS: Record<Notice, [string, string]> = {
   signed_out_everywhere: ["Signed out everywhere", "Every device was signed out ({device})."],
   key_copied: ["A security key may have been copied", "A security key was used in a way that a real one can't be. It was refused. Please remove that key and add a new one."],
   backup_used: ["A backup code was used", "One of your backup codes was used on {device}. Each code works once."],
+  password_known: ["Somebody knows your password", "Somebody typed the right password of your mail on {device}, but couldn't do the second step, so your mail stayed closed. If this was you, there is nothing to do. If not, choose a new password now in the security settings."],
+  session_moved: ["Somebody used a sign-in of yours in another country", "An open sign-in of yours was used on {device} in another country, so we ended it at once. Sign in again on your own device, sign out everywhere, and choose a new password."],
   signed_in: ["You signed in on {device}", "Your mail is under Attack mode, so you hear of every sign-in. This one was on {device}. If it wasn't you, sign out everywhere now and tell the people who run your mail."],
   target_on: ["Your mail is under Attack mode now", "Your mail has extra protection now ({device}). Only a passkey opens it. If you have none yet, make one in the security settings: until then you sign in as before."],
   target_off: ["Attack mode is off", "The extra protection of your mail was switched off on {device}. If you didn't expect this, ask the people who run your mail."],
@@ -43,6 +45,6 @@ export function apiWorld(w: World, x: Beside): ApiWorld {
     warn: async (company, mailbox, key, t) => {
       const box = await w.company(company).mailbox(mailbox), s = "say" in t ? t.say : noticeWords(t), from = { name: x.app, address: `security@${host}` }, raw = buildMail({ from, to: [{ name: box.name, address: box.address }], subject: s.subject, text: s.text, html: s.text.split("\n\n").map((l) => `<p>${escapeText(l)}</p>`).join(""), date: t.at, mid: `warning.${key}@${host}`, more: [["Auto-Submitted", "auto-generated"]] });
       const { parcel } = await toParcel(raw, "", { ...NO_PROOF, spf: "pass", dkim: "pass", dmarc: "pass", seals: [host] }, t.at), k = w.keeper(company, box.branch), at = k.key(parcel.family); await k.hold(at, mailbox, t.at); await k.save(at, raw);
-      const got = await w.mailbox(company, mailbox).deliver({ ...parcel, raw: at }, { place: "inbox", wroteTo: box.address, steps: [], path: [], up: "", answered: true, bill: false, mine: [box.address], now: t.at }); if (got.jobs) await w.wake(company, mailbox);          // a warning stays with the person: it never climbs and is never answered
+      const got = await w.mailbox(company, mailbox).deliver({ ...parcel, raw: at }, { place: "inbox", wroteTo: box.address, steps: [], path: [], up: "", answered: true, bill: false, mine: [box.address], now: t.at, warning: "say" in t ? "plain" : "loud" }); if (got.jobs) await w.wake(company, mailbox);          // a warning stays with the person: it never climbs and is never answered
     } };
 }

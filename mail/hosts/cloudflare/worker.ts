@@ -3,7 +3,7 @@
 import { webDns } from "../../src/dns.js"; import { NO_HOME, type Home } from "../../src/domain.js";
 import { LockedBlobs, openRing } from "../../src/vault.js";
 import { homeOf } from "../../src/place.js";
-import { Api, type ApiWorld, type AppKind, type Call } from "../../src/api.js";
+import { Api, tellAll, type ApiWorld, type AppKind, type Call } from "../../src/api.js";
 import { apiWorld, wayBackMail } from "../../src/notice.js";
 import { SignIn } from "../../src/signin.js";
 import { Shares } from "../../src/share.js";
@@ -159,8 +159,6 @@ abstract class Machine<T extends object> {
 }
 export class RegistryMachine extends Machine<Registry> { protected make(): Registry { return new Registry(new CloudSql(this.state.storage)); } }
 export class CompanyMachine extends Machine<Company> { protected override roams(): boolean { return true; } protected make(name: string): Company { return new Company(new CloudSql(this.state.storage), name, NO_LIMITS); } }
-/** Logins lie in 256 machines, by the name people type, so no place holds them all. */
-export class SignInMachine extends Machine<SignIn> { protected make(): SignIn { return new SignIn(new CloudSql(this.state.storage), { site: this.env.SITE ?? "https://none.invalid", app: this.env.APP ?? "Mail", rule: lynkRule }); } }
 export class SharesMachine extends Machine<Shares> { protected override roams(): boolean { return true; } protected make(name: string): Shares { const [c, id] = name.split("/") as [string, string]; return new Shares(new CloudSql(this.state.storage), blobsOf(this.env), c, id); } }
 /** A machine that has things to do at a certain time. It remembers its own name, because an alarm doesn't say it. */
 abstract class Timed<T extends { nextWake(): number | null }> extends Machine<T> {
@@ -177,6 +175,12 @@ abstract class Timed<T extends { nextWake(): number | null }> extends Machine<T>
     try { await this.held(name, async () => { const box = this.open(name); await this.due(name, box, Date.now()); await this.set(box.nextWake()); }); } catch (e) { const c = e instanceof Error ? e.message : ""; if (c === "place_shut") { await this.state.storage.setAlarm(Date.now() + 5000); return; } if (!c.startsWith("place_moved")) throw e; }                    // while it is moved the clock waits, and after that it runs in the new place
   }
   private async named(): Promise<boolean> { return new CloudSql(this.state.storage).all("SELECT 1 FROM sqlite_master WHERE name = 'me'").length > 0; }
+}
+/** Logins lie in 256 machines, by the name people type, so no place holds them all. The clock ends what is over and tells of whoever had a password and gave up. */
+export class SignInMachine extends Timed<SignIn> {
+  protected override roams(): boolean { return false; }
+  protected build(s: CloudSql): SignIn { return new SignIn(s, { site: this.env.SITE ?? "https://none.invalid", app: this.env.APP ?? "Mail", rule: lynkRule }); }
+  protected async due(_name: string, si: SignIn, now: number): Promise<void> { si.tidy(now); if (this.env.SITE && si.toTell(1).length) await tellAll(doorWorld(this.env), si as unknown as Far<SignIn>); }
 }
 export class MailboxMachine extends Timed<Mailbox> {
   protected build(s: CloudSql, name: string): Mailbox { return new Mailbox(s, name.split("/")[1]!); }
@@ -221,6 +225,8 @@ function cloudChecks(env: Env, all: string): Checked {
   const { url, keys } = JSON.parse(all) as { url: string; keys: CheckKey[] }; if (!url.startsWith("https://")) throw new Error("checks_wrong");
   return new Checked({ from: { keys, part: async (p) => { const r = await fetch(`${url.replace(/\/$/, "")}/${p}`, { redirect: "manual", headers: { accept: "text/plain" }, signal: AbortSignal.timeout(8000) }); if (r.status !== 200) { await r.body?.cancel(); return null; } return new TextDecoder().decode(await readUpTo(r.body, 12_000_000)); } }, keep: () => far<Registry>(env, "REGISTRY", "all") as unknown as CheckKeep, now: Date.now });
 }
+/** What a machine of sign-ins needs to put a warning into a mailbox, and nothing more. */
+const doorWorld = (env: Env): ApiWorld => { const no = async (): Promise<never> => { throw new Error("not_there"); }; return apiWorld(world(env), { app: env.APP ?? "Mail", site: env.SITE!, blob: (k) => blobsOf(env).get(k), signin: (s) => far<SignIn>(env, "SIGNIN", s), shares: (c, id) => far<Shares>(env, "SHARES", `${c}/${id}`), tier: no, wayBack: no }); };
 /** Which app this program is. Its own folder says so; without one the settings do. */
 export interface Mine { name?: string; kind?: AppKind; only?: Record<string, Call>; /** The calls that only the sold app has. */ sold?: Record<string, Call> }
 let front: { env: Env; made: Promise<Front> } | null = null;
