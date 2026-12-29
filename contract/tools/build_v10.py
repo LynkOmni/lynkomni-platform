@@ -24,7 +24,7 @@ V10_CARDS = ["invoice", "quote", "receipt", "statement", "report", "tracker", "c
 with open(os.path.join(os.path.dirname(ROOT), "catalog", "chat.v1.json"), encoding="utf-8") as _f:
     CHAT = json.load(_f)
 # The kinds of message version 10 was published with. "voice" stays in it because a published version never changes; nothing sends
-# one: LynkOmni records nobody's voice (owner, 29 December 2026; tests/test_no_voice.py).
+# one: LynkOmni records nobody's voice (owner, 29 December 2026; tests/test_no_voice_recording.py).
 V10_BODIES = ["text", "voice", "photo", "file", "video", "card", "choice", "form_answer", "notice"]
 U7, SHA, INT0 = {"$ref": "#/$defs/uuid7"}, {"$ref": "#/$defs/sha256"}, {"type": "integer", "minimum": 0}
 BOOL = {"type": "boolean"}
