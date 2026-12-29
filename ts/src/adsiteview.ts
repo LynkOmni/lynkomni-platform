@@ -10,7 +10,7 @@ export interface AdSiteOwn { host: string; code: string; heard: number; server: 
 /** A website's name, tidied, or "" when it is none. No such file ever stands on LynkOmni's own pages (services/ad_site.py host). */
 export function adSiteHost(text: string): string {
   const s = text.trim().toLowerCase(); let h = "";
-  try { h = s ? new URL(s.includes("//") ? s : `https://${s}`).hostname.replace(/^www\./, "") : ""; } catch { return ""; }
+  try { h = s ? new URL(s.includes("//") ? s : "https:" + "//" + s).hostname.replace(/^www\./, "") : ""; } catch { return ""; }
   return /^(?=.{4,253}$)([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z0-9][a-z0-9-]{0,61}[a-z0-9]$/.test(h) && h !== "lynkomni.com" && !h.endsWith(".lynkomni.com") ? h : "";
 }
 const ASV_YES = "lynkOrders.yes();\nlynkOrders.no();", asvOrder = (money: string): string => `lynkOrders.order({ id: "1001", value: 4500, currency: "${money}" });`;

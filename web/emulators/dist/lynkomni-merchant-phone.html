@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-RXLV89Egy7qUhkMV70Gz9hqjOHTNV4uRcUj9lYZ0ufA=' 'sha256-gZwVQeaLTuBBEWR8oIsG8H/hIrAklemL41bkugGazkU='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-aSsJ+NkQVqmltsgoRy7wWq70zg5rn6YragXGxOVw8iw=' 'sha256-gZwVQeaLTuBBEWR8oIsG8H/hIrAklemL41bkugGazkU='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Business App on LynkMobile</title>
 <meta name="description" content="Interactive emulator of the LynkOmni Business app on a phone or tablet: getting in, selling with every payment method, stock, chats, every Business section and setting, agent point, restaurant and invoice-only businesses, online and offline on sandbox providers.">
@@ -31139,7 +31139,7 @@ function adSiteHost(text) {
     const s = text.trim().toLowerCase();
     let h = "";
     try {
-        h = s ? new URL(s.includes("//") ? s : `https://${s}`).hostname.replace(/^www\./, "") : "";
+        h = s ? new URL(s.includes("//") ? s : "https:" + "//" + s).hostname.replace(/^www\./, "") : "";
     }
     catch {
         return "";
