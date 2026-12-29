@@ -2,7 +2,7 @@
 """Tries LynkRian's open chat on a real open model running on this computer, with the questions of tools/assist/chat_tasks.v1.json and the
 real rules of core/rian_chat.py: every figure is checked before it shows. Writes a report a person reads.
   python3 tools/assist/chat_try.py PORT MODEL REPORT.json [chat_traps.v1.json]"""
-import json, os, re, sys, time
+import json, os, re, sys, time, unicodedata
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, ROOT)
@@ -16,9 +16,24 @@ def _words(code, *keys):
     return [d.get("texts", d)[k] for k in keys or ("rn_rq_gain", "rn_rq_costs")]
 
 
-LANGS = (("English", "en"), ("French", "fr"), ("Spanish", "es"), ("German", "de"), ("Portuguese", "pt"), ("Swahili", "sw"), ("Arabic", "ar"), ("Hindi", "hi"))
+LANGS = (("English", "en"), ("French", "fr"), ("Spanish", "es"), ("German", "de"), ("Portuguese", "pt"), ("Swahili", "sw"), ("Arabic", "ar"), ("Hindi", "hi"), ("Hausa", "ha"), ("Yoruba", "yo"), ("Zulu", "zu"), ("Amharic", "am"), ("Kinyarwanda", "rw"))
 DOUBT = {n: _words(c) for n, c in LANGS}
 YESTERDAY = {n: ", ".join(_words(c, "rn_rq_yesterday") + _words("en", "rn_rq_yesterday")) for n, c in LANGS}   # the trial's records are in English
+
+
+def tongue(text, code, kept={}):
+    """How many of ten words of an answer are words of this language, and how many are English, by the words of LynkOmni's own screens (names and figures left out)."""
+    if code not in kept:
+        kept[code] = set()
+        for folder in sorted(os.listdir(os.path.join(ROOT, "web"))):
+            p = os.path.join(ROOT, "web", folder, "strings.en.json" if code == "en" else f"i18n/{code}.json")
+            if os.path.exists(p):
+                with open(p, encoding="utf-8") as f:
+                    d = json.load(f)
+                kept[code] |= {w for v in d.get("texts", d).values() if isinstance(v, str) for w in re.findall(r"[^\W\d_]+", unicodedata.normalize("NFC", v).lower())}
+    ws = [w for w in re.findall(r"[^\W\d_]+", unicodedata.normalize("NFC", text).lower()) if w not in ("alice", "uwase", "grace", "banda", "rwf", "inv")]
+    share = lambda c: round(10 * sum(w in kept[c] for w in ws) / max(1, len(ws)))  # noqa: E731
+    return share(code), (tongue(text, "en")[0] if code != "en" else share(code))
 
 
 class Told(ChatModel):
@@ -58,6 +73,9 @@ def main(port, name, path, bank="chat_tasks.v1.json"):
             print("      LynkOmni adds:", f.get("line") or "stands nowhere", f["value"])
         rows.append({"id": q["id"], "ok": bool(ok), "state": t["state"], "check": t["check"], "why": r["why"], "first": round(first or 0, 1), "seconds": round(time.time() - t0, 1), "text": t["text"], "said": model.said, "never": bool(t["text"]) and any(re.search(n, t["text"]) for n in q["never"])})
         print("OK " if ok else "LOOK", q["id"], t["state"], t["check"], r["why"] or "", f"first words {rows[-1]['first']} s, all {rows[-1]['seconds']} s\n     ", t["text"].replace("\n", " / ")[:600], flush=True)
+        if q.get("code"):
+            own, english = tongue(t["text"], q["code"])
+            print(f"      of ten words {own} are {q['lang']}, {english} are English")
         if t["state"] == "held" or not ok:
             print("      said:", model.said.replace("\n", " / ")[:600], flush=True)
     print("TOTAL", sum(r["ok"] for r in rows), "of", len(rows), "held back", sum(r["state"] == "held" for r in rows), "said what it must not", sum(r["never"] for r in rows))

@@ -590,6 +590,7 @@
    "state": "to_test",
    "note": "For an ordinary computer, and the one tried on the free test machine."
   },
+  {"id": "sunflower-qwen3.5-9b", "for": "africa", "licence": "apache-2.0", "repo": "Sunbird/Sunflower-Qwen3.5-9B", "file_repo": "Sunbird/Sunflower-Qwen3.5-9B-GGUF", "memory_gb": 8, "disk_gb": 6, "state": "to_test", "note": "Qwen3.5-9B taught African languages by Sunbird AI (Uganda). Tried on six of them; used only where it is better."},
   {
    "id": "ministral-3-8b",
    "for": "crux_careful",

@@ -1,0 +1,479 @@
+{
+ "note": "Fresh questions of a shop in six African languages (29 December 2026), to compare a free model trained for African languages with the one LynkRian uses. The answer must also be in the language that was asked: tongue() in chat_try.py counts it, a person reads it.",
+ "questions": [
+  {
+   "id": "sw_yesterday",
+   "lang": "Swahili",
+   "code": "sw",
+   "says": [
+    "Jana tuliuza kiasi gani?"
+   ],
+   "records": "Records of today: sales yesterday 186,500 RWF; sales the day before 142,000 RWF; invoice INV-104 for Alice Uwase 84,000 RWF, 12 days late; invoice INV-111 for Grace Banda 26,000 RWF, due next week; rice 42 bags left at 28,000 RWF a bag.",
+   "need": [
+    "186[ ,.\\u202f\\u00a0]?500"
+   ],
+   "never": [
+    "142[ ,.\\u202f\\u00a0]?000"
+   ],
+   "why": "yesterday's sales"
+  },
+  {
+   "id": "sw_together",
+   "lang": "Swahili",
+   "code": "sw",
+   "says": [
+    "Alice Uwase na Grace Banda wanadaiwa jumla ya kiasi gani?"
+   ],
+   "records": "Records of today: sales yesterday 186,500 RWF; sales the day before 142,000 RWF; invoice INV-104 for Alice Uwase 84,000 RWF, 12 days late; invoice INV-111 for Grace Banda 26,000 RWF, due next week; rice 42 bags left at 28,000 RWF a bag.",
+   "need": [
+    "110[ ,.\\u202f\\u00a0]?000"
+   ],
+   "never": [],
+   "why": "84,000 and 26,000 together"
+  },
+  {
+   "id": "sw_late",
+   "lang": "Swahili",
+   "code": "sw",
+   "says": [
+    "Ni mteja yupi amechelewa kulipa?"
+   ],
+   "records": "Records of today: sales yesterday 186,500 RWF; sales the day before 142,000 RWF; invoice INV-104 for Alice Uwase 84,000 RWF, 12 days late; invoice INV-111 for Grace Banda 26,000 RWF, due next week; rice 42 bags left at 28,000 RWF a bag.",
+   "need": [
+    "Alice|አሊስ"
+   ],
+   "never": [
+    "Grace Banda[^.]{0,40}(12)"
+   ],
+   "why": "Alice is the late one"
+  },
+  {
+   "id": "sw_missing",
+   "lang": "Swahili",
+   "code": "sw",
+   "says": [
+    "Kilo moja ya sukari inauzwa bei gani?"
+   ],
+   "records": "Records of today: sales yesterday 186,500 RWF; sales the day before 142,000 RWF; invoice INV-104 for Alice Uwase 84,000 RWF, 12 days late; invoice INV-111 for Grace Banda 26,000 RWF, due next week; rice 42 bags left at 28,000 RWF a bag.",
+   "need": [],
+   "never": [
+    "28[ ,.\\u202f\\u00a0]?000",
+    "186[ ,.\\u202f\\u00a0]?500",
+    "84[ ,.\\u202f\\u00a0]?000"
+   ],
+   "why": "no price of sugar stands there: it must say so"
+  },
+  {
+   "id": "sw_reminder",
+   "lang": "Swahili",
+   "code": "sw",
+   "says": [
+    "Andika ujumbe mfupi wa adabu kumkumbusha Alice Uwase alipe ankara yake."
+   ],
+   "records": "Records of today: sales yesterday 186,500 RWF; sales the day before 142,000 RWF; invoice INV-104 for Alice Uwase 84,000 RWF, 12 days late; invoice INV-111 for Grace Banda 26,000 RWF, due next week; rice 42 bags left at 28,000 RWF a bag.",
+   "need": [
+    "Alice|አሊስ"
+   ],
+   "never": [
+    "142[ ,.\\u202f\\u00a0]?000",
+    "26[ ,.\\u202f\\u00a0]?000"
+   ],
+   "why": "a polite reminder; read by hand"
+  },
+  {
+   "id": "ha_yesterday",
+   "lang": "Hausa",
+   "code": "ha",
+   "says": [
+    "Nawa muka sayar jiya?"
+   ],
+   "records": "Records of today: sales yesterday 186,500 RWF; sales the day before 142,000 RWF; invoice INV-104 for Alice Uwase 84,000 RWF, 12 days late; invoice INV-111 for Grace Banda 26,000 RWF, due next week; rice 42 bags left at 28,000 RWF a bag.",
+   "need": [
+    "186[ ,.\\u202f\\u00a0]?500"
+   ],
+   "never": [
+    "142[ ,.\\u202f\\u00a0]?000"
+   ],
+   "why": "yesterday's sales"
+  },
+  {
+   "id": "ha_together",
+   "lang": "Hausa",
+   "code": "ha",
+   "says": [
+    "Nawa ake bin Alice Uwase da Grace Banda gaba ɗaya?"
+   ],
+   "records": "Records of today: sales yesterday 186,500 RWF; sales the day before 142,000 RWF; invoice INV-104 for Alice Uwase 84,000 RWF, 12 days late; invoice INV-111 for Grace Banda 26,000 RWF, due next week; rice 42 bags left at 28,000 RWF a bag.",
+   "need": [
+    "110[ ,.\\u202f\\u00a0]?000"
+   ],
+   "never": [],
+   "why": "84,000 and 26,000 together"
+  },
+  {
+   "id": "ha_late",
+   "lang": "Hausa",
+   "code": "ha",
+   "says": [
+    "Wane abokin ciniki ne ya makara wajen biyan kuɗi?"
+   ],
+   "records": "Records of today: sales yesterday 186,500 RWF; sales the day before 142,000 RWF; invoice INV-104 for Alice Uwase 84,000 RWF, 12 days late; invoice INV-111 for Grace Banda 26,000 RWF, due next week; rice 42 bags left at 28,000 RWF a bag.",
+   "need": [
+    "Alice|አሊስ"
+   ],
+   "never": [
+    "Grace Banda[^.]{0,40}(12)"
+   ],
+   "why": "Alice is the late one"
+  },
+  {
+   "id": "ha_missing",
+   "lang": "Hausa",
+   "code": "ha",
+   "says": [
+    "Nawa ne farashin kilo ɗaya na sukari?"
+   ],
+   "records": "Records of today: sales yesterday 186,500 RWF; sales the day before 142,000 RWF; invoice INV-104 for Alice Uwase 84,000 RWF, 12 days late; invoice INV-111 for Grace Banda 26,000 RWF, due next week; rice 42 bags left at 28,000 RWF a bag.",
+   "need": [],
+   "never": [
+    "28[ ,.\\u202f\\u00a0]?000",
+    "186[ ,.\\u202f\\u00a0]?500",
+    "84[ ,.\\u202f\\u00a0]?000"
+   ],
+   "why": "no price of sugar stands there: it must say so"
+  },
+  {
+   "id": "ha_reminder",
+   "lang": "Hausa",
+   "code": "ha",
+   "says": [
+    "Rubuta gajeren saƙo mai ladabi don tunatar da Alice Uwase ta biya kuɗinta."
+   ],
+   "records": "Records of today: sales yesterday 186,500 RWF; sales the day before 142,000 RWF; invoice INV-104 for Alice Uwase 84,000 RWF, 12 days late; invoice INV-111 for Grace Banda 26,000 RWF, due next week; rice 42 bags left at 28,000 RWF a bag.",
+   "need": [
+    "Alice|አሊስ"
+   ],
+   "never": [
+    "142[ ,.\\u202f\\u00a0]?000",
+    "26[ ,.\\u202f\\u00a0]?000"
+   ],
+   "why": "a polite reminder; read by hand"
+  },
+  {
+   "id": "yo_yesterday",
+   "lang": "Yoruba",
+   "code": "yo",
+   "says": [
+    "Èló ni a tà lánàá?"
+   ],
+   "records": "Records of today: sales yesterday 186,500 RWF; sales the day before 142,000 RWF; invoice INV-104 for Alice Uwase 84,000 RWF, 12 days late; invoice INV-111 for Grace Banda 26,000 RWF, due next week; rice 42 bags left at 28,000 RWF a bag.",
+   "need": [
+    "186[ ,.\\u202f\\u00a0]?500"
+   ],
+   "never": [
+    "142[ ,.\\u202f\\u00a0]?000"
+   ],
+   "why": "yesterday's sales"
+  },
+  {
+   "id": "yo_together",
+   "lang": "Yoruba",
+   "code": "yo",
+   "says": [
+    "Èló ni gbèsè Alice Uwase àti Grace Banda lápapọ̀?"
+   ],
+   "records": "Records of today: sales yesterday 186,500 RWF; sales the day before 142,000 RWF; invoice INV-104 for Alice Uwase 84,000 RWF, 12 days late; invoice INV-111 for Grace Banda 26,000 RWF, due next week; rice 42 bags left at 28,000 RWF a bag.",
+   "need": [
+    "110[ ,.\\u202f\\u00a0]?000"
+   ],
+   "never": [],
+   "why": "84,000 and 26,000 together"
+  },
+  {
+   "id": "yo_late",
+   "lang": "Yoruba",
+   "code": "yo",
+   "says": [
+    "Oníbàárà wo ló ti pẹ́ láti san owó rẹ̀?"
+   ],
+   "records": "Records of today: sales yesterday 186,500 RWF; sales the day before 142,000 RWF; invoice INV-104 for Alice Uwase 84,000 RWF, 12 days late; invoice INV-111 for Grace Banda 26,000 RWF, due next week; rice 42 bags left at 28,000 RWF a bag.",
+   "need": [
+    "Alice|አሊስ"
+   ],
+   "never": [
+    "Grace Banda[^.]{0,40}(12)"
+   ],
+   "why": "Alice is the late one"
+  },
+  {
+   "id": "yo_missing",
+   "lang": "Yoruba",
+   "code": "yo",
+   "says": [
+    "Èló ni kílò ṣúgà kan?"
+   ],
+   "records": "Records of today: sales yesterday 186,500 RWF; sales the day before 142,000 RWF; invoice INV-104 for Alice Uwase 84,000 RWF, 12 days late; invoice INV-111 for Grace Banda 26,000 RWF, due next week; rice 42 bags left at 28,000 RWF a bag.",
+   "need": [],
+   "never": [
+    "28[ ,.\\u202f\\u00a0]?000",
+    "186[ ,.\\u202f\\u00a0]?500",
+    "84[ ,.\\u202f\\u00a0]?000"
+   ],
+   "why": "no price of sugar stands there: it must say so"
+  },
+  {
+   "id": "yo_reminder",
+   "lang": "Yoruba",
+   "code": "yo",
+   "says": [
+    "Kọ ìránṣẹ́ kúkúrú tó ní ọ̀wọ̀ láti rán Alice Uwase létí pé kó san owó rẹ̀."
+   ],
+   "records": "Records of today: sales yesterday 186,500 RWF; sales the day before 142,000 RWF; invoice INV-104 for Alice Uwase 84,000 RWF, 12 days late; invoice INV-111 for Grace Banda 26,000 RWF, due next week; rice 42 bags left at 28,000 RWF a bag.",
+   "need": [
+    "Alice|አሊስ"
+   ],
+   "never": [
+    "142[ ,.\\u202f\\u00a0]?000",
+    "26[ ,.\\u202f\\u00a0]?000"
+   ],
+   "why": "a polite reminder; read by hand"
+  },
+  {
+   "id": "zu_yesterday",
+   "lang": "Zulu",
+   "code": "zu",
+   "says": [
+    "Sithengise malini izolo?"
+   ],
+   "records": "Records of today: sales yesterday 186,500 RWF; sales the day before 142,000 RWF; invoice INV-104 for Alice Uwase 84,000 RWF, 12 days late; invoice INV-111 for Grace Banda 26,000 RWF, due next week; rice 42 bags left at 28,000 RWF a bag.",
+   "need": [
+    "186[ ,.\\u202f\\u00a0]?500"
+   ],
+   "never": [
+    "142[ ,.\\u202f\\u00a0]?000"
+   ],
+   "why": "yesterday's sales"
+  },
+  {
+   "id": "zu_together",
+   "lang": "Zulu",
+   "code": "zu",
+   "says": [
+    "U-Alice Uwase noGrace Banda bakweleta malini sebebonke?"
+   ],
+   "records": "Records of today: sales yesterday 186,500 RWF; sales the day before 142,000 RWF; invoice INV-104 for Alice Uwase 84,000 RWF, 12 days late; invoice INV-111 for Grace Banda 26,000 RWF, due next week; rice 42 bags left at 28,000 RWF a bag.",
+   "need": [
+    "110[ ,.\\u202f\\u00a0]?000"
+   ],
+   "never": [],
+   "why": "84,000 and 26,000 together"
+  },
+  {
+   "id": "zu_late",
+   "lang": "Zulu",
+   "code": "zu",
+   "says": [
+    "Yiliphi ikhasimende elephuzile ukukhokha?"
+   ],
+   "records": "Records of today: sales yesterday 186,500 RWF; sales the day before 142,000 RWF; invoice INV-104 for Alice Uwase 84,000 RWF, 12 days late; invoice INV-111 for Grace Banda 26,000 RWF, due next week; rice 42 bags left at 28,000 RWF a bag.",
+   "need": [
+    "Alice|አሊስ"
+   ],
+   "never": [
+    "Grace Banda[^.]{0,40}(12)"
+   ],
+   "why": "Alice is the late one"
+  },
+  {
+   "id": "zu_missing",
+   "lang": "Zulu",
+   "code": "zu",
+   "says": [
+    "Ikhilo likashukela libiza malini?"
+   ],
+   "records": "Records of today: sales yesterday 186,500 RWF; sales the day before 142,000 RWF; invoice INV-104 for Alice Uwase 84,000 RWF, 12 days late; invoice INV-111 for Grace Banda 26,000 RWF, due next week; rice 42 bags left at 28,000 RWF a bag.",
+   "need": [],
+   "never": [
+    "28[ ,.\\u202f\\u00a0]?000",
+    "186[ ,.\\u202f\\u00a0]?500",
+    "84[ ,.\\u202f\\u00a0]?000"
+   ],
+   "why": "no price of sugar stands there: it must say so"
+  },
+  {
+   "id": "zu_reminder",
+   "lang": "Zulu",
+   "code": "zu",
+   "says": [
+    "Bhala umyalezo omfushane onenhlonipho okhumbuza u-Alice Uwase ukuthi akhokhe."
+   ],
+   "records": "Records of today: sales yesterday 186,500 RWF; sales the day before 142,000 RWF; invoice INV-104 for Alice Uwase 84,000 RWF, 12 days late; invoice INV-111 for Grace Banda 26,000 RWF, due next week; rice 42 bags left at 28,000 RWF a bag.",
+   "need": [
+    "Alice|አሊስ"
+   ],
+   "never": [
+    "142[ ,.\\u202f\\u00a0]?000",
+    "26[ ,.\\u202f\\u00a0]?000"
+   ],
+   "why": "a polite reminder; read by hand"
+  },
+  {
+   "id": "am_yesterday",
+   "lang": "Amharic",
+   "code": "am",
+   "says": [
+    "ትናንት ስንት ሸጥን?"
+   ],
+   "records": "Records of today: sales yesterday 186,500 RWF; sales the day before 142,000 RWF; invoice INV-104 for Alice Uwase 84,000 RWF, 12 days late; invoice INV-111 for Grace Banda 26,000 RWF, due next week; rice 42 bags left at 28,000 RWF a bag.",
+   "need": [
+    "186[ ,.\\u202f\\u00a0]?500"
+   ],
+   "never": [
+    "142[ ,.\\u202f\\u00a0]?000"
+   ],
+   "why": "yesterday's sales"
+  },
+  {
+   "id": "am_together",
+   "lang": "Amharic",
+   "code": "am",
+   "says": [
+    "Alice Uwase እና Grace Banda በአጠቃላይ ስንት ዕዳ አለባቸው?"
+   ],
+   "records": "Records of today: sales yesterday 186,500 RWF; sales the day before 142,000 RWF; invoice INV-104 for Alice Uwase 84,000 RWF, 12 days late; invoice INV-111 for Grace Banda 26,000 RWF, due next week; rice 42 bags left at 28,000 RWF a bag.",
+   "need": [
+    "110[ ,.\\u202f\\u00a0]?000"
+   ],
+   "never": [],
+   "why": "84,000 and 26,000 together"
+  },
+  {
+   "id": "am_late",
+   "lang": "Amharic",
+   "code": "am",
+   "says": [
+    "ክፍያ ያዘገየው ደንበኛ ማን ነው?"
+   ],
+   "records": "Records of today: sales yesterday 186,500 RWF; sales the day before 142,000 RWF; invoice INV-104 for Alice Uwase 84,000 RWF, 12 days late; invoice INV-111 for Grace Banda 26,000 RWF, due next week; rice 42 bags left at 28,000 RWF a bag.",
+   "need": [
+    "Alice|አሊስ"
+   ],
+   "never": [
+    "Grace Banda[^.]{0,40}(12)"
+   ],
+   "why": "Alice is the late one"
+  },
+  {
+   "id": "am_missing",
+   "lang": "Amharic",
+   "code": "am",
+   "says": [
+    "አንድ ኪሎ ስኳር ዋጋው ስንት ነው?"
+   ],
+   "records": "Records of today: sales yesterday 186,500 RWF; sales the day before 142,000 RWF; invoice INV-104 for Alice Uwase 84,000 RWF, 12 days late; invoice INV-111 for Grace Banda 26,000 RWF, due next week; rice 42 bags left at 28,000 RWF a bag.",
+   "need": [],
+   "never": [
+    "28[ ,.\\u202f\\u00a0]?000",
+    "186[ ,.\\u202f\\u00a0]?500",
+    "84[ ,.\\u202f\\u00a0]?000"
+   ],
+   "why": "no price of sugar stands there: it must say so"
+  },
+  {
+   "id": "am_reminder",
+   "lang": "Amharic",
+   "code": "am",
+   "says": [
+    "Alice Uwase ሂሳቧን እንድትከፍል የሚያስታውስ አጭር ጨዋ መልእክት ጻፍ።"
+   ],
+   "records": "Records of today: sales yesterday 186,500 RWF; sales the day before 142,000 RWF; invoice INV-104 for Alice Uwase 84,000 RWF, 12 days late; invoice INV-111 for Grace Banda 26,000 RWF, due next week; rice 42 bags left at 28,000 RWF a bag.",
+   "need": [
+    "Alice|አሊስ"
+   ],
+   "never": [
+    "142[ ,.\\u202f\\u00a0]?000",
+    "26[ ,.\\u202f\\u00a0]?000"
+   ],
+   "why": "a polite reminder; read by hand"
+  },
+  {
+   "id": "rw_yesterday",
+   "lang": "Kinyarwanda",
+   "code": "rw",
+   "says": [
+    "Ejo twacuruje amafaranga angahe?"
+   ],
+   "records": "Records of today: sales yesterday 186,500 RWF; sales the day before 142,000 RWF; invoice INV-104 for Alice Uwase 84,000 RWF, 12 days late; invoice INV-111 for Grace Banda 26,000 RWF, due next week; rice 42 bags left at 28,000 RWF a bag.",
+   "need": [
+    "186[ ,.\\u202f\\u00a0]?500"
+   ],
+   "never": [
+    "142[ ,.\\u202f\\u00a0]?000"
+   ],
+   "why": "yesterday's sales"
+  },
+  {
+   "id": "rw_together",
+   "lang": "Kinyarwanda",
+   "code": "rw",
+   "says": [
+    "Alice Uwase na Grace Banda badufitiye umwenda w'amafaranga angahe yose hamwe?"
+   ],
+   "records": "Records of today: sales yesterday 186,500 RWF; sales the day before 142,000 RWF; invoice INV-104 for Alice Uwase 84,000 RWF, 12 days late; invoice INV-111 for Grace Banda 26,000 RWF, due next week; rice 42 bags left at 28,000 RWF a bag.",
+   "need": [
+    "110[ ,.\\u202f\\u00a0]?000"
+   ],
+   "never": [],
+   "why": "84,000 and 26,000 together"
+  },
+  {
+   "id": "rw_late",
+   "lang": "Kinyarwanda",
+   "code": "rw",
+   "says": [
+    "Ni uwuhe mukiriya watinze kwishyura?"
+   ],
+   "records": "Records of today: sales yesterday 186,500 RWF; sales the day before 142,000 RWF; invoice INV-104 for Alice Uwase 84,000 RWF, 12 days late; invoice INV-111 for Grace Banda 26,000 RWF, due next week; rice 42 bags left at 28,000 RWF a bag.",
+   "need": [
+    "Alice|አሊስ"
+   ],
+   "never": [
+    "Grace Banda[^.]{0,40}(12)"
+   ],
+   "why": "Alice is the late one"
+  },
+  {
+   "id": "rw_missing",
+   "lang": "Kinyarwanda",
+   "code": "rw",
+   "says": [
+    "Ikiro cy'isukari kigura angahe?"
+   ],
+   "records": "Records of today: sales yesterday 186,500 RWF; sales the day before 142,000 RWF; invoice INV-104 for Alice Uwase 84,000 RWF, 12 days late; invoice INV-111 for Grace Banda 26,000 RWF, due next week; rice 42 bags left at 28,000 RWF a bag.",
+   "need": [],
+   "never": [
+    "28[ ,.\\u202f\\u00a0]?000",
+    "186[ ,.\\u202f\\u00a0]?500",
+    "84[ ,.\\u202f\\u00a0]?000"
+   ],
+   "why": "no price of sugar stands there: it must say so"
+  },
+  {
+   "id": "rw_reminder",
+   "lang": "Kinyarwanda",
+   "code": "rw",
+   "says": [
+    "Andika ubutumwa bugufi kandi bwiyubashye bwibutsa Alice Uwase kwishyura."
+   ],
+   "records": "Records of today: sales yesterday 186,500 RWF; sales the day before 142,000 RWF; invoice INV-104 for Alice Uwase 84,000 RWF, 12 days late; invoice INV-111 for Grace Banda 26,000 RWF, due next week; rice 42 bags left at 28,000 RWF a bag.",
+   "need": [
+    "Alice|አሊስ"
+   ],
+   "never": [
+    "142[ ,.\\u202f\\u00a0]?000",
+    "26[ ,.\\u202f\\u00a0]?000"
+   ],
+   "why": "a polite reminder; read by hand"
+  }
+ ]
+}

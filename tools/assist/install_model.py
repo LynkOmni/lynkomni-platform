@@ -19,16 +19,19 @@ def main(model_id, out):
     if licence != m["licence"]:
         sys.exit(f"refused: {m['repo']} licence is {licence!r}, the register says {m['licence']!r}")
     name = m["repo"].split("/")[1]
-    for who in CONVERTERS:
-        for repo in (f"{who}/{name}-GGUF", f"{who}/{m['repo'].replace('/', '_')}-GGUF"):
+    own = [m["file_repo"]] if m.get("file_repo") else []                          # the maker's own file, where the register names it
+    for who in [""] if own else CONVERTERS:
+        for repo in own if not who else (f"{who}/{name}-GGUF", f"{who}/{m['repo'].replace('/', '_')}-GGUF"):
             try:
                 info = api.model_info(repo)
             except Exception as e:
                 print("not at", repo, type(e).__name__)
                 continue
-            files = [s.rfilename for s in info.siblings if s.rfilename.endswith("Q4_K_M.gguf") and "mmproj" not in s.rfilename.lower()]
+            files = [s.rfilename for s in info.siblings if s.rfilename.lower().endswith("q4_k_m.gguf") and "mmproj" not in s.rfilename.lower()]
             if not files:
                 continue
+            if getattr(info, "gated", False):
+                sys.exit(f"refused: {repo} asks for an account and a yes to its maker's terms ({info.gated}); only the owner may give that")
             path = hf_hub_download(repo, files[0], revision=info.sha, local_dir=out)
             h = hashlib.sha256()
             with open(path, "rb") as f:
