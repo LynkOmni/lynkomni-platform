@@ -33,24 +33,32 @@ class BookingWork:
         s.c.put(company, {"free_to": free_to, "most": most, "currency": currency, "kinds": list(kinds)}); return {"ok": True}
 
     def _booking(s, booking):
+        """One view of a booking or of tickets on a line (services/lines.py): whose it is, where it stands, what it costs. None when there is none."""
         r = s.p.bookings.pub.get(booking)
-        if r is None: return None, None, None
-        e = s.p.bookings.engine(r["m"]); return r["m"], e, e.get(r["id"])
+        if r is not None:
+            m = r["m"]; e = s.p.bookings.engine(m); b = e.get(r["id"]); v = e.service(b["service"]); q = b["quote"]
+            return {"m": m, "customer": b["customer"], "state": b["state"], "total": q["total"], "fee": b["fee"], "currency": q["currency"], "from": b["from"], "until": b["until"], "kind": v["kind"], "what": v["name"], "zone": e.zone(v), "keep": lambda who: (e.keep(b["id"], who), s.p.bookings._done(m, e)), "stop": lambda who, now: s.p.bookings.call(who, m, "cancel", {"booking": booking}, now)}
+        r = s.p.lines.pub.get(booking)
+        if r is None: return None
+        m = r["m"]; e = s.p.lines.engine(m); o = e.order(r["id"]); l = [e.ticket(k) for k in o["tickets"]]; t = next((x for x in l if x["state"] in ("live", "boarded")), None); first = t or l[0]; trip = e.trip(first["trip"]); x = e.route(trip)
+        state = o["state"] if o["state"] != "confirmed" else "cancelled" if t is None else "checked_in" if any(y["state"] == "boarded" for y in l) else "confirmed"
+        return {"m": m, "customer": o["customer"], "state": state, "total": e.due(o) if o["state"] == "confirmed" else o["total"], "fee": e.due(o), "currency": o["currency"], "from": e.at(first["trip"], first["from"]), "until": o["until"] if o["state"] == "held" else None, "kind": "transport", "what": x["name"], "zone": x["stops"][first["from"]]["zone"],
+                "keep": lambda who: None, "stop": lambda who, now: s.p.lines.call(who, m, "cancel", {"order": booking}, now)}
 
     def ask(s, company, who, booking, why="", now=None):
         """A person says that a booking of their own is for work."""
-        c, (m, e, b) = s.c.get(company), s._booking(booking)
+        c, b = s.c.get(company), s._booking(booking)
         if c is None or b is None or s._role(company, who) is None or b["customer"] != who: return B.no("not_allowed")
         if s.t.get(booking) is not None: return B.no("already")
         if b["state"] not in ("held", "asked", "confirmed"): return B.no("state")
-        r = answer(c, b["quote"]["total"], b["quote"]["currency"], e.service(b["service"])["kind"], str(why))
+        r = answer(c, b["total"], b["currency"], b["kind"], str(why))
         if not r["ok"]: return r
         s.t.put(booking, {"company": company, "who": who, "state": r["state"], "by": None, "t": int(time.time() if now is None else now), "why": s.p.vault.put(f"trip|{company}", "trip_reason", str(why).strip()[:500]) if str(why).strip() else None})
-        if r["state"] == "asked" and b["state"] == "held": e.keep(b["id"], who); s.p.bookings._done(m, e)
+        if r["state"] == "asked" and b["state"] == "held": b["keep"](who)
         if r["state"] == "asked":
             for by in [company, *(k.split("|", 1)[1] for k, x in s.p.shared.roles.items() if k.startswith(company + "|") and x["role"] in APPROVE)]:
                 if by != who: s.p.notifier.notify("booking_work_waits", by, f"work:{booking}", int(time.time() if now is None else now), business=company, record=booking)
-        return {**r, "until": b["until"]}
+        return {**r, "until": s._booking(booking)["until"]}
 
     def mine(s, who):
         """The companies this person may book for, and what they said of this person's trips."""
@@ -76,12 +84,12 @@ class BookingWork:
         if t["who"] == by: return B.no("someone_else")
         s.t.put(booking, {**t, "state": "approved" if yes else "refused", "by": by}); s.p.notifier.notify("booking_work_yes" if yes else "booking_work_no", t["who"], f"work:{booking}:said", int(time.time() if now is None else now), business=company, record=booking)
         if not yes:
-            m, e, b = s._booking(booking)
-            if b["state"] in ("held", "asked", "confirmed"): s.p.bookings.call(t["who"], m, "cancel", {"booking": booking}, now)
+            b = s._booking(booking)
+            if b["state"] in ("held", "asked", "confirmed"): b["stop"](t["who"], now)
         return {"ok": True}
 
     def _card(s, booking, t):
-        m, e, b = s._booking(booking); return {"booking": booking, "who": t["who"], "name": s.p.bookings.name(t["who"]), "business": m, "what": e.service(b["service"])["name"], "from": b["from"], "total": b["quote"]["total"], "currency": b["quote"]["currency"], "kind": e.service(b["service"])["kind"], "state": t["state"], "booked": b["state"]}
+        b = s._booking(booking); return {"booking": booking, "who": t["who"], "name": s.p.bookings.name(t["who"]), "business": b["m"], **{k: b[k] for k in ("what", "from", "total", "currency", "kind")}, "zone": b["zone"]}
 
     def waits(s, company, by):
         """What waits for an answer; a person sees their own, an owner or a manager everyone's, with the reason."""
@@ -95,6 +103,6 @@ class BookingWork:
         rows, sums = [], {}
         for i, t in s.t.items():
             if t["company"] != company or t["state"] != "approved": continue
-            m, e, b = s._booking(i); n = b["quote"]["total"] if b["state"] in ("confirmed", "checked_in") else b["fee"] if b["state"] in ("cancelled", "no_show") else 0; cur = b["quote"]["currency"]
-            if n and B.date_of(b["from"], e.zone(e.service(b["service"]))).startswith(month): rows.append({**s._card(i, t), "total": n}); sums[cur] = sums.get(cur, 0) + n
+            b = s._booking(i); n = b["total"] if b["state"] in ("confirmed", "checked_in") else b["fee"] if b["state"] in ("cancelled", "no_show") else 0; cur = b["currency"]
+            if n and B.date_of(b["from"], b["zone"]).startswith(month): rows.append({**s._card(i, t), "total": n}); sums[cur] = sums.get(cur, 0) + n
         return {"ok": True, "trips": rows, "totals": sums}

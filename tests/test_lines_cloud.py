@@ -94,6 +94,10 @@ class OnTheLine(Base):
         o = self.booked(); self.act("dee", "platform", [self.t1, 0, "2"]); self.t = T0 + H + 30 * 60; self.assertNotIn(("booking_trip_changed", "cu1"), self.sent, "the first word on a platform is no change"); self.act("dee", "platform", [self.t1, 0, "5"]); self.assertIn(("booking_trip_changed", "cu1"), self.sent); self.assertEqual(self.ok("cu2", "look")["platforms"][f"{self.t1}|0"]["was"], "2")
         self.assertEqual(self.do("cu1", "help", order=o)["why"], "state", "nobody with a wheelchair here"); self.act("dee", "delay", [self.t1, 130]); self.assertEqual(self.mine()[0]["owed_back"], 2500, "half from two hours on"); self.act("dee", "delay", [self.t1, 130]); self.assertEqual(self.mine()[0]["owed_back"], 2500, "once"); self.assertEqual(self.raw("cleo", "delay", [self.t1, 130])["why"], "not_allowed")
 
+    def test_a_bus_for_work_follows_the_companys_rules(self):
+        W, co = self.p.booking_work, uuid4(); self.p.business.create(co, "Firm", "shop", "RW", "RWF", now=T0); self.p.shared.set_role(co, "cu1", "staff", co); W.rules(co, co, 1000, 9000, "RWF"); o = self.booked(); self.assertEqual(W.ask(co, "cu1", o)["why"], "reason"); self.assertEqual(W.ask(co, "cu1", o, "Fair in Huye", self.t)["state"], "asked"); self.assertEqual([(x["what"], x["total"], x["kind"]) for x in W.waits(co, co)["trips"]], [("South", 5000, "transport")]); self.assertTrue(W.decide(co, co, o, True, self.t)["ok"]); self.assertEqual(W.month(co, co, "2026-12")["totals"], {"RWF": 5000})
+        o = self.booked(); W.ask(co, "cu1", o, "x", self.t); W.decide(co, co, o, False, self.t); self.assertEqual(self.mine()[-1]["tickets"][0]["state"], "cancelled"); self.assertEqual(W.ask(co, "cu2", o, "x")["why"], "not_allowed")
+
     def test_only_a_checked_company_is_found(self):
         self.assertEqual([(x["line"], x["svc"], x["stops"]) for x in self.s.call("cu1", "", "shelf", {}, self.t)["rows"]], [("South", "bus", ["Kigali", "Muhanga", "Huye"])]); self.assertEqual(self.s.shelf("train", self.t), []); self.p.account.identity_confirmed = lambda who: False; self.assertEqual(self.s.shelf(None, self.t), [])
 

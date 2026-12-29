@@ -222,7 +222,8 @@ function ticketHtml(S: BcState, w: BcWorld, L: BcLook, id: string): string {
     ${live ? `${cancel || move || `<div class="bc-acts">${due > 0 && !b.coming ? btn(L, `coming:${id}`, t("bc_coming"), "primary") : ""}${fee ? "" : btn(L, "moving", t("bc_change"))}${btn(L, `late:${id}`, t("bc_late"))}${btn(L, "cancelling", t("bo_cancel_booking"))}</div>${fee ? `<p class="bc-sub">${esc(t("bc_too_late"))}</p>` : ""}`}` : ""}${b.state === "held" ? "" : `<div class="bc-acts">${live && l.at ? btn(L, `way:${l.id}~${id}`, t("bc_way")) : ""}${btn(L, `chat:${id}`, t("bc_write"))}</div>`}`;
 }
 // ---- booking for work
-function workHtml(S: BcState, w: BcWorld, L: BcLook, b: Bk): string {
+/** "This is for work" under a ticket: of a booking, or of a bus, train or boat (ts/src/bookride.ts). */
+export function workHtml(S: BcState, w: BcWorld, L: BcLook, b: { id: string; state: string }): string {
   const { t, esc } = L, W = w.work, co = W?.companies() ?? []; if (!W || !co.length || !["held", "asked", "confirmed", "cancelled", "released"].includes(b.state)) return ""; const st = W.state(b.id);
   if (st) return noticeHtml(t, { level: st === "approved" ? "success" : st === "refused" ? "warning" : "info", text: t(`bc_work_${st}`) }); if (b.state === "cancelled" || b.state === "released") return "";
   if (S.working !== b.id) return `<div class="bc-acts">${btn(L, `work:${b.id}`, t("bc_work"))}</div>`;
