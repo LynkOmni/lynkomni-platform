@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-jOlb2pAoPrHivOjMWcmcoEaOiE7OsoDTSuJJpsxBwBA=' 'sha256-SE9zyNvn2PH/Eis74zl2tzf1lE/FCw9m2PoiGMnPsgM='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-jOlb2pAoPrHivOjMWcmcoEaOiE7OsoDTSuJJpsxBwBA=' 'sha256-XFQiyzBfIzUpTi/HSHBwn2tXCysXwKRBRLdEaiQWnNM='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkBooking for Customers</title>
 <meta name="description" content="Interactive emulator of LynkBooking as a customer sees it on their own phone (lynkomni.com/booking): one search for 16 services, only what is really free with the full price first, seats and times, paying or paying at the place, the ticket that opens without internet, My bookings and what is owed back, a late part, price alerts, a whole trip suggested by LynkAssist and the check of a message. Sample data, sandbox partners, test money only.">
@@ -20794,6 +20794,7 @@ const HOTEL = { "version": 1, "agreed": "2026-12-25", "blueprint": "64.12.9", "r
 
 const htNo = (why) => ({ ok: false, why }), htWhole = (n, least = 0) => Number.isSafeInteger(n) && n >= least, sumOf = (l) => l.reduce((n, x) => n + x.amount, 0);
 const htParts = (amount, n) => { const e = Math.floor(amount / n), odd = amount - e * n; return Array.from({ length: n }, (_, i) => e + (i < odd ? 1 : 0)); };
+const htKey = (what) => `${what}-${[...crypto.getRandomValues(new Uint8Array(8))].map((x) => x.toString(16).padStart(2, "0")).join("")}`;
 const htMinor = (typed, decimals) => { const m = /^(\d{1,9})(?:[.,](\d{1,3}))?$/.exec(typed.trim()), part = m?.[2] ?? ""; return m && part.length <= decimals ? Number(m[1]) * 10 ** decimals + Number(part.padEnd(decimals, "0") || 0) : null; };
 const HT_ADD = HOTEL.bill.kinds.filter((k) => k !== "room" && k !== "tax");
 const HT_KIND = { room: "bo_u_room", tax: "of_tax", food: "ho_k_food", bar: "ho_k_bar", shop: "of_dept_shop", laundry: "ho_k_laundry", spa: "ho_k_spa", transport: "bo_k_transfer", damage: "ho_k_damage", other: "ex_cat_other" };
@@ -21110,7 +21111,7 @@ class LiveHotel {
             return htNo("already");
         if (!htWhole(till.start) || !htWhole(till.counted))
             return htNo("not_whole");
-        const a = bkAt(date, 0, p.zone), z = bkAt(bkDay(date, 1), 0, p.zone), here = (id) => this.book.service(this.book.get(id).service).place === place, slept = this.items.filter((i) => here(i.booking) && (/^\d{4}-/.test(i.name) && i.kind === "room" ? i.name === date : i.t >= a && i.t < z && !(i.kind === "room" && /^\d{4}-/.test(i.name)))), got = this.paid.filter((x) => here(x.booking) && x.t >= a && x.t < z), group = (l) => { const m = new Map(); for (const x of l)
+        const a = bkAt(date, 0, p.zone), z = bkAt(bkDay(date, 1), 0, p.zone), here = (id) => this.book.service(this.book.get(id)?.service ?? "")?.place === place, slept = this.items.filter((i) => here(i.booking) && (/^\d{4}-/.test(i.name) && i.kind === "room" ? i.name === date : i.t >= a && i.t < z && !(i.kind === "room" && /^\d{4}-/.test(i.name)))), got = this.paid.filter((x) => here(x.booking) && x.t >= a && x.t < z), group = (l) => { const m = new Map(); for (const x of l)
             m.set(x.k, (m.get(x.k) ?? 0) + x.amount); return m; };
         const cash = sumOf(got.filter((x) => x.way === "cash")), difference = till.counted - till.start - cash, look = [];
         if (difference) {
@@ -21830,7 +21831,7 @@ class LiveHomes {
         return hmNo("no_booking"); if (p.ref)
         return p.ref === ref ? { ok: true } : hmNo("paid_already"); if (amount !== p.amount)
         return hmNo("amount"); p.ref = ref; return { ok: true }; }
-    payerSees(payer) { return [...this.terms].filter(([, t]) => t.payer === payer).flatMap(([b, t]) => { const today = bkDate(this.book.now(), this.zone(this.book.get(b).service)); return t.parts.map((p) => ({ due: p.due, amount: p.amount, state: p.ref ? "paid" : p.due > today ? "later" : p.due === today ? "due" : "late" })); }); }
+    payerSees(payer) { return [...this.terms].filter(([b, t]) => t.payer === payer && this.book.get(b)).flatMap(([b, t]) => { const today = bkDate(this.book.now(), this.zone(this.book.get(b).service)); return t.parts.map((p) => ({ due: p.due, amount: p.amount, state: p.ref ? "paid" : p.due > today ? "later" : p.due === today ? "due" : "late" })); }); }
 }
 function hmRings(list, far) {
     const up = list.map((_, i) => i), top = (i) => { while (up[i] !== i)

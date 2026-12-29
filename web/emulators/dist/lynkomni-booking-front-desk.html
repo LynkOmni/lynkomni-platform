@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-kJUWHo36QT8K8t2gd3D3N9fPLiw+OI2C5crB5EqGfq0='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-2Gh4FJ0sd1+U5Y5714i9XnAj1C/nSU2yHPxY6bMY/mY='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkBooking Front Desk</title>
 <meta name="description" content="Interactive emulator of the tablet or computer at the desk with LynkBooking: sign in with your own PIN, see who is still to come today and who is here, check a ticket, take cash, mark someone who did not come, and book a guest who walks in from what is really free, with or without internet.">
@@ -10572,6 +10572,7 @@ const HOTEL = { "version": 1, "agreed": "2026-12-25", "blueprint": "64.12.9", "r
 
 const htNo = (why) => ({ ok: false, why }), htWhole = (n, least = 0) => Number.isSafeInteger(n) && n >= least, sumOf = (l) => l.reduce((n, x) => n + x.amount, 0);
 const htParts = (amount, n) => { const e = Math.floor(amount / n), odd = amount - e * n; return Array.from({ length: n }, (_, i) => e + (i < odd ? 1 : 0)); };
+const htKey = (what) => `${what}-${[...crypto.getRandomValues(new Uint8Array(8))].map((x) => x.toString(16).padStart(2, "0")).join("")}`;
 const htMinor = (typed, decimals) => { const m = /^(\d{1,9})(?:[.,](\d{1,3}))?$/.exec(typed.trim()), part = m?.[2] ?? ""; return m && part.length <= decimals ? Number(m[1]) * 10 ** decimals + Number(part.padEnd(decimals, "0") || 0) : null; };
 const HT_ADD = HOTEL.bill.kinds.filter((k) => k !== "room" && k !== "tax");
 const HT_KIND = { room: "bo_u_room", tax: "of_tax", food: "ho_k_food", bar: "ho_k_bar", shop: "of_dept_shop", laundry: "ho_k_laundry", spa: "ho_k_spa", transport: "bo_k_transfer", damage: "ho_k_damage", other: "ex_cat_other" };
@@ -10888,7 +10889,7 @@ class LiveHotel {
             return htNo("already");
         if (!htWhole(till.start) || !htWhole(till.counted))
             return htNo("not_whole");
-        const a = bkAt(date, 0, p.zone), z = bkAt(bkDay(date, 1), 0, p.zone), here = (id) => this.book.service(this.book.get(id).service).place === place, slept = this.items.filter((i) => here(i.booking) && (/^\d{4}-/.test(i.name) && i.kind === "room" ? i.name === date : i.t >= a && i.t < z && !(i.kind === "room" && /^\d{4}-/.test(i.name)))), got = this.paid.filter((x) => here(x.booking) && x.t >= a && x.t < z), group = (l) => { const m = new Map(); for (const x of l)
+        const a = bkAt(date, 0, p.zone), z = bkAt(bkDay(date, 1), 0, p.zone), here = (id) => this.book.service(this.book.get(id)?.service ?? "")?.place === place, slept = this.items.filter((i) => here(i.booking) && (/^\d{4}-/.test(i.name) && i.kind === "room" ? i.name === date : i.t >= a && i.t < z && !(i.kind === "room" && /^\d{4}-/.test(i.name)))), got = this.paid.filter((x) => here(x.booking) && x.t >= a && x.t < z), group = (l) => { const m = new Map(); for (const x of l)
             m.set(x.k, (m.get(x.k) ?? 0) + x.amount); return m; };
         const cash = sumOf(got.filter((x) => x.way === "cash")), difference = till.counted - till.start - cash, look = [];
         if (difference) {
@@ -12009,7 +12010,7 @@ function startHouse() {
 }
 const word = (w) => t(w === "bo_k_event" ? "bo_k_event" : w === "bo_k_tour" ? "bo_k_tour" : w === "bo_k_class" ? "bo_k_class" : w === "bo_k_stay" ? "bo_k_stay" : "bo_k_appointment");
 const clock = (s) => C.clock(s * 1000);
-let H, ROOMS, ITEMS = 0;
+let H, ROOMS;
 function clear() { Object.assign(N, { guests: 1, name: "", pick: "", code: "", sure: false, note: "", ok: true, look: null, kind: "food", item: "", many: "", each: "" }); S.typed = ""; }
 function seed() { H = startHouse(); ROOMS = new LiveHotel(H.B); H.B.units.filter((u) => u.kind === "room").forEach((u, i) => { ROOMS.room(u.id, i ? "dirty" : "clean", "o1"); }); clear(); }
 const PATH = "/booking";
@@ -12205,7 +12206,7 @@ function act(a) {
     }
     else if (k === "item") {
         const many = N.many.trim() ? Number(/^\d{1,4}$/.test(N.many.trim()) ? N.many : NaN) : 1, each = htMinor(N.each, decimals()), kind = pick(HT_ADD, N.kind, "food");
-        const r = !each || !(many >= 1) ? { ok: false } : ROOMS.add({ key: `desk${++ITEMS}`, booking: S.open, kind, name: N.item.trim() || t(HT_KIND[kind]), n: many, each, by: who });
+        const r = !each || !(many >= 1) ? { ok: false } : ROOMS.add({ key: htKey("desk"), booking: S.open, kind, name: N.item.trim() || t(HT_KIND[kind]), n: many, each, by: who });
         N.ok = r.ok;
         N.note = r.ok ? t("acl_ok_kept") : t("bo_why_number");
         if (r.ok)
