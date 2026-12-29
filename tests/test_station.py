@@ -1,6 +1,7 @@
 """LynkStation (STATION UPDATE, master blueprint section 88): the register holds, core/station.py is the reference, and the shared cases
 and the TypeScript copy are in step. The figures below are worked by hand."""
 import copy
+import json
 import os
 import subprocess
 import sys
@@ -47,6 +48,26 @@ class Station(unittest.TestCase):
         one = {"bands": [{"from_min": 0, "to_min": 0, "kwh": 42_000}], "minute": 0, "start": 0, "idle_minute": 0, "idle_free_s": 0}
         self.assertEqual(S.charge_bill([[100, 0], [100, 12_400]], one)["total"], 521)                       # 12.4 kWh at 0.42 = 5.208
         self.assertEqual(S.charge_bill([[100, 0], [7300, 9000], [7300, 11_000]], one)["total"], 462)        # 11 kWh at 0.42 = 4.62
+
+
+class OnABasicPhone(unittest.TestCase):
+    """core/station_phone.py: LynkStation by USSD, text or a call."""
+    def test_the_vectors_are_current(self):
+        import subprocess, sys
+        self.assertEqual(subprocess.run([sys.executable, os.path.join(ROOT, "tools", "station_phone_vectors.py"), "--check"]).returncode, 0)
+
+    def test_the_stations_own_figures_need_the_pin_and_every_page_fits_one_screen(self):
+        sys_path = os.path.join(ROOT, "web"); from core import channels as C, station_phone as B
+        words = {}
+        for f in ("station", "pos", "shell"): words.update(json.load(open(os.path.join(sys_path, f, "strings.en.json"), encoding="utf-8")))
+        d = json.load(open(os.path.join(ROOT, "contract", "vectors", "station-phone.v1.json"), encoding="utf-8")); seen = set()
+        for c in d["cases"]:
+            for a, b in zip(c["steps"], c["steps"][1:]):
+                keys = {k for k, _ in b["page"]}; seen |= keys
+                self.assertLessEqual(len(C.render(b["page"], words)), C.USSD_MAX, b["page"])
+                if "fu_b_read" in keys and "fu_b_read" not in {k for k, _ in a["page"]} and "fu_b_line" not in {k for k, _ in a["page"]}: self.assertIn(b["input"], (d["pin"], d["duress"]))
+        self.assertTrue({"fu_w_reading", "fu_b_code", "fu_b_address", "fu_o_cancelled"} <= seen)
+        s = B.start(); s, _, act = B.step(s, "1", {"can": ["tanks"], "pin_ok": lambda t: False}); s, _, act = B.step(s, "0000", {"can": ["tanks"], "pin_ok": lambda t: False}); self.assertEqual((s["screen"], act), ("menu", None))
 
 
 if __name__ == "__main__":

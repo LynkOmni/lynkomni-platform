@@ -4,7 +4,7 @@
 import { DeviceMode, deviceChoiceHtml } from "../../../ts/src/devicemode.js";
 import { Cart, qtyText, salePayload } from "../../../ts/src/pos.js";
 import type { UserState } from "../../../ts/src/pos.js";
-import { Country, EventLog, Words, applyRoot, esc, fitToWidth, newId, panelChange, panelHtml, stateButtons } from "../../../ts/src/emulator.js";
+import { Country, EventLog, Words, applyRoot, esc, fitToWidth, newId, randomBelow, panelChange, panelHtml, stateButtons } from "../../../ts/src/emulator.js";
 import { hardwareNoneHtml, turnFixedHtml } from "../../../ts/src/devicenote.js";
 import type { Build, PanelState } from "../../../ts/src/emulator.js";
 import { APP_HOST } from "../../../ts/src/deviceshell.js";
@@ -34,6 +34,14 @@ import { LiveRates } from "../../../ts/src/xcratelive.js";
 import { xcTyped, xcUnit } from "../../../ts/src/exchange.js";
 import { SAMPLE_USD_RATES } from "../../../ts/src/fxsample.generated.js";
 import { sampleRate } from "../../../ts/src/samplefx.js";
+import { LiveStation } from "../../../ts/src/stationlive.js";
+import { fuMeter, fuRead } from "../../../ts/src/station.js";
+import type { FuGrade } from "../../../ts/src/station.js";
+import { FuShifts, FuTanks } from "../../../ts/src/stationstock.js";
+import { FuOrders } from "../../../ts/src/stationorders.js";
+import type { FuWant } from "../../../ts/src/stationorders.js";
+import { sbPage, sbStart, sbStep } from "../../../ts/src/stationphone.js";
+import type { SbCtx, SbState } from "../../../ts/src/stationphone.js";
 import { hpPage, hpStart, hpStep } from "../../../ts/src/hirephone.js";
 import type { HpCtx, HpState } from "../../../ts/src/hirephone.js";
 import { spPage, spStart, spStep } from "../../../ts/src/seatphone.js";
@@ -66,7 +74,7 @@ const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
 type Kind = "button-phone" | "feature-phone" | "basic-phone";
 const KINDS: Kind[] = ["button-phone", "feature-phone", "basic-phone"];
 const WORKING_MS = 700;
-const PH = { heard: "", working: false, kind: "button-phone" as Kind, mode: "idle" as "idle" | "ussd" | "sms" | "voice" | "acct" | "queue" | "survey" | "map" | "plan" | "seats" | "hire" | "check" | "gate" | "rates" | "cctv" | "ads" | "provider", st: chStart() as ChState, input: "", sms: "", reply: "", ended: false,
+const PH = { heard: "", working: false, kind: "button-phone" as Kind, mode: "idle" as "idle" | "ussd" | "sms" | "voice" | "acct" | "queue" | "survey" | "map" | "plan" | "seats" | "hire" | "check" | "gate" | "rates" | "cctv" | "ads" | "provider" | "station", st: chStart() as ChState, input: "", sms: "", reply: "", ended: false,
   // MASTER UPDATE section 3: the LynkOmni account on a basic phone (identity/basic_phone.py): sign up, sign in, help, the bell
   acct: bpStart() as BpState, wrong: 0, read: new Set<string>(), created: false, appDone: false, ageRefusedAt: null as number | null };
 /** LynkQueue by basic phone (build section 3B; core/channels.py queue menu): a sample place whose queue keeper gives the number. The
@@ -142,12 +150,47 @@ const hpCtx = (): HpCtx => { const u = PRODUCTS[0]!.price, day = (n: number): st
 const SP = { st: spStart() as SpState }, SP_FREE = ["A1, A2, A3", "A6, A7", "B2, B3, B4, B5"];
 const spCtx = (): SpCtx => { const p = PRODUCTS[0]!.price * 3; return { name: t("ch_b_sample"), sections: [[t("ch_b_sec_1"), C.money(p), 9], [t("ch_b_sec_2"), C.money(p / 3), 0]],
   offers: (_s, n) => SP_FREE.map((x) => x.split(", ")).filter((x) => x.length >= n).map((x): [string, string] => [x.slice(0, n).join(", "), C.money(p * n)]) }; };
+/** LynkStation by basic phone (blueprint 88.4; core/station_phone.py): a sample station on the real rules (LiveStation, FuTanks, FuShifts,
+ *  FuOrders). This sample phone is known as the owner, an attendant and a customer; in real life each person sees only what is theirs.
+ *  The code of an order is made by the cloud, shown once and kept only as a one-way mark. "*" is the point in a number. */
+const SB = { st: sbStart() as SbState, code: "", home: "", shift: "", at: null as null | { p: LiveStation; k: FuTanks; sh: FuShifts; o: FuOrders } }, SB_NAME: Partial<Record<FuGrade, string>> = { petrol: "fu_g_petrol", diesel: "fu_g_diesel" };
+const SB_STATE: Record<string, string> = { placed: "fu_o_placed", accepted: "fu_o_accepted", on_the_way: "fu_t_on_the_way", delivered: "fu_d_came", paid: "fu_o_paid", refused: "fu_refused", cancelled: "fu_o_cancelled" };
+function sbLive(): NonNullable<typeof SB.at> {
+  if (SB.at && SB.home === C.pack().currency) return SB.at; SB.home = C.pack().currency; SB.st = sbStart();
+  const u = vpUnit() > 1 ? vpUnit() : 1000, L = 1000, fuels = ["petrol", "diesel"] as const, start = 88_010 * L, back = { s: 3 * 3600 };
+  const p = new LiveStation({ id: "S1", unit: "litre", currency: SB.home, cash_step: 1, digits: 9, offset: 0, regulated: false, no_discount: false, pumps: ["P1", "P2"].map((id) => ({ id, mode: "attendant", nozzles: fuels.map((grade, i) => ({ id: `${id}-${i + 1}`, grade, tank: `T${i + 1}`, meter: start + i * 32_290_500 })) })), prices: { petrol: 1849 * u, diesel: 1729 * u }, people: [{ id: "m1", role: "owner" }, { id: "a1", role: "cashier" }] }, "phone", () => Math.floor(Date.now() / 1000) - back.s);
+  const k = new FuTanks(p, [{ id: "T1", grade: "petrol", size: 40_000 * L, level: 26_400 * L, factor: 1200, base: false, owner: "own" }, { id: "T2", grade: "diesel", size: 30_000 * L, level: 5_100 * L, factor: 840, base: false, owner: "own" }]), sh = new FuShifts(p), o = new FuOrders(p, { fuel: { diesel: { least: 100 * L, most: 2000 * L }, petrol: { least: 50 * L, most: 200 * L } }, gas: [{ id: "6", price: 9 * u, deposit: 25 * u }, { id: "12", price: 17 * u, deposit: 40 * u }], fee: 15 * u, free_from: 1000 * u });
+  const opened = sh.open("a1", { "P2-1": p.meters["P2-1"]!, "P2-2": p.meters["P2-2"]! }); SB.shift = opened.ok ? opened.id ?? "" : "";
+  [["P1-1", 640], ["P1-2", 380]].forEach(([z, q], i) => { const n = String(z), m = p.meters[n]!; p.authorise("P1", "a1"); p.up("P1", n, m, i + 1); p.down("P1", m + Number(q) * L, i + 1); for (const f of p.unpaid("P1")) p.pay(f.id, "cash", p.due(f), "a1"); });
+  back.s = 0; return (SB.at = { p, k, sh, o });
+}
+const sbWant = (id: string, qty: number, empties: number, day: number): FuWant => (id === "petrol" || id === "diesel" ? { kind: "fuel", grade: id, qty, day } : { kind: "gas", gas: id, count: qty, empties, day });
+const sbCtx = (): SbCtx => {
+  const { p, k, sh, o } = sbLive(), num = (n: number, d = 0): string => new Intl.NumberFormat(C.locale(), { minimumFractionDigits: d, maximumFractionDigits: 3 }).format(n / 1000), vol = (n: number): string => t("fu_u_litre", { n: num(n) }), today = Math.floor(Date.now() / 86_400_000), fuel = (g: string): string => t(SB_NAME[g as FuGrade] ?? "fu_g_petrol"), good = (id: string): string => (id in SB_NAME ? fuel(id) : t("fu_cyl", { kg: id })), rule = (id: string) => o.offer.fuel[id as FuGrade];
+  const sold = (["petrol", "diesel"] as const).map((g) => { const f = p.fills.filter((x) => x.grade === g && x.kind === "sale"); return { g, q: f.reduce((a, x) => a + x.qty, 0), m: f.reduce((a, x) => a + x.amount, 0) }; }), noted = sh.list.find((x) => x.id === SB.shift);
+  return { place: "Horizon", can: ["tanks", "today", "meters", "order", "orders"], names: { tanks: t("fu_n_stock"), today: t("today_sales"), meters: t("fu_b_meters"), order: t("fu_b_order"), orders: t("fu_y_tab_mine"), send: t("fu_save_reading"), send_order: t("fu_y_place"), cancel: t("fu_y_cancel") },
+    tanks: k.tanks.map((x) => [fuel(x.grade), `${vol(k.book(x.id))}, ${new Intl.NumberFormat(C.locale(), { style: "percent" }).format(k.book(x.id) / x.size)}${k.low(x.id) ? `. ${t("fu_low")}` : ""}`] as const), today: sold.map((x) => [fuel(x.g), `${vol(x.q)}, ${C.money(x.m)}`] as const), total: C.money(sold.reduce((a, x) => a + x.m, 0)),
+    meters: ["P2-1", "P2-2"].map((z, i) => [z, `${t("fu_pump", { n: 2 })}, ${fuel(i ? "diesel" : "petrol")}`, num(noted?.noted?.[z] ?? p.meters[z]!, 2)] as const), goods: ["diesel", "petrol", "6", "12"].map((x) => [x, good(x)] as const), good: (id) => { const r = rule(id); return { gas: !r, least: r ? vol(r.least) : "", most: r ? vol(r.most) : "" }; },
+    days: [1, 2, 3, 4, 5, 6].map((d) => [today + d, new Intl.DateTimeFormat(C.locale(), { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" }).format((today + d) * 86_400_000)] as const), address: true, code: SB.code,
+    quote: (id, qty, empties) => { const q = o.quote(sbWant(id, qty, empties, today + 1)); return q ? { what: rule(id) ? `${good(id)}, ${vol(qty)}` : `${good(id)} × ${qty}`, total: C.money(q.total), fee: q.fee ? C.money(q.fee) : t("fu_y_free"), deposit: C.money(q.deposit) } : null; },
+    orders: o.list.map((x) => [x.id, x.kind === "fuel" ? `${fuel(x.grade ?? "petrol")}, ${vol(x.qty)}` : `${good(x.gas ?? "6")} × ${x.count}`, t(SB_STATE[x.state] ?? "fu_o_placed"), ["placed", "accepted"].includes(x.state)] as const),
+    pin_ok: (x) => x === PIN, pin_duress: (x) => x === DURESS_PIN, amount: (id, x) => { const q = fuRead(x, 3, "en"), r = rule(id); return q !== null && r && q >= r.least && q <= r.most ? q : null; },
+    /** A reading is asked again when the meter could not have moved so far in one shift; one that starts again at nothing is right. */
+    reading: (z, x) => { const q = fuRead(x, 3, "en"), was = noted?.noted?.[z] ?? p.meters[z]!; return q === null || q >= 10 ** 9 || fuMeter(was, q, 9) > 20_000_000 ? null : [q, num(q, 2)] as const; } };
+};
+function sbDone(act: ReturnType<typeof sbStep>[2]): void {
+  if (!act) return; const { sh, o } = sbLive(), id = newId();
+  if (act.readings) sh.note(SB.shift, Object.fromEntries(act.readings), "a1");
+  if (act.duress) LOG.emit("DuressSignalled", { device_id: "basic-phone", person: "account", path: "text", at: Date.now() }, "server");
+  if (act.order) { SB.code = String(randomBelow(1_000_000)).padStart(6, "0"); const [good, qty, back, day] = act.order; o.place(id, "me", "home", sbWant(good, qty, back, day), SB.code); }
+  if (act.cancel) o.cancel(act.cancel, "me");
+}
 /** LynkAds by basic phone (core/ad_phone.py): a new ad for one of the shop's own products, your ads, stop. The most it can cost comes before the PIN. */
 const AFH = { st: afStart() as AfState, tries: 0, ads: [] as { id: string; name: string; most: number; spent: number; on: boolean }[] };
 const afCtx = (): AfCtx => ({ names: { new: t("adp_new"), mine: t("adp_title"), stop: t("adp_o_stop") }, items: PRODUCTS.map((x): [string, string] => [x.name, t(x.name)]), ads: AFH.ads.map((x): [string, string] => [x.id, x.name]), money: (cents) => new Intl.NumberFormat(C.locale(), { style: "currency", currency: "USD", currencyDisplay: "narrowSymbol" }).format(cents / 100),
   one: (id) => { const x = AFH.ads.find((y) => y.id === id)!; return { spent: x.spent, most: x.most, state: x.on ? "on" : "off" }; }, left: Math.max(0, 5 - AFH.tries), pin: (typed) => { if (typed === ACCT_PIN) { AFH.tries = 0; return "ok"; } return ++AFH.tries >= 5 ? "locked" : "wrong"; } });
 /** What this phone can do, in one list: eight on a page, and 9 is More (the same key as on every menu of a basic phone). */
-const MODES = [["ussd", "ch_dial"], ["sms", "ch_text"], ["voice", "ch_voice"], ["acct", "bp_dial_account"], ["queue", "ch_q_dial"], ["survey", "ch_s_dial"], ["map", "mp_h_near"], ["seats", "ch_b_dial"], ["check", "kc_check"], ["gate", "ga_b_dial"], ["rates", "xc_t_rates"], ["cctv", "cv_b_dial"], ["ads", "adp_title"], ["provider", "bp_pay"], ["plan", "ch_m_call"], ["hire", "ch_h_dial"]] as const;
+const MODES = [["ussd", "ch_dial"], ["sms", "ch_text"], ["voice", "ch_voice"], ["acct", "bp_dial_account"], ["queue", "ch_q_dial"], ["survey", "ch_s_dial"], ["map", "mp_h_near"], ["seats", "ch_b_dial"], ["check", "kc_check"], ["gate", "ga_b_dial"], ["rates", "xc_t_rates"], ["cctv", "cv_b_dial"], ["ads", "adp_title"], ["station", "fu_b_dial"], ["provider", "bp_pay"], ["plan", "ch_m_call"], ["hire", "ch_h_dial"]] as const;
 const MODE_PAGE = 8, modePage = (): number => Math.floor(S.sel / MODE_PAGE), modeMore = (): void => { const next = (modePage() + 1) * MODE_PAGE; S.sel = next < MODES.length ? next : 0; };
 /** Pay a provider by basic phone (blueprint 85; core/channels.py provider menu, services/essential_phone.py): sample providers whose names
  *  say so; "*" types the sample number. The payment partner's request comes to the phone, and the code is read under My purchases. */
@@ -227,6 +270,7 @@ function channelBody(): string {
   if (PH.mode === "cctv") return `${head}<pre class="bussd" role="status">${esc(chRender(cbPage(CB.st, cbCtx()), (k) => t(k)))}</pre>${PH.ended ? `<p class="bnote">${esc(t("ch_session_ended"))}</p>` : `<p class="breply">${esc(t("ch_reply"))}: <strong>${esc(CB.st.screen === "pin" ? "•".repeat(PH.input.length) : PH.input)}</strong>_</p>`}${soft(t("ch_send"), t("back"))}`;
   if (PH.mode === "rates") return `${head}<pre class="bussd" role="status">${esc(chRender(xqPage(XQ.st, xqCtx()), (k) => t(k)))}</pre>${PH.ended ? `<p class="bnote">${esc(t("ch_session_ended"))}</p>` : `<p class="breply">${esc(t("ch_reply"))}: <strong><bdi dir="ltr">${esc(PH.input)}</bdi></strong>_</p>`}${soft(t("ch_send"), t("back"))}`;
   if (PH.mode === "check") return `${head}<pre class="bussd" role="status">${esc(chRender(cyPage(CY.st, cyCtx), (k) => t(k)))}</pre>${PH.ended ? `<p class="bnote">${esc(t("ch_session_ended"))}</p>` : `<p class="breply">${esc(t("ch_reply"))}: <strong>${esc(PH.input)}</strong>_</p>`}${soft(t("ch_send"), t("back"))}`;
+  if (PH.mode === "station") return `${head}<pre class="bussd" role="status">${esc(chRender(sbPage(SB.st, sbCtx()), (k) => t(k)))}</pre>${PH.ended ? `<p class="bnote">${esc(t("ch_session_ended"))}</p>` : `<p class="breply">${esc(t("ch_reply"))}: <strong><bdi dir="ltr">${esc(SB.st.screen === "pin" ? "•".repeat(PH.input.length) : PH.input)}</bdi></strong>_</p>`}${soft(t("ch_send"), t("back"))}`;
   if (PH.mode === "hire") return `${head}<pre class="bussd" role="status">${esc(chRender(hpPage(HP.st, hpCtx()), (k) => t(k)))}</pre>${PH.ended ? `<p class="bnote">${esc(t("ch_session_ended"))}</p>` : `<p class="breply">${esc(t("ch_reply"))}: <strong>${esc(HP.st.screen === "pin" ? "•".repeat(PH.input.length) : PH.input)}</strong>_</p>`}${soft(t("ch_send"), t("back"))}`;
   if (PH.mode === "seats") return `${head}<pre class="bussd" role="status">${esc(chRender(spPage(SP.st, spCtx()), (k) => t(k)))}</pre>${PH.ended ? `<p class="bnote">${esc(t("ch_session_ended"))}</p>` : `<p class="breply">${esc(t("ch_reply"))}: <strong>${esc(PH.input)}</strong>_</p>`}${soft(t("ch_send"), t("back"))}`;
   if (PH.mode === "ads") return `${head}<pre class="bussd" role="status">${esc(chRender(afPage(AFH.st, afCtx()), (k) => t(k)))}</pre>${PH.ended ? `<p class="bnote">${esc(t("ch_session_ended"))}</p>` : `<p class="breply">${esc(t("ch_reply"))}: <strong>${esc(AFH.st.screen === "sure" || AFH.st.screen === "wrong" ? "•".repeat(PH.input.length) : PH.input)}</strong>_</p>`}${soft(t("ch_send"), t("back"))}`;
@@ -254,7 +298,7 @@ function channelAct(a: string): void {
   const n = /^d(\d)$/.exec(a), long = PH.mode !== "idle" && a.startsWith("nav:") ? document.querySelector<HTMLElement>("#screen .bussd") : null;
   if (long) { long.scrollTop += a === "nav:down" ? 40 : -40; return; }      // the up and down keys read a page longer than the box
   if (PH.mode === "idle") {
-    const pickMode = (i: number): void => { const m = MODES[i]; if (!m) return; PH.mode = m[0]; PH.st = chStart(); PH.acct = bpStart(); QQ.st = chQStart(QQ.me !== null); SQ.st = chSStart(); MF.st = mfStart(); SP.st = spStart(); CY.st = cyStart(); GB.st = gbStart(); XQ.st = xqStart(); CB.st = cbStart(); AFH.st = afStart(); VP.st = pvStart(); PLN.st = chPStart(PLN.knows ? "dose" : "plan"); HP.st = hpStart(); PH.input = ""; PH.sms = ""; PH.reply = ""; PH.ended = false; };
+    const pickMode = (i: number): void => { const m = MODES[i]; if (!m) return; PH.mode = m[0]; PH.st = chStart(); PH.acct = bpStart(); QQ.st = chQStart(QQ.me !== null); SQ.st = chSStart(); MF.st = mfStart(); SP.st = spStart(); CY.st = cyStart(); GB.st = gbStart(); XQ.st = xqStart(); CB.st = cbStart(); AFH.st = afStart(); VP.st = pvStart(); PLN.st = chPStart(PLN.knows ? "dose" : "plan"); HP.st = hpStart(); SB.st = sbStart(); PH.input = ""; PH.sms = ""; PH.reply = ""; PH.ended = false; };
     if (n && n[1] === "9") modeMore(); else if (n && /^[1-8]$/.test(n[1]!)) pickMode(modePage() * MODE_PAGE + Number(n[1]) - 1);
     else if (a === "call" || a === "soft:left") pickMode(S.sel);
     else if (a === "nav:up") S.sel = Math.max(0, S.sel - 1); else if (a === "nav:down") S.sel = Math.min(MODES.length - 1, S.sel + 1);
@@ -353,6 +397,11 @@ function channelAct(a: string): void {
   if (PH.mode === "check") {
     if (n) PH.input = (PH.input + n[1]).slice(0, 20); else if (a === "star" && CY.st.screen === "ask") PH.input = CY_TRY[CY.n++ % CY_TRY.length]!;
     else if (a === "call" || a === "soft:left") { const [st, ends] = cyStep(CY.st, PH.input); PH.input = ""; CY.st = st; PH.ended = ends; }
+    draw(); return;
+  }
+  if (PH.mode === "station") {
+    if (n) PH.input = (PH.input + n[1]).slice(0, 12); else if (a === "star") PH.input = `${PH.input}*`.slice(0, 12);
+    else if (a === "call" || a === "soft:left") { const [st, ends, done] = sbStep(SB.st, PH.input, sbCtx()); PH.input = ""; SB.st = st; PH.ended = ends; sbDone(done); }
     draw(); return;
   }
   if (PH.mode === "hire") {

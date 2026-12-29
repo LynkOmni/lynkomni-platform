@@ -69,7 +69,7 @@ export class FuTanks {
 }
 
 // ---- shifts by the meters ----------------------------------------------------------------------------------------------------
-export interface FuShift { id: string; who: string; from: number; to: number | null; start: Record<string, number>; parts: { meters: Record<string, number>; price: Partial<Record<FuGrade, number>> }[]; end: Record<string, number> | null; drops: number[]; others: number; sales: { nozzle: string; qty: number; amount: number }[]; total: number; cash_due: number; diff: number }
+export interface FuShift { id: string; who: string; from: number; to: number | null; start: Record<string, number>; parts: { meters: Record<string, number>; price: Partial<Record<FuGrade, number>> }[]; end: Record<string, number> | null; drops: number[]; others: number; sales: { nozzle: string; qty: number; amount: number }[]; total: number; cash_due: number; diff: number; /** Meters read before the shift is closed, from a basic phone for example. */ noted?: Record<string, number> }
 export class FuShifts {
   list: FuShift[] = [];
   constructor(readonly s: LiveStation) { s.attach("shift.", (e) => this.take(e)); }
@@ -83,13 +83,15 @@ export class FuShifts {
   /** Read the meters when a price changes, so each part of the shift is sold at its own price. */
   priced(id: string, meters: Record<string, number>, before: Partial<Record<FuGrade, number>>, by: string): FuRes { const x = this.open_(id); if (!x || !this.same(x, meters)) return fuNo("fu_why_reading"); if (!this.s.allowed(by, "sell")) return fuNo("fu_why_role"); this.s.write("shift.price", { id, meters, before }, by); return { ok: true }; }
   drop(id: string, amount: number, by: string): FuRes { if (!this.open_(id) || !fuWhole(amount) || !amount) return fuNo("fu_why_amount"); if (!this.s.allowed(by, "sell")) return fuNo("fu_why_role"); this.s.write("shift.drop", { id, amount }, by); return { ok: true }; }
+  /** The meters read ahead of closing (a basic phone sends them): kept for the close, nothing is sold by them yet. */
+  note(id: string, meters: Record<string, number>, by: string): FuRes { const x = this.open_(id); if (!x || !this.same(x, meters)) return fuNo("fu_why_reading"); if (!this.s.allowed(by, "sell")) return fuNo("fu_why_role"); this.s.write("shift.read", { id, meters }, by); return { ok: true }; }
   /** Close with the last readings, the cash counted now and what was paid any other way. */
   close(id: string, meters: Record<string, number>, cash: number, others: number, by: string): FuRes { const x = this.open_(id); if (!x || !this.same(x, meters)) return fuNo("fu_why_reading"); if (!fuWhole(cash, others)) return fuNo("fu_why_amount"); if (!this.s.allowed(by, "sell")) return fuNo("fu_why_role"); this.s.write("shift.close", { id, meters, cash, others, price: { ...this.s.live } }, by, `close:${this.s.dev}:${id}`); return { ok: true }; }
   private take(e: FuEntry): void {
     const d = e.d as { id: string; meters: Record<string, number>; before: Partial<Record<FuGrade, number>>; price: Partial<Record<FuGrade, number>>; amount: number; cash: number; others: number };
     if (e.kind === "shift.open") { this.list.push({ id: d.id, who: e.by, from: e.t, to: null, start: d.meters, parts: [], end: null, drops: [], others: 0, sales: [], total: 0, cash_due: 0, diff: 0 }); return; }
     const x = this.open_(d.id); if (!x) return;
-    if (e.kind === "shift.price") x.parts.push({ meters: d.meters, price: d.before }); else if (e.kind === "shift.drop") x.drops.push(d.amount);
+    if (e.kind === "shift.price") x.parts.push({ meters: d.meters, price: d.before }); else if (e.kind === "shift.drop") x.drops.push(d.amount); else if (e.kind === "shift.read") x.noted = d.meters;
     else if (e.kind === "shift.close") {
       const all = [...x.parts, { meters: d.meters, price: d.price }]; let from = x.start; x.end = d.meters; x.to = e.t; x.others = d.others;
       for (const p of all) { for (const n of Object.keys(x.start)) { const qty = fuMeter(from[n]!, p.meters[n]!, this.s.s.digits); if (qty) x.sales.push({ nozzle: n, qty, amount: fuAmount(qty, p.price[this.grade(n)!] ?? 0) }); } from = p.meters; }
