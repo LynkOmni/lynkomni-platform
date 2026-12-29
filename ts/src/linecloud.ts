@@ -1,0 +1,121 @@
+/** Buses, trains and boats on the live bookings (section 8; blueprint 64.12.12; services/lines.py).
+ *  LineDesk: a company's desk, checker and board. It works by the page's own engine (ts/src/linelive.ts, ts/src/lineops.ts), also without internet; each act is kept in its order until the
+ *  cloud has it, counts once, and then the cloud's own list takes the place of the copy. What it makes has names of this device's own block, so the cloud keeps the same ones.
+ *  LineRide: a traveller's page. It keeps a copy of the lines and of which stretches are taken, never by whom. Holding, paying, cancelling and answering are only ever the cloud's answer. */
+import type { BdAnswer } from "./bookcloud.js";
+import { dkDigest } from "./deskcloud.js";
+import type { DkCall, DkHost } from "./deskcloud.js";
+import { LiveLine } from "./linelive.js";
+import type { LnBagKind, LnDoors, LnOrder, LnPerson, LnRes, LnTicket, LnTrip, LnWhole } from "./linelive.js";
+import { LineOps } from "./lineops.js";
+import type { LnBag, LnCosts } from "./lineops.js";
+
+export type LcTold = { kind: "left"; next: string | null; on_top: number } | { kind: "closed"; end: "from" | "to"; other: number | null } | { kind: "moved" };
+export interface LcAct { key: string; t: number; by: string; op: string; a: unknown; n?: number; made?: string[]; digests?: string[] }
+const LC_BLOCK = 1_000_000, LC_MOST = 200, lcKey = (): string => [...crypto.getRandomValues(new Uint8Array(12))].map((x) => x.toString(16).padStart(2, "0")).join("");
+type LcTell = (op: string, by: string, a: unknown, n: number, made: string[], digests: string[]) => void;
+
+/** One act, with the names and the ticket codes it made; nothing of the smaller acts inside it. */
+class LcOnce {
+  deep = 0; made: string[] = []; digests: string[] = []; constructor(public tell: LcTell) {}
+  run<T extends LnRes>(L: LiveLine, op: string, by: string, a: unknown, f: () => T): T { if (this.deep) return f(); this.deep++; this.made = []; this.digests = []; const n = L.number; let r: T; try { r = f(); } finally { this.deep--; } if (r.ok) this.tell(op, by, a, n, this.made, this.digests); return r; }
+}
+class DeskLine extends LiveLine {
+  /** Places held at this desk and not sold yet: they are told as one sale. */ private sales = new Map<string, { n: number; made: string[]; a: Record<string, unknown> }>();
+  constructor(people: { id: string; role: string }[], now: () => number, d: LnDoors, readonly once: LcOnce) { super(people, now, { code: d.code, digest: (c) => { const x = d.digest(c); if (once.deep) once.digests.push(x); return x; } }); }
+  override id(p: string): string { const i = super.id(p); this.once.made.push(i); return i; }
+  override addRoute(r: Parameters<LiveLine["addRoute"]>[0], by: string): LnRes { return this.once.run(this, "add_route", by, [r], () => super.addRoute(r, by)); }
+  override setFares(route: string, from: number, upto: readonly number[], by: string): LnRes { return this.once.run(this, "set_fares", by, [route, from, upto], () => super.setFares(route, from, upto, by)); }
+  override addVehicle(v: Parameters<LiveLine["addVehicle"]>[0], by: string): LnRes { return this.once.run(this, "add_vehicle", by, [v], () => super.addVehicle(v, by)); }
+  override refit(...a: Parameters<LiveLine["refit"]>): ReturnType<LiveLine["refit"]> { return this.once.run(this, "refit", a[4], a.slice(0, 4), () => super.refit(...a)); }
+  override addTrip(x: Parameters<LiveLine["addTrip"]>[0], by: string): LnRes { return this.once.run(this, "add_trip", by, [x], () => super.addTrip(x, by)); }
+  override late(trip: string, seconds: number, by: string): LnRes { return this.once.run(this, "late", by, [trip, seconds], () => super.late(trip, seconds, by)); }
+  override reseat(ticket: string, seat: string | null, by: string): LnRes { return this.once.run(this, "reseat", by, [ticket, seat], () => super.reseat(ticket, seat, by)); }
+  override hold(...a: Parameters<LiveLine["hold"]>): ReturnType<LiveLine["hold"]> { const n = this.number; if (!this.once.deep) this.once.made = []; const r = super.hold(...a); if (r.ok && !this.once.deep && this.orders.get(r.id!)!.state === "held" && !this.sales.has(r.id!)) this.sales.set(r.id!, { n, made: [...this.once.made], a: { trip: a[0], from: a[1], to: a[2], people: a[3].map((p) => ({ ...p })) } }); return r; }
+  private sold<T extends LnRes & { codes?: Record<string, string> }>(order: string, by: string, cash: number, f: () => T): T { const s = this.sales.get(order); this.once.deep++; this.once.digests = []; let r: T; try { r = f(); } finally { this.once.deep--; } if (r.ok && r.codes && s) { this.sales.delete(order); this.once.tell("sell", by, { ...s.a, key: order, cash }, s.n, s.made, this.once.digests); } return r; }
+  /** Who stands at this desk now. */ by = "";
+  override paid(order: string, amount: number, ref: string): ReturnType<LiveLine["paid"]> { return this.sold(order, this.by, amount, () => super.paid(order, amount, ref)); }
+  override agree(order: string, by: string): ReturnType<LiveLine["agree"]> { return this.sold(order, by, 0, () => super.agree(order, by)); }
+  override swap(trip: string, vehicle: string, by: string, from = 0): ReturnType<LiveLine["swap"]> { return this.once.run(this, "swap", by, [trip, vehicle, from], () => super.swap(trip, vehicle, by, from)); }
+  override leftOut(ticket: string, how: "next" | "back", by: string): ReturnType<LiveLine["leftOut"]> { return this.once.run(this, "left_out", by, [ticket, how], () => super.leftOut(ticket, how, by)); }
+  override closeStop(...a: Parameters<LiveLine["closeStop"]>): ReturnType<LiveLine["closeStop"]> { return this.once.run(this, "close_stop", a[4], a.slice(0, 4), () => super.closeStop(...a)); }
+  override otherStop(ticket: string, other: number | null, by: string): ReturnType<LiveLine["otherStop"]> { return this.once.run(this, "other_stop", by, [ticket, other], () => super.otherStop(ticket, other, by)); }
+  override cancelTrip(trip: string, by: string): ReturnType<LiveLine["cancelTrip"]> { return this.once.run(this, "cancel_trip", by, [trip], () => super.cancelTrip(trip, by)); }
+  override rescue(tickets: readonly string[], must: ReadonlySet<string>, until: number, by: string): ReturnType<LiveLine["rescue"]> { return this.once.run(this, "rescue", by, [tickets, [...must], until], () => ({ ok: true, ...super.rescue(tickets, must, until, by) })); }
+  override look(x: Parameters<LiveLine["look"]>[0]): ReturnType<LiveLine["look"]> { const r = super.look(x); if (r === "ok" && !this.once.deep) this.once.tell("look", x.by, { digest: x.digest, trip: x.trip, stop: x.stop }, this.number, [], []); return r; }
+}
+class DeskLineOps extends LineOps {
+  constructor(private D: DeskLine) { super(D); }
+  override cancel(ticket: string, by: "customer" | "operator", who: string): ReturnType<LineOps["cancel"]> { return this.D.once.run(this.D, "cancel", who, [ticket], () => super.cancel(ticket, by, who)); }
+  override leftOut(ticket: string, by: string): ReturnType<LineOps["leftOut"]> { return this.D.once.run(this.D, "left_out", by, [ticket, "back"], () => super.leftOut(ticket, by)); }
+  override addBag(ticket: string, kind: LnBagKind, kg: number, by: string): ReturnType<LineOps["addBag"]> { return this.D.once.run(this.D, "add_bag", by, [ticket, kind, kg], () => super.addBag(ticket, kind, kg, by)); }
+  override hand(bag: string, step: LnBag["steps"][number]["step"], by: string, place: string): LnRes { return this.D.once.run(this.D, "hand", by, [bag, step, place], () => super.hand(bag, step, by, place)); }
+  override claim(bag: string, value: number, by: string): ReturnType<LineOps["claim"]> { return this.D.once.run(this.D, "claim", by, [bag, value], () => super.claim(bag, value, by)); }
+  override claimYes(bag: string, by: string): LnRes { return this.D.once.run(this.D, "claim_yes", by, [bag], () => super.claimYes(bag, by)); }
+  override setCosts(trip: string, c: LnCosts, by: string): LnRes { return this.D.once.run(this.D, "set_costs", by, [trip, c], () => super.setCosts(trip, c, by)); }
+}
+
+export class LineDesk {
+  jobs: LcAct[] = []; loaded = false; readonly L: LiveLine; readonly O: LineOps; /** Who still has to choose, by ticket. */ told: Record<string, LcTold> = {}; private D: DeskLine; private busy = false; private desk = 0; private ends = 0;
+  constructor(business: string, people: { id: string; role: string }[], code: () => string, private call: DkCall, private h: DkHost & { device?: () => string }) {
+    this.D = new DeskLine(people, h.now, { code, digest: dkDigest(business) }, new LcOnce((op, by, a, n, made, digests) => { this.ends = this.D.number; this.jobs.push(JSON.parse(JSON.stringify({ key: (h.key ?? lcKey)(), t: h.now(), by, op, a, ...(made.length ? { n, made } : {}), ...(digests.length ? { digests } : {}) })) as LcAct); this.store(); queueMicrotask(() => void this.flush()); })); this.L = this.D; this.O = new DeskLineOps(this.D);
+    try { const k = JSON.parse(h.kept?.() ?? "{}") as { jobs?: LcAct[]; desk?: number; ends?: number }; if (Array.isArray(k.jobs)) this.jobs = k.jobs; this.desk = k.desk ?? 0; this.ends = k.ends ?? 0; } catch { /* unreadable: nothing waits */ } this.count(); if (!this.desk) this.D.number = LC_BLOCK * (1_000_000 + Math.floor((crypto.getRandomValues(new Uint32Array(1))[0]! / 2 ** 32) * 7e9));                       // before the cloud gave this device its number: a block nobody else has
+  }
+  get waits(): number { return this.jobs.length; }
+  who(by: string): void { this.D.by = by; }
+  private count(): void { if (this.desk) this.D.number = Math.max(this.desk * LC_BLOCK, this.ends, this.D.number >= this.desk * LC_BLOCK && this.D.number < (this.desk + 1) * LC_BLOCK ? this.D.number : 0); }
+  private store(): void { this.h.keep?.(this.jobs.length || this.desk ? JSON.stringify({ jobs: this.jobs, desk: this.desk, ends: this.ends }) : null); }
+  async flush(): Promise<boolean> {
+    if (this.busy) return false; this.busy = true;
+    try {
+      if (!this.desk) { const r = await this.call("number", { device: this.h.device?.() ?? lcKey() }); if (!r.ok) { this.h.refused("", r.why ?? ""); return false; } this.desk = Number(r["desk"]); this.count(); this.store(); }
+      while (this.jobs.length) {
+        const l = this.jobs.slice(0, LC_MOST), r = await this.call("acts", { list: l }); if (!r.ok) { this.h.refused("", r.why ?? ""); return false; } const done = new Map((r["done"] as { key: string; ok: boolean; why?: string | null; left: boolean }[]).map((x) => [x.key, x])); this.jobs = this.jobs.filter((j) => !done.has(j.key)); this.store();
+        for (const j of l) { const x = done.get(j.key); if (x && !x.ok) this.h.refused(j.op, x.why ?? ""); else if (x?.left) this.h.refused(j.op, "left"); }
+      }
+      const x = await this.call("desk", {}); if (!x.ok) { this.h.refused("", x.why ?? ""); return false; }
+      if (!this.jobs.length) { this.L.whole(x as unknown as LnWhole); this.O.bags = new Map((x["bags"] as LnBag[]).map((b) => [b.id, b])); this.O.costs = new Map((x["costs"] as (LnCosts & { id: string })[]).map(({ id, ...c }) => [id, c])); this.told = x["told"] as Record<string, LcTold>; this.count(); this.loaded = true; } return true;
+    } catch { return false; } finally { this.busy = false; this.h.after(); }
+  }
+}
+
+export interface LrRow { business: string; name: string; handle: string; route: string; line: string; svc: "bus" | "train" | "ferry"; stops: string[] }
+type LrCall = (business: string, op: string, a: Record<string, unknown>) => Promise<BdAnswer>;
+type LrMine = Omit<LnOrder, "customer" | "payer" | "key" | "tickets"> & { tickets: (Omit<LnTicket, "digest" | "seen_by" | "order">)[]; bags: Omit<LnBag, "claim">[]; told: Record<string, LcTold> };
+export class LineRide {
+  busy = false; rows: LrRow[] = []; state: "" | "asking" | "here" | "lost" = ""; told = new Map<string, LcTold>(); private parts = new Map<string, { look: Record<string, unknown>; mine: LrMine[] }>(); private at = new Map<string, string>(); private keys = new Map<string, string>();
+  constructor(private call: LrCall, private h: { me: string; after: () => void; refused: (why: string) => void; /** The code of a ticket, new each time it is asked for. */ code: (ticket: string, code: string) => void; key?: () => string }, readonly L: LiveLine, readonly O: LineOps) {}
+  private async ask(m: string, op: string, a: Record<string, unknown> = {}, quiet = false): Promise<BdAnswer | null> { try { const r = await this.call(m, op, a); if (r.ok) return r; if (!quiet) this.h.refused(r.why ?? ""); return null; } catch { if (!quiet) this.h.refused("offline"); return null; } }
+  /** Every company with lines, and what each has: lines, coming trips and taken stretches. What was found before stays while nobody answers. */
+  async seek(svc = ""): Promise<void> {
+    if (this.state === "asking") return; const had = this.state === "here"; this.state = "asking"; this.h.after(); const r = await this.ask("", "shelf", svc ? { svc } : {}, true);
+    if (r) { const l = r["rows"] as LrRow[]; this.rows = svc ? [...this.rows.filter((x) => x.svc !== svc), ...l] : l; const all = [...new Set(l.map((x) => x.business))]; for (let i = 0; i < all.length; i += 6) await Promise.all(all.slice(i, i + 6).map((m) => this.read(m))); this.join(); }
+    this.state = r || had ? "here" : "lost"; if (!r && had) this.h.refused("offline"); this.h.after();
+  }
+  private async read(m: string): Promise<boolean> { const [x, y] = await Promise.all([this.ask(m, "look", {}, true), this.ask(m, "mine", {}, true)]); if (!x || !y) return false; this.parts.set(m, { look: x, mine: y["orders"] as LrMine[] }); return true; }
+  async open(m: string): Promise<boolean> { const ok = await this.read(m); if (ok) this.join(); return ok; }
+  /** All companies in one engine, each with its own name in front, so that a way with several companies is found too. */
+  private join(): void {
+    const w = { routes: [], vehicles: [], trips: [], tickets: [], orders: [], taken: {}, resume: {} } as Required<Pick<LnWhole, "taken" | "resume">> & LnWhole; this.told.clear(); this.at.clear(); this.O.bags = new Map();
+    for (const [m, x] of this.parts) {
+      const p = (i: string): string => `${m}.${i}`, k = x.look as unknown as LnWhole; w.routes.push(...k.routes.map((r) => ({ ...r, id: p(r.id) }))); w.vehicles.push(...k.vehicles.map((v) => ({ ...v, id: p(v.id), owner: "" }))); w.trips.push(...k.trips.map((t) => ({ ...t, id: p(t.id), route: p(t.route), vehicle: p(t.vehicle), driver: "" }))); for (const [t, s] of Object.entries(k.taken ?? {})) w.taken[p(t)] = s;
+      for (const { bags, told, tickets, ...o } of x.mine) {
+        if (tickets.some((t) => !w.trips.some((y) => y.id === p(t.trip)))) continue; this.at.set(o.id, m); w.orders.push({ ...o, key: o.id, customer: this.h.me, payer: this.h.me, tickets: tickets.map((t) => p(t.id)) }); w.tickets.push(...tickets.map((t) => ({ ...t, id: p(t.id), order: o.id, trip: p(t.trip), moved: t.moved ? p(t.moved) : null, who: t.who || this.h.me, digest: "·", seen_by: null })));
+        for (const b of bags) this.O.bags.set(p(b.id), { ...b, id: p(b.id), ticket: p(b.ticket), claim: null }); for (const [t, d] of Object.entries(told)) this.told.set(p(t), d.kind === "left" && d.next ? { ...d, next: p(d.next) } : d);
+      }
+    } this.L.whole(w);
+  }
+  private async step(m: string, op: string, a: Record<string, unknown>): Promise<BdAnswer | null> { if (this.busy) return null; this.busy = true; this.h.after(); const r = await this.ask(m, op, a); await this.open(m); this.busy = false; this.h.after(); return r; }
+  private own(i: string): [string, string] { const n = i.indexOf("."); return [i.slice(0, n), i.slice(n + 1)]; }
+  /** Held while the person pays. The same try sent again after a bad connection is one place, never two. */
+  async hold(trip: string, from: number, to: number, people: readonly LnPerson[], code = ""): Promise<{ order: string; total: number } | null> { const [m, t] = this.own(trip), k = JSON.stringify([trip, from, to, people, code]), key = this.keys.get(k) ?? (this.h.key ?? lcKey)(); this.keys.set(k, key); const r = await this.step(m, "hold", { trip: t, from, to, people: people.map(({ who: _w, ...p }) => p), key, code }); if (r) this.keys.delete(k); return r ? { order: r["order"] as string, total: r["total"] as number } : null; }
+  /** LynkCart's page for what is due now. `code` is null when nothing was due and it is booked. */
+  async pay(order: string): Promise<{ code: string | null; amount: number } | null> { const m = this.at.get(order), r = m ? await this.step(m, "pay", { order }) : null; return r ? { code: (r["pay"] as string | undefined) ?? null, amount: Number(r["amount"] ?? 0) } : null; }
+  /** After the payment partner's page, or on another phone: is it booked, and its codes. */
+  async codes(order: string): Promise<boolean> { const m = this.at.get(order); if (!m || !(await this.open(m)) || this.L.orders.get(order)?.state !== "confirmed") return false; const r = await this.ask(m, "codes", { order }, true); for (const [t, c] of Object.entries((r?.["codes"] ?? {}) as Record<string, string>)) this.h.code(`${m}.${t}`, c); this.h.after(); return !!r; }
+  async cancel(order: string): Promise<boolean> { const m = this.at.get(order); return !!m && !!(await this.step(m, "cancel", { order })); }
+  /** The answer to a change of the company: what it offered, or the money back. New tickets have new codes. */
+  async say(order: string, yes: boolean): Promise<boolean> { const m = this.at.get(order), r = m ? await this.step(m, "say", { order, yes }) : null; if (r && yes) await this.codes(order); return !!r; }
+  async bag(ticket: string, kind: LnBagKind, kg: number): Promise<BdAnswer | null> { const [m, t] = this.own(ticket), o = this.L.tickets.get(ticket)?.order; return o ? this.step(m, "bag", { order: o, ticket: t, kind, kg }) : null; }
+  svcOf(t: LnTrip): string { return this.L.route(t).svc ?? "bus"; }
+}

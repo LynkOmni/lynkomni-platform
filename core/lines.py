@@ -29,7 +29,7 @@ class Lines:
     def __init__(s, people, now, code, digest, state=None):
         s.people, s.now, s._code, s._digest = people, now, code, digest
         s.s = state or {"n": 0, **{k: {} for k in KINDS}, "linked": {}, "resume": {}, "quiet": []}
-        s.touched, s.seen_full, s.on, s.by_trip, s.by_customer, s.keys, s.codes, s.held = set(), {}, {}, {}, {}, {}, {}, []
+        s.made, s.touched, s.seen_full, s.on, s.by_trip, s.by_customer, s.keys, s.codes, s.held = [], set(), {}, {}, {}, {}, {}, {}, []
         for o in s.s["orders"].values():
             s.keys[o["key"]] = o["id"]; s.by_customer.setdefault(o["customer"], []).append(o)
             if o["state"] == "held": s.held.append(o["id"])
@@ -39,7 +39,11 @@ class Lines:
             if s._live(t) and s.s["orders"][t["order"]]["state"] != "released" and not t.get("off"): s._sit(t)
 
     # ---- small things
-    def _id(s, p): s.s["n"] += 1; return f"{p}{s.s['n']}"
+    def _id(s, p):
+        """A new name. A desk that worked without internet brings its own numbers (services/lines.py), so one that is taken is passed over."""
+        while True:
+            s.s["n"] += 1; i = f"{p}{s.s['n']}"
+            if all(i not in s.s[k] for k in KINDS): s.made.append(i); return i
     def may(s, who, what): return s.people.get(who) in L["roles"][what]
     def _t(s, kind, i): s.touched.add((kind, i))
     def _live(s, t): return t["state"] in ("live", "boarded")
@@ -188,12 +192,23 @@ class Lines:
             else: seat = next(iter(s.free(trip, a, z, p, taken)), None)
             if not seat: return no("needs_place" if p.get("chair") else "full", who=p["who"])
             taken.add(seat["no"]); got.append((p, seat))
-        i, made, tickets, total = s._id("or"), s.now() if t is None else t, [], 0; until = RULES["cancel"][r["rules"]["cancel"]]["free_until_s"]
+        return s._book(trip, a, z, got, customer, key, source, payer, code, t)
+
+    def stand(s, trip, a, z, people, customer, key, t):
+        """A desk without internet sold it and gave the ticket already, and meanwhile the place is gone: it is kept, and the person is left out like somebody whose bus became smaller, and chooses."""
+        x = s.trip(trip)
+        if not x or not 0 <= a < z < len(s.route(x)["stops"]) or not people: return no("no_trip")
+        seats = s.s["vehicles"][x["vehicle"]]["seats"]; got = [(p, None if p.get("lap") else next((y for y in seats if y["no"] == p.get("seat")), seats[0])) for p in sorted(people, key=lambda p: (not p.get("seat"), not p.get("chair")))]
+        return s._book(trip, a, z, got, customer, key, "front_desk", None, "", t, off=True)
+
+    def _book(s, trip, a, z, got, customer, key, source, payer, code, t, off=False):
+        r = s.route(s.trip(trip)); i, made, tickets, total = s._id("or"), s.now() if t is None else t, [], 0; until = RULES["cancel"][r["rules"]["cancel"]]["free_until_s"]
         o = s.s["orders"][i] = {"id": i, "key": key, "company": r["company"], "customer": customer, "payer": payer or customer, "source": source, "tickets": tickets, "total": 0, "currency": r["currency"], "rule": r["rules"]["cancel"], "free_until": None if until is None else s.at(trip, a) - until,
                                 "late_bp": 10000 if r["rules"]["cancel"] == "fixed" else r["rules"]["late_bp"], "state": "held", "until": s.now() + RULES["hold"]["pay_s"], "made": made, "paid": [], "back": [], "owed_back": 0, "extra": 0}
         for p, seat in got:
             k = s._id("tk"); price = s.price(trip, a, z, p, seat["add"] if seat else 0, code, made)["total"]; total += price; tickets.append(k)
             s._add({"id": k, "order": i, "trip": trip, "from": a, "to": z, "seat": seat["no"] if seat else None, "who": p["who"], "age": age_of(p["age"]), "woman": bool(p.get("woman")), "chair": bool(p.get("chair")), "nation": p.get("nation") or "", "price": price, "state": "live", "digest": "", "seen": None, "seen_by": None, "pass": None, "moved": None, "fee": 0})
+            if off: s._rise(s.ticket(k))
         o["total"] = total; s.by_customer.setdefault(customer, []).append(o); s.held.append(i); s.keys[key] = i; s._t("orders", i); return {"ok": True, "id": i, "total": total}
     def paid_in(s, o): return sum(p["amount"] for p in o["paid"])
     def due(s, o): return sum(t["fee"] if t["state"] == "cancelled" else 0 if t["moved"] else t["price"] for t in map(s.ticket, o["tickets"])) + o["extra"]
@@ -396,6 +411,12 @@ class Lines:
         p = s.s["passes"].get(i); u = p and next((u for u in p["uses"] if u["trip"] == trip and u["who"] == who), None)
         if not u: return no("not_valid")
         p["uses"].remove(u); p["left"] += 1; s._t("passes", i); return {"ok": True, "left": p["left"]}
+
+    # ---- the day's costs (ts/src/lineops.ts)
+    def set_costs(s, trip, c, by):
+        if not s.may(by, "desk"): return no("not_allowed")
+        if trip not in s.s["trips"] or set(c) != {"fuel", "tolls", "driver", "other"} or not all(whole(n) for n in c.values()): return no("not_whole")
+        s.s["costs"][trip] = {"id": trip, **c}; s._t("costs", trip); return {"ok": True}
 
     # ---- luggage (ts/src/lineops.ts)
     def follow(s):

@@ -51,8 +51,9 @@ class BookingOffice:
         elif type_ == "BookingPaid":
             s.taken(m, bid, payload["amount"])
         elif type_ == "BookingCheckedIn":
-            s._post(m, [("2500", r["held"], 0), ("4000", 0, r["held"])])
-            r.update({"earned": r["earned"] + r["held"], "held": 0, "checked_in": True})
+            n = r["held"] - min(r["held"], r.get("owing", 0))
+            s._post(m, [("2500", n, 0), ("4000", 0, n)])
+            r.update({"earned": r["earned"] + n, "held": r["held"] - n, "checked_in": True})
         elif type_ in ("BookingCancelled", "BookingNoShow"):
             fee = min(payload["fee"], r["held"])
             s._post(m, [("2500", fee, 0), ("4000", 0, fee)])
@@ -77,6 +78,10 @@ class BookingOffice:
     def pass_money(s, m, sold=0, earned=0, account="1010"):
         """A pass is received in advance (2500) and earned visit by visit; a visit given back is taken out of the income again."""
         s._post(m, [(account, sold, 0), ("2500", 0, sold)]); s._post(m, [("2500", earned, 0), ("4000", 0, earned)] if earned >= 0 else [("4000", -earned, 0), ("2500", 0, -earned)])
+
+    def owing(s, m, bid, a):
+        """Of what was paid before the trip, this goes back to the traveller: it is not earned when the others come on board."""
+        s._rec(m, bid)["owing"] = a
 
     def town_tax(s, m, a):
         """The part of a stay's price that is a tax: owed to the town or the state (2100), never the house's income."""

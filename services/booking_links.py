@@ -58,7 +58,9 @@ class BookingLinks:
             full = not r["over"] and r["paid"] == r["amount"]
             if full: r["over"] = True
             s.t.put(key, r)
-            if full and s.paid_in_full: s.paid_in_full(m, r["booking"])
+            if full and s.paid_in_full:
+                s.paid_in_full(m, r["booking"])
+                if (s.p.booking_office.bk.get(f"{m}|{r['booking']}") or {}).get("confirmed"): s._write(m, r["booking"], at)          # the rest of something booked before: the books know the booking already
 
     def _write(s, m, booking, at):
         r = s.t.get(f"{m}|{booking}")

@@ -199,6 +199,8 @@ class Platform(_Base):
         s.bookings = LiveBookings(s)                           # every business's own bookings, kept in the cloud: one place decides (BOOKING UPDATE, section 8)
         from services.booking_work import BookingWork
         s.booking_work = BookingWork(s)                        # a company's own rules for booking for work (section 8)
+        from services.lines import LiveLines
+        s.lines = LiveLines(s)                                      # buses, trains and boats on the live bookings (section 8)
         from services.desk_records import DeskRecords
         s.desk_records = DeskRecords(s)                        # what the desks of a hotel or a host keep together beside the bookings (section 8)
         s.flow.on_tick.insert(0, lambda kind, subjects, now: s.bookings.tick(now) and [])   # first, so that the automations see what is free now

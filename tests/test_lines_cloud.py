@@ -1,0 +1,100 @@
+"""Buses, trains and boats in the cloud (services/lines.py on core/lines.py). Every expected figure is worked by hand beside it."""
+import json, os, subprocess, sys, unittest
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+from contract.tools.validate_contract import uuid4  # noqa: E402
+from services.platform import Platform  # noqa: E402
+
+T0, H, D = 1796720400, 3600, 86400                                             # 8 December 2026, 09:00 UTC; Kigali is 2 hours ahead
+RULES = {"cancel": "flexible", "late_bp": 5000, "moved_bp": 1000, "ages": {"child": 5000}, "early": None, "seasons": [], "weekdays": {}, "codes": {"student": 2500, "SECRET": 9000}, "women": "choice", "per_person": 4, "drive_max_min": 900,
+         "bags": {"free": 1, "free_kg": 20, "price": {"bag": 500, "big": 900}, "most_kg": {"bag": 30}, "lost_most": 20000}}
+
+
+class Base(unittest.TestCase):
+    def setUp(self):
+        os.environ["LYNK_MODE"] = "sandbox"; self.addCleanup(lambda: os.environ.pop("LYNK_MODE", None))
+        self.p = Platform(); self.m = uuid4(); self.p.business.create(self.m, "Volta", "shop", "RW", "RWF", now=T0); self.s = self.p.lines; self.t = T0; self.k = 0; self.sent = []
+        real = self.p.notifier.notify; self.p.notifier.notify = lambda kid, person, *a, **k: (self.sent.append((kid, person)), real(kid, person, *a, **k))[1]
+        self.p.account.identity_confirmed = lambda who: who == self.m
+        for who, role in (("max", "manager"), ("dee", "staff"), ("cleo", "auditor")): self.p.shared.set_role(self.m, who, role, self.m)
+        stops = [{"name": n, "min": i * 60, "zone": "Africa/Kigali"} for i, n in enumerate(("Kigali", "Muhanga", "Huye"))]
+        self.act("max", "add_route", [{"svc": "bus", "name": "South", "company": "Volta", "currency": "RWF", "stops": stops, "rules": RULES, "fares": [{"from": 0, "upto": [0, 2000, 5000]}], "papers": None}]); self.route = next(iter(self.e().s["routes"]))
+        self.act("max", "add_vehicle", [{"name": "Big", "owner": "Ada", "seats": [{"no": str(i + 1), "kind": "normal", "add": 0} for i in range(3)], "lift": False, "hold_kg": 99}]); self.act("max", "add_vehicle", [{"name": "Tiny", "owner": "Ada", "seats": [{"no": "1", "kind": "normal", "add": 0}], "lift": False, "hold_kg": 99}])
+        self.big, self.tiny = self.e().s["vehicles"]; self.t1, self.t2 = (self.trip(mi) for mi in (14 * 60, 18 * 60))
+
+    def e(self): return self.s.engine(self.m)
+    def trip(self, minute): self.act("max", "add_trip", [{"route": self.route, "vehicle": self.big, "driver": "Eric", "date": "2026-12-08", "minute": minute}]); return list(self.e().s["trips"])[-1]
+    def do(self, who, op, **a): return self.s.call(who, self.m, op, a, self.t)
+    def ok(self, who, op, **a): r = self.do(who, op, **a); self.assertTrue(r["ok"], (op, r)); return r
+    def raw(self, by, op, a, t=None, who=None, **x): self.k += 1; return self.do(who or by, "acts", list=[{"key": f"k{self.k}", "t": t or self.t, "by": by, "op": op, "a": a, **x}])["done"][0]
+    def act(self, *a, **k): r = self.raw(*a, **k); self.assertTrue(r["ok"], (a, r)); return r
+    def hold(self, who="cu1", trip=None, a=0, z=2, n=1, **x): self.k += 1; return self.do(who, "hold", trip=trip or self.t1, **{"from": a, "to": z}, people=[{"age": 30} for _ in range(n)], key=f"h{self.k}", **x)
+    def booked(self, who="cu1", **x): h = self.hold(who, **x); self.assertTrue(h["ok"], h); self.assertTrue(self.s.paid(h["order"], h["total"], f"pay_{h['order'][-6:]}", self.t)["ok"]); return h["order"]
+    def log(self): return [(e["type"], e["payload"]) for e in self.p.c.store.since(self.m, 0) if e["type"].startswith("Booking")]
+    def books(self):
+        tb = {}
+        for e in self.p.c.store.of(self.m, "journal.posted"):
+            for acct, dr, cr in e["payload"]["lines"]: tb[acct] = tb.get(acct, 0) + dr - cr
+        return {k: v for k, v in tb.items() if v}
+    def mine(self, who="cu1"): return self.ok(who, "mine")["orders"]
+
+
+class OnTheLine(Base):
+    def test_a_seat_is_sold_for_a_stretch_once(self):
+        a = self.ok("cu1", "hold", trip=self.t1, **{"from": 0, "to": 1}, people=[{"age": 30, "seat": "1"}], key="x"); self.assertEqual(self.ok("cu1", "hold", trip=self.t1, **{"from": 0, "to": 1}, people=[{"age": 30, "seat": "1"}], key="x")["order"], a["order"], "the same press twice is one place")
+        self.assertEqual(self.do("cu2", "hold", trip=self.t1, **{"from": 0, "to": 2}, people=[{"age": 30, "seat": "1"}], key="y")["why"], "taken"); self.assertTrue(self.do("cu2", "hold", trip=self.t1, **{"from": 1, "to": 2}, people=[{"age": 30, "seat": "1"}], key="z")["ok"], "from Muhanga on it is free")
+
+    def test_nothing_is_booked_before_the_partner_says_so_and_the_log_knows_nobody(self):
+        h = self.hold(); self.assertEqual(self.do("cu1", "codes", order=h["order"])["why"], "state"); self.assertEqual(self.log(), []); self.assertNotIn("codes", self.s.paid(h["order"], 5000, "pay_1", self.t)); self.s.paid(h["order"], 5000, "pay_1", self.t)
+        c = self.ok("cu1", "codes", order=h["order"])["codes"]; self.assertEqual(len(c), 1); self.assertEqual([t for t, _ in self.log()], ["BookingConfirmed", "BookingPaid"]); p = self.log()[0][1]; self.assertEqual((p["kind"], p["starts_at"], p["minutes"], p["total"], p["source"]), ("transport", "2026-12-08T12:00:00Z", 120, 5000, "lynkbooking"))
+        text = json.dumps(self.log()); self.assertNotIn("cu1", text); self.assertNotIn(next(iter(c.values())), text); db = json.dumps([r[0] for r in self.p.c.store.db.execute("select v from imp_ln_rows")]); self.assertNotIn(next(iter(c.values())), db); self.assertIn(("booking_confirmed", "cu1"), self.sent)
+        d = self.ok("cu1", "codes", order=h["order"])["codes"]; self.assertNotEqual(c, d); self.assertEqual(self.raw("dee", "look", {"digest": self.dg(next(iter(c.values()))), "trip": self.t1, "stop": 0})["why"], "not_valid", "the old picture opens nothing"); self.act("dee", "look", {"digest": self.dg(next(iter(d.values()))), "trip": self.t1, "stop": 0})
+    def dg(self, c): import hashlib; return hashlib.sha256(f"{self.m}|{c}".encode()).hexdigest()
+
+    def test_other_peoples_orders_and_who_sits_where_are_never_shown(self):
+        o = self.booked(); self.assertEqual(self.do("cu2", "cancel", order=o)["why"], "none"); self.assertEqual(self.do("cu2", "codes", order=o)["why"], "none"); x = self.ok("cu2", "look"); self.assertEqual(x["taken"][self.t1], {"1": [[0, 2]]}); self.assertNotIn("cu1", json.dumps(x)); self.assertNotIn("SECRET", json.dumps(x)); self.assertNotIn("Eric", json.dumps(x)); self.assertEqual(self.ok("cu1", "look")["taken"][self.t1], {})
+        for op in ("desk", "number"): self.assertEqual(self.do("cu1", op, device="d")["why"], "not_allowed")
+        self.assertEqual(self.do("cu1", "acts", list=[])["why"], "not_allowed")
+
+    def test_cancelling_follows_the_rule_that_was_shown(self):
+        o = self.booked(n=2); self.t = T0 + 2 * H + 30 * 60; free = self.mine()[0]["free_until"]; late = self.t > free; r = self.ok("cu1", "cancel", order=o); self.assertEqual(r["owed_back"], 5000 if late else 10000); self.assertEqual([t for t, _ in self.log()][-1], "BookingCancelled")
+        self.assertEqual(self.s.refunded(o, r["owed_back"] + 1, "back_1", self.t)["why"], "too_much"); self.assertTrue(self.s.refunded(o, r["owed_back"], "back_1", self.t)["ok"]); kept = 10000 - r["owed_back"]; self.assertEqual(self.books(), {k: v for k, v in {"1010": kept, "4000": -kept}.items() if v})
+
+    def test_the_books_earn_when_somebody_comes_and_give_back_the_rest(self):
+        o = self.booked(n=2); a, b = self.mine()[0]["tickets"]; self.assertEqual(self.books(), {"1010": 10000, "2500": -10000}); self.ok("cu1", "cancel", order=o, ticket=b["id"]); owed = self.mine()[0]["owed_back"]; c = self.ok("cu1", "codes", order=o)["codes"][a["id"]]
+        self.act("dee", "look", {"digest": self.dg(c), "trip": self.t1, "stop": 0}); self.assertEqual(self.books(), {k: v for k, v in {"1010": 10000, "4000": -(10000 - owed), "2500": -owed}.items() if v}); self.s.refunded(o, owed, "back_1", self.t); self.assertEqual(self.books(), {"1010": 10000 - owed, "4000": -(10000 - owed)})
+
+    def test_a_smaller_bus_and_the_travellers_answer(self):
+        o1, o2 = self.booked("cu1"), self.booked("cu2"); self.t += 60; self.act("max", "swap", [self.t1, self.tiny, 0]); left = next(o for o in (o1, o2) if self.e().s["told"].get(self.e().order(self.s.pub[o]["id"])["tickets"][0])); self.assertEqual(left, o2, "who booked first keeps the seat"); self.assertIn(("booking_trip_changed", "cu2"), self.sent); self.assertNotIn(("booking_trip_changed", "cu1"), self.sent)
+        told = self.mine("cu2")[0]["told"]; self.assertEqual(list(told.values()), [{"kind": "left", "next": self.t2, "on_top": 500}]); self.assertEqual(self.do("cu1", "say", order=o2, yes=True)["why"], "none"); self.ok("cu2", "say", order=o2, yes=True); self.assertEqual(self.mine("cu2")[0]["tickets"][-1]["trip"], self.t2); self.assertEqual(self.do("cu2", "say", order=o2, yes=True)["why"], "full")
+        self.assertEqual(self.s.owed(self.m), [{"booking": o2, "amount": 0, "on_top": 500, "currency": "RWF"}], "a tenth on top, by the company's own rule")
+
+    def test_a_trip_that_does_not_run_and_one_that_is_late(self):
+        o = self.booked(); self.act("max", "cancel_trip", [self.t1]); k = self.mine()[0]["tickets"][0]["id"]; self.act("max", "rescue", [[k], [], self.t + D]); self.assertEqual([t["trip"] for t in self.mine()[0]["tickets"]], [self.t1, self.t2]); self.assertEqual(list(self.mine()[0]["told"].values()), [{"kind": "moved"}]); self.act("dee", "late", [self.t2, 1800]); self.assertEqual(next(t for t in self.ok("cu1", "look")["trips"] if t["id"] == self.t2)["late_s"], 1800); self.assertEqual(self.raw("cleo", "cancel_trip", [self.t2])["why"], "not_allowed")
+
+    def test_a_desk_without_internet_sells_what_went_meanwhile(self):
+        n = self.ok("dee", "number", device="a")["desk"]; self.assertEqual(self.ok("dee", "number", device="a")["desk"], n); self.assertNotEqual(self.ok("max", "number", device="b")["desk"], n); b = n * 1_000_000
+        for i in range(3): self.booked(f"cu{i}")
+        sale = {"trip": self.t1, "from": 0, "to": 2, "people": [{"who": "Rosa Diaz", "age": 30, "seat": "1"}], "key": "or1", "cash": 5000}; r = self.act("dee", "sell", sale, n=b, made=[f"or{b + 1}", f"tk{b + 2}"], digests=["a" * 64]); self.assertTrue(r["left"]); t = self.e().ticket(f"tk{b + 2}"); self.assertEqual((t["digest"], t["off"]), ("a" * 64, True)); self.assertEqual(self.e().s["odd"], []); self.assertEqual(self.books()["1000"], 5000)
+        x = self.ok("dee", "desk"); self.assertEqual(next(t for t in x["tickets"] if t["id"] == f"tk{b + 2}")["who"], "Rosa Diaz"); self.assertEqual(x["told"][f"tk{b + 2}"]["next"], self.t2); self.s.live.clear(); self.assertEqual(len(self.e()._seated(self.t1, "1")), 1, "after a restart she still has no seat"); self.act("dee", "left_out", [f"tk{b + 2}", "next"])
+        self.assertNotIn("Rosa", json.dumps([r[0] for r in self.p.c.store.db.execute("select v from imp_ln_rows")])); self.assertEqual(self.do("dee", "acts", list=[{"key": "same", "t": self.t, "by": "dee", "op": "late", "a": [self.t2, 60]}] * 2)["done"][1]["ok"], True)
+
+    def test_when_the_cloud_made_something_else_nobody_is_mixed_up(self):
+        b = self.ok("dee", "number", device="a")["desk"] * 1_000_000; self.act("dee", "sell", {"trip": self.t1, "from": 0, "to": 2, "people": [{"who": "Rosa", "age": 30}], "key": "or1", "cash": 5000}, n=b, made=[f"or{b + 1}", f"tk{b + 2}", f"tk{b + 3}"], digests=["b" * 64]); self.assertEqual(self.e().s["odd"], [f"tk{b + 3}"]); self.assertEqual(self.raw("dee", "cancel", [f"tk{b + 3}"])["why"], "changed"); self.act("dee", "cancel", [f"tk{b + 2}"])
+
+    def test_who_only_works_on_board_sees_no_money(self):
+        self.booked(); x = self.ok("cleo", "desk"); self.assertEqual((x["tickets"][0]["price"], x["orders"][0]["total"], x["orders"][0]["paid"], x["costs"]), (0, 0, [], [])); self.assertEqual(self.raw("cleo", "sell", {"trip": self.t1, "from": 0, "to": 2, "people": [{"who": "x", "age": 30}], "key": "q", "cash": 5000})["why"], "not_allowed")
+
+    def test_luggage_is_paid_and_a_place_nobody_paid_is_free_again(self):
+        o = self.booked(); k = self.mine()[0]["tickets"][0]["id"]; self.assertEqual(self.ok("cu1", "bag", order=o, ticket=k, kind="big", kg=22)["price"], 900); r = self.ok("cu1", "pay", order=o); self.assertEqual(r["amount"], 900); self.assertEqual(self.do("cu1", "pay", order=self.booked())["why"], "nothing_due")
+        h = self.hold("cu5", trip=self.t2); self.t += 11 * 60; self.assertEqual(self.s.tick(self.t), [{"business": self.m, "released": [h["order"]]}]); self.assertEqual(self.do("cu5", "pay", order=h["order"])["why"], "hold_over"); self.s.paid(h["order"], 5000, "late_1", self.t); self.assertEqual(self.s.owed(self.m)[-1]["amount"], 5000, "it came too late: all of it goes back"); self.assertNotIn(h["order"], json.dumps(self.log()))
+
+    def test_only_a_checked_company_is_found(self):
+        self.assertEqual([(x["line"], x["svc"], x["stops"]) for x in self.s.call("cu1", "", "shelf", {}, self.t)["rows"]], [("South", "bus", ["Kigali", "Muhanga", "Huye"])]); self.assertEqual(self.s.shelf("train", self.t), []); self.p.account.identity_confirmed = lambda who: False; self.assertEqual(self.s.shelf(None, self.t), [])
+
+    def test_the_page_and_the_cloud_still_agree(self):
+        for f in ("lines_vectors", "lines_play_vectors"): self.assertEqual(subprocess.run([sys.executable, os.path.join(ROOT, "tools", f + ".py"), "--check"], capture_output=True, text=True).returncode, 0, f)
+
+
+if __name__ == "__main__": unittest.main()
