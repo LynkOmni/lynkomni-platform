@@ -521,6 +521,11 @@ Read next: https://lynkomni.com/developers/docs/notices.md
 | guard:assets.read:lent_out |
 | guard:assets.read:stolen |
 | guard:assets.read:stolen_since |
+| guard:rules.read:from_minute |
+| guard:rules.read:has_area |
+| guard:rules.read:id |
+| guard:rules.read:moved_m |
+| guard:rules.read:until_minute |
 | motion-air:flights.read:deadline |
 | motion-air:flights.read:filed_at |
 | motion-air:flights.read:id |
@@ -578,6 +583,12 @@ Read next: https://lynkomni.com/developers/docs/notices.md
 | property:leases.read:id |
 | property:leases.read:lease |
 | property:leases.read:open |
+| property:properties.read:country |
+| property:properties.read:currency |
+| property:properties.read:free |
+| property:properties.read:id |
+| property:properties.read:kind |
+| property:properties.read:units |
 | property:repairs.read:haste |
 | property:repairs.read:id |
 | property:repairs.read:kind |
@@ -587,6 +598,12 @@ Read next: https://lynkomni.com/developers/docs/notices.md
 | property:repairs.write:haste |
 | property:repairs.write:kind |
 | property:repairs.write:place |
+| property:units.read:area |
+| property:units.read:free_from |
+| property:units.read:id |
+| property:units.read:kind |
+| property:units.read:place |
+| property:units.read:status |
 | school:attendance.read:absent |
 | school:attendance.read:day |
 | school:attendance.read:everyone |
@@ -603,6 +620,20 @@ Read next: https://lynkomni.com/developers/docs/notices.md
 | school:fees.read:currency |
 | school:fees.read:id |
 | school:fees.read:made_at |
+| school:marks.read:average_bp |
+| school:marks.read:group |
+| school:marks.read:id |
+| school:marks.read:marked |
+| school:marks.read:most_points |
+| school:marks.read:subject |
+| school:marks.read:term |
+| school:marks.read:waiting |
+| school:timetable.read:group |
+| school:timetable.read:id |
+| school:timetable.read:period |
+| school:timetable.read:room |
+| school:timetable.read:subject |
+| school:timetable.read:weekday |
 | sentry:alerts.read:alert |
 | sentry:alerts.read:at |
 | sentry:alerts.read:cleared_at |
@@ -2722,6 +2753,16 @@ curl "https://api.lynkomni.com/v1/guard/assets" \
 | stolen | yesno | No |
 | stolen_since | time | Yes |
 
+## guard:rules.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| moved_m | whole | No |
+| from_minute | whole | Yes |
+| until_minute | whole | Yes |
+| has_area | yesno | No |
+
 ## What your server can hear about
 
 | Notice | Record |
@@ -4128,6 +4169,17 @@ curl "https://api.lynkomni.com/v1/school/classes" \
 | learners | whole | No |
 | changed_at | time | No |
 
+## school:timetable.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| group | text | No |
+| subject | text | No |
+| room | text | No |
+| weekday | whole | No |
+| period | whole | No |
+
 ## school:attendance.read
 
 | Field | Type | Optional |
@@ -4140,6 +4192,19 @@ curl "https://api.lynkomni.com/v1/school/classes" \
 | absent | whole | No |
 | excused | whole | No |
 | everyone | text | Yes |
+
+## school:marks.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| group | text | No |
+| subject | text | No |
+| term | text | No |
+| most_points | whole | No |
+| marked | whole | No |
+| waiting | whole | No |
+| average_bp | whole | Yes |
 
 ## school:fees.read
 
@@ -4229,6 +4294,28 @@ curl -X POST "https://api.lynkomni.com/v1/property/repairs" \
   -H "Idempotency-Key: $(openssl rand -hex 16)" \
   -d '{"place":"sample-3","kind":"plumbing","haste":"normal"}'
 ```
+
+## property:properties.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| kind | text | No |
+| country | text | No |
+| currency | text | No |
+| units | whole | No |
+| free | whole | No |
+
+## property:units.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| place | text | No |
+| kind | text | No |
+| area | whole | No |
+| status | text | No |
+| free_from | text | Yes |
 
 ## property:leases.read
 

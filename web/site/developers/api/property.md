@@ -40,6 +40,28 @@ curl -X POST "https://api.lynkomni.com/v1/property/repairs" \
   -d '{"place":"sample-3","kind":"plumbing","haste":"normal"}'
 ```
 
+## property:properties.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| kind | text | No |
+| country | text | No |
+| currency | text | No |
+| units | whole | No |
+| free | whole | No |
+
+## property:units.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| place | text | No |
+| kind | text | No |
+| area | whole | No |
+| status | text | No |
+| free_from | text | Yes |
+
 ## property:leases.read
 
 | Field | Type | Optional |
