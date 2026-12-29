@@ -382,6 +382,8 @@ def ask_model(job):
         p["user"] += _months_note(job, a)
         if a.get("step"):
             p["user"] += RIAN["prompts"]["step"].replace("{{step}}", a["step"])
+        if a.get("spell"):
+            p["user"] += RIAN["prompts"]["spell"].replace("{{loose}}", a["spell"])
         return p
     return _say("words", len(a["tries"]), job, ask=a["ask"], passages=_show(_near(job, a)))
 
@@ -443,8 +445,12 @@ def take(job, reply, ms=0):
             if "sum" in t and not set(_agreed_prices(a)) <= _used(job, [t]):
                 t = {"key": "side", "sum": t["sum"], "unit": ""}              # not the price that counts here: said to be so and left out of the vote
             step = _only_a_step(a, t)
+            loose = _loose(job, r) if a["kind"] == "number" and t["key"] == "bad" and a.get("spelled", 0) < D["spell_max"] else []
             a.pop("step", None)
-            if step:
+            a.pop("spell", None)
+            if loose:
+                a.update(spell=" and ".join(loose), spelled=a.get("spelled", 0) + 1)   # a result from the head is no sum: that model writes it out once more
+            elif step:
                 a.update(step=t["sum"], stepped=True)                        # asked once more, with nothing counted for or against
             else:
                 a["tries"].append(t)
@@ -706,6 +712,14 @@ def _with_minutes(job, s):
         minutes = _minutes_beside(next(p["text"] for p in job["passages"] if p["n"] == f["passage"])).get(f["value"]) if f else None
         return m.group() if minutes is None or str(minutes) in used else f"({m.group()} + {minutes}/60)"
     return re.sub(r"F([0-9]+)", put, s)
+
+
+def _loose(job, r):
+    """The numbers of a sum that stand nowhere, because the model worked them out in its head ("880", or "172.8 + 7.5"). Empty when it is no sum at all."""
+    s = _tidy(r["sum"]) if isinstance(r.get("sum"), str) else ""
+    if re.sub(r"up|down|F[0-9]+|[0-9.\s+*/()-]", "", s) or work_out(s, {f"F{i + 1}": Fraction(f["value"]) for i, f in enumerate(job["facts"])}, _standing(job)) is not None:
+        return []
+    return [n for n in dict.fromkeys(re.findall(r"(?<![F0-9.])[0-9]+(?:\.[0-9]+)?(?![0-9.])", s)) if work_out(n, {}, _standing(job)) is None]
 
 
 def _only_a_step(a, t):
@@ -1013,7 +1027,9 @@ def _rest(job, a):
 
 
 def _weighed(job, a, r):
-    """Whether a reply that keeps the agreed sum says something about every number that sum leaves out."""
+    """Whether a reply that keeps the agreed sum says something about every number that sum leaves out, and says of none that it changes the answer."""
+    if r.get("changes") != []:
+        return False                                                         # it names one that counts and still keeps the sum, or does not say
     why = r.get("why")
     text = _plain_marks(json.dumps(why, ensure_ascii=False).lower()) if why else ""
     said = set(map(_plain, numbers_in(text, job["decimal"]))) | (_used(job, [{"sum": r["sum"]}]) if isinstance(r.get("sum"), str) else set())

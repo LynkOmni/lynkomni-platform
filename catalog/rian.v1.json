@@ -16,6 +16,7 @@
    ]
   },
   "volt": {
+   "model": "qwen3.5-9b",
    "runs_on": [
     "business_computer",
     "organisation_server",
@@ -64,6 +65,7 @@
   "careful_counts": 2,
   "lead": 3,
   "calls_max": 70,
+  "spell_max": 3,
   "passage_chars": 600,
   "chunk_passages": 12,
   "passages_max": 600,
@@ -338,7 +340,9 @@
    100,
    360,
    365,
-   1000
+   1000,
+   1440,
+   10080
   ],
   "home_decimal": {
    "comma": ["be", "bg", "bs", "de", "el", "es", "fr", "hr", "hu", "id", "it", "nb", "nl", "pl", "pt", "ro", "ru", "sr", "sr-Latn", "sv", "tr", "uk", "vi"],
@@ -590,7 +594,6 @@
    "state": "to_test",
    "note": "For an ordinary computer, and the one tried on the free test machine."
   },
-  {"id": "sunflower-qwen3.5-9b", "for": "africa", "licence": "apache-2.0", "repo": "Sunbird/Sunflower-Qwen3.5-9B", "file_repo": "Sunbird/Sunflower-Qwen3.5-9B-GGUF", "memory_gb": 8, "disk_gb": 6, "state": "to_test", "note": "Qwen3.5-9B taught African languages by Sunbird AI (Uganda). Tried on six of them; used only where it is better."},
   {
    "id": "ministral-3-8b",
    "for": "crux_careful",
@@ -601,7 +604,6 @@
    "state": "to_test",
    "note": "Makes the careful tries beside qwen3.5-9b: another maker, so it does not share its misreadings."
   },
-  {"id": "gpt-oss-20b", "for": "crux", "licence": "apache-2.0", "repo": "openai/gpt-oss-20b", "memory_gb": 16, "disk_gb": 12, "state": "to_test", "note": "A third maker's opinion for Crux (29 December 2026). Apache 2.0 with a usage policy the lawyer reads first."},
   {
    "id": "gemma-4-e2b",
    "for": "flex",
@@ -643,12 +645,13 @@
   "months": "\n- Counted for you: {{from}} to {{to}}, both months included, are {{n}} months ({{list}}).",
   "hours": "\n- Counted for you: {{from}} to {{to}} are {{n}} hours. A break the passages name still has to be taken off.",
   "parts": "\n- \"{{word}}\" in the passages is a part of an amount: that amount {{how}}. It is not a figure to add or to take off.",
+  "spell": "\n- An earlier reply used {{loose}}, which stands nowhere in the passages: it was worked out in the head. Write the whole sum again, and in place of {{loose}} put the sum it comes from, in brackets, with the names F1, F2 and so on and the numbers of the passages. Never write a result.",
   "step": "\n- An earlier reply gave {{step}}, which another reply uses only as one step of its sum. Look again at what stands under \"To find\". Write the whole sum for it; when {{step}} is already the whole answer, write exactly that again.",
   "months_split": "\n- Counted from {{from}}: {{before}} of these months come before {{change}} ({{first}}), and {{after}} are from {{change}} on ({{then}}).",
   "back": "To find:\n{{ask}}\n\nThe whole question, for context:\n{{question}}\n\nPassages:\n{{passages}}\n\nThe same numbers were worked out in different ways, multiplied in one and divided in the other. Only one way follows the text:\n{{ways}}\nIn \"why\", in at most four short lines: say in words what the passages give for one of something (how many of what for each what); then say whether what is asked must be more or less than the number you start from, and roughly how much. Then name the letter whose answer fits that. An answer rounded to a whole number may be a little off.\n{\"why\":\"...\",\"right\":\"A\"}",
   "choose": "To find:\n{{ask}}\n\nThe whole question, for context:\n{{question}}\n\nPassages:\n{{passages}}\n\nFigures read from them:\n{{facts}}\n\nTwo careful people wrote different sums:\nA: {{a}}\nB: {{b}}\nOnly one of them uses: {{differ}}\nEither may be right, and both may be wrong. In \"why\", in at most five short lines: say in your own words what exactly is asked; then, for each thing in which the sums differ, copy the words of the passages that settle it and say who pays, gets or does it, whether it belongs to what is asked, and whether the count is complete (the first and the last one included). Then write the right sum for what stands under \"To find\", with the names F1, F2 and so on and the numbers of the passages.\n{\"why\":\"...\",\"sum\":\"...\"}",
   "side_shop": "To find:\n{{ask}}\n\nThe whole question, for context:\n{{question}}\n\nPassages:\n{{passages}}\n\nDo not calculate anything and do not name a price. Stand at the counter of the business that wrote the price list. First copy the exact words that say what this customer does. Then:\n- gives: what the customer puts on the counter, in one or two words of the passages (a currency, a thing); \"money\" when it is ordinary payment\n- gets: what the customer takes away from the counter, in the same way; \"money\" too when it is ordinary payment\nLeave both empty when the question is not about a customer handing over or receiving anything.\n{\"words\":\"...\",\"gives\":\"...\",\"gets\":\"...\"}",
-  "rest": "To find:\n{{ask}}\n\nThe whole question, for context:\n{{question}}\n\nPassages:\n{{passages}}\n\nFigures read from them:\n{{facts}}\n\nSomeone tried this sum: {{sum}}\nIt does not use these numbers of the passages: {{rest}}\n\nIn \"why\", one short line for each of these numbers: does leaving it out change the answer? It does when it is part of a time or an amount (the minutes beside the hours), when it counts things that were paid for but not sold, or when it is a cost, a discount, a limit or a condition that applies here. It does not when it belongs to another person, thing or case. Then write the right sum for what stands under \"To find\", with the names F1, F2 and so on and the numbers of the passages; the same sum again when nothing is missing.\n{\"why\":\"...\",\"sum\":\"...\"}",
+  "rest": "To find:\n{{ask}}\n\nThe whole question, for context:\n{{question}}\n\nPassages:\n{{passages}}\n\nFigures read from them:\n{{facts}}\n\nSomeone tried this sum: {{sum}}\nIt does not use these numbers of the passages: {{rest}}\n\nIn \"why\", one short line for each of these numbers: does leaving it out change the answer? It does when it is part of a time or an amount (the minutes beside the hours), when it counts things that were paid for but not sold, or when it is a cost, a discount, a limit or a condition that applies here. It does not when it belongs to another person, thing or case. In \"changes\", list the numbers whose leaving out changes the answer, or [] when none does. Then write the right sum for what stands under \"To find\", with the names F1, F2 and so on and the numbers of the passages; the same sum again when nothing is missing.\n{\"why\":\"...\",\"changes\":[],\"sum\":\"...\"}",
   "side": "To find:\n{{ask}}\n\nThe whole question, for context:\n{{question}}\n\nPassages:\n{{passages}}\n\nDo not calculate anything and do not name a price. First copy the exact words that say who hands over or collects what. Then say only what changes hands in this case:\n- gives: what the customer hands over, in one or two words of the passages (a currency, a thing); \"money\" when it is ordinary payment\n- gets: what the customer receives, in the same way; \"money\" too when it is ordinary payment\nLeave both empty when the question is not about a customer handing over or receiving anything.\n{\"words\":\"...\",\"gives\":\"...\",\"gets\":\"...\"}",
   "careful": "\n\nThis time write short notes first, before the JSON object:\n1. Each sentence of the passages, one line each: does it concern the very person, item or case asked about, and does it change the answer?\n2. Figures that look alike (buying and selling, before and after, one person and another): which one belongs here, and why.\n3. Whether something already passed, paid or used must still be taken off, and whether a limit or a rounding applies. Where the first hours or pieces have a price of their own, only what lies beyond them has the other price. What was bought and then lost, broken or given away was still paid for.\n4. The answer as one full sentence, read once more against the question; if it sounds wrong (a minus in \"how much cheaper\"), correct the sum.\nThen give the JSON object last.",
   "words": "To find:\n{{ask}}\n\nPassages:\n{{passages}}\n\nCopy the exact words from the passage that answer it, and say the answer in one short sentence. If the passages do not answer it, leave quote empty.\n{\"quote\":\"...\",\"passage\":1,\"say\":\"...\"}"
