@@ -3999,9 +3999,9 @@
     {
      "id": "finder_network",
      "leader": "A recovery network shared with the police",
-     "lynkomni": "Not yet: tags found by other LynkOmni phones, anonymous and only by choice",
-     "built": false,
-     "build_in": "14"
+     "lynkomni": "Tags heard by phones of people who chose to help, in boxes only the owner opens; never near a helper's own places, never for a tag that travels with a person, only while the thing is marked as lost. Hearing tags in the background comes with the phone apps (ledger later item finder_network)",
+     "built": true,
+     "where": "core/finder.py, services/finder.py and ts/src/finder.ts, ts/src/guardview.ts gd_finding (tests/test_finder.py, ts/test/johnny_finder.test.ts)"
     },
     {
      "id": "police_partnership",
