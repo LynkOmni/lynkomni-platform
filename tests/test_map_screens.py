@@ -1,7 +1,7 @@
 """Johnny's twenty LynkMap tasks (MAP-01 to MAP-20) done on the real screen, by the same buttons a person presses, with the internet
 switched off (MAP, owner 24 December 2026). ts/test/johnny_map.test.ts proves the engine with figures worked by hand; this proves that
 each task can be done and is answered on the page. The town, the vehicles and the shops are samples. CI layout job."""
-import math, os, re, time, unittest
+import math, os, re, sys, time, unittest
 
 try:
     from playwright.sync_api import sync_playwright
@@ -1188,8 +1188,13 @@ class EveryOptionOnTheScreen(unittest.TestCase):
             self.open_part(part)
             self.assertIn(has, self.text(part))
         self.pg.fill("#mp-ca-text", "Fresh bread")
+        sys.path.insert(0, ROOT)
+        from tools import picture_samples as PS
+        self.pg.set_input_files("#mpRevPic", {"name": "bread.png", "mimeType": "image/png", "buffer": PS.png_bytes(PS.scene(1200, 1200))})
+        self.pg.wait_for_timeout(2500)
         self.act("map:ca-review:s1")
         self.assertRegex(self.text("#mpReviews"), r"after a check.*Fresh bread")
+        self.assertTrue(self.pg.evaluate("()=>!!document.querySelector('#screen #mpReviews .mp-line .ph-pic img')"), self.text("#mpReviews"))
         self.shot("review")
         self.open_part("#mpAsks")
         self.pg.fill("#mp-ca-ask", "Is there parking?")
@@ -1272,6 +1277,11 @@ class EveryOptionOnTheScreen(unittest.TestCase):
         self.pg.wait_for_timeout(300)
         self.act("map:hit:0", 900)
         self.assertRegex(self.text("#mpAir"), r"Official warning: Fire")
+
+    def test_a_business_goes_to_its_storefront_to_change_its_card(self):
+        self.state("shop")
+        self.act(self.pg.evaluate("()=>document.querySelector('#screen [data-act^=\"map:w-front:\"]').dataset.act"))
+        self.assertRegex(self.text(), r"This opens Storefront with ")
 
 if __name__ == "__main__":
     unittest.main()
