@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-k0mc5os3GY/79QVrj6bDf8ZQTXFM2CvNE+Q+XIgq4mk=' 'sha256-qH62fMbV/KN0kzWgY8xMAPWP7alTDKd4E8hNFlg+ssc='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-k0mc5os3GY/79QVrj6bDf8ZQTXFM2CvNE+Q+XIgq4mk=' 'sha256-riPtkMvf7F43I2q7ZzmSrIzs7WE5/Pv3AOsbyRsfmr8='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Business App on LynkMobile</title>
 <meta name="description" content="Interactive emulator of the LynkOmni Business app on a phone or tablet: getting in, selling with every payment method, stock, chats, every Business section and setting, agent point, restaurant and invoice-only businesses, online and offline on sandbox providers.">
@@ -164267,7 +164267,7 @@ class ChoiceDesk {
         return `<button type="button" class="ghost inline" data-act="ms:o:close"><span>${esc(t("nv_back"))}</span></button>${said}<section class="card" data-form><label class="ms-field" for="choTitle"><span>${esc(t("mkd_o_name"))}</span><input class="text" id="choTitle" data-must type="text" dir="auto" maxlength="80" autocomplete="off" data-in="ms:o-title" placeholder="${esc(t("mko_x_shirt"))}" value="${esc(this.title)}"></label>${noName ? noticeHtml(t, { level: "error", text: t("mk_need"), field: "choTitle", how: t("mkd_o_name") }) : ""}
       <fieldset class="ms-choose" data-order="fixed" data-why="most_used"><legend>${esc(t("mkd_o_kinds"))}</legend>${kinds}</fieldset>${none ? noticeHtml(t, { level: "error", text: t("mk_need"), how: t("mkd_choose") }) : ""}
       <h3>${esc(t("mkd_o_tab"))}</h3><div class="of-phone">${g}</div></section>
-      ${this.kinds.includes("size") ? `<section class="card"><h3>${esc(t("mko_guide"))}</h3><p class="sub">${esc(t("mkd_o_guide"))}</p><fieldset class="ms-choose" data-order="fixed" data-why="most_used" aria-label="${esc(t("mko_guide"))}">${ms}</fieldset>${this.measures.length ? `<div class="ms-tabs" role="group" aria-label="${esc(t("mko_guide"))}">${["cm", "in"].map((u) => `<button type="button" class="pk-chip" data-act="ms:o:unit:${u}" aria-pressed="${u === this.unit}">${esc(cwhUnit(u, o.lang))}</button>`).join("")}</div><div class="of-phone">${this.guide.html(t, esc, "ms:o", this.tried ? this.guideBad : [])}</div>` : ""}</section>` : ""}
+      ${this.kinds.includes("size") ? `<section class="card"><h3>${esc(t("mko_guide"))}</h3><p class="sub">${esc(t("mkd_o_guide"))}</p><fieldset class="ms-choose" data-order="fixed" data-why="most_used" aria-label="${esc(t("mko_guide"))}">${ms}</fieldset>${this.measures.length ? `<div class="ms-tabs acl-scroll" role="group" aria-label="${esc(t("mko_guide"))}">${["cm", "in"].map((u) => `<button type="button" class="pk-chip" data-act="ms:o:unit:${u}" aria-pressed="${u === this.unit}">${esc(cwhUnit(u, o.lang))}</button>`).join("")}</div><div class="of-phone">${this.guide.html(t, esc, "ms:o", this.tried ? this.guideBad : [])}</div>` : ""}</section>` : ""}
       <div class="ms-acts"><button type="button" class="primary inline" data-send data-act="ms:o:save"${off}><span>${esc(t("mkd_o_save"))}</span></button></div>`;
     }
     input(k, v) { if (k === "title")
@@ -165521,7 +165521,7 @@ class CartDesk {
     }
     show(tab, adding = false) { this.tab = tab; this.told = null; this.made = ""; this.adding = adding; this.asking = ""; this.f = {}; }
     html(o) {
-        const { t, esc } = o, tabs = `<div class="ms-tabs" role="group" aria-label="${esc(t("it_pay_links"))}" data-order="fixed" data-why="most_used" data-item="cart_tabs">${CD_TABS.map((x) => `<button type="button" class="pk-chip" data-item="cart_${x}" data-act="cd:tab:${x}" aria-pressed="${x === this.tab}">${esc(t(CD_TAB[x]))}</button>`).join("")}</div>`;
+        const { t, esc } = o, tabs = `<div class="ms-tabs acl-scroll" role="group" aria-label="${esc(t("it_pay_links"))}" data-order="fixed" data-why="most_used" data-item="cart_tabs">${CD_TABS.map((x) => `<button type="button" class="pk-chip" data-item="cart_${x}" data-act="cd:tab:${x}" aria-pressed="${x === this.tab}">${esc(t(CD_TAB[x]))}</button>`).join("")}</div>`;
         const said = this.told && !this.told.field ? noticeHtml(t, { level: this.told.level, text: this.told.text, ...(this.told.how ? { how: this.told.how } : {}) }) : "", off = o.online ? "" : noticeHtml(t, { level: "info", text: t("fd_go_online") });
         const body = this.tab === "links" ? this.links(o) : this.tab === "codes" ? this.codes(o) : this.tab === "plans" ? this.plans(o) : this.tab === "figures" ? this.figures(o) : this.address(o);
         return `<div class="ms" data-item="cart_desk">${tabs}${said}${off}<div class="ms-body">${body}</div></div>`;

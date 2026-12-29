@@ -37,7 +37,7 @@ export class CartDesk {
   show(tab: CdTab, adding = false): void { this.tab = tab; this.told = null; this.made = ""; this.adding = adding; this.asking = ""; this.f = {}; }
 
   html(o: CdLook): string {
-    const { t, esc } = o, tabs = `<div class="ms-tabs" role="group" aria-label="${esc(t("it_pay_links"))}" data-order="fixed" data-why="most_used" data-item="cart_tabs">${CD_TABS.map((x) => `<button type="button" class="pk-chip" data-item="cart_${x}" data-act="cd:tab:${x}" aria-pressed="${x === this.tab}">${esc(t(CD_TAB[x]))}</button>`).join("")}</div>`;
+    const { t, esc } = o, tabs = `<div class="ms-tabs acl-scroll" role="group" aria-label="${esc(t("it_pay_links"))}" data-order="fixed" data-why="most_used" data-item="cart_tabs">${CD_TABS.map((x) => `<button type="button" class="pk-chip" data-item="cart_${x}" data-act="cd:tab:${x}" aria-pressed="${x === this.tab}">${esc(t(CD_TAB[x]))}</button>`).join("")}</div>`;
     const said = this.told && !this.told.field ? noticeHtml(t, { level: this.told.level, text: this.told.text, ...(this.told.how ? { how: this.told.how } : {}) } as Parameters<typeof noticeHtml>[1]) : "", off = o.online ? "" : noticeHtml(t, { level: "info", text: t("fd_go_online") });
     const body = this.tab === "links" ? this.links(o) : this.tab === "codes" ? this.codes(o) : this.tab === "plans" ? this.plans(o) : this.tab === "figures" ? this.figures(o) : this.address(o);
     return `<div class="ms" data-item="cart_desk">${tabs}${said}${off}<div class="ms-body">${body}</div></div>`;
