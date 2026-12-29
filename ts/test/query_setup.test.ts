@@ -14,7 +14,7 @@ import { qyRules, qyAcross, qyFinish, qyInsidePage, qyJob, qyKeep } from "../src
 import { qyOwnChanges } from "../src/queryrivals.js";
 import type { QyPrint } from "../src/queryrivals.js";
 import { qyTopPages, qyWhatChanged } from "../src/querynews.js";
-import { qyLabelTrail, qyOverTime, qySiteList, qyWays, qyWebParts } from "../src/querysee.js";
+import { qyCut, qyLabelTrail, qyOverTime, qySiteList, qyWays, qyWebParts } from "../src/querysee.js";
 import { qyBandMove, qyCalendar, qyFactsPage, qyFree, qyLearn, qyLinkWords, qyThemes, qyTopicMap } from "../src/querymore.js";
 import { qyFrontCheck, qySlower, qySpeedLevel, qyWithin } from "../src/querysite.js";
 import type { QyPaceRow } from "../src/querysite.js";
@@ -370,6 +370,14 @@ test("what a website check reads: left out addresses, most pages, how often; an 
   const { v, w } = make(), q = w.live; v.page = "site"; assert.ok(v.draw().includes(W["qy_cr"]!)); v.f["crleave"] = "/tag\n\n /print "; v.f["crmost"] = "1,500"; v.f["crevery"] = "month"; v.act("scope"); assert.deepEqual(q.scope(w.site), { leave: ["/tag", "/print"], most: 1500, every: "month" }); assert.deepEqual(q.changes.at(-1)!.kind, "scope");
   assert.match(v.draw(), /value="month" selected/); v.f["crleave"] = "tag"; v.act("scope"); assert.equal(v.note!.ok, false); assert.equal(v.f["crleave"], "tag", "a wrong entry stays typed"); v.f["crleave"] = ""; v.f["crmost"] = ""; v.act("scope"); assert.deepEqual(q.scope(w.site), { leave: [], most: null, every: "month" });
   assert.deepEqual(LiveQuery.load(q.dump("Ama", w.site), w.site, () => 1).scope(w.site).every, "month"); v.who = "Keza"; assert.ok(!v.draw().includes(W["qy_cr"]!)); assert.ok(!q.setScope("Keza", w.site, { leave: [], most: null, every: "week" }).ok);
+});
+test("a page as search may show it, whether one robot may read a page, and a code for a shared link", () => {
+  assert.deepEqual([qyCut("Rye bread", 60), qyCut(`  ${"bread ".repeat(12)} `, 60), qyCut("x".repeat(61), 60), qyCut("a".repeat(60), 60)], [{ shown: "Rye bread", cut: false }, { shown: `${"bread ".repeat(9)}bread…`, cut: true }, { shown: `${"x".repeat(59)}…`, cut: true }, { shown: "a".repeat(60), cut: false }]);   // ten breads are 59 letters
+  const { v } = make(); v.page = "tools"; v.f["vstitle"] = "Fresh bread <b>"; v.f["vsabout"] = "word ".repeat(40); v.act("looks"); let h = v.draw(); assert.ok(h.includes('<b dir="auto">Fresh bread &lt;b&gt;</b>')); assert.ok(h.includes(`${W["qy_f_title"]}: ${W["qy_vs_fits"]}`) && h.includes(`${W["qy_vs_about"]}: ${W["qy_vs_cut"]}`));
+  const ask = (who: string, page: string): string => { v.f["mrwho"] = who; v.f["mrpage"] = page; v.act("mayread"); return v.draw(); }; v.f["mrfile"] = "User-agent: *\nDisallow: /private\nAllow: /private/menu\n\nUser-agent: GPTBot\nDisallow: /";
+  h = ask("Googlebot", "/private/prices"); assert.ok(h.includes(W["qy_mr_no"]!) && h.includes("Disallow: /private")); h = ask("Googlebot", "/private/menu"); assert.ok(h.includes(W["qy_mr_yes"]!) && h.includes("Allow: /private/menu")); h = ask("Googlebot", "/rye"); assert.ok(h.includes(W["qy_mr_yes"]!) && !h.includes(W["qy_mr_line"]!.split("{")[0]!)); assert.ok(ask("GPTBot", "").includes(W["qy_mr_no"]!));
+  ask("GPTBot", "https://else.example/x"); assert.equal(v.note?.text, W["qy_mr_bad"]);
+  v.page = "visitors"; v.f["snname"] = "Poster"; v.f["snpage"] = "/"; v.act("sharelink"); assert.ok(v.draw().includes('class="qr-code"')); v.f["snpage"] = `/${"long-page/".repeat(25)}`; v.act("sharelink"); assert.ok(!v.draw().includes('class="qr-code"') && v.draw().includes("utm_campaign=poster"));
 });
 test("speed month by month: a worse level is news, another step is not, and a missing month says nothing", () => {
   const r = (m: string, shown: number | null, tap: number | null): QyPaceRow => [m, 40, shown === null ? null : { within: shown, level: qySpeedLevel("shown", shown) }, tap === null ? null : { within: tap, level: qySpeedLevel("answered", tap) }, null], s = (...months: QyPaceRow[]) => qySlower({ months, devices: [] }, "2026-01-20");

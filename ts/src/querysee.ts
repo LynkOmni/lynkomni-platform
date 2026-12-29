@@ -43,6 +43,11 @@ export function qyShareLink(site: string, page: string, name: string): string | 
   const q = new URLSearchParams({ utm_campaign: name }), clean = qeName(`?${q}`, QUERY_REG.shared_links.name_max); if (clean === null) return null; for (const k of [...u.searchParams.keys()]) if (/^utm_/i.test(k)) u.searchParams.delete(k);
   u.searchParams.set("utm_campaign", clean.replace(/ /g, "-")); return u.href;
 }
+/** A title or description as a search engine may cut it: whole words up to the limit of the website check, then three dots. */
+export function qyCut(text: string, most: number): { shown: string; cut: boolean } {
+  const l = [...text.replace(/\s+/gu, " ").trim()]; if (l.length <= most) return { shown: l.join(""), cut: false };
+  const s = l.slice(0, most - 1).join(""), at = l[most - 1] === " " ? s.length : s.lastIndexOf(" "); return { shown: `${(at > most / 2 ? s.slice(0, at) : s).replace(/[\s,;:.–-]+$/u, "")}…`, cut: true };
+}
 /** Two ways to more visits without a new page (services/query_desk.py chances): own pages that compete for one word, and words shown often but seldom clicked. */
 export interface QyChances { clash: { word: string; shows: number; pages: { path: string; shows: number; clicks: number }[] }[]; seldom: { word: string; path: string | null; place_x10: number; shows: number; rate_bp: number; usual_bp: number; missed: number }[]; /** Words whose place on phones and on computers differs much. */ devices: { word: string; phone_x10: number; computer_x10: number; shows: number }[] }
 /** How the own pages hang together (services/query_check.py web): pages by taps from the start (null: no way there), and a few of each kind. */

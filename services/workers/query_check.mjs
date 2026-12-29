@@ -119,7 +119,15 @@ function qyRobots(text, robot = QY_ROBOT.name) {
     const me = robot.toLowerCase(), who = [...groups.keys()].filter((n) => n !== "*" && me.startsWith(n)).sort((a, b) => b.length - a.length)[0] ?? "*";
     return { rules: groups.get(who) ?? [], delay_s: delays.get(who) ?? 0, lists };
 }
-/** The longest rule that fits decides; when two are equal, open wins. */
+/** The longest rule that fits decides; when two are equal, open wins. Null: no rule speaks about this address, so it is open. */
+function qyRuleFor(r, address) {
+    const u = new URL(address), path = u.pathname + u.search;
+    let best = null;
+    for (const x of r.rules)
+        if (qyMatches(x.path, path) && (!best || x.path.length > best.path.length || (x.path.length === best.path.length && x.allow)))
+            best = x;
+    return best;
+}
 function qyAllowed(r, address) {
     let u;
     try {
@@ -128,14 +136,7 @@ function qyAllowed(r, address) {
     catch {
         return false;
     }
-    const path = u.pathname + u.search;
-    if (path === "/robots.txt")
-        return true;
-    let best = null;
-    for (const x of r.rules)
-        if (qyMatches(x.path, path) && (!best || x.path.length > best.path.length || (x.path.length === best.path.length && x.allow)))
-            best = x;
-    return best?.allow ?? true;
+    return u.pathname + u.search === "/robots.txt" || (qyRuleFor(r, address)?.allow ?? true);
 }
 // ---- the page list
 const qyText = (s) => s.replace(/&(amp|lt|gt|quot|apos|nbsp|#x?[0-9a-f]{1,6});/gi, (m, e) => {
@@ -473,7 +474,7 @@ class QyCrawl {
     save() { return { site: this.start, wait: [...this.wait], seen: this.seen.save(), done: this.done, pace: this.pace, tries: [...this.tries], robots: this.robots, limit: this.limit }; }
     static from(s) { const c = new QyCrawl(s.site, s.limit); c.wait = [...s.wait]; c.seen = QySeen.from(s.seen); c.done = s.done; c.pace = s.pace; c.tries = new Map(s.tries); c.robots = s.robots; return c; }
 }
-return { qyAddress, qyHost, qySite, qyEngineHost, qySearchEngine, qyRobots, qyAllowed, qyPageList, qyParts, QySeen, QyCrawl };
+return { qyAddress, qyHost, qySite, qyEngineHost, qySearchEngine, qyRobots, qyRuleFor, qyAllowed, qyPageList, qyParts, QySeen, QyCrawl };
 })();
 
 // ---- querycheck.js

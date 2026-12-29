@@ -63,14 +63,15 @@ export function qyRobots(text: string, robot: string = QY_ROBOT.name): QyRobots 
   const me = robot.toLowerCase(), who = [...groups.keys()].filter((n) => n !== "*" && me.startsWith(n)).sort((a, b) => b.length - a.length)[0] ?? "*";
   return { rules: groups.get(who) ?? [], delay_s: delays.get(who) ?? 0, lists };
 }
-/** The longest rule that fits decides; when two are equal, open wins. */
+/** The longest rule that fits decides; when two are equal, open wins. Null: no rule speaks about this address, so it is open. */
+export function qyRuleFor(r: QyRobots, address: string): { allow: boolean; path: string } | null {
+  const u = new URL(address), path = u.pathname + u.search; let best: { allow: boolean; path: string } | null = null;
+  for (const x of r.rules) if (qyMatches(x.path, path) && (!best || x.path.length > best.path.length || (x.path.length === best.path.length && x.allow))) best = x;
+  return best;
+}
 export function qyAllowed(r: QyRobots, address: string): boolean {
   let u: URL; try { u = new URL(address); } catch { return false; }
-  const path = u.pathname + u.search;
-  if (path === "/robots.txt") return true;
-  let best: { allow: boolean; path: string } | null = null;
-  for (const x of r.rules) if (qyMatches(x.path, path) && (!best || x.path.length > best.path.length || (x.path.length === best.path.length && x.allow))) best = x;
-  return best?.allow ?? true;
+  return u.pathname + u.search === "/robots.txt" || (qyRuleFor(r, address)?.allow ?? true);
 }
 
 // ---- the page list

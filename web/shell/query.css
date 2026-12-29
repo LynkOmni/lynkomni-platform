@@ -125,3 +125,10 @@
 }
 @container qv (max-width: 520px) { .qv-row > .qv-main:has(+ .qv-btn + .qv-btn) > b { flex: 1 0 100%; } }
 .qv-card [role="status"] h3 { margin-block-start: 12px; }
+
+.qv-look { display: grid; gap: 4px; padding: 12px; border: 1px solid var(--border-subtle); border-radius: var(--radius-control); overflow-wrap: anywhere; }
+.qv-look b { color: var(--brand-ink); }
+.qv-look span { color: var(--text-secondary); }
+.qv-qr { box-sizing: border-box; inline-size: 176px; block-size: 176px; padding: 8px; border-radius: var(--radius-control); background: var(--device-paper); color: var(--on-device-paper); }
+.qv-qr svg { inline-size: 100%; block-size: 100%; display: block; }
+.qv-qr .qr-bg { fill: var(--device-paper); }
