@@ -36,7 +36,7 @@ export class FuFleet {
   rationed(pump: string, vehicle: string, grade: FuGrade, by: string): FuRes { if (!this.s.allowed(by, "sell")) return fuNo("fu_why_role"); return this.open(pump, grade, [], { card: null, vehicle, odometer: null, allowed_by: null }, by); }
   private open(pump: string, grade: FuGrade, most: readonly (number | null)[], d: { card: string | null; vehicle: string; odometer: number | null; allowed_by: string | null }, by: string): FuRes {
     const caps = [...most, this.ration?.grades.includes(grade) ? fuRationLeft(this.ration.qty, this.rationUsed(d.vehicle)) : null].filter((x): x is number => x !== null), stop = caps.length ? Math.min(...caps) : null; if (stop === 0) return fuNo("fu_why_limit");
-    const p = this.s.now_[pump]; if (!p || p.held || p.need || !["free", "nozzle_up"].includes(p.state)) return fuNo("fu_why_busy"); this.s.write("fleet.begin", { pump, ...d }, by); this.s.write("authorised", { pump, stop, off: 0 }, by); return { ok: true };
+    const p = this.s.now_[pump]; if (!p || p.held || p.need || !["free", "nozzle_up"].includes(p.state)) return fuNo("fu_why_busy"); this.s.write("fleet.begin", { pump, ...d }, by); this.s.write("authorised", { pump, stop, off: 0, only: grade }, by); return { ok: true };
   }
   private closed(e: FuEntry): void {
     for (const [pump, w] of Object.entries(this.wait)) {

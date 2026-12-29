@@ -15,7 +15,7 @@ class Record:
         s.set = setup; s.live = dict(setup["prices"]); s.fills, s.manual, s.flags, s.prices, s.days, s.trucks, s.shifts = [], [], [], {}, [], {}, {}
         s.nz = {n["id"]: {**n, "pump": p["id"]} for p in setup["pumps"] for n in p["nozzles"]}
         s.meters = {i: n["meter"] for i, n in s.nz.items()}; s.seen, s.no_floor = set(), not setup.get("no_discount")
-        s.bays = {}; s.uses, s.wait, s.charges, s.food, s.washes, s.orders = [], {}, {}, {}, {}, {}
+        s.bays, s.outside = {}, {}; s.uses, s.wait, s.charges, s.food, s.washes, s.orders = [], {}, {}, {}, {}, {}
         s.now = {p["id"]: s._fresh() for p in setup["pumps"]}
         s.tanks = {t["id"]: t for t in setup.get("tanks", [])}; s.got = {i: 0 for i in s.tanks}
         s.start = {i: {"sold": 0, "back": 0, "got": 0, "level": t["level"]} for i, t in s.tanks.items()}
@@ -65,7 +65,7 @@ class Record:
                 "meters": dict(s.meters), "takings": s.takings(), "live": dict(s.live), "prices": {i: x["state"] for i, x in s.prices.items()}, "pumps": {i: x["state"] for i, x in s.now.items()},
                 "flags": [[x["flag"], x["of"]] for x in s.flags], "book": {i: s.book(i) for i in s.tanks}, "low": [i for i in s.tanks if s.low(i)], "days": [[d["tank"], d["expected"], d["diff"], d["check"], d["leak"]] for d in s.days],
                 "charges": [[i, c["bill"]["total"] if c["bill"] else None, c["left"] is not None, [[p["id"], p["way"], p["amount"], p["state"]] for p in c["pays"]]] for i, c in s.charges.items()], "food": [[i, x["state"], x["total"]] for i, x in s.food.items()],
-                "washes": [[i, x["state"], x["price"]] for i, x in s.washes.items()], "orders": [[i, x["state"], x["amount"], x["way"]] for i, x in s.orders.items()],
+                "washes": [[i, x["state"], x["price"]] for i, x in s.washes.items()], "orders": [[i, x["state"], x["amount"], x["way"]] for i, x in s.orders.items()], "outside": [[i, x["what"], x["at"], x["state"], x["charge"]] for i, x in s.outside.items()],
                 "trucks": {i: [x["state"], x["short"], x["pay"]] for i, x in s.trucks.items()}, "uses": [[u["id"], u["card"], u["qty"], u["amount"]] for u in s.uses]}
 
     # ---- writing -----------------------------------------------------------------------------------------------------------------
@@ -74,7 +74,7 @@ class Record:
         if e["key"] in s.seen: return False
         s.seen.add(e["key"]); d, p = e["d"], s.now.get(e["d"].get("pump")); f = getattr(s, "_" + e["kind"].replace(".", "_"), None)
         if f: f(e, d, p)
-        if e["kind"] in ("nozzle_down", "power_back"): s._used(e)
+        if e["kind"] in ("nozzle_down", "power_back"): s._used(e); s._outside_filled(e)
         return True
 
     # ---- fleet cards: what each card and vehicle took; the station keeps the limits ------------------------------------------------
@@ -211,6 +211,24 @@ class Record:
             if c["after"] is None: continue
             t = s.tanks[c["tank"]]; r = S.delivery([c], t.get("factor"), t.get("base", False)); x["short"] += r["short"]; x["pay"] += r["pay"]
             if r["parts"][0]["check"]: s._mark(e["t"], "delivery_short", f"{d['truck']}:{i}")
+
+    # ---- somebody else's customers: the station asks, the partner's answer comes from the cloud alone --------------------------------
+    def _outside_asked(s, e, d, p): s.outside.setdefault(d["id"], {**{k: d.get(k) for k in ("what", "ref", "at", "grade", "odometer")}, "t": e["t"], "state": "asked", "charge": None, "fill": None})
+    def _outside_said(s, e, d, p): s._go(s.outside, d["id"], "asked", "allowed" if d["ok"] else "refused")
+    def _outside_open(s, e, d, p):
+        if d["id"] in s.outside: s.outside[d["id"]].update(state="open", charge=d.get("charge"))
+    def _outside_done(s, e, d, p):
+        if d["id"] in s.outside: s.outside[d["id"]]["state"] = "done"
+    def _outside_ended(s, e, d, p):
+        if d["id"] in s.outside and s.outside[d["id"]]["state"] != "open": s.outside[d["id"]]["state"] = "ended"
+    def _outside_filled(s, e):
+        for i, x in s.outside.items():
+            if x["state"] != "open" or x["what"] != "fleet_card" or s.now[x["at"]]["nozzle"] or e["d"].get("pump", x["at"]) != x["at"]: continue
+            f = next((f for f in reversed(s.fills) if f["id"].startswith(f"{x['at']}:{e['key']}")), None)
+            if f is None:
+                if not s.now[x["at"]]["held"]: x["state"] = "ended"
+                continue
+            f["pays"].append({"id": f"{i}/pay", "way": "fleet_card", "amount": f["amount"], "state": "waiting"}); x.update(state="done", fill=f["id"])
 
     # ---- charging ------------------------------------------------------------------------------------------------------------------
     def _charge_start(s, e, d, p): s.charges[d["id"]] = {"readings": [[d.get("t", e["t"]), d["meter"]]], "plan": d["plan"], "bill": None, "left": None, "pays": []}

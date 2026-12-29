@@ -20,7 +20,7 @@ export interface FuEntry { key: string; dev: string; n: number; t: number; by: s
 export interface FuPaid { id: string; way: FuWay; amount: number; state: "waiting" | "paid" | "failed" }
 export interface FuFill { id: string; pump: string; nozzle: string; grade: FuGrade; qty: number; price: number; amount: number; from: number; to: number; t: number; by: string; kind: "sale" | "test" | "drive_off"; prepaid: number; back: { amount: number; way: FuWay; state: "due" | "done" } | null; pays: FuPaid[]; flags: FuFlag[] }
 export interface FuPrice { id: string; grade: FuGrade; price: number; at: number; by: string; ref: string; second: string | null; state: "waiting" | "planned" | "live" | "replaced"; live_t: number | null }
-export interface FuNow { state: FuPumpState; price: Partial<Record<FuGrade, number>>; nozzle: string | null; stop: number | null; off: number; from: number; qty: number; held: number; before: FuPumpState | null; need: { pay: string; money: number; way: FuWay; grade: FuGrade } | null; by: string }
+export interface FuNow { state: FuPumpState; price: Partial<Record<FuGrade, number>>; nozzle: string | null; stop: number | null; off: number; from: number; qty: number; held: number; /** Only this grade may start: a fleet card, a limit or another company's card is for one fuel. */ only: FuGrade | null; before: FuPumpState | null; need: { pay: string; money: number; way: FuWay; grade: FuGrade } | null; by: string }
 export interface FuRes { ok: boolean; why?: string; id?: string }
 export const fuNo = (why: string): FuRes => ({ ok: false, why });
 export const fuOffline = (w: string): boolean => (STATION_RULES.pay.offline as readonly string[]).includes(w);
@@ -33,7 +33,7 @@ export class LiveStation {
   private keys = new Set<string>(); private last = new Map<string, number>(); private late: FuEntry[] = []; private parts: { prefix: string; take: (e: FuEntry) => void }[] = [];
   constructor(readonly s: FuSetup, readonly dev: string, private now: () => number) {
     this.live = { ...s.prices };
-    for (const p of s.pumps) { this.now_[p.id] = { state: "free", price: { ...s.prices }, nozzle: null, stop: null, off: 0, from: 0, qty: 0, held: 0, before: null, need: null, by: "" }; for (const n of p.nozzles) this.meters[n.id] = n.meter; }
+    for (const p of s.pumps) { this.now_[p.id] = { state: "free", price: { ...s.prices }, nozzle: null, stop: null, off: 0, from: 0, qty: 0, held: 0, only: null, before: null, need: null, by: "" }; for (const n of p.nozzles) this.meters[n.id] = n.meter; }
   }
   role(by: string): FuRole | "" { return this.s.people.find((p) => p.id === by)?.role ?? ""; }
   private pump(id: string): FuPump | undefined { return this.s.pumps.find((p) => p.id === id); }
@@ -73,7 +73,7 @@ export class LiveStation {
   takeOver(dev: string): LiveStation { const x = new LiveStation(this.s, dev, this.now); x.join(this.log); return x; }
 
   private start(p: FuNow): void { if (p.nozzle && p.state === "nozzle_up") p.state = "filling"; }
-  private free(id: string): void { const p = this.now_[id]!; Object.assign(p, { state: p.before === "stopped" ? "stopped" : "free", nozzle: null, stop: null, off: 0, qty: 0, held: 0, before: null, need: null, by: "", price: { ...this.live } }); }
+  private free(id: string): void { const p = this.now_[id]!; Object.assign(p, { state: p.before === "stopped" ? "stopped" : "free", nozzle: null, stop: null, off: 0, qty: 0, held: 0, only: null, before: null, need: null, by: "", price: { ...this.live } }); }
   private close(e: FuEntry, id: string, meter: number, flags: FuFlag[] = []): void {
     const p = this.now_[id]!, nz = this.nozzle(p.nozzle!), qty = fuMeter(p.from, meter, this.s.digits), price = fuDiscounted(p.price[nz.grade] ?? 0, p.off, this.s.no_discount ? p.price[nz.grade] ?? 0 : null), was = p.need;
     this.meters[nz.id] = meter; if (!qty) { const need = p.need; this.free(id); if (need) this.unused(e, id, nz, meter, need); return; }
@@ -86,10 +86,10 @@ export class LiveStation {
     this.fills.push({ id: `${id}:${e.key}`, pump: id, nozzle: nz.id, grade: need.grade, qty: 0, price: this.live[need.grade] ?? 0, amount: 0, from: meter, to: meter, t: e.t, by: e.by, kind: "sale", prepaid: need.money, back: { amount: need.money, way: need.way, state: "due" }, pays: [], flags: [] });
   }
   private apply(e: FuEntry): void {
-    const d = e.d as { pump: string; nozzle: string; meter: number; fill: string; pay: string; way: FuWay; money: number; amount: number; grade: FuGrade; ok: boolean; price: number; at: number; ref: string; id: string; stop: number | null; off: number; test: boolean; meters: Record<string, number> };
+    const d = e.d as { pump: string; nozzle: string; meter: number; fill: string; pay: string; way: FuWay; money: number; amount: number; grade: FuGrade; ok: boolean; price: number; at: number; ref: string; id: string; stop: number | null; off: number; test: boolean; only?: FuGrade; meters: Record<string, number> };
     const p = d.pump ? this.now_[d.pump] : undefined, f = d.fill ? this.fill(d.fill) : undefined;
     switch (e.kind) {
-      case "authorised": if (p) { Object.assign(p, { stop: d.stop, off: d.off, by: e.by, held: 1 }); this.start(p); } break;
+      case "authorised": if (p) { Object.assign(p, { stop: d.stop, off: d.off, by: e.by, held: 1, only: d.only ?? null }); this.start(p); } break;
       case "prepaid": if (p) { p.need = { pay: d.pay, money: d.money, way: d.way, grade: d.grade }; p.by = e.by; if (fuOffline(d.way)) { p.held = 1; p.stop = fuStopAt(d.money, p.price[d.grade]!); this.start(p); } } break;
       case "confirmed": {
         const q = Object.values(this.now_).find((x) => x.need?.pay === d.pay && !x.held);
@@ -147,7 +147,7 @@ export class LiveStation {
   /** The pump's own signals. `no` is the pump's own fill number, so a signal said again counts once. */
   up(pump: string, nozzle: string, meter: number, no: number): FuRes {
     const p = this.now_[pump], P = this.pump(pump); if (!p || !P?.nozzles.some((n) => n.id === nozzle) || !fuWhole(meter)) return fuNo("fu_why_pump"); if (p.nozzle) return fuNo("fu_why_busy");
-    if (p.need && this.nozzle(nozzle).grade !== p.need.grade) return fuNo("fu_why_grade");
+    if (p.need && this.nozzle(nozzle).grade !== p.need.grade) return fuNo("fu_why_grade"); if (p.only && this.nozzle(nozzle).grade !== p.only) return fuNo("fu_why_grade");
     if (P.mode === "postpay" && !p.held && !p.need && p.state === "free" && this.unpaid(pump).length < STATION_RULES.pumps.waiting_max) this.put("authorised", { pump, stop: null, off: 0 }, "", `${pump}/${no}/open`);
     this.put("nozzle_up", { pump, nozzle, meter }, "", `${pump}/${no}/up`); return { ok: true };
   }

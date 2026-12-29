@@ -40,6 +40,25 @@ class Links(unittest.TestCase):
         d.w("nozzle_up", key="u", pump="P1", nozzle="P1-1", meter=0).w("nozzle_down", key="dn", pump="P1", meter=0); self.c.take("m", "A", "till", d.out); self.l.pump_cards("m", "A")
         self.assertEqual(self.card.taken, {"A/c1": 0}); self.assertEqual(self.c.refunds("A"), []); self.assertEqual(self.c.record("A").takings(), {})
 
+    def test_another_companys_card_for_one_fill(self):
+        d = Dev("till").w("outside.asked", id="o1", what="fleet_card", at="P1", ref="SAMPLE-1", grade="petrol", odometer=5); self.c.take("m", "A", "till", d.out); cards = self.l.with_["fleet_cards"]; cards.plan = ["unknown", "yes"]
+        self.assertEqual(self.l.outside("m", "A"), ["o1"]); self.assertEqual(self.l.outside("m", "A"), []); [e] = self.c.since("m", "A", "till", {"till": 1}); self.assertEqual((e["kind"], e["by"], e["d"]["ok"], e["d"]["most"]), ("outside.said", "provider", True, 100_000))
+        d.w("authorised", pump="P1", stop=100_000, off=0, only="petrol").w("outside.open", id="o1").w("nozzle_up", key="u", pump="P1", nozzle="P1-1", meter=0).w("nozzle_down", key="dn", pump="P1", meter=30_000); self.c.take("m", "A", "till", d.out); r = self.c.record("A"); self.assertEqual(r.takings(), {})
+        for _ in range(2): self.assertEqual(self.l.outside("m", "A"), [])
+        self.assertEqual(r.takings(), {"fleet_card": 6_000}); self.assertEqual(cards.sales, {"A/o1": (30_000, 6_000, "EUR")})                    # 30 litres at 2.00, sent once
+
+    def test_a_driver_of_another_network_and_a_car_that_pays_by_itself(self):
+        plan = {"bands": [{"from_min": 0, "to_min": 0, "kwh": 40_000}], "minute": 0, "start": 0, "idle_minute": 0, "idle_free_s": 0}
+        for i, what in (("o1", "roaming"), ("o2", "plug_and_charge")):
+            d = Dev("till") if i == "o1" else d; d.w("outside.asked", id=i, what=what, at="E1", ref="SAMPLE-1"); self.c.take("m", "A", "till", d.out); self.l.outside("m", "A"); self.assertEqual(self.c.record("A").outside[i]["state"], "allowed")
+            d.w("charge.start", id=f"c{i}", point="E1", meter=0, plan=plan).w("outside.open", id=i, charge=f"c{i}").w("charge.end", id=f"c{i}", wh=10_000, t=T0 + 600).w("charge.left", id=f"c{i}", t=T0 + 700).w("charge.paid", id=f"c{i}", way="network", amount=400, pay=f"c{i}-p1").w("outside.done", id=i); self.c.take("m", "A", "till", d.out)
+            for _ in range(2): self.assertEqual(self.l.outside("m", "A"), [])
+        self.assertEqual(self.c.record("A").taken()["charging"], 800); self.assertEqual({k: (v["amount"], v["end"] - v["start"]) for k, v in self.l.with_["charge_roaming"].records.items()}, {"A/o1": (400, 700), "A/o2": (400, 700)})      # 10 kWh at 0.40
+
+    def test_nobody_is_left_waiting(self):
+        d = Dev("till").w("outside.asked", id="o1", what="fleet_card", at="P1", ref="X", grade="petrol").w("outside.asked", id="o2", what="roaming", at="E1", ref="SAMPLE", t=T0 - 181); self.c.take("m", "A", "till", d.out); self.l.outside("m", "A")
+        self.assertEqual([e["d"]["why"] for e in self.c.since("m", "A", "till", {"till": 2})], ["not_known", "too_late"]); l = StationLinks(self.c, enabled=lambda c, part: False, now=lambda: T0); d.w("outside.asked", id="o3", what="fleet_card", at="P1", ref="SAMPLE", grade="petrol"); self.c.take("m", "A", "till", d.out); l.outside("m", "A"); self.assertEqual(self.c.since("m", "A", "till", {"till": 3})[-1]["d"]["why"], "soon")
+
     def test_an_order_of_fuel_becomes_the_tanker_at_the_station_once(self):
         self.sup.plan = ["unknown", "yes"]; lines = [{"tank": "T1", "qty": 700_000}, {"tank": "T2", "qty": 90_000}]
         self.refused("fu_why_role", self.l.order_fuel, "m", "A", "o1", "Depot", lines, 9, "nobody"); self.refused("fu_why_room", self.l.order_fuel, "m", "A", "o1", "Depot", [{"tank": "T1", "qty": 1_000_001}], 9, "max"); self.refused("fu_why_amount", self.l.order_fuel, "m", "A", "o1", "Depot", [{"tank": "X", "qty": 1}], 9, "max")

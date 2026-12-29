@@ -5,7 +5,7 @@ import { writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 const ROOT = dirname(dirname(fileURLToPath(import.meta.url))), at = (x) => import(join(ROOT, "ts", "dist", "src", x));
-const { LiveStation } = await at("stationlive.js"), { FuTanks, FuShifts } = await at("stationstock.js"), { FuFleet, fuPinCode } = await at("stationfleet.js"), { FuOrders } = await at("stationorders.js"), { FuHeadOffice } = await at("stationbasket.js"), { fuTruth } = await at("stationtruth.js"), { FuChargers } = await at("stationcharge.js"), { FuFood } = await at("stationfood.js"), { FuWash } = await at("stationwash.js");
+const { LiveStation } = await at("stationlive.js"), { FuTanks, FuShifts } = await at("stationstock.js"), { FuFleet, fuPinCode } = await at("stationfleet.js"), { FuOrders } = await at("stationorders.js"), { FuHeadOffice } = await at("stationbasket.js"), { fuTruth } = await at("stationtruth.js"), { FuChargers } = await at("stationcharge.js"), { FuFood } = await at("stationfood.js"), { FuWash } = await at("stationwash.js"), { FuOutside } = await at("stationoutside.js");
 
 function run(name, regulated, seed) {
   let t = 1_798_416_000, x = seed; const go = (n) => { t += n; }, r = (n) => { x = (x * 48271) % 2147483647; return x % n; }, must = (a) => { if (!a.ok) throw new Error(`${name}: ${a.why}`); return a; };
@@ -16,6 +16,7 @@ function run(name, regulated, seed) {
   const s = new LiveStation(setup, "till", () => t), k = new FuTanks(s, tanks), sh = new FuShifts(s), card = (id, day) => ({ id, customer: "co", vehicle: `v-${id}`, pin: fuPinCode(id, "4321"), state: "on", grades: null, stations: null, days: null, from_min: null, to_min: null, fill: null, day, month: null, fuel: ["diesel"], tank: 80_000, offline: null }), cards = [card("C1", 200_000), card("C2", null)], fl = new FuFleet(s, cards);
   const orders = new FuOrders(s, { fuel: { diesel: { least: 10_000, most: 5_000_000 } }, gas: [{ id: "g13", price: 2_400, deposit: 1_500 }], fee: 500, free_from: null });
   const plan = { bands: [{ from_min: 0, to_min: 420, kwh: 25_000 }, { from_min: 420, to_min: 1_440, kwh: 41_000 }], minute: 2_000, start: 35, idle_minute: 10_000, idle_free_s: 300 }, ch = new FuChargers(s, [{ id: "E1", most: 50_000 }, { id: "E2", most: 22_000 }], 60_000, plan), food = new FuFood(s, [{ id: "tea", name: "Tea", price: 150 }, { id: "bun", name: "Bun", price: 235 }]), wash = new FuWash(s, [{ id: "w1", name: "Quick", price: 800, minutes: 5 }], ["B1"]);
+  const out = new FuOutside(s, ch);
   let no = 0, days = 0; const pump = (p, n, q, wrap = 0) => { no += 1; const z = `${p}-${n}`, m = s.meters[z]; must(s.up(p, z, m + wrap, no)); s.flow(p, m + wrap + 1); go(60); s.down(p, (m + wrap + q) % 1e9, no); };
   for (let d = 0; d < 18; d++) {
     for (const f of s.unpaid()) { for (const p of f.pays) if (p.state === "waiting") s.confirm(p.id, true); if (s.asked(f) > 0) must(s.pay(f.id, "cash", s.asked(f), "cy")); }          // yesterday's are settled first
@@ -37,6 +38,11 @@ function run(name, regulated, seed) {
       must(food.order(`f${d}`, "c", { tea: 2, bun: 1 }, "P1")); if (d !== 14) food.answered(`f${d}`, d !== 4); if (![4, 14].includes(d)) { if (d % 6 === 0) { must(food.cannot(`f${d}`, "cy")); if (d) food.answered(`f${d}`, true); } else { must(food.ready(`f${d}`, "cy")); if (d !== 2) must(food.hand(`f${d}`, "abe")); } }
       must(wash.buy(`w${d}`, "B1", "w1")); wash.answered(`w${d}`, d !== 6); if (d !== 6) { wash.said("B1", "in"); if (d % 10 === 0) { wash.said("B1", "broke"); wash.said("B1", "works"); if (d) wash.answered(`w${d}`, true); } else wash.said("B1", "done"); }
     }
+    if ([1, 5, 11, 13].includes(d)) {                       // another company's card: yes, no, no answer in time, a yes and nothing filled
+      const id = must(out.card("P4", "ref-7", "diesel", 5_000 + d)).id; if (d !== 11) s.write("outside.said", { id, ok: d !== 5, most: 60_000, why: d === 5 ? "blocked" : "" }, "provider", `outside:${id}/said`); if (d === 11) go(181); out.follow();
+      if (d === 1 || d === 13) pump("P4", 2, d === 1 ? 41_000 : 0); if (d === 1) s.confirm(`${id}/pay`, true);
+    }
+    if (d === 3) { const id = must(out.driver("roaming", "E2", "ref-8")).id; s.write("outside.said", { id, ok: true }, "provider", `outside:${id}/said`); out.follow(); must(out.charge(id, { meter: 100, most: 11_000, seen: true })); go(1_800); must(ch.end("E2", 5_600)); must(ch.leave("E2")); must(out.finish(id)); s.confirm(ch.list.at(-1).pays[0].id, true); }
     if (d === 8) {
       const day = Math.floor(t / 86_400); must(orders.place("o1", "c", "x", { kind: "fuel", grade: "diesel", qty: 500_000, day }, "123456")); must(orders.place("o2", "c", "x", { kind: "gas", gas: "g13", count: 2, empties: 2, day }, "123456")); must(orders.place("o3", "c", "x", { kind: "fuel", grade: "diesel", qty: 20_000, day }, "123456"));
       for (const o of ["o1", "o2"]) { must(orders.answer(o, true, "cy")); must(orders.leave(o, "van", "dan")); } must(orders.answer("o3", false, "cy", "Too far")); must(orders.deliver("o1", "123456", "dan", { from: 100, to: 480_100 })); must(orders.deliver("o2", "123456", "dan", { count: 2, empties: 1 })); orders.answered("o1", true); must(orders.cash("o2", 10_000, "dan"));
@@ -54,7 +60,7 @@ function run(name, regulated, seed) {
     const terms = { kind, commission: 5_250, cost: { petrol: 131_000, diesel: 127_500 }, tax_bp: 1_925 }, hq = new FuHeadOffice([{ station: s, tanks: k, dealer: kind === "dealer" ? "d1" : null, ...terms }], ["ona"]); must(hq.close("m", from, to, "ona")); const { station, kind: _k, lines, ...rest } = hq.closed.get("m").rows[0];
     return { terms, from, to, row: { ...rest, lines: lines.map((l) => [l.account, l.debit - l.credit]) } };
   });
-  return { setup: { ...setup, tanks }, cards, log: s.log, months, truth: fuTruth(s, k, fl, { charge: ch, food, wash, orders }) };
+  return { setup: { ...setup, tanks }, cards, log: s.log, months, truth: fuTruth(s, k, fl, { charge: ch, food, wash, orders, outside: out }) };
 }
 const out = { about: "GENERATED by tools/station_record_vectors.mjs from the station's real engines. Never edit by hand.", cases: [run("S1", false, 11), run("S2", true, 77)] };
 writeFileSync(join(ROOT, "contract/vectors/station-record.v1.json"), `${JSON.stringify(out)}\n`); console.log("wrote contract/vectors/station-record.v1.json", out.cases.map((c) => [c.log.length, c.truth.fills.length, c.truth.flags.length]));
