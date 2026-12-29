@@ -19,13 +19,14 @@ def read(ballot, options, marks, sure, seats=1, top=None, points=None, blank=Fal
 
 
 def settle(says):
-    """People decide on a paper: two who agree, or a third who agrees with one of them. says: [{"who", "values" or None, "aside" or None}].
+    """People decide on a paper: two who agree, or a third who agrees with one of them; a paper no two read alike is
+    set aside as not clear. says: [{"who", "values" or None, "aside" or None}].
     Returns {"done", "need", "values", "aside"}."""
     if len({x["who"] for x in says}) != len(says): return {"done": False, "need": "someone_else", "values": None, "aside": None}
     for i, a in enumerate(says):
         for b in says[i + 1:]:
             if a["values"] == b["values"] and a["aside"] == b["aside"]: return {"done": True, "need": None, "values": a["values"], "aside": a["aside"]}
-    return {"done": False, "need": "second" if len(says) < 2 else "third" if len(says) < 3 else "head", "values": None, "aside": None}
+    return {"done": False, "need": "second" if len(says) < 2 else "third", "values": None, "aside": None} if len(says) < 3 else {"done": True, "need": None, "values": None, "aside": "unclear"}
 
 
 def figures(given, back, counted, aside):

@@ -36,7 +36,7 @@ class PaperVote:
             if j.startswith(vid + "|") and y["ref"] == ref: s.v.voters.put(j, {**y, "used": "paper"})
             if j.startswith(vid + "|") and y["ref"] == ref and s.v.links.get(j):
                 code = s.v.links.get(j)["code"]; b = s.v.ballots.get(f"{vid}|{code}")
-                if b["counts"]: b["counts"] = False; s.v._emit(m, "BallotReplaced", {"vote_id": vid, "by": "vote_again"})
+                if b["counts"]: b["counts"] = False; s.v._emit(m, "BallotReplaced", {"vote_id": vid, "by": "in_person"})
                 s.v.links.pop(j)
         st = s._s(vid); st["given"] = {**st["given"], way: st["given"][way] + 1}; s.state.put(vid, st); return True
 
@@ -125,6 +125,20 @@ class PaperVote:
         if not same and name not in st["again"]:
             st["again"] = {**st["again"], name: [y["id"] for y in s._papers(vid, name) if y["code"]]}; s.v.flag(m, vid, "batch_clash")
         s.state.put(vid, st); return same
+    def put_right(s, m, vid, paper, ballot, people):
+        """A paper that was read wrongly, once its whole pile was read again: two people lock the right reading, the wrong one is set aside, and
+        the trustees open the count again. Both stay on the public list."""
+        v = s.v._vote(m, vid); s.v._need(v, "counted", "closed"); r = s.report(m, vid); x = s.papers.get(f"{vid}|{paper}"); name = paper.rsplit("|", 1)[0]
+        if paper not in r["different"]: raise ValueError("this paper and the count agree")
+        if any(p.rsplit("|", 1)[0] == name for p in r["waiting"]): raise ValueError("read the whole pile again first")
+        if len(set(people)) < 2: raise PermissionError("two different people put a reading right")
+        if not V.check_ballot(s.v.key(v), vid, v["rules"]["contests"], ballot): raise ValueError("ballot_proof_failed")
+        fp = f"{vid}|{R.ballot_print(ballot)}"
+        if s.v.seen.get(fp): raise PermissionError("a copy of another ballot is never cast")
+        code = V.tracking_code(v["head"], vid, ballot); s.v.seen.put(fp, {"code": code}); s.v.ballots.get(f"{vid}|{x['code']}")["counts"] = False
+        s.v.ballots.put(f"{vid}|{code}", {"code": code, "ballot": ballot, "counts": True}); v["head"] = code; v["state"] = "closed"
+        s.papers.put(f"{vid}|{paper}", {**x, "code": code, "print": R.ballot_print(ballot), "was": x["code"], "people": sorted(set(people))}); st = s._s(vid); st["read"] = {**st["read"], paper: True}; s.state.put(vid, st)
+        s.v._emit(m, "BallotReplaced", {"vote_id": vid, "by": "vote_again"}); s.v._emit(m, "BallotCast", {"vote_id": vid, "tracking_code": code, "way": "paper_scan"}); s.v.publish_mirrors(vid); return code
     def report(s, m, vid):
         """What anyone may see: figures and numbers of papers, never a choice."""
         s.v._vote(m, vid); st = s._s(vid); must = sorted(set(st["drawn"]) | {p for l in st["again"].values() for p in l})

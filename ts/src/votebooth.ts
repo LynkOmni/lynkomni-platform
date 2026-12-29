@@ -9,6 +9,9 @@ import type { VsLook } from "./votestationview.js";
 import { LivePollingPlace, LiveSheets } from "./votestation.js";
 import { vtBallotHtml, vtReviewHtml, vtSecondHtml } from "./voteview.js";
 import type { VtBallotView, VtLook } from "./voteview.js";
+import { LivePaperTable } from "./votepaper.js";
+import type { PbScan } from "./votepaper.js";
+import { pbAct, pbForm, pbInput, pbTableHtml } from "./votepaperview.js";
 import { vvLockedWith, vvLook, vvOrder, vvReadTest, vvSeed } from "./votevoter.js";
 
 export type VbView = "pass" | "ballot" | "review" | "read" | "done";
@@ -57,6 +60,22 @@ export class VoteBooth {
   }
   helper(L: VsLook): string { return vsHelperHtml(this.P, this.voters, this.fresh, L); }
   helperAct(a: string): boolean { const m = /^vs:admit:(\w+)$/.exec(a); if (!m) return false; const r = this.P.admit("ana", m[1]!); this.fresh = r.pass ? { ref: m[1]!, pass: r.pass } : null; return true; }
+  // ---- the paper table, for the people of this place
+  private T: LivePaperTable | null = null; paperForm = pbForm(); private heap: PbScan[] = []; private kept = new Map<string, LockedContest[]>();
+  /** Six papers of this place; the third has two marks. */
+  private table(): LivePaperTable {
+    if (this.T) return this.T; const one = (i: number, sure = 99): PbScan => ({ marks: [i], sure }); this.heap = [one(0), one(1), { marks: [0, 1], sure: 98 }, one(0), one(2), one(1)]; this.paperForm = pbForm();
+    this.T = new LivePaperTable("choose", 3, { blank: true }, { scan: () => this.heap.shift() ?? null, lock: (values) => { const seed = vvSeed(); this.kept.set(seed, publicBallot(vvLockedWith(seed, this.joint(), VB_ID, [vbContest], [values]))); return seed; }, opens: (seed) => vvReadTest(seed, this.joint(), [vbContest], this.kept.get(seed) ?? [])?.[0] ?? null }); this.T.given = 7; this.T.back = 1; return this.T;
+  }
+  paperHtml(L: VsLook): string { return pbTableHtml(this.table(), this.paperForm, VB_PEOPLE, L); }
+  paperAct(a: string): boolean { return pbAct(a, this.table(), this.paperForm, 3); }
+  paperInput(k: string, v: string): boolean { return pbInput(this.paperForm, k, v); }
+  paperSample(k: string): void {
+    this.T = null; this.kept.clear(); const T = this.table(), f = this.paperForm, say = (...xs: string[]): void => { for (const x of xs) { this.paperAct(`pb:pick:${x}`); this.paperAct("pb:say"); } }; if (k === "paper") return;
+    if (k === "paper-count") { f.count = "0"; this.paperAct("pb:start"); return; } f.count = k === "paper-differs" ? "7" : "6"; this.paperAct("pb:start"); if (k === "paper-run") return; this.paperAct("pb:run"); if (k === "paper-look") return; say("too_many"); if (k === "paper-third") { say("0"); return; } say("too_many"); if (k === "paper-done" || k === "paper-differs") return;
+    this.paperAct("pb:check"); if (k === "paper-check") return; f.number = k === "paper-number" ? "123" : "4718 2931"; this.paperAct("pb:draw"); if (k === "paper-number" || k === "paper-read") return;
+    const right: Record<string, string> = { "1|1": "0", "1|2": "1", "1|4": "0", "1|5": "2", "1|6": "1" }; for (let id = T.todo()[0], i = 0; id && i < 9; id = T.todo()[0], i++) { const x = k === "paper-wrong" && i === 0 ? "2" : right[id] ?? "0"; say(x, x); if (k === "paper-wrong") return; }
+  }
   /** The sample sheet of this place: 412 ballots from 412 voters. */
   sheet(): void { this.S.write(VB_HEAD, { place: this.P.place, letIn: 412, cast: 412, rows: [{ name: "Lee", votes: 187 }, { name: "Mora", votes: 154 }, { name: "Okoro", votes: 61 }], blank: 7, aside: 3 }); }
   sheetHtml(L: VsLook): string { const s = this.S.sheets.at(-1); return s ? vsSheetHtml(this.S, s, this.agents, this.sign, L) : ""; }

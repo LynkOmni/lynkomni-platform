@@ -54,7 +54,7 @@ class VoterSide:
         v, x = s._voter(m, vid, code); r = v["rules"]; now = s._now(now)
         when = R.window(r.get("opens_at"), r.get("closes_at"), now, r.get("early_from"), r.get("early_groups") or (), s.v._place(v, x["ref"])["group"])
         return {"vote": v["public_id"], "kind": r["kind"], "method": r["method"], "ballot": REG["methods"][r["method"]]["ballot"], "candidates": r["candidates"], "when": when if v["state"] == "open" else "soon" if v["state"] in ("set_up", "roll_ready") else "closed",
-                "opens_at": r.get("opens_at"), "closes_at": r.get("closes_at"), "voted": x["used"] is True, "again": bool(r["vote_again"]), "blank": bool(r.get("blank")), "top": r.get("top"), "points": r.get("points"), "assurance": r["assurance"],
+                "opens_at": r.get("opens_at"), "closes_at": r.get("closes_at"), "voted": x["used"] in (True, "paper"), "again": bool(r["vote_again"]), "blank": bool(r.get("blank")), "top": r.get("top"), "points": r.get("points"), "assurance": r["assurance"],
                 "contests": s.v.contests_of(v, x["ref"]), "key": s.v.key(v) if v["state"] == "open" else None, "pressure": bool(r.get("pressure")), "sheet": f"{vid}|{_fp(code)}" in s.sheets, "passing": r["kind"] in RULES["delegation"]["kinds"]}
 
     def sign_in_with_directory(s, m, vid, answer, now=None):
@@ -107,7 +107,7 @@ class VoterSide:
         place = next((x for x in v["roll"] if x["ref"] == ref), None); typed = str(contact).strip().lower()
         to = next((r for f, r in (place or {}).get("vault", {}).items() if f in ("email", "phone") and s.p.vault.get(r).strip().lower() == typed), None) if place else None
         if not to or v["state"] not in ("roll_ready", "open") or not s._limit("lost", f"{vid}|{ref}", RULES["lost_code"]["most_a_day"], now): return same      # only right tries count, so a stranger cannot lock anyone out
-        used = any(x["ref"] == ref and x["used"] is True and not x.get("pressure") for k, x in s.v.voters.items() if k.startswith(vid + "|"))
+        used = any(x["ref"] == ref and x["used"] in (True, "paper") and not x.get("pressure") for k, x in s.v.voters.items() if k.startswith(vid + "|"))
         if used and not v["rules"]["vote_again"]: s.outbox.append({"to": to, "kind": "already_voted", "vote": vid}); return same
         s.outbox.append({"to": to, "kind": "new_code", "vote": vid, "code": s._new_code(m, vid, ref, "lost")}); return same
 
@@ -171,7 +171,7 @@ class VoterSide:
         """Casts the vote someone passed on: its own locked ballot. The person who passed it on may still vote themselves instead."""
         k, y = s._one(m, vid, code, i)
         if y["state"] != "accepted": raise PermissionError("accept it first")
-        if s.v.voters.get(k)["used"] is True: raise PermissionError("they voted themselves")
+        if s.v.voters.get(k)["used"] in (True, "paper"): raise PermissionError("they voted themselves")
         return s.v.cast_as(m, vid, k, ballot, "proxy")
 
     # ---- the voter's own account (account.lynkomni.com/votes) ------------------------------------------------------------------------
@@ -192,7 +192,7 @@ class VoterSide:
         now, out = s._now(now), []
         for k, x in s.mine_.items():
             if not k.startswith(person + "|"): continue
-            v = s.v.votes.get(x["vid"]); r = v["rules"]; used = any(y["ref"] == x["ref"] and y["used"] is True for q, y in s.v.voters.items() if q.startswith(x["vid"] + "|") and not y.get("pressure"))
+            v = s.v.votes.get(x["vid"]); r = v["rules"]; used = any(y["ref"] == x["ref"] and y["used"] in (True, "paper") for q, y in s.v.voters.items() if q.startswith(x["vid"] + "|") and not y.get("pressure"))
             when = R.window(r.get("opens_at"), r.get("closes_at"), now, r.get("early_from"), r.get("early_groups") or (), s.v._place(v, x["ref"])["group"]) if v["state"] == "open" else "soon" if v["state"] in ("set_up", "roll_ready") else "closed"
             out.append({"vid": x["vid"], "vote": v["public_id"], "kind": r["kind"], "candidates": r["candidates"], "when": when, "voted": used, "opens_at": r.get("opens_at"), "closes_at": r.get("closes_at"), "receipt": x["receipt"], "results": v["state"] in RULES["results"]["states"]})
         return sorted(out, key=lambda o: ({"open": 0, "early": 0, "soon": 1, "closed": 2}[o["when"]] if not o["voted"] else 3, o["closes_at"] or 0))
