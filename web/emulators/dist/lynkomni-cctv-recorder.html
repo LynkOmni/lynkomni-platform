@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-KxxhvnBN46c3/AJ+XPVq4fTR/qu0H69rP5iQHWNM6tM='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-esoe6zP0JNg9IL1QXiAv0TmvMJD+Bez/iEYNNbAWd+E='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkCCTV Recorder on LynkPC</title>
 <meta name="description" content="Interactive emulator of the LynkCCTV recorder that stands on the site and writes the video of its cameras, with or without internet: sign in with your own PIN, see what is recorded now, the power and the disk, add a camera and see at once how many days then fit, stop or start a camera, see the spare recorder take over, and set how many days video is kept.">
@@ -3694,10 +3694,34 @@ const phNum = (n, el) => {
 const phRestored = new Set();
 let phFieldsWired = false;
 function counterText(len, max, el) { return `${phNum(len, el)} / ${phNum(max, el)}`; }
+let phAt = null;
+const phTypes = (e) => e instanceof HTMLTextAreaElement || (e instanceof HTMLInputElement && !/^(checkbox|radio|button|submit|range|color|file|hidden)$/.test(e.type));
+function phKeepPlace() {
+    const was = phAt;
+    if (!was || was.isConnected || !was.id || (document.activeElement && document.activeElement !== document.body))
+        return;
+    const now = document.getElementById(was.id);
+    phAt = null;
+    if (!phTypes(now) || now.disabled)
+        return;
+    let from = null, to = null;
+    try {
+        from = was.selectionStart;
+        to = was.selectionEnd;
+    }
+    catch { /* this kind of box keeps no caret */ }
+    now.focus({ preventScroll: true });
+    if (from !== null)
+        try {
+            now.setSelectionRange(from, to);
+        }
+        catch { /* the same */ }
+}
 function enhanceFields(root, t) {
     if (typeof document === "undefined")
         return;
     phWireFields(t);
+    phKeepPlace();
     for (const box of root.getElementsByClassName("ph-pic"))
         phPicture(box);
     const fields = root.getElementsByTagName("input").length + root.getElementsByTagName("textarea").length + root.getElementsByTagName("select").length;
@@ -3780,6 +3804,10 @@ function phWireFields(t) {
     if (phFieldsWired)
         return;
     phFieldsWired = true;
+    document.addEventListener("focusin", (e) => { phAt = phTypes(e.target) ? e.target : null; });
+    document.addEventListener("focusout", (e) => { if (phAt === e.target && phAt?.isConnected)
+        setTimeout(() => { if (phAt === e.target && phAt?.isConnected && document.activeElement !== phAt)
+            phAt = null; }, 0); });
     document.addEventListener("input", (e) => {
         const el = e.target;
         if (!el?.matches?.("input, textarea"))

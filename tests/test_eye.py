@@ -1,6 +1,7 @@
 """EYE (approved and locked by the owner, 25 December 2026; master blueprint section 130): one eye shows and hides whatever a field keeps
 private, inside the field at its end, drawn only by ts/src/eye.ts. This refuses a Show or Hide button on such a field, an eye a screen
 draws itself, a second password box, and any square behind the eye. The browser part needs Playwright with Chromium (CI's layout job)."""
+from tests.waits import until
 import glob, json, os, re, unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -123,7 +124,7 @@ class Working(unittest.TestCase):
             self.assertIn("14 of 15 characters", pg.inner_text("#wyPwch-live")); self.assertIn("Keep typing", pg.inner_text("#wyPwch2-live"))
             pg.click('[data-act="wy:pw:chset"]')
             self.assertEqual(pg.get_attribute("#wyPwch", "type"), "password", "going on hides it")
-            pg.wait_for_function("document.getElementById('wyPwch-live')?.innerText.includes('Add 1 more character')")     # a slow machine shows the waiting picture first
+            until(pg, "document.getElementById('wyPwch-live')?.innerText.includes('Add 1 more character')")     # a slow machine shows the waiting picture first
             pg.fill("#wyPwch", "harbour lights 27"); pg.fill("#wyPwch2", "harbour lights 27"); self.assertIn("Both passwords match", pg.inner_text("#wyPwch2-live"))
 
     def test_it_hides_after_thirty_seconds_on_leaving_and_says_caps_lock(self):

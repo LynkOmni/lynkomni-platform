@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-XHx6GtJ0FxuOGZ8iKFWPfwSTPTNZsuk93JDsH/2uAX0='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-y/7mYwswedb8jHdFaVVFYzCFpwJu94eF6pG/8z1CGoI='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkGate Control Room on LynkPC</title>
 <meta name="description" content="Interactive emulator of the LynkGate control room: sign in with your own PIN and see what needs somebody now at every lane, who is on the way and what was done. Open a gate from here with a reason, close a lane, turn a lane round safely with a second person, see the free spaces and the charging bays, find a parked car, and answer a charge a driver says is wrong. In an emergency the gates open without a PIN.">
@@ -3499,10 +3499,34 @@ const phNum = (n, el) => {
 const phRestored = new Set();
 let phFieldsWired = false;
 function counterText(len, max, el) { return `${phNum(len, el)} / ${phNum(max, el)}`; }
+let phAt = null;
+const phTypes = (e) => e instanceof HTMLTextAreaElement || (e instanceof HTMLInputElement && !/^(checkbox|radio|button|submit|range|color|file|hidden)$/.test(e.type));
+function phKeepPlace() {
+    const was = phAt;
+    if (!was || was.isConnected || !was.id || (document.activeElement && document.activeElement !== document.body))
+        return;
+    const now = document.getElementById(was.id);
+    phAt = null;
+    if (!phTypes(now) || now.disabled)
+        return;
+    let from = null, to = null;
+    try {
+        from = was.selectionStart;
+        to = was.selectionEnd;
+    }
+    catch { /* this kind of box keeps no caret */ }
+    now.focus({ preventScroll: true });
+    if (from !== null)
+        try {
+            now.setSelectionRange(from, to);
+        }
+        catch { /* the same */ }
+}
 function enhanceFields(root, t) {
     if (typeof document === "undefined")
         return;
     phWireFields(t);
+    phKeepPlace();
     for (const box of root.getElementsByClassName("ph-pic"))
         phPicture(box);
     const fields = root.getElementsByTagName("input").length + root.getElementsByTagName("textarea").length + root.getElementsByTagName("select").length;
@@ -3585,6 +3609,10 @@ function phWireFields(t) {
     if (phFieldsWired)
         return;
     phFieldsWired = true;
+    document.addEventListener("focusin", (e) => { phAt = phTypes(e.target) ? e.target : null; });
+    document.addEventListener("focusout", (e) => { if (phAt === e.target && phAt?.isConnected)
+        setTimeout(() => { if (phAt === e.target && phAt?.isConnected && document.activeElement !== phAt)
+            phAt = null; }, 0); });
     document.addEventListener("input", (e) => {
         const el = e.target;
         if (!el?.matches?.("input, textarea"))

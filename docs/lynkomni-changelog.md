@@ -2,6 +2,11 @@
 
 What changed in each version, in plain words, newest first. Version numbers: `0.MINOR.PATCH` until the first pilot (a new feature raises MINOR, a fix raises PATCH). Each version has a Git tag `v<number>`.
 
+## v0.475.3 (2026-12-29)
+Typing is never cut off by something that arrives.
+- When a message or an update came in while a person was typing, the page drew itself again and the box lost its cursor: the next letters went nowhere. The box now keeps its cursor and its place, on every page.
+- LynkOmni's automatic messages all go from notify.lynkomni.com.
+
 ## v0.475.2 (2026-12-29)
 Faults GitHub's checks found, mended at their cause.
 - A press on a tick box is never lost, as a press on a button already was not, when the page is drawn again under the finger or mouse.

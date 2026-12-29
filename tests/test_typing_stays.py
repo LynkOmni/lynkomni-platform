@@ -69,5 +69,23 @@ class TypingStays(unittest.TestCase):
         self.assertGreater(tried, 20 if QUARTER is None else 5, "the walk typed into almost no boxes")
 
 
+@unittest.skipUnless(sync_playwright, "Playwright with Chromium is needed")
+class SomethingArrives(unittest.TestCase):
+    def test_typing_goes_on_while_a_message_arrives(self):
+        """v0.475.3: a page drawn again by something that arrives gives the box back its cursor; not one letter is lost."""
+        if os.environ.get("LAYOUT_SHARD", "1/1").split("/")[0] not in ("1", "48"): self.skipTest("another part of the layout job")
+        with sync_playwright() as p:
+            b = p.chromium.launch(); g = b.new_page(viewport={"width": 1500, "height": 1100}, reduced_motion="reduce")
+            g.goto("file://" + os.path.join(DIST, "lynkomni-account-site.html")); g.wait_for_selector("html[data-ready]", state="attached"); g.wait_for_timeout(1500)
+            g.evaluate("()=>[...document.querySelectorAll('[data-state]')].find(e=>e.dataset.state==='messages').click()"); g.click('[data-act="pp:open:aline.m"]')
+            for n in range(3):
+                g.fill("#chIn", f"See you {n}")
+                g.evaluate("""()=>{document.querySelector('[data-act="pp:send"]').click();document.querySelector('[data-act="pp:do"]').click();const e=document.getElementById('pp-what');e.focus();window.__box=e}""")
+                g.keyboard.type("Lunch by the sea", delay=3); g.wait_for_timeout(300)
+                self.assertEqual(g.evaluate("()=>[document.getElementById('pp-what').value,document.activeElement.id,document.getElementById('pp-what')===window.__box]"), ["Lunch by the sea", "pp-what", False])
+                g.click('[data-act="pp:shut"]')
+            b.close()
+
+
 if __name__ == "__main__":
     unittest.main()

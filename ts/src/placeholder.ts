@@ -191,9 +191,20 @@ export function counterText(len: number, max: number, el: Element): string { ret
 /** Drafts are kept only for a person's own typing on their own device or a staff screen, never on an answer a customer types on a
  *  shared device (the next person must never see it), and never for a sensitive field. */
 /** Run after every draw: counters, reasons on disabled fields, drafts offered back and recent searches. */
+/** The box a person types in. When something arrives and the page is drawn again, that box is a new one: it gets the cursor back where it
+ *  was, so no letter is lost and a phone's keyboard stays open. Never when the person had left the box, or something else has the cursor. */
+let phAt: HTMLInputElement | HTMLTextAreaElement | null = null;
+const phTypes = (e: unknown): e is HTMLInputElement | HTMLTextAreaElement => e instanceof HTMLTextAreaElement || (e instanceof HTMLInputElement && !/^(checkbox|radio|button|submit|range|color|file|hidden)$/.test(e.type));
+function phKeepPlace(): void {
+  const was = phAt; if (!was || was.isConnected || !was.id || (document.activeElement && document.activeElement !== document.body)) return;
+  const now = document.getElementById(was.id); phAt = null; if (!phTypes(now) || now.disabled) return;
+  let from: number | null = null, to: number | null = null; try { from = was.selectionStart; to = was.selectionEnd; } catch { /* this kind of box keeps no caret */ }
+  now.focus({ preventScroll: true }); if (from !== null) try { now.setSelectionRange(from, to); } catch { /* the same */ }
+}
 export function enhanceFields(root: HTMLElement, t: (k: string) => string): void {
   if (typeof document === "undefined") return;
   phWireFields(t);
+  phKeepPlace();
   for (const box of root.getElementsByClassName("ph-pic")) phPicture(box as HTMLElement);
   // one pass over the form fields only (most screens have few or none), so a draw stays inside its tap budget
   const fields = root.getElementsByTagName("input").length + root.getElementsByTagName("textarea").length + root.getElementsByTagName("select").length;
@@ -256,6 +267,8 @@ export function rememberSearch(scope: string, query: string): void {
 function phWireFields(t: (k: string) => string): void {
   if (phFieldsWired) return;
   phFieldsWired = true;
+  document.addEventListener("focusin", (e) => { phAt = phTypes(e.target) ? e.target : null; });
+  document.addEventListener("focusout", (e) => { if (phAt === e.target && phAt?.isConnected) setTimeout(() => { if (phAt === e.target && phAt?.isConnected && document.activeElement !== phAt) phAt = null; }, 0); });
   document.addEventListener("input", (e) => {
     const el = e.target as HTMLInputElement | HTMLTextAreaElement | null;
     if (!el?.matches?.("input, textarea")) return;
