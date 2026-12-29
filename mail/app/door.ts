@@ -22,7 +22,9 @@ export interface Box { id: string; name: string; email: string; shared: boolean;
 export const EVERY = "*";
 /** The people one email goes to, each alone. */
 export interface Crowd { /** The name of the file it came from, or nothing. */ from: string; people: Reader[]; /** The headings that can stand in the email. */ columns: string[] }
-export interface Draft { /** Already put into the reader's language (or left as it is on purpose), and the words from before. */ spoken?: string; before?: string; /** Only a notice with a link travels. */ lock?: LockSet; /** Asks the readers to say when they have read it. */ receipt?: boolean; id: string; box: string; to: string[]; cc: string[]; bcc: string[]; subject: string; html: string; files: FileChip[]; reply: string; at: number; /** The signature chosen for this email; left out means the one the address always uses, empty means none. */ sign?: string; /** Sent again and again, until it is called back. */ every?: "day" | "week" | "month"; /** Comes back when nobody answered this long after it left. */ remind?: number; /** One email to each of these people, instead of to. */ crowd?: Crowd }
+/** What is known about a draft that others write in too. Not `ours`: it belongs to somebody else's mailbox, and they send it. */
+export interface Along { at: string; ours: boolean; name: string; address: string }
+export interface Draft { /** Written along in somebody else's mailbox: they send it. */ with?: Along; /** Already put into the reader's language (or left as it is on purpose), and the words from before. */ spoken?: string; before?: string; /** Only a notice with a link travels. */ lock?: LockSet; /** Asks the readers to say when they have read it. */ receipt?: boolean; id: string; box: string; to: string[]; cc: string[]; bcc: string[]; subject: string; html: string; files: FileChip[]; reply: string; at: number; /** The signature chosen for this email; left out means the one the address always uses, empty means none. */ sign?: string; /** Sent again and again, until it is called back. */ every?: "day" | "week" | "month"; /** Comes back when nobody answered this long after it left. */ remind?: number; /** One email to each of these people, instead of to. */ crowd?: Crowd }
 /** Something the engine tells the screen while it is open. */
 export interface News { kind: "mail" | "failed" | "seen" | "sign_in"; conv: string; who: Who; title: string; at: number }
 export type Act = "archive" | "trash" | "spam" | "inbox" | "read" | "unread" | "star" | "unstar" | "mute" | "unmute" | "delete" | "pin" | "unpin" | "take" | "leave" | { snooze: number } | { label: string; on: boolean };
@@ -49,6 +51,7 @@ export interface Door {
   /** Does something to many conversations at once and gives back how to undo it. */
   act(ids: string[], a: Act): () => void;
   vip(email: string): boolean; setVip(email: string, on: boolean): void; block(box: string, email: string, on: boolean): void; news(tell: (n: News) => void): void;
+  /** The name of a draft on the server, or "" before it was saved. */ sid?(id: string): string;
   save(d: Draft): void; draft(id: string): Draft | null; drop(id: string): void;
   /** Opens a draft by its name on the server. */ drafted?(box: string, id: string): Promise<Draft | null>;
   /** Puts one small picture under an email, or takes it away while it has not left. */ nod?(msg: string, emoji: string, on: boolean, say: string): Promise<Answer>; /** Says that a message of the company was read. */ confirm?(id: string): Promise<Answer>; /** Tells the sender that it was read, or not. */ saw?(msg: string, yes: boolean): Promise<Answer>; /** Takes a sent email out of the mailboxes where nobody opened it yet. */ recall?(msg: string): Promise<Answer>;

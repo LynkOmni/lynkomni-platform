@@ -2,6 +2,7 @@
  * Each app has its own copy of this program, its own storage, logins and keys, and knows from birth which app it is: the sold app answers only what the plan marks for it,
  * and whatever isn't listed doesn't exist for it. Nothing here reaches from one app into the other. */
 import type { SignRule } from "./signs.js"; import { wallOf, zoneOk } from "./when.js";
+import { MOST_WRITERS } from "./joint.js"; import type { Change as Piece } from "./together.js"; import { MOST_PEOPLE, type Head } from "./letter.js";
 import { checked, readWork, WORKS, type Work, type WorkDraft, type WorkHouse, type WorkMade } from "./work.js";
 import { TURN_KINDS } from "./turn.js";
 import { BRING_MOST, unpacked } from "./bring.js"; import { bringOne, lookOld } from "./move.js"; import type { Dial } from "./old.js"; import { askToStop, mayAsk, pictureFrom, type Fetcher, type Poster } from "./outside.js";
@@ -148,7 +149,7 @@ export const CALLS: Record<string, Call> = {
   "me.details.set": { fn: "assigned_to_staff", may: "me", run: (k, a) => k.co.setDetails(k.who.person, a.o("details", 20_000), "self") },
 
   // ---- smart help: a model reads and writes, a person decides
-  "smart": { fn: "off_switch", may: "me", run: async (k) => ({ ready: usable(k.w.smart), voice: has("voice_email", k.tier), hears: usable(k.w.smart) && !!k.w.smart.hear, past: has("time_machine", k.tier) ? k.most("time_machine_days") ?? 365 : 0, paper: has("paper_letters_in", k.tier), sees: usable(k.w.smart) && !!k.w.smart.see, talk: has("two_languages_one_talk", k.tier), most: k.most("smart_help_a_month"), ...await k.co.smartState(k.who.person, k.now) }) },
+  "smart": { fn: "off_switch", may: "me", run: async (k) => ({ ready: usable(k.w.smart), voice: has("voice_email", k.tier), hears: usable(k.w.smart) && !!k.w.smart.hear, together: has("write_together", k.tier), past: has("time_machine", k.tier) ? k.most("time_machine_days") ?? 365 : 0, paper: has("paper_letters_in", k.tier), sees: usable(k.w.smart) && !!k.w.smart.see, talk: has("two_languages_one_talk", k.tier), most: k.most("smart_help_a_month"), ...await k.co.smartState(k.who.person, k.now) }) },
   "smart.set": { fn: "off_switch", may: "me", run: (k, a) => k.co.setSmart(k.who.person, a.b("on")) },
   "smart.write": { fn: "write_and_reply", may: "answer", run: async (k, a) => {
     const how = a.one("how", WRITES), id = a.so("id"), l = how === "reply" ? await talkOf(k, (await message(k, id)).thread, id) : [];
@@ -336,6 +337,13 @@ export const CALLS: Record<string, Call> = {
   "letter.drop": { fn: "drafts_save_themselves", may: "answer", run: (k, a) => k.box.dropLetter(a.s("id"), k.now) },
   "letter.ask": { fn: "forgotten_file_warning", may: "answer", run: async (k, a) => k.box.ask(a.s("id"), { ours: await ours(k), ...(a.has("words") ? { fileWords: a.l("words", 50, 60) } : {}) }) },
   "letter.send": { fn: "undo_send", may: "answer", run: async (k, a) => { if (a.has("at")) allowed("send_later", k.tier); need(k.info.state === "on", "mailbox_paused", k.info.address); await leaves(k, a.s("id")); const r = await k.box.sendLetter(a.s("id"), { now: k.now, who: k.who.person, mine: await mine(k), undo: a.has("undo") ? a.n("undo", 0, 60) : 10, ...(a.has("at") ? { at: a.n("at") } : {}), free: await ours(k), limits: limits(k) }); await k.w.wake(k.who.company, k.info.id); return r; } },
+  // ---- several people write one email
+  "with": { fn: "write_together", may: "answer", run: async (k, a) => { const id = a.s("id", 60); need(await k.box.letter(id), "letter_unknown", id); const w = new Set([await k.co.holder(k.info.id), ...(await k.co.helpers(k.info.id)).filter((h) => h.may !== "read").map((h) => h.person)]); return { most: MOST_WRITERS, people: (await k.co.people()).filter((p) => p.state === "on" && p.id !== k.who.person && p.login && !p.id.startsWith(GUEST)).map((p) => ({ id: p.id, name: p.name, address: p.login, ours: w.has(p.id) })) }; } },
+  "with.ask": { fn: "write_together", may: "answer", run: async (k, a) => { const ids = a.l("people", MOST_WRITERS, 100), all = (await k.co.people()).filter((p) => p.state === "on" && p.login && !p.id.startsWith(GUEST)), l = ids.map((id) => { const p = all.find((x) => x.id === id); need(p && p.id !== k.who.person, "person_unknown", id); return { person: p!.id, name: p!.name, address: p!.login }; }); await k.box.withAsk(a.s("id", 60), l, (await writer(k)).name, k.now); await k.w.wake(k.who.company, k.info.id); } },
+  "with.out": { fn: "write_together", may: "answer", run: (k, a) => k.box.withOut(a.s("id", 60), a.s("person", 100)) },
+  "with.open": { fn: "write_together", may: "me", run: async (k, a) => { const w = await along(k, a); return { ...await w.box.withOpen(w.id, await writer(k), k.now), id: w.id, box: w.at, address: w.address, name: w.name, ours: w.ours, me: k.who.person }; } },
+  "with.sync": { fn: "write_together", may: "me", run: async (k, a) => { const w = await along(k, a), h = a.has("head") ? headOf(a) : undefined; return w.box.withTake(w.id, await writer(k), { rev: a.n("rev"), turn: a.so("turn", 40), op: a.has("op") ? a.o<Piece>("op", 1_000_000) : null, pos: a.n("pos"), ...(h ? { head: h } : {}) }, k.now); } },
+  "with.leave": { fn: "write_together", may: "me", run: async (k, a) => { const w = await along(k, a); await w.box.withLeave(w.id, k.who.person); } },
   "letter.call_back": { fn: "undo_send", may: "answer", run: (k, a) => k.box.callBack(a.s("id"), k.now) },
   "letter.left": { fn: "undo_send", may: "answer", run: (k) => k.box.left(k.now, limits(k)) },
   /** The mailbox's own, and the ones the company gives to everybody. */
@@ -544,13 +552,23 @@ async function picture(k: Kit, a: Read): Promise<string | null> { if (!a.has("pi
 /** The accounts made for trusted persons from outside carry this at the front of their name. */
 const GUEST = "trusted-";
 /** The person's own mailbox, the one their sign-in name belongs to. */
+const writer = async (k: Kit): Promise<{ person: string; name: string; address: string }> => { const p = await k.co.seenAs(k.who.person), login = plain(await k.co.loginOf(k.who.person)); return { person: k.who.person, name: (await k.co.people()).find((x) => x.id === k.who.person)?.name || p.name || login, address: login }; };
+/** One draft that somebody may write in: it is of a mailbox they answer for, or they were asked to this one. Anything else is simply not there. */
+async function along(k: Kit, a: Read): Promise<{ box: Far<Mailbox>; at: string; id: string; address: string; name: string; ours: boolean }> {
+  const [at = "", id = ""] = a.s("at", 130).split("."); let i: MailboxInfo; try { i = await k.co.mailbox(at); } catch { throw new MailError("with_over", ""); }
+  const box = k.w.mailbox(k.who.company, at), ours = await k.co.may(k.who.person, at, "answer"); need(id && (ours || await box.withAsked(id, k.who.person)), "with_over"); return { box, at, id, address: i.address, name: i.name, ours };
+}
+function headOf(a: Read): Partial<Head> {
+  const h = a.o<Record<string, unknown>>("head", 200_000), out: Partial<Head> = {}, s = h["subject"]; if (s !== undefined) { need(typeof s === "string" && s.length <= 2000, "asked_wrong", "head"); out.subject = s as string; }
+  for (const f of ["to", "cc", "bcc"] as const) { const l = h[f]; if (l === undefined) continue; need(Array.isArray(l) && l.length <= MOST_PEOPLE, "asked_wrong", f); out[f] = (l as { name?: unknown; address?: unknown }[]).map((x) => { need(x && typeof x.address === "string" && x.address.length <= 320 && (x.name === undefined || typeof x.name === "string" && x.name.length <= 200), "asked_wrong", f); return { name: (x.name as string | undefined) ?? "", address: x.address as string }; }); } return out;
+}
 const myBox = async (k: Kit): Promise<string> => { const l = await k.co.ownBoxes(k.who.person); if (l.length < 2) return l[0] ?? ""; const login = plain(await k.co.loginOf(k.who.person)); for (const b of l) if ((await k.co.mailbox(b)).address === login) return b; return l[0]!; };
 const tellTrust = async (k: { w: ApiWorld; who: { company: string } }, box: string, l: { id: string; what: string; asked: number; at: number; also?: string; n?: number }[]): Promise<void> => { await k.w.mailbox(k.who.company, box).trustTell(l); await k.w.wake(k.who.company, box); };
 /** Ends it: the account made for somebody outside is closed, and a colleague can't read here any more. */
 async function endTrust(w: ApiWorld, company: string, co: Far<Company>, box: string): Promise<void> { const t = await co.trustDrop(box); if (!t?.guest?.startsWith(GUEST)) return; const login = await co.loginOf(t.guest), shard = await shardOf(plain(login)); await co.setPersonState(t.guest, "left"); await w.signin(shard).setState(`${shard}-${company}-${t.guest}`, "off"); }
 /** Somebody they trust asked to read their mailbox, or reads it by now. The mail app shows it on top until they answer. */
 const knocks = async (k: Kit): Promise<{ name: string; opens: number; open: boolean } | null> => { const b = await myBox(k), t = b ? await k.co.trustOf(b) : null; return t && (t.state === "asked" || t.state === "open") ? { name: t.name || t.address, opens: t.opens, open: t.state === "open" } : null; };
-const WATCHED = ["mail.work.make", "me.device.out", "me.out.everywhere", "me.password", "me.codes", "me.way.remove", "me.back", "me.back.stop", "me.trust.set", "me.trust.stop", "me.trust.drop", "me.totp.finish", "me.key.finish", "rules.add", "rules.change", "rules.drop", "cal.share", "files.door", "files.link", "copy", "many.start", "help.give", "help.take", "move.go", "move.undo", "past.back", "past.undo"];
+const WATCHED = ["mail.work.make", "me.device.out", "me.out.everywhere", "me.password", "me.codes", "me.way.remove", "me.back", "me.back.stop", "me.trust.set", "me.trust.stop", "me.trust.drop", "me.totp.finish", "me.key.finish", "rules.add", "rules.change", "rules.drop", "cal.share", "files.door", "files.link", "copy", "many.start", "help.give", "help.take", "move.go", "move.undo", "past.back", "past.undo", "with.ask"];
 export const noted = (name: string): boolean => name.startsWith("run.") ? RUNS[name]?.look !== true : WATCHED.includes(name);
 /** The name of what an action made, when it says so itself. */
 const madeOf = (v: unknown): Record<string, string> => { const id = v && typeof v === "object" && !Array.isArray(v) ? (v as { id?: unknown }).id : undefined; return typeof id === "string" ? { id: id.slice(0, 100) } : {}; };

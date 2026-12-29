@@ -3,7 +3,7 @@
  * machine that stops half way loses nothing and does nothing twice. */
 import type { OnPaper } from "./paper.js";
 import type { Turn } from "./turn.js";
-import { Past, PAST_STEP, type Back, type Change, type Lost, type Was } from "./past.js"; import { Moves, type Move, type MoveState, type OldHome } from "./moves.js"; import type { Marks } from "./bring.js"; import { cutParts, type CopyPart } from "./copy.js"; import { show as showPerson } from "./address.js";
+import { htmlWords } from "./mime.js"; import { Joints, JOINT_STEP, type Taken } from "./joint.js"; import type { Change as Piece, Writer } from "./together.js"; import { Past, PAST_STEP, type Back, type Change, type Lost, type Was } from "./past.js"; import { Moves, type Move, type MoveState, type OldHome } from "./moves.js"; import type { Marks } from "./bring.js"; import { cutParts, type CopyPart } from "./copy.js"; import { show as showPerson } from "./address.js";
 import { codeIn } from "./code.js";
 import { Contacts, type Hint } from "./contacts.js";
 import { Papers, type Paper, type Sender } from "./papers.js";
@@ -26,7 +26,7 @@ import { MailError, type Step } from "./company.js"; import type { Figures, Keep
 import { domainOf, plain, type Person } from "./address.js";
 import { randomName, utf8 } from "./bytes.js";
 import { checkDesign, type Design, type Signature } from "./signature.js";
-import { addressesIn, checkLetter, nextTime, noLetter, questions, type Question, type Letter, type LetterFile, type LetterRow, type LetterState, type SendLimits, type Trip } from "./letter.js";
+import { addressesIn, checkLetter, nextTime, noLetter, questions, type Question, type Head, type Letter, type LetterFile, type LetterRow, type LetterState, type SendLimits, type Trip } from "./letter.js";
 import type { FileNote, Parcel, Proof } from "./parcel.js";
 
 export const DAY = 86_400_000, TRASH_DAYS = 30, THREAD_MAX = 300, UNDO_MS = 30 * 60_000;
@@ -40,7 +40,7 @@ export interface Arrival {
   /** Addresses of people here who have the name the sender uses. */ namesakes?: string[]; /** An alert of another service that the company sends to this mailbox. */ turn?: Turn; /** A help mailbox: its help desk gives each email from a person a ticket number. */ desk?: boolean; /** The plan looks for promises in emails. */ vows?: boolean; /** A message of the company that has to be read: nothing keeps it out of the inbox. */ must?: string; answered: boolean; bill: boolean; mine: string[]; now: number;    // an automatic answer was given already; it is a bill; the addresses of this mailbox
 }
 export interface Delivered { fresh: boolean; place: Place; id: string; jobs: number }
-export type JobKind = "climb" | "answer" | "mark" | "alert" | "drop" | "post" | "files" | "ticket" | "learn" | "read" | "mass" | "invite" | "ring" | "day" | "small" | "must" | "must_mine" | "must_again" | "lock_code" | "stops" | "unopened" | "bring" | "unbring" | "trust" | "past";
+export type JobKind = "climb" | "answer" | "mark" | "alert" | "drop" | "post" | "files" | "ticket" | "learn" | "read" | "mass" | "invite" | "ring" | "day" | "small" | "must" | "must_mine" | "must_again" | "lock_code" | "stops" | "unopened" | "bring" | "unbring" | "trust" | "past" | "with";
 /** Who changes the calendar, and what the invited read in their own words. */
 export interface CalHow { me: Person; mine: string[]; who: string; now: number; free?: string[]; limits?: SendLimits; /** Nobody is told. */ quiet?: boolean; note?: string; say?: Partial<Record<Method, { subject: string; text: string }>> }
 export interface Job { n: number; key: string; kind: JobKind; data: Record<string, unknown>; tries: number }
@@ -103,7 +103,7 @@ const SHAPE = [[
   "ALTER TABLE messages ADD COLUMN tab TEXT NOT NULL DEFAULT 'main'", "ALTER TABLE known ADD COLUMN opened INTEGER NOT NULL DEFAULT 0", "ALTER TABLE known ADD COLUMN liked INTEGER NOT NULL DEFAULT 0", "ALTER TABLE known ADD COLUMN first INTEGER NOT NULL DEFAULT 0", "ALTER TABLE known ADD COLUMN tab TEXT NOT NULL DEFAULT ''",
   "UPDATE messages SET tab = 'updates' WHERE mine = 0 AND json_extract(info, '$.machine') IN ('auto', 'bulk', 'list')", "INSERT INTO lists (place, thread, pin, at, unread) SELECT 't:' || (SELECT m.tab FROM messages m WHERE m.thread = l.thread AND m.place = 'inbox' ORDER BY m.n DESC LIMIT 1), thread, pin, at, unread FROM lists l WHERE place = 'inbox'",
   "CREATE TABLE searches (id TEXT PRIMARY KEY, name TEXT NOT NULL, q TEXT NOT NULL, at INTEGER NOT NULL)", "CREATE TABLE quick (id TEXT PRIMARY KEY, name TEXT NOT NULL, data TEXT NOT NULL, at INTEGER NOT NULL)", "CREATE INDEX files_name ON files (name)",
- ], [INSIDE_TABLE], ["CREATE TABLE waits (thread INTEGER PRIMARY KEY, family TEXT NOT NULL, since INTEGER NOT NULL, due INTEGER NOT NULL, late INTEGER NOT NULL DEFAULT 0)", "CREATE INDEX waits_due ON waits (due) WHERE late = 0", "CREATE INDEX trips_under_way ON trips (family) WHERE state IN ('going', 'late')", "CREATE TABLE nods (family TEXT NOT NULL, address TEXT NOT NULL, emoji TEXT NOT NULL, name TEXT NOT NULL, at INTEGER NOT NULL, PRIMARY KEY (family, address, emoji)) WITHOUT ROWID", "CREATE TABLE taken (id TEXT PRIMARY KEY, at INTEGER NOT NULL, name TEXT NOT NULL, address TEXT NOT NULL) WITHOUT ROWID", "ALTER TABLE trips ADD COLUMN seen INTEGER NOT NULL DEFAULT 0", "ALTER TABLE trips ADD COLUMN back INTEGER NOT NULL DEFAULT 0", "CREATE TABLE used (address TEXT NOT NULL, domain TEXT NOT NULL, came INTEGER NOT NULL, last INTEGER NOT NULL, PRIMARY KEY (address, domain)) WITHOUT ROWID"], ["ALTER TABLE threads ADD COLUMN tongue TEXT NOT NULL DEFAULT ''"], PAST_STEP];
+ ], [INSIDE_TABLE], ["CREATE TABLE waits (thread INTEGER PRIMARY KEY, family TEXT NOT NULL, since INTEGER NOT NULL, due INTEGER NOT NULL, late INTEGER NOT NULL DEFAULT 0)", "CREATE INDEX waits_due ON waits (due) WHERE late = 0", "CREATE INDEX trips_under_way ON trips (family) WHERE state IN ('going', 'late')", "CREATE TABLE nods (family TEXT NOT NULL, address TEXT NOT NULL, emoji TEXT NOT NULL, name TEXT NOT NULL, at INTEGER NOT NULL, PRIMARY KEY (family, address, emoji)) WITHOUT ROWID", "CREATE TABLE taken (id TEXT PRIMARY KEY, at INTEGER NOT NULL, name TEXT NOT NULL, address TEXT NOT NULL) WITHOUT ROWID", "ALTER TABLE trips ADD COLUMN seen INTEGER NOT NULL DEFAULT 0", "ALTER TABLE trips ADD COLUMN back INTEGER NOT NULL DEFAULT 0", "CREATE TABLE used (address TEXT NOT NULL, domain TEXT NOT NULL, came INTEGER NOT NULL, last INTEGER NOT NULL, PRIMARY KEY (address, domain)) WITHOUT ROWID"], ["ALTER TABLE threads ADD COLUMN tongue TEXT NOT NULL DEFAULT ''"], PAST_STEP, JOINT_STEP];
 /** How an inbox is laid out: in tabs, with the people who matter first, or as one plain list. */
 export type Sorted = "tabs" | "first" | "plain";
 export interface Quick { id: string; name: string; /** What it does, one after the other. */ does: QuickDo[] }
@@ -132,8 +132,8 @@ const ruled = (k: Keep): { sql: string; v: Value[] } => {
 };
 
 export class Mailbox {
-  private asks: Asks; private moves: Moves; private past: Past; private folk: Contacts; private papers: Papers; private talk: Talk; private pays: Pays; private many: Masses; private dates: Diary; private todo: Todo; private vow: Vows; private rota: Rota; private aids: Aids; private locks: Locks;
-  constructor(private s: Sql, readonly id: string) { shape(s, "mailbox", SHAPE); this.moves = new Moves(s); this.past = new Past(s); this.folk = new Contacts(s); this.papers = new Papers(s); this.talk = new Talk(s); this.pays = new Pays(s); this.many = new Masses(s); this.dates = new Diary(s); this.todo = new Todo(s); this.asks = new Asks(s); this.locks = new Locks(s); this.vow = new Vows(s); this.aids = new Aids(s); this.rota = new Rota(s, () => this.zone(), () => this.get("clock", null as Clock | null), (c) => this.set("clock", c)); }
+  private asks: Asks; private moves: Moves; private past: Past; private joint: Joints; private folk: Contacts; private papers: Papers; private talk: Talk; private pays: Pays; private many: Masses; private dates: Diary; private todo: Todo; private vow: Vows; private rota: Rota; private aids: Aids; private locks: Locks;
+  constructor(private s: Sql, readonly id: string) { shape(s, "mailbox", SHAPE); this.moves = new Moves(s); this.past = new Past(s); this.joint = new Joints(s); this.folk = new Contacts(s); this.papers = new Papers(s); this.talk = new Talk(s); this.pays = new Pays(s); this.many = new Masses(s); this.dates = new Diary(s); this.todo = new Todo(s); this.asks = new Asks(s); this.locks = new Locks(s); this.vow = new Vows(s); this.aids = new Aids(s); this.rota = new Rota(s, () => this.zone(), () => this.get("clock", null as Clock | null), (c) => this.set("clock", c)); }
 
   // ---- the address book -------------------------------------------------------------------------------------------------------------
   contacts(o: { q?: string; group?: string; next?: string; limit?: number } = {}): { rows: Contact[]; next: string; count: number } { return this.folk.list(o); }
@@ -761,7 +761,7 @@ export class Mailbox {
    * written over it, and what was typed here becomes a draft of its own. */
   saveLetter(id: string, l: Partial<Letter>, now: number, version = 0): { id: string; version: number; split: boolean } {
     return this.s.tx(() => {
-      const old = id ? this.letter(id) : null; need(!old || old.state === "draft", "letter_on_its_way", id); let split = false;
+      const old = id ? this.letter(id) : null; need(!old || old.state === "draft", "letter_on_its_way", id); let split = false; if (old && this.joint.has(id)) { const { html: _h, text: _t, subject: _s, to: _o, cc: _c, bcc: _b, ...rest } = l; l = rest; version = old.version; }   // what several people write together is saved by the way of withTake alone
       if (old && version !== old.version) { split = true; id = ""; }
       const next: Letter = { ...noLetter(), ...(old?.letter ?? {}), ...l }; need(utf8(JSON.stringify(next)).length < 1_900_000, "letter_too_long"); const dropped = old && !split ? old.letter.files.filter((f) => !next.files.some((g) => g.key === f.key)) : [];
       if (!id) { id = randomName(12); this.s.run("INSERT INTO letters (id, state, version, made, changed, data) VALUES (?, 'draft', 1, ?, ?, ?)", id, now, now, JSON.stringify(next)); return { id, version: 1, split }; }
@@ -769,7 +769,7 @@ export class Mailbox {
       this.s.run("UPDATE letters SET version = version + 1, changed = ?, data = ? WHERE id = ?", now, JSON.stringify(next), id); this.letGoFiles(dropped, now); return { id, version: old.version + 1, split };
     });
   }
-  dropLetter(id: string, now: number): void { this.s.tx(() => { const l = this.letter(id); if (!l) return; need(l.state === "draft", "letter_on_its_way", id); this.s.run("DELETE FROM letters WHERE id = ?", id); this.letGoFiles(l.letter.files, now); }); }
+  dropLetter(id: string, now: number): void { this.s.tx(() => { const l = this.letter(id); if (!l) return; need(l.state === "draft", "letter_on_its_way", id); if (this.joint.has(id)) this.joint.end(id, "dropped", "", now); this.s.run("DELETE FROM letters WHERE id = ?", id); this.letGoFiles(l.letter.files, now); }); }
   /** A file goes when no draft uses it any more. */
   private letGoFiles(files: LetterFile[], now: number): void { for (const f of files) if (!one(this.s, "SELECT 1 FROM letters WHERE instr(data, ?) > 0", JSON.stringify(f.key))) this.job("files", `files:${f.key}:${now}`, { key: f.key }, now); }
   /** How many more people this mailbox may write to today and this month. Null means no limit. */
@@ -787,7 +787,28 @@ export class Mailbox {
       if (out && how.limits) { const left = this.left(now, how.limits); need(left.day === null || left.day >= out, "day_full", String(left.day)); need(left.month === null || left.month >= out, "month_full", String(left.month)); }
       if (out) this.s.run("INSERT INTO went (day, n) VALUES (?, ?) ON CONFLICT (day) DO UPDATE SET n = n + excluded.n", Math.floor(now / DAY), out);
       this.s.run("UPDATE letters SET state = 'waiting', due = ?, later = ?, who = ?, changed = ?, data = ? WHERE id = ?", due, how.at === undefined ? 0 : 1, how.who, now, JSON.stringify({ ...letter, counted: out, sent: now }), id);
-      this.s.run("DELETE FROM jobs WHERE key = ?", `post:${id}`); this.job("post", `post:${id}`, { id }, due); return { id, due };
+      this.s.run("DELETE FROM jobs WHERE key = ?", `post:${id}`); this.job("post", `post:${id}`, { id }, due); if (this.joint.has(id)) this.joint.end(id, "sent", how.who, now); return { id, due };
+    });
+  }
+  // ---- several people write one email -----------------------------------------------------------------------------------------------------
+  /** Begins it, or adds people to it. Each of them is told once, and has a link that opens this one draft and nothing else. */
+  withAsk(id: string, l: { person: string; name: string; address: string }[], by: string, now: number): void {
+    this.s.tx(() => { const w = this.letter(id); need(w, "letter_unknown", id); need(w!.state === "draft", "letter_on_its_way", id); need(!w!.letter.lock, "with_locked"); this.joint.begin(id, w!.letter.html, now); for (const p of l) if (this.joint.ask(id, p)) this.job("with", `with:${id}:${p.person}:${now}`, { letter: id, to: p.address, name: p.name, by }, now); });
+  }
+  withAsked(id: string, person: string): boolean { return this.joint.asked(id, person); }
+  withOut(id: string, person: string): void { this.joint.out(id, person); }
+  withLeave(id: string, person: string): void { this.joint.gone(id, person); }
+  /** What somebody who comes in sees first. */
+  withOpen(id: string, who: { person: string; name: string; address: string }, now: number): { rev: number; doc: string; letter: Head & { files: LetterFile[]; quote?: { text: string; html: string }; from: string; name: string }; people: Writer[]; over: { how: string; by: string } | null } {
+    return this.s.tx(() => { const d = this.joint.doc(id), over = this.joint.over(id), w = this.letter(id); need(d && (over || w), "with_over"); if (!over) this.joint.here(id, who, -1, now); const l = w?.letter ?? noLetter(); return { rev: d!.rev, doc: over ? "" : d!.doc, letter: { subject: l.subject, to: l.to, cc: l.cc, bcc: l.bcc, files: l.files, from: l.from, name: l.name, ...(l.quote ? { quote: l.quote } : {}) }, people: this.joint.people(id, now), over }; });
+  }
+  /** One round: my change goes in, the others' come back. The lines above the words are one value each; the last one who changes a line wins. */
+  withTake(id: string, who: { person: string; name: string; address: string }, x: { rev: number; turn: string; op: Piece | null; pos: number; head?: Partial<Head> }, now: number): Omit<Taken, "doc"> & { head: Head; files: LetterFile[]; people: Writer[]; over: { how: string; by: string } | null } {
+    return this.s.tx(() => {
+      const none = { subject: "", to: [], cc: [], bcc: [] }, over = this.joint.over(id), w = this.letter(id); if (over || !w) return { rev: x.rev, ops: [], then: [], head: none, files: [], people: this.joint.people(id, now), over: over ?? { how: "dropped", by: "" } };
+      const t = this.joint.take(id, who.person, x.turn, x.rev, x.op, now), l = w.letter, h = x.head ?? {}, head = { subject: h.subject ?? l.subject, to: h.to ?? l.to, cc: h.cc ?? l.cc, bcc: h.bcc ?? l.bcc }; this.joint.here(id, who, x.pos, now);
+      if (x.op || x.head) { const next = { ...l, ...head, html: t.doc, text: htmlWords(t.doc) }; need(utf8(JSON.stringify(next)).length < 1_900_000, "letter_too_long"); this.s.run("UPDATE letters SET version = version + 1, changed = ?, data = ? WHERE id = ?", now, JSON.stringify(next), id); }
+      return { rev: t.rev, ops: t.ops, then: t.then, head, files: l.files, people: this.joint.people(id, now), over: null };
     });
   }
   /** Calls an email back before it leaves: it is a draft again. False when it has left already. */
@@ -795,7 +816,7 @@ export class Mailbox {
     return this.s.tx(() => {
       const l = this.letter(id); if (!l || l.state === "draft") return l !== null; if (l.state !== "waiting") return false; const { counted = 0, sent = now, ...letter } = l.letter;
       this.s.run("UPDATE letters SET state = 'draft', due = NULL, later = 0, version = version + 1, changed = ?, data = ? WHERE id = ?", now, JSON.stringify(letter), id); this.s.run("DELETE FROM jobs WHERE key = ?", `post:${id}`);
-      if (counted) this.s.run("UPDATE went SET n = max(0, n - ?) WHERE day = ?", counted, Math.floor(sent / DAY)); return true;
+      this.joint.again(id); if (counted) this.s.run("UPDATE went SET n = max(0, n - ?) WHERE day = ?", counted, Math.floor(sent / DAY)); return true;
     });
   }
   /** From this moment the email can't be called back. Asked again after a stop, it gives the same letter, so the same email is made. */
@@ -1104,7 +1125,7 @@ export class Mailbox {
       const over = this.s.all<{ n: number }>("SELECT n FROM codes WHERE due <= ? LIMIT 5000", now), used: { n: number; thread: number }[] = [], clear = this.clearsCodes(); for (const { n } of over) { const m = clear ? one<{ thread: number }>(this.s, "SELECT thread FROM messages WHERE n = ? AND mine = 0 AND star = 0 AND pin = 0 AND place IN ('inbox', 'archive') AND NOT EXISTS (SELECT 1 FROM message_labels WHERE message = ?)", n, n) : undefined; if (m) { this.s.run("UPDATE messages SET place = 'trash', gone_at = ? WHERE n = ?", now, n); used.push({ n, thread: m.thread }); } this.s.run("DELETE FROM codes WHERE n = ?", n); }
       const quiet = this.s.all<{ thread: number; family: string }>("SELECT thread, family FROM waits WHERE late = 0 AND due <= ? LIMIT 5000", now); for (const q of quiet) { const m = one<{ n: number }>(this.s, "SELECT n FROM messages WHERE thread = ? AND place IN ('inbox', 'archive', 'snoozed') ORDER BY n DESC LIMIT 1", q.thread); if (!m) { this.s.run("DELETE FROM waits WHERE thread = ?", q.thread); continue; } this.s.run("UPDATE waits SET late = 1 WHERE thread = ?", q.thread); this.s.run("UPDATE messages SET place = 'inbox', wake = NULL, read = 0 WHERE n = ?", m.n); this.job("alert", `alert:quiet:${q.thread}:${now}`, { family: q.family, vip: false }, now); }
       for (const r of this.dates.rings(now)) this.job("ring", `ring:${r.id}:${r.start}:${r.minutes}`, { id: r.id, at: r.at, start: r.start }, now);
-      this.set("clock_now", now); this.clockTurns(now); this.morning(now); for (const r of this.vow.rings(now)) this.job("ring", `vow:${r.id}:${now}`, { mail: r.family }, now); this.vow.tidy(now); this.moves.tidy(now);
+      this.set("clock_now", now); this.clockTurns(now); this.morning(now); for (const r of this.vow.rings(now)) this.job("ring", `vow:${r.id}:${now}`, { mail: r.family }, now); this.vow.tidy(now); this.moves.tidy(now); this.joint.tidy(now);
       for (const r of this.todo.rings(now)) this.job("ring", `task:${r.id}:${r.due}`, { task: r.id }, now);
       this.settle([...wake, ...old, ...used, ...quiet].map((x) => x.thread));
       this.s.run("DELETE FROM taken WHERE at < ?", now - 60 * DAY); this.s.run("DELETE FROM went WHERE day < ?", Math.floor(now / DAY) - 40); this.s.run("DELETE FROM undo WHERE at < ?", now - UNDO_MS); this.s.run("DELETE FROM jobs WHERE state = 'done' AND due < ?", now - 30 * DAY);

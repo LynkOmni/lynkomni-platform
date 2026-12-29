@@ -8,14 +8,13 @@ import { RUNS, touchOf, type Area } from "../src/roles.js";
 import { flowFor, RISKY, type Flow } from "../src/house.js";
 import { FileSql } from "../hosts/node/store.js";
 import { bytes, mail, PASS, T0, text, who } from "./help.js";
-import { company, home, open, says, v, WORD, type Home } from "./home.js";
+import { company, home, mate, open, says, v, WORD, type Home } from "./home.js";
 import { readMail } from "../src/mime.js";
 import { EN } from "../app/words.js";
 import { KINDS, RISKY as SHOWN } from "../app/kinds.js";
 
 const DAY = 86_400_000;
 /** A colleague with a mailbox of their own, signed in. */
-async function mate(x: Home, a: { token: string }, name: string, domain = "bank.example"): Promise<{ id: string; token: string; address: string }> { const address = `${name.toLowerCase()}@${domain}`, r = v<{ id: string; address: string }>(await x.ask("run.person.new", a.token, { address, name: `${name} Test` })), code = r.address.split("#first=")[1]!.slice(3); return { id: r.id, address, token: (await open(x, address, code)).token }; }
 const flow = (f: Partial<Flow>): Flow => ({ id: "", name: "Rule", way: "out", all: true, when: [], outside: false, endings: [], then: [], on: true, ...f });
 const comes = (x: Home, to: string, d: Parameters<typeof mail>[0], at = x.clock.now): ReturnType<Home["h"]["post"]["receive"]> => x.h.post.receive({ from: d.from.address, to: [to], raw: mail({ to: [who(to)], ...d }), proof: PASS, at });
 

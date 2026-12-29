@@ -1,7 +1,7 @@
 /** The post room: takes an email in, finds everyone it is for, keeps it, and then does the jobs the mailboxes wrote down. It holds
  * nothing itself. An email is accepted only after it is safely kept; when anything goes wrong before that, the sender is asked to try
  * again, and trying again never makes a second copy. */
-import { ownerWords, trustMail, type TrustMail } from "./trust.js"; import { reportsIn } from "./namereport.js"; import { languageOf } from "./language.js"; import { freshWords } from "./promise.js"; import type { WorkHouse } from "./work.js";
+import { ownerWords, trustMail, type TrustMail } from "./trust.js"; import { withMail } from "./withmail.js"; import { reportsIn } from "./namereport.js"; import { languageOf } from "./language.js"; import { freshWords } from "./promise.js"; import type { WorkHouse } from "./work.js";
 import { turned } from "./turn.js";
 import { linkTo } from "./place.js";
 import type { Dial } from "./old.js"; import { bringRound } from "./move.js"; import { MailError, type Company, type MailboxInfo, type Registry } from "./company.js";
@@ -185,6 +185,10 @@ export class PostRoom {
       }
       case "stops": await this.sameStops(c); return [];
       case "past": await box.pastRound(now); return [];
+      case "with": {                                                    // a colleague is asked to write along; by now it may have left already
+        const id = String(d["letter"]), l = await box.letter(id); if (!l || l.state !== "draft") return []; const by = String(d["by"]) || me.name, raw = withMail({ from: { name: by, address: me.address }, to: { name: String(d["name"]), address: String(d["to"]) }, subject: l.letter.subject, link: linkTo(this.w.site ?? "", `with=${me.id}.${id}`) }, `with.${randomName(8)}@${domainOf(me.address)}`, now);
+        await this.outOrHere(c, me, String(d["to"]), raw, j.key, now); return [];
+      }
       case "lock_code": {                                               // the code for a locked email: made now, told once, and only to the reader's own address
         const to = String(d["to"]), l = await box.lockDigits(String(d["lock"]), to, now); if (!l) return []; const raw = codeMail(l, to, `code.${randomName(8)}@${domainOf(l.from.address)}`, now);
         if (await this.w.registry().companyOf(to) !== null) { const r = await this.receive({ from: l.from.address, to: [to], raw, proof: { ...NO_PROOF, spf: "pass", dkim: "pass", dmarc: "pass", seals: [domainOf(l.from.address)] }, at: now }); if (!r.ok) throw new MailError(r.why, r.text); return []; }

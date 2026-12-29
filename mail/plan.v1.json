@@ -162,7 +162,7 @@
   {"id": "name_protection", "group": "What makes it one of a kind", "name": "Name protection", "for": "both", "step": 2, "tiers": [false, true, true, true], "state": "engine"},
   {"id": "lookalike_watch", "group": "What makes it one of a kind", "name": "Lookalike watch", "for": "both", "step": 3, "tiers": [false, false, false, true], "state": "to_build"},
   {"id": "everything_about_this_person", "group": "What makes it one of a kind", "name": "Everything about this person", "for": "both", "step": 2, "tiers": [false, true, true, true], "state": "engine"},
-  {"id": "write_together", "group": "What makes it one of a kind", "name": "Write together", "for": "both", "step": 2, "tiers": [false, false, true, true], "state": "to_build"},
+  {"id": "write_together", "group": "What makes it one of a kind", "name": "Write together", "for": "both", "step": 2, "tiers": [false, false, true, true], "state": "engine"},
   {"id": "answer_clock", "group": "What makes it one of a kind", "name": "Answer clock", "for": "both", "step": 2, "tiers": [false, false, true, true], "state": "engine"},
   {"id": "must_read_notice", "group": "What makes it one of a kind", "name": "Must-read notice", "for": "both", "step": 2, "tiers": [false, false, true, true], "state": "engine"},
   {"id": "reply_all_guard", "group": "What makes it one of a kind", "name": "Reply-all guard", "for": "both", "step": 2, "tiers": [false, false, true, true], "state": "engine"},

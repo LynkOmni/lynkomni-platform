@@ -14,6 +14,8 @@ export interface Letter {
   /** Only a notice with a link travels; the email itself stays here and opens with a code or a password. */ lock?: LockWish;
   counted?: number; sent?: number;                       // filled in when it is sent
 }
+/** The lines above the words. */
+export type Head = Pick<Letter, "subject" | "to" | "cc" | "bcc">;
 export type LetterState = "draft" | "waiting" | "leaving" | "many";
 export interface LetterRow { id: string; state: LetterState; version: number; made: number; changed: number; due: number | null; later: boolean; letter: Letter }
 export interface SendLimits { day: number | null; month: number | null }
