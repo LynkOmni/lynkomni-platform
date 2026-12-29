@@ -353,6 +353,12 @@
    "file_kb": 2400,
    "file_kb_reason": "Set on 29 December 2026 (build section 9, lane M5): the LynkStation tanks page is a staff device with the same shared parts and words in every language pack as the LynkGate lane booth, plus LynkStation's tanks and deliveries; a real app downloads one language at a time. First-screen and tap budgets are the shared ones."
   },
+  "station-attendant": {
+   "first_tap": "[data-act=\"pin:1\"]",
+   "root": "#screen",
+   "file_kb": 2400,
+   "file_kb_reason": "Set on 29 December 2026 (build section 9, lane M5): the LynkStation attendant handheld is a staff device with the same shared parts and words in every language pack as the LynkGate guard's phone, plus LynkStation's pumps, shifts and gas cylinders; a real app downloads one language at a time. First-screen and tap budgets are the shared ones."
+  },
   "gate-guard": {
    "first_tap": "[data-act=\"pin:1\"]",
    "root": "#screen",

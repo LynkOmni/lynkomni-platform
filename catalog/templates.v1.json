@@ -596,6 +596,7 @@
   "gate-lane-booth": "device",
   "station-till": "device",
   "station-tanks": "device",
+  "station-attendant": "device",
   "gate-guard": "device",
   "health-ward": "device",
   "support-own": "page",
